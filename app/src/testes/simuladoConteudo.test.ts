@@ -1,7 +1,7 @@
 // Simulado por conteúdo (pedido do dono, 11/11/2026): só questões dos conteúdos escolhidos, divididas entre eles,
 // novas primeiro, sem questão fora do ar, da mais fácil à mais difícil.
 import { describe, expect, it } from 'vitest';
-import { planoDoConteudo } from '../logica/simulados';
+import { classeCorSimulado, planoDoConteudo } from '../logica/simulados';
 import type { Questao } from '../dados/tipos';
 
 function semente(s: number) {
@@ -49,5 +49,13 @@ describe('simulado por conteúdo sem gabarito do Aprendice (revisão de 19/11/20
     expect(p.itens.map((x) => x.id).sort()).toEqual(['o1', 'rs']);
     expect(p.descricao).not.toMatch(/Gabarito oficial\.$/);
     expect(p.descricao).toContain('gabarito publicado');
+  });
+});
+
+describe('classeCorSimulado (dono, 23/11/2026)', () => {
+  it('por conteúdo leva a cor da matéria; prova inteira fica neutra', () => {
+    expect(classeCorSimulado('conteudo:mat:M01.1,M02.3')).toBe(' m-mat');
+    expect(classeCorSimulado('conteudo:bio:B01.1')).toBe(' m-bio');
+    expect(classeCorSimulado('prova:fuvest-2024')).toBe('');
   });
 });

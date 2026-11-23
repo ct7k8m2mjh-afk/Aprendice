@@ -9,6 +9,7 @@ import { EnunciadoQuestao } from '../ui/QuestaoCartao';
 import { useProvaCompleta } from '../dados/provasCompletas';
 import { CabQuestaoSim, grupoDoItem, nomeConteudoDoItem, questaoDoItem } from './SimuladoExec';
 import { ResolucaoView } from '../ui/Resolucao';
+import { classeCorSimulado } from '../logica/simulados';
 import type { MateriaId, Resolucao } from '../dados/tipos';
 
 export function SimuladoResultado() {
@@ -36,12 +37,14 @@ export function SimuladoResultado() {
   const grupos = f.itens[0]?.p
     ? Object.entries(f.itens.reduce<Record<string, { acertos: number; total: number }>>((a, x) => { const g = grupoDoItem(x); const v = a[g] || { acertos: 0, total: 0 }; v.total++; if (x.ok) v.acertos++; a[g] = v; return a; }, {}))
     : f.porArea ? Object.entries(f.porArea) : (Object.entries(f.porMateria) as [MateriaId, { acertos: number; total: number }][]).map(([m, p]) => [nomeMateria(m), p] as const);
+  // simulado por conteúdo: resultado na cor da matéria, como a tela de montar (dono, 23/11/2026); prova inteira fica neutra
+  const corMat = classeCorSimulado(f.sid);
   const lista = f.itens.map((x, i) => ({ ...x, n: i + 1 })).filter((x) => filtro === 'todas' || !x.ok);
 
   return (
     <div className="conteudo estreito">
       <nav className="migalhas"><Link to="/simulados?aba=historico">Simulados</Link><Icone nome="direita" tam={14} /><span>Resultado</span></nav>
-      <div className="res-sim folha">
+      <div className={'res-sim folha' + corMat}>
         <Anel valor={pct} tam={112} espessura={10}><span style={{ fontSize: 26 }}>{Math.round(pct * 100)}%</span></Anel>
         <div>
           <h1>{f.titulo}</h1>
@@ -49,7 +52,7 @@ export function SimuladoResultado() {
           <p className="fraco" style={{ fontSize: 14, marginTop: 6 }}>{f.itens[0]?.p ? 'Selecione uma questão para ver a imagem da prova e o gabarito. A resolução comentada entra depois de aprovada pela banca do Aprendice.' : (nRev === 0 ? 'Nenhum erro e nenhuma questão em branco.' : nRev === 1 ? '1 questão entrou na sua revisão (erro ou em branco).' : `${nRev.toLocaleString('pt-BR')} questões entraram na sua revisão, entre erros e em branco.`)}</p>
         </div>
       </div>
-      <section className="secao">
+      <section className={'secao' + corMat}>
         <h2 className="sec-tit">{f.sid.startsWith('conteudo:') ? 'Por conteúdo' : 'Por matéria'}</h2>
         <div className="por-materia">
           {grupos.map(([g, p]) => (

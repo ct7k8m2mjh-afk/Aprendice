@@ -74,3 +74,10 @@ export function planoDoConteudo(m: MateriaId, banco: Questao[], subs: string[], 
     segPorQuestao: 180,
   };
 }
+
+/** Classe de cor do simulado: o por conteúdo leva a cor da matéria (montar e resultado, dono 23/11/2026);
+ *  o de prova inteira, várias matérias, fica neutro (''). */
+export function classeCorSimulado(sid: string): string {
+  const m = /^conteudo:([a-z]+)/.exec(sid);
+  return m ? ` m-${m[1]}` : '';
+}
