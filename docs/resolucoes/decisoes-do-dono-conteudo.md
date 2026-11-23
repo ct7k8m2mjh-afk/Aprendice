@@ -1,3 +1,16 @@
+# Decisões do dono de 23/11/2026 — São Camilo sem número da questão
+
+## Item 3 (revisão de 21/11, `docs/revisao-site/2026-11-21/PARA-O-DONO.md`, dados N3)
+- **Decisão do dono:** para as questões da São Camilo, **basta a questão e a resposta**. As 10 questões sem número
+  (bio Pe9ee0e1, Pf2fba16, P00898a3, P0d5c067, P94475b9, Pe1879a7, P113600a; mat Pa8482f6, Pf2653f4, P2e9de75) e a
+  bio **P113600a**, cujo link é um post de blog da Estratégia, **ficam no site**.
+- Número da questão não foi inventado (princípio 1): o campo `n` continua vazio e a questão aparece como
+  "São Camilo <ano>". Quando os cadernos oficiais chegarem ao repositório, o número e o link do caderno entram
+  (passo a passo em `docs/revisao-site/2026-11-21/dados-correcoes.md`, N3).
+- Conferido em 23/11/2026: a P113600a não está escondida nem pendente (`converte.py` só marca "sem link da fonte" quando
+  o link não começa com `http`; ela não está em `indisponiveis.json` nem nas questões retiradas). Está visível em B12.1;
+  o rótulo do link é "Resolução publicada por cursinho" (`logica/origemLink.ts`), não "PDF". Nada mudou nos dados.
+
 # Decisões do dono de 20/11/2026 ("todas sim") — sessão de conteúdo
 
 Ramo `app-prototipo-completo`. Um commit por item. Em cada item: `converte.py`, `tsc` e `vitest` verdes (912 a 916 testes). Site **não** publicado.
