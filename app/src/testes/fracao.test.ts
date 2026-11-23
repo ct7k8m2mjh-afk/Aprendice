@@ -444,7 +444,9 @@ describe('revisão de 21/11, dados R1: barra que não é fração fica na linha'
     expect(frm('1,0 A sai de 20/20, como se')).toEqual(['20|20']);
     expect(frm('escreva 1 como 2/2')).toEqual(['2|2']);
     // nas matérias de texto, a fração de verdade continua empilhada
-    expect(frm('"cerca de 1/3 dos que cumpriram pena"', 'fs')).toEqual(['1|3']);
+    expect(frm('cerca de 1/3 dos que cumpriram pena', 'fs')).toEqual(['1|3']);
+    // ...mas a citação entre aspas da prova fica como a banca escreveu, na linha (dono, 23/11/2026)
+    expect(frm('"cerca de 1/3 dos que cumpriram pena"', 'fs')).toEqual([]);
     expect(frm('costa (3/4), área (11%)', 'ing')).toEqual(['3|4']);
     expect(frm('2 sai de dividir 40 pelo diâmetro, 40/20, o que', 'geo')).toEqual(['40|20']);
     expect(frm('125 − 63 = 62 | 62/63 ≈ 0,98', 'geo')).toEqual(['62|63']);

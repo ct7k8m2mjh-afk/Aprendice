@@ -141,3 +141,16 @@ describe('R8: a conta com vetor quebra depois de cada coordenada', () => {
     expect(vs('f(x, y) = x + y')).toEqual([]);
   });
 });
+
+describe('citação entre aspas da prova fica na linha (dono, 23/11/2026; questão-correção 3 S7)', () => {
+  it('his P78979201: "tentei T2/D3" não empilha; o resto do texto segue a regra', () => {
+    expect(fr('O texto diz: "tentei T2/D3. E funcionou! Essa razão é igual para todos os planetas!"', 'his')).toEqual([]);
+    expect(fr('Na prova: "A razão T2/D3 é igual para todos os planetas" e daí T/D = 2/3', 'fis')).toEqual(['T|D', '2|3']);
+    expect(fr('“Quando necessário, utilize para a razão carga/massa do elétron e/m = 1,8 × 10¹¹ C/kg”', 'fis')).toEqual([]);
+    expect(junta('O texto diz: "tentei T2/D3. E funcionou!" e T/D')).toBe('O texto diz: "tentei T2/D3. E funcionou!" e T/D');
+  });
+  it('raciocínio do aluno entre aspas, em Matemática, continua empilhado', () => {
+    expect(fr('quem marcou pensou "2 dados contra 1, logo 2/3"', 'mat')).toEqual(['2|3']);
+    expect(fr('pensou "Marta fez 1/3 do time"', 'mat')).toEqual(['1|3']);
+  });
+});

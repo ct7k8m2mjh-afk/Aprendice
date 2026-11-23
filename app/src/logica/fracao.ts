@@ -402,6 +402,21 @@ function nuclideo(texto: string, ini: number, num: string, den: string): string 
  *  denominador: "(7/2) ÷ (37/10)", "800π ÷ (π/3)"); 2ª: "a/b" nos trechos de texto que sobraram.
  *  `inteira`: o texto é o numerador ou o denominador de outra fração, ou uma fração já separada (passada 5 X1). */
 export function partesFracao(texto: string, materia?: string, inteira = false, titulo = false): ParteFracao[] {
+  // citação entre aspas da prova fica como a banca escreveu, na linha (dono, 23/11/2026; questão-correção 3 S7)
+  if (!inteira) {
+    const cits = trechosCitacao(texto, materia);
+    if (cits.length) {
+      const out: ParteFracao[] = [];
+      let ult = 0;
+      for (const [a, b] of cits) {
+        if (a > ult) out.push(...partesFracao(texto.slice(ult, a), materia, false, titulo));
+        out.push({ t: 'txt', v: texto.slice(a, b) });
+        ult = b;
+      }
+      if (ult < texto.length) out.push(...partesFracao(texto.slice(ult), materia, false, titulo));
+      return out;
+    }
+  }
   const fim: ParteFracao[] = [];
   for (const p of divisoes(texto, materia)) {
     if (p.t !== 'txt') { fim.push(p); continue; }
@@ -1243,6 +1258,7 @@ export function cadernoComLatexEhTexto(linhas: string[], materia: string | undef
   if (linhas.some(ehLatex)) return latexEhTexto;
   return cadernoEhTexto(linhas, materia);
 }
+
 /**
  * Frase longa sem sinal de conta no "No caderno" da teoria (dono, 23/11/2026; materias-3 T3): acima de 8 palavras e
  * sem sinal de operação ou comparação (=, +, −, ×, ÷, ·, /, <, >, ≤, ≥, ≈, ≠, √, ^), a linha fica na letra do texto
@@ -1255,3 +1271,24 @@ export function fraseLongaSemConta(linha: string): boolean {
   return palavras.length > 8;
 }
 
+/**
+ * Trechos de citação entre aspas ("…", “…”, «…», com as aspas) que ficam na linha, como a banca escreveu (dono,
+ * 23/11/2026). Só conta como citação o trecho com cara de texto: nas matérias de texto e em Biologia, 3 palavras ou mais;
+ * em Matemática, Física e Química (e sem matéria), começa com maiúscula e tem 6 palavras ou mais, porque ali as aspas
+ * também guardam o raciocínio do aluno ("2 dados contra 1, logo 2/3"), que continua empilhado. Só entra trecho com
+ * fração possível (barra, "÷" ou fração do Unicode).
+ */
+const RE_CITACAO = /"([^"\n]{1,400})"|“([^”\n]{1,400})”|«([^»\n]{1,400})»/g;
+export function trechosCitacao(texto: string, materia?: string): [number, number][] {
+  if (!/["“«]/.test(texto)) return [];
+  const calculo = !materia || /^(?:mat|fis|qui)$/.test(materia);
+  const out: [number, number][] = [];
+  RE_CITACAO.lastIndex = 0;
+  for (let m = RE_CITACAO.exec(texto); m; m = RE_CITACAO.exec(texto)) {
+    const q = (m[1] ?? m[2] ?? m[3]).trim();
+    if (!/[/÷½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/.test(q)) continue;
+    const palavras = q.split(/\s+/).filter((w) => (w.match(/[A-Za-zÀ-ÿ]/g) || []).length >= 2).length;
+    if (calculo ? /^[A-ZÀ-Ý]/.test(q) && palavras >= 6 : palavras >= 3) out.push([m.index, m.index + m[0].length]);
+  }
+  return out;
+}
