@@ -411,10 +411,9 @@ export function partesFracao(texto: string, materia?: string, inteira = false, t
     }
   }
   if (!fim.length) return [{ t: 'txt', v: texto }];
-  // fração do Unicode ("½", "¼", "⅛") no mesmo texto de uma fração empilhada também empilha, para a mesma linha não
-  // misturar as duas formas ("1 → ½ → ¼ → ⅛ → 1/16"); a letra com "½" é índice ("t½") e fica (revisão de 21/11/2026,
-  // questão-correção 2 R4)
-  if (!fim.some((p) => p.t === 'frac') || !RE_VULGAR.test(texto)) return fim;
+  // fração do Unicode ("½", "¼", "⅛") empilha SEMPRE, também em texto sem outra fração ("NO + ½ O2", "½ · 70 · v²";
+  // dono, 23/11/2026: "fração sempre empilhada"); a letra com "½" é índice ("t½") e fica (questão-correção 2 R4)
+  if (!RE_VULGAR.test(texto)) return fim;
   return fim.flatMap((p) => (p.t === 'txt' ? vulgares(p.v) : [p]));
 }
 

@@ -26,9 +26,12 @@ describe('R4: "t½" é um termo só; fração do Unicode empilha junto da empilh
     expect(fr('n = tempo ÷ t½')).toEqual(['tempo|t½']);
     expect(fr('1 → ½ → ¼ → ⅛ → 1/16')).toEqual(['1|2', '1|4', '1|8', '1|16']);
   });
-  it('sem fração empilhada no texto, a do Unicode fica como está; o índice "t½" nunca vira fração', () => {
-    expect(fr('NO + ½ O2 → NO2')).toEqual([]);
+  it('sem outra fração no texto, a do Unicode também empilha (dono, 23/11/2026); o índice "t½" nunca vira fração', () => {
+    expect(fr('NO + ½ O2 → NO2')).toEqual(['1|2']);
+    expect(fr('Ec = ½ · 70 · v²')).toEqual(['1|2']);
+    expect(fr('H₂ + ½ O₂ e ¼ da massa, ⅛ do total')).toEqual(['1|2', '1|4', '1|8']);
     expect(fr('t½ = 10 h → 3 meias-vidas')).toEqual([]);
+    expect(junta('NO + ½ O2 → NO2')).toBe('NO + ½ O2 → NO2');
   });
   it('o texto não muda', () => {
     for (const s of ['t/t½ = (1,40 × 10⁹)/(7,05 × 10⁸)', '1 → ½ → ¼ → ⅛ → 1/16', 'n = tempo ÷ t½']) expect(junta(s)).toBe(s);
