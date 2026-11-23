@@ -8,6 +8,7 @@ import { progressoEscada } from '../logica/estatisticas';
 import { desempenhoPorNivel, nomeNivel } from '../logica/nivel';
 import { Barra, Carregando, cap, plural, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
+import { Lupa } from '../ui/QuestaoCartao';
 import { IcTema } from '../ui/IconeTema';
 import { CabMateria, FaixaTemas } from './Materia';
 import { comContasMarcadas, comFracoes, comNegrito, IndiceMaiusculo } from '../ui/Fracao';
@@ -24,6 +25,7 @@ import { AvisoRegiao, FiltroRegiaoChips, useRegiao } from '../ui/FiltroRegiao';
 import { deFiltro, filtraTema } from '../logica/regiao';
 
 export function CartaoTeoriaView({ c, figs }: { c: CartaoTeoria; figs?: Figura[] }) {
+  const [lupa, setLupa] = useState<{ src: string; alt: string } | null>(null);
   return (
     <article className="cartao-teoria">
       <h3>{comContasMarcadas(c.titulo, true)}</h3>
@@ -42,14 +44,19 @@ export function CartaoTeoriaView({ c, figs }: { c: CartaoTeoria; figs?: Figura[]
       {figs && figs.map((f, i) => {
         // figura com paleta própria para o escuro (Bio): uma imagem por tema, trocada pelo botão Dia/Noite (matérias-2 R3)
         const esc = figuraEscura(f.u);
+        // toque na figura abre a lupa do print da questão, com a imagem do tema em uso (dono, 23/11/2026)
+        const abre = () => setLupa({ src: esc && document.documentElement.dataset.theme === 'dark' ? esc : f.u, alt: f.t });
         return (
         <figure key={i} className="fig-teoria">
-          <img src={f.u} alt={f.t} loading="lazy" className={esc ? 'fig-claro' : undefined} />
-          {esc && <img src={esc} alt={f.t} loading="lazy" className="fig-escuro" />}
+          <button type="button" className="fig-amplia" onClick={abre} aria-label={`Ampliar a figura: ${f.t}`}>
+            <img src={f.u} alt={f.t} loading="lazy" className={esc ? 'fig-claro' : undefined} />
+            {esc && <img src={esc} alt={f.t} loading="lazy" className="fig-escuro" />}
+          </button>
           <figcaption><span className="fig-t">{comFracoes(f.t)}</span><small title={f.fonte}>{legendaFigura(f.fonte, f.licenca)}</small></figcaption>
         </figure>
         );
       })}
+      {lupa && <Lupa src={lupa.src} alt={lupa.alt} figura aoFechar={() => setLupa(null)} />}
     </article>
   );
 }

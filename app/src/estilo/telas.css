@@ -235,13 +235,25 @@ a.tit-mat:hover { text-decoration: none; filter: brightness(1.1); }
 /* um estilo só de caixa de aviso na teoria (revisão de 19/11/2026, item 23): o "Cuidado" do cartão segue o "Erro que mais
    derruba" do resumo (Familjen, tamanho do texto), e não a Literata do corpo do cartão */
 .teoria .cuidado, .cartao-teoria p.cuidado { font-family: var(--fonte); font-size: var(--fs-texto); line-height: 1.5; }
-.cartao-teoria { background: var(--folha); border: 1px solid var(--linha); border-radius: var(--r-bloco); padding: 18px 22px; box-shadow: var(--sombra-folha); display: flex; flex-direction: column; gap: 10px; }
+.cartao-teoria { --ct-px: 22px; background: var(--folha); border: 1px solid var(--linha); border-radius: var(--r-bloco); padding: 18px var(--ct-px); box-shadow: var(--sombra-folha); display: flex; flex-direction: column; gap: 10px; }
 .cartao-teoria h3 { font-size: 18px; }
 .cartao-teoria p { font-size: 16px; color: var(--tinta); }
 .cartao-teoria p b { font-weight: 600; }
 .fig-teoria { margin: 6px 0 0; background: var(--folha); border-radius: 10px; border: 1px solid var(--linha); padding: 10px; }
 /* figura na largura do cartão, legível (revisão de 19/11/2026, item 9); legenda no tamanho secundário do sistema */
 .fig-teoria img { display: block; margin: 0 auto; width: 100%; max-width: 640px; height: auto; }
+/* toque na figura abre a lupa (dono, 23/11/2026) */
+.fig-amplia { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 6px; }
+/* celular: a figura ocupa a largura da folha do cartão (sai do recuo do cartão), com fio só em cima e embaixo */
+@media (max-width: 700px) {
+  .cartao-teoria .fig-teoria { margin-inline: calc(-1 * var(--ct-px)); border-radius: 0; border-inline: 0; padding: 10px 8px; }
+}
+/* lupa da figura: preenche a tela no computador; no celular abre com o dobro da largura e rola para os lados */
+.lupa.lupa-fig img { width: min(1200px, 100%); background: var(--folha); }
+@media (max-width: 700px) {
+  .lupa.lupa-fig { overflow: auto; place-items: safe center; padding-top: 64px; }
+  .lupa.lupa-fig img { width: 200%; max-width: none; max-height: none; }
+}
 .fig-teoria figcaption { font-size: var(--fs-info); line-height: 1.4; color: var(--lapis); margin-top: 8px; display: flex; flex-direction: column; gap: 2px; }
 .fig-teoria small { font-size: var(--fs-info); color: var(--fraco); }
 /* figura com as duas paletas (Bio): a clara no tema claro, a escura no escuro (revisão de 21/11/2026, matérias-2 R3) */

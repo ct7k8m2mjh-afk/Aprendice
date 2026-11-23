@@ -18,14 +18,15 @@ export function textoAlternativo(q: Questao) {
   return [q.enun, ...LETRAS.filter((l) => q.alts[l]).map((l) => `${l}) ${q.alts[l]}`)].join('\n');
 }
 
-export function Lupa({ src, alt, aoFechar }: { src: string; alt: string; aoFechar: () => void }) {
+/** Lupa: a imagem ampliada sobre um véu escuro (print da questão; figura da teoria, dono 23/11/2026, com `figura`). */
+export function Lupa({ src, alt, aoFechar, figura = false }: { src: string; alt: string; aoFechar: () => void; figura?: boolean }) {
   useEffect(() => {
     const f = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); aoFechar(); } };
     addEventListener('keydown', f, true);
     return () => removeEventListener('keydown', f, true);
   }, [aoFechar]);
   return (
-    <div className="veu lupa" onClick={aoFechar} role="dialog" aria-modal="true" aria-label="Questão ampliada">
+    <div className={'veu lupa' + (figura ? ' lupa-fig' : '')} onClick={aoFechar} role="dialog" aria-modal="true" aria-label={figura ? 'Figura ampliada' : 'Questão ampliada'}>
       <button className="btn-ic lupa-fecha" onClick={aoFechar} aria-label="Fechar"><Icone nome="fechar" /></button>
       <img src={src} alt={alt} onClick={(e) => e.stopPropagation()} />
     </div>
