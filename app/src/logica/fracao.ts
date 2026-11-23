@@ -1243,3 +1243,15 @@ export function cadernoComLatexEhTexto(linhas: string[], materia: string | undef
   if (linhas.some(ehLatex)) return latexEhTexto;
   return cadernoEhTexto(linhas, materia);
 }
+/**
+ * Frase longa sem sinal de conta no "No caderno" da teoria (dono, 23/11/2026; materias-3 T3): acima de 8 palavras e
+ * sem sinal de operação ou comparação (=, +, −, ×, ÷, ·, /, <, >, ≤, ≥, ≈, ≠, √, ^), a linha fica na letra do texto
+ * (Familjen Grotesk) mesmo numa lista de fórmulas. Seta e expoente não contam como conta ("→ inverte", "d²").
+ */
+export function fraseLongaSemConta(linha: string): boolean {
+  const t = linha.trim();
+  if (/[=+×÷·*/<>≤≥≈≠√^±∓]|(?:^|\s)[−-](?:\s|\d)|\d\s*[−-]\s*\d/.test(t)) return false;
+  const palavras = t.split(/\s+/).filter((w) => /[A-Za-zÀ-ÿ]/.test(w));
+  return palavras.length > 8;
+}
+

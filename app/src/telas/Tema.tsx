@@ -12,7 +12,7 @@ import { Lupa } from '../ui/QuestaoCartao';
 import { IcTema } from '../ui/IconeTema';
 import { CabMateria, FaixaTemas } from './Materia';
 import { comContasMarcadas, comFracoes, comNegrito, IndiceMaiusculo } from '../ui/Fracao';
-import { cadernoComLatexEhTexto, contaEhTexto, materiaDoCodigo } from '../logica/fracao';
+import { cadernoComLatexEhTexto, contaEhTexto, fraseLongaSemConta, materiaDoCodigo } from '../logica/fracao';
 import type { CartaoTeoria, Figura, MateriaId, Modulo } from '../dados/tipos';
 import { Formula, TextoMat, ehLatex } from '../ui/Formula';
 import { useIndiceRevisao, useResumos } from '../dados/revisao';
@@ -37,7 +37,8 @@ export function CartaoTeoriaView({ c, figs }: { c: CartaoTeoria; figs?: Figura[]
           // revisão (docs/revisao): texto na letra da interface com as fórmulas entre $…$ à mão
           ? <li key={i} className="texto com-fm"><TextoMat t={x} prosa={contaEhTexto('1 + 1', materiaDoCodigo(c.sub))} /></li>
           // a letra vem da lista inteira, não de cada linha (questão-correção 2 R9), também com linhas $…$ na lista (4ª passada T2)
-          : cadernoComLatexEhTexto(c.caderno!, materiaDoCodigo(c.sub), ehLatex, true) ? <li key={i} className="texto">{comFracoes(x)}</li>
+          // frase longa sem sinal de conta fica na letra do texto mesmo numa lista de fórmulas (dono, 23/11/2026)
+          : cadernoComLatexEhTexto(c.caderno!, materiaDoCodigo(c.sub), ehLatex, true) || fraseLongaSemConta(x) ? <li key={i} className="texto">{comFracoes(x)}</li>
             : <li key={i}>{comFracoes(x, false, false, true)}</li>)}</ul>
       )}
       {c.cuidado && <p className="cuidado"><Icone nome="info" tam={16} /> <span><b>Cuidado: </b>{comNegrito(c.cuidado, true)}</span></p>}
@@ -72,7 +73,7 @@ export function TeoriaModulo({ m, mod }: { m: MateriaId; mod: Modulo }) {
         {mod.formulas.length > 0 && (<><h3>No caderno</h3><ul className="caderno">{mod.formulas.map((f, i) => ehLatex(f)
           // (4ª passada T2: o rótulo em \text{} vai na letra da fórmula, com uma palavra ou várias; a lista inteira numa letra)
           ? (contaEhTexto('1 + 1', m) ? <li key={i} className="texto"><Formula tex={f} prosa /></li> : <li key={i}><Formula tex={f} bloco={false} rotulosNaMao /></li>)
-          : cadernoComLatexEhTexto(mod.formulas, m, ehLatex, false) ? <li key={i} className="texto">{comFracoes(f)}</li>
+          : cadernoComLatexEhTexto(mod.formulas, m, ehLatex, false) || fraseLongaSemConta(f) ? <li key={i} className="texto">{comFracoes(f)}</li>
             : <li key={i}>{comFracoes(f, false, false, true)}</li>)}</ul></>)}
         {mod.erro && <p className="cuidado"><Icone nome="info" tam={16} /> <span><b>O erro mais comum: </b>{comFracoes(mod.erro)}</span></p>}
       </section>
