@@ -133,6 +133,129 @@ def _sombra(tela, m, nome, x, y, alt, esp, k=1.0, sempre=False):
     tela.alpha_composite(sombra, (round((cx - W / 2) * k), round((cy - H / 2) * k)))
 
 
+# Reflexo no vidro (dono, 29/11/2026: "sombra 100% realista de acordo com a geometria dos objetos ... mais parecida com
+# um reflexo; imagine que a base onde eles estão é um vidro"). Cada peça é espelhada na linha do chão em que toca:
+# a peça apoiada reflete a partir da própria base (o ponto de contato); a que flutua (SOLTAS) reflete abaixo do chão
+# da cena (a base mais baixa das peças apoiadas), à mesma distância em que está acima dele, como num espelho. O reflexo
+# some para baixo (REFLEXO_OP no contato, zero em REFLEXO_LEN da altura da peça) e é levemente desfocado (vidro).
+# Uma sombra de contato fina e escura sob a base das peças apoiadas assenta o objeto no vidro.
+REFLEXO = True
+REFLEXO_OP = 0.32
+REFLEXO_SAT = 0.45     # cor do reflexo: 45% da saturação do objeto (vidro fosco; dono, 29/11: "mais opacas e menos forte")
+REFLEXO_LEN = 0.62
+REFLEXO_BLUR = 0.8      # px (na escala da capa)
+CONTATO_OP = 0.22
+
+
+def _redim(m, nome, alt, esp, k):
+    from PIL import Image
+    im = _peca(m, nome)
+    if esp:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    h = max(1, round(alt * k))
+    w = max(1, round(im.width * h / im.height))
+    return im.convert('RGBa').resize((w, h), Image.LANCZOS).convert('RGBA')
+
+
+def _base(im):
+    """Linha (px, a partir do topo da peça) do ponto de contato: a última linha com desenho firme."""
+    import numpy as np
+    a = np.asarray(im.getchannel('A')) > 160
+    linhas = np.nonzero(a.any(1))[0]
+    return int(linhas.max()) if len(linhas) else im.height - 1
+
+
+def _chao(m, k):
+    """Chão da cena: a base mais baixa das peças apoiadas (px na escala k)."""
+    ys = []
+    for nome, x, y, alt, esp in CAPAS[m]:
+        if (m, nome) in SOLTAS:
+            continue
+        ys.append(round(y * k) + _base(_redim(m, nome, alt, esp, k)))
+    return max(ys) if ys else None
+
+
+# Contato de cada peça com o vidro (vista uma a uma, dono 29/11/2026), em fração da altura da peça: as colunas cuja
+# base fica até esta distância do ponto mais baixo encostam no vidro (base reta: cubo, frasco, livros, pés e bases);
+# perto de 0: a peça toca num ponto só (esfera, ponta do compasso, caneta). O reflexo de cada coluna é espelhado na
+# linha de contato daquela coluna; fora do contato a linha continua reta (o vidro), e o que está acima dela aparece
+# abaixo, à mesma distância.
+CONTATO = {
+    ('mat', 'ESFERA'): 0.02, ('mat', 'COMPASSO'): 0.02, ('mat', 'CUBO'): 0.32, ('mat', 'PIRAMIDE'): 0.3,
+    ('qui', 'FRASCO'): 0.3, ('bio', 'MICROSCOPIO'): 0.25, ('por', 'CANETA'): 0.02, ('por', 'PILHA-DE-LIVROS'): 0.3,
+    ('por', 'LIVRO-ROXO'): 0.3, ('fis', 'IMA'): 0.3, ('fis', 'SEM-NOME-e792b5e0'): 0.3, ('fis', 'LAMPADA'): 0.3,
+    ('geo', 'GLOBO-TERRA'): 0.1, ('geo', 'MONTANHAS'): 0.3, ('geo', 'BUSSOLA'): 0.3, ('his', 'COLUNA-ANTIGA'): 0.3,
+    ('his', 'AMPULHETA'): 0.3, ('his', 'PERGAMINHO'): 0.3, ('ing', 'LIVRO-VERMELHO'): 0.3, ('fs', 'BALANCA'): 0.2,
+    ('fs', 'BONECOS'): 0.3, ('fs', 'CORUJA'): 0.15,
+}
+
+
+def _linha_contato(al, tol):
+    """Linha do vidro sob a peça, coluna a coluna (px a partir do topo): a base da coluna onde ela encosta; nas outras,
+    o valor da coluna de contato mais próxima (o vidro é plano)."""
+    import numpy as np
+    H, W = al.shape
+    tem = al.any(0)
+    b = np.where(tem, H - 1 - np.argmax(al[::-1], 0), -1).astype(np.float32)
+    ymax = b.max()
+    toca = tem & (b >= ymax - max(2, tol * H))
+    xs = np.nonzero(toca)[0]
+    f = np.interp(np.arange(W), xs, b[xs]) if len(xs) else np.full(W, ymax)
+    # suaviza o serrilhado da borda (média de 5 colunas) sem tirar a linha do contato
+    if W > 5:
+        f = np.convolve(np.pad(f, 2, mode='edge'), np.ones(5) / 5, mode='valid')
+    return f
+
+
+def _reflexo(tela, m, nome, x, y, alt, esp, k, chao):
+    import numpy as np
+    from PIL import Image, ImageFilter, ImageDraw
+    im = _redim(m, nome, alt, esp, k)
+    x0, y0 = round(x * k), round(y * k)
+    a = np.asarray(im, dtype=np.float32)
+    al = a[..., 3] > 160
+    H, W = al.shape
+    solta = (m, nome) in SOLTAS
+    if solta:
+        if chao is None:
+            return
+        f = np.full(W, float(chao - y0))          # flutua: o vidro é o chão da cena
+    else:
+        f = _linha_contato(al, CONTATO.get((m, nome), 0.25))
+    L = max(8.0, REFLEXO_LEN * H)
+    D = int(L + (f.max() - f.min()) + (0 if not solta else chao - y0 - f.min()) + 4)
+    D = int(min(D, 3 * H))
+    ref = np.zeros((int(f.max()) + D + 2, W, 4), np.float32)
+    cols = np.arange(W)
+    for d in range(D):
+        src = np.round(f - d).astype(int)          # linha da peça d px acima do vidro
+        dst = np.round(f + 1 + d).astype(int)      # sua imagem d px abaixo
+        ok = (src >= 0) & (src < H) & (dst < ref.shape[0])
+        if not ok.any():
+            continue
+        px = a[src[ok], cols[ok]].copy()
+        cinza = px[:, :3] @ np.array([0.299, 0.587, 0.114], np.float32)
+        px[:, :3] = cinza[:, None] + (px[:, :3] - cinza[:, None]) * REFLEXO_SAT
+        px[:, 3] *= max(0.0, 1 - d / L) ** 1.6 * REFLEXO_OP
+        ref[dst[ok], cols[ok]] = px
+    img = Image.fromarray(ref.clip(0, 255).astype('uint8'), 'RGBA').filter(ImageFilter.GaussianBlur(REFLEXO_BLUR * k / 0.7))
+    tela.alpha_composite(img, (x0, y0))
+    if not solta:
+        # sombra de contato: faixa fina e escura ao longo da linha onde a peça encosta no vidro
+        tol = CONTATO.get((m, nome), 0.25)
+        b = np.where(al.any(0), H - 1 - np.argmax(al[::-1], 0), -1)
+        toca = al.any(0) & (b >= b.max() - max(2, tol * H))
+        cam = Image.new('L', (W, H + 20), 0)
+        dr = ImageDraw.Draw(cam)
+        r = max(2.0, H * 0.012)
+        for cx in np.nonzero(toca)[0][::2]:
+            dr.ellipse([cx - r, f[cx] - r * 0.6, cx + r, f[cx] + r * 0.6], fill=round(255 * CONTATO_OP))
+        cam = cam.filter(ImageFilter.GaussianBlur(r))
+        som = Image.new('RGBA', cam.size, (0, 0, 0, 0))
+        som.putalpha(cam)
+        tela.alpha_composite(som, (x0, y0))
+
+
 def _webp(img, q=QUALIDADE):
     b = BytesIO()
     img.save(b, 'WEBP', quality=q, alpha_quality=90, method=6)
@@ -143,12 +266,22 @@ def capa(m):
     """(bytes do WebP dos objetos, caixa em frações da REF: esquerda, topo, direita, base)."""
     from PIL import Image
     k = ESCALA_CAPA
-    tela = Image.new('RGBA', (round(REF_W * k), round(REF_H * k)), (0, 0, 0, 0))
+    W, H = round(REF_W * k), round(REF_H * k)
+    tela = Image.new('RGBA', (W, round(H * 1.6)), (0, 0, 0, 0))   # espaço embaixo para o reflexo
+    if REFLEXO:
+        chao = _chao(m, k)
+        for nome, x, y, alt, esp in CAPAS[m]:
+            _reflexo(tela, m, nome, x, y, alt, esp, k, chao)
     for nome, x, y, alt, esp in CAPAS[m]:
         _sombra(tela, m, nome, x, y, alt, esp, k)
         _cola(tela, m, nome, x, y, alt, esp, k)
     x0, y0, x1, y1 = tela.getchannel('A').getbbox()
-    frac = (x0 / tela.width, y0 / tela.height, x1 / tela.width, y1 / tela.height)
+    frac = [x0 / W, y0 / H, x1 / W, y1 / H]
+    # com o reflexo a arte fica mais alta: se passar da base da faixa, encolhe (presa ao topo e à direita) até caber
+    # (no máximo 12% menor: o resto do reflexo, já bem apagado, passa da borda da faixa, como o vidro que continua)
+    if frac[3] > 0.99:
+        e = max(0.6, (0.99 - frac[1]) / (frac[3] - frac[1]))
+        frac = [frac[2] - (frac[2] - frac[0]) * e, frac[1], frac[2], frac[1] + (frac[3] - frac[1]) * e]
     return _webp(tela.crop((x0, y0, x1, y1))), tuple(round(v, 4) for v in frac)
 
 
