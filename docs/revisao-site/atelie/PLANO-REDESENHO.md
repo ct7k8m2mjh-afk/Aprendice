@@ -57,3 +57,16 @@ As abas continuam com a mesma identidade: as mesmas fontes, a marca e as cores d
 
 ## Já feito antes deste plano (29/11/2026)
 - Reflexo no vidro nas capas das matérias (aprovado e publicado).
+
+## Propostas enviadas e aguardando o dono (29/11/2026)
+As propostas foram montadas sobre o site local, sem gravar no ramo. Cada uma só é construída e publicada depois que o dono autorizar.
+1. **Flashcards:** painel grande na cor da matéria, com caminho, contador, pergunta em letra grande e ícone do tema; embaixo, "Sua resposta" e os botões. Inspirado na referência do dono.
+2. **Provas e faculdades:**
+   - sem quadriculado;
+   - prova-alvo em destaque na cor da marca, com anos, dias até a prova, "Fazer um simulado" e "Trocar provas-alvo";
+   - cartões das faculdades com a sigla.
+3. **Matérias:** cartões grandes na cor de cada matéria, com o nome em letra cursiva e a arte da capa (3 colunas; 2 no celular).
+4. **Simulados:** cada ano vira um cartão com o ano grande, o mais recente em lima; "Em preparação" fica mais enxuto.
+5. **Revisão:** Revisão geral em destaque na cor da marca, com menos texto.
+6. **Desempenho:** a tela vazia vira um convite com um exemplo do que vai aparecer.
+7. **Início:** aguarda uma referência visual do dono.
