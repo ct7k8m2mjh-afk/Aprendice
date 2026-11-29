@@ -17,6 +17,7 @@ Versão compacta (09/11/2026). Texto longo anterior: `docs/historico/2026-11-09-
 
 ## Cores
 - **Cor da marca (dono, 29/11/2026):** Tinta `#2B2722` (no escuro, creme `#E9E3D8`) no logo, no menu, nos botões principais e nos destaques fora das matérias; um único detalhe em lima `#B6D312` (sublinhado do logo, ponto, selo), nunca como texto no creme. Dentro de uma matéria vale a cor da matéria. Fonte: `docs/cores/paleta.json` → `marca`.
+- **Início em destaque no menu (dono, 29/11/2026):** a barra inteira do Início é uma tecla em relevo bem discreto na cor da marca (degradê suave de tinta, brilho fino no alto, sombra de 1px; creme no escuro), com o ícone junto e um pontinho lima no fim; na barra do celular, a bolha do ícone vira a mesma tecla (`.nav-destaque` em `estilo/app.css`).
 
 ### Base (`base.css`, claro / escuro)
 | Token | Claro | Escuro | Uso |

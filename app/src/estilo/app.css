@@ -311,3 +311,27 @@ a.chip, a.chip:hover { text-decoration: none; }
   .janela .cab .btn-ic { position: relative; }
   .janela .cab .btn-ic::before { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
 }
+
+/* ===== Início em destaque (dono, 29/11/2026: "opção 1"; "o volume é na barra inteira, junto com o ícone") =====
+   A faixa inteira é uma tecla em relevo na cor da marca (tinta; creme no escuro): degradê, brilho no alto, borda
+   grossa embaixo e sombra, saltando um pouco da folha; ícone e nome fazem parte dela; pontinho lima no fim.
+   Na barra do celular, a bolha do ícone vira a mesma tecla. */
+:root { --marca: #2B2722; --marca-lima: #B6D312; }
+.lado .item-nav.nav-destaque, .tabs a.nav-destaque .bolha-ic {
+  background: linear-gradient(180deg, #3A342E 0%, var(--marca) 100%); color: #FCFAF5;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 1px 0 #14110E, 0 2px 4px -2px rgba(0, 0, 0, .3);
+  }
+.lado .item-nav.nav-destaque { font-weight: 700; margin: 2px 0 6px; }
+.lado .item-nav.nav-destaque .ic { stroke-width: 2.2; filter: none; }
+.lado .item-nav.nav-destaque::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--marca-lima); margin-left: auto; flex: none; box-shadow: 0 0 0 2px rgba(0, 0, 0, .2); }
+.lado .item-nav.nav-destaque:hover { color: #FCFAF5; background: linear-gradient(180deg, #554D44 0%, #3A342D 45%, var(--marca) 100%); }
+.lado .item-nav.nav-destaque:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 0 #14110E; }
+.tabs a.nav-destaque { color: var(--marca); font-weight: 700; }
+.tabs a.nav-destaque .bolha-ic .ic { filter: none; }
+[data-theme='dark'] .lado .item-nav.nav-destaque, [data-theme='dark'] .tabs a.nav-destaque .bolha-ic {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1EBE0 50%, #E2DACB 100%); color: #2B2722;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 0 #A79E8C, 0 2px 4px -2px rgba(0, 0, 0, .5); }
+[data-theme='dark'] .lado .item-nav.nav-destaque .ic, [data-theme='dark'] .tabs a.nav-destaque .bolha-ic .ic { filter: none; }
+[data-theme='dark'] .lado .item-nav.nav-destaque:hover { color: #2B2722; background: linear-gradient(180deg, #FFFFFF 0%, #F6F1E8 50%, #E8E0D2 100%); }
+[data-theme='dark'] .tabs a.nav-destaque { color: #E9E3D8; }
+.menu-fechado .lado .item-nav.nav-destaque::after { display: none; }

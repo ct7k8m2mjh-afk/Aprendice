@@ -61,11 +61,11 @@ function ItemMateria({ m, atual }: { m: MateriaInfo; atual?: string }) {
   );
 }
 
-function ItemNav({ para, icone, children, fim, extra }: { para: string; icone: NomeIcone; children: ReactNode; fim?: boolean; extra?: ReactNode }) {
+function ItemNav({ para, icone, children, fim, extra, destaque }: { para: string; icone: NomeIcone; children: ReactNode; fim?: boolean; extra?: ReactNode; destaque?: boolean }) {
   const loc = useLocation();
   const ativoExtra = para !== '/materias' && destinoAtivo(loc.pathname, loc.search) === para;
   return (
-    <NavLink to={para} end={fim} className={({ isActive }) => 'item-nav' + (isActive || ativoExtra ? ' ativo' : '')} title={typeof children === 'string' ? children : undefined}>
+    <NavLink to={para} end={fim} className={({ isActive }) => 'item-nav' + (destaque ? ' nav-destaque' : '') + (isActive || ativoExtra ? ' ativo' : '')} title={typeof children === 'string' ? children : undefined}>
       <Icone nome={icone} /><span className="rotulo">{children}</span>{extra}
     </NavLink>
   );
@@ -122,7 +122,8 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
             e a meta da semana e Configurações ficam sempre à vista */}
         <div className="lado-rolo">
           <nav aria-label="Início e matérias">
-            <ItemNav para="/" icone="inicio" fim>Início</ItemNav>
+            {/* Início em destaque, na cor da marca e com o ícone em relevo (dono, 29/11/2026) */}
+            <ItemNav para="/" icone="inicio" fim destaque>Início</ItemNav>
             {MATERIAS_MENU.map((m) => <ItemMateria key={m.id} m={m} atual={mAtual} />)}
           </nav>
           <div className="grupo" aria-hidden>Estudo</div>
@@ -167,7 +168,7 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
 
       <nav className="tabs" aria-label="Navegação principal">
         {([['/', 'inicio', 'Início'], ['/materias', 'livro', 'Matérias'], ['/simulados', 'relogio', 'Simulados'], ['/revisao', 'repetir', 'Revisão'], ['/perfil', 'usuario', 'Perfil']] as const).map(([p, ic, t]) => (
-          <NavLink key={p} to={p} end={p === '/'} className={() => (destinoAba(loc.pathname, loc.search) === p ? 'ativo' : '')}>
+          <NavLink key={p} to={p} end={p === '/'} className={() => (p === '/' ? 'nav-destaque ' : '') + (destinoAba(loc.pathname, loc.search) === p ? 'ativo' : '')}>
             <span className="bolha-ic"><Icone nome={ic} /></span>{t}
           </NavLink>
         ))}
