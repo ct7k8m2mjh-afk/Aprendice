@@ -1,0 +1,40 @@
+# Plano de redesenho (pedidos do dono, 29/11/2026)
+
+Este plano registra o que o dono pediu e a ordem do trabalho. Ele vale acima do "sistema = protótipo `app-atual/`" do
+princípio 8 nas telas listadas abaixo, porque o dono pediu telas novas, com mais cor e mais personalidade.
+As regras do produto continuam valendo: nada de emoji, nada de visual "de IA", tema claro e escuro, ótimo no celular
+e no computador, acessível, fundo nunca neutro, e o celular poupando rolagem.
+
+**Como cada passo é feito** (regra do dono de 27/11/2026):
+1. O passo começa com 2 ou 3 propostas em prints, computador e celular, nos temas claro e escuro.
+2. O dono escolhe uma das propostas ou pede ajustes.
+3. Construo a proposta escolhida e confiro em 390, 768, 1280 e 1440 px.
+4. Mostro o antes e depois. Só com a autorização do dono gravo e publico.
+
+As referências do dono, como os flashcards do RevisaMed, são reproduzidas e nunca copiadas (princípio 12): mesmo
+efeito visual, construído do zero com as cores, as fontes e os textos do Aprendice.
+
+## Regra nova: cada página com cara própria
+O dono disse: "O site parece estar muito igual em tudo. As páginas precisam ser diferentes para não cansar o usuário."
+
+A partir de agora, cada aba tem uma composição própria:
+- arranjo próprio;
+- uso próprio da cor;
+- um elemento visual marcante, como um painel colorido, uma ilustração ou números grandes.
+
+As abas continuam com a mesma identidade: as mesmas fontes, a marca e as cores das matérias.
+
+## Ordem
+| # | Passo | O que o dono pediu |
+|---|-------|--------------------|
+| 1 | **Cor da marca (verde)** | Um verde bonito, animado e elegante, que chame a atenção e seja bem diferente do verde-folha de Biologia (#3FA535). Vêm 5 tons, com a análise de cada um: sensação que passa, contraste no claro e no escuro, como combina com as cores das matérias e onde entraria (logo, botões, menu, destaques fora das matérias). |
+| 2 | **Ícone "Início" do menu** | Chamar mais atenção. Ganha a cor da marca e um desenho próprio. |
+| 3 | **Início** | Modelos novos, diferentes da página da matéria (hoje parecem iguais). |
+| 4 | **Hoje** | Reestruturar a aba inteira: hoje está feia, simples, sem cor e sem graça. |
+| 5 | **Provas e faculdades** | Refazer: está vazia e sem cor. |
+| 6 | **Flashcards** | Novo desenho inspirado na referência do dono: um painel grande e colorido com a pergunta, uma ilustração ao lado, um título grande e a resposta logo abaixo. |
+| 7 | **Matérias, Simulados, Revisão, Desempenho** | Mais cor e mais graça; cada aba com cara própria, para não parecerem esquecidas. |
+| 8 | **Revisão final** | Um agente separado compara todas as abas e lista o que ainda se repete ou destoa. |
+
+## Já feito antes deste plano (29/11/2026)
+- Reflexo no vidro nas capas das matérias (aprovado e publicado).
