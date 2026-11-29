@@ -185,7 +185,7 @@ export function Materia() {
   return (
     <div className={`conteudo m-${m}`}>
       <CapaMateria m={m} nome={info.nome}>
-        {r.feitas > 0 && <div className="mat-anel"><Anel valor={r.acertos / r.feitas} tam={58} espessura={6}>{acertoPct}%</Anel><span className="fraco">de acerto<br />{plural(r.feitas, 'questão feita', 'questões feitas')}</span></div>}
+        <div className="mat-anel"><Anel valor={r.feitas ? r.acertos / r.feitas : 0} tam={58} espessura={6}>{acertoPct}%</Anel><span className="fraco">de acerto<br />{r.feitas ? plural(r.feitas, 'questão feita', 'questões feitas') : 'nenhuma questão feita'}</span></div>
       </CapaMateria>
 
       <FaixaTemas mc={mc} s={s} />

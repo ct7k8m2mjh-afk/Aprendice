@@ -87,6 +87,7 @@ function alinha() {
   for (const el of lista) {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.display === 'contents' || cs.position === 'absolute' || cs.position === 'fixed' || cs.position === 'sticky') continue;
+    if (el.matches(SELETOR_CENTRADO)) continue; // fica no meio dos vizinhos (centraFaixa), não na linha
     const pai = el.parentElement!;
     const pcs = getComputedStyle(pai);
     const fluxo = pcs.display === 'block' || pcs.display === 'flow-root' || pcs.display === 'list-item';
@@ -121,6 +122,35 @@ function alinha() {
       }
     }
   }
+  for (const f of Array.from(cont.querySelectorAll<HTMLElement>(`:scope > ${SELETOR_CENTRADO}`))) centra(f);
+}
+
+/** Faixa de temas da matéria (dono, 29/11): os cartões ficam no meio, com o mesmo vão até a capa (em cima) e até o
+ * bloco de baixo. O bloco de baixo continua na linha da grade; só a faixa desce ou sobe dentro do vão. */
+const SELETOR_CENTRADO = '.faixa-temas';
+function centra(f: HTMLElement) {
+  const ant = f.previousElementSibling as HTMLElement | null;
+  const prox = f.nextElementSibling as HTMLElement | null;
+  if (!ant || !prox) return;
+  // primeiro fixa o que muda a medida (margens que vazam e se somam), depois mede
+  guarda(f); guarda(prox); guarda(ant);
+  ant.style.marginBottom = '0px';
+  if (getComputedStyle(ant).display === 'block') ant.style.display = 'flow-root';
+  if (getComputedStyle(f).display === 'block') f.style.display = 'flow-root';
+  // a fila dos cartões, sem o levantar de um cartão sob o mouse (transform): a caixa de conteúdo do rolo
+  const rolo = f.querySelector<HTMLElement>('.ft-rolo');
+  if (!rolo) return;
+  const rr = rolo.getBoundingClientRect();
+  if (!rr.height) return;
+  const rcs = getComputedStyle(rolo);
+  const topo = rr.top + parseFloat(rcs.paddingTop) + parseFloat(rcs.borderTopWidth);
+  const fundo = rr.bottom - parseFloat(rcs.paddingBottom) - parseFloat(rcs.borderBottomWidth);
+  const acima = topo - fundoVisual(ant);
+  const abaixo = prox.getBoundingClientRect().top - fundo;
+  const d = (abaixo - acima) / 2;
+  if (Math.abs(d) < 0.5) return;
+  f.style.marginTop = `${parseFloat(getComputedStyle(f).marginTop) + d}px`;
+  prox.style.marginTop = `${parseFloat(getComputedStyle(prox).marginTop) - d}px`;
 }
 
 export function iniciaGradeTexto() {
