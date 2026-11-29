@@ -142,7 +142,7 @@ def _sombra(tela, m, nome, x, y, alt, esp, k=1.0, sempre=False):
 REFLEXO = True
 REFLEXO_OP = 0.32
 REFLEXO_SAT = 0.45     # cor do reflexo: 45% da saturação do objeto (vidro fosco; dono, 29/11: "mais opacas e menos forte")
-REFLEXO_LEN = 0.62
+REFLEXO_LEN = 0.3
 REFLEXO_BLUR = 0.8      # px (na escala da capa)
 CONTATO_OP = 0.22
 
@@ -177,16 +177,17 @@ def _chao(m, k):
 
 # Contato de cada peça com o vidro (vista uma a uma, dono 29/11/2026), em fração da altura da peça: as colunas cuja
 # base fica até esta distância do ponto mais baixo encostam no vidro (base reta: cubo, frasco, livros, pés e bases);
-# perto de 0: a peça toca num ponto só (esfera, ponta do compasso, caneta). O reflexo de cada coluna é espelhado na
+# perto de 0: a peça toca num ponto só ou tem base redonda (esfera, frasco, lâmpada, ampulheta, globo, coruja):
+# espelho reto no ponto mais baixo, sem deformar (dono, 29/11: "reflexo esticado, sem sentido"). O reflexo de cada coluna é espelhado na
 # linha de contato daquela coluna; fora do contato a linha continua reta (o vidro), e o que está acima dela aparece
 # abaixo, à mesma distância.
 CONTATO = {
     ('mat', 'ESFERA'): 0.02, ('mat', 'COMPASSO'): 0.02, ('mat', 'CUBO'): 0.32, ('mat', 'PIRAMIDE'): 0.3,
-    ('qui', 'FRASCO'): 0.3, ('bio', 'MICROSCOPIO'): 0.25, ('por', 'CANETA'): 0.02, ('por', 'PILHA-DE-LIVROS'): 0.3,
-    ('por', 'LIVRO-ROXO'): 0.3, ('fis', 'IMA'): 0.3, ('fis', 'SEM-NOME-e792b5e0'): 0.3, ('fis', 'LAMPADA'): 0.3,
-    ('geo', 'GLOBO-TERRA'): 0.1, ('geo', 'MONTANHAS'): 0.3, ('geo', 'BUSSOLA'): 0.3, ('his', 'COLUNA-ANTIGA'): 0.3,
-    ('his', 'AMPULHETA'): 0.3, ('his', 'PERGAMINHO'): 0.3, ('ing', 'LIVRO-VERMELHO'): 0.3, ('fs', 'BALANCA'): 0.2,
-    ('fs', 'BONECOS'): 0.3, ('fs', 'CORUJA'): 0.15,
+    ('qui', 'FRASCO'): 0.02, ('bio', 'MICROSCOPIO'): 0.12, ('por', 'CANETA'): 0.02, ('por', 'PILHA-DE-LIVROS'): 0.3,
+    ('por', 'LIVRO-ROXO'): 0.3, ('fis', 'IMA'): 0.02, ('fis', 'SEM-NOME-e792b5e0'): 0.3, ('fis', 'LAMPADA'): 0.02,
+    ('geo', 'GLOBO-TERRA'): 0.02, ('geo', 'MONTANHAS'): 0.3, ('geo', 'BUSSOLA'): 0.02, ('his', 'COLUNA-ANTIGA'): 0.3,
+    ('his', 'AMPULHETA'): 0.02, ('his', 'PERGAMINHO'): 0.3, ('ing', 'LIVRO-VERMELHO'): 0.3, ('fs', 'BALANCA'): 0.2,
+    ('fs', 'BONECOS'): 0.3, ('fs', 'CORUJA'): 0.02,
 }
 
 
