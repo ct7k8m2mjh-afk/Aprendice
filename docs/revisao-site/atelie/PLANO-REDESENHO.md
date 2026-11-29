@@ -36,5 +36,8 @@ As abas continuam com a mesma identidade: as mesmas fontes, a marca e as cores d
 | 7 | **Matérias, Simulados, Revisão, Desempenho** | Mais cor e mais graça; cada aba com cara própria, para não parecerem esquecidas. |
 | 8 | **Revisão final** | Um agente separado compara todas as abas e lista o que ainda se repete ou destoa. |
 
+## Decisões
+- **Cor da marca (29/11/2026):** Tinta #2B2722 (no escuro, creme #E9E3D8), com um único detalhe em lima #B6D312. Veio da pesquisa de cores: o mercado de estudo já ocupa o verde vivo, a menta e o azul; a tinta não compete com as 9 matérias e faz o logo cursivo parecer escrito no caderno. Registrada em `docs/cores/paleta.json` (chave `marca`).
+
 ## Já feito antes deste plano (29/11/2026)
 - Reflexo no vidro nas capas das matérias (aprovado e publicado).

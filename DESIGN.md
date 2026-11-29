@@ -16,6 +16,7 @@ Versão compacta (09/11/2026). Texto longo anterior: `docs/historico/2026-11-09-
 - Proibido: emoji, ícone de glifo, rótulo-chamada (kicker) acima de título, brilho/sombra colorida, cor de matéria fora do escopo `.m-<id>`, verde/vermelho/âmbar fora de certo/errado/aviso, hexadecimal de matéria direto no CSS.
 
 ## Cores
+- **Cor da marca (dono, 29/11/2026):** Tinta `#2B2722` (no escuro, creme `#E9E3D8`) no logo, no menu, nos botões principais e nos destaques fora das matérias; um único detalhe em lima `#B6D312` (sublinhado do logo, ponto, selo), nunca como texto no creme. Dentro de uma matéria vale a cor da matéria. Fonte: `docs/cores/paleta.json` → `marca`.
 
 ### Base (`base.css`, claro / escuro)
 | Token | Claro | Escuro | Uso |
