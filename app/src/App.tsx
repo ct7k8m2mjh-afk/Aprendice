@@ -21,7 +21,7 @@ import { RevisaoSlides } from './telas/RevisaoSlides';
 import { EssencialMateria, RevisaoEssencial } from './telas/RevisaoEssencial';
 import { RevisaoGeralTela } from './telas/RevisaoGeral';
 import { Desempenho } from './telas/Desempenho';
-import { Hoje, SessaoHojeTela } from './telas/Hoje';
+import { SessaoHojeTela } from './telas/Hoje';
 import { Provas, ProvaDetalhe } from './telas/Provas';
 import { Perfil } from './telas/Perfil';
 import { Config } from './telas/Config';
@@ -78,7 +78,9 @@ function Rotas() {
         <Route path="/simulados/conteudo" element={<SimuladoConteudo />} />
         <Route path="/simulado/agora" element={<SimuladoExec />} />
         <Route path="/simulado/resultado/:ts" element={<SimuladoResultado />} />
-        <Route path="/hoje" element={<Hoje />} />
+        {/* aba Hoje arquivada (dono, 29/11/2026: "esta aba é desnecessária"); o código fica em telas/Hoje.tsx e
+            uma sessão já aberta ainda pode ser terminada em /hoje/sessao */}
+        <Route path="/hoje" element={<Navigate to="/" replace />} />
         <Route path="/hoje/sessao" element={<SessaoHojeTela />} />
         <Route path="/revisao" element={<Revisao />} />
         <Route path="/desempenho" element={<Desempenho />} />

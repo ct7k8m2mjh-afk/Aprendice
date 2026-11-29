@@ -30,7 +30,7 @@ As abas continuam com a mesma identidade: as mesmas fontes, a marca e as cores d
 | 1 | **Cor da marca (verde)** | Um verde bonito, animado e elegante, que chame a atenção e seja bem diferente do verde-folha de Biologia (#3FA535). Vêm 5 tons, com a análise de cada um: sensação que passa, contraste no claro e no escuro, como combina com as cores das matérias e onde entraria (logo, botões, menu, destaques fora das matérias). |
 | 2 | **Ícone "Início" do menu** | Chamar mais atenção. Ganha a cor da marca e um desenho próprio. |
 | 3 | **Início** | Modelos novos, diferentes da página da matéria (hoje parecem iguais). |
-| 4 | **Hoje** | Reestruturar a aba inteira: hoje está feia, simples, sem cor e sem graça. |
+| 4 | ~~Hoje~~ | **Arquivada** pelo dono (29/11/2026): "esta aba é desnecessária". |
 | 5 | **Provas e faculdades** | Refazer: está vazia e sem cor. |
 | 6 | **Flashcards** | Novo desenho inspirado na referência do dono: um painel grande e colorido com a pergunta, uma ilustração ao lado, um título grande e a resposta logo abaixo. |
 | 7 | **Matérias, Simulados, Revisão, Desempenho** | Mais cor e mais graça; cada aba com cara própria, para não parecerem esquecidas. |
@@ -52,6 +52,7 @@ As abas continuam com a mesma identidade: as mesmas fontes, a marca e as cores d
   - dar valor ao nome Aprendice;
   - sem botões de matéria;
   - sem quadriculado, que fica só nas telas de estudo.
+- **Pedido novo (29/11/2026):** mostrar no Início a instituição (prova-alvo) que o aluno escolheu no cadastro.
 - **Próximo passo:** uma referência visual do dono, como a dos flashcards.
 
 ## Já feito antes deste plano (29/11/2026)

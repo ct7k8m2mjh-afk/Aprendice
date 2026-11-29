@@ -202,14 +202,14 @@ export function SessaoHojeTela() {
   const nav = useNavigate();
   const ses = e.sessaoHoje;
   useTitulo(ses?.tipo === 'escudo' ? 'Escudo TRI' : 'Sessão de hoje');
-  if (!ses || !ses.it.length) return <Navigate to="/hoje" replace />;
+  if (!ses || !ses.it.length) return <Navigate to="/" replace />;
   if (!todas) return <div className="conteudo"><Carregando /></div>;
   const rotulo = ses.tipo === 'escudo' ? 'Escudo TRI' : 'Sessão de hoje';
   const avanca = (k: string, ok: boolean | null) => atualiza((x) => x.sessaoHoje
     ? { ...x, sessaoHoje: { ...x.sessaoHoje, i: x.sessaoHoje.i + 1, res: ok === null ? x.sessaoHoje.res : { ...x.sessaoHoje.res, [k]: ok ? 'a' : 'e' } } } : x);
 
-  if (ses.i >= ses.it.length) return <FimSessao ses={ses} todas={todas} aoVoltar={() => { atualiza((x) => ({ ...x, sessaoHoje: null })); nav('/hoje'); }} />;
-  return <RodadaQuestoes ses={ses} rotulo={rotulo} dica={`${rotulo}: a sessão fica salva se você sair`} ctx={ses.tipo === 'escudo' ? 'escudo' : 'hoje'} voltar="/hoje" aoAvancar={avanca} todas={todas} />;
+  if (ses.i >= ses.it.length) return <FimSessao ses={ses} todas={todas} aoVoltar={() => { atualiza((x) => ({ ...x, sessaoHoje: null })); nav('/'); }} />;
+  return <RodadaQuestoes ses={ses} rotulo={rotulo} dica={`${rotulo}: a sessão fica salva se você sair`} ctx={ses.tipo === 'escudo' ? 'escudo' : 'hoje'} voltar="/" aoAvancar={avanca} todas={todas} />;
 }
 
 function FimSessao({ ses, todas, aoVoltar }: { ses: SessaoHoje; todas: MateriaCarregada[]; aoVoltar: () => void }) {

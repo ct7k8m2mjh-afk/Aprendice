@@ -85,7 +85,7 @@ export function Revisao() {
           : aba === 'dominio'
           ? 'O que você domina, está aprendendo ou esqueceu, calculado pelos acertos em dias diferentes.'
           : `Toda questão que você errou, chutou ou em que usou a dica volta para revisão. Ela sai da lista depois de ${SAIDA} acertos em dias diferentes, cada um na data marcada.`}</p></div>
-        <Link to="/hoje" className="btn sec peq rv-hoje"><Icone nome="calendario" />O que estudar hoje</Link></div>
+</div>
       {!cel && destaque}
       <div className="abas abas-rev" role="group" aria-label="Seções da revisão">
         <button aria-pressed={aba === 'questoes'} onClick={() => setQs({}, { replace: true })}>Questões <small>{totVenc}</small></button>

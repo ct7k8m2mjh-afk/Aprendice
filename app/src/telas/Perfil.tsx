@@ -44,7 +44,7 @@ export function Perfil() {
 
       <section className="bloco secao">
         <h2 className="sec-tit">Provas-alvo</h2>
-        <p className="miolo" style={{ marginBottom: 14 }}>Esta lista orienta a tela Hoje, a região das suas questões e o filtro “Minhas provas-alvo” dos simulados.</p>
+        <p className="miolo" style={{ marginBottom: 14 }}>Esta lista orienta o plano do dia, a região das suas questões e o filtro “Minhas provas-alvo” dos simulados.</p>
         <EscolhaProvas valor={p.provasAlvo} aoMudar={(v) => muda({ provasAlvo: v })} />
       </section>
 
