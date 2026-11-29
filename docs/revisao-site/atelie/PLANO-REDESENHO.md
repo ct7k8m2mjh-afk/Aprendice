@@ -39,5 +39,20 @@ As abas continuam com a mesma identidade: as mesmas fontes, a marca e as cores d
 ## Decisões
 - **Cor da marca (29/11/2026):** Tinta #2B2722 (no escuro, creme #E9E3D8), com um único detalhe em lima #B6D312. Veio da pesquisa de cores: o mercado de estudo já ocupa o verde vivo, a menta e o azul; a tinta não compete com as 9 matérias e faz o logo cursivo parecer escrito no caderno. Registrada em `docs/cores/paleta.json` (chave `marca`).
 
+## Início: o que já foi tentado (29/11/2026)
+- **Recusados:**
+  - 3 modelos: painel em blocos, caderno com post-its e revista;
+  - topo com a marca;
+  - fila de dias da semana;
+  - fundos lima, azul e tinta;
+  - as 3 direções da pesquisa de design: Capa do Dia, Assinatura e Anel do Dia.
+- **Aprovados pelo dono:**
+  - a caixa azul "Continue de onde parou" (Pitágoras);
+  - a ideia "Hoje é dia de <matéria>";
+  - dar valor ao nome Aprendice;
+  - sem botões de matéria;
+  - sem quadriculado, que fica só nas telas de estudo.
+- **Próximo passo:** uma referência visual do dono, como a dos flashcards.
+
 ## Já feito antes deste plano (29/11/2026)
 - Reflexo no vidro nas capas das matérias (aprovado e publicado).
