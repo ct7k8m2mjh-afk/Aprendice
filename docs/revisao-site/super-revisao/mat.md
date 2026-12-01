@@ -23,8 +23,9 @@ conteúdo. Crítico de tela por conteúdo.
 | M02.3 | 64 | 59 | 23 | 0 |
 | M02.4 | 64 | 59 | 19 | 0 |
 | M02.5 | 41 | 38 | 17 | 0 |
+| M03.1 | 300 | 283 | 103 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) e todo o tema M02 (M02.1 a M02.5). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5) e M03.1 (137 questões). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Tela (crítico por conteúdo)
@@ -47,5 +48,5 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
 
-## CONTINUAR DE: M03.1 (lotes 1–3 em andamento; o conteúdo tem 137 questões em 10 lotes)
-Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça M03.1 desde o `sr.py lote`.
+## CONTINUAR DE: M03.2 (lotes 1–3 em andamento; 52 questões em 4 lotes)
+Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça M03.2 desde o `sr.py lote`.
