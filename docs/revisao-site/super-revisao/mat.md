@@ -13,11 +13,18 @@ conteúdo. Crítico de tela por conteúdo.
 
 | Conteúdo | Achados | Corrigidos | Questões corrigidas | Gabarito checado |
 |---|---|---|---|---|
-| M01.1 | 31 | 29 | 15 | 0 |
+| M01.1 | 32 | 30 | 15 | 0 |
 | M01.2 | 58 | 52 | 21 | 2 |
 | M01.3 | 67 | 65 | 18 | 1 |
+| M01.4 | 91 | 88 | 31 | 0 |
+| M01.5 | 32 | 27 | 12 | 0 |
+| M02.1 | 98 | 90 | 34 | 2 |
+| M02.2 | 127 | 113 | 48 | 2 |
+| M02.3 | 64 | 59 | 23 | 0 |
+| M02.4 | 64 | 59 | 19 | 0 |
+| M02.5 | 41 | 38 | 17 | 0 |
 
-Conteúdos completos e no ramo: M01.1 (20 questões), M01.2 (26), M01.3 (21). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) e todo o tema M02 (M02.1 a M02.5). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Tela (crítico por conteúdo)
@@ -40,7 +47,5 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
 
-## CONTINUAR DE: M01.4
-Em andamento (arquivos em `trabalho/`, fora do git): M01.4 lotes 1–3 (patches prontos, conferência do professor novo
-pendente; lote 1 com 1 item a refazer), M01.5 lote 1 (falta o professor) e lote 2 (patch pronto, falta conferência).
-Se os arquivos de `trabalho/` sumirem, refaça M01.4 e M01.5 desde o `sr.py lote`.
+## CONTINUAR DE: M03.1 (lotes 1–3 em andamento; o conteúdo tem 137 questões em 10 lotes)
+Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça M03.1 desde o `sr.py lote`.
