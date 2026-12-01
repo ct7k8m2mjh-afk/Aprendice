@@ -125,9 +125,13 @@ def cmd_subs(m):
     print('total', tot)
 
 
+def revisadas_f(m):
+    return os.path.join(RAIZ, 'docs', 'revisao-site', 'super-revisao', f'{m}-revisadas.json')
+
+
 def ja_em_lote(m, sub):
-    """ids que já estão em algum lote de trabalho do conteúdo (revisados ou em revisão)."""
-    ids = set()
+    """ids já revisados (arquivo versionado <m>-revisadas.json) ou em algum lote de trabalho do conteúdo."""
+    ids = set(ler(revisadas_f(m), {}).get(sub, []))
     for f in glob.glob(os.path.join(TRAB, f'{m}-{sub}-*.json')):
         b = os.path.basename(f)[len(f'{m}-{sub}-'):-5]
         if b.isdigit():
@@ -272,6 +276,11 @@ def cmd_registra(lote):
         for x in out:
             h.write(json.dumps(x, ensure_ascii=False) + '\n')
     print(lote, len(out), 'achados registrados')
+    # lote gravado: as questões entram na lista versionada de revisadas (retomada em outro contêiner)
+    rv = ler(revisadas_f(m), {})
+    ids = [e['id'] for e in ler(base + '.json', [])]
+    rv[sub] = sorted(set(rv.get(sub, [])) | set(ids))
+    gravar(revisadas_f(m), rv)
 
 
 def cmd_final(lote):
