@@ -39,16 +39,23 @@ export function Gosto({ m, id, tipo, mod }: { m: MateriaId; id: string; tipo?: s
 }
 
 export function BotoesNota({ aoNotar, sugestao, rec }: { aoNotar: (n: Nota) => void; sugestao?: Nota | null; rec?: Parameters<typeof quandoVolta>[0] }) {
+  // teclas 1, 2 e 3 só levam o foco ao botão (Errei, Quase, Acertei); quem confirma é o aluno, com Enter ou clique.
+  // Antes a tecla já gravava a nota e pulava o cartão sem o aluno escolher (dono, 01/12).
+  const grupo = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement)?.tagName === 'INPUT' || (e.target as HTMLElement)?.tagName === 'TEXTAREA') return;
-      if (e.key === '1') aoNotar('e'); else if (e.key === '2') aoNotar('q'); else if (e.key === '3') aoNotar('a');
+      const alvo = e.target as HTMLElement;
+      if (alvo?.tagName === 'INPUT' || alvo?.tagName === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const n = ({ '1': 'e', '2': 'q', '3': 'a' } as Record<string, Nota>)[e.key];
+      if (!n) return;
+      e.preventDefault();
+      grupo.current?.querySelector<HTMLButtonElement>(`.nota.n-${n}`)?.focus();
     };
     addEventListener('keydown', f);
     return () => removeEventListener('keydown', f);
-  }, [aoNotar]);
+  }, []);
   return (
-    <div className="notas" role="group" aria-label="Como foi">
+    <div className="notas" role="group" aria-label="Como foi" ref={grupo}>
       <span className="fraco">Como foi?</span>
       {([['e', 'Errei', 1], ['q', 'Quase', 2], ['a', 'Acertei', 3]] as [Nota, string, number][]).map(([n, t, k]) => (
         <button key={n} className={'nota n-' + n + (sugestao === n ? ' sugerida' : '')} onClick={() => aoNotar(n)}>
