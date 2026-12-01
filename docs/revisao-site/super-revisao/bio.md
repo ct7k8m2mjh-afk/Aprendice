@@ -26,6 +26,7 @@ CONTINUAR DE: B03.3 (professor e aluno feitos; falta corretor), B03.4 em diante.
 | B02.5 | 26 | 2 | 15 | 2/11 | P05c39044 |
 | B03.1 | 9 | 1 | 6 | 0/4 | — |
 | B03.2 | 13 | 1 | 8 | 0/6 | — |
+| B03.3 | 27 | 2 | 39 | 10/36 | — |
 | B01.2 | 8 | 1 | 8 | 1/3 | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
