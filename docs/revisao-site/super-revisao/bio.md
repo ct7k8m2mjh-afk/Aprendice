@@ -28,6 +28,7 @@ CONTINUAR DE: B03.3 (professor e aluno feitos; falta corretor), B03.4 em diante.
 | B03.2 | 13 | 1 | 8 | 0/6 | — |
 | B03.3 | 27 | 2 | 39 | 10/36 | — |
 | B03.4 | 28 | 2 | 50 | 1/21 | — |
+| B03.5 | 40 | 3 | 27 | 2/5 | Pf50ed6de |
 | B01.2 | 8 | 1 | 8 | 1/3 | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
@@ -37,6 +38,8 @@ CONTINUAR DE: B03.3 (professor e aluno feitos; falta corretor), B03.4 em diante.
 - B01 (23/11): 12 questões (2 por conteúdo) em 390/1280 px, claro/escuro (48 passadas), resposta errada + animação até o fim + "outras erradas"; escada, tema, flashcards, revisão geral, slides, essencial. Nenhum problema (bio-B01.tela.json vazio).
 
 ## Gabaritos para a coordenação (anular / errata)
+- P19380d83 (B03.5): asserção I traz NAD+ onde o certo é NADP+; a banca julgou a I pelo conteúdo (V). Lida à letra, a I é falsa e a resposta seria D. Resolução explica o critério da banca; decidir se anula (trabalho/bio-B03.5-3.gabarito.json).
+- Pf50ed6de (UFPR 2024 q29, B03.5): oficial C mantida após recurso pela D; D defensável. Resolução explica o critério da banca.
 
 ## Para a coordenação (possível dupla resposta)
 - P05c39044 (URCA 2024.2 q46, B02.5): oficial D mantida (gabarito corrigido, não anulada); a B também é defensável. Recursos de urca.br não acessíveis desta sessão; explicado no alerta.
@@ -44,6 +47,7 @@ CONTINUAR DE: B03.3 (professor e aluno feitos; falta corretor), B03.4 em diante.
 - Pe8aa4f48 (PUC-Campinas 2025): oficial B mantida; a D também tem base fisiológica (CFTR abre com ATP, cloreto a favor do gradiente). Sem errata/anulação na web; explicado no alerta. Avaliar se é caso de anular.
 
 ## Texto da questão para a coordenação (DADO)
+- DADO P03983371 e P523fcc3e (B03.5): ver trabalho/bio-B03.5-2.dados.json e bio-B03.5-3.dados.json.
 - DADO B03.4 (ver trabalho/bio-B03.4-{1,2}.dados.json): P4cb3286 ("micro- -organismos"; "05" no fim da E), Pca55b5f5 (linha repetida; "07" no fim da E), Pc226b9ab (texto de apoio colado na E), P3e631920 (alternativas dentro do enunciado, sobras de OCR).
 - DADO P97ede54c (B02.5): alternativa D veio "hemoglobina 36".
 - DADO P05c39044 (B02.5): acentos e hifenização quebrados no texto e nas alternativas.
