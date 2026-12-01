@@ -7,10 +7,14 @@ Achados: `por-achados.jsonl` (uma linha por achado). Arquivos de trabalho (fora 
 Total: 4.987 questões com resolução em 57 conteúdos (P01.1 … P12.5), na ordem de `sr3.py subs por`;
 dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
 
-CONTINUAR DE: P01.1 — lotes 1–8 gravados; 9–12 com correções prontas (falta professor novo → final → aplica);
-13–15 com professor e aluno prontos (falta corretor); 16–17 abertos (falta professor e aluno); crítico de tela
-de P01.1 por fazer. Lote sem `.final.json` ainda não foi gravado: refazer a partir do arquivo que faltar.
-Regra da coordenação (23/11, 8h20): no máximo 4 agentes ao mesmo tempo; ALUNO e CRÍTICO DE TELA com model "sonnet".
+CONTINUAR DE: P01.2 (lotes 1–10 gravados = 150 questões; 11 e 12 com professor e aluno prontos em `trabalho/`, falta
+corretor → professor novo). Questões já revistas: `por-revisadas.json` (versionado; `sr3.py lote por <sub> 0` monta o próximo
+lote só com questões fora dessa lista, então serve em qualquer contêiner). Lotes de trabalho, se o contêiner for o
+mesmo: `trabalho/por-P01.2-*` (lote sem `.final.json` ainda não foi gravado). P01.1 ganhou 8 questões novas em 27/11
+(provas novas do Drive): fazer um lote 18 de P01.1 (`sr3.py lote por P01.1 0`).
+Roteiro de orquestração: `orquestrador-sr3.md` (a sessão principal orquestra; subagente não tem a ferramenta Agent).
+Regras da coordenação: no máximo 4 agentes ao mesmo tempo (3 + a sessão); ALUNO e CRÍTICO DE TELA com model "sonnet";
+cada agente pode pegar 2 lotes.
 
 Fluxo de cada lote (`sr3.py`): `lote` → professor (`.professor.json`) + aluno em 2 etapas (`.aluno-1/2.json`) →
 corretor (`.correcoes.json`, `.rejeitados.json`, `.dados.json`, `.gabarito.json`) → `aplica --seco` → professor novo
@@ -20,7 +24,7 @@ corretor (`.correcoes.json`, `.rejeitados.json`, `.dados.json`, `.gabarito.json`
 | Conteúdo | Questões | Lotes feitos | Corrigidas | Achados (erro/clareza) | Crítico de tela |
 |---|---|---|---|---|---|
 | P01.1 | 245 | 1–15 de 17 | 465 correções | ver jsonl | feito (ver acima) |
-| P01.2 | 907 | 1 de 61 | 12 | ver jsonl | — |
+| P01.2 | 947 | ver por-revisadas.json | ver jsonl | ver jsonl | — |
 
 ## Gabaritos para a coordenação (anular / errata)
 
@@ -33,6 +37,9 @@ corretor (`.correcoes.json`, `.rejeitados.json`, `.dados.json`, `.gabarito.json`
 - Transcrições com lixo (Pd557d698 acentos "N˜ao", P85033ae6, P8532034b, P224be698 vazia, P9d77bf0a/P4f117446 com outra
   coluna, P7ea629d0 versos juntados): o aluno vê o PRINT; o defeito só aparece em "Ver em texto (leitor de tela, busca)".
   Lista completa: `por-achados.jsonl`, papel "dados".
+- P474a411a (questão de Inglês classificada em Português, P01.2; texto-base só na q15 da prova): reclassificar para
+  Inglês e resolver o texto-base. P8588adac, P451e53d4, Pebd38424, Pda52244a, Pea8b781c: transcrição ilegível ou com
+  crédito de figura colado na alternativa (o aluno vê o print; o defeito aparece em "Ver em texto").
 - Erros da própria prova (só registro): P45441d7f legenda dá Rembrandt 1682 (é 1632); P476d1428 fonte dá o "Pequeno
   Manual Antirracista" como 2009 (é 2019).
 
