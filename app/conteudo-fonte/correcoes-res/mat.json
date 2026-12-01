@@ -4478,5 +4478,211 @@
    "chave": "A taxa de 8 % vale só para os 8 000 de 15 anos ou mais; some as 250 crianças e divida por 10 000.",
    "cuidado": "Duas bases na mesma questão: 8 000 para a taxa e 10 000 para a resposta. As 250 crianças somam, não subtraem."
   }
+ },
+ "425a7ba1": {
+  "antes": {
+   "texto": "São duas tentativas e, portanto, duas levas de aprovados. Na primeira passam 65 % de todos os alunos. Na segunda passam 80 % apenas dos que ficaram, que são os 35 % restantes, e 80 % de 35 % se calcula multiplicando as duas taxas. Somando as duas levas sai a taxa total de aprovação, e é ela que corresponde aos 651 alunos.",
+   "formulas": [
+    "parte = taxa × total",
+    "80 % de 35 % = 0,80 × 0,35 = 0,28 = 28 %",
+    "não aprovados = total − aprovados"
+   ],
+   "simbolos": [
+    [
+     "x",
+     "letra escolhida para o total de alunos da autoescola"
+    ],
+    [
+     "%",
+     "por cento: quantos de cada 100; 65 % = 0,65"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escreva a primeira leva de aprovados",
+    "conta": "0,65 × x = 0,65x",
+    "porque": "65 % de todos os alunos passaram na primeira tentativa, e porcentagem de um total é multiplicação pela taxa em decimal.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Veja quem sobrou para a segunda tentativa",
+    "conta": "não passaram na 1.ª tentativa: 100 % − 65 % = 35 % de x = 0,35x",
+    "porque": "Quem não passou é o complemento dos 65 %. Esse grupo é a base sobre a qual os 80 % da segunda tentativa serão calculados.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule a segunda leva de aprovados",
+    "conta": "0,80 × 0,35x = 0,28x",
+    "porque": "80 % de um grupo que já é 35 % do total valem 0,80 × 0,35 = 0,28 do total. Ou seja, 28 % de todos os alunos passaram na segunda tentativa.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte as duas levas e use o 651",
+    "conta": "0,65x + 0,28x = 651 → 0,93x = 651 → x = 651/0,93 = 700",
+    "porque": "Os aprovados nas duas tentativas são 93% do total, e o enunciado diz que são 651. O 0,93 que multiplica x passa dividindo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache os não aprovados",
+    "conta": "700 − 651 = 49",
+    "porque": "Depois das duas tentativas cada aluno está aprovado ou não, então os não aprovados são o que falta para o total. Conferindo pela taxa: 100 % − 93 % = 7 %, e 0,07 × 700 = 49.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 49 alunos não aprovados",
+  "checagem": "Monte a tabela com 700 alunos: 65 % de 700 = 455 passaram na primeira tentativa; sobraram 245; 80 % de 245 = 196 passaram na segunda; 455 + 196 = 651, igual ao enunciado; e os que ficaram são 245 − 196 = 49.",
+  "erradas": {
+   "B": "Com 99 não aprovados, a turma teria 651 + 99 = 750 alunos. Mas 93 % de 750 = 697,5 aprovados, não 651.",
+   "C": "Com 149 não aprovados, a turma teria 651 + 149 = 800 alunos. Mas 93 % de 800 = 744 aprovados, não 651.",
+   "D": "Com 199 não aprovados, a turma teria 651 + 199 = 850 alunos. Mas 93 % de 850 = 790,5 aprovados, não 651.",
+   "E": "249 não confere: a turma teria 651 + 249 = 900 alunos, e 93% de 900 = 837 aprovados, não 651."
+  },
+  "armadilha": "Os 80 % da segunda tentativa incidem sobre os 35 % que reprovaram, não sobre a turma toda: a taxa total de aprovação é 65 % + 28 % = 93 %, e não 65 % + 80 %.",
+  "essencial": {
+   "pede": "Quantos alunos ficaram sem aprovação depois das duas tentativas, sabendo que 651 foram aprovados.",
+   "chave": "Aprovados = 0,65x + 0,80 × 0,35x = 0,93x = 651; o total x vem daí.",
+   "cuidado": "Os 80 % incidem sobre os 35 % que reprovaram, e não sobre a turma toda; a taxa total é 65 % + 28 %."
+  }
+ },
+ "7196b27b": {
+  "antes": {
+   "texto": "A tabela traz quanto cada candidato teve do TOTAL de votos, e nesse total estão também os brancos e nulos. A regra da eleição, porém, fala em votos VÁLIDOS, que são só os destinados a candidatos ou partidos. Então é preciso trocar a base da porcentagem: somar o que os quatro candidatos tiveram, porque essa soma é o total de votos válidos, e recalcular a fatia de cada um em relação a ela.",
+   "formulas": [
+    "votos válidos = soma dos percentuais dos quatro candidatos",
+    "percentual nos válidos = percentual do total ÷ percentual de válidos",
+    "vitória no 1.º turno: mais de 50 % dos válidos"
+   ],
+   "simbolos": [
+    [
+     "%",
+     "por cento"
+    ],
+    [
+     "1.º turno",
+     "primeira rodada da eleição"
+    ],
+    [
+     "votos válidos",
+     "votos para candidatos ou partidos; brancos e nulos não entram"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Some os quatro candidatos",
+    "conta": "20,3 + 15,5 + 32,2 + 2,0 = 70,0 % do total",
+    "porque": "Esses 70 % são os votos válidos. Os 30 % que faltam para 100 % são brancos e nulos, que a regra do enunciado manda deixar de fora.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule C entre os válidos",
+    "conta": "32,2/70 = 0,46 → 46 % dos válidos",
+    "porque": "Agora o inteiro são os 70 % válidos: divida a fatia de C por 70. C é o mais votado, então é dele que depende haver 2.º turno.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Compare com o critério da regra",
+    "conta": "46 % é menor que 50 %",
+    "porque": "Para vencer no 1.º turno é preciso MAIS de 50 % dos válidos. Com 46 % não há vitória, logo C vai ao 2.º turno.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Confira o segundo colocado",
+    "conta": "20,3/70 = 0,29 → 29 % dos válidos",
+    "porque": "A, o segundo mais votado, tem 29 % dos válidos; esse valor não está em D nem em E.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Conclua",
+    "conta": "C vai ao 2.º turno com 46 % dos válidos → alternativa C",
+    "porque": "Só a C junta o 2.º turno de C com os 46 %.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — o candidato C disputará o 2.º turno e teve 46 % dos votos válidos",
+  "checagem": "Converta os quatro e veja se fecham 100 % dos válidos: 20,3 ÷ 70 = 29 %, 15,5 ÷ 70 = 22,1 %, 32,2 ÷ 70 = 46 % e 2,0 ÷ 70 = 2,9 %. Somando: 29 + 22,1 + 46 + 2,9 = 100 %. Fechou, sinal de que a troca de base foi feita certo.",
+  "erradas": {
+   "A": "52 % não confere: com a base certa, os válidos são 70 % dos votos e C tem 32,2/70 = 46 % deles, abaixo dos 50 % exigidos para vencer no 1.º turno.",
+   "B": "Confunde a fatia do candidato com o total de votos válidos: os 70 % são a soma dos quatro candidatos, não o resultado de C. A fatia de C é 32,2/70 = 46 %.",
+   "D": "Acerta que o candidato A vai ao 2.º turno, mas copia o 32,2 %, que é a linha do candidato C. Nos votos válidos, A tem 20,3/70 = 29 %.",
+   "E": "25 % não confere: os válidos somam 20,3 + 15,5 + 32,2 + 2,0 = 70 % dos votos, e A tem 20,3/70 = 29 % deles."
+  },
+  "armadilha": "Os 32,2 % da tabela são do total de votos, com brancos e nulos; o critério de vitória usa só os votos válidos, que somam 70 %. Entre os válidos, C tem 46 %.",
+  "essencial": {
+   "pede": "A conclusão correta sobre o 1.º turno e o percentual de votos válidos de um candidato.",
+   "chave": "Votos válidos = soma dos quatro = 70 % do total; C tem 32,2 ÷ 70 = 46 % deles, menos que 50 %, então há 2.º turno.",
+   "cuidado": "Não use 32,2 % nem 20,3 % como percentual: é preciso trocar a base para os 70 % válidos."
+  }
+ },
+ "e9da05d6": {
+  "antes": {
+   "texto": "Quando dois valores são descritos como porcentagem de um terceiro, é esse terceiro que deve virar a incógnita x. Porcentagem funciona como multiplicador: 62 % de x é 0,62 × x. Com os três salários escritos em função do mesmo x, a soma dada no enunciado se transforma numa equação com uma única letra. O salário do homem branco é 100 % dele mesmo, ou seja, entra como 1 × x.",
+   "formulas": [
+    "62 % de x = 0,62 × x",
+    "x + 0,62x + 0,57x = 4 380",
+    "somando os coeficientes: 1 + 0,62 + 0,57 = 2,19"
+   ],
+   "simbolos": [
+    [
+     "x",
+     "o salário do homem branco, que é a referência das duas porcentagens"
+    ],
+    [
+     "R$",
+     "reais"
+    ],
+    [
+     "0,62",
+     "o mesmo que 62 %, escrito como decimal para poder multiplicar"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escolha a incógnita certa",
+    "conta": "x = salário do homem branco",
+    "porque": "As duas porcentagens do enunciado são calculadas sobre o salário do homem branco. Com ele como x, os outros dois salários saem direto.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Escreva os outros dois salários",
+    "conta": "mulher = 0,62x e homem negro = 0,57x",
+    "porque": "62 % de x é 0,62 × x e 57 % de x é 0,57 × x. Porcentagem vira multiplicador dividindo por 100.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte a equação da soma",
+    "conta": "x + 0,62x + 0,57x = 4 380 → 2,19x = 4 380",
+    "porque": "Os três salários somam R$ 4.380,00. Todos os termos têm x, então somam-se os números que o multiplicam: 1 + 0,62 + 0,57 = 2,19.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole o x",
+    "conta": "x = 4 380/2,19 = 2 000",
+    "porque": "O 2,19 que multiplica x passa dividindo: o homem branco recebe R$ 2.000,00.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Volte para o que foi pedido",
+    "conta": "mulher: 0,62 × 2 000 = 1 240 e homem negro: 0,57 × 2 000 = 1 140",
+    "porque": "A pergunta pede o salário da mulher e o do homem negro, nessa ordem. O x da referência não faz parte da resposta.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — R$ 1.240,00 (a mulher) e R$ 1.140,00 (o homem negro)",
+  "checagem": "Some os três salários: 2 000 + 1 240 + 1 140 = 4 380, exatamente o total do enunciado. E confira as porcentagens pelo caminho inverso: 1 240 ÷ 2 000 = 0,62 e 1 140 ÷ 2 000 = 0,57.",
+  "erradas": {
+   "A": "Inverte a ordem dos dois valores pedidos: 1 140 é 0,57 × 2 000, o salário do homem negro, e ainda traz 2 000, que é o do homem branco. A ordem do enunciado é mulher e depois homem negro.",
+   "C": "Acerta a mulher (0,62 × 2 000 = 1 240) e coloca no segundo lugar o salário de referência, 2 000, em vez de 0,57 × 2 000 = 1 140.",
+   "D": "Encontra x = 2 000 e entrega esse valor como se fosse o salário da mulher. O 2 000 é do homem branco; a mulher recebe 62 % disso.",
+   "E": "E traz o homem branco e a mulher (2 000 e 1 240), não a mulher e o homem negro: 2 000 é o x, salário do homem branco."
+  },
+  "armadilha": "O valor que a equação entrega primeiro, x = 2 000, não é resposta de nada: é só a referência. Quatro das cinco alternativas trazem 2 000 justamente para capturar quem para na primeira conta.",
+  "essencial": {
+   "pede": "Os salários da mulher e do homem negro, nessa ordem, dados a soma e as porcentagens do homem branco.",
+   "chave": "Com x = salário do homem branco: x + 0,62x + 0,57x = 4 380, logo x = 2 000.",
+   "cuidado": "x = 2 000 é só a referência, não é resposta; a pergunta é mulher e depois homem negro."
+  }
  }
 }
