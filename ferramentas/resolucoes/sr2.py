@@ -8,6 +8,10 @@ Lotes, correções e aplicação: ferramentas/resolucoes/sr3.py (mesmo formato).
       <lote>.professor.json, .aluno-2.json, .correcoes.json, .conferencia.json, .rejeitados.json, .gabarito.json
       e acrescenta uma linha por achado em docs/revisao-site/super-revisao/<m>-achados.jsonl.
       Imprime a linha da tabela do <m>.md (questões, campos corrigidos, erro/clareza, gabarito suspeito).
+
+  python3 ferramentas/resolucoes/sr2.py novas <m> <sub> [<sub> ...]
+      questões que entraram nesses conteúdos depois da revisão (não estão em nenhum lote de trabalho/) e monta com elas
+      o lote <m>-complemento-<k>.json (formato do sr3.py lote, até 15 por lote).
 """
 import json
 import os
@@ -65,9 +69,41 @@ def registra(m, lotes):
     print(f'| {lotes[0].split("-")[1]} | {nq} | {len(lotes)} | {ncor} | {erro}/{clar} | {", ".join(susp) or "—"} |')
 
 
+def novas(m, subs):
+    import glob
+    import sr3
+    vistos = set()
+    for f in glob.glob(os.path.join(TRAB, f'{m}-*.json')):
+        if f.count('.') == 2 and not f.endswith(('professor.json',)):
+            try:
+                vistos |= {q['id'] for q in json.load(open(f, encoding='utf-8')) if isinstance(q, dict) and 'id' in q}
+            except (json.JSONDecodeError, TypeError):
+                pass
+    d, res = sr3.por_sub(m)
+    ids = [q for s in subs for q in d.get(s, []) if q['id'] not in vistos]
+    n = 0
+    k = 1
+    while os.path.exists(os.path.join(TRAB, f'{m}-complemento-{k}.json')):
+        k += 1
+    for i in range(0, len(ids), 15):
+        parte = ids[i:i + 15]
+        sr3.por_sub = (lambda p: (lambda mm: ({'complemento': p}, res)))(parte)
+        sr3.cmd_lote(m, 'complemento', 1, 15)
+        os.replace(os.path.join(TRAB, f'{m}-complemento-1.json'), os.path.join(TRAB, f'{m}-complemento-{k}.json'))
+        for suf in ('aluno-questoes', 'aluno-correcao'):
+            os.replace(os.path.join(TRAB, f'{m}-complemento-1.{suf}.json'), os.path.join(TRAB, f'{m}-complemento-{k}.{suf}.json'))
+        print(f'{m}-complemento-{k}:', ' '.join(q['id'] + '(' + q['sub'] + ')' for q in parte))
+        k += 1
+        n += len(parte)
+    print('novas:', n)
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) >= 3 and a[0] == 'registra':
         registra(a[1], a[2:])
+    elif len(a) >= 3 and a[0] == 'novas':
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        novas(a[1], a[2:])
     else:
         sys.exit(__doc__)
