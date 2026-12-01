@@ -70,3 +70,17 @@ As propostas foram montadas sobre o site local, sem gravar no ramo. Cada uma só
 5. **Revisão:** Revisão geral em destaque na cor da marca, com menos texto.
 6. **Desempenho:** a tela vazia vira um convite com um exemplo do que vai aparecer.
 7. **Início:** aguarda uma referência visual do dono.
+
+## Página de decisões (01/12/2026)
+- Tudo o que espera o dono foi reunido em uma página: https://claude.ai/artifact/TKHzCwXZwCuRy6s66z74Jm
+  - os 10 modelos de Início;
+  - as 6 propostas pendentes;
+  - o que é o Aprendice e como funciona;
+  - a pesquisa com estudantes e de marketing;
+  - as datas das provas.
+- **Pedidos novos do dono para o Início:**
+  - a prova escolhida no cadastro em destaque, com "Treinar só <prova>";
+  - as outras provas embaixo, como opções;
+  - simulados da prova;
+  - data da prova "prevista" até o edital sair;
+  - resumo de desempenho no Início. A aba Desempenho pode deixar de existir.
