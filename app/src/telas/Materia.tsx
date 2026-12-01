@@ -20,6 +20,10 @@ import { useIndiceRevisao } from '../dados/revisao';
 import { composicaoRodada, descreveTreino } from '../logica/rodadaTreino';
 import { AtalhosGeral } from './RevisaoGeral';
 
+/** prioridade de rede da arte da capa. O React 18 não conhece `fetchPriority` (avisa no console): vai o atributo HTML
+ * em minúsculas, que o navegador entende igual (super revisão, 01/12/2026). */
+const FETCH_ALTA = { fetchpriority: 'high' } as Record<string, string>;
+
 export function ListaMaterias() {
   useTitulo('Matérias');
   return (
@@ -65,7 +69,7 @@ export function CapaMateria({ m, nome, sub, children }: { m: MateriaId; nome: st
     <div className="capa-mat-env">
       <header className={'capa-mat' + (url && cx ? ' com-arte' : '')} style={vars}>
         <CabMateria m={m} nome={nome} sub={sub}>{children}</CabMateria>
-        {url && cx && <img className="cm-arte" src={url} alt="" decoding="async" fetchPriority="high" />}
+        {url && cx && <img className="cm-arte" src={url} alt="" decoding="async" {...FETCH_ALTA} />}
       </header>
     </div>
   );

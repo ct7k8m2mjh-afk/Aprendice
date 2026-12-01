@@ -36,6 +36,7 @@ CONTINUAR DE: B03.3 (professor e aluno feitos; falta corretor), B03.4 em diante.
 
 ## Crítico de tela por tema
 - B01 (23/11): 12 questões (2 por conteúdo) em 390/1280 px, claro/escuro (48 passadas), resposta errada + animação até o fim + "outras erradas"; escada, tema, flashcards, revisão geral, slides, essencial. Nenhum problema (bio-B01.tela.json vazio).
+- B02 (01/12): 11 questões em 390/1280, claro/escuro; P96f3a9da com fração empilhada. Único achado (código, site todo): aviso do React "does not recognize the fetchPriority prop" na capa da matéria (Materia.tsx) → corrigido com o atributo `fetchpriority` e teste `semAvisoReact.test.ts`.
 
 ## Gabaritos para a coordenação (anular / errata)
 - P19380d83 (B03.5): asserção I traz NAD+ onde o certo é NADP+; a banca julgou a I pelo conteúdo (V). Lida à letra, a I é falsa e a resposta seria D. Resolução explica o critério da banca; decidir se anula (trabalho/bio-B03.5-3.gabarito.json).
