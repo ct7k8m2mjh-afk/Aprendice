@@ -65,7 +65,9 @@ Leia `.claude/skills/resolucao-exercicios/SKILL.md`, o guia da matéria, `<lote>
    decida se é real. Se for, escreva a correção. Regras: questão de prova (enunciado, gabarito, ids) não muda; letra
    oficial não muda; fração sempre `a/b`; sem emoji; palavras proibidas "provavelmente|talvez|chute|distrator";
    toda conta refeita em python; `erradas` com o texto real da alternativa ("X sai de …" com a conta ou "X não confere"
-   com o teste); `conta` de cálculo com a transformação (antes → depois). PROIBIDO INFLAR: texto só cresce se faltava
+   com o teste); `conta` de cálculo com a transformação (antes → depois). Duas contas independentes no mesmo passo
+   separam-se com " | " (o motor põe cada uma numa linha), nunca com "→" (que o motor lê como uma virando a outra)
+   nem com "e". PROIBIDO INFLAR: texto só cresce se faltava
    um passo de que o aluno precisou; encurtar vale.
 2. Grave `<lote>.patch.json` no formato do `sr.py aplica`: `{"<id>": {"erradas.C": "texto novo", "passos.2": {"faz":
    "...", "conta": "...", "porque": "...", "tipo": "calcular"}, "armadilha": "..."}}` (campo inteiro ou item
