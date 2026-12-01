@@ -30,6 +30,7 @@ CONTINUAR DE: tema B03 completo (falta crítico de tela B03); B04.1 (conferênci
 | B03.4 | 28 | 2 | 50 | 1/21 | — |
 | B03.5 | 40 | 3 | 27 | 2/5 | Pf50ed6de |
 | B03.6 | 22 | 2 | 50 | 29/16 | — |
+| B04.1 | 21 | 2 | 30 | 2/25 | — |
 | B01.2 | 8 | 1 | 8 | 1/3 | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
