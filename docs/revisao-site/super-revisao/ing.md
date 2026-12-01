@@ -18,7 +18,7 @@ Site local para conferir: o build de `app/public/conteudo/ing` foi baixado do si
 as resoluções corrigidas foram reconstruídas das fontes com a mesma regra do `converte.py` (`provas_fonte`); as
 demais 2.499 resoluções reconstruídas saíram idênticas ao site, o que confirma a regra.
 
-CONTINUAR DE: I01.3 parte 2 (próximas 30 do lote fraco); depois o resto do lote fraco de I01.3 (410), I01.4, I02.1, I03.2… (lista na seção "O lote fraco"); em I01.1 e I01.2, revisar a fundo as questões que não são do lote fraco
+CONTINUAR DE: I01.3 parte 3 (próximas 30 do lote fraco); depois o resto do lote fraco de I01.3 (410), I01.4, I02.1, I03.2… (lista na seção "O lote fraco"); em I01.1 e I01.2, revisar a fundo as questões que não são do lote fraco
 
 Conferência independente das 69 correções: 69 conferidas por um professor de Inglês em agente separado (23/11/2026), cada questão resolvida antes de ler a resolução, citações conferidas contra o texto e o print; 66 aprovadas sem mudança e 3 com ajuste pontual (P52c1bebc: “legalidade” → “legitimidade”; Pfafb4765: C e D falham em Maathai, e não “valem só para Pureza”, já que o texto de Phoebe também é de mãe defendendo a filha; P4f17b57a: nem todos os quadros do infográfico são de carreira). Nenhuma correção piorou a resolução anterior. Registro em `ing-achados.jsonl` (papel "professor-conferencia").
 
@@ -29,6 +29,7 @@ Conferência independente das 69 correções: 69 conferidas por um professor de 
 | I01.1 | 132 | 4 lotes completos (q 1–60) + as 33 resoluções do lote fraco nas q 61–132 | 56 (+2 da mesma prova em I01.5 e I02.1) | 0/82 | P0fea2fcf, Pf3356411, Pf0fcfc0b, Pdfb39a5b, P2364d7a9, Pca03e7e4, P6a5f762c, P1333ff78, P7d723474: sem rolagem lateral, sem erro no console; achado de texto-base (abaixo) |
 | I01.2 | 78 | as 20 resoluções do lote fraco (6 do ENEM já feitas no lote ENEM) | 15 | 0/28 | Pceb4d43b, P8d782e90: sem rolagem lateral, sem erro no console |
 | I01.3 (parte 1) | 30 do lote fraco (`ing-lotes/I01.3-a.*`) | professor + aluno (agentes separados) + conferência por professor novo | 29 (1 sem mudança: Pa123bbc9) | 89 achados de professor e aluno; conferência: 27 aprovadas, 2 ajustadas (P0158ca31: tirado “não há solução médica contra ela”, fato que o texto não diz; P8d52eaa9: C não “inverte o texto”, toma a frase sobre reverter a queda como causa) | P8d52eaa9, P3446a0be, Pf3232f15 em 390 e 1280 px, claro e escuro: sem rolagem lateral, sem erro no console |
+| I01.3 (parte 2) | 30 do lote fraco (`ing-lotes/I01.3-b.*`) | professor + aluno (agentes separados) + conferência por professor novo | 30 | achados de professor e aluno em `ing-achados.jsonl`; conferência: 24 aprovadas, 6 ajustadas (P48e20b1d e P9d12468c: tirado “(veja o alerta)”, que remete a campo que a correção não mostra; P9d12468c: “menos que amigo” → “menos próxima que uma amizade”; Pd2c1ccca: “O autor diz” → “O texto diz”; Pafcb4ebe: o que é phrasal verb e falso cognato passou para o passo, já que `antes.simbolos` não aparece na correção; P6de0b21b e P41165513: tradução de trecho citado) | P9d12468c, Pafcb4ebe, P48e20b1d em 390 e 1280 px, claro e escuro: nada cortado, sem rolagem lateral, sem erro no console |
 
 ## O lote fraco (achado principal de Inglês)
 Nos 4 lotes completos de I01.1 e nos 30 do ENEM, as resoluções com problema foram quase todas de um mesmo lote da
