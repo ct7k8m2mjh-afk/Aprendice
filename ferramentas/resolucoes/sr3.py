@@ -4,7 +4,8 @@
 Antes: `cd app && python3 scripts/converte.py` (lê o banco montado em app/public/conteudo, só leitura).
 
   python3 ferramentas/resolucoes/sr3.py subs <m>                 conteúdos na ordem da revisão, com nº de questões
-  python3 ferramentas/resolucoes/sr3.py lote <m> <sub> <k> [N]   lote k (1, 2...) de N questões (padrão 15) do conteúdo:
+  python3 ferramentas/resolucoes/sr3.py lote <m> <sub> <k> [N]   lote k de N questões (padrão 15): as próximas do conteúdo
+                                                                 que ainda não estão em lote nenhum (k = 0: próximo número);
                                                                  grava docs/revisao-site/super-revisao/trabalho/<m>-<sub>-<k>.json
                                                                  (questão, gabarito, print, resolução como o site mostra, fonte)
   python3 ferramentas/resolucoes/sr3.py aplica <correcoes.json>  aplica no arquivo-fonte (app-atual/<m>/res ou
@@ -124,9 +125,31 @@ def cmd_subs(m):
     print('total', tot)
 
 
+def ja_em_lote(m, sub):
+    """ids que já estão em algum lote de trabalho do conteúdo (revisados ou em revisão)."""
+    ids = set()
+    for f in glob.glob(os.path.join(TRAB, f'{m}-{sub}-*.json')):
+        b = os.path.basename(f)[len(f'{m}-{sub}-'):-5]
+        if b.isdigit():
+            ids |= {e['id'] for e in ler(f)}
+    return ids
+
+
 def cmd_lote(m, sub, k, n=15):
+    """k = número do lote. Lote novo pega as próximas n questões do conteúdo que ainda não estão em lote nenhum
+    (o banco cresce: questão nova entra no fim, sem mudar os lotes já feitos). k = 0: o próximo número livre."""
     d, res = por_sub(m)
-    qs = d[sub][(k - 1) * n:k * n]
+    if k == 0:
+        k = 1
+        while os.path.exists(os.path.join(TRAB, f'{m}-{sub}-{k}.json')):
+            k += 1
+    if os.path.exists(os.path.join(TRAB, f'{m}-{sub}-{k}.json')):
+        sys.exit(f'{m}-{sub}-{k} já existe: não refaço (apague o arquivo para remontar)')
+    feitos = ja_em_lote(m, sub)
+    qs = [q for q in d.get(sub, []) if q['id'] not in feitos][:n]
+    if not qs:
+        print(f'{m} {sub}: nenhuma questão fora de lote (conteúdo completo)')
+        return
     ent = []
     for q in qs:
         if q.get('print'):
@@ -170,7 +193,7 @@ def cmd_lote(m, sub, k, n=15):
                                                   for p in r.get('passos', [])],
                     '4_por_que_as_outras_estao_erradas (fechado; abre ao clicar)': r.get('erradas', {})})
     gravar(os.path.join(TRAB, f'{m}-{sub}-{k}.aluno-correcao.json'), cor)
-    print(out, len(ent), 'questões de', len(d[sub]))
+    print(out, len(ent), 'questões;', len(d[sub]) - len(feitos) - len(ent), 'ainda fora de lote no conteúdo')
     sem = [e['id'] for e in ent if not e['fonte']]
     if sem:
         print('SEM FONTE:', sem)

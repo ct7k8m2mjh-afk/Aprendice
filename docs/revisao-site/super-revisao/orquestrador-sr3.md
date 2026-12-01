@@ -1,6 +1,6 @@
 # Orquestrador de conteúdo (SR-3) — roteiro
 
-Quem segue: um agente ORQUESTRADOR que conduz um conteúdo (ou uma faixa de lotes) do começo ao fim, chamando os
+Quem segue: a SESSÃO PRINCIPAL (subagentes não têm a ferramenta Agent; testado em 23/11). O ORQUESTRADOR que conduz um conteúdo (ou uma faixa de lotes) do começo ao fim, chamando os
 outros papéis com a ferramenta Agent. Base: `PROTOCOLO.md` e `instrucoes-agentes.md` (papéis e formatos).
 Repositório: /home/user/Aprendice. Pasta de trabalho: `docs/revisao-site/super-revisao/trabalho/` (fora do git).
 
