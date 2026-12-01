@@ -27,6 +27,7 @@ CONTINUAR DE: B03.3 (professor e aluno feitos; falta corretor), B03.4 em diante.
 | B03.1 | 9 | 1 | 6 | 0/4 | — |
 | B03.2 | 13 | 1 | 8 | 0/6 | — |
 | B03.3 | 27 | 2 | 39 | 10/36 | — |
+| B03.4 | 28 | 2 | 50 | 1/21 | — |
 | B01.2 | 8 | 1 | 8 | 1/3 | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
@@ -43,6 +44,7 @@ CONTINUAR DE: B03.3 (professor e aluno feitos; falta corretor), B03.4 em diante.
 - Pe8aa4f48 (PUC-Campinas 2025): oficial B mantida; a D também tem base fisiológica (CFTR abre com ATP, cloreto a favor do gradiente). Sem errata/anulação na web; explicado no alerta. Avaliar se é caso de anular.
 
 ## Texto da questão para a coordenação (DADO)
+- DADO B03.4 (ver trabalho/bio-B03.4-{1,2}.dados.json): P4cb3286 ("micro- -organismos"; "05" no fim da E), Pca55b5f5 (linha repetida; "07" no fim da E), Pc226b9ab (texto de apoio colado na E), P3e631920 (alternativas dentro do enunciado, sobras de OCR).
 - DADO P97ede54c (B02.5): alternativa D veio "hemoglobina 36".
 - DADO P05c39044 (B02.5): acentos e hifenização quebrados no texto e nas alternativas.
 - DADO P6d033b55 (B02.3): lixo da figura no texto da alternativa D e quebra de linha depois do "I.".
