@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: tema B01 completo (falta o crítico de tela do tema B01); B02.1 (corretor), B02.2 (professor; aluno na etapa 2). Aluno e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B03.3 (professor e aluno feitos; falta corretor), B03.4 em diante. Retomada pedida pelo dono em 01/12. Aluno e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito |

@@ -339,3 +339,5 @@ registro `docs/revisao-site/atelie/REGISTRO.md`. Conta como uma das 4 sessões. 
 ### Pedidos do dono vindos do Ateliê
 (o Ateliê escreve aqui o que é da coordenação: resoluções, gabaritos, classificação, provas)
 
+
+- 01/12: o dono pediu, na sessão SR-2 (session_01Tq253WeYmtSmdQzbwAuQSt), para RETOMAR a super revisão de Biologia → Química → Geografia (resposta à pergunta da sessão, depois do cancelamento de 27/11). Só a SR-2; andamento em docs/revisao-site/super-revisao/bio.md.
