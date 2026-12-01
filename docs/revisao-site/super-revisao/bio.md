@@ -30,7 +30,7 @@ CONTINUAR DE: B03.3 (professor e aluno feitos; falta corretor), B03.4 em diante.
 | B01.2 | 8 | 1 | 8 | 1/3 | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
-`sr2.py novas bio <subs>` monta `bio-complemento-<k>`. Lote 1 (12): B01.1 ×2, B01.3, B01.4 ×2, B01.5 ×2, B02.2 ×2, B02.3, B02.5 ×2. Rodar de novo ao fim da matéria.
+`sr2.py novas bio <subs>` monta `bio-complemento-<k>`. Lote 1 (12): B01.1 ×2, B01.3, B01.4 ×2, B01.5 ×2, B02.2 ×2, B02.3, B02.5 ×2. Lote 1 feito: complemento / 12 / 1 / 8 / 0/2 / —. Rodar de novo ao fim da matéria.
 
 ## Crítico de tela por tema
 - B01 (23/11): 12 questões (2 por conteúdo) em 390/1280 px, claro/escuro (48 passadas), resposta errada + animação até o fim + "outras erradas"; escada, tema, flashcards, revisão geral, slides, essencial. Nenhum problema (bio-B01.tela.json vazio).
