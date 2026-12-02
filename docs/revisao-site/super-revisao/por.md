@@ -78,3 +78,4 @@ Por conteúdo: quantas questões o aluno leigo acertou de primeira (só com a re
 | P01.1 (lote m8) | 15 | 14 | 1 (passou na 2ª tentativa) | 0 |
 | P01.1 (lote m9) | 15 | 15 | 0 | 0 |
 | P01.2 (lote 20) | 15 | 15 | 0 | 0 |
+| P01.1 (lote m10) | 15 | 15 | 0 | 0 |
