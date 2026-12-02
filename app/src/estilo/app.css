@@ -49,6 +49,7 @@
 .lado .rodape { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
 .lado .rodape::before { content: ''; display: block; margin: 0 12px 8px; border-top: 1px solid var(--cartao-borda); } /* separa Configurações do menu */
 /* a onda verde e o pontilhado do rodapé do menu saíram (dono, 02/12/2026) */
+.lado-rolo, .lado .rodape, .lado .marca, .lado .grupo { position: relative; z-index: 1; }
 
 /* dentro de uma matéria (.casca.m-<id>, Casca.tsx) o site inteiro assume a cor dela: menu e abas do celular usam os tons da paleta da matéria no lugar do verde da marca */
 .casca.em-materia { --verde: var(--p); --verde-forte: var(--c); --verde-claro: var(--p); --verde-t: var(--t); --verde-ink: var(--p-ink);
@@ -61,7 +62,7 @@
 /* trilho de ícones: menu recolhido no computador e qualquer tela de 641 a 1180 px */
 .menu-fechado .lado { padding: 14px 8px; }
 .menu-fechado .lado .marca { justify-content: center; padding: 2px 0 14px; }
-.menu-fechado .lado .marca a, .menu-fechado .lado .rotulo, .menu-fechado .lado .grupo, .menu-fechado .lado .seta,
+.menu-fechado .lado .marca a, .menu-fechado .lado .rotulo, .menu-fechado .lado .grupo, .menu-fechado .lado .seta { display: none; }
 .menu-fechado .item-nav { justify-content: center; padding: 10px; }
 @media (max-width: 1180px) {
   .casca, .casca.menu-fechado { grid-template-columns: var(--lado-trilho) minmax(0, 1fr); }
