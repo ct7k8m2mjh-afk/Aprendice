@@ -413,7 +413,7 @@ _LETRA = [
     re.compile(r'(?<![\wÀ-ÿ])([BCD])(?![\wÀ-ÿ])'),
     re.compile(r'(?:(?<=\ba )|(?<=\bda )|(?<=\bna )|(?<=à )|(?<=\be )|(?<=com )|(?<=\bou )|(?<=nem )|(?<=tiva )|(?<=tivas )'
                r'|(?<=letra )|(?<=letras )|(?<=opção )|(?<=gabarito )|(?<=, )|(?<=\( )|(?<=· ))([AE])(?![\wÀ-ÿ])'),
-    re.compile(r'(?<![\wÀ-ÿ])([AE])(?=\s*[✓✗·,.;:)]|\)| e \[\?\]| e [BCD]\b| ' + _VERBO + r'\b)'),
+    re.compile(r'(?<![\wÀ-ÿ])([AE])(?=\s*[✓✗·,.;:)]|\)| e \[[^\]]{1,2}\]| e [BCD]\b| ' + _VERBO + r'\b)'),
     re.compile(r'(?<=\()([AE])(?=\))'),
 ]
 
