@@ -69,6 +69,12 @@ resultado); na 3ª, com o passo visível, as duas passaram sem nova mudança no 
   Dados corrigidos: linhas de conta repetidas (P10df5805, P2c50d86b) e três contas numa linha (P2c50d86b, agora " | ").
   O resto são os casos de motor já listados (unidade repetida como nota, seta pendurada no celular).
 
+## M02.2: pendências do teste do fluxo novo (coordenação, 02/12)
+
+Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na versão de hoje: **29 ainda valiam**
+(corrigidos; professor novo aprovou as 18 questões) e **3 já estavam resolvidos** pela revisão anterior. Questões com
+"falta" corrigida (leigo novo refaz): P8a2e4afb, P68065288, Pb77f6c1a, Pb57bcca8.
+
 ## Dado da questão para a coordenação
 
 - Pd91e2943 (M04.1, urca-2024-2): o texto da alternativa E traz sobra do cabeçalho da página ("42 QUÍMICA - 31 A 45");
