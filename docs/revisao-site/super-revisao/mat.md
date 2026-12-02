@@ -85,6 +85,10 @@ Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na vers
 
 ## Conferências pedidas pela coordenação
 
+- 02/12, auditoria por amostra de M04.3 (3 questões vistas em 390 px): corrigidas e conferidas por professor novo —
+  Ec0c9aa5 (erradas.A: de onde sai o 2 192), P1ca8c20 (erradas.A com o raciocínio de quem marca A; título do passo 4;
+  a origem do 12 é a menos ruim encontrada), P902970aa (a conta termina no que se pede; notas no lugar).
+
 - 02/12: `git diff 4c6d0c991 -- app-atual/mat` sai vazio: o `sr.py` da SR-1 nunca gravou em `app-atual/` (questões
   antigas vão para `app/conteudo-fonte/correcoes-res/mat.json`).
 
