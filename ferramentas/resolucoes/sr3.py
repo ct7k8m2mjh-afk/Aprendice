@@ -221,10 +221,16 @@ def caminho(alvo, campo):
 _ALT = re.compile(r'(^|[.!?:;] |\()A ([A-E])(?=[ ,.:;)])')
 
 
+def _sem_nbsp(o):
+    """compara sem o espaço inseparável posto antes de ✓/✗ (correção em massa de 02/12)"""
+    return json.dumps(o, ensure_ascii=False).replace('\u00a0', ' ').replace('\xa0', ' ').replace('\u00a0', ' ')
+
+
 def norm_alt(o):
     """'A A diz' -> 'A alternativa A diz' (regra da revisão funcional de 02/12)."""
     if isinstance(o, str):
-        return _ALT.sub(lambda m: m.group(1) + 'A alternativa ' + m.group(2), o)
+        o = _ALT.sub(lambda m: m.group(1) + 'A alternativa ' + m.group(2), o)
+        return re.sub(r' ([✓✗])', '\u00a0\\1', o)
     if isinstance(o, list):
         return [norm_alt(x) for x in o]
     if isinstance(o, dict):
@@ -263,7 +269,7 @@ def cmd_aplica(arq):
             raiz = r
         pai, ch = caminho(raiz, c['campo'])
         atual = pai[ch] if (isinstance(pai, list) and ch < len(pai)) or (isinstance(pai, dict) and ch in pai) else None
-        if 'antes' in c and atual != c['antes'] and atual != norm_alt(c['antes']):
+        if 'antes' in c and atual != c['antes'] and atual != norm_alt(c['antes']) and _sem_nbsp(atual) != _sem_nbsp(norm_alt(c['antes'])):
             sys.exit(f'{c["id"]} {c["campo"]}: "antes" não bate com o arquivo.\n  arquivo: {atual!r}\n  antes:   {c["antes"]!r}')
         if c.get('apagar'):
             if isinstance(pai, list):
