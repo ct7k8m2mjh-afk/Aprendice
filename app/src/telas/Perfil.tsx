@@ -44,7 +44,7 @@ export function Perfil() {
         </form>
       </section>
 
-      <section className="bloco secao">
+      <section className="bloco secao" id="provas-alvo">
         <h2 className="sec-tit">Provas-alvo</h2>
         <p className="miolo" style={{ marginBottom: 14 }}>Esta lista orienta o plano do dia, a região das suas questões e o filtro “Minhas provas-alvo” dos simulados.</p>
         <EscolhaProvas valor={p.provasAlvo} aoMudar={(v) => muda({ provasAlvo: v })} />
@@ -146,11 +146,11 @@ function DatasProva() {
   const { hash } = useLocation();
   // depois do scrollTo(0, 0) da casca (que roda depois deste efeito, por ser o pai): sem o atraso o link caía no topo (revisão 02/12)
   useEffect(() => {
-    if (hash !== '#datas-prova') return;
+    if (hash !== '#datas-prova' && hash !== '#provas-alvo') return;
     // desconta a barra fixa do topo (no computador ela cobria o título do bloco) e repete depois que o alinhamento da
     // grade e as entradas animadas assentam a página (a altura acima do bloco muda nesse meio tempo)
     const vai = () => {
-      const el = document.getElementById('datas-prova'); if (!el) return;
+      const el = document.getElementById(hash.slice(1)); if (!el) return;
       const topo = document.querySelector('.topo')?.getBoundingClientRect().height || 0;
       scrollTo({ top: el.getBoundingClientRect().top + scrollY - topo - 16 });
     };
