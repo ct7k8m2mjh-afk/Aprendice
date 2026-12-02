@@ -294,6 +294,11 @@ def cmd_registra(lote):
         out.append({'id': c['id'], 'sub': sub, 'papel': c.get('papel', 'professor'), 'campo': c['campo'],
                     'problema': c.get('motivo', ''), 'correcao': c['novo'] if isinstance(c['novo'], str) else 'lista nova',
                     'status': 'corrigido' if k.get('ok', True) else 'refeito na conferência'})
+    for k in conf.values():
+        if k.get('fora_das_correcoes') and k.get('como_deve_ficar'):
+            out.append({'id': k['id'], 'sub': sub, 'papel': 'professor-novo', 'campo': k['campo'],
+                        'problema': k.get('problema', ''), 'correcao': k['como_deve_ficar'] if isinstance(k['como_deve_ficar'], str) else 'lista nova',
+                        'status': 'corrigido'})
     for r in ler(base + '.rejeitados.json', []):
         out.append({'id': r.get('id', ''), 'sub': sub, 'papel': r.get('papel', ''), 'campo': r.get('campo', ''),
                     'problema': r.get('apontamento', r.get('problema', '')), 'correcao': r.get('motivo', r.get('porque', '')),
@@ -330,6 +335,22 @@ def cmd_final(lote):
             c = dict(c, novo=k['como_deve_ficar'], motivo=c.get('motivo', '') + ' (texto do professor novo)')
             troc += 1
         out.append(c)
+    # o professor novo também pode propor correção fora da lista (`fora_das_correcoes`): entra com o valor atual como `antes`
+    lote_ent = {e['id']: e for e in ler(base.split('.leigo')[0] + '.json', [])}
+    for k in conf.values():
+        if k.get('fora_das_correcoes') and k.get('como_deve_ficar') and k['id'] in lote_ent:
+            e = lote_ent[k['id']]
+            pai, ch = caminho(res_atual(e), k['campo'])
+            c = {'id': k['id'], 'fonte': e['fonte'], 'campo': k['campo'], 'novo': k['como_deve_ficar'],
+                 'motivo': k.get('problema', ''), 'papel': 'professor-novo'}
+            if 'fonte_id' in e:
+                c['fonte_id'] = e['fonte_id']
+            try:
+                c['antes'] = pai[ch]
+            except (KeyError, IndexError, TypeError):
+                pass
+            out.append(c)
+            troc += 1
     gravar(base + '.final.json', out)
     print(lote, len(out), 'correções finais;', troc, 'com o texto do professor novo')
 
