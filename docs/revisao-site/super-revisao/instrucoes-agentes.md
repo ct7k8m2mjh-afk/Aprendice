@@ -102,7 +102,9 @@ mesmo que você consiga seguir adiante (coordenação, 02/12).
 Grave `<lote>.leigo<t>.json`: `[{"id", "letra", "caminho": [{"passo": "...", "de_onde": "passo 2 / nota X / pegadinha"}],
 "falhou": bool, "onde_travou": "passo n da resolução", "o_que_faltou": "uma frase", "faltas": ["tudo o que a
 resolução supõe e não explica"]}]`. Vocabulário que se repete no conteúdo vira correção em massa (frase curta no 1º passo,
-só com os termos daquela questão); questão que ainda falhar só por vocabulário já explicado: "leigo-limite", e segue. Resumo final em 2 linhas.
+só com os termos daquela questão); questão que ainda falhar só por vocabulário já explicado: "leigo-limite", e segue. Questão que depende de texto que o
+site não mostra (outra questão da prova, a obra inteira, texto colado em alternativa): marca "texto-base-d12" no
+`<m>-achados.jsonl`, sem rodadas extras (coordenação, 02/12). Resumo final em 2 linhas.
 A sessão confere a letra (`sr3.py leigo-placar <lote>`): passou = letra do gabarito e `falhou: false`.
 Quando falhar: um CORRETOR põe no arquivo-fonte exatamente o que faltou, no passo certo, sem encher
 (`<lote>.leigo<t>.correcoes.json`, papel "aluno-leigo", motivo "travou no passo n: faltou ..."); um PROFESSOR NOVO
