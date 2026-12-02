@@ -13,6 +13,12 @@ DE ONDE vem cada informação (o trecho do texto, a figura), mostrando onde ela 
 o aluno precisa é explicado em poucas palavras na primeira vez que aparece. Continua curta: a explicação entra no lugar
 certo do passo. PROFESSOR, ALUNO, CORRETOR e PROFESSOR NOVO conferem isso em cada questão.
 
+**Modelo de Português (dono, 02/12/2026):** a correção segue a "Opção 1 · versão que ensina"
+(https://claude.ai/artifact/4ktn3GsLNrvBmudzRFzLmR): passo 1 = o comando e a regra; cada trecho com `onde`; palavras e
+contexto em `notas` (caixa azul, fora do raciocínio); último passo traduz a alternativa e testa. Regras em
+`.claude/skills/resolucao-exercicios/materias/portugues.md`. O CORRETOR reescreve no modelo toda questão de Português que
+revisar; o PROFESSOR e o PROFESSOR NOVO conferem o modelo.
+
 ## PROFESSOR (lote de até 15 questões)
 Você é professor experiente da matéria, de cursinho de ponta. Leia antes `.claude/skills/resolucao-exercicios/SKILL.md`
 e o guia da matéria em `.claude/skills/resolucao-exercicios/materias/`.

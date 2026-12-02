@@ -94,6 +94,21 @@ Códigos e nomes do `nomesub` do app. **Muito cobrado** = aparece em quase toda 
 - P12.5 literatura contemporânea e autores africanos de língua portuguesa — *cobrado* no ENEM
 - (novo) obras de leitura obrigatória (Fuvest, Unicamp e outras): questões sobre o livro inteiro, não só sobre o trecho
 
+### Modelo da correção de Português (aprovado pelo dono, 02/12/2026)
+O site mostra a resolução de Português como uma trilha numerada ("Refaça a questão em N passos"). Escreva para quem
+errou e não sabe o conteúdo:
+- **Passo 1 = o comando.** `conta` com o trecho do comando que manda ("têm em comum", "segundo o texto", "exceto");
+  `porque` diz a regra que esse trecho impõe à questão inteira.
+- **`onde`** (novo, opcional): de onde vem o trecho da `conta`, curto ("Texto I · versos 1 a 3", "Comando",
+  "Tirinha · 2º quadro"). Vira a etiqueta do cartão da prova.
+- **`porque`** é só o raciocínio, em texto normal.
+- **`notas`** (novo, opcional): `[["termo", "explicação curta"]]` para palavra ou contexto de que o aluno precisa e que
+  não é o raciocínio (palavra difícil do texto ou da alternativa, época, lugar, quem é o autor). Aparece numa caixa
+  azul separada. Nunca repita na nota o que o `porque` já disse.
+- **Último passo**: traduz a alternativa certa com palavras simples e testa contra as provas; termina com "É a X."
+- **`erradas`** da letra marcada: curto; mostra o que a palavra ou ideia da alternativa quer dizer em cada texto e
+  fecha com uma frase curta que diz o erro ("Crítica só existe no II.").
+
 ## Método da matéria
 
 O roteiro que os bons professores dos vídeos seguem em comum, já traduzido para os campos do app. Vale para gramática, interpretação e Literatura.

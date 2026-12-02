@@ -256,3 +256,28 @@ mark.ra-marca { padding: 0 .12em; }
 .cor-itens { list-style: none; margin: 0 0 4px; display: grid; gap: 4px; }
 .cor-itens li { margin: 0; }
 .cor-trecho { padding-left: 12px; border-left: 3px solid color-mix(in srgb, var(--p, var(--tinta)) 45%, transparent); font-style: italic; }
+
+/* Português: trilha da resolução e caixa de palavras/contexto (modelo aprovado pelo dono, 02/12/2026) */
+:root { --nota-bg: #EAF2FB; --nota: #23466B; --nota-i: #2E5E8E; }
+[data-theme='dark'] { --nota-bg: #16263A; --nota: #B9D3EE; --nota-i: #5B8CC0; }
+.cor-trilha { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: passo; }
+.cor-trilha > li { counter-increment: passo; position: relative; padding: 0 0 20px 40px; display: grid; gap: 8px; min-width: 0; }
+.cor-trilha > li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--p, var(--tinta)); color: var(--sobre-p, #fff); font-family: var(--fonte); font-weight: 600; font-size: 14px;
+  display: flex; align-items: center; justify-content: center; }
+.cor-trilha > li::after { content: ''; position: absolute; left: 13px; top: 32px; bottom: 4px; width: 2px;
+  background: color-mix(in srgb, var(--p, var(--tinta)) 25%, transparent); }
+.cor-trilha > li.ultimo { padding-bottom: 0; }
+.cor-trilha > li.ultimo::before { background: var(--certo); color: #fff; }
+.cor-trilha > li.ultimo::after { display: none; }
+.cor-trilha .cor-expl { margin: 0; }
+.cor-trilha-faz { margin: 3px 0 0; font-family: var(--fonte); font-weight: 600; font-size: 16px; line-height: 1.35; }
+.cor-prova { background: var(--cartao, var(--folha)); border: 1px solid var(--linha); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.cor-prova-onde { display: block; font-family: var(--fonte); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--t, var(--p, var(--tinta))); margin-bottom: 4px; }
+.cor-prova .cor-trecho { padding-left: 0; border-left: 0; margin: 0; }
+.cor-nota { background: var(--nota-bg); color: var(--nota); border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; }
+.cor-nota-i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--nota-i); color: #fff; font: italic 600 13px Georgia, serif;
+  display: flex; align-items: center; justify-content: center; }
+.cor-nota p { margin: 0 0 4px; font-family: var(--fonte); font-size: 14px; line-height: 1.45; overflow-wrap: break-word; }
+.cor-nota p:last-child { margin: 0; }

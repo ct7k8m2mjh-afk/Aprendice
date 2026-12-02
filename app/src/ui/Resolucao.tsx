@@ -24,9 +24,41 @@ import { materiaDaArea } from '../dados/provasCompletas';
 // a regra das matérias animadas mora num lugar só (dados/revisao.ts, decisão do dono 09/11/2026)
 const ANIMADAS = MATERIAS_ANIMADAS;
 
+/** Modelo de Português (aprovado pelo dono, 02/12/2026): trilha numerada; o trecho vem num cartão com a etiqueta de
+ *  onde ele está; o raciocínio em texto normal; palavras e contexto (notas) numa caixa azul com o "i", separada da
+ *  resolução. */
+function ResolucaoTrilha({ passos, materia }: { passos: NonNullable<Resolucao['passos']>; materia?: string }) {
+  return (
+    <div className="cor-bloco cor-texto">
+      <h3 className="cor-tit">Refaça a questão em {passos.length} passos</h3>
+      <ol className="cor-trilha">
+        {passos.map((p, i) => (
+          <li key={i} className={i === passos.length - 1 ? 'ultimo' : undefined}>
+            {p.faz && <p className="cor-trilha-faz">{comFracoes(textoCorrecao(p.faz), false, true)}</p>}
+            {p.conta && (
+              <div className="cor-prova">
+                {p.onde && <span className="cor-prova-onde">{p.onde}</span>}
+                <Trecho conta={p.conta} materia={materia} />
+              </div>
+            )}
+            {p.porque && <p className="cor-expl">{txt(p.porque)}</p>}
+            {!!p.notas?.length && (
+              <div className="cor-nota" role="note">
+                <span className="cor-nota-i" aria-hidden="true">i</span>
+                <div>{p.notas.map(([t, e], k) => <p key={k}><b>{t}:</b> {txt(e)}</p>)}</div>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function ResolucaoTexto({ r, materia }: { r: Resolucao; materia?: string }) {
   const passos = (r.passos || []).filter((p) => p.faz || p.conta || p.porque);
   if (!passos.length) return null;
+  if (materia === 'por') return <ResolucaoTrilha passos={passos} materia={materia} />;
   return (
     <div className="cor-bloco cor-texto">
       <h3 className="cor-tit">Resolução</h3>

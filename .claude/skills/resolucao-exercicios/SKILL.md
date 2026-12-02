@@ -53,6 +53,7 @@ Escreva para um aluno que **errou** a questão e está lendo no celular. Use fra
 - `faz`: o comando, no imperativo, com até ~8 palavras ("Converta o volume para litro").
 - `conta`: o que se escreve no caderno, seja a conta, o trecho citado do texto, a leitura do gráfico ou o esquema em linha. Contas por extenso, com unidades e os valores intermediários.
 - `porque`: a razão do passo, em 1 ou 2 frases. Aqui mora o ensino. Use o "porque" que o professor fala em voz alta ("O L de baixo cancela com o L do volume, sobrando grama").
+- `onde` e `notas` (Português, modelo de 02/12/2026): ver `materias/portugues.md`.
 - `tipo`: sempre preencher, com um destes: `localizar` (achar no texto, figura ou gráfico), `calcular`, `comparar`, `eliminar` (descartar alternativa ou hipótese), `concluir`. Cerca de 2.500 passos antigos estão sem tipo; ao revisar, complete.
 - Normalmente são de 3 a 6 passos. O último é `concluir` e liga o resultado à letra.
 - A ordem é a do raciocínio, não a do enunciado. Antes de executar, sempre vem o passo que traduz o que é pedido, quando ele não é óbvio.

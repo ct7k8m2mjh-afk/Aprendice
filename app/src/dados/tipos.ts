@@ -92,7 +92,13 @@ export interface TextoQuestao { enun: string; transcricao?: Transcricao }
 /** Parágrafo transcrito: a = alinhamento (e esquerda, c centro, d direita); t com **negrito**, ~~itálico~~ e quebras \n. */
 export interface Transcricao { enun: { a: 'e' | 'c' | 'd'; t: string }[]; alts: Partial<Record<Letra, string>> }
 
-export interface Passo { faz: string; conta: string; porque: string; tipo?: string }
+export interface Passo {
+  faz: string; conta: string; porque: string; tipo?: string;
+  /** de onde vem o trecho ("Texto I · versos 1 a 3"), etiqueta do cartão da prova (modelo de Português, dono, 02/12/2026) */
+  onde?: string;
+  /** palavras e contexto de que o aluno precisa, fora do raciocínio: [termo, explicação] (caixa azul com o "i") */
+  notas?: [string, string][];
+}
 
 export interface Resolucao {
   antes?: { texto?: string; formulas?: string[]; simbolos?: [string, string][] };

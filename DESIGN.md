@@ -240,6 +240,13 @@ Veredito ("Você marcou B. A resposta é A." + a origem do gabarito: "Gabarito o
 4. **Por que as outras estão erradas** — `<details>` fechado; letra em quadrado 28px; não repete a do bloco 1.
 Outros campos de `res/` não aparecem; sem resolução, aviso "em revisão"; fonte no pé.
 
+**Resolução de Português: trilha (aprovada pelo dono, 02/12/2026; modelo "Opção 1 · versão que ensina",
+https://claude.ai/artifact/4ktn3GsLNrvBmudzRFzLmR).** No bloco 3, título "Refaça a questão em N passos"; passos numa
+trilha (número em círculo 28px na cor da matéria, fio 2px entre eles; o último em `--certo`); "faz" Familjen 600 16px;
+o trecho (`conta`) num cartão `--folha` borda 1px canto 10, com a etiqueta `onde` (11px 600 caixa alta, cor da matéria);
+`porque` em Literata; `notas` (palavra ou contexto, fora do raciocínio) numa caixa azul `--nota-bg` canto 10 com o
+círculo "i" 22px (`--nota-i`), texto Familjen 14px `--nota`. As outras matérias de texto seguem a lista numerada.
+
 ### Resolução animada (motor único: `logica/motorConta.ts`, `ui/motorAnima.ts`, `ui/ResolucaoAnimada.tsx`)
 - Dados: `res.quadro` ou `res.passos` (número em círculo 28px; "faz" 600 16px; "porque" Literata). Caderno `cad-papel`, grade 24px, canto 14, passos tracejados; conta Caveat 500 `--fs-mao-grande` (`--fs-mao` ≤480). Sinais que a Caveat não tem (√ → ≈ ≤ ≥ ≠ Δ π, gregas…) em traço de caneta, do tamanho das letras (`ui/maoGlifos.tsx`; ver "Fração, notação e conta × texto"). **Contas sentadas na grade** (dono, 27/11/2026): a base de cada linha de conta à mão desce (ou sobe, se faltar até 9px) até a linha da grade de 24px (`assentaNaGrade`, medido antes de animar).
 - Marca-texto `cad-marca` no resultado (após o último =, ≈ ou →, até 36 caracteres) ou no `destaque`, casando termo inteiro.
