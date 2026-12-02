@@ -93,3 +93,4 @@ As propostas foram montadas sobre o site local, sem gravar no ramo. Cada uma só
 ## Início publicado (02/12/2026)
 - No ar: abas das provas + ingresso, Revisão de hoje, Seu desempenho compacto (questões feitas, acerto e as 9 matérias), fundo com monograma em relevo e o nome Aprendice no centro, pílula dourada dos dias seguidos no topo (só no Início).
 - Ainda em escolha com o dono: os outros blocos (continue de onde parou, o que mais cai, simulados, calendário, hoje é dia de, questão do dia) na página de aprovação https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua
+- **Regra (dono, 02/12/2026):** toda proposta vai organizada na página de aprovação (uma por vez, antes/depois, Sim/Não e comentário), nunca em prints soltos. Em aprovação agora: curva das abas, janela do +, dias seguidos no Seu desempenho, nome Aprendice centralizado e Inter Tight nos títulos (Início e outras abas), além dos blocos D2–H ainda sem resposta.
