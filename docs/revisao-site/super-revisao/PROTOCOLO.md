@@ -94,3 +94,8 @@ equação dos gases: precisa explicar o porquê desta fórmula e onde cada valor
 - Continua valendo: claro e curto. A explicação entra no lugar certo do passo, não como texto a mais no fim.
 - Conta na explicação (dono, 02/12): se a explicação fala de uma conta ("razão carga/massa"), escreve como na conta,
   com a fração empilhada (um em cima do outro).
+
+## Fluxo novo (dono, 02/12/2026)
+A partir do próximo lote, cada sessão segue `FLUXO-NOVO.md`: programa `checa.py` em 100% das questões, professor +
+aluno leigo (`haiku`) em paralelo, segundo professor só com sinal de risco, correção em massa para erro repetido e
+auditoria por amostra da coordenação. O aluno comum (2 etapas) sai. Motivo e números do teste em `FLUXO-NOVO.md`.
