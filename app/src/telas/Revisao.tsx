@@ -22,7 +22,6 @@ export function Revisao() {
   const e = useEstado();
   const [qs, setQs] = useSearchParams();
   const cel = useCelular();
-  const aba = qs.get('aba') || 'questoes';
   const rg = useRegiao();
   if (!todas) return <div className="conteudo"><Carregando /></div>;
   const agora = Date.now();
@@ -52,6 +51,8 @@ export function Revisao() {
   const totFlash = porMat.reduce((a, x) => a + x.r.flashVencidos, 0);
   const totMarc = porMat.reduce((a, x) => a + x.marcadas.length, 0);
   const totCont = porMat.reduce((a, x) => a + x.conteudos.length, 0);
+  // sem aba escolhida, abre na primeira que tem algo para hoje (antes sempre em Questões, mesmo com 0; revisão de caminhos 02/12)
+  const aba = qs.get('aba') || (totVenc ? 'questoes' : totFlash ? 'flash' : totCont ? 'conteudos' : 'questoes');
   const futuras = porMat.flatMap((x) => x.futuras);
 
   // pedido do dono (11/11/2026): a revisão geral em destaque, porque nela está o conteúdo de todas as questões.
@@ -88,7 +89,7 @@ export function Revisao() {
 </div>
       {!cel && destaque}
       <div className="abas abas-rev" role="group" aria-label="Seções da revisão">
-        <button aria-pressed={aba === 'questoes'} onClick={() => setQs({}, { replace: true })}>Questões <small>{totVenc}</small></button>
+        <button aria-pressed={aba === 'questoes'} onClick={() => setQs({ aba: 'questoes' }, { replace: true })}>Questões <small>{totVenc}</small></button>
         <button aria-pressed={aba === 'flash'} onClick={() => setQs({ aba: 'flash' }, { replace: true })}>Flashcards <small>{totFlash}</small></button>
         <button aria-pressed={aba === 'marcadas'} onClick={() => setQs({ aba: 'marcadas' }, { replace: true })}>Marcadas <small>{totMarc}</small></button>
         <button aria-pressed={aba === 'conteudos'} onClick={() => setQs({ aba: 'conteudos' }, { replace: true })}>Conteúdos <small>{totCont}</small></button>
@@ -156,7 +157,7 @@ export function Revisao() {
       ) : (
         <div className="bloco">
           {porMat.flatMap(({ mc, conteudos }) => conteudos.map((c) => (
-            <Link key={mc.id + c.sub} to={`/m/${mc.id}/revisao/${c.sub}`} className={`linha-lista rv-linha-cont m-${mc.id}`}>
+            <Link key={mc.id + c.sub} to={`/m/${mc.id}/revisao/${c.sub}?de=revisao`} className={`linha-lista rv-linha-cont m-${mc.id}`}>
               <span className="mini"><Icone nome={`m_${mc.id}` as NomeIcone} /></span>
               <span><span className="tit">{c.nome.charAt(0).toUpperCase() + c.nome.slice(1)}</span><br /><span className="det">{nomeMateria(mc.id)} · revisão em slides · <b className={c.andamento ? 'rv-cont-and' : 'rv-cont-hoje'}>{c.andamento ? 'continuar' : 'para hoje'}</b></span></span>
               <Icone nome="direita" />

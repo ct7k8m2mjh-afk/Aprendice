@@ -1,5 +1,5 @@
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { EH_PREVIA, urlPrint, useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
 import { atualiza, pegaEstado, useEstado } from '../estado/loja';
@@ -129,6 +129,14 @@ export function Treino() {
     if (mc && !ses && !semTreino) atualiza((x) => ({ ...x, treino: { ...x.treino, [m]: montaTreino(mc) } }));
   }, [mc, ses, m, semTreino]);
 
+  // entrar pelo cartão "Começar treino" da matéria com a rodada anterior já terminada: monta uma rodada nova (antes reabria
+  // a tela "Treino concluído" antiga; revisão de caminhos, 02/12/2026). Só na chegada à tela, não ao terminar a rodada.
+  const chegada = useRef(true);
+  useEffect(() => {
+    if (!chegada.current || !mc || !ses) return;
+    chegada.current = false;
+    if (comecou && ses.i >= ses.it.length) atualiza((x) => ({ ...x, treino: { ...x.treino, [m]: montaTreino(mc) } }));
+  }, [mc, ses, comecou, m]);
   if (semTreino) return <Navigate to={`/m/${m}`} replace />;
   if (!mc || !ses) return <div className="conteudo"><Carregando /></div>;
   const info = infoMateria(m)!;
@@ -161,7 +169,7 @@ export function Treino() {
               <div key={t}><b className="num">{x.ok} de {x.n}</b><span>{t}</span></div>
             ))}
           </div>
-          <p className="miolo">Erros e chutes voltam para revisão: as questões, amanhã; os flashcards e as frases, na data marcada.</p>
+          <p className="miolo">Erros e chutes voltam para revisão: as questões, amanhã; os flashcards e as frases, conforme a nota que você deu (Errei volta hoje).</p>
           <div className="tm-regiao"><FiltroRegiaoChips compacto /></div>
           <div className="fc-acoes"><button className="btn sec" onClick={encerrar}>Voltar a {info.nome}</button><button className="btn" onClick={recomecar}>Novo treino</button></div>
         </div>
