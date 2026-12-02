@@ -18,7 +18,7 @@ Site local para conferir: o build de `app/public/conteudo/ing` foi baixado do si
 as resoluções corrigidas foram reconstruídas das fontes com a mesma regra do `converte.py` (`provas_fonte`); as
 demais 2.499 resoluções reconstruídas saíram idênticas ao site, o que confirma a regra.
 
-CONTINUAR DE: I01.3 parte 3 (próximas 30 do lote fraco); depois o resto do lote fraco de I01.3 (410), I01.4, I02.1, I03.2… (lista na seção "O lote fraco"); em I01.1 e I01.2, revisar a fundo as questões que não são do lote fraco
+CONTINUAR DE: I01.3 parte 4 (próximas 30 do lote fraco); depois o resto do lote fraco de I01.3 (410), I01.4, I02.1, I03.2… (lista na seção "O lote fraco"); em I01.1 e I01.2, revisar a fundo as questões que não são do lote fraco
 
 Conferência independente das 69 correções: 69 conferidas por um professor de Inglês em agente separado (23/11/2026), cada questão resolvida antes de ler a resolução, citações conferidas contra o texto e o print; 66 aprovadas sem mudança e 3 com ajuste pontual (P52c1bebc: “legalidade” → “legitimidade”; Pfafb4765: C e D falham em Maathai, e não “valem só para Pureza”, já que o texto de Phoebe também é de mãe defendendo a filha; P4f17b57a: nem todos os quadros do infográfico são de carreira). Nenhuma correção piorou a resolução anterior. Registro em `ing-achados.jsonl` (papel "professor-conferencia").
 
@@ -30,6 +30,7 @@ Conferência independente das 69 correções: 69 conferidas por um professor de 
 | I01.2 | 78 | as 20 resoluções do lote fraco (6 do ENEM já feitas no lote ENEM) | 15 | 0/28 | Pceb4d43b, P8d782e90: sem rolagem lateral, sem erro no console |
 | I01.3 (parte 1) | 30 do lote fraco (`ing-lotes/I01.3-a.*`) | professor + aluno (agentes separados) + conferência por professor novo | 29 (1 sem mudança: Pa123bbc9) | 89 achados de professor e aluno; conferência: 27 aprovadas, 2 ajustadas (P0158ca31: tirado “não há solução médica contra ela”, fato que o texto não diz; P8d52eaa9: C não “inverte o texto”, toma a frase sobre reverter a queda como causa) | P8d52eaa9, P3446a0be, Pf3232f15 em 390 e 1280 px, claro e escuro: sem rolagem lateral, sem erro no console |
 | I01.3 (parte 2) | 30 do lote fraco (`ing-lotes/I01.3-b.*`) | professor + aluno (agentes separados) + conferência por professor novo | 30 | achados de professor e aluno em `ing-achados.jsonl`; conferência: 24 aprovadas, 6 ajustadas (P48e20b1d e P9d12468c: tirado “(veja o alerta)”, que remete a campo que a correção não mostra; P9d12468c: “menos que amigo” → “menos próxima que uma amizade”; Pd2c1ccca: “O autor diz” → “O texto diz”; Pafcb4ebe: o que é phrasal verb e falso cognato passou para o passo, já que `antes.simbolos` não aparece na correção; P6de0b21b e P41165513: tradução de trecho citado) | P9d12468c, Pafcb4ebe, P48e20b1d em 390 e 1280 px, claro e escuro: nada cortado, sem rolagem lateral, sem erro no console |
+| I01.3 (parte 3) | 30 do lote fraco (`ing-lotes/I01.3-c.*`) | professor + aluno (agentes separados) + conferência por professor novo — feita | 30 (115 campos; lista em `I01.3-c.mudou.ids`) | achados em `ing-achados.jsonl`; P0d4050fc: “(ver o alerta)” levado para o passo; Pc9a1b06d e P9abff0e2: “break room”, “fuzzy” e “neighborhood planning unit” traduzidos no passo; conferência: 28 aprovadas, 2 ajustadas (P0d4050fc: “Should be team players” traduzido como “jogar em equipe” no passo 0 → “trabalhar em equipe”; a explicação de por que a C prevalece sobre a D foi aprovada; P030dd20f: “mais de 800 mil mortes no mundo” → o infográfico não diz de onde é o total) | P0d4050fc, P030dd20f, Pc9a1b06d em 390 e 1280 px, claro e escuro: nada cortado, sem rolagem lateral, sem erro no console |
 
 ## O lote fraco (achado principal de Inglês)
 Nos 4 lotes completos de I01.1 e nos 30 do ENEM, as resoluções com problema foram quase todas de um mesmo lote da
@@ -89,6 +90,12 @@ a transcrição com o texto-base (camada de texto da prova, organizada como a ba
 - pucrio-2024: P7316b7a6 (q5, I03.1), Pd63c81dc (q8, I03.1), P701f2d3c (q9, I03.3), P152a9843 (q6, I03.2), Pe4ced206 (q3, I01.4), P003efde3 (q4, I01.4), P84d06cbf (q10, I01.4), Pc2062609 (q2, I02.4), P8d782e90 (q1, I01.2), Pfde01aa0 (q7, I02.1)
 - uel-2025: P97fbb5dd (q4, I03.2)
 
+### 3. Transcrição que perdeu a primeira letra do comando
+O site mostra a transcrição com a primeira letra do comando cortada. Correção: conferir a transcrição contra o print
+e repor a letra (a resolução não depende disso; não foi mexida).
+- unitins-2021-1: Pd55daa4f (q46, I01.3): “s ‘mudanças geracionais’…” (falta o “A” de “As”)
+- unitins-2020-1: P28b8e97a (q46, I01.3): “e acordo com o texto…” (falta o “D” de “De”)
+
 ## Varreduras automáticas (2.506 resoluções)
 - Resposta fora do padrão "Alternativa X — …": 5 (todas de São Camilo 2024 2º sem.) — corrigidas.
 - Passo com `tipo` inválido ("interpretar"): 2 — corrigidos. Passo `concluir` com `conta` vazia: 3 — corrigidos.
@@ -102,7 +109,12 @@ a transcrição com o texto-base (camada de texto da prova, organizada como a ba
   errada atrai; corrigir nos lotes de cada conteúdo.
 
 ## Gabaritos para a coordenação (anular / errata)
-- (nenhum até aqui)
+- (nenhum para anular até aqui)
+- P0d4050fc (unirg-2022-1 q13, I01.3), para registro: D (“have knowledge of basic computer skills”) também tem apoio em
+  “Must be Computer literate”. A oficial C é defensável: é o único item do anúncio escrito com should, o verbo do
+  comando, e repete “Should be team players”. É polêmica de leitura, não erro de fato: não anular. A resolução explica
+  isso no passo e em `erradas.D`. Não se achou errata na web; o PDF do gabarito definitivo (unirg.edu.br) não abriu
+  nesta sessão (rede bloqueada).
 
 ## Pendências do dono
 - Itens 1 e 2 acima (texto-base que o aluno não vê): decidir como o site mostra o texto-base das questões em grupo.
