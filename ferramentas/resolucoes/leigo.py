@@ -69,6 +69,11 @@ def esconde(txt, gab, alt_certa, texto_alt=False):
                lambda m: m.group(1) + ' ' + ESC, txt)
     s = re.sub(r'\(' + gab + r'\)', '(' + ESC + ')', s)
     s = re.sub(r'\b([Aa]|[Dd]a|[Nn]a|à|[Pp]ela)\s+' + gab + r'(?=[\s.,;:!?)]|$)', lambda m: m.group(1) + ' ' + ESC, s)
+    s = re.sub(r'(^|[.;:!?] |\| )((?:[Ss]ó|[Aa]penas|[Ll]ogo,?|[Ee]ntão,?) )?' + gab
+               + r' (?=(é|descreve|reúne|está|traz|diz|fica|junta|resume|completa|explica|mostra|corresponde|atende)\b)',
+               lambda m: m.group(1) + (m.group(2) or '') + ESC + ' ', s)
+    if texto_alt:  # fecho: "... → C" no fim da conta
+        s = re.sub(r'(→|=)\s*' + gab + r'\s*([.;,)]?\s*)$', lambda m: m.group(1) + ' ' + ESC + m.group(2), s)
     a = (alt_certa or '').strip().strip('.').strip()
     a = re.sub(r'^\(\s*\)\s*', '', a)
     if texto_alt and len(a) >= 3:  # o texto da alternativa certa só some no fecho (último passo)
