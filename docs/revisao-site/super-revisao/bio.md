@@ -63,6 +63,7 @@ CONTINUAR DE: B06.1 (3 lotes montados; lote 1 no corretor, lote 2 no professor),
 - P15367bf9 (UDESC 2023.2 q22, B05.5; aluno leigo sem acerto após 3 tentativas): oficial B (totipotentes), mantida após recursos; o comando pede célula que forme "qualquer um dos tipos de célula do corpo de um adulto", e a pluripotente (E) também forma. A resolução desempata pela definição ("qualquer um dos tipos" = totipotente) e o alerta explica a dupla leitura, mas o aluno leigo não chega à B só pelo raciocínio. Avaliar se é caso de anular.
 
 ## Texto da questão para a coordenação (DADO)
+- DADO P2fbd0593 (B06.1): "#####" no fim da alternativa E (não está na prova); ver trabalho/bio-B06.1-2.dados.json.
 - DADO B04.4 (trabalho/bio-B04.4-{1,2,3}.dados.json): P50d4c94e (rótulos da figura na E), P885a8ef9, P741cd655, P2cf1e5c1 (alternativas dentro do enunciado), Pdfdb7ef7, P426fe963, P042315a, P0c046a1 (acentos e hifens quebrados).
 - DADO P8bd774aa (B04.5): alternativa C com "eduzem".
 - DADO P03983371 e P523fcc3e (B03.5): ver trabalho/bio-B03.5-2.dados.json e bio-B03.5-3.dados.json.
