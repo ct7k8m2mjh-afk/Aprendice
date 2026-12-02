@@ -148,3 +148,7 @@ Questão que ainda falhar só por vocabulário já explicado: registrar como "le
 Ajuste da coordenação (02/12, SR-3): no arquivo do leigo, cada letra escondida vira um símbolo fixo na questão ([α], [β]...;
 a mesma letra sempre o mesmo símbolo). Questão em que o professor ou o leigo dependa de texto ou figura que o site não
 mostra: registrar no achados com a marca "texto-base-d12" (decisão d12 do dono) e seguir, sem mais rodadas.
+
+Regra da coordenação (02/12, auditoria de M04.3): o "Por que eu errei" (`erradas.X`) explica o RACIOCÍNIO que leva à
+letra errada (de onde sai aquele valor); "X não confere" com o teste só quando não existe caminho plausível — e então
+diz qual engano comum chega perto. Vale para a matéria toda.
