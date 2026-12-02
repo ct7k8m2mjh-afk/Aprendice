@@ -85,7 +85,8 @@ Você é um aluno de ensino médio que NÃO sabe nada do conteúdo destas quest�
 (regras, fatos, vocabulário técnico, fórmulas). Tudo o que você sabe vem da resolução. Não leia nenhum outro arquivo do
 repositório além dos indicados.
 Etapa 1: abra `<lote>.leigo<t>-resolucao.json` (a resolução como o site mostra: a pegadinha e os passos, com `onde`,
-trecho e notas; a letra certa aparece como [?] e a conclusão do último passo fica escondida). Estude cada resolução.
+trecho e notas; cada letra aparece como um símbolo fixo — [α], [β]... — sorteado por questão, e a conclusão do último passo fica
+escondida; ligue cada símbolo à alternativa pelo conteúdo). Estude cada resolução.
 Etapa 2: abra `<lote>.leigo<t>-questoes.json` (a questão; abra o `print` quando indicado ou quando o texto parecer
 incompleto) e resolva usando SOMENTE o que aprendeu na resolução. Escreva o caminho passo a passo e diga, em cada passo,
 de qual parte da resolução tirou aquilo (passo n, nota "termo", pegadinha). Marque uma letra.
