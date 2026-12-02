@@ -47,25 +47,13 @@
     mask-image: linear-gradient(to bottom, transparent, #000 var(--lado-ini), #000 calc(100% - var(--lado-fim)), transparent); }
 }
 .lado .rodape { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
-.meta-lado { display: flex; align-items: center; gap: 12px; padding: 12px 12px 10px; border-top: 1px solid var(--cartao-borda); }
-.meta-lado b { display: block; font-size: 15px; font-weight: 600; color: var(--tinta); }
-.meta-lado small { display: block; font-size: 13px; line-height: 1.35; color: var(--fraco); }
-.meta-lado span svg circle:last-child { stroke: var(--verde); }
-/* onda verde e pontilhado do rodapé do menu (decorativos, fixos na base: nunca aparecem cortados) */
-.lado-rolo, .lado .rodape, .lado .marca, .lado .grupo { position: relative; z-index: 1; }
-.lado-onda, .lado::before { position: fixed; z-index: 0; pointer-events: none; }
-.lado-onda { left: 0; bottom: 0; width: var(--lado); height: 150px; }
-.lado-onda .o1 { fill: var(--onda1); }
-.lado-onda .o2 { fill: var(--onda2); }
-.lado::before { content: ''; left: calc(var(--lado) - 96px); bottom: 12px; width: 84px; height: 56px;
-  background-image: radial-gradient(circle, var(--pontos) 1.1px, transparent 1.6px); background-size: 14px 14px; opacity: .9; }
+.lado .rodape::before { content: ''; display: block; margin: 0 12px 8px; border-top: 1px solid var(--cartao-borda); } /* separa Configurações do menu */
+/* a onda verde e o pontilhado do rodapé do menu saíram (dono, 02/12/2026) */
 
-/* dentro de uma matéria (.casca.m-<id>, Casca.tsx) o site inteiro assume a cor dela: menu, abas do celular, onda do menu
-   e anel da meta usam os tons da paleta da matéria no lugar do verde da marca */
+/* dentro de uma matéria (.casca.m-<id>, Casca.tsx) o site inteiro assume a cor dela: menu e abas do celular usam os tons da paleta da matéria no lugar do verde da marca */
 .casca.em-materia { --verde: var(--p); --verde-forte: var(--c); --verde-claro: var(--p); --verde-t: var(--t); --verde-ink: var(--p-ink);
   --verde-suave: var(--s); --verde-trilho: var(--linha); --verde-borda: color-mix(in srgb, var(--p) 30%, var(--linha)); --verde-nav: var(--t);
   --onda1: color-mix(in srgb, var(--p) 13%, transparent); --onda2: color-mix(in srgb, var(--p) 26%, transparent); }
-.casca.em-materia .meta-lado span svg circle:last-child { stroke: var(--p); }
 .casca.em-materia .tabs a.ativo { color: var(--t-texto); }
 .casca.em-materia .tabs a.ativo .bolha-ic { background: var(--s); color: var(--t-texto); }
 .casca.em-materia .avatar { background: var(--c); color: var(--ink); }
@@ -74,14 +62,13 @@
 .menu-fechado .lado { padding: 14px 8px; }
 .menu-fechado .lado .marca { justify-content: center; padding: 2px 0 14px; }
 .menu-fechado .lado .marca a, .menu-fechado .lado .rotulo, .menu-fechado .lado .grupo, .menu-fechado .lado .seta,
-.menu-fechado .meta-lado, .menu-fechado .lado-onda, .menu-fechado .lado::before { display: none; }
 .menu-fechado .item-nav { justify-content: center; padding: 10px; }
 @media (max-width: 1180px) {
   .casca, .casca.menu-fechado { grid-template-columns: var(--lado-trilho) minmax(0, 1fr); }
   .casca.foco { grid-template-columns: minmax(0, 1fr); }
   .lado { padding: 14px 8px; }
   .lado .marca { display: none; }
-  .lado .rotulo, .lado .grupo, .lado .seta, .meta-lado, .lado-onda, .lado::before { display: none; }
+  .lado .rotulo, .lado .grupo, .lado .seta { display: none; }
   .item-nav { justify-content: center; padding: 10px; }
   .lado .rodape { padding-top: 14px; }
 }
@@ -98,7 +85,6 @@
   .casca:not(.menu-fechado) .lado .marca { padding-bottom: 4px; }
   .casca:not(.menu-fechado) .lado .grupo { padding-top: 8px; }
   .casca:not(.menu-fechado) .lado .rodape { padding-top: 6px; gap: 2px; }
-  .casca:not(.menu-fechado) .lado .meta-lado { padding-top: 6px; padding-bottom: 4px; }
 }
 /* trilho (17 ícones de 40 px pedem ~850 px): até 900 px de altura, ícones de 36 px e respiros menores */
 @media (min-width: 641px) and (max-width: 1180px) and (max-height: 900px) {

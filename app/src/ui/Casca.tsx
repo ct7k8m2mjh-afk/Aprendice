@@ -1,10 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Icone, type NomeIcone } from './Icone';
-import { Anel, Logo } from './comum';
+import { Logo } from './comum';
 import { MATERIAS_MENU, materia, type MateriaInfo } from '../dados/materias';
 import { atualiza, useEstado } from '../estado/loja';
-import { semana } from '../logica/estatisticas';
 import { Protecao } from './Protecao';
 import { Busca } from '../telas/Busca';
 import { destinoAba, destinoAtivo, materiaAtivaNoMenu } from '../logica/navAtiva';
@@ -82,8 +81,6 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
   // (protótipo: #b-lado-fecha / .lado-abre); preferência só deste navegador
   const [oculto, setOculto] = useState(() => { try { return localStorage.getItem('ap-trilho-oculto') === '1'; } catch { return false; } });
   const poeOculto = (v: boolean) => { setOculto(v); try { localStorage.setItem('ap-trilho-oculto', v ? '1' : '0'); } catch { /* sem armazenamento */ } };
-  const meta = e.perfil?.meta || 150;
-  const sem = semana(e);
   const nome = e.perfil?.nome || 'Estudante';
 
   useEffect(() => {
@@ -119,7 +116,7 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
           </button>
         </div>
         {/* as nove matérias visíveis, todas iguais (pedido do dono, 27/11/2026); numa tela baixa só esta parte rola,
-            e a meta da semana e Configurações ficam sempre à vista */}
+            e Configurações fica sempre à vista */}
         <div className="lado-rolo">
           <nav aria-label="Início e matérias">
             {/* Início em destaque, na cor da marca e com o ícone em relevo (dono, 29/11/2026) */}
@@ -135,16 +132,9 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
           </nav>
         </div>
         <div className="rodape">
-          <div className="meta-lado" title="Meta da semana">
-            <Anel valor={sem.semana / meta}>{Math.min(100, Math.round((sem.semana / meta) * 100))}%</Anel>
-            <div><b className="num">{sem.semana} de {meta}</b><small>questões nesta semana</small><small className="num">hoje {sem.hoje} · ontem {sem.ontem}</small></div>
-          </div>
           <ItemNav para="/config" icone="config">Configurações</ItemNav>
         </div>
-        <svg className="lado-onda" viewBox="0 0 260 200" preserveAspectRatio="none" aria-hidden>
-          <path d="M0 40 C 60 70, 110 150, 260 200 L 0 200 Z" className="o1" />
-          <path d="M0 95 C 50 120, 90 175, 170 200 L 0 200 Z" className="o2" />
-        </svg>
+        {/* sem a meta da semana, a onda verde e o pontilhado no rodapé do menu (dono, 02/12/2026) */}
       </aside>
 
       <div className="principal">
