@@ -7922,5 +7922,166 @@
    "chave": "Guardou 5,00 − 2,00 = R$ 3,00 em 4 moedas; só uma alternativa soma isso, e o sistema confirma que o caso existe.",
    "cuidado": "Parecer guardável não basta: o que sobra tem de valer R$ 3,00 e caber no que foi recebido e gasto."
   }
+ },
+ "62a68f59": {
+  "antes": {
+   "texto": "Discutir um sistema é dizer, para cada valor das constantes, em qual dos três casos ele cai: uma solução só, infinitas soluções ou nenhuma solução. O jeito seguro é escalonar, ou seja, ir somando e subtraindo as equações até sobrar uma linha com uma incógnita só. A cara dessa última linha entrega tudo: se o número que multiplica a incógnita não é zero, há solução única; se ele é zero, o lado direito decide entre infinitas soluções e nenhuma.",
+   "formulas": [
+    "escalonar = somar ou subtrair equações para eliminar incógnitas",
+    "determinante (um número tirado dos coeficientes do sistema): det = 3 × (a + 2)",
+    "det diferente de 0: solução única ; det = 0: infinitas soluções ou nenhuma"
+   ],
+   "simbolos": [
+    [
+     "sistema possível e determinado",
+     "tem exatamente uma solução"
+    ],
+    [
+     "sistema possível e indeterminado",
+     "tem infinitas soluções"
+    ],
+    [
+     "sistema impossível",
+     "não tem nenhuma solução"
+    ],
+    [
+     "a e b",
+     "constantes que o enunciado deixa em aberto; o tipo do sistema depende delas"
+    ],
+    [
+     "≠",
+     "diferente de"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Some a 1.ª equação com a 2.ª",
+    "conta": "(x + 2y − z) + (−x + y + 2z) = 4 + 3 → (x − x) + (2y + y) + (−z + 2z) = 7 → 3y + z = 7",
+    "porque": "Somar duas equações verdadeiras dá outra equação verdadeira. Como os coeficientes de x são +1 e −1, o x morre na soma e sobra uma equação só com y e z.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Subtraia a 1.ª equação da 3.ª",
+    "conta": "(x − y + az) − (x + 2y − z) = b − 4 → (x − x) + (−y − 2y) + (az + z) = b − 4 → −3y + (a + 1)z = b − 4",
+    "porque": "Mesma ideia, agora por subtração: as duas têm x com coeficiente +1, então a diferença elimina o x. Tirar −z é somar z: az + z = (a + 1)z.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some as duas linhas novas para matar o y",
+    "conta": "(3y + z) + (−3y + (a + 1)z) = 7 + (b − 4) → (3y − 3y) + (1 + a + 1)z = b + 3 → (a + 2)z = b + 3",
+    "porque": "Os coeficientes de y são +3 e −3, então a soma elimina o y. O z da 1ª linha nova vale 1z: 1 + (a + 1) = a + 2. Esta linha decide o tipo do sistema: possível e determinado (uma única solução), possível e indeterminado (infinitas soluções) ou impossível (nenhuma solução).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Caso 1: o coeficiente de z não é zero",
+    "conta": "se a + 2 ≠ 0 (a ≠ −2): z = (b + 3)/(a + 2)",
+    "porque": "O a + 2 que multiplica z passa dividindo. Com z determinado, 3y + z = 7 dá um único y, e a 1.ª equação dá um único x. Logo o sistema é possível e determinado, qualquer que seja o b.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Caso 2: a = −2 com b = −3",
+    "conta": "0 × z = −3 + 3 = 0",
+    "porque": "A linha vira 0 = 0, uma frase verdadeira que não informa nada sobre z. Qualquer z serve, e para cada z saem um y e um x. São infinitas soluções: possível e indeterminado.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Caso 3: a = −2 com b diferente de −3",
+    "conta": "0 × z = b + 3 (um número diferente de zero)",
+    "porque": "Zero vezes qualquer z dá zero, então a linha afirma que zero é igual a um número não nulo. Não existe z que cumpra isso: sistema impossível.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Leia cada alternativa com esses três casos na mão",
+    "conta": "a = −3 → a + 2 = −3 + 2 = −1 ≠ 0 → Caso 1 → alternativa D",
+    "porque": "O único valor de a que tira o sistema do Caso 1 é a = −2. Em D temos a = −3, longe disso, então o sistema tem solução única — exatamente o que a alternativa D afirma.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — com a = −3 e b = −3 o sistema é possível e determinado, ou seja, tem uma única solução.",
+  "checagem": "Resolva de fato com a = −3 e b = −3. A linha final fica (−3 + 2)z = −3 + 3, ou seja −z = 0 e z = 0. De 3y + z = 7 sai y = 7 ÷ 3. Da 1.ª equação, x = 4 − 2 × (7 ÷ 3) + 0 = 4 − 14 ÷ 3 = −2 ÷ 3. Testando na 3.ª equação: (−2 ÷ 3) − (7 ÷ 3) + (−3) × 0 = −9 ÷ 3 = −3, que é o b. Uma resposta só, sem contradição e sem liberdade sobrando.",
+  "erradas": {
+   "A": "Troca o valor crítico de a: acha que o sistema quebra em a = −3, quando quem zera o coeficiente a + 2 de z é a = −2. Com a = −3 e b = −2 a linha final fica −z = 1, ou seja z = −1: o sistema tem solução única, não é impossível.",
+   "B": "Acerta que a = −2 é o valor crítico, mas esquece de olhar o b. Com a = −2 e b = −2 a linha final fica 0 × z = 1, uma igualdade falsa: o sistema é impossível, não indeterminado.",
+   "C": "É o caso da alternativa B trocado de lugar. Com a = −2 e b = −3 a linha final fica 0 × z = 0, que aceita qualquer z: infinitas soluções, portanto possível e indeterminado, e não impossível.",
+   "E": "A frase parece inofensiva, mas 'a ≠ −3' deixa a = −2 passar. Com a = −2 e b = −2 a linha final é 0 × z = 1 e o sistema é impossível, então não é verdade que b = −2 com a ≠ −3 garanta solução única. A condição que garantiria seria a ≠ −2."
+  },
+  "armadilha": "O valor de a que quebra o sistema é a = −2 (onde o coeficiente a + 2 de z zera), não a = −3: quem pensa em −3 marca A ou E. E com a = −2 é o b que separa 'infinitas soluções' de 'nenhuma solução'.",
+  "alerta": "Na imagem da questão, a letra b não aparece em dois lugares: 'onde e são constantes reais' deve ser lido como 'onde a e b são constantes reais', e, na alternativa A, 'Se a = −3 e = −2' deve ser lido como 'Se a = −3 e b = −2'. Lida assim, a alternativa A continua falsa e o gabarito D se mantém.",
+  "essencial": {
+   "pede": "Qual afirmativa sobre o tipo do sistema (possível, impossível, indeterminado) é a correta.",
+   "chave": "Eliminar x e y leva a (a + 2)z = b + 3, linha que decide o tipo: a ≠ −2 dá solução única.",
+   "cuidado": "O valor crítico é a = −2, não −3; nele, b = −3 dá infinitas soluções, e outro b, nenhuma."
+  }
+ },
+ "42968790": {
+  "antes": {
+   "texto": "Duas equações e três incógnitas: há mais coisas desconhecidas do que informações, então não existe um único grupo possível. Isso se chama sistema indeterminado. Mesmo assim, a pergunta pode ter resposta única, porque ela não pede quantos turistas de cada país, pede o total. O truque é olhar as colunas de coeficientes: quando se somam as duas equações, o número que multiplica cada incógnita fica o mesmo, e aí o total aparece sozinho.",
+   "formulas": [
+    "1.º passeio: 20u + 28p + 24a = 400",
+    "2.º passeio: 12u + 4p + 8a = 144",
+    "somar duas equações: esquerdo com esquerdo, direito com direito"
+   ],
+   "simbolos": [
+    [
+     "u, p, a",
+     "quantos turistas do Uruguai, do Paraguai e da Argentina havia no grupo"
+    ],
+    [
+     "sistema indeterminado",
+     "sistema com infinitas soluções; não dá para achar cada incógnita, mas pode dar para achar uma combinação delas"
+    ],
+    [
+     "pôr em evidência",
+     "escrever o fator comum fora do parêntese: 32u + 32p + 32a = 32 × (u + p + a)"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Monte as duas equações",
+    "conta": "20u + 28p + 24a = 400 | 12u + 4p + 8a = 144",
+    "porque": "u, p e a = número de turistas do Uruguai, do Paraguai e da Argentina. Em cada passeio, número de turistas vezes o gasto de cada um, somado nos três países, dá o total: R$ 400,00 no primeiro (20, 28 e 24 por pessoa) e R$ 144,00 no segundo (12, 4 e 8).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some o gasto de cada nacionalidade nos dois passeios",
+    "conta": "20 + 12 = 32 | 28 + 4 = 32 | 24 + 8 = 32",
+    "porque": "Cada turista, seja de onde for, gastou R$ 32,00 nos dois passeios juntos. É isso que vai deixar o mesmo 32 multiplicando u, p e a.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some as duas equações",
+    "conta": "(20u + 28p + 24a) + (12u + 4p + 8a) = 400 + 144 → 32u + 32p + 32a = 544",
+    "porque": "Somar duas igualdades verdadeiras dá outra igualdade verdadeira. O lado esquerdo vira o gasto total do grupo nos dois passeios e o direito, R$ 544,00.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ponha o 32 em evidência",
+    "conta": "32 × (u + p + a) = 544",
+    "porque": "Pôr em evidência é o contrário da distributiva: o 32, que multiplica as três letras, sai do lado de fora do parêntese, 32u + 32p + 32a = 32 × (u + p + a). Dentro sobra o total de turistas, que é o pedido.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida para achar o total",
+    "conta": "u + p + a = 544/32 → u + p + a = 17",
+    "porque": "O 32 que multiplica passa dividindo. A divisão dá 17 porque 32 × 17 = 320 + 224 = 544. O total fica determinado mesmo sem saber quantos são de cada país.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 17 turistas no grupo.",
+  "checagem": "Invente um grupo que cumpra as duas despesas e conte as cabeças. Com u = 5, p = 3 e a = 9: primeiro passeio, 20 × 5 + 28 × 3 + 24 × 9 = 100 + 84 + 216 = 400; segundo, 12 × 5 + 4 × 3 + 8 × 9 = 60 + 12 + 72 = 144; e 5 + 3 + 9 = 17 pessoas. Outro grupo que também serve, u = 7, p = 5 e a = 5, dá 140 + 140 + 120 = 400 e 84 + 20 + 40 = 144, com 7 + 5 + 5 = 17. Grupos diferentes, sempre 17.",
+  "erradas": {
+   "A": "16 não confere: com 16 turistas, a soma das duas equações daria 32 × 16 = 512, e não 544.",
+   "B": "15 não confere: somando as equações, 32 × (u + p + a) = 544, e 544/32 = 17. Com 15 turistas, a soma seria 32 × 15 = 480.",
+   "C": "18 sai de usar o gasto médio do segundo passeio, (12 + 4 + 8)/3 = 8, e fazer 144/8 = 18. Isso supõe o mesmo número de turistas de cada país, o que não é dado; somando os passeios, 544/32 = 17.",
+   "D": "É o que sobra para quem insiste em achar as quantidades uma a uma. Combinando as duas equações chega-se a 2u + a = 19 (com p = u − 2), e o aluno marca o 19 que apareceu na tela. Mas 19 é o valor de 2u + a, não do grupo: por exemplo, com u = 5 vêm a = 9 e p = 3, e o grupo é 17."
+  },
+  "armadilha": "Não se pode saber quantos turistas de cada país havia (vários grupos cumprem as duas despesas), e isso não impede saber o total: somando as equações, o fator comum 32 multiplica exatamente u + p + a.",
+  "essencial": {
+   "pede": "O número total de turistas do grupo, sem saber quantos são de cada país.",
+   "chave": "Cada turista gastou 32 nos dois passeios (20 + 12, 28 + 4, 24 + 8); somando as equações, 32 × (u + p + a) = 544.",
+   "cuidado": "Não dá para achar turistas por país (vários grupos servem), e não precisa: o total sai de 544 ÷ 32."
+  }
  }
 }
