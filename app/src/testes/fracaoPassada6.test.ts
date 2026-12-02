@@ -71,29 +71,33 @@ describe('Y2: o nome da função e o ângulo ficam no lugar certo', () => {
 });
 
 describe('Y3: palavra solta não vira numerador', () => {
-  it('quí P23cb376 e P1dfb107: "x ao quadrado ÷ C" fica na linha', () => {
+  // decisão d11 do dono (02/12/2026): conta por extenso na explicação empilha como na conta, com o quadrado inteiro em
+  // cima; a palavra solta continua sem virar numerador ("o que reage" não sobe)
+  it('quí P23cb376 e P1dfb107: "x ao quadrado ÷ C" empilha inteiro (d11)', () => {
     const s = 'Chamando de x o que reage, a expressão fica x ao quadrado ÷ C = K, e com a aproximação da base fraca vale x ao quadrado = K x C.';
-    expect(fr(s, 'qui')).toEqual([]);
-    expect(fr('Kb = (2 × 10⁻⁴) ao quadrado ÷ 0,02 = 2 × 10⁻⁶, e não', 'qui')).toEqual([]);
+    expect(fr(s, 'qui')).toEqual(['x ao quadrado|C']);
+    expect(fr('Kb = (2 × 10⁻⁴) ao quadrado ÷ 0,02 = 2 × 10⁻⁶, e não', 'qui')).toEqual(['(2 × 10⁻⁴) ao quadrado|0,02']);
     const t = 'x ao quadrado ÷ C = K';
     expect(tokeniza(t).filter((k) => k.k === 'frac')).toEqual([]);
   });
   it('Q04.1 P0229d63 e F04.2: unidade depois da potência de 10 não é numerador', () => {
-    expect(fr('n = 7,2 × 10¹⁷ átomos ÷ 6,0 × 10²³ átomos/mol = 1,2 × 10⁻⁶ mol', 'qui')).toEqual([]);
+    // d11: a quantidade inteira, com a unidade, em cima e embaixo
+    expect(fr('n = 7,2 × 10¹⁷ átomos ÷ 6,0 × 10²³ átomos/mol = 1,2 × 10⁻⁶ mol', 'qui')).toEqual(['7,2 × 10¹⁷ átomos|6,0 × 10²³ átomos/mol']);
     expect(fr('1,2 × 10⁸ J úteis ÷ 1,2 × 10⁷ J por bloco = 10.', 'fis')).toEqual([]);
     expect(fr('1 U3O8 → 3 UF6; 10⁶ g ÷ 842 ≈ 1 187,6 mol', 'qui')).toEqual([]);
     // a variável com expoente antes não é número: "π r² h ÷ 2" continua com h sobre 2
     expect(fr('V₁ = π r² h ÷ 2', 'mat')).toEqual(['h|2']);
   });
   it('M11.3, M04.5 e Q06.1: "ao vértice", "não ÷ novo", "nem ÷ média", "não ÷10"', () => {
-    expect(fr('semelhança: (área da secção ÷ área da base) = (distância ao vértice ÷ h)²', 'mat')).toEqual([]);
+    // d11: a razão entre parênteses empilha com o nome inteiro ("ao vértice" fica no nome)
+    expect(fr('semelhança: (área da secção ÷ área da base) = (distância ao vértice ÷ h)²', 'mat')).toEqual(['área da secção|área da base', 'distância ao vértice|h']);
     expect(fr('O desconto é 5 ÷ preço antigo (22), não ÷ novo (17) nem ÷ média; não arredonde a razão no meio da conta.', 'mat')).toEqual(['5|preço antigo']);
     expect(fr('Pressão menor faz o volume CRESCER (×10, não ÷10); e a temperatura', 'qui')).toEqual([]);
   });
   it('nome com "novo" ou "antigo" cabe inteiro embaixo; verbo depois de "que" não é numerador', () => {
     expect(fr('Variação percentual = diferença ÷ valor antigo.', 'mat')).toEqual(['diferença|valor antigo']);
     expect(fr('valor antigo = valor novo ÷ (1 + i)', 'mat')).toEqual(['valor novo|1 + i']);
-    expect(fr('tempo que falta = trabalho que falta ÷ ritmo novo', 'mat')).toEqual([]);
+    expect(fr('tempo que falta = trabalho que falta ÷ ritmo novo', 'mat')).toEqual(['trabalho que falta|ritmo novo']); // d11
     expect(fr('dizer que r ÷ q = 6 é dizer que r é 6 vezes q', 'mat')).toEqual(['r|q']);
   });
 });
@@ -135,10 +139,11 @@ describe('Y4: frações de conta que estavam na linha', () => {
     expect(fr('E = desenho / real (mesma unidade)', 'mat')).toEqual(['desenho|real']);
     expect(fr('média mensal = total / número de meses', 'mat')).toEqual(['total|número de meses']);
   });
-  it('fica na linha: razão com nome, sem "=" ("razão carga/massa", "razão lucro/custo"), verso e "e/ou"', () => {
-    expect(fr('A espectrometria de massas separa íons pela relação carga/massa.', 'qui')).toEqual([]);
-    expect(fr('A razão lucro/custo foi de 1 para 1,5', 'mat')).toEqual([]);
-    expect(fr('Energia seria força × comprimento; a razão B/A é comprimento/tempo².', 'fis')).toEqual([]);
+  // decisão d11 do dono (02/12/2026): a razão com nome é conta na explicação e empilha; verso e "e/ou" ficam na linha
+  it('razão com nome empilha (d11); verso e "e/ou" ficam na linha', () => {
+    expect(fr('A espectrometria de massas separa íons pela relação carga/massa.', 'qui')).toEqual(['carga|massa']);
+    expect(fr('A razão lucro/custo foi de 1 para 1,5', 'mat')).toEqual(['lucro|custo']);
+    expect(fr('Energia seria força × comprimento; a razão B/A é comprimento/tempo².', 'fis')).toEqual(['B|A', 'comprimento|tempo²']);
     expect(fr('enganos, / tu que', 'por')).toEqual([]);
     expect(fr('e/ou', 'ing')).toEqual([]);
   });

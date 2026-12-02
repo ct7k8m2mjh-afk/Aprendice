@@ -417,6 +417,9 @@ export function partesFracao(texto: string, materia?: string, inteira = false, t
       return out;
     }
   }
+  // conta por extenso numa explicação (decisão d11 do dono, 02/12/2026): empilha como na conta
+  const ext = contasPorExtenso(texto, materia);
+  if (ext.length) return ext.flatMap((p) => (p.t === 'txt' && p.v ? partesFracao(p.v, materia, false, titulo) : p.t === 'txt' ? [] : [p]));
   const fim: ParteFracao[] = [];
   for (const p of divisoes(texto, materia)) {
     if (p.t !== 'txt') { fim.push(p); continue; }
@@ -1290,5 +1293,68 @@ export function trechosCitacao(texto: string, materia?: string): [number, number
     const palavras = q.split(/\s+/).filter((w) => (w.match(/[A-Za-zÀ-ÿ]/g) || []).length >= 2).length;
     if (calculo ? /^[A-ZÀ-Ý]/.test(q) && palavras >= 6 : palavras >= 3) out.push([m.index, m.index + m[0].length]);
   }
+  return out;
+}
+
+/* ---------------------------------------------------------------- conta por extenso na explicação (d11) */
+/**
+ * Decisão d11 do dono (02/12/2026), sobre as divisões que a revisão de 21/11 deixou na linha (questão-correção 6, Z4):
+ * "depende: se for conta em explicação, use embaixo do outro, pois na conta será usado um embaixo do outro, então a
+ * explicação precisa ser como na conta". Quando a explicação fala de uma conta escrita por extenso, a divisão empilha
+ * com o nome inteiro em cima e embaixo, como na conta. Só em Matemática, Física e Química; o texto não muda.
+ * - razão nomeada: "razão carga/massa", "relação carga/massa", "razão lucro/custo", "razão B/A" (e o outro lado de
+ *   "a razão B/A é comprimento/tempo²"); grandeza definida por palavras: "Velocidade seria comprimento/tempo";
+ * - divisão por extenso depois de "=": "tempo que falta = trabalho que falta ÷ ritmo novo",
+ *   "n = número de átomos ÷ 6,0 × 10²³", "n = 7,2 × 10¹⁷ átomos ÷ 6,0 × 10²³ átomos/mol = …";
+ * - "x ao quadrado ÷ C = K", "(6 × 10⁻⁴) ao quadrado ÷ 0,02 = …": o quadrado inteiro em cima;
+ * - razão entre parênteses: "(área da secção ÷ área da base)", "(distância ao vértice ÷ h)²".
+ * Fica na linha: par de "ou" ("masculino/feminino"), unidade ("C/kg", "km/h") e citação da prova.
+ */
+const PAL_EXT = String.raw`[A-Za-zÀ-ÿα-ω]+`;
+const NOME_EXT = String.raw`[a-zà-ÿ]{2,}(?: [a-zà-ÿ]+){0,4}`;
+const NUM_EXT = String.raw`\d+(?:,\d+)?(?: × ${POT10})?`;
+const FIM_EXT = String.raw`(?=\s*$|[,;:.!?)]|\s+[=≈→])`;
+const RE_EXT: { re: RegExp; ok?: (m: RegExpExecArray) => boolean; partes: (m: RegExpExecArray) => [number, string, string, string][] }[] = [
+  // "razão carga/massa", "razão B/A é comprimento/tempo²"
+  { re: new RegExp(String.raw`(?<=(?:^|[^A-Za-zÀ-ÿ])(?:razão|relação|razões) )(${PAL_EXT})/(${PAL_EXT}[²³]?)(?: (?:é|seria) (${PAL_EXT})/(${PAL_EXT}[²³]?))?(?![A-Za-zÀ-ÿ0-9/²³])`, 'gu'),
+    ok: (m) => !X_OU.has(`${m[1]}/${m[2]}`.toLowerCase()) && !UNIDADES_NOME.has(m[1]) && !UNIDADES_NOME.has(m[2]),
+    partes: (m) => {
+      const out: [number, string, string, string][] = [[m.index, `${m[1]}/${m[2]}`, m[1], m[2]]];
+      if (m[3]) out.push([m.index + m[0].length - m[3].length - 1 - m[4].length, `${m[3]}/${m[4]}`, m[3], m[4]]);
+      return out;
+    } },
+  // "Velocidade seria comprimento/tempo"
+  { re: /(?<=(?:^|[.;!?] )[A-ZÀ-Ý][a-zà-ÿ]+ (?:seria|é) )([a-zà-ÿ]{4,})\/([a-zà-ÿ]{4,}[²³]?)(?![A-Za-zÀ-ÿ0-9/²³])/gu,
+    ok: (m) => !X_OU.has(`${m[1]}/${m[2]}`.toLowerCase()), partes: (m) => [[m.index, m[0], m[1], m[2]]] },
+  // "= trabalho que falta ÷ ritmo novo", "= número de átomos ÷ 6,0 × 10²³", "= 7,2 × 10¹⁷ átomos ÷ 6,0 × 10²³ átomos/mol"
+  { re: new RegExp(String.raw`(?<=[=≈] )((?:${NUM_EXT} )?${NOME_EXT}) ÷ (${NUM_EXT}(?: [a-zà-ÿ]+(?:\/[a-z]+)?)?|${NOME_EXT})${FIM_EXT}`, 'gu'),
+    ok: (m) => /[a-zà-ÿ]{3,}/.test(m[1]) && !/ (?:e|ou|que se)$/.test(m[1]), partes: (m) => [[m.index, m[0], m[1], m[2]]] },
+  // "x ao quadrado ÷ C = K", "(6 × 10⁻⁴) ao quadrado ÷ 0,02"
+  { re: new RegExp(String.raw`(?<![A-Za-zÀ-ÿ0-9)])((?:[a-zA-Z]|\([^()\n]{1,24}\)) ao quadrado) ÷ (${NUM_EXT}|[A-Za-z])(?=\s*[=≈])`, 'gu'),
+    partes: (m) => [[m.index, m[0], m[1], m[2]]] },
+  // "(área da secção ÷ área da base)", "(distância ao vértice ÷ h)²"
+  { re: new RegExp(String.raw`(?<=\()(${NOME_EXT}) ÷ (${NOME_EXT}|[a-zA-Z])(?=\))`, 'gu'),
+    ok: (m) => !/\b(?:e|ou|que)\b/.test(m[0]), partes: (m) => [[m.index, m[0], m[1], m[2]]] },
+];
+function contasPorExtenso(texto: string, materia?: string): ParteFracao[] {
+  if (!materia || !/^(?:mat|fis|qui)$/.test(materia) || !/[/÷]/.test(texto)) return [];
+  const achados: [number, string, string, string][] = [];
+  for (const r of RE_EXT) {
+    r.re.lastIndex = 0;
+    for (let m = r.re.exec(texto); m; m = r.re.exec(texto)) {
+      if (r.ok && !r.ok(m)) continue;
+      for (const p of r.partes(m)) if (!achados.some(([a, o]) => p[0] < a + o.length && a < p[0] + p[1].length)) achados.push(p);
+    }
+  }
+  if (!achados.length) return [];
+  achados.sort((x, y) => x[0] - y[0]);
+  const out: ParteFracao[] = [];
+  let ult = 0;
+  for (const [a, orig, n, d] of achados) {
+    if (a > ult) out.push({ t: 'txt', v: texto.slice(ult, a) });
+    out.push({ t: 'frac', n, d, orig, sep: orig.includes(' ÷ ') ? ' ÷ ' : '/' });
+    ult = a + orig.length;
+  }
+  if (ult < texto.length) out.push({ t: 'txt', v: texto.slice(ult) });
   return out;
 }
