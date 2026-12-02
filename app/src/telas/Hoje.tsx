@@ -19,7 +19,7 @@ const DATA_DIA_MES = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: '
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 const pct = (x: number) => (x * 100).toLocaleString('pt-BR', { maximumFractionDigits: x * 100 < 1 ? 2 : 1 }) + '%';
 
-function comeca(tipo: SessaoHoje['tipo'], it: SessaoHoje['it']) {
+export function comeca(tipo: SessaoHoje['tipo'], it: SessaoHoje['it']) {
   const agora = Date.now();
   atualiza((x) => ({ ...x, sessaoHoje: { it, i: 0, res: {}, t0: agora, tipo, dia: iniDia(agora) } }));
 }
