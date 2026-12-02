@@ -22,6 +22,15 @@ refazer (glicose, piruvato, molécula, mol...) é explicado em poucas palavras n
 mostra o desenho/esquema sem dizer o que é falhou: cada etapa diz o que acontece. Conta citada na explicação vai como na
 conta, fração a/b. Continua curto: a explicação entra no lugar certo do passo, não como texto a mais.
 
+**Fluxo novo (dono, 02/12/2026; `FLUXO-NOVO.md`), valendo a partir de B06.2:** antes de cada conteúdo,
+`python3 ferramentas/super-revisao/checa.py bio <sub> docs/revisao-site/super-revisao/trabalho/bio-<sub>.checa.json`;
+os avisos das questões do lote vão para o professor (confirma ou descarta). O ALUNO comum (2 etapas) sai. Professor e
+ALUNO LEIGO (`model: "haiku"`) rodam em paralelo. Segundo professor só com sinal de risco (certeza baixa, letra diferente
+do gabarito, achado de `erro`, aviso `conta`/`gabarito`/`resp-valor`). O professor confere também: (1) um aluno que NÃO
+sabe o conteúdo refaria só com os 4 blocos? (2) o mesmo símbolo/letra quer dizer a mesma coisa nos passos e nas
+`erradas`; (3) a pegadinha leva a uma alternativa errada concreta desta questão; (4) "→" só para "vira", "corresponde a"
+em palavras ou em linhas separadas, "·" nunca separa duas contas. Gravidade: `erro | falta | confuso`.
+
 ## PROFESSOR (lote de até 15 questões do mesmo conteúdo)
 Professor experiente da matéria, de cursinho de ponta. Leia antes `.claude/skills/resolucao-exercicios/SKILL.md` e o
 guia da matéria (`.claude/skills/resolucao-exercicios/materias/biologia.md`, `quimica.md` ou `geografia.md`).
