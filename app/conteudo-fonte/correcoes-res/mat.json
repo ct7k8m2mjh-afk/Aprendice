@@ -5681,5 +5681,157 @@
    "chave": "Siga o saldo mês a mês: rende 1 %, sai a parcela e só o resto rende no mês seguinte. Faltam 557 para a última.",
    "cuidado": "O 1 % do 2.º mês incide sobre os 14 300 que sobraram, não sobre o saldo anterior. Esquecer a parcela leva a 397."
   }
+ },
+ "092f005d": {
+  "antes": {
+   "texto": "Uma bomba de infusão pinga a medicação sem parar, e a dose vem dada por quilograma do paciente e por minuto de tratamento. Para achar a massa total basta multiplicar: taxa × massa do paciente × tempo, com o tempo na mesma unidade da taxa. Aqui a taxa está em micrograma e o frasco está em miligrama, então converter é obrigatório. E o volume do frasco não entra na conta: frasco se conta pela massa de medicamento que ele guarda.",
+   "formulas": [
+    "massa total = dose por kg por minuto × massa do paciente × tempo em minutos",
+    "1 µg = 10⁻³ mg = 0,001 mg",
+    "número de frascos = massa total ÷ massa de um frasco"
+   ],
+   "simbolos": [
+    [
+     "µg",
+     "micrograma: a milésima parte do miligrama, ou seja, 1 µg = 0,001 mg"
+    ],
+    [
+     "mg",
+     "miligrama, unidade de massa"
+    ],
+    [
+     "mL",
+     "mililitro, unidade de volume (quanto de líquido), não de massa"
+    ],
+    [
+     "10⁻³",
+     "dez elevado a menos três, que é 1 ÷ 1 000 = 0,001"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Ache a dose por minuto deste paciente",
+    "conta": "2 µg por kg por minuto × 80 kg = 160 µg por minuto",
+    "porque": "A dose é 'por quilograma', então ela se multiplica pelos 80 kg do paciente. O resultado já é a quantidade que entra na veia a cada minuto.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Passe de micrograma para miligrama",
+    "conta": "160 µg = 160 × 10⁻³ mg = 0,16 mg por minuto",
+    "porque": "O frasco é descrito em miligramas, e só se divide número por número quando as duas estão na mesma unidade. Como 1 µg = 0,001 mg, o número fica mil vezes menor.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Converta as 5 horas em minutos",
+    "conta": "5 × 60 = 300 minutos",
+    "porque": "A dose é por minuto, então o tempo precisa estar em minutos. Cada hora tem 60 minutos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique a taxa pelo tempo total",
+    "conta": "0,16 × 300 = 48 mg",
+    "porque": "Se a cada minuto entram 0,16 mg e foram 300 minutos seguidos, o total é a taxa multiplicada pela quantidade de minutos. É a mesma ideia de velocidade × tempo = distância.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida pela massa de um frasco",
+    "conta": "48 ÷ 8 = 6 frascos",
+    "porque": "Cada frasco oferece 8 mg da substância. Quantas vezes 8 mg cabem em 48 mg é quantos frascos a enfermagem precisou abrir.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 6 frascos.",
+  "checagem": "Faça pelo volume, que é o caminho oposto. Cada frasco tem 8 mg em 4 mL, ou seja, 2 mg por mL. Os 48 mg ocupam 48 ÷ 2 = 24 mL, e 24 ÷ 4 = 6 frascos. Dá o mesmo 6, agora passando pelos mililitros. Multiplicando de volta: 6 × 8 = 48 mg, igual ao total calculado.",
+  "erradas": {
+   "B": "48 ÷ 4 = 12: o aluno divide a massa total pelo VOLUME do frasco (4 mL). Dividir miligrama por mililitro não dá número de frascos. Conferindo: 12 frascos conteriam 12 × 8 = 96 mg, o dobro do que foi usado.",
+   "C": "10 frascos dariam 10 × 8 = 80 mg. A dose total é 2 µg × 80 kg × 300 min = 48 000 µg = 48 mg, o que dá 6 frascos.",
+   "D": "4 frascos dão 4 × 8 = 32 mg, menos que os 48 mg do tratamento (2 µg × 80 kg × 300 min).",
+   "E": "2 não confere: 2 frascos têm 2 × 8 = 16 mg, só um terço dos 48 mg do tratamento (2 µg × 80 kg × 300 min = 48 000 µg = 48 mg)."
+  },
+  "armadilha": "O frasco traz dois números (4 mL e 8 mg) e só um deles serve, porque a conta é de massa. E a expressão 'para cada minuto' obriga a transformar as 5 horas em 300 minutos antes de multiplicar.",
+  "essencial": {
+   "pede": "Quantos frascos de 8 mg foram usados em 5 horas de infusão de 2 µg por kg por minuto, para 80 kg.",
+   "chave": "Dose por minuto 160 µg = 0,16 mg; em 300 minutos são 48 mg; 48 ÷ 8 = 6 frascos.",
+   "cuidado": "A conta é de massa: os 4 mL do frasco não entram. E 5 horas precisam virar 300 minutos antes de multiplicar."
+  }
+ },
+ "Ed18069f": {
+  "antes": {
+   "texto": "Remédio de criança é calculado pela massa dela: tantos miligramas para cada quilo. Essa conta dá a dose do dia inteiro, que depois é repartida entre as tomadas. Só no final a dose em miligramas vira volume em mililitros, usando o que a tabela diz que existe dentro de cada 5 mL do frasco. São três etapas em fila: dose do dia, dose de uma tomada, volume dessa tomada.",
+   "formulas": [
+    "dose diária = 25 mg × massa em kg",
+    "dose de cada tomada = dose diária ÷ 3, porque de 8 em 8 horas são 3 tomadas por dia",
+    "volume = (dose da tomada ÷ miligramas contidos em 5 mL) × 5"
+   ],
+   "simbolos": [
+    [
+     "mg",
+     "miligrama, a milésima parte de um grama; é quanto de remédio existe"
+    ],
+    [
+     "mL",
+     "mililitro, a milésima parte de um litro; é quanto de líquido se bebe"
+    ],
+    [
+     "25 mg/kg",
+     "vinte e cinco miligramas de remédio para cada quilograma de massa da criança"
+    ],
+    [
+     "(250 mg + 62,5 mg)/5 mL",
+     "em cada 5 mL da suspensão existem 250 mg de amoxicilina mais 62,5 mg de ácido clavulânico"
+    ],
+    [
+     "de 8 em 8 horas",
+     "uma tomada a cada 8 horas; como o dia tem 24 horas, são 3 tomadas"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte quantas tomadas tem o dia",
+    "conta": "24 ÷ 8 = 3 tomadas por dia",
+    "porque": "O rodapé da tabela diz que a dose diária é dividida em administrações de 8 em 8 horas. O dia tem 24 horas, então cabem 3 tomadas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule a dose do dia inteiro",
+    "conta": "25 × 39 = 975 mg por dia",
+    "porque": "A nota de rodapé manda usar 25 mg para cada quilo. O paciente tem 39 kg, então são 39 porções de 25 mg. A idade (11 anos) só serve para avisar que ele não usa comprimido, que é para acima de 12 anos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Reparta a dose entre as tomadas",
+    "conta": "975 ÷ 3 = 325 mg por tomada",
+    "porque": "A pergunta é quanto ele ingere a cada 8 horas, não no dia todo. Os 975 mg do dia são divididos igualmente pelas 3 tomadas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Veja quanto remédio há em 5 mL da suspensão",
+    "conta": "250 + 62,5 = 312,5 mg em 5 mL",
+    "porque": "A dose de 25 mg/kg vale para o antibiótico inteiro, e o antibiótico é a soma dos dois princípios. A segunda nota confirma: cada 25 mg é formado por 20 mg de amoxicilina mais 5 mg de ácido clavulânico. Então os dois têm que ser somados.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Troque miligramas por mililitros (V = volume procurado)",
+    "conta": "312,5 mg — 5 mL | 325 mg — V | V = 325 × 5/312,5 → V = 1 625/312,5 → V = 5,2 mL",
+    "porque": "A suspensão é homogênea: o dobro do volume carrega o dobro de remédio. Por isso a proporção vale, e multiplicar em cruz resolve. Como 325 é um pouco maior que 312,5, o volume tem que ser um pouco maior que 5 mL.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 5,2 mL de suspensão a cada 8 horas.",
+  "checagem": "Refaça olhando só para a amoxicilina. Em cada 25 mg da dose há 20 mg de amoxicilina, então o dia pede 20 × 39 = 780 mg, e cada tomada pede 780 ÷ 3 = 260 mg. O frasco traz 250 mg de amoxicilina em 5 mL, logo 260 × 5 ÷ 250 = 5,2 mL. Mesmo resultado por um caminho independente.",
+  "erradas": {
+   "B": "4,8 mL é a regra de três montada de cabeça para baixo: 312,5 × 5 ÷ 325 = 4,8 (aproximadamente). Repare que esse número é menor que 5 mL, quando a dose pedida, 325 mg, é maior que os 312,5 mg que cabem em 5 mL — o volume tinha que passar de 5, não ficar abaixo.",
+   "C": "4,5 mL entregam 4,5 × 312,5 ÷ 5 = 281,25 mg, menos que os 325 mg da tomada (25 × 39 ÷ 3).",
+   "D": "5,4 mL entregam 5,4 × 312,5 ÷ 5 = 337,5 mg, acima dos 325 mg da tomada (25 × 39 ÷ 3).",
+   "E": "5,6 mL entregam 5,6 × 312,5 ÷ 5 = 350 mg por tomada, o que daria 1 050 mg por dia. Isso corresponde a 25 mg/kg de uma criança de 42 kg. É dose de gente mais pesada que o paciente de 39 kg."
+  },
+  "armadilha": "A dose de 25 mg/kg é dos dois princípios somados, então o que conta como remédio em 5 mL é 250 + 62,5 = 312,5 mg — e a dose do dia ainda precisa ser dividida por 3 antes de virar volume.",
+  "essencial": {
+   "pede": "O volume de suspensão oral por tomada, a cada 8 horas, para um paciente de 39 kg.",
+   "chave": "Dose do dia 25 × 39 = 975 mg, por tomada 325 mg; em 5 mL há 312,5 mg: V = 325 × 5 ÷ 312,5 = 5,2 mL.",
+   "cuidado": "A dose de 25 mg/kg soma os dois princípios, por isso 250 + 62,5 mg em 5 mL. Divida o dia por 3 antes de ir a mL."
+  }
  }
 }
