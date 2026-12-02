@@ -15,7 +15,8 @@ ainda não foi gravado. P01.1 ganhou 8 questões novas em 27/11: fazer um lote n
 `sr3.py aplica` grava "A alternativa X" no lugar de "A X" (regra da revisão funcional de 02/12) e aceita `antes` antigo.
 Transcrição estragada (para a coordenação): Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
 (resíduos "13", "01", "#####" nas alternativas), P2f2c8bc1 (trecho de Capitães da Areia colado na alternativa E),
-P54279fd0 (números romanos e grifo perdidos).
+P54279fd0 (números romanos e grifo perdidos), P789b2ec7 (UERJ: o conto "Cena antiga" falta no print e no texto; só
+aparece na questão 13, P8d051273).
 Roteiro de orquestração: `orquestrador-sr3.md` (a sessão principal orquestra; subagente não tem a ferramenta Agent).
 Regras da coordenação: no máximo 4 agentes ao mesmo tempo (3 + a sessão); ALUNO e CRÍTICO DE TELA com model "sonnet";
 cada agente pode pegar 2 lotes.
@@ -69,3 +70,4 @@ Por conteúdo: quantas questões o aluno leigo acertou de primeira (só com a re
 | P01.1 (lote m4) | 15 | 11 | 4 (todas passaram na 2ª tentativa) | 0 |
 | P01.2 (lote 17) | 15 | 15 | 0 | 0 |
 | P01.1 (lote m5) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 18) | 15 | 15 | 0 | 0 |
