@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B05.5 (lote 1 no aluno leigo, lote 2 no professor), B05.6 em diante (B05.1 a B05.4 feitos; crítico B03 feito; falta crítico de tela B04 e B05). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B05.6 (5 lotes montados; lote 1 no corretor, lote 2 no professor), B06 em diante (B05.1 a B05.5 feitos; crítico B03 feito; falta crítico de tela B04 e B05). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -39,6 +39,7 @@ CONTINUAR DE: B05.5 (lote 1 no aluno leigo, lote 2 no professor), B05.6 em diant
 | B05.2 | 15 | 1 | 35 | 2/17 | — | — |
 | B05.3 | 31 | 2 | 47 | 2/18 | — | 29 / 2 |
 | B05.4 | 19 | 2 | 21 | 2/17 | — | 19 / 0 |
+| B05.5 | 31 | 2 | 29 | 1/10 | P15367bf9 (dupla leitura; coordenação) | 28 / 2 (+1 sem acerto) |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
@@ -58,6 +59,7 @@ CONTINUAR DE: B05.5 (lote 1 no aluno leigo, lote 2 no professor), B05.6 em diant
 - P05c39044 (URCA 2024.2 q46, B02.5): oficial D mantida (gabarito corrigido, não anulada); a B também é defensável. Recursos de urca.br não acessíveis desta sessão; explicado no alerta.
 - P5894717e (IME 2025 q35, B02.3): sem gabarito oficial ("gabarito do Aprendice em preparação"); professor da super revisão resolveu às cegas e deu D = preliminar.
 - Pe8aa4f48 (PUC-Campinas 2025): oficial B mantida; a D também tem base fisiológica (CFTR abre com ATP, cloreto a favor do gradiente). Sem errata/anulação na web; explicado no alerta. Avaliar se é caso de anular.
+- P15367bf9 (UDESC 2023.2 q22, B05.5; aluno leigo sem acerto após 3 tentativas): oficial B (totipotentes), mantida após recursos; o comando pede célula que forme "qualquer um dos tipos de célula do corpo de um adulto", e a pluripotente (E) também forma. A resolução desempata pela definição ("qualquer um dos tipos" = totipotente) e o alerta explica a dupla leitura, mas o aluno leigo não chega à B só pelo raciocínio. Avaliar se é caso de anular.
 
 ## Texto da questão para a coordenação (DADO)
 - DADO B04.4 (trabalho/bio-B04.4-{1,2,3}.dados.json): P50d4c94e (rótulos da figura na E), P885a8ef9, P741cd655, P2cf1e5c1 (alternativas dentro do enunciado), Pdfdb7ef7, P426fe963, P042315a, P0c046a1 (acentos e hifens quebrados).
