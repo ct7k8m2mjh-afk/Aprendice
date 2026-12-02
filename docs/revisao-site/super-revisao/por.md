@@ -85,3 +85,7 @@ Por conteúdo: quantas questões o aluno leigo acertou de primeira (só com a re
 | P01.2 (lote 24, fluxo novo) | 15 | 14 | 1 (passou na 3ª tentativa) | 0 |
 | P01.2 (lote 23) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
 | P01.1 (lote m12) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 25, fluxo novo) | 15 | 13 | 2 (Pcc475e04 passou na 2ª; P56aea9e8 sem acerto pleno, ver abaixo) | 1 |
+
+P56aea9e8 (Udesc, "Da praia", Rubem Braga): depois de 3 tentativas o aluno leigo marca a B (certa) só por eliminação, porque a
+parte "solidão urbana" da alternativa vem do resto da crônica, que a prova não traz. Avisado à coordenação.
