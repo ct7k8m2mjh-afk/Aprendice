@@ -96,3 +96,4 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.2 (lote 26, fluxo novo) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
 | P01.1 (lote m13) | 15 | 14 | 1 (P614d7f14 sem acerto pleno: questão discutível, ver por-achados) | 1 |
 | P01.1 (lote m14) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 27, fluxo novo) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
