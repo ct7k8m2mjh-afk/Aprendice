@@ -8,6 +8,11 @@ sem o texto de apoio. Na transcrição, `~~texto~~` é ITÁLICO da prova (não r
 Português, História e Inglês têm resolução em TEXTO (sem animação): a `conta` de cada passo é o trecho citado ou a
 informação localizada.
 
+**Regra do dono (02/12/2026; ver PROTOCOLO.md):** a resolução explica POR QUE aquela regra ou caminho é o que se usa e
+DE ONDE vem cada informação (o trecho do texto, a figura), mostrando onde ela entra no raciocínio; termo técnico de que
+o aluno precisa é explicado em poucas palavras na primeira vez que aparece. Continua curta: a explicação entra no lugar
+certo do passo. PROFESSOR, ALUNO, CORRETOR e PROFESSOR NOVO conferem isso em cada questão.
+
 ## PROFESSOR (lote de até 15 questões)
 Você é professor experiente da matéria, de cursinho de ponta. Leia antes `.claude/skills/resolucao-exercicios/SKILL.md`
 e o guia da matéria em `.claude/skills/resolucao-exercicios/materias/`.
