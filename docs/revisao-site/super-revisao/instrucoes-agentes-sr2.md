@@ -69,6 +69,10 @@ indicados. Arquivos montados por `python3 ferramentas/resolucoes/leigo.py prepar
    qual parte da resolução tirou aquilo.
 3. Marque uma letra. Se precisou de algo que a resolução não deu (fórmula sem explicação, valor sem origem, termo não
    explicado, passo pulado), `falhou: true`, mesmo que tenha acertado.
+Rigor (sem isso o teste não vale): abra TODO print com `ler_o_print` true ou figura; o `caminho` tem um item por passo
+do raciocínio (não um resumo); o caminho chega à letra pelo raciocínio dos passos. Chegar só por eliminação ("as outras
+estão erradas, sobra esta") ou com algo que você já sabia da matéria é `falhou: true` (diga qual passo não deu o
+caminho direto). Na dúvida, falhou.
 Grave `<lote>.leigo<t>.json`: `[{"id","letra","caminho":[{"passo":"...","de_onde":"passo 2 / pegadinha / ..."}],
 "falhou": bool,"onde_travou":"passos.N | pegadinha | ...","faltou":"uma frase"}]`. Responda só 2 linhas.
 Fluxo: tentativa 1 roda junto com professor e aluno, sobre a resolução original; as falhas vão ao CORRETOR (papel

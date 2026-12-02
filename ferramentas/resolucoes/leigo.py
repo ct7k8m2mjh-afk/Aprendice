@@ -62,7 +62,7 @@ def res_atual(e):
     return v
 
 
-def esconde(txt, gab, alt_certa):
+def esconde(txt, gab, alt_certa, texto_alt=False):
     if not isinstance(txt, str):
         return txt
     s = re.sub(r'\b([Aa]lternativas?|[Ll]etras?|[Gg]abarito|[Rr]esposta)\s*:?\s*\(?' + gab + r'\)?(?![a-zà-ú])',
@@ -70,18 +70,18 @@ def esconde(txt, gab, alt_certa):
     s = re.sub(r'\(' + gab + r'\)', '(' + ESC + ')', s)
     a = (alt_certa or '').strip().strip('.').strip()
     a = re.sub(r'^\(\s*\)\s*', '', a)
-    if len(a) >= 3:
+    if texto_alt and len(a) >= 3:  # o texto da alternativa certa só some no fecho (último passo)
         s = s.replace(a, ESC)
     return s
 
 
-def limpa(v, gab, alt):
+def limpa(v, gab, alt, texto_alt=False):
     if isinstance(v, str):
-        return esconde(v, gab, alt)
+        return esconde(v, gab, alt, texto_alt)
     if isinstance(v, list):
-        return [limpa(x, gab, alt) for x in v]
+        return [limpa(x, gab, alt, texto_alt) for x in v]
     if isinstance(v, dict):
-        return {k: limpa(x, gab, alt) for k, x in v.items()}
+        return {k: limpa(x, gab, alt, texto_alt) for k, x in v.items()}
     return v
 
 
@@ -102,7 +102,8 @@ def cmd_prepara(lote, t=1, ids=None):
         rs.append({'id': e['id'],
                    'a_pegadinha': limpa(r.get('armadilha'), gab, alt),
                    'resolucao_passo_a_passo': [limpa({k: p.get(k) for k in ('faz', 'conta', 'porque') if p.get(k)},
-                                                     gab, alt) for p in r.get('passos', [])],
+                                                     gab, alt, i == len(r.get('passos', [])) - 1)
+                                               for i, p in enumerate(r.get('passos', []))],
                    **({'quadro': limpa(r['quadro'], gab, alt)} if r.get('quadro') else {}),
                    'por_que_outras_alternativas_estao_erradas (sem as letras)': erradas})
         qs.append({x: e[x] for x in ('id', 'prova', 'texto_da_prova', 'alternativas', 'print', 'ler_o_print')
