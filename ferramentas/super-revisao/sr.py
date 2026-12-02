@@ -311,7 +311,14 @@ def cmd_leigo(lote, so=None):
                 # trecho da conta (depois da última seta) e a letra
                 conta = str(p.get('conta') or '')
                 partes_c = conta.rsplit('→', 1)
-                conta = (tira(partes_c[0]) + '→ ???') if len(partes_c) == 2 else '???'
+                if len(partes_c) == 2:
+                    resto = tira(partes_c[0])
+                    # o valor final costuma estar também depois do último "=" (ex.: "9/4 h = 2,25 h = 2 h 15 min")
+                    if '=' in resto:
+                        resto = resto.rsplit('=', 1)[0] + '= ??? '
+                    conta = resto + '→ ???'
+                else:
+                    conta = '???'
                 passos.append({'faz': tira(p.get('faz')), 'conta': conta, 'porque': tira(p.get('porque'))})
             else:
                 passos.append({k: tira(p.get(k)) for k in ('faz', 'conta', 'porque') if p.get(k)})
