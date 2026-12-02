@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B06.1 (3 lotes montados; lote 1 no corretor, lote 2 no professor), B06.2 em diante (tema B05 completo; crítico B03 feito; falta crítico de tela B04 e B05). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B06.2 (fluxo novo; lote 1 em P7332b9cd tentativa 2, lote 2 no aluno leigo), B06.3 em diante (B06.1 feito; tema B05 completo; críticos de tela B01–B05 feitos; correção em massa de vocabulário em B06 em curso, VOCAB-B06.md). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -41,6 +41,7 @@ CONTINUAR DE: B06.1 (3 lotes montados; lote 1 no corretor, lote 2 no professor),
 | B05.4 | 19 | 2 | 21 | 2/17 | — | 19 / 0 |
 | B05.5 | 31 | 2 | 29 | 1/10 | P15367bf9 (dupla leitura; coordenação) | 28 / 2 (+1 sem acerto) |
 | B05.6 | 74 | 5 | 71 | 7/36 | — | 70 / 4 |
+| B06.1 | 38 | 3 | 100 | 9/68 | — | 27 / 7 (+4 sem acerto) |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
@@ -49,6 +50,9 @@ CONTINUAR DE: B06.1 (3 lotes montados; lote 1 no corretor, lote 2 no professor),
 ## Crítico de tela por tema
 - B01 (23/11): 12 questões (2 por conteúdo) em 390/1280 px, claro/escuro (48 passadas), resposta errada + animação até o fim + "outras erradas"; escada, tema, flashcards, revisão geral, slides, essencial. Nenhum problema (bio-B01.tela.json vazio).
 - B02 (01/12): 11 questões em 390/1280, claro/escuro; P96f3a9da com fração empilhada. Único achado (código, site todo): aviso do React "does not recognize the fetchPriority prop" na capa da matéria (Materia.tsx) → corrigido com o atributo `fetchpriority` e teste `semAvisoReact.test.ts`.
+
+- B03 (01/12): feito (ver achados P03983371 "×" e " · " no quadro de P16bdd393, corrigidos nos lotes).
+- B04 e B05 (02/12): 14 questões corrigidas em 390/1280, claro/escuro, animação até o fim; escada, revisão, flashcards, essencial. Nenhum problema (bio-B04B05.tela.json vazio).
 
 ## Gabaritos para a coordenação (anular / errata)
 - ANULAR P73e57c18 (UNIRG 2024 q19, B05.1): enunciado diz "120 pares de bases" (= 240 bases → T, C, G = 30, 90, 90, fora das alternativas); a oficial A (30, 30, 30) só sai lendo 120 como total de bases. Sem errata/anulação achada (site da UNIRG fora da rede). Resolução não reescrita.
@@ -60,6 +64,8 @@ CONTINUAR DE: B06.1 (3 lotes montados; lote 1 no corretor, lote 2 no professor),
 - P05c39044 (URCA 2024.2 q46, B02.5): oficial D mantida (gabarito corrigido, não anulada); a B também é defensável. Recursos de urca.br não acessíveis desta sessão; explicado no alerta.
 - P5894717e (IME 2025 q35, B02.3): sem gabarito oficial ("gabarito do Aprendice em preparação"); professor da super revisão resolveu às cegas e deu D = preliminar.
 - Pe8aa4f48 (PUC-Campinas 2025): oficial B mantida; a D também tem base fisiológica (CFTR abre com ATP, cloreto a favor do gradiente). Sem errata/anulação na web; explicado no alerta. Avaliar se é caso de anular.
+- P2fbd0593 e Pd14edb3a (B06.1, aluno leigo sem acerto após 3 tentativas; gabarito C, sem suspeita): a 1ª tentativa faltavam termos (Aa, heterozigoto), a 2ª a letra A confundida com o alelo (corrigido: "alternativa A"); na 3ª (modelo haiku) o leigo ainda pede a origem do genótipo da parceira (P2fbd0593) e de "albinismo é recessivo" e do 1/4 de Aa × Aa (Pd14edb3a). Avaliar se cabe mais explicação ou se o pedido excede o que a questão exige.
+- P5b71ce9d e Pdde74990 (B06.1, aluno leigo haiku sem acerto após 3 tentativas; gabaritos A e D, sem suspeita): a cada tentativa o leigo pede um termo novo (alelo, heterozigoto = Aa, homozigoto dominante, combinações do cruzamento, 1/2 de cada sexo). Proposta enviada à coordenação (02/12): frase-padrão de vocabulário no 1º passo das questões de genética (correção em massa em B06).
 - P15367bf9 (UDESC 2023.2 q22, B05.5; aluno leigo sem acerto após 3 tentativas): oficial B (totipotentes), mantida após recursos; o comando pede célula que forme "qualquer um dos tipos de célula do corpo de um adulto", e a pluripotente (E) também forma. A resolução desempata pela definição ("qualquer um dos tipos" = totipotente) e o alerta explica a dupla leitura, mas o aluno leigo não chega à B só pelo raciocínio. Avaliar se é caso de anular.
 
 ## Texto da questão para a coordenação (DADO)

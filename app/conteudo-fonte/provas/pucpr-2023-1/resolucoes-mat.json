@@ -30,26 +30,26 @@
    "passos": [
     {
      "faz": "Conte os jogos",
-     "conta": "2 · 19 = 38 jogos",
-     "porque": "Dois jogos com cada um dos outros 19 clubes.",
+     "conta": "2 × 19 = 38 jogos",
+     "porque": "São 20 clubes; cada um joga duas vezes com cada um dos outros 19.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o sistema",
      "conta": "V + E = 38 − 6 = 32 | 3V + E = 84",
-     "porque": "Os jogos não perdidos são vitórias ou empates.",
+     "porque": "V = vitórias e E = empates. Dos 38 jogos, 6 foram derrotas; os outros 32 são vitórias ou empates. Cada vitória vale 3 pontos, cada empate 1 e a derrota 0, e os pontos somam 84.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva",
-     "conta": "2V = 84 − 32 = 52 → V = 26, E = 6",
-     "porque": "Subtraia a primeira da segunda.",
+     "faz": "Subtraia a primeira equação da segunda",
+     "conta": "(3V + E) − (V + E) = 84 − 32 → 2V = 52 → V = 52/2 = 26 | E = 32 − 26 = 6",
+     "porque": "O E aparece igual nas duas e some na subtração (E − E = 0); sobra só V. O E vem de V + E = 32.",
      "tipo": "calcular"
     },
     {
      "faz": "Responda",
-     "conta": "não venceu = 38 − 26 = 12 → alternativa B",
-     "porque": "Empates mais derrotas: 6 + 6.",
+     "conta": "não venceu = 38 − 26 = 12",
+     "porque": "Não venceu = empates mais derrotas: 6 + 6 = 12.",
      "tipo": "concluir"
     }
    ],
@@ -77,7 +77,7 @@
   ],
   "quadro": [
    {
-    "linha": "2 · 19 = 38",
+    "linha": "2 × 19 = 38",
     "nota": "jogos do clube"
    },
    {
@@ -85,12 +85,16 @@
     "nota": "sem as derrotas"
    },
    {
-    "linha": "2V = 84 − 32 = 52",
-    "nota": "(3V + E) − (V + E)"
+    "linha": "(3V + E) − (V + E) = 84 − 32 → 2V = 52",
+    "nota": "o E some"
    },
    {
     "linha": "V = 52/2 = 26",
     "nota": "vitórias"
+   },
+   {
+    "linha": "E = 32 − 26 = 6",
+    "nota": "empates"
    },
    {
     "linha": "38 − 26 = 12",
@@ -107,7 +111,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0051"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd10b41d5": {
   "n": "29",
@@ -381,32 +388,32 @@
    "passos": [
     {
      "faz": "Calcule o determinante dos coeficientes",
-     "conta": "det = m·m·m + 1·1·2 + 1·(−2)·1 − (1·m·2 + m·1·1 + 1·(−2)·m) → det = m³ + 2 − 2 − m → det = m³ − m",
-     "porque": "Pela regra de Sarrus, somam-se os produtos de uma diagonal e subtraem-se os da outra. O 2 e o −2 se cancelam.",
+     "conta": "m   1   1 | −2   m   1 | 2   1   m | det = m × m × m + 1 × 1 × 2 + 1 × (−2) × 1 − (1 × m × 2 + m × 1 × 1 + 1 × (−2) × m) → det = m³ + 2 − 2 − (2m + m − 2m) → det = m³ − m",
+     "porque": "Coeficientes são os números que multiplicam x, y e z em cada equação, postos numa tabela de 3 linhas. O determinante é um número tirado dessa tabela: se ele não é zero, o sistema tem uma única solução. Regra de Sarrus (tabela 3 por 3): somam-se os produtos das 3 diagonais que descem para a direita e subtraem-se os das 3 que descem para a esquerda.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache os valores que zeram o determinante",
-     "conta": "m³ − m = 0 → m(m − 1)(m + 1) = 0 → m = −1, m = 0 ou m = 1",
-     "porque": "Fora desses três valores o sistema tem solução única, então nenhum outro m entra em A.",
+     "conta": "m³ − m = 0 → m × (m² − 1) = 0 → m × (m − 1) × (m + 1) = 0 → m = 0, m = 1 ou m = −1",
+     "porque": "Pelo enunciado, A é o conjunto dos m em que o sistema não tem solução. Fora dos m com det = 0, a solução é única, então só eles podem estar em A. Põe-se m em evidência, m² − 1 = (m − 1)(m + 1), e um produto é zero quando um fator é zero.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste m = 0 e m = 1 no sistema",
-     "conta": "m = 0: (−2x + z) + (2x + y) = −1 + 3 → y + z = 2, igual à 1ª equação ; m = 1: 1ª e 3ª dão x = 1, e a 2ª fica −2 + (y + z) = −2 + 1 = −1",
-     "porque": "Nos dois casos as equações não se contradizem: o sistema tem infinitas soluções. Admite solução, logo 0 e 1 ficam fora de A.",
+     "conta": "m = 0: (−2x + z) + (2x + y) = −1 + 3 → y + z = 2 | m = 1: (2x + y + z) − (x + y + z) = 3 − 2 → x = 1 | m = 1 na 2ª: −2 × 1 + (y + z) = −2 + 1 = −1",
+     "porque": "Com m = 0, a 2ª mais a 3ª dá y + z = 2, igual à 1ª: sobra uma equação a menos e há infinitas soluções. Com m = 1, x = 1 e y + z = 1 (pela 1ª), e a 2ª confere (−1 = −1). Os dois admitem solução: 0 e 1 ficam fora de A.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste m = −1 no sistema",
-     "conta": "m = −1: 2ª fica −2x − y + z = −1 → 2x + y − z = 1 ; 3ª diz 2x + y − z = 3",
-     "porque": "A mesma expressão 2x + y − z teria de valer 1 e 3 ao mesmo tempo. Sistema impossível: m = −1 está em A.",
+     "conta": "m = −1 na 2ª: −2x − y + z = −1 → 2x + y − z = 1 | m = −1 na 3ª: 2x + y − z = 3",
+     "porque": "Multiplicando a 2ª por −1 aparece 2x + y − z = 1. A mesma expressão teria de valer 1 e 3 ao mesmo tempo: sistema impossível, então m = −1 está em A.",
      "tipo": "comparar"
     },
     {
      "faz": "Conte as partes de A",
-     "conta": "A = {−1} → 2^1 = 2 partes: ∅ e {−1} → alternativa B",
-     "porque": "A tem um elemento; seus subconjuntos são o vazio e o próprio A.",
+     "conta": "A = {−1} | partes de A = {∅, {−1}} | 2^1 = 2",
+     "porque": "As partes de A são todos os seus subconjuntos: o vazio (∅) e o próprio {−1}. Um conjunto com n elementos tem 2^n partes.",
      "tipo": "concluir"
     }
    ],
@@ -442,15 +449,15 @@
     "nota": "o 2 e o −2 se cancelam; fatore"
    },
    {
-    "linha": "m = 0 ou m = 1 → infinitas soluções",
+    "linha": "m = 0 ou m = 1: infinitas soluções",
     "nota": "as equações não se contradizem"
    },
    {
-    "linha": "m = −1 → 2x + y − z = 1 e 2x + y − z = 3",
+    "linha": "m = −1: 2x + y − z = 1 | 2x + y − z = 3",
     "nota": "contradição: impossível"
    },
    {
-    "linha": "A = {−1} → 2^1 = 2",
+    "linha": "A = {−1} | 2^1 = 2",
     "nota": "número de partes de A"
    }
   ],
@@ -464,7 +471,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pafd05580": {
   "n": "30",

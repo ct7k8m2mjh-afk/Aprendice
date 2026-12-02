@@ -2420,7 +2420,7 @@
    },
    {
     "faz": "Resolva a divisão",
-    "conta": "n = 9,9/0,18 = 990/18 = 55 xícaras",
+    "conta": "n = 9,9/0,18 → n = 990/18 → n = 55 xícaras",
     "porque": "Para tirar a vírgula, multiplique em cima e embaixo por 100: 9,9/0,18 é o mesmo que 990/18.",
     "tipo": "calcular"
    },
@@ -2499,7 +2499,7 @@
    "C": "2,5 anos marcianos são 2,5 × 687 ≈ 1 718 dias terrestres, menos que os 2 190 dias de espera. O total é 2 400 ÷ 687 ≈ 3,5.",
    "D": "Converte só a espera e esquece a viagem: 2 190 ÷ 687 ≈ 3,19, que arredonda para 3,0. Teste: 3 × 687 = 2 061 dias terrestres, ou seja 5,6 anos terrestres, menos do que os 6 anos de espera sozinhos — sinal claro de que faltou somar os 210 dias."
   },
-  "armadilha": "O tempo pedido começa agora e inclui os 6 anos de espera; e o arredondamento tem de ser o último passo, nunca o primeiro.",
+  "armadilha": "O tempo pedido começa agora: some os 6 anos de espera (2 190 dias) aos 210 dias de viagem antes de dividir por 687. Converter só a espera dá 2 190 ÷ 687 ≈ 3,2, perto de 3,0 (alternativa D).",
   "essencial": {
    "pede": "Tempo até a expedição chegar a Marte, contado a partir de agora, em anos marcianos.",
    "chave": "Some 6 × 365 + 210 = 2 400 dias terrestres e divida por 687 dias do ano marciano.",
@@ -6882,8 +6882,8 @@
    },
    {
     "faz": "Ache Lisboa e Roma",
-    "conta": "L + R = 78 − 52 = 26 → L + 2 + L/2 = 26 → 3L/2 = 24 → L = 16 | R = 2 + 16/2 = 10",
-    "porque": "Roma é duas a mais que a metade de Lisboa, R = 2 + L/2; trocando R em L + R = 26, sobra só L.",
+    "conta": "L + R = 78 − 52 = 26 → L + 2 + L/2 = 26 → 3L/2 + 2 = 26 → 3L/2 = 26 − 2 → 3L/2 = 24 → 3L = 24 × 2 → 3L = 48 → L = 48/3 → L = 16 | R = 2 + 16/2 = 10",
+    "porque": "Roma é duas a mais que a metade de Lisboa, R = 2 + L/2; trocando R em L + R = 26, sobra só L. Uma Lisboa mais meia Lisboa dá 3L/2.",
     "tipo": "calcular"
    },
    {
@@ -7007,7 +7007,7 @@
    {
     "faz": "Traduza 'paralelas distintas'",
     "conta": "k/4 = (−3)/(−5) ≠ 4/7",
-    "porque": "Retas paralelas distintas não se cruzam: os coeficientes de x (k e 4) e de y (−3 e −5) estão na mesma proporção, mas os números do lado direito (4 e 7) não.",
+    "porque": "Retas paralelas distintas não se cruzam: os coeficientes (números que multiplicam x e y) de x (k e 4) e de y (−3 e −5) estão na mesma proporção, mas os números do lado direito (4 e 7) não.",
     "tipo": "localizar"
    },
    {
@@ -7316,6 +7316,611 @@
    "pede": "O preço do buquê 4, que não aparece na figura com valor.",
    "chave": "Dobrar o buquê 2 e subtrair o buquê 3 dá a flor azul (R$ 2,40); o buquê 4 é o buquê 1 mais uma azul.",
    "cuidado": "Não é preciso achar as três flores; o erro é somar ao buquê 1 a flor errada em vez da azul."
+  }
+ },
+ "9b3337a4": {
+  "antes": {
+   "texto": "Cada pedido da tabela é uma frase de matemática: quantidade de cada cilindro vezes o preço dele, somado, dá o valor do pedido. São três preços desconhecidos (50 L, 30 L e 10 L) e o enunciado dá três informações: dois pedidos fechados e uma comparação de preços. Três informações para três incógnitas é exatamente o que um sistema precisa. O atalho da questão é que os dois pedidos antigos têm uma parte idêntica, e parte idêntica desaparece quando se subtrai uma equação da outra.",
+   "formulas": [
+    "valor do pedido = (quantidade) × (preço de cada cilindro), somando os tipos",
+    "subtrair duas equações: lado esquerdo menos lado esquerdo, lado direito menos lado direito",
+    "custou R$ 600,00 a mais significa preço maior = preço menor + 600"
+   ],
+   "simbolos": [
+    [
+     "c, t, d",
+     "os preços de um cilindro de 50 L, de 30 L e de 10 L, em reais"
+    ],
+    [
+     "L",
+     "litro, a medida da capacidade do cilindro"
+    ],
+    [
+     "(I), (II), (III)",
+     "apelidos das equações, só para eu poder dizer depois a qual delas estou me referindo"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Dê nome aos três preços e escreva as três informações",
+    "conta": "2c + 3t = 7200 (I) | 3t + 5d = 8700 (II) | c = d + 600 (III)",
+    "porque": "c, t e d = preço do cilindro de 50 L, de 30 L e de 10 L. (I) é o pedido 20180356: 2 cilindros de 50 L e 3 de 30 L por R$ 7.200,00. (II) é o pedido 20180411: 3 de 30 L e 5 de 10 L por R$ 8.700,00. (III) é a frase final: o de 50 L custa o preço do de 10 L mais R$ 600,00.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Subtraia (I) de (II) para matar a parcela comum",
+    "conta": "(3t + 5d) − (2c + 3t) = 8700 − 7200 → 5d − 2c = 1500 (IV)",
+    "porque": "As duas equações têm a mesma parcela 3t. Na subtração, 3t − 3t = 0 e o t desaparece. Sobra uma equação só com d e c, que são os dois preços que a informação (III) conecta.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Troque c por d + 600 em (IV) e ache d",
+    "conta": "5d − 2 × (d + 600) = 1500 → 5d − 2d − 1200 = 1500 → 3d = 1500 + 1200 → 3d = 2700 → d = 2700/3 = 900",
+    "porque": "Trocar c por d + 600 deixa a equação com uma letra só. Repare no sinal: o −2 multiplica o parêntese inteiro, então ele também multiplica o 600, virando −1200.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Volte para os outros dois preços",
+    "conta": "c = 900 + 600 = 1500 | 2 × 1500 + 3t = 7200 → 3t = 7200 − 3000 → 3t = 4200 → t = 4200/3 = 1400",
+    "porque": "Com d conhecido, (III) entrega c na hora. Com c conhecido, a equação (I) fica só com t e se resolve dividindo por 3.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte o pedido em análise: 1 de cada",
+    "conta": "1500 + 1400 + 900 = 3800",
+    "porque": "O pedido 20180489 tem 1 cilindro de 50 L, 1 de 30 L e 1 de 10 L, e a rede pediu a manutenção dos preços antigos. Então o valor é a soma simples dos três preços.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — R$ 3.800,00.",
+  "checagem": "Jogue os três preços de volta nos dois pedidos já finalizados: 2 × 1500 + 3 × 1400 = 3000 + 4200 = 7200 e 3 × 1400 + 5 × 900 = 4200 + 4500 = 8700. Os dois valores da tabela fecham, e 1500 − 900 = 600 confere a última frase do enunciado.",
+  "erradas": {
+   "A": "Acha d = 900 e c = 1500 corretamente e, em vez de calcular t pela equação (I), supõe que o cilindro de 30 L custa a média dos outros dois: (1500 + 900)/2 = 1200. A soma dá 1500 + 1200 + 900 = 3600. O enunciado nunca disse isso: pela equação (I), t = 1400, e o pedido sai por R$ 3.800,00.",
+   "C": "Para na linha 3d = 2700 e marca o 2700, que é três vezes o preço do cilindro de 10 L, não a soma dos três preços. Falta dividir por 3 e seguir a conta.",
+   "D": "R$ 3.110,00 não confere: os preços são R$ 1.500, R$ 1.400 e R$ 900, e 1 500 + 1 400 + 900 = 3 800.",
+   "E": "Supõe que o preço acompanha a capacidade em linha reta: como 40 L de diferença valem R$ 600,00, 20 L valeriam R$ 300,00, e o aluno escreve t = d + 300 em vez de usar a equação (II). Com (I): 2 × (d + 600) + 3 × (d + 300) = 7200, ou 5d = 5100, d = 1020, t = 1320 e c = 1620, somando 3960. O enunciado nunca disse que o preço é proporcional ao tamanho."
+  },
+  "armadilha": "Os preços não seguem o tamanho do cilindro nem são a média um do outro: só o sistema com as três informações dá os três valores.",
+  "essencial": {
+   "pede": "O valor do pedido em análise: um cilindro de 50 L, um de 30 L e um de 10 L.",
+   "chave": "Subtrair os dois pedidos para eliminar 3t e usar c = d + 600: dá d = 900, c = 1500 e t = 1400.",
+   "cuidado": "O preço do cilindro de 30 L não é a média dos outros nem proporcional ao tamanho: só o sistema o dá."
+  }
+ },
+ "8cef8caa": {
+  "antes": {
+   "texto": "Numa figura técnica, cada medida escrita (a cota) é a distância entre dois pontos e vale a soma dos pedaços que ela cobre. Aqui todos os degraus têm a mesma altura x e a mesma extensão y, então uma cota que cobre 3 alturas de degrau vale 3x mais o que sobrar. Repare que na figura existe uma única cota de 2,9 m, e ela é vertical: vai do alto da cabeça da pessoa sentada mais acima até o chão. Quem transforma essa altura numa distância horizontal é o ângulo de 45°: a linha tracejada desce dessa cabeça até o chão formando 45°, e numa linha de 45° o quanto se desce é igual ao quanto se avança para o lado. O perigo é confundir um pedaço escrito na figura com o próprio degrau.",
+   "formulas": [
+    "cota total = soma dos pedaços que ela cobre",
+    "vertical: 3x + 0,8 = 2,9",
+    "linha de 45°: avanço horizontal = descida vertical = 2,9",
+    "horizontal: (2y − 0,3) + 1,1 = 2,9"
+   ],
+   "simbolos": [
+    [
+     "x",
+     "a altura de um degrau, em metros"
+    ],
+    [
+     "y",
+     "a extensão de um degrau (o quanto ele avança para a frente), em metros"
+    ],
+    [
+     "cota",
+     "a medida escrita na figura, entre duas setas"
+    ],
+    [
+     "45°",
+     "o ângulo que a linha tracejada faz com o chão; num ângulo de 45°, o quanto a linha desce é igual ao quanto ela avança para o lado"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Traduza a cota vertical de 2,9 m",
+    "conta": "3x + 0,8 = 2,9",
+    "porque": "Na vertical, a cota de 2,9 m vai do alto da cabeça da pessoa sentada mais acima até o chão. Esse trecho tem dois tipos de pedaço: os 0,8 m que vão do degrau onde ela senta até o alto da cabeça dela, e as 3 alturas de degrau (todas iguais a x) que descem desse degrau até o chão. Soma dos pedaços igual à cota total.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Resolva para achar a altura do degrau",
+    "conta": "3x = 2,9 − 0,8 → 3x = 2,1 → x = 2,1/3 = 0,7",
+    "porque": "Primeiro tire da cota o pedaço que não é degrau; o que sobra pertence aos 3 degraus iguais, então divide-se por 3.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use o ângulo de 45° para virar a altura em distância horizontal",
+    "conta": "avanço horizontal = descida vertical = 2,9 | (2y − 0,3) + 1,1 = 2,9 → 2y + 0,8 = 2,9",
+    "porque": "A linha tracejada sai do alto da cabeça da pessoa de cima e chega ao chão formando 45°; numa linha de 45°, o quanto ela desce é igual ao quanto avança: desceu 2,9 m, avançou 2,9 m. Na figura, da borda do degrau de cima até a borda do degrau de baixo (onde começa a cota de 1,1 m) há 2 degraus inteiros, o de cima e o do meio, cada um com extensão y: 2y. A cabeça já está 0,3 m à frente da borda de cima, então dela até o começo do 1,1 m são 2y − 0,3.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva para achar a extensão do degrau",
+    "conta": "2y = 2,9 − 0,8 → 2y = 2,1 → y = 2,1/2 = 1,05",
+    "porque": "Mesma mecânica da vertical: tira-se o pedaço que não é degrau e divide-se pelo número de degraus, que aqui são 2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some o que a questão pede",
+    "conta": "x + y = 0,7 + 1,05 = 1,75",
+    "porque": "A pergunta é o valor de x + y, em metros, e não cada medida separada. Somando 0,70 m de altura com 1,05 m de extensão vêm 1,75 m.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — 1,75 m (degrau de 0,70 m de altura e 1,05 m de extensão).",
+  "checagem": "Volte à figura com os valores achados. Na vertical: 3 × 0,7 + 0,8 = 2,1 + 0,8 = 2,9, que é a cota de 2,9 m. Na horizontal: 2 × 1,05 − 0,3 + 1,1 = 2,1 − 0,3 + 1,1 = 2,9, o mesmo 2,9 m que o ângulo de 45° exige. Faz sentido físico também: o degrau fica mais fundo (1,05 m) do que alto (0,70 m), que é o jeito de arquibancada, onde se senta.",
+  "erradas": {
+   "A": "Acerta a extensão (y = 1,05) mas pega a altura direto da figura, lendo o pedaço de 0,8 m como se fosse o degrau: 0,80 + 1,05 = 1,85. Os 0,8 m são a sobra da cota vertical, e o degrau sai de 3x + 0,8 = 2,9.",
+   "B": "Acerta a altura (x = 0,70) e lê a cota de 1,1 m como se fosse a extensão do degrau: 0,70 + 1,10 = 1,80. Mas o 1,1 m é o pedaço de chão entre o último degrau e o ponto em que a linha de 45° encosta no chão. A extensão do degrau só aparece quando se monta 2y − 0,3 + 1,1 = 2,9.",
+   "C": "Lê as duas cotas como se fossem o degrau, sem montar equação nenhuma: 0,80 + 1,10 = 1,90. É o erro das alternativas A e B somado.",
+   "E": "1,95 não confere: 3x + 0,8 = 2,9 dá x = 0,70, e 2y − 0,3 + 1,1 = 2,9 dá y = 1,05. A soma é 1,75."
+  },
+  "armadilha": "Os números escritos na figura (0,8 m; 1,1 m; 0,3 m) não são o degrau. Na vertical, o 0,8 m sai dos 2,9 m antes de dividir por 3. Na horizontal, o 1,1 m sai dos 2,9 m e o 0,3 m volta para a conta, porque a cabeça está 0,3 m à frente do degrau de cima.",
+  "essencial": {
+   "pede": "O valor de x + y: altura e extensão do degrau da arquibancada, somadas.",
+   "chave": "Na vertical, 3x + 0,8 = 2,9; na horizontal, o ângulo de 45° faz o avanço valer 2,9: 2y − 0,3 + 1,1 = 2,9.",
+   "cuidado": "As cotas 0,8; 1,1 e 0,3 da figura não são o degrau: saem da conta (0,3 volta na horizontal) antes de dividir."
+  }
+ },
+ "6445464b": {
+  "antes": {
+   "texto": "Quando o texto dá duas informações sobre duas quantidades que você não conhece, o caminho é escrever duas equações e resolver as duas juntas. Isso é um sistema. Aqui há uma separação que o enunciado mistura de propósito: dia trabalhado e empresa visitada não são a mesma coisa. Uma empresa de visita longa ocupa 2 dias do calendário dela, mas conta como 1 empresa só.",
+   "formulas": [
+    "dias gastos = 1 × (visitas de um dia) + 2 × (visitas de dois dias)",
+    "dinheiro = 450 × (visitas de um dia) + 800 × (visitas de dois dias)"
+   ],
+   "simbolos": [
+    [
+     "u",
+     "quantas empresas ela atendeu com visita de um dia"
+    ],
+    [
+     "d",
+     "quantas empresas ela atendeu com visita de dois dias"
+    ],
+    [
+     "×",
+     "sinal de multiplicação"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Dê nome às duas quantidades desconhecidas",
+    "conta": "",
+    "porque": "A pergunta é sobre empresas, então as letras têm de contar empresas, não dias. u = empresas de visita curta (um dia), d = empresas de visita longa (dois dias). O total de empresas vai ser u + d.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Escreva a equação dos dias trabalhados",
+    "conta": "u + 2d = 18",
+    "porque": "Cada empresa de visita curta consome 1 dia e cada empresa de visita longa consome 2 dias. Somando todos os dias consumidos, tem de dar os 18 dias que ela trabalhou em setembro.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva a equação do dinheiro",
+    "conta": "450u + 800d = 7400",
+    "porque": "Na visita de um dia ela recebe R$ 450,00 de uma vez. Na visita de dois dias ela recebe R$ 400,00 por dia, e são dois dias: 2 × 400 = 800. Somando o que entrou nas duas situações, tem de dar os R$ 7.400,00.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole u na primeira equação e substitua na segunda",
+    "conta": "u = 18 − 2d | 450 × (18 − 2d) + 800d = 7400",
+    "porque": "Com duas letras não se resolve uma equação sozinha. Trocando u por 18 − 2d, a segunda equação fica com uma letra só, e aí ela se resolve.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Abra o parêntese e ache d",
+    "conta": "8100 − 900d + 800d = 7400 → 8100 − 100d = 7400 → 100d = 8100 − 7400 → 100d = 700 → d = 700/100 = 7",
+    "porque": "450 × 18 = 8100 e 450 × 2d = 900d. Os termos com d se juntam: −900d + 800d = −100d. O resto é passar os números para o outro lado e dividir.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Volte para u e responda o que foi pedido",
+    "conta": "u = 18 − 2 × 7 = 4 | empresas = u + d = 4 + 7 = 11",
+    "porque": "A pergunta é o número de empresas visitadas, e isso inclui as de visita curta e as de visita longa. São 4 empresas de um dia mais 7 empresas de dois dias.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 11 empresas (4 atendidas em um dia e 7 atendidas em dois dias).",
+  "checagem": "Confira as duas informações do enunciado com os números achados, por outro caminho: dinheiro, 4 × 450 = 1800 e 7 × 800 = 5600, somando 1800 + 5600 = 7400; dias, 4 × 1 + 7 × 2 = 4 + 14 = 18. As duas fecham.",
+  "erradas": {
+   "A": "Resolve o sistema certo (d = 7, u = 4) e responde só o d, o número de empresas de visita longa, deixando de fora as 4 empresas de visita de um dia. O 7 é só uma parte do total de empresas.",
+   "B": "8 não confere: com u + d = 8 empresas e u + 2d = 18 dias sairia d = 10 e u = −2, número negativo de empresas.",
+   "C": "Supõe que todas as visitas foram de dois dias: 18/2 = 9. Esse 9 só valeria sem nenhuma visita de um dia, e aí a receita seria 9 × 800 = 7200, diferente dos R$ 7.400,00.",
+   "D": "10 não confere: com u + d = 10 e u + 2d = 18, d = 8 e u = 2, e ela receberia 2 × 450 + 8 × 800 = 7300, não 7400."
+  },
+  "armadilha": "O 18 conta dias e a pergunta conta empresas: cada visita longa gasta 2 dias e vale 1 empresa.",
+  "essencial": {
+   "pede": "O número total de empresas que Cássia visitou em setembro.",
+   "chave": "Montar u + 2d = 18 e 450u + 800d = 7400; resolver dá d = 7 e u = 4, e as empresas são u + d.",
+   "cuidado": "O 18 conta dias e a pergunta conta empresas; responder só d (7) deixa de fora as visitas de um dia."
+  }
+ },
+ "P5753d79": {
+  "antes": {
+   "texto": "Primeiro acha-se quantas camisas de cada cor foram compradas na 1ª semana, resolvendo o sistema: total de 80 camisas e gasto de R$ 2.290,00 com os preços da faixa até 100 (R$ 25 a branca e R$ 30 a colorida). Isso dá 22 brancas e 58 coloridas. Na 2ª semana ele compra o dobro de cada (44 e 116), 160 camisas no total, e vale a faixa de 101 a 200 (R$ 20 e R$ 25): 44·20 + 116·25 = R$ 3.780,00.",
+   "formulas": [
+    "1ª semana: x + y = 80 e 25x + 30y = 2290 → x = 22, y = 58",
+    "2ª semana: dobro de cada → 44 brancas e 116 coloridas",
+    "2ª semana: 160 camisas → faixa de 101 a 200: 44·20 + 116·25 = 880 + 2900 = 3780"
+   ],
+   "simbolos": [
+    [
+     "sistema linear",
+     "duas equações para encontrar duas quantidades desconhecidas"
+    ],
+    [
+     "faixa de preço",
+     "o preço unitário muda conforme a quantidade comprada (tabela do enunciado)"
+    ]
+   ]
+  },
+  "pista": "Ache primeiro quantas camisas de cada cor na 1ª semana (sistema). Depois dobre as quantidades, some o total e veja em que faixa da tabela ele cai.",
+  "passos": [
+   {
+    "faz": "Dê nome às quantidades e monte o sistema",
+    "conta": "x + y = 80 | 25x + 30y = 2290",
+    "porque": "x = camisas brancas e y = coloridas da 1ª semana. 80 camisas estão na faixa até 100: R$ 25 a branca e R$ 30 a colorida. O gasto é brancas × 25 mais coloridas × 30, e dá R$ 2.290.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Troque x por 80 − y e resolva",
+    "conta": "x = 80 − y | 25 × (80 − y) + 30y = 2290 → 2000 − 25y + 30y = 2290 → 2000 + 5y = 2290 → 5y = 290 → y = 290/5 = 58 | x = 80 − 58 = 22",
+    "porque": "O 25 multiplica os dois termos do parêntese: 25 × 80 = 2000 e 25 × y = 25y. Depois −25y + 30y = 5y, o 2000 passa subtraindo e o 5 passa dividindo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Dobre as quantidades",
+    "conta": "2 × 22 = 44 brancas | 2 × 58 = 116 coloridas | 44 + 116 = 160 camisas",
+    "porque": "O enunciado diz que ele comprou o dobro de cada cor.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Aplique os preços da faixa de 101 a 200",
+    "conta": "44 × 20 + 116 × 25 = 880 + 2900 = 3780",
+    "porque": "160 camisas está entre 101 e 200: R$ 20 a branca e R$ 25 a colorida. O total é de novo quantidade × preço de cada cor, somados.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E: na 2ª semana ele pagou R$ 3.780,00.",
+  "checagem": "Confira o sistema: 22 + 58 = 80 camisas e 25·22 + 30·58 = 550 + 1740 = 2290 reais, batendo com a 1ª semana. O dobro com os novos preços fecha em 3780.",
+  "erradas": {
+   "A": "R$ 3.540,00 não corresponde a nenhuma faixa aplicada a 44 brancas e 116 coloridas: as três faixas dão R$ 4.580, R$ 3.780 e R$ 2.748.",
+   "B": "R$ 2.880,00 sai de cobrar R$ 18 por camisa nas 160: 160 × 18 = 2 880. R$ 18 é só a colorida acima de 200; com 160 camisas vale a faixa de 101 a 200.",
+   "C": "R$ 2.960,00 não confere: com 44 brancas e 116 coloridas, nenhuma faixa da tabela dá esse total. Na faixa certa, 44 × 20 + 116 × 25 = 3780.",
+   "D": "R$ 3.320,00 não confere com nenhuma faixa. Manter os preços da 1ª semana dá 44 × 25 + 116 × 30 = 4580; usar a faixa acima de 200 dá 44 × 15 + 116 × 18 = 2748."
+  },
+  "armadilha": "O preço muda conforme o total comprado: com 160 camisas vale a faixa de 101 a 200 (R$ 20 e R$ 25), não a da 1ª semana nem a de acima de 200.",
+  "alerta": "",
+  "essencial": {
+   "pede": "Calcular o gasto da 2ª semana, com o dobro de camisas de cada cor.",
+   "chave": "Sistema: 22 brancas e 58 coloridas; dobro 44 e 116 (160), faixa 101 a 200: 44·20 + 116·25 = 3780.",
+   "cuidado": "160 camisas cai na faixa de 101 a 200 (R$ 20 e R$ 25), não na de acima de 200 nem na da 1ª semana."
+  }
+ },
+ "P07eccef": {
+  "antes": {
+   "texto": "Cada jogo do campeonato acaba de um jeito só: vitória, empate ou derrota. Então vitórias + empates + derrotas tem de dar 20, que é o total de jogos. Os pontos são 3 por vitória, 1 por empate e 0 por derrota, e somaram 36. Isso dá duas equações para três letras. Com menos equações do que letras, sobra liberdade: o que limita a quantidade de respostas é que v, e e d são quantidades de jogos, ou seja, números inteiros e nunca negativos.",
+   "formulas": [
+    "v + e + d = 20 (total de jogos)",
+    "3 × v + 1 × e + 0 × d = 36 (total de pontos)"
+   ],
+   "simbolos": [
+    [
+     "v, e, d",
+     "número de vitórias, de empates e de derrotas"
+    ],
+    [
+     "terna ordenada (v, e, d)",
+     "um trio de números em que a ordem importa: o primeiro é sempre vitórias, o segundo empates, o terceiro derrotas"
+    ],
+    [
+     "≥",
+     "maior ou igual a"
+    ],
+    [
+     "≤",
+     "menor ou igual a"
+    ]
+   ]
+  },
+  "pista": "Use as duas equações para escrever e e d só em função de v. Depois pergunte: para quais valores inteiros de v esses dois resultados ainda podem ser quantidades de jogos, isto é, não ficam negativos?",
+  "passos": [
+   {
+    "faz": "Monte as duas equações",
+    "conta": "v + e + d = 20 | 3 × v + e = 36",
+    "porque": "Todo jogo é vitória, empate ou derrota, por isso a soma dos três dá 20. Na conta dos pontos a derrota vale 0, então o d some: sobra 3 vezes as vitórias mais 1 vez os empates.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole o número de empates",
+    "conta": "e = 36 − 3 × v",
+    "porque": "Na equação dos pontos só aparecem v e e. Tirando 3 × v dos dois lados, o e fica sozinho.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva as derrotas também em função de v",
+    "conta": "d = 20 − v − e = 20 − v − (36 − 3 × v) = 20 − v − 36 + 3 × v = 2 × v − 16",
+    "porque": "A derrota é o que sobra dos 20 jogos depois de tirar vitórias e empates. O sinal de menos na frente do parêntese troca o sinal dos dois termos de dentro.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Imponha que nenhuma quantidade seja negativa",
+    "conta": "36 − 3 × v ≥ 0 → 3 × v ≤ 36 → v ≤ 12 | 2 × v − 16 ≥ 0 → 2 × v ≥ 16 → v ≥ 8",
+    "porque": "Não existe −3 empates nem −2 derrotas. Quantidade de jogos é zero ou positiva. Essas duas exigências prendem o v entre 8 e 12.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte os valores inteiros de v que sobraram",
+    "conta": "v = 8, 9, 10, 11, 12 | 12 − 8 + 1 = 5 valores",
+    "porque": "O v também precisa ser inteiro, porque não existe meia vitória. Cada v desses produz um e e um d, ou seja, uma terna. Contar de 8 até 12 inclui as duas pontas, por isso o + 1.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 5 ternas ordenadas (v, e, d) distintas.",
+  "checagem": "Escreva as cinco e confira os pontos e os jogos de cada uma. (8, 12, 0): 3 × 8 + 12 = 36 pontos e 8 + 12 + 0 = 20 jogos. (9, 9, 2): 27 + 9 = 36 e 9 + 9 + 2 = 20. (10, 6, 4): 30 + 6 = 36 e 20 jogos. (11, 3, 6): 33 + 3 = 36 e 20 jogos. (12, 0, 8): 36 + 0 = 36 e 20 jogos. Nenhuma outra quantidade de vitórias fecha as duas contas: com v = 7 os empates teriam de ser 15 e o total passaria de 20; com v = 13 os empates ficariam negativos.",
+  "erradas": {
+   "A": "2 não confere: e = 36 − 3v ≥ 0 e d = 2v − 16 ≥ 0 dão 8 ≤ v ≤ 12. Cada inteiro de 8 a 12 gera uma terna: são 5.",
+   "B": "3 não confere: zero empate ou zero derrota é permitido. Com e = 36 − 3v ≥ 0 e d = 2v − 16 ≥ 0, valem v = 8 a 12: 5 ternas.",
+   "C": "1 não confere: duas equações com três incógnitas admitem várias soluções. Com 8 ≤ v ≤ 12, são 5 ternas.",
+   "D": "4 não confere: de 8 a 12 há 12 − 8 + 1 = 5 inteiros, e cada um dá uma terna (v, e, d)."
+  },
+  "armadilha": "As restrições valem com maior ou igual, não com maior: zero empates e zero derrotas são resultados possíveis, e são justamente eles que incluem v = 8 e v = 12 na contagem.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Quantas ternas (v, e, d) distintas são possíveis para 36 pontos em 20 jogos.",
+   "chave": "Escrever e = 36 − 3v e d = 2v − 16, exigir ambos ≥ 0 e contar os v inteiros entre 8 e 12.",
+   "cuidado": "As restrições valem com ≥: zero empates e zero derrotas existem; contar de 8 a 12 inclui as duas pontas."
+  }
+ },
+ "Ec0c9aa5": {
+  "antes": {
+   "texto": "Um parâmetro é uma letra que ocupa o lugar de um coeficiente e pode assumir valores diferentes. Aqui o m aparece multiplicando y. A solução do sistema depende de m, então o certo é resolver uma vez só, deixando m escrito, e depois trocar m pelos dois valores pedidos. O detalhe que faz o resultado explodir é que m fica muito perto de 2, e isso deixa o denominador da conta minúsculo: dividir por um número pequeníssimo dá um número gigante.",
+   "formulas": [
+    "x + 2y = 4 e x + my = 5",
+    "subtraindo uma da outra: (m − 2)y = 1, logo y = 1 ÷ (m − 2)",
+    "x = 4 − 2y"
+   ],
+   "simbolos": [
+    [
+     "m",
+     "parâmetro: uma letra que está no lugar de um número que pode mudar, aqui de 1,99 para 1,999"
+    ],
+    [
+     "par ordenado (x, y)",
+     "a dupla de valores que resolve o sistema; a ordem importa, primeiro x, depois y"
+    ],
+    [
+     "aumenta em",
+     "o quanto cresceu, ou seja, o valor final menos o valor inicial"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Subtraia as equações para eliminar o x",
+    "conta": "(x + my) − (x + 2y) = 5 − 4 → my − 2y = 1 → (m − 2)y = 1",
+    "porque": "As equações são x + 2y = 4 e x + my = 5; as duas têm exatamente 1x, então a subtração cancela o x (x − x = 0). Em my − 2y os dois termos têm y: põe-se o y em evidência (para fora), e m vezes y menos 2 vezes y é (m − 2) vezes y.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole y em função de m",
+    "conta": "y = 1/(m − 2)",
+    "porque": "Para tirar o (m − 2) que multiplica y, divide-se os dois lados por (m − 2). Isso só é permitido porque m vale 1,99 ou 1,999, então m − 2 não é zero.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva x em função de y",
+    "conta": "x = 4 − 2y",
+    "porque": "A primeira equação, x + 2y = 4, passa o 2y para o outro lado. Com y conhecido, x sai direto.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use m = 1,99",
+    "conta": "m − 2 = 1,99 − 2 = −0,01 | y = 1/(−0,01) = −100 | x = 4 − 2 × (−100) = 4 + 200 = 204",
+    "porque": "Dividir 1 por 0,01 pergunta quantas vezes um centésimo cabe em 1: cem vezes. O sinal de menos vem de m ser menor que 2. Como y é negativo, o −2y vira soma.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use m = 1,999",
+    "conta": "m − 2 = 1,999 − 2 = −0,001 | y = 1/(−0,001) = −1 000 | x = 4 − 2 × (−1 000) = 4 + 2 000 = 2 004",
+    "porque": "Agora o denominador é dez vezes menor, então o resultado da divisão é dez vezes maior. Mesma mecânica, números maiores.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule o aumento, que é uma diferença",
+    "conta": "2 004 − 204 = 1 800",
+    "porque": "Aumentar em quanto significa valor final menos valor inicial. O x passou de 204 para 2 004, e a questão quer o tamanho desse salto, não o ponto de chegada.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — o valor de x aumenta em 1 800.",
+  "checagem": "Coloque cada par de volta no sistema original. Para m = 1,99, o par é (204, −100): 204 + 2 × (−100) = 204 − 200 = 4, e 204 + 1,99 × (−100) = 204 − 199 = 5. Para m = 1,999, o par é (2 004, −1 000): 2 004 − 2 000 = 4 e 2 004 − 1 999 = 5. Os dois pares resolvem, então a diferença 1 800 está apoiada em valores corretos.",
+  "erradas": {
+   "A": "2 192 não confere: x vale 204 com m = 1,99 e 2 004 com m = 1,999. O aumento é 2 004 − 204 = 1 800.",
+   "B": "2 208 é a soma 2 004 + 204. Somar é o que se faz quando as duas coisas se juntam; aqui o x não virou 204 mais 2 004, ele saiu de 204 e chegou a 2 004. Isso pede subtração.",
+   "C": "2 004 é o valor final de x, quando m = 1,999. A questão não pergunta onde x chegou, e sim quanto ele cresceu. Falta descontar o ponto de partida, que era 204.",
+   "E": "1 960 não sai de nenhuma conta do sistema: os únicos valores de x são 204 (com m = 1,99) e 2 004 (com m = 1,999), e as únicas combinações que eles produzem são 2 004 − 204 = 1 800 e 2 004 + 204 = 2 208. Para o aumento ser 1 960, o x inicial teria de ser 2 004 − 1 960 = 44, valor que o sistema não produz para nenhum dos dois m."
+  },
+  "armadilha": "A palavra aumenta pede uma diferença: quem resolve tudo certo ainda pode marcar 2 004, que é apenas onde o x foi parar.",
+  "essencial": {
+   "pede": "Em quanto o x da solução aumenta quando m passa de 1,99 para 1,999.",
+   "chave": "Subtrair as equações dá y = 1 ÷ (m − 2); x = 4 − 2y vale 204 com m = 1,99 e 2 004 com m = 1,999.",
+   "cuidado": "Aumento é diferença: 2 004 − 204 = 1 800. Somar dá 2 208, e 2 004 é só onde x chegou."
+  }
+ },
+ "P23effe7": {
+  "antes": {
+   "texto": "Quando o enunciado dá vários totais que vêm de várias quantidades desconhecidas, o caminho é dar um nome a cada quantidade e escrever uma equação para cada total. Aqui há três embalagens, então três incógnitas, e três informações: o faturamento, a comissão e a relação entre duas das quantidades. Com as três equações, dá para eliminar as incógnitas uma de cada vez por substituição. No fim, lembre que a pergunta não é quantas embalagens, e sim quantos litros.",
+   "formulas": [
+    "faturamento = (preço × quantidade) somado em todas as embalagens",
+    "comissão = (comissão unitária × quantidade) somada em todas as embalagens",
+    "volume total = 50 × (bombonas pequenas) + 200 × (bombonas grandes) + 1 000 × (containers)"
+   ],
+   "simbolos": [
+    [
+     "p",
+     "número de bombonas pequenas (50 L cada) vendidas"
+    ],
+    [
+     "g",
+     "número de bombonas grandes (200 L cada) vendidas"
+    ],
+    [
+     "c",
+     "número de containers (1 000 L cada) vendidos"
+    ],
+    [
+     "L",
+     "litro, a unidade de volume da tabela"
+    ]
+   ]
+  },
+  "pista": "Dê um nome a cada tipo de embalagem, escreva uma equação para o faturamento e outra para a comissão, e use a frase sobre bombonas grandes e containers para trocar uma incógnita pela outra antes de resolver.",
+  "passos": [
+   {
+    "faz": "Nomeie as quantidades e escreva as duas equações de total",
+    "conta": "300p + 950g + 5 200c = 50 100 | 18p + 47,5g + 260c = 2 565",
+    "porque": "p = bombonas pequenas, g = bombonas grandes e c = containers vendidos. Cada bombona pequena rende 300 reais de faturamento e 18 de comissão; cada bombona grande, 950 e 47,50; cada container, 5 200 e 260. O total de cada coluna da tabela vira uma equação.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Traduza a frase sobre bombonas grandes e containers",
+    "conta": "g = 10c",
+    "porque": "O enunciado diz que o número de bombonas grandes vendidas foi dez vezes o número de containers vendidos. Quem é dez vezes maior é o g, então g = 10c (e não c = 10g).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Substitua g = 10c nas duas equações",
+    "conta": "300p + 950 × 10c + 5 200c = 50 100 → 300p + 14 700c = 50 100 | 18p + 47,5 × 10c + 260c = 2 565 → 18p + 735c = 2 565",
+    "porque": "Trocar g por 10c some com uma incógnita: 950 × 10c = 9 500c e 47,5 × 10c = 475c; depois juntam-se os termos em c (9 500c + 5 200c e 475c + 260c).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole p na equação do faturamento",
+    "conta": "300p = 50 100 − 14 700c → p = (50 100 − 14 700c)/300 → p = 167 − 49c",
+    "porque": "O 14 700c passa subtraindo e o 300 passa dividindo os dois termos: 50 100/300 = 167 e 14 700/300 = 49. Agora p está escrito em função de c.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Leve esse p para a equação da comissão e ache c",
+    "conta": "18 × (167 − 49c) + 735c = 2 565 → 3 006 − 882c + 735c = 2 565 → 3 006 − 147c = 2 565 → 147c = 3 006 − 2 565 → 147c = 441 → c = 441/147 = 3",
+    "porque": "Com uma incógnita só, a equação se resolve direto. O 18 multiplica os dois termos: 18 × 167 = 3 006 e 18 × 49c = 882c; −882c + 735c = −147c.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Volte e ache as outras duas quantidades",
+    "conta": "g = 10 × 3 = 30 | p = 167 − 49 × 3 = 167 − 147 = 20",
+    "porque": "Com c = 3 em mãos, as duas relações já montadas devolvem g e p sem conta nova.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Converta as quantidades em litros",
+    "conta": "50 × 20 + 200 × 30 + 1 000 × 3 = 1 000 + 6 000 + 3 000 = 10 000 L",
+    "porque": "A pergunta é sobre volume, não sobre número de embalagens. Pela tabela, a bombona pequena tem 50 L, a grande 200 L e o container 1 000 L; cada tipo entra com o seu volume vezes a quantidade vendida.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 10 000 L (dez mil litros) de glicerina.",
+  "checagem": "Confira pelas duas colunas da tabela, com p = 20, g = 30 e c = 3. Faturamento: 300 × 20 = 6 000, 950 × 30 = 28 500, 5 200 × 3 = 15 600, e 6 000 + 28 500 + 15 600 = 50 100. Comissão: 18 × 20 = 360, 47,5 × 30 = 1 425, 260 × 3 = 780, e 360 + 1 425 + 780 = 2 565. Os dois totais do enunciado fecham na mosca.",
+  "erradas": {
+   "A": "9 600 L não confere. As equações dão 20 bombonas pequenas, 30 grandes e 3 containers: 50 × 20 + 200 × 30 + 1 000 × 3 = 10 000 L.",
+   "C": "Achar c = 3 e g = 30 corretamente e esquecer as bombonas pequenas na hora de somar o volume: 200 × 30 + 1 000 × 3 = 6 000 + 3 000 = 9 000, deixando de fora os 1 000 L das 20 bombonas pequenas.",
+   "D": "Acha p = 20, g = 30 e c = 3, troca g com c na hora de converter (30 containers e 3 bombonas grandes) e ainda deixa as bombonas grandes de fora da soma: 1 000 × 30 + 50 × 20 = 30 000 + 1 000 = 31 000.",
+   "E": "Acha p = 20, g = 30 e c = 3 e troca g com c na hora de converter, como se fossem 30 containers e 3 bombonas grandes: 50 × 20 + 200 × 3 + 1 000 × 30 = 1 000 + 600 + 30 000 = 31 600. O enunciado diz o contrário: são as bombonas grandes que são dez vezes mais numerosas."
+  },
+  "armadilha": "A frase dez vezes o número de containers significa g = 10c: são 30 bombonas grandes e 3 containers. Trocar esses dois números na hora de converter em litros cai direto em 31 600 L.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "O volume total de glicerina vendido na quinzena, em litros.",
+   "chave": "Com g = 10c nas equações de faturamento e comissão, achar c = 3, g = 30, p = 20 e converter em litros.",
+   "cuidado": "São 30 bombonas grandes e 3 containers; trocar os dois leva a 31 600 L. E não deixe de fora as pequenas."
+  }
+ },
+ "4d0a1b65": {
+  "antes": {
+   "texto": "A questão tem duas camadas: quais moedas ele recebeu e quais ele guardou. Antes de montar sistema nenhum, faça a conta do dinheiro: ele recebeu R$ 5,00 e gastou R$ 2,00, então o que ficou guardado tem um valor fixo, em exatamente 4 moedas (4 das 10, porque de cada 10 ele guarda 4). Esse valor já separa as alternativas. Depois vale montar o sistema para provar que a alternativa escolhida é possível de verdade.",
+   "formulas": [
+    "quantidade: (moedas de 1,00) + (de 0,50) + (de 0,25) = 10",
+    "valor: 1,00 × (de 1,00) + 0,50 × (de 0,50) + 0,25 × (de 0,25) = 5,00",
+    "guardado = recebido − gasto"
+   ],
+   "simbolos": [
+    [
+     "u, c, v",
+     "quantas moedas de R$ 1,00, de R$ 0,50 e de R$ 0,25 ele recebeu"
+    ],
+    [
+     "x, y",
+     "quantas moedas de R$ 0,50 e de R$ 0,25 ele gastou"
+    ],
+    [
+     "pôr em circulação",
+     "gastar a moeda, ou seja, passá-la para frente"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Calcule quanto valor ficou guardado",
+    "conta": "5,00 − 2,00 = 3,00 em exatamente 4 moedas",
+    "porque": "Ele recebeu 10 moedas que somam R$ 5,00 e gastou R$ 2,00. O que não foi gasto continua com ele. E a pesquisa diz que de cada 10 moedas ele guarda 4, então essas 4 moedas valem juntas R$ 3,00.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some o valor das 4 moedas de cada alternativa",
+    "conta": "A: 3 × 0,50 + 0,25 = 1,75 | B: 1,00 + 3 × 0,25 = 1,75 | C: 0,50 + 3 × 0,25 = 1,25 | D: 2 × 0,50 + 2 × 0,25 = 1,50 | E: 2 × 1,00 + 2 × 0,50 = 3,00",
+    "porque": "Todas as alternativas têm 4 moedas, então o critério que separa é o valor. Só a alternativa E dá os R$ 3,00 exigidos pelo passo anterior.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Monte o sistema do que ele recebeu",
+    "conta": "u + c + v = 10 | 1,00u + 0,50c + 0,25v = 5,00",
+    "porque": "u, c e v = moedas recebidas de R$ 1,00, de R$ 0,50 e de R$ 0,25. A primeira equação conta moedas; a segunda conta dinheiro. Isso mostra que a alternativa E não é só a única com R$ 3,00, mas uma situação que realmente pode acontecer.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Tire os decimais e subtraia uma equação da outra",
+    "conta": "4 × (1,00u + 0,50c + 0,25v) = 4 × 5,00 → 4u + 2c + v = 20 | (4u + 2c + v) − (u + c + v) = 20 − 10 → 3u + c = 10",
+    "porque": "Multiplicar os dois lados por 4 troca 0,25 por 1 e 0,50 por 2, deixando só inteiros. Subtraindo a equação das moedas, o v some (v − v = 0).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Liste as possibilidades em números inteiros",
+    "conta": "c = 10 − 3u | v = 10 − u − c = 10 − u − (10 − 3u) = 2u | (u; c; v) = (0; 10; 0), (1; 7; 2), (2; 4; 4), (3; 1; 6)",
+    "porque": "c sai de 3u + c = 10; v é o que falta para 10 moedas, e o menos na frente do parêntese troca os sinais: 10 − u − 10 + 3u = 2u. Moeda não se corta e não há quantidade negativa, então u só pode ser 0, 1, 2 ou 3 (com u = 4, c ficaria negativo).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Descubra quais 6 moedas foram gastas",
+    "conta": "x + y = 6 | 0,50x + 0,25y = 2,00 → 2x + y = 8 | (2x + y) − (x + y) = 8 − 6 → x = 2 | y = 6 − 2 = 4",
+    "porque": "x = moedas de R$ 0,50 gastas e y = moedas de R$ 0,25 gastas: ele pôs em circulação 6 das 10 moedas, só dessas duas, somando R$ 2,00. Vezes 4 somem os decimais; subtraindo, o y some. Então o caso recebido precisa ter pelo menos 2 de R$ 0,50 e 4 de R$ 0,25: só (2; 4; 4) serve.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Veja o que sobrou no bolso",
+    "conta": "R$ 1,00: 2 − 0 = 2 | R$ 0,50: 4 − 2 = 2 | R$ 0,25: 4 − 4 = 0 | 2 × 1,00 + 2 × 0,50 = 3,00",
+    "porque": "Do caso (2; 4; 4) saíram 2 moedas de R$ 0,50 e todas as 4 de R$ 0,25. Ficaram as 2 moedas de R$ 1,00 e as 2 moedas de R$ 0,50 que não foram usadas, somando os R$ 3,00 previstos.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — duas moedas de R$ 1,00 e duas moedas de R$ 0,50, somando R$ 3,00.",
+  "checagem": "Refaça o recebimento com o caso escolhido: 2 × 1,00 + 4 × 0,50 + 4 × 0,25 = 2,00 + 2,00 + 1,00 = 5,00, em 2 + 4 + 4 = 10 moedas. Guardou 4 moedas (2 + 2) e pôs 6 em circulação (2 + 4), na proporção que a pesquisa indica.",
+  "erradas": {
+   "A": "Parte do recebimento certo (2 de R$ 1,00; 4 de R$ 0,50; 4 de R$ 0,25) mas imagina que ele guarda as moedas pequenas: 3 de R$ 0,50 e 1 de R$ 0,25, o que dá R$ 1,75. Nesse caso o que circulou seria 2 × 1,00 + 1 × 0,50 + 3 × 0,25 = R$ 3,25, e ainda com moedas de R$ 1,00 — duas coisas que o enunciado proíbe (o gasto é de R$ 2,00 e só com 0,50 e 0,25).",
+   "B": "Escolhe outro caso possível do sistema, (3 de R$ 1,00; 1 de R$ 0,50; 6 de R$ 0,25), que também dá 10 moedas e R$ 5,00, e guarda 1 de R$ 1,00 e 3 de R$ 0,25 = R$ 1,75. Esse caso não sobrevive à segunda condição: para gastar R$ 2,00 com 6 moedas são necessárias 2 de R$ 0,50, e nele existe apenas 1.",
+   "C": "Guarda as quatro moedas de menor valor que encontra (1 de R$ 0,50 e 3 de R$ 0,25 = R$ 1,25). O que circularia seria 2 × 1,00 + 3 × 0,50 + 1 × 0,25 = R$ 3,75, bem longe dos R$ 2,00 gastos.",
+   "D": "É a ideia de que ele guarda as moedinhas e gasta as moedas grandes: 2 de R$ 0,50 e 2 de R$ 0,25 = R$ 1,50. Mas aí o gasto seria 2 × 1,00 + 2 × 0,50 + 2 × 0,25 = R$ 3,50, e o enunciado diz que ele gastou R$ 2,00 sem usar moeda de R$ 1,00."
+  },
+  "armadilha": "O que decide não é quais moedas parecem guardáveis: o que sobra tem de valer exatamente R$ 5,00 − R$ 2,00 = R$ 3,00 em 4 moedas.",
+  "essencial": {
+   "pede": "Quais 4 moedas o brasileiro guardou, dado o que recebeu e o que gastou.",
+   "chave": "Guardou 5,00 − 2,00 = R$ 3,00 em 4 moedas; só uma alternativa soma isso, e o sistema confirma que o caso existe.",
+   "cuidado": "Parecer guardável não basta: o que sobra tem de valer R$ 3,00 e caber no que foi recebido e gasto."
   }
  }
 }

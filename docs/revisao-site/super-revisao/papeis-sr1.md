@@ -113,7 +113,8 @@ Etapa 2 (quando receber a mensagem): abra `<lote>.aluno.json` (a questão: enunc
 com Read quando houver). Resolva cada questão usando SOMENTE o que aprendeu na resolução daquela questão. Escreva o
 caminho passo a passo e, em cada passo, de qual parte da resolução tirou aquilo (ex.: "passo 2 da resolução"). Se
 precisou de algo que a resolução não deu (fórmula sem explicação, valor sem origem, termo não explicado, passo pulado),
-diga em uma frase onde travou e o que faltou. Grave `<lote>.leigo.saida.json` (com Write):
+diga em uma frase onde travou e o que faltou. Antes de responder, liste tudo o que a resolução supõe e não explica (termos, notação, regras, valores sem origem),
+mesmo que você consiga seguir adiante: todas as faltas de uma vez, não só a primeira. Grave `<lote>.leigo.saida.json` (com Write):
 `{"<id>": {"letra": "C", "caminho": ["..."], "tudo_da_resolucao": true|false, "travou": "", "faltou": ""}}`.
 Responda só uma linha: `<lote>: N questões, M com algo que faltou`.
 
@@ -136,3 +137,7 @@ Saída só JSON curto em `<lote>.professor.saida.json`: `{"<id>": {"minha_letra"
 SEGUNDO PROFESSOR só com risco (certeza baixa, letra diferente do gabarito, achado `erro`, aviso `conta`/`gabarito`/
 `resp-valor` do programa): resolve sem ver o primeiro; se discordarem, um terceiro decide. O CORRETOR lê
 `professor.saida` e `leigo.saida` (em vez de `aluno.saida`).
+
+Ajuste da coordenação (02/12, FLUXO-NOVO.md 93aa1e620): o leigo lista TODAS as faltas de uma vez. Vocabulário que se
+repete no conteúdo inteiro vira correção em massa (uma frase curta no 1º passo, só com os termos daquela questão).
+Questão que ainda falhar só por vocabulário já explicado: registrar como "leigo-limite" e seguir.

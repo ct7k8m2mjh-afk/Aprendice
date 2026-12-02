@@ -96,8 +96,12 @@ raciocínio (o que o comando pede, cada trecho usado e o que ele quer dizer, por
 com a origem na resolução; o que não tiver origem na resolução é falha. Você não vê o bloco "por que as outras estão
 erradas" (ele entregaria a letra): não precisa refutar cada alternativa, precisa entender, pela resolução, a base da
 que você marcou e as palavras de que precisou.
+Antes de responder, liste tudo o que a resolução supõe e não explica (termos, notação, regras, valores sem origem),
+mesmo que você consiga seguir adiante (coordenação, 02/12).
 Grave `<lote>.leigo<t>.json`: `[{"id", "letra", "caminho": [{"passo": "...", "de_onde": "passo 2 / nota X / pegadinha"}],
-"falhou": bool, "onde_travou": "passo n da resolução", "o_que_faltou": "uma frase"}]`. Resumo final em 2 linhas.
+"falhou": bool, "onde_travou": "passo n da resolução", "o_que_faltou": "uma frase", "faltas": ["tudo o que a
+resolução supõe e não explica"]}]`. Vocabulário que se repete no conteúdo vira correção em massa (frase curta no 1º passo,
+só com os termos daquela questão); questão que ainda falhar só por vocabulário já explicado: "leigo-limite", e segue. Resumo final em 2 linhas.
 A sessão confere a letra (`sr3.py leigo-placar <lote>`): passou = letra do gabarito e `falhou: false`.
 Quando falhar: um CORRETOR põe no arquivo-fonte exatamente o que faltou, no passo certo, sem encher
 (`<lote>.leigo<t>.correcoes.json`, papel "aluno-leigo", motivo "travou no passo n: faltou ..."); um PROFESSOR NOVO

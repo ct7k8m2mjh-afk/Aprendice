@@ -69,10 +69,31 @@ resultado); na 3ª, com o passo visível, as duas passaram sem nova mudança no 
   Dados corrigidos: linhas de conta repetidas (P10df5805, P2c50d86b) e três contas numa linha (P2c50d86b, agora " | ").
   O resto são os casos de motor já listados (unidade repetida como nota, seta pendurada no celular).
 
+## M02.2: pendências do teste do fluxo novo (coordenação, 02/12)
+
+Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na versão de hoje: **29 ainda valiam**
+(corrigidos; professor novo aprovou as 18 questões) e **3 já estavam resolvidos** pela revisão anterior. Questões com
+"falta" corrigida: P8a2e4afb, P68065288, Pb77f6c1a, Pb57bcca8 — o aluno leigo novo acertou as 4 só com a resolução
+(P68065288 e Pb57bcca8 refeitas porque a ferramenta deixava o valor final à mostra; corrigido no `sr.py leigo`).
+
 ## Dado da questão para a coordenação
 
 - Pd91e2943 (M04.1, urca-2024-2): o texto da alternativa E traz sobra do cabeçalho da página ("42 QUÍMICA - 31 A 45");
   deve ficar só "42". É dado da questão (não muda na super revisão); limpeza no banco pela coordenação.
+
+## Correção em massa para a coordenação
+
+- **Aluno leigo no limite (3 tentativas), M04.3:** P8ac49b8b, P7a0c133 e P4f6a7acf acertaram a letra nas 3
+  tentativas, mas o leigo ainda pede a regra de isolar a letra ("2c = 10 → c = 10/2": o que multiplica passa
+  dividindo). As passagens já estão escritas na conta, uma por linha. É vocabulário de álgebra que se repete no
+  conteúdo inteiro: proposta de correção em massa (uma frase curta no 1º passo em que se isola a letra) ou de
+  registrar como "leigo-limite".
+
+- **"÷" nas contas da animação**: 618 passos em 478 questões das provas (todas as matérias com conta) ainda escrevem a
+  divisão como "a ÷ b" (ex.: Pb57bcca8, "288 ÷ 12"), contra a regra "fração sempre empilhada" do CLAUDE.md. O
+  `checa.py` não avisa esse caso. A troca não é mecânica em todos (precedência em "a ÷ b × c"), por isso proponho
+  um aviso `divisao` no `checa.py` e a correção em massa com professor novo por amostra, como manda o FLUXO-NOVO.
+  Nos lotes que revisei, os professores já trocam caso a caso.
 
 ## Gabarito para a coordenação (anular / errata)
 

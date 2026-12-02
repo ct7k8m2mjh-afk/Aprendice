@@ -33,6 +33,7 @@ PUB = os.path.join(RAIZ, 'app', 'public', 'conteudo')
 TRAB = os.path.join(RAIZ, 'docs', 'revisao-site', 'super-revisao', 'trabalho')
 PROVAS = os.path.join(RAIZ, 'app', 'conteudo-fonte', 'provas')
 ANTIGO = os.path.join(RAIZ, 'app-atual')
+CORRECOES = os.path.join(RAIZ, 'app', 'conteudo-fonte', 'correcoes-res')
 CAMPOS_RES = {'quadro', 'caminhos', 'visual'}  # ficam fora de 'resolucao' no arquivo da prova
 
 
@@ -241,8 +242,20 @@ def cmd_aplica(arq):
         if not f:
             sys.exit(f'{c["id"]}: correção sem "fonte"')
         f = os.path.join(RAIZ, f)
-        d = cache.setdefault(f, ler(f))
-        kid = c.get('fonte_id', c['id'])
+        kid = c.get('fonte_id') or c['id']
+        if os.path.abspath(f).startswith(ANTIGO + os.sep):
+            # app-atual/ (protótipo) não se altera: a resolução antiga corrigida vai para
+            # app/conteudo-fonte/correcoes-res/<m>.json, que o converte.py aplica por cima (CLAUDE.md, princípio 8)
+            mm = os.path.relpath(f, ANTIGO).split(os.sep)[0]
+            fc = os.path.join(CORRECOES, mm + '.json')
+            d = cache.setdefault(fc, ler(fc, {}))
+            if kid not in d:
+                base = json.loads(json.dumps(ler(f)[kid]))
+                base.pop('img', None)
+                base.pop('id', None)
+                d[kid] = base
+        else:
+            d = cache.setdefault(f, ler(f))
         r = d[kid]
         if '/provas/' in f:
             raiz = r if c['campo'].split('.')[0] in CAMPOS_RES else r['resolucao']
@@ -347,8 +360,7 @@ def cmd_modelo(m, sub, n=15):
         if not f[0]:
             continue
         kid = f[2] if len(f) == 3 else q['id']
-        r = ler(f[0])[kid]
-        r = r['resolucao'] if 'resolucao' in r else r
+        r = res_atual({'fonte': os.path.relpath(f[0], RAIZ), 'fonte_id': kid, 'id': q['id']})
         if no_modelo(r):
             continue
         e = L.entrada(m, [q])[0] if q.get('print') else {'id': q['id'], 'prova': f"{q['escola']} {q['ano']} · questão {q['n']}",
@@ -404,7 +416,13 @@ def esconde_passo(p, ultimo):
 def res_atual(e):
     """Resolução como está agora no arquivo-fonte (depois das correções gravadas)."""
     f = os.path.join(RAIZ, e['fonte'])
-    r = ler(f)[e.get('fonte_id', e['id'])]
+    kid = e.get('fonte_id', e['id'])
+    if os.path.abspath(f).startswith(ANTIGO + os.sep):  # resolução antiga corrigida: correcoes-res por cima
+        mm = os.path.relpath(f, ANTIGO).split(os.sep)[0]
+        c = ler(os.path.join(CORRECOES, mm + '.json'), {})
+        if kid in c:
+            return c[kid]
+    r = ler(f)[kid]
     return r['resolucao'] if 'resolucao' in r else r
 
 

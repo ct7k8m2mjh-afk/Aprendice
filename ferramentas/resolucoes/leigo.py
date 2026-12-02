@@ -49,6 +49,11 @@ def res_atual(e):
     """resolução atual no arquivo-fonte (depois das correções); sem fonte, a do lote."""
     if not e.get('fonte'):
         return e['resolucao_no_site']
+    if e['fonte'].startswith('app-atual/'):  # protótipo intacto: a correção mora em correcoes-res/<m>.json
+        m = e['fonte'].split('/')[1]
+        c = ler(os.path.join(RAIZ, 'app', 'conteudo-fonte', 'correcoes-res', m + '.json'), {})
+        if (e.get('fonte_id') or e['id']) in c:
+            return c[e.get('fonte_id') or e['id']]
     d = ler(os.path.join(RAIZ, e['fonte']), {})
     v = d.get(e.get('fonte_id') or e['id'])
     if v is None:
@@ -69,9 +74,10 @@ def esconde(txt, gab, alt_certa, texto_alt=False):
                lambda m: m.group(1) + ' ' + ESC, txt)
     s = re.sub(r'\(' + gab + r'\)', '(' + ESC + ')', s)
     s = re.sub(r'\b([Aa]|[Dd]a|[Nn]a|à|[Pp]ela)\s+' + gab + r'(?=[\s.,;:!?)]|$)', lambda m: m.group(1) + ' ' + ESC, s)
-    s = re.sub(r'(^|[.;:!?] |\| )((?:[Ss]ó|[Aa]penas|[Ll]ogo,?|[Ee]ntão,?) )?' + gab
-               + r' (?=(é|descreve|reúne|está|traz|diz|fica|junta|resume|completa|explica|mostra|corresponde|atende)\b)',
-               lambda m: m.group(1) + (m.group(2) or '') + ESC + ' ', s)
+    if texto_alt:  # "C descreve...", "Só A reúne..." só no fecho: no meio, "A é o alelo normal" é genética
+      s = re.sub(r'(^|[.;:!?] |\| )((?:[Ss]ó|[Aa]penas|[Ll]ogo,?|[Ee]ntão,?) )?' + gab
+                 + r' (?=(é|descreve|reúne|está|traz|diz|fica|junta|resume|completa|explica|mostra|corresponde|atende)\b)',
+                 lambda m: m.group(1) + (m.group(2) or '') + ESC + ' ', s)
     if texto_alt:  # fecho: "... → C" no fim da conta
         s = re.sub(r'(→|=)\s*' + gab + r'\s*([.;,)]?\s*)$', lambda m: m.group(1) + ' ' + ESC + m.group(2), s)
     a = (alt_certa or '').strip().strip('.').strip()
