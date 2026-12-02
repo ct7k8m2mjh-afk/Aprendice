@@ -1,12 +1,15 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTodasMaterias, type MateriaCarregada } from '../dados/conteudo';
 import { DATAS_PROVA, type StatusData } from '../dados/datasProvas';
-import { useEstado } from '../estado/loja';
+import { createPortal } from 'react-dom';
+import { atualiza, useEstado } from '../estado/loja';
+import { EscolhaProvas } from './EscolhaProvas';
+import { Icone } from '../ui/Icone';
 import { agendaDe, DIA, diaDaData, diasEntre, iniDia, type Agenda } from '../logica/revisao';
 import { minutosDe, planoHoje, segPorQuestao, TEMPO_PADRAO } from '../logica/hoje';
 import { progressoEscada, questoesVencidas, atividadeRecente } from '../logica/estatisticas';
-import { desempenhoPeriodo } from '../logica/inicio';
+import { desempenhoPeriodo, diasDeConstancia } from '../logica/inicio';
 import { MATERIAS_ATIVAS } from '../dados/materias';
 import type { MateriaId } from '../dados/tipos';
 import { Carregando, plural, useTitulo } from '../ui/comum';
@@ -50,12 +53,38 @@ function dataDaProva(id: string, e: Estado, agora: number): { dia: number; statu
   return null;
 }
 
+/** Janela (não ocupa a tela inteira) para o aluno marcar as provas que vai fazer; cada marca já vale no perfil. */
+function JanelaProvas({ e, aoFechar }: { e: Estado; aoFechar: () => void }) {
+  const valor = e.perfil?.provasAlvo || [];
+  useEffect(() => {
+    const tecla = (ev: KeyboardEvent) => { if (ev.key === 'Escape') aoFechar(); };
+    window.addEventListener('keydown', tecla);
+    return () => window.removeEventListener('keydown', tecla);
+  }, [aoFechar]);
+  const muda = (v: string[]) => atualiza((x) => (x.perfil ? { ...x, perfil: { ...x.perfil, provasAlvo: v } } : x));
+  // vai para o fim da página: dentro do Início, os blocos de cima cobririam a janela
+  return createPortal(
+    <div className="veu" onMouseDown={(ev) => { if (ev.target === ev.currentTarget) aoFechar(); }}>
+      <div className="janela in2-janela" role="dialog" aria-modal="true" aria-labelledby="in2-jan-tit">
+        <div className="cab">
+          <h2 id="in2-jan-tit">Provas que você vai fazer</h2>
+          <button className="btn-ic" onClick={aoFechar} aria-label="Fechar"><Icone nome="fechar" /></button>
+        </div>
+        <div className="corpo"><EscolhaProvas valor={valor} aoMudar={muda} /></div>
+        <div className="in2-jan-pe"><button type="button" className="btn" onClick={aoFechar} disabled={!valor.length}>Pronto</button></div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
 /** Abas de pasta com as provas do aluno, unidas ao ingresso da prova aberta. */
 function ProvaEmDestaque({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
   const nav = useNavigate();
   const agora = Date.now();
   const alvos = e.perfil?.provasAlvo?.length ? e.perfil.provasAlvo : ['enem'];
   const [aberta, setAberta] = useState<string>(alvos[0]);
+  const [janela, setJanela] = useState(false);
   const id = alvos.includes(aberta) ? aberta : alvos[0];
   const nome = nomeProva(id);
   const data = dataDaProva(id, e, agora);
@@ -77,8 +106,9 @@ function ProvaEmDestaque({ todas, e }: { todas: MateriaCarregada[]; e: Estado })
             </button>
           );
         })}
-        <Link to="/perfil" className="in2-aba mais" aria-label="Adicionar ou trocar provas">+</Link>
+        <button type="button" className="in2-aba mais" aria-label="Adicionar ou trocar provas" aria-haspopup="dialog" onClick={() => setJanela(true)}>+</button>
       </div>
+      {janela && <JanelaProvas e={e} aoFechar={() => setJanela(false)} />}
       <section className="in2-ingresso" role="tabpanel" aria-label={`Sua prova em destaque: ${titulo}`}>
         <div className="in2-ing-a">
           <span className="in2-olho">Sua prova em destaque</span>
@@ -178,6 +208,7 @@ function DesempenhoGeral({ e }: { e: Estado }) {
   const semana = desempenhoPeriodo(e, 7, agora).reduce((s, x) => s + x.resolvidas, 0);
   const hoje = iniDia(agora);
   const mes = acertoJanela(e, hoje - 29 * DIA, agora), antes = acertoJanela(e, hoje - 59 * DIA, hoje - 30 * DIA - 1);
+  const dias = diasDeConstancia(e, agora);
   const delta = mes.n >= 10 && antes.n >= 10 ? pct(mes.a, mes.n) - pct(antes.a, antes.n) : null;
   return (
     <section className="in2-des" aria-labelledby="in2-des-tit">
@@ -188,8 +219,19 @@ function DesempenhoGeral({ e }: { e: Estado }) {
         </div>
       </div>
       <div className="in2-des-nums">
-        <div><b className="num">{feitas.toLocaleString('pt-BR')}</b><span>{feitas === 1 ? 'questão feita' : 'questões feitas'}</span>{semana > 0 && <em>+{semana.toLocaleString('pt-BR')} nesta semana</em>}</div>
-        <div><b className="num">{feitas ? `${pct(acertos, feitas)}%` : '—'}</b><span>de acerto</span>{delta !== null && delta !== 0 && <em className={delta < 0 ? 'baixo' : ''}>{delta > 0 ? '+' : '−'}{Math.abs(delta)} {Math.abs(delta) === 1 ? 'ponto' : 'pontos'} no mês</em>}</div>
+        <Link to="/desempenho" className="in2-num in2-dias" aria-label={dias === 0 ? 'Dias seguidos: comece hoje a sua sequência' : `${dias} ${dias === 1 ? 'dia seguido' : 'dias seguidos'} estudando`}>
+          <span className="pilula" aria-hidden><svg viewBox="0 0 24 24"><path d="M12.6 2.2c.9 3.3-1.6 4.9-1.6 7.7 0 1.4 1 2.4 2.2 2.4 1.5 0 2.5-1.3 2.3-3.2 2 1.6 3.5 4 3.5 6.5 0 3.9-3.1 6.4-7 6.4s-7-2.5-7-6.3c0-4.7 4.6-6.6 7.6-13.5Z" /></svg><b className="num">{dias}</b></span>
+          <span className="rot" aria-hidden>{dias === 1 ? 'dia seguido' : 'dias seguidos'}</span>
+          <small aria-hidden>{dias === 0 ? 'comece hoje' : 'estudando sem parar'}</small>
+        </Link>
+        <div className="in2-num">
+          <b className="num">{feitas.toLocaleString('pt-BR')}</b><span className="rot">{feitas === 1 ? 'questão feita' : 'questões feitas'}</span>
+          <small className={semana > 0 ? 'bom' : ''}>{semana > 0 ? `+${semana.toLocaleString('pt-BR')} nesta semana` : feitas ? 'nenhuma nesta semana' : 'responda a primeira'}</small>
+        </div>
+        <div className="in2-num">
+          <b className="num">{feitas ? `${pct(acertos, feitas)}%` : '—'}</b><span className="rot">de acerto</span>
+          <small className={delta === null || delta === 0 ? '' : delta < 0 ? 'baixo' : 'bom'}>{delta !== null && delta !== 0 ? `${delta > 0 ? '+' : '−'}${Math.abs(delta)} ${Math.abs(delta) === 1 ? 'ponto' : 'pontos'} no mês` : feitas ? 'no período escolhido' : 'sem questões ainda'}</small>
+        </div>
       </div>
       <ul className="in2-des-mats">
         {MATERIAS_ATIVAS.map((m) => {
@@ -204,7 +246,6 @@ function DesempenhoGeral({ e }: { e: Estado }) {
           );
         })}
       </ul>
-      {!feitas && <p className="in2-des-vazio">Responda às primeiras questões: aqui aparecem o seu acerto e o de cada matéria.</p>}
     </section>
   );
 }
@@ -218,10 +259,11 @@ export function Inicio() {
   if (!todas) return <div className="conteudo"><Carregando /></div>;
   return (
     <div className="conteudo inicio-novo in2">
-      <div className="in2-fundo" aria-hidden><i /></div>
+      <div className="in2-fundo" aria-hidden />
       <ProvaEmDestaque todas={todas} e={e} />
       <RevisaoDeHoje todas={todas} e={e} />
       <DesempenhoGeral e={e} />
+      <div className="in2-nome" aria-hidden><i /></div>
     </div>
   );
 }
