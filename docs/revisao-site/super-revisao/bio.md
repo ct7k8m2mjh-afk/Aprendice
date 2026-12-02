@@ -35,6 +35,7 @@ CONTINUAR DE: tema B04 completo (falta crítico de tela B04; crítico B03 em cur
 | B04.3 | 32 | 3 | 21 | 1/6 | — |
 | B04.4 | 46 | 4 | 30 | 4/4 | — |
 | B04.5 | 15 | 1 | 22 | 8/10 | — |
+| B05.1 | 23 | 2 | 20 | 6/14 | P73e57c18 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
@@ -45,6 +46,7 @@ CONTINUAR DE: tema B04 completo (falta crítico de tela B04; crítico B03 em cur
 - B02 (01/12): 11 questões em 390/1280, claro/escuro; P96f3a9da com fração empilhada. Único achado (código, site todo): aviso do React "does not recognize the fetchPriority prop" na capa da matéria (Materia.tsx) → corrigido com o atributo `fetchpriority` e teste `semAvisoReact.test.ts`.
 
 ## Gabaritos para a coordenação (anular / errata)
+- ANULAR P73e57c18 (UNIRG 2024 q19, B05.1): enunciado diz "120 pares de bases" (= 240 bases → T, C, G = 30, 90, 90, fora das alternativas); a oficial A (30, 30, 30) só sai lendo 120 como total de bases. Sem errata/anulação achada (site da UNIRG fora da rede). Resolução não reescrita.
 - P19380d83 (B03.5): asserção I traz NAD+ onde o certo é NADP+; a banca julgou a I pelo conteúdo (V). Lida à letra, a I é falsa e a resposta seria D. Resolução explica o critério da banca; decidir se anula (trabalho/bio-B03.5-3.gabarito.json).
 - Pf50ed6de (UFPR 2024 q29, B03.5): oficial C mantida após recurso pela D; D defensável. Resolução explica o critério da banca.
 
