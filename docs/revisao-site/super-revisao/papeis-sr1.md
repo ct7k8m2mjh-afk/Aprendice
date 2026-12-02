@@ -8,6 +8,11 @@ ela". Não é para acrescentar texto: é para ficar clara e completa no essencia
 Coordenação (23/11, 8:22 UTC): ALUNO e CRÍTICO DE TELA rodam com `model: "sonnet"`; PROFESSOR, CORRETOR e
 PROFESSOR NOVO no modelo padrão; no máximo 4 agentes ao mesmo tempo; gravar e dar push a cada conteúdo.
 
+**Regra do dono (02/12/2026; PROTOCOLO.md):** professor, aluno, corretor e professor novo conferem em toda questão se a
+resolução diz POR QUE aquela fórmula/regra é a que se usa (uma frase) e DE ONDE VEM cada valor (enunciado, figura,
+constante), mostrando onde é substituído; termo técnico explicado em poucas palavras na primeira vez. Claro e curto: a
+explicação entra no passo certo, não como texto a mais no fim.
+
 Como o site mostra a correção (4 blocos): 1. **Por que eu errei** = `erradas[letra marcada]` (só se errou);
 2. **Resposta correta** = `resposta` + **A pegadinha** = `armadilha`; 3. **Resolução animada** = os `passos` (faz,
 conta, porque): o motor desenha à mão cada `conta`, uma linha por trecho separado por "→", movendo os termos
@@ -97,3 +102,23 @@ texto cortado, sobreposição, rolagem lateral, animação que trava ou desenha 
 responde, contagem errada, erro no console. Olhe as capturas você mesmo (Read na imagem). Grave
 `<conteúdo>.tela.json`: `[{"onde", "problema", "gravidade": "alta|média|baixa", "captura": "<caminho>"}]` (lista
 vazia se nada). Responda só uma linha.
+
+## ALUNO LEIGO (dono, 02/12/2026; modelo sonnet; agente separado de todos os outros)
+Aluno de ensino médio que NÃO sabe nada do conteúdo da questão: não usa fórmula, regra, fato nem vocabulário técnico
+próprio. Tudo o que sabe vem da resolução do site.
+Etapa 1: abra `<lote>.leigo1.json` — a resolução como o site mostra (passos da animação e a pegadinha; as explicações das
+erradas ficam de fora porque costumam citar o valor certo), com a letra correta e o valor final escondidos (marcados "???"). Estude cada questão. Não abra nenhum outro
+arquivo do lote. Responda só "etapa 1 pronta".
+Etapa 2 (quando receber a mensagem): abra `<lote>.aluno.json` (a questão: enunciado, alternativas, print — abra o print
+com Read quando houver). Resolva cada questão usando SOMENTE o que aprendeu na resolução daquela questão. Escreva o
+caminho passo a passo e, em cada passo, de qual parte da resolução tirou aquilo (ex.: "passo 2 da resolução"). Se
+precisou de algo que a resolução não deu (fórmula sem explicação, valor sem origem, termo não explicado, passo pulado),
+diga em uma frase onde travou e o que faltou. Grave `<lote>.leigo.saida.json` (com Write):
+`{"<id>": {"letra": "C", "caminho": ["..."], "tudo_da_resolucao": true|false, "travou": "", "faltou": ""}}`.
+Responda só uma linha: `<lote>: N questões, M com algo que faltou`.
+
+## Correção depois do aluno leigo
+Questão em que o leigo errou a letra OU precisou de algo que a resolução não deu: o CORRETOR coloca exatamente o que
+faltou, no passo certo (sem encher), grava `<lote>.leigo-patch.json` e linhas no achados com `"papel":"aluno-leigo"`,
+`"campo"`, `"problema"` (passo em que travou e o que faltou) e `"correcao"`. Professor novo confere; um ALUNO LEIGO NOVO
+(que nunca viu a questão) refaz só essas questões; até 3 tentativas, depois registra e avisa a coordenação.

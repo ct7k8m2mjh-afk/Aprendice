@@ -10,6 +10,9 @@ Antes: `cd app && python3 scripts/converte.py` (o banco montado em app/public/co
                                                                   docs/revisao-site/super-revisao/trabalho/ o arquivo do
                                                                   ALUNO (só a questão) e o do PROFESSOR (questão +
                                                                   gabarito + resolução como o site mostra)
+  python3 ferramentas/super-revisao/sr.py leigo <lote> [id,id]  resolução de hoje sem a letra e o valor final, para o
+                                                                  ALUNO LEIGO (<lote>.leigo1.json; refazer: leigo2...)
+  python3 ferramentas/super-revisao/sr.py leigo-confere <lote> <saida.json>   compara as letras com o gabarito
   python3 ferramentas/super-revisao/sr.py fonte <id>             onde mora a resolução da questão
   python3 ferramentas/super-revisao/sr.py aplica <patch.json>    grava as correções: {"<id>": {"<campo>": valor}}
                                                                   campos da resolução (antes, pista, passos, resposta,
@@ -266,6 +269,64 @@ def cmd_resumo(m):
         print(f"| {s} | {p['achados']} | {p['corrigidos']} | {len(p['questoes'])} | {p['gabarito']} |")
 
 
+def res_atual(qid, m):
+    """A resolução de hoje (arquivo-fonte; questão antiga: camada de correção ou o site montado)."""
+    f, tipo = fonte(qid, m)
+    d = ler(f, {})
+    if tipo == 'prova':
+        r = dict(d[qid]['resolucao'])
+        for k in FORA:
+            if d[qid].get(k):
+                r[k] = d[qid][k]
+        return r
+    if qid in d:
+        return d[qid]
+    sub = next(q['sub'] for q in banco(m) if q['id'] == qid)
+    return res_pub(m, sub)[qid]
+
+
+def cmd_leigo(lote, so=None):
+    """Monta <lote>.leigo1.json (ou <lote>.leigoN.json): a resolução sem a letra certa e sem o valor final."""
+    m = lote.split('-')[0]
+    al = ler(os.path.join(TRAB, lote + '.aluno.json'))
+    gab = {q['id']: q['gabarito_oficial'] for q in ler(os.path.join(TRAB, lote + '.professor.json'))['questoes']}
+    ids = [q['id'] for q in al['questoes'] if not so or q['id'] in so]
+    out = []
+    for qid in ids:
+        r = res_atual(qid, m)
+        g = gab[qid]
+        letra = re.compile(r'\b(alternativas?|letras?|op[çc][ãa]o)\s+([A-E])\b', re.I)
+        esc = lambda t: letra.sub(lambda x: x.group(1) + ' ???', str(t or ''))
+        # o valor final: o texto da resposta depois de "Alternativa X —"
+        final = re.sub(r'^\s*Alternativa\s+[A-E]\s*[—:-]\s*', '', str(r.get('resposta', ''))).strip(' .')
+        def tira(t):
+            t = esc(t)
+            if final and len(final) >= 3 and final in t:
+                t = t.replace(final, '???')
+            return t
+        passos = []
+        for p in r.get('passos') or []:
+            if p.get('tipo') == 'concluir':
+                passos.append({'faz': tira(p.get('faz')), 'conta': '???', 'porque': '???'})
+            else:
+                passos.append({k: tira(p.get(k)) for k in ('faz', 'conta', 'porque') if p.get(k)})
+        # as explicações das erradas ficam de fora: costumam citar o valor certo ("4% acima") e entregariam a resposta
+        out.append({'id': qid, 'passos': passos, 'pegadinha': tira(r.get('armadilha'))})
+    n = 1
+    while so and os.path.exists(os.path.join(TRAB, f'{lote}.leigo{n}.json')):
+        n += 1
+    nome = os.path.join(TRAB, f'{lote}.leigo{n}.json')
+    L.gravar(nome, {'lote': lote, 'questoes': out})
+    print(nome, len(out))
+
+
+def cmd_leigo_confere(lote, saida):
+    gab = {q['id']: q['gabarito_oficial'] for q in ler(os.path.join(TRAB, lote + '.professor.json'))['questoes']}
+    s = ler(os.path.join(TRAB, saida))
+    falhas = [i for i, v in s.items() if v.get('letra') != gab.get(i) or not v.get('tudo_da_resolucao', True)]
+    print(f'{len(s) - len(falhas)} de {len(s)} de primeira; falharam: {" ".join(falhas) or "nenhuma"}')
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a:
@@ -276,6 +337,10 @@ if __name__ == '__main__':
         cmd_lote(a[1], a[2], int(a[3]) if len(a) > 3 else 1)
     elif a[0] == 'fonte':
         cmd_fonte(a[1])
+    elif a[0] == 'leigo':
+        cmd_leigo(a[1], a[2].split(',') if len(a) > 2 else None)
+    elif a[0] == 'leigo-confere':
+        cmd_leigo_confere(a[1], a[2])
     elif a[0] == 'resumo':
         cmd_resumo(a[1])
     elif a[0] == 'aplica':
