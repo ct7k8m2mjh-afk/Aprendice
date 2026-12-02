@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Completar, Flashcard, MateriaId } from '../dados/tipos';
 import { confereCompletar, criaCorretor, type Correcao, type Veredito } from '../logica/correcao';
 import { corrigeComIA } from '../logica/ia';
@@ -9,7 +9,6 @@ import { urlFlashImg, EH_PREVIA } from '../dados/conteudo';
 import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { Protecao } from './Protecao';
-import { leFonte } from '../logica/fonteTexto';
 
 export type Nota = 'a' | 'q' | 'e';
 
@@ -68,16 +67,6 @@ export function BotoesNota({ aoNotar, sugestao, rec }: { aoNotar: (n: Nota) => v
   );
 }
 
-/** Fonte do verso: texto e link (o campo pode ser link puro, texto com link no meio ou só texto; nunca quebra o cartão). */
-function FonteCartao({ fonte, credito }: { fonte?: string; credito?: string }) {
-  const f = leFonte(fonte);
-  const partes: ReactNode[] = [];
-  if (f.texto) partes.push(f.texto);
-  f.links.forEach((l, i) => partes.push(<a key={i} href={l.url} target="_blank" rel="noreferrer noopener">{l.site}</a>));
-  if (credito) partes.push(credito);
-  if (!partes.length) return null;
-  return <p className="fc-fonte fraco">Fonte: {partes.map((x, i) => <Fragment key={i}>{i > 0 && ' · '}{x}</Fragment>)}</p>;
-}
 
 type PropsFlash = Parameters<typeof FlashcardCartao>[0];
 /** Flashcard com proteção: uma falha de desenho num cartão não derruba a sessão inteira (dados.md, item 1). */
@@ -150,7 +139,7 @@ function FlashcardCartao({ m, c, todos, aoNotar, usarIA = true, tema, conteudo }
           )}
           <div className="fc-modelo"><span className="fraco">Resposta-modelo</span><p>{comFracoes(c.verso)}</p></div>
           {c.erro_comum && <p className="fc-erro"><b>Erro comum: </b>{comFracoes(c.erro_comum)}</p>}
-          <FonteCartao fonte={c.fonte} credito={c.credito} />
+          {c.credito && <p className="fc-fonte fraco">Imagem: {c.credito}</p>}
           <Gosto m={m} id={c.id} tipo={c.tipo || (c.img ? 'imagem' : 'conceito')} mod={c.mod} />
           <BotoesNota aoNotar={(n) => aoNotar(n, origem)} sugestao={sug} rec={s.flash[c.id]} />
         </div>
@@ -195,7 +184,6 @@ function CompletarCartao({ m, c, aoNotar }: { m: MateriaId; c: Completar; aoNota
             <b>{naoSei ? 'Resposta' : rotuloVer(ver)}</b>
             <p>A palavra é <b>{c.resp}</b>{(() => { const outras = (c.aceita || []).filter((x) => x.trim().toLowerCase() !== c.resp.trim().toLowerCase()); return outras.length ? ` (também vale: ${outras.join(', ')})` : ''; })()}.</p>
           </div>
-          <FonteCartao fonte={c.fonte} />
           <Gosto m={m} id={c.id} tipo="completar" mod={c.mod} />
           <BotoesNota aoNotar={(n) => aoNotar(n, naoSei ? 'nao-sei' : 'local')} sugestao={ver === 'certo' ? 'a' : ver === 'quase' ? 'q' : 'e'} rec={s.flash[c.id]} />
         </div>
