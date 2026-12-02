@@ -16,7 +16,8 @@ ainda não foi gravado. P01.1 ganhou 8 questões novas em 27/11: fazer um lote n
 Transcrição estragada (para a coordenação): Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
 (resíduos "13", "01", "#####" nas alternativas), P2f2c8bc1 (trecho de Capitães da Areia colado na alternativa E),
 P54279fd0 (números romanos e grifo perdidos), P789b2ec7 (UERJ: o conto "Cena antiga" falta no print e no texto; só
-aparece na questão 13, P8d051273), Pead22660 e P476d1428 (alternativas sem letra no texto transcrito).
+aparece na questão 13, P8d051273), Pead22660 e P476d1428 (alternativas sem letra no texto transcrito), P88dd1905 (trecho do romance colado na
+alternativa D e ausente do texto).
 Roteiro de orquestração: `orquestrador-sr3.md` (a sessão principal orquestra; subagente não tem a ferramenta Agent).
 Regras da coordenação: no máximo 4 agentes ao mesmo tempo (3 + a sessão); ALUNO e CRÍTICO DE TELA com model "sonnet";
 cada agente pode pegar 2 lotes.
@@ -76,3 +77,5 @@ Por conteúdo: quantas questões o aluno leigo acertou de primeira (só com a re
 | P01.2 (lote 19) | 15 | 15 | 0 | 0 |
 | P01.1 (lote m8) | 15 | 14 | 1 (passou na 2ª tentativa) | 0 |
 | P01.1 (lote m9) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 20) | 15 | 15 | 0 | 0 |
+| P01.1 (lote m10) | 15 | 15 | 0 | 0 |

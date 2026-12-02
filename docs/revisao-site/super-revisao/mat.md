@@ -29,8 +29,9 @@ conteúdo. Crítico de tela por conteúdo.
 | M03.4 | 65 | 57 | 20 | 0 |
 | M03.5 | 17 | 17 | 8 | 0 |
 | M04.1 | 24 | 21 | 9 | 1 |
+| M04.2 | 99 | 93 | 30 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12) e M04.1 (12). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12) e M04.2 (34). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -42,6 +43,7 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M03.4 | 26 | 25 | 1 (P707dd352: faltava a fórmula de Bhaskara e por que fica o sinal +) | passou na 2ª tentativa |
 | M03.5 | 12 | 12 | 0 | — |
 | M04.1 | 12 | 10 | 2 (Pd91e2943: origem do 5x/7 e conta com denominador 14; P2314defd: soma 25/28 sem a conta) | passaram na 2ª tentativa |
+| M04.2 | 34 | 33 | 1 (P2d3ccf64: faltava de onde vem o ângulo de cosseno √2/2) | passou na 2ª tentativa |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -76,5 +78,5 @@ resultado); na 3ª, com o passo visível, as duas passaram sem nova mudança no 
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
 
-## CONTINUAR DE: M04.2 (3 lotes: 15 + 15 + 4; lote 1 no corretor refazendo 2 itens, lote 2 e 3 no corretor)
+## CONTINUAR DE: M04.3 (6 lotes; lote 1 no corretor, lote 2 no professor, lote 3 no aluno)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
