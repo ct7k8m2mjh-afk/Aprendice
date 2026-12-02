@@ -1215,8 +1215,8 @@
    "passos": [
     {
      "faz": "Junte numa fração só",
-     "conta": "(x² + 6x)/(x + 1) − 8 = (x² + 6x − 8x − 8)/(x + 1) = (x² − 2x − 8)/(x + 1)",
-     "porque": "O 8 vira 8(x + 1)/(x + 1) para entrar na mesma fração.",
+     "conta": "(x² + 6x)/(x + 1) > 8 → (x² + 6x)/(x + 1) − 8 > 0 → (x² + 6x − 8(x + 1))/(x + 1) > 0 → (x² − 2x − 8)/(x + 1) > 0",
+     "porque": "Teste a C, L(x) > 8. Não multiplique por x + 1: ele é negativo para x < −1 e viraria o sinal. Passe o 8 para a esquerda e escreva 8 = 8(x + 1)/(x + 1) para juntar numa fração.",
      "tipo": "calcular"
     },
     {
@@ -1227,20 +1227,20 @@
     },
     {
      "faz": "Monte o quadro de sinais",
-     "conta": "x < −2: − | −2 < x < −1: + | −1 < x < 4: − | x > 4: + → L(x) > 8 ⇔ x ∈ ]−2, −1[ ∪ ]4, +∞[",
-     "porque": "As raízes −2, −1 e 4 dividem a reta; em cada trecho conta-se quantos fatores são negativos.",
+     "conta": "x < −2: − | −2 < x < −1: + | −1 < x < 4: − | x > 4: + | L(x) − 8 > 0 em ]−2, −1[ ∪ ]4, +∞[",
+     "porque": "−2 e 4 zeram o numerador; −1 zera o denominador e fica fora (divisão por zero). Esses pontos dividem a reta e, em cada trecho, o sinal não muda: número ímpar de fatores negativos dá negativo. ]−2, −1[ é de −2 a −1 sem as pontas; ∪ (união) junta os trechos; +∞ é sem limite de cima.",
      "tipo": "calcular"
     },
     {
      "faz": "Derrube as outras com um ponto",
-     "conta": "L(−3) = −9/−2 = 4,5 ≥ 0 ; L(−1,5) = 13,5 > 8 ; L(−0,5) = −5,5 < 0 ; L(−6) = 0",
-     "porque": "Cada valor é contraexemplo de uma das outras alternativas: A, B, D e E.",
+     "conta": "L(−3) = (−9)/(−2) = 4,5 ≥ 0 | L(−1,5) = 13,5 > 8 | L(−0,5) = −5,5 < 0 | L(−6) = 0/(−5) = 0",
+     "porque": "−3 está fora de [0, +∞[ e L ≥ 0: cai a A. −1,5 está em ]−∞, 4] e L > 8: cai a B. −0,5 está fora de ]−∞, −6[ e L < 0: cai a D. L(−6) = 0 com x ≠ 0: cai a E.",
      "tipo": "eliminar"
     },
     {
      "faz": "Marque a correta",
-     "conta": "]−2, −1[ ∪ ]4, +∞[ → alternativa C",
-     "porque": "É exatamente o conjunto onde L(x) − 8 é positivo.",
+     "conta": "L(x) > 8 ⇔ x ∈ ]−2, −1[ ∪ ]4, +∞[",
+     "porque": "⇔ é o se, e somente se: vale nos dois sentidos. É exatamente o conjunto onde L(x) − 8 é positivo: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1303,7 +1303,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P49ff7162": {
   "n": "2",
