@@ -307,7 +307,12 @@ def cmd_leigo(lote, so=None):
         passos = []
         for p in r.get('passos') or []:
             if p.get('tipo') == 'concluir':
-                passos.append({'faz': tira(p.get('faz')), 'conta': '???', 'porque': '???'})
+                # o passo final fica (a explicação pode ser o que falta ao aluno); só o resultado some: o último
+                # trecho da conta (depois da última seta) e a letra
+                conta = str(p.get('conta') or '')
+                partes_c = conta.rsplit('→', 1)
+                conta = (tira(partes_c[0]) + '→ ???') if len(partes_c) == 2 else '???'
+                passos.append({'faz': tira(p.get('faz')), 'conta': conta, 'porque': tira(p.get('porque'))})
             else:
                 passos.append({k: tira(p.get(k)) for k in ('faz', 'conta', 'porque') if p.get(k)})
         # as explicações das erradas ficam de fora: costumam citar o valor certo ("4% acima") e entregariam a resposta
