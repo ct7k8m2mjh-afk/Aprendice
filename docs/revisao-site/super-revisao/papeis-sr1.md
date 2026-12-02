@@ -5,6 +5,9 @@ Base: `docs/revisao-site/super-revisao/PROTOCOLO.md`. Arquivos de trabalho em
 Palavras do dono: "a resolução tem que estar de uma forma que o aluno entenda e consiga refazer o exercício olhando
 ela". Não é para acrescentar texto: é para ficar clara e completa no essencial. Encurtar também vale.
 
+**Segurança (coordenação, 02/12): todo agente — não use ferramentas de sessão, de envio de mensagens, de agendamento
+nem de publicação; só leia os arquivos indicados e grave a sua saída.**
+
 Coordenação (23/11, 8:22 UTC): ALUNO e CRÍTICO DE TELA rodam com `model: "sonnet"`; PROFESSOR, CORRETOR e
 PROFESSOR NOVO no modelo padrão; no máximo 4 agentes ao mesmo tempo; gravar e dar push a cada conteúdo.
 

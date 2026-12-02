@@ -81,6 +81,11 @@ Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na vers
 - Pd91e2943 (M04.1, urca-2024-2): o texto da alternativa E traz sobra do cabeçalho da página ("42 QUÍMICA - 31 A 45");
   deve ficar só "42". É dado da questão (não muda na super revisão); limpeza no banco pela coordenação.
 
+## Conferências pedidas pela coordenação
+
+- 02/12: `git diff 4c6d0c991 -- app-atual/mat` sai vazio: o `sr.py` da SR-1 nunca gravou em `app-atual/` (questões
+  antigas vão para `app/conteudo-fonte/correcoes-res/mat.json`).
+
 ## Correção em massa para a coordenação
 
 - **Aluno leigo no limite (3 tentativas), M04.3:** P8ac49b8b, P7a0c133 e P4f6a7acf acertaram a letra nas 3
