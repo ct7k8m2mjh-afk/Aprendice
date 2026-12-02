@@ -89,3 +89,7 @@ As propostas foram montadas sobre o site local, sem gravar no ramo. Cada uma só
 - **Topo aprovado para montar:** abas de pasta com as provas do cadastro (ENEM, Fuvest, Unicamp, Santa Casa, +) unidas ao ingresso: "Treinar só ENEM", "Fazer um simulado" e canhoto lima com as semanas e a data "prevista".
 - **Bloco escolhido:** Revisão de hoje, sem título, com "Revisar agora" logo depois do número 12 (número grande, marca-texto lima) e os próximos 7 dias.
 - **Fundo:** o dono quer que o site pareça uma folha de estudos por onde o aluno viaja nas tarefas. As 6 primeiras texturas foram recusadas ("horríveis"). Foram enviadas 60 novas (6 tipos × 10: papel, pólen e reciclados, pautada, fichário e caderno, anotações, mapa da viagem) na página de decisões. Aguardando a escolha.
+
+## Início publicado (02/12/2026)
+- No ar: abas das provas + ingresso, Revisão de hoje, Seu desempenho compacto (questões feitas, acerto e as 9 matérias), fundo com monograma em relevo e o nome Aprendice no centro, pílula dourada dos dias seguidos no topo (só no Início).
+- Ainda em escolha com o dono: os outros blocos (continue de onde parou, o que mais cai, simulados, calendário, hoje é dia de, questão do dia) na página de aprovação https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua
