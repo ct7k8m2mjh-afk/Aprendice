@@ -100,3 +100,4 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.1 (lote m15) | 15 | 14 | 1 (Pdb124d8b: acerta a A; após 2 rodadas resta só vocabulário, posto em nota — leigo-limite) | 0 |
 | P01.2 (lote 28, fluxo novo) | 15 | 10 | 5 (passaram na 2ª tentativa; Pa54f4d18 e Pb325f77c são texto-base-d12) | 0 |
 | P01.2 (lote 29, fluxo novo) | 15 | 14 | 1 (passou na 2ª tentativa) | 0 |
+| P01.1 (lote m16) | 15 | 15 | 0 | 0 |
