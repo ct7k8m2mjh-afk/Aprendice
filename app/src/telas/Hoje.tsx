@@ -229,7 +229,7 @@ function FimSessao({ ses, todas, aoVoltar }: { ses: SessaoHoje; todas: MateriaCa
           {r.map((x) => <li key={x.m} className={`m-${x.m}`}><i className="ponto" aria-hidden /><span>{nomeMateria(x.m)}</span><b className="num">{x.ok} de {x.n}</b></li>)}
         </ul>}
         <p className="miolo">{viraram === 1 ? 'Você acertou 1 questão que antes tinha errado. ' : viraram > 1 ? `Você acertou ${viraram.toLocaleString('pt-BR')} questões que antes tinha errado. ` : ''}{amanha === 0 ? 'Nenhuma questão volta amanhã.' : amanha === 1 ? 'Amanhã, 1 questão volta na revisão.' : `Amanhã, ${amanha.toLocaleString('pt-BR')} questões voltam na revisão.`}</p>
-        <div className="fc-acoes"><button className="btn" onClick={aoVoltar}>Voltar para Hoje</button></div>
+        <div className="fc-acoes"><button className="btn" onClick={aoVoltar}>Voltar ao início</button></div>
       </div>
     </div>
   );

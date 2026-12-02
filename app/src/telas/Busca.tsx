@@ -39,6 +39,11 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
 
   const indice = useMemo<Resultado[]>(() => {
     const r: Resultado[] = [];
+    // as telas do site também aparecem na busca (antes "simulado", "revisão" ou "configurações" não achavam nada; revisão 02/12)
+    for (const [titulo, det, ir] of [['Simulados', 'Provas inteiras e simulado por conteúdo', '/simulados'], ['Revisão', 'O que volta hoje e a revisão geral', '/revisao'],
+      ['Meu desempenho', 'Acerto por matéria, tema e prova', '/desempenho'], ['Meu perfil', 'Provas-alvo, datas, região e meta da semana', '/perfil'],
+      ['Configurações', 'Tema, cópia do progresso e créditos', '/config'], ['Provas e faculdades', 'Catálogo de vestibulares de todo o Brasil', '/provas'],
+      ['Privacidade', 'Como seus dados são tratados', '/privacidade']] as const) r.push({ grupo: 'Páginas', titulo, det, ir });
     for (const m of MATERIAS) r.push({ grupo: 'Matérias', titulo: m.nome, det: m.ativa ? m.descricao : 'Em preparação', ir: `/m/${m.id}` });
     if (!todas) return r;
     for (const mc of todas) {
@@ -51,7 +56,7 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
           if (n) r.push({ grupo: 'Conteúdos', titulo: s.nome.charAt(0).toUpperCase() + s.nome.slice(1), det: `${nomeMateria(mc.id)} · ${mod.nome} · ${n} ${n === 1 ? 'questão' : 'questões'}${onde}`, ir: `/m/${mc.id}/escada/${s.id}`, m: mc.id, ic: s.id });
         }
       }
-      for (const c of mc.conteudo.flash) r.push({ grupo: 'Flashcards', titulo: c.frente, det: `Flashcard · ${nomeMateria(mc.id)}`, ir: `/m/${mc.id}/flashcards?c=${c.id}`, m: mc.id });
+      for (const c of mc.conteudo.flash) r.push({ grupo: 'Flashcards', titulo: c.frente, det: `Flashcard · ${nomeMateria(mc.id)}`, ir: `/m/${mc.id}/flashcards/sessao?c=${c.id}`, m: mc.id });
     }
     for (const e of provasCompletas || []) r.push({ grupo: 'Simulados', titulo: e.titulo, det: `Prova completa · ${e.questoes} questões`, ir: `/simulados/prova/${encodeURIComponent(e.id)}` });
     for (const p of CATALOGO) r.push({ grupo: 'Provas e faculdades', titulo: `${p.prova} · ${p.sigla || p.instituicao}`, det: [p.cidade, p.uf].filter(Boolean).join(' · ') || p.regiao, ir: `/provas/${p.id}` });

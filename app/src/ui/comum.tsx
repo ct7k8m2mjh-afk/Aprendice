@@ -85,7 +85,8 @@ export function formataTempo(seg: number): string {
 
 export function horasMin(seg: number): string {
   const h = Math.floor(seg / 3600), m = Math.round((seg % 3600) / 60);
-  return h ? `${h} h ${m} min` : `${m} min`;
+  // menos de 1 minuto não vira "0 min" (revisão 02/12)
+  return h ? `${h} h ${m} min` : seg > 0 && m === 0 ? 'menos de 1 min' : `${m} min`;
 }
 
 /** Primeira letra maiúscula, menos quando a primeira palavra já tem a grafia própria com minúscula na frente ("pH", "pOH",

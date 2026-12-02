@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTodasMaterias } from '../dados/conteudo';
 import { nomeMateria } from '../dados/materias';
 import { useEstado } from '../estado/loja';
@@ -16,7 +15,12 @@ export function Desempenho() {
   useTitulo('Desempenho');
   const todas = useTodasMaterias();
   const e = useEstado();
-  const [mSel, setMSel] = useState<MateriaId>('bio');
+  // a matéria detalhada fica no endereço (?m=) e, sem escolha, abre na matéria com mais respostas (antes sempre Biologia)
+  const [qs, setQs] = useSearchParams();
+  const maisFeita = (Object.entries(e.materias) as [MateriaId, { q?: Record<string, unknown> } | undefined][])
+    .map(([k, v]) => [k, Object.keys(v?.q || {}).length] as const).sort((a, b) => b[1] - a[1])[0];
+  const mSel = (qs.get('m') as MateriaId | null) || (maisFeita && maisFeita[1] ? maisFeita[0] : 'bio');
+  const setMSel = (x: MateriaId) => setQs({ m: x }, { replace: true });
   if (!todas) return <div className="conteudo"><Carregando /></div>;
 
   const sem = semana(e);
