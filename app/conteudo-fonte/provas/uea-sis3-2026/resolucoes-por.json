@@ -819,33 +819,53 @@
    "pista": "Ache o 'No entanto' e separe o que a IA parece fazer do que ela de fato faz.",
    "passos": [
     {
-     "faz": "Ache a aparência",
-     "conta": "\"as mensagens geradas por esses novos sistemas podem parecer uma linha estruturada de raciocínio lógico\"",
-     "porque": "'Podem parecer' marca impressão, não fato. Quem marca A ou D toma essa aparência como verdade.",
+     "faz": "Leia o comando antes do texto",
+     "onde": "Comando",
+     "conta": "“O trecho da notícia revela que”",
+     "porque": "“Revela” pede o que a notícia afirma de fato. Ela mostra primeiro uma aparência e depois a corrige com “No entanto”: a resposta está do lado do que a IA faz de verdade.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache a correção que vem depois",
-     "conta": "\"No entanto, essas explicações são falaciosas.\"",
-     "porque": "O conectivo de oposição desmente a impressão anterior: as explicações enganam.",
+     "faz": "Ache a aparência",
+     "onde": "Notícia · 2ª frase",
+     "conta": "“as mensagens geradas por esses novos sistemas podem parecer uma linha estruturada de raciocínio lógico”",
+     "porque": "“Podem parecer” é impressão, não fato. Quem fica nesta frase acha que a IA pensa como gente.",
      "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a virada",
+     "onde": "Notícia · 3ª frase",
+     "conta": "“No entanto, essas explicações são falaciosas.”",
+     "porque": "O “No entanto” desmente a impressão anterior: as explicações enganam.",
+     "tipo": "localizar",
+     "notas": [
+      [
+       "Falacioso",
+       "enganoso."
+      ]
+     ]
     },
     {
      "faz": "Ache o que a IA faz de fato",
-     "conta": "\"o que fazem é apenas gerar probabilisticamente mais texto\" [...] \"fizeram meros cálculos textuais probabilísticos\"",
-     "porque": "Calcular qual texto é mais provável é trabalhar com os padrões de uso da linguagem, e não seguir uma lógica estruturada. É isso que B chama de reconhecimento de padrões linguísticos.",
-     "tipo": "localizar"
+     "onde": "Notícia · 4ª e 5ª frases",
+     "conta": "“o que fazem é apenas gerar probabilisticamente mais texto” · “fizeram meros cálculos textuais probabilísticos”",
+     "porque": "A IA calcula o texto mais provável. Isso é trabalhar com padrões da linguagem, e não seguir uma lógica estruturada.",
+     "tipo": "localizar",
+     "notas": [
+      [
+       "Probabilisticamente",
+       "pela chance: a IA escolhe a palavra mais provável."
+      ],
+      [
+       "Modelo de linguagem",
+       "programa treinado com muito texto para produzir texto."
+      ]
+     ]
     },
     {
-     "faz": "Descarte quem fica com a aparência",
-     "conta": "A: \"equivalente ao humano\" | C: \"com precisão\" | D: \"igual à dos seres humanos\" | E: regulamentação",
-     "porque": "A, C e D afirmam o que o texto nega; E fala de regulamentação e ética, assunto que a notícia não toca.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Ligue o fato à letra",
-     "conta": "\"cálculos textuais probabilísticos\" = raciocínio baseado em padrões linguísticos → B",
-     "porque": "B é a única alternativa que descreve o que o texto diz que a IA realmente faz.",
+     "faz": "Traduza a alternativa e teste",
+     "conta": "cálculo do texto mais provável ✓ · lógica igual à humana ✗ · explicação precisa ✗",
+     "porque": "A alternativa B diz: o “raciocínio” da IA é achar padrões na linguagem. É o que o texto afirma depois do “No entanto”. É a B.",
      "tipo": "concluir"
     }
    ],
