@@ -63,7 +63,7 @@ export function Desempenho() {
       <div className="grade g4 kpis">
         <div className="bloco"><b className="num">{feitas}</b><span>questões feitas</span></div>
         <div className="bloco"><b className="num">{tent ? Math.round((okT / tent) * 100) : 0}%</b><span>de acerto nas tentativas</span></div>
-        <div className="bloco"><b className="num">{(segN ? Math.round(segSoma / segN / 6) / 10 : 0).toLocaleString('pt-BR')} min</b><span>por questão, em média</span></div>
+        <div className="bloco"><b className="num">{segN && segSoma / segN < 60 ? `${Math.round(segSoma / segN)} s` : `${(segN ? Math.round(segSoma / segN / 6) / 10 : 0).toLocaleString('pt-BR')} min`}</b><span>por questão, em média</span></div>
         <div className="bloco"><b className="num">{horasMin(tempoTotal(e))}</b><span>de tempo registrado · {plural(sem.semana, 'questão', 'questões')} nesta semana</span></div>
       </div>
 

@@ -159,7 +159,9 @@
   .q-lado-a-lado > .q-correcao-lado { grid-column: 2; grid-row: 2; min-width: 0; margin: 4px 0 16px; }
   .q-corpo:has(.q-lado-a-lado) > .q-correcao-baixo { display: none; }
   .q-lado-a-lado > .q-enun { grid-column: 1; grid-row: 1 / 3; }
-  .q-lado-a-lado > .q-enun > .q-meta { width: var(--q-in, calc(100% + var(--q-col) + 28px)); margin-left: calc((var(--q-pw, var(--q-in)) + var(--q-col) + 28px - var(--q-in)) / 2); }
+  /* sem --q-pw (o print ocupa a coluna inteira), a largura do print é a da coluna: antes caía em --q-in e o cabeçalho ia
+     164 px para a direita, para fora do cartão (rolagem lateral em 1280 px; revisão de caminhos, 02/12/2026) */
+  .q-lado-a-lado > .q-enun > .q-meta { width: var(--q-in, calc(100% + var(--q-col) + 28px)); margin-left: calc((var(--q-pw, calc(var(--q-in) - var(--q-col) - 28px)) + var(--q-col) + 28px - var(--q-in)) / 2); }
   .q-lado-a-lado .q-print { max-width: none; }
   .q-lado-a-lado > .q-resp { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--topo, 61px) + 64px); margin: 50px 0 16px; padding: 0; background: none; border-radius: 0; }
   .q-lado-a-lado .q-bolhas { display: block; }
@@ -650,3 +652,8 @@
 /* simulado: o título (às vezes longo, "Simulado de Biologia: 2 conteúdos") fica numa linha só, com reticências; antes
    quebrava palavra por palavra entre 1241 e ~1400 px e saía da barra (revisão funcional, 02/12/2026) */
 @media (min-width: 901px) { .questao-tela.simulado .q-barq .n { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+/* nome longo do conteúdo no topo da questão do simulado: quebra dentro da coluna (antes empurrava a linha para fora da
+   tela em 1280 px, com rolagem lateral); o título do simulado divide a barra com o contador (revisão de caminhos, 02/12) */
+.q-cab-txt { flex: 1; }
+.q-cab-l1, .q-cab-l2 { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 901px) { .questao-tela.simulado .q-barq .n { max-width: 45%; } }

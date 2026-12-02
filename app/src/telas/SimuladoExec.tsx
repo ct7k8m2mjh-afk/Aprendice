@@ -1,3 +1,4 @@
+import { anteriorE } from '../logica/historico';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { carregaResolucoes, urlPrint, useMateria, useTodasMaterias, type MateriaCarregada } from '../dados/conteudo';
@@ -101,7 +102,7 @@ function ConfigSimulado({ plano, nota, migalha }: { plano: PlanoSimulado; nota?:
 
   return (
     <div className="conteudo estreito">
-      <nav className="migalhas"><Link to={migalha ? '/simulados?aba=conteudo' : '/simulados'}>{migalha || 'Simulados'}</Link><Icone nome="direita" tam={14} /><span>{plano.titulo}</span></nav>
+      <nav className="migalhas"><Link to={migalha ? '/simulados?aba=conteudo' : '/simulados'} onClick={(ev) => { if (anteriorE('/simulados')) { ev.preventDefault(); nav(-1); } }}>{migalha || 'Simulados'}</Link><Icone nome="direita" tam={14} /><span>{plano.titulo}</span></nav>
       <div className="titulo-pag"><div><h1>{plano.titulo}</h1><p className="sub">{plano.descricao}</p></div></div>
       <div className={'sim-config folha' + classeCorSimulado(plano.sid)}>
         <div className="sc-linha"><span className="fraco">Questões</span><b className="num">{plano.itens.length}</b><span className="sc-mats">{Object.entries(porGrupo).map(([g, n]) => <span key={g}><i className="ponto" />{g} {n}</span>)}</span></div>
