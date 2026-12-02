@@ -78,6 +78,9 @@ indicados. Arquivos montados por `python3 ferramentas/resolucoes/leigo.py prepar
    qual parte da resolução tirou aquilo.
 3. Marque uma letra. Se precisou de algo que a resolução não deu (fórmula sem explicação, valor sem origem, termo não
    explicado, passo pulado), `falhou: true`, mesmo que tenha acertado.
+Todas as faltas de uma vez (coordenação, 02/12): antes de responder, liste tudo o que a resolução supõe e não explica
+(termos, notação, regras, valores sem origem), mesmo que você consiga seguir adiante; ponha a lista em `faltou`. Se a
+questão falhar só por vocabulário que a resolução já explica, a coordenação registra como "leigo-limite".
 Rigor (sem isso o teste não vale): abra TODO print com `ler_o_print` true ou figura; o `caminho` tem um item por passo
 do raciocínio (não um resumo); o caminho chega à letra pelo raciocínio dos passos. Chegar só por eliminação ("as outras
 estão erradas, sobra esta") ou com algo que você já sabia da matéria é `falhou: true` (diga qual passo não deu o

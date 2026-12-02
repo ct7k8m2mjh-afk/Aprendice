@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B06.2 (fluxo novo; lote 1 em P7332b9cd tentativa 2, lote 2 no aluno leigo), B06.3 em diante (B06.1 feito; tema B05 completo; crítico B03 feito; falta crítico de tela B04 e B05). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B06.2 (fluxo novo; lote 1 em P7332b9cd tentativa 2, lote 2 no aluno leigo), B06.3 em diante (B06.1 feito; tema B05 completo; críticos de tela B01–B05 feitos; correção em massa de vocabulário em B06 em curso, VOCAB-B06.md). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -50,6 +50,9 @@ CONTINUAR DE: B06.2 (fluxo novo; lote 1 em P7332b9cd tentativa 2, lote 2 no alun
 ## Crítico de tela por tema
 - B01 (23/11): 12 questões (2 por conteúdo) em 390/1280 px, claro/escuro (48 passadas), resposta errada + animação até o fim + "outras erradas"; escada, tema, flashcards, revisão geral, slides, essencial. Nenhum problema (bio-B01.tela.json vazio).
 - B02 (01/12): 11 questões em 390/1280, claro/escuro; P96f3a9da com fração empilhada. Único achado (código, site todo): aviso do React "does not recognize the fetchPriority prop" na capa da matéria (Materia.tsx) → corrigido com o atributo `fetchpriority` e teste `semAvisoReact.test.ts`.
+
+- B03 (01/12): feito (ver achados P03983371 "×" e " · " no quadro de P16bdd393, corrigidos nos lotes).
+- B04 e B05 (02/12): 14 questões corrigidas em 390/1280, claro/escuro, animação até o fim; escada, revisão, flashcards, essencial. Nenhum problema (bio-B04B05.tela.json vazio).
 
 ## Gabaritos para a coordenação (anular / errata)
 - ANULAR P73e57c18 (UNIRG 2024 q19, B05.1): enunciado diz "120 pares de bases" (= 240 bases → T, C, G = 30, 90, 90, fora das alternativas); a oficial A (30, 30, 30) só sai lendo 120 como total de bases. Sem errata/anulação achada (site da UNIRG fora da rede). Resolução não reescrita.
