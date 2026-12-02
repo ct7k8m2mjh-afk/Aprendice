@@ -6,6 +6,9 @@ import { useEstado } from '../estado/loja';
 import { agendaDe, DIA, diaDaData, diasEntre, iniDia, type Agenda } from '../logica/revisao';
 import { minutosDe, planoHoje, segPorQuestao, TEMPO_PADRAO } from '../logica/hoje';
 import { progressoEscada, questoesVencidas, atividadeRecente } from '../logica/estatisticas';
+import { desempenhoPeriodo } from '../logica/inicio';
+import { MATERIAS_ATIVAS } from '../dados/materias';
+import type { MateriaId } from '../dados/tipos';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { nomeProva } from '../ui/revisao/AgendaRevisao';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
@@ -147,6 +150,65 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
   );
 }
 
+
+const PERIODOS = [{ v: '7', dias: 7, nome: '7 dias' }, { v: '30', dias: 30, nome: '30 dias' }, { v: 'tudo', dias: null, nome: 'Tudo' }] as const;
+const NOME_CURTO: Partial<Record<MateriaId, string>> = { fs: 'Filosofia e Soc.' };
+const pct = (a: number, n: number) => (n ? Math.round((a / n) * 100) : 0);
+
+/** Acerto nas questões respondidas entre `ini` e `fim` (a última resposta da janela conta), em pontos percentuais. */
+function acertoJanela(e: Estado, ini: number, fim: number): { n: number; a: number } {
+  let n = 0, a = 0;
+  for (const s of Object.values(e.materias)) if (s) for (const eq of Object.values(s.q)) {
+    const t = eq.tent.filter((x) => x.ts >= ini && x.ts <= fim);
+    if (!t.length) continue;
+    n++; if (t[t.length - 1].ok) a++;
+  }
+  return { n, a };
+}
+
+/** Seu desempenho: questões feitas e acerto no período, ao lado do acerto de cada matéria (compacto, aprovado pelo dono em 02/12/2026). */
+function DesempenhoGeral({ e }: { e: Estado }) {
+  const [per, setPer] = useState<(typeof PERIODOS)[number]['v']>('30');
+  const agora = Date.now();
+  const p = PERIODOS.find((x) => x.v === per)!;
+  const dados = desempenhoPeriodo(e, p.dias, agora);
+  const porM = new Map(dados.map((x) => [x.m, x]));
+  const feitas = dados.reduce((s, x) => s + x.resolvidas, 0);
+  const acertos = dados.reduce((s, x) => s + x.acertos, 0);
+  const semana = desempenhoPeriodo(e, 7, agora).reduce((s, x) => s + x.resolvidas, 0);
+  const hoje = iniDia(agora);
+  const mes = acertoJanela(e, hoje - 29 * DIA, agora), antes = acertoJanela(e, hoje - 59 * DIA, hoje - 30 * DIA - 1);
+  const delta = mes.n >= 10 && antes.n >= 10 ? pct(mes.a, mes.n) - pct(antes.a, antes.n) : null;
+  return (
+    <section className="in2-des" aria-labelledby="in2-des-tit">
+      <div className="in2-des-cab">
+        <h2 id="in2-des-tit">Seu desempenho</h2>
+        <div className="in2-per" role="group" aria-label="Período">
+          {PERIODOS.map((x) => <button key={x.v} type="button" aria-pressed={x.v === per} onClick={() => setPer(x.v)}>{x.nome}</button>)}
+        </div>
+      </div>
+      <div className="in2-des-nums">
+        <div><b className="num">{feitas.toLocaleString('pt-BR')}</b><span>{feitas === 1 ? 'questão feita' : 'questões feitas'}</span>{semana > 0 && <em>+{semana.toLocaleString('pt-BR')} nesta semana</em>}</div>
+        <div><b className="num">{feitas ? `${pct(acertos, feitas)}%` : '—'}</b><span>de acerto</span>{delta !== null && delta !== 0 && <em className={delta < 0 ? 'baixo' : ''}>{delta > 0 ? '+' : '−'}{Math.abs(delta)} {Math.abs(delta) === 1 ? 'ponto' : 'pontos'} no mês</em>}</div>
+      </div>
+      <ul className="in2-des-mats">
+        {MATERIAS_ATIVAS.map((m) => {
+          const d = porM.get(m.id);
+          const v = d ? pct(d.acertos, d.resolvidas) : null;
+          return (
+            <li key={m.id} className={`m-${m.id}`} aria-label={`${m.nome}: ${d ? `${v}% de acerto em ${plural(d.resolvidas, 'questão', 'questões')}` : 'nenhuma questão no período'}`}>
+              <span className="nm" aria-hidden>{NOME_CURTO[m.id] || m.nome}</span><b className="num" aria-hidden>{v === null ? '—' : `${v}%`}</b>
+              <i aria-hidden><u style={{ width: `${v || 0}%` }} /></i>
+              <small aria-hidden>{d ? plural(d.resolvidas, 'questão', 'questões') : 'nenhuma questão'}</small>
+            </li>
+          );
+        })}
+      </ul>
+      {!feitas && <p className="in2-des-vazio">Responda às primeiras questões: aqui aparecem o seu acerto e o de cada matéria.</p>}
+    </section>
+  );
+}
+
 /** Início (redesenho com o dono, 01–02/12/2026): página lisa montada aos poucos. Topo com as provas do aluno e a
  *  Revisão de hoje; fundo com o monograma "A" em relevo seco e o nome Aprendice no centro. */
 export function Inicio() {
@@ -159,6 +221,7 @@ export function Inicio() {
       <div className="in2-fundo" aria-hidden><i /></div>
       <ProvaEmDestaque todas={todas} e={e} />
       <RevisaoDeHoje todas={todas} e={e} />
+      <DesempenhoGeral e={e} />
     </div>
   );
 }

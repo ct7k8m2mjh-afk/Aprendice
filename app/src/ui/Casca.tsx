@@ -5,6 +5,7 @@ import { Anel, Logo } from './comum';
 import { MATERIAS_MENU, materia, type MateriaInfo } from '../dados/materias';
 import { atualiza, useEstado } from '../estado/loja';
 import { semana } from '../logica/estatisticas';
+import { diasDeConstancia } from '../logica/inicio';
 import { Protecao } from './Protecao';
 import { Busca } from '../telas/Busca';
 import { destinoAba, destinoAtivo, materiaAtivaNoMenu } from '../logica/navAtiva';
@@ -68,6 +69,17 @@ function ItemNav({ para, icone, children, fim, extra, destaque }: { para: string
     <NavLink to={para} end={fim} className={({ isActive }) => 'item-nav' + (destaque ? ' nav-destaque' : '') + (isActive || ativoExtra ? ' ativo' : '')} title={typeof children === 'string' ? children : undefined}>
       <Icone nome={icone} /><span className="rotulo">{children}</span>{extra}
     </NavLink>
+  );
+}
+
+/** Dias seguidos estudando, em destaque no alto do Início (pílula dourada com brilho; aprovada pelo dono em 02/12/2026). */
+function DiasSeguidos({ n }: { n: number }) {
+  const rot = n === 0 ? 'Comece hoje a sua sequência de estudo' : `${n} ${n === 1 ? 'dia seguido' : 'dias seguidos'} estudando`;
+  return (
+    <Link to="/desempenho" className="dias-seg" aria-label={rot} title={rot}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.2c.9 3.3-1.6 4.9-1.6 7.7 0 1.4 1 2.4 2.2 2.4 1.5 0 2.5-1.3 2.3-3.2 2 1.6 3.5 4 3.5 6.5 0 3.9-3.1 6.4-7 6.4s-7-2.5-7-6.3c0-4.7 4.6-6.6 7.6-13.5Z" /></svg>
+      <b className="num">{n}</b><span>{n === 0 ? 'comece hoje' : n === 1 ? 'dia seguido' : 'dias seguidos'}</span>
+    </Link>
   );
 }
 
@@ -155,6 +167,7 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
           <button className="busca-btn" onClick={() => setBusca(true)} aria-label="Buscar matérias, temas, conteúdos, flashcards e provas" aria-keyshortcuts="Control+K">
             <Icone nome="busca" tam={20} /><span className="txt">Buscar conteúdos, flashcards e provas…</span><kbd>Ctrl K</kbd>
           </button>
+          {loc.pathname === '/' && <DiasSeguidos n={diasDeConstancia(e)} />}
           <div className="direita">
             <TemaSeg escuro={escuro} />
             <Link to="/perfil" className="perfil-chip" aria-label={`Meu perfil (${nome})`}>
