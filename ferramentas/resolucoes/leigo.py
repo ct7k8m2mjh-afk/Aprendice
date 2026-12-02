@@ -49,6 +49,11 @@ def res_atual(e):
     """resolução atual no arquivo-fonte (depois das correções); sem fonte, a do lote."""
     if not e.get('fonte'):
         return e['resolucao_no_site']
+    if e['fonte'].startswith('app-atual/'):  # protótipo intacto: a correção mora em correcoes-res/<m>.json
+        m = e['fonte'].split('/')[1]
+        c = ler(os.path.join(RAIZ, 'app', 'conteudo-fonte', 'correcoes-res', m + '.json'), {})
+        if (e.get('fonte_id') or e['id']) in c:
+            return c[e.get('fonte_id') or e['id']]
     d = ler(os.path.join(RAIZ, e['fonte']), {})
     v = d.get(e.get('fonte_id') or e['id'])
     if v is None:
