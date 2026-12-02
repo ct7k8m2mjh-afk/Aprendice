@@ -1107,32 +1107,47 @@
     "formulas": [
      "(a + b)/2 ≥ √(ab)"
     ],
-    "simbolos": []
+    "simbolos": [
+     [
+      "√",
+      "raiz quadrada"
+     ],
+     [
+      "∀",
+      "para todo"
+     ]
+    ]
    },
    "pista": "Aplique a desigualdade a cada um dos três pares.",
    "passos": [
     {
-     "faz": "Teste B",
-     "conta": "(a + b)(b + c)(c + a) ≥ 2√(ab) × 2√(bc) × 2√(ca) = 8√(a²b²c²) = 8abc → verdadeira",
-     "porque": "Produto de desigualdades com termos não negativos.",
+     "faz": "Multiplique por 2 a desigualdade dada",
+     "conta": "(a + b)/2 ≥ √(ab) → a + b ≥ 2√(ab) | b + c ≥ 2√(bc) | c + a ≥ 2√(ca)",
+     "porque": "O enunciado garante (a + b)/2 ≥ √(ab) para quaisquer dois números ≥ 0. O 2 que divide passa multiplicando; 2 é positivo, então o ≥ se mantém. A mesma regra vale para os pares b, c e c, a, que aparecem em B.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste A e C",
-     "conta": "a = b = 1: A: (2)² = 4 ≥ 5? falsa | C: 1 + 1 = 2 ≥ 5/2? falsa",
-     "porque": "Contraexemplo.",
+     "faz": "Multiplique as três e teste B",
+     "conta": "(a + b)(b + c)(c + a) ≥ 2√(ab) · 2√(bc) · 2√(ca) = 8√(a²b²c²) = 8abc",
+     "porque": "Desigualdades de mesmo sentido, com todos os lados ≥ 0, podem ser multiplicadas lado a lado. Raízes se multiplicam juntando o que está dentro, e √(a²b²c²) = abc porque abc ≥ 0. Sai B, que vale para todo (∀) a, b, c ≥ 0.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste A e C com a = b = 1",
+     "conta": "A: (1 + 1)² ≥ 5 · 1 · 1 → 4 ≥ 5, falso | C: 1/1 + 1/1 ≥ 5/(1 + 1) → 2 ≥ 5/2, falso",
+     "porque": "A e C dizem valer para todo a, b ≥ 0: um único caso em que falham (um contraexemplo) basta para derrubá-las. Valores iguais a 1 deixam as contas fáceis.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste D e E",
-     "conta": "todos 1: D: 2 ≥ 3? falsa | E: 4 ≥ 3√4 = 6? falsa",
-     "porque": "Contraexemplo.",
+     "faz": "Teste D e E com todos iguais a 1",
+     "conta": "D: 1 · 1 + 1 · 1 ≥ 3√(1 · 1 · 1 · 1) → 2 ≥ 3, falso | E: 1 + 1 + 1 + 1 ≥ 3√((1 + 1)(1 + 1)) → 4 ≥ 3√4 → 4 ≥ 6, falso",
+     "porque": "O mesmo teste: um caso que falha derruba o 'para todo'.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ligue ao gabarito",
-     "conta": "B → alternativa B",
-     "porque": "Única sempre verdadeira.",
+     "faz": "Conclua",
+     "conta": "só B vale sempre",
+     "porque": "É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1144,7 +1159,7 @@
     "D": "ad + cb ≥ 2√(abcd) é o certo; com todos 1, 2 ≥ 3 é falso.",
     "E": "a + b + c + d ≥ 2√((a + b)(c + d)) é o certo; com todos 1, 4 ≥ 6 é falso."
    },
-   "armadilha": "Confiar no formato sem testar: as outras trocam o 2 (ou o 4) da desigualdade por um número maior.",
+   "armadilha": "Confiar no formato sem testar: A, com 5ab, parece a desigualdade (a + b)² ≥ 4ab, mas com a = b = 1 dá 4 ≥ 5, falso.",
    "alerta": "",
    "essencial": {
     "pede": "A desigualdade sempre verdadeira.",
@@ -1186,7 +1201,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P399efb93": {
   "n": "5",

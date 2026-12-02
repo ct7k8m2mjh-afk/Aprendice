@@ -8083,5 +8083,89 @@
    "chave": "Cada turista gastou 32 nos dois passeios (20 + 12, 28 + 4, 24 + 8); somando as equações, 32 × (u + p + a) = 544.",
    "cuidado": "Não dá para achar turistas por país (vários grupos servem), e não precisa: o total sai de 544 ÷ 32."
   }
+ },
+ "Ec874b2e": {
+  "antes": {
+   "texto": "A função dá a concentração do remédio no sangue em cada instante t. Exceder o nível mínimo é ficar acima de 4, então a pergunta vira uma desigualdade. Ao multiplicar os dois lados de uma desigualdade por algo, existe uma regra de ouro: se esse algo for negativo, o sinal de maior vira menor. Por isso, antes de multiplicar pelo denominador, é preciso descobrir se ele pode ser negativo. Aqui ele nunca é: um quadrado nunca fica abaixo de zero, então t² + 4 é sempre pelo menos 4.",
+   "formulas": [
+    "c(t) = 20t/(t² + 4)",
+    "t² + 4 é sempre positivo, então multiplicar por ele não inverte o sinal da desigualdade",
+    "t² − 5t + 4 < 0 vale entre as raízes do trinômio"
+   ],
+   "simbolos": [
+    [
+     "c(t)",
+     "a concentração do remédio no sangue, em mg/L, t horas depois de tomar o comprimido"
+    ],
+    [
+     "mg/L",
+     "miligramas de remédio por litro de sangue"
+    ],
+    [
+     "exceder",
+     "ficar acima de, passar de; exceder 4 é ser maior que 4, não igual a 4"
+    ],
+    [
+     "Δ (delta)",
+     "o número b² − 4ac, usado na fórmula que acha as raízes de uma equação do 2º grau"
+    ],
+    [
+     "t² (t ao quadrado)",
+     "t multiplicado por ele mesmo"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Traduza a frase em desigualdade",
+    "conta": "20t/(t² + 4) > 4",
+    "porque": "Exceder o nível mínimo de 4 mg/L é a concentração c passar de 4: c > 4, sem o igual.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Veja o sinal do denominador",
+    "conta": "t² ≥ 0 → t² + 4 ≥ 4",
+    "porque": "Um número vezes ele mesmo nunca é negativo, então t² + 4 é sempre positivo. Por isso dá para multiplicar os dois lados por ele sem virar o >: só número negativo vira o sinal.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique pelo denominador e passe tudo para um lado",
+    "conta": "20t > 4(t² + 4) → 20t > 4t² + 16 → 0 > 4t² − 20t + 16 → 0 > t² − 5t + 4 → t² − 5t + 4 < 0",
+    "porque": "Multiplique os dois lados por t² + 4. O 20t passa subtraindo; depois divida tudo por 4, positivo, e o > se mantém. Por fim, 0 > t² − 5t + 4 é o mesmo que t² − 5t + 4 < 0, lido ao contrário.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache as raízes de t² − 5t + 4",
+    "conta": "Δ = (−5)² − 4 · 1 · 4 = 25 − 16 = 9 | t = (5 + 3)/2 = 4 | t = (5 − 3)/2 = 1",
+    "porque": "Bhaskara com os números de t² − 5t + 4: 1 (de t²), −5 (de t) e 4 (o número sozinho). Δ = (−5)² − 4 · 1 · 4 e t = (5 ± √Δ)/2, com √9 = 3. As raízes são os instantes em que a concentração é exatamente 4.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Veja onde t² − 5t + 4 é negativo",
+    "conta": "t² − 5t + 4 < 0 → 1 < t < 4",
+    "porque": "O gráfico de t² − 5t + 4 é uma parábola de boca para cima (t² com sinal +): fica abaixo de zero só entre as raízes, 1 e 4.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Confira os extremos e conclua",
+    "conta": "c(1) = (20 · 1)/(1² + 4) = 20/5 = 4 | c(4) = (20 · 4)/(4² + 4) = 80/20 = 4",
+    "porque": "Em t = 1 e t = 4 a concentração é exatamente 4, e exceder é passar de 4: os extremos ficam fora. O intervalo é 1 < t < 4, alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — o intervalo é 1 < t < 4, ou seja, entre 1 hora e 4 horas após a ingestão.",
+  "checagem": "Teste um instante no meio do intervalo e um fora dele. Em t = 2: c = 40/(4 + 4) = 40/8 = 5, que é maior que 4, então dentro do intervalo o remédio faz efeito. Em t = 5: c = 100/(25 + 4) = 100/29, que dá cerca de 3,45, abaixo de 4, como esperado depois do fim do intervalo.",
+  "erradas": {
+   "B": "√15 não é raiz de t² − 5t + 4: 15 − 5√15 + 4 ≈ −0,36. Na função, c(√15/3) ≈ 4,56 e c(√15) ≈ 4,08, ainda acima de 4.",
+   "C": "O começo, 1, está correto, mas o fim não. Em t = 7/2 = 3,5 a concentração é 70/(12,25 + 4) = 70/16,25 ≈ 4,31, ainda acima do nível mínimo. O remédio continua fazendo efeito depois de 3,5 horas, até os 4.",
+   "D": "3/2 < t < 7/2 não confere: c(1,5) = 30/6,25 = 4,8 e c(3,5) = 70/16,25 ≈ 4,31, os dois acima de 4. Nenhum dos dois é fronteira; as raízes de t² − 5t + 4 são 1 e 4.",
+   "E": "O fim, 4, está certo, mas o começo não. Em t = 3/2 = 1,5 a concentração vale 30/(2,25 + 4) = 30/6,25 = 4,8, acima de 4. Ou seja, o nível já tinha sido ultrapassado antes, desde t = 1."
+  },
+  "armadilha": "Os extremos 1 e 4 não entram no intervalo: neles a concentração é exatamente 4, e exceder significa passar de 4, não igualar.",
+  "essencial": {
+   "pede": "O intervalo de tempo em que a concentração c = 20t/(t² + 4) passa de 4 mg/L.",
+   "chave": "Como t² + 4 é positivo, a desigualdade vira t² − 5t + 4 < 0, de raízes 1 e 4, negativa entre elas.",
+   "cuidado": "Os extremos 1 e 4 ficam de fora: neles c vale exatamente 4, e exceder é passar de 4."
+  }
  }
 }

@@ -12,9 +12,9 @@
    "antes": {
     "texto": "A base x² + x + 1 é sempre positiva, mas pode ser maior, igual ou menor que 1. Se a base é maior que 1, potência ≤ 1 pede expoente ≤ 0; se é menor que 1, pede expoente ≥ 0; se é 1, qualquer expoente serve.",
     "formulas": [
-     "b > 1: bᵉ ≤ 1 ⇔ e ≤ 0",
-     "0 < b < 1: bᵉ ≤ 1 ⇔ e ≥ 0",
-     "b = 1: bᵉ = 1"
+     "b > 1: bᵏ ≤ 1 ⇔ k ≤ 0",
+     "0 < b < 1: bᵏ ≤ 1 ⇔ k ≥ 0",
+     "b = 1: bᵏ = 1"
     ],
     "simbolos": [
      [
@@ -22,7 +22,7 @@
       "base x² + x + 1"
      ],
      [
-      "e",
+      "k",
       "expoente 2x² − x − 1 = (2x + 1)(x − 1)"
      ]
     ]
@@ -30,33 +30,33 @@
    "pista": "Descubra para quais x a base passa de 1: x² + x + 1 > 1 equivale a x² + x > 0.",
    "passos": [
     {
-     "faz": "Classifique a base",
-     "conta": "b > 1 ⇔ x < −1 ou x > 0 | b = 1 ⇔ x = −1 ou x = 0 | b < 1 ⇔ −1 < x < 0",
-     "porque": "x² + x + 1 − 1 = x(x + 1).",
+     "faz": "Chame a base de b e compare com 1",
+     "conta": "b − 1 = x² + x = x(x + 1) | b > 1 ⇔ x < −1 ou x > 0 | b = 1 ⇔ x = −1 ou x = 0 | b < 1 ⇔ −1 < x < 0",
+     "porque": "b = x² + x + 1 é a base, sempre positiva (x² + x + 1 = 0 não tem raiz real: Δ = 1 − 4 < 0). O sinal de b − 1 = x(x + 1) decide o caso: parábola de boca para cima, raízes −1 e 0. ⇔ quer dizer 'exatamente quando'.",
      "tipo": "calcular"
     },
     {
-     "faz": "Estude o expoente",
-     "conta": "e = (2x + 1)(x − 1) ≤ 0 ⇔ −1/2 ≤ x ≤ 1",
-     "porque": "Raízes −1/2 e 1, parábola para cima.",
+     "faz": "Chame o expoente de k e estude o sinal",
+     "conta": "k = 2x² − x − 1 = (2x + 1)(x − 1) | k ≤ 0 ⇔ −1/2 ≤ x ≤ 1",
+     "porque": "k é o expoente. As raízes são −1/2 e 1 (zeram cada parêntese); parábola de boca para cima (2x² com +): ≤ 0 entre as raízes.",
      "tipo": "calcular"
     },
     {
-     "faz": "Caso b > 1: e ≤ 0",
+     "faz": "Caso b > 1: exige k ≤ 0",
      "conta": "(x < −1 ou x > 0) e −1/2 ≤ x ≤ 1 → 0 < x ≤ 1",
-     "porque": "Com x < −1 o expoente é positivo; não serve.",
+     "porque": "1 = b⁰ (número positivo elevado a 0 dá 1). Com base maior que 1, a potência cresce com o expoente: b^k ≤ b⁰ pede k ≤ 0, mesmo sentido. Com x < −1 o expoente é positivo; não serve.",
      "tipo": "calcular"
     },
     {
-     "faz": "Caso b < 1: e ≥ 0",
+     "faz": "Caso b < 1: exige k ≥ 0",
      "conta": "−1 < x < 0 e (x ≤ −1/2 ou x ≥ 1) → −1 < x ≤ −1/2",
-     "porque": "Base menor que 1 inverte o sentido.",
+     "porque": "Com base entre 0 e 1, a potência diminui quando o expoente cresce (0,5¹ = 0,5, menor que 0,5⁰ = 1): b^k ≤ b⁰ pede k ≥ 0, o sentido vira.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte com b = 1 e conclua",
-     "conta": "S = [−1, −1/2] ∪ [0, 1] → alternativa D",
-     "porque": "x = −1 e x = 0 dão 1 ≤ 1 e fecham os intervalos.",
+     "conta": "S = [−1, −1/2] ∪ [0, 1]",
+     "porque": "Com b = 1 (x = −1 ou x = 0), 1 elevado a qualquer expoente dá 1, e 1 ≤ 1 vale: −1 e 0 entram e fecham os intervalos. ∪ (união) junta os dois trechos; o colchete inclui a ponta. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -68,7 +68,7 @@
     "C": "[0, 1] sai de fazer só o caso da base maior que 1 (com x = 0) e esquecer o caso b < 1; x = −0,75 serve e ficou de fora.",
     "E": "conjunto vazio não confere: x = 0 dá 1⁻¹ = 1 ≤ 1."
    },
-   "armadilha": "Tratar a base como se fosse sempre maior que 1 e perder o trecho −1 < x < 0, onde a desigualdade inverte.",
+   "armadilha": "Tratar a base como se fosse sempre maior que 1, perder o trecho −1 ≤ x ≤ −1/2 e marcar C, [0, 1].",
    "alerta": "",
    "essencial": {
     "pede": "O conjunto solução de (x² + x + 1)^(2x² − x − 1) ≤ 1.",
@@ -118,7 +118,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0052"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9997ec7e": {
   "n": "50",
