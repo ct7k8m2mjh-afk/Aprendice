@@ -36,6 +36,7 @@ CONTINUAR DE: tema B04 completo (falta crítico de tela B04; crítico B03 em cur
 | B04.4 | 46 | 4 | 30 | 4/4 | — |
 | B04.5 | 15 | 1 | 22 | 8/10 | — |
 | B05.1 | 23 | 2 | 20 | 6/14 | P73e57c18 |
+| B05.2 | 15 | 1 | 35 | 2/17 | — |
 | B01.2 | 8 | 1 | 8 | 1/3 | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
