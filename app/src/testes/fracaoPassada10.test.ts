@@ -58,7 +58,7 @@ describe.skipIf(!tem)('C1: linha do quadro que repete a conta não entra de novo
     expect(ps[0]).toEqual(['2019: 54,6', '2020: 47,3', '2021: 52,3 «ler os dois pontos da linha tracejada»', '2022: 53,4', '2023: 52,3', '2024: 52,8']);
   });
   it('linhas que dizem outra coisa continuam', () => {
-    expect(tudo('mat', 'P4133018e')).toContain('y = 3 − 4 = −1 «y = z − 4»');
+    expect(tudo('mat', 'P4133018e')).toContain('y = z − 4 → y = 3 − 4 = −1 «y = z − 4»');
     expect(tudo('mat', 'P466ce997').some((l) => l.startsWith('pH = −(log 2 + log 10^(−7))'))).toBe(true);
     expect(tudo('mat', 'P84c242f6').some((l) => l.startsWith('a⁴ + b⁴ = (p² − 2q)² − 2q²'))).toBe(true);
     expect(tudo('mat', 'P38be2c42').some((l) => l.startsWith('2^x = 700/27 → x = log₂ 700 − log₂ 27'))).toBe(true);
