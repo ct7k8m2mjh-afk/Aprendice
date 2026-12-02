@@ -115,6 +115,15 @@ Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na vers
   erradas (às vezes não há caminho plausível), mas cada uma precisa dizer o engano que chega perto. Plano: correção em
   massa por conteúdo (corretor reescreve com o raciocínio; professor novo confere amostra de 10), depois de fechar M04.
 
+## Tela M03.2–M04.2 (P3c20b144, Pf487aaeb, P707dd352, P4a797269, P2ea2843, f1019154, P2d3ccf64)
+
+As 7 questões em 390 e 1280 px, claro e escuro, animação até o fim: sem erro no console, sem rolagem lateral, sem
+fração na linha. Dados (corrigidos): linha de conta repetida em P707dd352; espaço duplo em P2ea2843.
+**Para a coordenação (motor, mexe no visual):** (e) "10 000" quebra no espaço dos milhares no fim da linha; (f) ponto
+final da frase cai sozinho na linha seguinte depois de fração; (g) conta longa no celular parte o destaque amarelo em
+dois pedaços; (h) rótulo em letra de imprensa colado à conta à mão na mesma linha. Só do build local: o `vite` não
+enxerga pastas criadas depois que subiu (reiniciar o servidor depois do `converte.py`).
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
