@@ -84,3 +84,8 @@ As propostas foram montadas sobre o site local, sem gravar no ramo. Cada uma só
   - simulados da prova;
   - data da prova "prevista" até o edital sair;
   - resumo de desempenho no Início. A aba Desempenho pode deixar de existir.
+
+## Início montado com o dono (01/12/2026)
+- **Topo aprovado para montar:** abas de pasta com as provas do cadastro (ENEM, Fuvest, Unicamp, Santa Casa, +) unidas ao ingresso: "Treinar só ENEM", "Fazer um simulado" e canhoto lima com as semanas e a data "prevista".
+- **Bloco escolhido:** Revisão de hoje, sem título, com "Revisar agora" logo depois do número 12 (número grande, marca-texto lima) e os próximos 7 dias.
+- **Fundo:** o dono quer que o site pareça uma folha de estudos por onde o aluno viaja nas tarefas. As 6 primeiras texturas foram recusadas ("horríveis"). Foram enviadas 60 novas (6 tipos × 10: papel, pólen e reciclados, pautada, fichário e caderno, anotações, mapa da viagem) na página de decisões. Aguardando a escolha.
