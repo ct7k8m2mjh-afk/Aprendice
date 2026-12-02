@@ -34,6 +34,11 @@ professor novo confere uma amostra de 10.
 - Aluno leigo: `sr.py leigo <lote>` (resolução sem a letra e sem o valor final). Estuda a resolução **primeiro**,
   depois faz a questão só com ela, dizendo de que passo tirou cada coisa. Saída:
   `{"<id>": {"letra", "tudo_da_resolucao": true|false, "travou"}}`; `sr.py leigo-confere` compara com o gabarito.
+  **Todas as faltas de uma vez** (02/12, caso de genética da SR-2): antes de responder, o leigo lista tudo o que a
+  resolução supõe e não explica (termos, notação, regras, valores sem origem), mesmo que consiga seguir adiante;
+  assim a correção sai em 1 rodada. Vocabulário que se repete no conteúdo inteiro (ex.: alelo, Aa, A_ em genética)
+  vira correção em massa: uma frase curta no 1º passo, só com os termos daquela questão. Questão que, depois disso,
+  ainda falha só por vocabulário já explicado: registrar `leigo-limite` e seguir.
 
 **2. Segundo professor (só quando há sinal de risco):** o professor marcou `certeza` baixa, a letra dele diferiu do
 gabarito, achou `erro`, ou o programa avisou `conta`/`gabarito`/`resp-valor`. Ele resolve sem ver o primeiro; se
