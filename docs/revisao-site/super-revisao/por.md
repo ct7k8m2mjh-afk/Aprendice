@@ -82,3 +82,4 @@ Por conteúdo: quantas questões o aluno leigo acertou de primeira (só com a re
 | P01.2 (lote 21) | 15 | 15 | 0 | 0 |
 | P01.1 (lote m11) | 15 | 15 | 0 | 0 |
 | P01.2 (lote 22) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 24, fluxo novo) | 15 | 14 | 1 (passou na 3ª tentativa) | 0 |
