@@ -127,12 +127,11 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
             {MATERIAS_MENU.map((m) => <ItemMateria key={m.id} m={m} atual={mAtual} />)}
           </nav>
           <div className="grupo" aria-hidden>Estudo</div>
+          {/* saem do menu lateral (dono, 02/12/2026): "Matérias" (as nove já estão acima; fica só na barra de baixo do celular),
+              "Desempenho" e "Provas e faculdades" (o catálogo fica só dentro de Simulados) */}
           <nav aria-label="Estudo">
-            <ItemNav para="/materias" icone="quadcheck">Matérias</ItemNav>
             <ItemNav para="/simulados" icone="arquivo">Simulados</ItemNav>
             <ItemNav para="/revisao" icone="camadas">Revisão</ItemNav>
-            <ItemNav para="/desempenho" icone="barras">Desempenho</ItemNav>
-            <ItemNav para="/provas" icone="predio">Provas e faculdades</ItemNav>
           </nav>
         </div>
         <div className="rodape">
