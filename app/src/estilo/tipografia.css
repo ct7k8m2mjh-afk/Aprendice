@@ -179,13 +179,25 @@
    Medidas da letra (navegador, 27/11): Caveat sobe .96em e desce .30em (base = meio da linha + .33em);
    Familjen sobe 1.03em e desce .23em (base = meio da linha + .40em). */
 ul.caderno { --cad-lh: calc(var(--fs-mao) * 1.5); --cad-b: calc(var(--cad-lh) / 2 + var(--fs-mao) * .33); --cad-bl: var(--cad-b); --k: .33; --cap: .62;
-  font-size: var(--fs-mao); line-height: var(--cad-lh); padding-top: 8px; padding-bottom: 12px;
-  background-image: linear-gradient(transparent var(--cad-b), color-mix(in srgb, var(--cad-tinta) 14%, transparent) var(--cad-b),
-    color-mix(in srgb, var(--cad-tinta) 14%, transparent) calc(var(--cad-b) + 1px), transparent calc(var(--cad-b) + 1px));
-  background-size: 100% var(--cad-lh); background-repeat: repeat; background-origin: content-box; }
+  font-size: var(--fs-mao); line-height: var(--cad-lh); padding-top: 8px; padding-bottom: 12px; background-image: none; }
+/* a pauta é de cada linha, não da folha (decisão d09 do dono, 02/12/2026): a conta à mão senta na pauta alta; a frase na
+   letra do texto tem pauta própria, mais baixa. As linhas vão de uma borda à outra da folha (::after com o recuo da
+   folha: 34px à esquerda, 16px à direita), atrás do texto (a folha isola as camadas). */
+ul.caderno { isolation: isolate; }
 ul.caderno > li { margin: 0; line-height: var(--cad-lh); }
-ul.caderno > li.texto { --cad-sh: calc(var(--fs-mao) * .33 - var(--fs-texto) * .40); --cad-bl: calc(var(--cad-b) - var(--cad-sh)); --k: .40; --cap: .66;
-  position: relative; top: var(--cad-sh); }
+ul.caderno > li:not(.texto), ul.caderno > li.texto > .cad-ponto { position: relative; }
+ul.caderno > li:not(.texto)::after, ul.caderno > li.texto > .cad-ponto::after { content: ''; position: absolute; z-index: -1; inset: 0 -16px 0 -34px; pointer-events: none;
+  background-image: linear-gradient(transparent var(--pb), color-mix(in srgb, var(--cad-tinta) 14%, transparent) var(--pb),
+    color-mix(in srgb, var(--cad-tinta) 14%, transparent) calc(var(--pb) + 1px), transparent calc(var(--pb) + 1px));
+  background-size: 100% var(--plh); background-repeat: repeat; }
+ul.caderno > li:not(.texto) { --pb: var(--cad-b); --plh: var(--cad-lh); }
+/* frase (d09): pauta na medida da letra do texto (1,5), linha curta (até 46 letras de largura) e cada ponto da
+   explicação numa linha própria, com respiro antes (logica/caderno.ts) */
+ul.caderno > li.texto { --tx-lh: calc(var(--fs-texto) * 1.5); --cad-lh: var(--tx-lh); --cad-b: calc(var(--tx-lh) / 2 + var(--fs-texto) * .40);
+  --cad-bl: var(--cad-b); --k: .40; --cap: .66; line-height: var(--tx-lh); padding: 5px 0 7px; }
+ul.caderno > li.texto > .cad-ponto { --pb: var(--cad-b); --plh: var(--tx-lh); display: block; padding-right: max(0px, calc(100% - 46ch)); }
+ul.caderno > li.texto > .cad-ponto + .cad-ponto { margin-top: 7px; }
+ul.caderno > li.texto + li.texto { padding-top: 2px; }
 ul.caderno > li.com-fm { line-height: var(--cad-lh); }
 ul.caderno .fm { --k: .33; --cap: .62; }
 /* fração do caderno (não a que está dentro de expoente ou de outra fração): duas pautas */

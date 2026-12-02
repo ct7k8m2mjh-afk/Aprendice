@@ -15,6 +15,7 @@ import { comContasMarcadas, comFracoes, comNegrito, IndiceMaiusculo } from '../u
 import { cadernoComLatexEhTexto, contaEhTexto, fraseLongaSemConta, materiaDoCodigo } from '../logica/fracao';
 import type { CartaoTeoria, Figura, MateriaId, Modulo } from '../dados/tipos';
 import { Formula, TextoMat, ehLatex } from '../ui/Formula';
+import { pontosDaFrase } from '../logica/caderno';
 import { useIndiceRevisao, useResumos } from '../dados/revisao';
 import { ResumoSubtemaView } from '../ui/revisao/ResumoSubtema';
 import { emDias } from '../logica/revisao';
@@ -23,6 +24,12 @@ import { figuraEscura } from '../logica/figuraEscura';
 import type { EstadoMateria } from '../estado/tipos';
 import { AvisoRegiao, FiltroRegiaoChips, useRegiao } from '../ui/FiltroRegiao';
 import { deFiltro, filtraTema } from '../logica/regiao';
+
+/** Linha em frase do "No caderno" (decisão d09 do dono, 02/12/2026): pauta própria, mais baixa, na medida da letra do
+ *  texto; cada ponto da explicação começa numa linha, com um respiro antes (logica/caderno.ts). */
+function LinhaTexto({ t }: { t: string }) {
+  return <li className="texto">{pontosDaFrase(t).map((p, k) => <span key={k} className="cad-ponto">{comFracoes(p)}</span>)}</li>;
+}
 
 export function CartaoTeoriaView({ c, figs }: { c: CartaoTeoria; figs?: Figura[] }) {
   const [lupa, setLupa] = useState<{ src: string; alt: string } | null>(null);
@@ -38,7 +45,7 @@ export function CartaoTeoriaView({ c, figs }: { c: CartaoTeoria; figs?: Figura[]
           ? <li key={i} className="texto com-fm"><TextoMat t={x} prosa={contaEhTexto('1 + 1', materiaDoCodigo(c.sub))} /></li>
           // a letra vem da lista inteira, não de cada linha (questão-correção 2 R9), também com linhas $…$ na lista (4ª passada T2)
           // frase longa sem sinal de conta fica na letra do texto mesmo numa lista de fórmulas (dono, 23/11/2026)
-          : cadernoComLatexEhTexto(c.caderno!, materiaDoCodigo(c.sub), ehLatex, true) || fraseLongaSemConta(x) ? <li key={i} className="texto">{comFracoes(x)}</li>
+          : cadernoComLatexEhTexto(c.caderno!, materiaDoCodigo(c.sub), ehLatex, true) || fraseLongaSemConta(x) ? <LinhaTexto key={i} t={x} />
             : <li key={i}>{comFracoes(x, false, false, true)}</li>)}</ul>
       )}
       {c.cuidado && <p className="cuidado"><Icone nome="info" tam={16} /> <span><b>Cuidado: </b>{comNegrito(c.cuidado, true)}</span></p>}
@@ -73,7 +80,7 @@ export function TeoriaModulo({ m, mod }: { m: MateriaId; mod: Modulo }) {
         {mod.formulas.length > 0 && (<><h3>No caderno</h3><ul className="caderno">{mod.formulas.map((f, i) => ehLatex(f)
           // (4ª passada T2: o rótulo em \text{} vai na letra da fórmula, com uma palavra ou várias; a lista inteira numa letra)
           ? (contaEhTexto('1 + 1', m) ? <li key={i} className="texto"><Formula tex={f} prosa /></li> : <li key={i}><Formula tex={f} bloco={false} rotulosNaMao /></li>)
-          : cadernoComLatexEhTexto(mod.formulas, m, ehLatex, false) || fraseLongaSemConta(f) ? <li key={i} className="texto">{comFracoes(f)}</li>
+          : cadernoComLatexEhTexto(mod.formulas, m, ehLatex, false) || fraseLongaSemConta(f) ? <LinhaTexto key={i} t={f} />
             : <li key={i}>{comFracoes(f, false, false, true)}</li>)}</ul></>)}
         {mod.erro && <p className="cuidado"><Icone nome="info" tam={16} /> <span><b>O erro mais comum: </b>{comFracoes(mod.erro)}</span></p>}
       </section>
