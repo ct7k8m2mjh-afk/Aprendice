@@ -1,5 +1,6 @@
+import { anteriorE } from '../logica/historico';
 import { faixasDeAnos } from '../logica/anos';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useMemo } from 'react';
 import { useTodasMaterias } from '../dados/conteudo';
 import { CATALOGO, PROVAS_EM_PREPARO, REGIOES, campoLegivel, escolasComQuestoes, provaPorId } from '../dados/provas';
@@ -86,6 +87,7 @@ export function Provas() {
 
 export function ProvaDetalhe() {
   const { id } = useParams() as { id: string };
+  const nav = useNavigate();
   const p = provaPorId(id);
   const e = useEstado();
   useTitulo(p?.prova || 'Prova');
@@ -104,7 +106,7 @@ export function ProvaDetalhe() {
   ];
   return (
     <div className="conteudo estreito">
-      <nav className="migalhas"><Link to="/provas">Provas e faculdades</Link><Icone nome="direita" tam={14} /><span>{p.prova}</span></nav>
+      <nav className="migalhas"><Link to="/provas" onClick={(ev) => { if (anteriorE('/provas')) { ev.preventDefault(); nav(-1); } }}>Provas e faculdades</Link><Icone nome="direita" tam={14} /><span>{p.prova}</span></nav>
       <div className="titulo-pag prova-cab">
         <div><h1>{p.prova}</h1><p className="sub">{p.instituicao}{p.sigla && p.sigla !== p.prova ? ` (${p.sigla})` : ''} · {[p.cidade, p.uf].filter(Boolean).join(', ') || p.regiao}</p></div>
         <button className={'btn' + (alvo ? ' sec' : '')} onClick={alterna} aria-pressed={!!alvo}>{alvo ? <><Icone nome="check" /> Prova-alvo</> : 'Adicionar às provas-alvo'}</button>
