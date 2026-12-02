@@ -33,6 +33,7 @@ CONTINUAR DE: tema B03 completo (falta crítico de tela B03); B04.1 (conferênci
 | B04.1 | 21 | 2 | 30 | 2/25 | — |
 | B04.2 | 18 | 2 | 17 | 1/11 | — |
 | B04.3 | 32 | 3 | 21 | 1/6 | — |
+| B04.4 | 46 | 4 | 30 | 4/4 | — |
 | B01.2 | 8 | 1 | 8 | 1/3 | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
@@ -47,11 +48,14 @@ CONTINUAR DE: tema B03 completo (falta crítico de tela B03); B04.1 (conferênci
 - Pf50ed6de (UFPR 2024 q29, B03.5): oficial C mantida após recurso pela D; D defensável. Resolução explica o critério da banca.
 
 ## Para a coordenação (possível dupla resposta)
+- Resposta com "÷" (divisão na linha, contra a regra da fração empilhada): restam 22 em Bio, 575 em Quí, 109 em Geo (01/12); corrigidos lote a lote na super revisão.
 - P05c39044 (URCA 2024.2 q46, B02.5): oficial D mantida (gabarito corrigido, não anulada); a B também é defensável. Recursos de urca.br não acessíveis desta sessão; explicado no alerta.
 - P5894717e (IME 2025 q35, B02.3): sem gabarito oficial ("gabarito do Aprendice em preparação"); professor da super revisão resolveu às cegas e deu D = preliminar.
 - Pe8aa4f48 (PUC-Campinas 2025): oficial B mantida; a D também tem base fisiológica (CFTR abre com ATP, cloreto a favor do gradiente). Sem errata/anulação na web; explicado no alerta. Avaliar se é caso de anular.
 
 ## Texto da questão para a coordenação (DADO)
+- DADO B04.4 (trabalho/bio-B04.4-{1,2,3}.dados.json): P50d4c94e (rótulos da figura na E), P885a8ef9, P741cd655, P2cf1e5c1 (alternativas dentro do enunciado), Pdfdb7ef7, P426fe963, P042315a, P0c046a1 (acentos e hifens quebrados).
+- DADO P8bd774aa (B04.5): alternativa C com "eduzem".
 - DADO P03983371 e P523fcc3e (B03.5): ver trabalho/bio-B03.5-2.dados.json e bio-B03.5-3.dados.json.
 - DADO B03.4 (ver trabalho/bio-B03.4-{1,2}.dados.json): P4cb3286 ("micro- -organismos"; "05" no fim da E), Pca55b5f5 (linha repetida; "07" no fim da E), Pc226b9ab (texto de apoio colado na E), P3e631920 (alternativas dentro do enunciado, sobras de OCR).
 - DADO P97ede54c (B02.5): alternativa D veio "hemoglobina 36".
