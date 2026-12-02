@@ -124,6 +124,10 @@ final da frase cai sozinho na linha seguinte depois de fração; (g) conta longa
 dois pedaços; (h) rótulo em letra de imprensa colado à conta à mão na mesma linha. Só do build local: o `vite` não
 enxerga pastas criadas depois que subiu (reiniciar o servidor depois do `converte.py`).
 
+- **Tipo de passo fora da lista** ("aplicar" em 100 passos e "interpretar" em 23, em todas as matérias): o site não
+  usa o `tipo` dos passos para desenhar, então não aparece para o aluno; nos lotes revisados os corretores trocam caso a
+  caso. Proposta: aviso no `checa.py` e troca em massa (aplicar → calcular; interpretar → localizar).
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
