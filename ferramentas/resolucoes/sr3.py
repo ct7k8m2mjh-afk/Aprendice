@@ -431,7 +431,7 @@ def esconde_letra(o):
     """Aluno leigo: some a letra da resposta (e das outras) do texto da resolução."""
     if isinstance(o, str):
         for rx in _LETRA:
-            o = rx.sub(lambda m: m.group(0)[:m.start(1) - m.start(0)] + _APELIDO.get(m.group(1), '[?]')
+            o = rx.sub(lambda m: m.group(0) if _APELIDO and m.group(1) not in _APELIDO else m.group(0)[:m.start(1) - m.start(0)] + _APELIDO.get(m.group(1), '[?]')
                        + m.group(0)[m.end(1) - m.start(0):], o)
         return o
     if isinstance(o, list):
