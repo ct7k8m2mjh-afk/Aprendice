@@ -7,8 +7,8 @@ Achados: `por-achados.jsonl` (uma linha por achado). Arquivos de trabalho (fora 
 Total: 4.987 questões com resolução em 57 conteúdos (P01.1 … P12.5), na ordem de `sr3.py subs por`;
 dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
 
-CONTINUAR DE: P01.2 (lotes 1–10 gravados = 150 questões; 11 e 12 com professor e aluno prontos em `trabalho/`, falta
-corretor → professor novo). Questões já revistas: `por-revisadas.json` (versionado; `sr3.py lote por <sub> 0` monta o próximo
+CONTINUAR DE: P01.2 (lotes 1–12 gravados = 180 questões; 11 e 12 já no MODELO NOVO de 02/12; 13 e 14 com aluno pronto e
+professor em andamento em `trabalho/`). Lotes 1–10 de P01.2 e todo o P01.1 foram revistos antes do modelo: reescrever no modelo depois. Questões já revistas: `por-revisadas.json` (versionado; `sr3.py lote por <sub> 0` monta o próximo
 lote só com questões fora dessa lista, então serve em qualquer contêiner). Lotes de trabalho, se o contêiner for o
 mesmo: `trabalho/por-P01.2-*` (lote sem `.final.json` ainda não foi gravado). P01.1 ganhou 8 questões novas em 27/11
 (provas novas do Drive): fazer um lote 18 de P01.1 (`sr3.py lote por P01.1 0`).
@@ -40,6 +40,9 @@ corretor (`.correcoes.json`, `.rejeitados.json`, `.dados.json`, `.gabarito.json`
 - P474a411a (questão de Inglês classificada em Português, P01.2; texto-base só na q15 da prova): reclassificar para
   Inglês e resolver o texto-base. P8588adac, P451e53d4, Pebd38424, Pda52244a, Pea8b781c: transcrição ilegível ou com
   crédito de figura colado na alternativa (o aluno vê o print; o defeito aparece em "Ver em texto").
+- P71f75092 (UDESC 2020.1 q45, "obra inteira"): o desfecho do livro (Falma morta) não foi confirmado em fonte; a
+  resolução foi reescrita sem depender dele, mas a 1ª, 2ª e 4ª afirmações pedem conferir a obra (`antes.texto` ainda cita
+  o desfecho; não aparece no site).
 - Erros da própria prova (só registro): P45441d7f legenda dá Rembrandt 1682 (é 1632); P476d1428 fonte dá o "Pequeno
   Manual Antirracista" como 2009 (é 2019).
 
