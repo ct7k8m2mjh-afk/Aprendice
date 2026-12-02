@@ -182,7 +182,7 @@ export function Treino() {
           <span className="p" aria-hidden><i style={{ width: `${((ses.i + 1) / ses.it.length) * 100}%` }} /></span>
         </div>
         <div className="q-progresso" aria-hidden>{ses.it.map((x, k) => <i key={x.id + k} className={(k === ses.i ? 'atual ' : '') + (ses.res[x.id] ? (ses.res[x.id] === 'a' ? 'ok' : ses.res[x.id] === 'q' ? 'qs' : 'err') : '')} />)}</div>
-        <button className="btn fantasma peq" onClick={recomecar}>Recomeçar</button>
+        <button className="btn fantasma peq" onClick={() => { if (ses.i === 0 || confirm('Começar outra rodada? As respostas desta rodada continuam salvas no seu progresso, mas a rodada atual recomeça do zero.')) recomecar(); }}>Recomeçar</button>
         <BotaoTelaCheia />
       </div>
       {ses.i === 0 && <div className="q-regiao"><FiltroRegiaoChips compacto aoMudar={recomecar} /></div>}

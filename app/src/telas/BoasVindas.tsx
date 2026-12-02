@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Logo, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
 import { atualiza, pegaEstado } from '../estado/loja';
-import { voltaAConta } from '../estado/conta';
+import { abreContaNova, voltaAConta } from '../estado/conta';
 import { sair, useConta } from '../estado/sessao';
 import { EscolhaProvas } from './EscolhaProvas';
 import { MATERIAS_PRINCIPAIS } from '../dados/materias';
@@ -37,7 +37,8 @@ export function BoasVindas() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [conta.fase]);
   const conclui = () => {
-    atualiza((e) => ({ ...e, perfil: { nome: nome.trim() || 'Estudante', email: email.trim(), provasAlvo: provas, meta, criadoEm: Date.now() } }));
+    // conta nova começa do zero; progresso solto de quem saiu antes volta para a conta dele (estado/conta.ts)
+    atualiza((e) => ({ ...abreContaNova(e), perfil: { nome: nome.trim() || 'Estudante', email: email.trim(), provasAlvo: provas, meta, criadoEm: Date.now() } }));
     nav('/', { replace: true });
   };
 
@@ -82,7 +83,7 @@ export function BoasVindas() {
         {passo === 2 && (
           <div className="bv-corpo">
             <h1>Qual é o seu ritmo?</h1>
-            <p className="miolo">Defina quantas questões quer resolver por semana. A meta aparece no menu lateral e pode ser alterada no Perfil.</p>
+            <p className="miolo">Defina quantas questões quer resolver por semana. O andamento da semana aparece em Meu perfil, onde a meta também pode ser alterada.</p>
             <div className="bv-metas" role="radiogroup" aria-label="Meta semanal">
               {[[70, 'Leve', '10 por dia'], [150, 'Firme', 'cerca de 20 por dia'], [300, 'Intenso', 'cerca de 40 por dia']].map(([n, t, d]) => (
                 <button key={n} role="radio" aria-checked={meta === n} className={'bv-meta' + (meta === n ? ' sel' : '')} onClick={() => setMeta(n as number)}>

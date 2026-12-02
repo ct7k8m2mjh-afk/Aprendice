@@ -95,7 +95,17 @@ export function lev1(a: string, b: string): boolean {
 }
 
 const OPOSTO = /^(a|an|des|in|im|ir|i|nao)(.+)$/;
-function oposto(w: string, k: string) { const m1 = OPOSTO.exec(w), m2 = OPOSTO.exec(k); return !!((m1 && m1[2] === k) || (m2 && m2[2] === w)); }
+// prefixos de sentido contrário: "hipertônico" não vale por "hipotônico" (só uma letra de diferença; revisão 02/12)
+const PARES: [string, string][] = [['hipo', 'hiper'], ['endo', 'exo'], ['intra', 'extra'], ['anabol', 'catabol'], ['hetero', 'homo'], ['poli', 'mono'], ['macro', 'micro'], ['infra', 'ultra'], ['ana', 'cata']];
+function prefixoOposto(w: string, k: string) { return PARES.some(([a, b]) => (w.startsWith(a) && k.startsWith(b) && w.slice(a.length) === k.slice(b.length)) || (w.startsWith(b) && k.startsWith(a) && w.slice(b.length) === k.slice(a.length))); }
+function oposto(w: string, k: string) { const m1 = OPOSTO.exec(w), m2 = OPOSTO.exec(k); return !!((m1 && m1[2] === k) || (m2 && m2[2] === w)) || prefixoOposto(w, k); }
+const NEGA = /^(nao|nunca|nem|jamais|sem)$/;
+/** Palavras da resposta que vêm logo depois de uma negação ("não é hipotônico", "nunca entra"): até 2 palavras adiante. */
+function negadas(s: string): Set<string> {
+  const w = norm(s).split(' ').filter(Boolean), out = new Set<string>();
+  w.forEach((x, i) => { if (NEGA.test(x)) for (let j = i + 1; j <= i + 3 && j < w.length; j++) if (w[j].length >= 4) out.add(w[j]); });
+  return out;
+}
 
 function casa(w: string, set: Record<string, 1>): boolean {
   if (set[w]) return true;
@@ -155,7 +165,15 @@ export function criaCorretor(cartoes: Flashcard[]) {
     const cob: number[] = sc.map((s) => (s >= 0.7 ? 1 : s >= 0.34 ? 0.5 : 0));
     const media = cob.reduce((a, b) => a + b, 0) / cob.length;
     const faltou = ess.filter((_x, i) => cob[i] < 1);
-    let v: Veredito = contra ? 'errado' : media === 1 ? 'certo' : media >= 0.4 ? 'quase' : 'errado';
+    // negação: a resposta nega um termo essencial que a resposta-modelo afirma ("o meio NÃO é hipotônico") — não pode
+    // passar por certa (revisão funcional, 02/12/2026)
+    const negR = negadas(resp), negM = negadas(ess.join(' ') + ' ' + c.verso);
+    const termosM: Record<string, 1> = {};
+    toks(ess.join(' ')).forEach((w) => { if (w.length >= 4) termosM[w] = 1; });
+    const negou = [...negR].some((w) => !negM.has(w) && casa(w, termosM));
+    // resposta de uma ou duas palavras soltas para uma resposta-modelo longa: no máximo "quase"
+    const curta = seq.length <= 2 && toks(c.verso).length >= 6;
+    let v: Veredito = contra || negou ? 'errado' : media === 1 ? (curta ? 'quase' : 'certo') : media >= 0.4 ? 'quase' : 'errado';
     let nR = nums(resp), numErr = false;
     const canon = (x: string) => String(x || '').toLowerCase().replace(/[−–]/g, '-').replace(/[·×*]/g, '').replace(/\s+/g, '').replace(/^.*=/, '').replace(/,/g, '.');
     const expr = ess.some((x) => /\d/.test(x) && /(^|[^a-z])[xy]([^a-z]|$)/i.test(x) && /[-−+/]/.test(x));
@@ -182,6 +200,7 @@ export function criaCorretor(cartoes: Flashcard[]) {
     }
     seq = [];
     const comentario = numErr ? 'O número da sua resposta não confere com o da resposta-modelo. Compare e decida.'
+      : negou ? 'Sua resposta nega uma ideia que a resposta-modelo afirma. Compare com a resposta-modelo e decida.'
       : contra ? 'Parece que a sua resposta inverte o sentido (de onde para onde). Compare com a resposta-modelo e decida.'
         : v === 'certo' ? 'Sua resposta traz as ideias essenciais. Compare com a resposta-modelo e confirme.'
           : v === 'quase' ? 'Sua resposta tem parte do essencial. Compare com a resposta-modelo: se você disse o mesmo com outras palavras, marque Acertei.'

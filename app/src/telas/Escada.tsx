@@ -66,6 +66,11 @@ export function Escada() {
   );
   const p = progressoEscada(l, s);
   const prox = l.find((q) => !s.q[q.id]?.tent.length);
+  const proxConteudo = (() => {
+    const ordem = mc.conteudo.modulos.flatMap((md) => md.subs.filter((x) => mc.porSub.get(x.id)?.length));
+    const i = ordem.findIndex((x) => x.id === sub);
+    return i >= 0 ? ordem[i + 1] : undefined;
+  })();
   const cartoes = mod.cartoes.filter((c) => c.sub === sub);
   const niveis = desempenhoPorNivel(l, s);
   const feedback = feedbackNiveis(niveis);
@@ -95,7 +100,14 @@ export function Escada() {
           <span className="num fraco" style={{ fontSize: 14 }}>{p.feitas} de {p.total} feitas · {p.certas} certas</span>
           <Barra valor={p.feitas / p.total} rotulo="Progresso no conteúdo" />
         </div>
-        <Link to={`/m/${m}/q/${(prox || l[0]).id}?ctx=escada`} className="btn">{p.feitas === 0 ? 'Começar' : prox ? 'Continuar' : 'Refazer do início'} <Icone nome="direita" /></Link>
+        {/* conteúdo terminado: o próximo passo é o conteúdo seguinte (no tema, depois no tema seguinte); refazer fica ao lado
+            (antes era um beco sem saída; revisão funcional, dono 02/12/2026) */}
+        {!prox && proxConteudo
+          ? <span className="escada-fim-acoes" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <Link to={`/m/${m}/q/${l[0].id}?ctx=escada`} className="btn sec">Refazer do início</Link>
+              <Link to={`/m/${m}/escada/${proxConteudo.id}`} className="btn">Próximo conteúdo <Icone nome="direita" /></Link>
+            </span>
+          : <Link to={`/m/${m}/q/${(prox || l[0]).id}?ctx=escada`} className="btn">{p.feitas === 0 ? 'Começar' : prox ? 'Continuar' : 'Refazer do início'} <Icone nome="direita" /></Link>}
       </div>
 
       {resumos?.[sub]?.length ? (

@@ -4,6 +4,8 @@ import { Logo } from '../ui/comum';
 import figura from '../assets/login/figura.webp';
 import '../estilo/login.css';
 import { criarConta, entrar, esqueciSenha, novaSenha, useConta } from '../estado/sessao';
+import { chaveConta, resumoSenha } from '../estado/conta';
+import { atualiza, pegaEstado } from '../estado/loja';
 
 /** Tela de login, construída para reproduzir a referência do dono (Aprendice_Login_Pacote, 05/11/2026); a ilustração pintada é a do pacote do dono (uso autorizado por ele em 05/11/2026).
  *  Contas de verdade (decisão do dono, 20/11/2026): entrar, criar conta (com confirmação por e-mail), "Esqueceu sua
@@ -34,7 +36,14 @@ export function Login({ aoEntrar, tema, emailInicial = '' }: { aoEntrar: (email:
     if (ocupado) return;
     if (modo !== 'nova' && !emailOk()) { refEmail.current?.focus(); avisa('Informe um e-mail válido.'); return; }
     if (senha.length < 6) { refSenha.current?.focus(); avisa('A senha precisa ter pelo menos 6 caracteres.'); return; }
-    if (!naNuvem) { setSenha(''); aoEntrar(email.trim()); return; }
+    if (!naNuvem) {
+      // modo de demonstração: a senha passa a valer para a conta deste aparelho (antes qualquer senha entrava; revisão 02/12)
+      const k = chaveConta(email), r = await resumoSenha(email, senha);
+      const salva = pegaEstado().senhasLocais?.[k];
+      if (salva && salva !== r) { refSenha.current?.focus(); avisa('E-mail ou senha incorretos.'); return; }
+      if (!salva) atualiza((x) => ({ ...x, senhasLocais: { ...(x.senhasLocais || {}), [k]: r } }));
+      setSenha(''); aoEntrar(email.trim()); return;
+    }
     setOcupado(true);
     try {
       if (modo === 'nova') {
@@ -55,7 +64,15 @@ export function Login({ aoEntrar, tema, emailInicial = '' }: { aoEntrar: (email:
   };
 
   const esqueci = async () => {
-    if (!naNuvem) { avisa('Nesta versão, sem conta na nuvem, não é possível recuperar a senha.'); return; }
+    if (!naNuvem) {
+      // modo de demonstração: a senha só existe neste aparelho; esquecida, a nova senha passa a valer no próximo acesso
+      // (o progresso fica intacto; princípio 7)
+      if (!emailOk()) { refEmail.current?.focus(); avisa('Digite seu e-mail no campo acima e selecione novamente “Esqueceu sua senha?”.'); return; }
+      const k = chaveConta(email);
+      atualiza((x) => { const sl = { ...(x.senhasLocais || {}) }; delete sl[k]; return { ...x, senhasLocais: sl }; });
+      avisa('Pronto: digite uma nova senha e entre. Ela passa a valer para esta conta neste aparelho.');
+      return;
+    }
     if (!emailOk()) { refEmail.current?.focus(); avisa('Digite seu e-mail no campo acima e selecione novamente “Esqueceu sua senha?”.'); return; }
     setOcupado(true);
     const erro = await esqueciSenha(email);
