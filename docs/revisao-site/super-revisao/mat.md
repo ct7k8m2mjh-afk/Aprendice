@@ -54,6 +54,10 @@ resultado); na 3ª, com o passo visível, as duas passaram sem nova mudança no 
   seta pendurada no fim da linha. Só do build local (não do site no ar): banco.json de outras matérias e ícone do tema
   não carregam no `npx vite`.
 
+- M02.2–M03.1 (Pb77f6c1a, P10df5805, P19d0e8df, P2c50d86b, P38dc082): 4 blocos completos, sem rolagem lateral.
+  Dados corrigidos: linhas de conta repetidas (P10df5805, P2c50d86b) e três contas numa linha (P2c50d86b, agora " | ").
+  O resto são os casos de motor já listados (unidade repetida como nota, seta pendurada no celular).
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
