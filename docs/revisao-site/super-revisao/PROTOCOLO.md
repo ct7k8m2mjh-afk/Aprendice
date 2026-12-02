@@ -81,3 +81,16 @@ conteúdo (as que o professor ou o aluno marcaram primeiro). Achado de código v
 ## Fim de cada matéria
 `npx tsc --noEmit` e `npx vitest run` verdes, `python3 scripts/converte.py` sem erro; resumo no `<m>.md`; aviso à
 coordenação (ela publica no ar e avisa o dono).
+
+## Regra do dono (02/12/2026): explicar de onde vem cada coisa
+Palavras do dono: "o desenho só mostra visualmente, não explica o que é a glicose nem a molécula, não explica piruvato
+[...] assim como em física, você apenas coloca a fórmula sem explicar de onde cada informação vem. Usou a fórmula da
+equação dos gases: precisa explicar o porquê desta fórmula e onde cada valor é substituído."
+- Professor e aluno conferem isto em toda questão: a resolução diz **por que** aquela fórmula, lei ou processo é o que
+  se usa (em uma frase), e **de onde vem cada valor** (do enunciado, da figura, de uma constante), mostrando onde ele
+  é substituído. Termo técnico que a questão usa (glicose, piruvato, molécula, mol...) é explicado em poucas palavras
+  na primeira vez que aparece, se o aluno precisa dele para refazer.
+- Figura ou animação que só mostra, sem dizer o que é, falhou: cada etapa tem a legenda do que acontece.
+- Continua valendo: claro e curto. A explicação entra no lugar certo do passo, não como texto a mais no fim.
+- Conta na explicação (dono, 02/12): se a explicação fala de uma conta ("razão carga/massa"), escreve como na conta,
+  com a fração empilhada (um em cima do outro).
