@@ -327,32 +327,44 @@
    "passos": [
     {
      "faz": "Defina o padrão",
-     "conta": "7 ○ normal × 8 □ normal → 15 ■ afetado → recessiva",
-     "porque": "○ = mulher, □ = homem; símbolo cheio = afetado. A e a são as duas versões (alelos) do gene; Aa = heterozigoto; aa = homozigoto recessivo. Recessiva: só manifesta sem nenhum A. Mulher é XX e homem é XY; Xa = X com o alelo a. Pais normais com filho afetado escondiam o alelo.",
+     "conta": "7 ○ normal × 8 □ normal → 15 ■ afetado",
+     "porque": "○ = mulher, □ = homem; símbolo cheio = afetado. A e a são as duas versões (alelos) do gene; Aa = heterozigoto; aa = homozigoto recessivo. Recessiva: só manifesta sem nenhum A. Mulher é XX e homem é XY; XA e Xa = X com o alelo A ou a. Pais normais com filho afetado escondiam o alelo: a anomalia é recessiva.",
      "tipo": "localizar"
     },
     {
-     "faz": "Teste A e B",
-     "conta": "A: 5 Aa × 6 aa → menino afetado 1/2 × 1/2 = 1/4 = menina afetada | B: 7 Aa × 8 Aa → 14 normal: 2/3 Aa",
-     "porque": "Eventos independentes: multiplica-se (regra do E). As duas contas conferem: A e B são verdadeiras e não servem.",
+     "faz": "Escreva os genótipos",
+     "conta": "15 aa: 7 Aa e 8 Aa | 6 afetado: aa | 5 normal, filha de 2 aa: Aa",
+     "porque": "Normal tem pelo menos um A. 7 e 8 passaram um a ao filho 15; 5 recebeu um a da mãe afetada 2.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Monte o cruzamento 5 × 6",
+     "conta": "5 Aa × 6 aa → Aa, Aa, aa, aa → aa = 2/4 = 1/2",
+     "porque": "Cada pai passa um dos seus dois alelos; as 4 combinações têm a mesma chance.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste a A",
+     "conta": "menino afetado: 1/2 × 1/2 = 1/4 | menina afetada: 1/2 × 1/2 = 1/4",
+     "porque": "1/2 de ser afetado (passo anterior) e 1/2 de ser menino ou menina. A chance de as duas coisas ocorrerem juntas é o produto (regra do E). As chances são iguais: A é verdadeira.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste a B",
+     "conta": "7 Aa × 8 Aa → AA, Aa, aA, aa | 14 normal: AA, Aa, aA → Aa = 2/3",
+     "porque": "14 não é afetada, então só contam as 3 combinações sem aa; 2 delas têm um A e um a. B é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a D",
-     "conta": "5, 7 (mãe 2 afetada) e 12 (pai 6 afetado): normais com um dos pais aa → Aa",
+     "conta": "5, 7 (mãe 2 afetada) e 12 (pai 6 afetado): normais com um dos pais aa, logo Aa",
      "porque": "Quem é normal recebeu A de um lado e, obrigatoriamente, a do genitor afetado. D é verdadeira.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste a C",
-     "conta": "recessiva ligada ao X: pai XaY → filha XAXa (portadora) se a mãe manda XA",
-     "porque": "Na recessiva ligada ao X, a filha de pai afetado só é afetada se também receber Xa da mãe; \"todas\" é falso.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "a falsa é a C → alternativa C",
-     "porque": "\"Todas as filhas de pai afetado são afetadas\" é regra da dominante ligada ao X.",
+     "faz": "Teste a C e conclua",
+     "conta": "recessiva ligada ao X: pai XaY × mãe XAXA → filhas XAXa, normais | a falsa é a C",
+     "porque": "O pai passa o Xa a todas as filhas, mas elas só são afetadas se a mãe também passar Xa; \"todas afetadas\" é regra da dominante ligada ao X. Alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -379,16 +391,16 @@
   ],
   "quadro": [
    {
-    "linha": "5 Aa × 6 aa → 1/2 aa",
-    "nota": "casal 5 × 6"
+    "linha": "5 Aa × 6 aa → Aa, Aa, aa, aa",
+    "nota": "aa = 2/4 = 1/2"
    },
    {
     "linha": "menino afetado: 1/2 × 1/2 = 1/4 | menina afetada: 1/2 × 1/2 = 1/4",
     "nota": "A é verdadeira"
    },
    {
-    "linha": "7 Aa × 8 Aa → normal: 2/3 Aa",
-    "nota": "B é verdadeira"
+    "linha": "7 Aa × 8 Aa → AA, Aa, aA, aa",
+    "nota": "14 normal: Aa = 2/3; B é verdadeira"
    }
   ],
   "visual": null,
