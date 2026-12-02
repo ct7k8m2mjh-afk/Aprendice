@@ -1,7 +1,7 @@
 import { useRegiao } from '../ui/FiltroRegiao';
 import { filtraRegiao, filtraTema, questoesTreinoGeral } from '../logica/regiao';
 import { Link, useParams } from 'react-router-dom';
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Children, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { urlCapa, useMateria, type MateriaCarregada } from '../dados/conteudo';
 import { CAIXA_CAPA } from '../dados/capas';
 import { MATERIAS, ORDEM_MENU, materia as infoMateria } from '../dados/materias';
@@ -250,7 +250,7 @@ export function Materia() {
       </div>
       )}
 
-      <BlocoAreas maxN={Math.max(1, ...mc.conteudo.areas.map((a) => a.mods.length))}>
+      <BlocoAreas maxN={Math.max(1, ...mc.conteudo.areas.map((a) => a.mods.length))} ns={mc.conteudo.areas.map((a, i) => ({ a, i })).sort((x, y) => y.a.mods.length - x.a.mods.length || x.i - y.i).map(({ a }) => a.mods.length)}>
         {/* áreas do maior para o menor número de temas (dono, 02/12/2026); empate mantém a ordem do programa */}
         {mc.conteudo.areas.map((a, i) => ({ a, i })).sort((x, y) => y.a.mods.length - x.a.mods.length || x.i - y.i).map(({ a }) => (
           <div key={a.id} className="area-g" style={{ '--n': a.mods.length } as CSSProperties}>
@@ -307,19 +307,41 @@ export function colunasAreas(largura: number, maxN: number): { colw: number } {
   return { colw: Math.floor(Math.min(normal, cabe, COL_MAX) * 100) / 100 };
 }
 
-function BlocoAreas({ maxN, children }: { maxN: number; children: ReactNode }) {
+/** Encaixe das áreas (dono, 02/12/2026: "distribuir os ícones de modo a economizar tela"): no computador, cada caixa tem
+ *  a largura dos seus temas e as caixas menores sobem para o espaço livre ao lado das maiores (a primeira linha que
+ *  couber), em vez de cada área ocupar uma linha sozinha. Devolve, para cada linha, os índices das áreas. */
+export function encaixaAreas(ns: number[], largura: number, colw: number, gap = 16): number[][] {
+  const larg = (n: number) => n * colw + (n - 1) * COL_GAP + 2 * AREA_PAD + 2;
+  const linhas: { itens: number[]; usado: number }[] = [];
+  ns.forEach((n, i) => {
+    const w = larg(n);
+    const l = linhas.find((x) => x.usado + gap + w <= largura + 0.5);
+    if (l) { l.itens.push(i); l.usado += gap + w; } else linhas.push({ itens: [i], usado: w });
+  });
+  return linhas.map((l) => l.itens);
+}
+
+function BlocoAreas({ maxN, ns, children }: { maxN: number; ns: number[]; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
-  const [colw, setColw] = useState<number | null>(null);
+  const [med, setMed] = useState<{ colw: number; largura: number } | null>(null);
   useLayoutEffect(() => {
     const el = ref.current; if (!el) return;
-    const mede = () => setColw(colunasAreas(el.clientWidth, maxN).colw);
+    const mede = () => setMed({ colw: colunasAreas(el.clientWidth, maxN).colw, largura: el.clientWidth });
     mede();
     const ro = new ResizeObserver(mede); ro.observe(el);
     return () => ro.disconnect();
   }, [maxN]);
+  const colw = med?.colw ?? null;
   const estilo = colw ? ({ '--colw': `${colw}px` } as CSSProperties) : undefined;
   const cls = 'bloco-areas' + (colw ? ' medido' : '') + (colw ? ' estreito' : '');
-  return <section ref={ref} className={cls} style={estilo} aria-label="Temas por área">{children}</section>;
+  const filhos = Children.toArray(children);
+  // encaixe só no computador (acima de 900 px, onde as colunas são medidas); no celular, uma área embaixo da outra
+  const linhas = med && med.largura > 900 ? encaixaAreas(ns, med.largura, med.colw) : null;
+  return (
+    <section ref={ref} className={cls} style={estilo} aria-label="Temas por área">
+      {linhas ? linhas.map((l, k) => <div key={k} className="area-linha">{l.map((i) => filhos[i])}</div>) : children}
+    </section>
+  );
 }
 
 /** quantas questões, frases e flashcards a matéria tem para o treino geral (na região do aluno) */
