@@ -112,7 +112,13 @@ export function QuestaoTela() {
       const alvo = e.target as HTMLElement;
       if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA') || e.ctrlKey || e.metaKey || e.altKey) return;
       if (q?.indisponivel || (q && !q.gab && mc?.ocultas?.has(q.id))) { if (e.key === 'Escape') { if (telaCheia) defineTelaCheia(false); else nav(voltarPara); } return; }
+      // revisão funcional (02/12): com a imagem ampliada aberta, as teclas são dela (o Esc fecha lá);
+      // pausada, a questão escondida não recebe resposta (só P retoma e Esc sai);
+      // Enter num botão ou link aciona esse botão (Dica, Ampliar…), não confirma a resposta
+      if (document.querySelector('.lupa')) return;
       const k = e.key.toUpperCase();
+      if (crono.pausado) { if (k === 'P') crono.alterna(); else if (e.key === 'Escape') nav(voltarPara); return; }
+      if (e.key === 'Enter' && alvo?.closest('button, a, summary, [role="button"]')) return;
       const mapa: Record<string, Letra> = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
       const l = (['A', 'B', 'C', 'D', 'E'].includes(k) ? k : mapa[k]) as Letra | undefined;
       if (l && !revelado) {

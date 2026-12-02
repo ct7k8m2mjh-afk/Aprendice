@@ -139,7 +139,8 @@ function DatasProva() {
   const p = e.perfil!;
   const datas = p.datasProva || {};
   const { hash } = useLocation();
-  useEffect(() => { if (hash === '#datas-prova') document.getElementById('datas-prova')?.scrollIntoView({ block: 'start' }); }, [hash]);
+  // depois do scrollTo(0, 0) da casca (que roda depois deste efeito, por ser o pai): sem o atraso o link caía no topo (revisão 02/12)
+  useEffect(() => { if (hash !== '#datas-prova') return; const t = setTimeout(() => document.getElementById('datas-prova')?.scrollIntoView({ block: 'start' }), 120); return () => clearTimeout(t); }, [hash]);
   const muda = (id: string, v: string) => atualiza((x) => {
     if (!x.perfil) return x;
     const d = { ...(x.perfil.datasProva || {}) };

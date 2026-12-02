@@ -28,7 +28,7 @@ export function Lupa({ src, alt, aoFechar, figura = false }: { src: string; alt:
   }, [aoFechar]);
   return (
     <div className={'veu lupa' + (figura ? ' lupa-fig' : '')} onClick={aoFechar} role="dialog" aria-modal="true" aria-label={figura ? 'Figura ampliada' : 'Questão ampliada'}>
-      <button className="btn-ic lupa-fecha" onClick={aoFechar} aria-label="Fechar"><Icone nome="fechar" /></button>
+      <button className="btn-ic lupa-fecha" onClick={aoFechar} aria-label="Fechar" autoFocus><Icone nome="fechar" /></button>
       <img src={src} alt={alt} onClick={(e) => e.stopPropagation()} />
     </div>
   );

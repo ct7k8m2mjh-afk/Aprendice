@@ -45,7 +45,9 @@ export function BotoesNota({ aoNotar, sugestao, rec }: { aoNotar: (n: Nota) => v
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
       const alvo = e.target as HTMLElement;
-      if (alvo?.tagName === 'INPUT' || alvo?.tagName === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
+      // campo já corrigido fica só de leitura: aí 1, 2 e 3 valem (antes o foco preso no campo travava o teclado; revisão 02/12)
+      const editavel = (alvo?.tagName === 'INPUT' || alvo?.tagName === 'TEXTAREA') && !(alvo as HTMLInputElement).readOnly;
+      if (editavel || e.ctrlKey || e.metaKey || e.altKey) return;
       const n = ({ '1': 'e', '2': 'q', '3': 'a' } as Record<string, Nota>)[e.key];
       if (!n) return;
       e.preventDefault();
@@ -191,7 +193,7 @@ function CompletarCartao({ m, c, aoNotar }: { m: MateriaId; c: Completar; aoNota
         <div className="fc-verso">
           <div className={'fc-veredito v-' + ver}>
             <b>{naoSei ? 'Resposta' : rotuloVer(ver)}</b>
-            <p>A palavra é <b>{c.resp}</b>{c.aceita && c.aceita.length ? ` (também vale: ${c.aceita.join(', ')})` : ''}.</p>
+            <p>A palavra é <b>{c.resp}</b>{(() => { const outras = (c.aceita || []).filter((x) => x.trim().toLowerCase() !== c.resp.trim().toLowerCase()); return outras.length ? ` (também vale: ${outras.join(', ')})` : ''; })()}.</p>
           </div>
           <FonteCartao fonte={c.fonte} />
           <Gosto m={m} id={c.id} tipo="completar" mod={c.mod} />

@@ -170,7 +170,9 @@ export function Simulados() {
 function EscolhaConteudo() {
   // a escolha sobrevive a ir e voltar (Voltar do navegador, migalha): guardada na aba do navegador (revisão 02/12)
   const salvo = useMemo(() => { try { return JSON.parse(sessionStorage.getItem('ap-sim-conteudo') || 'null') as { m: MateriaId; sel: string[]; n: number } | null; } catch { return null; } }, []);
-  const [m, setM] = useState<MateriaId>(salvo?.m || 'bio');
+  const ultimaM = useEstado().pref.ultimaMateria as MateriaId | undefined;
+  // sem escolha guardada, abre na última matéria estudada (antes abria sempre em Biologia; revisão 02/12)
+  const [m, setM] = useState<MateriaId>(salvo?.m || (MATERIAS_ATIVAS.some((x) => x.id === ultimaM) ? ultimaM! : 'bio'));
   const [sel, setSel] = useState<Set<string>>(new Set(salvo?.sel || []));
   const [n, setN] = useState<number>(salvo?.n || 20);
   useEffect(() => { try { sessionStorage.setItem('ap-sim-conteudo', JSON.stringify({ m, sel: [...sel], n })); } catch { /* sem armazenamento */ } }, [m, sel, n]);

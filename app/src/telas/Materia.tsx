@@ -1,5 +1,5 @@
 import { useRegiao } from '../ui/FiltroRegiao';
-import { filtraTema, questoesTreinoGeral } from '../logica/regiao';
+import { filtraRegiao, filtraTema, questoesTreinoGeral } from '../logica/regiao';
 import { Link, useParams } from 'react-router-dom';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { urlCapa, useMateria, type MateriaCarregada } from '../dados/conteudo';
@@ -180,7 +180,16 @@ export function Materia() {
   if (!mc) return <div className="conteudo"><Carregando /></div>;
 
   const r = resumoMateria(mc, s, Date.now(), agendaDe(e));
-  const ultQ = s.ult ? mc.porId.get(s.ult) : null;
+  // "Continuar de onde parei" leva à próxima questão não respondida do conteúdo da última resposta (a mesma regra do
+  // Início e da tela do conteúdo; antes reabria a última já respondida; revisão 02/12)
+  const ultQ = (() => {
+    const u = s.ult ? mc.porId.get(s.ult) : null;
+    if (!u) return null;
+    const todasSub = mc.porSub.get(u.sub) || [];
+    const f = filtraRegiao(todasSub, rg.conj).l;
+    const escada = f.some((x) => x.id === u.id) ? f : todasSub;
+    return escada.find((x) => !s.q[x.id]?.tent.length) || u;
+  })();
   const nFlash = mc.conteudo.flash.length + mc.conteudo.flashImg.length;
   const temTreino = temTreinoGeral(mc, rg.conj);
 

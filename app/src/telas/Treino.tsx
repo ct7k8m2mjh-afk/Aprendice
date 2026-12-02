@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { EH_PREVIA, urlPrint, useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
 import { atualiza, pegaEstado, useEstado } from '../estado/loja';
-import { feitaHoje } from '../logica/revisao';
+import { feitaHoje, flashVencido } from '../logica/revisao';
 import { RODADA, composicaoRodada } from '../logica/rodadaTreino';
 import { Carregando, cap, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
@@ -30,9 +30,12 @@ export function montaTreino(mc: MateriaCarregada): SessaoTreino {
   // pedido do dono (09/11/2026): as questões reais vêm da região do aluno (+ ENEM), com reserva (logica/regiao.ts)
   const abc = questoesTreinoGeral(mc.conteudo.essencial.abc, mc.banco, regiaoDoEstado(pegaEstado()).conj)
     .filter((id) => mc.porId.has(id) && (!EH_PREVIA || !!urlPrint(mc.id, id)));
-  const comImg = embaralha(mc.conteudo.flashImg.filter((c) => gosto(c.id) && !EH_PREVIA)).slice(0, 2);
-  const fs = [...comImg, ...embaralha(mc.conteudo.flash.filter((c) => gosto(c.id)))].slice(0, RODADA.f);
-  const cz = embaralha(mc.conteudo.essencial.completar.filter((c) => gosto(c.id) && c.frase.split('___').length === 2)).slice(0, RODADA.c);
+  // o erro volta (revisão 02/12): flashcards e frases já vistos e vencidos (Errei/Quase na data marcada) entram primeiro
+  const vence = (id: string) => !!est?.flash[id]?.hist?.length && flashVencido(est.flash[id]);
+  const antes = <T extends { id: string }>(l: T[]) => [...embaralha(l.filter((c) => vence(c.id))), ...embaralha(l.filter((c) => !vence(c.id)))];
+  const comImg = antes(mc.conteudo.flashImg.filter((c) => gosto(c.id) && !EH_PREVIA)).slice(0, 2);
+  const fs = [...comImg, ...antes(mc.conteudo.flash.filter((c) => gosto(c.id)))].slice(0, RODADA.f);
+  const cz = antes(mc.conteudo.essencial.completar.filter((c) => gosto(c.id) && c.frase.split('___').length === 2)).slice(0, RODADA.c);
   const nq = composicaoRodada(abc.length, fs.length, cz.length).q;
   const qs = [...embaralha(abc.filter((id) => !feitaHoje(est?.q[id]))), ...embaralha(abc.filter((id) => feitaHoje(est?.q[id])))].slice(0, nq);
   const it: SessaoTreino['it'] = [];
