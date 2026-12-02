@@ -104,6 +104,20 @@ Quando falhar: um CORRETOR põe no arquivo-fonte exatamente o que faltou, no pas
 confere (`<lote>.leigo<t>.conferencia.json`); `sr3.py final|aplica|registra <lote>.leigo<t>`; um ALUNO LEIGO NOVO (outro
 agente, que nunca viu a questão) faz a tentativa t+1. Até 3 tentativas; depois, registrar e avisar a coordenação.
 
+## FLUXO NOVO (coordenação, 02/12/2026; vale do lote por-P01.2-24 em diante) — ver `FLUXO-NOVO.md`
+Sai o ALUNO comum (2 etapas). O PROFESSOR e o ALUNO LEIGO (`model: "haiku"`) trabalham em paralelo, o leigo sobre a
+resolução que o site mostra hoje. O PROFESSOR recebe também `<lote>.programa.json` (avisos do `checa.py`: confirmar ou
+descartar cada um) e confere, além do de sempre:
+- um aluno que NÃO sabe o conteúdo refaria a questão só com os 4 blocos? se não, o que falta e em que passo;
+- o mesmo símbolo ou letra quer dizer a mesma coisa nos passos e nas `erradas`;
+- a `armadilha` leva a uma alternativa errada concreta desta questão (pegadinha vaga é problema);
+- "→" só para "vira"; "corresponde a" em palavras; "·" nunca separa duas contas.
+Saída curta, só JSON, `<lote>.professor.json`: `{"<id>": {"minha_letra", "status": "ok|problemas", "certeza":
+"alta|media|baixa", "problemas": [{"campo", "gravidade": "erro|falta|confuso", "problema", "correcao"}], "gabarito"}}`
+(em Português, se a resolução está fora do modelo, um problema `passos` com a lista proposta em `correcao`).
+Segundo professor (`<lote>.professor2.json`) só com sinal de risco: certeza baixa, letra diferente do gabarito, achado
+de `erro`, ou aviso `conta`/`gabarito`/`resp-valor` do programa; resolve sem ver o primeiro.
+
 ## CRÍTICO DE TELA (por conteúdo)
 Ver PROTOCOLO.md, papel 3. Site local: `cd /home/user/Aprendice/app && npx vite --port 5173` (em segundo plano) e
 Playwright (`require('playwright')`, chromium já instalado). Endereço de uma questão: `http://localhost:5173/#/m/<m>/q/<id>`.
