@@ -133,13 +133,13 @@ por cima, destacados. Só CSS, sem imagem.
 - Azul "todas as matérias" (só no Início, não é cor de matéria): `--misto-a` #E3EBFB/#18233D, `--misto-b` #EEF3FD/#131B2E, `--misto-borda` #D3DFF7/#26324F, `--misto-btn` #12306F/#9DB7F6 (letra #FFFFFF/#0C0D10), `--misto-t` #1C3FC4/#A8C0FF.
 
 ## Tipografia
-Guia do dono `docs/fontes/Guia-tipografico-APRENDICE.pdf`. Fontes servidas pelo site (`app/src/assets/fontes/*.woff2`, OFL; `@font-face` em `base.css`); papéis em `tipografia.css` (carregado por último). Uma fonte por papel; nunca peso < 400 em texto; nunca duas sem serifa na mesma tela.
+Guia do dono `docs/fontes/Guia-tipografico-APRENDICE.pdf`. Fontes servidas pelo site (`app/src/assets/fontes/*.woff2`, OFL; `@font-face` em `base.css`); papéis em `tipografia.css` (carregado por último). Uma fonte por papel; nunca peso < 400 em texto. **Títulos em Inter Tight** (`--titulo`; referência do dono, 02/12/2026): título da tela, título de bloco, o nome da prova e os números grandes do Início; textos seguem em Familjen Grotesk; o nome da matéria segue em Dancing Script.
 
 | Papel (variável) | Fonte | Peso | Celular (≤700) | Computador (>700) | Entrelinha |
 |---|---|---|---|---|---|
 | Título da matéria (`--fs-materia`) | Dancing Script | 700 | 42px | 54px; 62px ≥1700; 70px ≥2200 | 1.05 |
-| Título da tela (`--fs-tela`) | Familjen Grotesk | 700 | 25px | 32px | 1.15, -0.02em |
-| Seção/bloco (`--fs-secao`) | Familjen | 700 | 19px | 21px | 1.2 |
+| Título da tela (`--fs-tela`) | **Inter Tight** (dono, 02/12/2026) | 800 | 25px | 32px | 1.15, -0.022em |
+| Seção/bloco (`--fs-secao`) | **Inter Tight** | 700 | 19px | 21px | 1.2 |
 | Tema e conteúdo (`--fs-tema`) | Familjen | 600 | 15px | 17px | 1.3 |
 | Texto (`--fs-texto`) | Familjen | 400 | 16px | 16px | 1.5 |
 | Secundária (`--fs-info`) | Familjen | 400 | 13.5px | 14px | 1.4 |
@@ -203,10 +203,10 @@ Hover brilho +5%; pressionar desce 1px; foco contorno 2px `--t` afastado 2px; de
 ### Início (`telas/Inicio.tsx`, `inicio.css`; redesenho montado com o dono em 01–02/12/2026)
 - Página lisa, montada aos poucos com o dono. Sem quadriculado (só nas telas de estudo), sem botões de matéria (estão no menu).
 - **Fundo**: monograma "A" cursivo em relevo seco (sem tinta, só luz e sombra) pela área do conteúdo, fixo, e o nome "Aprendice" em relevo maior no centro da aba, com um respiro sem "A" em volta. Imagens em `assets/inicio/` (miolo transparente, uma versão clara e uma escura). `.in2-fundo`.
-- **Prova em destaque**: abas de pasta com as provas-alvo do cadastro (a aberta se funde ao ingresso; "+" leva ao perfil) e o ingresso em tinta: "Sua prova em destaque", nome e ano (ano em lima), "Treinar só <prova>" (sessão só com questões dessa prova) e "Fazer um simulado". Canhoto lima picotado: semanas até a prova (dias, quando faltam 3 semanas ou menos) e o selo "previsto", "oficial" ou "sua data", com a fonte. Datas em `dados/datasProvas.ts`; a data do aluno (perfil) vale acima. Sem data: "a definir" e "Informar a data".
+- **Prova em destaque**: abas de pasta com as provas-alvo do cadastro (a aberta se funde ao ingresso, com a curva de baixo em espaço próprio, sem a vizinha cobrir; o "+" abre a janela "Provas que você vai fazer", no meio da tela, com busca e filtro por região; cada prova marcada vira uma aba; dono, 02/12/2026) e o ingresso em tinta: "Sua prova em destaque", nome e ano (ano em lima), "Treinar só <prova>" (sessão só com questões dessa prova) e "Fazer um simulado". Canhoto lima picotado: semanas até a prova (dias, quando faltam 3 semanas ou menos) e o selo "previsto", "oficial" ou "sua data", com a fonte. Datas em `dados/datasProvas.ts`; a data do aluno (perfil) vale acima. Sem data: "a definir" e "Informar a data".
 - **Revisão de hoje** (sem título): número grande com marca-texto lima, "Revisar agora" logo ao lado, e as revisões dos próximos 7 dias em barras.
-- **Seu desempenho** (compacto): questões feitas e acerto no período (7 dias, 30 dias, Tudo), com "+N nesta semana" e a variação do acerto no mês; ao lado, as 9 matérias em 3 colunas (2 no celular), cada uma com a cor, o acerto e a barra.
-- **Dias seguidos**: só no Início, pílula dourada centralizada no topo entre a busca e o Dia/Noite (`.dias-seg` em `app.css`), com a chama e o número; um feixe de luz atravessa devagar, em velocidade constante, a cada 8 s (sem movimento com `prefers-reduced-motion`). No celular, só a chama e o número.
+- **Seu desempenho por matéria** (modelo D2, dono, 02/12/2026): período 7 dias, 30 dias, Tudo; três números em colunas (questões feitas com "+N nesta semana", acerto com a variação do mês, dias seguidos) e, embaixo, as 9 matérias em barras inteiras com a cor, o acerto e o número de questões. **Dias seguidos** ficam aqui (a pílula dourada do topo saiu): número na cor do texto com um feixe de luz clara que passa devagar a cada 8 s (`.in2-d2-dias`; sem movimento com `prefers-reduced-motion`).
+- **Aba Desempenho removida** (dono, 02/12/2026: "esta aba deve ser deletada"): `/desempenho` leva ao Início; saiu do Perfil e da busca.
 - Números: `logica/inicio.ts`, `logica/estatisticas.ts`, `logica/revisao.ts`.
 
 ### Matéria
