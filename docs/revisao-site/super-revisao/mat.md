@@ -39,6 +39,7 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M03.2 | 52 | 48 | 4 (Pc4620d6, P3c20b144, P16f1af45, P77a45ea1) | todas passaram com o leigo novo |
 | M03.3 | 16 | 16 | 0 | — |
 | M03.4 | 26 | 25 | 1 (P707dd352: faltava a fórmula de Bhaskara e por que fica o sinal +) | passou na 2ª tentativa |
+| M03.5 | 12 | 12 | 0 | — |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -73,5 +74,5 @@ resultado); na 3ª, com o passo visível, as duas passaram sem nova mudança no 
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
 
-## CONTINUAR DE: M04.1 (lote 1 no professor novo; leigo de M03.5 em andamento), depois M04.2 (3 lotes; lote 1 no professor)
+## CONTINUAR DE: M04.1 (lote 1 no professor novo), depois M04.2 (3 lotes; lote 1 no professor)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
