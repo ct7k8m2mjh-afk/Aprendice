@@ -106,7 +106,10 @@ describe.skipIf(!tem)('C2: linha do quadro no passo certo, nunca depois da concl
 
 describe.skipIf(!tem)('passadas anteriores continuam (Z, A1–A5, B1–B3)', () => {
   it('A1: mat P476c4b22 sem linha repetida', () => {
-    expect(porPasso('mat', 'P476c4b22')[0]).toEqual(['2018: A/1,35 ≈ 0,741A', '2017: A/1,45 ≈ 0,690A', '2016: A/1,28 ≈ 0,781A «áreas»']);
+    // a super revisão de Mat M03.1 (lote 6, 01/12/2026) refez o passo 1 numa conta só; continua sem linha repetida
+    const l = porPasso('mat', 'P476c4b22')[0];
+    expect(l).toEqual(['A = 1,35 × (2018) → 2018 = A/1,35 ≈ 0,741A → 2017 = A/1,45 ≈ 0,690A → 2016 = A/1,28 ≈ 0,781A «áreas; 2018 < 2016»']);
+    expect(new Set(l).size).toBe(l.length);
   });
   it('A2: mat Pf7605a63 ("mediana" no passo 3) e fís Pce134e95 ("atrito = µ × N" antes da tabela)', () => {
     expect(porPasso('mat', 'Pf7605a63')[2]).toEqual(['a do meio: 5,2 → alternativa C «mediana»']);
