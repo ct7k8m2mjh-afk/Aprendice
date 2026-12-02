@@ -65,10 +65,19 @@ def ajustes_temas(m):
 # entra aqui no lugar da original, casada pelo título. "orig" é o começo do sha256 da figura original: se o protótipo
 # mudar a figura, a correção para de valer e o programa avisa (refazer com o figuras_fracao.cjs).
 FIGURAS_CORRIGIDAS = os.path.join(APP, 'conteudo-fonte', 'figuras-corrigidas')
+# Decisão d07 (dono, 02/12/2026): figura redesenhada inteira (posições abertas), gerada por um programa próprio em
+# scripts/ (ex.: figura_glicose.py). Mesmo formato e mesma conferência por "orig"; aplicada depois das corrigidas.
+FIGURAS_REDESENHADAS = os.path.join(APP, 'conteudo-fonte', 'figuras-redesenhadas')
 
 
 def figuras_corrigidas(m, mod, lst):
-    arq = os.path.join(FIGURAS_CORRIGIDAS, m, mod + '.json')
+    for pasta in (FIGURAS_CORRIGIDAS, FIGURAS_REDESENHADAS):
+        lst = _aplica_figuras(pasta, m, mod, lst)
+    return lst
+
+
+def _aplica_figuras(pasta, m, mod, lst):
+    arq = os.path.join(pasta, m, mod + '.json')
     if not os.path.exists(arq):
         return lst
     novas = {c['t']: c for c in ler(arq)}
@@ -78,7 +87,7 @@ def figuras_corrigidas(m, mod, lst):
         c = novas.get(x.get('t', ''))
         if c:
             if hashlib.sha256(x.get('u', '').encode('utf-8')).hexdigest()[:16] != c['orig']:
-                raise SystemExit(f'{m}/{mod}: a figura "{x.get("t")}" mudou em app-atual; refaça a correção (node scripts/figuras_fracao.cjs)')
+                raise SystemExit(f'{m}/{mod}: a figura "{x.get("t")}" mudou em app-atual; refaça a correção (scripts/figuras_fracao.cjs ou scripts/figura_*.py)')
             x = dict(x, u=c['u'])
             usadas.add(c['t'])
         saida.append(x)
