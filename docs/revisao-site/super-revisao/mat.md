@@ -25,7 +25,7 @@ conteúdo. Crítico de tela por conteúdo.
 | M02.5 | 41 | 38 | 17 | 0 |
 | M03.1 | 300 | 283 | 103 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões) e M03.2 (52). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52) e M03.3 (16). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -33,6 +33,7 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | Conteúdo | Questões | Acertou de primeira só com a resolução | Precisaram de correção | Tentativas até passar |
 |---|---|---|---|---|
 | M03.2 | 52 | 48 | 4 (Pc4620d6, P3c20b144, P16f1af45, P77a45ea1) | todas passaram com o leigo novo |
+| M03.3 | 16 | 16 | 0 | — |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -62,5 +63,5 @@ resultado); na 3ª, com o passo visível, as duas passaram sem nova mudança no 
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
 
-## CONTINUAR DE: M03.3 (2 lotes: 15 + 1 questões)
-Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça M03.3 desde o `sr.py lote`.
+## CONTINUAR DE: M03.4 (2 lotes: 15 + 11 questões; lote 1 no corretor, lote 2 no professor)
+Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça M03.4 desde o `sr.py lote`.
