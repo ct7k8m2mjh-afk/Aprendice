@@ -64,10 +64,19 @@ function medeCorte(el: HTMLElement) {
 function alinha() {
   if (!document.documentElement.classList.contains('grade-texto')) return;
   // volta tudo ao original antes de medir (tela nova, largura nova)
+  // faixas que rolam de lado (faixa de temas): refazer as margens muda o layout e o encaixe da rolagem as puxava de volta
+  // ao começo; guarda a posição e devolve no fim (revisão funcional, 02/12/2026)
+  const rolos = Array.from(document.querySelectorAll<HTMLElement>('.conteudo .ft-rolo')).map((r) => [r, r.scrollLeft] as const);
   for (const [el, [mt, mb, di]] of mexidos) { el.style.marginTop = mt; el.style.marginBottom = mb; el.style.display = di; }
   mexidos.clear();
   const cont = document.querySelector<HTMLElement>('.conteudo');
   if (!cont) return;
+  try { alinhaBlocos(cont); } finally {
+    for (const [r, x] of rolos) if (Math.abs(r.scrollLeft - x) > 0.5) r.scrollTo({ left: x, behavior: 'instant' });
+  }
+}
+
+function alinhaBlocos(cont: HTMLElement) {
   const marcados = Array.from(cont.querySelectorAll<HTMLElement>(`${SELETOR_TITULO}, ${SELETOR_TEXTO}`));
   if (SEM_TRIM) for (const m of marcados) medeCorte(m);
   const alvos = new Set<HTMLElement>();
@@ -136,7 +145,6 @@ function centra(f: HTMLElement) {
   guarda(f); guarda(prox); guarda(ant);
   ant.style.marginBottom = '0px';
   if (getComputedStyle(ant).display === 'block') ant.style.display = 'flow-root';
-  if (getComputedStyle(f).display === 'block') f.style.display = 'flow-root';
   // a fila dos cartões, sem o levantar de um cartão sob o mouse (transform): a caixa de conteúdo do rolo
   const rolo = f.querySelector<HTMLElement>('.ft-rolo');
   if (!rolo) return;
@@ -159,7 +167,10 @@ export function iniciaGradeTexto() {
   let pedido = 0;
   const agenda = () => { if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; alinha(); }); };
   const raiz = document.getElementById('raiz');
-  if (raiz) new MutationObserver(agenda).observe(raiz, { childList: true, subtree: true, characterData: true });
+  // mudanças só dentro da faixa de temas (setas que aparecem e somem ao rolar) não mexem na altura de nada: não realinha,
+  // para não interromper a rolagem da faixa (revisão 02/12)
+  const soNaFaixa = (ms: MutationRecord[]) => ms.every((m) => { const t = m.target instanceof Element ? m.target : m.target.parentElement; return !!t?.closest('.faixa-temas'); });
+  if (raiz) new MutationObserver((ms) => { if (!soNaFaixa(ms)) agenda(); }).observe(raiz, { childList: true, subtree: true, characterData: true });
   const ro = new ResizeObserver(agenda);
   const observa = () => { const c = document.querySelector('.conteudo'); if (c) ro.observe(c); };
   new MutationObserver(observa).observe(document.body, { childList: true, subtree: true });

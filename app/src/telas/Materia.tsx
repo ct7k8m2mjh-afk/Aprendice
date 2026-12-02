@@ -108,7 +108,8 @@ export function FaixaTemas({ mc, s, atual, compacta = false }: { mc: MateriaCarr
   }, [mc.id, compacta]);
   useEffect(() => {
     const el = rolo.current?.querySelector<HTMLElement>('.ft-item.atual');
-    if (el && rolo.current) rolo.current.scrollLeft = el.offsetLeft - rolo.current.clientWidth / 2 + el.clientWidth / 2;
+    // sem animação: a rolagem suave era interrompida pelo alinhamento da grade e o tema atual ficava fora da tela (revisão 02/12)
+    if (el && rolo.current) rolo.current.scrollTo({ left: el.offsetLeft - rolo.current.clientWidth / 2 + el.clientWidth / 2, behavior: 'instant' });
     mede();
   }, [atual]);
   return (
