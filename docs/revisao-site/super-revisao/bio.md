@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B06.3 (fluxo novo; vocabulário e cruzamento em massa já aplicados em todo B06), B06.4 em diante (B06.1 e B06.2 feitos; tema B05 completo; críticos de tela B01–B05 feitos; correção em massa de vocabulário em B06 em curso, VOCAB-B06.md). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B06.4 (lotes 1 e 2 fechados; lote 3 na tentativa 2 do leigo; lote 4 com o professor), B06.5 em diante (B06.1 a B06.3 feitos; correção de tela pedida pela coordenação em todo B06 em curso; tema B05 completo; críticos de tela B01–B05 feitos; correção em massa de vocabulário em B06 em curso, VOCAB-B06.md). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -43,6 +43,7 @@ CONTINUAR DE: B06.3 (fluxo novo; vocabulário e cruzamento em massa já aplicado
 | B05.6 | 74 | 5 | 71 | 7/36 | — | 70 / 4 |
 | B06.1 | 38 | 3 | 100 | 9/68 | — | 27 / 7 (+4 sem acerto) |
 | B06.2 | 19 | 2 | 87 (+ vocabulário e cruzamento em massa) | 0/47 | P76e0b713 (dado ausente; coordenação) | 9 / 9 (+1 coordenação) |
+| B06.3 | 36 | 3 | 129 (+ ajustes do professor novo) | 4/93 | P3d76abc5 (enunciado × heredograma; coordenação) | 25 / 11 (5 só na prova sonnet: leigo-limite) |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
@@ -70,6 +71,10 @@ CONTINUAR DE: B06.3 (fluxo novo; vocabulário e cruzamento em massa já aplicado
 - Genética, dado ausente no enunciado (avaliar anulação): P2fbd0593 (B06.1, a parceira não é descrita; a resolução supõe aa) e P76e0b713 (B06.2, o enunciado não diz que os pais são AaBb; a resolução apresenta como suposição da banca, que é a única que dá o gabarito 6,25%).
 - Leigo-limite (02/12): Pd14edb3a, P5b71ce9d, Pdde74990, P7332b9cd — depois do vocabulário e do cruzamento em massa, o leigo haiku ainda falhava; a prova pedida pela coordenação (leigo novo sonnet, mesmas instruções) acertou as 4 só com a resolução.
 - P15367bf9 (UDESC 2023.2 q22, B05.5; aluno leigo sem acerto após 3 tentativas): oficial B (totipotentes), mantida após recursos; o comando pede célula que forme "qualquer um dos tipos de célula do corpo de um adulto", e a pluripotente (E) também forma. A resolução desempata pela definição ("qualquer um dos tipos" = totipotente) e o alerta explica a dupla leitura, mas o aluno leigo não chega à B só pelo raciocínio. Avaliar se é caso de anular.
+- Leigo-limite B06.3 (02/12): Pfbdd86d0, Pd6868039 (B06.3-1) e P34b04663, Pacc60053, P3c61cb00 (B06.3-3) — haiku sem acerto após 3 tentativas (pedia legenda do heredograma, notação Xᵃ, regra do E…; tudo acrescentado); a prova sonnet acertou as 5 só com a resolução.
+- P3d76abc5 (FCM-MG 2024/2 q40, B06.3): o enunciado diz "recessiva ligada ao sexo", mas no heredograma II-2 e III-6 são mulheres afetadas com pai normal (impossível nessa herança) e as alternativas dão Aa a homens. Gabarito A só fecha com autossômica recessiva; mantido; a resolução avisa no passo 0 e no alerta. Avaliar anulação.
+- Pd6868039 (B06.3): só pelo heredograma a recessiva ligada ao X também é compatível; a E cai porque a justificativa dela ("só acomete meninos") é falsa. Professor novo confirmou que não é gabarito suspeito.
+- P89bf00ae: classificada em B06.3 (heredograma), mas o conteúdo é codominância (B06.4). Reclassificar.
 
 ## Texto da questão para a coordenação (DADO)
 - DADO P2fbd0593 (B06.1): "#####" no fim da alternativa E (não está na prova); ver trabalho/bio-B06.1-2.dados.json.
