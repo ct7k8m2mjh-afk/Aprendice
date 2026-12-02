@@ -80,6 +80,14 @@ Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na vers
 - Pd91e2943 (M04.1, urca-2024-2): o texto da alternativa E traz sobra do cabeçalho da página ("42 QUÍMICA - 31 A 45");
   deve ficar só "42". É dado da questão (não muda na super revisão); limpeza no banco pela coordenação.
 
+## Correção em massa para a coordenação
+
+- **"÷" nas contas da animação**: 618 passos em 478 questões das provas (todas as matérias com conta) ainda escrevem a
+  divisão como "a ÷ b" (ex.: Pb57bcca8, "288 ÷ 12"), contra a regra "fração sempre empilhada" do CLAUDE.md. O
+  `checa.py` não avisa esse caso. A troca não é mecânica em todos (precedência em "a ÷ b × c"), por isso proponho
+  um aviso `divisao` no `checa.py` e a correção em massa com professor novo por amostra, como manda o FLUXO-NOVO.
+  Nos lotes que revisei, os professores já trocam caso a caso.
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
