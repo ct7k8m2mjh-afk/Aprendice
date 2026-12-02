@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B05.6 (5 lotes montados; lote 1 no corretor, lote 2 no professor), B06 em diante (B05.1 a B05.5 feitos; crítico B03 feito; falta crítico de tela B04 e B05). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B06.1 (3 lotes montados; lote 1 no corretor, lote 2 no professor), B06.2 em diante (tema B05 completo; crítico B03 feito; falta crítico de tela B04 e B05). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -40,6 +40,7 @@ CONTINUAR DE: B05.6 (5 lotes montados; lote 1 no corretor, lote 2 no professor),
 | B05.3 | 31 | 2 | 47 | 2/18 | — | 29 / 2 |
 | B05.4 | 19 | 2 | 21 | 2/17 | — | 19 / 0 |
 | B05.5 | 31 | 2 | 29 | 1/10 | P15367bf9 (dupla leitura; coordenação) | 28 / 2 (+1 sem acerto) |
+| B05.6 | 74 | 5 | 71 | 7/36 | — | 70 / 4 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
