@@ -140,7 +140,23 @@ function DatasProva() {
   const datas = p.datasProva || {};
   const { hash } = useLocation();
   // depois do scrollTo(0, 0) da casca (que roda depois deste efeito, por ser o pai): sem o atraso o link caía no topo (revisão 02/12)
-  useEffect(() => { if (hash !== '#datas-prova') return; const t = setTimeout(() => document.getElementById('datas-prova')?.scrollIntoView({ block: 'start' }), 120); return () => clearTimeout(t); }, [hash]);
+  useEffect(() => {
+    if (hash !== '#datas-prova') return;
+    // desconta a barra fixa do topo (no computador ela cobria o título do bloco) e repete depois que o alinhamento da
+    // grade e as entradas animadas assentam a página (a altura acima do bloco muda nesse meio tempo)
+    const vai = () => {
+      const el = document.getElementById('datas-prova'); if (!el) return;
+      const topo = document.querySelector('.topo')?.getBoundingClientRect().height || 0;
+      scrollTo({ top: el.getBoundingClientRect().top + scrollY - topo - 16 });
+    };
+    // enquanto a página assenta, a ancoragem de rolagem do navegador compensava as mudanças de altura acima e empurrava o
+    // bloco para baixo da barra do topo: desligada só nesse intervalo
+    const raiz = document.documentElement;
+    raiz.style.overflowAnchor = 'none';
+    const ts = [120, 500, 1000, 1600].map((ms) => setTimeout(vai, ms));
+    const fim = setTimeout(() => { raiz.style.overflowAnchor = ''; }, 2500);
+    return () => { ts.forEach(clearTimeout); clearTimeout(fim); raiz.style.overflowAnchor = ''; };
+  }, [hash]);
   const muda = (id: string, v: string) => atualiza((x) => {
     if (!x.perfil) return x;
     const d = { ...(x.perfil.datasProva || {}) };
