@@ -415,14 +415,16 @@ _LETRA = [
 _APELIDO = {}
 
 
-def apelidos(qid):
+def apelidos(qid, letras='ABCDE'):
     """Cada letra vira um símbolo fixo dentro da questão (sorteio pelo id): o leigo liga o passo à alternativa pelo
     conteúdo, sem saber a letra."""
     import random
     sim = ['[α]', '[β]', '[γ]', '[δ]', '[ε]']
+    letras = [x for x in (letras or 'ABCDE') if x in 'ABCDE'] or list('ABCDE')
+    sim = sim[:len(letras)]
     random.Random(qid).shuffle(sim)
     _APELIDO.clear()
-    _APELIDO.update(dict(zip('ABCDE', sim)))
+    _APELIDO.update(dict(zip(letras, sim)))
 
 
 def esconde_letra(o):
@@ -477,7 +479,7 @@ def cmd_leigo(lote, t=1):
     res, qs = [], []
     for k, e in enumerate(ent, 1):
         r = res_atual(e)
-        apelidos(e['id'])
+        apelidos(e['id'], e.get('letras') or (sorted(e['alternativas']) if isinstance(e.get('alternativas'), dict) else None))
         res.append({'id': e['id'], 'pegadinha': esconde_letra(r.get('armadilha')),
                     'resolucao_passo_a_passo': [esconde_passo(p, i == len(r.get('passos', [])) - 1)
                                                 for i, p in enumerate(r.get('passos', []))]})
