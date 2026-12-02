@@ -12,6 +12,7 @@ import { diasEntre, proximaProva } from '../logica/revisao';
 import { CATALOGO } from '../dados/provas';
 import { plural } from '../ui/comum';
 import { nomeProva } from '../ui/revisao/AgendaRevisao';
+import { semana } from '../logica/estatisticas';
 
 export function Perfil() {
   useTitulo('Perfil');
@@ -22,6 +23,7 @@ export function Perfil() {
   const [email, setEmail] = useState(p.email);
   const [salvo, setSalvo] = useState(false);
   const rg = useRegiao();
+  const sem = semana(e);
   const conta = useConta();
   const naNuvem = conta.fase !== 'local';
   const muda = (f: Partial<typeof p>) => atualiza((x) => (x.perfil ? { ...x, perfil: { ...x.perfil, ...f } } : x));
@@ -60,12 +62,15 @@ export function Perfil() {
 
       <section className="bloco secao">
         <h2 className="sec-tit">Meta semanal</h2>
+        {/* a meta saiu do menu lateral (dono, 02/12/2026): o andamento da semana aparece aqui */}
+        <p className="miolo num" style={{ marginBottom: 14 }}>Nesta semana: <b>{sem.semana} de {p.meta || 150}</b> questões ({Math.min(100, Math.round((sem.semana / (p.meta || 150)) * 100))}%) · hoje {sem.hoje} · ontem {sem.ontem}</p>
         <div className="chips">
           {[70, 100, 150, 200, 300].map((n) => <button key={n} className="chip num" aria-pressed={p.meta === n} onClick={() => muda({ meta: n })}>{n} questões</button>)}
         </div>
       </section>
 
       <section className="secao perfil-pe">
+        <Link to="/desempenho" className="btn sec"><Icone nome="barras" /> Meu desempenho</Link>
         <Link to="/config" className="btn sec"><Icone nome="config" /> Configurações e meus dados</Link>
         <button className="btn fantasma" onClick={() => { if (pegaConta().fase === 'local') { atualiza(saiDaConta); nav('/boas-vindas'); } else void sair().then(() => nav('/boas-vindas')); }}>
           <Icone nome="sair" /> Sair da conta

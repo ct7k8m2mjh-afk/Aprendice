@@ -172,10 +172,19 @@ export interface Estado {
   /** contas de verdade (20/11/2026): id da conta na nuvem dona do progresso guardado neste aparelho. Sem ele, o progresso
    *  é anterior às contas e é juntado ao da primeira conta que entrar (princípio 7). Opcional: estados antigos não têm */
   conta?: string;
+  /** modo de demonstração (só neste aparelho; revisão funcional de 02/12/2026): o progresso de quem sai fica guardado
+   *  POR CONTA (chave = e-mail em minúsculas) e só volta para o mesmo e-mail; quem entra com outro e-mail começa do zero.
+   *  Opcional: estados antigos não têm (o progresso deles fica com a conta que entrar, estado/conta.ts) */
+  progressosSalvos?: Record<string, ProgressoConta>;
+  /** modo de demonstração: resumo (SHA-256) da senha de cada conta deste aparelho, para recusar senha errada. Nunca a senha */
+  senhasLocais?: Record<string, string>;
   /** momento da última mudança feita pelo aluno (desempate ao juntar com a nuvem: sessão em andamento e preferências de
    *  estudo ficam com o lado mais recente). Opcional: estados antigos não têm */
   mexidoEm?: number;
 }
+
+/** O que é de cada aluno no modo de demonstração (o resto, como tema e menu recolhido, é do aparelho). */
+export type ProgressoConta = Pick<Estado, 'materias' | 'simulado' | 'simuladosFeitos' | 'treino' | 'treinoMisto' | 'simuladosPendentes' | 'sessaoHoje' | 'revisaoDesde'>;
 
 export function estadoMateriaVazio(): EstadoMateria {
   return { q: {}, ult: null, sims: [], flash: {}, flg: {}, sessoes: [], revs: {}, geral: {} };

@@ -1,7 +1,7 @@
 // "Sair da conta" não apaga o perfil (revisão de 19/11/2026, casca 38) e o perfil só volta para a mesma conta
 // (privacidade, revisão de 20/11/2026, casca N5)
 import { describe, expect, it } from 'vitest';
-import { saiDaConta, voltaAConta } from '../estado/conta';
+import { abreContaNova, saiDaConta, voltaAConta } from '../estado/conta';
 import { migraEstado } from '../estado/migracao';
 import { estadoVazio, type Estado } from '../estado/tipos';
 
@@ -10,15 +10,33 @@ const perfil = { nome: 'Ana', email: 'ana@x.com', provasAlvo: ['fuvest', 'unesp'
 describe('sair e entrar de novo', () => {
   const e0: Estado = { ...estadoVazio(), perfil, materias: { bio: { q: { P1: { tent: [{ ok: true, ts: 1, seg: 30 }] } } } as never } };
   const fora = saiDaConta(e0);
-  it('sair tira o aluno da conta, mas guarda o perfil e não toca no progresso', () => {
+  it('sair tira o aluno da conta e guarda o perfil e o progresso com o e-mail (revisão funcional, 02/12/2026)', () => {
     expect(fora.perfil).toBeNull();
     expect(fora.perfisSalvos?.['ana@x.com']).toEqual(perfil);
-    expect(fora.materias).toBe(e0.materias);
+    expect(fora.progressosSalvos?.['ana@x.com']?.materias).toBe(e0.materias);
+    expect(fora.materias).toEqual({});
   });
-  it('entrar de novo com o mesmo e-mail devolve nome, provas-alvo, datas e meta', () => {
+  it('entrar de novo com o mesmo e-mail devolve nome, provas-alvo, datas, meta e o progresso', () => {
     const dentro = voltaAConta(fora, 'ana@x.com')!;
     expect(dentro.perfil).toEqual(perfil);
+    expect(dentro.materias).toBe(e0.materias);
     expect(dentro.perfisSalvos?.['ana@x.com']).toBeUndefined();
+    expect(dentro.progressosSalvos?.['ana@x.com']).toBeUndefined();
+  });
+  it('outra pessoa que cria conta no mesmo aparelho começa do zero, e o progresso de quem saiu continua guardado', () => {
+    const nova = abreContaNova(fora);
+    expect(nova.materias).toEqual({});
+    expect(nova.progressosSalvos?.['ana@x.com']?.materias).toBe(e0.materias);
+  });
+  it('progresso solto de antes desta regra vai para a conta guardada dele quando outra pessoa cria conta', () => {
+    const antigo: Estado = { ...e0, perfil: null, perfisSalvos: { 'ana@x.com': perfil } };
+    const nova = abreContaNova(antigo);
+    expect(nova.materias).toEqual({});
+    expect(voltaAConta(nova, 'ana@x.com')!.materias).toBe(e0.materias);
+  });
+  it('sem conta guardada, o progresso anterior às contas fica com quem entrar (nada se perde)', () => {
+    const solto: Estado = { ...e0, perfil: null };
+    expect(abreContaNova(solto).materias).toBe(e0.materias);
   });
   it('o mesmo e-mail com maiúsculas ou espaços é a mesma conta', () => {
     expect(voltaAConta(fora, '  Ana@X.com ')!.perfil!.nome).toBe('Ana');

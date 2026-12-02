@@ -20,7 +20,8 @@ export function destinoAtivo(pathname: string, search = ''): Destino {
  *  20/11/2026, casca N6); Hoje, Desempenho e Provas não têm aba e nenhuma fica ativa. */
 export function destinoAba(pathname: string, search = ''): Destino {
   const d = destinoAtivo(pathname, search);
-  return d === '/config' ? '/perfil' : d;
+  // Configurações e Desempenho se abrem pelo Perfil (Desempenho saiu do menu; dono, 02/12/2026)
+  return d === '/config' || d === '/desempenho' ? '/perfil' : d;
 }
 
 /** Matéria marcada no menu lateral: só quando o destino ativo é a matéria (na sessão de revisão, que abre a questão

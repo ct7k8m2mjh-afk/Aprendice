@@ -79,7 +79,7 @@ export function TreinoMisto() {
 
   return <RodadaQuestoes ses={ses} rotulo="Treino geral" dica="Treino geral de todas as matérias. Se você sair, o treino fica salvo."
     ctx="misto" voltar="/" aoAvancar={avanca} topo={ses.i === 0 ? <div className="q-regiao"><FiltroRegiaoChips compacto aoMudar={recomecar} /></div> : null}
-    acao={<button className="btn fantasma peq" onClick={recomecar}>Nova rodada</button>} todas={todas} />;
+    acao={<button className="btn fantasma peq" onClick={() => { if (ses.i === 0 || confirm('Começar outra rodada? As respostas desta rodada continuam salvas no seu progresso, mas a rodada atual recomeça do zero.')) recomecar(); }}>Nova rodada</button>} todas={todas} />;
 }
 
 /** Uma rodada de questões de várias matérias, uma por vez, com a barra da questão e a correção em 4 blocos.
