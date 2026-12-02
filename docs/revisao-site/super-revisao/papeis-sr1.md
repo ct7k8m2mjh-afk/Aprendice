@@ -122,3 +122,17 @@ Questão em que o leigo errou a letra OU precisou de algo que a resolução não
 faltou, no passo certo (sem encher), grava `<lote>.leigo-patch.json` e linhas no achados com `"papel":"aluno-leigo"`,
 `"campo"`, `"problema"` (passo em que travou e o que faltou) e `"correcao"`. Professor novo confere; um ALUNO LEIGO NOVO
 (que nunca viu a questão) refaz só essas questões; até 3 tentativas, depois registra e avisa a coordenação.
+
+## Fluxo novo (coordenação, 02/12/2026; `FLUXO-NOVO.md`) — vale de M04.3 lote 5 em diante
+Sai o ALUNO de 2 etapas. Por lote: PROFESSOR (modelo padrão) e ALUNO LEIGO (`haiku`) em paralelo; antes, o programa
+`checa.py <m> <sub>` e os avisos dele vão para o professor. O PROFESSOR faz tudo da seção PROFESSOR e mais:
+- um aluno que NÃO sabe o conteúdo refaria a questão só com os 4 blocos? se não, o que falta e em que passo;
+- o mesmo símbolo ou letra quer dizer a mesma coisa nos passos e nas `erradas`;
+- a pegadinha (`armadilha`) leva a uma alternativa errada concreta desta questão (pegadinha vaga é problema);
+- "→" só para "vira" (transformação da conta); "corresponde a" com palavras ou em linhas separadas; "·" nunca separa
+  duas contas.
+Saída só JSON curto em `<lote>.professor.saida.json`: `{"<id>": {"minha_letra", "status": "ok|problemas", "certeza":
+"alta|media|baixa", "problemas": [{"campo", "gravidade": "erro|falta|confuso", "problema", "correcao"}], "gabarito"}}`.
+SEGUNDO PROFESSOR só com risco (certeza baixa, letra diferente do gabarito, achado `erro`, aviso `conta`/`gabarito`/
+`resp-valor` do programa): resolve sem ver o primeiro; se discordarem, um terceiro decide. O CORRETOR lê
+`professor.saida` e `leigo.saida` (em vez de `aluno.saida`).
