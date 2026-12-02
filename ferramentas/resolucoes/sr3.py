@@ -16,6 +16,7 @@ Antes: `cd app && python3 scripts/converte.py` (lê o banco montado em app/publi
         "antes": "<texto atual, conferido>", "novo": <valor>}]
       O "antes" tem de bater com o texto atual (proteção contra campo errado). Nunca mexe em enunciado, gabarito ou ids.
 """
+import re
 import glob
 import json
 import os
@@ -213,6 +214,20 @@ def caminho(alvo, campo):
     return cur, (int(partes[-1]) if isinstance(cur, list) else partes[-1])
 
 
+_ALT = re.compile(r'(^|[.!?:;] |\()A ([A-E])(?=[ ,.:;)])')
+
+
+def norm_alt(o):
+    """'A A diz' -> 'A alternativa A diz' (regra da revisão funcional de 02/12)."""
+    if isinstance(o, str):
+        return _ALT.sub(lambda m: m.group(1) + 'A alternativa ' + m.group(2), o)
+    if isinstance(o, list):
+        return [norm_alt(x) for x in o]
+    if isinstance(o, dict):
+        return {k: norm_alt(v) for k, v in o.items()}
+    return o
+
+
 def cmd_aplica(arq):
     corr = ler(arq)
     cache = {}
@@ -232,7 +247,7 @@ def cmd_aplica(arq):
             raiz = r
         pai, ch = caminho(raiz, c['campo'])
         atual = pai[ch] if (isinstance(pai, list) and ch < len(pai)) or (isinstance(pai, dict) and ch in pai) else None
-        if 'antes' in c and atual != c['antes']:
+        if 'antes' in c and atual != c['antes'] and atual != norm_alt(c['antes']):
             sys.exit(f'{c["id"]} {c["campo"]}: "antes" não bate com o arquivo.\n  arquivo: {atual!r}\n  antes:   {c["antes"]!r}')
         if c.get('apagar'):
             if isinstance(pai, list):
@@ -240,9 +255,9 @@ def cmd_aplica(arq):
             else:
                 pai.pop(ch, None)
         elif isinstance(pai, list) and ch == len(pai):
-            pai.append(c['novo'])
+            pai.append(norm_alt(c['novo']))
         else:
-            pai[ch] = c['novo']
+            pai[ch] = norm_alt(c['novo'])
         feitos += 1
     if SECO:
         print('teste (--seco): nada gravado;', feitos, 'correções conferem')
