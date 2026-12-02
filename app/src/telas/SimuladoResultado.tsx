@@ -79,13 +79,13 @@ export function SimuladoResultado() {
         {itAberto && qAberta && (
           <div className={itAberto.m ? `m-${itAberto.m}` : ''} style={{ marginTop: 18 }}>
             <article className="folha q-cartao"><EnunciadoQuestao q={qAberta} print={qqAberta?.print ?? null} {...(itAberto.p
-                ? { semFonte: true, antes: <CabQuestaoSim n={f.itens.indexOf(itAberto) + 1} grupo={grupoDoItem(itAberto)} nome={nomeConteudoDoItem(itAberto, qAberta.sub, todas)} /> }
+                ? { semFonte: true, antes: <CabQuestaoSim n={f.itens.indexOf(itAberto) + 1} grupo={itAberto.m ? nomeMateria(itAberto.m) : grupoDoItem(itAberto)} nome={nomeConteudoDoItem(itAberto, qAberta.sub, todas)} /> }
                 : { numero: grupoDoItem(itAberto) })} /></article>
             <ResolucaoView q={qAberta} r={qAberta.res || res[qAberta.id]} marcada={itAberto.letra} />
           </div>
         )}
       </section>
-      <div className="fc-acoes" style={{ marginTop: 28 }}><Link to="/revisao" className="btn sec">Ir para a revisão</Link><Link to="/simulados" className="btn">Outro simulado</Link></div>
+      <div className="fc-acoes" style={{ marginTop: 28 }}><Link to="/revisao" className="btn sec">Ir para a revisão</Link><Link to={f.itens.some((x) => x.p) ? '/simulados' : '/simulados?aba=conteudo'} className="btn">Outro simulado</Link></div>
     </div>
   );
 }

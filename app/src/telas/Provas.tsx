@@ -71,6 +71,7 @@ export function Provas() {
           </div>
         </section>
       ))}
+      {!porReg.length && <div className="vazio"><h3>Nenhuma prova encontrada</h3><p>Tente outro nome ou tire algum filtro.</p></div>}
       <p className="fraco" style={{ fontSize: 14, marginTop: 28 }}>Dados do ciclo 2027 levantados em fontes oficiais (editais e sites das bancas) em 01/11/2026. Itens ainda não confirmados no edital aparecem sinalizados em cada prova.</p>
     </div>
   );
@@ -87,7 +88,7 @@ export function ProvaDetalhe() {
   const alvo = e.perfil?.provasAlvo.includes(p.id);
   const alterna = () => atualiza((x) => x.perfil ? ({ ...x, perfil: { ...x.perfil, provasAlvo: alvo ? x.perfil.provasAlvo.filter((y) => y !== p.id) : [...x.perfil.provasAlvo, p.id] } }) : x);
   const f = p.formato;
-  const fontesFicha = p.fontes.filter((u) => !leFonte(u).links.some((l) => ehSiteDidatico(l.url)));
+  const fontesFicha = [...new Set(p.fontes)].filter((u) => !leFonte(u).links.some((l) => ehSiteDidatico(l.url)));
   const linhas: [string, string | number | null | undefined][] = [
     ['Banca', p.banca], ['Rede', p.rede === 'publica' ? 'Pública' : p.rede === 'privada' ? 'Privada' : null],
     ['Ingresso', p.ingresso.map((x) => INGRESSO[x] || x).join(', ')], ['Fases', f?.fases], ['Questões objetivas', f?.questoes_objetivas],
@@ -110,7 +111,10 @@ export function ProvaDetalhe() {
           <p className="aviso-linha"><Icone nome="info" tam={16} /> <span>{p.verificado ? 'Conferido no edital, exceto: ' : 'Ainda a conferir no edital: '}{p.a_verificar.map(campoLegivel).join('; ') || 'formato da prova'}.</span></p>
         ) : null}
         {/* fonte de site didático não aparece (CLAUDE.md; revisão de 20/11/2026, dados 3) */}
-        {fontesFicha.length > 0 && <p className="fontes">Fontes: {fontesFicha.map((u, i) => { const f = leFonte(u); return f.links[0] ? <a key={i} href={f.links[0].url} target="_blank" rel="noreferrer noopener">{f.links[0].site}</a> : <span key={i}>{f.texto}</span>; })}</p>}
+        {fontesFicha.length > 0 && <p className="fontes">Fontes: {fontesFicha.map((u, i) => { const f = leFonte(u); const l = f.links[0]; if (!l) return <span key={i}>{f.texto}</span>;
+          // mesmo site duas vezes (ex.: página e edital): o segundo ganha o número, para não parecerem o mesmo link (revisão 02/12)
+          const rep = fontesFicha.slice(0, i).filter((x) => leFonte(x).links[0]?.site === l.site).length;
+          return <a key={i} href={l.url} target="_blank" rel="noreferrer noopener">{rep ? `${l.site} (${rep + 1})` : l.site}</a>; })}</p>}
       </section>
       <section className="secao">
         <h2 className="sec-tit">Simulados desta prova</h2>

@@ -1,5 +1,5 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CATALOGO, PROVAS_EM_PREPARO, provaPorId } from '../dados/provas';
 import { useIndiceProvas, type IndiceProva } from '../dados/provasCompletas';
 import { atualiza, useEstado } from '../estado/loja';
@@ -168,9 +168,12 @@ export function Simulados() {
 
 /** Simulado por conteúdo (pedido do dono, 11/11/2026): matéria, conteúdos e quantidade; questões reais de prova. */
 function EscolhaConteudo() {
-  const [m, setM] = useState<MateriaId>('bio');
-  const [sel, setSel] = useState<Set<string>>(new Set());
-  const [n, setN] = useState<number>(20);
+  // a escolha sobrevive a ir e voltar (Voltar do navegador, migalha): guardada na aba do navegador (revisão 02/12)
+  const salvo = useMemo(() => { try { return JSON.parse(sessionStorage.getItem('ap-sim-conteudo') || 'null') as { m: MateriaId; sel: string[]; n: number } | null; } catch { return null; } }, []);
+  const [m, setM] = useState<MateriaId>(salvo?.m || 'bio');
+  const [sel, setSel] = useState<Set<string>>(new Set(salvo?.sel || []));
+  const [n, setN] = useState<number>(salvo?.n || 20);
+  useEffect(() => { try { sessionStorage.setItem('ap-sim-conteudo', JSON.stringify({ m, sel: [...sel], n })); } catch { /* sem armazenamento */ } }, [m, sel, n]);
   const mc = useMateria(m);
   const rg = useRegiao();
   const nav = useNavigate();

@@ -8,7 +8,8 @@ export type Destino = '/' | '/materias' | '/simulados' | '/revisao' | '/perfil' 
 export function destinoAtivo(pathname: string, search = ''): Destino {
   const ctx = new URLSearchParams(search).get('ctx');
   if (pathname === '/') return '/';
-  if (/^\/simulados?(\/|$)/.test(pathname)) return '/simulados';
+  // o catálogo de provas agora fica dentro de Simulados (dono, 02/12/2026)
+  if (/^\/simulados?(\/|$)/.test(pathname) || pathname === '/provas' || pathname.startsWith('/provas/')) return '/simulados';
   if (pathname.startsWith('/revisao') || (pathname.startsWith('/m/') && ctx === 'revisao')) return '/revisao';
   if (pathname.startsWith('/m/') || pathname === '/materias' || pathname === '/treino-geral') return '/materias';
   for (const d of ['/perfil', '/hoje', '/desempenho', '/provas', '/config'] as const) if (pathname === d || pathname.startsWith(d + '/')) return d;

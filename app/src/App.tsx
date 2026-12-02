@@ -47,7 +47,8 @@ function Rotas() {
   if (loc.pathname === '/privacidade' && ((conta.fase !== 'dentro' && conta.fase !== 'local') || !e.perfil)) return <Privacidade />;
   if (conta.fase === 'carregando') return null;
   if (conta.fase === 'fora' || conta.fase === 'nova-senha') return loc.pathname === '/boas-vindas' ? <BoasVindas /> : <Navigate to="/boas-vindas" replace />;
-  if (e.perfil && loc.pathname === '/boas-vindas' && conta.fase === 'dentro') return <Navigate to="/" replace />;
+  // com perfil aberto, as boas-vindas não reabrem (no modo local um novo cadastro apagava o perfil de quem estava dentro; revisão 02/12)
+  if (e.perfil && loc.pathname === '/boas-vindas' && (conta.fase === 'dentro' || conta.fase === 'local')) return <Navigate to="/" replace />;
   if (!e.perfil && loc.pathname !== '/boas-vindas') return <Navigate to="/boas-vindas" replace />;
   const foco = estudo && telaCheia;
   if (loc.pathname === '/boas-vindas') return <BoasVindas />;

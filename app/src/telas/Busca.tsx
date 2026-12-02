@@ -22,7 +22,13 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
   const [t, setT] = useState('');
   const [sel, setSel] = useState(0);
   const inp = useRef<HTMLInputElement>(null);
-  useEffect(() => { inp.current?.focus(); }, []);
+  const foi = useRef(false);
+  // ao fechar sem ir a um resultado, o foco volta para onde estava (o botão da busca), não para o corpo da página (revisão 02/12)
+  useEffect(() => {
+    const antes = document.activeElement as HTMLElement | null;
+    inp.current?.focus();
+    return () => { if (!foi.current && antes && document.body.contains(antes)) antes.focus(); };
+  }, []);
   // Esc fecha com o foco em qualquer lugar da janela (no Fechar, num resultado), não só no campo (casca 26)
   useEffect(() => {
     // na captura: o Esc fecha só a busca, sem chegar ao atalho da tela de baixo (sair da questão)
@@ -61,7 +67,7 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
 
   useEffect(() => setSel(0), [t]);
 
-  const vai = (r: Resultado) => { aoFechar(); nav(r.ir); };
+  const vai = (r: Resultado) => { foi.current = true; aoFechar(); nav(r.ir); };
 
   let grupoAnt = '';
   return (

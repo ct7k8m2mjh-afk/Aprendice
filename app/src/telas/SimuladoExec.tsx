@@ -248,7 +248,8 @@ export function SimuladoExec() {
       atualiza((x) => (x.simulado ? { ...x, simulado: { ...x.simulado, usadoSeg: x.simulado.usadoSeg + 1 } } : x));
     }, 1000);
     return () => clearInterval(t);
-  }, [sim?.pausado, sim?.sid, sim]);
+  // só reinicia ao pausar/retomar ou trocar de simulado: recriar a cada resposta perdia o segundo em curso (revisão 02/12)
+  }, [sim?.pausado, sim?.sid, !!sim]);
 
   const termina = () => {
     if (!sim || !todas) return;
@@ -277,8 +278,11 @@ export function SimuladoExec() {
 
   useEffect(() => {
     const f = (ev: KeyboardEvent) => {
-      if (!sim || sim.pausado || confirmaFim) return;
+      if (!sim) return;
+      // Esc fecha o diálogo de entrega; P retoma o simulado pausado (revisão 02/12)
+      if (confirmaFim) { if (ev.key === 'Escape') { ev.preventDefault(); setConfirmaFim(false); } return; }
       if ((ev.target as HTMLElement)?.tagName === 'INPUT') return;
+      if (sim.pausado) { if (ev.key.toUpperCase() === 'P') pausa(false); return; }
       const k = ev.key.toUpperCase();
       if ('ABCDE'.includes(k) && k.length === 1 && !revelado && (!q || q.alts[k as Letra] !== undefined || !Object.keys(q.alts).length)) { if (ev.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(k as Letra) ? n.delete(k as Letra) : n.add(k as Letra); return n; }); else grava(k as Letra); }
       else if (ev.key === 'ArrowRight') vai(sim.i + 1);
@@ -332,7 +336,7 @@ export function SimuladoExec() {
                 com alternativas em texto ela continua embaixo */}
             <article className={'folha q-cartao' + (!q.transcricao && qq?.print ? ' q-lado-a-lado' : '') + (revelado && sim.modo === 'treino' ? ' com-correcao' : '')}>
               <EnunciadoQuestao q={q} print={qq?.print ?? null} semFonte
-                antes={<CabQuestaoSim n={sim.i + 1} grupo={grupoDoItem(it)} nome={nomeConteudoDoItem(it, q.sub, todas)} />}
+                antes={<CabQuestaoSim n={sim.i + 1} grupo={it.m ? nomeMateria(it.m) : grupoDoItem(it)} nome={nomeConteudoDoItem(it, q.sub, todas)} />}
                 acao={<button className={'q-marca' + (sim.marcadas.includes(it.id) ? ' marcado' : '')} onClick={marca} aria-pressed={sim.marcadas.includes(it.id)} aria-label="Revisar depois" title={sim.marcadas.includes(it.id) ? 'Marcada para revisar' : 'Revisar depois'}><Icone nome="bandeira" /></button>} />
               <RespostaCartao q={q} escolha={escolha} aoEscolher={(l) => grava(l)} revelado={revelado} riscadas={riscadas}
                 aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={!!q.transcricao || !qq?.print}>
