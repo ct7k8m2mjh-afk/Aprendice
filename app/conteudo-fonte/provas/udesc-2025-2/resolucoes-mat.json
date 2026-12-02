@@ -35,20 +35,20 @@
    "passos": [
     {
      "faz": "Monte a matriz",
-     "conta": "linhas: (m − 1, m, 1) · (m, 1, m − 1) · (1, m − 1, m)",
-     "porque": "Coeficientes de x, y e z.",
+     "conta": "(m − 1, m, 1) | (m, 1, m − 1) | (1, m − 1, m)",
+     "porque": "Coeficientes de x, y e z. Um sistema de 3 equações e 3 incógnitas é possível e determinado (solução única) exatamente quando o determinante dessa matriz é diferente de zero.",
      "tipo": "localizar"
     },
     {
      "faz": "Some os produtos positivos",
      "conta": "(m − 1) × 1 × m + m × (m − 1) × 1 + 1 × m × (m − 1) = 3m² − 3m",
-     "porque": "Regra de Sarrus: três diagonais no sentido da principal.",
+     "porque": "Regra de Sarrus (determinante 3 × 3): repita as duas primeiras colunas ao lado e multiplique as três diagonais que descem para a direita.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os produtos negativos",
-     "conta": "1 × 1 × 1 + (m − 1)³ + m³ = 2m³ − 3m² + 3m",
-     "porque": "As três diagonais no outro sentido.",
+     "conta": "1 × 1 × 1 + (m − 1)³ + m³ → 1 + (m³ − 3m² + 3m − 1) + m³ → 2m³ − 3m² + 3m",
+     "porque": "As três diagonais no outro sentido (descem para a esquerda); essa soma entra com sinal de menos.",
      "tipo": "calcular"
     },
     {
@@ -59,8 +59,8 @@
     },
     {
      "faz": "Ache os zeros",
-     "conta": "m = 0 · m² − 3m + 3 = 0: Δ = 9 − 12 = −3",
-     "porque": "O fator do 2.º grau não tem raiz real.",
+     "conta": "−2m = 0 → m = 0 | m² − 3m + 3 = 0: Δ = 9 − 12 = −3 < 0",
+     "porque": "O determinante só zera se um fator zerar. O fator do 2.º grau tem Δ < 0: não tem raiz real.",
      "tipo": "calcular"
     },
     {
@@ -133,7 +133,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0010"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb8c59540": {
   "n": "8",
