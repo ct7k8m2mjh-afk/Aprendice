@@ -1,5 +1,6 @@
-import { avisoGabarito, numeroQuestao, origemGabarito, type Letra, type Questao, type Resolucao } from '../dados/tipos';
+import { avisoGabarito, origemGabarito, type Letra, type Questao, type Resolucao } from '../dados/tipos';
 import { creditoProva } from '../logica/creditoProva';
+import { fonteDaQuestao, useNumeroDaProva } from '../logica/numeroProva';
 import type { ReactNode } from 'react';
 import { Icone } from './Icone';
 import { MATERIAS_ANIMADAS } from '../dados/revisao';
@@ -89,6 +90,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, semFonte }: { q:
   /** sem o rodapé da fonte (questão que não é de prova) */ semFonte?: boolean }) {
   const acertou = marcada === q.gab;
   const cred = creditoProva(q);
+  const comNumero = useNumeroDaProva();   // número da questão só no simulado (decisão d03, 02/12/2026)
   const erradaTxt = marcada && !acertou ? r?.erradas?.[marcada] : null;
   // a matéria decide se a "conta" de um passo é conta (letra à mão) ou texto (Português, Inglês, humanas)
   const mat = materia || materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub) || materiaDaArea(q.conceito);
@@ -106,7 +108,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, semFonte }: { q:
           <h2 id="res-tit">{acertou ? 'Você acertou' : marcada ? `Você marcou ${marcada}. A resposta correta é ${q.gab}.` : `Gabarito: ${q.gab}`}</h2>
           {origem ?? (
             <>
-              <p className="fraco">{avisoGabarito(q) ? '' : `${origemGabarito(q)} · `}{q.escola} {q.ano}{q.n ? `, questão ${numeroQuestao(q)}` : ''}</p>
+              <p className="fraco">{avisoGabarito(q) ? '' : `${origemGabarito(q)} · `}{fonteDaQuestao(q, comNumero, ', ')}</p>
               {avisoGabarito(q) && <p className="res-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>}
             </>
           )}

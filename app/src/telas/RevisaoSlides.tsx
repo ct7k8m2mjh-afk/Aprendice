@@ -18,6 +18,7 @@ import { Carregando, cap, plural, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { BotaoTelaCheia, Certeza, EnunciadoQuestao, RespostaCartao, type Conf } from '../ui/QuestaoCartao';
 import { ResolucaoView } from '../ui/Resolucao';
+import { fonteDaQuestao } from '../logica/numeroProva';
 import { urlPrint } from '../dados/conteudo';
 import { registraTentativa } from './Questao';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
@@ -421,7 +422,7 @@ function Fim({ m, resumos, temRes, rev, temaId, mcBanco, aoRefazer }: { m: Mater
           <h2 className="tp-h">Questões que você errou</h2>
           <ul>{erradas.map((q) => (
             <li key={q.id}><Link to={`/m/${m}/q/${q.id}?ctx=escada`}>
-              <span>{q.escola} {q.ano}{q.n ? ` · questão ${q.n}` : ''}<small>{q.res || temRes ? `${q.gabFonte === 'aprendice' ? 'Gabarito do Aprendice' : 'Gabarito oficial'} e resolução comentada` : `${q.gabFonte === 'aprendice' ? 'Gabarito do Aprendice' : 'Gabarito oficial'}: ${q.gab} · resolução comentada em preparação`}</small></span>
+              <span>{fonteDaQuestao(q)}<small>{q.res || temRes ? `${q.gabFonte === 'aprendice' ? 'Gabarito do Aprendice' : 'Gabarito oficial'} e resolução comentada` : `${q.gabFonte === 'aprendice' ? 'Gabarito do Aprendice' : 'Gabarito oficial'}: ${q.gab} · resolução comentada em preparação`}</small></span>
               <Icone nome="direita" />
             </Link></li>
           ))}</ul>
@@ -452,7 +453,7 @@ function SemResolucao({ q, marcada }: { q: Questao; marcada: Letra }) {
         <span className={'res-selo ' + (ok ? 'ok' : 'err')}><Icone nome={ok ? 'check' : 'fechar'} tam={18} /></span>
         <div>
           <h2 id="rv-sr-tit">{ok ? 'Você acertou' : `Você marcou ${marcada}. A resposta é ${q.gab}.`}</h2>
-          <p className="fraco">{origemGabarito(q)} · {q.escola} {q.ano}{q.n ? `, questão ${q.n}` : ''}</p>
+          <p className="fraco">{origemGabarito(q)} · {fonteDaQuestao(q, false, ', ')}</p>
         </div>
       </header>
       <p className="miolo rv-sr-p">A resolução comentada desta questão está em preparação e só entra no site depois de aprovada pela banca da matéria. Os slides deste conteúdo explicam a ideia que a questão cobra.</p>

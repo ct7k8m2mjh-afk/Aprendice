@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Letra, MateriaId, Questao } from '../dados/tipos';
 import { avisoGabarito, numeroQuestao, origemGabarito } from '../dados/tipos';
 import { creditoProva } from '../logica/creditoProva';
+import { rotuloNumero, useNumeroDaProva } from '../logica/numeroProva';
 import { origemDoLink } from '../logica/origemLink';
 import { blocosDoParagrafo, juntaQuebrasDoPdf, perdeDestaque } from '../logica/transcricao';
 import { materiaDoCodigo } from '../logica/fracao';
@@ -175,7 +176,9 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
   // sem espaço sobrando nos campos (revisão de 19/11/2026, item 16: "Cederj 2026  · 2026.2")
   const limpa = (x: string | undefined) => (x || '').replace(/\s+/g, ' ').trim();
   const fonte = limpa(`${limpa(q.escola)} ${limpa(q.ano)}`);
-  const detalhe = [limpa(q.fase), q.n ? `questão ${limpa(numeroQuestao(q))}` : '', q.banca && limpa(q.banca) !== limpa(q.escola) ? limpa(q.banca) : ''].filter(Boolean).join(' · ');
+  // número da questão só no simulado (decisão d03 do dono, 02/12/2026; logica/numeroProva.ts)
+  const comNumero = useNumeroDaProva();
+  const detalhe = [limpa(q.fase), limpa(rotuloNumero(q, comNumero)), q.banca && limpa(q.banca) !== limpa(q.escola) ? limpa(q.banca) : ''].filter(Boolean).join(' · ');
   return (
     <div className="q-enun">
       <div className="q-meta">
@@ -256,10 +259,11 @@ export function AbasPainel({ aba, aoMudar, sem }: { aba: AbaPainel; aoMudar: (a:
  *  a cópia foi tirada; esse link fica só nos dados, em `url`). */
 export function FonteQuestao({ q }: { q: Questao }) {
   const cred = creditoProva(q);
+  const comNumero = useNumeroDaProva();
   const linhas: [string, ReactNode][] = [
     ['Prova', q.escola], ['Ano', q.ano],
     ...(q.fase ? [['Fase', q.fase] as [string, ReactNode]] : []),
-    ...(q.n ? [['Questão', numeroQuestao(q)] as [string, ReactNode]] : []),
+    ...(comNumero && q.n ? [['Questão', numeroQuestao(q)] as [string, ReactNode]] : []),
     ...(q.banca && q.banca !== q.escola ? [['Banca', q.banca] as [string, ReactNode]] : []),
     // de onde é o arquivo: caderno oficial ou cópia (revisão de 19/11/2026, item 19), sem o nome de quem publicou a cópia (dono, 27/11/2026)
     ['Origem', origemDoLink(q.url, q.origem).rotulo],

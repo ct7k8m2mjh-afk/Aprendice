@@ -16,6 +16,7 @@ import { NovaPorVisita } from './ui/novaPorVisita';
 import { Simulados } from './telas/Simulados';
 import { SimuladoExec, SimuladoNovo, SimuladoConteudo } from './telas/SimuladoExec';
 import { SimuladoResultado } from './telas/SimuladoResultado';
+import { NumeroDaProva } from './logica/numeroProva';
 import { Revisao } from './telas/Revisao';
 import { RevisaoSlides } from './telas/RevisaoSlides';
 import { EssencialMateria, RevisaoEssencial } from './telas/RevisaoEssencial';
@@ -76,8 +77,9 @@ function Rotas() {
         <Route path="/simulados" element={<Simulados />} />
         <Route path="/simulados/prova/:chave" element={<SimuladoNovo />} />
         <Route path="/simulados/conteudo" element={<SimuladoConteudo />} />
-        <Route path="/simulado/agora" element={<SimuladoExec />} />
-        <Route path="/simulado/resultado/:ts" element={<SimuladoResultado />} />
+        {/* número da questão da prova só no simulado (decisão d03 do dono, 02/12/2026; logica/numeroProva.ts) */}
+        <Route path="/simulado/agora" element={<NumeroDaProva.Provider value={true}><SimuladoExec /></NumeroDaProva.Provider>} />
+        <Route path="/simulado/resultado/:ts" element={<NumeroDaProva.Provider value={true}><SimuladoResultado /></NumeroDaProva.Provider>} />
         {/* aba Hoje arquivada (dono, 29/11/2026: "esta aba é desnecessária"); o código fica em telas/Hoje.tsx e
             uma sessão já aberta ainda pode ser terminada em /hoje/sessao */}
         <Route path="/hoje" element={<Navigate to="/" replace />} />

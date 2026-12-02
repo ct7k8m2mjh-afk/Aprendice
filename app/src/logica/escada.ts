@@ -3,10 +3,12 @@
  * (`conceito`) resume o que a questão cobra e, muitas vezes, o caminho da resposta. Ele só aparece DEPOIS que o aluno
  * respondeu aquela questão; antes, o degrau mostra a fonte (prova · ano · questão), que não entrega nada.
  */
-import { numeroQuestao, type Questao } from '../dados/tipos';
+import { type Questao } from '../dados/tipos';
+import { fonteDaQuestao } from './numeroProva';
 
 export function fonteDegrau(q: Pick<Questao, 'escola' | 'ano' | 'n' | 'nq'>): string {
-  return `${q.escola} ${q.ano}${q.n ? ` · questão ${numeroQuestao(q)}` : ''}`;
+  // sem o número da questão: ele só aparece no simulado (decisão d03 do dono, 02/12/2026)
+  return fonteDaQuestao(q);
 }
 
 /** Título e linha de apoio do degrau. Respondida: o conceito (ou a fonte, se não houver) e a fonte embaixo.
