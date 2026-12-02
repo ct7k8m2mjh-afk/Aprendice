@@ -11,7 +11,6 @@ import { minutosDe, planoHoje, segPorQuestao, TEMPO_PADRAO } from '../logica/hoj
 import { progressoEscada, questoesVencidas, atividadeRecente } from '../logica/estatisticas';
 import { desempenhoPeriodo, diasDeConstancia } from '../logica/inicio';
 import { MATERIAS_ATIVAS } from '../dados/materias';
-import type { MateriaId } from '../dados/tipos';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { nomeProva } from '../ui/revisao/AgendaRevisao';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
@@ -182,7 +181,6 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
 
 
 const PERIODOS = [{ v: '7', dias: 7, nome: '7 dias' }, { v: '30', dias: 30, nome: '30 dias' }, { v: 'tudo', dias: null, nome: 'Tudo' }] as const;
-const NOME_CURTO: Partial<Record<MateriaId, string>> = { fs: 'Filosofia e Soc.' };
 const pct = (a: number, n: number) => (n ? Math.round((a / n) * 100) : 0);
 
 /** Acerto nas questões respondidas entre `ini` e `fim` (a última resposta da janela conta), em pontos percentuais. */
@@ -211,37 +209,31 @@ function DesempenhoGeral({ e }: { e: Estado }) {
   const dias = diasDeConstancia(e, agora);
   const delta = mes.n >= 10 && antes.n >= 10 ? pct(mes.a, mes.n) - pct(antes.a, antes.n) : null;
   return (
-    <section className="in2-des" aria-labelledby="in2-des-tit">
+    <section className="in2-des in2-d2" aria-labelledby="in2-des-tit">
       <div className="in2-des-cab">
-        <h2 id="in2-des-tit">Seu desempenho</h2>
+        <h2 id="in2-des-tit">Seu desempenho por matéria</h2>
         <div className="in2-per" role="group" aria-label="Período">
           {PERIODOS.map((x) => <button key={x.v} type="button" aria-pressed={x.v === per} onClick={() => setPer(x.v)}>{x.nome}</button>)}
         </div>
       </div>
-      <div className="in2-des-nums">
-        <Link to="/desempenho" className="in2-num in2-dias" aria-label={dias === 0 ? 'Dias seguidos: comece hoje a sua sequência' : `${dias} ${dias === 1 ? 'dia seguido' : 'dias seguidos'} estudando`}>
-          <span className="pilula" aria-hidden><svg viewBox="0 0 24 24"><path d="M12.6 2.2c.9 3.3-1.6 4.9-1.6 7.7 0 1.4 1 2.4 2.2 2.4 1.5 0 2.5-1.3 2.3-3.2 2 1.6 3.5 4 3.5 6.5 0 3.9-3.1 6.4-7 6.4s-7-2.5-7-6.3c0-4.7 4.6-6.6 7.6-13.5Z" /></svg><b className="num">{dias}</b></span>
-          <span className="rot" aria-hidden>{dias === 1 ? 'dia seguido' : 'dias seguidos'}</span>
-          <small aria-hidden>{dias === 0 ? 'comece hoje' : 'estudando sem parar'}</small>
+      <div className="in2-d2-nums">
+        <div><b className="num">{feitas.toLocaleString('pt-BR')}</b><span>{feitas === 1 ? 'questão feita' : 'questões feitas'}</span>{semana > 0 && <em>+{semana.toLocaleString('pt-BR')} nesta semana</em>}</div>
+        <div><b className="num">{feitas ? `${pct(acertos, feitas)}%` : '—'}</b><span>de acerto</span>{delta !== null && delta !== 0 && <em className={delta < 0 ? 'baixo' : ''}>{delta > 0 ? '+' : '−'}{Math.abs(delta)} {Math.abs(delta) === 1 ? 'ponto' : 'pontos'} no mês</em>}</div>
+        {/* dias seguidos em destaque: número dourado com o feixe de luz que passa devagar (dono, 02/12/2026) */}
+        <Link to="/revisao" className="in2-d2-dias" aria-label={dias === 0 ? 'Dias seguidos: comece hoje a sua sequência' : `${dias} ${dias === 1 ? 'dia seguido' : 'dias seguidos'} estudando`}>
+          <b className="num" aria-hidden><i>{dias} {dias === 1 ? 'dia' : 'dias'}</i></b><span aria-hidden>{dias === 0 ? 'comece hoje a sua sequência' : 'seguidos estudando'}</span>
         </Link>
-        <div className="in2-num">
-          <b className="num">{feitas.toLocaleString('pt-BR')}</b><span className="rot">{feitas === 1 ? 'questão feita' : 'questões feitas'}</span>
-          <small className={semana > 0 ? 'bom' : ''}>{semana > 0 ? `+${semana.toLocaleString('pt-BR')} nesta semana` : feitas ? 'nenhuma nesta semana' : 'responda a primeira'}</small>
-        </div>
-        <div className="in2-num">
-          <b className="num">{feitas ? `${pct(acertos, feitas)}%` : '—'}</b><span className="rot">de acerto</span>
-          <small className={delta === null || delta === 0 ? '' : delta < 0 ? 'baixo' : 'bom'}>{delta !== null && delta !== 0 ? `${delta > 0 ? '+' : '−'}${Math.abs(delta)} ${Math.abs(delta) === 1 ? 'ponto' : 'pontos'} no mês` : feitas ? 'no período escolhido' : 'sem questões ainda'}</small>
-        </div>
       </div>
-      <ul className="in2-des-mats">
+      <ul className="in2-d2-mats">
         {MATERIAS_ATIVAS.map((m) => {
           const d = porM.get(m.id);
           const v = d ? pct(d.acertos, d.resolvidas) : null;
           return (
             <li key={m.id} className={`m-${m.id}`} aria-label={`${m.nome}: ${d ? `${v}% de acerto em ${plural(d.resolvidas, 'questão', 'questões')}` : 'nenhuma questão no período'}`}>
-              <span className="nm" aria-hidden>{NOME_CURTO[m.id] || m.nome}</span><b className="num" aria-hidden>{v === null ? '—' : `${v}%`}</b>
+              <span className="nm" aria-hidden>{m.nome}</span>
               <i aria-hidden><u style={{ width: `${v || 0}%` }} /></i>
-              <small aria-hidden>{d ? plural(d.resolvidas, 'questão', 'questões') : 'nenhuma questão'}</small>
+              <b className="num" aria-hidden>{v === null ? '—' : `${v}%`}</b>
+              <small aria-hidden>{d ? plural(d.resolvidas, 'questão', 'questões') : 'nenhuma'}</small>
             </li>
           );
         })}
@@ -259,11 +251,10 @@ export function Inicio() {
   if (!todas) return <div className="conteudo"><Carregando /></div>;
   return (
     <div className="conteudo inicio-novo in2">
-      <div className="in2-fundo" aria-hidden />
+      <div className="in2-fundo" aria-hidden><i /></div>
       <ProvaEmDestaque todas={todas} e={e} />
       <RevisaoDeHoje todas={todas} e={e} />
       <DesempenhoGeral e={e} />
-      <div className="in2-nome" aria-hidden><i /></div>
     </div>
   );
 }

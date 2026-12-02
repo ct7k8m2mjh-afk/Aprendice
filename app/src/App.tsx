@@ -21,7 +21,6 @@ import { Revisao } from './telas/Revisao';
 import { RevisaoSlides } from './telas/RevisaoSlides';
 import { EssencialMateria, RevisaoEssencial } from './telas/RevisaoEssencial';
 import { RevisaoGeralTela } from './telas/RevisaoGeral';
-import { Desempenho } from './telas/Desempenho';
 import { SessaoHojeTela } from './telas/Hoje';
 import { Provas, ProvaDetalhe } from './telas/Provas';
 import { Perfil } from './telas/Perfil';
@@ -86,7 +85,8 @@ function Rotas() {
         <Route path="/hoje" element={<Navigate to="/" replace />} />
         <Route path="/hoje/sessao" element={<SessaoHojeTela />} />
         <Route path="/revisao" element={<Revisao />} />
-        <Route path="/desempenho" element={<Desempenho />} />
+        {/* a aba Desempenho saiu do site (dono, 02/12/2026): o desempenho fica no Início */}
+        <Route path="/desempenho" element={<Navigate to="/" replace />} />
         <Route path="/provas" element={<Provas />} />
         <Route path="/provas/:id" element={<ProvaDetalhe />} />
         <Route path="/perfil" element={<Perfil />} />

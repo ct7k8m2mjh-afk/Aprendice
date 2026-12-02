@@ -70,7 +70,6 @@ export function Perfil() {
       </section>
 
       <section className="secao perfil-pe">
-        <Link to="/desempenho" className="btn sec"><Icone nome="barras" /> Meu desempenho</Link>
         <Link to="/config" className="btn sec"><Icone nome="config" /> Configurações e meus dados</Link>
         <button className="btn fantasma" onClick={() => { if (pegaConta().fase === 'local') { atualiza(saiDaConta); nav('/boas-vindas'); } else void sair().then(() => nav('/boas-vindas')); }}>
           <Icone nome="sair" /> Sair da conta
