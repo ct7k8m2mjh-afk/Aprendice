@@ -22,7 +22,10 @@ cada agente pode pegar 2 lotes.
 
 Fluxo de cada lote (`sr3.py`): `lote` → professor (`.professor.json`) + aluno em 2 etapas (`.aluno-1/2.json`) →
 corretor (`.correcoes.json`, `.rejeitados.json`, `.dados.json`, `.gabarito.json`) → `aplica --seco` → professor novo
-(`.conferencia.json`) → `final` (usa o texto do professor novo onde ele reprovou) → `aplica` → `registra` → commit.
+(`.conferencia.json`) → `final` (usa o texto do professor novo onde ele reprovou) → `aplica` → `registra` → commit →
+ALUNO LEIGO (dono, 02/12; vale do lote m4 de P01.1 em diante): `sr3.py leigo <lote> 1` → `leigo-placar` → quem falhou:
+corretor + professor novo (`<lote>.leigo1.*`) → `final/aplica/registra <lote>.leigo1` → `leigo <lote> 2` (aluno leigo novo),
+até 3 tentativas.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes feitos | Corrigidas | Achados (erro/clareza) | Crítico de tela |
@@ -57,3 +60,9 @@ lateral em 390 e 1280, claro e escuro. Observação: aberta pelo endereço diret
 não aparece no site e saiu dos lotes (`sr3.py` agora ignora pendentes). Revisão, flashcards e teoria: não percorridos.
 
 ## Pendências do dono
+
+## Aluno leigo (dono, 02/12/2026)
+Por conteúdo: quantas questões o aluno leigo acertou de primeira (só com a resolução) e quantas precisaram de correção.
+
+| Conteúdo | Questões testadas | De primeira | Precisaram de correção | Sem acerto após 3 tentativas |
+|---|---|---|---|---|

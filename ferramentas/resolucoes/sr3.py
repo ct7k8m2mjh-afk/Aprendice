@@ -10,6 +10,9 @@ Antes: `cd app && python3 scripts/converte.py` (lê o banco montado em app/publi
                                                                  (questão, gabarito, print, resolução como o site mostra, fonte)
   python3 ferramentas/resolucoes/sr3.py modelo <m> <sub>         lote de conversão ao modelo de Português (02/12/2026):
                                                                  questões já revistas fora do modelo → trabalho/<m>-<sub>-mK.json
+  python3 ferramentas/resolucoes/sr3.py leigo <lote> [t]         ALUNO LEIGO, tentativa t (1 = lote inteiro; t>1 = só quem falhou):
+                                                                 <lote>.leigo<t>-resolucao.json (sem letra nem resposta) e
+                                                                 <lote>.leigo<t>-questoes.json; leigo-placar <lote> confere
   python3 ferramentas/resolucoes/sr3.py aplica <correcoes.json>  aplica no arquivo-fonte (app-atual/<m>/res ou
                                                                  app/conteudo-fonte/provas/<p>/resolucoes*.json):
       [{"id": "...", "campo": "erradas.B" | "passos.2.porque" | "armadilha" | "essencial.cuidado" | "antes.texto" ...,
@@ -366,6 +369,75 @@ def cmd_modelo(m, sub, n=15):
     print(out, len(ent), 'questões para converter ao modelo')
 
 
+_VERBO = r'(?:diz|dizem|fala|falam|afirma|afirmam|cai|caem|fica|ficam|erra|erram|serve|servem|troca|inverte|exagera|generaliza|confunde|traz|tem|têm|é|são|está|estão|junta|vale|valem|resume|sobra|sobram|resta)'
+_LETRA = [
+    re.compile(r'(?<![\wÀ-ÿ])([BCD])(?![\wÀ-ÿ])'),
+    re.compile(r'(?:(?<=\ba )|(?<=\bda )|(?<=\bna )|(?<=à )|(?<=\be )|(?<=com )|(?<=\bou )|(?<=nem )|(?<=tiva )|(?<=tivas )'
+               r'|(?<=letra )|(?<=letras )|(?<=opção )|(?<=gabarito )|(?<=, )|(?<=\( )|(?<=· ))([AE])(?![\wÀ-ÿ])'),
+    re.compile(r'(?<![\wÀ-ÿ])([AE])(?=\s*[✓✗·,.;:)]|\)| e \[\?\]| e [BCD]\b| ' + _VERBO + r'\b)'),
+    re.compile(r'(?<=\()([AE])(?=\))'),
+]
+
+
+def esconde_letra(o):
+    """Aluno leigo: some a letra da resposta (e das outras) do texto da resolução."""
+    if isinstance(o, str):
+        for rx in _LETRA:
+            o = rx.sub('[?]', o)
+        return o
+    if isinstance(o, list):
+        return [esconde_letra(x) for x in o]
+    if isinstance(o, dict):
+        return {k: esconde_letra(v) for k, v in o.items()}
+    return o
+
+
+def res_atual(e):
+    """Resolução como está agora no arquivo-fonte (depois das correções gravadas)."""
+    f = os.path.join(RAIZ, e['fonte'])
+    r = ler(f)[e.get('fonte_id', e['id'])]
+    return r['resolucao'] if 'resolucao' in r else r
+
+
+def cmd_leigo(lote, t=1):
+    """ALUNO LEIGO (dono, 02/12/2026), tentativa t: 1º a resolução como o site mostra, sem a letra e sem a resposta;
+    2º a questão. t=1: todas as questões do lote; t>1: só as que falharam na tentativa t-1 (<lote>.leigo<t-1>.json)."""
+    base = os.path.join(TRAB, lote)
+    ent = ler(base + '.json')
+    if t > 1:
+        prev = {x['id']: x for x in ler(f'{base}.leigo{t-1}.json')}
+        gab = {e['id']: e['gabarito_oficial'] for e in ent}
+        falhou = {i for i, x in prev.items() if x.get('letra') != gab.get(i) or x.get('falhou')}
+        ent = [e for e in ent if e['id'] in falhou]
+    if not ent:
+        print(lote, 'leigo', t, ': nada a refazer')
+        return
+    res, qs = [], []
+    for k, e in enumerate(ent, 1):
+        r = res_atual(e)
+        res.append({'id': e['id'], 'pegadinha': esconde_letra(r.get('armadilha')),
+                    'resolucao_passo_a_passo': [esconde_letra({k2: p.get(k2) for k2 in ('faz', 'onde', 'conta', 'porque', 'notas', 'tipo')
+                                                               if p.get(k2)}) for p in r.get('passos', [])]})
+        qs.append({x: e[x] for x in ('id', 'prova', 'texto_da_prova', 'alternativas', 'print', 'ler_o_print', 'ocr_do_print')
+                   if x in e})
+    gravar(f'{base}.leigo{t}-resolucao.json', res)
+    gravar(f'{base}.leigo{t}-questoes.json', qs)
+    print(f'{base}.leigo{t}-resolucao.json', len(res), 'questões')
+
+
+def cmd_leigo_placar(lote):
+    """Confere as respostas do aluno leigo contra o gabarito; diz quem passou e quem falhou em cada tentativa."""
+    base = os.path.join(TRAB, lote)
+    gab = {e['id']: e['gabarito_oficial'] for e in ler(base + '.json')}
+    t = 1
+    while os.path.exists(f'{base}.leigo{t}.json'):
+        xs = ler(f'{base}.leigo{t}.json')
+        ok = [x['id'] for x in xs if x.get('letra') == gab.get(x['id']) and not x.get('falhou')]
+        ko = [x['id'] for x in xs if x['id'] not in ok]
+        print(f'tentativa {t}: {len(ok)} passaram, {len(ko)} falharam', ko)
+        t += 1
+
+
 SECO = '--seco' in sys.argv
 
 if __name__ == '__main__':
@@ -378,6 +450,10 @@ if __name__ == '__main__':
         cmd_lote(a[1], a[2], int(a[3]), int(a[4]) if len(a) > 4 else 15)
     elif a[0] == 'modelo':
         cmd_modelo(a[1], a[2], int(a[3]) if len(a) > 3 else 15)
+    elif a[0] == 'leigo':
+        cmd_leigo(a[1], int(a[2]) if len(a) > 2 else 1)
+    elif a[0] == 'leigo-placar':
+        cmd_leigo_placar(a[1])
     elif a[0] == 'final':
         cmd_final(a[1])
     elif a[0] == 'registra':
