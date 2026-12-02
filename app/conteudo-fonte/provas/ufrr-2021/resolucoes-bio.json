@@ -237,32 +237,44 @@
    "passos": [
     {
      "faz": "Escreva o genótipo da mulher",
-     "conta": "O Rh− → ii rr",
-     "porque": "IA, IB e i são as versões (alelos) do gene ABO; IA e IB dominam i. R e r são os alelos do Rh: RR ou Rr = Rh+, rr = Rh−. IA_ = IAIA ou IAi; R_ = RR ou Rr. Heterozigoto = dois alelos diferentes. \"O negativo\" é o tipo citado no texto.",
+     "conta": "O Rh− = ii rr",
+     "porque": "IA, IB e i são as versões (alelos) do gene ABO; cada pessoa tem dois, um vindo de cada genitor (pai ou mãe), e esse par é o genótipo. IA e IB dominam i (escondem o i); IA com IB aparecem os dois. Por isso: tipo A = IAIA ou IAi; tipo B = IBIB ou IBi; AB = IAIB; O = ii. No Rh, R domina r: RR ou Rr = Rh+; rr = Rh−. Heterozigoto = dois alelos diferentes. \"O negativo\" é o tipo citado no texto.",
      "tipo": "localizar"
     },
     {
-     "faz": "Teste os pais da mulher (A e C)",
-     "conta": "B Rh+ × B Rh+: IBi Rr × IBi Rr → ii rr possível | A Rh+ × B Rh+: IAi Rr × IBi Rr → ii rr possível",
-     "porque": "Pais heterozigotos podem passar i e r.",
-     "tipo": "comparar"
+     "faz": "Monte o cruzamento de pais B Rh+ (A)",
+     "conta": "IBi × IBi → IBIB, IBi, iIB, ii | ii = 1/4",
+     "porque": "Pais B Rh+ podem ser heterozigotos, IBi Rr: o i e o r ficam escondidos. Cada genitor passa um dos seus dois alelos; as 4 combinações têm a mesma chance.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Junte o Rh",
+     "conta": "ii rr = 1/4 × 1/4 = 1/16",
+     "porque": "Rr × Rr dá RR, Rr, rR, rr: rr = 1/4, como no ABO. Os dois genes são independentes: multiplica-se (regra do E). A chance é maior que zero, então A é possível.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste C, mãe A Rh+ e pai B Rh+",
+     "conta": "IAi × IBi → IAIB, IAi, iIB, ii | ii = 1/4",
+     "porque": "Mãe A Rh+ pode ser IAi Rr e pai B Rh+ pode ser IBi Rr: os dois escondem i e r. Com o rr de 1/4, ii rr = 1/16 de novo: C também é possível.",
+     "tipo": "calcular"
     },
     {
      "faz": "Teste os filhos (B e D)",
-     "conta": "ii rr × IA_ R_ → IAi Rr (A Rh+) | ii rr × ii R_ → ii Rr (O Rh+)",
-     "porque": "Ela passa i e r; o pai pode passar IA ou i, e R.",
+     "conta": "ii rr × IAIA RR → IAi Rr (A Rh+) | ii rr × ii RR → ii Rr (O Rh+)",
+     "porque": "Ela passa sempre i e r. Um homem A Rh+ (como IAIA RR) passa IA e R; um homem O Rh+ (como ii RR) passa i e R. B e D são possíveis.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste E",
-     "conta": "ii rr × IAIB rr → IAi rr ou IBi rr",
-     "porque": "Ela passa i; o pai passa IA ou IB. Ninguém recebe IA e IB juntos.",
+     "conta": "ii rr × IAIB rr → IAi rr, IBi rr",
+     "porque": "Homem AB Rh− = IAIB rr. Ela passa i; ele passa IA ou IB. Nenhum filho recebe IA e IB juntos, então nenhum é AB: a E descreve algo impossível.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "AB impossível",
-     "porque": "A afirmativa incorreta é a E.",
+     "conta": "AB Rh− impossível",
+     "porque": "A pergunta pede a INCORRETA: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -274,7 +286,7 @@
     "C": "É possível, logo correta: IAi Rr × IBi Rr pode dar ii rr, com chance 1/4 × 1/4 = 1/16.",
     "D": "É possível, logo correta: com um homem O Rh+ (ii R_), os filhos podem ser ii Rr, tipo O Rh+."
    },
-   "armadilha": "Esquecer que a pergunta é a INCORRETA e marcar a primeira situação possível.",
+   "armadilha": "Achar que pais B Rh+ (ou A Rh+ e B Rh+) não podem ter uma filha O Rh− e marcar A ou C: pais heterozigotos (IBi Rr) escondem i e r e podem passá-los.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação incorreta sobre parentes e filhos de uma mulher O Rh−.",
@@ -290,14 +302,15 @@
   ],
   "quadro": [
    {
-    "linha": "mulher: ii rr"
+    "linha": "O Rh− = ii rr",
+    "nota": "a mulher"
    },
    {
-    "linha": "B Rh+ × B Rh+: IBi Rr × IBi Rr → ii rr possível | A Rh+ × B Rh+: IAi Rr × IBi Rr → ii rr possível",
+    "linha": "ii rr = 1/4 × 1/4 = 1/16",
     "nota": "A e C são possíveis"
    },
    {
-    "linha": "ii rr × IAIB rr → IAi rr ou IBi rr",
+    "linha": "ii rr × IAIB rr → IAi rr, IBi rr",
     "nota": "nunca AB: E é a incorreta"
    }
   ],
