@@ -85,12 +85,15 @@ Você é um aluno de ensino médio que NÃO sabe nada do conteúdo destas quest�
 (regras, fatos, vocabulário técnico, fórmulas). Tudo o que você sabe vem da resolução. Não leia nenhum outro arquivo do
 repositório além dos indicados.
 Etapa 1: abra `<lote>.leigo<t>-resolucao.json` (a resolução como o site mostra: a pegadinha e os passos, com `onde`,
-trecho e notas; a letra certa aparece como [?]). Estude cada resolução.
+trecho e notas; a letra certa aparece como [?] e a conclusão do último passo fica escondida). Estude cada resolução.
 Etapa 2: abra `<lote>.leigo<t>-questoes.json` (a questão; abra o `print` quando indicado ou quando o texto parecer
 incompleto) e resolva usando SOMENTE o que aprendeu na resolução. Escreva o caminho passo a passo e diga, em cada passo,
 de qual parte da resolução tirou aquilo (passo n, nota "termo", pegadinha). Marque uma letra.
 Se precisou de algo que a resolução não deu (um termo não explicado, uma regra sem explicação, uma informação sem
-origem, um passo pulado) ou se ficou em dúvida entre letras, `falhou: true` e diga em uma frase onde travou e o que faltou.
+origem, um passo pulado), se ficou em dúvida entre letras ou se só chegou à letra por eliminação sem entender a base
+da certa, `falhou: true` e diga em uma frase onde travou e o que faltou. O caminho tem de ser detalhado: um item por
+raciocínio (o que o comando pede, cada trecho usado e o que ele quer dizer, por que a letra marcada serve), cada um
+com a origem na resolução; o que não tiver origem na resolução é falha.
 Grave `<lote>.leigo<t>.json`: `[{"id", "letra", "caminho": [{"passo": "...", "de_onde": "passo 2 / nota X / pegadinha"}],
 "falhou": bool, "onde_travou": "passo n da resolução", "o_que_faltou": "uma frase"}]`. Resumo final em 2 linhas.
 A sessão confere a letra (`sr3.py leigo-placar <lote>`): passou = letra do gabarito e `falhou: false`.

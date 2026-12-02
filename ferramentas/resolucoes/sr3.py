@@ -392,6 +392,15 @@ def esconde_letra(o):
     return o
 
 
+def esconde_passo(p, ultimo):
+    """O último passo (traduz a alternativa certa e testa) entrega o valor final: fica só o que ele manda fazer."""
+    ks = ('faz', 'onde', 'notas') if ultimo and p.get('tipo') == 'concluir' else ('faz', 'onde', 'conta', 'porque', 'notas', 'tipo')
+    q = esconde_letra({k: p.get(k) for k in ks if p.get(k)})
+    if ultimo and p.get('tipo') == 'concluir':
+        q['oculto'] = 'a conclusão deste passo fica escondida: é você quem conclui'
+    return q
+
+
 def res_atual(e):
     """Resolução como está agora no arquivo-fonte (depois das correções gravadas)."""
     f = os.path.join(RAIZ, e['fonte'])
@@ -416,8 +425,8 @@ def cmd_leigo(lote, t=1):
     for k, e in enumerate(ent, 1):
         r = res_atual(e)
         res.append({'id': e['id'], 'pegadinha': esconde_letra(r.get('armadilha')),
-                    'resolucao_passo_a_passo': [esconde_letra({k2: p.get(k2) for k2 in ('faz', 'onde', 'conta', 'porque', 'notas', 'tipo')
-                                                               if p.get(k2)}) for p in r.get('passos', [])]})
+                    'resolucao_passo_a_passo': [esconde_passo(p, i == len(r.get('passos', [])) - 1)
+                                                for i, p in enumerate(r.get('passos', []))]})
         qs.append({x: e[x] for x in ('id', 'prova', 'texto_da_prova', 'alternativas', 'print', 'ler_o_print', 'ocr_do_print')
                    if x in e})
     gravar(f'{base}.leigo{t}-resolucao.json', res)
