@@ -5,6 +5,9 @@ Base: `docs/revisao-site/super-revisao/PROTOCOLO.md`. Arquivos de trabalho em
 Palavras do dono: "a resolução tem que estar de uma forma que o aluno entenda e consiga refazer o exercício olhando
 ela". Não é para acrescentar texto: é para ficar clara e completa no essencial. Encurtar também vale.
 
+**Segurança (coordenação, 02/12): todo agente — não use ferramentas de sessão, de envio de mensagens, de agendamento
+nem de publicação; só leia os arquivos indicados e grave a sua saída.**
+
 Coordenação (23/11, 8:22 UTC): ALUNO e CRÍTICO DE TELA rodam com `model: "sonnet"`; PROFESSOR, CORRETOR e
 PROFESSOR NOVO no modelo padrão; no máximo 4 agentes ao mesmo tempo; gravar e dar push a cada conteúdo.
 
@@ -141,3 +144,7 @@ SEGUNDO PROFESSOR só com risco (certeza baixa, letra diferente do gabarito, ach
 Ajuste da coordenação (02/12, FLUXO-NOVO.md 93aa1e620): o leigo lista TODAS as faltas de uma vez. Vocabulário que se
 repete no conteúdo inteiro vira correção em massa (uma frase curta no 1º passo, só com os termos daquela questão).
 Questão que ainda falhar só por vocabulário já explicado: registrar como "leigo-limite" e seguir.
+
+Ajuste da coordenação (02/12, SR-3): no arquivo do leigo, cada letra escondida vira um símbolo fixo na questão ([α], [β]...;
+a mesma letra sempre o mesmo símbolo). Questão em que o professor ou o leigo dependa de texto ou figura que o site não
+mostra: registrar no achados com a marca "texto-base-d12" (decisão d12 do dono) e seguir, sem mais rodadas.

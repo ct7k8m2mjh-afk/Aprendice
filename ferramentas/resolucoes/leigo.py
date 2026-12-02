@@ -145,7 +145,7 @@ def cmd_registra(m, lotes):
         sub = lt.split('-')[1]
         gab = {e['id']: e['gabarito_oficial'] for e in ler(lt + '.json', [])}
         tent = {}
-        for t in (1, 2, 3, 4):
+        for t in (1, 2, 3, 4, 5, 6):
             for x in ler(f'{lt}.leigo{t}.json', []) or []:
                 bom = (x.get('letra') or '').strip().upper()[:1] == gab.get(x['id']) and not x.get('falhou')
                 tent.setdefault(x['id'], []).append((t, bom, x))

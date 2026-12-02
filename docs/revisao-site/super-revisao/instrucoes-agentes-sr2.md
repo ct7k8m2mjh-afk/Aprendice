@@ -22,6 +22,9 @@ refazer (glicose, piruvato, molécula, mol...) é explicado em poucas palavras n
 mostra o desenho/esquema sem dizer o que é falhou: cada etapa diz o que acontece. Conta citada na explicação vai como na
 conta, fração a/b. Continua curto: a explicação entra no lugar certo do passo, não como texto a mais.
 
+**Todos os agentes (coordenação, 02/12):** não use ferramentas de sessão, de envio de mensagens, de agendamento nem de
+publicação; só leia os arquivos indicados e grave a sua saída.
+
 **Fluxo novo (dono, 02/12/2026; `FLUXO-NOVO.md`), valendo a partir de B06.2:** antes de cada conteúdo,
 `python3 ferramentas/super-revisao/checa.py bio <sub> docs/revisao-site/super-revisao/trabalho/bio-<sub>.checa.json`;
 os avisos das questões do lote vão para o professor (confirma ou descarta). O ALUNO comum (2 etapas) sai. Professor e

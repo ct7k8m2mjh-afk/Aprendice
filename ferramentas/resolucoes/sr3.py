@@ -294,6 +294,11 @@ def cmd_registra(lote):
         out.append({'id': c['id'], 'sub': sub, 'papel': c.get('papel', 'professor'), 'campo': c['campo'],
                     'problema': c.get('motivo', ''), 'correcao': c['novo'] if isinstance(c['novo'], str) else 'lista nova',
                     'status': 'corrigido' if k.get('ok', True) else 'refeito na conferência'})
+    for k in conf.values():
+        if k.get('fora_das_correcoes') and k.get('como_deve_ficar'):
+            out.append({'id': k['id'], 'sub': sub, 'papel': 'professor-novo', 'campo': k['campo'],
+                        'problema': k.get('problema', ''), 'correcao': k['como_deve_ficar'] if isinstance(k['como_deve_ficar'], str) else 'lista nova',
+                        'status': 'corrigido'})
     for r in ler(base + '.rejeitados.json', []):
         out.append({'id': r.get('id', ''), 'sub': sub, 'papel': r.get('papel', ''), 'campo': r.get('campo', ''),
                     'problema': r.get('apontamento', r.get('problema', '')), 'correcao': r.get('motivo', r.get('porque', '')),
@@ -330,6 +335,22 @@ def cmd_final(lote):
             c = dict(c, novo=k['como_deve_ficar'], motivo=c.get('motivo', '') + ' (texto do professor novo)')
             troc += 1
         out.append(c)
+    # o professor novo também pode propor correção fora da lista (`fora_das_correcoes`): entra com o valor atual como `antes`
+    lote_ent = {e['id']: e for e in ler(base.split('.leigo')[0] + '.json', [])}
+    for k in conf.values():
+        if k.get('fora_das_correcoes') and k.get('como_deve_ficar') and k['id'] in lote_ent:
+            e = lote_ent[k['id']]
+            pai, ch = caminho(res_atual(e), k['campo'])
+            c = {'id': k['id'], 'fonte': e['fonte'], 'campo': k['campo'], 'novo': k['como_deve_ficar'],
+                 'motivo': k.get('problema', ''), 'papel': 'professor-novo'}
+            if 'fonte_id' in e:
+                c['fonte_id'] = e['fonte_id']
+            try:
+                c['antes'] = pai[ch]
+            except (KeyError, IndexError, TypeError):
+                pass
+            out.append(c)
+            troc += 1
     gravar(base + '.final.json', out)
     print(lote, len(out), 'correções finais;', troc, 'com o texto do professor novo')
 
@@ -391,11 +412,25 @@ _LETRA = [
 ]
 
 
+_APELIDO = {}
+
+
+def apelidos(qid):
+    """Cada letra vira um símbolo fixo dentro da questão (sorteio pelo id): o leigo liga o passo à alternativa pelo
+    conteúdo, sem saber a letra."""
+    import random
+    sim = ['[α]', '[β]', '[γ]', '[δ]', '[ε]']
+    random.Random(qid).shuffle(sim)
+    _APELIDO.clear()
+    _APELIDO.update(dict(zip('ABCDE', sim)))
+
+
 def esconde_letra(o):
     """Aluno leigo: some a letra da resposta (e das outras) do texto da resolução."""
     if isinstance(o, str):
         for rx in _LETRA:
-            o = rx.sub('[?]', o)
+            o = rx.sub(lambda m: m.group(0)[:m.start(1) - m.start(0)] + _APELIDO.get(m.group(1), '[?]')
+                       + m.group(0)[m.end(1) - m.start(0):], o)
         return o
     if isinstance(o, list):
         return [esconde_letra(x) for x in o]
@@ -442,6 +477,7 @@ def cmd_leigo(lote, t=1):
     res, qs = [], []
     for k, e in enumerate(ent, 1):
         r = res_atual(e)
+        apelidos(e['id'])
         res.append({'id': e['id'], 'pegadinha': esconde_letra(r.get('armadilha')),
                     'resolucao_passo_a_passo': [esconde_passo(p, i == len(r.get('passos', [])) - 1)
                                                 for i, p in enumerate(r.get('passos', []))]})

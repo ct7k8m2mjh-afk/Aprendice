@@ -85,7 +85,8 @@ Você é um aluno de ensino médio que NÃO sabe nada do conteúdo destas quest�
 (regras, fatos, vocabulário técnico, fórmulas). Tudo o que você sabe vem da resolução. Não leia nenhum outro arquivo do
 repositório além dos indicados.
 Etapa 1: abra `<lote>.leigo<t>-resolucao.json` (a resolução como o site mostra: a pegadinha e os passos, com `onde`,
-trecho e notas; a letra certa aparece como [?] e a conclusão do último passo fica escondida). Estude cada resolução.
+trecho e notas; cada letra aparece como um símbolo fixo — [α], [β]... — sorteado por questão, e a conclusão do último passo fica
+escondida; ligue cada símbolo à alternativa pelo conteúdo). Estude cada resolução.
 Etapa 2: abra `<lote>.leigo<t>-questoes.json` (a questão; abra o `print` quando indicado ou quando o texto parecer
 incompleto) e resolva usando SOMENTE o que aprendeu na resolução. Escreva o caminho passo a passo e diga, em cada passo,
 de qual parte da resolução tirou aquilo (passo n, nota "termo", pegadinha). Marque uma letra.
@@ -101,7 +102,9 @@ mesmo que você consiga seguir adiante (coordenação, 02/12).
 Grave `<lote>.leigo<t>.json`: `[{"id", "letra", "caminho": [{"passo": "...", "de_onde": "passo 2 / nota X / pegadinha"}],
 "falhou": bool, "onde_travou": "passo n da resolução", "o_que_faltou": "uma frase", "faltas": ["tudo o que a
 resolução supõe e não explica"]}]`. Vocabulário que se repete no conteúdo vira correção em massa (frase curta no 1º passo,
-só com os termos daquela questão); questão que ainda falhar só por vocabulário já explicado: "leigo-limite", e segue. Resumo final em 2 linhas.
+só com os termos daquela questão); questão que ainda falhar só por vocabulário já explicado: "leigo-limite", e segue. Questão que depende de texto que o
+site não mostra (outra questão da prova, a obra inteira, texto colado em alternativa): marca "texto-base-d12" no
+`<m>-achados.jsonl`, sem rodadas extras (coordenação, 02/12). Resumo final em 2 linhas.
 A sessão confere a letra (`sr3.py leigo-placar <lote>`): passou = letra do gabarito e `falhou: false`.
 Quando falhar: um CORRETOR põe no arquivo-fonte exatamente o que faltou, no passo certo, sem encher
 (`<lote>.leigo<t>.correcoes.json`, papel "aluno-leigo", motivo "travou no passo n: faltou ..."); um PROFESSOR NOVO

@@ -30,6 +30,7 @@ que o converte.py aplica por cima da resolução antiga.
 import glob
 import json
 import os
+import random
 import re
 import sys
 
@@ -296,7 +297,12 @@ def cmd_leigo(lote, so=None):
         r = res_atual(qid, m)
         g = gab[qid]
         letra = re.compile(r'\b(alternativas?|letras?|op[çc][ãa]o)\s+([A-E])\b', re.I)
-        esc = lambda t: letra.sub(lambda x: x.group(1) + ' ???', str(t or ''))
+        # coordenação (02/12): cada letra escondida vira um símbolo fixo na questão ([α], [β]...): a mesma letra
+        # sempre o mesmo símbolo, letras diferentes símbolos diferentes; a ordem é sorteada para não entregar a letra
+        simb = ['[α]', '[β]', '[γ]', '[δ]', '[ε]']
+        random.Random(qid + lote).shuffle(simb)
+        mapa = dict(zip('ABCDE', simb))
+        esc = lambda t: letra.sub(lambda x: x.group(1) + ' ' + mapa[x.group(2).upper()], str(t or ''))
         # o valor final: o texto da resposta depois de "Alternativa X —"
         final = re.sub(r'^\s*Alternativa\s+[A-E]\s*[—:-]\s*', '', str(r.get('resposta', ''))).strip(' .')
         def tira(t):
