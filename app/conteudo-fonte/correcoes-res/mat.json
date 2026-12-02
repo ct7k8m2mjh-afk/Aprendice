@@ -5117,7 +5117,7 @@
    {
     "faz": "Calcule o salário final",
     "conta": "x × (1 + 300/100) → x × 4 = 4x",
-    "porque": "Chame o salário inicial de x. Aumentar 300% é somar 3x ao próprio x: o salário vira 4x, não 3x.",
+    "porque": "Chame o salário inicial de x. No fator 1 + 300/100 = 4, o 1 é o salário que já tinha e o 3 é o aumento de 300%: o salário vira 4x, não 3x.",
     "tipo": "calcular"
    },
    {
@@ -5134,8 +5134,8 @@
    },
    {
     "faz": "Transforme em porcentagem e conclua",
-    "conta": "2 − 1 = 1 → 100% → alternativa B",
-    "porque": "O que passa de 1 é o ganho: mais um salário inteiro, ou seja, 100%.",
+    "conta": "2 − 1 = 1 → 1 × 100% = 100% → alternativa B",
+    "porque": "No fator 2, o 1 é o poder de compra que já tinha (como no passo 1); só o que passa de 1 é ganho: um salário inteiro a mais = 100%, não 200%.",
     "tipo": "concluir"
    }
   ],
@@ -5366,6 +5366,834 @@
    "pede": "O consumo de água e o desconto aproximado em reais da conta de fevereiro de 2014.",
    "chave": "Os R$ 30,00 são 70 % do valor cheio: C = 30 ÷ 0,70 ≈ 42,85; o desconto é 42,85 − 30,00 = 12,85.",
    "cuidado": "Os R$ 30,00 já têm o desconto. Entregar 42,85 (valor cheio) como desconto é a alternativa E."
+  }
+ },
+ "547a29b9": {
+  "antes": {
+   "texto": "Quando um total se divide em duas partes, a variação do total depende das variações das duas partes. Cada variação entra como fator: subir 5 % é multiplicar por 1,05, cair 4 % é multiplicar por 0,96 e subir 2 % é multiplicar por 1,02. O ano de partida de todos esses fatores é 2024, por isso a conta começa voltando o número de 2025 para 2024. Uma letra para o que falta, as matrículas do EM em 2024, resolve o resto.",
+   "formulas": [
+    "valor de 2025 = valor de 2024 × fator",
+    "valor de 2024 = valor de 2025 ÷ fator",
+    "(EF 2024 + EM 2024) × 1,02 = EF 2025 + EM 2025"
+   ],
+   "simbolos": [
+    [
+     "EF",
+     "Ensino Fundamental"
+    ],
+    [
+     "EM",
+     "Ensino Médio"
+    ],
+    [
+     "m",
+     "letra escolhida para as matrículas no EM em 2024"
+    ],
+    [
+     "%",
+     "por cento: quantos de cada 100; 4 % = 0,04"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Volte o EF de 2025 para 2024",
+    "conta": "EF 2024 × 1,05 = 420 → EF 2024 = 420/1,05 = 400",
+    "porque": "O EF aumentou 5%: o número de 2024 vezes 1,05 dá os 420 de 2025. Para voltar, divide-se por 1,05.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Dê nome ao EM de 2024 e escreva o de 2025",
+    "conta": "EM 2024 = m        EM 2025 = 0,96 × m",
+    "porque": "O EM diminuiu 4 %, então sobra 100 % − 4 % = 96 % do número de 2024. Esse 0,96m é exatamente o valor que a questão pede no fim.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Escreva o total dos dois anos com o aumento de 2 %",
+    "conta": "(400 + m) × 1,02 = 420 + 0,96m",
+    "porque": "O total de 2024 é EF + EM = 400 + m. Esse total cresceu 2 %, logo é multiplicado por 1,02, e o resultado tem de ser igual ao total de 2025, que é 420 + 0,96m.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva a equação",
+    "conta": "408 + 1,02m = 420 + 0,96m  →  1,02m − 0,96m = 420 − 408  →  0,06m = 12  →  m = 200",
+    "porque": "Distribua o 1,02 (1,02 × 400 = 408), junte os termos com m de um lado e os números do outro; 12/0,06 = 200: havia 200 matrículas no EM em 2024.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Responda sobre 2025, que é o ano pedido",
+    "conta": "0,96 × 200 = 192",
+    "porque": "O m encontrado é de 2024. A pergunta é sobre 2025, então aplica-se a queda de 4 %: 0,96 × 200 = 192 alunos.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — 192 alunos matriculados no Ensino Médio em 2025",
+  "checagem": "Monte os dois totais e veja se o crescimento é de 2 %: total de 2024 = 400 + 200 = 600 e total de 2025 = 420 + 192 = 612, com 612 ÷ 600 = 1,02, exatamente o aumento do enunciado. As partes também batem: 400 × 1,05 = 420 e 200 × 0,96 = 192.",
+  "erradas": {
+   "A": "288 sai de aplicar o aumento de 2% só no EF: 408 + m = 420 + 0,96m dá m = 300 e 0,96 × 300 = 288. Mas o total iria de 700 para 708, não para 714 (2% a mais).",
+   "B": "336 = 0,96 × 350 daria 350 alunos no EM em 2024. Então 1,02 × (400 + 350) = 765, mas 420 + 336 = 756.",
+   "C": "240 = 0,96 × 250 daria 250 alunos no EM em 2024. Então 1,02 × (400 + 250) = 663, mas 420 + 240 = 660.",
+   "E": "144 = 0,96 × 150 daria 150 alunos no EM em 2024. Então 1,02 × (400 + 150) = 561, mas 420 + 144 = 564."
+  },
+  "armadilha": "Aplicar o 2% só no EF: ele vale para o total EF + EM de 2024. E, no fim, entregar o m de 2024 em vez do EM de 2025.",
+  "essencial": {
+   "pede": "O número de matrículas no Ensino Médio em 2025.",
+   "chave": "Volte o EF para 2024 (400) e monte (400 + m) × 1,02 = 420 + 0,96m; m = 200 e o EM de 2025 é 0,96 × 200.",
+   "cuidado": "O 2 % vale para o total EF + EM, e o m = 200 é de 2024. O pedido é 2025, aplique a queda de 4 %."
+  }
+ },
+ "P35b5cc1": {
+  "antes": {
+   "texto": "Per capita quer dizer por pessoa: você pega o total e divide pelo número de gente. Aqui há duas coisas mudando ao mesmo tempo entre 1998 e 2013 — o bolo (o PIB mundial) e a quantidade de pessoas — e ainda uma terceira, a fatia desse bolo que vai para os 20 % mais pobres, que caiu de 1,3 % para 1 %. Por isso não dá para responder olhando só o crescimento do PIB. O caminho é calcular quanto cada pessoa pobre consumia em 1998, quanto consumia em 2013, e só então dividir um valor pelo outro.",
+   "formulas": [
+    "consumo do grupo = porcentagem ÷ 100 × PIB",
+    "pessoas do grupo = 0,20 × população total",
+    "consumo per capita = consumo do grupo ÷ pessoas do grupo"
+   ],
+   "simbolos": [
+    [
+     "PIB",
+     "Produto Interno Bruto — o valor de tudo o que foi produzido no período; aqui, o bolo mundial"
+    ],
+    [
+     "per capita",
+     "por cabeça, isto é, dividido pelo número de pessoas"
+    ],
+    [
+     "10⁹",
+     "1 seguido de nove zeros, ou seja 1 bilhão"
+    ],
+    [
+     "10¹³",
+     "1 seguido de treze zeros, ou seja 10 trilhões"
+    ],
+    [
+     "US$",
+     "dólar dos Estados Unidos, a moeda em que o PIB está escrito"
+    ]
+   ]
+  },
+  "pista": "Monte quatro números antes de comparar qualquer coisa: quanto dinheiro os 20 % mais pobres consumiram em 1998, quantas pessoas eram esses 20 % em 1998, e as mesmas duas coisas em 2013. Divida dinheiro por pessoas em cada ano e só no fim divida o resultado de 2013 pelo de 1998.",
+  "passos": [
+   {
+    "faz": "Ache quanto os mais pobres consumiram em 1998",
+    "conta": "1,3 % de 3,2 × 10¹³ = 0,013 × 3,2 × 10¹³ = 4,16 × 10¹¹ US$",
+    "porque": "Tirar 1,3 % de um valor é multiplicá-lo por 1,3/100 = 0,013. O texto diz que era essa a fatia do PIB consumida pelos 20 % mais pobres em 1998.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte quantas pessoas eram os 20 % mais pobres em 1998",
+    "conta": "0,20 × 6 × 10⁹ = 1,2 × 10⁹ pessoas",
+    "porque": "20 % de um total é o total multiplicado por 0,20. A população mundial de 1998 está na primeira linha da tabela.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida para achar o consumo por pessoa em 1998",
+    "conta": "4,16 × 10¹¹/(1,2 × 10⁹) ≈ 346,67 US$ por pessoa",
+    "porque": "Esse é o significado de per capita: o dinheiro do grupo repartido igualmente entre as pessoas do grupo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Repita as três contas para 2013",
+    "conta": "0,01 × 7,8 × 10¹³ = 7,8 × 10¹¹ | 0,20 × 7,3 × 10⁹ = 1,46 × 10⁹ | 7,8 × 10¹¹/(1,46 × 10⁹) ≈ 534,25 US$ por pessoa",
+    "porque": "Em 2013 a fatia caiu para 1 % (ou seja, 0,01) e tanto o PIB quanto a população mudaram; por isso as três contas precisam ser refeitas com os números novos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Compare os dois valores por pessoa",
+    "conta": "534,25/346,67 ≈ 1,541 → 1,541 − 1 = 0,541 → 54,1 %",
+    "porque": "Dividir o valor novo pelo antigo mostra quantas vezes ele ficou maior. Como deu 1,541 vez, o aumento é de 0,541, isto é, 54,1 % — que cai entre 50 % e 60 %.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — o aumento foi de cerca de 54 %, portanto esteve entre 50 % e 60 %",
+  "checagem": "Refaça por fatores, sem calcular nenhum valor por pessoa. O PIB ficou 7,8 ÷ 3,2 = 2,4375 vez maior. A fatia dos mais pobres virou 1 ÷ 1,3 ≈ 0,769 do que era. A população ficou 7,3 ÷ 6 ≈ 1,2167 vez maior, e população está dividindo. Juntando: 2,4375 × 0,769 ÷ 1,2167 ≈ 1,54 — o mesmo 54 % por um caminho totalmente diferente.",
+  "erradas": {
+   "A": "70% a 80% sai de descontar a população só do aumento: o consumo do grupo cresceu 7,8 × 10¹¹/(4,16 × 10¹¹) = 1,875, alta de 87,5%, e 87,5% × 6/7,3 ≈ 72%. O desconto vale para o fator inteiro: 1,875 × 6/7,3 ≈ 1,541, alta de 54%.",
+   "B": "60% a 70% sai de subtrair porcentagens: o consumo do grupo cresceu 87,5% (7,8 × 10¹¹/(4,16 × 10¹¹) = 1,875) e a população 7,3/6 − 1 ≈ 21,7%, e 87,5 − 21,7 ≈ 65,8%. Por pessoa se divide: 1,875/1,2167 ≈ 1,541, alta de 54%.",
+   "C": "80% a 90% sai de comparar só o dinheiro consumido e esquecer que a população cresceu: 7,8 × 10¹¹/(4,16 × 10¹¹) = 1,875, alta de 87,5%. Isso é o crescimento do consumo do grupo, não do consumo por pessoa.",
+   "E": "90% a 100% não confere: mesmo esquecendo as fatias e calculando o PIB por pessoa do mundo inteiro, (7,8 × 10¹³/(7,3 × 10⁹))/(3,2 × 10¹³/(6 × 10⁹)) ≈ 2,0, alta de cerca de 100%. Com a queda da fatia de 1,3% para 1%, o certo é 1,541, alta de 54%."
+  },
+  "armadilha": "Usar os 144% do enunciado: são o crescimento do PIB inteiro. A pergunta é o consumo por pessoa dos 20% mais pobres, que desconta a queda da fatia (de 1,3% para 1%) e o aumento da população.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "O aumento do consumo por pessoa dos 20 % mais pobres de 1998 a 2013, em faixa percentual.",
+   "chave": "Calcule o consumo por pessoa do grupo nos dois anos e divida: 534,25 ÷ 346,67 ≈ 1,541, aumento de 54,1 %.",
+   "cuidado": "Os 144 % de crescimento do PIB são desvio: desconte a queda da fatia (1,3 % para 1 %) e o aumento da população."
+  }
+ },
+ "2a59a500": {
+  "antes": {
+   "texto": "Salário médio é a folha de pagamento inteira dividida pelo número de empregados. Quando a loja tem dois grupos com salários diferentes, cada grupo pesa na média conforme o tanto de gente que ele tem. Aqui 25 % dos empregados são estoquistas e 75 % são vendedores, e o estoquista ganha menos. Por isso o aumento do vendedor, mesmo sendo menor em porcentagem, manda mais no resultado: ele atinge mais gente e salários maiores.",
+   "formulas": [
+    "média ponderada = (peso₁ × valor₁) + (peso₂ × valor₂), com peso₁ + peso₂ = 1",
+    "aumentar p por cento = multiplicar por (1 + p ÷ 100)",
+    "variação = (valor novo ÷ valor antigo) − 1"
+   ],
+   "simbolos": [
+    [
+     "s",
+     "o salário de um vendedor; uma letra para o valor que a questão não deu"
+    ],
+    [
+     "25 %",
+     "vinte e cinco por cento, isto é, 25 ÷ 100 = 0,25 do total de empregados"
+    ],
+    [
+     "× 1,20",
+     "fator de aumento de 20 %: multiplicar por 1,20 já inclui o aumento"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escreva os dois salários em função de s",
+    "conta": "vendedor = s ; estoquista = 75 % de s = 0,75 × s = 0,75s",
+    "porque": "O enunciado diz que o salário do estoquista corresponde a 75 % do salário de um vendedor. Chamando o do vendedor de s, o do estoquista fica amarrado a ele e sobra uma única letra na conta.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule o salário médio antes dos aumentos",
+    "conta": "média antes = 0,25 × 0,75s + 0,75 × s = 0,1875s + 0,75s = 0,9375s",
+    "porque": "Média ponderada: cada grupo entra com o peso da sua fatia de gente. Como 25 % ganham 0,75s e 75 % ganham s, a média fica entre 0,75s e s, mais perto de s porque os vendedores são maioria.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Aplique cada aumento no salário certo",
+    "conta": "estoquista: 0,75s × 1,20 = 0,90s ; vendedor: s × 1,10 = 1,10s",
+    "porque": "Aumentar 20 % é multiplicar por 1,20; aumentar 10 % é multiplicar por 1,10. O aumento de 20 % é o do estoquista, que parte de um salário menor.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule o salário médio depois dos aumentos",
+    "conta": "média depois = 0,25 × 0,90s + 0,75 × 1,10s = 0,225s + 0,825s = 1,05s",
+    "porque": "Os pesos 0,25 e 0,75 não mudaram, porque ninguém foi contratado nem demitido. O que mudou foram os dois salários.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Compare as duas médias",
+    "conta": "1,05s/0,9375s = 1,12 → 1,12 − 1 = 0,12 = 12 %",
+    "porque": "Dividir o novo pelo antigo diz quantas vezes o salário médio ficou maior. O s desaparece na divisão, o que mostra que a resposta não depende do valor do salário. Dar 1,12 significa 112 % do que era, ou seja, 12 % de aumento.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — o salário médio aumenta 12 % (passa a ser 1,12 vez o que era antes).",
+  "checagem": "Troque as porcentagens por gente de verdade: 4 empregados, sendo 1 estoquista e 3 vendedores; o vendedor ganha R$ 100,00 e o estoquista R$ 75,00. Folha antes: 75 + 3 × 100 = R$ 375,00. Depois dos aumentos: 75 × 1,20 = 90 e 100 × 1,10 = 110, então 90 + 3 × 110 = R$ 420,00. E 420 ÷ 375 = 1,12, o mesmo 12 % por um caminho só com números inteiros.",
+  "erradas": {
+   "A": "13 % sai de inverter a frase do enunciado e ler que o VENDEDOR ganha 75 % do estoquista. Nesse caso média antes = 0,25 × s + 0,75 × 0,75s = 0,8125s e média depois = 0,25 × 1,20s + 0,75 × 0,75s × 1,10 = 0,91875s, com 0,91875/0,8125 = 1,1308, que arredonda para 13 %. O enunciado amarra o estoquista ao vendedor, não o contrário.",
+   "C": "15 % é a média simples dos dois aumentos: (20 % + 10 %)/2 = 15 %. Isso só valeria se os dois grupos tivessem o mesmo tamanho e o mesmo salário. Aqui os estoquistas são apenas um quarto da turma e ainda ganham menos, então o 20 % deles pesa pouco.",
+   "D": "14 % sai de fazer média simples dos dois salários, ignorando os pesos 25 % e 75 %: média antes = (0,75s + s)/2 = 0,875s e média depois = (0,90s + 1,10s)/2 = 1,00s, com 1,00/0,875 = 1,1428, que arredonda para 14 %. Média de salário de loja é ponderada pela quantidade de gente em cada cargo.",
+   "E": "11 % sai de somar as contribuições, 0,25 × 0,75 × 20 % + 0,75 × 10 % = 11,25 %, que é o aumento medido sobre o salário s do vendedor. O aumento se mede sobre a média antiga, 0,9375s: 0,1125s/0,9375s = 0,12 = 12 %."
+  },
+  "armadilha": "Fazer a média simples dos aumentos, (20% + 10%)/2 = 15%: os estoquistas são só 25% dos empregados e ganham menos, então o aumento de 20% deles pesa pouco; comparando as médias, 1,05s/0,9375s = 1,12, alta de 12%.",
+  "essencial": {
+   "pede": "O aumento percentual do salário médio da loja após aumentos de 20 % e 10 %.",
+   "chave": "Média ponderada com pesos 0,25 e 0,75: antes 0,9375s, depois 1,05s; 1,05 ÷ 0,9375 = 1,12.",
+   "cuidado": "Pesar só pelo número de pessoas dá 12,5 %; o peso certo é a fatia na folha (20 % e 80 %). Média simples dá 15 %."
+  }
+ },
+ "E16dfc4d": {
+  "enun": "Pedro possui R$ 80.000,00, valor exato para a compra de um carro à vista. A concessionária que vende o carro também oferece o seguinte plano de pagamento, a prazo: entrada de R$ 50.000,00 no ato da compra e retirada do carro, R$ 16.000,00 após um mês da retirada do carro e R$ 15.000,00 após dois meses da retirada do carro. Os R$ 80.000,00 de Pedro estão aplicados em um investimento que rende 1% ao mês, com data de aniversário da aplicação no mesmo dia em que ele pretende comprar o carro. Tal investimento permite retiradas de quaisquer valores a qualquer momento. Se Pedro optar pelo pagamento a prazo, deixando sempre o máximo possível do seu dinheiro na aplicação financeira, ele",
+  "alts": {
+   "A": "perderá exatamente R$ 397,00 em relação ao valor à vista.",
+   "B": "perderá exatamente R$ 557,00 em relação ao valor à vista.",
+   "C": "perderá exatamente R$ 608,00 em relação ao valor à vista.",
+   "D": "ganhará exatamente R$ 557,00 em relação ao valor à vista.",
+   "E": "ganhará exatamente R$ 608,00 em relação ao valor à vista."
+  },
+  "figura": false,
+  "antes": {
+   "texto": "Render 1 % ao mês quer dizer que, a cada mês, o saldo é multiplicado por 1,01. O 1 é o dinheiro que já estava lá e o 0,01 é o 1 % de rendimento (1 % é 1 em cada 100, ou seja, 0,01). O ponto central da questão é que o rendimento de cada mês só incide sobre o que ainda está dentro da aplicação: o dinheiro que sai para pagar uma parcela para de render no instante em que sai. 'Deixando sempre o máximo possível aplicado' significa que ele só tira da aplicação o valor exato de cada pagamento, no dia de cada pagamento. No fim, compare: à vista ele gasta 80 000 reais e fica com saldo zero; a prazo, veja se o saldo dá ou não para a última parcela.",
+   "formulas": [
+    "saldo depois de um mês = saldo × 1,01",
+    "1 % de um valor = valor × 0,01",
+    "aumentar 1 % = multiplicar por 1,01"
+   ],
+   "simbolos": [
+    [
+     "%",
+     "por cento: 1 % é 1 em cada 100, ou seja, 0,01"
+    ],
+    [
+     "1,01",
+     "o fator que já junta tudo: 1 (o próprio dinheiro) + 0,01 (o rendimento de 1 %)"
+    ],
+    [
+     "à vista",
+     "pagar o preço todo de uma vez, hoje"
+    ],
+    [
+     "a prazo",
+     "pagar em parcelas espalhadas pelos meses seguintes"
+    ],
+    [
+     "ao mês",
+     "o rendimento se repete a cada mês, sempre sobre o saldo daquele momento"
+    ]
+   ]
+  },
+  "pista": "Não compare os totais direto. Acompanhe só o saldo da aplicação, linha por linha: quanto sobra depois da entrada, quanto esse resto vira depois de um mês, quanto sobra depois da primeira parcela, quanto isso vira no mês seguinte. A resposta é a diferença entre esse último saldo e os 15 000 reais da parcela final.",
+  "passos": [
+   {
+    "faz": "Veja quanto fica aplicado depois da entrada",
+    "conta": "80 000 − 50 000 = 30 000",
+    "porque": "A entrada é paga no ato da compra, antes de qualquer rendimento. Então, no primeiro dia, saem 50 000 reais da aplicação e sobram 30 000 rendendo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Renda o primeiro mês",
+    "conta": "30 000 × 1,01 = 30 300",
+    "porque": "Um mês depois, o saldo cresce 1 %: 1 % de 30 000 é 300 reais, que somados dão 30 300. Multiplicar por 1,01 faz as duas coisas (guardar o valor e somar o rendimento) de uma vez.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Pague a parcela de um mês",
+    "conta": "30 300 − 16 000 = 14 300",
+    "porque": "A primeira parcela vence exatamente nessa data. Ele tira 16 000 reais da aplicação, e só o que sobra continua rendendo daqui para a frente.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Renda o segundo mês",
+    "conta": "14 300 × 1,01 = 14 443",
+    "porque": "Mais um mês, mais 1 %, agora sobre os 14 300 que restaram: 1 % de 14 300 é 143 reais, e 14 300 + 143 = 14 443.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Compare com a última parcela",
+    "conta": "15 000 − 14 443 = 557",
+    "porque": "A segunda parcela é de 15 000 reais, mas na aplicação só há 14 443. Faltam 557 reais, que ele terá de tirar do próprio bolso. Como à vista ele pagaria exatamente o que tinha, esses 557 reais são a perda do plano a prazo.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — perderá exatamente R$ 557,00 em relação ao valor à vista",
+  "checagem": "Por um caminho diferente: a prazo ele desembolsa 50 000 + 16 000 + 15 000 = 81 000 reais, ou seja, 1 000 reais a mais que o preço à vista. Em troca, a aplicação rende 300 reais no primeiro mês e 143 no segundo, somando 443 reais. A perda é a diferença: 1 000 − 443 = 557 reais. Mesmo número por outro caminho.",
+  "erradas": {
+   "A": "Rendeu o segundo mês sem descontar a parcela: 30 000 × 1,01 × 1,01 = 30 603 e depois 30 603 − 31 000 = −397. Os 16 000 reais da primeira parcela já tinham saído da aplicação um mês antes, então esse dinheiro não podia render junto.",
+   "C": "Calculou o rendimento como se os 80 000 reais inteiros ficassem dois meses aplicados: 80 000 × 1,01 × 1,01 = 81 608, e comparou com os 81 000 pagos, achando 608. Mas 50 000 reais saíram logo no primeiro dia, como entrada, e nunca renderam nada.",
+   "D": "Chegou ao 557 certo e trocou o sinal na hora de concluir. Pagar 81 000 reais em parcelas, ganhando só 300 + 143 = 443 de rendimento, é gastar mais do que os 80 000 à vista: é perda, não ganho.",
+   "E": "Juntou os dois erros: fez os 80 000 renderem dois meses inteiros (81 608, contra 81 000 pagos, dando 608) e ainda leu essa diferença como ganho."
+  },
+  "armadilha": "O rendimento do segundo mês incide sobre os 14 300 que sobraram, e não sobre os 30 300 anteriores: quem esquece de descontar a parcela antes de aplicar o 1 % cai exatamente nos 397 da alternativa A.",
+  "alerta": "",
+  "essencial": {
+   "pede": "Se Pedro ganha ou perde ao pagar a prazo, deixando o máximo aplicado a 1 % ao mês, e quanto.",
+   "chave": "Siga o saldo mês a mês: rende 1 %, sai a parcela e só o resto rende no mês seguinte. Faltam 557 para a última.",
+   "cuidado": "O 1 % do 2.º mês incide sobre os 14 300 que sobraram, não sobre o saldo anterior. Esquecer a parcela leva a 397."
+  }
+ },
+ "092f005d": {
+  "antes": {
+   "texto": "Uma bomba de infusão pinga a medicação sem parar, e a dose vem dada por quilograma do paciente e por minuto de tratamento. Para achar a massa total basta multiplicar: taxa × massa do paciente × tempo, com o tempo na mesma unidade da taxa. Aqui a taxa está em micrograma e o frasco está em miligrama, então converter é obrigatório. E o volume do frasco não entra na conta: frasco se conta pela massa de medicamento que ele guarda.",
+   "formulas": [
+    "massa total = dose por kg por minuto × massa do paciente × tempo em minutos",
+    "1 µg = 10⁻³ mg = 0,001 mg",
+    "número de frascos = massa total ÷ massa de um frasco"
+   ],
+   "simbolos": [
+    [
+     "µg",
+     "micrograma: a milésima parte do miligrama, ou seja, 1 µg = 0,001 mg"
+    ],
+    [
+     "mg",
+     "miligrama, unidade de massa"
+    ],
+    [
+     "mL",
+     "mililitro, unidade de volume (quanto de líquido), não de massa"
+    ],
+    [
+     "10⁻³",
+     "dez elevado a menos três, que é 1 ÷ 1 000 = 0,001"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Ache a dose por minuto deste paciente",
+    "conta": "2 µg por kg por minuto × 80 kg = 160 µg por minuto",
+    "porque": "A dose é 'por quilograma', então ela se multiplica pelos 80 kg do paciente. O resultado já é a quantidade que entra na veia a cada minuto.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Passe de micrograma para miligrama",
+    "conta": "160 µg = 160 × 10⁻³ mg = 0,16 mg por minuto",
+    "porque": "O frasco é descrito em miligramas, e só se divide número por número quando as duas estão na mesma unidade. Como 1 µg = 0,001 mg, o número fica mil vezes menor.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Converta as 5 horas em minutos",
+    "conta": "5 × 60 = 300 minutos",
+    "porque": "A dose é por minuto, então o tempo precisa estar em minutos. Cada hora tem 60 minutos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique a taxa pelo tempo total",
+    "conta": "0,16 × 300 = 48 mg",
+    "porque": "Se a cada minuto entram 0,16 mg e foram 300 minutos seguidos, o total é a taxa multiplicada pela quantidade de minutos. É a mesma ideia de velocidade × tempo = distância.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida pela massa de um frasco",
+    "conta": "48 ÷ 8 = 6 frascos",
+    "porque": "Cada frasco oferece 8 mg da substância. Quantas vezes 8 mg cabem em 48 mg é quantos frascos a enfermagem precisou abrir.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 6 frascos.",
+  "checagem": "Faça pelo volume, que é o caminho oposto. Cada frasco tem 8 mg em 4 mL, ou seja, 2 mg por mL. Os 48 mg ocupam 48 ÷ 2 = 24 mL, e 24 ÷ 4 = 6 frascos. Dá o mesmo 6, agora passando pelos mililitros. Multiplicando de volta: 6 × 8 = 48 mg, igual ao total calculado.",
+  "erradas": {
+   "B": "48 ÷ 4 = 12: o aluno divide a massa total pelo VOLUME do frasco (4 mL). Dividir miligrama por mililitro não dá número de frascos. Conferindo: 12 frascos conteriam 12 × 8 = 96 mg, o dobro do que foi usado.",
+   "C": "10 frascos dariam 10 × 8 = 80 mg. A dose total é 2 µg × 80 kg × 300 min = 48 000 µg = 48 mg, o que dá 6 frascos.",
+   "D": "4 frascos dão 4 × 8 = 32 mg, menos que os 48 mg do tratamento (2 µg × 80 kg × 300 min).",
+   "E": "2 não confere: 2 frascos têm 2 × 8 = 16 mg, só um terço dos 48 mg do tratamento (2 µg × 80 kg × 300 min = 48 000 µg = 48 mg)."
+  },
+  "armadilha": "O frasco traz dois números (4 mL e 8 mg) e só um deles serve, porque a conta é de massa. E a expressão 'para cada minuto' obriga a transformar as 5 horas em 300 minutos antes de multiplicar.",
+  "essencial": {
+   "pede": "Quantos frascos de 8 mg foram usados em 5 horas de infusão de 2 µg por kg por minuto, para 80 kg.",
+   "chave": "Dose por minuto 160 µg = 0,16 mg; em 300 minutos são 48 mg; 48 ÷ 8 = 6 frascos.",
+   "cuidado": "A conta é de massa: os 4 mL do frasco não entram. E 5 horas precisam virar 300 minutos antes de multiplicar."
+  }
+ },
+ "Ed18069f": {
+  "antes": {
+   "texto": "Remédio de criança é calculado pela massa dela: tantos miligramas para cada quilo. Essa conta dá a dose do dia inteiro, que depois é repartida entre as tomadas. Só no final a dose em miligramas vira volume em mililitros, usando o que a tabela diz que existe dentro de cada 5 mL do frasco. São três etapas em fila: dose do dia, dose de uma tomada, volume dessa tomada.",
+   "formulas": [
+    "dose diária = 25 mg × massa em kg",
+    "dose de cada tomada = dose diária ÷ 3, porque de 8 em 8 horas são 3 tomadas por dia",
+    "volume = (dose da tomada ÷ miligramas contidos em 5 mL) × 5"
+   ],
+   "simbolos": [
+    [
+     "mg",
+     "miligrama, a milésima parte de um grama; é quanto de remédio existe"
+    ],
+    [
+     "mL",
+     "mililitro, a milésima parte de um litro; é quanto de líquido se bebe"
+    ],
+    [
+     "25 mg/kg",
+     "vinte e cinco miligramas de remédio para cada quilograma de massa da criança"
+    ],
+    [
+     "(250 mg + 62,5 mg)/5 mL",
+     "em cada 5 mL da suspensão existem 250 mg de amoxicilina mais 62,5 mg de ácido clavulânico"
+    ],
+    [
+     "de 8 em 8 horas",
+     "uma tomada a cada 8 horas; como o dia tem 24 horas, são 3 tomadas"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte quantas tomadas tem o dia",
+    "conta": "24 ÷ 8 = 3 tomadas por dia",
+    "porque": "O rodapé da tabela diz que a dose diária é dividida em administrações de 8 em 8 horas. O dia tem 24 horas, então cabem 3 tomadas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule a dose do dia inteiro",
+    "conta": "25 × 39 = 975 mg por dia",
+    "porque": "A nota de rodapé manda usar 25 mg para cada quilo. O paciente tem 39 kg, então são 39 porções de 25 mg. A idade (11 anos) só serve para avisar que ele não usa comprimido, que é para acima de 12 anos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Reparta a dose entre as tomadas",
+    "conta": "975 ÷ 3 = 325 mg por tomada",
+    "porque": "A pergunta é quanto ele ingere a cada 8 horas, não no dia todo. Os 975 mg do dia são divididos igualmente pelas 3 tomadas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Veja quanto remédio há em 5 mL da suspensão",
+    "conta": "250 + 62,5 = 312,5 mg em 5 mL",
+    "porque": "A dose de 25 mg/kg vale para o antibiótico inteiro, e o antibiótico é a soma dos dois princípios. A segunda nota confirma: cada 25 mg é formado por 20 mg de amoxicilina mais 5 mg de ácido clavulânico. Então os dois têm que ser somados.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Troque miligramas por mililitros (V = volume procurado)",
+    "conta": "312,5 mg — 5 mL | 325 mg — V | V = 325 × 5/312,5 → V = 1 625/312,5 → V = 5,2 mL",
+    "porque": "A suspensão é homogênea: o dobro do volume carrega o dobro de remédio. Por isso a proporção vale, e multiplicar em cruz resolve. Como 325 é um pouco maior que 312,5, o volume tem que ser um pouco maior que 5 mL.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 5,2 mL de suspensão a cada 8 horas.",
+  "checagem": "Refaça olhando só para a amoxicilina. Em cada 25 mg da dose há 20 mg de amoxicilina, então o dia pede 20 × 39 = 780 mg, e cada tomada pede 780 ÷ 3 = 260 mg. O frasco traz 250 mg de amoxicilina em 5 mL, logo 260 × 5 ÷ 250 = 5,2 mL. Mesmo resultado por um caminho independente.",
+  "erradas": {
+   "B": "4,8 mL é a regra de três montada de cabeça para baixo: 312,5 × 5 ÷ 325 = 4,8 (aproximadamente). Repare que esse número é menor que 5 mL, quando a dose pedida, 325 mg, é maior que os 312,5 mg que cabem em 5 mL — o volume tinha que passar de 5, não ficar abaixo.",
+   "C": "4,5 mL entregam 4,5 × 312,5 ÷ 5 = 281,25 mg, menos que os 325 mg da tomada (25 × 39 ÷ 3).",
+   "D": "5,4 mL entregam 5,4 × 312,5 ÷ 5 = 337,5 mg, acima dos 325 mg da tomada (25 × 39 ÷ 3).",
+   "E": "5,6 mL entregam 5,6 × 312,5 ÷ 5 = 350 mg por tomada, o que daria 1 050 mg por dia. Isso corresponde a 25 mg/kg de uma criança de 42 kg. É dose de gente mais pesada que o paciente de 39 kg."
+  },
+  "armadilha": "A dose de 25 mg/kg é dos dois princípios somados, então o que conta como remédio em 5 mL é 250 + 62,5 = 312,5 mg — e a dose do dia ainda precisa ser dividida por 3 antes de virar volume.",
+  "essencial": {
+   "pede": "O volume de suspensão oral por tomada, a cada 8 horas, para um paciente de 39 kg.",
+   "chave": "Dose do dia 25 × 39 = 975 mg, por tomada 325 mg; em 5 mL há 312,5 mg: V = 325 × 5 ÷ 312,5 = 5,2 mL.",
+   "cuidado": "A dose de 25 mg/kg soma os dois princípios, por isso 250 + 62,5 mg em 5 mL. Divida o dia por 3 antes de ir a mL."
+  }
+ },
+ "P2ea2843": {
+  "antes": {
+   "texto": "A prova apresenta duas maneiras de converter a idade de um cachorro em idade humana. Na regra do fator 7, multiplica-se a idade do cachorro por 7. Na regra padrão refinada, os dois primeiros anos de vida já valem 24 anos humanos e cada ano seguinte vale mais 4. Quando o enunciado diz que as duas regras se equivalem, ele está dizendo que, para certa idade, as duas contas dão o mesmo número — e é essa idade que você precisa achar.",
+   "formulas": [
+    "regra do fator 7: idade humana = 7 × x",
+    "regra padrão refinada: idade humana = 24 + 4 × (x − 2)",
+    "1 ano = 12 meses, então um terço de ano = 12 ÷ 3 = 4 meses"
+   ],
+   "simbolos": [
+    [
+     "x",
+     "a idade do cachorro, em anos — é o que a questão pede"
+    ],
+    [
+     "se equivalem",
+     "dão o mesmo resultado, ou seja, as duas expressões podem ser igualadas"
+    ],
+    [
+     "4 × (x − 2)",
+     "4 anos humanos para cada ano de vida que passa dos 2 primeiros"
+    ]
+   ]
+  },
+  "pista": "Chame de x a idade do cachorro em anos. Escreva a idade humana pelas duas regras, uma embaixo da outra, e ponha um sinal de igual entre elas: é exatamente isso que a frase “se equivalem” autoriza. No fim, não esqueça que a parte quebrada do resultado tem de virar meses.",
+  "passos": [
+   {
+    "faz": "Escreva as duas regras com a mesma letra",
+    "conta": "fator 7: 7x | padrão refinada: 24 + 4 × (x − 2)",
+    "porque": "As duas dão a idade humana a partir da idade do cachorro, x. Até 2 anos a refinada é 12x, sempre maior que 7x: o empate só pode estar depois dos 2 anos, na parte 24 + 4 × (x − 2).",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Iguale as duas expressões",
+    "conta": "7x = 24 + 4 × (x − 2)",
+    "porque": "“Apresentam uma mesma idade humana aproximada” quer dizer que os dois resultados são o mesmo número. Igualar é traduzir essa frase em equação.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Abra o parêntese",
+    "conta": "7x = 24 + 4x − 8 → 7x = 16 + 4x",
+    "porque": "O 4 multiplica tudo que está dentro do parêntese: 4 × x e 4 × 2. Por isso aparece −8, e não −2. Depois junta-se 24 − 8 = 16.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole o x",
+    "conta": "7x − 4x = 16 → 3x = 16 → x = 16/3 ≈ 5,33",
+    "porque": "O 4x passa subtraindo e o 3 passa dividindo. 16/3 ≈ 5,3 está entre 2 e 16, a faixa da parte usada: vale.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Converta a parte quebrada em meses",
+    "conta": "16/3 = 5 + 1/3 → 5 anos + 1/3 × 12 meses → 5 anos e 4 meses → alternativa B",
+    "porque": "Sobrou um terço de ano. Um ano tem 12 meses, então um terço de ano são 4 meses.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 5 anos e 4 meses (16/3 de ano).",
+  "checagem": "Substitua x = 16/3 nas duas regras. Fator 7: 7 × 16/3 = 112/3 ≈ 37,3 anos humanos. Padrão refinada: 24 + 4 × (16/3 − 2) = 24 + 4 × 10/3 = 24 + 40/3 = 112/3 ≈ 37,3. Os dois batem.",
+  "erradas": {
+   "A": "Sai de achar x ≈ 5,33 e ler o 3 depois da vírgula como “3 meses”. Mas 0,33 de ano não é 3 meses: 0,33 × 12 ≈ 4 meses. Três meses seriam 0,25 de ano, o que daria x = 5,25 e 3x = 15,75, não 16.",
+   "C": "O 2 é um número que aparece dentro da própria regra refinada (os 2 primeiros anos, que valem 24 anos humanos). Quem confunde “onde a regra muda de conta” com “onde as duas regras se encontram” marca 2 anos. Testando: 7 × 2 = 14 e 24 + 4 × 0 = 24 — longe de empatar.",
+   "D": "Sai de esquecer de multiplicar o 4 pelo 2 ao abrir o parêntese. Quem escreve 7x = 24 + 4x − 2 chega a 3x = 22 e x = 22/3, que é 7 anos e 4 meses. O erro é só o −8 virar −2.",
+   "E": "Sai de trocar o sinal ao passar o 4x para o outro lado. Quem escreve 7x + 4x = 16 chega a 11x = 16 e x = 16/11 ≈ 1,45 ano, que dá mais ou menos 1 ano e 5 meses."
+  },
+  "armadilha": "A parte decimal não vira mês direto: 0,333… de ano são 4 meses, porque o ano tem 12 meses e não 10. Quem converte “por aparência” cai no 5 anos e 3 meses.",
+  "alerta": "A imagem desta questão mostra só a pergunta e as alternativas; o gráfico e as regras ficam no texto comum às questões 56 e 57. As regras usadas aqui (idade humana = 7 × idade do cachorro; e, acima de 2 anos, 24 + 4 × (idade do cachorro − 2)) são as desse texto, reproduzidas na resolução comentada do Curso Objetivo. Com elas, x = 16 ÷ 3 e o gabarito B confere.",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "A idade do cachorro em que as duas regras dão a mesma idade humana, em anos e meses.",
+   "chave": "Igualar 7x a 24 + 4 × (x − 2) e resolver a equação do 1.º grau: x = 16 ÷ 3.",
+   "cuidado": "A parte quebrada vira meses por 12, não por 10: um terço de ano são 4 meses, não 3."
+  }
+ },
+ "9ad68f27": {
+  "antes": {
+   "texto": "Gastar 10 % a mais que outra compra significa valer 1,10 vez aquela outra compra. Então o primeiro cuidado é descobrir qual das duas é a maior: a maior é a que vale 1,10 × (valor da menor). Aqui a compra de 150 brigadeiros é a que gasta 10 % a mais, logo é ela que fica sozinha de um lado da igualdade. Com o preço do quindim chamado de q, cada compra vira uma expressão e sobra uma equação de 1.º grau para resolver.",
+   "formulas": [
+    "valor da compra = (quantidade × preço) de cada item, somados",
+    "A é 10 % maior que B → A = 1,10 × B",
+    "numa equação, o termo que muda de lado troca de sinal"
+   ],
+   "simbolos": [
+    [
+     "q",
+     "o preço de um quindim, em reais — a letra para exatamente o que a questão pergunta"
+    ],
+    [
+     "1,10",
+     "fator de 10 % a mais: multiplicar por 1,10 é somar 10 % ao valor"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escreva o valor da compra com 150 brigadeiros",
+    "conta": "150 × 2,50 + 60q = 375 + 60q",
+    "porque": "Cada brigadeiro custa R$ 2,50, então 150 deles custam R$ 375,00. Os 60 quindins custam 60 vezes o preço de um, que é a letra q, porque esse preço é o desconhecido.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva o valor da compra com 80 brigadeiros",
+    "conta": "80 × 2,50 + 100q = 200 + 100q",
+    "porque": "Mesma lógica: 80 × 2,50 = 200 reais de brigadeiro, mais 100q de quindim. Note que esta compra tem mais quindins e menos brigadeiros que a outra.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Transforme '10 % a mais' em igualdade",
+    "conta": "375 + 60q = 1,10 × (200 + 100q)",
+    "porque": "A frase diz que a compra de 150 brigadeiros gasta 10 % a mais do que a de 80. Quem é 10 % maior fica igual a 1,10 vez o outro, então o 1,10 multiplica a compra de 80 brigadeiros.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Abra o parênteses",
+    "conta": "375 + 60q = 220 + 110q",
+    "porque": "O 1,10 multiplica cada parcela de dentro: 1,10 × 200 = 220 e 1,10 × 100q = 110q. É a propriedade distributiva.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte os semelhantes e isole q",
+    "conta": "375 − 220 = 110q − 60q → 155 = 50q → q = 155/50 = 3,10 → alternativa D",
+    "porque": "Os números vão para um lado e os termos com q para o outro, cada um trocando de sinal ao mudar de lado. Com 50q = 155, o 50 passa dividindo.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — o quindim custa R$ 3,10.",
+  "checagem": "Volte com o 3,10 nas duas compras: 375 + 60 × 3,10 = 375 + 186 = R$ 561,00 e 200 + 100 × 3,10 = 200 + 310 = R$ 510,00. Agora teste a frase: 510 × 1,10 = 561, exatamente 10 % a mais. Nenhum outro preço da lista fecha esse 10 % — com R$ 3,00 dá 11 %, com R$ 3,20 dá 9 %.",
+  "erradas": {
+   "A": "Com q = 2,90, as compras dão R$ 549,00 e R$ 490,00, e 549/490 ≈ 1,12: 12 % a mais, não 10 %.",
+   "B": "Com q = 3,20, as compras dão R$ 567,00 e R$ 520,00, e 567/520 ≈ 1,09: só 9 % a mais, não 10 %.",
+   "C": "R$ 3,00 não confere: as compras dão R$ 555,00 e R$ 500,00, e 555/500 = 1,11: 11 % a mais, não 10 %.",
+   "E": "R$ 3,30 não confere: as compras dão R$ 573,00 e R$ 530,00, e 573/530 ≈ 1,08: só 8 % a mais, não 10 %."
+  },
+  "armadilha": "Decidir de que lado entra o 1,10. A compra de 150 brigadeiros é a que gasta mais, então é a OUTRA que precisa ser multiplicada por 1,10 para as duas se igualarem.",
+  "essencial": {
+   "pede": "O preço de um quindim, sabendo que uma compra custa 10 % a mais que a outra.",
+   "chave": "Multiplicar por 1,10 a compra MENOR (80 brigadeiros): 375 + 60q = 1,10 × (200 + 100q).",
+   "cuidado": "Pôr o 1,10 na compra errada: a de 150 brigadeiros é a mais cara, então o 1,10 multiplica a outra."
+  }
+ },
+ "2cade94d": {
+  "antes": {
+   "texto": "Uma equação de 3.º grau tem até três raízes, que são os três valores de x capazes de zerar a expressão. Quando a expressão tem quatro termos, dá para agrupar dois a dois e colocar em evidência o que repete, até sobrar uma multiplicação de fatores. E multiplicação que dá zero obriga algum fator a ser zero: é daí que cada raiz aparece. Módulo é a distância do número até o zero, por isso o módulo nunca é negativo.",
+   "formulas": [
+    "se a × b = 0, então a = 0 ou b = 0",
+    "a² − b² = (a − b)(a + b)",
+    "|n| = o valor de n sem o sinal, isto é, a distância de n até o zero"
+   ],
+   "simbolos": [
+    [
+     "x³",
+     "x ao cubo, ou seja, x × x × x"
+    ],
+    [
+     "x²",
+     "x ao quadrado, ou seja, x × x"
+    ],
+    [
+     "|  |",
+     "duas barras verticais indicam módulo: |−3| = 3"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Agrupe os termos dois a dois",
+    "conta": "x³ − 2x² − x + 2 = (x³ − 2x²) + (−x + 2)",
+    "porque": "Os dois primeiros têm x² em comum; os dois últimos escondem o mesmo (x − 2).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Coloque em evidência em cada par",
+    "conta": "x²(x − 2) − 1(x − 2) = (x − 2)(x² − 1)",
+    "porque": "x³ − 2x² = x²(x − 2) e −x + 2 = −1(x − 2); o (x − 2) comum sai em evidência.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Fatore a diferença de quadrados",
+    "conta": "x² − 1 = (x − 1)(x + 1) → (x − 2)(x − 1)(x + 1) = 0",
+    "porque": "x² − 1 é diferença de quadrados (1 = 1²) e vira (x − 1)(x + 1).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Leia as três raízes",
+    "conta": "x − 2 = 0 → x = 2 | x − 1 = 0 → x = 1 | x + 1 = 0 → x = −1",
+    "porque": "Um produto é zero quando um dos fatores é zero. O −1 dado no enunciado aparece: a fatoração confere.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Tire o módulo da diferença entre a menor e a maior",
+    "conta": "|−1 − 2| = |−3| = 3 → alternativa C",
+    "porque": "Entre −1, 1 e 2, a menor é −1 e a maior é 2. O módulo tira o sinal do −3.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — 3.",
+  "checagem": "Marque as três raízes numa reta numérica: −1, 1 e 2. A distância de −1 até 2 é 1 unidade para chegar ao zero mais 2 unidades depois dele, logo 1 + 2 = 3. E confirme que −1 é raiz mesmo, como diz o enunciado: (−1)³ − 2 × (−1)² − (−1) + 2 = −1 − 2 + 1 + 2 = 0.",
+  "erradas": {
+   "A": "1 sai de usar só as raízes positivas: |1 − 2| = 1. A menor raiz é −1.",
+   "B": "2 sai de esquecer o fator (x − 2) e usar só as raízes −1 e 1: |−1 − 1| = 2.",
+   "D": "0 não confere: a menor (−1) e a maior (2) são diferentes, e |−1 − 2| = 3.",
+   "E": "4 vem de somar os módulos das três raízes: |−1| + |1| + |2| = 1 + 1 + 2 = 4. A pergunta envolve só duas raízes, a menor e a maior, e a operação entre elas é subtração."
+  },
+  "armadilha": "A menor raiz é negativa, e subtrair dela um número positivo aumenta a distância: −1 − 2 = −3, cujo módulo é 3. Quem ignora o sinal do −1 acha 1.",
+  "essencial": {
+   "pede": "O módulo da diferença entre a menor e a maior raiz da equação do 3.º grau.",
+   "chave": "Fatorar por agrupamento em (x − 2)(x − 1)(x + 1) = 0 e tomar |−1 − 2|.",
+   "cuidado": "A menor raiz é negativa: −1 − 2 = −3, e o módulo entra depois da subtração, não em cada raiz."
+  }
+ },
+ "P5278660": {
+  "antes": {
+   "texto": "Dois gráficos se cruzam exatamente nos pontos em que as duas funções dão o mesmo valor de y para o mesmo x. Então \"os gráficos se intersectam\" quer dizer \"a equação f(x) = g(x) tem solução real\". Quando essa equação é do segundo grau, quem decide se existe solução é o Δ (delta, chamado de discriminante): com Δ ≥ 0 existe raiz real, com Δ negativo não existe nenhuma. Aqui a questão não quer o ponto de encontro, quer para quais valores de c esse encontro acontece.",
+   "formulas": [
+    "ax² + bx + c = 0",
+    "Δ = b² − 4ac",
+    "Δ ≥ 0 quer dizer que a equação tem raiz real"
+   ],
+   "simbolos": [
+    [
+     "f: R → R",
+     "a função f pega um número real e devolve um número real"
+    ],
+    [
+     "c ∈ R",
+     "lê-se \"c pertence aos reais\"; c é um número real qualquer, fixo mas desconhecido"
+    ],
+    [
+     "Δ",
+     "delta, o discriminante b² − 4ac; o sinal dele diz se a equação do 2º grau tem raiz real"
+    ],
+    [
+     "≤",
+     "menor do que ou igual a"
+    ]
+   ]
+  },
+  "pista": "Não tente achar o ponto de encontro. Iguale as duas expressões, jogue tudo para um lado só e olhe apenas para o que decide se essa equação tem solução.",
+  "passos": [
+   {
+    "faz": "Iguale as duas funções",
+    "conta": "c + x² = x",
+    "porque": "Um ponto está nos dois gráficos quando a altura dada por f e a altura dada por g coincidem naquele x. Isso é f(x) = g(x).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Organize na forma da equação do 2º grau",
+    "conta": "x² − x + c = 0",
+    "porque": "Passei o x para a esquerda mudando o sinal e deixei o zero sozinho à direita. Só nessa forma dá para usar o Δ.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Identifique os coeficientes",
+    "conta": "a = 1, b = −1, termo independente = c",
+    "porque": "Na fórmula do Δ, o termo sem x se chama c; aqui ele é o próprio c da questão.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Monte o Δ",
+    "conta": "Δ = (−1)² − 4 × 1 × c = 1 − 4c",
+    "porque": "É a fórmula Δ = b² − 4ac com b = −1, a = 1 e termo independente c. O quadrado de −1 é 1, porque negativo vezes negativo dá positivo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Imponha que exista solução real",
+    "conta": "1 − 4c ≥ 0",
+    "porque": "Os gráficos se cruzam quando, e somente quando, a equação tem raiz real; e isso acontece quando, e somente quando, Δ não é negativo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole o c",
+    "conta": "1 ≥ 4c → c ≤ 1/4 → alternativa A",
+    "porque": "O 4c passa somando para a direita; dividir por 4, que é positivo, não inverte a desigualdade.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — c ≤ 1/4, ou seja, c menor do que ou igual a 0,25",
+  "checagem": "Teste dois valores. Com c = 0: x² − x = 0, que dá x = 0 e x = 1, então os gráficos se cruzam mesmo, e 0 é menor que 0,25. Com c = 1: x² − x + 1 = 0 tem Δ = 1 − 4 = −3, negativo, logo não há encontro, e 1 é maior que 0,25. Os dois testes concordam com c ≤ 1/4.",
+  "erradas": {
+   "B": "Inverteu o sentido da desigualdade na última passagem, escrevendo c ≥ 1/4 a partir de 4c ≤ 1. Dividir por 4 (que é positivo) mantém o sinal; só dividir ou multiplicar por número negativo é que inverte.",
+   "C": "Usou Δ = b² − 2ac em vez de b² − 4ac: 1 − 2c ≥ 0 leva a 2c ≤ 1 e c ≤ 1/2.",
+   "D": "Juntou os dois erros anteriores: trocou o 4 por 2 na fórmula do Δ e ainda inverteu o sinal ao isolar c, chegando a c ≥ 1/2.",
+   "E": "Esqueceu completamente o fator 4a e tratou o Δ como b² − c: 1 − c ≥ 0 leva a c ≤ 1."
+  },
+  "armadilha": "A letra c aparece em dois papéis ao mesmo tempo: é o parâmetro que a questão pergunta e é o termo independente da equação do 2º grau que entra na fórmula do Δ. Quem troca um pelo outro erra o discriminante.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Para quais valores de c os gráficos de f(x) = c + x² e g(x) = x têm ponto em comum.",
+   "chave": "Igualar f e g dá x² − x + c = 0; os gráficos se cruzam quando Δ = 1 − 4c ≥ 0.",
+   "cuidado": "A letra c é o parâmetro pedido e também o termo independente no Δ; dividir por 4 não inverte o sinal."
+  }
+ },
+ "5557e7da": {
+  "antes": {
+   "texto": "A chapa tem 12 m de largura e é dobrada para cima nas duas pontas, virando uma calha em forma de U. Cada dobra levanta uma aba de altura x, e essas duas abas saem da própria largura de 12 m. Por isso o fundo da calha não mede 12 m: mede 12 − x − x, isto é, 12 − 2x. A seção transversal é o retângulo que você vê olhando a calha de frente: base igual ao fundo e altura igual à aba.",
+   "formulas": [
+    "área do retângulo = base × altura",
+    "fundo da calha = 12 − 2x (a largura menos as duas abas)",
+    "equação do 2.º grau: ax² + bx + c = 0"
+   ],
+   "simbolos": [
+    [
+     "x",
+     "a altura de cada aba dobrada, em metros — o que a questão pede"
+    ],
+    [
+     "m²",
+     "metro quadrado, unidade de área"
+    ],
+    [
+     "(x − 3)²",
+     "o parênteses inteiro ao quadrado, isto é, (x − 3) × (x − 3)"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escreva a base da seção em função de x",
+    "conta": "base = 12 − x − x = 12 − 2x ; altura = x",
+    "porque": "Os 12 m da largura se repartem em três pedaços: a aba da esquerda (x), o fundo e a aba da direita (x). A chapa não estica nem encolhe ao ser dobrada, então o que vai para as abas sai do fundo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte a equação da área",
+    "conta": "(12 − 2x) × x = 18 → 12x − 2x² = 18",
+    "porque": "A seção transversal é o retângulo ABCD, e área de retângulo é base × altura. O enunciado diz que essa área vale 18 m², então os dois lados ficam iguais.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Organize e simplifique",
+    "conta": "−2x² + 12x − 18 = 0 → x² − 6x + 9 = 0",
+    "porque": "Toda equação do 2.º grau fica mais fácil com os termos de um lado e zero do outro. Dividir os três termos pelo mesmo número não muda as raízes, e dividir por −2 deixa o x² positivo e os números pequenos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Reconheça o quadrado perfeito e resolva",
+    "conta": "x² − 6x + 9 = (x − 3)² = 0 → x − 3 = 0 → x = 3",
+    "porque": "x² − 6x + 9 é o desenvolvimento de (x − 3)², porque 3 × 3 = 9 e 2 × 3 = 6. Um quadrado só dá zero se o que está dentro for zero, então existe uma única resposta possível: é a raiz dupla.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confira na área",
+    "conta": "base = 12 − 2 × 3 = 6 → 6 × 3 = 18 m² → x = 3,00 m → alternativa E",
+    "porque": "Substituir de volta no enunciado é o que garante que o x encontrado descreve a calha pedida: fundo de 6 m e altura de 3 m, com os 12 m da chapa gastos em 3 + 6 + 3.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — a altura da canaleta é 3,00 m.",
+  "checagem": "Os 18 m² são o máximo que essa seção consegue ter, e isso explica a raiz dupla. Teste a vizinhança: com x = 2,50 a base é 7 m e a área 17,5 m²; com x = 3,50 a base é 5 m e a área também 17,5 m². Subir ou descer a altura derruba a área abaixo de 18 m², então 3 m é o único valor possível.",
+  "erradas": {
+   "A": "3,25 não confere: a base fica 12 − 2 × 3,25 = 5,5 m, e a área, 5,5 × 3,25 = 17,875 m², não 18 m².",
+   "B": "2,75 não confere: a base fica 12 − 2 × 2,75 = 6,5 m, e a área, 6,5 × 2,75 = 17,875 m², não 18 m².",
+   "C": "3,50 não confere: a base fica 12 − 2 × 3,50 = 5 m, e a área, 5 × 3,50 = 17,5 m², não 18 m².",
+   "D": "2,50 não confere: a base fica 12 − 2 × 2,50 = 7 m, e a área, 7 × 2,50 = 17,5 m², não 18 m²."
+  },
+  "armadilha": "São duas dobras, então a largura perde 2x e não x — e a equação que sai tem raiz dupla, ou seja, existe uma única altura que produz exatamente 18 m².",
+  "essencial": {
+   "pede": "A altura x da canaleta, sabendo que a seção transversal tem 18 m².",
+   "chave": "Com duas dobras a base é 12 − 2x; (12 − 2x) × x = 18 vira x² − 6x + 9 = 0, de raiz dupla.",
+   "cuidado": "A largura perde 2x, não x; e 17,875 m² (3,25 e 2,75) é quase 18, mas não é 18."
   }
  }
 }

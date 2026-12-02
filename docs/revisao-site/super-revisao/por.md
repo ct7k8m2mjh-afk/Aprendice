@@ -7,18 +7,26 @@ Achados: `por-achados.jsonl` (uma linha por achado). Arquivos de trabalho (fora 
 Total: 4.987 questões com resolução em 57 conteúdos (P01.1 … P12.5), na ordem de `sr3.py subs por`;
 dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
 
-CONTINUAR DE: P01.2 (lotes 1–12 gravados = 180 questões; 11 e 12 já no MODELO NOVO de 02/12; 13 e 14 com aluno pronto e
-professor em andamento em `trabalho/`). Lotes 1–10 de P01.2 e todo o P01.1 foram revistos antes do modelo: reescrever no modelo depois. Questões já revistas: `por-revisadas.json` (versionado; `sr3.py lote por <sub> 0` monta o próximo
-lote só com questões fora dessa lista, então serve em qualquer contêiner). Lotes de trabalho, se o contêiner for o
-mesmo: `trabalho/por-P01.2-*` (lote sem `.final.json` ainda não foi gravado). P01.1 ganhou 8 questões novas em 27/11
-(provas novas do Drive): fazer um lote 18 de P01.1 (`sr3.py lote por P01.1 0`).
+CONTINUAR DE (02/12, noite): P01.2 lotes 1–16 gravados (11–16 no MODELO NOVO); lote 17 no corretor, lote 18 no aluno.
+Conversão ao modelo das questões revistas antes dele: P01.1 m1–m3 gravados, m4 no professor novo; gerar os próximos
+com `sr3.py modelo por P01.1` e depois `sr3.py modelo por P01.2` (lotes 1–10). Questões já revistas: `por-revisadas.json`
+(versionado; `sr3.py lote por <sub> 0` monta o próximo lote só com questões fora dessa lista). Lote sem `.final.json`
+ainda não foi gravado. P01.1 ganhou 8 questões novas em 27/11: fazer um lote novo de P01.1 (`sr3.py lote por P01.1 0`).
+`sr3.py aplica` grava "A alternativa X" no lugar de "A X" (regra da revisão funcional de 02/12) e aceita `antes` antigo.
+Transcrição estragada (para a coordenação): Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
+(resíduos "13", "01", "#####" nas alternativas), P2f2c8bc1 (trecho de Capitães da Areia colado na alternativa E),
+P54279fd0 (números romanos e grifo perdidos), P789b2ec7 (UERJ: o conto "Cena antiga" falta no print e no texto; só
+aparece na questão 13, P8d051273), Pead22660 e P476d1428 (alternativas sem letra no texto transcrito).
 Roteiro de orquestração: `orquestrador-sr3.md` (a sessão principal orquestra; subagente não tem a ferramenta Agent).
 Regras da coordenação: no máximo 4 agentes ao mesmo tempo (3 + a sessão); ALUNO e CRÍTICO DE TELA com model "sonnet";
 cada agente pode pegar 2 lotes.
 
 Fluxo de cada lote (`sr3.py`): `lote` → professor (`.professor.json`) + aluno em 2 etapas (`.aluno-1/2.json`) →
 corretor (`.correcoes.json`, `.rejeitados.json`, `.dados.json`, `.gabarito.json`) → `aplica --seco` → professor novo
-(`.conferencia.json`) → `final` (usa o texto do professor novo onde ele reprovou) → `aplica` → `registra` → commit.
+(`.conferencia.json`) → `final` (usa o texto do professor novo onde ele reprovou) → `aplica` → `registra` → commit →
+ALUNO LEIGO (dono, 02/12; vale do lote m4 de P01.1 em diante): `sr3.py leigo <lote> 1` → `leigo-placar` → quem falhou:
+corretor + professor novo (`<lote>.leigo1.*`) → `final/aplica/registra <lote>.leigo1` → `leigo <lote> 2` (aluno leigo novo),
+até 3 tentativas.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes feitos | Corrigidas | Achados (erro/clareza) | Crítico de tela |
@@ -53,3 +61,18 @@ lateral em 390 e 1280, claro e escuro. Observação: aberta pelo endereço diret
 não aparece no site e saiu dos lotes (`sr3.py` agora ignora pendentes). Revisão, flashcards e teoria: não percorridos.
 
 ## Pendências do dono
+
+## Aluno leigo (dono, 02/12/2026)
+Por conteúdo: quantas questões o aluno leigo acertou de primeira (só com a resolução) e quantas precisaram de correção.
+
+| Conteúdo | Questões testadas | De primeira | Precisaram de correção | Sem acerto após 3 tentativas |
+|---|---|---|---|---|
+| P01.1 (lote m4) | 15 | 11 | 4 (todas passaram na 2ª tentativa) | 0 |
+| P01.2 (lote 17) | 15 | 15 | 0 | 0 |
+| P01.1 (lote m5) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 18) | 15 | 15 | 0 | 0 |
+| P01.1 (lote m6) | 15 | 15 | 0 | 0 |
+| P01.1 (lote m7) | 15 | 15 | 0 | 0 |
+| P01.2 (lote 19) | 15 | 15 | 0 | 0 |
+| P01.1 (lote m8) | 15 | 14 | 1 (passou na 2ª tentativa) | 0 |
+| P01.1 (lote m9) | 15 | 15 | 0 | 0 |

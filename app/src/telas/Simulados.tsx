@@ -40,7 +40,9 @@ export function Simulados() {
   const aba = qs.get('aba') === 'historico' ? 'historico' : qs.get('aba') === 'conteudo' ? 'conteudo' : 'prova';
   // pedido do dono (09/11/2026): abre na região das provas do aluno (+ ENEM); "Minhas provas-alvo" continua como opção
   const rg = useRegiao();
-  const [so, setSo] = useState<'alvo' | FiltroRegiao>(rg.minhas.length ? 'minha' : 'todas');
+  // o filtro fica no endereço (?r=): voltar de uma prova devolve a mesma lista (revisão 02/12)
+  const so = (qs.get('r') as 'alvo' | FiltroRegiao | null) || (rg.minhas.length ? 'minha' : 'todas');
+  const setSo = (v: 'alvo' | FiltroRegiao) => { const n = new URLSearchParams(qs); n.set('r', v); setQs(n, { replace: true }); };
   const alvo = useMemo(() => new Set(e.perfil?.provasAlvo || []), [e.perfil?.provasAlvo]);
   // só provas inteiras, com todas as matérias
   const eds: IndiceProva[] = useMemo(() => indice || [], [indice]);
@@ -91,7 +93,7 @@ export function Simulados() {
               {rg.minhas.length > 0 && <button className="chip" aria-pressed={so === 'minha'} onClick={() => setSo('minha')} title={descreveFiltro('minha', rg.minhas)}>Minha região</button>}
               <button className="chip" aria-pressed={so === 'todas'} onClick={() => setSo('todas')}>Todas as regiões ({eds.length})</button>
               {REGIOES_PRATICA.map((r) => <button key={r.id} className="chip" aria-pressed={so === r.id} onClick={() => setSo(r.id)}>{r.curto}</button>)}
-              <Link to="/perfil" className="chip"><Icone nome="config" tam={15} /> Mudar provas-alvo</Link>
+              <Link to="/perfil#provas-alvo" className="chip"><Icone nome="config" tam={15} /> Mudar provas-alvo</Link>
             </div>
           )}
           {eds.length > 0 && ehFiltro(so) && so !== 'todas' && !daRegiao.length && <p className="miolo" style={{ marginBottom: 16 }}>Ainda não há prova completa {deFiltro(so, rg.minhas)}. Mostrando todas as regiões.</p>}
@@ -172,7 +174,9 @@ function EscolhaConteudo() {
   const salvo = useMemo(() => { try { return JSON.parse(sessionStorage.getItem('ap-sim-conteudo') || 'null') as { m: MateriaId; sel: string[]; n: number } | null; } catch { return null; } }, []);
   const ultimaM = useEstado().pref.ultimaMateria as MateriaId | undefined;
   // sem escolha guardada, abre na última matéria estudada (antes abria sempre em Biologia; revisão 02/12)
-  const [m, setM] = useState<MateriaId>(salvo?.m || (MATERIAS_ATIVAS.some((x) => x.id === ultimaM) ? ultimaM! : 'bio'));
+  const mUrl = useSearchParams()[0].get('m') as MateriaId | null;
+  // aberto de dentro de uma matéria (?m=), já começa nela (revisão de caminhos, 02/12)
+  const [m, setM] = useState<MateriaId>((mUrl && MATERIAS_ATIVAS.some((x) => x.id === mUrl) ? mUrl : null) || salvo?.m || (MATERIAS_ATIVAS.some((x) => x.id === ultimaM) ? ultimaM! : 'bio'));
   const [sel, setSel] = useState<Set<string>>(new Set(salvo?.sel || []));
   const [n, setN] = useState<number>(salvo?.n || 20);
   useEffect(() => { try { sessionStorage.setItem('ap-sim-conteudo', JSON.stringify({ m, sel: [...sel], n })); } catch { /* sem armazenamento */ } }, [m, sel, n]);
@@ -223,7 +227,7 @@ function EscolhaConteudo() {
         <div className="sc-qtd"><span className="fraco">Questões</span>
           {QTDS_CONTEUDO.map((k) => <button key={k} type="button" className="chip" aria-pressed={n === k} onClick={() => setN(k)}>{k}</button>)}
         </div>
-        <span className="fraco num sc-resumo">{sel.size ? `${plural(sel.size, 'conteúdo', 'conteúdos')} · ${plural(Math.min(n, total), 'questão', 'questões')}` : 'Marque um ou mais conteúdos'}</span>
+        <span className="fraco num sc-resumo">{sel.size ? `${plural(sel.size, 'conteúdo', 'conteúdos')} · ${plural(Math.min(n, total), 'questão', 'questões')}${total < n ? ` (só há ${total} nestes conteúdos${rg.conj ? ' na região escolhida' : ''})` : ''}` : 'Marque um ou mais conteúdos'}</span>
         <button type="button" className="btn" disabled={!sel.size} onClick={monta}>Montar simulado <Icone nome="direita" /></button>
       </div>
     </div>

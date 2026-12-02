@@ -243,7 +243,7 @@ export function Materia() {
           <Link to="/revisao" className="atalho">
             <Icone nome="repetir" /><span><b>Revisão dos erros</b><small>{r.vencidas ? plural(r.vencidas, 'volta hoje', 'voltam hoje') : 'Em dia'}</small></span><Icone nome="direita" className="at-seta" />
           </Link>
-          <Link to="/simulados" className="atalho">
+          <Link to={`/simulados?aba=conteudo&m=${m}`} className="atalho">
             <Icone nome="relogio" /><span><b>Simulados</b><small>Prova inteira ou por conteúdo</small></span><Icone nome="direita" className="at-seta" />
           </Link>
         </nav>

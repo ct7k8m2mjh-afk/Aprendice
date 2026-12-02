@@ -195,12 +195,12 @@ export function Tema() {
           {destino && <Link to={`/m/${m}/q/${destino}?ctx=escada`} className="btn tp-comecar"><Icone nome="raio" />{p.feitas === 0 ? 'Começar' : alvo ? 'Continuar' : 'Refazer'}</Link>}
           {todas.length > 0 && <p className="tp-comp num">Do mais fácil ao mais difícil</p>}
           {temRev && (
-            <button className="btn sec tp-teo tp-rev" aria-pressed={aba === 'revisao'} onClick={() => setQs(aba === 'revisao' ? {} : { aba: 'revisao' }, { replace: true })}>
+            <button className="btn sec tp-teo tp-rev" aria-pressed={aba === 'revisao'} onClick={() => setQs(aba === 'revisao' ? {} : { aba: 'revisao' })}>
               <Icone nome="play" />{aba === 'revisao' ? 'Ver os conteúdos' : nEss || !subsRev.length ? 'Revisão' : 'Revisão em slides'}
             </button>
           )}
           {temTeoria && (
-            <button className={'btn sec tp-teo' + (temRev ? ' tp-teo2' : '')} aria-pressed={aba === 'teoria'} onClick={() => setQs(aba === 'teoria' ? {} : { aba: 'teoria' }, { replace: true })}>
+            <button className={'btn sec tp-teo' + (temRev ? ' tp-teo2' : '')} aria-pressed={aba === 'teoria'} onClick={() => setQs(aba === 'teoria' ? {} : { aba: 'teoria' })}>
               <Icone nome="livro" />{aba === 'teoria' ? 'Ver os conteúdos' : `Teoria em cartões · ${mod.cartoes.length}`}
             </button>
           )}
@@ -252,7 +252,7 @@ export function Tema() {
                 <li key={sub.id}>
                   <Link to={`/m/${m}/escada/${sub.id}`}>
                     <i className="ponto-sub" aria-hidden />
-                    <span className="t"><b>{comContasMarcadas(cap(sub.nome), true)}</b>{frase && <span>{comContasMarcadas(frase)}</span>}{rg.conj && porSubR.get(sub.id)?.reserva && <span className="tp-outras">De outras regiões: nenhuma questão {deFiltro(rg.filtro, rg.minhas)} neste conteúdo</span>}</span>
+                    <span className="t"><b>{comContasMarcadas(cap(sub.nome), true)}</b>{frase && <span>{comContasMarcadas(frase)}</span>}{rg.conj && porSubR.get(sub.id)?.reserva && <span className="tp-outras">Sem questões {deFiltro(rg.filtro, rg.minhas)}: estas são de outras regiões</span>}</span>
                     <span className="p"><span className="num">{pe.feitas} de {pe.total}</span><Barra valor={pe.total ? pe.feitas / pe.total : 0} rotulo={`Progresso em ${sub.nome}`} /></span>
                     <Icone nome="direita" className="tp-seta" />
                   </Link>

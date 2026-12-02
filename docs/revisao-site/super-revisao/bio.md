@@ -9,35 +9,38 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: tema B04 completo (falta crítico de tela B04; crítico B03 em curso); B05.1 (corretor), B05.2 (professor), B05.3 em diante. Retomada pedida pelo dono em 01/12. Aluno e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B05.6 (5 lotes montados; lote 1 no corretor, lote 2 no professor), B06 em diante (B05.1 a B05.5 feitos; crítico B03 feito; falta crítico de tela B04 e B05). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
-| Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito |
-|---|---|---|---|---|---|
-| B01.1 | 46 | 4 | 88 | 4/73 | Pe8aa4f48 (ver coordenação) |
-| B01.3 | 36 | 3 | 63 | 3/29 | — |
-| B01.4 | 45 | 3 | 55 | 6/39 | — |
-| B01.5 | 27 | 2 | 28 | 1/15 | P71189cd1 |
-| B01.6 | 18 | 2 | 20 | 5/13 | — |
-| B02.1 | 18 | 2 | 13 | 2/3 | — |
-| B02.2 | 28 | 2 | 24 | 0/30 | — |
-| B02.3 | 21 | 2 | 25 | 3/18 | — |
-| B02.4 | 22 | 2 | 41 | 2/37 | — |
-| B02.5 | 26 | 2 | 15 | 2/11 | P05c39044 |
-| B03.1 | 9 | 1 | 6 | 0/4 | — |
-| B03.2 | 13 | 1 | 8 | 0/6 | — |
-| B03.3 | 27 | 2 | 39 | 10/36 | — |
-| B03.4 | 28 | 2 | 50 | 1/21 | — |
-| B03.5 | 40 | 3 | 27 | 2/5 | Pf50ed6de |
-| B03.6 | 22 | 2 | 50 | 29/16 | — |
-| B04.1 | 21 | 2 | 30 | 2/25 | — |
-| B04.2 | 18 | 2 | 17 | 1/11 | — |
-| B04.3 | 32 | 3 | 21 | 1/6 | — |
-| B04.4 | 46 | 4 | 30 | 4/4 | — |
-| B04.5 | 15 | 1 | 22 | 8/10 | — |
-| B05.1 | 23 | 2 | 20 | 6/14 | P73e57c18 |
-| B05.2 | 15 | 1 | 35 | 2/17 | — |
-| B01.2 | 8 | 1 | 8 | 1/3 | — |
+| Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
+|---|---|---|---|---|---|---|
+| B01.1 | 46 | 4 | 88 | 4/73 | Pe8aa4f48 (ver coordenação) | — |
+| B01.3 | 36 | 3 | 63 | 3/29 | — | — |
+| B01.4 | 45 | 3 | 55 | 6/39 | — | — |
+| B01.5 | 27 | 2 | 28 | 1/15 | P71189cd1 | — |
+| B01.6 | 18 | 2 | 20 | 5/13 | — | — |
+| B02.1 | 18 | 2 | 13 | 2/3 | — | — |
+| B02.2 | 28 | 2 | 24 | 0/30 | — | — |
+| B02.3 | 21 | 2 | 25 | 3/18 | — | — |
+| B02.4 | 22 | 2 | 41 | 2/37 | — | — |
+| B02.5 | 26 | 2 | 15 | 2/11 | P05c39044 | — |
+| B03.1 | 9 | 1 | 6 | 0/4 | — | — |
+| B03.2 | 13 | 1 | 8 | 0/6 | — | — |
+| B03.3 | 27 | 2 | 39 | 10/36 | — | — |
+| B03.4 | 28 | 2 | 50 | 1/21 | — | — |
+| B03.5 | 40 | 3 | 27 | 2/5 | Pf50ed6de | — |
+| B03.6 | 22 | 2 | 50 | 29/16 | — | — |
+| B04.1 | 21 | 2 | 30 | 2/25 | — | — |
+| B04.2 | 18 | 2 | 17 | 1/11 | — | — |
+| B04.3 | 32 | 3 | 21 | 1/6 | — | — |
+| B04.4 | 46 | 4 | 30 | 4/4 | — | — |
+| B04.5 | 15 | 1 | 22 | 8/10 | — | — |
+| B05.1 | 23 | 2 | 20 | 6/14 | P73e57c18 | — |
+| B05.2 | 15 | 1 | 35 | 2/17 | — | — |
+| B05.3 | 31 | 2 | 47 | 2/18 | — | 29 / 2 |
+| B05.4 | 19 | 2 | 21 | 2/17 | — | 19 / 0 |
+| B05.5 | 31 | 2 | 29 | 1/10 | P15367bf9 (dupla leitura; coordenação) | 28 / 2 (+1 sem acerto) |
+| B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
 `sr2.py novas bio <subs>` monta `bio-complemento-<k>`. Lote 1 (12): B01.1 ×2, B01.3, B01.4 ×2, B01.5 ×2, B02.2 ×2, B02.3, B02.5 ×2. Lote 1 feito: complemento / 12 / 1 / 8 / 0/2 / —. Rodar de novo ao fim da matéria.
@@ -56,6 +59,7 @@ CONTINUAR DE: tema B04 completo (falta crítico de tela B04; crítico B03 em cur
 - P05c39044 (URCA 2024.2 q46, B02.5): oficial D mantida (gabarito corrigido, não anulada); a B também é defensável. Recursos de urca.br não acessíveis desta sessão; explicado no alerta.
 - P5894717e (IME 2025 q35, B02.3): sem gabarito oficial ("gabarito do Aprendice em preparação"); professor da super revisão resolveu às cegas e deu D = preliminar.
 - Pe8aa4f48 (PUC-Campinas 2025): oficial B mantida; a D também tem base fisiológica (CFTR abre com ATP, cloreto a favor do gradiente). Sem errata/anulação na web; explicado no alerta. Avaliar se é caso de anular.
+- P15367bf9 (UDESC 2023.2 q22, B05.5; aluno leigo sem acerto após 3 tentativas): oficial B (totipotentes), mantida após recursos; o comando pede célula que forme "qualquer um dos tipos de célula do corpo de um adulto", e a pluripotente (E) também forma. A resolução desempata pela definição ("qualquer um dos tipos" = totipotente) e o alerta explica a dupla leitura, mas o aluno leigo não chega à B só pelo raciocínio. Avaliar se é caso de anular.
 
 ## Texto da questão para a coordenação (DADO)
 - DADO B04.4 (trabalho/bio-B04.4-{1,2,3}.dados.json): P50d4c94e (rótulos da figura na E), P885a8ef9, P741cd655, P2cf1e5c1 (alternativas dentro do enunciado), Pdfdb7ef7, P426fe963, P042315a, P0c046a1 (acentos e hifens quebrados).

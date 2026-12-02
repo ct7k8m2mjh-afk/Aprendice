@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useMateria, useQuestaoComTexto, useResolucoes } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
@@ -55,7 +55,9 @@ export function RevisaoSlides() {
   const [fechada, setFechada] = useState<number | null>(null);
   const tick = useRef(Date.now());
 
-  const voltar = `/m/${m}/tema/${temaId}?aba=revisao`;
+  // aberta pela tela Revisão (?de=revisao), o Voltar leva de volta a ela, não ao tema (revisão de caminhos, 02/12)
+  const deRevisao = useSearchParams()[0].get('de') === 'revisao';
+  const voltar = deRevisao ? '/revisao?aba=conteudos' : `/m/${m}/tema/${temaId}?aba=revisao`;
   const slides = tema?.slides[sub];
   const ciclo = useMemo(() => slidesDoCiclo(slides || []), [slides]);
 

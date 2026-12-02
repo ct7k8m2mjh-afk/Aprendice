@@ -309,14 +309,15 @@ export function SimuladoExec() {
         <button className="q-volta" onClick={() => nav('/simulados')} aria-label="Sair do simulado (ele fica salvo)" title="Sair do simulado (ele fica salvo)"><Icone nome="esquerda" /><span>Sair do simulado</span></button>
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome="arquivo" /></span>
-          <span className="n">{sim.titulo}</span>
+          <span className="n" title={sim.titulo}>{sim.titulo}</span>
           <span className="t num"><span className="lg">Questão </span><b>{sim.i + 1}</b> de {sim.itens.length} · {respondidas} <span className="lg">respondidas</span><span className="cu">resp.</span></span>
           <span className="p" aria-hidden><i style={{ width: `${((sim.i + 1) / sim.itens.length) * 100}%` }} /></span>
         </div>
         {/* pausado: questões escondidas, e a folha e o Entregar também param (revisão de 19/11/2026, casca 22) */}
-        <button className="btn sec peq folha-btn" onClick={() => mostraPainel()} disabled={sim.pausado}><Icone nome="lista" tam={16} /><span>Folha de respostas</span></button>
-        <button className={'crono num' + (restante !== null && restante < 300 ? ' alerta' : '')} onClick={() => pausa(true)} aria-label="Pausar simulado" title="Pausar (P)">
-          <Icone nome="pausa" tam={15} />{restante !== null ? formataTempo(restante) : formataTempo(sim.usadoSeg)}
+        <button className="btn sec peq folha-btn" onClick={() => mostraPainel()} disabled={sim.pausado} aria-label="Folha de respostas"><Icone nome="lista" tam={16} /><span>Folha de respostas</span></button>
+        {/* o relógio alterna: pausa e retoma (antes só pausava; revisão 02/12) */}
+        <button className={'crono num' + (restante !== null && restante < 300 ? ' alerta' : '')} onClick={() => pausa(!sim.pausado)} aria-label={sim.pausado ? 'Retomar simulado' : 'Pausar simulado'} title={sim.pausado ? 'Retomar (P)' : 'Pausar (P)'}>
+          <Icone nome={sim.pausado ? 'play' : 'pausa'} tam={15} />{restante !== null ? formataTempo(restante) : formataTempo(sim.usadoSeg)}
         </button>
         <button className="btn peq" onClick={() => setConfirmaFim(true)} disabled={sim.pausado}>Entregar</button>
         <BotaoTelaCheia />

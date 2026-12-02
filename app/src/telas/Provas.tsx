@@ -1,8 +1,8 @@
 import { faixasDeAnos } from '../logica/anos';
-import { Link, useParams } from 'react-router-dom';
-import { useMemo, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { useMemo } from 'react';
 import { useTodasMaterias } from '../dados/conteudo';
-import { CATALOGO, REGIOES, campoLegivel, escolasComQuestoes, provaPorId } from '../dados/provas';
+import { CATALOGO, PROVAS_EM_PREPARO, REGIOES, campoLegivel, escolasComQuestoes, provaPorId } from '../dados/provas';
 import { useIndiceProvas } from '../dados/provasCompletas';
 import { atualiza, useEstado } from '../estado/loja';
 import { norm } from '../logica/correcao';
@@ -29,10 +29,17 @@ export function Provas() {
   }, [indiceL]);
   // pedido do dono (09/11/2026): abre na região das provas do aluno (+ ENEM); São Paulo separado do Sudeste
   const rg = useRegiao();
-  const [regiao, setRegiao] = useState<FiltroRegiao>(rg.minhas.length ? 'minha' : 'todas');
-  const conj = regioesDoFiltro(regiao, rg.minhas);
-  const [rede, setRede] = useState('');
-  const [t, setT] = useState('');
+  // busca, região e rede ficam no endereço: Voltar (do navegador ou da migalha) devolve a lista como estava (revisão 02/12)
+  const [qs, setQs] = useSearchParams();
+  const regiao = (qs.get('r') as FiltroRegiao | null) || (rg.minhas.length ? 'minha' : 'todas');
+  const rede = qs.get('rede') || '';
+  const t = qs.get('q') || '';
+  const poe = (k: string, v: string) => { const n = new URLSearchParams(qs); if (v) n.set(k, v); else n.delete(k); setQs(n, { replace: true }); };
+  const setRegiao = (v: FiltroRegiao) => poe('r', v);
+  const setRede = (v: string) => poe('rede', v);
+  const setT = (v: string) => poe('q', v);
+  // com algo digitado, a busca procura em todas as regiões (antes "fuvest" em "Minha região" não achava nada)
+  const conj = t.trim() ? null : regioesDoFiltro(regiao, rg.minhas);
   const alvo = new Set(e.perfil?.provasAlvo || []);
   const lista = CATALOGO.filter((p) => (!conj || conj.has(regiaoDaProva(p)!)) && (!rede || p.rede === rede) && (!t || norm([p.prova, p.instituicao, p.sigla, p.cidade, p.uf, p.banca].join(' ')).includes(norm(t))));
   const porReg = REGIOES.map((r) => ({ r: r.nome, l: lista.filter((p) => regiaoDaProva(p) === r.id) })).filter((x) => x.l.length);
@@ -127,7 +134,7 @@ export function ProvaDetalhe() {
               </Link>
             ))}
           </div>
-        ) : <p className="miolo">Os simulados desta prova entram quando a prova inteira estiver no site{p.provas_anteriores ? <> (<a href={p.provas_anteriores} target="_blank" rel="noreferrer noopener">provas anteriores na fonte oficial</a>)</> : ''}.</p>}
+        ) : PROVAS_EM_PREPARO.find((x) => x.catalogoId === p.id) ? <p className="miolo">{PROVAS_EM_PREPARO.find((x) => x.catalogoId === p.id)!.motivo}</p> : <p className="miolo">Os simulados desta prova entram quando a prova inteira estiver no site{p.provas_anteriores ? <> (<a href={p.provas_anteriores} target="_blank" rel="noreferrer noopener">provas anteriores na fonte oficial</a>)</> : ''}.</p>}
       </section>
     </div>
   );

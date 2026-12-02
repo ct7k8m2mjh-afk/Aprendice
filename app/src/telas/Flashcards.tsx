@@ -21,12 +21,16 @@ export function notaFlash(m: MateriaId, id: string, n: Nota, origem: string) {
 
 export function Flashcards({ sessao = false }: { sessao?: boolean }) {
   const { m } = useParams() as { m: MateriaId };
-  const [qs] = useSearchParams();
+  const [qs, setQs] = useSearchParams();
   const nav = useNavigate();
   const mc = useMateria(m);
   const s = useMateriaEstado(m);
-  const [mod, setMod] = useState(qs.get('mod') || '');
-  const [area, setArea] = useState(qs.get('area') || '');
+  // área e tema ficam no endereço: F5, Voltar e o fim da sessão voltam com o mesmo filtro (revisão de caminhos, 02/12)
+  const mod = qs.get('mod') || '';
+  const area = qs.get('area') || '';
+  const filtroUrl = new URLSearchParams({ ...(area ? { area } : {}), ...(mod ? { mod } : {}) }).toString();
+  const setMod = (v: string) => { const n = new URLSearchParams(qs); if (v) n.set('mod', v); else n.delete('mod'); setQs(n, { replace: true }); };
+  const setArea = (v: string) => { const n = new URLSearchParams(qs); if (v) n.set('area', v); else n.delete('area'); n.delete('mod'); setQs(n, { replace: true }); };
   useTitulo('Flashcards');
 
   const todos = useMemo(() => (mc ? [...mc.conteudo.flash, ...mc.conteudo.flashImg].filter((c) => !(EH_PREVIA && c.img)) : []), [mc]);
@@ -45,7 +49,8 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
     const base = ativos.filter((c) => (!qs.get('mod') || c.mod === qs.get('mod')) && (!daArea || daArea.includes(c.mod)));
     const venc = base.filter((c) => flashVencido(est.flash[c.id])).sort((a, b) => est.flash[a.id].vence - est.flash[b.id].vence);
     const novos = base.filter((c) => !est.flash[c.id]?.hist?.length).sort((a, b) => (b.peso || 0) - (a.peso || 0));
-    const l = (um ? [um] : []).concat([...venc, ...novos].map((c) => c.id).filter((x) => x !== um)).slice(0, N_SESSAO);
+    // "Revisar agora" (so=venc): só os vencidos; os novos ficam para o "Começar" seguinte (antes vinham juntos até 20)
+    const l = (um ? [um] : []).concat([...venc, ...(qs.get('so') === 'venc' ? [] : novos)].map((c) => c.id).filter((x) => x !== um)).slice(0, N_SESSAO);
     fila.push(...l);
     return fila;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -85,9 +90,9 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
     const firmes = filtrados.filter((c) => (s.flash[c.id]?.etapa || 0) >= 2).length;
     const temas = mc.conteudo.modulos.filter((x) => naArea.some((c) => c.mod === x.id));
     const ocultos = todos.filter((c) => s.flg[c.id]?.g === -1).length;
-    const nSessao = Math.min(N_SESSAO, venc + novos);
-    const params = new URLSearchParams({ ...(area ? { area } : {}), ...(mod ? { mod } : {}) }).toString();
-    const escolheArea = (a: string) => { setArea(a); setMod(''); };
+    const nSessao = Math.min(N_SESSAO, venc || novos);
+    const params = new URLSearchParams({ ...(area ? { area } : {}), ...(mod ? { mod } : {}), ...(venc ? { so: 'venc' } : {}) }).toString();
+    const escolheArea = (a: string) => setArea(a);
     return (
       <div className={`conteudo m-${m}`}>
         <CabMateria m={m} nome={info.nome} titulo={false} />
@@ -162,7 +167,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
             <div className="er"><b className="num">{v.filter((x) => x === 'e').length}</b><span>Errei</span></div>
           </div>
           <p className="miolo">Os cartões que você errou voltam ainda hoje; os demais, na data marcada.</p>
-          <div className="fc-acoes"><Link to={`/m/${m}/flashcards`} className="btn sec">Voltar aos flashcards</Link><Link to={`/m/${m}`} className="btn">Ir para {info.nome}</Link></div>
+          <div className="fc-acoes"><Link to={`/m/${m}/flashcards${filtroUrl ? `?${filtroUrl}` : ''}`} className="btn sec">Voltar aos flashcards</Link><Link to={`/m/${m}`} className="btn">Ir para {info.nome}</Link></div>
         </div>
       </div>
     );
@@ -171,7 +176,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
   return (
     <div className={`questao-tela m-${m}`}>
       <div className="q-barra">
-        <button className="q-volta" onClick={() => nav(`/m/${m}/flashcards`)} aria-label="Sair da sessão" title="Sair da sessão"><Icone nome="esquerda" /><span>Voltar</span></button>
+        <button className="q-volta" onClick={() => nav(`/m/${m}/flashcards${filtroUrl ? `?${filtroUrl}` : ''}`)} aria-label="Sair da sessão" title="Sair da sessão"><Icone nome="esquerda" /><span>Voltar</span></button>
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
           <span className="n">{info.nome}</span>

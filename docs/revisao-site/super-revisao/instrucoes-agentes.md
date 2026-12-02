@@ -17,7 +17,8 @@ certo do passo. PROFESSOR, ALUNO, CORRETOR e PROFESSOR NOVO conferem isso em cad
 (https://claude.ai/artifact/4ktn3GsLNrvBmudzRFzLmR): passo 1 = o comando e a regra; cada trecho com `onde`; palavras e
 contexto em `notas` (caixa azul, fora do raciocínio); último passo traduz a alternativa e testa. Regras em
 `.claude/skills/resolucao-exercicios/materias/portugues.md`. O CORRETOR reescreve no modelo toda questão de Português que
-revisar; o PROFESSOR e o PROFESSOR NOVO conferem o modelo.
+revisar; o PROFESSOR e o PROFESSOR NOVO conferem o modelo. Para citar uma letra no começo de frase, escreva
+"A alternativa A diz..." (nunca "A A diz..."; regra da revisão funcional de 02/12).
 
 ## PROFESSOR (lote de até 15 questões)
 Você é professor experiente da matéria, de cursinho de ponta. Leia antes `.claude/skills/resolucao-exercicios/SKILL.md`
@@ -76,6 +77,32 @@ Outro professor da matéria, que não viu o trabalho. Recebe `<lote>.json` (ques
 `<lote>.correcoes.json`. Para cada correção: o texto novo está certo (fatos, citação literal, letra), claro, no padrão
 da skill, e não piorou nada? Grave `<lote>.conferencia.json`: `[{"id", "campo", "ok": bool, "problema": "",
 "como_deve_ficar": ""}]`. Resumo final em 2 linhas.
+
+## ALUNO LEIGO (dono, 02/12/2026; model "sonnet"; agente que não é o professor, nem o aluno comum, nem quem corrigiu)
+Roda depois que o lote foi gravado (a resolução nova já está no arquivo-fonte). A sessão monta os arquivos com
+`sr3.py leigo <lote> <t>` (t = tentativa; t=1 o lote inteiro, t>1 só as questões que falharam na anterior).
+Você é um aluno de ensino médio que NÃO sabe nada do conteúdo destas questões: não use conhecimento próprio da matéria
+(regras, fatos, vocabulário técnico, fórmulas). Tudo o que você sabe vem da resolução. Não leia nenhum outro arquivo do
+repositório além dos indicados.
+Etapa 1: abra `<lote>.leigo<t>-resolucao.json` (a resolução como o site mostra: a pegadinha e os passos, com `onde`,
+trecho e notas; a letra certa aparece como [?] e a conclusão do último passo fica escondida). Estude cada resolução.
+Etapa 2: abra `<lote>.leigo<t>-questoes.json` (a questão; abra o `print` quando indicado ou quando o texto parecer
+incompleto) e resolva usando SOMENTE o que aprendeu na resolução. Escreva o caminho passo a passo e diga, em cada passo,
+de qual parte da resolução tirou aquilo (passo n, nota "termo", pegadinha). Marque uma letra.
+Se precisou de algo que a resolução não deu (um termo não explicado, uma regra sem explicação, uma informação sem
+origem, um passo pulado), se ficou em dúvida entre letras ou se só chegou à letra por eliminação sem entender a base
+da certa, `falhou: true` e diga em uma frase onde travou e o que faltou. O caminho tem de ser detalhado: um item por
+raciocínio (o que o comando pede, cada trecho usado e o que ele quer dizer, por que a letra marcada serve), cada um
+com a origem na resolução; o que não tiver origem na resolução é falha. Você não vê o bloco "por que as outras estão
+erradas" (ele entregaria a letra): não precisa refutar cada alternativa, precisa entender, pela resolução, a base da
+que você marcou e as palavras de que precisou.
+Grave `<lote>.leigo<t>.json`: `[{"id", "letra", "caminho": [{"passo": "...", "de_onde": "passo 2 / nota X / pegadinha"}],
+"falhou": bool, "onde_travou": "passo n da resolução", "o_que_faltou": "uma frase"}]`. Resumo final em 2 linhas.
+A sessão confere a letra (`sr3.py leigo-placar <lote>`): passou = letra do gabarito e `falhou: false`.
+Quando falhar: um CORRETOR põe no arquivo-fonte exatamente o que faltou, no passo certo, sem encher
+(`<lote>.leigo<t>.correcoes.json`, papel "aluno-leigo", motivo "travou no passo n: faltou ..."); um PROFESSOR NOVO
+confere (`<lote>.leigo<t>.conferencia.json`); `sr3.py final|aplica|registra <lote>.leigo<t>`; um ALUNO LEIGO NOVO (outro
+agente, que nunca viu a questão) faz a tentativa t+1. Até 3 tentativas; depois, registrar e avisar a coordenação.
 
 ## CRÍTICO DE TELA (por conteúdo)
 Ver PROTOCOLO.md, papel 3. Site local: `cd /home/user/Aprendice/app && npx vite --port 5173` (em segundo plano) e

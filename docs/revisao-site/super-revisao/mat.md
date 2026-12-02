@@ -20,13 +20,32 @@ conteúdo. Crítico de tela por conteúdo.
 | M01.5 | 32 | 27 | 12 | 0 |
 | M02.1 | 98 | 90 | 34 | 2 |
 | M02.2 | 127 | 113 | 48 | 2 |
-| M02.3 | 64 | 59 | 23 | 0 |
+| M02.3 | 66 | 61 | 23 | 0 |
 | M02.4 | 64 | 59 | 19 | 0 |
-| M02.5 | 41 | 38 | 17 | 0 |
+| M02.5 | 43 | 40 | 17 | 0 |
 | M03.1 | 300 | 283 | 103 | 0 |
+| M03.2 | 122 | 119 | 42 | 0 |
+| M03.3 | 20 | 18 | 9 | 0 |
+| M03.4 | 65 | 57 | 20 | 0 |
+| M03.5 | 17 | 17 | 8 | 0 |
+| M04.1 | 24 | 21 | 9 | 1 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5) e M03.1 (137 questões). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12) e M04.1 (12). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
+
+## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
+
+| Conteúdo | Questões | Acertou de primeira só com a resolução | Precisaram de correção | Tentativas até passar |
+|---|---|---|---|---|
+| M03.2 | 52 | 48 | 4 (Pc4620d6, P3c20b144, P16f1af45, P77a45ea1) | todas passaram com o leigo novo |
+| M03.3 | 16 | 16 | 0 | — |
+| M03.4 | 26 | 25 | 1 (P707dd352: faltava a fórmula de Bhaskara e por que fica o sinal +) | passou na 2ª tentativa |
+| M03.5 | 12 | 12 | 0 | — |
+| M04.1 | 12 | 10 | 2 (Pd91e2943: origem do 5x/7 e conta com denominador 14; P2314defd: soma 25/28 sem a conta) | passaram na 2ª tentativa |
+
+Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
+o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
+resultado); na 3ª, com o passo visível, as duas passaram sem nova mudança no texto.
 
 ## Tela (crítico por conteúdo)
 
@@ -44,9 +63,18 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
   seta pendurada no fim da linha. Só do build local (não do site no ar): banco.json de outras matérias e ícone do tema
   não carregam no `npx vite`.
 
+- M02.2–M03.1 (Pb77f6c1a, P10df5805, P19d0e8df, P2c50d86b, P38dc082): 4 blocos completos, sem rolagem lateral.
+  Dados corrigidos: linhas de conta repetidas (P10df5805, P2c50d86b) e três contas numa linha (P2c50d86b, agora " | ").
+  O resto são os casos de motor já listados (unidade repetida como nota, seta pendurada no celular).
+
+## Dado da questão para a coordenação
+
+- Pd91e2943 (M04.1, urca-2024-2): o texto da alternativa E traz sobra do cabeçalho da página ("42 QUÍMICA - 31 A 45");
+  deve ficar só "42". É dado da questão (não muda na super revisão); limpeza no banco pela coordenação.
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
 
-## CONTINUAR DE: M03.2 (lotes 1–3 em andamento; 52 questões em 4 lotes)
-Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça M03.2 desde o `sr.py lote`.
+## CONTINUAR DE: M04.2 (3 lotes: 15 + 15 + 4; lote 1 no corretor refazendo 2 itens, lote 2 e 3 no corretor)
+Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

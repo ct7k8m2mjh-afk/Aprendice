@@ -19,7 +19,7 @@ export function raiz(palavra: string): string {
 const raizes = (t: string) => norm(t).split(' ').filter(Boolean).map(raiz);
 
 /** Ordem fixa dos tipos quando a relevância empata; os flashcards vêm sempre depois de matérias, temas e conteúdos. */
-const PESO: Record<string, number> = { 'Matérias': 0, 'Temas': 1, 'Conteúdos': 2, 'Simulados': 3, 'Provas e faculdades': 4, 'Flashcards': 5 };
+const PESO: Record<string, number> = { 'Páginas': 0, 'Matérias': 0, 'Temas': 1, 'Conteúdos': 2, 'Simulados': 3, 'Provas e faculdades': 4, 'Flashcards': 5 };
 
 export interface ItemBusca { grupo: string; titulo: string; det: string }
 
