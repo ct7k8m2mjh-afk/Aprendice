@@ -15,6 +15,13 @@ escrito na tela: um movimento por linha, sem repetir a linha anterior, fração 
 `→` para processo/reação, unidade junto do número. Toda conta (inclusive nas `erradas`) se refaz em Python.
 **Geografia tem resolução em TEXTO:** a `conta` é o trecho citado ou a informação localizada (mapa, gráfico, tabela).
 
+**Regra do dono (02/12/2026), vale para professor, aluno, corretor e professor novo** (PROTOCOLO.md, "explicar de onde
+vem cada coisa"): a resolução diz **por que** aquela fórmula, lei ou processo é o que se usa (uma frase) e **de onde vem
+cada valor** (enunciado, figura, constante), mostrando onde é substituído. Termo técnico de que o aluno precisa para
+refazer (glicose, piruvato, molécula, mol...) é explicado em poucas palavras na primeira vez que aparece. Passo que só
+mostra o desenho/esquema sem dizer o que é falhou: cada etapa diz o que acontece. Conta citada na explicação vai como na
+conta, fração a/b. Continua curto: a explicação entra no lugar certo do passo, não como texto a mais.
+
 ## PROFESSOR (lote de até 15 questões do mesmo conteúdo)
 Professor experiente da matéria, de cursinho de ponta. Leia antes `.claude/skills/resolucao-exercicios/SKILL.md` e o
 guia da matéria (`.claude/skills/resolucao-exercicios/materias/biologia.md`, `quimica.md` ou `geografia.md`).
