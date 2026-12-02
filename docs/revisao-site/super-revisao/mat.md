@@ -19,7 +19,7 @@ conteúdo. Crítico de tela por conteúdo.
 | M01.4 | 91 | 88 | 31 | 0 |
 | M01.5 | 32 | 27 | 12 | 0 |
 | M02.1 | 98 | 90 | 34 | 2 |
-| M02.2 | 127 | 113 | 48 | 2 |
+| M02.2 | 159 | 142 | 51 | 2 |
 | M02.3 | 66 | 61 | 23 | 0 |
 | M02.4 | 64 | 59 | 19 | 0 |
 | M02.5 | 43 | 40 | 17 | 0 |
@@ -30,8 +30,9 @@ conteúdo. Crítico de tela por conteúdo.
 | M03.5 | 17 | 17 | 8 | 0 |
 | M04.1 | 24 | 21 | 9 | 1 |
 | M04.2 | 99 | 93 | 30 | 0 |
+| M04.3 | 411 | 382 | 81 | 1 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12) e M04.2 (34). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34) e M04.3 (85). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -44,6 +45,7 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M03.5 | 12 | 12 | 0 | — |
 | M04.1 | 12 | 10 | 2 (Pd91e2943: origem do 5x/7 e conta com denominador 14; P2314defd: soma 25/28 sem a conta) | passaram na 2ª tentativa |
 | M04.2 | 34 | 33 | 1 (P2d3ccf64: faltava de onde vem o ângulo de cosseno √2/2) | passou na 2ª tentativa |
+| M04.3 | 85 | 53 | 32 (lotes 1–4: 12; lotes 5–6, fluxo novo com o leigo listando todas as faltas: 20) | 1ª correção: 6 passaram na 2ª tentativa, 1 na 3ª; 3 tentativas sem fechar 100%: P8ac49b8b, P7a0c133, P4f6a7acf (regra de isolar a letra), 5 do lote 5 e 6 do lote 6 (detalhes de clareza; última correção feita e conferida por professor novo, sem 4º leigo) |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -104,5 +106,5 @@ Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na vers
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
 
-## CONTINUAR DE: M04.3 (6 lotes; lote 1 no corretor, lote 2 no professor, lote 3 no aluno)
+## CONTINUAR DE: M04.4 (3 lotes: 15 + 15 + 10; lote 1 no corretor, lote 2 no professor). Crítico de tela M03.2–M04.2 em andamento.
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
