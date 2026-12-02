@@ -102,6 +102,10 @@ Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na vers
   um aviso `divisao` no `checa.py` e a correção em massa com professor novo por amostra, como manda o FLUXO-NOVO.
   Nos lotes que revisei, os professores já trocam caso a caso.
 
+- **Conjunto com barra dentro da conta** (`{x ∈ ℝ | x ≤ 2}`): o motor lê " | " como separador de contas e parte o
+  conjunto em duas linhas. Corrigido em P7a78de46 (a forma com a barra foi para o `porque`); há mais 2 contas assim nas
+  provas. Proposta: o `checa.py` avisar " | " entre chaves.
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
