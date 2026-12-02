@@ -106,6 +106,11 @@ Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na vers
   conjunto em duas linhas. Corrigido em P7a78de46 (a forma com a barra foi para o `porque`); há mais 2 contas assim nas
   provas. Proposta: o `checa.py` avisar " | " entre chaves.
 
+- **"Não confere" nas erradas** (regra nova da coordenação, 02/12): nos conteúdos já revisados (M01.1–M04.4) há 851
+  explicações de alternativa errada com "não confere" (de 2 818); M04.3 tem 137, M03.1 136, M04.2 75. Nem todas estão
+  erradas (às vezes não há caminho plausível), mas cada uma precisa dizer o engano que chega perto. Plano: correção em
+  massa por conteúdo (corretor reescreve com o raciocínio; professor novo confere amostra de 10), depois de fechar M04.
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
