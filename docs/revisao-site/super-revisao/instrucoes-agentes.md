@@ -17,7 +17,8 @@ certo do passo. PROFESSOR, ALUNO, CORRETOR e PROFESSOR NOVO conferem isso em cad
 (https://claude.ai/artifact/4ktn3GsLNrvBmudzRFzLmR): passo 1 = o comando e a regra; cada trecho com `onde`; palavras e
 contexto em `notas` (caixa azul, fora do raciocínio); último passo traduz a alternativa e testa. Regras em
 `.claude/skills/resolucao-exercicios/materias/portugues.md`. O CORRETOR reescreve no modelo toda questão de Português que
-revisar; o PROFESSOR e o PROFESSOR NOVO conferem o modelo.
+revisar; o PROFESSOR e o PROFESSOR NOVO conferem o modelo. Para citar uma letra no começo de frase, escreva
+"A alternativa A diz..." (nunca "A A diz..."; regra da revisão funcional de 02/12).
 
 ## PROFESSOR (lote de até 15 questões)
 Você é professor experiente da matéria, de cursinho de ponta. Leia antes `.claude/skills/resolucao-exercicios/SKILL.md`

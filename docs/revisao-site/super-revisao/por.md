@@ -7,11 +7,15 @@ Achados: `por-achados.jsonl` (uma linha por achado). Arquivos de trabalho (fora 
 Total: 4.987 questões com resolução em 57 conteúdos (P01.1 … P12.5), na ordem de `sr3.py subs por`;
 dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
 
-CONTINUAR DE: P01.2 (lotes 1–12 gravados = 180 questões; 11 e 12 já no MODELO NOVO de 02/12; 13 e 14 com aluno pronto e
-professor em andamento em `trabalho/`). Lotes 1–10 de P01.2 e todo o P01.1 foram revistos antes do modelo: reescrever no modelo depois. Questões já revistas: `por-revisadas.json` (versionado; `sr3.py lote por <sub> 0` monta o próximo
-lote só com questões fora dessa lista, então serve em qualquer contêiner). Lotes de trabalho, se o contêiner for o
-mesmo: `trabalho/por-P01.2-*` (lote sem `.final.json` ainda não foi gravado). P01.1 ganhou 8 questões novas em 27/11
-(provas novas do Drive): fazer um lote 18 de P01.1 (`sr3.py lote por P01.1 0`).
+CONTINUAR DE (02/12, noite): P01.2 lotes 1–16 gravados (11–16 no MODELO NOVO); lote 17 no corretor, lote 18 no aluno.
+Conversão ao modelo das questões revistas antes dele: P01.1 m1–m3 gravados, m4 no professor novo; gerar os próximos
+com `sr3.py modelo por P01.1` e depois `sr3.py modelo por P01.2` (lotes 1–10). Questões já revistas: `por-revisadas.json`
+(versionado; `sr3.py lote por <sub> 0` monta o próximo lote só com questões fora dessa lista). Lote sem `.final.json`
+ainda não foi gravado. P01.1 ganhou 8 questões novas em 27/11: fazer um lote novo de P01.1 (`sr3.py lote por P01.1 0`).
+`sr3.py aplica` grava "A alternativa X" no lugar de "A X" (regra da revisão funcional de 02/12) e aceita `antes` antigo.
+Transcrição estragada (para a coordenação): Peb774f87 (UPE; texto de outras questões), P695a04e3, Paf802a9d, Pbfa7a31a
+(resíduos "13", "01", "#####" nas alternativas), P2f2c8bc1 (trecho de Capitães da Areia colado na alternativa E),
+P54279fd0 (números romanos e grifo perdidos).
 Roteiro de orquestração: `orquestrador-sr3.md` (a sessão principal orquestra; subagente não tem a ferramenta Agent).
 Regras da coordenação: no máximo 4 agentes ao mesmo tempo (3 + a sessão); ALUNO e CRÍTICO DE TELA com model "sonnet";
 cada agente pode pegar 2 lotes.
