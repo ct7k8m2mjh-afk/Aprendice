@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Icone, type NomeIcone } from './Icone';
 import { Logo } from './comum';
+import { registraPagina } from '../logica/historico';
 import { MATERIAS_MENU, materia, type MateriaInfo } from '../dados/materias';
 import { atualiza, useEstado } from '../estado/loja';
 import { Protecao } from './Protecao';
@@ -96,6 +97,7 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
     return () => removeEventListener('scroll', f);
   }, []);
   useEffect(() => { setBusca(false); scrollTo(0, 0); }, [loc.pathname]);
+  useEffect(() => { registraPagina(loc.pathname); }, [loc.pathname, loc.key]);
 
   const mAtual = loc.pathname.match(/^\/m\/(\w+)/)?.[1];
   // ao entrar numa matéria, o site inteiro (menu, abas, onda, anel da meta) assume a cor dela

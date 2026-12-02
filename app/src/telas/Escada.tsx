@@ -1,3 +1,4 @@
+import { esqueceRespostas } from '../logica/historico';
 import { Link, useParams } from 'react-router-dom';
 import { useState } from 'react';
 import { useMateria } from '../dados/conteudo';
@@ -104,10 +105,10 @@ export function Escada() {
             (antes era um beco sem saída; revisão funcional, dono 02/12/2026) */}
         {!prox && proxConteudo
           ? <span className="escada-fim-acoes" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <Link to={`/m/${m}/q/${l[0].id}?ctx=escada`} className="btn sec">Refazer do início</Link>
+              <Link to={`/m/${m}/q/${l[0].id}?ctx=escada`} className="btn sec" onClick={() => esqueceRespostas(l.map((x) => x.id))}>Refazer do início</Link>
               <Link to={`/m/${m}/escada/${proxConteudo.id}`} className="btn">Próximo conteúdo <Icone nome="direita" /></Link>
             </span>
-          : <Link to={`/m/${m}/q/${(prox || l[0]).id}?ctx=escada`} className="btn">{p.feitas === 0 ? 'Começar' : prox ? 'Continuar' : 'Refazer do início'} <Icone nome="direita" /></Link>}
+          : <Link to={`/m/${m}/q/${(prox || l[0]).id}?ctx=escada`} className="btn" onClick={() => { if (!prox) esqueceRespostas(l.map((x) => x.id)); }}>{p.feitas === 0 ? 'Começar' : prox ? 'Continuar' : 'Refazer do início'} <Icone nome="direita" /></Link>}
       </div>
 
       {resumos?.[sub]?.length ? (

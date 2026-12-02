@@ -1,4 +1,5 @@
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { anteriorE, marcaRespondida, respostaDaVisita } from '../logica/historico';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
 import { useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
@@ -91,33 +92,43 @@ export function QuestaoTela() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mc, q?.sub, q?.id, ctx, nv]);
 
-  useEffect(() => { setEscolha(null); setConf(null); setRevelado(false); setPista(false); setRiscadas(new Set()); setAba('res'); }, [id]);
+  useEffect(() => {
+    setPista(false); setRiscadas(new Set()); setAba('res');
+    // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12)
+    const r = ctx !== 'revisao' ? respostaDaVisita(id) : null;
+    setEscolha((r?.letra as Letra) || null); setConf((r?.conf as Conf) || null); setRevelado(!!r);
+  }, [id, ctx]);
 
   const pos = fila.findIndex((x) => x.id === id);
   const prox = pos >= 0 ? fila[pos + 1] : undefined;
   const ant = pos > 0 ? fila[pos - 1] : undefined;
   const voltarPara = ctx === 'revisao' ? '/revisao' : q ? `/m/${m}/escada/${q.sub}` : `/m/${m}`;
 
+  // Enter logo depois de confirmar não pula a correção (Enter-Enter passava direto; revisão 02/12)
+  const reveladoEm = useRef(0);
   const confirma = () => {
     if (!q || !escolha || revelado) return;
     registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), conf, dica: pista ? 1 : 0, ctx });
+    marcaRespondida(q.id, escolha, conf);
+    reveladoEm.current = Date.now();
     setRevelado(true);
     setAba('res');
     requestAnimationFrame(() => mostraPainel(true));
   };
-  const vaiPara = (x?: Questao) => { if (x) nav(`/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}`, { replace: true }); else nav(voltarPara); };
+  const volta = () => { if (anteriorE(voltarPara)) nav(-1); else nav(voltarPara); };
+  const vaiPara = (x?: Questao) => { if (x) nav(`/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}`, { replace: true }); else volta(); };
 
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
       const alvo = e.target as HTMLElement;
       if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA') || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (q?.indisponivel || (q && !q.gab && mc?.ocultas?.has(q.id))) { if (e.key === 'Escape') { if (telaCheia) defineTelaCheia(false); else nav(voltarPara); } return; }
+      if (q?.indisponivel || (q && !q.gab && mc?.ocultas?.has(q.id))) { if (e.key === 'Escape') { if (telaCheia) defineTelaCheia(false); else volta(); } return; }
       // revisão funcional (02/12): com a imagem ampliada aberta, as teclas são dela (o Esc fecha lá);
       // pausada, a questão escondida não recebe resposta (só P retoma e Esc sai);
       // Enter num botão ou link aciona esse botão (Dica, Ampliar…), não confirma a resposta
       if (document.querySelector('.lupa')) return;
       const k = e.key.toUpperCase();
-      if (crono.pausado) { if (k === 'P') crono.alterna(); else if (e.key === 'Escape') nav(voltarPara); return; }
+      if (crono.pausado) { if (k === 'P') crono.alterna(); else if (e.key === 'Escape') volta(); return; }
       if (e.key === 'Enter' && alvo?.closest('button, a, summary, [role="button"]')) return;
       const mapa: Record<string, Letra> = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
       const l = (['A', 'B', 'C', 'D', 'E'].includes(k) ? k : mapa[k]) as Letra | undefined;
@@ -125,11 +136,11 @@ export function QuestaoTela() {
         e.preventDefault();
         if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; });
         else setEscolha(l);
-      } else if (e.key === 'Enter') { e.preventDefault(); revelado ? vaiPara(prox) : confirma(); }
+      } else if (e.key === 'Enter') { e.preventDefault(); if (!revelado) confirma(); else if (Date.now() - reveladoEm.current > 900) vaiPara(prox); }
       else if (k === 'H' && !revelado) { setPista(true); setAba('res'); }
       else if (k === 'P' && !revelado) crono.alterna();
       else if (e.key === 'ArrowRight' && revelado) vaiPara(prox);
-      else if (e.key === 'Escape') { if (telaCheia) defineTelaCheia(false); else nav(voltarPara); }
+      else if (e.key === 'Escape') { if (telaCheia) defineTelaCheia(false); else volta(); }
     };
     addEventListener('keydown', f);
     return () => removeEventListener('keydown', f);
@@ -148,7 +159,7 @@ export function QuestaoTela() {
   const sub = mod?.subs.find((x) => x.id === q.sub);
   const oculta = !!mc.ocultas?.has(q.id);
   const etqOculta = oculta ? <span className="etq aviso" title={q.pendente}>{ETIQUETA_OCULTO}</span> : null;
-  if (q.indisponivel || (oculta && !q.gab)) return <QuestaoIndisponivel m={m} q={q} mc={mc} mod={mod} sub={sub} ctx={ctx} aoVoltar={() => nav(voltarPara)} etq={etqOculta} />;
+  if (q.indisponivel || (oculta && !q.gab)) return <QuestaoIndisponivel m={m} q={q} mc={mc} mod={mod} sub={sub} ctx={ctx} aoVoltar={volta} etq={etqOculta} />;
   const r = res?.[q.id];
   const textoPista = q.pista || r?.pista;
   const eq = s.q[q.id];
@@ -164,7 +175,7 @@ export function QuestaoTela() {
   return (
     <div className={`questao-tela m-${m}`}>
       <div className="q-barra">
-        <button className="q-volta" onClick={() => nav(voltarPara)} aria-label="Voltar" title="Voltar (Esc)"><Icone nome="esquerda" /><span>Voltar</span></button>
+        <button className="q-volta" onClick={volta} aria-label="Voltar" title="Voltar (Esc)"><Icone nome="esquerda" /><span>Voltar</span></button>
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
           <span className="n">{ctx === 'revisao' ? 'Revisão' : nomeMat}</span>

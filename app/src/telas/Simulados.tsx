@@ -174,7 +174,9 @@ function EscolhaConteudo() {
   const salvo = useMemo(() => { try { return JSON.parse(sessionStorage.getItem('ap-sim-conteudo') || 'null') as { m: MateriaId; sel: string[]; n: number } | null; } catch { return null; } }, []);
   const ultimaM = useEstado().pref.ultimaMateria as MateriaId | undefined;
   // sem escolha guardada, abre na última matéria estudada (antes abria sempre em Biologia; revisão 02/12)
-  const [m, setM] = useState<MateriaId>(salvo?.m || (MATERIAS_ATIVAS.some((x) => x.id === ultimaM) ? ultimaM! : 'bio'));
+  const mUrl = useSearchParams()[0].get('m') as MateriaId | null;
+  // aberto de dentro de uma matéria (?m=), já começa nela (revisão de caminhos, 02/12)
+  const [m, setM] = useState<MateriaId>((mUrl && MATERIAS_ATIVAS.some((x) => x.id === mUrl) ? mUrl : null) || salvo?.m || (MATERIAS_ATIVAS.some((x) => x.id === ultimaM) ? ultimaM! : 'bio'));
   const [sel, setSel] = useState<Set<string>>(new Set(salvo?.sel || []));
   const [n, setN] = useState<number>(salvo?.n || 20);
   useEffect(() => { try { sessionStorage.setItem('ap-sim-conteudo', JSON.stringify({ m, sel: [...sel], n })); } catch { /* sem armazenamento */ } }, [m, sel, n]);
