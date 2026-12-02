@@ -144,3 +144,7 @@ SEGUNDO PROFESSOR só com risco (certeza baixa, letra diferente do gabarito, ach
 Ajuste da coordenação (02/12, FLUXO-NOVO.md 93aa1e620): o leigo lista TODAS as faltas de uma vez. Vocabulário que se
 repete no conteúdo inteiro vira correção em massa (uma frase curta no 1º passo, só com os termos daquela questão).
 Questão que ainda falhar só por vocabulário já explicado: registrar como "leigo-limite" e seguir.
+
+Ajuste da coordenação (02/12, SR-3): no arquivo do leigo, cada letra escondida vira um símbolo fixo na questão ([α], [β]...;
+a mesma letra sempre o mesmo símbolo). Questão em que o professor ou o leigo dependa de texto ou figura que o site não
+mostra: registrar no achados com a marca "texto-base-d12" (decisão d12 do dono) e seguir, sem mais rodadas.
