@@ -9,35 +9,35 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: tema B04 completo (falta crítico de tela B04; crítico B03 em curso); B05.1 (corretor), B05.2 (professor), B05.3 em diante. Retomada pedida pelo dono em 01/12. Aluno e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B05.3 em diante (B05.1 e B05.2 feitos; crítico B03 feito; falta crítico de tela B04 e B05). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
-| Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito |
-|---|---|---|---|---|---|
-| B01.1 | 46 | 4 | 88 | 4/73 | Pe8aa4f48 (ver coordenação) |
-| B01.3 | 36 | 3 | 63 | 3/29 | — |
-| B01.4 | 45 | 3 | 55 | 6/39 | — |
-| B01.5 | 27 | 2 | 28 | 1/15 | P71189cd1 |
-| B01.6 | 18 | 2 | 20 | 5/13 | — |
-| B02.1 | 18 | 2 | 13 | 2/3 | — |
-| B02.2 | 28 | 2 | 24 | 0/30 | — |
-| B02.3 | 21 | 2 | 25 | 3/18 | — |
-| B02.4 | 22 | 2 | 41 | 2/37 | — |
-| B02.5 | 26 | 2 | 15 | 2/11 | P05c39044 |
-| B03.1 | 9 | 1 | 6 | 0/4 | — |
-| B03.2 | 13 | 1 | 8 | 0/6 | — |
-| B03.3 | 27 | 2 | 39 | 10/36 | — |
-| B03.4 | 28 | 2 | 50 | 1/21 | — |
-| B03.5 | 40 | 3 | 27 | 2/5 | Pf50ed6de |
-| B03.6 | 22 | 2 | 50 | 29/16 | — |
-| B04.1 | 21 | 2 | 30 | 2/25 | — |
-| B04.2 | 18 | 2 | 17 | 1/11 | — |
-| B04.3 | 32 | 3 | 21 | 1/6 | — |
-| B04.4 | 46 | 4 | 30 | 4/4 | — |
-| B04.5 | 15 | 1 | 22 | 8/10 | — |
-| B05.1 | 23 | 2 | 20 | 6/14 | P73e57c18 |
-| B05.2 | 15 | 1 | 35 | 2/17 | — |
-| B01.2 | 8 | 1 | 8 | 1/3 | — |
+| Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
+|---|---|---|---|---|---|---|
+| B01.1 | 46 | 4 | 88 | 4/73 | Pe8aa4f48 (ver coordenação) | — |
+| B01.3 | 36 | 3 | 63 | 3/29 | — | — |
+| B01.4 | 45 | 3 | 55 | 6/39 | — | — |
+| B01.5 | 27 | 2 | 28 | 1/15 | P71189cd1 | — |
+| B01.6 | 18 | 2 | 20 | 5/13 | — | — |
+| B02.1 | 18 | 2 | 13 | 2/3 | — | — |
+| B02.2 | 28 | 2 | 24 | 0/30 | — | — |
+| B02.3 | 21 | 2 | 25 | 3/18 | — | — |
+| B02.4 | 22 | 2 | 41 | 2/37 | — | — |
+| B02.5 | 26 | 2 | 15 | 2/11 | P05c39044 | — |
+| B03.1 | 9 | 1 | 6 | 0/4 | — | — |
+| B03.2 | 13 | 1 | 8 | 0/6 | — | — |
+| B03.3 | 27 | 2 | 39 | 10/36 | — | — |
+| B03.4 | 28 | 2 | 50 | 1/21 | — | — |
+| B03.5 | 40 | 3 | 27 | 2/5 | Pf50ed6de | — |
+| B03.6 | 22 | 2 | 50 | 29/16 | — | — |
+| B04.1 | 21 | 2 | 30 | 2/25 | — | — |
+| B04.2 | 18 | 2 | 17 | 1/11 | — | — |
+| B04.3 | 32 | 3 | 21 | 1/6 | — | — |
+| B04.4 | 46 | 4 | 30 | 4/4 | — | — |
+| B04.5 | 15 | 1 | 22 | 8/10 | — | — |
+| B05.1 | 23 | 2 | 20 | 6/14 | P73e57c18 | — |
+| B05.2 | 15 | 1 | 35 | 2/17 | — | — |
+| B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
 `sr2.py novas bio <subs>` monta `bio-complemento-<k>`. Lote 1 (12): B01.1 ×2, B01.3, B01.4 ×2, B01.5 ×2, B02.2 ×2, B02.3, B02.5 ×2. Lote 1 feito: complemento / 12 / 1 / 8 / 0/2 / —. Rodar de novo ao fim da matéria.

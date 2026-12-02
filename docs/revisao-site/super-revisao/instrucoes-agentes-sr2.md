@@ -58,8 +58,31 @@ confuso, ambíguo, longo demais, termo desconhecido. Grave `<lote>.aluno-2.json`
 `[{"id", "acertou", "refiz", "falhou": bool, "onde_travou", "por_que_eu_errei_explicou": "sim|não|n/a — motivo",
 "confuso": ["..."]}]`. Responda só 3 linhas.
 
+## ALUNO LEIGO (pedido do dono, 02/12/2026; model "sonnet"; agente diferente de todos os outros)
+Aluno de ensino médio que NÃO sabe nada do conteúdo da questão: não usa conhecimento próprio da matéria (fórmula,
+regra, fato, vocabulário técnico). Tudo o que ele sabe vem da resolução do site. Não leia nenhum arquivo além dos
+indicados. Arquivos montados por `python3 ferramentas/resolucoes/leigo.py prepara <lote> <t> [ids]` (t = tentativa):
+1. Abra `<lote>.leigo<t>-resolucao.json` (a correção como o site mostra, com a letra certa e o valor final
+   `[escondido]`; "por que as outras estão erradas" sem as letras) e estude cada resolução.
+2. Só depois abra `<lote>.leigo<t>-questoes.json` (enunciado, alternativas; abra o `print` quando `ler_o_print` for
+   true ou houver figura) e resolva usando SOMENTE o que aprendeu na resolução, passo a passo, dizendo em cada passo de
+   qual parte da resolução tirou aquilo.
+3. Marque uma letra. Se precisou de algo que a resolução não deu (fórmula sem explicação, valor sem origem, termo não
+   explicado, passo pulado), `falhou: true`, mesmo que tenha acertado.
+Grave `<lote>.leigo<t>.json`: `[{"id","letra","caminho":[{"passo":"...","de_onde":"passo 2 / pegadinha / ..."}],
+"falhou": bool,"onde_travou":"passos.N | pegadinha | ...","faltou":"uma frase"}]`. Responda só 2 linhas.
+Fluxo: tentativa 1 roda junto com professor e aluno, sobre a resolução original; as falhas vão ao CORRETOR (papel
+`aluno-leigo`, campo = onde travou, só o que faltou, no passo certo). Depois do aplica e da conferência do professor
+novo, `leigo.py confere` lista quem falhou; `leigo.py prepara <lote> 2 <ids>` (lê o arquivo-fonte JÁ corrigido) e um
+ALUNO LEIGO NOVO (outro agente, que nunca viu a questão) refaz. Nova falha: corretor (grava
+`<lote>.leigo<t>-correcoes.json` e roda o aplica) → professor novo → leigo novo. Até 3 tentativas; sem acerto, vai para
+"Para coordenação" no `<m>.md`. Registro: `leigo.py registra <m> <lotes>` (achados com "papel":"aluno-leigo" e a linha
+"acertou de primeira X · precisou de correção Y" para a tabela do `<m>.md`).
+
 ## CORRETOR (agente diferente do professor e do aluno)
-Recebe `<lote>.json`, `<lote>.professor.json`, `<lote>.aluno-1.json`, `<lote>.aluno-2.json`. Leia a SKILL e o guia da
+Recebe `<lote>.json`, `<lote>.professor.json`, `<lote>.aluno-1.json`, `<lote>.aluno-2.json`, `<lote>.leigo1.json`
+(e, nas tentativas seguintes, `<lote>.leigo<t>.json` só com as falhas: corrija exatamente o que faltou, no passo certo,
+sem encher de texto; grave em `<lote>.leigo<t>-correcoes.json`, papel "aluno-leigo"). Leia a SKILL e o guia da
 matéria. Para cada apontamento, decida se procede conferindo no texto e no print (e em Python, se for conta). Corrija só
 o que procede, no padrão da skill, sem inflar. Nunca mude enunciado, gabarito, ids. Citação entre aspas = literal da
 prova. Sem emoji. Sem presumir gênero de pessoa. Fração `a/b`. Nas `erradas`, o texto real de cada alternativa.

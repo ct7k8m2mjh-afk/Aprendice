@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Super revisão — papel ALUNO LEIGO (pedido do dono, 02/12/2026).
+
+O aluno leigo não sabe nada da matéria: estuda primeiro a RESOLUÇÃO (letra certa e valor final escondidos) e depois
+resolve a questão usando só o que aprendeu nela. Se errar ou precisar de algo que a resolução não deu, ela FALHOU.
+
+  python3 ferramentas/resolucoes/leigo.py prepara <lote> [t] [id ...]
+      grava em docs/revisao-site/super-revisao/trabalho/:
+        <lote>.leigo<t>-resolucao.json  (a resolução como o site mostra, LIDA DO ARQUIVO-FONTE ATUAL, sem a letra
+                                         certa nem o valor final; "por que as outras estão erradas" sem as letras)
+        <lote>.leigo<t>-questoes.json   (enunciado/print e alternativas)
+      t = tentativa (1 = primeira; padrão 1). ids: só essas questões (nas tentativas 2 e 3, as que falharam).
+  python3 ferramentas/resolucoes/leigo.py confere <lote> [t]
+      lê <lote>.leigo<t>.json [{"id","letra","caminho":[{"passo","de_onde"}],"falhou","onde_travou","faltou"}],
+      compara com o gabarito e imprime quem passou e quem falhou (ids para a próxima tentativa).
+  python3 ferramentas/resolucoes/leigo.py registra <m> <lote> [<lote> ...]
+      acrescenta em <m>-achados.jsonl uma linha "papel":"aluno-leigo" por falha (passo, o que faltou, correção feita
+      = itens de <lote>.correcoes.json / <lote>.leigo<t>-correcoes.json com papel "aluno-leigo") e imprime
+      "acertou de primeira X · precisou de correção Y · sem acerto após 3 tentativas Z" para o <m>.md.
+"""
+import glob
+import json
+import os
+import random
+import re
+import sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SR = os.path.join(RAIZ, 'docs', 'revisao-site', 'super-revisao')
+TRAB = os.path.join(SR, 'trabalho')
+CAMPOS_RES = ('quadro', 'caminhos', 'visual')
+ESC = '[escondido]'
+
+
+def ler(f, p=None):
+    f = f if os.path.isabs(f) else os.path.join(TRAB, f)
+    if not os.path.exists(f):
+        return p
+    return json.load(open(f, encoding='utf-8'))
+
+
+def gravar(nome, d):
+    with open(os.path.join(TRAB, nome), 'w', encoding='utf-8') as h:
+        json.dump(d, h, ensure_ascii=False, indent=1)
+        h.write('\n')
+
+
+def res_atual(e):
+    """resolução atual no arquivo-fonte (depois das correções); sem fonte, a do lote."""
+    if not e.get('fonte'):
+        return e['resolucao_no_site']
+    d = ler(os.path.join(RAIZ, e['fonte']), {})
+    v = d.get(e.get('fonte_id') or e['id'])
+    if v is None:
+        return e['resolucao_no_site']
+    if 'resolucao' in v and isinstance(v['resolucao'], dict):
+        r = dict(v['resolucao'])
+        for c in CAMPOS_RES:
+            if c in v:
+                r[c] = v[c]
+        return r
+    return v
+
+
+def esconde(txt, gab, alt_certa):
+    if not isinstance(txt, str):
+        return txt
+    s = re.sub(r'\b([Aa]lternativas?|[Ll]etras?|[Gg]abarito|[Rr]esposta)\s*:?\s*\(?' + gab + r'\)?(?![a-zà-ú])',
+               lambda m: m.group(1) + ' ' + ESC, txt)
+    s = re.sub(r'\(' + gab + r'\)', '(' + ESC + ')', s)
+    a = (alt_certa or '').strip().strip('.').strip()
+    a = re.sub(r'^\(\s*\)\s*', '', a)
+    if len(a) >= 3:
+        s = s.replace(a, ESC)
+    return s
+
+
+def limpa(v, gab, alt):
+    if isinstance(v, str):
+        return esconde(v, gab, alt)
+    if isinstance(v, list):
+        return [limpa(x, gab, alt) for x in v]
+    if isinstance(v, dict):
+        return {k: limpa(x, gab, alt) for k, x in v.items()}
+    return v
+
+
+def cmd_prepara(lote, t=1, ids=None):
+    ent = ler(lote + '.json')
+    if ent is None:
+        sys.exit(f'{lote}.json não existe')
+    if ids:
+        ent = [e for e in ent if e['id'] in ids]
+    rs, qs = [], []
+    for e in ent:
+        r = res_atual(e)
+        gab = e['gabarito_oficial']
+        alts = e.get('alternativas') or {}
+        alt = alts.get(gab) if isinstance(alts, dict) else None
+        erradas = [limpa(v, gab, alt) for k, v in sorted((r.get('erradas') or {}).items()) if k != gab]
+        random.Random(e['id']).shuffle(erradas)
+        rs.append({'id': e['id'],
+                   'a_pegadinha': limpa(r.get('armadilha'), gab, alt),
+                   'resolucao_passo_a_passo': [limpa({k: p.get(k) for k in ('faz', 'conta', 'porque') if p.get(k)},
+                                                     gab, alt) for p in r.get('passos', [])],
+                   **({'quadro': limpa(r['quadro'], gab, alt)} if r.get('quadro') else {}),
+                   'por_que_outras_alternativas_estao_erradas (sem as letras)': erradas})
+        qs.append({x: e[x] for x in ('id', 'prova', 'texto_da_prova', 'alternativas', 'print', 'ler_o_print')
+                   if x in e})
+    gravar(f'{lote}.leigo{t}-resolucao.json', rs)
+    gravar(f'{lote}.leigo{t}-questoes.json', qs)
+    print(f'{lote}.leigo{t}: {len(rs)} questões')
+
+
+def cmd_confere(lote, t=1):
+    gab = {e['id']: e['gabarito_oficial'] for e in ler(lote + '.json', [])}
+    r = ler(f'{lote}.leigo{t}.json', [])
+    ok, falha = [], []
+    for x in r:
+        bom = (x.get('letra') or '').strip().upper()[:1] == gab.get(x['id']) and not x.get('falhou')
+        (ok if bom else falha).append(x['id'])
+    print(f'{lote} tentativa {t}: passou {len(ok)} · falhou {len(falha)}')
+    if falha:
+        print('falharam:', ' '.join(falha))
+    return ok, falha
+
+
+def cmd_registra(m, lotes):
+    linhas = []
+    prim = corr = sem = 0
+    for lt in lotes:
+        sub = lt.split('-')[1]
+        gab = {e['id']: e['gabarito_oficial'] for e in ler(lt + '.json', [])}
+        tent = {}
+        for t in (1, 2, 3, 4):
+            for x in ler(f'{lt}.leigo{t}.json', []) or []:
+                bom = (x.get('letra') or '').strip().upper()[:1] == gab.get(x['id']) and not x.get('falhou')
+                tent.setdefault(x['id'], []).append((t, bom, x))
+        cors = [c for f in [lt + '.correcoes.json'] + [f'{lt}.leigo{t}-correcoes.json' for t in (1, 2, 3)]
+                for c in (ler(f, []) or []) if c.get('papel') == 'aluno-leigo']
+        for qid, hs in tent.items():
+            if hs[0][1]:
+                prim += 1
+                continue
+            if any(b for _, b, _ in hs):
+                corr += 1
+            else:
+                sem += 1
+            for t, b, x in hs:
+                if b:
+                    continue
+                feitas = [c for c in cors if c.get('id') == qid]
+                linhas.append({'id': qid, 'sub': sub, 'papel': 'aluno-leigo', 'campo': x.get('onde_travou', ''),
+                               'problema': f"tentativa {t}: marcou {x.get('letra')}; faltou: {x.get('faltou', '')}",
+                               'correcao': '; '.join(f"{c.get('campo')}: {c.get('novo') if isinstance(c.get('novo'), str) else json.dumps(c.get('novo'), ensure_ascii=False)[:300]}" for c in feitas)[:600],
+                               'status': 'corrigido' if any(b2 for _, b2, _ in hs) else 'coordenação: sem acerto após 3 tentativas'})
+    with open(os.path.join(SR, f'{m}-achados.jsonl'), 'a', encoding='utf-8') as h:
+        for x in linhas:
+            h.write(json.dumps(x, ensure_ascii=False) + '\n')
+    print(f'aluno leigo: acertou de primeira {prim} · precisou de correção {corr} · sem acerto após 3 tentativas {sem}')
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if len(a) >= 2 and a[0] == 'prepara':
+        t = int(a[2]) if len(a) > 2 else 1
+        cmd_prepara(a[1], t, set(a[3:]) or None)
+    elif len(a) >= 2 and a[0] == 'confere':
+        cmd_confere(a[1], int(a[2]) if len(a) > 2 else 1)
+    elif len(a) >= 3 and a[0] == 'registra':
+        cmd_registra(a[1], a[2:])
+    else:
+        sys.exit(__doc__)
