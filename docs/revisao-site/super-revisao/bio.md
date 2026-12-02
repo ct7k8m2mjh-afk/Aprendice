@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: tema B03 completo (falta crítico de tela B03); B04.1 (conferência), B04.2 (professor feito; aluno a abrir), B04.3 em diante. Retomada pedida pelo dono em 01/12. Aluno e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: tema B04 completo (falta crítico de tela B04; crítico B03 em curso); B05.1 (corretor), B05.2 (professor), B05.3 em diante. Retomada pedida pelo dono em 01/12. Aluno e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito |
@@ -34,6 +34,7 @@ CONTINUAR DE: tema B03 completo (falta crítico de tela B03); B04.1 (conferênci
 | B04.2 | 18 | 2 | 17 | 1/11 | — |
 | B04.3 | 32 | 3 | 21 | 1/6 | — |
 | B04.4 | 46 | 4 | 30 | 4/4 | — |
+| B04.5 | 15 | 1 | 22 | 8/10 | — |
 | B01.2 | 8 | 1 | 8 | 1/3 | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
