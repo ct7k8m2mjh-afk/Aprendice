@@ -93,3 +93,4 @@ parte "solidão urbana" da alternativa vem do resto da crônica, que a prova nã
 ## Texto-base incompleto (marca "texto-base-d12", decisão d12 do dono; coordenação implementa)
 Questões em que o professor ou o leigo dependem de texto que o site não mostra: P56aea9e8, Pa65cc39c, P65667e3b, P789b2ec7, P2f2c8bc1, P88dd1905, Pc59cba33, P3c834c10, P4e788ad1, P80ebf01d, P036ef1d4.
 Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do leigo.
+| P01.2 (lote 26, fluxo novo) | 15 | 13 | 2 (passaram na 2ª tentativa) | 0 |
