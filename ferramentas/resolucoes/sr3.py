@@ -8,6 +8,8 @@ Antes: `cd app && python3 scripts/converte.py` (lê o banco montado em app/publi
                                                                  que ainda não estão em lote nenhum (k = 0: próximo número);
                                                                  grava docs/revisao-site/super-revisao/trabalho/<m>-<sub>-<k>.json
                                                                  (questão, gabarito, print, resolução como o site mostra, fonte)
+  python3 ferramentas/resolucoes/sr3.py modelo <m> <sub>         lote de conversão ao modelo de Português (02/12/2026):
+                                                                 questões já revistas fora do modelo → trabalho/<m>-<sub>-mK.json
   python3 ferramentas/resolucoes/sr3.py aplica <correcoes.json>  aplica no arquivo-fonte (app-atual/<m>/res ou
                                                                  app/conteudo-fonte/provas/<p>/resolucoes*.json):
       [{"id": "...", "campo": "erradas.B" | "passos.2.porque" | "armadilha" | "essencial.cuidado" | "antes.texto" ...,
@@ -301,6 +303,54 @@ def cmd_final(lote):
     print(lote, len(out), 'correções finais;', troc, 'com o texto do professor novo')
 
 
+def no_modelo(r):
+    """resolução já no modelo de Português (02/12/2026): algum passo com `onde`."""
+    return any(isinstance(x, dict) and x.get('onde') for x in (r.get('passos') or []))
+
+
+def cmd_modelo(m, sub, n=15):
+    """Lote de CONVERSÃO ao modelo novo: questões já revistas (<m>-revisadas.json) cujos passos ainda não estão no
+    modelo; a resolução vem do arquivo-fonte (a versão corrigida). Grava trabalho/<m>-<sub>-mK.json."""
+    rv = set(ler(revisadas_f(m), {}).get(sub, []))
+    d, res = por_sub(m)
+    ja = set()
+    for f in glob.glob(os.path.join(TRAB, f'{m}-{sub}-m*.json')):
+        b = os.path.basename(f)[len(f'{m}-{sub}-m'):-5]
+        if b.isdigit():
+            ja |= {e['id'] for e in ler(f)}
+    k = 1
+    while os.path.exists(os.path.join(TRAB, f'{m}-{sub}-m{k}.json')):
+        k += 1
+    ent = []
+    for q in d.get(sub, []):
+        if q['id'] not in rv or q['id'] in ja:
+            continue
+        f = acha_fonte(m, q['id'], res[q['id']])
+        if not f[0]:
+            continue
+        kid = f[2] if len(f) == 3 else q['id']
+        r = ler(f[0])[kid]
+        r = r['resolucao'] if 'resolucao' in r else r
+        if no_modelo(r):
+            continue
+        e = L.entrada(m, [q])[0] if q.get('print') else {'id': q['id'], 'prova': f"{q['escola']} {q['ano']} · questão {q['n']}",
+            'gabarito_oficial': q['gab'], 'print': os.path.join('app', 'public', 'conteudo', m, 'prints', q['id'] + '.webp'),
+            'texto_da_prova': q.get('enun', ''), 'alternativas': q.get('alts'), 'ler_o_print': True}
+        e['resolucao_no_site'] = r
+        e['fonte'] = os.path.relpath(f[0], RAIZ)
+        if len(f) == 3:
+            e['fonte_id'] = f[2]
+        ent.append(e)
+        if len(ent) >= n:
+            break
+    if not ent:
+        print(f'{m} {sub}: nada a converter')
+        return
+    out = os.path.join(TRAB, f'{m}-{sub}-m{k}.json')
+    gravar(out, ent)
+    print(out, len(ent), 'questões para converter ao modelo')
+
+
 SECO = '--seco' in sys.argv
 
 if __name__ == '__main__':
@@ -311,6 +361,8 @@ if __name__ == '__main__':
         cmd_subs(a[1])
     elif a[0] == 'lote':
         cmd_lote(a[1], a[2], int(a[3]), int(a[4]) if len(a) > 4 else 15)
+    elif a[0] == 'modelo':
+        cmd_modelo(a[1], a[2], int(a[3]) if len(a) > 3 else 15)
     elif a[0] == 'final':
         cmd_final(a[1])
     elif a[0] == 'registra':
