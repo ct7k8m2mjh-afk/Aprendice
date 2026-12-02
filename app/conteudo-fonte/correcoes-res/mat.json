@@ -5592,5 +5592,94 @@
    "chave": "Média ponderada com pesos 0,25 e 0,75: antes 0,9375s, depois 1,05s; 1,05 ÷ 0,9375 = 1,12.",
    "cuidado": "Pesar só pelo número de pessoas dá 12,5 %; o peso certo é a fatia na folha (20 % e 80 %). Média simples dá 15 %."
   }
+ },
+ "E16dfc4d": {
+  "enun": "Pedro possui R$ 80.000,00, valor exato para a compra de um carro à vista. A concessionária que vende o carro também oferece o seguinte plano de pagamento, a prazo: entrada de R$ 50.000,00 no ato da compra e retirada do carro, R$ 16.000,00 após um mês da retirada do carro e R$ 15.000,00 após dois meses da retirada do carro. Os R$ 80.000,00 de Pedro estão aplicados em um investimento que rende 1% ao mês, com data de aniversário da aplicação no mesmo dia em que ele pretende comprar o carro. Tal investimento permite retiradas de quaisquer valores a qualquer momento. Se Pedro optar pelo pagamento a prazo, deixando sempre o máximo possível do seu dinheiro na aplicação financeira, ele",
+  "alts": {
+   "A": "perderá exatamente R$ 397,00 em relação ao valor à vista.",
+   "B": "perderá exatamente R$ 557,00 em relação ao valor à vista.",
+   "C": "perderá exatamente R$ 608,00 em relação ao valor à vista.",
+   "D": "ganhará exatamente R$ 557,00 em relação ao valor à vista.",
+   "E": "ganhará exatamente R$ 608,00 em relação ao valor à vista."
+  },
+  "figura": false,
+  "antes": {
+   "texto": "Render 1 % ao mês quer dizer que, a cada mês, o saldo é multiplicado por 1,01. O 1 é o dinheiro que já estava lá e o 0,01 é o 1 % de rendimento (1 % é 1 em cada 100, ou seja, 0,01). O ponto central da questão é que o rendimento de cada mês só incide sobre o que ainda está dentro da aplicação: o dinheiro que sai para pagar uma parcela para de render no instante em que sai. 'Deixando sempre o máximo possível aplicado' significa que ele só tira da aplicação o valor exato de cada pagamento, no dia de cada pagamento. No fim, compare: à vista ele gasta 80 000 reais e fica com saldo zero; a prazo, veja se o saldo dá ou não para a última parcela.",
+   "formulas": [
+    "saldo depois de um mês = saldo × 1,01",
+    "1 % de um valor = valor × 0,01",
+    "aumentar 1 % = multiplicar por 1,01"
+   ],
+   "simbolos": [
+    [
+     "%",
+     "por cento: 1 % é 1 em cada 100, ou seja, 0,01"
+    ],
+    [
+     "1,01",
+     "o fator que já junta tudo: 1 (o próprio dinheiro) + 0,01 (o rendimento de 1 %)"
+    ],
+    [
+     "à vista",
+     "pagar o preço todo de uma vez, hoje"
+    ],
+    [
+     "a prazo",
+     "pagar em parcelas espalhadas pelos meses seguintes"
+    ],
+    [
+     "ao mês",
+     "o rendimento se repete a cada mês, sempre sobre o saldo daquele momento"
+    ]
+   ]
+  },
+  "pista": "Não compare os totais direto. Acompanhe só o saldo da aplicação, linha por linha: quanto sobra depois da entrada, quanto esse resto vira depois de um mês, quanto sobra depois da primeira parcela, quanto isso vira no mês seguinte. A resposta é a diferença entre esse último saldo e os 15 000 reais da parcela final.",
+  "passos": [
+   {
+    "faz": "Veja quanto fica aplicado depois da entrada",
+    "conta": "80 000 − 50 000 = 30 000",
+    "porque": "A entrada é paga no ato da compra, antes de qualquer rendimento. Então, no primeiro dia, saem 50 000 reais da aplicação e sobram 30 000 rendendo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Renda o primeiro mês",
+    "conta": "30 000 × 1,01 = 30 300",
+    "porque": "Um mês depois, o saldo cresce 1 %: 1 % de 30 000 é 300 reais, que somados dão 30 300. Multiplicar por 1,01 faz as duas coisas (guardar o valor e somar o rendimento) de uma vez.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Pague a parcela de um mês",
+    "conta": "30 300 − 16 000 = 14 300",
+    "porque": "A primeira parcela vence exatamente nessa data. Ele tira 16 000 reais da aplicação, e só o que sobra continua rendendo daqui para a frente.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Renda o segundo mês",
+    "conta": "14 300 × 1,01 = 14 443",
+    "porque": "Mais um mês, mais 1 %, agora sobre os 14 300 que restaram: 1 % de 14 300 é 143 reais, e 14 300 + 143 = 14 443.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Compare com a última parcela",
+    "conta": "15 000 − 14 443 = 557",
+    "porque": "A segunda parcela é de 15 000 reais, mas na aplicação só há 14 443. Faltam 557 reais, que ele terá de tirar do próprio bolso. Como à vista ele pagaria exatamente o que tinha, esses 557 reais são a perda do plano a prazo.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — perderá exatamente R$ 557,00 em relação ao valor à vista",
+  "checagem": "Por um caminho diferente: a prazo ele desembolsa 50 000 + 16 000 + 15 000 = 81 000 reais, ou seja, 1 000 reais a mais que o preço à vista. Em troca, a aplicação rende 300 reais no primeiro mês e 143 no segundo, somando 443 reais. A perda é a diferença: 1 000 − 443 = 557 reais. Mesmo número por outro caminho.",
+  "erradas": {
+   "A": "Rendeu o segundo mês sem descontar a parcela: 30 000 × 1,01 × 1,01 = 30 603 e depois 30 603 − 31 000 = −397. Os 16 000 reais da primeira parcela já tinham saído da aplicação um mês antes, então esse dinheiro não podia render junto.",
+   "C": "Calculou o rendimento como se os 80 000 reais inteiros ficassem dois meses aplicados: 80 000 × 1,01 × 1,01 = 81 608, e comparou com os 81 000 pagos, achando 608. Mas 50 000 reais saíram logo no primeiro dia, como entrada, e nunca renderam nada.",
+   "D": "Chegou ao 557 certo e trocou o sinal na hora de concluir. Pagar 81 000 reais em parcelas, ganhando só 300 + 143 = 443 de rendimento, é gastar mais do que os 80 000 à vista: é perda, não ganho.",
+   "E": "Juntou os dois erros: fez os 80 000 renderem dois meses inteiros (81 608, contra 81 000 pagos, dando 608) e ainda leu essa diferença como ganho."
+  },
+  "armadilha": "O rendimento do segundo mês incide sobre os 14 300 que sobraram, e não sobre os 30 300 anteriores: quem esquece de descontar a parcela antes de aplicar o 1 % cai exatamente nos 397 da alternativa A.",
+  "alerta": "",
+  "essencial": {
+   "pede": "Se Pedro ganha ou perde ao pagar a prazo, deixando o máximo aplicado a 1 % ao mês, e quanto.",
+   "chave": "Siga o saldo mês a mês: rende 1 %, sai a parcela e só o resto rende no mês seguinte. Faltam 557 para a última.",
+   "cuidado": "O 1 % do 2.º mês incide sobre os 14 300 que sobraram, não sobre o saldo anterior. Esquecer a parcela leva a 397."
+  }
  }
 }
