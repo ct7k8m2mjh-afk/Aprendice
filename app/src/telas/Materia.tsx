@@ -241,7 +241,8 @@ export function Materia() {
       )}
 
       <BlocoAreas maxN={Math.max(1, ...mc.conteudo.areas.map((a) => a.mods.length))}>
-        {mc.conteudo.areas.map((a) => (
+        {/* áreas do maior para o menor número de temas (dono, 02/12/2026); empate mantém a ordem do programa */}
+        {mc.conteudo.areas.map((a, i) => ({ a, i })).sort((x, y) => y.a.mods.length - x.a.mods.length || x.i - y.i).map(({ a }) => (
           <div key={a.id} className="area-g" style={{ '--n': a.mods.length } as CSSProperties}>
             <div className="area-cab" title={a.resumo || undefined}><h2>{a.nome}</h2></div>
             <div className="area-lista">
