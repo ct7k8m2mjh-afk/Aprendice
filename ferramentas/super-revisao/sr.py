@@ -299,9 +299,13 @@ def cmd_leigo(lote, so=None):
         letra = re.compile(r'\b(alternativas?|letras?|op[çc][ãa]o)\s+([A-E])\b', re.I)
         # coordenação (02/12): cada letra escondida vira um símbolo fixo na questão ([α], [β]...): a mesma letra
         # sempre o mesmo símbolo, letras diferentes símbolos diferentes; a ordem é sorteada para não entregar a letra
-        simb = ['[α]', '[β]', '[γ]', '[δ]', '[ε]']
+        # só tantos símbolos quantas são as alternativas da questão (questão de 4 não ganha um quinto símbolo)
+        qal = next((q for q in al['questoes'] if q['id'] == qid), {})
+        letras_q = ''.join(qal.get('letras') or []) or 'ABCDE'
+        simb = ['[α]', '[β]', '[γ]', '[δ]', '[ε]'][:len(letras_q)]
         random.Random(qid + lote).shuffle(simb)
-        mapa = dict(zip('ABCDE', simb))
+        mapa = dict(zip(letras_q, simb))
+        mapa.update({L: '[?]' for L in 'ABCDE' if L not in mapa})
         esc = lambda t: letra.sub(lambda x: x.group(1) + ' ' + mapa[x.group(2).upper()], str(t or ''))
         # o valor final: o texto da resposta depois de "Alternativa X —"
         final = re.sub(r'^\s*Alternativa\s+[A-E]\s*[—:-]\s*', '', str(r.get('resposta', ''))).strip(' .')
