@@ -66,3 +66,4 @@ Por conteúdo: quantas questões o aluno leigo acertou de primeira (só com a re
 
 | Conteúdo | Questões testadas | De primeira | Precisaram de correção | Sem acerto após 3 tentativas |
 |---|---|---|---|---|
+| P01.1 (lote m4) | 15 | 11 | 4 (todas passaram na 2ª tentativa) | 0 |
