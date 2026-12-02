@@ -135,21 +135,33 @@
    "pista": "Quanto tempo passa entre o 1.º pagamento e a liquidação?",
    "passos": [
     {
-     "faz": "Após 2 meses",
-     "conta": "2 000 · (1 + 0,10) = 2 200",
-     "porque": "Juros simples.",
+     "faz": "Juros dos 2 primeiros meses",
+     "conta": "2 × 5% = 10% | 2 000 × 1,10 = 2 200",
+     "porque": "Juros simples: cada mês rende 5% dos 2 000 emprestados; em 2 meses, 10%.",
      "tipo": "calcular"
     },
     {
-     "faz": "Saldo",
+     "faz": "Abata o pagamento",
      "conta": "2 200 − 1 000 = 1 200",
-     "porque": "Pagamento.",
+     "porque": "Depois do pagamento, a dívida é só o saldo de 1 200, e os juros passam a correr sobre ele.",
      "tipo": "calcular"
     },
     {
-     "faz": "Mais 2,5 meses",
-     "conta": "1 200 · (1 + 0,05 · 2,5) = 1 200 · 1,125 = 1 350 → alternativa B",
-     "porque": "Liquidação.",
+     "faz": "Ache o tempo restante",
+     "conta": "4,5 − 2 = 2,5 meses",
+     "porque": "4 meses e 15 dias são 4,5 meses (15 dias = meio mês, e a taxa vale proporcionalmente); o pagamento foi no mês 2.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Juros do saldo",
+     "conta": "1 200 × 0,05 × 2,5 = 150 | 1 200 + 150 = 1 350",
+     "porque": "J = capital × taxa × tempo, sobre o saldo de 1 200.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "último pagamento = R$ 1 350,00",
+     "porque": "É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -157,11 +169,11 @@
    "checagem": "De trás para a frente: 1 350 ÷ 1,125 = 1 200 no mês 2; 1 200 + 1 000 = 2 200 = 2 000 · 1,10. Confere.",
    "erradas": {
     "A": "1 300 daria juros de 100 sobre 1 200, isto é, só ≈ 1,67 mês.",
-    "C": "1 400 corresponderia a 3,33 meses de juros sobre 1 200.",
-    "D": "1 450 corresponderia a juros de 250 sobre 1 200, isto é, ≈ 4,17 meses, não 2,5.",
+    "C": "C sai de cobrar 4 meses de juros sobre os 2 000 e só descontar o pagamento: 2 000 × 1,20 − 1 000 = 1 400. Faltam os 15 dias, e depois do 2º mês os juros correm só sobre 1 200.",
+    "D": "D sai de cobrar juros dos 4,5 meses sobre os 2 000 e só descontar o pagamento: 2 000 × (1 + 0,05 × 4,5) − 1 000 = 2 450 − 1 000 = 1 450. Os 1 000 pagos no 2º mês deixam de render juros.",
     "E": "1 500 = 1 200 · 1,25: usou 5 meses no segundo período."
    },
-   "armadilha": "Contar 15 dias como 0,15 mês (em vez de 0,5).",
+   "armadilha": "Calcular juros de 4,5 meses sobre os 2 000 e só tirar os 1 000 no fim (2 450 − 1 000 = 1 450): depois do pagamento, os juros correm só sobre o saldo de 1 200.",
    "alerta": "",
    "essencial": {
     "pede": "Último pagamento.",
@@ -177,16 +189,24 @@
   ],
   "quadro": [
    {
-    "linha": "2 000 · (1 + 0,10) = 2 200",
-    "nota": "Após 2 meses"
+    "linha": "2 000 × 1,10 = 2 200",
+    "nota": "após 2 meses (10%)"
    },
    {
     "linha": "2 200 − 1 000 = 1 200",
-    "nota": "Saldo"
+    "nota": "saldo"
    },
    {
-    "linha": "1 200 · (1 + 0,05 · 2,5) = 1 200 · 1,125 = 1 350",
-    "nota": "Mais 2,5 meses"
+    "linha": "4,5 − 2 = 2,5",
+    "nota": "meses restantes"
+   },
+   {
+    "linha": "1 200 × 0,05 × 2,5 = 150",
+    "nota": "juros do saldo"
+   },
+   {
+    "linha": "1 200 + 150 = 1 350",
+    "nota": "último pagamento"
    }
   ],
   "visual": null,
@@ -199,7 +219,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0049"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc98bd351": {
   "n": "24",
