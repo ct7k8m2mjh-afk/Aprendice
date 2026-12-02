@@ -93,7 +93,9 @@ Se precisou de algo que a resolução não deu (um termo não explicado, uma reg
 origem, um passo pulado), se ficou em dúvida entre letras ou se só chegou à letra por eliminação sem entender a base
 da certa, `falhou: true` e diga em uma frase onde travou e o que faltou. O caminho tem de ser detalhado: um item por
 raciocínio (o que o comando pede, cada trecho usado e o que ele quer dizer, por que a letra marcada serve), cada um
-com a origem na resolução; o que não tiver origem na resolução é falha.
+com a origem na resolução; o que não tiver origem na resolução é falha. Você não vê o bloco "por que as outras estão
+erradas" (ele entregaria a letra): não precisa refutar cada alternativa, precisa entender, pela resolução, a base da
+que você marcou e as palavras de que precisou.
 Grave `<lote>.leigo<t>.json`: `[{"id", "letra", "caminho": [{"passo": "...", "de_onde": "passo 2 / nota X / pegadinha"}],
 "falhou": bool, "onde_travou": "passo n da resolução", "o_que_faltou": "uma frase"}]`. Resumo final em 2 linhas.
 A sessão confere a letra (`sr3.py leigo-placar <lote>`): passou = letra do gabarito e `falhou: false`.
