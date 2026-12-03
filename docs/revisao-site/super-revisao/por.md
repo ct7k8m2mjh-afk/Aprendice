@@ -128,3 +128,4 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.2 (lote 39, fluxo novo) | 15 | 15 | 0 (P803806ac e P0445f0c3 com gabarito discutível) | 2 |
 | P01.2 (lote 40, fluxo novo) | 15 | 14 | 1 (Paaf334fc passou na 2ª tentativa; Pa7a58868 texto-base-d12) | 0 |
 | P01.2 (lote 41, fluxo novo) | 15 | 14 | 1 (P0be8debc passou na 2ª tentativa) | 0 |
+| P01.2 (lote 42, fluxo novo) | 15 | 14 | 1 (P3373e7cf sem acerto pleno após 3 tentativas: a B extrapola o texto, questão discutível) | 1 |
