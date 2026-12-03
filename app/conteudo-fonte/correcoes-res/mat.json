@@ -10127,5 +10127,244 @@
    "chave": "Trocar x em f dá −(x − 1)(x + 3) = −x² − 2x + 3; o máximo está no vértice, xv = −1.",
    "cuidado": "O menos da frente vale para todos os termos depois de desenvolver; sem ele a parábola abriria para cima."
   }
+ },
+ "P4f670c8": {
+  "antes": {
+   "texto": "Arrecadação é preço multiplicado por quantidade vendida. O problema é que os dois mudam juntos e em direções opostas: baixar o preço faz vender mais, mas cada venda rende menos. Por isso não dá para ir \"baixando sempre\": existe um ponto de equilíbrio. O caminho é chamar o desconto de x, escrever preço e quantidade em função de x e multiplicar. Sai uma função do 2º grau com o coeficiente de x² negativo, e nela o ponto mais alto é o vértice.",
+   "formulas": [
+    "arrecadação = preço × quantidade vendida",
+    "x do vértice: x_v = −b ÷ (2a)",
+    "arrecadação máxima = valor da função calculada no x do vértice"
+   ],
+   "simbolos": [
+    [
+     "x_v",
+     "a abscissa do vértice, isto é, o valor de x em que a parábola vira"
+    ],
+    [
+     "a < 0",
+     "coeficiente de x² negativo: a parábola abre para baixo, então o vértice é o ponto mais alto"
+    ],
+    [
+     "A(x)",
+     "a arrecadação quando o desconto é de x reais"
+    ]
+   ]
+  },
+  "pista": "Chame de x quantos reais de desconto ela dá. Escreva duas expressões separadas, o preço e a quantidade, cada uma em função de x, e só depois multiplique as duas.",
+  "passos": [
+   {
+    "faz": "Escreva o preço em função do desconto",
+    "conta": "preço = 10 − x",
+    "porque": "x é quantos reais ela tirou do preço de R$ 10,00. Se x = 3, o combo custa R$ 7,00.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva a quantidade em função do desconto",
+    "conta": "quantidade = 200 + 100x",
+    "porque": "São 200 combos por dia no preço cheio, e cada real de desconto acrescenta 100 combos. Dois reais de desconto acrescentam 200 combos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte a arrecadação",
+    "conta": "A(x) = (10 − x) × (200 + 100x)",
+    "porque": "Arrecadação é quanto entra no caixa: o que cada combo custa vezes quantos combos saem.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Abra os parênteses",
+    "conta": "A(x) = 2 000 + 1 000x − 200x − 100x² = −100x² + 800x + 2 000",
+    "porque": "Multipliquei cada termo do primeiro parêntese por cada termo do segundo. Precisei dessa forma organizada para enxergar a = −100, b = 800 e c = 2 000. Como a é negativo, a parábola abre para baixo e tem ponto máximo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache o desconto que dá o máximo",
+    "conta": "xv = −b/(2a) = −800/(2 × (−100)) = −800/(−200) = 4",
+    "porque": "No vértice está o ponto mais alto da parábola que abre para baixo, e a abscissa (o x) do vértice é −b/(2a). Dois negativos dividindo dão positivo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule a arrecadação nesse desconto",
+    "conta": "A(4) = (10 − 4) × (200 + 100 × 4) = 6 × 600 = 3 600",
+    "porque": "x = 4 é só o desconto; a pergunta é a arrecadação. Voltei na função com x = 4: combo a R$ 6,00 e 600 combos vendidos.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — R$ 3.600,00 de arrecadação máxima diária",
+  "checagem": "Teste os vizinhos. Com x = 3: 7 × 500 = 3 500. Com x = 5: 5 × 700 = 3 500. Os dois dão menos que 3 600, o que confirma que x = 4 é mesmo o topo e não um ponto qualquer da subida.",
+  "erradas": {
+   "A": "Calculou a arrecadação sem desconto nenhum, isto é, A(0) = 10 × 200 = 2 000, e parou aí sem procurar o máximo.",
+   "B": "R$ 3.200,00 sai com R$ 2,00 de desconto (8 × 400) ou R$ 6,00 (4 × 800), mas não é o máximo. Com R$ 4,00, 6 × 600 = 3 600.",
+   "D": "Achou o desconto certo (x = 4), mas misturou os dados: multiplicou o preço antigo, R$ 10,00, só pelo acréscimo de 100 × 4 = 400 combos, 10 × 400 = 4 000. Com R$ 4,00 de desconto o combo custa R$ 6,00 e saem 200 + 400 = 600 combos: 6 × 600 = 3 600.",
+   "E": "Misturou os dois lados ao contrário: usou o preço com desconto de R$ 4,00 (R$ 6,00) junto com a quantidade de um desconto de R$ 6,00 (200 + 100 × 6 = 800), chegando a 6 × 800 = 4 800."
+  },
+  "armadilha": "Achar o desconto certo, x = 4, e multiplicar o preço antigo pelos combos a mais: 10 × 400 = 4 000 (alternativa D). Com R$ 4,00 de desconto, o combo custa R$ 6,00 e saem 600 combos: 6 × 600 = 3 600.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "A máxima arrecadação diária possível com o combo.",
+   "chave": "Com x reais de desconto, A(x) = (10 − x)(200 + 100x), parábola para baixo; o máximo é no vértice.",
+   "cuidado": "O vértice dá o desconto (x = 4), não a arrecadação: é preciso voltar o 4 na função."
+  }
+ },
+ "P3df432d": {
+  "antes": {
+   "texto": "A empresa escreveu a quantidade vendida como uma função do preço: f(x) é quantos litros saem quando o preço é x reais. A função é quadrática, isto é, tem um x², e o gráfico dela é uma parábola. Quando o número que multiplica x² é positivo, a parábola abre para cima e tem um ponto mais baixo, chamado vértice. É nesse ponto que a quantidade vendida é a menor possível — e a pergunta é qual preço corresponde a ele.",
+   "formulas": [
+    "modelo dado: f(x) = 100x² + bx + c",
+    "preço do vértice: x = −b ÷ (2 × a), em que a é o número que multiplica x²",
+    "se a > 0, a parábola abre para cima e o vértice é o ponto mais baixo"
+   ],
+   "simbolos": [
+    [
+     "f(x)",
+     "a quantidade de litros vendidos no mês quando o preço é x reais"
+    ],
+    [
+     "x²",
+     "x multiplicado por ele mesmo"
+    ],
+    [
+     "vértice",
+     "o ponto de bico da parábola: o mais baixo quando ela abre para cima"
+    ],
+    [
+     "b e c",
+     "dois números fixos ainda desconhecidos, que você descobre usando as vendas informadas"
+    ]
+   ]
+  },
+  "pista": "Traduza cada informação de venda em uma igualdade: preço 5 vendendo 2 800 litros é f(5) = 2 800, e preço 6 vendendo 2 000 é f(6) = 2 000. Isso dá duas equações com b e c. Você não vai precisar do c: subtraia uma equação da outra e ele some sozinho.",
+  "passos": [
+   {
+    "faz": "Escreva a primeira venda como equação",
+    "conta": "100 × 5² + b × 5 + c = 2 800 → 2 500 + 5b + c = 2 800 → 5b + c = 300",
+    "porque": "Dizer que ao preço de R$ 5,00 vendem-se 2 800 litros é dizer que, pondo 5 no lugar de x na função, o resultado é 2 800. Depois é só passar o 2 500 para o outro lado.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva a segunda venda como equação",
+    "conta": "100 × 6² + b × 6 + c = 2 000 → 3 600 + 6b + c = 2 000 → 6b + c = −1 600",
+    "porque": "Mesma tradução com o outro par de valores. O resultado negativo não é erro: ele aparece porque 3 600 já passa de 2 000, e quem corrige isso é o b, que vai sair negativo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Subtraia uma equação da outra para eliminar o c",
+    "conta": "(6b + c) − (5b + c) = −1 600 − 300 → b = −1 900",
+    "porque": "O c aparece igual nas duas equações, então na subtração ele se cancela. Sobra 6b − 5b = b de um lado e a diferença dos números do outro.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confirme que existe mínimo",
+    "conta": "a = 100 e 100 > 0",
+    "porque": "O número que multiplica x² é 100, positivo, então a parábola abre para cima. É isso que garante que o vértice é o ponto mais baixo, ou seja, o menor número de litros — e não o maior.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Calcule o preço do vértice",
+    "conta": "xv = −b/(2a) = −(−1 900)/(2 · 100) = 1 900/200 = 9,50",
+    "porque": "A fórmula do vértice, xv = −b/(2a), usa o b que você achou e o a = 100. O menos na frente transforma −1 900 em +1 900. O resultado está em reais: R$ 9,50.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — R$ 9,50 por litro.",
+  "checagem": "O vértice fica exatamente no meio entre dois preços que vendem a mesma quantidade. Achando o c (de 5b + c = 300 vem c = 300 + 9 500 = 9 800), teste f(9) = 100 × 81 − 1 900 × 9 + 9 800 = 8 100 − 17 100 + 9 800 = 800 e f(10) = 10 000 − 19 000 + 9 800 = 800. Os dois dão 800 litros, e o meio entre 9 e 10 é 9,5.",
+  "erradas": {
+   "A": "Sai de ler 'menor número de litros' como 'menor preço da lista' e marcar o menor valor, R$ 9,40. O pedido é o x do vértice: −b/(2a) = 1 900/200 = 9,50.",
+   "B": "R$ 9,45 não sai de caminho comum: o vértice é exatamente 1 900/200 = 9,50; um erro de conta em b (b = −1 890) desloca o vértice para essa letra.",
+   "C": "R$ 9,55 não sai de caminho comum: o vértice é exatamente 1 900/200 = 9,50; um erro de conta em b (b = −1 910) desloca o vértice para essa letra.",
+   "D": "R$ 9,60 não sai de caminho comum: o vértice é exatamente 1 900/200 = 9,50; um erro de conta em b (b = −1 920) desloca o vértice para essa letra."
+  },
+  "armadilha": "'Menor número de litros' é o ponto mais baixo da parábola, não o menor preço da lista (R$ 9,40, alternativa A).",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "O preço por litro que resulta no menor número de litros vendidos.",
+   "chave": "Subtrair as duas equações de venda elimina c e dá b = −1 900; o vértice é −b ÷ (2a).",
+   "cuidado": "Não busque o c, ele some na subtração. E o menor número de litros é o vértice, não o menor preço."
+  }
+ },
+ "P81ffe98": {
+  "antes": {
+   "texto": "Uma função do 2º grau desenha uma parábola. Quando o número que multiplica o x² é negativo, a parábola é uma montanha: ela sobe, chega a um ponto mais alto e desce. Esse ponto mais alto se chama vértice, e o mês em que ele acontece sai da conta xᵥ = −b ÷ (2 × a). Aqui há um detalhe a mais: a função dá a porcentagem da lavoura COM praga, mas a pergunta é sobre a parte LIVRE de praga. Quanto mais praga, menos parte livre — então a MENOR parte livre acontece exatamente no mês de MAIOR praga.",
+   "formulas": [
+    "f(x) = a x² + b x + c",
+    "mês do vértice: xᵥ = −b ÷ (2 × a)",
+    "parte livre = 100 % − f(x)"
+   ],
+   "simbolos": [
+    [
+     "f(x)",
+     "a porcentagem da lavoura que está COM praga no mês x"
+    ],
+    [
+     "x ∈ [1, 12]",
+     "x pertence ao intervalo de 1 a 12, ou seja, x assume os valores dos meses, de janeiro (1) a dezembro (12)"
+    ],
+    [
+     "xᵥ",
+     "o valor de x no vértice, isto é, o mês em que a parábola chega ao seu ponto mais alto"
+    ],
+    [
+     "%",
+     "por cento: quantas partes de cada 100"
+    ]
+   ]
+  },
+  "pista": "Comece traduzindo a pergunta: a parte livre é a menor possível quando a praga é a maior possível. Então o que você precisa achar é o ponto mais alto da parábola — e só no finalzinho fazer 100 menos esse valor.",
+  "passos": [
+   {
+    "faz": "Separe os três coeficientes",
+    "conta": "a = −80/49 | b = 1280/49 | c = −1200/49",
+    "porque": "São os números que acompanham x², x e o termo sozinho, com os sinais que aparecem na função. Todos têm o mesmo denominador 49.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Confirme que a parábola tem ponto máximo",
+    "conta": "a = −80/49, que é menor que zero",
+    "porque": "Com a negativo, a parábola abre para baixo: tem um ponto mais alto (máximo) e não um mais baixo. É esse máximo que corresponde ao pior mês de praga.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Ache o mês do vértice",
+    "conta": "2a = 2 · (−80/49) = −160/49 | xv = −b/(2a) = −(1280/49)/(−160/49) = 1280/160 = 8",
+    "porque": "A fórmula do vértice vem da simetria da parábola. O 49 de cima cancela com o 49 de baixo, e os dois sinais de menos se cancelam. Como x = 1 é janeiro, x = 8 é agosto.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule a porcentagem de praga nesse mês",
+    "conta": "f(8) = (−80 · 8² + 1280 · 8 − 1200)/49 = (−5 120 + 10 240 − 1 200)/49 = 3 920/49 = 80",
+    "porque": "Substitua x por 8. Como todos os coeficientes têm denominador 49, some tudo em cima e divida por 49 só no fim. No pior mês, a praga ocupou 80 % da lavoura.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Passe da praga para a parte livre",
+    "conta": "100 % − 80 % = 20 %",
+    "porque": "A lavoura inteira é 100 %. Se 80 % está com praga, o que resta sem praga é 20 %. E como 80 % é o máximo da praga, 20 % é o mínimo da parte livre.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Traduza x = 8 para o calendário",
+    "conta": "x = 1: início de janeiro | x = 8: início de agosto",
+    "porque": "O enunciado define que cada valor inteiro de x marca o INÍCIO de um mês, contando a partir de janeiro.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 20 %, e isso ocorreu no início do mês de agosto",
+  "checagem": "Use o valor que o próprio enunciado entregou de presente: f(2) = 1 040 ÷ 49 ≈ 21,2 %, ou seja, no início de fevereiro ainda havia 100 % − 21,2 % = 78,8 % de lavoura livre. Teste também as pontas do intervalo: f(1) = (−80 + 1 280 − 1 200) ÷ 49 = 0 (livre 100 %) e f(12) = 2 640 ÷ 49 ≈ 53,9 (livre 46,1 %). Nenhuma dessas chega perto de 20 %, o que confirma que o mínimo da parte livre está mesmo no vértice, em agosto.",
+  "erradas": {
+   "B": "Procurou o menor valor de f e ainda confundiu praga com parte livre. É verdade que f(1) = (−80 + 1 280 − 1 200)/49 = 0, isto é, em janeiro não havia praga. Só que aí a parte livre era 100 %, o MAIOR valor possível, e a questão pede o menor.",
+   "C": "Para a parte livre ser 40 %, a praga teria de chegar a 60 %. Resolvendo f(x) = 60 saem x = 4,5 e x = 11,5, ou seja, meio de maio e meio de novembro, e não meio de julho. Além disso, 60 % nem é o máximo da praga: o vértice mostra que ela chega a 80 %.",
+   "D": "Supôs que a praga empata com a parte livre, ficando cada uma com metade da lavoura. Resolvendo f(x) = 50 saem x ≈ 3,7 e x ≈ 12,3, isto é, perto do fim de março, não do fim de julho. A conta do vértice mostra que a praga passa de 50 % e chega a 80 %.",
+   "E": "Fez toda a conta certa — vértice em x = 8 e f(8) = 80 — e respondeu o número errado. Os 80 % são quanto a praga ocupou no pior mês; a pergunta é sobre a lavoura LIVRE, que nesse mesmo mês foi 100 % − 80 % = 20 %. É a pegadinha principal da questão."
+  },
+  "armadilha": "A função dá a parte COM praga, e a pergunta é sobre a parte LIVRE: a menor parte livre está justamente no mês de praga máxima, o vértice, e exige o passo final 100 % − 80 %.",
+  "alerta": "",
+  "nota_dif": "Eu daria 6 em vez de 5: além do vértice e da inversão para 'parte livre', as contas carregam frações de denominador 49 (a = −80/49, b = 1280/49, c = −1200/49), e isso derruba quem não organiza a conta antes de calcular.",
+  "essencial": {
+   "pede": "A menor porcentagem de lavoura livre de praga e o mês em que ocorre.",
+   "chave": "A menor parte livre ocorre quando a praga é máxima: vértice x = 8, f(8) = 80, livre 100 − 80.",
+   "cuidado": "f dá a parte com praga, e a pergunta é a parte livre: falta o passo 100 % − 80 %."
+  }
  }
 }
