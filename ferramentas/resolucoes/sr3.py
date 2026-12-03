@@ -408,7 +408,7 @@ def cmd_modelo(m, sub, n=15):
     print(out, len(ent), 'questões para converter ao modelo')
 
 
-_VERBO = r'(?:diz|dizem|fala|falam|afirma|afirmam|cai|caem|fica|ficam|erra|erram|serve|servem|troca|inverte|exagera|generaliza|confunde|traz|tem|têm|é|são|está|estão|junta|vale|valem|resume|sobra|sobram|resta)'
+_VERBO = r'(?:diz|dizem|fala|falam|afirma|afirmam|cai|caem|fica|ficam|erra|erram|serve|servem|troca|inverte|exagera|generaliza|confunde|traz|tem|têm|é|são|está|estão|junta|vale|valem|resume|sobra|sobram|resta|sem|só|também|usa|pede|mostra|aponta|descreve|atribui|põe|reduz|nega|acerta|mistura|amplia|restringe|contradiz)'
 _LETRA = [
     re.compile(r'(?<![\wÀ-ÿ])([BCD])(?![\wÀ-ÿ])'),
     re.compile(r'(?:(?<=\ba )|(?<=\bda )|(?<=\bna )|(?<=à )|(?<=\be )|(?<=com )|(?<=\bou )|(?<=nem )|(?<=tiva )|(?<=tivas )'
