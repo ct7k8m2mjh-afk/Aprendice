@@ -93,6 +93,20 @@ def esconde(txt, gab, alt_certa, texto_alt=False):
 
 SIMB = ['[α]', '[β]', '[γ]', '[δ]', '[ε]']
 
+# Biologia (SR-2, 03/12): em genética, letra solta junto de "gene", "alelo", "genótipo"... é nome de gene, não alternativa
+_GENECTX = re.compile(r'\b(?:genes?|alelos?|gen[óo]tipos?|cromossomos?|loc[io]s?|letras? d[oe]s? (?:genes?|alelos?))'
+                      r'(?:\s+(?:d[oe]s?|para|[A-E]|e|ou|,))*\s*$', re.I)
+_GENEDEPOIS = re.compile(r'^\s*(?:e\s+[a-e]\b|,\s*[a-e]\b|\s*/\s*[a-e]\b|\s+(?:alelo|dominante|recessivo|maiúsculo|minúsculo))')
+
+
+def e_gene(t, i, j):
+    """o trecho t[i:j] (letras) está num contexto de gene/alelo?"""
+    return bool(_GENECTX.search(t[max(0, i - 40):i]) or _GENEDEPOIS.match(t[j:j + 20]))
+
+
+def _sub_fora_gene(padrao, repl, t):
+    return re.sub(padrao, lambda m: m.group(0) if e_gene(t, m.start(), m.end()) else repl(m), t)
+
 
 def esconde_letras(r, e):
     """Química (SR-5, 03/12): passos como "Julgue C e D", "Confira B" ou um último passo com a conta "D" entregam a
@@ -104,7 +118,7 @@ def esconde_letras(r, e):
     random.Random('simb' + e['id']).shuffle(simb)
     mapa = dict(zip(letras, simb))
     solta = re.compile(r'(?<![A-Za-zÀ-ú0-9₀-₉\[])([A-E])(?![A-Za-zÀ-ú0-9₀-₉⁺⁻²³(\]])')
-    troca = lambda t: solta.sub(lambda m: mapa.get(m.group(1), m.group(1)), t)
+    troca = lambda t: solta.sub(lambda m: m.group(0) if e_gene(t, m.start(), m.end()) else mapa.get(m.group(1), m.group(1)), t)
     for p in r.get('passos') or []:
         if isinstance(p, dict):
             if isinstance(p.get('faz'), str):
@@ -134,10 +148,10 @@ def troca_rotulos(t, troca, rotulo):
                lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
     if rotulo:
         return t
-    t = re.sub(_LISTA, lambda m: troca(m.group(0)), t)
+    t = _sub_fora_gene(_LISTA, lambda m: troca(m.group(0)), t)
     t = re.sub(r'(^|\|\s*|;\s*|\n)([A-E])(?=\s*:)', lambda m: m.group(1) + troca(m.group(2)), t)
-    t = re.sub(r'\b([Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Cc]ompare|[Cc]onfira|[Jj]ulgue|[Ff]ica[m]?|[Ss]obra[m]?|[Rr]esta[m]?|com)\s+(' + _LET + ')',
-               lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    t = _sub_fora_gene(r'\b([Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Cc]ompare|[Cc]onfira|[Jj]ulgue|[Ff]ica[m]?|[Ss]obra[m]?|[Rr]esta[m]?|com)\s+(' + _LET + ')',
+                       lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
     return t
 
 
