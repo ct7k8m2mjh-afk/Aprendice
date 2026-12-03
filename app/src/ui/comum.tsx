@@ -28,7 +28,7 @@ export function Logo({ className = 'logo', titulo = 'Aprendice', risco = false }
     <svg className={className} viewBox={`0 0 ${LOGO.W} ${LOGO.H}`} role="img" aria-label={titulo} fill="currentColor" overflow="visible">
       {risco && <defs><FiltroGiz id="giz-logo" /></defs>}
       <path d={LOGO.d} />
-      {risco && <path d={RISCO.d} fill={RISCO.cor} filter="url(#giz-logo)" />}
+      {risco && <path className="logo-risco" d={RISCO.d} fill={RISCO.cor} filter="url(#giz-logo)" />}
     </svg>
   );
 }
