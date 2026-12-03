@@ -18,6 +18,8 @@ Conferências (cada uma vira um aviso com campo e motivo):
   seta-corresponde "→" usado como "corresponde a" (o motor desenha como transformação): o professor confere
   campo-oculto explicação que manda o aluno a um campo que o site não mostra (alerta, checagem, essencial...)
   emoji       caractere de emoji
+  divisao     "÷" no que o aluno vê (passos, resposta, pegadinha, erradas): fração sempre empilhada, a/b (CLAUDE.md);
+              não avisa quando o trecho com "÷" é citação da prova (está no enunciado ou nas alternativas)
 Risco: alto = algum aviso, conta em algum passo, figura/print, ou nível >= 7; baixo = o resto.
 """
 import json
@@ -111,6 +113,29 @@ def valores(t):
     return {num(x) for x in re.findall(NUM, str(t or '')) if num(x) is not None}
 
 
+def visiveis(r):
+    """(campo, texto) de tudo o que o site mostra na correção."""
+    for i, p in enumerate(r.get('passos') or []):
+        for k in ('faz', 'conta', 'porque'):
+            if p.get(k):
+                yield f'passos.{i}.{k}', str(p[k])
+    for c in ('resposta', 'armadilha'):
+        if r.get(c):
+            yield c, str(r[c])
+    for L, t in (r.get('erradas') or {}).items():
+        yield f'erradas.{L}', str(t)
+
+
+def divisoes(t):
+    """Trechos com "÷" (o termo de cada lado, para o aviso e para saber se é citação da prova)."""
+    return [m.group(0).strip() for m in re.finditer(r'[^\s÷]*\s*÷\s*[^\s÷]*', t)]
+
+
+def cita_prova(trecho, q):
+    prova = str(q.get('enun') or '') + ' ' + ' '.join(str(v) for v in (q.get('alts') or {}).values())
+    return '÷' in prova and trecho.replace(' ', '') in prova.replace(' ', '')
+
+
 def checa(q, r):
     av = []
     gab = str(q.get('gab') or '').strip()
@@ -165,6 +190,10 @@ def checa(q, r):
         av.append(('*', 'campo-oculto', OCULTO.search(tudo).group(0)))
     if EMOJI.search(tudo):
         av.append(('*', 'emoji', 'tem emoji'))
+    for c, t in visiveis(r):
+        for trecho in divisoes(t):
+            if not cita_prova(trecho, q):
+                av.append((c, 'divisao', f'"÷" no lugar da fração empilhada: "{trecho}"'))
     tem_conta = any(re.search(r'\d\s*[-+×÷*/=]\s*\d', str(p.get('conta') or '')) for p in r.get('passos') or [])
     alto = bool(av) or tem_conta or bool(q.get('figura') or q.get('print')) or int(q.get('dif') or 0) >= 7
     return [{'campo': c, 'tipo': t, 'motivo': mo} for c, t, mo in av], ('alto' if alto else 'baixo')
