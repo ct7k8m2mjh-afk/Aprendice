@@ -102,7 +102,7 @@ export function Revisao() {
   if (seguir != null) {
     const feitas = new Set(seguir.split(',').filter(Boolean));
     const alvo = porMat.find((x) => x.venc.length && !feitas.has(x.mc.id));
-    if (alvo) return <Navigate replace to={`/m/${alvo.mc.id}/q/${alvo.venc[0].id}?ctx=revisao&seguir=${encodeURIComponent(seguir)}`} />;
+    if (alvo) return <Navigate replace to={`/m/${alvo.mc.id}/q/${alvo.venc[0].id}?ctx=revisao&seguir=${encodeURIComponent(seguir)}${qs.get('n') ? `&n=${encodeURIComponent(qs.get('n')!)}` : ''}`} />;
     // a fila acabou: mostra a lista de questões (vazia, com o aviso), sem o ?seguir preso no endereço
     return <Navigate replace to="/revisao?aba=questoes" />;
   }

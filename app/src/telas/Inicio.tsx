@@ -7,10 +7,10 @@ import { atualiza, useEstado } from '../estado/loja';
 import { EscolhaProvas } from './EscolhaProvas';
 import { Icone } from '../ui/Icone';
 import { DataProvaNoLugar } from '../ui/DataProvaNoLugar';
-import { agendaDe, DIA, diaDaData, diasEntre, iniDia, type Agenda } from '../logica/revisao';
-import { minutosDe, segPorQuestao } from '../logica/hoje';
+import { agendaDe, DIA, diaDaData, diasEntre, emNDias, filaDe, iniDia, type Agenda } from '../logica/revisao';
+import { minutosDe, segPorQuestao, TEMPOS, TEMPO_PADRAO } from '../logica/hoje';
 import { useIndiceProvas } from '../dados/provasCompletas';
-import { progressoEscada, questoesVencidas, atividadeRecente } from '../logica/estatisticas';
+import { filaRetirada, progressoEscada, questoesVencidas, atividadeRecente } from '../logica/estatisticas';
 import { desempenhoPeriodo, diasDeConstancia } from '../logica/inicio';
 import { MATERIAS_ATIVAS } from '../dados/materias';
 import { Carregando, plural, useTitulo } from '../ui/comum';
@@ -146,40 +146,64 @@ function ProvaEmDestaque({ e }: { e: Estado }) {
   );
 }
 
-/** Questões que vencem em cada um dos próximos 7 dias (hoje inclui as atrasadas). */
-function semanaDeRevisao(todas: MateriaCarregada[], e: Estado, agora: number, ag: Agenda): { dia: number; n: number }[] {
-  const ini = iniDia(agora);
-  let antes = 0;
-  const l: { dia: number; n: number }[] = [];
-  for (let k = 0; k < 7; k++) {
-    const fim = ini + (k + 1) * DIA - 1;
-    const tot = todas.reduce((a, mc) => a + questoesVencidas(mc, e.materias[mc.id] || VAZIA, fim, ag).length, 0);
-    l.push({ dia: ini + k * DIA, n: tot - antes });
-    antes = tot;
+/** Revisão de cada um dos próximos 7 dias, pela MESMA conta da tela Revisão (filtro de região do aluno; pedido do dono,
+ *  09/11/2026): hoje = as vencidas que "Revisar agora" abre; os outros dias = as que voltam naquele dia. */
+export function semanaDeRevisao(todas: MateriaCarregada[], e: Estado, agora: number, ag: Agenda): { dia: number; n: number }[] {
+  const conj = regiaoDoEstado(e).conj;
+  const l = Array.from({ length: 7 }, (_, k) => ({ dia: emNDias(agora, k), n: 0 }));
+  const fim = emNDias(agora, 7);
+  const marca = (v: number) => { const k = l.findIndex((x, i) => v >= x.dia && v < (l[i + 1]?.dia ?? fim)); if (k > 0) l[k].n++; };
+  for (const mc of todas) {
+    const s = e.materias[mc.id] || VAZIA;
+    l[0].n += filtraRegiao(questoesVencidas(mc, s, agora, ag), conj).l.length;
+    for (const q of filtraRegiao(mc.banco.filter((x) => { const f = filaDe(s.q[x.id], ag); return f && f.vence > agora && f.vence < fim; }), conj).l) marca(filaDe(s.q[q.id], ag)!.vence);
+    for (const r of mc.retiradas || []) { const v = filaRetirada(mc, s, r, ag)?.vence || 0; if (v > agora && v < fim) marca(v); }
   }
   return l;
 }
 
-/** Revisão de hoje: o número grande, "Revisar agora" logo ao lado e os próximos 7 dias. */
+/** "cerca de 25 min"; de uma hora em diante, em horas ("cerca de 1 h 40"). */
+export function tempoCurto(min: number): string {
+  if (min < 60) return `cerca de ${min} min`;
+  const h = Math.floor(min / 60), m = min % 60;
+  return `cerca de ${h} h${m ? ` ${String(m).padStart(2, '0')}` : ''}`;
+}
+
+/** A parte da fila que cabe num dia. Fila de até 40 min (a maior sessão do site): inteira. Acima disso, a sessão
+ *  padrão de 25 min pelo ritmo do próprio aluno (logica/hoje.ts); o resto continua na fila para os dias seguintes. */
+export function sessaoDeHoje(fila: number, seg: number): number {
+  if (minutosDe(fila, seg) <= TEMPOS[TEMPOS.length - 1]) return fila;
+  return Math.max(1, Math.min(fila, Math.floor((TEMPO_PADRAO * 60) / seg)));
+}
+
+/** Revisão de hoje: o número grande é o que "Revisar agora" abre; ao lado, os próximos 7 dias com o número de cada um. */
 function RevisaoDeHoje({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
   const agora = Date.now();
   const ag = agendaDe(e, agora);
   const sem = semanaDeRevisao(todas, e, agora, ag);
-  const n = sem[0].n;
+  const fila = sem[0].n;
+  const seg = segPorQuestao(e.materias);
+  const n = sessaoDeHoje(fila, seg);
   const max = Math.max(1, ...sem.map((x) => x.n));
-  const min = minutosDe(n, segPorQuestao(e.materias));
+  const nomeDia = (x: { dia: number }, k: number) => (k === 0 ? 'Hoje' : SEMANA[new Date(x.dia).getDay()]);
   return (
     <section className="in2-rev" aria-label="Revisão de hoje">
       <div className="in2-rev-num">
         <b className="num">{n.toLocaleString('pt-BR')}</b>
-        <span><strong>{n === 1 ? 'questão para revisar' : 'questões para revisar'}</strong>{n ? `cerca de ${min} min` : 'tudo em dia'}</span>
+        <span>
+          <strong>{n < fila ? (n === 1 ? 'questão para hoje' : 'questões para hoje') : n === 1 ? 'questão para revisar' : 'questões para revisar'}</strong>
+          {n ? tempoCurto(minutosDe(n, seg)) : 'tudo em dia'}
+          {n < fila && <small>de {fila.toLocaleString('pt-BR')} na fila</small>}
+        </span>
       </div>
-      <Link to={n ? '/revisao?seguir=' : '/revisao'} className="in2-rev-btn">{n ? 'Revisar agora' : 'Ver a revisão'}</Link>
+      <Link to={n ? (n < fila ? `/revisao?seguir=&n=${n}` : '/revisao?seguir=') : '/revisao'} className="in2-rev-btn">{n ? 'Revisar agora' : 'Ver a revisão'}</Link>
       <ul className="in2-rev-sem" aria-label="Revisões dos próximos 7 dias">
         {sem.map((x, k) => (
-          <li key={x.dia} aria-label={`${k === 0 ? 'Hoje' : SEMANA[new Date(x.dia).getDay()]}: ${plural(x.n, 'questão', 'questões')}`}>
+          <li key={x.dia} className={x.n ? 'tem' : undefined}>
+            <b className="num" aria-hidden>{x.n ? x.n.toLocaleString('pt-BR') : ''}</b>
             <i aria-hidden><u style={{ '--v': x.n / max } as CSSProperties} /></i>
-            <span aria-hidden>{k === 0 ? 'Hoje' : SEMANA[new Date(x.dia).getDay()]}</span>
+            <span aria-hidden>{nomeDia(x, k)}</span>
+            <span className="sr">{nomeDia(x, k)}: {plural(x.n, 'questão', 'questões')}</span>
           </li>
         ))}
       </ul>
@@ -229,7 +253,7 @@ function DesempenhoGeral({ e }: { e: Estado }) {
         <div><b className="num">{feitas ? `${pct(acertos, feitas)}%` : '—'}</b><span>de acerto</span>{delta !== null && delta !== 0 && <em className={delta < 0 ? 'baixo' : ''}>{delta > 0 ? '+' : '−'}{Math.abs(delta)} {Math.abs(delta) === 1 ? 'ponto' : 'pontos'} no mês</em>}</div>
         {/* dias seguidos em destaque: número dourado com o feixe de luz que passa devagar (dono, 02/12/2026) */}
         <Link to="/revisao" className="in2-d2-dias" aria-label={dias === 0 ? 'Dias seguidos: comece hoje a sua sequência' : `${dias} ${dias === 1 ? 'dia seguido' : 'dias seguidos'} estudando`}>
-          <b className="num" aria-hidden><i>{dias} {dias === 1 ? 'dia' : 'dias'}</i></b><span aria-hidden>{dias === 0 ? 'comece hoje' : 'seguidos'}</span>
+          <b className="num" aria-hidden><i>{dias} {dias === 1 ? 'dia' : 'dias'}</i></b><span aria-hidden>{dias === 0 ? 'comece hoje' : dias === 1 ? 'seguido' : 'seguidos'}</span>
         </Link>
       </div>
       <ul className="in2-d2-mats">
