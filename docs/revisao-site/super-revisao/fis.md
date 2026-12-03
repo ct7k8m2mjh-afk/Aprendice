@@ -19,6 +19,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F01.2 | 7 | 42 | 41 | 7 | 0 de 7 (1ª); 2ª: 4 de 7; 3ª: 6 de 7 + P9ead74d0 leigo-limite (radiano) | 1 checado (Pdf9f53fa, confirmado) |
 | F01.3 | 29 | 119 | 110 | 29 | 6 de 29 (1ª); 2ª: 15 de 29; 3ª: todas, com leigo-limite de matemática do fundamental (potência, raiz) | P3ec4878b (avaliar anulação); P1ddb7e9d (preliminar, confere) |
 | F01.4 | 47 | 185 | 170 | 45 | 21 de 47 (1ª); 2ª: 13 de 19 refeitas; 3ª: letras certas, faltas restantes = dedução das fórmulas relativísticas (leigo-limite) | Pdaa444fc (2º professor confirmou D); P5c3428af (definitivo A após recurso) |
+| F01.5 | 61 | 240 | 219 | 58 | 49 de 60 (1ª); 2ª: letras certas em todas; faltas restantes = contas intermediárias e leis gerais (leigo-limite) | Pf32f80b2 (discutível, avaliar anulação); P621070f0 e P4bd9fa8f (confirmados com ressalva) |
 
 ## Para a coordenação
 
@@ -73,5 +74,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F01.5 (lotes 1 e 2 no professor novo; lotes 3 a 5 no corretor).
+## CONTINUAR DE: F01.6 (2 lotes no corretor). Tela de F01.5 e F01.6 com o crítico, depois do F01.6.
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
