@@ -113,7 +113,7 @@
     "formulas": [
      "(1/2)^p = 1 ⇔ p = 0",
      "f(x) = log₂ x",
-     "quantas vezes maior = f(4) ÷ g(4)"
+     "quantas vezes maior = f(4)/g(4)"
     ],
     "simbolos": [
      [
@@ -131,7 +131,7 @@
     {
      "faz": "Ache k com g(2) = 1",
      "conta": "(1/2)^(2 − k) = 1 = (1/2)^0 → 2 − k = 0 → k = 2",
-     "porque": "Potência de 1/2 só dá 1 com expoente 0.",
+     "porque": "Toda potência de expoente 0 vale 1 (a⁰ = 1). A base 1/2 está entre 0 e 1, então g é decrescente: cada semana multiplica o valor por 1/2, e a potência só vale 1 com expoente 0. Daí 2 − k = 0.",
      "tipo": "calcular"
     },
     {
@@ -143,31 +143,31 @@
     {
      "faz": "Calcule f(4)",
      "conta": "f(4) = log₂ 4 = 2",
-     "porque": "2^2 = 4.",
+     "porque": "log₂ 4 é o expoente que leva a base 2 até 4: 2² = 4, então log₂ 4 = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida para comparar",
-     "conta": "f(4) ÷ g(4) = 2 ÷ 1/4 = 2 × 4 = 8",
-     "porque": "Dividir por 1/4 é multiplicar por 4.",
+     "conta": "f(4)/g(4) = 2/(1/4) = 2 × 4 = 8",
+     "porque": "\"Quantas vezes maior\" é a divisão de um pelo outro. Dividir por 1/4 é multiplicar por 4.",
      "tipo": "calcular"
     },
     {
-     "faz": "Responda",
-     "conta": "8 vezes maior → alternativa A",
-     "porque": "Há 2 mil infectados por A e 250 por B: oito vezes mais.",
+     "faz": "Confira em pessoas",
+     "conta": "f(4) = 2 × 1 000 = 2 000 | g(4) = 1/4 × 1 000 = 250 | 2 000/250 = 8",
+     "porque": "f e g contam milhares de infectados: 2 000 por A e 250 por B, oito vezes mais. Alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 8 vezes maior",
    "checagem": "Em pessoas: f(4) = 2 mil infectados por A; g(4) = 1/4 de mil = 250 por B. 250 × 8 = 2000. Fecha.",
    "erradas": {
-    "B": "10 vezes não confere: 2000 ÷ 250 = 8; para dar 10, B teria de ter 200 infectados.",
-    "C": "6 vezes não confere: 2000 ÷ 250 = 8; para dar 6, B teria de ter cerca de 333 infectados.",
-    "D": "4 vezes não confere: exigiria g(4) = 1/2, que é o valor de g na 3ª semana, e não na 4ª.",
+    "B": "10 vezes não confere: B precisaria ter 200 infectados, g(4) = 1/5, e uma potência de 1/2 nunca vale 1/5 (vale 1/2, 1/4, 1/8...). Com g(4) = 1/4, B tem 250 e 2 000/250 = 8.",
+    "C": "6 vezes sai de somar em vez de multiplicar: f(4) + 1/g(4) = 2 + 4 = 6. Comparar \"quantas vezes\" é dividir: f(4)/g(4) = 2 × 4 = 8.",
+    "D": "4 vezes sai de olhar só o vírus B: 1/g(4) = 4 (B caiu para 1/4 de mil) e esquecer de multiplicar por f(4) = 2. A razão é f(4)/g(4) = 2 × 4 = 8.",
     "E": "2 vezes sai de responder f(4) = 2 sem dividir por g(4)."
    },
-   "armadilha": "Comparar A em relação a B pede a divisão f(4) ÷ g(4), e g(4) = 1/4 vira multiplicação por 4.",
+   "armadilha": "Parar em f(4) = 2 e marcar 2 vezes maior (alternativa E), sem dividir por g(4) = 1/4: o certo é f(4)/g(4) = 2/(1/4) = 8.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas vezes os infectados por A superam os por B na 4ª semana.",
@@ -200,11 +200,15 @@
    },
    {
     "linha": "f(4) = log₂ 4 = 2",
-    "nota": "2^2 = 4"
+    "nota": "2² = 4"
    },
    {
-    "linha": "2 ÷ 1/4 = 2 × 4 = 8",
+    "linha": "2/(1/4) = 2 × 4 = 8",
     "nota": "razão"
+   },
+   {
+    "linha": "2 000/250 = 8",
+    "nota": "em pessoas"
    }
   ],
   "visual": null,
@@ -217,7 +221,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb240cbfb": {
   "n": "11",

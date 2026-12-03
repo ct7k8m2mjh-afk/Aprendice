@@ -452,45 +452,45 @@
    "pista": "Comece pela D substituindo I₀ = 1 e r = 0,5 e pense em qual potência de 2 passa de 1.000.",
    "passos": [
     {
-     "faz": "Teste o crescimento (A, B e E)",
-     "conta": "r > 0 e t crescendo → rt cresce → 2^(rt) cresce",
-     "porque": "Para qualquer r > 0, inclusive entre 0 e 1, I(t) só aumenta: não decresce (A), não tem máximo (B), e r maior dá mais infectados (E).",
+     "faz": "Teste o crescimento (alternativas A, B e E)",
+     "conta": "",
+     "porque": "A base é 2, maior que 1: a potência cresce quando o expoente cresce (função crescente). Com r > 0, o expoente rt cresce com t, inclusive para r entre 0 e 1. Então I(t) só aumenta: não decresce (alternativa A), não tem máximo (alternativa B), e r maior dá mais infectados (alternativa E).",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste a C",
-     "conta": "I(t) = 2^t → I(0) = 1, I(1) = 2, I(2) = 4, I(3) = 8",
-     "porque": "O número dobra a cada dia; o aumento é 1, 2, 4..., não sempre 2.",
+     "faz": "Teste a alternativa C",
+     "conta": "I(t) = 1 × 2^(1 × t) = 2^t | I(0) = 1 | I(1) = 2 | I(2) = 4 | I(3) = 8",
+     "porque": "Com I₀ = 1 e r = 1, o número dobra a cada dia; o aumento é 1, 2, 4..., não sempre 2.",
      "tipo": "eliminar"
     },
     {
      "faz": "Monte a desigualdade da D",
-     "conta": "1 · 2^(0,5t) > 1000 → 2^(t/2) > 1000",
+     "conta": "1 × 2^(0,5t) > 1000 → 2^(t/2) > 1000",
      "porque": "Com I₀ = 1 e r = 0,5, o expoente é t/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com potências de 2",
-     "conta": "2^(t/2) > 1000; 2⁹ = 512 < 1000 < 1024 = 2¹⁰ → o limite de t/2 fica entre 9 e 10; t = 19: 2^9,5 ≈ 724 < 1000; t = 20: 2¹⁰ = 1024 > 1000",
-     "porque": "Como a base 2 é maior que 1, comparar potências é comparar expoentes. Em t = 19, I = 2^(9,5) ≈ 724; em t = 20, I = 2¹⁰ = 1 024.",
+     "conta": "2⁹ = 512 | 2¹⁰ = 1 024 | t = 19: 2^(9,5) = 2⁹ × √2 ≈ 724 < 1 000 | t = 20: 2¹⁰ = 1 024 > 1 000",
+     "porque": "1 000 fica entre 2⁹ e 2¹⁰. Como a base 2 é maior que 1, potência maior pede expoente maior: t/2 precisa passar de 9 e chegar a 10. Em t = 19, I = 2^(9,5) ≈ 724; em t = 20, I = 2¹⁰ = 1 024.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "são necessários pelo menos 20 dias → alternativa D",
-     "porque": "Antes do 20º dia o número ainda não passou de 1.000.",
+     "conta": "",
+     "porque": "Antes do 20º dia o número ainda não passou de 1.000: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — com I₀ = 1 e r = 0,5, são necessários pelo menos 20 dias para que o número de infectados passe de 1.000.",
    "checagem": "Pelo logaritmo: t/2 > log₂ 1000 ≈ 9,966, então t > 19,93. O primeiro dia inteiro que serve é o 20º, e I(20) = 2¹⁰ = 1 024 > 1000.",
    "erradas": {
-    "A": "Quem marca A trata r entre 0 e 1 como se fosse a base e conclui que a função cai. Mas a base é 2, e r só multiplica t no expoente. Com r = 0,5, I(2) = 2·I0: cresce, só que mais devagar.",
-    "B": "Quem marca B imagina que a curva sobe, chega a um pico e depois cai, como uma parábola. Mas I(t) = 3·2^(2,3t) tem base 2 e expoente positivo: I(0) = 3, I(1) ≈ 14,8, I(2) ≈ 72,8. Cresce sempre, sem máximo.",
-    "C": "C troca dobrar por somar 2: I(t) = 2^t vale 1, 2, 4, 8, com aumentos 1, 2, 4. O número dobra; o aumento não é constante.",
-    "E": "E inverte o efeito: r maior deixa o expoente rt maior para o mesmo t, e então há mais infectados, não menos."
+    "A": "Decrescer com r entre 0 e 1 sai de tratar r como se fosse a base. Mas a base é 2, e r só multiplica t no expoente. Com r = 0,5, I(2) = 2 × I₀: cresce, só que mais devagar.",
+    "B": "Um máximo por volta do sexto dia sai de imaginar que a curva sobe, chega a um pico e cai, como uma parábola. Mas I(t) = 3 × 2^(2,3t) tem base 2 e expoente positivo: I(0) = 3, I(1) ≈ 14,8, I(2) ≈ 72,8. Cresce sempre, sem máximo.",
+    "C": "Aumentar 2 por dia troca dobrar por somar 2: I(t) = 2^t vale 1, 2, 4, 8, com aumentos 1, 2, 4. O número dobra; o aumento não é constante.",
+    "E": "Menos infectados com r maior inverte o efeito: r maior deixa o expoente rt maior para o mesmo t, e então há mais infectados, não menos."
    },
-   "armadilha": "Chamar de decrescente uma exponencial com expoente rt só porque r está entre 0 e 1: o que decide é a base 2, maior que 1, e o sinal de r.",
+   "armadilha": "Chamar de decrescente uma exponencial com expoente rt só porque r está entre 0 e 1 (alternativa A): o que decide é a base 2, maior que 1, e o sinal de r.",
    "alerta": "",
    "essencial": {
     "pede": "Qual afirmação sobre o modelo I(t) = I₀ · 2^(rt) está correta.",
@@ -506,23 +506,15 @@
   ],
   "quadro": [
    {
-    "linha": "I(t) = 1 · 2^(0,5t)",
-    "nota": "substituir I₀ = 1 e r = 0,5"
-   },
-   {
     "linha": "2^(t/2) > 1000",
-    "nota": "condição pedida"
+    "nota": "I₀ = 1 e r = 0,5"
    },
    {
-    "linha": "2⁹ = 512 < 1000 < 1024 = 2¹⁰",
-    "nota": "situar 1.000"
+    "linha": "t = 19: 2^(9,5) = 2⁹ × √2 ≈ 724 < 1 000",
+    "nota": "ainda não passou"
    },
    {
-    "linha": "limite de t/2 entre 9 e 10 → t = 19: 2^9,5 ≈ 724 < 1000",
-    "nota": "comparar expoentes"
-   },
-   {
-    "linha": "t = 20 → I = 1024",
+    "linha": "t = 20: 2¹⁰ = 1 024 > 1 000",
     "nota": "primeiro dia inteiro"
    }
   ],
@@ -536,7 +528,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5a76aa41": {
   "n": "47",

@@ -342,26 +342,26 @@
    "passos": [
     {
      "faz": "Escreva as duas equações",
-     "conta": "4M·e^(16β) = 1000·e^(−0,32) | 5M·e^(25β) = 1250·e^(−0,50)",
-     "porque": "t^0,5 = √t: √16 = 4 e √25 = 5.",
+     "conta": "A(16) = M × √16 × e^(16β) = 4M × e^(16β) = 1000 × e^(−0,32) | A(25) = M × √25 × e^(25β) = 5M × e^(25β) = 1250 × e^(−0,50)",
+     "porque": "Com α = 0,5 (dado), t^0,5 = √t: √16 = 4 e √25 = 5. O expoente de e é β × t: 16β e 25β.",
      "tipo": "localizar"
     },
     {
      "faz": "Divida a 2.ª pela 1.ª",
-     "conta": "(5/4)·e^(9β) = (5/4)·e^(−0,18) → 9β = −0,18 → β = −0,18/9 = −0,02",
-     "porque": "O M se cancela; 1250/1000 = 5/4 dos dois lados; o 9 que multiplica vai dividindo.",
+     "conta": "(5M × e^(25β))/(4M × e^(16β)) = (1250 × e^(−0,50))/(1000 × e^(−0,32)) → (5/4) × e^(9β) = (5/4) × e^(−0,18) → e^(9β) = e^(−0,18) → 9β = −0,18 → β = −0,18/9 → β = −0,02",
+     "porque": "Dividir uma equação pela outra faz o M sumir. Na divisão de potências de mesma base subtraem-se os expoentes (a^m/a^n = a^(m − n)): 25β − 16β = 9β e −0,50 − (−0,32) = −0,18. O 5/4 está dos dois lados (1250/1000 = 5/4) e se cancela. Com a mesma base e, os expoentes são iguais; o 9 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache M",
-     "conta": "4M·e^(−0,32) = 1000·e^(−0,32) → 4M = 1000 → M = 1000/4 = 250",
-     "porque": "Com β = −0,02, 16β = −0,32: a potência de e é a mesma dos dois lados e cancela.",
+     "conta": "4M × e^(16 × (−0,02)) = 1000 × e^(−0,32) → 4M × e^(−0,32) = 1000 × e^(−0,32) → 4M = 1000 → M = 1000/4 → M = 250",
+     "porque": "Com β = −0,02, 16β = −0,32: a mesma potência de e está dos dois lados, e dividir os dois lados por ela a tira da conta. O 4 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule A(100)",
-     "conta": "A(100) = 250 · √100 · e^(−0,02 × 100) = 250 × 10 · e^(−2) = 2500·e^(−2)",
-     "porque": "√100 = 10 e o expoente é −0,02 × 100 = −2.",
+     "conta": "A(100) = 250 × √100 × e^(−0,02 × 100) = 250 × 10 × e^(−2) = 2500 × e^(−2)",
+     "porque": "√100 = 10 e o expoente é −0,02 × 100 = −2. Alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -370,10 +370,10 @@
    "erradas": {
     "A": "2500·e^(−0,18) sai de usar no expoente a diferença −0,50 − (−0,32) = −0,18 como se fosse β·100.",
     "B": "2500·e^(−0,82) sai de somar os expoentes dados: −0,32 + (−0,50) = −0,82.",
-    "C": "2500·e^(−1) sai de usar β = −0,01, metade do valor certo; com ele A(16) daria e^(−0,16), não e^(−0,32).",
+    "C": "2500 × e^(−1) sai de dobrar tudo de A(25) = 1250 × e^(−0,50): como √100 = 2 × √25, dobra-se também o expoente, −0,50 × 2 = −1. Mas o expoente βt acompanha t, que ficou 4 vezes maior: −0,02 × 100 = −2.",
     "E": "2500·e^(−2,5) não confere: exigiria β × 100 = −2,5, ou β = −0,025; aí 16β = −0,4, e A(16) teria e^(−0,4), não o e^(−0,32) dado."
    },
-   "armadilha": "Esquecer que t^0,5 é a raiz de t e, ao dividir as equações, não perceber que o M some.",
+   "armadilha": "Usar como expoente em t = 100 a diferença −0,50 − (−0,32) = −0,18 e marcar 2500 × e^(−0,18) (alternativa A): −0,18 é 9β, a diferença entre t = 25 e t = 16; β = −0,02 e em t = 100 o expoente é −0,02 × 100 = −2.",
    "alerta": "",
    "essencial": {
     "pede": "A(100) no modelo A(t) = M·t^0,5·e^(βt).",
@@ -389,11 +389,11 @@
   ],
   "quadro": [
    {
-    "linha": "4M·e^(16β) = 1000·e^(−0,32)",
+    "linha": "4M × e^(16β) = 1000 × e^(−0,32)",
     "nota": "t = 16"
    },
    {
-    "linha": "5M·e^(25β) = 1250·e^(−0,50)",
+    "linha": "5M × e^(25β) = 1250 × e^(−0,50)",
     "nota": "t = 25"
    },
    {
@@ -413,11 +413,11 @@
     "nota": "divide"
    },
    {
-    "linha": "4M = 1000 → M = 250",
+    "linha": "M = 250",
     "nota": "volta na 1.ª equação"
    },
    {
-    "linha": "A(100) = 250 × 10 × e^(−2) = 2500·e^(−2)",
+    "linha": "250 × 10 × e^(−2) = 2500 × e^(−2)",
     "nota": "t = 100"
    }
   ],
@@ -431,7 +431,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7a327c8e": {
   "n": "77",

@@ -11719,5 +11719,145 @@
    "chave": "Em t = 5 o expoente zera e V = C + 7 = 17, então C = 10; em t = 7 o expoente vale −1 e V = 11,75.",
    "cuidado": "A fórmula está em dezenas de milhares (× 10 000 no fim); R$ 170.000 é o valor de 2015, não o preço de compra."
   }
+ },
+ "8120d5a2": {
+  "antes": {
+   "texto": "Juros compostos: a cada ano o dinheiro é multiplicado por 1,05, e não aumentado de um valor fixo. Multiplicar por 1,05 é o mesmo que somar 5 % ao que você tinha. Depois de x anos, o valor inicial foi multiplicado por 1,05 x vezes seguidas, ou seja, por 1,05^x. O gráfico só mostra a curva até 25 anos, então o truque é escrever 50 anos como 25 anos feitos duas vezes.",
+   "formulas": [
+    "M = C × (1 + i)^t",
+    "1 + 5 % = 1 + 0,05 = 1,05",
+    "(a^m)^n = a^(m × n)"
+   ],
+   "simbolos": [
+    [
+     "M",
+     "montante: o valor final, já com os juros"
+    ],
+    [
+     "C",
+     "capital: o valor investido no começo, aqui R$ 1.000,00"
+    ],
+    [
+     "i",
+     "a taxa de juros por período em forma decimal: 5 % = 0,05"
+    ],
+    [
+     "1,05^50",
+     "1,05 multiplicado por ele mesmo 50 vezes"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escreva a função do dinheiro",
+    "conta": "V(x) = 1 000 × 1,05^x",
+    "porque": "Cada ano multiplica o saldo por 1,05 (5 % de juros: 1 + 0,05). A base 1,05 (o número que se eleva) é maior que 1, então a função é crescente. Em x anos esse fator entra x vezes, e o capital de R$ 1.000,00 fica multiplicado por 1,05^x.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Quebre o expoente 50 em dois 25",
+    "conta": "1,05^50 = 1,05^(25 + 25) = 1,05^25 × 1,05^25 = (1,05^25)²",
+    "porque": "Potências de mesma base se multiplicam somando os expoentes, e 25 + 25 = 50. Isso traz a conta para dentro do pedaço do gráfico que existe.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Leia 1,05^25 no gráfico",
+    "conta": "1,05^25 ≈ 3,4 (valor exato: 3,386)",
+    "porque": "A curva desenhada é justamente y = 1,05^x: a altura dela em x = 25 é o fator de 25 anos.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Eleve a leitura ao quadrado",
+    "conta": "3,4² = 3,4 × 3,4 = 11,56",
+    "porque": "Pelo passo 2, o fator de 50 anos é o quadrado do fator de 25 anos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Volte para reais",
+    "conta": "1 000 × 11,56 = R$ 11.560,00 (valor exato: 1 000 × 1,05^50 = R$ 11.467,40)",
+    "porque": "O fator multiplica o capital inicial. Entre as alternativas, a que mais se aproxima é R$ 11.500,00.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — aproximadamente R$ 11.500,00 (onze mil e quinhentos reais)",
+  "checagem": "Confira a ordem de grandeza por dobras: a 5 % ao ano o dinheiro dobra em cerca de 14 anos, porque 1,05¹⁴ ≈ 1,98. Três dobras completas levam cerca de 42 anos e chegam a quase R$ 8.000,00: 1 000 → 2 000 → 4 000 → 8 000. Só que ainda sobram 8 anos de juros depois disso, e é esse pedaço final que leva o valor de 8 mil para perto de 11,5 mil.",
+  "erradas": {
+   "B": "R$ 7.300,00 é a alternativa mais perto de dobrar o fator de 25 anos em vez de elevá-lo ao quadrado: 2 × 3,4 = 6,8, ou R$ 6.800,00. Nos 25 anos seguintes os juros incidem sobre o saldo que já cresceu: (1,05^25)² ≈ 3,4² = 11,56.",
+   "C": "R$ 8.400,00 é 2,9² × 1 000 = R$ 8.410,00: mesmo caso, leitura de 2,9 no lugar de 3,4.",
+   "D": "R$ 10.200,00 é 3,2² × 1 000 = R$ 10.240,00: leitura de 3,2 em vez de 3,4. Repare como errar duas casas na leitura custa quase mil reais no fim — o quadrado amplia o erro.",
+   "E": "R$ 9.600,00 é 3,1² × 1 000 = R$ 9.610,00: leitura de 3,1 em vez de 3,4."
+  },
+  "armadilha": "Dobrar o fator de 25 anos em vez de elevá-lo ao quadrado: 2 × 3,4 = 6,8 dá R$ 6.800,00 e leva à alternativa mais próxima, R$ 7.300,00 (alternativa B). O certo é (1,05^25)² ≈ 3,4² = 11,56, ou R$ 11.560,00.",
+  "essencial": {
+   "pede": "Estimar o valor de R$ 1.000,00 aplicados por 50 anos a 5 % ao ano, usando o gráfico.",
+   "chave": "Escrever 1,05^50 como (1,05^25)², ler 1,05^25 ≈ 3,4 no gráfico e elevar ao quadrado.",
+   "cuidado": "Cinquenta anos pedem o quadrado do fator de 25 anos, não o dobro; e errar a leitura no gráfico é ampliado pelo quadrado."
+  }
+ },
+ "9a609adb": {
+  "antes": {
+   "texto": "Uma função exponencial tem a forma f(x) = k × a^x, com a base a positiva. O que mais importa aqui: potência de base positiva nunca dá zero nem número negativo. Por isso o gráfico de uma exponencial fica inteiro acima do eixo x — ele se aproxima do eixo, chega a parecer colado nele, mas nunca o toca nem passa para baixo. Interseção de dois gráficos é o ponto em que as duas curvas passam pelo mesmo lugar: mesmo x e mesmo y.",
+   "formulas": [
+    "f(x) = k × a^x, com a base a positiva",
+    "a^x é positivo para qualquer x",
+    "81 = 3⁴; 3^m = 3^n → m = n (mesma base, expoentes iguais)"
+   ],
+   "simbolos": [
+    [
+     "quadrantes",
+     "as 4 regiões do plano: no 1.º o x e o y são positivos; no 2.º o x é negativo e o y positivo; no 3.º os dois são negativos; no 4.º o x é positivo e o y negativo"
+    ],
+    [
+     "interseção",
+     "o ponto que pertence aos dois gráficos ao mesmo tempo"
+    ],
+    [
+     "abscissa",
+     "a coordenada x de um ponto"
+    ],
+    [
+     "ordenada",
+     "a coordenada y de um ponto"
+    ],
+    [
+     "assíntota",
+     "a reta de que a curva se aproxima sem nunca encostar; aqui é o eixo x"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Descarte os quadrantes de y negativo",
+    "conta": "3^(x + 64)/5 > 0 | 81^x/45 > 0",
+    "porque": "Nas duas leis da figura a base (o número elevado: 3 e 81) é positiva, e potência de base positiva é sempre positiva. As curvas ficam acima do eixo x, então o encontro tem y positivo. Isso derruba o 3º e o 4º quadrante, as regiões do plano com y negativo.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Iguale as duas leis",
+    "conta": "3^(x + 64)/5 = 81^x/45 → 9 × 3^(x + 64) = 81^x → 3^(x + 66) = 3^(4x) → x + 66 = 4x → 66 = 3x → x = 22",
+    "porque": "No encontro os dois y são iguais. Multiplicando por 45, o lado esquerdo fica multiplicado por 45/5 = 9 = 3², e produto de potências de mesma base soma os expoentes (a^m × a^n = a^(m + n)): 3² × 3^(x + 64) = 3^(x + 66). Como 81 = 3⁴, 81^x = 3^(4x). Mesma base: expoentes iguais. A equação tem uma só solução: um único ponto de encontro.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Classifique o ponto",
+    "conta": "y = 3^(22 + 64)/5 = 3⁸⁶/5",
+    "porque": "Com x = 22 em qualquer das duas leis, y = 3⁸⁶/5, um número gigantesco (por isso o cruzamento fica fora do desenho, que acaba bem antes de x = 22). x positivo e y positivo: 1º quadrante, alternativa D.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — um único ponto, localizado no 1.º quadrante",
+  "checagem": "Sem fazer conta nenhuma, três alternativas já caem: 3.º e 4.º quadrante pedem y negativo, e exponencial não produz y negativo; e \"infinitos pontos\" só valeria se as duas funções fossem a mesma. Sobram apenas 1.º e 2.º quadrante, e a decisão entre eles é só o sinal do x do cruzamento.",
+  "erradas": {
+   "A": "Infinitos pontos no 2º quadrante é o que parece à esquerda, onde as duas curvas quase encostam no eixo x e ficam visualmente coladas. Proximidade não é interseção: igualando as leis sai uma só solução, x = 22.",
+   "B": "Um único ponto no 2º quadrante sai de tomar o trecho em que as curvas quase se tocam, à esquerda do eixo y, como o cruzamento. Igualando as duas leis, 3^(x + 64)/5 = 81^x/45 dá x = 22: o encontro é em x positivo, no 1º quadrante.",
+   "C": "O 3.º quadrante exige x negativo e y negativo. Para o y ser negativo, a curva teria de passar para baixo do eixo x, e uma exponencial nunca faz isso: o eixo x é só a assíntota, a reta de aproximação.",
+   "E": "Um ponto no 4º quadrante exige y negativo com x positivo: é confundir \"a curva desce e se aproxima do eixo x\" com \"a curva atravessa o eixo x\". Potência de base positiva nunca é negativa."
+  },
+  "armadilha": "Achar que as curvas se encontram à esquerda, onde as duas quase encostam no eixo x, e marcar um único ponto no 2º quadrante (alternativa B): resolvendo 3^(x + 64)/5 = 81^x/45 sai x = 22, positivo.",
+  "essencial": {
+   "pede": "Dizer em quantos pontos e em qual quadrante as duas curvas exponenciais se cruzam.",
+   "chave": "Exponencial não dá y negativo e bases diferentes cruzam no máximo uma vez; 3^(x + 66) = 3^(4x) dá x = 22.",
+   "cuidado": "Curvas coladas no eixo x, à esquerda, não são cruzamento; o encontro real ocorre em x positivo."
+  }
  }
 }

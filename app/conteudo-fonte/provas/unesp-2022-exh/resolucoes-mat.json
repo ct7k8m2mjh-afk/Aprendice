@@ -376,8 +376,8 @@
    "passos": [
     {
      "faz": "Ache o x de 2025",
-     "conta": "1990: x = 1 | 1995: x = 2 | ... | 2020: x = 7 → 2025: x = 8",
-     "porque": "Cada unidade de x vale 5 anos.",
+     "conta": "1990: x = 1 | 1995: x = 2 | 2020: x = 7 | 2025: x = 7 + 1 = 8",
+     "porque": "No gráfico, 1990 está em x = 1, 1995 em x = 2, ..., 2020 em x = 7: cada unidade de x vale 5 anos, e 2025 é 5 anos depois de 2020. O x do modelo é esse número do eixo.",
      "tipo": "localizar"
     },
     {
@@ -388,26 +388,26 @@
     },
     {
      "faz": "Reescreva o modelo",
-     "conta": "y = 100 × e^5,053 × e^(−5,496) = 100 × e^(−0,443)",
-     "porque": "5,053 − 5,496 = −0,443.",
+     "conta": "y = 15649 × e^(−5,496) → y = 100 × 156,49 × e^(−5,496) → y = 100 × e^5,053 × e^(−5,496) → y = 100 × e^(−0,443)",
+     "porque": "15649 = 100 × 156,49, e o enunciado dá 156,49 = e^5,053. Produto de potências de mesma base soma os expoentes (a^m × a^n = a^(m + n)): 5,053 + (−5,496) = −0,443.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule",
-     "conta": "y = 100/1,56 ≈ 64 → alternativa B",
-     "porque": "Expoente negativo é o inverso: e^(−0,443) = 1/e^0,443.",
+     "conta": "y = 100 × 1/e^0,443 = 100/1,56 ≈ 64",
+     "porque": "Expoente negativo é o inverso (a^(−n) = 1/a^n): e^(−0,443) = 1/e^0,443, e o enunciado dá e^0,443 = 1,56. Cerca de US$ 64: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — US$ 64.",
    "checagem": "Os números dados pelo enunciado encaixam exatamente: 0,687 × 8 − 5,053 = 0,443. É sinal de que x = 8 é o valor esperado para 2025.",
    "erradas": {
-    "A": "US$ 82 não confere: 100/1,56 ≈ 64,1.",
-    "C": "US$ 98 não confere: 100/1,56 ≈ 64,1.",
-    "D": "Quem marca D chega a 100·e^(−0,443), mas troca a potência por uma subtração: 1 − 0,443 = 0,557, e 100 × 0,557 ≈ 56. Expoente negativo vira inverso: 100/1,56 ≈ 64.",
-    "E": "US$ 48 não confere: 100/1,56 ≈ 64,1."
+    "A": "US$ 82 não confere: pediria e^(−0,443) ≈ 0,82, mas e^(−0,443) = 1/1,56 ≈ 0,64. O engano comum mais perto é parar em y = 100 × e^(−0,443) e tratar a potência como 1, o que dá 100. Expoente negativo é inverso: 100/1,56 ≈ 64.",
+    "C": "US$ 98 não confere: pediria e^(−0,443) ≈ 0,98, quase 1. O engano que chega perto é parar em y = 100 × e^(−0,443) e tratar a potência como 1. Expoente negativo é inverso: 100/1,56 ≈ 64.",
+    "D": "US$ 56 sai de chegar a 100 × e^(−0,443) e trocar a potência por uma subtração: 1 − 0,443 = 0,557, e 100 × 0,557 ≈ 56. Expoente negativo vira inverso: 100/1,56 ≈ 64.",
+    "E": "US$ 48 não confere: pediria e^(−0,443) ≈ 0,48, mas 1/1,56 ≈ 0,64. O engano comum mais perto é trocar a potência por uma subtração: 100 × (1 − 0,443) ≈ 56. Expoente negativo é inverso: 100/1,56 ≈ 64."
    },
-   "armadilha": "Usar x = 2025 ou x = 35 na fórmula: o x do modelo é o do eixo do gráfico.",
+   "armadilha": "Trocar e^(−0,443) por 1 − 0,443 e marcar 100 × 0,557 ≈ US$ 56 (alternativa D): expoente negativo é inverso, e^(−0,443) = 1/1,56, e o preço é 100/1,56 ≈ US$ 64.",
    "alerta": "",
    "essencial": {
     "pede": "O preço previsto para 2025.",
@@ -423,7 +423,7 @@
   ],
   "quadro": [
    {
-    "linha": "2025 → x = 8",
+    "linha": "2025: x = 7 + 1 = 8",
     "nota": "5 anos por unidade"
    },
    {
@@ -431,20 +431,20 @@
     "nota": "expoente"
    },
    {
+    "linha": "y = 100 × 156,49 × e^(−5,496)",
+    "nota": "15649 = 100 × 156,49"
+   },
+   {
     "linha": "y = 100 × e^5,053 × e^(−5,496)",
-    "nota": "15649 = 100 × e^5,053"
+    "nota": "156,49 = e^5,053"
    },
    {
     "linha": "y = 100 × e^(−0,443)",
     "nota": "5,053 − 5,496"
    },
    {
-    "linha": "y = 100/1,56",
+    "linha": "100/1,56 ≈ 64",
     "nota": "e^0,443 = 1,56"
-   },
-   {
-    "linha": "y ≈ 64",
-    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -457,7 +457,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P105b06a8": {
   "n": "76",
