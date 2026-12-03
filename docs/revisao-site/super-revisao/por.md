@@ -102,3 +102,4 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.2 (lote 29, fluxo novo) | 15 | 14 | 1 (passou na 2ª tentativa) | 0 |
 | P01.1 (lote m16) | 15 | 15 | 0 | 0 |
 | P01.1 (lote m17) | 3 | 3 | 0 | 0 |
+| P01.2 (conversão m1) | 15 | 15 | 0 | 0 |
