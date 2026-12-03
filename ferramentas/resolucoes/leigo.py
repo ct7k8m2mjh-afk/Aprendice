@@ -112,7 +112,33 @@ def esconde_letras(r, e):
             c = p.get('conta')
             if isinstance(c, str) and re.fullmatch(r'\s*[A-E](\s*(,|e|ou)\s*[A-E])*\s*[.]?\s*', c):
                 p['conta'] = troca(c)
+            for k in ('conta', 'porque'):
+                if isinstance(p.get(k), str):
+                    p[k] = troca_rotulos(p[k], troca, rotulo_no_texto(e))
     return r
+
+
+_LET = r'(?<![A-Za-zÀ-ú0-9\[])[A-E](?![A-Za-zÀ-ú0-9\]])'
+_LISTA = _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')+'
+
+
+def rotulo_no_texto(e):
+    """a questão usa letras como rótulo de figura (pontos A, B, C no mapa)? então só a forma "alternativa X" se esconde"""
+    return bool(re.search(r'(?<![A-Za-zÀ-ú0-9])[BCD](?![A-Za-zÀ-ú0-9])', str(e.get('texto_da_prova') or '')))
+
+
+def troca_rotulos(t, troca, rotulo):
+    """Geografia (SR-6, 03/12): na conta e no porque, "alternativa C", "A, C e D", "derruba B e C" e o rótulo "E: ..."
+    também entregam as letras; viram o símbolo fixo da questão."""
+    t = re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+(' + _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')*)',
+               lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    if rotulo:
+        return t
+    t = re.sub(_LISTA, lambda m: troca(m.group(0)), t)
+    t = re.sub(r'(^|\|\s*|;\s*|\n)([A-E])(?=\s*:)', lambda m: m.group(1) + troca(m.group(2)), t)
+    t = re.sub(r'\b([Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Cc]ompare|[Cc]onfira|[Jj]ulgue|[Ff]ica[m]?|[Ss]obra[m]?|[Rr]esta[m]?|com)\s+(' + _LET + ')',
+               lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    return t
 
 
 def limpa(v, gab, alt, texto_alt=False):
