@@ -36,8 +36,9 @@ conteúdo. Crítico de tela por conteúdo.
 | M04.5 | 559 | 499 | 97 | 0 |
 | M05.1 | 182 | 156 | 41 | 0 |
 | M05.2 | 547 | 505 | 132 | 0 |
+| M05.3 | 309 | 292 | 43 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -55,6 +56,7 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M04.5 | 98 (6 texto-base-d12) | 22 | 76 | 2ª tentativa: lotes 4 e 7 fecharam todas; lote 3: 8 de 9 (P8be84563 fechou com a última correção); lote 5: as 3 restantes passaram na 3ª; lote 6: na 3ª, 13 de 14 (Pd49e94f9 trava só em juntar 8m − 7m: leigo-limite). Na 2ª tentativa do lote 6 o arquivo do leigo ainda mostrava o texto da alternativa certa e letras entre parênteses; o `sr.py leigo` passou a esconder isso (e "é a X"), e a 3ª foi refeita nas 14 |
 | M05.1 | 42 (5 texto-base-d12) | 35 | 7 | todas passaram na 2ª tentativa |
 | M05.2 | 133 (5 texto-base-d12) | 103 | 30 | 2ª tentativa: 26 de 30 passaram; as 4 restantes (Pb47ee1c2, P6f867693, P9ef140ad, 996afd55) travam só em conta básica de fração ou em isolar a letra: leigo-limite. Fluxo com professor novo conferindo cada lote; a partir do lote 3 as correções dele entram pelo `junta-revisao.py` |
+| M05.3 | 43 | 38 | 5 | todas passaram na 2ª tentativa; leituras de gráfico corrigidas pelo print em b3b7d1ec, P6aa45c0e, E9840101 e na pegadinha de E2126cba |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -169,7 +171,7 @@ Sem erro de console, sem rolagem lateral, nenhuma fração na linha.
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
 
-## CONTINUAR DE: M05.3 (3 lotes; lote 1 no professor novo; lote 2 no corretor; lote 3 no aluno leigo). Depois: crítico de tela de M05 e M06.1
+## CONTINUAR DE: M05.4 (3 lotes; lote 1 no professor novo; lotes 2 e 3 no corretor) e M05.5 (4 lotes; lote 1 no professor). Depois: crítico de tela de M05 e M06.1
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
