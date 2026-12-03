@@ -591,37 +591,31 @@
    "passos": [
     {
      "faz": "Calcule P",
-     "conta": "g(0) = 5 → f(5) = 2 × 5 + c = 10 + c → P = (0, 10 + c)",
-     "porque": "De dentro para fora: primeiro g, depois f.",
+     "conta": "g(0) = 5 − 6 × 0 = 5 | f(g(0)) = f(5) = 2 × 5 + c = 10 + c",
+     "porque": "Um gráfico corta o eixo y onde x = 0, então a ordenada de P é f(g(0)). De dentro para fora: primeiro g, depois f. P = (0, 10 + c).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule Q",
-     "conta": "f(0) = c → g(c) = 5 − 6c → Q = (0, 5 − 6c)",
-     "porque": "Agora primeiro f, depois g.",
+     "conta": "f(0) = 2 × 0 + c = c | g(f(0)) = g(c) = 5 − 6c",
+     "porque": "Agora primeiro f, depois g. Q = (0, 5 − 6c).",
      "tipo": "calcular"
     },
     {
      "faz": "Imponha o ponto médio",
-     "conta": "(10 + c) + (5 − 6c) = 0 → 15 − 5c = 0 → c = 3",
-     "porque": "P e Q estão no eixo y; a média das ordenadas tem de ser zero.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "c = 3 → alternativa C",
-     "porque": "E c é positivo, como pede o enunciado.",
+     "conta": "((10 + c) + (5 − 6c))/2 = 0 → (10 + c) + (5 − 6c) = 0 → 15 − 5c = 0 → c = 3",
+     "porque": "A ordenada do ponto médio é a média das ordenadas de P e Q; na origem ela vale 0. Multiplique por 2, junte 10 + 5 = 15 e c − 6c = −5c; daí 5c = 15 e c = 3, positivo como pede o enunciado: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 3",
    "checagem": "Com c = 3: P = (0, 13) e Q = (0, 5 − 18) = (0, −13). São opostos, e o ponto médio é a origem.",
    "erradas": {
-    "A": "1 não confere: P = (0, 11) e Q = (0, −1); o ponto médio seria (0, 5).",
-    "B": "2 não confere: P = (0, 12) e Q = (0, −7); o ponto médio seria (0, 5/2).",
+    "A": "1 sai de esquecer o g em P e usar só f(0) = c: c + (5 − 6c) = 5 − 5c = 0 dá c = 1. Mas P vem de f(g(0)) = f(5) = 10 + c.",
+    "B": "2 sai de esquecer o 2 de f em f(5): (5 + c) + (5 − 6c) = 10 − 5c = 0 dá c = 2. Mas f(5) = 2 × 5 + c = 10 + c.",
     "D": "4 não confere: P = (0, 14) e Q = (0, −19); o ponto médio seria (0, −5/2)."
    },
-   "armadilha": "Trocar a ordem da composição: f(g(0)) e g(f(0)) são contas diferentes.",
+   "armadilha": "Esquecer de multiplicar o 5 por 2 em f(5) (usar 5 + c): (5 + c) + (5 − 6c) = 0 dá c = 2, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de c para que a origem seja o ponto médio de PQ.",
@@ -637,19 +631,19 @@
   ],
   "quadro": [
    {
-    "linha": "g(0) = 5",
+    "linha": "g(0) = 5 − 6 × 0 = 5",
     "nota": "x = 0 em g"
    },
    {
-    "linha": "f(g(0)) = 2 · 5 + c = 10 + c",
+    "linha": "f(g(0)) = f(5) = 2 × 5 + c = 10 + c",
     "nota": "ordenada de P"
    },
    {
-    "linha": "f(0) = c",
+    "linha": "f(0) = 2 × 0 + c = c",
     "nota": "x = 0 em f"
    },
    {
-    "linha": "g(f(0)) = 5 − 6c",
+    "linha": "g(f(0)) = g(c) = 5 − 6c",
     "nota": "ordenada de Q"
    },
    {
@@ -675,7 +669,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0015"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc3091846": {
   "n": "62",

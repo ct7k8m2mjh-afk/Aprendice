@@ -231,37 +231,37 @@
     {
      "faz": "Aplique χ_Q",
      "conta": "χ_Q(x) ∈ {0, 1}",
-     "porque": "Qualquer que seja x, o resultado é 0 ou 1.",
+     "porque": "Na composição p ∘ χ_(ℝ−Q) ∘ χ_Q a função da direita age primeiro: χ_Q, depois χ_(ℝ−Q), por fim p. Imagem é o conjunto de todos os valores que a composição devolve. χ_Q dá 1 se x é racional (pode ser escrito como fração de inteiros, como 5 = 5/1) e 0 se não é (como √2): o resultado é 0 ou 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique χ_(ℝ−Q)",
-     "conta": "0 e 1 são racionais → χ_(ℝ−Q)(0) = χ_(ℝ−Q)(1) = 0",
-     "porque": "Nenhum dos dois é irracional, então os dois vão para 0.",
+     "conta": "χ_(ℝ−Q)(0) = 0 | χ_(ℝ−Q)(1) = 0",
+     "porque": "ℝ − Q são os irracionais, e χ_(ℝ−Q) dá 1 só para número irracional. 0 = 0/1 e 1 = 1/1 são racionais, então os dois vão para 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique p",
-     "conta": "p(0) = um número fixo",
-     "porque": "Toda entrada chegou a 0, e p(0) é um valor só.",
+     "conta": "p(χ_(ℝ−Q)(χ_Q(x))) = p(0)",
+     "porque": "Toda entrada chegou a 0, e p(0) é um número só.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "imagem = {p(0)} → um ponto",
-     "porque": "A composição é constante.",
+     "conta": "imagem = {p(0)}",
+     "porque": "Todo x chega ao mesmo número p(0): a imagem tem um só elemento, o que a alternativa chama de um ponto. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — um ponto",
    "checagem": "Teste dois x: x = √2 dá χ_Q = 0, χ_(ℝ−Q)(0) = 0, p(0); x = 5 dá χ_Q = 1, χ_(ℝ−Q)(1) = 0, p(0). Mesmo resultado.",
    "erradas": {
-    "A": "Não confere: a composição está definida para todo x e devolve p(0); a imagem tem um elemento.",
+    "A": "Quem marca A acha que nada passa por χ_(ℝ−Q), porque 0 e 1 não são irracionais. Mas χ_(ℝ−Q) não descarta ninguém: devolve 0 para eles, e p(0) existe. A imagem tem um elemento.",
     "C": "Sai de parar em χ_Q, cuja imagem é {0, 1}, sem aplicar χ_(ℝ−Q) e p.",
-    "D": "Não confere: depois de χ_(ℝ−Q), toda entrada vira 0; p recebe só o 0.",
-    "E": "Não confere: a imagem é só {p(0)}, um único número."
+    "D": "Quem marca D pensa na imagem do polinômio p sozinho, que pode ser todo ℝ (como p(x) = x). Mas p só recebe o 0 e devolve um único número, p(0).",
+    "E": "Quem marca E confunde a imagem com o conjunto Q que aparece na fórmula. Mas a imagem é o que sai: todo x vira 0 e depois p(0), um único número."
    },
-   "armadilha": "Parar na imagem de χ_Q ({0, 1}) e esquecer que 0 e 1 são racionais, o que leva os dois a 0.",
+   "armadilha": "Parar em χ_Q, cuja imagem é {0, 1}, alternativa C, e esquecer que 0 e 1 são racionais: χ_(ℝ−Q) leva os dois a 0.",
    "alerta": "",
    "essencial": {
     "pede": "A imagem de p ∘ χ_(ℝ−Q) ∘ χ_Q.",
@@ -281,12 +281,16 @@
     "nota": "de dentro"
    },
    {
-    "linha": "χ_(ℝ−Q)(0) = χ_(ℝ−Q)(1) = 0",
+    "linha": "χ_(ℝ−Q)(0) = 0 | χ_(ℝ−Q)(1) = 0",
     "nota": "0 e 1 são racionais"
    },
    {
-    "linha": "p(0)",
-    "nota": "imagem com um ponto"
+    "linha": "p(χ_(ℝ−Q)(χ_Q(x))) = p(0)",
+    "nota": "toda entrada vira 0"
+   },
+   {
+    "linha": "imagem = {p(0)}",
+    "nota": "um ponto só"
    }
   ],
   "visual": null,
@@ -299,7 +303,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb5ea9d3b": {
   "n": "20",
@@ -315,7 +322,7 @@
     "texto": "Chame y = f(x) e u = 2^x. Então 2^(x − 1) = u/2 e 2^(−x − 1) = 1/(2u). A equação vira do 2º grau em u. Como u = 2^x é sempre positivo, só a raiz positiva serve; depois, x = log₂ u.",
     "formulas": [
      "2^(x − 1) = 2^x/2",
-     "2^(−x − 1) = 1/(2 · 2^x)"
+     "2^(−x − 1) = 1/(2 × 2^x)"
     ],
     "simbolos": [
      [
@@ -332,44 +339,44 @@
    "passos": [
     {
      "faz": "Isole a parte exponencial",
-     "conta": "y − 2 = u/2 − 1/(2u) → 2(y − 2) = u − 1/u",
-     "porque": "Multiplicar por 2 limpa os denominadores 2.",
+     "conta": "2^(x−1) = 2^x/2 = u/2 | 2^(−x−1) = 1/(2 × 2^x) = 1/(2u) | y − 2 = u/2 − 1/(2u) → 2(y − 2) = u − 1/u",
+     "porque": "A inversa desfaz f: escreva y = f(x) e isole x. Chame u = 2^x, que é sempre positivo. Tirar 1 do expoente divide por 2, e expoente negativo vira 1 sobre a potência: 2^(−x−1) = 1/2^(x+1). Multiplicar por 2 limpa os denominadores 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a equação em u",
-     "conta": "u² − 2(y − 2)u − 1 = 0",
-     "porque": "Multiplique tudo por u.",
+     "conta": "2(y − 2) × u = u² − 1 → u² − 2(y − 2)u − 1 = 0",
+     "porque": "Multiplique tudo por u e passe tudo para um lado: fica uma equação do 2º grau em u.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
      "conta": "u = (y − 2) ± √((y − 2)² + 1)",
-     "porque": "Bhaskara com b = −2(y − 2), Δ = 4(y − 2)² + 4.",
+     "porque": "Bhaskara, u = (−b ± √Δ)/(2a) com Δ = b² − 4ac, para a = 1, b = −2(y − 2) e c = −1: Δ = 4(y − 2)² + 4, e √Δ/2 = √((y − 2)² + 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha a raiz positiva",
-     "conta": "√((y − 2)² + 1) > |y − 2| → só o + dá u > 0",
-     "porque": "A raiz com − daria u negativo, e 2^x > 0.",
+     "conta": "√((y − 2)² + 1) > |y − 2|",
+     "porque": "|y − 2| é o valor de y − 2 sem o sinal. Como a raiz é maior que ele, o sinal − daria u negativo, e u = 2^x é sempre positivo: só o sinal + serve.",
      "tipo": "eliminar"
     },
     {
      "faz": "Volte para x",
-     "conta": "x = log₂((y − 2) + √((y − 2)² + 1)) → f⁻¹(x) = log₂((x − 2) + √((x − 2)² + 1))",
-     "porque": "Troque o nome da variável no fim.",
+     "conta": "2^x = (y − 2) + √((y − 2)² + 1) → x = log₂((y − 2) + √((y − 2)² + 1))",
+     "porque": "2^x = u quer dizer x = log₂ u: o log₂ de u é o expoente que se põe no 2 para dar u. A inversa recebe y e devolve x; trocando o nome y por x, f⁻¹(x) = log₂((x − 2) + √((x − 2)² + 1)), alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — f⁻¹(x) = log₂((x − 2) + √((x − 2)² + 1))",
    "checagem": "Teste um ponto: f(0) = 1/2 − 1/2 + 2 = 2, então f⁻¹(2) tem de dar 0. Na E: log₂(0 + √1) = log₂ 1 = 0.",
    "erradas": {
-    "A": "Não confere: em x = 2, a A dá log₂(2 + 1) = log₂ 3, mas f⁻¹(2) = 0.",
-    "B": "Não confere: em x = 2, a B dá log₂(0 + √5) ≠ 0.",
-    "C": "Não confere: em x = 2, a C dá log₂(4 + √17) ≠ 0.",
-    "D": "Não confere: em x = 2, a D dá log₂(2 + √(−1)), que nem existe nos reais."
+    "A": "Quem marca A desloca o x só dentro da raiz e esquece o x − 2 de fora. Teste: f(0) = 2, então f⁻¹(2) = 0, mas a alternativa A dá log₂(2 + 1) = log₂ 3.",
+    "B": "Quem marca B desloca o x fora da raiz e esquece dentro dela. Teste: f⁻¹(2) tem de ser 0, mas a alternativa B dá log₂(0 + √5), que não é 0.",
+    "C": "Quem marca C passa o 2 com o sinal errado ao isolar a exponencial (y + 2 em vez de y − 2). Teste: f⁻¹(2) tem de ser 0, mas a alternativa C dá log₂(4 + √17).",
+    "D": "Quem marca D erra o sinal no Δ (subtrai 1 em vez de somar) e não desloca o x de fora. Teste: em x = 2, a alternativa D dá log₂(2 + √(−1)), que nem existe nos reais."
    },
-   "armadilha": "Esquecer de deslocar o x pelo 2 da função: o termo +2 de f vira x − 2 dentro da inversa, inclusive dentro da raiz.",
+   "armadilha": "Deslocar o x só dentro da raiz e esquecer o x − 2 de fora: log₂(x + √((x − 2)² + 1)), alternativa A. O +2 de f vira x − 2 nos dois lugares.",
    "alerta": "",
    "essencial": {
     "pede": "A lei da inversa de f(x) = 2^(x − 1) − 2^(−x − 1) + 2.",
@@ -385,20 +392,20 @@
   ],
   "quadro": [
    {
-    "linha": "y − 2 = u/2 − 1/(2u)",
+    "linha": "y − 2 = u/2 − 1/(2u) → 2(y − 2) = u − 1/u",
     "nota": "u = 2^x"
    },
    {
-    "linha": "u² − 2(y − 2)u − 1 = 0",
-    "nota": "multiplica por 2u"
+    "linha": "2(y − 2) × u = u² − 1 → u² − 2(y − 2)u − 1 = 0",
+    "nota": "multiplica por u"
    },
    {
-    "linha": "u = (y − 2) + √((y − 2)² + 1)",
-    "nota": "raiz positiva"
+    "linha": "u = (y − 2) ± √((y − 2)² + 1)",
+    "nota": "Bhaskara"
    },
    {
-    "linha": "f⁻¹(x) = log₂((x − 2) + √((x − 2)² + 1))",
-    "nota": "inversa"
+    "linha": "2^x = (y − 2) + √((y − 2)² + 1) → x = log₂((y − 2) + √((y − 2)² + 1))",
+    "nota": "raiz positiva e log₂"
    }
   ],
   "visual": null,
@@ -411,7 +418,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pde174432": {
   "n": "17",

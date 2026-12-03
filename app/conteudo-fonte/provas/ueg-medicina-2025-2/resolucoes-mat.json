@@ -150,44 +150,44 @@
    "passos": [
     {
      "faz": "Leia a primeira composição",
-     "conta": "f(0) = 3 → g(3) = 3 → h(2) = 4 · 3 = 12",
-     "porque": "A curva preta começa em (0, 3); a cinza passa por (3, 3).",
+     "conta": "f(0) = 3 | g(f(0)) = g(3) = 3 | h(2) = 4 × g(f(0)) = 4 × 3 = 12",
+     "porque": "De dentro para fora: primeiro f(0), e o resultado entra em g. A curva preta (f) começa em (0, 3); a cinza (g) passa por (3, 3).",
      "tipo": "localizar"
     },
     {
      "faz": "Leia a segunda composição",
-     "conta": "g(6) = 4 → f(4) = 1 → h(1) = 1 + 4 = 5",
+     "conta": "g(6) = 4 | f(g(6)) = f(4) = 1 | h(1) = f(g(6)) + 4 = 1 + 4 = 5",
      "porque": "As curvas se tocam em (6, 4); a preta passa por (4, 1).",
      "tipo": "localizar"
     },
     {
      "faz": "Monte o sistema",
-     "conta": "4a + 2b = 12 → 2a + b = 6 | a + b = 5",
-     "porque": "Substitua x = 2 e x = 1 em h.",
+     "conta": "h(2) = a × 2² + b × 2 = 4a + 2b = 12 → 2a + b = 6 | h(1) = a × 1² + b × 1 = a + b = 5",
+     "porque": "Substitua x = 2 e x = 1 em h(x) = ax² + bx; a primeira equação foi dividida por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "(2a + b) − (a + b) = 6 − 5 → a = 1 → b = 4",
-     "porque": "Subtraindo, o b some.",
+     "conta": "(2a + b) − (a + b) = 6 − 5 → a = 1 | b = 5 − 1 = 4",
+     "porque": "Subtraindo uma equação da outra, o b some.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a − b",
-     "conta": "1 − 4 = −3",
+     "conta": "a − b = 1 − 4 = −3",
      "porque": "É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — −3",
-   "checagem": "Volte às condições: h(x) = x² + 4x dá h(2) = 4 + 8 = 12 = 4 · 3 e h(1) = 1 + 4 = 5 = 1 + 4. As duas conferem.",
+   "checagem": "Volte às condições: h(x) = x² + 4x dá h(2) = 4 + 8 = 12 = 4 × 3 e h(1) = 1 + 4 = 5 = 1 + 4. As duas conferem.",
    "erradas": {
     "A": "Sai de fazer b − a em vez de a − b: 4 − 1 = 3.",
-    "B": "Não confere: com a = 1 e b = 4, a − b = −3; 2 não sai do sistema.",
-    "C": "Não confere: a − b = −3; 1 é o valor de a sozinho.",
-    "D": "Não confere: a − b = 1 − 4 = −3, não −1."
+    "B": "2 não confere: com a = 1 e b = 4, a − b = −3. O engano mais perto, trocar a ordem, dá b − a = 3 (alternativa A).",
+    "C": "1 sai de parar no primeiro valor do sistema, a = 1, sem fazer a − b = 1 − 4 = −3.",
+    "D": "−1 não confere: a − b = 1 − 4 = −3. O engano mais perto, trocar a ordem, dá 3 (alternativa A)."
    },
-   "armadilha": "Trocar as curvas f e g ao ler o gráfico, ou ler f(4) e g(3) no ponto errado da grade.",
+   "armadilha": "Fazer b − a no lugar de a − b: 4 − 1 = 3, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de a − b.",
@@ -203,19 +203,19 @@
   ],
   "quadro": [
    {
-    "linha": "f(0) = 3 → g(3) = 3 → h(2) = 12",
+    "linha": "h(2) = 4 × g(f(0)) = 4 × 3 = 12",
     "nota": "1ª condição"
    },
    {
-    "linha": "g(6) = 4 → f(4) = 1 → h(1) = 5",
+    "linha": "h(1) = f(g(6)) + 4 = 1 + 4 = 5",
     "nota": "2ª condição"
    },
    {
-    "linha": "2a + b = 6 | a + b = 5 → a = 1, b = 4",
-    "nota": "sistema"
+    "linha": "(2a + b) − (a + b) = 6 − 5 → a = 1",
+    "nota": "o b some"
    },
    {
-    "linha": "a − b = −3",
+    "linha": "a − b = 1 − 4 = −3",
     "nota": "resposta"
    }
   ],
@@ -229,7 +229,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1df65392": {
   "n": "21",

@@ -128,41 +128,35 @@
     {
      "faz": "Calcule f(g(x))",
      "conta": "f(1/x) = 1/x² + 1 = (1 + x²)/x²",
-     "porque": "Substitua 1/x no lugar de x em f.",
+     "porque": "De dentro para fora: g primeiro, depois f, por último g⁻¹. Em f(x) = x² + 1, troque x por g(x) = 1/x.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique g⁻¹",
-     "conta": "g⁻¹(u) = 1/u → x²/(x² + 1)",
-     "porque": "Inverter a fração.",
+     "conta": "h(x) = g⁻¹((1 + x²)/x²) = x²/(1 + x²)",
+     "porque": "g⁻¹ é a inversa de g, a função que desfaz g. g leva x em 1/x, e a mesma regra desfaz isso: 1/(1/x) = x. Então g⁻¹(u) = 1/u: a fração vira de cabeça para baixo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste pontos",
-     "conta": "x perto de 0: perto de 0 | x = 1: 1/2 | x = 2: 4/5 | x grande: perto de 1",
-     "porque": "A função cresce de 0 em direção a 1, sem passar de 1.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Escolha o gráfico",
-     "conta": "sai de 0, passa por (1; 0,5) e se aproxima de 1 → alternativa A",
-     "porque": "É o gráfico da alternativa A.",
+     "faz": "Teste pontos e escolha o gráfico",
+     "conta": "h(1) = 1/(1 + 1) = 1/2 | h(2) = 4/(1 + 4) = 4/5",
+     "porque": "Com x perto de 0, o numerador quase zera e h fica perto de 0; com x grande, numerador e denominador ficam quase iguais e h chega perto de 1, sem passar de 1. O gráfico sai de 0, passa por (1; 0,5) e se aproxima de 1: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — o gráfico que sai da origem, passa por (1; 0,5) e sobe se aproximando de 1.",
    "checagem": "Outro jeito de escrever: x²/(x² + 1) = 1 − 1/(x² + 1). Como 1/(x² + 1) é positivo e diminui, a função é crescente e fica sempre abaixo de 1.",
    "erradas": {
-    "B": "O gráfico B cresce além de 1 (parece x² + 1, que é f); a função pedida nunca passa de 1.",
-    "C": "O gráfico C é decrescente, saindo de 1 (como 1/(x² + 1)); a função pedida é crescente e sai de 0.",
-    "D": "O gráfico D decresce a partir de valores altos (como 1/x² + 1, que é só f(g(x))); falta aplicar g⁻¹.",
-    "E": "O gráfico E começa em 0,5 em x = 0; a função pedida começa perto de 0 e vale 0,5 em x = 1."
+    "B": "O gráfico da alternativa B cresce além de 1 (parece x² + 1, que é f); a função pedida nunca passa de 1.",
+    "C": "O gráfico da alternativa C é decrescente, saindo de 1 (como 1/(x² + 1)); a função pedida é crescente e sai de 0.",
+    "D": "O gráfico da alternativa D decresce a partir de valores altos (como 1/x² + 1, que é só f(g(x))); falta aplicar g⁻¹.",
+    "E": "O gráfico da alternativa E começa em 0,5 em x = 0; a função pedida começa perto de 0 e vale 0,5 em x = 1."
    },
-   "armadilha": "Parar em f(g(x)) = 1/x² + 1 e esquecer de aplicar g⁻¹.",
+   "armadilha": "Parar em f(g(x)) = 1/x² + 1 e esquecer de aplicar g⁻¹: é o gráfico da alternativa D, que desce vindo de valores altos.",
    "alerta": "",
    "essencial": {
     "pede": "O gráfico de g⁻¹(f(g(x))).",
-    "chave": "x²/(x² + 1): cresce de 0 até perto de 1, com valor 1/2 em x = 1.",
+    "chave": "x²/(1 + x²): cresce de 0 até perto de 1, com valor 1/2 em x = 1.",
     "cuidado": "A inversa de 1/x é 1/x."
    }
   },
@@ -174,36 +168,20 @@
   ],
   "quadro": [
    {
-    "linha": "f(1/x) = 1/x² + 1",
+    "linha": "f(1/x) = 1/x² + 1 = (1 + x²)/x²",
     "nota": "substitui x por 1/x"
    },
    {
-    "linha": "f(1/x) = (1 + x²)/x²",
-    "nota": "mesmo denominador"
+    "linha": "h(x) = g⁻¹((1 + x²)/x²) = x²/(1 + x²)",
+    "nota": "g⁻¹ vira a fração"
    },
    {
-    "linha": "g⁻¹(u) = 1/u",
-    "nota": "g é a própria inversa"
-   },
-   {
-    "linha": "h(x) = x²/(x² + 1)",
-    "nota": "inverte a fração"
-   },
-   {
-    "linha": "x → 0: h(x) → 0",
-    "nota": "perto de 0"
-   },
-   {
-    "linha": "h(1) = 1/2",
+    "linha": "h(1) = 1/(1 + 1) = 1/2",
     "nota": "testa x = 1"
    },
    {
-    "linha": "h(2) = 4/5",
+    "linha": "h(2) = 4/(1 + 4) = 4/5",
     "nota": "testa x = 2"
-   },
-   {
-    "linha": "x grande: h(x) → 1",
-    "nota": "se aproxima de 1"
    }
   ],
   "visual": null,
@@ -216,7 +194,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5e273b1d": {
   "n": "5",
