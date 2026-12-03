@@ -15,7 +15,7 @@ segundo professor só com sinal de risco → corretor (`.correcoes.json`; `aplic
 (`.conferencia.json`) → `final` → `aplica` → `registra` → leigo novo nas que falharam (até 3 tentativas) → commit.
 Crítico de tela (`sonnet`) por conteúdo.
 
-CONTINUAR DE: H01.6 (25 questões, 2 lotes: professor e leigo feitos; corretor em curso). H01.1 a H01.5 fechados.
+CONTINUAR DE: H01.7 (leigo: 3 correções da 2ª tentativa no professor novo) e H01.8 (42; correções no professor novo; P93ea5ea1 e Pe49c4e55 com segundo professor). H01.1 a H01.6 fechados.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
@@ -25,6 +25,7 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 | H01.3 | 31 | 3 | 55 em 28 questões | 1 erro de resolução (P75587b84, com segundo professor) + 6 DADO | P27384f69 (alternativa oficial imprecisa; coordenação) | 20 / 10 (+1 sem acerto: P27384f69; P5a07d52f e P761aa8ea refeitas por letra visível) | feito (abaixo) |
 | H01.4 | 6 | 1 | 23 em 6 questões | 2 DADO (URCA) | — (as 6 batem) | 1 / 4 (+1 sem acerto: P39d662a6) | feito (abaixo) |
 | H01.5 | 52 | 4 | 111 em 49 questões | 1 erro de fato (Pbe77f8e3: "1.700 anos" → cerca de 1.500) + 10 DADO | gabaritos discutíveis com alerta: P500e9b93, P8e312166, P996b021b, P8bc6ca9b, Pbe77f8e3 | 19 / 32 (+1 sem acerto: Pbe77f8e3) | feito (abaixo) |
+| H01.6 | 25 | 2 | 33 em 25 questões | 1 erro de fato (P4d9d0aea: Liga do Peloponeso é do séc. VI a.C.) + 2 DADO | gabaritos discutíveis com alerta: P668e60a1, P13706c1d, P03b7cbfa | 13 / 12 | feito (abaixo) |
 | H01.2 | 17 | 2 | 39 em 14 questões | 0 erro de resolução (2 DADO) | — (as 17 batem) | 13 / 4 (P1d1e1407 refeita: letra visível no arquivo do leigo) | feito (abaixo) |
 
 ## Gabaritos para a coordenação (anular / errata)
@@ -72,6 +73,10 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
   questões (6 básicas, 5 intermediárias), mas o conteúdo tem 17 no banco (8 de nível 2–3, 9 de nível 4–5) e o cabeçalho
   da questão diz "de 17"; (2) ícone do bloco "Por que as outras estão erradas" aparece como glifo estranho ("┘");
   (3) print do mapa de P65a0e0b5 pequeno no celular (só com "Ampliar").
+- H01.6 e H01.7 (03/12): P668e60a1, P4cfe0e9a, P03b7cbfa, P8cd8c019, Padf39945, Pb92348ea e listas em 390 e 1280 px,
+  claro e escuro: 4 blocos na ordem, sem rolagem lateral nem erro no console. Novos: P4cfe0e9a (390 px) alternativas
+  dentro do print quase ilegíveis sem "Ampliar" (média; mesmo caso dos prints largos); P8cd8c019: alternativas A–D
+  aparecem duas vezes, no print e nos botões (baixa).
 - H01.4 e H01.5 (03/12): P7a8224ed, P39d662a6, P500e9b93, P54e7a65d, Pc5ff978c e listas H01.4/H01.5 em 390 e
   1280 px, claro e escuro: 4 blocos certos, sem rolagem lateral, texto cortado nem erro no console. Achados novos de
   tela: (1) tema escuro a 1280 px: item "História" ativo no menu lateral com contraste quase nulo (laranja-escuro
