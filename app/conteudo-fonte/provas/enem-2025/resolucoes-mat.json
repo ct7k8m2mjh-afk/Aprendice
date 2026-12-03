@@ -132,11 +132,15 @@
    "antes": {
     "texto": "Primeiro descubra o custo de produzir pelo petróleo: R$ 500,00 são 5% dele, então ele é R$ 10 000,00 por tonelada. Calcule o custo deste mês, tome a metade como teto e monte a inequação com x toneladas recicladas e 190 − x pelo petróleo, mantendo as 190 toneladas.",
     "formulas": [
-     "custo do petróleo: 500 = 5% de C → C = 500 ÷ 0,05",
+     "custo do petróleo: 500 = 5% de k → k = 500/0,05",
      "custo total = 500 × recicladas + 10 000 × petróleo",
      "meta: custo novo ≤ metade do custo atual"
     ],
     "simbolos": [
+     [
+      "k",
+      "custo de produzir 1 tonelada a partir do petróleo, em reais"
+     ],
      [
       "x",
       "toneladas produzidas por reciclagem no mês seguinte"
@@ -150,27 +154,27 @@
    "pista": "Antes de tudo, descubra quanto custa uma tonelada vinda do petróleo a partir dos 5%.",
    "passos": [
     {
-     "faz": "Ache o custo do petróleo",
-     "conta": "500 = 0,05 × C → C = 500/0,05 → C = 10000",
-     "porque": "R$ 500,00 equivale a 5% do custo do petróleo; o 0,05 passa dividindo.",
+     "faz": "Ache o custo pelo petróleo",
+     "conta": "500 = 0,05 × k → k = 500/0,05 → k = 10 000",
+     "porque": "Chame de k o custo de produzir 1 tonelada a partir do petróleo. R$ 500,00 equivale a 5% (0,05) dele; o 0,05 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o custo deste mês e a meta",
-     "conta": "110 × 10000 + 80 × 500 = 1140000 → meta: 1140000/2 = 570000",
-     "porque": "Com redução de pelo menos 50%, o custo novo pode ser no máximo metade do atual.",
+     "conta": "110 × 10 000 + 80 × 500 = 1 140 000 | 1 140 000/2 = 570 000",
+     "porque": "Este mês: 110 t pelo petróleo e 80 t recicladas. Com redução de pelo menos 50%, o custo novo pode ser no máximo a metade: R$ 570 000.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a inequação",
-     "conta": "500x + 10000(190 − x) ≤ 570000 → 1900000 − 9500x ≤ 570000",
-     "porque": "A produção total continua 110 + 80 = 190 toneladas.",
+     "conta": "500x + 10 000(190 − x) ≤ 570 000 → 500x + 1 900 000 − 10 000x ≤ 570 000 → 1 900 000 − 9 500x ≤ 570 000",
+     "porque": "Chame de x as toneladas recicladas no mês seguinte; as outras 190 − x vêm do petróleo, porque a produção continua 110 + 80 = 190 t.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva para x",
-     "conta": "9500x ≥ 1900000 − 570000 → 9500x ≥ 1330000 → x ≥ 1330000/9500 → x ≥ 140",
-     "porque": "O 9 500x passa para o outro lado e o 9 500 vai dividindo.",
+     "conta": "1 900 000 − 570 000 ≤ 9 500x → 1 330 000 ≤ 9 500x → 1 330 000/9 500 ≤ x → 140 ≤ x",
+     "porque": "O 9 500x passa para a direita somando e o 570 000 para a esquerda subtraindo; o 9 500 vai dividindo. 140 ≤ x: x tem de ser pelo menos 140.",
      "tipo": "calcular"
     },
     {
@@ -188,7 +192,7 @@
     "D": "160 cumpre a meta (custo 380 000), mas não é o mínimo: 140 toneladas já bastam.",
     "E": "175 cumpre a meta (custo 237 500), mas não é o mínimo: 140 toneladas já bastam."
    },
-   "armadilha": "R$ 500,00 é 5% do custo do petróleo, então este é R$ 10 000,00 por tonelada, e a produção total continua sendo 190 t.",
+   "armadilha": "A meta pede o MÍNIMO: 155, 160 e 175 toneladas também reduzem o custo à metade ou mais (alternativas C, D e E), mas 140 já basta.",
    "alerta": "",
    "essencial": {
     "pede": "A menor quantidade de plástico reciclado que reduz o custo à metade.",
@@ -204,23 +208,23 @@
   ],
   "quadro": [
    {
-    "linha": "C = 500/0,05 = 10000",
+    "linha": "k = 500/0,05 = 10 000",
     "nota": "custo por tonelada do petróleo"
    },
    {
-    "linha": "110 × 10000 + 80 × 500 = 1140000",
+    "linha": "110 × 10 000 + 80 × 500 = 1 140 000",
     "nota": "custo deste mês"
    },
    {
-    "linha": "500x + 10000(190 − x) ≤ 570000",
+    "linha": "500x + 10 000(190 − x) ≤ 570 000",
     "nota": "meta de 50%"
    },
    {
-    "linha": "9500x ≥ 1330000",
+    "linha": "1 330 000 ≤ 9 500x",
     "nota": "termos passam de lado"
    },
    {
-    "linha": "x ≥ 140",
+    "linha": "140 ≤ x",
     "nota": "o 9 500 vai dividindo"
    }
   ],
@@ -234,7 +238,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P49729ace": {
   "n": "140",
