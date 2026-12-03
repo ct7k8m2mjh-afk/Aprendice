@@ -13,7 +13,7 @@ explicação — Peefb896f, P9b2d07a5, Pa8bd2834 —, 2 linha repetida); tratado
 
 Correção em massa (03/12): "A C diz" -> "A alternativa C diz" em 579 textos de 132 arquivos (441 questões).
 
-CONTINUAR DE: módulo L02 (L02.1–L02.3 no corretor; L02.4 no professor; L02.5–L02.7 lotes montados, ainda sem professor). L01 completo, falta só o crítico de tela (feito por módulo).
+CONTINUAR DE: módulo L02 — L02.1, L02.2, L02.3 gravados (leigo t2 em andamento); L02.4 no corretor; L02.5–L02.6 no professor; L02.7 montado. Crítico de tela: por módulo (L01 pendente).
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Corrigidas | Achados (erro/falta/confuso) | Leigo de primeira | Crítico de tela |
