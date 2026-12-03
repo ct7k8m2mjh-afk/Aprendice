@@ -174,6 +174,11 @@ def _verbos_de_eliminacao(t, troca):
     t = _sub_fora_gene(r'\b([Cc]ai|[Cc]aem|[Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Ss]obra[m]?|[Rr]esta[m]?|[Jj]ulgue|[Cc]onfira)\s+(' + lista + ')',
                        lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: troca(k.group(0)), m.group(2)), t)
     t = _sub_fora_gene(r'(' + lista + r')(?=\s+diz\b)', lambda m: troca(m.group(1)), t)
+    t = _sub_fora_gene(r'\b(é a|é|fica a|resposta|resposta é a|[Mm]arque a|[Mm]arque|[Mm]arca a|[Mm]arca)\s+(' + _LET + r')(?=\s*[.,;:)]|\s*$)',
+                       lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    # "A errada", "C correta", "B e D falsas", "D: certa" (SR-2, 03/12)
+    t = _sub_fora_gene(r'(' + lista + r')(?!\s+(?:corret|cert)as?\s+(?:é|são|fica|:))(?=\s*:?\s*(?:est[áã]o?\s+|é\s+(?:a\s+|o\s+)?|s[ãa]o\s+(?:as\s+|os\s+)?)?(?:errad|fals|corret|incorret|cert|verdadeir|inv[áa]lid|v[áa]lid)[ao]s?\b)',
+                       lambda m: re.sub(_LET, lambda k: troca(k.group(0)), m.group(1)), t)
     return t
 
 
