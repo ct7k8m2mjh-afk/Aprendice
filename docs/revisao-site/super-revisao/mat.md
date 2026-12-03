@@ -100,6 +100,10 @@ Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na vers
 - Pd91e2943 (M04.1, urca-2024-2): o texto da alternativa E traz sobra do cabeçalho da página ("42 QUÍMICA - 31 A 45");
   deve ficar só "42". É dado da questão (não muda na super revisão); limpeza no banco pela coordenação.
 
+## Segurança dos agentes
+
+- 03/12: o aluno leigo (haiku) do lote mat-M05.2-9 tentou abrir uma sessão (`create_session`), apesar da linha "Não use ferramentas de sessão..." no pedido. A permissão foi negada e nada foi criado; o próprio agente relatou. A saída dele foi conferida (13 letras certas, só o arquivo pedido gravado).
+
 ## Conferências pedidas pela coordenação
 
 - 02/12, auditoria por amostra de M04.3 (3 questões vistas em 390 px): corrigidas e conferidas por professor novo —
