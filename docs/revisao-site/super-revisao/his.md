@@ -15,7 +15,7 @@ segundo professor só com sinal de risco → corretor (`.correcoes.json`; `aplic
 (`.conferencia.json`) → `final` → `aplica` → `registra` → leigo novo nas que falharam (até 3 tentativas) → commit.
 Crítico de tela (`sonnet`) por conteúdo.
 
-CONTINUAR DE: H01.7 (leigo: 3 correções da 2ª tentativa no professor novo) e H01.8 (42; correções no professor novo; P93ea5ea1 e Pe49c4e55 com segundo professor). H01.1 a H01.6 fechados.
+CONTINUAR DE: H01.8 (42; corrigido e gravado; leigo 2ª tentativa em 9 questões) e H02.1 (49; lotes 1–2 no corretor, 3–4 no professor; leigo 1 feito). H01.1 a H01.7 fechados.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
@@ -26,6 +26,7 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 | H01.4 | 6 | 1 | 23 em 6 questões | 2 DADO (URCA) | — (as 6 batem) | 1 / 4 (+1 sem acerto: P39d662a6) | feito (abaixo) |
 | H01.5 | 52 | 4 | 111 em 49 questões | 1 erro de fato (Pbe77f8e3: "1.700 anos" → cerca de 1.500) + 10 DADO | gabaritos discutíveis com alerta: P500e9b93, P8e312166, P996b021b, P8bc6ca9b, Pbe77f8e3 | 19 / 32 (+1 sem acerto: Pbe77f8e3) | feito (abaixo) |
 | H01.6 | 25 | 2 | 33 em 25 questões | 1 erro de fato (P4d9d0aea: Liga do Peloponeso é do séc. VI a.C.) + 2 DADO | gabaritos discutíveis com alerta: P668e60a1, P13706c1d, P03b7cbfa | 13 / 12 | feito (abaixo) |
+| H01.7 | 28 | 2 | 47 em 28 questões | 4 de fato corrigidos pelo professor novo (Gracos, Troia, D de Pc914a57f, A de Pb519f8c1) + 1 DADO (Pee77f1bd) | gabaritos discutíveis com alerta: Padf39945, P41a80e47 | 21 / 4 (+3 sem acerto: Padf39945, P41a80e47, P36b72538) | feito (acima) |
 | H01.2 | 17 | 2 | 39 em 14 questões | 0 erro de resolução (2 DADO) | — (as 17 batem) | 13 / 4 (P1d1e1407 refeita: letra visível no arquivo do leigo) | feito (abaixo) |
 
 ## Gabaritos para a coordenação (anular / errata)
@@ -59,6 +60,7 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
   Pacf48244, P3865415b — `~~texto~~` é a marca do itálico da prova, não tachado.
 
 ## Para a coordenação
+- H01.7, aluno leigo sem acerto após 3 tentativas: Padf39945 e P41a80e47 (gabaritos discutíveis, já com alerta) e P36b72538 (afirmativa IV).
 - P39d662a6 (H01.4, gabarito D): aluno leigo sem acerto após 3 tentativas.
 - P4c116c6c (H01.1, gabarito A, sem suspeita): aluno leigo sem acerto após 3 tentativas (marcou A, mas pede a ligação
   entre a mudança de clima e a peste da alternativa A, que é conhecimento de História pedido pelo comando).
