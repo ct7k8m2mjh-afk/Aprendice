@@ -31,6 +31,12 @@ def test_divisao_em_erradas_e_porque():
     assert campos == {'erradas.A', 'passos.0.porque'}
 
 
+def test_divisao_no_quadro():
+    r = res(quadro=[{'linha': 'm = 10 ÷ 2', 'nota': 'massa ÷ densidade'}])
+    campos = {a['campo'] for a in C.checa(Q, r)[0] if a['tipo'] == 'divisao'}
+    assert campos == {'quadro.0.linha', 'quadro.0.nota'}
+
+
 def test_fracao_empilhada_nao_avisa():
     assert 'divisao' not in tipos(res())
 

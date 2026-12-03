@@ -18,7 +18,7 @@ Conferências (cada uma vira um aviso com campo e motivo):
   seta-corresponde "→" usado como "corresponde a" (o motor desenha como transformação): o professor confere
   campo-oculto explicação que manda o aluno a um campo que o site não mostra (alerta, checagem, essencial...)
   emoji       caractere de emoji
-  divisao     "÷" no que o aluno vê (passos, resposta, pegadinha, erradas): fração sempre empilhada, a/b (CLAUDE.md);
+  divisao     "÷" no que o aluno vê (passos, resposta, pegadinha, erradas, quadro): fração sempre empilhada, a/b (CLAUDE.md);
               não avisa quando o trecho com "÷" é citação da prova (está no enunciado ou nas alternativas)
   sobrescrito expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"), em Química e Biologia
 Risco: alto = algum aviso, conta em algum passo, figura/print, ou nível >= 7; baixo = o resto.
@@ -127,6 +127,10 @@ def visiveis(r):
             yield c, str(r[c])
     for L, t in (r.get('erradas') or {}).items():
         yield f'erradas.{L}', str(t)
+    for i, q in enumerate(r.get('quadro') or []):
+        for k in ('linha', 'nota'):
+            if isinstance(q, dict) and q.get(k):
+                yield f'quadro.{i}.{k}', str(q[k])
 
 
 def divisoes(t):
