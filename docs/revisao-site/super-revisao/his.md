@@ -25,6 +25,11 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 | H01.2 | 17 | 2 | 39 em 14 questões | 0 erro de resolução (2 DADO) | — (as 17 batem) | 13 / 4 (P1d1e1407 refeita: letra visível no arquivo do leigo) | feito (abaixo) |
 
 ## Gabaritos para a coordenação (anular / errata)
+- P27384f69 (UDESC 2025.1 q79, H01.3, gabarito A): a A afirma que entre os hebreus a escravidão era "apenas" de
+  estrangeiros capturados em guerras e que a Lei Mosaica proibia escravizar hebreus; pela própria Lei Mosaica o hebreu
+  podia servir até seis anos (Êxodo 21) e o estrangeiro podia ser comprado, não só capturado. A A só vence por
+  eliminação (B, C, D, E têm erros maiores). Professor e segundo professor marcaram A; o aluno leigo não fechou em
+  3 tentativas por essa contradição. Avaliar anulação ou alerta de imprecisão.
 
 ## Texto da questão para a coordenação (DADO)
 - **Acentos quebrados da transcrição (defeito em série; o site mostra o texto quebrado nas questões só de texto):**
