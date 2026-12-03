@@ -15,7 +15,7 @@ por conteúdo.
 Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresponde 88, campo-oculto 7, erradas 3,
 conta 1 (corrigidos lote a lote).
 
-CONTINUAR DE: G01.5 (lote único no leigo/corretor) e G01.6 (lote 1 no professor); G01.1 a G01.4 feitos; críticos de tela feitos até G01.3.
+CONTINUAR DE: G01.7 (lote 1 no corretor, lote 2 no leigo/2º professor); G01.1 a G01.6 feitos; críticos de tela feitos até G01.3 (falta G01.4–G01.7).
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -24,10 +24,13 @@ CONTINUAR DE: G01.5 (lote único no leigo/corretor) e G01.6 (lote 1 no professor
 | G01.2 | 41 | 3 | 127 (+15 ponto de milhar) | 3/39/95 | — | 28 / 12 (+1 leigo-limite: P3a2ed006) |
 | G01.3 | 35 | 3 | 100 | 1/43/70 | — | 18 / 17 |
 | G01.4 | 35 | 3 | 93 | 2/22/35 | — | 26 / 8 (+1 leigo-limite: P2132b9f0, máscara do teste) |
+| G01.5 | 6 | 1 | 23 | 1/14/14 | — | 2 / 1 (+3 leigo-limite após 4 tentativas) |
+| G01.6 | 50 | 4 | 131 | 1/31/78 | — | 37 / 12 (+1 leigo-limite por dado de atlas: P4b9220af) |
 
 ## Gabaritos para a coordenação
 
 ## Texto da questão para a coordenação (DADO)
+- G01.5–G01.6: P81e90aee (texto de apoio uma palavra por linha); P429ffc1d (marca-d'água), Pd6a88abb (lixo de OCR), P19a8ff3e (rótulos de eixo soltos); P8f65633e, P70c0ff2f, Pdae6f7cd, P67b9c6d2 (texto colado na alternativa D); P40909f45 (mapa lido como letras; prova numera 44, cadastro 94); Pd85eb625 (alternativas da transcrição deslocadas; no site aparece só o print); P9533d95d (texto da prova é de outra questão, alternativas vazias); P8ec8e857 (alternativa C termina em "dinâmico. o.").
 - G01.4: P1e1d1033 (Fuvest 2021 q14: texto é lixo de OCR, sem alternativas); P3b234e43 ("Questão 36" colado no fim da E); P75210926 ("gran- des" na B).
 - P5164f742 (G01.3, URCA): "Bras´ılia" e hífens do PDF; Pf6a0fc35 (G01.3, UEMG): alternativa D com o texto do mapa colado ("Berlim Rio de Janeiro São Paulo Nova").
 - P63bf1f6d (G01.1): alternativa E com o texto da rosa dos ventos colado ("N NE ENE ... NNW = North-northwest"); o certo é só "Sudoeste e Sul-sudoeste."
