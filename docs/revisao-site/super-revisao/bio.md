@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: crítico de tela do B07 em curso; B08.3 (professor) e B08.4 em diante (B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: crítico de tela do B07 em curso; B08.4 (corretor), B08.5 (professor) e B08.6 em diante (B08.3 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -55,6 +55,7 @@ CONTINUAR DE: crítico de tela do B07 em curso; B08.3 (professor) e B08.4 em dia
 | B07.6 | 33 | 3 | 147 (+ ajustes do professor novo) | 2/213 | — | 20 / 13 (Pa62a9f0 e P5a452a4e só na prova sonnet: leigo-limite) |
 | B08.1 | 20 | 2 | 68 (+ ajustes do professor novo) | 2/97 | P9d249c5f (alternativas corrompidas no texto; coordenação) | 16 / 4 |
 | B08.2 | 15 | 1 | 66 (+ ajustes do professor novo) | 4/76 | — | 1 / 14 (P1ae149c6, P03c11021, Pdb3a1e4e, Pb79fc4ec só na prova sonnet: leigo-limite) |
+| B08.3 | 18 | 2 | 117 (+ ajustes do professor novo) | 0/55 | — | 13 / 5 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
