@@ -117,7 +117,7 @@ def esconde_letras(r, e):
     simb = SIMB[:len(letras)]
     random.Random('simb' + e['id']).shuffle(simb)
     mapa = dict(zip(letras, simb))
-    solta = re.compile(r'(?<![A-Za-zÀ-ú0-9₀-₉\[])([A-E])(?![A-Za-zÀ-ú0-9₀-₉⁺⁻²³(\]])')
+    solta = re.compile(r'(?<![A-Za-zÀ-ú0-9₀-₉\[])(?<![A-Za-z0-9]\.)([A-E])(?![A-Za-zÀ-ú0-9₀-₉⁺⁻²³(\]])')
     troca = lambda t: solta.sub(lambda m: m.group(0) if e_gene(t, m.start(), m.end()) else mapa.get(m.group(1), m.group(1)), t)
     for p in r.get('passos') or []:
         if isinstance(p, dict):
@@ -132,7 +132,7 @@ def esconde_letras(r, e):
     return r
 
 
-_LET = r'(?<![A-Za-zÀ-ú0-9\[])[A-E](?![A-Za-zÀ-ú0-9\]])'
+_LET = r'(?<![A-Za-zÀ-ú0-9\[])(?<![A-Za-z0-9]\.)[A-E](?![A-Za-zÀ-ú0-9\]])'
 _LISTA = _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')+'
 
 
