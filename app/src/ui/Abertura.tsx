@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { LOGO, LOGO_GLIFOS } from './logo-path';
+import { FiltroGiz, RISCO } from './comum';
 
 /** Abertura do site (enviada pelo dono, 05/11/2026): "Aprendice" é escrito à mão no centro (~1,1 s, traço em velocidade
  *  constante, letra por letra, com a palavra já cheia e ligada, em cursiva; letra refeita pelo dono em 03/12/2026), a escrita vira o
@@ -24,6 +25,15 @@ export function Abertura() {
     });
     const ch = svg.querySelector('.ab-ch')!;
     vivas.push(ch.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: t - 40, fill: 'forwards', easing: 'ease-out' }));
+    // risco de giz (dono, 03/12/2026): depois da palavra, a mão risca a barra lima de uma vez, da esquerda para a
+    // direita, arrancando rápido e freando no fim. Só quando o logo de destino tem o risco (menu lateral)
+    const guia = svg.querySelector<SVGPathElement>('.ab-giz-guia')!; const giz = svg.querySelector<SVGGElement>('.ab-giz')!;
+    const destino = document.querySelector<HTMLElement>('.lado [data-logo-alvo]');
+    if (destino && destino.offsetParent && destino.getBoundingClientRect().width > 0) {
+      const lg2 = guia.getTotalLength(); guia.style.strokeDasharray = `${lg2} ${lg2 + 4}`;
+      vivas.push(guia.animate([{ strokeDashoffset: lg2 }, { strokeDashoffset: 0 }], { duration: 430, delay: t + 90, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'both' }));
+      t += 90 + 430;
+    } else giz.style.display = 'none';
     const termina = () => { if (alvoEl) alvoEl.style.visibility = ''; setVivo(false); };
     const voa = () => {
       if (fim) return; fim = true;
@@ -61,9 +71,14 @@ export function Abertura() {
                 {LOGO_GLIFOS.map((d, i) => <path key={i} d={d} />)}
               </g>
             </mask>
+            <mask id="ab-giz-m" maskUnits="userSpaceOnUse" x={900} y={700} width={2600} height={500}>
+              <path className="ab-giz-guia" d={RISCO.guia} fill="none" stroke="#fff" strokeLinecap="round" strokeWidth={170} />
+            </mask>
+            <FiltroGiz id="ab-giz-f" />
           </defs>
           <path d={LOGO.d} fill="currentColor" mask="url(#ab-mascara)" />
           <path className="ab-ch" d={LOGO.d} fill="currentColor" opacity={0} />
+          <g className="ab-giz" mask="url(#ab-giz-m)"><path d={RISCO.d} fill={RISCO.cor} filter="url(#ab-giz-f)" /></g>
         </svg>
       </div>
     </div>

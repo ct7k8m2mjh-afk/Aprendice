@@ -2,11 +2,33 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { LOGO } from './logo-path';
 import { MATERIAS, type Tons } from '../dados/materias';
 
-/** Logo manuscrito do APRENDICE (traço único, herda a cor do texto). */
-export function Logo({ className = 'logo', titulo = 'Aprendice' }: { className?: string; titulo?: string }) {
+/** Risco de giz embaixo do logo (dono, 03/12/2026): forma desenhada à mão (começa cheia, afina no fim), na cor lima,
+ *  com a borda irregular e as falhas do giz (filtro). Coordenadas do viewBox do logo. A abertura usa a mesma forma e
+ *  a revela seguindo RISCO.guia, como a mão riscando. */
+export const RISCO = {
+  d: 'M1050 1000Q1044 950 1096 946C1640 918 2480 862 3270 866Q3322 868 3310 904Q3298 930 3250 932C2480 950 1640 1022 1100 1056Q1056 1058 1050 1000Z',
+  guia: 'M1030 1008C1640 976 2480 912 3330 902',
+  cor: '#B6D312',
+};
+export function FiltroGiz({ id }: { id: string }) {
   return (
-    <svg className={className} viewBox={`0 0 ${LOGO.W} ${LOGO.H}`} role="img" aria-label={titulo} fill="currentColor">
+    <filter id={id} x="-6%" y="-60%" width="112%" height="220%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves={2} seed={7} result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale={24} xChannelSelector="R" yChannelSelector="G" result="d" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.1" numOctaves={2} seed={3} result="g" />
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  8 0 0 0 -2.5" result="falhas" />
+      <feComposite in="d" in2="falhas" operator="in" />
+    </filter>
+  );
+}
+
+/** Logo manuscrito do APRENDICE (herda a cor do texto). Com `risco`, leva o risco de giz lima embaixo da palavra. */
+export function Logo({ className = 'logo', titulo = 'Aprendice', risco = false }: { className?: string; titulo?: string; risco?: boolean }) {
+  return (
+    <svg className={className} viewBox={`0 0 ${LOGO.W} ${LOGO.H}`} role="img" aria-label={titulo} fill="currentColor" overflow="visible">
+      {risco && <defs><FiltroGiz id="giz-logo" /></defs>}
       <path d={LOGO.d} />
+      {risco && <path d={RISCO.d} fill={RISCO.cor} filter="url(#giz-logo)" />}
     </svg>
   );
 }
