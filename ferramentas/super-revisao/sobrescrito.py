@@ -22,14 +22,14 @@ ELEM = set('''H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn F
 Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt
 Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts
 Og'''.split())
-SUP = str.maketrans('0123456789+-−', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻')
+SUP = str.maketrans('0123456789+-−–', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁻')
 SUB = str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')
 
 # subnível com expoente: 1s2, 3d10, 4f14 (máximo s2 p6 d10 f14)
 SUBNIVEL = re.compile(r'(?<![A-Za-zÀ-ú0-9_/^])([1-7])([spdf])(\d{1,2})(?![0-9A-Za-zÀ-ú,.][0-9]|[0-9])')
 MAXE = {'s': 2, 'p': 6, 'd': 10, 'f': 14}
 # fórmula: sequência de símbolos (com índice opcional e parênteses), eventualmente com carga no fim
-TOKEN = re.compile(r'(?<![A-Za-zÀ-ú0-9_/^⁰-⁹₀-₉])((?:\(?(?:[A-Z][a-z]?)\d*\)?\d*)+)(\d?[+\-−])?(?=$|[\s,.;:)\]}(/⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⇌]|→|[-=≡–−═](?=[A-Z(]))')
+TOKEN = re.compile(r'(?<![A-Za-zÀ-ú0-9_/^⁰-⁹₀-₉])((?:\(?(?:[A-Z][a-z]?)\d*\)?\d*)+)(\d?[+\-−–])?(?=$|[\s,.;:)\]}(/⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⇌]|→|[-=≡–−═](?=[A-Z(]))')
 ATOMO = re.compile(r'([A-Z][a-z]?)')
 ASPAS = re.compile(r'(“[^”]*”|"[^"]*"|«[^»]*»)')
 
@@ -96,6 +96,10 @@ def troca_formula(m):
     if antes == 'Δ' or f.strip('()') in NAO or ('V' in f and VARIAVEL.fullmatch(f)):
         return m.group(0)  # ΔH1, ΔS2, P1V1, C1V1: variável, não fórmula; SN1/SN2: nome de mecanismo
     depois = m.string[m.end():m.end() + 4]
+    if carga == '–' and not re.search(r'\d$', f) and f.strip('(') not in ('OH', 'Cl', 'F', 'Br', 'I', 'H', 'CN', 'HS'):
+        # traço curto (–) sozinho no fim: é a ligação do grupo ("CH3CO–", "CH₃–SO2–"); carga com "–" só com número
+        # ("SO42–") ou nos ânions simples
+        return pre + pre_ligacao(f) + carga
     if carga and carga[-1] in '-−–' and not carga[:-1] and depois.startswith('(') \
             and not re.match(r'\((?:aq|g|s|l)\)', depois):
         return m.group(0)  # "N-(4-hidroxifenil)", "(S)-(−)-limoneno": hífen de nomenclatura
@@ -114,9 +118,14 @@ def troca_formula(m):
     tem_indice = bool(re.search(r'[A-Za-z)]\d', f))
     if not tem_indice and not carga:
         return m.group(0)
-    if not carga and len(ATOMO.findall(f)) == 1 and f not in MOLEC_1:
+    seg = m.string[m.end():m.end() + 1]
+    if not carga and len(ATOMO.findall(f)) == 1 and f not in MOLEC_1 and not re.match(r'[⁰¹²³⁴⁵⁶⁷⁸⁹]?[⁺⁻]', m.string[m.end():m.end() + 2]):
         # "C2", "P1", "H3" sozinhos são ambíguos (rótulo, item, variável): só as moléculas simples conhecidas
         return m.group(0)
+    mm = re.fullmatch(r'([A-Z][a-z]?)(\d)', f)
+    if not carga and mm and seg in '⁺⁻' and seg and mm.group(1) not in ('I', 'Br', 'Cl'):
+        # "S2⁻", "Fe3⁺": o número antes do sinal já sobrescrito é a carga (S²⁻); I₃⁻ e Br₃⁻ são poli-haletos
+        return pre + mm.group(1) + mm.group(2).translate(SUP)
     if carga and len(f) == 1 and f in 'ABCDEIV':
         return m.group(0)  # "A+", "B−": rótulo, não íon
     novo = pre + re.sub(r'([A-Za-z)])(\d+)', lambda x: x.group(1) + x.group(2).translate(SUB), f)
@@ -128,6 +137,11 @@ def troca_formula(m):
     return novo
 
 
+def pre_ligacao(f):
+    k = f.rfind('(') + 1 if f.count('(') > f.count(')') else 0
+    return f[:k] + troca_formula_sem_carga(f[k:])
+
+
 def troca_formula_sem_carga(f):
     """índices de uma fórmula sem carga (usada quando o traço depois dela é ligação)."""
     if not formula_valida(f) or not re.search(r'[A-Za-z)]\d', f):
@@ -137,7 +151,16 @@ def troca_formula_sem_carga(f):
     return re.sub(r'([A-Za-z)])(\d+)', lambda x: x.group(1) + x.group(2).translate(SUB), f)
 
 
+ELETRON = re.compile(r'(?<![A-Za-zÀ-ú])e[−\-–](?=$|[\s,.;:)\]}])')
+DESSUB = str.maketrans('₀₁₂₃₄₅₆₇₈₉', '0123456789')
+
+
 def converte_trecho(t):
+    # índice já subscrito volta a dígito e a fórmula inteira é refeita: "(CH₃)2CH" -> "(CH₃)₂CH" (idempotente)
+    t = re.sub(r'(?<![A-Za-zÀ-ú0-9])[A-Za-z(][A-Za-z0-9()₀-₉]*[₀-₉][A-Za-z0-9()₀-₉]*',
+               lambda m: m.group(0).translate(DESSUB) if len(re.findall(r'[A-Z]', m.group(0))) >= 2
+               and not re.fullmatch(r'(?:[PCVTn]\d*)+', m.group(0).translate(DESSUB)) else m.group(0), t)
+    t = ELETRON.sub('e⁻', t)
     t = SUBNIVEL.sub(lambda m: m.group(1) + m.group(2) + m.group(3).translate(SUP)
                      if int(m.group(3)) <= MAXE[m.group(2)] else m.group(0), t)
     # "PO4 3−", "SO4 2−": carga separada por espaço da fórmula (com índice) vem para junto dela
@@ -207,10 +230,11 @@ def teste():
         'ΔH1 = −110 | ΔS2': 'ΔH1 = −110 | ΔS2', 'P1 ÷ T1 = P2 ÷ T2': 'P1 ÷ T1 = P2 ÷ T2', 'SN2 é': 'SN2 é', '(Fe2+ e Mg2+)': '(Fe²⁺ e Mg²⁺)', '(SN1)': '(SN1)', 'HPO42-(aq)': 'HPO₄²⁻(aq)',
         'PO3F2-(aq)': 'PO₃F²⁻(aq)', 'grupo (CH3−)': 'grupo (CH₃−)', 'C6H5− e (CH3)3C−': 'C₆H₅− e (CH₃)₃C−',
         'H2N− e H3CO−': 'H₂N− e H₃CO−', 'P1V1 = P2V2': 'P1V1 = P2V2', 'C2(CH3)': 'C2(CH₃)', 'COO− e OH−': 'COO⁻ e OH⁻',
-        'H2O(l)': 'H₂O(l)', 'HCO3⁻ e NH4⁺': 'HCO₃⁻ e NH₄⁺', 'C2H5−O−C2H5': 'C₂H₅−O−C₂H₅', 'CH3−CH2−': 'CH₃−CH₂−',
+        'H2O(l)': 'H₂O(l)', '(CH₃)2CH−CH2−COOH': '(CH₃)₂CH−CH₂−COOH', 'Hg2²⁺': 'Hg₂²⁺', 'S2O32– e SO42–': 'S₂O₃²⁻ e SO₄²⁻',
+        '2 e− + OH⁻': '2 e⁻ + OH⁻', 'e-mail': 'e-mail', 'S2⁻ e I3⁻': 'S²⁻ e I₃⁻', '(O– e (CH3COO–': '(O– e (CH₃COO–', 'K = K1 × K2²': 'K = K1 × K2²', 'grupo CH3CO– e OH–': 'grupo CH₃CO– e OH⁻', 'P₁V₁ = P₂V₂': 'P₁V₁ = P₂V₂', 'T₁ e V₂': 'T₁ e V₂', 'C₆H₅': 'C₆H₅', 'HCO3⁻ e NH4⁺': 'HCO₃⁻ e NH₄⁺', 'C2H5−O−C2H5': 'C₂H₅−O−C₂H₅', 'CH3−CH2−': 'CH₃−CH₂−',
         '(sem H2) e (N2)': '(sem H₂) e (N₂)', 'CH2═CH2': 'CH₂═CH₂', 'C(Fe2+': 'C(Fe²⁺', '[C6(H2O)5]n': '[C₆(H₂O)₅]n', '(Al2(SO4)3': '(Al₂(SO₄)₃',
         'CH3(CH2)n': 'CH₃(CH₂)n', 'C(CH3)(COOCH3)': 'C(CH₃)(COOCH₃)', 'N-(4-hidroxifenil)': 'N-(4-hidroxifenil)',
-        '(S)-(−)-limoneno': '(S)-(−)-limoneno', 'C7(CH3)2': 'C7(CH₃)₂', 'HPO4 2− → PO4 3−': 'HPO₄²⁻ → PO₄³⁻', 'N3+: 3 × 7': 'N₃⁺: 3 × 7', '2 H+ + 2 e−': '2 H⁺ + 2 e−', '−CH═CH−': '−CH═CH−', '[H+]': '[H⁺]', 'HO-CH2-CH2-NH2': 'HO-CH₂-CH₂-NH₂', 'H2C=CH2': 'H₂C=CH₂', 'Cl-': 'Cl⁻', 'pH 7 e 10 mL': 'pH 7 e 10 mL', 'x2 + 3': 'x2 + 3', 'NH4+': 'NH₄⁺',
+        '(S)-(−)-limoneno': '(S)-(−)-limoneno', 'C7(CH3)2': 'C7(CH₃)₂', 'HPO4 2− → PO4 3−': 'HPO₄²⁻ → PO₄³⁻', 'N3+: 3 × 7': 'N₃⁺: 3 × 7', '2 H+ + 2 e−': '2 H⁺ + 2 e⁻', '−CH═CH−': '−CH═CH−', '[H+]': '[H⁺]', 'HO-CH2-CH2-NH2': 'HO-CH₂-CH₂-NH₂', 'H2C=CH2': 'H₂C=CH₂', 'Cl-': 'Cl⁻', 'pH 7 e 10 mL': 'pH 7 e 10 mL', 'x2 + 3': 'x2 + 3', 'NH4+': 'NH₄⁺',
     }
     ok = True
     for a, b in casos.items():
