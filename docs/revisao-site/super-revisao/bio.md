@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B07.6, crítico de tela do B07 e B08 em diante (B07.5 feito; B07.4 feito; B07.3 feito; B07.2 feito; refação do leigo no B06 feita; (B07.1 feito; tema B06 inteiro feito; correção de tela da coordenação e vocabulário em massa aplicados em todo B06; críticos de tela B01–B05 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: crítico de tela do B07 e B08 em diante (B07.6 feito; B07.5 feito; B07.4 feito; B07.3 feito; B07.2 feito; refação do leigo no B06 feita; (B07.1 feito; tema B06 inteiro feito; correção de tela da coordenação e vocabulário em massa aplicados em todo B06; críticos de tela B01–B05 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -52,6 +52,7 @@ CONTINUAR DE: B07.6, crítico de tela do B07 e B08 em diante (B07.5 feito; B07.4
 | B07.3 | 33 | 3 | 67 (+ ajustes do professor novo) | 1/195 | — | 29 / 4 (Pf78be4d5 só na prova sonnet: leigo-limite) |
 | B07.4 | 28 | 2 | 88 (+ ajustes do professor novo) | 0/131 | — | 7 / 21 (Pb9cf68f5 só na prova sonnet: leigo-limite) |
 | B07.5 | 29 | 2 | 122 (+ ajustes do professor novo) | 6/162 | — | 2 / 27 (P8fb68205 só na prova sonnet: leigo-limite) |
+| B07.6 | 33 | 3 | 147 (+ ajustes do professor novo) | 2/213 | — | 20 / 13 (Pa62a9f0 e P5a452a4e só na prova sonnet: leigo-limite) |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
@@ -92,7 +93,7 @@ CONTINUAR DE: B07.6, crítico de tela do B07 e B08 em diante (B07.5 feito; B07.4
 - Refação do leigo no B06 com letras escondidas (03/12): 136 questões; 15 falharam (6 já conhecidas: leigo-limite ou dado). As 9 novas foram corrigidas; P2d5a53ed, P02f6b2d4 e Pe0b2296f só passaram na prova sonnet porque a máscara do leigo.py escondia letras de genes; com a máscara corrigida (b9b07427b) o haiku acertou as três.
 
 ## Texto da questão para a coordenação (DADO)
-- Máscara do leigo (03/12, SR-2): o leigo.py ainda deixava ver letras de alternativas em listas de eliminação ("A: ...", "B e C: ..." quando o enunciado tinha "figura B"; "Cai C.", "Caem B e E", "Na D,", "D diz:"). Corrigido (commits de 03/12 no leigo.py), sem esconder letras que o enunciado usa como nome (paciente A, figura B). Refação de B01–B07: 65 questões aprovadas tinham alguma letra que agora se esconde; nas 18 em que aparecia a letra certa ou quase todas as erradas, o leigo refez com a máscara nova: 10 passaram direto, 8 falharam e foram corrigidas; depois da correção passaram Pf3bb5f6b, P3d2b84a9, P0baf0426, Pbf45e8a6 e Pa0fef3c0 (estas duas usavam a mesma letra para paciente/figura e alternativa: agora "paciente A", "figura B" e "alternativa X" por extenso); Pc5d409aa, P1c0d2fa2 e P9411e9c4 só na prova sonnet (leigo-limite). As outras 47 mostravam só uma ou duas letras erradas e não foram refeitas.
+- Máscara do leigo (03/12, SR-2): o leigo.py ainda deixava ver letras de alternativas em listas de eliminação ("A: ...", "B e C: ..." quando o enunciado tinha "figura B"; "Cai C.", "Caem B e E", "Na D,", "D diz:"). Corrigido (commits de 03/12 no leigo.py), sem esconder letras que o enunciado usa como nome (paciente A, figura B). Refação de B01–B07: 65 questões aprovadas tinham alguma letra que agora se esconde; nas 18 em que aparecia a letra certa ou quase todas as erradas, o leigo refez com a máscara nova: 10 passaram direto, 8 falharam e foram corrigidas; depois da correção passaram Pf3bb5f6b, P3d2b84a9, P0baf0426, Pbf45e8a6 e Pa0fef3c0 (estas duas usavam a mesma letra para paciente/figura e alternativa: agora "paciente A", "figura B" e "alternativa X" por extenso); Pc5d409aa, P1c0d2fa2 e P9411e9c4 só na prova sonnet (leigo-limite). As outras 47 mostravam só uma ou duas letras erradas e não foram refeitas. Segunda leva (máscara de "A errada", "D é a correta", "é a C"): 7 questões refeitas; 3 passaram direto (P58a41642, Pccdd42d5, Pddd616b8); Pf820a8e1 continua leigo-limite (prova sonnet); Pd2b12c61, P3065760a e P7dab3d4c em correção/refação.
 - P410fee23 (B07.2): alternativa D traz um "28" a conferir com a prova (ver trabalho/bio-B07.2-2.rejeitados.json).
 - DADO P40d9ac92 (B06.4): "f" solto no fim da alternativa D ("…genótipo Aa f"); pelo print termina em "Aa".
 - DADO P2fbd0593 (B06.1): "#####" no fim da alternativa E (não está na prova); ver trabalho/bio-B06.1-2.dados.json.
