@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: crítico de tela do B06 (depois do converte), B07 em diante (tema B06 inteiro feito; correção de tela da coordenação e vocabulário em massa aplicados em todo B06; críticos de tela B01–B05 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: refazer o leigo nas 136 de B06 (trabalho/bio-B06.refazer-leigo.txt), crítico de tela do B06 em curso, B07.2 em diante (B07.1 feito; tema B06 inteiro feito; correção de tela da coordenação e vocabulário em massa aplicados em todo B06; críticos de tela B01–B05 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -47,6 +47,7 @@ CONTINUAR DE: crítico de tela do B06 (depois do converte), B07 em diante (tema 
 | B06.4 | 46 | 4 | 196 (+ ajustes do professor novo) | 4/115 | Pde86fe80 (polêmica; coordenação) | 19 / 26 (+1 sem acerto: Pde86fe80; Pb9fc3ed1 e P230a9077 só na prova sonnet) |
 | B06.5 | 49 | 4 | 116 (+ ajustes do professor novo) | 1/123 | — | 38 / 11 (Pe26c7507, P0522e8a1, P18445047, Pf820a8e1, P9a5a149d só na prova sonnet: leigo-limite) |
 | B06.6 | 42 | 3 | 154 (+ ajustes do professor novo) | 0/146 | — | 25 / 17 (Pfb4d9074 só na prova sonnet: leigo-limite) |
+| B07.1 | 71 | 5 | 301 (+ ajustes do professor novo) | 6/156 | — | 54 / 17 (refeito com o leigo.py novo, letras escondidas, nas que tinham letra à vista) |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
@@ -83,6 +84,7 @@ CONTINUAR DE: crítico de tela do B06 (depois do converte), B07 em diante (tema 
 - Correção de tela de B06 pedida pela coordenação (02/12): 70 correções em 38 questões (resultado repetido 11, "fração = número" 4, quadro repetido 20, seta para parte do resultado 21); o professor novo aprovou as 70. As setas usadas como "logo" em P2d0f169a (B06.1) e Pc62c40f0 (B06.6) já saíram.
 - Leigo-limite B06.6 (03/12): Pfb4d9074 — haiku sem acerto após 3 tentativas; a prova sonnet acertou só com a resolução.
 - Leigo-limite B06.5 (03/12): Pe26c7507, P0522e8a1, P18445047, Pf820a8e1, P9a5a149d — haiku sem acerto após 3 tentativas; a prova sonnet acertou as 5 só com a resolução.
+- Leigo e letras à vista (03/12): o leigo.py antigo deixava aparecer letras de alternativas no "faz", na conta e no porquê (corrigido pela SR-5/SR-6 e por esta sessão). B07.1 foi refeito com o leigo novo. B06: 136 das 230 questões que passaram tinham alguma letra à vista (25 com a letra certa); serão refeitas (lista em trabalho/bio-B06.refazer-leigo.txt).
 
 ## Texto da questão para a coordenação (DADO)
 - DADO P40d9ac92 (B06.4): "f" solto no fim da alternativa D ("…genótipo Aa f"); pelo print termina em "Aa".
