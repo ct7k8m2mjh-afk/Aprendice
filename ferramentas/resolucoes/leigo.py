@@ -116,7 +116,7 @@ def cmd_prepara(lote, t=1, ids=None):
                    'resolucao_passo_a_passo': [limpa({k: p.get(k) for k in ('faz', 'conta', 'porque') if p.get(k)},
                                                      gab, alt, i == len(r.get('passos', [])) - 1)
                                                for i, p in enumerate(r.get('passos', []))],
-                   **({'quadro': limpa(r['quadro'], gab, alt)} if r.get('quadro') else {}),
+                   **({'quadro': limpa(r['quadro'], gab, alt, True)} if r.get('quadro') else {}),  # o quadro também fecha a conta: esconde o valor final
                    'por_que_outras_alternativas_estao_erradas (sem as letras)': erradas})
         qs.append({x: e[x] for x in ('id', 'prova', 'texto_da_prova', 'alternativas', 'print', 'ler_o_print')
                    if x in e})
