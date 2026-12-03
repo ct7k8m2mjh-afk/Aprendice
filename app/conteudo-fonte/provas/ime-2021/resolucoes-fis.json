@@ -34,43 +34,49 @@
    "pista": "Que combinação de v e f dá um comprimento? Depois, conte as franjas entre O e P.",
    "passos": [
     {
-     "faz": "Dimensão",
-     "conta": "[v^x·f^z] = (m/s)^x · (1/s)^z = m",
-     "porque": "D/d é adimensional.",
+     "faz": "Exija que y dê metro",
+     "conta": "[y] = m | [D/d] = m/m = 1 → [v^x · f^z] = m",
+     "porque": "Análise dimensional: troque cada grandeza pela unidade; os dois lados da igualdade têm de ter a mesma. y é distância (m); n e 2 são números puros e D/d é metro sobre metro, sem unidade. Só v^x · f^z pode dar o metro.",
      "tipo": "localizar"
     },
     {
-     "faz": "Expoentes",
-     "conta": "x = 1 ; −x − z = 0 → z = −1",
-     "porque": "Metro e segundo.",
+     "faz": "Escreva as unidades de v e f",
+     "conta": "(m/s)^x · (1/s)^z → m^x · s^(−x) · s^(−z) → m^x · s^(−x − z)",
+     "porque": "v é velocidade, em m/s; f é frequência, vezes por segundo, em 1/s. Elevar m/s a x dá m^x · s^(−x); potências do segundo multiplicadas somam expoentes.",
      "tipo": "calcular"
     },
     {
-     "faz": "Fórmula",
-     "conta": "y = n·(v/f)·D/(2d) = n·λ·D/(2d)",
-     "porque": "Diferença de caminho n·λ/2.",
+     "faz": "Iguale os expoentes a m¹ · s⁰",
+     "conta": "metro: x = 1 | segundo: −x − z = 0 → −1 − z = 0 → z = −1",
+     "porque": "Tem de sobrar metro uma vez (m¹) e nenhum segundo (s⁰). Com x = 1 e z = −1, v^x · f^z = v/f, o comprimento de onda λ (distância entre duas cristas da onda).",
      "tipo": "calcular"
     },
     {
-     "faz": "Ordem em P",
-     "conta": "O claro (n = 0) → escura (n = 1) → clara (n = 2) → P escura (n = 3)",
-     "porque": "Segunda franja escura.",
+     "faz": "Veja o que n mede",
+     "conta": "y = n · (v/f) · D/(2d) → y = n · λ · D/(2d)",
+     "porque": "Na fenda dupla, os raios a e b chegam ao ponto com diferença de caminho b − a = n · λ/2. n par (λ inteiros: as ondas chegam juntas) dá franja clara; n ímpar (meio λ a mais: uma apaga a outra) dá franja escura.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Conte as franjas de O até P na figura",
+     "conta": "O: clara, n = 0 | 1º zero da curva: escura, n = 1 | pico seguinte: clara, n = 2 | P: escura, n = 3",
+     "porque": "A curva desenhada junto da tela A3 é a intensidade da luz: pico é franja clara, ponto em que a curva encosta na tela é franja escura. De O até P ela encosta, faz mais um pico e encosta de novo em P: P é a segunda franja escura.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "3, 1 e −1",
-     "porque": "Alternativa E.",
+     "conta": "n = 3 | x = 1 | z = −1",
+     "porque": "É a alternativa E: 3, 1 e −1.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 3, 1 e −1.",
    "checagem": "Confira a regra: com y = n·λ·D/(2d), n par dá diferença de caminho de um número inteiro de λ (claras) e n ímpar dá λ/2 a mais (escuras). P é escura, então n tem de ser ímpar; e como há uma franja clara entre a central e P, n = 3, não 1.",
    "erradas": {
-    "A": "Não confere: os expoentes estão certos, mas n = 1 é a primeira franja escura, e há uma franja clara entre O e P.",
-    "B": "Não confere: z = 1 daria v·f, de unidade m/s², não comprimento.",
-    "C": "Não confere: x = −1 e z = −1 dariam 1/(v·f), de unidade s²/m, não comprimento.",
-    "D": "Não confere: n = 3 está certo, mas z = 1 daria v·f, que não é comprimento."
+    "A": "A sai de tomar P como a primeira franja escura (n = 1). Os expoentes estão certos, mas entre O e P há uma franja clara: P é a segunda escura, n = 3.",
+    "B": "B junta dois enganos: n = 1 (P como primeira escura) e z = 1, mas v · f tem unidade (m/s) · (1/s) = m/s², não metro.",
+    "C": "C não confere: n = 2 é par, franja clara, e P é escura; e x = z = −1 dá 1/(v · f), de unidade s²/m, não metro.",
+    "D": "D acerta n = 3, mas multiplica v por f (z = 1): v · f tem unidade m/s², não metro. O comprimento é v/f."
    },
    "armadilha": "Escolher z = 1 sem testar a dimensão; v·f não é comprimento.",
    "alerta": "",
@@ -96,16 +102,16 @@
     "nota": "dimensão"
    },
    {
-    "linha": "x = 1 ; z = −1 → λ = v/f",
-    "nota": "expoentes"
+    "linha": "x = 1 | z = −1",
+    "nota": "expoentes: v/f = λ"
    },
    {
-    "linha": "O claro → escura → clara → P escura",
+    "linha": "O claro, escura, clara, P escura",
     "nota": "contagem"
    },
    {
-    "linha": "n = 3 → Resposta: E",
-    "nota": "3, 1 e −1"
+    "linha": "n = 3",
+    "nota": "Resposta: E (3, 1 e −1)"
    }
   ],
   "visual": null,
@@ -118,7 +124,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P40fce454": {
   "n": "26",
