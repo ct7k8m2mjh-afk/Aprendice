@@ -8765,5 +8765,236 @@
    "chave": "Escrever N = 10a + b e M = 10b + a: N − M = 9(a − b) = 63, logo a − b = 7.",
    "cuidado": "Algarismos não nulos tiram o 70, que passa na conta (70 − 07 = 63) mas não vale; a soma é de 81 e 92."
   }
+ },
+ "P3160798": {
+  "antes": {
+   "texto": "Três pontos numa mesma reta podem estar em ordens diferentes, e cada ordem dá uma conta diferente. Quando um ponto está entre os outros dois, as duas distâncias menores somadas dão a maior. Chamar a distância desconhecida de x e escrever as outras em função dela transforma o quadrinho em uma equação simples. Como o quadrinho não diz quem fica no meio, é preciso testar todas as ordens.",
+   "formulas": [
+    "se B está entre A e C: AB + BC = AC",
+    "o dobro de uma distância: AC = 2 × AB"
+   ],
+   "simbolos": [
+    [
+     "AB",
+     "a distância entre o ponto A e o ponto B"
+    ],
+    [
+     "twice as far",
+     "o dobro da distância, em inglês"
+    ],
+    [
+     "inches",
+     "polegadas, a unidade usada no quadrinho"
+    ],
+    [
+     "10/3",
+     "dez dividido por três, aproximadamente 3,33"
+    ]
+   ]
+  },
+  "pista": "Traduza as duas frases do quadrinho antes de qualquer conta: A está duas vezes mais longe de C do que B está de A, e de B a C são 5 polegadas. Chame AB de x. Depois desenhe a reta três vezes, mudando quem fica no meio em cada desenho.",
+  "passos": [
+   {
+    "faz": "Traduza o quadrinho em distâncias",
+    "conta": "AB = x | AC = 2x | BC = 5",
+    "porque": "O quadrinho diz que a distância de A a C é o dobro da de B a A, e que de B a C são 5 polegadas. Os pontos estão numa reta: qualquer um dos três pode ficar no meio, então há três ordens a testar.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Teste a ordem A – B – C (B no meio)",
+    "conta": "x + 5 = 2x → 5 = x | AC = 2 × 5 = 10",
+    "porque": "Com B entre A e C, o caminho de A até C passa por B, então AB + BC = AC.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Teste a ordem B – A – C (A no meio)",
+    "conta": "x + 2x = 5 → 3x = 5 → x = 5/3 | AC = 2 × 5/3 = 10/3",
+    "porque": "Com A entre B e C, o caminho de B até C passa por A, então BA + AC = BC.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Teste a ordem A – C – B (C no meio)",
+    "conta": "2x + 5 = x → x = −5",
+    "porque": "Com C entre A e B, AC + CB = AB, e daria uma distância negativa. Essa ordem é impossível e sai da lista.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Junte os valores possíveis de AC",
+    "conta": "AC = 10/3 ou AC = 10",
+    "porque": "A pergunta é a distância de A a C, não o valor de x. Cada ordem possível dos pontos entrega um valor dessa distância: alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — as duas soluções possíveis são 10/3 de polegada (aproximadamente 3,33) e 10 polegadas",
+  "checagem": "Substitua de volta no quadrinho. Com AC = 10: AB = 5 e, com B no meio, 5 + 5 = 10 (confere). Com AC = 10/3: AB = 5/3 e, com A no meio, 5/3 + 10/3 = 15/3 = 5, exatamente o BC = 5 pedido (confere).",
+  "erradas": {
+   "B": "Quem acha os dois valores certos de AC e ainda inclui na resposta o x = 5 do primeiro caso, misturando a medida de AB com a medida de AC, que é a pedida.",
+   "C": "Quem resolve o caso B – A – C e lista tanto o x = 5/3 quanto o AC = 10/3, de novo confundindo AB com AC, e mantém o 10 do outro caso.",
+   "D": "Quem, no caso B – A – C, para em x = 5/3 e responde isso como se fosse AC, esquecendo que AC é o dobro de x e vale 10/3.",
+   "E": "Quem, no caso A – B – C, para em x = 5 e responde isso como se fosse AC, esquecendo de dobrar para 10."
+  },
+  "armadilha": "A pergunta é AC = 2x, não x: quem para em x = 5/3 no caso com A no meio e mantém o 10 do outro caso marca 5/3 e 10 (alternativa D). E há duas ordens possíveis dos pontos, não uma.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "As possíveis distâncias de A a C, com os três pontos numa mesma reta.",
+   "chave": "Chamar AB de x (AC = 2x, BC = 5) e testar cada ordem possível dos pontos na reta.",
+   "cuidado": "A pergunta é AC = 2x, não x; e há duas ordens possíveis, pois uma terceira dá distância negativa."
+  }
+ },
+ "P870bab7": {
+  "antes": {
+   "texto": "Aqui f(x) é o total que o cliente paga, em reais, por x quilos de arroz. O preço de cada quilo não é f(x): é f(x) dividido por x, porque você reparte o total pela quantidade comprada. Desconto progressivo quer dizer duas coisas ao mesmo tempo — o total pago sobe quando se compra mais, e o preço de cada quilo cai. Testar uma fórmula é colocar números no lugar de x e comparar.",
+   "formulas": [
+    "total pago por x quilos = f(x)",
+    "preço de cada quilo = f(x)/x"
+   ],
+   "simbolos": [
+    [
+     "x",
+     "a quantidade comprada, em quilos"
+    ],
+    [
+     "f(x)",
+     "lê-se “f de x”: o total a pagar, em reais, quando se compra x quilos"
+    ],
+    [
+     "√x (raiz quadrada de x)",
+     "o número que, multiplicado por ele mesmo, dá x: √9 = 3 porque 3 × 3 = 9, e √4 = 2 porque 2 × 2 = 4"
+    ],
+    [
+     "x²",
+     "x multiplicado por ele mesmo"
+    ]
+   ]
+  },
+  "pista": "São três critérios, e a fórmula certa tem de passar nos três. Critério 1: coloque x = 1 e veja se o resultado é 5. Critério 2: compare o total em 1 kg e em 4 kg. Critério 3: divida o total por x nesses dois casos e veja se o preço por quilo caiu. Use 1, 4 e 9 como valores de teste, porque são quadrados perfeitos e deixam a raiz quadrada exata.",
+  "passos": [
+   {
+    "faz": "Traduza os três critérios em condições sobre f",
+    "conta": "f(1) = 5 | f(x) cresce quando x cresce | f(x)/x diminui quando x cresce",
+    "porque": "f(x) é o total a pagar por x quilos; o preço por quilo é o total dividido pela quantidade, f(x)/x. Escrever cada critério assim permite testar alternativa por alternativa.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Aplique x = 1 nas cinco fórmulas",
+    "conta": "A: 5 × 1² = 5 | B: 5 × √1 = 5 | C: 5/1 = 5 | D: 5 × 1 = 5 | E: 5 × 1 − 1² = 4",
+    "porque": "Quem compra exatamente 1 kg paga R$ 5,00, então f(1) tem de dar 5. A última fórmula dá 4 e já sai da disputa por esse único teste.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Veja quais fórmulas fazem o total subir",
+    "conta": "C: 1 kg custa 5/1 = 5,00 | 4 kg custam 5/4 = 1,25",
+    "porque": "Quanto maior a quantidade, maior tem de ser o total. Em 5/x o total caiu: 4 kg sairiam mais baratos que 1 kg, e C sai. Nas outras (5x², 5√x e 5x) o total sobe com x.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Calcule o preço por quilo das fórmulas que sobraram",
+    "conta": "A: 5x²/x = 5x (sobe) | D: 5x/x = 5 (fixo) | B: 5√x/x = 5/√x (desce)",
+    "porque": "O terceiro critério exige que o preço por quilo diminua. Como x = √x × √x, 5√x/x = 5/√x; o √x do denominador cresce e deixa a divisão menor. Só a B passa.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Confirme a fórmula escolhida com três compras",
+    "conta": "f(1) = 5 × √1 = 5,00 | f(4) = 5 × √4 = 10,00 | f(9) = 5 × √9 = 15,00 | 10,00/4 = 2,50 por kg | 15,00/9 ≈ 1,67 por kg",
+    "porque": "O total sobe (5,00, 10,00, 15,00) e o preço por quilo cai (5,00, 2,50, 1,67): os três critérios juntos. É a alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — a fórmula 5√x, isto é, cinco vezes a raiz quadrada da quantidade em quilos.",
+  "checagem": "Leve a quantidade ao exagero e veja se continua fazendo sentido. Comprando 100 kg: 5 × √100 = 5 × 10 = 50,00 reais no total, ou seja, 50,00 ÷ 100 = 0,50 por quilo — total maior e preço por quilo dez vezes menor que o de 1 kg. Com a alternativa A seria 5 × 100² = 50 000,00 reais, ou 500,00 por quilo, que é o oposto de desconto.",
+  "erradas": {
+   "A": "5x² passa nos dois primeiros critérios: f(1) = 5 e o total cresce. Mas o preço por quilo é 5x²/x = 5x, que sobe com a quantidade: em 4 kg daria 20,00 por quilo. Isso é acréscimo progressivo, e não desconto.",
+   "C": "5/x acerta o primeiro critério (5/1 = 5) e faz o preço por quilo cair, então quem testa só o preço unitário marca C. Ela viola o segundo critério: o total cai, e 4 kg sairiam por 1,25 contra 5,00 de 1 kg.",
+   "D": "5x é o preço normal, sem desconto: f(1) = 5 e o total cresce, mas o preço por quilo é 5x/x = 5, fixo em R$ 5,00 em qualquer quantidade. Quem entende 'desconto' só como 'pagar proporcional ao que levou' marca D.",
+   "E": "5x − x² já falha no primeiro critério: 5 × 1 − 1² = 4, e não 5. Além disso ela nem sempre cresce: em 2 kg dá 10 − 4 = 6,00, em 3 kg dá 15 − 9 = 6,00 e em 4 kg dá 20 − 16 = 4,00, ou seja, o total começa a cair."
+  },
+  "armadilha": "O total tem de subir e só o preço por quilo tem de cair: quem olha só o preço por quilo marca 5/x (alternativa C), cujo total cai.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "A fórmula do total pago que cumpre os três critérios do desconto progressivo.",
+   "chave": "Testar f(1) = 5, depois se o total sobe e se o preço por quilo, f(x) ÷ x, desce.",
+   "cuidado": "Desconto progressivo: o total sobe e só o preço por quilo cai. Olhar uma das condições aceita fórmula errada."
+  }
+ },
+ "P3a8842d": {
+  "antes": {
+   "texto": "Quando você não sabe um preço, dá um nome a ele e segue tocando a conta com esse nome. Aqui há dois preços desconhecidos: o do litro de etanol e o do litro de gasolina. Valor pago é sempre litros × preço do litro, e os dois combustíveis se somam. 'Pagou 10 % a mais' quer dizer pagou o valor do outro inteiro mais um décimo dele, ou seja, 1,10 vez o valor do outro. No fim você não vai descobrir cada preço separadamente — só a razão entre eles, que é o que a questão pede.",
+   "formulas": [
+    "valor pago = litros × preço do litro",
+    "aumentar 10 % = multiplicar por 1,10",
+    "razão entre dois valores = um dividido pelo outro"
+   ],
+   "simbolos": [
+    [
+     "x",
+     "preço de 1 litro de etanol, em reais"
+    ],
+    [
+     "y",
+     "preço de 1 litro de gasolina, em reais"
+    ],
+    [
+     "razão x/y",
+     "o preço do etanol dividido pelo da gasolina"
+    ]
+   ]
+  },
+  "pista": "Chame de x o preço do litro de etanol e de y o do litro de gasolina. Escreva o que cada um pagou usando esses dois nomes, e depois traduza 'André pagou 10% a mais' como 'valor do André = 1,10 × valor da Bianca'.",
+  "passos": [
+   {
+    "faz": "Dê nome aos preços e escreva o que André pagou",
+    "conta": "18x + 32y",
+    "porque": "x = preço do litro de etanol e y = preço do litro de gasolina, em reais. 18 litros a x cada dão 18x; 32 litros a y cada dão 32y.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva o que Bianca pagou",
+    "conta": "30x + 20y",
+    "porque": "Mesma lógica: 30 litros de etanol e 20 de gasolina. Os preços são os mesmos porque os dois abasteceram no mesmo posto.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Traduza os 10% a mais",
+    "conta": "18x + 32y = 1,10 × (30x + 20y)",
+    "porque": "Pagar 10% a mais é pagar o valor inteiro (1,00) mais um décimo dele (0,10): 1,10 vez. Quem pagou mais foi André, então o 1,10 multiplica o lado da Bianca.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Abra o parêntese",
+    "conta": "18x + 32y = 1,10 × 30x + 1,10 × 20y → 18x + 32y = 33x + 22y",
+    "porque": "O 1,10 multiplica os dois termos: 1,10 × 30 = 33 e 1,10 × 20 = 22.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte x de um lado e y do outro",
+    "conta": "32y − 22y = 33x − 18x → 10y = 15x",
+    "porque": "Tire 18x e 22y dos dois lados; termos com x só se juntam com termos com x.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole a razão pedida",
+    "conta": "x/y = 10/15 = 2/3",
+    "porque": "A razão pedida é preço do etanol/preço da gasolina = x/y. Dividindo 15x = 10y por 15y, sobra x/y = 10/15; simplificando por 5, dá 2/3. É a alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 2/3 (o litro de etanol custa dois terços do preço do litro de gasolina)",
+  "checagem": "Invente preços nessa razão e teste. Se a gasolina custa 3,00 por litro, o etanol custa 2,00. André pagou 18 × 2,00 + 32 × 3,00 = 36 + 96 = 132. Bianca pagou 30 × 2,00 + 20 × 3,00 = 60 + 60 = 120. E 132 ÷ 120 = 1,10, exatamente 10 % a mais. Confere.",
+  "erradas": {
+   "A": "Respondeu com litros em vez de preços: pegou os 20 litros de gasolina da Bianca e os 32 do André e escreveu 20/32, que simplificado por 4 dá 5/8. A questão pede a razão entre preços por litro, não entre volumes.",
+   "C": "7/10 não confere: com x = 7 e y = 10, André paga 18 × 7 + 32 × 10 = 446 e Bianca 30 × 7 + 20 × 10 = 410; 446/410 ≈ 1,09, não 1,10. O engano comum, 1,10 só no etanol, dá 4/5, não 7/10.",
+   "D": "3/4 não confere: com x = 3 e y = 4, André paga 18 × 3 + 32 × 4 = 182 e Bianca 30 × 3 + 20 × 4 = 170; 182/170 ≈ 1,07, só 7% a mais. Com 2/3 (x = 2, y = 3): 132 contra 120, exatamente 10% a mais.",
+   "E": "Multiplicou só o etanol da Bianca por 1,10: 18x + 32y = 33x + 20y leva a 12y = 15x e a x/y = 12/15 = 4/5. O 1,10 tem de multiplicar o valor inteiro pago pela Bianca."
+  },
+  "armadilha": "O 1,10 multiplica tudo o que Bianca pagou, etanol e gasolina: quem multiplica só o etanol escreve 18x + 32y = 33x + 20y e chega a 4/5 (alternativa E).",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "A razão entre o preço por litro do etanol e o da gasolina.",
+   "chave": "Montar 18x + 32y = 1,10 × (30x + 20y) e simplificar até 10y = 15x.",
+   "cuidado": "O 1,10 multiplica tudo o que Bianca pagou, os dois combustíveis; só a razão x/y fica determinada."
+  }
  }
 }

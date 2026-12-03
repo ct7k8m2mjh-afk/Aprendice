@@ -7,7 +7,7 @@ import { feitaHoje, flashVencido } from '../logica/revisao';
 import { RODADA, composicaoRodada } from '../logica/rodadaTreino';
 import { Carregando, cap, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
-import { AbasPainel, BotaoTelaCheia, Certeza, EnunciadoQuestao, FonteQuestao, RespostaCartao, mostraPainel, useCronometro, type AbaPainel, type Conf } from '../ui/QuestaoCartao';
+import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
 import { CartaoTeoriaView } from './Tema';
 import { ResolucaoView } from '../ui/Resolucao';
 import { CompletarView, FlashcardView, type Nota } from '../ui/Cartoes';
@@ -53,14 +53,13 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino' }: { mc: M
   const [aba, setAba] = useState<AbaPainel>('res');
   const res = useResolucoes(m, q.sub);
   const [escolha, setEscolha] = useState<Letra | null>(null);
-  const [conf, setConf] = useState<Conf | null>(null);
   const [revelado, setRevelado] = useState(false);
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
   const crono = useCronometro(!revelado, q.id);
-  useEffect(() => { setEscolha(null); setConf(null); setRevelado(false); setRiscadas(new Set()); setAba('res'); }, [q.id]);
+  useEffect(() => { setEscolha(null); setRevelado(false); setRiscadas(new Set()); setAba('res'); }, [q.id]);
   const confirma = () => {
     if (!escolha || revelado) return;
-    registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), conf, ctx });
+    registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), ctx });
     setRevelado(true);
     setAba('res');
     requestAnimationFrame(() => mostraPainel(true));
@@ -81,15 +80,16 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino' }: { mc: M
   return (
     <div className={'q-grade' + (revelado ? ' respondida' : '')}>
       <article className="folha q-cartao">
-        <EnunciadoQuestao m={m} q={q} numero="Questão real" depois={sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>} />
+        <EnunciadoQuestao m={m} q={q} numero="Questão real" fonteEmBaixo={!urlPrint(m, q.id)} depois={sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>} />
         <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
           aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={!urlPrint(m, q.id)}>
           {!revelado ? (
-            <><Certeza valor={conf} aoMudar={setConf} /><button className="btn btn-conf" disabled={!escolha} onClick={confirma}>Confirmar resposta</button></>
+            <button className="btn btn-conf" disabled={!escolha} onClick={confirma}>Confirmar resposta</button>
           ) : (
             <button className="btn btn-conf" onClick={() => aoTerminar(escolha === q.gab)}>Continuar <Icone nome="direita" /></button>
           )}
         </RespostaCartao>
+        {!urlPrint(m, q.id) && <LinhaFonte q={q} />}
       </article>
       <aside className="folha q-lado" id="q-lado" aria-label="Resolução, teoria e fonte">
         <AbasPainel aba={aba} aoMudar={setAba} />

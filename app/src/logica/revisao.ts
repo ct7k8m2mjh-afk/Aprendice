@@ -80,7 +80,7 @@ export function intervalo(base: number, ts: number, ag: Agenda = SEM_AGENDA): nu
 
 /* ============================================================ memória de cada questão */
 
-export interface Fila { etapa: number; vence: number; certeza: boolean }
+export interface Fila { etapa: number; vence: number }
 
 /** O que o site sabe da memória do aluno numa questão (refeito a partir das tentativas, nada guardado à parte). */
 export interface Memoria {
@@ -94,31 +94,31 @@ export interface Memoria {
   vence: number;
   /** está na revisão */
   fila: boolean;
-  /** o último erro foi com certeza (prioridade) */
-  certeza: boolean;
   /** vezes que errou depois de já ter acertado (esqueceu) */
   lapsos: number;
-  /** a última tentativa que contou foi fraca (erro, chute ou dica) */
+  /** a última tentativa que contou foi fraca (erro ou dica) */
   ultimaFraca: boolean;
   /** já saiu da revisão pelo critério de saída alguma vez desde o último erro */
   saiu: boolean;
 }
 
-export const fraca = (x: Tentativa) => !x.ok || x.conf === 'chute' || (x.dica || 0) > 0;
+/** Erro ou acerto com dica. A certeza ("Tenho certeza / Acho que é / Chutei") saiu da tela (dono, 02/12/2026): o campo
+ *  `conf` das tentativas antigas continua guardado e é lido sem erro, mas não pesa mais na revisão; toda resposta conta
+ *  como sem confiança informada. */
+export const fraca = (x: Tentativa) => !x.ok || (x.dica || 0) > 0;
 
 function passo(m: Memoria | null, x: Tentativa, ag: Agenda): Memoria {
   if (fraca(x)) {
-    const certeza = !x.ok && x.conf === 'certeza';
     const sabia = !!m && (m.acertos > 0 || m.saiu);
-    return { acertos: 0, S: certeza ? 0.5 : 1, ultima: x.ts, vence: emNDias(x.ts, 1), fila: true, certeza, lapsos: (m?.lapsos || 0) + (sabia ? 1 : 0), ultimaFraca: true, saiu: false };
+    return { acertos: 0, S: 1, ultima: x.ts, vence: emNDias(x.ts, 1), fila: true, lapsos: (m?.lapsos || 0) + (sabia ? 1 : 0), ultimaFraca: true, saiu: false };
   }
-  if (!m) return { acertos: 1, S: PASSOS_Q[1], ultima: x.ts, vence: emNDias(x.ts, intervalo(PASSOS_Q[1], x.ts, ag)), fila: false, certeza: false, lapsos: 0, ultimaFraca: false, saiu: false };
+  if (!m) return { acertos: 1, S: PASSOS_Q[1], ultima: x.ts, vence: emNDias(x.ts, intervalo(PASSOS_Q[1], x.ts, ag)), fila: false, lapsos: 0, ultimaFraca: false, saiu: false };
   if (x.ts < m.vence) return m; // antes da data: não conta
   const acertos = m.acertos + 1;
   const S = Math.min(400, Math.max(m.S * 2.5, ((x.ts - m.ultima) / DIA) * 2));
   const sai = m.fila && acertos >= SAIDA;
   const base = PASSOS_Q[Math.min(acertos, PASSOS_Q.length - 1)];
-  return { acertos, S, ultima: x.ts, vence: emNDias(x.ts, intervalo(base, x.ts, ag)), fila: m.fila && !sai, certeza: false, lapsos: m.lapsos, ultimaFraca: false, saiu: m.saiu || sai };
+  return { acertos, S, ultima: x.ts, vence: emNDias(x.ts, intervalo(base, x.ts, ag)), fila: m.fila && !sai, lapsos: m.lapsos, ultimaFraca: false, saiu: m.saiu || sai };
 }
 
 /** Regra antiga (até a v6): 1, 3, 7, 16, 35 dias; sai depois de 5 acertos na data. Usada só antes do corte `desde`. */
@@ -126,10 +126,10 @@ export function filaAntiga(eq: EstadoQuestao | undefined): Fila | null {
   if (!eq) return null;
   let est: Fila | null = null;
   for (const x of eq.tent) {
-    if (fraca(x)) est = { etapa: 0, vence: emNDias(x.ts, PASSOS_Q[0]), certeza: !x.ok && x.conf === 'certeza' };
+    if (fraca(x)) est = { etapa: 0, vence: emNDias(x.ts, PASSOS_Q[0]) };
     else if (est && x.ts >= est.vence) {
       const et: number = est.etapa + 1;
-      est = et >= PASSOS_Q.length ? null : { etapa: et, vence: emNDias(x.ts, PASSOS_Q[et]), certeza: false };
+      est = et >= PASSOS_Q.length ? null : { etapa: et, vence: emNDias(x.ts, PASSOS_Q[et]) };
     }
   }
   return est;
@@ -146,10 +146,10 @@ export function memoriaDe(eq: EstadoQuestao | undefined, ag: Agenda = SEM_AGENDA
     if (m && velha) {
       // na revisão pela regra antiga: a etapa vira os acertos espaçados e a data marcada não muda
       const sai = velha.etapa >= SAIDA;
-      m = { ...m, acertos: velha.etapa, vence: velha.vence, certeza: velha.certeza, fila: !sai, saiu: m.saiu || sai, S: Math.max(m.S, PASSOS_Q[velha.etapa]) };
+      m = { ...m, acertos: velha.etapa, vence: velha.vence, fila: !sai, saiu: m.saiu || sai, S: Math.max(m.S, PASSOS_Q[velha.etapa]) };
     } else if (m && m.fila) {
       // a regra antiga já tinha tirado a questão (5 acertos na data): continua fora
-      m = { ...m, fila: false, saiu: true, acertos: Math.max(m.acertos, SAIDA), certeza: false };
+      m = { ...m, fila: false, saiu: true, acertos: Math.max(m.acertos, SAIDA) };
     }
   }
   for (; k < eq.tent.length; k++) m = passo(m, eq.tent[k], ag);
@@ -158,7 +158,7 @@ export function memoriaDe(eq: EstadoQuestao | undefined, ag: Agenda = SEM_AGENDA
 
 export function filaDe(eq: EstadoQuestao | undefined, ag: Agenda = SEM_AGENDA): Fila | null {
   const m = memoriaDe(eq, ag);
-  return m && m.fila ? { etapa: m.acertos, vence: m.vence, certeza: m.certeza } : null;
+  return m && m.fila ? { etapa: m.acertos, vence: m.vence } : null;
 }
 
 /** Quanto o aluno ainda lembra num momento (0 a 1): R = e^(−t/S), t em dias desde a última vez que contou. */
@@ -176,7 +176,7 @@ export function projetaAte(m: Memoria, quando: number, ag: Agenda = SEM_AGENDA, 
   for (let k = 0; k < 12 && x.fila; k++) {
     const ts = Math.max(x.vence, agora);
     if (iniDia(ts) >= iniDia(quando)) break;
-    x = passo(x, { letra: 'A', ok: true, ts, seg: 0, conf: 'certeza' }, ag);
+    x = passo(x, { letra: 'A', ok: true, ts, seg: 0 }, ag);
   }
   return x;
 }

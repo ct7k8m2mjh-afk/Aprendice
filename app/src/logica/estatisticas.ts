@@ -55,8 +55,8 @@ export function cartoesAtivos(mc: MateriaCarregada, s: EstadoMateria) {
 export function questoesVencidas(mc: MateriaCarregada, s: EstadoMateria, ate = Date.now(), ag: Agenda = SEM_AGENDA): Questao[] {
   const l = mc.banco
     .map((q) => ({ q, f: filaDe(s.q[q.id], ag) }))
-    .map(({ q, f }) => ({ q, vence: f?.vence, certeza: !!f?.certeza }))
-    .filter((x): x is { q: Questao; vence: number; certeza: boolean } => x.vence !== undefined && x.vence <= ate);
+    .map(({ q, f }) => ({ q, vence: f?.vence }))
+    .filter((x): x is { q: Questao; vence: number } => x.vence !== undefined && x.vence <= ate);
   // questão retirada vencida: entra no lugar dela outra questão do mesmo conteúdo, da dificuldade mais próxima
   const usadas = new Set(l.map((x) => x.q.id));
   for (const r of mc.retiradas || []) {
@@ -66,10 +66,10 @@ export function questoesVencidas(mc: MateriaCarregada, s: EstadoMateria, ate = D
       .sort((a, b) => Math.abs(a.dif - r.dif) - Math.abs(b.dif - r.dif) || (s.q[a.id]?.tent.length || 0) - (s.q[b.id]?.tent.length || 0))[0];
     if (!q) continue;
     usadas.add(q.id);
-    l.push({ q, vence: f.vence, certeza: f.certeza });
+    l.push({ q, vence: f.vence });
   }
-  // pilar 3: o erro com certeza vem primeiro; depois a que venceu há mais tempo
-  return l.sort((a, b) => Number(b.certeza) - Number(a.certeza) || a.vence - b.vence).map((x) => x.q);
+  // a que venceu há mais tempo primeiro (a prioridade do "errou com certeza" saiu com a certeza, dono 02/12/2026)
+  return l.sort((a, b) => a.vence - b.vence).map((x) => x.q);
 }
 
 /** Progresso de uma escada: degraus distintos e quantos já foram acertados. */

@@ -13,6 +13,14 @@ const SELETOR_BLOCOS = ':scope > *, :scope > .pag-estreita > *';
 const PASSO = 48;
 const FOLGA_MIN = 8;
 
+/** Irmão anterior/seguinte que conta para a grade: pula o que está marcado `data-gt-fora` (fica fora do fluxo dos blocos,
+ * como o botão da região ao lado do título do conteúdo no celular, proposta 5 de 02/12/2026). */
+function irmao(el: Element, antes: boolean): HTMLElement | null {
+  let x = antes ? el.previousElementSibling : el.nextElementSibling;
+  while (x && x.hasAttribute('data-gt-fora')) x = antes ? x.previousElementSibling : x.nextElementSibling;
+  return x as HTMLElement | null;
+}
+
 const mexidos = new Map<HTMLElement, [string, string, string]>();
 const guarda = (el: HTMLElement) => { if (!mexidos.has(el)) mexidos.set(el, [el.style.marginTop, el.style.marginBottom, el.style.display]); };
 
@@ -83,7 +91,7 @@ function alinhaBlocos(cont: HTMLElement) {
   for (const f of Array.from(cont.querySelectorAll<HTMLElement>(SELETOR_BLOCOS))) alvos.add(f);
   for (const m of marcados) {
     alvos.add(m);
-    const prox = m.nextElementSibling as HTMLElement | null;
+    const prox = irmao(m, false);
     if (prox) alvos.add(prox);
   }
   // ordem do documento: cada ajuste só mexe no que vem depois
@@ -97,6 +105,9 @@ function alinhaBlocos(cont: HTMLElement) {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.display === 'contents' || cs.position === 'absolute' || cs.position === 'fixed' || cs.position === 'sticky') continue;
     if (el.matches(SELETOR_CENTRADO)) continue; // fica no meio dos vizinhos (centraFaixa), não na linha
+    // `data-gt-livre`: o bloco segue a margem do CSS, sem ir para a linha (tela do conteúdo no celular, proposta 5 de
+    // 02/12/2026: o "Começar" inteiro na primeira tela; o título continua na linha, e o resto vem em passos de 24 px dele)
+    if (el.hasAttribute('data-gt-livre')) continue;
     const pai = el.parentElement!;
     const pcs = getComputedStyle(pai);
     const fluxo = pcs.display === 'block' || pcs.display === 'flow-root' || pcs.display === 'list-item';
@@ -106,7 +117,7 @@ function alinhaBlocos(cont: HTMLElement) {
     const ehTexto = el.matches(SELETOR_TEXTO);
     const primeiro = el.firstElementChild;
     const comecaPorTitulo = el.matches(SELETOR_TITULO) || (!!primeiro && primeiro.matches(SELETOR_TITULO));
-    const temAnterior = !!el.previousElementSibling;
+    const temAnterior = !!irmao(el, true);
     const folgaMin = ehTexto || !temAnterior ? 0 : FOLGA_MIN;
     const passo = ehTexto || comecaPorTitulo ? PASSO : passoBloco;
     for (let volta = 0; volta < 3; volta++) {
@@ -114,7 +125,7 @@ function alinhaBlocos(cont: HTMLElement) {
       if (!r.height) break;
       const resto = (((r.top - origem) % passo) + passo) % passo;
       if (resto < 0.5 || resto > passo - 0.5) break;
-      const ant = el.previousElementSibling as HTMLElement | null;
+      const ant = irmao(el, true);
       const base = ant ? fundoVisual(ant) - (baixoSobra.get(ant) ?? 0) : pai.getBoundingClientRect().top + parseFloat(pcs.paddingTop) + parseFloat(pcs.borderTopWidth);
       const folga = r.top - base;
       const delta = folga - resto >= folgaMin - 0.5 && (ehTexto || comecaPorTitulo || resto < passo - resto) ? -resto : passo - resto;

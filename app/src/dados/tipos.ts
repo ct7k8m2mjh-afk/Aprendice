@@ -70,6 +70,12 @@ export interface Questao {
   uf?: string;
 }
 
+/** Questão elaborada pelo Aprendice (princípio 1): identificada como "Questão Aprendice" e sem fonte, crédito ou link de
+ *  origem na tela, de onde quer que tenha saído o conteúdo (dono, 02/12/2026). Os dados de origem ficam guardados. */
+export function ehQuestaoAprendice(q: Partial<Pick<Questao, 'origem' | 'escola'>>): boolean {
+  return q.origem === 'site' || /^quest[aã]o aprendice$/i.test((q.escola || '').trim());
+}
+
 /** Número da questão para mostrar ao aluno: o do caderno oficial quando a prova renumera cadernos; senão o da prova. */
 export function numeroQuestao(q: Pick<Questao, 'n' | 'nq'>): string { return q.nq || q.n; }
 

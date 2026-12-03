@@ -7,7 +7,7 @@ import { pegaEstado, useMateriaEstado } from '../estado/loja';
 import { progressoEscada } from '../logica/estatisticas';
 import { NIVEIS, desempenhoPorNivel, feedbackNiveis, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
 import { agendaDe, filaDe, emDias } from '../logica/revisao';
-import { Barra, Carregando, cap, plural, useTitulo } from '../ui/comum';
+import { Barra, Carregando, cap, plural, useCelular, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
 import { CartaoTeoriaView } from './Tema';
 import { CabMateria, FaixaTemas } from './Materia';
@@ -15,7 +15,7 @@ import type { MateriaId } from '../dados/tipos';
 import { textoDegrau } from '../logica/escada';
 import { useResumos } from '../dados/revisao';
 import { ResumoSubtemaView } from '../ui/revisao/ResumoSubtema';
-import { AvisoRegiao, FiltroRegiaoChips, useRegiao } from '../ui/FiltroRegiao';
+import { AvisoRegiao, FiltroRegiaoBotao, FiltroRegiaoChips, useRegiao } from '../ui/FiltroRegiao';
 import { filtraRegiao, passa } from '../logica/regiao';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
 import type { Questao } from '../dados/tipos';
@@ -48,6 +48,7 @@ export function Escada() {
   const ag = agendaDe(pegaEstado());
   const [teoria, setTeoria] = useState(false);
   const rg = useRegiao();
+  const cel = useCelular(); // celular: a região é um botão só (proposta 5)
   const resumos = useResumos(m); // comando 35: resumo curto do conteúdo
   const mod = mc?.conteudo.modulos.find((x) => x.id === sub.split('.')[0]);
   const conteudo = mod?.subs.find((x) => x.id === sub);
@@ -79,7 +80,7 @@ export function Escada() {
   const indisp = (mc.indispPorSub?.get(sub) || []).filter((q) => fr.reserva || passa(q, rg.conj));
 
   return (
-    <div className={`conteudo m-${m}`}>
+    <div className={`conteudo tela-conteudo m-${m}`}>
       <CabMateria m={m} nome={infoMateria(m)?.nome || ''} titulo={false} />
       <FaixaTemas mc={mc} s={s} atual={mod.id} compacta />
       <div className="pag-estreita">
@@ -87,14 +88,20 @@ export function Escada() {
         <Link to={`/m/${m}`}>{infoMateria(m)?.nome}</Link><Icone nome="direita" tam={14} />
         <Link to={`/m/${m}/tema/${mod.id}`}>{mod.nome}</Link><Icone nome="direita" tam={14} /><span aria-current="page">{cap(conteudo.nome)}</span>
       </nav>
-      <div className="tema-cab">
+      {/* celular: título longo (mais de 3 linhas ao lado do botão) fica com a largura toda, e o botão desce para baixo dele */}
+      <div className={'tema-cab' + (cel && conteudo.nome.length > 26 ? ' tit-longo' : '')}>
         <h1>{cap(conteudo!.nome)}</h1>
-        <p className="sub num">{plural(l.length, 'questão real', 'questões reais')} · do básico ao avançado</p>
+        {/* celular (proposta 5, aprovada pelo dono em 02/12/2026): a região vira um botão só, ao lado do título, que abre a
+            lista das mesmas opções; no computador nada muda (os chips logo abaixo) */}
+        {cel && <FiltroRegiaoBotao />}
+        <p className="sub num" data-gt-livre={cel ? '' : undefined}>{plural(l.length, 'questão real', 'questões reais')} · do básico ao avançado</p>
       </div>
-      <FiltroRegiaoChips />
-      <AvisoRegiao f={fr} />
+      {!cel && <FiltroRegiaoChips />}
+      <AvisoRegiao f={fr} livre={cel} />
 
-      <div className="escada-acao folha">
+      {/* no celular a frase, o aviso e este cartão vêm logo abaixo do título, sem ir para a linha da grade: o "Começar"
+          aparece inteiro na primeira tela (proposta 5; estilo/telas.css) */}
+      <div className="escada-acao folha" data-gt-livre={cel ? '' : undefined}>
         <div style={{ flex: 1 }}>
           <b>Treine sua evolução</b>
           <p className="fraco" style={{ fontSize: 14, margin: '2px 0 8px' }}>Do básico ao avançado: você identifica em que nível tem mais dificuldade.</p>

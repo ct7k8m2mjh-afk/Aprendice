@@ -14,7 +14,7 @@ import { TreinoMisto } from './telas/TreinoMisto';
 import { Flashcards } from './telas/Flashcards';
 import { NovaPorVisita } from './ui/novaPorVisita';
 import { Simulados } from './telas/Simulados';
-import { SimuladoExec, SimuladoNovo, SimuladoConteudo } from './telas/SimuladoExec';
+import { SimuladoExec, SimuladoNovo, SimuladoConteudo, SimuladoRefazer } from './telas/SimuladoExec';
 import { SimuladoResultado } from './telas/SimuladoResultado';
 import { NumeroDaProva } from './logica/numeroProva';
 import { Revisao } from './telas/Revisao';
@@ -77,6 +77,7 @@ function Rotas() {
         <Route path="/simulados" element={<Simulados />} />
         <Route path="/simulados/prova/:chave" element={<SimuladoNovo />} />
         <Route path="/simulados/conteudo" element={<SimuladoConteudo />} />
+        <Route path="/simulados/refazer/:ts" element={<SimuladoRefazer />} />
         {/* número da questão da prova só no simulado (decisão d03 do dono, 02/12/2026; logica/numeroProva.ts) */}
         <Route path="/simulado/agora" element={<NumeroDaProva.Provider value={true}><SimuladoExec /></NumeroDaProva.Provider>} />
         <Route path="/simulado/resultado/:ts" element={<NumeroDaProva.Provider value={true}><SimuladoResultado /></NumeroDaProva.Provider>} />

@@ -3,7 +3,10 @@
  * região>" e, logo abaixo, a frase com a região das provas dele e o "Trocar", que abre o seletor da região das minhas
  * provas. O filtro escolhido vale para o site inteiro (pref.filtroRegiao): Escada, tema, treinos e revisão.
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type React from 'react';
+import { cap } from './comum';
+import { Icone } from './Icone';
 import { CATALOGO } from '../dados/provas';
 import { atualiza, useEstado } from '../estado/loja';
 import {
@@ -97,17 +100,94 @@ export function SeletorMinhaRegiao({ aoMudou, semTitulo }: { aoMudou?: () => voi
 /** Aviso discreto quando a região tem poucas (ou nenhuma) questões aqui, com "ver de outras regiões". */
 /** `semNumero`: no tema (e na matéria) a quantidade de questões não aparece (CLAUDE.md: "Quantidade de questões aparece só
  *  nos conteúdos"; revisão de 20/11/2026, matérias 1): "Poucas questões … neste tema" e "Ver de outras regiões". */
-export function AvisoRegiao({ f, onde = 'neste conteúdo', aoVerOutras, semNumero }: { f: Pick<Filtrado<unknown>, 'daRegiao' | 'total' | 'reserva' | 'poucas'> & { subsReserva?: number }; onde?: string; aoVerOutras?: () => void; semNumero?: boolean }) {
+export function AvisoRegiao({ f, onde = 'neste conteúdo', aoVerOutras, semNumero, livre }: { f: Pick<Filtrado<unknown>, 'daRegiao' | 'total' | 'reserva' | 'poucas'> & { subsReserva?: number }; onde?: string; aoVerOutras?: () => void; semNumero?: boolean; /** fora do alinhamento da grade (ui/gradeTexto.ts: data-gt-livre) */ livre?: boolean }) {
   const r = useRegiao();
   if (!r.conj || (!f.reserva && !f.poucas)) return null;
   const nome = deFiltro(r.filtro, r.minhas);
   const ver = () => { defineFiltroRegiao('todas'); aoVerOutras?.(); };
   return (
-    <p className="fr-aviso" role="status">
+    <p className="fr-aviso" role="status" data-gt-livre={livre ? '' : undefined}>
       <span>{f.reserva
         ? <>Ainda não há questões {nome} {onde}. Mostrando as de todas as regiões.</>
         : <>{semNumero ? 'Poucas questões' : <>Só {f.daRegiao === 1 ? '1 questão' : `${f.daRegiao} questões`}</>} {nome} {onde}.{f.subsReserva ? ' Nos conteúdos sem nenhuma, você pratica com as de outras regiões.' : ''}</>}</span>
       {!f.reserva && <button className="link-sec" onClick={ver}>Ver de outras regiões{semNumero ? '' : ` (${f.total - f.daRegiao})`}</button>}
     </p>
+  );
+}
+
+/** Celular (proposta 5, aprovada pelo dono em 02/12/2026): na tela do conteúdo, a fileira de chips vira um botão só,
+ *  "Região: <escolhida> ▾", que abre a lista com as mesmas opções (e a frase da região do aluno com o "Trocar").
+ *  Lista acessível: aria-expanded no botão, setas/Home/End para andar, Enter ou espaço para escolher; Esc, toque fora e
+ *  o foco saindo (Tab) fecham. No computador o botão não aparece (estilo/telas.css); lá continuam os chips. */
+export function FiltroRegiaoBotao({ aoMudar }: { aoMudar?: (f: FiltroRegiao) => void }) {
+  const r = useRegiao();
+  const [aberto, setAberto] = useState(false);
+  const [trocar, setTrocar] = useState(false);
+  const raiz = useRef<HTMLDivElement>(null);
+  const botao = useRef<HTMLButtonElement>(null);
+  const lista = useRef<HTMLDivElement>(null);
+  const opcoes: { f: FiltroRegiao; nome: string; nota?: string }[] = [
+    { f: 'minha', nome: 'Minha região', nota: r.minhas.length ? cap(descreveFiltro('minha', r.minhas)) : undefined },
+    { f: 'todas', nome: 'Todas as regiões' },
+    ...REGIOES_PRATICA.map((x) => ({ f: x.id as FiltroRegiao, nome: x.curto })),
+  ];
+  const rotulo = r.filtro === 'todas' ? 'Todas' : r.filtro === 'minha' ? cap(descreveFiltro('minha', r.minhas)) : nomeRegiao(r.filtro);
+  const fecha = (foco = true) => { setAberto(false); setTrocar(false); if (foco) botao.current?.focus(); };
+  const escolhe = (f: FiltroRegiao) => { if (f !== r.filtro) { defineFiltroRegiao(f); aoMudar?.(f); } fecha(); };
+  const itens = () => Array.from(lista.current?.querySelectorAll<HTMLElement>('[role="option"]') || []);
+  useEffect(() => {
+    if (!aberto) return;
+    // a lista rola por dentro e termina antes da barra de abas de baixo (fixa no celular)
+    const pop = lista.current?.parentElement;
+    if (pop) {
+      const abas = document.querySelector<HTMLElement>('nav.tabs');
+      const limite = abas && getComputedStyle(abas).position === 'fixed' ? abas.getBoundingClientRect().top : innerHeight;
+      pop.style.maxHeight = `${Math.max(220, Math.floor(limite - pop.getBoundingClientRect().top - 8))}px`;
+    }
+    (itens().find((x) => x.getAttribute('aria-selected') === 'true') || itens()[0])?.focus();
+    const fora = (ev: PointerEvent) => { if (!raiz.current?.contains(ev.target as Node)) fecha(false); };
+    const esc = (ev: KeyboardEvent) => { if (ev.key === 'Escape') { ev.preventDefault(); fecha(); } };
+    document.addEventListener('pointerdown', fora);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', fora); document.removeEventListener('keydown', esc); };
+  }, [aberto]); // eslint-disable-line react-hooks/exhaustive-deps
+  const teclas = (ev: React.KeyboardEvent) => {
+    const l = itens();
+    const i = l.indexOf(document.activeElement as HTMLElement);
+    const vai = (k: number) => { ev.preventDefault(); l[(k + l.length) % l.length]?.focus(); };
+    if (ev.key === 'ArrowDown') vai(i + 1);
+    else if (ev.key === 'ArrowUp') vai(i < 0 ? l.length - 1 : i - 1);
+    else if (ev.key === 'Home') vai(0);
+    else if (ev.key === 'End') vai(l.length - 1);
+  };
+  const abreComTecla = (ev: React.KeyboardEvent) => {
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); setAberto(true); }
+  };
+  return (
+    <div className="rg-menu" data-gt-fora="" ref={raiz} onBlur={(ev) => { if (aberto && !raiz.current?.contains(ev.relatedTarget as Node | null)) fecha(false); }}>
+      <button ref={botao} type="button" className="chip rg-bt" aria-haspopup="listbox" aria-expanded={aberto} aria-controls="rg-lista"
+        aria-label={`Região das questões: ${rotulo}`} onClick={() => (aberto ? fecha() : setAberto(true))} onKeyDown={abreComTecla}>
+        Região: <b>{rotulo}</b><Icone nome={aberto ? 'cima' : 'baixo'} tam={16} />
+      </button>
+      {aberto && (
+        <div className="rg-pop">
+          <div id="rg-lista" ref={lista} className="rg-lista" role="listbox" aria-label="Questões de qual região" onKeyDown={teclas}>
+            {opcoes.map((o) => (
+              <button key={o.f} type="button" role="option" aria-selected={r.filtro === o.f} tabIndex={-1} className="rg-op" onClick={() => escolhe(o.f)}>
+                <span className="rg-op-txt">{o.nome}{o.nota && <small>{o.nota}</small>}</span>
+                {r.filtro === o.f && <Icone nome="check" tam={16} />}
+              </button>
+            ))}
+          </div>
+          <p className="rg-frase">
+            <span>{r.minhas.length
+              ? <>Minha região: <b>{descreveFiltro('minha', r.minhas)}</b>{r.automatica ? ', pelas suas provas-alvo' : ''}.</>
+              : <>Escolha suas provas-alvo ou sua região para praticar com as provas que você vai prestar.</>}</span>
+            <button type="button" className="link-sec fr-trocar" aria-expanded={trocar} onClick={() => setTrocar(!trocar)}>{trocar ? 'Fechar' : 'Trocar'}</button>
+          </p>
+          {trocar && <SeletorMinhaRegiao semTitulo aoMudou={() => aoMudar?.('minha')} />}
+        </div>
+      )}
+    </div>
   );
 }

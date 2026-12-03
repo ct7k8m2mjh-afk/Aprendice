@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B06.5 (lote 1 fechado; lotes 2 e 3 com o corretor; lote 4 com o aluno leigo), B06.6 em diante (B06.1 a B06.4 feitos; correção de tela pedida pela coordenação em todo B06 em curso; tema B05 completo; críticos de tela B01–B05 feitos; correção em massa de vocabulário em B06 em curso, VOCAB-B06.md). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B06.6 (lote 1 na tentativa 2 do leigo; lote 2 com o leigo; lote 3 com o professor), B07 em diante (B06.1 a B06.5 feitos; correção de tela pedida pela coordenação em todo B06 em curso; tema B05 completo; críticos de tela B01–B05 feitos; correção em massa de vocabulário em B06 em curso, VOCAB-B06.md). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -45,6 +45,7 @@ CONTINUAR DE: B06.5 (lote 1 fechado; lotes 2 e 3 com o corretor; lote 4 com o al
 | B06.2 | 19 | 2 | 87 (+ vocabulário e cruzamento em massa) | 0/47 | P76e0b713 (dado ausente; coordenação) | 9 / 9 (+1 coordenação) |
 | B06.3 | 36 | 3 | 129 (+ ajustes do professor novo) | 4/93 | P3d76abc5 (enunciado × heredograma; coordenação) | 25 / 11 (5 só na prova sonnet: leigo-limite) |
 | B06.4 | 46 | 4 | 196 (+ ajustes do professor novo) | 4/115 | Pde86fe80 (polêmica; coordenação) | 19 / 26 (+1 sem acerto: Pde86fe80; Pb9fc3ed1 e P230a9077 só na prova sonnet) |
+| B06.5 | 49 | 4 | 116 (+ ajustes do professor novo) | 1/123 | — | 38 / 11 (Pe26c7507, P0522e8a1, P18445047, Pf820a8e1, P9a5a149d só na prova sonnet: leigo-limite) |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
@@ -79,6 +80,7 @@ CONTINUAR DE: B06.5 (lote 1 fechado; lotes 2 e 3 com o corretor; lote 4 com o al
 - Pde86fe80 (B06.4, gabarito E): dois professores, cada um sozinho, marcaram B. A afirmativa I chama o ABO de "dois pares de genes", mas ele é um gene só, com três alelos. Pelo registro da prova, o gabarito é definitivo e a questão não foi anulada; não achei errata (o PDF oficial e os cursinhos estão bloqueados na rede desta sessão). A resolução explica como a banca leu a I. O aluno leigo não acertou após 3 tentativas. Avaliar anulação.
 - Leigo-limite B06.4 (02/12): Pb9fc3ed1 e P230a9077. O haiku não acertou após 3 tentativas; a prova sonnet acertou as duas só com a resolução.
 - Correção de tela de B06 pedida pela coordenação (02/12): 70 correções em 38 questões (resultado repetido 11, "fração = número" 4, quadro repetido 20, seta para parte do resultado 21); o professor novo aprovou as 70. Falta tirar a seta usada como "logo" em P2d0f169a (B06.1) e Pc62c40f0 (B06.6).
+- Leigo-limite B06.5 (03/12): Pe26c7507, P0522e8a1, P18445047, Pf820a8e1, P9a5a149d — haiku sem acerto após 3 tentativas; a prova sonnet acertou as 5 só com a resolução.
 
 ## Texto da questão para a coordenação (DADO)
 - DADO P40d9ac92 (B06.4): "f" solto no fim da alternativa D ("…genótipo Aa f"); pelo print termina em "Aa".

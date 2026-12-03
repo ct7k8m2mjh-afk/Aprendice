@@ -2195,7 +2195,7 @@
     {
      "faz": "Total das diárias",
      "conta": "d · n",
-     "porque": "n diárias ao preço d cada.",
+     "porque": "n diárias ao preço d cada: d · n, escrito dn.",
      "tipo": "localizar"
     },
     {
@@ -2207,8 +2207,8 @@
     {
      "faz": "Taxa de serviço",
      "conta": "s · (d · n) = dns",
-     "porque": "“Percentual s calculado sobre o valor pago pelo total das diárias”.",
-     "tipo": "aplicar"
+     "porque": "Percentual de um valor é o percentual vezes o valor: a taxa s sobre o total das diárias é s · dn, com s em forma decimal (10% = 0,1). dns quer dizer d · n · s.",
+     "tipo": "calcular"
     },
     {
      "faz": "Some",
@@ -2225,7 +2225,7 @@
     "D": "dns + L cobra só a taxa de serviço e a limpeza: falta o valor das próprias diárias, dn.",
     "E": "dn + L + s soma o percentual s como se fosse um valor em reais. Percentual tem de multiplicar a base: s · dn."
    },
-   "armadilha": "Somar s direto; percentual só vira reais quando multiplica o valor sobre o qual incide.",
+   "armadilha": "Somar o s direto, como se fosse reais, dá P = dn + L + s (alternativa E); o percentual só vira reais multiplicando o total das diárias: dns.",
    "alerta": "",
    "essencial": {
     "pede": "a expressão do preço para n diárias",
@@ -2279,7 +2279,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote04"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P214d3e11": {
   "n": 144,
@@ -2941,37 +2944,43 @@
     {
      "faz": "Custo de A em 4 anos",
      "conta": "180 + 4 × 60 = 420 mil reais",
-     "porque": "Construção mais quatro anos de manutenção.",
+     "porque": "Construção (180 mil) mais 60 mil de manutenção por ano, durante 4 anos.",
      "tipo": "calcular"
     },
     {
      "faz": "Custo de A por usuário",
-     "conta": "420 ÷ 100 = 4,2 mil reais",
+     "conta": "420/100 = 4,2 mil reais",
      "porque": "A atende 100 usuários.",
      "tipo": "calcular"
     },
     {
-     "faz": "Custo de B em 4 anos e por usuário",
-     "conta": "120 + 4 × 16 = 184 mil reais · 184 ÷ 80 = 2,3 mil reais",
+     "faz": "Custo de B em 4 anos",
+     "conta": "120 + 4 × 16 = 184 mil reais",
+     "porque": "Construção (120 mil) mais 16 mil de manutenção por ano, durante 4 anos.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Custo de B por usuário",
+     "conta": "184/80 = 2,3 mil reais",
      "porque": "B atende 80 usuários.",
      "tipo": "calcular"
     },
     {
-     "faz": "Subtraia",
+     "faz": "Subtraia o custo de B do de A",
      "conta": "4,2 − 2,3 = 1,9 mil reais",
-     "porque": "Economia por usuário com o tipo B.",
+     "porque": "Economia é o que se deixa de gastar: custo por usuário de A menos o de B. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B: A custa 4,2 mil reais por usuário e B, 2,3 mil; a economia é de 1,90 mil reais por usuário.",
    "checagem": "Confira as unidades: tudo em mil reais. 4,2 − 2,3 = 1,9, isto é, R$ 1 900,00 por usuário.",
    "erradas": {
-    "A": "1,31 sai de dividir a diferença dos custos totais (236) pela soma dos usuários (180). Cada custo se divide pelos seus próprios usuários.",
-    "C": "2,30 é o custo por usuário do laboratório B (184 ÷ 80), não a economia. Falta subtrair esse valor de 4,2.",
-    "D": "2,36 sai de subtrair os custos totais (420 − 184 = 236) e dividir por 100. Os laboratórios têm números de usuários diferentes: divida cada um antes.",
-    "E": "2,95 sai de subtrair os custos totais (236) e dividir por 80. Cada custo tem de ser dividido pelos seus próprios usuários: 420 ÷ 100 e 184 ÷ 80."
+    "A": "1,31 sai de dividir a diferença dos custos totais pela soma dos usuários: 236/180 ≈ 1,31. Cada custo se divide pelos seus próprios usuários.",
+    "C": "2,30 é o custo por usuário do laboratório B (184/80), não a economia. Falta subtrair esse valor de 4,2.",
+    "D": "2,36 sai de subtrair os custos totais e dividir por 100: (420 − 184)/100 = 2,36. Os laboratórios têm números de usuários diferentes: divida cada um antes.",
+    "E": "2,95 sai de subtrair os custos totais e dividir por 80: 236/80 = 2,95. Cada custo tem de ser dividido pelos seus próprios usuários: 420/100 e 184/80."
    },
-   "armadilha": "Subtrair os custos totais e só depois dividir; os dois laboratórios não atendem o mesmo número de usuários.",
+   "armadilha": "Subtrair os custos totais (420 − 184 = 236) e só depois dividir por 100 dá 2,36 (alternativa D): os laboratórios têm números de usuários diferentes, então divida cada custo pelos seus usuários antes de subtrair.",
    "alerta": "",
    "essencial": {
     "pede": "a economia por usuário, em 4 anos, com o laboratório B",
@@ -3029,7 +3038,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote04"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P70a8d233": {
   "n": 146,

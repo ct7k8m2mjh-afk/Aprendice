@@ -78,7 +78,6 @@
 .q-meta { position: relative; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 36px; margin: 0; font-size: 14px; }
 .q-meta .etq { padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 500; background: color-mix(in srgb, var(--tinta) 7%, transparent); color: var(--tinta); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .q-meta .etq.cor { background: var(--sv); color: var(--t-texto); }
-.q-meta .q-fonte b { font-weight: 500; color: inherit; }
 .q-meta-acao { margin-left: auto; flex: none; display: flex; }
 /* simulado de prova inteira: topo da questão (dono, 27/11/2026, "forma A"): número num quadradinho na cor da matéria;
    ao lado "Matéria · tema" (13px, lapis; matéria 600 na cor) e o conteúdo (15px 600, tinta). Nome inteiro, quebra de
@@ -112,9 +111,6 @@
 @media (max-width: 700px) {
   .q-cartao { --qc: 14px; border-radius: 16px; }
   .q-meta { padding-right: 40px; }
-  /* a fonte (prova, ano, número) fica no topo também no celular (revisão de 19/11/2026, questão 14; aprovado pelo dono em
-     20/11): numa linha própria, quebrando em vez de cortar */
-  .q-meta .etq.q-fonte { display: block; flex: 0 1 auto; max-width: 100%; white-space: normal; order: 5; }
   .q-meta .etq { white-space: nowrap; min-width: 0; }
   .q-meta .etq.cor { flex: none; }
   .q-meta-acao { position: absolute; right: -4px; top: -4px; }
@@ -129,10 +125,20 @@
 .q-print-pe { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px 8px; border-top: 1px dashed #DAD5C8; background: #FBFAF7; font-weight: 600; font-size: 13px; letter-spacing: .02em; color: #5F5B50; }
 .q-print .q-amplia { position: static; opacity: 1; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid #DAD5C8; border-radius: 999px; background: #F1EEE6; color: #3E3A31; font: inherit; }
 .q-print .q-amplia:hover { background: #E9E5DA; }
-.q-print-fonte { display: inline-flex; align-items: center; gap: 5px; min-width: 0; color: inherit; text-decoration: none; white-space: nowrap; }
+/* a linha única da fonte (dono, 02/12/2026): no pé do print, ou logo embaixo da questão quando ela é só de texto */
+.q-print-fonte { display: inline-flex; align-items: center; gap: 4px; min-width: 0; color: inherit; white-space: nowrap; }
+.q-print-fonte .q-lf-r { flex: none; font-weight: 500; }
+.q-print-fonte .q-lf-prova { display: inline-flex; align-items: center; gap: 5px; min-width: 0; color: inherit; text-decoration: none; }
 /* o nome corta com reticências por dentro; o link fica sem "overflow" para a área de toque de 44 px não ser cortada (N8) */
 .q-print-fonte .q-pf-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.q-print-fonte:hover { color: #3E3A31; text-decoration: underline; }
+.q-print-fonte .q-lf-cur { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.q-print-fonte a.q-lf-prova:hover { color: #3E3A31; text-decoration: underline; }
+.q-fonte-linha { margin: 12px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--fraco); }
+.q-fonte-linha .q-lf-prova { display: inline-flex; align-items: center; gap: 4px; color: var(--lapis); }
+.q-fonte-linha a.q-lf-prova { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--lapis) 45%, transparent); text-underline-offset: 3px; }
+.q-fonte-linha a.q-lf-prova:hover { color: var(--tinta); }
+/* embaixo das alternativas em texto: fecha o cartão, com o respiro do pé */
+.q-resp.com-texto + .q-fonte-linha { margin: 0 0 16px; padding-top: 10px; border-top: 1px solid var(--linha); }
 .q-ver-txt { align-self: flex-start; margin-left: max(0px, (100% - var(--q-pw, 100%)) / 2); }
 .q-enun > .q-transcricao { margin-top: 14px; }
 @media (max-width: 700px) { .q-print { margin-top: 12px; } }
@@ -140,7 +146,7 @@
 /* resposta: letras numa linha e ações embaixo, presas ao pé da tela dentro do cartão */
 .q-resp { position: sticky; bottom: var(--tabs-h, 0px); z-index: 5; margin: 14px calc(-1 * var(--qc)) 0; padding: 10px calc(var(--qc) + max(0px, (100% - max(var(--q-pw, 100%), var(--q-resp-min, 0px))) / 2)) 14px; background: var(--folha); border-radius: 0 0 17px 17px; }
 .q-resp.com-texto { position: static; }
-/* computador: a resposta não encolhe junto com um print estreito; com 760px, letras numa linha e certeza + ações na outra (dono, 27/11/2026) */
+/* computador: a resposta não encolhe junto com um print estreito; com 760px, letras numa linha e ações na outra (dono, 27/11/2026) */
 @media (min-width: 1101px) { .q-cartao { --q-resp-min: 760px; } }
 /* a correção ao lado só existe no computador com a resposta ao lado; senão fica embaixo do cartão */
 .q-correcao-lado { display: none; }
@@ -168,11 +174,9 @@
   .q-lado-a-lado .q-bolhas::before { display: block; margin: 0 0 10px; }
   .q-lado-a-lado .q-bolhas .alts:not(.com-texto) { gap: 8px; }
   .q-lado-a-lado .q-resp .q-acoes { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; margin-top: 16px; }
-  .q-lado-a-lado .q-resp .q-acoes > .certeza { grid-column: 1 / -1; height: auto; flex-wrap: wrap; justify-content: space-between; }
-  .q-lado-a-lado .q-resp .q-acoes > .certeza > span { flex: 1 1 100%; padding: 4px 6px 2px; }
   .q-lado-a-lado .q-resp .q-acoes > .btn.fantasma { grid-column: 1 / -1; justify-self: start; }
   .q-lado-a-lado .q-resp .q-acoes > .btn-conf { margin-left: 0; min-width: 0; width: 100%; }
-  .q-lado-a-lado .q-resp .q-acoes > .btn-conf:first-child, .q-lado-a-lado .q-resp .q-acoes > .certeza + .btn-conf { grid-column: 1 / -1; }
+  .q-lado-a-lado .q-resp .q-acoes > .btn-conf:first-child { grid-column: 1 / -1; }
 }
 /* questão indisponível (dono, 19/11/2026): o mesmo pé, rótulo "Questão indisponível" e uma linha no lugar das letras */
 .q-resp.q-indisp { --q-pw: 100%; } /* começa no mesmo x da caixa normal, não no do print estreito */
@@ -203,11 +207,6 @@
 .q-bolhas .alts:not(.com-texto) .alt.certa::after { content: 'Correta'; }
 .q-bolhas .alts:not(.com-texto) .alt.errada::after { content: 'Sua'; }
 .q-resp .q-acoes { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.q-resp .certeza { margin: 0; display: inline-flex; align-items: center; flex-wrap: nowrap; gap: 2px; height: 36px; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--tinta) 7%, transparent); font-size: 14px; }
-.q-resp .certeza > span { padding: 0 4px 0 3px; font-size: 13px; color: var(--lapis); white-space: nowrap; }
-.q-resp .certeza .chip { height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--lapis); font-weight: 500; font-size: 14px; white-space: nowrap; }
-.q-resp .certeza .chip:hover { color: var(--tinta); }
-.q-resp .certeza .chip[aria-checked='true'] { background: var(--folha); color: var(--tinta); box-shadow: 0 1px 2px rgba(0, 0, 0, .2), inset 0 0 0 1.5px color-mix(in srgb, var(--c) 60%, transparent); }
 .q-dica { display: inline-flex; align-items: center; gap: 6px; padding: 10px; border: 0; border-radius: 10px; background: transparent; color: var(--lapis); font-weight: 500; font-size: 15px; }
 .q-dica .ic { width: 17px; height: 17px; color: var(--aviso); }
 .q-dica:hover:not([disabled]) { background: color-mix(in srgb, var(--tinta) 7%, transparent); color: var(--tinta); }
@@ -229,11 +228,8 @@
   .q-resp.com-texto .q-bolhas::before { display: block; }
   .q-resp.q-indisp .q-bolhas { display: block; } /* indisponível: o rótulo fica, em cima da linha */
   .q-resp.q-indisp .q-bolhas::before { display: block; margin: 0 0 4px; }
-  .q-resp .certeza { order: -1; flex: 1 1 100%; justify-content: space-between; }
-  .q-resp .certeza .chip { flex: 1; min-width: 0; padding: 0 6px; }
   .q-resp .q-acoes .btn-conf { flex: 1 1 auto; min-width: 0; }
 }
-@media (max-width: 420px) { .q-resp .certeza > span { display: none; } }
 /* celular com a barra de abas: a faixa presa fica acima dela */
 @media (max-width: 640px) { .casca:not(.foco) { --tabs-h: calc(65px + env(safe-area-inset-bottom)); } .casca:not(.foco) .q-resp:not(.com-texto) { padding-bottom: 10px; } }
 
@@ -618,14 +614,13 @@
 /* alvo de toque de 44 × 44 px no celular (revisão de 19/11/2026, item 13; WCAG 2.5.5): o desenho fica igual, uma área
    invisível centrada em cada controle pequeno recebe o toque; listas ganham altura mínima */
 @media (pointer: coarse), (max-width: 700px) {
-  .q-volta, .q-pausa, .q-tela, .q-marca, .q-ant, .q-print .q-amplia, .q-print-fonte, .q-ver-txt, .q-resp .certeza .chip, .q-dica, .ra-bt, .ra-link, .q-orig, .q-abas button { position: relative; }
-  .q-volta::before, .q-pausa::before, .q-tela::before, .q-marca::before, .q-ant::before, .q-amplia::before, .q-print-fonte::before, .q-ver-txt::before,
-  .q-resp .certeza .chip::before, .q-dica::before, .ra-bt::before, .ra-link::before, .q-orig::before {
+  .q-volta, .q-pausa, .q-tela, .q-marca, .q-ant, .q-print .q-amplia, .q-lf-prova, .q-ver-txt, .q-dica, .ra-bt, .ra-link, .q-orig, .q-abas button { position: relative; }
+  .q-volta::before, .q-pausa::before, .q-tela::before, .q-marca::before, .q-ant::before, .q-amplia::before, .q-lf-prova::before, .q-ver-txt::before,
+  .q-dica::before, .ra-bt::before, .ra-link::before, .q-orig::before {
     content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
   /* conteúdos relacionados: lista compacta (d13); cada linha com 28 px ou mais de toque (WCAG 2.5.8: 24 px) */
-  /* revisão de 20/11/2026, N8: a área dos chips de certeza fica por cima da linha de baixo; o pé do print tem a altura do
+  /* revisão de 20/11/2026, N8: o pé do print tem a altura do
      toque (o link da fonte não cai fora do quadro); Pausar e Tela cheia com 44 px entre os centros */
-  .q-resp .certeza .chip::before { z-index: 1; }
   .q-print-pe { min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
   .q-pausa + .q-tela { margin-left: 2px; }
   .q-abas button { min-height: 44px; }
@@ -634,8 +629,6 @@
   .questao-tela.simulado .q-barra .q-volta::before { z-index: 1; }
   .questao-tela.simulado .q-barra .folha-btn + .crono { margin-left: 3px; }
 }
-/* etiqueta da fonte: texto corrido (o "gap" da etiqueta somava ao espaço entre o nome e o " · ", item 16 da revisão de 19/11/2026) */
-@media (min-width: 701px) { .q-meta .etq.q-fonte { display: inline-block; } } /* até 700 px ela fica escondida (item 14, decisão do dono) */
 
 /* menu com "Outras matérias" aberta numa tela baixa (1440 × 900; revisão de 19/11/2026, casca 35): os itens ficam com
    34 px e os respiros do logo e do grupo diminuem, para Configurações, a meta, a onda e o pontilhado caberem na tela */
@@ -657,3 +650,53 @@
 .q-cab-txt { flex: 1; }
 .q-cab-l1, .q-cab-l2 { min-width: 0; overflow-wrap: anywhere; }
 @media (min-width: 901px) { .questao-tela.simulado .q-barq .n { max-width: 45%; } }
+
+/* ---------- lista de provas dos simulados com busca e agrupada por instituição (proposta 4, aprovada pelo dono em
+   02/12/2026): busca no alto da folha; cada instituição é uma linha que abre e mostra os anos e as fases ---------- */
+.pb-folha { padding-top: 14px; }
+.pb-busca { margin: 6px 0 4px; height: 52px; }
+.pb-busca svg { flex: none; }
+.pb-busca input::placeholder { color: var(--fraco); }
+.pb-busca input::-webkit-search-cancel-button { display: none; }
+.pb-busca + .pb-grupo { margin-top: 14px; }
+.pb-grupo { border-top: 1px solid var(--linha); }
+.pb-inst { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 16px; width: 100%; padding: 16px 8px;
+  border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 12px; }
+.pb-nome { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pb-nome b { font-family: var(--fonte); font-weight: 700; font-size: var(--fs-secao); line-height: 1.2; color: var(--tinta); }
+.pb-nome small { font-size: var(--fs-info); color: var(--lapis); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-n { color: var(--lapis); font-size: var(--fs-info); white-space: nowrap; }
+.pb-aberto { padding: 0 0 10px 20px; }
+.pb-ano { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 16px; padding: 13px 8px;
+  border-top: 1px solid var(--linha); color: var(--tinta); text-decoration: none; }
+.pb-ano .cs-titulo { font-weight: 600; font-size: var(--fs-tema); color: var(--tinta); min-width: 0; }
+.pb-info { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px 12px; color: var(--lapis); font-size: var(--fs-info); }
+.pb-sobre { display: flex; justify-content: flex-end; padding: 8px 8px 4px; }
+.pb-vazio { padding: 28px 8px 18px; }
+@media (hover: hover) {
+  .pb-inst:hover, .pb-ano:hover { background: color-mix(in srgb, var(--tinta) 4%, transparent); }
+  .pb-ano:hover { border-radius: 12px; border-top-color: transparent; }
+  .pb-ano:hover + .pb-ano { border-top-color: transparent; }
+}
+@media (max-width: 640px) {
+  .pb-folha { padding-top: 12px; }
+  .pb-busca { height: 48px; }
+  .pb-inst { grid-template-columns: minmax(0, 1fr) 16px; gap: 4px 12px; padding: 14px 2px; }
+  .pb-nome { display: contents; }
+  .pb-nome b { grid-column: 1; grid-row: 1; }
+  .pb-n { grid-column: 1; grid-row: 2; white-space: normal; }
+  .pb-nome small { grid-column: 1; grid-row: 3; }
+  .pb-inst .sim-seta { grid-column: 2; grid-row: 1 / span 3; }
+  .pb-aberto { padding-left: 10px; }
+  .pb-ano { grid-template-columns: minmax(0, 1fr) auto 16px; gap: 6px 10px; padding: 13px 2px; }
+  .pb-sobre { padding-right: 2px; }
+}
+
+/* "Qual parte?" do simulado do ENEM (proposta 3, aprovada pelo dono em 02/12/2026): as três partes lado a lado, no
+   desenho das opções de Correção; no celular, uma embaixo da outra */
+.sc-parte { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sc-parte legend { grid-column: 1 / -1; }
+.sc-parte .opcao b { line-height: 1.3; }
+.sc-parte .sc-p-dia { font-size: 13px; font-weight: 600; color: var(--lapis); letter-spacing: .02em; text-transform: uppercase; margin-bottom: 2px; }
+.sc-parte .opcao small { margin-top: 4px; }
+@media (max-width: 860px) { .sc-parte { grid-template-columns: minmax(0, 1fr); } }

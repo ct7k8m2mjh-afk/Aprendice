@@ -47,7 +47,7 @@ describe('agenda contada a partir da data da prova', () => {
   });
   it('a fila da questão segue a agenda: errou com a prova a 4 dias, volta amanhã; acertou, volta no máximo na véspera', () => {
     const ag = comProva(4);
-    const eq: EstadoQuestao = { tent: [tent(t0, false), tent(dia(1), true, { conf: 'certeza' })] };
+    const eq: EstadoQuestao = { tent: [tent(t0, false), tent(dia(1), true)] };
     const f = filaDe(eq, ag)!;
     expect(f.etapa).toBe(1);
     expect(f.vence).toBeLessThanOrEqual(emNDias(t0, 3));
@@ -95,15 +95,20 @@ describe('critério de saída: 3 acertos espaçados', () => {
     const l = [tent(t0, false), tent(dia(1), true), tent(dia(4), true), tent(dia(11), false)];
     expect(filaDe({ tent: l })).toMatchObject({ etapa: 0, vence: emNDias(dia(11), 1) });
   });
-  it('acerto no chute ou com dica não conta: volta para o começo', () => {
-    expect(filaDe({ tent: [tent(t0, false), tent(dia(1), true, { conf: 'chute' })] })!.etapa).toBe(0);
+  it('acerto com dica não conta: volta para o começo', () => {
     expect(filaDe({ tent: [tent(t0, false), tent(dia(1), true, { dica: 1 })] })!.etapa).toBe(0);
   });
-  it('errou com certeza: prioridade e volta amanhã', () => {
-    expect(filaDe({ tent: [tent(t0, false, { conf: 'certeza' })] })).toMatchObject({ certeza: true, vence: emNDias(t0, 1) });
+  it('errou: volta amanhã', () => {
+    expect(filaDe({ tent: [tent(t0, false)] })).toEqual({ etapa: 0, vence: emNDias(t0, 1) });
   });
-  it('acerto seguro direto não entra na revisão', () => {
-    expect(filaDe({ tent: [tent(t0, true, { conf: 'certeza' })] })).toBeNull();
+  it('acerto direto não entra na revisão', () => {
+    expect(filaDe({ tent: [tent(t0, true)] })).toBeNull();
+  });
+  it('certeza antiga (saiu da tela, dono 02/12/2026): é lida sem erro e não pesa mais', () => {
+    // a resposta conta como sem confiança informada: o chute certo vale como acerto, o erro "com certeza" como erro comum
+    expect(filaDe({ tent: [tent(t0, false), tent(dia(1), true, { conf: 'chute' })] })!.etapa).toBe(1);
+    expect(filaDe({ tent: [tent(t0, false, { conf: 'certeza' })] })).toEqual(filaDe({ tent: [tent(t0, false)] }));
+    expect(filaDe({ tent: [tent(t0, true, { conf: 'acho' })] })).toBeNull();
   });
 });
 

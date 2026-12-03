@@ -7,7 +7,7 @@ import { ResumoSubtemaView } from '../ui/revisao/ResumoSubtema';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import type { AndamentoRevisao, Lembrou, RespRevisao, RevisaoConteudo } from '../estado/tipos';
 import { estadoMateriaVazio } from '../estado/tipos';
-import { origemGabarito, type Letra, type MateriaId, type Questao } from '../dados/tipos';
+import { avisoGabarito, type Letra, type MateriaId, type Questao } from '../dados/tipos';
 import {
   CTX_SLIDES, TEMPOS, escolheQuestoes, slideDaQuestao, fechaSessao, linhasFixe, novoAndamento, resumoSessao, sessaoBoa, slidesDoCiclo,
 } from '../logica/cicloRevisao';
@@ -16,7 +16,7 @@ import { materiaDoCodigo } from '../logica/fracao';
 import { nivelDe, nomeNivel } from '../logica/nivel';
 import { Carregando, cap, plural, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
-import { BotaoTelaCheia, Certeza, EnunciadoQuestao, RespostaCartao, type Conf } from '../ui/QuestaoCartao';
+import { BotaoTelaCheia, EnunciadoQuestao, LinhaFonte, RespostaCartao } from '../ui/QuestaoCartao';
 import { ResolucaoView } from '../ui/Resolucao';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { urlPrint } from '../dados/conteudo';
@@ -186,7 +186,7 @@ function Capa({ nomeMat, tema, sub, nomeSub, rev, nQuestoes, ciclo, aoComecar }:
   const ult = rev?.hist[rev.hist.length - 1];
   const r = ult && resumoSessao(ult);
   const passos: [string, string][] = [
-    ['Pergunta primeiro', nQuestoes ? 'Questões reais deste conteúdo, antes de qualquer explicação. Marque a sua certeza.' : 'Quando houver questões deste conteúdo, a revisão começa por elas.'],
+    ['Pergunta primeiro', nQuestoes ? 'Questões reais deste conteúdo, antes de qualquer explicação.' : 'Quando houver questões deste conteúdo, a revisão começa por elas.'],
     MATERIAS_ANIMADAS.has(materiaDoCodigo(sub) || '')
       ? ['Ver acontecer', `${plural(ciclo.ver.length, 'slide animado', 'slides animados')}. Nos de conceito e de fórmula, você tenta lembrar antes de ver.`]
       : ['Rever os pontos', `${plural(ciclo.ver.length, 'slide', 'slides')}. Nos de conceito, você tenta lembrar a frase-chave antes de ver.`],
@@ -230,17 +230,16 @@ function FaseQuestoes({ m, fase, and, porId, sub, temRes, aoResponder, aoIr, aoF
   const res = useResolucoes(m, temRes ? sub : undefined);
   const feita = resps.find((r) => r.id === q0?.id);
   const [escolha, setEscolha] = useState<Letra | null>(feita?.letra || null);
-  const [conf, setConf] = useState<Conf | null>(feita?.conf || null);
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
   const t0 = useRef(Date.now());
-  useEffect(() => { setEscolha(feita?.letra || null); setConf(feita?.conf || null); setRiscadas(new Set()); t0.current = Date.now(); }, [q0?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setEscolha(feita?.letra || null); setRiscadas(new Set()); t0.current = Date.now(); }, [q0?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const confirma = useCallback(() => {
     if (!q || !escolha || feita) return;
     const ok = escolha === q.gab;
-    registraTentativa(m, q.id, { letra: escolha, ok, ts: Date.now(), seg: Math.round((Date.now() - t0.current) / 1000), conf, ctx: CTX_SLIDES });
-    aoResponder(q, { id: q.id, letra: escolha, ok, conf });
-  }, [q, escolha, feita, conf, m, aoResponder]);
+    registraTentativa(m, q.id, { letra: escolha, ok, ts: Date.now(), seg: Math.round((Date.now() - t0.current) / 1000), ctx: CTX_SLIDES });
+    aoResponder(q, { id: q.id, letra: escolha, ok });
+  }, [q, escolha, feita, m, aoResponder]);
   const segue = useCallback(() => { if (i + 1 < ids.length) aoIr(i + 1); else aoFim(); }, [i, ids.length, aoIr, aoFim]);
 
   useEffect(() => {
@@ -272,25 +271,25 @@ function FaseQuestoes({ m, fase, and, porId, sub, temRes, aoResponder, aoIr, aoF
       <div className="rv-intro">
         <h2 className="tp-h">{fase === 0 ? 'Antes de rever, tente responder' : 'Agora aplique numa questão nova'}</h2>
         <p className="miolo">{fase === 0
-          ? 'Responda antes de ver a explicação: tentar primeiro ajuda a fixar o conteúdo. Marque também o seu grau de certeza.'
+          ? 'Responda antes de ver a explicação: tentar primeiro ajuda a fixar o conteúdo.'
           : 'Uma questão real do mesmo conteúdo, diferente das anteriores. Depois que você responder, a correção aparece logo abaixo.'}
           <span className="rv-intro-n num"> Questão {i + 1} de {ids.length}.</span></p>
       </div>
       <div className={'q-grade' + (feita && fase === 3 ? ' respondida' : '')}>
         <article className="folha q-cartao">
-          <EnunciadoQuestao m={m} q={q} antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>} />
+          <EnunciadoQuestao m={m} q={q} fonteEmBaixo={!!q.transcricao || !urlPrint(m, q.id)} antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>} />
           <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={!!feita} riscadas={riscadas}
             aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
             mostrarTexto={!!q.transcricao || !urlPrint(m, q.id)}>
             {!feita ? (
               <>
-                <Certeza valor={conf} aoMudar={setConf} />
                 <button className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
               </>
             ) : (
               <button className="btn btn-conf" onClick={segue}>{ultima ? (fase === 0 ? <>Ver os slides <Icone nome="direita" /></> : <>Concluir <Icone nome="direita" /></>) : <>Próxima questão <Icone nome="direita" /></>}</button>
             )}
           </RespostaCartao>
+          {(!!q.transcricao || !urlPrint(m, q.id)) && <LinhaFonte q={q} />}
         </article>
         {feita && (fase === 0 ? (
           <aside className={'folha rv-veredito ' + (feita.ok ? 'ok' : 'err')} aria-live="polite">
@@ -298,8 +297,8 @@ function FaseQuestoes({ m, fase, and, porId, sub, temRes, aoResponder, aoIr, aoF
             <div>
               <h3>{feita.ok ? 'Você acertou' : `Você marcou ${feita.letra}. A resposta é ${q.gab}.`}</h3>
               <p className="miolo">{feita.ok
-                ? (feita.conf === 'chute' ? 'Acerto no chute: ainda não conta como conteúdo aprendido. Os slides mostram o porquê.' : 'Os slides vão mostrar o porquê, passo a passo.')
-                : feita.conf === 'certeza' ? 'Errou com certeza: este é o erro que mais vale corrigir. Os slides marcados mostram onde.' : 'Os próximos slides mostram o que faltou. No fim, a questão fica guardada na lista para você rever.'}</p>
+                ? 'Os slides vão mostrar o porquê, passo a passo.'
+                : 'Os próximos slides mostram o que faltou. No fim, a questão fica guardada na lista para você rever.'}</p>
             </div>
           </aside>
         ) : (
@@ -324,8 +323,8 @@ function FaseVer({ m, tema, sub, and, ciclo, porId, aoIr, aoLembrar, aoFim }: {
   const n = ciclo.ver.length;
   const i = Math.min(and.i, n - 1);
   const { s, k } = ciclo.ver[i];
-  // pilar 1.2: o slide que responde a cada questão errada (ou acertada no chute) no tempo 1 aparece marcado
-  const fracas = and.pre.filter((r) => !r.ok || r.conf === 'chute').map((r) => r.id);
+  // pilar 1.2: o slide que responde a cada questão errada no tempo 1 aparece marcado
+  const fracas = and.pre.filter((r) => !r.ok).map((r) => r.id);
   const q1 = useQuestaoComTexto(m, porId.get(fracas[0] || '')), q2 = useQuestaoComTexto(m, porId.get(fracas[1] || '')), q3 = useQuestaoComTexto(m, porId.get(fracas[2] || ''));
   const marcados = useMemo(() => {
     const out = new Set<number>();
@@ -418,7 +417,7 @@ function Fim({ m, resumos, temRes, rev, temaId, mcBanco, aoRefazer }: { m: Mater
         <li><b className="num">{r.lembrou.a} de {r.lembrou.total}</b><span>Lembrou sem olhar{r.lembrou.q ? ` · ${r.lembrou.q} quase` : ''}</span></li>
         <li><b className="num">{r.apl.certas} de {r.apl.total}</b><span>Aplicação</span></li>
       </ul>
-      <p className="rv-fim-volta"><Icone nome="relogio" tam={18} /> <span>Volta <b>{emDias(rev.vence)}</b> ({new Date(rev.vence).toLocaleDateString('pt-BR')}). {boa ? 'Você acertou a aplicação e lembrou o essencial: o intervalo até a próxima revisão aumenta.' : 'Ainda há pontos a fixar (a aplicação, uma certeza equivocada ou alguma lacuna). O conteúdo volta em breve para revisão.'}</span></p>
+      <p className="rv-fim-volta"><Icone nome="relogio" tam={18} /> <span>Volta <b>{emDias(rev.vence)}</b> ({new Date(rev.vence).toLocaleDateString('pt-BR')}). {boa ? 'Você acertou a aplicação e lembrou o essencial: o intervalo até a próxima revisão aumenta.' : 'Ainda há pontos a fixar (a aplicação ou alguma lacuna). O conteúdo volta em breve para revisão.'}</span></p>
       {erradas.length > 0 && (
         <div className="rv-fim-err">
           <h2 className="tp-h">Questões que você errou</h2>
@@ -455,7 +454,8 @@ function SemResolucao({ q, marcada }: { q: Questao; marcada: Letra }) {
         <span className={'res-selo ' + (ok ? 'ok' : 'err')}><Icone nome={ok ? 'check' : 'fechar'} tam={18} /></span>
         <div>
           <h2 id="rv-sr-tit">{ok ? 'Você acertou' : `Você marcou ${marcada}. A resposta é ${q.gab}.`}</h2>
-          <p className="fraco">{origemGabarito(q)} · {fonteDaQuestao(q, false, ', ')}</p>
+          {/* a fonte fica na linha embaixo da questão (dono, 02/12/2026); aqui só o aviso do gabarito do Aprendice */}
+          {avisoGabarito(q) && <p className="fraco">{avisoGabarito(q)}</p>}
         </div>
       </header>
       <p className="miolo rv-sr-p">A resolução comentada desta questão está em preparação e só entra no site depois de aprovada pela banca da matéria. Os slides deste conteúdo explicam a ideia que a questão cobra.</p>

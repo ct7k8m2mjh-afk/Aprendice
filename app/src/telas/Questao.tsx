@@ -11,12 +11,12 @@ import { agendaDe, filaDe, emDias } from '../logica/revisao';
 import { ehNivel, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
 import { Carregando, cap, formataTempo, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
-import { AbasPainel, BotaoTelaCheia, Certeza, EnunciadoQuestao, FonteQuestao, RespostaCartao, mostraPainel, useCronometro, type AbaPainel, type Conf } from '../ui/QuestaoCartao';
+import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
 import { CartaoTeoriaView } from './Tema';
 import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
 import { ResolucaoView } from '../ui/Resolucao';
 import { urlPrint } from '../dados/conteudo';
-import type { Letra, MateriaId, Modulo, Questao } from '../dados/tipos';
+import { ehQuestaoAprendice, type Letra, type MateriaId, type Modulo, type Questao } from '../dados/tipos';
 import type { Tentativa } from '../estado/tipos';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
 import { filtraRegiao, passa } from '../logica/regiao';
@@ -35,7 +35,7 @@ export function alternaMarcada(m: MateriaId, id: string) {
   });
 }
 
-/** Responde a uma questão: escolha, certeza, pista, confirmação e resolução. Usada no conteúdo (evolução ou um nível) e na revisão. */
+/** Responde a uma questão: escolha, pista, confirmação e resolução. Usada no conteúdo (evolução ou um nível) e na revisão. */
 export function QuestaoTela() {
   const { m, id } = useParams() as { m: MateriaId; id: string };
   const [qs] = useSearchParams();
@@ -53,7 +53,6 @@ export function QuestaoTela() {
   const q = qTexto || q0;
   const res = useResolucoes(m, q?.sub);
   const [escolha, setEscolha] = useState<Letra | null>(null);
-  const [conf, setConf] = useState<Conf | null>(null);
   const [revelado, setRevelado] = useState(false);
   const [pista, setPista] = useState(false);
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
@@ -96,7 +95,7 @@ export function QuestaoTela() {
     setPista(false); setRiscadas(new Set()); setAba('res');
     // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12)
     const r = ctx !== 'revisao' ? respostaDaVisita(id) : null;
-    setEscolha((r?.letra as Letra) || null); setConf((r?.conf as Conf) || null); setRevelado(!!r);
+    setEscolha((r?.letra as Letra) || null); setRevelado(!!r);
   }, [id, ctx]);
 
   const pos = fila.findIndex((x) => x.id === id);
@@ -108,8 +107,8 @@ export function QuestaoTela() {
   const reveladoEm = useRef(0);
   const confirma = () => {
     if (!q || !escolha || revelado) return;
-    registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), conf, dica: pista ? 1 : 0, ctx });
-    marcaRespondida(q.id, escolha, conf);
+    registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
+    marcaRespondida(q.id, escolha);
     reveladoEm.current = Date.now();
     setRevelado(true);
     setAba('res');
@@ -171,6 +170,8 @@ export function QuestaoTela() {
   const cartoesTeoria = (() => { const l = mod?.cartoes.filter((c) => c.sub === q.sub) || []; return l.length ? l : mod?.cartoes || []; })();
   const relacionados = (mod?.subs || []).filter((x) => x.id !== q.sub && mc.porSub.get(x.id)?.length).slice(0, 4);
   const pedeDica = () => { setPista(true); setAba('res'); requestAnimationFrame(() => mostraPainel()); };
+  // alternativas em texto: a linha da fonte vai embaixo delas; com o print, no pé do print (dono, 02/12/2026)
+  const altTexto = !!q.transcricao || !urlPrint(m, q.id);
 
   return (
     <div className={`questao-tela m-${m}`}>
@@ -201,16 +202,15 @@ export function QuestaoTela() {
       ) : (
         <div className={'q-grade' + (revelado ? ' respondida' : '')}>
           <article className="folha q-cartao">
-            <EnunciadoQuestao m={m} q={q}
+            <EnunciadoQuestao m={m} q={q} fonteEmBaixo={altTexto}
               antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>}
               depois={<>{sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etqOculta}</>}
               acao={<button className={'q-marca' + (eq?.rev ? ' marcado' : '')} onClick={() => alternaMarcada(m, q.id)} aria-pressed={!!eq?.rev} aria-label="Revisar depois" title="Revisar depois"><Icone nome="marcador" /></button>} />
             <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
               aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
-              mostrarTexto={!!q.transcricao || !urlPrint(m, q.id)}>
+              mostrarTexto={altTexto}>
               {!revelado ? (
                 <>
-                  <Certeza valor={conf} aoMudar={setConf} />
                   {textoPista && <button className="q-dica" onClick={pedeDica} disabled={pista} title="Dica (H)"><Icone nome="lampada" /> Dica</button>}
                   <button className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
                 </>
@@ -221,10 +221,11 @@ export function QuestaoTela() {
                 </>
               )}
             </RespostaCartao>
+            {altTexto && <LinhaFonte q={q} />}
           </article>
 
           <aside className="folha q-lado" id="q-lado" aria-label="Resolução, teoria e fonte">
-            <AbasPainel aba={aba} aoMudar={setAba} />
+            <AbasPainel aba={aba} aoMudar={setAba} sem={ehQuestaoAprendice(q) ? ['fon'] : undefined} />
             <div className="q-lado-corpo" id="q-lado-corpo">
               {aba === 'res' && (revelado ? (
                 <>

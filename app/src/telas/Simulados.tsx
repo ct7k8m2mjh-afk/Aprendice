@@ -13,6 +13,7 @@ import { MATERIAS_ATIVAS } from '../dados/materias';
 import { filtraRegiao } from '../logica/regiao';
 import { QTDS_CONTEUDO, entraNoSimuladoConteudo } from '../logica/simulados';
 import type { MateriaId } from '../dados/tipos';
+import { faixasDeAnos } from '../logica/anos';
 import { REGIOES_PRATICA, deFiltro, descreveFiltro, ehFiltro, regiaoDaProva, regiaoDaQuestao, regioesDoFiltro, type FiltroRegiao } from '../logica/regiao';
 
 /** Um simulado em andamento (aberto ou pendente; dono, 27/11/2026): título, informações, barra com o % concluído
@@ -32,6 +33,14 @@ function LinhaAndamento({ s }: { s: SimuladoAndamento }) {
     </button>
   );
 }
+/** texto sem acento e em minúsculas, para a busca */
+const semAcento = (t: string) => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+/** onde a busca da lista de provas procura: sigla, nome completo, banca, cidade/UF, título, ano e fase */
+function textoBusca(x: IndiceProva): string {
+  const c = provaPorId(x.catalogoId);
+  return semAcento([x.escola, x.titulo, x.ano, x.fase, x.banca, c?.instituicao, c?.sigla, c?.prova, c?.cidade, c?.uf].filter(Boolean).join(' '));
+}
+
 export function Simulados() {
   useTitulo('Simulados');
   const indice = useIndiceProvas();
@@ -42,7 +51,8 @@ export function Simulados() {
   const rg = useRegiao();
   // o filtro fica no endereço (?r=): voltar de uma prova devolve a mesma lista (revisão 02/12)
   const so = (qs.get('r') as 'alvo' | FiltroRegiao | null) || (rg.minhas.length ? 'minha' : 'todas');
-  const setSo = (v: 'alvo' | FiltroRegiao) => { const n = new URLSearchParams(qs); n.set('r', v); setQs(n, { replace: true }); };
+  // escolher uma região tira a busca (com busca, a lista procura em todas as regiões)
+  const setSo = (v: 'alvo' | FiltroRegiao) => { const n = new URLSearchParams(qs); n.set('r', v); if (n.has('q')) { n.delete('q'); n.delete('g'); } setQs(n, { replace: true }); };
   const alvo = useMemo(() => new Set(e.perfil?.provasAlvo || []), [e.perfil?.provasAlvo]);
   // só provas inteiras, com todas as matérias
   const eds: IndiceProva[] = useMemo(() => indice || [], [indice]);
@@ -54,7 +64,21 @@ export function Simulados() {
   // prova sem região conhecida não entra em "Minha região" nem numa região escolhida (revisão de 19/11/2026, casca 14)
   const daRegiao = conj ? eds.filter((x) => { const r = regiaoEd(x); return !!r && conj.has(r); }) : eds;
   // nunca sem prova: região sem simulado ainda mostra todos (com aviso)
-  const lista = so === 'alvo' ? (daAlvo.length ? daAlvo : eds) : daRegiao.length ? daRegiao : eds;
+  const listaFiltro = so === 'alvo' ? (daAlvo.length ? daAlvo : eds) : daRegiao.length ? daRegiao : eds;
+  // busca (proposta 4, dono 02/12/2026): instituição, nome completo, banca, ano ou fase; com algo digitado procura em
+  // todas as regiões (como em Provas e faculdades). Fica no endereço (?q=), como o filtro.
+  const busca = qs.get('q') || '';
+  const termos = semAcento(busca).split(/\s+/).filter(Boolean);
+  const achadas = (ws: string[]) => eds.filter((x) => { const t = textoBusca(x); return ws.every((w) => t.includes(w)); });
+  const lista = termos.length ? achadas(termos) : listaFiltro;
+  // digitar abre os grupos que batem (e o aluno ainda pode fechar cada um); apagar a busca volta ao normal
+  const setBusca = (v: string) => {
+    const n = new URLSearchParams(qs);
+    const ws = semAcento(v).split(/\s+/).filter(Boolean);
+    if (v) n.set('q', v); else n.delete('q');
+    if (ws.length) n.set('g', [...new Set(achadas(ws).map((x) => x.escola))].join('|')); else n.delete('g');
+    setQs(n, { replace: true });
+  };
   const andamento = emAndamento(e);
   const feitos = [...e.simuladosFeitos].sort((a, b) => b.ts - a.ts);
 
@@ -63,6 +87,10 @@ export function Simulados() {
   for (const ed of lista) { const l = grupos.get(ed.escola) || []; l.push(ed); grupos.set(ed.escola, l); }
   for (const l of grupos.values()) l.sort((a, b) => b.ano.localeCompare(a.ano) || a.fase.localeCompare(b.fase));
   const ordemGrupos = [...grupos.entries()].sort((a, b) => (a[0] === 'ENEM' ? -1 : b[0] === 'ENEM' ? 1 : a[0].localeCompare(b[0])));
+  // grupos abertos (?g=, nomes separados por "|"): sem escolha, abre o primeiro; a busca abre os que batem (setBusca)
+  const gUrl = qs.get('g');
+  const abertos = new Set(gUrl === null ? (ordemGrupos[0] ? [ordemGrupos[0][0]] : []) : gUrl.split('|').filter(Boolean));
+  const alterna = (g: string) => { const y = new Set(abertos); y.has(g) ? y.delete(g) : y.add(g); const n = new URLSearchParams(qs); n.set('g', [...y].join('|')); setQs(n, { replace: true }); };
 
   return (
     <div className="conteudo">
@@ -96,35 +124,46 @@ export function Simulados() {
               <Link to="/perfil#provas-alvo" className="chip"><Icone nome="config" tam={15} /> Mudar provas-alvo</Link>
             </div>
           )}
-          {eds.length > 0 && ehFiltro(so) && so !== 'todas' && !daRegiao.length && <p className="miolo" style={{ marginBottom: 16 }}>Ainda não há prova completa {deFiltro(so, rg.minhas)}. Mostrando todas as regiões.</p>}
-          {eds.length > 0 && so === 'alvo' && !daAlvo.length && <p className="miolo" style={{ marginBottom: 16 }}>Suas provas-alvo ainda não têm prova completa. Mostrando todas.</p>}
-          {ordemGrupos.length > 0 && (
-            <div className="bloco sim-folha">
+          {eds.length > 0 && !termos.length && ehFiltro(so) && so !== 'todas' && !daRegiao.length && <p className="miolo" style={{ marginBottom: 16 }}>Ainda não há prova completa {deFiltro(so, rg.minhas)}. Mostrando todas as regiões.</p>}
+          {eds.length > 0 && !termos.length && so === 'alvo' && !daAlvo.length && <p className="miolo" style={{ marginBottom: 16 }}>Suas provas-alvo ainda não têm prova completa. Mostrando todas.</p>}
+          {eds.length > 0 && (
+            <div className="bloco sim-folha pb-folha">
+              <label className="ep-busca pb-busca"><Icone nome="busca" /><span className="sr">Buscar prova</span>
+                <input type="search" value={busca} onChange={(ev) => setBusca(ev.target.value)} placeholder="Buscar instituição ou ano" /></label>
               {ordemGrupos.map(([escola, l]) => {
                 const cat = provaPorId(l[0].catalogoId);
+                const aberto = abertos.has(escola);
+                const idG = 'pb-g-' + semAcento(escola).replace(/[^a-z0-9]+/g, '-');
                 return (
-                  <section key={escola} className="sim-grupo" aria-label={escola}>
-                    <div className="sim-grupo-cab">
-                      <div><h2>{escola}</h2>{cat && <p className="fraco">{cat.instituicao}{l[0].banca ? ` · banca ${l[0].banca}` : ''} · {plural(l.length, 'prova', 'provas')}</p>}</div>
-                      {cat && <Link className="link-sec" to={`/provas/${cat.id}`}>Sobre a prova <Icone nome="direita" tam={16} /></Link>}
-                    </div>
-                    {l.map((ed) => {
-                      const feito = feitos.filter((x) => x.sid === 'prova:' + ed.id).sort((a, b) => b.ts - a.ts)[0];
-                      return (
-                        <Link key={ed.id} to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className="sim-linha cartao-sim">
-                          <span className="sim-ic" aria-hidden><Icone nome="arquivo" tam={26} /></span>
-                          <span className="sim-txt">
-                            <b className="cs-titulo">{ed.titulo}</b>
-                            <span className="num">{plural(ed.questoes, 'questão', 'questões')}{ed.duracao_horas ? ` · ${String(ed.duracao_horas).replace('.', ',')} h` : ''}</span>
-                          </span>
-                          <span className="sim-etq">{feito && <span className="etq ok num">Feito · {feito.acertos} de {feito.total}</span>}</span>
-                          <Icone nome="direita" className="sim-seta" />
-                        </Link>
-                      );
-                    })}
+                  <section key={escola} className="pb-grupo" aria-label={escola}>
+                    <button type="button" className="pb-inst" aria-expanded={aberto} aria-controls={idG} onClick={() => alterna(escola)}>
+                      <span className="pb-nome"><b>{escola}</b>{cat && <small>{cat.instituicao}{l[0].banca ? ` · banca ${l[0].banca}` : ''}</small>}</span>
+                      <span className="pb-n num">{plural(l.length, 'prova', 'provas')} · {faixasDeAnos(l.map((x) => x.ano))}</span>
+                      <Icone nome={aberto ? 'cima' : 'baixo'} className="sim-seta" />
+                    </button>
+                    {aberto && (
+                      <div className="pb-aberto" id={idG}>
+                        {l.map((ed) => {
+                          // feito: a prova inteira ou um dos dias (ENEM por dia), o mais recente
+                          const feito = feitos.find((x) => x.sid === 'prova:' + ed.id || x.sid.startsWith('prova:' + ed.id + ':'));
+                          return (
+                            <Link key={ed.id} to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className="pb-ano">
+                              <b className="cs-titulo">{ed.titulo}</b>
+                              <span className="pb-info">
+                                {feito && <span className="etq ok num">Feito · {feito.acertos} de {feito.total}</span>}
+                                <span className="num">{plural(ed.questoes, 'questão', 'questões')}{ed.duracao_horas ? ` · ${String(ed.duracao_horas).replace('.', ',')} h` : ''}</span>
+                              </span>
+                              <Icone nome="direita" className="sim-seta" />
+                            </Link>
+                          );
+                        })}
+                        {cat && <div className="pb-sobre"><Link className="link-sec" to={`/provas/${cat.id}`}>Sobre a prova <Icone nome="direita" tam={16} /></Link></div>}
+                      </div>
+                    )}
                   </section>
                 );
               })}
+              {!ordemGrupos.length && <div className="vazio pb-vazio"><h3>Nenhuma prova encontrada</h3><p>Tente outro nome ou outro ano.</p></div>}
             </div>
           )}
           {!eds.length && (

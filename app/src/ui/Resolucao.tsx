@@ -1,6 +1,4 @@
-import { avisoGabarito, origemGabarito, type Letra, type Questao, type Resolucao } from '../dados/tipos';
-import { creditoProva } from '../logica/creditoProva';
-import { fonteDaQuestao, useNumeroDaProva } from '../logica/numeroProva';
+import { avisoGabarito, type Letra, type Questao, type Resolucao } from '../dados/tipos';
 import type { ReactNode } from 'react';
 import { Icone } from './Icone';
 import { MATERIAS_ANIMADAS } from '../dados/revisao';
@@ -84,13 +82,11 @@ function Trecho({ conta, materia }: { conta: string; materia?: string }) {
   return <ul className="cor-expl cor-trecho cor-itens">{itens.map((x, k) => <li key={k}>{txt(x)}</li>)}</ul>;
 }
 
-export function ResolucaoView({ q, r, marcada, materia, origem, semFonte }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
+export function ResolucaoView({ q, r, marcada, materia, origem }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
   /** matéria quando a questão não tem código de conteúdo (Questão Aprendice da revisão essencial) */ materia?: string;
   /** linha de origem no cabeçalho no lugar da do gabarito e da prova (Questão Aprendice) */ origem?: ReactNode;
-  /** sem o rodapé da fonte (questão que não é de prova) */ semFonte?: boolean }) {
+  /** sem efeito desde 02/12/2026: a correção não tem mais rodapé de fonte (a linha da fonte fica embaixo da questão) */ semFonte?: boolean }) {
   const acertou = marcada === q.gab;
-  const cred = creditoProva(q);
-  const comNumero = useNumeroDaProva();   // número da questão só no simulado (decisão d03, 02/12/2026)
   const erradaTxt = marcada && !acertou ? r?.erradas?.[marcada] : null;
   // a matéria decide se a "conta" de um passo é conta (letra à mão) ou texto (Português, Inglês, humanas)
   const mat = materia || materiaDoCodigo(q.modulo) || materiaDoCodigo(q.sub) || materiaDaArea(q.conceito);
@@ -106,12 +102,9 @@ export function ResolucaoView({ q, r, marcada, materia, origem, semFonte }: { q:
         </span>
         <div>
           <h2 id="res-tit">{acertou ? 'Você acertou' : marcada ? `Você marcou ${marcada}. A resposta correta é ${q.gab}.` : `Gabarito: ${q.gab}`}</h2>
-          {origem ?? (
-            <>
-              <p className="fraco">{avisoGabarito(q) ? '' : `${origemGabarito(q)} · `}{fonteDaQuestao(q, comNumero, ', ')}</p>
-              {avisoGabarito(q) && <p className="res-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>}
-            </>
-          )}
+          {/* a fonte da prova e a do gabarito ficam numa linha só, embaixo da questão (dono, 02/12/2026: nada de fonte no meio
+              da correção); aqui só o aviso do gabarito do Aprendice, que o princípio 2 pede também na correção */}
+          {origem ?? (avisoGabarito(q) && <p className="res-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>)}
         </div>
       </header>
 
@@ -151,10 +144,6 @@ export function ResolucaoView({ q, r, marcada, materia, origem, semFonte }: { q:
           )}
         </>
       )}
-      {!semFonte && <p className="res-fonte">
-        {/* só o crédito básico, com o site oficial da banca (dono, 27/11/2026; logica/creditoProva.ts) */}
-        Fonte: {cred.site ? <a href={cred.site} target="_blank" rel="noreferrer noopener" title={cred.titulo}>{cred.texto} <Icone nome="externo" tam={13} /></a> : cred.texto}
-      </p>}
     </section>
     </MateriaDoTexto.Provider>
   );

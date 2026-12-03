@@ -7,6 +7,9 @@ Achados: `por-achados.jsonl` (uma linha por achado). Arquivos de trabalho (fora 
 Total: 4.987 questões com resolução em 57 conteúdos (P01.1 … P12.5), na ordem de `sr3.py subs por`;
 dentro do conteúdo: ENEM, provas-alvo, demais; nível básico → avançado.
 
+Escopo (coordenação, 03/12): esta sessão (SR-3) fica só com Português até o fim; História passou para a SR-7 e Inglês
+para a SR-8.
+
 CONTINUAR DE (02/12, noite): P01.2 lotes 1–16 gravados (11–16 no MODELO NOVO); lote 17 no corretor, lote 18 no aluno.
 Conversão ao modelo das questões revistas antes dele: P01.1 m1–m3 gravados, m4 no professor novo; gerar os próximos
 com `sr3.py modelo por P01.1` e depois `sr3.py modelo por P01.2` (lotes 1–10). Questões já revistas: `por-revisadas.json`
@@ -102,3 +105,4 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.2 (lote 29, fluxo novo) | 15 | 14 | 1 (passou na 2ª tentativa) | 0 |
 | P01.1 (lote m16) | 15 | 15 | 0 | 0 |
 | P01.1 (lote m17) | 3 | 3 | 0 | 0 |
+| P01.2 (conversão m1) | 15 | 15 | 0 | 0 |
