@@ -343,25 +343,25 @@
     {
      "faz": "Ache o c",
      "conta": "(f ∘ g)(0) = c = 2",
-     "porque": "Em x = 0 sobra só o c.",
+     "porque": "(f ∘ g)(x) é f(g(x)): f aplicada ao resultado de g. O enunciado diz que ela vale ax² + bx + c; em x = 0 sobra só o c, e (f ∘ g)(0) = 2.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a e b",
-     "conta": "x = 1: a + b + 2 = 0 → a + b = −2 | x = −1: a − b + 2 = 1 → a − b = −1 → a = −3/2 | b = −1/2",
-     "porque": "Somando as duas, 2a = −3.",
+     "conta": "a + b + 2 = 0 → a + b = −2 | a − b + 2 = 1 → a − b = −1 | 2a = −3 → a = −3/2 | b = −2 + 3/2 = −1/2",
+     "porque": "Em x = 1, (f ∘ g)(1) = a + b + c = 0; em x = −1, (f ∘ g)(−1) = a − b + c = 1. Somando as duas equações, o b se cancela: 2a = −3. Depois b = −2 − a.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o x com g(x) = 2",
      "conta": "2x − 1 = 2 → x = 3/2",
-     "porque": "f(2) = f(g(3/2)) = (f ∘ g)(3/2).",
+     "porque": "(f ∘ g)(x) = f(g(x)): f recebe o resultado de g. Para f receber 2, g(x) tem de valer 2; então f(2) = f(g(3/2)) = (f ∘ g)(3/2).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule",
-     "conta": "(f ∘ g)(3/2) = −(3/2)(9/4) − (1/2)(3/2) + 2 = −27/8 − 6/8 + 16/8 = −17/8",
-     "porque": "Tudo em oitavos.",
+     "conta": "(f ∘ g)(3/2) = −3/2 × 9/4 − 1/2 × 3/2 + 2 = −27/8 − 6/8 + 16/8 = −17/8",
+     "porque": "Troque x por 3/2 em ax² + bx + c, com a = −3/2, b = −1/2 e c = 2: (3/2)² = 9/4. Tudo em oitavos: 2 = 16/8.",
      "tipo": "calcular"
     },
     {
@@ -374,12 +374,12 @@
    "resposta": "Alternativa B — −17/8",
    "checagem": "Confira os coeficientes nos dados: com a = −3/2, b = −1/2 e c = 2, (f ∘ g)(1) = −3/2 − 1/2 + 2 = 0 e (f ∘ g)(−1) = −3/2 + 1/2 + 2 = 1. E g(3/2) = 3 − 1 = 2, então o x usado leva mesmo a f(2).",
    "erradas": {
-    "A": "Não confere: f(2) = −17/8, negativo; 13/8 tem até o sinal trocado.",
-    "C": "Não confere: −27/8 − 6/8 + 16/8 = −17/8, não −13/8.",
-    "D": "Não confere: −15/4 = −30/8, longe de −17/8.",
-    "E": "Não confere: 15/4 é positivo, e f(2) = −17/8."
+    "A": "13/8 não confere: f(2) = −17/8 é negativo. O engano mais comum, errar o sinal do termo em b, dá −27/8 + 6/8 + 16/8 = −5/8, ainda negativo.",
+    "C": "−13/8 não confere: com a = −3/2, b = −1/2 e c = 2, (f ∘ g)(3/2) = −27/8 − 6/8 + 16/8 = −17/8. O engano mais comum, errar o sinal do termo em b, dá −5/8.",
+    "D": "−15/4 não confere: é −30/8. O engano mais comum, calcular (f ∘ g)(2) em vez de f(2), dá 4a + 2b + 2 = −5 = −40/8; o certo é −17/8.",
+    "E": "15/4 não confere: é positivo, e f(2) = −17/8. O engano de calcular (f ∘ g)(2) em vez de f(2) dá −5, também negativo."
    },
-   "armadilha": "Calcular (f ∘ g)(2) em vez de f(2): é preciso achar o x com g(x) = 2.",
+   "armadilha": "Calcular (f ∘ g)(2) = 4a + 2b + 2 = −5 em vez de f(2): −5 nem está entre as alternativas. f(2) pede o x com g(x) = 2, que é x = 3/2, e dá −17/8, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de f(2).",
@@ -399,8 +399,20 @@
     "nota": "x = 0"
    },
    {
-    "linha": "a + b = −2 | a − b = −1 → a = −3/2, b = −1/2",
-    "nota": "x = 1 e x = −1"
+    "linha": "a + b = −2",
+    "nota": "x = 1"
+   },
+   {
+    "linha": "a − b = −1",
+    "nota": "x = −1"
+   },
+   {
+    "linha": "2a = −3 → a = −3/2",
+    "nota": "soma as duas"
+   },
+   {
+    "linha": "b = −2 + 3/2 = −1/2",
+    "nota": "volta em a + b = −2"
    },
    {
     "linha": "2x − 1 = 2 → x = 3/2",
@@ -421,7 +433,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe5b54f38": {
   "n": "24",

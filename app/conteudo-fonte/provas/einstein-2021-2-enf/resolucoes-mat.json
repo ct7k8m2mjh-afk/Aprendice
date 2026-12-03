@@ -148,25 +148,25 @@
     {
      "faz": "Use a função constante",
      "conta": "g(f(44)) = 1 | g(44) = 1",
-     "porque": "g ignora a entrada e devolve 1.",
+     "porque": "g(f(44)) é g aplicada ao resultado de f(44). Como g(x) = 1 devolve 1 para qualquer entrada, nem é preciso calcular f(44).",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule f(g(10))",
-     "conta": "g(10) = 1 → f(1) = 1 − 2 + 5 = 4",
-     "porque": "De dentro para fora.",
+     "conta": "g(10) = 1 | f(1) = 1² − 2 × 1 + 5 = 1 − 2 + 5 = 4",
+     "porque": "Em f(g(10)), primeiro calcula-se g(10), a função de dentro, e o resultado (1) entra no lugar do x de f(x) = x² − 2x + 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule f(10)",
-     "conta": "100 − 20 + 5 = 85",
-     "porque": "Única parcela com conta maior.",
+     "conta": "f(10) = 10² − 2 × 10 + 5 = 100 − 20 + 5 = 85",
+     "porque": "Troque o x de f por 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "1 + 1 + 4 + 85 = 91 → alternativa B",
-     "porque": "As quatro parcelas.",
+     "conta": "1 + 1 + 4 + 85 = 91",
+     "porque": "As quatro parcelas somadas: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -174,9 +174,9 @@
    "checagem": "f(x) = (x − 1)² + 4: f(1) = 0 + 4 = 4 e f(10) = 81 + 4 = 85. Somando 1 + 1 + 4 + 85 = 91.",
    "erradas": {
     "A": "1 é o valor de uma parcela só, como g(44); a soma tem quatro parcelas.",
-    "C": "108 não confere: 1 + 1 + 4 + 85 = 91.",
-    "D": "440 não confere: 1 + 1 + 4 + 85 = 91.",
-    "E": "1 081 não confere: 1 + 1 + 4 + 85 = 91."
+    "C": "108 sai de somar só os números que estão dentro dos parênteses, como se f e g não mudassem nada: 44 + 44 + 10 + 10 = 108. Mas g devolve 1 para qualquer entrada, e f(1) = 4, f(10) = 85: a soma é 1 + 1 + 4 + 85 = 91.",
+    "D": "440 não confere: a soma das quatro parcelas é 1 + 1 + 4 + 85 = 91. O engano mais perto, calcular f(10) no lugar de f(g(10)), dá 1 + 1 + 85 + 85 = 172.",
+    "E": "1 081 não confere. O engano mais perto é calcular f(44) = 44² − 2 × 44 + 5 = 1 853 e somá-lo; mas f(44) fica dentro de g, que devolve 1 para qualquer entrada. A soma é 91."
    },
    "armadilha": "Perder tempo calculando f(44): g devolve 1 para qualquer entrada.",
    "alerta": "",
@@ -194,7 +194,7 @@
   ],
   "quadro": [
    {
-    "linha": "f(1) = 1 − 2 + 5",
+    "linha": "f(1) = 1² − 2 × 1 + 5",
     "nota": "g(10) = 1"
    },
    {
@@ -202,7 +202,7 @@
     "nota": "soma"
    },
    {
-    "linha": "f(10) = 100 − 20 + 5",
+    "linha": "f(10) = 10² − 2 × 10 + 5",
     "nota": "substitui x = 10"
    },
    {
@@ -210,12 +210,8 @@
     "nota": "soma"
    },
    {
-    "linha": "1 + 1 + 4 + 85",
+    "linha": "1 + 1 + 4 + 85 = 91",
     "nota": "as quatro parcelas"
-   },
-   {
-    "linha": "91",
-    "nota": "soma"
    }
   ],
   "visual": null,
@@ -228,7 +224,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0015"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8b1c1652": {
   "n": "42",
