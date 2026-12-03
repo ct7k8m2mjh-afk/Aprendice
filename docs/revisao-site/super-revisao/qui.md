@@ -12,9 +12,9 @@ Fluxo por lote (FLUXO-NOVO): programa → professor (padrão) + aluno leigo (hai
 sinal de risco → corretor (`aplica --seco`) → professor novo (confere o que mudou) → `final` + `aplica` → leigo novo
 refaz as que falharam (até 3 tentativas; depois prova com leigo sonnet) → registro. Crítico de tela (sonnet) por conteúdo.
 
-CONTINUAR DE: Q01.2 crítico de tela; Q01.3 (professor feito; leigo t1 e segundo professor de P52a73952 e P8bd920c8 em curso). Q01.1 e Q01.2 lotes 1–2 fechados.
+CONTINUAR DE: Q01.3 (7 questões no corretor depois do leigo t2) e Q01.4 (lotes 1–2 aplicados, P5fdac530 no leigo t2; lotes 3–4 com professor e leigo feitos, segundo professor de Pdcee2417 em curso, depois corretor). Q01.1 e Q01.2 fechados (com tela).
 Reteste por vazamento (coordenação, 03/12): 7 questões de Q01.1 tinham passado no leigo com a letra visível na conta/porque (P5ee17c4f, P03aa1d35, P36e183cd, Pb8759b05, P80188cbb, P58ed58d1, Pc14e15ff); refeitas com o leigo.py novo: 3 ganharam explicação (P36e183cd século XVII; P03aa1d35 descarga em gás rarefeito; P80188cbb os três domínios), todas passaram (P03aa1d35 só na prova sonnet).
-Pendente para a matéria: correção em massa de expoentes na linha ("3d4", "Na+", "CaCl2": 885 ocorrências de subnível sem sobrescrito nas resoluções de Química; no texto citado da prova não se mexe).
+Correção em massa feita (03/12, commit f573ae1f): expoentes, cargas e índices na linha → sobrescrito/subscrito em 19.222 campos de todas as resoluções de Química (menos Q01.3 e Q01.4, corrigidas no ciclo); as 1.772 trocas distintas conferidas por professores novos (3 rodadas; o programa `ferramentas/super-revisao/sobrescrito.py` foi corrigido até não sobrar troca reprovada); `checa.py` passa a avisar o padrão (tipo `sobrescrito`).
 Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Julgue C e D", "Ligue à alternativa" com conta "D") por símbolos fixos [α]... (antes vazavam a letra; o leigo 1 do lote Q01.1-3 viu a letra em 8 questões e o lote foi refeito inteiro na tentativa 2).
 
 ## Andamento por conteúdo
