@@ -4,14 +4,15 @@ import { CATALOGO, provaPorId } from '../dados/provas';
 import { useIndiceProvas, type IndiceProva } from '../dados/provasCompletas';
 import { atualiza, useEstado } from '../estado/loja';
 import { chaveAndamento, emAndamento, retomaSimulado } from '../logica/simuladosAndamento';
-import type { SimuladoAndamento } from '../estado/tipos';
+import type { SimuladoAndamento, SimuladoFeito } from '../estado/tipos';
 import { Barra, Carregando, formataTempo, plural, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
 import { FiltroRegiaoChips, useRegiao } from '../ui/FiltroRegiao';
 import { useMateria } from '../dados/conteudo';
 import { MATERIAS_ATIVAS } from '../dados/materias';
 import { filtraRegiao } from '../logica/regiao';
-import { QTDS_CONTEUDO, entraNoSimuladoConteudo } from '../logica/simulados';
+import { ORDEM_PARTES, PARTES_ENEM, QTDS_CONTEUDO, entraNoSimuladoConteudo, type ParteEnem } from '../logica/simulados';
+import { acaoDaParte, comRomanos, fraseDoConvite, montaConvite, questoesDaParte, rotuloDoBotao, semAcento, situacaoDaProva, type Convite, type LinhaCaderno } from '../logica/simuladoConvite';
 import type { MateriaId } from '../dados/tipos';
 import { descreveFiltro, regiaoDaProva, regiaoDaQuestao, regioesDoFiltro, type FiltroRegiao } from '../logica/regiao';
 
@@ -32,32 +33,16 @@ function LinhaAndamento({ s }: { s: SimuladoAndamento }) {
     </button>
   );
 }
-/** texto sem acento e em minúsculas, para a busca */
-const semAcento = (t: string) => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 /** onde a busca da lista de provas procura: sigla, nome completo, banca, cidade/UF, título, ano e fase */
 function textoBusca(x: IndiceProva): string {
   const c = provaPorId(x.catalogoId);
   return semAcento([x.escola, x.titulo, x.ano, x.fase, x.banca, c?.instituicao, c?.sigla, c?.prova, c?.cidade, c?.uf].filter(Boolean).join(' '));
 }
 
-/** Ano com mais de uma prova (dono, 03/12/2026): no lugar do nome da fase, I, II, III... A ordem vem do número que a
- *  fase traz ("2026/1", "2º semestre"), de Verão (I) e Inverno (II), ou, sem isso, da ordem alfabética da fase. */
-const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
-function ordemFase(ed: IndiceProva): number {
-  const f = semAcento(ed.fase.replace(ed.ano, ''));
-  const n = /(\d+)/.exec(f);
-  return n ? Number(n[1]) : f.includes('verao') ? 1 : f.includes('inverno') ? 2 : 50;
-}
-/** provas de uma instituição: ano mais novo primeiro; no mesmo ano, I antes de II; devolve o romano de cada uma */
-function comRomanos(l: IndiceProva[]): { ed: IndiceProva; romano: string | null }[] {
-  const ord = [...l].sort((a, b) => b.ano.localeCompare(a.ano) || ordemFase(a) - ordemFase(b) || a.fase.localeCompare(b.fase));
-  return ord.map((ed) => { const doAno = ord.filter((x) => x.ano === ed.ano); return { ed, romano: doAno.length > 1 ? ROMANOS[doAno.indexOf(ed)] || String(doAno.indexOf(ed) + 1) : null }; });
-}
-
 /** As provas do aluno num quadro só, em tinta (dono, 03/12/2026): com mais de uma, o quadro passa de uma para a outra a
  *  cada 5 s ("suas provas"), com bolinhas para escolher; para ao passar o mouse, ao focar e para quem prefere menos
  *  movimento. Com uma só, fica parado ("sua prova"). */
-function DestaqueProvas({ grupos, feitos }: { grupos: [string, IndiceProva[]][]; feitos: { sid: string; acertos: number; total: number }[] }) {
+function DestaqueProvas({ grupos, feitos }: { grupos: [string, IndiceProva[]][]; feitos: SimuladoFeito[] }) {
   const [i, setI] = useState(0);
   const [parado, setParado] = useState(false);
   const n = grupos.length;
@@ -87,16 +72,156 @@ function DestaqueProvas({ grupos, feitos }: { grupos: [string, IndiceProva[]][];
               <div className="sm2-nome"><h2>{escola}</h2>{cat && cat.instituicao !== escola && <small>{cat.instituicao}</small>}</div>
               <div className="sm2-anos" role="list">
                 {comRomanos(l).map(({ ed, romano }) => {
-                  const feito = feitos.find((x) => x.sid === 'prova:' + ed.id || x.sid.startsWith('prova:' + ed.id + ':'));
+                  const sit = situacaoDaProva(ed, feitos);
+                  const feito = sit.estado === 'nova' ? null : sit;
                   const det = `${plural(ed.questoes, 'questão', 'questões')}${ed.duracao_horas ? ` · ${String(ed.duracao_horas).replace('.', ',')} h` : ''}`;
                   return (
                     <Link key={ed.id} role="listitem" tabIndex={vez ? undefined : -1} to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className={'sm2-ano' + (feito ? ' feito' : '')}
                       title={feito ? `${ed.titulo} · feito: ${feito.acertos} de ${feito.total}` : `${ed.titulo} · ${det}`} aria-label={`${ed.titulo}, ${det}${feito ? `, feito: ${feito.acertos} de ${feito.total}` : ''}`}>
                       <b className="num">{ed.ano}</b>{romano && <small>{romano}</small>}
-                      {feito && <i className="num">{Math.round((feito.acertos / feito.total) * 100)}%</i>}
+                      {feito && feito.pct !== null && <i className="num">{feito.pct}%</i>}
                     </Link>
                   );
                 })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/** Tela larga (acima de 700px): tablet e computador. O convite dos Simulados só existe aqui; até 700px a aba fica como
+ *  estava (dono, 02/12/2026: "no celular, deixar como está"; o celular é uma entrega à parte). */
+function useTelaLarga(): boolean {
+  const q = '(min-width: 701px)';
+  const [larga, setLarga] = useState(() => typeof matchMedia !== 'undefined' && matchMedia(q).matches);
+  useEffect(() => {
+    if (typeof matchMedia === 'undefined') return;
+    const mq = matchMedia(q);
+    const f = () => setLarga(mq.matches);
+    f();
+    mq.addEventListener('change', f);
+    return () => mq.removeEventListener('change', f);
+  }, []);
+  return larga;
+}
+
+/** quantas provas do caderno aparecem antes do "ver todas" (3 linhas de 3) */
+const LIMITE_CADERNO = 9;
+
+/** a marca de cada prova no caderno: nota, a próxima, começada, falta um dia ou a fazer */
+function marcaDoCaderno(l: LinhaCaderno, c: Convite): { texto: string; certo: boolean; fala: string } {
+  if (l.sit.estado === 'feita') return { texto: l.sit.pct === null ? 'feita' : `${l.sit.pct}%`, certo: true, fala: `feita, ${l.sit.acertos} de ${l.sit.total}` };
+  if (l.ed.id === c.ed.id && c.motivo === 'nova') return { texto: 'a próxima', certo: false, fala: 'a próxima' };
+  if (l.andamento) return { texto: 'começada', certo: false, fala: 'começada, ainda não entregue' };
+  if (l.sit.estado === 'parcial') return { texto: 'falta 1 dia', certo: false, fala: 'um dia feito, falta o outro' };
+  return { texto: 'a fazer', certo: false, fala: 'a fazer' };
+}
+
+/** O convite (aprovado pelo dono em 03/12/2026): a aba abre com a próxima prova do aluno, as partes com questões e
+ *  tempo, um botão para começar e, ao lado, o caderno com todas as provas e a nota das que ele já fez. Com mais de uma
+ *  prova-alvo, o quadro passa de uma para a outra a cada 5 s, como antes; para ao passar o mouse, ao focar, depois que
+ *  o aluno escolhe algo e para quem prefere menos movimento. Regras em logica/simuladoConvite. */
+function ConviteProvas({ grupos, feitos, andamentos }: { grupos: [string, IndiceProva[]][]; feitos: SimuladoFeito[]; andamentos: SimuladoAndamento[] }) {
+  const [i, setI] = useState(0);
+  const [parado, setParado] = useState(false);
+  const [mexeu, setMexeu] = useState(false);
+  const [escolhas, setEscolhas] = useState<Record<string, ParteEnem>>({});
+  const [abertos, setAbertos] = useState<Record<string, boolean>>({});
+  const n = grupos.length;
+  useEffect(() => {
+    if (n < 2 || parado || mexeu || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const t = window.setInterval(() => setI((x) => (x + 1) % n), 5000);
+    return () => window.clearInterval(t);
+  }, [n, parado, mexeu]);
+  const atual = Math.min(i, n - 1);
+  const catAtual = provaPorId(grupos[atual][1][0].catalogoId);
+  return (
+    <section className="sm3-convite" aria-label={n > 1 ? 'Suas próximas provas' : 'Sua próxima prova'} aria-roledescription={n > 1 ? 'carrossel' : undefined}
+      onMouseEnter={() => setParado(true)} onMouseLeave={() => setParado(false)} onFocus={() => setParado(true)} onBlur={() => setParado(false)}>
+      <div className="sm2-lado">
+        {n > 1 && <span className="sm2-pontos" role="group" aria-label="Escolher a prova">
+          {grupos.map(([g], k) => <button key={g} type="button" aria-label={g} aria-pressed={k === atual} onClick={() => { setI(k); setMexeu(true); }} />)}
+        </span>}
+        {catAtual && <Link className="sm2-sobre" to={`/provas/${catAtual.id}`} aria-label={`Sobre a prova ${grupos[atual][0]}`} title="Sobre a prova"><Icone nome="direita" tam={18} /></Link>}
+      </div>
+      {/* todas as provas ocupam o mesmo lugar e só a da vez aparece: o quadro tem sempre a altura da maior e não pula */}
+      <div className="sm3-pilha">
+        {grupos.map(([escola, l], k) => {
+          const c = montaConvite(l, feitos, andamentos);
+          if (!c) return null;
+          const vez = k === atual;
+          const foco = vez ? undefined : -1;
+          const parte = c.parte ? escolhas[escola] || c.parte : null;
+          const rotulo = rotuloDoBotao(acaoDaParte(c.ed, parte, c.sit, andamentos), parte);
+          const destino = `/simulados/prova/${encodeURIComponent(c.ed.id)}${parte ? `?parte=${parte}` : ''}`;
+          const total = c.caderno.length;
+          // caderno comprido: as 8 mais recentes e "ver todas"; se a próxima ficaria escondida, mostra tudo
+          const tudo = total <= LIMITE_CADERNO || abertos[escola] || c.caderno.findIndex((x) => x.ed.id === c.ed.id) >= LIMITE_CADERNO - 1;
+          const linhas = tudo ? c.caderno : c.caderno.slice(0, LIMITE_CADERNO - 1);
+          return (
+            <div key={escola} className={'sm3-vez' + (vez ? ' on' : '')} aria-hidden={!vez}>
+              <div className="sm3-a">
+                <h2>{escola} <span className="num">{c.ed.ano}</span>{c.romano && <small>{c.romano}</small>}</h2>
+                <p className="sm3-porque num">{fraseDoConvite(c)}</p>
+                {parte ? (
+                  <fieldset className="sm3-partes">
+                    <legend className="sr">Qual parte?</legend>
+                    {ORDEM_PARTES.map((pt) => {
+                      const info = PARTES_ENEM[pt];
+                      return (
+                        <label key={pt} className={'sm3-parte' + (pt === parte ? ' sel' : '')}>
+                          <input type="radio" className="sr" name={'sm3-parte-' + c.ed.id} tabIndex={foco} checked={pt === parte}
+                            onChange={() => { setEscolhas((x) => ({ ...x, [escola]: pt })); setMexeu(true); }} />
+                          <b>{pt === 'inteira' ? info.nome : info.dia}</b>
+                          <span>{pt === 'inteira' ? info.dia : info.nome}</span>
+                          {/* questões e tempo: numa linha quando cabe; em quadro estreito, uma embaixo da outra (nunca partido no meio) */}
+                          <small className="num"><span>{plural(questoesDaParte(c.ed, pt), 'questão', 'questões')}</span><span>{info.tempo}</span></small>
+                        </label>
+                      );
+                    })}
+                  </fieldset>
+                ) : (
+                  // prova sem dias: um quadro só, sem escolha, com a fase (é ela que o I, II... do título resume)
+                  <div className="sm3-partes">
+                    <p className="sm3-parte fixa">
+                      <b>{c.ed.fase.trim() || 'Prova inteira'}</b>
+                      <small className="num"><span>{plural(c.ed.questoes, 'questão', 'questões')}</span>{c.ed.duracao_horas ? <span>{String(c.ed.duracao_horas).replace('.', ',')} h</span> : null}</small>
+                    </p>
+                  </div>
+                )}
+                <div className="sm3-ir">
+                  <Link className="sm3-comecar" to={destino} tabIndex={foco}>{rotulo} <Icone nome="seta" tam={20} /></Link>
+                  <p className="sm3-nota">Com o tempo oficial da prova.<br />Dá para pausar e continuar depois.</p>
+                </div>
+              </div>
+              <div className="sm3-b">
+                <div className="sm3-b-cab"><b>{escola === 'ENEM' ? 'Provas do ENEM' : 'Provas anteriores'}</b><span className="num">{c.feitas} de {total} {total === 1 ? 'feita' : 'feitas'}</span></div>
+                <Barra valor={c.feitas / total} rotulo={`${c.feitas} de ${plural(total, 'prova feita', 'provas feitas')}`} />
+                <ul className="sm3-anos">
+                  {linhas.map((x) => {
+                    const m = marcaDoCaderno(x, c);
+                    return (
+                      <li key={x.ed.id}>
+                        <Link tabIndex={foco} to={`/simulados/prova/${encodeURIComponent(x.ed.id)}`}
+                          className={'sm3-ano' + (m.certo ? ' feito' : '') + (x.ed.id === c.ed.id ? ' agora' : '')} title={x.ed.titulo} aria-label={`${x.ed.titulo}, ${m.fala}`}>
+                          <b className="num">{x.ed.ano}{x.romano && <i>{x.romano}</i>}</b>
+                          <small className="num">{m.certo && <Icone nome="check" tam={13} />}{m.texto}</small>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                  {!tudo && (
+                    <li>
+                      <button type="button" className="sm3-ano sm3-mais" tabIndex={foco} aria-label={`Ver todas as ${total} provas`}
+                        onClick={() => { setAbertos((x) => ({ ...x, [escola]: true })); setMexeu(true); }}>
+                        <b className="num">+{total - linhas.length}</b><small>ver todas</small>
+                      </button>
+                    </li>
+                  )}
+                </ul>
               </div>
             </div>
           );
@@ -114,6 +239,7 @@ export function Simulados() {
   const aba = qs.get('aba') === 'historico' ? 'historico' : qs.get('aba') === 'conteudo' ? 'conteudo' : 'prova';
   // pedido do dono (09/11/2026): abre na região das provas do aluno (+ ENEM); "Minhas provas-alvo" continua como opção
   const rg = useRegiao();
+  const larga = useTelaLarga();
   // o filtro fica no endereço (?r=): voltar de uma prova devolve a mesma lista (revisão 02/12)
   const so = (qs.get('r') as 'alvo' | FiltroRegiao | null) || (rg.minhas.length ? 'minha' : 'todas');
   // escolher uma região tira a busca (com busca, a lista procura em todas as regiões)
@@ -152,14 +278,19 @@ export function Simulados() {
   for (const ed of daAlvo) { const l = gruposAlvo.get(ed.escola) || []; l.push(ed); gruposAlvo.set(ed.escola, l); }
   for (const l of gruposAlvo.values()) l.sort((a, b) => b.ano.localeCompare(a.ano) || a.fase.localeCompare(b.fase));
   const destaque = [...gruposAlvo.entries()].sort((a, b) => (e.perfil?.provasAlvo || []).indexOf(a[1][0].catalogoId) - (e.perfil?.provasAlvo || []).indexOf(b[1][0].catalogoId));
-  const semAlvo = (gs: typeof ordemGrupos) => gs.filter(([, l]) => !alvo.has(l[0].catalogoId));
+  // tela larga (convite, dono 03/12/2026): quem ainda não escolheu prova-alvo recebe o convite do ENEM, a prova de
+  // todo mundo (como o Início), e o ENEM sai da grade de baixo para não aparecer duas vezes
+  const enem = eds.filter((x) => x.catalogoId === 'enem');
+  const enemPadrao = larga && !destaque.length && enem.length > 0;
+  const convites: [string, IndiceProva[]][] = enemPadrao ? [[enem[0].escola, enem]] : destaque;
+  const semAlvo = (gs: typeof ordemGrupos) => gs.filter(([, l]) => !alvo.has(l[0].catalogoId) && !(enemPadrao && l[0].catalogoId === 'enem'));
   const todosGrupos = () => { const g = new Map<string, IndiceProva[]>(); for (const ed of eds) { const l = g.get(ed.escola) || []; l.push(ed); g.set(ed.escola, l); }
     for (const l of g.values()) l.sort((a, b) => b.ano.localeCompare(a.ano) || a.fase.localeCompare(b.fase)); return [...g.entries()].sort((a, b) => a[0].localeCompare(b[0])); };
   // região sem outras provas: a grade mostra as de todas as regiões, para nunca ficar vazia
   const grade = termos.length ? ordemGrupos : (semAlvo(ordemGrupos).length ? semAlvo(ordemGrupos) : semAlvo(todosGrupos()));
 
   return (
-    <div className="conteudo">
+    <div className={'conteudo' + (larga ? ' sm3' : '')}>
       {/* sem título nem frase de apoio na tela (dono, 03/12/2026: "o título não precisa estar ali"); o menu já diz onde
           o aluno está. O h1 fica só para leitores de tela */}
       <h1 className="sr">Simulados</h1>
@@ -173,9 +304,21 @@ export function Simulados() {
       {aba === 'prova' && (
         <>
           {/* as provas do aluno primeiro; a busca vem abaixo delas (dono, 03/12/2026) */}
-          {destaque.length > 0 && <DestaqueProvas grupos={destaque} feitos={feitos} />}
+          {/* tela larga: o convite (próxima prova, partes, botão e caderno) e o atalho para o simulado curto; até
+              700px, o quadro de antes, sem mudança */}
+          {larga
+            ? convites.length > 0 && <ConviteProvas grupos={convites} feitos={feitos} andamentos={andamento} />
+            : destaque.length > 0 && <DestaqueProvas grupos={destaque} feitos={feitos} />}
+          {larga && eds.length > 0 && (
+            <div className="sm3-curto">
+              <Icone nome="cronometro" tam={22} />
+              <p><b>Pouco tempo hoje?</b> Monte um simulado de {QTDS_CONTEUDO[0]} a {QTDS_CONTEUDO[QTDS_CONTEUDO.length - 1]} questões, só com os conteúdos que você escolher.</p>
+              <Link className="btn sec" to="/simulados?aba=conteudo">Montar por conteúdo</Link>
+            </div>
+          )}
           {eds.length > 0 && (
             <div className="sm2-topo">
+              {larga && <h2>{termos.length ? 'Provas encontradas' : 'Outras faculdades'}</h2>}
               <label className="ep-busca sm2-busca"><Icone nome="busca" /><span className="sr">Buscar prova</span>
                 <input type="search" value={busca} onChange={(ev) => setBusca(ev.target.value)} placeholder="Buscar instituição ou ano" /></label>
               <div className="sm2-seg" role="group" aria-label="Quais provas">
@@ -200,14 +343,15 @@ export function Simulados() {
                     </div>
                     <div className="sm2-anos" role="list">
                       {comRomanos(l).map(({ ed, romano }) => {
-                        // feito: a prova inteira ou um dos dias (ENEM por dia), o mais recente
-                        const feito = feitos.find((x) => x.sid === 'prova:' + ed.id || x.sid.startsWith('prova:' + ed.id + ':'));
+                        // feito: a prova inteira ou um dos dias do ENEM (regra em logica/simuladoConvite)
+                        const sit = situacaoDaProva(ed, feitos);
+                        const feito = sit.estado === 'nova' ? null : sit;
                         const det = `${plural(ed.questoes, 'questão', 'questões')}${ed.duracao_horas ? ` · ${String(ed.duracao_horas).replace('.', ',')} h` : ''}`;
                         return (
                           <Link key={ed.id} role="listitem" to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className={'sm2-ano' + (feito ? ' feito' : '')}
                             title={feito ? `${ed.titulo} · feito: ${feito.acertos} de ${feito.total}` : `${ed.titulo} · ${det}`} aria-label={`${ed.titulo}, ${det}${feito ? `, feito: ${feito.acertos} de ${feito.total}` : ''}`}>
                             <b className="num">{ed.ano}</b>{romano && <small>{romano}</small>}
-                            {feito && <i className="num">{Math.round((feito.acertos / feito.total) * 100)}%</i>}
+                            {feito && feito.pct !== null && <i className="num">{feito.pct}%</i>}
                           </Link>
                         );
                       })}

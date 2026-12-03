@@ -846,6 +846,120 @@
 .sm2-lado { align-items: center; }
 .sm2-pontos { padding-top: 0; }
 .sm2-vez { padding-right: 120px; } .sm2-vez .sm2-anos { margin-right: -120px; }
+/* O CONVITE DOS SIMULADOS (aprovado pelo dono em 03/12/2026; telas/Simulados.tsx, regras em logica/simuladoConvite.ts).
+   Só acima de 700px: a tela só monta o convite em tela larga, e até 700px a aba fica como estava (regra do dono para o
+   celular). Quadro em tinta, igual nos dois temas: à esquerda a próxima prova, as partes com questões e tempo e o botão
+   em lima; à direita o caderno, com todas as provas e a nota das feitas. Abaixo, a faixa do simulado curto e as outras
+   faculdades, em cartões menores (3 colunas) para não disputar com o convite. */
+@media (min-width: 701px) {
+  .sm3-convite { position: relative; margin: 0 0 16px; padding: 34px 38px 36px; border-radius: 24px; background: #2B2722; color: #FCFAF5; box-shadow: var(--sombra-folha); }
+  .sm3-convite .sm2-lado { top: 30px; right: 34px; }
+  .sm3-convite .sm2-sobre { color: #CFC8BC; }
+  .sm3-convite .sm2-sobre:hover { background: rgba(255, 255, 255, .1); color: #FCFAF5; }
+  .sm3-convite .sm2-sobre:focus-visible { outline: 3px solid var(--marca-lima); outline-offset: 2px; }
+  .sm3-pilha { display: grid; container-type: inline-size; }
+  .sm3-vez { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 28px 48px; align-items: end; min-width: 0; visibility: hidden; opacity: 0; transform: translateY(10px); pointer-events: none; }
+  .sm3-vez.on { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity .45s ease-out, transform .45s ease-out; }
+  /* a coluna do convite ocupa a altura toda: título sempre no alto, botão sempre embaixo (o título não pula quando o
+     quadro passa de uma prova para a outra) */
+  .sm3-a { min-width: 0; align-self: stretch; display: flex; flex-direction: column; }
+  .sm3-a h2 { margin: 0; padding: 0; font: 800 54px/1 var(--titulo); letter-spacing: -.035em; color: #FCFAF5; overflow-wrap: break-word; }
+  .sm3-a h2 span { color: var(--marca-lima); }
+  .sm3-a h2 small { margin-left: .28em; font: 700 .5em/1 var(--leitura); letter-spacing: .04em; color: #CFC8BC; }
+  .sm3-porque { margin: 12px 0 26px; padding: 0; font-size: 17px; line-height: 1.4; color: #CFC8BC; }
+  .sm3-partes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .sm3-parte { position: relative; display: grid; gap: 3px; align-content: start; padding: 14px 16px 15px; border-radius: 14px; border: 1.5px solid rgba(255, 255, 255, .28); color: #FCFAF5; cursor: pointer; transition: border-color .15s, background .15s; }
+  .sm3-parte:hover { border-color: rgba(255, 255, 255, .6); }
+  .sm3-parte b { font: 700 18px/1.15 var(--titulo); letter-spacing: -.015em; }
+  .sm3-parte > span { font-size: 14px; line-height: 1.3; color: #CFC8BC; }
+  .sm3-parte small { display: flex; flex-wrap: wrap; column-gap: .35em; margin-top: 5px; font-size: 13.5px; line-height: 1.3; font-weight: 600; }
+  .sm3-parte small span { font: inherit; color: inherit; white-space: nowrap; }
+  .sm3-parte small span + span::before { content: '· '; }
+  .sm3-parte.sel { background: #FCFAF5; border-color: #FCFAF5; color: #2B2722; }
+  .sm3-parte.sel > span { color: #5F574C; }
+  .sm3-parte:has(input:focus-visible) { outline: 3px solid var(--marca-lima); outline-offset: 2px; }
+  @supports not selector(:has(*)) { .sm3-parte:focus-within { outline: 3px solid var(--marca-lima); outline-offset: 2px; } }
+  .sm3-parte.fixa { grid-column: 1 / -1; justify-self: start; margin: 0; min-width: min(100%, 210px); cursor: default; }
+  .sm3-parte.fixa:hover { border-color: rgba(255, 255, 255, .28); }
+  .sm3-ir { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; margin-top: auto; padding-top: 22px; }
+  .sm3-comecar { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 30px; border-radius: 13px; background: var(--marca-lima); color: #2B2722; font: 700 18px/1 var(--fonte); text-decoration: none; white-space: nowrap; box-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+  .sm3-comecar:hover { filter: brightness(1.05); }
+  .sm3-comecar:active { transform: translateY(1px); }
+  .sm3-comecar:focus-visible { outline: 3px solid #FCFAF5; outline-offset: 3px; }
+  .sm3-nota { margin: 0; padding: 0; font-size: 14px; line-height: 1.35; color: #CFC8BC; }
+  /* o caderno: a folga de cima guarda o lugar das bolinhas e da seta, que ficam no canto do quadro */
+  .sm3-b { display: grid; gap: 14px; margin-top: 44px; padding: 18px 18px 20px; border-radius: 18px; background: rgba(255, 255, 255, .055); border: 1px solid rgba(255, 255, 255, .12); min-width: 0; }
+  .sm3-b-cab { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+  .sm3-b-cab b { font: 700 16px/1.2 var(--titulo); letter-spacing: -.01em; }
+  .sm3-b-cab span { font-size: 14px; color: #CFC8BC; }
+  .sm3-b .barra { background: rgba(255, 255, 255, .14); }
+  .sm3-b .barra > i { background: var(--marca-lima); }
+  .sm3-anos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .sm3-anos li { display: grid; min-width: 0; }
+  .sm3-ano { display: grid; gap: 4px; align-content: center; min-height: 66px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid rgba(255, 255, 255, .22); background: none; color: #FCFAF5; text-align: left; text-decoration: none; font: inherit; cursor: pointer; transition: border-color .15s, background .15s; }
+  .sm3-ano b { font: 700 19px/1 var(--titulo); letter-spacing: -.01em; }
+  .sm3-ano b i { margin-left: 5px; font: 700 13px/1 var(--leitura); letter-spacing: .04em; color: #CFC8BC; }
+  .sm3-ano small { font-size: 13px; line-height: 1.2; color: #CFC8BC; }
+  .sm3-ano.feito { border-color: color-mix(in srgb, var(--marca-lima) 62%, transparent); }
+  .sm3-ano.feito small { display: inline-flex; align-items: center; gap: 5px; color: var(--marca-lima); font-weight: 700; }
+  .sm3-ano.feito small svg { stroke-width: 3; }
+  .sm3-ano.agora { border-color: #FCFAF5; background: rgba(255, 255, 255, .08); }
+  .sm3-ano.agora:not(.feito) small { color: #FCFAF5; font-weight: 600; }
+  .sm3-ano:hover { border-color: #FCFAF5; background: rgba(255, 255, 255, .12); }
+  .sm3-ano:focus-visible { outline: 3px solid var(--marca-lima); outline-offset: 2px; }
+  /* convite e caderno lado a lado, mas com pouco espaço (1280px com o menu aberto): questões e tempo em duas linhas */
+  @container (max-width: 1000px) {
+    .sm3-parte small { flex-direction: column; }
+    .sm3-parte small span + span::before { content: none; }
+  }
+  /* quadro estreito (tablet, ou computador com a janela pequena): o caderno desce para baixo do convite */
+  @container (max-width: 860px) {
+    .sm3-vez { grid-template-columns: minmax(0, 1fr); }
+    .sm3-a h2 { font-size: 44px; padding-right: 110px; }
+    .sm3-b { margin-top: 0; }
+    .sm3-anos { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+    .sm3-parte small { flex-direction: row; }
+    .sm3-parte small span + span::before { content: '· '; }
+  }
+  @container (max-width: 560px) {
+    .sm3-partes { grid-template-columns: minmax(0, 1fr); }
+    .sm3-parte { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; }
+    .sm3-parte > span { grid-column: 1; }
+    .sm3-parte small { grid-column: 2; grid-row: 1 / span 2; align-self: center; flex-direction: column; align-items: flex-end; margin-top: 0; }
+    .sm3-parte small span + span::before { content: none; }
+    .sm3-parte.fixa small { grid-column: 1; grid-row: auto; align-items: flex-start; margin-top: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sm3-vez.on, .sm3-parte, .sm3-ano { transition: none; } }
+
+  /* simulado curto: uma linha discreta, na folha, que leva para "Por conteúdo" */
+  .sm3-curto { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; margin: 0 0 40px; padding: 14px 16px 14px 22px; border-radius: 16px; background: var(--folha); border: 1px solid var(--linha); box-shadow: var(--sombra-folha); }
+  .sm3-curto > svg { flex: none; color: var(--lapis); }
+  .sm3-curto p { flex: 1 1 320px; min-width: 0; margin: 0; padding: 0; font-size: 16px; line-height: 1.4; color: var(--lapis); }
+  .sm3-curto p b { color: var(--tinta); font-weight: 600; }
+  .sm3-curto .btn { flex: none; }
+
+  /* as outras faculdades: título ao lado da busca e cartões menores, em 3 colunas, com o nome inteiro (nada cortado) */
+  .sm3 .sm2-topo { margin: 0 0 18px; gap: 12px; }
+  .sm3 .sm2-topo h2 { flex: 1 1 auto; margin: 0; padding: 0; font: 700 var(--fs-secao)/1.2 var(--titulo); letter-spacing: -.015em; color: var(--tinta); }
+  .sm3 .sm2-busca { flex: 0 1 360px; height: 46px; }
+  .sm3 .sm2-grade { columns: 300px; column-gap: 14px; }
+  .sm3 .sm2-grade .sm2-card { margin: 0 0 14px; gap: 13px; padding: 16px 18px 18px; border-radius: 16px; }
+  .sm3 .sm2-grade .sm2-card .sm2-nome h2 { font: 700 20px/1.15 var(--titulo); letter-spacing: -.02em; }
+  .sm3 .sm2-grade .sm2-nome small { font-size: 13.5px; line-height: 1.3; white-space: normal; overflow: visible; text-overflow: clip; }
+  .sm3 .sm2-grade .sm2-sobre { width: 30px; height: 30px; margin: -3px -6px 0 0; }
+  .sm3 .sm2-grade .sm2-anos { gap: 6px; }
+  .sm3 .sm2-grade .sm2-ano { min-height: 38px; padding: 9px 12px; border-radius: 10px; }
+  .sm3 .sm2-grade .sm2-ano b { font-size: 15px; }
+}
+/* no toque (tablet), os anos da grade guardam os 44px de alvo */
+@media (min-width: 701px) and (pointer: coarse) {
+  .sm3 .sm2-grade .sm2-ano { min-height: 44px; }
+  .sm3 .sm2-grade .sm2-sobre { width: 44px; height: 44px; margin: -8px -10px -6px 0; }
+  .sm3-convite .sm2-lado { top: 25px; right: 28px; }
+  .sm3-convite .sm2-sobre { width: 44px; height: 44px; }
+  .sm3-convite .sm2-pontos { gap: 15px; }
+  .sm3-convite .sm2-pontos button::before { inset: -18px -7.5px; }
+}
 /* topo da questão (03/12/2026): o contador "15 de 98" nunca se parte entre duas linhas, em nenhuma largura */
 .q-barq .t-cont { white-space: nowrap; }
 /* topo da questão no celular (03/12/2026): "Intermediário · 15 de 44" ficava partido em duas linhas. O texto vem em partes
