@@ -593,14 +593,14 @@
    "passos": [
     {
      "faz": "Ache a segunda raiz pela simetria",
-     "conta": "0,65 − 0,1 = 0,55 → t₂ = 0,65 + 0,55 = 1,2",
+     "conta": "0,65 − 0,1 = 0,55 | t₂ = 0,65 + 0,55 = 1,2",
      "porque": "O vértice fica no meio das raízes; a primeira está 0,55 antes dele, a segunda está 0,55 depois.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a forma fatorada",
      "conta": "f(t) = a(t − 0,1)(t − 1,2)",
-     "porque": "Toda quadrática com raízes 0,1 e 1,2 tem essa forma; falta só a.",
+     "porque": "Raiz é o instante em que a posição vale zero. Com raízes 0,1 e 1,2, um dos parênteses zera em cada uma; falta só o a.",
      "tipo": "calcular"
     },
     {
@@ -612,12 +612,12 @@
     {
      "faz": "Desenvolva a função",
      "conta": "−250(t² − 1,3t + 0,12) = −250t² + 325t − 30",
-     "porque": "Soma das raízes 1,3 e produto 0,12 dão o trinômio; depois distribua o −250.",
+     "porque": "Multiplique (t − 0,1)(t − 1,2) termo a termo: t² − 1,2t − 0,1t + 0,12 = t² − 1,3t + 0,12. Depois distribua o −250 em cada termo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "f(t) = −250t² + 325t − 30 → alternativa D",
+     "conta": "f(t) = −250t² + 325t − 30",
      "porque": "É exatamente a função da alternativa D.",
      "tipo": "concluir"
     }
@@ -625,9 +625,9 @@
    "resposta": "Alternativa D — f(t) = −250t² + 325t − 30",
    "checagem": "Teste em D os dados do gráfico: f(0,1) = −2,5 + 32,5 − 30 = 0 e o vértice está em t = −325/(2 · (−250)) = 0,65, com f(0,65) = −105,625 + 211,25 − 30 = 75,625 = 605/8.",
    "erradas": {
-    "A": "A não confere: f(0,1) = −3,025 − 36,3 + 33,275 = −6,05, e o gráfico passa por (0,1; 0).",
-    "B": "B não confere: as raízes de B são 0,1 e 1,1, com vértice em t = 0,6, e o gráfico tem o vértice em t = 0,65.",
-    "C": "C sai de trocar os sinais das raízes: −250(t + 0,1)(t + 1,2) = −250t² − 325t − 30, que corta o eixo em tempos negativos.",
+    "A": "Sai do mesmo vértice errado da alternativa B (t = 0,6, a = −302,5) e ainda distribui o −302,5 só no t², com +302,5 nos outros termos: −302,5t² − 363t + 33,275.",
+    "B": "Sai de ler o vértice em t = 0,6 em vez de 0,65: a outra raiz vira 1,1 e a · 0,5 · (−0,5) = 605/8 dá a = −302,5. Topo certo, parábola deslocada.",
+    "C": "Sai de distribuir o −250 só no t² e usar +250 nos outros termos: −250t² + 250 · (−1,3t) + 250 · 0,12 = −250t² − 325t + 30.",
     "E": "E sai de usar a = −1, esquecendo a altura do vértice: −(t − 0,1)(t − 1,2) = −t² + 1,3t − 0,12, com máximo 0,3025 e não 605/8."
    },
    "armadilha": "As raízes certas não bastam (E tem as mesmas): o coeficiente a sai da altura do vértice, 605/8.",
@@ -646,6 +646,10 @@
   ],
   "quadro": [
    {
+    "linha": "0,65 − 0,1 = 0,55",
+    "nota": "distância até o vértice"
+   },
+   {
     "linha": "t₂ = 0,65 + 0,55 = 1,2",
     "nota": "simetria em torno do vértice"
    },
@@ -654,15 +658,11 @@
     "nota": "forma fatorada"
    },
    {
-    "linha": "a · 0,55 · (−0,55) = 605/8",
+    "linha": "a(0,65 − 0,1)(0,65 − 1,2) = 605/8 → a · 0,55 · (−0,55) = 75,625 → a = 75,625/(−0,3025) = −250",
     "nota": "vértice: f(0,65) = 605/8"
    },
    {
-    "linha": "a = 75,625/(−0,3025) = −250",
-    "nota": "o −0,3025 passa dividindo"
-   },
-   {
-    "linha": "f(t) = −250t² + 325t − 30",
+    "linha": "−250(t² − 1,3t + 0,12) = −250t² + 325t − 30",
     "nota": "distribui o −250"
    }
   ],
@@ -676,7 +676,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9679f6c8": {
   "n": "5",
