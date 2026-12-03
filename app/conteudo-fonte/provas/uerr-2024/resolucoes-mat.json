@@ -33,21 +33,21 @@
    "pista": "Identifique a e b em L(n) = 8n − n²/325 antes de usar a fórmula do vértice.",
    "passos": [
     {
-     "faz": "Identifique a e b",
-     "conta": "a = −1/325 | b = 8",
-     "porque": "O termo com n² dá a; o termo com n dá b.",
+     "faz": "Leia a função",
+     "conta": "L(n) = 8n − n²/325 | a = −1/325 | b = 8",
+     "porque": "a é o número que multiplica n², com o sinal: −n²/325 = −1/325 × n². b é o que multiplica n.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o n do vértice",
-     "conta": "nᵥ = −8/(2 × (−1/325)) = 8 × 325/2 = 1 300",
-     "porque": "Dividir por 2/325 é multiplicar por 325/2.",
+     "conta": "nᵥ = −b/(2a) = −8/(2 × (−1/325)) = −8/(−2/325) = 8 × 325/2 = 1 300",
+     "porque": "a < 0: a parábola abre para baixo, e o maior lucro fica no vértice (o ponto mais alto), em n = −b/(2a). Dois negativos dividindo dão positivo, e dividir por 2/325 é multiplicar por 325/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o lucro máximo",
-     "conta": "L(1 300) = 8 × 1 300 − 1300²/325 = 10 400 − 5 200 = 5 200",
-     "porque": "1 300² = 1 690 000, e 1690000/325 = 5 200.",
+     "conta": "L(1 300) = 8 × 1 300 − 1 300²/325 = 10 400 − 1 690 000/325 = 10 400 − 5 200 = 5 200",
+     "porque": "Troque n por 1 300 na função: 1 300² = 1 300 × 1 300 = 1 690 000.",
      "tipo": "calcular"
     },
     {
@@ -60,12 +60,12 @@
    "resposta": "Alternativa A — 1 300 unidades e R$ 5 200,00",
    "checagem": "Pela simetria: L(n) = n(8 − n/325) zera em n = 0 e n = 2 600; o vértice fica no meio, 1 300.",
    "erradas": {
-    "B": "B não confere: L(650) = 5 200 − 1 300 = 3 900, e não 10 400.",
-    "C": "C sai de trocar a ordem: 5 200 é o lucro e 1 300 a quantidade.",
-    "D": "D sai de esquecer o 2 de −b/(2a): 8 × 325 = 2 600, que é a raiz, onde o lucro é zero.",
-    "E": "E sai de calcular só 8 × 1 300 = 10 400, sem descontar 1300²/325."
+    "B": "Não confere: com 650 unidades o lucro é L(650) = 5 200 − 1 300 = 3 900, não 10 400. E 10 400 = 8 × 1 300 é só a 1ª parte do lucro no vértice, sem descontar 1 300²/325.",
+    "C": "Sai de trocar a ordem: 5 200 é o lucro e 1 300, a quantidade.",
+    "D": "Sai de esquecer o 2 de −b/(2a): 8 × 325 = 2 600, que é a outra raiz, onde o lucro é zero.",
+    "E": "Sai de calcular só 8 × 1 300 = 10 400, sem descontar 1 300²/325 = 5 200."
    },
-   "armadilha": "Esquecer de subtrair o termo n²/325 ao calcular o lucro (10 400 no lugar de 5 200).",
+   "armadilha": "Esquecer de subtrair o termo n²/325 ao calcular o lucro: 8 × 1 300 = 10 400, e a resposta vira 1 300 unidades e R$ 10 400,00, alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "a quantidade que maximiza o lucro e o lucro máximo",
@@ -81,19 +81,23 @@
   ],
   "quadro": [
    {
-    "linha": "nᵥ = −8/(2 × (−1/325))",
-    "nota": "fórmula do vértice"
+    "linha": "L(n) = 8n − n²/325",
+    "nota": "lucro"
    },
    {
-    "linha": "nᵥ = 8 × 325/2 = 1 300",
-    "nota": "dividir pela fração é multiplicar pela inversa"
+    "linha": "a = −1/325",
+    "nota": "a"
    },
    {
-    "linha": "L = 10 400 − 1690000/325",
-    "nota": "substitui n = 1 300"
+    "linha": "b = 8",
+    "nota": "b"
    },
    {
-    "linha": "L = 10 400 − 5 200 = 5 200",
+    "linha": "nᵥ = −b/(2a) = −8/(2 × (−1/325)) = −8/(−2/325) = 8 × 325/2 = 1 300",
+    "nota": "vértice"
+   },
+   {
+    "linha": "L(1 300) = 8 × 1 300 − 1 300²/325 = 10 400 − 1 690 000/325 = 10 400 − 5 200 = 5 200",
     "nota": "lucro máximo"
    }
   ],
@@ -112,7 +116,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0083"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5eee62f8": {
   "n": "26",

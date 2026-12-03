@@ -353,41 +353,41 @@
    "passos": [
     {
      "faz": "Escreva o valor por assento",
-     "conta": "900 + 50 × (90 − x) = 5 400 − 50x",
-     "porque": "Cada assento vazio acrescenta R$ 50,00 ao preço de cada ocupado.",
+     "conta": "n = 90 − x | 900 + 50 × (90 − x) = 900 + 4 500 − 50x = 5 400 − 50x",
+     "porque": "x = assentos ocupados; os desocupados são n = 90 − x. Cada desocupado soma R$ 50,00 aos R$ 900,00 fixos: 50 × 90 = 4 500 e 50 × x = 50x.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a receita",
      "conta": "R(x) = x × (5 400 − 50x)",
-     "porque": "Número de assentos ocupados vezes o valor de cada um.",
+     "porque": "Receita = número de assentos ocupados vezes o valor de cada um.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o vértice",
-     "conta": "raízes: 0 e 5 400/50 = 108 → x = 54",
-     "porque": "O máximo fica no meio das raízes, e 54 cabe nos 90 assentos.",
+     "conta": "5 400 − 50x = 0 → 50x = 5 400 → x = 108 | xv = (0 + 108)/2 = 54",
+     "porque": "As raízes (os x em que R vale zero) são x = 0 e o x que zera o preço. O termo x × (−50x) = −50x² é negativo: a parábola abre para baixo, e o ponto mais alto, o vértice, fica no meio das raízes. 54 cabe nos 90 assentos.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a receita máxima",
-     "conta": "R(54) = 54 × (5 400 − 2 700) = 54 × 2 700 = 145 800",
+     "conta": "R(54) = 54 × (5 400 − 50 × 54) = 54 × (5 400 − 2 700) = 54 × 2 700 = 145 800",
      "porque": "Com 54 ocupados, cada um paga R$ 2.700,00.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "R$ 145.800,00: entre 140 000 e 150 000 → alternativa A",
-     "porque": "É a faixa que contém o valor.",
+     "conta": "140 000 < 145 800 < 150 000",
+     "porque": "R$ 145.800,00 está na faixa da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — entre R$ 140.000,00 e R$ 150.000,00",
    "checagem": "Vizinhos dão menos: R(53) = 53 × 2 750 = 145 750 e R(55) = 55 × 2 650 = 145 750. Com o avião cheio, R(90) = 90 × 900 = 81 000.",
    "erradas": {
-    "B": "Não confere: a receita máxima é R(54) = 145 800, abaixo de 170 000.",
-    "C": "Não confere: a receita máxima é R(54) = 145 800, abaixo de 150 000.",
-    "D": "Não confere: a receita máxima é R(54) = 145 800, abaixo de 160 000."
+    "B": "Não confere: o topo da parábola é R(54) = 145 800, e todo outro número de ocupados dá menos (R(53) = R(55) = 145 750; avião cheio, 81 000). Nenhuma receita chega a 170 000.",
+    "C": "Não confere: o maior valor é 145 800, e ele fica abaixo de 150 000. O engano mais perto é ler 145.800 como se já passasse de 150 mil.",
+    "D": "Não confere: o topo da parábola é R(54) = 145 800, e todo outro número de ocupados dá menos (R(53) = R(55) = 145 750). Nenhuma receita chega a 160 000."
    },
    "armadilha": "Achar que avião cheio dá a maior receita: com 90 ocupados são só 81 000 reais.",
    "alerta": "",
@@ -405,36 +405,32 @@
   ],
   "quadro": [
    {
-    "linha": "v = 900 + 50 × (90 − x)",
+    "linha": "n = 90 − x",
+    "nota": "desocupados"
+   },
+   {
+    "linha": "900 + 50 × (90 − x) = 900 + 4 500 − 50x = 5 400 − 50x",
     "nota": "valor por assento"
    },
    {
-    "linha": "v = 5400 − 50x",
-    "nota": "distribui"
-   },
-   {
-    "linha": "R(x) = x × (5400 − 50x)",
+    "linha": "R(x) = x × (5 400 − 50x)",
     "nota": "receita"
    },
    {
-    "linha": "5400/50 = 108",
+    "linha": "5 400 − 50x = 0 → 50x = 5 400 → x = 108",
     "nota": "outra raiz"
    },
    {
-    "linha": "x = (0 + 108)/2 = 54",
+    "linha": "xv = (0 + 108)/2 = 54",
     "nota": "meio das raízes"
    },
    {
-    "linha": "R(54) = 54 × (5400 − 2700)",
-    "nota": "substitui x = 54"
+    "linha": "R(54) = 54 × (5 400 − 50 × 54) = 54 × (5 400 − 2 700) = 54 × 2 700 = 145 800",
+    "nota": "receita máxima"
    },
    {
-    "linha": "R(54) = 54 × 2700",
-    "nota": "subtrai"
-   },
-   {
-    "linha": "R(54) = 145800",
-    "nota": "multiplica"
+    "linha": "140 000 < 145 800 < 150 000",
+    "nota": "faixa"
    }
   ],
   "visual": null,
@@ -447,7 +443,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0014"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6e3898a1": {
   "n": "59",
