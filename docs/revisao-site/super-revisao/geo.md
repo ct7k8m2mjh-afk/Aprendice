@@ -15,12 +15,13 @@ por conteúdo.
 Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresponde 88, campo-oculto 7, erradas 3,
 conta 1 (corrigidos lote a lote).
 
-CONTINUAR DE: G01.2 lote 3 (professor novo) e G01.3 lote 1 (leigo, 2º professor); G01.1 e G01.2 lotes 1-2 feitos; crítico de tela de G01.1-G01.2 a fazer.
+CONTINUAR DE: G01.3 (lote 1 no leigo t2; lote 2 no professor; falta lote 3 de 5 questões); G01.1 e G01.2 feitos, crítico de tela de G01.1–G01.2 feito.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
 |---|---|---|---|---|---|---|
-| G01.1 | 48 | 4 | 142 | 0/30/74 | — | 19 / 20 (+9 leigo-limite por dado de atlas) |
+| G01.1 | 48 | 4 | 165 | 0/30/74 | — | 19 / 20 (+9 leigo-limite por dado de atlas) |
+| G01.2 | 41 | 3 | 127 (+15 ponto de milhar) | 3/39/95 | — | 28 / 12 (+1 leigo-limite: P3a2ed006) |
 
 ## Gabaritos para a coordenação
 
@@ -30,5 +31,7 @@ CONTINUAR DE: G01.2 lote 3 (professor novo) e G01.3 lote 1 (leigo, 2º professor
 - P7733f2cb (G01.1, UERR): texto da prova começa com lixo de OCR ("e / Questão 20 / <UERR225001A05E2636>").
 
 ## Para a coordenação
+- P3a2ed006 (Unespar 2023 q46, G01.2): a escala gráfica não traz medida; a redução só sai estimando o tamanho da barra no papel (a resolução usa a folha de cerca de 21 cm). O haiku não aceita a estimativa; a prova sonnet acertou. Leigo-limite (depende de medida da figura).
+- Tela G01.1–G01.2 (03/12, trabalho/geo-G01.1-G01.2.tela.json): (1) "5 000 cm / 1 250" com milhar por espaço quebrava a fração empilhada; conteúdo de Geo corrigido (ponto de milhar, 15 campos), o motor pode tratar "d ddd" como um número; (2) Revisão mostra "Questões 0 / Conteúdos 0" ao lado de "4 questões voltam". Enviados à coordenação.
 - Leigo-limite G01.1 (revisto a pedido da coordenação, 03/12): as 10 marcadas antes voltaram à correção nos passos em que o haiku travou (localizar ponto pelas coordenadas, o que fazer com os dados de voo, por que as outras não servem); 2 passaram com o haiku. As 8 restantes (P045279bf, P3af906c1, P4c6fa416, P2346bc9c, Pc668b928, Pcf48cf9d, Pb6a86179, P37a9146c) e P818d9658 (refeita após o vazamento de letra do leigo.py) só falham porque o haiku pede a origem de fatos de atlas que a resolução já dá; a prova sonnet acertou todas. A coordenação aceitou "leigo-limite (dado de atlas)" com duas condições: o fato escrito no passo em que é usado, com o valor exato, e dito como dado que a prova espera que o aluno saiba ou leia no mapa. Conferido nas 9: 1 já cumpria, 8 corrigidas (23 campos; valores conferidos pelo professor novo, trópicos em 23°26′).
 - leigo.py (03/12): mesmo depois do 1edfb9e5, as letras vazavam na conta e no porque ("As alternativas A, C e D", "derruba B e C", rótulo "E: ..."); ampliado. 7 questões de G01 que tinham passado com letra visível foram refeitas (6 passaram; P818d9658 corrigida).
