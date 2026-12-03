@@ -625,38 +625,38 @@
    "passos": [
     {
      "faz": "Monte a receita",
-     "conta": "preço = 400 + 20k | exames = 200 − 5k → R = (400 + 20k)(200 − 5k)",
-     "porque": "Cada aumento de R$ 20 tira 5 pacientes.",
-     "tipo": "localizar"
+     "conta": "preço = 400 + 20k | exames = 200 − 5k | R = (400 + 20k) × (200 − 5k)",
+     "porque": "k = número de aumentos de R$ 20. Cada aumento soma 20 ao preço e tira 5 pacientes; a receita R é preço vezes exames (dado do enunciado).",
+     "tipo": "calcular"
     },
     {
      "faz": "Ache as raízes",
-     "conta": "400 + 20k = 0 → k = −20 | 200 − 5k = 0 → k = 40",
-     "porque": "A receita zera quando o preço ou o número de exames zera.",
+     "conta": "400 + 20k = 0 → 20k = −400 → k = −20 | 200 − 5k = 0 → 5k = 200 → k = 40",
+     "porque": "As raízes são os k que zeram a receita: um produto zera quando o preço ou o número de exames zera.",
      "tipo": "calcular"
     },
     {
      "faz": "Tome o vértice",
-     "conta": "k = (−20 + 40)/2 = 10",
-     "porque": "A parábola é simétrica: o máximo fica no meio das raízes.",
+     "conta": "k_v = (k₁ + k₂)/2 → k_v = (−20 + 40)/2 → k_v = 20/2 → k_v = 10",
+     "porque": "k_v é o k do vértice. (20k) × (−5k) = −100k², negativo: a parábola abre para baixo, e o ponto mais alto, o vértice, fica no meio das raízes.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o preço",
-     "conta": "400 + 20·10 = 600",
-     "porque": "São 10 aumentos de R$ 20 sobre os R$ 400.",
+     "conta": "preço = 400 + 20 × 10 → preço = 400 + 200 → preço = 600",
+     "porque": "São 10 aumentos de R$ 20, 200 reais a mais sobre os R$ 400: preço da alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — R$ 600",
    "checagem": "Em função do preço p, exames = 300 − p/4 e R = p(300 − p/4). As receitas: R$ 450 → 84.375; R$ 500 → 87.500; R$ 550 → 89.375; R$ 600 → 90.000, a maior.",
    "erradas": {
-    "A": "R$ 450 não confere: a receita seria 450 × 187,5 = R$ 84.375, menor que os R$ 90.000 de R$ 600.",
-    "B": "R$ 480 não confere: 480 × 180 = R$ 86.400, menor que R$ 90.000.",
-    "C": "R$ 500 não confere: 500 × 175 = R$ 87.500, menor que R$ 90.000.",
-    "D": "R$ 550 não confere: 550 × 162,5 = R$ 89.375, ainda abaixo dos R$ 90.000 de R$ 600."
+    "A": "A alternativa A não confere: R$ 450 são 2,5 aumentos, antes do vértice (k = 10), onde a receita ainda sobe: 450 × 187,5 = 84.375, menos que 600 × 150 = 90.000.",
+    "B": "A alternativa B não confere: R$ 480 são só 4 aumentos, antes do vértice (k = 10): 480 × 180 = 86.400, menos que 90.000. Engano mais perto: parar antes do topo sem calcular o vértice.",
+    "C": "Quem marca a alternativa C soma R$ 10 por aumento: 400 + 10 × 10 = 500. Mas cada aumento é de R$ 20. A R$ 500 a receita é 500 × 175 = 87.500, menos que 90.000.",
+    "D": "A alternativa D não confere: R$ 550 são 7,5 aumentos, ainda antes do vértice: 550 × 162,5 = 89.375, abaixo de 90.000. Engano mais perto: parar perto do topo sem calcular o vértice."
    },
-   "armadilha": "O preço do vértice é 400 + 20k, não o valor de k: k = 10 significa 10 aumentos de R$ 20.",
+   "armadilha": "Cada aumento é de R$ 20: k = 10 aumentos somam 20 × 10 = 200 reais, e o preço é 600. Quem soma só 10 reais por aumento faz 400 + 10 × 10 = 500 (alternativa C).",
    "alerta": "",
    "essencial": {
     "pede": "O preço que dá a maior receita diária.",
@@ -672,19 +672,23 @@
   ],
   "quadro": [
    {
-    "linha": "R = (400 + 20k)(200 − 5k)",
+    "linha": "R = (400 + 20k) × (200 − 5k)",
     "nota": "preço × exames"
    },
    {
-    "linha": "k = −20 | k = 40",
-    "nota": "raízes da receita"
+    "linha": "k = −20",
+    "nota": "o preço zera"
    },
    {
-    "linha": "k = (−20 + 40)/2 = 10",
+    "linha": "k = 40",
+    "nota": "os exames zeram"
+   },
+   {
+    "linha": "k_v = 10",
     "nota": "vértice no meio das raízes"
    },
    {
-    "linha": "p = 400 + 20·10 = 600",
+    "linha": "preço = 600",
     "nota": "preço que maximiza"
    }
   ],
@@ -702,7 +706,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe809b308": {
   "n": "11",
