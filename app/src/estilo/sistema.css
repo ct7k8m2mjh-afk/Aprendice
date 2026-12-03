@@ -710,8 +710,9 @@
 .sm2-seg button { border: 0; background: none; height: 40px; padding: 0 16px; border-radius: 10px; font: 600 15px var(--fonte); color: var(--lapis); cursor: pointer; white-space: nowrap; }
 .sm2-seg button[aria-pressed='true'] { background: var(--folha); color: var(--tinta); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
 .sm2-seg button:focus-visible { outline: 3px solid var(--marca-lima); outline-offset: 1px; }
-.sm2-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(430px, 100%), 1fr)); gap: 16px; align-items: start; }
-.sm2-card { display: grid; gap: 16px; padding: 20px 22px 22px; border-radius: 20px; background: var(--folha); border: 1px solid var(--linha); box-shadow: var(--sombra-folha); min-width: 0; }
+/* colunas que se encaixam (dono, 03/12/2026: sem buraco entre um cartão baixo e o de baixo) */
+.sm2-grade { columns: 430px; column-gap: 16px; }
+.sm2-card { break-inside: avoid; margin: 0 0 16px; display: grid; gap: 16px; padding: 20px 22px 22px; border-radius: 20px; background: var(--folha); border: 1px solid var(--linha); box-shadow: var(--sombra-folha); min-width: 0; }
 .sm2-cab { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
 .sm2-nome { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .sm2-card .sm2-nome h2 { margin: 0; padding: 0; font: 800 26px/1.1 var(--titulo); letter-spacing: -.025em; color: var(--tinta); }
@@ -732,7 +733,7 @@
 [data-theme='dark'] .sm2-ano:hover { background: #E9E3D8; border-color: #E9E3D8; color: #2B2722; }
 .sm2-ano:focus-visible, .sm2-sobre:focus-visible { outline: 3px solid var(--marca-lima); outline-offset: 2px; }
 /* as provas do aluno: tinta com creme, anos que viram lima ao passar o mouse */
-.sm2-card.minha { background: #2B2722; border-color: #2B2722; grid-column: 1 / -1; padding: 26px 30px 28px; }
+.sm2-card.minha { background: #2B2722; border-color: #2B2722; column-span: all; padding: 26px 30px 28px; }
 .sm2-card.minha .sm2-nome h2 { color: #FCFAF5; font-size: 38px; }
 .sm2-card.minha .sm2-nome small, .sm2-card.minha .sm2-sobre { color: #CFC8BC; }
 .sm2-card.minha .sm2-sobre:hover { background: rgba(255, 255, 255, .1); color: #FCFAF5; }

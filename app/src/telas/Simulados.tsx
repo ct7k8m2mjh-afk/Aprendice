@@ -142,7 +142,8 @@ export function Simulados() {
                         return (
                           <Link key={ed.id} role="listitem" to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className={'sm2-ano' + (feito ? ' feito' : '')}
                             title={feito ? `${ed.titulo} · feito: ${feito.acertos} de ${feito.total}` : `${ed.titulo} · ${det}`} aria-label={`${ed.titulo}, ${det}${feito ? `, feito: ${feito.acertos} de ${feito.total}` : ''}`}>
-                            <b className="num">{ed.ano}</b>{anoRepetido(l, ed.ano) && <small>{ed.fase}</small>}
+                            {/* fase que já traz o ano ("2026/1", "Medicina 2026/1") não repete o ano ao lado */}
+                            {anoRepetido(l, ed.ano) && ed.fase.includes(ed.ano) ? <b className="num">{ed.fase}</b> : <><b className="num">{ed.ano}</b>{anoRepetido(l, ed.ano) && <small>{ed.fase}</small>}</>}
                             {feito && <i className="num">{Math.round((feito.acertos / feito.total) * 100)}%</i>}
                           </Link>
                         );
