@@ -171,6 +171,12 @@ enxerga pastas criadas depois que subiu (reiniciar o servidor depois do `convert
 - **baixa**: em 390 px a linha longa quebra no meio da expressão (Pd122f0a5: "L(x) − 8" / "> 0 em ..."); a animação de 62a68f59 passa de 70 s a 1×.
 Sem erro de console, sem rolagem lateral, nenhuma fração na linha.
 
+## Tela M05 (Pc65e3c9c, Pea5563ac, P0b6da88b, E2126cba, b3b7d1ec, P71648cd4, Pe2b5f045, P593a0f85, P5ba993c0)
+
+- **média, Pe2b5f045** (motor): fração cujo numerador é um módulo (`|T_F − 50|/18`) sai na linha, não empilhada. O dado está certo (a/b); o motor não trata `|…|` como numerador. Fica para a coordenação.
+- **baixa**: E2126cba, sobreposição passageira na troca do passo 2 para o 3; Pea5563ac, "12 000" quebra no meio da linha em 390 px; dígitos 7 e 9 parecidos na letra à mão.
+- Sem rolagem lateral, sem erro de console, sem animação travada e sem linha antiga do quadro voltando (o conserto do quadro funcionou na tela). O aviso de gabarito do Aprendice aparece em P5ba993c0.
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
