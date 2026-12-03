@@ -13,7 +13,7 @@ explicação — Peefb896f, P9b2d07a5, Pa8bd2834 —, 2 linha repetida); tratado
 
 Correção em massa (03/12): "A C diz" -> "A alternativa C diz" em 579 textos de 132 arquivos (441 questões).
 
-CONTINUAR DE: L01–L05 gravados (L05.7-3 e P66987429 no leigo novo); L06.1 no corretor; L06.2 no professor (leigo de L06.2 já feito); L06.3–L08.6 montados. Tela: L01 e L02–L04 feitos; L05 pendente.
+CONTINUAR DE: FILOSOFIA (L01–L08) completa, falta só o crítico de tela de L05–L08. SOCIOLOGIA: S01.1 no leigo; S01.2–S01.3 no professor; S01.4/S01.5-1 no professor (+ 2º professor de Pf4b461c5); demais lotes S montados (sr3.py lote fs <sub> k).
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Corrigidas | Achados (erro/falta/confuso) | Leigo de primeira | Crítico de tela |
