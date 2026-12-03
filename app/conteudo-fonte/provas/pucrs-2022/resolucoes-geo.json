@@ -502,7 +502,7 @@
    "antes": {
     "texto": "A Terra gira de oeste para leste, 15° por hora, e por isso o Sol parece andar de leste para oeste nessa mesma velocidade. Voar contra a rotação é voar para oeste. Se o avião cruza 15 meridianos por hora, ele acompanha o Sol: onde está, é sempre meio-dia solar.",
     "formulas": [
-     "rotação da Terra: de oeste para leste, 360° ÷ 24 h = 15° por hora",
+     "rotação da Terra: de oeste para leste, 360°/24 h = 15° por hora",
      "distância em longitude = 15° por hora × 6 h = 90°"
     ],
     "simbolos": [
@@ -524,43 +524,49 @@
    "passos": [
     {
      "faz": "Localize os dados",
-     "conta": "sentido: \"contrário ao da rotação terrestre\" | velocidade: 15 meridianos por hora | tempo: 6 h | início: Sol no ponto mais alto",
-     "porque": "São os três dados que decidem sentido, distância e posição do Sol.",
+     "conta": "sentido: \"em sentido contrário ao da rotação terrestre\" | velocidade: \"a cada uma hora, cruza 15 meridianos\" | tempo: \"6 horas de voo\" | início: \"o sol está exatamente no ponto mais alto do céu\"",
+     "porque": "São os dados que decidem o sentido do voo, a distância percorrida e a posição do Sol. Sol no ponto mais alto do céu é o meio-dia solar do lugar onde o avião está.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache o sentido",
-     "conta": "rotação: oeste → leste ⇒ voo contrário = rumo ao oeste",
-     "porque": "A Terra gira para leste; contra ela, só para oeste. Isso já tira B e C.",
-     "tipo": "eliminar"
+     "faz": "Ache o sentido do voo",
+     "conta": "rotação da Terra: de oeste para leste | voo contrário: rumo ao oeste",
+     "porque": "Rotação é o giro da Terra em torno do próprio eixo, de oeste para leste (por isso o Sol nasce a leste). Ir contra esse giro é ir para oeste. Isso já tira B e C, que dizem Leste.",
+     "tipo": "comparar"
     },
     {
      "faz": "Calcule a distância",
-     "conta": "15° por hora × 6 h = 90°",
-     "porque": "Cada meridiano vale 1° de longitude, então 15 meridianos por hora são 15° por hora.",
+     "conta": "15 meridianos por hora × 6 h = 90 meridianos = 90° de longitude",
+     "porque": "Meridianos são as linhas de polo a polo que marcam a longitude, a posição leste-oeste de um lugar, em graus; aqui, cada meridiano cruzado vale 1°. \"Distância longitudinal\" é essa diferença de longitude: 90°.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com o movimento do Sol",
-     "conta": "Sol aparente: 15° por hora para oeste = avião: 15° por hora para oeste",
-     "porque": "Avião e Sol aparente andam juntos; o Sol continua no ponto mais alto o voo inteiro e não se põe. Isso tira D.",
+     "faz": "Ache a velocidade do Sol aparente",
+     "conta": "360° em 24 h: 360/24 = 15° por hora, para oeste",
+     "porque": "A Terra dá uma volta (360°) em 24 h girando para leste; quem está nela vê o Sol andar no céu no sentido contrário, de leste para oeste, 15° de longitude por hora.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Compare avião e Sol",
+     "conta": "Sol aparente: 15° por hora para oeste | avião: 15° por hora para oeste",
+     "porque": "Os dois andam juntos: o avião partiu com o Sol no ponto mais alto e continua embaixo dele o voo inteiro. O Sol fica na mesma posição em relação ao avião e não se põe; isso tira D.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "oeste + 90° + Sol fixo em relação ao avião = alternativa A",
-     "porque": "É a única que junta os três resultados.",
+     "conta": "oeste | 90° | Sol sempre na mesma posição = alternativa A",
+     "porque": "A alternativa A diz exatamente isso: \"rumo ao Oeste\", \"90º\" e \"com o sol sempre na mesma posição em relação ao seu corpo\".",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — o avião voou para oeste, percorreu 90° de longitude e o Sol ficou sempre na mesma posição em relação a ele.",
-   "checagem": "Confira pela hora solar: 90° a oeste dá 90 ÷ 15 = 6 h de atraso; o voo durou 6 h. Meio-dia + 6 h de voo − 6 h de fuso = meio-dia solar no ponto de chegada, com o Sol ainda no alto.",
+   "checagem": "Confira pela hora solar: 90° a oeste dá 90/15 = 6 h de atraso; o voo durou 6 h. Meio-dia + 6 h de voo − 6 h de fuso = meio-dia solar no ponto de chegada, com o Sol ainda no alto.",
    "erradas": {
-    "B": "B troca o sentido: voar contra a rotação, que é de oeste para leste, é voar para oeste. Para leste, o avião se afastaria do Sol.",
+    "B": "B troca o sentido: voar contra a rotação, que é de oeste para leste, é voar para oeste. Voando para leste, o avião iria ao encontro da tarde e da noite: em 6 h seria meia-noite no ponto de chegada, e o Sol não ficaria na mesma posição.",
     "C": "C erra o sentido e o Sol: o voo é contra a rotação, para oeste; e, mesmo rumo ao leste, o Sol, que fica a oeste, se poria às costas do avião, não à frente.",
     "D": "D acerta sentido e distância, mas não o Sol: a 15° por hora para oeste o avião acompanha o Sol, que não se põe durante o voo."
    },
-   "armadilha": "Achar que, depois de 6 horas de voo, o Sol se pôs: o avião anda na mesma velocidade do Sol aparente.",
+   "armadilha": "Marcar D por achar que, depois de 6 horas de voo, o Sol se pôs: o avião anda para oeste na mesma velocidade do Sol aparente, e o Sol fica parado em relação a ele.",
    "alerta": "",
    "essencial": {
     "pede": "O sentido, a distância em longitude e a posição do Sol durante o voo.",
