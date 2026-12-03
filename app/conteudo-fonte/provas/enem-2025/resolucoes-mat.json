@@ -1489,7 +1489,7 @@
    "antes": {
     "texto": "Sensibilidade de um sensor é o quanto a leitura muda para cada grau de variação da temperatura. Em R(T) = A + BT, isso é o B, a taxa de variação, que no gráfico aparece como a inclinação da reta. O valor alto da resistência não importa: importa o quanto ela sobe.",
     "formulas": [
-     "B = ΔR ÷ ΔT (inclinação da reta)"
+     "B = ΔR/ΔT (inclinação da reta)"
     ],
     "simbolos": [
      [
@@ -1514,38 +1514,32 @@
    "passos": [
     {
      "faz": "Diga o que é sensibilidade no modelo",
-     "conta": "R(T) = A + BT → sensibilidade = B = ΔR/ΔT",
-     "porque": "O sensor mais sensível é o que mais muda a resistência quando a temperatura muda um pouco.",
+     "conta": "sensibilidade = B = ΔR/ΔT",
+     "porque": "Em R(T) = A + BT, B é quanto R sobe a cada grau: a inclinação da reta. ΔR (delta R) é quanto a resistência variou; ΔT, quanto a temperatura variou. O sensor mais sensível é o que mais muda a resistência para a mesma mudança de temperatura.",
      "tipo": "localizar"
     },
     {
      "faz": "Leia a subida de cada reta no mesmo intervalo",
-     "conta": "de −50 °C a cerca de 320 °C: S1: 225 → 229 | S2: 77 → 224 | S3: 147 → 168 | S4: 91 → 148 | S5: 66 → 145",
-     "porque": "Todas as retas vão de −50 °C até perto de 320 °C, então o mesmo ΔT serve para todas e basta comparar ΔR (valores lidos no gráfico, aproximados).",
+     "conta": "S1: de 225 a 229 | S2: de 77 a 224 | S3: de 147 a 168 | S4: de 91 a 148 | S5: de 66 a 145",
+     "porque": "Todas as retas vão de −50 °C até perto de 320 °C, então o ΔT é o mesmo para todas. Leia a resistência (em ohm, eixo da esquerda) na ponta esquerda e na ponta direita de cada reta; os valores são aproximados.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule ΔR do sensor 2",
-     "conta": "ΔR = 224 − 77 → 147",
-     "porque": "Com o mesmo ΔT, quem tem o maior ΔR tem a maior inclinação B.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Calcule ΔR do sensor 5",
-     "conta": "ΔR = 145 − 66 → 79",
-     "porque": "Os outros sobem menos: sensor 4 cerca de 57, sensor 3 cerca de 21 e sensor 1 cerca de 4 ohm (contas no quadro).",
+     "faz": "Calcule ΔR de cada sensor",
+     "conta": "S2: ΔR = 224 − 77 = 147 | S5: ΔR = 145 − 66 = 79 | S4: ΔR = 148 − 91 = 57 | S3: ΔR = 168 − 147 = 21 | S1: ΔR = 229 − 225 = 4",
+     "porque": "ΔR = valor final − valor inicial. Como todos se dividem pelo mesmo ΔT, a ordem não muda: o maior ΔR é a maior inclinação B.",
      "tipo": "calcular"
     },
     {
      "faz": "Ordene as inclinações",
-     "conta": "147 > 79 > 57 > 21 > 4 → S2 > S5 > S4 > S3 > S1",
+     "conta": "147 > 79 > 57 > 21 > 4 | S2 > S5 > S4 > S3 > S1",
      "porque": "Os dois maiores ΔR são do sensor 2 e do sensor 5.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "maiores sensibilidades: sensores 2 e 5 → alternativa E",
-     "porque": "A pergunta pede os dois sensores de maior sensibilidade.",
+     "conta": "maiores sensibilidades: sensores 2 e 5",
+     "porque": "A pergunta pede os dois sensores de maior sensibilidade: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1557,11 +1551,11 @@
     "C": "2 e 3 acerta o sensor 2, mas o 3 só sobe cerca de 21 ohm no intervalo, contra cerca de 79 do sensor 5.",
     "D": "2 e 4 sai de achar que o sensor 4 é mais inclinado que o 5 por estar acima dele. O 4 sobe cerca de 57 ohm; o 5, cerca de 79."
    },
-   "armadilha": "Sensibilidade é a inclinação da reta, não a altura dela: o sensor 1 tem a maior resistência e a menor sensibilidade.",
+   "armadilha": "Escolher as retas mais altas no começo do gráfico, sensores 1 e 3, e marcar a alternativa B: sensibilidade é a inclinação, e essas duas são as mais planas (ΔR ≈ 4 e 21 ohm).",
    "alerta": "",
    "essencial": {
     "pede": "Os dois sensores com maior sensibilidade.",
-    "chave": "Sensibilidade = B = ΔR ÷ ΔT; no mesmo intervalo, os maiores ΔR são do sensor 2 (≈ 147 ohm) e do sensor 5 (≈ 79 ohm).",
+    "chave": "Sensibilidade = B = ΔR/ΔT; no mesmo intervalo, os maiores ΔR são do sensor 2 (≈ 147 ohm) e do sensor 5 (≈ 79 ohm).",
     "cuidado": "Comparar subidas, não valores; uma reta mais alta pode ser mais plana."
    }
   },
@@ -1575,10 +1569,6 @@
    {
     "linha": "sensibilidade = B = ΔR/ΔT",
     "nota": "a taxa da função afim"
-   },
-   {
-    "linha": "ΔT = 320 − (−50) = 370 °C para todas",
-    "nota": "mesmo intervalo: basta comparar ΔR"
    },
    {
     "linha": "S2: ΔR = 224 − 77 = 147",
@@ -1601,8 +1591,8 @@
     "nota": "a mais horizontal"
    },
    {
-    "linha": "147 > 79 > 57 > 21 > 4 → sensores 2 e 5",
-    "nota": "os dois mais inclinados"
+    "linha": "147 > 79 > 57 > 21 > 4 | S2 > S5 > S4 > S3 > S1",
+    "nota": "os dois mais inclinados: sensores 2 e 5"
    }
   ],
   "visual": null,
@@ -1615,6 +1605,9 @@
    ],
    "data": "2026-11-20",
    "lote": "mat-pend-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
