@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTodasMaterias, type MateriaCarregada } from '../dados/conteudo';
 import { DATAS_PROVA, type StatusData } from '../dados/datasProvas';
 import { createPortal } from 'react-dom';
@@ -7,7 +7,8 @@ import { atualiza, useEstado } from '../estado/loja';
 import { EscolhaProvas } from './EscolhaProvas';
 import { Icone } from '../ui/Icone';
 import { agendaDe, DIA, diaDaData, diasEntre, iniDia, type Agenda } from '../logica/revisao';
-import { minutosDe, planoHoje, segPorQuestao, TEMPO_PADRAO } from '../logica/hoje';
+import { minutosDe, segPorQuestao } from '../logica/hoje';
+import { useIndiceProvas } from '../dados/provasCompletas';
 import { progressoEscada, questoesVencidas, atividadeRecente } from '../logica/estatisticas';
 import { desempenhoPeriodo, diasDeConstancia } from '../logica/inicio';
 import { MATERIAS_ATIVAS } from '../dados/materias';
@@ -16,7 +17,6 @@ import { nomeProva } from '../ui/revisao/AgendaRevisao';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
 import { filtraRegiao } from '../logica/regiao';
 import { estadoMateriaVazio, type Estado, type EstadoMateria } from '../estado/tipos';
-import { comeca } from './Hoje';
 
 const VAZIA: EstadoMateria = estadoMateriaVazio();
 
@@ -78,8 +78,8 @@ function JanelaProvas({ e, aoFechar }: { e: Estado; aoFechar: () => void }) {
 }
 
 /** Abas de pasta com as provas do aluno, unidas ao ingresso da prova aberta. */
-function ProvaEmDestaque({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
-  const nav = useNavigate();
+function ProvaEmDestaque({ e }: { e: Estado }) {
+  const indice = useIndiceProvas();
   const agora = Date.now();
   const alvos = e.perfil?.provasAlvo?.length ? e.perfil.provasAlvo : ['enem'];
   const [aberta, setAberta] = useState<string>(alvos[0]);
@@ -89,9 +89,9 @@ function ProvaEmDestaque({ todas, e }: { todas: MateriaCarregada[]; e: Estado })
   const data = dataDaProva(id, e, agora);
   const titulo = data?.edicao || nome;
   const ano = /\s(\d{4})$/.exec(titulo);
-  const plano = planoHoje(todas, e.materias, { provasAlvo: [id], conj: regiaoDoEstado(e).conj, ag: agendaDe(e, agora), agora, minutos: e.pref.minutosHoje || TEMPO_PADRAO });
-  const temQuestoes = plano.pesos.provas.includes(id) && plano.sessao.length > 0;
-  const treinar = () => { comeca('hoje', plano.sessao); nav('/hoje/sessao'); };
+  // anos de provas anteriores desta prova, cada um abre o simulado daquele ano (dono, 03/12/2026: no lugar de "Treinar só")
+  const edicoes = (indice || []).filter((x) => x.catalogoId === id).sort((a, b) => b.ano.localeCompare(a.ano) || a.fase.localeCompare(b.fase));
+  const repetido = (ano: string) => edicoes.filter((x) => x.ano === ano).length > 1;
   const dias = data ? diasEntre(agora, data.dia) : null;
   const semanas = dias != null && dias > 21;
   return (
@@ -112,14 +112,19 @@ function ProvaEmDestaque({ todas, e }: { todas: MateriaCarregada[]; e: Estado })
         <div className="in2-ing-a">
           <span className="in2-olho">Sua prova</span>
           <h1>{ano ? <>{titulo.slice(0, ano.index)} <span>{ano[1]}</span></> : titulo}</h1>
-          {/* textos curtos, sem explicar o óbvio (dono, 03/12/2026) */}
-          <p>{temQuestoes ? 'Do básico ao avançado, com resolução.' : 'Questões em preparação.'}</p>
-          <div className="in2-acoes">
-            {temQuestoes
-              ? <button type="button" className="in2-btn p" onClick={treinar}>Treinar só {nome}</button>
-              : <Link to={`/provas/${id}`} className="in2-btn p">Ver a prova</Link>}
-            <Link to="/simulados" className="in2-btn s">Simulado</Link>
-          </div>
+          {edicoes.length > 0 ? (<>
+            {/* chamada escrita à mão, que se escreve ao abrir (dono, 03/12/2026: "texto animado e diferente") */}
+            <p className="in2-chamada"><span>Faça um simulado</span></p>
+            <div className="in2-anos" role="list" aria-label={`Provas anteriores ${id === 'enem' ? 'do ENEM' : `da ${nome}`}`}>
+              {edicoes.map((ed) => (
+                <Link key={ed.id} role="listitem" to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className="in2-ano" aria-label={`Simulado ${ed.titulo}`}>
+                  {ed.ano}{repetido(ed.ano) && <small>{ed.fase}</small>}
+                </Link>
+              ))}
+            </div>
+          </>) : (
+            <div className="in2-acoes"><Link to={`/provas/${id}`} className="in2-btn p">Ver a prova</Link><Link to="/simulados" className="in2-btn s">Simulado</Link></div>
+          )}
         </div>
         <div className="in2-ing-b">
           {data && dias != null ? (<>
@@ -252,7 +257,7 @@ export function Inicio() {
   return (
     <div className="conteudo inicio-novo in2">
       <div className="in2-fundo" aria-hidden><i /></div>
-      <ProvaEmDestaque todas={todas} e={e} />
+      <ProvaEmDestaque e={e} />
       <RevisaoDeHoje todas={todas} e={e} />
       <DesempenhoGeral e={e} />
     </div>

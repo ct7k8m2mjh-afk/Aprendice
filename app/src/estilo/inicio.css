@@ -434,3 +434,20 @@ a.in2-link:hover { background: rgba(43, 39, 34, .08); }
 .in2 .in2-ing-a h1, .in2 .in2-des-cab h2, .in2-cont b, .in2-rev-num b, .in2-rev-num strong, .in2-d2-nums b { font-family: var(--titulo); }
 .in2 .in2-des-cab h2 { font-weight: 800; font-size: 24px; letter-spacing: -.03em; }
 .in2 .in2-ing-a h1 { font-weight: 800; letter-spacing: -.035em; }
+
+/* Faça um simulado (dono, 03/12/2026): chamada à mão (Caveat, a letra das contas) em lima, que se escreve da esquerda
+   para a direita ao abrir e ganha um traço por baixo; embaixo, os anos das provas anteriores, cada um abre o simulado */
+.in2-chamada { margin: 4px 0 14px; padding: 0; }
+.in2-chamada span { position: relative; display: inline-block; font: 700 40px/1.1 var(--mao); color: var(--in2-lima); letter-spacing: .01em;
+  clip-path: inset(0 100% -12px 0); animation: in2-escreve 1.3s cubic-bezier(.45, .05, .35, 1) .25s forwards; }
+.in2-chamada span::after { content: ''; position: absolute; left: 2px; right: -6px; bottom: -4px; height: 4px; border-radius: 4px;
+  background: var(--in2-lima); transform: scaleX(0) rotate(-1.2deg); transform-origin: left center; animation: in2-traco .55s ease-out 1.45s forwards; }
+@keyframes in2-escreve { to { clip-path: inset(0 0 -12px 0); } }
+@keyframes in2-traco { to { transform: scaleX(1) rotate(-1.2deg); } }
+@media (prefers-reduced-motion: reduce) { .in2-chamada span { animation: none; clip-path: none; } .in2-chamada span::after { animation: none; transform: scaleX(1) rotate(-1.2deg); } }
+.in2-anos { display: flex; flex-wrap: wrap; gap: 10px; }
+.in2-ano { display: inline-flex; align-items: baseline; gap: 6px; min-height: 50px; padding: 13px 20px; border-radius: 14px; border: 1.5px solid rgba(255, 255, 255, .28);
+  color: var(--in2-creme); text-decoration: none; font: 700 18px/1 var(--titulo); letter-spacing: -.01em; font-variant-numeric: tabular-nums; transition: background .15s, color .15s, border-color .15s; }
+.in2-ano small { font: 600 12px var(--fonte); opacity: .75; }
+.in2-ano:hover { background: var(--in2-lima); border-color: var(--in2-lima); color: #2B2722; }
+.in2-ano:focus-visible { outline: 3px solid var(--in2-creme); outline-offset: 2px; }
