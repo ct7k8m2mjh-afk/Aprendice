@@ -109,7 +109,10 @@ def cmd_prepara(lote, t=1, ids=None):
         gab = e['gabarito_oficial']
         alts = e.get('alternativas') or {}
         alt = alts.get(gab) if isinstance(alts, dict) else None
-        erradas = [limpa(v, gab, alt) for k, v in sorted((r.get('erradas') or {}).items()) if k != gab]
+        # nas erradas, nenhuma letra de alternativa aparece ("A alternativa B sai de...") para o leigo não eliminar pela letra
+        erradas = [re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+\(?[A-E]\)?(?![a-zà-ú])', lambda m: m.group(1) + ' ' + ESC,
+                          limpa(v, gab, alt))
+                   for k, v in sorted((r.get('erradas') or {}).items()) if k != gab]
         random.Random(e['id']).shuffle(erradas)
         rs.append({'id': e['id'],
                    'a_pegadinha': limpa(r.get('armadilha'), gab, alt),
