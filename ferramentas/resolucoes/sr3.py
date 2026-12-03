@@ -484,7 +484,7 @@ def cmd_leigo(lote, t=1):
     if t > 1:
         prev = {x['id']: x for x in ler(f'{base}.leigo{t-1}.json')}
         gab = {e['id']: e['gabarito_oficial'] for e in ent}
-        falhou = {i for i, x in prev.items() if x.get('letra') != gab.get(i) or x.get('falhou')}
+        falhou = {i for i, x in prev.items() if str(x.get('letra') or '').strip().upper() != gab.get(i) or x.get('falhou')}
         ent = [e for e in ent if e['id'] in falhou]
     if not ent:
         print(lote, 'leigo', t, ': nada a refazer')
@@ -510,7 +510,7 @@ def cmd_leigo_placar(lote):
     t = 1
     while os.path.exists(f'{base}.leigo{t}.json'):
         xs = ler(f'{base}.leigo{t}.json')
-        ok = [x['id'] for x in xs if x.get('letra') == gab.get(x['id']) and not x.get('falhou')]
+        ok = [x['id'] for x in xs if str(x.get('letra') or '').strip().upper() == gab.get(x['id']) and not x.get('falhou')]
         ko = [x['id'] for x in xs if x['id'] not in ok]
         print(f'tentativa {t}: {len(ok)} passaram, {len(ko)} falharam', ko)
         t += 1
