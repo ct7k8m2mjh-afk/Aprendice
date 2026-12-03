@@ -21,6 +21,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F01.4 | 47 | 185 | 170 | 45 | 21 de 47 (1ª); 2ª: 13 de 19 refeitas; 3ª: letras certas, faltas restantes = dedução das fórmulas relativísticas (leigo-limite) | Pdaa444fc (2º professor confirmou D); P5c3428af (definitivo A após recurso) |
 | F01.5 | 61 | 240 | 219 | 57 | 27 de 60 (1ª); 2ª: letras certas em todas; faltas restantes = contas intermediárias e leis gerais (leigo-limite) | Pf32f80b2 (discutível, avaliar anulação); P621070f0 e P4bd9fa8f (confirmados com ressalva) |
 | F01.6 | 24 | 96 | 81 | 23 | 2 de 24 (1ª); 2ª: letras certas em todas, 16 de 22 só com a resolução; o resto é a ferramenta (α, β viram símbolo de letra) ou outro conteúdo | 0 suspeito |
+| F02.1 | 84 | 278 | 269 | 75 | 50 de 84 (1ª); 2ª: letras certas em todas, 26 de 34 só com a resolução | P677fca9e e P2236c0ac confirmados |
 
 ## Para a coordenação
 
@@ -84,5 +85,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F02.1 (6 lotes; lotes 1 e 2 no aluno leigo, 3 a 6 no professor).
+## CONTINUAR DE: F02.2. As 3ª correções de F02.1 (P677fca9e, Pc6c1048f, Pbdac7c2b, P844d3aa9, P1482ab62) vão ao professor novo de F02.2. Tela de F02.1 com o crítico.
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
