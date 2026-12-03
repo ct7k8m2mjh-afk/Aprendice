@@ -41,20 +41,20 @@
    "passos": [
     {
      "faz": "Calcule v₁",
-     "conta": "v₁ = 0 + a · t = a · t",
-     "porque": "Parte do repouso.",
+     "conta": "v = v₀ + a · t → v₁ = 0 + a · t → v₁ = a · t",
+     "porque": "Com aceleração constante, a velocidade sobe a cada segundo o valor de a: v = v₀ + a · t. v₀ = 0 porque o carro “parte do repouso”.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule v₂",
-     "conta": "v₂ = a · t + (a/2) · t = 1,5 · a · t",
-     "porque": "A aceleração a/2 ainda é positiva: v₂ > v₁.",
+     "conta": "v₂ = a · t + (a/2) · t → v₂ = 1,5 · a · t",
+     "porque": "Na 2ª etapa a velocidade inicial é v₁ = a · t e a aceleração é a/2, ainda positiva: reduzir a aceleração não é frear, então v₂ > v₁.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule d₁ e d₂",
-     "conta": "d₁ = a · t²/2 = 0,5 · a · t² | d₂ = a · t · t + (a/2) · t²/2 = 1,25 · a · t²",
-     "porque": "Na 2ª etapa já começa com velocidade v₁.",
+     "conta": "d = v₀ · t + a · t²/2 | d₁ = 0 · t + a · t²/2 = 0,5 · a · t² | d₂ = a · t · t + (a/2) · t²/2 = 1,25 · a · t²",
+     "porque": "A posição no MUV é s = s₀ + v₀ · t + a · t²/2, então a distância da etapa é d = s − s₀ = v₀ · t + a · t²/2. Na 1ª etapa v₀ = 0 e aceleração a; na 2ª, v₀ = v₁ = a · t e aceleração a/2.",
      "tipo": "calcular"
     },
     {
@@ -73,11 +73,11 @@
    "resposta": "Alternativa D — v₁ < v₂ e d₁ < d₂.",
    "checagem": "Com números, a = 2 m/s² e t = 1 s: v₁ = 2 m/s, d₁ = 1 m; depois, com 1 m/s², v₂ = 3 m/s e d₂ = 2 + 0,5 = 2,5 m. Tudo maior na 2ª etapa.",
    "erradas": {
-    "A": "Não confere: mesmo que a/2 fosse freio, o carro começa a 2ª etapa com v₁ e anda pelo menos 0,75 · a · t², mais que d₁ = 0,5 · a · t²; d₁ > d₂ é impossível.",
+    "A": "A sai de tratar a/2 como freio (v₂ < v₁) e ainda comparar só os termos da aceleração, 0,25 · a · t² < 0,5 · a · t², esquecendo que na 2ª etapa o carro já anda v₁ · t = a · t² por começar em movimento.",
     "B": "Sai de tratar a/2 como frenagem: aí v₂ = 0,5 · a · t < v₁; mas a aceleração continua positiva, então v₂ = 1,5 · a · t > v₁.",
-    "C": "d₂ não é menor que d₁: na 2ª etapa o carro já começa com v₁ e anda 1,25 · a · t², contra 0,5 · a · t² na 1ª."
+    "C": "C sai de comparar só os termos da aceleração: (a/2) · t²/2 = 0,25 · a · t² < 0,5 · a · t², esquecendo que na 2ª etapa o carro já começa com v₁ e anda v₁ · t = a · t² a mais: d₂ = 1,25 · a · t²."
    },
-   "armadilha": "Confundir aceleração menor com desaceleração: o carro continua ganhando velocidade.",
+   "armadilha": "Confundir aceleração menor com freio e concluir v₁ > v₂, como na alternativa B: a aceleração a/2 ainda é positiva, e o carro continua ganhando velocidade.",
    "alerta": "",
    "essencial": {
     "pede": "As comparações entre as velocidades e as distâncias das duas etapas.",
@@ -93,19 +93,27 @@
   ],
   "quadro": [
    {
+    "linha": "v = v₀ + a · t",
+    "nota": "velocidade no MUV"
+   },
+   {
     "linha": "v₁ = a · t",
     "nota": "1ª etapa"
    },
    {
-    "linha": "v₂ = a · t + (a/2) · t = 1,5 · a · t",
+    "linha": "v₂ = 1,5 · a · t",
     "nota": "2ª etapa"
    },
    {
-    "linha": "d₁ = 0,5 · a · t²",
+    "linha": "d = v₀ · t + a · t²/2",
+    "nota": "distância no MUV"
+   },
+   {
+    "linha": "d₁ = 0 · t + a · t²/2 = 0,5 · a · t²",
     "nota": "1ª etapa"
    },
    {
-    "linha": "d₂ = a · t² + 0,25 · a · t² = 1,25 · a · t²",
+    "linha": "d₂ = a · t · t + (a/2) · t²/2 = 1,25 · a · t²",
     "nota": "2ª etapa"
    }
   ],
@@ -119,7 +127,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0045"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P624f8b49": {
   "n": "13",

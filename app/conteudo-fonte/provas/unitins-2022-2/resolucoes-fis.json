@@ -43,44 +43,44 @@
    "passos": [
     {
      "faz": "Converta os dados",
-     "conta": "72/3,6 = 20 m/s | 1/6 min = 10 s | 1/4 min = 15 s",
-     "porque": "Tudo em metros e segundos.",
+     "conta": "72/3,6 = 20 m/s | 1/6 × 60 = 10 s | 1/4 × 60 = 15 s",
+     "porque": "Tudo em metro e segundo, porque a aceleração está em m/s². 1 km = 1000 m e 1 h = 3600 s, e 3600/1000 = 3,6: km/h dividido por 3,6 dá m/s. 1 min = 60 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o tempo da frenagem",
-     "conta": "t₃ = 20/1 = 20 s",
-     "porque": "Perde 1 m/s a cada segundo até zerar.",
+     "conta": "v = v₀ + a · t → 0 = 20 − 1 × t₃ → t₃ = 20 s",
+     "porque": "Com aceleração constante, a velocidade muda a cada segundo o valor de a: v = v₀ + a · t. Na frenagem v₀ = 20 m/s (a velocidade mantida), v = 0 porque a moto “para” e a = −1 m/s² (freia com 1 m/s²).",
      "tipo": "calcular"
     },
     {
      "faz": "Some os tempos",
      "conta": "t = 10 + 15 + 20 = 45 s",
-     "porque": "Tempo em movimento.",
+     "porque": "Tempo total em movimento: acelerando, em velocidade constante e freando.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as distâncias",
-     "conta": "d = (20/2) × 10 + 20 × 15 + (20/2) × 20 = 100 + 300 + 200 = 600 m",
-     "porque": "Velocidade média de cada etapa vezes o tempo.",
+     "conta": "d₁ = (0 + 20)/2 × 10 = 100 m | d₂ = 20 × 15 = 300 m | d₃ = (20 + 0)/2 × 20 = 200 m | d = 100 + 300 + 200 = 600 m",
+     "porque": "Distância = velocidade média × tempo. Com aceleração constante a velocidade muda por igual, e a média da etapa é (inicial + final)/2 = 10 m/s; no meio, a velocidade é constante, 20 m/s.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "t = 45 s e V = 600/45 m/s",
-     "porque": "É a alternativa C.",
+     "faz": "Calcule a velocidade média",
+     "conta": "V = d/t → V = 600/45 m/s",
+     "porque": "Velocidade escalar média = distância total dividida pelo tempo total. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — t = 45 s e V = 600/45 m/s.",
    "checagem": "600/45 ≈ 13,3 m/s, abaixo dos 20 m/s máximos e acima de 10 m/s (a média das etapas aceleradas): valor coerente.",
    "erradas": {
-    "A": "Não confere: 20 s é só o tempo da frenagem, e 30 m/s passa da velocidade máxima de 20 m/s.",
-    "B": "Não confere: 4,5 s é menos que a primeira etapa sozinha (10 s); o movimento dura 45 s, e a distância é 600 m, não 60 m.",
-    "D": "Não confere: 25 s é só a soma das duas primeiras etapas (10 + 15), e 24 m/s passa da velocidade máxima.",
-    "E": "Não confere: 5 s não dá nem para a primeira etapa (10 s), e 40 m/s passa da velocidade máxima."
+    "A": "A sai de tomar só o tempo da frenagem como tempo do movimento: t = 20 s e V = 600/20 = 30 m/s. Faltaram os 10 s acelerando e os 15 s em velocidade constante.",
+    "B": "B não confere: 4,5 s e 60 m são os valores certos (45 s e 600 m) com a vírgula uma casa à esquerda; 4,5 s é menos que a primeira etapa sozinha (10 s).",
+    "D": "D sai de esquecer o tempo da frenagem: t = 10 + 15 = 25 s e V = 600/25 = 24 m/s. A moto ainda leva 20 s freando até parar.",
+    "E": "E não confere: 5 s não dá nem para a primeira etapa (10 s), e 40 m/s é o dobro da maior velocidade da moto (20 m/s); a média nunca passa da máxima."
    },
-   "armadilha": "Deixar 1/6 e 1/4 de minuto sem converter para segundos, ou esquecer a frenagem no tempo total.",
+   "armadilha": "Esquecer a frenagem no tempo total: 10 + 15 = 25 s e 600/25 = 24 m/s, a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo em movimento e a velocidade escalar média.",
@@ -96,24 +96,28 @@
   ],
   "quadro": [
    {
-    "linha": "72/3,6 = 20",
-    "nota": "m/s"
+    "linha": "72/3,6 = 20 m/s",
+    "nota": "km/h para m/s"
    },
    {
-    "linha": "t₃ = 20/1 = 20",
-    "nota": "s"
+    "linha": "v = v₀ + a · t",
+    "nota": "velocidade no MUV"
    },
    {
-    "linha": "t = 10 + 15 + 20 = 45",
-    "nota": "s"
+    "linha": "t₃ = 20 s",
+    "nota": "frenagem"
    },
    {
-    "linha": "d = 100 + 300 + 200 = 600",
-    "nota": "m"
+    "linha": "t = 10 + 15 + 20 = 45 s",
+    "nota": "tempo total"
    },
    {
-    "linha": "V = 600/45",
-    "nota": "m/s"
+    "linha": "d = 100 + 300 + 200 = 600 m",
+    "nota": "distância total"
+   },
+   {
+    "linha": "V = 600/45 m/s",
+    "nota": "velocidade média"
    }
   ],
   "visual": null,
@@ -126,7 +130,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0045"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6756e1cf": {
   "n": "1",
