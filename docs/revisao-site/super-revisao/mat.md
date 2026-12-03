@@ -38,8 +38,9 @@ conteúdo. Crítico de tela por conteúdo.
 | M05.2 | 547 | 505 | 132 | 0 |
 | M05.3 | 309 | 292 | 43 | 0 |
 | M05.4 | 244 | 243 | 37 | 0 |
+| M05.5 | 510 | 0 | 0 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05. Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -59,6 +60,7 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M05.2 | 133 (5 texto-base-d12) | 103 | 30 | 2ª tentativa: 26 de 30 passaram; as 4 restantes (Pb47ee1c2, P6f867693, P9ef140ad, 996afd55) travam só em conta básica de fração ou em isolar a letra: leigo-limite. Fluxo com professor novo conferindo cada lote; a partir do lote 3 as correções dele entram pelo `junta-revisao.py` |
 | M05.3 | 43 | 38 | 5 | todas passaram na 2ª tentativa; leituras de gráfico corrigidas pelo print em b3b7d1ec, P6aa45c0e, E9840101 e na pegadinha de E2126cba |
 | M05.4 | 37 | 28 | 9 | 2ª tentativa: 1 de 9 fechou 100%; as 8 restantes acertaram a letra e travaram em conta básica (√4 = 2, menos com menos, fatorar, dividir fração) ou no valor da resposta que o teste esconde (Pae2a006f já escreve 1/4 = 25/100 = 0,25): leigo-limite, sem 3ª tentativa. Erro de conteúdo achado pelo professor novo: notas do quadro de P71648cd4 trocadas (corrigido) |
+| M05.5 | 55 (1 texto-base-d12) | 35 | 20 | 2ª tentativa: 15 de 19 passaram; as 4 restantes acertaram a letra e travaram em conta básica (somar frações, isolar a letra) ou no valor que o teste esconde: leigo-limite. Erro de conteúdo corrigido: pegadinha de Pbffcd60f (trocar a ordem da composição não muda o ponto médio). Alerta de gabarito do Aprendice posto em Pe3c7103d e P5ba993c0 (só gabarito preliminar) |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -173,7 +175,14 @@ Sem erro de console, sem rolagem lateral, nenhuma fração na linha.
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
 
-## CONTINUAR DE: M05.5 (4 lotes; lote 1 no corretor; lote 2 no corretor; lote 3 no aluno leigo; lote 4 no professor). Depois: crítico de tela de M05 e M06.1
+## Resumo do andamento de Matemática (03/12, fim do tema M05)
+
+- Concluídos e no ramo: M01 a M05 inteiros (M01.1–M01.5, M02.1–M02.5, M03.1–M03.5, M04.1–M04.5, M05.1–M05.5). Em andamento: M06.1 (3 lotes). Faltam M06.2 em diante, até M17.2.
+- Fluxo desde M05.2: professor + aluno leigo → corretor (alinha o quadro) → professor novo (confere cada mudança, roda o motor) → `junta-revisao.py` → aplica → `quadro-sobra.ts` → commit; 2º aluno leigo nas que falharam.
+- Correções de ferramenta nesta etapa: máscara do aluno leigo (letra solta, listas, "Só C", texto da alternativa certa, número só inteiro, artigo "A"/conjunção "E" preservados); `quadro-sobra.ts` (365 linhas antigas tiradas de 222 questões); `junta-revisao.py` (recusa correção fora do formato do campo, depois do erro em 4 quadros, já consertado).
+- Para decidir: troca em massa de "→ alternativa X" na conta (2 646 passos no banco todo); "não confere" nas erradas dos conteúdos revisados antes de 02/12; diferença entre motor em node e tela em P0b926498 (tela M04.3–M04.5); dados de questão (alternativas com sobra de PDF, texto-base-d12) listados acima.
+
+## CONTINUAR DE: M06.1 (3 lotes; lote 1 no corretor; lote 2 no aluno leigo; lote 3 no professor). Depois: crítico de tela de M05 e M06.2
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
