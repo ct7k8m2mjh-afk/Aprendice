@@ -29,7 +29,7 @@ SUB = str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')
 SUBNIVEL = re.compile(r'(?<![A-Za-zÀ-ú0-9_/^])([1-7])([spdf])(\d{1,2})(?![0-9A-Za-zÀ-ú,.][0-9]|[0-9])')
 MAXE = {'s': 2, 'p': 6, 'd': 10, 'f': 14}
 # fórmula: sequência de símbolos (com índice opcional e parênteses), eventualmente com carga no fim
-TOKEN = re.compile(r'(?<![A-Za-zÀ-ú0-9_/^⁰-⁹₀-₉])((?:\(?(?:[A-Z][a-zℓ]?)\d*\)?\d*)+)(\d?[+\-−–])?(?=$|[\s,.;:)\]}(/⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⇌]|→|[-=≡–−═](?=[A-Z(]))')
+TOKEN = re.compile(r'(?<![A-Za-zÀ-ú0-9_^⁰-⁹₀-₉])((?:\(?(?:[A-Z][a-zℓ]?)\d*\)?\d*)+)(\d?[+\-−–])?(?=$|[\s,.;:)\]}(/⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⇌·]|→|[-=≡–−═](?=[A-Z(]))')
 ATOMO = re.compile(r'([A-Z][a-zℓ]?)')
 ASPAS = re.compile(r'(“[^”]*”|"[^"]*"|«[^»]*»)')
 
@@ -48,6 +48,7 @@ NAO = {'SN1', 'SN2', 'C3H2', 'PV1', 'PV2', 'PV3', 'SB2', 'H2V'}
 
 ESPECIAL = {'PO3F2-': 'PO₃F²⁻', 'PO3F2−': 'PO₃F²⁻', 'N3+': 'N₃⁺', 'N5+': 'N₅⁺',
             'Ca10(PO4)6OH2': 'Ca₁₀(PO₄)₆(OH)₂'}  # N₃⁺, N₅⁺: agregados de nitrogênio
+COEF = re.compile(r'(?<![A-Za-zÀ-ú0-9_^,.])(\d+)((?:\(?[A-Z][a-zℓ]?\d*\)?\d*){2,})(?=$|[\s,.;:)\]}·/→])')
 ESPACO = re.compile(r'(?<![A-Za-zÀ-ú0-9_/^])((?:\(?[A-Z][a-zℓ]?\d*\)?\d*)+) (\d)([+\-−])(?=$|[\s,.;:)\]}(])')
 GRUPO = re.compile(r'(?:C|CH\d?|C\d+H\d+|\)\d*CH?)$|^(?:H\d?N|NH\d?|H\d?CO)$')
 VARIAVEL = re.compile(r'^(?:[PCVTn]\d*)+$')
@@ -167,6 +168,9 @@ def converte_trecho(t):
     t = ESPACO.sub(lambda m: m.group(1) + m.group(2) + m.group(3)
                    if formula_valida(m.group(1)) and re.search(r'[A-Za-zℓ)]\d', m.group(1)) else m.group(0), t)
     t = TOKEN.sub(troca_formula, t)
+    # coeficiente colado na fórmula: "3HNO3" -> "3HNO₃" (só fórmula com dois ou mais elementos)
+    t = COEF.sub(lambda m: m.group(1) + troca_formula_sem_carga(m.group(2))
+                 if len(set(ATOMO.findall(m.group(2)))) >= 2 else m.group(0), t)
     return t
 
 
@@ -231,7 +235,8 @@ def teste():
         'PO3F2-(aq)': 'PO₃F²⁻(aq)', 'grupo (CH3−)': 'grupo (CH₃−)', 'C6H5− e (CH3)3C−': 'C₆H₅− e (CH₃)₃C−',
         'H2N− e H3CO−': 'H₂N− e H₃CO−', 'P1V1 = P2V2': 'P1V1 = P2V2', 'C2(CH3)': 'C2(CH₃)', 'COO− e OH−': 'COO⁻ e OH⁻',
         'H2O(l)': 'H₂O(l)', '(CH₃)2CH−CH2−COOH': '(CH₃)₂CH−CH₂−COOH', 'Hg2²⁺': 'Hg₂²⁺', 'S2O32– e SO42–': 'S₂O₃²⁻ e SO₄²⁻',
-        '2 e− + OH⁻': '2 e⁻ + OH⁻', 'e-mail': 'e-mail', 'Aℓ2(SO4)3 e MnCℓ2': 'Aℓ₂(SO₄)₃ e MnCℓ₂', 'Aℓ2(SO₄)₃': 'Aℓ₂(SO₄)₃', 'S2⁻ e I3⁻': 'S²⁻ e I₃⁻', '(O– e (CH3COO–': '(O– e (CH₃COO–', 'K = K1 × K2²': 'K = K1 × K2²', 'grupo CH3CO– e OH–': 'grupo CH₃CO– e OH⁻', 'P₁V₁ = P₂V₂': 'P₁V₁ = P₂V₂', 'T₁ e V₂': 'T₁ e V₂', 'C₆H₅': 'C₆H₅', 'HCO3⁻ e NH4⁺': 'HCO₃⁻ e NH₄⁺', 'C2H5−O−C2H5': 'C₂H₅−O−C₂H₅', 'CH3−CH2−': 'CH₃−CH₂−',
+        '2 e− + OH⁻': '2 e⁻ + OH⁻', 'e-mail': 'e-mail', 'O₂/H2O2': 'O₂/H₂O₂', 'CaC2O4·H₂O': 'CaC₂O₄·H₂O', '3HNO3 + 3H2O': '3HNO₃ + 3H₂O',
+        'g/mol e 10 mL': 'g/mol e 10 mL', '1,5 L2': '1,5 L2', 'Aℓ2(SO4)3 e MnCℓ2': 'Aℓ₂(SO₄)₃ e MnCℓ₂', 'Aℓ2(SO₄)₃': 'Aℓ₂(SO₄)₃', 'S2⁻ e I3⁻': 'S²⁻ e I₃⁻', '(O– e (CH3COO–': '(O– e (CH₃COO–', 'K = K1 × K2²': 'K = K1 × K2²', 'grupo CH3CO– e OH–': 'grupo CH₃CO– e OH⁻', 'P₁V₁ = P₂V₂': 'P₁V₁ = P₂V₂', 'T₁ e V₂': 'T₁ e V₂', 'C₆H₅': 'C₆H₅', 'HCO3⁻ e NH4⁺': 'HCO₃⁻ e NH₄⁺', 'C2H5−O−C2H5': 'C₂H₅−O−C₂H₅', 'CH3−CH2−': 'CH₃−CH₂−',
         '(sem H2) e (N2)': '(sem H₂) e (N₂)', 'CH2═CH2': 'CH₂═CH₂', 'C(Fe2+': 'C(Fe²⁺', '[C6(H2O)5]n': '[C₆(H₂O)₅]n', '(Al2(SO4)3': '(Al₂(SO₄)₃',
         'CH3(CH2)n': 'CH₃(CH₂)n', 'C(CH3)(COOCH3)': 'C(CH₃)(COOCH₃)', 'N-(4-hidroxifenil)': 'N-(4-hidroxifenil)',
         '(S)-(−)-limoneno': '(S)-(−)-limoneno', 'C7(CH3)2': 'C7(CH₃)₂', 'HPO4 2− → PO4 3−': 'HPO₄²⁻ → PO₄³⁻', 'N3+: 3 × 7': 'N₃⁺: 3 × 7', '2 H+ + 2 e−': '2 H⁺ + 2 e⁻', '−CH═CH−': '−CH═CH−', '[H+]': '[H⁺]', 'HO-CH2-CH2-NH2': 'HO-CH₂-CH₂-NH₂', 'H2C=CH2': 'H₂C=CH₂', 'Cl-': 'Cl⁻', 'pH 7 e 10 mL': 'pH 7 e 10 mL', 'x2 + 3': 'x2 + 3', 'NH4+': 'NH₄⁺',
