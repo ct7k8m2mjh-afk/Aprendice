@@ -76,7 +76,29 @@ function assentaNaGrade(folha: HTMLElement) {
 function velSalva(): number {
   try { const v = Number(localStorage.getItem('ra-vel')); return VELS.includes(v) ? v : 1; } catch { return 1; }
 }
-export function ResolucaoAnimada({ r, materia }: { r: Resolucao; materia?: string }) {
+/** Páginas da folha encaixada (painel do computador sem rolagem, dono 02/12/2026): os passos, na altura final de cada um
+ *  (medida numa cópia com todos à vista), vão enchendo a folha; o que não cabe começa uma folha nova. Devolve o índice
+ *  do primeiro passo de cada folha. */
+function paginasDaFolha(f: HTMLElement): number[] {
+  const cs = getComputedStyle(f);
+  const H = f.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8;
+  if (H <= 0) return [0];
+  const c = f.cloneNode(true) as HTMLElement;
+  c.style.cssText = `position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;height:auto;max-height:none;flex:none;width:${f.offsetWidth}px`;
+  c.classList.remove('espera');
+  c.querySelectorAll('[hidden]').forEach((e) => e.removeAttribute('hidden'));
+  c.querySelector('.ra-fantasmas')?.remove();
+  f.parentElement!.appendChild(c);
+  ajustaContas(c);
+  const alt = [...c.querySelectorAll<HTMLElement>('.ra-passo')].map((li) => li.offsetHeight + 6); // folga do acerto na grade do caderno
+  c.remove();
+  const ini = [0];
+  let h = 0;
+  alt.forEach((a, k) => { if (k > 0 && h + a > H) { ini.push(k); h = a; } else h += a; });
+  return ini;
+}
+export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; materia?: string;
+  /** painel do computador: a folha ocupa a altura que sobra e os passos viram folhas (sem rolagem) */ encaixada?: boolean }) {
   const rt = useMemo(() => montaRoteiro(r, materia), [r, materia]);
   const n = rt.passos.length;
   const menos = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -102,6 +124,20 @@ export function ResolucaoAnimada({ r, materia }: { r: Resolucao; materia?: strin
     return m;
   }, [rt]);
   const visivel = atual < 0 ? -1 : atual;
+  // folha encaixada: primeiro passo de cada folha; mostra a folha do passo atual (no fim, a última)
+  const [inicios, setInicios] = useState<number[]>([0]);
+  const ini = encaixada ? inicios.filter((k) => k <= Math.max(0, Math.min(visivel, n - 1))).pop() ?? 0 : 0;
+  useLayoutEffect(() => {
+    const f = folha.current;
+    if (!encaixada || !f || atual < 0) return;
+    const mede = () => { const v = paginasDaFolha(f); setInicios((x) => (x.join() === v.join() ? x : v)); };
+    mede();
+    if (typeof ResizeObserver === 'undefined') return;
+    let w = f.clientWidth, h = f.clientHeight;
+    const ro = new ResizeObserver(() => { if (f.clientWidth !== w || f.clientHeight !== h) { w = f.clientWidth; h = f.clientHeight; mede(); } });
+    ro.observe(f);
+    return () => ro.disconnect();
+  }, [encaixada, rt, atual < 0]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // conta comprida: cabe na folha antes de animar (o efeito vem antes do que anima, para as medidas já serem as finais)
   useLayoutEffect(() => {
@@ -191,7 +227,7 @@ export function ResolucaoAnimada({ r, materia }: { r: Resolucao; materia?: strin
   // então a barra é presa por conta própria logo abaixo do que estiver fixo no alto (topo do site, barra da questão)
   const ctlRef = useRef<HTMLDivElement>(null);
   const lugar = useRef<HTMLDivElement>(null);
-  const mostraBarra = !menos && atual >= 0;
+  const mostraBarra = !menos && atual >= 0 && !encaixada;
   useEffect(() => {
     if (!mostraBarra) return;
     const bar = ctlRef.current, ph = lugar.current, sec = secao.current;
@@ -234,7 +270,7 @@ export function ResolucaoAnimada({ r, materia }: { r: Resolucao; materia?: strin
   const rotVel = `${String(vel).replace('.', ',')}×`;
 
   return (
-    <section className="ra" aria-labelledby="ra-tit" ref={secao} onKeyDown={segura}>
+    <section className={'ra' + (encaixada ? ' encaixada' : '')} aria-labelledby="ra-tit" ref={secao} onKeyDown={segura}>
       <h3 id="ra-tit" className="cor-tit">Resolução animada</h3>
       {!menos && (atual < 0 ? (
         <div className="ra-assistir">
@@ -259,7 +295,7 @@ export function ResolucaoAnimada({ r, materia }: { r: Resolucao; materia?: strin
       <div className={'ra-folha' + (atual < 0 ? ' espera' : '')} ref={folha}>
         <ol className={'ra-passos de-' + rt.origem}>
           {rt.passos.map((p, k) => (
-            <li key={k} className="ra-passo" data-passo={k} hidden={atual < 0 || k > visivel ? true : undefined}>
+            <li key={k} className={'ra-passo' + (k === ini && k > 0 ? ' fl-ini' : '')} data-passo={k} hidden={atual < 0 || k > visivel || k < ini ? true : undefined}>
               {rt.origem === 'passos' && <span className="ra-n" aria-hidden>{k + 1}</span>}
               <div className="ra-corpo">
                 {p.faz && <b className="ra-faz">{comFracoes(vis(p.faz), false, true)}</b>}

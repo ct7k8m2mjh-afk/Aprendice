@@ -1,6 +1,6 @@
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { anteriorE, marcaRespondida, respostaDaVisita } from '../logica/historico';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
 import { useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
@@ -36,6 +36,36 @@ export function alternaMarcada(m: MateriaId, id: string) {
 }
 
 /** Responde a uma questão: escolha, pista, confirmação e resolução. Usada no conteúdo (evolução ou um nível) e na revisão. */
+/** Questão em duas colunas (computador): a tela inteira é da questão e da resolução, sem rolagem da página (dono,
+ *  02/12/2026). Lido da grade já desenhada, porque as colunas dependem do menu aberto ou fechado, não só da largura. */
+function useGradeDupla(): boolean {
+  const [dupla, setDupla] = useState(false);
+  const obs = useRef<{ el: Element; ro: ResizeObserver } | null>(null);
+  useLayoutEffect(() => {
+    const ve = () => {
+      const g = document.querySelector('.questao-tela .q-grade');
+      setDupla(!!g && getComputedStyle(g).gridTemplateColumns.trim().split(/\s+/).length > 1);
+    };
+    ve();
+    const g = document.querySelector('.questao-tela .q-grade');
+    if (g && obs.current?.el !== g && typeof ResizeObserver !== 'undefined') {
+      obs.current?.ro.disconnect();
+      const ro = new ResizeObserver(ve);
+      ro.observe(g);
+      obs.current = { el: g, ro };
+    }
+  });
+  useEffect(() => {
+    const ve = () => {
+      const g = document.querySelector('.questao-tela .q-grade');
+      setDupla(!!g && getComputedStyle(g).gridTemplateColumns.trim().split(/\s+/).length > 1);
+    };
+    window.addEventListener('resize', ve);
+    return () => { window.removeEventListener('resize', ve); obs.current?.ro.disconnect(); obs.current = null; };
+  }, []);
+  return dupla;
+}
+
 export function QuestaoTela() {
   const { m, id } = useParams() as { m: MateriaId; id: string };
   const [qs] = useSearchParams();
@@ -59,6 +89,7 @@ export function QuestaoTela() {
   const [pista, setPista] = useState(false);
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
   const [aba, setAba] = useState<AbaPainel>('res');
+  const dupla = useGradeDupla();
   const crono = useCronometro(!revelado, id);
   // tempo total da sessão (barra da questão): soma das questões já feitas nesta tela + a atual
   const acum = useRef(0);
@@ -180,7 +211,7 @@ export function QuestaoTela() {
   const altTexto = !!q.transcricao || !urlPrint(m, q.id);
 
   return (
-    <div className={`questao-tela m-${m}`}>
+    <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '')}>
       <div className="q-barra">
         <button className="q-volta" onClick={volta} aria-label="Voltar" title="Voltar (Esc)"><Icone nome="esquerda" /><span>Voltar</span></button>
         <div className="q-barq">
@@ -234,7 +265,11 @@ export function QuestaoTela() {
             <AbasPainel aba={aba} aoMudar={setAba} sem={ehQuestaoAprendice(q) ? ['fon'] : undefined} />
             <div className="q-lado-corpo" id="q-lado-corpo">
               {aba === 'res' && (revelado ? (
-                <>
+                dupla ? (
+                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{
+                    fim: <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>,
+                  }} />
+                ) : <>
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} />
                   <div className="q-lado-fim">
                     {ant ? <button className="btn sec" onClick={() => vaiPara(ant)}><Icone nome="esquerda" /> Anterior</button> : <span />}
@@ -257,7 +292,7 @@ export function QuestaoTela() {
                 </div>
               )}
               {aba === 'fon' && <FonteQuestao q={q} />}
-              {relacionados.length > 0 && (
+              {relacionados.length > 0 && !(dupla && aba === 'res' && revelado) && (
                 <nav className="q-rel" aria-label="Conteúdos relacionados">
                   <h3>Conteúdos relacionados</h3>
                   <div className="q-rel-g">

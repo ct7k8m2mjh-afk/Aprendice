@@ -276,6 +276,56 @@
 @media (min-width: 1345px) { .casca:not(.menu-fechado):not(.foco) .q-grade > .q-lado { position: sticky; top: var(--q-topo); max-height: calc(100dvh - var(--q-topo) - 20px); } }
 @media (min-width: 1101px) and (max-width: 1180px) { .casca.trilho-oculto:not(.foco) .q-grade > .q-lado { position: sticky; top: var(--q-topo); max-height: calc(100dvh - var(--q-topo) - 20px); } }
 @media (max-width: 700px) { .q-lado { border-radius: 16px; } .q-lado-corpo { padding: 16px 16px 18px; } }
+/* computador, duas colunas (dono, 02/12/2026: "a tela deve ser inteira ocupada pela questão e resolução, sem rolagem
+   para baixo"): a grade ocupa a altura que sobra embaixo da barra; o cartão da questão e o painel têm a mesma altura. Se o
+   print não couber, só o cartão rola por dentro (a resposta fica presa no pé dele); a página não rola. O painel mostra a
+   correção em partes (ui/Paginas.tsx). A grade de duas colunas é lida em telas/Questao.tsx (useGradeDupla → .q-fixa). */
+.questao-tela.q-fixa { box-sizing: border-box; height: calc(100dvh - var(--topo, 0px)); display: flex; flex-direction: column; padding-bottom: 20px; }
+.questao-tela.q-fixa > .q-grade { flex: 1; min-height: 0; align-items: stretch; }
+.questao-tela.q-fixa .q-grade > .q-cartao { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.questao-tela.q-fixa .q-cartao > .q-resp { margin-top: auto; }
+.questao-tela.q-fixa .q-grade > .q-lado { position: static; height: 100%; max-height: none; min-height: 0; }
+.q-lado-corpo:has(> .resolucao.em-partes) { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 16px; }
+
+/* correção em partes */
+.resolucao.em-partes { flex: 1; min-height: 0; }
+.pg { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.pg-corpo { position: relative; flex: 1; min-height: 0; }
+.pg-mede { position: absolute; left: 0; right: 0; top: 0; visibility: hidden; pointer-events: none; }
+.pg-peca { display: flow-root; min-width: 0; }
+.pg-mede > .pg-peca + .pg-peca { margin: 0; }
+.pg-pagina { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; scrollbar-width: thin; animation: pg-entra .22s var(--curva); }
+.pg-pagina > .pg-peca.junto { margin-top: -16px; }
+.pg-pagina > .pg-peca.junto:first-child { margin-top: 0; }
+/* passos seguidos da resolução em texto: um bloco só, mesmo cortado em peças (sem borda nem respiro entre elas) */
+.pg-peca.junto > .cor-bloco { border-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; padding-top: 0; }
+.pg-peca:has(+ .pg-peca.junto) > .cor-bloco { border-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: 0; }
+.pg-pagina > .pg-peca.junto:first-child > .cor-bloco { border-top: 1px solid var(--linha); border-top-left-radius: 12px; border-top-right-radius: 12px; padding-top: 16px; }
+.pg-pagina.cheia > .pg-peca { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+@keyframes pg-entra { from { opacity: 0; transform: translateX(10px); } }
+@media (prefers-reduced-motion: reduce) { .pg-pagina { animation: none; } }
+.pg-pe { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linha); }
+.pg-pe > :first-child { justify-self: start; }
+.pg-pe > :last-child { justify-self: end; }
+/* mesma altura e cantos do "Próxima questão" do cartão da questão, para os dois pés alinharem */
+.pg-pe .btn { min-height: 54px; padding: 0 20px; border-radius: 13px; white-space: nowrap; box-shadow: none; }
+.pg-pontos { grid-column: 2; display: flex; align-items: center; }
+.pg-ponto { width: 16px; height: 32px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
+.pg-ponto::before { content: ''; width: 8px; height: 8px; border-radius: 4px; background: var(--borda2); transition: width .2s var(--curva), background-color .2s; }
+.pg-ponto.atual::before { width: 18px; background: var(--c); }
+.pg-ponto:focus-visible { outline: 2px solid var(--c); outline-offset: -4px; border-radius: 8px; }
+/* resolução animada encaixada: a folha do caderno ocupa o que sobra; os passos viram folhas (ui/ResolucaoAnimada.tsx) */
+/* continuação da lista de "Por que as outras" (uma letra por peça): sem a linha de cima, colada na de antes */
+.cor-outras.cont { border-top: 0; }
+.cor-outras.cont ul { margin: 0; padding-top: 10px; }
+.cor-outras[open] > ul:only-of-type { margin-bottom: 0; }
+.ra.encaixada { flex: 1; min-height: 0; }
+.ra.encaixada > .ra-folha { flex: 1; min-height: 0; }
+.ra-passo.fl-ini { border-top: 0 !important; }
+/* no painel, os controles numa linha só: o número do passo na forma curta ("3 de 6") */
+.ra.encaixada .ra-ctl { flex-wrap: nowrap; }
+.ra.encaixada .ra-pp .longo { display: none; }
+.ra.encaixada .ra-pp .curto { display: inline; }
 
 /* simulado: o painel ao lado é a folha de respostas */
 .q-lado .folha-resp { margin: 0; padding: 0; border: 0; box-shadow: none; background: none; }
