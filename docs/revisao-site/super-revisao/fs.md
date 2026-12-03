@@ -13,12 +13,24 @@ explicação — Peefb896f, P9b2d07a5, Pa8bd2834 —, 2 linha repetida); tratado
 
 Correção em massa (03/12): "A C diz" -> "A alternativa C diz" em 579 textos de 132 arquivos (441 questões).
 
-CONTINUAR DE: L01.1 (lotes 1–3 no professor e no aluno leigo).
+CONTINUAR DE: módulo L02 (L02.1–L02.3 no corretor; L02.4 no professor; L02.5–L02.7 lotes montados, ainda sem professor). L01 completo, falta só o crítico de tela (feito por módulo).
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Corrigidas | Achados (erro/falta/confuso) | Leigo de primeira | Crítico de tela |
 |---|---|---|---|---|---|
+| L01.1 | 38 | 75 correções | 0 erro de fato; faltas/confusos | 28/38 (Pfcfafa43: acerta só por eliminação após 3 tentativas) | por módulo |
+| L01.2 | 7 | 15 + leigo t2 | 0/–/– | 5/7 | por módulo |
+| L01.3 | 5 | 21 | 0 | 5/5 | por módulo |
+| L01.4 | 2 | 7 | 0 | 2/2 | por módulo |
+| L01.5 | 5 | 19 | 0 | 4/5 (2ª ok) | por módulo |
+| L01.6 | 6 | 18 | 1 erro de conceito (P44390873: tarefa da ética chamada de sociologia) | 5/6 (2ª ok) | por módulo |
 
 ## Gabaritos para a coordenação (anular / errata)
 
 ## Dados da prova para a coordenação (print/enunciado)
+- P02fca86d (ENEM 2022): transcrição ilegível e lixo no fim da alternativa E. Pf9e91a39 (travessão perdido), Pdaefa4eb,
+  Pede1bf5e, P8495123d, P12cf9dd9, P8d929123 ("Questão 25" colado): hifens e quebras de linha do PDF (aluno vê o print).
+- Ferramenta `sr3.py leigo`: escondia o "C" de "a.C." como se fosse letra; consertado em 03/12 (a.C./d.C. preservados).
+
+## Leigo sem acerto pleno após 3 tentativas (avisado à coordenação)
+- Pfcfafa43 (L01.1): marca a A certa, mas só por eliminação; falta a ponte "princípio ordenador" -> aproximação com a ciência.

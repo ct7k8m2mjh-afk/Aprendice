@@ -436,10 +436,11 @@ def apelidos(qid, letras='ABCDE'):
 def esconde_letra(o):
     """Aluno leigo: some a letra da resposta (e das outras) do texto da resolução."""
     if isinstance(o, str):
+        o = re.sub(r'\b([ad])\.C\.', lambda m: m.group(1) + '.\x00.', o)  # "a.C."/"d.C." não é letra de alternativa
         for rx in _LETRA:
             o = rx.sub(lambda m: m.group(0) if _APELIDO and m.group(1) not in _APELIDO else m.group(0)[:m.start(1) - m.start(0)] + _APELIDO.get(m.group(1), '[?]')
                        + m.group(0)[m.end(1) - m.start(0):], o)
-        return o
+        return o.replace('.\x00.', '.C.')
     if isinstance(o, list):
         return [esconde_letra(x) for x in o]
     if isinstance(o, dict):

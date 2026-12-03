@@ -27,3 +27,8 @@ ALUNO LEIGO (`haiku`) → `<lote>.leigo<t>.json` (formato da seção ALUNO LEIGO
 `.rejeitados.json`, `.dados.json`, `.gabarito.json` (seção CORRETOR; usa `professor.json` e `leigo1.json`; papel
 "professor" ou "aluno-leigo"); PROFESSOR NOVO → `<lote>.conferencia.json`. Depois a sessão roda `aplica --seco`,
 `final`, `aplica`, `registra`, e o leigo novo (`leigo <lote> 2`) refaz as que falharam (até 3 tentativas).
+
+Aprendido em L01 (03/12): o teste do aluno leigo esconde o último passo (`concluir`). Por isso a BASE de cada parte da
+alternativa certa (trecho citado + o que quer dizer, termo explicado) tem de estar nos passos anteriores; o passo de
+concluir só liga essa base à letra. É também o que o aluno real precisa: a conclusão não pode ser o único lugar onde a
+ideia aparece. Nos arquivos do lote, `resolucao_no_site` é atualizada a partir do arquivo-fonte antes do professor.
