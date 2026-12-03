@@ -620,7 +620,7 @@
     {
      "faz": "Calcule f(2n), que é par",
      "conta": "f(2n) = (2n)/2 → f(2n) = n",
-     "porque": "2n é par, então entra na linha n/2.",
+     "porque": "n ∈ ℕ quer dizer n natural (1, 2, 3, ...). 2n é par, então entra na linha n/2, com 2n no lugar de n.",
      "tipo": "calcular"
     },
     {
@@ -632,19 +632,13 @@
     {
      "faz": "Some os dois valores",
      "conta": "f(2n) + f(2n + 1) = n + (−n) → 0",
-     "porque": "A soma zera para qualquer n natural: B é verdadeira.",
+     "porque": "A soma zera para qualquer n natural: a alternativa B é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Descarte A, C, D e E",
-     "conta": "A: (−10^23 + 1)/2 não é inteiro | C: f(31) = (−31 + 1)/2 = −15 | D: ímpares diferentes dão valores diferentes | E: f(2n) + n = 2n",
-     "porque": "f só devolve inteiros; −15 é atingido; f é injetora nos ímpares; e f(2n) + n vale 2n, não 1.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "f(2n) + f(2n + 1) = 0 para todo n → alternativa B",
-     "porque": "É a única afirmação que vale.",
+     "faz": "Descarte as outras",
+     "conta": "−10^23 + 1 é ímpar | f(31) = (−31 + 1)/2 = −15 | (−n + 1)/2 = (−m + 1)/2 → n = m | f(2n) + n = n + n = 2n",
+     "porque": "Na alternativa A, o número de cima é ímpar e não se divide por 2 em partes inteiras, mas f só devolve inteiros (n/2 de par e (−n + 1)/2 de ímpar são inteiros). Na C, −15 é atingido por n = 31. Na D, resultados iguais vêm de entradas iguais: n = m, não n ≠ m. Na E, 2n só vale 1 se n = 1/2, que não é natural. Só sobra a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -656,7 +650,7 @@
     "D": "Quem marca D inverte a conclusão. Para ímpares, (−n + 1)/2 = (−m + 1)/2 leva a n = m. Ou seja, resultados iguais vêm de entradas iguais, nunca de entradas diferentes.",
     "E": "Quem marca E aceita a frase 'unidade indispensável' como argumento e não faz a conta. Como 2n é par, f(2n) = n e f(2n) + n = 2n. Isso só dá 1 se n = 1/2, que não é natural."
    },
-   "armadilha": "Escolher a linha da definição pela paridade de n, e não do número que entra: 2n + 1 é sempre ímpar, então usa (−n + 1)/2 com 2n + 1 no lugar de n.",
+   "armadilha": "Ver na alternativa A a forma (−n + 1)/2 e achar que basta n = 10^23. Mas 10^23 é par, então entra na linha n/2; e (−10^23 + 1)/2 nem é inteiro.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação verdadeira sobre a função f definida por partes, de ℕ em ℤ.",
@@ -672,20 +666,16 @@
   ],
   "quadro": [
    {
-    "linha": "f(2n) = (2n)/2 → n",
+    "linha": "f(2n) = (2n)/2 → f(2n) = n",
     "nota": "2n é par"
    },
    {
-    "linha": "f(2n + 1) = (−(2n + 1) + 1)/2",
+    "linha": "f(2n + 1) = (−(2n + 1) + 1)/2 → (−2n)/2 → −n",
     "nota": "2n + 1 é ímpar"
    },
    {
-    "linha": "(−2n)/2 → −n",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "n + (−n) → 0",
-    "nota": "a soma zera: B"
+    "linha": "f(2n) + f(2n + 1) = n + (−n) → 0",
+    "nota": "a soma zera"
    }
   ],
   "visual": null,
@@ -698,7 +688,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd267af06": {
   "n": "24",

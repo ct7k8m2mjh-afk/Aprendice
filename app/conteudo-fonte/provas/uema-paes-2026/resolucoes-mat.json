@@ -558,8 +558,8 @@
    "passos": [
     {
      "faz": "Traduza a soma das imagens",
-     "conta": "x · 1 + 1 · 0 + y · (−1) = 0 → x − y = 0 → x = y",
-     "porque": "Cada dia acima soma 1 e cada dia abaixo tira 1; o dia igual não conta. Soma zero obriga x = y.",
+     "conta": "x × 1 + 1 × 0 + y × (−1) = 0 → x − y = 0 → x = y",
+     "porque": "Pela lei do print, sgn vale 1 se o dia ficou acima de 10 °C, 0 se ficou igual e −1 se ficou abaixo. Chame de x os dias acima e de y os dias abaixo; o dia igual soma 0. Soma zero obriga x = y.",
      "tipo": "calcular"
     },
     {
@@ -570,26 +570,20 @@
     },
     {
      "faz": "Julgue cada afirmação",
-     "conta": "abaixo: 3 → I verdadeira, III falsa | acima: 3 → II falsa, IV falsa",
-     "porque": "Houve 3 dias abaixo e 3 acima: só a afirmação I bate.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "somente I → alternativa B",
-     "porque": "A I é a única verdadeira.",
+     "conta": "x = y = 3",
+     "porque": "Houve 3 dias abaixo e 3 acima: I (três abaixo) é verdadeira; II (cinco acima), III (quatro abaixo) e IV (nenhum acima) são falsas. Só a I: a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — somente a afirmação I",
    "checagem": "Monte uma semana de exemplo: três dias com 12 °C (+1 cada), um com 10 °C (0) e três com 8 °C (−1 cada): a soma é 3 + 0 − 3 = 0, com 3 registros abaixo da média.",
    "erradas": {
-    "A": "A aceita a II: 5 dias acima com 1 igual deixaria só 1 abaixo, e a soma seria 5 − 1 = 4, não 0.",
-    "C": "C aceita a III: 4 dias abaixo com 1 igual deixaria 2 acima, e a soma seria 2 − 4 = −2.",
-    "D": "D junta a I com a III, mas 3 e 4 dias abaixo não podem valer na mesma semana; a III dá soma −2.",
-    "E": "E junta II e IV, que se contradizem (cinco acima e nenhum acima); e sem dia acima a soma seria −6."
+    "A": "Quem marca A aceita a II: 5 dias acima com 1 igual deixaria só 1 abaixo, e a soma seria 5 − 1 = 4, não 0.",
+    "C": "Quem marca C aceita a III: 4 dias abaixo com 1 igual deixaria 2 acima, e a soma seria 2 − 4 = −2.",
+    "D": "Quem marca D junta a I com a III, mas 3 e 4 dias abaixo não podem valer na mesma semana; a III dá soma −2.",
+    "E": "Quem marca E junta a II e a IV, que se contradizem (cinco acima e nenhum acima); e sem dia acima a soma seria −6."
    },
-   "armadilha": "Soma zero não quer dizer temperaturas iguais à média: quer dizer tantos dias acima quanto abaixo.",
+   "armadilha": "Contar o dia igual à média junto com os de baixo: 3 + 1 = 4, e a III (alternativa C) parece certa. Mas o dia igual vale 0, não −1: são só 3 abaixo.",
    "alerta": "A banca lê em um dos dias como exatamente um dia igual à média. Se mais de um dia tivesse ficado igual, o número de dias abaixo poderia ser outro (por exemplo, 2 abaixo, 2 acima e 3 iguais); com exatamente um, só vale 3 abaixo e 3 acima.",
    "essencial": {
     "pede": "Quais afirmações sobre os dias acima e abaixo da média são verdadeiras.",
@@ -605,20 +599,16 @@
   ],
   "quadro": [
    {
-    "linha": "x − y = 0",
-    "nota": "soma das imagens: +1 acima, −1 abaixo"
+    "linha": "x × 1 + 1 × 0 + y × (−1) = 0 → x − y = 0 → x = y",
+    "nota": "+1 acima, 0 igual, −1 abaixo"
    },
    {
-    "linha": "x + y + 1 = 7 → 2x = 6",
+    "linha": "x + y + 1 = 7 → 2x = 6 → x = 3",
     "nota": "a semana tem 7 dias, 1 igual"
    },
    {
     "linha": "x = y = 3",
     "nota": "3 acima e 3 abaixo"
-   },
-   {
-    "linha": "somente I",
-    "nota": "alternativa B"
    }
   ],
   "visual": null,
@@ -631,6 +621,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
