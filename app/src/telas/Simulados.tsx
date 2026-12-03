@@ -164,14 +164,6 @@ export function Simulados() {
           o aluno está. O h1 fica só para leitores de tela */}
       <h1 className="sr">Simulados</h1>
 
-      {/* simulados começados e não entregues (dono, 27/11/2026, "forma 1"): no alto, antes das abas; some quando não há */}
-      {andamento.length > 0 && (
-        <section className="sim-andamento" aria-labelledby="sim-and">
-          <h2 id="sim-and" className="sec-tit">Em andamento <small className="fraco num">{andamento.length}</small></h2>
-          {andamento.map((x) => <LinhaAndamento key={chaveAndamento(x)} s={x} />)}
-        </section>
-      )}
-
       <div className="abas sm2-abas" role="group" aria-label="Seções dos simulados">
         <button aria-pressed={aba === 'prova'} onClick={() => setQs({}, { replace: true })}>Provas <small>{lista.length}</small></button>
         <button aria-pressed={aba === 'conteudo'} onClick={() => setQs({ aba: 'conteudo' }, { replace: true })}>Por conteúdo</button>
@@ -255,6 +247,14 @@ export function Simulados() {
             ))}
           </div>
         ) : <div className="vazio"><h3>Nenhum simulado entregue ainda</h3><p>Ao entregar um simulado, o resultado aparece aqui, com o desempenho por matéria.</p></div>
+      )}
+      {/* simulados começados e não entregues: embaixo das provas, como o último bloco da tela (dono, 03/12/2026;
+          antes ficava no alto, antes das abas); some quando não há */}
+      {andamento.length > 0 && (
+        <section className="sim-andamento sim-andamento-pe" aria-labelledby="sim-and">
+          <h2 id="sim-and" className="sec-tit">Em andamento <small className="fraco num">{andamento.length}</small></h2>
+          {andamento.map((x) => <LinhaAndamento key={chaveAndamento(x)} s={x} />)}
+        </section>
       )}
     </div>
   );
