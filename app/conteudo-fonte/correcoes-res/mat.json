@@ -9760,5 +9760,77 @@
    "chave": "O valor em x = 0 dá o coeficiente linear (20,7); a taxa é (17,7 − 20,7) ÷ 6 = −0,5.",
    "cuidado": "O coeficiente linear é a população de 2010 (20,7), não a de 2016. Teste a lei nos dois pontos antes de marcar."
   }
+ },
+ "Pb460d37": {
+  "antes": {
+   "texto": "Decaimento linear quer dizer que a lâmpada perde sempre a mesma quantidade de watts por ano. Não é uma porcentagem que diminui: é um tanto fixo. Se ela perde 0,45 W no primeiro ano, perde 0,45 W em cada um dos anos seguintes. Com isso, basta saber quanto ela perdeu no total e em quantos anos, para achar a perda de cada ano. Depois você desconta da potência inicial o tanto perdido até o ano que a questão pergunta.",
+   "formulas": [
+    "taxa de queda = (potência inicial − potência final) ÷ número de anos",
+    "potência depois de t anos = potência inicial − taxa × t"
+   ],
+   "simbolos": [
+    [
+     "W",
+     "watt, a unidade de potência (o quanto a lâmpada consome e entrega de luz a cada segundo)"
+    ],
+    [
+     "t",
+     "o número de anos já passados desde 1901"
+    ],
+    [
+     "taxa",
+     "quantos watts a lâmpada perde a cada ano que passa"
+    ]
+   ]
+  },
+  "pista": "Antes de qualquer conta, resolva duas questões de calendário: quantos anos vão de 1901 até 2025, e em que ano a lâmpada completou 100 anos de funcionamento. Marque esses dois números no papel; o resto é uma divisão e uma subtração.",
+  "passos": [
+   {
+    "faz": "Conte o intervalo que você conhece inteiro",
+    "conta": "2025 − 1901 = 124 anos",
+    "porque": "Você sabe a potência nas duas pontas desse intervalo: 60 W em 1901 e 4 W em 2025. É só esse trecho que permite descobrir a taxa anual.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Veja quanta potência se perdeu nesses 124 anos",
+    "conta": "60 − 4 = 56 W",
+    "porque": "A diferença entre a potência do começo e a do fim é tudo o que a lâmpada perdeu ao longo do período.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Reparta a perda igualmente pelos anos",
+    "conta": "56/124 ≈ 0,4516 W por ano",
+    "porque": "Linear significa perda igual todo ano. Então a perda anual é a perda total dividida pelo número de anos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Descubra de quantos anos a questão fala",
+    "conta": "1901 + 100 = 2001 | t = 100 anos",
+    "porque": "Chame de t os anos passados desde 1901. A lâmpada completou 100 anos em 2001, e não em 2025, que é só o ano do outro dado.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Desconte a perda de 100 anos da potência inicial",
+    "conta": "60 − 0,4516 × 100 = 60 − 45,16 = 14,84 ≈ 14,8 W",
+    "porque": "Em 100 anos ela perdeu 100 vezes a perda de um ano; o que sobrou dos 60 W iniciais é a resposta: cerca de 14,8 W, alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — aproximadamente 14,8 watts",
+  "checagem": "Chegue ao mesmo número vindo da outra ponta. De 2001 até 2025 faltam 2025 − 2001 = 24 anos, e nesses 24 anos a lâmpada ainda perdeu 0,4516 × 24 ≈ 10,84 W. Somando com os 4 W que ela tem em 2025: 10,84 + 4 = 14,84 W. Além disso, o valor tem de ficar entre 4 W e 60 W e mais perto de 4 do que de 60, já que 100 dos 124 anos já passaram — e 14,8 está exatamente nessa posição.",
+  "erradas": {
+   "A": "Supõe queda percentual em vez de linear: multiplicando a potência todo ano pelo mesmo fator, em 100 dos 124 anos ela cairia para 60 × (4/60)^(100/124) ≈ 6,8 W. O enunciado manda usar decaimento linear.",
+   "B": "8,7 W não confere: daria perda de 60 − 8,7 = 51,3 W em 100 anos (0,513 por ano), mas a perda linear é 56/124 ≈ 0,45 por ano. O engano que chega perto é tratar a queda como percentual, que dá 6,8 W (alternativa A).",
+   "D": "Calcula corretamente a perda dos 24 anos que faltam de 2001 a 2025 (0,4516 × 24 = 10,84) mas esquece de somar os 4 W que a lâmpada ainda tem em 2025. Falta o último passo: 10,84 + 4 = 14,84.",
+   "E": "Para no meio do caminho: 0,4516 × 100 = 45,16 é o tanto de potência que a lâmpada perdeu em 100 anos, não a potência que ela tinha. O que a questão pede é o que sobrou: 60 − 45,16."
+  },
+  "armadilha": "Parar na perda: 0,4516 × 100 ≈ 45,2 W é o que a lâmpada perdeu em 100 anos, não o que sobrou (alternativa E). A potência em 2001 é 60 − 45,2 ≈ 14,8 W.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "A potência da lâmpada ao completar 100 anos de funcionamento, com queda linear.",
+   "chave": "Taxa = 56 ÷ 124 W por ano (1901 a 2025); aplicar essa taxa a 100 anos a partir de 60 W.",
+   "cuidado": "Entre 1901 e 2025 são 124 anos; os 100 anos completam-se em 2001. Usar 100 como intervalo todo erra a taxa."
+  }
  }
 }
