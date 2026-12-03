@@ -121,7 +121,7 @@
     },
     {
      "faz": "Desfaça a compra e a perda",
-     "conta": "94 − 12 = 82 → 82 + 8 = 90",
+     "conta": "94 − 12 = 82 | 82 + 8 = 90",
      "porque": "Antes de comprar 12 tinha 12 a menos; antes de perder 8, 8 a mais.",
      "tipo": "calcular"
     },
@@ -134,13 +134,7 @@
     {
      "faz": "Desfaça o presente ao amigo",
      "conta": "4x/5 = 180 → x = 180 · 5/4 = 225",
-     "porque": "Dar um quinto deixa 4/5 da coleção.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Responda",
-     "conta": "x = 225 moedas → alternativa E",
-     "porque": "É a quantidade inicial.",
+     "porque": "x = moedas no início. Dar um quinto deixa 4/5 da coleção; o 4/5 passa para o outro lado invertido: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -149,10 +143,10 @@
    "erradas": {
     "A": "95 não confere: dá 76 depois do amigo, 38 depois da venda e termina com 21, não 47.",
     "B": "135 não confere: 135 − 27 = 108, depois 54, 46, 58, e termina com 29.",
-    "C": "215 não confere: um quinto de 215 é 43; sobram 172 e o fim dá 45, não 47.",
+    "C": "215 não confere: um quinto de 215 é 43; sobram 172 e o fim dá 45, não 47. Chega perto quem soma um quinto de 180: 180 + 36 = 216.",
     "D": "295 não confere: 295 − 59 = 236, depois 118, 110, 122, e termina com 61."
    },
-   "armadilha": "Desfazer o 'deu um quinto' multiplicando 180 por 5 (900): o que sobrou são 4/5, então o total é 180 · 5/4.",
+   "armadilha": "Desfazer o 'deu um quinto' somando um quinto de 180: 180 + 36 = 216, perto da C (215), mas errado. O que sobrou são 4/5 do início: x = 180 · 5/4 = 225.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas moedas Maria tinha no início.",
@@ -198,7 +192,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0050"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P124be25f": {
   "n": "15",
@@ -213,12 +210,12 @@
    "antes": {
     "texto": "Use letras para as idades de hoje. Daqui a nove anos, os DOIS envelhecem 9 anos.",
     "formulas": [
-     "A = 3B",
-     "A + 9 = 2(B + 9)"
+     "x = 3y",
+     "x + 9 = 2(y + 9)"
     ],
     "simbolos": [
      [
-      "A, B",
+      "x, y",
       "idades atuais de Alfredo e Bernardo"
      ]
     ]
@@ -227,67 +224,67 @@
    "passos": [
     {
      "faz": "Monte o sistema",
-     "conta": "A = 3B | A + 9 = 2(B + 9)",
-     "porque": "Hoje é o triplo; daqui a 9 anos, o dobro.",
+     "conta": "x = 3y | x + 9 = 2(y + 9)",
+     "porque": "x e y = idades de hoje de Alfredo e Bernardo. Hoje Alfredo tem o triplo; daqui a 9 anos os dois somam 9 e Alfredo terá o dobro.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua",
-     "conta": "3B + 9 = 2B + 18 → B = 9",
-     "porque": "Troque A por 3B.",
+     "conta": "3y + 9 = 2(y + 9) → 3y + 9 = 2y + 18 → 3y − 2y = 18 − 9 → y = 9",
+     "porque": "Troque x por 3y; 2(y + 9) = 2y + 18.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache A",
-     "conta": "A = 3 · 9 = 27",
+     "faz": "Ache x",
+     "conta": "x = 3 · 9 = 27",
      "porque": "Triplo de Bernardo.",
      "tipo": "calcular"
     },
     {
      "faz": "Responda",
-     "conta": "27 + 9 = 36 → alternativa C",
-     "porque": "A pergunta é a soma das idades atuais.",
+     "conta": "x + y = 27 + 9 = 36",
+     "porque": "A pergunta é a soma das idades atuais: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 36",
    "checagem": "Daqui a 9 anos: 36 e 18. De fato 36 = 2 · 18.",
    "erradas": {
-    "A": "14 não confere: a soma atual é A + B = 4B, múltiplo de 4, e 14 não é.",
-    "B": "26 não confere: não é múltiplo de 4, e a soma atual é 4B.",
+    "A": "14 não confere: a soma atual é x + y = 4y, múltiplo de 4, e 14 não é.",
+    "B": "26 não confere: não é múltiplo de 4, e a soma atual é 4y.",
     "D": "42 não confere: não é múltiplo de 4.",
-    "E": "48 não confere: daria B = 12 e A = 36; daqui a 9 anos, 45 e 21, e 45 não é o dobro de 21."
+    "E": "48 não confere: daria y = 12 e x = 36; daqui a 9 anos, 45 e 21, e 45 não é o dobro de 21."
    },
-   "armadilha": "Somar 9 só à idade de Alfredo: Bernardo também envelhece.",
+   "armadilha": "Somar 9 só à idade de Alfredo: 3y + 9 = 2y dá y = −9, impossível. Bernardo também envelhece 9 anos; e a resposta é a soma de hoje, não a idade de Alfredo (27).",
    "alerta": "",
    "essencial": {
     "pede": "A soma das idades atuais.",
-    "chave": "A = 3B e A + 9 = 2(B + 9) dão B = 9, A = 27.",
+    "chave": "x = 3y e x + 9 = 2(y + 9) dão y = 9, x = 27.",
     "cuidado": "O tempo passa para os dois."
    }
   },
   "caminhos": [
    {
     "nome": "diferença de idades",
-    "ideia": "A diferença 2B não muda; daqui a 9 anos ela é igual à idade de Bernardo (dobro menos um): 2B = B + 9, B = 9."
+    "ideia": "A diferença 2y não muda; daqui a 9 anos ela é igual à idade de Bernardo (dobro menos um): 2y = y + 9, y = 9."
    }
   ],
   "quadro": [
    {
-    "linha": "3B + 9 = 2 · (B + 9)",
-    "nota": "A = 3B"
+    "linha": "3y + 9 = 2 · (y + 9)",
+    "nota": "x = 3y"
    },
    {
-    "linha": "3B + 9 = 2B + 18",
+    "linha": "3y + 9 = 2y + 18",
     "nota": "distributiva"
    },
    {
-    "linha": "3B − 2B = 18 − 9",
-    "nota": "separa B"
+    "linha": "3y − 2y = 18 − 9",
+    "nota": "separa y"
    },
    {
-    "linha": "B = 9",
-    "nota": "A = 27"
+    "linha": "y = 9",
+    "nota": "x = 27"
    },
    {
     "linha": "27 + 9 = 36",
@@ -304,7 +301,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0051"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P84cb9180": {
   "n": "7",
