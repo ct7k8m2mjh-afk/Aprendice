@@ -456,49 +456,48 @@
    "passos": [
     {
      "faz": "Ache a lei de g",
-     "conta": "u = 2x + 1 → x = (u − 1)/2 → g(u) = 2(u − 1)² + 4(u − 1) + 5 = 2u² + 3",
-     "porque": "8x² = 8 · (u − 1)²/4 = 2(u − 1)² e 8x = 4(u − 1). Expandindo, os termos em u se cancelam e sobra g(u) = 2u² + 3.",
+     "conta": "u = 2x + 1 → x = (u − 1)/2 | g(u) = 8 × ((u − 1)/2)² + 8 × (u − 1)/2 + 5 → g(u) = 2(u − 1)² + 4(u − 1) + 5 → g(u) = 2u² − 4u + 2 + 4u − 4 + 5 → g(u) = 2u² + 3",
+     "porque": "g ∘ f(x) = g(f(x)): aplica-se f primeiro e g depois. Então g recebe u = 2x + 1 e devolve 8x² + 8x + 5. Para ter g em função do que ela recebe, escreve-se x em função de u e substitui-se. Os termos em u se cancelam e sobra g(u) = 2u² + 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Produto das raízes de g",
-     "conta": "2x² + 3 = 0 → x1 · x2 = c/a = 3/2",
-     "porque": "Pela relação de Girard, o produto das raízes é c/a. As raízes são complexas, mas o produto é 3/2. I é correta para a banca.",
+     "conta": "x₁ × x₂ = 3/2",
+     "porque": "As raízes de g são os x com 2x² + 3 = 0. Pela relação de Girard, o produto das raízes de ax² + bx + c é c/a: aqui a = 2 (multiplica x²) e c = 3 (termo sem x). Essas raízes não são números reais (2x² + 3 nunca zera), são números complexos, mas a relação vale para elas: a banca conta I como correta.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a lei dos senos",
-     "conta": "12/sen(2α) = 6,5/sen α → 12/(2 · sen α · cos α) = 6,5/sen α → cos α = 12/13",
-     "porque": "AC = 12 fica oposto a B (ângulo 2α) e AB = 6,5 fica oposto a C (ângulo α). O sen α se cancela dos dois lados e sobra cos α = 12 ÷ 13.",
+     "conta": "12/sen(2α) = 6,5/sen α → 12/(2 × sen α × cos α) = 6,5/sen α → 12 = 13 × cos α → cos α = 12/13",
+     "porque": "Lei dos senos: em todo triângulo, cada lado dividido pelo seno do ângulo oposto dá o mesmo valor, 2R (R é o raio da circunferência que passa pelos três vértices). AC = 12 fica oposto ao ângulo AB̂C (2α) e AB = 6,5 fica oposto ao ângulo AĈB (α). Com sen(2α) = 2 × sen α × cos α, dado no enunciado, o sen α se cancela e sobra cos α = 12/13.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o raio",
-     "conta": "sen α = 5/13 → 2R = 6,5/(5/13) = 16,9 → R = 8,45 ≈ 8 = 2³",
-     "porque": "Com cos α = 12/13, o triângulo 5, 12, 13 dá sen α = 5/13. O inteiro mais próximo de 8,45 é 8, um cubo perfeito. II é correta.",
+     "conta": "sen²α = 1 − (12/13)² → sen²α = 25/169 → sen α = 5/13 | 2R = 6,5/(5/13) → 2R = 16,9 → R = 8,45",
+     "porque": "sen²α + cos²α = 1 dá o seno (positivo, porque α é ângulo de triângulo). Pela lei dos senos, 2R = AB/sen α. O inteiro mais próximo de 8,45 é 8 = 2³, um cubo perfeito (inteiro elevado ao cubo). II é correta.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os subconjuntos perfeitos",
-     "conta": "quadrados de 1 a 100: 1², ..., 10² → 10 → 2^10 − 1 = 1023 = 3 · 11 · 31",
-     "porque": "Os subconjuntos perfeitos são os não vazios formados só por quadrados; tira-se o vazio. 1023 ÷ 11 = 93. III é correta.",
+     "conta": "2¹⁰ − 1 = 1024 − 1 → 2¹⁰ − 1 = 1023 | 1023/11 = 93",
+     "porque": "Os quadrados perfeitos de 1 a 100 são 1², 2², ..., 10²: 10 números. Cada um entra ou não no subconjunto (2 escolhas para cada), o que dá 2¹⁰ subconjuntos; tira-se o vazio, porque conjunto perfeito é não vazio. Como 1023 = 11 × 93, III é correta.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as corretas",
-     "conta": "I, II e III corretas → 3 → alternativa D",
-     "porque": "As três afirmações valem, e a pergunta é a quantidade exata de corretas.",
+     "porque": "I, II e III são corretas: 3 afirmações, a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 3 afirmações corretas",
-   "checagem": "Em I, substitua x = 1: f(1) = 3 e g(3) = 2 · 9 + 3 = 21, igual a 8 + 8 + 5 = 21. Em II, use o outro par: 2R = 12 ÷ sen(2α) = 12 ÷ (2 · 5/13 · 12/13) = 16,9, o mesmo diâmetro.",
+   "checagem": "Em I, substitua x = 1: f(1) = 3 e g(3) = 2 × 9 + 3 = 21, igual a 8 + 8 + 5 = 21. Em II, use o outro par: 2R = 12/sen(2α) = 12/(2 × 5/13 × 12/13) = 16,9, o mesmo diâmetro.",
    "erradas": {
-    "A": "Quem marca A rejeita as três. Na I, exige raiz real. Na II, toma o diâmetro 16,9 como raio e chega a 17, que não é cubo. Na III, conta o conjunto vazio: 1024 em vez de 1023.",
+    "A": "0 sai de rejeitar as três: na I, exigir raiz real; na II, tomar o diâmetro 16,9 como raio e chegar a 17, que não é cubo; na III, contar o conjunto vazio, 1024 em vez de 1023.",
     "B": "1 sai de errar duas: rejeitar I porque 2x² + 3 não tem raiz real e, em III, contar o vazio, 2^10 = 1024, que não é divisível por 11 (sobra 1).",
     "C": "2 sai de rejeitar só I, porque 2x² + 3 > 0 para todo x real; a banca considera as raízes complexas, cujo produto é 3/2."
    },
-   "armadilha": "Em III, o conjunto perfeito é não vazio: 2^10 − 1 = 1023 é múltiplo de 11, mas 1024 não é.",
+   "armadilha": "Em III, contar também o conjunto vazio: 2¹⁰ = 1024 não é divisível por 11, III parece falsa e marca-se 2, a alternativa C. Conjunto perfeito é não vazio: 2¹⁰ − 1 = 1023 = 11 × 93.",
    "alerta": "Em I, g(x) = 2x² + 3 não tem raízes reais; a banca considera as raízes complexas da equação 2x² + 3 = 0, cujo produto é c/a = 3/2. O gabarito oficial (D) conta I como correta, e é essa a leitura que vale.",
    "essencial": {
     "pede": "Quantas das três afirmações são corretas.",
@@ -514,24 +513,24 @@
   ],
   "quadro": [
    {
-    "linha": "g(u) = 2(u − 1)² + 4(u − 1) + 5 = 2u² + 3",
+    "linha": "g(u) = 2(u − 1)² + 4(u − 1) + 5 → g(u) = 2u² − 4u + 2 + 4u − 4 + 5 → g(u) = 2u² + 3",
     "nota": "troca 2x + 1 por u"
    },
    {
-    "linha": "x1 · x2 = 3/2",
+    "linha": "x₁ × x₂ = 3/2",
     "nota": "I: correta"
    },
    {
-    "linha": "12/(2 sen α cos α) = 6,5/sen α → cos α = 12/13",
+    "linha": "12/(2 × sen α × cos α) = 6,5/sen α → 12 = 13 × cos α → cos α = 12/13",
     "nota": "lei dos senos"
    },
    {
-    "linha": "2R = 6,5/(5/13) = 16,9 → R = 8,45 ≈ 8 = 2³",
-    "nota": "II: correta"
+    "linha": "2R = 6,5/(5/13) → 2R = 16,9 → R = 8,45",
+    "nota": "II: 8 = 2³, correta"
    },
    {
-    "linha": "2^10 − 1 = 1023 = 11 · 93",
-    "nota": "III: correta"
+    "linha": "2¹⁰ − 1 = 1024 − 1 → 2¹⁰ − 1 = 1023",
+    "nota": "III: 1023 = 11 × 93, correta"
    }
   ],
   "visual": null,
@@ -544,7 +543,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf7386fe5": {
   "n": "24",

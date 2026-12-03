@@ -541,40 +541,39 @@
     {
      "faz": "Substitua x por tg x em f",
      "conta": "f(g(x)) = (1 − 2tg x)/(1 + tg²x)",
-     "porque": "Na composição, a saída de g vira a entrada de f.",
+     "porque": "f ∘ g(x) = f(g(x)): aplica-se g primeiro e f depois. A saída de g, tg x, entra no lugar do x de f.",
      "tipo": "calcular"
     },
     {
-     "faz": "Troque o denominador por sec²x",
-     "conta": "(1 − 2tg x)/(1 + tg²x) → (1 − 2tg x)/(sec²x) → cos²x · (1 − 2tg x)",
-     "porque": "1 + tg²x = sec²x, e dividir por 1/cos²x é multiplicar por cos²x.",
+     "faz": "Troque o denominador por 1/cos²x",
+     "conta": "1 + tg²x = 1/cos²x | (1 − 2tg x)/(1/cos²x) → cos²x × (1 − 2tg x)",
+     "porque": "Tangente é tg x = sen x/cos x. Dividindo sen²x + cos²x = 1 (relação fundamental) por cos²x sai tg²x + 1 = 1/cos²x; esse 1/cos²x é a secante ao quadrado, sec²x (sec x = 1/cos x). Dividir por 1/cos²x é multiplicar por cos²x.",
      "tipo": "calcular"
     },
     {
      "faz": "Distribua e simplifique",
-     "conta": "cos²x − 2cos²x · (sen x)/(cos x) → cos²x − 2sen x cos x → cos²x − sen 2x",
-     "porque": "Um cos x cancela com o denominador da tangente, e 2sen x cos x é sen 2x.",
+     "conta": "cos²x − 2 × cos²x × (sen x)/(cos x) → cos²x − 2 × sen x × cos x → cos²x − sen(2x)",
+     "porque": "Distribua cos²x pelos dois termos e troque tg x por sen x/cos x; um cos x cancela com o de baixo. E 2 × sen x × cos x = sen(2x) (seno do arco dobro).",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com as alternativas",
-     "conta": "f ∘ g(x) = cos²x − sen(2x) → alternativa B",
-     "porque": "É exatamente a expressão da alternativa B.",
+     "porque": "f ∘ g(x) = cos²(x) − sen(2x): é a expressão da alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — f ∘ g(x) = cos²(x) − sen(2x)",
-   "checagem": "Teste x = π/6: tg(π/6) = √3/3 e f(√3/3) = (1 − 2√3/3) ÷ (4/3) ≈ −0,116; cos²(π/6) − sen(π/3) = 0,75 − 0,866 ≈ −0,116. Confere.",
+   "checagem": "Teste x = π/6: tg(π/6) = √3/3 e f(√3/3) = (1 − 2√3/3)/(4/3) ≈ −0,116; cos²(π/6) − sen(π/3) = 0,75 − 0,866 ≈ −0,116. Confere.",
    "erradas": {
-    "A": "A sai de trocar 1/(1 + tg²x) por sen²x em vez de cos²x; em x = π/6 dá 0,25 − 0,866 ≈ −0,616, diferente de −0,116.",
-    "C": "C não confere: em x = π/6, sen²(π/6) − sen³(π/3) = 0,25 − 0,650 ≈ −0,400, mas f(g(π/6)) ≈ −0,116.",
-    "D": "D não confere: em x = π/6, sec²x − tg x = 1,333 − 0,577 ≈ 0,756, longe de −0,116."
+    "A": "sen²(x) − sen(2x) sai de trocar 1/(1 + tg²x) por sen²x em vez de cos²x. Em x = π/6 dá 0,25 − 0,866 ≈ −0,616, mas f(g(π/6)) ≈ −0,116.",
+    "C": "sen²(x) − sen³(2x) não sai de nenhuma conta certa: chega perto quem troca cos²x por sen²x e ainda põe expoente no seno do arco dobro. Em x = π/6: 0,25 − 0,650 ≈ −0,400, mas f(g(π/6)) ≈ −0,116.",
+    "D": "sec²(x) − tg(x) não sai de nenhuma conta certa: chega perto quem reconhece 1 + tg²x = sec²x e para aí, sem fazer a divisão. Em x = π/6: 1,333 − 0,577 ≈ 0,756, longe de −0,116."
    },
-   "armadilha": "Dividir por 1 + tg²x = sec²x é MULTIPLICAR por cos²x, não por sen²x nem por sec²x.",
+   "armadilha": "Trocar 1/(1 + tg²x) por sen²x em vez de cos²x e marcar sen²(x) − sen(2x), a alternativa A. Dividir por 1 + tg²x = 1/cos²x é multiplicar por cos²x.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão de f(g(x)) com g(x) = tg x.",
-    "chave": "(1 − 2tg x) ÷ sec²x = cos²x − 2sen x cos x = cos²x − sen 2x.",
+    "chave": "(1 − 2tg x)/(1 + tg²x) = cos²x × (1 − 2tg x) = cos²x − 2sen x cos x = cos²x − sen 2x.",
     "cuidado": "1 + tg² é sec²; o inverso dele é cos²."
    }
   },
@@ -586,20 +585,20 @@
   ],
   "quadro": [
    {
-    "linha": "f(tg x) = (1 − 2tg x)/(1 + tg²x)",
+    "linha": "f(g(x)) = (1 − 2tg x)/(1 + tg²x)",
     "nota": "substituir"
    },
    {
-    "linha": "= (1 − 2tg x)/(sec²x) = cos²x(1 − 2tg x)",
-    "nota": "1 + tg² = sec²"
+    "linha": "1 + tg²x = 1/cos²x",
+    "nota": "sen²x + cos²x = 1 dividido por cos²x"
    },
    {
-    "linha": "= cos²x − 2sen x cos x",
-    "nota": "distribuir, cancelar cos x"
+    "linha": "(1 − 2tg x)/(1/cos²x) → cos²x × (1 − 2tg x)",
+    "nota": "dividir por 1/cos²x é multiplicar por cos²x"
    },
    {
-    "linha": "= cos²x − sen 2x",
-    "nota": "seno do arco dobro"
+    "linha": "cos²x − 2 × cos²x × (sen x)/(cos x) → cos²x − 2 × sen x × cos x → cos²x − sen(2x)",
+    "nota": "distribuir, cancelar cos x, arco dobro"
    }
   ],
   "visual": null,
@@ -612,6 +611,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

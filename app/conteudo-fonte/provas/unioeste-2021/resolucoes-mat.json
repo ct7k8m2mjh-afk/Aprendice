@@ -333,26 +333,25 @@
    "passos": [
     {
      "faz": "Dê nomes às inversas",
-     "conta": "u = f⁻¹(x) | v = f⁻¹(y) | w = f⁻¹(z) → u = v + w",
-     "porque": "A igualdade dada diz que u é a soma de v e w; como u está em (a, b), v + w também está.",
+     "conta": "f⁻¹(x) = f⁻¹(y) + f⁻¹(z) → u = v + w",
+     "porque": "f⁻¹ é a inversa de f: desfaz o que f faz, então f(f⁻¹(x)) = x. Chame u = f⁻¹(x), v = f⁻¹(y) e w = f⁻¹(z); a igualdade dada diz que u = v + w. Como u está em (a, b), v + w também está, e a regra de f vale.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique f dos dois lados",
-     "conta": "f(u) = f(v + w) → x = (f(v) + f(w))/(1 − f(v)f(w)) = (y + z)/(1 − yz)",
-     "porque": "f desfaz a inversa: f(u) = x, f(v) = y, f(w) = z.",
+     "conta": "f(u) = f(v + w) → x = (f(v) + f(w))/(1 − f(v) × f(w)) → x = (y + z)/(1 − y × z)",
+     "porque": "Usa-se a regra dada no enunciado para f(v + w). E f desfaz a inversa: f(u) = x, f(v) = y, f(w) = z.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o denominador",
      "conta": "x(1 − yz) = y + z → x − xyz = y + z → xyz = x − y − z",
-     "porque": "O (1 − yz) passa multiplicando; o xyz passa para o outro lado e o y + z também.",
+     "porque": "Multiplique os dois lados por (1 − yz) e distribua o x: x × 1 − x × yz. Depois passe xyz para a direita e y + z para a esquerda, trocando os sinais.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "xyz = x − y − z → alternativa C",
-     "porque": "É exatamente a relação da C.",
+     "porque": "x, y e z satisfazem xyz = x − y − z: é a relação da alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -360,11 +359,11 @@
    "checagem": "Teste com f = tangente em (−π/2, π/2): y = z = tg 30° = 1/√3 e x = tg 60° = √3. Então xyz = √3·(1/3) = 1/√3 e x − y − z = √3 − 2/√3 = 1/√3. Fecha.",
    "erradas": {
     "A": "x = y + z sai de tratar f como se somasse (f(v + w) = f(v) + f(w)), ignorando o denominador. No teste da tangente, y + z = 2/√3 ≈ 1,15 ≠ √3.",
-    "B": "yz = xy + xz não confere: no teste da tangente, yz = 1/3 e xy + xz = 1 + 1 = 2.",
-    "D": "y + z − x = a não confere: no teste da tangente, y + z − x = −1/√3 ≈ −0,58, e a = −π/2 ≈ −1,57.",
-    "E": "x − y − z = b não confere: no teste da tangente, x − y − z = 1/√3 ≈ 0,58, e b = π/2 ≈ 1,57."
+    "B": "yz = xy + xz sai de ler f⁻¹(x) como 1/x (o −1 como inverso de número, não como função inversa): 1/x = 1/y + 1/z, e multiplicando tudo por xyz fica yz = xz + xy. No teste da tangente, yz = 1/3 e xy + xz = 1 + 1 = 2.",
+    "D": "y + z − x = a não sai de nenhuma conta certa: chega perto quem confunde a, a ponta esquerda do intervalo (a, b) onde ficam as inversas, com uma relação entre x, y e z. No teste da tangente, y + z − x = −1/√3 ≈ −0,58, e a = −π/2 ≈ −1,57.",
+    "E": "x − y − z = b não sai de nenhuma conta certa: chega perto quem confunde b, a ponta direita do intervalo (a, b) onde ficam as inversas, com uma relação entre x, y e z. No teste da tangente, x − y − z = 1/√3 ≈ 0,58, e b = π/2 ≈ 1,57."
    },
-   "armadilha": "Achar que a soma das inversas vira soma de x, y, z: a regra de f tem o denominador 1 − f(x)f(y).",
+   "armadilha": "Tratar f como se somasse (f(v + w) = f(v) + f(w)), esquecendo o denominador 1 − f(v)f(w), e marcar x = y + z, a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A relação entre x, y e z quando f⁻¹(x) = f⁻¹(y) + f⁻¹(z).",
@@ -380,24 +379,16 @@
   ],
   "quadro": [
    {
-    "linha": "u = v + w",
+    "linha": "f⁻¹(x) = f⁻¹(y) + f⁻¹(z) → u = v + w",
     "nota": "as inversas viram letras"
    },
    {
-    "linha": "x = f(v + w)",
-    "nota": "aplicar f nos dois lados"
-   },
-   {
-    "linha": "x = (y + z)/(1 − yz)",
+    "linha": "f(u) = f(v + w) → x = (f(v) + f(w))/(1 − f(v) × f(w)) → x = (y + z)/(1 − y × z)",
     "nota": "regra dada no enunciado"
    },
    {
-    "linha": "x − xyz = y + z",
+    "linha": "x(1 − yz) = y + z → x − xyz = y + z → xyz = x − y − z",
     "nota": "o denominador passa multiplicando"
-   },
-   {
-    "linha": "xyz = x − y − z",
-    "nota": "reorganizar"
    }
   ],
   "visual": {
@@ -414,7 +405,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf08ba26f": {
   "n": "68",

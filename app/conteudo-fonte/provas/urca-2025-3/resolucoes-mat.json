@@ -1139,32 +1139,32 @@
     },
     {
      "faz": "Exija o logaritmando positivo",
-     "conta": "u = g(x) > 0 → a·u² − u = u(a·u − 1) > 0 → u > 1/a",
-     "porque": "Como u é positivo, o sinal do produto é o de a·u − 1, que precisa ser positivo.",
+     "conta": "f(g(x)) = log(a × u² − u) | a × u² − u > 0 → u × (a × u − 1) > 0 → a × u − 1 > 0 → u > 1/a",
+     "porque": "f(g(x)) é f aplicada ao valor de g(x): primeiro calcula-se u = g(x), depois esse u entra no lugar do x de f. O log só existe se o que está dentro dele (o logaritmando) for positivo. Pelo passo 1, u > 0, então o sinal de u × (a × u − 1) é o de a × u − 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Volte para x",
-     "conta": "1/√(1 − bx) > 1/a → √(1 − bx) < a → 1 − bx < a² → x > (1 − a²)/b",
-     "porque": "Inverter os dois lados positivos troca o sentido; elevar ao quadrado mantém; −bx < a² − 1 dividido por −b troca de novo.",
+     "conta": "1/√(1 − bx) > 1/a → √(1 − bx) < a → 1 − bx < a² → −bx < a² − 1 → bx > 1 − a² → x > (1 − a²)/b",
+     "porque": "u > 1/a com u = 1/√(1 − bx). Inverter os dois lados positivos troca o sentido; elevar ao quadrado mantém; o 1 passa subtraindo; multiplicar por −1 troca o sentido de novo; dividir por b > 0 mantém.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte as condições",
-     "conta": "(1 − a²)/b < x < 1/b → alternativa A",
-     "porque": "As duas condições juntas formam o intervalo aberto; ele não é vazio porque 1 − a² < 1.",
+     "conta": "(1 − a²)/b < x < 1/b",
+     "porque": "x < 1/b (passo 1) e x > (1 − a²)/b (passo 3) juntos. O intervalo não é vazio: como a² > 0, 1 − a² < 1, e (1 − a²)/b < 1/b. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — ((1 − a²)/b, 1/b)",
    "checagem": "Teste com a = 2 e b = 1, que dá o intervalo (−3, 1). Em x = −2,5: g ≈ 0,535 e 2 · 0,535² − 0,535 ≈ 0,037 > 0, o log existe. Em x = −4: g ≈ 0,447 e 2 · 0,447² − 0,447 ≈ −0,047 < 0, não existe. A fronteira em −3 confere.",
    "erradas": {
-    "B": "((1 + a²)/b, 1/b) não confere: (1 + a²)/b é maior que 1/b, então o intervalo é vazio; com a = 2 e b = 1, x = −2,5 é ponto válido e ficaria de fora.",
+    "B": "(1 + a²)/b sai de multiplicar −bx < a² − 1 por −1 trocando o sinal só do 1: bx > 1 + a² em vez de bx > 1 − a². Esse extremo passa de 1/b e o intervalo fica vazio; com a = 2 e b = 1, x = −2,5 é válido e ficaria de fora.",
     "C": "((−1 − a²)/b, 1/b) sai de errar o sinal do 1 ao isolar x; com a = 2 e b = 1 incluiria x = −4, onde 2g² − g ≈ −0,047 < 0 e o log não existe.",
-    "D": "((a − a²)/b, 1/b) não confere: com a = 2 e b = 1 o intervalo seria (−2, 1), deixando de fora x = −2,5, onde 2g² − g ≈ 0,037 > 0 e a composta existe.",
-    "E": "((a + a²)/b, 1/b) não confere: (a + a²)/b é maior que 1/b, intervalo vazio; com a = 2 e b = 1, x = −2,5 é válido e ficaria de fora."
+    "D": "(a − a²)/b não sai de nenhuma conta certa: chega perto quem troca o 1 de 1 − bx pelo a ao isolar x (a − bx < a²). Com a = 2 e b = 1 o intervalo seria (−2, 1), e x = −2,5, onde 2u² − u ≈ 0,037 > 0 e a composta existe, ficaria de fora.",
+    "E": "(a + a²)/b junta dois enganos: trocar o 1 de 1 − bx pelo a e trocar o sinal só de um termo ao multiplicar por −1. Esse extremo passa de 1/b e o intervalo fica vazio; com a = 2 e b = 1, x = −2,5 é válido e ficaria de fora."
    },
-   "armadilha": "Trocar o sentido da desigualdade na hora errada: ao inverter 1/√(1 − bx) > 1/a e ao dividir por −b o sentido muda, e esquecer uma das trocas muda o extremo.",
+   "armadilha": "Ao multiplicar −bx < a² − 1 por −1, trocar o sinal só do 1: sai bx > 1 + a² e o intervalo ((1 + a²)/b, 1/b), a alternativa B, que é vazio. O certo é bx > 1 − a².",
    "alerta": "",
    "essencial": {
     "pede": "O conjunto dos x para os quais f(g(x)) está definida.",
@@ -1180,23 +1180,19 @@
   ],
   "quadro": [
    {
-    "linha": "1 − bx > 0 → x < 1/b",
+    "linha": "1 − bx > 0 → bx < 1 → x < 1/b",
     "nota": "g existe"
    },
    {
-    "linha": "u(au − 1) > 0 → u > 1/a",
+    "linha": "a × u² − u > 0 → u × (a × u − 1) > 0 → a × u − 1 > 0 → u > 1/a",
     "nota": "log existe, com u = g(x) > 0"
    },
    {
-    "linha": "√(1 − bx) < a → 1 − bx < a²",
-    "nota": "inverter troca o sentido"
+    "linha": "1/√(1 − bx) > 1/a → √(1 − bx) < a → 1 − bx < a² → −bx < a² − 1 → bx > 1 − a² → x > (1 − a²)/b",
+    "nota": "cada troca de sentido conta"
    },
    {
-    "linha": "−bx < a² − 1 → x > (1 − a²)/b",
-    "nota": "dividir por −b troca o sentido"
-   },
-   {
-    "linha": "((1 − a²)/b, 1/b) → A",
+    "linha": "(1 − a²)/b < x < 1/b",
     "nota": "juntar"
    }
   ],
@@ -1210,7 +1206,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe12aee9b": {
   "n": "28",
