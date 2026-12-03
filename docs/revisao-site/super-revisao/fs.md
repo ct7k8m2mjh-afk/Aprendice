@@ -42,4 +42,6 @@ CONTINUAR DE: L01–L04 gravados (falta leigo t2/t3 em L03.5, L04.1–L04.3 e o 
 - Ferramenta `sr3.py leigo`: escondia o "C" de "a.C." como se fosse letra; consertado em 03/12 (a.C./d.C. preservados).
 
 ## Leigo sem acerto pleno após 3 tentativas (avisado à coordenação)
+- Pf015575a (L04.1) e P148f6d2a (L04.2): o leigo acerta, mas só aceitando o nome que a banca dá (identidade para o que é
+  não contradição; silogismo para uma generalização de uma premissa). Imprecisão da prova, registrada no alerta; leigo-limite.
 - Pfcfafa43 (L01.1): marca a A certa, mas só por eliminação; falta a ponte "princípio ordenador" -> aproximação com a ciência.
