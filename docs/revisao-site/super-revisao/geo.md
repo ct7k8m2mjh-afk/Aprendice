@@ -15,7 +15,7 @@ por conteúdo.
 Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresponde 88, campo-oculto 7, erradas 3,
 conta 1 (corrigidos lote a lote).
 
-CONTINUAR DE: G02.2 (lote 1); G01.1 a G02.1 feitos; críticos de tela feitos até G01.3 (falta G01.4–G02.1).
+CONTINUAR DE: G02.3 (lote 1 no corretor, lote 2 no leigo); G01.1 a G02.2 feitos; críticos de tela feitos até G01.3 (falta G01.4–G02.2).
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -28,6 +28,7 @@ CONTINUAR DE: G02.2 (lote 1); G01.1 a G02.1 feitos; críticos de tela feitos at�
 | G01.6 | 50 | 4 | 131 | 1/31/78 | — | 37 / 12 (+1 leigo-limite por dado de atlas: P4b9220af) |
 | G01.7 | 28 | 2 | 87 | 0/18/36 | — | 21 / 5 (+2 leigo-limite: P15b9f110 leitura da banca; P471370ae, aceito pela coordenação em 03/12) |
 | G02.1 | 17 | 2 | 37 | 0/12/19 | 2 gabarito discutível (P7c3d1af6, Pca41f424; com a coordenação para o dono) | 13 / 2 (+2 leigo-limite, alternativa certa imprecisa: P7c3d1af6 "acima de 6 000 ºC"; Pca41f424 litosfera sem o topo do manto) |
+| G02.2 | 56 | 4 | 148 | 9/59/79 | — (P16abe17c D com certeza média; alerta já registra) | 39 / 16 (+1 leigo-limite: P0d656121, sonnet acerta, haiku lê a legenda do print) |
 
 ## Gabaritos para a coordenação
 
