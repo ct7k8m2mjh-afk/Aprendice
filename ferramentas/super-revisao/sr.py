@@ -340,7 +340,7 @@ def cmd_leigo(lote, so=None):
                 return t
             t = re.sub(LISTA, lambda x: troca(x.group(0)), t)
             t = re.sub(r'(^|\|\s*|;\s*|\n)([A-E])(?=\s*:)', lambda x: x.group(1) + troca(x.group(2)), t)
-            t = re.sub(r'\b([Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Ff]ica[m]?|[Ss]obra[m]?|[Rr]esta[m]?)\s+(' + LET + ')',
+            t = re.sub(r'\b([Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Ff]ica[m]?|[Ss]obra[m]?|[Rr]esta[m]?|[Ss]ó|[Ee]m)\s+(' + LET + ')',
                        lambda x: x.group(1) + ' ' + troca(x.group(2)), t)
             return t
         def tira(t):
