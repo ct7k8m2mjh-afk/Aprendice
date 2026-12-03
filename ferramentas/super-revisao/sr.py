@@ -286,6 +286,18 @@ def res_atual(qid, m):
     return res_pub(m, sub)[qid]
 
 
+def mapa_simbolos(lote, qid, al):
+    """Letra -> símbolo fixo da questão no material do leigo ([α], [β]...): só tantos símbolos quantas são as
+    alternativas da questão, em ordem sorteada (semente = id + lote, a mesma no leigo e no leigo-confere)."""
+    qal = next((q for q in al['questoes'] if q['id'] == qid), {})
+    letras_q = ''.join(qal.get('letras') or []) or 'ABCDE'
+    simb = ['[α]', '[β]', '[γ]', '[δ]', '[ε]'][:len(letras_q)]
+    random.Random(qid + lote).shuffle(simb)
+    mapa = dict(zip(letras_q, simb))
+    mapa.update({L: '[?]' for L in 'ABCDE' if L not in mapa})
+    return mapa
+
+
 def cmd_leigo(lote, so=None):
     """Monta <lote>.leigo1.json (ou <lote>.leigoN.json): a resolução sem a letra certa e sem o valor final."""
     m = lote.split('-')[0]
@@ -299,13 +311,7 @@ def cmd_leigo(lote, so=None):
         letra = re.compile(r'\b(alternativas?|letras?|op[çc][ãa]o)\s+([A-E])\b', re.I)
         # coordenação (02/12): cada letra escondida vira um símbolo fixo na questão ([α], [β]...): a mesma letra
         # sempre o mesmo símbolo, letras diferentes símbolos diferentes; a ordem é sorteada para não entregar a letra
-        # só tantos símbolos quantas são as alternativas da questão (questão de 4 não ganha um quinto símbolo)
-        qal = next((q for q in al['questoes'] if q['id'] == qid), {})
-        letras_q = ''.join(qal.get('letras') or []) or 'ABCDE'
-        simb = ['[α]', '[β]', '[γ]', '[δ]', '[ε]'][:len(letras_q)]
-        random.Random(qid + lote).shuffle(simb)
-        mapa = dict(zip(letras_q, simb))
-        mapa.update({L: '[?]' for L in 'ABCDE' if L not in mapa})
+        mapa = mapa_simbolos(lote, qid, al)
         esc = lambda t: letra.sub(lambda x: x.group(1) + ' ' + mapa[x.group(2).upper()], str(t or ''))
         # o valor final: o texto da resposta depois de "Alternativa X —"
         final = re.sub(r'^\s*Alternativa\s+[A-E]\s*[—:-]\s*', '', str(r.get('resposta', ''))).strip(' .')
@@ -345,7 +351,15 @@ def cmd_leigo(lote, so=None):
 def cmd_leigo_confere(lote, saida):
     gab = {q['id']: q['gabarito_oficial'] for q in ler(os.path.join(TRAB, lote + '.professor.json'))['questoes']}
     s = ler(os.path.join(TRAB, saida))
-    falhas = [i for i, v in s.items() if v.get('letra') != gab.get(i) or not v.get('tudo_da_resolucao', True)]
+    al = ler(os.path.join(TRAB, lote + '.aluno.json'))
+
+    def letra_de(i, v):
+        t = str(v.get('letra') or '').strip()
+        if t.startswith('['):  # o leigo respondeu com o símbolo: volta para a letra
+            inv = {sb: L for L, sb in mapa_simbolos(lote, i, al).items() if sb != '[?]'}
+            return inv.get(t, t)
+        return t[:1].upper()
+    falhas = [i for i, v in s.items() if letra_de(i, v) != gab.get(i) or not v.get('tudo_da_resolucao', True)]
     print(f'{len(s) - len(falhas)} de {len(s)} de primeira; falharam: {" ".join(falhas) or "nenhuma"}')
 
 
