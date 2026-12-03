@@ -319,8 +319,13 @@ def cmd_leigo(lote, so=None):
         qal = next((q for q in al['questoes'] if q['id'] == qid), {})
         alt_certa = str((qal.get('alternativas') or {}).get(g) or '').strip(' .')
         par = re.compile(r'\(([A-E])\)')
+        # coordenação (03/12, SR-5): "Julgue C e D", "Teste a B", "Elimine A" também entregam a letra
+        verbo = re.compile(r'\b([Jj]ulgue|[Ll]igue|[Mm]arque|[Ee]limine|[Dd]escarte|[Tt]este|[Cc]onfira|[Cc]ompare|[Vv]erifique|[Aa]nalise)(\s+(?:(?:a|as|o|os)\s+)?)'
+                           r'([A-E](?:\s*(?:,|e)\s*[A-E])*)\b(?!\s*[–-]\s*[A-E])')
+        def tira_verbo(t):
+            return verbo.sub(lambda x: x.group(1) + x.group(2) + re.sub(r'[A-E]', lambda y: mapa[y.group(0)], x.group(3)), t)
         def tira(t):
-            t = esc(t)
+            t = tira_verbo(esc(t))
             t = par.sub(lambda x: '(' + mapa[x.group(1)] + ')', t)
             for v in (final, alt_certa):
                 if v and len(v) >= 2 and re.search(r'\d', v) and v in t:
