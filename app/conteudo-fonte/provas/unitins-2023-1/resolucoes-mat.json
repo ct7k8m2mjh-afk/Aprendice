@@ -283,7 +283,7 @@
     "texto": "Perímetro 32 quer dizer 2a + 2b = 32, então b = 16 − a. O novo canteiro é o retângulo a × b menos um quadrado a × a. Essa área depende só de a e é uma parábola para baixo.",
     "formulas": [
      "2a + 2b = 32 → b = 16 − a",
-     "área nova = a · b − a²"
+     "área nova = a × b − a²"
     ],
     "simbolos": [
      [
@@ -291,8 +291,12 @@
       "lados do retângulo, com a < b"
      ],
      [
-      "A(a)",
+      "S(a)",
       "área do canteiro depois de tirar o quadrado"
+     ],
+     [
+      "av",
+      "valor de a no vértice da parábola"
      ]
     ]
    },
@@ -301,68 +305,51 @@
     {
      "faz": "Use o perímetro",
      "conta": "2a + 2b = 32 → b = 16 − a",
-     "porque": "Metade do perímetro é a soma de dois lados vizinhos.",
+     "porque": "Perímetro é a volta inteira: a + b + a + b = 32. Metade dele, a + b = 16, dá b = 16 − a.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a área nova",
-     "conta": "A(a) = a · (16 − a) − a² = 16a − 2a²",
-     "porque": "Retângulo inteiro menos o quadrado de lado a.",
+     "conta": "S(a) = a × (16 − a) − a² = 16a − a² − a² = 16a − 2a²",
+     "porque": "Área do retângulo = base × altura = a × b; tire o quadrado, a × a = a². S(a) é a área que sobra.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o máximo",
-     "conta": "raízes: a = 0 e a = 8 → av = 4",
-     "porque": "O vértice fica no meio das raízes.",
+     "conta": "16a − 2a² = 0 → 2a(8 − a) = 0 → a = 0 ou a = 8 | av = (0 + 8)/2 = 4",
+     "porque": "O número que multiplica a² é −2, negativo: o gráfico de S é uma parábola de boca para baixo, e a maior área fica no ponto mais alto, o vértice. As raízes são os valores de a que zeram a área; pela simetria, o vértice fica no meio delas.",
      "tipo": "calcular"
     },
     {
      "faz": "Confira a condição",
-     "conta": "a = 4 → b = 12 → a < b",
-     "porque": "O valor achado respeita a < b.",
+     "conta": "",
+     "porque": "Com a = 4, b = 16 − 4 = 12, e 4 < 12 respeita a condição a < b. Alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — a = 4 m",
    "checagem": "Complete o quadrado: 16a − 2a² = 32 − 2(a − 4)². Como (a − 4)² ≥ 0, a área nunca passa de 32 m² e chega a 32 só em a = 4.",
    "erradas": {
-    "A": "Não confere: com a = 5, a área é 16 · 5 − 2 · 25 = 30 m², menor que 32 m².",
-    "B": "Não confere: com a = 2, a área é 32 − 8 = 24 m².",
-    "C": "Não confere: com a = 6, a área é 96 − 72 = 24 m².",
-    "D": "Sai de maximizar só o retângulo, a · (16 − a), que dá a = 8. Mas aí a = b = 8, fere a < b, e a área nova seria 128 − 128 = 0."
+    "A": "Não confere: com a = 5, S = 16 × 5 − 2 × 5² = 80 − 50 = 30 m², menor que os 32 m² de a = 4. O engano mais perto é esquecer o quadrado retirado e maximizar só o retângulo, que dá a = 8 (alternativa D).",
+    "B": "Não confere: com a = 2, S = 32 − 8 = 24 m², menor que os 32 m² de a = 4. O engano mais perto é esquecer o quadrado retirado, que dá a = 8 (alternativa D).",
+    "C": "Não confere: com a = 6, S = 96 − 72 = 24 m², menor que os 32 m² de a = 4. O engano mais perto é esquecer o quadrado retirado, que dá a = 8 (alternativa D).",
+    "D": "Sai de maximizar só o retângulo, a × (16 − a), que dá a = 8. Mas aí a = b = 8, fere a < b, e a área nova seria 128 − 128 = 0."
    },
    "armadilha": "Maximizar a área do retângulo inteiro (a = 8) e esquecer que um quadrado de lado a é retirado.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de a que dá a maior área depois de retirar o quadrado.",
-    "chave": "A(a) = 16a − 2a², máximo em a = 4.",
+    "chave": "S(a) = 16a − 2a², máximo em a = 4.",
     "cuidado": "Desconte o quadrado a² antes de maximizar."
    }
   },
   "caminhos": [
    {
     "nome": "vértice direto",
-    "ideia": "A(a) = −2a² + 16a: av = −16/(2 · (−2)) = 4."
+    "ideia": "S(a) = −2a² + 16a: av = −16/(2 × (−2)) = 4."
    }
   ],
-  "quadro": [
-   {
-    "linha": "b = 16 − a",
-    "nota": "perímetro 32"
-   },
-   {
-    "linha": "A(a) = a(16 − a) − a² = 16a − 2a²",
-    "nota": "área nova"
-   },
-   {
-    "linha": "av = (0 + 8)/2 = 4",
-    "nota": "máximo"
-   },
-   {
-    "linha": "b = 16 − 4 = 12",
-    "nota": "a < b"
-   }
-  ],
+  "quadro": "Tirar a última linha (\"b = 16 − 4 = 12\"); as outras 4 ficam.",
   "visual": null,
   "fontes": [],
   "aprovada": true,
@@ -373,7 +360,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0055"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9bbd8f79": {
   "n": "11",

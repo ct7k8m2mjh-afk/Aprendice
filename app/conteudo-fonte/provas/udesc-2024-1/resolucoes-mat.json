@@ -1375,7 +1375,7 @@
    "antes": {
     "texto": "A região hachurada fica entre duas parábolas, de x = 2 a x = 4. A diferença h(x) = f(x) − g(x) entre a de cima e a de baixo também é uma função do 2º grau, então a fórmula dada vale para h: a área entre as curvas é a área \"sob\" h. Primeiro leia no gráfico as duas leis.",
     "formulas": [
-     "Área = (h(a) + 4·h(m) + h(b)) × (b − a)/6, com m = (a + b)/2",
+     "Área = (h(a) + 4 × h(m) + h(b)) × (b − a)/6, com m = (a + b)/2",
      "h(x) = f(x) − g(x)"
     ],
     "simbolos": [
@@ -1396,43 +1396,49 @@
    "pista": "As duas curvas se cruzam em (2, 4) e (4, 0). Escreva a lei de cada parábola a partir dos pontos que o gráfico mostra.",
    "passos": [
     {
-     "faz": "Leia as duas parábolas",
-     "conta": "f: raízes 0 e 4, vértice (2, 4) → f(x) = −x² + 4x | g: vértice (4, 0), passa por (2, 4) → g(x) = (x − 4)²",
-     "porque": "f(x) = a·x(x − 4) com f(2) = 4 dá a = −1; g(x) = a(x − 4)² com g(2) = 4 dá a = 1.",
+     "faz": "Leia as duas parábolas no gráfico",
+     "conta": "f: raízes 0 e 4, topo (2, 4) | g: vértice (4, 0), passa por (2, 4) e (6, 4)",
+     "porque": "Na Figura 2, a parábola de boca para baixo (f) corta o eixo x em 0 e 4 e tem o ponto mais alto em (2, 4); a de boca para cima (g) só encosta no eixo em (4, 0), o vértice dela. As duas se cruzam em x = 2 e x = 4: a região hachurada vai de 2 a 4.",
      "tipo": "localizar"
+    },
+    {
+     "faz": "Escreva as duas leis",
+     "conta": "f(2) = k × 2 × (2 − 4) = −4k = 4 → k = −1 | g(2) = k × (2 − 4)² = 4k = 4 → k = 1",
+     "porque": "Uma parábola que zera em 0 e em 4 é f(x) = k × x × (x − 4); a que só encosta no eixo em 4 é g(x) = k × (x − 4)². O número k sai do ponto (2, 4). Logo f(x) = −x² + 4x e g(x) = (x − 4)².",
+     "tipo": "calcular"
     },
     {
      "faz": "Calcule a diferença nos três pontos",
      "conta": "h(2) = 4 − 4 = 0 | h(3) = 3 − 1 = 2 | h(4) = 0 − 0 = 0",
-     "porque": "Com a = 2, b = 4 e m = 3: f(3) = −9 + 12 = 3 e g(3) = (3 − 4)² = 1.",
+     "porque": "A altura da região em cada x é a curva de cima menos a de baixo: h = f − g. Na fórmula, a = 2 (início), b = 4 (fim) e m = (2 + 4)/2 = 3 (meio). f(3) = −9 + 12 = 3 e g(3) = (3 − 4)² = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a fórmula de Kepler",
-     "conta": "Área = (0 + 4·2 + 0) × (4 − 2)/6 = 8 × 2/6 = 8/3",
-     "porque": "h = f − g é do 2º grau, então a fórmula vale para ela.",
+     "conta": "Área = (h(2) + 4 × h(3) + h(4)) × (4 − 2)/6 = (0 + 4 × 2 + 0) × 2/6 = 8 × 2/6 = 16/6 = 8/3",
+     "porque": "h = f − g também é do 2º grau, então a fórmula do enunciado vale para ela. 16/6 simplifica dividindo em cima e embaixo por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "Área = 8/3 → alternativa B",
-     "porque": "A fórmula é exata para funções do 2º grau.",
+     "conta": "",
+     "porque": "A área hachurada é 8/3: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 8/3",
-   "checagem": "Pela fórmula em cada curva: sob f de 2 a 4, (4 + 4·3 + 0) × 2/6 = 16/3; sob g, (4 + 4·1 + 0) × 2/6 = 8/3; a diferença 16/3 − 8/3 = 8/3. Fecha.",
+   "checagem": "Pela fórmula em cada curva: sob f de 2 a 4, (4 + 4 × 3 + 0) × 2/6 = 16/3; sob g, (4 + 4 × 1 + 0) × 2/6 = 8/3; a diferença 16/3 − 8/3 = 8/3. Fecha.",
    "erradas": {
-    "A": "8/5 não confere: h é côncava e vale 2 em x = 3, então fica acima do triângulo de base 2 e altura 2; a área é pelo menos 2, maior que 8/5 = 1,6.",
-    "C": "3/2 não confere: a região contém o triângulo de base 2 e altura 2 (área 2), e 3/2 = 1,5 é menor que isso.",
+    "A": "8/5 não confere: h vale 2 no meio e a região contém o triângulo de base 2 e altura 2 (área 2); 8/5 = 1,6 é menor. O engano mais perto é esquecer o 4 da fórmula, que dá 2/3 (alternativa D).",
+    "C": "3/2 não confere: a região contém o triângulo de base 2 e altura 2 (área 2), e 3/2 = 1,5 é menor que isso. O engano mais perto é esquecer o 4 da fórmula, que dá 2/3 (alternativa D).",
     "D": "2/3 sai de esquecer o 4 na fórmula: (0 + 2 + 0) × 2/6 = 2/3.",
-    "E": "2/5 não confere: é menor que a área 2 do triângulo que cabe dentro da região."
+    "E": "2/5 não confere: é menor que a área 2 do triângulo que cabe dentro da região. O engano mais perto é esquecer o 4 da fórmula, que dá 2/3 (alternativa D)."
    },
-   "armadilha": "Usar a fórmula só na parábola de baixo ou de cima: a altura da região é a diferença f − g em cada ponto.",
+   "armadilha": "Na fórmula, o valor do meio vai multiplicado por 4: sem esse 4, (0 + 2 + 0) × 2/6 = 2/3, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "A área entre as duas parábolas de x = 2 a x = 4.",
-    "chave": "h = f − g é do 2º grau: (0 + 4·2 + 0) × 2/6 = 8/3.",
+    "chave": "h = f − g é do 2º grau: (0 + 4 × 2 + 0) × 2/6 = 8/3.",
     "cuidado": "Leia as leis no gráfico antes; a fórmula pede o valor no ponto médio vezes 4."
    }
   },
@@ -1444,20 +1450,20 @@
   ],
   "quadro": [
    {
-    "linha": "f(x) = −x² + 4x | g(x) = (x − 4)²",
-    "nota": "leis lidas no gráfico"
+    "linha": "f: raízes 0 e 4, topo (2, 4) | g: vértice (4, 0), passa por (2, 4) e (6, 4)",
+    "nota": "lido no gráfico"
    },
    {
-    "linha": "h(2) = 0 | h(3) = 3 − 1 = 2 | h(4) = 0",
+    "linha": "f(2) = k × 2 × (2 − 4) = −4k = 4 → k = −1 | g(2) = k × (2 − 4)² = 4k = 4 → k = 1",
+    "nota": "f(x) = −x² + 4x | g(x) = (x − 4)²"
+   },
+   {
+    "linha": "h(2) = 4 − 4 = 0 | h(3) = 3 − 1 = 2 | h(4) = 0 − 0 = 0",
     "nota": "diferença nos três pontos"
    },
    {
-    "linha": "(0 + 4·2 + 0) × 2/6 = 16/6",
+    "linha": "Área = (h(2) + 4 × h(3) + h(4)) × (4 − 2)/6 = (0 + 4 × 2 + 0) × 2/6 = 8 × 2/6 = 16/6 = 8/3",
     "nota": "fórmula de Kepler"
-   },
-   {
-    "linha": "16/6 = 8/3",
-    "nota": "simplifica por 2"
    }
   ],
   "visual": {
@@ -1474,7 +1480,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc43e876c": {
   "n": "9",
