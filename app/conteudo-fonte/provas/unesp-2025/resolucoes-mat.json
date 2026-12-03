@@ -373,20 +373,20 @@
    "passos": [
     {
      "faz": "Subtraia as fórmulas",
-     "conta": "5(T_F − 32)/9 − (T_F − 30)/2 = (10T_F − 320 − 9T_F + 270)/18",
-     "porque": "Denominador comum 18.",
+     "conta": "5(T_F − 32)/9 = (10T_F − 320)/18 | (T_F − 30)/2 = (9T_F − 270)/18 | (10T_F − 320)/18 − (9T_F − 270)/18 = (10T_F − 320 − 9T_F + 270)/18",
+     "porque": "O erro é E = |T_C − T*_C|, com T_C = 5(T_F − 32)/9 (exata) e T*_C = (T_F − 30)/2 (aproximada). Para subtrair frações, use o denominador comum 18 (o menor número que 9 e 2 dividem): multiplique 5(T_F − 32) por 2 e (T_F − 30) por 9.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique",
-     "conta": "(T_F − 50)/18",
-     "porque": "Função afim.",
+     "conta": "(T_F − 50)/18 | E = |T_F − 50|/18",
+     "porque": "10T_F − 9T_F = T_F e −320 + 270 = −50. O erro é o módulo dessa diferença: o valor sem sinal, nunca negativo. Onde T_F − 50 é negativo, a reta é rebatida para cima, e o gráfico vira um V.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o zero",
      "conta": "T_F − 50 = 0 → T_F = 50",
-     "porque": "Onde as duas fórmulas coincidem.",
+     "porque": "Onde as duas fórmulas coincidem, o erro é zero: o bico do V.",
      "tipo": "calcular"
     },
     {
@@ -406,11 +406,11 @@
    "checagem": "Outro ponto: em T_F = 68, a exata dá 5 × 36/9 = 20 °C e a aproximada, 38/2 = 19 °C. Erro 1, igual a (68 − 50)/18.",
    "erradas": {
     "A": "Sai de errar o sinal do 270: (10T_F − 320 − 9T_F − 270)/18 = (T_F − 590)/18, com zero em 590 e 590/18 = 295/9.",
-    "C": "O zero em 50 está certo, mas em T_F = 0 o erro é 50/18 = 25/9, não 18.",
-    "D": "O valor 25/9 em T_F = 0 está certo, mas o erro se anula em 50, não em 25.",
+    "C": "O zero em 50 está certo, mas em T_F = 0 o erro é |0 − 50|/18 = 50/18 = 25/9, menos de 3, e não 18: o 18 é só o denominador comum da conta.",
+    "D": "O 25/9 em T_F = 0 está certo, mas o erro zera onde T_F − 50 = 0, em T_F = 50, não em 25: o 25 é o numerador de 25/9.",
     "E": "Sai de não distribuir o 5 e errar o sinal: (10T_F − 64 − 9T_F − 270)/18 = (T_F − 334)/18, com zero em 334 e 334/18 = 167/9."
    },
-   "armadilha": "Errar um sinal ao subtrair as frações: −(T_F − 30) × 9 dá −9T_F + 270, com mais 270. Com menos 270, chega-se ao gráfico A.",
+   "armadilha": "Errar um sinal ao subtrair as frações: −(T_F − 30) × 9 dá −9T_F + 270, com mais 270. Com menos 270, chega-se à alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "o gráfico do erro absoluto da fórmula aproximada",
@@ -434,16 +434,16 @@
     "nota": "aproximada"
    },
    {
-    "linha": "diferença: (T_F − 50)/18",
-    "nota": ""
+    "linha": "E = |T_F − 50|/18",
+    "nota": "erro"
    },
    {
-    "linha": "E(0) = 50/18 = 25/9",
-    "nota": ""
+    "linha": "T_F − 50 = 0 → T_F = 50",
+    "nota": "bico do V"
    },
    {
-    "linha": "E(50) = 0",
-    "nota": ""
+    "linha": "|0 − 50|/18 = 50/18 = 25/9",
+    "nota": "em T_F = 0"
    }
   ],
   "visual": {
@@ -461,6 +461,9 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0011"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

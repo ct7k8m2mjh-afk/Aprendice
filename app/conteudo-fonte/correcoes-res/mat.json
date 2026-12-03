@@ -11197,5 +11197,82 @@
    "chave": "O limite de 30 kg vem antes do de 12 anos: 70i/(i + 12) = 30 dá i = 9.",
    "cuidado": "Quem fecha o domínio é o limite de 30 kg da regra de Clark, aos 9 anos, e não os 12 anos de Young."
   }
+ },
+ "P1862985": {
+  "antes": {
+   "texto": "A conta de água tem três pedaços: um valor fixo, que você paga mesmo consumindo pouco, e dois preços por metro cúbico — um até 12 m³ e outro mais caro para o que passar de 12 m³. Isso é uma função por partes: um gráfico feito de dois pedaços de reta com inclinações diferentes. A inclinação de cada pedaço é o preço por metro cúbico, e o ponto onde o gráfico 'dobra' fica em 12 m³.",
+   "formulas": [
+    "até 12 m³: valor = 4 + M × consumo",
+    "acima de 12 m³: valor = (valor em 12 m³) + N × (consumo − 12)",
+    "inclinação = (variação do valor)/(variação do consumo)"
+   ],
+   "simbolos": [
+    [
+     "m³ (metro cúbico)",
+     "unidade de volume de água; 1 m³ = 1 000 litros"
+    ],
+    [
+     "M",
+     "preço, em reais, de cada m³ dentro dos primeiros 12 m³"
+    ],
+    [
+     "N",
+     "preço, em reais, de cada m³ que passar de 12 m³"
+    ],
+    [
+     "função por partes",
+     "uma regra para um intervalo e outra regra para outro intervalo"
+    ]
+   ]
+  },
+  "pista": "Use os pontinhos marcados no gráfico, um de cada pedaço: (2 ; 10) está no primeiro trecho e (14 ; 60) no segundo. Antes de atacar N, descubra quanto custa a conta exatamente em 12 m³ — é dali que o segundo trecho parte.",
+  "passos": [
+   {
+    "faz": "Escreva a regra do primeiro trecho",
+    "conta": "valor = 4 + M × consumo, para consumo de 0 a 12 m³",
+    "porque": "O enunciado diz que há R$ 4,00 fixos somados ao variável, e no gráfico a linha realmente começa em 4 quando o consumo é zero.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Use o ponto (2 ; 10) para achar M",
+    "conta": "4 + M × 2 = 10 → M × 2 = 6 → M = 3",
+    "porque": "Esse ponto está marcado no gráfico: consumindo 2 m³ a conta deu R$ 10,00. Tirando os 4 fixos, sobram 6 reais pagos por 2 m³.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache a conta em 12 m³, onde o gráfico dobra",
+    "conta": "4 + 3 × 12 = 4 + 36 = 40",
+    "porque": "12 m³ é o limite do primeiro preço. Esse valor de R$ 40,00 é o ponto de partida do segundo trecho, e confere com o gráfico, que muda de inclinação na altura 40.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva a regra do segundo trecho",
+    "conta": "valor = 40 + N × (consumo − 12), para consumo maior que 12 m³",
+    "porque": "Depois de 12 m³ você já pagou 40 reais, e cada metro cúbico EXTRA custa N. O (consumo − 12) conta só o excedente.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use o ponto (14 ; 60) para achar N",
+    "conta": "40 + N × (14 − 12) = 60 → N × 2 = 20 → N = 10",
+    "porque": "O gráfico marca que 14 m³ custam R$ 60,00. Foram 2 m³ além do limite e 20 reais a mais, logo 10 reais por metro cúbico.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — M = 3 reais por m³ e N = 10 reais por m³",
+  "checagem": "Teste o terceiro ponto do gráfico, (16 ; 80), que não foi usado: 40 + 10 × (16 − 12) = 40 + 40 = 80. Bate exatamente. Repare também que o segundo trecho sobe muito mais rápido no desenho — é coerente com N = 10 ser maior que M = 3.",
+  "erradas": {
+   "A": "Acerta N = 10, mas erra M lendo o primeiro ponto da malha como (3 ; 10): (10 − 4)/3 = 2. O ponto marcado está em 2 m³: (10 − 4)/2 = 3.",
+   "B": "O M = 3 está certo. O N = 9 sai de descontar os R$ 4,00 fixos outra vez usando o ponto (16 ; 80): (80 − 40 − 4)/(16 − 12) = 36/4 = 9. Os 4 reais já estão dentro dos R$ 40,00: (80 − 40)/4 = 10.",
+   "C": "Desconta o valor fixo duas vezes: faz (60 − 40 − 4)/2 = 8, como se os R$ 4,00 ainda precisassem ser tirados no segundo trecho; mas eles já estão dentro dos R$ 40,00 pagos até 12 m³: (60 − 40)/2 = 10.",
+   "D": "Junta os dois erros anteriores: lê o primeiro ponto como (3 ; 10), achando M = 2, e desconta o fixo de novo no segundo trecho, achando N = 8."
+  },
+  "armadilha": "O segundo trecho não começa do zero: parte dos R$ 40,00 que a conta já vale em 12 m³, e os R$ 4,00 fixos já estão nesses 40. Quem tira os 4 outra vez faz (60 − 40 − 4)/2 = 8 e marca a alternativa C.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Achar M e N, os preços por m³ até 12 m³ e acima de 12 m³, com a conta de água do gráfico.",
+   "chave": "Achar M no ponto (2 ; 10) e fazer o segundo trecho partir de R$ 40, a conta em 12 m³, para achar N.",
+   "cuidado": "O segundo trecho não começa do zero e os R$ 4 fixos já estão nos R$ 40; descontá-los de novo dá N = 8."
+  }
  }
 }

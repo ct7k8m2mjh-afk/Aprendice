@@ -125,20 +125,20 @@
    "passos": [
     {
      "faz": "Calcule f(6)",
-     "conta": "6 > 5 → f(6) = 18 − 18 = 0",
-     "porque": "6 está no segundo trecho.",
+     "conta": "f(6) = 18 − 3 × 6 = 18 − 18 = 0",
+     "porque": "f tem duas sentenças (regras): 2x − 7 se x ≤ 5 e 18 − 3x se x > 5. Como 6 > 5, use 18 − 3x.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule f(f(6))",
-     "conta": "f(0): 0 ≤ 5 → 2 · 0 − 7 = −7",
-     "porque": "0 está no primeiro trecho.",
+     "conta": "f(f(6)) = f(0) = 2 × 0 − 7 = −7",
+     "porque": "f(f(6)) é f aplicada ao resultado de f(6), que é 0. Como 0 ≤ 5, use 2x − 7.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule f(f(0))",
-     "conta": "f(0) = −7 → f(−7) = 2 · (−7) − 7 = −21",
-     "porque": "−7 também é ≤ 5.",
+     "conta": "f(f(0)) = f(−7) = 2 × (−7) − 7 = −14 − 7 = −21",
+     "porque": "f(0) = −7 (passo anterior), e −7 também é ≤ 5: de novo 2x − 7.",
      "tipo": "calcular"
     },
     {
@@ -151,12 +151,12 @@
    "resposta": "Alternativa E — 14",
    "checagem": "Confira os trechos usados: 6 > 5 usa 18 − 3x; 0 e −7 são ≤ 5 e usam 2x − 7. E os dois valores do primeiro trecho estão na mesma reta: de (−7, −21) a (0, −7), a inclinação é 14/7 = 2, o coeficiente de 2x − 7.",
    "erradas": {
-    "A": "Não confere: as parcelas são −7 e −21, e −7 − (−21) = 14, não 26.",
-    "B": "Não confere: com −7 e −21, nem a soma (−28) nem a diferença (14) dão 39.",
-    "C": "Não confere: a diferença é 14; −13 não sai das parcelas −7 e −21.",
+    "A": "26 não sai das parcelas certas, −7 e −21. Os enganos comuns aqui são de sinal (−7 + (−21) = −28, alternativa D) ou de sentença (usar 18 − 3x em f(0), alternativa B).",
+    "B": "Quem marca B calcula f(6) = 0 e, em f(f(6)), continua na sentença do 6: f(0) = 18 − 3 × 0 = 18. Como 0 ≤ 5, o certo é 2 × 0 − 7 = −7. A conta errada dá 18 − (−21) = 39.",
+    "C": "−13 não sai das parcelas certas, −7 e −21. Os enganos comuns aqui são de sinal (−7 + (−21) = −28, alternativa D) ou de sentença (usar 18 − 3x em f(0), alternativa B).",
     "D": "Sai de somar em vez de subtrair: −7 + (−21) = −28. A expressão pede −7 − (−21) = 14."
    },
-   "armadilha": "Errar o jogo de sinais no fim: −7 − (−21) é −7 + 21.",
+   "armadilha": "Errar o jogo de sinais no fim: fazer −7 − 21 = −28, a alternativa D. Menos com menos vira mais: −7 − (−21) = −7 + 21 = 14.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de f(f(6)) − f(f(0)).",
@@ -172,15 +172,15 @@
   ],
   "quadro": [
    {
-    "linha": "f(6) = 18 − 18 = 0",
+    "linha": "f(6) = 18 − 3 × 6 = 18 − 18 = 0",
     "nota": "x > 5"
    },
    {
-    "linha": "f(f(6)) = f(0) = −7",
+    "linha": "f(f(6)) = f(0) = 2 × 0 − 7 = −7",
     "nota": "x ≤ 5"
    },
    {
-    "linha": "f(f(0)) = f(−7) = −21",
+    "linha": "f(f(0)) = f(−7) = 2 × (−7) − 7 = −14 − 7 = −21",
     "nota": "x ≤ 5"
    },
    {
@@ -198,7 +198,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0055"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1800877e": {
   "n": "20",

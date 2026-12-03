@@ -776,14 +776,14 @@
    "passos": [
     {
      "faz": "Ache o vértice",
-     "conta": "|x − 6| = 0 → x = 6 → f(6) = k → vértice (6, k)",
-     "porque": "O módulo é mínimo (zero) em x = 6, então f é máxima ali: é o bico do V, a altura do triângulo.",
+     "conta": "|x − 6| = 0 → x = 6 | f(6) = k − 0 = k",
+     "porque": "|x − 6| é o módulo de x − 6: a distância de x até 6, nunca negativa. Ela é zero só em x = 6, e ali f = k é o maior valor: o bico do V de cabeça para baixo, no ponto (6, k). Esse k é a altura do triângulo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache as raízes",
      "conta": "k − |x − 6| = 0 → |x − 6| = k → x = 6 − k ou x = 6 + k",
-     "porque": "O módulo igual a k tem duas soluções, simétricas em torno do 6.",
+     "porque": "O V toca o eixo x onde f = 0. Os números à distância k do 6 são 6 − k (à esquerda) e 6 + k (à direita).",
      "tipo": "calcular"
     },
     {
@@ -794,25 +794,19 @@
     },
     {
      "faz": "Iguale a área a 20",
-     "conta": "(2k · k)/2 = 20 → k² = 20 → k = √20 = 2√5",
-     "porque": "O 2 da base cancela com o 2 do denominador; como k é positivo, fica só a raiz positiva, e √20 = √(4 · 5) = 2√5.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a letra",
-     "conta": "k = 2√5 → alternativa D",
-     "porque": "É o valor que dá exatamente 20 u.a.",
+     "conta": "(2k × k)/2 = 20 → k² = 20 → k = √20 = 2√5",
+     "porque": "Área do triângulo = (base × altura)/2, com base 2k e altura k; o 2 da base cancela com o 2 de baixo. Como k é positivo, fica a raiz positiva, e √20 = √(4 × 5) = √4 × √5 = 2√5: a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 2√5",
    "checagem": "Com k = 2√5 ≈ 4,47, as raízes são 6 − 4,47 ≈ 1,53 e 6 + 4,47 ≈ 10,47; base ≈ 8,94, altura ≈ 4,47 e área ≈ 8,94 · 4,47 ÷ 2 ≈ 20. Confere.",
    "erradas": {
-    "A": "2/3 não confere: daria área k² = 4/9, muito menor que 20.",
-    "B": "2√10 sai de usar base k em vez de 2k: (k · k)/2 = 20 → k² = 40 → k = 2√10.",
-    "C": "Quem marca C usa o 6 de |x − 6| como base, com altura k, e esquece de dividir por 2: 6k = 20, então k = 10/3. Mas a base vai de 6 − k a 6 + k, ou seja, mede 2k. A área fica (2k · k)/2 = k² = 20."
+    "A": "2/3 não confere: com k = 2/3, a área k² seria 4/9, longe de 20. Os enganos comuns aqui são usar base k (alternativa B) ou base 6 (alternativa C); a base certa é 2k.",
+    "B": "Quem marca B usa base k em vez de 2k: (k × k)/2 = 20, então k² = 40 e k = √40 = 2√10. Mas o V corta o eixo em 6 − k e 6 + k: a base mede 2k.",
+    "C": "Quem marca C usa o 6 de |x − 6| como base, com altura k, e esquece de dividir por 2: 6k = 20, então k = 10/3. Mas a base vai de 6 − k a 6 + k, ou seja, mede 2k. A área fica (2k × k)/2 = k² = 20."
    },
-   "armadilha": "A base do triângulo é 2k (k para cada lado do 6), não k.",
+   "armadilha": "Medir a base como k em vez de 2k: o V corta o eixo em 6 − k e 6 + k, k para cada lado do 6. Com base k, (k × k)/2 = 20 dá k = 2√10, a alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de k para o triângulo ter área 20.",
@@ -828,24 +822,20 @@
   ],
   "quadro": [
    {
-    "linha": "vértice (6, k); raízes 6 − k e 6 + k",
-    "nota": "ler o V"
+    "linha": "f(6) = k − 0 = k",
+    "nota": "altura k"
    },
    {
-    "linha": "base = 2k, altura = k",
-    "nota": "medir o triângulo"
+    "linha": "k − |x − 6| = 0 → |x − 6| = k → x = 6 − k ou x = 6 + k",
+    "nota": "onde o V toca o eixo x"
    },
    {
-    "linha": "(2k · k)/2 = 20",
-    "nota": "montar a área"
+    "linha": "(6 + k) − (6 − k) = 2k",
+    "nota": "base"
    },
    {
-    "linha": "k² = 20",
-    "nota": "o 2 cancela"
-   },
-   {
-    "linha": "k = √20 = 2√5",
-    "nota": "raiz positiva, 20 = 4 · 5"
+    "linha": "(2k × k)/2 = 20 → k² = 20 → k = √20 = 2√5",
+    "nota": "raiz positiva"
    }
   ],
   "visual": null,
@@ -863,6 +853,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-pend-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
