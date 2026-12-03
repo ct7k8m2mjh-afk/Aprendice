@@ -34,8 +34,9 @@ conteúdo. Crítico de tela por conteúdo.
 | M04.3 | 415 | 386 | 81 | 1 |
 | M04.4 | 421 | 356 | 40 | 0 |
 | M04.5 | 559 | 499 | 97 | 0 |
+| M05.1 | 182 | 156 | 41 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40) e M04.5 (98). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -51,10 +52,13 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M04.3 | 85 | 53 | 32 (lotes 1–4: 12; lotes 5–6, fluxo novo com o leigo listando todas as faltas: 20) | 1ª correção: 6 passaram na 2ª tentativa, 1 na 3ª; 3 tentativas sem fechar 100%: P8ac49b8b, P7a0c133, P4f6a7acf (regra de isolar a letra), 5 do lote 5 e 6 do lote 6 (detalhes de clareza; última correção feita e conferida por professor novo, sem 4º leigo) |
 | M04.4 | 40 | 2 | 38 (fluxo novo; o leigo lista todas as faltas) | 2ª tentativa: 11 de 38 passaram; 3ª: nenhuma das restantes fechou 100% — última correção feita e conferida por professor novo (sem 4º leigo); pré-requisitos de outros conteúdos registrados como leigo-limite |
 | M04.5 | 98 (6 texto-base-d12) | 22 | 76 | 2ª tentativa: lotes 4 e 7 fecharam todas; lote 3: 8 de 9 (P8be84563 fechou com a última correção); lote 5: as 3 restantes passaram na 3ª; lote 6: na 3ª, 13 de 14 (Pd49e94f9 trava só em juntar 8m − 7m: leigo-limite). Na 2ª tentativa do lote 6 o arquivo do leigo ainda mostrava o texto da alternativa certa e letras entre parênteses; o `sr.py leigo` passou a esconder isso (e "é a X"), e a 3ª foi refeita nas 14 |
+| M05.1 | 42 (5 texto-base-d12) | 35 | 7 | todas passaram na 2ª tentativa |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
 resultado); na 3ª, com o passo visível, as duas passaram sem nova mudança no texto.
+
+Vazamento de letra no arquivo do aluno leigo (avisos da coordenação, 03/12, SR-5 e SR-6, e achados desta sessão): o `sr.py leigo` passou a esconder também o texto da alternativa certa (só como número inteiro), a letra entre parênteses, "é a X", "Teste B", "Julgue C e D", "Só C", listas "A, C e D", o rótulo "E: ..." e, quando a questão não usa letras como rótulo, toda letra A–E solta no faz, porque e pegadinha. Refeitos pelo leigo os 22 casos de M03.4 a M05.1 em que a letra aparecia: todos acertaram a letra; só P4bc298c5 (M04.3) pediu algo de fora (sentido de eixo e de ponto (x, y): leigo-limite).
 
 ## Tela (crítico por conteúdo)
 
@@ -90,6 +94,8 @@ Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na vers
   linhas), 99dc3b22 (perde as frações 1/5, 1/12 e 1/6), P2a0f79c0 (omite a raiz: pede p + q + 14 em vez de
   √(p + q + 14); p, q, n com "~~"), P3ed98f2e (alternativa D com resto da figura e comando truncado), Pd4ed1f8a (reação
   sem a seta), P0b6da5de (alternativas vazias no arquivo).
+
+- **M05.1**: alternativas com sobra da leitura do PDF (Fatec "0,lx", UERJ "273 01"; P28b460fc, P6d33ecfd, a83fc151, Pead1bbe6) e texto-base-d12 em P1fd24030, P9f5603b7, Pf04ea7af (alternativas quebradas ou fórmula só no print), Pc6167e4e (fração 193/500 da C deslocada para a E), P1b2f9a26 (tabela ilegível no texto). Dado da questão: limpeza no banco pela coordenação.
 
 - Pd91e2943 (M04.1, urca-2024-2): o texto da alternativa E traz sobra do cabeçalho da página ("42 QUÍMICA - 31 A 45");
   deve ficar só "42". É dado da questão (não muda na super revisão); limpeza no banco pela coordenação.
@@ -139,11 +145,18 @@ enxerga pastas criadas depois que subiu (reiniciar o servidor depois do `convert
   usa o `tipo` dos passos para desenhar, então não aparece para o aluno; nos lotes revisados os corretores trocam caso a
   caso. Proposta: aviso no `checa.py` e troca em massa (aplicar → calcular; interpretar → localizar).
 
+## Tela M04.3–M04.5 (P8ac49b8b, P7a0c133, 62a68f59, Pd165ca0c, P25d6d5ac, Pd122f0a5, P8be84563, P0b926498, Pd49e94f9)
+
+- **alta, P0b926498**: na tela, as linhas do `quadro` ("I: d = 10 → n ≥ 285/25 ...") entram de novo depois das contas dos passos 2–4 (cada loja aparece duas vezes). Rodando `montaRoteiro` em node com os mesmos dados (fonte e `public/conteudo`), nenhuma linha do quadro sobra: a diferença está entre o motor e a tela; fica para a coordenação (motor, não dado). Em todas as questões revisadas de Matemática, o mesmo teste em node não acha linha de quadro sobrando.
+- **média**: a `nota` do quadro repete o título do passo ou fica solta abaixo da conta em 390 px (P8ac49b8b, P25d6d5ac, Pd122f0a5, P8be84563).
+- **baixa**: em 390 px a linha longa quebra no meio da expressão (Pd122f0a5: "L(x) − 8" / "> 0 em ..."); a animação de 62a68f59 passa de 70 s a 1×.
+Sem erro de console, sem rolagem lateral, nenhuma fração na linha.
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
 
-## CONTINUAR DE: M05.1 (3 lotes; lote 1 no corretor; lote 2 no professor e no aluno leigo; lote 3 montado). Depois: crítico de tela de M04.3–M04.5 e M05.2 em diante
+## CONTINUAR DE: M05.2 (9 lotes montados; lote 1 no corretor; lote 2 no professor). Depois M05.3; crítico de tela de M05 ao fim do tema
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
