@@ -534,44 +534,44 @@
    "passos": [
     {
      "faz": "Conte os pontos com g(x) = 2^(−x)",
-     "conta": "2^(−x) = kx → 1 ponto para todo k > 0",
+     "conta": "2^(−x) = kx: 1 ponto para todo k > 0",
      "porque": "Para x > 0, g desce de 1 para perto de 0 e kx sobe a partir de 0. Uma desce e a outra sobe: elas se cruzam uma única vez.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a tangência com f(x) = 2^x",
-     "conta": "2^x = kx e 2^x·ln 2 = k → x = 1/ln 2 → k₀ = e·ln 2 ≈ 1,88",
-     "porque": "Dividindo as duas igualdades sai x·ln 2 = 1. Com 2^(1/ln 2) = e, a reta tangente tem k₀ ≈ 1,88. Abaixo dele a reta não toca f (0 pontos), em k₀ toca 1 vez, acima corta 2 vezes.",
+     "conta": "2^x = kx | 2^x × ln 2 = k → kx × ln 2 = k → x = 1/ln 2 | k₀ = 2^x/x = e × ln 2 ≈ 1,88",
+     "porque": "Na tangência a reta toca a curva num ponto só, com a mesma altura e a mesma inclinação. A inclinação (derivada) de 2^x é 2^x × ln 2, em que ln é o logaritmo na base e ≈ 2,718. Trocando 2^x por kx e cortando o k, x × ln 2 = 1; e 2^(1/ln 2) = e. Abaixo de k₀ a reta não toca f, em k₀ toca 1 vez, acima corta 2 vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a tangência com h(x) = log₂x",
-     "conta": "log₂x = kx → k = (log₂x)/x → máximo em x = e → k₁ = 1/(e·ln 2) ≈ 0,53",
-     "porque": "A reta corta h quando k é um valor de (log₂x)/x. Esse quociente sobe até x = e e depois cai, com máximo 1/(e·ln 2). Logo: 2 pontos se k < k₁, 1 ponto em k₁, nenhum acima.",
+     "conta": "k = (log₂x)/x | máximo em x = e: k₁ = (log₂e)/e = 1/(e × ln 2) ≈ 0,53",
+     "porque": "A reta corta h quando k é um valor de (log₂x)/x. A derivada desse quociente, (1 − ln x)/(x² × ln 2), zera em x = e: ele sobe até x = e e depois cai. Logo: 2 pontos se k < k₁, 1 ponto em k₁, nenhum acima.",
      "tipo": "calcular"
     },
     {
      "faz": "Desconte o ponto comum de g e h",
-     "conta": "2^(−x) = log₂x → x ≈ 1,32 ; y ≈ 0,40 → k_p = 0,40/1,32 ≈ 0,30",
-     "porque": "g e h se cruzam num ponto P. Para a reta que passa por P, o ponto da g e um dos pontos da h são o mesmo: n = 1 + 2 − 1 = 2, e k_p ≈ 0,30 < k₁.",
+     "conta": "2^(−x) = log₂x → x ≈ 1,32 | y ≈ 0,40 | k_p = 0,40/1,32 ≈ 0,30",
+     "porque": "Não há conta exata: teste valores. Em x = 1, g = 0,5 e h = 0; em x = 1,5, g ≈ 0,35 e h ≈ 0,58; apertando o intervalo, os dois valem ≈ 0,40 em x ≈ 1,32. A reta por esse ponto P tem k_p = y/x, e nela o ponto da g e um dos pontos da h são o mesmo: n = 1 + 2 − 1 = 2, com k_p < k₁.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a tabela de n e ligue à alternativa",
-     "conta": "n = 2 em k ≈ 0,30 ; k₁ ≈ 0,53 ; k₀ ≈ 1,88 → alternativa B",
-     "porque": "Somando: n = 3 para k < k₁ (fora k_p), n = 2 em k₁, n = 1 entre k₁ e k₀, n = 2 em k₀ e n = 3 acima de k₀. Há três valores com n = 2, ou seja, pelo menos três.",
+     "conta": "",
+     "porque": "Somando: n = 3 para k < k₁ (fora k_p), n = 2 em k₁, n = 1 entre k₁ e k₀, n = 2 em k₀ e n = 3 acima de k₀. Há três valores com n = 2 (k_p ≈ 0,30, k₁ ≈ 0,53 e k₀ ≈ 1,88), ou seja, pelo menos três: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — n = 2 para pelo menos três valores distintos de k.",
    "checagem": "Teste valores avulsos: k = 1 dá só o ponto da g (2^x = x e log₂x = x não têm solução), n = 1; k = 3 dá 2 pontos com f (x ≈ 0,46 e x ≈ 3,31) e 1 com g, n = 3. Bate com a tabela.",
    "erradas": {
-    "A": "n ≠ 1 para todo k não confere: com k = 1 a reta só encontra a g (2^x = x e log₂x = x não têm solução), então n = 1.",
+    "A": "n ≠ 1 para todo k sai de supor que a reta sempre encontra, além da g, a f ou a h. Mas entre k₁ ≈ 0,53 e k₀ ≈ 1,88 ela passa acima da h e abaixo da f: com k = 1, 2^x = x e log₂x = x não têm solução, e n = 1.",
     "C": "Exatamente dois valores sai de contar só as duas tangências (k₁ ≈ 0,53 e k₀ ≈ 1,88) e esquecer k_p ≈ 0,30, a reta que passa pelo cruzamento de g e h.",
-    "D": "n ≠ 3 para todo k não confere: com k = 3 a reta corta f em x ≈ 0,46 e x ≈ 3,31 e corta g uma vez, então n = 3.",
+    "D": "n ≠ 3 para todo k sai de achar que a reta nunca corta a f duas vezes. Acima da tangência k₀ ≈ 1,88 ela corta: com k = 3, em x ≈ 0,46 e x ≈ 3,31, mais o ponto da g, n = 3.",
     "E": "Dois intervalos sai de esquecer k_p: o conjunto com n = 3 é (0; k_p) ∪ (k_p; k₁) ∪ (k₀; +∞), três intervalos disjuntos."
    },
-   "armadilha": "Esquecer que a reta pode passar pelo ponto em que g e h se cruzam, onde dois pontos viram um só.",
+   "armadilha": "Esquecer a reta que passa pelo ponto em que g e h se cruzam (onde dois pontos viram um só) deixa só as duas tangências e leva à alternativa C, n = 2 para exatamente dois valores de k.",
    "alerta": "",
    "essencial": {
     "pede": "Uma afirmação correta sobre o número n de intersecções de y = kx com os três gráficos.",
@@ -587,24 +587,20 @@
   ],
   "quadro": [
    {
-    "linha": "2^(−x) = kx → 1 ponto",
+    "linha": "2^(−x) = kx: 1 ponto para todo k > 0",
     "nota": "g: sempre uma vez"
    },
    {
-    "linha": "2^x = kx e 2^x·ln 2 = k → k₀ = e·ln 2 ≈ 1,88",
+    "linha": "k₀ = 2^x/x = e × ln 2 ≈ 1,88",
     "nota": "tangência com f"
    },
    {
-    "linha": "k = (log₂x)/x → k₁ = 1/(e·ln 2) ≈ 0,53",
+    "linha": "máximo em x = e: k₁ = (log₂e)/e = 1/(e × ln 2) ≈ 0,53",
     "nota": "tangência com h"
    },
    {
-    "linha": "k_p = 0,40/1,32 ≈ 0,30 → n = 1 + 2 − 1 = 2",
-    "nota": "reta pelo cruzamento de g e h"
-   },
-   {
-    "linha": "n = 2 em k_p, k₁ e k₀",
-    "nota": "três valores"
+    "linha": "k_p = 0,40/1,32 ≈ 0,30",
+    "nota": "reta pelo cruzamento de g e h: n = 2"
    }
   ],
   "visual": null,
@@ -617,7 +613,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa3738b21": {
   "n": "47",

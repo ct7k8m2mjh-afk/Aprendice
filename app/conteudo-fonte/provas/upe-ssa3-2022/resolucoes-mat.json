@@ -1010,26 +1010,26 @@
    "passos": [
     {
      "faz": "Escreva o f(5) errado",
-     "conta": "f(5) = k · 4^(5 + p) = 15",
-     "porque": "É o valor que o software mostrou antes da correção.",
+     "conta": "f(5) = k × 4^(5 + p) = 15",
+     "porque": "Trocando x por 5 em f(x) = k × 4^(x + p): é o valor que o software mostrou antes da correção.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva o f(5) corrigido",
-     "conta": "p → p + 3 → f(5) = k · 4^(5 + p + 3) = k · 4^(5 + p) · 4³",
-     "porque": "Somar no expoente é multiplicar potências de mesma base, então o 4³ sai como fator separado.",
+     "conta": "f(5) = k × 4^(5 + p + 3) → f(5) = k × 4^(5 + p) × 4³",
+     "porque": "Somar 3 a p soma 3 ao expoente. Pela regra a^(m+n) = a^m × a^n, o 4³ sai como fator separado (um número que multiplica).",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua o valor conhecido",
-     "conta": "f(5) = 15 · 4³ = 15 · 64 = 960",
-     "porque": "O bloco k · 4^(5 + p) vale 15, que o software já tinha mostrado.",
+     "conta": "f(5) = 15 × 4³ = 15 × 64 = 960",
+     "porque": "O bloco k × 4^(5 + p) vale 15 (passo 1), e 4³ = 4 × 4 × 4 = 64.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "f(5) real = 960 → alternativa B",
-     "porque": "A pergunta é o valor de f(5) depois da correção.",
+     "conta": "",
+     "porque": "A pergunta é o valor de f(5) depois da correção: 960, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1037,11 +1037,11 @@
    "checagem": "Conte de outro jeito: cada unidade somada a p multiplica f por 4. Três unidades: 15 → 60 → 240 → 960.",
    "erradas": {
     "A": "3 375 sai de elevar 15 ao cubo, 15³ = 3 375, como se somar 3 no expoente fosse elevar o resultado a 3; o certo é multiplicar por 4³.",
-    "C": "750 não confere: 750 ÷ 15 = 50, e o fator teria de ser uma potência de 4 (somar 3 a p dá 4³ = 64).",
-    "D": "35 não confere: 35 ÷ 15 ≈ 2,33, que não é potência de 4; o fator certo é 64.",
+    "C": "750 não confere: 750/15 = 50, que não é potência de 4 (4, 16, 64...). Somar 3 ao expoente multiplica f(5) por 4 × 4 × 4 = 64, e os enganos comuns, somar 3 (18) ou elevar ao cubo (3 375), não chegam a 750.",
+    "D": "35 não confere: 35/15 não é inteiro, então não sai de multiplicar 15 por uma potência de 4. O engano parecido é somar ao resultado, como em 15 + 3 = 18; mas somar 3 ao expoente multiplica por 4³ = 64.",
     "E": "18 sai de somar 3 ao resultado, 15 + 3 = 18, mas o 3 foi somado ao expoente, não ao valor de f."
    },
-   "armadilha": "O 3 é somado ao expoente, e isso multiplica o valor por 4³ = 64; não soma 3 nem eleva ao cubo.",
+   "armadilha": "Somar 3 ao resultado, 15 + 3 = 18, leva à alternativa E, e elevar 15 ao cubo leva à alternativa A. O 3 é somado ao expoente, e isso multiplica o valor por 4³ = 64.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de f(5) depois de somar 3 a p.",
@@ -1057,15 +1057,15 @@
   ],
   "quadro": [
    {
-    "linha": "k · 4^(5 + p) = 15",
+    "linha": "f(5) = k × 4^(5 + p) = 15",
     "nota": "valor antes da correção"
    },
    {
-    "linha": "k · 4^(5 + p + 3) = k · 4^(5 + p) · 4³",
+    "linha": "f(5) = k × 4^(5 + p) × 4³",
     "nota": "p vira p + 3"
    },
    {
-    "linha": "15 · 64 = 960",
+    "linha": "f(5) = 15 × 4³ = 15 × 64 = 960",
     "nota": "valor corrigido"
    }
   ],
@@ -1079,7 +1079,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P39555f3b": {
   "n": "24",

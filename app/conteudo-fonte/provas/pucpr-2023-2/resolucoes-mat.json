@@ -538,44 +538,44 @@
    "passos": [
     {
      "faz": "Teste x = 1",
-     "conta": "f(1) = 5 · 2 − 3 − 7 → f(1) = 0",
-     "porque": "x = 1 é raiz.",
+     "conta": "f(1) = 5 × 2¹ − 3 × 1 − 7 = 10 − 3 − 7 = 0",
+     "porque": "Raiz é o valor de x que faz f(x) = 0: x = 1 é raiz.",
      "tipo": "calcular"
     },
     {
      "faz": "Procure troca de sinal à esquerda",
-     "conta": "f(−1) = 5/2 + 3 − 7 = −3/2 ; f(−2) = 5/4 + 6 − 7 = 1/4",
-     "porque": "f passa de positivo em −2 para negativo em −1: há uma segunda raiz entre −2 e −1.",
+     "conta": "f(−1) = 5 × 2^(−1) − 3 × (−1) − 7 = 5/2 + 3 − 7 = −3/2 | f(−2) = 5 × 2^(−2) − 3 × (−2) − 7 = 5/4 + 6 − 7 = 1/4",
+     "porque": "Expoente negativo inverte: 2^(−n) = 1/2^n, então 2^(−1) = 1/2 e 2^(−2) = 1/4. f passa de positivo em −2 para negativo em −1; para trocar de sinal ela passa pelo zero: há uma segunda raiz entre −2 e −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Limite o número de raízes",
-     "conta": "5·2^x côncava para cima × reta 3x + 7 → no máximo 2 cortes → n = 2",
-     "porque": "Uma curva em U cruza uma reta no máximo duas vezes, e já há duas raízes.",
+     "conta": "5 × 2^x − 3x − 7 = 0 → 5 × 2^x = 3x + 7 | n = 2",
+     "porque": "Com −3x − 7 do outro lado, as raízes são os pontos em que a curva 5 × 2^x encontra a reta 3x + 7. A curva é côncava para cima (em U: fica abaixo do segmento que liga dois de seus pontos), e uma curva assim corta uma reta no máximo duas vezes. Já há duas raízes: n = 2.",
      "tipo": "comparar"
     },
     {
      "faz": "Liste os divisores inteiros de 2",
-     "conta": "D(2) = {−2, −1, 1, 2} → 4 divisores",
-     "porque": "Nos inteiros, cada divisor positivo tem o seu oposto.",
+     "conta": "D(2) = {−2, −1, 1, 2}",
+     "porque": "Nos inteiros, cada divisor positivo (1 e 2) tem o seu oposto (−1 e −2): são 4 divisores.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "4 divisores → alternativa D",
-     "porque": "Pelo gabarito, a banca conta os divisores inteiros.",
+     "conta": "",
+     "porque": "Pelo gabarito, a banca conta os divisores inteiros: 4, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 4",
    "checagem": "Confira a segunda raiz com mais precisão: em x ≈ −1,88, 5·2^x ≈ 1,358 e 3x + 7 ≈ 1,358, os dois lados quase iguais. E em x = 1 os dois lados valem 10.",
    "erradas": {
-    "A": "1 não confere: com n = 2 há pelo menos os divisores 1 e 2; nenhuma contagem de divisores de 2 dá 1.",
+    "A": "1 sai de achar só a raiz x = 1 e parar, com n = 1, e contar só os divisores positivos: o único é o próprio 1. Testando x negativo, f(−2) = 1/4 > 0 e f(−1) = −3/2 < 0: há uma segunda raiz entre −2 e −1, e n = 2.",
     "B": "2 sai de contar só os divisores positivos de 2: 1 e 2. A banca contou os divisores inteiros, −2, −1, 1 e 2.",
-    "C": "3 não confere: nos inteiros os divisores vêm aos pares (d e −d), então a quantidade é par; e 2, primo, tem só 2 divisores positivos.",
+    "C": "3 não confere: nos inteiros os divisores vêm aos pares (d e −d), então a quantidade é par. O engano mais perto é esquecer um dos opostos ao listar (−1, 1 e 2); a lista completa é D(2) = {−2, −1, 1, 2}.",
     "E": "6 não confere: exigiria n com 3 divisores positivos (um quadrado de primo, como 4 ou 9), mas a curva em U corta a reta no máximo 2 vezes, n ≤ 2."
    },
-   "armadilha": "Achar só a raiz x = 1 e parar: a segunda raiz, entre −2 e −1, só aparece testando valores negativos.",
+   "armadilha": "Achar só a raiz x = 1 e parar dá n = 1, que tem um único divisor positivo (alternativa A). A segunda raiz, entre −2 e −1, só aparece testando valores negativos: n = 2.",
    "alerta": "Pelo gabarito oficial (D), a banca contou os divisores de n = 2 no conjunto dos inteiros, D(2) = {−2, −1, 1, 2}, como na notação D(n) dos livros didáticos. Contando só os positivos, seriam 2 (alternativa B). Vale a oficial.",
    "essencial": {
     "pede": "Quantos são os divisores do número de raízes reais de 5·2^x − 3x − 7 = 0.",
@@ -591,16 +591,20 @@
   ],
   "quadro": [
    {
-    "linha": "f(1) = 10 − 3 − 7 = 0",
+    "linha": "f(1) = 5 × 2¹ − 3 × 1 − 7 = 10 − 3 − 7 = 0",
     "nota": "primeira raiz"
    },
    {
-    "linha": "f(−2) = 1/4 > 0 ; f(−1) = −3/2 < 0",
-    "nota": "segunda raiz entre −2 e −1"
+    "linha": "f(−1) = 5 × 2^(−1) − 3 × (−1) − 7 = 5/2 + 3 − 7 = −3/2",
+    "nota": "negativo em −1"
    },
    {
-    "linha": "curva em U × reta → n = 2",
-    "nota": "no máximo duas raízes"
+    "linha": "f(−2) = 5 × 2^(−2) − 3 × (−2) − 7 = 5/4 + 6 − 7 = 1/4",
+    "nota": "positivo em −2: segunda raiz entre −2 e −1"
+   },
+   {
+    "linha": "5 × 2^x − 3x − 7 = 0 → 5 × 2^x = 3x + 7",
+    "nota": "curva em U × reta: no máximo duas raízes"
    },
    {
     "linha": "D(2) = {−2, −1, 1, 2}",
@@ -617,7 +621,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P78a314dd": {
   "n": "37",

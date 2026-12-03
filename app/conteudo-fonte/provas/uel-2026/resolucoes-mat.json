@@ -273,38 +273,38 @@
    "passos": [
     {
      "faz": "Monte o raio (III)",
-     "conta": "R(0) = r₀ → R(1) = r₀ · 1,2 → R(t) = r₀ · (1,2)^t",
-     "porque": "Cada dia multiplica o raio por 1,2. A III está correta.",
+     "conta": "R(0) = r₀ | R(1) = r₀ × 1,2 | R(2) = r₀ × 1,2² | R(t) = r₀ × 1,2^t",
+     "porque": "PG de razão 1,2: cada dia multiplica o raio por 1,2, e depois de t dias são t fatores 1,2. Com t no expoente, a função é exponencial. A III está correta.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a área (I e II)",
-     "conta": "A(t) = π · R(t)² → A(t) = π · r₀² · (1,2)^(2t) = π · r₀² · 1,44^t",
-     "porque": "Na I faltam o π e o quadrado de r₀: está incorreta. A área tem t no expoente, então é exponencial, não quadrática: a II está incorreta.",
+     "conta": "A(t) = π × R(t)² → A(t) = π × r₀² × 1,2^(2t) → A(t) = π × r₀² × 1,44^t",
+     "porque": "Área do círculo = π × raio². Pela regra (a^m)^n = a^(m×n), (1,2^t)² = 1,2^(2t) = (1,2²)^t, e 1,2² = 1,2 × 1,2 = 1,44. Na I faltam o π e o quadrado de r₀: está incorreta. Quadrática teria t ao quadrado; aqui t está no expoente, então a área é exponencial: a II está incorreta.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área em t = 4 (IV)",
-     "conta": "A(4) = π · 5² · 1,2⁸ = π · 25 · 4,29981696 ≈ 107,5π mm²",
-     "porque": "Com r₀ = 5 mm, a área passa de 105π mm². A IV está correta.",
+     "conta": "A(4) = π × 5² × 1,2^(2 × 4) = 25π × 1,2⁸ = 25π × 4,29981696 ≈ 107,5π mm²",
+     "porque": "Com r₀ = 5 mm e t = 4, o expoente é 2t = 8, e 1,2⁸ (1,2 multiplicado por ele mesmo 8 vezes) ≈ 4,30. A área passa de 105π mm²: a IV está correta.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "corretas: III e IV → alternativa C",
-     "porque": "São exatamente as duas da alternativa C.",
+     "conta": "",
+     "porque": "Corretas: III e IV, exatamente as da alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — somente as afirmativas III e IV são corretas.",
    "checagem": "Pelo raio: R(4) = 5 · 1,2⁴ = 5 · 2,0736 = 10,368 mm, e 10,368² ≈ 107,5. A área é 107,5π mm², acima de 105π.",
    "erradas": {
-    "A": "A inclui I e II, ambas incorretas: a área é π · r₀² · 1,2^(2t) (falta π e r₀² na I) e é exponencial, não quadrática.",
-    "B": "B inclui a I, incorreta: r₀ · 1,2^(2t) não é área, falta o π e o quadrado de r₀. E deixa de fora a III, correta.",
-    "D": "D inclui I e II, incorretas, e deixa de fora a IV, correta: A(4) ≈ 107,5π mm² > 105π.",
-    "E": "E inclui a II, incorreta: A(t) = π · r₀² · 1,44^t tem t no expoente; é exponencial, não quadrática."
+    "A": "Somente I e II sai de elevar ao quadrado só o fator 1,2^t, o que dá r₀ × 1,2^(2t), e de chamar a área de quadrática por causa do r². Mas A(t) = π × r₀² × 1,2^(2t): faltam π e r₀² na I. E t está no expoente: a área é exponencial.",
+    "B": "Somente I e IV sai de aceitar a fórmula da I, que eleva ao quadrado só o 1,2^t, e de rejeitar a III pelo termo geral da PG, aₙ = a₁ × q^(n − 1), que daria r₀ × 1,2^(t − 1). Mas r₀ é o raio no dia 0 e cada dia multiplica o raio por 1,2: R(t) = r₀ × 1,2^t, e a III está correta; já a I fica sem π e sem r₀².",
+    "D": "Somente I, II e III sai de aceitar a I e a II e de calcular a IV com 1,2⁴ no lugar de 1,2⁸: 25 × 2,0736 ≈ 51,8 < 105. Com t = 4 o expoente da área é 2t = 8: A(4) ≈ 107,5π mm² > 105π.",
+    "E": "Somente II, III e IV sai de ver o r² na fórmula da área e chamá-la de quadrática. Mas quem varia é t, e t está no expoente: A(t) = π × r₀² × 1,44^t é exponencial (a cada dia a área é multiplicada por 1,44)."
    },
-   "armadilha": "Achar que a área é quadrática porque a fórmula tem r²: o quadrado está no raio, mas o raio é exponencial em t.",
+   "armadilha": "Achar que a área é quadrática porque a fórmula tem r² leva à alternativa E: o quadrado está no raio, mas o raio é exponencial em t, e a área também.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre raio e área de uma colônia com raio em PG são corretas.",
@@ -320,24 +320,16 @@
   ],
   "quadro": [
    {
-    "linha": "R(t) = r₀ · 1,2^t",
+    "linha": "R(t) = r₀ × 1,2^t",
     "nota": "raio em PG: III correta"
    },
    {
-    "linha": "A(t) = π · (r₀ · 1,2^t)²",
-    "nota": "área do círculo"
+    "linha": "A(t) = π × R(t)² → A(t) = π × r₀² × 1,2^(2t) → A(t) = π × r₀² × 1,44^t",
+    "nota": "área do círculo, exponencial: I e II incorretas"
    },
    {
-    "linha": "A(t) = π · r₀² · 1,44^t",
-    "nota": "exponencial: I e II incorretas"
-   },
-   {
-    "linha": "A(4) = π · 25 · 1,2⁸",
-    "nota": "r₀ = 5 e t = 4"
-   },
-   {
-    "linha": "A(4) ≈ 107,5π > 105π",
-    "nota": "IV correta"
+    "linha": "A(4) = π × 5² × 1,2^(2 × 4) = 25π × 1,2⁸ = 25π × 4,29981696 ≈ 107,5π mm²",
+    "nota": "r₀ = 5 e t = 4: IV correta"
    }
   ],
   "visual": null,
@@ -350,7 +342,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe85c42cd": {
   "n": "56",
