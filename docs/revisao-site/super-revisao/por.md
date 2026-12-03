@@ -112,3 +112,4 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.1 (lote 18, fluxo novo; reteste após o modelo) | 9 | 8 | 1 (P3d7fe2bd: texto-base-d12, sem rodadas extras) | 0 |
 | P01.2 (lote 31, fluxo novo) | 15 | 10 | 5 (P1441e1f2 passou na 2ª; P10912a6c e P3e12f486 texto-base-d12; P9c59e0ee passou na 3ª; Pc176f9c9 sem acerto pleno após 3 tentativas: questão discutível, ver por-achados) | 1 |
 | P01.2 (lote 32, fluxo novo) | 15 | 14 | 1 (P7d5d2b55 passou na 2ª tentativa) | 0 |
+| P01.2 (lote 33, fluxo novo) | 15 | 15 | 0 (P0e0d44d7 é texto-base-d12) | 0 |
