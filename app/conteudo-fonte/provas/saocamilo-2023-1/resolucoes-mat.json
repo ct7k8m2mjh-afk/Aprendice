@@ -233,7 +233,7 @@
     "texto": "A área à esquerda cresce, a cada passo de x, na proporção da altura da figura naquele ponto. Onde a altura é constante, a área cresce em ritmo constante: reta. Onde a altura diminui, a área continua crescendo, mas cada vez mais devagar: curva que se achata. Leia a altura da figura em cada trecho.",
     "formulas": [
      "área do retângulo = base × altura",
-     "área do triângulo = base × altura ÷ 2"
+     "área do triângulo = (base × altura)/2"
     ],
     "simbolos": [
      [
@@ -246,44 +246,44 @@
    "passos": [
     {
      "faz": "Analise o trecho do retângulo",
-     "conta": "0 ≤ x ≤ 2: altura 3 → A(x) = 3x → A(2) = 6",
-     "porque": "Altura constante: a área cresce 3 por unidade de x, uma reta.",
+     "conta": "A(x) = 3x | A(2) = 3 × 2 = 6",
+     "porque": "Área do retângulo = base × altura: até a reta r, a base é x e a altura é 3, então A(x) = 3x (para x de 0 a 2). Altura constante faz a área crescer 3 por unidade: uma reta.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare a altura logo depois de x = 2",
-     "conta": "altura 3 → altura 6",
-     "porque": "Em x = 2 o triângulo começa com altura 6, o dobro: o gráfico fica mais íngreme, não mais plano.",
+     "conta": "altura em x = 2: retângulo 3 | triângulo 6",
+     "porque": "Em x = 2 o triângulo começa com altura 6, o dobro: cada avanço de x acrescenta o dobro de área, e o gráfico fica mais íngreme, não mais plano.",
      "tipo": "comparar"
     },
     {
      "faz": "Analise o trecho do triângulo",
-     "conta": "2 ≤ x ≤ 6: altura 6 → 0, diminuindo",
-     "porque": "A altura cai até zero em x = 6, então a área cresce cada vez mais devagar e chega em x = 6 sem inclinação: curva que se achata.",
+     "conta": "h(x) = 6 − 3 × (x − 2)/2 | h(4) = 3 | h(6) = 0",
+     "porque": "h(x) é a altura do triângulo em x. A hipotenusa (o lado inclinado) liga (2, 6) a (6, 0): a altura cai 6 em 4 unidades, 3/2 por unidade. Altura caindo até zero faz a área crescer cada vez mais devagar: curva que se achata em x = 6.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o valor final",
-     "conta": "A(6) = 6 + (4 · 6)/2 = 6 + 12 = 18",
-     "porque": "A área total é o retângulo mais o triângulo de catetos 4 e 6.",
+     "conta": "A(6) = 6 + (4 × 6)/2 = 6 + 12 = 18",
+     "porque": "Área do triângulo = (base × altura)/2, com os catetos (lados do ângulo reto) 4 e 6; soma-se ao retângulo.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o gráfico",
-     "conta": "reta até (2, 6) → mais íngreme → curva que se achata até 18 → alternativa D",
-     "porque": "Só o gráfico D tem reta no início, fica mais inclinado em x = 2 e termina se achatando em 18.",
+     "conta": "",
+     "porque": "Reta até (2, 6), mais íngreme logo depois de x = 2 e curva que se achata até 18: só o gráfico da alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — o gráfico com reta de 0 a 2 até a área 6 e, depois, uma curva que sobe mais inclinada e vai se achatando até 18 em x = 6.",
-   "checagem": "Teste um ponto: em x = 4, a parte do triângulo à esquerda é um trapézio de bases 6 e 3 e largura 2, área (6 + 3) · 2 ÷ 2 = 9; A(4) = 6 + 9 = 15. No gráfico D, x = 4 está perto de 15; nos gráficos B e C está perto de 9 ou 10.",
+   "checagem": "Teste um ponto: em x = 4, a parte do triângulo à esquerda é um trapézio de bases 6 e 3 e largura 2, área ((6 + 3) × 2)/2 = 9; A(4) = 6 + 9 = 15. No gráfico D, x = 4 está perto de 15; nos gráficos B e C está perto de 9 ou 10.",
    "erradas": {
     "A": "Quem marca A usa a altura 3 no percurso todo: A(x) = 3x, uma reta que chega a 18 em x = 6. Mas em x = 4 isso dá 12, e a área real é 15, pois a altura sobe para 6 em x = 2.",
     "B": "Quem marca B imagina o triângulo com altura 0 em x = 2, crescendo para a direita: a área sobe devagar e acelera até 18. Mas o cateto de 6 está em x = 2: a altura já começa em 6 e cai.",
     "C": "C não confere: o trecho de 0 a 2 é curvo, mas a altura do retângulo é constante, então ali é reta; e o fim acelera em vez de se achatar.",
     "E": "Quem marca E troca as figuras: põe a curva no primeiro trecho e a reta no segundo. Mas o retângulo (0 a 2) tem altura 3 constante, então dá reta; o triângulo (2 a 6) tem altura caindo de 6 a 0, então dá curva que se achata."
    },
-   "armadilha": "Confundir altura que diminui com área que diminui: a área sempre cresce, só que cada vez mais devagar.",
+   "armadilha": "Achar que, porque a altura do triângulo começa alta e cai, a área cresce cada vez mais rápido (curva que acelera, alternativa B). É o contrário: altura caindo faz a área crescer cada vez mais devagar.",
    "alerta": "",
    "essencial": {
     "pede": "Qual gráfico descreve a área à esquerda da reta r conforme ela anda de 0 a 6.",
@@ -303,20 +303,12 @@
     "nota": "retângulo, altura 3"
    },
    {
-    "linha": "A(2) = 3 · 2 = 6",
+    "linha": "A(2) = 3 × 2 = 6",
     "nota": "fim do retângulo"
    },
    {
-    "linha": "A(6) = 6 + (4 · 6)/2",
+    "linha": "A(6) = 6 + (4 × 6)/2 = 6 + 12 = 18",
     "nota": "mais o triângulo"
-   },
-   {
-    "linha": "A(6) = 6 + 12",
-    "nota": "área do triângulo"
-   },
-   {
-    "linha": "A(6) = 18",
-    "nota": "área total"
    }
   ],
   "visual": null,
@@ -329,7 +321,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd6f4a976": {
   "n": "39",
