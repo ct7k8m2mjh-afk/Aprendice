@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: crítico de tela do B07 (converte feito; falta subir o vite e rodar o crítico), B08.1 (correções aplicadas; professor novo parou no limite de uso: refazer a conferência e depois leigo t2 de P9196e17d, P71d6221b, P481db688, P09c95692), B08.2 (professor e leigo1 feitos; corretor parou no limite de uso: refazer) e B08.3 em diante (B07.6 feito; B07.5 feito; B07.4 feito; B07.3 feito; B07.2 feito; refação do leigo no B06 feita; (B07.1 feito; tema B06 inteiro feito; correção de tela da coordenação e vocabulário em massa aplicados em todo B06; críticos de tela B01–B05 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: crítico de tela do B07 em curso; B08.2 (corretor), B08.3 (professor) e B08.4 em diante (B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -53,6 +53,7 @@ CONTINUAR DE: crítico de tela do B07 (converte feito; falta subir o vite e roda
 | B07.4 | 28 | 2 | 88 (+ ajustes do professor novo) | 0/131 | — | 7 / 21 (Pb9cf68f5 só na prova sonnet: leigo-limite) |
 | B07.5 | 29 | 2 | 122 (+ ajustes do professor novo) | 6/162 | — | 2 / 27 (P8fb68205 só na prova sonnet: leigo-limite) |
 | B07.6 | 33 | 3 | 147 (+ ajustes do professor novo) | 2/213 | — | 20 / 13 (Pa62a9f0 e P5a452a4e só na prova sonnet: leigo-limite) |
+| B08.1 | 20 | 2 | 68 (+ ajustes do professor novo) | 2/97 | P9d249c5f (alternativas corrompidas no texto; coordenação) | 16 / 4 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
