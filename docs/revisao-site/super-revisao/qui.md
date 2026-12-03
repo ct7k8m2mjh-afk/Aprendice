@@ -12,7 +12,7 @@ Fluxo por lote (FLUXO-NOVO): programa → professor (padrão) + aluno leigo (hai
 sinal de risco → corretor (`aplica --seco`) → professor novo (confere o que mudou) → `final` + `aplica` → leigo novo
 refaz as que falharam (até 3 tentativas; depois prova com leigo sonnet) → registro. Crítico de tela (sonnet) por conteúdo.
 
-CONTINUAR DE: Q01.2 lote 3 (P4a70c180 com o corretor, leigo t2) e Q01.3 (professor feito; leigo t1 e segundo professor de P52a73952 e P8bd920c8 em curso). Q01.1 e Q01.2 lotes 1–2 fechados.
+CONTINUAR DE: Q01.2 crítico de tela; Q01.3 (professor feito; leigo t1 e segundo professor de P52a73952 e P8bd920c8 em curso). Q01.1 e Q01.2 lotes 1–2 fechados.
 Reteste por vazamento (coordenação, 03/12): 7 questões de Q01.1 tinham passado no leigo com a letra visível na conta/porque (P5ee17c4f, P03aa1d35, P36e183cd, Pb8759b05, P80188cbb, P58ed58d1, Pc14e15ff); refeitas com o leigo.py novo: 3 ganharam explicação (P36e183cd século XVII; P03aa1d35 descarga em gás rarefeito; P80188cbb os três domínios), todas passaram (P03aa1d35 só na prova sonnet).
 Pendente para a matéria: correção em massa de expoentes na linha ("3d4", "Na+", "CaCl2": 885 ocorrências de subnível sem sobrescrito nas resoluções de Química; no texto citado da prova não se mexe).
 Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Julgue C e D", "Ligue à alternativa" com conta "D") por símbolos fixos [α]... (antes vazavam a letra; o leigo 1 do lote Q01.1-3 viu a letra em 8 questões e o lote foi refeito inteiro na tentativa 2).
@@ -20,6 +20,7 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
 |---|---|---|---|---|---|---|
+| Q01.2 | 44 | 3 | 198 | 5/66/77 | — | 22 / 22 (1 só na prova sonnet: leigo-limite P4a70c180) |
 | Q01.1 | 47 | 4 | 153 | 2/17/63 | P03aa1d35 (dois professores divergiram; o segundo confirmou E; alerta) | 16 / 31 (5 só na prova sonnet: leigo-limite; 7 refeitas com o leigo.py novo, dd7de8e3) |
 
 ## Crítico de tela
@@ -29,10 +30,11 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 - P03aa1d35 (Famerp 2021 q51, Q01.1): oficial E (Thomson e Bohr); o 1º professor marcou A, o 2º confirmou E como defensável (Thomson pelo elétron, Bohr pela cor de cada elemento). Mantido; a resolução explica a leitura da banca e por que a A atrai. Sem pedido de anulação.
 
 ## Para a coordenação
-- Leigo-limite Q01.1 (03/12): Pb8759b05, P58ed58d1, Pc6b0849a, P7daaa818 e P03aa1d35 (esta depois do reteste) — o haiku não acertou só com a resolução em 3 tentativas (pedia a origem histórica das datas, o que separa Bohr de Rutherford na figura, a ordem dos subníveis); a prova sonnet acertou as 4 só com a resolução.
+- Leigo-limite Q01.1 (03/12): Pb8759b05, P58ed58d1, Pc6b0849a, P7daaa818 e P03aa1d35 (esta depois do reteste); Q01.2: P4a70c180 — o haiku não acertou só com a resolução em 3 tentativas (pedia a origem histórica das datas, o que separa Bohr de Rutherford na figura, a ordem dos subníveis); a prova sonnet acertou as 4 só com a resolução.
 - Agentes haiku (aluno leigo) tentaram usar ferramentas de sessão (create_session, confirm_repository_trust) mesmo proibidos; negados ou interrompidos, sem efeito. As instruções agora proíbem qualquer ferramenta mcp__.
 
 ## Texto da questão para a coordenação (DADO)
+- DADO Q01.2 (texto achatado ou quebrado; detalhes em trabalho/qui-Q01.2-{1,2,3}.dados.json): P92175c0d (Alternativas quebradas na transcrição: A vazia e B = '13 (B) N-12'. No…); Pfcef3c4d (Lacunas I–IV do enunciado viraram caracteres soltos ('I', 'II de carga…); P37c2a56c (texto_da_prova traz lixo de OCR da figura do neurônio ('g , o E) Ê ...…); P919cfdba (Sobrescritos achatados: '90Sr', '235U', '90Sr2+' (no print: ⁹⁰Sr, ²³⁵U…); Pa0c25dd (Sobrescritos achatados: '147Sm', '143Nd', 'Nd3+' (no print: ¹⁴⁷Sm, ¹⁴³…); P921e7726 (Íon quebrado em duas linhas: 'SO4\n2 –' e 'Te2–' (no print: SO₄²⁻, Te²…); Pdcf41103 (Sem campo 'alternativas'; alternativas presas no texto com símbolos qu…); Pd553910 (A linha 'Dado: ²⁰⁷₈₂Pb' do rodapé ficou colada na alternativa E ('42.…); P3a8dcce2 (Tabela da questão (Na 11 23; Ca 20 40; Fe 26 56; K 19 40) e 'Considere…); P0c15e58e (Texto começa cortado: 'iguel propôs' (no print: 'Miguel propôs').…); P4a404e80 (Representação dos nuclídeos e relações quebradas ('ZD', 'Z1E', 'A3 −Z3…); P8ee03566 (Alternativa E termina com '#####' (resto de extração); números da fórm…); Pf56d46c6 (Expoente achatado: '2,9 × 10–11g' (no print: 2,9 × 10⁻¹¹ g).…); P5d14e856 (Hifenização de quebra de linha nas alternativas A e B: 'apresen- tam'.…); P372148f (Íon fosfato quebrado em duas linhas: 'PO4\n3–' (no print: PO₄³⁻).…); P4a70c180 (Alternativas A e C com caracteres corrompidos: A termina em 'CO2 + 2H2…); Pcee2d633 (Símbolo do nuclídeo desmontado e em ordem invertida ('Dy / 66 / 164',…); P0ebb3061 (Tabela achatada: cabeçalhos I.–VI. numa coluna e nuclídeos quebrados (…); Pb553948c (Nome científico com marcação de riscado: '~~Ziziphus jujuba~~s'; no pr…); Pd211e716 (Sem campo 'alternativas'; alternativas presas no texto com as colunas…); Pe6090395 (Acentos quebrados ('combust´ıvel', 'qu´ımica', 'remov´ıvel') e hifeniz…); Pe311d2ab (Texto começa com o número '7' solto; nuclídeos achatados na alternativ…); Pfecd6ec0 (Símbolo achatado '92U235'; no print ₉₂U²³⁵ (92 subscrito à esquerda, 2…); P761286ec (Tabela (Espécie, Z, Nêutrons) achatada, um valor por linha; cargas ach…)
 - DADO P0d500ac3 (Q01.1, Fuvest): alternativa E termina com "#####".
 - DADO Pe9e6da27 (Q01.1, ENEM 2024 q125): texto termina com a marca d'água repetida "NEM2024ENEM2024...".
 - DADO P21a4ee93 (Q01.1): alternativa B com "nêu- trons".
