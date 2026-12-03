@@ -15,13 +15,14 @@ segundo professor só com sinal de risco → corretor (`.correcoes.json`; `aplic
 (`.conferencia.json`) → `final` → `aplica` → `registra` → leigo novo nas que falharam (até 3 tentativas) → commit.
 Crítico de tela (`sonnet`) por conteúdo.
 
-CONTINUAR DE: H01.3 (leigo tentativa 2: correções no professor novo; falta o crítico de tela) e H01.4 (corretor). H01.1 e H01.2 fechados.
+CONTINUAR DE: H01.4 (leigo tentativa 2: 2 falhas no corretor) e H01.5 (52 questões, 4 lotes: lotes 1–2 com professor e leigo feitos, segundo professor em 3 questões; lotes 3–4 no professor). H01.1 a H01.3 fechados.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) | Tela |
 |---|---|---|---|---|---|---|---|
 | H01.1 | 54 | 4 | 75 em 42 questões (+ 8 nas tentativas 2 do leigo, + 2 da tela) | 6/27/12 (professor) | — (as 54 batem; 3 com segundo professor) | 34 / 18 (+1 sem acerto: P4c116c6c; +1 texto-base-d12: P98e5918b) | feito (abaixo) |
+| H01.3 | 31 | 3 | 55 em 28 questões | 1 erro de resolução (P75587b84, com segundo professor) + 6 DADO | P27384f69 (alternativa oficial imprecisa; coordenação) | 20 / 10 (+1 sem acerto: P27384f69; P5a07d52f e P761aa8ea refeitas por letra visível) | feito (abaixo) |
 | H01.2 | 17 | 2 | 39 em 14 questões | 0 erro de resolução (2 DADO) | — (as 17 batem) | 13 / 4 (P1d1e1407 refeita: letra visível no arquivo do leigo) | feito (abaixo) |
 
 ## Gabaritos para a coordenação (anular / errata)
@@ -41,6 +42,7 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
   no fim da alternativa E e falta antes do comando (crítico de tela: confirmado em 390 e 1280 px).
 - P9bdc6813 (H01.1): o texto começa com "~~istorien~~"; no print é "Historien".
 - P780d149d (H01.1): transcrição ilegível (duas colunas misturadas; alternativas truncadas).
+- P528cec33 (H01.3): enunciado sem o "é:" final e com quebras de linha no meio das frases; P75587b84 (H01.3): "( )" soltos em linha própria.
 - P65a0e0b5 (H01.2): a fonte e os rótulos do mapa estão colados na alternativa E da transcrição (no print a E está certa).
 - P93c1a220 (H01.2, URCA): acentos quebrados e hifens de fim de linha ("di-versidade") no "Ver em texto".
 - P86995d55 e P9d2b6d00 (H01.1): linha de lixo "AA" depois do número da questão.
@@ -61,6 +63,10 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
   questões (6 básicas, 5 intermediárias), mas o conteúdo tem 17 no banco (8 de nível 2–3, 9 de nível 4–5) e o cabeçalho
   da questão diz "de 17"; (2) ícone do bloco "Por que as outras estão erradas" aparece como glifo estranho ("┘");
   (3) print do mapa de P65a0e0b5 pequeno no celular (só com "Ampliar").
+- H01.3 (03/12): P75587b84, P528cec33, P26944151 em 390 e 1280 px, claro e escuro: 4 blocos certos, sem rolagem lateral
+  nem erro no console. Lista `#/m/his/escada/H01.3` mostra 30 (10 + 19 + 1) e a questão diz "de 31": o crítico liga a
+  diferença ao filtro "Minha região" (provável também em H01.2; conferir se é o comportamento esperado). Print de
+  P26944151 ilegível em 390 px sem "Ampliar" (média; mesmo caso de P65a0e0b5).
 - H01.1 (03/12): P86995d55, P14d028f2, Peca4dcb4 em 390 e 1280 px, claro e escuro, letra errada marcada, 4 blocos e
   "outras erradas" abertos: sem rolagem lateral, sem erro no console. Achados: P14d028f2 e Peca4dcb4 (DADO, acima);
   P86995d55 `erradas.D/E` confusas (corrigidas, professor novo conferiu); caixa do print em 390 px (acima).
