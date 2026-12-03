@@ -349,7 +349,8 @@ def cmd_leigo(lote, so=None):
             t = lista.sub(lambda x: x.group(1) + re.sub(r'[A-E]', lambda y: mapa[y.group(0)], x.group(2)), t)
             for v in (final, alt_certa):
                 if v and len(v) >= 2 and re.search(r'\d', v) and v in t:
-                    t = t.replace(v, '???')
+                    # só o número inteiro: "140" não some dentro de "1 140 000" nem de "1,140"
+                    t = re.sub(r'(?<![\d.,])(?<!\d )' + re.escape(v) + r'(?![.,]?\d)(?! \d)', '???', t)
             return t
         passos = []
         for p in r.get('passos') or []:
