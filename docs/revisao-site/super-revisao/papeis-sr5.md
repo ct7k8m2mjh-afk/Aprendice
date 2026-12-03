@@ -34,7 +34,7 @@ matéria; tudo vem da resolução. Use só Read e Write; não leia nenhum outro 
 vem na mensagem.
 1. Abra `L.leigo<t>-resolucao.json` (a correção como o site mostra, com a letra certa e o valor final escondidos; nos
    passos, as letras das alternativas viram símbolos [α], [β]...: descubra pelo conteúdo a que alternativa cada um se
-   refere) e estude cada resolução.
+   refere; os símbolos são parte do teste: "não sei qual letra é o símbolo" não é falha) e estude cada resolução.
 2. Só depois abra `L.leigo<t>-questoes.json` (enunciado e alternativas; abra o `print`, caminho relativo à raiz, com
    Read, sempre que `ler_o_print` for true ou houver figura). Resolva usando SOMENTE a resolução daquela questão, passo
    a passo, dizendo em cada passo de que parte da resolução tirou aquilo.
