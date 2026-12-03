@@ -21,6 +21,7 @@ revisar; o PROFESSOR e o PROFESSOR NOVO conferem o modelo. Para citar uma letra 
 "A alternativa A diz..." (nunca "A A diz..."; regra da revisão funcional de 02/12).
 Passos curtos, um assunto por passo (coordenação, 03/12: no computador a correção passa a aparecer em partes, com
 "Próxima" no painel da direita e sem rolagem; passo longo não cabe).
+Palavra da base da letra certa nunca fica só na nota do último passo: ela vai num passo anterior (lote 35 de P01.2).
 
 ## PROFESSOR (lote de até 15 questões)
 Você é professor experiente da matéria, de cursinho de ponta. Leia antes `.claude/skills/resolucao-exercicios/SKILL.md`
