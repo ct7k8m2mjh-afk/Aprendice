@@ -352,6 +352,11 @@ def cmd_leigo(lote, so=None):
                     # só o número inteiro: "140" não some dentro de "1 140 000" nem de "1,140"
                     t = re.sub(r'(?<![\d.,])(?<!\d )' + re.escape(v) + r'(?![.,]?\d)(?! \d)', '???', t)
             return t
+        def tira_txt(t):
+            # faz, porque e pegadinha: se a questão não usa letras como rótulo, toda letra A–E solta é alternativa
+            # ("Só C pesa 9b", "C cai", "A: 5 × 4²"); vira o símbolo
+            t = tira(t)
+            return t if rotulo else troca(t)
         passos = []
         for p in r.get('passos') or []:
             if p.get('tipo') == 'concluir':
@@ -367,11 +372,11 @@ def cmd_leigo(lote, so=None):
                     conta = resto + '→ ???'
                 else:
                     conta = '???'
-                passos.append({'faz': tira(p.get('faz')), 'conta': conta, 'porque': tira(p.get('porque'))})
+                passos.append({'faz': tira_txt(p.get('faz')), 'conta': conta, 'porque': tira_txt(p.get('porque'))})
             else:
-                passos.append({k: tira(p.get(k)) for k in ('faz', 'conta', 'porque') if p.get(k)})
+                passos.append({k: (tira if k == 'conta' else tira_txt)(p.get(k)) for k in ('faz', 'conta', 'porque') if p.get(k)})
         # as explicações das erradas ficam de fora: costumam citar o valor certo ("4% acima") e entregariam a resposta
-        out.append({'id': qid, 'passos': passos, 'pegadinha': tira(r.get('armadilha'))})
+        out.append({'id': qid, 'passos': passos, 'pegadinha': tira_txt(r.get('armadilha'))})
     n = 1
     while so and os.path.exists(os.path.join(TRAB, f'{lote}.leigo{n}.json')):
         n += 1
