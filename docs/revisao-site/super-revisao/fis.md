@@ -15,8 +15,18 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 
 | Conteúdo | Questões | Achados | Corrigidos | Questões corrigidas | Leigo: acertou de primeira | Gabarito checado |
 |---|---|---|---|---|---|---|
+| F01.1 | 24 | 96 | 91 | 24 | 0 de 24 (1ª); 2ª: 20 de 24; 3ª: todas, com 1 leigo-limite (P535af24c, tabela do SI) | 0 suspeito |
+| F01.2 | 7 | 42 | 41 | 7 | 0 de 7 (1ª); 2ª: 4 de 7; 3ª: 6 de 7 + P9ead74d0 leigo-limite (radiano) | 1 checado (Pdf9f53fa, confirmado) |
+| F01.3 | 29 | 119 | 110 | 29 | 6 de 29 (1ª); 2ª: 15 de 29; 3ª: todas, com leigo-limite de matemática do fundamental (potência, raiz) | P3ec4878b (avaliar anulação); P1ddb7e9d (preliminar, confere) |
 
 ## Para a coordenação
+
+- **"÷" nas resoluções de Física:** 247 questões da matéria ainda escrevem divisão com "÷" no que o aluno vê (passos,
+  resposta, pegadinha, erradas), contra a regra da fração empilhada. Os professores trocam lote a lote (F01.1 a F01.3
+  já sem nenhum). Proposta, como a da SR-1 em Matemática: aviso `divisao` no `checa.py` e correção em massa.
+- **Agentes `haiku` tentando ferramentas proibidas:** três alunos leigos tentaram `send_message` ou `archive_session`
+  mesmo com a regra na instrução; todas negadas pelo classificador, nada enviado nem arquivado. As instruções agora
+  dizem "nenhuma ferramenta além de Read e Write".
 
 - **Avaliar anulação** P3ec4878b (UNIRG 2021, F01.3, robô; oficial D): o texto diz que o robô "girou 150° no sentido
   anti-horário"; ao pé da letra o ângulo entre os deslocamentos é 150° e o deslocamento dá cerca de 2,05 m, a IV fica
@@ -25,5 +35,16 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   incoerência. Sem gabarito publicado à vista (unirg.edu.br bloqueado nesta sessão). A resolução ficou com o oficial e
   explica a leitura da banca.
 
-## CONTINUAR DE: F01.1 (lotes 1 e 2 no professor e no aluno leigo)
+## Tela
+- F01.1 (P36142ab8, P3cf125ad, Pfd2cd77e; 390 e 1280 px, claro e escuro): animação até o fim, frações empilhadas, sem
+  rolagem lateral nem erro de console; lista do conteúdo confere (10 básicas + 14 intermediárias). Só baixas: em
+  P3cf125ad o passo 1 traz uma citação longa como conta (letra à mão misturada com fonte normal) e a nota repete o texto
+  (motor, já listado pela SR-1); a tirinha em print fica ilegível em 390 px sem "Ampliar" (o botão funciona).
+
+## Ferramenta
+- `sr.py leigo` (03/12): as letras também vazavam em listas antes de ":" ("A e B: … | C: … | E: …"); corrigido junto
+  com as correções da SR-5 e SR-6. Refeitos os leigos das questões que tinham letra à vista: P3cf125ad (passou) e
+  Pea99d824.
+
+## CONTINUAR DE: F01.4 (4 lotes; lotes 1 e 2 no professor e no aluno leigo). Tela de F01.2 e F01.3 a fazer junto com F01.4.
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
