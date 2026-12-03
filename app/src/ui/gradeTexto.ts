@@ -156,6 +156,29 @@ function centra(f: HTMLElement) {
   guarda(f); guarda(prox); guarda(ant);
   ant.style.marginBottom = '0px';
   if (getComputedStyle(ant).display === 'block') ant.style.display = 'flow-root';
+  // o bloco de baixo pode ser só um invólucro cuja margem de cima se soma pelo maior com a do primeiro filho (tela do
+  // conteúdo: .pag-estreita > .migalhas, onde a margem que leva as migalhas à linha fica no filho). Aí mexer na margem do
+  // invólucro não move nada e a faixa ficava fora do meio (37 px acima, 56 abaixo). Passa a margem somada para o
+  // invólucro e zera a dos filhos: o desenho não muda, e o ajuste abaixo passa a valer.
+  let fim: HTMLElement = prox;
+  const cadeia: HTMLElement[] = [];
+  for (;;) {
+    const s = getComputedStyle(fim);
+    const filho = fim.firstElementChild as HTMLElement | null;
+    if (s.display !== 'block' || parseFloat(s.paddingTop) || parseFloat(s.borderTopWidth) || !filho) break;
+    const fs = getComputedStyle(filho);
+    if (fs.display === 'none' || fs.display === 'contents' || fs.display.startsWith('inline') || fs.position === 'absolute' || fs.position === 'fixed' || fs.float !== 'none') break;
+    cadeia.push(filho);
+    fim = filho;
+  }
+  if (cadeia.length) {
+    const margens = [prox, ...cadeia].map((e) => parseFloat(getComputedStyle(e).marginTop));
+    if (margens.every((v) => v >= 0)) {
+      const soma = Math.max(...margens);
+      for (const c of cadeia) { guarda(c); c.style.marginTop = '0px'; }
+      prox.style.marginTop = `${soma}px`;
+    }
+  }
   // a fila dos cartões, sem o levantar de um cartão sob o mouse (transform): a caixa de conteúdo do rolo
   const rolo = f.querySelector<HTMLElement>('.ft-rolo');
   if (!rolo) return;

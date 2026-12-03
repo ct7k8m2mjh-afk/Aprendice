@@ -1,6 +1,6 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
-import { CATALOGO, PROVAS_EM_PREPARO, provaPorId } from '../dados/provas';
+import { CATALOGO, provaPorId } from '../dados/provas';
 import { useIndiceProvas, type IndiceProva } from '../dados/provasCompletas';
 import { atualiza, useEstado } from '../estado/loja';
 import { chaveAndamento, emAndamento, retomaSimulado } from '../logica/simuladosAndamento';
@@ -164,14 +164,6 @@ export function Simulados() {
           o aluno está. O h1 fica só para leitores de tela */}
       <h1 className="sr">Simulados</h1>
 
-      {/* simulados começados e não entregues (dono, 27/11/2026, "forma 1"): no alto, antes das abas; some quando não há */}
-      {andamento.length > 0 && (
-        <section className="sim-andamento" aria-labelledby="sim-and">
-          <h2 id="sim-and" className="sec-tit">Em andamento <small className="fraco num">{andamento.length}</small></h2>
-          {andamento.map((x) => <LinhaAndamento key={chaveAndamento(x)} s={x} />)}
-        </section>
-      )}
-
       <div className="abas sm2-abas" role="group" aria-label="Seções dos simulados">
         <button aria-pressed={aba === 'prova'} onClick={() => setQs({}, { replace: true })}>Provas <small>{lista.length}</small></button>
         <button aria-pressed={aba === 'conteudo'} onClick={() => setQs({ aba: 'conteudo' }, { replace: true })}>Por conteúdo</button>
@@ -232,9 +224,9 @@ export function Simulados() {
               <p>Verifique sua conexão e recarregue a página.</p>
             </div>
           )}
-          {/* "Em preparação" virou uma linha discreta no pé (dono, 03/12/2026) */}
+          {/* "Em preparação" saiu (dono, 03/12/2026: "esta info não precisa"); fica só o link para todas as faculdades */}
           <p className="sm2-pe">
-            <span>Em preparação: {PROVAS_EM_PREPARO.map((p, i) => <span key={p.titulo}>{i > 0 && ' · '}<Link to={`/provas/${p.catalogoId}`} title={p.motivo}>{provaPorId(p.catalogoId)?.sigla || p.titulo.split(' ')[0]}</Link></span>)}</span>
+            <span />
             <Link to="/provas">Todas as {CATALOGO.length} faculdades</Link>
           </p>
         </>
@@ -255,6 +247,14 @@ export function Simulados() {
             ))}
           </div>
         ) : <div className="vazio"><h3>Nenhum simulado entregue ainda</h3><p>Ao entregar um simulado, o resultado aparece aqui, com o desempenho por matéria.</p></div>
+      )}
+      {/* simulados começados e não entregues: embaixo das provas, como o último bloco da tela (dono, 03/12/2026;
+          antes ficava no alto, antes das abas); some quando não há */}
+      {andamento.length > 0 && (
+        <section className="sim-andamento sim-andamento-pe" aria-labelledby="sim-and">
+          <h2 id="sim-and" className="sec-tit">Em andamento <small className="fraco num">{andamento.length}</small></h2>
+          {andamento.map((x) => <LinhaAndamento key={chaveAndamento(x)} s={x} />)}
+        </section>
       )}
     </div>
   );

@@ -27,7 +27,8 @@ import sys
 from decimal import Decimal, InvalidOperation
 
 NUM = r'\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?'
-EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-➿\U0001F000-\U0001F2FF]')
+# ✓ e ✗ (U+2713, U+2717) marcam conta certa e errada no modelo aprovado pelo dono: não são emoji (SR-3, 02/12)
+EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-✒✔-✖✘-➿\U0001F000-\U0001F2FF]')
 OCULTO = re.compile(r'\b(ver|veja|vide|confira|consulte)\s+(o|a|no|na)?\s*(alerta|checagem|essencial|antes|pista)\b', re.I)
 
 

@@ -1,6 +1,6 @@
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { anteriorE, marcaRespondida, respostaDaVisita } from '../logica/historico';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
 import { useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
@@ -36,6 +36,36 @@ export function alternaMarcada(m: MateriaId, id: string) {
 }
 
 /** Responde a uma questão: escolha, pista, confirmação e resolução. Usada no conteúdo (evolução ou um nível) e na revisão. */
+/** Questão em duas colunas (computador): a tela inteira é da questão e da resolução, sem rolagem da página (dono,
+ *  02/12/2026). Lido da grade já desenhada, porque as colunas dependem do menu aberto ou fechado, não só da largura. */
+function useGradeDupla(): boolean {
+  const [dupla, setDupla] = useState(false);
+  const obs = useRef<{ el: Element; ro: ResizeObserver } | null>(null);
+  useLayoutEffect(() => {
+    const ve = () => {
+      const g = document.querySelector('.questao-tela .q-grade');
+      setDupla(!!g && getComputedStyle(g).gridTemplateColumns.trim().split(/\s+/).length > 1);
+    };
+    ve();
+    const g = document.querySelector('.questao-tela .q-grade');
+    if (g && obs.current?.el !== g && typeof ResizeObserver !== 'undefined') {
+      obs.current?.ro.disconnect();
+      const ro = new ResizeObserver(ve);
+      ro.observe(g);
+      obs.current = { el: g, ro };
+    }
+  });
+  useEffect(() => {
+    const ve = () => {
+      const g = document.querySelector('.questao-tela .q-grade');
+      setDupla(!!g && getComputedStyle(g).gridTemplateColumns.trim().split(/\s+/).length > 1);
+    };
+    window.addEventListener('resize', ve);
+    return () => { window.removeEventListener('resize', ve); obs.current?.ro.disconnect(); obs.current = null; };
+  }, []);
+  return dupla;
+}
+
 export function QuestaoTela() {
   const { m, id } = useParams() as { m: MateriaId; id: string };
   const [qs] = useSearchParams();
@@ -59,6 +89,7 @@ export function QuestaoTela() {
   const [pista, setPista] = useState(false);
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
   const [aba, setAba] = useState<AbaPainel>('res');
+  const dupla = useGradeDupla();
   const crono = useCronometro(!revelado, id);
   // tempo total da sessão (barra da questão): soma das questões já feitas nesta tela + a atual
   const acum = useRef(0);
@@ -180,13 +211,13 @@ export function QuestaoTela() {
   const altTexto = !!q.transcricao || !urlPrint(m, q.id);
 
   return (
-    <div className={`questao-tela m-${m}`}>
+    <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '')}>
       <div className="q-barra">
         <button className="q-volta" onClick={volta} aria-label="Voltar" title="Voltar (Esc)"><Icone nome="esquerda" /><span>Voltar</span></button>
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
           <span className="n">{ctx === 'revisao' ? 'Revisão' : nomeMat}</span>
-          <span className="t num"><b>{cap(mod?.nome || sub?.nome || '')}</b>{nv ? ` · ${nomeNivel(nv)}` : ctx !== 'revisao' ? ` · ${nomeNivel(nivelDe(q.dif))}` : ''} · <b>{pos + 1}</b> de {fila.length}</span>
+          <TopoTexto nome={cap(mod?.nome || sub?.nome || '')} nivel={nv ? nomeNivel(nv) : ctx !== 'revisao' ? nomeNivel(nivelDe(q.dif)) : ''} n={pos + 1} de={fila.length} />
           <span className="p" aria-hidden><i style={{ width: `${fila.length ? ((pos + 1) / fila.length) * 100 : 0}%` }} /></span>
         </div>
         <span className="q-ajuda" role="img" tabIndex={0} title={TECLAS} aria-label={TECLAS}><Icone nome="teclado" /></span>
@@ -234,7 +265,11 @@ export function QuestaoTela() {
             <AbasPainel aba={aba} aoMudar={setAba} sem={ehQuestaoAprendice(q) ? ['fon'] : undefined} />
             <div className="q-lado-corpo" id="q-lado-corpo">
               {aba === 'res' && (revelado ? (
-                <>
+                dupla ? (
+                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{
+                    fim: <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>,
+                  }} />
+                ) : <>
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} />
                   <div className="q-lado-fim">
                     {ant ? <button className="btn sec" onClick={() => vaiPara(ant)}><Icone nome="esquerda" /> Anterior</button> : <span />}
@@ -257,7 +292,7 @@ export function QuestaoTela() {
                 </div>
               )}
               {aba === 'fon' && <FonteQuestao q={q} />}
-              {relacionados.length > 0 && (
+              {relacionados.length > 0 && !(dupla && aba === 'res' && revelado) && (
                 <nav className="q-rel" aria-label="Conteúdos relacionados">
                   <h3>Conteúdos relacionados</h3>
                   <div className="q-rel-g">
@@ -272,6 +307,41 @@ export function QuestaoTela() {
         </div>
       )}
     </div>
+  );
+}
+
+/** Texto do topo da questão: "conteúdo · nível · 15 de 44", em partes (03/12/2026). No computador corre como um texto só;
+ *  o ponto fica sempre junto do nome e o contador nunca se parte. No celular (estilo/sistema.css, até 700 px) nível e
+ *  contador formam um bloco que fica ao lado do fim do nome quando cabe e desce inteiro quando não cabe; se nem assim o
+ *  texto couber nas três linhas da barra (celular estreito, nome longo), o nome ganha reticências (`data-aperto`: duas
+ *  linhas, depois uma), nunca o número. */
+function TopoTexto({ nome, nivel, n, de }: { nome: string; nivel: string; n?: number; de: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const cel = matchMedia('(max-width: 700px)');
+    const mede = () => {
+      el.removeAttribute('data-aperto');
+      if (!cel.matches) return;
+      const lh = parseFloat(getComputedStyle(el).lineHeight) || 16;
+      const sobra = () => el.scrollHeight > el.clientHeight + 1 || el.getBoundingClientRect().height > 3 * lh + 1;
+      for (const v of ['2', '1']) { if (!sobra()) break; el.setAttribute('data-aperto', v); }
+    };
+    mede();
+    const ro = new ResizeObserver(mede);
+    if (el.parentElement) ro.observe(el.parentElement);
+    cel.addEventListener('change', mede);
+    document.fonts?.ready.then(mede);
+    return () => { ro.disconnect(); cel.removeEventListener('change', mede); };
+  }, [nome, nivel, n, de]);
+  return (
+    <span ref={ref} className="t num t-partes">
+      <b className="t-nome">{nome}</b><span className="t-sep">{'\u00a0·'}</span>{' '}
+      <span className="t-meta">
+        {n != null ? <>{nivel && <span className="t-nivel">{nivel}{'\u00a0· '}</span>}<span className="t-cont"><b>{n}</b> de {de}</span></> : <span className="t-nivel">{nivel}</span>}
+      </span>
+    </span>
   );
 }
 
@@ -302,7 +372,7 @@ function QuestaoIndisponivel({ m, q, mc, mod, sub, ctx, aoVoltar, etq }: { m: Ma
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
           <span className="n">{nomeMat}</span>
-          <span className="t num"><b>{cap(mod?.nome || sub?.nome || '')}</b> · {nomeNivel(nivelDe(q.dif))}{pos >= 0 && <> · <b>{pos + 1}</b> de {lista.length}</>}</span>
+          <TopoTexto nome={cap(mod?.nome || sub?.nome || '')} nivel={nomeNivel(nivelDe(q.dif))} n={pos >= 0 ? pos + 1 : undefined} de={lista.length} />
           {pos >= 0 && <span className="p" aria-hidden><i style={{ width: `${((pos + 1) / lista.length) * 100}%` }} /></span>}
         </div>
         <BotaoTelaCheia />

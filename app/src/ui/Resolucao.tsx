@@ -1,5 +1,6 @@
 import { avisoGabarito, type Letra, type Questao, type Resolucao } from '../dados/tipos';
-import type { ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Paginas, type Peca } from './Paginas';
 import { Icone } from './Icone';
 import { MATERIAS_ANIMADAS } from '../dados/revisao';
 import { ResolucaoAnimada } from './ResolucaoAnimada';
@@ -74,6 +75,50 @@ function ResolucaoTexto({ r, materia }: { r: Resolucao; materia?: string }) {
   );
 }
 
+/** Resolução em texto cortada em peças, um passo por peça (correção em partes do computador): a numeração continua
+ *  de uma peça para a outra e o título vai com o 1º passo. */
+function pecasTexto(r: Resolucao, materia?: string): Peca[] {
+  const passos = (r.passos || []).filter((p) => p.faz || p.conta || p.porque);
+  const trilha = materia === 'por';
+  return passos.map((p, i) => ({
+    id: `passo-${i}`,
+    junto: i > 0,
+    no: (
+      <div className="cor-bloco cor-texto">
+        {i === 0 && <h3 className="cor-tit">{trilha ? `Refaça a questão em ${passos.length} passos` : 'Resolução'}</h3>}
+        {trilha ? (
+          <ol className="cor-trilha" style={{ counterReset: `passo ${i}` }}>
+            <li className={i === passos.length - 1 ? 'ultimo' : undefined}>
+              {p.faz && <p className="cor-trilha-faz">{comFracoes(textoCorrecao(p.faz), false, true)}</p>}
+              {p.conta && (
+                <div className="cor-prova">
+                  {p.onde && <span className="cor-prova-onde">{p.onde}</span>}
+                  <Trecho conta={p.conta} materia={materia} />
+                </div>
+              )}
+              {p.porque && <p className="cor-expl">{txt(p.porque)}</p>}
+              {!!p.notas?.length && (
+                <div className="cor-nota" role="note">
+                  <span className="cor-nota-i" aria-hidden="true">i</span>
+                  <div>{p.notas.map(([t, e], k) => <p key={k}><b>{t}:</b> {txt(e)}</p>)}</div>
+                </div>
+              )}
+            </li>
+          </ol>
+        ) : (
+          <ol className="cor-passos" start={i + 1}>
+            <li>
+              {p.faz && <p className="cor-expl"><b>{comFracoes(textoCorrecao(p.faz), false, true)}</b></p>}
+              {p.conta && <Trecho conta={p.conta} materia={materia} />}
+              {p.porque && <p className="cor-expl">{txt(p.porque)}</p>}
+            </li>
+          </ol>
+        )}
+      </div>
+    ),
+  }));
+}
+
 /** O trecho do passo (revisão de 20/11, N3): os itens separados nos dados por " | " (ou em lista com ";") ficam um por
  *  linha, como na resolução animada; o separador nunca aparece cru. */
 function Trecho({ conta, materia }: { conta: string; materia?: string }) {
@@ -82,7 +127,10 @@ function Trecho({ conta, materia }: { conta: string; materia?: string }) {
   return <ul className="cor-expl cor-trecho cor-itens">{itens.map((x, k) => <li key={k}>{txt(x)}</li>)}</ul>;
 }
 
-export function ResolucaoView({ q, r, marcada, materia, origem }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
+export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Questao; r: Resolucao | null | undefined; marcada: Letra | null;
+  /** computador, painel ao lado (dono, 02/12/2026): a correção em partes, sem rolagem, com "Anterior" e "Próxima";
+   *  `fim` é o botão da próxima questão (na última parte) e `inicio` o da anterior (na primeira) */
+  partes?: { fim: ReactNode; inicio?: ReactNode };
   /** matéria quando a questão não tem código de conteúdo (Questão Aprendice da revisão essencial) */ materia?: string;
   /** linha de origem no cabeçalho no lugar da do gabarito e da prova (Questão Aprendice) */ origem?: ReactNode;
   /** sem efeito desde 02/12/2026: a correção não tem mais rodapé de fonte (a linha da fonte fica embaixo da questão) */ semFonte?: boolean }) {
@@ -93,9 +141,62 @@ export function ResolucaoView({ q, r, marcada, materia, origem }: { q: Questao; 
   // as outras alternativas erradas (a marcada já foi explicada no bloco 1)
   const outras = (Object.entries(r?.erradas || {}) as [Letra, string][])
     .filter(([l, t]) => t && l !== q.gab && !(erradaTxt && l === marcada)).sort(([a], [b]) => a.localeCompare(b));
+  // "Por que as outras" na correção em partes: aberto, cada letra vira uma peça (a lista continua na parte seguinte
+  // se não couber, em vez de rolar)
+  const [abertas, setAbertas] = useState(false);
+  useEffect(() => setAbertas(false), [q.id, marcada]);
+  const animada = ANIMADAS.has(mat || '');
+  const temPassos = !!r && ((r.passos && r.passos.length > 0) || (r.quadro && r.quadro.length > 0));
+  const blErrei = erradaTxt && (
+    <div className="cor-bloco cor-errei">
+      <h3 className="cor-tit">Por que eu errei</h3>
+      <p className="cor-expl">{txt(erradaTxt)}</p>
+    </div>
+  );
+  const blResposta = r && (r.resposta || r.armadilha) && (
+    <div className="cor-bloco cor-resposta">
+      <h3 className="cor-tit">Resposta correta</h3>
+      {r.resposta && <p className="cor-resp">{txt(r.resposta)}</p>}
+      {r.armadilha && (
+        <div className="cor-pegadinha">
+          <b>A pegadinha</b>
+          <p className="cor-expl">{txt(r.armadilha)}</p>
+        </div>
+      )}
+    </div>
+  );
+  const blOutras = outras.length > 0 && (
+    <details className="cor-outras">
+      <summary>Por que as outras estão erradas</summary>
+      <ul>{outras.map(([l, t]) => <li key={l}><b>{l}</b><span className="cor-expl">{txt(t)}</span></li>)}</ul>
+    </details>
+  );
+  const pecas = useMemo<Peca[]>(() => {
+    if (!partes) return [];
+    const l: Peca[] = [];
+    if (!r) l.push({ id: 'sem', no: <p className="miolo">A resolução comentada desta questão está em revisão pela banca do Aprendice. O gabarito acima já está confirmado.</p> });
+    if (blErrei) l.push({ id: 'errei', no: blErrei });
+    if (blResposta) l.push({ id: 'resposta', no: blResposta });
+    if (r && temPassos) {
+      if (animada) l.push({ id: 'animada', cheia: true, no: <ResolucaoAnimada r={r} materia={mat} encaixada /> });
+      else l.push(...pecasTexto(r, mat));
+    }
+    if (outras.length) {
+      const item = ([lt, t]: [Letra, string]) => <li key={lt}><b>{lt}</b><span className="cor-expl">{txt(t)}</span></li>;
+      l.push({ id: 'outras', no: (
+        <details className="cor-outras" open={abertas} onToggle={(e) => setAbertas((e.currentTarget as HTMLDetailsElement).open)}>
+          <summary>Por que as outras estão erradas</summary>
+          {abertas && <ul>{item(outras[0])}</ul>}
+        </details>
+      ) });
+      if (abertas) outras.slice(1).forEach((o) => l.push({ id: `outras-${o[0]}`, junto: true, no: <div className="cor-outras cont"><ul>{item(o)}</ul></div> }));
+    }
+    return l;
+  }, [q.id, r, marcada, mat, !!partes, abertas]); // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
     <MateriaDoTexto.Provider value={mat}>
-    <section className={'resolucao' + (acertou ? ' ok' : marcada ? ' err' : '')} aria-labelledby="res-tit">
+    <section className={'resolucao' + (acertou ? ' ok' : marcada ? ' err' : '') + (partes ? ' em-partes' : '')} aria-labelledby="res-tit">
       <header className="res-cab">
         <span className={'res-selo ' + (acertou ? 'ok' : marcada ? 'err' : '')}>
           <Icone nome={acertou ? 'check' : marcada ? 'fechar' : 'info'} tam={18} />
@@ -108,40 +209,17 @@ export function ResolucaoView({ q, r, marcada, materia, origem }: { q: Questao; 
         </div>
       </header>
 
-      {!r && <p className="miolo">A resolução comentada desta questão está em revisão pela banca do Aprendice. O gabarito acima já está confirmado.</p>}
-      {r && (
+      {partes ? <Paginas pecas={pecas} fim={partes.fim} inicio={partes.inicio} chave={q.id + (marcada || '')} /> : (
         <>
+          {!r && <p className="miolo">A resolução comentada desta questão está em revisão pela banca do Aprendice. O gabarito acima já está confirmado.</p>}
           {/* 1. Por que eu errei: o que faltou no raciocínio de quem marcou esta letra (só quando errou) */}
-          {erradaTxt && (
-            <div className="cor-bloco cor-errei">
-              <h3 className="cor-tit">Por que eu errei</h3>
-              <p className="cor-expl">{txt(erradaTxt)}</p>
-            </div>
-          )}
+          {blErrei}
           {/* 2. Resposta correta + a pegadinha */}
-          {(r.resposta || r.armadilha) && (
-            <div className="cor-bloco cor-resposta">
-              <h3 className="cor-tit">Resposta correta</h3>
-              {r.resposta && <p className="cor-resp">{txt(r.resposta)}</p>}
-              {r.armadilha && (
-                <div className="cor-pegadinha">
-                  <b>A pegadinha</b>
-                  <p className="cor-expl">{txt(r.armadilha)}</p>
-                </div>
-              )}
-            </div>
-          )}
+          {blResposta}
           {/* 3. Resolução animada (um motor só para todas: logica/motorConta.ts) */}
-          {((r.passos && r.passos.length > 0) || (r.quadro && r.quadro.length > 0)) && (ANIMADAS.has(mat || '')
-            ? <ResolucaoAnimada r={r} materia={mat} />
-            : <ResolucaoTexto r={r} materia={mat} />)}
+          {r && temPassos && (animada ? <ResolucaoAnimada r={r} materia={mat} /> : <ResolucaoTexto r={r} materia={mat} />)}
           {/* 4. Por que as outras estão erradas: fechado, abre ao clicar */}
-          {outras.length > 0 && (
-            <details className="cor-outras">
-              <summary>Por que as outras estão erradas</summary>
-              <ul>{outras.map(([l, t]) => <li key={l}><b>{l}</b><span className="cor-expl">{txt(t)}</span></li>)}</ul>
-            </details>
-          )}
+          {r && blOutras}
         </>
       )}
     </section>

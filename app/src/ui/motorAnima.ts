@@ -63,7 +63,8 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
   // tudo é medido ANTES de qualquer animação (o layout é o final e não muda: só transform/opacity mexem)
   const elDe = (r: Ref): HTMLElement | null => {
     const t = folha.querySelector<HTMLElement>(`[data-l="${r.l}"] [data-i="${r.i}"]`);
-    if (!t) return null;
+    // termo de um passo fora da página (resolução em partes, painel do computador): não há de onde voar; é escrito
+    if (!t || !t.getClientRects().length) return null;
     if (!r.p) return t;
     const parte = t.querySelector<HTMLElement>(`:scope > [data-p="${r.p}"]`) || t;
     if (r.s == null) return parte;
@@ -207,17 +208,18 @@ export function animaPasso(passoEl: HTMLElement, folha: HTMLElement, rt: Roteiro
       for (const x of alvos) {
         const el = porI.get(x)!;
         const inteiro = p.entradas[`${x}`];
-        if (inteiro) { medidas.push(mede(el, inteiro)); continue; }
+        if (inteiro) { const mm = mede(el, inteiro); if (mm.de.length) medidas.push(mm); else novos.push(el); continue; }
         if (!el.classList.contains('frac')) { novos.push(el); continue; }
         // fração: o numerador e o denominador (e os termos de dentro) podem vir de lugares diferentes
         let algum = false;
         for (const parte of el.querySelectorAll<HTMLElement>(':scope > [data-p]')) {
           const pp = parte.dataset.p;
           const e = p.entradas[`${x}:${pp}`];
-          if (e) { medidas.push(mede(parte, e)); algum = true; continue; }
+          if (e) { const mm = mede(parte, e); if (mm.de.length) { medidas.push(mm); algum = true; } else novos.push(parte); continue; }
           for (const sub of parte.querySelectorAll<HTMLElement>(':scope > [data-s]')) {
             const es = p.entradas[`${x}:${pp}:${sub.dataset.s}`];
-            if (es) { medidas.push(mede(sub, es)); algum = true; } else novos.push(sub);
+            const mm = es && mede(sub, es);
+            if (mm && mm.de.length) { medidas.push(mm); algum = true; } else novos.push(sub);
           }
         }
         if (algum) {
