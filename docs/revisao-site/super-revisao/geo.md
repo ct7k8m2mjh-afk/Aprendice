@@ -15,7 +15,7 @@ por conteúdo.
 Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresponde 88, campo-oculto 7, erradas 3,
 conta 1 (corrigidos lote a lote).
 
-CONTINUAR DE: G01.7 (lote 1 no corretor, lote 2 no leigo/2º professor); G01.1 a G01.6 feitos; críticos de tela feitos até G01.3 (falta G01.4–G01.7).
+CONTINUAR DE: G02.2 (lote 1); G01.1 a G02.1 feitos; críticos de tela feitos até G01.3 (falta G01.4–G02.1).
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -26,6 +26,8 @@ CONTINUAR DE: G01.7 (lote 1 no corretor, lote 2 no leigo/2º professor); G01.1 a
 | G01.4 | 35 | 3 | 93 | 2/22/35 | — | 26 / 8 (+1 leigo-limite: P2132b9f0, máscara do teste) |
 | G01.5 | 6 | 1 | 23 | 1/14/14 | — | 2 / 1 (+3 leigo-limite após 4 tentativas) |
 | G01.6 | 50 | 4 | 131 | 1/31/78 | — | 37 / 12 (+1 leigo-limite por dado de atlas: P4b9220af) |
+| G01.7 | 28 | 2 | 87 | 0/18/36 | — | 21 / 5 (+2 leigo-limite: P15b9f110 leitura da banca; P471370ae, sonnet acerta, haiku pede ponto novo a cada rodada) |
+| G02.1 | 17 | 2 | 37 | 0/12/19 | — | 13 / 2 (+2 leigo-limite, alternativa certa imprecisa: P7c3d1af6 "acima de 6 000 ºC"; Pca41f424 litosfera sem o topo do manto) |
 
 ## Gabaritos para a coordenação
 
