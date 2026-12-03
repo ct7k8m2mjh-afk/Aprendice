@@ -23,15 +23,19 @@
      [
       "m",
       "massa de cada fragmento"
+     ],
+     [
+      "γ",
+      "fator de Lorentz, 1/√(1 − v²/c²): cresce com a velocidade"
      ]
     ]
    },
    "pista": "Com p total nulo e massas iguais, como devem ser as velocidades?",
    "passos": [
     {
-     "faz": "Conservação",
+     "faz": "Escreva a conservação do momento",
      "conta": "γ1·m·v1 + γ2·m·v2 = 0",
-     "porque": "p inicial nulo.",
+     "porque": "O enunciado diz que a conservação da quantidade de movimento continua válida, com a expressão modificada: p = γ·m·v, em que γ = 1/√(1 − v²/c²) (fator de Lorentz) vale 1 parado e cresce com a velocidade. Antes p era nulo, então a soma depois também é.",
      "tipo": "localizar"
     },
     {
@@ -41,9 +45,9 @@
      "tipo": "calcular"
     },
     {
-     "faz": "Como γ cresce com |v|",
-     "conta": "|v1| = |v2| e sentidos opostos",
-     "porque": "Só assim os produtos são iguais em módulo.",
+     "faz": "Compare os módulos",
+     "conta": "γ1·|v1| = γ2·|v2| | |v1| = |v2| e sentidos opostos",
+     "porque": "γ·|v| só cresce quando |v| cresce: velocidades diferentes dariam produtos diferentes. Para os produtos serem iguais, os módulos são iguais; o sinal de menos diz que os sentidos são opostos.",
      "tipo": "comparar"
     },
     {
@@ -58,7 +62,7 @@
    "erradas": {
     "A": "Não confere: com velocidades iguais, a quantidade de movimento total seria 2γ·m·v, não nula.",
     "C": "Não confere: −2v daria quantidade de movimento maior para o segundo fragmento; a soma não seria nula.",
-    "D": "Sai de pôr o fator γ na velocidade em vez de na quantidade de movimento; mas γ·m·v vale para os dois fragmentos e se cancela.",
+    "D": "D é −v/√(1 − v²/c²) = −γ·v: sai de pôr o fator γ na velocidade do segundo fragmento; mas γ aparece no momento dos dois e, com massas e velocidades iguais em módulo, se cancela.",
     "E": "Não confere: se a outra ficasse parada, sobraria a quantidade de movimento do primeiro fragmento."
    },
    "armadilha": "Pôr o fator γ na velocidade do segundo fragmento.",
@@ -103,7 +107,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0043"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P831283f0": {
   "n": "9",
@@ -237,36 +244,36 @@
    "antes": {
     "texto": "Pelo segundo postulado, a luz no vácuo tem velocidade c para qualquer observador inercial. Quem \"persegue\" o fóton a 0,7c não o vê a 0,3c: a soma relativística de velocidades devolve c.",
     "formulas": [
-     "u' = (u − v)/(1 − u·v/c²)"
+     "v' = (v − V)/(1 − v·V/c²)"
     ],
     "simbolos": [
      [
-      "u",
-      "c (fóton)"
+      "v",
+      "velocidade do fóton, c (enunciado)"
      ],
      [
-      "v",
-      "0,7c (referencial)"
+      "V",
+      "velocidade do referencial que persegue, 0,7c"
      ]
     ]
    },
-   "pista": "Use a composição relativística de velocidades com u = c.",
+   "pista": "Use a composição relativística de velocidades com v = c.",
    "passos": [
     {
-     "faz": "Fórmula",
-     "conta": "u' = (u − v)/(1 − u·v/c²)",
-     "porque": "Composição relativística.",
+     "faz": "Escreva a composição de velocidades",
+     "conta": "v' = (v − V)/(1 − v·V/c²)",
+     "porque": "Perto de c as velocidades não se subtraem como no dia a dia; esta fórmula da relatividade substitui a subtração simples. v = c é a do fóton (enunciado); V = 0,7c, a do referencial que persegue; v', a do fóton para esse referencial.",
      "tipo": "localizar"
     },
     {
      "faz": "Substitua",
-     "conta": "u' = (c − 0,7c)/(1 − 0,7) = 0,3c/0,3",
-     "porque": "u·v/c² = 0,7.",
+     "conta": "v' = (c − 0,7c)/(1 − 0,7) → v' = 0,3c/0,3",
+     "porque": "v·V/c² = c × 0,7c/c² = 0,7.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resultado",
-     "conta": "u' = c",
+     "faz": "Simplifique",
+     "conta": "v' = c",
      "porque": "0,3/0,3 = 1.",
      "tipo": "calcular"
     },
@@ -285,7 +292,7 @@
     "D": "Não confere: c² nem tem unidade de velocidade.",
     "E": "Não confere: √c nem tem unidade de velocidade."
    },
-   "armadilha": "Usar a subtração clássica de velocidades (c − 0,7c = 0,3c).",
+   "armadilha": "Achar que a luz fica mais lenta para quem a persegue (c − 0,7c = 0,3c) e marcar um valor menor que c, como c/2 (B): todo referencial inercial mede c.",
    "alerta": "",
    "essencial": {
     "pede": "A velocidade do fóton no outro referencial.",
@@ -300,20 +307,20 @@
    },
    {
     "nome": "Fórmula de composição",
-    "ideia": "Calcular com u = c."
+    "ideia": "Calcular com v = c."
    }
   ],
   "quadro": [
    {
-    "linha": "u' = (c − 0,7c)/(1 − 0,7)",
+    "linha": "v' = (c − 0,7c)/(1 − 0,7)",
     "nota": "composição"
    },
    {
-    "linha": "u' = 0,3c/0,3",
+    "linha": "v' = 0,3c/0,3",
     "nota": "conta"
    },
    {
-    "linha": "u' = c",
+    "linha": "v' = c",
     "nota": "alternativa C"
    }
   ],
@@ -327,7 +334,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0043"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9661cf21": {
   "n": "2",
