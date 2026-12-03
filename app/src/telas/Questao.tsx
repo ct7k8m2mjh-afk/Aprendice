@@ -151,8 +151,10 @@ export function QuestaoTela() {
     requestAnimationFrame(() => mostraPainel(true));
   };
   const volta = () => { if (anteriorE(voltarPara)) nav(-1); else nav(voltarPara); };
-  const vaiPara = (x?: Questao) => {
-    if (faltam === 1) nav('/', { replace: true }); // a sessão do dia acabou: volta ao Início, o resto fica na fila
+  const vaiPara = (x?: Questao, voltando = false) => {
+    // voltar à anterior não encerra a sessão do dia nem gasta uma vaga dela: devolve a vaga
+    if (voltando && x) nav(`/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}${seguir != null ? `&seguir=${encodeURIComponent(seguir)}${faltam ? `&n=${faltam + 1}` : ''}` : ''}`, { replace: true });
+    else if (faltam === 1) nav('/', { replace: true }); // a sessão do dia acabou: volta ao Início, o resto fica na fila
     else if (x) nav(`/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}${seguir != null ? `&seguir=${encodeURIComponent(seguir)}${nSeg}` : ''}`, { replace: true });
     else if (seguir != null) nav(`/revisao?seguir=${encodeURIComponent([...seguir.split(','), m].filter(Boolean).join(','))}${nSeg}`, { replace: true });
     else volta();
@@ -257,7 +259,7 @@ export function QuestaoTela() {
                 </>
               ) : (
                 <>
-                  {ant && <button className="q-ant" onClick={() => vaiPara(ant)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
+                  {ant && <button className="q-ant" onClick={() => vaiPara(ant, true)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
                   <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : seguir != null && faltam !== 1 ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
                 </>
               )}
@@ -276,7 +278,7 @@ export function QuestaoTela() {
                 ) : <>
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} />
                   <div className="q-lado-fim">
-                    {ant ? <button className="btn sec" onClick={() => vaiPara(ant)}><Icone nome="esquerda" /> Anterior</button> : <span />}
+                    {ant ? <button className="btn sec" onClick={() => vaiPara(ant, true)}><Icone nome="esquerda" /> Anterior</button> : <span />}
                     <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : seguir != null && faltam !== 1 ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
                   </div>
                 </>

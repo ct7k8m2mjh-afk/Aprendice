@@ -185,7 +185,8 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
   const seg = segPorQuestao(e.materias);
   const n = sessaoDeHoje(fila, seg);
   const max = Math.max(1, ...sem.map((x) => x.n));
-  const nomeDia = (x: { dia: number }, k: number) => (k === 0 ? 'Hoje' : SEMANA[new Date(x.dia).getDay()]);
+  // com sessão menor que a fila, a 1ª coluna é a fila inteira (o "hoje" é o número grande)
+  const nomeDia = (x: { dia: number }, k: number) => (k === 0 ? (n < fila ? 'Fila' : 'Hoje') : SEMANA[new Date(x.dia).getDay()]);
   return (
     <section className="in2-rev" aria-label="Revisão de hoje">
       <div className="in2-rev-num">
