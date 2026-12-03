@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: crítico de tela do B07 e B08 em diante (B07.6 feito; B07.5 feito; B07.4 feito; B07.3 feito; B07.2 feito; refação do leigo no B06 feita; (B07.1 feito; tema B06 inteiro feito; correção de tela da coordenação e vocabulário em massa aplicados em todo B06; críticos de tela B01–B05 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: crítico de tela do B07 (converte feito; falta subir o vite e rodar o crítico), B08.1 (correções aplicadas; professor novo parou no limite de uso: refazer a conferência e depois leigo t2 de P9196e17d, P71d6221b, P481db688, P09c95692), B08.2 (professor e leigo1 feitos; corretor parou no limite de uso: refazer) e B08.3 em diante (B07.6 feito; B07.5 feito; B07.4 feito; B07.3 feito; B07.2 feito; refação do leigo no B06 feita; (B07.1 feito; tema B06 inteiro feito; correção de tela da coordenação e vocabulário em massa aplicados em todo B06; críticos de tela B01–B05 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
