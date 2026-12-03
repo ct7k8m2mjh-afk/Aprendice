@@ -56,3 +56,25 @@ export function destaque(l: DesempenhoMateria[], minimo = 5): DesempenhoMateria 
   const base = l.some((x) => x.resolvidas >= minimo) ? l.filter((x) => x.resolvidas >= minimo) : l;
   return base.reduce<DesempenhoMateria | null>((a, x) => (!a || pct(x) > pct(a) || (pct(x) === pct(a) && x.resolvidas > a.resolvidas) ? x : a), null);
 }
+
+/** Questões sortidas de todas as matérias (botão do Início, pedido do dono em 03/12/2026): n questões reais, uma matéria
+ *  de cada vez em rodízio, sorteadas dentro de cada matéria, primeiro as que o aluno ainda não fez. `listas` traz as
+ *  questões de prática de cada matéria (já filtradas pela região); `feita(m, id)` diz se o aluno já respondeu. */
+export function questoesSortidas(
+  listas: { m: MateriaId; ids: string[] }[],
+  feita: (m: MateriaId, id: string) => boolean,
+  n = 20,
+  rnd: () => number = Math.random,
+): { m: MateriaId; id: string }[] {
+  const embaralha = (l: string[]) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const filas = embaralha(listas.map((_, i) => String(i))).map((k) => {
+    const { m, ids } = listas[Number(k)];
+    const unicos = [...new Set(ids)];
+    return { m, fila: [...embaralha(unicos.filter((id) => !feita(m, id))), ...embaralha(unicos.filter((id) => feita(m, id)))] };
+  }).filter((x) => x.fila.length);
+  const out: { m: MateriaId; id: string }[] = [];
+  while (out.length < n && filas.some((x) => x.fila.length)) {
+    for (const x of filas) { if (out.length >= n) break; const id = x.fila.shift(); if (id) out.push({ m: x.m, id }); }
+  }
+  return out;
+}

@@ -86,3 +86,5 @@ Tudo o que o dono envia (texto, imagem, prancha) tem uso e fica registrado com d
 - **Teste da fábrica pela API:** o dono não vai fazer.
 - **Página de aprovação (02/12/2026):** "porque não está organizado no artefato? faça disso uma regra." Toda proposta visual, amostra ou opção vai na página de aprovação (https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua): uma por vez, antes (no ar) e depois, claro, escuro e celular, Sim/Não e comentário; nada de prints soltos na conversa. Regra no `CLAUDE.md` (Trabalho autônomo).
 - **Só computador por enquanto (02/12/2026):** "Eu quero trabalhar apenas no visual do site em PC agora. Celular é só quando eu falar." Propostas, prints e conferências visuais só no computador (claro e escuro) até o dono pedir o celular.
+- **Textos do site curtos (03/12/2026):** "você precisa mudar a forma como escreve as informações para o site, são estranhas, muito ao pé da letra; podem até ser encurtadas ou nem existir às vezes." Textos de tela curtos, naturais, só o que ajuda; nada de explicar o óbvio.
+- **Questões sortidas (03/12/2026):** botão no Início para o aluno fazer questões sortidas de todas as matérias, num lugar só.

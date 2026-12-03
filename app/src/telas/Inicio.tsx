@@ -9,7 +9,7 @@ import { Icone } from '../ui/Icone';
 import { agendaDe, DIA, diaDaData, diasEntre, iniDia, type Agenda } from '../logica/revisao';
 import { minutosDe, planoHoje, segPorQuestao, TEMPO_PADRAO } from '../logica/hoje';
 import { progressoEscada, questoesVencidas, atividadeRecente } from '../logica/estatisticas';
-import { desempenhoPeriodo, diasDeConstancia } from '../logica/inicio';
+import { desempenhoPeriodo, diasDeConstancia, questoesSortidas } from '../logica/inicio';
 import { MATERIAS_ATIVAS } from '../dados/materias';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { nomeProva } from '../ui/revisao/AgendaRevisao';
@@ -92,6 +92,14 @@ function ProvaEmDestaque({ todas, e }: { todas: MateriaCarregada[]; e: Estado })
   const plano = planoHoje(todas, e.materias, { provasAlvo: [id], conj: regiaoDoEstado(e).conj, ag: agendaDe(e, agora), agora, minutos: e.pref.minutosHoje || TEMPO_PADRAO });
   const temQuestoes = plano.pesos.provas.includes(id) && plano.sessao.length > 0;
   const treinar = () => { comeca('hoje', plano.sessao); nav('/hoje/sessao'); };
+  // questões sortidas de todas as matérias, na região do aluno (pedido do dono, 03/12/2026)
+  const sortidas = () => {
+    const conj = regiaoDoEstado(e).conj;
+    const listas = todas.map((mc) => ({ m: mc.id, ids: filtraRegiao([...mc.porSub.values()].flat(), conj).l.map((q) => q.id) }));
+    const it = questoesSortidas(listas, (m, qid) => !!e.materias[m]?.q[qid]?.tent.length, 20);
+    if (!it.length) return;
+    comeca('sortidas', it); nav('/hoje/sessao');
+  };
   const dias = data ? diasEntre(agora, data.dia) : null;
   const semanas = dias != null && dias > 21;
   return (
@@ -110,14 +118,16 @@ function ProvaEmDestaque({ todas, e }: { todas: MateriaCarregada[]; e: Estado })
       {janela && <JanelaProvas e={e} aoFechar={() => setJanela(false)} />}
       <section className="in2-ingresso" role="tabpanel" aria-label={`Sua prova em destaque: ${titulo}`}>
         <div className="in2-ing-a">
-          <span className="in2-olho">Sua prova em destaque</span>
+          <span className="in2-olho">Sua prova</span>
           <h1>{ano ? <>{titulo.slice(0, ano.index)} <span>{ano[1]}</span></> : titulo}</h1>
-          <p>{temQuestoes ? `Treine só com as questões ${id === 'enem' ? 'do ENEM' : `da ${nome}`}, do básico ao avançado, com a resolução de cada uma.` : `As questões ${id === 'enem' ? 'do ENEM' : `da ${nome}`} ainda estão em preparação. Enquanto isso, treine pelos conteúdos que mais caem.`}</p>
+          {/* textos curtos, sem explicar o óbvio (dono, 03/12/2026) */}
+          <p>{temQuestoes ? 'Do básico ao avançado, com resolução.' : 'Questões em preparação.'}</p>
           <div className="in2-acoes">
             {temQuestoes
               ? <button type="button" className="in2-btn p" onClick={treinar}>Treinar só {nome}</button>
               : <Link to={`/provas/${id}`} className="in2-btn p">Ver a prova</Link>}
-            <Link to="/simulados" className="in2-btn s">Fazer um simulado</Link>
+            <Link to="/simulados" className="in2-btn s">Simulado</Link>
+            <button type="button" className="in2-btn s" onClick={sortidas}>Questões sortidas</button>
           </div>
         </div>
         <div className="in2-ing-b">
@@ -127,7 +137,6 @@ function ProvaEmDestaque({ todas, e }: { todas: MateriaCarregada[]; e: Estado })
               <div className="in2-cont"><b className="num">{dias === 0 ? 'hoje' : semanas ? Math.round(dias / 7) : dias}</b>{dias > 0 && <span className="in2-u">{semanas ? 'semanas' : dias === 1 ? 'dia' : 'dias'}</span>}</div>
             </div>
             <span className="in2-sel"><i className={data.status === 'prevista' ? '' : 'cheio'} />{data.status === 'prevista' ? 'previsto' : data.status === 'oficial' ? 'oficial' : 'sua data'}: {data.rotulo}</span>
-            <span className="in2-fonte">{data.status === 'prevista' ? 'confirmamos quando o edital sair' : data.status === 'oficial' ? 'data do edital' : 'você informou no perfil'}</span>
           </>) : (<>
             <div><span className="in2-k">data da prova</span><div className="in2-cont"><b className="in2-sem">a definir</b></div></div>
             <Link to="/perfil#datas-prova" className="in2-sel in2-link">Informar a data</Link>
@@ -164,7 +173,7 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
     <section className="in2-rev" aria-label="Revisão de hoje">
       <div className="in2-rev-num">
         <b className="num">{n.toLocaleString('pt-BR')}</b>
-        <span><strong>{n === 1 ? 'questão para revisar' : 'questões para revisar'}</strong>{n ? `cerca de ${min} min` : 'sua revisão está em dia'}</span>
+        <span><strong>{n === 1 ? 'questão para revisar' : 'questões para revisar'}</strong>{n ? `cerca de ${min} min` : 'tudo em dia'}</span>
       </div>
       <Link to="/revisao" className="in2-rev-btn">{n ? 'Revisar agora' : 'Ver a revisão'}</Link>
       <ul className="in2-rev-sem" aria-label="Revisões dos próximos 7 dias">
@@ -211,7 +220,7 @@ function DesempenhoGeral({ e }: { e: Estado }) {
   return (
     <section className="in2-des in2-d2" aria-labelledby="in2-des-tit">
       <div className="in2-des-cab">
-        <h2 id="in2-des-tit">Seu desempenho por matéria</h2>
+        <h2 id="in2-des-tit">Seu desempenho</h2>
         <div className="in2-per" role="group" aria-label="Período">
           {PERIODOS.map((x) => <button key={x.v} type="button" aria-pressed={x.v === per} onClick={() => setPer(x.v)}>{x.nome}</button>)}
         </div>
@@ -221,7 +230,7 @@ function DesempenhoGeral({ e }: { e: Estado }) {
         <div><b className="num">{feitas ? `${pct(acertos, feitas)}%` : '—'}</b><span>de acerto</span>{delta !== null && delta !== 0 && <em className={delta < 0 ? 'baixo' : ''}>{delta > 0 ? '+' : '−'}{Math.abs(delta)} {Math.abs(delta) === 1 ? 'ponto' : 'pontos'} no mês</em>}</div>
         {/* dias seguidos em destaque: número dourado com o feixe de luz que passa devagar (dono, 02/12/2026) */}
         <Link to="/revisao" className="in2-d2-dias" aria-label={dias === 0 ? 'Dias seguidos: comece hoje a sua sequência' : `${dias} ${dias === 1 ? 'dia seguido' : 'dias seguidos'} estudando`}>
-          <b className="num" aria-hidden><i>{dias} {dias === 1 ? 'dia' : 'dias'}</i></b><span aria-hidden>{dias === 0 ? 'comece hoje a sua sequência' : 'seguidos estudando'}</span>
+          <b className="num" aria-hidden><i>{dias} {dias === 1 ? 'dia' : 'dias'}</i></b><span aria-hidden>{dias === 0 ? 'comece hoje' : 'seguidos'}</span>
         </Link>
       </div>
       <ul className="in2-d2-mats">
