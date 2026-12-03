@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { useTodasMaterias } from '../dados/conteudo';
 import { MATERIAS_ATIVAS, nomeMateria } from '../dados/materias';
 import { useEstado } from '../estado/loja';
@@ -47,6 +47,14 @@ export function Revisao() {
     return { mc, s, venc, outras: vencTodas.length - venc.length, prox, futuras, marcadas, conteudos, r: resumoMateria(mc, s, agora, ag) };
   });
   const totVenc = porMat.reduce((a, x) => a + x.venc.length, 0);
+  // "Revisar agora" do Início (dono, 03/12/2026): abre direto as questões que vencem, uma matéria depois da outra;
+  // a questão volta aqui (?seguir=1) quando a fila da matéria acaba, e a próxima matéria abre sozinha
+  const seguir = qs.get('seguir');
+  if (seguir != null) {
+    const feitas = new Set(seguir.split(',').filter(Boolean));
+    const alvo = porMat.find((x) => x.venc.length && !feitas.has(x.mc.id));
+    if (alvo) return <Navigate replace to={`/m/${alvo.mc.id}/q/${alvo.venc[0].id}?ctx=revisao&seguir=${encodeURIComponent(seguir)}`} />;
+  }
   const totOutras = porMat.reduce((a, x) => a + x.outras, 0);
   const totFlash = porMat.reduce((a, x) => a + x.r.flashVencidos, 0);
   const totMarc = porMat.reduce((a, x) => a + x.marcadas.length, 0);

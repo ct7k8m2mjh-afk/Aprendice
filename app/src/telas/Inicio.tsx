@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { atualiza, useEstado } from '../estado/loja';
 import { EscolhaProvas } from './EscolhaProvas';
 import { Icone } from '../ui/Icone';
+import { DataProvaNoLugar } from '../ui/DataProvaNoLugar';
 import { agendaDe, DIA, diaDaData, diasEntre, iniDia, type Agenda } from '../logica/revisao';
 import { minutosDe, segPorQuestao } from '../logica/hoje';
 import { useIndiceProvas } from '../dados/provasCompletas';
@@ -132,10 +133,12 @@ function ProvaEmDestaque({ e }: { e: Estado }) {
               <span className="in2-k">{dias === 0 ? 'a prova é' : semanas ? 'faltam cerca de' : dias === 1 ? 'falta' : 'faltam'}</span>
               <div className="in2-cont"><b className="num">{dias === 0 ? 'hoje' : semanas ? Math.round(dias / 7) : dias}</b>{dias > 0 && <span className="in2-u">{semanas ? 'semanas' : dias === 1 ? 'dia' : 'dias'}</span>}</div>
             </div>
-            <span className="in2-sel"><i className={data.status === 'prevista' ? '' : 'cheio'} />{data.status === 'prevista' ? 'previsto' : data.status === 'oficial' ? 'oficial' : 'sua data'}: {data.rotulo}</span>
+            {data.status === 'sua'
+              ? <DataProvaNoLugar id={id} valor={e.perfil?.datasProva?.[id]} className="in2-sel in2-link" rotuloAcessivel={`Trocar a data da prova ${nome}`} rotulo={<><i className="cheio" />sua data: {data.rotulo}</>} />
+              : <span className="in2-sel"><i className={data.status === 'prevista' ? '' : 'cheio'} />{data.status === 'prevista' ? 'previsto' : 'oficial'}: {data.rotulo}</span>}
           </>) : (<>
             <div><span className="in2-k">data da prova</span><div className="in2-cont"><b className="in2-sem">a definir</b></div></div>
-            <Link to="/perfil#datas-prova" className="in2-sel in2-link">Informar a data</Link>
+            <DataProvaNoLugar id={id} className="in2-sel in2-link" rotuloAcessivel={`Informar a data da prova ${nome}`} rotulo="Informar a data" />
           </>)}
         </div>
       </section>
@@ -171,7 +174,7 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
         <b className="num">{n.toLocaleString('pt-BR')}</b>
         <span><strong>{n === 1 ? 'questão para revisar' : 'questões para revisar'}</strong>{n ? `cerca de ${min} min` : 'tudo em dia'}</span>
       </div>
-      <Link to="/revisao" className="in2-rev-btn">{n ? 'Revisar agora' : 'Ver a revisão'}</Link>
+      <Link to={n ? '/revisao?seguir=' : '/revisao'} className="in2-rev-btn">{n ? 'Revisar agora' : 'Ver a revisão'}</Link>
       <ul className="in2-rev-sem" aria-label="Revisões dos próximos 7 dias">
         {sem.map((x, k) => (
           <li key={x.dia} aria-label={`${k === 0 ? 'Hoje' : SEMANA[new Date(x.dia).getDay()]}: ${plural(x.n, 'questão', 'questões')}`}>

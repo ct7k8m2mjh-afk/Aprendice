@@ -42,6 +42,8 @@ export function QuestaoTela() {
   const ctx = qs.get('ctx') || 'escada';
   const nvParam = qs.get('nv');
   const nv = ctx === 'nivel' && ehNivel(nvParam) ? nvParam : null;
+  // sessão do "Revisar agora" (dono, 03/12/2026): matérias já percorridas nesta sessão, para seguir para a próxima
+  const seguir = ctx === 'revisao' ? qs.get('seguir') : null;
   const nav = useNavigate();
   const mc = useMateria(m);
   const s = useMateriaEstado(m);
@@ -115,7 +117,11 @@ export function QuestaoTela() {
     requestAnimationFrame(() => mostraPainel(true));
   };
   const volta = () => { if (anteriorE(voltarPara)) nav(-1); else nav(voltarPara); };
-  const vaiPara = (x?: Questao) => { if (x) nav(`/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}`, { replace: true }); else volta(); };
+  const vaiPara = (x?: Questao) => {
+    if (x) nav(`/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}${seguir != null ? `&seguir=${encodeURIComponent(seguir)}` : ''}`, { replace: true });
+    else if (seguir != null) nav(`/revisao?seguir=${encodeURIComponent([...seguir.split(','), m].filter(Boolean).join(','))}`, { replace: true });
+    else volta();
+  };
 
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
@@ -217,7 +223,7 @@ export function QuestaoTela() {
               ) : (
                 <>
                   {ant && <button className="q-ant" onClick={() => vaiPara(ant)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
-                  <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>
+                  <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : seguir != null ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
                 </>
               )}
             </RespostaCartao>
@@ -232,7 +238,7 @@ export function QuestaoTela() {
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} />
                   <div className="q-lado-fim">
                     {ant ? <button className="btn sec" onClick={() => vaiPara(ant)}><Icone nome="esquerda" /> Anterior</button> : <span />}
-                    <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>
+                    <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : seguir != null ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
                   </div>
                 </>
               ) : (

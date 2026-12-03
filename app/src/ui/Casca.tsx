@@ -92,11 +92,22 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
     return () => removeEventListener('keydown', f);
   }, []);
   useEffect(() => {
-    const f = () => setRolou(scrollY > 4);
+    // a barra do topo sobe quando o aluno rola para baixo e volta quando ele rola para cima (dono, 03/12/2026)
+    let ultimo = scrollY;
+    const f = () => {
+      const y = scrollY;
+      setRolou(y > 4);
+      const d = y - ultimo;
+      if (Math.abs(d) < 6) return;
+      const raiz = document.documentElement;
+      const foco = document.activeElement?.closest?.('.topo');
+      raiz.classList.toggle('topo-escondido', d > 0 && y > 80 && !foco);
+      ultimo = y;
+    };
     addEventListener('scroll', f, { passive: true });
-    return () => removeEventListener('scroll', f);
+    return () => { removeEventListener('scroll', f); document.documentElement.classList.remove('topo-escondido'); };
   }, []);
-  useEffect(() => { setBusca(false); scrollTo(0, 0); }, [loc.pathname]);
+  useEffect(() => { setBusca(false); scrollTo(0, 0); document.documentElement.classList.remove('topo-escondido'); }, [loc.pathname]);
   useEffect(() => { registraPagina(loc.pathname); }, [loc.pathname, loc.key]);
 
   const mAtual = loc.pathname.match(/^\/m\/(\w+)/)?.[1];

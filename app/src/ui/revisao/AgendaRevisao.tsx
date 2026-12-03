@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { CATALOGO } from '../../dados/provas';
 import { diasEntre, fracaoIdeal, iniDia, PASSOS_Q, SAIDA, type Agenda } from '../../logica/revisao';
 import { plural } from '../comum';
+import { DataProvaNoLugar } from '../DataProvaNoLugar';
+import { useEstado } from '../../estado/loja';
 
 /** dias da semana com 3 letras: "S S D S T Q Q" era ambíguo (revisão de 20/11/2026, matérias 24 e casca 34) */
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
@@ -22,6 +24,10 @@ export function nomeProva(id: string | null | undefined): string {
  * Perfil.
  */
 export function AgendaRevisao({ ag, hoje, futuras, agora }: { ag: Agenda; hoje: number; futuras: number[]; agora: number }) {
+  // a data é informada ali mesmo (dono, 03/12/2026): a da próxima prova, ou a da 1ª prova-alvo quando nenhuma tem data
+  const perfil = useEstado().perfil;
+  const datas = perfil?.datasProva || {};
+  const provaDaData = ag.provaId || perfil?.provasAlvo?.[0] || null;
   const d0 = iniDia(agora);
   const dias = [...Array(14)].map((_, i) => {
     const d = new Date(d0); d.setDate(d.getDate() + i);
@@ -40,10 +46,13 @@ export function AgendaRevisao({ ag, hoje, futuras, agora }: { ag: Agenda; hoje: 
         <div className="ag-txt">
           <h2 id="ag-tit" className="ag-tit">{ag.prova ? <>{nomeProva(ag.provaId)} em {DATA_LONGA.format(ag.prova)}</> : 'Sua agenda de revisão'}</h2>
           <p className="ag-sub">{ag.prova
-            ? <>Faltam <b className="num">{plural(falta, 'dia', 'dias')}</b>. A revisão encurta os intervalos conforme a prova se aproxima: hoje, no máximo {plural(maior, 'dia', 'dias')} entre uma revisão e outra. O que você responder até a antevéspera volta no máximo na véspera; erro, chute ou dica volta no dia seguinte.</>
+            ? <>Faltam <b className="num">{plural(falta, 'dia', 'dias')}</b>. A revisão encurta os intervalos conforme a prova se aproxima: hoje, no máximo {plural(maior, 'dia', 'dias')} entre uma revisão e outra. O que você responder até a antevéspera volta no máximo na véspera; erro ou dica volta no dia seguinte.</>
             : <>Sem data de prova, a questão volta em 1, 3 e 7 dias. Informe a data das suas provas-alvo para que a agenda seja contada a partir dessas datas.</>}</p>
         </div>
-        <Link to="/perfil#datas-prova" className="btn sec peq ag-btn">{ag.prova ? 'Trocar a data' : 'Informar a data'}</Link>
+        {provaDaData
+          ? <DataProvaNoLugar id={provaDaData} valor={datas[provaDaData]} className="btn sec peq ag-btn" rotulo={ag.prova ? 'Trocar a data' : 'Informar a data'}
+              rotuloAcessivel={`${ag.prova ? 'Trocar' : 'Informar'} a data da prova ${nomeProva(provaDaData)}`} />
+          : <Link to="/perfil#provas-alvo" className="btn sec peq ag-btn">Escolher as provas</Link>}
       </div>
       <figure className="ag-graf" aria-label={`Questões que voltam nos próximos 14 dias: ${total}. ${dias.map((x) => `${DATA_CURTA.format(x.d)}: ${x.n}`).join('; ')}`}>
         <ol className="ag-dias" aria-hidden>

@@ -1,4 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { salvaDataProva } from '../ui/DataProvaNoLugar';
 import { saiDaConta } from '../estado/conta';
 import { excluirConta, pegaConta, sair, useConta } from '../estado/sessao';
 import { useEffect, useState } from 'react';
@@ -161,12 +162,7 @@ function DatasProva() {
     const fim = setTimeout(() => { raiz.style.overflowAnchor = ''; }, 2500);
     return () => { ts.forEach(clearTimeout); clearTimeout(fim); raiz.style.overflowAnchor = ''; };
   }, [hash]);
-  const muda = (id: string, v: string) => atualiza((x) => {
-    if (!x.perfil) return x;
-    const d = { ...(x.perfil.datasProva || {}) };
-    if (v) d[id] = v; else delete d[id];
-    return { ...x, perfil: { ...x.perfil, datasProva: d } };
-  });
+  const muda = salvaDataProva;
   const prox = proximaProva(p.provasAlvo, datas);
   return (
     <section className="bloco secao" id="datas-prova" style={{ scrollMarginTop: 80 }}>

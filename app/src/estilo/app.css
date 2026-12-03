@@ -108,6 +108,13 @@
 .topo { position: sticky; top: 0; z-index: 20; height: var(--topo); display: flex; align-items: center; gap: 14px; padding: 0 28px;
   background: color-mix(in srgb, var(--papel) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--cartao-borda); }
+/* sobe ao rolar para baixo, volta ao rolar para cima (dono, 03/12/2026) */
+.topo { transition: transform .28s cubic-bezier(.2,.7,.2,1); }
+.topo-escondido .topo { transform: translateY(-100%); }
+.topo-escondido .q-barra { top: 0; }
+.topo-escondido .rg-topico { top: 16px; }
+.q-barra, .rg-topico { transition: top .28s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { .topo, .q-barra, .rg-topico { transition: none; } }
 .topo .logo-cel { display: none; }
 .busca-btn { flex: 0 1 520px; min-width: 200px; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px 0 12px; border-radius: 10px;
   border: 1px solid var(--cartao-borda); background: var(--folha); color: var(--fraco); font-size: 15px; text-align: left; }
