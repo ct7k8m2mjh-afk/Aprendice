@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { LOGO, LOGO_GLIFOS } from './logo-path';
 
 /** Abertura do site (enviada pelo dono, 05/11/2026): "Aprendice" é escrito à mão no centro (~1,1 s, traço em velocidade
- *  constante, letra por letra no contorno da Dancing Script do logo; letra refeita pelo dono em 03/12/2026), o traço vira o
- *  logotipo exato (fade cruzado de 220 ms) e o logotipo voa até o logo da tela
+ *  constante, letra por letra, com a palavra já cheia e ligada, em cursiva; letra refeita pelo dono em 03/12/2026), a escrita vira o
+ *  logotipo exato (fade de 220 ms) e o logotipo voa até o logo da tela
  *  (elemento com data-logo-alvo: o da tela de login ou o do menu lateral). Sem alvo visível (tela estreita), some em fade.
  *  Um clique pula. Quem pede "reduzir movimento" no sistema não vê a abertura. Toca uma vez por carregamento do site. */
 export function Abertura() {
@@ -22,9 +22,8 @@ export function Abertura() {
       vivas.push(p.animate([{ strokeDashoffset: lens[i] }, { strokeDashoffset: 0 }], { duration: d, delay: t, easing: 'linear', fill: 'both' }));
       t += d + 12;
     });
-    const tr = svg.querySelector('.ab-tr')!, ch = svg.querySelector('.ab-ch')!;
+    const ch = svg.querySelector('.ab-ch')!;
     vivas.push(ch.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: t - 40, fill: 'forwards', easing: 'ease-out' }));
-    vivas.push(tr.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, delay: t - 40, fill: 'forwards', easing: 'ease-in' }));
     const termina = () => { if (alvoEl) alvoEl.style.visibility = ''; setVivo(false); };
     const voa = () => {
       if (fim) return; fim = true;
@@ -53,9 +52,17 @@ export function Abertura() {
     <div ref={ab} className={'abertura' + (naEntrada ? ' na-entrada' : '')} aria-hidden="true">
       <div ref={lg} className="ab-lg">
         <svg viewBox={`0 0 ${LOGO.W} ${LOGO.H}`} aria-hidden="true">
-          <g className="ab-tr" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={14}>
-            {LOGO_GLIFOS.map((d, i) => <path key={i} d={d} />)}
-          </g>
+          {/* escrita cursiva (dono, 03/12/2026: "tudo conectado"): a palavra cheia e ligada vai sendo revelada, letra por
+              letra, por um traço grosso que segue o desenho de cada letra (a máscara). Nunca aparece o contorno oco das
+              letras nem linha de uma letra cruzando a outra */}
+          <defs>
+            <mask id="ab-mascara" maskUnits="userSpaceOnUse" x={-60} y={-60} width={LOGO.W + 120} height={LOGO.H + 120}>
+              <g className="ab-tr" fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth={120}>
+                {LOGO_GLIFOS.map((d, i) => <path key={i} d={d} />)}
+              </g>
+            </mask>
+          </defs>
+          <path d={LOGO.d} fill="currentColor" mask="url(#ab-mascara)" />
           <path className="ab-ch" d={LOGO.d} fill="currentColor" opacity={0} />
         </svg>
       </div>
