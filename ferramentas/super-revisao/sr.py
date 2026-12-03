@@ -359,7 +359,8 @@ def cmd_leigo(lote, so=None):
             if rotulo:
                 return t
             # "A base", "E o resto": artigo ou conjunção no começo da frase não é alternativa
-            return re.sub(LET + r'(?!\s+[a-zà-ú])', lambda y: mapa[y.group(0)], t)
+            return re.sub(LET, lambda y: y.group(0) if (y.group(0) in 'AE' and re.match(r'\s+[a-zà-ú]', t[y.end():]))
+                          else mapa[y.group(0)], t)
         passos = []
         for p in r.get('passos') or []:
             if p.get('tipo') == 'concluir':
