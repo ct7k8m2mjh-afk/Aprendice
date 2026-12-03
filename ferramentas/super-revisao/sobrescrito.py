@@ -29,7 +29,7 @@ SUB = str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')
 SUBNIVEL = re.compile(r'(?<![A-Za-zÀ-ú0-9_/^])([1-7])([spdf])(\d{1,2})(?![0-9A-Za-zÀ-ú,.][0-9]|[0-9])')
 MAXE = {'s': 2, 'p': 6, 'd': 10, 'f': 14}
 # fórmula: sequência de símbolos (com índice opcional e parênteses), eventualmente com carga no fim
-TOKEN = re.compile(r'(?<![A-Za-zÀ-ú0-9_/^⁰-⁹₀-₉])((?:\(?(?:[A-Z][a-z]?)\d*\)?\d*)+)(\d?[+\-−])?(?=$|[\s,.;:)\]}(/]|→|[-=≡–](?=[A-Z(]))')
+TOKEN = re.compile(r'(?<![A-Za-zÀ-ú0-9_/^⁰-⁹₀-₉])((?:\(?(?:[A-Z][a-z]?)\d*\)?\d*)+)(\d?[+\-−])?(?=$|[\s,.;:)\]}(/⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⇌]|→|[-=≡–−═](?=[A-Z(]))')
 ATOMO = re.compile(r'([A-Z][a-z]?)')
 ASPAS = re.compile(r'(“[^”]*”|"[^"]*"|«[^»]*»)')
 
@@ -57,6 +57,28 @@ def troca_formula(m):
     f, carga = m.group(1), m.group(2)
     antes = m.string[m.start() - 1] if m.start() > 0 else ''
     pre = ''
+    pos = ''
+    while not carga and f.endswith(')') and f.count(')') > f.count('('):  # "H2)", "(Cl2))": o parêntese que fecha é pontuação
+        f, pos = f[:-1], ')' + pos
+    if not carga and f.startswith('(') and f.endswith(')') and f.count('(') == 1 and f.count(')') == 1:  # "(N2)": parênteses em volta
+        f, pos = f[1:-1], ')' + pos
+        antes_p = '('
+    else:
+        antes_p = None
+    if pos:
+        class _M:  # o mesmo trecho, sem os parênteses de pontuação
+            string = m.string
+            def __init__(s, ini, txt):
+                s._ini, s._txt = ini, txt
+            def group(s, i=0):
+                return {0: s._txt, 1: f, 2: carga}[i]
+            def start(s):
+                return s._ini
+            def end(s):
+                return s._ini + len(s._txt)
+        ini = m.start() + (1 if antes_p else 0)
+        r = troca_formula(_M(ini, f + (carga or '')))
+        return ('(' if antes_p else '') + r + pos
     pilha = []
     for i, ch in enumerate(f):
         if ch == '(':
@@ -185,7 +207,8 @@ def teste():
         'ΔH1 = −110 | ΔS2': 'ΔH1 = −110 | ΔS2', 'P1 ÷ T1 = P2 ÷ T2': 'P1 ÷ T1 = P2 ÷ T2', 'SN2 é': 'SN2 é', '(Fe2+ e Mg2+)': '(Fe²⁺ e Mg²⁺)', '(SN1)': '(SN1)', 'HPO42-(aq)': 'HPO₄²⁻(aq)',
         'PO3F2-(aq)': 'PO₃F²⁻(aq)', 'grupo (CH3−)': 'grupo (CH₃−)', 'C6H5− e (CH3)3C−': 'C₆H₅− e (CH₃)₃C−',
         'H2N− e H3CO−': 'H₂N− e H₃CO−', 'P1V1 = P2V2': 'P1V1 = P2V2', 'C2(CH3)': 'C2(CH₃)', 'COO− e OH−': 'COO⁻ e OH⁻',
-        'H2O(l)': 'H₂O(l)', 'C(Fe2+': 'C(Fe²⁺', '[C6(H2O)5]n': '[C₆(H₂O)₅]n', '(Al2(SO4)3': '(Al₂(SO₄)₃',
+        'H2O(l)': 'H₂O(l)', 'HCO3⁻ e NH4⁺': 'HCO₃⁻ e NH₄⁺', 'C2H5−O−C2H5': 'C₂H₅−O−C₂H₅', 'CH3−CH2−': 'CH₃−CH₂−',
+        '(sem H2) e (N2)': '(sem H₂) e (N₂)', 'CH2═CH2': 'CH₂═CH₂', 'C(Fe2+': 'C(Fe²⁺', '[C6(H2O)5]n': '[C₆(H₂O)₅]n', '(Al2(SO4)3': '(Al₂(SO₄)₃',
         'CH3(CH2)n': 'CH₃(CH₂)n', 'C(CH3)(COOCH3)': 'C(CH₃)(COOCH₃)', 'N-(4-hidroxifenil)': 'N-(4-hidroxifenil)',
         '(S)-(−)-limoneno': '(S)-(−)-limoneno', 'C7(CH3)2': 'C7(CH₃)₂', 'HPO4 2− → PO4 3−': 'HPO₄²⁻ → PO₄³⁻', 'N3+: 3 × 7': 'N₃⁺: 3 × 7', '2 H+ + 2 e−': '2 H⁺ + 2 e−', '−CH═CH−': '−CH═CH−', '[H+]': '[H⁺]', 'HO-CH2-CH2-NH2': 'HO-CH₂-CH₂-NH₂', 'H2C=CH2': 'H₂C=CH₂', 'Cl-': 'Cl⁻', 'pH 7 e 10 mL': 'pH 7 e 10 mL', 'x2 + 3': 'x2 + 3', 'NH4+': 'NH₄⁺',
     }
