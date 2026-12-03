@@ -244,6 +244,15 @@ def converte_materia(m, amostra_ids=None):
     d = ler(os.path.join(src, 'dados.json'))
     # comando 21: as questões de sites didáticos ficam só em app-atual/ (não vão ao site)
     banco = [questao(q) for q in d['banco'] if (q.get('tipo') or 'prova') != 'site']
+    # super revisão SR-T (03/12/2026): texto da prova (enunciado/alternativas) corrigido contra o print, para as questões
+    # antigas; app-atual/ não se altera, a correção fica em conteudo-fonte/correcoes-enun/<m>.json ({id: {enun?, alts?}})
+    f_enun = os.path.join(APP, 'conteudo-fonte', 'correcoes-enun', m + '.json')
+    if os.path.exists(f_enun):
+        corr_enun = ler(f_enun)
+        for q in banco:
+            c = corr_enun.get(q['id'])
+            if c:
+                q.update({k: v for k, v in c.items() if k in ('enun', 'alts')})
     troca = sub_troca()
     sub_antes = {}
     for q in banco:
