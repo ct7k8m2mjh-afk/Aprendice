@@ -166,6 +166,8 @@ def troca_rotulos(t, troca, rotulo):
             t = cab.sub(lambda m: m.group(1) + troca(m.group(2)), t)
         return _verbos_de_eliminacao(t, troca)
     t = _sub_fora_gene(_LISTA, lambda m: troca(m.group(0)), t)
+    # Química (SR-5, 03/12): "covalente (A), ligação de hidrogênio (B) e metálica (D)" também entrega as letras
+    t = _sub_fora_gene(r'\(([A-E])\)', lambda m: '(' + troca(m.group(1)) + ')', t)
     t = re.sub(r'(^|\|\s*|;\s*|\n)([A-E])(?=\s*:)', lambda m: m.group(1) + troca(m.group(2)), t)
     t = _sub_fora_gene(r'\b([Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Cc]ompare|[Cc]onfira|[Jj]ulgue|[Ff]ica[m]?|[Ss]obra[m]?|[Rr]esta[m]?|com)\s+(' + _LET + ')',
                        lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
