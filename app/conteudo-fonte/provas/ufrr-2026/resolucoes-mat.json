@@ -931,25 +931,25 @@
     {
      "faz": "Some as igualdades II e III",
      "conta": "f(g(x)) + h(g(x)) = h(x) + f(x) → g(g(x)) = g(x)",
-     "porque": "Do lado esquerdo, somar f e h no mesmo ponto g(x) é aplicar g em g(x). Do lado direito, h(x) + f(x) é g(x).",
+     "porque": "Com g = f + h, a igualdade II, f ∘ (f + h) = h, quer dizer f(g(x)) = h(x): o símbolo ∘ (composta) manda aplicar primeiro g, depois f. A III quer dizer h(g(x)) = f(x). Somando: do lado esquerdo, f e h no mesmo ponto g(x) somam g(g(x)); do lado direito, h(x) + f(x) é g(x).",
      "tipo": "calcular"
     },
     {
      "faz": "Use que g é injetora",
-     "conta": "g(g(x)) = g(x) → g(x) = x → f(x) + h(x) = x",
-     "porque": "Se g leva g(x) e x ao mesmo valor, os dois pontos têm de ser iguais, porque g é injetora pelo item I.",
+     "conta": "g(x) = x → f(x) + h(x) = x",
+     "porque": "Injetora (item I) quer dizer que entradas diferentes dão saídas diferentes. Como g leva g(x) e x ao mesmo valor, os dois têm de ser iguais: g(x) = x. E g é f + h.",
      "tipo": "calcular"
     },
     {
      "faz": "Volte à igualdade II",
      "conta": "f(g(x)) = h(x) → f(x) = h(x) → 2h(x) = x → h(x) = x/2",
-     "porque": "Com g(x) = x, a igualdade II diz que f e h são a mesma função. Na soma f + h = x, as duas parcelas iguais valem metade de x.",
+     "porque": "Com g(x) = x, f(g(x)) é f(x), e a igualdade II vira f(x) = h(x): f e h são a mesma função. Na soma f + h = x, as duas parcelas iguais valem metade de x.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule h(2026) e marque",
-     "conta": "h(2026) = 2026/2 → h(2026) = 1013 → alternativa C",
-     "porque": "A pergunta é o valor de h no ponto 2026, e h divide por 2.",
+     "conta": "h(2026) = 2026/2 → h(2026) = 1013",
+     "porque": "A pergunta é o valor de h no ponto 2026: metade de 2026 é 1013. Alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -961,8 +961,8 @@
     "D": "2025 não confere: se h(2026) = 2025, então f(2026) = 2026 − 2025 = 1, mas a igualdade II com g(x) = x obriga f(2026) = h(2026).",
     "E": "4052 sai de ler 2h(x) = x como h(x) = 2x: 2 × 2026 = 4052. Com h(x) = 2x, f(x) = x − 2x = −x, e f ≠ h, contra a igualdade II."
    },
-   "armadilha": "Achar f + h = x e parar ali: falta ver, pela igualdade II, que f e h são iguais, e por isso cada uma é a metade de x.",
-   "alerta": "",
+   "armadilha": "Achar f + h = x e tomar h(x) = x, marcando 2026, a alternativa A. Falta ver, pela igualdade II, que f = h, e por isso cada uma é a metade de x.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial; a letra confere com o gabarito preliminar.",
    "essencial": {
     "pede": "O valor de h(2026).",
     "chave": "Somando II e III, g(g(x)) = g(x) com g = f + h injetora; logo f + h = x, f = h e h(x) = x/2.",
@@ -977,28 +977,20 @@
   ],
   "quadro": [
    {
-    "linha": "f(g(x)) + h(g(x)) = h(x) + f(x)",
+    "linha": "f(g(x)) + h(g(x)) = h(x) + f(x) → g(g(x)) = g(x)",
     "nota": "somar II e III"
    },
    {
-    "linha": "g(g(x)) = g(x)",
-    "nota": "os dois lados viram g"
-   },
-   {
-    "linha": "g(x) = x",
+    "linha": "g(x) = x → f(x) + h(x) = x",
     "nota": "g é injetora"
    },
    {
-    "linha": "f(x) = h(x)",
-    "nota": "II com g(x) = x"
+    "linha": "f(g(x)) = h(x) → f(x) = h(x) → 2h(x) = x → h(x) = x/2",
+    "nota": "II com g(x) = x: f = h"
    },
    {
-    "linha": "2h(x) = x → h(x) = x/2",
-    "nota": "f + h = x com f = h"
-   },
-   {
-    "linha": "h(2026) = 2026/2 = 1013",
-    "nota": "substituir"
+    "linha": "h(2026) = 2026/2 → h(2026) = 1013",
+    "nota": "metade de 2026"
    }
   ],
   "visual": null,
@@ -1029,6 +1021,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

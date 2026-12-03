@@ -847,37 +847,31 @@
    "passos": [
     {
      "faz": "Monte h",
-     "conta": "h(x) = g(f(x)) = (2^x)^3 → 2^(3x)",
-     "porque": "g eleva ao cubo o que f entrega, e potência de potência multiplica os expoentes.",
+     "conta": "h(x) = g(f(x)) = (2^x)^3 → h(x) = 2^(3x)",
+     "porque": "g eleva ao cubo o que f entrega, e potência de potência multiplica os expoentes: x × 3 = 3x.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole x em y = h(x)",
      "conta": "y = 2^(3x) → 3x = log2(y) → x = log2(y)/3",
-     "porque": "O log na base 2 desfaz a potência de base 2; depois o 3 que multiplica passa dividindo.",
+     "porque": "A inversa desfaz h: se h leva x em y, h⁻¹ leva y de volta em x; por isso se isola x. O log na base 2 de y é o expoente que se põe no 2 para dar y, então de y = 2^(3x) sai 3x = log2(y); depois o 3 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a inversa na variável x",
      "conta": "h^-1(x) = log2(x)/3 → h^-1(x) = (1/3) × log2(x)",
-     "porque": "A inversa recebe o valor de h e devolve o x de partida.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "h^-1(x) = (1/3) log2(x) → alternativa D",
-     "porque": "É a expressão da alternativa D.",
+     "porque": "Por costume, a variável da inversa volta a se chamar x. Dividir por 3 é o mesmo que multiplicar por 1/3. Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — h^-1(x) = (1/3) · log2(x)",
    "checagem": "Faça ida e volta com um número: h(1) = 2^3 = 8 e h^-1(8) = (1/3) × log2(8) = (1/3) × 3 = 1, o valor de partida.",
    "erradas": {
-    "A": "2 · log2(x/3) não confere: h(1) = 8, mas 2 · log2(8/3) ≈ 2,83, não 1.",
-    "B": "3 · log3(x/2) não confere: 3 · log3(8/2) = 3 · log3(4) ≈ 3,79, não 1.",
-    "C": "Quem marca C troca o 2 e o 3: monta h(x) = (3ˣ)² = 3²ˣ, de inversa (1/2) · log₃ x. Mas f(x) = 2ˣ entra em g(x) = x³: h(x) = (2ˣ)³ = 2³ˣ."
+    "A": "2 × log2(x/3) troca os papéis do 2 e do 3: divide o x por 3 em vez de dividir o log. Teste: h(1) = 2³ = 8, e a inversa tem de levar 8 de volta em 1, mas 2 × log2(8/3) ≈ 2,83.",
+    "B": "3 × log3(x/2) usa o 3 do cubo como base do log, mas a base tem de ser a da potência, 2. Teste: h(1) = 8, e 3 × log3(8/2) = 3 × log3(4) ≈ 3,79, não 1.",
+    "C": "(1/2) × log3(x) sai de trocar o 2 e o 3: montar h(x) = (3^x)² = 3^(2x), cuja inversa é (1/2) × log3(x). Mas f(x) = 2^x entra em g(x) = x³: h(x) = (2^x)³ = 2^(3x)."
    },
-   "armadilha": "O 3 do cubo vira expoente multiplicando x, então aparece dividindo o log2, e não como base do logaritmo.",
+   "armadilha": "Trocar os papéis do 2 e do 3, montando h(x) = (3^x)² em vez de (2^x)³: a inversa vira (1/2) × log3(x), a alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão da inversa de h(x) = g(f(x)) com f(x) = 2^x e g(x) = x³.",
@@ -893,11 +887,11 @@
   ],
   "quadro": [
    {
-    "linha": "h(x) = (2^x)^3 → 2^(3x)",
+    "linha": "h(x) = 2^(3x)",
     "nota": "potência de potência"
    },
    {
-    "linha": "y = 2^(3x) → 3x = log2(y)",
+    "linha": "3x = log2(y)",
     "nota": "aplica log na base 2"
    },
    {
@@ -905,8 +899,8 @@
     "nota": "o 3 passa dividindo"
    },
    {
-    "linha": "h^-1(x) = (1/3) log2(x)",
-    "nota": "troca y por x: D"
+    "linha": "h^-1(x) = (1/3) × log2(x)",
+    "nota": "troca y por x"
    }
   ],
   "visual": null,
@@ -919,7 +913,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9c75119b": {
   "n": "20",

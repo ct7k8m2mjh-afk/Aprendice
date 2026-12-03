@@ -817,7 +817,7 @@
    "antes": {
     "texto": "Cada reta sai de dois pontos: o ponto com x = 0 dá o termo independente e a inclinação é a variação de y dividida pela de x. Depois, composição se calcula de dentro para fora: primeiro g(1), depois f desse número. A ordem importa: f(g(1)) e g(f(1)) são contas diferentes.",
     "formulas": [
-     "f(x) = ax + b, com b = f(0) e a = Δy ÷ Δx",
+     "f(x) = ax + b, com b = f(0) e a = Δy/Δx",
      "f(g(1)): calcule g(1) e aplique f no resultado"
     ],
     "simbolos": [
@@ -826,7 +826,7 @@
       "f aplicada ao valor de g(1); a conta começa por dentro"
      ],
      [
-      "Δy ÷ Δx",
+      "Δy/Δx",
       "variação de y dividida pela variação de x: a inclinação da reta"
      ]
     ]
@@ -835,32 +835,32 @@
    "passos": [
     {
      "faz": "Ache a lei de f",
-     "conta": "b = 3 ; a = (0 − 3)/(4 − 0) = −3/4 → f(x) = 3 − 3x/4",
-     "porque": "A reta corta o eixo y em 3 e desce 3 unidades quando x anda 4.",
+     "conta": "b = 3 | a = (0 − 3)/(4 − 0) = −3/4 | f(x) = 3 − 3x/4",
+     "porque": "Função do 1º grau é f(x) = ax + b (o gráfico é uma reta). b é o valor em x = 0, lido no ponto (0, 3). A inclinação a é a variação de y dividida pela de x entre (0, 3) e (4, 0): y desce 3 quando x anda 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a lei de g",
-     "conta": "b = 2 ; a = (2 − 0)/(0 − (−2)) = 2/2 = 1 → g(x) = x + 2",
-     "porque": "A reta corta o eixo y em 2 e sobe 2 quando x anda 2: inclinação 1.",
+     "conta": "b = 2 | a = (2 − 0)/(0 − (−2)) = 2/2 = 1 | g(x) = x + 2",
+     "porque": "Do ponto (0, 2), b = 2. De (−2, 0) a (0, 2), y sobe 2 quando x anda 0 − (−2) = 2: inclinação 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule f(g(1))",
-     "conta": "g(1) = 1 + 2 = 3 → f(3) = 3 − 9/4 = 3/4",
-     "porque": "Primeiro o de dentro, g(1); o resultado 3 entra em f.",
+     "conta": "g(1) = 1 + 2 = 3 | f(3) = 3 − 9/4 = 12/4 − 9/4 = 3/4",
+     "porque": "Em f(g(1)) calcula-se primeiro o de dentro, g(1); o resultado 3 entra no lugar do x de f: 3 × 3/4 = 9/4, e 3 = 12/4.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule g(f(1))",
-     "conta": "f(1) = 3 − 3/4 = 9/4 → g(9/4) = 9/4 + 2 = 17/4",
-     "porque": "Agora f vem por dentro: f(1) = 9/4, e g soma 2.",
+     "conta": "f(1) = 3 − 3/4 = 9/4 | g(9/4) = 9/4 + 2 = 9/4 + 8/4 = 17/4",
+     "porque": "Agora f vem por dentro: f(1) = 9/4 entra no x de g. Para somar 2, escreva 2 = 8/4.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia na ordem pedida",
-     "conta": "3/4 − 17/4 = −14/4 = −7/2 → alternativa D",
-     "porque": "Mesmo denominador: subtraia os numeradores e simplifique por 2.",
+     "conta": "3/4 − 17/4 = −14/4 = −7/2",
+     "porque": "Mesmo denominador: subtraia os numeradores (3 − 17 = −14) e divida em cima e embaixo por 2. Alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -869,10 +869,10 @@
    "erradas": {
     "A": "−3/2 sai de parar no meio da segunda composição: 3/4 − f(1) = 3/4 − 9/4 = −3/2, sem aplicar g ao f(1).",
     "B": "Você leu a reta f como crescente e usou f(x) = 3 + 3x/4. Mas, indo de (0, 3) a (4, 0), ela desce: a inclinação é −3/4. Com o sinal trocado, sai 21/4 − 23/4 = −1/2.",
-    "C": "−5/2 não confere: exigiria g(f(1)) = 3/4 + 5/2 = 13/4, mas g(9/4) = 17/4.",
-    "E": "−9/2 não confere: exigiria f(g(1)) = 17/4 − 9/2 = −1/4, mas f(3) = 3/4."
+    "C": "−5/2 não confere: pediria g(f(1)) = 3/4 + 5/2 = 13/4, mas g(f(1)) = g(9/4) = 17/4. O engano mais perto, parar em f(1) = 9/4 sem aplicar g, dá 3/4 − 9/4 = −3/2.",
+    "E": "−9/2 não confere: pediria f(g(1)) = 17/4 − 9/2 = −1/4, mas f(g(1)) = f(3) = 3/4. Trocar a ordem das duas compostas dá 17/4 − 3/4 = 7/2, positivo."
    },
-   "armadilha": "Na composição, o resultado da função de dentro tem de entrar na de fora: parar no f(1) ou no g(1) dá um valor intermediário.",
+   "armadilha": "Na segunda composição, parar em f(1) = 9/4 sem aplicar g: 3/4 − 9/4 = −3/2, a alternativa A. O certo é g(9/4) = 17/4.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de f(g(1)) − g(f(1)) para as retas dadas.",
@@ -896,12 +896,12 @@
     "nota": "pontos (0, 2) e (−2, 0)"
    },
    {
-    "linha": "f(g(1)) = f(3) = 3 − 9/4 = 3/4",
-    "nota": "de dentro para fora"
+    "linha": "f(3) = 3 − 9/4 = 12/4 − 9/4 = 3/4",
+    "nota": "f(g(1)), de dentro para fora"
    },
    {
-    "linha": "g(f(1)) = g(9/4) = 9/4 + 2 = 17/4",
-    "nota": "de dentro para fora"
+    "linha": "g(9/4) = 9/4 + 2 = 9/4 + 8/4 = 17/4",
+    "nota": "g(f(1)), de dentro para fora"
    },
    {
     "linha": "3/4 − 17/4 = −14/4 = −7/2",
@@ -918,7 +918,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd5a9fc52": {
   "n": "78",

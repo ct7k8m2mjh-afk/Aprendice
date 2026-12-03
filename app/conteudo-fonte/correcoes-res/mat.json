@@ -11347,5 +11347,79 @@
    "chave": "Trocar o x de f por f(x) e simplificar numerador e denominador separadamente: 5x/(x − 2) dividido por 5/(x − 2) dá x.",
    "cuidado": "No denominador o sinal de menos multiplica o −2 e vira + 4; sem isso não aparece o 5 limpo."
   }
+ },
+ "54d89954": {
+  "antes": {
+   "texto": "Dizer que os gráficos se intersectam no ponto (1, 1) significa que as duas funções passam por ele: f(1) = 1 e também g(1) = 1. Em uma potência de base 2, o resultado 1 só aparece quando o expoente é zero, porque qualquer número diferente de zero elevado a 0 dá 1. E g(f(3)) é uma função composta: calcula-se primeiro o de dentro, f(3), e o número que sai dali entra no lugar do x de g.",
+   "formulas": [
+    "2⁰ = 1, logo 2 elevado a algo só dá 1 se o expoente for 0",
+    "ponto do gráfico: substituir o x e o y do ponto na fórmula da função",
+    "g(f(3)): calcular f(3) primeiro e depois g desse resultado"
+   ],
+   "simbolos": [
+    [
+     "2^(x + k)",
+     "2 elevado a (x + k); o sinal ^ indica potência e o expoente é a soma x + k"
+    ],
+    [
+     "k, a, b",
+     "constantes inteiras que precisam ser descobertas"
+    ],
+    [
+     "g(f(3))",
+     "função composta: f é aplicada primeiro, g depois, no resultado de f"
+    ],
+    [
+     "⁰",
+     "expoente zero"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Use a intersecção para achar k",
+    "conta": "f(1) = 2^(1 + k) = 1 = 2⁰ → 1 + k = 0 → k = −1 → f(x) = 2^(x − 1)",
+    "porque": "O ponto (1, 1) está no gráfico de f, logo substituir x = 1 tem de devolver y = 1. Duas potências de mesma base só são iguais quando os expoentes são iguais, e o 1 pode ser escrito como 2⁰.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva as duas condições de g",
+    "conta": "g(1) = a × 1² + b × 1 = a + b = 1 | g(2) = a × 2² + b × 2 = 4a + 2b = 0",
+    "porque": "O mesmo ponto (1, 1) também está no gráfico de g, o que dá a primeira equação; a segunda vem do g(2) = 0 do enunciado. Vale notar que g não tem termo constante.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva o sistema",
+    "conta": "4a + 2b = 0 → 2a + b = 0 → b = −2a | a + (−2a) = 1 → −a = 1 → a = −1 | b = −2 × (−1) = 2 | g(x) = −x² + 2x",
+    "porque": "Dividir a segunda equação por 2 simplifica os números. Com b escrito em função de a, a primeira equação fica com uma única incógnita. Os valores saem inteiros, como o enunciado prometeu.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule o de dentro da composta",
+    "conta": "f(3) = 2^(3 − 1) = 2² = 4",
+    "porque": "Na composta g(f(3)) a função de dentro vem primeiro. O expoente é 3 − 1 = 2, e 2² = 4.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule g no número que saiu",
+    "conta": "g(4) = −4² + 2 × 4 = −16 + 8 = −8",
+    "porque": "O 4 que veio de f entra no lugar do x de g. Em −4² o quadrado vale só para o 4 e o menos fica fora: −16. Depois 2 × 4 = 8, e −16 + 8 = −8 (de 16 tira 8 e fica o sinal do maior). Alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — g(f(3)) = −8.",
+  "checagem": "Confirme que as duas funções passam mesmo por (1, 1): f(1) = 2^(1 − 1) = 2⁰ = 1 e g(1) = −1 + 2 = 1. E g(2) = −4 + 4 = 0, como o enunciado pediu. Na forma fatorada, g(x) = −x(x − 2) tem zeros em 0 e em 2 e abre para baixo, então em x = 4, longe dos zeros, o valor ser bem negativo faz sentido.",
+  "erradas": {
+   "B": "16 é 4²: sai de parar em f(3) = 4 e só elevar ao quadrado. Faltam o sinal de menos do termo −x² e o termo +2x de g: g(4) = −16 + 8 = −8.",
+   "C": "−16 é −4², ignorando o termo +2x de g. Os 8 que esse termo acrescenta são a diferença entre −16 e −8.",
+   "D": "−3 é g(3) = −9 + 6: sai de aplicar g direto no 3 do enunciado, sem passar primeiro pela f. Na composta, quem entra em g é f(3) = 4.",
+   "E": "Sai de trocar os sinais ao resolver o sistema, chegando a a = 1 e b = −2: com g(x) = x² − 2x a conta daria 16 − 8 = 8. Mas esse par não satisfaz a + b = 1, porque 1 + (−2) = −1, sinal de que o sistema foi resolvido errado."
+  },
+  "armadilha": "Aplicar g direto no 3, sem calcular f(3) antes: g(3) = −9 + 6 = −3, a alternativa D. Em g(f(3)), quem entra em g é f(3) = 4.",
+  "essencial": {
+   "pede": "Calcular g(f(3)) sabendo que f e g passam por (1, 1) e que g(2) = 0.",
+   "chave": "Achar k = −1 por f(1) = 1, depois g(x) = −x² + 2x pelas duas condições, e aplicar g em f(3) = 4.",
+   "cuidado": "Quem entra em g é f(3) = 4, não o 3; aplicar g direto no 3 dá −3."
+  }
  }
 }
