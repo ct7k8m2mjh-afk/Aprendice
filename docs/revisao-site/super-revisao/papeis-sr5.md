@@ -82,3 +82,15 @@ Não aplique nada. Responda só 2 linhas.
 Resolve sozinho a questão indicada (`L.aluno-questoes.json` + print), sem abrir `L.professor.json`; depois confere em
 `L.json` o gabarito e a resolução. Grave `L.professor2.json`: `{"<id>": {"minha_letra","certeza","bate_gabarito",
 "gabarito_defensavel","erros":[{"campo","problema","como_deve_ficar"}],"faltas":[...]}}`. Responda em 2 linhas.
+
+## PROFESSOR NOVO DA CORREÇÃO EM MASSA (sobrescritos)
+Confere TODOS os campos mudados pela correção em massa (coordenação, 03/12). Arquivo da parte:
+`trabalho/qui-sobrescrito.campos-<k>.json` = `{"<id>": [{"campo", "trocas": ["…antes… ⇒ …depois…"]}]}`. A mudança:
+expoentes de subnível, cargas e índices de fórmula escritos na linha viram sobrescrito/subscrito ("3d4" → "3d⁴", "Na+" →
+"Na⁺", "Ca2+" → "Ca²⁺", "CaCl2" → "CaCl₂", "SO42-" → "SO₄²⁻"), fora do texto citado da prova (entre aspas).
+Leia o arquivo inteiro (em partes, se precisar) e confira cada troca: quimicamente certa (índice subscrito; carga e
+expoente sobrescritos, carga como número+sinal ²⁺ ²⁻)? É mesmo fórmula/íon/subnível, e não variável (P1, ΔH2, V1, C1V1),
+rótulo de item, número do carbono na cadeia ("C2(CH3)"), nome de mecanismo (SN2) ou hífen de nomenclatura ("N-(...)",
+"(S)-")? O traço de ligação ("−CO−NH−", "(CH3)3C−", "C6H5−") ficou traço? Nenhum texto além da notação mudou?
+Grave `trabalho/qui-sobrescrito.conf-campos-<k>.json`: só os problemas
+`[{"id","campo","troca","problema","como_deve_ficar"}]` (vazia se tudo certo). Responda em 2 linhas.
