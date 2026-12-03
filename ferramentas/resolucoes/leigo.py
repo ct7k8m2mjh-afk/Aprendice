@@ -118,7 +118,13 @@ def esconde_letras(r, e):
     random.Random('simb' + e['id']).shuffle(simb)
     mapa = dict(zip(letras, simb))
     solta = re.compile(r'(?<![A-Za-zÀ-ú0-9₀-₉\[])(?<![A-Za-z0-9]\.)([A-E])(?![A-Za-zÀ-ú0-9₀-₉⁺⁻²³(\]])')
-    troca = lambda t: solta.sub(lambda m: m.group(0) if e_gene(t, m.start(), m.end()) else mapa.get(m.group(1), m.group(1)), t)
+    # B (boro) e C (carbono) também são símbolos de elemento: se a questão fala do elemento, a letra fica (SR-5, 03/12)
+    texto = (str(e.get('texto_da_prova') or '') + json.dumps(e.get('alternativas') or {}, ensure_ascii=False)).lower()
+    alts = ' '.join(str(v) for v in (e.get('alternativas') or {}).values()) if isinstance(e.get('alternativas'), dict) else ''
+    elem = {L for L, nome in (('B', 'boro'), ('C', 'carbono')) if nome in texto
+            or re.search(r'(?<![A-Za-zÀ-ú0-9])' + L + r'(?![a-zà-ú0-9])', alts)}
+    troca = lambda t: solta.sub(lambda m: m.group(0) if e_gene(t, m.start(), m.end()) or m.group(1) in elem
+                                else mapa.get(m.group(1), m.group(1)), t)
     for p in r.get('passos') or []:
         if isinstance(p, dict):
             if isinstance(p.get('faz'), str):
