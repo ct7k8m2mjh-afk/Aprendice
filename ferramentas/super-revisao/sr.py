@@ -315,10 +315,16 @@ def cmd_leigo(lote, so=None):
         esc = lambda t: letra.sub(lambda x: x.group(1) + ' ' + mapa[x.group(2).upper()], str(t or ''))
         # o valor final: o texto da resposta depois de "Alternativa X —"
         final = re.sub(r'^\s*Alternativa\s+[A-E]\s*[—:-]\s*', '', str(r.get('resposta', ''))).strip(' .')
+        # o texto da alternativa certa também some (ex.: "R$ 17,00"), e a letra entre parênteses ("351 (C)") vira símbolo
+        qal = next((q for q in al['questoes'] if q['id'] == qid), {})
+        alt_certa = str((qal.get('alternativas') or {}).get(g) or '').strip(' .')
+        par = re.compile(r'\(([A-E])\)')
         def tira(t):
             t = esc(t)
-            if final and len(final) >= 3 and final in t:
-                t = t.replace(final, '???')
+            t = par.sub(lambda x: '(' + mapa[x.group(1)] + ')', t)
+            for v in (final, alt_certa):
+                if v and len(v) >= 2 and re.search(r'\d', v) and v in t:
+                    t = t.replace(v, '???')
             return t
         passos = []
         for p in r.get('passos') or []:
