@@ -18,5 +18,12 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 
 ## Para a coordenação
 
+- **Avaliar anulação** P3ec4878b (UNIRG 2021, F01.3, robô; oficial D): o texto diz que o robô "girou 150° no sentido
+  anti-horário"; ao pé da letra o ângulo entre os deslocamentos é 150° e o deslocamento dá cerca de 2,05 m, a IV fica
+  falsa e nenhuma alternativa fecha. O dado √45 = 6,7 do próprio enunciado mostra que a banca usou 30° entre os
+  vetores (cerca de 6,7 m), que dá a D. Dois professores, cada um sozinho, marcaram D e apontaram a mesma
+  incoerência. Sem gabarito publicado à vista (unirg.edu.br bloqueado nesta sessão). A resolução ficou com o oficial e
+  explica a leitura da banca.
+
 ## CONTINUAR DE: F01.1 (lotes 1 e 2 no professor e no aluno leigo)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.

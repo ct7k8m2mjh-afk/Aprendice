@@ -84,6 +84,12 @@ Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na vers
 
 ## Dado da questão para a coordenação
 
+- **texto-base-d12 (M04.5)**: o texto da questão no site perde algo que a resolução usa (a resolução foi corrigida
+  sem depender disso; o dado da questão não muda na super revisão): Pdca78976 (fração 5/8 aparece "8 / 5" em duas
+  linhas), 99dc3b22 (perde as frações 1/5, 1/12 e 1/6), P2a0f79c0 (omite a raiz: pede p + q + 14 em vez de
+  √(p + q + 14); p, q, n com "~~"), P3ed98f2e (alternativa D com resto da figura e comando truncado), Pd4ed1f8a (reação
+  sem a seta), P0b6da5de (alternativas vazias no arquivo).
+
 - Pd91e2943 (M04.1, urca-2024-2): o texto da alternativa E traz sobra do cabeçalho da página ("42 QUÍMICA - 31 A 45");
   deve ficar só "42". É dado da questão (não muda na super revisão); limpeza no banco pela coordenação.
 

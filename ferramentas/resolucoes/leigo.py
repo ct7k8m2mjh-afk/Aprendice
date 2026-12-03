@@ -87,6 +87,30 @@ def esconde(txt, gab, alt_certa, texto_alt=False):
     return s
 
 
+SIMB = ['[α]', '[β]', '[γ]', '[δ]', '[ε]']
+
+
+def esconde_letras(r, e):
+    """Química (SR-5, 03/12): passos como "Julgue C e D", "Confira B" ou um último passo com a conta "D" entregam a
+    letra. No `faz`, toda letra solta A–E vira um símbolo fixo da questão ([α]...), em ordem sorteada pelo id; na
+    `conta`, só quando a conta é só letras ("D", "C e D"). O leigo liga o símbolo à alternativa pelo conteúdo."""
+    r = json.loads(json.dumps(r))
+    letras = list(e.get('letras') or 'ABCDE')
+    simb = SIMB[:len(letras)]
+    random.Random('simb' + e['id']).shuffle(simb)
+    mapa = dict(zip(letras, simb))
+    solta = re.compile(r'(?<![A-Za-zÀ-ú0-9₀-₉\[])([A-E])(?![A-Za-zÀ-ú0-9₀-₉⁺⁻²³(\]])')
+    troca = lambda t: solta.sub(lambda m: mapa.get(m.group(1), m.group(1)), t)
+    for p in r.get('passos') or []:
+        if isinstance(p, dict):
+            if isinstance(p.get('faz'), str):
+                p['faz'] = troca(p['faz'])
+            c = p.get('conta')
+            if isinstance(c, str) and re.fullmatch(r'\s*[A-E](\s*(,|e|ou)\s*[A-E])*\s*[.]?\s*', c):
+                p['conta'] = troca(c)
+    return r
+
+
 def limpa(v, gab, alt, texto_alt=False):
     if isinstance(v, str):
         return esconde(v, gab, alt, texto_alt)
@@ -105,13 +129,14 @@ def cmd_prepara(lote, t=1, ids=None):
         ent = [e for e in ent if e['id'] in ids]
     rs, qs = [], []
     for e in ent:
-        r = res_atual(e)
+        r = esconde_letras(res_atual(e), e)
         gab = e['gabarito_oficial']
         alts = e.get('alternativas') or {}
         alt = alts.get(gab) if isinstance(alts, dict) else None
         # nas erradas, nenhuma letra de alternativa aparece ("A alternativa B sai de...") para o leigo não eliminar pela letra
         erradas = [re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+\(?[A-E]\)?(?![a-zà-ú])', lambda m: m.group(1) + ' ' + ESC,
-                          limpa(v, gab, alt))
+                          re.sub(r'^\(?' + k + r'\)?(?=\s+(?:não|sai|é|está|traz|diz|erra|inverte|troca|confunde|usa|soma|esquece|falha|fica|seria|vem|aparece|descreve|afirma|cai)\b)', ESC,
+                                 limpa(v, gab, alt)))
                    for k, v in sorted((r.get('erradas') or {}).items()) if k != gab]
         random.Random(e['id']).shuffle(erradas)
         rs.append({'id': e['id'],

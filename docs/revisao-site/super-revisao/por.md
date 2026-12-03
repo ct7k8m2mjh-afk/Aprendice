@@ -103,6 +103,9 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.1 (lote m15) | 15 | 14 | 1 (Pdb124d8b: acerta a A; após 2 rodadas resta só vocabulário, posto em nota — leigo-limite) | 0 |
 | P01.2 (lote 28, fluxo novo) | 15 | 10 | 5 (passaram na 2ª tentativa; Pa54f4d18 e Pb325f77c são texto-base-d12) | 0 |
 | P01.2 (lote 29, fluxo novo) | 15 | 14 | 1 (passou na 2ª tentativa) | 0 |
+| P01.2 (lote 30, fluxo novo) | 15 | 10 | 5 (passaram na 2ª tentativa; P293f6de3 é texto-base-d12) | 0 |
 | P01.1 (lote m16) | 15 | 15 | 0 | 0 |
 | P01.1 (lote m17) | 3 | 3 | 0 | 0 |
 | P01.2 (conversão m1) | 15 | 15 | 0 | 0 |
+| P01.1 (lote 18, fluxo novo; reteste após o modelo) | 9 | 8 | 1 (P3d7fe2bd: texto-base-d12, sem rodadas extras) | 0 |
+| P01.2 (lote 31, fluxo novo) | 15 | 10 | 5 (P1441e1f2 passou na 2ª; P10912a6c e P3e12f486 texto-base-d12; P9c59e0ee passou na 3ª; Pc176f9c9 sem acerto pleno após 3 tentativas: questão discutível, ver por-achados) | 1 |
