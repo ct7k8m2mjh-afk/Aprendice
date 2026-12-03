@@ -65,7 +65,7 @@ function ItemNav({ para, icone, children, fim, extra, destaque }: { para: string
   const loc = useLocation();
   const ativoExtra = para !== '/materias' && destinoAtivo(loc.pathname, loc.search) === para;
   return (
-    <NavLink to={para} end={fim} className={({ isActive }) => 'item-nav' + (destaque && isActive ? ' nav-destaque' : '') + (isActive || ativoExtra ? ' ativo' : '')} title={typeof children === 'string' ? children : undefined}>
+    <NavLink to={para} end={fim} className={({ isActive }) => 'item-nav' + (destaque ? ' nav-inicio' : '') + (destaque && isActive ? ' nav-destaque' : '') + (isActive || ativoExtra ? ' ativo' : '')} title={typeof children === 'string' ? children : undefined}>
       <Icone nome={icone} /><span className="rotulo">{children}</span>{extra}
     </NavLink>
   );
