@@ -26,8 +26,8 @@ CONTINUAR DE: G02.2 (lote 1); G01.1 a G02.1 feitos; críticos de tela feitos at�
 | G01.4 | 35 | 3 | 93 | 2/22/35 | — | 26 / 8 (+1 leigo-limite: P2132b9f0, máscara do teste) |
 | G01.5 | 6 | 1 | 23 | 1/14/14 | — | 2 / 1 (+3 leigo-limite após 4 tentativas) |
 | G01.6 | 50 | 4 | 131 | 1/31/78 | — | 37 / 12 (+1 leigo-limite por dado de atlas: P4b9220af) |
-| G01.7 | 28 | 2 | 87 | 0/18/36 | — | 21 / 5 (+2 leigo-limite: P15b9f110 leitura da banca; P471370ae, sonnet acerta, haiku pede ponto novo a cada rodada) |
-| G02.1 | 17 | 2 | 37 | 0/12/19 | — | 13 / 2 (+2 leigo-limite, alternativa certa imprecisa: P7c3d1af6 "acima de 6 000 ºC"; Pca41f424 litosfera sem o topo do manto) |
+| G01.7 | 28 | 2 | 87 | 0/18/36 | — | 21 / 5 (+2 leigo-limite: P15b9f110 leitura da banca; P471370ae, aceito pela coordenação em 03/12) |
+| G02.1 | 17 | 2 | 37 | 0/12/19 | 2 gabarito discutível (P7c3d1af6, Pca41f424; com a coordenação para o dono) | 13 / 2 (+2 leigo-limite, alternativa certa imprecisa: P7c3d1af6 "acima de 6 000 ºC"; Pca41f424 litosfera sem o topo do manto) |
 
 ## Gabaritos para a coordenação
 
