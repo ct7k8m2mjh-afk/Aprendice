@@ -162,9 +162,15 @@ DESSUB = str.maketrans('₀₁₂₃₄₅₆₇₈₉', '0123456789')
 
 def converte_trecho(t):
     # índice já subscrito volta a dígito e a fórmula inteira é refeita: "(CH₃)2CH" -> "(CH₃)₂CH" (idempotente)
-    t = re.sub(r'(?<![A-Za-zÀ-ú0-9ℓ])[A-Za-z(][A-Za-zℓ0-9()₀-₉]*[₀-₉][A-Za-zℓ0-9()₀-₉]*',
-               lambda m: m.group(0).translate(DESSUB) if len(re.findall(r'[A-Z]', m.group(0))) >= 2
-               and not re.fullmatch(r'(?:[PCVTn]\d*)+', m.group(0).translate(DESSUB)) else m.group(0), t)
+    def _dessub(m):
+        tok = m.group(0)
+        d = tok.translate(DESSUB)
+        if len(re.findall(r'[A-Z]', tok)) < 2 or re.fullmatch(r'(?:[PCVTn]\d*)+', d):
+            return tok
+        # só desfaz o subscrito se a fórmula refeita mantiver todos os subscritos (senão "M(NO₃)₄" voltaria à linha)
+        r = TOKEN.sub(troca_formula, d)
+        return d if sum(c in '₀₁₂₃₄₅₆₇₈₉' for c in r) >= sum(c in '₀₁₂₃₄₅₆₇₈₉' for c in tok) else tok
+    t = re.sub(r'(?<![A-Za-zÀ-ú0-9ℓ])[A-Za-z(][A-Za-zℓ0-9()₀-₉]*[₀-₉][A-Za-zℓ0-9()₀-₉]*', _dessub, t)
     t = ELETRON.sub('e⁻', t)
     # carga com o número já sobrescrito e o sinal na linha: "Sr²+", "CO₃²−" -> "Sr²⁺", "CO₃²⁻"
     t = re.sub(r'(?:(?<=[A-Za-zℓ₀-₉)\]])|(?<=[A-Za-zℓ)]\d))([⁰¹²³⁴⁵⁶⁷⁸⁹]+)([+\-−–])(?=$|[\s,.;:)\]}(/?!])', lambda m: m.group(1) + m.group(2).translate(SUP), t)
@@ -241,7 +247,7 @@ def teste():
         'PO3F2-(aq)': 'PO₃F²⁻(aq)', 'grupo (CH3−)': 'grupo (CH₃−)', 'C6H5− e (CH3)3C−': 'C₆H₅− e (CH₃)₃C−',
         'H2N− e H3CO−': 'H₂N− e H₃CO−', 'P1V1 = P2V2': 'P1V1 = P2V2', 'C2(CH3)': 'C2(CH₃)', 'COO− e OH−': 'COO⁻ e OH⁻',
         'H2O(l)': 'H₂O(l)', '(CH₃)2CH−CH2−COOH': '(CH₃)₂CH−CH₂−COOH', 'Hg2²⁺': 'Hg₂²⁺', 'S2O32– e SO42–': 'S₂O₃²⁻ e SO₄²⁻',
-        '2 e− + OH⁻': '2 e⁻ + OH⁻', 'e-mail': 'e-mail', 'Sr²+ e CO₃²−': 'Sr²⁺ e CO₃²⁻', 'M(CO2) e Cl2?': 'M(CO₂) e Cl₂?', 'O₂/H2O2': 'O₂/H₂O₂', 'CaC2O4·H₂O': 'CaC₂O₄·H₂O', '3HNO3 + 3H2O': '3HNO₃ + 3H₂O',
+        '2 e− + OH⁻': '2 e⁻ + OH⁻', 'e-mail': 'e-mail', 'M(NO₃)₄ e (UF₆)': 'M(NO₃)₄ e (UF₆)', 'Sr²+ e CO₃²−': 'Sr²⁺ e CO₃²⁻', 'M(CO2) e Cl2?': 'M(CO₂) e Cl₂?', 'O₂/H2O2': 'O₂/H₂O₂', 'CaC2O4·H₂O': 'CaC₂O₄·H₂O', '3HNO3 + 3H2O': '3HNO₃ + 3H₂O',
         'g/mol e 10 mL': 'g/mol e 10 mL', '1,5 L2': '1,5 L2', 'Aℓ2(SO4)3 e MnCℓ2': 'Aℓ₂(SO₄)₃ e MnCℓ₂', 'Aℓ2(SO₄)₃': 'Aℓ₂(SO₄)₃', 'S2⁻ e I3⁻': 'S²⁻ e I₃⁻', '(O– e (CH3COO–': '(O– e (CH₃COO–', 'K = K1 × K2²': 'K = K1 × K2²', 'grupo CH3CO– e OH–': 'grupo CH₃CO– e OH⁻', 'P₁V₁ = P₂V₂': 'P₁V₁ = P₂V₂', 'T₁ e V₂': 'T₁ e V₂', 'C₆H₅': 'C₆H₅', 'HCO3⁻ e NH4⁺': 'HCO₃⁻ e NH₄⁺', 'C2H5−O−C2H5': 'C₂H₅−O−C₂H₅', 'CH3−CH2−': 'CH₃−CH₂−',
         '(sem H2) e (N2)': '(sem H₂) e (N₂)', 'CH2═CH2': 'CH₂═CH₂', 'C(Fe2+': 'C(Fe²⁺', '[C6(H2O)5]n': '[C₆(H₂O)₅]n', '(Al2(SO4)3': '(Al₂(SO₄)₃',
         'CH3(CH2)n': 'CH₃(CH₂)n', 'C(CH3)(COOCH3)': 'C(CH₃)(COOCH₃)', 'N-(4-hidroxifenil)': 'N-(4-hidroxifenil)',
