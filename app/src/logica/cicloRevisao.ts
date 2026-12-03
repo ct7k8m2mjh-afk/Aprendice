@@ -1,13 +1,14 @@
 /**
  * MÉTODO APRENDICE DE REVISÃO — fase 1 (docs/estrategia-revisao.md, pilar 1; comandos 24 e 26 do dono).
  * Ciclo de 5 tempos para cada conteúdo, sem DOM (testado em testes/revisaoSlides.test.ts):
- *   1. pergunta primeiro — 2 ou 3 questões reais do conteúdo, no nível do aluno, ANTES dos slides, com a certeza;
+ *   1. pergunta primeiro — 2 ou 3 questões reais do conteúdo, no nível do aluno, ANTES dos slides;
  *   2. ver acontecer — os slides (menos o "fixe"); conceito com frase-chave e fórmula pedem a tentativa antes de mostrar;
  *   3. lembrar sem olhar — as 3 linhas do slide "fixe" viram 3 lacunas;
  *   4. aplicar em questão nova — 1 a 3 questões reais diferentes das do tempo 1, do mesmo conteúdo;
  *   5. voltar no dia certo — o conteúdo ganha a data de volta.
- * As respostas às questões entram também em `q[id].tent` (ctx "slides"): o que o aluno erra, chuta ou erra com certeza
- * entra na revisão espaçada que já existe (pilar 3: a certeza já decide a fila em logica/revisao.ts).
+ * As respostas às questões entram também em `q[id].tent` (ctx "slides"): o que o aluno erra entra na
+ * revisão espaçada que já existe (logica/revisao.ts). A certeza saiu da tela (dono, 02/12/2026): o `conf` antigo fica nos
+ * dados, mas não decide mais nada.
  * Fase 2 (pilar 2): a volta do conteúdo usa a escada abaixo encurtada pela data da prova (logica/revisao.ts, intervalo).
  */
 import type { Questao } from '../dados/tipos';
@@ -163,8 +164,7 @@ export function sessaoBoa(x: Pick<SessaoRevisao, 'apl' | 'lembrou' | 'pre'>): bo
   const lemb = Object.values(x.lembrou);
   const naoLembrou = lemb.filter((v) => v === 'e').length;
   const errouApl = x.apl.some((r) => !r.ok);
-  const certezaErrada = [...x.pre, ...x.apl].some((r) => !r.ok && r.conf === 'certeza');
-  return !errouApl && !certezaErrada && naoLembrou <= Math.floor(lemb.length / 4);
+  return !errouApl && naoLembrou <= Math.floor(lemb.length / 4);
 }
 
 /** Próxima volta do conteúdo: sessão boa sobe um degrau (1ª boa: 3 dias); ruim volta ao começo (amanhã). */

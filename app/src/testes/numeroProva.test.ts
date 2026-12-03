@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { NumeroDaProva, fonteDaQuestao } from '../logica/numeroProva';
-import { EnunciadoQuestao, FonteQuestao } from '../ui/QuestaoCartao';
+import { EnunciadoQuestao, FonteQuestao, LinhaFonte } from '../ui/QuestaoCartao';
 import { ResolucaoView } from '../ui/Resolucao';
 import type { Questao, Resolucao } from '../dados/tipos';
 
@@ -36,11 +36,15 @@ describe('número da questão da prova só no simulado (d03, 02/12/2026)', () =>
     expect(html(createElement(EnunciadoQuestao, { q, print: null }), true)).toContain('questão 37');
   });
 
-  it('correção (cabeçalho da resolução) e aba Fonte seguem a mesma regra', () => {
-    const res = (sim: boolean) => html(createElement(ResolucaoView, { q, r, marcada: 'C' }), sim);
-    expect(res(false)).toContain('São Camilo 2022');
-    expect(res(false)).not.toMatch(/questão 37/);
-    expect(res(true)).toContain('São Camilo 2022, questão 37');
+  it('linha da fonte embaixo da questão e aba Fonte seguem a mesma regra; a correção não repete a fonte (dono, 02/12/2026)', () => {
+    const linha = (sim: boolean) => html(createElement(LinhaFonte, { q }), sim);
+    expect(linha(false)).toContain('São Camilo 2022');
+    expect(linha(false)).not.toMatch(/questão 37/);
+    expect(linha(true)).toContain('São Camilo 2022 · questão 37');
+    // a fonte saiu do meio da correção: nem no cabeçalho nem no rodapé
+    const res = html(createElement(ResolucaoView, { q, r, marcada: 'C' }), true);
+    expect(res).not.toContain('São Camilo');
+    expect(res).not.toContain('Fonte:');
     const fonte = (sim: boolean) => html(createElement(FonteQuestao, { q }), sim);
     expect(fonte(false)).not.toContain('<dt>Questão</dt>');
     expect(fonte(true)).toContain('<dt>Questão</dt><dd>37</dd>');
@@ -62,5 +66,23 @@ describe('número da questão da prova só no simulado (d03, 02/12/2026)', () =>
     expect(app).toMatch(/<NumeroDaProva\.Provider value=\{true\}><SimuladoExec \/>/);
     expect(app).toMatch(/<NumeroDaProva\.Provider value=\{true\}><SimuladoResultado \/>/);
     expect(app.match(/NumeroDaProva\.Provider/g)?.length).toBe(4); // abre e fecha, duas rotas
+  });
+});
+
+// Dono, 02/12/2026: Questão Aprendice não mostra fonte, crédito nem link de origem; só a identificação.
+describe('Questão Aprendice sem fonte', () => {
+  const qa = { ...q, escola: 'Questão Aprendice', ano: '', banca: '', origem: 'site', url: 'https://exemplo.com/origem' } as unknown as Questao;
+  it('nem linha da fonte, nem crédito no enunciado, nem fonte na correção', () => {
+    expect(html(createElement(LinhaFonte, { q: qa }), false)).toBe('');
+    const en = html(createElement(EnunciadoQuestao, { q: qa, print: null }), false);
+    expect(en).toContain('Questão Aprendice');
+    expect(en).not.toContain('Fonte:');
+    expect(en).not.toContain('©');
+    expect(en).not.toContain('href');
+    const res = html(createElement(ResolucaoView, { q: qa, r, marcada: 'C' }), false);
+    expect(res).not.toContain('Fonte:');
+    expect(res).not.toContain('href');
+    expect(fonteDaQuestao(qa, true)).toBe('Questão Aprendice');
+    expect(html(createElement(FonteQuestao, { q: qa }), false)).not.toContain('href');
   });
 });

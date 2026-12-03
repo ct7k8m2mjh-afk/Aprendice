@@ -50,11 +50,12 @@ describe('revisão espaçada de questões (1, 3, 7, 16, 35 dias)', () => {
     const eq: EstadoQuestao = { tent: [{ letra: 'A', ok: false, ts: t0, seg: 30 }, { letra: 'B', ok: true, ts: t0 + 60000, seg: 20 }] };
     expect(filaDe(eq)!.etapa).toBe(0);
   });
-  it('chute certo também entra na fila', () => {
-    expect(filaDe({ tent: [{ letra: 'B', ok: true, ts: t0, seg: 10, conf: 'chute' }] })).not.toBeNull();
+  it('acerto com dica também entra na fila', () => {
+    expect(filaDe({ tent: [{ letra: 'B', ok: true, ts: t0, seg: 10, dica: 1 }] })).not.toBeNull();
   });
-  it('acerto seguro direto não entra na fila', () => {
-    expect(filaDe({ tent: [{ letra: 'B', ok: true, ts: t0, seg: 10, conf: 'certeza' }] })).toBeNull();
+  it('acerto direto não entra na fila, mesmo com a certeza antiga "chutei" (a certeza saiu da tela, dono 02/12/2026)', () => {
+    expect(filaDe({ tent: [{ letra: 'B', ok: true, ts: t0, seg: 10 }] })).toBeNull();
+    expect(filaDe({ tent: [{ letra: 'B', ok: true, ts: t0, seg: 10, conf: 'chute' }] })).toBeNull();
   });
 });
 

@@ -38,8 +38,9 @@ describe('origem do link da questão', () => {
       const src = readFileSync(f, 'utf8');
       expect(src, f).not.toMatch(/href=\{q\.url\}/);
       expect(src, f).not.toMatch(/Abrir a fonte original/);
-      expect(src, f).toMatch(/href=\{cred\.site\}/);
     }
+    // o link (site oficial da banca) fica só na linha da fonte embaixo da questão e na aba Fonte (dono, 02/12/2026)
+    expect(readFileSync('src/ui/QuestaoCartao.tsx', 'utf8')).toMatch(/href=\{cred\.site\}/);
   });
   it('lista de exercícios e link quebrado não lançam erro', () => {
     expect(origemDoLink('https://x.y', 'site').tipo).toBe('lista');

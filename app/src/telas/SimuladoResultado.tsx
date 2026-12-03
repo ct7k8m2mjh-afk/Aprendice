@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { carregaResolucoes, useTodasMaterias } from '../dados/conteudo';
 import { nomeMateria } from '../dados/materias';
 import { useEstado } from '../estado/loja';
@@ -27,6 +27,43 @@ export function SimuladoResultado() {
   const qqAberta = questaoDoItem(itAberto, prova, todas);
   const qAberta = qqAberta?.q;
   useEffect(() => { if (itAberto?.m && !itAberto.p && qAberta) carregaResolucoes(itAberto.m, qAberta.sub).then((r) => setRes((o) => ({ ...o, ...r }))); }, [itAberto, qAberta]);
+
+  // barra "Anterior · Questão 3 de 10 · Próxima" na correção aberta (proposta 2b aprovada pelo dono, 02/12/2026): passa
+  // pelas questões que estão na grade (todas ou só os erros), sem voltar à lista; não cria entrada no histórico, então o
+  // Voltar do navegador sai do resultado como antes
+  const navRef = useRef<HTMLDivElement>(null);
+  const visiveis = f ? f.itens.filter((x) => filtro === 'todas' || !x.ok) : [];
+  const ordem = itAberto && visiveis.includes(itAberto) ? visiveis : f?.itens || [];
+  const pos = itAberto ? ordem.indexOf(itAberto) : -1;
+  const antId = pos > 0 ? ordem[pos - 1].id : null;
+  const proxId = pos >= 0 && pos < ordem.length - 1 ? ordem[pos + 1].id : null;
+  const passa = (id: string | null) => {
+    if (!id) return;
+    setAberta(id);
+    // a barra fica no alto da tela: quem leu a correção até o fim começa a próxima do topo
+    requestAnimationFrame(() => { const b = navRef.current; if (b && b.getBoundingClientRect().top < 0) b.scrollIntoView({ block: 'start' }); });
+  };
+  const teclas = useRef({ antId, proxId, passa });
+  teclas.current = { antId, proxId, passa };
+  const comCorrecao = !!(itAberto && qAberta);
+  useEffect(() => {
+    if (!comCorrecao) return;
+    // setas ← e →: a resolução animada usa as mesmas setas enquanto toca ou com o foco nela e as segura antes (captura);
+    // aqui só chegam as que sobram. Campos, grupos de opção (setas trocam a opção) e a lupa aberta também ficam de fora.
+    const fn = (ev: KeyboardEvent) => {
+      if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey || ev.shiftKey) return;
+      if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+      const alvo = ev.target as HTMLElement | null;
+      if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA' || alvo.tagName === 'SELECT' || alvo.isContentEditable || alvo.closest('[role="radiogroup"],[role="tablist"],[role="slider"]'))) return;
+      if (document.querySelector('.veu')) return;
+      const id = ev.key === 'ArrowLeft' ? teclas.current.antId : teclas.current.proxId;
+      if (!id) return;
+      ev.preventDefault();
+      teclas.current.passa(id);
+    };
+    addEventListener('keydown', fn);
+    return () => removeEventListener('keydown', fn);
+  }, [comCorrecao]);
 
   if (!f) return <div className="conteudo vazio"><h3>Resultado não encontrado</h3><p>Este simulado não está no seu histórico. Os que você entregou ficam na aba Histórico.</p><Link className="btn sec" to="/simulados?aba=historico">Ver o histórico</Link></div>;
   if (!todas) return <div className="conteudo"><Carregando /></div>;
@@ -78,6 +115,11 @@ export function SimuladoResultado() {
         </div>
         {itAberto && qAberta && (
           <div className={itAberto.m ? `m-${itAberto.m}` : ''} style={{ marginTop: 18 }}>
+            <div className="sr-nav" ref={navRef} role="group" aria-label="Passar de uma questão para outra">
+              <button type="button" className="btn sec peq" onClick={() => passa(antId)} disabled={!antId} aria-label="Questão anterior" title="Questão anterior (←)"><Icone nome="esquerda" tam={16} /><span>Anterior</span></button>
+              <span className="sr-pos num" aria-live="polite"><b>Questão {f.itens.indexOf(itAberto) + 1}</b> de {f.itens.length}</span>
+              <button type="button" className="btn sec peq" onClick={() => passa(proxId)} disabled={!proxId} aria-label="Próxima questão" title="Próxima questão (→)"><span>Próxima</span><Icone nome="direita" tam={16} /></button>
+            </div>
             <article className="folha q-cartao"><EnunciadoQuestao q={qAberta} print={qqAberta?.print ?? null} {...(itAberto.p
                 ? { semFonte: true, antes: <CabQuestaoSim n={f.itens.indexOf(itAberto) + 1} grupo={itAberto.m ? nomeMateria(itAberto.m) : grupoDoItem(itAberto)} nome={nomeConteudoDoItem(itAberto, qAberta.sub, todas)} /> }
                 : { numero: grupoDoItem(itAberto) })} /></article>
@@ -85,7 +127,11 @@ export function SimuladoResultado() {
           </div>
         )}
       </section>
-      <div className="fc-acoes" style={{ marginTop: 28 }}><Link to="/revisao" className="btn sec">Ir para a revisão</Link><Link to={f.itens.some((x) => x.p) ? '/simulados' : '/simulados?aba=conteudo'} className="btn">Outro simulado</Link></div>
+      <div className="fc-acoes sr-acoes" style={{ marginTop: 28 }}>
+        {/* "Refazer erradas" (proposta 2 aprovada pelo dono, 02/12/2026): simulado novo só com as erradas e as em branco;
+            some quando não houve erro */}
+        {nRev > 0 && <Link to={`/simulados/refazer/${f.ts}`} className="btn sec sr-refazer">Refazer erradas</Link>}
+        <Link to="/revisao" className="btn sec">Ir para a revisão</Link><Link to={f.itens.some((x) => x.p) ? '/simulados' : '/simulados?aba=conteudo'} className="btn">Outro simulado</Link></div>
     </div>
   );
 }

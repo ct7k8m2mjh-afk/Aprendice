@@ -109,7 +109,10 @@ export function FaixaTemas({ mc, s, atual, compacta = false }: { mc: MateriaCarr
   useEffect(() => {
     const el = rolo.current?.querySelector<HTMLElement>('.ft-item.atual');
     // sem animação: a rolagem suave era interrompida pelo alinhamento da grade e o tema atual ficava fora da tela (revisão 02/12)
-    if (el && rolo.current) rolo.current.scrollTo({ left: el.offsetLeft - rolo.current.clientWidth / 2 + el.clientWidth / 2, behavior: 'instant' });
+    // faixa em pílulas (tela do conteúdo no celular, proposta 5): o tema atual fica no começo da faixa, não no meio
+    const r = rolo.current;
+    const pilula = !!el && getComputedStyle(el).flexDirection === 'row';
+    if (el && r) r.scrollTo({ left: pilula ? el.offsetLeft - r.offsetLeft - parseFloat(getComputedStyle(r).paddingLeft) : el.offsetLeft - r.clientWidth / 2 + el.clientWidth / 2, behavior: 'instant' });
     mede();
   }, [atual]);
   return (

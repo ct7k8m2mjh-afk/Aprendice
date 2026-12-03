@@ -1,8 +1,8 @@
-import { materiaDaArea, type ProvaCompleta } from '../dados/provasCompletas';
+import { materiaDaArea, type ProvaCompleta, type QuestaoProva } from '../dados/provasCompletas';
 import { materiaAtual, type MateriaId, type Questao } from '../dados/tipos';
 import { nomeMateria } from '../dados/materias';
 import { provaPorId } from '../dados/provas';
-import type { ItemSimulado } from '../estado/tipos';
+import type { ItemSimulado, SimuladoFeito } from '../estado/tipos';
 
 export interface PlanoSimulado {
   sid: string;
@@ -10,6 +10,12 @@ export interface PlanoSimulado {
   descricao: string;
   itens: ItemSimulado[];
   segPorQuestao: number;
+  /** tempo total fixo (ENEM por dia: o tempo oficial do dia); sem ele, itens x segPorQuestao */
+  limiteSeg?: number;
+  /** de onde vem o tempo fixo, para a frase do cronômetro (ex.: "o tempo oficial do 1º dia") */
+  tempoOficial?: string;
+  /** título da página de configuração quando a parte escolhida muda o título do simulado (ex.: "ENEM 2024") */
+  tituloBase?: string;
 }
 
 /** Tempo por questão: o da prova oficial (duração / número de questões); senão o do catálogo; senão 3 min. */
@@ -21,14 +27,54 @@ export function tempoPorQuestao(p: Pick<ProvaCompleta, 'duracao_horas' | 'total_
   return 180;
 }
 
-/** Simulado = a prova inteira, na ordem original, com todas as matérias. */
-export function planoDaProva(p: ProvaCompleta): PlanoSimulado {
+/**
+ * ENEM por dia (proposta 3, aprovada pelo dono em 02/12/2026): o simulado do ENEM pode ser o 1º dia (Linguagens e
+ * Ciências Humanas), o 2º dia (Ciências da Natureza e Matemática) ou a prova inteira, cada um com o tempo oficial.
+ * O 1º dia tem 5 h 30 (com a redação, que fica fora do simulado) e o 2º, 5 h.
+ */
+export type ParteEnem = 'd1' | 'd2' | 'inteira';
+export const PARTES_ENEM: Record<ParteEnem, { dia: string; nome: string; seg: number; tempo: string; descricao: string; tempoOficial: string }> = {
+  d1: { dia: '1º dia', nome: 'Linguagens e Humanas', seg: 5.5 * 3600, tempo: '5 h 30', tempoOficial: 'o tempo oficial do 1º dia',
+    descricao: '1º dia do ENEM, na ordem original: Linguagens e Ciências Humanas.' },
+  d2: { dia: '2º dia', nome: 'Natureza e Matemática', seg: 5 * 3600, tempo: '5 h', tempoOficial: 'o tempo oficial do 2º dia',
+    descricao: '2º dia do ENEM, na ordem original: Ciências da Natureza e Matemática.' },
+  inteira: { dia: 'Os dois dias', nome: 'Prova inteira', seg: 10.5 * 3600, tempo: '10 h 30', tempoOficial: 'o tempo oficial dos dois dias',
+    descricao: 'Prova completa, na ordem original, com todas as matérias.' },
+};
+export const ORDEM_PARTES: ParteEnem[] = ['d1', 'd2', 'inteira'];
+export function ehParteEnem(x: string | null | undefined): x is ParteEnem { return x === 'd1' || x === 'd2' || x === 'inteira'; }
+
+/** A prova é dividida em dias (por enquanto só o ENEM). */
+export function temPartes(p: Pick<ProvaCompleta, 'catalogoId'>): boolean { return p.catalogoId === 'enem'; }
+
+const AREA_DIA: Record<string, 'd1' | 'd2'> = { 'Linguagens': 'd1', 'Ciências Humanas': 'd1', 'Ciências da Natureza': 'd2', 'Matemática': 'd2' };
+const MATERIA_DIA: Partial<Record<MateriaId, 'd1' | 'd2'>> = { por: 'd1', ing: 'd1', his: 'd1', geo: 'd1', fs: 'd1', bio: 'd2', qui: 'd2', fis: 'd2', mat: 'd2' };
+/** Dia da questão no ENEM: pela área impressa na prova (a do caderno: uma questão de Geografia em Ciências da Natureza
+ *  é do 2º dia); sem área conhecida, pela matéria (Português, com literatura e artes, Inglês, História, Geografia,
+ *  Filosofia e Sociologia no 1º; Biologia, Química, Física e Matemática no 2º); por fim, pelo caderno. */
+export function diaDaQuestao(q: Pick<QuestaoProva, 'area' | 'materia' | 'caderno'>): 'd1' | 'd2' | null {
+  const a = AREA_DIA[q.area];
+  if (a) return a;
+  const m = materiaAtual(q.materia) || materiaDaArea(q.area);
+  if (m && MATERIA_DIA[m]) return MATERIA_DIA[m]!;
+  const c = /^(d[12])-/.exec(q.caderno || '');
+  return c ? (c[1] as 'd1' | 'd2') : null;
+}
+
+/** Simulado = a prova inteira, na ordem original, com todas as matérias. No ENEM, também um dia só (parte).
+ *  A prova inteira mantém o sid de sempre ("prova:<id>"): simulados começados antes continuam; o dia leva ":d1"/":d2". */
+export function planoDaProva(p: ProvaCompleta, parte: ParteEnem = 'inteira'): PlanoSimulado {
+  const partes = temPartes(p);
+  const pt = partes ? parte : 'inteira';
+  const qs = pt === 'inteira' ? p.questoes : p.questoes.filter((q) => diaDaQuestao(q) === pt);
+  const info = PARTES_ENEM[pt];
   return {
-    sid: 'prova:' + p.id,
-    titulo: p.titulo,
-    descricao: 'Prova completa, na ordem original, com todas as matérias.',
-    itens: p.questoes.map((q) => ({ id: q.id, p: p.id, a: q.area, m: materiaAtual(q.materia) || materiaDaArea(q.area) })),
+    sid: 'prova:' + p.id + (pt === 'inteira' ? '' : ':' + pt),
+    titulo: pt === 'inteira' ? p.titulo : `${p.titulo} · ${info.dia}`,
+    descricao: info.descricao,
+    itens: qs.map((q) => ({ id: q.id, p: p.id, a: q.area, m: materiaAtual(q.materia) || materiaDaArea(q.area) })),
     segPorQuestao: tempoPorQuestao(p),
+    ...(partes ? { limiteSeg: info.seg, tempoOficial: info.tempoOficial, tituloBase: p.titulo } : {}),
   };
 }
 
@@ -80,4 +126,28 @@ export function planoDoConteudo(m: MateriaId, banco: Questao[], subs: string[], 
 export function classeCorSimulado(sid: string): string {
   const m = /^conteudo:([a-z]+)/.exec(sid);
   return m ? ` m-${m[1]}` : '';
+}
+
+/** Marca do sid de um simulado "Refazer erradas": `<sid de origem>|refazer:<ts do resultado>`. */
+const REFAZER = '|refazer:';
+const PREFIXO_REFAZER = 'Refazer erradas · ';
+
+/**
+ * "Refazer erradas" (proposta 2 aprovada pelo dono, 02/12/2026): um simulado novo só com as questões que o aluno errou ou
+ * deixou em branco num simulado entregue, na mesma ordem. O sid guarda o de origem (a cor da matéria e o "Por conteúdo"
+ * do resultado continuam valendo) mais o momento do resultado, para não se confundir com o simulado original nem com a
+ * prova inteira já feita. Refazer de um refazer volta ao sid e ao título de origem, sem acumular.
+ */
+export function planoRefazer(f: Pick<SimuladoFeito, 'sid' | 'titulo' | 'ts' | 'itens'>, segPorQuestao: number): PlanoSimulado {
+  const itens: ItemSimulado[] = f.itens.filter((x) => !x.ok).map(({ m, id, p, a }) => ({ ...(m ? { m } : {}), id, ...(p ? { p } : {}), ...(a ? { a } : {}) }));
+  const base = f.titulo.startsWith(PREFIXO_REFAZER) ? f.titulo.slice(PREFIXO_REFAZER.length) : f.titulo;
+  return {
+    sid: f.sid.split(REFAZER)[0] + REFAZER + f.ts,
+    titulo: PREFIXO_REFAZER + base,
+    descricao: itens.length === 1
+      ? 'A questão que você errou ou deixou em branco neste simulado.'
+      : `As ${itens.length} questões que você errou ou deixou em branco neste simulado, na mesma ordem.`,
+    itens,
+    segPorQuestao,
+  };
 }

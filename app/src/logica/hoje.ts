@@ -6,7 +6,7 @@
  *    daquele conteúdo, na média das provas-alvo (cada prova pesa igual, para uma prova de banco grande não engolir as
  *    outras). Sem prova-alvo com questões no banco, a fatia vem do banco inteiro (da região do aluno);
  *  - fraqueza: pela memória de cada questão já feita (fase 2, logica/revisao.ts): esqueceu 1; errou e ainda não
- *    acertou 0,8 (+0,2 se errou com certeza); 1 ou 2 acertos espaçados 0,4; domina 0. Média das feitas;
+ *    acertou 0,8; 1 ou 2 acertos espaçados 0,4; domina 0. Média das feitas;
  *  - risco de esquecer: 1 − R(hoje), R = e^(−t/S); questão errada por último conta 1; vencida na agenda, no mínimo 0,5.
  * Nota = (0,15 + 0,85 × peso relativo) × (0,2 + fraqueza) × (0,2 + risco). Os pisos evitam que um fator zerado
  * apague os outros. Conteúdo nunca estudado entra com fraqueza 0,5 e risco 0,6 (o aluno ainda não mostrou que sabe):
@@ -99,7 +99,7 @@ export function fraquezaQuestao(m: Memoria, agora: number): number {
   const d = dominioDe(m, agora);
   if (d === 'esqueceu') return 1;
   if (d === 'domina') return 0;
-  if (m.ultimaFraca) return Math.min(1, 0.8 + (m.certeza ? 0.2 : 0));
+  if (m.ultimaFraca) return 0.8;
   return 0.4;
 }
 
@@ -130,8 +130,6 @@ export interface ItemHoje {
   nota: number;
   /** questões vencidas na agenda (regra da fase 2) */
   vencidas: number;
-  /** vencidas cujo último erro foi com certeza */
-  certeza: number;
   /** feitas que o aluno esqueceu (fora da agenda) */
   esquecidas: number;
   /** questões novas sugeridas */
@@ -196,7 +194,7 @@ export function planoHoje(mats: MateriaHoje[], estado: Partial<Record<MateriaId,
       const peso = pesos.fatia.get(chave(mc.id, sb.id)) || 0;
       const cobraEnem = !!pesosEnem && (pesosEnem.fatia.get(chave(mc.id, sb.id)) || 0) > 0;
       let somaF = 0, somaR = 0, feitas = 0;
-      const faceis: { q: Questao; certeza: boolean }[] = [], venc: { q: Questao; certeza: boolean; vence: number }[] = [], esq: Questao[] = [], novas: Questao[] = [];
+      const faceis: Questao[] = [], venc: { q: Questao; vence: number }[] = [], esq: Questao[] = [], novas: Questao[] = [];
       for (const q of todas) {
         const m = memoriaDe(s?.q[q.id], ag);
         if (!m) continue;
@@ -207,8 +205,8 @@ export function planoHoje(mats: MateriaHoje[], estado: Partial<Record<MateriaId,
       for (const q of qs) {
         const m = memoriaDe(s?.q[q.id], ag);
         if (!m) { novas.push(q); continue; }
-        if (cobraEnem && q.dif <= FACIL_MAX && m.ultimaFraca) faceis.push({ q, certeza: m.certeza });
-        else if (m.fila && m.vence <= agora) venc.push({ q, certeza: m.certeza, vence: m.vence });
+        if (cobraEnem && q.dif <= FACIL_MAX && m.ultimaFraca) faceis.push(q);
+        else if (m.fila && m.vence <= agora) venc.push({ q, vence: m.vence });
         else if (dominioDe(m, agora) === 'esqueceu') esq.push(q);
       }
       const fraqueza = feitas ? somaF / feitas : 0.5;
@@ -217,8 +215,8 @@ export function planoHoje(mats: MateriaHoje[], estado: Partial<Record<MateriaId,
       const querNovas = !feitas || fraqueza >= 0.3;
       novas.sort((a, b) => a.dif - b.dif || (a.cr ? 0 : 1) - (b.cr ? 0 : 1) || ordemEvolucao(a, b));
       const ids = [
-        ...faceis.sort((a, b) => Number(b.certeza) - Number(a.certeza) || (catalogoDaQuestao(b.q) === ENEM ? 1 : 0) - (catalogoDaQuestao(a.q) === ENEM ? 1 : 0) || a.q.dif - b.q.dif).map((x) => x.q.id),
-        ...venc.sort((a, b) => Number(b.certeza) - Number(a.certeza) || a.vence - b.vence).map((x) => x.q.id),
+        ...faceis.sort((a, b) => (catalogoDaQuestao(b) === ENEM ? 1 : 0) - (catalogoDaQuestao(a) === ENEM ? 1 : 0) || a.dif - b.dif).map((q) => q.id),
+        ...venc.sort((a, b) => a.vence - b.vence).map((x) => x.q.id),
         ...esq.map((q) => q.id),
         ...(querNovas ? novas.slice(0, 3).map((q) => q.id) : []),
       ];
@@ -229,7 +227,7 @@ export function planoHoje(mats: MateriaHoje[], estado: Partial<Record<MateriaId,
       const tipo: TipoItem = venc.length || faceis.length ? 'revisar' : feitas ? 'reforcar' : 'novo';
       itens.push({
         m: mc.id, sub: sb.id, nome: sb.nome, modulo: mod.id, tema: mod.nome, tipo, peso, pesoRel, fraqueza, risco, nota,
-        vencidas: venc.length, certeza: venc.filter((x) => x.certeza).length + faceis.filter((x) => x.certeza).length,
+        vencidas: venc.length,
         esquecidas: esq.length, novas: querNovas ? Math.min(3, novas.length) : 0, faceisErradas: faceis.length, feitas, ids,
       });
     }
@@ -257,7 +255,7 @@ export interface EscudoConteudo {
   sub: string;
   nome: string;
   tema: string;
-  /** fáceis já feitas e, delas, as que o aluno erra hoje (último registro errado, chute ou pista) */
+  /** fáceis já feitas e, delas, as que o aluno erra hoje (último registro errado ou com pista) */
   faceis: number;
   erradas: number;
   /** fáceis erradas que são do próprio ENEM */
@@ -265,7 +263,7 @@ export interface EscudoConteudo {
   /** acertou uma difícil (dificuldade 7 ou mais) e erra uma fácil do mesmo conteúdo */
   incoerente: boolean;
   peso: number;
-  /** fáceis erradas, para revisar (as do ENEM e as erradas com certeza primeiro) */
+  /** fáceis erradas, para revisar (as do ENEM primeiro) */
   ids: string[];
 }
 
@@ -297,23 +295,23 @@ export function escudoTri(mats: MateriaHoje[], estado: Partial<Record<MateriaId,
       if (!peso) continue; // conteúdo que o ENEM não cobra
       const l = porSub.get(sb.id) || [];
       let faceis = 0, acertouDificil = false;
-      const err: { q: Questao; certeza: boolean }[] = [];
+      const err: Questao[] = [];
       for (const q of l) {
         const m = memoriaDe(s?.q[q.id], ag);
         if (!m) continue;
-        if (q.dif <= FACIL_MAX) { faceis++; if (m.ultimaFraca) err.push({ q, certeza: m.certeza }); }
+        if (q.dif <= FACIL_MAX) { faceis++; if (m.ultimaFraca) err.push(q); }
         else if (q.dif >= DIFICIL_MIN && !m.ultimaFraca) acertouDificil = true;
       }
       feitasTot += faceis;
       if (faceis >= GARANTIDO_MIN && !err.length) garantidos++;
       if (!err.length) continue;
       // a revisão segue o filtro de região, com reserva (nunca some a questão errada se a região não tem nenhuma)
-      const naRegiao = filtraRegiao(err.map((x) => ({ ...x.q, _c: x.certeza })), o.conj ?? null).l;
+      const naRegiao = filtraRegiao(err, o.conj ?? null).l;
       const enemPrimeiro = (q: Questao) => (catalogoDaQuestao(q) === ENEM ? 0 : 1);
       conteudos.push({
         m: mc.id, sub: sb.id, nome: sb.nome, tema: mod.nome, faceis, erradas: err.length,
-        erradasEnem: err.filter((x) => catalogoDaQuestao(x.q) === ENEM).length, incoerente: acertouDificil, peso,
-        ids: naRegiao.sort((a, b) => Number(b._c) - Number(a._c) || enemPrimeiro(a) - enemPrimeiro(b) || a.dif - b.dif).map((q) => q.id),
+        erradasEnem: err.filter((q) => catalogoDaQuestao(q) === ENEM).length, incoerente: acertouDificil, peso,
+        ids: naRegiao.sort((a, b) => enemPrimeiro(a) - enemPrimeiro(b) || a.dif - b.dif).map((q) => q.id),
       });
     }
   }

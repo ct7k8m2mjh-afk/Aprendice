@@ -194,7 +194,8 @@ describe('ciclo de 5 tempos', () => {
     expect(proximaVolta(undefined, false, ts)).toEqual({ etapa: 0, vence: emNDias(ts, 1) });
     const boa = { pre: [], apl: [{ id: 'x', letra: 'A' as const, ok: true }], lembrou: { 'F02.1#9:0': 'a' as const, 'F02.1#9:1': 'a' as const, 'F02.1#9:2': 'q' as const } };
     expect(sessaoBoa(boa)).toBe(true);
-    expect(sessaoBoa({ ...boa, pre: [{ id: 'y', letra: 'B', ok: false, conf: 'certeza' }] })).toBe(false); // errou com certeza
+    // a certeza antiga não pesa mais (saiu da tela, dono 02/12/2026): errar no tempo 1 não derruba a sessão
+    expect(sessaoBoa({ ...boa, pre: [{ id: 'y', letra: 'B', ok: false, conf: 'certeza' }] })).toBe(true);
     expect(sessaoBoa({ ...boa, apl: [{ id: 'x', letra: 'B', ok: false }] })).toBe(false);
   });
   it('fechar a sessão grava o histórico, a volta e limpa o andamento', () => {

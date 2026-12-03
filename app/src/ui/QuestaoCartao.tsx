@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Letra, MateriaId, Questao } from '../dados/tipos';
-import { avisoGabarito, numeroQuestao, origemGabarito } from '../dados/tipos';
+import { avisoGabarito, ehQuestaoAprendice, numeroQuestao, origemGabarito } from '../dados/tipos';
 import { creditoProva } from '../logica/creditoProva';
 import { rotuloNumero, useNumeroDaProva } from '../logica/numeroProva';
 import { origemDoLink } from '../logica/origemLink';
@@ -9,10 +9,8 @@ import { materiaDoCodigo } from '../logica/fracao';
 import { urlPrint } from '../dados/conteudo';
 import { Icone } from './Icone';
 import { defineTelaCheia, useTelaCheia } from './telaCheia';
-import type { Tentativa } from '../estado/tipos';
 
 const LETRAS: Letra[] = ['A', 'B', 'C', 'D', 'E'];
-export type Conf = NonNullable<Tentativa['conf']>;
 
 /** Texto alternativo do print: o enunciado transcrito e as alternativas (princípio 1: o texto serve para acessibilidade e busca). */
 export function textoAlternativo(q: Questao) {
@@ -65,7 +63,7 @@ function EnunciadoTexto({ q }: { q: Questao }) {
       {/* o bloco de versos dentro do parágrafo sai como bloco próprio, como na prova (N13) */}
       {tr.enun.flatMap((p, i) => blocosDoParagrafo(juntaQuebrasDoPdf(p.t, mat)).map((b, j) => (
         <p key={`${i}-${j}`} className={'tr-' + p.a}>
-          {i === 0 && j === 0 && <b className="tr-fonte">({q.escola} {q.ano}) </b>}
+          {i === 0 && j === 0 && !ehQuestaoAprendice(q) && <b className="tr-fonte">({q.escola} {q.ano}) </b>}
           <TextoBanca t={b} />
         </p>
       )))}
@@ -159,9 +157,34 @@ function useLarguraPrint(pr: HTMLDivElement | null, src: string | null) {
   }, [pr, src]);
 }
 
-/** Print fiel da questão original. Sistema do protótipo: etiquetas no topo do cartão (nível, fonte, conteúdo) com o marcador
- *  à direita; o print em papel branco com o pé "Ampliar" e a fonte original (link). */
-export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, semFonte }: { m?: MateriaId; q: Questao; numero?: string; print?: string | null; antes?: ReactNode; depois?: ReactNode; acao?: ReactNode; semFonte?: boolean }) {
+/** A linha única da fonte, logo abaixo da questão (dono, 02/12/2026: "tire esta fonte no meio das informações, deixe apenas
+ *  a fonte da instituição da prova e, se tiver, do cursinho também, abaixo da questão"). A prova (crédito com o site oficial
+ *  da banca, logica/creditoProva.ts), a fase, o número só no simulado e, quando o gabarito veio de resolução publicada, o
+ *  cursinho. Antes ela aparecia também no topo do cartão, no cabeçalho e no rodapé da correção; agora só aqui (a aba Fonte
+ *  continua com o registro completo). Questão Aprendice: nenhuma fonte (dono, 02/12/2026). */
+export function LinhaFonte({ q, noPe }: { q: Questao; noPe?: boolean }) {
+  const comNumero = useNumeroDaProva();
+  if (ehQuestaoAprendice(q)) return null;
+  const cred = creditoProva(q);
+  const limpa = (x: string | undefined) => (x || '').replace(/\s+/g, ' ').trim();
+  const extra = [limpa(q.fase), limpa(rotuloNumero(q, comNumero))].filter(Boolean).join(' · ');
+  const conteudo = (
+    <>
+      <span className="q-lf-r">Fonte:</span>{' '}
+      {cred.site
+        ? <a className="q-lf-prova" href={cred.site} target="_blank" rel="noreferrer noopener" title={cred.titulo}><span className="q-pf-t">{cred.texto}{extra ? ` · ${extra}` : ''}</span> <Icone nome="externo" tam={13} /></a>
+        : <span className="q-lf-prova" title={cred.titulo}><span className="q-pf-t">{cred.texto}{extra ? ` · ${extra}` : ''}</span></span>}
+      {q.gabFonte === 'resolucao' && <span className="q-lf-cur"> · Gabarito de resolução publicada por cursinho</span>}
+    </>
+  );
+  return noPe ? <span className="q-print-fonte">{conteudo}</span> : <p className="q-fonte-linha">{conteudo}</p>;
+}
+
+/** Print fiel da questão original. Sistema do protótipo: etiquetas no topo do cartão (nível, conteúdo) com o marcador à
+ *  direita; o print em papel branco com o pé "Ampliar" e a linha da fonte (link do site oficial da banca).
+ *  `fonteEmBaixo`: quem chama põe a linha da fonte embaixo das alternativas (questão com alternativas em texto); sem ele,
+ *  a linha vai no pé do print ou logo abaixo do texto. `semFonte` (simulado): sem a linha embaixo do texto. */
+export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, semFonte, fonteEmBaixo }: { m?: MateriaId; q: Questao; numero?: string; print?: string | null; antes?: ReactNode; depois?: ReactNode; acao?: ReactNode; semFonte?: boolean; fonteEmBaixo?: boolean }) {
   const [lupa, setLupa] = useState(false);
   const [txt, setTxt] = useState(false);
   const src = print !== undefined ? print : m ? urlPrint(m, q.id) : null;
@@ -172,27 +195,24 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
   useEffect(() => setOriginal(soNoPrint), [q.id, soNoPrint]);
   useLarguraPrint(prEl, src);
   const alt = textoAlternativo(q);
-  const cred = creditoProva(q);
-  // sem espaço sobrando nos campos (revisão de 19/11/2026, item 16: "Cederj 2026  · 2026.2")
-  const limpa = (x: string | undefined) => (x || '').replace(/\s+/g, ' ').trim();
-  const fonte = limpa(`${limpa(q.escola)} ${limpa(q.ano)}`);
-  // número da questão só no simulado (decisão d03 do dono, 02/12/2026; logica/numeroProva.ts)
-  const comNumero = useNumeroDaProva();
-  const detalhe = [limpa(q.fase), limpa(rotuloNumero(q, comNumero)), q.banca && limpa(q.banca) !== limpa(q.escola) ? limpa(q.banca) : ''].filter(Boolean).join(' · ');
+  const aprendice = ehQuestaoAprendice(q);
+  // a linha da fonte embaixo do texto (sem print à vista); com o print, ela fica no pé dele
+  const linhaTexto = !semFonte && !fonteEmBaixo && !aprendice ? <LinhaFonte q={q} /> : null;
   return (
     <div className="q-enun">
       <div className="q-meta">
         {numero && <span className="etq cor">{numero}</span>}
         {antes}
-        {!semFonte && <span className="etq q-fonte" title={detalhe ? `${fonte} · ${detalhe}` : fonte}><b>{fonte}</b>{detalhe ? ` · ${detalhe}` : ''}</span>}
+        {aprendice && <span className="etq cor">Questão Aprendice</span>}
         {depois}
-        {acao ? <span className="q-meta-acao">{acao}</span> : !src && cred.site && <a className="q-link" href={cred.site} target="_blank" rel="noreferrer noopener" title={cred.titulo}><Icone nome="externo" tam={15} /><span className="sr">{cred.titulo}</span></a>}
+        {acao && <span className="q-meta-acao">{acao}</span>}
       </div>
       {/* gabarito do Aprendice (princípio 2): o aviso aparece já antes de responder, não só na correção */}
       {avisoGabarito(q) && <p className="q-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>}
       {q.transcricao && !original ? (
         <>
           <EnunciadoTexto q={q} />
+          {linhaTexto}
           {src && <button className="q-ver-txt" onClick={() => setOriginal(true)}><Icone nome="arquivo" tam={15} /> Ver a questão original (print da prova)</button>}
         </>
       ) : src ? (
@@ -202,16 +222,15 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
           </button>
           <div className="q-print-pe">
             <button className="q-amplia" onClick={() => setLupa(true)}><Icone nome="lupa" tam={14} /> Ampliar</button>
-            {/* crédito de direito autoral, com o site oficial da banca (dono, 27/11/2026; logica/creditoProva.ts) */}
-            {cred.site
-              ? <a className="q-print-fonte" href={cred.site} target="_blank" rel="noreferrer noopener" title={cred.titulo}><span className="q-pf-t">{cred.texto}</span> <Icone nome="externo" tam={13} /></a>
-              : <span className="q-print-fonte" title={cred.titulo}><span className="q-pf-t">{cred.texto}</span></span>}
+            {/* a linha única da fonte (crédito de direito autoral com o site oficial da banca; dono, 27/11 e 02/12/2026) */}
+            {!fonteEmBaixo && <LinhaFonte q={q} noPe />}
           </div>
         </div>
       ) : (
         <div className="q-texto" aria-label="Texto da questão">
           <p className="aviso-previa"><Icone nome="info" tam={15} /> O print desta questão não está disponível aqui. O texto abaixo é o da prova.</p>
           <p style={{ whiteSpace: 'pre-line' }}>{q.enun}</p>
+          {linhaTexto}
         </div>
       )}
       {src && q.transcricao && original && (
@@ -227,7 +246,7 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
 }
 
 /** Resposta dentro do cartão (sistema do protótipo): "Sua resposta" + as cinco letras numa linha e, embaixo, a linha de ações
- *  (certeza, dica, confirmar / próxima). Presa ao pé da tela enquanto o print rola. */
+ *  (dica, confirmar / próxima). Presa ao pé da tela enquanto o print rola. */
 export function RespostaCartao({ children, ...p }: { q: Questao; escolha: Letra | null; aoEscolher: (l: Letra) => void; revelado: boolean;
   riscadas: Set<Letra>; aoRiscar: (l: Letra) => void; mostrarTexto: boolean; children?: ReactNode }) {
   return (
@@ -258,6 +277,8 @@ export function AbasPainel({ aba, aoMudar, sem }: { aba: AbaPainel; aoMudar: (a:
 /** Aba "Fonte": de onde vem a questão, com o link do site oficial da banca (dono, 27/11/2026: nunca o lugar exato de onde
  *  a cópia foi tirada; esse link fica só nos dados, em `url`). */
 export function FonteQuestao({ q }: { q: Questao }) {
+  // Questão Aprendice: sem fonte nem link de origem na tela (dono, 02/12/2026)
+  if (ehQuestaoAprendice(q)) return <div className="q-fonte-aba"><p className="miolo">Questão Aprendice: criada pelo Aprendice no estilo das provas. Não é questão de vestibular.</p></div>;
   const cred = creditoProva(q);
   const comNumero = useNumeroDaProva();
   const linhas: [string, ReactNode][] = [
@@ -321,17 +342,6 @@ export function Alternativas({ q, escolhida, aoEscolher, revelado, riscadas, aoR
           </button>
         );
       })}
-    </div>
-  );
-}
-
-export function Certeza({ valor, aoMudar }: { valor: Conf | null; aoMudar: (c: Conf | null) => void }) {
-  return (
-    <div className="certeza" role="radiogroup" aria-label="Quanta certeza você tem">
-      <span className="fraco">Certeza:</span>
-      {([['certeza', 'Tenho certeza'], ['acho', 'Acho que é'], ['chute', 'Chutei']] as [Conf, string][]).map(([c, t]) => (
-        <button key={c} role="radio" aria-checked={valor === c} className="chip" tabIndex={valor === c || (!valor && c === 'certeza') ? 0 : -1} onKeyDown={(e) => { const ord: Conf[] = ['certeza', 'acho', 'chute']; const i = ord.indexOf(c); if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); const n = ord[(i + (e.key === 'ArrowRight' ? 1 : 2)) % 3]; aoMudar(n); ((e.currentTarget.parentElement?.querySelectorAll('button')[ord.indexOf(n)]) as HTMLElement | undefined)?.focus(); } }} onClick={() => aoMudar(valor === c ? null : c)}>{t}</button>
-      ))}
     </div>
   );
 }

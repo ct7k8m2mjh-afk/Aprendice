@@ -74,9 +74,11 @@ describe('peso do conteúdo nas provas-alvo (frequência no banco por instituiç
 });
 
 describe('fraqueza e risco de esquecer de uma questão', () => {
-  it('errou com certeza é a fraqueza máxima; domina é zero', () => {
-    const errou = memoriaDe({ tent: [tent(t0, false, { conf: 'certeza' })] })!;
-    expect(fraquezaQuestao(errou, dia(1))).toBe(1);
+  it('errou e ainda não acertou é 0,8; domina é zero', () => {
+    const errou = memoriaDe({ tent: [tent(t0, false)] })!;
+    expect(fraquezaQuestao(errou, dia(1))).toBe(0.8);
+    // a certeza antiga não pesa mais (saiu da tela, dono 02/12/2026)
+    expect(fraquezaQuestao(memoriaDe({ tent: [tent(t0, false, { conf: 'certeza' })] })!, dia(1))).toBe(0.8);
     const domina = memoriaDe({ tent: [tent(t0, false), tent(dia(1), true), tent(dia(4), true), tent(dia(11), true)] })!;
     expect(fraquezaQuestao(domina, dia(12))).toBe(0);
   });
@@ -92,7 +94,7 @@ describe('tela Hoje: a ordem do dia', () => {
   const A = varias(12, 'M01.1', 'ENEM', 6), B = varias(3, 'M02.1', 'ENEM', 6), C = varias(12, 'M03.1', 'ENEM', 6), D = varias(12, 'M04.1', 'ENEM', 6);
   const mats = [materia('mat', [...A, ...B, ...C, ...D])];
   const s = estado({
-    [A[0].id]: [tent(dia(-2), false, { conf: 'certeza' })],
+    [A[0].id]: [tent(dia(-3), false)],
     [A[1].id]: [tent(dia(-2), false)],
     [B[0].id]: [tent(dia(-2), false)],
     [B[1].id]: [tent(dia(-2), false)],
@@ -102,11 +104,10 @@ describe('tela Hoje: a ordem do dia', () => {
   const plano = planoHoje(mats, { mat: s }, { provasAlvo: ['enem'], agora: t0 });
   const ordem = plano.itens.map((x) => x.sub);
 
-  it('o conteúdo pesado com erro (com certeza) vem primeiro', () => {
+  it('o conteúdo pesado com erro vem primeiro', () => {
     expect(ordem[0]).toBe('M01.1');
     expect(plano.itens[0].tipo).toBe('revisar');
-    expect(plano.itens[0].certeza).toBe(1);
-    expect(plano.itens[0].ids[0]).toBe(A[0].id); // o erro com certeza abre a lista
+    expect(plano.itens[0].ids[0]).toBe(A[0].id); // a que venceu há mais tempo abre a lista
   });
   it('conteúdo pesado e novo passa à frente de revisão leve; o que o aluno domina fica de fora', () => {
     expect(ordem.indexOf('M04.1')).toBeGreaterThan(ordem.indexOf('M01.1'));
@@ -166,8 +167,8 @@ describe('Escudo TRI (ENEM como prova-alvo)', () => {
   const E2f = varias(4, 'M06.1', 'ENEM', 3), E3f = varias(3, 'M07.1', 'ENEM', 4), X1 = varias(3, 'M08.1', 'Fuvest', 1);
   const mats = [materia('mat', [...E1f, ...E1d, ...E2f, ...E3f, ...X1])];
   const s = estado({
-    [E1f[0].id]: [tent(dia(-1), false, { conf: 'certeza' })],
-    [E1f[1].id]: [tent(dia(-1), true, { conf: 'chute' })],
+    [E1f[0].id]: [tent(dia(-1), false)],
+    [E1f[1].id]: [tent(dia(-1), true, { dica: 1 })],
     [E1f[2].id]: [tent(dia(-1), true)],
     [E1d[0].id]: [tent(dia(-1), true)],
     ...Object.fromEntries(E2f.slice(0, 3).map((x) => [x.id, [tent(dia(-1), true)]])),
@@ -176,7 +177,7 @@ describe('Escudo TRI (ENEM como prova-alvo)', () => {
   });
   const esc = escudoTri(mats, { mat: s }, {});
 
-  it('conta as fáceis que o aluno erra por conteúdo (chute conta como erro)', () => {
+  it('conta as fáceis que o aluno erra por conteúdo (acerto com dica conta como erro)', () => {
     expect(esc.conteudos.map((c) => c.sub)).toEqual(['M05.1', 'M07.1']);
     const e1 = esc.conteudos[0];
     expect(e1.erradas).toBe(2);
@@ -194,16 +195,18 @@ describe('Escudo TRI (ENEM como prova-alvo)', () => {
   it('conteúdo que o ENEM não cobra fica fora do escudo', () => {
     expect(esc.conteudos.some((c) => c.sub === 'M08.1')).toBe(false);
   });
-  it('a sessão do escudo revisa as fáceis erradas, o erro com certeza primeiro', () => {
+  it('a sessão do escudo revisa as fáceis erradas, conteúdo a conteúdo', () => {
     expect(esc.sessao.map((x) => x.id)).toEqual([E1f[0].id, E1f[1].id, E3f[0].id]);
   });
   it('na tela Hoje, com ENEM, as fáceis erradas vêm primeiro e o conteúdo sobe', () => {
     const p = planoHoje(mats, { mat: s }, { provasAlvo: ['enem'], agora: t0 });
     expect(p.enem).toBe(true);
-    expect(p.itens[0].sub).toBe('M05.1');
-    expect(p.itens[0].faceisErradas).toBe(2);
-    expect(p.itens[0].ids.slice(0, 2)).toEqual([E1f[0].id, E1f[1].id]);
-    expect(p.sessao[0].id).toBe(E1f[0].id);
+    // os dois conteúdos com fácil errada sobem para o topo (sem a certeza antiga, o erro de M07.1 pesa tanto quanto)
+    expect(p.itens.slice(0, 2).map((x) => x.sub).sort()).toEqual(['M05.1', 'M07.1']);
+    const e1 = p.itens.find((x) => x.sub === 'M05.1')!;
+    expect(e1.faceisErradas).toBe(2);
+    expect(e1.ids.slice(0, 2)).toEqual([E1f[0].id, E1f[1].id]);
+    expect(p.sessao.map((x) => x.id)).toContain(E1f[0].id);
   });
   it('sem ENEM nas provas-alvo, não há escudo na ordem do dia', () => {
     const p = planoHoje(mats, { mat: s }, { provasAlvo: ['fuvest'], agora: t0 });

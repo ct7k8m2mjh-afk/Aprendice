@@ -279,8 +279,6 @@ a.tit-mat:hover { text-decoration: none; filter: brightness(1.1); }
 .q-cartao { padding: 18px 20px 20px; }
 .q-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 14.5px; color: var(--lapis); flex-wrap: wrap; }
 .q-meta b { color: var(--tinta); }
-.q-link { color: var(--fraco); display: inline-flex; margin-left: auto; padding: 4px; border-radius: 6px; }
-.q-link:hover { color: var(--tinta); }
 .q-print { display: block; width: 100%; padding: 0; border: 1px solid var(--linha); border-radius: 10px; background: var(--folha); position: relative; cursor: zoom-in; overflow: hidden; }
 .q-print img { display: block; width: 100%; height: auto; }
 .q-amplia { position: absolute; right: 10px; bottom: 10px; display: inline-flex; gap: 6px; align-items: center; padding: 6px 10px; border-radius: 8px; background: rgba(23, 24, 28, .78); color: #fff; font-size: 13px; font-weight: 600; opacity: 0; transition: opacity .15s; }
@@ -307,8 +305,6 @@ a.tit-mat:hover { text-decoration: none; filter: brightness(1.1); }
 .alts.com-texto .alt { justify-content: flex-start; height: auto; min-height: 52px; padding: 10px 14px 10px 0; text-align: left; font-weight: 500; font-size: 16px; }
 .alts.com-texto .alt-l { font-weight: 600; font-size: 17px; flex: none; }
 @media (max-width: 640px) { .alts:not(.com-texto) { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; } .alt { min-width: 0; } .alt .alt-l { width: auto; } }
-.certeza { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; font-size: 14.5px; }
-.certeza .chip { padding: 6px 12px; font-size: 14px; }
 .pista { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--aviso-bg); font-size: 16px; }
 .pista .ic { color: var(--aviso); flex: none; margin-top: 2px; }
 .q-acoes { display: flex; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
@@ -370,8 +366,6 @@ a.tit-mat:hover { text-decoration: none; filter: brightness(1.1); }
 .res-erradas li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; font-size: 15.5px; padding: 8px 10px; border-radius: 10px; }
 .res-erradas li b { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--malha); font-size: 14px; }
 .res-erradas li.marcada { background: var(--errado-bg); }
-.res-fonte { font-size: 13.5px; color: var(--fraco); border-top: 1px solid var(--linha); padding-top: 12px; }
-.res-fonte a { color: var(--lapis); display: inline-flex; align-items: center; gap: 4px; }
 
 /* ===================== flashcards ===================== */
 .flashcard { padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 16px; max-width: 760px; width: 100%; margin: 0 auto; }
@@ -803,3 +797,79 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 .tm-mats { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; max-width: 420px; }
 .tm-mats li { display: flex; align-items: center; gap: 10px; font-size: 16px; }
 .tm-mats li b { margin-left: auto; font-weight: 600; }
+
+/* ===================== resultado do simulado: Refazer erradas e barra entre questões (propostas 2 e 2b, dono 02/12/2026) ===================== */
+.sr-acoes .sr-refazer { margin-right: auto; }
+@media (max-width: 640px) {
+  .sr-acoes { flex-direction: column; align-items: stretch; }
+  .sr-acoes .sr-refazer { margin-right: 0; }
+}
+.sr-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 0 0 12px; scroll-margin-top: calc(var(--topo) + 12px); }
+.sr-nav .btn { justify-self: start; gap: 4px; }
+.sr-nav .btn:last-child { justify-self: end; }
+.sr-nav .btn .ic { width: 16px; height: 16px; }
+.sr-pos { font-size: 15px; font-weight: 600; color: var(--lapis); white-space: nowrap; }
+.sr-pos b { color: var(--tinta); }
+
+/* ===================== tela do conteúdo no celular (proposta 5, aprovada pelo dono em 02/12/2026) =====================
+   A fileira de chips de região vira um botão só, "Região: ENEM ▾", ao lado do título (ui/FiltroRegiao.tsx:
+   FiltroRegiaoBotao), e a faixa de temas fica baixa (pílulas de ícone + nome), para o "Começar" aparecer inteiro na
+   primeira tela do iPhone 13 (390 x 844) sem rolar. No computador nada muda. Mesmo corte de useCelular (640 px). */
+@media (max-width: 640px) {
+  /* faixa de temas em pílulas: ícone de 36 px num círculo de 40 px + nome numa linha; sem barra e sem setas */
+  .tela-conteudo .faixa-temas.compacta { margin-bottom: 0; }
+  .tela-conteudo .faixa-temas.compacta .ft-rolo { gap: 10px; padding-top: 2px; padding-bottom: 4px; }
+  .tela-conteudo .faixa-temas.compacta .ft-item { flex: 0 0 auto; width: auto; flex-direction: row; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; }
+  .tela-conteudo .faixa-temas.compacta .ft-ic { width: 40px; height: 40px; border-radius: 50%; }
+  .tela-conteudo .faixa-temas.compacta .ft-ic .ic3d { width: 36px !important; height: 36px !important; }
+  .tela-conteudo .faixa-temas.compacta .ft-nome { display: block; height: auto; min-height: 0; padding: 0; white-space: nowrap; text-align: left; font-size: 14px; }
+  .tela-conteudo .faixa-temas.compacta .ft-item .barra, .tela-conteudo .faixa-temas.compacta .ft-seta { display: none; }
+  /* sem setas, a faixa começa no tema atual, rente à margem: esmaece só à direita, enquanto houver tema escondido lá */
+  .tela-conteudo .faixa-temas.compacta.fe .ft-rolo { mask-image: none; -webkit-mask-image: none; }
+  .tela-conteudo .faixa-temas.compacta.fe.fd .ft-rolo { mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); }
+  .tela-conteudo .pag-estreita .migalhas { margin-bottom: 0; }
+  .tela-conteudo .tema-cab { margin-top: 0; margin-bottom: 0; }
+  /* o título continua na linha da grade, mas ocupa meio quadrado (a base na meia linha); a frase, o aviso e o cartão
+     vêm logo abaixo, fora do alinhamento (data-gt-livre, ui/gradeTexto.ts), como no print aprovado */
+  html.grade-texto.grade-texto .conteudo.tela-conteudo .tema-cab > h1:first-child { padding-top: calc(var(--gt-meio) - 1cap); }
+  html.grade-texto.grade-texto.gt-sem-trim .conteudo.tela-conteudo .tema-cab > h1:first-child { padding-top: max(0px, calc(var(--gt-meio) - 1cap - var(--gt-a, 0px))); }
+  html.grade-texto.grade-texto .conteudo.tela-conteudo .tema-cab > .sub:last-child { margin-top: -12px; margin-bottom: 0; }
+  .tela-conteudo .pag-estreita > .fr-aviso { margin: 14px 0 0; padding: 8px 14px; }
+  .tela-conteudo .pag-estreita > .tema-cab + .escada-acao { margin-top: 16px; }
+  .tela-conteudo .pag-estreita > .fr-aviso + .escada-acao { margin-top: 12px; }
+
+  /* título e botão da região na mesma linha; a frase de baixo ocupa a largura toda */
+  .tela-conteudo .tema-cab { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+  .tela-conteudo .tema-cab h1 { grid-column: 1; grid-row: 1; min-width: 0; }
+  .tela-conteudo .tema-cab .sub { grid-column: 1 / -1; grid-row: 2; }
+  .rg-menu { display: contents; }
+  /* o botão fica centrado nas maiúsculas da primeira linha do título (título longo quebra ao lado dele) */
+  .rg-bt { grid-column: 2; grid-row: 1; align-self: start; margin-top: -4px; max-width: 52vw; white-space: nowrap; }
+  .rg-bt b { overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: var(--tinta); }
+  .rg-bt .ic { flex: none; color: var(--lapis); }
+  .rg-bt[aria-expanded='true'] { border-color: var(--borda2); color: var(--tinta); }
+
+  .tela-conteudo .tema-cab.tit-longo h1 { grid-column: 1 / -1; }
+  .tela-conteudo .tema-cab.tit-longo .rg-bt { grid-row: 2; grid-column: 1 / -1; justify-self: start; margin-top: -4px; max-width: 100%; }
+  .tela-conteudo .tema-cab.tit-longo .sub { grid-row: 3; }
+  html.grade-texto.grade-texto .conteudo.tela-conteudo .tema-cab.tit-longo > .sub:last-child { margin-top: 0; }
+  .tela-conteudo .tema-cab.tit-longo .rg-pop { grid-row: 2; grid-column: 1 / -1; left: 0; right: auto; }
+
+  /* a lista abre logo abaixo do botão, alinhada à direita dele */
+  .rg-pop { position: absolute; z-index: 20; grid-column: 2; grid-row: 1; top: calc(100% + 6px); right: 0;
+    width: min(300px, calc(100vw - 2 * var(--pag-x, 16px))); max-height: min(70vh, 480px); overflow-y: auto; overscroll-behavior: contain;
+    padding: 6px; border: 1px solid var(--linha); border-radius: 12px; background: var(--folha); box-shadow: var(--sombra-alta); }
+  .rg-lista { display: flex; flex-direction: column; }
+  .rg-op { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px;
+    border: 0; border-radius: 8px; background: none; color: var(--tinta); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+  .rg-op:hover, .rg-op:focus-visible { background: var(--sv2, color-mix(in srgb, var(--tinta) 5%, transparent)); }
+  .rg-op:focus-visible { outline: 2px solid var(--t-texto, var(--tinta)); outline-offset: -2px; }
+  .rg-op[aria-selected='true'] { font-weight: 600; }
+  .rg-op[aria-selected='true'] .ic { color: var(--t-texto, var(--tinta)); }
+  .rg-op-txt { display: flex; flex-direction: column; min-width: 0; }
+  .rg-op-txt small { font-size: 13px; font-weight: 400; color: var(--lapis); }
+  .rg-frase { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 6px 0 0; padding: 10px 12px 6px; border-top: 1px solid var(--linha);
+    font-size: 14px; line-height: 1.4; color: var(--lapis); }
+  .rg-frase b { font-weight: 600; color: var(--tinta); }
+  .rg-pop .fr-seletor { margin: 4px 6px 6px; padding: 12px; }
+}

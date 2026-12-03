@@ -9,6 +9,8 @@ export interface Tentativa {
   ok: boolean;
   ts: number;
   seg: number;
+  /** certeza marcada pelo aluno. Só em respostas antigas: a escolha saiu da tela (dono, 02/12/2026); o campo continua
+   *  sendo lido sem erro (princípio 7), mas não é mais gravado nem pesa na revisão. */
   conf?: 'certeza' | 'acho' | 'chute' | null;
   dica?: number;
   /** de onde veio a resposta (novo; opcional): escada | treino | revisao | simulado */

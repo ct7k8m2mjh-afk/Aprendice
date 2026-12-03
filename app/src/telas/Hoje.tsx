@@ -34,7 +34,6 @@ function sessaoAberta(e: Estado, agora: number): SessaoHoje | null {
 function Motivos({ it, provas }: { it: ItemHoje; provas: string }) {
   const l: { t: string; c: string }[] = [];
   if (it.faceisErradas) l.push({ t: plural(it.faceisErradas, 'fácil errada', 'fáceis erradas'), c: 'aviso' });
-  if (it.certeza) l.push({ t: 'Errou com certeza', c: 'err' });
   if (it.vencidas) l.push({ t: plural(it.vencidas, 'volta hoje', 'voltam hoje'), c: '' });
   if (it.esquecidas) l.push({ t: plural(it.esquecidas, 'esquecida', 'esquecidas'), c: '' });
   if (it.tipo === 'novo') l.push({ t: 'Ainda não estudado', c: '' });

@@ -1,17 +1,18 @@
 import { anteriorE } from '../logica/historico';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { carregaResolucoes, urlPrint, useMateria, useTodasMaterias, type MateriaCarregada } from '../dados/conteudo';
 import { nomeMateria } from '../dados/materias';
 import { comoQuestao, urlPrintProva, useProvaCompleta, type ProvaCompleta } from '../dados/provasCompletas';
 import { atualiza, atualizaMateria, useEstado } from '../estado/loja';
-import { planoDaProva, planoDoConteudo, classeCorSimulado, type PlanoSimulado } from '../logica/simulados';
+import { planoDaProva, planoDoConteudo, planoRefazer, tempoPorQuestao, classeCorSimulado, ehParteEnem, temPartes, ORDEM_PARTES, type ParteEnem, type PlanoSimulado } from '../logica/simulados';
+import { EscolhaParte } from '../ui/EscolhaParte';
 import { abreSimulado, andamentoDaProva, emAndamento } from '../logica/simuladosAndamento';
 import { deFiltro, filtraRegiao } from '../logica/regiao';
 import { useRegiao } from '../ui/FiltroRegiao';
 import { Carregando, formataTempo, plural, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
-import { BotaoTelaCheia, Certeza, EnunciadoQuestao, RespostaCartao, mostraPainel, type Conf } from '../ui/QuestaoCartao';
+import { BotaoTelaCheia, EnunciadoQuestao, RespostaCartao, mostraPainel } from '../ui/QuestaoCartao';
 import { ResolucaoView } from '../ui/Resolucao';
 import { defineTelaCheia } from '../ui/telaCheia';
 import type { Letra, MateriaId, Questao, Resolucao } from '../dados/tipos';
@@ -63,8 +64,17 @@ export function questaoDoItem(it: ItemSimulado | undefined, prova: ProvaCompleta
 export function SimuladoNovo() {
   const { chave } = useParams();
   const prova = useProvaCompleta(chave ? decodeURIComponent(chave) : null);
-  const plano = useMemo<PlanoSimulado | null>(() => (prova ? planoDaProva(prova) : null), [prova]);
-  useTitulo(plano?.titulo || 'Simulado');
+  // ENEM por dia (proposta 3, dono 02/12/2026): a parte fica no endereço (?parte=d1|d2|inteira); sem ela, a parte que
+  // já está em andamento ou, se nenhuma, o 1º dia
+  const [qs, setQs] = useSearchParams();
+  const e = useEstado();
+  const partes = useMemo(() => (prova && temPartes(prova) ? ORDEM_PARTES.map((pt) => ({ pt, plano: planoDaProva(prova, pt) })) : null), [prova]);
+  const pUrl = qs.get('parte');
+  const emCurso = partes ? emAndamento(e).find((s) => partes.some((x) => x.plano.sid === s.sid)) : undefined;
+  const parte: ParteEnem = ehParteEnem(pUrl) ? pUrl : (partes?.find((x) => x.plano.sid === emCurso?.sid)?.pt || 'd1');
+  const escolhe = (pt: ParteEnem) => { const n = new URLSearchParams(qs); n.set('parte', pt); setQs(n, { replace: true }); };
+  const plano = useMemo<PlanoSimulado | null>(() => (prova ? (partes?.find((x) => x.pt === parte)?.plano || planoDaProva(prova)) : null), [prova, partes, parte]);
+  useTitulo(plano?.tituloBase || plano?.titulo || 'Simulado');
   if (prova === undefined) return <div className="conteudo"><Carregando /></div>;
   if (!plano) return <div className="conteudo vazio"><h3>Simulado não encontrado</h3><p>Esta prova não está disponível. Escolha uma na lista de simulados.</p><Link className="btn sec" to="/simulados">Ver simulados</Link></div>;
   if (!plano.itens.length) return (
@@ -75,16 +85,18 @@ export function SimuladoNovo() {
     </div>
   );
 
-  return <ConfigSimulado plano={plano} nota={prova?.nota} />;
+  return <ConfigSimulado plano={plano} nota={prova?.nota}
+    antes={partes ? <EscolhaParte partes={partes.map((x) => ({ pt: x.pt, n: x.plano.itens.length }))} valor={parte} muda={escolhe} /> : undefined} />;
 }
 
 /** Tela de configuração (correção, cronômetro, começar): igual para prova inteira e simulado por conteúdo. */
-function ConfigSimulado({ plano, nota, migalha }: { plano: PlanoSimulado; nota?: string; migalha?: string }) {
+function ConfigSimulado({ plano, nota, migalha, volta, antes }: { plano: PlanoSimulado; nota?: string; migalha?: string; volta?: { rotulo: string; para: string }; antes?: ReactNode }) {
   const e = useEstado();
   const nav = useNavigate();
   const [modo, setModo] = useState<'prova' | 'treino'>('prova');
   const [cronometrado, setCron] = useState(true);
-  const limite = cronometrado ? plano.itens.length * plano.segPorQuestao : null;
+  const tempoTotal = plano.limiteSeg ?? plano.itens.length * plano.segPorQuestao;
+  const limite = cronometrado ? tempoTotal : null;
   // vários simulados em andamento (dono, 27/11/2026): este já começado continua; outro aberto fica salvo
   const jaComecado = andamentoDaProva(e, plano.sid);
   const outroAberto = e.simulado && e.simulado.sid !== plano.sid ? e.simulado : null;
@@ -102,18 +114,19 @@ function ConfigSimulado({ plano, nota, migalha }: { plano: PlanoSimulado; nota?:
 
   return (
     <div className="conteudo estreito">
-      <nav className="migalhas"><Link to={migalha ? '/simulados?aba=conteudo' : '/simulados'} onClick={(ev) => { if (anteriorE('/simulados')) { ev.preventDefault(); nav(-1); } }}>{migalha || 'Simulados'}</Link><Icone nome="direita" tam={14} /><span>{plano.titulo}</span></nav>
-      <div className="titulo-pag"><div><h1>{plano.titulo}</h1><p className="sub">{plano.descricao}</p></div></div>
+      <nav className="migalhas"><Link to={volta ? volta.para : migalha ? '/simulados?aba=conteudo' : '/simulados'} onClick={(ev) => { if (anteriorE(volta ? volta.para : '/simulados')) { ev.preventDefault(); nav(-1); } }}>{volta ? volta.rotulo : migalha || 'Simulados'}</Link><Icone nome="direita" tam={14} /><span>{plano.tituloBase || plano.titulo}</span></nav>
+      <div className="titulo-pag"><div><h1>{plano.tituloBase || plano.titulo}</h1><p className="sub">{plano.descricao}</p></div></div>
       <div className={'sim-config folha' + classeCorSimulado(plano.sid)}>
         <div className="sc-linha"><span className="fraco">Questões</span><b className="num">{plano.itens.length}</b><span className="sc-mats">{Object.entries(porGrupo).map(([g, n]) => <span key={g}><i className="ponto" />{g} {n}</span>)}</span></div>
         {nota && <p className="fraco" style={{ fontSize: 14, margin: 0 }}>{nota}</p>}
+        {antes}
         <fieldset className={'sc-grupo' + (jaComecado ? ' travado' : '')} aria-disabled={!!jaComecado || undefined}>
           <legend>Correção</legend>
           <label className={'opcao' + (modoVisto === 'prova' ? ' sel' : '')}><input type="radio" name="modo" tabIndex={jaComecado ? -1 : undefined} checked={modoVisto === 'prova'} onChange={() => setModo('prova')} /><span><b>Como na prova</b><small>Folha de respostas: você pode pular questões e voltar a elas. Resultado e resoluções no fim.</small></span></label>
           <label className={'opcao' + (modoVisto === 'treino' ? ' sel' : '')}><input type="radio" name="modo" tabIndex={jaComecado ? -1 : undefined} checked={modoVisto === 'treino'} onChange={() => setModo('treino')} /><span><b>Resolução após cada resposta</b><small>Você responde, vê a resolução comentada e segue para a próxima.</small></span></label>
         </fieldset>
         <label className={'sc-tempo' + (jaComecado ? ' travado' : '')} aria-disabled={!!jaComecado || undefined}><input type="checkbox" tabIndex={jaComecado ? -1 : undefined} checked={cronVisto} onChange={(ev) => setCron(ev.target.checked)} />
-          <span><b>Cronometrado</b><small className="num">{formataTempo(plano.itens.length * plano.segPorQuestao)} no total ({(Math.round(plano.segPorQuestao / 6) / 10).toLocaleString('pt-BR')} min por questão). Dá para pausar.</small></span></label>
+          <span><b>Cronometrado</b><small className="num">{formataTempo(tempoTotal)} no total{plano.tempoOficial ? `, ${plano.tempoOficial}` : ` (${(Math.round(plano.segPorQuestao / 6) / 10).toLocaleString('pt-BR')} min por questão)`}. Dá para pausar.</small></span></label>
         {jaComecado && <p className="fraco num" style={{ fontSize: 14, margin: 0 }}>Você já começou este simulado: {Object.keys(jaComecado.resp).length} de {jaComecado.itens.length} respondidas, {formataTempo(jaComecado.usadoSeg)} usados. Ele continua de onde parou, com a correção e o cronômetro que você escolheu no começo.</p>}
         <button className="btn grande" onClick={inicia}>{jaComecado ? 'Continuar simulado' : 'Começar simulado'} <Icone nome="direita" /></button>
         {outroAberto && <p className="fraco" style={{ fontSize: 14 }}>O simulado que está aberto ({outroAberto.titulo}) fica salvo em Simulados, em andamento, para você continuar depois.</p>}
@@ -164,6 +177,30 @@ export function SimuladoConteudo() {
     </div>
   );
   return <ConfigSimulado plano={plano} migalha="Simulado por conteúdo" nota={faltou} />;
+}
+
+/** "Refazer erradas" (proposta 2 aprovada pelo dono, 02/12/2026): /simulados/refazer/:ts monta, a partir de um resultado,
+ *  um simulado só com as questões erradas ou em branco, pela mesma tela de começar (correção e cronômetro normais). */
+export function SimuladoRefazer() {
+  const { ts } = useParams();
+  const e = useEstado();
+  const f = e.simuladosFeitos.find((x) => String(x.ts) === ts);
+  const prova = useProvaCompleta(f?.itens[0]?.p);
+  // tempo por questão: o da prova oficial na prova inteira; 3 min no simulado por conteúdo (como no original)
+  const plano = useMemo<PlanoSimulado | null>(() => (f && (!f.itens[0]?.p || prova) ? planoRefazer(f, prova ? tempoPorQuestao(prova) : 180) : null), [f, prova]);
+  useTitulo(plano?.titulo || 'Refazer erradas');
+  if (!f) return <div className="conteudo vazio"><h3>Resultado não encontrado</h3><p>Este simulado não está no seu histórico. Os que você entregou ficam na aba Histórico.</p><Link className="btn sec" to="/simulados?aba=historico">Ver o histórico</Link></div>;
+  if (!plano) return prova === null
+    ? <div className="conteudo vazio"><h3>Prova indisponível</h3><p>Não foi possível abrir as questões desta prova agora.</p><Link className="btn sec" to={`/simulado/resultado/${f.ts}`}>Voltar ao resultado</Link></div>
+    : <div className="conteudo"><Carregando /></div>;
+  if (!plano.itens.length) return (
+    <div className="conteudo estreito vazio">
+      <h3>Nenhuma questão para refazer</h3>
+      <p>Você acertou todas as questões deste simulado.</p>
+      <Link className="btn sec" to={`/simulado/resultado/${f.ts}`}>Voltar ao resultado</Link>
+    </div>
+  );
+  return <ConfigSimulado plano={plano} volta={{ rotulo: 'Resultado', para: `/simulado/resultado/${f.ts}` }} />;
 }
 
 export function finaliza(sim: SimuladoAndamento, todas: MateriaCarregada[], prova: ProvaCompleta | null | undefined): SimuladoFeito {
@@ -218,7 +255,6 @@ export function SimuladoExec() {
   const todas = useTodasMaterias();
   const nav = useNavigate();
   const [escolha, setEscolha] = useState<Letra | null>(null);
-  const [conf, setConf] = useState<Conf | null>(null);
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
   const [revelado, setRevelado] = useState(false);
   const [res, setRes] = useState<Record<string, Resolucao> | null>(null);
@@ -234,7 +270,7 @@ export function SimuladoExec() {
   useEffect(() => {
     if (!sim || !it) return;
     const r = sim.resp[it.id];
-    setEscolha(r?.letra || null); setConf(r?.conf || null); setRiscadas(new Set());
+    setEscolha(r?.letra || null); setRiscadas(new Set());
     setRevelado(sim.modo === 'treino' && !!r);
     tQ.current = Date.now();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -261,14 +297,14 @@ export function SimuladoExec() {
 
   useEffect(() => { if (sim?.limiteSeg && sim.usadoSeg >= sim.limiteSeg) termina(); });
 
-  const grava = (l: Letra | null, c = conf) => {
+  const grava = (l: Letra | null) => {
     if (!sim || !it) return;
     setEscolha(l);
     atualiza((x) => {
       if (!x.simulado) return x;
       const resp = { ...x.simulado.resp };
       const seg = Math.round((Date.now() - tQ.current) / 1000) + (resp[it.id]?.seg || 0);
-      if (l) resp[it.id] = { letra: l, seg, conf: c, ts: Date.now() } as SimuladoAndamento['resp'][string]; else delete resp[it.id];
+      if (l) resp[it.id] = { letra: l, seg, ts: Date.now() } as SimuladoAndamento['resp'][string]; else delete resp[it.id];
       return { ...x, simulado: { ...x.simulado, resp } };
     });
     tQ.current = Date.now();
@@ -342,7 +378,6 @@ export function SimuladoExec() {
                 acao={<button className={'q-marca' + (sim.marcadas.includes(it.id) ? ' marcado' : '')} onClick={marca} aria-pressed={sim.marcadas.includes(it.id)} aria-label="Revisar depois" title={sim.marcadas.includes(it.id) ? 'Marcada para revisar' : 'Revisar depois'}><Icone nome="bandeira" /></button>} />
               <RespostaCartao q={q} escolha={escolha} aoEscolher={(l) => grava(l)} revelado={revelado} riscadas={riscadas}
                 aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={!!q.transcricao || !qq?.print}>
-                {!revelado && <Certeza valor={conf} aoMudar={(c) => { setConf(c); if (escolha) grava(escolha, c); }} />}
                 {escolha && !revelado && sim.modo === 'prova' && <button className="btn fantasma" onClick={() => grava(null)}>Apagar resposta</button>}
                 {sim.modo === 'treino' && !revelado ? (
                   <button className="btn btn-conf" disabled={!escolha} onClick={() => setRevelado(true)}>Confirmar e ver resolução</button>
