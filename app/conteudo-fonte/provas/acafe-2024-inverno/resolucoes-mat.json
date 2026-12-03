@@ -549,12 +549,12 @@
     {
      "faz": "Some f(5) e f(3)",
      "conta": "f(5) + f(3) = (5a + b) + (3a + b) → 8a + 2b → 2 × (4a + b) = 2 × f(4) = 4",
-     "porque": "Os valores a e b não são dados, mas não fazem falta: a soma é o dobro de f(4) = 2.",
+     "porque": "Função afim é f(x) = ax + b, com a e b números fixos. Eles não são dados, mas não fazem falta: f(5) + f(3) = 8a + 2b, o dobro de f(4) = 4a + b = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique f ao resultado",
-     "conta": "f(f(5) + f(3)) = f(4) → 2",
+     "conta": "f(f(5) + f(3)) = f(4) = 2",
      "porque": "2 é primo, então A é verdadeira.",
      "tipo": "calcular"
     },
@@ -566,20 +566,20 @@
     },
     {
      "faz": "Conte as relações de C",
-     "conta": "(1,1) (1,2) (1,4) (1,6) (2,1) (2,3) (2,5) (3,2) (3,4) → 9 pares → 2^9 − 1 = 511",
-     "porque": "Uma relação 'primaiada' é um subconjunto não vazio desses 9 pares (critério da banca). 511 é ímpar, então C é falsa.",
+     "conta": "(1, 1) (1, 2) (1, 4) (1, 6) (2, 1) (2, 3) (2, 5) (3, 2) (3, 4) | 9 pares | 2^9 − 1 = 511",
+     "porque": "São os pares de A × B com soma prima. Cada um dos 9 entra ou não na relação: 2^9 = 512 escolhas; tirando a vazia (critério da banca), sobram 511, ímpar. C é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste a paridade de D",
-     "conta": "f(π/4) = 2 + |cos 0| = 3 | f(−π/4) = 2 + |cos(−π/2)| = 2",
+     "conta": "f(π/4) = 2 + |cos 0| = 2 + 1 = 3 | f(−π/4) = 2 + |cos(−π/2)| = 2 + 0 = 2",
      "porque": "Os valores em π/4 e −π/4 são diferentes, então f não é par. D é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "só A é verdadeira → alternativa A",
-     "porque": "f(f(5) + f(3)) = 2, que é primo.",
+     "conta": "",
+     "porque": "Só a afirmação da alternativa A é verdadeira: f(f(5) + f(3)) = 2, que é primo.",
      "tipo": "concluir"
     }
    ],
@@ -590,7 +590,7 @@
     "C": "C sai de contar também o subconjunto vazio: 2^9 = 512, que é par. A banca conta só as relações não vazias, 2^9 − 1 = 511, ímpar; por isso C é falsa.",
     "D": "Quem marca D lembra que cosseno e módulo são pares, mas esquece o deslocamento π/4: o gráfico é simétrico em torno de x = π/4, não de x = 0. Teste: f(π/4) = 3, mas f(−π/4) = 2."
    },
-   "armadilha": "Em C, contar 512 subconjuntos (com o vazio) em vez das 511 relações não vazias que a banca considera.",
+   "armadilha": "Contar 512 subconjuntos de pares com soma prima (com o vazio), um número par, e marcar a alternativa C: a banca conta só as relações não vazias, 2^9 − 1 = 511, ímpar.",
    "alerta": "Na afirmação C, a resolução oficial da Acafe conta 2^9 − 1 = 511, deixando de fora o conjunto vazio. Pela definição de subconjunto, o vazio também é subconjunto de A × B e não tem elemento que viole a condição, o que daria 512, par. A banca considerou só relações não vazias; com esse critério C é falsa e A é a única correta. Prevalece o gabarito oficial.",
    "essencial": {
     "pede": "A única afirmação verdadeira entre quatro de assuntos diferentes.",
@@ -637,7 +637,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P71648cd4": {
   "n": "28",
