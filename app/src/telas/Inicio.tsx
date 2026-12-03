@@ -197,7 +197,7 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
         <span>
           <strong>{n < fila ? (n === 1 ? 'questão para hoje' : 'questões para hoje') : n === 1 ? 'questão para revisar' : 'questões para revisar'}</strong>
           {cumpriu ? 'meta de hoje feita' : n ? tempoCurto(minutosDe(n, seg)) : 'tudo em dia'}
-          {n < fila && <small>de {fila.toLocaleString('pt-BR')} na fila</small>}
+          {n < fila && <small><span className="sr">, </span>de {fila.toLocaleString('pt-BR')} na fila</small>}
         </span>
       </div>
       <Link to={n ? (n < fila ? `/revisao?seguir=&n=${n}` : '/revisao?seguir=') : cumpriu ? '/revisao?seguir=' : '/revisao'} className="in2-rev-btn">{n ? 'Revisar agora' : cumpriu ? 'Revisar mais' : 'Ver a revisão'}</Link>

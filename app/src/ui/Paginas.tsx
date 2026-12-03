@@ -65,7 +65,8 @@ export function Paginas({ pecas, fim, inicio, chave }: { pecas: Peca[]; fim: Rea
   const total = pags?.length || 1;
   const atual = Math.min(pag, total - 1);
   const vai = (k: number) => { setPag(k); const lc = corpo.current?.closest('.q-lado-corpo'); if (lc) { lc.scrollTop = 0; lc.scrollLeft = 0; } corpo.current?.querySelector<HTMLElement>('.pg-pagina')?.scrollTo?.({ top: 0 }); };
-  const daPagina = pags ? pags[atual].map((i) => pecas[i]) : [];
+  // ao trocar de questão, `pags` ainda é o da questão anterior até o próximo cálculo: ignora índices que não existem mais
+  const daPagina = pags ? (pags[atual] || []).map((i) => pecas[i]).filter(Boolean) : [];
   const soCheia = daPagina.length === 1 && daPagina[0].cheia;
 
   return (
