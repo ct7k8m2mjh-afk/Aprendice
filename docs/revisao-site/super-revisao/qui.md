@@ -24,6 +24,7 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 | Q01.1 | 47 | 4 | 153 | 2/17/63 | P03aa1d35 (dois professores divergiram; o segundo confirmou E; alerta) | 16 / 31 (5 só na prova sonnet: leigo-limite; 7 refeitas com o leigo.py novo, dd7de8e3) |
 
 ## Crítico de tela
+- Q01.2 (03/12): Pd553910, Pd211e716, Pfe31397 em 390/1280 px, claro/escuro; animação até o fim, frações empilhadas, nuclídeo "Pb-207 (Z = 82)" certo, lista do conteúdo ok. Os 2 achados (print de Pd211e716 e Pfe31397 sem carregar) eram do momento em que o converte.py remontava public/conteudo com o vite no ar: depois de reiniciar o vite, /conteudo/provas/.../q/055.webp e 051.webp saem como image/webp. Sem achado de código.
 - Q01.1 (03/12): P5b80074f, Pc6b0849a, P58ed58d1 em 390/1280 px, claro/escuro; 4 blocos, animação até o fim, outras erradas, frações empilhadas, lista do conteúdo. Nenhum problema (qui-Q01.1.tela.json vazio).
 
 ## Gabaritos para a coordenação (anular / errata)
