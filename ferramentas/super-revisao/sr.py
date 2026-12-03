@@ -324,9 +324,13 @@ def cmd_leigo(lote, so=None):
                            r'([A-E](?:\s*(?:,|e)\s*[A-E])*)\b(?!\s*[–-]\s*[A-E])')
         def tira_verbo(t):
             return verbo.sub(lambda x: x.group(1) + x.group(2) + re.sub(r'[A-E]', lambda y: mapa[y.group(0)], x.group(3)), t)
+        # SR-4 (03/12): letras em lista antes de ":" ("A e B: ... | C: ... | E: ...") também viram símbolo, senão a
+        # que falta na lista entrega a resposta
+        lista = re.compile(r'(^|\|\s*|;\s*)([A-E](?:(?:,\s*|\s+e\s+)[A-E])*)(?=\s*:)')
         def tira(t):
             t = tira_verbo(esc(t))
             t = par.sub(lambda x: '(' + mapa[x.group(1)] + ')', t)
+            t = lista.sub(lambda x: x.group(1) + re.sub(r'[A-E]', lambda y: mapa[y.group(0)], x.group(2)), t)
             for v in (final, alt_certa):
                 if v and len(v) >= 2 and re.search(r'\d', v) and v in t:
                     t = t.replace(v, '???')
