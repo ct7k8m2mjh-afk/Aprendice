@@ -327,8 +327,24 @@ def cmd_leigo(lote, so=None):
         # SR-4 (03/12): letras em lista antes de ":" ("A e B: ... | C: ... | E: ...") também viram símbolo, senão a
         # que falta na lista entrega a resposta
         lista = re.compile(r'(^|\|\s*|;\s*)([A-E](?:(?:,\s*|\s+e\s+)[A-E])*)(?=\s*:)')
+        # coordenação (03/12, SR-6): listas "alternativas A, C e D", "derruba B e C" e o rótulo "E: ..." também
+        # entregam as letras; se a questão usa letras como rótulo (pontos A, B, C), só a forma "alternativa X" some
+        LET = r'(?<![A-Za-zÀ-ú0-9\[])[A-E](?![A-Za-zÀ-ú0-9\]])'
+        LISTA = LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + LET + r')+'
+        rotulo = bool(re.search(r'(?<![A-Za-zÀ-ú0-9])[BCD](?![A-Za-zÀ-ú0-9])', str(qal.get('texto_da_prova') or '')))
+        troca = lambda t: re.sub(LET, lambda y: mapa[y.group(0)], t)
+        def tira_lista(t):
+            t = re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+(' + LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + LET + r')*)',
+                       lambda x: x.group(1) + ' ' + troca(x.group(2)), t)
+            if rotulo:
+                return t
+            t = re.sub(LISTA, lambda x: troca(x.group(0)), t)
+            t = re.sub(r'(^|\|\s*|;\s*|\n)([A-E])(?=\s*:)', lambda x: x.group(1) + troca(x.group(2)), t)
+            t = re.sub(r'\b([Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Ff]ica[m]?|[Ss]obra[m]?|[Rr]esta[m]?)\s+(' + LET + ')',
+                       lambda x: x.group(1) + ' ' + troca(x.group(2)), t)
+            return t
         def tira(t):
-            t = tira_verbo(esc(t))
+            t = tira_lista(tira_verbo(esc(t)))
             t = par.sub(lambda x: '(' + mapa[x.group(1)] + ')', t)
             t = lista.sub(lambda x: x.group(1) + re.sub(r'[A-E]', lambda y: mapa[y.group(0)], x.group(2)), t)
             for v in (final, alt_certa):
