@@ -54,6 +54,11 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   incoerência. Sem gabarito publicado à vista (unirg.edu.br bloqueado nesta sessão). A resolução ficou com o oficial e
   explica a leitura da banca.
 
+## Texto da questão para a coordenação (DADO)
+- DADO Pee71c40f (F02.1): no print as letras das alternativas estão trocadas ((A) 72,3; (A) 166,5; (B) 70,2; (D) 70,1); a
+  ordem usada no site só é explicada no alerta, que o aluno não vê. A resolução vai dizer, no passo certo, qual
+  alternativa é qual.
+
 ## Tela
 - F01.1 (P36142ab8, P3cf125ad, Pfd2cd77e; 390 e 1280 px, claro e escuro): animação até o fim, frações empilhadas, sem
   rolagem lateral nem erro de console; lista do conteúdo confere (10 básicas + 14 intermediárias). Só baixas: em
