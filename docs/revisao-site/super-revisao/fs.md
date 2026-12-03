@@ -31,6 +31,8 @@ CONTINUAR DE: L01–L04 gravados (falta leigo t2/t3 em L03.5, L04.1–L04.3 e o 
   da ética helenística. Gabarito definitivo não localizado (ns.ueg.br bloqueado nesta rede). Levar ao dono.
 
 ## Dados da prova para a coordenação (print/enunciado)
+- Pd121a480 (UEMA 2024, L05.6): o texto da própria prova cita o site didático Mundo Educação como fonte (decisão do dono).
+- Pe15e7073 (L05.5): "**Sociologia**" colado no fim da alternativa E (sobra da extração).
 - P92fbf62e (L04.3): falta a lista de alternativas na transcrição; P79c7da1d ("#####" na E); P0024186d ("15" colado na D);
   P6091aa14, Pd41f77ac (uma palavra por linha); P504975ec (ligadura e "Tuskegge"). Aluno vê o print.
 - P02fca86d (ENEM 2022): transcrição ilegível e lixo no fim da alternativa E. Pf9e91a39 (travessão perdido), Pdaefa4eb,
