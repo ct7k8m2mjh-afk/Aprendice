@@ -421,9 +421,9 @@
     "formulas": [
      "VEF1: volume em t = 1 s",
      "CVF: volume final",
-     "A: 5,0/6,5 = 77%",
-     "B: 4,0/6,5 = 62%",
-     "razão < 70%: obstrução"
+     "paciente A: 5,0/6,5 ≈ 77%",
+     "paciente B: 4,0/6,5 ≈ 62%",
+     "razão < 70%: padrão obstrutivo"
     ],
     "simbolos": [
      [
@@ -431,12 +431,24 @@
       "exame que mede o volume e a velocidade do ar expirado"
      ],
      [
-      "padrão obstrutivo",
-      "dificuldade de o ar sair, por estreitamento das vias aéreas"
+      "VEF1",
+      "volume de ar expirado no primeiro segundo, soprando com toda a força"
      ],
      [
-      "capacidade vital forçada",
+      "capacidade vital forçada (CVF)",
       "volume total de ar expirado com esforço máximo"
+     ],
+     [
+      "padrão obstrutivo",
+      "resultado em que o exame mostra VEF1/CVF abaixo de 70%: o ar sai devagar porque as vias aéreas estão estreitadas"
+     ],
+     [
+      "t = 1 s",
+      "tempo igual a 1 segundo"
+     ],
+     [
+      "≈",
+      "aproximadamente igual"
      ]
     ]
    },
@@ -444,55 +456,55 @@
    "passos": [
     {
      "faz": "Leia a regra do enunciado",
-     "conta": "\"essa razão deve ser superior a 70%\"\nVEF1/CVF abaixo de 70%: obstrução",
-     "porque": "O texto define o VEF1 (volume expirado no primeiro segundo da expiração forçada, soltando o ar com toda a força) e a CVF (volume total expirado ao final) e diz que, sem obstrução, VEF1/CVF passa de 70%. Então, abaixo de 70% indica obstrução ao fluxo de ar.",
+     "conta": "\"essa razão deve ser superior a 70%\"\nVEF1/CVF abaixo de 70%: padrão obstrutivo",
+     "porque": "VEF1 é o volume de ar soltado no primeiro segundo, soprando com toda a força; CVF é o volume total soltado até o fim. Padrão obstrutivo é o resultado em que o exame mostra VEF1/CVF abaixo de 70%: no primeiro segundo sai menos de 70% do ar, porque as vias aéreas (o caminho do ar até os pulmões) estão estreitadas.",
      "tipo": "localizar"
     },
     {
-     "faz": "Leia as CVF",
-     "conta": "A: CVF = 6,5 L\nB: CVF = 6,5 L",
-     "porque": "A CVF é a altura em que a curva fica plana. As duas param em 6,5 L, então as capacidades são iguais. Cai A.",
-     "tipo": "eliminar"
+     "faz": "Leia o VEF1 de cada paciente",
+     "conta": "paciente A: VEF1 = 5,0 L\npaciente B: VEF1 = 4,0 L",
+     "porque": "t = 1 s quer dizer tempo igual a 1 segundo. Suba do 1 do eixo do tempo (embaixo) até as curvas e leia a altura no eixo do volume (à esquerda): nessa linha, a curva vermelha, do paciente A, está em 5,0 L e a azul tracejada, do paciente B, em 4,0 L.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Leia os VEF1",
-     "conta": "A: VEF1 = 5,0 L\nB: VEF1 = 4,0 L",
-     "porque": "O VEF1 é a altura da curva em t = 1 s. Os valores são diferentes, e no primeiro segundo A solta 5,0 L/1 s = 5 L/s e B, 4 L/s: o fluxo de A é maior. Caem B e D.",
-     "tipo": "eliminar"
+     "faz": "Leia a CVF de cada paciente",
+     "conta": "paciente A: CVF = 6,5 L\npaciente B: CVF = 6,5 L",
+     "porque": "A CVF é a altura em que a curva fica plana, no fim do exame: as duas curvas param em 6,5 L.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Calcule as razões",
-     "conta": "A: 5,0/6,5 ≈ 0,77\n0,77 × 100 = 77%\nB: 4,0/6,5 ≈ 0,62\n0,62 × 100 = 62%",
-     "porque": "Razão é a divisão de um valor pelo outro: VEF1 dividido pela CVF. Multiplicar por 100 passa o resultado para porcentagem. Pela regra do enunciado, A, acima de 70%, não tem obstrução; B, abaixo de 70%, tem obstrução (vias aéreas, o caminho do ar até os pulmões, estreitadas, que fazem o ar sair devagar).",
+     "faz": "Calcule a razão de cada paciente",
+     "conta": "paciente A: 5,0/6,5 ≈ 0,77\n0,77 × 100 = 77%\npaciente B: 4,0/6,5 ≈ 0,62\n0,62 × 100 = 62%",
+     "porque": "Razão é a divisão do VEF1 pela CVF; multiplicar por 100 passa para porcentagem. O sinal ≈ quer dizer \"aproximadamente\": a divisão não dá exata e foi arredondada.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "B: 62% < 70%, padrão obstrutivo: alternativa C",
-     "porque": "Padrão obstrutivo é esse quadro de obstrução ao fluxo de ar. Como dá para diagnosticá-lo em B, a E também cai.",
+     "faz": "Compare com 70% e conclua",
+     "conta": "paciente A: 77% > 70%: sem obstrução\npaciente B: 62% < 70%: padrão obstrutivo",
+     "porque": "O sinal > quer dizer \"maior que\" e < quer dizer \"menor que\". O paciente B fica abaixo do limite do enunciado, então o exame dele mostra padrão obstrutivo: é o que diz a alternativa C, \"O paciente B apresenta um padrão obstrutivo\".",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — o paciente B apresenta um padrão obstrutivo.",
-   "checagem": "A forma das curvas mostra a mesma coisa sem contas: os dois pacientes expiram o mesmo volume total, mas B demora mais para chegar lá. Soltar o ar devagar é o sinal de vias aéreas estreitadas.",
+   "checagem": "A forma das curvas mostra a mesma coisa sem contas: os dois pacientes expiram o mesmo volume total, mas o paciente B demora mais para chegar lá. Soltar o ar devagar é o sinal de vias aéreas estreitadas.",
    "erradas": {
-    "A": "As duas curvas terminam no mesmo patamar, cerca de 6,5 L: a CVF é igual.",
-    "B": "Em 1 s, a curva de A está em cerca de 5,0 L e a de B, em cerca de 4,0 L.",
-    "D": "No primeiro segundo, A expira cerca de 5 L e B, cerca de 4 L: o fluxo de A é maior.",
-    "E": "É possível: a razão de B é cerca de 62%, abaixo dos 70% que o texto dá como limite."
+    "A": "A alternativa A diz que a CVF do paciente B é maior. As duas curvas terminam no mesmo patamar, cerca de 6,5 L: a CVF é igual.",
+    "B": "Em 1 s, a curva do paciente A está em cerca de 5,0 L e a do paciente B, em cerca de 4,0 L: os VEF1 são diferentes.",
+    "D": "No primeiro segundo, o paciente A expira cerca de 5 L e o paciente B, cerca de 4 L: o fluxo do paciente A é maior, não menor.",
+    "E": "É possível: a razão do paciente B é cerca de 62%, abaixo dos 70% que o texto dá como limite."
    },
    "armadilha": "Comparar só o volume final, que é igual nos dois, e concluir que não há diferença.",
    "alerta": "",
    "essencial": {
     "pede": "O que as curvas de espirometria dos pacientes A e B permitem afirmar.",
-    "chave": "B: 4,0/6,5 = 62%, abaixo de 70%: padrão obstrutivo.",
+    "chave": "Paciente B: 4,0/6,5 ≈ 62%, abaixo de 70%: padrão obstrutivo.",
     "cuidado": "O que decide é a razão, não o volume final."
    }
   },
   "caminhos": [
    {
     "nome": "complementar",
-    "ideia": "Veja o que ainda falta expirar depois de 1 s: A tem 6,5 − 5,0 = 1,5 L; B tem 6,5 − 4,0 = 2,5 L, cerca de 38% da CVF. Faltar mais de 30% equivale a VEF1/CVF abaixo de 70%: B é obstrutivo."
+    "ideia": "Veja o que ainda falta expirar depois de 1 s: o paciente A tem 6,5 − 5,0 = 1,5 L; o paciente B tem 6,5 − 4,0 = 2,5 L, cerca de 38% da CVF. Faltar mais de 30% equivale a VEF1/CVF abaixo de 70%: o paciente B tem padrão obstrutivo."
    }
   ],
   "quadro": null,
