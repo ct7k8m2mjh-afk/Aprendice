@@ -1142,12 +1142,7 @@ def copia_comuns():
 
 
 def gera_logo_ts():
-    # O logo novo (Dancing Script, dono 03/12/2026, commit 8eb7ced5) vive em src/ui/logo-path.ts, versionado, com
-    # LOGO e LOGO_GLIFOS. Este gerador escrevia o logo antigo por cima em toda conversão (e em toda publicação),
-    # apagando LOGO_GLIFOS e quebrando a build. Se o arquivo já traz LOGO_GLIFOS, não se mexe nele.
-    alvo_atual = os.path.join(APP, 'src', 'ui', 'logo-path.ts')
-    if os.path.exists(alvo_atual) and 'LOGO_GLIFOS' in open(alvo_atual, encoding='utf-8').read():
-        return
+    """Antigo: gerava src/ui/logo-path.ts do logo do protótipo. Não é mais chamado (logo novo de 03/12/2026)."""
     lg = ler(os.path.join(ORIGEM, 'design', 'marca', 'logo.json'))
     alvo = os.path.join(APP, 'src', 'ui', 'logo-path.ts')
     os.makedirs(os.path.dirname(alvo), exist_ok=True)
@@ -1322,7 +1317,8 @@ def main():
     if '--pacotes-provas' in sys.argv:
         pacotes_provas(sys.argv[sys.argv.index('--pacotes-provas') + 1])
         return
-    gera_logo_ts()
+    # gera_logo_ts() desligado (dono, 03/12/2026): o logo novo (Dancing Script 700) mora em src/ui/logo-path.ts, versionado;
+    # o logo antigo de app-atual/design/marca/logo.json fica só no protótipo.
     gera_icones_tema_ts()
     if AMOSTRA:
         copia_comuns()
