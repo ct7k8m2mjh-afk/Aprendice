@@ -21,6 +21,15 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 
 ## Para a coordenação
 
+- **Gabarito definitivo após recurso (informação)** P5c3428af (URCA 2026.1, F01.4, E = mc²): a CEV julgou procedente o
+  recurso da questão 15 e mudou o gabarito para A (só a I correta). Dois professores, cada um sozinho, marcaram C (I e
+  IV), lendo a IV ("c² indica o quanto de energia está associada a uma quantidade de massa") como correta. A leitura da
+  banca (quem diz a energia é m·c², não c² sozinho) se sustenta; vale o definitivo. A resolução explica a leitura.
+  (urca.br bloqueado nesta sessão: o documento de recursos não foi reaberto aqui.)
+- **Gabarito confirmado com ressalva** Pdaa444fc (UEG 2024, F01.4): oficial D (2,03 anos, tempo do astronauta); as
+  alternativas dizem "anos terrestres" e o tempo na Terra (4,67 anos) é a B. Segundo professor confirmou D com certeza
+  alta; a resolução deixa claro que "anos terrestres" é só a unidade.
+
 - **"÷" nas resoluções de Física:** 247 questões da matéria ainda escrevem divisão com "÷" no que o aluno vê (passos,
   resposta, pegadinha, erradas), contra a regra da fração empilhada. Os professores trocam lote a lote (F01.1 a F01.3
   já sem nenhum). Proposta, como a da SR-1 em Matemática: aviso `divisao` no `checa.py` e correção em massa.
