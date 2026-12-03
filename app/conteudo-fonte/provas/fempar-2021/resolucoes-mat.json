@@ -336,38 +336,38 @@
    "passos": [
     {
      "faz": "Analise o expoente",
-     "conta": "x grande → −0,1(x − 50) muito negativo",
-     "porque": "Por exemplo, x = 150 dá −0,1 · 100 = −10.",
+     "conta": "x = 150 | −0,1 × (150 − 50) = −0,1 × 100 = −10",
+     "porque": "O expoente −0,1(x − 50) vem da fórmula do enunciado, P(x) = 200/(4 + 3^(−0,1(x − 50))): o 50 está dentro do parêntese. A pergunta é o que acontece quando x cresce sem parar. Com um x grande, como 150, o expoente já é −10; quanto maior o x, mais negativo.",
      "tipo": "localizar"
     },
     {
      "faz": "Analise a potência",
-     "conta": "3^(−10) = 1/3^10 ≈ 0,00002 → 0",
-     "porque": "Potência de base maior que 1 com expoente muito negativo vai a zero.",
+     "conta": "3^(−10) = 1/3^10 = 1/59049 ≈ 0,00002",
+     "porque": "Expoente negativo inverte: a^(−n) = 1/a^n. Base 3, maior que 1, com expoente cada vez mais negativo dá 1 sobre um número cada vez maior: a potência fica cada vez mais perto de zero.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o limite",
-     "conta": "P(x) → 200/(4 + 0) = 50",
-     "porque": "O denominador fica perto de 4.",
+     "conta": "P(150) = 200/(4 + 0,00002) ≈ 200/4 = 50",
+     "porque": "O denominador (a parte de baixo da fração) fica cada vez mais perto de 4 + 0 = 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "P se aproxima de 50",
-     "porque": "É o patamar do gráfico.",
+     "conta": "",
+     "porque": "O denominador fica sempre um pouco acima de 4, então P se aproxima de 50 sem passar dele: é o patamar (a parte plana) do gráfico, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 50.",
    "checagem": "Calcule um valor grande: P(150) = 200/(4 + 3^(−10)) ≈ 200/4,00002 ≈ 49,9998, colado em 50.",
    "erradas": {
-    "B": "Não confere: com o denominador indo a 4, P vai a 200/4 = 50, não 75.",
-    "C": "Não confere: 100 seria 200/2; o denominador tende a 4, não a 2.",
-    "D": "Não confere: 125 passaria de 200/4 = 50; o gráfico se estabiliza num patamar só.",
-    "E": "Sai de esquecer o 4 do denominador e ficar só com o numerador 200."
+    "B": "75 não confere: a potência é sempre positiva, então o denominador é sempre maior que 4 e P fica sempre abaixo de 200/4 = 50. O engano comum mais perto é achar que a potência vira 3⁰ = 1: P iria a 200/(4 + 1) = 40, também abaixo de 50.",
+    "C": "100 é a metade de 200: sai de achar que o denominador vai a 2, como se o patamar fosse metade do numerador. O denominador vai a 4 + 0 = 4, e P a 200/4 = 50.",
+    "D": "125 não confere: está acima de 50, e P nunca passa de 50, porque a potência é sempre positiva e o denominador sempre maior que 4. Quem esquece o 4 vai a 200, não a 125.",
+    "E": "200 sai de achar que, quando a potência some, sobra só o numerador 200. O 4 do denominador fica: P vai a 200/(4 + 0) = 50."
    },
-   "armadilha": "Pensar que a potência some e o denominador vira 1, ou esquecer o 4: o denominador tende a 4.",
+   "armadilha": "Achar que, quando a potência some, sobra só o 200 e marcar 200 (alternativa E): o 4 do denominador fica, e P vai a 200/(4 + 0) = 50.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de que P(x) se aproxima quando x cresce.",
@@ -383,15 +383,15 @@
   ],
   "quadro": [
    {
-    "linha": "−0,1(x − 50) → −∞",
-    "nota": "x cresce"
+    "linha": "−0,1 × (150 − 50) = −0,1 × 100 = −10",
+    "nota": "x grande: expoente bem negativo"
    },
    {
-    "linha": "3^(−0,1(x − 50)) → 0",
-    "nota": "potência some"
+    "linha": "3^(−10) = 1/3^10 = 1/59049 ≈ 0,00002",
+    "nota": "a potência some"
    },
    {
-    "linha": "P → 200/(4 + 0) = 50",
+    "linha": "P(150) = 200/(4 + 0,00002) ≈ 200/4 = 50",
     "nota": "patamar"
    }
   ],
@@ -405,7 +405,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfeb151a9": {
   "n": "79",

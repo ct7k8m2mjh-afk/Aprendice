@@ -193,10 +193,10 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Em f(t) = P · aᵗ, o valor em t = 0 é a população inicial P, porque a⁰ = 1. O gráfico mostra f(0) = 3 e f(3) = 24. Com eles você acha a e depois calcula f(4).",
+    "texto": "Em f(t) = P × aᵗ, o valor em t = 0 é a população inicial P, porque a⁰ = 1. O gráfico mostra f(0) = 3 e f(3) = 24. Com eles você acha a e depois calcula f(4).",
     "formulas": [
      "f(0) = P",
-     "f(3) = P · a³"
+     "f(3) = P × a³"
     ],
     "simbolos": [
      [
@@ -217,20 +217,20 @@
    "passos": [
     {
      "faz": "Leia a população inicial",
-     "conta": "f(0) = 3 → P = 3",
-     "porque": "Em t = 0, a⁰ = 1.",
+     "conta": "f(0) = P × a⁰ = P × 1 = P | P = 3",
+     "porque": "Em f(t) = P × aᵗ, a é a base e t o expoente. Todo número diferente de zero elevado a 0 vale 1, então em t = 0 a função vale P. O gráfico corta o eixo vertical em 3: a população inicial é 3.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a base",
-     "conta": "3 · a³ = 24 → a³ = 8 → a = 2",
-     "porque": "O gráfico marca (3, 24).",
+     "conta": "3 × a³ = 24 → a³ = 24/3 → a³ = 8 → a = 2",
+     "porque": "O gráfico marca o ponto (3, 24): em t = 3 a população é 24. O 3 que multiplica passa dividindo, e a = 2 porque 2³ = 2 × 2 × 2 = 8. Base 2, maior que 1: a população dobra a cada ano.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o quarto ano",
-     "conta": "f(4) = 3 · 2⁴ = 3 · 16 = 48",
-     "porque": "Um ano a mais dobra o valor: 24 · 2 = 48.",
+     "conta": "f(4) = 3 × 2⁴ = 3 × 16 = 48",
+     "porque": "2⁴ = 2 × 2 × 2 × 2 = 16. Confere com o gráfico: um ano a mais dobra o valor, 24 × 2 = 48.",
      "tipo": "calcular"
     },
     {
@@ -243,12 +243,12 @@
    "resposta": "Alternativa B — 45",
    "checagem": "Siga dobrando: 3, 6, 12, 24, 48 para t = 0, 1, 2, 3, 4. A diferença 48 − 3 = 45 confere.",
    "erradas": {
-    "A": "Não confere: f(4) = 48, e 48 − 3 = 45, não 35.",
-    "C": "Não confere: a diferença é 48 − 3 = 45; 55 exigiria f(4) = 58, que não é 3 · 2⁴.",
-    "D": "Não confere: 65 exigiria f(4) = 68; com a = 2, f(4) = 48.",
-    "E": "Não confere: 75 exigiria f(4) = 78; com a = 2, f(4) = 48."
+    "A": "35 não sai do modelo: exigiria f(4) = 38, e com a = 2 os valores são 3, 6, 12, 24, 48. Chega perto quem trata a curva como reta: de 3 a 24 em 3 anos sobe 7 por ano, f(4) = 31 e 31 − 3 = 28. Na exponencial, 48 − 3 = 45.",
+    "C": "55 não sai do modelo: exigiria f(4) = 58, que não é 3 × 2⁴ = 48. Chega perto quem soma em vez de subtrair na última conta: 48 + 3 = 51. A diferença é 48 − 3 = 45.",
+    "D": "65 não sai do modelo: exigiria f(4) = 68, e a³ = 8 obriga a = 2, com f(4) = 48. O engano comum mais perto é somar o valor inicial em vez de subtrair: 48 + 3 = 51. A diferença é 48 − 3 = 45.",
+    "E": "75 não sai do modelo: exigiria f(4) = 78, mais que o triplo de 24. Com a = 2, de t = 3 para t = 4 a população só dobra: 24 × 2 = 48, e 48 − 3 = 45."
    },
-   "armadilha": "Responder f(4) = 48 sem subtrair os 3 indivíduos iniciais.",
+   "armadilha": "Parar em f(4) = 48: esse valor nem está entre as alternativas, porque a pergunta é a diferença entre o 4º ano e o instante zero, 48 − 3 = 45 (alternativa B).",
    "alerta": "",
    "essencial": {
     "pede": "A diferença entre a população no ano 4 e no instante zero.",
@@ -264,15 +264,19 @@
   ],
   "quadro": [
    {
-    "linha": "f(0) = 3 → P = 3",
-    "nota": "valor inicial"
+    "linha": "f(0) = P × a⁰ = P × 1 = P",
+    "nota": "a⁰ = 1"
    },
    {
-    "linha": "3 · a³ = 24 → a³ = 8 → a = 2",
+    "linha": "P = 3",
+    "nota": "valor inicial, lido no gráfico"
+   },
+   {
+    "linha": "3 × a³ = 24 → a³ = 24/3 → a³ = 8 → a = 2",
     "nota": "ponto (3, 24)"
    },
    {
-    "linha": "f(4) = 3 · 2⁴ = 48",
+    "linha": "f(4) = 3 × 2⁴ = 3 × 16 = 48",
     "nota": "quarto ano"
    },
    {
@@ -290,7 +294,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0055"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb8cd0866": {
   "n": "21",
