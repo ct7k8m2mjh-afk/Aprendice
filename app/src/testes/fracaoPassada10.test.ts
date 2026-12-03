@@ -45,8 +45,8 @@ describe.skipIf(!tem)('C1: linha do quadro que repete a conta não entra de novo
   });
   it('bio Pba6766ee: "homem: ii Rr" e "mulher: ii rr" são o fim da seta da conta', () => {
     const ps = porPasso('bio', 'Pba6766ee');
-    expect(ps[0]).toEqual(['O Rh+ com mãe Rh− (rr) → ii Rr «O Rh+ com mãe Rh−»']);
-    expect(ps[1]).toEqual(['O Rh− → ii rr «O Rh−»']);
+    expect(ps[0]).toEqual(['O Rh+ com mãe Rh− (rr) → ii Rr «recebeu r da mãe»']);
+    expect(ps[1]).toEqual(['O Rh− → ii rr']);
   });
   it('mat P13525e2d: "centrais: 24,50 e 24,80" é o passo 2', () => {
     const ps = porPasso('mat', 'P13525e2d');
@@ -84,7 +84,7 @@ describe.skipIf(!tem)('C2: linha do quadro no passo certo, nunca depois da concl
   });
   it('bio Pba6766ee: "Rr × rr → Rr | rr" fica no "Cruze"', () => {
     const ps = porPasso('bio', 'Pba6766ee');
-    expect(ps[2]).toEqual(['ii Rr × ii rr → ii Rr (O Rh+)', 'ii rr (O Rh−)', 'Rr × rr → Rr; rr «1/2 Rh+ e 1/2 Rh−»']);
+    expect(ps[2]).toEqual(['ii Rr × ii rr → ii Rr (O Rh+), ii rr (O Rh−) «1/2 Rh+ e 1/2 Rh−»']);
     expect(ps[3]).toEqual(['C: ABO e Rh são genes diferentes', 'D: IAi Rr × IBIB RR → todos Rh+', 'E: IAi Rr × IBi Rr → A, B, AB, O']);
   });
   it('mat Pb28d85a4: "maior alta = 5,0 → C" é a conclusão do passo 5, não entra no meio das letras', () => {
