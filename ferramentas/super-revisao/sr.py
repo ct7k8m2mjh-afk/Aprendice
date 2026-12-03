@@ -356,7 +356,10 @@ def cmd_leigo(lote, so=None):
             # faz, porque e pegadinha: se a questão não usa letras como rótulo, toda letra A–E solta é alternativa
             # ("Só C pesa 9b", "C cai", "A: 5 × 4²"); vira o símbolo
             t = tira(t)
-            return t if rotulo else troca(t)
+            if rotulo:
+                return t
+            # "A base", "E o resto": artigo ou conjunção no começo da frase não é alternativa
+            return re.sub(LET + r'(?!\s+[a-zà-ú])', lambda y: mapa[y.group(0)], t)
         passos = []
         for p in r.get('passos') or []:
             if p.get('tipo') == 'concluir':
