@@ -62,7 +62,7 @@ def conserta(s):
 
 # resto do cabeçalho "(URCA/2027.1)" que ficou no começo da transcrição: "**/2027.1) Em 1974..." (o site já mostra a
 # fonte entre parênteses antes do texto; o negrito é da prova)
-CABECALHO = re.compile(r'("t": "\*\*)/\d{4}\.\d\)\s*')
+CABECALHO = re.compile(r'("t": "(?:\*\*)?)/\d{4}\.\d\)\s*')
 
 
 def anda(x):

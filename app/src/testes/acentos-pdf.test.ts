@@ -9,7 +9,7 @@ import { join } from 'node:path';
  */
 const PROVAS = join(__dirname, '..', '..', 'conteudo-fonte', 'provas');
 // (e o resto do cabeçalho "(URCA/2027.1)" no começo da transcrição: "**/2027.1) Em 1974...")
-const SOLTO = /´[aeiouıAEIOU]|`[aA]|˜[aoAOnN]|¨[aeiouAEIOU]|c¸|¸c|[ﬀ-ﬆ]|­|"t": "\*\*\/\d{4}\.\d\)/;
+const SOLTO = /´[aeiouıAEIOU]|`[aA]|˜[aoAOnN]|¨[aeiouAEIOU]|c¸|¸c|[\uFB00-\uFB06]|\u00AD|"t": "(?:\*\*)?\/\d{4}\.\d\)/;
 
 describe.skipIf(!existsSync(PROVAS))('texto das provas sem acento solto', () => {
   it('nenhum arquivo das provas tem acento separado da letra, ligadura ou hífen invisível', () => {
