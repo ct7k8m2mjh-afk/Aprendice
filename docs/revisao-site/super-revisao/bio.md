@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: refazer o leigo nas 136 de B06 (trabalho/bio-B06.refazer-leigo.txt), crítico de tela do B06 em curso, B07.2 em diante (B07.1 feito; tema B06 inteiro feito; correção de tela da coordenação e vocabulário em massa aplicados em todo B06; críticos de tela B01–B05 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: crítico de tela do B06 em curso, B07.2 (lotes 1 e 2 na última volta do leigo; lote 3 com o corretor) e B07.3 em diante (refação do leigo no B06 feita; (B07.1 feito; tema B06 inteiro feito; correção de tela da coordenação e vocabulário em massa aplicados em todo B06; críticos de tela B01–B05 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -85,8 +85,10 @@ CONTINUAR DE: refazer o leigo nas 136 de B06 (trabalho/bio-B06.refazer-leigo.txt
 - Leigo-limite B06.6 (03/12): Pfb4d9074 — haiku sem acerto após 3 tentativas; a prova sonnet acertou só com a resolução.
 - Leigo-limite B06.5 (03/12): Pe26c7507, P0522e8a1, P18445047, Pf820a8e1, P9a5a149d — haiku sem acerto após 3 tentativas; a prova sonnet acertou as 5 só com a resolução.
 - Leigo e letras à vista (03/12): o leigo.py antigo deixava aparecer letras de alternativas no "faz", na conta e no porquê (corrigido pela SR-5/SR-6 e por esta sessão). B07.1 foi refeito com o leigo novo. B06: 136 das 230 questões que passaram tinham alguma letra à vista (25 com a letra certa); serão refeitas (lista em trabalho/bio-B06.refazer-leigo.txt).
+- Refação do leigo no B06 com letras escondidas (03/12): 136 questões; 15 falharam (6 já conhecidas: leigo-limite ou dado). As 9 novas foram corrigidas; P2d5a53ed, P02f6b2d4 e Pe0b2296f só passaram na prova sonnet (leigo-limite; nas duas últimas a máscara do leigo.py escondia letras de genes).
 
 ## Texto da questão para a coordenação (DADO)
+- P410fee23 (B07.2): alternativa D traz um "28" a conferir com a prova (ver trabalho/bio-B07.2-2.rejeitados.json).
 - DADO P40d9ac92 (B06.4): "f" solto no fim da alternativa D ("…genótipo Aa f"); pelo print termina em "Aa".
 - DADO P2fbd0593 (B06.1): "#####" no fim da alternativa E (não está na prova); ver trabalho/bio-B06.1-2.dados.json.
 - DADO B04.4 (trabalho/bio-B04.4-{1,2,3}.dados.json): P50d4c94e (rótulos da figura na E), P885a8ef9, P741cd655, P2cf1e5c1 (alternativas dentro do enunciado), Pdfdb7ef7, P426fe963, P042315a, P0c046a1 (acentos e hifens quebrados).
