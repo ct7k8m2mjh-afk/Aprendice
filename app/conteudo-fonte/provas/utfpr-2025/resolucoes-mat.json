@@ -669,26 +669,26 @@
    "passos": [
     {
      "faz": "Monte a equação do volume",
-     "conta": "x(20 − 2x)² = 500 → 4x³ − 80x² + 400x − 500 = 0 → x³ − 20x² + 100x − 125 = 0",
-     "porque": "Base de lado 20 − 2x e altura x; 500 mL = 500 cm³. Dividir tudo por 4 deixa a cúbica mais simples.",
+     "conta": "x(20 − 2x)² = 500 → x(400 − 80x + 4x²) = 500 → 4x³ − 80x² + 400x − 500 = 0 → x³ − 20x² + 100x − 125 = 0",
+     "porque": "Cada lado de 20 cm perde x em cada ponta, então a base é um quadrado de lado 20 − 2x; a altura é a aba dobrada, x. Volume = área da base × altura, e 500 mL = 500 cm³. Dividir tudo por 4 simplifica.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache uma raiz e fatore",
-     "conta": "x = 5: 125 − 500 + 500 − 125 = 0 → (x − 5)(x² − 15x + 25) = 0",
-     "porque": "Testando divisores de 125, x = 5 zera a cúbica; dividindo por (x − 5) sobra o fator de 2º grau.",
+     "conta": "5³ − 20 × 5² + 100 × 5 − 125 = 0 | (x − 5)(x² − 15x + 25) = 0",
+     "porque": "Uma raiz inteira, se existir, divide o 125 (teste 1, 5, 25...): x = 5 zera a cúbica. Dividindo por (x − 5) (Briot-Ruffini: 1, −20, 100, −125 viram 1, −15, 25, resto 0) sobra o fator de 2º grau.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o fator de 2º grau",
-     "conta": "x = (15 ± √125)/2 = (15 ± 5√5)/2 → x ≈ 1,91 ou x ≈ 13,09",
-     "porque": "Δ = 225 − 100 = 125 = 25 · 5. As três raízes da equação são positivas.",
+     "conta": "Δ = (−15)² − 4 × 1 × 25 = 125 | x = (15 ± √125)/2 = (15 ± 5√5)/2 → x ≈ 1,91 ou x ≈ 13,09",
+     "porque": "Bhaskara em x² − 15x + 25 = 0 (a = 1, b = −15, c = 25): x = (−b ± √Δ)/(2a). √125 = √(25 × 5) = 5√5. As três raízes da equação são positivas.",
      "tipo": "calcular"
     },
     {
      "faz": "Descarte o que não forma caixa",
-     "conta": "0 < x < 10: x = 5 serve | x ≈ 1,91 serve | x ≈ 13,09 não serve (20 − 2x < 0)",
-     "porque": "Com x > 10, o lado da base fica negativo; o volume dá 500 só porque o lado aparece ao quadrado.",
+     "conta": "20 − 2x > 0 → 2x < 20 → x < 10 | x = 5 serve | x ≈ 1,91 serve | x ≈ 13,09 não serve",
+     "porque": "O lado da base, 20 − 2x, tem de ser positivo. Com 13,09 ele fica negativo; o volume dá 500 só porque o lado aparece ao quadrado.",
      "tipo": "eliminar"
     },
     {
@@ -701,9 +701,9 @@
    "resposta": "Alternativa D — Existem exatamente duas soluções positivas para x que resolvem o problema.",
    "checagem": "Substitua: x = 5 dá 5 · 10² = 500 cm³; x ≈ 1,91 dá 1,91 · 16,18² ≈ 500 cm³. E o volume máximo, em x = 10/3, é cerca de 593 cm³ > 500, então a curva cruza 500 uma vez subindo e outra descendo entre 0 e 10: duas soluções.",
    "erradas": {
-    "A": "A não confere: x = 5 é real e dá 5 · (20 − 10)² = 500.",
-    "B": "B não confere: x = 5 é positivo e resolve o problema.",
-    "C": "C não confere: além de x = 5, x = (15 − 5√5)/2 ≈ 1,91 também dá 500 cm³, e está entre 0 e 10.",
+    "A": "Quem marca A desiste porque a cúbica não tem fórmula simples. Mas toda equação de 3º grau tem ao menos uma raiz real, e x = 5 já dá 5 × (20 − 10)² = 500.",
+    "B": "Quem marca B acha que a condição da caixa elimina todas as raízes. Mas x = 5 é positivo, menor que 10, e dá 5 × 10² = 500 cm³: forma caixa de verdade.",
+    "C": "Quem marca C acha x = 5 testando valores e para aí. Mas sobra o fator x² − 15x + 25 = 0, que dá x = (15 − 5√5)/2 ≈ 1,91, também entre 0 e 10 e também com 500 cm³.",
     "E": "E conta as três raízes positivas da equação, mas x ≈ 13,09 deixa o lado da base 20 − 2x ≈ −6,18 cm: não existe caixa."
    },
    "armadilha": "A cúbica tem três raízes positivas, mas a de 13,09 cm não forma caixa, porque não se pode tirar mais de 10 cm de cada lado de uma folha de 20 cm.",
@@ -752,6 +752,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

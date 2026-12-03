@@ -1620,26 +1620,26 @@
    "passos": [
     {
      "faz": "Monte a condição",
-     "conta": "n × diâmetro + (n + 1) × 15 ≥ 300 → n × (diâmetro + 15) ≥ 285",
-     "porque": "As colunas e os vãos máximos têm de alcançar os 300 cm.",
-     "tipo": "aplicar"
+     "conta": "n × d + (n + 1) × 15 ≥ 300 → n × d + 15n + 15 ≥ 300 → n × (d + 15) ≥ 285",
+     "porque": "As colunas ficam numa reta paralela ao lado de 3 m = 300 cm. Chame de n o número de colunas e de d o diâmetro (2 × raio da tabela). Há n + 1 vãos: um junto a cada parede e os de entre colunas, cada um de no máximo 15 cm. Colunas e vãos têm de cobrir os 300 cm.",
+     "tipo": "calcular"
     },
     {
      "faz": "Ache o mínimo de colunas de cada loja",
-     "conta": "I (10 cm): 285 ÷ 25 = 11,4 → 12 · II (20 cm): 285 ÷ 35 ≈ 8,1 → 9 · III (24 cm): 285 ÷ 39 ≈ 7,3 → 8 · IV (30 cm): 285 ÷ 45 ≈ 6,3 → 7 · V (40 cm): 285 ÷ 55 ≈ 5,2 → 6",
-     "porque": "Arredonde sempre para cima: não existe pedaço de coluna.",
+     "conta": "I: 285/(2 × 5 + 15) = 285/25 = 11,4 | II: 285/35 ≈ 8,1 | III: 285/39 ≈ 7,3 | IV: 285/45 ≈ 6,3 | V: 285/55 ≈ 5,2",
+     "porque": "Os diâmetros são 2 × raio: 10, 20, 24, 30 e 40 cm. Arredonde sempre para cima, porque não existe pedaço de coluna: 12, 9, 8, 7 e 6 colunas.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pelo preço",
-     "conta": "I: 12 × 60 = 720 · II: 9 × 70 = 630 · III: 8 × 75 = 600 · IV: 7 × 90 = 630 · V: 6 × 120 = 720",
+     "conta": "I: 12 × 60 = 720 | II: 9 × 70 = 630 | III: 8 × 75 = 600 | IV: 7 × 90 = 630 | V: 6 × 120 = 720",
      "porque": "Custo = número de colunas × preço da unidade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare",
-     "conta": "600 < 630 = 630 < 720 = 720",
-     "porque": "O menor valor é o da loja III.",
+     "faz": "Compare os totais",
+     "conta": "menor total: loja III, R$ 600 → alternativa C",
+     "porque": "Fique com o menor dos cinco totais do passo anterior.",
      "tipo": "concluir"
     }
    ],
@@ -1647,11 +1647,11 @@
    "checagem": "Confira a loja III: 8 colunas ocupam 8 × 24 = 192 cm; sobram 108 cm para 9 vãos, 12 cm cada, dentro do limite de 15 cm. Com 7 colunas sobrariam 132 cm para 8 vãos: 16,5 cm, acima do limite.",
    "erradas": {
     "A": "A coluna da loja I é a mais barata (R$ 60,00), mas é fina: são necessárias 12, e 12 × 60 = R$ 720,00.",
-    "B": "Na loja II são necessárias 9 colunas de 20 cm: 9 × 70 = R$ 630,00, mais que os R$ 600,00 da loja III.",
-    "D": "Na loja IV são necessárias 7 colunas de 30 cm: 7 × 90 = R$ 630,00, mais que os R$ 600,00 da loja III.",
+    "B": "Quem conta só os vãos entre colunas (n − 1), esquecendo os dois junto às paredes, acha 9 colunas na loja III (675) e 630 na II, que parece o menor. Com n + 1 vãos, a II continua 9 × 70 = 630, mas a III cai para 8 × 75 = 600.",
+    "D": "Quem conta só os vãos entre colunas (n − 1), esquecendo os dois junto às paredes, acha 9 colunas na loja III (675) e 630 na IV (7 × 90), que parece o menor. Com n + 1 vãos, a IV continua 630, mas a III cai para 8 × 75 = 600.",
     "E": "A coluna da loja V é a mais larga e exige menos unidades (6), mas é a mais cara: 6 × 120 = R$ 720,00."
    },
-   "armadilha": "Usar o raio como largura da coluna, ou esquecer que há um vão a mais que o número de colunas.",
+   "armadilha": "Esquecer os vãos junto às paredes e contar só os n − 1 entre colunas: a loja III precisaria de 9 colunas (675 reais) e as lojas II e IV empatariam em 630, levando a B ou D. Com n colunas há n + 1 vãos.",
    "alerta": "",
    "essencial": {
     "pede": "a loja com menor custo total",
@@ -1673,11 +1673,11 @@
   ],
   "quadro": [
    {
-    "linha": "n · d + (n + 1) · 15 ≥ 300",
+    "linha": "n × d + (n + 1) × 15 ≥ 300",
     "nota": "colunas mais vãos máximos cobrem a largura"
    },
    {
-    "linha": "n · (d + 15) ≥ 285",
+    "linha": "n × (d + 15) ≥ 285",
     "nota": "junte os termos com n e passe o 15 para o outro lado"
    },
    {
@@ -1717,7 +1717,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote04"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4eed5d02": {
   "n": 152,
