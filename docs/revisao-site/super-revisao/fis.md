@@ -18,6 +18,7 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 | F01.1 | 24 | 96 | 91 | 24 | 0 de 24 (1ª); 2ª: 20 de 24; 3ª: todas, com 1 leigo-limite (P535af24c, tabela do SI) | 0 suspeito |
 | F01.2 | 7 | 42 | 41 | 7 | 0 de 7 (1ª); 2ª: 4 de 7; 3ª: 6 de 7 + P9ead74d0 leigo-limite (radiano) | 1 checado (Pdf9f53fa, confirmado) |
 | F01.3 | 29 | 119 | 110 | 29 | 6 de 29 (1ª); 2ª: 15 de 29; 3ª: todas, com leigo-limite de matemática do fundamental (potência, raiz) | P3ec4878b (avaliar anulação); P1ddb7e9d (preliminar, confere) |
+| F01.4 | 47 | 185 | 170 | 45 | 21 de 47 (1ª); 2ª: 13 de 19 refeitas; 3ª: letras certas, faltas restantes = dedução das fórmulas relativísticas (leigo-limite) | Pdaa444fc (2º professor confirmou D); P5c3428af (definitivo A após recurso) |
 
 ## Para a coordenação
 
@@ -31,10 +32,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   alta; a resolução deixa claro que "anos terrestres" é só a unidade.
 
 - **"÷" nas resoluções de Física (autorizado pela coordenação, 03/12):** aviso `divisao` no `checa.py` com teste
-  (`test_checa.py`); correção em massa em andamento (fora F01.1–F01.4, que vão pelos lotes), com professor novo
-  conferindo todos os campos mudados. Contagem inicial: 247 questões da matéria ainda escrevem divisão com "÷" no que o aluno vê (passos,
-  resposta, pegadinha, erradas), contra a regra da fração empilhada. Os professores trocam lote a lote (F01.1 a F01.3
-  já sem nenhum). Proposta, como a da SR-1 em Matemática: aviso `divisao` no `checa.py` e correção em massa.
+  (`test_checa.py`); **feita**: 466 campos em 244 questões (fora F01.1–F01.4, que foram pelos lotes),
+  7 pacotes em `trabalho/div/`; professor novo conferiu TODOS os campos mudados: 0 refazer.
 - **Agentes `haiku` tentando ferramentas proibidas:** três alunos leigos tentaram `send_message` ou `archive_session`
   mesmo com a regra na instrução; todas negadas pelo classificador, nada enviado nem arquivado. As instruções agora
   dizem "nenhuma ferramenta além de Read e Write".
@@ -57,5 +56,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   com as correções da SR-5 e SR-6. Refeitos os leigos das questões que tinham letra à vista: P3cf125ad (passou) e
   Pea99d824.
 
-## CONTINUAR DE: F01.4 (4 lotes; lotes 1 e 2 no professor e no aluno leigo). Tela de F01.2 e F01.3 a fazer junto com F01.4.
+- `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
+  o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
+
+## CONTINUAR DE: F01.5. Tela de F01.2 a F01.4 com o crítico.
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
