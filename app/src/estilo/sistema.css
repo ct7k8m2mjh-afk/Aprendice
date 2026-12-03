@@ -764,3 +764,29 @@
 .sm2-tema .sc-sub-nome { font-size: 14.5px; font-weight: 500; }
 @media (max-width: 900px) { .sm2-temas { columns: 1; } .sm2-card.minha .sm2-nome h2 { font-size: 30px; } .sm2-card.minha { padding: 20px; } }
 .sm2-regiao button { border: 0; background: none; padding: 0; margin-left: 6px; font: 600 14px var(--fonte); color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Simulados, ajustes do dono (03/12/2026): as abas ganham uma base (não ficam soltas no fundo); o quadro das provas do
+   aluno troca de prova com um deslize curto; a busca fica abaixo dele */
+.abas.sm2-abas { display: inline-flex; gap: 2px; padding: 5px; margin: 0 0 18px; border: 1px solid var(--linha); border-radius: 16px; background: var(--folha); box-shadow: var(--sombra-folha); max-width: 100%; }
+.abas.sm2-abas button { border: 0; margin: 0; padding: 10px 18px; border-radius: 11px; font-size: 15.5px; }
+.abas.sm2-abas button[aria-pressed='true'] { background: var(--marca); color: #FCFAF5; border: 0; }
+[data-theme='dark'] .abas.sm2-abas button[aria-pressed='true'] { background: #E9E3D8; color: #2B2722; }
+.abas.sm2-abas button[aria-pressed='true'] small { color: inherit; opacity: .75; }
+.sm2-card.minha { margin-bottom: 18px; }
+.sm2-topo { margin: 0 0 18px; }
+.sm2-pontos { flex: none; display: inline-flex; gap: 7px; padding-top: 9px; }
+.sm2-pontos button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .28); cursor: pointer; position: relative; }
+.sm2-pontos button::before { content: ''; position: absolute; inset: -8px; }
+.sm2-pontos button[aria-pressed='true'] { background: var(--marca-lima); }
+.sm2-pontos button:focus-visible { outline: 2px solid #FCFAF5; outline-offset: 3px; }
+.sm2-card.minha { position: relative; }
+.sm2-lado { position: absolute; top: 24px; right: 26px; display: flex; align-items: flex-start; gap: 14px; z-index: 1; }
+.sm2-pilha { display: grid; }
+.sm2-vez { grid-area: 1 / 1; display: grid; gap: 16px; align-content: start; padding-right: 250px; visibility: hidden; opacity: 0; transform: translateY(10px); pointer-events: none; }
+.sm2-vez.on { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity .45s ease-out, transform .45s ease-out; }
+.sm2-vez .sm2-anos { margin-right: -250px; }
+@media (prefers-reduced-motion: reduce) { .sm2-vez.on { transition: none; } }
+/* anos do quadro numa linha só (rola de lado se não couber): o quadro tem a mesma altura em todas as provas, sem sobra */
+.sm2-vez .sm2-anos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+.sm2-vez .sm2-anos::-webkit-scrollbar { display: none; }
+.sm2-vez .sm2-ano { flex: none; }

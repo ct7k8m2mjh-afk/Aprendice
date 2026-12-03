@@ -13,7 +13,7 @@ import { MATERIAS_ATIVAS } from '../dados/materias';
 import { filtraRegiao } from '../logica/regiao';
 import { QTDS_CONTEUDO, entraNoSimuladoConteudo } from '../logica/simulados';
 import type { MateriaId } from '../dados/tipos';
-import { deFiltro, descreveFiltro, ehFiltro, regiaoDaProva, regiaoDaQuestao, regioesDoFiltro, type FiltroRegiao } from '../logica/regiao';
+import { descreveFiltro, regiaoDaProva, regiaoDaQuestao, regioesDoFiltro, type FiltroRegiao } from '../logica/regiao';
 
 /** Um simulado em andamento (aberto ou pendente; dono, 27/11/2026): título, informações, barra com o % concluído
  *  (respondidas / total) e Continuar. */
@@ -38,6 +38,60 @@ const semAcento = (t: string) => t.normalize('NFKD').replace(/[\u0300-\u036f]/g,
 function textoBusca(x: IndiceProva): string {
   const c = provaPorId(x.catalogoId);
   return semAcento([x.escola, x.titulo, x.ano, x.fase, x.banca, c?.instituicao, c?.sigla, c?.prova, c?.cidade, c?.uf].filter(Boolean).join(' '));
+}
+
+/** As provas do aluno num quadro só, em tinta (dono, 03/12/2026): com mais de uma, o quadro passa de uma para a outra a
+ *  cada 5 s ("suas provas"), com bolinhas para escolher; para ao passar o mouse, ao focar e para quem prefere menos
+ *  movimento. Com uma só, fica parado ("sua prova"). */
+function DestaqueProvas({ grupos, feitos }: { grupos: [string, IndiceProva[]][]; feitos: { sid: string; acertos: number; total: number }[] }) {
+  const [i, setI] = useState(0);
+  const [parado, setParado] = useState(false);
+  const n = grupos.length;
+  useEffect(() => {
+    if (n < 2 || parado || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const t = window.setInterval(() => setI((x) => (x + 1) % n), 5000);
+    return () => window.clearInterval(t);
+  }, [n, parado]);
+  const atual = Math.min(i, n - 1);
+  const catAtual = provaPorId(grupos[atual][1][0].catalogoId);
+  return (
+    <section className="sm2-card minha" aria-label={n > 1 ? 'Suas provas' : 'Sua prova'} aria-roledescription={n > 1 ? 'carrossel' : undefined}
+      onMouseEnter={() => setParado(true)} onMouseLeave={() => setParado(false)} onFocus={() => setParado(true)} onBlur={() => setParado(false)}>
+      <div className="sm2-lado">
+        <span className="sm2-selo">{n > 1 ? 'suas provas' : 'sua prova'}</span>
+        {n > 1 && <span className="sm2-pontos" role="group" aria-label="Escolher a prova">
+          {grupos.map(([g], k) => <button key={g} type="button" aria-label={g} aria-pressed={k === atual} onClick={() => setI(k)} />)}
+        </span>}
+        {catAtual && <Link className="sm2-sobre" to={`/provas/${catAtual.id}`} aria-label={`Sobre a prova ${grupos[atual][0]}`} title="Sobre a prova"><Icone nome="direita" tam={18} /></Link>}
+      </div>
+      {/* todas as provas ocupam o mesmo lugar e só a da vez aparece: o quadro tem sempre a altura da maior e não pula */}
+      <div className="sm2-pilha">
+        {grupos.map(([escola, l], k) => {
+          const cat = provaPorId(l[0].catalogoId);
+          const rep = (ano: string) => l.filter((x) => x.ano === ano).length > 1;
+          const vez = k === atual;
+          return (
+            <div key={escola} className={'sm2-vez' + (vez ? ' on' : '')} aria-hidden={!vez}>
+              <div className="sm2-nome"><h2>{escola}</h2>{cat && cat.instituicao !== escola && <small>{cat.instituicao}</small>}</div>
+              <div className="sm2-anos" role="list">
+                {l.map((ed) => {
+                  const feito = feitos.find((x) => x.sid === 'prova:' + ed.id || x.sid.startsWith('prova:' + ed.id + ':'));
+                  const det = `${plural(ed.questoes, 'questão', 'questões')}${ed.duracao_horas ? ` · ${String(ed.duracao_horas).replace('.', ',')} h` : ''}`;
+                  return (
+                    <Link key={ed.id} role="listitem" tabIndex={vez ? undefined : -1} to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className={'sm2-ano' + (feito ? ' feito' : '')}
+                      title={feito ? `${ed.titulo} · feito: ${feito.acertos} de ${feito.total}` : `${ed.titulo} · ${det}`} aria-label={`${ed.titulo}, ${det}${feito ? `, feito: ${feito.acertos} de ${feito.total}` : ''}`}>
+                      {rep(ed.ano) && ed.fase.includes(ed.ano) ? <b className="num">{ed.fase}</b> : <><b className="num">{ed.ano}</b>{rep(ed.ano) && <small>{ed.fase}</small>}</>}
+                      {feito && <i className="num">{Math.round((feito.acertos / feito.total) * 100)}%</i>}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
 }
 
 export function Simulados() {
@@ -82,6 +136,16 @@ export function Simulados() {
   const peso = (escola: string, l: typeof lista) => (alvo.has(l[0].catalogoId) ? 0 : escola === 'ENEM' ? 1 : 2);
   const ordemGrupos = [...grupos.entries()].sort((a, b) => peso(a[0], a[1]) - peso(b[0], b[1]) || a[0].localeCompare(b[0]));
   const anoRepetido = (l: typeof lista, ano: string) => l.filter((x) => x.ano === ano).length > 1;
+  // as provas do aluno ficam no quadro de cima (uma por vez); a grade mostra as outras. Com busca, a grade mostra tudo
+  const gruposAlvo = new Map<string, IndiceProva[]>();
+  for (const ed of daAlvo) { const l = gruposAlvo.get(ed.escola) || []; l.push(ed); gruposAlvo.set(ed.escola, l); }
+  for (const l of gruposAlvo.values()) l.sort((a, b) => b.ano.localeCompare(a.ano) || a.fase.localeCompare(b.fase));
+  const destaque = [...gruposAlvo.entries()].sort((a, b) => (e.perfil?.provasAlvo || []).indexOf(a[1][0].catalogoId) - (e.perfil?.provasAlvo || []).indexOf(b[1][0].catalogoId));
+  const semAlvo = (gs: typeof ordemGrupos) => gs.filter(([, l]) => !alvo.has(l[0].catalogoId));
+  const todosGrupos = () => { const g = new Map<string, IndiceProva[]>(); for (const ed of eds) { const l = g.get(ed.escola) || []; l.push(ed); g.set(ed.escola, l); }
+    for (const l of g.values()) l.sort((a, b) => b.ano.localeCompare(a.ano) || a.fase.localeCompare(b.fase)); return [...g.entries()].sort((a, b) => a[0].localeCompare(b[0])); };
+  // região sem outras provas: a grade mostra as de todas as regiões, para nunca ficar vazia
+  const grade = termos.length ? ordemGrupos : (semAlvo(ordemGrupos).length ? semAlvo(ordemGrupos) : semAlvo(todosGrupos()));
 
   return (
     <div className="conteudo">
@@ -97,7 +161,7 @@ export function Simulados() {
         </section>
       )}
 
-      <div className="abas" role="group" aria-label="Seções dos simulados">
+      <div className="abas sm2-abas" role="group" aria-label="Seções dos simulados">
         <button aria-pressed={aba === 'prova'} onClick={() => setQs({}, { replace: true })}>Provas <small>{lista.length}</small></button>
         <button aria-pressed={aba === 'conteudo'} onClick={() => setQs({ aba: 'conteudo' }, { replace: true })}>Por conteúdo</button>
         <button aria-pressed={aba === 'historico'} onClick={() => setQs({ aba: 'historico' }, { replace: true })}>Histórico <small>{feitos.length}</small></button>
@@ -105,28 +169,25 @@ export function Simulados() {
 
       {aba === 'prova' && (
         <>
-          {/* uma linha só: busca + de quem são as provas (dono, 03/12/2026). As regiões uma a uma saíram: a busca acha
-              qualquer prova, e as provas-alvo se trocam no "+" do Início */}
+          {/* as provas do aluno primeiro; a busca vem abaixo delas (dono, 03/12/2026) */}
+          {destaque.length > 0 && <DestaqueProvas grupos={destaque} feitos={feitos} />}
           {eds.length > 0 && (
             <div className="sm2-topo">
               <label className="ep-busca sm2-busca"><Icone nome="busca" /><span className="sr">Buscar prova</span>
                 <input type="search" value={busca} onChange={(ev) => setBusca(ev.target.value)} placeholder="Buscar instituição ou ano" /></label>
               <div className="sm2-seg" role="group" aria-label="Quais provas">
-                <button type="button" aria-pressed={!termos.length && so === 'alvo'} onClick={() => setSo('alvo')}>Minhas provas</button>
-                {rg.minhas.length > 0 && <button type="button" aria-pressed={!termos.length && so === 'minha'} onClick={() => setSo('minha')} title={descreveFiltro('minha', rg.minhas)}>Minha região</button>}
+                {rg.minhas.length > 0 && <button type="button" aria-pressed={!termos.length && (so === 'minha' || so === 'alvo')} onClick={() => setSo('minha')} title={descreveFiltro('minha', rg.minhas)}>Minha região</button>}
                 <button type="button" aria-pressed={!termos.length && so !== 'alvo' && so !== 'minha'} onClick={() => setSo('todas')}>Todas</button>
               </div>
             </div>
           )}
-          {eds.length > 0 && !termos.length && ehFiltro(so) && so !== 'todas' && !daRegiao.length && <p className="miolo" style={{ marginBottom: 16 }}>Ainda não há prova completa {deFiltro(so, rg.minhas)}. Mostrando todas.</p>}
-          {eds.length > 0 && !termos.length && so === 'alvo' && !daAlvo.length && <p className="miolo" style={{ marginBottom: 16 }}>Suas provas ainda não têm simulado. Mostrando todas.</p>}
           {/* cada instituição num cartão com os anos em botões: um clique abre o simulado (dono, 03/12/2026, "cara
               própria"). As provas do aluno vêm primeiro, em tinta, como o ingresso do Início */}
           {eds.length > 0 && (
             <div className="sm2-grade">
-              {ordemGrupos.map(([escola, l]) => {
+              {grade.map(([escola, l]) => {
                 const cat = provaPorId(l[0].catalogoId);
-                const minha = alvo.has(l[0].catalogoId);
+                const minha = false;
                 return (
                   <section key={escola} className={'sm2-card' + (minha ? ' minha' : '')} aria-label={escola}>
                     <div className="sm2-cab">
@@ -152,7 +213,7 @@ export function Simulados() {
                   </section>
                 );
               })}
-              {!ordemGrupos.length && <div className="vazio pb-vazio"><h3>Nenhuma prova encontrada</h3><p>Tente outro nome ou outro ano.</p></div>}
+              {!grade.length && <div className="vazio pb-vazio"><h3>Nenhuma prova encontrada</h3><p>Tente outro nome ou outro ano.</p></div>}
             </div>
           )}
           {!eds.length && (
