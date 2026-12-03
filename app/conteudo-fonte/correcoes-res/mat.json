@@ -10519,5 +10519,164 @@
    "chave": "A palavra ‘única’ faz de (2; 2) o vértice; com c = −6 saem 2a + b = 4 e b = −4a.",
    "cuidado": "Sem a palavra ‘única’ a questão não fecha. Lembre que a + b + c é f(1), a soma dos três, não a sozinho."
   }
+ },
+ "49fda58b": {
+  "antes": {
+   "texto": "Subir em linha reta com inclinação de 45° significa que, a cada quilômetro andado para frente, o avião sobe um quilômetro: isso é exatamente a reta y = x. Depois a trajetória vira parábola, e o ponto mais alto de uma parábola que abre para baixo é o vértice. O ponto P é onde a reta encontra a parábola, ou seja, onde as duas fórmulas dão a mesma altura. E 'quanto a altitude aumentou' é uma subtração de duas alturas, não uma altura.",
+   "formulas": [
+    "inclinação de 45° saindo da origem: y = x, porque tg 45° = 1",
+    "xv = −b/(2a), e a altura do vértice é f(xv)",
+    "encontro de dois gráficos: igualar as duas expressões"
+   ],
+   "simbolos": [
+    [
+     "tg 45°",
+     "tangente de 45°, que vale 1: o quanto sobe dividido pelo quanto anda na horizontal"
+    ],
+    [
+     "f(x)",
+     "a altura do avião, em quilômetros, quando ele está na posição horizontal x"
+    ],
+    [
+     "V",
+     "o vértice da parábola, que aqui é o ponto mais alto da trajetória"
+    ],
+    [
+     "Δ (delta)",
+     "b² − 4ac, o número debaixo da raiz na fórmula de Bhaskara"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escreva a reta da subida",
+    "conta": "y = x",
+    "porque": "Inclinação de 45° quer dizer que a subida é igual ao avanço horizontal, porque tg 45° = 1. E como a reta começa em O(0, 0), ela não tem termo constante.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache o vértice V da parábola",
+    "conta": "a = −1 | b = 14 | xv = −b/(2a) = −14/(2 × (−1)) = 7 | f(7) = −49 + 98 − 40 = 9 | V = (7, 9)",
+    "porque": "Em ax² + bx + c, a multiplica x² e b multiplica x; o x do vértice é −b/(2a). Com a = −1, negativo, a parábola abre para baixo, então o vértice é o ponto mais alto, a 9 km.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache P igualando a reta e a parábola",
+    "conta": "x = −x² + 14x − 40 → x² − 14x + x + 40 = 0 → x² − 13x + 40 = 0 | Δ = b² − 4ac = 169 − 160 = 9 | x = (−b ± √Δ)/(2a) = (13 ± 3)/2 → x = 8 ou x = 5",
+    "porque": "No encontro, a reta e a parábola dão a mesma altura. Passando tudo para a esquerda sobra uma equação do 2.º grau (a = 1, b = −13, c = 40), resolvida pela fórmula de Bhaskara: Δ (delta) = b² − 4ac vai debaixo da raiz.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escolha a raiz que faz sentido na trajetória",
+    "conta": "x = 5 < 7 | P = (5, 5)",
+    "porque": "A parábola começa em P e o avião continua subindo até o vértice, que está em x = 7. Logo P tem de estar antes do vértice. O x = 8 ficaria depois do ponto mais alto, no trecho em que o avião estaria descendo, o que não corresponde ao enunciado.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Calcule o aumento de altitude",
+    "conta": "9 − 5 = 4",
+    "porque": "A pergunta é quanto a altitude aumentou de P até V, isto é, altura final menos altura inicial. P está a 5 km porque pertence à reta y = x com x = 5, e V está a 9 km.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — 4 km de ganho de altitude, de 5 km em P para 9 km em V.",
+  "checagem": "Verifique que P pertence aos dois caminhos: pela reta, x = 5 dá y = 5; pela parábola, f(5) = −25 + 70 − 40 = 5. Mesma altura, então P = (5, 5) é mesmo o encontro. A ordem de grandeza também fecha: o ponto mais alto está a 9 km e o avião já tinha 5 km em P, logo a subida que falta é menos da metade de 9 km.",
+  "erradas": {
+   "A": "2,5 km não sai da conta. O engano que chega perto é medir o avanço na horizontal, de x = 5 a x = 7: 7 − 5 = 2 km. A pergunta é a altitude: 9 − 5 = 4 km.",
+   "B": "Quem marca B faz 8 − 5 = 3 km: subtrai as duas soluções da equação de encontro. Isso é uma distância na horizontal entre dois candidatos a P, não ganho de altitude, que é 9 − 5 = 4 km.",
+   "C": "3,5 km é a metade de 7, o x do vértice: uma posição na horizontal, não uma altura. O aumento de altitude é 9 − 5 = 4 km.",
+   "E": "Quem marca E faz 9/2 = 4,5 km, a metade da altura do vértice. O aumento é altura final menos inicial: 9 − 5 = 4 km."
+  },
+  "armadilha": "Subtrair as duas soluções do encontro, 8 − 5 = 3 km, leva à alternativa B: isso é distância na horizontal. O aumento de altitude é 9 − 5 = 4 km.",
+  "essencial": {
+   "pede": "Quanto a altitude do avião aumentou de P até V.",
+   "chave": "P é onde a reta y = x encontra a parábola, e V é o vértice: a resposta é 9 − 5.",
+   "cuidado": "Das duas soluções do encontro (5 e 8), só x = 5 serve: P vem antes do vértice x = 7."
+  }
+ },
+ "68164d65": {
+  "antes": {
+   "texto": "Na função ax² + bx + c, quem decide o formato é o a: com a > 0 a parábola abre para cima e tem um valor mínimo; com a < 0 abre para baixo e tem máximo. O vértice é o ponto onde ela vira, e sua posição horizontal é xv = −b ÷ (2a). Aqui a e b dependem de uma letra k, então a informação 'o mínimo ocorre em x = 1,3' é uma equação que revela o k. Imagem da função é o conjunto de todas as alturas que ela atinge: numa parábola com mínimo, são todos os valores a partir do mínimo para cima.",
+   "formulas": [
+    "xv = −b/(2a)",
+    "valor mínimo = f(xv), ou yv = −Δ/(4a) com Δ = b² − 4ac",
+    "se a > 0: Im(f) = {y ∈ R | y ≥ yv}"
+   ],
+   "simbolos": [
+    [
+     "k",
+     "constante desconhecida que aparece dentro do a e do b"
+    ],
+    [
+     "xv",
+     "abscissa do vértice: a posição horizontal em que a parábola vira"
+    ],
+    [
+     "Im(f)",
+     "imagem de f, isto é, o conjunto de todas as alturas que a função atinge"
+    ],
+    [
+     "∈ R",
+     "pertence ao conjunto dos números reais"
+    ],
+    [
+     "≥",
+     "maior ou igual"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Separe os coeficientes",
+    "conta": "a = 3 − k, b = 3k − 5, c = 11",
+    "porque": "O a é tudo o que multiplica x², o b é tudo o que multiplica x e o c é o termo sozinho. Os dois primeiros carregam o k.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Monte a equação do vértice",
+    "conta": "xv = −b/(2a) = −(3k − 5)/(2 × (3 − k)) = (5 − 3k)/(6 − 2k) = 13/10",
+    "porque": "O mínimo de uma parábola fica no vértice, em x = −b/(2a), e o enunciado diz que isso se dá em x = 1,3 = 13/10. O sinal de menos da fórmula troca 3k − 5 por 5 − 3k.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique em cruz e resolva",
+    "conta": "10 × (5 − 3k) = 13 × (6 − 2k) → 50 − 30k = 78 − 26k → −30k + 26k = 78 − 50 → −4k = 28 → k = −7",
+    "porque": "Duas frações iguais permitem multiplicar o numerador de uma pelo denominador da outra. Depois é equação de 1.º grau: letras de um lado, números do outro.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva a função com k = −7 e confirme que há mínimo",
+    "conta": "a = 3 − (−7) = 10 e b = 3 × (−7) − 5 = −26 → f(x) = 10x² − 26x + 11, com a = 10 > 0",
+    "porque": "3 − (−7) = 3 + 7 = 10, porque subtrair um negativo é somar. Como o a saiu positivo, a parábola abre para cima e realmente tem mínimo, do jeito que o enunciado afirmou.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule o valor mínimo",
+    "conta": "f(1,3) = 10 × 1,3² − 26 × 1,3 + 11 = 10 × 1,69 − 33,8 + 11 = 16,9 − 33,8 + 11 = −5,9",
+    "porque": "O mínimo é a altura da função no vértice. Aqui 1,3² = 1,69, porque 1,3 × 1,3 = 1,69, e 26 × 1,3 = 33,8.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva o conjunto imagem",
+    "conta": "Im(f) = {y ∈ R | y ≥ −5,9}",
+    "porque": "A parábola sobe a partir do ponto mais baixo: ela atinge −5,9 e todo valor acima disso, nunca menos. A barra vertical dentro das chaves lê-se 'tais que'. Entre as alternativas, a única que traz o −5,9 é a E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — a imagem é o conjunto dos y reais com y ≥ −5,9, ou seja, todos os valores de −5,9 para cima.",
+  "checagem": "Pelo outro caminho: Δ = b² − 4ac = (−26)² − 4 × 10 × 11 = 676 − 440 = 236, e yv = −Δ/(4a) = −236/40 = −5,9, o mesmo número. E teste um ponto vizinho: f(1) = 10 − 26 + 11 = −5, que é maior que −5,9, como tem de ser quando −5,9 é o mínimo.",
+  "erradas": {
+   "A": "Quem marca A não confere o sentido: {y ≤ 5,5} seria a imagem de uma parábola que abre para baixo, com máximo. Aqui a = 10 > 0: abre para cima e tem mínimo, f(1,3) = −5,9; a imagem é y ≥ −5,9.",
+   "B": "Vem de errar o produto 26 × 1,3: quem usa 32,2 no lugar de 33,8 fecha em 16,9 − 32,2 + 11 = −4,3. O produto certo é 26 × 1,3 = 33,8, que leva ao mínimo −5,9.",
+   "C": "É o resultado de arredondar 26 × 1,3 para 33: 16,9 − 33 + 11 = −5,1. Os 0,8 perdidos nesse arredondamento são exatamente a diferença entre −5,1 e −5,9.",
+   "D": "Quem marca D não confere o sentido: {y ≤ 4,7} seria a imagem de uma parábola que abre para baixo, com máximo. Aqui a = 10 > 0: abre para cima e tem mínimo, f(1,3) = −5,9; a imagem é y ≥ −5,9."
+  },
+  "armadilha": "Arredondar 26 × 1,3 para 33 dá 16,9 − 33 + 11 = −5,1, alternativa C. O certo é 26 × 1,3 = 33,8, e o mínimo é −5,9.",
+  "alerta": "",
+  "essencial": {
+   "pede": "O conjunto imagem de f, sabendo que o menor valor ocorre em x = 1,3.",
+   "chave": "Igualar xv = −b ÷ (2a) a 1,3 para achar k = −7, e calcular o mínimo f(1,3).",
+   "cuidado": "O k não é a resposta: ele só monta f. Há erro de prova registrado: as alternativas trazem ≤; vale o número −5,9."
+  }
  }
 }
