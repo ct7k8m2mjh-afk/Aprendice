@@ -1,27 +1,76 @@
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { useTodasMaterias } from '../dados/conteudo';
 import { MATERIAS_ATIVAS, nomeMateria } from '../dados/materias';
+import type { MateriaId } from '../dados/tipos';
 import { useEstado } from '../estado/loja';
 import { filaRetirada, questoesVencidas, resumoMateria } from '../logica/estatisticas';
 import { agendaDe, filaDe, emDias, DIA, iniDia, SAIDA } from '../logica/revisao';
 import { AgendaRevisao } from '../ui/revisao/AgendaRevisao';
 import { PainelDominio } from '../ui/revisao/PainelDominio';
-import { Carregando, plural, useTitulo, useCelular } from '../ui/comum';
+import { Carregando, cap, plural, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { estadoMateriaVazio } from '../estado/tipos';
 import { revisoesVencidas } from '../logica/cicloRevisao';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { conceitoMarcada } from '../logica/escada';
 import { FiltroRegiaoChips, defineFiltroRegiao, useRegiao } from '../ui/FiltroRegiao';
-import { deFiltro, filtraRegiao } from '../logica/regiao';
-import { CartoesGeral } from './RevisaoGeral';
+import { deFiltro, descreveFiltro, filtraRegiao } from '../logica/regiao';
+import '../estilo/revisao.css';
+
+type Aba = 'questoes' | 'flash' | 'conteudos' | 'marcadas' | 'dominio' | 'agenda';
+const TITULOS: Record<Aba, string> = {
+  questoes: 'Questões para revisar', flash: 'Flashcards', conteudos: 'Conteúdos para rever', marcadas: 'Questões marcadas',
+  dominio: 'Domínio', agenda: 'Próximos dias',
+};
+const APOIO: Partial<Record<Aba, string>> = {
+  questoes: `Volta o que você errou ou fez com dica. Com ${SAIDA} acertos em dias diferentes, sai da revisão.`,
+  conteudos: 'Cada conteúdo revisado em slides volta na data marcada ao fim da revisão.',
+  dominio: 'O que você domina, está aprendendo ou esqueceu, pelos acertos em dias diferentes.',
+};
+
+/** Cartazes da tela inicial da Revisão, na ordem do site: os 4 primeiros na fileira de cima (grandes), os outros 5 na de
+ *  baixo. Peças: public/conteudo/revisao/<matéria>-<peça>.webp (scripts/capas.py, PECAS_REVISAO); a posição de cada uma
+ *  (classes o1, o2, o3) está em estilo/revisao.css. Papel, tinta e fita: src/assets/revisao/ (scripts/arte_revisao.cjs). */
+const CARTAZES: { id: MateriaId; pecas: string[] }[] = [
+  { id: 'mat', pecas: ['compasso', 'piramide', 'esfera'] },
+  { id: 'por', pecas: ['maquina-de-escrever', 'porta-tinta', 'caneta'] },
+  { id: 'qui', pecas: ['frasco', 'cristal', 'molecula'] },
+  { id: 'bio', pecas: ['microscopio', 'borboleta', 'planta'] },
+  { id: 'fis', pecas: ['pendulo', 'lampada'] },
+  { id: 'his', pecas: ['coluna-antiga', 'ampulheta'] },
+  { id: 'geo', pecas: ['globo-terra', 'bussola'] },
+  { id: 'ing', pecas: ['balao-vermelho', 'balao-rose'] },
+  { id: 'fs', pecas: ['coruja', 'balanca'] },
+];
+const PECAS = import.meta.env.BASE_URL + 'conteudo/revisao/';
+
+function Cartaz({ c }: { c: (typeof CARTAZES)[number] }) {
+  const nome = nomeMateria(c.id);
+  return (
+    <article className={`rm-cz rm-${c.id} m-${c.id}`}>
+      <i className="rm-arte" aria-hidden />
+      <div className="rm-cena" aria-hidden>
+        {c.id === 'qui' && (
+          <svg className="rm-bolhas" viewBox="0 0 100 150" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+            <g fill="currentColor" fillOpacity=".13"><circle cx="22" cy="130" r="8" /><circle cx="50" cy="98" r="13" /><circle cx="30" cy="62" r="7" /><circle cx="66" cy="40" r="19" /><circle cx="36" cy="14" r="5" /></g>
+            <path d="M17.5 127.5a5.5 5.5 0 0 1 4-3.5M42 94a9 9 0 0 1 7-6M54 35a13.5 13.5 0 0 1 10-9" />
+          </svg>
+        )}
+        {c.pecas.map((p, i) => <img key={p} className={`rm-obj o${i + 1}`} src={`${PECAS}${c.id}-${p}.webp`} alt="" draggable={false} />)}
+      </div>
+      <div className="rm-cz-pe">
+        <h2 className="rm-nome">{c.id === 'fs' ? <>Filosofia<br />e Sociologia</> : nome}</h2>
+        <Link className="rm-btn" to={`/m/${c.id}/geral`} aria-label={`Revisar ${nome}`}>Revisar</Link>
+      </div>
+    </article>
+  );
+}
 
 export function Revisao() {
   useTitulo('Revisão');
   const todas = useTodasMaterias();
   const e = useEstado();
-  const [qs, setQs] = useSearchParams();
-  const cel = useCelular();
+  const [qs] = useSearchParams();
   const rg = useRegiao();
   if (!todas) return <div className="conteudo"><Carregando /></div>;
   const agora = Date.now();
@@ -54,62 +103,53 @@ export function Revisao() {
     const feitas = new Set(seguir.split(',').filter(Boolean));
     const alvo = porMat.find((x) => x.venc.length && !feitas.has(x.mc.id));
     if (alvo) return <Navigate replace to={`/m/${alvo.mc.id}/q/${alvo.venc[0].id}?ctx=revisao&seguir=${encodeURIComponent(seguir)}`} />;
+    // a fila acabou: mostra a lista de questões (vazia, com o aviso), sem o ?seguir preso no endereço
+    return <Navigate replace to="/revisao?aba=questoes" />;
   }
   const totOutras = porMat.reduce((a, x) => a + x.outras, 0);
   const totFlash = porMat.reduce((a, x) => a + x.r.flashVencidos, 0);
   const totMarc = porMat.reduce((a, x) => a + x.marcadas.length, 0);
   const totCont = porMat.reduce((a, x) => a + x.conteudos.length, 0);
-  // sem aba escolhida, abre na primeira que tem algo para hoje (antes sempre em Questões, mesmo com 0; revisão de caminhos 02/12)
-  const aba = qs.get('aba') || (totVenc ? 'questoes' : totFlash ? 'flash' : totCont ? 'conteudos' : 'questoes');
   const futuras = porMat.flatMap((x) => x.futuras);
+  const q = qs.get('aba');
+  const aba = q && Object.prototype.hasOwnProperty.call(TITULOS, q) ? (q as Aba) : null;
 
-  // pedido do dono (11/11/2026): a revisão geral em destaque, porque nela está o conteúdo de todas as questões.
-  // No celular (revisão de 19/11/2026, casca 32; aprovado pelo dono em 20/11), a lista do dia vem primeiro e o destaque
-  // e a agenda vão para baixo dela (na ordem do código, para o leitor de tela e o Tab seguirem a mesma ordem).
-  const destaque = (
-    <>
-      {aba !== 'geral' && (
-        <section className="bloco rv-geral-dest" aria-labelledby="rv-gd-tit">
-          <div className="rv-gd-txt">
-            <h2 id="rv-gd-tit">Revisão geral</h2>
-            <p>Todo o conteúdo de cada matéria em tópicos curtos, com busca: o essencial e a pegadinha da banca. A base para resolver as questões das provas.</p>
-          </div>
-          <div className="rv-gd-acao">
-            <button type="button" className="btn grande" onClick={() => { setQs({ aba: 'geral' }, { replace: true }); window.scrollTo({ top: 0 }); }}>Abrir a revisão geral <Icone nome="direita" /></button>
-          </div>
-          <nav className="rv-gd-mats" aria-label="Revisão geral por matéria">
-            {MATERIAS_ATIVAS.map((m) => <Link key={m.id} to={`/m/${m.id}/geral`} className={`chip m-${m.id}`}><i className="ponto" />{m.nome}</Link>)}
+  // Tela padrão (maquete aprovada pelo dono, 03/12/2026): os cartazes das matérias; cada "Revisar" abre a revisão
+  // geral da matéria (o conteúdo teórico). As outras partes da revisão ficam nos atalhos do pé (?aba=...).
+  if (!aba) {
+    const ativos = CARTAZES.filter((c) => MATERIAS_ATIVAS.some((m) => m.id === c.id));
+    const atalhos: [Aba, string, number | null][] = [
+      ['questoes', 'Questões', totVenc], ['flash', 'Flashcards', totFlash], ['conteudos', 'Conteúdos', totCont],
+      ['marcadas', 'Marcadas', totMarc], ['agenda', 'Próximos dias', null], ['dominio', 'Domínio', null],
+    ];
+    return (
+      <div className="conteudo rm">
+        <div className="rm-aq" aria-hidden />
+        <div className="in2-fundo" aria-hidden />
+        <div className="rm-in">
+          <header className="rm-tp"><h1>Escolha uma matéria e revise.</h1></header>
+          <section className="rm-fila rm-cima" aria-label="Matemática, Português, Química e Biologia">
+            {ativos.slice(0, 4).map((c) => <Cartaz key={c.id} c={c} />)}
+          </section>
+          <section className="rm-fila rm-baixo" aria-label="Física, História, Geografia, Inglês, Filosofia e Sociologia">
+            {ativos.slice(4).map((c) => <Cartaz key={c.id} c={c} />)}
+          </section>
+          <nav className="rm-pe" aria-label="Outras partes da revisão">
+            <span className="rm-pe-r">Também na revisão</span>
+            {atalhos.map(([id, nome, n]) => <Link key={id} to={`/revisao?aba=${id}`}>{nome}{n ? <b> {n.toLocaleString('pt-BR')}</b> : null}</Link>)}
+            <span className="rm-pe-reg">{cap(descreveFiltro(rg.filtro, rg.minhas))} <Link to="/revisao?aba=questoes" aria-label="Trocar a região das questões">Trocar</Link></span>
           </nav>
-        </section>
-      )}
-      <AgendaRevisao ag={ag} hoje={totVenc} futuras={futuras} agora={agora} />
-    </>
-  );
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="conteudo">
-      <div className="titulo-pag"><div><h1>Revisão</h1><p className="sub">{aba === 'conteudos'
-        ? 'Cada conteúdo revisado em slides volta na data marcada ao fim da revisão: amanhã, se algo não ficou firme; mais adiante, se ficou.'
-        : aba === 'geral'
-          ? 'A matéria inteira em tópicos curtos, com busca: o essencial, a pegadinha da banca e uma imagem por tópico. Filosofia e Sociologia aparecem em duas listas.'
-          : aba === 'dominio'
-          ? 'O que você domina, está aprendendo ou esqueceu, calculado pelos acertos em dias diferentes.'
-          : `Toda questão que você errou, chutou ou em que usou a dica volta para revisão. Ela sai da lista depois de ${SAIDA} acertos em dias diferentes, cada um na data marcada.`}</p></div>
-</div>
-      {!cel && destaque}
-      <div className="abas abas-rev" role="group" aria-label="Seções da revisão">
-        <button aria-pressed={aba === 'questoes'} onClick={() => setQs({ aba: 'questoes' }, { replace: true })}>Questões <small>{totVenc}</small></button>
-        <button aria-pressed={aba === 'flash'} onClick={() => setQs({ aba: 'flash' }, { replace: true })}>Flashcards <small>{totFlash}</small></button>
-        <button aria-pressed={aba === 'marcadas'} onClick={() => setQs({ aba: 'marcadas' }, { replace: true })}>Marcadas <small>{totMarc}</small></button>
-        <button aria-pressed={aba === 'conteudos'} onClick={() => setQs({ aba: 'conteudos' }, { replace: true })}>Conteúdos <small>{totCont}</small></button>
-        <button aria-pressed={aba === 'dominio'} onClick={() => setQs({ aba: 'dominio' }, { replace: true })}>Domínio</button>
-        <button className="ab-geral" aria-pressed={aba === 'geral'} onClick={() => setQs({ aba: 'geral' }, { replace: true })}>Revisão geral</button>
-      </div>
+      <nav className="migalhas rm-volta"><Link to="/revisao"><Icone nome="esquerda" tam={16} />Voltar às matérias</Link></nav>
+      <div className="titulo-pag"><div><h1>{TITULOS[aba]}</h1>{APOIO[aba] && <p className="sub">{APOIO[aba]}</p>}</div></div>
 
-      {aba === 'geral' && (
-        <div className="grade g2 rv-geral">
-          {MATERIAS_ATIVAS.map((m) => <CartoesGeral key={m.id} m={m.id} />)}
-        </div>
-      )}
+      {aba === 'agenda' && <AgendaRevisao ag={ag} hoje={totVenc} futuras={futuras} agora={agora} />}
 
       {aba === 'dominio' && <PainelDominio todas={todas} e={e} ag={ag} agora={agora} />}
 
@@ -119,7 +159,7 @@ export function Revisao() {
       )}</div>}
 
       {aba === 'questoes' && (totVenc === 0 && !porMat.some((x) => x.prox.length) ? (
-        <div className="vazio"><h3>Nenhuma questão para revisar hoje</h3><p>Quando você errar, chutar ou usar a dica, a questão aparecerá aqui na data marcada.</p><Link to="/" className="btn sec">Voltar ao início</Link></div>
+        <div className="vazio"><h3>Nenhuma questão para revisar hoje</h3><p>Quando você errar uma questão ou usar a dica, ela aparecerá aqui na data marcada.</p><Link to="/revisao" className="btn sec">Voltar às matérias</Link></div>
       ) : (
         <div className="grade g2 rv-mats">
           {porMat.filter((x) => x.venc.length || x.prox.length).map(({ mc, venc, prox, s }) => (
@@ -190,8 +230,6 @@ export function Revisao() {
           }))}
         </div>
       ))}
-
-      {cel && <div className="rv-pe">{destaque}</div>}
     </div>
   );
 }

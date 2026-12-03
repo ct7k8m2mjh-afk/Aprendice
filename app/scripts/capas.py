@@ -7,6 +7,7 @@ cada capa do site é REMONTADA aqui a partir das peças, na posição e no taman
 (medidos sobre a REF de 2172 x 724 px; o claro e o escuro usam a mesma montagem e mudam só o fundo).
 
 Saída (public/conteudo/capas/, gerada no build; nada disto é versionado):
+  (em public/conteudo/revisao/: <m>-<peça>.webp, as peças soltas dos cartazes da aba Revisão; ver PECAS_REVISAO)
   <m>.webp           objetos da capa, recortados na caixa que ocupam, com transparência (o fundo é o "fundo suave"
                      da paleta, posto pelo CSS: no claro e no escuro);
   ic-<m>.webp        ícone da matéria (cartões "Suas matérias", "Hora de revisar", desempenho): uma peça ou um grupo,
@@ -340,6 +341,41 @@ def treino_materia(m, tema):
     return _webp(im)
 
 
+# Peças soltas dos cartazes da aba Revisão (maquete aprovada pelo dono, 03/12/2026): cada peça sai sozinha, no quadro
+# do PNG original (recorte no que tem desenho, alfa > 0), com até 720 px no maior lado, em <destino>/revisao/<m>-<peça>.webp.
+# A posição de cada uma dentro do cartaz mora em src/telas/Revisao.tsx (CARTAZES) e src/estilo/revisao.css.
+PECAS_REVISAO = {
+    'mat': {'compasso': 'COMPASSO', 'piramide': 'PIRAMIDE', 'esfera': 'ESFERA'},
+    'por': {'maquina-de-escrever': 'MAQUINA-DE-ESCREVER', 'porta-tinta': 'PORTA-TINTA', 'caneta': 'CANETA'},
+    'qui': {'frasco': 'FRASCO', 'cristal': 'CRISTAL', 'molecula': 'MOLECULA'},
+    'bio': {'microscopio': 'MICROSCOPIO', 'borboleta': 'BORBOLETA', 'planta': 'PLANTA'},
+    'fis': {'pendulo': 'SEM-NOME-e792b5e0', 'lampada': 'LAMPADA'},
+    'his': {'coluna-antiga': 'COLUNA-ANTIGA', 'ampulheta': 'AMPULHETA'},
+    'geo': {'globo-terra': 'GLOBO-TERRA', 'bussola': 'BUSSOLA'},
+    'ing': {'balao-vermelho': 'BALAO-VERMELHO', 'balao-rose': 'BALAO-ROSE'},
+    'fs': {'coruja': 'CORUJA', 'balanca': 'BALANCA'},
+}
+PECA_REVISAO_LADO = 560
+
+
+def pecas_revisao(destino):
+    """Grava as peças dos cartazes da Revisão em <destino>/revisao/ e devolve os nomes dos arquivos."""
+    from PIL import Image
+    pasta = os.path.join(destino, 'revisao')
+    os.makedirs(pasta, exist_ok=True)
+    feitos = []
+    for m, pecas in PECAS_REVISAO.items():
+        for nome, arq in pecas.items():
+            im = Image.open(os.path.join(PASTA, PASTA_DE[m], arq + '.png')).convert('RGBA')
+            im = im.crop(im.getbbox())
+            im.thumbnail((PECA_REVISAO_LADO, PECA_REVISAO_LADO), Image.LANCZOS)
+            alvo = f'{m}-{nome}.webp'
+            with open(os.path.join(pasta, alvo), 'wb') as f:
+                f.write(_webp(im))
+            feitos.append(alvo)
+    return feitos
+
+
 def gera(destino):
     """Grava os WebP em <destino>/capas/ e devolve {m: caixa} (frações da REF)."""
     pasta = os.path.join(destino, 'capas')
@@ -354,6 +390,7 @@ def gera(destino):
             f.write(icone(m))
     with open(os.path.join(pasta, 'treino-geral.webp'), 'wb') as f:
         f.write(treino_geral())
+    pecas_revisao(destino)
     for m in CAPAS:
         for tema in ('claro', 'escuro'):
             b = treino_materia(m, tema)
