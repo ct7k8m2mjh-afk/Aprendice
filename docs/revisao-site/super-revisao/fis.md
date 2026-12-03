@@ -58,6 +58,13 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   P3cf125ad o passo 1 traz uma citação longa como conta (letra à mão misturada com fonte normal) e a nota repete o texto
   (motor, já listado pela SR-1); a tirinha em print fica ilegível em 390 px sem "Ampliar" (o botão funciona).
 
+- F01.2–F01.4 (P1305d90d, Pb2623f68, Pc0effe18, P45c771f1; 390 e 1280 px, claro e escuro): animação até o fim, sem
+  rolagem lateral nem erro de console, expoentes certos, frações de números e a de Lorentz empilhadas, sem "÷".
+  **Para a coordenação (motor, código):** em Pb2623f68 (F01.3) as frações de UNIDADES na conta não empilham:
+  "(m/s)²", "m²/s² × kg/m³", "kg · m²/(m³ · s²)", "kg/(m · s²)" saem na linha com barra; só a fração sozinha
+  "m²/s²" empilha. Vale para toda análise dimensional. Captura: scratchpad tela-F01.2-4/Pb2623f68_1280_Dia_final.png.
+  Dado corrigido: linha repetida no passo 4 de Pb2623f68 (agora "kg/(m · s²) → kg · m⁻¹ · s⁻²").
+
 ## Ferramenta
 - `sr.py leigo` (03/12): as letras também vazavam em listas antes de ":" ("A e B: … | C: … | E: …"); corrigido junto
   com as correções da SR-5 e SR-6. Refeitos os leigos das questões que tinham letra à vista: P3cf125ad (passou) e
@@ -66,5 +73,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F01.5. Tela de F01.2 a F01.4 com o crítico.
+## CONTINUAR DE: F01.5 (lotes 1 e 2 no professor novo; lotes 3 a 5 no corretor).
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
