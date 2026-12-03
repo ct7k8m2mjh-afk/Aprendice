@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B07.4 (lote 2 fechado; lote 1 com Pb9cf68f5 em correção), B07.5 (lote 1 com o corretor; lote 2 com professor e leigo), B07.6, crítico de tela do B07 e B08 em diante (B07.3 feito; B07.2 feito; refação do leigo no B06 feita; (B07.1 feito; tema B06 inteiro feito; correção de tela da coordenação e vocabulário em massa aplicados em todo B06; críticos de tela B01–B05 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B07.5 (lote 1 com o corretor; lote 2 com professor e leigo), B07.6, crítico de tela do B07 e B08 em diante (B07.4 feito; B07.3 feito; B07.2 feito; refação do leigo no B06 feita; (B07.1 feito; tema B06 inteiro feito; correção de tela da coordenação e vocabulário em massa aplicados em todo B06; críticos de tela B01–B05 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -50,6 +50,7 @@ CONTINUAR DE: B07.4 (lote 2 fechado; lote 1 com Pb9cf68f5 em correção), B07.5 
 | B07.1 | 71 | 5 | 301 (+ ajustes do professor novo) | 6/156 | — | 54 / 17 (refeito com o leigo.py novo, letras escondidas, nas que tinham letra à vista) |
 | B07.2 | 45 | 3 | 87 (+ ajustes do professor novo) | 6/197 | — | 35 / 10 |
 | B07.3 | 33 | 3 | 67 (+ ajustes do professor novo) | 1/195 | — | 29 / 4 (Pf78be4d5 só na prova sonnet: leigo-limite) |
+| B07.4 | 28 | 2 | 88 (+ ajustes do professor novo) | 0/131 | — | 7 / 21 (Pb9cf68f5 só na prova sonnet: leigo-limite) |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
