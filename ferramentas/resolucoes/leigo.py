@@ -117,7 +117,8 @@ def esconde_letras(r, e):
     simb = SIMB[:len(letras)]
     random.Random('simb' + e['id']).shuffle(simb)
     mapa = dict(zip(letras, simb))
-    solta = re.compile(r'(?<![A-Za-zÀ-ú0-9₀-₉\[])(?<![A-Za-z0-9]\.)([A-E])(?![A-Za-zÀ-ú0-9₀-₉⁺⁻²³(\]])')
+    # letra presa a traço de ligação ("C−C", "C═C") é átomo, não alternativa (SR-5, 03/12)
+    solta = re.compile(r'(?<![A-Za-zÀ-ú0-9₀-₉\[−═≡])(?<![A-Za-z0-9]\.)([A-E])(?![A-Za-zÀ-ú0-9₀-₉⁺⁻²³(\]−═≡])')
     # B (boro) e C (carbono) também são símbolos de elemento: se a questão fala do elemento, a letra fica (SR-5, 03/12)
     texto = (str(e.get('texto_da_prova') or '') + json.dumps(e.get('alternativas') or {}, ensure_ascii=False)).lower()
     alts = ' '.join(str(v) for v in (e.get('alternativas') or {}).values()) if isinstance(e.get('alternativas'), dict) else ''
@@ -138,7 +139,7 @@ def esconde_letras(r, e):
     return r
 
 
-_LET = r'(?<![A-Za-zÀ-ú0-9\[])(?<![A-Za-z0-9]\.)[A-E](?![A-Za-zÀ-ú0-9\]])'
+_LET = r'(?<![A-Za-zÀ-ú0-9\[−═≡])(?<![A-Za-z0-9]\.)[A-E](?![A-Za-zÀ-ú0-9\]−═≡])'
 _LISTA = _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')+'
 
 
