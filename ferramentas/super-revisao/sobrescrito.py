@@ -29,7 +29,7 @@ SUB = str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')
 SUBNIVEL = re.compile(r'(?<![A-Za-zÀ-ú0-9_/^])([1-7])([spdf])(\d{1,2})(?![0-9A-Za-zÀ-ú,.][0-9]|[0-9])')
 MAXE = {'s': 2, 'p': 6, 'd': 10, 'f': 14}
 # fórmula: sequência de símbolos (com índice opcional e parênteses), eventualmente com carga no fim
-TOKEN = re.compile(r'(?<![A-Za-zÀ-ú0-9_/^⁰-⁹₀-₉])((?:\(?(?:[A-Z][a-z]?)\d*\)?\d*)+)(\d?[+\-−])?(?=$|[\s,.;:)\]}]|→|[-=≡–](?=[A-Z(]))')
+TOKEN = re.compile(r'(?<![A-Za-zÀ-ú0-9_/^⁰-⁹₀-₉])((?:\(?(?:[A-Z][a-z]?)\d*\)?\d*)+)(\d?[+\-−])?(?=$|[\s,.;:)\]}(/]|→|[-=≡–](?=[A-Z(]))')
 ATOMO = re.compile(r'([A-Z][a-z]?)')
 ASPAS = re.compile(r'(“[^”]*”|"[^"]*"|«[^»]*»)')
 
@@ -43,23 +43,39 @@ def formula_valida(f):
 
 
 MOLEC_1 = {'H2', 'N2', 'O2', 'O3', 'F2', 'Cl2', 'Br2', 'I2', 'P4', 'S8'}
-NAO = {'SN1', 'SN2', 'PV1', 'PV2', 'PV3'}
+NAO = {'SN1', 'SN2', 'C3H2', 'PV1', 'PV2', 'PV3', 'SB2', 'H2V'}
+
+
+ESPECIAL = {'PO3F2-': 'PO₃F²⁻', 'PO3F2−': 'PO₃F²⁻', 'N3+': 'N₃⁺', 'N5+': 'N₅⁺',
+            'Ca10(PO4)6OH2': 'Ca₁₀(PO₄)₆(OH)₂'}  # N₃⁺, N₅⁺: agregados de nitrogênio
+ESPACO = re.compile(r'(?<![A-Za-zÀ-ú0-9_/^])((?:\(?[A-Z][a-z]?\d*\)?\d*)+) (\d)([+\-−])(?=$|[\s,.;:)\]}(])')
+GRUPO = re.compile(r'(?:C|CH\d?|C\d+H\d+|\)\d*CH?)$|^(?:H\d?N|NH\d?|H\d?CO)$')
+VARIAVEL = re.compile(r'^(?:[PCVTn]\d*)+$')
 
 
 def troca_formula(m):
     f, carga = m.group(1), m.group(2)
     antes = m.string[m.start() - 1] if m.start() > 0 else ''
-    if antes == 'Δ' or f in NAO:
-        return m.group(0)  # ΔH1, ΔS2: variável, não fórmula; SN1/SN2: nome de mecanismo
-    if carga and antes and antes in '-−–=≡═' and carga[-1] in '-−–':
-        # "−CO−NH−", "H−CO−": o traço é ligação, não carga
-        return troca_formula_sem_carga(f) + carga
+    pre = ''
+    if f.count('(') > f.count(')'):  # "(Fe2+", "(SN1", "C(Fe2+": o parêntese aberto é pontuação
+        k = f.rindex('(')
+        pre, f = f[:k + 1], f[k + 1:]
+    if (f + (carga or '')) in ESPECIAL:
+        return pre + ESPECIAL[f + (carga or '')]
+    num = re.match(r'C\d+(?=\(|H\()', f)  # "C2(CH3)", "C4H(NH2)": número do carbono na cadeia, não índice
+    if num:
+        pre, f = pre + num.group(0), f[num.end():]
+    if antes == 'Δ' or f.strip('()') in NAO or ('V' in f and VARIAVEL.fullmatch(f)):
+        return m.group(0)  # ΔH1, ΔS2, P1V1, C1V1: variável, não fórmula; SN1/SN2: nome de mecanismo
+    if carga and carga[-1] in '-−–' and not carga[:-1] and (antes and antes in '-−–=≡═' or GRUPO.search(f)):
+        # "−CO−NH−", "H−CO−", "(CH3)3C−", "C6H5−", "H2N−": o traço é ligação do grupo, não carga
+        return pre + troca_formula_sem_carga(f) + carga
     if not formula_valida(f):
         return m.group(0)
-    if carga and not carga[:-1]:
+    if carga and not carga[:-1] and not (antes and antes in '-−–=≡═'):
         mm = re.search(r'(\d+)$', f)
         if mm:  # "Ca2+": o número colado ao sinal é a carga; "SO42-": o último dígito é a carga, o resto é índice
-            if len(ATOMO.findall(f)) == 1 and not f.startswith('('):
+            if len(ATOMO.findall(f)) == 1:
                 f, carga = f[:mm.start()], mm.group(1) + carga
             elif len(mm.group(1)) >= 2:
                 f, carga = f[:-1], f[-1] + carga
@@ -71,7 +87,7 @@ def troca_formula(m):
         return m.group(0)
     if carga and len(f) == 1 and f in 'ABCDEIV':
         return m.group(0)  # "A+", "B−": rótulo, não íon
-    novo = re.sub(r'([A-Za-z)])(\d+)', lambda x: x.group(1) + x.group(2).translate(SUB), f)
+    novo = pre + re.sub(r'([A-Za-z)])(\d+)', lambda x: x.group(1) + x.group(2).translate(SUB), f)
     if carga:
         n = carga[:-1]
         sinal = carga[-1]
@@ -92,6 +108,9 @@ def troca_formula_sem_carga(f):
 def converte_trecho(t):
     t = SUBNIVEL.sub(lambda m: m.group(1) + m.group(2) + m.group(3).translate(SUP)
                      if int(m.group(3)) <= MAXE[m.group(2)] else m.group(0), t)
+    # "PO4 3−", "SO4 2−": carga separada por espaço da fórmula (com índice) vem para junto dela
+    t = ESPACO.sub(lambda m: m.group(1) + m.group(2) + m.group(3)
+                   if formula_valida(m.group(1)) and re.search(r'[A-Za-z)]\d', m.group(1)) else m.group(0), t)
     t = TOKEN.sub(troca_formula, t)
     return t
 
@@ -153,7 +172,10 @@ def teste():
         'alternativa A, item C2, C3': 'alternativa A, item C2, C3', '“Na+ e 3d4”': '“Na+ e 3d4”',
         'Q01.3 e M2': 'Q01.3 e M2', '3d10 4s1': '3d¹⁰ 4s¹', 'A+B': 'A+B', 'A + B': 'A + B', '2p7 não existe': '2p7 não existe',
         'O2 e N2': 'O₂ e N₂', '−CO−NH− + H2O': '−CO−NH− + H₂O', 'H−CO− ; −O−CH2−': 'H−CO− ; −O−CH₂−',
-        'ΔH1 = −110 | ΔS2': 'ΔH1 = −110 | ΔS2', 'P1 ÷ T1 = P2 ÷ T2': 'P1 ÷ T1 = P2 ÷ T2', 'SN2 é': 'SN2 é', '−CH═CH−': '−CH═CH−', '[H+]': '[H⁺]', 'HO-CH2-CH2-NH2': 'HO-CH₂-CH₂-NH₂', 'H2C=CH2': 'H₂C=CH₂', 'Cl-': 'Cl⁻', 'pH 7 e 10 mL': 'pH 7 e 10 mL', 'x2 + 3': 'x2 + 3', 'NH4+': 'NH₄⁺',
+        'ΔH1 = −110 | ΔS2': 'ΔH1 = −110 | ΔS2', 'P1 ÷ T1 = P2 ÷ T2': 'P1 ÷ T1 = P2 ÷ T2', 'SN2 é': 'SN2 é', '(Fe2+ e Mg2+)': '(Fe²⁺ e Mg²⁺)', '(SN1)': '(SN1)', 'HPO42-(aq)': 'HPO₄²⁻(aq)',
+        'PO3F2-(aq)': 'PO₃F²⁻(aq)', 'grupo (CH3−)': 'grupo (CH₃−)', 'C6H5− e (CH3)3C−': 'C₆H₅− e (CH₃)₃C−',
+        'H2N− e H3CO−': 'H₂N− e H₃CO−', 'P1V1 = P2V2': 'P1V1 = P2V2', 'C2(CH3)': 'C2(CH₃)', 'COO− e OH−': 'COO⁻ e OH⁻',
+        'H2O(l)': 'H₂O(l)', 'C(Fe2+': 'C(Fe²⁺', 'HPO4 2− → PO4 3−': 'HPO₄²⁻ → PO₄³⁻', 'N3+: 3 × 7': 'N₃⁺: 3 × 7', '2 H+ + 2 e−': '2 H⁺ + 2 e−', '−CH═CH−': '−CH═CH−', '[H+]': '[H⁺]', 'HO-CH2-CH2-NH2': 'HO-CH₂-CH₂-NH₂', 'H2C=CH2': 'H₂C=CH₂', 'Cl-': 'Cl⁻', 'pH 7 e 10 mL': 'pH 7 e 10 mL', 'x2 + 3': 'x2 + 3', 'NH4+': 'NH₄⁺',
     }
     ok = True
     for a, b in casos.items():
@@ -177,6 +199,12 @@ def pares(txt):
                 out.append((m.group(0), n))
         p2 = SUBNIVEL.sub(lambda m: m.group(1) + m.group(2) + m.group(3).translate(SUP)
                           if int(m.group(3)) <= MAXE[m.group(2)] else m.group(0), p)
+        for m in ESPACO.finditer(p2):
+            n = converte_trecho(m.group(0))
+            if n != m.group(0):
+                out.append((m.group(0), n))
+        p2 = ESPACO.sub(lambda m: m.group(1) + m.group(2) + m.group(3)
+                        if formula_valida(m.group(1)) and re.search(r'[A-Za-z)]\d', m.group(1)) else m.group(0), p2)
         for m in TOKEN.finditer(p2):
             n = troca_formula(m)
             if n != m.group(0):

@@ -27,6 +27,8 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 - Q01.1 (03/12): P5b80074f, Pc6b0849a, P58ed58d1 em 390/1280 px, claro/escuro; 4 blocos, animação até o fim, outras erradas, frações empilhadas, lista do conteúdo. Nenhum problema (qui-Q01.1.tela.json vazio).
 
 ## Gabaritos para a coordenação (anular / errata)
+- GABARITO DISCUTÍVEL P8bd920c8 (ITA 2021 q65, somatório, Q01.3): oficial C (soma 9); os dois professores, cada um sozinho, chegaram a D (soma 10): a proposição (1) "a intensidade da luz depende da frequência" seria falsa pela Física usual. O oficial é defensável ("depende" não é "depende só": I = fótons por área e por tempo × h·f). Sem errata nem anulação achadas (sites do ITA e dos cursinhos fora da rede da sessão; gabarito registrado do gabarito_2021.pdf do ITA e da resolução Poliedro). Oficial mantido; a resolução explica a leitura da banca. Para o dono decidir.
+- P52a73952 (UECE 2021.1, Q01.3): oficial B confirmado pelos dois professores; a resolução explica por que a banca conta 16 orbitais no 5º nível (não considera o 5g).
 - P03aa1d35 (Famerp 2021 q51, Q01.1): oficial E (Thomson e Bohr); o 1º professor marcou A, o 2º confirmou E como defensável (Thomson pelo elétron, Bohr pela cor de cada elemento). Mantido; a resolução explica a leitura da banca e por que a A atrai. Sem pedido de anulação.
 
 ## Para a coordenação
