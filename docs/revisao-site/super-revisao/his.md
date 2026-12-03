@@ -15,7 +15,12 @@ segundo professor só com sinal de risco → corretor (`.correcoes.json`; `aplic
 (`.conferencia.json`) → `final` → `aplica` → `registra` → leigo novo nas que falharam (até 3 tentativas) → commit.
 Crítico de tela (`sonnet`) por conteúdo.
 
-CONTINUAR DE: H01.4 (leigo tentativa 2: 2 falhas no corretor) e H01.5 (52 questões, 4 lotes: lotes 1–2 com professor e leigo feitos, segundo professor em 3 questões; lotes 3–4 no professor). H01.1 a H01.3 fechados.
+CONTINUAR DE (03/12, 04:20 UTC; parada pelo limite de uso, volta 07:50 UTC): H01.4 — gravado até a 2ª tentativa
+do leigo; falta a 3ª tentativa do leigo (`sr3.py leigo his-H01.4-1 3` já montado: P39d662a6, P7a8224ed) e o crítico de tela.
+H01.5 (52) — lotes 1–2: professor, leigo e segundo professor (`his-H01.5-r2.professor2.json`, P500e9b93, P8e312166,
+P996b021b: gabaritos defensáveis) feitos → falta o CORRETOR; lotes 3–4: professor feito (Pbe77f8e3 com erro de fato
+em erradas.E; P8bc6ca9b e Pbe77f8e3 com letra oficial imprecisa) → falta o leigo 1 (`his-H01.5-{3,4}.leigo1-*` montados)
+e depois o corretor. H01.1 a H01.3 fechados.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
