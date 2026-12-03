@@ -410,7 +410,7 @@ def cmd_modelo(m, sub, n=15):
 
 _VERBO = r'(?:diz|dizem|fala|falam|afirma|afirmam|cai|caem|fica|ficam|erra|erram|serve|servem|troca|inverte|exagera|generaliza|confunde|traz|tem|têm|é|são|está|estão|junta|vale|valem|resume|sobra|sobram|resta|sem|só|também|usa|pede|mostra|aponta|descreve|atribui|põe|reduz|nega|acerta|mistura|amplia|restringe|contradiz)'
 _LETRA = [
-    re.compile(r'(?<![\wÀ-ÿ])([BCD])(?![\wÀ-ÿ])'),
+    re.compile(r'(?<![\wÀ-ÿ])(?<![A-Z]\. )([BCD])(?![\wÀ-ÿ])'),
     re.compile(r'(?:(?<=\ba )|(?<=\bda )|(?<=\bna )|(?<=à )|(?<=\be )|(?<=com )|(?<=\bou )|(?<=nem )|(?<=tiva )|(?<=tivas )'
                r'|(?<=letra )|(?<=letras )|(?<=opção )|(?<=gabarito )|(?<=, )|(?<=\( )|(?<=· ))([AE])(?![\wÀ-ÿ])'),
     re.compile(r'(?<![\wÀ-ÿ])([AE])(?=\s*[✓✗·,.;:)]|\)| e \[[^\]]{1,2}\]| e [BCD]\b| ' + _VERBO + r'\b)'),
