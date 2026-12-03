@@ -26,14 +26,14 @@
    "passos": [
     {
      "faz": "Monte as faixas de multa",
-     "conta": "até 96 km/h: R$ 130,16 | de 96 a 120 km/h: R$ 195,23 | acima de 120 km/h: R$ 880,41",
-     "porque": "20% e 50% acima de 80 km/h.",
+     "conta": "80 × 1,2 = 96 km/h | 80 × 1,5 = 120 km/h",
+     "porque": "20% acima de 80 é 80 + 0,20 × 80 = 80 × 1,2; 50% acima é 80 × 1,5. Até 96 km/h: R$ 130,16; acima de 96 até 120: R$ 195,23; acima de 120: R$ 880,41.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule os trechos citados",
-     "conta": "B: 30 km em 20 min = 90 km/h | C: 20 km em 15 min = 80 km/h | E: 30 km em 15 min = 120 km/h",
-     "porque": "Minutos divididos por 60 viram hora.",
+     "conta": "B: 30/(20/60) = 90 km/h | C: 20/(15/60) = 80 km/h | E: 30/(15/60) = 120 km/h",
+     "porque": "Velocidade média é distância sobre tempo, v = d/t. O limite está em km/h, então o tempo vai para hora: 1 h = 60 min, e 20 min = 20/60 h.",
      "tipo": "calcular"
     },
     {
@@ -73,20 +73,20 @@
   ],
   "quadro": [
    {
-    "linha": "80 × 1,2 = 96 | 80 × 1,5 = 120",
-    "nota": "km/h, faixas"
+    "linha": "80 × 1,2 = 96 km/h | 80 × 1,5 = 120 km/h",
+    "nota": "faixas"
    },
    {
-    "linha": "B: 30/(20/60) = 90",
-    "nota": "km/h"
+    "linha": "B: 30/(20/60) = 90 km/h",
+    "nota": "trecho B"
    },
    {
-    "linha": "C: 20/(15/60) = 80",
-    "nota": "km/h"
+    "linha": "C: 20/(15/60) = 80 km/h",
+    "nota": "trecho C"
    },
    {
-    "linha": "E: 30/(15/60) = 120",
-    "nota": "km/h"
+    "linha": "E: 30/(15/60) = 120 km/h",
+    "nota": "trecho E"
    }
   ],
   "visual": null,
@@ -99,7 +99,10 @@
    ],
    "data": "2026-11-13",
    "lote": "fis-0045"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb135b1d0": {
   "n": "3",
@@ -378,8 +381,8 @@
    "passos": [
     {
      "faz": "Calcule as três distâncias",
-     "conta": "alpha: 300 000 × 1,33 · 10⁻³ = 399 km ≈ 400 km | beta: 300 000 × 1,00 · 10⁻³ = 300 km | gamma: 300 000 × 6,67 · 10⁻⁴ ≈ 200 km",
-     "porque": "Distância é velocidade vezes tempo; os tempos foram escolhidos para dar 4, 3 e 2 quadrículos.",
+     "conta": "alpha: 300 000 × 1,33 × 10⁻³ = 399 km ≈ 400 km | beta: 300 000 × 1,00 × 10⁻³ = 300 km | gamma: 300 000 × 6,67 × 10⁻⁴ ≈ 200 km",
+     "porque": "A onda anda com velocidade constante: distância = velocidade × tempo, com os 300 000 km/s e os três tempos do enunciado.",
      "tipo": "calcular"
     },
     {
@@ -389,15 +392,27 @@
      "tipo": "calcular"
     },
     {
-     "faz": "Cruze beta e gamma",
-     "conta": "beta: canto L/M, linha 4/5 | gamma: canto L/M, linha 8/9 → 3 + 2 = 5 ≥ 4",
-     "porque": "Os dois estão na mesma vertical, a 4 quadrículos um do outro; os círculos de raio 3 e 2 se cruzam a 2,625 quadrículos abaixo de beta, 1,45 para cada lado: na linha 7, colunas K ou N.",
-     "tipo": "comparar"
+     "faz": "Marque os satélites na grade",
+     "conta": "alpha: entre G e H, entre as linhas 5 e 6 | beta: entre L e M, entre as linhas 4 e 5 | gamma: entre L e M, entre as linhas 8 e 9",
+     "porque": "Na figura, cada satélite está num cruzamento das linhas da grade; as distâncias se contam a partir desses pontos, em lados de quadrículo.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Use alpha para escolher o lado",
-     "conta": "alpha: canto G/H, linha 5/6 → ponto em K7: ≈ 3,9 quadrículos ≈ 390 km, confere | ponto em N7: ≈ 6,7 quadrículos, não confere",
-     "porque": "Só o lado esquerdo fica a cerca de 400 km de alpha; o ponto cai no quadrículo K7.",
+     "faz": "Meça do centro de K7 até cada satélite",
+     "conta": "gamma: √(1,5² + 1,5²) ≈ 2,1 | beta: √(1,5² + 2,5²) ≈ 2,9 | alpha: √(3,5² + 1,5²) ≈ 3,8",
+     "porque": "Conte os quadrículos na horizontal e na vertical do centro de K7 até o satélite; a distância é a hipotenusa (Pitágoras). 2,1, 2,9 e 3,8 quadrículos são cerca de 200, 300 e 400 km: confere.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Descarte os outros quadrantes",
+     "conta": "K6 até gamma: √(1,5² + 2,5²) ≈ 2,9 | M6 até beta: √(0,5² + 1,5²) ≈ 1,6 | J5 até gamma: √(2,5² + 3,5²) ≈ 4,3 | J3 até gamma: √(2,5² + 5,5²) ≈ 6,0",
+     "porque": "Pelo mesmo teste, cada um fica longe do que o satélite marca: gamma pede 2 quadrículos e beta, 3.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "Quadrante K7",
+     "porque": "Só K7 fica a cerca de 2, 3 e 4 quadrículos de gamma, beta e alpha: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -407,9 +422,9 @@
     "A": "Não confere: o centro de M6 fica a cerca de 158 km de beta, mas o sinal de beta indica 300 km; e a 552 km de alpha, não 400 km.",
     "B": "Não confere: o centro de J3 fica a cerca de 604 km de gamma, três vezes os 200 km indicados pelo tempo de gamma.",
     "C": "Não confere: o centro de J5 fica a cerca de 430 km de gamma, mais que o dobro dos 200 km medidos.",
-    "D": "Não confere por um quadrículo: o centro de K6 fica a cerca de 292 km de gamma, e o sinal indica 200 km; descendo uma linha (K7) a distância cai para cerca de 212 km."
+    "D": "D sai de parar em K6, vizinho de K7: do centro de K6 até gamma são √(1,5² + 2,5²) ≈ 2,9 quadrículos, cerca de 290 km, e o sinal de gamma indica 200 km. Em K7 a distância cai para cerca de 210 km."
    },
-   "armadilha": "Contar a distância a partir do centro do quadrículo do satélite: os satélites estão nos cruzamentos das linhas da grade.",
+   "armadilha": "Parar em K6, vizinho de K7: de K6 até gamma são cerca de 2,9 quadrículos (290 km), e o sinal de gamma indica 200 km; só K7 fica a cerca de 200, 300 e 400 km dos três.",
    "alerta": "A figura não marca as coordenadas exatas dos satélites; pela grade, eles ficam nos cruzamentos das linhas (alpha entre G e H, linha 5/6; beta entre L e M, linha 4/5; gamma entre L e M, linha 8/9). As distâncias foram medidas a partir desses pontos.",
    "essencial": {
     "pede": "O quadrante da posição do aparelho, dados os tempos do sinal de três satélites.",
@@ -425,28 +440,28 @@
   ],
   "quadro": [
    {
-    "linha": "d = v · t",
-    "nota": "distância de cada satélite"
-   },
-   {
-    "linha": "d(alpha) = 300 000 × 1,33 · 10⁻³ ≈ 400 km",
+    "linha": "alpha: 300 000 × 1,33 × 10⁻³ = 399 km ≈ 400 km",
     "nota": "4 quadrículos"
    },
    {
-    "linha": "d(beta) = 300 000 × 1,00 · 10⁻³ = 300 km",
+    "linha": "beta: 300 000 × 1,00 × 10⁻³ = 300 km",
     "nota": "3 quadrículos"
    },
    {
-    "linha": "d(gamma) = 300 000 × 6,67 · 10⁻⁴ ≈ 200 km",
+    "linha": "gamma: 300 000 × 6,67 × 10⁻⁴ ≈ 200 km",
     "nota": "2 quadrículos"
    },
    {
-    "linha": "círculos de beta e gamma → linha 7, colunas K ou N",
-    "nota": "interseção"
+    "linha": "gamma: √(1,5² + 1,5²) ≈ 2,1",
+    "nota": "de K7: cerca de 200 km"
    },
    {
-    "linha": "alpha a ≈ 390 km → K7",
-    "nota": "escolhe o lado"
+    "linha": "beta: √(1,5² + 2,5²) ≈ 2,9",
+    "nota": "de K7: cerca de 300 km"
+   },
+   {
+    "linha": "alpha: √(3,5² + 1,5²) ≈ 3,8",
+    "nota": "de K7: cerca de 400 km"
    }
   ],
   "visual": null,
@@ -459,7 +474,10 @@
    ],
    "data": "2026-11-19",
    "lote": "fis-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5d771fa1": {
   "n": "4",
