@@ -74,6 +74,9 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   Dado corrigido: linha repetida no passo 4 de Pb2623f68 (agora "kg/(m · s²) → kg · m⁻¹ · s⁻²").
 - F01.5–F01.6 (Pc29e4ffa, P1e1ff85d, Pf32f80b2, Pf12b5225; 390 e 1280 px, claro e escuro): sem problema de tela
   (sem erro de console, sem rolagem lateral, frações e expoentes certos, animação até o fim).
+- F02.1 (P1c86b29f, Pee71c40f, Pd1c1df71, P091885ce; 390 e 1280 px, claro e escuro): sem erro de console, rolagem
+  lateral, corte ou animação travada. Só baixa: a unidade aparece duas vezes (na conta e como rótulo ao lado), o caso
+  (c) do motor que a SR-1 já levou à coordenação.
 
 ## Ferramenta
 - `sr.py leigo` (03/12): as letras também vazavam em listas antes de ":" ("A e B: … | C: … | E: …"); corrigido junto
@@ -85,5 +88,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F02.2. As 3ª correções de F02.1 (P677fca9e, Pc6c1048f, Pbdac7c2b, P844d3aa9, P1482ab62) vão ao professor novo de F02.2. Tela de F02.1 com o crítico.
+## CONTINUAR DE: F02.2. As 3ª correções de F02.1 (P677fca9e, Pc6c1048f, Pbdac7c2b, P844d3aa9, P1482ab62) vão ao professor novo de F02.2.
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
