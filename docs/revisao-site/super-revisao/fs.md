@@ -13,7 +13,7 @@ explicação — Peefb896f, P9b2d07a5, Pa8bd2834 —, 2 linha repetida); tratado
 
 Correção em massa (03/12): "A C diz" -> "A alternativa C diz" em 579 textos de 132 arquivos (441 questões).
 
-CONTINUAR DE: módulo L02 — L02.1, L02.2, L02.3 gravados (leigo t2 em andamento); L02.4 no corretor; L02.5–L02.6 no professor; L02.7 montado. Crítico de tela: por módulo (L01 pendente).
+CONTINUAR DE: L01–L04 gravados (falta leigo t2/t3 em L03.5, L04.1–L04.3 e o crítico de tela de L02–L04); L05.1 e L05.2 no professor/leigo; L05.3–L05.7 montados.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Corrigidas | Achados (erro/falta/confuso) | Leigo de primeira | Crítico de tela |
@@ -31,6 +31,8 @@ CONTINUAR DE: módulo L02 — L02.1, L02.2, L02.3 gravados (leigo t2 em andament
   da ética helenística. Gabarito definitivo não localizado (ns.ueg.br bloqueado nesta rede). Levar ao dono.
 
 ## Dados da prova para a coordenação (print/enunciado)
+- P92fbf62e (L04.3): falta a lista de alternativas na transcrição; P79c7da1d ("#####" na E); P0024186d ("15" colado na D);
+  P6091aa14, Pd41f77ac (uma palavra por linha); P504975ec (ligadura e "Tuskegge"). Aluno vê o print.
 - P02fca86d (ENEM 2022): transcrição ilegível e lixo no fim da alternativa E. Pf9e91a39 (travessão perdido), Pdaefa4eb,
   Pede1bf5e, P8495123d, P12cf9dd9, P8d929123 ("Questão 25" colado): hifens e quebras de linha do PDF (aluno vê o print).
 - Depois do conserto de acentos (d41df4d3e, 03/12): P8495123d e P12cf9dd9 ficaram boas; ainda com defeito: P02fca86d
