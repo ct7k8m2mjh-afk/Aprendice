@@ -167,7 +167,7 @@ def converte_trecho(t):
                and not re.fullmatch(r'(?:[PCVTn]\d*)+', m.group(0).translate(DESSUB)) else m.group(0), t)
     t = ELETRON.sub('e⁻', t)
     # carga com o número já sobrescrito e o sinal na linha: "Sr²+", "CO₃²−" -> "Sr²⁺", "CO₃²⁻"
-    t = re.sub(r'(?<=[A-Za-zℓ₀-₉)\]])([⁰¹²³⁴⁵⁶⁷⁸⁹]+)([+\-−–])(?=$|[\s,.;:)\]}(/?!])', lambda m: m.group(1) + m.group(2).translate(SUP), t)
+    t = re.sub(r'(?<=[A-Za-zℓ₀-₉)\]]|[A-Za-zℓ)]\d)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)([+\-−–])(?=$|[\s,.;:)\]}(/?!])', lambda m: m.group(1) + m.group(2).translate(SUP), t)
     t = SUBNIVEL.sub(lambda m: m.group(1) + m.group(2) + m.group(3).translate(SUP)
                      if int(m.group(3)) <= MAXE[m.group(2)] else m.group(0), t)
     # "PO4 3−", "SO4 2−": carga separada por espaço da fórmula (com índice) vem para junto dela
