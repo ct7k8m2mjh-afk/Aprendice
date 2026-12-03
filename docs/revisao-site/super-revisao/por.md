@@ -114,3 +114,4 @@ Daqui em diante, questão nessa situação recebe a marca sem rodadas extras do 
 | P01.2 (lote 31, fluxo novo) | 15 | 10 | 5 (P1441e1f2 passou na 2ª; P10912a6c e P3e12f486 texto-base-d12; P9c59e0ee passou na 3ª; Pc176f9c9 sem acerto pleno após 3 tentativas: questão discutível, ver por-achados) | 1 |
 | P01.2 (lote 32, fluxo novo) | 15 | 14 | 1 (P7d5d2b55 passou na 2ª tentativa) | 0 |
 | P01.2 (lote 33, fluxo novo) | 15 | 15 | 0 (P0e0d44d7 é texto-base-d12) | 0 |
+| P01.2 (lote 34, fluxo novo) | 15 | 14 | 1 (P01712596 passou na 2ª tentativa; P6a249566, Pab919692, Pb8871946 e P4b81dbef são texto-base-d12) | 0 |
