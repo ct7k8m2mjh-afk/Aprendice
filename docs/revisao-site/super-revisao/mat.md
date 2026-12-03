@@ -136,5 +136,8 @@ enxerga pastas criadas depois que subiu (reiniciar o servidor depois do `convert
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
 
-## CONTINUAR DE: M04.5 (7 lotes; lote 1 no professor novo após o 2º leigo, lote 2 no professor novo, lote 3 no corretor)
+## CONTINUAR DE: M04.5 (7 lotes; lotes 1–3 concluídos; lote 4 no corretor; lote 5 no aluno leigo; lote 6 no professor)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
+
+Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
+Sociologia para a SR-9.
