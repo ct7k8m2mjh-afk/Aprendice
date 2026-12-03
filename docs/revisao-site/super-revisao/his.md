@@ -35,7 +35,8 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
   estrangeiros capturados em guerras e que a Lei Mosaica proibia escravizar hebreus; pela própria Lei Mosaica o hebreu
   podia servir até seis anos (Êxodo 21) e o estrangeiro podia ser comprado, não só capturado. A A só vence por
   eliminação (B, C, D, E têm erros maiores). Professor e segundo professor marcaram A; o aluno leigo não fechou em
-  3 tentativas por essa contradição. Avaliar anulação ou alerta de imprecisão.
+  3 tentativas por essa contradição. **Gabarito discutível** (coordenação, 03/12): mantém A, com alerta na resolução
+  explicando a ressalva (Êxodo 21) e por que a A ainda é a melhor; a coordenação leva ao dono.
 
 ## Texto da questão para a coordenação (DADO)
 - **Acentos quebrados da transcrição (defeito em série; o site mostra o texto quebrado nas questões só de texto):**
@@ -55,6 +56,7 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
   Pacf48244, P3865415b — `~~texto~~` é a marca do itálico da prova, não tachado.
 
 ## Para a coordenação
+- P39d662a6 (H01.4, gabarito D): aluno leigo sem acerto após 3 tentativas.
 - P4c116c6c (H01.1, gabarito A, sem suspeita): aluno leigo sem acerto após 3 tentativas (marcou A, mas pede a ligação
   entre a mudança de clima e a peste da alternativa A, que é conhecimento de História pedido pelo comando).
 - P98e5918b (H01.1, texto-base-d12): a afirmativa III depende de outro trecho do ensaio de Ginzburg, que a questão não
