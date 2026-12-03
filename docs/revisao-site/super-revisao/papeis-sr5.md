@@ -94,3 +94,20 @@ rótulo de item, número do carbono na cadeia ("C2(CH3)"), nome de mecanismo (SN
 "(S)-")? O traço de ligação ("−CO−NH−", "(CH3)3C−", "C6H5−") ficou traço? Nenhum texto além da notação mudou?
 Grave `trabalho/qui-sobrescrito.conf-campos-<k>.json`: só os problemas
 `[{"id","campo","troca","problema","como_deve_ficar"}]` (vazia se tudo certo). Responda em 2 linhas.
+
+## CORRETOR DA CORREÇÃO EM MASSA DE "÷" E "→" (coordenação, 03/12)
+Pacote `trabalho/div/qui-div-<k>.json`: lista de campos com aviso do `checa.py` (`divisao` = "÷" no que o aluno vê;
+`seta-corresponde` = "→" usado como "logo"/"corresponde a"), cada um com id, fonte, fonte_id, campo, "antes" (valor
+atual exato), avisos e sub.
+- "÷" → fração empilhada `a/b` (o site empilha numerador e denominador). Numerador ou denominador com mais de um termo
+  vai entre parênteses: "(19,6 g)/(65,4 g/mol)" só se precisar; prefira "19,6/65,4 = 0,3 mol" com a unidade no fim
+  quando ficar claro. Frações de letras: "m/M", "n/V", "(P₁·V₁)/T₁". Não mude o valor nem a conta. "÷" dentro de texto
+  citado da prova (entre aspas) fica.
+- "→" como "logo" ou "corresponde a": troque por ":", "=", ", então", "|" (contas independentes) ou reescreva com
+  palavras; "→" de reação química ou de transformação de conta (antes vira depois) FICA — é notação certa. Se o aviso de
+  seta não procede (é reação/transformação), não mude.
+- Só a notação: nada de texto novo, nada de mudar números, letras ou fatos.
+Grave `trabalho/div/qui-div-<k>.correcoes.json` no formato do `sr3.py aplica` ({"id","fonte","fonte_id" se houver,
+"campo","antes" (copie exato),"novo","motivo","papel":"programa"}), só os que mudam, e rode da raiz
+`python3 ferramentas/resolucoes/sr3.py aplica docs/revisao-site/super-revisao/trabalho/div/qui-div-<k>.correcoes.json --seco`
+(SÓ --seco; conserte até passar). Responda em 2 linhas.
