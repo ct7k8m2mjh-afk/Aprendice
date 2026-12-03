@@ -20,6 +20,7 @@ Conferências (cada uma vira um aviso com campo e motivo):
   emoji       caractere de emoji
   divisao     "÷" no que o aluno vê (passos, resposta, pegadinha, erradas): fração sempre empilhada, a/b (CLAUDE.md);
               não avisa quando o trecho com "÷" é citação da prova (está no enunciado ou nas alternativas)
+  sobrescrito expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"), em Química e Biologia
 Risco: alto = algum aviso, conta em algum passo, figura/print, ou nível >= 7; baixo = o resto.
 """
 import json
@@ -27,6 +28,8 @@ import os
 import re
 import sys
 from decimal import Decimal, InvalidOperation
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 NUM = r'\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?'
 # ✓ e ✗ (U+2713, U+2717) marcam conta certa e errada no modelo aprovado pelo dono: não são emoji (SR-3, 02/12)
@@ -194,6 +197,14 @@ def checa(q, r):
         for trecho in divisoes(t):
             if not cita_prova(trecho, q):
                 av.append((c, 'divisao', f'"÷" no lugar da fração empilhada: "{trecho}"'))
+    # expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"): o certo é "3d⁴", "Na⁺", "CaCl₂" (SR-5, 03/12);
+    # só em Química e Biologia, onde o padrão é de fórmula química; o texto citado da prova (entre aspas) não conta
+    if q.get('id') and (q.get('materia') in ('qui', 'bio') or str(q.get('sub', ''))[:1] in ('Q', 'B')):
+        import sobrescrito
+        for k in ('passos', 'resposta', 'armadilha', 'erradas'):
+            for campo, v in sobrescrito.folhas(r.get(k), k):
+                if sobrescrito.converte(v) != v:
+                    av.append((campo, 'sobrescrito', f'na linha: {sobrescrito.pares(v)[:3]}'))
     tem_conta = any(re.search(r'\d\s*[-+×÷*/=]\s*\d', str(p.get('conta') or '')) for p in r.get('passos') or [])
     alto = bool(av) or tem_conta or bool(q.get('figura') or q.get('print')) or int(q.get('dif') or 0) >= 7
     return [{'campo': c, 'tipo': t, 'motivo': mo} for c, t, mo in av], ('alto' if alto else 'baixo')

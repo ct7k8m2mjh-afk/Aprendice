@@ -57,16 +57,26 @@ def troca_formula(m):
     f, carga = m.group(1), m.group(2)
     antes = m.string[m.start() - 1] if m.start() > 0 else ''
     pre = ''
-    if f.count('(') > f.count(')'):  # "(Fe2+", "(SN1", "C(Fe2+": o parêntese aberto é pontuação
-        k = f.rindex('(')
-        pre, f = f[:k + 1], f[k + 1:]
+    pilha = []
+    for i, ch in enumerate(f):
+        if ch == '(':
+            pilha.append(i)
+        elif ch == ')' and pilha:
+            pilha.pop()
+    if pilha:  # "(Fe2+", "(SN1", "C(Fe2+", "CH3(CH2": o parêntese que não fecha é pontuação
+        k = pilha[-1]
+        pre, f = troca_formula_sem_carga(f[:k]) + '(', f[k + 1:]
     if (f + (carga or '')) in ESPECIAL:
         return pre + ESPECIAL[f + (carga or '')]
-    num = re.match(r'C\d+(?=\(|H\()', f)  # "C2(CH3)", "C4H(NH2)": número do carbono na cadeia, não índice
+    num = re.match(r'C\d+(?=\((?!H2O)|H\()', f)  # "C2(CH3)", "C4H(NH2)": número do carbono na cadeia, não índice
     if num:
         pre, f = pre + num.group(0), f[num.end():]
     if antes == 'Δ' or f.strip('()') in NAO or ('V' in f and VARIAVEL.fullmatch(f)):
         return m.group(0)  # ΔH1, ΔS2, P1V1, C1V1: variável, não fórmula; SN1/SN2: nome de mecanismo
+    depois = m.string[m.end():m.end() + 4]
+    if carga and carga[-1] in '-−–' and not carga[:-1] and depois.startswith('(') \
+            and not re.match(r'\((?:aq|g|s|l)\)', depois):
+        return m.group(0)  # "N-(4-hidroxifenil)", "(S)-(−)-limoneno": hífen de nomenclatura
     if carga and carga[-1] in '-−–' and not carga[:-1] and (antes and antes in '-−–=≡═' or GRUPO.search(f)):
         # "−CO−NH−", "H−CO−", "(CH3)3C−", "C6H5−", "H2N−": o traço é ligação do grupo, não carga
         return pre + troca_formula_sem_carga(f) + carga
@@ -175,7 +185,9 @@ def teste():
         'ΔH1 = −110 | ΔS2': 'ΔH1 = −110 | ΔS2', 'P1 ÷ T1 = P2 ÷ T2': 'P1 ÷ T1 = P2 ÷ T2', 'SN2 é': 'SN2 é', '(Fe2+ e Mg2+)': '(Fe²⁺ e Mg²⁺)', '(SN1)': '(SN1)', 'HPO42-(aq)': 'HPO₄²⁻(aq)',
         'PO3F2-(aq)': 'PO₃F²⁻(aq)', 'grupo (CH3−)': 'grupo (CH₃−)', 'C6H5− e (CH3)3C−': 'C₆H₅− e (CH₃)₃C−',
         'H2N− e H3CO−': 'H₂N− e H₃CO−', 'P1V1 = P2V2': 'P1V1 = P2V2', 'C2(CH3)': 'C2(CH₃)', 'COO− e OH−': 'COO⁻ e OH⁻',
-        'H2O(l)': 'H₂O(l)', 'C(Fe2+': 'C(Fe²⁺', 'HPO4 2− → PO4 3−': 'HPO₄²⁻ → PO₄³⁻', 'N3+: 3 × 7': 'N₃⁺: 3 × 7', '2 H+ + 2 e−': '2 H⁺ + 2 e−', '−CH═CH−': '−CH═CH−', '[H+]': '[H⁺]', 'HO-CH2-CH2-NH2': 'HO-CH₂-CH₂-NH₂', 'H2C=CH2': 'H₂C=CH₂', 'Cl-': 'Cl⁻', 'pH 7 e 10 mL': 'pH 7 e 10 mL', 'x2 + 3': 'x2 + 3', 'NH4+': 'NH₄⁺',
+        'H2O(l)': 'H₂O(l)', 'C(Fe2+': 'C(Fe²⁺', '[C6(H2O)5]n': '[C₆(H₂O)₅]n', '(Al2(SO4)3': '(Al₂(SO₄)₃',
+        'CH3(CH2)n': 'CH₃(CH₂)n', 'C(CH3)(COOCH3)': 'C(CH₃)(COOCH₃)', 'N-(4-hidroxifenil)': 'N-(4-hidroxifenil)',
+        '(S)-(−)-limoneno': '(S)-(−)-limoneno', 'C7(CH3)2': 'C7(CH₃)₂', 'HPO4 2− → PO4 3−': 'HPO₄²⁻ → PO₄³⁻', 'N3+: 3 × 7': 'N₃⁺: 3 × 7', '2 H+ + 2 e−': '2 H⁺ + 2 e−', '−CH═CH−': '−CH═CH−', '[H+]': '[H⁺]', 'HO-CH2-CH2-NH2': 'HO-CH₂-CH₂-NH₂', 'H2C=CH2': 'H₂C=CH₂', 'Cl-': 'Cl⁻', 'pH 7 e 10 mL': 'pH 7 e 10 mL', 'x2 + 3': 'x2 + 3', 'NH4+': 'NH₄⁺',
     }
     ok = True
     for a, b in casos.items():
