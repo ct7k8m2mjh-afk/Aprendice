@@ -30,14 +30,16 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   alternativas dizem "anos terrestres" e o tempo na Terra (4,67 anos) é a B. Segundo professor confirmou D com certeza
   alta; a resolução deixa claro que "anos terrestres" é só a unidade.
 
-- **"÷" nas resoluções de Física:** 247 questões da matéria ainda escrevem divisão com "÷" no que o aluno vê (passos,
+- **"÷" nas resoluções de Física (autorizado pela coordenação, 03/12):** aviso `divisao` no `checa.py` com teste
+  (`test_checa.py`); correção em massa em andamento (fora F01.1–F01.4, que vão pelos lotes), com professor novo
+  conferindo todos os campos mudados. Contagem inicial: 247 questões da matéria ainda escrevem divisão com "÷" no que o aluno vê (passos,
   resposta, pegadinha, erradas), contra a regra da fração empilhada. Os professores trocam lote a lote (F01.1 a F01.3
   já sem nenhum). Proposta, como a da SR-1 em Matemática: aviso `divisao` no `checa.py` e correção em massa.
 - **Agentes `haiku` tentando ferramentas proibidas:** três alunos leigos tentaram `send_message` ou `archive_session`
   mesmo com a regra na instrução; todas negadas pelo classificador, nada enviado nem arquivado. As instruções agora
   dizem "nenhuma ferramenta além de Read e Write".
 
-- **Avaliar anulação** P3ec4878b (UNIRG 2021, F01.3, robô; oficial D): o texto diz que o robô "girou 150° no sentido
+- **Gabarito discutível — avaliar anulação** (coordenação leva ao dono, 03/12) P3ec4878b (UNIRG 2021, F01.3, robô; oficial D): o texto diz que o robô "girou 150° no sentido
   anti-horário"; ao pé da letra o ângulo entre os deslocamentos é 150° e o deslocamento dá cerca de 2,05 m, a IV fica
   falsa e nenhuma alternativa fecha. O dado √45 = 6,7 do próprio enunciado mostra que a banca usou 30° entre os
   vetores (cerca de 6,7 m), que dá a D. Dois professores, cada um sozinho, marcaram D e apontaram a mesma
