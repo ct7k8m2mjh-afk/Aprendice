@@ -50,6 +50,7 @@ describe.skipIf(!montado)('ENEM por dia', () => {
     const pl = planoDaProva(p, 'd1');
     expect(pl.sid).toBe('prova:' + outra.id);
     expect(pl.itens).toHaveLength(p.questoes.length);
-    expect(pl.limiteSeg).toBeUndefined();
+    // sem tempo de dia do ENEM: o limite só existe quando a prova está completa no ar, e aí é a duração oficial dela
+    expect(pl.limiteSeg).toBe(p.duracao_horas && p.questoes.length === p.total_oficial ? p.duracao_horas * 3600 : undefined);
   });
 });

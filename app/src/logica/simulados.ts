@@ -28,6 +28,17 @@ export function tempoPorQuestao(p: Pick<ProvaCompleta, 'duracao_horas' | 'total_
 }
 
 /**
+ * Tempo total do simulado de uma prova inteira (fora do ENEM, que tem o tempo oficial de cada dia). Com todas as questões
+ * oficiais no ar, é a duração oficial da prova, inteira (antes, o arredondamento do tempo por questão tirava ou somava
+ * alguns segundos: 70 questões em 5 h davam 4:59:50; revisão de 03/12/2026). Faltando questão (anulada, fora do ar), é o
+ * número de questões no ar x o tempo oficial por questão.
+ */
+export function tempoTotalDaProva(p: Pick<ProvaCompleta, 'duracao_horas' | 'total_oficial' | 'catalogoId'>, nQuestoes: number): { seg: number; oficial: boolean } {
+  if (p.duracao_horas && p.total_oficial && nQuestoes === p.total_oficial) return { seg: Math.round(p.duracao_horas * 3600), oficial: true };
+  return { seg: nQuestoes * tempoPorQuestao(p), oficial: false };
+}
+
+/**
  * ENEM por dia (proposta 3, aprovada pelo dono em 02/12/2026): o simulado do ENEM pode ser o 1º dia (Linguagens e
  * Ciências Humanas), o 2º dia (Ciências da Natureza e Matemática) ou a prova inteira, cada um com o tempo oficial.
  * O 1º dia tem 5 h 30 (com a redação, que fica fora do simulado) e o 2º, 5 h.
@@ -68,13 +79,14 @@ export function planoDaProva(p: ProvaCompleta, parte: ParteEnem = 'inteira'): Pl
   const pt = partes ? parte : 'inteira';
   const qs = pt === 'inteira' ? p.questoes : p.questoes.filter((q) => diaDaQuestao(q) === pt);
   const info = PARTES_ENEM[pt];
+  const total = tempoTotalDaProva(p, qs.length);
   return {
     sid: 'prova:' + p.id + (pt === 'inteira' ? '' : ':' + pt),
     titulo: pt === 'inteira' ? p.titulo : `${p.titulo} · ${info.dia}`,
     descricao: info.descricao,
     itens: qs.map((q) => ({ id: q.id, p: p.id, a: q.area, m: materiaAtual(q.materia) || materiaDaArea(q.area) })),
     segPorQuestao: tempoPorQuestao(p),
-    ...(partes ? { limiteSeg: info.seg, tempoOficial: info.tempoOficial, tituloBase: p.titulo } : {}),
+    ...(partes ? { limiteSeg: info.seg, tempoOficial: info.tempoOficial, tituloBase: p.titulo } : total.oficial ? { limiteSeg: total.seg, tempoOficial: 'o tempo oficial da prova' } : {}),
   };
 }
 
