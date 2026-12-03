@@ -152,11 +152,22 @@ def troca_rotulos(t, troca, rotulo):
         cab = re.compile(r'(^|\n|[.;]\s+)(' + _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')*)(?=\s*:)')
         if len(cab.findall(t)) >= 2:
             t = cab.sub(lambda m: m.group(1) + troca(m.group(2)), t)
-        return t
+        return _verbos_de_eliminacao(t, troca)
     t = _sub_fora_gene(_LISTA, lambda m: troca(m.group(0)), t)
     t = re.sub(r'(^|\|\s*|;\s*|\n)([A-E])(?=\s*:)', lambda m: m.group(1) + troca(m.group(2)), t)
     t = _sub_fora_gene(r'\b([Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Cc]ompare|[Cc]onfira|[Jj]ulgue|[Ff]ica[m]?|[Ss]obra[m]?|[Rr]esta[m]?|com)\s+(' + _LET + ')',
                        lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    t = _sub_fora_gene(r'\b([Nn][ao])\s+(' + _LET + r')(?=\s*[,:])', lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    return _verbos_de_eliminacao(t, troca)
+
+
+def _verbos_de_eliminacao(t, troca):
+    """SR-2 (03/12): "Cai C.", "Caem B e E", "D diz:" entregam letras mesmo quando o enunciado tem rótulo de figura."""
+    par = r'(?:\s*\([^()]{0,60}\))?'
+    lista = _LET + par + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + par + r')*'
+    t = _sub_fora_gene(r'\b([Cc]ai|[Cc]aem|[Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Ss]obra[m]?|[Rr]esta[m]?|[Jj]ulgue|[Cc]onfira)\s+(' + lista + ')',
+                       lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: troca(k.group(0)), m.group(2)), t)
+    t = _sub_fora_gene(r'(' + lista + r')(?=\s+diz\b)', lambda m: troca(m.group(1)), t)
     return t
 
 
