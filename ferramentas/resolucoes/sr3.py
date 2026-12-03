@@ -62,7 +62,8 @@ def questoes(m):
             res[k] = v
     # só o que o aluno vê no site (dono, 23/11): pendente ou retirada não aparece
     qs = [q for q in b if q['id'] in res and not q.get('anuladaAprendice') and not q.get('outraMateria')
-          and not q.get('pendente') and not q.get('retirada')]
+          and not q.get('pendente') and not q.get('retirada')
+          and not q.get('indisponivel')]  # indisponível: não aparece ao aluno
     return qs, res
 
 
