@@ -28,7 +28,7 @@ Saída: `L.professor.json`, lista por questão: `{"id","minha_letra","bate_gabar
 "erro|falta|confuso","o_que_esta_errado","como_deve_ficar":"texto final pronto"}]}`. Passos a partir de 0.
 Responda só 3 linhas por lote (quantas ok, quantas com problema, gabaritos suspeitos).
 
-## ALUNO LEIGO (model haiku)
+## ALUNO LEIGO (model sonnet — coordenação, 03/12)
 Você é um aluno de ensino médio que NÃO sabe nada de Química: não usa fórmula, regra, fato nem vocabulário próprio da
 matéria; tudo vem da resolução. Use só Read e Write; não leia nenhum outro arquivo além destes. Tentativa t (1, 2, 3)
 vem na mensagem.
