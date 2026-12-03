@@ -35,8 +35,9 @@ conteúdo. Crítico de tela por conteúdo.
 | M04.4 | 421 | 356 | 40 | 0 |
 | M04.5 | 559 | 499 | 97 | 0 |
 | M05.1 | 182 | 156 | 41 | 0 |
+| M05.2 | 547 | 505 | 132 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -53,6 +54,7 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M04.4 | 40 | 2 | 38 (fluxo novo; o leigo lista todas as faltas) | 2ª tentativa: 11 de 38 passaram; 3ª: nenhuma das restantes fechou 100% — última correção feita e conferida por professor novo (sem 4º leigo); pré-requisitos de outros conteúdos registrados como leigo-limite |
 | M04.5 | 98 (6 texto-base-d12) | 22 | 76 | 2ª tentativa: lotes 4 e 7 fecharam todas; lote 3: 8 de 9 (P8be84563 fechou com a última correção); lote 5: as 3 restantes passaram na 3ª; lote 6: na 3ª, 13 de 14 (Pd49e94f9 trava só em juntar 8m − 7m: leigo-limite). Na 2ª tentativa do lote 6 o arquivo do leigo ainda mostrava o texto da alternativa certa e letras entre parênteses; o `sr.py leigo` passou a esconder isso (e "é a X"), e a 3ª foi refeita nas 14 |
 | M05.1 | 42 (5 texto-base-d12) | 35 | 7 | todas passaram na 2ª tentativa |
+| M05.2 | 133 (5 texto-base-d12) | 103 | 30 | 2ª tentativa: 26 de 30 passaram; as 4 restantes (Pb47ee1c2, P6f867693, P9ef140ad, 996afd55) travam só em conta básica de fração ou em isolar a letra: leigo-limite. Fluxo com professor novo conferindo cada lote; a partir do lote 3 as correções dele entram pelo `junta-revisao.py` |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -99,6 +101,11 @@ Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na vers
 
 - Pd91e2943 (M04.1, urca-2024-2): o texto da alternativa E traz sobra do cabeçalho da página ("42 QUÍMICA - 31 A 45");
   deve ficar só "42". É dado da questão (não muda na super revisão); limpeza no banco pela coordenação.
+
+## Quadro (03/12)
+
+- O motor acrescenta à animação toda linha do `quadro` que não casa com uma conta dos passos. Depois da revisão, 222 questões já revisadas tinham 366 linhas antigas assim; um professor separou: 365 saíram (repetiam ou contradiziam as contas revisadas), 1 ficou (P7b775975, conjunto-solução da IV, que os passos não escrevem). A checagem `ferramentas/super-revisao/quadro-sobra.ts` roda depois de cada lote; o corretor alinha o quadro ao mudar uma conta.
+- Erro desta sessão, já consertado: ao juntar as correções do professor novo de M05.2 lotes 7 e 8, a instrução em prosa ("Tirar a última linha...") entrou no lugar do `quadro` de Pea5563ac, P1bd95271, P5340d731 e P5e621c84 e de um passo de Pea5563ac, o que quebraria a animação delas. Os quatro quadros ficaram vazios (os passos têm a conta) e o passo foi refeito; varredura em todos os arquivos de resolução: nenhum outro campo com tipo errado. O `junta-revisao.py` agora recusa correção que não tenha o formato do campo.
 
 ## Segurança dos agentes
 
@@ -162,7 +169,7 @@ Sem erro de console, sem rolagem lateral, nenhuma fração na linha.
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
 
-## CONTINUAR DE: M05.2 (9 lotes montados; lote 1 no corretor; lote 2 no professor). Depois M05.3; crítico de tela de M05 ao fim do tema
+## CONTINUAR DE: M05.3 (3 lotes; lote 1 no professor novo; lote 2 no corretor; lote 3 no aluno leigo). Depois: crítico de tela de M05 e M06.1
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
