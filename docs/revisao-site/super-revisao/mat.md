@@ -147,7 +147,7 @@ enxerga pastas criadas depois que subiu (reiniciar o servidor depois do `convert
 
 ## Tela M04.3–M04.5 (P8ac49b8b, P7a0c133, 62a68f59, Pd165ca0c, P25d6d5ac, Pd122f0a5, P8be84563, P0b926498, Pd49e94f9)
 
-- **alta, P0b926498**: na tela, as linhas do `quadro` ("I: d = 10 → n ≥ 285/25 ...") entram de novo depois das contas dos passos 2–4 (cada loja aparece duas vezes). Rodando `montaRoteiro` em node com os mesmos dados (fonte e `public/conteudo`), nenhuma linha do quadro sobra: a diferença está entre o motor e a tela; fica para a coordenação (motor, não dado). Em todas as questões revisadas de Matemática, o mesmo teste em node não acha linha de quadro sobrando.
+- **alta, P0b926498**: na tela, as linhas antigas do `quadro` ("I: d = 10 → n ≥ 285/25 ...") entram de novo depois das contas dos passos 2–4 (cada loja aparece duas vezes). Causa: o motor acrescenta à animação toda linha do quadro que não casa com uma conta dos passos, e a revisão corrigiu os passos sem mexer no quadro. Rodando `montaRoteiro` em node sobre as 602 questões revisadas com quadro: 222 acrescentam 377 linhas. Um professor separa as que repetem ou ficaram velhas (saem do quadro) das que acrescentam algo certo (ficam); depois, a mesma checagem entra no fim de cada lote.
 - **média**: a `nota` do quadro repete o título do passo ou fica solta abaixo da conta em 390 px (P8ac49b8b, P25d6d5ac, Pd122f0a5, P8be84563).
 - **baixa**: em 390 px a linha longa quebra no meio da expressão (Pd122f0a5: "L(x) − 8" / "> 0 em ..."); a animação de 62a68f59 passa de 70 s a 1×.
 Sem erro de console, sem rolagem lateral, nenhuma fração na linha.
