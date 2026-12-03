@@ -182,7 +182,7 @@ def _verbos_de_eliminacao(t, troca):
     lista = _LET + par + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + par + r')*'
     t = _sub_fora_gene(r'\b([Cc]ai|[Cc]aem|[Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Ss]obra[m]?|[Rr]esta[m]?|[Jj]ulgue|[Cc]onfira)\s+(' + lista + ')',
                        lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: troca(k.group(0)), m.group(2)), t)
-    t = _sub_fora_gene(r'(' + lista + r')(?=\s+diz\b)', lambda m: troca(m.group(1)), t)
+    t = _sub_fora_gene(r'(' + lista + r')(?=\s+(?:dizem|descrevem|afirmam|trazem|falam|citam|apresentam|diz|descreve|afirma|traz|fala|cita|propõe|sugere|apresenta|associa|relaciona|atribui|confunde|inverte)\b)', lambda m: troca(m.group(1)), t)
     t = _sub_fora_gene(r'\b(é a|é|fica a|resposta|resposta é a|[Mm]arque a|[Mm]arque|[Mm]arca a|[Mm]arca)\s+(' + _LET + r')(?=\s*[.,;:)]|\s*$)',
                        lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
     # "A errada", "C correta", "B e D falsas", "D: certa" (SR-2, 03/12)
