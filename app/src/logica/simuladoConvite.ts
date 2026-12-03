@@ -58,6 +58,18 @@ export function tempoDaProva(ed: Pick<IndiceProva, 'questoes' | 'duracao_horas' 
   return { seg: t.seg, oficial: t.oficial ? 'prova' : 'questao' };
 }
 
+/** A duração escrita ao lado da prova, a mesma no convite e no cartão da grade: no ENEM, a da prova inteira (os dois
+ *  dias); nas outras, o tempo que o simulado dá (tempoDaProva). */
+export function duracaoDaProva(ed: Pick<IndiceProva, 'questoes' | 'duracao_horas' | 'total_oficial' | 'catalogoId'>): string {
+  return horasMinutos(temPartes(ed) ? PARTES_ENEM.inteira.seg : tempoDaProva(ed).seg);
+}
+
+/** O quadro passa sozinho de uma prova-alvo para a outra? Só com mais de uma prova, sem o mouse em cima, sem o foco
+ *  dentro, enquanto o aluno não mexeu no quadro (clique ou tecla), e nunca em tela de toque nem com movimento reduzido. */
+export function rodizioAtivo(x: { n: number; sobre: boolean; foco: boolean; mexeu: boolean; toque: boolean; menosMovimento: boolean }): boolean {
+  return x.n > 1 && !x.sobre && !x.foco && !x.mexeu && !x.toque && !x.menosMovimento;
+}
+
 export interface SituacaoProva {
   /** feita: a prova inteira foi entregue (de uma vez ou nos dois dias do ENEM); parcial: só um dos dias; nova: nada */
   estado: 'feita' | 'parcial' | 'nova';

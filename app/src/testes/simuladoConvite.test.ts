@@ -6,8 +6,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { IndiceProva, ProvaCompleta } from '../dados/provasCompletas';
 import type { SimuladoAndamento, SimuladoFeito } from '../estado/tipos';
-import { ORDEM_PARTES, planoDaProva } from '../logica/simulados';
-import { LIMITE_CADERNO, acaoDaParte, andamentoDaEdicao, comRomanos, fraseDoConvite, gruposDoConvite, horasMinutos, linhasDoCaderno, marcaDoCaderno, montaConvite, notaDoBotao, parteDoCaderno, questoesDaParte, rotuloDoBotao, semAcento, sidDaParte, situacaoDaProva, tempoDaProva, tituloDaGrade } from '../logica/simuladoConvite';
+import { ORDEM_PARTES, PARTES_ENEM, planoDaProva } from '../logica/simulados';
+import { LIMITE_CADERNO, acaoDaParte, andamentoDaEdicao, comRomanos, duracaoDaProva, fraseDoConvite, gruposDoConvite, horasMinutos, linhasDoCaderno, marcaDoCaderno, montaConvite, notaDoBotao, parteDoCaderno, questoesDaParte, rodizioAtivo, rotuloDoBotao, semAcento, sidDaParte, situacaoDaProva, tempoDaProva, tituloDaGrade } from '../logica/simuladoConvite';
 
 const ed = (id: string, ano: string, extra: Partial<IndiceProva> = {}): IndiceProva => ({
   id, catalogoId: 'enem', escola: 'ENEM', ano, fase: '', titulo: `ENEM ${ano}`, banca: 'INEP', duracao_horas: 10, alternativas: 5, total_oficial: 180, questoes: 179,
@@ -248,6 +248,47 @@ describe('quem recebe o convite', () => {
   it('busca sem acento', () => { expect(semAcento('São José – Ciências')).toBe('sao jose – ciencias'); });
 });
 
+describe('o cronômetro do simulado segue a mesma regra do convite (sem depender do conteúdo montado)', () => {
+  const prova = (n: number, extra: Partial<ProvaCompleta> = {}): ProvaCompleta => ({
+    id: 'pucc-2026', catalogoId: 'puccampinas', escola: 'PUC-Campinas', ano: '2026', fase: '', titulo: 'PUC-Campinas 2026', banca: 'PUC', duracao_horas: 5, alternativas: 5, total_oficial: 70,
+    fontes: {}, nota: '', questoes: Array.from({ length: n }, (_, k) => ({ id: 'q' + k, n: k + 1, area: 'Conhecimentos gerais', gab: 'A', paginas: [], texto: '', print: '' })), ...extra,
+  } as unknown as ProvaCompleta);
+  it('prova completa: a duração oficial inteira, mesmo quando a divisão por questão não é exata', () => {
+    const pl = planoDaProva(prova(70));
+    expect(pl.limiteSeg).toBe(18000);
+    expect(pl.tempoOficial).toBe('o tempo oficial da prova');
+    expect(tempoDaProva({ questoes: 70, duracao_horas: 5, total_oficial: 70, catalogoId: 'puccampinas' })).toEqual({ seg: 18000, oficial: 'prova' });
+  });
+  it('faltando questão: sem limite fixo, questões no ar x tempo oficial por questão', () => {
+    const pl = planoDaProva(prova(79, { total_oficial: 80 }));
+    expect(pl.limiteSeg).toBeUndefined();
+    expect(pl.tempoOficial).toBeUndefined();
+    expect(pl.segPorQuestao).toBe(225);
+    expect(tempoDaProva({ questoes: 79, duracao_horas: 5, total_oficial: 80, catalogoId: 'puccampinas' })).toEqual({ seg: 79 * 225, oficial: 'questao' });
+  });
+  it('a duração do cartão da grade é a do convite: ENEM com os dois dias, as outras com o tempo do simulado', () => {
+    expect(duracaoDaProva(ENEMS[0])).toBe(horasMinutos(PARTES_ENEM.inteira.seg));
+    expect(duracaoDaProva(ENEMS[0])).toBe('10 h 30');
+    expect(duracaoDaProva({ questoes: 79, duracao_horas: 5, total_oficial: 80, catalogoId: 'fuvest' })).toBe('4 h 56');
+    expect(duracaoDaProva({ questoes: 70, duracao_horas: 5, total_oficial: 70, catalogoId: 'puccampinas' })).toBe('5 h');
+  });
+});
+
+describe('rodízio do quadro entre as provas-alvo', () => {
+  const base = { n: 3, sobre: false, foco: false, mexeu: false, toque: false, menosMovimento: false };
+  it('roda com mais de uma prova e ninguém mexendo', () => { expect(rodizioAtivo(base)).toBe(true); });
+  it('uma prova só não roda', () => { expect(rodizioAtivo({ ...base, n: 1 })).toBe(false); expect(rodizioAtivo({ ...base, n: 0 })).toBe(false); });
+  it('para com o mouse em cima, com o foco dentro e depois de qualquer clique ou tecla', () => {
+    expect(rodizioAtivo({ ...base, sobre: true })).toBe(false);
+    expect(rodizioAtivo({ ...base, foco: true })).toBe(false);
+    expect(rodizioAtivo({ ...base, mexeu: true })).toBe(false);
+  });
+  it('não roda em tela de toque nem com movimento reduzido', () => {
+    expect(rodizioAtivo({ ...base, toque: true })).toBe(false);
+    expect(rodizioAtivo({ ...base, menosMovimento: true })).toBe(false);
+  });
+});
+
 const PUB = join(__dirname, '..', '..', 'public', 'conteudo', 'provas');
 const montado = existsSync(join(PUB, 'indice.json'));
 describe.skipIf(!montado)('questões de cada parte do ENEM: o índice diz o mesmo que a prova', () => {
@@ -267,6 +308,7 @@ describe.skipIf(!montado)('questões de cada parte do ENEM: o índice diz o mesm
       const plano = planoDaProva(p);
       expect(sidDaParte(x, null), x.id).toBe(plano.sid);
       expect(tempoDaProva(x).seg, x.id).toBe(plano.limiteSeg ?? plano.itens.length * plano.segPorQuestao);
+      expect(tempoDaProva(x).oficial === 'prova', x.id).toBe(!!plano.tempoOficial);
     }
   });
   it('no ENEM, o sid de cada parte é o do simulado que abre', () => {

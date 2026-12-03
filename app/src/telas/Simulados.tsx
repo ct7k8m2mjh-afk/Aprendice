@@ -12,7 +12,7 @@ import { useMateria } from '../dados/conteudo';
 import { MATERIAS_ATIVAS } from '../dados/materias';
 import { filtraRegiao } from '../logica/regiao';
 import { ORDEM_PARTES, PARTES_ENEM, QTDS_CONTEUDO, entraNoSimuladoConteudo, type ParteEnem } from '../logica/simulados';
-import { acaoDaParte, comRomanos, fraseDoConvite, gruposDoConvite, horasMinutos, linhasDoCaderno, marcaDoCaderno, montaConvite, notaDoBotao, parteDoCaderno, questoesDaParte, rotuloDoBotao, semAcento, sidDaParte, situacaoDaProva, tempoDaProva, tituloDaGrade } from '../logica/simuladoConvite';
+import { acaoDaParte, comRomanos, duracaoDaProva, fraseDoConvite, gruposDoConvite, horasMinutos, linhasDoCaderno, marcaDoCaderno, montaConvite, notaDoBotao, parteDoCaderno, questoesDaParte, rodizioAtivo, rotuloDoBotao, semAcento, sidDaParte, situacaoDaProva, tempoDaProva, tituloDaGrade } from '../logica/simuladoConvite';
 import type { MateriaId } from '../dados/tipos';
 import { descreveFiltro, regiaoDaProva, regiaoDaQuestao, regioesDoFiltro, type FiltroRegiao } from '../logica/regiao';
 
@@ -129,8 +129,9 @@ function ConviteProvas({ grupos, feitos, andamentos }: { grupos: [string, Indice
   const [recemAberto, setRecemAberto] = useState<{ escola: string; foco: number } | null>(null);
   const n = grupos.length;
   useEffect(() => {
-    if (n < 2 || sobre || foco || mexeu) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || window.matchMedia?.('(hover: none)').matches) return;
+    const menosMovimento = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const toque = !!window.matchMedia?.('(hover: none)').matches;
+    if (!rodizioAtivo({ n, sobre, foco, mexeu, toque, menosMovimento })) return;
     const t = window.setInterval(() => setI((x) => (x + 1) % n), TROCA_CONVITE_MS);
     return () => window.clearInterval(t);
   }, [n, sobre, foco, mexeu]);
@@ -195,7 +196,8 @@ function ConviteProvas({ grupos, feitos, andamentos }: { grupos: [string, Indice
                   </fieldset>
                 ) : (
                   // prova sem dias: um quadro só, sem escolha, com a fase (é ela que o I, II... do título resume) e o
-                  // tempo que o simulado vai dar de verdade (questões no ar x tempo oficial por questão)
+                  // tempo que o simulado vai dar de verdade (regra em tempoTotalDaProva: a duração oficial com a prova completa,
+                  // senão questões no ar x tempo oficial por questão)
                   <div className="sm3-partes">
                     <p className="sm3-parte fixa">
                       <b>{c.ed.fase.trim() || 'Prova inteira'}</b>
@@ -361,7 +363,9 @@ export function Simulados() {
                         // feito: a prova inteira ou um dos dias do ENEM (regra em logica/simuladoConvite)
                         const sit = situacaoDaProva(ed, feitos);
                         const feito = sit.estado === 'nova' ? null : sit;
-                        const det = `${plural(ed.questoes, 'questão', 'questões')}${ed.duracao_horas ? ` · ${String(ed.duracao_horas).replace('.', ',')} h` : ''}`;
+                        // em tela larga, a duração é a mesma que o convite mostra (até 700px o texto fica como era)
+                        const det = larga ? `${plural(ed.questoes, 'questão', 'questões')} · ${duracaoDaProva(ed)}`
+                          : `${plural(ed.questoes, 'questão', 'questões')}${ed.duracao_horas ? ` · ${String(ed.duracao_horas).replace('.', ',')} h` : ''}`;
                         return (
                           <Link key={ed.id} role="listitem" to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className={'sm2-ano' + (feito ? ' feito' : '')}
                             title={feito ? `${ed.titulo} · feito: ${feito.acertos} de ${feito.total}` : `${ed.titulo} · ${det}`} aria-label={`${ed.titulo}, ${det}${feito ? `, feito: ${feito.acertos} de ${feito.total}` : ''}`}>
