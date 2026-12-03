@@ -40,6 +40,20 @@ function textoBusca(x: IndiceProva): string {
   return semAcento([x.escola, x.titulo, x.ano, x.fase, x.banca, c?.instituicao, c?.sigla, c?.prova, c?.cidade, c?.uf].filter(Boolean).join(' '));
 }
 
+/** Ano com mais de uma prova (dono, 03/12/2026): no lugar do nome da fase, I, II, III... A ordem vem do número que a
+ *  fase traz ("2026/1", "2º semestre"), de Verão (I) e Inverno (II), ou, sem isso, da ordem alfabética da fase. */
+const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+function ordemFase(ed: IndiceProva): number {
+  const f = semAcento(ed.fase.replace(ed.ano, ''));
+  const n = /(\d+)/.exec(f);
+  return n ? Number(n[1]) : f.includes('verao') ? 1 : f.includes('inverno') ? 2 : 50;
+}
+/** provas de uma instituição: ano mais novo primeiro; no mesmo ano, I antes de II; devolve o romano de cada uma */
+function comRomanos(l: IndiceProva[]): { ed: IndiceProva; romano: string | null }[] {
+  const ord = [...l].sort((a, b) => b.ano.localeCompare(a.ano) || ordemFase(a) - ordemFase(b) || a.fase.localeCompare(b.fase));
+  return ord.map((ed) => { const doAno = ord.filter((x) => x.ano === ed.ano); return { ed, romano: doAno.length > 1 ? ROMANOS[doAno.indexOf(ed)] || String(doAno.indexOf(ed) + 1) : null }; });
+}
+
 /** As provas do aluno num quadro só, em tinta (dono, 03/12/2026): com mais de uma, o quadro passa de uma para a outra a
  *  cada 5 s ("suas provas"), com bolinhas para escolher; para ao passar o mouse, ao focar e para quem prefere menos
  *  movimento. Com uma só, fica parado ("sua prova"). */
@@ -58,7 +72,6 @@ function DestaqueProvas({ grupos, feitos }: { grupos: [string, IndiceProva[]][];
     <section className="sm2-card minha" aria-label={n > 1 ? 'Suas provas' : 'Sua prova'} aria-roledescription={n > 1 ? 'carrossel' : undefined}
       onMouseEnter={() => setParado(true)} onMouseLeave={() => setParado(false)} onFocus={() => setParado(true)} onBlur={() => setParado(false)}>
       <div className="sm2-lado">
-        <span className="sm2-selo">{n > 1 ? 'suas provas' : 'sua prova'}</span>
         {n > 1 && <span className="sm2-pontos" role="group" aria-label="Escolher a prova">
           {grupos.map(([g], k) => <button key={g} type="button" aria-label={g} aria-pressed={k === atual} onClick={() => setI(k)} />)}
         </span>}
@@ -68,19 +81,18 @@ function DestaqueProvas({ grupos, feitos }: { grupos: [string, IndiceProva[]][];
       <div className="sm2-pilha">
         {grupos.map(([escola, l], k) => {
           const cat = provaPorId(l[0].catalogoId);
-          const rep = (ano: string) => l.filter((x) => x.ano === ano).length > 1;
           const vez = k === atual;
           return (
             <div key={escola} className={'sm2-vez' + (vez ? ' on' : '')} aria-hidden={!vez}>
               <div className="sm2-nome"><h2>{escola}</h2>{cat && cat.instituicao !== escola && <small>{cat.instituicao}</small>}</div>
               <div className="sm2-anos" role="list">
-                {l.map((ed) => {
+                {comRomanos(l).map(({ ed, romano }) => {
                   const feito = feitos.find((x) => x.sid === 'prova:' + ed.id || x.sid.startsWith('prova:' + ed.id + ':'));
                   const det = `${plural(ed.questoes, 'questão', 'questões')}${ed.duracao_horas ? ` · ${String(ed.duracao_horas).replace('.', ',')} h` : ''}`;
                   return (
                     <Link key={ed.id} role="listitem" tabIndex={vez ? undefined : -1} to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className={'sm2-ano' + (feito ? ' feito' : '')}
                       title={feito ? `${ed.titulo} · feito: ${feito.acertos} de ${feito.total}` : `${ed.titulo} · ${det}`} aria-label={`${ed.titulo}, ${det}${feito ? `, feito: ${feito.acertos} de ${feito.total}` : ''}`}>
-                      {rep(ed.ano) && ed.fase.includes(ed.ano) ? <b className="num">{ed.fase}</b> : <><b className="num">{ed.ano}</b>{rep(ed.ano) && <small>{ed.fase}</small>}</>}
+                      <b className="num">{ed.ano}</b>{romano && <small>{romano}</small>}
                       {feito && <i className="num">{Math.round((feito.acertos / feito.total) * 100)}%</i>}
                     </Link>
                   );
@@ -135,7 +147,6 @@ export function Simulados() {
   // provas-alvo primeiro, depois o ENEM, depois em ordem alfabética
   const peso = (escola: string, l: typeof lista) => (alvo.has(l[0].catalogoId) ? 0 : escola === 'ENEM' ? 1 : 2);
   const ordemGrupos = [...grupos.entries()].sort((a, b) => peso(a[0], a[1]) - peso(b[0], b[1]) || a[0].localeCompare(b[0]));
-  const anoRepetido = (l: typeof lista, ano: string) => l.filter((x) => x.ano === ano).length > 1;
   // as provas do aluno ficam no quadro de cima (uma por vez); a grade mostra as outras. Com busca, a grade mostra tudo
   const gruposAlvo = new Map<string, IndiceProva[]>();
   for (const ed of daAlvo) { const l = gruposAlvo.get(ed.escola) || []; l.push(ed); gruposAlvo.set(ed.escola, l); }
@@ -196,15 +207,14 @@ export function Simulados() {
                       {cat && <Link className="sm2-sobre" to={`/provas/${cat.id}`} aria-label={`Sobre a prova ${escola}`} title="Sobre a prova"><Icone nome="direita" tam={18} /></Link>}
                     </div>
                     <div className="sm2-anos" role="list">
-                      {l.map((ed) => {
+                      {comRomanos(l).map(({ ed, romano }) => {
                         // feito: a prova inteira ou um dos dias (ENEM por dia), o mais recente
                         const feito = feitos.find((x) => x.sid === 'prova:' + ed.id || x.sid.startsWith('prova:' + ed.id + ':'));
                         const det = `${plural(ed.questoes, 'questão', 'questões')}${ed.duracao_horas ? ` · ${String(ed.duracao_horas).replace('.', ',')} h` : ''}`;
                         return (
                           <Link key={ed.id} role="listitem" to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className={'sm2-ano' + (feito ? ' feito' : '')}
                             title={feito ? `${ed.titulo} · feito: ${feito.acertos} de ${feito.total}` : `${ed.titulo} · ${det}`} aria-label={`${ed.titulo}, ${det}${feito ? `, feito: ${feito.acertos} de ${feito.total}` : ''}`}>
-                            {/* fase que já traz o ano ("2026/1", "Medicina 2026/1") não repete o ano ao lado */}
-                            {anoRepetido(l, ed.ano) && ed.fase.includes(ed.ano) ? <b className="num">{ed.fase}</b> : <><b className="num">{ed.ano}</b>{anoRepetido(l, ed.ano) && <small>{ed.fase}</small>}</>}
+                            <b className="num">{ed.ano}</b>{romano && <small>{romano}</small>}
                             {feito && <i className="num">{Math.round((feito.acertos / feito.total) * 100)}%</i>}
                           </Link>
                         );
