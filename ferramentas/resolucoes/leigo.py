@@ -147,6 +147,11 @@ def troca_rotulos(t, troca, rotulo):
     t = re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+(' + _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')*)',
                lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
     if rotulo:
+        # SR-2 (03/12): mesmo com rótulo de figura no enunciado ("figura B"), uma lista de eliminação com duas ou mais
+        # linhas/frases "A: ...", "B e C: ..." entrega as letras das alternativas; essas viram símbolo.
+        cab = re.compile(r'(^|\n|[.;]\s+)(' + _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')*)(?=\s*:)')
+        if len(cab.findall(t)) >= 2:
+            t = cab.sub(lambda m: m.group(1) + troca(m.group(2)), t)
         return t
     t = _sub_fora_gene(_LISTA, lambda m: troca(m.group(0)), t)
     t = re.sub(r'(^|\|\s*|;\s*|\n)([A-E])(?=\s*:)', lambda m: m.group(1) + troca(m.group(2)), t)
