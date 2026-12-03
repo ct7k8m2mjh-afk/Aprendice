@@ -67,7 +67,7 @@ Grave `<lote>.aluno.saida.json`: `{"<id>": {"acertou": true, "refez": "sim|não"
 problemas em Z`.
 
 ## CORRETOR (as mãos da sessão; não confere o próprio trabalho)
-**Quadro (03/12):** o motor acrescenta à animação toda linha do `quadro` que não casa com uma conta dos passos. Ao mudar uma `conta`, alinhe o `quadro` daquela questão no mesmo patch (chave `quadro` com a lista inteira): cada linha repete uma conta dos passos (para levar a nota) ou sai. Depois do `aplica`, a sessão roda `cd app && npx vite-node ../ferramentas/super-revisao/quadro-sobra.ts`.
+**Quadro (03/12):** o motor acrescenta à animação toda linha do `quadro` que não casa com uma conta dos passos. Ao mudar uma `conta`, alinhe o `quadro` daquela questão no mesmo patch (chave `quadro` com a lista inteira): cada linha repete uma conta dos passos (para levar a nota) ou sai. A conta nunca termina em "→ alternativa X": termina no valor, e a letra vai para o porque. Depois do `aplica`, a sessão roda `cd app && npx vite-node ../ferramentas/super-revisao/quadro-sobra.ts`.
 Leia `.claude/skills/resolucao-exercicios/SKILL.md`, o guia da matéria, `<lote>.professor.json`,
 `<lote>.professor.saida.json` e `<lote>.aluno.saida.json` (e `.aluno.etapa1.json`).
 1. Para cada problema apontado (professor) e cada falha do aluno (não refez, "Por que eu errei" não explicou, confuso):

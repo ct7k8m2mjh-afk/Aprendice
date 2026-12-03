@@ -132,6 +132,8 @@ Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na vers
   erradas (às vezes não há caminho plausível), mas cada uma precisa dizer o engano que chega perto. Plano: correção em
   massa por conteúdo (corretor reescreve com o raciocínio; professor novo confere amostra de 10), depois de fechar M04.
 
+- **"→ alternativa X" no fim da conta** (achado dos professores novos em M05.2, 03/12): a seta ali não é transformação e a letra da alternativa entra na animação. Em todo o banco (todas as matérias) há 2 646 passos assim, um por questão. Na SR-1 passou a ser corrigido nos lotes novos (a conta termina no valor; a letra vai para o porque). Proposta: troca em massa pela coordenação (tirar " → alternativa X" da conta e pôr "Alternativa X." no porque quando ele não a cita).
+
 ## Tela M03.2–M04.2 (P3c20b144, Pf487aaeb, P707dd352, P4a797269, P2ea2843, f1019154, P2d3ccf64)
 
 As 7 questões em 390 e 1280 px, claro e escuro, animação até o fim: sem erro no console, sem rolagem lateral, sem
