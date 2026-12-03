@@ -15,18 +15,20 @@ por conteúdo.
 Programa em toda a matéria (03/12): 2.687 questões, 87 com aviso: seta-corresponde 88, campo-oculto 7, erradas 3,
 conta 1 (corrigidos lote a lote).
 
-CONTINUAR DE: G01.4 (lote 1 no corretor, lote 2 no professor, falta lote 3 de 5); G01.1 a G01.3 feitos; crítico de tela de G01.3 a fazer.
+CONTINUAR DE: G01.5 (lote único no leigo/corretor) e G01.6 (lote 1 no professor); G01.1 a G01.4 feitos; críticos de tela feitos até G01.3.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/falta/confuso | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
 |---|---|---|---|---|---|---|
 | G01.1 | 48 | 4 | 165 | 0/30/74 | — | 19 / 20 (+9 leigo-limite por dado de atlas) |
 | G01.2 | 41 | 3 | 127 (+15 ponto de milhar) | 3/39/95 | — | 28 / 12 (+1 leigo-limite: P3a2ed006) |
-| G01.3 | 35 | 3 | 97 | 1/43/70 | — | 18 / 17 |
+| G01.3 | 35 | 3 | 100 | 1/43/70 | — | 18 / 17 |
+| G01.4 | 35 | 3 | 93 | 2/22/35 | — | 26 / 8 (+1 leigo-limite: P2132b9f0, máscara do teste) |
 
 ## Gabaritos para a coordenação
 
 ## Texto da questão para a coordenação (DADO)
+- G01.4: P1e1d1033 (Fuvest 2021 q14: texto é lixo de OCR, sem alternativas); P3b234e43 ("Questão 36" colado no fim da E); P75210926 ("gran- des" na B).
 - P5164f742 (G01.3, URCA): "Bras´ılia" e hífens do PDF; Pf6a0fc35 (G01.3, UEMG): alternativa D com o texto do mapa colado ("Berlim Rio de Janeiro São Paulo Nova").
 - P63bf1f6d (G01.1): alternativa E com o texto da rosa dos ventos colado ("N NE ENE ... NNW = North-northwest"); o certo é só "Sudoeste e Sul-sudoeste."
 - Pb6a86179 e Pf4285800 (G01.1): alternativas sem campo próprio (só dentro do texto da prova) e comando com uma palavra por linha.
