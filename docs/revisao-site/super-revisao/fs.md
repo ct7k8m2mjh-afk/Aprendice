@@ -26,10 +26,17 @@ CONTINUAR DE: módulo L02 — L02.1, L02.2, L02.3 gravados (leigo t2 em andament
 | L01.6 | 6 | 18 | 1 erro de conceito (P44390873: tarefa da ética chamada de sociologia) | 5/6 (2ª ok) | por módulo |
 
 ## Gabaritos para a coordenação (anular / errata)
+- P2802a900 (UEG 2025/1, L02.6, ética helenística): gabarito oficial D mantido (coordenação, 03/12). Dois professores
+  às cegas marcam D com certeza média; a E ("viver em harmonia com a natureza", tese estoica) também é característica
+  da ética helenística. Gabarito definitivo não localizado (ns.ueg.br bloqueado nesta rede). Levar ao dono.
 
 ## Dados da prova para a coordenação (print/enunciado)
 - P02fca86d (ENEM 2022): transcrição ilegível e lixo no fim da alternativa E. Pf9e91a39 (travessão perdido), Pdaefa4eb,
   Pede1bf5e, P8495123d, P12cf9dd9, P8d929123 ("Questão 25" colado): hifens e quebras de linha do PDF (aluno vê o print).
+- Depois do conserto de acentos (d41df4d3e, 03/12): P8495123d e P12cf9dd9 ficaram boas; ainda com defeito: P02fca86d
+  (fonte embaralhada, texto ilegível), Pf9e91a39 e Pede1bf5e (hífen de quebra de linha "pro-/blema",
+  "interpreta-/ção"), Pdaefa4eb (texto justificado, uma palavra por linha), P8d929123 ("Questão 25" colado e uma
+  palavra por linha).
 - Ferramenta `sr3.py leigo`: escondia o "C" de "a.C." como se fosse letra; consertado em 03/12 (a.C./d.C. preservados).
 
 ## Leigo sem acerto pleno após 3 tentativas (avisado à coordenação)
