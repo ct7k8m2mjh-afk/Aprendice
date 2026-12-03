@@ -28,7 +28,7 @@
 .q-barq .g { width: 20px; height: 20px; flex: none; display: grid; place-items: center; color: var(--t); }
 .q-barq .g .ic { width: 20px; height: 20px; }
 .q-barq .n { flex: none; font-weight: 600; font-size: 16px; }
-.q-barq .n::after { content: ' ·'; color: var(--fraco); font-weight: 500; }
+.q-barq .n::after { content: '\00a0·'; color: var(--fraco); font-weight: 500; } /* espaço sem quebra: o ponto nunca fica sozinho na linha de baixo (1280 px, "Português ·"; 03/12/2026) */
 .q-barq .t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--lapis); font-weight: 500; font-size: 15px; }
 .q-barq .t b { color: var(--tinta); font-weight: 600; }
 /* computador: o rótulo ("Treino geral · 1 de 15") nunca é cortado; quando falta espaço, o nome da matéria quebra em
@@ -846,3 +846,19 @@
 .sm2-lado { align-items: center; }
 .sm2-pontos { padding-top: 0; }
 .sm2-vez { padding-right: 120px; } .sm2-vez .sm2-anos { margin-right: -120px; }
+/* topo da questão (03/12/2026): o contador "15 de 98" nunca se parte entre duas linhas, em nenhuma largura */
+.q-barq .t-cont { white-space: nowrap; }
+/* topo da questão no celular (03/12/2026): "Intermediário · 15 de 44" ficava partido em duas linhas. O texto vem em partes
+   (telas/Questao.tsx): nível e contador formam um bloco só, que fica ao lado do fim do nome quando cabe e, quando não
+   cabe, desce inteiro para a linha de baixo (só numa tela muito estreita o contador desce sozinho, nunca partido). O nome
+   continua com as mesmas até três linhas de antes. No computador nada muda (só até 700 px). */
+@media (max-width: 700px) {
+  .q-barq .t-partes .t-meta { display: inline-flex; flex-wrap: wrap; column-gap: .25em; max-width: 100%; vertical-align: baseline; }
+  .q-barq .t-partes .t-nivel, .q-barq .t-partes .t-cont { white-space: nowrap; }
+  /* não coube em três linhas (celular estreito com nome longo; medido em TopoTexto): o nome fica com duas linhas (ou uma)
+     e reticências, e nível e contador vêm inteiros embaixo */
+  .q-barq .t.t-partes[data-aperto] { display: flex; flex-direction: column; align-items: flex-start; -webkit-line-clamp: unset; line-clamp: none; }
+  .q-barq .t-partes[data-aperto] .t-nome { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; max-width: 100%; }
+  .q-barq .t-partes[data-aperto='1'] .t-nome { -webkit-line-clamp: 1; line-clamp: 1; }
+  .q-barq .t-partes[data-aperto] .t-sep { display: none; }
+}

@@ -1,6 +1,6 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
-import { CATALOGO, PROVAS_EM_PREPARO, provaPorId } from '../dados/provas';
+import { CATALOGO, provaPorId } from '../dados/provas';
 import { useIndiceProvas, type IndiceProva } from '../dados/provasCompletas';
 import { atualiza, useEstado } from '../estado/loja';
 import { chaveAndamento, emAndamento, retomaSimulado } from '../logica/simuladosAndamento';
@@ -224,9 +224,9 @@ export function Simulados() {
               <p>Verifique sua conexão e recarregue a página.</p>
             </div>
           )}
-          {/* "Em preparação" virou uma linha discreta no pé (dono, 03/12/2026) */}
+          {/* "Em preparação" saiu (dono, 03/12/2026: "esta info não precisa"); fica só o link para todas as faculdades */}
           <p className="sm2-pe">
-            <span>Em preparação: {PROVAS_EM_PREPARO.map((p, i) => <span key={p.titulo}>{i > 0 && ' · '}<Link to={`/provas/${p.catalogoId}`} title={p.motivo}>{provaPorId(p.catalogoId)?.sigla || p.titulo.split(' ')[0]}</Link></span>)}</span>
+            <span />
             <Link to="/provas">Todas as {CATALOGO.length} faculdades</Link>
           </p>
         </>

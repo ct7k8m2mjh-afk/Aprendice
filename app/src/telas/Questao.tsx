@@ -217,7 +217,7 @@ export function QuestaoTela() {
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
           <span className="n">{ctx === 'revisao' ? 'Revisão' : nomeMat}</span>
-          <span className="t num"><b>{cap(mod?.nome || sub?.nome || '')}</b>{nv ? ` · ${nomeNivel(nv)}` : ctx !== 'revisao' ? ` · ${nomeNivel(nivelDe(q.dif))}` : ''} · <b>{pos + 1}</b> de {fila.length}</span>
+          <TopoTexto nome={cap(mod?.nome || sub?.nome || '')} nivel={nv ? nomeNivel(nv) : ctx !== 'revisao' ? nomeNivel(nivelDe(q.dif)) : ''} n={pos + 1} de={fila.length} />
           <span className="p" aria-hidden><i style={{ width: `${fila.length ? ((pos + 1) / fila.length) * 100 : 0}%` }} /></span>
         </div>
         <span className="q-ajuda" role="img" tabIndex={0} title={TECLAS} aria-label={TECLAS}><Icone nome="teclado" /></span>
@@ -310,6 +310,41 @@ export function QuestaoTela() {
   );
 }
 
+/** Texto do topo da questão: "conteúdo · nível · 15 de 44", em partes (03/12/2026). No computador corre como um texto só;
+ *  o ponto fica sempre junto do nome e o contador nunca se parte. No celular (estilo/sistema.css, até 700 px) nível e
+ *  contador formam um bloco que fica ao lado do fim do nome quando cabe e desce inteiro quando não cabe; se nem assim o
+ *  texto couber nas três linhas da barra (celular estreito, nome longo), o nome ganha reticências (`data-aperto`: duas
+ *  linhas, depois uma), nunca o número. */
+function TopoTexto({ nome, nivel, n, de }: { nome: string; nivel: string; n?: number; de: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const cel = matchMedia('(max-width: 700px)');
+    const mede = () => {
+      el.removeAttribute('data-aperto');
+      if (!cel.matches) return;
+      const lh = parseFloat(getComputedStyle(el).lineHeight) || 16;
+      const sobra = () => el.scrollHeight > el.clientHeight + 1 || el.getBoundingClientRect().height > 3 * lh + 1;
+      for (const v of ['2', '1']) { if (!sobra()) break; el.setAttribute('data-aperto', v); }
+    };
+    mede();
+    const ro = new ResizeObserver(mede);
+    if (el.parentElement) ro.observe(el.parentElement);
+    cel.addEventListener('change', mede);
+    document.fonts?.ready.then(mede);
+    return () => { ro.disconnect(); cel.removeEventListener('change', mede); };
+  }, [nome, nivel, n, de]);
+  return (
+    <span ref={ref} className="t num t-partes">
+      <b className="t-nome">{nome}</b><span className="t-sep">{'\u00a0·'}</span>{' '}
+      <span className="t-meta">
+        {n != null ? <>{nivel && <span className="t-nivel">{nivel}{'\u00a0· '}</span>}<span className="t-cont"><b>{n}</b> de {de}</span></> : <span className="t-nivel">{nivel}</span>}
+      </span>
+    </span>
+  );
+}
+
 /** Questão indisponível (decisão do dono, 19/11/2026): a banca do Aprendice acha o gabarito oficial errado e a banca da
  *  prova não publicou errata. Mesma estrutura da questão normal (barra com o lugar na lista do conteúdo, etiqueta de nível,
  *  marcador, cartão com o pé fixo, abas Teoria e Fonte, conteúdos relacionados); no lugar de "Sua resposta", o aviso
@@ -337,7 +372,7 @@ function QuestaoIndisponivel({ m, q, mc, mod, sub, ctx, aoVoltar, etq }: { m: Ma
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
           <span className="n">{nomeMat}</span>
-          <span className="t num"><b>{cap(mod?.nome || sub?.nome || '')}</b> · {nomeNivel(nivelDe(q.dif))}{pos >= 0 && <> · <b>{pos + 1}</b> de {lista.length}</>}</span>
+          <TopoTexto nome={cap(mod?.nome || sub?.nome || '')} nivel={nomeNivel(nivelDe(q.dif))} n={pos >= 0 ? pos + 1 : undefined} de={lista.length} />
           {pos >= 0 && <span className="p" aria-hidden><i style={{ width: `${((pos + 1) / lista.length) * 100}%` }} /></span>}
         </div>
         <BotaoTelaCheia />
