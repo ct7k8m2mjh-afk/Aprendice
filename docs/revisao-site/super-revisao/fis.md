@@ -22,6 +22,13 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 
 ## Para a coordenação
 
+- **Gabarito discutível — avaliar anulação** Pf32f80b2 (UPE 2021 SSA3 q72, F01.5, aniquilação elétron-pósitron; oficial E,
+  1,2 × 10⁻² Å): E só sai pondo toda a energia do par (2·m·c²) num único fóton, λ = h/(2·m·c) ≈ 0,0121 Å, o que fere a
+  conservação da quantidade de movimento (um par lento gera dois fótons). O correto, λ = h/(m·c) ≈ 0,0243 Å, não está
+  nas alternativas (a D, 2,4 × 10⁻¹ Å, é dez vezes isso). Dois professores, cada um sozinho, chegaram a isso (os dois
+  marcam E só pela leitura da banca). Gabarito oficial não reaberto (site da UPE bloqueado nesta sessão). A resolução
+  mantém E e explica a leitura da banca.
+
 - **Gabarito definitivo após recurso (informação)** P5c3428af (URCA 2026.1, F01.4, E = mc²): a CEV julgou procedente o
   recurso da questão 15 e mudou o gabarito para A (só a I correta). Dois professores, cada um sozinho, marcaram C (I e
   IV), lendo a IV ("c² indica o quanto de energia está associada a uma quantidade de massa") como correta. A leitura da
