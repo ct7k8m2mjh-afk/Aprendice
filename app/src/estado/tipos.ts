@@ -126,7 +126,7 @@ export interface SessaoMisto { it: { m: MateriaId; id: string }[]; i: number; re
 
 /** Sessão da tela Hoje ou do Escudo TRI (comando 24, fase 3): as questões do plano do dia, na ordem, de várias matérias.
  *  Mesmo formato do Treino geral (SessaoMisto) + de onde veio e o dia em que foi montada (no dia seguinte, refaz). */
-export interface SessaoHoje extends SessaoMisto { tipo: 'hoje' | 'escudo' | 'sortidas'; dia: number }
+export interface SessaoHoje extends SessaoMisto { tipo: 'hoje' | 'escudo'; dia: number }
 
 export interface Preferencias {
   tema: 'claro' | 'escuro' | 'sistema'; menuFechado: boolean; ultimaMateria: MateriaId | null;

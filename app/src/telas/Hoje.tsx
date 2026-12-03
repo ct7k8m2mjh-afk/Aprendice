@@ -200,11 +200,10 @@ export function SessaoHojeTela() {
   const e = useEstado();
   const nav = useNavigate();
   const ses = e.sessaoHoje;
-  const nomeSessao = (t?: SessaoHoje['tipo']) => (t === 'escudo' ? 'Escudo TRI' : t === 'sortidas' ? 'Questões sortidas' : 'Sessão de hoje');
-  useTitulo(nomeSessao(ses?.tipo));
+  useTitulo(ses?.tipo === 'escudo' ? 'Escudo TRI' : 'Sessão de hoje');
   if (!ses || !ses.it.length) return <Navigate to="/" replace />;
   if (!todas) return <div className="conteudo"><Carregando /></div>;
-  const rotulo = nomeSessao(ses.tipo);
+  const rotulo = ses.tipo === 'escudo' ? 'Escudo TRI' : 'Sessão de hoje';
   const avanca = (k: string, ok: boolean | null) => atualiza((x) => x.sessaoHoje
     ? { ...x, sessaoHoje: { ...x.sessaoHoje, i: x.sessaoHoje.i + 1, res: ok === null ? x.sessaoHoje.res : { ...x.sessaoHoje.res, [k]: ok ? 'a' : 'e' } } } : x);
 
@@ -223,7 +222,7 @@ function FimSessao({ ses, todas, aoVoltar }: { ses: SessaoHoje; todas: MateriaCa
   return (
     <div className="conteudo estreito">
       <div className="resultado-fl folha tm-fim">
-        <h1>{ses.tipo === 'escudo' ? 'Escudo TRI revisado' : ses.tipo === 'sortidas' ? 'Questões sortidas concluídas' : 'Sessão de hoje concluída'}</h1>
+        <h1>{ses.tipo === 'escudo' ? 'Escudo TRI revisado' : 'Sessão de hoje concluída'}</h1>
         <p className="miolo num">{ok} de {n} {n === 1 ? 'questão certa' : 'questões certas'}{r.length ? `, em ${plural(r.length, 'matéria', 'matérias')}` : ''}.</p>
         {r.length > 0 && <ul className="tm-mats">
           {r.map((x) => <li key={x.m} className={`m-${x.m}`}><i className="ponto" aria-hidden /><span>{nomeMateria(x.m)}</span><b className="num">{x.ok} de {x.n}</b></li>)}

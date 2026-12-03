@@ -9,7 +9,7 @@ import { Icone } from '../ui/Icone';
 import { agendaDe, DIA, diaDaData, diasEntre, iniDia, type Agenda } from '../logica/revisao';
 import { minutosDe, planoHoje, segPorQuestao, TEMPO_PADRAO } from '../logica/hoje';
 import { progressoEscada, questoesVencidas, atividadeRecente } from '../logica/estatisticas';
-import { desempenhoPeriodo, diasDeConstancia, questoesSortidas } from '../logica/inicio';
+import { desempenhoPeriodo, diasDeConstancia } from '../logica/inicio';
 import { MATERIAS_ATIVAS } from '../dados/materias';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { nomeProva } from '../ui/revisao/AgendaRevisao';
@@ -92,14 +92,6 @@ function ProvaEmDestaque({ todas, e }: { todas: MateriaCarregada[]; e: Estado })
   const plano = planoHoje(todas, e.materias, { provasAlvo: [id], conj: regiaoDoEstado(e).conj, ag: agendaDe(e, agora), agora, minutos: e.pref.minutosHoje || TEMPO_PADRAO });
   const temQuestoes = plano.pesos.provas.includes(id) && plano.sessao.length > 0;
   const treinar = () => { comeca('hoje', plano.sessao); nav('/hoje/sessao'); };
-  // questões sortidas de todas as matérias, na região do aluno (pedido do dono, 03/12/2026)
-  const sortidas = () => {
-    const conj = regiaoDoEstado(e).conj;
-    const listas = todas.map((mc) => ({ m: mc.id, ids: filtraRegiao([...mc.porSub.values()].flat(), conj).l.map((q) => q.id) }));
-    const it = questoesSortidas(listas, (m, qid) => !!e.materias[m]?.q[qid]?.tent.length, 20);
-    if (!it.length) return;
-    comeca('sortidas', it); nav('/hoje/sessao');
-  };
   const dias = data ? diasEntre(agora, data.dia) : null;
   const semanas = dias != null && dias > 21;
   return (
@@ -127,7 +119,6 @@ function ProvaEmDestaque({ todas, e }: { todas: MateriaCarregada[]; e: Estado })
               ? <button type="button" className="in2-btn p" onClick={treinar}>Treinar só {nome}</button>
               : <Link to={`/provas/${id}`} className="in2-btn p">Ver a prova</Link>}
             <Link to="/simulados" className="in2-btn s">Simulado</Link>
-            <button type="button" className="in2-btn s" onClick={sortidas}>Questões sortidas</button>
           </div>
         </div>
         <div className="in2-ing-b">
