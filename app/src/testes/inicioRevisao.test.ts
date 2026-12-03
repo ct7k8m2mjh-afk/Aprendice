@@ -1,23 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { sessaoDeHoje, tempoCurto } from '../telas/Inicio';
-import { minutosDe } from '../logica/hoje';
+import { metaDoDia, sessaoDeHoje, tempoCurto } from '../telas/Inicio';
 
 describe('Revisão de hoje do Início', () => {
-  it('fila de até 40 min fica inteira', () => {
-    expect(sessaoDeHoje(0, 180)).toBe(0);
-    expect(sessaoDeHoje(1, 180)).toBe(1);
-    expect(sessaoDeHoje(13, 180)).toBe(13); // 39 min
-    expect(sessaoDeHoje(40, 60)).toBe(40);
+  it('meta do dia = meta semanal do cadastro dividida por 7', () => {
+    expect(metaDoDia(70)).toBe(10);
+    expect(metaDoDia(150)).toBe(21);
+    expect(metaDoDia(300)).toBe(43);
+    expect(metaDoDia(50)).toBe(7);
+    expect(metaDoDia(undefined)).toBe(21);
   });
-  it('fila maior vira a sessão de 25 min pelo ritmo do aluno, nunca maior que a fila', () => {
-    expect(sessaoDeHoje(61, 150)).toBe(10);
-    expect(sessaoDeHoje(214, 180)).toBe(8);
-    expect(sessaoDeHoje(7, 360)).toBe(4); // 42 min de fila
-    for (const seg of [60, 150, 360]) for (const f of [0, 1, 20, 300]) {
-      const n = sessaoDeHoje(f, seg);
-      expect(n).toBeLessThanOrEqual(f);
-      expect(minutosDe(n, seg) <= 40 || n === 0).toBe(true);
-    }
+  it('para hoje: o que falta da meta do dia, nunca mais que a fila', () => {
+    expect(sessaoDeHoje(61, 70, 0)).toBe(10);
+    expect(sessaoDeHoje(61, 70, 4)).toBe(6);
+    expect(sessaoDeHoje(61, 70, 10)).toBe(0);
+    expect(sessaoDeHoje(61, 70, 25)).toBe(0);
+    expect(sessaoDeHoje(5, 150, 0)).toBe(5);
+    expect(sessaoDeHoje(0, 150, 0)).toBe(0);
   });
   it('tempo curto', () => {
     expect(tempoCurto(24)).toBe('cerca de 24 min');

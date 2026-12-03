@@ -8,9 +8,9 @@ import { EscolhaProvas } from './EscolhaProvas';
 import { Icone } from '../ui/Icone';
 import { DataProvaNoLugar } from '../ui/DataProvaNoLugar';
 import { agendaDe, DIA, diaDaData, diasEntre, emNDias, filaDe, iniDia, type Agenda } from '../logica/revisao';
-import { minutosDe, segPorQuestao, TEMPOS, TEMPO_PADRAO } from '../logica/hoje';
+import { minutosDe, segPorQuestao } from '../logica/hoje';
 import { useIndiceProvas } from '../dados/provasCompletas';
-import { filaRetirada, progressoEscada, questoesVencidas, atividadeRecente } from '../logica/estatisticas';
+import { filaRetirada, progressoEscada, questoesVencidas, atividadeRecente, semana } from '../logica/estatisticas';
 import { desempenhoPeriodo, diasDeConstancia } from '../logica/inicio';
 import { MATERIAS_ATIVAS } from '../dados/materias';
 import { Carregando, plural, useTitulo } from '../ui/comum';
@@ -169,11 +169,13 @@ export function tempoCurto(min: number): string {
   return `cerca de ${h} h${m ? ` ${String(m).padStart(2, '0')}` : ''}`;
 }
 
-/** A parte da fila que cabe num dia. Fila de até 40 min (a maior sessão do site): inteira. Acima disso, a sessão
- *  padrão de 25 min pelo ritmo do próprio aluno (logica/hoje.ts); o resto continua na fila para os dias seguintes. */
-export function sessaoDeHoje(fila: number, seg: number): number {
-  if (minutosDe(fila, seg) <= TEMPOS[TEMPOS.length - 1]) return fila;
-  return Math.max(1, Math.min(fila, Math.floor((TEMPO_PADRAO * 60) / seg)));
+/** Questões por dia que o aluno prometeu: a meta semanal do cadastro (perfil.meta, trocável no Perfil) dividida pelos
+ *  7 dias da semana, como o próprio cadastro diz ("70: 10 por dia"). Dono, 03/12/2026. */
+export function metaDoDia(metaSemanal: number | undefined): number { return Math.max(1, Math.round((metaSemanal || 150) / 7)); }
+
+/** Revisões de hoje: o que falta da meta do dia (meta do dia menos o que já respondeu hoje), nunca mais que a fila. */
+export function sessaoDeHoje(fila: number, metaSemanal: number | undefined, feitasHoje: number): number {
+  return Math.min(fila, Math.max(0, metaDoDia(metaSemanal) - feitasHoje));
 }
 
 /** Revisão de hoje: o número grande é o que "Revisar agora" abre; ao lado, os próximos 7 dias com o número de cada um. */
@@ -183,7 +185,8 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
   const sem = semanaDeRevisao(todas, e, agora, ag);
   const fila = sem[0].n;
   const seg = segPorQuestao(e.materias);
-  const n = sessaoDeHoje(fila, seg);
+  const n = sessaoDeHoje(fila, e.perfil?.meta, semana(e, agora).hoje);
+  const cumpriu = n === 0 && fila > 0; // a meta do dia já foi feita e ainda há fila
   const max = Math.max(1, ...sem.map((x) => x.n));
   // com sessão menor que a fila, a 1ª coluna é a fila inteira (o "hoje" é o número grande)
   const nomeDia = (x: { dia: number }, k: number) => (k === 0 ? (n < fila ? 'Fila' : 'Hoje') : SEMANA[new Date(x.dia).getDay()]);
@@ -193,11 +196,11 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
         <b className="num">{n.toLocaleString('pt-BR')}</b>
         <span>
           <strong>{n < fila ? (n === 1 ? 'questão para hoje' : 'questões para hoje') : n === 1 ? 'questão para revisar' : 'questões para revisar'}</strong>
-          {n ? tempoCurto(minutosDe(n, seg)) : 'tudo em dia'}
+          {cumpriu ? 'meta de hoje feita' : n ? tempoCurto(minutosDe(n, seg)) : 'tudo em dia'}
           {n < fila && <small>de {fila.toLocaleString('pt-BR')} na fila</small>}
         </span>
       </div>
-      <Link to={n ? (n < fila ? `/revisao?seguir=&n=${n}` : '/revisao?seguir=') : '/revisao'} className="in2-rev-btn">{n ? 'Revisar agora' : 'Ver a revisão'}</Link>
+      <Link to={n ? (n < fila ? `/revisao?seguir=&n=${n}` : '/revisao?seguir=') : cumpriu ? '/revisao?seguir=' : '/revisao'} className="in2-rev-btn">{n ? 'Revisar agora' : cumpriu ? 'Revisar mais' : 'Ver a revisão'}</Link>
       <ul className="in2-rev-sem" aria-label="Revisões dos próximos 7 dias">
         {sem.map((x, k) => (
           <li key={x.dia} className={x.n ? 'tem' : undefined}>
