@@ -700,3 +700,66 @@
 .sc-parte .sc-p-dia { font-size: 13px; font-weight: 600; color: var(--lapis); letter-spacing: .02em; text-transform: uppercase; margin-bottom: 2px; }
 .sc-parte .opcao small { margin-top: 4px; }
 @media (max-width: 860px) { .sc-parte { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== Simulados com cara própria (dono, 03/12/2026) =====
+   Topo numa linha (busca + de quem são as provas); cada instituição num cartão com os anos em botões, um clique abre
+   o simulado; as provas do aluno em tinta, como o ingresso do Início; "Em preparação" numa linha no pé. */
+.sm2-topo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 4px 0 22px; }
+.sm2-busca { flex: 1 1 320px; height: 48px; }
+.sm2-seg { display: inline-flex; padding: 4px; border-radius: 14px; background: color-mix(in srgb, var(--tinta) 7%, transparent); flex: none; }
+.sm2-seg button { border: 0; background: none; height: 40px; padding: 0 16px; border-radius: 10px; font: 600 15px var(--fonte); color: var(--lapis); cursor: pointer; white-space: nowrap; }
+.sm2-seg button[aria-pressed='true'] { background: var(--folha); color: var(--tinta); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+.sm2-seg button:focus-visible { outline: 3px solid var(--marca-lima); outline-offset: 1px; }
+.sm2-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(430px, 100%), 1fr)); gap: 16px; align-items: start; }
+.sm2-card { display: grid; gap: 16px; padding: 20px 22px 22px; border-radius: 20px; background: var(--folha); border: 1px solid var(--linha); box-shadow: var(--sombra-folha); min-width: 0; }
+.sm2-cab { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.sm2-nome { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.sm2-card .sm2-nome h2 { margin: 0; padding: 0; font: 800 26px/1.1 var(--titulo); letter-spacing: -.025em; color: var(--tinta); }
+.sm2-nome small { font-size: 13.5px; color: var(--lapis); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sm2-selo { flex: none; font: 700 11.5px/1 var(--fonte); letter-spacing: .12em; text-transform: uppercase; color: var(--marca-lima); padding-top: 8px; }
+.sm2-sobre { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--lapis); }
+.sm2-sobre:hover { background: color-mix(in srgb, var(--tinta) 8%, transparent); color: var(--tinta); }
+.sm2-anos { display: flex; flex-wrap: wrap; gap: 8px; }
+.sm2-ano { display: inline-flex; align-items: baseline; gap: 6px; min-height: 44px; padding: 11px 16px; border-radius: 12px; border: 1.5px solid var(--borda2, var(--linha)); color: var(--tinta);
+  text-decoration: none; transition: background .15s, color .15s, border-color .15s; }
+.sm2-ano b { font: 700 17px/1 var(--titulo); letter-spacing: -.01em; }
+.sm2-ano small { font-size: 12px; font-weight: 600; color: var(--lapis); }
+.sm2-ano i { font-style: normal; font-size: 12px; font-weight: 700; color: #3d7a1a; }
+[data-theme='dark'] .sm2-ano i { color: #a9d46a; }
+.sm2-ano.feito { border-color: color-mix(in srgb, #3d7a1a 55%, var(--linha)); }
+.sm2-ano:hover { background: var(--marca); border-color: var(--marca); color: #FCFAF5; }
+.sm2-ano:hover small, .sm2-ano:hover i { color: inherit; }
+[data-theme='dark'] .sm2-ano:hover { background: #E9E3D8; border-color: #E9E3D8; color: #2B2722; }
+.sm2-ano:focus-visible, .sm2-sobre:focus-visible { outline: 3px solid var(--marca-lima); outline-offset: 2px; }
+/* as provas do aluno: tinta com creme, anos que viram lima ao passar o mouse */
+.sm2-card.minha { background: #2B2722; border-color: #2B2722; grid-column: 1 / -1; padding: 26px 30px 28px; }
+.sm2-card.minha .sm2-nome h2 { color: #FCFAF5; font-size: 38px; }
+.sm2-card.minha .sm2-nome small, .sm2-card.minha .sm2-sobre { color: #CFC8BC; }
+.sm2-card.minha .sm2-sobre:hover { background: rgba(255, 255, 255, .1); color: #FCFAF5; }
+.sm2-card.minha .sm2-ano { color: #FCFAF5; border-color: rgba(255, 255, 255, .28); min-height: 50px; padding: 13px 20px; }
+.sm2-card.minha .sm2-ano b { font-size: 18px; }
+.sm2-card.minha .sm2-ano small { color: #CFC8BC; }
+.sm2-card.minha .sm2-ano i { color: var(--marca-lima); }
+.sm2-card.minha .sm2-ano.feito { border-color: color-mix(in srgb, var(--marca-lima) 70%, transparent); }
+.sm2-card.minha .sm2-ano:hover { background: var(--marca-lima); border-color: var(--marca-lima); color: #2B2722; }
+.sm2-pe { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin: 28px 2px 0; font-size: 14px; color: var(--fraco); }
+.sm2-pe a { color: var(--lapis); }
+
+/* Por conteúdo compacto: a região numa linha; temas em duas colunas, fechados */
+.sm2-regiao { margin: 14px 0 0; font-size: 14px; color: var(--lapis); }
+.sm2-regiao b { color: var(--tinta); font-weight: 600; }
+.sm2-temas { margin-top: 16px; columns: 2; column-gap: 14px; }
+.sm2-tema { break-inside: avoid; margin: 0 0 10px; border-radius: 14px; background: var(--folha); border: 1px solid var(--linha); overflow: hidden; }
+.sm2-tema.sel { border-color: color-mix(in srgb, var(--p) 55%, var(--linha)); }
+.sm2-tema-cab { display: flex; align-items: center; gap: 4px; padding-left: 16px; }
+.sm2-tema-cab input, .sm2-tema .sc-sub input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--p, var(--tinta)); }
+.sm2-tema-bt { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 14px 16px 14px 10px; border: 0; background: none; text-align: left; cursor: pointer; color: var(--tinta); font: inherit; }
+.sm2-tema-bt b { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.sm2-tema-bt span { font-size: 13px; color: var(--lapis); white-space: nowrap; }
+.sm2-tema.sel .sm2-tema-bt span { color: var(--t, var(--tinta)); font-weight: 700; }
+.sm2-tema-bt svg { flex: none; color: var(--lapis); }
+.sm2-tema-bt:focus-visible { outline: 3px solid var(--marca-lima); outline-offset: -3px; border-radius: 12px; }
+.sm2-tema .sc-sub { padding: 9px 16px; gap: 10px; }
+.sm2-tema .sc-sub-nome { font-size: 14.5px; font-weight: 500; }
+@media (max-width: 900px) { .sm2-temas { columns: 1; } .sm2-card.minha .sm2-nome h2 { font-size: 30px; } .sm2-card.minha { padding: 20px; } }
+.sm2-regiao button { border: 0; background: none; padding: 0; margin-left: 6px; font: 600 14px var(--fonte); color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
