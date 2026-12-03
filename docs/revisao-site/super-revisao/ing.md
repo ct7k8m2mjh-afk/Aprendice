@@ -18,7 +18,7 @@ Site local para conferir: o build de `app/public/conteudo/ing` foi baixado do si
 as resoluções corrigidas foram reconstruídas das fontes com a mesma regra do `converte.py` (`provas_fonte`); as
 demais 2.499 resoluções reconstruídas saíram idênticas ao site, o que confirma a regra.
 
-CONTINUAR DE: I01.3 parte 4 (próximas 30 do lote fraco); depois o resto do lote fraco de I01.3 (410), I01.4, I02.1, I03.2… (lista na seção "O lote fraco"); em I01.1 e I01.2, revisar a fundo as questões que não são do lote fraco
+CONTINUAR DE: I01.3 lote 11 em diante (fluxo novo, sessão SR-8, 03/12/2026: lotes `trabalho/ing-I01.3-<k>.*` montados com `ferramentas/resolucoes/sr3_fraco.py` — lote fraco primeiro; feitos e gravados: lotes 1–10; questões revistas por conteúdo em `ing-revisadas.json`); depois o resto de I01.3, I01.4, I02.1, I03.2… (lista na seção "O lote fraco"); em I01.1 e I01.2, revisar a fundo as questões que não são do lote fraco
 
 Conferência independente das 69 correções: 69 conferidas por um professor de Inglês em agente separado (23/11/2026), cada questão resolvida antes de ler a resolução, citações conferidas contra o texto e o print; 66 aprovadas sem mudança e 3 com ajuste pontual (P52c1bebc: “legalidade” → “legitimidade”; Pfafb4765: C e D falham em Maathai, e não “valem só para Pureza”, já que o texto de Phoebe também é de mãe defendendo a filha; P4f17b57a: nem todos os quadros do infográfico são de carreira). Nenhuma correção piorou a resolução anterior. Registro em `ing-achados.jsonl` (papel "professor-conferencia").
 
@@ -110,6 +110,8 @@ e repor a letra (a resolução não depende disso; não foi mexida).
 
 ## Gabaritos para a coordenação (anular / errata)
 - (nenhum para anular até aqui)
+- Pdbf84a9b (UNIRG 2023/2 q13, I01.3): o “rare” da D não está no texto (só a forma da vasculite de Kutcher é super-rara); D é a única que o texto não desmente. 3 tentativas do aluno leigo sem passar. Mantida; para decisão.
+- Alertas (oficial defensável, explicado na resolução): P0d27a44a (URCA 2025.2 q54), P93946146, Pd1089ddd (palavra impressa “regente”), P72be7ca0 (“one of the most frequent” × “as mais comuns”).
 - P0d4050fc (unirg-2022-1 q13, I01.3), para registro: D (“have knowledge of basic computer skills”) também tem apoio em
   “Must be Computer literate”. A oficial C é defensável: é o único item do anúncio escrito com should, o verbo do
   comando, e repete “Should be team players”. É polêmica de leitura, não erro de fato: não anular. A resolução explica
