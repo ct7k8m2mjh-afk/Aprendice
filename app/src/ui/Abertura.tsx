@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { LOGO } from './logo-path';
-import { TRACOS } from './abertura-tracos';
+import { LOGO, LOGO_GLIFOS } from './logo-path';
 
 /** Abertura do site (enviada pelo dono, 05/11/2026): "Aprendice" é escrito à mão no centro (~1,1 s, traço em velocidade
- *  constante), o traço vira o logotipo exato (fade cruzado de 220 ms) e o logotipo voa até o logo da tela
+ *  constante, letra por letra no contorno da Dancing Script do logo; letra refeita pelo dono em 03/12/2026), o traço vira o
+ *  logotipo exato (fade cruzado de 220 ms) e o logotipo voa até o logo da tela
  *  (elemento com data-logo-alvo: o da tela de login ou o do menu lateral). Sem alvo visível (tela estreita), some em fade.
  *  Um clique pula. Quem pede "reduzir movimento" no sistema não vê a abertura. Toca uma vez por carregamento do site. */
 export function Abertura() {
@@ -53,8 +53,8 @@ export function Abertura() {
     <div ref={ab} className={'abertura' + (naEntrada ? ' na-entrada' : '')} aria-hidden="true">
       <div ref={lg} className="ab-lg">
         <svg viewBox={`0 0 ${LOGO.W} ${LOGO.H}`} aria-hidden="true">
-          <g className="ab-tr" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-            {TRACOS.map(([w, d], i) => <path key={i} d={d} strokeWidth={Math.round(w * 0.36)} />)}
+          <g className="ab-tr" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={14}>
+            {LOGO_GLIFOS.map((d, i) => <path key={i} d={d} />)}
           </g>
           <path className="ab-ch" d={LOGO.d} fill="currentColor" opacity={0} />
         </svg>
