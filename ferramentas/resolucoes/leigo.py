@@ -138,7 +138,11 @@ _LISTA = _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')+'
 
 def rotulo_no_texto(e):
     """a questão usa letras como rótulo de figura (pontos A, B, C no mapa)? então só a forma "alternativa X" se esconde"""
-    return bool(re.search(r'(?<![A-Za-zÀ-ú0-9])[BCD](?![A-Za-zÀ-ú0-9])', str(e.get('texto_da_prova') or '')))
+    txt = str(e.get('texto_da_prova') or '')
+    if not re.search(r'(?<![A-Za-zÀ-ú0-9])[BCD](?![A-Za-zÀ-ú0-9])', txt):
+        return set()
+    # SR-2 (03/12): as letras que o enunciado usa como rótulo (paciente A, figura B...) não se escondem
+    return set(re.findall(r'(?<![A-Za-zÀ-ú0-9])([A-E])(?![A-Za-zÀ-ú0-9])', re.sub(r'(?m)^\s*[A-E][).]\s', '', txt))) or {'B'}
 
 
 def troca_rotulos(t, troca, rotulo):
@@ -147,6 +151,8 @@ def troca_rotulos(t, troca, rotulo):
     t = re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+(' + _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')*)',
                lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
     if rotulo:
+        troca0 = troca
+        troca = lambda x: re.sub(_LET, lambda k: k.group(0) if k.group(0) in rotulo else troca0(k.group(0)), x)
         # SR-2 (03/12): mesmo com rótulo de figura no enunciado ("figura B"), uma lista de eliminação com duas ou mais
         # linhas/frases "A: ...", "B e C: ..." entrega as letras das alternativas; essas viram símbolo.
         cab = re.compile(r'(^|\n|[.;]\s+)(' + _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')*)(?=\s*:)')
