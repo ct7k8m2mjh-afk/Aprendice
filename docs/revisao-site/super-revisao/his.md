@@ -15,12 +15,7 @@ segundo professor só com sinal de risco → corretor (`.correcoes.json`; `aplic
 (`.conferencia.json`) → `final` → `aplica` → `registra` → leigo novo nas que falharam (até 3 tentativas) → commit.
 Crítico de tela (`sonnet`) por conteúdo.
 
-CONTINUAR DE (03/12, 04:20 UTC; parada pelo limite de uso, volta 07:50 UTC): H01.4 — gravado até a 2ª tentativa
-do leigo; falta a 3ª tentativa do leigo (`sr3.py leigo his-H01.4-1 3` já montado: P39d662a6, P7a8224ed) e o crítico de tela.
-H01.5 (52) — lotes 1–2: professor, leigo e segundo professor (`his-H01.5-r2.professor2.json`, P500e9b93, P8e312166,
-P996b021b: gabaritos defensáveis) feitos → falta o CORRETOR; lotes 3–4: professor feito (Pbe77f8e3 com erro de fato
-em erradas.E; P8bc6ca9b e Pbe77f8e3 com letra oficial imprecisa) → falta o leigo 1 (`his-H01.5-{3,4}.leigo1-*` montados)
-e depois o corretor. H01.1 a H01.3 fechados.
+CONTINUAR DE: H01.6 (25 questões, 2 lotes: professor e leigo feitos; corretor em curso). H01.1 a H01.5 fechados.
 Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 
 ## Andamento por conteúdo
@@ -28,9 +23,16 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
 |---|---|---|---|---|---|---|---|
 | H01.1 | 54 | 4 | 75 em 42 questões (+ 8 nas tentativas 2 do leigo, + 2 da tela) | 6/27/12 (professor) | — (as 54 batem; 3 com segundo professor) | 34 / 18 (+1 sem acerto: P4c116c6c; +1 texto-base-d12: P98e5918b) | feito (abaixo) |
 | H01.3 | 31 | 3 | 55 em 28 questões | 1 erro de resolução (P75587b84, com segundo professor) + 6 DADO | P27384f69 (alternativa oficial imprecisa; coordenação) | 20 / 10 (+1 sem acerto: P27384f69; P5a07d52f e P761aa8ea refeitas por letra visível) | feito (abaixo) |
+| H01.4 | 6 | 1 | 23 em 6 questões | 2 DADO (URCA) | — (as 6 batem) | 1 / 4 (+1 sem acerto: P39d662a6) | feito (abaixo) |
+| H01.5 | 52 | 4 | 111 em 49 questões | 1 erro de fato (Pbe77f8e3: "1.700 anos" → cerca de 1.500) + 10 DADO | gabaritos discutíveis com alerta: P500e9b93, P8e312166, P996b021b, P8bc6ca9b, Pbe77f8e3 | 19 / 32 (+1 sem acerto: Pbe77f8e3) | feito (abaixo) |
 | H01.2 | 17 | 2 | 39 em 14 questões | 0 erro de resolução (2 DADO) | — (as 17 batem) | 13 / 4 (P1d1e1407 refeita: letra visível no arquivo do leigo) | feito (abaixo) |
 
 ## Gabaritos para a coordenação (anular / errata)
+- Gabaritos discutíveis de H01.5 (letra oficial mantida, com `alerta` explicando a ressalva e o critério da banca;
+  segundo professor confirmou a letra nas três primeiras): P500e9b93 (UECE: a 3ª só é falsa por chamar a Ápela de
+  "órgão mais importante"), P8e312166 (UDESC: III "vivência pública" das mulheres e "fóruns" da IV discutíveis),
+  P996b021b (UEL: III atribui à democracia a passagem do mito à filosofia, nascida antes em Mileto), P8bc6ca9b e
+  Pbe77f8e3 (letra oficial com imprecisão; vence por eliminação). Pbe77f8e3: aluno leigo sem acerto após 3 tentativas.
 - P27384f69 (UDESC 2025.1 q79, H01.3, gabarito A): a A afirma que entre os hebreus a escravidão era "apenas" de
   estrangeiros capturados em guerras e que a Lei Mosaica proibia escravizar hebreus; pela própria Lei Mosaica o hebreu
   podia servir até seis anos (Êxodo 21) e o estrangeiro podia ser comprado, não só capturado. A A só vence por
@@ -70,6 +72,11 @@ Rota da lista do conteúdo no site: `#/m/his/escada/<sub>`.
   questões (6 básicas, 5 intermediárias), mas o conteúdo tem 17 no banco (8 de nível 2–3, 9 de nível 4–5) e o cabeçalho
   da questão diz "de 17"; (2) ícone do bloco "Por que as outras estão erradas" aparece como glifo estranho ("┘");
   (3) print do mapa de P65a0e0b5 pequeno no celular (só com "Ampliar").
+- H01.4 e H01.5 (03/12): P7a8224ed, P39d662a6, P500e9b93, P54e7a65d, Pc5ff978c e listas H01.4/H01.5 em 390 e
+  1280 px, claro e escuro: 4 blocos certos, sem rolagem lateral, texto cortado nem erro no console. Achados novos de
+  tela: (1) tema escuro a 1280 px: item "História" ativo no menu lateral com contraste quase nulo (laranja-escuro
+  sobre areia); (2) a 1280 px o print ocupa ~230 px de um cartão de ~700 px, texto miúdo e fonte truncada
+  ("CEV-URCA · URCA 20…"); (3) listas com rótulos inconsistentes (banca/ano em uns, título da questão em outros).
 - H01.3 (03/12): P75587b84, P528cec33, P26944151 em 390 e 1280 px, claro e escuro: 4 blocos certos, sem rolagem lateral
   nem erro no console. Lista `#/m/his/escada/H01.3` mostra 30 (10 + 19 + 1) e a questão diz "de 31": o crítico liga a
   diferença ao filtro "Minha região" (provável também em H01.2; conferir se é o comportamento esperado). Print de
