@@ -66,6 +66,8 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
   "(m/s)²", "m²/s² × kg/m³", "kg · m²/(m³ · s²)", "kg/(m · s²)" saem na linha com barra; só a fração sozinha
   "m²/s²" empilha. Vale para toda análise dimensional. Captura: scratchpad tela-F01.2-4/Pb2623f68_1280_Dia_final.png.
   Dado corrigido: linha repetida no passo 4 de Pb2623f68 (agora "kg/(m · s²) → kg · m⁻¹ · s⁻²").
+- F01.5–F01.6 (Pc29e4ffa, P1e1ff85d, Pf32f80b2, Pf12b5225; 390 e 1280 px, claro e escuro): sem problema de tela
+  (sem erro de console, sem rolagem lateral, frações e expoentes certos, animação até o fim).
 
 ## Ferramenta
 - `sr.py leigo` (03/12): as letras também vazavam em listas antes de ":" ("A e B: … | C: … | E: …"); corrigido junto
@@ -77,5 +79,5 @@ novo confere as mudanças → leigo novo refaz as que falharam (até 3 tentativa
 - `sr.py leigo`: a troca de letras por símbolo pega também letras que não são alternativa ("E = m·c²", "A partícula"):
   o leigo vê "[α] = m·c²". Não entrega a resposta, só confunde; anotado para quem mantém o `sr.py`.
 
-## CONTINUAR DE: F02.1 (6 lotes; lotes 1 e 2 no professor). Tela de F01.5 e F01.6 com o crítico.
+## CONTINUAR DE: F02.1 (6 lotes; lotes 1 e 2 no aluno leigo, 3 a 6 no professor).
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
