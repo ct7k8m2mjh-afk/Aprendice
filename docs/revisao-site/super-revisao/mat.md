@@ -39,7 +39,7 @@ conteúdo. Crítico de tela por conteúdo.
 | M05.3 | 309 | 292 | 43 | 0 |
 | M05.4 | 244 | 243 | 37 | 0 |
 | M05.5 | 510 | 489 | 55 | 0 |
-| M06.1 | 328 | 193 | 25 | 0 |
+| M06.1 | 328 | 324 | 40 | 0 |
 
 Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
