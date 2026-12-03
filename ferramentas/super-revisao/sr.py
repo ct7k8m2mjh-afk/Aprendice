@@ -308,7 +308,7 @@ def cmd_leigo(lote, so=None):
     for qid in ids:
         r = res_atual(qid, m)
         g = gab[qid]
-        letra = re.compile(r'\b(alternativas?|letras?|op[çc][ãa]o)\s+([A-E])\b', re.I)
+        letra = re.compile(r'\b(alternativas?|letras?|op[çc][ãa]o|é a|é o)\s+([A-E])\b', re.I)
         # coordenação (02/12): cada letra escondida vira um símbolo fixo na questão ([α], [β]...): a mesma letra
         # sempre o mesmo símbolo, letras diferentes símbolos diferentes; a ordem é sorteada para não entregar a letra
         mapa = mapa_simbolos(lote, qid, al)
