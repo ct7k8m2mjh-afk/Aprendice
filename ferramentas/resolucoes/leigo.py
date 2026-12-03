@@ -91,7 +91,7 @@ def esconde(txt, gab, alt_certa, texto_alt=False):
     return s
 
 
-SIMB = ['[α]', '[β]', '[γ]', '[δ]', '[ε]']
+SIMB = ['[◆1]', '[◆2]', '[◆3]', '[◆4]', '[◆5]']
 
 # Biologia (SR-2, 03/12): em genética, letra solta junto de "gene", "alelo", "genótipo"... é nome de gene, não alternativa
 _GENECTX = re.compile(r'\b(?:genes?|alelos?|gen[óo]tipos?|cromossomos?|loc[io]s?|letras? d[oe]s? (?:genes?|alelos?))'
@@ -110,7 +110,7 @@ def _sub_fora_gene(padrao, repl, t):
 
 def esconde_letras(r, e):
     """Química (SR-5, 03/12): passos como "Julgue C e D", "Confira B" ou um último passo com a conta "D" entregam a
-    letra. No `faz`, toda letra solta A–E vira um símbolo fixo da questão ([α]...), em ordem sorteada pelo id; na
+    letra. No `faz`, toda letra solta A–E vira um símbolo fixo da questão ([◆1]...), em ordem sorteada pelo id; na
     `conta`, só quando a conta é só letras ("D", "C e D"). O leigo liga o símbolo à alternativa pelo conteúdo."""
     r = json.loads(json.dumps(r))
     letras = list(e.get('letras') or 'ABCDE')

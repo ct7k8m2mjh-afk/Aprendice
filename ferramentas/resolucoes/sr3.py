@@ -431,7 +431,7 @@ def apelidos(qid, letras='ABCDE'):
     """Cada letra vira um símbolo fixo dentro da questão (sorteio pelo id): o leigo liga o passo à alternativa pelo
     conteúdo, sem saber a letra."""
     import random
-    sim = ['[α]', '[β]', '[γ]', '[δ]', '[ε]']
+    sim = ['[◆1]', '[◆2]', '[◆3]', '[◆4]', '[◆5]']
     letras = [x for x in (letras or 'ABCDE') if x in 'ABCDE'] or list('ABCDE')
     sim = sim[:len(letras)]
     random.Random(qid).shuffle(sim)

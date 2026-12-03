@@ -287,11 +287,11 @@ def res_atual(qid, m):
 
 
 def mapa_simbolos(lote, qid, al):
-    """Letra -> símbolo fixo da questão no material do leigo ([α], [β]...): só tantos símbolos quantas são as
+    """Letra -> símbolo fixo da questão no material do leigo ([◆1], [◆2]...; não letras gregas, que em Física são partículas e ângulos): só tantos símbolos quantas são as
     alternativas da questão, em ordem sorteada (semente = id + lote, a mesma no leigo e no leigo-confere)."""
     qal = next((q for q in al['questoes'] if q['id'] == qid), {})
     letras_q = ''.join(qal.get('letras') or []) or 'ABCDE'
-    simb = ['[α]', '[β]', '[γ]', '[δ]', '[ε]'][:len(letras_q)]
+    simb = ['[◆1]', '[◆2]', '[◆3]', '[◆4]', '[◆5]'][:len(letras_q)]
     random.Random(qid + lote).shuffle(simb)
     mapa = dict(zip(letras_q, simb))
     mapa.update({L: '[?]' for L in 'ABCDE' if L not in mapa})
@@ -309,7 +309,7 @@ def cmd_leigo(lote, so=None):
         r = res_atual(qid, m)
         g = gab[qid]
         letra = re.compile(r'\b(alternativas?|letras?|op[çc][ãa]o|é a|é o)\s+([A-E])\b', re.I)
-        # coordenação (02/12): cada letra escondida vira um símbolo fixo na questão ([α], [β]...): a mesma letra
+        # coordenação (02/12): cada letra escondida vira um símbolo fixo na questão ([◆1], [◆2]...; não letras gregas, que em Física são partículas e ângulos): a mesma letra
         # sempre o mesmo símbolo, letras diferentes símbolos diferentes; a ordem é sorteada para não entregar a letra
         mapa = mapa_simbolos(lote, qid, al)
         esc = lambda t: letra.sub(lambda x: x.group(1) + ' ' + mapa[x.group(2).upper()], str(t or ''))
