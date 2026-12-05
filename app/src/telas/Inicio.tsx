@@ -195,12 +195,12 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
       <div className="in2-rev-num">
         <b className="num">{n.toLocaleString('pt-BR')}</b>
         <span>
-          <strong>{n < fila ? (n === 1 ? 'questão para hoje' : 'questões para hoje') : n === 1 ? 'questão para revisar' : 'questões para revisar'}</strong>
+          <strong>{n === 1 ? 'questão para revisar' : 'questões para revisar'}</strong>
           {cumpriu ? 'meta de hoje feita' : n ? tempoCurto(minutosDe(n, seg)) : 'tudo em dia'}
           {n < fila && <small><span className="sr">, </span>de {fila.toLocaleString('pt-BR')} na fila</small>}
         </span>
       </div>
-      <Link to={n ? (n < fila ? `/revisao?seguir=&n=${n}` : '/revisao?seguir=') : cumpriu ? '/revisao?seguir=' : '/revisao'} className="in2-rev-btn">{n ? 'Revisar agora' : cumpriu ? 'Revisar mais' : 'Ver a revisão'}</Link>
+      <Link to={n ? (n < fila ? `/revisao?seguir=&n=${n}` : '/revisao?seguir=') : cumpriu ? '/revisao?seguir=' : '/revisao'} className="in2-rev-btn" aria-label={n ? 'Revisar agora' : cumpriu ? 'Revisar mais' : 'Ver a revisão'}><Icone nome="direita" tam={26} /></Link>
       <ul className="in2-rev-sem" aria-label="Revisões dos próximos 7 dias">
         {sem.map((x, k) => (
           <li key={x.dia} className={x.n ? 'tem' : undefined}>
