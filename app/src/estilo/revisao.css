@@ -395,7 +395,9 @@ span.fm:not(.fm-bloco) .fm-linha + .fm-linha { margin-left: 1em; }
   background: var(--sv2); color: var(--lapis); font: 400 var(--fs-info)/1.45 var(--fonte); }
 .rs-caixa .ic { flex: none; margin-top: 1px; color: var(--t); }
 .rs-caixa b { display: block; margin-bottom: 2px; color: var(--t-texto); font-weight: 600; }
-@container (min-width: 700px) { .rs { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; } }
+/* 2ª coluna só quando há figura: sem ela o texto ocupa o cartão todo (varredura de 05/12/2026: sobrava uma coluna vazia
+   e a conta "¼ = 0,25 = 25%" quebrava no meio) */
+@container (min-width: 700px) { .rs:has(> .rs-fig) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; } }
 .rs-grade { display: grid; grid-template-columns: minmax(0, 1fr); }
 .rs-secao .rs:first-of-type, .rs-fim .rs:first-of-type { padding-top: 4px; }
 .rs-fim { margin-top: 18px; }

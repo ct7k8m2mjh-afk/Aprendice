@@ -71,8 +71,8 @@ export function Provas() {
                 <div className="cp-pe">
                   <span className="etq">{p.rede === 'publica' ? 'Pública' : p.rede === 'privada' ? 'Privada' : 'Rede a verificar'}</span>
                   {anosSim.get(p.id)
-                    ? <span className="etq ok num cp-anos" title="Anos disponíveis como simulado">{anosSim.get(p.id)}</span>
-                    : <span className={'etq' + (nQ.get(p.id) ? ' ok' : '')}>{nQ.get(p.id) ? `${nQ.get(p.id)} questões` : 'questões em preparação'}</span>}
+                    ? <span className="etq num cp-anos" title="Anos disponíveis como simulado">{anosSim.get(p.id)}</span>
+                    : <span className="etq">{nQ.get(p.id) ? `${nQ.get(p.id)} questões` : 'questões em preparação'}</span>}
                 </div>
               </Link>
             ))}

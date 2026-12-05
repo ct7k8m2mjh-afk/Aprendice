@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Icone } from '../ui/Icone';
+import { Icone, type NomeIcone } from '../ui/Icone';
 import { useTodasMaterias } from '../dados/conteudo';
-import { MATERIAS, nomeMateria } from '../dados/materias';
+import { MATERIAS, ORDEM_MENU, nomeMateria } from '../dados/materias';
 import { CATALOGO } from '../dados/provas';
 import { useIndiceProvas } from '../dados/provasCompletas';
 import { norm } from '../logica/correcao';
@@ -44,7 +44,8 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
       ['Meu perfil', 'Provas-alvo, datas, região e meta da semana', '/perfil'],
       ['Configurações', 'Tema, cópia do progresso e créditos', '/config'], ['Provas e faculdades', 'Catálogo de vestibulares de todo o Brasil', '/provas'],
       ['Privacidade', 'Como seus dados são tratados', '/privacidade']] as const) r.push({ grupo: 'Páginas', titulo, det, ir });
-    for (const m of MATERIAS) r.push({ grupo: 'Matérias', titulo: m.nome, det: m.ativa ? m.descricao : 'Em preparação', ir: `/m/${m.id}` });
+    // na ordem do menu e com o ícone de cada matéria, como no menu (varredura de 05/12/2026)
+    for (const id of ORDEM_MENU) { const m = MATERIAS.find((x) => x.id === id); if (m) r.push({ grupo: 'Matérias', titulo: m.nome, det: m.ativa ? m.descricao : 'Em preparação', ir: `/m/${m.id}`, m: m.id }); }
     if (!todas) return r;
     for (const mc of todas) {
       for (const mod of mc.conteudo.modulos) {
@@ -97,7 +98,7 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
               <div key={r.grupo + r.ir + i}>
                 {g && <div className="busca-grupo">{g}</div>}
                 <button className={'busca-item' + (i === sel ? ' sel' : '') + (r.m ? ' m-' + r.m : '')} onMouseEnter={() => setSel(i)} onClick={() => vai(r)}>
-                  {r.m && r.ic ? (r.ic.includes('.') ? <span className="mini-ic mini-ponto" aria-hidden><i className="ponto-sub" aria-hidden /></span> : <IcTema m={r.m} tema={r.ic} tam={32} />) : <span className="mini-ic"><Icone nome={r.grupo === 'Simulados' ? 'relogio' : r.grupo === 'Matérias' ? 'livro' : r.grupo === 'Flashcards' ? 'cartas' : 'predio'} /></span>}
+                  {r.m && r.ic ? (r.ic.includes('.') ? <span className="mini-ic mini-ponto" aria-hidden><i className="ponto-sub" aria-hidden /></span> : <IcTema m={r.m} tema={r.ic} tam={32} />) : <span className="mini-ic"><Icone nome={r.grupo === 'Simulados' ? 'relogio' : r.grupo === 'Matérias' ? (`m_${r.m}` as NomeIcone) : r.grupo === 'Flashcards' ? 'cartas' : 'predio'} /></span>}
                   <span><span className="tit">{r.titulo}</span><span className="det">{r.det}</span></span>
                 </button>
               </div>

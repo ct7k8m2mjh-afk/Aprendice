@@ -40,6 +40,7 @@
 .q-ajuda .ic { width: 20px; height: 20px; }
 .q-barra .crono, .crono-tot { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border: 0; border-radius: 8px; font-weight: 600; font-size: 15px; white-space: nowrap; }
 .crono-tot { color: var(--lapis); background: none; box-shadow: inset 0 0 0 1px var(--linha); margin-right: 6px; }
+html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 para mais de 4,5:1 (varredura de 05/12/2026) */
 .q-barra .crono { color: var(--tinta); background: color-mix(in srgb, var(--tinta) 7%, transparent); }
 .q-barra .crono small, .crono-tot small { font-weight: 500; font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; opacity: .8; }
 .q-pausa { width: 32px; height: 32px; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: color-mix(in srgb, var(--tinta) 7%, transparent); color: var(--tinta); }
@@ -125,6 +126,10 @@
 .q-print-pe { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px 8px; border-top: 1px dashed #DAD5C8; background: #FBFAF7; font-weight: 600; font-size: 13px; letter-spacing: .02em; color: #5F5B50; }
 .q-print .q-amplia { position: static; opacity: 1; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid #DAD5C8; border-radius: 999px; background: #F1EEE6; color: #3E3A31; font: inherit; }
 .q-print .q-amplia:hover { background: #E9E5DA; }
+/* no escuro o pé segue o cartão, como o quadro (DESIGN.md; varredura de 05/12/2026: ficava uma faixa creme clara) */
+[data-theme='dark'] .q-print-pe { background: var(--folha); border-top-color: var(--linha); color: var(--lapis); }
+[data-theme='dark'] .q-print .q-amplia { background: var(--folha2); border-color: var(--linha); color: var(--tinta); }
+[data-theme='dark'] .q-print .q-amplia:hover { background: color-mix(in srgb, var(--tinta) 10%, var(--folha)); }
 /* a linha única da fonte (dono, 02/12/2026): no pé do print, ou logo embaixo da questão quando ela é só de texto */
 .q-print-fonte { display: inline-flex; align-items: center; gap: 4px; min-width: 0; color: inherit; white-space: nowrap; }
 .q-print-fonte .q-lf-r { flex: none; font-weight: 500; }

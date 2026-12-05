@@ -7,9 +7,9 @@ import { DIA, iniDia } from '../logica/revisao';
  *  (CLAUDE.md: quantidade de questões só nos conteúdos; revisão de 19/11/2026, item 4): o que o aluno já resolveu.
  *  Questões resolvidas por nível (barra empilhada), acerto, tempo, semana e um gráfico dos últimos 14 dias. */
 const NIVEIS = [
-  { nome: 'Básico', de: 1, ate: 3, tom: 'var(--p)' },
-  { nome: 'Intermediário', de: 4, ate: 6, tom: 'color-mix(in srgb, var(--p) 62%, var(--folha))' },
-  { nome: 'Avançado', de: 7, ate: 10, tom: 'color-mix(in srgb, var(--p) 42%, var(--folha))' },
+  { nome: 'Básico', de: 1, ate: 3, tom: 'var(--mp)' },
+  { nome: 'Intermediário', de: 4, ate: 6, tom: 'color-mix(in srgb, var(--mp) 72%, var(--folha))' },
+  { nome: 'Avançado', de: 7, ate: 10, tom: 'color-mix(in srgb, var(--mp) 50%, var(--folha))' },
 ];
 /** dias da semana com 3 letras: "S S D S T Q Q" era ambíguo (revisão de 20/11/2026, matérias 24 e casca 34) */
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
@@ -54,11 +54,11 @@ export function ProgressoMateria({ mc, s, agora = Date.now() }: { mc: MateriaCar
       <p className="mp-total"><b className="num">{feitas.toLocaleString('pt-BR')}</b><span>{feitas === 1 ? 'questão resolvida' : 'questões resolvidas'}</span></p>
       <div className="mp-barra" role="img" aria-label={NIVEIS.map((n, i) => `${n.nome}: ${porNivel[i]}`).join(', ')}>
         {NIVEIS.map((n, i) => porNivel[i] > 0 && (
-          <i key={n.nome} style={{ width: vivo ? `${(porNivel[i] / Math.max(1, total)) * 100}%` : 0, background: n.tom, transitionDelay: `${i * 120}ms` }} />
+          <i key={n.nome} data-n={i} style={{ width: vivo ? `${(porNivel[i] / Math.max(1, total)) * 100}%` : 0, background: n.tom, transitionDelay: `${i * 120}ms` }} />
         ))}
       </div>
       <ul className="mp-leg">
-        {NIVEIS.map((n, i) => <li key={n.nome}><span style={{ background: n.tom }} aria-hidden />{n.nome} <b className="num">{porNivel[i]}</b></li>)}
+        {NIVEIS.map((n, i) => <li key={n.nome}><span data-n={i} style={{ background: n.tom }} aria-hidden />{n.nome} <b className="num">{porNivel[i]}</b></li>)}
       </ul>
       <div className="mp-baixo">
         <dl className="mp-nums">
