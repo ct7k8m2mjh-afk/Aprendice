@@ -7,14 +7,14 @@ import { filaRetirada, questoesVencidas, resumoMateria } from '../logica/estatis
 import { agendaDe, filaDe, emDias, DIA, iniDia, SAIDA } from '../logica/revisao';
 import { AgendaRevisao } from '../ui/revisao/AgendaRevisao';
 import { PainelDominio } from '../ui/revisao/PainelDominio';
-import { Carregando, cap, plural, useTitulo } from '../ui/comum';
+import { Carregando, plural, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { estadoMateriaVazio } from '../estado/tipos';
 import { revisoesVencidas } from '../logica/cicloRevisao';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { conceitoMarcada } from '../logica/escada';
 import { FiltroRegiaoChips, defineFiltroRegiao, useRegiao } from '../ui/FiltroRegiao';
-import { deFiltro, descreveFiltro, filtraRegiao } from '../logica/regiao';
+import { deFiltro, filtraRegiao } from '../logica/regiao';
 import '../estilo/revisao.css';
 
 type Aba = 'questoes' | 'flash' | 'conteudos' | 'marcadas' | 'dominio' | 'agenda';
@@ -107,7 +107,6 @@ export function Revisao() {
     return <Navigate replace to="/revisao?aba=questoes" />;
   }
   const totOutras = porMat.reduce((a, x) => a + x.outras, 0);
-  const totFlash = porMat.reduce((a, x) => a + x.r.flashVencidos, 0);
   const totMarc = porMat.reduce((a, x) => a + x.marcadas.length, 0);
   const totCont = porMat.reduce((a, x) => a + x.conteudos.length, 0);
   const futuras = porMat.flatMap((x) => x.futuras);
@@ -115,13 +114,9 @@ export function Revisao() {
   const aba = q && Object.prototype.hasOwnProperty.call(TITULOS, q) ? (q as Aba) : null;
 
   // Tela padrão (maquete aprovada pelo dono, 03/12/2026): os cartazes das matérias; cada "Revisar" abre a revisão
-  // geral da matéria (o conteúdo teórico). As outras partes da revisão ficam nos atalhos do pé (?aba=...).
+  // geral da matéria (o conteúdo teórico). A linha de atalhos do pé saiu a pedido do dono (05/12/2026); as outras partes seguem em ?aba=...
   if (!aba) {
     const ativos = CARTAZES.filter((c) => MATERIAS_ATIVAS.some((m) => m.id === c.id));
-    const atalhos: [Aba, string, number | null][] = [
-      ['questoes', 'Questões', totVenc], ['flash', 'Flashcards', totFlash], ['conteudos', 'Conteúdos', totCont],
-      ['marcadas', 'Marcadas', totMarc], ['agenda', 'Próximos dias', null], ['dominio', 'Domínio', null],
-    ];
     return (
       <div className="conteudo rm">
         <div className="rm-aq" aria-hidden />
@@ -134,11 +129,6 @@ export function Revisao() {
           <section className="rm-fila rm-baixo" aria-label="Física, História, Geografia, Inglês, Filosofia e Sociologia">
             {ativos.slice(4).map((c) => <Cartaz key={c.id} c={c} />)}
           </section>
-          <nav className="rm-pe" aria-label="Outras partes da revisão">
-            <span className="rm-pe-r">Também na revisão</span>
-            {atalhos.map(([id, nome, n]) => <Link key={id} to={`/revisao?aba=${id}`}>{nome}{n ? <b> {n.toLocaleString('pt-BR')}</b> : null}</Link>)}
-            <span className="rm-pe-reg">{cap(descreveFiltro(rg.filtro, rg.minhas))} <Link to="/revisao?aba=questoes" aria-label="Trocar a região das questões">Trocar</Link></span>
-          </nav>
         </div>
       </div>
     );
