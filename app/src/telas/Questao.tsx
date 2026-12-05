@@ -137,7 +137,7 @@ export function QuestaoTela() {
   const pos = fila.findIndex((x) => x.id === id);
   const prox = pos >= 0 && faltam !== 1 ? fila[pos + 1] : undefined;
   const ant = pos > 0 ? fila[pos - 1] : undefined;
-  const voltarPara = ctx === 'revisao' ? '/revisao' : q ? `/m/${m}/escada/${q.sub}` : `/m/${m}`;
+  const voltarPara = ctx === 'revisao' ? (seguir != null ? '/' : '/revisao') : q ? `/m/${m}/escada/${q.sub}` : `/m/${m}`;
 
   // Enter logo depois de confirmar não pula a correção (Enter-Enter passava direto; revisão 02/12)
   const reveladoEm = useRef(0);
@@ -273,7 +273,7 @@ export function QuestaoTela() {
               {aba === 'res' && (revelado ? (
                 dupla ? (
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{
-                    fim: <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : 'Concluir'}</button>,
+                    fim: <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : seguir != null && faltam !== 1 ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>,
                   }} />
                 ) : <>
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} />
