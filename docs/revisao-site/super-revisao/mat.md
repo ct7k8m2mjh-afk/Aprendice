@@ -1,0 +1,197 @@
+# Super revisão — Matemática (sessão SR-1)
+
+Roteiro: `PROTOCOLO.md`; papéis dos agentes: `papeis-sr1.md`; ferramenta: `ferramentas/super-revisao/sr.py`
+(`subs mat` dá a ordem; `lote mat <sub> <k>` monta o lote; `aplica <patch>` grava no arquivo-fonte).
+Resolução antiga do protótipo (552 questões de Mat): a correção vai para `app/conteudo-fonte/correcoes-res/mat.json`
+(o `converte.py` aplica por cima; `app-atual/` não se altera).
+
+Ciclo de cada lote (até 15 questões do mesmo conteúdo): professor + aluno (etapa 1) em paralelo → aluno etapa 2 →
+corretor escreve `<lote>.patch.json` → `sr.py aplica` → professor novo confere as mudanças → (refaz) → commit por
+conteúdo. Crítico de tela por conteúdo.
+
+## Andamento (conteúdo: lotes, questões, achados, correções)
+
+| Conteúdo | Achados | Corrigidos | Questões corrigidas | Gabarito checado |
+|---|---|---|---|---|
+| M01.1 | 32 | 30 | 15 | 0 |
+| M01.2 | 58 | 52 | 21 | 2 |
+| M01.3 | 67 | 65 | 18 | 1 |
+| M01.4 | 91 | 88 | 31 | 0 |
+| M01.5 | 32 | 27 | 12 | 0 |
+| M02.1 | 98 | 90 | 34 | 2 |
+| M02.2 | 159 | 142 | 51 | 2 |
+| M02.3 | 66 | 61 | 23 | 0 |
+| M02.4 | 64 | 59 | 19 | 0 |
+| M02.5 | 43 | 40 | 17 | 0 |
+| M03.1 | 300 | 283 | 103 | 0 |
+| M03.2 | 123 | 119 | 42 | 0 |
+| M03.3 | 20 | 18 | 9 | 0 |
+| M03.4 | 66 | 58 | 20 | 0 |
+| M03.5 | 17 | 17 | 8 | 0 |
+| M03.2-M04.2 | 1 | 0 | 0 | 0 |
+| M04.1 | 25 | 22 | 9 | 1 |
+| M04.2 | 101 | 93 | 30 | 0 |
+| M04.3 | 415 | 386 | 81 | 1 |
+| M04.4 | 421 | 356 | 40 | 0 |
+| M04.5 | 559 | 499 | 97 | 0 |
+| M05.1 | 182 | 156 | 41 | 0 |
+| M05.2 | 547 | 505 | 132 | 0 |
+| M05.3 | 309 | 292 | 43 | 0 |
+| M05.4 | 244 | 243 | 37 | 0 |
+| M05.5 | 510 | 489 | 55 | 0 |
+| M06.1 | 328 | 324 | 40 | 0 |
+
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40). Gabaritos suspeitos checados: todos
+confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
+
+## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
+
+| Conteúdo | Questões | Acertou de primeira só com a resolução | Precisaram de correção | Tentativas até passar |
+|---|---|---|---|---|
+| M03.2 | 52 | 48 | 4 (Pc4620d6, P3c20b144, P16f1af45, P77a45ea1) | todas passaram com o leigo novo |
+| M03.3 | 16 | 16 | 0 | — |
+| M03.4 | 26 | 25 | 1 (P707dd352: faltava a fórmula de Bhaskara e por que fica o sinal +) | passou na 2ª tentativa |
+| M03.5 | 12 | 12 | 0 | — |
+| M04.1 | 12 | 10 | 2 (Pd91e2943: origem do 5x/7 e conta com denominador 14; P2314defd: soma 25/28 sem a conta) | passaram na 2ª tentativa |
+| M04.2 | 34 | 33 | 1 (P2d3ccf64: faltava de onde vem o ângulo de cosseno √2/2) | passou na 2ª tentativa |
+| M04.3 | 85 | 53 | 32 (lotes 1–4: 12; lotes 5–6, fluxo novo com o leigo listando todas as faltas: 20) | 1ª correção: 6 passaram na 2ª tentativa, 1 na 3ª; 3 tentativas sem fechar 100%: P8ac49b8b, P7a0c133, P4f6a7acf (regra de isolar a letra), 5 do lote 5 e 6 do lote 6 (detalhes de clareza; última correção feita e conferida por professor novo, sem 4º leigo) |
+| M04.4 | 40 | 2 | 38 (fluxo novo; o leigo lista todas as faltas) | 2ª tentativa: 11 de 38 passaram; 3ª: nenhuma das restantes fechou 100% — última correção feita e conferida por professor novo (sem 4º leigo); pré-requisitos de outros conteúdos registrados como leigo-limite |
+| M04.5 | 98 (6 texto-base-d12) | 22 | 76 | 2ª tentativa: lotes 4 e 7 fecharam todas; lote 3: 8 de 9 (P8be84563 fechou com a última correção); lote 5: as 3 restantes passaram na 3ª; lote 6: na 3ª, 13 de 14 (Pd49e94f9 trava só em juntar 8m − 7m: leigo-limite). Na 2ª tentativa do lote 6 o arquivo do leigo ainda mostrava o texto da alternativa certa e letras entre parênteses; o `sr.py leigo` passou a esconder isso (e "é a X"), e a 3ª foi refeita nas 14 |
+| M05.1 | 42 (5 texto-base-d12) | 35 | 7 | todas passaram na 2ª tentativa |
+| M05.2 | 133 (5 texto-base-d12) | 103 | 30 | 2ª tentativa: 26 de 30 passaram; as 4 restantes (Pb47ee1c2, P6f867693, P9ef140ad, 996afd55) travam só em conta básica de fração ou em isolar a letra: leigo-limite. Fluxo com professor novo conferindo cada lote; a partir do lote 3 as correções dele entram pelo `junta-revisao.py` |
+| M05.3 | 43 | 38 | 5 | todas passaram na 2ª tentativa; leituras de gráfico corrigidas pelo print em b3b7d1ec, P6aa45c0e, E9840101 e na pegadinha de E2126cba |
+| M05.4 | 37 | 28 | 9 | 2ª tentativa: 1 de 9 fechou 100%; as 8 restantes acertaram a letra e travaram em conta básica (√4 = 2, menos com menos, fatorar, dividir fração) ou no valor da resposta que o teste esconde (Pae2a006f já escreve 1/4 = 25/100 = 0,25): leigo-limite, sem 3ª tentativa. Erro de conteúdo achado pelo professor novo: notas do quadro de P71648cd4 trocadas (corrigido) |
+| M05.5 | 55 (1 texto-base-d12) | 35 | 20 | 2ª tentativa: 15 de 19 passaram; as 4 restantes acertaram a letra e travaram em conta básica (somar frações, isolar a letra) ou no valor que o teste esconde: leigo-limite. Erro de conteúdo corrigido: pegadinha de Pbffcd60f (trocar a ordem da composição não muda o ponto médio). Alerta de gabarito do Aprendice posto em Pe3c7103d e P5ba993c0 (só gabarito preliminar) |
+| M06.1 | 40 | 34 | 6 | 2ª tentativa: 5 de 6 passaram; Pd6e06d7a (ITA) usa derivada, fora do ensino médio: leigo-limite. O professor novo tirou 4 origens inventadas nas erradas (Pc97d2e5a, faccb8b7, Pf4f0d440, P929fa4b4) |
+
+Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
+o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
+resultado); na 3ª, com o passo visível, as duas passaram sem nova mudança no texto.
+
+Vazamento de letra no arquivo do aluno leigo (avisos da coordenação, 03/12, SR-5 e SR-6, e achados desta sessão): o `sr.py leigo` passou a esconder também o texto da alternativa certa (só como número inteiro), a letra entre parênteses, "é a X", "Teste B", "Julgue C e D", "Só C", listas "A, C e D", o rótulo "E: ..." e, quando a questão não usa letras como rótulo, toda letra A–E solta no faz, porque e pegadinha. Refeitos pelo leigo os 22 casos de M03.4 a M05.1 em que a letra aparecia: todos acertaram a letra; só P4bc298c5 (M04.3) pediu algo de fora (sentido de eixo e de ponto (x, y): leigo-limite).
+
+## Tela (crítico por conteúdo)
+
+- M01.1 (Pf4d505e1, Pf4d505e1, Ped0907b5): 4 blocos completos e animação até o fim em 390/1280, claro/escuro, sem
+  rolagem lateral nem erro no console. Dado corrigido: colchetes em volta de frações empilhadas (Pf4d505e1).
+- **Para a coordenação (código do motor, vale o site todo; mexe no visual, por isso não mudei sem o dono):**
+  (a) o destaque do resultado final sai deslocado quando o resultado é um número isolado no fim da linha (Ped0907b5,
+  passo "Raiz", "5"); (b) quando o passo não tem `nota`, o motor mostra o `faz` como nota ao lado da conta, repetindo
+  o título do passo (Ped0907b5, todos os passos; Pf4d505e1 mostra "resposta" solto).
+
+- M01.2–M02.1 (Pca1bc478, P4f95738b, Pa320b1c6, Pd4293f24, P4a86ac3f): sem rolagem lateral, animação até o fim.
+  Dados corrigidos: linha quase repetida (P4a86ac3f) e linha fora do passo (Pd4293f24).
+  **Para a coordenação (motor):** (c) quando a conta termina com unidade ("374 dentes", "7 434 milhares de km²"), a
+  unidade volta como nota solta ao lado ("374 dentes   dentes"); (d) no celular, cadeia longa com "→" quebra deixando a
+  seta pendurada no fim da linha. Só do build local (não do site no ar): banco.json de outras matérias e ícone do tema
+  não carregam no `npx vite`.
+
+- M02.2–M03.1 (Pb77f6c1a, P10df5805, P19d0e8df, P2c50d86b, P38dc082): 4 blocos completos, sem rolagem lateral.
+  Dados corrigidos: linhas de conta repetidas (P10df5805, P2c50d86b) e três contas numa linha (P2c50d86b, agora " | ").
+  O resto são os casos de motor já listados (unidade repetida como nota, seta pendurada no celular).
+
+## M02.2: pendências do teste do fluxo novo (coordenação, 02/12)
+
+Dos 32 itens "so-fluxo-novo" de `teste-m022-pendencias.json`, conferidos na versão de hoje: **29 ainda valiam**
+(corrigidos; professor novo aprovou as 18 questões) e **3 já estavam resolvidos** pela revisão anterior. Questões com
+"falta" corrigida: P8a2e4afb, P68065288, Pb77f6c1a, Pb57bcca8 — o aluno leigo novo acertou as 4 só com a resolução
+(P68065288 e Pb57bcca8 refeitas porque a ferramenta deixava o valor final à mostra; corrigido no `sr.py leigo`).
+
+## Dado da questão para a coordenação
+
+- **texto-base-d12 (M04.5)**: o texto da questão no site perde algo que a resolução usa (a resolução foi corrigida
+  sem depender disso; o dado da questão não muda na super revisão): Pdca78976 (fração 5/8 aparece "8 / 5" em duas
+  linhas), 99dc3b22 (perde as frações 1/5, 1/12 e 1/6), P2a0f79c0 (omite a raiz: pede p + q + 14 em vez de
+  √(p + q + 14); p, q, n com "~~"), P3ed98f2e (alternativa D com resto da figura e comando truncado), Pd4ed1f8a (reação
+  sem a seta), P0b6da5de (alternativas vazias no arquivo).
+
+- **M05.1**: alternativas com sobra da leitura do PDF (Fatec "0,lx", UERJ "273 01"; P28b460fc, P6d33ecfd, a83fc151, Pead1bbe6) e texto-base-d12 em P1fd24030, P9f5603b7, Pf04ea7af (alternativas quebradas ou fórmula só no print), Pc6167e4e (fração 193/500 da C deslocada para a E), P1b2f9a26 (tabela ilegível no texto). Dado da questão: limpeza no banco pela coordenação.
+
+- Pd91e2943 (M04.1, urca-2024-2): o texto da alternativa E traz sobra do cabeçalho da página ("42 QUÍMICA - 31 A 45");
+  deve ficar só "42". É dado da questão (não muda na super revisão); limpeza no banco pela coordenação.
+
+## Quadro (03/12)
+
+- O motor acrescenta à animação toda linha do `quadro` que não casa com uma conta dos passos. Depois da revisão, 222 questões já revisadas tinham 366 linhas antigas assim; um professor separou: 365 saíram (repetiam ou contradiziam as contas revisadas), 1 ficou (P7b775975, conjunto-solução da IV, que os passos não escrevem). A checagem `ferramentas/super-revisao/quadro-sobra.ts` roda depois de cada lote; o corretor alinha o quadro ao mudar uma conta.
+- Erro desta sessão, já consertado: ao juntar as correções do professor novo de M05.2 lotes 7 e 8, a instrução em prosa ("Tirar a última linha...") entrou no lugar do `quadro` de Pea5563ac, P1bd95271, P5340d731 e P5e621c84 e de um passo de Pea5563ac, o que quebraria a animação delas. Os quatro quadros ficaram vazios (os passos têm a conta) e o passo foi refeito; varredura em todos os arquivos de resolução: nenhum outro campo com tipo errado. O `junta-revisao.py` agora recusa correção que não tenha o formato do campo.
+
+## Segurança dos agentes
+
+- 03/12: o aluno leigo (haiku) do lote mat-M05.2-9 tentou abrir uma sessão (`create_session`), apesar da linha "Não use ferramentas de sessão..." no pedido. A permissão foi negada e nada foi criado; o próprio agente relatou. A saída dele foi conferida (13 letras certas, só o arquivo pedido gravado).
+
+## Conferências pedidas pela coordenação
+
+- 02/12, auditoria por amostra de M04.3 (3 questões vistas em 390 px): corrigidas e conferidas por professor novo —
+  Ec0c9aa5 (erradas.A: de onde sai o 2 192), P1ca8c20 (erradas.A com o raciocínio de quem marca A; título do passo 4;
+  a origem do 12 é a menos ruim encontrada), P902970aa (a conta termina no que se pede; notas no lugar).
+
+- 02/12: `git diff 4c6d0c991 -- app-atual/mat` sai vazio: o `sr.py` da SR-1 nunca gravou em `app-atual/` (questões
+  antigas vão para `app/conteudo-fonte/correcoes-res/mat.json`).
+
+## Correção em massa para a coordenação
+
+- **Aluno leigo no limite (3 tentativas), M04.3:** P8ac49b8b, P7a0c133 e P4f6a7acf acertaram a letra nas 3
+  tentativas, mas o leigo ainda pede a regra de isolar a letra ("2c = 10 → c = 10/2": o que multiplica passa
+  dividindo). As passagens já estão escritas na conta, uma por linha. É vocabulário de álgebra que se repete no
+  conteúdo inteiro: proposta de correção em massa (uma frase curta no 1º passo em que se isola a letra) ou de
+  registrar como "leigo-limite".
+
+- **"÷" nas contas da animação**: 618 passos em 478 questões das provas (todas as matérias com conta) ainda escrevem a
+  divisão como "a ÷ b" (ex.: Pb57bcca8, "288 ÷ 12"), contra a regra "fração sempre empilhada" do CLAUDE.md. O
+  `checa.py` não avisa esse caso. A troca não é mecânica em todos (precedência em "a ÷ b × c"), por isso proponho
+  um aviso `divisao` no `checa.py` e a correção em massa com professor novo por amostra, como manda o FLUXO-NOVO.
+  Nos lotes que revisei, os professores já trocam caso a caso.
+
+- **Conjunto com barra dentro da conta** (`{x ∈ ℝ | x ≤ 2}`): o motor lê " | " como separador de contas e parte o
+  conjunto em duas linhas. Corrigido em P7a78de46 (a forma com a barra foi para o `porque`); há mais 2 contas assim nas
+  provas. Proposta: o `checa.py` avisar " | " entre chaves.
+
+- **"Não confere" nas erradas** (regra nova da coordenação, 02/12): nos conteúdos já revisados (M01.1–M04.4) há 851
+  explicações de alternativa errada com "não confere" (de 2 818); M04.3 tem 137, M03.1 136, M04.2 75. Nem todas estão
+  erradas (às vezes não há caminho plausível), mas cada uma precisa dizer o engano que chega perto. Plano: correção em
+  massa por conteúdo (corretor reescreve com o raciocínio; professor novo confere amostra de 10), depois de fechar M04.
+
+- **"→ alternativa X" no fim da conta** (achado dos professores novos em M05.2, 03/12): a seta ali não é transformação e a letra da alternativa entra na animação. Em todo o banco (todas as matérias) há 2 646 passos assim, um por questão. Na SR-1 passou a ser corrigido nos lotes novos (a conta termina no valor; a letra vai para o porque). Proposta: troca em massa pela coordenação (tirar " → alternativa X" da conta e pôr "Alternativa X." no porque quando ele não a cita).
+
+## Tela M03.2–M04.2 (P3c20b144, Pf487aaeb, P707dd352, P4a797269, P2ea2843, f1019154, P2d3ccf64)
+
+As 7 questões em 390 e 1280 px, claro e escuro, animação até o fim: sem erro no console, sem rolagem lateral, sem
+fração na linha. Dados (corrigidos): linha de conta repetida em P707dd352; espaço duplo em P2ea2843.
+**Para a coordenação (motor, mexe no visual):** (e) "10 000" quebra no espaço dos milhares no fim da linha; (f) ponto
+final da frase cai sozinho na linha seguinte depois de fração; (g) conta longa no celular parte o destaque amarelo em
+dois pedaços; (h) rótulo em letra de imprensa colado à conta à mão na mesma linha. Só do build local: o `vite` não
+enxerga pastas criadas depois que subiu (reiniciar o servidor depois do `converte.py`).
+
+- **Tipo de passo fora da lista** ("aplicar" em 100 passos e "interpretar" em 23, em todas as matérias): o site não
+  usa o `tipo` dos passos para desenhar, então não aparece para o aluno; nos lotes revisados os corretores trocam caso a
+  caso. Proposta: aviso no `checa.py` e troca em massa (aplicar → calcular; interpretar → localizar).
+
+## Tela M04.3–M04.5 (P8ac49b8b, P7a0c133, 62a68f59, Pd165ca0c, P25d6d5ac, Pd122f0a5, P8be84563, P0b926498, Pd49e94f9)
+
+- **alta, P0b926498**: na tela, as linhas antigas do `quadro` ("I: d = 10 → n ≥ 285/25 ...") entram de novo depois das contas dos passos 2–4 (cada loja aparece duas vezes). Causa: o motor acrescenta à animação toda linha do quadro que não casa com uma conta dos passos, e a revisão corrigiu os passos sem mexer no quadro. Rodando `montaRoteiro` em node sobre as 602 questões revisadas com quadro: 222 acrescentam 377 linhas. Um professor separa as que repetem ou ficaram velhas (saem do quadro) das que acrescentam algo certo (ficam); depois, a mesma checagem entra no fim de cada lote.
+- **média**: a `nota` do quadro repete o título do passo ou fica solta abaixo da conta em 390 px (P8ac49b8b, P25d6d5ac, Pd122f0a5, P8be84563).
+- **baixa**: em 390 px a linha longa quebra no meio da expressão (Pd122f0a5: "L(x) − 8" / "> 0 em ..."); a animação de 62a68f59 passa de 70 s a 1×.
+Sem erro de console, sem rolagem lateral, nenhuma fração na linha.
+
+## Tela M05 (Pc65e3c9c, Pea5563ac, P0b6da88b, E2126cba, b3b7d1ec, P71648cd4, Pe2b5f045, P593a0f85, P5ba993c0)
+
+- **média, Pe2b5f045** (motor): fração cujo numerador é um módulo (`|T_F − 50|/18`) sai na linha, não empilhada. O dado está certo (a/b); o motor não trata `|…|` como numerador. Fica para a coordenação.
+- **baixa**: E2126cba, sobreposição passageira na troca do passo 2 para o 3; Pea5563ac, "12 000" quebra no meio da linha em 390 px; dígitos 7 e 9 parecidos na letra à mão.
+- Sem rolagem lateral, sem erro de console, sem animação travada e sem linha antiga do quadro voltando (o conserto do quadro funcionou na tela). O aviso de gabarito do Aprendice aparece em P5ba993c0.
+
+## Gabarito para a coordenação (anular / errata)
+
+- **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
+
+## Resumo do andamento de Matemática (03/12, fim do tema M05)
+
+- Concluídos e no ramo: M01 a M05 inteiros (M01.1–M01.5, M02.1–M02.5, M03.1–M03.5, M04.1–M04.5, M05.1–M05.5). Em andamento: M06.1 (3 lotes). Faltam M06.2 em diante, até M17.2.
+- Fluxo desde M05.2: professor + aluno leigo → corretor (alinha o quadro) → professor novo (confere cada mudança, roda o motor) → `junta-revisao.py` → aplica → `quadro-sobra.ts` → commit; 2º aluno leigo nas que falharam.
+- Correções de ferramenta nesta etapa: máscara do aluno leigo (letra solta, listas, "Só C", texto da alternativa certa, número só inteiro, artigo "A"/conjunção "E" preservados); `quadro-sobra.ts` (365 linhas antigas tiradas de 222 questões); `junta-revisao.py` (recusa correção fora do formato do campo, depois do erro em 4 quadros, já consertado).
+- Para decidir: troca em massa de "→ alternativa X" na conta (2 646 passos no banco todo); "não confere" nas erradas dos conteúdos revisados antes de 02/12; diferença entre motor em node e tela em P0b926498 (tela M04.3–M04.5); dados de questão (alternativas com sobra de PDF, texto-base-d12) listados acima.
+
+## CONTINUAR DE: M06.2 (4 lotes; lote 1 no corretor; lotes 2 e 3 no professor; lote 4 montado). Aluno leigo em sonnet (coordenação, 03/12)
+Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
+
+Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
+Sociologia para a SR-9.
