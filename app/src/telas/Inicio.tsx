@@ -7,6 +7,7 @@ import { atualiza, useEstado } from '../estado/loja';
 import { EscolhaProvas } from './EscolhaProvas';
 import { Icone } from '../ui/Icone';
 import { DataProvaNoLugar } from '../ui/DataProvaNoLugar';
+import { EscritaSimulado } from '../ui/EscritaSimulado';
 import { agendaDe, DIA, diaDaData, diasEntre, emNDias, filaDe, iniDia, type Agenda } from '../logica/revisao';
 import { minutosDe, segPorQuestao } from '../logica/hoje';
 import { useIndiceProvas } from '../dados/provasCompletas';
@@ -115,7 +116,7 @@ function ProvaEmDestaque({ e }: { e: Estado }) {
           <h1>{ano ? <>{titulo.slice(0, ano.index)} <span>{ano[1]}</span></> : titulo}</h1>
           {edicoes.length > 0 ? (<>
             {/* chamada escrita à mão, que se escreve ao abrir (dono, 03/12/2026: "texto animado e diferente") */}
-            <p className="in2-chamada"><span>Faça um simulado</span><svg className="in2-seta" viewBox="0 0 66 56" aria-hidden><path d="M4 8 C 30 2, 52 12, 50 44" /><path d="M40 36 L 50 46 L 58 34" /></svg></p>
+            <p className="in2-chamada"><span className="in2-escrita"><span className="sr">Faça um simulado</span><EscritaSimulado /></span><svg className="in2-seta" viewBox="0 0 66 56" aria-hidden><path d="M4 8 C 30 2, 52 12, 50 44" /><path d="M40 36 L 50 46 L 58 34" /></svg></p>
             <div className="in2-anos" role="list" aria-label={`Provas anteriores ${id === 'enem' ? 'do ENEM' : `da ${nome}`}`}>
               {edicoes.map((ed) => (
                 <Link key={ed.id} role="listitem" to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className="in2-ano" aria-label={`Simulado ${ed.titulo}`}>
