@@ -133,8 +133,19 @@
 .perfil-chip { display: flex; align-items: center; gap: 10px; padding: 0; border-radius: 20px; color: var(--tinta); font-weight: 500; font-size: 15px; text-decoration: none; }
 .avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 600; font-size: 13px;
   background: var(--tinta); color: var(--lado-fundo); }
+/* busca no centro da barra do topo, em todas as abas (dono, 05/12/2026: "tire ela do canto"); celular segue como era */
+@media (min-width: 641px) {
+  /* as laterais guardam pelo menos a largura do grupo da direita (Dia/Noite + Meu perfil), para a busca ficar no centro
+     sem nunca encostar nele; a busca encolhe primeiro */
+  .topo { --topo-lado: 276px; display: grid; grid-template-columns: minmax(var(--topo-lado), 1fr) minmax(200px, 520px) minmax(var(--topo-lado), 1fr); }
+  .perfil-chip .nome { white-space: nowrap; }
+  .topo .abre-trilho { grid-column: 1; justify-self: start; }
+  .topo .busca-btn { grid-column: 2; width: 100%; }
+  .topo .direita { grid-column: 3; justify-self: end; margin-left: 0; }
+}
 @media (max-width: 1180px) { .busca-btn kbd { display: none; } }
 @media (max-width: 900px) {
+  .topo { --topo-lado: 130px; }
   .busca-btn { flex: 1 1 auto; }
   .tema-seg .rotulo-t, .perfil-chip .nome { display: none; }
 }
