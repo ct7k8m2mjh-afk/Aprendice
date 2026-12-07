@@ -53,6 +53,51 @@ export interface MateriaCarregada {
   ocultasPorSub?: Map<string, Questao[]>;
 }
 
+/** O que a revisão espaçada precisa de uma matéria (questoesVencidas, filaRetirada, filtro de região): o Início lê isto do
+ *  índice leve (conteudo/indice-inicio.json), sem baixar o banco inteiro. MateriaCarregada também serve. */
+export type MateriaRevisao = Pick<MateriaCarregada, 'id' | 'banco' | 'porSub' | 'retiradas'>;
+
+/** Uma linha do índice leve, gerado por scripts/converte.py (gera_indice_inicio): [id, sub, dif, degrau, rg, escola?]. */
+export type LinhaIndice = [string, string, number, number, string, string?];
+
+/** Monta a matéria leve a partir das linhas do índice, na mesma ordem e com as mesmas retiradas de `monta`. Só id, sub,
+ *  dif, degrau, rg e escola existem nessas questões: use-as apenas na revisão (nunca para mostrar a questão). */
+export function montaLeve(id: MateriaId, linhas: LinhaIndice[]): MateriaRevisao {
+  const banco = linhas.map(([qid, sub, dif, degrau, rg, escola]) =>
+    ({ id: qid, sub, dif, degrau, modulo: sub.split('.')[0], escola: escola || '', ...(rg ? { rg } : {}) } as unknown as Questao));
+  const porSub = new Map<string, Questao[]>();
+  for (const q of banco) porSub.set(q.sub, [...(porSub.get(q.sub) || []), q]);
+  for (const l of porSub.values()) l.sort(ordemEvolucao);
+  const retiradas = retiradasDe(id).filter((r) => !r.para).map((r) => marcadorRetirada(r.id, r.sub, r.dif));
+  return { id, banco, porSub, retiradas };
+}
+
+let indiceLeve: Promise<MateriaRevisao[]> | null = null;
+/** As 9 matérias para a revisão do Início: o índice leve (cerca de 200 KB comprimido) no lugar dos 9 bancos (mais de 2 MB comprimidos). Sem o
+ *  índice (prévia de arquivo único, ou conteúdo gerado antes dele), cai nas matérias completas. */
+export function carregaIndiceRevisao(): Promise<MateriaRevisao[]> {
+  if (!indiceLeve) {
+    const completo = () => Promise.all(MATERIAS_COM_CONTEUDO.map(carregaMateria));
+    indiceLeve = PREVIA ? completo() : fetch(BASE + 'indice-inicio.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((x: { v: number; m: Record<string, LinhaIndice[]> } | null) =>
+        x && x.v === 1 && MATERIAS_COM_CONTEUDO.every((m) => Array.isArray(x.m[m])) ? MATERIAS_COM_CONTEUDO.map((m) => montaLeve(m, x.m[m])) : completo())
+      .catch(() => completo());
+    indiceLeve.catch(() => { indiceLeve = null; });
+  }
+  return indiceLeve;
+}
+
+export function useIndiceRevisao(): MateriaRevisao[] | null {
+  const [d, setD] = useState<MateriaRevisao[] | null>(null);
+  useEffect(() => {
+    let vivo = true;
+    carregaIndiceRevisao().then((x) => vivo && setD(x));
+    return () => { vivo = false; };
+  }, []);
+  return d;
+}
+
 /** Marcador de uma questão retirada: só conteúdo, tema e dificuldade (o texto e o print não existem no site). */
 function marcadorRetirada(id: string, sub: string, dif: number): Questao {
   return { id, escola: '', ano: '', n: '', banca: '', fase: '', enun: '', alts: {}, gab: 'A', modulo: sub.split('.')[0], sub, dif,

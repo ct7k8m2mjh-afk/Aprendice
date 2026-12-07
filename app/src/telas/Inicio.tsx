@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { useTodasMaterias, type MateriaCarregada } from '../dados/conteudo';
+import { useIndiceRevisao, type MateriaCarregada, type MateriaRevisao } from '../dados/conteudo';
 import { DATAS_PROVA, type StatusData } from '../dados/datasProvas';
 import { createPortal } from 'react-dom';
 import { atualiza, useEstado } from '../estado/loja';
@@ -163,7 +163,7 @@ function ProvaEmDestaque({ e }: { e: Estado }) {
 
 /** Revisão de cada um dos próximos 7 dias, pela MESMA conta da tela Revisão (filtro de região do aluno; pedido do dono,
  *  09/11/2026): hoje = as vencidas que "Revisar agora" abre; os outros dias = as que voltam naquele dia. */
-export function semanaDeRevisao(todas: MateriaCarregada[], e: Estado, agora: number, ag: Agenda): { dia: number; n: number }[] {
+export function semanaDeRevisao(todas: MateriaRevisao[], e: Estado, agora: number, ag: Agenda): { dia: number; n: number }[] {
   const conj = regiaoDoEstado(e).conj;
   const l = Array.from({ length: 7 }, (_, k) => ({ dia: emNDias(agora, k), n: 0 }));
   const fim = emNDias(agora, 7);
@@ -194,7 +194,7 @@ export function sessaoDeHoje(fila: number, metaSemanal: number | undefined, feit
 }
 
 /** Revisão de hoje: o número grande é o que "Revisar agora" abre; ao lado, os próximos 7 dias com o número de cada um. */
-function RevisaoDeHoje({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
+function RevisaoDeHoje({ todas, e }: { todas: MateriaRevisao[]; e: Estado }) {
   const agora = Date.now();
   const ag = agendaDe(e, agora);
   const sem = semanaDeRevisao(todas, e, agora, ag);
@@ -298,7 +298,8 @@ function DesempenhoGeral({ e }: { e: Estado }) {
 export function Inicio() {
   useTitulo('Início');
   const e = useEstado();
-  const todas = useTodasMaterias();
+  // índice leve (07/12/2026): a revisão do Início não precisa do banco inteiro das 9 matérias
+  const todas = useIndiceRevisao();
   if (!todas) return <div className="conteudo"><Carregando /></div>;
   return (
     <div className="conteudo inicio-novo in2">

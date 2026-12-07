@@ -1349,6 +1349,25 @@ def marca_numero_print():
     return n
 
 
+def gera_indice_inicio():
+    """Índice leve do Início (designer do Início + coordenação, 07/12/2026): só o que a Revisão de hoje precisa, para o
+    Início não baixar o banco inteiro das 9 matérias. Por matéria, as questões que entram no banco do aluno (as mesmas
+    de `monta` em src/dados/conteudo.ts: sem pendente, outra matéria, anulada pelo Aprendice nem indisponível), cada uma
+    como [id, sub, dif, degrau, rg, escola]; a escola só vai quando falta o rg (o site deduz a região por ela).
+    As retiradas já vêm no código do site (estado/migracao.ts). Não entra no relatório nem na versão do conteúdo."""
+    out = {}
+    for m in MATERIAS + NOVAS:
+        lista = []
+        for q in ler(os.path.join(DESTINO, m, 'banco.json')):
+            if q.get('pendente') or q.get('outraMateria') or q.get('anuladaAprendice') or q.get('indisponivel'):
+                continue
+            rg = q.get('rg') or ''
+            lista.append([q['id'], q['sub'], q['dif'], q.get('degrau') or 0, rg] + ([] if rg else [q.get('escola') or '']))
+        out[m] = lista
+    gravar(os.path.join(DESTINO, 'indice-inicio.json'), {'v': 1, 'm': out})
+    return {m: len(l) for m, l in out.items()}
+
+
 def main():
     if '--pacotes-provas' in sys.argv:
         pacotes_provas(sys.argv[sys.argv.index('--pacotes-provas') + 1])
@@ -1402,6 +1421,7 @@ def main():
     # versão do conteúdo (para cache)
     h = hashlib.md5(json.dumps(relatorio, sort_keys=True).encode()).hexdigest()[:8]
     gravar(os.path.join(DESTINO, 'versao.json'), {'versao': h})
+    print('índice leve do Início', gera_indice_inicio())
 
 
 if __name__ == '__main__':

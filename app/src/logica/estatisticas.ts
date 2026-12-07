@@ -1,5 +1,5 @@
 import type { EstadoMateria, Estado } from '../estado/tipos';
-import type { MateriaCarregada } from '../dados/conteudo';
+import type { MateriaCarregada, MateriaRevisao } from '../dados/conteudo';
 import type { MateriaId, Questao } from '../dados/tipos';
 import { filaDe, flashVencido, iniDia, DIA, SEM_AGENDA, type Agenda, type Fila } from './revisao';
 
@@ -11,7 +11,7 @@ export function comHistorico(mc: MateriaCarregada): Questao[] {
 
 /** Revisão de uma questão retirada: vale pelo conteúdo. As respostas dadas depois a outras questões do mesmo
  *  conteúdo contam como a revisão dela (acertou na data, avança; errou, volta a 1 dia). */
-export function filaRetirada(mc: MateriaCarregada, s: EstadoMateria, r: Questao, ag: Agenda = SEM_AGENDA): Fila | null {
+export function filaRetirada(mc: MateriaRevisao, s: EstadoMateria, r: Questao, ag: Agenda = SEM_AGENDA): Fila | null {
   const eq = s.q[r.id];
   if (!eq?.tent.length) return null;
   const ult = eq.tent[eq.tent.length - 1].ts;
@@ -52,7 +52,7 @@ export function cartoesAtivos(mc: MateriaCarregada, s: EstadoMateria) {
   return [...mc.conteudo.flash, ...mc.conteudo.flashImg].filter((c) => s.flg[c.id]?.g !== -1);
 }
 
-export function questoesVencidas(mc: MateriaCarregada, s: EstadoMateria, ate = Date.now(), ag: Agenda = SEM_AGENDA): Questao[] {
+export function questoesVencidas(mc: MateriaRevisao, s: EstadoMateria, ate = Date.now(), ag: Agenda = SEM_AGENDA): Questao[] {
   const l = mc.banco
     .map((q) => ({ q, f: filaDe(s.q[q.id], ag) }))
     .map(({ q, f }) => ({ q, vence: f?.vence }))
