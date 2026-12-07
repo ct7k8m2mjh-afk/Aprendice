@@ -144,6 +144,19 @@ export function classeCorSimulado(sid: string): string {
 const REFAZER = '|refazer:';
 const PREFIXO_REFAZER = 'Refazer erradas · ';
 
+/** Título na barra da prova (proposta "simulados-2-titulo-barra", Sim do dono em 07/12/2026): o simulado de um conteúdo
+ *  só leva "Simulado de " + o nome inteiro do conteúdo (até ~100 letras), que não cabia em 2 linhas e saía cortado; na
+ *  barra ele vira "Simulado de <matéria>: 1 conteúdo", no formato do de vários conteúdos. O nome completo continua no
+ *  topo de cada questão, na configuração, no resultado e no histórico. Os outros simulados ficam com o título de sempre. */
+export function tituloDaBarra(s: { sid: string; titulo: string }): string {
+  const base = s.sid.split(REFAZER)[0];
+  if (!base.startsWith('conteudo:')) return s.titulo;
+  const [, m, subs] = base.split(':');
+  if (!m || !subs || subs.split(',').length !== 1) return s.titulo;
+  const curto = `Simulado de ${nomeMateria(m as MateriaId)}: 1 conteúdo`;
+  return s.titulo.startsWith(PREFIXO_REFAZER) ? PREFIXO_REFAZER + curto : curto;
+}
+
 /**
  * "Refazer erradas" (proposta 2 aprovada pelo dono, 02/12/2026): um simulado novo só com as questões que o aluno errou ou
  * deixou em branco num simulado entregue, na mesma ordem. O sid guarda o de origem (a cor da matéria e o "Por conteúdo"

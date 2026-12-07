@@ -5,7 +5,7 @@ import { carregaResolucoes, urlPrint, useMateria, useTodasMaterias, type Materia
 import { nomeMateria, ORDEM_MENU } from '../dados/materias';
 import { comoQuestao, urlPrintProva, useProvaCompleta, type ProvaCompleta } from '../dados/provasCompletas';
 import { atualiza, atualizaMateria, useEstado } from '../estado/loja';
-import { planoDaProva, planoDoConteudo, planoRefazer, tempoPorQuestao, classeCorSimulado, ehParteEnem, temPartes, ORDEM_PARTES, type ParteEnem, type PlanoSimulado } from '../logica/simulados';
+import { planoDaProva, planoDoConteudo, planoRefazer, tempoPorQuestao, classeCorSimulado, tituloDaBarra, ehParteEnem, temPartes, ORDEM_PARTES, type ParteEnem, type PlanoSimulado } from '../logica/simulados';
 import { EscolhaParte } from '../ui/EscolhaParte';
 import { abreSimulado, andamentoDaProva, emAndamento } from '../logica/simuladosAndamento';
 import { deFiltro, filtraRegiao } from '../logica/regiao';
@@ -355,7 +355,7 @@ export function SimuladoExec() {
         <button className="q-volta" onClick={() => nav('/simulados')} aria-label="Sair do simulado (ele fica salvo)" title="Sair do simulado (ele fica salvo)"><Icone nome="esquerda" /><span>Sair do simulado</span></button>
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome="arquivo" /></span>
-          <span className="n" title={sim.titulo}>{sim.titulo}</span>
+          <span className="n" title={sim.titulo}>{tituloDaBarra(sim)}</span>
           <span className="t num"><span className="lg">Questão </span><b>{sim.i + 1}</b> de {sim.itens.length} · {respondidas} <span className="lg">respondidas</span><span className="cu">resp.</span></span>
           <span className="p" aria-hidden><i style={{ width: `${((sim.i + 1) / sim.itens.length) * 100}%` }} /></span>
         </div>
