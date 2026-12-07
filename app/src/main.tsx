@@ -23,6 +23,18 @@ iniciaGradeTexto();
 // contas de verdade (20/11/2026): abre a sessão guardada e junta o progresso com a nuvem, sem esperar o conteúdo
 iniciaConta();
 
+// publicação nova com o site aberto: o arquivo da versão anterior some (404) e a tela ficava em branco
+// (auditoria de 07/12/2026). O Vite avisa com vite:preloadError; recarrega uma vez para pegar a versão nova.
+window.addEventListener('vite:preloadError', (ev) => {
+  try {
+    if (sessionStorage.getItem('ap-recarregou') === '1') return;
+    sessionStorage.setItem('ap-recarregou', '1');
+  } catch { /* sem sessionStorage: recarrega mesmo assim */ }
+  ev.preventDefault();
+  location.reload();
+});
+window.addEventListener('load', () => { setTimeout(() => { try { sessionStorage.removeItem('ap-recarregou'); } catch { /* nada */ } }, 10000); });
+
 preparaConteudo().then(() => {
   createRoot(document.getElementById('raiz')!).render(<StrictMode><App /></StrictMode>);
 });
