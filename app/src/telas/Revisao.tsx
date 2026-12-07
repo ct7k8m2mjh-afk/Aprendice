@@ -68,6 +68,35 @@ function Cartaz({ c }: { c: (typeof CARTAZES)[number] }) {
 
 export function Revisao() {
   useTitulo('Revisão');
+  const [qs] = useSearchParams();
+  const q = qs.get('aba');
+  const aba = q && Object.prototype.hasOwnProperty.call(TITULOS, q) ? (q as Aba) : null;
+  // a tela padrão (cartazes) não usa os bancos: aparece na hora, sem baixar as 9 matérias (auditoria de 07/12/2026:
+  // ~4,2 MB e 380 ms travados no celular); os bancos só vêm quando o aluno abre uma parte que precisa deles
+  if (!aba && qs.get('seguir') == null) return <CartazesRevisao />;
+  return <RevisaoComDados />;
+}
+
+function CartazesRevisao() {
+  const ativos = CARTAZES.filter((c) => MATERIAS_ATIVAS.some((m) => m.id === c.id));
+  return (
+    <div className="conteudo rm">
+      <div className="rm-aq" aria-hidden />
+      <div className="in2-fundo" aria-hidden />
+      <div className="rm-in">
+        <header className="rm-tp"><h1>Escolha uma matéria e revise.</h1></header>
+        <section className="rm-fila rm-cima" aria-label="Matemática, Português, Química e Biologia">
+          {ativos.slice(0, 4).map((c) => <Cartaz key={c.id} c={c} />)}
+        </section>
+        <section className="rm-fila rm-baixo" aria-label="Física, História, Geografia, Inglês, Filosofia e Sociologia">
+          {ativos.slice(4).map((c) => <Cartaz key={c.id} c={c} />)}
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function RevisaoComDados() {
   const todas = useTodasMaterias();
   const e = useEstado();
   const [qs] = useSearchParams();
@@ -112,27 +141,9 @@ export function Revisao() {
   const futuras = porMat.flatMap((x) => x.futuras);
   const q = qs.get('aba');
   const aba = q && Object.prototype.hasOwnProperty.call(TITULOS, q) ? (q as Aba) : null;
-
-  // Tela padrão (maquete aprovada pelo dono, 03/12/2026): os cartazes das matérias; cada "Revisar" abre a revisão
-  // geral da matéria (o conteúdo teórico). A linha de atalhos do pé saiu a pedido do dono (05/12/2026); as outras partes seguem em ?aba=...
-  if (!aba) {
-    const ativos = CARTAZES.filter((c) => MATERIAS_ATIVAS.some((m) => m.id === c.id));
-    return (
-      <div className="conteudo rm">
-        <div className="rm-aq" aria-hidden />
-        <div className="in2-fundo" aria-hidden />
-        <div className="rm-in">
-          <header className="rm-tp"><h1>Escolha uma matéria e revise.</h1></header>
-          <section className="rm-fila rm-cima" aria-label="Matemática, Português, Química e Biologia">
-            {ativos.slice(0, 4).map((c) => <Cartaz key={c.id} c={c} />)}
-          </section>
-          <section className="rm-fila rm-baixo" aria-label="Física, História, Geografia, Inglês, Filosofia e Sociologia">
-            {ativos.slice(4).map((c) => <Cartaz key={c.id} c={c} />)}
-          </section>
-        </div>
-      </div>
-    );
-  }
+  // Tela padrão (maquete aprovada pelo dono, 03/12/2026): os cartazes (CartazesRevisao, acima, sem os bancos); aqui só
+  // as outras partes (?aba=...)
+  if (!aba) return <CartazesRevisao />;
 
   return (
     <div className="conteudo">
