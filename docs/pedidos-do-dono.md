@@ -89,3 +89,9 @@ Tudo o que o dono envia (texto, imagem, prancha) tem uso e fica registrado com d
 - **Textos do site curtos (03/12/2026):** "você precisa mudar a forma como escreve as informações para o site, são estranhas, muito ao pé da letra; podem até ser encurtadas ou nem existir às vezes." Textos de tela curtos, naturais, só o que ajuda; nada de explicar o óbvio.
 - **Questões sortidas (03/12/2026):** pedido e depois cancelado pelo dono ("esqueça questões sortidas").
 - **Papel do Ateliê (05/12/2026):** "cada sessão é responsável por uma aba do site. você é responsável pelos detalhes que os outros designs deixaram passar, como correções visuais." O Ateliê varre o site (computador, claro e escuro) atrás de defeitos visuais que escaparam das sessões donas de cada aba (corte, desalinhamento, sobreposição, contraste, espaço quebrado, inconsistência com o DESIGN.md) e corrige. Correção de defeito vai direto (trabalho autônomo); o que mudar o visual aprovado vai antes à página de aprovação. Avisar a coordenadora quando a correção cair numa aba de outra sessão. **Correções o Ateliê faz e publica (dono, 07/12/2026):** depois de conferir, publicar no link público sem esperar outra sessão, e avisar o dono.
+
+## 07/12/2026 — Página de aprovação sempre limpa
+"limpe o artefato, eu quero que quando já está decidido tal alterações o artefato seja limpo e atualizado para colocar novas propostas visuais e alterações."
+- A página de aprovação (https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua) mostra só propostas **sem resposta**. Assim que o dono responde (Sim ou Não), quem publicou a proposta a tira da página na sua próxima publicação.
+- As respostas continuam guardadas no banco da página (coleção `respostas`), para cada sessão ler o que foi decidido.
+- Ao publicar, partir sempre da versão que está no ar (ler a página antes), tirar as propostas já respondidas e acrescentar as novas.
