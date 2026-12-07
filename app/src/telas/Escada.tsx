@@ -15,7 +15,7 @@ import type { MateriaId } from '../dados/tipos';
 import { textoDegrau } from '../logica/escada';
 import { useResumos } from '../dados/revisao';
 import { ResumoSubtemaView } from '../ui/revisao/ResumoSubtema';
-import { AvisoRegiao, FiltroRegiaoBotao, FiltroRegiaoChips, useRegiao } from '../ui/FiltroRegiao';
+import { AvisoRegiao, FiltroRegiaoBotao, useRegiao } from '../ui/FiltroRegiao';
 import { filtraRegiao, passa } from '../logica/regiao';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
 import type { Questao } from '../dados/tipos';
@@ -96,7 +96,8 @@ export function Escada() {
         {cel && <FiltroRegiaoBotao />}
         <p className="sub num" data-gt-livre={cel ? '' : undefined}>{plural(l.length, 'questão real', 'questões reais')} · do básico ao avançado</p>
       </div>
-      {!cel && <FiltroRegiaoChips />}
+      {/* computador: o mesmo botão de região do celular, logo abaixo do título (designer das matérias, 07/12/2026) */}
+      {!cel && <div className="rg-linha"><FiltroRegiaoBotao /></div>}
       <AvisoRegiao f={fr} livre={cel} />
 
       {/* no celular a frase, o aviso e este cartão vêm logo abaixo do título, sem ir para a linha da grade: o "Começar"

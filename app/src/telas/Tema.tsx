@@ -6,7 +6,7 @@ import { materia as infoMateria } from '../dados/materias';
 import { useMateriaEstado } from '../estado/loja';
 import { progressoEscada } from '../logica/estatisticas';
 import { desempenhoPorNivel, nomeNivel } from '../logica/nivel';
-import { Barra, Carregando, cap, plural, useTitulo } from '../ui/comum';
+import { Barra, Carregando, cap, plural, useCelular, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
 import { Lupa } from '../ui/QuestaoCartao';
 import { IcTema } from '../ui/IconeTema';
@@ -22,7 +22,7 @@ import { emDias } from '../logica/revisao';
 import { legendaFigura } from '../logica/legendaFigura';
 import { figuraEscura } from '../logica/figuraEscura';
 import type { EstadoMateria } from '../estado/tipos';
-import { AvisoRegiao, FiltroRegiaoChips, useRegiao } from '../ui/FiltroRegiao';
+import { AvisoRegiao, FiltroRegiaoBotao, FiltroRegiaoChips, useRegiao } from '../ui/FiltroRegiao';
 import { deFiltro, filtraTema } from '../logica/regiao';
 
 /** Linha em frase do "No caderno" (decisão d09 do dono, 02/12/2026): pauta própria, mais baixa, na medida da letra do
@@ -114,6 +114,7 @@ function fraseDe(mod: Modulo, sub: string): string {
 /** Tela do tema (sistema do protótipo, #v-modulo): "Todos os temas", capa do tema (ícone, números, barras por nível,
  *  Começar e Teoria em cartões) e "O que você vai encontrar" (os conteúdos, cada um com a sua frase). */
 export function Tema() {
+  const cel = useCelular();
   const { m, mod: modId } = useParams() as { m: MateriaId; mod: string };
   const [qs, setQs] = useSearchParams();
   const abaPedida = qs.get('aba') === 'teoria' ? 'teoria' : qs.get('aba') === 'revisao' ? 'revisao' : 'conteudos';
@@ -166,7 +167,7 @@ export function Tema() {
       <CabMateria m={m} nome={nomeMat} titulo={false} />
       <FaixaTemas mc={mc} s={s} atual={mod.id} compacta />
       <div className="tp-topo"><Link to={`/m/${m}`} className="tp-volta"><Icone nome="esquerda" />Todos os temas</Link></div>
-      {subs.length > 0 && <div className="tp-regiao"><FiltroRegiaoChips /><AvisoRegiao f={ft} onde="neste tema" semNumero /></div>}
+      {subs.length > 0 && <div className="tp-regiao">{/* computador: um botão só (designer das matérias, 07/12/2026); celular sem mudança */}{cel ? <FiltroRegiaoChips /> : <FiltroRegiaoBotao />}<AvisoRegiao f={ft} onde="neste tema" semNumero /></div>}
 
       <section className="tp-capa" aria-labelledby="tp-tit">
         <div className="tp-cab">
