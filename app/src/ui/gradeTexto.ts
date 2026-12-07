@@ -69,8 +69,24 @@ function medeCorte(el: HTMLElement) {
   baixoSobra.set(el, Math.max(0, b));
 }
 
+/** Retrato do que o alinhamento mexe: largura da coluna e posição/altura de cada bloco e texto marcado. Igual ao da última
+ *  vez = nada mudou, e refazer as margens só faria a página "pular" no meio do quadro (cada medida forçada conta no CLS;
+ *  auditoria da coordenação, 07/12/2026: CLS 3,3 na página da matéria, com as colunas do "Meu progresso" crescendo). */
+let ultimoRetrato = '';
+function retrato(cont: HTMLElement): string {
+  const r = cont.getBoundingClientRect();
+  const partes: (string | number)[] = [Math.round(r.width), Math.round(r.left), location.hash];
+  for (const el of Array.from(cont.querySelectorAll<HTMLElement>(`:scope > *, ${SELETOR_TITULO}, ${SELETOR_TEXTO}`))) {
+    const b = el.getBoundingClientRect();
+    partes.push(Math.round(b.top - r.top), Math.round(b.height), Math.round(b.width));
+  }
+  return partes.join(',');
+}
+
 function alinha() {
   if (!document.documentElement.classList.contains('grade-texto')) return;
+  const c0 = document.querySelector<HTMLElement>('.conteudo');
+  if (c0 && retrato(c0) === ultimoRetrato) return;
   // volta tudo ao original antes de medir (tela nova, largura nova)
   // faixas que rolam de lado (faixa de temas): refazer as margens muda o layout e o encaixe da rolagem as puxava de volta
   // ao começo; guarda a posição e devolve no fim (revisão funcional, 02/12/2026)
@@ -90,6 +106,7 @@ function alinha() {
   if (!cont) { devolve(); return; }
   try { alinhaBlocos(cont); devolve(); } finally {
     for (const [r, x] of rolos) if (Math.abs(r.scrollLeft - x) > 0.5) r.scrollTo({ left: x, behavior: 'instant' });
+    ultimoRetrato = retrato(cont);
   }
 }
 
@@ -209,12 +226,16 @@ export function iniciaGradeTexto() {
   if (SEM_TRIM) document.documentElement.classList.add('gt-sem-trim');
   let pedido = 0;
   const agenda = () => { if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; alinha(); }); };
+  // bloco que entrou ou mudou de tamanho: alinha já, antes de a tela ser pintada (o observador roda antes da pintura),
+  // para o bloco nunca aparecer um quadro fora da grade e depois pular (CLS; auditoria da coordenação, 07/12/2026).
+  // O retrato em alinha() impede repetição quando nada mudou.
+  const ja = () => { if (pedido) { cancelAnimationFrame(pedido); pedido = 0; } alinha(); };
   const raiz = document.getElementById('raiz');
   // mudanças só dentro da faixa de temas (setas que aparecem e somem ao rolar) não mexem na altura de nada: não realinha,
   // para não interromper a rolagem da faixa (revisão 02/12)
   const soNaFaixa = (ms: MutationRecord[]) => ms.every((m) => { const t = m.target instanceof Element ? m.target : m.target.parentElement; return !!t?.closest('.faixa-temas'); });
-  if (raiz) new MutationObserver((ms) => { if (!soNaFaixa(ms)) agenda(); }).observe(raiz, { childList: true, subtree: true, characterData: true });
-  const ro = new ResizeObserver(agenda);
+  if (raiz) new MutationObserver((ms) => { if (!soNaFaixa(ms)) ja(); }).observe(raiz, { childList: true, subtree: true, characterData: true });
+  const ro = new ResizeObserver(ja);
   const observa = () => { const c = document.querySelector('.conteudo'); if (c) ro.observe(c); };
   new MutationObserver(observa).observe(document.body, { childList: true, subtree: true });
   addEventListener('resize', agenda);

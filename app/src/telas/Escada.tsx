@@ -1,6 +1,6 @@
 import { esqueceRespostas } from '../logica/historico';
 import { Link, useParams } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useMateria } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
 import { pegaEstado, useMateriaEstado } from '../estado/loja';
@@ -50,6 +50,12 @@ export function Escada() {
   const rg = useRegiao();
   const cel = useCelular(); // celular: a região é um botão só (proposta 5)
   const resumos = useResumos(m); // comando 35: resumo curto do conteúdo
+  // o resumo chega depois (arquivo à parte): o que vem abaixo do "Treine sua evolução" só entra junto com ele, para nada
+  // ser empurrado depois de aparecer (CLS 0,7 na tela do conteúdo; auditoria da coordenação, 07/12/2026). Se o arquivo
+  // demorar, entra assim mesmo depois de 1,5 s.
+  const [esperouResumo, setEsperouResumo] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setEsperouResumo(true), 1500); return () => clearTimeout(t); }, [m]);
+  const corpoPronto = resumos !== null || esperouResumo;
   const mod = mc?.conteudo.modulos.find((x) => x.id === sub.split('.')[0]);
   const conteudo = mod?.subs.find((x) => x.id === sub);
   useTitulo(conteudo ? cap(conteudo.nome) : 'Conteúdo');
@@ -119,6 +125,7 @@ export function Escada() {
           : <Link to={`/m/${m}/q/${(prox || l[0]).id}?ctx=escada`} className="btn" onClick={() => { if (!prox) esqueceRespostas(l.map((x) => x.id)); }}>{p.feitas === 0 ? 'Começar' : prox ? 'Continuar' : 'Refazer do início'} <Icone nome="direita" /></Link>}
       </div>
 
+      {corpoPronto && <>
       {resumos?.[sub]?.length ? (
         <section className="secao tp-bloco rs-secao" aria-label="Resumo do conteúdo">
           <h2 className="sec-tit">Resumo</h2>
@@ -209,6 +216,7 @@ export function Escada() {
           </section>
         );
       })}
+      </>}
       </div>
     </div>
   );
