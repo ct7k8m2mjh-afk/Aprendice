@@ -9,6 +9,7 @@ import { EnunciadoQuestao } from '../ui/QuestaoCartao';
 import { useProvaCompleta } from '../dados/provasCompletas';
 import { CabQuestaoSim, grupoDoItem, nomeConteudoDoItem, ordenaGrupos, questaoDoItem } from './SimuladoExec';
 import { ResolucaoView } from '../ui/Resolucao';
+import { NumeroDaProva } from '../logica/numeroProva';
 import { classeCorSimulado } from '../logica/simulados';
 import type { MateriaId, Resolucao } from '../dados/tipos';
 
@@ -125,9 +126,10 @@ export function SimuladoResultado() {
               <span className="sr-pos num" aria-live="polite"><b>Questão {f.itens.indexOf(itAberto) + 1}</b> de {f.itens.length}</span>
               <button type="button" className="btn sec peq" onClick={() => passa(proxId)} disabled={!proxId} aria-label="Próxima questão" title="Próxima questão (→)"><span>Próxima</span><Icone nome="direita" tam={16} /></button>
             </div>
-            <article className="folha q-cartao"><EnunciadoQuestao q={qAberta} print={qqAberta?.print ?? null} {...(itAberto.p
+            {/* número no print só na prova inteira (dono, 07/12/2026) */}
+            <NumeroDaProva.Provider value={!!itAberto.p}><article className="folha q-cartao"><EnunciadoQuestao q={qAberta} print={qqAberta?.print ?? null} {...(itAberto.p
                 ? { semFonte: true, antes: <CabQuestaoSim n={f.itens.indexOf(itAberto) + 1} grupo={itAberto.m ? nomeMateria(itAberto.m) : grupoDoItem(itAberto)} nome={nomeConteudoDoItem(itAberto, qAberta.sub, todas)} /> }
-                : { numero: grupoDoItem(itAberto) })} /></article>
+                : { numero: grupoDoItem(itAberto) })} /></article></NumeroDaProva.Provider>
             <ResolucaoView q={qAberta} r={qAberta.res || res[qAberta.id]} marcada={itAberto.letra} />
           </div>
         )}

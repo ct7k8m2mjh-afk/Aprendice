@@ -14,6 +14,7 @@ import { Carregando, formataTempo, plural, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
 import { BotaoTelaCheia, EnunciadoQuestao, RespostaCartao, mostraPainel } from '../ui/QuestaoCartao';
 import { ResolucaoView } from '../ui/Resolucao';
+import { NumeroDaProva } from '../logica/numeroProva';
 import { defineTelaCheia } from '../ui/telaCheia';
 import type { Letra, MateriaId, Questao, Resolucao } from '../dados/tipos';
 import type { ItemSimulado, SimuladoAndamento, SimuladoFeito } from '../estado/tipos';
@@ -376,6 +377,9 @@ export function SimuladoExec() {
           <button className="btn" onClick={() => pausa(false)}>Continuar <Icone nome="play" tam={16} /></button>
         </div>
       ) : q && it ? (
+        // o número da questão no print vale só no simulado da prova inteira (dono, 07/12/2026); no simulado por conteúdo
+        // e no "refazer erradas" dele o print aparecia com o número da prova original ("QUESTÃO 92" na questão 2 de 6)
+        <NumeroDaProva.Provider value={!!it.p}>
         <div className={'q-corpo' + (it.m ? ` m-${it.m}` : '')}>
           <div className={'q-grade' + (revelado ? ' respondida' : '')}>
             {/* computador: resposta numa coluna ao lado do print, para a questão inteira caber na tela (dono, 27/11/2026, forma 2);
@@ -423,6 +427,7 @@ export function SimuladoExec() {
           </div>
           {revelado && sim.modo === 'treino' && <div className="q-correcao-baixo"><ResolucaoView q={q} r={q.res || (res ? res[q.id] : undefined)} marcada={escolha} /></div>}
         </div>
+        </NumeroDaProva.Provider>
       ) : <Carregando />}
 
       {confirmaFim && (
