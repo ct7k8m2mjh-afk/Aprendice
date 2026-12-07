@@ -289,6 +289,9 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .questao-tela.q-fixa > .q-grade { flex: 1; min-height: 0; align-items: stretch; }
 .questao-tela.q-fixa .q-grade > .q-cartao { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .questao-tela.q-fixa .q-cartao > .q-resp { margin-top: auto; }
+/* alternativas em texto (a resposta não fica presa): os botões ficam presos no pé do cartão, sempre à vista
+   (designer das matérias, 07/12/2026: "Próxima questão" ficava cortado embaixo do cartão) */
+.questao-tela.q-fixa .q-resp.com-texto .q-acoes { position: sticky; bottom: 0; z-index: 5; margin-top: 10px; padding: 10px 0 14px; background: var(--folha); }
 .questao-tela.q-fixa .q-grade > .q-lado { position: static; height: 100%; max-height: none; min-height: 0; }
 .q-lado-corpo:has(> .resolucao.em-partes) { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 16px; }
 

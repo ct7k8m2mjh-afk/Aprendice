@@ -6,7 +6,7 @@ import { Icone } from './Icone';
  * As peças (Por que eu errei, Resposta correta + pegadinha, cada passo da resolução em texto, Por que as outras...) vão
  * enchendo a parte na ordem; só começa uma parte nova quando a próxima peça não cabe ("dividir só se fizer sentido").
  * A resolução animada (`cheia`) ocupa uma parte sozinha, com a folha do tamanho que sobra. Embaixo, "Anterior" e
- * "Próxima"; na última parte, o botão da próxima questão (`fim`).
+ * o botão que diz o que vem na parte seguinte ("Ver a resposta", "Ver a resolução"); na última parte, o botão da próxima questão (`fim`).
  */
 export interface Peca {
   id: string;
@@ -18,6 +18,15 @@ export interface Peca {
 }
 
 const VAO = 16;
+
+/** O botão de avançar diz o que vem na parte seguinte (revisão do designer das matérias, 07/12/2026: "Próxima" se
+ *  confundia com "Próxima questão", que fica ao lado no cartão da questão). */
+export function rotuloParte(id: string | undefined): string {
+  if (!id) return 'Continuar';
+  if (id === 'resposta') return 'Ver a resposta';
+  if (id === 'animada' || id === 'passo-0') return 'Ver a resolução';
+  return 'Continuar';
+}
 
 export function reparte(pecas: Peca[], alt: Map<string, number>, H: number): number[][] {
   const pags: number[][] = [];
@@ -96,7 +105,7 @@ export function Paginas({ pecas, fim, inicio, chave }: { pecas: Peca[]; fim: Rea
           </span>
         ) : <span />}
         {atual < total - 1
-          ? <button type="button" className="btn" onClick={() => vai(atual + 1)}>Próxima <Icone nome="direita" /></button>
+          ? <button type="button" className="btn" onClick={() => vai(atual + 1)}>{rotuloParte(pecas[pags?.[atual + 1]?.[0] ?? -1]?.id)} <Icone nome="direita" /></button>
           : fim}
       </nav>
     </div>

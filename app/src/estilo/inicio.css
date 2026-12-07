@@ -244,9 +244,11 @@
 /* ===================== Capa da matéria (comando 32) =====================
    Faixa 3:1 das referências (docs/capas/<matéria>/REF-CLARO e REF-ESCURO): fundo suave da paleta (--s), objetos à
    direita na caixa medida na referência (dados/capas.ts) e o cabeçalho da matéria à esquerda. --H = altura da faixa
-   (3:1 da largura, entre 150 e 300 px); a arte é posta a partir de --H, então não deforma quando a faixa fica mais larga. */
+   (3:1 da largura, entre 120 e 210 px); a arte é posta a partir de --H, então não deforma quando a faixa fica mais larga. */
 .capa-mat-env { container-type: inline-size; margin: 0 0 18px; }
-.capa-mat { --H: clamp(120px, 33.333cqw, 300px); position: relative; display: flex; align-items: center; min-height: var(--H); padding: 20px 28px;
+/* até 210 px de altura (designer das matérias, 07/12/2026: com 300 px o "Começar treino" ficava abaixo da dobra no
+   computador); a arte acompanha --H e não deforma */
+.capa-mat { --H: clamp(120px, 33.333cqw, 210px); position: relative; display: flex; align-items: center; min-height: var(--H); padding: 20px 28px;
   border-radius: var(--r-dest); overflow: hidden;
   /* degradê na cor da matéria, claro atrás do título e mais forte atrás da arte, para a arte não sumir no fundo
      (dono, 28/11/2026: "Ideia 1, degradê A"; antes: véu liso de 45% de --s, 22/11) */

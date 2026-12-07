@@ -15,7 +15,7 @@ import type { MateriaId } from '../dados/tipos';
 import { textoDegrau } from '../logica/escada';
 import { useResumos } from '../dados/revisao';
 import { ResumoSubtemaView } from '../ui/revisao/ResumoSubtema';
-import { AvisoRegiao, FiltroRegiaoBotao, FiltroRegiaoChips, useRegiao } from '../ui/FiltroRegiao';
+import { AvisoRegiao, FiltroRegiaoBotao, useRegiao } from '../ui/FiltroRegiao';
 import { filtraRegiao, passa } from '../logica/regiao';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
 import type { Questao } from '../dados/tipos';
@@ -96,7 +96,8 @@ export function Escada() {
         {cel && <FiltroRegiaoBotao />}
         <p className="sub num" data-gt-livre={cel ? '' : undefined}>{plural(l.length, 'questão real', 'questões reais')} · do básico ao avançado</p>
       </div>
-      {!cel && <FiltroRegiaoChips />}
+      {/* computador: o mesmo botão de região do celular, logo abaixo do título (designer das matérias, 07/12/2026) */}
+      {!cel && <div className="rg-linha"><FiltroRegiaoBotao /></div>}
       <AvisoRegiao f={fr} livre={cel} />
 
       {/* no celular a frase, o aviso e este cartão vêm logo abaixo do título, sem ir para a linha da grade: o "Começar"
@@ -104,7 +105,7 @@ export function Escada() {
       <div className="escada-acao folha" data-gt-livre={cel ? '' : undefined}>
         <div style={{ flex: 1 }}>
           <b>Treine sua evolução</b>
-          <p className="fraco" style={{ fontSize: 14, margin: '2px 0 8px' }}>Do básico ao avançado: você identifica em que nível tem mais dificuldade.</p>
+          <p className="fraco" style={{ fontSize: 14, margin: '2px 0 8px' }}>Do básico ao avançado.</p>
           <span className="num fraco" style={{ fontSize: 14 }}>{p.feitas} de {p.total} feitas · {p.certas} certas</span>
           <Barra valor={p.feitas / p.total} rotulo="Progresso no conteúdo" />
         </div>

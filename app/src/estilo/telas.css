@@ -182,6 +182,15 @@ a.tit-mat:hover { text-decoration: none; filter: brightness(1.1); }
 @media (max-width: 700px) { .lista-escadas { padding: 4px 16px; border-radius: var(--r); } .le-link { gap: 12px; } .le-link .ic3d { width: 44px !important; height: 44px !important; } }
 .escada-acao { display: flex; align-items: center; gap: 18px; padding: 18px 22px; border-radius: var(--r-bloco); box-shadow: var(--sombra-folha); }
 .escada-acao b { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 600; }
+/* Treine sua evolução em destaque (designer das matérias, 07/12/2026): é a ação principal do conteúdo; leva a lavagem
+   da matéria da capa do tema e o botão grande do "Começar" do tema; só no computador */
+@media (min-width: 641px) {
+  .escada-acao.folha { padding: 22px 26px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 15%, var(--folha)), color-mix(in srgb, var(--c) 4%, var(--folha)) 70%);
+    border: 1px solid color-mix(in srgb, var(--c) 24%, transparent); }
+  /* o botão casa com o "Começar" do tema (.btn.tp-comecar): 60 px, canto 14, letra do botão do sistema, ícone 22 px */
+  .escada-acao.folha > .btn { min-height: 60px; padding: 16px 34px; border-radius: 14px; gap: 10px; box-shadow: none; }
+  .escada-acao.folha > .btn .ic { width: 22px; height: 22px; }
+}
 .escada-acao .barra { margin-top: 8px; }
 @media (max-width: 640px) { .escada-acao { flex-direction: column; align-items: stretch; padding: 16px; } }
 .sanfona { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--tinta) 7%, transparent); color: var(--tinta); font-weight: 500; font-size: 15px; }
@@ -781,9 +790,6 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
   .rg-menu { display: contents; }
   /* o botão fica centrado nas maiúsculas da primeira linha do título (título longo quebra ao lado dele) */
   .rg-bt { grid-column: 2; grid-row: 1; align-self: start; margin-top: -4px; max-width: 52vw; white-space: nowrap; }
-  .rg-bt b { overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: var(--tinta); }
-  .rg-bt .ic { flex: none; color: var(--lapis); }
-  .rg-bt[aria-expanded='true'] { border-color: var(--borda2); color: var(--tinta); }
 
   .tela-conteudo .tema-cab.tit-longo h1 { grid-column: 1 / -1; }
   .tela-conteudo .tema-cab.tit-longo .rg-bt { grid-row: 2; grid-column: 1 / -1; justify-self: start; margin-top: -4px; max-width: 100%; }
@@ -792,21 +798,33 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
   .tela-conteudo .tema-cab.tit-longo .rg-pop { grid-row: 2; grid-column: 1 / -1; left: 0; right: auto; }
 
   /* a lista abre logo abaixo do botão, alinhada à direita dele */
-  .rg-pop { position: absolute; z-index: 20; grid-column: 2; grid-row: 1; top: calc(100% + 6px); right: 0;
-    width: min(300px, calc(100vw - 2 * var(--pag-x, 16px))); max-height: min(70vh, 480px); overflow-y: auto; overscroll-behavior: contain;
-    padding: 6px; border: 1px solid var(--linha); border-radius: 12px; background: var(--folha); box-shadow: var(--sombra-alta); }
-  .rg-lista { display: flex; flex-direction: column; }
-  .rg-op { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px;
-    border: 0; border-radius: 8px; background: none; color: var(--tinta); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
-  .rg-op:hover, .rg-op:focus-visible { background: var(--sv2, color-mix(in srgb, var(--tinta) 5%, transparent)); }
-  .rg-op:focus-visible { outline: 2px solid var(--t-texto, var(--tinta)); outline-offset: -2px; }
-  .rg-op[aria-selected='true'] { font-weight: 600; }
-  .rg-op[aria-selected='true'] .ic { color: var(--t-texto, var(--tinta)); }
-  .rg-op-txt { display: flex; flex-direction: column; min-width: 0; }
-  .rg-op-txt small { font-size: 13px; font-weight: 400; color: var(--lapis); }
-  .rg-frase { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 6px 0 0; padding: 10px 12px 6px; border-top: 1px solid var(--linha);
-    font-size: 14px; line-height: 1.4; color: var(--lapis); }
-  .rg-frase b { font-weight: 600; color: var(--tinta); }
-  .rg-pop .fr-seletor { margin: 4px 6px 6px; padding: 12px; }
+  .rg-pop { grid-column: 2; grid-row: 1; right: 0; width: min(300px, calc(100vw - 2 * var(--pag-x, 16px))); }
+}
+/* botão de região também no computador (designer das matérias, 07/12/2026, com o sim do dono às recomendações): no tema e
+   no conteúdo, a fileira de 9 chips e a frase viram um botão só, "Região: ENEM ▾"; a frase e o "Trocar" ficam na lista */
+.rg-bt b { overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: var(--tinta); }
+.rg-bt .ic { flex: none; color: var(--lapis); }
+.rg-bt[aria-expanded='true'] { border-color: var(--borda2); color: var(--tinta); }
+.rg-pop { position: absolute; z-index: 20; top: calc(100% + 6px); max-height: min(70vh, 480px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 6px; border: 1px solid var(--linha); border-radius: 12px; background: var(--folha); box-shadow: var(--sombra-alta); }
+.rg-pop .rg-lista { display: flex; flex-direction: column; }
+@media (max-width: 640px) { .rg-lista { display: flex; flex-direction: column; } } /* como era no celular (vale também para a lista da Revisão geral) */
+.rg-op { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px;
+  border: 0; border-radius: 8px; background: none; color: var(--tinta); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.rg-op:hover, .rg-op:focus-visible { background: var(--sv2, color-mix(in srgb, var(--tinta) 5%, transparent)); }
+.rg-op:focus-visible { outline: 2px solid var(--t-texto, var(--tinta)); outline-offset: -2px; }
+.rg-op[aria-selected='true'] { font-weight: 600; }
+.rg-op[aria-selected='true'] .ic { color: var(--t-texto, var(--tinta)); }
+.rg-op-txt { display: flex; flex-direction: column; min-width: 0; }
+.rg-op-txt small { font-size: 13px; font-weight: 400; color: var(--lapis); }
+.rg-frase { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 6px 0 0; padding: 10px 12px 6px; border-top: 1px solid var(--linha);
+  font-size: 14px; line-height: 1.4; color: var(--lapis); }
+.rg-frase b { font-weight: 600; color: var(--tinta); }
+.rg-pop .fr-seletor { margin: 4px 6px 6px; padding: 12px; }
+@media (min-width: 641px) {
+  .rg-menu { position: relative; display: inline-flex; }
+  .rg-linha { margin: 12px 0 0; }
+  .rg-bt { white-space: nowrap; }
+  .rg-pop { left: 0; width: 320px; }
 }
 .busca-item[class*=' m-'] .mini-ic:not(.mini-ponto) { color: var(--t-texto); } /* matérias na busca: ícone do menu na cor da matéria (varredura de 05/12/2026) */
