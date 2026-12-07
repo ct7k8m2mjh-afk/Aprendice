@@ -123,6 +123,14 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .q-print-img { display: block; width: 100%; padding: 0; border: 0; background: #FFFFFF; cursor: zoom-in; }
 .q-print-img img { display: block; width: 100%; height: auto; }
 [data-theme='dark'] .q-print-img img { filter: brightness(.88) contrast(1.02); }
+/* número da questão escondido no print fora do simulado (ImgPrint; dono, 07/12/2026): corte do topo ou papel por cima */
+.np-corte { display: block; overflow: hidden; }
+.np-caixa { position: relative; display: block; line-height: 0; }
+.np-tampa { position: absolute; background: #FFFFFF; }
+[data-theme='dark'] .q-print-img .np-tampa { filter: brightness(.88) contrast(1.02); }
+.lupa-np { position: relative; display: inline-block; line-height: 0; max-width: min(1200px, 100%); }
+.lupa-np .np-caixa { display: inline-block; }
+.lupa-np img { max-width: 100%; max-height: calc(100dvh - 32px); background: #fff; border-radius: 8px; box-shadow: var(--sombra-alta); cursor: zoom-out; }
 .q-print-pe { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px 8px; border-top: 1px dashed #DAD5C8; background: #FBFAF7; font-weight: 600; font-size: 13px; letter-spacing: .02em; color: #5F5B50; }
 .q-print .q-amplia { position: static; opacity: 1; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid #DAD5C8; border-radius: 999px; background: #F1EEE6; color: #3E3A31; font: inherit; }
 .q-print .q-amplia:hover { background: #E9E5DA; }

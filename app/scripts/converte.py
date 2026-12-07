@@ -1322,6 +1322,33 @@ def treino_geral_novas():
     return rel
 
 
+def marca_numero_print():
+    """Onde está o número da questão dentro do print (dono, 07/12/2026: o número aparece só nos simulados da prova
+    inteira; nas questões abertas pela aba Matérias o print não mostra o número). Mapa em
+    conteudo-fonte/provas/numero-print.json, feito pelo leitor de imagem e conferido: {print: {"c": corte do topo em
+    fração da largura} ou {"m": [x0, y0, x1, y1] em fração da largura e da altura}}. Vai para o banco como `np`."""
+    arq = os.path.join(FONTE_PROVAS, 'numero-print.json')
+    if not os.path.exists(arq):
+        return 0
+    mapa = ler(arq)
+    n = 0
+    for m in MATERIAS + NOVAS:
+        f = os.path.join(DESTINO, m, 'banco.json')
+        if not os.path.exists(f):
+            continue
+        banco = ler(f)
+        muda = False
+        for q in banco:
+            v = mapa.get(q.get('print') or '')
+            if v:
+                q['np'] = v
+                n += 1
+                muda = True
+        if muda:
+            gravar(f, banco)
+    return n
+
+
 def main():
     if '--pacotes-provas' in sys.argv:
         pacotes_provas(sys.argv[sys.argv.index('--pacotes-provas') + 1])
@@ -1361,6 +1388,8 @@ def main():
     print('questões indisponíveis (selo no site, fora de treinos e simulados)', relatorio['indisponiveis'])
     relatorio['regioes'] = marca_regioes()
     print('região da prova de cada questão', relatorio['regioes'])
+    relatorio['numero_no_print'] = marca_numero_print()
+    print('número da questão escondido no print fora do simulado', relatorio['numero_no_print'])
     # revisão em slides: depois das matérias (alimenta a Teoria em cartões no materia.json de cada uma)
     relatorio['revisao'] = revisao.converte()
     print('revisão em slides', relatorio['revisao'])

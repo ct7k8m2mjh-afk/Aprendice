@@ -18,7 +18,7 @@ export function textoAlternativo(q: Questao) {
 }
 
 /** Lupa: a imagem ampliada sobre um véu escuro (print da questão; figura da teoria, dono 23/11/2026, com `figura`). */
-export function Lupa({ src, alt, aoFechar, figura = false }: { src: string; alt: string; aoFechar: () => void; figura?: boolean }) {
+export function Lupa({ src, alt, aoFechar, figura = false, np }: { src: string; alt: string; aoFechar: () => void; figura?: boolean; np?: Questao['np'] }) {
   useEffect(() => {
     const f = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); aoFechar(); } };
     addEventListener('keydown', f, true);
@@ -27,9 +27,30 @@ export function Lupa({ src, alt, aoFechar, figura = false }: { src: string; alt:
   return (
     <div className={'veu lupa' + (figura ? ' lupa-fig' : '')} onClick={aoFechar} role="dialog" aria-modal="true" aria-label={figura ? 'Figura ampliada' : 'Questão ampliada'}>
       <button className="btn-ic lupa-fecha" onClick={aoFechar} aria-label="Fechar" autoFocus><Icone nome="fechar" /></button>
-      <img src={src} alt={alt} onClick={(e) => e.stopPropagation()} />
+      {np ? <span className="lupa-np" onClick={(e) => e.stopPropagation()}><ImgPrint src={src} alt={alt} np={np} lupa /></span>
+        : <img src={src} alt={alt} onClick={(e) => e.stopPropagation()} />}
     </div>
   );
+}
+
+/** Imagem do print. Fora dos simulados da prova inteira o número da questão some do print (dono, 07/12/2026):
+ *  `np.cw`/`np.ch` cortam o cabeçalho do topo ("QUESTÃO 146"); `np.m` cobre só o número com o papel da página.
+ *  A imagem original não muda (no simulado ela aparece inteira). */
+export function ImgPrint({ src, alt, np, lupa = false }: { src: string; alt: string; np?: Questao['np']; lupa?: boolean }) {
+  if (!np || (!np.m && !np.cw)) return <img src={src} alt={alt} />;
+  if (np.m) {
+    const [x0, y0, x1, y1] = np.m;
+    return (
+      <span className="np-caixa">
+        <img src={src} alt={alt} />
+        <i className="np-tampa" style={{ left: `${x0 * 100}%`, top: `${y0 * 100}%`, width: `${(x1 - x0) * 100}%`, height: `${(y1 - y0) * 100}%` }} aria-hidden />
+      </span>
+    );
+  }
+  // corte do topo: na tela a altura some de verdade (margem negativa em fração da largura); na lupa, recorte
+  return lupa
+    ? <img src={src} alt={alt} style={{ clipPath: `inset(${(np.ch || 0) * 100}% 0 0 0)` }} />
+    : <span className="np-corte"><img src={src} alt={alt} style={{ marginTop: `${-(np.cw || 0) * 100}%` }} /></span>;
 }
 
 /** Texto com a marcação da transcrição: **negrito**, ~~itálico~~, __sublinhado__ e quebras de linha. */
@@ -202,6 +223,9 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
   useLarguraPrint(prEl, src);
   const alt = textoAlternativo(q);
   const aprendice = ehQuestaoAprendice(q);
+  // o número da questão dentro do print só aparece no simulado da prova inteira (dono, 07/12/2026)
+  const comNumero = useNumeroDaProva();
+  const npTela = comNumero ? undefined : q.np;
   // a linha da fonte embaixo do texto (sem print à vista); com o print, ela fica no pé dele
   const linhaTexto = !semFonte && !fonteEmBaixo && !aprendice ? <LinhaFonte q={q} /> : null;
   return (
@@ -224,7 +248,7 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
       ) : src ? (
         <div className="q-print" ref={setPrEl}>
           <button className="q-print-img" onClick={() => setLupa(true)} aria-label="Ampliar a questão">
-            <img src={src} alt={alt} />
+            <ImgPrint src={src} alt={alt} np={npTela} />
           </button>
           <div className="q-print-pe">
             <button className="q-amplia" onClick={() => setLupa(true)}><Icone nome="lupa" tam={14} /> Ampliar</button>
@@ -246,7 +270,7 @@ export function EnunciadoQuestao({ m, q, numero, print, antes, depois, acao, sem
         <button className="q-ver-txt" onClick={() => setTxt(!txt)} aria-expanded={txt}><Icone nome="arquivo" tam={15} /> {txt ? 'Esconder texto' : 'Ver em texto'}</button>
       )}
       {src && txt && <div className="q-texto" style={{ whiteSpace: 'pre-line' }}>{alt}</div>}
-      {lupa && src && <Lupa src={src} alt={alt} aoFechar={() => setLupa(false)} />}
+      {lupa && src && <Lupa src={src} alt={alt} aoFechar={() => setLupa(false)} np={npTela} />}
     </div>
   );
 }
