@@ -80,11 +80,11 @@ export function Abertura() {
               letras nem linha de uma letra cruzando a outra */}
           <defs>
             <mask id="ab-mascara" maskUnits="userSpaceOnUse" x={-60} y={-60} width={LOGO.W + 120} height={LOGO.H + 120}>
-              <g className="ab-tr" fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth={120} strokeDasharray="0 99999">
+              <g className="ab-tr" fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth={130} strokeDasharray="0 99999">
                 {LOGO_GLIFOS.map((d, i) => <path key={i} d={d} />)}
               </g>
             </mask>
-            <mask id="ab-giz-m" maskUnits="userSpaceOnUse" x={900} y={700} width={2600} height={500}>
+            <mask id="ab-giz-m" maskUnits="userSpaceOnUse" x={900} y={700} width={2900} height={500}>
               <path className="ab-giz-guia" d={RISCO.guia} fill="none" stroke="#fff" strokeLinecap="butt" strokeWidth={170} strokeDasharray="0 99999" />
             </mask>
             <FiltroGiz id="ab-giz-f" />

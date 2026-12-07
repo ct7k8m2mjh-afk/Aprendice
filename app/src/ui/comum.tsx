@@ -1,15 +1,11 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { LOGO } from './logo-path';
+import { LOGO, RISCO } from './logo-path';
 import { MATERIAS, type Tons } from '../dados/materias';
 
 /** Risco de giz embaixo do logo (dono, 03/12/2026): forma desenhada à mão (começa cheia, afina no fim), na cor lima,
  *  com a borda irregular e as falhas do giz (filtro). Coordenadas do viewBox do logo. A abertura usa a mesma forma e
  *  a revela seguindo RISCO.guia, como a mão riscando. */
-export const RISCO = {
-  d: 'M1050 1000Q1044 950 1096 946C1640 918 2480 862 3270 866Q3322 868 3310 904Q3298 930 3250 932C2480 950 1640 1022 1100 1056Q1056 1058 1050 1000Z',
-  guia: 'M1030 1008C1640 976 2480 912 3330 902',
-  cor: '#B6D312',
-};
+export { RISCO }; // risco de giz do logo refinado (proposta 2 aprovada pelo dono, 07/12/2026)
 export function FiltroGiz({ id }: { id: string }) {
   return (
     <filter id={id} x="-6%" y="-60%" width="112%" height="220%">
