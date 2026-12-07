@@ -272,15 +272,6 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .q-props dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--linha); font-weight: 500; overflow-wrap: anywhere; }
 .q-orig { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 10px; background: color-mix(in srgb, var(--tinta) 7%, transparent); color: var(--tinta); font-weight: 500; font-size: 15px; text-decoration: none; }
 .q-orig:hover { background: color-mix(in srgb, var(--tinta) 12%, transparent); }
-/* compacto (decisão d13 do dono, 02/12/2026: "reduza esta informação, está muito espaçada, ocupando muito espaço da
-   tela"): letra de informação (--fs-info), linhas juntas, ponto na altura da 1ª linha do nome */
-.q-rel { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--linha); }
-.q-rel h3 { margin: 0 0 4px; font-weight: 600; font-size: 16px; }
-.q-rel-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
-.q-rel-g a { display: flex; align-items: flex-start; gap: 8px; min-width: 0; padding: 5px 6px; border-radius: 8px; color: var(--tinta); text-decoration: none; }
-.q-rel-g a:hover { background: color-mix(in srgb, var(--tinta) 5%, transparent); }
-.q-rel-g a span { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 500; font-size: var(--fs-info); line-height: 1.3; }
-@media (max-width: 420px) { .q-rel-g { grid-template-columns: minmax(0, 1fr); } }
 /* duas colunas: o painel fica preso no alto e rola por dentro */
 @media (min-width: 1101px) {
   .casca.foco .q-grade > .q-lado { position: sticky; top: calc(52px + 12px); max-height: calc(100dvh - 52px - 32px); }
@@ -495,8 +486,6 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 @media (max-width: 900px) {
   .q-barq .t { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; text-overflow: clip; }
 }
-/* conteúdos relacionados (painel da questão): o nome inteiro, sem reticências */
-.q-rel-g a span { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; overflow-wrap: anywhere; }
 /* menu: rótulo do grupo com 41 px e meta da semana com 79 px, como no protótipo. O guia tipográfico dá 14 px / 1,4 a esses
    textos (o protótipo usava 13,5 px / 17 px): a diferença sai do respiro, não da letra */
 .lado .grupo { padding: 16px 12px 5px; }
@@ -682,7 +671,6 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
   .q-volta::before, .q-pausa::before, .q-tela::before, .q-marca::before, .q-ant::before, .q-amplia::before, .q-lf-prova::before, .q-ver-txt::before,
   .q-dica::before, .ra-bt::before, .ra-link::before, .q-orig::before {
     content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
-  /* conteúdos relacionados: lista compacta (d13); cada linha com 28 px ou mais de toque (WCAG 2.5.8: 24 px) */
   /* revisão de 20/11/2026, N8: o pé do print tem a altura do
      toque (o link da fonte não cai fora do quadro); Pausar e Tela cheia com 44 px entre os centros */
   .q-print-pe { min-height: 44px; padding-top: 4px; padding-bottom: 4px; }

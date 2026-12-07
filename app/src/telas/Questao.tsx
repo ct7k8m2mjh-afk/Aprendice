@@ -226,7 +226,6 @@ export function QuestaoTela() {
   const nomeMat = infoMateria(m)?.nome || '';
   const totalSeg = acum.current + crono.seg;
   const cartoesTeoria = (() => { const l = mod?.cartoes.filter((c) => c.sub === q.sub) || []; return l.length ? l : mod?.cartoes || []; })();
-  const relacionados = (mod?.subs || []).filter((x) => x.id !== q.sub && mc.porSub.get(x.id)?.length).slice(0, 4);
   const pedeDica = () => { setPista(true); setAba('res'); requestAnimationFrame(() => mostraPainel()); };
   // alternativas em texto: a linha da fonte vai embaixo delas; com o print, no pé do print (dono, 02/12/2026)
   const altTexto = !!q.transcricao || !urlPrint(m, q.id);
@@ -315,16 +314,6 @@ export function QuestaoTela() {
                 </div>
               )}
               {aba === 'fon' && <FonteQuestao q={q} />}
-              {relacionados.length > 0 && !(dupla && aba === 'res' && revelado) && (
-                <nav className="q-rel" aria-label="Conteúdos relacionados">
-                  <h3>Conteúdos relacionados</h3>
-                  <div className="q-rel-g">
-                    {relacionados.map((x) => (
-                      <Link key={x.id} to={`/m/${m}/escada/${x.id}`}><i className="ponto-sub" aria-hidden /><span>{cap(x.nome)}</span></Link>
-                    ))}
-                  </div>
-                </nav>
-              )}
             </div>
           </aside>
         </div>
@@ -370,7 +359,7 @@ function TopoTexto({ nome, nivel, n, de }: { nome: string; nivel: string; n?: nu
 
 /** Questão indisponível (decisão do dono, 19/11/2026): a banca do Aprendice acha o gabarito oficial errado e a banca da
  *  prova não publicou errata. Mesma estrutura da questão normal (barra com o lugar na lista do conteúdo, etiqueta de nível,
- *  marcador, cartão com o pé fixo, abas Teoria e Fonte, conteúdos relacionados); no lugar de "Sua resposta", o aviso
+ *  marcador, cartão com o pé fixo, abas Teoria e Fonte); no lugar de "Sua resposta", o aviso
  *  (.q-trava): sem alternativas, sem gabarito e sem correção. */
 function QuestaoIndisponivel({ m, q, mc, mod, sub, ctx, aoVoltar, etq }: { m: MateriaId; q: Questao; mc: MateriaCarregada; mod?: Modulo; sub?: { id: string; nome: string }; ctx: string; aoVoltar: () => void; etq?: ReactNode }) {
   const [aba, setAba] = useState<AbaPainel>('teo');
@@ -378,7 +367,6 @@ function QuestaoIndisponivel({ m, q, mc, mod, sub, ctx, aoVoltar, etq }: { m: Ma
   const eq = s.q[q.id];
   const nomeMat = infoMateria(m)?.nome || '';
   const cartoesTeoria = (() => { const l = mod?.cartoes.filter((c) => c.sub === q.sub) || []; return l.length ? l : mod?.cartoes || []; })();
-  const relacionados = (mod?.subs || []).filter((x) => x.id !== q.sub && mc.porSub.get(x.id)?.length).slice(0, 4);
   // "N de M" pela regra da questão normal: M = as questões respondíveis da mesma lista (região do aluno, com reserva; a
   // lista inteira quando a questão é de outra região), sem a indisponível; N = a respondível logo antes dela na ordem
   // do mais fácil ao mais difícil (a primeira, se ela vem antes de todas). Nada muda na contagem das outras.
@@ -422,16 +410,6 @@ function QuestaoIndisponivel({ m, q, mc, mod, sub, ctx, aoVoltar, etq }: { m: Ma
               </div>
             )}
             {aba === 'fon' && <FonteQuestao q={q} />}
-            {relacionados.length > 0 && (
-              <nav className="q-rel" aria-label="Conteúdos relacionados">
-                <h3>Conteúdos relacionados</h3>
-                <div className="q-rel-g">
-                  {relacionados.map((x) => (
-                    <Link key={x.id} to={`/m/${m}/escada/${x.id}`}><i className="ponto-sub" aria-hidden /><span>{cap(x.nome)}</span></Link>
-                  ))}
-                </div>
-              </nav>
-            )}
           </div>
         </aside>
       </div>
