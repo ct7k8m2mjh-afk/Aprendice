@@ -188,6 +188,21 @@ export function QuestaoTela() {
     return () => removeEventListener('keydown', f);
   });
 
+  // print ainda carregando: o que fica abaixo dele (pé do print, painel) espera invisível, para não ser empurrado quando a
+  // imagem chega (CLS 0,18 da questão no celular; auditoria da coordenação, 07/12/2026). No máximo 1,5 s.
+  // (antes de qualquer return: os hooks rodam sempre na mesma ordem)
+  const srcPrint = q && !q.transcricao ? urlPrint(m, q.id) || null : null;
+  const [printPronto, setPrintPronto] = useState<string | null>(null);
+  useEffect(() => {
+    if (!srcPrint) return;
+    let vivo = true;
+    const ok = () => { if (vivo) setPrintPronto(srcPrint); };
+    const im = new Image(); im.onload = ok; im.onerror = ok; im.src = srcPrint;
+    if (im.complete) ok();
+    const t = setTimeout(ok, 1500);
+    return () => { vivo = false; clearTimeout(t); };
+  }, [srcPrint]);
+  const esperaPrint = !!srcPrint && printPronto !== srcPrint;
   if (!mc || (q0 && qTexto === null)) return <div className="conteudo"><Carregando /></div>;
   if (!q) {
     // questão de site retirada (comando 21): o link antigo leva à questão de prova equivalente, ou ao conteúdo dela
@@ -217,7 +232,9 @@ export function QuestaoTela() {
   const altTexto = !!q.transcricao || !urlPrint(m, q.id);
 
   return (
-    <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '')}>
+    <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '') + (esperaPrint ? ' q-espera' : '')}>
+      {/* título da tela para o leitor de tela (auditoria da coordenação, 07/12/2026); não aparece */}
+      <h1 className="sr">{ctx === 'revisao' ? 'Revisão' : nomeMat}: questão {pos + 1} de {fila.length}</h1>
       <div className="q-barra">
         <button className="q-volta" onClick={volta} aria-label="Voltar" title="Voltar (Esc)"><Icone nome="esquerda" /><span>Voltar</span></button>
         <div className="q-barq">
@@ -373,6 +390,7 @@ function QuestaoIndisponivel({ m, q, mc, mod, sub, ctx, aoVoltar, etq }: { m: Ma
   const pos = lista.length ? Math.max(0, lista.filter((x) => ordemEvolucao(x, q) < 0).length - 1) : -1;
   return (
     <div className={`questao-tela m-${m}`}>
+      <h1 className="sr">{nomeMat}: questão fora do ar</h1>
       <div className="q-barra">
         <button className="q-volta" onClick={aoVoltar} aria-label="Voltar" title="Voltar (Esc)"><Icone nome="esquerda" /><span>Voltar</span></button>
         <div className="q-barq">
