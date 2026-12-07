@@ -125,7 +125,7 @@ describe.skipIf(!tem)('passadas anteriores continuam (Z, A1–A5, B1–B3)', () 
     expect(porPasso('mat', 'Pc9132e4a')[0]).toEqual(['Alice: V 1; E 2; D 1 «linha de Alice»', 'Bruno: V 3; E 0; D 1 «linha de Bruno»', 'Carla: V 2; E 1; D 1 «linha de Carla»', 'Diego: V 1; E 1; D 2 «linha de Diego»', 'Elias: V 0; E 2; D 2 «único sem vitória»']);
   });
   it('B2 e B3: quí P16af84a2 e fís P9ba33c4c', () => {
-    expect(porPasso('qui', 'P16af84a2')[2]).toEqual(['ΔH = −92,6 kJ/mol → ↓ T favorece a direta → mais NH₃ → II correta «alternativa C»']);
+    expect(porPasso('qui', 'P16af84a2')[2]).toEqual(['ΔH = −92,6 kJ/mol → ↓ T favorece a direta → mais NH3 → II correta «alternativa C»']);
     const f = porPasso('fis', 'P9ba33c4c');
     expect(f[1]).toEqual(['d > r: V = k · Q/d → d = 2r: V = (k · Q/r)/2 «como carga pontual; decai com 1/d»']);
     expect(f[3]).toEqual(['d > r: V decai com 1/d']);
