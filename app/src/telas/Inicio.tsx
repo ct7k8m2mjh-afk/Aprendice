@@ -96,21 +96,35 @@ function ProvaEmDestaque({ e }: { e: Estado }) {
   const repetido = (ano: string) => edicoes.filter((x) => x.ano === ano).length > 1;
   const dias = data ? diasEntre(agora, data.dia) : null;
   const semanas = dias != null && dias > 21;
+  // setas trocam de aba e levam o foco junto (padrão de abas do WAI-ARIA)
+  const teclaAba = (ev: React.KeyboardEvent) => {
+    const k = alvos.indexOf(id);
+    const novo = ev.key === 'ArrowRight' ? (k + 1) % alvos.length : ev.key === 'ArrowLeft' ? (k - 1 + alvos.length) % alvos.length
+      : ev.key === 'Home' ? 0 : ev.key === 'End' ? alvos.length - 1 : null;
+    if (novo == null) return;
+    ev.preventDefault();
+    setAberta(alvos[novo]);
+    requestAnimationFrame(() => document.getElementById(`in2-aba-${alvos[novo]}`)?.focus());
+  };
   return (
     <div className="in2-pasta">
-      <div className="in2-abas" role="tablist" aria-label="Suas provas">
-        {alvos.map((p) => {
-          const d = dataDaProva(p, e, agora);
-          return (
-            <button key={p} type="button" role="tab" aria-selected={p === id} className={'in2-aba' + (p === id ? ' on' : '')} onClick={() => setAberta(p)}>
-              {nomeProva(p)}{d && d.status !== 'prevista' && <small>{DATA_CURTA(d.dia)}</small>}
-            </button>
-          );
-        })}
+      {/* abas de verdade para o leitor de tela e o teclado (setas, Home, End); o "+" fica fora da lista de abas */}
+      <div className="in2-abas">
+        <div className="in2-abas-l" role="tablist" aria-label="Suas provas" onKeyDown={teclaAba}>
+          {alvos.map((p) => {
+            const d = dataDaProva(p, e, agora);
+            return (
+              <button key={p} id={`in2-aba-${p}`} type="button" role="tab" aria-selected={p === id} aria-controls="in2-ingresso" tabIndex={p === id ? 0 : -1}
+                className={'in2-aba' + (p === id ? ' on' : '')} onClick={() => setAberta(p)}>
+                {nomeProva(p)}{d && d.status !== 'prevista' && <small>{DATA_CURTA(d.dia)}</small>}
+              </button>
+            );
+          })}
+        </div>
         <button type="button" className="in2-aba mais" aria-label="Adicionar ou trocar provas" aria-haspopup="dialog" onClick={() => setJanela(true)}>+</button>
       </div>
       {janela && <JanelaProvas e={e} aoFechar={() => setJanela(false)} />}
-      <section className="in2-ingresso" role="tabpanel" aria-label={`Sua prova em destaque: ${titulo}`}>
+      <section id="in2-ingresso" className="in2-ingresso" role="tabpanel" aria-labelledby={`in2-aba-${id}`}>
         <div className="in2-ing-a">
           <span className="in2-olho">Sua prova</span>
           <h1>{ano ? <>{titulo.slice(0, ano.index)} <span>{ano[1]}</span></> : titulo}</h1>
