@@ -43,7 +43,7 @@ export function ImgPrint({ src, alt, np, lupa = false }: { src: string; alt: str
     return (
       <span className="np-caixa">
         <img src={src} alt={alt} />
-        <i className="np-tampa" style={{ left: `${x0 * 100}%`, top: `${y0 * 100}%`, width: `${(x1 - x0) * 100}%`, height: `${(y1 - y0) * 100}%` }} aria-hidden />
+        <i className="np-tampa" style={{ left: `${x0 * 100}%`, top: `${y0 * 100}%`, width: `${(x1 - x0) * 100}%`, height: `${(y1 - y0) * 100}%`, ...(np.f ? { background: np.f } : {}) }} aria-hidden />
       </span>
     );
   }
