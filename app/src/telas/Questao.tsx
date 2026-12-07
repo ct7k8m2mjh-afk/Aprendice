@@ -189,7 +189,7 @@ export function QuestaoTela() {
   });
 
   // print ainda carregando: o que fica abaixo dele (pé do print, painel) espera invisível, para não ser empurrado quando a
-  // imagem chega (CLS 0,18 da questão no celular; auditoria da coordenação, 07/12/2026). No máximo 1,5 s.
+  // imagem chega (CLS 0,18 da questão no celular; auditoria da coordenação, 07/12/2026). No máximo 4 s (na rede do site no ar o print levava ~1,9 s).
   // (antes de qualquer return: os hooks rodam sempre na mesma ordem)
   const srcPrint = q && !q.transcricao ? urlPrint(m, q.id) || null : null;
   const [printPronto, setPrintPronto] = useState<string | null>(null);
@@ -199,7 +199,7 @@ export function QuestaoTela() {
     const ok = () => { if (vivo) setPrintPronto(srcPrint); };
     const im = new Image(); im.onload = ok; im.onerror = ok; im.src = srcPrint;
     if (im.complete) ok();
-    const t = setTimeout(ok, 1500);
+    const t = setTimeout(ok, 4000);
     return () => { vivo = false; clearTimeout(t); };
   }, [srcPrint]);
   const esperaPrint = !!srcPrint && printPronto !== srcPrint;

@@ -52,9 +52,9 @@ export function Escada() {
   const resumos = useResumos(m); // comando 35: resumo curto do conteúdo
   // o resumo chega depois (arquivo à parte): o que vem abaixo do "Treine sua evolução" só entra junto com ele, para nada
   // ser empurrado depois de aparecer (CLS 0,7 na tela do conteúdo; auditoria da coordenação, 07/12/2026). Se o arquivo
-  // demorar, entra assim mesmo depois de 1,5 s.
+  // demorar, entra assim mesmo depois de 4 s (com 1,5 s, na rede do site no ar o resumo chegava depois e empurrava tudo).
   const [esperouResumo, setEsperouResumo] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setEsperouResumo(true), 1500); return () => clearTimeout(t); }, [m]);
+  useEffect(() => { const t = setTimeout(() => setEsperouResumo(true), 4000); return () => clearTimeout(t); }, [m]);
   const corpoPronto = resumos !== null || esperouResumo;
   const mod = mc?.conteudo.modulos.find((x) => x.id === sub.split('.')[0]);
   const conteudo = mod?.subs.find((x) => x.id === sub);
