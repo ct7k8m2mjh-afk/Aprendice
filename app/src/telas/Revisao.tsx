@@ -132,8 +132,8 @@ function RevisaoComDados() {
     const feitas = new Set(seguir.split(',').filter(Boolean));
     const alvo = porMat.find((x) => x.venc.length && !feitas.has(x.mc.id));
     if (alvo) return <Navigate replace to={`/m/${alvo.mc.id}/q/${alvo.venc[0].id}?ctx=revisao&seguir=${encodeURIComponent(seguir)}${qs.get('n') ? `&n=${encodeURIComponent(qs.get('n')!)}` : ''}`} />;
-    // a fila acabou: mostra a lista de questões (vazia, com o aviso), sem o ?seguir preso no endereço
-    return <Navigate replace to="/revisao?aba=questoes" />;
+    // a fila acabou: volta ao Início, sem o ?seguir preso no endereço (a aba Revisão não tem questões, dono 07/12/2026)
+    return <Navigate replace to="/" />;
   }
   const totOutras = porMat.reduce((a, x) => a + x.outras, 0);
   const totMarc = porMat.reduce((a, x) => a + x.marcadas.length, 0);

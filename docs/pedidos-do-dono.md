@@ -95,3 +95,8 @@ Tudo o que o dono envia (texto, imagem, prancha) tem uso e fica registrado com d
 - A página de aprovação (https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua) mostra só propostas **sem resposta**. Assim que o dono responde (Sim ou Não), quem publicou a proposta a tira da página na sua próxima publicação.
 - As respostas continuam guardadas no banco da página (coleção `respostas`), para cada sessão ler o que foi decidido.
 - Ao publicar, partir sempre da versão que está no ar (ler a página antes), tirar as propostas já respondidas e acrescentar as novas.
+
+## 07/12/2026 — A aba Revisão não tem questões
+"NAO VAI TER QUESTOES NA ABA REVISAO. ISSO. COLOQUE ISSO COMO REGRA"
+- A aba Revisão é só conteúdo (cartazes, revisão em slides, revisão geral). Nenhuma questão aparece nela: nem lista de questões para revisar, nem questões marcadas, nem questão aberta a partir dela. Reforça a regra de 11/11/2026 ("a revisão é só conteúdo, sem questões").
+- A revisão espaçada das questões (Método Aprendice de Revisão) continua, e mora no Início: a "Revisão de hoje" abre as questões do dia e, ao terminar, volta ao Início.
