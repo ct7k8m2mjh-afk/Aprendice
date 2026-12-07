@@ -110,3 +110,7 @@ Tudo o que o dono envia (texto, imagem, prancha) tem uso e fica registrado com d
 - Aplicado (detalhes no DESIGN.md, "Aba Simulados, ajustes da auditoria"): faixa "Continuar" no alto quando há simulado parado (proposta "simulados-1-continuar" da página de aprovação, aprovada por esta resposta); barra da prova sem reticências e com o título sempre visível; nomes inteiros e alvos de toque de 44px no celular; foco do teclado visível no tema claro; resultado com as matérias na ordem do menu, placar sem quebra e menos rolagem no celular; grade das faculdades em ordem alfabética da esquerda para a direita, mantendo as colunas encaixadas de 03/12; número da aba "Provas" igual ao que a aba mostra; verde das provas feitas pelo token.
 - Não mudou: o tamanho do print durante a prova (a questão inteira na tela, decisão de 27/11) — o print fica com 59% do tamanho original em 1440×900 (letra de ~11px); fica com o dono decidir se revê.
 
+
+## 07/12/2026 — Textos curtos na página de aprovação
+- Dono: "SEJA BREVE EM SUAS FALAS NO ARTEFATO". Na página de aprovação, cada proposta tem título curto e no máximo 2 frases: o que muda e onde. Sem explicação técnica, sem lista de exceções. Vale para todas as sessões.
+- Dono (07/12, repetido): "SO QUERO QUE ME MANDEM IMAGEM DO COMPUTADOR E NAO CELULAR TABLET". Propostas e imagens para o dono: só computador (claro e escuro). Nada de celular nem tablet na página de aprovação nem na conversa. A conferência interna em 768 e 390 continua (princípio 9), mas não vai para o dono.
