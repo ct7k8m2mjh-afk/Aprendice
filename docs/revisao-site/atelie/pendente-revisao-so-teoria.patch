@@ -1,0 +1,186 @@
+diff --git a/DESIGN.md b/DESIGN.md
+index 8d900c41d..7d1e09512 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -306,7 +306,7 @@ círculo "i" 22px (`--nota-i`), texto Familjen 14px `--nota`. As outras matéria
+ - **Aba Domínio**: resumo (folha canto 18, padding 22/28): Domina · Aprendendo · Esqueceu em 30–40px 700 com ponto 10px (rótulo `--fs-info`), "No dia da prova" (média de R = e^(−t/S) no dia, supondo as revisões já marcadas feitas até a véspera — `projetaAte`; só com data) como número secundário 24px `lapis`, separado por fio a 28px; barra 10px empilhada das questões feitas (gap 3); legenda `--fs-info`. Por matéria (`.m-<id>`): nome `--fs-secao` 700 com ponto, números com ponto 8px (14px 600), previsão em `--t`; temas em `<details>` (linha padding 12/4, gap 16, fio `linha`, seta em traço 1.75px), nome `--fs-tema` 600, barra 6px (120–220px) e números em coluna de 136px; conteúdos com `ponto-sub`, 15px, "ainda não feito" `fraco` `--fs-info`. Espaços só da escala (8/12/16/22/28). Cores: domina `--p` (escuro `--t`), aprendendo `--p` 42% sobre a folha (escuro `--t` 62%), esqueceu `aviso`. ≤700: barra desce para a 2ª linha.
+ - **Perfil · Datas das provas**: uma linha por prova-alvo (nome `--fs-tema` 600 + instituição `--fs-info`; campo de data 48px canto 12, borda `campo-borda`, 220px; empilha ≤520); frase "A agenda conta a partir de …: faltam N dias."
+ - **Revisão geral em destaque** (dono, 11/11/2026): no topo da Revisão, antes da agenda, folha `.rv-geral-dest` no desenho do destaque da tela Hoje (canto 18, 22px 28px; título `--fs-secao`, apoio `--fs-info` `lapis` até 72ch, botão grande "Abrir a revisão geral" à direita, 100% ≤700) e chips das 9 matérias com o ponto na cor, cada um abre `/m/<m>/geral`. Some na própria aba Revisão geral.
+-- Abas da Revisão: Questões · Flashcards · Marcadas · Conteúdos · Domínio · Revisão geral (≤700: uma linha que rola por dentro, sem a aba "Revisão geral" enquanto o destaque está na tela; linha da questão com o título em cima e a etiqueta embaixo). Etiqueta da questão vencida: "Errou com certeza" (`err`), "N de 3 acertos" ou "Vencida" (`aviso`).
++- Abas da Revisão (dono, 07/12/2026: "NA ABA REVISAO TERA APENAS O CONTEUDO TEORICO E FLASH CARDS PARA AJUDAR NA MEMORIZACAO DOS CONTEUDOS"): a tela padrão são os cartazes das matérias (cada "Revisar" abre a revisão geral); ficam também `?aba=conteudos` (Conteúdos para rever, revisão em slides) e `?aba=flash` (Flashcards). Saíram da tela as Questões para revisar, as Questões marcadas, o Domínio e os Próximos dias (`?aba=questoes|marcadas|dominio|agenda` levam aos cartazes); os dados do aluno (marcadas, agenda) continuam guardados. A revisão espaçada das questões fica no Início (Revisão de hoje), que abre a fila por `/revisao?seguir=` e volta ao Início no fim.
+ 
+ ### Hoje e Escudo TRI (comando 24, fase 3; `telas/Hoje.tsx`, `estilo/hoje.css`, regras em `logica/hoje.ts`)
+ - **Aba arquivada (dono, 29/11/2026: "esta aba é desnecessária"):** saiu do menu e do botão da Revisão; `/hoje` leva ao Início. O código e a regra do plano do dia continuam (o Início usa `planoHoje`), e uma sessão já aberta ainda termina em `/hoje/sessao`. As regras abaixo ficam como registro.
+diff --git a/app/src/telas/Busca.tsx b/app/src/telas/Busca.tsx
+index c86e1d76d..d85a96527 100644
+--- a/app/src/telas/Busca.tsx
++++ b/app/src/telas/Busca.tsx
+@@ -40,7 +40,7 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
+   const indice = useMemo<Resultado[]>(() => {
+     const r: Resultado[] = [];
+     // as telas do site também aparecem na busca (antes "simulado", "revisão" ou "configurações" não achavam nada; revisão 02/12)
+-    for (const [titulo, det, ir] of [['Simulados', 'Provas inteiras e simulado por conteúdo', '/simulados'], ['Revisão', 'O que volta hoje e a revisão geral', '/revisao'],
++    for (const [titulo, det, ir] of [['Simulados', 'Provas inteiras e simulado por conteúdo', '/simulados'], ['Revisão', 'Conteúdo teórico e flashcards', '/revisao'],
+       ['Meu perfil', 'Provas-alvo, datas, região e meta da semana', '/perfil'],
+       ['Configurações', 'Tema, cópia do progresso e créditos', '/config'], ['Provas e faculdades', 'Catálogo de vestibulares de todo o Brasil', '/provas'],
+       ['Privacidade', 'Como seus dados são tratados', '/privacidade']] as const) r.push({ grupo: 'Páginas', titulo, det, ir });
+diff --git a/app/src/telas/Revisao.tsx b/app/src/telas/Revisao.tsx
+index 1a627262c..fedfd3fc3 100644
+--- a/app/src/telas/Revisao.tsx
++++ b/app/src/telas/Revisao.tsx
+@@ -3,30 +3,26 @@ import { useTodasMaterias } from '../dados/conteudo';
+ import { MATERIAS_ATIVAS, nomeMateria } from '../dados/materias';
+ import type { MateriaId } from '../dados/tipos';
+ import { useEstado } from '../estado/loja';
+-import { filaRetirada, questoesVencidas, resumoMateria } from '../logica/estatisticas';
+-import { agendaDe, filaDe, emDias, DIA, iniDia, SAIDA } from '../logica/revisao';
+-import { AgendaRevisao } from '../ui/revisao/AgendaRevisao';
+-import { PainelDominio } from '../ui/revisao/PainelDominio';
++import { questoesVencidas, resumoMateria } from '../logica/estatisticas';
++import { agendaDe } from '../logica/revisao';
+ import { Carregando, plural, useTitulo } from '../ui/comum';
+ import { Icone, type NomeIcone } from '../ui/Icone';
+ import { estadoMateriaVazio } from '../estado/tipos';
+ import { revisoesVencidas } from '../logica/cicloRevisao';
+-import { fonteDaQuestao } from '../logica/numeroProva';
+-import { conceitoMarcada } from '../logica/escada';
+-import { FiltroRegiaoChips, defineFiltroRegiao, useRegiao } from '../ui/FiltroRegiao';
+-import { deFiltro, soDaRegiao } from '../logica/regiao';
++import { useRegiao } from '../ui/FiltroRegiao';
++import { soDaRegiao } from '../logica/regiao';
+ import '../estilo/revisao.css';
+ 
+-type Aba = 'questoes' | 'flash' | 'conteudos' | 'marcadas' | 'dominio' | 'agenda';
+-const TITULOS: Record<Aba, string> = {
+-  questoes: 'Questões para revisar', flash: 'Flashcards', conteudos: 'Conteúdos para rever', marcadas: 'Questões marcadas',
+-  dominio: 'Domínio', agenda: 'Próximos dias',
+-};
++/* Na aba Revisão fica só o conteúdo teórico e os flashcards (dono, 07/12/2026: "NA ABA REVISAO TERA APENAS O CONTEUDO
++   TEORICO E FLASH CARDS PARA AJUDAR NA MEMORIZACAO DOS CONTEUDOS"). Saíram da tela as Questões para revisar, as Questões
++   marcadas, o Domínio e os Próximos dias; os dados do aluno continuam guardados, e links antigos caem nos cartazes. A
++   revisão espaçada das questões segue no Início (Revisão de hoje, que abre a fila por /revisao?seguir=). */
++type Aba = 'flash' | 'conteudos';
++const TITULOS: Record<Aba, string> = { flash: 'Flashcards', conteudos: 'Conteúdos para rever' };
+ const APOIO: Partial<Record<Aba, string>> = {
+-  questoes: `Volta o que você errou ou fez com dica. Com ${SAIDA} acertos em dias diferentes, sai da revisão.`,
+   conteudos: 'Cada conteúdo revisado em slides volta na data marcada ao fim da revisão.',
+-  dominio: 'O que você domina, está aprendendo ou esqueceu, pelos acertos em dias diferentes.',
+ };
++const ABAS_QUE_SAIRAM = ['questoes', 'marcadas', 'dominio', 'agenda'];
+ 
+ /** Cartazes da tela inicial da Revisão, na ordem do site: os 4 primeiros na fileira de cima (grandes), os outros 5 na de
+  *  baixo. Peças: public/conteudo/revisao/<matéria>-<peça>.webp (scripts/capas.py, PECAS_REVISAO); a posição de cada uma
+@@ -73,6 +69,8 @@ export function Revisao() {
+   const aba = q && Object.prototype.hasOwnProperty.call(TITULOS, q) ? (q as Aba) : null;
+   // a tela padrão (cartazes) não usa os bancos: aparece na hora, sem baixar as 9 matérias (auditoria de 07/12/2026:
+   // ~4,2 MB e 380 ms travados no celular); os bancos só vêm quando o aluno abre uma parte que precisa deles
++  // links antigos para as partes que saíram (?aba=questoes, marcadas, dominio, agenda) caem nos cartazes
++  if (q && ABAS_QUE_SAIRAM.includes(q)) return <Navigate replace to="/revisao" />;
+   if (!aba && qs.get('seguir') == null) return <CartazesRevisao />;
+   return <RevisaoComDados />;
+ }
+@@ -104,27 +102,17 @@ function RevisaoComDados() {
+   if (!todas) return <div className="conteudo"><Carregando /></div>;
+   const agora = Date.now();
+   const ag = agendaDe(e, agora);
+-  const ate14 = iniDia(agora) + 14 * DIA;
+-  const amanha7 = iniDia(agora) + 8 * DIA;
+ 
+   const porMat = todas.map((mc) => {
+     const s = e.materias[mc.id] || estadoMateriaVazio();
+     // pedido do dono (09/11/2026): a revisão segue o filtro de região; sem nenhuma da região, mostra todas (reserva)
+-    const vencTodas = questoesVencidas(mc, s, agora, ag);
+-    const venc = soDaRegiao(vencTodas, rg.conj);
+-    // agenda dos próximos 14 dias (pilar 2): o dia em que cada questão volta, pela regra nova
+-    const futuras = soDaRegiao(mc.banco.filter((q) => { const f = filaDe(s.q[q.id], ag); return f && f.vence > agora && f.vence < ate14; }), rg.conj)
+-      .map((q) => filaDe(s.q[q.id], ag)!.vence)
+-      .concat((mc.retiradas || []).map((q) => filaRetirada(mc, s, q, ag)?.vence || 0).filter((v) => v > agora && v < ate14));
+-    const prox = futuras.filter((v) => v < amanha7);
+-    const marcadas = mc.banco.filter((q) => s.q[q.id]?.rev);
++    const venc = soDaRegiao(questoesVencidas(mc, s, agora, ag), rg.conj);
+     // revisão em slides (ciclo de 5 tempos): conteúdos que voltam hoje e os que ficaram no meio
+     const nomeSub = (sub: string) => mc.conteudo.modulos.flatMap((x) => x.subs).find((x) => x.id === sub)?.nome || sub;
+     const conteudos = [...new Set([...revisoesVencidas(s, agora), ...Object.entries(s.revs || {}).filter(([, r]) => r.and).map(([sub]) => sub)])]
+       .map((sub) => ({ sub, nome: nomeSub(sub), andamento: !!s.revs?.[sub]?.and }));
+-    return { mc, s, venc, outras: vencTodas.length - venc.length, prox, futuras, marcadas, conteudos, r: resumoMateria(mc, s, agora, ag) };
++    return { mc, s, venc, conteudos, r: resumoMateria(mc, s, agora, ag) };
+   });
+-  const totVenc = porMat.reduce((a, x) => a + x.venc.length, 0);
+   // "Revisar agora" do Início (dono, 03/12/2026): abre direto as questões que vencem, uma matéria depois da outra;
+   // a questão volta aqui (?seguir=1) quando a fila da matéria acaba, e a próxima matéria abre sozinha
+   const seguir = qs.get('seguir');
+@@ -135,10 +123,7 @@ function RevisaoComDados() {
+     // a fila acabou: volta ao Início, sem o ?seguir preso no endereço (a aba Revisão não tem questões, dono 07/12/2026)
+     return <Navigate replace to="/" />;
+   }
+-  const totOutras = porMat.reduce((a, x) => a + x.outras, 0);
+-  const totMarc = porMat.reduce((a, x) => a + x.marcadas.length, 0);
+   const totCont = porMat.reduce((a, x) => a + x.conteudos.length, 0);
+-  const futuras = porMat.flatMap((x) => x.futuras);
+   const q = qs.get('aba');
+   const aba = q && Object.prototype.hasOwnProperty.call(TITULOS, q) ? (q as Aba) : null;
+   // Tela padrão (maquete aprovada pelo dono, 03/12/2026): os cartazes (CartazesRevisao, acima, sem os bancos); aqui só
+@@ -150,40 +135,6 @@ function RevisaoComDados() {
+       <nav className="migalhas rm-volta"><Link to="/revisao"><Icone nome="esquerda" tam={16} />Voltar às matérias</Link></nav>
+       <div className="titulo-pag"><div><h1>{TITULOS[aba]}</h1>{APOIO[aba] && <p className="sub">{APOIO[aba]}</p>}</div></div>
+ 
+-      {aba === 'agenda' && <AgendaRevisao ag={ag} hoje={totVenc} futuras={futuras} agora={agora} />}
+-
+-      {aba === 'dominio' && <PainelDominio todas={todas} e={e} ag={ag} agora={agora} />}
+-
+-      {aba === 'questoes' && <div className="rv-regiao"><FiltroRegiaoChips />{totOutras > 0 && (
+-        <p className="fr-aviso" role="status"><span>{plural(totOutras, 'questão', 'questões')} de fora {deFiltro(rg.filtro, rg.minhas)} também {totOutras === 1 ? 'volta' : 'voltam'} hoje.</span>
+-          <button className="link-sec" onClick={() => defineFiltroRegiao('todas')}>Ver de outras regiões</button></p>
+-      )}</div>}
+-
+-      {aba === 'questoes' && (totVenc === 0 && !porMat.some((x) => x.prox.length) ? (
+-        <div className="vazio"><h3>Nenhuma questão para revisar hoje</h3><p>Quando você errar uma questão ou usar a dica, ela aparecerá aqui na data marcada.</p><Link to="/revisao" className="btn sec">Voltar às matérias</Link></div>
+-      ) : (
+-        <div className="grade g2 rv-mats">
+-          {porMat.filter((x) => x.venc.length || x.prox.length).map(({ mc, venc, prox, s }) => (
+-            <section key={mc.id} className={`bloco m-${mc.id}`}>
+-              <div className="cab-sec"><h2 style={{ fontSize: 19 }}><i className="ponto" style={{ marginRight: 8 }} />{nomeMateria(mc.id)}</h2>
+-                {venc.length > 0 && <Link to={`/m/${mc.id}/q/${venc[0].id}?ctx=revisao`} className="btn peq">Revisar {venc.length}</Link>}</div>
+-              {venc.slice(0, 5).map((q) => {
+-                const f = filaDe(s.q[q.id], ag);
+-                return (
+-                  <Link key={q.id} to={`/m/${mc.id}/q/${q.id}?ctx=revisao`} className="linha-lista">
+-                    <span className="etq aviso">{f && f.etapa > 0 ? `${f.etapa} de ${SAIDA} acertos` : 'Hoje'}</span>
+-                    <span><span className="tit" style={{ fontSize: 15 }}>{fonteDaQuestao(q)}</span><br /><span className="det">{mc.conteudo.modulos.find((x) => x.id === q.modulo)?.nome}</span></span>
+-                    <Icone nome="direita" />
+-                  </Link>
+-                );
+-              })}
+-              {venc.length > 5 && <p className="fraco" style={{ fontSize: 14, paddingTop: 8 }}>e mais {venc.length - 5}</p>}
+-              {prox.length > 0 && <p className="fraco" style={{ fontSize: 14, paddingTop: 10 }}>Próximos 7 dias: {plural(prox.length, 'questão', 'questões')}</p>}
+-            </section>
+-          ))}
+-        </div>
+-      ))}
+-
+       {aba === 'flash' && (
+         <div className="grade g2">
+           {/* só as matérias que já têm cartões (revisão de 19/11/2026, item 6) */}
+@@ -215,22 +166,6 @@ function RevisaoComDados() {
+         </div>
+       ))}
+ 
+-      {aba === 'marcadas' && (totMarc === 0 ? (
+-        <div className="vazio"><h3>Nenhuma questão marcada</h3><p>Use o marcador na tela da questão para guardar as que quiser rever.</p></div>
+-      ) : (
+-        <div className="bloco">
+-          {porMat.flatMap(({ mc, marcadas, s }) => marcadas.map((q) => {
+-            const f = filaDe(s.q[q.id], ag);
+-            return (
+-              <Link key={q.id} to={`/m/${mc.id}/q/${q.id}?ctx=escada`} className={`linha-lista m-${mc.id}`}>
+-                <span className="mini"><Icone nome="marcador" /></span>
+-                <span><span className="tit" style={{ fontSize: 15 }}>{fonteDaQuestao(q)}</span><br /><span className="det">{[nomeMateria(mc.id), conceitoMarcada(q, !!s.q[q.id]?.tent.length), f ? `volta ${emDias(f.vence)}` : ''].filter(Boolean).join(' · ')}</span></span>
+-                <Icone nome="direita" />
+-              </Link>
+-            );
+-          }))}
+-        </div>
+-      ))}
+     </div>
+   );
+ }
