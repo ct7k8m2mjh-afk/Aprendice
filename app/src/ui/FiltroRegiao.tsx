@@ -151,6 +151,10 @@ export function FiltroRegiaoBotao({ aoMudar }: { aoMudar?: (f: FiltroRegiao) => 
     document.addEventListener('keydown', esc);
     return () => { document.removeEventListener('pointerdown', fora); document.removeEventListener('keydown', esc); };
   }, [aberto]); // eslint-disable-line react-hooks/exhaustive-deps
+  // "Trocar" abre o seletor embaixo da lista: rola a lista até ele ficar à vista (revisão de design, 07/12/2026)
+  useEffect(() => {
+    if (trocar) raiz.current?.querySelector<HTMLElement>('.rg-pop .fr-seletor')?.scrollIntoView?.({ block: 'nearest' });
+  }, [trocar]);
   const teclas = (ev: React.KeyboardEvent) => {
     const l = itens();
     const i = l.indexOf(document.activeElement as HTMLElement);
