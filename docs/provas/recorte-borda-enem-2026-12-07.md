@@ -2,7 +2,7 @@
 
 Correção visual do Ateliê: 165 prints do ENEM 2023, 2024 e 2025 traziam, colada na beira, a marca da borda da página da prova (faixa azul-clara, enfeite ciano do ENEM 2024 e quadradinhos pretos de registro). O recorte tirou só essa faixa; a questão não mudou. Critério: a faixa removida tem só branco, o azul/ciano da borda e quadradinhos pretos cheios, separada do conteúdo por pelo menos 6 px brancos (ficam até 10 px de margem). As faixas removidas foram conferidas uma a uma em folha de contato.
 
-Ficaram de fora (a marca encosta em figura ou texto; não cortar sem olhar): enem-2024/q/013.webp, enem-2024/q/019.webp, enem-2024/q/030.webp, enem-2024/q/155.webp, enem-2025/q/048.webp, enem-2025/q/064.webp, enem-2025/q/094.webp, enem-2025/q/142.webp.
+Os 8 que o critério automático deixou de fora foram cortados à mão depois de conferidos (dono, 07/12/2026: "corrija os 8 prints que ficaram de fora"): ENEM 2024 q013, q019, q030, q155 (só a faixa ciano da beira, 6 px; a linha pontilhada que acompanha o texto fica); ENEM 2025 q048 e q064 (quadradinho preto e faixa azul, 24 px); ENEM 2025 q094 e q142 (pedaços de letras da coluna vizinha e a linha divisória da página, 25 px).
 
 | print | largura antes | corte |
 |---|---|---|
