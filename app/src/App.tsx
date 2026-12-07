@@ -4,7 +4,7 @@ import { EstiloMaterias } from './ui/comum';
 import { useEstado } from './estado/loja';
 import { materiaAtual } from './dados/tipos';
 import { BoasVindas } from './telas/BoasVindas';
-import { Inicio } from './telas/Inicio';
+import { Inicio, RevisarHoje } from './telas/Inicio';
 import { ListaMaterias, Materia } from './telas/Materia';
 import { Tema } from './telas/Tema';
 import { Escada } from './telas/Escada';
@@ -60,6 +60,7 @@ function Rotas() {
       <MateriaDoTexto.Provider value={/^\/m\/(\w+)/.exec(loc.pathname)?.[1]}>
       <Routes>
         <Route path="/" element={<Inicio />} />
+        <Route path="/inicio/revisar" element={<RevisarHoje />} />
         <Route path="/materias" element={<ListaMaterias />} />
         <Route path="/m/:m" element={<Materia />} />
         <Route path="/m/:m/tema/:mod" element={<Tema />} />

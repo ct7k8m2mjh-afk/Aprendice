@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { useIndiceRevisao, type MateriaCarregada, type MateriaRevisao } from '../dados/conteudo';
 import { DATAS_PROVA, type StatusData } from '../dados/datasProvas';
 import { createPortal } from 'react-dom';
@@ -215,7 +215,7 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaRevisao[]; e: Estado }) {
           {n < fila && <small><span className="sr">, </span>de {fila.toLocaleString('pt-BR')} na fila</small>}
         </span>
       </div>
-      <Link to={n ? (n < fila ? `/revisao?seguir=&n=${n}` : '/revisao?seguir=') : cumpriu ? '/revisao?seguir=' : '/revisao'} className="in2-rev-btn" aria-label={n ? 'Revisar agora' : cumpriu ? 'Revisar mais' : 'Ver a revisão'}><Icone nome="direita" tam={26} /></Link>
+      <Link to={n ? (n < fila ? `/inicio/revisar?seguir=&n=${n}` : '/inicio/revisar?seguir=') : cumpriu ? '/inicio/revisar?seguir=' : '/revisao'} className="in2-rev-btn" aria-label={n ? 'Revisar agora' : cumpriu ? 'Revisar mais' : 'Ver a revisão'}><Icone nome="direita" tam={26} /></Link>
       <ul className="in2-rev-sem" aria-label="Revisões dos próximos 7 dias">
         {sem.map((x, k) => (
           <li key={x.dia} className={x.n ? 'tem' : undefined}>
@@ -295,6 +295,28 @@ function DesempenhoGeral({ e }: { e: Estado }) {
 
 /** Início (redesenho com o dono, 01–02/12/2026): página lisa montada aos poucos. Topo com as provas do aluno e a
  *  Revisão de hoje; fundo com o monograma "A" em relevo seco e o nome Aprendice no centro. */
+/** Passagem da Revisão de hoje (dono, 07/12/2026: as questões para revisar abrem direto do Início; a aba Revisão é só
+ *  conteúdo teórico e flashcards). /inicio/revisar?seguir=<matérias já feitas>&n=<quantas faltam> abre a primeira questão
+ *  vencida da próxima matéria, com o índice leve; quando não sobra nenhuma, volta ao Início. A questão (ctx=revisao)
+ *  volta aqui ao fim da fila de cada matéria. */
+export function RevisarHoje() {
+  const todas = useIndiceRevisao();
+  const e = useEstado();
+  const [qs] = useSearchParams();
+  if (!todas) return <div className="conteudo"><Carregando /></div>;
+  const agora = Date.now();
+  const ag = agendaDe(e, agora);
+  const conj = regiaoDoEstado(e).conj;
+  const seguir = qs.get('seguir') || '';
+  const feitas = new Set(seguir.split(',').filter(Boolean));
+  for (const mc of todas) {
+    if (feitas.has(mc.id)) continue;
+    const venc = soDaRegiao(questoesVencidas(mc, e.materias[mc.id] || estadoMateriaVazio(), agora, ag), conj);
+    if (venc.length) return <Navigate replace to={`/m/${mc.id}/q/${venc[0].id}?ctx=revisao&seguir=${encodeURIComponent(seguir)}${qs.get('n') ? `&n=${encodeURIComponent(qs.get('n')!)}` : ''}`} />;
+  }
+  return <Navigate replace to="/" />;
+}
+
 export function Inicio() {
   useTitulo('Início');
   const e = useEstado();

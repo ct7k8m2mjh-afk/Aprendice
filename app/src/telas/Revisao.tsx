@@ -73,7 +73,9 @@ export function Revisao() {
   const aba = q && Object.prototype.hasOwnProperty.call(TITULOS, q) ? (q as Aba) : null;
   // a tela padrão (cartazes) não usa os bancos: aparece na hora, sem baixar as 9 matérias (auditoria de 07/12/2026:
   // ~4,2 MB e 380 ms travados no celular); os bancos só vêm quando o aluno abre uma parte que precisa deles
-  if (!aba && qs.get('seguir') == null) return <CartazesRevisao />;
+  // endereço antigo da sessão do dia (/revisao?seguir=): as questões abrem pelo Início (dono, 07/12/2026)
+  if (qs.get('seguir') != null) return <Navigate replace to={`/inicio/revisar?${qs.toString()}`} />;
+  if (!aba) return <CartazesRevisao />;
   return <RevisaoComDados />;
 }
 
@@ -125,16 +127,6 @@ function RevisaoComDados() {
     return { mc, s, venc, outras: vencTodas.length - venc.length, prox, futuras, marcadas, conteudos, r: resumoMateria(mc, s, agora, ag) };
   });
   const totVenc = porMat.reduce((a, x) => a + x.venc.length, 0);
-  // "Revisar agora" do Início (dono, 03/12/2026): abre direto as questões que vencem, uma matéria depois da outra;
-  // a questão volta aqui (?seguir=1) quando a fila da matéria acaba, e a próxima matéria abre sozinha
-  const seguir = qs.get('seguir');
-  if (seguir != null) {
-    const feitas = new Set(seguir.split(',').filter(Boolean));
-    const alvo = porMat.find((x) => x.venc.length && !feitas.has(x.mc.id));
-    if (alvo) return <Navigate replace to={`/m/${alvo.mc.id}/q/${alvo.venc[0].id}?ctx=revisao&seguir=${encodeURIComponent(seguir)}${qs.get('n') ? `&n=${encodeURIComponent(qs.get('n')!)}` : ''}`} />;
-    // a fila acabou: volta ao Início, sem o ?seguir preso no endereço (a aba Revisão não tem questões, dono 07/12/2026)
-    return <Navigate replace to="/" />;
-  }
   const totOutras = porMat.reduce((a, x) => a + x.outras, 0);
   const totMarc = porMat.reduce((a, x) => a + x.marcadas.length, 0);
   const totCont = porMat.reduce((a, x) => a + x.conteudos.length, 0);

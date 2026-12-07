@@ -137,7 +137,7 @@ export function QuestaoTela() {
   const pos = fila.findIndex((x) => x.id === id);
   const prox = pos >= 0 && faltam !== 1 ? fila[pos + 1] : undefined;
   const ant = pos > 0 ? fila[pos - 1] : undefined;
-  const voltarPara = ctx === 'revisao' ? (seguir != null ? '/' : '/revisao') : q ? `/m/${m}/escada/${q.sub}` : `/m/${m}`;
+  const voltarPara = ctx === 'revisao' ? '/' : q ? `/m/${m}/escada/${q.sub}` : `/m/${m}`;
 
   // Enter logo depois de confirmar não pula a correção (Enter-Enter passava direto; revisão 02/12)
   const reveladoEm = useRef(0);
@@ -156,7 +156,7 @@ export function QuestaoTela() {
     if (voltando && x) nav(`/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}${seguir != null ? `&seguir=${encodeURIComponent(seguir)}${faltam ? `&n=${faltam + 1}` : ''}` : ''}`, { replace: true });
     else if (faltam === 1) nav('/', { replace: true }); // a sessão do dia acabou: volta ao Início, o resto fica na fila
     else if (x) nav(`/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}${seguir != null ? `&seguir=${encodeURIComponent(seguir)}${nSeg}` : ''}`, { replace: true });
-    else if (seguir != null) nav(`/revisao?seguir=${encodeURIComponent([...seguir.split(','), m].filter(Boolean).join(','))}${nSeg}`, { replace: true });
+    else if (seguir != null) nav(`/inicio/revisar?seguir=${encodeURIComponent([...seguir.split(','), m].filter(Boolean).join(','))}${nSeg}`, { replace: true });
     else volta();
   };
 
