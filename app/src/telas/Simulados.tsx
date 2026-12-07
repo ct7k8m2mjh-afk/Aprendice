@@ -34,9 +34,10 @@ function LinhaAndamento({ s }: { s: SimuladoAndamento }) {
   );
 }
 /** Colunas encaixadas (sem buraco entre um cartão baixo e o de baixo; dono, 03/12/2026) com a ordem alfabética da
- *  esquerda para a direita: o 1º cartão na 1ª coluna, o 2º na 2ª, o 3º na 3ª, e assim por diante (auditoria de
- *  07/12/2026; com colunas do CSS a ordem descia a 1ª coluna inteira, A a P, antes de subir para a 2ª). O HTML fica na
- *  ordem alfabética (leitor de tela e Tab seguem a ordem das linhas); só a posição é calculada. */
+ *  esquerda para a direita: cada cartão, na ordem, vai para a coluna mais baixa naquele momento (a mais à esquerda no
+ *  empate), então a 1ª linha é A, B, C e as colunas terminam quase na mesma altura (auditoria de 07/12/2026; com colunas
+ *  do CSS a ordem descia a 1ª coluna inteira, A a P, antes de subir para a 2ª). O HTML fica na ordem alfabética (leitor
+ *  de tela e Tab seguem a mesma ordem); só a posição é calculada. */
 function GradeColunas({ min, max, gap, children }: { min: number; max: number; gap: number; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -49,7 +50,7 @@ function GradeColunas({ min, max, gap, children }: { min: number; max: number; g
       const kids = [...el.children] as HTMLElement[];
       for (const k of kids) k.style.width = `${w}px`;
       const alt = new Array<number>(n).fill(0);
-      kids.forEach((k, i) => { const c = i % n; k.style.transform = `translate(${Math.round(c * (w + gap))}px, ${alt[c]}px)`; alt[c] += k.offsetHeight + gap; });
+      kids.forEach((k) => { const c = alt.indexOf(Math.min(...alt)); k.style.transform = `translate(${Math.round(c * (w + gap))}px, ${alt[c]}px)`; alt[c] += k.offsetHeight + gap; });
       el.style.height = `${Math.max(0, Math.max(...alt) - gap)}px`;
     };
     el.classList.add('pos');
@@ -69,10 +70,10 @@ function VoltaAndamento({ s, mais }: { s: SimuladoAndamento; mais: number }) {
   const continua = () => { atualiza((x) => retomaSimulado(x, chaveAndamento(s))); nav('/simulado/agora'); };
   const feitas = Object.keys(s.resp).length;
   return (
-    <div className="sm-volta" role="group" aria-label="Simulado em andamento">
+    <div className="sm-volta" role="group" aria-label="Simulado em andamento" data-gt-livre="">
       <Icone nome="relogio" tam={22} />
       <p><b>{s.titulo}</b><span className="num">{'\u00a0· '}<span>você parou na questão {s.i + 1}</span>{'\u00a0· '}<span>{feitas} de {s.itens.length} respondidas</span>{'\u00a0· '}<span>{formataTempo(s.usadoSeg)} usados</span></span>
-        {mais > 0 && <> · <a href="#sim-and" onClick={(ev) => { ev.preventDefault(); document.getElementById('sim-and')?.scrollIntoView({ block: 'start' }); }}>{mais === 1 ? 'mais 1 em andamento' : `mais ${mais} em andamento`}</a></>}</p>
+        {mais > 0 && <> · <button type="button" className="sm-volta-mais" onClick={() => document.getElementById('sim-and')?.scrollIntoView({ block: 'start' })}>{mais === 1 ? 'mais 1 em andamento' : `mais ${mais} em andamento`}</button></>}</p>
       <button type="button" className="btn" onClick={continua}>Continuar <Icone nome="direita" /></button>
     </div>
   );
@@ -377,7 +378,7 @@ export function Simulados() {
           {larga
             ? convites.length > 0 && <ConviteProvas grupos={convites} feitos={feitos} andamentos={andamento} />
             : destaque.length > 0 && <DestaqueProvas grupos={destaque} feitos={feitos} />}
-          {voltar.length > 0 && <VoltaAndamento s={voltar[0]} mais={andamento.length - 1} />}
+          {voltar.length > 0 && <VoltaAndamento s={voltar[0]} mais={voltar.length - 1} />}
           {larga && eds.length > 0 && (
             <div className="sm3-curto" data-gt-livre="">
               <Icone nome="cronometro" tam={22} />
