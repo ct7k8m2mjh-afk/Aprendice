@@ -99,4 +99,5 @@ Tudo o que o dono envia (texto, imagem, prancha) tem uso e fica registrado com d
 ## 07/12/2026 — A aba Revisão não tem questões
 "NAO VAI TER QUESTOES NA ABA REVISAO. ISSO. COLOQUE ISSO COMO REGRA"
 - A aba Revisão é só conteúdo (cartazes, revisão em slides, revisão geral). Nenhuma questão aparece nela: nem lista de questões para revisar, nem questões marcadas, nem questão aberta a partir dela. Reforça a regra de 11/11/2026 ("a revisão é só conteúdo, sem questões").
+- Confirmação do dono (07/12/2026): "NA ABA REVISAO TERA APENAS O CONTEUDO TEORICO E FLASH CARDS PARA AJUDAR NA MEMORIZACAO DOS CONTEUDOS". Na aba Revisão ficam só o conteúdo teórico (cartazes, revisão em slides, revisão geral, conteúdos para rever) e os flashcards. Saem dela as questões para revisar, as questões marcadas, o Domínio e os Próximos dias (que contam questões).
 - A revisão espaçada das questões (Método Aprendice de Revisão) continua, e mora no Início: a "Revisão de hoje" abre as questões do dia e, ao terminar, volta ao Início.
