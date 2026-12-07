@@ -1,0 +1,33 @@
+---
+name: nano-banana-2
+description: Gera e edita imagens com o Nano Banana 2 (Gemini 3.1 Flash Image, do Google) — ilustrações, ícones, capas, fundos e imagens de proposta para o Aprendice, a partir de um texto e, se quiser, de imagens de referência. Use quando o dono pedir imagem gerada, quando uma proposta visual precisar de ilustração própria, ou para variar uma imagem existente.
+---
+
+# Nano Banana 2 (Gemini 3.1 Flash Image)
+
+Gera imagens pela API do Gemini com o script `scripts/gera_imagem.py` (sem dependências além do Python 3).
+
+```bash
+python3 .claude/skills/nano-banana-2/scripts/gera_imagem.py \
+  --prompt "descrição detalhada da imagem" \
+  --saida /caminho/da/imagem.png \
+  [--ref referencia.png]      # até 14 imagens de referência (estilo, objeto, edição)
+  [--proporcao 1:1|4:3|16:9|9:16] [--tamanho 1K|2K|4K]
+```
+
+## Chave
+A chave do Gemini é um **segredo de rede** do ambiente (host `generativelanguage.googleapis.com`, cabeçalho
+`x-goog-api-key`), cadastrado pelo dono nas configurações do ambiente. Nunca peça a chave no chat nem a grave em
+arquivo ou variável. Se o script responder 401/403, avise o dono que a chave não está cadastrada.
+
+## Regras do Aprendice (CLAUDE.md)
+- **Imagem gerada é proposta visual:** vai para a página de aprovação e só entra no site com o Sim do dono
+  (decisão do dono, 11/11/2026; página de 02/12/2026).
+- **Princípio 8:** nada de emoji nem visual "de IA" genérico; siga as cores do `DESIGN.md` e de
+  `docs/cores/paleta.json` (cor de cada matéria; fundo creme, nunca branco nem preto) e o estilo dos ícones
+  aprovados em `docs/icones/`. Escreva no prompt as cores em hexadecimal e o estilo exato.
+- **Princípio 12:** nunca peça para copiar uma obra, marca ou personagem existente; use referências só para estilo.
+- **Questão de prova nunca é gerada nem redesenhada** (princípio 1): o print da prova é sempre o original.
+- Guarde o prompt usado junto da imagem (mesmo nome, `.txt`), para refazer ou variar depois.
+- Confira a imagem antes de mostrar: texto escrito dentro da imagem costuma sair errado; prefira imagens sem texto
+  e ponha o texto no HTML.
