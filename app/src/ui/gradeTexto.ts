@@ -75,11 +75,20 @@ function alinha() {
   // faixas que rolam de lado (faixa de temas): refazer as margens muda o layout e o encaixe da rolagem as puxava de volta
   // ao começo; guarda a posição e devolve no fim (revisão funcional, 02/12/2026)
   const rolos = Array.from(document.querySelectorAll<HTMLElement>('.conteudo .ft-rolo')).map((r) => [r, r.scrollLeft] as const);
-  for (const [el, [mt, mb, di]] of mexidos) { el.style.marginTop = mt; el.style.marginBottom = mb; el.style.display = di; }
+  // as margens voltam ao original; o `display` (flow-root) só volta se o bloco não precisar mais dele: trocar o tipo da
+  // caixa e trocar de novo no mesmo quadro recriava o bloco, e o navegador contava como pulo (CLS, auditoria 07/12/2026)
+  const antes = new Map(mexidos);
+  for (const [el, [mt, mb]] of antes) { el.style.marginTop = mt; el.style.marginBottom = mb; }
   mexidos.clear();
   const cont = document.querySelector<HTMLElement>('.conteudo');
-  if (!cont) return;
-  try { alinhaBlocos(cont); } finally {
+  const devolve = () => {
+    for (const [el, [, , di]] of antes) {
+      const novo = mexidos.get(el);
+      if (novo) novo[2] = di; else el.style.display = di;
+    }
+  };
+  if (!cont) { devolve(); return; }
+  try { alinhaBlocos(cont); devolve(); } finally {
     for (const [r, x] of rolos) if (Math.abs(r.scrollLeft - x) > 0.5) r.scrollTo({ left: x, behavior: 'instant' });
   }
 }
@@ -211,7 +220,9 @@ export function iniciaGradeTexto() {
   addEventListener('resize', agenda);
   // entradas animadas (translateY) mudam a medida enquanto rodam: mede de novo quando terminam
   document.addEventListener('animationend', agenda, true);
-  document.addEventListener('transitionend', agenda, true);
+  // as próprias margens que este alinhamento escreve não contam: com "reduzir movimento" toda mudança vira uma transição
+  // curtíssima, e o fim dela pedia outro alinhamento, sem parar (CLS de 1,4 no Perfil, auditoria de 07/12/2026)
+  document.addEventListener('transitionend', (e) => { if (!/^(margin|padding)/.test(e.propertyName)) agenda(); }, true);
   document.fonts?.ready.then(agenda);
   agenda();
 }

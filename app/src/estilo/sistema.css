@@ -785,6 +785,7 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .sm2-sobre { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--lapis); }
 .sm2-sobre:hover { background: color-mix(in srgb, var(--tinta) 8%, transparent); color: var(--tinta); }
 .sm2-anos { display: flex; flex-wrap: wrap; gap: 8px; }
+.sm2-li { display: flex; } /* item da lista dos anos (o link não pode ser listitem; auditoria de 07/12/2026) */
 .sm2-ano { display: inline-flex; align-items: baseline; gap: 6px; min-height: 44px; padding: 11px 16px; border-radius: 12px; border: 1.5px solid var(--borda2, var(--linha)); color: var(--tinta);
   text-decoration: none; transition: background .15s, color .15s, border-color .15s; }
 .sm2-ano b { font: 700 17px/1 var(--titulo); letter-spacing: -.01em; }
@@ -853,7 +854,7 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 /* anos do quadro numa linha só (rola de lado se não couber): o quadro tem a mesma altura em todas as provas, sem sobra */
 .sm2-vez .sm2-anos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
 .sm2-vez .sm2-anos::-webkit-scrollbar { display: none; }
-.sm2-vez .sm2-ano { flex: none; }
+.sm2-vez .sm2-ano, .sm2-vez .sm2-li { flex: none; }
 
 /* I, II... ao lado do ano (dono, 03/12/2026) */
 .sm2-ano small { font: 700 14px/1 var(--leitura); letter-spacing: .04em; }

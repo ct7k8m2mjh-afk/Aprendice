@@ -29,8 +29,10 @@ export function EscolhaProvas({ valor, aoMudar }: { valor: string[]; aoMudar: (v
         </div>
       </div>
       <p className="fraco" style={{ fontSize: 14, margin: '4px 0 10px' }}>{valor.length ? `${valor.length} selecionada${valor.length > 1 ? 's' : ''}` : 'Escolha pelo menos uma'}</p>
-      <ul className="ep-lista">
-        {lista.map((p) => {
+      {/* a lista só aparece quando o banco carrega: antes, a ordem provisória era refeita pela contagem de questões e as
+          provas pulavam de lugar (CLS 1,48 na auditoria de 07/12/2026); enquanto isso, o quadro já tem a altura final */}
+      <ul className={'ep-lista' + (todas ? '' : ' ep-espera')} aria-busy={!todas}>
+        {todas && lista.map((p) => {
           const n = nQ.get(p.id) || 0, sel = valor.includes(p.id);
           return (
             <li key={p.id}>
@@ -41,7 +43,7 @@ export function EscolhaProvas({ valor, aoMudar }: { valor: string[]; aoMudar: (v
                   <small>{[p.instituicao !== p.prova ? p.instituicao : null, [p.cidade, p.uf].filter(Boolean).join('/')].filter(Boolean).join(' · ') || p.regiao}</small>
                 </span>
                 {/* etiqueta neutra (verde é só de "certo"; casca 11); enquanto o banco carrega, nada de "em preparação" falso (casca 12) */}
-                {todas ? <span className="etq">{n ? `${n.toLocaleString('pt-BR')} questões` : 'em preparação'}</span> : <span className="etq ep-carregando" aria-label="Carregando">Carregando…</span>}
+                <span className="etq">{n ? `${n.toLocaleString('pt-BR')} questões` : 'em preparação'}</span>
               </button>
             </li>
           );

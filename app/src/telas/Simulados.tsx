@@ -76,11 +76,11 @@ function DestaqueProvas({ grupos, feitos }: { grupos: [string, IndiceProva[]][];
                   const feito = sit.estado === 'nova' ? null : sit;
                   const det = `${plural(ed.questoes, 'questão', 'questões')}${ed.duracao_horas ? ` · ${String(ed.duracao_horas).replace('.', ',')} h` : ''}`;
                   return (
-                    <Link key={ed.id} role="listitem" tabIndex={vez ? undefined : -1} to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className={'sm2-ano' + (feito ? ' feito' : '')}
+                    <span key={ed.id} role="listitem" className="sm2-li"><a tabIndex={vez ? undefined : -1} href={`#/simulados/prova/${encodeURIComponent(ed.id)}`} className={'sm2-ano' + (feito ? ' feito' : '')}
                       title={feito ? `${ed.titulo} · feito: ${feito.acertos} de ${feito.total}` : `${ed.titulo} · ${det}`} aria-label={`${ed.titulo}, ${det}${feito ? `, feito: ${feito.acertos} de ${feito.total}` : ''}`}>
                       <b className="num">{ed.ano}</b>{romano && <small>{romano}</small>}
                       {feito && feito.pct !== null && <i className="num">{feito.pct}%</i>}
-                    </Link>
+                    </a></span>
                   );
                 })}
               </div>
@@ -367,11 +367,11 @@ export function Simulados() {
                         const det = larga ? `${plural(ed.questoes, 'questão', 'questões')} · ${duracaoDaProva(ed)}`
                           : `${plural(ed.questoes, 'questão', 'questões')}${ed.duracao_horas ? ` · ${String(ed.duracao_horas).replace('.', ',')} h` : ''}`;
                         return (
-                          <Link key={ed.id} role="listitem" to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className={'sm2-ano' + (feito ? ' feito' : '')}
+                          <span key={ed.id} role="listitem" className="sm2-li"><a href={`#/simulados/prova/${encodeURIComponent(ed.id)}`} className={'sm2-ano' + (feito ? ' feito' : '')}
                             title={feito ? `${ed.titulo} · feito: ${feito.acertos} de ${feito.total}` : `${ed.titulo} · ${det}`} aria-label={`${ed.titulo}, ${det}${feito ? `, feito: ${feito.acertos} de ${feito.total}` : ''}`}>
                             <b className="num">{ed.ano}</b>{romano && <small>{romano}</small>}
                             {feito && feito.pct !== null && <i className="num">{feito.pct}%</i>}
-                          </Link>
+                          </a></span>
                         );
                       })}
                     </div>
