@@ -7,7 +7,7 @@ import { Anel, Barra, Carregando, formataTempo, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
 import { EnunciadoQuestao } from '../ui/QuestaoCartao';
 import { useProvaCompleta } from '../dados/provasCompletas';
-import { CabQuestaoSim, grupoDoItem, nomeConteudoDoItem, questaoDoItem } from './SimuladoExec';
+import { CabQuestaoSim, grupoDoItem, nomeConteudoDoItem, ordenaGrupos, questaoDoItem } from './SimuladoExec';
 import { ResolucaoView } from '../ui/Resolucao';
 import { classeCorSimulado } from '../logica/simulados';
 import type { MateriaId, Resolucao } from '../dados/tipos';
@@ -21,6 +21,9 @@ export function SimuladoResultado() {
   const [filtro, setFiltro] = useState<'todas' | 'erros'>('todas');
   const [res, setRes] = useState<Record<string, Resolucao>>({});
   useTitulo('Resultado do simulado');
+  // celular: anel menor ao lado do título, para o resultado pedir menos rolagem (auditoria de 07/12/2026)
+  const [estreita, setEstreita] = useState(() => typeof matchMedia !== 'undefined' && matchMedia('(max-width: 640px)').matches);
+  useEffect(() => { const mq = matchMedia('(max-width: 640px)'); const fn = () => setEstreita(mq.matches); mq.addEventListener('change', fn); return () => mq.removeEventListener('change', fn); }, []);
 
   const prova = useProvaCompleta(f?.itens[0]?.p);
   const itAberto = f?.itens.find((x) => x.id === aberta);
@@ -71,9 +74,11 @@ export function SimuladoResultado() {
   const nRev = f.itens.filter((x) => !x.ok).length;
   // prova completa: acertos por matéria contados na hora pelos itens (a classificação da questão, não a área impressa
   // na prova; dono, 27/11/2026), o que corrige também os resultados já salvos
-  const grupos = f.itens[0]?.p
+  const gruposBrutos = f.itens[0]?.p
     ? Object.entries(f.itens.reduce<Record<string, { acertos: number; total: number }>>((a, x) => { const g = grupoDoItem(x); const v = a[g] || { acertos: 0, total: 0 }; v.total++; if (x.ok) v.acertos++; a[g] = v; return a; }, {}))
     : f.porArea ? Object.entries(f.porArea) : (Object.entries(f.porMateria) as [MateriaId, { acertos: number; total: number }][]).map(([m, p]) => [nomeMateria(m), p] as const);
+  // matérias na ordem do menu (auditoria de 07/12/2026); no simulado por conteúdo, os conteúdos na ordem do simulado
+  const grupos = f.sid.startsWith('conteudo:') ? gruposBrutos : ordenaGrupos(gruposBrutos as [string, { acertos: number; total: number }][]);
   // simulado por conteúdo: resultado na cor da matéria, como a tela de montar (dono, 23/11/2026); prova inteira fica neutra
   const corMat = classeCorSimulado(f.sid);
   const lista = f.itens.map((x, i) => ({ ...x, n: i + 1 })).filter((x) => filtro === 'todas' || !x.ok);
@@ -82,7 +87,7 @@ export function SimuladoResultado() {
     <div className="conteudo estreito">
       <nav className="migalhas"><Link to="/simulados?aba=historico">Simulados</Link><Icone nome="direita" tam={14} /><span>Resultado</span></nav>
       <div className={'res-sim folha' + corMat}>
-        <Anel valor={pct} tam={112} espessura={10}><span style={{ fontSize: 26 }}>{Math.round(pct * 100)}%</span></Anel>
+        <Anel valor={pct} tam={estreita ? 76 : 112} espessura={estreita ? 8 : 10}><span style={{ fontSize: estreita ? 20 : 26 }}>{Math.round(pct * 100)}%</span></Anel>
         <div>
           <h1>{f.titulo}</h1>
           <p className="miolo num">{f.acertos} de {f.total} certas · {formataTempo(f.seg)} · {new Date(f.ts).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}</p>
@@ -91,7 +96,7 @@ export function SimuladoResultado() {
       </div>
       <section className={'secao' + corMat}>
         <h2 className="sec-tit">{f.sid.startsWith('conteudo:') ? 'Por conteúdo' : 'Por matéria'}</h2>
-        <div className="por-materia">
+        <div className="por-materia sr-pm">
           {grupos.map(([g, p]) => (
               <div key={g} className="pm">
                 <span className="pm-nome"><i className="ponto" />{g}</span>

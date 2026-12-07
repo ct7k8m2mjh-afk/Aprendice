@@ -1,5 +1,5 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { CATALOGO, provaPorId } from '../dados/provas';
 import { useIndiceProvas, type IndiceProva } from '../dados/provasCompletas';
 import { atualiza, useEstado } from '../estado/loja';
@@ -31,6 +31,50 @@ function LinhaAndamento({ s }: { s: SimuladoAndamento }) {
         <span className="and-prog"><Barra valor={feitas / (s.itens.length || 1)} rotulo={`${pct}% concluído`} /><span className="and-pct num">{pct}% concluído</span></span></span>
       <span className="btn peq">Continuar</span>
     </button>
+  );
+}
+/** Colunas encaixadas (sem buraco entre um cartão baixo e o de baixo; dono, 03/12/2026) com a ordem alfabética da
+ *  esquerda para a direita: o 1º cartão na 1ª coluna, o 2º na 2ª, o 3º na 3ª, e assim por diante (auditoria de
+ *  07/12/2026; com colunas do CSS a ordem descia a 1ª coluna inteira, A a P, antes de subir para a 2ª). O HTML fica na
+ *  ordem alfabética (leitor de tela e Tab seguem a ordem das linhas); só a posição é calculada. */
+function GradeColunas({ min, max, gap, children }: { min: number; max: number; gap: number; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const calc = () => {
+      const W = el.clientWidth;
+      const n = Math.max(1, Math.min(max, Math.floor((W + gap) / (min + gap))));
+      const w = (W - gap * (n - 1)) / n;
+      const kids = [...el.children] as HTMLElement[];
+      for (const k of kids) k.style.width = `${w}px`;
+      const alt = new Array<number>(n).fill(0);
+      kids.forEach((k, i) => { const c = i % n; k.style.transform = `translate(${Math.round(c * (w + gap))}px, ${alt[c]}px)`; alt[c] += k.offsetHeight + gap; });
+      el.style.height = `${Math.max(0, Math.max(...alt) - gap)}px`;
+    };
+    el.classList.add('pos');
+    calc();
+    const ro = new ResizeObserver(calc);
+    ro.observe(el);
+    for (const k of el.children) ro.observe(k);
+    return () => ro.disconnect();
+  });
+  return <div className="sm2-grade" ref={ref}>{children}</div>;
+}
+
+/** Atalho no alto para voltar ao simulado parado (dono, 07/12/2026): o mais recente em andamento, com a questão onde o aluno
+ *  parou e Continuar; com mais de um, leva aos outros no fim da tela. */
+function VoltaAndamento({ s, mais }: { s: SimuladoAndamento; mais: number }) {
+  const nav = useNavigate();
+  const continua = () => { atualiza((x) => retomaSimulado(x, chaveAndamento(s))); nav('/simulado/agora'); };
+  const feitas = Object.keys(s.resp).length;
+  return (
+    <div className="sm-volta" role="group" aria-label="Simulado em andamento">
+      <Icone nome="relogio" tam={22} />
+      <p><b>{s.titulo}</b><span className="num">{'\u00a0· '}<span>você parou na questão {s.i + 1}</span>{'\u00a0· '}<span>{feitas} de {s.itens.length} respondidas</span>{'\u00a0· '}<span>{formataTempo(s.usadoSeg)} usados</span></span>
+        {mais > 0 && <> · <a href="#sim-and" onClick={(ev) => { ev.preventDefault(); document.getElementById('sim-and')?.scrollIntoView({ block: 'start' }); }}>{mais === 1 ? 'mais 1 em andamento' : `mais ${mais} em andamento`}</a></>}</p>
+      <button type="button" className="btn" onClick={continua}>Continuar <Icone nome="direita" /></button>
+    </div>
   );
 }
 /** onde a busca da lista de provas procura: sigla, nome completo, banca, cidade/UF, título, ano e fase */
@@ -306,6 +350,13 @@ export function Simulados() {
   // região sem outras provas: a grade mostra as de todas as regiões, para nunca ficar vazia
   const grade = termos.length ? ordemGrupos : (semAlvo(ordemGrupos).length ? semAlvo(ordemGrupos) : semAlvo(todosGrupos()));
 
+  // o número da aba é o de provas que a aba mostra (antes contava só as da região, 6, com 75 faculdades na tela;
+  // auditoria de 07/12/2026): as do quadro de cima (sem busca) mais as da grade
+  const somaEds = (gs: [string, IndiceProva[]][]) => gs.reduce((a, [, l]) => a + l.length, 0);
+  const nProvas = somaEds(grade) + (termos.length ? 0 : somaEds(larga ? convites : destaque));
+  // a prova parada que o convite já oferece para continuar não se repete na faixa
+  const edConvite = larga && convites.length ? montaConvite(convites[0][1], feitos, andamento)?.ed : null;
+  const voltar = andamento.filter((x) => !(edConvite && (x.sid === 'prova:' + edConvite.id || x.sid.startsWith('prova:' + edConvite.id + ':'))));
   return (
     <div className={'conteudo' + (larga ? ' sm3' : '')}>
       {/* sem título nem frase de apoio na tela (dono, 03/12/2026: "o título não precisa estar ali"); o menu já diz onde
@@ -313,7 +364,7 @@ export function Simulados() {
       <h1 className="sr">Simulados</h1>
 
       <div className="abas sm2-abas" role="group" aria-label="Seções dos simulados">
-        <button aria-pressed={aba === 'prova'} onClick={() => setQs({}, { replace: true })}>Provas <small>{lista.length}</small></button>
+        <button aria-pressed={aba === 'prova'} onClick={() => setQs({}, { replace: true })}>Provas <small>{nProvas}</small></button>
         <button aria-pressed={aba === 'conteudo'} onClick={() => setQs({ aba: 'conteudo' }, { replace: true })}>Por conteúdo</button>
         <button aria-pressed={aba === 'historico'} onClick={() => setQs({ aba: 'historico' }, { replace: true })}>Histórico <small>{feitos.length}</small></button>
       </div>
@@ -326,6 +377,7 @@ export function Simulados() {
           {larga
             ? convites.length > 0 && <ConviteProvas grupos={convites} feitos={feitos} andamentos={andamento} />
             : destaque.length > 0 && <DestaqueProvas grupos={destaque} feitos={feitos} />}
+          {voltar.length > 0 && <VoltaAndamento s={voltar[0]} mais={andamento.length - 1} />}
           {larga && eds.length > 0 && (
             <div className="sm3-curto" data-gt-livre="">
               <Icone nome="cronometro" tam={22} />
@@ -347,7 +399,7 @@ export function Simulados() {
           {/* cada instituição num cartão com os anos em botões: um clique abre o simulado (dono, 03/12/2026, "cara
               própria"). As provas do aluno vêm primeiro, em tinta, como o ingresso do Início */}
           {eds.length > 0 && (
-            <div className="sm2-grade">
+            <>{grade.length > 0 && <GradeColunas min={larga ? 300 : 430} max={larga ? 4 : 99} gap={larga ? 14 : 16}>
               {grade.map(([escola, l]) => {
                 const cat = provaPorId(l[0].catalogoId);
                 const minha = false;
@@ -378,8 +430,9 @@ export function Simulados() {
                   </section>
                 );
               })}
-              {!grade.length && <div className="vazio pb-vazio"><h3>Nenhuma prova encontrada</h3><p>Tente outro nome ou outro ano.</p></div>}
-            </div>
+            </GradeColunas>}
+              {!grade.length && <div className="sm2-grade"><div className="vazio pb-vazio"><h3>Nenhuma prova encontrada</h3><p>Tente outro nome ou outro ano.</p></div></div>}
+            </>
           )}
           {!eds.length && (
             <div className="vazio" style={{ paddingTop: 12 }}>
@@ -402,7 +455,7 @@ export function Simulados() {
         feitos.length ? (
           <div className="bloco">
             {feitos.map((f) => (
-              <Link key={f.ts} to={`/simulado/resultado/${f.ts}`} className="linha-lista">
+              <Link key={f.ts} to={`/simulado/resultado/${f.ts}`} className="linha-lista sim-hist">
                 <span className={'etq ' + (f.acertos / f.total >= 0.7 ? 'ok' : f.acertos / f.total >= 0.5 ? 'aviso' : 'err')}>{Math.round((f.acertos / f.total) * 100)}%</span>
                 <span><span className="tit">{f.titulo}</span><br /><span className="det num">{new Date(f.ts).toLocaleDateString('pt-BR')} · {f.acertos} de {f.total} · {formataTempo(f.seg)}</span></span>
                 <Icone nome="direita" />
@@ -471,8 +524,8 @@ function EscolhaConteudo() {
             return (
               <section key={mod.id} className={'sm2-tema' + (aberto ? ' aberto' : '') + (marcados ? ' sel' : '')} aria-label={mod.nome}>
                 <div className="sm2-tema-cab">
-                  <input type="checkbox" checked={todos} ref={(el) => { if (el) el.indeterminate = marcados > 0 && !todos; }} aria-label={`Marcar o tema ${mod.nome}`}
-                    onChange={() => setSel((x) => { const y = new Set(x); subs.forEach((s) => (todos ? y.delete(s.id) : y.add(s.id))); return y; })} />
+                  <label className="sm2-tema-marca"><input type="checkbox" checked={todos} ref={(el) => { if (el) el.indeterminate = marcados > 0 && !todos; }} aria-label={`Marcar o tema ${mod.nome}`}
+                    onChange={() => setSel((x) => { const y = new Set(x); subs.forEach((s) => (todos ? y.delete(s.id) : y.add(s.id))); return y; })} /></label>
                   <button type="button" className="sm2-tema-bt" aria-expanded={aberto} onClick={() => setAbertos((x) => { const y = new Set(x); y.has(mod.id) ? y.delete(mod.id) : y.add(mod.id); return y; })}>
                     <b>{cap(mod.nome)}</b>
                     <span className="num">{marcados ? `${marcados} de ${subs.length}` : plural(nQ, 'questão', 'questões')}</span>

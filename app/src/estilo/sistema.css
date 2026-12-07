@@ -702,6 +702,29 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .q-cab-txt { flex: 1; }
 .q-cab-l1, .q-cab-l2 { min-width: 0; overflow-wrap: anywhere; }
 @media (min-width: 901px) { .questao-tela.simulado .q-barq .n { max-width: 45%; } }
+/* barra do simulado (auditoria da aba Simulados, aprovada pelo dono em 07/12/2026): o título da prova nunca some nem
+   ganha reticências ("Fuvest 20…" em 1280): usa até 2 linhas, como o resto da barra (DESIGN.md); de 701 a 1240 px ele
+   continua na barra (a regra que tira o nome da matéria não vale aqui: no simulado .n é o nome da prova); de 701 a
+   900 px o cronômetro (sem rótulo) fica ícone + tempo numa linha de 28 px */
+@media (min-width: 521px) {
+  .questao-tela.simulado .q-barq .n { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+    flex: 0 0 auto; max-width: 45%; white-space: normal; overflow: hidden; text-overflow: clip; line-height: 1.2; }
+}
+/* 521 a 700 px: o contador era espremido até cortar ("Questã…"); a seta de sair fica sem a palavra (o nome continua
+   no aria-label) e o título usa a letra da barra no celular */
+@media (min-width: 521px) and (max-width: 700px) {
+  .questao-tela.simulado .q-volta span { display: none; }
+  .questao-tela.simulado .q-barq .n { font-size: var(--fs-info); max-width: 40%; }
+}
+/* tablet (701 a 1100 px): a linha de resposta seguia a largura do print estreito (320 px) e as letras A a E ficavam com
+   35 px; no simulado ela tem pelo menos 520 px, para cada letra ter o alvo de toque do sistema */
+@media (min-width: 701px) and (max-width: 1100px) { .questao-tela.simulado .q-cartao { --q-resp-min: 520px; } }
+/* até 600 px o contador já usa a forma curta do celular ("4 de 90 · 3 resp.") */
+@media (max-width: 600px) { .questao-tela.simulado .q-barq .t .lg { display: none; } .questao-tela.simulado .q-barq .t .cu { display: inline; } }
+@media (min-width: 701px) and (max-width: 900px) {
+  .questao-tela.simulado .q-barq .n { font-size: var(--fs-info); }
+  .questao-tela.simulado .q-barra .crono { flex-direction: row; gap: 5px; height: 28px; }
+}
 
 /* ---------- lista de provas dos simulados com busca e agrupada por instituição (proposta 4, aprovada pelo dono em
    02/12/2026): busca no alto da folha; cada instituição é uma linha que abre e mostra os anos e as fases ---------- */
@@ -761,9 +784,13 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .sm2-seg { display: inline-flex; padding: 4px; border-radius: 14px; background: color-mix(in srgb, var(--tinta) 7%, transparent); flex: none; }
 .sm2-seg button { border: 0; background: none; height: 40px; padding: 0 16px; border-radius: 10px; font: 600 15px var(--fonte); color: var(--lapis); cursor: pointer; white-space: nowrap; }
 .sm2-seg button[aria-pressed='true'] { background: var(--folha); color: var(--tinta); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
-.sm2-seg button:focus-visible { outline: 3px solid var(--marca-lima); outline-offset: 1px; }
+/* foco: o contorno do sistema (2px na cor --t); o lima sobre o creme tinha 1,6:1 (auditoria de 07/12/2026) */
+.sm2-seg button:focus-visible { outline: 2px solid var(--t, var(--tinta)); outline-offset: 2px; }
 /* colunas que se encaixam (dono, 03/12/2026: sem buraco entre um cartão baixo e o de baixo) */
 .sm2-grade { columns: 430px; column-gap: 16px; }
+/* com a posição calculada (GradeColunas, auditoria de 07/12/2026): mesmas colunas, ordem da esquerda para a direita */
+.sm2-grade.pos, .sm3 .sm2-grade.pos { columns: auto; position: relative; }
+.sm2-grade.pos > .sm2-card, .sm3 .sm2-grade.pos > .sm2-card { position: absolute; top: 0; left: 0; margin: 0; }
 .sm2-card { break-inside: avoid; margin: 0 0 16px; display: grid; gap: 16px; padding: 20px 22px 22px; border-radius: 20px; background: var(--folha); border: 1px solid var(--linha); box-shadow: var(--sombra-folha); min-width: 0; }
 .sm2-cab { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
 .sm2-nome { flex: 1; min-width: 0; display: grid; gap: 2px; }
@@ -778,13 +805,14 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
   text-decoration: none; transition: background .15s, color .15s, border-color .15s; }
 .sm2-ano b { font: 700 17px/1 var(--titulo); letter-spacing: -.01em; }
 .sm2-ano small { font-size: 12px; font-weight: 600; color: var(--lapis); }
-.sm2-ano i { font-style: normal; font-size: 12px; font-weight: 700; color: #3d7a1a; }
-[data-theme='dark'] .sm2-ano i { color: #a9d46a; }
-.sm2-ano.feito { border-color: color-mix(in srgb, #3d7a1a 55%, var(--linha)); }
+/* prova feita: o verde é o token --certo (claro e escuro), não mais um verde escrito no código (auditoria de 07/12/2026) */
+.sm2-ano i { font-style: normal; font-size: 12px; font-weight: 700; color: var(--certo); }
+.sm2-ano.feito { border-color: color-mix(in srgb, var(--certo) 55%, var(--linha)); }
 .sm2-ano:hover { background: var(--marca); border-color: var(--marca); color: #FCFAF5; }
 .sm2-ano:hover small, .sm2-ano:hover i { color: inherit; }
 [data-theme='dark'] .sm2-ano:hover { background: #E9E3D8; border-color: #E9E3D8; color: #2B2722; }
-.sm2-ano:focus-visible, .sm2-sobre:focus-visible { outline: 3px solid var(--marca-lima); outline-offset: 2px; }
+.sm2-ano:focus-visible, .sm2-sobre:focus-visible { outline: 2px solid var(--t, var(--tinta)); outline-offset: 2px; }
+.sm2-card.minha .sm2-ano:focus-visible, .sm2-card.minha .sm2-sobre:focus-visible { outline: 3px solid var(--marca-lima); } /* no quadro em tinta o lima continua (9,5:1) */
 /* as provas do aluno: tinta com creme, anos que viram lima ao passar o mouse */
 .sm2-card.minha { background: #2B2722; border-color: #2B2722; column-span: all; padding: 26px 30px 28px; }
 .sm2-card.minha .sm2-nome h2 { color: #FCFAF5; font-size: 38px; }
@@ -805,17 +833,28 @@ html .crono-tot small { opacity: 1; } /* sem a opacidade, "TOTAL" passa de 3,8 p
 .sm2-temas { margin-top: 16px; columns: 2; column-gap: 14px; }
 .sm2-tema { break-inside: avoid; margin: 0 0 10px; border-radius: 14px; background: var(--folha); border: 1px solid var(--linha); overflow: hidden; }
 .sm2-tema.sel { border-color: color-mix(in srgb, var(--p) 55%, var(--linha)); }
-.sm2-tema-cab { display: flex; align-items: center; gap: 4px; padding-left: 16px; }
+.sm2-tema-cab { display: flex; align-items: center; gap: 4px; }
+/* a caixa de marcar o tema fica dentro de um rótulo de 44 px (alvo de toque), no mesmo lugar de antes */
+.sm2-tema-marca { flex: none; display: flex; align-items: center; padding: 13px 10px 13px 16px; cursor: pointer; }
+.sm2-tema-cab .sm2-tema-bt { padding-left: 0; }
 .sm2-tema-cab input, .sm2-tema .sc-sub input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--p, var(--tinta)); }
 .sm2-tema-bt { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 14px 16px 14px 10px; border: 0; background: none; text-align: left; cursor: pointer; color: var(--tinta); font: inherit; }
 .sm2-tema-bt b { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
 .sm2-tema-bt span { font-size: 13px; color: var(--lapis); white-space: nowrap; }
 .sm2-tema.sel .sm2-tema-bt span { color: var(--t, var(--tinta)); font-weight: 700; }
 .sm2-tema-bt svg { flex: none; color: var(--lapis); }
-.sm2-tema-bt:focus-visible { outline: 3px solid var(--marca-lima); outline-offset: -3px; border-radius: 12px; }
+.sm2-tema-bt:focus-visible { outline: 2px solid var(--t, var(--tinta)); outline-offset: -3px; border-radius: 12px; }
 .sm2-tema .sc-sub { padding: 9px 16px; gap: 10px; }
 .sm2-tema .sc-sub-nome { font-size: 14.5px; font-weight: 500; }
 @media (max-width: 900px) { .sm2-temas { columns: 1; } .sm2-card.minha .sm2-nome h2 { font-size: 30px; } .sm2-card.minha { padding: 20px; } }
+/* alvos de toque de 44 px sem mudar o desenho (auditoria de 07/12/2026): área invisível em volta da seta "Sobre a
+   prova", do link "Todas as N faculdades" e do seletor de região */
+.sm2-sobre, .sm2-pe a, .sm2-seg button { position: relative; }
+.sm2-sobre::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+.sm2-pe a::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+.sm2-seg button::before { content: ''; position: absolute; inset: -2px 0; }
+/* celular: o nome completo da instituição quebra a linha em vez de ganhar reticências (dono, 07/12/2026) */
+@media (max-width: 700px) { .sm2-nome small { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; } }
 .sm2-regiao button { border: 0; background: none; padding: 0; margin-left: 6px; font: 600 14px var(--fonte); color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* Simulados, ajustes do dono (03/12/2026): as abas ganham uma base (não ficam soltas no fundo); o quadro das provas do

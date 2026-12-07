@@ -2,7 +2,7 @@ import { anteriorE } from '../logica/historico';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { carregaResolucoes, urlPrint, useMateria, useTodasMaterias, type MateriaCarregada } from '../dados/conteudo';
-import { nomeMateria } from '../dados/materias';
+import { nomeMateria, ORDEM_MENU } from '../dados/materias';
 import { comoQuestao, urlPrintProva, useProvaCompleta, type ProvaCompleta } from '../dados/provasCompletas';
 import { atualiza, atualizaMateria, useEstado } from '../estado/loja';
 import { planoDaProva, planoDoConteudo, planoRefazer, tempoPorQuestao, classeCorSimulado, ehParteEnem, temPartes, ORDEM_PARTES, type ParteEnem, type PlanoSimulado } from '../logica/simulados';
@@ -24,6 +24,14 @@ import type { ItemSimulado, SimuladoAndamento, SimuladoFeito } from '../estado/t
 export function grupoDoItem(it: { m?: MateriaId; a?: string; p?: string }): string {
   if (it.p) return it.m ? nomeMateria(it.m) : it.a || 'Outras';
   return it.a || (it.m ? nomeMateria(it.m) : 'Outras'); // simulado por conteúdo: a = nome do conteúdo
+}
+
+/** Ordem dos grupos de um simulado de prova inteira: as matérias na ordem do menu (ORDEM_MENU, a de todas as listas de
+ *  matérias; DESIGN.md); o que não é matéria (área da prova) fica no fim, na ordem em que apareceu. */
+export function ordenaGrupos<T>(lista: [string, T][]): [string, T][] {
+  const ordem = ORDEM_MENU.map((m) => nomeMateria(m));
+  const pos = (g: string) => { const i = ordem.indexOf(g); return i < 0 ? 99 : i; };
+  return lista.map((x, i) => ({ x, i })).sort((a, b) => pos(a.x[0]) - pos(b.x[0]) || a.i - b.i).map((y) => y.x);
 }
 
 /** Onde a questão está no site: o tema e o conteúdo (subtema), para a etiqueta ao lado da matéria no simulado
@@ -117,7 +125,7 @@ function ConfigSimulado({ plano, nota, migalha, volta, antes }: { plano: PlanoSi
       <nav className="migalhas"><Link to={volta ? volta.para : migalha ? '/simulados?aba=conteudo' : '/simulados'} onClick={(ev) => { if (anteriorE(volta ? volta.para : '/simulados')) { ev.preventDefault(); nav(-1); } }}>{volta ? volta.rotulo : migalha || 'Simulados'}</Link><Icone nome="direita" tam={14} /><span>{plano.tituloBase || plano.titulo}</span></nav>
       <div className="titulo-pag"><div><h1>{plano.tituloBase || plano.titulo}</h1><p className="sub">{plano.descricao}</p></div></div>
       <div className={'sim-config folha' + classeCorSimulado(plano.sid)}>
-        <div className="sc-linha"><span className="fraco">Questões</span><b className="num">{plano.itens.length}</b><span className="sc-mats">{Object.entries(porGrupo).map(([g, n]) => <span key={g}><i className="ponto" />{g} {n}</span>)}</span></div>
+        <div className="sc-linha"><span className="fraco">Questões</span><b className="num">{plano.itens.length}</b><span className="sc-mats">{(plano.sid.startsWith('conteudo:') ? Object.entries(porGrupo) : ordenaGrupos(Object.entries(porGrupo))).map(([g, n]) => <span key={g}><i className="ponto" />{g} {n}</span>)}</span></div>
         {nota && <p className="fraco" style={{ fontSize: 14, margin: 0 }}>{nota}</p>}
         {antes}
         <fieldset className={'sc-grupo' + (jaComecado ? ' travado' : '')} aria-disabled={!!jaComecado || undefined}>

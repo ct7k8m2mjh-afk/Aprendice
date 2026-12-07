@@ -409,6 +409,15 @@ a.tit-mat:hover { text-decoration: none; filter: brightness(1.1); }
 /* vários simulados em andamento (dono, 27/11/2026): um cartão por simulado, 10px entre eles */
 .sim-andamento { margin-bottom: 20px; }
 .sim-andamento .andamento { width: 100%; margin-bottom: 10px; text-align: left; font: inherit; cursor: pointer; }
+/* faixa "Continuar" no alto da aba quando há simulado parado (dono, 07/12/2026) */
+.sm-volta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; margin: 0 0 16px; padding: 14px 16px 14px 22px; border-radius: 16px; background: var(--folha); border: 1.5px solid var(--tinta); box-shadow: var(--sombra-folha); }
+.sm-volta > svg { flex: none; color: var(--tinta); }
+.sm-volta p { flex: 1 1 260px; min-width: 0; margin: 0; font-size: 16px; line-height: 1.4; color: var(--lapis); }
+.sm-volta p b { color: var(--tinta); font-weight: 600; }
+.sm-volta p b, .sm-volta p .num > span { white-space: nowrap; }
+.sm-volta p a { color: var(--tinta); text-underline-offset: 3px; }
+.sm-volta .btn { flex: none; }
+@media (max-width: 700px) { .sm-volta { padding: 14px 16px; margin: 14px 0 16px; } .sm-volta > svg { display: none; } .sm-volta p { flex-basis: 100%; font-size: 15px; } .sm-volta .btn { width: 100%; justify-content: center; min-height: 48px; } }
 .sim-andamento-pe { margin: 36px 0 0; } /* embaixo das provas (dono, 03/12/2026) */
 .and-info span { white-space: nowrap; } /* cada informação inteira numa linha; a quebra fica só no "·" */
 .andamento > svg { flex: none; }
@@ -471,12 +480,22 @@ button.pm:hover { background: var(--folha2); }
 @media (max-width: 640px) { .pm { grid-template-columns: 1fr 48px; } .pm .barra { grid-column: 1 / -1; grid-row: 2; } .pm small { display: none; } }
 /* resultado do simulado por conteúdo na cor da matéria (dono, 23/11/2026): no escuro, barra e pontinho no tom claro da matéria, como o anel */
 [data-theme='dark'] .secao[class*='m-'] .pm .barra > i, [data-theme='dark'] .secao[class*='m-'] .pm .ponto { background: var(--c); }
+/* resultado do simulado (auditoria de 07/12/2026): três peças por linha (nome, barra, placar), a barra vai até a borda e
+   o placar ("0 de 10") nunca quebra; no celular, anel menor ao lado do título e gabarito com casas de 46 px */
+.sr-pm .pm { grid-template-columns: minmax(150px, 200px) 1fr auto; }
+.sr-pm .pm b { white-space: nowrap; min-width: 52px; }
+@media (max-width: 640px) {
+  .sr-pm .pm { grid-template-columns: 1fr auto; }
+  .res-sim { flex-wrap: nowrap; align-items: flex-start; gap: 16px; padding: 20px 18px; }
+  .res-sim h1 { font-size: 22px; }
+}
 .gabarito-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 8px; }
 .gq { height: 54px; border-radius: 10px; border: 1px solid var(--linha); background: var(--folha); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: var(--fraco); }
 .gq b { font-size: 15px; }
 .gq.ok { background: var(--certo-bg); border-color: color-mix(in srgb, var(--certo) 40%, transparent); } .gq.ok b { color: var(--certo); }
 .gq.err { background: var(--errado-bg); border-color: color-mix(in srgb, var(--errado) 40%, transparent); } .gq.err b { color: var(--errado); }
 .gq.sel { box-shadow: inset 0 0 0 2px var(--tinta); }
+@media (max-width: 640px) { .gabarito-grade { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; } .gabarito-grade .gq { height: 50px; } }
 
 /* ===================== desempenho ===================== */
 .kpis .bloco { display: flex; flex-direction: column; gap: 4px; }
@@ -563,6 +582,8 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 .cz-in:focus { outline: 2px solid var(--t); outline-offset: 2px; }
 .kpis b { font-size: clamp(24px, 6.5vw, 30px); white-space: nowrap; }
 .linha-lista > .etq:first-child { min-width: 9.5em; justify-content: center; }
+/* histórico dos simulados: a etiqueta da nota tem a largura de "100%" (antes 133 px, uma barra larga; auditoria de 07/12/2026) */
+.linha-lista.sim-hist > .etq:first-child { min-width: 4.6em; }
 .chip[aria-checked='true'] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
 
 /* ===== Níveis de dificuldade (no lugar das escadas de 10 degraus) ===== */
