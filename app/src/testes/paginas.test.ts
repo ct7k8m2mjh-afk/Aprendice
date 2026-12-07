@@ -21,3 +21,16 @@ describe('correção em partes (dono, 02/12/2026)', () => {
     expect(reparte([p('a'), p('b')], alt({ a: 50, b: 900 }), 400)).toEqual([[0], [1]]);
   });
 });
+
+import { rotuloParte } from '../ui/Paginas';
+describe('rótulo do botão de avançar', () => {
+  it('diz o que vem na parte seguinte', () => {
+    expect(rotuloParte('resposta')).toBe('Ver a resposta');
+    expect(rotuloParte('animada')).toBe('Ver a resolução');
+    expect(rotuloParte('passo-0')).toBe('Ver a resolução');
+    expect(rotuloParte('passo-3')).toBe('Continuar');
+    expect(rotuloParte('outras')).toBe('Continuar'); // o bloco chega fechado: não promete o que não mostra
+    expect(rotuloParte('outras-B')).toBe('Continuar');
+    expect(rotuloParte(undefined)).toBe('Continuar');
+  });
+});

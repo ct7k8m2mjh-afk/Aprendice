@@ -244,6 +244,7 @@ Veredito ("Você marcou B. A resposta é A." + a origem do gabarito: "Gabarito o
 2. **Resposta correta** — `res.resposta` (600 17px) em `certo-bg`; dentro, **A pegadinha** (`res.armadilha`) em `aviso-bg`.
 3. **Resolução animada**.
 4. **Por que as outras estão erradas** — `<details>` fechado; letra em quadrado 28px; não repete a do bloco 1.
+- **Correção em partes no computador** (dono, 02/12 e 07/12/2026): o botão de avançar do painel diz o que vem na parte seguinte, "Ver a resposta", "Ver a resolução" ou "Continuar" (`rotuloParte` em `ui/Paginas.tsx`), para não se confundir com "Próxima questão"; na última parte, "Próxima questão".
 Outros campos de `res/` não aparecem; sem resolução, aviso "em revisão"; fonte no pé.
 
 **Resolução de Português: trilha (aprovada pelo dono, 02/12/2026; modelo "Opção 1 · versão que ensina",
