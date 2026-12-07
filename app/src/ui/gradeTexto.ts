@@ -75,7 +75,9 @@ function medeCorte(el: HTMLElement) {
 let ultimoRetrato = '';
 function retrato(cont: HTMLElement): string {
   const r = cont.getBoundingClientRect();
-  const partes: (string | number)[] = [Math.round(r.width), Math.round(r.left), location.hash];
+  // a origem da grade (topo da coluna principal) em relação à coluna: se mudar, as linhas mudaram de lugar
+  const principal = cont.closest('.principal') ?? cont;
+  const partes: (string | number)[] = [Math.round(r.width), Math.round(r.left), location.hash, Math.round(principal.getBoundingClientRect().top - r.top), innerWidth];
   for (const el of Array.from(cont.querySelectorAll<HTMLElement>(`:scope > *, ${SELETOR_TITULO}, ${SELETOR_TEXTO}`))) {
     const b = el.getBoundingClientRect();
     partes.push(Math.round(b.top - r.top), Math.round(b.height), Math.round(b.width));
@@ -97,16 +99,22 @@ function alinha() {
   for (const [el, [mt, mb]] of antes) { el.style.marginTop = mt; el.style.marginBottom = mb; }
   mexidos.clear();
   const cont = document.querySelector<HTMLElement>('.conteudo');
+  // sem ancoragem da rolagem enquanto mede: com a página rolada, o navegador mexia na rolagem a cada margem trocada e as
+  // medidas saíam erradas (blocos fora da grade depois de mudar a largura; revisão de design, 07/12/2026)
+  const ancoras = [document.documentElement, document.body, cont?.closest<HTMLElement>('.principal')].filter((x): x is HTMLElement => !!x);
+  const ancoraAntes = ancoras.map((x) => x.style.overflowAnchor);
+  for (const x of ancoras) x.style.overflowAnchor = 'none';
   const devolve = () => {
     for (const [el, [, , di]] of antes) {
       const novo = mexidos.get(el);
       if (novo) novo[2] = di; else el.style.display = di;
     }
   };
-  if (!cont) { devolve(); return; }
+  if (!cont) { devolve(); ancoras.forEach((x, i) => { x.style.overflowAnchor = ancoraAntes[i]; }); return; }
   try { alinhaBlocos(cont); devolve(); } finally {
     for (const [r, x] of rolos) if (Math.abs(r.scrollLeft - x) > 0.5) r.scrollTo({ left: x, behavior: 'instant' });
     ultimoRetrato = retrato(cont);
+    ancoras.forEach((x, i) => { x.style.overflowAnchor = ancoraAntes[i]; });
   }
 }
 
@@ -125,7 +133,10 @@ function alinhaBlocos(cont: HTMLElement) {
   // a mesma origem da grade desenhada (grade-texto.css): topo da coluna principal + barra do topo + meia linha
   const principal = cont.closest('.principal') ?? cont;
   const raizCs = getComputedStyle(document.documentElement);
-  const origem = principal.getBoundingClientRect().top + parseFloat(raizCs.getPropertyValue('--topo')) + PASSO / 2; // --gt-topo = meia linha
+  // medida de novo a cada bloco: com a página rolada, o navegador corrige a rolagem enquanto as margens mudam (ancoragem
+  // da rolagem) e uma origem medida só no começo ficava velha (blocos fora da grade ao mudar a largura; revisão 07/12/2026)
+  const topoBarra = parseFloat(raizCs.getPropertyValue('--topo')) + PASSO / 2; // --gt-topo = meia linha
+  const origemAgora = () => principal.getBoundingClientRect().top + topoBarra;
   const passoBloco = PASSO / 2; // blocos: na linha ou na meia linha (variante compacta aprovada pelo dono)
   for (const el of lista) {
     const cs = getComputedStyle(el);
@@ -149,6 +160,7 @@ function alinhaBlocos(cont: HTMLElement) {
     for (let volta = 0; volta < 3; volta++) {
       const r = el.getBoundingClientRect();
       if (!r.height) break;
+      const origem = origemAgora();
       const resto = (((r.top - origem) % passo) + passo) % passo;
       if (resto < 0.5 || resto > passo - 0.5) break;
       const ant = irmao(el, true);
@@ -235,10 +247,12 @@ export function iniciaGradeTexto() {
   // para não interromper a rolagem da faixa (revisão 02/12)
   const soNaFaixa = (ms: MutationRecord[]) => ms.every((m) => { const t = m.target instanceof Element ? m.target : m.target.parentElement; return !!t?.closest('.faixa-temas'); });
   if (raiz) new MutationObserver((ms) => { if (!soNaFaixa(ms)) ja(); }).observe(raiz, { childList: true, subtree: true, characterData: true });
-  const ro = new ResizeObserver(ja);
+  const ro = new ResizeObserver(agenda);
   const observa = () => { const c = document.querySelector('.conteudo'); if (c) ro.observe(c); };
   new MutationObserver(observa).observe(document.body, { childList: true, subtree: true });
-  addEventListener('resize', agenda);
+  // largura nova: mede tudo de novo, mesmo que o retrato pareça igual (a medida no meio da mudança, com a página rolada,
+  // deixava os blocos fora da grade; revisão de design, 07/12/2026)
+  addEventListener('resize', () => { ultimoRetrato = ''; agenda(); });
   // entradas animadas (translateY) mudam a medida enquanto rodam: mede de novo quando terminam
   document.addEventListener('animationend', agenda, true);
   // as próprias margens que este alinhamento escreve não contam: com "reduzir movimento" toda mudança vira uma transição
