@@ -17,7 +17,7 @@ import { MATERIAS_ATIVAS } from '../dados/materias';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { nomeProva } from '../ui/revisao/AgendaRevisao';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
-import { filtraRegiao } from '../logica/regiao';
+import { filtraRegiao, soDaRegiao } from '../logica/regiao';
 import { estadoMateriaVazio, type Estado, type EstadoMateria } from '../estado/tipos';
 
 const VAZIA: EstadoMateria = estadoMateriaVazio();
@@ -156,8 +156,8 @@ export function semanaDeRevisao(todas: MateriaCarregada[], e: Estado, agora: num
   const marca = (v: number) => { const k = l.findIndex((x, i) => v >= x.dia && v < (l[i + 1]?.dia ?? fim)); if (k > 0) l[k].n++; };
   for (const mc of todas) {
     const s = e.materias[mc.id] || VAZIA;
-    l[0].n += filtraRegiao(questoesVencidas(mc, s, agora, ag), conj).l.length;
-    for (const q of filtraRegiao(mc.banco.filter((x) => { const f = filaDe(s.q[x.id], ag); return f && f.vence > agora && f.vence < fim; }), conj).l) marca(filaDe(s.q[q.id], ag)!.vence);
+    l[0].n += soDaRegiao(questoesVencidas(mc, s, agora, ag), conj).length;
+    for (const q of soDaRegiao(mc.banco.filter((x) => { const f = filaDe(s.q[x.id], ag); return f && f.vence > agora && f.vence < fim; }), conj)) marca(filaDe(s.q[q.id], ag)!.vence);
     for (const r of mc.retiradas || []) { const v = filaRetirada(mc, s, r, ag)?.vence || 0; if (v > agora && v < fim) marca(v); }
   }
   return l;
@@ -197,7 +197,7 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaCarregada[]; e: Estado }) {
         <b className="num">{n.toLocaleString('pt-BR')}</b>
         <span>
           <strong>{n === 1 ? 'questão para revisar' : 'questões para revisar'}</strong>
-          {cumpriu ? 'meta de hoje feita' : n ? tempoCurto(minutosDe(n, seg)) : 'tudo em dia'}
+          {cumpriu ? 'meta do dia feita' : n ? tempoCurto(minutosDe(n, seg)) : 'tudo em dia'}
           {n < fila && <small><span className="sr">, </span>de {fila.toLocaleString('pt-BR')} na fila</small>}
         </span>
       </div>

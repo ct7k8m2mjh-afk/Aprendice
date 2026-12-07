@@ -85,6 +85,7 @@ export function respostasPorDia(e: Estado): Map<number, number> {
   for (const s of Object.values(e.materias)) {
     if (!s) continue;
     for (const eq of Object.values(s.q)) for (const t of eq.tent) {
+      if (t.letra === null) continue; // deixada em branco no simulado: não é resposta (dono, 07/12/2026)
       const d = iniDia(t.ts);
       m.set(d, (m.get(d) || 0) + 1);
     }

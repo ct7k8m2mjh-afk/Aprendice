@@ -23,3 +23,20 @@ describe('Revisão de hoje do Início', () => {
     expect(tempoCurto(61)).toBe('cerca de 1 h 01');
   });
 });
+
+import { soDaRegiao } from '../logica/regiao';
+import { respostasPorDia } from '../logica/estatisticas';
+import type { Estado } from '../estado/tipos';
+
+describe('fila de revisão e respostas do dia (dono, 07/12/2026)', () => {
+  it('a fila de revisão não traz outras regiões sozinha, mesmo quando a da região zera', () => {
+    const l = [{ escola: 'X', rg: 'sul' }, { escola: 'Y', rg: 'sul' }];
+    expect(soDaRegiao(l, new Set(['sp'] as never[]))).toEqual([]);
+    expect(soDaRegiao(l, null)).toHaveLength(2);
+  });
+  it('questão em branco de simulado não conta como resposta do dia', () => {
+    const ts = new Date(2026, 11, 7, 10).getTime();
+    const e = { materias: { mat: { q: { a: { tent: [{ letra: null, ok: false, ts, seg: 0 }] }, b: { tent: [{ letra: 'A', ok: true, ts, seg: 60 }] } } } } } as unknown as Estado;
+    expect([...respostasPorDia(e).values()]).toEqual([1]);
+  });
+});

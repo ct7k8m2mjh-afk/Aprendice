@@ -115,6 +115,12 @@ export function filtraRegiao<T extends Pick<Questao, 'escola'> & { rg?: string }
   return { l: reserva ? l : f, daRegiao: f.length, total: l.length, reserva, poucas: f.length < POUCAS && l.length > f.length };
 }
 
+/** Fila de revisão (dono, 07/12/2026): só as da região, sem a reserva de outras regiões. As de fora entram só quando o
+ *  aluno pede ("Ver de outras regiões", filtro "todas"); assim a fila diminui de verdade ao revisar. */
+export function soDaRegiao<T extends Pick<Questao, 'escola'> & { rg?: string }>(l: T[], conj: Set<RegiaoId> | null): T[] {
+  return conj ? l.filter((q) => passa(q, conj)) : l;
+}
+
 /** Nome do filtro para o aluno ("São Paulo e ENEM", "todas as regiões"...). */
 export function descreveFiltro(f: FiltroRegiao, minhas: RegiaoId[]): string {
   if (f === 'todas' || (f === 'minha' && !minhas.length)) return 'todas as regiões';

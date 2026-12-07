@@ -14,7 +14,7 @@ import { revisoesVencidas } from '../logica/cicloRevisao';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { conceitoMarcada } from '../logica/escada';
 import { FiltroRegiaoChips, defineFiltroRegiao, useRegiao } from '../ui/FiltroRegiao';
-import { deFiltro, filtraRegiao } from '../logica/regiao';
+import { deFiltro, soDaRegiao } from '../logica/regiao';
 import '../estilo/revisao.css';
 
 type Aba = 'questoes' | 'flash' | 'conteudos' | 'marcadas' | 'dominio' | 'agenda';
@@ -82,9 +82,9 @@ export function Revisao() {
     const s = e.materias[mc.id] || estadoMateriaVazio();
     // pedido do dono (09/11/2026): a revisão segue o filtro de região; sem nenhuma da região, mostra todas (reserva)
     const vencTodas = questoesVencidas(mc, s, agora, ag);
-    const venc = filtraRegiao(vencTodas, rg.conj).l;
+    const venc = soDaRegiao(vencTodas, rg.conj);
     // agenda dos próximos 14 dias (pilar 2): o dia em que cada questão volta, pela regra nova
-    const futuras = filtraRegiao(mc.banco.filter((q) => { const f = filaDe(s.q[q.id], ag); return f && f.vence > agora && f.vence < ate14; }), rg.conj).l
+    const futuras = soDaRegiao(mc.banco.filter((q) => { const f = filaDe(s.q[q.id], ag); return f && f.vence > agora && f.vence < ate14; }), rg.conj)
       .map((q) => filaDe(s.q[q.id], ag)!.vence)
       .concat((mc.retiradas || []).map((q) => filaRetirada(mc, s, q, ag)?.vence || 0).filter((v) => v > agora && v < ate14));
     const prox = futuras.filter((v) => v < amanha7);

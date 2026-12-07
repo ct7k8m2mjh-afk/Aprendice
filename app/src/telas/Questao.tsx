@@ -19,7 +19,7 @@ import { urlPrint } from '../dados/conteudo';
 import { ehQuestaoAprendice, type Letra, type MateriaId, type Modulo, type Questao } from '../dados/tipos';
 import type { Tentativa } from '../estado/tipos';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
-import { filtraRegiao, passa } from '../logica/regiao';
+import { filtraRegiao, passa, soDaRegiao } from '../logica/regiao';
 
 export function registraTentativa(m: MateriaId, id: string, t: Tentativa) {
   atualizaMateria(m, (s) => {
@@ -113,7 +113,7 @@ export function QuestaoTela() {
       const g = filaRev.current;
       if (g && g.m === m && g.l.some((x) => x.id === q.id)) return g.l;
       const v0 = questoesVencidas(mc, pegaEstado().materias[m] || s, Date.now(), agendaDe(pegaEstado()));
-      const v = filtraRegiao(v0, regiaoDoEstado(pegaEstado()).conj).l;
+      const v = soDaRegiao(v0, regiaoDoEstado(pegaEstado()).conj);
       const l = v.some((x) => x.id === q.id) ? v : v0.some((x) => x.id === q.id) ? v0 : [q, ...v];
       filaRev.current = { m, l };
       return l;
