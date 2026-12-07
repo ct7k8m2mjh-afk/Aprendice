@@ -131,13 +131,13 @@ function ProvaEmDestaque({ e }: { e: Estado }) {
           {edicoes.length > 0 ? (<>
             {/* chamada escrita à mão, que se escreve ao abrir (dono, 03/12/2026: "texto animado e diferente") */}
             <p className="in2-chamada"><span className="in2-escrita"><span className="sr">Faça um simulado</span><EscritaSimulado /></span><svg className="in2-seta" viewBox="0 0 66 56" aria-hidden><path d="M4 8 C 30 2, 52 12, 50 44" /><path d="M40 36 L 50 46 L 58 34" /></svg></p>
-            <div className="in2-anos" role="list" aria-label={`Provas anteriores ${id === 'enem' ? 'do ENEM' : `da ${nome}`}`}>
+            <ul className="in2-anos" aria-label={`Provas anteriores ${id === 'enem' ? 'do ENEM' : `da ${nome}`}`}>
               {edicoes.map((ed) => (
-                <Link key={ed.id} role="listitem" to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className="in2-ano" aria-label={`Simulado ${ed.titulo}`}>
+                <li key={ed.id}><Link to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className="in2-ano" aria-label={`Simulado ${ed.titulo}`}>
                   {ed.ano}{repetido(ed.ano) && <small>{ed.fase}</small>}
-                </Link>
+                </Link></li>
               ))}
-            </div>
+            </ul>
           </>) : (
             <div className="in2-acoes"><Link to={`/provas/${id}`} className="in2-btn p">Ver a prova</Link><Link to="/simulados" className="in2-btn s">Simulado</Link></div>
           )}
