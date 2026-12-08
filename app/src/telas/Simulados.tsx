@@ -63,8 +63,8 @@ function GradeColunas({ min, max, gap, children }: { min: number; max: number; g
   return <div className="sm2-grade" ref={ref}>{children}</div>;
 }
 
-/** Atalho no alto para voltar ao simulado parado (dono, 07/12/2026): o mais recente em andamento, com a questão onde o aluno
- *  parou e Continuar; com mais de um, leva aos outros no fim da tela. */
+/** Atalho no alto para voltar ao simulado parado (dono, 07/12/2026): o mais recente em andamento e Continuar; com mais de um,
+ *  leva aos outros no fim da tela. Caixa verde-lima sem borda e só "03/90 respondidas" (dono, 08/12/2026). */
 function VoltaAndamento({ s, mais }: { s: SimuladoAndamento; mais: number }) {
   const nav = useNavigate();
   const continua = () => { atualiza((x) => retomaSimulado(x, chaveAndamento(s))); nav('/simulado/agora'); };
@@ -72,7 +72,7 @@ function VoltaAndamento({ s, mais }: { s: SimuladoAndamento; mais: number }) {
   return (
     <div className="sm-volta" role="group" aria-label="Simulado em andamento" data-gt-livre="">
       <Icone nome="relogio" tam={22} />
-      <p><b>{s.titulo}</b><span className="num">{'\u00a0· '}<span>você parou na questão {s.i + 1}</span>{'\u00a0· '}<span>{feitas} de {s.itens.length} respondidas</span>{'\u00a0· '}<span>{formataTempo(s.usadoSeg)} usados</span></span>
+      <p><b>{s.titulo}</b><span className="num">{'\u00a0· '}<span>{String(feitas).padStart(2, '0')}/{s.itens.length} respondidas</span></span>
         {mais > 0 && <> · <button type="button" className="sm-volta-mais" onClick={() => document.getElementById('sim-and')?.scrollIntoView({ block: 'start' })}>{mais === 1 ? 'mais 1 em andamento' : `mais ${mais} em andamento`}</button></>}</p>
       <button type="button" className="btn" onClick={continua}>Continuar <Icone nome="direita" /></button>
     </div>
