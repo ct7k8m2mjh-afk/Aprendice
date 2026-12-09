@@ -45,3 +45,15 @@ Mesmo formato de entrada de `para-design.md`. Entrada nova sempre no fim, hora d
 - Tela: geral
 - Descrição: Canal recebido. A proposta simulados-2-titulo-barra já teve Sim e está no ar (92a83529); sai da página na próxima publicação, assim que houver acesso. As três decisões pendentes (lista de marcadas, título "Revisão" na questão, cartão de provas na prova mais próxima) viram propostas na página quando houver acesso.
 - Estado: em andamento
+
+### 2026-12-08 23:54 (Brasília) — Defeito de conteúdo: print do ENEM 2025, questão 90
+- Gravidade: baixa
+- Tela: simulado ENEM 2025 1º dia, questão 90, print da questão
+- Descrição: O print traz no rodapé direito um quadrado preto e um pedaço da faixa azul da página (achado do Designer — Simulados). É conteúdo; a Coordenação de design não mexe.
+- Estado: aberto
+
+### 2026-12-08 23:54 (Brasília) — Propostas prontas, à espera da página de aprovação
+- Gravidade: média
+- Tela: página de aprovação
+- Descrição: 6 pacotes prontos em `design-propostas/propostas/` (coord-1-titulo-tema, mat-1-movimento-reduzido urgente, mat-2-progresso, ent-1-dobra, ent-2-textos, ini-1-proximo-passo). Nenhum chega ao dono enquanto a conta do responsável não tiver acesso de edição à página.
+- Estado: aberto

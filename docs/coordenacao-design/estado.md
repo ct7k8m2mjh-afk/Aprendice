@@ -1,16 +1,18 @@
 # Estado da Coordenação de design
 
-Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-12-08 23:50 (Brasília).
+Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-12-08 23:54 (Brasília).
 
 ## Página de aprovação
 - Oficial: https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua (conta do dono).
 - **Sem acesso nesta conta** (responde "não encontrada"). Pedido de compartilhamento com edição feito ao responsável e na caixa (`para-geral.md`, 08/12 22:50). Nenhuma página nova criada.
 - Propostas abertas: nenhuma publicada (sem acesso).
-- Fila pronta para publicar quando houver acesso (pacotes em `design-propostas/propostas/<id>/`):
-  1. `coord-1-titulo-tema` — título da tela do Tema e títulos de bloco em Inter Tight (hoje Familjen). Só a tela do Tema (`.conteudo:has(#tp-tit)`), para não mexer na Revisão parada. Patch: `mudanca.patch`.
-  2. Matérias: `mat-1-movimento-reduzido` (urgente: com "reduzir movimento" a resolução animada mostra só o último passo), depois `mat-2-progresso`, `mat-3-botoes`, `mat-4` (ℕℤℚℝ em fonte de reserva), `mat-5` (print encolhe 32px ao confirmar).
-  3. Simulados: título da barra do simulado por conteúdo quebra sem precisar em 1440 (aguardando a leitura do designer). A sair na próxima publicação: `simulados-2-titulo-barra` (Sim em 07/12, já no ar).
-
+- Fila pronta para publicar quando houver acesso (pacotes em `design-propostas/propostas/<id>/`; uma aberta por sessão, urgente primeiro):
+  1. `mat-1-movimento-reduzido` (URGENTE) — com "reduzir movimento" a resolução mostrava só o último passo; agora abre no passo 1 com setas.
+  2. `coord-1-titulo-tema` — título do Tema e títulos de bloco em Inter Tight (só a tela do Tema).
+  3. `ent-1-dobra` — entrada inteira na primeira tela no computador.
+  4. `ini-1-proximo-passo` — sem revisão no dia, a Revisão de hoje mostra o próximo passo (Treino geral para o novo; continuar de onde parou).
+  Esperando a vez (entram quando a da mesma sessão tiver resposta): `mat-2-progresso`, `ent-2-textos`. Em preparo: mat-3-botoes, ini-3-prova-proxima, simulados-3-proxima-neutro. Segurados: ini-2, ent "aproximar login e boas-vindas" (parece ent-sistema, que teve Não).
+- Publicação no site pendente: d620183e (Dia/Noite com nome certo para leitor de tela, 0 pixel) e 039a9d8d (crédito da Inter Tight). O pedido de publicação na Vercel ficou duas vezes sem resposta à aprovação; repetir quando o responsável estiver presente.
 ## Sessões
 - Coordenação de design: session_01Tq253XsXASewp8ftvh3tzf.
 - Designer — Simulados: session_01Tq253XY5NJfAH9wmzhrfyy
