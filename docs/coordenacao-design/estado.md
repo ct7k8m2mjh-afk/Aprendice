@@ -1,6 +1,6 @@
 # Estado da Coordenação de design
 
-Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-12-08 23:05 (Brasília).
+Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-12-08 23:20 (Brasília).
 
 ## Página de aprovação
 - Oficial: https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua (conta do dono).
@@ -9,7 +9,12 @@ Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-
 
 ## Sessões
 - Coordenação de design: session_01Tq253XsXASewp8ftvh3tzf.
-- Designers: ver abaixo (preenchido ao abrir).
+- Designer — Simulados: session_01Tq253XY5NJfAH9wmzhrfyy
+- Designer — Matérias: session_01Tq253WmRmsGTDc6uKifpz3
+- Designer — Início: session_01Tq253VaC4ieHPkvMfWnEj4
+- Designer — Login e entrada: session_01Tq253YhTxNXMLVE1E7E88y
+- Designer — Revisão (parada): session_01Tq253X37qFkHbGuqvb4oFW
+- Abertas em 08/12 23:10 (Brasília), na conta do responsável, com o prompt apontando o arquivo da aba e o bloco "Atualização da coordenação" com a seção 0 inteira. Sessões antigas do dono (Login e Revisão voltam em 10/12 04h UTC) podem ainda enviar commits.
 
 ## Publicações
 - Produção atual: dpl_5uBHdZQNax2u7LWdWbFkuFwtMrZe, sha 1744579d (inclui 8c8409ca). Anotada em `REGISTRO.md` e `publicacao.json` em 09/12.
