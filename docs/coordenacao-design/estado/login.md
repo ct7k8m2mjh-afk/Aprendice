@@ -1,6 +1,6 @@
 # Estado — Designer Login e entrada
 
-Atualizado: 2026-12-09 (rodada 2).
+Atualizado: 2026-12-09 (rodada 3).
 
 ## Feito
 - Ambiente pronto: `npm ci`, `converte.py` (não alterou nenhum arquivo versionado; logo intacto), Playwright ok, `git push --dry-run` ok.
@@ -11,10 +11,12 @@ Atualizado: 2026-12-09 (rodada 2).
 
 ## Propostas abertas
 - `ent-1-dobra` (1ª da fila): pacote pronto em `design-propostas:propostas/ent-1-dobra/` (commit 17d54582). Só `login.css`, regra para computador com tela baixa (≥1101 px de largura e ≤960 px de altura): a ilustração ocupa a altura que sobra (piso 150 px), o gráfico de barras acompanha a figura, e até 820 px de altura os espaços verticais da apresentação diminuem. Revisor: 2 rodadas, nada alto; 0 pixel em 1920×1080, 1280×1024, 1100×800, 768 e 390. Fica: 1110×720 ainda rola 7 px (aceito). Esperando a página de aprovação.
-- `ent-2-textos` (2ª da fila): rascunho só no scratchpad; montar depois da 1ª.
+- `ent-2-textos` (2ª da fila): pacote pronto em `design-propostas:propostas/ent-2-textos/` (commit b093c67a). Só textos de `Login.tsx`: selo "de todas as regiões", apresentação, 1º e 2º cartões, faixa do painel. Revisor: 2 rodadas, frases conferidas contra o código. Fica: em 768 "você / marcou." (só tablet). Esperando a página de aprovação.
 - Segurado pela coordenação: aproximar login e boas-vindas (parece `ent-sistema`, que teve Não).
 
 ## Ideias guardadas (não fazer sem pedido)
+- Computador: "Saiba o que estudar / hoje" quebra com palavra sozinha em 1280–1440 (já no ar).
+- 1101–1200 px: títulos das vantagens começam em alturas diferentes (já no ar).
 - Computador: em 1440×900 e 1280×800 as três vantagens ficam cortadas na dobra (página rola 37 e 103 px).
 - Computador: "questões reais de prova" aparece 3 vezes e "cada erro" 2 vezes no primeiro olhar.
 - Computador: login (botão verde, DM Sans) e boas-vindas (botão tinta) parecem dois sites.
