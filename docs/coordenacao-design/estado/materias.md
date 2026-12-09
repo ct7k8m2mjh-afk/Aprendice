@@ -11,10 +11,14 @@ Sessão: session_01Tq253WmRmsGTDc6uKifpz3. Última atualização: 2026-12-09 (Br
 - ArtifactData em https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua: "no such artifact or no access" (09/12). Sem acesso nesta conta, como a coordenação avisou.
 
 ## Propostas abertas
-- Nenhuma. Esperando a direção da coordenação.
+- **mat-1-movimento-reduzido** (urgente) — pacote pronto em `design-propostas/propostas/mat-1-movimento-reduzido/` (commit 8b410c04): imagens, `proposta.md`, `mudanca.patch`. Esperando a coordenação publicar (página sem acesso). O código está só no patch (scratchpad e na pasta da proposta), fora da branch.
+- Fila (direção da coordenação, 09/12): depois do 1, `mat-2-progresso` (gráfico vazando em 1280); depois, `mat-3-botoes` (dois botões primários, opções lado a lado). Uma proposta aberta por vez.
+
+## Dono dos arquivos
+- `ui/ResolucaoAnimada.tsx`, `ui/motorAnima.ts`, `logica/motorConta.ts` passaram a Matérias (coordenação, 09/12).
 
 ## Achados (ainda sem proposta)
-1. **Resolução animada com "reduzir movimento" (grave, de estudo):** no painel da correção (modo encaixado), quem usa "reduzir movimento" vê só a última página de passos (ex.: Bio Pa7cb2b41 mostra só o passo 5 "Conclua"); os passos anteriores ficam `hidden` e a barra de passos não aparece. Causa: `ui/ResolucaoAnimada.tsx` linhas 106 e 129 (`atual = n` com `menos`, `ini` = início da última página, `mostraBarra = !menos`). Arquivo do motor, não é meu: vai à coordenação. Muda pixel para quem tem reduzir movimento → é visual pela regra.
+1. **(virou mat-1-movimento-reduzido)** **Resolução animada com "reduzir movimento" (grave, de estudo):** no painel da correção (modo encaixado), quem usa "reduzir movimento" vê só a última página de passos (ex.: Bio Pa7cb2b41 mostra só o passo 5 "Conclua"); os passos anteriores ficam `hidden` e a barra de passos não aparece. Causa: `ui/ResolucaoAnimada.tsx` linhas 106 e 129 (`atual = n` com `menos`, `ini` = início da última página, `mostraBarra = !menos`). Arquivo do motor, não é meu: vai à coordenação. Muda pixel para quem tem reduzir movimento → é visual pela regra.
 2. **Meu progresso, gráfico dos 14 dias vaza do cartão** em 1280 (passa 21px do padding e encosta na borda: "qua" e "últimos 14 dias" no limite) e em 390 (8px). Não vaza em 1440, 1366, 1180, 768. `.mp-graf`/`.mp-cols` em `estilo/telas.css`. Visual → proposta (1280 é computador).
 3. Painel da correção com dois botões primários lado a lado ("Próxima questão" no cartão e "Ver a resolução"/"Continuar" no painel), mesma cor e altura: o olho não sabe qual é o próximo passo. Visual → proposta, se a coordenação quiser (mexe no que veio de `mat-correcao`).
 4. Detalhes: em Português, os 5 pontinhos do painel ficam a ~3px do botão "Ver a resolução" (1440); no resumo do tema de Mat, conta em Caveat no meio da frase de Familjen ("k × 10ⁿ"), que é regra (conta à mão), só anotar.
@@ -23,4 +27,6 @@ Sessão: session_01Tq253WmRmsGTDc6uKifpz3. Última atualização: 2026-12-09 (Br
 - 390: o print da questão fica ilegível sem "Ampliar" (UFPR 2024 em Fís).
 
 ## Armadilhas novas
+- vitest inteiro trava nesta máquina: rodar por arquivo (`npx vitest run src/testes/<arquivo>`).
+- Antigo, fora da mudança (registro do revisor): o anúncio do passo (`.ra-pp`, aria-live) não fala nada no leitor de tela — `.longo` com display:none (sistema.css l.334) e `.curto` aria-hidden. Invisível (4.2) se resolvido com classe de leitor de tela; `sistema.css` não é meu: avisar a coordenação.
 - `navega.cjs` (scratchpad) clica a 2ª alternativa: em Mat e Por ela era a certa, então "Por que eu errei" só aparece nas outras.
