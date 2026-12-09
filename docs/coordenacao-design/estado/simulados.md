@@ -1,6 +1,6 @@
 # Estado — Designer Simulados
 
-Sessão: session_01Tq253XY5NJfAH9wmzhrfyy. Atualizado: 2026-12-09 (primeiro turno).
+Sessão: session_01Tq253XY5NJfAH9wmzhrfyy. Atualizado: 2026-12-09 (propostas 3 e 4 entregues).
 
 ## Feito
 - Primeiro turno: leitura obrigatória, ambiente preparado (`npm ci`, `converte.py`), envio testado (`git push --dry-run` ok).
@@ -13,10 +13,13 @@ Sessão: session_01Tq253XY5NJfAH9wmzhrfyy. Atualizado: 2026-12-09 (primeiro turn
 
 ## Propostas abertas
 - `simulados-3-proxima-neutro` — pacote em `design-propostas/propostas/simulados-3-proxima-neutro/` (commit 40c43dc8, com `mudanca.patch`); entregue à coordenação em 09/12. Código fora da branch do site (aplicar o patch só com Sim). Revisor: ok; testes iguais à base.
-- Em preparo: `simulados-4-folha-escuro` (bolha preenchida: respondida em tinta, letra creme, nos dois temas).
+- `simulados-4-folha-escuro` — pacote em `design-propostas/propostas/simulados-4-folha-escuro/` (commit 4fb8592f, com `mudanca.patch`); entregue em 09/12. Bolha preenchida (respondida em tinta, letra creme, nos dois temas). Com Sim: atualizar a regra "Folha de respostas" do DESIGN.md no mesmo commit.
+- Ao aplicar a simulados-3 com Sim: registrar no DESIGN.md que o neutro do simulado é o grafite do "Entregar" (#2B2D33/#D9DBE0) e anotar a divergência com a tinta da marca para a coordenação.
+- **Parado por ordem da coordenação (09/12):** depois das 1–2, esperar a página de aprovação abrir. Itens 3 (resposta no mesmo lugar, toca .q-lado-a-lado) e 4 (barra do simulado por conteúdo) ficam para depois.
+- `.fr-q` de telas.css passou a ser deste designer (coordenação, 09/12; só SimuladoExec usa — conferir com grep antes de cada commit).
 
 ## Fila da coordenação (09/12)
-1. simulados-3-proxima-neutro (entregue) · 2. simulados-4-folha-escuro · 3. resposta no mesmo lugar (toca .q-lado-a-lado: avisar a coordenação antes) · 4. barra do simulado por conteúdo.
+1. simulados-3-proxima-neutro (entregue) · 2. simulados-4-folha-escuro (entregue) · 3. resposta no mesmo lugar (toca .q-lado-a-lado: avisar a coordenação antes) · 4. barra do simulado por conteúdo.
 
 ## Ideias guardadas (não fazer sem direção)
 - Questão só de texto: alternativas embaixo, a 1440×900 o "Próxima" fica abaixo da dobra; questão com print: resposta ao lado. O lugar do botão pula entre questões.
