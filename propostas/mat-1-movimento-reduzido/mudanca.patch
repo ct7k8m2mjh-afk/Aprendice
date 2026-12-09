@@ -1,0 +1,77 @@
+diff --git a/app/src/ui/ResolucaoAnimada.tsx b/app/src/ui/ResolucaoAnimada.tsx
+index 850b81c5..d6e73f55 100644
+--- a/app/src/ui/ResolucaoAnimada.tsx
++++ b/app/src/ui/ResolucaoAnimada.tsx
+@@ -102,8 +102,12 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
+   const rt = useMemo(() => montaRoteiro(r, materia), [r, materia]);
+   const n = rt.passos.length;
+   const menos = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
++  // "reduzir movimento" no painel (folhas): passo a passo sem animação, do 1º passo, com a barra de passos;
++  // fora do painel, tudo à vista de uma vez
++  const passoAPasso = menos && !!encaixada;
++  const inicio = passoAPasso ? 0 : menos ? n : -1;
+   // atual: -1 = ainda não começou; 0..n-1 = passo em cena; n = tudo à vista (fim)
+-  const [atual, setAtual] = useState(menos ? n : -1);
++  const [atual, setAtual] = useState(inicio);
+   const [tocando, setTocando] = useState(false);
+   const [rodada, setRodada] = useState(0);
+   const [animando, setAnimando] = useState(false);
+@@ -115,7 +119,7 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
+   tocandoRef.current = tocando;
+ 
+   // nova resolução (outra questão): volta ao começo
+-  useEffect(() => { setAtual(menos ? n : -1); setTocando(false); }, [rt]); // eslint-disable-line react-hooks/exhaustive-deps
++  useEffect(() => { setAtual(inicio); setTocando(false); }, [rt]); // eslint-disable-line react-hooks/exhaustive-deps
+ 
+   // riscos: (linha, termo, parte, subtermo) → passo em que o termo é riscado
+   const riscos = useMemo(() => {
+@@ -184,13 +188,20 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
+     if (!tocando) setTocando(true);
+   };
+   const alterna = () => {
++    if (passoAPasso) { if (atual < n - 1) proximo(); return; } // sem animação: espaço só avança, e para no último passo
+     if (atual < 0 || atual >= n) return comeca();
+     if (!animando) { vaiPara(atual + 1 >= n ? 0 : atual + 1); return; }
+     setTocando((x) => !x);
+   };
+   const anterior = () => { if (atual > 0) vaiPara(atual >= n ? n - 1 : atual - 1); };
+   const proximo = () => { if (atual >= 0 && atual < n - 1) vaiPara(atual + 1); };
+-  const tudo = () => { ctl.current?.cancela(); setTocando(false); setAtual(n); };
++  const tudo = () => {
++    ctl.current?.cancela(); setTocando(false);
++    if (!passoAPasso) { setAtual(n); return; }
++    // passo a passo: vai ao último passo; o botão some, então o foco passa para "Passo anterior"
++    setAtual(n - 1);
++    setTimeout(() => secao.current?.querySelector<HTMLElement>('[aria-label="Passo anterior"]')?.focus(), 0);
++  };
+   const trocaVel = () => {
+     const v = VELS[(VELS.indexOf(vel) + 1) % VELS.length];
+     setVel(v);
+@@ -272,7 +283,7 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
+   return (
+     <section className={'ra' + (encaixada ? ' encaixada' : '')} aria-labelledby="ra-tit" ref={secao} onKeyDown={segura}>
+       <h3 id="ra-tit" className="cor-tit">Resolução animada</h3>
+-      {!menos && (atual < 0 ? (
++      {(!menos || passoAPasso) && (atual < 0 ? (
+         <div className="ra-assistir">
+           <button type="button" className="btn" onClick={comeca}><Icone nome="play" tam={18} />Assistir resolução</button>
+           <span className="ra-ass-txt">{rotPasso}{conta ? ', escritos à mão na sua frente' : ', um de cada vez'}</span>
+@@ -281,14 +292,14 @@ export function ResolucaoAnimada({ r, materia, encaixada }: { r: Resolucao; mate
+       ) : (
+         <><div ref={lugar} aria-hidden className="ra-ctl-lugar" />
+         <div className="ra-ctl" ref={ctlRef} role="toolbar" aria-label="Controles da resolução animada">
+-          <button type="button" className="ra-bt" onClick={alterna} aria-label={tocando && animando ? 'Pausar' : atual >= n ? 'Assistir de novo' : 'Tocar'}>
++          {!menos && <button type="button" className="ra-bt" onClick={alterna} aria-label={tocando && animando ? 'Pausar' : atual >= n ? 'Assistir de novo' : 'Tocar'}>
+             <Icone nome={tocando && animando ? 'pausa' : 'play'} tam={15} /><span className="rot">{tocando && animando ? 'Pausar' : atual >= n ? 'De novo' : 'Tocar'}</span>
+-          </button>
++          </button>}
+           <button type="button" className="ra-bt ic" onClick={anterior} aria-disabled={atual <= 0} aria-label="Passo anterior" title="Passo anterior (←)"><Icone nome="esquerda" tam={17} /></button>
+           <button type="button" className="ra-bt ic" onClick={proximo} aria-disabled={atual < 0 || atual >= n - 1} aria-label="Próximo passo" title="Próximo passo (→)"><Icone nome="direita" tam={17} /></button>
+-          <button type="button" className="ra-bt vel" onClick={trocaVel} aria-label={`Velocidade da escrita: ${rotVel}`} title="Velocidade da escrita">{rotVel}</button>
++          {!menos && <button type="button" className="ra-bt vel" onClick={trocaVel} aria-label={`Velocidade da escrita: ${rotVel}`} title="Velocidade da escrita">{rotVel}</button>}
+           <span className="ra-pp" aria-live="polite"><span className="longo">{rotPasso}</span><span className="curto" aria-hidden>{atual >= n ? `${n} de ${n}` : `${atual + 1} de ${n}`}</span></span>
+-          {atual < n && <button type="button" className="ra-bt ic" onClick={tudo} aria-label="Ver o quadro final" title="Ver o quadro final"><Icone nome="lista" tam={16} /></button>}
++          {atual < (passoAPasso ? n - 1 : n) && <button type="button" className="ra-bt ic" onClick={tudo} aria-label="Ver o quadro final" title="Ver o quadro final"><Icone nome="lista" tam={16} /></button>}
+           <button type="button" className="ra-bt ic" onClick={comeca} aria-label="Recomeçar" title="Recomeçar"><Icone nome="repetir" tam={16} /></button>
+         </div></>
+       ))}
