@@ -1,0 +1,25 @@
+diff --git a/app/src/estilo/correcao.css b/app/src/estilo/correcao.css
+index 9b5a9ee2..e6911f63 100644
+--- a/app/src/estilo/correcao.css
++++ b/app/src/estilo/correcao.css
+@@ -281,3 +281,7 @@ mark.ra-marca { padding: 0 .12em; }
+   display: flex; align-items: center; justify-content: center; }
+ .cor-nota p { margin: 0 0 4px; font-family: var(--fonte); font-size: 14px; line-height: 1.45; overflow-wrap: break-word; }
+ .cor-nota p:last-child { margin: 0; }
++
++/* mat-3-botoes: depois de responder, no computador com o painel ao lado, "Próxima questão" do cartão fica secundário
++   (o painel guia), mas com a mesma altura de antes (54 px) */
++.q-cartao .q-resp .q-acoes .btn-conf.sec { min-height: 54px; }
+diff --git a/app/src/telas/Questao.tsx b/app/src/telas/Questao.tsx
+index 9cb39204..a57c2b00 100644
+--- a/app/src/telas/Questao.tsx
++++ b/app/src/telas/Questao.tsx
+@@ -276,7 +276,7 @@ export function QuestaoTela() {
+               ) : (
+                 <>
+                   {ant && <button className="q-ant" onClick={() => vaiPara(ant, true)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
+-                  <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : seguir != null && faltam !== 1 ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
++                  <button className={'btn btn-conf' + (dupla ? ' sec' : '')} onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : seguir != null && faltam !== 1 ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
+                 </>
+               )}
+             </RespostaCartao>
