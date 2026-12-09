@@ -44,8 +44,8 @@ export function defineTema(t: 'claro' | 'escuro' | 'sistema') { atualiza((e) => 
 export function TemaSeg({ escuro, className = '' }: { escuro: boolean; className?: string }) {
   return (
     <div className={'tema-seg ' + className} role="group" aria-label="Tema claro ou escuro">
-      <button aria-pressed={!escuro} onClick={() => defineTema('claro')} title="Tema claro" aria-label="Tema claro"><Icone nome="sol" /><span className="rotulo-t">Dia</span></button>
-      <button aria-pressed={escuro} onClick={() => defineTema('escuro')} title="Tema escuro" aria-label="Tema escuro"><Icone nome="lua" /><span className="rotulo-t">Noite</span></button>
+      <button aria-pressed={!escuro} onClick={() => defineTema('claro')} title="Tema claro" aria-label="Dia, tema claro"><Icone nome="sol" /><span className="rotulo-t">Dia</span></button>
+      <button aria-pressed={escuro} onClick={() => defineTema('escuro')} title="Tema escuro" aria-label="Noite, tema escuro"><Icone nome="lua" /><span className="rotulo-t">Noite</span></button>
     </div>
   );
 }
