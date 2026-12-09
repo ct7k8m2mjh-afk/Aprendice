@@ -1,11 +1,15 @@
 # Estado da Coordenação de design
 
-Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-12-08 23:20 (Brasília).
+Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-12-08 23:50 (Brasília).
 
 ## Página de aprovação
 - Oficial: https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua (conta do dono).
 - **Sem acesso nesta conta** (responde "não encontrada"). Pedido de compartilhamento com edição feito ao responsável e na caixa (`para-geral.md`, 08/12 22:50). Nenhuma página nova criada.
-- Propostas abertas: nenhuma publicada por esta coordenação. A sair na próxima publicação: `simulados-2-titulo-barra` (Sim em 07/12, já no ar).
+- Propostas abertas: nenhuma publicada (sem acesso).
+- Fila pronta para publicar quando houver acesso (pacotes em `design-propostas/propostas/<id>/`):
+  1. `coord-1-titulo-tema` — título da tela do Tema e títulos de bloco em Inter Tight (hoje Familjen). Só a tela do Tema (`.conteudo:has(#tp-tit)`), para não mexer na Revisão parada. Patch: `mudanca.patch`.
+  2. Matérias: `mat-1-movimento-reduzido` (urgente: com "reduzir movimento" a resolução animada mostra só o último passo), depois `mat-2-progresso`, `mat-3-botoes`, `mat-4` (ℕℤℚℝ em fonte de reserva), `mat-5` (print encolhe 32px ao confirmar).
+  3. Simulados: título da barra do simulado por conteúdo quebra sem precisar em 1440 (aguardando a leitura do designer). A sair na próxima publicação: `simulados-2-titulo-barra` (Sim em 07/12, já no ar).
 
 ## Sessões
 - Coordenação de design: session_01Tq253XsXASewp8ftvh3tzf.
@@ -30,6 +34,11 @@ Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-
 - Playwright e Chromium já vêm instalados no container. `npm ci` em `app/` funciona.
 - Vercel: conector responde (list_deployments do projeto ok).
 - Ronda de hora em hora: não criada (a criação da tarefa agendada foi barrada pelas permissões desta sessão). O responsável pode liberar `create_trigger` nas permissões ou pedir a ronda de novo.
+
+## Varredura de 09/12 (site no ar, 1440 e 1280, claro e escuro)
+- Sem defeito grave; axe sem violação em 13 rotas; sem rolagem lateral; sem erro de console.
+- Médios: título do Tema em Familjen (coord-1); "Filosofia e Sociologia" em 22px na Revisão em 1280 (aba parada: só registrar); ℕℤℚℝ em fonte de reserva (Matérias).
+- Baixos: barra do simulado por conteúdo em 1440 (Simulados); print encolhe 32px ao confirmar (Matérias); Inter Tight faltava nos créditos: corrigido em `licencas.txt` (039a9d8d, 0 pixel); a lista de Config > Créditos ainda não cita a Inter Tight (muda texto na tela: proposta coord-2 depois da coord-1).
 
 ## Pendências
 - Acesso de edição à página de aprovação.
