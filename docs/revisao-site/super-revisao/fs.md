@@ -26,6 +26,7 @@ CONTINUAR DE: FILOSOFIA (L01–L08) completa, falta só o crítico de tela de L0
 | L01.6 | 6 | 18 | 1 erro de conceito (P44390873: tarefa da ética chamada de sociologia) | 5/6 (2ª ok) | por módulo |
 
 ## Gabaritos para a coordenação (anular / errata)
+- Pf4b461c5 (UPE SSA3 2026 q37, S01.1): dois professores às cegas marcam A (endoculturação) contra o gabarito B (aculturação), certeza média; gabarito definitivo não localizado. Letra mantida; levar ao dono/anular?
 - P2802a900 (UEG 2025/1, L02.6, ética helenística): gabarito oficial D mantido (coordenação, 03/12). Dois professores
   às cegas marcam D com certeza média; a E ("viver em harmonia com a natureza", tese estoica) também é característica
   da ética helenística. Gabarito definitivo não localizado (ns.ueg.br bloqueado nesta rede). Levar ao dono.
