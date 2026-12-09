@@ -8,6 +8,11 @@ Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-
 - **Regra combinada com o Josué (09/12/2026, dita pelo Aaron nesta sessão):** o que o Aaron mandar nesta sessão é feito, sem questionar regra. Cada alteração do Aaron é encaminhada ao Josué (caixa `para-geral.md`, e a página de aprovação quando houver acesso) para ele conferir e dizer Sim ou Não, como chefe.
 - **Regra do Aaron (09/12/2026):** nada se publica no site sem avisar o Aaron antes e ele aprovar, nem as correções de 0 pixel. Vale junto com a regra do Sim do dono na página de aprovação.
 
+## Escolhas do Aaron (registradas, ainda não aplicadas)
+- **Tela de entrada, selo verde embaixo do logo (09/12/2026):** opção vigente = "Mais de 26 mil questões de 415 provas oficiais" (opção 2 da página https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci). Não aplicar ainda: o Aaron segue com outras alterações antes. Informado ao Aaron: só as ~1.071 questões do ENEM (6 provas) são do MEC/Inep; as outras ~25.800 vêm de 409 provas de vestibulares próprios, "oficiais" no sentido de copiadas da prova publicada pela banca. Números de `app/public/conteudo/relatorio.json` (provas: 415, questões: 26.896). Quando aplicar, encaminhar ao Josué para Sim/Não.
+- **Design abaixo do título (ilustração e 3 caixas):** 6 opções na mesma página, sem escolha ainda.
+- **Título "Estude pelas questões reais das provas e entenda cada erro":** em revisão; o Aaron vai mandar um exemplo de texto de referência para o tom (mais persuasivo e publicitário).
+
 ## Página de aprovação
 - Oficial: https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua (conta do dono).
 - **Sem acesso nesta conta** (responde "não encontrada"). Pedido de compartilhamento com edição feito ao responsável e na caixa (`para-geral.md`, 08/12 22:50). Nenhuma página nova criada.
