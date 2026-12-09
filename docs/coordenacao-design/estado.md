@@ -1,6 +1,6 @@
 # Estado da Coordenação de design
 
-Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-12-08 23:54 (Brasília).
+Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-12-09 12:23 (Brasília).
 
 ## Página de aprovação
 - Oficial: https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua (conta do dono).
@@ -12,7 +12,7 @@ Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-
   3. `ent-1-dobra` — entrada inteira na primeira tela no computador.
   4. `ini-1-proximo-passo` — sem revisão no dia, a Revisão de hoje mostra o próximo passo (Treino geral para o novo; continuar de onde parou).
   Esperando a vez (entram quando a da mesma sessão tiver resposta): `mat-2-progresso`, `ent-2-textos`. Em preparo: mat-3-botoes, ini-3-prova-proxima, simulados-3-proxima-neutro. Segurados: ini-2, ent "aproximar login e boas-vindas" (parece ent-sistema, que teve Não).
-- Publicação no site pendente: d620183e (Dia/Noite com nome certo para leitor de tela, 0 pixel) e 039a9d8d (crédito da Inter Tight). O pedido de publicação na Vercel ficou duas vezes sem resposta à aprovação; repetir quando o responsável estiver presente.
+- Publicação no site pendente: d620183e (Dia/Noite para leitor de tela), 039a9d8d (crédito da Inter Tight), 807b70c2 e bfea2186 (Matérias: "Passo i de n" anunciado ao leitor de tela) — todos 0 pixel. O responsável recusou a publicação na Vercel em 09/12 (00:40 Brasília): não publicar até ele pedir.
 ## Sessões
 - Coordenação de design: session_01Tq253XsXASewp8ftvh3tzf.
 - Designer — Simulados: session_01Tq253XY5NJfAH9wmzhrfyy
