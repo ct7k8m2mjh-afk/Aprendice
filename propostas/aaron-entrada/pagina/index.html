@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tela de entrada: opções para o Aaron</title>
+<style>
+  :root { --fundo: #f6f3ee; --cartao: #fffdf9; --borda: #e4ded3; --texto: #1d1b18; --texto2: #625c52; --verde: #13804a; --verde-claro: #e3f1e6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1480px; margin: 0 auto; padding: 40px 32px 120px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -.02em; }
+  h2 { font-size: 22px; margin: 0 0 6px; letter-spacing: -.01em; }
+  .sub { color: var(--texto2); margin: 0 0 24px; max-width: 760px; }
+  section { margin-top: 48px; }
+  .barra { position: sticky; top: 0; z-index: 5; display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 12px 0; background: var(--fundo); border-bottom: 1px solid var(--borda); }
+  .seg { display: inline-flex; border: 1px solid var(--borda); border-radius: 999px; padding: 3px; background: var(--cartao); }
+  .seg button { border: 0; background: transparent; padding: 7px 16px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; color: var(--texto2); }
+  .seg button[aria-pressed="true"] { background: var(--texto); color: #fff; }
+  .escolha-resumo { font-size: 14px; color: var(--texto2); }
+  .escolha-resumo b { color: var(--texto); }
+  .textos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .op { background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .op.marcada { border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde); }
+  .op img { display: block; width: 100%; height: auto; cursor: zoom-in; border-bottom: 1px solid var(--borda); }
+  .op-txt { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .op-txt .rot { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto2); }
+  .op-txt .frase { font-weight: 650; font-size: 17px; }
+  .op-txt p { margin: 0; color: var(--texto2); font-size: 14.5px; }
+  .op.antes .rot { color: #a1402d; }
+  label.marcar { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  label.marcar input { width: 17px; height: 17px; accent-color: var(--verde); }
+  .linha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-bottom: 26px; }
+  .linha .op-txt { min-height: 118px; }
+  .tema-escuro .so-claro, .tema-claro .so-escuro { display: none; }
+  .comentario { margin-top: 28px; background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; padding: 20px; }
+  .comentario textarea { width: 100%; min-height: 90px; border: 1px solid var(--borda); border-radius: 10px; padding: 10px 12px; font: inherit; background: #fff; }
+  .comentario button { margin-top: 12px; border: 0; background: var(--verde); color: #fff; font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 10px; cursor: pointer; }
+  .comentario pre { white-space: pre-wrap; background: var(--fundo); border: 1px solid var(--borda); border-radius: 10px; padding: 12px; font-size: 14px; margin: 12px 0 0; }
+  .aviso { font-size: 14px; color: var(--texto2); margin-top: 10px; }
+  dialog { border: 0; padding: 0; max-width: 96vw; max-height: 96vh; background: transparent; }
+  dialog::backdrop { background: rgba(20, 18, 15, .82); }
+  dialog img { display: block; max-width: 96vw; max-height: 92vh; border-radius: 10px; cursor: zoom-out; }
+</style>
+</head>
+<body class="tema-claro">
+<main>
+  <h1>Tela de entrada: texto do selo e área abaixo do título</h1>
+  <p class="sub">Nada foi alterado no site. São só prévias, montadas por cima da tela que está no ar, em 1440 × 900. Marque uma opção de texto e uma de design e clique em “Gerar minha resposta” no fim da página.</p>
+
+  <div class="barra">
+    <div class="seg" role="group" aria-label="Tema das imagens">
+      <button type="button" data-tema="claro" aria-pressed="true">Claro</button>
+      <button type="button" data-tema="escuro" aria-pressed="false">Escuro</button>
+    </div>
+    <div class="escolha-resumo">Disposição: <b id="r-dispo">nenhuma</b> · Texto: <b id="r-texto">nenhum</b> · Design: <b id="r-design">nenhum</b></div>
+  </div>
+
+  <section>
+    <h2>Ilustração em cena, formato largo (teste)</h2>
+    <p class="sub">Agora é uma cena só: os objetos se encostam e se sobrepõem, com tamanhos diferentes, uns na frente e outros atrás, com sombra. As barras com a seta de evolução voltaram, atrás da cena.</p>
+    <div class="op" style="margin-bottom:26px"><img src="img/ilustracao-larga.jpg" alt="Cena larga: célula, caderno com caneta, livros com o átomo flutuando, cubo mágico, frasco e barras de evolução com seta">
+      <div class="op-txt"><span class="rot">A imagem nova, sozinha</span><p>Montada à mão, sem custo. Só para teste: não está no site.</p></div></div>
+    <div id="largas"></div>
+  </section>
+
+  <section>
+    <h2>Disposição com os seus textos</h2>
+    <p class="sub">Título menor e com mais espaço entre selo, título, parágrafo e o bloco de baixo. Tudo cabe na tela, sem cortar nada.</p>
+    <div id="dispos"></div>
+  </section>
+
+  <section>
+    <h2>Os 3 textos que você escolheu, juntos</h2>
+    <p class="sub">Selo, título e parágrafo com as suas escolhas. A ilustração e as caixas ficaram como estão hoje, porque o design ainda não foi escolhido.</p>
+    <div class="linha">
+      <div class="op antes"><img class="so-claro" src="img/textos-antes-claro.jpg" alt="Tela de entrada como está hoje, tema claro"><img class="so-escuro" src="img/textos-antes-escuro.jpg" alt="Tela de entrada como está hoje, tema escuro">
+        <div class="op-txt"><span class="rot">Hoje</span><span class="frase">Textos que estão no ar</span><p>Selo “Questões reais de prova, com a fonte”, título “Estude pelas questões reais das provas e entenda cada erro”.</p></div></div>
+      <div class="op marcada"><img class="so-claro" src="img/textos-depois-claro.jpg" alt="Tela de entrada com os textos escolhidos, tema claro"><img class="so-escuro" src="img/textos-depois-escuro.jpg" alt="Tela de entrada com os textos escolhidos, tema escuro">
+        <div class="op-txt"><span class="rot">Suas escolhas</span><span class="frase">Estude com tudo o que você precisa, num só lugar, e dê o primeiro passo rumo à sua carreira.</span><p>Selo “Mais de 26 mil questões de 415 provas oficiais” e o parágrafo “Já escolheu a faculdade que você quer?…”. A parte verde do título é “e dê o primeiro passo rumo à sua carreira.”</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. Texto embaixo do logo</h2>
+    <p class="sub">Hoje está “Questões reais de prova, com a fonte”. Os números das opções 2 e 3 são do banco atual do site.</p>
+    <div class="textos" id="textos"></div>
+  </section>
+
+  <section>
+    <h2>2. Ilustração e as 3 caixas</h2>
+    <p class="sub">Em cada linha: à esquerda como está hoje, à direita a opção. Clique na imagem para ampliar.</p>
+    <div id="designs"></div>
+  </section>
+
+  <div class="comentario">
+    <h2>Sua resposta</h2>
+    <p class="sub" style="margin-bottom:12px">Se quiser misturar opções ou mudar alguma palavra, escreva aqui.</p>
+    <textarea id="obs" placeholder="Comentário (opcional)"></textarea>
+    <button type="button" id="gerar">Gerar minha resposta</button>
+    <pre id="saida" hidden></pre>
+    <p class="aviso" id="aviso" hidden>Copiado. É só colar no chat.</p>
+  </div>
+</main>
+
+<dialog id="zoom"><img alt=""></dialog>
+
+<script>
+  const TEXTOS = [
+    ['Hoje', 'Questões reais de prova, com a fonte', 'O que está no ar.'],
+    ['Opção 1', 'ENEM e vestibulares de todas as regiões', 'Diz para quem é o site e o tamanho do alcance.'],
+    ['Opção 2', 'Mais de 26 mil questões de 415 provas oficiais', 'Confiança pelo número: mostra o tamanho do banco.'],
+    ['Opção 3', 'Provas oficiais de 57 instituições, desde 2020', 'Confiança pela origem: quantas bancas e de quando.'],
+    ['Opção 4', 'Preparação para o ENEM e os vestibulares', 'Direto e institucional, sem números.'],
+    ['Opção 5', 'Estudo guiado pelas provas que você vai fazer', 'Fala do método: o site prioriza pelas suas provas-alvo.'],
+  ];
+  const DESIGNS = [
+    ['op1-previa', 'Prévia da correção', 'No lugar da ilustração, uma questão sendo corrigida e os 3 passos da correção. Mostra o produto funcionando.'],
+    ['op2-numeros', 'Números do banco', 'Um cartão com 26.896 questões, 415 provas e 57 instituições, e as 3 vantagens numa linha embaixo.'],
+    ['op3-lista', 'Lista limpa', 'Sem ilustração e sem caixas soltas: as 3 vantagens numa lista com ícone, dentro de um cartão.'],
+    ['op4-instituicoes', 'Instituições', 'Os nomes das provas do banco como selos (ENEM, Fuvest, Unicamp…), e as 3 vantagens embaixo.'],
+    ['op5-painel', 'Prévia do painel', 'Um exemplo do gráfico “Onde você mais erra” e do total de questões para revisar hoje.'],
+    ['op6-faixa', 'Ilustração menor', 'Mantém a ilustração, menor, e junta as 3 caixas numa faixa única.'],
+  ];
+  const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+
+  const LARGAS = [
+    ['l1-faixa', 'Com a faixa única', 'A ilustração larga e, embaixo, as 3 vantagens juntas numa faixa só.'],
+    ['l2-caixas', 'Com as 3 caixas de hoje', 'A ilustração larga e, embaixo, as 3 caixas separadas, como estão no ar.'],
+  ];
+  const lg = document.getElementById('largas');
+  LARGAS.forEach(([id, nome, desc], i) => {
+    const img = (pre, alt) => ['claro', 'escuro'].map((t) => `<img class="so-${t}" src="img/${pre}-${t}.jpg" alt="${alt}, tema ${t}" loading="lazy">`).join('');
+    lg.appendChild(el(`<div class="linha">
+      <div class="op antes">${img('antes', 'Tela de entrada como está hoje')}
+        <div class="op-txt"><span class="rot">Hoje</span><span class="frase">O que está no ar</span><p>Ilustração grande e caixas cortadas no pé da tela.</p></div></div>
+      <div class="op">${img(id, 'Ilustração larga ' + (i + 1) + ': ' + nome)}
+        <div class="op-txt"><span class="rot">Ilustração larga ${i + 1}</span><span class="frase">${nome}</span><p>${desc}</p>
+        <label class="marcar"><input type="radio" name="dispo" value="Ilustração larga ${i + 1}: ${nome}"> Escolher esta</label></div></div>
+    </div>`));
+  });
+
+  const DISPOS = [
+    ['d1-lista', 'Lista limpa', 'Sem ilustração. As 3 vantagens numa lista dentro de um cartão. É a mais calma e organizada.'],
+    ['d2-previa', 'Prévia da correção', 'No lugar da ilustração, uma questão sendo corrigida e os 3 passos da correção.'],
+    ['d3-ilustracao', 'Ilustração menor', 'Mantém a ilustração, menor, com as 3 vantagens numa faixa só embaixo.'],
+  ];
+  const dp = document.getElementById('dispos');
+  DISPOS.forEach(([id, nome, desc], i) => {
+    const img = (pre, alt) => ['claro', 'escuro'].map((t) => `<img class="so-${t}" src="img/${pre}-${t}.jpg" alt="${alt}, tema ${t}" loading="lazy">`).join('');
+    dp.appendChild(el(`<div class="linha">
+      <div class="op antes">${img('textos-depois', 'Seus textos na disposição de hoje')}
+        <div class="op-txt"><span class="rot">Seus textos, disposição de hoje</span><span class="frase">Tudo encavalado</span><p>Título grande em 4 linhas, ilustração colada no parágrafo e caixas cortadas no pé da tela.</p></div></div>
+      <div class="op">${img(id, 'Disposição ' + (i + 1) + ': ' + nome)}
+        <div class="op-txt"><span class="rot">Disposição ${i + 1}</span><span class="frase">${nome}</span><p>${desc}</p>
+        <label class="marcar"><input type="radio" name="dispo" value="Disposição ${i + 1}: ${nome}"> Escolher esta</label></div></div>
+    </div>`));
+  });
+
+  const tx = document.getElementById('textos');
+  TEXTOS.forEach(([rot, frase, desc], i) => {
+    tx.appendChild(el(`<div class="op ${i === 0 ? 'antes' : ''}">
+      <img src="img/texto${i}.jpg" alt="Tela de entrada com o texto: ${frase}" loading="lazy">
+      <div class="op-txt"><span class="rot">${rot}</span><span class="frase">${frase}</span><p>${desc}</p>
+      ${i === 0 ? '' : `<label class="marcar"><input type="radio" name="texto" value="${rot}: ${frase}"> Escolher esta</label>`}</div></div>`));
+  });
+
+  const ds = document.getElementById('designs');
+  DESIGNS.forEach(([id, nome, desc], i) => {
+    const img = (pre, alt) => ['claro', 'escuro'].map((t) => `<img class="so-${t}" src="img/${pre}-${t}.jpg" alt="${alt}, tema ${t}" loading="lazy">`).join('');
+    ds.appendChild(el(`<div class="linha">
+      <div class="op antes">${img('antes', 'Tela de entrada como está hoje')}
+        <div class="op-txt"><span class="rot">Hoje</span><span class="frase">Ilustração e 3 caixas</span><p>O que está no ar. No computador, as caixas ficam cortadas no pé da tela.</p></div></div>
+      <div class="op">${img(id, 'Opção ' + (i + 1) + ': ' + nome)}
+        <div class="op-txt"><span class="rot">Opção ${i + 1}</span><span class="frase">${nome}</span><p>${desc}</p>
+        <label class="marcar"><input type="radio" name="design" value="Opção ${i + 1}: ${nome}"> Escolher esta</label></div></div>
+    </div>`));
+  });
+
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.body.className = 'tema-' + b.dataset.tema;
+  }));
+
+  const atualiza = () => {
+    const t = document.querySelector('input[name=texto]:checked');
+    const d = document.querySelector('input[name=design]:checked');
+    const dd = document.querySelector('input[name=dispo]:checked');
+    document.getElementById('r-dispo').textContent = dd ? dd.value.split(':')[0] : 'nenhuma';
+    document.getElementById('r-texto').textContent = t ? t.value.split(':')[0] : 'nenhum';
+    document.getElementById('r-design').textContent = d ? d.value.split(':')[0] : 'nenhum';
+    document.querySelectorAll('.op').forEach((o) => o.classList.toggle('marcada', !!o.querySelector('input:checked')));
+  };
+  document.addEventListener('change', atualiza);
+
+  const zoom = document.getElementById('zoom');
+  document.addEventListener('click', (e) => {
+    if (e.target.matches('.op img')) { zoom.querySelector('img').src = e.target.src; zoom.querySelector('img').alt = e.target.alt; zoom.showModal(); }
+    else if (e.target.closest('dialog')) zoom.close();
+  });
+
+  document.getElementById('gerar').addEventListener('click', async () => {
+    const t = document.querySelector('input[name=texto]:checked');
+    const d = document.querySelector('input[name=design]:checked');
+    const obs = document.getElementById('obs').value.trim();
+    const dd = document.querySelector('input[name=dispo]:checked');
+    const txt = `Tela de entrada\nDisposição: ${dd ? dd.value : 'nenhuma escolhida'}\nTexto do selo: ${t ? t.value : 'nenhuma escolhida'}\nDesign: ${d ? d.value : 'nenhum escolhido'}${obs ? '\nComentário: ' + obs : ''}`;
+    const s = document.getElementById('saida'); s.textContent = txt; s.hidden = false;
+    try { await navigator.clipboard.writeText(txt); document.getElementById('aviso').hidden = false; } catch (e) { /* o texto fica visível para copiar */ }
+  });
+</script>
+</body>
+</html>
