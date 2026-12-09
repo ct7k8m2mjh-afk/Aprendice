@@ -13,6 +13,9 @@ Sessão: session_01Tq253WmRmsGTDc6uKifpz3. Última atualização: 2026-12-09 (Br
 ## Propostas abertas
 - **mat-1-movimento-reduzido** (urgente) — pacote pronto em `design-propostas/propostas/mat-1-movimento-reduzido/` (commit 8b410c04): imagens, `proposta.md`, `mudanca.patch`. Esperando a coordenação publicar (página sem acesso). O código está só no patch (scratchpad e na pasta da proposta), fora da branch.
 - Fila (direção da coordenação, 09/12): depois do 1, `mat-2-progresso` (gráfico vazando em 1280); depois, `mat-3-botoes` (dois botões primários, opções lado a lado). Uma proposta aberta por vez.
+- **mat-2-progresso**: feito e medido, patch em scratchpad (`mat-2-progresso.patch`), fora da branch. Gráfico dos 14 dias: com o cartão estreito (< 321 px por dentro), rótulo vira a inicial (D S T Q Q S S); container `mp` no `.mp`. Muda só 1280 (faixa 1101–~1300) e 390; 0 px em 1920/1440/1366/1100/768/520. Imagens 1280 prontas (claro Mat, escuro His). Falta o revisor independente e subir o pacote.
+- Fila da coordenação (09/12, depois dos 3): **mat-4** — em /m/mat/tema/M01 "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ" sai em Familjen (sem os glifos) e não como conta em Caveat; achar por que a notação não reconhece (notacao/gradeTexto) e corrigir na regra comum. **mat-5** — /m/mat/q/P426388e4, 1440 claro: `.q-print` 576 px antes de confirmar e 544 px depois (salto de 32 px); ver se vale para toda questão.
+- Não mexer em `.tp-capa h1`/`.tp-h` (título do Tema em Familjen): proposta da coordenação `coord-1-titulo-tema`.
 
 ## Dono dos arquivos
 - `ui/ResolucaoAnimada.tsx`, `ui/motorAnima.ts`, `logica/motorConta.ts` passaram a Matérias (coordenação, 09/12).
