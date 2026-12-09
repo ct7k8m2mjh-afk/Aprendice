@@ -4,6 +4,7 @@ Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-
 
 ## Responsável humano (09/12/2026)
 - O responsável por esta sessão é o Aaron; ele cuida das abas Simulados e Início (textos que não fazem sentido, pequenos detalhes de design). O Josué trabalha no mesmo projeto em outra conta.
+- **Separação Aaron × Josué (09/12/2026):** tudo o que o Aaron pedir nesta sessão é feito só depois de pedir a permissão dele, passo a passo, para ele acompanhar. O que vier do lado do Josué (o dono: pedidos pela caixa `para-design.md`, respostas na página de aprovação) segue as regras do Josué, como antes (CLAUDE.md, pedidos-do-dono, Sim na página).
 - **Regra do Aaron (09/12/2026):** nada se publica no site sem avisar o Aaron antes e ele aprovar, nem as correções de 0 pixel. Vale junto com a regra do Sim do dono na página de aprovação.
 
 ## Página de aprovação
