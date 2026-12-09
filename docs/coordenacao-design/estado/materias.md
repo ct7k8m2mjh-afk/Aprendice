@@ -18,6 +18,12 @@ Sessão: session_01Tq253WmRmsGTDc6uKifpz3. Última atualização: 2026-12-09 (Br
 - Fila da coordenação (09/12, depois dos 3): **mat-4** — em /m/mat/tema/M01 "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ" sai em Familjen (sem os glifos) e não como conta em Caveat; achar por que a notação não reconhece (notacao/gradeTexto) e corrigir na regra comum. **mat-5** — /m/mat/q/P426388e4, 1440 claro: `.q-print` 576 px antes de confirmar e 544 px depois (salto de 32 px); ver se vale para toda questão.
 - Não mexer em `.tp-capa h1`/`.tp-h` (título do Tema em Familjen): proposta da coordenação `coord-1-titulo-tema`.
 
+- **mat-3-botoes**: pacote pronto em `design-propostas/propostas/mat-3-botoes/` (commit e40167b0), Sim/Não: "Próxima questão" do cartão em cinza (`sec`, 54 px) no computador com o painel ao lado. Opção B (tirar o botão) caiu no revisor: sem saída nas abas Teoria/Fonte e foco perdido.
+- Ordem na página: mat-1 → mat-2 → mat-3 (uma aberta por vez; a coordenação publica).
+
+## Feito sem página (0 pixel)
+- 807b70c2 (`sistema.css`, autorizado pela coordenação) e bfea2186 (`correcao.css`): "Passo i de n" da resolução animada agora é lido pelo leitor de tela (antes `display:none` calava o aria-live). 64 comparações, 0 pixel. Esperando publicação pela coordenação.
+
 ## Dono dos arquivos
 - `ui/ResolucaoAnimada.tsx`, `ui/motorAnima.ts`, `logica/motorConta.ts` passaram a Matérias (coordenação, 09/12).
 
@@ -32,5 +38,5 @@ Sessão: session_01Tq253WmRmsGTDc6uKifpz3. Última atualização: 2026-12-09 (Br
 
 ## Armadilhas novas
 - vitest inteiro trava nesta máquina: rodar por arquivo (`npx vitest run src/testes/<arquivo>`).
-- Antigo, fora da mudança (registro do revisor): o anúncio do passo (`.ra-pp`, aria-live) não fala nada no leitor de tela — `.longo` com display:none (sistema.css l.334) e `.curto` aria-hidden. Invisível (4.2) se resolvido com classe de leitor de tela; `sistema.css` não é meu: avisar a coordenação.
+- (RESOLVIDO em 807b70c2/bfea2186) Antigo: o anúncio do passo (`.ra-pp`, aria-live) não fala nada no leitor de tela — `.longo` com display:none (sistema.css l.334) e `.curto` aria-hidden. Invisível (4.2) se resolvido com classe de leitor de tela; `sistema.css` não é meu: avisar a coordenação.
 - `navega.cjs` (scratchpad) clica a 2ª alternativa: em Mat e Por ela era a certa, então "Por que eu errei" só aparece nas outras.
