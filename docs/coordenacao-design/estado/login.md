@@ -1,6 +1,6 @@
 # Estado — Designer Login e entrada
 
-Atualizado: 2026-12-09 (primeiro turno).
+Atualizado: 2026-12-09 (rodada 2).
 
 ## Feito
 - Ambiente pronto: `npm ci`, `converte.py` (não alterou nenhum arquivo versionado; logo intacto), Playwright ok, `git push --dry-run` ok.
@@ -10,7 +10,9 @@ Atualizado: 2026-12-09 (primeiro turno).
 - axe (contexto limpo, 1280, claro e escuro, 6 estados): só `label-content-name-mismatch` (sério) nos botões Dia/Noite (`TemaSeg`, em `ui/Casca.tsx`, arquivo da coordenação).
 
 ## Propostas abertas
-- Nenhuma. Esperando a direção da coordenação.
+- `ent-1-dobra` (1ª da fila): pacote pronto em `design-propostas:propostas/ent-1-dobra/` (commit 17d54582). Só `login.css`, regra para computador com tela baixa (≥1101 px de largura e ≤960 px de altura): a ilustração ocupa a altura que sobra (piso 150 px), o gráfico de barras acompanha a figura, e até 820 px de altura os espaços verticais da apresentação diminuem. Revisor: 2 rodadas, nada alto; 0 pixel em 1920×1080, 1280×1024, 1100×800, 768 e 390. Fica: 1110×720 ainda rola 7 px (aceito). Esperando a página de aprovação.
+- `ent-2-textos` (2ª da fila): rascunho só no scratchpad; montar depois da 1ª.
+- Segurado pela coordenação: aproximar login e boas-vindas (parece `ent-sistema`, que teve Não).
 
 ## Ideias guardadas (não fazer sem pedido)
 - Computador: em 1440×900 e 1280×800 as três vantagens ficam cortadas na dobra (página rola 37 e 103 px).
@@ -21,5 +23,7 @@ Atualizado: 2026-12-09 (primeiro turno).
 - `EscolhaProvas` (coordenação): lista começa por ENEM e depois Uece, UEA, URCA (ordem por nº de questões, não pela região do aluno).
 
 ## Armadilhas novas
+- O revisor-design usa o servidor de desenvolvimento já aberto; não mexa no CSS enquanto ele roda.
+- A seta das barras usa unidades de contêiner (`cqw`/`cqh`) na regra da dobra: a ilustração tem `container-type: size`.
 - No computador o tema não segue o sistema (padrão claro, decisão do dono); para o escuro, clicar no 2º botão de `.tema-seg`. Em 390 segue o aparelho.
 - Build local ocupa 2,6 GB: apagar sempre.
