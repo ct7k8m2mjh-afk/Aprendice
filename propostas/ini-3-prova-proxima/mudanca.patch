@@ -1,0 +1,102 @@
+diff --git a/app/src/telas/Inicio.tsx b/app/src/telas/Inicio.tsx
+index 1b2dcf47..8b881725 100644
+--- a/app/src/telas/Inicio.tsx
++++ b/app/src/telas/Inicio.tsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useState, type CSSProperties } from 'react';
++import { useEffect, useRef, useState, type CSSProperties } from 'react';
+ import { Link, Navigate, useSearchParams } from 'react-router-dom';
+ import { useIndiceRevisao, type MateriaCarregada, type MateriaRevisao } from '../dados/conteudo';
+ import { DATAS_PROVA, type StatusData } from '../dados/datasProvas';
+@@ -54,6 +54,13 @@ function dataDaProva(id: string, e: Estado, agora: number): { dia: number; statu
+   return null;
+ }
+ 
++/** A prova-alvo com a data futura mais próxima (empate: a que vem antes no cadastro); sem nenhuma data, a primeira. */
++export function provaMaisProxima(alvos: string[], e: Estado, agora: number): string {
++  let melhor = alvos[0], dia = Infinity;
++  for (const p of alvos) { const d = dataDaProva(p, e, agora); if (d && d.dia < dia) { melhor = p; dia = d.dia; } }
++  return melhor;
++}
++
+ /** Janela (não ocupa a tela inteira) para o aluno marcar as provas que vai fazer; cada marca já vale no perfil. */
+ function JanelaProvas({ e, aoFechar }: { e: Estado; aoFechar: () => void }) {
+   const valor = e.perfil?.provasAlvo || [];
+@@ -84,9 +91,24 @@ function ProvaEmDestaque({ e }: { e: Estado }) {
+   const indice = useIndiceProvas();
+   const agora = Date.now();
+   const alvos = e.perfil?.provasAlvo?.length ? e.perfil.provasAlvo : ['enem'];
+-  const [aberta, setAberta] = useState<string>(alvos[0]);
++  // abre na prova mais próxima (proposta ini-3-prova-proxima): a de data futura mais perto, pela data do aluno ou a da
++  // tabela; sem nenhuma data, a primeira do cadastro. A ordem das abas não muda.
++  const [aberta, setAberta] = useState<string>(() => provaMaisProxima(alvos, e, agora));
++  const clicou = useRef(false);
++  const faixa = useRef<HTMLDivElement>(null);
++  const chaveDatas = alvos.join() + JSON.stringify(e.perfil?.datasProva || {});
++  // perfil que chega depois (nuvem): recalcula enquanto o aluno não escolheu outra aba
++  useEffect(() => { if (!clicou.current) setAberta(provaMaisProxima(alvos, e, Date.now())); }, [chaveDatas]); // eslint-disable-line react-hooks/exhaustive-deps
++  const escolhe = (p: string) => { clicou.current = true; setAberta(p); };
+   const [janela, setJanela] = useState(false);
+   const id = alvos.includes(aberta) ? aberta : alvos[0];
++  // a aba aberta pode não ser a primeira: no celular a faixa rola para o lado até ela (só a faixa, nunca a página)
++  useEffect(() => {
++    const f = faixa.current, a = document.getElementById(`in2-aba-${id}`);
++    if (!f || !a || f.scrollWidth <= f.clientWidth) return;
++    const ini = a.getBoundingClientRect().left - f.getBoundingClientRect().left + f.scrollLeft, fim = ini + a.offsetWidth;
++    if (ini < f.scrollLeft || fim > f.scrollLeft + f.clientWidth) f.scrollLeft = Math.max(0, fim - f.clientWidth + 20);
++  }, [id]);
+   const nome = nomeProva(id);
+   const data = dataDaProva(id, e, agora);
+   const titulo = data?.edicao || nome;
+@@ -103,19 +125,19 @@ function ProvaEmDestaque({ e }: { e: Estado }) {
+       : ev.key === 'Home' ? 0 : ev.key === 'End' ? alvos.length - 1 : null;
+     if (novo == null) return;
+     ev.preventDefault();
+-    setAberta(alvos[novo]);
++    escolhe(alvos[novo]);
+     requestAnimationFrame(() => document.getElementById(`in2-aba-${alvos[novo]}`)?.focus());
+   };
+   return (
+     <div className="in2-pasta">
+       {/* abas de verdade para o leitor de tela e o teclado (setas, Home, End); o "+" fica fora da lista de abas */}
+-      <div className="in2-abas">
++      <div className="in2-abas" ref={faixa}>
+         <div className="in2-abas-l" role="tablist" aria-label="Suas provas" onKeyDown={teclaAba}>
+           {alvos.map((p) => {
+             const d = dataDaProva(p, e, agora);
+             return (
+               <button key={p} id={`in2-aba-${p}`} type="button" role="tab" aria-selected={p === id} aria-controls="in2-ingresso" tabIndex={p === id ? 0 : -1}
+-                className={'in2-aba' + (p === id ? ' on' : '')} onClick={() => setAberta(p)}>
++                className={'in2-aba' + (p === id ? ' on' : '')} onClick={() => escolhe(p)}>
+                 {nomeProva(p)}{d && d.status !== 'prevista' && <small>{DATA_CURTA(d.dia)}</small>}
+               </button>
+             );
+diff --git a/app/src/testes/provaMaisProxima.test.ts b/app/src/testes/provaMaisProxima.test.ts
+new file mode 100644
+index 00000000..05a51cff
+--- /dev/null
++++ b/app/src/testes/provaMaisProxima.test.ts
+@@ -0,0 +1,23 @@
++import { describe, expect, it } from 'vitest';
++import { provaMaisProxima } from '../telas/Inicio';
++import { estadoVazio, type Estado } from '../estado/tipos';
++
++const agora = new Date('2026-12-09T12:00:00').getTime();
++const comDatas = (datasProva: Record<string, string>): Estado =>
++  ({ ...estadoVazio(), perfil: { datasProva } } as unknown as Estado);
++
++describe('Início abre na prova mais próxima (ini-3-prova-proxima)', () => {
++  it('sem nenhuma data futura, abre a primeira do cadastro', () => {
++    // fuvest tem data na tabela, mas já passou (6/12/2026)
++    expect(provaMaisProxima(['fuvest', 'unicamp'], comDatas({}), agora)).toBe('fuvest');
++  });
++  it('a data do aluno conta e vence a data mais distante da tabela', () => {
++    expect(provaMaisProxima(['enem', 'fuvest', 'unicamp'], comDatas({ unicamp: '2027-01-10' }), agora)).toBe('unicamp');
++  });
++  it('data passada do aluno não conta', () => {
++    expect(provaMaisProxima(['enem', 'unicamp'], comDatas({ unicamp: '2026-12-01' }), agora)).toBe('enem');
++  });
++  it('empate: a que vem antes no cadastro', () => {
++    expect(provaMaisProxima(['unesp', 'unicamp'], comDatas({ unesp: '2027-01-10', unicamp: '2027-01-10' }), agora)).toBe('unesp');
++  });
++});
