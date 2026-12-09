@@ -1,0 +1,28 @@
+diff --git a/app/src/estilo/login.css b/app/src/estilo/login.css
+index 4ab7496f..4c4c3a01 100644
+--- a/app/src/estilo/login.css
++++ b/app/src/estilo/login.css
+@@ -218,3 +218,23 @@
+   [data-theme='dark'] .tela-login .l-ilustracao { margin-top: 10px; margin-bottom: 0; max-height: 290px; }
+   [data-theme='dark'] .tela-login .l-figura { max-height: 282px; }
+ }
++
++/* proposta ent-1-dobra: no computador com tela baixa, a ilustração ocupa só a altura que sobra, para o logo, o texto e
++   as três vantagens caberem inteiros na primeira tela (1440×900, 1366×768, 1280×800), sem rolar. O gráfico de barras
++   acompanha o tamanho da figura (F = largura da figura), para continuar atrás dela. Em tela mais baixa ainda, a
++   ilustração para em 150px e a página rola, como antes */
++@media (min-width: 1101px) and (max-height: 960px) {
++  .l-ilustracao, [data-theme='dark'] .tela-login .l-ilustracao { flex: 1 1 0; min-height: 150px; max-height: 300px; container-type: size; }
++  .l-figura, [data-theme='dark'] .tela-login .l-figura { position: absolute; top: 0; left: 50%; translate: -50% 0;
++    height: 100%; max-height: none; width: auto; max-width: 100%; object-fit: contain; }
++  .l-barras { --f: min(100cqw, 100cqh * 1.671); right: calc((100cqw - var(--f)) / 2 - var(--f) * .09); width: calc(var(--f) * .5); gap: calc(var(--f) * .027); }
++  .l-barras::after { top: calc(var(--f) * -.033); right: calc(var(--f) * -.02); font-size: calc(var(--f) * .13); }
++}
++/* tela de notebook (até 820px de altura): espaços verticais da apresentação um pouco menores, para a ilustração não
++   ficar pequena demais */
++@media (min-width: 1101px) and (max-height: 820px) {
++  .l-grade { padding-block: 26px 16px; }
++  .l-logo { margin-bottom: 20px; }
++  .l-titulo { margin-top: 22px; }
++  .l-lead { margin-top: 27px; }
++}
