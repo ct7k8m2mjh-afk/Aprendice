@@ -57,3 +57,9 @@ Mesmo formato de entrada de `para-design.md`. Entrada nova sempre no fim, hora d
 - Tela: página de aprovação
 - Descrição: 6 pacotes prontos em `design-propostas/propostas/` (coord-1-titulo-tema, mat-1-movimento-reduzido urgente, mat-2-progresso, ent-1-dobra, ent-2-textos, ini-1-proximo-passo). Nenhum chega ao dono enquanto a conta do responsável não tiver acesso de edição à página.
 - Estado: aberto
+
+### 2026-12-09 00:03 (Brasília) — Dado: datas das provas na tabela
+- Gravidade: baixa
+- Tela: Início, cartão de provas
+- Descrição: Só ENEM e Fuvest têm data na tabela de provas (e a Fuvest 2026 já passou). A proposta ini-3-prova-proxima (abrir o cartão na prova mais próxima) só age quando o aluno informa a data, até a tabela ganhar as datas oficiais das outras provas. Pedido à coordenação geral: completar as datas.
+- Estado: aberto
