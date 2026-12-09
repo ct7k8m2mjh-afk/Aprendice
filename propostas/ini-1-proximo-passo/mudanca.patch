@@ -1,0 +1,100 @@
+diff --git a/app/src/estilo/inicio.css b/app/src/estilo/inicio.css
+index 9fdbe9f8..0dd2f07d 100644
+--- a/app/src/estilo/inicio.css
++++ b/app/src/estilo/inicio.css
+@@ -376,6 +376,17 @@ button.in2-link { background: none; font-family: inherit; cursor: pointer; }
+ @media (hover: hover) { .in2-rev-btn:hover { transform: translateX(3px); } }
+ @media (prefers-reduced-motion: reduce) { .in2-rev-btn { transition: none; } .in2-rev-btn:hover { transform: none; } }
+ .in2-rev-btn:focus-visible { outline: 3px solid var(--in2-lima); outline-offset: 2px; }
++/* próximo passo sem revisão no dia (proposta ini-1-proximo-passo): texto + a mesma seta, um link só */
++.in2-rev-passo { display: flex; align-items: center; gap: 16px; color: var(--tinta); text-decoration: none; border-radius: 16px; }
++.in2-rev-passo > span { display: grid; gap: 2px; text-align: right; }
++.in2-rev-passo b { font: 700 18px/1.2 var(--titulo); color: var(--tinta); }
++.in2-rev-passo small { font-size: 14px; line-height: 1.3; color: var(--lapis); }
++@media (hover: hover) { .in2-rev-passo:hover .in2-rev-btn { transform: translateX(3px); } }
++@media (prefers-reduced-motion: reduce) { .in2-rev-passo:hover .in2-rev-btn { transform: none; } }
++.in2-rev-passo:focus-visible, .in2-rev-mais:focus-visible { outline: 2px solid var(--t); outline-offset: 4px; border-radius: 6px; }
++.in2-rev-mais { position: relative; font-size: 13.5px; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; }
++/* área de toque de 44px sem mudar o desenho */
++.in2-rev-mais::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+ .in2-rev-sem { list-style: none; margin: 0; padding: 0 0 0 24px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center;
+   font-size: 12px; color: var(--lapis); border-left: 1px solid var(--linha); }
+ /* cada dia com o seu número em cima (só quando há questão) e barra com altura mínima visível (em aprovação, 03/12/2026) */
+@@ -403,6 +414,7 @@ button.in2-link { background: none; font-family: inherit; cursor: pointer; }
+   .in2-rev { grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 16px; padding: 18px; }
+   .in2-rev-num { gap: 10px; } .in2-rev-num b { font-size: 64px; } .in2-rev-num span { font-size: 13px; } .in2-rev-num strong { font-size: 15px; }
+   .in2-rev-btn { width: 50px; height: 50px; }
++  .in2-rev-passo { grid-column: 1 / -1; justify-content: space-between; } .in2-rev-passo > span { text-align: left; } .in2-rev-passo b { font-size: 16px; } .in2-rev-passo small { font-size: 13px; }
+   .in2-rev-sem { grid-column: 1 / -1; border-left: 0; padding: 14px 0 0; border-top: 1px solid var(--linha); } .in2-rev-sem i { height: 34px; }
+ }
+ @media (min-width: 701px) and (max-width: 1100px) {
+diff --git a/app/src/telas/Inicio.tsx b/app/src/telas/Inicio.tsx
+index 1b2dcf47..903a4b6b 100644
+--- a/app/src/telas/Inicio.tsx
++++ b/app/src/telas/Inicio.tsx
+@@ -13,7 +13,7 @@ import { minutosDe, segPorQuestao } from '../logica/hoje';
+ import { useIndiceProvas } from '../dados/provasCompletas';
+ import { filaRetirada, progressoEscada, questoesVencidas, atividadeRecente, semana } from '../logica/estatisticas';
+ import { desempenhoPeriodo, diasDeConstancia } from '../logica/inicio';
+-import { MATERIAS_ATIVAS } from '../dados/materias';
++import { MATERIAS_ATIVAS, nomeMateria } from '../dados/materias';
+ import { Carregando, plural, useTitulo } from '../ui/comum';
+ import { nomeProva } from '../ui/revisao/AgendaRevisao';
+ import { regiaoDoEstado } from '../ui/FiltroRegiao';
+@@ -193,6 +193,25 @@ export function sessaoDeHoje(fila: number, metaSemanal: number | undefined, feit
+   return Math.min(fila, Math.max(0, metaDoDia(metaSemanal) - feitasHoje));
+ }
+ 
++/** Próximo passo quando não há revisão para fazer hoje (proposta ini-1-proximo-passo): a próxima questão não respondida do
++ *  conteúdo da última resposta (a mesma regra de "Continuar de onde parei" da matéria, pelo índice leve e com o filtro de
++ *  região) ou, para quem ainda não respondeu nada, o Treino geral do Início. */
++export function proximoPasso(todas: MateriaRevisao[], e: Estado): { para: string; titulo: string; sub: string } {
++  const conj = regiaoDoEstado(e).conj;
++  for (const ult of atividadeRecente(e, 50)) {
++    const mc = todas.find((x) => x.id === ult.m);
++    const q = mc?.banco.find((x) => x.id === ult.id);
++    if (!mc || !q) continue;
++    const todasSub = mc.porSub.get(q.sub) || [];
++    const f = filtraRegiao(todasSub, conj).l;
++    const escada = f.some((x) => x.id === q.id) ? f : todasSub;
++    const s = e.materias[mc.id] || VAZIA;
++    const prox = escada.find((x) => !s.q[x.id]?.tent.length) || q;
++    return { para: `/m/${mc.id}/q/${prox.id}?ctx=escada`, titulo: 'Continuar de onde parou', sub: nomeMateria(mc.id) };
++  }
++  return { para: '/treino-geral', titulo: 'Começar o Treino geral', sub: 'questões de todas as matérias' };
++}
++
+ /** Revisão de hoje: o número grande é o que "Revisar agora" abre; ao lado, os próximos 7 dias com o número de cada um. */
+ function RevisaoDeHoje({ todas, e }: { todas: MateriaRevisao[]; e: Estado }) {
+   const agora = Date.now();
+@@ -202,6 +221,7 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaRevisao[]; e: Estado }) {
+   const seg = segPorQuestao(e.materias);
+   const n = sessaoDeHoje(fila, e.perfil?.meta, semana(e, agora).hoje);
+   const cumpriu = n === 0 && fila > 0; // a meta do dia já foi feita e ainda há fila
++  const passo = n ? null : proximoPasso(todas, e);
+   const max = Math.max(1, ...sem.map((x) => x.n));
+   // com sessão menor que a fila, a 1ª coluna é a fila inteira (o "hoje" é o número grande)
+   const nomeDia = (x: { dia: number }, k: number) => (k === 0 ? (n < fila ? 'Fila' : 'Hoje') : SEMANA[new Date(x.dia).getDay()]);
+@@ -212,10 +232,20 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaRevisao[]; e: Estado }) {
+         <span>
+           <strong>{n === 1 ? 'questão para revisar' : 'questões para revisar'}</strong>
+           {cumpriu ? 'meta do dia feita' : n ? tempoCurto(minutosDe(n, seg)) : 'tudo em dia'}
+-          {n < fila && <small><span className="sr">, </span>de {fila.toLocaleString('pt-BR')} na fila</small>}
++          {n < fila && (cumpriu
++            ? <Link to="/inicio/revisar?seguir=" className="in2-rev-mais">revisar mais ({fila.toLocaleString('pt-BR')} na fila)</Link>
++            : <small><span className="sr">, </span>de {fila.toLocaleString('pt-BR')} na fila</small>)}
+         </span>
+       </div>
+-      <Link to={n ? (n < fila ? `/inicio/revisar?seguir=&n=${n}` : '/inicio/revisar?seguir=') : cumpriu ? '/inicio/revisar?seguir=' : '/revisao'} className="in2-rev-btn" aria-label={n ? 'Revisar agora' : cumpriu ? 'Revisar mais' : 'Ver a revisão'}><Icone nome="direita" tam={26} /></Link>
++      {n ? (
++        <Link to={n < fila ? `/inicio/revisar?seguir=&n=${n}` : '/inicio/revisar?seguir='} className="in2-rev-btn" aria-label="Revisar agora"><Icone nome="direita" tam={26} /></Link>
++      ) : (
++        // sem revisão no dia: o próximo passo no lugar da seta (proposta ini-1-proximo-passo)
++        <Link to={passo!.para} className="in2-rev-passo">
++          <span><b>{passo!.titulo}</b><small>{passo!.sub}</small></span>
++          <i className="in2-rev-btn" aria-hidden><Icone nome="direita" tam={26} /></i>
++        </Link>
++      )}
+       <ul className="in2-rev-sem" aria-label="Revisões dos próximos 7 dias">
+         {sem.map((x, k) => (
+           <li key={x.dia} className={x.n ? 'tem' : undefined}>
