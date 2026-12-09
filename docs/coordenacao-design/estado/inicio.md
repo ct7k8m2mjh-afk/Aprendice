@@ -14,7 +14,9 @@ Atualizado: 2026-12-09 (Brasília). Sessão: session_01Tq253VaC4ieHPkvMfWnEj4.
 - ArtifactData em YXDSWvB8uX5SJZXvydZaua: "no such artifact or no access" (igual à coordenação). Nada publicado.
 
 ## Propostas abertas
-- Nenhuma. Esperando a direção da coordenação.
+- `ini-1-proximo-passo` — pronta em `design-propostas/propostas/ini-1-proximo-passo/` (commit 6d1f0639), esperando a página de aprovação. Inclui a porta ao Treino geral para o aluno novo (parte da ini-2). Código só no patch (`mudanca.patch`); nada na branch do site. Com o Sim: aplicar o patch + atualizar DESIGN.md (Início, Revisão de hoje) no mesmo commit.
+- Fila da coordenação: `ini-2-treino-geral` (porta para quem já estuda), depois `ini-3-prova-proxima`.
+- Registrados, sem mexer: destino de "Dias seguidos" (coordenação pergunta ao dono); "1 de 3" e menu acendendo Revisão em /inicio/revisar (decisão pendente 2).
 
 ## Ideias guardadas (não fazer sem ordem)
 - Aluno novo / sem revisão: o Início não diz o que fazer hoje (0, "tudo em dia", seta leva à aba Revisão). `ondeParou()` existe em `Inicio.tsx` e não é usado.
