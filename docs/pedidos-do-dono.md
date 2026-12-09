@@ -115,3 +115,8 @@ Tudo o que o dono envia (texto, imagem, prancha) tem uso e fica registrado com d
 - Dono: "SEJA BREVE EM SUAS FALAS NO ARTEFATO". Na página de aprovação, cada proposta tem título curto e no máximo 2 frases: o que muda e onde. Sem explicação técnica, sem lista de exceções. Vale para todas as sessões.
 - Dono (07/12, repetido): "SO QUERO QUE ME MANDEM IMAGEM DO COMPUTADOR E NAO CELULAR TABLET". Propostas e imagens para o dono: só computador (claro e escuro). Nada de celular nem tablet na página de aprovação nem na conversa. A conferência interna em 768 e 390 continua (princípio 9), mas não vai para o dono. Aplicado no `CLAUDE.md` com o Sim do dono (07/12).
 - **Título curto na barra (proposta "simulados-2-titulo-barra", Sim do dono em 07/12/2026):** no simulado de um conteúdo só, a barra da prova mostra "Simulado de <matéria>: 1 conteúdo" no lugar de "Simulado de " + o nome inteiro do conteúdo, que saía cortado. O nome completo continua no topo de cada questão, na configuração, no resultado e no histórico.
+
+## 09/12/2026 — Coordenação de design (novo responsável humano)
+- Dono: o design passa a ter um funcionário responsável. Ele abre, na conta dele, a sessão "Coordenação de design", que junta a coordenação das sessões de design com as correções visuais (o antigo Ateliê) e abre 5 designers (Simulados, Matérias, Início, Revisão, Login e entrada). Prompts em `docs/coordenacao-design/`.
+- Regra reforçada pelo dono: toda mudança visual vai antes para aprovação na página de aprovação, em forma de print, e só vai ao site com o Sim dele lá.
+- Canal entre a coordenação geral e a de design (contas diferentes): `docs/coordenacao-design/para-design.md` (escreve a geral) e `para-geral.md` (escreve a de design).
