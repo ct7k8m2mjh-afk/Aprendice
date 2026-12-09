@@ -2,6 +2,10 @@
 
 Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-12-09 12:23 (Brasília).
 
+## Responsável humano (09/12/2026)
+- O responsável por esta sessão é o Aaron; ele cuida das abas Simulados e Início (textos que não fazem sentido, pequenos detalhes de design). O Josué trabalha no mesmo projeto em outra conta.
+- **Regra do Aaron (09/12/2026):** nada se publica no site sem avisar o Aaron antes e ele aprovar, nem as correções de 0 pixel. Vale junto com a regra do Sim do dono na página de aprovação.
+
 ## Página de aprovação
 - Oficial: https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua (conta do dono).
 - **Sem acesso nesta conta** (responde "não encontrada"). Pedido de compartilhamento com edição feito ao responsável e na caixa (`para-geral.md`, 08/12 22:50). Nenhuma página nova criada.
