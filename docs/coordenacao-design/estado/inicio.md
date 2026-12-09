@@ -15,7 +15,9 @@ Atualizado: 2026-12-09 (Brasília). Sessão: session_01Tq253VaC4ieHPkvMfWnEj4.
 
 ## Propostas abertas
 - `ini-1-proximo-passo` — pronta em `design-propostas/propostas/ini-1-proximo-passo/` (commit 6d1f0639), esperando a página de aprovação. Inclui a porta ao Treino geral para o aluno novo (parte da ini-2). Código só no patch (`mudanca.patch`); nada na branch do site. Com o Sim: aplicar o patch + atualizar DESIGN.md (Início, Revisão de hoje) no mesmo commit.
-- Fila da coordenação: `ini-2-treino-geral` (porta para quem já estuda), depois `ini-3-prova-proxima`.
+- `ini-3-prova-proxima` — pronta em `design-propostas/propostas/ini-3-prova-proxima/`; entra na página só depois da resposta à ini-1. Código só no patch (inclui o teste `provaMaisProxima.test.ts`).
+- `ini-2-treino-geral` (porta para quem já estuda): em espera, a coordenação decide depois da resposta à ini-1.
+- Observado (já era assim, fora do escopo): prova sem data na tabela aparece sem ano no título ("Unicamp"); a Unicamp lista "2027" entre os anos de simulado e quebra em muitas linhas.
 - Registrados, sem mexer: destino de "Dias seguidos" (coordenação pergunta ao dono); "1 de 3" e menu acendendo Revisão em /inicio/revisar (decisão pendente 2).
 
 ## Ideias guardadas (não fazer sem ordem)
