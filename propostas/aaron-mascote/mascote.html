@@ -14,7 +14,7 @@
     --tinta: #2B2722; --creme: #FCFAF5; --lima: #B6D312; --linha: #E4DDD0; --suave: #6A6358;
     --titulo: 'Inter Tight', system-ui, sans-serif; --fonte: 'Familjen Grotesk', system-ui, sans-serif;
     /* cores do polvo (trocadas pelo seletor de matéria) */
-    --p: #8A3FD1; --p-esc: #6B30A3; --p-fundo: #5A2889; --p-cla: #B07FE0; --p-ventosa: #D9C2F2; --p-bochecha: #FF7A93; --p-veu: #F6F0FF;
+    --p: #E0574B; --p-cla: #F2A096; --p-veu: #FFF1EE;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: #F3EEE4; color: var(--tinta); font: 16px/1.45 var(--fonte); }
@@ -32,7 +32,7 @@
 
   .controles { display: grid; align-content: start; gap: 20px; }
   .grupo h3 { margin: 0 0 9px; font: 700 12.5px/1 var(--fonte); letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
-  .cores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .cores { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
   .cor { height: 40px; border-radius: 12px; border: 2px solid transparent; cursor: pointer; position: relative; background: var(--c); transition: transform .2s; }
   .cor:hover { transform: translateY(-2px); }
   .cor[aria-pressed="true"] { border-color: var(--tinta); box-shadow: inset 0 0 0 2px var(--creme); }
@@ -56,23 +56,21 @@
   .fala::before { content: ''; position: absolute; left: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
 
   /* partes do polvo */
-  .pv .tras { fill: var(--p-fundo); transition: fill .5s; }
-  .pv .frente { fill: var(--p); transition: fill .5s; }
-  .pv .ventosa { fill: var(--p-ventosa); transition: fill .5s; }
+  .pv .baixo { fill: var(--p-cla); transition: fill .5s; }
+  .pv .braco { fill: var(--p); transition: fill .5s; }
   .pv .cabeca { fill: var(--p); transition: fill .5s; }
-  .pv .sombra-cab { fill: var(--p-esc); transition: fill .5s; }
-  .pv .brilho { fill: #fff; opacity: .26; }
-  .pv .bochecha { fill: var(--p-bochecha); opacity: .42; transition: opacity .3s, fill .5s; }
-  .pv .branco { fill: #fff; }
-  .pv .pupila { fill: #2B2722; }
-  .pv .traco { fill: none; stroke: #2B2722; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; transition: d .35s cubic-bezier(.3, .8, .3, 1); }
-  .pv .boca { stroke-width: 5; }
-  .pv .boca-aberta { fill: #2B2722; transition: opacity .2s; }
-  .pv .lingua { fill: #F0788A; }
-  .pv .chao { fill: #2B2722; opacity: .12; }
+  .pv .olho { fill: #1E1A16; }
+  .pv .reflexo { fill: #fff; }
+  .pv .traco { fill: none; stroke: #1E1A16; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: d .3s cubic-bezier(.3, .8, .3, 1); }
+  .pv .boca-aberta { fill: #1E1A16; }
+  .pv .lingua { fill: #F28B95; }
+  .pv .gota { fill: #8FD3F4; }
+  .pv .chao { fill: #2B2722; opacity: .1; }
   body.escuro .pv .chao { fill: #000; opacity: .35; }
-  .pv .oculos { fill: rgba(255, 255, 255, .14); stroke: #2B2722; stroke-width: 4.5; transition: opacity .3s; }
-  .pv .lapis-corpo { fill: #E8B616; } .pv .lapis-faixa { fill: #C99A0C; } .pv .lapis-madeira { fill: #F3D9A4; } .pv .lapis-grafite { fill: #2B2722; } .pv .lapis-borracha { fill: #F0788A; } .pv .lapis-metal { fill: #B9B3A8; }
+  .pv .beca { fill: #2B2722; } .pv .beca-dobra { fill: #1C1915; } .pv .gola { fill: #FCFAF5; } .pv .faixa { fill: #B6D312; } .pv .faixa-dobra { fill: #93AB0C; }
+  .pv .capelo-base { fill: #1C1915; } .pv .capelo-topo { fill: #2B2722; } .pv .capelo-borda { fill: #141210; } .pv .capelo-luz { fill: #fff; opacity: .08; }
+  .pv .cordao { fill: none; stroke: #B6D312; stroke-width: 3; stroke-linecap: round; } .pv .borla { fill: #B6D312; } .pv .botao { fill: #B6D312; }
+  .pv .roupa { transition: opacity .3s; }
   .esconde { opacity: 0; }
 </style>
 </head>
@@ -81,15 +79,15 @@
 <main>
   <div class="cab">
     <h1>O polvo do Aprendice</h1>
-    <p>Protótipo interativo. Os olhos acompanham o mouse, ele pisca sozinho, acena quando o mouse passa por cima e pula quando você clica nele. Troque a cor pela matéria, o jeito e o acessório.</p>
+    <p>Protótipo interativo. Os olhos acompanham o mouse, ele pisca sozinho, acena quando o mouse passa por cima e pula quando você clica nele. Troque a cor pela matéria, o jeito e a roupa de formatura.</p>
   </div>
 
   <div class="palco-grade">
-    <div class="palco" id="palco"><svg id="grande" viewBox="0 0 320 330" aria-label="Polvo, mascote do Aprendice" role="img"></svg><span class="dica">Passe o mouse por cima e clique nele.</span></div>
+    <div class="palco" id="palco"><svg id="grande" viewBox="0 0 320 300" aria-label="Polvo, mascote do Aprendice" role="img"></svg><span class="dica">Passe o mouse por cima e clique nele.</span></div>
     <div class="controles">
       <div class="grupo"><h3>Cor (muda com a matéria)</h3><div class="cores" id="cores"></div><div class="cor-nome" id="cor-nome"></div></div>
       <div class="grupo"><h3>Jeito</h3><div class="seg" id="jeitos"></div></div>
-      <div class="grupo"><h3>Acessório</h3><div class="seg" id="acessorios"></div></div>
+      <div class="grupo"><h3>Roupa de formatura</h3><div class="seg" id="acessorios"></div></div>
       <div class="grupo"><h3>Fundo</h3><div class="seg" id="fundos"></div></div>
     </div>
   </div>
@@ -98,19 +96,20 @@
     <h2>Como ele apareceria no site</h2>
     <p>Exemplos de uso: na correção da questão e enquanto o simulado é montado.</p>
     <div class="cenas">
-      <div class="cena"><svg class="mini" data-jeito="feliz" viewBox="0 0 320 330" aria-hidden="true"></svg><div class="fala"><b>Boa, você acertou!</b>Essa caiu na Fuvest 2024.</div></div>
-      <div class="cena"><svg class="mini" data-jeito="errou" viewBox="0 0 320 330" aria-hidden="true"></svg><div class="fala"><b>Quase!</b>Veja o que faltou no seu raciocínio.</div></div>
-      <div class="cena"><svg class="mini" data-jeito="pensando" viewBox="0 0 320 330" aria-hidden="true"></svg><div class="fala"><b>Montando seu simulado…</b>45 questões, da mais fácil à mais difícil.</div></div>
+      <div class="cena"><svg class="mini" data-jeito="feliz" viewBox="0 0 320 300" aria-hidden="true"></svg><div class="fala"><b>Boa, você acertou!</b>Essa caiu na Fuvest 2024.</div></div>
+      <div class="cena"><svg class="mini" data-jeito="errou" viewBox="0 0 320 300" aria-hidden="true"></svg><div class="fala"><b>Quase!</b>Veja o que faltou no seu raciocínio.</div></div>
+      <div class="cena"><svg class="mini" data-jeito="pensando" viewBox="0 0 320 300" aria-hidden="true"></svg><div class="fala"><b>Montando seu simulado…</b>45 questões, da mais fácil à mais difícil.</div></div>
     </div>
   </section>
 </main>
 
 <script>
   const MAT = [
+    ['coral', 'Coral (como a referência)', '#E0574B'],
     ['por', 'Português', '#8A3FD1'], ['bio', 'Biologia', '#3FA535'], ['qui', 'Química', '#D31A8D'], ['mat', 'Matemática', '#1F3FA6'], ['fis', 'Física', '#F27700'],
-    ['his', 'História', '#75451D'], ['geo', 'Geografia', '#0F6E7A'], ['ing', 'Inglês', '#AC002A'], ['fs', 'Filosofia e Sociologia', '#E8B616'], ['marca', 'Tinta (cor da marca)', '#3A342D'],
+    ['his', 'História', '#75451D'], ['geo', 'Geografia', '#0F6E7A'], ['ing', 'Inglês', '#AC002A'], ['fs', 'Filosofia e Sociologia', '#E8B616'], ['marca', 'Tinta (cor da marca)', '#4A433A'],
   ];
-  const VEU = { por: '#F6F0FF', bio: '#E3FCE0', qui: '#FFEEF5', mat: '#EEF4FF', fis: '#FFF0E8', his: '#FFF0E6', geo: '#DCFAFF', ing: '#FFEFEF', fs: '#FFF3D5', marca: '#F1EDE4' };
+  const VEU = { coral: '#FFF1EE', por: '#F6F0FF', bio: '#E3FCE0', qui: '#FFEEF5', mat: '#EEF4FF', fis: '#FFF0E8', his: '#FFF0E6', geo: '#DCFAFF', ing: '#FFEFEF', fs: '#FFF3D5', marca: '#F1EDE4' };
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => { const x = hex(a), y = hex(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
   const NS = 'http://www.w3.org/2000/svg';
@@ -118,85 +117,80 @@
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let mouse = null; addEventListener('pointermove', (e) => { mouse = { x: e.clientX, y: e.clientY }; });
 
-  // tentáculos: base (x, y), ângulo inicial (90 = para baixo), comprimento, enrolar, largura, balanço
-  const TENT = {
-    tras: [
-      { x: 92, y: 186, a0: 158, L: 104, curl: 150, w0: 27, amp: 6, w: 1.1, ph: 0.3 },
-      { x: 228, y: 186, a0: 22, L: 104, curl: -150, w0: 27, amp: 6, w: 1.0, ph: 1.9 },
-      { x: 124, y: 204, a0: 112, L: 88, curl: 170, w0: 25, amp: 7, w: 1.25, ph: 2.7 },
-      { x: 196, y: 204, a0: 68, L: 88, curl: -170, w0: 25, amp: 7, w: 1.2, ph: 4.1 },
-    ],
-    frente: [
-      { x: 104, y: 200, a0: 128, L: 112, curl: 175, w0: 31, amp: 7, w: 1.3, ph: 0.9, n: 'f1' },
-      { x: 142, y: 212, a0: 100, L: 100, curl: 205, w0: 30, amp: 8, w: 1.05, ph: 3.3, n: 'f2' },
-      { x: 178, y: 212, a0: 80, L: 100, curl: -205, w0: 30, amp: 8, w: 1.15, ph: 5.2, n: 'f3' },
-      { x: 216, y: 200, a0: 52, L: 112, curl: -175, w0: 31, amp: 7, w: 1.35, ph: 2.1, n: 'f4' },
-    ],
-  };
-  // poses que mudam alguns tentáculos
+  // 8 braços, 4 de cada lado (espelhados). a0 = direção na base (graus; 180 = para a esquerda, 90 = para baixo)
+  // onda = quanto o braço ondula; ponta = quanto a ponta enrola para cima; ordem: de cima para baixo (os de baixo ficam na frente)
+  const LADO_ESQ = [
+    { x: 128, y: 160, a0: 206, L: 102, onda: 46, ponta: 84, w0: 31, ph: 0.0, n: 'e1' },
+    { x: 132, y: 172, a0: 178, L: 106, onda: 42, ponta: 82, w0: 32, ph: 1.4, n: 'e2' },
+    { x: 140, y: 182, a0: 148, L: 98, onda: 36, ponta: 80, w0: 32, ph: 2.6, n: 'e3' },
+    { x: 150, y: 188, a0: 116, L: 86, onda: 26, ponta: 72, w0: 31, ph: 3.9, n: 'e4' },
+  ];
+  const espelha = (t) => ({ ...t, x: 320 - t.x, a0: 180 - t.a0, onda: -t.onda, ponta: -t.ponta, ph: t.ph + 0.7, n: 'd' + t.n.slice(1) });
+  const BRACOS = [0, 1, 2, 3].flatMap((i) => [LADO_ESQ[i], espelha(LADO_ESQ[i])]);
   const POSES = {
-    aceno: { f4: { a0: -8, curl: -100, amp: 20, w: 7 } },
-    feliz: { f1: { a0: 188, curl: 100, amp: 14, w: 5 }, f4: { a0: -8, curl: -100, amp: 14, w: 5 } },
-    pensando: { f4: { a0: -95, curl: -230, amp: 3, w: 1 } },
-    lapis: { f1: { a0: 205, curl: 70, amp: 4, w: 1 } },
+    aceno: { d1: { a0: -18, ponta: -105, onda: -6, vel: 6, amp: 18 } },
+    feliz: { e1: { a0: 198, ponta: 105, onda: 6, amp: 12, vel: 5 }, d1: { a0: -18, ponta: -105, onda: -6, amp: 12, vel: 5 } },
+    pensando: { d2: { a0: -60, ponta: -150, onda: 0, amp: 3, vel: 1 } },
   };
-  // rosto por jeito
+  // rosto: olhos pequenos e sorriso, como na referência
   const ROSTO = {
-    normal:   { se: 'M 103 102 Q 121 95 139 100', sd: 'M 181 100 Q 199 95 217 102', boca: 'M 148 178 Q 160 189 172 178', olhar: null },
-    feliz:    { se: 'M 103 95 Q 121 86 139 93', sd: 'M 181 93 Q 199 86 217 95', boca: 'M 148 178 Q 160 189 172 178', olhar: null },
-    pensando: { se: 'M 103 93 Q 121 84 139 92', sd: 'M 181 104 Q 199 102 217 104', boca: 'M 154 183 Q 165 180 176 182', olhar: [7, -9] },
-    errou:    { se: 'M 103 104 Q 121 101 139 95', sd: 'M 181 95 Q 199 101 217 104', boca: 'M 151 183 Q 160 188 169 183', olhar: [0, 3] },
+    normal:   { boca: 'M 148 147 Q 160 157 172 147', olhar: null },
+    feliz:    { boca: 'M 148 147 Q 160 157 172 147', olhar: null },
+    pensando: { boca: 'M 153 151 Q 162 149 171 150', olhar: [3.5, -4] },
+    errou:    { boca: 'M 150 152 Q 160 147 170 152', olhar: [0, 2.5] },
   };
 
   class Polvo {
     constructor(svg, { jeito = 'normal', interativo = false } = {}) {
-      this.svg = svg; this.jeito = jeito; this.acessorio = 'nenhum'; this.hover = false; this.pulo = 0; this.piscar = 0;
-      this.proxPiscar = performance.now() + 1500 + Math.random() * 2500;
-      this.p = {}; for (const lado of ['tras', 'frente']) TENT[lado].forEach((t, i) => { this.p[lado + i] = { ...t }; });
+      this.svg = svg; this.jeito = jeito; this.roupa = 'beca'; this.hover = false; this.pulo = 0; this.piscar = 0;
+      this.proxPiscar = performance.now() + 1200 + Math.random() * 2500;
+      this.p = {}; BRACOS.forEach((b) => { this.p[b.n] = { ...b, amp: 7, vel: 1.2 }; });
       svg.classList.add('pv');
-      el('ellipse', { class: 'chao', cx: 160, cy: 318, rx: 92, ry: 10 }, svg);
+      this.chao = el('ellipse', { class: 'chao', cx: 160, cy: 288, rx: 110, ry: 9 }, svg);
       this.corpo = el('g', {}, svg);
-      const gt = el('g', {}, this.corpo), gf = el('g', {}, this.corpo);
-      this.tent = [];
-      TENT.tras.forEach((_, i) => this.tent.push({ k: 'tras' + i, path: el('path', { class: 'tras' }, gt), ventosas: [] }));
-      TENT.frente.forEach((_, i) => { const t = { k: 'frente' + i, path: el('path', { class: 'frente' }, gf), ventosas: [] };
-        for (let v = 0; v < 6; v++) t.ventosas.push(el('circle', { class: 'ventosa', r: 0 }, gf)); this.tent.push(t); });
-      // lápis (preso na ponta do tentáculo da esquerda)
-      this.lapis = el('g', { class: 'esconde' }, this.corpo);
-      el('rect', { class: 'lapis-corpo', x: -7, y: -58, width: 14, height: 60, rx: 2 }, this.lapis);
-      el('rect', { class: 'lapis-faixa', x: 2.5, y: -58, width: 4.5, height: 60 }, this.lapis);
-      el('rect', { class: 'lapis-metal', x: -7.5, y: -68, width: 15, height: 11, rx: 1.5 }, this.lapis);
-      el('rect', { class: 'lapis-borracha', x: -7, y: -78, width: 14, height: 11, rx: 4 }, this.lapis);
-      el('path', { class: 'lapis-madeira', d: 'M -7 2 L 7 2 L 0 20 Z' }, this.lapis);
-      el('path', { class: 'lapis-grafite', d: 'M -2.6 13.4 L 2.6 13.4 L 0 20 Z' }, this.lapis);
+      // braços: primeiro a parte de baixo (mais clara), depois o braço; de cima para baixo
+      el('ellipse', { class: 'braco', cx: 160, cy: 172, rx: 46, ry: 28 }, this.corpo);   // liga a cabeça aos braços
+      this.bracos = BRACOS.map((b) => ({ n: b.n, baixo: el('path', { class: 'baixo' }, this.corpo), braco: null }));
+      this.bracos.forEach((b) => { b.braco = el('path', { class: 'braco' }, this.corpo); });
+      // ordem de desenho: cada par (baixo, braço) em sequência, para os de baixo ficarem na frente
+      this.bracos.forEach((b) => { this.corpo.appendChild(b.baixo); this.corpo.appendChild(b.braco); });
+      // beca (fica por cima das bases dos braços)
+      this.beca = el('g', { class: 'roupa' }, this.corpo);
+      el('path', { class: 'beca', d: 'M 112 152 C 104 166 98 180 94 198 Q 127 212 160 210 Q 193 212 226 198 C 222 180 216 166 208 152 Q 160 168 112 152 Z' }, this.beca);
       // cabeça
-      const cab = 'M 62 170 C 58 90 104 34 160 34 C 216 34 262 90 258 170 C 255 207 222 222 160 222 C 98 222 65 207 62 170 Z';
-      const id = 'c' + Math.random().toString(36).slice(2, 8);
-      const clip = el('clipPath', { id }, el('defs', {}, svg)); el('path', { d: cab }, clip);
-      el('path', { class: 'cabeca', d: cab }, this.corpo);
-      const gs = el('g', { 'clip-path': `url(#${id})` }, this.corpo);
-      // sombra em meia-lua: a cabeça menos uma cópia dela deslocada para cima e para a esquerda
-      el('path', { class: 'sombra-cab', 'fill-rule': 'evenodd', d: 'M 20 0 H 340 V 340 H 20 Z ' + cab.replace(/(-?\d+(\.\d+)?) (-?\d+(\.\d+)?)/g, (m0, x, _a, y) => `${(+x - 16).toFixed(0)} ${(+y - 12).toFixed(0)}`) }, gs);
-      el('ellipse', { class: 'brilho', cx: 116, cy: 76, rx: 26, ry: 14, transform: 'rotate(-32 116 76)' }, this.corpo);
-      el('circle', { class: 'brilho', cx: 145, cy: 56, r: 6 }, this.corpo);
+      el('ellipse', { class: 'cabeca', cx: 160, cy: 108, rx: 68, ry: 70 }, this.corpo);
+      // gola e faixa da beca (na frente do pescoço)
+      this.gola = el('g', { class: 'roupa' }, this.corpo);
+      el('path', { class: 'beca', d: 'M 108 148 Q 160 174 212 148 L 210 160 Q 160 184 110 160 Z' }, this.gola);
+      el('path', { class: 'gola', d: 'M 142 162 L 160 180 L 178 162 Q 169 167 160 167 Q 151 167 142 162 Z' }, this.gola);
+      el('path', { class: 'faixa', d: 'M 127 157 Q 136 163 145 166 L 139 208 L 132 202 L 124 207 Z' }, this.gola);
+      el('path', { class: 'faixa', d: 'M 193 157 Q 184 163 175 166 L 181 208 L 188 202 L 196 207 Z' }, this.gola);
+      el('path', { class: 'faixa-dobra', d: 'M 127 157 Q 136 163 145 166 L 144 172 Q 134 168 126 162 Z M 193 157 Q 184 163 175 166 L 176 172 Q 186 168 194 162 Z' }, this.gola);
       // rosto
-      this.boch = [el('ellipse', { class: 'bochecha', cx: 98, cy: 174, rx: 15, ry: 9 }, this.corpo), el('ellipse', { class: 'bochecha', cx: 222, cy: 174, rx: 15, ry: 9 }, this.corpo)];
-      this.olhos = [[124, 140], [196, 140]].map(([cx, cy]) => {
+      this.olhos = [[143, 126], [177, 126]].map(([cx, cy]) => {
         const g = el('g', {}, this.corpo); const gi = el('g', {}, g);
-        el('ellipse', { class: 'branco', cx, cy, rx: 25, ry: 28 }, gi);
-        const pup = el('g', {}, gi); el('circle', { class: 'pupila', cx, cy, r: 13.5 }, pup);
-        el('circle', { class: 'branco', cx: cx - 4.5, cy: cy - 5, r: 4.8 }, pup); el('circle', { class: 'branco', cx: cx + 4.5, cy: cy + 4.5, r: 2 }, pup);
-        const feliz = el('path', { class: 'traco esconde', d: `M ${cx - 16} ${cy + 6} Q ${cx} ${cy - 14} ${cx + 16} ${cy + 6}` }, g);
-        return { cx, cy, gi, pup, feliz, ox: 0, oy: 0 };
+        el('ellipse', { class: 'olho', cx, cy, rx: 6.6, ry: 8.4 }, gi);
+        el('circle', { class: 'reflexo', cx: cx + 2, cy: cy - 3.2, r: 2.3 }, gi);
+        const feliz = el('path', { class: 'traco esconde', d: `M ${cx - 7} ${cy + 3} Q ${cx} ${cy - 7} ${cx + 7} ${cy + 3}` }, g);
+        return { cx, cy, gi, feliz, ox: 0, oy: 0 };
       });
-      this.oculos = el('g', { class: 'oculos esconde' }, this.corpo);
-      el('circle', { cx: 124, cy: 140, r: 32 }, this.oculos); el('circle', { cx: 196, cy: 140, r: 32 }, this.oculos);
-      el('path', { d: 'M 155 136 Q 160 130 165 136', fill: 'none' }, this.oculos);
-      this.so = el('path', { class: 'traco' }, this.corpo); this.sd = el('path', { class: 'traco' }, this.corpo);
-      this.boca = el('path', { class: 'traco boca' }, this.corpo);
+      this.boca = el('path', { class: 'traco' }, this.corpo);
       this.bocaA = el('g', { class: 'esconde' }, this.corpo);
-      el('path', { class: 'boca-aberta', d: 'M 143 174 Q 160 171 177 174 Q 175 199 160 199 Q 145 199 143 174 Z' }, this.bocaA);
-      el('path', { class: 'lingua', d: 'M 151 192 Q 160 185 169 192 Q 166 198 160 198 Q 154 198 151 192 Z' }, this.bocaA);
+      el('path', { class: 'boca-aberta', d: 'M 147 145 Q 160 143 173 145 Q 171 162 160 162 Q 149 162 147 145 Z' }, this.bocaA);
+      el('path', { class: 'lingua', d: 'M 153 157 Q 160 151 167 157 Q 165 161.5 160 161.5 Q 155 161.5 153 157 Z' }, this.bocaA);
+      this.gota = el('path', { class: 'gota esconde', d: 'M 212 92 Q 220 104 220 110 A 8 8 0 0 1 204 110 Q 204 104 212 92 Z' }, this.corpo);
+      // capelo
+      this.capelo = el('g', { class: 'roupa' }, this.corpo);
+      el('path', { class: 'capelo-base', d: 'M 120 60 Q 160 40 200 60 L 198 78 Q 160 62 122 78 Z' }, this.capelo);
+      el('path', { class: 'capelo-borda', d: 'M 88 50 L 160 24 L 232 50 L 160 78 Z', transform: 'translate(0 5)' }, this.capelo);
+      el('path', { class: 'capelo-topo', d: 'M 88 50 L 160 24 L 232 50 L 160 78 Z' }, this.capelo);
+      el('path', { class: 'capelo-luz', d: 'M 88 50 L 160 24 L 196 37 L 124 63 Z' }, this.capelo);
+      el('circle', { class: 'botao', cx: 160, cy: 51, r: 4.2 }, this.capelo);
+      el('path', { class: 'cordao', d: 'M 160 51 Q 196 50 224 54' }, this.capelo);
+      this.pendulo = el('g', {}, this.capelo);
+      el('path', { class: 'cordao', d: 'M 224 54 L 224 84' }, this.pendulo);
+      el('path', { class: 'borla', d: 'M 219.5 82 L 228.5 82 L 231 102 Q 224 106 217 102 Z' }, this.pendulo);
+      el('rect', { class: 'borla', x: 218.5, y: 80, width: 11, height: 5, rx: 2 }, this.pendulo);
       this.mudaJeito(jeito);
       if (interativo) {
         svg.addEventListener('pointerenter', () => { this.hover = true; });
@@ -206,65 +200,65 @@
       Polvo.todos.push(this);
     }
     mudaJeito(j) {
-      this.jeito = j; const r = ROSTO[j];
-      this.so.style.d = `path("${r.se}")`; this.sd.style.d = `path("${r.sd}")`; this.boca.style.d = `path("${r.boca}")`;
+      this.jeito = j; const r = ROSTO[j]; this.boca.style.d = `path("${r.boca}")`;
       const feliz = j === 'feliz';
       this.olhos.forEach((o) => { o.gi.classList.toggle('esconde', feliz); o.feliz.classList.toggle('esconde', !feliz); });
       this.boca.classList.toggle('esconde', feliz); this.bocaA.classList.toggle('esconde', !feliz);
-      this.boch.forEach((b) => { b.style.opacity = feliz ? .65 : ''; });
+      this.gota.classList.toggle('esconde', j !== 'errou');
       if (feliz) this.pula();
     }
-    mudaAcessorio(a) { this.acessorio = a; this.oculos.classList.toggle('esconde', a !== 'oculos'); this.lapis.classList.toggle('esconde', a !== 'lapis'); }
+    mudaRoupa(r) { this.roupa = r; this.beca.classList.toggle('esconde', r !== 'beca'); this.gola.classList.toggle('esconde', r !== 'beca'); this.capelo.classList.toggle('esconde', r === 'nenhuma'); }
     pula() { this.pulo = performance.now(); }
-    alvo(k) {
-      const base = TENT[k.startsWith('tras') ? 'tras' : 'frente'][+k.slice(-1)], n = base.n;
-      let alvo = { ...base };
-      if (this.acessorio === 'lapis' && n === 'f1' && this.jeito !== 'feliz') Object.assign(alvo, POSES.lapis.f1);
-      if (POSES[this.jeito] && POSES[this.jeito][n]) Object.assign(alvo, POSES[this.jeito][n]);
-      if (this.hover && n === 'f4' && this.jeito !== 'pensando') Object.assign(alvo, POSES.aceno.f4);
-      return alvo;
+    alvo(b) {
+      const a = { ...BRACOS.find((x) => x.n === b), amp: 7, vel: 1.2 };
+      if (POSES[this.jeito] && POSES[this.jeito][b]) Object.assign(a, POSES[this.jeito][b]);
+      if (this.hover && b === 'd1' && this.jeito !== 'feliz') Object.assign(a, POSES.aceno.d1);
+      return a;
     }
     quadro(agora) {
       const t = agora / 1000;
-      // pulo e balanço do corpo
-      let dy = calmo ? 0 : Math.sin(t * 1.7) * 3.5, esc = 1;
-      if (this.pulo) { const k = (agora - this.pulo) / 520; if (k >= 1) this.pulo = 0; else { dy -= Math.sin(Math.PI * k) * 26; esc = 1 + Math.sin(Math.PI * k) * .03; } }
-      const incl = this.jeito === 'errou' ? -4 : this.jeito === 'pensando' ? 3 : 0;
+      let dy = calmo ? 0 : Math.sin(t * 1.6) * 3.5, esc = 1;
+      if (this.pulo) { const k = (agora - this.pulo) / 520; if (k >= 1) this.pulo = 0; else { dy -= Math.sin(Math.PI * k) * 24; esc = 1 + Math.sin(Math.PI * k) * .03; } }
+      const incl = this.jeito === 'errou' ? -3 : this.jeito === 'pensando' ? 4 : 0;
       this.inc = (this.inc || 0) + (incl - (this.inc || 0)) * .08;
-      this.corpo.setAttribute('transform', `translate(0 ${dy.toFixed(2)}) rotate(${this.inc.toFixed(2)} 160 200) translate(160 200) scale(${esc.toFixed(3)}) translate(-160 -200)`);
-      const s = 1 + dy / 260; this.svg.querySelector('.chao').setAttribute('rx', (92 * s).toFixed(1));
-      // tentáculos
-      for (const tt of this.tent) {
-        const p = this.p[tt.k], a = this.alvo(tt.k);
-        for (const c of ['a0', 'curl', 'amp', 'w']) p[c] += (a[c] - p[c]) * .09;
-        const N = 40, ds = p.L / N, amp = calmo ? 0 : p.amp, pts = []; let x = p.x, y = p.y;
-        for (let i = 0; i <= N; i++) { const u = i / N, ang = (p.a0 + p.curl * Math.pow(u, 2.1) + amp * Math.sin(t * p.w + p.ph + u * 2.6) * u) * Math.PI / 180;
-          pts.push({ x, y, ang, u }); x += Math.cos(ang) * ds; y += Math.sin(ang) * ds; }
-        const larg = (u) => p.w0 * (1 - .78 * Math.pow(u, .85)) / 2;
-        const E = [], D = [];
-        for (const q of pts) { const w = larg(q.u), nx = -Math.sin(q.ang), ny = Math.cos(q.ang); E.push([q.x + nx * w, q.y + ny * w]); D.push([q.x - nx * w, q.y - ny * w]); }
-        const f = (v) => v[0].toFixed(1) + ' ' + v[1].toFixed(1), wt = larg(1);
-        tt.path.setAttribute('d', 'M ' + E.map(f).join(' L ') + ` A ${wt.toFixed(1)} ${wt.toFixed(1)} 0 0 0 ` + f(D[N]) + ' L ' + D.reverse().map(f).join(' L ') + ' Z');
-        if (tt.ventosas.length) {
-          const lado = p.curl > 0 ? 1 : -1;
-          tt.ventosas.forEach((c, i) => { const q = pts[Math.round(N * (.42 + i * .09))], w = larg(q.u), nx = -Math.sin(q.ang), ny = Math.cos(q.ang);
-            c.setAttribute('cx', (q.x + nx * w * .48 * lado).toFixed(1)); c.setAttribute('cy', (q.y + ny * w * .48 * lado).toFixed(1)); c.setAttribute('r', (w * .36).toFixed(1)); });
+      this.corpo.setAttribute('transform', `translate(0 ${dy.toFixed(2)}) rotate(${this.inc.toFixed(2)} 160 170) translate(160 170) scale(${esc.toFixed(3)}) translate(-160 -170)`);
+      this.chao.setAttribute('rx', (110 * (1 + dy / 240)).toFixed(1));
+      // braços
+      for (const bb of this.bracos) {
+        const p = this.p[bb.n], a = this.alvo(bb.n);
+        for (const c of ['a0', 'onda', 'ponta', 'amp', 'vel']) p[c] += (a[c] - p[c]) * .08;
+        const N = 44, ds = p.L / N, amp = calmo ? 0 : p.amp, pts = []; let x = p.x, y = p.y;
+        for (let i = 0; i <= N; i++) {
+          const u = i / N;
+          const ang = (p.a0 + - p.onda * Math.sin(u * Math.PI) + p.ponta * Math.pow(u, 2.4) + amp * Math.sin(t * p.vel + p.ph + u * 3) * u) * Math.PI / 180;
+          pts.push({ x, y, ang, u }); x += Math.cos(ang) * ds; y += Math.sin(ang) * ds;
         }
-        if (tt.k === 'frente0') { const q = pts[N]; this.lapis.setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${(q.ang * 180 / Math.PI + 90 + 25).toFixed(1)}) translate(0 -6)`); }
+        const contorno = (larg, dx, dy2) => {
+          const E = [], D = [];
+          for (const q of pts) { const w = larg(q.u), nx = -Math.sin(q.ang), ny = Math.cos(q.ang); E.push([q.x + nx * w + dx, q.y + ny * w + dy2]); D.push([q.x - nx * w + dx, q.y - ny * w + dy2]); }
+          const f = (v) => v[0].toFixed(1) + ' ' + v[1].toFixed(1), wt = larg(1);
+          return 'M ' + E.map(f).join(' L ') + ` A ${wt.toFixed(1)} ${wt.toFixed(1)} 0 0 0 ` + f(D[N]) + ' L ' + D.reverse().map(f).join(' L ') + ' Z';
+        };
+        const larg = (u) => p.w0 * (1 - .64 * Math.pow(u, .9)) / 2;
+        bb.braco.setAttribute('d', contorno(larg, 0, 0));
+        bb.baixo.setAttribute('d', contorno((u) => larg(u) * 1.02 + .5, 0, 5.5));
       }
+      // borla balança com o corpo
+      const bal = calmo ? 0 : Math.sin(t * 1.6 - .6) * 7 + (this.pulo ? Math.sin((agora - this.pulo) / 80) * 10 : 0);
+      this.pendulo.setAttribute('transform', `rotate(${bal.toFixed(2)} 224 54)`);
+      this.capelo.setAttribute('transform', 'rotate(-7 160 52) translate(160 52) scale(.92) translate(-160 -52)');
       // piscar
       if (!calmo && agora > this.proxPiscar) { this.piscar = agora; this.proxPiscar = agora + 2200 + Math.random() * 3200 + (Math.random() < .2 ? -1900 : 0); }
-      let ab = 1; if (this.piscar) { const k = (agora - this.piscar) / 150; if (k >= 1) this.piscar = 0; else ab = Math.max(.08, Math.abs(1 - 2 * k)); }
+      let ab = 1; if (this.piscar) { const k = (agora - this.piscar) / 150; if (k >= 1) this.piscar = 0; else ab = Math.max(.1, Math.abs(1 - 2 * k)); }
       // olhar
       const r = ROSTO[this.jeito]; const m = this.svg.getScreenCTM();
       for (const o of this.olhos) {
         let tx = 0, ty = 0;
         if (r.olhar) [tx, ty] = r.olhar;
         else if (mouse && m) { const px = m.a * o.cx + m.c * o.cy + m.e, py = m.b * o.cx + m.d * o.cy + m.f, vx = mouse.x - px, vy = mouse.y - py, d = Math.hypot(vx, vy) || 1, k = Math.min(1, d / 260);
-          tx = vx / d * 9 * k; ty = vy / d * 10 * k; }
+          tx = vx / d * 3.6 * k; ty = vy / d * 3.2 * k; }
         o.ox += (tx - o.ox) * .16; o.oy += (ty - o.oy) * .16;
-        o.pup.setAttribute('transform', `translate(${o.ox.toFixed(2)} ${o.oy.toFixed(2)})`);
-        o.gi.setAttribute('transform', `translate(0 ${o.cy}) scale(1 ${ab.toFixed(3)}) translate(0 ${-o.cy})`);
+        o.gi.setAttribute('transform', `translate(${o.ox.toFixed(2)} ${(o.cy + o.oy).toFixed(2)}) scale(1 ${ab.toFixed(3)}) translate(0 ${-o.cy})`);
       }
     }
   }
@@ -277,12 +271,10 @@
   setInterval(() => { Polvo.todos.forEach((p) => { if (p !== grande && p.jeito === 'feliz') p.pula(); }); }, 3200);
 
   // controles
-  const estado = { cor: 'Português', jeito: 'Normal', acessorio: 'Nenhum', fundo: 'Claro' }; window.estadoMascote = estado;
+  const estado = { cor: 'Coral (como a referência)', jeito: 'Normal', acessorio: 'Beca e chapéu', fundo: 'Claro' }; window.estadoMascote = estado;
   const raiz = document.documentElement.style;
   const pinta = ([id, nome, c]) => {
-    raiz.setProperty('--p', c); raiz.setProperty('--p-esc', mix(c, '#000000', .2)); raiz.setProperty('--p-fundo', mix(c, '#000000', .34));
-    raiz.setProperty('--p-ventosa', mix(c, '#ffffff', id === 'marca' ? .4 : .6)); raiz.setProperty('--p-veu', VEU[id]);
-    raiz.setProperty('--p-bochecha', id === 'qui' || id === 'ing' ? '#FFB3C4' : '#FF7A93');
+    raiz.setProperty('--p', c); raiz.setProperty('--p-cla', mix(c, '#ffffff', id === 'marca' ? .3 : .42)); raiz.setProperty('--p-veu', VEU[id]);
     document.getElementById('cor-nome').textContent = nome; estado.cor = nome;
   };
   const cores = document.getElementById('cores');
@@ -295,7 +287,7 @@
     itens.forEach(([valor, nome], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = nome;
       b.addEventListener('click', () => { marca(c, b); estado[chave] = nome; faz(valor); }); c.appendChild(b); if (i === 0) marca(c, b); }); };
   grupo('jeitos', [['normal', 'Normal'], ['feliz', 'Acertou'], ['pensando', 'Pensando'], ['errou', 'Errou']], 'jeito', (v) => grande.mudaJeito(v));
-  grupo('acessorios', [['nenhum', 'Nenhum'], ['oculos', 'Óculos'], ['lapis', 'Lápis']], 'acessorio', (v) => grande.mudaAcessorio(v));
+  grupo('acessorios', [['beca', 'Beca e chapéu'], ['chapeu', 'Só o chapéu'], ['nenhuma', 'Sem roupa']], 'acessorio', (v) => grande.mudaRoupa(v));
   grupo('fundos', [['claro', 'Claro'], ['escuro', 'Escuro']], 'fundo', (v) => document.body.classList.toggle('escuro', v === 'escuro'));
 </script>
 </body>
