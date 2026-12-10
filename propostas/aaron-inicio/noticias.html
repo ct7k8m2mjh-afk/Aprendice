@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Início: notícias dos estudos e continue de onde parou</title>
+<style>
+  /* VOICE: notícia de estudo, séria e rápida de ler, no tom do ingresso do Início.
+     IDEA: uma vitrine de manchetes com foto, como a capa de um portal, que o aluno arrasta para o lado.
+     PICTURE: a foto real da notícia ocupa a caixa inteira; o texto fica sobre um sombreado escuro à esquerda.
+     COLOUR and TYPE: tinta, creme e lima do ingresso; Inter Tight nos títulos, Familjen Grotesk no texto.
+     LAYOUT: caixa de notícias do tamanho do ingresso, pontinhos embaixo, a caixa menor de continuar e o ingresso. */
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url('fontes/inter-tight-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url('fontes/inter-tight-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; font-display: swap; src: url('fontes/familjen-grotesk-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; font-display: swap; src: url('fontes/familjen-grotesk-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Caveat'; font-weight: 400 700; font-display: swap; src: url('fontes/caveat-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+
+  :root { --fundo: #F1ECE2; --cartao: #FCFAF5; --linha: #E4DDD0; --trilho: #ECE6DA; --texto: #2B2722; --suave: #6A6358; --aba: #E6DFD2; --aba-txt: #4A443C;
+    --tinta: #2B2722; --creme: #FCFAF5; --lima: #B6D312; --claro: #CFC8BC; --bio: #138404; --bio-f: #E3FCE0;
+    --titulo: 'Inter Tight', system-ui, sans-serif; --fonte: 'Familjen Grotesk', system-ui, sans-serif; --mola: cubic-bezier(.34, 1.4, .64, 1); }
+  body.escuro { --fundo: #171512; --cartao: #23201C; --linha: #36312A; --trilho: #34302A; --texto: #EDE7DC; --suave: #B5AC9E; --aba: #26231F; --aba-txt: #B9B1A4; --bio: #51A948; --bio-f: #173613; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.45 var(--fonte); transition: background .3s, color .3s; overflow-x: clip; }
+  main { max-width: 1220px; margin: 0 auto; padding: 30px 32px 60px; }
+  .cab h1 { font: 800 30px/1.15 var(--titulo); letter-spacing: -.03em; margin: 0 0 4px; }
+  .cab p { margin: 0 0 18px; color: var(--suave); max-width: 780px; }
+  .controles { display: flex; gap: 10px 14px; flex-wrap: wrap; align-items: center; margin-bottom: 24px; }
+  .controles > span { font-size: 14px; color: var(--suave); }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; border: 1px solid var(--linha); background: var(--cartao); }
+  .seg button { border: 0; background: none; color: var(--suave); font: 600 14px/1 var(--fonte); padding: 9px 14px; border-radius: 99px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--texto); color: var(--fundo); }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--lima); outline-offset: 2px; }
+
+  .tela { display: flex; flex-direction: column; gap: 22px; }
+
+  /* ===== caixa de notícias ===== */
+  .not-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+  .not-cab h2 { margin: 0; font: 800 22px/1.2 var(--titulo); letter-spacing: -.02em; }
+  .not-cab small { color: var(--suave); font-size: 13.5px; }
+  .vitrine { position: relative; border-radius: 24px; overflow: hidden; background: var(--tinta); filter: drop-shadow(0 18px 28px rgba(43, 39, 34, .18)); }
+  .trilho-n { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+  .trilho-n::-webkit-scrollbar { display: none; }
+  .trilho-n.arrasta { cursor: grabbing; scroll-snap-type: none; }
+  .trilho-n.arrasta a { pointer-events: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; position: relative; height: 340px; display: block; color: var(--creme); text-decoration: none; overflow: hidden; }
+  .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform .8s cubic-bezier(.22, 1, .36, 1); user-select: none; -webkit-user-drag: none; }
+  .slide:hover img { transform: scale(1.06); }
+  /* sombreado: escurece a esquerda e o pé, onde fica o texto */
+  .slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23, 21, 18, .92) 0%, rgba(23, 21, 18, .78) 34%, rgba(23, 21, 18, .25) 68%, rgba(23, 21, 18, 0) 100%), linear-gradient(0deg, rgba(23, 21, 18, .6) 0%, rgba(23, 21, 18, 0) 45%); }
+  .texto-n { position: absolute; z-index: 1; left: 40px; bottom: 34px; right: 40%; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .chip { font: 700 12px/1 var(--fonte); letter-spacing: .12em; text-transform: uppercase; color: var(--lima); }
+  .texto-n h3 { margin: 0; font: 800 34px/1.06 var(--titulo); letter-spacing: -.03em; text-wrap: balance; }
+  .texto-n p { margin: 0; font-size: 16px; line-height: 1.4; color: #E4DED3; max-width: 52ch; }
+  .mais { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 10px 16px; border-radius: 99px; background: var(--lima); color: #2B2722; font: 700 14.5px/1 var(--fonte); transition: transform .25s var(--mola); }
+  .mais svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .slide:hover .mais { transform: translateX(4px); }
+  .fonte-n { font-size: 12.5px; color: #CFC8BC; }
+  .credito { position: absolute; z-index: 1; right: 16px; top: 12px; font-size: 11.5px; color: rgba(252, 250, 245, .8); text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
+  .seta-n { position: absolute; z-index: 2; top: 50%; translate: 0 -50%; width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
+    background: rgba(252, 250, 245, .94); color: #2B2722; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); transition: transform .2s var(--mola), opacity .2s; }
+  .seta-n:hover { transform: scale(1.08); }
+  .seta-n svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .setas { position: absolute; z-index: 2; right: 22px; bottom: 22px; display: flex; gap: 10px; }
+  .seta-n { position: static; translate: none; }
+  .seta-n[disabled] { opacity: .35; cursor: default; transform: none; }
+  .pontos { display: flex; justify-content: center; gap: 4px; margin-top: 12px; }
+  .pontos button { width: 28px; height: 28px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .pontos i { display: block; width: 9px; height: 9px; border-radius: 99px; background: var(--claro); transition: width .35s var(--mola), background .25s; }
+  body.escuro .pontos i { background: #4A443C; }
+  .pontos button[aria-current="true"] i { width: 26px; background: var(--texto); }
+  .pontos button:hover i { background: var(--suave); }
+  .pontos button[aria-current="true"]:hover i { background: var(--texto); }
+
+  /* ===== continue de onde parou ===== */
+  .cont { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 16px 20px; border-radius: 20px; background: var(--cartao); border: 1px solid var(--linha); }
+  .cont .arte { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: var(--bio-f); }
+  .cont .arte img { width: 50px; height: 50px; object-fit: contain; }
+  .cont .arte.sim { background: var(--tinta); color: var(--lima); }
+  body.escuro .cont .arte.sim { background: #36312A; }
+  .cont .arte svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cont small { display: block; font-size: 13px; color: var(--suave); }
+  .cont small b { color: var(--bio); font-weight: 700; }
+  .cont strong { display: block; font: 700 18px/1.25 var(--titulo); letter-spacing: -.01em; margin: 2px 0 8px; }
+  .barra { display: flex; align-items: center; gap: 6px 10px; font-size: 13px; color: var(--suave); white-space: nowrap; }
+  .barra span { flex: 0 1 280px; height: 8px; border-radius: 99px; background: var(--trilho); overflow: hidden; }
+  .barra span i { display: block; height: 100%; border-radius: 99px; background: var(--bio); }
+  .cont.simulado .barra span i { background: var(--texto); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 14px; min-height: 48px; padding: 0 20px; background: var(--texto); color: var(--fundo); font: 700 15px/1 var(--fonte); cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--mola); }
+  .btn:hover svg { transform: translateX(4px); }
+
+  /* ===== ingresso como está no site (referência de tamanho e lugar) ===== */
+  .abas { display: flex; align-items: flex-end; gap: 16px; height: 52px; }
+  .aba-on { position: relative; height: 52px; display: grid; place-items: center; padding: 0 22px; border-radius: 16px 16px 0 0; background: var(--tinta); color: var(--creme); font: 700 15px var(--fonte); }
+  .aba-on::after { content: ''; position: absolute; right: -14px; bottom: 0; width: 14px; height: 14px; background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--tinta) 14px); }
+  .aba-mais { width: 46px; height: 44px; display: grid; place-items: center; border-radius: 14px 14px 0 0; background: var(--aba); color: var(--aba-txt); font-size: 20px; }
+  .ingresso { display: grid; grid-template-columns: minmax(0, 1fr) 250px; filter: drop-shadow(0 18px 28px rgba(43, 39, 34, .18)); }
+  .ing-a { background: var(--tinta); color: var(--creme); padding: 34px 38px; border-radius: 0 0 0 24px; }
+  .ing-b { position: relative; background: var(--lima); color: #2B2722; border-radius: 0 24px 24px 0; padding: 28px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    -webkit-mask: radial-gradient(circle at 0 0, transparent 15px, #000 15.5px) top left / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 15px, #000 15.5px) bottom left / 100% 51% no-repeat;
+    mask: radial-gradient(circle at 0 0, transparent 15px, #000 15.5px) top left / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 15px, #000 15.5px) bottom left / 100% 51% no-repeat; }
+  .ing-b::before { content: ''; position: absolute; left: 0; top: 22px; bottom: 22px; border-left: 2.5px dashed rgba(43, 39, 34, .55); }
+  .olho { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--lima); }
+  .ing-a h3 { margin: 10px 0 6px; font: 800 62px/1 var(--titulo); letter-spacing: -.035em; }
+  .chamada { font: 700 46px/1 'Caveat', cursive; color: var(--lima); margin: 4px 0 10px; }
+  .anos { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 16px; background: rgba(255, 255, 255, .07); }
+  .anos span { padding: 12px 18px; font: 800 18px/1 var(--titulo); }
+  .k { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+  .ing-b b { display: block; font: 800 30px/1 var(--titulo); margin: 10px 0 14px; }
+  .ing-b em { font-style: normal; font-size: 12.5px; font-weight: 700; border: 1.5px solid rgba(43, 39, 34, .4); border-radius: 99px; padding: 4px 12px; }
+
+  .nota { margin: 26px 0 0; font-size: 13px; color: var(--suave); }
+
+  /* coluna estreita (celular) */
+  @media (max-width: 700px) {
+    main { padding: 18px 16px 40px; }
+    .slide { height: 420px; }
+    .slide::after { background: linear-gradient(0deg, rgba(23, 21, 18, .95) 0%, rgba(23, 21, 18, .8) 45%, rgba(23, 21, 18, .1) 80%); }
+    .texto-n { left: 20px; right: 20px; bottom: 44px; }
+    .texto-n h3 { font-size: 26px; }
+    .texto-n p { font-size: 15px; }
+    .setas { display: none; }   /* no celular, arrastar com o dedo */
+    .not-cab { flex-direction: column; gap: 2px; }
+    .barra { flex-wrap: wrap; } .barra span { flex: 1 1 100%; }
+    .credito { right: 12px; bottom: 10px; }
+    .cont { grid-template-columns: 52px minmax(0, 1fr); gap: 12px 14px; padding: 14px; }
+    .cont .arte { width: 52px; height: 52px; } .cont .arte img { width: 40px; height: 40px; }
+    .cont .btn { grid-column: 1 / -1; justify-content: center; }
+    .ingresso { grid-template-columns: 1fr; }
+    .ing-a { padding: 22px 20px; border-radius: 0 20px 0 0; } .ing-a h3 { font-size: 38px; } .chamada { font-size: 34px; }
+    .anos span { padding: 11px 14px; font-size: 16px; }
+    .ing-b { border-radius: 0 0 20px 20px; -webkit-mask: none; mask: none; } .ing-b::before { display: none; }
+  }
+  .embutido .cab h1, .embutido .cab p { display: none; } .embutido main { padding-top: 18px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } .trilho-n { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<script>if (window.self !== window.top) document.documentElement.classList.add('embutido');</script>
+<main>
+  <div class="cab">
+    <h1>Início: notícias dos estudos e “continue de onde parou”</h1>
+    <p>Arraste a caixa de notícias para o lado (ou use a seta e os pontinhos). Clicar numa notícia abre a matéria no site de origem. Embaixo, a caixa menor para voltar ao que o aluno estava fazendo.</p>
+  </div>
+  <div class="controles">
+    <span>Ordem:</span><div class="seg" id="ordem"><button type="button" data-o="noticias" aria-pressed="true">Notícias em cima</button><button type="button" data-o="prova" aria-pressed="false">Cartão da prova em cima</button></div>
+    <span>Continuar:</span><div class="seg" id="ultimo"><button type="button" data-u="materia" aria-pressed="true">Matéria</button><button type="button" data-u="simulado" aria-pressed="false">Simulado</button></div>
+    <span>Tema:</span><div class="seg" id="tema"><button type="button" data-t="claro" aria-pressed="true">Claro</button><button type="button" data-t="escuro" aria-pressed="false">Escuro</button></div>
+  </div>
+
+  <div class="tela" id="tela">
+    <section id="b-noticias" aria-roledescription="carrossel" aria-label="Notícias dos estudos">
+      <div class="not-cab"><h2>Notícias dos estudos</h2><small id="atualizado">atualizado em 10 dez 2026</small></div>
+      <div class="vitrine">
+        <div class="trilho-n" id="trilho" tabindex="0" aria-live="polite"></div>
+        <div class="setas"><button class="seta-n esq" id="ant" type="button" aria-label="Notícia anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="seta-n dir" id="prox" type="button" aria-label="Próxima notícia"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      </div>
+      <div class="pontos" id="pontos" role="group" aria-label="Escolher notícia"></div>
+    </section>
+
+    <section id="b-continuar" aria-label="Continue de onde parou"></section>
+
+    <section id="b-prova" aria-label="Sua prova">
+      <div class="abas"><span class="aba-on">Unesp</span><span class="aba-mais">+</span></div>
+      <div class="ingresso">
+        <div class="ing-a"><span class="olho">Sua prova</span><h3>Unesp</h3><div class="chamada">Faça um simulado</div>
+          <div class="anos"><span>2026</span><span>2025</span><span>2024</span><span>2023</span><span>2022</span><span>2021</span><span>2020</span></div></div>
+        <div class="ing-b"><span class="k">Data da prova</span><b>a definir</b><em>Informar a data</em></div>
+      </div>
+    </section>
+  </div>
+  <p class="nota">Notícias reais de 10/12/2026, com link para a matéria original. No site, a lista se atualiza sozinha a partir das fontes. O “continuar” usa dados de exemplo.</p>
+</main>
+
+<script>
+{
+  const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+  // notícias reais, conferidas em 10/12/2026; cada uma abre a matéria no site de origem
+  const NOT = [
+    { chip: 'ENEM · Redação', tit: 'Mudanças na redação do Enem só a partir de 2028',
+      txt: 'O tema de 2026 foi a valorização do SUS como direito universal. O MEC diz que discute mudanças na redação, que só valem a partir de 2028.',
+      fonte: 'Agência Brasil · nov 2026', url: 'https://agenciabrasil.ebc.com.br/educacao/noticia/2026-11/enem-2026-mec-garante-seguranca-da-prova-e-mantem-regras-da-redacao', foto: 'img/noticias/n1.jpg', credito: '' },
+    { chip: 'ENEM 2026 · Resultado', tit: 'A nota do Enem 2026 sai em 18 de janeiro',
+      txt: 'O Inep já divulgou o gabarito oficial. O resultado individual fica na Página do Participante a partir de 18 de janeiro de 2027.',
+      fonte: 'Agência Brasil · nov 2026', url: 'https://agenciabrasil.ebc.com.br/educacao/noticia/2026-11/gabarito-do-enem-sai-na-quarta-feira-e-resultado-em-18-de-janeiro', foto: 'img/noticias/n2.jpg', credito: '' },
+    { chip: 'ENEM 2026 · Reaplicação', tit: 'Reaplicação do Enem é em 15 e 16 de dezembro',
+      txt: 'É para quem teve a prova prejudicada por falta de energia ou pelo clima. O Inep já divulgou os locais no Cartão de Confirmação.',
+      fonte: 'Agência Brasil · dez 2026', url: 'https://agenciabrasil.ebc.com.br/radioagencia-nacional/educacao/audio/2026-12/reaplicacao-do-enem-2026-inep-divulga-locais-de-prova', foto: 'img/noticias/n3.jpg', credito: '' },
+    { chip: 'Sisu 2027', tit: 'Sisu 2027 vai usar as notas do Enem de 2024, 2025 e 2026',
+      txt: 'Vale a edição com a melhor média para o curso. As faculdades têm até 11 de dezembro para aderir; a data das inscrições ainda não saiu.',
+      fonte: 'Jornal do Brasil · 8 dez 2026', url: 'https://www.jb.com.br/editorias/2026/12/08/sisu-2027-inscricoes-nota-enem-2026.html', foto: 'img/noticias/n4.jpg', credito: '' },
+    { chip: 'Unesp 2027 · 2ª fase', tit: '2ª fase da Unesp é neste domingo e segunda',
+      txt: 'Provas em 13 e 14 de dezembro, com 36 questões discursivas e a redação. O resultado da 1ª fase saiu em 7 de dezembro.',
+      fonte: 'CNN Brasil · dez 2026', url: 'https://www.cnnbrasil.com.br/educacao/unesp-prova-tem-1-905-pedidos-de-acessibilidade-confira-proxima-fase/', foto: 'img/noticias/n5.jpg', credito: '' },
+  ];
+  const trilho = document.getElementById('trilho'), pontos = document.getElementById('pontos'), ant = document.getElementById('ant'), prox = document.getElementById('prox');
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  trilho.innerHTML = NOT.map((n, i) => `<a class="slide" href="${esc(n.url)}" target="_blank" rel="noopener" aria-roledescription="notícia" aria-label="${i + 1} de ${NOT.length}: ${esc(n.tit)}" ${i ? 'tabindex="-1"' : ''}>
+      <img src="${esc(n.foto)}" alt="" draggable="false">
+      <span class="texto-n"><span class="chip">${esc(n.chip)}</span><h3>${esc(n.tit)}</h3><p>${esc(n.txt)}</p>
+        <span class="mais">Clique para saber mais ${SETA}</span><span class="fonte-n">${esc(n.fonte)}</span></span>
+      ${n.credito ? `<span class="credito">Foto: ${esc(n.credito)}</span>` : ''}</a>`).join('');
+  pontos.innerHTML = NOT.map((n, i) => `<button type="button" aria-label="Notícia ${i + 1}: ${esc(n.tit)}"><i></i></button>`).join('');
+  const slides = [...trilho.children], botoes = [...pontos.children];
+
+  let atual = 0;
+  const vai = (i, suave = true) => { i = Math.max(0, Math.min(NOT.length - 1, i)); trilho.scrollTo({ left: i * trilho.clientWidth, behavior: suave && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' }); };
+  const marca = () => {
+    const i = Math.round(trilho.scrollLeft / trilho.clientWidth);
+    if (i === atual && botoes[i].getAttribute('aria-current')) return;
+    atual = i;
+    botoes.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+    slides.forEach((s, k) => s.tabIndex = k === i ? 0 : -1);
+    ant.disabled = i === 0; prox.disabled = i === NOT.length - 1;
+  };
+  trilho.addEventListener('scroll', () => requestAnimationFrame(marca), { passive: true });
+  ant.addEventListener('click', () => vai(atual - 1));
+  prox.addEventListener('click', () => vai(atual + 1));
+  botoes.forEach((b, k) => b.addEventListener('click', () => vai(k)));
+  trilho.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); vai(atual + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); vai(atual - 1); } });
+  addEventListener('resize', () => vai(atual, false));
+
+  // arrastar com o mouse no computador (no celular e no trackpad, o arrasto é o do próprio navegador)
+  let ini = null, moveu = false;
+  trilho.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; ini = { x: e.clientX, s: trilho.scrollLeft }; moveu = false; });
+  addEventListener('pointermove', (e) => { if (!ini) return; const dx = e.clientX - ini.x; if (Math.abs(dx) > 6) { moveu = true; trilho.classList.add('arrasta'); } if (moveu) trilho.scrollLeft = ini.s - dx; });
+  addEventListener('pointerup', (e) => { if (!ini) return; const dx = e.clientX - ini.x; trilho.classList.remove('arrasta');
+    if (moveu) vai(Math.abs(dx) > trilho.clientWidth * .12 ? atual + (dx < 0 ? 1 : -1) : atual); ini = null; });
+  trilho.addEventListener('click', (e) => { if (moveu) { e.preventDefault(); moveu = false; } }, true);
+  marca();
+
+  // continue de onde parou: a última coisa que o aluno fez (matéria ou simulado)
+  const CONT = {
+    materia: `<div class="cont"><span class="arte"><img src="img/noticias/bio.png" alt=""></span>
+      <div><small>Continue de onde parou · <b>Biologia</b></small><strong>Genética: 1ª lei de Mendel · nível intermediário</strong>
+        <div class="barra"><span><i style="width:39%"></i></span>questão 7 de 18</div></div>
+      <a class="btn" href="#" onclick="return false">Continuar ${SETA}</a></div>`,
+    simulado: `<div class="cont simulado"><span class="arte sim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span>
+      <div><small>Continue de onde parou · Simulado</small><strong>Unesp 2025 · 1ª fase</strong>
+        <div class="barra"><span><i style="width:38%"></i></span>questão 34 de 90 · faltam 2 h 48 min</div></div>
+      <a class="btn" href="#" onclick="return false">Retomar simulado ${SETA}</a></div>`,
+  };
+  const bc = document.getElementById('b-continuar');
+  const seg = (id, fn) => document.getElementById(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll(`#${id} button`).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fn(b); });
+  seg('ultimo', (b) => { bc.innerHTML = CONT[b.dataset.u]; });
+  bc.innerHTML = CONT.materia;
+  seg('ordem', (b) => { const t = document.getElementById('tela'), p = document.getElementById('b-prova');
+    if (b.dataset.o === 'prova') t.prepend(p); else t.append(p); vai(atual, false); });
+  seg('tema', (b) => document.body.classList.toggle('escuro', b.dataset.t === 'escuro'));
+  window.estadoNoticias = () => ({ ordem: document.querySelector('#ordem [aria-pressed=true]').textContent, continuar: document.querySelector('#ultimo [aria-pressed=true]').textContent });
+}
+</script>
+</body>
+</html>
