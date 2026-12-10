@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartão da prova: provas escondidas até passar o mouse no ano</title>
+<style>
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url('fontes/inter-tight-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url('fontes/inter-tight-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; font-display: swap; src: url('fontes/familjen-grotesk-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; font-display: swap; src: url('fontes/familjen-grotesk-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Caveat'; font-weight: 400 700; font-display: swap; src: url('fontes/caveat-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+
+  :root { --fundo: #F1ECE2; --cartao: #FCFAF5; --linha: #E4DDD0; --texto: #2B2722; --suave: #6A6358; --aba: #E6DFD2; --aba-txt: #4A443C;
+    --tinta: #2B2722; --creme: #FCFAF5; --lima: #B6D312; --claro: #CFC8BC; --mola: cubic-bezier(.34, 1.4, .64, 1);
+    --titulo: 'Inter Tight', system-ui, sans-serif; --fonte: 'Familjen Grotesk', system-ui, sans-serif; }
+  body.escuro { --fundo: #171512; --cartao: #23201C; --linha: #36312A; --texto: #EDE7DC; --suave: #B5AC9E; --aba: #26231F; --aba-txt: #B9B1A4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.45 var(--fonte); transition: background .3s, color .3s; }
+  main { max-width: 1220px; margin: 0 auto; padding: 30px 32px 60px; }
+  .cab h1 { font: 800 30px/1.15 var(--titulo); letter-spacing: -.03em; margin: 0 0 4px; }
+  .cab p { margin: 0 0 18px; color: var(--suave); max-width: 760px; }
+  .controles { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; }
+  .controles > span { font-size: 14px; color: var(--suave); }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; border: 1px solid var(--linha); background: var(--cartao); }
+  .seg button { border: 0; background: none; color: var(--suave); font: 600 14px/1 var(--fonte); padding: 9px 14px; border-radius: 99px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--texto); color: var(--fundo); }
+  .seg button:focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
+
+  .versao { margin-bottom: 40px; }
+  .versao > h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font: 800 20px/1.2 var(--titulo); letter-spacing: -.02em; }
+  .versao > h2 span { font: 700 12px/1 var(--fonte); letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 99px; background: var(--aba); color: var(--aba-txt); }
+  .versao > h2 span.nova { background: var(--lima); color: #2B2722; }
+  .versao > p { margin: 0 0 16px; color: var(--suave); font-size: 15px; }
+  .medida { font: 600 13px var(--fonte); color: var(--suave); margin-left: auto; font-variant-numeric: tabular-nums; }
+
+  /* aba da prova, como no site */
+  .abas { display: flex; align-items: flex-end; gap: 16px; height: 52px; }
+  .aba-on { position: relative; height: 52px; display: grid; place-items: center; padding: 0 22px; border-radius: 16px 16px 0 0; background: var(--tinta); color: var(--creme); font: 700 15px var(--fonte); }
+  .aba-on::after { content: ''; position: absolute; right: -14px; bottom: 0; width: 14px; height: 14px; background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--tinta) 14px); }
+  .aba-mais { width: 46px; height: 44px; display: grid; place-items: center; border-radius: 14px 14px 0 0; background: var(--aba); color: var(--aba-txt); font-size: 20px; }
+
+  /* ingresso */
+  .ingresso { display: grid; grid-template-columns: minmax(0, 1fr) 250px; filter: drop-shadow(0 18px 28px rgba(43, 39, 34, .18)); }
+  .ing-a { min-width: 0; background: var(--tinta); color: var(--creme); padding: 34px 38px; border-radius: 0 0 0 24px; }
+  .ing-b { position: relative; background: var(--lima); color: #2B2722; border-radius: 0 24px 24px 0; padding: 28px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    -webkit-mask: radial-gradient(circle at 0 0, transparent 15px, #000 15.5px) top left / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 15px, #000 15.5px) bottom left / 100% 51% no-repeat;
+    mask: radial-gradient(circle at 0 0, transparent 15px, #000 15.5px) top left / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 15px, #000 15.5px) bottom left / 100% 51% no-repeat; }
+  .ing-b::before { content: ''; position: absolute; left: 0; top: 22px; bottom: 22px; border-left: 2.5px dashed rgba(43, 39, 34, .55); }
+  .olho { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--lima); }
+  .ing-a h3 { margin: 10px 0 6px; font: 800 62px/1 var(--titulo); letter-spacing: -.035em; }
+  .chamada { display: flex; align-items: flex-start; gap: 4px; margin: 4px 0 6px; }
+  .chamada span { font: 700 46px/1 'Caveat', cursive; color: var(--lima); }
+  .chamada svg { width: 66px; height: 56px; margin-top: 14px; flex: none; fill: none; stroke: var(--lima); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .k { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+  .ing-b b { display: block; font: 800 30px/1 var(--titulo); letter-spacing: -.01em; margin: 10px 0 14px; }
+  .ing-b em { font-style: normal; font-size: 12.5px; font-weight: 700; border: 1.5px solid rgba(43, 39, 34, .4); border-radius: 99px; padding: 4px 12px; }
+
+  /* anos */
+  .anos { margin-top: 4px; min-width: 0; }
+  .trilho { position: relative; display: flex; flex-wrap: wrap; gap: 4px; width: max-content; max-width: 100%; padding: 5px; border-radius: 16px; background: rgba(255, 255, 255, .07); }
+  .pilula { position: absolute; border-radius: 12px; background: var(--lima); opacity: 0; transition: left .4s var(--mola), top .4s var(--mola), width .4s var(--mola), opacity .2s; }
+  .ano { position: relative; z-index: 1; flex: none; border: 0; background: none; padding: 12px 18px; border-radius: 12px; cursor: pointer; color: var(--creme);
+    font: 800 18px/1 var(--titulo); letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: color .25s; }
+  .ano.on { color: #2B2722; }
+  .ano:focus-visible { outline: 3px solid var(--creme); outline-offset: -3px; }
+  .provas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 16px 0 0; }
+  .provas > li { display: flex; min-width: 0; animation: entra .45s var(--mola) both; animation-delay: calc(var(--k) * 60ms); }
+  .prova { flex: 1; min-width: 0; display: grid; align-content: space-between; gap: 14px; min-height: 116px; padding: 16px; border-radius: 16px; text-decoration: none;
+    background: rgba(255, 255, 255, .06); border: 1.5px solid rgba(255, 255, 255, .14); color: var(--creme); transition: border-color .2s, background .2s, transform .25s var(--mola); }
+  .prova b { display: block; font: 700 16px/1.2 var(--titulo); letter-spacing: -.01em; }
+  .prova small { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.35; color: var(--claro); }
+  .prova i { justify-self: end; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--lima); color: #2B2722; transition: transform .25s var(--mola); }
+  .prova svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .prova:hover, .prova:focus-visible { border-color: var(--lima); background: rgba(182, 211, 18, .1); transform: translateY(-4px); }
+  .prova:focus-visible { outline: 3px solid var(--creme); outline-offset: 2px; }
+  .prova:hover i { transform: translateX(4px); }
+  @keyframes entra { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+
+  /* HOJE: as provas sempre à mostra, e a altura já reservada para o ano com mais provas */
+  .hoje .area { display: grid; } .hoje .area > * { grid-area: 1 / 1; min-width: 0; }
+  .hoje .reserva { visibility: hidden; pointer-events: none; } .hoje .reserva li { animation: none; }
+  .hoje .pilula { opacity: 1; }
+
+  /* PROPOSTA: escondidas; o cartão cresce para baixo quando o mouse para num ano */
+  .proposta .area { height: 0; overflow: hidden; transition: height .5s cubic-bezier(.22, 1, .36, 1); }
+  .proposta .area.aberta { overflow: visible; }
+  .proposta .aberto .pilula { opacity: 1; }
+  .proposta .area.fechando .provas > li { animation: sai .22s ease both; }
+  @keyframes sai { to { opacity: 0; transform: translateY(8px); } }
+
+  /* o bloco seguinte da página, para ver que ele desce junto */
+  .seguinte { margin-top: 28px; display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 22px; background: var(--cartao); border: 1px solid var(--linha); }
+  .seguinte b { font: 800 44px/1 var(--titulo); letter-spacing: -.04em; }
+  .seguinte strong { display: block; font: 700 17px/1.2 var(--titulo); } .seguinte small { color: var(--suave); }
+
+  .embutido .cab h1, .embutido .cab p { display: none; } .embutido main { padding-top: 18px; padding-bottom: 20px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; } }
+</style>
+</head>
+<body>
+<script>if (window.self !== window.top) document.documentElement.classList.add('embutido');</script>
+<main>
+  <div class="cab">
+    <h1>Cartão da prova: as provas aparecem só ao passar o mouse no ano</h1>
+    <p>Em cima, como está no site hoje. Embaixo, a proposta: o cartão fica baixo e cresce para baixo quando o mouse para num ano; ao tirar o mouse, ele volta a encolher.</p>
+  </div>
+  <div class="controles">
+    <span>Prova:</span><div class="seg" id="prova"><button type="button" data-p="unesp" aria-pressed="true">Unesp</button><button type="button" data-p="enem" aria-pressed="false">ENEM</button></div>
+    <span>Tema:</span><div class="seg" id="tema"><button type="button" data-t="claro" aria-pressed="true">Claro</button><button type="button" data-t="escuro" aria-pressed="false">Escuro</button></div>
+  </div>
+
+  <section class="versao hoje" id="v-hoje">
+    <h2><span>Hoje, no site</span>As provas sempre à mostra <em class="medida"></em></h2>
+    <p>O cartão já nasce alto, do tamanho do ano com mais provas, e mostra as provas do ano mais recente.</p>
+    <div class="palco"></div>
+  </section>
+
+  <section class="versao proposta" id="v-proposta">
+    <h2><span class="nova">Proposta</span>Provas escondidas, o cartão cresce <em class="medida"></em></h2>
+    <p>Passe o mouse num ano: o cartão desce e as provas daquele ano aparecem. Dá para ir de um ano a outro e descer até as provas; ao sair, ele encolhe. No teclado, Tab chega aos anos e Esc fecha.</p>
+    <div class="palco"></div>
+  </section>
+</main>
+
+<script>
+  const DADOS = {
+    unesp: { nome: 'Unesp', horas: 5, anos: {
+      2026: [['1ª fase', 90], ['1ª fase – meio de ano', 89]], 2025: [['1ª fase', 90], ['1ª fase – meio de ano', 90]], 2024: [['1ª fase', 90], ['1ª fase – meio de ano', 90]],
+      2023: [['1ª fase', 90]], 2022: [['1ª fase – Biológicas', 90], ['1ª fase – Exatas e Humanidades', 90]], 2021: [['1ª fase – Biológicas', 90], ['1ª fase – Exatas e Humanidades', 90]], 2020: [['1ª fase', 89]] } },
+    enem: { nome: 'ENEM', horas: 10, anos: { 2025: [['', 177]], 2024: [['', 179]], 2023: [['', 179]], 2022: [['', 179]], 2021: [['', 179]], 2020: [['', 178]] } },
+  };
+  const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+  let prova = 'unesp';
+
+  const cartoes = (d, ano) => `<ul class="provas">${d.anos[ano].map(([fase, q], k) => `<li style="--k:${k}"><a class="prova" href="#" onclick="return false"><span><b>${fase || 'Prova completa'}</b><small>${q} questões · ${d.horas} h</small></span><i>${SETA}</i></a></li>`).join('')}</ul>`;
+
+  function monta(secao, modo) {
+    const d = DADOS[prova], anos = Object.keys(d.anos).sort((a, b) => b - a);
+    const maior = anos.reduce((m, a) => (d.anos[a].length > d.anos[m].length ? a : m), anos[0]);
+    secao.querySelector('.palco').innerHTML = `
+      <div class="abas"><span class="aba-on">${d.nome}</span><span class="aba-mais">+</span></div>
+      <div class="ingresso">
+        <div class="ing-a">
+          <span class="olho">Sua prova</span><h3>${d.nome}</h3>
+          <div class="chamada"><span>Faça um simulado</span><svg viewBox="0 0 66 56" aria-hidden="true"><path d="M4 8 C 30 2, 52 12, 50 44"/><path d="M40 36 L 50 46 L 58 34"/></svg></div>
+          <div class="anos">
+            <div class="trilho" role="tablist" aria-label="Anos das provas anteriores da ${d.nome}"><span class="pilula" aria-hidden="true"></span>
+              ${anos.map((a) => `<button type="button" class="ano" role="tab" data-ano="${a}" aria-selected="false" tabindex="${a === anos[0] ? 0 : -1}">${a}</button>`).join('')}</div>
+            <div class="area">${modo === 'hoje' ? `<div class="vivo"></div><div class="reserva" aria-hidden="true">${cartoes(d, maior)}</div>` : '<div class="vivo"></div>'}</div>
+          </div>
+        </div>
+        <div class="ing-b"><span class="k">Data da prova</span><b>a definir</b><em>Informar a data</em></div>
+      </div>
+      <div class="seguinte"><b>18</b><div><strong>questões para revisar</strong><small>o próximo bloco da página: veja que ele desce junto</small></div></div>`;
+
+    const bloco = secao.querySelector('.anos'), trilho = secao.querySelector('.trilho'), pil = secao.querySelector('.pilula'), area = secao.querySelector('.area'), vivo = secao.querySelector('.vivo');
+    const botoes = [...secao.querySelectorAll('.ano')];
+    const medida = secao.querySelector('.medida'), ing = secao.querySelector('.ingresso');
+    const mede = () => { medida.textContent = `altura do cartão: ${Math.round(ing.getBoundingClientRect().height)} px`; };
+    let atual = null, aberto = false, tPassa = 0, tFecha = 0;
+
+    const poePilula = (b) => { pil.style.left = b.offsetLeft + 'px'; pil.style.top = b.offsetTop + 'px'; pil.style.width = b.offsetWidth + 'px'; pil.style.height = b.offsetHeight + 'px'; };
+    const marca = (ano) => botoes.forEach((b) => { const on = b.dataset.ano === ano; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on || (!ano && b === botoes[0]) ? 0 : -1; if (on) poePilula(b); });
+
+    const ajustaAltura = () => { if (modo !== 'proposta') return; area.style.height = aberto ? vivo.scrollHeight + 'px' : '0px'; };
+    const escolhe = (ano) => {
+      if (ano === atual && aberto) return;
+      atual = ano; vivo.innerHTML = cartoes(d, ano); marca(ano);
+      if (modo === 'proposta') { area.classList.remove('fechando'); aberto = true; bloco.classList.add('aberto'); ajustaAltura(); }
+    };
+    const fecha = () => {
+      if (modo !== 'proposta' || !aberto) return;
+      aberto = false; area.classList.remove('aberta'); area.classList.add('fechando'); bloco.classList.remove('aberto');
+      area.style.height = '0px'; marca(null); atual = null;
+    };
+    area.addEventListener('transitionend', (e) => { if (e.propertyName !== 'height') return; if (aberto) area.classList.add('aberta'); else { area.classList.remove('fechando'); vivo.innerHTML = ''; } });
+
+    botoes.forEach((b, i) => {
+      b.addEventListener('mouseenter', () => { clearTimeout(tPassa); clearTimeout(tFecha); tPassa = setTimeout(() => escolhe(b.dataset.ano), aberto || modo === 'hoje' ? 140 : 90); });
+      b.addEventListener('focus', () => { clearTimeout(tFecha); escolhe(b.dataset.ano); });
+      let toque = false;
+      b.addEventListener('pointerdown', (e) => { toque = e.pointerType === 'touch'; });
+      // no celular não há mouse: tocar no ano abre; tocar de novo no mesmo ano fecha
+      b.addEventListener('click', () => { clearTimeout(tPassa); if (modo === 'proposta' && toque && aberto && atual === b.dataset.ano) fecha(); else escolhe(b.dataset.ano); });
+      b.addEventListener('keydown', (e) => {
+        let j = null;
+        if (e.key === 'ArrowRight') j = (i + 1) % botoes.length; else if (e.key === 'ArrowLeft') j = (i - 1 + botoes.length) % botoes.length;
+        else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = botoes.length - 1;
+        else if (e.key === 'Escape') { fecha(); return; }
+        if (j != null) { e.preventDefault(); botoes[j].focus(); }
+      });
+    });
+    trilho.addEventListener('mouseleave', () => clearTimeout(tPassa));
+    if (modo === 'proposta') {
+      bloco.addEventListener('mouseleave', () => { clearTimeout(tPassa); tFecha = setTimeout(fecha, 350); });
+      bloco.addEventListener('mouseenter', () => clearTimeout(tFecha));
+      bloco.addEventListener('focusout', (e) => { if (!bloco.contains(e.relatedTarget)) fecha(); });
+      bloco.addEventListener('keydown', (e) => { if (e.key === 'Escape') { fecha(); } });
+    } else escolhe(anos[0]);
+
+    new ResizeObserver(() => { mede(); const b = botoes.find((x) => x.dataset.ano === atual); if (b) poePilula(b); if (aberto) area.style.height = vivo.scrollHeight + 'px'; }).observe(ing);
+    document.fonts.ready.then(() => { const b = botoes.find((x) => x.dataset.ano === atual); if (b) poePilula(b); mede(); });
+  }
+
+  const tudo = () => { monta(document.getElementById('v-hoje'), 'hoje'); monta(document.getElementById('v-proposta'), 'proposta'); };
+  const seg = (id, fn) => document.getElementById(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll(`#${id} button`).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fn(b); });
+  seg('prova', (b) => { prova = b.dataset.p; tudo(); });
+  seg('tema', (b) => document.body.classList.toggle('escuro', b.dataset.t === 'escuro'));
+  tudo();
+  window.estadoCartao = () => ({ prova: DADOS[prova].nome });
+</script>
+</body>
+</html>
