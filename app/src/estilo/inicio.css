@@ -466,7 +466,10 @@ button.in2-link { background: none; font-family: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .in2-seta path { stroke-dashoffset: 0; } }
 /* Anos das provas (Aaron, 10/12/2026, opção 4 da página "Alterações Aaron"): uma fileira só com os anos e uma pílula lima
    que desliza até o ano; as provas daquele ano entram embaixo como cartões, um depois do outro (ui/AnosDaProva.tsx).
-   Antes: um botão por prova, com ano e fase escritos (até 15 botões). */
+   Antes: um botão por prova, com ano e fase escritos (até 15 botões).
+   Cartão que cresce (Aaron, 10/12/2026): as provas ficam escondidas e o ingresso fica baixo; ao parar o mouse num ano, a área
+   das provas cresce de 0 até a altura delas (a altura vem do componente) e o ingresso desce junto; ao sair, encolhe.
+   Antes: as provas do ano mais recente sempre à mostra, com a altura do ano com mais provas reservada. */
 .in2-anos2 { margin-top: 4px; min-width: 0; }
 .in2-ing-a { min-width: 0; }   /* a fileira de anos quebra linha por dentro, sem alargar o ingresso */
 .in2-anos2-trilho { position: relative; display: flex; flex-wrap: wrap; gap: 4px; width: max-content; max-width: 100%; padding: 5px; border-radius: 16px; background: rgba(255, 255, 255, .07); }
@@ -475,11 +478,11 @@ button.in2-link { background: none; font-family: inherit; cursor: pointer; }
   font: 800 18px/1 var(--titulo); letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: color .25s; }
 .in2-anos2-ano.on { color: #2B2722; }
 .in2-anos2-ano:focus-visible { outline: 3px solid var(--in2-creme); outline-offset: -3px; }
-.in2-anos2-area { display: grid; }   /* o ano escolhido e a reserva (ano com mais provas, invisível) dividem a mesma célula */
-.in2-anos2-area > * { grid-area: 1 / 1; min-width: 0; }
-.in2-anos2-reserva { visibility: hidden; pointer-events: none; }
-.in2-anos2-reserva li { animation: none !important; }
-.in2-anos2-provas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; list-style: none; margin: 16px 0 0; padding: 0; }
+.in2-anos2-area { height: 0; overflow: hidden; transition: height .5s cubic-bezier(.22, 1, .36, 1); }
+.in2-anos2-area.assentada { overflow: visible; }   /* depois de aberta, nada fica cortado (cartão que sobe no hover, anel de foco) */
+.in2-anos2-dentro { padding-top: 16px; min-width: 0; }
+.in2-anos2-dentro.saindo .in2-anos2-provas > li { animation: in2-anos2-sai .22s ease both; }
+.in2-anos2-provas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
 .in2-anos2-provas > li { display: flex; min-width: 0; animation: in2-anos2-entra .45s cubic-bezier(.34, 1.4, .64, 1) both; animation-delay: calc(var(--k) * 60ms); }
 .in2-anos2-prova { flex: 1; min-width: 0; display: grid; align-content: space-between; gap: 14px; min-height: 116px; padding: 16px; border-radius: 16px; text-decoration: none;
   background: rgba(255, 255, 255, .06); border: 1.5px solid rgba(255, 255, 255, .14); color: var(--in2-creme); transition: border-color .2s, background .2s, transform .25s cubic-bezier(.34, 1.4, .64, 1); }
@@ -492,13 +495,15 @@ button.in2-link { background: none; font-family: inherit; cursor: pointer; }
 .in2-anos2-prova:focus-visible { outline: 3px solid var(--in2-creme); outline-offset: 2px; }
 .in2-anos2-prova:hover i, .in2-anos2-prova:focus-visible i { transform: translateX(4px); }
 @keyframes in2-anos2-entra { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes in2-anos2-sai { to { opacity: 0; transform: translateY(8px); } }
 /* coluna estreita (celular e tablet): anos menores, para caberem em menos linhas */
 @media (max-width: 1100px) { .in2-anos2-ano { padding: 11px 14px; font-size: 16px; } }
 @media (max-width: 700px) {
-  .in2-anos2-provas { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+  .in2-anos2-provas { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .in2-anos2-dentro { padding-top: 12px; }
   .in2-anos2-prova { min-height: 100px; padding: 13px; gap: 10px; } .in2-anos2-prova i { width: 28px; height: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .in2-anos2-pilula, .in2-anos2-ano, .in2-anos2-prova, .in2-anos2-prova i { transition: none; }
-  .in2-anos2-provas > li { animation: none; } .in2-anos2-prova:hover, .in2-anos2-prova:focus-visible { transform: none; }
+  .in2-anos2-pilula, .in2-anos2-ano, .in2-anos2-prova, .in2-anos2-prova i, .in2-anos2-area { transition: none; }
+  .in2-anos2-provas > li, .in2-anos2-dentro.saindo .in2-anos2-provas > li { animation: none; } .in2-anos2-prova:hover, .in2-anos2-prova:focus-visible { transform: none; }
 }
