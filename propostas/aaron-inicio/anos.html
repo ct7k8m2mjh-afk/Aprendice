@@ -58,25 +58,7 @@
   .fase:hover, .fase:focus-visible { background: rgba(182, 211, 18, .16); outline: none; }
   .fase:hover i, .fase:focus-visible i { transform: translateX(3px) scale(1.08); }
 
-  /* ---------- 1. Roda dos anos ---------- */
-  .r-grade { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 10px; align-items: end; }
-  .roda { position: relative; width: 440px; height: 462px; }
-  .roda svg.face { position: absolute; left: 0; top: 0; width: 440px; height: 462px; overflow: visible; }
-  .roda .ponteiro { position: absolute; left: 220px; top: 427px; width: 4px; height: 104px; margin-left: -2px; border-radius: 4px; background: var(--lima);
-    transform-origin: 50% 100%; translate: 0 -100%; transition: rotate .55s var(--mola); box-shadow: 0 0 14px rgba(182, 211, 18, .45); }
-  .roda .eixo { position: absolute; left: 220px; top: 427px; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--lima); box-shadow: 0 0 0 7px rgba(182, 211, 18, .18); }
-  .roda .ano { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .3); background: var(--tinta);
-    color: var(--creme); font: 800 17px/1 var(--titulo); letter-spacing: -.02em; cursor: pointer; display: grid; place-items: center;
-    transition: transform .3s var(--mola), background .2s, color .2s, border-color .2s, box-shadow .2s; }
-  .roda .ano span { position: absolute; top: -9px; right: -7px; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 99px; background: var(--creme); color: var(--tinta); font: 700 11.5px/21px var(--fonte); }
-  .roda .ano:hover, .roda .ano:focus-visible { border-color: var(--lima); outline: none; }
-  .roda .ano.on { background: var(--lima); border-color: var(--lima); color: var(--tinta); transform: scale(1.16); box-shadow: 0 8px 22px rgba(182, 211, 18, .35); }
-  .roda .balao { position: absolute; width: 340px; padding: 13px 12px 12px; border-radius: 16px; background: #38332C; border: 1px solid rgba(255, 255, 255, .12);
-    box-shadow: 0 18px 30px rgba(0, 0, 0, .35); opacity: 0; transform: translateY(12px) scale(.96); transform-origin: 50% 100%; pointer-events: none;
-    transition: opacity .22s, transform .35s var(--mola), left .35s var(--suave), top .35s var(--suave); z-index: 3; }
-  .roda .balao.aberto { opacity: 1; transform: none; pointer-events: auto; }
-  .roda .balao::after { content: ''; position: absolute; left: var(--cauda, 50%); bottom: -8px; width: 16px; height: 16px; margin-left: -8px; background: #38332C;
-    border-right: 1px solid rgba(255, 255, 255, .12); border-bottom: 1px solid rgba(255, 255, 255, .12); transform: rotate(45deg); transition: left .35s var(--suave); }
+  /* cartões das provas de um ano */
   .blocos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .bloco { position: relative; display: grid; gap: 3px; padding: 10px 40px 10px 11px; min-height: 62px; border-radius: 11px; border: 0; cursor: pointer; text-align: left; font: inherit;
     background: rgba(255, 255, 255, .07); color: var(--creme); transition: background .18s; }
@@ -87,14 +69,9 @@
   .bloco i svg { width: 14px; height: 14px; }
   .bloco:hover, .bloco:focus-visible { background: rgba(182, 211, 18, .16); outline: none; }
   .bloco:hover i, .bloco:focus-visible i { transform: translateX(3px) scale(1.08); }
-  .roda .fio { position: absolute; width: 0; border-left: 2px dashed rgba(182, 211, 18, .7); opacity: 0; transition: opacity .2s, left .35s var(--suave), top .35s var(--suave), height .35s var(--suave); pointer-events: none; }
-  .roda .fio.aberto { opacity: 1; }
   .balao-cab { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
   .balao-cab b { font: 800 22px/1 var(--titulo); letter-spacing: -.03em; color: var(--creme); }
   .balao-cab small { font-size: 12.5px; color: var(--claro); }
-  .r-txt { align-self: start; }
-  .r-dica { margin: 26px 0 0; color: var(--claro); font-size: 14.5px; max-width: 30ch; }
-
   /* ---------- 2. Linha do tempo ---------- */
   .lt { position: relative; margin-top: 6px; height: 312px; }
   .lt-trilho { position: absolute; left: 30px; right: 30px; bottom: 44px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .16); }
@@ -109,23 +86,6 @@
     box-shadow: 0 18px 30px rgba(0, 0, 0, .35); transition: left .45s var(--suave), opacity .2s; }
   .lt-cartao::after { content: ''; position: absolute; left: var(--cauda, 50%); bottom: -24px; width: 2px; height: 24px; margin-left: -1px; background: linear-gradient(var(--lima), transparent); transition: left .45s var(--suave); }
   .lt-cartao .fases { transition: opacity .18s; }
-
-  /* ---------- 3. Leque de cartões ---------- */
-  .lq-grade { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 20px; align-items: end; }
-  .leque { position: relative; height: 340px; margin-bottom: -34px; }
-  .carta { position: absolute; left: 50%; bottom: 44px; width: 120px; height: 178px; margin-left: -60px; border-radius: 18px; padding: 16px 14px; cursor: pointer;
-    background: linear-gradient(160deg, #423C34, #2F2A25); border: 1px solid rgba(255, 255, 255, .16); color: var(--creme); text-align: left;
-    transform-origin: 50% 230%; transition: transform .45s var(--mola), background .25s, box-shadow .25s, border-color .25s; box-shadow: 0 10px 20px rgba(0, 0, 0, .3); }
-  .carta b { display: block; font: 800 27px/1 var(--titulo); letter-spacing: -.04em; }
-  .carta small { display: block; margin-top: 6px; font-size: 12.5px; color: var(--claro); }
-  .carta svg { position: absolute; right: 12px; bottom: 12px; width: 26px; height: 26px; opacity: .35; }
-  .carta.on { background: var(--lima); color: var(--tinta); border-color: var(--lima); box-shadow: 0 22px 34px rgba(0, 0, 0, .4); z-index: 5; }
-  .carta.on small { color: rgba(43, 39, 34, .75); } .carta.on svg { opacity: .8; }
-  .carta:focus-visible { outline: 3px solid var(--creme); outline-offset: 3px; }
-  .lq-painel { position: relative; min-height: 200px; }
-  .lq-painel .balao-cab { margin-bottom: 12px; }
-  .lq-painel .balao-cab b { font-size: 30px; }
-  .lq-painel .fases { gap: 7px; }
 
   /* ---------- 4. Anos em abas com as provas deslizando ---------- */
   .ab-trilho { position: relative; display: inline-flex; gap: 4px; padding: 5px; margin-top: 22px; border-radius: 16px; background: rgba(255, 255, 255, .07); }
@@ -157,23 +117,12 @@
 <script>if (window.self !== window.top) document.documentElement.classList.add('embutido');</script>
 <main>
   <div class="cab">
-    <h1>Anos das provas: 4 protótipos interativos</h1>
+    <h1>Anos das provas: protótipos interativos</h1>
     <p>Passe o mouse por cima dos anos. Cada ano mostra as provas dele, e cada prova abre o simulado (aqui é só um teste: aparece um aviso). Dados reais da Uece. Nada disso está no site.</p>
   </div>
 
   <section class="proto">
-    <h2>1. Roda dos anos</h2>
-    <p>A sua ideia. Os anos ficam numa roda, e um ponteiro gira até o ano em que o mouse está. Sobe um cartão preso ao ano, com as provas dele. <b>O número no canto de cada ano é quantas provas ele tem.</b></p>
-    <div class="ing"><div class="ing-a"><div class="r-grade">
-      <div class="r-txt"><span class="olho">Sua prova</span><h3>Uece</h3>
-        <p class="chamada"><em>Faça um simulado</em><svg viewBox="0 0 62 52" aria-hidden="true"><path d="M4 10 C 26 2, 50 10, 56 40"/><path d="M45 34 L 56 44 L 61 30"/></svg></p>
-        <p class="r-dica">Escolha um ano na roda e depois a prova.</p></div>
-      <div class="roda" id="roda"></div>
-    </div></div><div class="ing-b"><small>Data da prova</small><strong>a definir</strong><span>Informar a data</span></div></div>
-  </section>
-
-  <section class="proto">
-    <h2>2. Linha do tempo</h2>
+    <h2>Ideia 2. Linha do tempo</h2>
     <p>Os anos numa linha, do mais antigo ao mais novo. No ano em que o mouse está, a linha se acende até ele e o cartão com as provas desliza para cima dele.</p>
     <div class="ing"><div class="ing-a"><span class="olho">Sua prova</span><h3>Uece</h3>
       <p class="chamada"><em>Faça um simulado</em><svg viewBox="0 0 62 52" aria-hidden="true"><path d="M4 10 C 26 2, 50 10, 56 40"/><path d="M45 34 L 56 44 L 61 30"/></svg></p>
@@ -182,16 +131,7 @@
   </section>
 
   <section class="proto">
-    <h2>3. Leque de cartões</h2>
-    <p>Cada ano é uma carta, abertas em leque. A carta em que o mouse está sobe, fica verde, e as provas daquele ano aparecem ao lado.</p>
-    <div class="ing"><div class="ing-a"><span class="olho">Sua prova</span><h3>Uece</h3>
-      <p class="chamada"><em>Faça um simulado</em><svg viewBox="0 0 62 52" aria-hidden="true"><path d="M4 10 C 26 2, 50 10, 56 40"/><path d="M45 34 L 56 44 L 61 30"/></svg></p>
-      <div class="lq-grade"><div class="lq-painel" id="lq-painel"></div><div class="leque" id="leque"></div></div>
-    </div><div class="ing-b"><small>Data da prova</small><strong>a definir</strong><span>Informar a data</span></div></div>
-  </section>
-
-  <section class="proto">
-    <h2>4. Anos em abas</h2>
+    <h2>Ideia 4. Anos em abas</h2>
     <p>Uma fileira só com os anos e uma pílula verde que desliza até o ano escolhido. As provas daquele ano entram como cartões, um depois do outro. É a mais simples de usar no celular.</p>
     <div class="ing"><div class="ing-a"><span class="olho">Sua prova</span><h3>Uece</h3>
       <p class="chamada"><em>Faça um simulado</em><svg viewBox="0 0 62 52" aria-hidden="true"><path d="M4 10 C 26 2, 50 10, 56 40"/><path d="M45 34 L 56 44 L 61 30"/></svg></p>
@@ -224,47 +164,6 @@
   const aviso = document.getElementById('aviso'); let tA;
   document.addEventListener('click', (e) => { const f = e.target.closest('.fase,.ab-c,.bloco'); if (!f) return; aviso.textContent = `Abriria o simulado ${f.dataset.sim}.`; aviso.classList.add('ativo'); clearTimeout(tA); tA = setTimeout(() => aviso.classList.remove('ativo'), 2200); });
 
-  // 1. Roda
-  (() => {
-    const roda = document.getElementById('roda');
-    const CX = 220, CY = 427, R = 172;
-    const ang = (i) => 180 - i * (180 / (ANOS.length - 1));          // 2020 à esquerda, 2026 à direita
-    let face = `<svg class="face" viewBox="0 0 440 462" aria-hidden="true">
-      <path d="M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${CX + R} ${CY}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
-      <path d="M ${CX - 112} ${CY} A 112 112 0 0 1 ${CX + 112} ${CY}" fill="rgba(255,255,255,.035)" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>`;
-    for (let t = 0; t <= 36; t++) { const a = Math.PI * t / 36, r1 = t % 6 ? 118 : 114, r2 = 126;
-      face += `<line x1="${CX + Math.cos(a) * r1}" y1="${CY - Math.sin(a) * r1}" x2="${CX + Math.cos(a) * r2}" y2="${CY - Math.sin(a) * r2}" stroke="rgba(255,255,255,${t % 6 ? .14 : .3})" stroke-width="${t % 6 ? 1.2 : 2}"/>`; }
-    roda.innerHTML = face + '</svg><div class="ponteiro" id="ponteiro"></div><div class="eixo"></div><div class="fio" id="fio"></div><div class="balao" id="balao" role="region" aria-live="polite"></div>';
-    const pont = document.getElementById('ponteiro'), balao = document.getElementById('balao'), fio = document.getElementById('fio');
-    ANOS.forEach((a, i) => {
-      const t = ang(i) * Math.PI / 180, x = CX + Math.cos(t) * R, y = CY - Math.sin(t) * R;
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'ano'; b.style.left = x + 'px'; b.style.top = y + 'px';
-      b.innerHTML = `${a}<span>${n(a)}</span>`; b.setAttribute('aria-label', `${a}, ${rotProvas(a)}`); b.dataset.i = i;
-      roda.appendChild(b);
-    });
-    const botoes = [...roda.querySelectorAll('.ano')];
-    let atual = -1, tFecha;
-    const abre = (i) => {
-      clearTimeout(tFecha);
-      if (i !== atual) {
-        atual = i; const a = ANOS[i];
-        botoes.forEach((b, k) => b.classList.toggle('on', k === i));
-        pont.style.rotate = (90 - ang(i)) + 'deg';
-        balao.innerHTML = cab(a) + blocosHtml(a);
-        const b = botoes[i], bx = parseFloat(b.style.left), by = parseFloat(b.style.top);
-        const w = 340, h = balao.offsetHeight, left = Math.max(-190, Math.min(440 - w + 20, bx - w / 2));
-        const base = CY - R - 52;                                        // sempre acima de todos os anos: nunca cobre outro ano
-        balao.style.left = left + 'px'; balao.style.top = (base - h) + 'px'; balao.style.setProperty('--cauda', (bx - left) + 'px');
-        fio.style.left = (bx - 1) + 'px'; fio.style.top = (base + 8) + 'px'; fio.style.height = Math.max(0, by - 36 - base - 8) + 'px';
-      }
-      balao.classList.add('aberto'); fio.classList.add('aberto');
-    };
-    botoes.forEach((b, i) => { b.addEventListener('mouseenter', () => abre(i)); b.addEventListener('focus', () => abre(i)); b.addEventListener('click', () => abre(i)); });
-    roda.addEventListener('mouseleave', () => { tFecha = setTimeout(() => { balao.classList.remove('aberto'); fio.classList.remove('aberto'); }, 900); });
-    balao.addEventListener('mouseenter', () => clearTimeout(tFecha));
-    abre(ANOS.length - 1);
-  })();
-
   // 2. Linha do tempo
   (() => {
     const lt = document.getElementById('lt');
@@ -284,25 +183,6 @@
     };
     nos.forEach((b, i) => { b.addEventListener('mouseenter', () => abre(i)); b.addEventListener('focus', () => abre(i)); });
     coloca(); abre(ANOS.length - 1); addEventListener('resize', () => { coloca(); });
-  })();
-
-  // 3. Leque
-  (() => {
-    const leque = document.getElementById('leque'), painel = document.getElementById('lq-painel');
-    const ordem = [...ANOS];                                          // 2020 à esquerda, 2026 à direita (por cima)
-    const cartas = ordem.map((a, k) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'carta';
-      c.innerHTML = `<b>${a}</b><small>${rotProvas(a)}</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>`;
-      c.setAttribute('aria-label', `${a}, ${rotProvas(a)}`); c.style.zIndex = k + 1; leque.appendChild(c); return c; });
-    const N = cartas.length, abertura = 34;
-    const posiciona = (sel) => cartas.forEach((c, k) => {
-      const rot = -abertura / 2 + abertura * k / (N - 1);
-      const sobe = k === sel ? -46 : 0, afasta = sel < 0 ? 0 : (k < sel ? -5 : k > sel ? 5 : 0);
-      c.style.transform = `rotate(${rot + afasta}deg) translateY(${sobe}px) scale(${k === sel ? 1.08 : 1})`;
-      c.classList.toggle('on', k === sel); c.style.zIndex = k === sel ? 20 : k + 1;
-    });
-    const abre = (k) => { posiciona(k); const a = ordem[k]; painel.innerHTML = cab(a) + fasesHtml(a); };
-    cartas.forEach((c, k) => { c.addEventListener('mouseenter', () => abre(k)); c.addEventListener('focus', () => abre(k)); });
-    abre(N - 1);
   })();
 
   // 4. Abas
