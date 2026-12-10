@@ -63,3 +63,12 @@ Mesmo formato de entrada de `para-design.md`. Entrada nova sempre no fim, hora d
 - Tela: Início, cartão de provas
 - Descrição: Só ENEM e Fuvest têm data na tabela de provas (e a Fuvest 2026 já passou). A proposta ini-3-prova-proxima (abrir o cartão na prova mais próxima) só age quando o aluno informa a data, até a tabela ganhar as datas oficiais das outras provas. Pedido à coordenação geral: completar as datas.
 - Estado: aberto
+
+### 2026-12-10 (Brasília) — Para o Josué decidir: título da tela de login (pedido do Aaron)
+- Gravidade: baixa
+- Tela: login (tela de entrada), título grande
+- Descrição: o Aaron revisou os textos do login item por item e separou duas opções de título para o Josué escolher:
+  1. "Estude com um acervo de provas reais e conquiste sua vaga." (verde: "e conquiste sua vaga.")
+  2. "Tudo o que precisa em um só lugar. Estude com o Aprendice e garanta sua vaga." (verde: a 2ª frase; no computador fica com 3 linhas, as outras cabem em 2)
+  Já fechado pelo Aaron: selo verde "Mais de 26 mil questões de 415 provas oficiais". Texto de baixo em uso por enquanto: "Provas do ENEM e dos vestibulares de todo o Brasil, do nível básico ao avançado. Faça o simulado da faculdade que você quer e veja a resolução de cada questão." Nada aplicado no site.
+- Estado: aberto
