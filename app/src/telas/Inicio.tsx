@@ -8,6 +8,7 @@ import { EscolhaProvas } from './EscolhaProvas';
 import { Icone } from '../ui/Icone';
 import { DataProvaNoLugar } from '../ui/DataProvaNoLugar';
 import { EscritaSimulado } from '../ui/EscritaSimulado';
+import { AnosDaProva } from '../ui/AnosDaProva';
 import { agendaDe, DIA, diaDaData, diasEntre, emNDias, filaDe, iniDia, type Agenda } from '../logica/revisao';
 import { minutosDe, segPorQuestao } from '../logica/hoje';
 import { useIndiceProvas } from '../dados/provasCompletas';
@@ -93,7 +94,6 @@ function ProvaEmDestaque({ e }: { e: Estado }) {
   const ano = /\s(\d{4})$/.exec(titulo);
   // anos de provas anteriores desta prova, cada um abre o simulado daquele ano (dono, 03/12/2026: no lugar de "Treinar só")
   const edicoes = (indice || []).filter((x) => x.catalogoId === id).sort((a, b) => b.ano.localeCompare(a.ano) || a.fase.localeCompare(b.fase));
-  const repetido = (ano: string) => edicoes.filter((x) => x.ano === ano).length > 1;
   const dias = data ? diasEntre(agora, data.dia) : null;
   const semanas = dias != null && dias > 21;
   // setas trocam de aba e levam o foco junto (padrão de abas do WAI-ARIA)
@@ -131,13 +131,7 @@ function ProvaEmDestaque({ e }: { e: Estado }) {
           {edicoes.length > 0 ? (<>
             {/* chamada escrita à mão, que se escreve ao abrir (dono, 03/12/2026: "texto animado e diferente") */}
             <p className="in2-chamada"><span className="in2-escrita"><span className="sr">Faça um simulado</span><EscritaSimulado /></span><svg className="in2-seta" viewBox="0 0 66 56" aria-hidden><path d="M4 8 C 30 2, 52 12, 50 44" /><path d="M40 36 L 50 46 L 58 34" /></svg></p>
-            <ul className="in2-anos" aria-label={`Provas anteriores ${id === 'enem' ? 'do ENEM' : `da ${nome}`}`}>
-              {edicoes.map((ed) => (
-                <li key={ed.id}><Link to={`/simulados/prova/${encodeURIComponent(ed.id)}`} className="in2-ano" aria-label={`Simulado ${ed.titulo}`}>
-                  {ed.ano}{repetido(ed.ano) && <small>{ed.fase}</small>}
-                </Link></li>
-              ))}
-            </ul>
+            <AnosDaProva key={id} edicoes={edicoes} rotulo={`Anos das provas anteriores ${id === 'enem' ? 'do ENEM' : `da ${nome}`}`} />
           </>) : (
             <div className="in2-acoes"><Link to={`/provas/${id}`} className="in2-btn p">Ver a prova</Link><Link to="/simulados" className="in2-btn s">Simulado</Link></div>
           )}
