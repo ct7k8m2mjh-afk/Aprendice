@@ -41,7 +41,10 @@ Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-
 - Designer — Revisão (parada): session_01Tq253X37qFkHbGuqvb4oFW
 - Abertas em 08/12 23:10 (Brasília), na conta do responsável, com o prompt apontando o arquivo da aba e o bloco "Atualização da coordenação" com a seção 0 inteira. Sessões antigas do dono (Login e Revisão voltam em 10/12 04h UTC) podem ainda enviar commits.
 
+- **Painel de estudos da aba Início (10/12/2026):** pedido do Aaron, a Início mostra tudo sobre o estudo do aluno. Proposta interativa com 13 blocos (meta da semana, dias seguidos, tempo de estudo, cartão da prova, plano de hoje, revisão, continue de onde parou, desempenho com período 7/30/tudo, onde mais erra, acerto por nível, simulados, constância em mapa de dias, preparação para a prova-alvo), dados de exemplo; cada bloco tem "Quero" para o Aaron tirar o que não quiser. Em `propostas/aaron-inicio/painel.html` (ramo `design-propostas`) e na página "Alterações Aaron" (a seção dos anos saiu de lá: já respondida e no ar). Aguarda resposta do Aaron; depois vai ao Josué.
+
 ## Publicações
+- **10/12/2026, autorização do Aaron:** anos das provas da aba Início (opção 4, commit 560259c5) publicados em dpl_Cr2KX8BCoJo8E9zjTxdtSuaYFiSv, sha 560259c5. Foram junto 4 ajustes invisíveis (d620183e, 039a9d8d, 807b70c2, bfea2186). Conferido no ar: 7 anos, pílula troca ao passar o mouse, sem rolagem lateral, sem erro. Produção anterior: 1744579d.
 - Produção atual: dpl_5uBHdZQNax2u7LWdWbFkuFwtMrZe, sha 1744579d (inclui 8c8409ca). Anotada em `REGISTRO.md` e `publicacao.json` em 09/12.
 - 1744579d: commit visual sem Sim registrado, já no ar; levado ao dono pela caixa. Não reverter.
 
