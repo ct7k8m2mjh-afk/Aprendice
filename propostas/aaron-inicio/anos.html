@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anos das provas: protótipos interativos</title>
+<style>
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url('fontes/inter-tight-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url('fontes/inter-tight-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; font-display: swap; src: url('fontes/familjen-grotesk-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; font-display: swap; src: url('fontes/familjen-grotesk-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Caveat'; font-weight: 400 700; font-display: swap; src: url('fontes/caveat-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family: 'Caveat'; font-weight: 400 700; font-display: swap; src: url('fontes/caveat-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+  :root {
+    --tinta: #2B2722; --creme: #FCFAF5; --lima: #B6D312; --claro: #CFC8BC; --fundo: #F3EEE4; --linha: rgba(255, 255, 255, .16);
+    --titulo: 'Inter Tight', system-ui, sans-serif; --fonte: 'Familjen Grotesk', system-ui, sans-serif;
+    --mola: cubic-bezier(.34, 1.4, .64, 1); --suave: cubic-bezier(.22, .8, .24, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--tinta); font: 16px/1.45 var(--fonte); }
+  main { max-width: 1200px; margin: 0 auto; padding: 36px 32px 90px; }
+  .embutido .cab { display: none; } .embutido main { padding-top: 0; padding-bottom: 40px; } .embutido .proto:first-of-type { margin-top: 24px; }
+  .cab h1 { font: 800 30px/1.15 var(--titulo); letter-spacing: -.03em; margin: 0 0 6px; }
+  .cab p { margin: 0 0 8px; color: #5E574D; max-width: 760px; }
+  .proto { margin-top: 46px; }
+  .proto > h2 { font: 800 22px/1.2 var(--titulo); letter-spacing: -.02em; margin: 0 0 4px; }
+  .proto > p { margin: 0 0 16px; color: #5E574D; max-width: 820px; }
+  .proto > p b { color: var(--tinta); }
+
+  /* o cartão da prova, igual ao do site */
+  .ing { display: grid; grid-template-columns: minmax(0, 1fr) 230px; filter: drop-shadow(0 18px 28px rgba(43, 39, 34, .18)); }
+  .ing-a { position: relative; background: var(--tinta); color: var(--creme); padding: 32px 38px 34px; border-radius: 24px 0 0 24px; min-height: 380px; }
+  .ing-b { position: relative; background: var(--lima); color: var(--tinta); border-radius: 0 24px 24px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
+    -webkit-mask: radial-gradient(circle at 0 0, transparent 15px, #000 15.5px) top left / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 15px, #000 15.5px) bottom left / 100% 51% no-repeat;
+    mask: radial-gradient(circle at 0 0, transparent 15px, #000 15.5px) top left / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent 15px, #000 15.5px) bottom left / 100% 51% no-repeat; }
+  .ing-b::before { content: ''; position: absolute; left: 0; top: 22px; bottom: 22px; border-left: 2.5px dashed rgba(43, 39, 34, .55); }
+  .ing-b small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .ing-b strong { font: 800 30px/1.1 var(--titulo); letter-spacing: -.03em; margin: 8px 0 12px; }
+  .ing-b span { border: 1.5px solid rgba(43, 39, 34, .45); border-radius: 99px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; }
+  .olho { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--lima); }
+  .ing-a h3 { margin: 8px 0 2px; font: 800 62px/1 var(--titulo); letter-spacing: -.035em; color: var(--creme); }
+  .chamada { display: flex; align-items: flex-start; gap: 6px; margin: 0; color: var(--lima); }
+  .chamada em { font: 700 44px/1.1 'Caveat', cursive; font-style: normal; position: relative; }
+  .chamada em::after { content: ''; position: absolute; left: 0; right: 2px; bottom: 2px; height: 6px; border-radius: 4px; background: var(--lima); opacity: .85; transform: rotate(-1deg); }
+  .chamada svg { width: 62px; height: 52px; margin-top: 12px; flex: none; }
+  .chamada svg path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* linhas das provas de um ano (usadas pelos 4 protótipos) */
+  .fases { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .fase { display: grid; grid-template-columns: 1fr auto 26px; align-items: center; gap: 12px; padding: 9px 10px 9px 12px; border-radius: 11px;
+    background: rgba(255, 255, 255, .06); color: var(--creme); text-decoration: none; cursor: pointer; border: 0; font: inherit; text-align: left; width: 100%;
+    transition: background .18s, transform .18s var(--suave); }
+  .fase b { font: 700 15px/1.2 var(--titulo); letter-spacing: -.01em; }
+  .fase small { font-size: 12.5px; color: var(--claro); white-space: nowrap; }
+  .fase i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--lima); color: var(--tinta); transition: transform .2s var(--mola); }
+  .fase i svg { width: 14px; height: 14px; }
+  .fase:hover, .fase:focus-visible { background: rgba(182, 211, 18, .16); outline: none; }
+  .fase:hover i, .fase:focus-visible i { transform: translateX(3px) scale(1.08); }
+
+  /* ---------- 1. Roda dos anos ---------- */
+  .r-grade { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 10px; align-items: end; }
+  .roda { position: relative; width: 440px; height: 462px; }
+  .roda svg.face { position: absolute; left: 0; top: 0; width: 440px; height: 462px; overflow: visible; }
+  .roda .ponteiro { position: absolute; left: 220px; top: 427px; width: 4px; height: 104px; margin-left: -2px; border-radius: 4px; background: var(--lima);
+    transform-origin: 50% 100%; translate: 0 -100%; transition: rotate .55s var(--mola); box-shadow: 0 0 14px rgba(182, 211, 18, .45); }
+  .roda .eixo { position: absolute; left: 220px; top: 427px; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--lima); box-shadow: 0 0 0 7px rgba(182, 211, 18, .18); }
+  .roda .ano { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .3); background: var(--tinta);
+    color: var(--creme); font: 800 17px/1 var(--titulo); letter-spacing: -.02em; cursor: pointer; display: grid; place-items: center;
+    transition: transform .3s var(--mola), background .2s, color .2s, border-color .2s, box-shadow .2s; }
+  .roda .ano span { position: absolute; top: -9px; right: -7px; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 99px; background: var(--creme); color: var(--tinta); font: 700 11.5px/21px var(--fonte); }
+  .roda .ano:hover, .roda .ano:focus-visible { border-color: var(--lima); outline: none; }
+  .roda .ano.on { background: var(--lima); border-color: var(--lima); color: var(--tinta); transform: scale(1.16); box-shadow: 0 8px 22px rgba(182, 211, 18, .35); }
+  .roda .balao { position: absolute; width: 340px; padding: 13px 12px 12px; border-radius: 16px; background: #38332C; border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: 0 18px 30px rgba(0, 0, 0, .35); opacity: 0; transform: translateY(12px) scale(.96); transform-origin: 50% 100%; pointer-events: none;
+    transition: opacity .22s, transform .35s var(--mola), left .35s var(--suave), top .35s var(--suave); z-index: 3; }
+  .roda .balao.aberto { opacity: 1; transform: none; pointer-events: auto; }
+  .roda .balao::after { content: ''; position: absolute; left: var(--cauda, 50%); bottom: -8px; width: 16px; height: 16px; margin-left: -8px; background: #38332C;
+    border-right: 1px solid rgba(255, 255, 255, .12); border-bottom: 1px solid rgba(255, 255, 255, .12); transform: rotate(45deg); transition: left .35s var(--suave); }
+  .blocos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .bloco { position: relative; display: grid; gap: 3px; padding: 10px 40px 10px 11px; min-height: 62px; border-radius: 11px; border: 0; cursor: pointer; text-align: left; font: inherit;
+    background: rgba(255, 255, 255, .07); color: var(--creme); transition: background .18s; }
+  .bloco:only-child { grid-column: 1 / -1; }
+  .bloco b { font: 700 15px/1.15 var(--titulo); letter-spacing: -.01em; }
+  .bloco small { font-size: 12px; color: var(--claro); line-height: 1.3; }
+  .bloco i { position: absolute; right: 9px; top: 50%; margin-top: -13px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--lima); color: var(--tinta); transition: transform .2s var(--mola); }
+  .bloco i svg { width: 14px; height: 14px; }
+  .bloco:hover, .bloco:focus-visible { background: rgba(182, 211, 18, .16); outline: none; }
+  .bloco:hover i, .bloco:focus-visible i { transform: translateX(3px) scale(1.08); }
+  .roda .fio { position: absolute; width: 0; border-left: 2px dashed rgba(182, 211, 18, .7); opacity: 0; transition: opacity .2s, left .35s var(--suave), top .35s var(--suave), height .35s var(--suave); pointer-events: none; }
+  .roda .fio.aberto { opacity: 1; }
+  .balao-cab { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 10px; }
+  .balao-cab b { font: 800 22px/1 var(--titulo); letter-spacing: -.03em; color: var(--creme); }
+  .balao-cab small { font-size: 12.5px; color: var(--claro); }
+  .r-txt { align-self: start; }
+  .r-dica { margin: 26px 0 0; color: var(--claro); font-size: 14.5px; max-width: 30ch; }
+
+  /* ---------- 2. Linha do tempo ---------- */
+  .lt { position: relative; margin-top: 6px; height: 312px; }
+  .lt-trilho { position: absolute; left: 30px; right: 30px; bottom: 44px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .16); }
+  .lt-cheio { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--lima); transition: width .45s var(--suave); }
+  .lt-no { position: absolute; bottom: 44px; translate: -50% 50%; display: grid; justify-items: center; gap: 10px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--creme); }
+  .lt-no i { width: 18px; height: 18px; border-radius: 50%; background: var(--tinta); border: 3px solid rgba(255, 255, 255, .35); transition: transform .3s var(--mola), background .2s, border-color .2s; }
+  .lt-no b { position: absolute; top: 30px; font: 800 18px/1 var(--titulo); letter-spacing: -.02em; transition: color .2s, transform .3s var(--mola); white-space: nowrap; }
+  .lt-no.on i { background: var(--lima); border-color: var(--lima); transform: scale(1.35); box-shadow: 0 0 0 8px rgba(182, 211, 18, .18); }
+  .lt-no.on b { color: var(--lima); transform: translateY(2px) scale(1.12); }
+  .lt-no:focus-visible { outline: none; } .lt-no:focus-visible i { box-shadow: 0 0 0 4px var(--creme); }
+  .lt-cartao { position: absolute; bottom: 82px; width: 340px; padding: 13px 12px 12px; border-radius: 16px; background: #38332C; border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: 0 18px 30px rgba(0, 0, 0, .35); transition: left .45s var(--suave), opacity .2s; }
+  .lt-cartao::after { content: ''; position: absolute; left: var(--cauda, 50%); bottom: -24px; width: 2px; height: 24px; margin-left: -1px; background: linear-gradient(var(--lima), transparent); transition: left .45s var(--suave); }
+  .lt-cartao .fases { transition: opacity .18s; }
+
+  /* ---------- 3. Leque de cartões ---------- */
+  .lq-grade { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 20px; align-items: end; }
+  .leque { position: relative; height: 340px; margin-bottom: -34px; }
+  .carta { position: absolute; left: 50%; bottom: 44px; width: 120px; height: 178px; margin-left: -60px; border-radius: 18px; padding: 16px 14px; cursor: pointer;
+    background: linear-gradient(160deg, #423C34, #2F2A25); border: 1px solid rgba(255, 255, 255, .16); color: var(--creme); text-align: left;
+    transform-origin: 50% 230%; transition: transform .45s var(--mola), background .25s, box-shadow .25s, border-color .25s; box-shadow: 0 10px 20px rgba(0, 0, 0, .3); }
+  .carta b { display: block; font: 800 27px/1 var(--titulo); letter-spacing: -.04em; }
+  .carta small { display: block; margin-top: 6px; font-size: 12.5px; color: var(--claro); }
+  .carta svg { position: absolute; right: 12px; bottom: 12px; width: 26px; height: 26px; opacity: .35; }
+  .carta.on { background: var(--lima); color: var(--tinta); border-color: var(--lima); box-shadow: 0 22px 34px rgba(0, 0, 0, .4); z-index: 5; }
+  .carta.on small { color: rgba(43, 39, 34, .75); } .carta.on svg { opacity: .8; }
+  .carta:focus-visible { outline: 3px solid var(--creme); outline-offset: 3px; }
+  .lq-painel { position: relative; min-height: 200px; }
+  .lq-painel .balao-cab { margin-bottom: 12px; }
+  .lq-painel .balao-cab b { font-size: 30px; }
+  .lq-painel .fases { gap: 7px; }
+
+  /* ---------- 4. Anos em abas com as provas deslizando ---------- */
+  .ab-trilho { position: relative; display: inline-flex; gap: 4px; padding: 5px; margin-top: 22px; border-radius: 16px; background: rgba(255, 255, 255, .07); }
+  .ab-pilula { position: absolute; top: 5px; bottom: 5px; border-radius: 12px; background: var(--lima); transition: left .4s var(--mola), width .4s var(--mola); }
+  .ab-ano { position: relative; z-index: 1; border: 0; background: none; padding: 12px 18px; border-radius: 12px; cursor: pointer; color: var(--creme);
+    font: 800 18px/1 var(--titulo); letter-spacing: -.02em; transition: color .25s; }
+  .ab-ano.on { color: var(--tinta); }
+  .ab-ano:focus-visible { outline: 3px solid var(--creme); outline-offset: 2px; }
+  .ab-cartoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; min-height: 128px; }
+  .ab-c { position: relative; display: grid; align-content: space-between; gap: 14px; padding: 16px; border-radius: 16px; min-height: 124px; cursor: pointer; text-align: left;
+    background: rgba(255, 255, 255, .06); border: 1.5px solid rgba(255, 255, 255, .14); color: var(--creme); font: inherit;
+    animation: entra .45s var(--mola) both; animation-delay: calc(var(--k) * 60ms); transition: border-color .2s, background .2s, transform .25s var(--mola); }
+  .ab-c b { font: 700 16px/1.2 var(--titulo); letter-spacing: -.01em; }
+  .ab-c small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--claro); }
+  .ab-c i { justify-self: end; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--lima); color: var(--tinta); transition: transform .25s var(--mola); }
+  .ab-c i svg { width: 16px; height: 16px; }
+  .ab-c:hover, .ab-c:focus-visible { border-color: var(--lima); background: rgba(182, 211, 18, .1); transform: translateY(-4px); outline: none; }
+  .ab-c:hover i, .ab-c:focus-visible i { transform: translateX(4px); }
+  @keyframes entra { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+
+  .aviso { position: fixed; left: 50%; bottom: 22px; translate: -50% 20px; opacity: 0; padding: 12px 18px; border-radius: 13px; background: var(--tinta); color: var(--creme);
+    font-size: 14px; pointer-events: none; transition: opacity .25s, translate .25s; z-index: 20; }
+  .aviso.ativo { opacity: 1; translate: -50% 0; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0ms !important; } }
+</style>
+</head>
+<body>
+<script>if (window.self !== window.top) document.documentElement.classList.add('embutido');</script>
+<main>
+  <div class="cab">
+    <h1>Anos das provas: 4 protótipos interativos</h1>
+    <p>Passe o mouse por cima dos anos. Cada ano mostra as provas dele, e cada prova abre o simulado (aqui é só um teste: aparece um aviso). Dados reais da Uece. Nada disso está no site.</p>
+  </div>
+
+  <section class="proto">
+    <h2>1. Roda dos anos</h2>
+    <p>A sua ideia. Os anos ficam numa roda, e um ponteiro gira até o ano em que o mouse está. Sobe um cartão preso ao ano, com as provas dele. <b>O número no canto de cada ano é quantas provas ele tem.</b></p>
+    <div class="ing"><div class="ing-a"><div class="r-grade">
+      <div class="r-txt"><span class="olho">Sua prova</span><h3>Uece</h3>
+        <p class="chamada"><em>Faça um simulado</em><svg viewBox="0 0 62 52" aria-hidden="true"><path d="M4 10 C 26 2, 50 10, 56 40"/><path d="M45 34 L 56 44 L 61 30"/></svg></p>
+        <p class="r-dica">Escolha um ano na roda e depois a prova.</p></div>
+      <div class="roda" id="roda"></div>
+    </div></div><div class="ing-b"><small>Data da prova</small><strong>a definir</strong><span>Informar a data</span></div></div>
+  </section>
+
+  <section class="proto">
+    <h2>2. Linha do tempo</h2>
+    <p>Os anos numa linha, do mais antigo ao mais novo. No ano em que o mouse está, a linha se acende até ele e o cartão com as provas desliza para cima dele.</p>
+    <div class="ing"><div class="ing-a"><span class="olho">Sua prova</span><h3>Uece</h3>
+      <p class="chamada"><em>Faça um simulado</em><svg viewBox="0 0 62 52" aria-hidden="true"><path d="M4 10 C 26 2, 50 10, 56 40"/><path d="M45 34 L 56 44 L 61 30"/></svg></p>
+      <div class="lt" id="lt"></div>
+    </div><div class="ing-b"><small>Data da prova</small><strong>a definir</strong><span>Informar a data</span></div></div>
+  </section>
+
+  <section class="proto">
+    <h2>3. Leque de cartões</h2>
+    <p>Cada ano é uma carta, abertas em leque. A carta em que o mouse está sobe, fica verde, e as provas daquele ano aparecem ao lado.</p>
+    <div class="ing"><div class="ing-a"><span class="olho">Sua prova</span><h3>Uece</h3>
+      <p class="chamada"><em>Faça um simulado</em><svg viewBox="0 0 62 52" aria-hidden="true"><path d="M4 10 C 26 2, 50 10, 56 40"/><path d="M45 34 L 56 44 L 61 30"/></svg></p>
+      <div class="lq-grade"><div class="lq-painel" id="lq-painel"></div><div class="leque" id="leque"></div></div>
+    </div><div class="ing-b"><small>Data da prova</small><strong>a definir</strong><span>Informar a data</span></div></div>
+  </section>
+
+  <section class="proto">
+    <h2>4. Anos em abas</h2>
+    <p>Uma fileira só com os anos e uma pílula verde que desliza até o ano escolhido. As provas daquele ano entram como cartões, um depois do outro. É a mais simples de usar no celular.</p>
+    <div class="ing"><div class="ing-a"><span class="olho">Sua prova</span><h3>Uece</h3>
+      <p class="chamada"><em>Faça um simulado</em><svg viewBox="0 0 62 52" aria-hidden="true"><path d="M4 10 C 26 2, 50 10, 56 40"/><path d="M45 34 L 56 44 L 61 30"/></svg></p>
+      <div class="ab-trilho" id="ab-trilho" role="tablist" aria-label="Anos das provas da Uece"></div>
+      <div class="ab-cartoes" id="ab-cartoes"></div>
+    </div><div class="ing-b"><small>Data da prova</small><strong>a definir</strong><span>Informar a data</span></div></div>
+  </section>
+</main>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+  // provas da Uece no banco do site (app/public/conteudo/provas/indice.json)
+  const PROVAS = {
+    2026: [['2026.1', '1ª fase', 84, 4]],
+    2025: [['2025.1', '1ª fase', 85, 4], ['2025.2', '1ª fase', 81, 4]],
+    2024: [['2024.1', '1ª fase', 85, 4], ['2024.2', '1ª fase', 79, 4]],
+    2023: [['2023.1', '1ª fase', 84, 4], ['2023.2', '1ª fase', 82, 4]],
+    2022: [['2022.1', '1ª fase', 84, 4], ['2022.1', '2ª fase', 198, 8], ['2022.2', '2ª fase', 196, 8], ['Especial', 'EaD', 45, 4]],
+    2021: [['2021.1', '1ª fase', 80, 4], ['2021.1', '2ª fase', 196, 8]],
+    2020: [['2020.2', '1ª fase', 80, 4], ['2020.2', '2ª fase', 197, 8]],
+  };
+  const ANOS = Object.keys(PROVAS).map(Number).sort((a, b) => a - b);   // 2020 → 2026
+  const SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+  const n = (a) => PROVAS[a].length;
+  const rotProvas = (a) => n(a) === 1 ? '1 prova' : `${n(a)} provas`;
+  const fasesHtml = (a) => `<ul class="fases">${PROVAS[a].map(([ed, fase, q, h]) => `<li><button type="button" class="fase" data-sim="Uece ${ed === 'Especial' ? a + ' Especial (EaD)' : ed + ' – ' + fase}"><span><b>${fase === 'EaD' ? 'Especial EaD' : fase}</b> <small>· ${ed === 'Especial' ? a : ed}</small></span><small>${q} questões · ${h} h</small><i>${SETA}</i></button></li>`).join('')}</ul>`;
+  const nomeSim = (a, ed, fase) => `Uece ${ed === 'Especial' ? a + ' Especial (EaD)' : ed + ' – ' + fase}`;
+  const blocosHtml = (a) => `<div class="blocos">${PROVAS[a].map(([ed, fase, q, h]) => `<button type="button" class="bloco" data-sim="${nomeSim(a, ed, fase)}"><b>${fase === 'EaD' ? 'Especial EaD' : fase}</b><small>${ed === 'Especial' ? a : ed}<br>${q} questões · ${h} h</small><i>${SETA}</i></button>`).join('')}</div>`;
+  const cab = (a) => `<div class="balao-cab"><b>${a}</b><small>${rotProvas(a)}</small></div>`;
+  const aviso = document.getElementById('aviso'); let tA;
+  document.addEventListener('click', (e) => { const f = e.target.closest('.fase,.ab-c,.bloco'); if (!f) return; aviso.textContent = `Abriria o simulado ${f.dataset.sim}.`; aviso.classList.add('ativo'); clearTimeout(tA); tA = setTimeout(() => aviso.classList.remove('ativo'), 2200); });
+
+  // 1. Roda
+  (() => {
+    const roda = document.getElementById('roda');
+    const CX = 220, CY = 427, R = 172;
+    const ang = (i) => 180 - i * (180 / (ANOS.length - 1));          // 2020 à esquerda, 2026 à direita
+    let face = `<svg class="face" viewBox="0 0 440 462" aria-hidden="true">
+      <path d="M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${CX + R} ${CY}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+      <path d="M ${CX - 112} ${CY} A 112 112 0 0 1 ${CX + 112} ${CY}" fill="rgba(255,255,255,.035)" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>`;
+    for (let t = 0; t <= 36; t++) { const a = Math.PI * t / 36, r1 = t % 6 ? 118 : 114, r2 = 126;
+      face += `<line x1="${CX + Math.cos(a) * r1}" y1="${CY - Math.sin(a) * r1}" x2="${CX + Math.cos(a) * r2}" y2="${CY - Math.sin(a) * r2}" stroke="rgba(255,255,255,${t % 6 ? .14 : .3})" stroke-width="${t % 6 ? 1.2 : 2}"/>`; }
+    roda.innerHTML = face + '</svg><div class="ponteiro" id="ponteiro"></div><div class="eixo"></div><div class="fio" id="fio"></div><div class="balao" id="balao" role="region" aria-live="polite"></div>';
+    const pont = document.getElementById('ponteiro'), balao = document.getElementById('balao'), fio = document.getElementById('fio');
+    ANOS.forEach((a, i) => {
+      const t = ang(i) * Math.PI / 180, x = CX + Math.cos(t) * R, y = CY - Math.sin(t) * R;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ano'; b.style.left = x + 'px'; b.style.top = y + 'px';
+      b.innerHTML = `${a}<span>${n(a)}</span>`; b.setAttribute('aria-label', `${a}, ${rotProvas(a)}`); b.dataset.i = i;
+      roda.appendChild(b);
+    });
+    const botoes = [...roda.querySelectorAll('.ano')];
+    let atual = -1, tFecha;
+    const abre = (i) => {
+      clearTimeout(tFecha);
+      if (i !== atual) {
+        atual = i; const a = ANOS[i];
+        botoes.forEach((b, k) => b.classList.toggle('on', k === i));
+        pont.style.rotate = (90 - ang(i)) + 'deg';
+        balao.innerHTML = cab(a) + blocosHtml(a);
+        const b = botoes[i], bx = parseFloat(b.style.left), by = parseFloat(b.style.top);
+        const w = 340, h = balao.offsetHeight, left = Math.max(-190, Math.min(440 - w + 20, bx - w / 2));
+        const base = CY - R - 52;                                        // sempre acima de todos os anos: nunca cobre outro ano
+        balao.style.left = left + 'px'; balao.style.top = (base - h) + 'px'; balao.style.setProperty('--cauda', (bx - left) + 'px');
+        fio.style.left = (bx - 1) + 'px'; fio.style.top = (base + 8) + 'px'; fio.style.height = Math.max(0, by - 36 - base - 8) + 'px';
+      }
+      balao.classList.add('aberto'); fio.classList.add('aberto');
+    };
+    botoes.forEach((b, i) => { b.addEventListener('mouseenter', () => abre(i)); b.addEventListener('focus', () => abre(i)); b.addEventListener('click', () => abre(i)); });
+    roda.addEventListener('mouseleave', () => { tFecha = setTimeout(() => { balao.classList.remove('aberto'); fio.classList.remove('aberto'); }, 900); });
+    balao.addEventListener('mouseenter', () => clearTimeout(tFecha));
+    abre(ANOS.length - 1);
+  })();
+
+  // 2. Linha do tempo
+  (() => {
+    const lt = document.getElementById('lt');
+    lt.innerHTML = '<div class="lt-trilho"><div class="lt-cheio" id="lt-cheio"></div></div><div class="lt-cartao" id="lt-cartao"></div>';
+    const cheio = document.getElementById('lt-cheio'), cartao = document.getElementById('lt-cartao');
+    const L = 30, larg = () => lt.clientWidth - 60;
+    const pos = (i) => L + larg() * i / (ANOS.length - 1);
+    const nos = ANOS.map((a, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lt-no'; b.innerHTML = `<i></i><b>${a}</b>`;
+      b.setAttribute('aria-label', `${a}, ${rotProvas(a)}`); lt.appendChild(b); return b; });
+    const coloca = () => nos.forEach((b, i) => { b.style.left = pos(i) + 'px'; });
+    const abre = (i) => {
+      const a = ANOS[i]; nos.forEach((b, k) => b.classList.toggle('on', k === i));
+      cheio.style.width = (larg() * i / (ANOS.length - 1)) + 'px';
+      cartao.innerHTML = cab(a) + blocosHtml(a);
+      const w = 340, x = pos(i), left = Math.max(0, Math.min(lt.clientWidth - w, x - w / 2));
+      cartao.style.left = left + 'px'; cartao.style.setProperty('--cauda', (x - left) + 'px');
+    };
+    nos.forEach((b, i) => { b.addEventListener('mouseenter', () => abre(i)); b.addEventListener('focus', () => abre(i)); });
+    coloca(); abre(ANOS.length - 1); addEventListener('resize', () => { coloca(); });
+  })();
+
+  // 3. Leque
+  (() => {
+    const leque = document.getElementById('leque'), painel = document.getElementById('lq-painel');
+    const ordem = [...ANOS];                                          // 2020 à esquerda, 2026 à direita (por cima)
+    const cartas = ordem.map((a, k) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'carta';
+      c.innerHTML = `<b>${a}</b><small>${rotProvas(a)}</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>`;
+      c.setAttribute('aria-label', `${a}, ${rotProvas(a)}`); c.style.zIndex = k + 1; leque.appendChild(c); return c; });
+    const N = cartas.length, abertura = 34;
+    const posiciona = (sel) => cartas.forEach((c, k) => {
+      const rot = -abertura / 2 + abertura * k / (N - 1);
+      const sobe = k === sel ? -46 : 0, afasta = sel < 0 ? 0 : (k < sel ? -5 : k > sel ? 5 : 0);
+      c.style.transform = `rotate(${rot + afasta}deg) translateY(${sobe}px) scale(${k === sel ? 1.08 : 1})`;
+      c.classList.toggle('on', k === sel); c.style.zIndex = k === sel ? 20 : k + 1;
+    });
+    const abre = (k) => { posiciona(k); const a = ordem[k]; painel.innerHTML = cab(a) + fasesHtml(a); };
+    cartas.forEach((c, k) => { c.addEventListener('mouseenter', () => abre(k)); c.addEventListener('focus', () => abre(k)); });
+    abre(N - 1);
+  })();
+
+  // 4. Abas
+  (() => {
+    const tri = document.getElementById('ab-trilho'), cx = document.getElementById('ab-cartoes');
+    tri.innerHTML = '<span class="ab-pilula" id="ab-pilula"></span>';
+    const pil = document.getElementById('ab-pilula'); const ordem = [...ANOS].reverse();
+    const bs = ordem.map((a) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ab-ano'; b.textContent = a; b.setAttribute('role', 'tab'); tri.appendChild(b); return b; });
+    let atual = -1;
+    const abre = (k) => {
+      if (k === atual) return; atual = k; const a = ordem[k];
+      bs.forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-selected', String(i === k)); });
+      pil.style.left = bs[k].offsetLeft + 'px'; pil.style.width = bs[k].offsetWidth + 'px';
+      cx.innerHTML = PROVAS[a].map(([ed, fase, q, h], i) => `<button type="button" class="ab-c" style="--k:${i}" data-sim="Uece ${ed === 'Especial' ? a + ' Especial (EaD)' : ed + ' – ' + fase}"><span><b>${fase === 'EaD' ? 'Especial EaD' : fase}</b><small>${ed === 'Especial' ? a : ed} · ${q} questões · ${h} h</small></span><i>${SETA}</i></button>`).join('');
+    };
+    bs.forEach((b, k) => { b.addEventListener('mouseenter', () => abre(k)); b.addEventListener('click', () => abre(k)); b.addEventListener('focus', () => abre(k)); });
+    const recoloca = () => { if (atual < 0) return; pil.style.left = bs[atual].offsetLeft + 'px'; pil.style.width = bs[atual].offsetWidth + 'px'; };
+    abre(0); document.fonts.ready.then(recoloca); addEventListener('resize', recoloca);
+  })();
+</script>
+</body>
+</html>
