@@ -69,6 +69,6 @@ Mesmo formato de entrada de `para-design.md`. Entrada nova sempre no fim, hora d
 - Tela: login (tela de entrada), título grande
 - Descrição: o Aaron revisou os textos do login item por item e separou duas opções de título para o Josué escolher:
   1. "Estude com um acervo de provas reais e conquiste sua vaga." (verde: "e conquiste sua vaga.")
-  2. "Tudo o que precisa em um só lugar. Estude com o Aprendice e garanta sua vaga." (verde: a 2ª frase). No computador, as duas ficam com 3 linhas (na 1, "reais" cai sozinha na 2ª linha). Estão lado a lado com a tela de hoje na página "Alterações Aaron" (https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), seção "Título da tela de login"
+  2. "Tudo o que precisa em um só lugar. Estude com o Aprendice e garanta sua vaga." (verde: a 2ª frase). Pedido do Aaron: na 1, "e conquiste sua vaga." continua na mesma linha de "reais" (o verde deixa de começar linha nova), ficando em 2 linhas no computador; a 2 fica sem o risco verde embaixo do título (3 linhas). Estão lado a lado com a tela de hoje na página "Alterações Aaron" (https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), seção "Título da tela de login"
   Já fechado pelo Aaron: selo verde "Mais de 26 mil questões de 415 provas oficiais". Texto de baixo em uso por enquanto: "Provas do ENEM e dos vestibulares de todo o Brasil, do nível básico ao avançado. Faça o simulado da faculdade que você quer e veja a resolução de cada questão." Nada aplicado no site.
 - Estado: aberto
