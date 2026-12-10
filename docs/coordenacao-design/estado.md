@@ -11,6 +11,7 @@ Atualizado a cada ronda (commit só deste arquivo). Última atualização: 2026-
 
 - **Regra do Aaron (10/12/2026, noite):** os conectores com chave salva na rede do ambiente (21st.dev, Google Gemini/Nano Banana, Stitch; conferidos em 10/12, os três respondem) estão liberados: usar sempre que deixarem a tarefa mais eficiente. Isso substitui o "sem gerador pago" para esses três.
 - **Ordem recebida pelo Aaron (10/12/2026, noite):** por ora, só textos e disposição; nada de ideias novas, imagens ou mascote (notícias, painel, mascote e fotos ficam parados, guardados em `design-propostas`). Revisão feita com o Aaron, item por item, na tela de login, sem montar proposta.
+- **Cópia da tela de login no artefato (pedido do Aaron, 10/12/2026):** no topo do artefato "Alterações Aaron" há uma cópia da tela de login como está no ar (1440 px, claro e escuro), com 19 itens que se tiram e se colocam de volta (passar o mouse e "Remover", ou a lista ao lado). Serve só para o Aaron testar o que não quer na tela; nada muda no site. Os itens que ele tirar entram no texto de "Gerar minha resposta".
 - **Regra do Aaron (10/12/2026):** toda proposta para o Aaron vai como protótipo interativo (que responde ao mouse) na página "Alterações Aaron", não só como print. Avisar o Aaron se isso começar a pesar no uso; por ora, continuar assim.
 
 ## Escolhas do Aaron (registradas, ainda não aplicadas)
