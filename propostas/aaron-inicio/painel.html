@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aba Início: painel de estudos (proposta interativa)</title>
+<style>
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url('fontes/inter-tight-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url('fontes/inter-tight-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; font-display: swap; src: url('fontes/familjen-grotesk-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+  @font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; font-display: swap; src: url('fontes/familjen-grotesk-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: 'Caveat'; font-weight: 400 700; font-display: swap; src: url('fontes/caveat-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+
+  :root {
+    --fundo: #F3EEE4; --cartao: #FCFAF5; --linha: #E4DDD0; --trilho: #ECE6DA; --texto: #2B2722; --suave: #6A6358; --tinta: #2B2722; --creme: #FCFAF5; --lima: #B6D312; --claro: #CFC8BC;
+    --titulo: 'Inter Tight', system-ui, sans-serif; --fonte: 'Familjen Grotesk', system-ui, sans-serif; --mola: cubic-bezier(.34, 1.4, .64, 1);
+  }
+  body.escuro { --fundo: #1E1B17; --cartao: #28241F; --linha: #3A352E; --trilho: #34302A; --texto: #EDE7DC; --suave: #B5AC9E; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.45 var(--fonte); transition: background .3s, color .3s; }
+  main { max-width: 1180px; margin: 0 auto; padding: 30px 32px 80px; }
+  .cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 18px; }
+  .cab h1 { font: 800 30px/1.15 var(--titulo); letter-spacing: -.03em; margin: 0 0 4px; }
+  .cab p { margin: 0; color: var(--suave); max-width: 720px; }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; border: 1px solid var(--linha); background: var(--cartao); }
+  .seg button { border: 0; background: none; color: var(--suave); font: 600 14px/1 var(--fonte); padding: 9px 14px; border-radius: 99px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--texto); color: var(--fundo); }
+  .legenda-tags { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 22px; font-size: 14px; color: var(--suave); }
+  .legenda-tags span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* grade do painel */
+  .grade { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+  .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: span 12; }
+  .bloco { position: relative; background: var(--cartao); border: 1px solid var(--linha); border-radius: 22px; padding: 20px 22px 22px; transition: opacity .25s, filter .25s, box-shadow .25s, background .3s; }
+  .bloco.fora { opacity: .35; filter: grayscale(.8); }
+  .bloco h2 { margin: 0; font: 800 19px/1.2 var(--titulo); letter-spacing: -.02em; }
+  .bloco .sub { margin: 2px 0 0; font-size: 14px; color: var(--suave); }
+  .topo-bloco { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+
+  /* etiqueta de proposta em cada bloco */
+  .tag { position: absolute; top: -11px; left: 18px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 99px; font: 700 12px/1.4 var(--fonte); background: var(--cartao); border: 1px solid var(--linha); color: var(--suave); z-index: 2; }
+  .tag b { display: grid; place-items: center; min-width: 20px; height: 20px; border-radius: 99px; background: var(--texto); color: var(--fundo); font: 800 11.5px/1 var(--titulo); }
+  .tag.novo { border-color: #8FA712; color: #55650A; } body.escuro .tag.novo { color: #C6E23A; border-color: #5E7210; }
+  .tag.melhor { border-color: #C99A0C; color: #7A5D00; } body.escuro .tag.melhor { color: #E8B616; border-color: #7A5D00; }
+  .quero { position: absolute; top: -11px; right: 18px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 99px; background: var(--cartao); border: 1px solid var(--linha); font: 600 12.5px/1.4 var(--fonte); cursor: pointer; z-index: 2; user-select: none; }
+  .quero input { accent-color: #5E7210; margin: 0; width: 14px; height: 14px; }
+
+  /* números grandes */
+  .num { font: 800 40px/1 var(--titulo); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .num small { font: 700 17px/1 var(--titulo); letter-spacing: -.01em; color: var(--suave); margin-left: 4px; }
+  .rot { font-size: 14px; color: var(--suave); margin-top: 4px; }
+
+  /* 1. meta da semana */
+  .meta { display: flex; align-items: center; gap: 16px; }
+  .anel { width: 92px; height: 92px; flex: none; }
+  .anel circle { fill: none; stroke-width: 10; }
+  .anel .fundo-anel { stroke: var(--trilho); }
+  .anel .feito { stroke: var(--lima); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 1.2s cubic-bezier(.22, .8, .24, 1); }
+  .anel text { font: 800 22px var(--titulo); fill: var(--texto); letter-spacing: -.03em; }
+  /* 2. sequência */
+  .dias7 { display: flex; gap: 6px; margin-top: 12px; }
+  .dias7 span { flex: 1; display: grid; justify-items: center; gap: 5px; font-size: 12px; color: var(--suave); }
+  .dias7 i { width: 100%; height: 26px; border-radius: 8px; background: var(--trilho); }
+  .dias7 .sim i { background: var(--lima); }
+  .dias7 .hoje { color: var(--texto); font-weight: 700; }
+  .dias7 .hoje i { box-shadow: inset 0 0 0 2px var(--texto); }
+
+  /* 4. ingresso (resumo do que já existe) */
+  .ingresso { display: grid; grid-template-columns: minmax(0, 1fr) 230px; padding: 0; border: 0; background: none; }
+  .ing-a { background: var(--tinta); color: var(--creme); border-radius: 22px 0 0 22px; padding: 24px 28px; }
+  body.escuro .ing-a { background: #36312A; }
+  .ing-a .olho { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--lima); }
+  .ing-a h3 { margin: 4px 0 2px; font: 800 46px/1 var(--titulo); letter-spacing: -.035em; }
+  .ing-a .mao { font: 700 32px/1.1 'Caveat', cursive; color: var(--lima); }
+  .anos-mini { display: inline-flex; gap: 3px; padding: 4px; margin-top: 12px; border-radius: 13px; background: rgba(255, 255, 255, .07); }
+  .anos-mini span { padding: 8px 12px; border-radius: 10px; font: 800 15px/1 var(--titulo); }
+  .anos-mini span:first-child { background: var(--lima); color: var(--tinta); }
+  .ing-b { background: var(--lima); color: var(--tinta); border-radius: 0 22px 22px 0; display: grid; place-content: center; text-align: center; padding: 18px; border-left: 2.5px dashed rgba(43, 39, 34, .5); }
+  .ing-b small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .ing-b strong { font: 800 54px/1 var(--titulo); letter-spacing: -.04em; margin: 6px 0 0; }
+  .ing-b span { font-weight: 700; }
+
+  /* 5. plano de hoje */
+  .plano { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .plano li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--fundo); cursor: pointer; transition: background .2s; }
+  .plano li:hover { background: var(--trilho); }
+  .plano .marca { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--claro); display: grid; place-items: center; transition: background .2s, border-color .2s; }
+  .plano .marca svg { width: 14px; height: 14px; opacity: 0; fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .plano li.feito .marca { background: var(--lima); border-color: var(--lima); } .plano li.feito .marca svg { opacity: 1; }
+  .plano li.feito .tarefa b { text-decoration: line-through; color: var(--suave); }
+  .tarefa b { display: block; font: 700 15.5px/1.25 var(--titulo); }
+  .tarefa small { font-size: 13px; color: var(--suave); }
+  .plano em { font-style: normal; font-size: 13px; color: var(--suave); white-space: nowrap; }
+  .barra-plano { height: 8px; border-radius: 99px; background: var(--trilho); overflow: hidden; margin-top: 4px; }
+  .barra-plano i { display: block; height: 100%; background: var(--lima); border-radius: 99px; transition: width .5s var(--mola); }
+
+  /* 6. revisão (já existe) */
+  .rev { display: flex; align-items: center; gap: 16px; }
+  .rev .num { font-size: 64px; }
+  .seta-btn { margin-left: auto; width: 54px; height: 54px; border-radius: 50%; background: var(--texto); color: var(--fundo); display: grid; place-items: center; flex: none; }
+  .seta-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .semana-rev { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 14px; align-items: end; height: 74px; }
+  .semana-rev span { display: grid; gap: 4px; justify-items: center; font-size: 12px; color: var(--suave); align-self: end; }
+  .semana-rev i { width: 100%; border-radius: 6px 6px 3px 3px; background: var(--texto); opacity: .85; }
+  .semana-rev .hoje i { background: var(--lima); opacity: 1; }
+
+  /* 7. continue */
+  .cont { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+  .cont .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #E3FCE0; color: #138404; font: 800 20px var(--titulo); }
+  body.escuro .cont .ico { background: #173613; color: #51A948; }
+  .cont b { font: 700 17px/1.2 var(--titulo); display: block; }
+  .cont small { color: var(--suave); font-size: 13.5px; }
+  .escada { display: flex; gap: 3px; margin-top: 8px; }
+  .escada i { flex: 1; height: 7px; border-radius: 3px; background: var(--trilho); }
+  .escada i.ok { background: #3FA535; } .escada i.agora { background: var(--texto); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 99px; padding: 11px 18px; background: var(--texto); color: var(--fundo); font: 700 14.5px/1 var(--fonte); cursor: pointer; text-decoration: none; white-space: nowrap; }
+
+  /* 8. desempenho */
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 4px 0 18px; }
+  .kpis > div { padding: 0 18px; border-left: 1px solid var(--linha); } .kpis > div:first-child { padding-left: 0; border-left: 0; }
+  .delta { display: inline-block; margin-left: 8px; vertical-align: middle; letter-spacing: 0; font: 700 14px var(--fonte); color: #2F7D1F; } body.escuro .delta { color: #8FD47F; }
+  .duas { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; }
+  .graf-tit { font: 700 14px/1.2 var(--fonte); margin: 0 0 8px; }
+  .graf-tit span { color: var(--suave); font-weight: 400; }
+  .linha-graf { width: 100%; height: auto; display: block; overflow: visible; }
+  .linha-graf .grade-l { stroke: var(--linha); stroke-width: 1; }
+  .linha-graf .eixo-t { fill: var(--suave); font: 12px var(--fonte); }
+  .linha-graf .serie { fill: none; stroke: var(--texto); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .linha-graf .area { fill: var(--lima); opacity: .22; }
+  .linha-graf .cruz { stroke: var(--suave); stroke-width: 1; stroke-dasharray: 3 3; }
+  .linha-graf .ponto { fill: var(--cartao); stroke: var(--texto); stroke-width: 2; }
+  .linha-graf .rot-fim { fill: var(--texto); font: 700 13px var(--fonte); }
+  .mats { display: grid; gap: 9px; }
+  .mat { display: grid; grid-template-columns: 150px minmax(0, 1fr) 96px; align-items: center; gap: 12px; font-size: 14.5px; cursor: default; }
+  .mat .nome { display: flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+  .mat .nome i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .mat .trilho { height: 10px; border-radius: 99px; background: var(--trilho); overflow: hidden; }
+  .mat .trilho i { display: block; height: 100%; border-radius: 99px; transition: width .6s var(--mola); }
+  .mat .val { text-align: right; font-variant-numeric: tabular-nums; } .mat .val b { font-weight: 700; } .mat .val small { color: var(--suave); }
+  .mat:hover .trilho { box-shadow: 0 0 0 2px var(--linha); }
+
+  /* 9. onde mais erra */
+  .erros { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .erros li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 14px; background: var(--fundo); }
+  .pct { font: 800 20px/1 var(--titulo); letter-spacing: -.03em; text-align: center; }
+  .pct small { display: block; font: 600 11px var(--fonte); color: var(--suave); margin-top: 3px; letter-spacing: 0; }
+  .erros b { display: block; font: 700 15px/1.25 var(--titulo); } .erros small { color: var(--suave); font-size: 13px; }
+  .btn-s { border: 1.5px solid var(--linha); background: var(--cartao); color: var(--texto); border-radius: 99px; padding: 8px 13px; font: 700 13px/1 var(--fonte); cursor: pointer; white-space: nowrap; }
+  .btn-s:hover { border-color: var(--texto); }
+
+  /* 10. níveis */
+  .niveis { display: grid; gap: 12px; }
+  .nivel { display: grid; grid-template-columns: 112px minmax(0, 1fr) 46px; gap: 12px; align-items: center; font-size: 14.5px; }
+  .nivel .trilho { height: 12px; border-radius: 99px; background: var(--trilho); overflow: hidden; }
+  .nivel .trilho i { display: block; height: 100%; border-radius: 99px; background: var(--texto); }
+  .nivel b { text-align: right; font-variant-numeric: tabular-nums; }
+  .dica-nivel { margin: 14px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--fundo); font-size: 13.5px; color: var(--suave); }
+  .dica-nivel b { color: var(--texto); }
+
+  /* 11. simulados */
+  .sims { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .sims li { display: grid; grid-template-columns: minmax(0, 1fr) 120px 56px; gap: 14px; align-items: center; padding: 11px 12px; border-radius: 14px; background: var(--fundo); }
+  .sims b { display: block; font: 700 15px/1.25 var(--titulo); } .sims small { color: var(--suave); font-size: 13px; }
+  .sims .trilho { height: 8px; border-radius: 99px; background: var(--trilho); overflow: hidden; } .sims .trilho i { display: block; height: 100%; border-radius: 99px; background: var(--texto); }
+  .sims .nota { font: 800 18px/1 var(--titulo); text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* 12. constância (mapa) */
+  .mapa { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 22px); gap: 5px; margin-top: 4px; }
+  .mapa i { width: 22px; height: 22px; border-radius: 4px; background: var(--trilho); }
+  .mapa i:hover { outline: 2px solid var(--texto); outline-offset: 1px; }
+  .mapa-cont { display: flex; gap: 10px; align-items: flex-start; }
+  .mapa-dias { display: grid; grid-template-rows: repeat(7, 22px); gap: 5px; font-size: 11px; color: var(--suave); margin-top: 4px; }
+  .mapa-dias span { line-height: 22px; }
+  .mapa-leg { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--suave); margin-top: 12px; }
+  .mapa-leg i { width: 13px; height: 13px; border-radius: 3px; }
+  .mapa-resumo { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 28px; margin-top: 16px; }
+  .mapa-resumo .num { font-size: 26px; }
+
+  /* 13. cobertura da prova */
+  .cob-topo { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .cob { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 26px; }
+  .cob .mat { grid-template-columns: 158px minmax(0, 1fr) 40px; font-size: 13.5px; }
+
+  /* dica flutuante */
+  .dica { position: fixed; z-index: 50; pointer-events: none; background: var(--tinta); color: var(--creme); padding: 8px 11px; border-radius: 10px; font-size: 13px; line-height: 1.35; max-width: 260px; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; box-shadow: 0 8px 22px rgba(0, 0, 0, .2); }
+  body.escuro .dica { background: #EDE7DC; color: #1E1B17; }
+  .dica.on { opacity: 1; transform: none; }
+  .dica b { font-weight: 700; }
+
+  .embutido .cab h1, .embutido .cab p { display: none; } .embutido .cab { justify-content: flex-end; margin-bottom: 0; } .embutido main { padding-top: 18px; padding-bottom: 30px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<script>if (window.self !== window.top) document.documentElement.classList.add('embutido');</script>
+<main>
+  <div class="cab">
+    <div>
+      <h1>Aba Início: o painel dos seus estudos</h1>
+      <p>Proposta com dados de exemplo de um aluno que estuda há 2 meses para a Unesp. Passe o mouse nos gráficos, troque o período e marque as tarefas do dia. Em cada bloco, desmarque “Quero” para ver a tela sem ele.</p>
+    </div>
+    <div class="seg" id="tema"><button type="button" data-t="claro" aria-pressed="true">Claro</button><button type="button" data-t="escuro" aria-pressed="false">Escuro</button></div>
+  </div>
+  <div class="legenda-tags"><span><span class="tag novo" style="position:static"><b>·</b>Novo</span> bloco que não existe hoje</span><span><span class="tag melhor" style="position:static"><b>·</b>Melhorado</span> existe e ganha mais informação</span><span><span class="tag" style="position:static"><b>·</b>Já existe</span> fica como está</span></div>
+
+  <div class="grade" id="grade">
+    <!-- 1 meta -->
+    <section class="bloco c4" data-id="1" data-nome="Meta da semana">
+      <div class="topo-bloco"><div><h2>Meta da semana</h2><p class="sub">questões respondidas de seg a dom</p></div></div>
+      <div class="meta">
+        <svg class="anel" viewBox="0 0 92 92" aria-hidden="true"><circle class="fundo-anel" cx="46" cy="46" r="38"/><circle class="feito" id="anel" cx="46" cy="46" r="38" stroke-dasharray="238.8" stroke-dashoffset="238.8"/><text x="46" y="54" text-anchor="middle">61%</text></svg>
+        <div><div class="num">92<small>de 150</small></div><div class="rot">faltam 58: cerca de 15 por dia até domingo</div></div>
+      </div>
+    </section>
+    <!-- 2 sequência -->
+    <section class="bloco c4" data-id="2" data-nome="Dias seguidos">
+      <div class="topo-bloco"><div><h2>Dias seguidos</h2><p class="sub">estudou pelo menos 10 questões no dia</p></div></div>
+      <div class="num">12<small>dias</small></div>
+      <div class="dias7" id="dias7"></div>
+    </section>
+    <!-- 3 tempo -->
+    <section class="bloco c4" data-id="3" data-nome="Tempo de estudo">
+      <div class="topo-bloco"><div><h2>Tempo de estudo</h2><p class="sub">nesta semana</p></div></div>
+      <div class="num">5 h<small>40 min</small></div>
+      <div class="rot">média de 57 min por dia · <b style="color:var(--texto)">+48 min</b> que na semana passada</div>
+      <div class="semana-rev" id="tempo7" style="height:52px;margin-top:10px"></div>
+    </section>
+
+    <!-- 4 ingresso -->
+    <section class="bloco c12 ingresso" data-id="4" data-nome="Sua prova (cartão da prova)">
+      <div class="ing-a"><span class="olho">Sua prova</span><h3>Unesp</h3><div class="mao">Faça um simulado</div>
+        <div class="anos-mini"><span>2026</span><span>2025</span><span>2024</span><span>2023</span><span>2022</span><span>2021</span><span>2020</span></div></div>
+      <div class="ing-b"><small>Faltam</small><strong>34</strong><span>dias · 13 jan</span></div>
+    </section>
+
+    <!-- 5 plano de hoje -->
+    <section class="bloco c7" data-id="5" data-nome="Plano de hoje">
+      <div class="topo-bloco"><div><h2>Plano de hoje</h2><p class="sub">montado pela sua revisão e pelo que mais cai na Unesp</p></div><div style="text-align:right;min-width:120px"><b id="plano-n">1 de 3</b><div class="barra-plano"><i id="plano-barra" style="width:33%"></i></div></div></div>
+      <ul class="plano" id="plano">
+        <li class="feito"><span class="marca"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tarefa"><b>Revisar 18 questões</b><small>as que você errou ou acertou com dúvida</small></span><em>12 min</em></li>
+        <li><span class="marca"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tarefa"><b>Física · Eletrodinâmica, nível intermediário</b><small>seu menor acerto e cai em 9 de cada 10 provas da Unesp</small></span><em>10 questões · 15 min</em></li>
+        <li><span class="marca"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tarefa"><b>Biologia · 1ª lei de Mendel</b><small>continuar de onde parou</small></span><em>11 questões · 14 min</em></li>
+      </ul>
+    </section>
+    <!-- 6 revisão -->
+    <section class="bloco c5" data-id="6" data-nome="Revisão de hoje">
+      <div class="topo-bloco"><div><h2>Revisão</h2><p class="sub">o que você errou volta até acertar</p></div></div>
+      <div class="rev"><div class="num">18</div><div><b style="font:700 17px/1.2 var(--titulo)">questões para revisar</b><div class="rot">cerca de 12 minutos</div></div><span class="seta-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></div>
+      <div class="semana-rev" id="rev7"></div>
+    </section>
+
+    <!-- 7 continue -->
+    <section class="bloco c12" data-id="7" data-nome="Continue de onde parou">
+      <div class="cont"><span class="ico">B</span>
+        <div><small>Continue de onde parou · Biologia</small><b>Genética: 1ª lei de Mendel · nível intermediário</b>
+          <div class="escada" id="escada" title=""></div><small id="escada-txt">questão 7 de 18 · você acertou 5 das 6 que fez</small></div>
+        <a class="btn" href="#" onclick="return false">Continuar <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </section>
+
+    <!-- 8 desempenho -->
+    <section class="bloco c12" data-id="8" data-nome="Seu desempenho">
+      <div class="topo-bloco"><div><h2 style="font-size:24px">Seu desempenho</h2></div><div class="seg" id="periodo"><button type="button" data-p="7" aria-pressed="false">7 dias</button><button type="button" data-p="30" aria-pressed="true">30 dias</button><button type="button" data-p="tudo" aria-pressed="false">Tudo</button></div></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="duas">
+        <div><p class="graf-tit">Acerto por semana <span>· últimas 8 semanas</span></p><svg class="linha-graf" id="linha" viewBox="0 0 520 210" role="img" aria-label="Acerto por semana nas últimas 8 semanas, de 58% a 71%"></svg></div>
+        <div><p class="graf-tit">Acerto por matéria <span id="mats-per">· 30 dias</span></p><div class="mats" id="mats"></div></div>
+      </div>
+    </section>
+
+    <!-- 9 onde mais erra -->
+    <section class="bloco c7" data-id="9" data-nome="Onde você mais erra">
+      <div class="topo-bloco"><div><h2>Onde você mais erra</h2><p class="sub">conteúdos com pelo menos 15 questões feitas, do menor acerto para o maior</p></div></div>
+      <ul class="erros">
+        <li><div class="pct">41%<small>acerto</small></div><div><b>Física · Eletrodinâmica</b><small>intermediário · 17 questões · a pegadinha que mais pega: resistores em paralelo</small></div><button class="btn-s" type="button">Treinar</button></li>
+        <li><div class="pct">45%<small>acerto</small></div><div><b>Química · Estequiometria</b><small>avançado · 22 questões · erra mais quando tem rendimento</small></div><button class="btn-s" type="button">Treinar</button></li>
+        <li><div class="pct">52%<small>acerto</small></div><div><b>Matemática · Funções</b><small>intermediário · 25 questões · erra mais na leitura do gráfico</small></div><button class="btn-s" type="button">Treinar</button></li>
+      </ul>
+    </section>
+    <!-- 10 níveis -->
+    <section class="bloco c5" data-id="10" data-nome="Acerto por nível">
+      <div class="topo-bloco"><div><h2>Acerto por nível</h2><p class="sub">todas as matérias, 30 dias</p></div></div>
+      <div class="niveis" id="niveis"></div>
+      <p class="dica-nivel">Você está pronto para mais questões <b>avançadas</b> em Português e Biologia: acerta mais de 80% no intermediário.</p>
+    </section>
+
+    <!-- 11 simulados -->
+    <section class="bloco c6" data-id="11" data-nome="Seus simulados">
+      <div class="topo-bloco"><div><h2>Seus simulados</h2><p class="sub">os últimos 3; a nota subiu 7 pontos desde o primeiro</p></div></div>
+      <ul class="sims" id="sims"></ul>
+    </section>
+    <!-- 12 constância -->
+    <section class="bloco c6" data-id="12" data-nome="Constância (mapa dos dias)">
+      <div class="topo-bloco"><div><h2>Constância</h2><p class="sub">questões por dia nas últimas 13 semanas</p></div></div>
+      <div class="mapa-cont"><div class="mapa-dias"><span>seg</span><span></span><span>qua</span><span></span><span>sex</span><span></span><span>dom</span></div><div class="mapa" id="mapa" role="img" aria-label="Mapa de questões por dia nas últimas 13 semanas"></div></div>
+      <div class="mapa-leg" id="mapa-leg"></div>
+      <div class="mapa-resumo"><div><div class="num" id="m-dias"></div><div class="rot">dias com estudo</div></div><div><div class="num" id="m-total"></div><div class="rot">questões</div></div><div><div class="num">12</div><div class="rot">maior sequência</div></div></div>
+    </section>
+
+    <!-- 13 cobertura -->
+    <section class="bloco c12" data-id="13" data-nome="Preparação para a prova (temas que mais caem)">
+      <div class="cob-topo"><div style="flex:1"><h2>Sua preparação para a Unesp</h2><p class="sub">quantos dos temas que mais caem na Unesp você já treinou (pelo menos 5 questões e 60% de acerto)</p></div><div style="text-align:right"><div class="num" id="cob-tot"></div><div class="rot">dos temas que mais caem</div></div></div>
+      <div class="cob" id="cob"></div>
+    </section>
+  </div>
+</main>
+<div class="dica" id="dica" role="tooltip"></div>
+
+<script>
+  const MATS = [
+    ['mat', 'Matemática', '#1F3FA6', '#6B93F6'], ['por', 'Português', '#8A3FD1', '#B679FC'], ['qui', 'Química', '#D31A8D', '#F65BB0'],
+    ['bio', 'Biologia', '#3FA535', '#51A948'], ['fis', 'Física', '#F27700', '#F27700'], ['his', 'História', '#75451D', '#B77B4C'],
+    ['geo', 'Geografia', '#0F6E7A', '#59A0AB'], ['ing', 'Inglês', '#AC002A', '#FE3E3A'], ['fs', 'Filosofia e Sociologia', '#E8B616', '#E8B616'],
+  ];
+  const escuro = () => document.body.classList.contains('escuro');
+  const corMat = (m) => (escuro() ? m[3] : m[2]);
+  // [questões, acerto] por matéria e período (dados de exemplo)
+  const DES = {
+    7: { mat: [42, .71], por: [35, .80], qui: [28, .61], bio: [30, .77], fis: [12, .50], his: [8, .75], geo: [10, .70], ing: [6, .83], fs: [4, .75] },
+    30: { mat: [168, .68], por: [150, .78], qui: [120, .63], bio: [132, .74], fis: [60, .55], his: [40, .72], geo: [44, .68], ing: [30, .80], fs: [22, .73] },
+    tudo: { mat: [410, .66], por: [380, .76], qui: [300, .62], bio: [330, .72], fis: [150, .56], his: [96, .71], geo: [110, .67], ing: [70, .79], fs: [54, .70] },
+  };
+  const DIAS_EST = { 7: ['6', 'de 7 dias'], 30: ['24', 'de 30 dias'], tudo: ['61', 'dias de estudo'] };
+  const ANTES = { 7: 66, 30: 64, tudo: null };            // acerto do período anterior, para a variação
+  const pct = (x) => Math.round(x * 100) + '%';
+
+  // dica flutuante: qualquer elemento com data-dica
+  const dica = document.getElementById('dica');
+  const mostra = (html, x, y) => { dica.innerHTML = html; dica.classList.add('on'); const w = dica.offsetWidth, h = dica.offsetHeight;
+    dica.style.left = Math.min(innerWidth - w - 8, x + 14) + 'px'; dica.style.top = Math.max(8, y - h - 12) + 'px'; };
+  const esconde = () => dica.classList.remove('on');
+  document.addEventListener('mousemove', (e) => { const t = e.target.closest('[data-dica]'); if (t) mostra(t.dataset.dica, e.clientX, e.clientY); else if (!e.target.closest('#linha')) esconde(); });
+
+  // 1. anel da meta
+  requestAnimationFrame(() => setTimeout(() => { document.getElementById('anel').style.strokeDashoffset = 238.8 * (1 - 92 / 150); }, 150));
+  // 2. dias da semana
+  const SEM = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'], FEITO = [1, 1, 1, 1, 0, 0, 0], QS = [24, 18, 31, 19, 0, 0, 0];
+  document.getElementById('dias7').innerHTML = SEM.map((d, i) => `<span class="${FEITO[i] ? 'sim' : ''} ${i === 3 ? 'hoje' : ''}" data-dica="<b>${d}${i === 3 ? ' (hoje)' : ''}</b>: ${i > 3 ? 'ainda não chegou' : QS[i] + ' questões'}"><i></i>${d}</span>`).join('');
+  // 3. tempo por dia (barras)
+  const MIN = [62, 48, 85, 45, 0, 0, 0], maxM = 90;
+  document.getElementById('tempo7').innerHTML = SEM.map((d, i) => `<span class="${i === 3 ? 'hoje' : ''}" data-dica="<b>${d}</b>: ${MIN[i] ? MIN[i] + ' min' : i > 3 ? 'ainda não chegou' : 'sem estudo'}"><i style="height:${Math.max(3, MIN[i] / maxM * 34)}px;${MIN[i] ? '' : 'opacity:.25'}"></i>${d}</span>`).join('');
+  // 5. plano de hoje
+  const plano = document.getElementById('plano');
+  const contaPlano = () => { const t = plano.children.length, f = plano.querySelectorAll('.feito').length; document.getElementById('plano-n').textContent = `${f} de ${t}`; document.getElementById('plano-barra').style.width = (f / t * 100) + '%'; };
+  plano.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) { li.classList.toggle('feito'); contaPlano(); } });
+  // 6. revisão dos próximos dias
+  const REV = [18, 9, 14, 6, 11, 4, 8], DR = ['Hoje', 'sex', 'sáb', 'dom', 'seg', 'ter', 'qua'];
+  document.getElementById('rev7').innerHTML = REV.map((n, i) => `<span class="${i === 0 ? 'hoje' : ''}" data-dica="<b>${DR[i]}</b>: ${n} questões para revisar"><i style="height:${n / 18 * 44}px"></i>${DR[i]}</span>`).join('');
+  // 7. escada do conteúdo
+  const ESC = [1, 1, 1, 1, 1, 1, 2, ...Array(11).fill(0)];
+  document.getElementById('escada').innerHTML = ESC.map((s, i) => `<i class="${s === 1 ? 'ok' : s === 2 ? 'agora' : ''}" data-dica="Questão ${i + 1}${s === 1 ? ': feita' : s === 2 ? ': a próxima' : ''}"></i>`).join('');
+
+  // 8. desempenho
+  let periodo = 30;
+  const desenhaDes = () => {
+    const d = DES[periodo]; const n = Object.values(d).reduce((s, x) => s + x[0], 0), ac = Object.values(d).reduce((s, x) => s + x[0] * x[1], 0) / n;
+    const delta = ANTES[periodo] != null ? Math.round(ac * 100) - ANTES[periodo] : null;
+    document.getElementById('kpis').innerHTML = `
+      <div><div class="num">${n}</div><div class="rot">questões feitas</div></div>
+      <div><div class="num">${pct(ac)}${delta != null ? `<span class="delta">${delta >= 0 ? '+' : ''}${delta} pontos</span>` : ''}</div><div class="rot">de acerto${delta != null ? ' · comparado ao período anterior' : ''}</div></div>
+      <div><div class="num">${DIAS_EST[periodo][0]}</div><div class="rot">${DIAS_EST[periodo][1]}</div></div>
+      <div><div class="num">${periodo === 7 ? '5 h 40' : periodo === 30 ? '23 h' : '47 h'}</div><div class="rot">de estudo</div></div>`;
+    document.getElementById('mats-per').textContent = '· ' + (periodo === 'tudo' ? 'desde o começo' : periodo + ' dias');
+    document.getElementById('mats').innerHTML = MATS.map((m) => { const [q, a] = d[m[0]];
+      return `<div class="mat" data-dica="<b>${m[1]}</b>: ${q} questões, ${Math.round(q * a)} certas (${pct(a)})"><span class="nome"><i style="background:${corMat(m)}"></i>${m[1]}</span><span class="trilho"><i style="width:${a * 100}%;background:${corMat(m)}"></i></span><span class="val"><b>${pct(a)}</b> <small>${q} q.</small></span></div>`; }).join('');
+  };
+  document.getElementById('periodo').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; periodo = b.dataset.p === 'tudo' ? 'tudo' : +b.dataset.p;
+    document.querySelectorAll('#periodo button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); desenhaDes(); });
+
+  // linha do acerto por semana, com cruz e dica
+  const SEMS = [58, 61, 60, 64, 66, 65, 69, 71], RS = ['20 out', '27 out', '3 nov', '10 nov', '17 nov', '24 nov', '1 dez', '8 dez'];
+  const svg = document.getElementById('linha');
+  const W = 520, H = 210, L = 38, R = 470, T = 12, B = 180, y = (v) => B - (v - 40) / 60 * (B - T), x = (i) => L + i * (R - L) / (SEMS.length - 1);
+  const desenhaLinha = () => {
+    let s = '';
+    for (const v of [40, 60, 80, 100]) s += `<line class="grade-l" x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}"/><text class="eixo-t" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`;
+    SEMS.forEach((_, i) => { if (i % 2 === 1 || i === SEMS.length - 1) s += `<text class="eixo-t" x="${x(i)}" y="${B + 20}" text-anchor="middle">${RS[i]}</text>`; });
+    const pts = SEMS.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+    s += `<polygon class="area" points="${L},${B} ${pts} ${R},${B}"/><polyline class="serie" points="${pts}"/>`;
+    s += `<circle class="ponto" cx="${x(SEMS.length - 1)}" cy="${y(SEMS.at(-1))}" r="4.5"/><text class="rot-fim" x="${x(SEMS.length - 1) + 10}" y="${y(SEMS.at(-1)) + 4}">71%</text>`;
+    s += `<line class="cruz" id="cruz" x1="0" x2="0" y1="${T}" y2="${B}" style="display:none"/><circle class="ponto" id="cruz-p" r="5" style="display:none"/>`;
+    s += `<rect x="${L - 10}" y="${T}" width="${R - L + 20}" height="${B - T}" fill="transparent" id="alvo-linha"/>`;
+    svg.innerHTML = s;
+    const alvo = svg.querySelector('#alvo-linha'), cruz = svg.querySelector('#cruz'), cp = svg.querySelector('#cruz-p');
+    alvo.addEventListener('mousemove', (e) => { const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W;
+      const i = Math.max(0, Math.min(SEMS.length - 1, Math.round((px - L) / ((R - L) / (SEMS.length - 1)))));
+      cruz.setAttribute('x1', x(i)); cruz.setAttribute('x2', x(i)); cruz.style.display = ''; cp.setAttribute('cx', x(i)); cp.setAttribute('cy', y(SEMS[i])); cp.style.display = '';
+      mostra(`<b>Semana de ${RS[i]}</b><br>${SEMS[i]}% de acerto${i ? ` · ${SEMS[i] - SEMS[i - 1] >= 0 ? '+' : ''}${SEMS[i] - SEMS[i - 1]} pontos` : ''}`, e.clientX, e.clientY); });
+    alvo.addEventListener('mouseleave', () => { cruz.style.display = 'none'; cp.style.display = 'none'; esconde(); });
+  };
+
+  // 10. níveis
+  const NIV = [['Básico', .84, 212], ['Intermediário', .67, 388], ['Avançado', .48, 166]];
+  document.getElementById('niveis').innerHTML = NIV.map(([n, a, q]) => `<div class="nivel" data-dica="<b>${n}</b>: ${q} questões, ${pct(a)} de acerto"><span>${n}</span><span class="trilho"><i style="width:${a * 100}%"></i></span><b>${pct(a)}</b></div>`).join('');
+  // 11. simulados
+  const SIMS = [['Unesp 2024 · 1ª fase', 'prova inteira · 3 dez · 4 h 12 min', 61, 90], ['Biologia: Genética e Evolução', 'por conteúdo · 28 nov · 38 min', 15, 20], ['Unesp 2023 · 1ª fase', 'prova inteira · 20 nov · 4 h 31 min', 55, 90]];
+  document.getElementById('sims').innerHTML = SIMS.map(([t, s, a, n]) => `<li data-dica="<b>${t}</b><br>${a} de ${n} questões certas"><div><b>${t}</b><small>${s}</small></div><span class="trilho"><i style="width:${a / n * 100}%"></i></span><span class="nota">${Math.round(a / n * 100)}%</span></li>`).join('');
+
+  // 12. mapa de constância (13 semanas x 7 dias), escala de uma cor só (lima), do claro ao escuro
+  const RAMPA = { claro: ['var(--trilho)', '#E3ECB4', '#CFE06A', '#B6D312', '#7E930A'], escuro: ['var(--trilho)', '#3E4A12', '#5E7210', '#8FA712', '#C6E23A'] };
+  const LIM = [0, 1, 10, 20, 30];
+  const nivelQ = (q) => (q === 0 ? 0 : q < 10 ? 1 : q < 20 ? 2 : q < 30 ? 3 : 4);
+  let sem = 7; const MAPA = [];
+  for (let w = 0; w < 13; w++) for (let d = 0; d < 7; d++) { sem = (sem * 9301 + 49297) % 233280; const r = sem / 233280; const ultimo = w === 12 && d > 3;
+    const q = ultimo ? null : r < .18 - w * .008 ? 0 : Math.round(6 + r * 22 + w * 1.4); MAPA.push(q); }
+  const DIA0 = new Date(2026, 8, 14);   // segunda-feira, 13 semanas atrás
+  const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], DS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+  const desenhaMapa = () => {
+    const rp = RAMPA[escuro() ? 'escuro' : 'claro'];
+    document.getElementById('mapa').innerHTML = MAPA.map((q, i) => { const dt = new Date(DIA0.getTime() + i * 864e5), rot = `${DS[i % 7]}, ${dt.getDate()} ${MES[dt.getMonth()]}`;
+      return q == null ? '<i style="visibility:hidden"></i>' : `<i style="background:${rp[nivelQ(q)]}" data-dica="<b>${rot}</b>: ${q ? q + ' questões' : 'sem estudo'}"></i>`; }).join('');
+    document.getElementById('mapa-leg').innerHTML = 'menos ' + rp.map((c, k) => `<i style="background:${c}" data-dica="${k === 0 ? 'nenhuma questão' : k === 4 ? '30 ou mais questões' : `${LIM[k]} a ${LIM[k + 1] - 1} questões`}"></i>`).join('') + ' mais';
+  };
+  const feitos = MAPA.filter((q) => q); document.getElementById('m-dias').textContent = feitos.length; document.getElementById('m-total').textContent = feitos.reduce((s, q) => s + q, 0).toLocaleString('pt-BR');
+
+  // 13. cobertura da prova-alvo
+  const COB = { mat: [9, 12], por: [8, 10], qui: [5, 9], bio: [7, 10], fis: [3, 8], his: [4, 7], geo: [4, 7], ing: [3, 4], fs: [2, 5] };
+  const totC = Object.values(COB).reduce((s, x) => [s[0] + x[0], s[1] + x[1]], [0, 0]);
+  document.getElementById('cob-tot').innerHTML = `${totC[0]}<small>de ${totC[1]}</small>`;
+  const desenhaCob = () => { document.getElementById('cob').innerHTML = MATS.map((m) => { const [a, n] = COB[m[0]];
+    return `<div class="mat" data-dica="<b>${m[1]}</b>: ${a} de ${n} temas que mais caem na Unesp já treinados${n - a ? `<br>faltam ${n - a}` : ''}"><span class="nome"><i style="background:${corMat(m)}"></i>${m[1]}</span><span class="trilho"><i style="width:${a / n * 100}%;background:${corMat(m)}"></i></span><span class="val"><b>${a}/${n}</b></span></div>`; }).join(''); };
+
+  // seleção dos blocos (vai para a resposta na página "Alterações Aaron")
+  const TIPO = { 1: 'novo', 2: 'melhor', 3: 'novo', 4: '', 5: 'novo', 6: '', 7: 'novo', 8: 'melhor', 9: 'novo', 10: 'novo', 11: 'novo', 12: 'novo', 13: 'novo' };
+  const ROT = { novo: 'Novo', melhor: 'Melhorado', '': 'Já existe' };
+  document.querySelectorAll('.bloco').forEach((b) => {
+    const id = b.dataset.id, t = TIPO[id];
+    b.insertAdjacentHTML('afterbegin', `<span class="tag ${t}"><b>${id}</b>${ROT[t]}</span><label class="quero"><input type="checkbox" checked> Quero</label>`);
+    b.querySelector('.quero input').addEventListener('change', (e) => b.classList.toggle('fora', !e.target.checked));
+  });
+  window.estadoPainel = () => [...document.querySelectorAll('.bloco')].map((b) => ({ id: +b.dataset.id, nome: b.dataset.nome, quero: b.querySelector('.quero input').checked }));
+
+  // tema
+  const redesenha = () => { desenhaDes(); desenhaLinha(); desenhaMapa(); desenhaCob(); };
+  document.getElementById('tema').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#tema button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); document.body.classList.toggle('escuro', b.dataset.t === 'escuro'); redesenha(); });
+  redesenha();
+</script>
+</body>
+</html>
