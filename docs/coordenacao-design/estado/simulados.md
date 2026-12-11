@@ -20,6 +20,7 @@ Sessão: session_01Tq253XY5NJfAH9wmzhrfyy. Atualizado: 2026-12-11 (5 propostas d
 
 ## Pedido do Aaron (11/12, pela coordenação)
 - 5 propostas clicáveis da escolha de prova e ano em `docs/coordenacao-design/propostas/simulados-provas/` (opcao-1 a 5, commit 3ff9c112). Só proposta: nada no site. A coordenação junta no artefato do Aaron.
+- 11/12: antes (antes/), analise.md e opcao-6.html (recomendada: 2 + linha do tempo da 3, abas de ano, o que cai por matéria) entregues, commit 3552dfe4. Ordem: 1ª opção 2, 2ª opção 3; descartadas 1, 4 e 5. Revisor independente: achados corrigidos.
 
 ## Fila da coordenação (09/12)
 1. simulados-3-proxima-neutro (entregue) · 2. simulados-4-folha-escuro (entregue) · 3. resposta no mesmo lugar (toca .q-lado-a-lado: avisar a coordenação antes) · 4. barra do simulado por conteúdo.
