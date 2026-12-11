@@ -1,5 +1,5 @@
 diff --git a/app/src/estilo/inicio.css b/app/src/estilo/inicio.css
-index 9fdbe9f8..0dd2f07d 100644
+index c8f3511a..dd202f34 100644
 --- a/app/src/estilo/inicio.css
 +++ b/app/src/estilo/inicio.css
 @@ -376,6 +376,17 @@ button.in2-link { background: none; font-family: inherit; cursor: pointer; }
@@ -20,19 +20,11 @@ index 9fdbe9f8..0dd2f07d 100644
  .in2-rev-sem { list-style: none; margin: 0; padding: 0 0 0 24px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center;
    font-size: 12px; color: var(--lapis); border-left: 1px solid var(--linha); }
  /* cada dia com o seu número em cima (só quando há questão) e barra com altura mínima visível (em aprovação, 03/12/2026) */
-@@ -403,6 +414,7 @@ button.in2-link { background: none; font-family: inherit; cursor: pointer; }
-   .in2-rev { grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 16px; padding: 18px; }
-   .in2-rev-num { gap: 10px; } .in2-rev-num b { font-size: 64px; } .in2-rev-num span { font-size: 13px; } .in2-rev-num strong { font-size: 15px; }
-   .in2-rev-btn { width: 50px; height: 50px; }
-+  .in2-rev-passo { grid-column: 1 / -1; justify-content: space-between; } .in2-rev-passo > span { text-align: left; } .in2-rev-passo b { font-size: 16px; } .in2-rev-passo small { font-size: 13px; }
-   .in2-rev-sem { grid-column: 1 / -1; border-left: 0; padding: 14px 0 0; border-top: 1px solid var(--linha); } .in2-rev-sem i { height: 34px; }
- }
- @media (min-width: 701px) and (max-width: 1100px) {
 diff --git a/app/src/telas/Inicio.tsx b/app/src/telas/Inicio.tsx
-index 1b2dcf47..903a4b6b 100644
+index a9d2b8a2..d7f43b9d 100644
 --- a/app/src/telas/Inicio.tsx
 +++ b/app/src/telas/Inicio.tsx
-@@ -13,7 +13,7 @@ import { minutosDe, segPorQuestao } from '../logica/hoje';
+@@ -14,7 +14,7 @@ import { minutosDe, segPorQuestao } from '../logica/hoje';
  import { useIndiceProvas } from '../dados/provasCompletas';
  import { filaRetirada, progressoEscada, questoesVencidas, atividadeRecente, semana } from '../logica/estatisticas';
  import { desempenhoPeriodo, diasDeConstancia } from '../logica/inicio';
@@ -41,7 +33,7 @@ index 1b2dcf47..903a4b6b 100644
  import { Carregando, plural, useTitulo } from '../ui/comum';
  import { nomeProva } from '../ui/revisao/AgendaRevisao';
  import { regiaoDoEstado } from '../ui/FiltroRegiao';
-@@ -193,6 +193,25 @@ export function sessaoDeHoje(fila: number, metaSemanal: number | undefined, feit
+@@ -187,6 +187,25 @@ export function sessaoDeHoje(fila: number, metaSemanal: number | undefined, feit
    return Math.min(fila, Math.max(0, metaDoDia(metaSemanal) - feitasHoje));
  }
  
@@ -67,7 +59,7 @@ index 1b2dcf47..903a4b6b 100644
  /** Revisão de hoje: o número grande é o que "Revisar agora" abre; ao lado, os próximos 7 dias com o número de cada um. */
  function RevisaoDeHoje({ todas, e }: { todas: MateriaRevisao[]; e: Estado }) {
    const agora = Date.now();
-@@ -202,6 +221,7 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaRevisao[]; e: Estado }) {
+@@ -196,6 +215,7 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaRevisao[]; e: Estado }) {
    const seg = segPorQuestao(e.materias);
    const n = sessaoDeHoje(fila, e.perfil?.meta, semana(e, agora).hoje);
    const cumpriu = n === 0 && fila > 0; // a meta do dia já foi feita e ainda há fila
@@ -75,7 +67,7 @@ index 1b2dcf47..903a4b6b 100644
    const max = Math.max(1, ...sem.map((x) => x.n));
    // com sessão menor que a fila, a 1ª coluna é a fila inteira (o "hoje" é o número grande)
    const nomeDia = (x: { dia: number }, k: number) => (k === 0 ? (n < fila ? 'Fila' : 'Hoje') : SEMANA[new Date(x.dia).getDay()]);
-@@ -212,10 +232,20 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaRevisao[]; e: Estado }) {
+@@ -206,10 +226,20 @@ function RevisaoDeHoje({ todas, e }: { todas: MateriaRevisao[]; e: Estado }) {
          <span>
            <strong>{n === 1 ? 'questão para revisar' : 'questões para revisar'}</strong>
            {cumpriu ? 'meta do dia feita' : n ? tempoCurto(minutosDe(n, seg)) : 'tudo em dia'}
