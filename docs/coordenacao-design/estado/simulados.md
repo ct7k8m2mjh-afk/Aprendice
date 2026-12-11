@@ -1,6 +1,6 @@
 # Estado — Designer Simulados
 
-Sessão: session_01Tq253XY5NJfAH9wmzhrfyy. Atualizado: 2026-12-09 (propostas 3 e 4 entregues).
+Sessão: session_01Tq253XY5NJfAH9wmzhrfyy. Atualizado: 2026-12-11 (5 propostas da escolha de prova e ano entregues).
 
 ## Feito
 - Primeiro turno: leitura obrigatória, ambiente preparado (`npm ci`, `converte.py`), envio testado (`git push --dry-run` ok).
@@ -17,6 +17,9 @@ Sessão: session_01Tq253XY5NJfAH9wmzhrfyy. Atualizado: 2026-12-09 (propostas 3 e
 - Ao aplicar a simulados-3 com Sim: registrar no DESIGN.md que o neutro do simulado é o grafite do "Entregar" (#2B2D33/#D9DBE0) e anotar a divergência com a tinta da marca para a coordenação.
 - **Parado por ordem da coordenação (09/12):** depois das 1–2, esperar a página de aprovação abrir. Itens 3 (resposta no mesmo lugar, toca .q-lado-a-lado) e 4 (barra do simulado por conteúdo) ficam para depois.
 - `.fr-q` de telas.css passou a ser deste designer (coordenação, 09/12; só SimuladoExec usa — conferir com grep antes de cada commit).
+
+## Pedido do Aaron (11/12, pela coordenação)
+- 5 propostas clicáveis da escolha de prova e ano em `docs/coordenacao-design/propostas/simulados-provas/` (opcao-1 a 5, commit 3ff9c112). Só proposta: nada no site. A coordenação junta no artefato do Aaron.
 
 ## Fila da coordenação (09/12)
 1. simulados-3-proxima-neutro (entregue) · 2. simulados-4-folha-escuro (entregue) · 3. resposta no mesmo lugar (toca .q-lado-a-lado: avisar a coordenação antes) · 4. barra do simulado por conteúdo.
