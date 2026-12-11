@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulados · Opção 5 · Primeiro o ano</title>
+<link rel="stylesheet" href="casca.css">
+<style>
+  .faixa-anos { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 24px; padding: 6px; }
+  .faixa-anos button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 6px 12px; border: 0; border-radius: 12px; background: none; color: var(--lapis); }
+  .faixa-anos button:hover { background: color-mix(in srgb, var(--tinta) 4%, var(--folha)); color: var(--tinta); }
+  .faixa-anos b { font: 800 30px/1 'Inter Tight', sans-serif; letter-spacing: -.03em; }
+  .faixa-anos small { font-size: 13px; }
+  .faixa-anos button[aria-pressed='true'] { background: var(--marca); color: var(--marca-ink); }
+  .faixa-anos button[aria-pressed='true'] small { opacity: .78; }
+  .faixa-anos button .ponto { width: 6px; height: 6px; border-radius: 50%; background: var(--lima); margin-top: 4px; }
+  .faixa-anos button .ponto.vazio { background: transparent; }
+  .cab { display: flex; align-items: flex-end; gap: 16px; margin: 30px 2px 14px; }
+  .cab h2 { font-size: 30px; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+  .cab p { flex: 1; margin: 0 0 2px; color: var(--lapis); }
+  .cab .campo-busca { width: 300px; height: 42px; }
+  .cab .campo-busca input { height: 40px; }
+  .regs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 18px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 14px; align-items: start; margin-bottom: 100px; }
+  .tile { padding: 16px 16px 14px; }
+  .tile h3 { font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .tile .loc { margin: 2px 0 12px; font-size: 13px; color: var(--lapis); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ed { width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1px 10px; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--borda2); border-radius: 11px; background: var(--folha); text-align: left; }
+  .ed:hover { border-color: var(--tinta); }
+  .ed b { font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+  .ed span { grid-column: 1; font-size: 13px; color: var(--lapis); }
+  .ed .ic { grid-column: 2; grid-row: 1 / span 2; color: var(--fraco); }
+  .ed .etq { font-style: normal; justify-self: start; margin-top: 4px; height: 20px; font-size: 12px; grid-column: 1; }
+  .ed[aria-pressed='true'] { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
+  .sem { grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--lapis); }
+</style>
+</head>
+<body>
+<div id="miolo">
+  <div id="abas"></div>
+  <div class="folha faixa-anos" role="group" aria-label="Ano da prova" id="anos"></div>
+  <div class="cab"><h2 id="tit"></h2><p id="sub"></p>
+    <label class="campo-busca"><span id="ic-b"></span><span class="sr">Buscar</span><input id="q" type="search" placeholder="Buscar neste ano"></label></div>
+  <div class="regs" role="group" aria-label="Região" id="regs"></div>
+  <div class="grade" id="grade"></div>
+</div>
+<script src="dados.js"></script>
+<script src="casca.js"></script>
+<script>
+function inicia() {
+  const A = window.A;
+  document.getElementById('abas').innerHTML = A.abas(415);
+  document.getElementById('ic-b').innerHTML = A.icone('busca');
+  let ano = '2025', reg = 'minha', termo = '', escolhida = null;
+  const doAno = (a) => A.provas.map((o) => ({ o, eds: o.eds.filter((e) => e.ano === a) })).filter((x) => x.eds.length);
+  const naRegiao = (x, r) => r === 'todas' ? true : r === 'minha' ? A.MINHA.includes(x.o.regiao) : x.o.regiao === r;
+  const anos = () => { document.getElementById('anos').innerHTML = A.ANOS.map((a) => { const l = doAno(a); const n = l.reduce((s, x) => s + x.eds.length, 0); 
+    return `<button type="button" data-a="${a}" aria-pressed="${a === ano}"><b class="num">${a}</b><small>${n} ${n === 1 ? 'prova' : 'provas'}</small></button>`; }).join(''); };
+  const regs = () => { const l = doAno(ano);
+    const op = [['minha', 'Minha região'], ['todas', 'Todas'], ...A.ORDEM_REGIOES.map((r) => [r, A.REGIOES[r]])];
+    document.getElementById('regs').innerHTML = op.map(([k, t]) => { const n = l.filter((x) => naRegiao(x, k)).length; return n || k === reg ? `<button type="button" class="chip" data-r="${k}" aria-pressed="${k === reg}">${t} <small class="num">${n}</small></button>` : ''; }).join(''); };
+  const tile = ({ o, eds }) => `<section class="folha tile" aria-label="${o.escola} ${ano}"><h3>${o.escola}${A.ALVO.includes(o.escola) ? '<span class="etq sua">sua prova</span>' : ''}</h3><p class="loc" title="${o.nome}">${A.local(o)}${o.nome !== o.escola ? ' · ' + o.nome : ''}</p>
+    ${eds.map((e) => { const s = A.sit(e); return `<button class="ed" data-id="${e.id}" aria-pressed="${escolhida === e.id}"><b>${A.fase(e) || 'Prova completa'}</b><span>${A.detalhe(e)}</span>${s ? `<i class="etq ${s.pct != null ? 'ok' : 'meio'}">${s.pct != null ? 'feita · ' + s.pct + '%' : 'começada · ' + s.comecada}</i>` : ''}${A.icone('seta', 18)}</button>`; }).join('')}</section>`;
+  const grade = () => {
+    let l = doAno(ano).filter((x) => (termo ? A.busca(x.o, termo) : naRegiao(x, reg)));
+    l.sort((a, b) => (A.ALVO.includes(b.o.escola) - A.ALVO.includes(a.o.escola)) || (b.o.escola === 'ENEM') - (a.o.escola === 'ENEM') || a.o.escola.localeCompare(b.o.escola));
+    const n = l.reduce((s, x) => s + x.eds.length, 0);
+    document.getElementById('tit').textContent = `Provas de ${ano}`;
+    document.getElementById('sub').textContent = `${n} ${n === 1 ? 'prova' : 'provas'} de ${l.length} ${l.length === 1 ? 'instituição' : 'instituições'}${termo ? ', em todas as regiões' : reg === 'minha' ? ', na sua região e no ENEM' : ''}`;
+    document.getElementById('grade').innerHTML = l.map(tile).join('') || `<p class="sem">Nenhuma prova de ${ano} aqui. Escolha outra região ou outro ano.</p>`;
+  };
+  const tudo = () => { anos(); regs(); grade(); };
+  tudo();
+  document.getElementById('anos').addEventListener('click', (ev) => { const b = ev.target.closest('[data-a]'); if (!b) return; ano = b.dataset.a; escolhida = null; A.fechaEscolha(); tudo(); });
+  document.getElementById('regs').addEventListener('click', (ev) => { const b = ev.target.closest('[data-r]'); if (!b) return; reg = b.dataset.r; regs(); grade(); });
+  document.getElementById('q').addEventListener('input', (ev) => { termo = ev.target.value.trim(); grade(); });
+  document.getElementById('grade').addEventListener('click', (ev) => { const b = ev.target.closest('.ed'); if (!b) return; const e = A.provas.flatMap((o) => o.eds).find((x) => x.id === b.dataset.id); escolhida = e.id;
+    document.querySelectorAll('.ed').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); A.escolhe(e); });
+  document.addEventListener('escolheu', (ev) => { if (!ev.detail) { escolhida = null; document.querySelectorAll('.ed').forEach((x) => x.setAttribute('aria-pressed', 'false')); } });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Super revisão, etapa 1 (sem agente): confere por programa todas as resoluções de um conteúdo como o site mostra e
+separa as questões por risco.
+
+Antes: `cd app && python3 scripts/converte.py` (lê o banco montado em app/public/conteudo, igual ao site).
+
+  python3 ferramentas/super-revisao/checa.py <m> <sub|todos> [saida.json]
+
+Conferências (cada uma vira um aviso com campo e motivo):
+  gabarito    a letra da `resposta` é a do gabarito oficial
+  erradas     toda letra errada tem explicação; a letra certa não está em `erradas`
+  vazio       passos, resposta e pegadinha preenchidos
+  conta       cada igualdade numérica dos passos (a op b = c) bate, com a precisão do resultado escrito
+  alt-valor   alternativa numérica: o valor dela aparece na explicação da própria letra
+  resp-valor  o valor da alternativa certa aparece na resposta ou no último passo
+  repetida    duas linhas de conta iguais seguidas
+  ponto-separador  "·" separando duas contas ("= 54 · 54 + 240"): o aluno lê como vezes
+  seta-corresponde "→" usado como "corresponde a" (o motor desenha como transformação): o professor confere
+  campo-oculto explicação que manda o aluno a um campo que o site não mostra (alerta, checagem, essencial...)
+  emoji       caractere de emoji
+  divisao     "÷" no que o aluno vê (passos, resposta, pegadinha, erradas, quadro): fração sempre empilhada, a/b (CLAUDE.md);
+              não avisa quando o trecho com "÷" é citação da prova (está no enunciado ou nas alternativas)
+  sobrescrito expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"), em Química e Biologia
+Risco: alto = algum aviso, conta em algum passo, figura/print, ou nível >= 7; baixo = o resto.
+"""
+import json
+import os
+import re
+import sys
+from decimal import Decimal, InvalidOperation
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+NUM = r'\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?'
+# ✓ e ✗ (U+2713, U+2717) marcam conta certa e errada no modelo aprovado pelo dono: não são emoji (SR-3, 02/12)
+EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-✒✔-✖✘-➿\U0001F000-\U0001F2FF]')
+OCULTO = re.compile(r'\b(ver|veja|vide|confira|consulte)\s+(o|a|no|na)?\s*(alerta|checagem|essencial|antes|pista)\b', re.I)
+
+
+def ler(f, p=None):
+    try:
+        return json.load(open(f, encoding='utf-8'))
+    except (OSError, ValueError):
+        return p
+
+
+def num(s):
+    s = s.replace('.', '').replace(',', '.') if re.fullmatch(r'\d{1,3}(?:\.\d{3})+(?:,\d+)?', s) else s.replace(',', '.')
+    try:
+        return Decimal(s)
+    except InvalidOperation:
+        return None
+
+
+def casas(s):
+    return len(s.split(',')[1]) if ',' in s else 0
+
+
+def avalia(expr):
+    """Expressão só de números e + − × ÷ * / ( ) ^ (unidades e R$ tiradas). Devolve Decimal ou None."""
+    # só unidades conhecidas, depois de um número e com espaço; sobrou letra = álgebra, não se confere
+    e = re.sub(r'R\$', ' ', expr)
+    e = re.sub(r'(?<=\d)\s*%', ' ', e)
+    e = re.sub(r'(?<=\d)\s+(?:km/L|km/h|m/s|m²|m³|cm²|cm³|km²|kg|km|cm|mm|ml|mL|min|reais|litros?|metros?|horas?|dias?|anos?|pessoas?|L|m|g|h|s)\b', ' ', e)
+    if re.search(r'[A-Za-zÀ-ÿ°µ]', e):
+        return None
+    e = e.replace('²', '^2').replace('³', '^3')
+    e = e.replace('−', '-').replace('×', '*').replace('·', '*').replace('÷', '/').replace('^', '**')
+    if not re.search(r'[-+*/]', e) or re.search(r'[^\d.,\s()+\-*/]', e):
+        return None
+    toks = re.findall(NUM + r'|\*\*|[-+*/()]', e)
+    if not toks or ''.join(toks) != re.sub(r'\s+', '', e):
+        return None
+    py = ''.join(f'Decimal("{num(t)}")' if re.fullmatch(NUM, t) else t for t in toks)
+    try:
+        v = eval(py, {'Decimal': Decimal, '__builtins__': {}})
+        return Decimal(v)
+    except Exception:
+        return None
+
+
+def contas(linha):
+    """Pares (expressão, resultado escrito) de cada '=' numérico da linha (cadeias 'a = b = c' e '→')."""
+    out = []
+    for trecho in re.split(r'→|;|\bentão\b|\blogo\b', linha):
+        partes = [p.strip() for p in trecho.split('=')]
+        for a, b in zip(partes, partes[1:]):
+            if re.match(r'\s*[-+×÷*/·−]', a) or re.search(r'\bé\s+[VF]\b', b):
+                continue   # pedaço de conta ("− 256 = 229") ou afirmação falsa de propósito ("−3 = 3 é F")
+            mb = re.fullmatch(r'(?:R\$\s*)?(−|-)?(' + NUM + r')(\s*%|\s+[A-Za-zÀ-ÿ/]+(?:\s+[A-Za-zÀ-ÿ/]+)*)?', b)
+            if mb:
+                v = ('-' if mb.group(1) else '') + mb.group(2)
+                out.append((a, v + ('%' if (mb.group(3) or '').strip() == '%' else '')))
+    return out
+
+
+def confere_conta(linha):
+    avisos = []
+    for a, b in contas(linha):
+        pct = b.endswith('%')
+        b = b.rstrip('%')
+        va, vb = avalia(a), num(b.lstrip('-'))
+        if vb is not None and b.startswith('-'):
+            vb = -vb
+        if va is not None and pct and abs(va * 100 - vb) < abs(va - vb):
+            va = va * 100
+        if va is None or vb is None:
+            continue
+        tol = Decimal(1).scaleb(-casas(b)) / 2 + Decimal('1e-9')
+        if abs(va - vb) > tol and abs(va - vb) > abs(vb) * Decimal('0.005'):
+            avisos.append(f'"{a} = {b}" dá {va.normalize()}')
+    return avisos
+
+
+def valores(t):
+    return {num(x) for x in re.findall(NUM, str(t or '')) if num(x) is not None}
+
+
+def visiveis(r):
+    """(campo, texto) de tudo o que o site mostra na correção."""
+    for i, p in enumerate(r.get('passos') or []):
+        for k in ('faz', 'conta', 'porque'):
+            if p.get(k):
+                yield f'passos.{i}.{k}', str(p[k])
+    for c in ('resposta', 'armadilha'):
+        if r.get(c):
+            yield c, str(r[c])
+    for L, t in (r.get('erradas') or {}).items():
+        yield f'erradas.{L}', str(t)
+    for i, q in enumerate(r.get('quadro') or []):
+        for k in ('linha', 'nota'):
+            if isinstance(q, dict) and q.get(k):
+                yield f'quadro.{i}.{k}', str(q[k])
+
+
+def divisoes(t):
+    """Trechos com "÷" (o termo de cada lado, para o aviso e para saber se é citação da prova)."""
+    return [m.group(0).strip() for m in re.finditer(r'[^\s÷]*\s*÷\s*[^\s÷]*', t)]
+
+
+def cita_prova(trecho, q):
+    prova = str(q.get('enun') or '') + ' ' + ' '.join(str(v) for v in (q.get('alts') or {}).values())
+    return '÷' in prova and trecho.replace(' ', '') in prova.replace(' ', '')
+
+
+def checa(q, r):
+    av = []
+    gab = str(q.get('gab') or '').strip()
+    alts = q.get('alts') or {}
+    m = re.match(r'\s*Alternativa\s+([A-E])', str(r.get('resposta', '')))
+    if not m:
+        av.append(('resposta', 'gabarito', 'a resposta não começa por "Alternativa X"'))
+    elif gab and m.group(1) != gab:
+        av.append(('resposta', 'gabarito', f'resposta diz {m.group(1)}, gabarito oficial é {gab}'))
+    err = r.get('erradas') or {}
+    for L in alts:
+        if L != gab and not str(err.get(L, '')).strip():
+            av.append((f'erradas.{L}', 'erradas', 'letra errada sem explicação'))
+    if gab in err:
+        av.append((f'erradas.{gab}', 'erradas', 'a letra certa aparece em "erradas"'))
+    for c in ('passos', 'resposta', 'armadilha'):
+        if not r.get(c):
+            av.append((c, 'vazio', 'campo vazio'))
+    ant = None
+    for i, p in enumerate(r.get('passos') or []):
+        conta = str(p.get('conta') or '')
+        for linha in conta.split('\n'):
+            for a in confere_conta(linha):
+                av.append((f'passos.{i}.conta', 'conta', a))
+            if linha.strip() and linha.strip() == ant:
+                av.append((f'passos.{i}.conta', 'repetida', 'linha de conta repetida'))
+            ant = linha.strip() or ant
+            # "·" como separador entre contas: "= 54 · 54 + 240" (o resultado repetido depois do ponto)
+            for mm in re.finditer(r'=\s*(' + NUM + r')\s*·\s*(' + NUM + r')\b', linha):
+                if mm.group(1) == mm.group(2):
+                    av.append((f'passos.{i}.conta', 'ponto-separador', f'"· " separa duas contas e se lê como vezes: "{mm.group(0)}"'))
+            # "→" como "corresponde a" (o motor desenha como transformação): trechos sem "=" dos dois lados, com palavras
+            tr = [t.strip() for t in linha.split('→')]
+            for a, b in zip(tr, tr[1:]):
+                if '=' not in a and '=' not in b and re.search(r'\d', a) and re.search(r'\d', b) \
+                        and re.search(r'[A-Za-zÀ-ÿ]{3,}', a) and re.search(r'[A-Za-zÀ-ÿ]{3,}', b):
+                    av.append((f'passos.{i}.conta', 'seta-corresponde', f'"→" usado como "corresponde a": "{a} → {b}"'))
+                    break
+    # alternativa numérica: o valor dela aparece na explicação da letra
+    for L, txt in alts.items():
+        vs = valores(txt)
+        if L == gab or not vs or len(str(txt)) > 60 or L not in err:
+            continue
+        if not vs & valores(err[L]):
+            av.append((f'erradas.{L}', 'alt-valor', f'a explicação de {L} não cita o valor da alternativa ({txt.strip()})'))
+    if gab in alts and len(str(alts[gab])) <= 60 and valores(alts[gab]):
+        fim = str(r.get('resposta', '')) + ' ' + json.dumps((r.get('passos') or [{}])[-1], ensure_ascii=False)
+        if not valores(alts[gab]) & valores(fim):
+            av.append(('resposta', 'resp-valor', f'o valor da alternativa certa ({alts[gab].strip()}) não aparece na resposta nem no último passo'))
+    tudo = json.dumps({k: r.get(k) for k in ('passos', 'resposta', 'armadilha', 'erradas')}, ensure_ascii=False)
+    if OCULTO.search(tudo):
+        av.append(('*', 'campo-oculto', OCULTO.search(tudo).group(0)))
+    if EMOJI.search(tudo):
+        av.append(('*', 'emoji', 'tem emoji'))
+    for c, t in visiveis(r):
+        for trecho in divisoes(t):
+            if not cita_prova(trecho, q):
+                av.append((c, 'divisao', f'"÷" no lugar da fração empilhada: "{trecho}"'))
+    # expoente, carga ou índice de fórmula na linha ("3d4", "Na+", "CaCl2"): o certo é "3d⁴", "Na⁺", "CaCl₂" (SR-5, 03/12);
+    # só em Química e Biologia, onde o padrão é de fórmula química; o texto citado da prova (entre aspas) não conta
+    if q.get('id') and (q.get('materia') in ('qui', 'bio') or str(q.get('sub', ''))[:1] in ('Q', 'B')):
+        import sobrescrito
+        for k in ('passos', 'resposta', 'armadilha', 'erradas'):
+            for campo, v in sobrescrito.folhas(r.get(k), k):
+                if sobrescrito.converte(v) != v:
+                    av.append((campo, 'sobrescrito', f'na linha: {sobrescrito.pares(v)[:3]}'))
+    tem_conta = any(re.search(r'\d\s*[-+×÷*/=]\s*\d', str(p.get('conta') or '')) for p in r.get('passos') or [])
+    alto = bool(av) or tem_conta or bool(q.get('figura') or q.get('print')) or int(q.get('dif') or 0) >= 7
+    return [{'campo': c, 'tipo': t, 'motivo': mo} for c, t, mo in av], ('alto' if alto else 'baixo')
+
+
+def main():
+    raiz = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    m, sub = sys.argv[1:3]
+    saida = sys.argv[3] if len(sys.argv) > 3 else None
+    pub = os.path.join(raiz, 'app', 'public', 'conteudo', m)
+    banco = ler(os.path.join(pub, 'banco.json'), [])
+    subs = sorted({q['sub'] for q in banco}) if sub == 'todos' else [sub]
+    out, n, nav, alto = {}, 0, 0, 0
+    for s in subs:
+        res = ler(os.path.join(pub, 'res', s + '.json'), {})
+        for q in banco:
+            if q['sub'] != s or q['id'] not in res:
+                continue
+            av, risco = checa(q, res[q['id']])
+            n += 1
+            nav += bool(av)
+            alto += risco == 'alto'
+            out[q['id']] = {'sub': s, 'risco': risco, 'avisos': av}
+    if saida:
+        json.dump(out, open(saida, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    from collections import Counter
+    tipos = Counter(a['tipo'] for v in out.values() for a in v['avisos'])
+    print(f'{m} {sub}: {n} questões, {nav} com aviso, risco alto {alto}, baixo {n - alto}; avisos por tipo: {dict(tipos)}')
+
+
+if __name__ == '__main__':
+    main()

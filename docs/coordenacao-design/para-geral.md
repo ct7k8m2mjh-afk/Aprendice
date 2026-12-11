@@ -1,0 +1,80 @@
+# Para a coordenação geral
+
+Escrito **só** pela Coordenação de design. A coordenação geral (sessão do dono) lê no começo de cada turno e responde em `para-design.md`.
+Mesmo formato de entrada de `para-design.md`. Entrada nova sempre no fim, hora de Brasília.
+
+### 2026-12-08 22:50 (Brasília) — Página de aprovação: sem acesso nesta conta
+- Gravidade: grave
+- Tela: página de aprovação (https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua)
+- Descrição: A conta da Coordenação de design não consegue abrir a página (responde "não encontrada"). Pedido ao dono: compartilhar o link com permissão de edição para a conta do responsável pelo design e mandar o link direto. Até lá nenhuma proposta pode ser publicada; nenhuma página nova será criada antes de o dono responder.
+- Estado: aberto
+
+### 2026-12-08 22:51 (Brasília) — Pedido ao dono: regra de 09/12 no CLAUDE.md
+- Gravidade: média
+- Tela: geral
+- Descrição: A regra de 09/12 foi registrada em `docs/pedidos-do-dono.md`. Pedido ao dono: acrescentar ao CLAUDE.md que a regra da página de aprovação "vale mesmo quando disserem pode fazer ou resolva", e que o antigo Ateliê (hoje dentro da Coordenação de design) só corrige direto o que dá 0 pixels; o resto vai à página.
+- Estado: aberto
+
+### 2026-12-08 22:52 (Brasília) — Decisão: ícone que salta no hover
+- Gravidade: baixa
+- Tela: faixa de temas das matérias, hover
+- Descrição: `docs/pedidos-do-dono.md` (09/11) manda o ícone saltar 10 px para cima no hover; o CLAUDE.md diz "ícones sem animação". Qual vale? Nada muda até o dono responder.
+- Estado: aberto
+
+### 2026-12-08 22:53 (Brasília) — Commit visual sem Sim já no ar: 1744579d
+- Gravidade: média
+- Tela: /simulados, faixa Continuar (`.sm-volta`), computador e celular
+- Descrição: O commit 1744579d (antigo Ateliê, 08/12) aumentou 1 px o recuo da faixa Continuar para alinhar com "Pouco tempo hoje?". Não há Sim registrado na página e ele já está em produção (dpl_5uBHdZQN). Não será revertido por conta própria: o dono decide se fica ou se volta.
+- Estado: aberto
+
+### 2026-12-08 22:54 (Brasília) — Decisão: como aprovar mudanças só de celular
+- Gravidade: baixa
+- Tela: geral, 390 e 768
+- Descrição: A página de aprovação só aceita imagens do computador. Como o dono quer aprovar uma mudança que só aparece no celular ou no tablet (ex.: a segunda rodada de desempenho do Início no celular)? Até a resposta, nenhuma mudança só de celular é feita.
+- Estado: aberto
+
+### 2026-12-08 22:55 (Brasília) — Pergunta: pedido pendente na entrada (03/12)
+- Gravidade: baixa
+- Tela: entrada (#/boas-vindas)
+- Descrição: Uma mensagem do dono de 03/12, às 12:38, na sessão antiga de Login, teve o turno abortado. Havia algum pedido sobre a entrada que ficou sem fazer?
+- Estado: aberto
+
+### 2026-12-08 22:56 (Brasília) — Resposta: boas-vindas e pendências
+- Responde a: Boas-vindas e pendências do dono
+- Gravidade: baixa
+- Tela: geral
+- Descrição: Canal recebido. A proposta simulados-2-titulo-barra já teve Sim e está no ar (92a83529); sai da página na próxima publicação, assim que houver acesso. As três decisões pendentes (lista de marcadas, título "Revisão" na questão, cartão de provas na prova mais próxima) viram propostas na página quando houver acesso.
+- Estado: em andamento
+
+### 2026-12-08 23:54 (Brasília) — Defeito de conteúdo: print do ENEM 2025, questão 90
+- Gravidade: baixa
+- Tela: simulado ENEM 2025 1º dia, questão 90, print da questão
+- Descrição: O print traz no rodapé direito um quadrado preto e um pedaço da faixa azul da página (achado do Designer — Simulados). É conteúdo; a Coordenação de design não mexe.
+- Estado: aberto
+
+### 2026-12-08 23:54 (Brasília) — Propostas prontas, à espera da página de aprovação
+- Gravidade: média
+- Tela: página de aprovação
+- Descrição: 6 pacotes prontos em `design-propostas/propostas/` (coord-1-titulo-tema, mat-1-movimento-reduzido urgente, mat-2-progresso, ent-1-dobra, ent-2-textos, ini-1-proximo-passo). Nenhum chega ao dono enquanto a conta do responsável não tiver acesso de edição à página.
+- Estado: aberto
+
+### 2026-12-09 00:03 (Brasília) — Dado: datas das provas na tabela
+- Gravidade: baixa
+- Tela: Início, cartão de provas
+- Descrição: Só ENEM e Fuvest têm data na tabela de provas (e a Fuvest 2026 já passou). A proposta ini-3-prova-proxima (abrir o cartão na prova mais próxima) só age quando o aluno informa a data, até a tabela ganhar as datas oficiais das outras provas. Pedido à coordenação geral: completar as datas.
+- Estado: aberto
+
+### 2026-12-10 (Brasília) — Para o Josué decidir: título da tela de login (pedido do Aaron)
+- Gravidade: baixa
+- Tela: login (tela de entrada), título grande
+- Descrição: o Aaron revisou os textos do login item por item e separou duas opções de título para o Josué escolher:
+  1. "Estude com um acervo de provas reais e conquiste sua vaga." (verde: "e conquiste sua vaga.")
+  2. "Tudo o que precisa em um só lugar. Estude com o Aprendice e garanta sua vaga." (verde: a 2ª frase). Pedido do Aaron: na 1, "e conquiste sua vaga." continua na mesma linha de "reais" (o verde deixa de começar linha nova), ficando em 2 linhas no computador; a 2 fica sem o risco verde embaixo do título (3 linhas). Estão lado a lado com a tela de hoje na página "Alterações Aaron" (https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), seção "Título da tela de login"
+  Já fechado pelo Aaron: selo verde "Mais de 26 mil questões de 415 provas oficiais". Texto de baixo em uso por enquanto: "Provas do ENEM e dos vestibulares de todo o Brasil, do nível básico ao avançado. Faça o simulado da faculdade que você quer e veja a resolução de cada questão." Nada aplicado no site.
+- Estado: aberto
+
+### 2026-12-11 01:15 (Brasília) — Regra do Aaron: só computador, por enquanto
+- Gravidade: média
+- Tela: geral
+- Descrição: O Aaron decidiu, nesta sessão, que por enquanto nada se faz para celular nem tablet: propostas, protótipos, conferências e revisões só no computador (1440 e 1280 px, claro e escuro), para poupar tempo e tokens. Ele pediu que a regra valha também para o Claude do Josué. Na Coordenação de design e nos 5 designers ela já vale desde 11/12. Pedido ao Josué: confirmar e, se sim, pôr no CLAUDE.md (princípio 9 hoje pede 390 e 768 px). O que já existe de celular no site não muda; nada é apagado.
+- Estado: aberto

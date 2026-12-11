@@ -1,0 +1,420 @@
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { anteriorE, marcaRespondida, respostaDaVisita } from '../logica/historico';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
+import { useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
+import { materia as infoMateria } from '../dados/materias';
+import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
+import { questoesVencidas } from '../logica/estatisticas';
+import { retirada } from '../estado/migracao';
+import { agendaDe, filaDe, emDias } from '../logica/revisao';
+import { ehNivel, nivelDe, nomeNivel, ordemEvolucao } from '../logica/nivel';
+import { Carregando, cap, formataTempo, useTitulo } from '../ui/comum';
+import { Icone, type NomeIcone } from '../ui/Icone';
+import { AbasPainel, BotaoTelaCheia, EnunciadoQuestao, FonteQuestao, LinhaFonte, RespostaCartao, mostraPainel, useCronometro, type AbaPainel } from '../ui/QuestaoCartao';
+import { CartaoTeoriaView } from './Tema';
+import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
+import { ResolucaoView } from '../ui/Resolucao';
+import { urlPrint } from '../dados/conteudo';
+import { ehQuestaoAprendice, type Letra, type MateriaId, type Modulo, type Questao } from '../dados/tipos';
+import type { Tentativa } from '../estado/tipos';
+import { regiaoDoEstado } from '../ui/FiltroRegiao';
+import { filtraRegiao, passa, soDaRegiao } from '../logica/regiao';
+
+export function registraTentativa(m: MateriaId, id: string, t: Tentativa) {
+  atualizaMateria(m, (s) => {
+    const eq = s.q[id] || { tent: [] };
+    return { ...s, q: { ...s.q, [id]: { ...eq, tent: [...eq.tent, t] } }, ult: id };
+  });
+}
+
+export function alternaMarcada(m: MateriaId, id: string) {
+  atualizaMateria(m, (s) => {
+    const eq = s.q[id] || { tent: [] };
+    return { ...s, q: { ...s.q, [id]: { ...eq, rev: !eq.rev } } };
+  });
+}
+
+/** Responde a uma questão: escolha, pista, confirmação e resolução. Usada no conteúdo (evolução ou um nível) e na revisão. */
+/** Questão em duas colunas (computador): a tela inteira é da questão e da resolução, sem rolagem da página (dono,
+ *  02/12/2026). Lido da grade já desenhada, porque as colunas dependem do menu aberto ou fechado, não só da largura. */
+function useGradeDupla(): boolean {
+  const [dupla, setDupla] = useState(false);
+  const obs = useRef<{ el: Element; ro: ResizeObserver } | null>(null);
+  useLayoutEffect(() => {
+    const ve = () => {
+      const g = document.querySelector('.questao-tela .q-grade');
+      setDupla(!!g && getComputedStyle(g).gridTemplateColumns.trim().split(/\s+/).length > 1);
+    };
+    ve();
+    const g = document.querySelector('.questao-tela .q-grade');
+    if (g && obs.current?.el !== g && typeof ResizeObserver !== 'undefined') {
+      obs.current?.ro.disconnect();
+      const ro = new ResizeObserver(ve);
+      ro.observe(g);
+      obs.current = { el: g, ro };
+    }
+  });
+  useEffect(() => {
+    const ve = () => {
+      const g = document.querySelector('.questao-tela .q-grade');
+      setDupla(!!g && getComputedStyle(g).gridTemplateColumns.trim().split(/\s+/).length > 1);
+    };
+    window.addEventListener('resize', ve);
+    return () => { window.removeEventListener('resize', ve); obs.current?.ro.disconnect(); obs.current = null; };
+  }, []);
+  return dupla;
+}
+
+export function QuestaoTela() {
+  const { m, id } = useParams() as { m: MateriaId; id: string };
+  const [qs] = useSearchParams();
+  const ctx = qs.get('ctx') || 'escada';
+  const nvParam = qs.get('nv');
+  const nv = ctx === 'nivel' && ehNivel(nvParam) ? nvParam : null;
+  // sessão do "Revisar agora" (dono, 03/12/2026): matérias já percorridas nesta sessão, para seguir para a próxima
+  const seguir = ctx === 'revisao' ? qs.get('seguir') : null;
+  // sessão do dia com tamanho definido no Início (&n=): quantas questões faltam, contando esta; 0 = a fila inteira
+  const faltam = seguir != null ? Math.max(0, Math.floor(Number(qs.get('n')) || 0)) : 0;
+  const nSeg = faltam > 1 ? `&n=${faltam - 1}` : '';
+  const nav = useNavigate();
+  const mc = useMateria(m);
+  const s = useMateriaEstado(m);
+  // questão indisponível (dono, 19/11/2026): fora do banco, aberta só para consulta (print e selo, sem responder)
+  // modo administrador (dono, 20/11/2026): a questão escondida do aluno também abre, com a etiqueta
+  const q0 = mc?.porId.get(id) || mc?.indisponiveis?.get(id) || mc?.ocultas?.get(id);
+  // questões das provas: o texto e a transcrição chegam à parte (txt/<conteúdo>.json)
+  const qTexto = useQuestaoComTexto(m, q0);
+  const q = qTexto || q0;
+  const res = useResolucoes(m, q?.sub);
+  const [escolha, setEscolha] = useState<Letra | null>(null);
+  const [revelado, setRevelado] = useState(false);
+  const [pista, setPista] = useState(false);
+  const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
+  const [aba, setAba] = useState<AbaPainel>('res');
+  const dupla = useGradeDupla();
+  const crono = useCronometro(!revelado, id);
+  // tempo total da sessão (barra da questão): soma das questões já feitas nesta tela + a atual
+  const acum = useRef(0);
+  const cronoRef = useRef(crono);
+  cronoRef.current = crono;
+  useEffect(() => () => { acum.current += cronoRef.current.total(); }, [id]);
+  const telaCheia = useTelaCheia();
+  useTitulo(q ? `${q.escola} ${q.ano}` : 'Questão');
+
+  // a fila da revisão é fixada ao abrir (responder não muda a ordem no meio da sessão)
+  // revisão: a lista da sessão fica guardada enquanto o aluno anda por ela (a questão respondida sai das vencidas, mas
+  // não da sessão; o contador segue "2 de 4", e não volta a "1 de 3"; revisão de 19/11/2026, casca 30)
+  const filaRev = useRef<{ m: string; l: Questao[] } | null>(null);
+  const fila = useMemo<Questao[]>(() => {
+    if (!mc || !q) return [];
+    if (mc.ocultas?.has(q.id)) return [q];
+    if (ctx === 'revisao') {
+      const g = filaRev.current;
+      if (g && g.m === m && g.l.some((x) => x.id === q.id)) return g.l;
+      const v0 = questoesVencidas(mc, pegaEstado().materias[m] || s, Date.now(), agendaDe(pegaEstado()));
+      const v = soDaRegiao(v0, regiaoDoEstado(pegaEstado()).conj);
+      const l = v.some((x) => x.id === q.id) ? v : v0.some((x) => x.id === q.id) ? v0 : [q, ...v];
+      filaRev.current = { m, l };
+      return l;
+    }
+    const l0 = mc.porSub.get(q.sub) || [q];
+    const l = nv ? l0.filter((x) => nivelDe(x.dif) === nv) : l0;
+    // a mesma lista que a tela do conteúdo mostra: só a região do aluno (+ ENEM), com reserva de todas as regiões;
+    // a questão aberta de outra região (aluno pediu "ver de outras regiões" ou veio por link) segue na lista inteira
+    const f = filtraRegiao(l, regiaoDoEstado(pegaEstado()).conj).l;
+    return f.some((x) => x.id === q.id) ? f : l;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mc, q?.sub, q?.id, ctx, nv]);
+
+  useEffect(() => {
+    setPista(false); setRiscadas(new Set()); setAba('res');
+    // já respondida nesta visita (Anterior, Voltar, F5): reabre com a correção, sem nova tentativa (revisão 02/12)
+    const r = ctx !== 'revisao' ? respostaDaVisita(id) : null;
+    setEscolha((r?.letra as Letra) || null); setRevelado(!!r);
+  }, [id, ctx]);
+
+  const pos = fila.findIndex((x) => x.id === id);
+  const prox = pos >= 0 && faltam !== 1 ? fila[pos + 1] : undefined;
+  const ant = pos > 0 ? fila[pos - 1] : undefined;
+  const voltarPara = ctx === 'revisao' ? '/' : q ? `/m/${m}/escada/${q.sub}` : `/m/${m}`;
+
+  // Enter logo depois de confirmar não pula a correção (Enter-Enter passava direto; revisão 02/12)
+  const reveladoEm = useRef(0);
+  const confirma = () => {
+    if (!q || !escolha || revelado) return;
+    registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), dica: pista ? 1 : 0, ctx });
+    marcaRespondida(q.id, escolha);
+    reveladoEm.current = Date.now();
+    setRevelado(true);
+    setAba('res');
+    requestAnimationFrame(() => mostraPainel(true));
+  };
+  const volta = () => { if (anteriorE(voltarPara)) nav(-1); else nav(voltarPara); };
+  const vaiPara = (x?: Questao, voltando = false) => {
+    // voltar à anterior não encerra a sessão do dia nem gasta uma vaga dela: devolve a vaga
+    if (voltando && x) nav(`/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}${seguir != null ? `&seguir=${encodeURIComponent(seguir)}${faltam ? `&n=${faltam + 1}` : ''}` : ''}`, { replace: true });
+    else if (faltam === 1) nav('/', { replace: true }); // a sessão do dia acabou: volta ao Início, o resto fica na fila
+    else if (x) nav(`/m/${m}/q/${x.id}?ctx=${ctx}${nv ? `&nv=${nv}` : ''}${seguir != null ? `&seguir=${encodeURIComponent(seguir)}${nSeg}` : ''}`, { replace: true });
+    else if (seguir != null) nav(`/inicio/revisar?seguir=${encodeURIComponent([...seguir.split(','), m].filter(Boolean).join(','))}${nSeg}`, { replace: true });
+    else volta();
+  };
+
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => {
+      const alvo = e.target as HTMLElement;
+      if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA') || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (q?.indisponivel || (q && !q.gab && mc?.ocultas?.has(q.id))) { if (e.key === 'Escape') { if (telaCheia) defineTelaCheia(false); else volta(); } return; }
+      // revisão funcional (02/12): com a imagem ampliada aberta, as teclas são dela (o Esc fecha lá);
+      // pausada, a questão escondida não recebe resposta (só P retoma e Esc sai);
+      // Enter num botão ou link aciona esse botão (Dica, Ampliar…), não confirma a resposta
+      if (document.querySelector('.lupa')) return;
+      const k = e.key.toUpperCase();
+      if (crono.pausado) { if (k === 'P') crono.alterna(); else if (e.key === 'Escape') volta(); return; }
+      if (e.key === 'Enter' && alvo?.closest('button, a, summary, [role="button"]')) return;
+      const mapa: Record<string, Letra> = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
+      const l = (['A', 'B', 'C', 'D', 'E'].includes(k) ? k : mapa[k]) as Letra | undefined;
+      if (l && !revelado) {
+        e.preventDefault();
+        if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; });
+        else setEscolha(l);
+      } else if (e.key === 'Enter') { e.preventDefault(); if (!revelado) confirma(); else if (Date.now() - reveladoEm.current > 900) vaiPara(prox); }
+      else if (k === 'H' && !revelado) { setPista(true); setAba('res'); }
+      else if (k === 'P' && !revelado) crono.alterna();
+      else if (e.key === 'ArrowRight' && revelado) vaiPara(prox);
+      else if (e.key === 'Escape') { if (telaCheia) defineTelaCheia(false); else volta(); }
+    };
+    addEventListener('keydown', f);
+    return () => removeEventListener('keydown', f);
+  });
+
+  // print ainda carregando: o que fica abaixo dele (pé do print, painel) espera invisível, para não ser empurrado quando a
+  // imagem chega (CLS 0,18 da questão no celular; auditoria da coordenação, 07/12/2026). No máximo 4 s (na rede do site no ar o print levava ~1,9 s).
+  // (antes de qualquer return: os hooks rodam sempre na mesma ordem)
+  const srcPrint = q && !q.transcricao ? urlPrint(m, q.id) || null : null;
+  const [printPronto, setPrintPronto] = useState<string | null>(null);
+  useEffect(() => {
+    if (!srcPrint) return;
+    let vivo = true;
+    const ok = () => { if (vivo) setPrintPronto(srcPrint); };
+    const im = new Image(); im.onload = ok; im.onerror = ok; im.src = srcPrint;
+    if (im.complete) ok();
+    const t = setTimeout(ok, 4000);
+    return () => { vivo = false; clearTimeout(t); };
+  }, [srcPrint]);
+  const esperaPrint = !!srcPrint && printPronto !== srcPrint;
+  if (!mc || (q0 && qTexto === null)) return <div className="conteudo"><Carregando /></div>;
+  if (!q) {
+    // questão de site retirada (comando 21): o link antigo leva à questão de prova equivalente, ou ao conteúdo dela
+    const r = retirada(m, id);
+    if (r?.para) return <Navigate replace to={`/m/${r.para.m}/q/${r.para.id}${ctx === 'escada' ? '' : '?ctx=' + ctx}`} />;
+    if (r) return <Navigate replace to={`/m/${m}/escada/${r.sub}`} />;
+  }
+  if (!q) return <div className="conteudo vazio"><h3>Questão não encontrada</h3><Link to={`/m/${m}`} className="btn sec">Voltar</Link></div>;
+
+  const mod = mc.conteudo.modulos.find((x) => x.id === q.modulo);
+  const sub = mod?.subs.find((x) => x.id === q.sub);
+  const oculta = !!mc.ocultas?.has(q.id);
+  const etqOculta = oculta ? <span className="etq aviso" title={q.pendente}>{ETIQUETA_OCULTO}</span> : null;
+  if (q.indisponivel || (oculta && !q.gab)) return <QuestaoIndisponivel m={m} q={q} mc={mc} mod={mod} sub={sub} ctx={ctx} aoVoltar={volta} etq={etqOculta} />;
+  const r = res?.[q.id];
+  const textoPista = q.pista || r?.pista;
+  const eq = s.q[q.id];
+  const anteriores = (eq?.tent.length || 0) - (revelado ? 1 : 0);
+  const f = filaDe(eq, agendaDe(pegaEstado()));
+
+  const nomeMat = infoMateria(m)?.nome || '';
+  const totalSeg = acum.current + crono.seg;
+  const cartoesTeoria = (() => { const l = mod?.cartoes.filter((c) => c.sub === q.sub) || []; return l.length ? l : mod?.cartoes || []; })();
+  const pedeDica = () => { setPista(true); setAba('res'); requestAnimationFrame(() => mostraPainel()); };
+  // alternativas em texto: a linha da fonte vai embaixo delas; com o print, no pé do print (dono, 02/12/2026)
+  const altTexto = !!q.transcricao || !urlPrint(m, q.id);
+
+  return (
+    <div className={`questao-tela m-${m}` + (dupla ? ' q-fixa' : '') + (esperaPrint ? ' q-espera' : '')}>
+      {/* título da tela para o leitor de tela (auditoria da coordenação, 07/12/2026); não aparece */}
+      <h1 className="sr">{ctx === 'revisao' ? 'Revisão' : nomeMat}: questão {pos + 1} de {fila.length}</h1>
+      <div className="q-barra">
+        <button className="q-volta" onClick={volta} aria-label="Voltar" title="Voltar (Esc)"><Icone nome="esquerda" /><span>Voltar</span></button>
+        <div className="q-barq">
+          <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
+          <span className="n">{ctx === 'revisao' ? 'Revisão' : nomeMat}</span>
+          <TopoTexto nome={cap(mod?.nome || sub?.nome || '')} nivel={nv ? nomeNivel(nv) : ctx !== 'revisao' ? nomeNivel(nivelDe(q.dif)) : ''} n={pos + 1} de={fila.length} />
+          <span className="p" aria-hidden><i style={{ width: `${fila.length ? ((pos + 1) / fila.length) * 100 : 0}%` }} /></span>
+        </div>
+        <span className="q-ajuda" role="img" tabIndex={0} title={TECLAS} aria-label={TECLAS}><Icone nome="teclado" /></span>
+        <span className="crono-tot num" title="Tempo total desta sessão"><small>Total</small> {formataTempo(totalSeg)}</span>
+        <span className={'crono num' + (crono.pausado ? ' pausado' : '')}><small>Questão</small> {formataTempo(crono.seg)}</span>
+        <button className={'q-pausa' + (crono.pausado ? ' pausado' : '')} onClick={crono.alterna} disabled={revelado} aria-label={crono.pausado ? 'Retomar' : 'Pausar'} title={crono.pausado ? 'Retomar (P)' : 'Pausar (P)'}>
+          <Icone nome={crono.pausado ? 'play' : 'pausa'} />
+        </button>
+        <BotaoTelaCheia />
+      </div>
+
+      {crono.pausado && !revelado ? (
+        <div className="pausa-tela folha">
+          <Icone nome="pausa" tam={28} />
+          <h2>Pausado</h2>
+          <p className="miolo">Cronômetro pausado. A questão fica oculta até você retomar.</p>
+          <button className="btn" onClick={crono.alterna}>Continuar <Icone nome="play" tam={16} /></button>
+        </div>
+      ) : (
+        <div className={'q-grade' + (revelado ? ' respondida' : '')}>
+          <article className="folha q-cartao">
+            <EnunciadoQuestao m={m} q={q} fonteEmBaixo={altTexto}
+              antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>}
+              depois={<>{sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etqOculta}</>}
+              acao={<button className={'q-marca' + (eq?.rev ? ' marcado' : '')} onClick={() => alternaMarcada(m, q.id)} aria-pressed={!!eq?.rev} aria-label="Revisar depois" title="Revisar depois"><Icone nome="marcador" /></button>} />
+            <RespostaCartao q={q} escolha={escolha} aoEscolher={setEscolha} revelado={revelado} riscadas={riscadas}
+              aoRiscar={(l) => setRiscadas((rr) => { const n = new Set(rr); n.has(l) ? n.delete(l) : n.add(l); return n; })}
+              mostrarTexto={altTexto}>
+              {!revelado ? (
+                <>
+                  {textoPista && <button className="q-dica" onClick={pedeDica} disabled={pista} title="Dica (H)"><Icone nome="lampada" /> Dica</button>}
+                  <button className="btn btn-conf" onClick={confirma} disabled={!escolha}>Confirmar resposta</button>
+                </>
+              ) : (
+                <>
+                  {ant && <button className="q-ant" onClick={() => vaiPara(ant, true)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
+                  <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : seguir != null && faltam !== 1 ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
+                </>
+              )}
+            </RespostaCartao>
+            {altTexto && <LinhaFonte q={q} />}
+          </article>
+
+          <aside className="folha q-lado" id="q-lado" aria-label="Resolução, teoria e fonte">
+            <AbasPainel aba={aba} aoMudar={setAba} sem={ehQuestaoAprendice(q) ? ['fon'] : undefined} />
+            <div className="q-lado-corpo" id="q-lado-corpo">
+              {aba === 'res' && (revelado ? (
+                dupla ? (
+                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{
+                    fim: <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : seguir != null && faltam !== 1 ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>,
+                  }} />
+                ) : <>
+                  <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} />
+                  <div className="q-lado-fim">
+                    {ant ? <button className="btn sec" onClick={() => vaiPara(ant, true)}><Icone nome="esquerda" /> Anterior</button> : <span />}
+                    <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : seguir != null && faltam !== 1 ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  {anteriores > 0 && (
+                    <p className="q-antes fraco"><Icone nome="repetir" tam={15} /> Você já respondeu esta questão {anteriores === 1 ? 'uma vez' : `${anteriores} vezes`}{f ? `; ela volta ${emDias(f.vence)}` : ''}.</p>
+                  )}
+                  <div className="q-trava"><Icone nome="lampada" /><div><b>A resolução aparece depois da sua resposta</b><p>Marque uma alternativa e confirme. Se precisar, peça uma dica: ela indica o caminho sem revelar a resposta.</p></div></div>
+                  {pista && textoPista && <div className="pista"><Icone nome="lampada" tam={18} /><p>{textoPista}</p></div>}
+                </>
+              ))}
+              {aba === 'teo' && (
+                <div className="q-teoria">
+                  <p className="q-teo-rot"><i className="ponto-sub" aria-hidden /><span>Teoria desta questão · <b>{cap(sub?.nome || mod?.nome || '')}</b></span></p>
+                  {cartoesTeoria.length ? cartoesTeoria.map((c, i) => <CartaoTeoriaView key={i} c={c} />) : <p className="miolo">A teoria deste conteúdo está em preparação.</p>}
+                </div>
+              )}
+              {aba === 'fon' && <FonteQuestao q={q} />}
+            </div>
+          </aside>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Texto do topo da questão: "conteúdo · nível · 15 de 44", em partes (03/12/2026). No computador corre como um texto só;
+ *  o ponto fica sempre junto do nome e o contador nunca se parte. No celular (estilo/sistema.css, até 700 px) nível e
+ *  contador formam um bloco que fica ao lado do fim do nome quando cabe e desce inteiro quando não cabe; se nem assim o
+ *  texto couber nas três linhas da barra (celular estreito, nome longo), o nome ganha reticências (`data-aperto`: duas
+ *  linhas, depois uma), nunca o número. */
+function TopoTexto({ nome, nivel, n, de }: { nome: string; nivel: string; n?: number; de: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const cel = matchMedia('(max-width: 700px)');
+    const mede = () => {
+      el.removeAttribute('data-aperto');
+      if (!cel.matches) return;
+      const lh = parseFloat(getComputedStyle(el).lineHeight) || 16;
+      const sobra = () => el.scrollHeight > el.clientHeight + 1 || el.getBoundingClientRect().height > 3 * lh + 1;
+      for (const v of ['2', '1']) { if (!sobra()) break; el.setAttribute('data-aperto', v); }
+    };
+    mede();
+    const ro = new ResizeObserver(mede);
+    if (el.parentElement) ro.observe(el.parentElement);
+    cel.addEventListener('change', mede);
+    document.fonts?.ready.then(mede);
+    return () => { ro.disconnect(); cel.removeEventListener('change', mede); };
+  }, [nome, nivel, n, de]);
+  return (
+    <span ref={ref} className="t num t-partes">
+      <b className="t-nome">{nome}</b><span className="t-sep">{'\u00a0·'}</span>{' '}
+      <span className="t-meta">
+        {n != null ? <>{nivel && <span className="t-nivel">{nivel}{'\u00a0· '}</span>}<span className="t-cont"><b>{n}</b> de {de}</span></> : <span className="t-nivel">{nivel}</span>}
+      </span>
+    </span>
+  );
+}
+
+/** Questão indisponível (decisão do dono, 19/11/2026): a banca do Aprendice acha o gabarito oficial errado e a banca da
+ *  prova não publicou errata. Mesma estrutura da questão normal (barra com o lugar na lista do conteúdo, etiqueta de nível,
+ *  marcador, cartão com o pé fixo, abas Teoria e Fonte); no lugar de "Sua resposta", o aviso
+ *  (.q-trava): sem alternativas, sem gabarito e sem correção. */
+function QuestaoIndisponivel({ m, q, mc, mod, sub, ctx, aoVoltar, etq }: { m: MateriaId; q: Questao; mc: MateriaCarregada; mod?: Modulo; sub?: { id: string; nome: string }; ctx: string; aoVoltar: () => void; etq?: ReactNode }) {
+  const [aba, setAba] = useState<AbaPainel>('teo');
+  const s = useMateriaEstado(m);
+  const eq = s.q[q.id];
+  const nomeMat = infoMateria(m)?.nome || '';
+  const cartoesTeoria = (() => { const l = mod?.cartoes.filter((c) => c.sub === q.sub) || []; return l.length ? l : mod?.cartoes || []; })();
+  // "N de M" pela regra da questão normal: M = as questões respondíveis da mesma lista (região do aluno, com reserva; a
+  // lista inteira quando a questão é de outra região), sem a indisponível; N = a respondível logo antes dela na ordem
+  // do mais fácil ao mais difícil (a primeira, se ela vem antes de todas). Nada muda na contagem das outras.
+  const lista = ctx === 'revisao' ? [] : (() => {
+    const l0 = mc.porSub.get(q.sub) || [];
+    const fr = filtraRegiao(l0, regiaoDoEstado(pegaEstado()).conj);
+    return fr.reserva || passa(q, regiaoDoEstado(pegaEstado()).conj) ? fr.l : l0;
+  })();
+  const pos = lista.length ? Math.max(0, lista.filter((x) => ordemEvolucao(x, q) < 0).length - 1) : -1;
+  return (
+    <div className={`questao-tela m-${m}`}>
+      <h1 className="sr">{nomeMat}: questão fora do ar</h1>
+      <div className="q-barra">
+        <button className="q-volta" onClick={aoVoltar} aria-label="Voltar" title="Voltar (Esc)"><Icone nome="esquerda" /><span>Voltar</span></button>
+        <div className="q-barq">
+          <span className="g" aria-hidden><Icone nome={`m_${m}` as NomeIcone} /></span>
+          <span className="n">{nomeMat}</span>
+          <TopoTexto nome={cap(mod?.nome || sub?.nome || '')} nivel={nomeNivel(nivelDe(q.dif))} n={pos >= 0 ? pos + 1 : undefined} de={lista.length} />
+          {pos >= 0 && <span className="p" aria-hidden><i style={{ width: `${((pos + 1) / lista.length) * 100}%` }} /></span>}
+        </div>
+        <BotaoTelaCheia />
+      </div>
+      <div className="q-grade">
+        <article className="folha q-cartao">
+          <EnunciadoQuestao m={m} q={q}
+            antes={<span className={`etq cor nivel n-${nivelDe(q.dif)}`}>{nomeNivel(nivelDe(q.dif))}</span>}
+            depois={<>{sub && <span className="etq q-sub" title={cap(sub.nome)}>{cap(sub.nome)}</span>}{etq}</>}
+            acao={<button className={'q-marca' + (eq?.rev ? ' marcado' : '')} onClick={() => alternaMarcada(m, q.id)} aria-pressed={!!eq?.rev} aria-label="Revisar depois" title="Revisar depois"><Icone nome="marcador" /></button>} />
+          {/* o pé da questão normal ("Sua resposta" + letras), com o rótulo "Questão indisponível" e uma linha no lugar das letras */}
+          <div className={'q-resp q-indisp' + (q.transcricao || !urlPrint(m, q.id) ? ' com-texto' : '')}>
+            <div className="q-bolhas" role="status" aria-label={q.indisponivel ? 'Questão indisponível' : ETIQUETA_OCULTO}><p className="q-indisp-txt">{q.indisponivel ? 'Erro no gabarito oficial, sem errata da banca. Apenas para consulta.' : `Oculta para o aluno: ${q.pendente || 'fora do ar'}.`}</p></div>
+          </div>
+        </article>
+        <aside className="folha q-lado" id="q-lado" aria-label="Teoria e fonte">
+          <AbasPainel aba={aba} aoMudar={setAba} sem={['res']} />
+          <div className="q-lado-corpo" id="q-lado-corpo">
+            {aba === 'teo' && (
+              <div className="q-teoria">
+                <p className="q-teo-rot"><i className="ponto-sub" aria-hidden /><span>Teoria desta questão · <b>{cap(sub?.nome || mod?.nome || '')}</b></span></p>
+                {cartoesTeoria.length ? cartoesTeoria.map((c, i) => <CartaoTeoriaView key={i} c={c} />) : <p className="miolo">A teoria deste conteúdo está em preparação.</p>}
+              </div>
+            )}
+            {aba === 'fon' && <FonteQuestao q={q} />}
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+const TECLAS = 'Teclado: A–E escolhe · Shift + letra risca · Enter confirma e avança · H dica · P pausa · Esc volta';

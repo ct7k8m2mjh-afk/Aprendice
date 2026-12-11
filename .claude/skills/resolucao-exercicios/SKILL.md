@@ -53,6 +53,7 @@ Escreva para um aluno que **errou** a questão e está lendo no celular. Use fra
 - `faz`: o comando, no imperativo, com até ~8 palavras ("Converta o volume para litro").
 - `conta`: o que se escreve no caderno, seja a conta, o trecho citado do texto, a leitura do gráfico ou o esquema em linha. Contas por extenso, com unidades e os valores intermediários.
 - `porque`: a razão do passo, em 1 ou 2 frases. Aqui mora o ensino. Use o "porque" que o professor fala em voz alta ("O L de baixo cancela com o L do volume, sobrando grama").
+- `onde` e `notas` (Português, modelo de 02/12/2026): ver `materias/portugues.md`.
 - `tipo`: sempre preencher, com um destes: `localizar` (achar no texto, figura ou gráfico), `calcular`, `comparar`, `eliminar` (descartar alternativa ou hipótese), `concluir`. Cerca de 2.500 passos antigos estão sem tipo; ao revisar, complete.
 - Normalmente são de 3 a 6 passos. O último é `concluir` e liga o resultado à letra.
 - A ordem é a do raciocínio, não a do enunciado. Antes de executar, sempre vem o passo que traduz o que é pedido, quando ele não é óbvio.
@@ -89,7 +90,7 @@ Use quando a dificuldade ou o degrau do banco parecem errados, com a justificati
 
 ## Regras que não se quebram
 
-1. **Resolva antes de ver o gabarito.** Se o seu resultado divergir do gabarito publicado, a questão vai para a fila de exceção. Nunca ajuste a resolução ao gabarito sem explicar.
+1. **Resolva antes de ver o gabarito.** Se o seu resultado divergir do gabarito publicado, a questão vai para a fila de exceção. Nunca ajuste a resolução ao gabarito sem explicar. Sem gabarito publicado (ou só o preliminar), vale o gabarito do Aprendice: dois especialistas às cegas na mesma letra (e na do preliminar, se houver) — princípio 2, dono, 11/11/2026. Pode buscar na web gabaritos e resoluções publicadas para conferir; registre a fonte e nunca copie o texto.
 2. **Toda conta é conferida por código** (Python) antes de entrar, inclusive as contas das `erradas`.
 3. **Nada de fato sem fonte.** Datas, autores, dados biológicos e constantes têm que ser conferíveis. Na dúvida, não afirme.
 4. **Questão de prova versus Questão Aprendice** (ver `docs/questoes-aprendice.md`). A resolução nunca cita site didático. Na Questão Aprendice, ela nunca chama a questão pelo nome de uma banca.
