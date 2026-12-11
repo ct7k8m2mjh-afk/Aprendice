@@ -56,6 +56,7 @@
       </div>`;
     document.body.prepend(casca);
     casca.querySelector('#principal').append(...miolo.childNodes); miolo.remove();
+    const ab = casca.querySelector('#abas'); if (ab) { const t = document.createElement('div'); t.id = 'topo-aba'; ab.after(t); }
     casca.querySelectorAll('.tema-seg button').forEach((b) => b.addEventListener('click', () => tema(b.dataset.t)));
     tema(document.documentElement.getAttribute('data-theme'));
     casca.querySelectorAll('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
@@ -69,9 +70,9 @@
   A.REGIOES = { nac: 'Nacional', sp: 'São Paulo', se: 'Sudeste', sul: 'Sul', ne: 'Nordeste', no: 'Norte', co: 'Centro-Oeste' };
   A.ORDEM_REGIOES = ['nac', 'sp', 'se', 'sul', 'ne', 'no', 'co'];
   A.MINHA = ['nac', 'sp']; // aluno de exemplo: vai prestar em São Paulo (o ENEM entra sempre)
-  A.ALVO = ['Fuvest', 'ENEM']; // provas-alvo do aluno de exemplo
+  A.ALVO = ['ENEM', 'Fuvest']; // provas-alvo do aluno de exemplo
   // situação de exemplo (o que o aluno já fez), só para mostrar os estados
-  A.SIT = { 'enem-2024': { pct: 72 }, 'fuvest-2025': { pct: 64 }, 'unicamp-2026': { comecada: '30 de 72' }, 'famerp-2025': { pct: 81 } };
+  A.SIT = { 'enem-2025': { comecada: '3 de 90', parte: 'd1', questao: 4, resta: '5\u00a0h\u00a026' }, 'enem-2024': { pct: 72 }, 'fuvest-2025': { pct: 64 }, 'unicamp-2026': { comecada: '30 de 72' }, 'famerp-2025': { pct: 81 } };
   A.provas = (window.PROVAS || []).map((o) => ({ ...o, eds: o.eds.map((e) => ({ ...e, escola: o.escola })) }));
   for (const o of A.provas) for (const e of o.eds) { const k = Object.keys(A.SIT).find((k) => e.id === k || e.id.startsWith(k + '-')); if (k && !A.SIT[e.id]) A.SIT[e.id] = A.SIT[k]; }
   A.ANOS = [...new Set(A.provas.flatMap((o) => o.eds.map((e) => e.ano)))].sort().reverse();
@@ -99,14 +100,87 @@
 
   /* barra de escolha */
   A.escolhe = (e) => {
-    const o = A.provas.find((x) => x.escola === e.escola); const esc = document.querySelector('.escolha');
+    const o = A.provas.find((x) => x.escola === e.escola); const esc = document.querySelector('.escolha'); A.voltaFoco = document.activeElement; esc.querySelector('.btn').hidden = false;
     const f = A.fase(e);
     esc.querySelector('.e-tit').innerHTML = `${o.escola} <em>${e.ano}</em>${f ? ` <span style="font-weight:600;opacity:.8">· ${f}</span>` : ''}`;
     esc.querySelector('.e-sub').textContent = [A.detalhe(e), A.sitTxt(e), o.nome !== o.escola ? o.nome : ''].filter(Boolean).join(' · ');
     esc.classList.add('on'); esc.inert = false;
     document.dispatchEvent(new CustomEvent('escolheu', { detail: e }));
   };
-  A.fechaEscolha = () => { const esc = document.querySelector('.escolha'); if (!esc) return; esc.classList.remove('on'); esc.inert = true; document.dispatchEvent(new CustomEvent('escolheu', { detail: null })); };
+  A.fechaEscolha = () => { const esc = document.querySelector('.escolha'); if (!esc) return; const tinhaFoco = esc.contains(document.activeElement); esc.classList.remove('on'); esc.inert = true;
+    if (tinhaFoco && A.voltaFoco && document.contains(A.voltaFoco)) A.voltaFoco.focus(); document.dispatchEvent(new CustomEvent('escolheu', { detail: null })); };
   A.abas = (n) => `<div class="abas" role="group" aria-label="Seções dos simulados"><button aria-pressed="true">Provas <small>${n}</small></button><button aria-pressed="false">Por conteúdo</button><button aria-pressed="false">Histórico <small>3</small></button></div>`;
-  document.addEventListener('DOMContentLoaded', () => { A.monta(); if (window.inicia) window.inicia(); });
+  /* barra de escolha com texto livre (topo da aba) */
+  A.barra = (tit, sub, direto) => { const esc = document.querySelector('.escolha'); const on = esc.classList.contains('on'); A.voltaFoco = document.activeElement;
+    esc.querySelector('.e-tit').innerHTML = tit; esc.querySelector('.e-sub').textContent = sub; esc.querySelector('.btn').hidden = !!direto;
+    if (on) { const t = esc.querySelector('.e-txt'); t.style.animation = 'none'; t.offsetWidth; t.style.animation = 'cv-aparece2 240ms ease'; }
+    esc.classList.add('on'); esc.inert = false; document.dispatchEvent(new CustomEvent('escolheu', { detail: { topo: true } })); };
+
+  /* ===== topo da aba: cartão da prova-alvo e "Pouco tempo hoje?" ===== */
+  const NOME = { mat: 'Matemática', por: 'Português', qui: 'Química', bio: 'Biologia', fis: 'Física', his: 'História', geo: 'Geografia', ing: 'Inglês', fs: 'Filosofia e Sociologia' };
+  const ORDEM_M = ['mat', 'por', 'qui', 'bio', 'fis', 'his', 'geo', 'ing', 'fs'];
+  const DIA = { d1: ['por', 'ing', 'his', 'geo', 'fs'], d2: ['mat', 'qui', 'bio', 'fis'] };
+  const cv = { alvo: A.ALVO.includes('ENEM') ? 'ENEM' : A.ALVO[0], parte: null };
+  const proxima = (escola) => { const o = A.provas.find((x) => x.escola === escola); return o.eds.find((e) => !(A.sit(e) && A.sit(e).pct != null)) || o.eds[0]; };
+  const partesDe = (e) => {
+    if (e.escola !== 'ENEM') return [{ id: 'unica', nome: A.fase(e) || 'Prova completa', sub: 'A única deste ano', q: e.q, h: A.horas(e).replace(/ /g, '\u00a0'), a: e.a }];
+    const so = (ms) => Object.fromEntries(ms.filter((m) => e.a[m]).map((m) => [m, e.a[m]])); const soma = (ms) => ms.reduce((t, m) => t + (e.a[m] || 0), 0);
+    return [{ id: 'd1', nome: '1º dia', sub: 'Linguagens e Humanas', q: soma(DIA.d1), h: '5\u00a0h\u00a030', a: so(DIA.d1) }, { id: 'd2', nome: '2º dia', sub: 'Natureza e Matemática', q: soma(DIA.d2), h: '5\u00a0h', a: so(DIA.d2) },
+      { id: 'inteira', nome: 'Prova inteira', sub: 'Os dois dias', q: e.q, h: '10\u00a0h\u00a030', a: e.a }];
+  };
+  const barraMats = (a) => ORDEM_M.filter((m) => a[m]).map((m) => `<i style="flex:${a[m]};background:var(--c-${m})"></i>`).join('');
+  const desenhaCv = (anima) => {
+    const el = document.getElementById('cv'); if (!el) return;
+    const e = proxima(cv.alvo), s = A.sit(e), pts = partesDe(e);
+    if (!cv.parte || !pts.some((p) => p.id === cv.parte)) cv.parte = (s && s.parte) || pts[0].id;
+    const pt = pts.find((p) => p.id === cv.parte), comecouAqui = s && s.comecada && (s.parte || 'unica') === pt.id;
+    const [r, t] = s && s.comecada ? s.comecada.split(' de ').map(Number) : [0, 0];
+    const sit = s && s.comecada ? `Você parou no <b>${pts.find((p) => p.id === (s.parte || 'unica')).nome}</b>: <b>${r} de ${t}</b> respondidas.` : `Você ainda não fez esta prova. É a mais recente ${e.escola === 'ENEM' ? 'do' : 'da'} ${e.escola}.`;
+    const verbo = comecouAqui ? 'Continuar' : 'Começar';
+    const alvoTxt = pt.id === 'unica' ? `${e.escola} ${e.ano}` : pt.id === 'inteira' ? 'a prova inteira' : `o ${pt.nome}`;
+    const conseq = comecouAqui ? `Volta para a <b>questão ${s.questao}</b>, com as respostas que você já deu e <b>${s.resta}</b> no relógio.` : `Abre a 1ª questão com o tempo oficial: <b>${pt.h}</b>. Dá para pausar e voltar depois.`;
+    const cai = ORDEM_M.filter((m) => pt.a[m]).sort((x, y) => pt.a[y] - pt.a[x]); const max = Math.max(...cai.map((m) => pt.a[m]));
+    el.innerHTML = `<div class="cv-alvos" role="group" aria-label="Suas provas-alvo"><span class="rot">Suas provas</span>${A.ALVO.map((x) => { const ex = proxima(x), sx = A.sit(ex);
+        return `<button type="button" data-alvo="${x}" aria-pressed="${x === cv.alvo}">${x} ${ex.ano}${sx && sx.comecada ? '<small>começada</small>' : ''}</button>`; }).join('')}
+        <a class="sobre" href="#">Sobre ${e.escola === 'ENEM' ? 'o' : 'a'} ${e.escola} ${A.icone('direita', 16)}</a></div>
+      <div class="cv-grade${anima ? ' cv-in' : ''}"><div>
+        <h2>${e.escola} <em>${e.ano}</em></h2>
+        <p class="cv-sit">${sit}</p>
+        <div class="cv-partes${pts.length === 1 ? ' uma' : ''}" role="radiogroup" aria-label="Qual parte fazer">${pts.map((p) => { const essa = s && s.comecada && (s.parte || 'unica') === p.id;
+          return `<button type="button" class="cv-parte" role="radio" data-p="${p.id}" aria-checked="${p.id === cv.parte}" tabindex="${p.id === cv.parte ? 0 : -1}">${pts.length > 1 ? `<span class="marca-sel" aria-hidden="true">${A.icone('check', 14)}</span>` : ''}<b>${p.nome}</b><span class="sub">${p.sub}</span><span class="det">${p.q} questões · ${p.h}</span>
+            ${essa ? `<span class="prog"><span aria-hidden="true"><i style="width:${Math.round(100 * r / t)}%"></i></span>${r} de ${t}</span>` : `<span class="mats" title="${ORDEM_M.filter((m) => p.a[m]).map((m) => NOME[m]).join(', ')}" aria-hidden="true">${barraMats(p.a)}</span>`}</button>`; }).join('')}</div>
+        <div class="cv-acao"><button type="button" class="btn" id="cv-ir">${verbo} ${alvoTxt} ${A.icone('seta', 18)}</button><p>${conseq}</p></div>
+      </div>
+      <aside class="cv-cai" aria-label="O que cai"><h3>O que cai <small>${pt.id === 'unica' ? 'na prova' : pt.id === 'inteira' ? 'nos dois dias' : 'no ' + pt.nome} · ${pt.q} questões</small></h3>
+        <ul>${cai.map((m) => `<li><span class="cv-mat"><i style="background:var(--c-${m})" aria-hidden="true"></i>${NOME[m]}</span><span class="b" aria-hidden="true"><i style="width:${Math.round(100 * pt.a[m] / max)}%;background:var(--c-${m})"></i></span><span class="n">${pt.a[m]}</span></li>`).join('')}</ul></aside></div>`;
+  };
+  const rap = { m: null, n: 20 };
+  const desenhaRap = () => {
+    const el = document.getElementById('rap'); if (!el) return;
+    el.innerHTML = `<div class="rap-tit"><h3>Pouco tempo hoje?</h3><p>Um simulado de uma matéria só, do mais fácil ao mais difícil.</p></div>
+      <div class="rap-mats" role="radiogroup" aria-label="Matéria">${ORDEM_M.map((m, i) => `<button type="button" role="radio" data-m="${m}" aria-checked="${rap.m === m}" tabindex="${rap.m === m || (!rap.m && i === 0) ? 0 : -1}" style="background:var(--s-${m});color:color-mix(in srgb, var(--m-${m}) 72%, var(--tinta))"><i style="background:var(--m-${m})" aria-hidden="true"></i>${A.icone('check', 15)}${NOME[m]}</button>`).join('')}</div>
+      <div class="rap-dir"><div class="seg" role="group" aria-label="Quantas questões">${[10, 20, 30, 45].map((n) => `<button type="button" data-n="${n}" aria-pressed="${rap.n === n}" class="num">${n}</button>`).join('')}</div>
+        <button type="button" class="btn" id="rap-ir" ${rap.m ? '' : 'disabled'}>Escolher os conteúdos ${A.icone('seta', 18)}</button></div>
+      <p class="rap-pe" aria-live="polite">${rap.m ? `<b>${rap.n} questões de ${NOME[rap.m]}</b> · cerca de ${rap.n * 3 >= 60 ? Math.floor(rap.n * 3 / 60) + ' h' + (rap.n * 3 % 60 ? ' ' + (rap.n * 3 % 60) : '') : rap.n * 3 + ' min'} · no próximo passo você marca os conteúdos` : 'Escolha a matéria e quantas questões.'}</p>`;
+  };
+  A.montaTopo = () => {
+    const t = document.getElementById('topo-aba'); if (!t) return;
+    t.innerHTML = `<section class="cv" id="cv" aria-label="Sua próxima prova"></section><section class="rap" id="rap" aria-label="Simulado rápido"></section>`;
+    desenhaCv(false); desenhaRap();
+    t.addEventListener('click', (ev) => {
+      const al = ev.target.closest('[data-alvo]'); if (al) { A.fechaEscolha(); cv.alvo = al.dataset.alvo; cv.parte = null; desenhaCv(true); return; }
+      const pa = ev.target.closest('.cv-parte'); if (pa) { A.fechaEscolha(); cv.parte = pa.dataset.p; desenhaCv(false); t.querySelector(`.cv-parte[data-p="${cv.parte}"]`).focus(); return; }
+      if (ev.target.closest('.sobre')) { ev.preventDefault(); return; }
+      if (ev.target.closest('#cv-ir')) { const e = proxima(cv.alvo), pt = partesDe(e).find((p) => p.id === cv.parte), s = A.sit(e);
+        const cont = s && s.comecada && (s.parte || 'unica') === pt.id;
+        A.barra(`${cont ? 'Abrindo' : 'Começando'} ${e.escola} <em>${e.ano}</em>${pt.id === 'unica' ? '' : ` <span style="font-weight:600;opacity:.8">· ${pt.nome}</span>`}`, cont ? `Na versão real, o botão abre direto a questão ${s.questao}, com ${s.resta} no relógio (esta barra só mostra a proposta).` : `Na versão real, o botão abre direto a 1ª questão, com ${pt.h} no relógio (esta barra só mostra a proposta).`, true); return; }
+      const mb = ev.target.closest('[data-m]'); if (mb) { A.fechaEscolha(); rap.m = rap.m === mb.dataset.m ? null : mb.dataset.m; desenhaRap(); t.querySelector(`[data-m="${mb.dataset.m}"]`).focus(); return; }
+      const nb = ev.target.closest('[data-n]'); if (nb) { A.fechaEscolha(); rap.n = +nb.dataset.n; desenhaRap(); t.querySelector(`[data-n="${nb.dataset.n}"]`).focus(); return; }
+      if (ev.target.closest('#rap-ir') && rap.m) A.barra(`Conteúdos de ${NOME[rap.m]} <span style="font-weight:600;opacity:.8">· <em>${rap.n}</em> questões</span>`, `Na versão real, o botão abre direto a escolha dos conteúdos de ${NOME[rap.m]} (esta barra só mostra a proposta).`, true);
+    });
+    t.addEventListener('keydown', (ev) => { if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(ev.key)) return; const passo = ev.key === 'ArrowRight' || ev.key === 'ArrowDown' ? 1 : -1;
+      const pa = ev.target.closest('.cv-parte'); if (pa) { ev.preventDefault(); A.fechaEscolha(); const ps = [...t.querySelectorAll('.cv-parte')]; const i = Math.max(0, Math.min(ps.length - 1, ps.indexOf(pa) + passo)); cv.parte = ps[i].dataset.p; desenhaCv(false); t.querySelector(`.cv-parte[data-p="${cv.parte}"]`).focus(); return; }
+      const mb = ev.target.closest('[data-m]'); if (mb) { ev.preventDefault(); A.fechaEscolha(); const ms = [...t.querySelectorAll('[data-m]')]; const i = Math.max(0, Math.min(ms.length - 1, ms.indexOf(mb) + passo)); rap.m = ms[i].dataset.m; desenhaRap(); t.querySelector(`[data-m="${rap.m}"]`).focus(); } });
+  };
+  document.addEventListener('DOMContentLoaded', () => { A.monta(); A.montaTopo(); if (window.inicia) window.inicia(); });
 })();

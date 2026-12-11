@@ -120,3 +120,84 @@ Custo: quando o ano não é o mais recente, a 6 pede 1 clique a mais que a 2 (a 
   - ENEM sem 1º e 2º dia;
   - quadriculado do fundo e topo diferentes do site no ar (linha embaixo do topo, ícone de busca de 17 px).
 - **Ficou como está, de propósito:** as fontes vêm do Google Fonts, porque o arquivo precisa abrir sozinho; no site são as do próprio site. A lista só fica inteira na tela de 1280×800 depois de rolar um pouco a página, porque no site o convite e "Pouco tempo hoje?" continuam acima dela.
+
+## Topo da aba: o quadro da prova-alvo e "Pouco tempo hoje?" (11/12/2026)
+
+Pedido do Aaron: os dois primeiros blocos da aba, que estão no ar e tinham ficado fora das opções, foram redesenhados e agora aparecem no alto de todas as opções (1 a 6), para cada uma ser vista como a tela inteira. Só computador (regra de 11/12). O código é um só, na casca (`casca.css`, `casca.js`), e entra igual nas 6.
+
+### O que confunde hoje (medido no ar, 1440, conta nova)
+
+- **Pontinhos e seta.** Os pontinhos (com mais de uma prova-alvo) trocam a prova do quadro como um carrossel, sem dizer qual prova vem a seguir. A seta no canto (34×34 px) não passa para a próxima: abre "Sobre a prova" (`#/provas/enem`). Isso só aparece ao passar o mouse; a seta parece "próxima".
+- **"0 de 6 feitas" com a barra vazia.** O quadro mais destacado depois do título fala de um fracasso (nada feito) e conta as provas do ENEM de 2020 a 2025, que não é a escolha que o aluno está fazendo ali.
+- **A grade de anos repete a escolha de baixo.** O quadro "Provas do ENEM" (392×235 px, 6 anos) é a mesma escolha de prova e ano da grade "Outras faculdades" logo abaixo, em outro formato.
+- **Três cartões iguais, o escolhido branco.** O 1º dia escolhido fica com fundo creme e os outros, escuros. Nada diz que é uma escolha: não há marca de "escolhido" e os cartões não anunciam o estado (sem `aria-checked` ou `aria-pressed`). Parece um cartão em destaque, não uma opção marcada.
+- **O texto embaixo do botão.** "Com o tempo oficial da prova. Dá para pausar e continuar depois." (14 px, #CFC8BC) fica ao lado do botão, mas não diz o que o clique faz. No estado "começada", o botão "Continuar o 1º dia" não diz para onde volta.
+- **Espaço vazio.** Entre o título e o quadro da direita (até 120 px no alto) e, na faixa "Pouco tempo hoje?", entre a frase e o botão (cerca de 190 px). O botão da faixa é cinza a 7% e parece desligado.
+- **Sem cor.** Na primeira tela, a única cor é o lima do ano e do botão.
+
+### O que mudou e por quê
+
+**Quadro da prova-alvo** (tinta nos dois temas, como o DESIGN.md manda para o convite):
+1. **As provas-alvo com nome.** No lugar dos pontinhos, botões com o nome e o ano: "ENEM 2025 · Fuvest 2027". A que está começada leva a etiqueta escrita "começada". O link "Sobre o ENEM ›" vem escrito, no lugar da seta solta.
+2. **Uma frase de situação clara.** "Você parou no 1º dia: 3 de 90 respondidas." ou "Você ainda não fez esta prova. É a mais recente da Fuvest."
+3. **As partes como escolha de verdade.** Cada parte (1º dia, 2º dia, Prova inteira) é uma opção marcada (`role="radio"`, uma parada só do Tab, setas do teclado) com um círculo que ganha o sinal de certo e a borda lima quando escolhida. Quando a prova tem uma parte só, não há círculo. A parte começada mostra o progresso dentro do próprio cartão ("3 de 90", barra lima); as outras, uma faixa com as cores das matérias que caem nela.
+4. **O botão diz o que faz, e a frase ao lado diz o que acontece.** O clique age direto, como no ar: "Continuar" volta à questão em que o aluno parou, sem um segundo passo. Na proposta, uma barra no pé só avisa o que abriria.
+   - Começada: "Continuar o 1º dia" e "Volta para a questão 4, com as respostas que você já deu e 5 h 26 no relógio."
+   - Nada feito: "Começar Fuvest 2027" e "Abre a 1ª questão com o tempo oficial: 5 h. Dá para pausar e voltar depois."
+
+   Ao trocar de parte, o botão e a frase mudam juntos (por exemplo, "Começar o 2º dia").
+5. **"O que cai" no lugar da grade de anos.** O quadro da direita deixa de repetir a escolha de ano e passa a dizer o que tem na parte escolhida: uma barra por matéria, na cor da matéria, com o nome e o número (1º dia do ENEM 2025: Português 40, Filosofia e Sociologia 19, Geografia 15, História 11, Inglês 5). Vem da classificação de cada questão e muda quando o aluno troca de parte.
+6. **Estados.**
+   - **Começada:** ENEM 2025, 1º dia.
+   - **Nada feito:** Fuvest 2027.
+   - **Mais de uma prova-alvo:** os botões com nome.
+   - **Feita:** o quadro mostra sempre a próxima prova não feita, então uma prova feita não ocupa o quadro. Se todas estiverem feitas, a frase vira "Você fez todas as provas da Fuvest" e o botão, "Refazer a de nota mais baixa". Esse estado não está montado na proposta.
+
+**Faixa "Pouco tempo hoje?"**
+1. **A escolha acontece na própria faixa.** As 9 matérias em pílulas (um grupo de rádio) com o fundo suave e a letra da cor de cada uma (paleta), a quantidade (10, 20, 30, 45) e o botão "Escolher os conteúdos", que diz o próximo passo. A frase de baixo diz o resultado antes do clique: "20 questões de Biologia · cerca de 1 h · no próximo passo você marca os conteúdos". O botão fica desligado até escolher a matéria, e a frase diz isso: "Escolha a matéria e quantas questões".
+2. **A matéria escolhida** ganha a borda na cor dela e o sinal de certo no lugar do ponto: a cor não é o único sinal.
+
+### Onde entrou cor
+
+- **Partes da prova:** uma faixa fina com as matérias de cada parte (1º dia: roxo, vermelho-cereja, marrom, azul-petróleo, amarelo-ouro; 2º dia: azul-marinho, magenta, verde, laranja).
+- **"O que cai":** barras por matéria nas cores da paleta, com nome e número.
+- **"Pouco tempo hoje?":** as 9 pílulas no fundo suave de cada matéria.
+- **Estado e ação:** lima só na parte escolhida, no progresso da começada e no botão principal (cor de ação, não de enfeite).
+
+Sobre o quadro em tinta, as matérias usam o tom claro da paleta; nas pílulas, a letra é a cor da matéria com um pouco da tinta, para passar de 4,5:1 nos dois temas. Na primeira tela, há 34 a 35 fundos coloridos diferentes, contra só o lima de hoje.
+
+### Movimento
+
+- Trocar de prova-alvo: o conteúdo do quadro entra com 6 px de subida (240 ms).
+- As barras de "O que cai" crescem da esquerda (300 ms).
+- Escolher parte, matéria ou quantidade: troca de cor e borda em 160 ms.
+- A barra "Começar simulado" sobe, e o texto troca com esmaecimento (240 ms) quando o aluno muda de escolha.
+
+Com "reduzir movimento", só esmaece (160 ms). Nenhum ícone se mexe.
+
+### Custo
+
+Os dois blocos ocupam 671 px de altura (474 + 22 + 175), contra 460 px hoje (362 + 22 + 76): a escolha de prova e ano começa cerca de 210 px mais abaixo. O quadro tem altura fixa: trocar de prova-alvo ou de parte não empurra o que vem embaixo. Em troca, o quadro já responde o que fazer, o que acontece e o que cai, sem precisar descer.
+
+**Para a pergunta ao dono:** o quadro novo troca três peças que ele já aprovou.
+- A parte escolhida "em creme" vira contorno lima com sinal de certo.
+- O caderno com as provas da instituição vira "O que cai".
+- O rodízio com bolinhas vira as abas com o nome das provas-alvo.
+
+Isso precisa estar escrito na proposta da página de aprovação.
+
+### Conferência do topo
+
+- 1440 e 1280, claro e escuro, nas 6 opções: sem rolagem lateral e sem erro no console.
+- axe (WCAG 2 A e AA): nenhum problema nas 6, nos dois temas, depois de escurecer a letra das pílulas (Química, Biologia, História e Geografia estavam entre 3,9:1 e 4,5:1).
+- **Revisão independente do topo** (agente revisor, nas 6 opções, 1440 e 1280, claro e escuro). Achados corrigidos:
+  - a barra do pé ficava com a prova antiga ao trocar de parte ou de prova-alvo: agora fecha ao trocar;
+  - o botão prometia abrir e pedia um segundo clique: agora age direto, e a barra só avisa;
+  - o ponto lima de "começada" com 1,6:1 e só cor: agora a etiqueta "começada" vem escrita;
+  - na opção 6 a barra deslizava com "reduzir movimento": agora não desliza;
+  - medidas do convite aprovado: título de 54 px, recuo de 38 px, 22 px até a faixa, título da faixa de 21 px;
+  - o quadro mudava de altura e a faixa pulava: agora tem altura fixa (474 px);
+  - o Esc deixava o foco no começo da página: agora volta ao botão que abriu a barra;
+  - setas para cima e para baixo, uma parada de Tab por grupo e matérias como grupo de rádio;
+  - círculo de escolha inútil numa parte só, seta do botão ("→" como no ar), "90 questões" escrito e o andamento em 14 px.
+- **Ficou como está:** a faixa colorida das partes não escolhidas não tem legenda visível. O nome das matérias aparece ao passar o mouse, a linha de baixo já diz "Linguagens e Humanas" e "Natureza e Matemática", e "O que cai" lista a parte escolhida com nome e número.
