@@ -24,6 +24,10 @@ Atualizado: 2026-12-09 (rodada 3).
 - Compartilhado: a abertura segura a entrada ~2,3 s em toda visita (um clique pula, mas nada diz isso).
 - `EscolhaProvas` (coordenação): lista começa por ENEM e depois Uece, UEA, URCA (ordem por nº de questões, não pela região do aluno).
 
+## Regra nova (Aaron, 11/12, via coordenação)
+- Por enquanto, nada de celular nem tablet: propostas, conferências e revisões só em 1440 e 1280, claro e escuro. Não conferir em 390 nem 768, não acrescentar @media de celular. O que já existe de celular fica como está.
+- As ideias guardadas "só tablet" (seta em 768, "você / marcou." em 768) ficam paradas.
+
 ## Armadilhas novas
 - O revisor-design usa o servidor de desenvolvimento já aberto; não mexa no CSS enquanto ele roda.
 - A seta das barras usa unidades de contêiner (`cqw`/`cqh`) na regra da dobra: a ilustração tem `container-type: size`.
