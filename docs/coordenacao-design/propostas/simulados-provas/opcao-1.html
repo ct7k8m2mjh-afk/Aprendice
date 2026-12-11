@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulados · Opção 1 · Tabela prova × ano</title>
+<link rel="stylesheet" href="casca.css">
+<style>
+  .barra { display: flex; align-items: center; gap: 12px; margin: 28px 0 16px; }
+  .barra h2 { flex: 1; font-size: 21px; font-weight: 700; }
+  .barra .campo-busca { width: 340px; }
+  .tab { position: relative; padding: 0; overflow: clip; }
+  .tab table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  .tab col.c-nome { width: 300px; }
+  .tab thead th { position: sticky; top: 61px; z-index: 3; background: var(--folha); height: 52px; padding: 0 6px; border-bottom: 1px solid var(--linha);
+    font: 700 16px 'Inter Tight', sans-serif; letter-spacing: -.01em; text-align: center; color: var(--lapis); }
+  .tab thead th:first-child { text-align: left; padding-left: 22px; font: 600 13px 'Familjen Grotesk', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--fraco); }
+  .tab thead th.col-on { color: var(--tinta); }
+  .tab thead th.col-on::after { content: ''; position: absolute; left: 50%; bottom: -1px; width: 28px; height: 3px; margin-left: -14px; border-radius: 2px; background: var(--lima); }
+  .tab tbody th { text-align: left; font-weight: 400; padding: 12px 10px 12px 22px; }
+  .tab tbody td { text-align: center; padding: 8px 5px; }
+  .tab tbody tr.inst > * { border-bottom: 1px solid var(--linha); }
+  .tab tbody tr.inst:hover > * { background: color-mix(in srgb, var(--tinta) 2.5%, var(--folha)); }
+  .tab td.col-on { background: color-mix(in srgb, var(--tinta) 2.5%, var(--folha)); }
+  .nome { display: flex; flex-direction: column; gap: 1px; }
+  .nome b { font: 700 17px/1.2 'Inter Tight', sans-serif; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+  .nome span { font-size: 13.5px; line-height: 1.3; color: var(--lapis); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  tr.reg th { position: sticky; top: 113px; z-index: 2; background: var(--folha2); padding: 9px 22px; border-bottom: 1px solid var(--linha); text-align: left;
+    font: 700 14px 'Inter Tight', sans-serif; letter-spacing: .01em; }
+  tr.reg th small { font: 500 13px 'Familjen Grotesk', sans-serif; color: var(--fraco); margin-left: 8px; }
+  .cel { width: 100%; max-width: 112px; height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 1px solid var(--borda2);
+    border-radius: 10px; background: var(--folha); font-size: 13.5px; font-weight: 600; color: var(--tinta); }
+  .cel:hover { border-color: var(--tinta); }
+  .cel.feito { background: var(--certo-bg); border-color: color-mix(in srgb, var(--certo) 35%, transparent); color: var(--certo); }
+  .cel.comecada { background: var(--aviso-bg); border-color: color-mix(in srgb, var(--aviso) 35%, transparent); color: var(--aviso); }
+  .cel.varias { border-style: solid; }
+  .cel .ic { width: 15px; height: 15px; }
+  .cel:not(.feito):not(.comecada):not(.varias) { color: var(--lapis); }
+  .cel:not(.feito):not(.comecada):not(.varias):hover { color: var(--tinta); }
+  .cel.on { outline: 2px solid var(--tinta); outline-offset: 2px; }
+  .vaz { display: inline-block; width: 14px; height: 2px; border-radius: 2px; background: var(--linha); }
+  .pop { position: absolute; z-index: 10; width: 300px; padding: 8px; border-radius: 14px; background: var(--folha); border: 1px solid var(--borda2); box-shadow: var(--sombra-alta); }
+  .pop h4 { font-size: 15px; padding: 8px 10px 6px; }
+  .pop button { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; border: 0; background: none; border-radius: 10px; padding: 9px 10px; }
+  .pop button:hover { background: color-mix(in srgb, var(--tinta) 5%, var(--folha)); }
+  .pop button b { display: block; font-size: 14.5px; font-weight: 600; }
+  .pop button span { display: block; font-size: 13px; color: var(--lapis); }
+  .pop button .txt { flex: 1; }
+  .legenda { display: flex; gap: 18px; align-items: center; margin: 14px 4px 90px; font-size: 13.5px; color: var(--lapis); }
+  .legenda i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--borda2); vertical-align: -2px; margin-right: 6px; }
+  .legenda i.f { background: var(--certo-bg); border-color: color-mix(in srgb, var(--certo) 35%, transparent); }
+  .legenda i.c { background: var(--aviso-bg); border-color: color-mix(in srgb, var(--aviso) 35%, transparent); }
+</style>
+</head>
+<body>
+<div id="miolo">
+  <div id="abas"></div>
+  <div class="barra">
+    <h2>Escolha a prova e o ano</h2>
+    <label class="campo-busca"><span id="ic-b"></span><span class="sr">Buscar prova</span><input id="q" type="search" placeholder="Buscar instituição, cidade ou ano"></label>
+    <div class="seg" role="group" aria-label="Quais provas"><button type="button" data-f="minha" aria-pressed="true">Minha região</button><button type="button" data-f="todas" aria-pressed="false">Todas</button></div>
+  </div>
+  <div class="folha tab" id="tab"></div>
+  <p class="legenda"><span><i></i>prova disponível (clique para escolher)</span><span><i class="f"></i>feita, com a nota</span><span><i class="c"></i>começada</span><span>Várias provas no mesmo ano: clique para ver cada uma.</span></p>
+</div>
+<script src="dados.js"></script>
+<script src="casca.js"></script>
+<script>
+function inicia() {
+  const A = window.A;
+  document.getElementById('abas').innerHTML = A.abas(415);
+  document.getElementById('ic-b').innerHTML = A.icone('busca');
+  const anos = A.ANOS;
+  let filtro = 'minha', termo = '', aberto = null, escolhida = null;
+  const tab = document.getElementById('tab');
+  const celula = (o, ano) => {
+    const eds = o.eds.filter((e) => e.ano === ano);
+    if (!eds.length) return `<td data-ano="${ano}"><span class="vaz" aria-hidden="true"></span><span class="sr">sem prova</span></td>`;
+    if (eds.length === 1) {
+      const e = eds[0], s = A.sit(e);
+      const cls = s ? (s.pct != null ? ' feito' : ' comecada') : '';
+      const txt = s ? (s.pct != null ? s.pct + '%' : 'começada') : A.icone('seta', 16);
+      return `<td data-ano="${ano}"><button class="cel${cls}${escolhida === e.id ? ' on' : ''}" data-id="${e.id}" aria-label="${o.escola} ${ano}, ${A.detalhe(e)}${s ? ', ' + A.sitTxt(e) : ''}" title="${A.fase(e) || o.escola + ' ' + ano} · ${A.detalhe(e)}">${txt}</button></td>`;
+    }
+    const algum = eds.some((e) => A.sit(e));
+    return `<td data-ano="${ano}"><button class="cel varias${algum ? ' comecada' : ''}" data-varias="${o.escola}|${ano}" aria-haspopup="true" aria-label="${o.escola} ${ano}: ${eds.length} provas">${eds.length} provas ${A.icone('baixo')}</button></td>`;
+  };
+  const linha = (o) => `<tr class="inst"><th scope="row"><div class="nome"><b>${o.escola}${A.ALVO.includes(o.escola) ? ' <span class="etq sua">sua prova</span>' : ''}</b><span title="${o.nome}">${o.nome !== o.escola ? o.nome + ' · ' : ''}${A.local(o)}</span></div></th>${anos.map((a) => celula(o, a)).join('')}</tr>`;
+  const desenha = () => {
+    const lista = A.provas.filter((o) => (termo ? A.busca(o, termo) : filtro === 'todas' || A.MINHA.includes(o.regiao)));
+    const suas = lista.filter((o) => A.ALVO.includes(o.escola));
+    let corpo = '';
+    if (suas.length && !termo) corpo += `<tr class="reg"><th colspan="${anos.length + 1}">Suas provas<small>${suas.length}</small></th></tr>` + suas.map(linha).join('');
+    for (const r of A.ORDEM_REGIOES) {
+      const l = lista.filter((o) => o.regiao === r && (termo || !A.ALVO.includes(o.escola)));
+      if (l.length) corpo += `<tr class="reg"><th colspan="${anos.length + 1}">${A.REGIOES[r]}<small>${l.length} ${l.length > 1 ? 'instituições' : 'instituição'}</small></th></tr>` + l.map(linha).join('');
+    }
+    if (!corpo) corpo = `<tr><td colspan="${anos.length + 1}" style="padding:40px;text-align:center" class="lapis">Nenhuma prova encontrada. Tente outro nome ou outro ano.</td></tr>`;
+    tab.innerHTML = `<table><colgroup><col class="c-nome">${anos.map(() => '<col>').join('')}</colgroup><thead><tr><th scope="col">Instituição</th>${anos.map((a) => `<th scope="col" data-ano="${a}">${a}</th>`).join('')}</tr></thead><tbody>${corpo}</tbody></table>`;
+  };
+  desenha();
+  document.getElementById('q').addEventListener('input', (ev) => { termo = ev.target.value; fechaPop(); desenha(); });
+  document.querySelectorAll('.barra .seg button').forEach((b) => b.addEventListener('click', () => {
+    filtro = b.dataset.f; document.querySelectorAll('.barra .seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fechaPop(); desenha(); }));
+  // destaque da coluna do ano sob o mouse
+  tab.addEventListener('mouseover', (ev) => { const td = ev.target.closest('[data-ano]'); const a = td && td.dataset.ano;
+    tab.querySelectorAll('.col-on').forEach((x) => x.classList.remove('col-on')); if (a) tab.querySelectorAll(`[data-ano="${a}"]`).forEach((x) => x.classList.add('col-on')); });
+  tab.addEventListener('mouseleave', () => tab.querySelectorAll('.col-on').forEach((x) => x.classList.remove('col-on')));
+  const fechaPop = () => { document.querySelectorAll('.pop').forEach((p) => p.remove()); aberto = null; };
+  tab.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.id) { const e = A.provas.flatMap((o) => o.eds).find((x) => x.id === b.dataset.id); escolhida = e.id; fechaPop(); desenha(); A.escolhe(e); return; }
+    if (b.dataset.varias) {
+      if (aberto === b.dataset.varias) { fechaPop(); return; }
+      fechaPop(); aberto = b.dataset.varias;
+      const [esc, ano] = aberto.split('|'); const o = A.provas.find((x) => x.escola === esc); const eds = o.eds.filter((e) => e.ano === ano);
+      const p = document.createElement('div'); p.className = 'pop'; p.setAttribute('role', 'menu');
+      p.innerHTML = `<h4>${esc} ${ano}</h4>` + eds.map((e) => `<button role="menuitem" data-id="${e.id}"><span class="txt"><b>${A.fase(e) || 'Prova ' + (e.rom || '')}</b><span>${A.detalhe(e)}</span></span>${A.sit(e) ? `<span class="etq ${A.sit(e).pct != null ? 'ok' : 'meio'}">${A.sit(e).pct != null ? A.sit(e).pct + '%' : 'começada'}</span>` : ''}</button>`).join('');
+      document.body.append(p);
+      const r = b.getBoundingClientRect(); p.style.left = Math.min(r.left + scrollX - 100 + r.width / 2, innerWidth - 320) + 'px'; p.style.top = r.bottom + scrollY + 8 + 'px';
+      p.addEventListener('click', (e2) => { const bb = e2.target.closest('button[data-id]'); if (!bb) return; const e = eds.find((x) => x.id === bb.dataset.id); escolhida = e.id; fechaPop(); desenha(); A.escolhe(e); });
+      p.querySelector('button').focus();
+    }
+  });
+  document.addEventListener('click', (ev) => { if (!ev.target.closest('.pop') && !ev.target.closest('[data-varias]')) fechaPop(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fechaPop(); });
+  document.addEventListener('escolheu', (ev) => { if (!ev.detail) { escolhida = null; desenha(); } });
+}
+</script>
+</body>
+</html>

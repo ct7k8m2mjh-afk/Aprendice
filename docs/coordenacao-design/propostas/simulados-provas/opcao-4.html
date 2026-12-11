@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulados · Opção 4 · Busca com filtros</title>
+<link rel="stylesheet" href="casca.css">
+<style>
+  .duas { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 20px; margin-top: 24px; align-items: start; }
+  .filtros { position: sticky; top: 77px; padding: 18px 18px 20px; max-height: calc(100vh - 101px); overflow: auto; }
+  .filtros h2 { font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
+  .filtros h2 button { border: 0; background: none; padding: 0; font: 500 14px 'Familjen Grotesk', sans-serif; color: var(--lapis); text-decoration: underline; text-underline-offset: 3px; }
+  .grupo-f { padding: 16px 0 4px; border-top: 1px solid var(--linha); margin-top: 14px; }
+  .grupo-f h3 { font: 600 12.5px 'Familjen Grotesk', sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--fraco); margin-bottom: 8px; }
+  .marca-f { display: flex; align-items: center; gap: 10px; min-height: 34px; font-size: 15px; cursor: pointer; }
+  .marca-f input { width: 18px; height: 18px; margin: 0; accent-color: var(--marca); }
+  .marca-f span { flex: 1; }
+  .marca-f small { font-size: 13px; color: var(--fraco); }
+  .anos-f { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .anos-f .chip { justify-content: center; padding: 0; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 14px; }
+  .res-topo { display: grid; gap: 14px; }
+  .res-topo .campo-busca { height: 54px; border-radius: 14px; }
+  .res-topo .campo-busca input { font-size: 17px; height: 52px; }
+  .res-linha { display: flex; align-items: center; gap: 12px; }
+  .res-linha p { flex: 1; margin: 0; font-size: 15px; color: var(--lapis); }
+  .res-linha p b { color: var(--tinta); font-weight: 600; }
+  .res-linha .seg button { height: 34px; font-size: 14px; }
+  .ativos { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ativos .chip { height: 30px; font-size: 13px; }
+  .ativos .chip .ic { width: 14px; height: 14px; }
+  .lista { margin-top: 14px; padding: 0; overflow: clip; margin-bottom: 100px; }
+  .cab, .lin { display: grid; grid-template-columns: minmax(118px, .9fr) minmax(170px, 1.9fr) 140px minmax(76px, .8fr) 100px 18px; gap: 12px; align-items: center; padding: 0 20px; }
+  .cab { position: sticky; top: 61px; z-index: 2; height: 44px; background: var(--folha2); border-bottom: 1px solid var(--linha); font-size: 12.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--fraco); }
+  .lin { width: 100%; min-height: 62px; border: 0; border-bottom: 1px solid var(--linha); background: none; text-align: left; font-size: 14.5px; }
+  .lin:hover { background: color-mix(in srgb, var(--tinta) 3%, var(--folha)); }
+  .lin[aria-pressed='true'] { background: color-mix(in srgb, var(--tinta) 6%, var(--folha)); box-shadow: inset 3px 0 0 var(--tinta); }
+  .lin .p b { font: 700 16px 'Inter Tight', sans-serif; letter-spacing: -.01em; }
+  .lin .p em { font: 800 16px 'Inter Tight', sans-serif; font-style: normal; margin-left: 6px; }
+  .lin .ed { color: var(--lapis); }
+  .lin .loc { color: var(--lapis); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lin .ic { color: var(--fraco); }
+  .mais { display: flex; justify-content: center; padding: 16px; }
+</style>
+</head>
+<body>
+<div id="miolo">
+  <div id="abas"></div>
+  <div class="duas">
+    <aside class="folha filtros" aria-label="Filtros">
+      <h2>Filtros <button type="button" id="limpa">Limpar</button></h2>
+      <div class="grupo-f"><h3>Região</h3><div id="f-reg"></div></div>
+      <div class="grupo-f"><h3>Tipo de instituição</h3><div id="f-rede"></div></div>
+      <div class="grupo-f"><h3>Ano</h3><div class="anos-f" id="f-ano"></div></div>
+      <div class="grupo-f"><h3>O que você já fez</h3><div id="f-sit"></div></div>
+    </aside>
+    <section aria-label="Provas">
+      <div class="res-topo">
+        <label class="campo-busca"><span id="ic-b"></span><span class="sr">Buscar prova</span><input id="q" type="search" placeholder="Busque por instituição, cidade, estado, ano ou edição (ex.: Unicamp 2025, Inverno)"></label>
+        <div class="res-linha"><p id="n"></p><div class="ativos" id="ativos"></div>
+          <div class="seg" role="group" aria-label="Ordem"><button type="button" data-o="az" aria-pressed="true">A a Z</button><button type="button" data-o="ano" aria-pressed="false">Mais recentes</button></div></div>
+      </div>
+      <div class="folha lista" id="lista"></div>
+    </section>
+  </div>
+</div>
+<script src="dados.js"></script>
+<script src="casca.js"></script>
+<script>
+function inicia() {
+  const A = window.A;
+  document.getElementById('abas').innerHTML = A.abas(415);
+  document.getElementById('ic-b').innerHTML = A.icone('busca', 22);
+  const eds = A.provas.flatMap((o) => o.eds.map((e) => ({ ...e, o })));
+  const st = { reg: new Set(A.MINHA), rede: new Set(), ano: new Set(), sit: new Set(), termo: '', ordem: 'az', limite: 40, escolhida: null };
+  const SITS = { nao: 'Ainda não fiz', feita: 'Feitas', comecada: 'Começadas' };
+  const sitDe = (e) => { const s = A.sit(e); return !s ? 'nao' : s.pct != null ? 'feita' : 'comecada'; };
+  const passa = (e, ign) => (ign === 'reg' || st.termo || !st.reg.size || st.reg.has(e.o.regiao)) && (ign === 'rede' || !st.rede.size || st.rede.has(e.o.rede || 'publica'))
+    && (ign === 'ano' || !st.ano.size || st.ano.has(e.ano)) && (ign === 'sit' || !st.sit.size || st.sit.has(sitDe(e)))
+    && (!st.termo || A.busca({ ...e.o, eds: [e] }, st.termo) || A.semAcento(A.fase(e)).includes(A.semAcento(st.termo)));
+  const conta = (ign, f) => eds.filter((e) => passa(e, ign) && f(e)).length;
+  const marca = (grupo, val, txt, n) => `<label class="marca-f"><input type="checkbox" data-g="${grupo}" value="${val}" ${st[grupo].has(val) ? 'checked' : ''}><span>${txt}</span><small class="num">${n}</small></label>`;
+  const filtros = () => {
+    document.getElementById('f-reg').innerHTML = A.ORDEM_REGIOES.map((r) => marca('reg', r, A.REGIOES[r] + (A.MINHA.includes(r) && r !== 'nac' ? ' <small>(sua)</small>' : ''), conta('reg', (e) => e.o.regiao === r))).join('');
+    document.getElementById('f-rede').innerHTML = marca('rede', 'publica', 'Pública', conta('rede', (e) => (e.o.rede || 'publica') === 'publica')) + marca('rede', 'privada', 'Particular', conta('rede', (e) => e.o.rede === 'privada'));
+    document.getElementById('f-ano').innerHTML = A.ANOS.map((a) => `<button type="button" class="chip num" data-ano="${a}" aria-pressed="${st.ano.has(a)}">${a}</button>`).join('');
+    document.getElementById('f-sit').innerHTML = Object.entries(SITS).map(([k, t]) => marca('sit', k, t, conta('sit', (e) => sitDe(e) === k))).join('');
+  };
+  const lista = () => {
+    let l = eds.filter((e) => passa(e));
+    l.sort(st.ordem === 'ano' ? (a, b) => b.ano.localeCompare(a.ano) || a.escola.localeCompare(b.escola) : (a, b) => (A.ALVO.includes(b.escola) - A.ALVO.includes(a.escola)) || a.escola.localeCompare(b.escola) || b.ano.localeCompare(a.ano));
+    const nInst = new Set(l.map((e) => e.escola)).size;
+    document.getElementById('n').innerHTML = `<b>${l.length} ${l.length === 1 ? 'prova' : 'provas'}</b> de ${nInst} ${nInst === 1 ? 'instituição' : 'instituições'}${st.termo && st.reg.size ? ' · a busca procura em todas as regiões' : ''}`;
+    const mostra = l.slice(0, st.limite);
+    document.getElementById('lista').innerHTML = `<div class="cab" aria-hidden="true"><span>Prova</span><span>Edição</span><span>Tamanho</span><span>Onde</span><span>Situação</span><span></span></div>` +
+      (mostra.map((e) => { const s = A.sit(e); return `<button class="lin" data-id="${e.id}" aria-pressed="${st.escolhida === e.id}" aria-label="${e.escola} ${e.ano} ${A.fase(e)}, ${A.detalhe(e)}">
+        <span class="p"><b>${e.escola}</b><em class="num">${e.ano}</em></span><span class="ed">${A.fase(e) || '—'}</span><span class="num lapis">${A.detalhe(e)}</span><span class="loc">${A.local(e.o)}</span>
+        <span>${s ? `<span class="etq ${s.pct != null ? 'ok' : 'meio'}">${s.pct != null ? 'feita · ' + s.pct + '%' : 'começada'}</span>` : ''}</span>${A.icone('direita', 18)}</button>`; }).join('')
+        || '<p class="lapis" style="padding:40px 20px;margin:0;text-align:center">Nenhuma prova com esses filtros. Tire um filtro ou mude a busca.</p>') +
+      (l.length > st.limite ? `<div class="mais"><button type="button" class="btn sec" id="mais">Mostrar mais ${Math.min(40, l.length - st.limite)} de ${l.length - st.limite}</button></div>` : '');
+    const at = [...[...st.reg].map((r) => ['reg', r, A.REGIOES[r]]), ...[...st.rede].map((r) => ['rede', r, r === 'privada' ? 'Particular' : 'Pública']), ...[...st.ano].sort().reverse().map((a) => ['ano', a, a]), ...[...st.sit].map((k) => ['sit', k, SITS[k]])];
+    document.getElementById('ativos').innerHTML = at.map(([g, v, t]) => `<button type="button" class="chip" data-tira="${g}|${v}" aria-label="Tirar o filtro ${t}">${t} ${A.icone('fechar')}</button>`).join('');
+  };
+  const tudo = () => { filtros(); lista(); };
+  tudo();
+  document.querySelector('.filtros').addEventListener('change', (ev) => { const i = ev.target; if (!i.dataset.g) return; i.checked ? st[i.dataset.g].add(i.value) : st[i.dataset.g].delete(i.value); st.limite = 40; tudo(); });
+  document.getElementById('f-ano').addEventListener('click', (ev) => { const b = ev.target.closest('[data-ano]'); if (!b) return; const a = b.dataset.ano; st.ano.has(a) ? st.ano.delete(a) : st.ano.add(a); st.limite = 40; tudo(); });
+  document.getElementById('limpa').addEventListener('click', () => { st.reg.clear(); st.rede.clear(); st.ano.clear(); st.sit.clear(); tudo(); });
+  document.getElementById('ativos').addEventListener('click', (ev) => { const b = ev.target.closest('[data-tira]'); if (!b) return; const [g, v] = b.dataset.tira.split('|'); st[g].delete(v); tudo(); });
+  document.getElementById('q').addEventListener('input', (ev) => { st.termo = ev.target.value.trim(); st.limite = 40; tudo(); });
+  document.querySelectorAll('.res-linha .seg button').forEach((b) => b.addEventListener('click', () => { st.ordem = b.dataset.o; document.querySelectorAll('.res-linha .seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); lista(); }));
+  document.getElementById('lista').addEventListener('click', (ev) => {
+    if (ev.target.closest('#mais')) { st.limite += 40; lista(); return; }
+    const b = ev.target.closest('.lin'); if (!b) return; const e = eds.find((x) => x.id === b.dataset.id); st.escolhida = e.id;
+    document.querySelectorAll('.lin').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); A.escolhe(e);
+  });
+  document.addEventListener('escolheu', (ev) => { if (!ev.detail) { st.escolhida = null; document.querySelectorAll('.lin').forEach((x) => x.setAttribute('aria-pressed', 'false')); } });
+}
+</script>
+</body>
+</html>
