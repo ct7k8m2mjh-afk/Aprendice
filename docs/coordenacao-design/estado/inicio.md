@@ -14,6 +14,7 @@ Atualizado: 2026-12-09 (Brasília). Sessão: session_01Tq253VaC4ieHPkvMfWnEj4.
 - ArtifactData em YXDSWvB8uX5SJZXvydZaua: "no such artifact or no access" (igual à coordenação). Nada publicado.
 
 ## Propostas abertas
+- Regra de 11/12 (coordenação): só computador (1440 e 1280, claro e escuro) em propostas, protótipos, conferências e revisões; nada de 390/768 nem @media de celular; o que já existe de celular fica como está. Aplicado: o @media de celular saiu do patch da ini-1 (design-propostas f55adb59); a ini-3 não tem @media (a rolagem da faixa de abas só age quando as abas não cabem).
 - Ordem da coordenação (09/12): não montar pacotes novos; esperar a página de aprovação.
 - `ini-1-proximo-passo` — pronta em `design-propostas/propostas/ini-1-proximo-passo/` (commit 6d1f0639), esperando a página de aprovação. Inclui a porta ao Treino geral para o aluno novo (parte da ini-2). Código só no patch (`mudanca.patch`); nada na branch do site. Com o Sim: aplicar o patch + atualizar DESIGN.md (Início, Revisão de hoje) no mesmo commit.
 - `ini-3-prova-proxima` — pronta em `design-propostas/propostas/ini-3-prova-proxima/`; entra na página só depois da resposta à ini-1. Código só no patch (inclui o teste `provaMaisProxima.test.ts`).
