@@ -11,6 +11,7 @@ Sessão: session_01Tq253WmRmsGTDc6uKifpz3. Última atualização: 2026-12-09 (Br
 - ArtifactData em https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua: "no such artifact or no access" (09/12). Sem acesso nesta conta, como a coordenação avisou.
 
 ## Propostas abertas
+- 11/12: `mat-2-progresso` refeito só para computador (container só acima de 1100 px; celular fica como está). Os três `proposta.md` não tinham entrado no commit; recriados em design-propostas.
 - **mat-1-movimento-reduzido** (urgente) — pacote pronto em `design-propostas/propostas/mat-1-movimento-reduzido/` (commit 8b410c04): imagens, `proposta.md`, `mudanca.patch`. Esperando a coordenação publicar (página sem acesso). O código está só no patch (scratchpad e na pasta da proposta), fora da branch.
 - Fila (direção da coordenação, 09/12): depois do 1, `mat-2-progresso` (gráfico vazando em 1280); depois, `mat-3-botoes` (dois botões primários, opções lado a lado). Uma proposta aberta por vez.
 - **mat-2-progresso**: pacote pronto em `design-propostas/propostas/mat-2-progresso/` (só `telas.css`, patch fora da branch). No cartão estreito (container `mp` ≤ 320 px: computador 1101–~1300 e 390) os dias ficam de dois em dois, "dom seg ter…", sempre o de hoje. 0 px em 1920/1440/1366/1100/768/520. Revisor independente: sem item. Publicar só depois da resposta do mat-1. Recusado no caminho: iniciais "D S T" (ambíguas, revisão de 20/11).
@@ -33,7 +34,7 @@ Sessão: session_01Tq253WmRmsGTDc6uKifpz3. Última atualização: 2026-12-09 (Br
 3. Painel da correção com dois botões primários lado a lado ("Próxima questão" no cartão e "Ver a resolução"/"Continuar" no painel), mesma cor e altura: o olho não sabe qual é o próximo passo. Visual → proposta, se a coordenação quiser (mexe no que veio de `mat-correcao`).
 4. Detalhes: em Português, os 5 pontinhos do painel ficam a ~3px do botão "Ver a resolução" (1440); no resumo do tema de Mat, conta em Caveat no meio da frase de Familjen ("k × 10ⁿ"), que é regra (conta à mão), só anotar.
 
-## Ideias só de celular (não fazer sem ordem do dono, 4.3)
+## Ideias só de celular (regra de 11/12: nada de celular/tablet por enquanto; não fazer, não conferir 768/390)
 - 390: o print da questão fica ilegível sem "Ampliar" (UFPR 2024 em Fís).
 
 ## Armadilhas novas
