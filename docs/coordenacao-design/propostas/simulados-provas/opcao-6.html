@@ -109,7 +109,6 @@
   .sit .lapis { white-space: nowrap; }
   .etq.meio { background: var(--aviso-bg); color: var(--aviso); }
 
-  .volta { display: none; }
   .escolha { transition-duration: 280ms; }
   .escolha:not(.on) { transition-duration: 180ms; }
   .escolha .e-txt.troca { animation: troca var(--t-medio) var(--ease); }
@@ -122,19 +121,6 @@
     .anos .ind { transition: none; }
   }
 
-  /* celular (conferido por dentro; a página de aprovação mostra só o computador) */
-  @media (max-width: 700px) {
-    .duas { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .lista { position: static; height: auto; min-height: 0; }
-    .rolo { overflow: visible; padding-bottom: 16px; }
-    .duas.ver-painel .lista { display: none; }
-    .duas:not(.ver-painel) .painel { display: none; }
-    .painel { padding: 18px 16px 22px; }
-    .p-cab h2 { font-size: 28px; }
-    .volta { display: inline-flex; margin: 0 0 12px -6px; height: 44px; padding: 0 8px; gap: 4px; align-items: center; border: 0; background: none; font-weight: 600; color: var(--lapis); }
-    .eds { grid-template-columns: 1fr; }
-    .anos button { flex: 0 0 64px; }
-  }
 </style>
 </head>
 <body>
@@ -227,7 +213,6 @@ function inicia() {
     const anos = [...new Set(o.eds.map((e) => e.ano))];
     if (!anos.includes(st.ano)) st.ano = anos[0];
     painel.innerHTML = `<div class="p-in">
-      <button type="button" class="volta">${A.icone('esquerda', 18)} Instituições</button>
       <div class="p-cab"><div class="info"><h2 id="p-tit">${o.escola}</h2><p>${o.nome !== o.escola ? o.nome : 'Exame Nacional do Ensino Médio'}</p>
         <div class="p-meta"><span class="chip">${A.icone('mapa', 16)} ${A.local(o)}</span><span class="chip">${o.rede === 'privada' ? 'Particular' : 'Pública'}</span>${o.banca && o.banca !== o.escola ? `<span class="chip">Banca ${o.banca}</span>` : ''}<span class="chip num">${o.eds.length} ${o.eds.length > 1 ? 'provas' : 'prova'} · ${A.intervalo(o)}</span></div></div>
         ${A.ALVO.includes(o.escola) ? '<span class="etq sua">sua prova</span>' : ''}</div>
@@ -251,7 +236,7 @@ function inicia() {
     painel.querySelectorAll('.anos button').forEach((x) => { const on = x.dataset.a === a; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; if (on && foco) x.focus(); });
     moveInd(); eds();
   };
-  const abre = (escola) => { st.inst = escola; st.ano = null; st.escolhida = null; A.fechaEscolha(); duas.classList.add('ver-painel'); lista(); painelDe(); mostraSelecionada();
+  const abre = (escola) => { st.inst = escola; st.ano = null; st.escolhida = null; A.fechaEscolha(); lista(); painelDe(); mostraSelecionada();
     if (painel.getBoundingClientRect().top < 77) scrollTo({ top: painel.offsetTop - 90 }); };
 
   seg(); lista(); painelDe(); mostraSelecionada();
@@ -261,7 +246,6 @@ function inicia() {
     const its = [...rolo.querySelectorAll('.it')]; let i = its.indexOf(b); i = ev.key === 'Home' ? 0 : ev.key === 'End' ? its.length - 1 : Math.max(0, Math.min(its.length - 1, i + (ev.key === 'ArrowDown' ? 1 : -1)));
     its.forEach((x) => (x.tabIndex = -1)); its[i].tabIndex = 0; its[i].focus(); });
   painel.addEventListener('click', (ev) => {
-    if (ev.target.closest('.volta')) { duas.classList.remove('ver-painel'); return; }
     const t = ev.target.closest('.anos button'); if (t) { trocaAno(t.dataset.a); return; }
     const card = ev.target.closest('.ed'); if (!card) return;
     const o = A.provas.find((x) => x.escola === st.inst); const pt = o.eds.filter((e) => e.ano === st.ano).flatMap(partes).find((x) => x.id === card.dataset.id);

@@ -32,7 +32,7 @@ Tudo em 1440×900, com os dados reais (415 provas de 57 instituições, `dados.j
 | Nome da edição (1ª fase, Biológicas…) escrito sem passar o mouse | não ("2026 I…V") | não (só abrindo o ano) | sim | sim (abrindo o cartão) | sim | sim | sim |
 | 2024 de duas instituições na mesma posição | não (até 764 px de diferença) | sim (0 px) | não se aplica | sim (linha do tempo) | não se aplica | não se aplica | sim (linha do tempo) |
 | O que já fez, na 1ª tela | 0 marcas⁶ | 3 | 1 | 3 | 2 | 2 | 3 na lista e mais no painel |
-| Celular (390 px) | já existe | pede 600 px: rolagem lateral | 2 telas | empilha | tabela pede 1.003 px | faixa de anos rola | 2 telas, conferido sem rolagem lateral |
+| Celular (390 px) | já existe | pede 600 px: rolagem lateral | 2 telas | empilha | tabela pede 1.003 px | faixa de anos rola | sem versão de celular (regra de 11/12) |
 
 1. A conta nova não tem região; quem tem região vê menos cartões, mas a grade é a mesma.
 2. Mostra 40 provas e um botão "Mostrar mais".
@@ -88,7 +88,7 @@ Parte da opção 2 e junta o melhor da 3, com as referências do 21st.dev que a 
    - a barra "Começar simulado" sobe em 280 ms e desce em 180 ms, e troca o texto com um esmaecimento ao mudar de prova ("barra de ação").
 
    Com "reduzir movimento", sobra só uma troca de opacidade de 160 ms, e a faixa de anos não rola suave.
-8. **Celular** (conferido por dentro em 390 px, claro e escuro): a lista ocupa a tela; tocar numa instituição abre o painel, com "‹ Instituições" para voltar. As abas de ano rolam de lado; nada passa da largura.
+8. **Celular:** fora desta proposta (regra do Aaron, 11/12/2026: por enquanto, só computador). Na primeira versão, a lista e o painel viravam duas telas sem rolagem lateral em 390 px; esse trecho foi retirado.
 9. **Teclado e leitor de tela:** a lista é uma parada só do Tab (as setas sobem e descem). Só uma frase curta é anunciada ao trocar de instituição, não o painel inteiro. O texto selecionado tem a cor da marca.
 
 Não usado: o "cartão que expande no lugar". A opção 3 já testa essa ideia, e ela faz a página crescer e empurrar as instituições de baixo.
@@ -101,7 +101,7 @@ Custo: quando o ano não é o mais recente, a 6 pede 1 clique a mais que a 2 (a 
 
 - 1440 e 1280, claro e escuro: sem rolagem lateral e sem erro no console nas 6 opções.
 - axe (WCAG 2 A e AA): nenhum problema nas 6, nos dois temas.
-- Opção 6 em 390 px: lista e painel sem rolagem lateral, nos dois temas.
+- Celular: medido só na comparação das 5 opções (pedido anterior da coordenação); a opção 6 não traz versão de celular (regra do Aaron, 11/12/2026).
 - **Revisão independente da opção 6** (agente revisor, que não fez o trabalho). Achados corrigidos:
   - abas de ano cortadas em 1280: agora cabem;
   - título de região deixando o nome de baixo aparecer por trás: agora tem fundo sólido;
