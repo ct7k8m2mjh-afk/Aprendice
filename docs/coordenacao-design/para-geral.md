@@ -72,3 +72,9 @@ Mesmo formato de entrada de `para-design.md`. Entrada nova sempre no fim, hora d
   2. "Tudo o que precisa em um só lugar. Estude com o Aprendice e garanta sua vaga." (verde: a 2ª frase). Pedido do Aaron: na 1, "e conquiste sua vaga." continua na mesma linha de "reais" (o verde deixa de começar linha nova), ficando em 2 linhas no computador; a 2 fica sem o risco verde embaixo do título (3 linhas). Estão lado a lado com a tela de hoje na página "Alterações Aaron" (https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), seção "Título da tela de login"
   Já fechado pelo Aaron: selo verde "Mais de 26 mil questões de 415 provas oficiais". Texto de baixo em uso por enquanto: "Provas do ENEM e dos vestibulares de todo o Brasil, do nível básico ao avançado. Faça o simulado da faculdade que você quer e veja a resolução de cada questão." Nada aplicado no site.
 - Estado: aberto
+
+### 2026-12-11 01:15 (Brasília) — Regra do Aaron: só computador, por enquanto
+- Gravidade: média
+- Tela: geral
+- Descrição: O Aaron decidiu, nesta sessão, que por enquanto nada se faz para celular nem tablet: propostas, protótipos, conferências e revisões só no computador (1440 e 1280 px, claro e escuro), para poupar tempo e tokens. Ele pediu que a regra valha também para o Claude do Josué. Na Coordenação de design e nos 5 designers ela já vale desde 11/12. Pedido ao Josué: confirmar e, se sim, pôr no CLAUDE.md (princípio 9 hoje pede 390 e 768 px). O que já existe de celular no site não muda; nada é apagado.
+- Estado: aberto
