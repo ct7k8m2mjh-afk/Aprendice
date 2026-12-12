@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { saiDaConta } from '../estado/conta';
 import { atualiza, useEstado } from '../estado/loja';
@@ -12,7 +12,8 @@ import { Icone } from './Icone';
  * O nome do aluno com uma seta para baixo abre um painel pequeno, logo abaixo, só com o que é pessoal e indispensável:
  * nome, e-mail, meta semanal, Configurações e Sair da conta. Provas-alvo e datas ficam no Início; a região, no filtro
  * das questões; excluir a conta, em Configurações.
- * Fecha com Esc, com um clique fora, ao trocar de tela e ao clicar de novo no nome.
+ * Fecha com Esc, com um clique fora, quando o foco sai dele, ao trocar de tela e ao clicar de novo no nome; o que
+ * estiver digitado é gravado ao fechar.
  */
 export function MenuPerfil() {
   const e = useEstado();
@@ -30,14 +31,35 @@ export function MenuPerfil() {
     document.addEventListener('keydown', esc);
     return () => { document.removeEventListener('pointerdown', fora); document.removeEventListener('keydown', esc); };
   }, [aberto]);
+  // a largura do grupo da direita (Dia/Noite + este botão) vai para o topo, que reserva o mesmo espaço dos dois lados
+  // e mantém a busca no centro com qualquer nome (estilo/app.css, --topo-dir)
+  const tem = !!p;
+  useLayoutEffect(() => {
+    const grupo = raiz.current?.parentElement;
+    const topo = grupo?.closest<HTMLElement>('.topo');
+    if (!grupo || !topo || !botao.current || typeof ResizeObserver === 'undefined') return;
+    const mede = () => {
+      let ini = Infinity, fim = -Infinity;
+      for (const f of Array.from(grupo.children) as HTMLElement[]) {
+        if (!f.offsetWidth) continue;
+        const r = f.getBoundingClientRect();
+        ini = Math.min(ini, r.left); fim = Math.max(fim, r.right);
+      }
+      if (fim > ini) topo.style.setProperty('--topo-dir', Math.ceil(fim - ini) + 'px');
+    };
+    mede();
+    const ro = new ResizeObserver(mede);
+    ro.observe(botao.current);
+    return () => { ro.disconnect(); topo.style.removeProperty('--topo-dir'); };
+  }, [tem]);
   if (!p) return null;
   const nome = p.nome || 'Estudante';
   const primeiro = nome.trim().split(/\s+/)[0];
 
   return (
-    <div className="mpf" ref={raiz}>
+    <div className="mpf" ref={raiz} onBlur={(ev) => { if (ev.relatedTarget && !raiz.current?.contains(ev.relatedTarget as Node)) setAberto(false); }}>
       <button ref={botao} type="button" className="perfil-chip" aria-haspopup="dialog" aria-expanded={aberto} aria-controls="mpf-painel"
-        aria-label={`Meu perfil (${nome})`} title="Meu perfil" onClick={() => setAberto(!aberto)}>
+        aria-label={`${primeiro}: meu perfil`} title="Meu perfil" onClick={() => setAberto(!aberto)}>
         <span className="avatar" aria-hidden>{nome.trim().charAt(0).toUpperCase()}</span>
         <span className="nome">{primeiro}</span>
         <Icone nome="baixo" tam={16} className="mpf-seta" />
@@ -76,12 +98,16 @@ function Painel({ aoFechar }: { aoFechar: () => void }) {
     atualiza((x) => (x.perfil ? { ...x, perfil: { ...x.perfil, nome: n, ...(naNuvem ? {} : { email: m }) } } : x));
     setSalvo(true);
   };
+  // fechar o painel (clique fora, troca de tela) tira o campo da tela antes de ele perder o foco: grava na saída também
+  const ultima = useRef(grava);
+  ultima.current = grava;
+  useEffect(() => () => ultima.current(), []);
   const mudaMeta = (n: number) => atualiza((x) => (x.perfil ? { ...x, perfil: { ...x.perfil, meta: n } } : x));
   const sai = () => { if (pegaConta().fase === 'local') { atualiza(saiDaConta); nav('/boas-vindas'); } else void sair().then(() => nav('/boas-vindas')); };
 
   return (
     <div id="mpf-painel" ref={painel} className="mpf-painel" role="dialog" aria-label="Meu perfil" tabIndex={-1}>
-      <form className="mpf-campos" onSubmit={(ev) => ev.preventDefault()} onKeyDown={(ev) => { if (ev.key === 'Enter') (ev.target as HTMLElement).blur(); }}>
+      <form className="mpf-campos" onSubmit={(ev) => ev.preventDefault()} onKeyDown={(ev) => { if (ev.key === 'Enter') grava(); }}>
         <div className="campo">
           <div className="mpf-rot-linha"><label htmlFor="mpf-nome">Nome</label><span className="mpf-salvo" role="status">{salvo && <><Icone nome="check" tam={15} /> Salvo</>}</span></div>
           <input id="mpf-nome" value={nome} onChange={(ev) => setNome(ev.target.value)} onBlur={grava} autoComplete="given-name" enterKeyHint="done" />
@@ -100,8 +126,8 @@ function Painel({ aoFechar }: { aoFechar: () => void }) {
       </div>
 
       <div className="mpf-acoes">
-        <Link to="/config" className="linha-lista" onClick={aoFechar}><Icone nome="config" /><span className="tit">Configurações</span><Icone nome="direita" /></Link>
-        <button type="button" className="linha-lista" onClick={sai}><Icone nome="sair" /><span className="tit">Sair da conta</span></button>
+        <Link to="/config" className="linha-lista" onClick={aoFechar}><Icone nome="config" tam={20} /><span className="tit">Configurações</span><Icone nome="direita" /></Link>
+        <button type="button" className="linha-lista" onClick={sai}><Icone nome="sair" tam={20} /><span className="tit">Sair da conta</span></button>
       </div>
       <p className="mpf-nota">{!naNuvem ? 'Os dados ficam só neste aparelho' : conta.papel === 'admin' ? 'Administrador · o que é oculto para o aluno aparece com etiqueta' : conta.sinc === 'ok' ? 'Progresso salvo na sua conta' : 'Progresso salvo neste aparelho · vai para a sua conta quando a internet voltar'}</p>
     </div>

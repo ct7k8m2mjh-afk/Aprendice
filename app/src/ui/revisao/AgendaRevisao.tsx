@@ -20,8 +20,8 @@ export function nomeProva(id: string | null | undefined): string {
 
 /**
  * Agenda da revisão (pilar 2, comando 24 fase 2): a data da próxima prova-alvo, quanto falta, o maior intervalo de hoje
- * e quantas questões voltam em cada um dos próximos 14 dias. Sem data de prova: a escala de sempre e o caminho para o
- * Perfil.
+ * e quantas questões voltam em cada um dos próximos 14 dias. Sem data de prova: a escala de sempre e o campo para
+ * informar a data ali mesmo.
  */
 export function AgendaRevisao({ ag, hoje, futuras, agora }: { ag: Agenda; hoje: number; futuras: number[]; agora: number }) {
   // a data é informada ali mesmo (dono, 03/12/2026): a da próxima prova, ou a da 1ª prova-alvo quando nenhuma tem data

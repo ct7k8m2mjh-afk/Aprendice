@@ -137,8 +137,11 @@
 @media (min-width: 641px) {
   /* as laterais guardam pelo menos a largura do grupo da direita (Dia/Noite + Meu perfil), para a busca ficar no centro
      sem nunca encostar nele; a busca encolhe primeiro */
-  /* a coluna da direita cresce com o grupo (nome comprido no botão do perfil) em vez de deixar o nome passar por cima da busca */
-  .topo { --topo-lado: 276px; display: grid; grid-template-columns: minmax(var(--topo-lado), 1fr) minmax(200px, 520px) minmax(max-content, 1fr); }
+  /* o grupo da direita muda de largura com o nome no botão do perfil: ui/MenuPerfil.tsx mede o grupo (--topo-dir) e os
+     dois lados reservam o mesmo espaço, com a busca no centro; sem espaço para isso (janela estreita e nome comprido),
+     o lado esquerdo cede e a busca fica com o mínimo de 200 px, sem rolagem lateral (228 = busca mínima + 2 vãos de 14) */
+  .topo { --topo-lado: max(276px, var(--topo-dir, 276px)); display: grid;
+    grid-template-columns: minmax(max(0px, min(var(--topo-lado), calc(100% - 228px - var(--topo-lado)))), 1fr) minmax(200px, 520px) minmax(max-content, 1fr); }
   .perfil-chip .nome { white-space: nowrap; }
   .topo .abre-trilho { grid-column: 1; justify-self: start; }
   .topo .busca-btn { grid-column: 2; width: 100%; }
@@ -153,7 +156,7 @@
 
 /* página: largura máxima de 1440 px, 22/32/48 px de margem (protótipo: .wrap da matéria) */
 .conteudo { width: 100%; max-width: var(--pag-max); margin: 0 auto; padding: var(--pag-topo) var(--pag-x) var(--pag-pe); }
-/* telas de uma coluna (configuração do simulado, detalhe da prova, Config, Perfil, treino): mesma coluna das outras telas,
+/* telas de uma coluna (configuração do simulado, detalhe da prova, Config, treino): mesma coluna das outras telas,
    título no mesmo x; nada de coluna estreita centralizada (auditoria rodada 3, item 1) */
 .conteudo.estreito { max-width: var(--pag-max); }
 @media (max-width: 700px) { :root { --pag-x: 16px; --pag-topo: 14px; --pag-pe: 32px; } }

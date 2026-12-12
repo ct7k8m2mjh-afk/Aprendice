@@ -7,7 +7,9 @@
 /* o nome: botão em pílula; a seta diz que ele abre e vira quando o painel está aberto */
 .perfil-chip { min-height: 40px; padding: 4px 10px 4px 4px; gap: 8px; border: 0; background: none; cursor: pointer; font-family: inherit; }
 .perfil-chip:hover, .perfil-chip[aria-expanded='true'] { background: color-mix(in srgb, var(--tinta) 7%, transparent); }
-.perfil-chip .nome { max-width: 14ch; overflow-wrap: anywhere; text-align: left; line-height: 1.2; }
+/* primeiro nome numa linha; só um nome de uma palavra com mais de umas 12 letras (vindo do e-mail, por exemplo) ganha reticências:
+   o nome inteiro está no campo do painel e no title do botão */
+.perfil-chip .nome { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; line-height: 1.3; }
 .mpf-seta { flex: none; color: var(--lapis); transition: transform .18s var(--curva); }
 .perfil-chip[aria-expanded='true'] .mpf-seta { transform: rotate(180deg); }
 
@@ -21,7 +23,8 @@
 
 .mpf-campos { display: grid; gap: 12px; }
 .mpf-rot-linha { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.mpf-salvo { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-info); font-weight: 600; color: var(--lapis); }
+/* altura zero: o aviso aparece e some sem mexer na altura da linha (o ícone é mais alto que o texto) */
+.mpf-salvo { display: inline-flex; align-items: center; align-self: center; gap: 4px; height: 0; font-size: var(--fs-info); font-weight: 600; color: var(--lapis); white-space: nowrap; }
 .mpf-campos input[readonly] { background: var(--folha2); color: var(--lapis); }
 
 .mpf-meta { margin-top: 16px; }

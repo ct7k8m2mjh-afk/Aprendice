@@ -102,7 +102,7 @@ export function Config() {
         <h2 className="sec-tit">Privacidade</h2>
         <p className="miolo">{comConta
           ? 'Seu e-mail, perfil de estudo e progresso ficam na sua conta; cada conta só lê os próprios dados. Sem anúncios, sem rastreamento, fontes hospedadas no próprio site. Detalhes em'
-          : 'Sem servidor nesta versão: nenhum dado pessoal é enviado a ninguém. Sem anúncios, sem rastreamento, fontes hospedadas no próprio site. Você pode baixar seu progresso aqui e apagar tudo aqui, em “Excluir minha conta”. Detalhes em'} <Link to="/privacidade" state={{ voltar: '/config' }}>Privacidade</Link>.</p>
+          : 'Sem servidor nesta versão: nenhum dado pessoal é enviado a ninguém. Sem anúncios, sem rastreamento, fontes hospedadas no próprio site. Nesta tela você pode baixar o seu progresso e apagar tudo, em “Excluir minha conta”. Detalhes em'} <Link to="/privacidade" state={{ voltar: '/config' }}>Privacidade</Link>.</p>
       </section>
 
       <section className="bloco secao">

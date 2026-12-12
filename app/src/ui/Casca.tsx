@@ -100,7 +100,8 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
       const d = y - ultimo;
       if (Math.abs(d) < 6) return;
       const raiz = document.documentElement;
-      const foco = document.activeElement?.closest?.('.topo');
+      // com o foco na barra ou com o painel do perfil aberto, ela fica
+      const foco = document.activeElement?.closest?.('.topo') || document.getElementById('mpf-painel');
       raiz.classList.toggle('topo-escondido', d > 0 && y > 80 && !foco);
       ultimo = y;
     };
