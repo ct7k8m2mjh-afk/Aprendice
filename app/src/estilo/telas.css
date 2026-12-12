@@ -844,3 +844,23 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
   .rg-pop { left: 0; width: 320px; }
 }
 .busca-item[class*=' m-'] .mini-ic:not(.mini-ponto) { color: var(--t-texto); } /* matérias na busca: ícone do menu na cor da matéria (varredura de 05/12/2026) */
+
+/* ===== PROPOSTA (12/12/2026): dois atalhos da matéria, Flashcards e Revise seus erros, no lugar da barra ===== */
+.mat-dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dupla-item { display: flex; align-items: center; gap: 18px; padding: 16px 22px; border-radius: var(--r-bloco); background: var(--folha);
+  border: 1px solid var(--linha); box-shadow: var(--sombra-folha); color: var(--tinta); text-decoration: none; transition: transform .2s var(--curva), border-color .2s var(--curva); }
+@media (hover: hover) { .dupla-item:hover { border-color: var(--borda2); transform: translateY(-1px); } .dupla-item:hover .at-seta { transform: translateX(3px); color: var(--tinta); } }
+.dupla-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dupla-txt b { font: 700 var(--fs-secao)/1.2 var(--titulo); letter-spacing: -0.005em; }
+.dupla-txt small { font-size: var(--fs-info); line-height: 1.4; color: var(--lapis); }
+.dupla-item .at-seta { width: 18px; height: 18px; color: var(--fraco); flex: none; transition: transform .4s var(--curva); }
+/* modelo 1: objeto 3D no círculo claro dos ícones de tema */
+.dupla-3d { width: 88px !important; height: 88px !important; }
+/* modelo 2: desenho chapado na cor da matéria */
+.dupla-des { width: 72px; height: 72px; flex: none; }
+/* modelo 3: ícone cheio num disco da cor da matéria */
+.dupla-disco { width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: var(--ink); }
+.dupla-disco svg { width: 28px; height: 28px; fill: currentColor; }
+.dupla-disco svg.traco { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.at-m3 .dupla-item { padding-block: 20px; }
+@media (max-width: 700px) { .mat-dupla { grid-template-columns: minmax(0, 1fr); gap: 10px; } .dupla-item { padding: 12px 16px; gap: 14px; } .dupla-3d { width: 64px !important; height: 64px !important; } .dupla-des { width: 56px; height: 56px; } .dupla-disco { width: 48px; height: 48px; } }

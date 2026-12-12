@@ -199,6 +199,8 @@ export function Materia() {
   const vazia = mc.banco.length === 0;
   const acertoPct = r.feitas ? Math.round((r.acertos / r.feitas) * 100) : 0;
 
+  void temEssencial; void ultQ; // usados só pela barra antiga (proposta)
+  const modeloAt = new URLSearchParams(location.hash.split('?')[1] || '').get('at') || '1';
   return (
     <div className={`conteudo m-${m}`}>
       <CapaMateria m={m} nome={info.nome}>
@@ -226,33 +228,61 @@ export function Materia() {
         )}
         <ProgressoMateria mc={mc} s={s} />
         </div>
-        <nav className="mat-atalhos" aria-label={`Atalhos de ${info.nome}`}>
-          {ultQ && (
-            <Link to={`/m/${m}/q/${ultQ.id}?ctx=escada`} className="atalho">
-              <Icone nome="play" /><span><b>Continuar de onde parei</b><small>{mc.conteudo.modulos.find((x) => x.id === ultQ.modulo)?.nome} · {ultQ.escola} {ultQ.ano}</small></span><Icone nome="direita" className="at-seta" />
-            </Link>
-          )}
+        {/* PROPOSTA (página de aprovação, 12/12/2026): no lugar da barra de atalhos, só Flashcards e Revise seus erros,
+            em três modelos de ícone (?at=1|2|3 no endereço, só neste ramo de proposta) */}
+        <nav className={'mat-dupla at-m' + modeloAt} aria-label={`Atalhos de ${info.nome}`}>
           {nFlash > 0 && (
-          <Link to={`/m/${m}/flashcards`} className="atalho">
-            <Icone nome="cartas" /><span><b>Flashcards</b><small>{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : `${r.flashNovos} cartões novos`}</small></span><Icone nome="direita" className="at-seta" />
+          <Link to={`/m/${m}/flashcards`} className="dupla-item">
+            <IconeDupla tipo="flash" modelo={modeloAt} m={m} />
+            <span className="dupla-txt"><b>Flashcards</b><small>{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : `${r.flashNovos} cartões novos`}</small></span>
+            <Icone nome="direita" className="at-seta" />
           </Link>
           )}
-          <AtalhosGeral m={m} />
-          {temEssencial && (
-            <Link to={`/m/${m}/essencial`} className="atalho">
-              <Icone nome="livro" /><span><b>Revisão essencial</b><small>O que mais cai, tema a tema</small></span><Icone nome="direita" className="at-seta" />
-            </Link>
-          )}
-          <Link to="/revisao" className="atalho">
-            <Icone nome="repetir" /><span><b>Revisão dos erros</b><small>{r.vencidas ? plural(r.vencidas, 'volta hoje', 'voltam hoje') : 'Em dia'}</small></span><Icone nome="direita" className="at-seta" />
-          </Link>
-          <Link to={`/simulados?aba=conteudo&m=${m}`} className="atalho">
-            <Icone nome="relogio" /><span><b>Simulados</b><small>Prova inteira ou por conteúdo</small></span><Icone nome="direita" className="at-seta" />
+          <Link to="/revisao" className="dupla-item">
+            <IconeDupla tipo="erros" modelo={modeloAt} m={m} />
+            <span className="dupla-txt"><b>Revise seus erros</b><small>{r.vencidas ? plural(r.vencidas, 'volta hoje', 'voltam hoje') : 'Em dia'}</small></span>
+            <Icone nome="direita" className="at-seta" />
           </Link>
         </nav>
       </div>
       )}
     </div>
+  );
+}
+
+/** Ícone dos dois atalhos da matéria, em três modelos (proposta de 12/12/2026):
+ *  1 = objeto 3D no círculo claro, como os ícones de tema; 2 = desenho chapado na cor da matéria; 3 = ícone cheio num disco da cor. */
+function IconeDupla({ tipo, modelo, m }: { tipo: 'flash' | 'erros'; modelo: string; m: MateriaId }) {
+  if (modelo === '1') {
+    return <span className="ic3d ic-tema dupla-3d" aria-hidden><img src={`./proposta/${tipo}-${m}.webp`} width={88} height={88} alt="" /></span>;
+  }
+  if (modelo === '2') {
+    return tipo === 'flash' ? (
+      <svg className="dupla-des" viewBox="0 0 72 72" aria-hidden>
+        <rect x="14" y="10" width="40" height="50" rx="7" transform="rotate(-12 34 35)" fill="var(--p)" opacity=".28" />
+        <rect x="18" y="11" width="40" height="50" rx="7" transform="rotate(-3 38 36)" fill="var(--p)" opacity=".55" />
+        <rect x="22" y="13" width="40" height="50" rx="7" transform="rotate(7 42 38)" fill="var(--folha)" stroke="var(--p)" strokeWidth="2.5" />
+        <g transform="rotate(7 42 38)" stroke="var(--p)" strokeWidth="3" strokeLinecap="round">
+          <path d="M30 27h24" /><path d="M30 36h17" opacity=".55" /><path d="M30 45h21" opacity=".55" />
+        </g>
+      </svg>
+    ) : (
+      <svg className="dupla-des" viewBox="0 0 72 72" aria-hidden>
+        <rect x="10" y="12" width="40" height="50" rx="7" transform="rotate(-6 30 37)" fill="var(--folha)" stroke="var(--p)" strokeWidth="2.5" />
+        <g transform="rotate(-6 30 37)" stroke="var(--p)" strokeWidth="4" strokeLinecap="round"><path d="M22 29l16 16" /><path d="M38 29L22 45" /></g>
+        <circle cx="50" cy="48" r="15" fill="var(--p)" />
+        <path d="M43 48.5l5 5 9.5-10.5" fill="none" stroke="var(--p-ink)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return tipo === 'flash' ? (
+    <span className="dupla-disco" aria-hidden>
+      <svg viewBox="0 0 24 24"><path d="M8 2.5h10.5a3 3 0 0 1 3 3V17a1 1 0 0 1-2 0V5.5a1 1 0 0 0-1-1H8a1 1 0 0 1 0-2z" /><rect x="2.5" y="6" width="14.5" height="15.5" rx="3" /></svg>
+    </span>
+  ) : (
+    <span className="dupla-disco" aria-hidden>
+      <svg viewBox="0 0 24 24" className="traco"><path d="M4 12a8 8 0 0 1 13.6-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.6 5.7L4 15.5M4 20v-4.5h4.5" /></svg>
+    </span>
   );
 }
 
