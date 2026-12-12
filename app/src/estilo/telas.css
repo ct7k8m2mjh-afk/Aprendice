@@ -864,3 +864,75 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 .dupla-disco svg.traco { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .at-m3 .dupla-item { padding-block: 20px; }
 @media (max-width: 700px) { .mat-dupla { grid-template-columns: minmax(0, 1fr); gap: 10px; } .dupla-item { padding: 12px 16px; gap: 14px; } .dupla-3d { width: 64px !important; height: 64px !important; } .dupla-des { width: 56px; height: 56px; } .dupla-disco { width: 48px; height: 48px; } }
+
+/* PROPOSTA (12/12/2026, pedido do dono): os dois atalhos da matéria como botões grandes; no de Flashcards, prévias dos
+   cartões passam dentro do botão (só transform e opacidade; parado para quem pede menos movimento) */
+.mat-grandes { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
+.mat-grandes > :only-child { grid-column: 1 / -1; }
+.grande-item { display: flex; align-items: stretch; gap: 24px; padding: 24px 24px 24px 28px; min-height: 248px; border-radius: var(--r-dest); background: var(--folha);
+  border: 1px solid var(--cartao-borda, var(--linha)); box-shadow: var(--sombra-cartao, var(--sombra-folha)); color: var(--tinta); text-decoration: none; transition: transform .2s var(--curva), border-color .2s var(--curva); }
+.grande-txt { flex: 0 0 212px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.grande-tit { font: 700 28px/1.15 var(--titulo); letter-spacing: -0.3px; white-space: nowrap; }
+.grande-p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--lapis); }
+.grande-pe { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 12px; }
+.grande-seta { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--p); color: var(--p-ink); transition: transform .4s var(--curva); }
+.grande-seta .ic { width: 20px; height: 20px; }
+.grande-num { font-size: 15px; font-weight: 600; line-height: 1.3; }
+@media (hover: hover) { .grande-item:hover { border-color: var(--borda2); transform: translateY(-1px); } .grande-item:hover .grande-seta { transform: translateX(4px); } }
+.grande-palco { position: relative; flex: 1 1 0; min-width: 0; min-height: 200px; border-radius: 14px; background: var(--sv); overflow: hidden; }
+.grande-palco-erros { display: grid; place-items: center; }
+.grande-item.so-desenho .grande-txt { flex: 1 1 0; min-width: min-content; }
+.grande-item.so-desenho .grande-palco { flex: 0 1 172px; min-width: 80px; }
+.grande-palco-erros .dupla-des { width: 128px; height: 128px; }
+.grande-palco-erros .dupla-des > rect, .grande-palco-erros .dupla-des > g { stroke: var(--t-texto); } /* traço legível também no escuro */
+/* o baralho de prévias: o cartão da frente sai para a esquerda, os de trás avançam um lugar */
+.fp-cartao { position: absolute; left: 20px; top: 20px; width: min(300px, calc(100% - 76px)); height: 160px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+  border-radius: 12px; background: var(--folha); border: 1px solid var(--borda2); box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--tinta) 35%, transparent);
+  transform-origin: 50% 100%; will-change: transform, opacity; animation: fp-passa 20s cubic-bezier(.4, 0, .2, 1) infinite; animation-delay: calc(var(--i) * 5s - 20s); }
+.fp-cartao:nth-child(1) { z-index: 4; }
+.fp-cartao:nth-child(2) { z-index: 3; transform: translate(18px, 8px) rotate(2.5deg); }
+.fp-cartao:nth-child(3) { z-index: 2; transform: translate(36px, 16px) rotate(5deg); }
+.fp-cartao:nth-child(4) { z-index: 1; opacity: 0; }
+@keyframes fp-passa {
+  0%, 21% { transform: translate(0, 0) rotate(0deg); opacity: 1; z-index: 4; }
+  25% { transform: translate(-112%, 4px) rotate(-5deg); opacity: 0; z-index: 4; }
+  25.01%, 46% { transform: translate(36px, 16px) rotate(5deg); opacity: 0; z-index: 1; }
+  50%, 71% { transform: translate(36px, 16px) rotate(5deg); opacity: 1; z-index: 2; }
+  75%, 96% { transform: translate(18px, 8px) rotate(2.5deg); opacity: 1; z-index: 3; }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 1; z-index: 4; }
+}
+.fp-cartao > * { animation: fp-texto 20s cubic-bezier(.4, 0, .2, 1) infinite; animation-delay: inherit; }
+.fp-cartao:nth-child(n+2) > * { opacity: 0; }
+@keyframes fp-texto { 0%, 21% { opacity: 1; } 25%, 98% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fp-cartao, .fp-cartao > * { animation: none !important; } }
+.fp-tema { display: flex; align-items: center; gap: 8px; font-size: 12.5px; line-height: 1.3; color: var(--lapis); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-tema .ponto-sub { flex: none; }
+.fp-frente { flex: 1; min-height: 0; font-size: 16.5px; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.fp-resp { display: flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 10px; border-radius: 8px; background: var(--folha2); border: 1px solid var(--linha); font-size: 12.5px; color: var(--fraco); }
+.fp-resp .ic { color: var(--t); flex: none; }
+@media (max-width: 1250px) { .mat-grandes { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1251px) and (max-width: 1439px) {
+  .mat-grandes { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .grande-item { gap: 20px; padding-left: 24px; }
+  .grande-tit { font-size: 25px; }
+  .grande-txt { flex-basis: 196px; }
+  .grande-item.so-desenho .grande-palco { flex-basis: 112px; }
+  .grande-palco-erros .dupla-des { width: min(92px, 86%); height: auto; aspect-ratio: 1; }
+  .fp-cartao { left: 16px; width: calc(100% - 60px); }
+  .fp-frente { font-size: 15.5px; }
+}
+@media (max-width: 760px) {
+  .mat-grandes { gap: 12px; }
+  .grande-item { flex-direction: column; gap: 16px; padding: 18px 16px 16px; min-height: 0; }
+  .grande-txt, .grande-item.so-desenho .grande-txt { flex: none; }
+  .grande-tit { font-size: 24px; }
+  .grande-pe { margin-top: 0; }
+  .grande-palco, .grande-item.so-desenho .grande-palco { flex: none; min-height: 196px; }
+  .grande-item.so-desenho .grande-palco { min-height: 150px; }
+  .grande-palco-erros .dupla-des { width: 104px; height: 104px; }
+}
+@media (max-width: 420px) {
+  .grande-palco.fp-palco { min-height: 214px; }
+  .fp-cartao { left: 14px; top: 16px; width: calc(100% - 52px); height: 178px; padding: 12px 14px; }
+  .fp-frente { font-size: 15.5px; -webkit-line-clamp: 4; }
+}

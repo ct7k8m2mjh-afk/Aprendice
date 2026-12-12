@@ -1,7 +1,7 @@
 import { useRegiao } from '../ui/FiltroRegiao';
 import { filtraRegiao, filtraTema, questoesTreinoGeral } from '../logica/regiao';
 import { Link, useParams } from 'react-router-dom';
-import { useEffect, useLayoutEffect, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, type CSSProperties, type ReactNode } from 'react';
 import { urlCapa, useMateria, type MateriaCarregada } from '../dados/conteudo';
 import { CAIXA_CAPA } from '../dados/capas';
 import { MATERIAS, ORDEM_MENU, materia as infoMateria } from '../dados/materias';
@@ -15,6 +15,8 @@ import { IcTema } from '../ui/IconeTema';
 import { ProgressoMateria } from '../ui/ProgressoMateria';
 import { COPIAS_CICLO, propsCopia, useRoloHorizontal } from '../ui/rolo';
 import type { MateriaId } from '../dados/tipos';
+import { previasFlash } from '../logica/previasFlash';
+import { comFracoes } from '../ui/Fracao';
 import type { EstadoMateria } from '../estado/tipos';
 import { useIndiceRevisao } from '../dados/revisao';
 import { composicaoRodada, descreveTreino } from '../logica/rodadaTreino';
@@ -200,7 +202,6 @@ export function Materia() {
   const acertoPct = r.feitas ? Math.round((r.acertos / r.feitas) * 100) : 0;
 
   void temEssencial; void ultQ; // usados só pela barra antiga (proposta)
-  const modeloAt = new URLSearchParams(location.hash.split('?')[1] || '').get('at') || '1';
   return (
     <div className={`conteudo m-${m}`}>
       <CapaMateria m={m} nome={info.nome}>
@@ -228,25 +229,53 @@ export function Materia() {
         )}
         <ProgressoMateria mc={mc} s={s} />
         </div>
-        {/* PROPOSTA (página de aprovação, 12/12/2026): no lugar da barra de atalhos, só Flashcards e Revise seus erros,
-            em três modelos de ícone (?at=1|2|3 no endereço, só neste ramo de proposta) */}
-        <nav className={'mat-dupla at-m' + modeloAt} aria-label={`Atalhos de ${info.nome}`}>
+        {/* PROPOSTA (página de aprovação, 12/12/2026; pedido do dono no mesmo dia): no lugar da barra de atalhos, dois
+            botões grandes. O de Flashcards mostra prévias dos cartões da matéria passando dentro dele. */}
+        <nav className="mat-grandes" aria-label={`Atalhos de ${info.nome}`}>
           {nFlash > 0 && (
-          <Link to={`/m/${m}/flashcards`} className="dupla-item">
-            <IconeDupla tipo="flash" modelo={modeloAt} m={m} />
-            <span className="dupla-txt"><b>Flashcards</b><small>{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : `${r.flashNovos} cartões novos`}</small></span>
-            <Icone nome="direita" className="at-seta" />
+          <Link to={`/m/${m}/flashcards`} className="grande-item">
+            <span className="grande-txt">
+              <b className="grande-tit">Flashcards</b>
+              <span className="grande-p">Responda com suas palavras e memorize cada conteúdo.</span>
+              <span className="grande-pe">
+                <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>
+                <span className="grande-num">{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : plural(r.flashNovos, 'cartão novo', 'cartões novos')}</span>
+              </span>
+            </span>
+            <PreviasFlash mc={mc} />
           </Link>
           )}
-          <Link to="/revisao" className="dupla-item">
-            <IconeDupla tipo="erros" modelo={modeloAt} m={m} />
-            <span className="dupla-txt"><b>Revise seus erros</b><small>{r.vencidas ? plural(r.vencidas, 'volta hoje', 'voltam hoje') : 'Em dia'}</small></span>
-            <Icone nome="direita" className="at-seta" />
+          <Link to="/revisao" className="grande-item so-desenho">
+            <span className="grande-txt">
+              <b className="grande-tit">Revise seus erros</b>
+              <span className="grande-p">O que você errou volta até você acertar.</span>
+              <span className="grande-pe">
+                <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>
+                <span className="grande-num">{r.vencidas ? plural(r.vencidas, 'volta hoje', 'voltam hoje') : 'Em dia'}</span>
+              </span>
+            </span>
+            <span className="grande-palco grande-palco-erros" aria-hidden><IconeDupla tipo="erros" modelo="2" m={m} /></span>
           </Link>
         </nav>
       </div>
       )}
     </div>
+  );
+}
+
+function PreviasFlash({ mc }: { mc: MateriaCarregada }) {
+  const previas = useMemo(() => previasFlash(mc.conteudo.flash, mc.conteudo.modulos), [mc]);
+  if (!previas.length) return <span className="grande-palco grande-palco-erros" aria-hidden><IconeDupla tipo="flash" modelo="2" m={mc.conteudo.id} /></span>;
+  return (
+    <span className="grande-palco fp-palco" aria-hidden>
+      {previas.map((x, i) => (
+        <span className="fp-cartao" key={i} style={{ ['--i' as string]: i } as CSSProperties}>
+          <span className="fp-tema"><i className="ponto-sub" />{x.tema}</span>
+          <span className="fp-frente">{comFracoes(x.c.frente)}</span>
+          <span className="fp-resp"><Icone nome="caneta" tam={14} />Sua resposta</span>
+        </span>
+      ))}
+    </span>
   );
 }
 
