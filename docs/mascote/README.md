@@ -7,11 +7,22 @@ Comece pelas quatro pranchas em `pranchas/`:
 1. `prancha-1-personagem.png` — quem ele é, parte por parte
 2. `prancha-2-rosto-e-olhar.png` — retrato e seis expressões
 3. `prancha-3-corpo-e-poses.png` — três vistas e seis poses
-4. `prancha-4-cor-e-camuflagem.png` — a pele em cada matéria e a camuflagem
+4. `prancha-4-cor-e-camuflagem.png` — a pele em cada matéria, a pele conforme o humor e a camuflagem
+
+## O que é final e o que é estudo
+
+| Padrão final do personagem | Estudo de direção (mostra a ideia; será refeito) |
+|---|---|
+| `heroi.png` (corpo inteiro) | As seis expressões (`exp-1..6.png`) |
+| `retrato.png` (rosto) | As três vistas (`vista-1..3.png`) |
+| `pose-4.png` (Alcançando) | As poses `pose-1, 2, 3, 5 e 6` |
+| Todas as variações de cor, de humor e de camuflagem (`heroi-*.webp`) | |
+
+O herói, o retrato e a pose Alcançando foram gerados um a um e saíram iguais entre si. As expressões, as vistas e as outras poses foram geradas em folhas com vários desenhos de uma vez; nessas o gerador escorregou para um traço mais de desenho animado. A revisão independente apontou: olho laranja e maior, faixas pintadas no capacete, pés com dedos separados em vez de pinça, manchas em número errado, papo espinhoso no Surpreso, boca séria nas vistas e língua errada no bote. Essas imagens servem para aprovar a **ideia** de cada expressão e pose. Para ficarem no padrão do herói, precisam ser geradas de novo, uma a uma (ver "Próximos passos").
 
 ## Quem ele é
 
-Um **filhote de camaleão-do-iêmen** (*Chamaeleo calyptratus*), a espécie do capacete alto. Tem proporção de filhote (cabeça grande, corpo curto), mas a anatomia é a do animal de verdade. É isso que dá autenticidade: nada nele foi inventado como "bicho de desenho"; tudo vem do camaleão.
+Um **camaleão-do-iêmen** (*Chamaeleo calyptratus*), a espécie do capacete alto, desenhado com proporção de filhote: cabeça grande e corpo curto. A anatomia é a do animal de verdade, e é isso que dá autenticidade: nada nele foi inventado como "bicho de desenho".
 
 **Personalidade.** Paciente, atento e curioso. Anda devagar e não tem pressa: um olho na questão, o outro no aluno. É tímido no começo (fica camuflado na tela) e aparece quando tem algo a dizer. Nunca zomba do erro. A alegria dele é ver um erro antigo virar acerto.
 
@@ -22,38 +33,38 @@ Um **filhote de camaleão-do-iêmen** (*Chamaeleo calyptratus*), a espécie do c
 | Parte | Como é | Para que serve na expressão |
 |---|---|---|
 | Olhos | Em torre: um cone de pálpebra escamada com uma janela redonda, íris âmbar e pupila preta. **Não existe branco no olho.** Cada olho gira sozinho. | É o principal: a direção de cada torre e a abertura da janela dizem o que ele sente. |
-| Capacete | Alto e pontudo, com três cristas marcadas por uma fileira fina de contas claras. | A silhueta que só ele tem; sobe quando ele se orgulha ou se assusta. |
-| Boca | Larga, com o canto levemente para cima (meio-sorriso). | Abre no contente e no bote; entorta na dúvida. |
-| Papo | Serrilhado e mais claro que o corpo. | Infla na surpresa. |
+| Capacete | Alto e pontudo, com três cristas marcadas por uma fileira fina de contas claras. Sem faixas pintadas. | A silhueta que só ele tem. |
+| Boca | Larga, com a linha subindo no canto (meio-sorriso). | Abre no contente e no bote. |
+| Papo | Mais claro que o corpo, com uma crista serrilhada na linha do meio. | Infla quando ele se assusta. |
 | Dorso | Crista de pontinhas claras, da nuca à cauda. | — |
 | Pés | Em pinça: dois feixes de dedos que abraçam o galho. **Nunca uma mão com dedos separados.** | Agarram o lápis; abrem para alcançar. |
-| Cauda | Preênsil, enrolada em espiral. | Âncora no lápis; desenrola para andar. |
-| Pele | Grânulos finos, acabamento fosco. | Clareia quando ele dorme ou fica contente; as faixas escurecem quando fica alerta. |
+| Cauda | Preênsil, enrolada em espiral. | Agarra o galho; desenrola para andar. |
+| Pele | Grânulos finos, acabamento fosco. | Muda com o humor (abaixo). |
 | Galho | Um **lápis amarelo** sextavado, com anel de metal e borracha rosa. | A mesa de estudo no lugar da floresta. Ele sempre está no lápis. |
 
 ### Camadas de cor
 
-| Camada | Cor (medida na imagem) | Muda com a matéria? |
+| Camada | Cor (medida em `heroi.png`) | Muda com a matéria? |
 |---|---|---|
-| Pele | verde-lima `#8EB535` | Sim: é a camada que troca |
-| Faixas verticais | o mesmo tom, mais fundo `#476C1C` | Acompanham a pele em qualquer cor |
-| Três manchas em linha (as "reticências") | creme `#DDD195` | Não: são a marca dele |
-| Íris | âmbar `#B1873A`, pupila preta | Não: ficam visíveis até camuflado |
+| Pele | verde-lima `#94AE3C` | Sim: é a camada que troca |
+| Faixas verticais | o mesmo tom, mais escuro `#496613` | Acompanham a pele em qualquer cor |
+| Três manchas em linha (as "reticências") | creme `#DECB9E` | Não: são os mesmos pixels em todas as matérias |
+| Íris | âmbar `#B38739`, pupila preta | Não: ficam visíveis mesmo camuflado |
 | Garras e lápis | — | Não |
 
 As três manchas são a assinatura do personagem: três pontos em linha, como reticências, de quem ainda está pensando na resposta.
 
 ## Rosto: as seis expressões
 
-Camaleão não tem sobrancelha nem branco no olho. Todas as expressões usam só o que o animal tem: a direção de cada torre, a abertura da janela do olho, o papo, a altura do queixo e a cor da pele.
+Camaleão não tem sobrancelha nem branco no olho. Ele fala com o que tem: a direção de cada torre, a abertura da janela do olho, a boca, o papo, a inclinação da cabeça e a cor da pele.
 
 | Imagem | Expressão | Como se lê | Onde entraria no site |
 |---|---|---|---|
 | `exp-1.png` | Focado | Os dois olhos miram o mesmo ponto, como antes do bote | Enquanto o aluno resolve a questão |
-| `exp-2.png` | Curioso | Cabeça inclinada, um olho no aluno e o outro lá em cima | Tema novo, primeira questão do conteúdo |
-| `exp-3.png` | Contente | Queixo erguido, boca aberta, pele mais clara | Acerto; revisão do dia concluída |
-| `exp-4.png` | Surpreso | Olhos no máximo, papo inflado, faixas mais escuras | A pegadinha da questão |
-| `exp-5.png` | Em dúvida | Cada olho para um lado, boca torta | A pergunta de certeza antes da resposta |
+| `exp-2.png` | Curioso | Cabeça inclinada, um olho no aluno e o outro lá em cima | Começo de um tema novo |
+| `exp-3.png` | Contente | Queixo erguido e boca aberta | Acerto; revisão do dia concluída |
+| `exp-4.png` | Surpreso | Olhos no máximo, boca entreaberta, papo inflado | A pegadinha da questão |
+| `exp-5.png` | Em dúvida | Cada olho para um lado, cabeça inclinada | A pergunta de certeza |
 | `exp-6.png` | Dormindo | Olhos fechados em fenda e pele pálida | Simulado em pausa; tela parada |
 
 ## Corpo: três vistas e seis poses
@@ -62,32 +73,34 @@ Vistas: `vista-1.png` (de lado), `vista-2.png` (de frente), `vista-3.png` (de co
 
 | Imagem | Pose | O comportamento do animal | Onde entraria no site |
 |---|---|---|---|
-| `pose-1.png` | Passo lento | O andar balançado: uma pata da frente e a oposta de trás no ar | Passando para a próxima questão |
+| `pose-1.png` | Passo lento | O andar lento e balançado, uma pata de cada vez | Passando para a próxima questão |
 | `pose-2.png` | Escondido | Vai para trás do galho, se achata e espia com um olho só | Camuflado; espiando de trás de um cartão |
 | `pose-3.png` | O bote | Ancorado pela cauda, os dois olhos no alvo, língua esticada | Pega a pegadinha; busca o cartão de revisão |
-| `pose-4.png` | Alcançando | De pé, preso pela cauda, buscando o próximo galho com as pinças | Subiu de nível; próximo conteúdo |
+| `pose-4.png` | Alcançando | De pé, com a cauda enrolada no lápis, buscando o próximo galho com as pinças | Terminou um nível do conteúdo; vai para o próximo |
 | `pose-5.png` | Dormindo | Deitado no lápis, cauda bem enrolada, pele pálida | Pausa; nada para revisar hoje |
-| `pose-6.png` | Orgulhoso | Sentado alto, peito para a frente, cores no máximo | Um erro antigo virou acerto |
+| `pose-6.png` | Orgulhoso | Sentado alto, peito para a frente, queixo erguido | Um erro antigo virou acerto |
 
-## Cor por matéria e camuflagem
+## Cor: matéria, humor e camuflagem
 
-Fora das matérias ele é verde-lima. Dentro de cada matéria, a pele assume a cor da matéria (as cores oficiais do site):
+Fora das matérias ele é verde-lima. Dentro de cada matéria, a pele assume a cor da matéria (cores oficiais do site, na ordem das listas do site):
 
 | Matéria | Cor | Imagem |
 |---|---|---|
-| Biologia | `#3FA535` | `heroi-bio.webp` |
-| Química | `#D31A8D` | `heroi-qui.webp` |
 | Matemática | `#1F3FA6` (no tema escuro, `#6B93F6`) | `heroi-mat.webp`, `heroi-matesc.webp` |
 | Português | `#8A3FD1` | `heroi-por.webp` |
+| Química | `#D31A8D` | `heroi-qui.webp` |
+| Biologia | `#3FA535` | `heroi-bio.webp` |
 | Física | `#F27700` | `heroi-fis.webp` |
-| Geografia | `#0F6E7A` | `heroi-geo.webp` |
 | História | `#75451D` | `heroi-his.webp` |
+| Geografia | `#0F6E7A` | `heroi-geo.webp` |
 | Inglês | `#AC002A` | `heroi-ing.webp` |
 | Filosofia e Sociologia | `#E8B616` | `heroi-fs.webp` |
 
-A troca de cor **não é uma imagem nova gerada para cada matéria**: é a mesma imagem, e um programa (`ferramentas/cores.py`) troca só a camada da pele, com as faixas junto. Olhos, manchas, garras e lápis ficam iguais. Por isso o personagem é exatamente o mesmo nas nove matérias, e qualquer cor nova de matéria sai na hora.
+A troca de cor **não é uma imagem nova gerada para cada matéria**: é a mesma imagem, e um programa (`ferramentas/cores.py`) troca só a camada da pele, com as faixas junto. Olhos, manchas, garras e lápis ficam iguais. Por isso o personagem é exatamente o mesmo nas nove matérias, e qualquer cor nova sai na hora.
 
-**Camuflagem** (`heroi-camu-qui.webp`, `heroi-camu-matesc.webp`, `heroi-olhos.webp`): a pele assume a cor do fundo da tela e o relevo quase some. Só os olhos âmbar e o lápis entregam onde ele está. Três momentos, mostrados na prancha 4: camuflado, aparecendo, presente.
+**A pele também fala.** O camaleão de verdade muda de cor conforme o humor e a temperatura, para se comunicar. O personagem usa isso, pelo mesmo programa: `heroi-contente.webp` (clareia e puxa para o amarelo), `heroi-alerta.webp` (as faixas escurecem), `heroi-palido.webp` (empalidece, como o animal ao dormir).
+
+**Camuflagem** (`heroi-camu-qui.webp`, `heroi-camu-matesc.webp`, `heroi-olhos.webp`): a pele vai para a cor do fundo da tela até quase sumir, e as manchas e as garras somem junto. Só os olhos âmbar e o lápis entregam onde ele está. Três momentos, na prancha 4: camuflado, aparecendo, presente. Isto é licença do personagem: o animal de verdade não imita o fundo.
 
 ## Ideias de interação (para quando a animação for aprovada)
 
@@ -114,25 +127,29 @@ Ainda sem nome; a escolha é do dono. Sugestões: **Tino** ("ter tino" é ter ac
 | Pasta | Conteúdo |
 |---|---|
 | `pranchas/` | As quatro pranchas de apresentação (PNG, 2000 px de largura). |
-| `imagens/` | As imagens finais, com fundo transparente: `heroi.png`, `retrato.png`, `vista-1..3.png`, `exp-1..6.png`, `pose-1..6.png` e as variações de cor e camuflagem do herói (`heroi-*.webp`). |
+| `imagens/` | As imagens com fundo transparente: `heroi.png`, `retrato.png`, `vista-1..3.png`, `exp-1..6.png`, `pose-1..6.png` e as variações do herói (`heroi-*.webp`). |
 | `originais/` | As imagens como saíram do gerador (fundo cinza, sem tratamento). Guardar: são a fonte. |
 | `estudos/` | O caminho até aqui: a primeira rodada (boneco, filme, massinha), descartada por ser genérica, e as tentativas descartadas da segunda rodada. |
-| `ferramentas/` | `cores.py` (troca de cor e camuflagem), `pranchas.html` + `render.js` (montam as pranchas), `fontes/`. |
+| `ferramentas/` | `cores.py` (troca de cor, humor, camuflagem e limpeza de recorte), `pranchas.html` + `render.js` (montam as pranchas), `fontes/`. |
 | `prompts.md` | O texto exato que gerou cada imagem final. |
 
-Para refazer as variações de cor: `python3 cores.py` dentro de `ferramentas/`. Para refazer as pranchas: `node render.js` na mesma pasta.
+Para refazer as variações do herói: `python3 cores.py` dentro de `ferramentas/`. Para refazer as pranchas: `node render.js` na mesma pasta.
 
 ## Como foi feito
 
-- As imagens-base foram geradas por IA no Figma (modelo `gpt-image-2.5-sunburst`), só a partir de texto, sem usar nenhuma imagem de referência. Foram 16 imagens geradas ao todo; 6 viraram as imagens finais (`originais/`) e 10 ficaram como estudo. O arquivo no Figma: https://www.figma.com/design/a39ojhhqaUuAvIHDS7ymoV
-- Depois, por programa: recorte do fundo, igualação do tom de verde entre as imagens (o gerador entrega um verde um pouco diferente a cada vez), troca de cor por matéria e camuflagem.
-- As pranchas usam as cores e as fontes do site (papel creme, folha quadriculada, Inter Tight nos títulos, Familjen Grotesk nos textos).
+- **Geração.** As imagens-base foram geradas por IA no Figma (modelo `gpt-image-2.5-sunburst`; um estudo com `gemini-3.1-flash-image`), só a partir de texto, sem nenhuma imagem de referência. Arquivo no Figma: https://www.figma.com/design/a39ojhhqaUuAvIHDS7ymoV
+- **Gasto.** É um recurso pago: cada imagem consome créditos de IA do plano do Figma do dono. Foram **16 imagens** (4 na primeira rodada, 12 na segunda); 6 viraram as imagens de `originais/` e 10 ficaram em `estudos/`. O teto declarado no começo era de cerca de 10 imagens e foi ultrapassado na segunda rodada. Por isso nenhuma imagem nova foi gerada depois da revisão: a próxima rodada depende de autorização do dono.
+- **Recorte e limpeza** (por programa): o fundo foi tirado com `rembg` e depois limpo com `limpa()` em `cores.py`. O recorte automático escurece a cor de todo pixel semitransparente; a limpeza recupera a cor verdadeira, tira o cinza do fundo misturado na borda, fecha os brilhos dos olhos e o anel do lápis que ficavam vazados e remove as sobras de fundo entre as pinças e nas voltas da cauda.
+- **Cor** (por programa): igualação do tom de verde entre as imagens (o gerador entrega um verde um pouco diferente a cada vez), troca por matéria, humor e camuflagem.
+- **Revisão.** Um revisor independente (outro agente, que não fez o trabalho) conferiu imagens, pranchas e textos; o que dava para corrigir sem gerar imagem nova foi corrigido e conferido de novo.
+- As pranchas usam as cores, as fontes e as medidas do site (papel creme quadriculado, cartões lisos com borda de 1 px e canto 14, Inter Tight nos títulos, Familjen Grotesk nos textos, nome da matéria em Dancing Script, matérias na ordem das listas do site).
 
 ## Limites desta etapa
 
-- **Não é um modelo 3D.** São imagens. A igualdade do personagem entre uma imagem e outra vem da descrição fixa (`prompts.md`) e da igualação de cor; em detalhes pequenos (número de pontas da crista, desenho exato das faixas) há variação de uma imagem para outra.
-- **Tamanho.** O herói, o retrato e a pose "Alcançando" têm 1024 px. As expressões e as demais poses foram geradas em folhas com seis desenhos cada, então cada uma tem cerca de 400 a 600 px: servem para aprovar o desenho, não para uso grande no site. Para o site, cada expressão e cada pose aprovada precisa ser gerada sozinha, em tamanho cheio.
-- **Animação.** Para animar com qualidade (ele virar a cabeça, andar, enrolar a cauda), o caminho é um modelo 3D de verdade feito a partir destas pranchas, ou um gerador que aceite a imagem dele como referência. Isso tem custo e só começa com aprovação do dono.
+- **Não é um modelo 3D.** São imagens. A igualdade do personagem entre uma imagem e outra vem da descrição fixa (`prompts.md`) e da igualação de cor. Entre o herói, o retrato e a pose Alcançando ela é boa; em detalhes pequenos (número de pontas da crista, desenho exato das faixas, tamanho do lápis em relação ao corpo) ainda há variação.
+- **Estudos fora do padrão.** Ver "O que é final e o que é estudo".
+- **Tamanho.** O herói, o retrato e a pose Alcançando têm cerca de 1000 px. As expressões e as demais poses têm de 400 a 600 px: servem para aprovar a ideia, não para uso grande no site.
+- **Animação.** Para animar com qualidade (virar a cabeça, andar, enrolar a cauda), o caminho é um modelo 3D de verdade feito a partir destas pranchas, ou um gerador que aceite a imagem dele como referência. Isso tem custo e só começa com aprovação do dono.
 
 ## Direito de uso
 
@@ -142,7 +159,8 @@ Para refazer as variações de cor: `python3 cores.py` dentro de `ferramentas/`.
 
 ## Próximos passos (dependem do dono)
 
-1. Aprovar o desenho, ou dizer o que mudar (rosto, cor, proporção, o lápis).
-2. Escolher o nome.
-3. Escolher quais ideias de interação entram no site.
-4. Só então: gerar cada expressão e pose em tamanho cheio e planejar a animação.
+1. Aprovar o desenho do herói, ou dizer o que mudar (rosto, cor, proporção, o lápis).
+2. Autorizar a próxima rodada de geração: até **18 imagens** no Figma, para refazer uma a uma, no padrão do herói, as 6 expressões, as 5 poses e as 3 vistas (14 imagens, mais até 4 repetições se alguma sair fora da ficha). Cada uma já sai em tamanho cheio.
+3. Escolher o nome.
+4. Escolher quais ideias de interação entram no site.
+5. Só então planejar a animação.

@@ -7,7 +7,7 @@
 @font-face{font-family:"Familjen Grotesk";src:url(fontes/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700}
 @font-face{font-family:"Inter Tight";src:url(fontes/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
 @font-face{font-family:"Dancing Script";src:url(fontes/dancing-script-latin-wght-normal.woff2) format("woff2");font-weight:400 700}
-:root{--papel:#F5F0E6;--folha:#FCFAF5;--tinta:#17181C;--marca:#2B2722;--lapis:#585B64;--fraco:#62656F;--linha:#E3E0DA;--borda2:#D3D0CA;--lima:#B6D312;
+:root{--papel:#F5F0E6;--folha:#FCFAF5;--tinta:#17181C;--marca:#2B2722;--lapis:#585B64;--fraco:#62656F;--linha:#E3E0DA;
   --quadro:color-mix(in srgb,#3F7FD6 6%,var(--papel))}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#DAD6CC;font-family:"Familjen Grotesk",system-ui,sans-serif;color:var(--tinta);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -16,13 +16,15 @@ body{background:#DAD6CC;font-family:"Familjen Grotesk",system-ui,sans-serif;colo
 .topo{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px}
 h1{font-family:"Inter Tight";font-weight:800;font-size:32px;line-height:1.15;letter-spacing:-.022em}
 .topo span{font-size:14px;color:var(--fraco)}
-h2{font-family:"Inter Tight";font-weight:700;font-size:21px;line-height:1.2;margin-bottom:10px}
+h2{font-family:"Inter Tight";font-weight:700;font-size:21px;line-height:1.2;margin-bottom:8px}
 h3{font-weight:600;font-size:17px;line-height:1.3}
 p{color:var(--lapis)}
-.folha{background:var(--folha);border:1px solid var(--linha);border-radius:18px;box-shadow:0 1px 2px rgba(21,25,51,.05),0 8px 22px rgba(21,25,51,.06)}
-.info{font-size:14px;line-height:1.4;color:var(--lapis)}
-.uso{font-size:14px;line-height:1.4;color:var(--tinta);margin-top:6px}
+.folha{background:var(--folha);border:1px solid var(--linha);border-radius:14px}
+.info{font-size:14px;line-height:1.4;color:var(--lapis);margin-top:4px}
+.uso{font-size:14px;line-height:1.4;color:var(--tinta);margin-top:auto;padding-top:12px}
 .uso b{font-weight:600}
+.nota{margin-top:22px;font-size:15px;line-height:1.5;color:var(--lapis);max-width:1240px}
+.nota b{font-weight:600;color:var(--tinta)}
 
 /* prancha 1 */
 .ficha svg{display:block;width:100%;height:auto}
@@ -30,54 +32,54 @@ p{color:var(--lapis)}
 .ficha text.sub{font-weight:400;font-size:17px;fill:var(--lapis)}
 .ficha line{stroke:var(--marca);stroke-width:1.6}
 .ficha circle{fill:var(--marca)}
-.tres{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:24px;margin-top:8px}
-.tres .folha{padding:24px 26px}
-.tres p{font-size:16px}
-.camadas{display:grid;grid-template-columns:1fr;gap:9px;margin-top:4px}
-.camada{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--tinta)}
+.tres{display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:22px;margin-top:12px}
+.tres .folha{padding:22px 24px}
+.camadas{display:grid;grid-template-columns:1fr 1fr;gap:16px 16px;margin-top:6px}
+.camada{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.35;color:var(--tinta)}
 .camada i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(23,24,28,.14);flex:none}
-.camada small{display:block;color:var(--fraco);font-size:13.5px;line-height:1.3}
-ol.regras{list-style:none;counter-reset:r;display:grid;gap:8px}
-ol.regras li{counter-increment:r;display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px;line-height:1.4;color:var(--tinta)}
-ol.regras li::before{content:counter(r);width:24px;height:24px;border-radius:50%;background:var(--marca);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;margin-top:1px}
+.camada small{display:block;color:var(--fraco);font-size:14px;line-height:1.35}
 
 /* prancha 2 */
-.rosto{display:grid;grid-template-columns:560px 1fr;gap:28px;align-items:stretch}
-.retrato{padding:0;overflow:hidden;display:flex;flex-direction:column}
-.retrato .img{flex:1;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(#F3F6E6,#E9EFD3);min-height:560px}
+.rosto{display:grid;grid-template-columns:520px 1fr;gap:22px;align-items:stretch}
+.retrato{overflow:hidden;display:flex;flex-direction:column}
+.retrato .img{flex:1;display:flex;align-items:flex-end;justify-content:center;background:#EEF2DD;min-height:520px}
 .retrato img{width:100%;display:block}
-.retrato .leg{padding:20px 24px 22px;border-top:1px solid var(--linha)}
-.grade6{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.retrato .leg{padding:20px 22px 22px;border-top:1px solid var(--linha)}
+.grade6{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:22px}
 .cartao{overflow:hidden;display:flex;flex-direction:column}
-.cartao .img{height:232px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(#F6F3EA,#EFEADC);border-bottom:1px solid var(--linha)}
-.cartao .img img{height:218px;width:auto;display:block}
-.cartao .txt{padding:14px 18px 16px}
+.cartao .img{height:244px;display:flex;align-items:flex-end;justify-content:center;background:#F3EFE4;border-bottom:1px solid var(--linha);flex:none}
+.cartao .img img{height:226px;width:auto;display:block}
+.cartao .txt{padding:16px 20px 18px;display:flex;flex-direction:column;flex:1}
 
 /* prancha 3 */
-.vistas{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:26px 20px 18px;margin-bottom:24px}
+.vistas{display:grid;grid-template-columns:repeat(3,1fr);padding:28px 22px 20px;margin-bottom:22px}
 .vistas figure{text-align:center}
 .vistas img{height:400px;width:auto}
-.vistas figcaption{font-size:14px;color:var(--fraco);margin-top:6px}
-.poses .cartao .img{height:300px;align-items:center}
-.poses .cartao .img img{height:auto;max-height:272px;max-width:90%}
+.vistas figcaption{font-size:14px;color:var(--fraco);margin-top:8px}
+.poses .cartao .img{height:320px;align-items:center}
+.poses .cartao .img img{height:auto;width:auto;max-width:92%}
 
 /* prancha 4 */
-.materias{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-bottom:26px}
-.mat{border-radius:18px;border:1px solid var(--linha);overflow:hidden;padding:12px 10px 14px;text-align:center;
-  background-image:linear-gradient(var(--q) 1px,transparent 1px),linear-gradient(90deg,var(--q) 1px,transparent 1px);background-size:48px 48px;background-color:var(--bg)}
+.materias{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-bottom:28px}
+.mat{border-radius:14px;border:1px solid var(--linha);overflow:hidden;padding:12px 12px 16px;text-align:center;background:var(--bg)}
 .mat img{width:100%;display:block}
-.mat .nome{font-family:"Dancing Script";font-weight:700;font-size:34px;line-height:1.05;color:var(--t);margin-top:-6px}
-.mat .hex{font-size:13.5px;color:var(--fraco);margin-top:4px}
-.camu{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.faixa{border-radius:18px;overflow:hidden;border:1px solid var(--linha)}
-.faixa .tres-passos{display:grid;grid-template-columns:repeat(3,1fr);background-color:var(--bg);
-  background-image:linear-gradient(var(--q) 1px,transparent 1px),linear-gradient(90deg,var(--q) 1px,transparent 1px);background-size:48px 48px}
-.passo{position:relative;padding:8px 6px 0;text-align:center}
+.mat .nome{font-family:"Dancing Script";font-weight:700;font-size:30px;line-height:1.1;color:var(--t);margin-top:-4px}
+.mat .fora{font-weight:600;font-size:17px;line-height:1.3;color:var(--tinta);margin-top:6px}
+.mat .hex{font-size:14px;color:var(--fraco);margin-top:4px}
+.humor{padding:22px 24px 8px;margin-bottom:28px}
+.humor .linha4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:6px}
+.humor figure{text-align:center}
+.humor img{width:86%;display:block;margin:0 auto -8px}
+.humor figcaption b{display:block;font-weight:600;font-size:17px;color:var(--tinta)}
+.humor figcaption{font-size:14px;line-height:1.4;color:var(--lapis);padding-bottom:16px}
+.camu{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.faixa{border-radius:14px;overflow:hidden;border:1px solid var(--linha);display:flex;flex-direction:column}
+.faixa .tres-passos{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg)}
+.passo{padding:8px 6px 0;text-align:center}
 .passo .pilha{position:relative;width:100%;aspect-ratio:1}
 .passo .pilha img{position:absolute;inset:0;width:100%;height:100%}
-.passo b{display:block;font-weight:600;font-size:15px;color:var(--fg);padding:2px 0 14px}
-.faixa .leg{padding:14px 20px 16px;background:var(--folha);border-top:1px solid var(--linha)}
-.nota{margin-top:22px;font-size:15px;color:var(--lapis);max-width:1180px}
+.passo b{display:block;font-weight:600;font-size:15px;color:var(--fg);padding:2px 0 16px}
+.faixa .leg{padding:16px 22px 18px;background:var(--folha);border-top:1px solid var(--linha);flex:1}
 </style>
 </head>
 <body>
@@ -86,31 +88,31 @@ ol.regras li::before{content:counter(r);width:24px;height:24px;border-radius:50%
 <section class="prancha" id="p1">
   <div class="topo"><h1>O camaleão do Aprendice</h1><span>Proposta de personagem · 1 de 4 · quem ele é</span></div>
   <div class="ficha">
-    <svg viewBox="-400 0 1824 1010" role="img" aria-label="Camaleão filhote verde-lima agarrado a um lápis amarelo, com as partes do corpo indicadas">
+    <svg viewBox="-400 0 1824 1000" role="img" aria-label="Camaleão verde-lima agarrado a um lápis amarelo, com as partes do corpo indicadas">
       <image href="../imagens/heroi.png" x="0" y="0" width="1024" height="1024"/>
       <g>
-        <line x1="604" y1="50" x2="1060" y2="64"/><circle cx="604" cy="50" r="5"/>
+        <line x1="612" y1="52" x2="1060" y2="64"/><circle cx="612" cy="52" r="5"/>
         <text x="1074" y="62">Capacete alto com três cristas</text><text class="sub" x="1074" y="88">a silhueta que só ele tem</text>
-        <line x1="880" y1="192" x2="1060" y2="192"/><circle cx="880" cy="192" r="5"/>
-        <text x="1074" y="190">Olho em torre, íris âmbar</text><text class="sub" x="1074" y="216">cada olho gira sozinho; não existe branco</text>
-        <line x1="862" y1="312" x2="1060" y2="330"/><circle cx="862" cy="312" r="5"/>
-        <text x="1074" y="330">Meio-sorriso</text><text class="sub" x="1074" y="356">a boca do bicho, com o canto para cima</text>
-        <line x1="700" y1="455" x2="1060" y2="468"/><circle cx="700" cy="455" r="5"/>
-        <text x="1074" y="468">Papo serrilhado e mais claro</text><text class="sub" x="1074" y="494">infla quando ele se surpreende</text>
-        <line x1="792" y1="552" x2="1060" y2="600"/><circle cx="792" cy="552" r="5"/>
+        <line x1="878" y1="170" x2="1060" y2="192"/><circle cx="878" cy="170" r="5"/>
+        <text x="1074" y="190">Olhos em torre, íris âmbar</text><text class="sub" x="1074" y="216">cada olho gira sozinho; não existe branco</text>
+        <line x1="800" y1="330" x2="1060" y2="336"/><circle cx="800" cy="330" r="5"/>
+        <text x="1074" y="334">Meio-sorriso</text><text class="sub" x="1074" y="360">a linha da boca sobe no canto</text>
+        <line x1="752" y1="428" x2="1060" y2="470"/><circle cx="752" cy="428" r="5"/>
+        <text x="1074" y="468">Papo serrilhado e mais claro</text><text class="sub" x="1074" y="494">infla quando ele se assusta</text>
+        <line x1="800" y1="548" x2="1060" y2="602"/><circle cx="800" cy="548" r="5"/>
         <text x="1074" y="602">Pés em pinça</text><text class="sub" x="1074" y="628">dois feixes de dedos, nunca uma mão</text>
-        <line x1="984" y1="672" x2="1060" y2="736"/><circle cx="984" cy="672" r="5"/>
+        <line x1="930" y1="668" x2="1060" y2="738"/><circle cx="930" cy="668" r="5"/>
         <text x="1074" y="740">O lápis é o galho dele</text><text class="sub" x="1074" y="766">a mesa de estudo no lugar da floresta</text>
       </g>
       <g text-anchor="end">
-        <line x1="330" y1="312" x2="-36" y2="250"/><circle cx="330" cy="312" r="5"/>
+        <line x1="378" y1="288" x2="-36" y2="250"/><circle cx="378" cy="288" r="5"/>
         <text x="-50" y="248">Crista do dorso</text><text class="sub" x="-50" y="274">pontinhas claras, da nuca à cauda</text>
-        <line x1="383" y1="438" x2="-36" y2="420"/><circle cx="383" cy="438" r="5"/>
-        <text x="-50" y="418">Três manchas creme: as reticências</text><text class="sub" x="-50" y="444">a marca dele; nunca mudam de cor</text>
-        <line x1="332" y1="482" x2="-36" y2="590"/><circle cx="332" cy="482" r="5"/>
-        <text x="-50" y="590">Faixas em verde mais fundo</text><text class="sub" x="-50" y="616">escurecem quando ele fica alerta</text>
-        <line x1="262" y1="850" x2="-36" y2="850"/><circle cx="262" cy="850" r="5"/>
-        <text x="-50" y="848">Cauda em espiral de relógio</text><text class="sub" x="-50" y="874">âncora no lápis; desenrola para andar</text>
+        <line x1="343" y1="372" x2="-36" y2="386"/><circle cx="343" cy="372" r="5"/>
+        <text x="-50" y="384">Faixas em verde mais escuro</text><text class="sub" x="-50" y="410">escurecem quando ele fica alerta</text>
+        <line x1="356" y1="446" x2="-36" y2="522"/><circle cx="356" cy="446" r="5"/>
+        <text x="-50" y="520">Três manchas creme: as reticências</text><text class="sub" x="-50" y="546">a marca dele; iguais em todas as matérias</text>
+        <line x1="268" y1="826" x2="-36" y2="826"/><circle cx="268" cy="826" r="5"/>
+        <text x="-50" y="824">Cauda enrolada em espiral</text><text class="sub" x="-50" y="850">agarra o galho; desenrola para andar</text>
       </g>
     </svg>
   </div>
@@ -120,16 +122,16 @@ ol.regras li::before{content:counter(r);width:24px;height:24px;border-radius:50%
       <p>Paciente, atento e curioso. Anda devagar e não tem pressa: um olho na questão, o outro em você. É tímido no começo, fica camuflado na tela, e aparece quando tem algo a dizer. Nunca zomba do erro. A alegria dele é ver um erro antigo virar acerto.</p>
     </div>
     <div class="folha">
-      <h2>Por que ele é um camaleão de verdade</h2>
-      <p>É um filhote de camaleão-do-iêmen, a espécie do capacete alto. Proporção de filhote (cabeça grande, corpo curto), mas a anatomia é a do animal: olhos em torre independentes, corpo achatado dos lados, pés em pinça, cauda que agarra, pele de grânulos.</p>
+      <h2>Um camaleão de verdade</h2>
+      <p>É um camaleão-do-iêmen, a espécie do capacete alto, desenhado com proporção de filhote: cabeça grande e corpo curto. A anatomia é a do animal: olhos em torre que giram sozinhos, corpo achatado dos lados, pés em pinça, cauda que agarra e pele de grânulos.</p>
     </div>
     <div class="folha">
       <h2>Camadas de cor</h2>
       <div class="camadas">
-        <div class="camada"><i style="background:#8EB535"></i><span>Pele: verde-lima<small>é a camada que troca com a matéria</small></span></div>
-        <div class="camada"><i style="background:#476C1C"></i><span>Faixas: o mesmo tom, mais fundo<small>acompanham a pele em qualquer cor</small></span></div>
-        <div class="camada"><i style="background:#DDD195"></i><span>Manchas: creme<small>fixas</small></span></div>
-        <div class="camada"><i style="background:radial-gradient(circle,#17181C 36%,#B1873A 38%)"></i><span>Olhos: âmbar e pupila preta<small>fixos; ficam visíveis até camuflado</small></span></div>
+        <div class="camada"><i style="background:#94AE3C"></i><span>Pele: verde-lima<small>a camada que troca com a matéria</small></span></div>
+        <div class="camada"><i style="background:#496613"></i><span>Faixas: mais escuras<small>acompanham a pele em qualquer cor</small></span></div>
+        <div class="camada"><i style="background:#DECB9E"></i><span>Manchas: creme<small>iguais em todas as matérias</small></span></div>
+        <div class="camada"><i style="background:radial-gradient(circle,#17181C 36%,#B38739 38%)"></i><span>Olhos: âmbar<small>visíveis mesmo camuflado</small></span></div>
       </div>
     </div>
   </div>
@@ -140,75 +142,90 @@ ol.regras li::before{content:counter(r);width:24px;height:24px;border-radius:50%
   <div class="topo"><h1>Rosto e olhar</h1><span>Proposta de personagem · 2 de 4 · expressões</span></div>
   <div class="rosto">
     <div class="folha retrato">
-      <div class="img"><img src="../imagens/retrato.png" alt="Retrato de perto do camaleão: olho âmbar olhando para quem vê, o outro olho virado para cima, meio-sorriso"></div>
+      <div class="img"><img src="../imagens/retrato.png" alt="Retrato do camaleão olhando para a câmera"></div>
       <div class="leg">
         <h2>Como ele se expressa</h2>
-        <p>Camaleão não tem sobrancelha nem branco no olho. O que fala é a direção de cada torre, a abertura da janela do olho, o papo, a altura do queixo e a cor da pele. Todas as expressões usam só isso.</p>
+        <p>Camaleão não tem sobrancelha nem branco no olho. Ele fala com o que tem: a direção de cada torre, a abertura da janela do olho, a boca, o papo, a inclinação da cabeça e a cor da pele.</p>
       </div>
     </div>
     <div class="grade6">
       <div class="folha cartao"><div class="img"><img src="../imagens/exp-1.png" alt=""></div><div class="txt"><h3>Focado</h3><p class="info">Os dois olhos miram o mesmo ponto, como o animal faz antes do bote.</p><p class="uso"><b>No site:</b> enquanto você resolve a questão.</p></div></div>
-      <div class="folha cartao"><div class="img"><img src="../imagens/exp-2.png" alt=""></div><div class="txt"><h3>Curioso</h3><p class="info">Cabeça inclinada, um olho em você e o outro lá em cima.</p><p class="uso"><b>No site:</b> tema novo, primeira questão do conteúdo.</p></div></div>
-      <div class="folha cartao"><div class="img"><img src="../imagens/exp-3.png" alt=""></div><div class="txt"><h3>Contente</h3><p class="info">Queixo erguido, boca aberta, pele mais clara e amarelada.</p><p class="uso"><b>No site:</b> acerto; revisão do dia concluída.</p></div></div>
-      <div class="folha cartao"><div class="img"><img src="../imagens/exp-4.png" alt=""></div><div class="txt"><h3>Surpreso</h3><p class="info">Olhos no máximo, papo inflado, faixas mais escuras.</p><p class="uso"><b>No site:</b> a pegadinha da questão.</p></div></div>
-      <div class="folha cartao"><div class="img"><img src="../imagens/exp-5.png" alt=""></div><div class="txt"><h3>Em dúvida</h3><p class="info">Cada olho para um lado, boca torta.</p><p class="uso"><b>No site:</b> a pergunta de certeza antes da resposta.</p></div></div>
+      <div class="folha cartao"><div class="img"><img src="../imagens/exp-2.png" alt=""></div><div class="txt"><h3>Curioso</h3><p class="info">Cabeça inclinada, um olho em você e o outro lá em cima.</p><p class="uso"><b>No site:</b> começo de um tema novo.</p></div></div>
+      <div class="folha cartao"><div class="img"><img src="../imagens/exp-3.png" alt=""></div><div class="txt"><h3>Contente</h3><p class="info">Queixo erguido e boca aberta.</p><p class="uso"><b>No site:</b> acerto; revisão do dia concluída.</p></div></div>
+      <div class="folha cartao"><div class="img"><img src="../imagens/exp-4.png" alt=""></div><div class="txt"><h3>Surpreso</h3><p class="info">Olhos no máximo, boca entreaberta, papo inflado.</p><p class="uso"><b>No site:</b> a pegadinha da questão.</p></div></div>
+      <div class="folha cartao"><div class="img"><img src="../imagens/exp-5.png" alt=""></div><div class="txt"><h3>Em dúvida</h3><p class="info">Cada olho para um lado, cabeça inclinada.</p><p class="uso"><b>No site:</b> a pergunta de certeza.</p></div></div>
       <div class="folha cartao"><div class="img"><img src="../imagens/exp-6.png" alt=""></div><div class="txt"><h3>Dormindo</h3><p class="info">Olhos fechados em fenda e pele pálida, como o animal de verdade.</p><p class="uso"><b>No site:</b> simulado em pausa; tela parada.</p></div></div>
     </div>
   </div>
+  <p class="nota"><b>O que é final e o que é estudo.</b> O retrato está no padrão final do personagem. As seis expressões são estudos de direção: mostram a ideia de cada uma, mas saíram com traço mais de desenho que o dele (olho laranja e maior, faixas no capacete, papo espinhoso no Surpreso, boca emburrada no Em dúvida). Serão refeitas uma a uma, no padrão do retrato.</p>
 </section>
 
 <!-- ============ PRANCHA 3 ============ -->
 <section class="prancha" id="p3">
   <div class="topo"><h1>Corpo e poses</h1><span>Proposta de personagem · 3 de 4 · comportamentos do animal</span></div>
   <div class="folha vistas">
-    <figure><img src="../imagens/vista-1.png" alt="Vista de lado"><figcaption>De lado: corpo alto, em forma de folha</figcaption></figure>
-    <figure><img src="../imagens/vista-2.png" alt="Vista de frente"><figcaption>De frente: corpo estreito, olhos saltados para os lados</figcaption></figure>
-    <figure><img src="../imagens/vista-3.png" alt="Vista de trás"><figcaption>De trás: as três manchas aparecem dos dois lados</figcaption></figure>
+    <figure><img src="../imagens/vista-1.png" alt=""><figcaption>De lado: corpo alto, em forma de folha</figcaption></figure>
+    <figure><img src="../imagens/vista-2.png" alt=""><figcaption>De frente: corpo estreito, olhos saltados para os lados</figcaption></figure>
+    <figure><img src="../imagens/vista-3.png" alt=""><figcaption>De costas, em três quartos: a crista desce da nuca à cauda</figcaption></figure>
   </div>
   <div class="grade6 poses">
-    <div class="folha cartao"><div class="img"><img src="../imagens/pose-1.png" alt=""></div><div class="txt"><h3>Passo lento</h3><p class="info">O andar balançado do camaleão: uma pata da frente e a oposta de trás no ar.</p><p class="uso"><b>No site:</b> passando para a próxima questão.</p></div></div>
-    <div class="folha cartao"><div class="img"><img src="../imagens/pose-2.png" alt=""></div><div class="txt"><h3>Escondido</h3><p class="info">Ele vai para trás do galho, se achata e espia com um olho só.</p><p class="uso"><b>No site:</b> camuflado; espiando de trás de um cartão.</p></div></div>
-    <div class="folha cartao"><div class="img"><img src="../imagens/pose-3.png" alt=""></div><div class="txt"><h3>O bote</h3><p class="info">Ancorado pela cauda, os dois olhos no alvo, língua esticada.</p><p class="uso"><b>No site:</b> pega a pegadinha; busca o cartão de revisão.</p></div></div>
-    <div class="folha cartao"><div class="img"><img src="../imagens/pose-4.png" alt=""></div><div class="txt"><h3>Alcançando</h3><p class="info">De pé, preso pela cauda, buscando o próximo galho com as pinças.</p><p class="uso"><b>No site:</b> subiu de nível; próximo conteúdo.</p></div></div>
-    <div class="folha cartao"><div class="img"><img src="../imagens/pose-5.png" alt=""></div><div class="txt"><h3>Dormindo</h3><p class="info">Deitado no lápis, cauda bem enrolada, pele pálida.</p><p class="uso"><b>No site:</b> pausa; nada para revisar hoje.</p></div></div>
-    <div class="folha cartao"><div class="img"><img src="../imagens/pose-6.png" alt=""></div><div class="txt"><h3>Orgulhoso</h3><p class="info">Sentado alto, peito para a frente, cores no máximo.</p><p class="uso"><b>No site:</b> um erro antigo virou acerto.</p></div></div>
+    <div class="folha cartao"><div class="img"><img src="../imagens/pose-1.png" alt="" style="height:236px"></div><div class="txt"><h3>Passo lento</h3><p class="info">O andar lento e balançado do camaleão, uma pata de cada vez.</p><p class="uso"><b>No site:</b> passando para a próxima questão.</p></div></div>
+    <div class="folha cartao"><div class="img"><img src="../imagens/pose-2.png" alt="" style="height:296px"></div><div class="txt"><h3>Escondido</h3><p class="info">Ele vai para trás do galho, se achata e espia com um olho só.</p><p class="uso"><b>No site:</b> camuflado; espiando de trás de um cartão.</p></div></div>
+    <div class="folha cartao"><div class="img"><img src="../imagens/pose-3.png" alt="" style="height:214px"></div><div class="txt"><h3>O bote</h3><p class="info">Ancorado pela cauda, os dois olhos no alvo, língua esticada.</p><p class="uso"><b>No site:</b> pega a pegadinha; busca o cartão de revisão.</p></div></div>
+    <div class="folha cartao"><div class="img"><img src="../imagens/pose-4.png" alt="" style="height:300px"></div><div class="txt"><h3>Alcançando</h3><p class="info">De pé, com a cauda enrolada no lápis, buscando o próximo galho com as pinças.</p><p class="uso"><b>No site:</b> terminou um nível do conteúdo; vai para o próximo.</p></div></div>
+    <div class="folha cartao"><div class="img"><img src="../imagens/pose-5.png" alt="" style="height:226px"></div><div class="txt"><h3>Dormindo</h3><p class="info">Deitado no lápis, cauda bem enrolada, pele pálida.</p><p class="uso"><b>No site:</b> pausa; nada para revisar hoje.</p></div></div>
+    <div class="folha cartao"><div class="img"><img src="../imagens/pose-6.png" alt="" style="height:290px"></div><div class="txt"><h3>Orgulhoso</h3><p class="info">Sentado alto, peito para a frente, queixo erguido.</p><p class="uso"><b>No site:</b> um erro antigo virou acerto.</p></div></div>
   </div>
+  <p class="nota"><b>O que é final e o que é estudo.</b> A pose Alcançando está no padrão final do personagem. As três vistas e as outras cinco poses são estudos de direção: a ideia de cada uma está certa, mas os pés saíram com dedos separados em vez de pinça, as manchas variam em número, a boca das vistas ficou séria e, no bote, a língua saiu errada. Serão refeitas uma a uma, no padrão do Alcançando.</p>
 </section>
 
 <!-- ============ PRANCHA 4 ============ -->
 <section class="prancha" id="p4">
   <div class="topo"><h1>Cor e camuflagem</h1><span>Proposta de personagem · 4 de 4 · uma pele por matéria</span></div>
   <div class="materias">
-    <div class="mat" style="--bg:#FAFCF7;--q:#EEF3F3;--t:#138404"><img src="../imagens/heroi-bio.webp" alt=""><div class="nome">Biologia</div><div class="hex">#3FA535</div></div>
-    <div class="mat" style="--bg:#FEF8F9;--q:#F2EFF6;--t:#D31A8D"><img src="../imagens/heroi-qui.webp" alt=""><div class="nome">Química</div><div class="hex">#D31A8D</div></div>
-    <div class="mat" style="--bg:#F9F9FA;--q:#EDF1F7;--t:#1F3FA6"><img src="../imagens/heroi-mat.webp" alt=""><div class="nome">Matemática</div><div class="hex">#1F3FA6</div></div>
-    <div class="mat" style="--bg:#FCF9FB;--q:#F0F1F8;--t:#8A3FD1"><img src="../imagens/heroi-por.webp" alt=""><div class="nome">Português</div><div class="hex">#8A3FD1</div></div>
-    <div class="mat" style="--bg:#FFFBF6;--q:#F3F3F3;--t:#B2580D"><img src="../imagens/heroi-fis.webp" alt=""><div class="nome">Física</div><div class="hex">#F27700</div></div>
-    <div class="mat" style="--bg:#F9FAF9;--q:#EDF2F6;--t:#0F6E7A"><img src="../imagens/heroi-geo.webp" alt=""><div class="nome">Geografia</div><div class="hex">#0F6E7A</div></div>
-    <div class="mat" style="--bg:#FCF9F6;--q:#F0F1F3;--t:#75451D"><img src="../imagens/heroi-his.webp" alt=""><div class="nome">História</div><div class="hex">#75451D</div></div>
-    <div class="mat" style="--bg:#FDF8F7;--q:#F1F0F4;--t:#AC002A"><img src="../imagens/heroi-ing.webp" alt=""><div class="nome">Inglês</div><div class="hex">#AC002A</div></div>
-    <div class="mat" style="--bg:#FEFCF6;--q:#F2F4F3;--t:#8C6C02"><img src="../imagens/heroi-fs.webp" alt=""><div class="nome">Filosofia e Sociologia</div><div class="hex">#E8B616</div></div>
-    <div class="mat" style="--bg:#FCFAF5;--q:#F0F2F2;--t:#2B2722"><img src="../imagens/heroi.png" alt=""><div class="nome">Fora das matérias</div><div class="hex">verde-lima, a cor dele</div></div>
+    <div class="mat" style="--bg:#EEF4FF;--t:#1F3FA6"><img src="../imagens/heroi-mat.webp" alt=""><div class="nome">Matemática</div><div class="hex">#1F3FA6</div></div>
+    <div class="mat" style="--bg:#F6F0FF;--t:#8A3FD1"><img src="../imagens/heroi-por.webp" alt=""><div class="nome">Português</div><div class="hex">#8A3FD1</div></div>
+    <div class="mat" style="--bg:#FFEEF5;--t:#D31A8D"><img src="../imagens/heroi-qui.webp" alt=""><div class="nome">Química</div><div class="hex">#D31A8D</div></div>
+    <div class="mat" style="--bg:#E3FCE0;--t:#138404"><img src="../imagens/heroi-bio.webp" alt=""><div class="nome">Biologia</div><div class="hex">#3FA535</div></div>
+    <div class="mat" style="--bg:#FFF0E8;--t:#B2580D"><img src="../imagens/heroi-fis.webp" alt=""><div class="nome">Física</div><div class="hex">#F27700</div></div>
+    <div class="mat" style="--bg:#FFF0E6;--t:#75451D"><img src="../imagens/heroi-his.webp" alt=""><div class="nome">História</div><div class="hex">#75451D</div></div>
+    <div class="mat" style="--bg:#DCFAFF;--t:#0F6E7A"><img src="../imagens/heroi-geo.webp" alt=""><div class="nome">Geografia</div><div class="hex">#0F6E7A</div></div>
+    <div class="mat" style="--bg:#FFEFEF;--t:#AC002A"><img src="../imagens/heroi-ing.webp" alt=""><div class="nome">Inglês</div><div class="hex">#AC002A</div></div>
+    <div class="mat" style="--bg:#FFF3D5;--t:#8C6C02"><img src="../imagens/heroi-fs.webp" alt=""><div class="nome">Filosofia e Sociologia</div><div class="hex">#E8B616</div></div>
+    <div class="mat" style="--bg:var(--folha)"><img src="../imagens/heroi.png" alt=""><div class="fora">Fora das matérias</div><div class="hex">verde-lima, a cor dele</div></div>
   </div>
+
+  <div class="folha humor">
+    <h2>A pele também fala</h2>
+    <p>O camaleão de verdade muda de cor conforme o humor e a temperatura, para se comunicar. O personagem usa isso dentro de qualquer matéria:</p>
+    <div class="linha4">
+      <figure><img src="../imagens/heroi.png" alt=""><figcaption><b>Calmo</b>a cor de sempre</figcaption></figure>
+      <figure><img src="../imagens/heroi-contente.webp" alt=""><figcaption><b>Contente</b>clareia e puxa para o amarelo</figcaption></figure>
+      <figure><img src="../imagens/heroi-alerta.webp" alt=""><figcaption><b>Alerta</b>as faixas escurecem</figcaption></figure>
+      <figure><img src="../imagens/heroi-palido.webp" alt=""><figcaption><b>Com sono</b>empalidece, como o animal ao dormir</figcaption></figure>
+    </div>
+  </div>
+
   <div class="camu">
-    <div class="faixa" style="--bg:#FFEEF5;--q:#F3E7F3;--fg:#17181C">
-      <div class="tres-passos">
+    <div class="faixa">
+      <div class="tres-passos" style="--bg:#FFEEF5;--fg:#17181C">
         <div class="passo"><div class="pilha"><img src="../imagens/heroi-camu-qui.webp" alt=""><img src="../imagens/heroi-olhos.webp" alt=""></div><b>Camuflado</b></div>
-        <div class="passo"><div class="pilha"><img src="../imagens/heroi-camu-qui.webp" alt=""><img src="../imagens/heroi-qui.webp" style="opacity:.5" alt=""><img src="../imagens/heroi-olhos.webp" alt=""></div><b>Aparecendo</b></div>
+        <div class="passo"><div class="pilha"><img src="../imagens/heroi-camu-qui.webp" alt=""><img src="../imagens/heroi-qui.webp" alt="" style="opacity:.5"><img src="../imagens/heroi-olhos.webp" alt=""></div><b>Aparecendo</b></div>
         <div class="passo"><div class="pilha"><img src="../imagens/heroi-qui.webp" alt=""></div><b>Presente</b></div>
       </div>
-      <div class="leg"><h3>Tema claro, em Química</h3><p class="info">A pele assume a cor do fundo. Só os olhos âmbar e o lápis entregam onde ele está.</p></div>
+      <div class="leg"><h3>Tema claro, em Química</h3><p class="info">No site, a pele dele vai para a cor do fundo até quase sumir, e as manchas e as garras somem junto. Só os olhos âmbar e o lápis entregam onde ele está.</p></div>
     </div>
-    <div class="faixa" style="--bg:#0C101D;--q:#141A2B;--fg:#EDEEF1">
-      <div class="tres-passos">
+    <div class="faixa">
+      <div class="tres-passos" style="--bg:#1D2C51;--fg:#F3F1EA">
         <div class="passo"><div class="pilha"><img src="../imagens/heroi-camu-matesc.webp" alt=""><img src="../imagens/heroi-olhos.webp" alt=""></div><b>Camuflado</b></div>
-        <div class="passo"><div class="pilha"><img src="../imagens/heroi-camu-matesc.webp" alt=""><img src="../imagens/heroi-matesc.webp" style="opacity:.5" alt=""><img src="../imagens/heroi-olhos.webp" alt=""></div><b>Aparecendo</b></div>
+        <div class="passo"><div class="pilha"><img src="../imagens/heroi-camu-matesc.webp" alt=""><img src="../imagens/heroi-matesc.webp" alt="" style="opacity:.5"><img src="../imagens/heroi-olhos.webp" alt=""></div><b>Aparecendo</b></div>
         <div class="passo"><div class="pilha"><img src="../imagens/heroi-matesc.webp" alt=""></div><b>Presente</b></div>
       </div>
       <div class="leg"><h3>Tema escuro, em Matemática</h3><p class="info">No escuro ele usa o tom claro da matéria (#6B93F6), o mesmo dos textos coloridos do site.</p></div>
     </div>
   </div>
-  <p class="nota">A troca de cor é feita sobre a mesma imagem: muda só a camada da pele (com as faixas junto), e ficam fixos os olhos, as três manchas, as garras e o lápis. Assim o personagem é exatamente o mesmo nas nove matérias.</p>
+  <p class="nota">Sumir no fundo da tela é licença do personagem: o animal não imita o fundo. A troca de cor é feita por programa sobre a mesma imagem: muda só a camada da pele, com as faixas junto; olhos, manchas, garras e lápis são os mesmos em todas as matérias. Por isso o personagem é exatamente o mesmo nas nove.</p>
 </section>
+
 </body>
 </html>
