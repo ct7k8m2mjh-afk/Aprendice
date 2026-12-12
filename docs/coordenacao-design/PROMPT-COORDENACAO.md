@@ -102,6 +102,8 @@ Ao terminar cada pedido, diga em poucas linhas o que fez.
 
 ## 4. A página de aprovação, no formato exato
 
+**Visual da página (dono, 12/12/2026):** a página tem lista das propostas ao lado, comparação lado a lado ou deslizando e o visualizador "Ver inteira" (tamanho real, setas, Esc). Ao publicar uma proposta, mude **só a linha `const P = [...]`** da versão que está no ar e mantenha o resto da página como está. Nunca republique uma cópia antiga da página.
+
 **Qual página vale.** A oficial é a do `CLAUDE.md`: https://claude.ai/artifact/YXDSWvB8uX5SJZXvydZaua, da conta do dono.
 1. Leia a página com `Artifact`, `action: "read"`, `url` acima. Se a leitura disser "writer", essa é a sua página de trabalho.
 2. Se não conseguir ler ou não puder editar, **o primeiro passo é pedir acesso**. Diga ao responsável que o dono precisa compartilhar o link com edição para a conta dele, e escreva o mesmo pedido na caixa.
