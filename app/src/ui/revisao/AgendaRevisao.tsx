@@ -52,7 +52,7 @@ export function AgendaRevisao({ ag, hoje, futuras, agora }: { ag: Agenda; hoje: 
         {provaDaData
           ? <DataProvaNoLugar id={provaDaData} valor={datas[provaDaData]} className="btn sec peq ag-btn" rotulo={ag.prova ? 'Trocar a data' : 'Informar a data'}
               rotuloAcessivel={`${ag.prova ? 'Trocar' : 'Informar'} a data da prova ${nomeProva(provaDaData)}`} />
-          : <Link to="/perfil#provas-alvo" className="btn sec peq ag-btn">Escolher as provas</Link>}
+          : <Link to="/" className="btn sec peq ag-btn">Escolher as provas</Link>}
       </div>
       <figure className="ag-graf" aria-label={`Questões que voltam nos próximos 14 dias: ${total}. ${dias.map((x) => `${DATA_CURTA.format(x.d)}: ${x.n}`).join('; ')}`}>
         <ol className="ag-dias" aria-hidden>

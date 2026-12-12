@@ -1,80 +1,49 @@
-/* ============ Meu perfil (redesenho de 12/12/2026; telas/Perfil.tsx) ============
-   Só componentes e medidas do sistema: folha .bloco, linha de data .dp-lista, botões, chips, etiqueta, .linha-lista.
-   Espaços da escala (4, 8, 12, 16, 22, 28). Três blocos: Provas-alvo | Meta semanal + Conta. */
+/* ============ Meu perfil: painel do nome, no topo (dono, 12/12/2026; ui/MenuPerfil.tsx) ============
+   A tela Meu perfil saiu. O nome do aluno, com uma seta, abre um painel pequeno logo abaixo, só com o que é pessoal:
+   nome, e-mail, meta semanal, Configurações e Sair. Só peças e medidas do sistema: campo de 48 px, chip, .linha-lista,
+   folha com borda de 1 px e canto 14, sombra alta (como as outras listas que abrem por cima da página). */
+.mpf { position: relative; display: flex; }
 
-/* duas colunas quando a coluna de conteúdo tem 900 px ou mais (mede a coluna, não a janela: vale com o menu aberto,
-   recolhido ou no trilho); abaixo disso, um bloco embaixo do outro */
-.conteudo.perfil { container: perfil / inline-size; }
-.pf-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
-.pf-lado { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; min-width: 0; }
-@container perfil (min-width: 900px) {
-  .pf-grade { grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr); gap: 28px; }
-  .pf-lado { gap: 28px; }
+/* o nome: botão em pílula; a seta diz que ele abre e vira quando o painel está aberto */
+.perfil-chip { min-height: 40px; padding: 4px 10px 4px 4px; gap: 8px; border: 0; background: none; cursor: pointer; font-family: inherit; }
+.perfil-chip:hover, .perfil-chip[aria-expanded='true'] { background: color-mix(in srgb, var(--tinta) 7%, transparent); }
+.perfil-chip .nome { max-width: 14ch; overflow-wrap: anywhere; text-align: left; line-height: 1.2; }
+.mpf-seta { flex: none; color: var(--lapis); transition: transform .18s var(--curva); }
+.perfil-chip[aria-expanded='true'] .mpf-seta { transform: rotate(180deg); }
+
+.mpf-painel { position: absolute; z-index: 40; top: calc(100% + 8px); right: 0; width: 320px; max-width: calc(100vw - 24px);
+  max-height: calc(100vh - var(--topo) - 24px); max-height: calc(100dvh - var(--topo) - 24px); overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; padding: 16px 16px 12px;
+  background: var(--folha); border: 1px solid var(--linha); border-radius: var(--r); box-shadow: var(--sombra-alta);
+  transform-origin: top right; animation: mpf-abre .16s var(--curva); }
+.mpf-painel:focus { outline: none; }
+@keyframes mpf-abre { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+
+.mpf-campos { display: grid; gap: 12px; }
+.mpf-rot-linha { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.mpf-salvo { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-info); font-weight: 600; color: var(--lapis); }
+.mpf-campos input[readonly] { background: var(--folha2); color: var(--lapis); }
+
+.mpf-meta { margin-top: 16px; }
+.mpf-rot { font-weight: 600; font-size: var(--fs-botao); }
+.mpf-meta-and { font-size: var(--fs-info); color: var(--lapis); }
+.mpf-meta-ops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.mpf-meta-ops .chip { justify-content: center; padding: 7px 0; }
+
+.mpf-acoes { margin-top: 16px; border-top: 1px solid var(--linha); }
+.mpf-acoes .linha-lista { gap: 12px; min-height: 48px; padding: 10px 4px; cursor: pointer; font-family: inherit; }
+.mpf-acoes .linha-lista > .ic:first-child { flex: none; color: var(--lapis); }
+.mpf-acoes .linha-lista .tit { font-size: var(--fs-texto); font-weight: 500; }
+.mpf-acoes .linha-lista:hover { background: var(--folha2); }
+.mpf-acoes .linha-lista:hover .tit { color: var(--tinta); }
+.mpf-acoes .linha-lista:last-child { border-bottom: 1px solid var(--linha); }
+.mpf-nota { margin: 10px 0 0; font-size: var(--fs-info); line-height: 1.4; color: var(--fraco); }
+
+/* tablet: só o avatar e a seta (o nome some, como antes) */
+@media (max-width: 900px) { .perfil-chip { padding-right: 6px; gap: 4px; } }
+/* celular: o perfil saiu das abas de baixo e fica no topo, ao lado da busca; o painel termina antes das abas */
+@media (max-width: 640px) {
+  .perfil-chip { display: flex; min-height: 44px; }
+  .mpf-painel { max-height: calc(100vh - var(--topo) - 68px - 24px); max-height: calc(100dvh - var(--topo) - 68px - 24px - env(safe-area-inset-bottom)); }
 }
-@media (max-width: 700px) { .pf-grade, .pf-lado { gap: 14px; } }
-
-.pf-cab { align-items: center; min-height: 38px; margin-bottom: 8px; }
-.janela:focus { outline: none; }
-
-/* ---- Provas-alvo: uma linha por prova (nome | quanto falta | data) ---- */
-.pf-provas { container: provas / inline-size; }
-.dp-lista.pf-lista li { grid-template-columns: minmax(0, 1fr) auto 176px; gap: 6px 14px; padding: 10px 0; }
-.dp-lista.pf-lista li:first-child { padding-top: 4px; }
-.pf-lista .pf-falta { grid-column: 2; }
-.pf-lista li > input { grid-column: 3; }
-/* o único detalhe em lima da tela: o ponto que marca a prova de onde a revisão é contada */
-.pf-ponto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--marca-lima);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--marca-lima) 55%, var(--tinta)); }
-.pf-nota { margin: 12px 0 0; font-size: var(--fs-info); line-height: 1.4; color: var(--lapis); }
-.pf-nota b { font-weight: 600; color: var(--tinta); }
-.pf-nota .pf-ponto { margin-right: 8px; }
-.pf-vazio { display: grid; gap: 14px; justify-items: start; }
-.pf-vazio p { margin: 0; max-width: 52ch; }
-
-/* a região das questões vem das provas: fica no pé do mesmo bloco, com a mesma gramática das linhas (nome + apoio | ação) */
-.pf-regiao { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linha); }
-.pf-regiao-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.pf-regiao-linha p { margin: 0; min-width: 0; }
-.pf-regiao-linha .btn { flex: none; }
-#pf-regiao-sel { margin-top: 12px; }
-
-/* bloco estreito (celular, ou a coluna das provas apertada): a data ao lado do nome e o "falta" embaixo dele; o nome
-   comprido da instituição sai (regra do dono, 02/12/2026: no celular, menos informação e mais compacta) */
-@container provas (max-width: 480px) {
-  .dp-lista.pf-lista li { grid-template-columns: minmax(0, 1fr) 152px; gap: 4px 12px; padding: 8px 0; }
-  .pf-lista .dp-nome { align-self: center; }
-  .pf-lista .dp-nome small { display: none; }
-  .pf-lista .pf-falta { grid-column: 1; grid-row: 2; justify-self: start; }
-  .pf-lista li > input { grid-column: 2; grid-row: 1 / span 2; align-self: center; height: 44px; padding: 0 10px; font-size: 15px; }
-}
-
-/* ---- Meta semanal ---- */
-.pf-meta-linha { margin: 0 0 10px; color: var(--lapis); }
-.pf-meta-linha b { margin-right: 2px; font: 800 var(--fs-tela)/1 var(--titulo); letter-spacing: -0.022em; color: var(--tinta); }
-.pf-meta-dias { margin: 8px 0 0; font-size: var(--fs-info); line-height: 1.4; color: var(--fraco); }
-.pf-meta .barra { height: 8px; border-radius: 8px; }
-.pf-meta .barra > i { border-radius: 8px; }
-.pf-meta-ops { margin-top: 16px; }
-.pf-meta-ops .chip { min-width: 54px; justify-content: center; }
-
-/* ---- Conta ---- */
-.pf-salvo { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-info); font-weight: 600; color: var(--lapis); }
-.pf-campos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-/* um bloco embaixo do outro em tela larga (tablet): nome e e-mail lado a lado */
-@container perfil (min-width: 620px) and (max-width: 899.98px) { .pf-campos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
-.pf-campos input[readonly] { background: var(--folha2); color: var(--lapis); }
-.pf-acoes { margin-top: 16px; border-top: 1px solid var(--linha); }
-.pf-acoes .linha-lista { gap: 12px; padding: 12px 2px; min-height: 52px; cursor: pointer; }
-.pf-acoes .linha-lista > .ic:first-child { color: var(--lapis); flex: none; }
-.pf-acao-txt { display: flex; flex-direction: column; min-width: 0; }
-.pf-acoes .linha-lista .det { font-size: var(--fs-info); line-height: 1.4; color: var(--lapis); }
-.pf-acoes button.linha-lista:hover .tit { color: var(--tinta); }
-.pf-acoes .linha-lista:hover { background: var(--folha2); }
-.pf-acoes .pf-excluir .tit, .pf-acoes .pf-excluir > .ic:first-child, .pf-acoes .pf-excluir:hover .tit { color: var(--errado); }
-.pf-confirma { margin-top: 12px; }
-.pf-confirma .campo input { max-width: 320px; }
-
-/* cabeçalho: nome comprido quebra ao lado do avatar (antes descia para baixo dele e abria um vão) */
-.perfil-cab { flex-wrap: nowrap; align-items: flex-start; }
-.perfil-cab > div { flex: 1; min-width: 0; }
-.perfil-cab h1 { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .mpf-painel { animation: none; } .mpf-seta { transition: none; } }

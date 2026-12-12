@@ -71,7 +71,7 @@ export function BoasVindas() {
         {passo === 1 && (
           <div className="bv-corpo">
             <h1>Quais provas você vai prestar?</h1>
-            <p className="miolo">Seu estudo passa a priorizar o que essas provas cobram e as questões da região delas. Você pode alterar a lista depois, no Perfil.</p>
+            <p className="miolo">Seu estudo passa a priorizar o que essas provas cobram e as questões da região delas. Você pode alterar a lista depois, no Início.</p>
             <EscolhaProvas valor={provas} aoMudar={setProvas} />
             <div className="bv-acoes">
               <button className="btn fantasma" onClick={voltaAoLogin}><Icone nome="esquerda" /> Voltar</button>
@@ -83,7 +83,7 @@ export function BoasVindas() {
         {passo === 2 && (
           <div className="bv-corpo">
             <h1>Qual é o seu ritmo?</h1>
-            <p className="miolo">Defina quantas questões quer resolver por semana. O andamento da semana aparece em Meu perfil, onde a meta também pode ser alterada.</p>
+            <p className="miolo">Defina quantas questões quer resolver por semana. O andamento da semana aparece no seu perfil, no alto da tela, onde a meta também pode ser alterada.</p>
             <div className="bv-metas" role="radiogroup" aria-label="Meta semanal">
               {[[70, 'Leve', '10 por dia'], [150, 'Firme', 'cerca de 20 por dia'], [300, 'Intenso', 'cerca de 40 por dia']].map(([n, t, d]) => (
                 <button key={n} role="radio" aria-checked={meta === n} className={'bv-meta' + (meta === n ? ' sel' : '')} onClick={() => setMeta(n as number)}>

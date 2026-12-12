@@ -7,6 +7,7 @@ import { aplicaAlias, importaArquivo } from '../estado/migracao';
 import { Toast, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
 import { defineTema } from '../ui/Casca';
+import { ExcluirConta } from '../ui/ExcluirConta';
 
 async function idsPorMateria() {
   const out: Record<string, Set<string>> = {};
@@ -76,6 +77,8 @@ export function Config() {
         </div>
       </section>
 
+      <ExcluirConta />
+
       <section className="bloco secao">
         <h2 className="sec-tit">Correção dos flashcards</h2>
         <p className="miolo">Nesta versão, a correção é feita no próprio aparelho, comparando ideias-chave e valores numéricos. Nada do que você escreve sai daqui. Se no futuro a correção usar inteligência artificial, a resposta será enviada sem nome nem e-mail.</p>
@@ -99,7 +102,7 @@ export function Config() {
         <h2 className="sec-tit">Privacidade</h2>
         <p className="miolo">{comConta
           ? 'Seu e-mail, perfil de estudo e progresso ficam na sua conta; cada conta só lê os próprios dados. Sem anúncios, sem rastreamento, fontes hospedadas no próprio site. Detalhes em'
-          : 'Sem servidor nesta versão: nenhum dado pessoal é enviado a ninguém. Sem anúncios, sem rastreamento, fontes hospedadas no próprio site. Você pode baixar seu progresso aqui e apagar tudo em Perfil, no botão “Excluir minha conta”. Detalhes em'} <Link to="/privacidade" state={{ voltar: '/config' }}>Privacidade</Link>.</p>
+          : 'Sem servidor nesta versão: nenhum dado pessoal é enviado a ninguém. Sem anúncios, sem rastreamento, fontes hospedadas no próprio site. Você pode baixar seu progresso aqui e apagar tudo aqui, em “Excluir minha conta”. Detalhes em'} <Link to="/privacidade" state={{ voltar: '/config' }}>Privacidade</Link>.</p>
       </section>
 
       <section className="bloco secao">

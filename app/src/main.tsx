@@ -9,7 +9,7 @@ import './estilo/inicio.css'; // aba Início, capa da matéria e arte da matéri
 import './estilo/regiao.css'; // filtro de região onde o aluno pratica (pedido do dono, 09/11/2026)
 import './estilo/dominio.css'; // agenda pela data da prova e painel de domínio (comando 24, fase 2)
 import './estilo/hoje.css'; // tela Hoje e Escudo TRI (comando 24, fase 3)
-import './estilo/perfil.css'; // Meu perfil (redesenho de 12/12/2026)
+import './estilo/perfil.css'; // Meu perfil: painel do nome, no topo (dono, 12/12/2026)
 import './estilo/tipografia.css'; // guia tipográfico: carregado por último
 import './estilo/correcao.css'; // correção em 4 blocos + resolução animada (comando 20)
 import './estilo/grade-texto.css'; // texto na grade do caderno (dono, 27/11/2026)

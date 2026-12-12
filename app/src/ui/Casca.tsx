@@ -7,6 +7,7 @@ import { MATERIAS_MENU, materia, type MateriaInfo } from '../dados/materias';
 import { atualiza, useEstado } from '../estado/loja';
 import { Protecao } from './Protecao';
 import { Busca } from '../telas/Busca';
+import { MenuPerfil } from './MenuPerfil';
 import { destinoAba, destinoAtivo, materiaAtivaNoMenu } from '../logica/navAtiva';
 
 /** Celular e tablet: o tema segue o do aparelho e o seletor Dia/Noite some (dono, 27/11/2026: "no celular é ativado no
@@ -82,7 +83,6 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
   // (protótipo: #b-lado-fecha / .lado-abre); preferência só deste navegador
   const [oculto, setOculto] = useState(() => { try { return localStorage.getItem('ap-trilho-oculto') === '1'; } catch { return false; } });
   const poeOculto = (v: boolean) => { setOculto(v); try { localStorage.setItem('ap-trilho-oculto', v ? '1' : '0'); } catch { /* sem armazenamento */ } };
-  const nome = e.perfil?.nome || 'Estudante';
 
   useEffect(() => {
     const f = (ev: KeyboardEvent) => {
@@ -159,16 +159,15 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
           </button>
           <div className="direita">
             <TemaSeg escuro={escuro} />
-            <Link to="/perfil" className="perfil-chip" aria-label={`Meu perfil (${nome})`}>
-              <span className="avatar" aria-hidden><Icone nome="usuario" tam={18} /></span><span className="nome">Meu perfil</span>
-            </Link>
+            {/* Meu perfil deixou de ser uma tela: o nome abre um painel pequeno logo abaixo (dono, 12/12/2026) */}
+            <MenuPerfil />
           </div>
         </header>
         <main id="principal" className="conteudo-wrap"><Protecao chave={loc.pathname} texto="Não foi possível abrir esta tela.">{children}</Protecao></main>
       </div>
 
       <nav className="tabs" aria-label="Navegação principal">
-        {([['/', 'inicio', 'Início'], ['/materias', 'livro', 'Matérias'], ['/simulados', 'relogio', 'Simulados'], ['/revisao', 'repetir', 'Revisão'], ['/perfil', 'usuario', 'Perfil']] as const).map(([p, ic, t]) => (
+        {([['/', 'inicio', 'Início'], ['/materias', 'livro', 'Matérias'], ['/simulados', 'relogio', 'Simulados'], ['/revisao', 'repetir', 'Revisão']] as const).map(([p, ic, t]) => (
           <NavLink key={p} to={p} end={p === '/'} className={() => (p === '/' && destinoAba(loc.pathname, loc.search) === '/' ? 'nav-destaque ' : '') + (destinoAba(loc.pathname, loc.search) === p ? 'ativo' : '')}>
             <span className="bolha-ic"><Icone nome={ic} /></span>{t}
           </NavLink>

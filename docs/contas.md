@@ -15,12 +15,12 @@ O site tem login real (e-mail e senha) e o progresso de cada aluno fica salvo na
   aparelho não vê nada); as cópias de segurança antigas do aparelho saem junto quando tudo já está na conta. Se
   estiver sem internet, o que não foi enviado fica numa cópia só desta conta, juntada no próximo login dela.
 - Perfil mudado sem internet (ex.: data da prova) fica marcado como pendente e vence o da nuvem no próximo login.
-- **Excluir minha conta** (LGPD; aprovado pelo dono em 20/11/2026): no fim do Perfil. Duas etapas: o botão abre o aviso do
+- **Excluir minha conta** (LGPD; aprovado pelo dono em 20/11/2026): em Configurações, depois de "Meus dados" (ficava no fim da tela Meu perfil, que virou o painel do nome, no topo, em 12/12/2026). Duas etapas: o botão abre o aviso do
   que será apagado e o aluno confirma escrevendo EXCLUIR. Apaga a conta (usuário do serviço de contas, sessões e
   identidades), o perfil e o progresso na nuvem, e no aparelho o progresso, as cópias de segurança, a cópia pendente e o
   perfil guardado desta conta. Se a nuvem falhar (sem internet), nada é apagado e o aluno vê o erro. No modo de
   demonstração (sem nuvem), apaga o que está no aparelho; perfis de outros e-mails guardados ali ficam.
-- **Privacidade**: página `#/privacidade` (link no rodapé do login e no Perfil): o que é guardado (e-mail, perfil de
+- **Privacidade**: página `#/privacidade` (link no rodapé do login e em Configurações): o que é guardado (e-mail, perfil de
   estudo, progresso), para quê, onde, e que não há rastreamento de terceiros.
 
 ## Progresso (princípio 7: nunca perder)

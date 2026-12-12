@@ -380,7 +380,7 @@ export function v5paraV6(e: Estado): Estado {
  * - `revisaoDesde` = o momento da migração: tentativas anteriores seguem a regra antiga (1, 3, 7, 16, 35 dias) até ali;
  *   no corte, a etapa antiga vira os acertos espaçados e o dia marcado continua o mesmo (o histórico vira o ponto de
  *   partida da memória). Um corte já gravado (arquivo de outra versão, migração repetida) é mantido;
- * - `perfil.datasProva` = datas das provas-alvo, vazio (o aluno informa no Perfil; datas inválidas saem). */
+ * - `perfil.datasProva` = datas das provas-alvo, vazio (o aluno informa no Início ou na Revisão; datas inválidas saem). */
 export function v6paraV7(e: Estado, agora = Date.now()): Estado {
   const perfil = obj<NonNullable<Estado['perfil']>>(e.perfil);
   const datas = obj<Record<string, unknown>>(perfil?.datasProva) || {};

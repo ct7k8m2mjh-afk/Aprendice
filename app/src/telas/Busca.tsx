@@ -41,7 +41,6 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
     const r: Resultado[] = [];
     // as telas do site também aparecem na busca (antes "simulado", "revisão" ou "configurações" não achavam nada; revisão 02/12)
     for (const [titulo, det, ir] of [['Simulados', 'Provas inteiras e simulado por conteúdo', '/simulados'], ['Revisão', 'O que volta hoje e a revisão geral', '/revisao'],
-      ['Meu perfil', 'Provas-alvo, datas, região e meta da semana', '/perfil'],
       ['Configurações', 'Tema, cópia do progresso e créditos', '/config'], ['Provas e faculdades', 'Catálogo de vestibulares de todo o Brasil', '/provas'],
       ['Privacidade', 'Como seus dados são tratados', '/privacidade']] as const) r.push({ grupo: 'Páginas', titulo, det, ir });
     // na ordem do menu e com o ícone de cada matéria, como no menu (varredura de 05/12/2026)

@@ -16,7 +16,7 @@ export function Privacidade() {
   const local = conta.fase === 'local';
   // Voltar leva a quem abriu a página (Configurações manda o próprio endereço; revisão de 21/11/2026, passada 3 N1)
   const de = (useLocation().state as { voltar?: string } | null)?.voltar;
-  const voltar = conta.fase === 'dentro' || local ? (de || '/perfil') : '/boas-vindas';
+  const voltar = conta.fase === 'dentro' || local ? (de || '/') : '/boas-vindas';
   return (
     <div className="conteudo estreito">
       <div className="titulo-pag"><h1>Privacidade</h1><p className="sub">O que o Aprendice guarda e para quê</p></div>
@@ -25,7 +25,7 @@ export function Privacidade() {
         <h2 className="sec-tit">O que guardamos</h2>
         <ul className="miolo">
           {local
-            ? <li><b>E-mail</b> que você escreveu ao entrar (e o nome tirado dele, que você pode trocar no Perfil), só neste aparelho. A senha não é guardada nem enviada.</li>
+            ? <li><b>E-mail</b> que você escreveu ao entrar (e o nome tirado dele, que você pode trocar no seu perfil, no alto da tela), só neste aparelho. A senha não é guardada nem enviada.</li>
             : <li><b>E-mail e senha</b>, para você entrar na sua conta. A senha é guardada cifrada pelo serviço de contas; ninguém do Aprendice consegue lê-la.</li>}
           <li><b>Perfil de estudo</b>: o nome que você escolheu, as provas-alvo, as datas das provas e a meta de questões por semana.</li>
           <li><b>Progresso</b>: as respostas que você deu (letra, acerto, tempo e, nas respostas antigas, a certeza que você marcava), a revisão espaçada, os flashcards, os simulados feitos e as preferências de estudo.</li>
@@ -46,7 +46,7 @@ export function Privacidade() {
 
       <section className="bloco secao">
         <h2 className="sec-tit">Seus direitos</h2>
-        <p className="miolo">Você pode ver e corrigir o seu perfil em Perfil, baixar uma cópia do seu progresso em Configurações e excluir a sua conta, com todos os dados, em Perfil, no botão “Excluir minha conta”: {local ? 'o perfil e o progresso são apagados deste aparelho, sem volta.' : 'a conta, o perfil e o progresso são apagados da nuvem e deste aparelho, sem volta.'} Os dados são tratados conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+        <p className="miolo">Você pode ver e corrigir os seus dados no seu perfil, no alto da tela, baixar uma cópia do seu progresso em Configurações e excluir a sua conta, com todos os dados, também em Configurações, em “Excluir minha conta”: {local ? 'o perfil e o progresso são apagados deste aparelho, sem volta.' : 'a conta, o perfil e o progresso são apagados da nuvem e deste aparelho, sem volta.'} Os dados são tratados conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
       </section>
 
       <div className="secao"><Link to={voltar} className="btn sec"><Icone nome="esquerda" /> Voltar</Link></div>
