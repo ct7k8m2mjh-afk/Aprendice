@@ -1,0 +1,80 @@
+/* ============ Meu perfil (redesenho de 12/12/2026; telas/Perfil.tsx) ============
+   Só componentes e medidas do sistema: folha .bloco, linha de data .dp-lista, botões, chips, etiqueta, .linha-lista.
+   Espaços da escala (4, 8, 12, 16, 22, 28). Três blocos: Provas-alvo | Meta semanal + Conta. */
+
+/* duas colunas quando a coluna de conteúdo tem 900 px ou mais (mede a coluna, não a janela: vale com o menu aberto,
+   recolhido ou no trilho); abaixo disso, um bloco embaixo do outro */
+.conteudo.perfil { container: perfil / inline-size; }
+.pf-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
+.pf-lado { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; min-width: 0; }
+@container perfil (min-width: 900px) {
+  .pf-grade { grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr); gap: 28px; }
+  .pf-lado { gap: 28px; }
+}
+@media (max-width: 700px) { .pf-grade, .pf-lado { gap: 14px; } }
+
+.pf-cab { align-items: center; min-height: 38px; margin-bottom: 8px; }
+.janela:focus { outline: none; }
+
+/* ---- Provas-alvo: uma linha por prova (nome | quanto falta | data) ---- */
+.pf-provas { container: provas / inline-size; }
+.dp-lista.pf-lista li { grid-template-columns: minmax(0, 1fr) auto 176px; gap: 6px 14px; padding: 10px 0; }
+.dp-lista.pf-lista li:first-child { padding-top: 4px; }
+.pf-lista .pf-falta { grid-column: 2; }
+.pf-lista li > input { grid-column: 3; }
+/* o único detalhe em lima da tela: o ponto que marca a prova de onde a revisão é contada */
+.pf-ponto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--marca-lima);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--marca-lima) 55%, var(--tinta)); }
+.pf-nota { margin: 12px 0 0; font-size: var(--fs-info); line-height: 1.4; color: var(--lapis); }
+.pf-nota b { font-weight: 600; color: var(--tinta); }
+.pf-nota .pf-ponto { margin-right: 8px; }
+.pf-vazio { display: grid; gap: 14px; justify-items: start; }
+.pf-vazio p { margin: 0; max-width: 52ch; }
+
+/* a região das questões vem das provas: fica no pé do mesmo bloco, com a mesma gramática das linhas (nome + apoio | ação) */
+.pf-regiao { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linha); }
+.pf-regiao-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pf-regiao-linha p { margin: 0; min-width: 0; }
+.pf-regiao-linha .btn { flex: none; }
+#pf-regiao-sel { margin-top: 12px; }
+
+/* bloco estreito (celular, ou a coluna das provas apertada): a data ao lado do nome e o "falta" embaixo dele; o nome
+   comprido da instituição sai (regra do dono, 02/12/2026: no celular, menos informação e mais compacta) */
+@container provas (max-width: 480px) {
+  .dp-lista.pf-lista li { grid-template-columns: minmax(0, 1fr) 152px; gap: 4px 12px; padding: 8px 0; }
+  .pf-lista .dp-nome { align-self: center; }
+  .pf-lista .dp-nome small { display: none; }
+  .pf-lista .pf-falta { grid-column: 1; grid-row: 2; justify-self: start; }
+  .pf-lista li > input { grid-column: 2; grid-row: 1 / span 2; align-self: center; height: 44px; padding: 0 10px; font-size: 15px; }
+}
+
+/* ---- Meta semanal ---- */
+.pf-meta-linha { margin: 0 0 10px; color: var(--lapis); }
+.pf-meta-linha b { margin-right: 2px; font: 800 var(--fs-tela)/1 var(--titulo); letter-spacing: -0.022em; color: var(--tinta); }
+.pf-meta-dias { margin: 8px 0 0; font-size: var(--fs-info); line-height: 1.4; color: var(--fraco); }
+.pf-meta .barra { height: 8px; border-radius: 8px; }
+.pf-meta .barra > i { border-radius: 8px; }
+.pf-meta-ops { margin-top: 16px; }
+.pf-meta-ops .chip { min-width: 54px; justify-content: center; }
+
+/* ---- Conta ---- */
+.pf-salvo { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-info); font-weight: 600; color: var(--lapis); }
+.pf-campos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+/* um bloco embaixo do outro em tela larga (tablet): nome e e-mail lado a lado */
+@container perfil (min-width: 620px) and (max-width: 899.98px) { .pf-campos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+.pf-campos input[readonly] { background: var(--folha2); color: var(--lapis); }
+.pf-acoes { margin-top: 16px; border-top: 1px solid var(--linha); }
+.pf-acoes .linha-lista { gap: 12px; padding: 12px 2px; min-height: 52px; cursor: pointer; }
+.pf-acoes .linha-lista > .ic:first-child { color: var(--lapis); flex: none; }
+.pf-acao-txt { display: flex; flex-direction: column; min-width: 0; }
+.pf-acoes .linha-lista .det { font-size: var(--fs-info); line-height: 1.4; color: var(--lapis); }
+.pf-acoes button.linha-lista:hover .tit { color: var(--tinta); }
+.pf-acoes .linha-lista:hover { background: var(--folha2); }
+.pf-acoes .pf-excluir .tit, .pf-acoes .pf-excluir > .ic:first-child, .pf-acoes .pf-excluir:hover .tit { color: var(--errado); }
+.pf-confirma { margin-top: 12px; }
+.pf-confirma .campo input { max-width: 320px; }
+
+/* cabeçalho: nome comprido quebra ao lado do avatar (antes descia para baixo dele e abria um vão) */
+.perfil-cab { flex-wrap: nowrap; align-items: flex-start; }
+.perfil-cab > div { flex: 1; min-width: 0; }
+.perfil-cab h1 { overflow-wrap: anywhere; }

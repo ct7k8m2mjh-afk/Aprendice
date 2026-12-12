@@ -1,10 +1,9 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { useIndiceRevisao, type MateriaCarregada, type MateriaRevisao } from '../dados/conteudo';
 import { DATAS_PROVA, type StatusData } from '../dados/datasProvas';
-import { createPortal } from 'react-dom';
-import { atualiza, useEstado } from '../estado/loja';
-import { EscolhaProvas } from './EscolhaProvas';
+import { useEstado } from '../estado/loja';
+import { JanelaProvas } from '../ui/JanelaProvas';
 import { Icone } from '../ui/Icone';
 import { DataProvaNoLugar } from '../ui/DataProvaNoLugar';
 import { EscritaSimulado } from '../ui/EscritaSimulado';
@@ -53,31 +52,6 @@ function dataDaProva(id: string, e: Estado, agora: number): { dia: number; statu
   const d = tab ? diaDaData(tab.dia) : null;
   if (tab && d != null && d >= hoje) return { dia: d, status: tab.status, rotulo: tab.rotulo, edicao: tab.edicao };
   return null;
-}
-
-/** Janela (não ocupa a tela inteira) para o aluno marcar as provas que vai fazer; cada marca já vale no perfil. */
-function JanelaProvas({ e, aoFechar }: { e: Estado; aoFechar: () => void }) {
-  const valor = e.perfil?.provasAlvo || [];
-  useEffect(() => {
-    const tecla = (ev: KeyboardEvent) => { if (ev.key === 'Escape') aoFechar(); };
-    window.addEventListener('keydown', tecla);
-    return () => window.removeEventListener('keydown', tecla);
-  }, [aoFechar]);
-  const muda = (v: string[]) => atualiza((x) => (x.perfil ? { ...x, perfil: { ...x.perfil, provasAlvo: v } } : x));
-  // vai para o fim da página: dentro do Início, os blocos de cima cobririam a janela
-  return createPortal(
-    <div className="veu" onMouseDown={(ev) => { if (ev.target === ev.currentTarget) aoFechar(); }}>
-      <div className="janela in2-janela" role="dialog" aria-modal="true" aria-labelledby="in2-jan-tit">
-        <div className="cab">
-          <h2 id="in2-jan-tit">Provas que você vai fazer</h2>
-          <button className="btn-ic" onClick={aoFechar} aria-label="Fechar"><Icone nome="fechar" /></button>
-        </div>
-        <div className="corpo"><EscolhaProvas valor={valor} aoMudar={muda} /></div>
-        <div className="in2-jan-pe"><button type="button" className="btn" onClick={aoFechar} disabled={!valor.length}>Pronto</button></div>
-      </div>
-    </div>,
-    document.body,
-  );
 }
 
 /** Abas de pasta com as provas do aluno, unidas ao ingresso da prova aberta. */
