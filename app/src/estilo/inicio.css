@@ -286,7 +286,7 @@ html.grade-texto .principal:has(.in2), .principal:has(.in2) { background-image: 
 .in2 > :not(.in2-fundo) { position: relative; z-index: 1; }
 
 /* fundo: monograma em relevo pela área do conteúdo e o nome no centro (fixo, não rola) */
-.in2-fundo { position: fixed; top: 0; bottom: 0; right: 0; left: var(--lado); z-index: 0; pointer-events: none;
+.in2-fundo { position: fixed; top: 0; bottom: 0; right: 0; left: var(--lado); z-index: 0; pointer-events: none; overflow: hidden;
   background: url('../assets/inicio/monograma-claro.png') 0 0 / 200px 200px repeat; }
 .menu-fechado .in2-fundo { left: var(--lado-trilho); }
 .in2-fundo i { position: absolute; left: 50%; top: 50%; width: 620px; height: 220px; transform: translate(-50%, -50%);
@@ -464,6 +464,8 @@ button.in2-link { background: none; font-family: inherit; cursor: pointer; }
 .in2-seta { flex: none; width: 66px; height: 56px; margin-top: 14px; color: var(--in2-lima); overflow: visible; }
 .in2-seta path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 120; stroke-dashoffset: 120; }
 @media (prefers-reduced-motion: reduce) { .in2-seta path { stroke-dashoffset: 0; } }
+/* celular estreito (até 389px): a escrita encolhe para a seta caber, sem rolagem lateral (defeito de 13/12/2026) */
+@media (max-width: 389px) { .in2-escrita { flex: 0 1 auto; min-width: 0; } .es-sim { width: 100%; height: auto; } }
 /* Anos das provas (Aaron, 10/12/2026, opção 4 da página "Alterações Aaron"): uma fileira só com os anos e uma pílula lima
    que desliza até o ano; as provas daquele ano entram embaixo como cartões, um depois do outro (ui/AnosDaProva.tsx).
    Antes: um botão por prova, com ano e fase escritos (até 15 botões).
