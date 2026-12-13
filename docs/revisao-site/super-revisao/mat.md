@@ -194,7 +194,7 @@ Sem erro de console, sem rolagem lateral, nenhuma fração na linha.
 
 Matemática foi dividida em duas sessões, sem sobreposição:
 - **SR-1 (esta)**: M06.2 a M11.8 (1 365 questões). Registro aqui (`mat.md`, `mat-achados.jsonl`).
-- **SR-1B (segunda sessão)**: M12.1 a M17.2 (1 364 questões). Registro em `mat-b.md` e `mat-b-achados.jsonl`; não escreve em `mat.md` nem em `mat-achados.jsonl`.
+- **SR-1B (segunda sessão, "SR-1B — Super revisão Matemática M12.1–M17.2", aberta em 13/12)**: M12.1 a M17.2 (1 364 questões). Registro em `mat-b.md` e `mat-b-achados.jsonl`; não escreve em `mat.md` nem em `mat-achados.jsonl`.
 - Ferramentas (`sr.py`, `checa.py`, `junta-revisao.py`, `quadro-sobra.ts`) e `papeis-sr1.md` só a SR-1 altera; a SR-1B pede a mudança anotando em `mat-b.md` (seção "Para a SR-1"). `quadro-sobra.ts` lê os dois arquivos de achados.
 - Cada sessão faz commit e push logo depois de cada `aplica` (janela curta), com `git add` só dos arquivos-fonte, do seu registro e dos seus achados; `git pull --rebase` antes do push. Se o rebase der conflito, `git rebase --abort`, espera um minuto e tenta de novo; se continuar, anota no registro e para aquele lote.
 - No fim, a SR-1 junta o resumo das duas no `mat.md`.
