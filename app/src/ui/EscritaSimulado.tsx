@@ -8,7 +8,12 @@ import { FiltroGiz } from './comum';
  * da abertura do site: a letra cheia é revelada por um traço grosso que segue o desenho de cada letra (máscara), então
  * nunca aparece contorno oco. Quem pede "reduzir movimento" vê tudo pronto.
  * Tempos: escrita de .25 s a 1,55 s, giz de 1,6 s a 2,05 s e a seta de 2,05 s a 2,65 s.
+ * Só na primeira entrada no Início (dono, 12/12/2026: "a animação aparece só uma vez"): ao voltar ao Início, a frase já
+ * está escrita, parada. Vale até fechar a aba do navegador (sessionStorage); sem acesso ao armazenamento, escreve sempre.
  */
+const CHAVE_VISTA = 'aprendice.escrita-simulado-vista';
+function jaVista(): boolean { try { return sessionStorage.getItem(CHAVE_VISTA) === '1'; } catch { return false; } }
+function marcaVista(): void { try { sessionStorage.setItem(CHAVE_VISTA, '1'); } catch { /* sem armazenamento: escreve de novo na próxima */ } }
 export function EscritaSimulado() {
   const raiz = useRef<SVGSVGElement>(null);
   useLayoutEffect(() => {
@@ -16,7 +21,7 @@ export function EscritaSimulado() {
     if (!svg) return;
     const letras = Array.from(svg.querySelectorAll<SVGPathElement>('.es-tr path'));
     const guia = svg.querySelector<SVGPathElement>('.es-guia')!;
-    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches || !('animate' in Element.prototype);
+    const parado = jaVista() || matchMedia('(prefers-reduced-motion: reduce)').matches || !('animate' in Element.prototype);
     const lens = letras.map((p) => p.getTotalLength());
     const lg = guia.getTotalLength();
     if (parado) {
@@ -29,7 +34,9 @@ export function EscritaSimulado() {
     const vivas: Animation[] = [];
     // com a abertura do site na frente (carregou o site já no Início), a escrita espera ela sair, para o aluno ver
     let obs: MutationObserver | null = null;
+    let inicio = 0;
     const comeca = () => {
+    inicio = performance.now();
     // a máscara nasce escondida: antes da escrita, os traços de comprimento zero desenhariam pontinhos
     svg.querySelector('.es-tr')?.setAttribute('visibility', 'visible');
     const tot = lens.reduce((a, b) => a + b, 0); const T = 1300; let t = 250;
@@ -43,12 +50,16 @@ export function EscritaSimulado() {
     vivas.push(guia.animate([{ strokeDashoffset: lg }, { strokeDashoffset: 0 }], { duration: 450, delay: 1600, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'both' }));
     const seta = svg.closest('.in2-chamada')?.querySelectorAll<SVGPathElement>('.in2-seta path');
     seta?.forEach((p) => vivas.push(p.animate([{ strokeDashoffset: 120 }, { strokeDashoffset: 0 }], { duration: 600, delay: 2050, easing: 'ease-out', fill: 'both' })));
+    // terminada a escrita, as próximas entradas no Início já mostram a frase pronta
+    vivas[vivas.length - 1]?.finished.then(marcaVista, () => {});
     };
     if (document.querySelector('.abertura')) {
       obs = new MutationObserver(() => { if (!document.querySelector('.abertura')) { obs?.disconnect(); obs = null; comeca(); } });
       obs.observe(document.body, { childList: true, subtree: true });
     } else comeca();
-    return () => { obs?.disconnect(); vivas.forEach((a) => a.cancel()); };
+    // saiu do Início com a escrita já começada: conta como vista (a montagem dupla do modo de desenvolvimento do React
+    // desmonta na hora e não conta)
+    return () => { obs?.disconnect(); if (inicio && performance.now() - inicio > 300) marcaVista(); vivas.forEach((a) => a.cancel()); };
   }, []);
   return (
     <svg ref={raiz} className="es-sim" viewBox={`0 0 ${E.W} ${E.H}`} aria-hidden="true">
