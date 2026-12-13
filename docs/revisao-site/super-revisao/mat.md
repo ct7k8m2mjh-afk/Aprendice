@@ -41,8 +41,9 @@ conteúdo. Crítico de tela por conteúdo.
 | M05.5 | 510 | 489 | 55 | 0 |
 | M06.1 | 328 | 324 | 40 | 0 |
 | M06.2 | 506 | 495 | 51 | 0 |
+| M06.3 | 725 | 706 | 76 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51), M06.3 (76). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -65,6 +66,7 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M05.5 | 55 (1 texto-base-d12) | 35 | 20 | 2ª tentativa: 15 de 19 passaram; as 4 restantes acertaram a letra e travaram em conta básica (somar frações, isolar a letra) ou no valor que o teste esconde: leigo-limite. Erro de conteúdo corrigido: pegadinha de Pbffcd60f (trocar a ordem da composição não muda o ponto médio). Alerta de gabarito do Aprendice posto em Pe3c7103d e P5ba993c0 (só gabarito preliminar) |
 | M06.1 | 40 | 34 | 6 | 2ª tentativa: 5 de 6 passaram; Pd6e06d7a (ITA) usa derivada, fora do ensino médio: leigo-limite. O professor novo tirou 4 origens inventadas nas erradas (Pc97d2e5a, faccb8b7, Pf4f0d440, P929fa4b4) |
 | M06.2 | 51 | 35 | 16 | todas passaram na 2ª tentativa (lote 1: 6 de 6; lote 2: 5 de 5; lote 3: 5 de 5). O professor novo achou a pegadinha errada de P8375d611 (levava à alternativa certa) e notas do quadro trocadas em Pecb6fc10 (corrigidas) |
+| M06.3 | 76 (5 texto-base-d12) | 54 | 22 | todas passaram na 2ª tentativa. O professor novo mandou refazer 19 questões, quase todas por erradas com "engano mais perto" que não chega ao valor da alternativa (voltaram ao teste direto) e por pegadinhas ligadas à letra errada (P466ce997). Para a coordenação: a pegadinha de P75749361 diz que a estimativa 0,515 leva à alternativa C, mas 0,515 fica mais perto da alternativa B (a certa); nenhum engano de sistema achado em python chega a outra letra. No arquivo do leigo, o "E" que abre frase antes de número sai mascarado como [?] (só no teste, o site está certo) |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -201,7 +203,7 @@ Matemática foi dividida em duas sessões, sem sobreposição:
 - Cada sessão faz commit e push logo depois de cada `aplica` (janela curta), com `git add` só dos arquivos-fonte, do seu registro e dos seus achados; `git pull --rebase` antes do push. Se o rebase der conflito, `git rebase --abort`, espera um minuto e tenta de novo; se continuar, anota no registro e para aquele lote.
 - No fim, a SR-1 junta o resumo das duas no `mat.md`.
 
-## CONTINUAR DE: M06.3 (6 lotes, 76 questões: professor, leigo e corretor rodando no fluxo). Aluno leigo em sonnet (coordenação, 03/12)
+## CONTINUAR DE: M06.4 e M06.5 (fluxo com professor, leigo e corretor rodando nos 6 lotes). Depois: crítico de tela do tema M06. Aluno leigo em sonnet (coordenação, 03/12)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
