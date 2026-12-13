@@ -48,7 +48,7 @@ export function estadoDaConta(c: Pick<Conta, 'fase' | 'sinc'>, online: boolean, 
   if (c.sinc === 'pendente') {
     return online
       ? { tipo: 'sem-resposta', icone: 'info', texto: 'A conta não respondeu. Nova tentativa em instantes; nada se perde.', aviso: true, acao: null }
-      : { tipo: 'sem-internet', icone: 'info', texto: 'Sem internet. O progresso fica neste navegador e vai para a sua conta quando a conexão voltar.', aviso: true, acao: null };
+      : { tipo: 'sem-internet', icone: 'info', texto: 'Sem internet. Seu progresso sobe quando a conexão voltar.', aviso: true, acao: null };
   }
   if (c.sinc === 'enviando' && enviandoDemorado) return { tipo: 'salvando', icone: 'repetir', texto: 'Salvando na sua conta…', aviso: false, acao: null };
   return { tipo: 'salvo', icone: 'check', texto: 'Progresso salvo na sua conta.', aviso: false, acao: null };
