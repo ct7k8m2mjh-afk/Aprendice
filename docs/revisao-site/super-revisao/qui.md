@@ -30,6 +30,7 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 | Q02.3 | 48 | 4 | 201 | 1/60/86 | — | 32 / 16 (P3600081b, Pcf042ed0, P39ee78db, P91e9d508 só na 3ª tentativa) |
 | Q02.4 | 111 | 10 | 375 | 22/112/209 | P3220cf43 discutível (dois professores marcaram D, oficial A); P994714e6 e Pdd800d60 confirmados com ressalva | 104 / 7 |
 | Q02.5 | 9 | 1 | 20 | 0/9/12 | — | 8 / 1 |
+| Q03.1 | 43 | 4 | 123 | 2/39/65 | P4642dd34 discutível | 38 / 4 (P4642dd34 sem acerto: o gabarito oficial só sai por eliminação; ver Gabaritos) |
 | Q03.2 | 39 | 4 | 102 | 0/31/67 | — | 28 / 11 |
 | Q08.1 | 93 | 8 | 287 | 4/75/162 | Pd7e4692a discutível (PUCPR 2024/1 q24, oficial A; item IV com justificativa imprecisa) | 80 / 13 |
 | Q08.2 | 43 | 4 | 92 | 3/16/61 | — | 36 / 6 (P1d1c718d sem acerto direto em 3 tentativas: leigo-limite; aceitou a passagem da razão de exponenciais para ln sem ver a álgebra) |
@@ -60,6 +61,7 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 - GABARITO DISCUTÍVEL Pd7e4692a (PUCPR 2024 Medicina 1 q24, Q08.1): oficial A (I e IV). A justificativa do item IV ("alta energia cinética do O₂ quando comparada à do fármaco") é imprecisa: na mesma temperatura a energia cinética média não depende da substância. Sem o IV só o I seria certo e não há "apenas I". Oficial mantido; a resolução explica. Para o dono decidir.
 
 ## Para a coordenação
+- P4642dd34 (Q03.1): o aluno leigo não chega à A de forma direta nem na 3ª tentativa, porque a afirmação V é falsa e a letra da banca a inclui (gabarito discutível). A resolução diz isso com honestidade; não há como corrigir sem mudar a letra. Para o dono decidir (anular?).
 - Pdcee2417 (Unitins 2026 q29, Q01.4): sem acerto do aluno leigo nem na prova sonnet: a B ("neodímio ferromagnético") só sai por eliminação, porque ao pé da letra é falsa (ver gabarito discutível). Depende da decisão do dono.
 - Leigo-limite Q01.3/Q01.4 (03/12): P52a73952, Pa708fdac, P68140e57, P8bd920c8, P362e29d5 — haiku sem acerto em 3 tentativas; a prova sonnet acertou só com a resolução. P68140e57: o leigo observou que o enunciado fala dos "elementos do quarto período" e a B só vale para os metais citados; os dois professores deram B sem suspeita.
 - Leigo-limite Q01.1 (03/12): Pb8759b05, P58ed58d1, Pc6b0849a, P7daaa818 e P03aa1d35 (esta depois do reteste); Q01.2: P4a70c180 — o haiku não acertou só com a resolução em 3 tentativas (pedia a origem histórica das datas, o que separa Bohr de Rutherford na figura, a ordem dos subníveis); a prova sonnet acertou as 4 só com a resolução.
