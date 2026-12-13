@@ -72,12 +72,18 @@ def banda_lapis(rgb, a, folga=2.0):
     return ((tt > t0 - sobra) & (tt < t1 + sobra)).astype(float) * (1 - sstep(ll, meia, meia + 2))
 
 
-def limpa(arr, fundo, tol=0.05, premultiplicado=True):
+def _disco(r):
+    yy, xx = np.mgrid[-r:r+1, -r:r+1]
+    return (xx*xx + yy*yy) <= r*r + 0.5
+
+
+def limpa(arr, fundo, tol=0.05, premultiplicado=True, suaviza=0.6):
     """Limpa um recorte RGBA feito sobre o fundo cinza liso do gerador.
 
     fundo = cor do fundo da imagem original, (r, g, b) de 0 a 1.
     premultiplicado: o recorte automático (rembg) guarda a cor já multiplicada pela transparência,
     o que escurece toda a borda; aqui a cor verdadeira é recuperada antes de qualquer outra coisa.
+    suaviza: desfoque (em px) da transparência no fim, para a borda não ficar serrilhada.
     """
     rgb, a = arr[..., :3].copy(), arr[..., 3].copy()
     fundo = np.asarray(fundo, float)
@@ -95,19 +101,38 @@ def limpa(arr, fundo, tol=0.05, premultiplicado=True):
     # candidatos a sobra do fundo cinza (vãos da cauda, entre as pinças, sob a barriga, fios na borda)
     cand = ndi.binary_dilation(eh_fundo & ~lapis & ~olhos, iterations=2, mask=fundo_largo & ~lapis & ~olhos)
     sombra = (C < 0.03) & (L > 0.35) & (L < fundoL - tol) & ~lapis & ~olhos & (a > 0.5)   # fundo na sombra, entre duas dobras
-    uniao = cand | sombra
+    # fio claro entre duas voltas da cauda: o fundo aparece numa linha de 1 a 2 px, já misturado com a pele
+    fio = (C < 0.09) & (L > 0.60) & ndi.binary_erosion(cheio, iterations=3) & ~lapis & ~olhos & (a > 0.02)
+    uniao = cand | sombra | fio
     corpo = (a > 0.5) & ~uniao
-    pele = corpo & (h > 91) & (h < 165) & (C > 0.05)
-    rot, n = ndi.label(uniao)
-    sobra = np.zeros_like(cand); fresta = np.zeros_like(cand)
+    pele = corpo & (((h > 91) & (h < 165) & (C > 0.05)) | ((L < 0.45) & ~lapis & ~olhos))   # pele, na luz e na sombra da dobra
+    # parte larga (vão de verdade) e parte fina (linha de 1 a 4 px): cada uma tem um destino
+    grosso = ndi.binary_dilation(ndi.binary_opening(uniao, structure=_disco(2)), iterations=1, mask=uniao)
+    sobra = grosso & cand
+    fresta = np.zeros_like(cand)
+    rot, n = ndi.label(uniao & ~grosso, structure=np.ones((3, 3)))
     for i, sl in enumerate(ndi.find_objects(rot)):
         sl = tuple(slice(max(q.start-3, 0), q.stop+3) for q in sl)
         comp = rot[sl] == i+1
-        anel = ndi.binary_dilation(comp, iterations=2) & ~comp
-        if pele[sl][anel].mean() > 0.85 and ndi.distance_transform_edt(comp).max() < 2.6:
-            fresta[sl] |= comp           # fresta fina entre duas dobras do corpo: fecha com a cor da pele ao lado
+        anel = ndi.binary_dilation(comp, iterations=2) & ~uniao[sl]
+        if anel.sum() == 0:
+            sobra[sl] |= comp & cand[sl]
+            continue
+        cercado = corpo[sl][anel].mean()             # quanto do entorno é personagem
+        de_pele = pele[sl][anel].mean()
+        so_fio = not (comp & (cand[sl] | sombra[sl])).any()
+        curto = max(q.stop - q.start for q in ndi.find_objects(comp.astype(int))[0]) < 6     # brilho de um grânulo, não um fio
+        na_dobra = L[sl][anel].mean() < 0.60        # um fio de fundo fica no escuro da dobra; brilho de conta ou de mancha, não
+        if de_pele > 0.85 and na_dobra and not (so_fio and curto):
+            fresta[sl] |= comp           # linha fina entre duas dobras do corpo: fecha com a cor da pele ao lado
+        elif cercado > 0.85 or so_fio:
+            pass                         # linha fina dentro de outra peça (anel de metal, garra): é da peça, fica como está
         else:
             sobra[sl] |= comp & cand[sl]
+    # os vizinhos do fio que ainda são pixel misto (pele + fundo) entram junto
+    dentro3 = ndi.binary_erosion(cheio, iterations=3)
+    for _ in range(2):
+        fresta |= ndi.binary_dilation(fresta) & (C < 0.10) & (L > 0.5) & dentro3 & ~lapis & ~olhos & ~sobra
     a[sobra] = 0
     # o que o recorte automático deixou translúcido e é do personagem: olhos, anel do lápis, miolo do corpo
     dentro = ndi.binary_erosion(cheio, iterations=2)
@@ -115,19 +140,71 @@ def limpa(arr, fundo, tol=0.05, premultiplicado=True):
     a[olhos] = 1
     a[ndi.binary_closing(lapis & (a > 0.2), iterations=5) & lapis] = 1
     a[fresta] = 1
+    # furos fechados: os pequenos (brilho do olho, entre garras) e os que ficam dentro do metal do lápis voltam
+    op = a > 0.5
+    furos = ndi.binary_fill_holes(op) & ~op
+    rot, n = ndi.label(furos)
+    metal = op & (C < 0.045)
+    tapado = np.zeros_like(cand)
+    for i, sl in enumerate(ndi.find_objects(rot)):
+        sl = tuple(slice(max(q.start-3, 0), q.stop+3) for q in sl)
+        comp = rot[sl] == i+1
+        anel = ndi.binary_dilation(comp, iterations=2) & op[sl]
+        no_metal = metal[sl][anel].mean() > 0.6
+        if comp.sum() <= 80 or (comp.sum() <= 1500 and no_metal):
+            a[sl][comp] = 1
+            if not no_metal:
+                tapado[sl] |= comp & (fundo_largo[sl] | (a0[sl] < 0.12))     # era fundo: pega a cor de quem está em volta
+            sobra[sl][comp] = False
+    # franja: pixel da borda com a cor exata do fundo, colado numa peça de outra cor, é fundo (ponta do lápis, grafite)
+    op = a > 0.5
+    miolo = ndi.binary_erosion(op, iterations=3)
+    dist, (my, mx) = ndi.distance_transform_edt(~miolo, return_indices=True)
+    cinza = (C < 0.035) & ((np.abs(L - fundoL) < 0.09) | (a0 < 0.06))
+    Lm, Cm = L[my, mx], C[my, mx]                           # a peça logo ali dentro
+    outra_cor = (dist <= 5) & ((Cm > 0.035) | (np.abs(Lm - fundoL) > 0.2))
+    a[~miolo & (a > 0) & cinza & outra_cor & ~olhos] = 0
+    # grafite (peça cinza-escura sobre fundo cinza): a transparência da borda sai da própria cor do pixel
+    neutro = ~miolo & (a > 0) & (a0 < 0.97) & (C < 0.035) & (dist <= 5) & (Cm < 0.035) & (Lm < fundoL - 0.25) & ~olhos
+    a[neutro] = np.minimum(a[neutro], np.clip((L[neutro] - fundoL)/(Lm[neutro] - fundoL), 0, 1))
+    rgb[neutro] = rgb[my[neutro], mx[neutro]]
+    # ciscos soltos, longe do personagem
+    rot, n = ndi.label(a > 0.05, structure=np.ones((3, 3)))
+    if n > 1:
+        tam = ndi.sum(a > 0.05, rot, range(1, n+1))
+        a[np.isin(rot, 1 + np.flatnonzero(tam < 60))] = 0
     a = np.clip((a - 0.03)/0.94, 0, 1)
     # cor: fresta e pixels promovidos que quase não tinham cor herdam a do vizinho sólido
-    solido = (a > 0.99) & (a0 > 0.5) & ~fresta
+    solido = (a > 0.99) & (a0 > 0.5) & ~fresta & ~tapado
     iy, ix = ndi.distance_transform_edt(~solido, return_distances=False, return_indices=True)
-    sem_cor = fresta | ((a > 0.99) & (a0 < 0.12))
+    sem_cor = fresta | tapado | ((a > 0.99) & (a0 < 0.12))
     rgb[sem_cor] = rgb[iy[sem_cor], ix[sem_cor]]
     # borda: tira o cinza do fundo que vem misturado no pixel (decontaminação) ...
-    semi = (a > 0.02) & (a < 0.98)
+    semi = (a > 0.02) & (a < 0.98) & ~neutro
     rgb[semi] = np.clip((rgb[semi] - (1 - a[semi])[:, None]*fundo)/a[semi][:, None], 0, 1)
     # ... e onde quase não há cobertura (e no lado de fora), vale a cor do pixel sólido mais próximo
     ralo = a < 0.35
     rgb[ralo] = rgb[iy[ralo], ix[ralo]]
+    if suaviza:
+        a = np.clip(ndi.gaussian_filter(a, suaviza), 0, 1)       # borda sem serrilhado, nos dois lados da linha
+        a[a < 0.012] = 0
     return np.dstack([rgb, a])
+
+
+def _casco(m):
+    """Preenche o casco convexo de uma máscara pequena (um olho): forma fechada, sem entalhes."""
+    from scipy.spatial import ConvexHull
+    from PIL import ImageDraw
+    ys, xs = np.nonzero(m)
+    if len(xs) < 12:
+        return m.astype(float)
+    try:
+        v = ConvexHull(np.stack([xs, ys], 1)).vertices
+    except Exception:
+        return m.astype(float)
+    im = Image.new('L', (m.shape[1], m.shape[0]), 0)
+    ImageDraw.Draw(im).polygon([(int(xs[k]), int(ys[k])) for k in v], fill=255, outline=255)
+    return (np.asarray(im) > 0).astype(float)
 
 
 class Bicho:
@@ -153,13 +230,21 @@ class Bicho:
             ar = comp.sum(); hh, ww = comp.shape
             if 0.0012*corpo.sum() < ar < 0.02*corpo.sum() and 0.5 < ww/hh < 2.2 and ar > 0.55*ww*hh:
                 man[sl][comp] = 1
-        self.manchas = borra(ndi.binary_dilation(man > 0, iterations=3).astype(float), 1.5)
-        self.w = borra(w * (1 - self.manchas), 0.7)
-        m = (self.w > 0.9) & (self.a > 0.9)
-        self.Lm, self.Cm, self.hm = np.median(self.L[m]), np.median(self.C[m]), np.median(self.h[m])
+        # a mancha vai só até a própria borda; em volta dela tudo é pele, mesmo onde o matiz engana
+        self.manchas = borra(ndi.binary_dilation(man > 0, iterations=1).astype(float), 1.0)
+        w = np.maximum(w, borra(ndi.binary_dilation(man > 0, iterations=7).astype(float), 1.5) * (self.a > 0.5))
+        self.manchas_larga = borra(ndi.binary_dilation(man > 0, iterations=5).astype(float), 1.5)   # mancha + a borda dela
+        # reflexo esverdeado no lápis (borda da borracha e do anel) não é pele
+        self.lapis = banda_lapis(self.rgb, self.a)
+        self.lapis_larga = banda_lapis(self.rgb, self.a, folga=8.0)
+        rot, n = ndi.label(w > 0.5)
+        if n:
+            tam = ndi.sum(w > 0.5, rot, range(1, n+1))
+            nolapis = ndi.mean(self.lapis, rot, range(1, n+1))
+            w = w * ~np.isin(rot, 1 + np.flatnonzero((tam < 0.004*corpo.sum()) & (nolapis > 0.6)))
         # olhos: não são pele, são redondos, têm pupila escura e íris âmbar
-        rot, _ = ndi.label((self.w < 0.5) & corpo)
-        o = np.zeros_like(self.w)
+        rot, _ = ndi.label((borra(w * (1 - self.manchas), 0.7) < 0.5) & corpo)
+        o = np.zeros_like(w)
         for i, sl in enumerate(ndi.find_objects(rot)):
             comp = rot[sl] == i+1
             ar = comp.sum(); hh, ww = comp.shape
@@ -171,30 +256,68 @@ class Bicho:
                 continue
             o[sl][comp] = 1
         self.olhos = borra(ndi.binary_dilation(o > 0, iterations=2).astype(float), 1.0)
-        # janela do olho: só íris, pupila e brilho, com borda suave (é o que continua visível na camuflagem)
-        nucleo = (self.olhos > 0.5) & (((self.h > 48) & (self.h < 92) & (self.C > 0.055)) | (self.L < 0.33) | (self.L > 0.93))
-        nucleo = ndi.binary_fill_holes(ndi.binary_opening(nucleo, iterations=1))
-        rot, n = ndi.label(nucleo)
-        if n:
-            tam = ndi.sum(nucleo, rot, range(1, n+1))
-            nucleo = np.isin(rot, 1 + np.flatnonzero(tam > 0.08*tam.max()))
-        self.janela = sstep(ndi.gaussian_filter(nucleo.astype(float), 1.3), 0.38, 0.78)
+        # janela do olho: íris, pupila e brilho, numa forma fechada por olho (é o que continua visível na camuflagem)
+        jan = np.zeros_like(w)
+        rot, n = ndi.label(o > 0)
+        for i, sl in enumerate(ndi.find_objects(rot)):
+            jan[sl] = np.maximum(jan[sl], _casco(rot[sl] == i+1))
+        self.janela = sstep(ndi.gaussian_filter(jan, 1.0), 0.30, 0.70)
+        # fora do lápis e dos olhos, o amarelado da barriga, do papo e dos dedos também é pele
+        if self.lapis.max() > 0:
+            solto = sstep(self.h, 76, 84) * (1 - sstep(self.h, 150, 165)) * sstep(self.C, 0.06, 0.08)
+            w = np.maximum(w, solto * (self.lapis_larga < 0.01) * (self.olhos < 0.05))
+        # grânulo amarelado ou ponto escuro (narina, sulco) cercado de pele por todos os lados: é pele
+        rot, n = ndi.label((w < 0.5) & corpo & (self.manchas < 0.5) & (self.olhos < 0.3))
+        for i, sl in enumerate(ndi.find_objects(rot)):
+            sl = tuple(slice(max(q.start-2, 0), q.stop+2) for q in sl)
+            comp = rot[sl] == i+1
+            anel = ndi.binary_dilation(comp, iterations=2) & ~comp
+            if comp.sum() < 80 and (w[sl][anel] > 0.5).mean() > 0.9:
+                w[sl][comp] = 1
+        self.w = borra(w * (1 - self.manchas), 0.7)
+        m = (self.w > 0.9) & (self.a > 0.9)
+        self.Lm, self.Cm, self.hm = np.median(self.L[m]), np.median(self.C[m]), np.median(self.h[m])
+        # garras: o que sobra no corpo sem ser pele, mancha, olho ou lápis, em tom de osso
+        resto = corpo & (self.w < 0.5) & (self.manchas < 0.5) & (self.olhos < 0.3) & (self.L > 0.45) & (self.C > 0.02)
+        fora = (self.lapis < 0.5) & (self.h > 60) & (self.h < 112)
+        perto = ndi.binary_dilation(self.w > 0.5, iterations=12)
+        sobre = (self.lapis >= 0.5) & perto & (self.h > 55) & (self.h < 112) & (self.C > 0.025) & (self.C < 0.085)   # garra por cima do lápis
+        g = resto & (fora | sobre)
+        rot, n = ndi.label(g)
+        if n:                                   # só vale o que encosta na pele
+            toca = ndi.maximum(ndi.binary_dilation(self.w > 0.5, iterations=2), rot, range(1, n+1))
+            g = np.isin(rot, 1 + np.flatnonzero(toca))
+        self.garras = borra(g.astype(float), 0.8)
+
+    def _pele(self, hexcor, relevo=1.0, L=None, C=None):
+        """A cor nova de cada pixel, como se tudo fosse pele: matiz e croma da cor dada, relevo da imagem."""
+        L = self.L if L is None else L
+        C = self.C if C is None else C
+        t = rgb2oklab(hex2rgb(hexcor)[None, :])[0]
+        Lt, Ct, ht = t[0], np.hypot(t[1], t[2]), np.arctan2(t[2], t[1])
+        L2 = np.clip(Lt + (L - self.Lm)*relevo, 0.05, 0.985)
+        C2 = C*(Ct/self.Cm) * (1 - 0.5*sstep(L2, 0.88, 0.98))
+        return oklab2rgb(np.stack([L2, C2*np.cos(ht), C2*np.sin(ht)], -1))
 
     def pinta(self, hexcor, relevo=1.0):
         """Pele na cor dada. relevo < 1 achata sombras e faixas (usado na camuflagem)."""
-        t = rgb2oklab(hex2rgb(hexcor)[None, :])[0]
-        Lt, Ct, ht = t[0], np.hypot(t[1], t[2]), np.arctan2(t[2], t[1])
-        L2 = np.clip(Lt + (self.L - self.Lm)*relevo, 0.05, 0.985)
-        C2 = self.C*(Ct/self.Cm) * (1 - 0.5*sstep(L2, 0.88, 0.98))
-        novo = oklab2rgb(np.stack([L2, C2*np.cos(ht), C2*np.sin(ht)], -1))
         w = self.w[..., None]
-        return np.dstack([self.rgb*(1-w) + novo*w, self.a])     # manchas, olhos, garras e lápis: os mesmos pixels
+        return np.dstack([self.rgb*(1-w) + self._pele(hexcor, relevo)*w, self.a])     # manchas, olhos, garras e lápis: os mesmos pixels
 
     def creme(self):
         """As três manchas em creme (sem o reflexo verde da pele). Feito uma vez, na imagem-base."""
         hb = np.radians(88.0)
         c = oklab2rgb(np.stack([np.clip(self.L+0.015, 0, 0.985), self.C*0.72*np.cos(hb), self.C*0.72*np.sin(hb)], -1))
         m = self.manchas[..., None]
+        return np.dstack([self.rgb*(1-m) + c*m, self.a])
+
+    def osso(self):
+        """Garras em tom de osso: a base delas vinha tingida do verde da pele e destoava nas outras cores.
+        Feito uma vez, na imagem-base."""
+        hb = np.radians(78.0)
+        C2 = np.minimum(self.C, 0.055)
+        c = oklab2rgb(np.stack([self.L, C2*np.cos(hb), C2*np.sin(hb)], -1))
+        m = self.garras[..., None]
         return np.dstack([self.rgb*(1-m) + c*m, self.a])
 
     def estado(self, clareia=0.0, matiz=0.0, relevo=1.0, croma=1.0):
@@ -224,13 +347,30 @@ class Bicho:
         return np.dstack([self.rgb*(1-w) + novo*w, self.a])
 
     def camufla(self, fundo, relevo=0.4, fica=None):
-        """Corpo quase some na cor do fundo (manchas e garras somem junto); a janela dos olhos fica;
-        `fica` = máscara (0..1) do que mais não some (o lápis)."""
-        out = self.pinta(fundo, relevo=relevo)
-        fica = np.zeros_like(self.w) if fica is None else fica
-        nao = ((1 - self.w) * (1 - self.janela) * (1 - fica) * 0.85)[..., None]
-        out[..., :3] = out[..., :3]*(1-nao) + hex2rgb(fundo)*nao
-        return out
+        """Corpo quase some na cor do fundo; manchas e garras somem junto; os olhos ficam inteiros;
+        `fica` = máscara (0..1) do que mais não some (por padrão, o lápis)."""
+        # mancha: recebe a pele que teria ali (as faixas em volta continuam por dentro dela, com o grão da própria mancha)
+        m = self.manchas_larga
+        fora = (self.w > 0.5) & (m < 0.05)
+        Lviz = ndi.gaussian_filter(np.where(fora, self.L, 0.0), 9) / np.maximum(ndi.gaussian_filter(fora.astype(float), 9), 1e-3)
+        Lfalso = Lviz + (self.L - ndi.gaussian_filter(self.L, 3))
+        pele = self._pele(fundo, relevo)*(1 - m[..., None]) + self._pele(fundo, relevo, L=Lfalso, C=np.full_like(self.L, self.Cm))*m[..., None]
+        w = np.clip(self.w*(1 - m) + m*(self.a > 0.5), 0, 1)[..., None]
+        corpo = pele*w + hex2rgb(fundo)*(1 - w)                    # o que não é pele nem mancha vira a cor lisa: garras, borda
+        base = self.rgb
+        if fica is None:
+            # garra por cima do lápis: some e deixa ver o lápis (cor do lápis ao lado, na mesma linha)
+            g = ndi.binary_dilation(self.garras > 0.5, iterations=4, mask=(self.C < 0.108) & (self.lapis >= 0.5) & (self.w < 0.5))
+            g = ndi.binary_dilation(g, iterations=9, mask=(self.lapis >= 0.5) & (self.w < 0.5))      # leva junto a sombra da garra no lápis
+            fonte = (self.lapis >= 0.5) & (self.C > 0.1) & (self.a > 0.9) & ~ndi.binary_dilation(g | (self.w > 0.05), iterations=4)
+            if g.any() and fonte.any():
+                iy, ix = ndi.distance_transform_edt(~fonte, sampling=(1000, 1), return_distances=False, return_indices=True)
+                gs = borra(g.astype(float), 1.5)[..., None]
+                base = self.rgb*(1 - gs) + self.rgb[iy, ix]*gs
+            fora_do_lapis = self.garras * (self.lapis < 0.5)
+            fica = self.lapis_larga * (1 - self.w) * (1 - fora_do_lapis)
+        p = np.clip(np.maximum(self.janela, fica), 0, 1)[..., None]
+        return np.dstack([corpo*(1 - p) + base*p, self.a])
 
 
 def webp(arr, caminho):
@@ -243,9 +383,8 @@ def refaz_heroi():
     for k, hx in CORES.items():
         webp(b.pinta(hx), os.path.join(IMG, f'heroi-{k}.webp'))
     webp(b.pinta('#6B93F6'), os.path.join(IMG, 'heroi-matesc.webp'))            # Matemática no tema escuro
-    lapis = banda_lapis(b.rgb, b.a) * (1 - b.w)                                 # o lápis inteiro fica
-    webp(b.camufla('#F3D9E5', 0.24, lapis), os.path.join(IMG, 'heroi-camu-qui.webp'))      # sobre o fundo #FFEEF5
-    webp(b.camufla('#25355F', 0.28, lapis), os.path.join(IMG, 'heroi-camu-matesc.webp'))   # sobre o fundo #1D2C51
+    webp(b.camufla('#F3D9E5', 0.24), os.path.join(IMG, 'heroi-camu-qui.webp'))      # sobre o fundo #FFEEF5
+    webp(b.camufla('#25355F', 0.28), os.path.join(IMG, 'heroi-camu-matesc.webp'))   # sobre o fundo #1D2C51
     webp(np.dstack([b.rgb, b.a*b.janela]), os.path.join(IMG, 'heroi-olhos.webp'))
     # a pele também fala (mesma imagem, só a camada da pele)
     webp(b.estado(clareia=0.035, matiz=-7, croma=1.04), os.path.join(IMG, 'heroi-contente.webp'))
