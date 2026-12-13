@@ -6,7 +6,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 const raiz = '/home/user/Aprendice/app/conteudo-fonte';
 const ids = new Set(fs.readFileSync('/home/user/Aprendice/docs/revisao-site/super-revisao/mat-achados.jsonl', 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l).id; } catch { return null; } }));
-const arqs = fs.readdirSync(raiz + '/provas').flatMap((p) => fs.readdirSync(raiz + '/provas/' + p).filter((f) => /^resolucoes(-mat)?\.json$/.test(f)).map((f) => path.join(raiz, 'provas', p, f)));
+const arqs = fs.readdirSync(raiz + '/provas').filter((p) => fs.statSync(raiz + '/provas/' + p).isDirectory()).flatMap((p) => fs.readdirSync(raiz + '/provas/' + p).filter((f) => /^resolucoes(-mat)?\.json$/.test(f)).map((f) => path.join(raiz, 'provas', p, f)));
 arqs.push(raiz + '/correcoes-res/mat.json');
 const out: any[] = []; let cont = 0;
 for (const f of arqs) {
