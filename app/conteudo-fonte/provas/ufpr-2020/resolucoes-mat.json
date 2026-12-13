@@ -834,11 +834,11 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "No octógono regular com centro na origem, todos os vértices estão à mesma distância do centro (o raio), e de um vértice ao vizinho o ângulo central é 360° ÷ 8 = 45°. Na figura, B é o vizinho de A no sentido anti-horário. Então B é A girado 45° em torno da origem.",
+    "texto": "No octógono regular com centro na origem, todos os vértices estão à mesma distância do centro (o raio), e de um vértice ao vizinho o ângulo central é 360°/8 = 45°. Na figura, B é o vizinho de A no sentido anti-horário. Então B é A girado 45° em torno da origem.",
     "formulas": [
      "raio: r = √(x² + y²)",
      "ângulo central: 360°/8 = 45°",
-     "sen(α + 45°) = sen α · cos 45° + cos α · sen 45°"
+     "sen(α + 45°) = sen α × cos 45° + cos α × sen 45°"
     ],
     "simbolos": [
      [
@@ -862,19 +862,19 @@
     {
      "faz": "Escreva seno e cosseno do ângulo de A",
      "conta": "cos α = 8/10 = 0,8 | sen α = 6/10 = 0,6",
-     "porque": "A = (r cos α, r sen α), com r = 10.",
+     "porque": "Um ponto a distância r da origem, cujo segmento até a origem faz ângulo α com o eixo x, tem coordenadas (r cos α, r sen α): é a definição de cosseno e seno no círculo. Com r = 10: 8 = 10 cos α e 6 = 10 sen α.",
      "tipo": "calcular"
     },
     {
      "faz": "Gire 45° até B",
-     "conta": "y_B = 10 · sen(α + 45°) = 10 · (sen α · cos 45° + cos α · sen 45°)",
-     "porque": "Pela figura, B é o vértice seguinte no sentido anti-horário; o ângulo central do octógono é 45°.",
+     "conta": "y_B = 10 × sen(α + 45°) = 10 × (sen α × cos 45° + cos α × sen 45°)",
+     "porque": "Pela figura, B é o vértice seguinte no sentido anti-horário, e o ângulo central do octógono é 360°/8 = 45°: o ângulo de B é α + 45°. O seno da soma se abre pela fórmula sen(a + b) = sen a × cos b + cos a × sen b.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a ordenada",
-     "conta": "10 · (0,6 + 0,8) · √2/2 → 10 · 1,4 · √2/2 → 7√2",
-     "porque": "cos 45° = sen 45° = √2/2, então os dois termos se juntam.",
+     "conta": "10 × (0,6 + 0,8) × √2/2 → 10 × 1,4 × √2/2 → 7√2",
+     "porque": "cos 45° = sen 45° = √2/2, então os dois termos se juntam: 10 × (0,6 + 0,8) = 14 e 14 × √2/2 = 7√2.",
      "tipo": "calcular"
     },
     {
@@ -885,14 +885,14 @@
     }
    ],
    "resposta": "Alternativa D — 7√2",
-   "checagem": "A abscissa de B é 10 · (0,8 − 0,6) · √2/2 = √2 ≈ 1,41, positiva e pequena: B fica logo à direita do eixo y, como na figura. E (√2)² + (7√2)² = 2 + 98 = 100 = 10²: B está no círculo de raio 10.",
+   "checagem": "A abscissa de B é 10 × (0,8 − 0,6) × √2/2 = √2 ≈ 1,41, positiva e pequena: B fica logo à direita do eixo y, como na figura. E (√2)² + (7√2)² = 2 + 98 = 100 = 10²: B está no círculo de raio 10.",
    "erradas": {
     "A": "A sai de pôr B sobre o eixo y: aí a ordenada seria o próprio raio, 10. Mas B está um pouco à direita do eixo (x = √2).",
     "B": "B não confere: nenhum vértice pode ter ordenada maior que o raio, 10.",
     "C": "C não confere: 2 + 6√2 ≈ 10,49, maior que o raio 10.",
-    "E": "E sai de girar 60° em vez de 45°: 8 · sen 60° + 6 · cos 60° = 4√3 + 3. O ângulo de 60° é o do hexágono, não o do octógono."
+    "E": "E sai de girar 60° em vez de 45°: 8 × sen 60° + 6 × cos 60° = 4√3 + 3. O ângulo de 60° é o do hexágono, não o do octógono."
    },
-   "armadilha": "O ângulo entre vértices vizinhos é 360°/8 = 45°; quem usa 60° (hexágono) ou supõe B no eixo y erra.",
+   "armadilha": "O ângulo entre vértices vizinhos é 360°/8 = 45°. Quem usa 60° (o do hexágono) chega a 3 + 4√3, a alternativa E; quem põe B sobre o eixo y chega ao raio, 10, a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A ordenada do vértice B, vizinho de A no octógono regular.",
@@ -903,29 +903,25 @@
   "caminhos": [
    {
     "nome": "rotação por matriz",
-    "ideia": "B = A girado 45°: y_B = x_A · sen 45° + y_A · cos 45° = (8 + 6) · √2/2 = 7√2."
+    "ideia": "B = A girado 45°: y_B = x_A × sen 45° + y_A × cos 45° = (8 + 6) × √2/2 = 7√2."
    }
   ],
   "quadro": [
    {
-    "linha": "r = √(8² + 6²) = √100 = 10",
+    "linha": "r = √(8² + 6²) → √(64 + 36) → √100 → 10",
     "nota": "distância de A ao centro"
    },
    {
-    "linha": "cos α = 8/10 | sen α = 6/10",
+    "linha": "cos α = 8/10 = 0,8 | sen α = 6/10 = 0,6",
     "nota": "ângulo de A"
    },
    {
-    "linha": "y_B = 10 · (sen α · cos 45° + cos α · sen 45°)",
+    "linha": "y_B = 10 × sen(α + 45°) = 10 × (sen α × cos 45° + cos α × sen 45°)",
     "nota": "gira 45°"
    },
    {
-    "linha": "10 · (6/10 + 8/10) · √2/2",
+    "linha": "10 × (0,6 + 0,8) × √2/2 → 10 × 1,4 × √2/2 → 7√2",
     "nota": "cos 45° = sen 45° = √2/2"
-   },
-   {
-    "linha": "10 · 14/10 · √2/2 = 7√2",
-    "nota": "o 10 se cancela"
    }
   ],
   "visual": null,
@@ -943,6 +939,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-pend-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
