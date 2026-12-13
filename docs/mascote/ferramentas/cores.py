@@ -329,7 +329,7 @@ class Bicho:
         self.janela = sstep(ndi.gaussian_filter(jan, 1.0), 0.30, 0.70)
         # na camuflagem a borda da janela fica à vista (o olho de um lado, a pálpebra na cor do fundo do outro):
         # ali o contorno é alisado, para não sair em degraus
-        self.janela_lisa = sstep(ndi.gaussian_filter((ndi.gaussian_filter(jan, 2.0) > 0.55).astype(float), 1.0), 0.25, 0.75)
+        self.janela_lisa = sstep(ndi.gaussian_filter((ndi.gaussian_filter(jan, 2.0) > 0.55).astype(float), 1.3), 0.15, 0.85)
         # fora do lápis e dos olhos, o amarelado da barriga, do papo e dos dedos também é pele
         if self.lapis.max() > 0:
             solto = sstep(self.h, 76, 84) * (1 - sstep(self.h, 150, 165)) * sstep(self.C, 0.06, 0.08)
