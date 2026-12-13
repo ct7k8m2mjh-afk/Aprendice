@@ -254,7 +254,7 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
   const nomeSub = useMemo(() => new Map(mc.conteudo.modulos.flatMap((x) => x.subs.map((c) => [c.id, c.nome] as const))), [mc]);
   const vazio = er.emRevisao === 0;
   const faltam = er.proxima !== null ? diasEntre(Date.now(), er.proxima) : 0;
-  const classe = 'grande-item er' + (er.primeira ? ' er-cheio' : ' er-calmo') + (vazio ? ' er-vazio' : '');
+  const classe = 'grande-item er-bloco' + (er.primeira ? ' er-cheio' : ' er-calmo') + (vazio ? ' er-vazio' : '');
   const miolo = (
     <>
       <span className="er-cab">
@@ -264,7 +264,7 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
             : <span className="er-hoje em-dia"><b>Em dia</b><span>A próxima volta {faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}</span></span>}
       </span>
       {vazio ? (
-        <span className="er-passos" aria-hidden>
+        <span className="er-passos">
           <span><i>1</i>Você erra uma questão</span>
           <span><i>2</i>Ela volta na data certa</span>
           <span><i>3</i>Com {SAIDA} acertos em dias diferentes, sai</span>
