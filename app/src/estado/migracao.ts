@@ -10,6 +10,7 @@ import { estadoMateriaVazio, estadoVazio } from './tipos';
 import { RETIRADAS, type RetiradaBruta } from '../dados/questoesRetiradas';
 import { ehFiltro, ehRegiao } from '../logica/regiao';
 import { mesclaGeral, normalizaGeral } from '../logica/revisaoGeral';
+import { mesclaLivro } from '../logica/revisaoLivro';
 
 export const CHAVES_PROTOTIPO: Record<string, MateriaId> = {
   'saocamilo.bio.v1': 'bio', 'saocamilo.qui.v1': 'qui', 'saocamilo.mat.v1': 'mat', 'saocamilo.por.v1': 'por',
@@ -71,7 +72,10 @@ export function mesclaRevs(a: Record<string, RevisaoConteudo> = {}, b: Record<st
 export function mesclaMateria(a: EstadoMateria, b: Partial<EstadoMateria>): EstadoMateria {
   const sessoes = [...a.sessoes, ...(b.sessoes || [])];
   const vis = new Set<number>();
+  // revisão em livro (campo opcional): por parada fica a mudança mais recente; quem não tem o campo continua sem ele
+  const livro = a.livro || b.livro ? mesclaLivro(a.livro, b.livro) : undefined;
   return {
+    ...(livro ? { livro } : {}),
     revs: mesclaRevs(a.revs, obj<Record<string, RevisaoConteudo>>(b.revs) || {}),
     // revisão geral (v8): por tópico fica a mudança mais recente; arquivo antigo sem o campo não apaga nada
     geral: mesclaGeral(a.geral, b.geral),
