@@ -78,3 +78,10 @@ Mesmo formato de entrada de `para-design.md`. Entrada nova sempre no fim, hora d
 - Tela: geral
 - Descrição: O Aaron decidiu, nesta sessão, que por enquanto nada se faz para celular nem tablet: propostas, protótipos, conferências e revisões só no computador (1440 e 1280 px, claro e escuro), para poupar tempo e tokens. Ele pediu que a regra valha também para o Claude do Josué. Na Coordenação de design e nos 5 designers ela já vale desde 11/12. Pedido ao Josué: confirmar e, se sim, pôr no CLAUDE.md (princípio 9 hoje pede 390 e 768 px). O que já existe de celular no site não muda; nada é apagado.
 - Estado: aberto
+
+### 2026-12-13 13:45 (Brasília) — Pedido do Aaron: contagem simples dos lotes nas sessões de correção
+- Gravidade: baixa
+- Tela: super revisão (mensagens das sessões)
+- Descrição: O Aaron não conseguia entender a contagem dos lotes nas mensagens das sessões de correção. Foi posto em `docs/revisao-site/super-revisao/PROTOCOLO.md` um formato único: matéria inteira (X de Y questões, %), onde está agora ("Porcentagem (M06.3), lote 2 de 6"), uma linha por lote (estavam certas, corrigidas, com problema) e o que falta, sem códigos internos. As 4 sessões que estavam rodando (SR-1, SR-5, revisão Matemática 2, revisão Química 2) foram avisadas. Só muda a forma de contar nas mensagens; nada no trabalho nem no site. Pedido ao Josué: confirmar.
+- Estado: aberto
+
