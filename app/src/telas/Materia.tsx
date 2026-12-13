@@ -1,5 +1,5 @@
 import { useRegiao } from '../ui/FiltroRegiao';
-import { filtraRegiao, filtraTema, questoesTreinoGeral } from '../logica/regiao';
+import { filtraTema, questoesTreinoGeral } from '../logica/regiao';
 import { Link, useParams } from 'react-router-dom';
 import { useEffect, useLayoutEffect, useMemo, type CSSProperties, type ReactNode } from 'react';
 import { urlCapa, useMateria, type MateriaCarregada } from '../dados/conteudo';
@@ -18,7 +18,6 @@ import type { MateriaId } from '../dados/tipos';
 import { previasFlash } from '../logica/previasFlash';
 import { comFracoes } from '../ui/Fracao';
 import type { EstadoMateria } from '../estado/tipos';
-import { useIndiceRevisao } from '../dados/revisao';
 import { composicaoRodada, descreveTreino } from '../logica/rodadaTreino';
 import { AtalhosGeral } from './RevisaoGeral';
 
@@ -176,32 +175,18 @@ export function Materia() {
   const s = useMateriaEstado(m);
   const e = useEstado();
   const rg = useRegiao();
-  // revisão essencial (comando 33): atalho quando algum tema da matéria já tem
-  const indRev = useIndiceRevisao(info?.ativa ? m : null);
-  const temEssencial = !!indRev && Object.values(indRev.temas).some((t) => t.essencial);
   useTitulo(info?.nome || 'Matéria');
   if (!info) return <div className="conteudo vazio"><h3>Matéria não encontrada</h3><Link to="/materias" className="btn sec">Ver matérias</Link></div>;
   if (!info.ativa) return <EmPreparacao m={m} />;
   if (!mc) return <div className="conteudo"><Carregando /></div>;
 
   const r = resumoMateria(mc, s, Date.now(), agendaDe(e));
-  // "Continuar de onde parei" leva à próxima questão não respondida do conteúdo da última resposta (a mesma regra do
-  // Início e da tela do conteúdo; antes reabria a última já respondida; revisão 02/12)
-  const ultQ = (() => {
-    const u = s.ult ? mc.porId.get(s.ult) : null;
-    if (!u) return null;
-    const todasSub = mc.porSub.get(u.sub) || [];
-    const f = filtraRegiao(todasSub, rg.conj).l;
-    const escada = f.some((x) => x.id === u.id) ? f : todasSub;
-    return escada.find((x) => !s.q[x.id]?.tent.length) || u;
-  })();
   const nFlash = mc.conteudo.flash.length + mc.conteudo.flashImg.length;
   const temTreino = temTreinoGeral(mc, rg.conj);
 
   const vazia = mc.banco.length === 0;
   const acertoPct = r.feitas ? Math.round((r.acertos / r.feitas) * 100) : 0;
 
-  void temEssencial; void ultQ; // usados só pela barra antiga (proposta)
   return (
     <div className={`conteudo m-${m}`}>
       <CapaMateria m={m} nome={info.nome}>
@@ -254,7 +239,7 @@ export function Materia() {
                 <span className="grande-num">{r.vencidas ? plural(r.vencidas, 'volta hoje', 'voltam hoje') : 'Em dia'}</span>
               </span>
             </span>
-            <span className="grande-palco grande-palco-erros" aria-hidden><IconeDupla tipo="erros" modelo="2" m={m} /></span>
+            <span className="grande-palco" aria-hidden><DesenhoAtalho tipo="erros" /></span>
           </Link>
         </nav>
       </div>
@@ -265,7 +250,7 @@ export function Materia() {
 
 function PreviasFlash({ mc }: { mc: MateriaCarregada }) {
   const previas = useMemo(() => previasFlash(mc.conteudo.flash, mc.conteudo.modulos), [mc]);
-  if (!previas.length) return <span className="grande-palco grande-palco-erros" aria-hidden><IconeDupla tipo="flash" modelo="2" m={mc.conteudo.id} /></span>;
+  if (!previas.length) return <span className="grande-palco fp-vazio" aria-hidden><DesenhoAtalho tipo="flash" /></span>;
   return (
     <span className="grande-palco fp-palco" aria-hidden>
       {previas.map((x, i) => (
@@ -279,39 +264,24 @@ function PreviasFlash({ mc }: { mc: MateriaCarregada }) {
   );
 }
 
-/** Ícone dos dois atalhos da matéria, em três modelos (proposta de 12/12/2026):
- *  1 = objeto 3D no círculo claro, como os ícones de tema; 2 = desenho chapado na cor da matéria; 3 = ícone cheio num disco da cor. */
-function IconeDupla({ tipo, modelo, m }: { tipo: 'flash' | 'erros'; modelo: string; m: MateriaId }) {
-  if (modelo === '1') {
-    return <span className="ic3d ic-tema dupla-3d" aria-hidden><img src={`./proposta/${tipo}-${m}.webp`} width={88} height={88} alt="" /></span>;
-  }
-  if (modelo === '2') {
-    return tipo === 'flash' ? (
-      <svg className="dupla-des" viewBox="0 0 72 72" aria-hidden>
-        <rect x="14" y="10" width="40" height="50" rx="7" transform="rotate(-12 34 35)" fill="var(--p)" opacity=".28" />
-        <rect x="18" y="11" width="40" height="50" rx="7" transform="rotate(-3 38 36)" fill="var(--p)" opacity=".55" />
-        <rect x="22" y="13" width="40" height="50" rx="7" transform="rotate(7 42 38)" fill="var(--folha)" stroke="var(--p)" strokeWidth="2.5" />
-        <g transform="rotate(7 42 38)" stroke="var(--p)" strokeWidth="3" strokeLinecap="round">
-          <path d="M30 27h24" /><path d="M30 36h17" opacity=".55" /><path d="M30 45h21" opacity=".55" />
-        </g>
-      </svg>
-    ) : (
-      <svg className="dupla-des" viewBox="0 0 72 72" aria-hidden>
-        <rect x="10" y="12" width="40" height="50" rx="7" transform="rotate(-6 30 37)" fill="var(--folha)" stroke="var(--p)" strokeWidth="2.5" />
-        <g transform="rotate(-6 30 37)" stroke="var(--p)" strokeWidth="4" strokeLinecap="round"><path d="M22 29l16 16" /><path d="M38 29L22 45" /></g>
-        <circle cx="50" cy="48" r="15" fill="var(--p)" />
-        <path d="M43 48.5l5 5 9.5-10.5" fill="none" stroke="var(--p-ink)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  }
+/** Desenhos chapados na cor da matéria: pilha de cartões (Flashcards, quando não há prévia) e erro que vira acerto (Revise seus erros). */
+function DesenhoAtalho({ tipo }: { tipo: 'flash' | 'erros' }) {
   return tipo === 'flash' ? (
-    <span className="dupla-disco" aria-hidden>
-      <svg viewBox="0 0 24 24"><path d="M8 2.5h10.5a3 3 0 0 1 3 3V17a1 1 0 0 1-2 0V5.5a1 1 0 0 0-1-1H8a1 1 0 0 1 0-2z" /><rect x="2.5" y="6" width="14.5" height="15.5" rx="3" /></svg>
-    </span>
+    <svg className="grande-des" viewBox="0 0 72 72" aria-hidden>
+      <rect x="14" y="10" width="40" height="50" rx="7" transform="rotate(-12 34 35)" fill="var(--p)" stroke="none" opacity=".28" />
+      <rect x="18" y="11" width="40" height="50" rx="7" transform="rotate(-3 38 36)" fill="var(--p)" stroke="none" opacity=".55" />
+      <rect x="22" y="13" width="40" height="50" rx="7" transform="rotate(7 42 38)" fill="var(--folha)" stroke="var(--p)" strokeWidth="2.5" />
+      <g transform="rotate(7 42 38)" stroke="var(--p)" strokeWidth="3" strokeLinecap="round">
+        <path d="M30 27h24" /><path d="M30 36h17" opacity=".55" /><path d="M30 45h21" opacity=".55" />
+      </g>
+    </svg>
   ) : (
-    <span className="dupla-disco" aria-hidden>
-      <svg viewBox="0 0 24 24" className="traco"><path d="M4 12a8 8 0 0 1 13.6-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.6 5.7L4 15.5M4 20v-4.5h4.5" /></svg>
-    </span>
+    <svg className="grande-des" viewBox="0 0 72 72" aria-hidden>
+      <rect x="10" y="12" width="40" height="50" rx="7" transform="rotate(-6 30 37)" fill="var(--folha)" stroke="var(--p)" strokeWidth="2.5" />
+      <g transform="rotate(-6 30 37)" stroke="var(--p)" strokeWidth="4" strokeLinecap="round"><path d="M22 29l16 16" /><path d="M38 29L22 45" /></g>
+      <circle cx="50" cy="48" r="15" fill="var(--p)" />
+      <path d="M43 48.5l5 5 9.5-10.5" fill="none" stroke="var(--p-ink)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 
