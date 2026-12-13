@@ -34,44 +34,43 @@
    "passos": [
     {
      "faz": "Tire o logaritmo da condição",
-     "conta": "4·log[−K·(t + 1)·(t − 19)] ≤ 10 → log[...] ≤ 10/4 = 2,5 → −K·(t + 1)·(t − 19) ≤ 10^2,5",
+     "conta": "4 × log[−K × (t + 1) × (t − 19)] ≤ 10 → log[−K × (t + 1) × (t − 19)] ≤ 10/4 = 2,5 → −K × (t + 1) × (t − 19) ≤ 10^2,5",
      "porque": "O 4 que multiplica passa dividindo; depois, log A ≤ 2,5 significa A ≤ 10^2,5, porque o log de base 10 é crescente.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o pior instante do uso",
-     "conta": "f(t) = (t + 1)·(19 − t) | raízes −1 e 19 → vértice t = (−1 + 19)/2 = 9",
-     "porque": "f é uma parábola voltada para baixo; o máximo fica no meio das raízes, e t = 9 está dentro das 10 horas de uso.",
+     "conta": "−(t − 19) = 19 − t | f(t) = (t + 1) × (19 − t) | raízes: t = −1 e t = 19 | vértice: t = (−1 + 19)/2 = 9",
+     "porque": "O sinal de menos entra no último fator: −K × (t + 1) × (t − 19) = K × (t + 1) × (19 − t). Como K > 0 é fixo e o log cresce, a pressão é maior quando f(t) é maior. f é uma parábola voltada para baixo (o termo em t² é −t²); o máximo fica no meio das raízes, e t = 9 está dentro das 10 horas de uso.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o valor máximo",
-     "conta": "f(9) = (9 + 1)·(19 − 9) → 10 · 10 = 100",
+     "conta": "f(9) = (9 + 1) × (19 − 9) = 10 × 10 = 100",
      "porque": "Se a condição vale no instante de maior pressão, vale em todos os outros.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole K",
-     "conta": "K · 100 ≤ 10^2,5 → K ≤ (10^2,5)/(10^2) → K ≤ 10^0,5",
+     "conta": "K × 100 ≤ 10^2,5 → K ≤ (10^2,5)/(10^2) → K ≤ 10^0,5",
      "porque": "O 100 que multiplica passa dividindo; na divisão de potências de mesma base, subtraem-se os expoentes: 2,5 − 2 = 0,5.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "maior K = 10^0,5 → alternativa A",
-     "porque": "O maior valor permitido é o próprio limite da desigualdade.",
+     "porque": "O maior valor permitido é o próprio limite da desigualdade: K = 10^0,5, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — K = 10^0,5",
    "checagem": "Com K = 10^0,5, no instante t = 9: P = 4·log(10^0,5 · 100) = 4·log(10^2,5) = 4 · 2,5 = 10 atm, exatamente o limite; em qualquer outro instante a pressão é menor.",
    "erradas": {
-    "B": "Quem marca B esquece o 4 que multiplica o log. Faz log(100K) ≤ 10, então 100K ≤ 10^10 e K ≤ 10^8. O certo é 4·log(100K) ≤ 10, ou seja, log(100K) ≤ 2,5.",
-    "C": "C sai de testar só o meio do período, t = 5: (5 + 1)·(19 − 5) = 84, logo K = (10^2,5)/84. Mas em t = 9 o produto vale 100 e a pressão passa de 10 atm.",
-    "D": "D sai de testar só o fim do período, t = 10: (10 + 1)·(19 − 10) = 99, logo K = (10^2,5)/99. O máximo não é no fim: em t = 9 o produto vale 100 e a pressão passa de 10 atm.",
-    "E": "Quem marca E lê 10^2,5 como 10 · 2,5 = 25, em vez de elevar 10 a 2,5 (≈ 316). Daí K ≤ 25/100 = 25 × 10^−2. O certo é K ≤ (10^2,5)/100 = 10^0,5 ≈ 3,16."
+    "B": "Esquece o 4 que multiplica o log: faz log(100K) ≤ 10, então 100K ≤ 10^10 e K ≤ 10^8. O certo é 4 × log(100K) ≤ 10, ou seja, log(100K) ≤ 2,5.",
+    "C": "Quem testa só o meio do período, t = 5, faz (5 + 1) × (19 − 5) = 84 e chega a K = (10^2,5)/84. Mas em t = 9 o produto vale 100, e com esse K a pressão passa de 10 atm.",
+    "D": "Quem testa só o fim do período, t = 10, faz (10 + 1) × (19 − 10) = 99 e chega a K = (10^2,5)/99. O máximo não é no fim: em t = 9 o produto vale 100, e com esse K a pressão passa de 10 atm.",
+    "E": "Lê 10^2,5 como 10 × 2,5 = 25, em vez de elevar 10 a 2,5 (≈ 316). Daí K ≤ 25/100 = 25 × 10⁻². O certo é K ≤ (10^2,5)/100 = 10^0,5 ≈ 3,16."
    },
-   "armadilha": "O pior instante não é o fim das 10 horas nem o meio delas, e sim o vértice da parábola, t = 9.",
+   "armadilha": "Testar só o fim das 10 horas, t = 10, dá o produto (10 + 1) × (19 − 10) = 99 e K = (10^2,5)/99, alternativa D. O pior instante é o vértice da parábola, t = 9, onde o produto vale 100.",
    "alerta": "",
    "essencial": {
     "pede": "O maior K que mantém a pressão até 10 atm durante 10 horas seguidas de uso.",
@@ -87,23 +86,19 @@
   ],
   "quadro": [
    {
-    "linha": "4·log[K·(t + 1)·(19 − t)] ≤ 10",
-    "nota": "recomendação do fabricante"
-   },
-   {
-    "linha": "K·(t + 1)·(19 − t) ≤ 10^2,5",
+    "linha": "−K × (t + 1) × (t − 19) ≤ 10^2,5",
     "nota": "o 4 passa dividindo e o log sai"
    },
    {
     "linha": "t = (−1 + 19)/2 = 9",
-    "nota": "vértice: meio das raízes"
+    "nota": "meio das raízes"
    },
    {
-    "linha": "(9 + 1)·(19 − 9) = 100",
-    "nota": "maior valor do produto em 0 a 10 h"
+    "linha": "f(9) = (9 + 1) × (19 − 9) = 10 × 10 = 100",
+    "nota": "maior valor de f nas 10 h"
    },
    {
-    "linha": "K ≤ (10^2,5)/(10^2) = 10^0,5",
+    "linha": "K ≤ 10^0,5",
     "nota": "o 100 passa dividindo"
    }
   ],
@@ -117,7 +112,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbc4e0fd0": {
   "n": "162",

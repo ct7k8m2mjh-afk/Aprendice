@@ -235,10 +235,10 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Na meia-vida, e^(−k · 6) = 1/2, então k = ln 2 ÷ 6. Já 12,5% é 1/8 = (1/2)³: três meias-vidas, sem precisar de log nenhum.",
+    "texto": "Na meia-vida, e^(−k × 6) = 1/2, então k = ln 2/6. Já 12,5% é 1/8 = (1/2)³: três meias-vidas, sem precisar de log nenhum.",
     "formulas": [
-     "C(t) = C₀ · e^(−kt)",
-     "k = ln 2 ÷ t₁/₂",
+     "C(t) = C₀ × e^(−kt)",
+     "k = ln 2/t₁/₂",
      "12,5% = 1/8 = (1/2)³"
     ],
     "simbolos": [
@@ -264,14 +264,14 @@
    "passos": [
     {
      "faz": "Iguale a meia-vida",
-     "conta": "e^(−6k) = 1/2 → 6k = ln 2",
-     "porque": "Em t = 6 h a concentração é a metade; aplicando ln, −6k = −ln 2.",
+     "conta": "C₀ × e^(−6k) = C₀/2 → e^(−6k) = 1/2 → −6k = ln (1/2) = −ln 2 → 6k = ln 2",
+     "porque": "Meia-vida (6 h) é o tempo para a concentração cair à metade: C(6) = C₀/2, e o C₀ cancela. Aplique ln dos dois lados: ln é o logaritmo na base e (o número de Euler, e ≈ 2,72), ln (eˣ) = x e ln (1/2) = −ln 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule k",
      "conta": "6k = 0,69 → k = 0,69/6 = 0,115 h⁻¹",
-     "porque": "O 6 que multiplica vai dividindo.",
+     "porque": "ln 2 ≈ 0,69 vem do enunciado; o 6 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
     {
@@ -288,20 +288,20 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "k ≈ 0,115 h⁻¹ e t_f = 18 h → alternativa A",
-     "porque": "Os dois valores aparecem juntos só na A.",
+     "conta": "",
+     "porque": "k ≈ 0,115 h⁻¹ e t_f = 18 h aparecem juntos só na alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — k ≈ 0,115 h⁻¹ e t_f = 18 h",
-   "checagem": "Pela fórmula: t_f = ln 8 ÷ k = 3 × 0,69 ÷ 0,115 = 2,07 ÷ 0,115 = 18 h. Fecha.",
+   "checagem": "Pela fórmula: t_f = ln 8/k = 3 × 0,69/0,115 = 2,07/0,115 = 18 h. Fecha.",
    "erradas": {
-    "B": "k ≈ 0,230 e 12 h sai de usar 3 horas como meia-vida (0,69/3 = 0,23) ou de contar só 2 meias-vidas (25%, não 12,5%).",
-    "C": "k certo, mas 24 h são 4 meias-vidas: sobrariam 6,25%, não 12,5%.",
-    "D": "k ≈ 0,057 sai de dividir ln 2 por 12 em vez de 6; com esse k, 18 h não dariam 12,5%."
+    "B": "0,230 é o dobro do k certo (0,69/3 em vez de 0,69/6), e 12 h são só 2 meias-vidas de 6 h, que deixam (1/2)² = 25%, não 12,5%. O certo é k = 0,69/6 = 0,115 e 3 × 6 = 18 h.",
+    "C": "k está certo, mas conta 4 meias-vidas porque lista quatro valores (100%, 50%, 25%, 12,5%): entre eles há só 3 passagens de metade, 3 × 6 = 18 h. Em 24 h sobrariam 6,25%.",
+    "D": "0,057 sai de dividir ln 2 por 12 em vez de 6: 0,69/12 ≈ 0,057. A meia-vida é de 6 horas, então k = 0,69/6 = 0,115; o tempo de 18 h está certo, mas o k não."
    },
-   "armadilha": "Contar errado as meias-vidas: 12,5% é 1/8, três metades, e não quatro.",
-   "alerta": "",
+   "armadilha": "Contar os quatro valores 100%, 50%, 25% e 12,5% como quatro meias-vidas leva a 24 h, a alternativa C: são só três metades, 3 × 6 = 18 h.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial.",
    "essencial": {
     "pede": "A taxa k e o tempo até 12,5% da concentração inicial.",
     "chave": "k = ln 2/6 ≈ 0,115 h⁻¹; 12,5% = (1/2)³, logo t_f = 18 h.",
@@ -320,24 +320,20 @@
     "nota": "meia-vida"
    },
    {
-    "linha": "6k = 0,69",
+    "linha": "6k = ln 2",
+    "nota": "ln dos dois lados"
+   },
+   {
+    "linha": "k = 0,69/6 = 0,115 h⁻¹",
     "nota": "ln 2 ≈ 0,69"
    },
    {
-    "linha": "k = 0,69/6",
-    "nota": "o 6 vai dividindo"
-   },
-   {
-    "linha": "k = 0,115",
-    "nota": "h⁻¹"
-   },
-   {
-    "linha": "12,5% = (1/2)³",
+    "linha": "12,5% = 1/8 = (1/2)³",
     "nota": "três metades"
    },
    {
-    "linha": "t_f = 3 × 6 = 18",
-    "nota": "horas"
+    "linha": "t_f = 3 × 6 = 18 h",
+    "nota": "três meias-vidas"
    }
   ],
   "visual": null,
@@ -358,7 +354,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P535d7645": {
   "n": "42",

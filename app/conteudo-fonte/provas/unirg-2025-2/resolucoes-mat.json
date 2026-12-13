@@ -29,20 +29,20 @@
    "passos": [
     {
      "faz": "Monte a inequação",
-     "conta": "200 · 3ⁿ > 51 200 → 3ⁿ > 51200/200 = 256",
-     "porque": "O 200 que multiplica vai dividindo.",
+     "conta": "200 × 3ⁿ > 51 200 → 3ⁿ > 51 200/200 → 3ⁿ > 256",
+     "porque": "Triplicar a cada hora é multiplicar por 3 a cada hora: depois de n horas há 200 × 3ⁿ vírus. O 200 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique log",
-     "conta": "n × 0,48 > 8 × 0,3 = 2,4",
-     "porque": "256 = 2⁸, então log 256 = 8 log 2.",
+     "conta": "3ⁿ > 2⁸ → n × log 3 > 8 × log 2 → n × 0,48 > 8 × 0,3 → n × 0,48 > 2,4",
+     "porque": "256 = 2⁸. Aplique log dos dois lados: log é o logaritmo na base 10 (log x é o expoente que se põe no 10 para dar x). Log de potência: log aⁿ = n × log a, e é isso que tira o n do expoente. O log cresce junto com o número, então o sentido de > se mantém. Depois entram os valores dados, log 3 ≈ 0,48 e log 2 ≈ 0,3.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole n",
      "conta": "n > 2,4/0,48 = 5",
-     "porque": "O 0,48 que multiplica vai dividindo.",
+     "porque": "O 0,48 que multiplica vai dividindo. Com os logs aproximados, a conta para exatamente em 5; o passo seguinte decide se a 5.ª hora já passa.",
      "tipo": "calcular"
     },
     {
@@ -53,8 +53,8 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "n = 6 → alternativa B",
-     "porque": "Primeira hora cheia em que passa de 51 200.",
+     "conta": "",
+     "porque": "A primeira hora cheia em que passa de 51 200 é n = 6: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -62,10 +62,10 @@
    "checagem": "Liste: 200, 600, 1800, 5400, 16 200, 48 600 (5 h), 145 800 (6 h). A primeira acima de 51 200 é a da 6.ª hora. Fecha.",
    "erradas": {
     "A": "5 sai de ler n > 5 como n = 5; na 5.ª hora há 200 × 243 = 48 600 vírus, menos que 51 200.",
-    "C": "7 não confere: já na 6.ª hora há 145 800 vírus, acima de 51 200.",
+    "C": "7 sai de contar o instante inicial como a 1.ª hora: na lista 200, 600, 1800, 5400, 16 200, 48 600, 145 800, o valor 145 800 é o 7.º e vira \"7.ª hora\". Mas 200 é a contagem inicial (hora 0), e 145 800 = 200 × 3⁶ é a da 6.ª hora.",
     "D": "8 sai de confundir 256 = 2⁸ com 3⁸; o expoente 8 é da base 2, não da base 3."
    },
-   "armadilha": "Parar em n = 5 porque a conta com logs deu exatamente 5: precisa ultrapassar, e 3⁵ = 243 < 256.",
+   "armadilha": "Parar em n = 5, a alternativa A, porque a conta com logs deu exatamente 5: é preciso ultrapassar, e 3⁵ = 243 < 256.",
    "alerta": "Com os logaritmos aproximados dados, a conta dá n > 5 exatamente; a fronteira se decide pela conta exata 3⁵ = 243 < 256, e a resposta é 6.",
    "essencial": {
     "pede": "A primeira hora em que passa de 51 200 vírus.",
@@ -81,32 +81,28 @@
   ],
   "quadro": [
    {
-    "linha": "200 · 3ⁿ > 51 200",
+    "linha": "200 × 3ⁿ > 51 200",
     "nota": "condição"
    },
    {
-    "linha": "3ⁿ > 51200/200",
-    "nota": "o 200 vai dividindo"
-   },
-   {
     "linha": "3ⁿ > 256",
-    "nota": "256 = 2⁸"
+    "nota": "o 200 vai dividindo"
    },
    {
     "linha": "n × 0,48 > 2,4",
     "nota": "log dos dois lados"
    },
    {
-    "linha": "n > 2,4/0,48",
+    "linha": "n > 2,4/0,48 = 5",
     "nota": "o 0,48 vai dividindo"
    },
    {
-    "linha": "n > 5",
-    "nota": "3⁵ = 243 não passa"
+    "linha": "3⁵ = 243 < 256",
+    "nota": "a 5.ª hora não passa"
    },
    {
-    "linha": "n = 6",
-    "nota": "6.ª hora"
+    "linha": "3⁶ = 729 > 256",
+    "nota": "a 6.ª hora passa"
    }
   ],
   "visual": null,
@@ -119,7 +115,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P39992ddd": {
   "n": "38",

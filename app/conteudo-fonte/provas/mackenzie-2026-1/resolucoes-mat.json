@@ -252,38 +252,38 @@
    "passos": [
     {
      "faz": "Monte a condição-limite",
-     "conta": "(1/2)^(t/30) = 10⁻³",
-     "porque": "Fração restante igual a 0,1%.",
+     "conta": "0,1% = 0,1/100 = 1/1000 = 10⁻³ | (1/2)^(t/30) = 10⁻³",
+     "porque": "A cada 30 anos (meia-vida: tempo para a quantidade cair pela metade) a massa cai pela metade; em t anos passam t/30 meias-vidas e sobra a fração (1/2)^(t/30). O limite é 0,1% da quantidade inicial; a massa de 19,26 g não entra.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique o logaritmo",
-     "conta": "−(t/30) × 0,3 = −3 → (t/30) × 0,3 = 3",
-     "porque": "log de (1/2) é −log 2 = −0,3.",
+     "conta": "log (1/2)^(t/30) = log 10⁻³ → (t/30) × log (1/2) = −3 → (t/30) × (−0,3) = −3 → (t/30) × 0,3 = 3",
+     "porque": "Aplique log dos dois lados: log é o logaritmo na base 10 (log x é o expoente que se põe no 10 para dar x, então log 10⁻³ = −3). Log de potência: log aⁿ = n × log a. E log (1/2) = −log 2 = −0,3. Trocando os sinais dos dois lados, fica (t/30) × 0,3 = 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole t",
      "conta": "t/30 = 10 → t = 300 anos",
-     "porque": "Dez meias-vidas.",
+     "porque": "O 0,3 que multiplica vai dividindo (3/0,3 = 10) e o 30 que divide vai multiplicando: dez meias-vidas.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "300 anos → alternativa D",
-     "porque": "É o tempo mínimo, com log 2 = 0,3.",
+     "conta": "",
+     "porque": "300 anos é o tempo mínimo, com log 2 = 0,3: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 300 anos.",
    "checagem": "Dez meias-vidas dividem a massa por 2¹⁰ = 1024, pouco mais que 1000: a fração fica um pouco abaixo de 0,1%. Com nove (270 anos), seria 1/512 ≈ 0,2%, ainda acima do limite.",
    "erradas": {
-    "A": "Quem marca A lê 0,1% como 0,1. Tirando log de (1/2)^(t/30) = 0,1, vem (t/30) × 0,3 = 1 e t = 100. Mas 0,1% = 0,1/100 = 0,001, e a conta certa é (t/30) × 0,3 = 3.",
-    "B": "Quem marca B usa 1% (0,01) no lugar de 0,1%. Tirando log, (t/30) × 0,3 = 2 dá t = 200. Mas 0,1% = 0,001, então o lado direito da conta é 3, não 2.",
-    "C": "225 anos não confere: são 7,5 meias-vidas, e sobra cerca de 0,6% da massa, acima de 0,1%.",
+    "A": "Lê 0,1% como 0,1. Tirando log de (1/2)^(t/30) = 0,1, vem (t/30) × 0,3 = 1 e t = 100. Mas 0,1% = 0,1/100 = 0,001, e a conta certa é (t/30) × 0,3 = 3.",
+    "B": "Usa 1% (0,01) no lugar de 0,1%. Tirando log, (t/30) × 0,3 = 2 dá t = 200. Mas 0,1% = 0,001, então o lado direito da conta é 3, não 2.",
+    "C": "225 anos não sai da conta com log 2 = 0,3: são 7,5 meias-vidas, e ainda sobra (1/2)^7,5 ≈ 0,55% da massa, acima de 0,1%.",
     "E": "325 anos satisfaz o critério, mas não é o tempo mínimo: aos 300 anos a fração já chegou a 0,1%."
    },
-   "armadilha": "Usar os 19,26 g na conta: o critério é percentual e vale para qualquer massa inicial.",
+   "armadilha": "Ler 0,1% como 0,1: aí (t/30) × 0,3 = 1 e t = 100 anos, a alternativa A. Mas 0,1% = 0,1/100 = 10⁻³.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo mínimo para o material ser considerado inofensivo.",
@@ -299,24 +299,20 @@
   ],
   "quadro": [
    {
+    "linha": "0,1% = 0,1/100 = 1/1000 = 10⁻³",
+    "nota": "limite"
+   },
+   {
     "linha": "(1/2)^(t/30) = 10⁻³",
     "nota": "condição-limite"
    },
    {
-    "linha": "−(t/30) × 0,3 = −3",
-    "nota": "aplica log"
-   },
-   {
     "linha": "(t/30) × 0,3 = 3",
-    "nota": "troca os sinais"
-   },
-   {
-    "linha": "t/30 = 10",
-    "nota": "divide por 0,3"
+    "nota": "log dos dois lados"
    },
    {
     "linha": "t = 300 anos",
-    "nota": "multiplica por 30"
+    "nota": "dez meias-vidas"
    }
   ],
   "visual": null,
@@ -329,7 +325,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc465161d": {
   "n": "34",

@@ -545,7 +545,7 @@
     },
     {
      "faz": "Resolva para t",
-     "conta": "5t − 4 = 32 → 5t = 32 + 4 = 36 → t = 36/5 = 7,2 h",
+     "conta": "5t = 32 + 4 = 36 → t = 36/5 = 7,2",
      "porque": "O 4 troca de lado e de sinal; o 5 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
@@ -557,8 +557,8 @@
     },
     {
      "faz": "Junte e ligue à alternativa",
-     "conta": "7,2 h = 7 h 12 min → alternativa D",
-     "porque": "7 horas inteiras mais 12 minutos.",
+     "conta": "7,2 h = 7 h 12 min",
+     "porque": "7 horas inteiras mais 12 minutos. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -566,11 +566,11 @@
    "checagem": "Substitua: 5 × 7,2 − 4 = 32, e log₂ 32 = 5, porque 2⁵ = 32. Em minutos, 7 h 12 min = 432 min = 7,2 × 60. Fecha.",
    "erradas": {
     "A": "12 minutos sai de ficar só com a parte decimal: 0,2 h = 12 min, esquecendo as 7 horas.",
-    "B": "2 horas e 48 minutos não confere: 2,8 h dá 5 × 2,8 − 4 = 10, e log₂ 10 ≈ 3,32, não 5.",
-    "C": "5 horas e 48 minutos não confere: 5,8 h dá 5 × 5,8 − 4 = 25, e log₂ 25 ≈ 4,64, não 5.",
-    "E": "9 horas e 12 minutos não confere: 9,2 h dá 5 × 9,2 − 4 = 42, e log₂ 42 ≈ 5,39, não 5."
+    "B": "2 horas e 48 minutos vem de multiplicar a base pelo expoente: 5t − 4 = 2 × 5 = 10, daí 5t = 14 e t = 2,8 h = 2 h 48 min (0,8 × 60 = 48). Mas o logaritmo 5 é expoente: 5t − 4 = 2⁵ = 32.",
+    "C": "5 horas e 48 minutos vem de trocar a base com o expoente: 5t − 4 = 5² = 25, daí 5t = 29 e t = 5,8 h = 5 h 48 min. Mas a base do log é 2 e o expoente é 5: 5t − 4 = 2⁵ = 32.",
+    "E": "9 horas e 12 minutos não confere: 9,2 h dá 5 × 9,2 − 4 = 42, e 2⁵ = 32, não 42."
    },
-   "armadilha": "Ler 7,2 h como 7 h 20 min: a parte decimal da hora se multiplica por 60.",
+   "armadilha": "Multiplicar a base pelo expoente, 5t − 4 = 2 × 5 = 10, e chegar a t = 2,8 h = 2 h 48 min, a alternativa B. O logaritmo 5 é o expoente: 5t − 4 = 2⁵ = 32 e t = 7,2 h.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo médio em horas e minutos.",
@@ -586,32 +586,24 @@
   ],
   "quadro": [
    {
-    "linha": "log₂ (5t − 4) = 5",
-    "nota": "equação dada"
-   },
-   {
-    "linha": "5t − 4 = 32",
+    "linha": "5t − 4 = 2⁵ = 32",
     "nota": "definição: 2⁵ = 32"
    },
    {
-    "linha": "5t = 32 + 4",
+    "linha": "5t = 32 + 4 = 36",
     "nota": "o 4 troca de lado e de sinal"
-   },
-   {
-    "linha": "5t = 36",
-    "nota": "soma"
    },
    {
     "linha": "t = 36/5 = 7,2",
     "nota": "o 5 vai dividindo"
    },
    {
-    "linha": "0,2 × 60 = 12",
+    "linha": "0,2 h × 60 = 12 min",
     "nota": "parte decimal em minutos"
    },
    {
-    "linha": "t = 7 h 12 min",
-    "nota": "alternativa D"
+    "linha": "7,2 h = 7 h 12 min",
+    "nota": "horas e minutos"
    }
   ],
   "visual": null,
@@ -624,7 +616,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P163897e7": {
   "n": "14",
@@ -1330,8 +1325,8 @@
    "antes": {
     "texto": "Primeiro ache a meta: 80 % de 800 ha estão degradados. A banca trata a área reflorestada como uma quantidade que, a cada ano, fica 30 % maior que no ano anterior: começa em 20 ha no 1º ano e é multiplicada por 1,3 a cada ano. A conta pede quando ela chega à área degradada inteira, e o tempo fica no expoente.",
     "formulas": [
-     "área no ano t = 20 · 1,3^(t − 1)",
-     "log (aⁿ) = n · log a"
+     "área no ano t = 20 × 1,3^(t − 1)",
+     "log (aⁿ) = n × log a"
     ],
     "simbolos": [
      [
@@ -1358,65 +1353,69 @@
     },
     {
      "faz": "Monte a condição",
-     "conta": "20 · 1,3^(t − 1) = 640 → 1,3^(t − 1) = 640/20 = 32",
-     "porque": "No 1º ano são 20 ha; cada ano seguinte multiplica por 1,3. O 20 passa dividindo.",
+     "conta": "20 × 1,3^(t − 1) = 640 → 1,3^(t − 1) = 640/20 = 32",
+     "porque": "Aumentar 30 % é multiplicar por 1 + 30/100 = 1,3. No ano 1 a área reflorestada é 20 ha; no ano t ela já foi multiplicada por 1,3 (t − 1) vezes: 1,3^(t − 1), 1,3 elevado a t − 1. Na leitura da banca, essa é a área total já reflorestada, e ela tem de chegar aos 640 ha. O 20 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique log e isole o expoente",
-     "conta": "(t − 1) · log 1,3 = log 32 → (t − 1) · 0,114 = 1,505 → t − 1 = 1,505/0,114 ≈ 13,2",
-     "porque": "O logaritmo traz o expoente para a frente; o 0,114 passa dividindo.",
+     "conta": "log (1,3^(t − 1)) = log 32 → (t − 1) × log 1,3 = log 32 → (t − 1) × 0,114 = 1,505 → t − 1 = 1,505/0,114 ≈ 13,2",
+     "porque": "O t está no expoente. O logaritmo decimal (log) de um número é o expoente a que se eleva 10 para obtê-lo; tirando o log dos dois lados, a propriedade log (aⁿ) = n × log a traz o expoente para a frente. log 1,3 = 0,114 e log 32 = 1,505 vêm do enunciado; o 0,114 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Some o primeiro ano",
-     "conta": "t ≈ 13,2 + 1 = 14,2 anos → alternativa C",
-     "porque": "O expoente conta os anos depois do 1º; o próprio 1º ano entra somando 1.",
+     "conta": "t ≈ 13,2 + 1 = 14,2 anos",
+     "porque": "O expoente t − 1 conta os anos depois do 1º; o próprio 1º ano entra somando 1. São 14,2 anos: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — aproximadamente 14,2 anos.",
    "checagem": "Volte com o resultado: 1,3^13,2 ≈ 31,9, e 20 × 31,9 ≈ 639 ha, praticamente os 640 ha. Ordem de grandeza: 1,3 dobra a cada 2,6 anos, mais ou menos; 32 = 2⁵ são cerca de 13 anos de crescimento.",
    "erradas": {
-    "A": "8,4 anos não confere: 20 · 1,3^7,4 ≈ 139 ha, longe dos 640 ha.",
-    "B": "12,5 anos não confere: 20 · 1,3^11,5 ≈ 409 ha, ainda abaixo dos 640 ha.",
-    "D": "16,3 anos não confere: 20 · 1,3^15,3 ≈ 1108 ha, mais que a fazenda inteira.",
-    "E": "20,4 anos não confere: 20 · 1,3^19,4 ≈ 3247 ha, quatro vezes a fazenda."
+    "A": "Nenhuma leitura dos dados chega a 8,4. O engano mais perto é somar as parcelas de cada ano (20 + 26 + 33,8 + …): a soma chega a 640 ha em 9 anos. Na leitura da banca, a área total reflorestada é que cresce 30 % ao ano: 20 × 1,3^(t − 1) = 640 dá 14,2 anos.",
+    "B": "Nenhuma conta dos dados dá 12,5. O engano mais perto é parar no expoente: 1,505/0,114 ≈ 13,2 é t − 1, os anos depois do 1º; somando o 1º ano, t ≈ 14,2. Em 12,5 anos a área seria só 20 × 1,3^11,5 ≈ 409 ha.",
+    "D": "Nenhuma conta dos dados dá 16,3. O engano mais perto é usar a fazenda inteira como meta: 800/20 = 40, e 1,3^(t − 1) = 40 dá t ≈ 15,1. Só os 80 % degradados contam: 640/20 = 32 e t ≈ 14,2.",
+    "E": "Nenhuma leitura dos dados chega a 20,4: nem a meta errada de 800 ha passa de 15,1 anos. Em 20,4 anos a área seria 20 × 1,3^19,4 ≈ 3247 ha, quatro vezes a fazenda; a conta certa dá t ≈ 14,2."
    },
-   "armadilha": "Esquecer de somar o 1º ano: o expoente dá 13,2, mas a contagem começa com 20 ha já no ano 1.",
-   "alerta": "Leitura da banca: o gabarito retificado (C) trata a área reflorestada acumulada como 20 · 1,3^(t − 1). Se cada ano reflorestasse uma parcela 30 % maior que a do ano anterior e as parcelas fossem somadas, 20 · (1,3ᵗ − 1)/0,3 = 640 daria t ≈ 9 anos, valor que não está nas alternativas; por isso vale a leitura da banca.",
+   "armadilha": "Parar no expoente: 1,505/0,114 ≈ 13,2 é t − 1, os anos depois do 1º. Quem esquece de somar o 1º ano fica abaixo de 14,2 e vai para a alternativa B (12,5 anos); somando 1, t ≈ 14,2.",
+   "alerta": "Leitura da banca: o gabarito retificado (C) trata a área reflorestada acumulada como 20 × 1,3^(t − 1). Se cada ano reflorestasse uma parcela 30 % maior que a do ano anterior e as parcelas fossem somadas, 20 × (1,3ᵗ − 1)/0,3 = 640 daria t ≈ 9 anos, valor que não está nas alternativas; por isso vale a leitura da banca.",
    "essencial": {
     "pede": "Em quantos anos a área reflorestada, crescendo 30 % ao ano a partir de 20 ha, chega à área degradada.",
-    "chave": "20 · 1,3^(t − 1) = 640 dá 1,3^(t − 1) = 32; com os logs, t − 1 ≈ 13,2 e t ≈ 14,2.",
+    "chave": "20 × 1,3^(t − 1) = 640 dá 1,3^(t − 1) = 32; com os logs, t − 1 ≈ 13,2 e t ≈ 14,2.",
     "cuidado": "A meta é 640 ha (80 % de 800), e o 1º ano entra somando 1 ao expoente."
    }
   },
   "caminhos": [
    {
     "nome": "dobras",
-    "ideia": "1,3 dobra a cada ≈ 2,64 anos (log 2 ÷ log 1,3); 32 = 2⁵ são ≈ 13,2 anos depois do 1º, ano 14,2."
+    "ideia": "1,3 dobra a cada ≈ 2,64 anos (log 2/log 1,3); 32 = 2⁵ são ≈ 13,2 anos depois do 1º, ano 14,2."
    }
   ],
   "quadro": [
    {
-    "linha": "0,8 × 800 = 640",
+    "linha": "0,8 × 800 = 640 ha",
     "nota": "área degradada (ha)"
    },
    {
-    "linha": "20 · 1,3^(t − 1) = 640",
+    "linha": "20 × 1,3^(t − 1) = 640",
     "nota": "área reflorestada no ano t"
    },
    {
-    "linha": "1,3^(t − 1) = 32",
+    "linha": "1,3^(t − 1) = 640/20 = 32",
     "nota": "o 20 passa dividindo"
    },
    {
-    "linha": "(t − 1) · 0,114 = 1,505",
+    "linha": "(t − 1) × 0,114 = 1,505",
     "nota": "logaritmo dos dois lados"
    },
    {
-    "linha": "t − 1 ≈ 13,2 → t ≈ 14,2",
-    "nota": "isola t"
+    "linha": "t − 1 = 1,505/0,114 ≈ 13,2",
+    "nota": "isola t − 1"
+   },
+   {
+    "linha": "t ≈ 13,2 + 1 = 14,2 anos",
+    "nota": "soma o 1º ano"
    }
   ],
   "visual": {
@@ -1434,7 +1433,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P775547ce": {
   "n": "10",

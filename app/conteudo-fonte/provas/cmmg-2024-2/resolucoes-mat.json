@@ -364,20 +364,20 @@
    "passos": [
     {
      "faz": "Ache k com t = 0",
-     "conta": "k · 10^(3 − 0) = 100 → k · 1000 = 100 → k = 100/1000 = 0,1",
-     "porque": "Com t = 0, o termo at some, e sobra 10³ = 1000. O 1000 passa dividindo.",
+     "conta": "k × 10^(3 − 0) = 100 → k × 1000 = 100 → k = 100/1000 = 0,1",
+     "porque": "Na figura, Q(t) = k × 10^(3 − at), e a tabela dá Q(0) = 100 e Q(1) = 89. Com t = 0, o termo at some e sobra 10³ = 1000; o 1000 que multiplica k passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a com t = 1",
-     "conta": "0,1 · 10^(3 − a) = 89 → 10^(2 − a) = 89 → 2 − a = log 89 = 1,95 → a = 0,05",
-     "porque": "Multiplicar por 0,1 é tirar 1 do expoente. Aplicando log, o expoente fica igual a log 89.",
+     "conta": "0,1 × 10^(3 − a) = 89 → 10^(2 − a) = 89 → 2 − a = log 89 = 1,95 → a = 0,05",
+     "porque": "Como 0,1 = 10⁻¹, 10⁻¹ × 10^(3 − a) = 10^(2 − a) (na multiplicação de potências de mesma base, os expoentes se somam). log 89 é o expoente a que se eleva o 10 para dar 89: 10ⁿ = 89 quer dizer n = log 89 = 1,95, dado na figura. Daí a = 2 − 1,95.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale Q(t) a 50",
-     "conta": "0,1 · 10^(3 − 0,05t) = 50 → 10^(2 − 0,05t) = 50 → 2 − 0,05t = log 50 = 1,70",
-     "porque": "Mesmo movimento: o 0,1 vira −1 no expoente e o log iguala o expoente ao log 50.",
+     "conta": "0,1 × 10^(3 − 0,05t) = 50 → 10^(2 − 0,05t) = 50 → 2 − 0,05t = log 50 = 1,70",
+     "porque": "Mesmo movimento: o 0,1 tira 1 do expoente, e o log iguala o expoente a log 50 = 1,70, também dado na figura.",
      "tipo": "calcular"
     },
     {
@@ -388,19 +388,19 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "t = 6 h → alternativa B",
-     "porque": "A pergunta é quantas horas após a aplicação a quantidade chega a 50%.",
+     "conta": "",
+     "porque": "A quantidade chega a 50% 6 horas após a aplicação: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 6h",
    "checagem": "Cada hora multiplica a quantidade por 10^(−0,05) ≈ 0,89, o mesmo fator de 100% para 89%. Seis horas dão 0,89⁶ ≈ 0,497, quase exatamente a metade.",
    "erradas": {
-    "A": "5h não confere: log Q(5) = 2 − 0,05 · 5 = 1,75, maior que log 50 = 1,70; ainda há cerca de 56%.",
-    "C": "7h não confere: log Q(7) = 2 − 0,05 · 7 = 1,65, menor que 1,70; a quantidade já caiu para cerca de 45%.",
-    "D": "8h não confere: log Q(8) = 2 − 0,05 · 8 = 1,60, cerca de 40%, abaixo dos 50% pedidos."
+    "A": "5h sai de tratar a queda como reta: 11 pontos por hora, 100 − 11t = 50, t = 50/11 ≈ 4,5 h, perto de 5 h. Mas o modelo é exponencial: com t = 5, log Q = 2 − 0,05 × 5 = 1,75, maior que log 50 = 1,70; ainda há cerca de 56%.",
+    "C": "7h não confere: com t = 7, log Q = 2 − 0,05 × 7 = 1,65, menor que log 50 = 1,70, e a quantidade já caiu para cerca de 45%.",
+    "D": "8h não confere: com t = 8, log Q = 2 − 0,05 × 8 = 1,60, cerca de 40%, abaixo dos 50% pedidos."
    },
-   "armadilha": "O k vale 0,1, não 100: o 100% em t = 0 já inclui o fator 10³ do modelo.",
+   "armadilha": "Achar que a queda é sempre de 11 pontos por hora: 100 − 11t = 50 dá t = 50/11 ≈ 4,5 h, perto de 5 h, alternativa A. No modelo exponencial cada hora tira 11% do que sobrou (fator 0,89), a queda fica mais lenta, e a conta dá 6 h.",
    "alerta": "",
    "essencial": {
     "pede": "Quanto tempo após a aplicação a quantidade cai para 50%.",
@@ -416,15 +416,15 @@
   ],
   "quadro": [
    {
-    "linha": "k · 1000 = 100 → k = 0,1",
+    "linha": "k = 100/1000 = 0,1",
     "nota": "ponto t = 0"
    },
    {
-    "linha": "10^(2 − a) = 89 → a = 2 − 1,95 = 0,05",
+    "linha": "a = 0,05",
     "nota": "ponto t = 1, com log 89"
    },
    {
-    "linha": "10^(2 − 0,05t) = 50 → 2 − 0,05t = 1,70",
+    "linha": "2 − 0,05t = log 50 = 1,70",
     "nota": "Q = 50, com log 50"
    },
    {
@@ -447,7 +447,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb1cb802c": {
   "n": "56",

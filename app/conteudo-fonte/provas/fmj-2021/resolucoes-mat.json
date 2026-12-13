@@ -130,38 +130,38 @@
    "passos": [
     {
      "faz": "Teste x = 0",
-     "conta": "f(0) = 4 + log₂ 1 = 4 | g(0) = 28/7 = 4",
-     "porque": "No gráfico, um cruzamento está sobre o eixo y, em x = 0.",
+     "conta": "f(0) = 4 + log₂(0 + 1) = 4 + 0 = 4 | g(0) = (3 × 0 + 28)/7 = 28/7 = 4",
+     "porque": "As funções são f(x) = 4 + log₂(x + 1) e g(x) = (3x + 28)/7. No gráfico, um cruzamento fica sobre o eixo y, em x = 0; log₂ 1 = 0 porque 2⁰ = 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste x = 7",
      "conta": "f(7) = 4 + log₂ 8 = 7 | g(7) = (21 + 28)/7 = 49/7 = 7",
-     "porque": "x + 1 = 8 é potência de 2 e dá o outro cruzamento, à direita.",
+     "porque": "Os cruzamentos têm coordenadas inteiras, e f(x) só é inteiro quando log₂(x + 1) é inteiro, isto é, quando x + 1 é potência de 2 (2, 4, 8...). x = 1 dá f = 5 e g = 31/7; x = 3 dá f = 6 e g = 37/7; em x = 7, f = g = 7.",
      "tipo": "calcular"
     },
     {
-     "faz": "Leia no gráfico onde f está acima",
-     "conta": "entre x = 0 e x = 7, a curva fica acima da reta",
-     "porque": "Antes de 0 a curva despenca rumo à assíntota x = −1; depois de 7 a reta passa por cima.",
-     "tipo": "localizar"
+     "faz": "Confira um ponto entre os cruzamentos",
+     "conta": "f(3) = 4 + log₂ 4 = 6 | g(3) = (9 + 28)/7 = 37/7 ≈ 5,29",
+     "porque": "Num ponto entre os cruzamentos, f é maior: a curva fica acima da reta entre x = 0 e x = 7. Antes de 0 a curva despenca (desce sem limite perto de x = −1), e depois de 7 a reta passa por cima.",
+     "tipo": "comparar"
     },
     {
      "faz": "Escreva o conjunto",
-     "conta": "{x ∈ ℝ | 0 < x < 7} → alternativa B",
-     "porque": "A desigualdade é estrita, então 0 e 7 ficam de fora.",
+     "conta": "0 < x < 7",
+     "porque": "A desigualdade é estrita (>), então 0 e 7, onde f = g, ficam de fora: o conjunto é dos x reais com 0 < x < 7. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — {x ∈ ℝ | 0 < x < 7}",
    "checagem": "Teste um ponto do meio: x = 3 dá f(3) = 4 + log₂ 4 = 6 e g(3) = 37/7 ≈ 5,29; f > g. Um ponto fora: x = 15 dá f = 4 + 4 = 8 e g = 73/7 ≈ 10,43; f < g.",
    "erradas": {
-    "A": "x < 0 e x > 4 não confere: em x = 3 já vale f > g (6 > 37/7), e 3 não está nesse conjunto.",
+    "A": "x < 0 e x > 4 pega o lado de fora da região certa e ainda usa o 4, altura do cruzamento (0, 4), no lugar do x = 7. Em x = 3 já vale f > g (6 > 37/7), e 3 não está nesse conjunto.",
     "C": "x < 0 e x > 7 é a região oposta: ali a reta é que está acima da curva (em x = 15, 8 < 73/7).",
-    "D": "0 < x < 4 não confere: em x = 5, f = 4 + log₂ 6 ≈ 6,58 e g = 43/7 ≈ 6,14, f > g, e 5 fica fora.",
-    "E": "4 < x < 7 não confere: em x = 3, f > g, e 3 fica fora desse intervalo."
+    "D": "0 < x < 4 vem de tomar o 4, a altura do cruzamento (0, 4), como o x do segundo cruzamento. Mas em x = 4, f = 4 + log₂ 5 ≈ 6,32 e g = 40/7 ≈ 5,71: a curva ainda está acima, e o segundo cruzamento só vem em x = 7.",
+    "E": "4 < x < 7 usa o 4, a altura do cruzamento (0, 4), como ponta esquerda; mas esse cruzamento está em x = 0. Em x = 3, f = 6 e g = 37/7 ≈ 5,29: f > g, e 3 fica fora desse intervalo."
    },
-   "armadilha": "O segundo cruzamento é em x = 7, onde x + 1 = 8 é potência de 2, e não em x = 4.",
+   "armadilha": "Usar o 4 do primeiro cruzamento (0, 4) como se fosse o x do segundo e marcar 0 < x < 4, a alternativa D. O segundo cruzamento é (7, 7), onde x + 1 = 8 é potência de 2.",
    "alerta": "",
    "essencial": {
     "pede": "Para que x a curva 4 + log₂(x + 1) fica acima da reta (3x + 28)/7.",
@@ -177,20 +177,16 @@
   ],
   "quadro": [
    {
-    "linha": "f(0) = 4 + log₂ 1 = 4",
-    "nota": "x = 0"
-   },
-   {
-    "linha": "g(0) = 28/7 = 4",
+    "linha": "g(0) = (3 × 0 + 28)/7 = 28/7 = 4",
     "nota": "cruzamento (0, 4)"
    },
    {
-    "linha": "f(7) = 4 + log₂ 8 = 7",
-    "nota": "x = 7"
+    "linha": "g(7) = (21 + 28)/7 = 49/7 = 7",
+    "nota": "cruzamento (7, 7)"
    },
    {
-    "linha": "g(7) = 49/7 = 7",
-    "nota": "cruzamento (7, 7)"
+    "linha": "g(3) = (9 + 28)/7 = 37/7 ≈ 5,29",
+    "nota": "entre eles, f > g"
    },
    {
     "linha": "0 < x < 7",
@@ -207,7 +203,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6a0faed1": {
   "n": "18",

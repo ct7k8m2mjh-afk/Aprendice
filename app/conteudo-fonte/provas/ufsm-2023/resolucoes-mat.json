@@ -466,20 +466,20 @@
    "passos": [
     {
      "faz": "Monte o modelo em mL",
-     "conta": "a(0) = 1 ℓ = 1000 mL → a(n) = 1000 · (3/5)ⁿ",
-     "porque": "Sobra 1 − 2/5 = 3/5 a cada dia; a pergunta compara com 1 mL.",
+     "conta": "a(0) = 1 ℓ = 1000 mL | a(n) = 1000 × (3/5)ⁿ",
+     "porque": "Se 2/5 do poluente são purificados a cada 24 horas, sobra 1 − 2/5 = 3/5. Cada dia multiplica a quantidade por 3/5, então em n dias ela fica multiplicada por (3/5)ⁿ. O 1 ℓ vira 1000 mL porque a pergunta compara com 1 mL.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a inequação",
-     "conta": "1000 · (3/5)ⁿ < 1 → (3/5)ⁿ < 1/1000 = 10⁻³",
+     "conta": "1000 × (3/5)ⁿ < 1 → (3/5)ⁿ < 1/1000 = 10⁻³",
      "porque": "O 1000 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique log",
-     "conta": "n · log(3/5) < −3 → −0,2n < −3",
-     "porque": "log 10⁻³ = −3; log(3/5) = −0,2 é o valor dado.",
+     "faz": "Aplique log dos dois lados",
+     "conta": "log (3/5)ⁿ < log 10⁻³ → n × log(3/5) < −3 → −0,2n < −3",
+     "porque": "Aplica-se o log (base 10) dos dois lados; como ele é crescente, o sinal < se mantém. O expoente desce multiplicando: log (3/5)ⁿ = n × log(3/5). log 10⁻³ = −3, porque é o expoente do 10; e log(3/5) = −0,2 é o valor dado.",
      "tipo": "calcular"
     },
     {
@@ -489,21 +489,21 @@
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "n > 15 → mínimo inteiro: 16 dias",
-     "porque": "Com n = 15 o modelo dá exatamente 1 mL, que não é menor que 1. É a alternativa E.",
+     "faz": "Teste o limite e conclua",
+     "conta": "a(15) = 1000 × (3/5)¹⁵ = 1000 × 10⁻³ = 1 | n = 16",
+     "porque": "Com o valor dado, (3/5)¹⁵ = 10^(15 × (−0,2)) = 10⁻³: em 15 dias sobra exatamente 1 mL, que não é menor que 1. O menor inteiro maior que 15 é 16: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 16 dias",
    "checagem": "Substitua com o valor dado: (3/5)¹⁵ = 10^(15 × (−0,2)) = 10⁻³, e 1000 · 10⁻³ = 1 mL, que ainda não é menor que 1; com 16 dias, 1000 · 10^(−3,2) ≈ 0,63 mL < 1.",
    "erradas": {
-    "A": "A não confere: com o valor dado, a(10) = 1000 · 10⁻² = 10 mL, bem acima de 1 mL.",
-    "B": "B sai de converter 1 ℓ em 100 mL: −0,2n < −2 → n > 10 → 11.",
-    "C": "C sai de usar o valor exato log 0,6 ≈ −0,222 (n > 13,5 → 14) em vez do −0,2 que a questão manda usar.",
-    "D": "D sai de tomar n = 15, o limite: nesse dia o modelo dá exatamente 1 mL, não menos que 1."
+    "A": "Quem converte 1 ℓ em 100 mL chega a (3/5)ⁿ < 1/100, ou seja, −0,2n < −2 e n > 10, e ainda marca o próprio limite, 10. Mas 1 ℓ = 1000 mL, o que dá n > 15; e o limite não serve, porque a pergunta pede menos que 1 mL.",
+    "B": "Quem converte 1 ℓ em 100 mL (em vez de 1000 mL) chega a (3/5)ⁿ < 1/100: −0,2n < −2, ou seja, n > 10, e o primeiro inteiro é 11. Com 1 ℓ = 1000 mL a conta certa é −0,2n < −3, que dá n > 15.",
+    "C": "Quem não usa o valor dado e calcula log(3/5) = log 3 − log 5 ≈ 0,48 − 0,70 = −0,22 chega a n > 3/0,22 ≈ 13,6 e marca 14. A questão manda usar log(3/5) = −0,2, e aí n > 3/0,2 = 15.",
+    "D": "Quem para em n = 15 resolve a igualdade: com o valor dado, (3/5)¹⁵ = 10^(15 × (−0,2)) = 10⁻³ e o poluente vale 1000 × 10⁻³ = 1 mL, exatamente 1. A pergunta pede menos que 1 mL, então 15 dias ainda não bastam: o mínimo é 16."
    },
-   "armadilha": "Parar em n = 15: a desigualdade é estrita, e em 15 dias o poluente vale exatamente 1 mL.",
+   "armadilha": "Parar em n = 15 e marcar a alternativa D: a desigualdade é estrita (menos que 1 mL), e em 15 dias o poluente vale exatamente 1 mL. O mínimo é 16 dias.",
    "alerta": "Com o valor exato, log(3/5) ≈ −0,222, o resultado mudaria para 14 dias; por isso use sempre o valor que o enunciado dá, que é o que a banca considerou.",
    "essencial": {
     "pede": "o número mínimo de dias para o poluente ficar abaixo de 1 mL",
@@ -519,19 +519,19 @@
   ],
   "quadro": [
    {
-    "linha": "1000 · (3/5)ⁿ < 1",
+    "linha": "a(n) = 1000 × (3/5)ⁿ",
     "nota": "modelo em mL"
    },
    {
-    "linha": "(3/5)ⁿ < 10⁻³",
+    "linha": "(3/5)ⁿ < 1/1000 = 10⁻³",
     "nota": "o 1000 passa dividindo"
    },
    {
     "linha": "−0,2n < −3",
-    "nota": "aplica log com o valor dado"
+    "nota": "log dos dois lados, com o valor dado"
    },
    {
-    "linha": "n > 15",
+    "linha": "n > (−3)/(−0,2) = 15",
     "nota": "dividir por −0,2 inverte o sinal"
    },
    {
@@ -554,7 +554,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0083"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P43e7bcaa": {
   "n": "51",

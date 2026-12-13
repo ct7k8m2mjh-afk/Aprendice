@@ -242,36 +242,30 @@
     {
      "faz": "Monte a equação",
      "conta": "2^(t/3) = 4000",
-     "porque": "Um infectado que dobra a cada 3 dias.",
+     "porque": "Parte-se de 1 infectado (o primeiro contágio). Dobrando a cada 3 dias, em t dias há t/3 duplicações, e o número de infectados é 1 × 2^(t/3).",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule log 4000",
      "conta": "log (2² × 10³) = 2 × 0,3 + 3 = 3,6",
-     "porque": "Com log 2 ≈ 0,3.",
+     "porque": "log é o logaritmo na base 10: o expoente que o 10 precisa ter para dar o número (log 10³ = 3). 4000 = 4 × 1 000 = 2² × 10³; log (a × b) = log a + log b e log aⁿ = n × log a; o enunciado dá log 2 ≈ 0,3.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o log",
      "conta": "(t/3) × 0,3 = 3,6 → t/3 = 12 → t = 36",
-     "porque": "O expoente desce multiplicando.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "36º dia: entre o 32º e o 38º → alternativa C",
-     "porque": "É a faixa que contém 36.",
+     "porque": "Aplicando log nos dois lados, log 2^(t/3) = (t/3) × log 2 = (t/3) × 0,3. O 0,3 que multiplica passa dividindo e o 3 que divide passa multiplicando. O 36º dia está entre o 32º e o 38º: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — o 32º dia e o 38º dia.",
    "checagem": "Sem logaritmo: 2¹² = 4096, pouco acima de 4000. Doze duplicações de 3 dias são 36 dias.",
    "erradas": {
-    "A": "Quem marca A troca \"dobrar\" por \"quadruplicar\" e monta 4^(t/3) = 4000. Com log 4 = 0,6, fica (t/3) × 0,6 = 3,6, logo t = 18. Dobrar pede base 2: t = 36.",
-    "B": "Quem marca B esquece o fator 4 de 4000 e usa log 4000 = 3. Então (t/3) × 0,3 = 3, logo t = 30. Mas 4000 = 2² × 10³, e log 4000 = 3,6, que dá t = 36.",
-    "D": "Quem marca D arredonda 4000 para 10^4 e usa log 4000 = 4. Então (t/3) × 0,3 = 4 dá t = 40. Mas 4000 = 2² × 10³, então log 4000 = 3,6, que dá t = 36."
+    "A": "18 dias sai de trocar \"dobrar\" por \"quadruplicar\" e montar 4^(t/3) = 4000. Com log 4 = 0,6, fica (t/3) × 0,6 = 3,6, logo t = 18. Dobrar pede base 2: t = 36.",
+    "B": "30 dias sai de esquecer o fator 4 de 4000 e usar log 4000 = 3: (t/3) × 0,3 = 3, logo t = 30. Mas 4000 = 2² × 10³, e log 4000 = 3,6, que dá t = 36.",
+    "D": "40 dias sai de arredondar 4000 para 10⁴ e usar log 4000 = 4: (t/3) × 0,3 = 4 dá t = 40. Mas 4000 = 2² × 10³, então log 4000 = 3,6, que dá t = 36."
    },
-   "armadilha": "Esquecer de multiplicar por 3: 12 é o número de duplicações, não de dias.",
+   "armadilha": "Usar log 4000 = 3, esquecendo o fator 4 (4000 = 2² × 10³): sai t = 30 e a alternativa B. O certo é log 4000 = 2 × 0,3 + 3 = 3,6, que dá t = 36.",
    "alerta": "",
    "essencial": {
     "pede": "Em que faixa de dias os infectados chegam a 4 mil.",
@@ -289,18 +283,6 @@
    {
     "linha": "2^(t/3) = 4000",
     "nota": "dobra a cada 3 dias"
-   },
-   {
-    "linha": "log 2^(t/3) = log (2² × 10³)",
-    "nota": "aplica log"
-   },
-   {
-    "linha": "(t/3) × 0,3 = 2 × 0,3 + 3",
-    "nota": "log 2 = 0,3"
-   },
-   {
-    "linha": "(t/3) × 0,3 = 3,6",
-    "nota": "soma"
    },
    {
     "linha": "t/3 = 12",
@@ -321,7 +303,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd9688826": {
   "n": "42",

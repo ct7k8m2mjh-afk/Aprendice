@@ -1267,12 +1267,12 @@
     {
      "faz": "Tire o log da segunda e use a terceira",
      "conta": "log_x(1 − y) = 1 → 1 − y = x → y = 1 − x | x + z = 1 → z = 1 − x",
-     "porque": "log_x(algo) = 1 quer dizer que o algo é a própria base.",
+     "porque": "Pela definição de logaritmo, log_x(algo) = 1 quer dizer x¹ = algo: o algo é a própria base. A terceira equação dá z direto.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o log da primeira",
-     "conta": "log(−2x + 3y + k) = log(3z) → −2x + 3y + k = 3z",
+     "conta": "log(−2x + 3y + k) = log 3 + log z → log(−2x + 3y + k) = log(3z) → −2x + 3y + k = 3z",
      "porque": "Soma de logs é o log do produto; logs iguais têm logaritmandos iguais.",
      "tipo": "calcular"
     },
@@ -1285,25 +1285,25 @@
     {
      "faz": "Aplique as condições de existência",
      "conta": "x > 0, x ≠ 1 | z = 1 − x > 0 → x < 1 → 0 < x < 1 → 0 < 2x < 2",
-     "porque": "A base x é positiva e z está dentro de um log, então é positivo. Com 0 < x < 1, também 1 − y = x > 0 e o primeiro logaritmando 3z > 0.",
+     "porque": "Condição de existência: só existe log de número positivo, e a base é positiva e diferente de 1. Então x > 0, x ≠ 1 e z = 1 − x > 0. Com 0 < x < 1, também 1 − y = x > 0 e o primeiro logaritmando 3z > 0.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "k = 2x com 0 < x < 1 → 0 < k < 2 → alternativa C",
-     "porque": "Qualquer k entre 0 e 2 dá um x válido, x = k/2, e fora dessa faixa nenhum x serve.",
+     "conta": "k = 2x → 0 < k < 2",
+     "porque": "Qualquer k entre 0 e 2 dá um x válido, x = k/2, e fora dessa faixa nenhum x serve: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 0 < k < 2",
    "checagem": "Teste uma solução completa com k = 1: x = 1/2, y = 1/2, z = 1/2. Primeira: log(−1 + 3/2 + 1) = log 1,5 e log 3 + log(1/2) = log 1,5. Segunda: log_(1/2)(1/2) = 1. Terceira: 1/2 + 1/2 = 1. Tudo fecha.",
    "erradas": {
-    "A": "A não confere: k < −2 dá x = k/2 < −1, e a base de log_x não pode ser negativa.",
-    "B": "B sai de esquecer que a base é positiva: −2 < k < 0 vem de x entre −1 e 0, e log com base negativa não existe.",
-    "D": "D sai de esquecer que z > 0: 2 < k < 4 vem de x entre 1 e 2, mas aí z = 1 − x < 0 e log z não existe.",
-    "E": "E não confere: k > 4 dá x = k/2 > 2 e z = 1 − x < −1, negativo dentro do log."
+    "A": "k < −2 não confere: com k = 2x, dá x = k/2 < −1, e a base de log_x não pode ser negativa.",
+    "B": "Quem passa o −2x para o outro lado sem trocar o sinal chega a k = −2x; com 0 < x < 1, isso dá −2 < k < 0. Mas −2x + k = 0 dá k = 2x (o −2x muda de lado somando), e então 0 < k < 2.",
+    "D": "Quem esquece que z = 1 − x também está dentro de um log só exige x > 0 e x ≠ 1 e aceita x entre 1 e 2, que dá k = 2x entre 2 e 4. Mas z = 1 − x tem de ser positivo, o que obriga x < 1: então 0 < x < 1 e 0 < k < 2.",
+    "E": "k > 4 vem do mesmo esquecimento de z > 0: aceitando qualquer x > 1, x > 2 dá k = 2x > 4. Mas com x > 2, z = 1 − x < −1, número negativo dentro de log z."
    },
-   "armadilha": "k = 2x sai fácil; a questão está nas condições de existência, e z = 1 − x > 0 é a que corta x em 1.",
+   "armadilha": "k = 2x sai fácil; quem esquece que z = 1 − x está dentro de log z só exige x > 0 e x ≠ 1 e aceita k maior que 2, como em 2 < k < 4, alternativa D. É z > 0 que corta x em 1 e dá 0 < k < 2.",
    "alerta": "",
    "essencial": {
     "pede": "Os valores de k para os quais o sistema com logaritmos tem solução.",
@@ -1319,20 +1319,28 @@
   ],
   "quadro": [
    {
-    "linha": "1 − y = x → y = 1 − x; z = 1 − x",
-    "nota": "2ª e 3ª equações"
+    "linha": "y = 1 − x",
+    "nota": "2ª equação: o algo é a base"
+   },
+   {
+    "linha": "x + z = 1 → z = 1 − x",
+    "nota": "3ª equação"
    },
    {
     "linha": "−2x + 3y + k = 3z",
     "nota": "1ª sem os logs"
    },
    {
-    "linha": "−2x + 3(1 − x) + k = 3(1 − x) → k = 2x",
-    "nota": "3(1 − x) cancela dos dois lados"
+    "linha": "−2x + k = 0 → k = 2x",
+    "nota": "3(1 − x) cancela"
    },
    {
-    "linha": "0 < x < 1 → 0 < k < 2",
-    "nota": "base positiva e z = 1 − x > 0"
+    "linha": "0 < x < 1 → 0 < 2x < 2",
+    "nota": "base positiva e z > 0"
+   },
+   {
+    "linha": "0 < k < 2",
+    "nota": "k é o dobro de x"
    }
   ],
   "visual": null,
@@ -1350,7 +1358,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P09628b2e": {
   "n": "5",

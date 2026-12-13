@@ -331,8 +331,8 @@
     "texto": "Diminuir 20% é multiplicar por 0,8 a cada 4 horas. A meia-vida é o tempo T em que o fator total chega a 1/2: 0,8^(T/4) = 1/2. Com log 2 = 0,30, log 0,8 = log 8 − log 10 = 0,90 − 1 = −0,10.",
     "formulas": [
      "redução de 20% = fator 0,8",
-     "C(t) = C₀ · 0,8^(t/4)",
-     "log 0,8 = 3 log 2 − 1"
+     "C(t) = C₀ × 0,8^(t/4)",
+     "log 0,8 = 3 × log 2 − 1"
     ],
     "simbolos": [
      [
@@ -349,38 +349,38 @@
    "passos": [
     {
      "faz": "Escreva o modelo",
-     "conta": "C(t) = C₀ · 0,8^(t/4)",
-     "porque": "A cada 4 horas a concentração é multiplicada por 1 − 0,20 = 0,8.",
+     "conta": "C(t) = C₀ × 0,8^(t/4)",
+     "porque": "C₀ é a concentração inicial e t/4 é o número de intervalos de 4 horas. A cada intervalo a concentração é multiplicada por 1 − 0,20 = 0,8.",
      "tipo": "localizar"
     },
     {
-     "faz": "Iguale a metade",
-     "conta": "0,8^(T/4) = 1/2 → (T/4) · log 0,8 = −log 2",
-     "porque": "Na meia-vida, C/C₀ = 1/2; aplicando log, o expoente desce.",
+     "faz": "Iguale à metade",
+     "conta": "0,8^(T/4) = 1/2 → (T/4) × log 0,8 = −log 2",
+     "porque": "Meia-vida T é o tempo em que C/C₀ = 1/2. log é o logaritmo na base 10; aplicando log nos dois lados, log aⁿ = n × log a desce o expoente, e log (1/2) = log 1 − log 2 = −log 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule log 0,8",
      "conta": "log 0,8 = log 8 − log 10 = 3 × 0,30 − 1 = −0,10",
-     "porque": "0,8 = 8/10 e log 8 = 3 log 2.",
+     "porque": "0,8 = 8/10 e log (a/b) = log a − log b; log 8 = log 2³ = 3 × log 2, log 10 = 1, e o enunciado dá log 2 = 0,30.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva para T",
-     "conta": "(T/4) × (−0,10) = −0,30 → T/4 = 3 → T = 3 × 4 = 12 h",
-     "porque": "O −0,10 que multiplica vai dividindo; o 4 que divide vai multiplicando.",
+     "conta": "(T/4) × (−0,10) = −0,30 → T/4 = 3 → T = 3 × 4 = 12",
+     "porque": "O −0,10 que multiplica passa dividindo; o 4 que divide passa multiplicando. Meia-vida de 12 horas: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — aproximadamente 12 horas",
    "checagem": "Faça a conta direto: 0,8³ = 0,512 ≈ 0,5. São 3 períodos de 4 horas, ou 12 horas, para cair à metade. Fecha.",
    "erradas": {
-    "A": "4 horas não confere: em 4 horas a concentração cai só 20%, e sobram 80%, não 50%.",
-    "B": "6 horas não confere: 0,8^(6/4) ≈ 0,72, ainda longe da metade.",
-    "C": "8 horas não confere: em 8 horas sobram 0,8² = 64%, não 50%.",
-    "D": "10 horas sai de somar 20% por período como se fosse linear: 50% ÷ 20% = 2,5 períodos × 4 h = 10 h."
+    "A": "4 horas sai de tomar o intervalo de 4 horas do enunciado como meia-vida. Mas em 4 horas a concentração cai só 20%: sobram 80%, não 50%.",
+    "B": "6 horas sai de usar −0,20 (a queda de 20%) no lugar de log 0,8: (T/4) × (−0,20) = −0,30 dá T = 6. Mas log 0,8 = 3 × 0,30 − 1 = −0,10, e com t = 6 sobram 0,8^(6/4) ≈ 0,72, longe da metade.",
+    "C": "8 horas sai de parar depois de 2 intervalos de 4 horas, achando que duas quedas de 20% já chegam perto da metade. Mas sobram 0,8² = 0,64 = 64%, não 50%; só com 3 intervalos, 0,8³ = 0,512 ≈ 0,5.",
+    "D": "10 horas sai de tratar a queda como linear, somando 20% por intervalo: 50/20 = 2,5 intervalos e 2,5 × 4 = 10 h. Mas a queda é sobre o que sobrou: cada intervalo multiplica por 0,8."
    },
-   "armadilha": "Tratar a queda de 20% como subtração fixa (20% + 20% + 10%), quando ela é multiplicação por 0,8 a cada período.",
+   "armadilha": "Tratar a queda de 20% como subtração fixa: 20% + 20% + 10% = 50% em 2,5 intervalos, ou 10 horas (alternativa D). A queda multiplica por 0,8 a cada 4 horas: 0,8³ = 0,512 ≈ 0,5, ou 12 horas.",
    "alerta": "",
    "essencial": {
     "pede": "A meia-vida do medicamento.",
@@ -400,27 +400,7 @@
     "nota": "meia-vida"
    },
    {
-    "linha": "(T/4) · log 0,8 = −log 2",
-    "nota": "log dos dois lados"
-   },
-   {
-    "linha": "(T/4) × (−0,10) = −0,30",
-    "nota": "log 0,8 = 0,90 − 1"
-   },
-   {
-    "linha": "T/4 = −0,30/(−0,10)",
-    "nota": "o −0,10 vai dividindo"
-   },
-   {
-    "linha": "T/4 = 3",
-    "nota": "divide"
-   },
-   {
-    "linha": "T = 3 × 4",
-    "nota": "o 4 que divide vai multiplicando"
-   },
-   {
-    "linha": "T = 12",
+    "linha": "T = 3 × 4 = 12",
     "nota": "horas"
    }
   ],
@@ -434,7 +414,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3ad7b81e": {
   "n": "72",

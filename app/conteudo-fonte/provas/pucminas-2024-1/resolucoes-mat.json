@@ -181,9 +181,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "R(t) = R₀ · 2^(−0,5t): a cada 2 anos o expoente diminui 1, e o risco cai pela metade. De 2020 a 2026 são 6 anos.",
+    "texto": "R(t) = R₀ × 2^(−0,5t): a cada 2 anos o expoente diminui 1, e o risco cai pela metade. De 2020 a 2026 são 6 anos.",
     "formulas": [
-     "R(t) = R₀ · 2^(−0,5t)"
+     "R(t) = R₀ × 2^(−0,5t)"
     ],
     "simbolos": [
      [
@@ -195,36 +195,36 @@
    "pista": "Quanto vale −0,5t para t = 6?",
    "passos": [
     {
-     "faz": "Tempo",
+     "faz": "Ache o tempo t",
      "conta": "t = 2026 − 2020 = 6",
-     "porque": "Anos.",
+     "porque": "t conta os anos desde o início da contagem. O risco de 2% é de 2020, então 2020 é t = 0 e R₀ = 2%.",
      "tipo": "calcular"
     },
     {
-     "faz": "Expoente",
-     "conta": "−0,5 · 6 = −3 → 2^(−3) = 1/8",
-     "porque": "Potência.",
+     "faz": "Calcule o fator",
+     "conta": "−0,5 × 6 = −3 | 2⁻³ = 1/2³ = 1/8",
+     "porque": "No modelo R(t) = R₀ × 2^(−0,5t), substitua t = 6 no expoente. Expoente negativo é o inverso da potência: 2⁻³ = 1/2³.",
      "tipo": "calcular"
     },
     {
-     "faz": "Risco",
-     "conta": "2% · 1/8 = 0,25% → alternativa B",
-     "porque": "Resultado.",
+     "faz": "Calcule o risco em 2026",
+     "conta": "R(6) = 2% × 1/8 → R(6) = 0,25%",
+     "porque": "O risco inicial é multiplicado pelo fator: 2/8 = 0,25. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 0,25%",
-   "checagem": "R(6)/R(0) = 0,25/2 = 1/8 = 2^(−3) e −0,5 · 6 = −3. Confere.",
+   "checagem": "R(6)/R(0) = 0,25/2 = 1/8 = 2⁻³ e −0,5 × 6 = −3. Confere.",
    "erradas": {
-    "A": "0,20% = 2% ÷ 10 exigiria o fator 1/10; em 6 anos o fator é 2^(−3) = 1/8 (0,25%).",
+    "A": "0,20% não confere: seria 2% × 1/10, e em 6 anos o fator é 2⁻³ = 1/8: 2% × 1/8 = 0,25%.",
     "C": "0,33% = 2%/6: dividiu pelo número de anos em vez de usar a potência.",
     "D": "0,66% = 2%/3: tratou o expoente como divisão por 3."
    },
-   "armadilha": "Dividir 2% por 3 ou por 6 em vez de multiplicar por 2^(−3).",
+   "armadilha": "Dividir 2% pelo número de anos, 2%/6 ≈ 0,33% (alternativa C), em vez de multiplicar pelo fator 2⁻³ = 1/8: 2%/8 = 0,25%.",
    "alerta": "",
    "essencial": {
     "pede": "Risco em 2026.",
-    "chave": "2% · 2^(−3) = 0,25%.",
+    "chave": "2% × 2⁻³ = 0,25%.",
     "cuidado": "Expoente negativo: inverso da potência."
    }
   },
@@ -237,15 +237,11 @@
   "quadro": [
    {
     "linha": "t = 2026 − 2020 = 6",
-    "nota": "Tempo"
+    "nota": "anos desde 2020"
    },
    {
-    "linha": "−0,5 · 6 = −3 → 2^(−3) = 1/8",
-    "nota": "Expoente"
-   },
-   {
-    "linha": "2% · 1/8 = 0,25%",
-    "nota": "Risco"
+    "linha": "R(6) = 0,25%",
+    "nota": "risco em 2026"
    }
   ],
   "visual": null,
@@ -258,7 +254,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0047"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paff665d7": {
   "n": "44",

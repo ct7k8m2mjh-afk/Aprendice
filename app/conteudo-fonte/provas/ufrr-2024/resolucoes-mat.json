@@ -134,44 +134,44 @@
    "passos": [
     {
      "faz": "Tempo para 400 g (1/5)",
-     "conta": "e^(−0,02t) = 400/2000 = 1/5 → t = 50 · ln 5 ∈ (80; 81)",
-     "porque": "0,02t = ln 5 e 1/0,02 = 50; 50 × 1,6 = 80 e 50 × 1,62 = 81. I verdadeira.",
+     "conta": "2000 × e^(−0,02t) = 400 → e^(−0,02t) = 400/2000 = 1/5 → −0,02t = ln (1/5) = −ln 5 → t = ln 5/0,02 = 50 × ln 5 | 50 × 1,6 = 80 | 50 × 1,62 = 81 | 80 < t < 81",
+     "porque": "A taxa de 2% ao ano dá r = 0,02, e o 2000 que multiplica vai dividindo. Para tirar t do expoente, aplique ln dos dois lados: ln é o logaritmo na base e (o número de Euler, e ≈ 2,72), ln (eˣ) = x e ln (1/5) = −ln 5. Dividir por 0,02 é multiplicar por 50. Com 1,6 < ln 5 < 1,62 (dado), t fica entre 80 e 81 anos: I verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Tempo para 200 g (1/10)",
-     "conta": "t = 50 · ln 10 = 50 · (ln 2 + ln 5) ∈ (114,5; 116)",
-     "porque": "50 × (0,69 + 1,6) = 114,5 e 50 × (0,7 + 1,62) = 116. II diz 'pelo menos 162' e III 'pelo menos 120': ambas falsas.",
+     "conta": "e^(−0,02t) = 200/2000 = 1/10 → t = 50 × ln 10 = 50 × (ln 2 + ln 5) | 50 × (0,69 + 1,6) = 114,5 | 50 × (0,7 + 1,62) = 116 | 114,5 < t < 116",
+     "porque": "Mesma conta do passo anterior com 1/10 no lugar de 1/5. Como 10 = 2 × 5, ln 10 = ln 2 + ln 5 (log de produto é a soma dos logs). \"Pelo menos 162\" (II) e \"pelo menos 120\" (III) querem dizer 162 ou mais e 120 ou mais; os 200 g chegam antes de 116 anos: II e III falsas.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste IV em 324 anos",
-     "conta": "324 > 4 × 50 · ln 5 → Q(324) < 2000 × (1/5)⁴ = 3,2 g",
-     "porque": "Como 50 · ln 5 < 81, em 324 = 4 × 81 anos já passaram mais de 4 períodos de divisão por 5. IV verdadeira.",
+     "conta": "324 = 4 × 81 | 4 × 50 × ln 5 < 324 | 2000 × (1/5)⁴ = 2000/625 = 3,2 g | Q(324) < 3,2 g",
+     "porque": "A parte dos 400 g entre 80 e 81 anos já saiu no passo 1. A cada 50 × ln 5 anos (menos de 81) a massa cai a 1/5; como 324 = 4 × 81, em 324 anos já passaram mais de 4 desses períodos, e a massa ficou abaixo de 2000 dividido por 5 quatro vezes, 3,2 g. IV verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste V com a meia-vida",
-     "conta": "meia-vida = 50 · ln 2 ∈ (34,5; 35) > 34",
-     "porque": "Antes da meia-vida a massa ainda é maior que 1000 g; t < 34 está antes dela. V verdadeira.",
+     "conta": "e^(−0,02t) = 1000/2000 = 1/2 → t = 50 × ln 2 | 50 × 0,69 = 34,5 | 50 × 0,7 = 35 | 34,5 < t < 35",
+     "porque": "Meia-vida é o tempo para a massa cair à metade, de 2000 g para 1000 g. Ela passa de 34,5 anos, então em qualquer tempo abaixo de 34 anos a massa ainda é maior que 1000 g: V verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Junte os resultados",
-     "conta": "I, IV e V verdadeiras; II e III falsas → alternativa C",
-     "porque": "Só C reúne exatamente as verdadeiras.",
+     "conta": "",
+     "porque": "I, IV e V verdadeiras; II e III falsas: só a alternativa C reúne exatamente as verdadeiras.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — as proposições I, IV e V estão corretas",
    "checagem": "Com valores numéricos: 50 ln 5 ≈ 80,5 anos; 50 ln 10 ≈ 115,1 anos; 50 ln 2 ≈ 34,7 anos; Q(324) = 2000 e^(−6,48) ≈ 3,07 g < 3,2 g. Tudo bate.",
    "erradas": {
-    "A": "A diz que só I está correta; IV e V também estão (Q(324) < 3,2 g e a meia-vida passa de 34,5 anos).",
-    "B": "B não confere: os 200 g chegam entre 114,5 e 116 anos, menos que 120 e muito menos que 162; II e III são falsas.",
-    "D": "D não confere: a meia-vida é 50 ln 2 > 34,5 anos, então antes de 34 anos a massa passa de 1000 g e V está correta.",
-    "E": "E não confere: II afirma que os 200 g só chegam em pelo menos 162 anos, mas chegam antes de 116."
+    "A": "Aceita I, mas acha que em 324 = 4 × 81 anos a massa fica em 3,2 g exatos, porque 2000 dividido por 5 quatro vezes dá 2000/5⁴ = 3,2. Só que cair a 1/5 leva menos de 81 anos: em 324 anos passaram mais de 4 desses períodos e a massa está abaixo de 3,2 g. V também é verdadeira.",
+    "B": "Aceita II pelo engano do dobro do tempo (se 400 g chegam em 81 anos, 200 g chegariam em 2 × 81 = 162) e III porque 162 passa de 120. Mas de 400 g para 200 g é só mais uma meia-vida: os 200 g chegam entre 114,5 e 116 anos, antes de 120. II e III são falsas.",
+    "D": "Trata os 2% ao ano como perda fixa de 2% de 2000 g, 40 g por ano: em 34 anos sumiriam 34 × 40 = 1360 g e sobrariam 640 g, menos que 1000 g. Mas o decaimento é exponencial: a metade (1000 g) só chega na meia-vida, entre 34,5 e 35 anos, e V é verdadeira.",
+    "E": "Pensa que, se a massa cai a 400 g em menos de 81 anos, cair a 200 g (metade de 400) leva o dobro do tempo, 2 × 81 = 162 anos, e aceita II. Mas de 400 g para 200 g é só mais uma meia-vida, cerca de 35 anos: os 200 g chegam entre 114,5 e 116 anos."
    },
-   "armadilha": "Achar que de 400 g para 200 g leva outros 80 anos (dobrar o tempo): de 400 para 200 é só uma meia-vida, cerca de 35 anos.",
+   "armadilha": "Achar que cair de 400 g a 200 g leva outros 81 anos (o dobro do tempo, 162 anos) faz aceitar II, a alternativa E. De 400 g para 200 g é só uma meia-vida, cerca de 35 anos.",
    "alerta": "",
    "essencial": {
     "pede": "Quais proposições sobre o decaimento são verdadeiras.",
@@ -187,32 +187,28 @@
   ],
   "quadro": [
    {
-    "linha": "2000 · e^(−0,02t) = 400",
-    "nota": "400 g"
+    "linha": "e^(−0,02t) = 400/2000 = 1/5",
+    "nota": "400 g é 1/5 de 2000 g"
    },
    {
-    "linha": "e^(−0,02t) = 1/5",
-    "nota": "divide por 2000"
-   },
-   {
-    "linha": "0,02t = ln 5",
+    "linha": "t = ln 5/0,02 = 50 × ln 5",
     "nota": "ln dos dois lados"
    },
    {
-    "linha": "t = 50 · ln 5",
-    "nota": "o 0,02 vai dividindo"
-   },
-   {
     "linha": "80 < t < 81",
-    "nota": "1,6 < ln 5 < 1,62: I ok"
+    "nota": "I verdadeira"
    },
    {
-    "linha": "t₂₀₀ = 50 · ln 10 < 116",
+    "linha": "114,5 < t < 116",
     "nota": "II e III falsas"
    },
    {
-    "linha": "t₁/₂ = 50 · ln 2 > 34,5",
-    "nota": "V ok"
+    "linha": "Q(324) < 3,2 g",
+    "nota": "IV verdadeira"
+   },
+   {
+    "linha": "34,5 < t < 35",
+    "nota": "V verdadeira"
    }
   ],
   "visual": null,
@@ -225,7 +221,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc00f2828": {
   "n": "12",

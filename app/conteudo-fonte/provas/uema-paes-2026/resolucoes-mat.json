@@ -451,26 +451,26 @@
     },
     {
      "faz": "Converta a taxa em fator anual",
-     "conta": "0,52% = 0,0052 → 1 + 0,0052 = 1,0052",
+     "conta": "0,52% = 0,52/100 = 0,0052 | 1 + 0,0052 = 1,0052",
      "porque": "Crescer 0,52% é multiplicar por 1,0052 a cada ano; o fator é maior que 1 porque a população aumentou.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os anos do período",
-     "conta": "2022 − 2010 → 12 anos",
+     "conta": "2022 − 2010 = 12 anos",
      "porque": "O texto também diz ao longo dos últimos 12 anos.",
      "tipo": "calcular"
     },
     {
      "faz": "Eleve o fator ao número de anos",
-     "conta": "P · 1,0052 · 1,0052 · ... (12 vezes) → P · (1,0052)^12",
+     "conta": "1,0052 × 1,0052 × ... × 1,0052 (12 vezes) = (1,0052)^12",
      "porque": "Cada ano multiplica o resultado do ano anterior: o fator se repete 12 vezes e vira expoente.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque a alternativa",
-     "conta": "(1,0052)^12 → alternativa D",
-     "porque": "O fator pedido é o que multiplica P para dar a população de 2022.",
+     "conta": "",
+     "porque": "O fator pedido é o que multiplica P para dar a população de 2022, (1,0052)^12: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -478,11 +478,11 @@
    "checagem": "Ordem de grandeza: (1,0052)^12 ≈ 1,064, um aumento perto de 6,4% em 12 anos, coerente com 12 × 0,52% ≈ 6,2% somados sem juros sobre juros.",
    "erradas": {
     "A": "(1,0052)¹⁰ sai de contar 10 anos, como se o período fosse uma década; de 2010 a 2022 são 12 anos.",
-    "B": "(0,9948)¹⁰ não confere: 0,9948 = 1 − 0,0052 é fator de queda, mas a população aumentou; e o período tem 12 anos.",
-    "C": "(0,9948)¹¹ não confere: o fator 0,9948 < 1 indicaria redução da população, que cresceu 0,52% ao ano.",
-    "E": "(0,99948)¹⁰ não confere: 0,99948 seria queda de 0,052% ao ano, com a casa decimal errada e o sentido trocado."
+    "B": "(0,9948)^10 sai de usar 1 − 0,0052 = 0,9948, como se a população caísse 0,52% ao ano, e contar 10 anos. A população cresceu: o fator é 1 + 0,0052 = 1,0052, por 12 anos.",
+    "C": "(0,9948)^11 sai de usar 1 − 0,0052 = 0,9948, como se a população caísse, e contar só os anos que ficam entre 2010 e 2022 (de 2011 a 2021), 11. A população cresceu: o fator é 1,0052, e 2022 − 2010 = 12 anos.",
+    "E": "(0,99948)^10 sai de escrever 0,52% como 0,00052 (uma casa a mais depois da vírgula) e usar 1 − 0,00052, como se a população caísse. 0,52% = 0,52/100 = 0,0052, a população cresceu (fator 1,0052) e o período tem 12 anos."
    },
-   "armadilha": "Crescimento é 1 + taxa (fator maior que 1), e o expoente é o número de anos: 12, não 10.",
+   "armadilha": "Contar 10 anos, como se o período fosse uma década: (1,0052)^10, alternativa A. De 2010 a 2022 são 2022 − 2010 = 12 anos, e o fator é (1,0052)^12.",
    "alerta": "",
    "essencial": {
     "pede": "O fator que multiplica a população de 2010 para dar a de 2022.",
@@ -498,7 +498,7 @@
   ],
   "quadro": [
    {
-    "linha": "0,52% = 0,0052",
+    "linha": "0,52% = 0,52/100 = 0,0052",
     "nota": "taxa em decimal"
    },
    {
@@ -506,12 +506,12 @@
     "nota": "fator anual de aumento"
    },
    {
-    "linha": "2022 − 2010 = 12",
+    "linha": "2022 − 2010 = 12 anos",
     "nota": "número de anos"
    },
    {
-    "linha": "P · (1,0052)^12",
-    "nota": "alternativa D"
+    "linha": "1,0052 × 1,0052 × ... × 1,0052 (12 vezes) = (1,0052)^12",
+    "nota": "fator de 12 anos"
    }
   ],
   "visual": null,
@@ -524,7 +524,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8457ab12": {
   "n": "48",

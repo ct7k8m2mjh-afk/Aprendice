@@ -884,32 +884,32 @@
    "passos": [
     {
      "faz": "Monte a equação do decaimento",
-     "conta": "200 · (1/2)^(t/6) = 30 → (1/2)^(t/6) = 30/200 = 3/20",
-     "porque": "O 200 que multiplica passa dividindo. A potência fica sozinha de um lado, pronta para o logaritmo.",
+     "conta": "200 × (1/2)^(t/6) = 30 → (1/2)^(t/6) = 30/200 = 3/20",
+     "porque": "Meia-vida é o tempo para a quantidade cair à metade, aqui 6 h. Em t horas passam t/6 meias-vidas, e cada uma multiplica a quantidade por 1/2: Q(t) = 200 × (1/2)^(t/6). O 200 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Inverta os dois lados",
-     "conta": "(1/2)^(t/6) = 3/20 → 2^(t/6) = 20/3",
-     "porque": "Inverter troca 1/2 por 2 e 3/20 por 20/3. Assim os logaritmos ficam positivos e não há sinal para perder.",
+     "conta": "2^(t/6) = 20/3",
+     "porque": "O inverso de (1/2)^(t/6) é 2^(t/6), e o de 3/20 é 20/3. Assim os logaritmos ficam positivos e não há sinal para perder.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique log dos dois lados",
-     "conta": "log 2^(t/6) = log(20/3) → (t/6) · log 2 = log 2 + log 10 − log 3",
-     "porque": "O expoente desce multiplicando o log. E log 20 = log 2 + log 10, com log 10 = 1.",
+     "conta": "log 2^(t/6) = log(20/3) → (t/6) × log 2 = log 2 + log 10 − log 3",
+     "porque": "log é o logaritmo na base 10: o expoente a que se eleva o 10 para dar o número (log 10 = 1, porque 10¹ = 10). Pela propriedade log(aⁿ) = n × log a, o expoente desce multiplicando. E log(20/3) = log 20 − log 3 (log da divisão é a diferença dos logs), com log 20 = log(2 × 10) = log 2 + log 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os dados e isole t",
-     "conta": "(t/6) · 0,301 = 0,301 + 1 − 0,477 → (t/6) · 0,301 = 0,824 → t = 6 · 0,824/0,301 ≈ 16,4",
-     "porque": "O 0,301 que multiplica passa dividindo e o 6 que divide passa multiplicando. São cerca de 2,74 meias-vidas.",
+     "conta": "(t/6) × 0,301 = 0,301 + 1 − 0,477 → (t/6) × 0,301 = 0,824 → t = 6 × 0,824/0,301 ≈ 16,4",
+     "porque": "log 2 ≈ 0,301 e log 3 ≈ 0,477 são dados da prova. O 0,301 que multiplica passa dividindo e o 6 que divide passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Volte ao comando",
-     "conta": "t ≈ 16,4 h → aproximadamente 16 horas → alternativa A",
-     "porque": "A pergunta pede o tempo aproximado; 16,4 h fica mais perto de 16 h do que de 18 h.",
+     "conta": "",
+     "porque": "A pergunta pede o tempo aproximado; 16,4 h fica mais perto de 16 h do que de 18 h: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -917,10 +917,10 @@
    "checagem": "Conte as meias-vidas inteiras: 200 → 100 mg (6 h) → 50 mg (12 h) → 25 mg (18 h). Os 30 mg ficam entre 50 e 25 mg, então o tempo fica entre 12 h e 18 h; das alternativas, só 16 h está nesse intervalo.",
    "erradas": {
     "B": "18 horas sai de contar meias-vidas inteiras: 200 → 100 → 50 → 25 são 3 × 6 = 18 h. Mas em 18 h restam 25 mg, abaixo dos 30 mg; os 30 mg chegam antes.",
-    "C": "20 horas não confere: 200 · (1/2)^(20/6) ≈ 19,8 mg, bem abaixo dos 30 mg pedidos.",
-    "D": "22 horas não confere: 200 · (1/2)^(22/6) ≈ 15,7 mg, cerca de metade dos 30 mg pedidos."
+    "C": "20 horas não confere: são 20/6 ≈ 3,3 meias-vidas, e restam 200 × (1/2)^(20/6) ≈ 19,8 mg, menos até que os 25 mg de 18 h.",
+    "D": "22 horas não confere: restam 200 × (1/2)^(22/6) ≈ 15,7 mg, cerca de metade dos 30 mg pedidos."
    },
-   "armadilha": "Contar meias-vidas inteiras até passar de 30 mg dá 18 h, mas aí restam 25 mg: o tempo certo cai no meio da 3ª meia-vida.",
+   "armadilha": "Contar meias-vidas inteiras: 200 → 100 → 50 → 25 mg em 18 h, alternativa B. Em 18 h restam 25 mg, abaixo de 30 mg; os 30 mg chegam antes, em cerca de 16 h.",
    "alerta": "",
    "essencial": {
     "pede": "Em quanto tempo 200 mg de um remédio com meia-vida de 6 h caem para 30 mg.",
@@ -936,11 +936,11 @@
   ],
   "quadro": [
    {
-    "linha": "200 · (1/2)^(t/6) = 30",
+    "linha": "200 × (1/2)^(t/6) = 30",
     "nota": "metade a cada 6 horas"
    },
    {
-    "linha": "(1/2)^(t/6) = 3/20",
+    "linha": "(1/2)^(t/6) = 30/200 = 3/20",
     "nota": "o 200 passa dividindo"
    },
    {
@@ -948,11 +948,11 @@
     "nota": "inverte os dois lados"
    },
    {
-    "linha": "(t/6) · 0,301 = 0,301 + 1 − 0,477",
-    "nota": "log dos dois lados; log 20 = log 2 + 1"
+    "linha": "(t/6) × log 2 = log 2 + log 10 − log 3",
+    "nota": "log dos dois lados"
    },
    {
-    "linha": "t = 6 · 0,824/0,301 ≈ 16,4",
+    "linha": "t = 6 × 0,824/0,301 ≈ 16,4",
     "nota": "isola t"
    }
   ],
@@ -971,7 +971,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P46bce23a": {
   "n": "60",
@@ -1015,43 +1018,43 @@
    "passos": [
     {
      "faz": "Traduza o limite de validade",
-     "conta": "C(t) ≥ 0,7 · C0 → limite: C0 · e^(−0,2t) = 0,7 · C0",
-     "porque": "A concentração só cai com o tempo; o prazo máximo é o instante em que ela chega exatamente a 70%.",
+     "conta": "C0 × e^(−0,2t) = 0,7 × C0",
+     "porque": "O modelo é C(t) = C0 × e^(−kt), com k = 0,2 dado e e ≈ 2,718 uma constante (o número de Euler). A concentração só cai com o tempo; o prazo máximo é o instante em que ela chega exatamente a 70% de C0.",
      "tipo": "localizar"
     },
     {
      "faz": "Cancele C0",
-     "conta": "C0 · e^(−0,2t) = 0,7 · C0 → e^(−0,2t) = 0,7",
+     "conta": "e^(−0,2t) = 0,7",
      "porque": "C0 multiplica os dois lados e passa dividindo: o prazo não depende da concentração inicial.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique ln dos dois lados",
      "conta": "ln e^(−0,2t) = ln 0,7 → −0,2t = −0,36",
-     "porque": "O ln desfaz a potência de e e deixa só o expoente.",
+     "porque": "ln é o logaritmo na base e: ln x é o expoente a que se eleva o e para dar x. Por isso ln(eˣ) = x: o ln desfaz a potência de e e deixa só o expoente. O enunciado dá ln 0,7 ≈ −0,36.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole t",
-     "conta": "−0,2t = −0,36 → t = (−0,36)/(−0,2) = 1,8",
+     "conta": "t = (−0,36)/(−0,2) = 1,8",
      "porque": "O −0,2 que multiplica t passa dividindo; negativo dividido por negativo dá positivo.",
      "tipo": "calcular"
     },
     {
      "faz": "Volte ao comando",
-     "conta": "t = 1,8 mês → alternativa B",
-     "porque": "Depois de 1,8 mês a concentração fica abaixo de 70%; esse é o prazo máximo de validade.",
+     "conta": "",
+     "porque": "O prazo máximo de validade é cerca de 1,8 mês: alternativa B. Depois disso a concentração fica abaixo de 70%.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — cerca de 1,8 mês",
    "checagem": "Volte ao modelo com t = 1,8: −0,2 · 1,8 = −0,36, e e^(−0,36) ≈ 0,698, ou seja, cerca de 70% de C0, exatamente o limite.",
    "erradas": {
-    "A": "1,2 mês não confere: −0,2 · 1,2 = −0,24, e e^(−0,24) ≈ 0,79. Ainda restam 79% do princípio ativo, então o prazo pode ir além.",
-    "C": "2,0 meses não confere: −0,2 · 2 = −0,4, e e^(−0,4) ≈ 0,67. Aí já há menos de 70%, abaixo do limite.",
-    "D": "2,5 meses não confere: −0,2 · 2,5 = −0,5, e e^(−0,5) ≈ 0,61, bem abaixo dos 70%."
+    "A": "1,2 mês não confere: −0,2 × 1,2 = −0,24, e e^(−0,24) ≈ 0,79. Ainda restam 79% do princípio ativo, então o prazo pode ir além.",
+    "C": "2,0 meses sai de arredondar 1,8 para cima. Mas com 2 meses, e^(−0,4) ≈ 0,67: já há menos de 70%, abaixo do limite. Num prazo máximo não se arredonda para cima.",
+    "D": "2,5 meses não confere: −0,2 × 2,5 = −0,5, e e^(−0,5) ≈ 0,61, bem abaixo dos 70%."
    },
-   "armadilha": "Os 70% são o que resta, não o que se perde: a equação é e^(−kt) = 0,7, e o C0 cancela.",
+   "armadilha": "Arredondar o prazo para cima, 2,0 meses (alternativa C): com 2 meses, e^(−0,2 × 2) = e^(−0,4) ≈ 0,67, a concentração já ficou abaixo de 70%. O prazo máximo é o instante em que sobra exatamente 70%: 1,8 mês.",
    "alerta": "",
    "essencial": {
     "pede": "O prazo máximo, em meses, até a concentração cair a 70% da inicial com k = 0,2.",
@@ -1067,7 +1070,7 @@
   ],
   "quadro": [
    {
-    "linha": "C0 · e^(−0,2t) = 0,7 · C0",
+    "linha": "C0 × e^(−0,2t) = 0,7 × C0",
     "nota": "limite de 70%"
    },
    {
@@ -1098,6 +1101,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

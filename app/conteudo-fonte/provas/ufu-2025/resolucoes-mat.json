@@ -258,14 +258,14 @@
    "passos": [
     {
      "faz": "Ache k",
-     "conta": "2^(50k) = 2⁻¹ → 50k = −1 → k = −1/50",
-     "porque": "Em 50 s a quantidade cai à metade.",
+     "conta": "M × 2^(50k) = M/2 → 2^(50k) = 2⁻¹ → 50k = −1 → k = −1/50",
+     "porque": "Na função Q(t) = M × 2^(k × t), a meia-vida (50 s) é o tempo para a quantidade cair à metade: Q(50) = M/2, e o M cancela. Como 1/2 = 2⁻¹, com a mesma base 2 dos dois lados os expoentes são iguais; o 50 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache M",
-     "conta": "Q(150) = M × 2^(−150/50) = M × 2⁻³ = M/8 = 26,25 → M = 210",
-     "porque": "150 s são três meias-vidas.",
+     "conta": "M × 2^(−150/50) = 26,25 → M × 2⁻³ = 26,25 → M/8 = 26,25 → M = 26,25 × 8 = 210",
+     "porque": "Q(150) = 26,25 é dado. Com k = −1/50, o expoente é k × 150 = −150/50 = −3, e 2⁻³ = 1/2³ = 1/8. O 8 que divide vai multiplicando.",
      "tipo": "calcular"
     },
     {
@@ -276,19 +276,19 @@
     },
     {
      "faz": "Conclua",
-     "conta": "−4,2 → alternativa A",
-     "porque": "É o produto pedido.",
+     "conta": "",
+     "porque": "−4,2 é o produto M × k pedido: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — −4,2",
    "checagem": "De trás para a frente: 210 → 105 → 52,5 → 26,25, três reduções à metade em 150 s. Confere com Q(150).",
    "erradas": {
-    "B": "Quem marca B acerta M = 210, mas usa 150 s, o tempo do dado Q(150), como se fosse a meia-vida. Assim faz 150k = −1, k = −1/150 e chega a −1,4. A meia-vida é 50 s: 50k = −1.",
-    "C": "Quem marca C calcula 2^3 como 3^2 = 9, e não 8. Então M = 26,25 × 9 = 236,25 e M × k = 236,25 × (−1/50) ≈ −4,7. O certo é 2^3 = 8, M = 210 e o produto é −4,2.",
-    "D": "−12,6 sai de usar k = −3/50 (como se a meia-vida fosse um terço de 50 s): 210 × (−3/50) = −12,6."
+    "B": "Acerta M = 210, mas usa 150 s, o tempo do dado Q(150), como se fosse a meia-vida: 150k = −1, k = −1/150 e 210 × (−1/150) = −1,4. A meia-vida é 50 s: 50k = −1.",
+    "C": "Calcula 2³ como 3² = 9, e não 8. Então M = 26,25 × 9 = 236,25 e M × k = 236,25 × (−1/50) ≈ −4,7. O certo é 2³ = 8, M = 210 e o produto é −4,2.",
+    "D": "−12,6 sai de usar o expoente −3 de Q(150) = M × 2⁻³ na equação da meia-vida: 50k = −3, k = −3/50 e 210 × (−3/50) = −12,6. A meia-vida dá 50k = −1, então k = −1/50."
    },
-   "armadilha": "Esquecer o sinal negativo de k: a quantidade diminui com o tempo.",
+   "armadilha": "Usar 150 s, o tempo do dado Q(150), como se fosse a meia-vida: 150k = −1 dá k = −1/150 e M × k = −1,4, a alternativa B. A meia-vida é 50 s; os 150 s servem só para achar M.",
    "alerta": "",
    "essencial": {
     "pede": "O produto M × k.",
@@ -304,32 +304,16 @@
   ],
   "quadro": [
    {
-    "linha": "2^(50k) = 2⁻¹",
+    "linha": "k = −1/50",
     "nota": "meia-vida de 50 s"
    },
    {
-    "linha": "50k = −1 → k = −1/50",
-    "nota": "isola k"
-   },
-   {
-    "linha": "M × 2^(−150/50) = 26,25",
-    "nota": "Q(150)"
-   },
-   {
-    "linha": "M × 2⁻³ = M/8 = 26,25",
-    "nota": "simplifica o expoente"
-   },
-   {
     "linha": "M = 26,25 × 8 = 210",
-    "nota": "multiplica por 8"
+    "nota": "Q(150) = 26,25"
    },
    {
-    "linha": "M × k = 210 × (−1/50)",
+    "linha": "M × k = 210 × (−1/50) = −4,2",
     "nota": "produto pedido"
-   },
-   {
-    "linha": "M × k = −4,2",
-    "nota": "divide por 50"
    }
   ],
   "visual": null,
@@ -342,7 +326,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pece978f5": {
   "n": "67",

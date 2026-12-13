@@ -1091,8 +1091,8 @@
    "antes": {
     "texto": "Meia-vida de 6 horas quer dizer que, a cada 6 horas, a quantidade no organismo cai pela metade. A segunda dose vem 12 horas depois da primeira, e 12 horas são duas meias-vidas. Não é preciso descobrir a constante k da fórmula: basta dividir por 2 duas vezes.",
     "formulas": [
-     "número de meias-vidas = tempo decorrido ÷ meia-vida",
-     "quantidade restante = quantidade inicial ÷ 2^(número de meias-vidas)"
+     "número de meias-vidas = (tempo decorrido)/(meia-vida)",
+     "quantidade restante = (quantidade inicial)/2^(número de meias-vidas)"
     ],
     "simbolos": [
      [
@@ -1117,8 +1117,8 @@
    "passos": [
     {
      "faz": "Conte as meias-vidas",
-     "conta": "12 h ÷ 6 h = 2 meias-vidas",
-     "porque": "A primeira dose é às 8h e a segunda às 20h; nesse intervalo a metade se repete duas vezes.",
+     "conta": "12/6 = 2",
+     "porque": "Meia-vida é o tempo para a quantidade cair à metade, aqui 6 h. A primeira dose é às 8h e a segunda 12 h depois, às 20h: nesse intervalo cabem 12/6 = 2 meias-vidas.",
      "tipo": "calcular"
     },
     {
@@ -1129,20 +1129,20 @@
     },
     {
      "faz": "Ligue ao valor que resta",
-     "conta": "30 mg → alternativa E",
-     "porque": "A pergunta é o que resta quando ela vai tomar a segunda dose, antes de tomá-la.",
+     "conta": "",
+     "porque": "A pergunta é o que resta quando ela vai tomar a segunda dose, antes de tomá-la: 30 mg, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — restam 30 mg no organismo.",
    "checagem": "Pela fórmula: e^(6k) = 1/2, então e^(12k) = (e^(6k))² = 1/4, e 120 · 1/4 = 30 mg. Fecha com as metades.",
    "erradas": {
-    "A": "18 mg não confere: 120 ÷ 18 ≈ 6,7, o que exigiria cerca de 2,7 meias-vidas (16,4 h), e não 12 h.",
-    "B": "12 mg não confere: seria um décimo da dose, cerca de 3,3 meias-vidas (19,9 h).",
-    "C": "60 mg sai de contar uma só meia-vida: 120 ÷ 2 = 60. Isso é o que resta às 14h; às 20h já são duas meias-vidas.",
-    "D": "26 mg não confere: 120 ÷ 26 ≈ 4,6, o que exigiria cerca de 2,2 meias-vidas (13,2 h)."
+    "A": "18 mg não confere: chegar a 18 mg exigiria 120/18 ≈ 6,7, cerca de 2,7 meias-vidas (16,4 h), mais que as 12 h entre as doses.",
+    "B": "12 mg não confere: seria um décimo da dose (120/10), o que exigiria cerca de 3,3 meias-vidas (19,9 h), e não as 12 h entre as doses.",
+    "C": "60 mg sai de contar uma só meia-vida: 120/2 = 60. Isso é o que resta às 14h; às 20h já são duas meias-vidas, e 60 cai à metade: 30 mg.",
+    "D": "26 mg fica perto dos 30 mg certos, mas não é metade de metade de 120: 120/26 ≈ 4,6 exigiria cerca de 2,2 meias-vidas (13,2 h). Em 12 h são exatamente 2 meias-vidas: 120/2² = 30 mg."
    },
-   "armadilha": "Parar em 60 mg, como se 12 h fossem uma meia-vida só.",
+   "armadilha": "Parar em 60 mg (alternativa C), como se 12 h fossem uma meia-vida só. São 12/6 = 2 meias-vidas: 120 → 60 → 30 mg.",
    "alerta": "",
    "essencial": {
     "pede": "Quanto resta de 120 mg de fármaco 12 h depois, com meia-vida de 6 h.",
@@ -1158,16 +1158,12 @@
   ],
   "quadro": [
    {
-    "linha": "12 ÷ 6 = 2",
+    "linha": "12/6 = 2",
     "nota": "meias-vidas entre as doses"
    },
    {
-    "linha": "120 → 60",
-    "nota": "primeira meia-vida, 14h"
-   },
-   {
-    "linha": "60 → 30",
-    "nota": "segunda meia-vida, 20h"
+    "linha": "30 mg (20h)",
+    "nota": "duas metades: 14h e 20h"
    }
   ],
   "visual": {
@@ -1185,7 +1181,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P172b9048": {
   "n": "25",

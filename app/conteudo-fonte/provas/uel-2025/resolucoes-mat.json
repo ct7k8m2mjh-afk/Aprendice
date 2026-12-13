@@ -496,44 +496,43 @@
    "passos": [
     {
      "faz": "Iguale o saldo a zero",
-     "conta": "C · j^n − P · (j^n − 1)/(j − 1) = 0 → C · j^n = P · (j^n − 1)/(j − 1)",
+     "conta": "C × j^n − P × (j^n − 1)/(j − 1) = 0 → C × j^n = P × (j^n − 1)/(j − 1)",
      "porque": "Quitar a dívida é saldo devedor zero.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o denominador",
-     "conta": "C · j^n = P · (j^n − 1)/(j − 1) → C · (j − 1) · j^n = P · j^n − P",
+     "conta": "C × (j − 1) × j^n = P × (j^n − 1) → C × (j − 1) × j^n = P × j^n − P",
      "porque": "O (j − 1) que divide passa multiplicando para o outro lado.",
      "tipo": "calcular"
     },
     {
      "faz": "Ponha j^n em evidência",
-     "conta": "P = P · j^n − C · (j − 1) · j^n → P = j^n · (P − C · (j − 1))",
+     "conta": "P = P × j^n − C × (j − 1) × j^n → P = j^n × (P − C × (j − 1))",
      "porque": "Os termos com j^n vão para um lado e o P sozinho para o outro.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole j^n e aplique o log",
-     "conta": "j^n = P/(P − C · (j − 1)) → n = log_j (P/(P − C · (j − 1)))",
-     "porque": "Pela condição C · j − C < P, o denominador P − C · (j − 1) é positivo, então o logaritmo existe.",
+     "conta": "j^n = P/(P − C × (j − 1)) → n = log_j (P/(P − C × (j − 1)))",
+     "porque": "Pela definição de logaritmo, j^n = k quer dizer n = log_j k (a base do log é a base da potência). Pela condição C × j − C < P, o denominador P − C × (j − 1) é positivo, então o logaritmo existe.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "n = log_j (P/(P − C · (j − 1))) → alternativa E",
-     "porque": "Base j e fração exatamente como na E.",
+     "porque": "Base j e fração exatamente como na alternativa E.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa E — n = logj [P/(P − C · (j − 1))], o logaritmo na base j de P/(P − C · (j − 1)).",
+   "resposta": "Alternativa E — n = log_j (P/(P − C × (j − 1))), o logaritmo na base j de P/(P − C × (j − 1)).",
    "checagem": "Teste com números: C = 100, j = 1,1 e P = 20 dão n = log_1,1 (20/10) ≈ 7,27, e D(7,27) = 100 · 1,1^n − 20 · (1,1^n − 1)/0,1 = 0. Fecha.",
    "erradas": {
-    "A": "Quem marca A chega certo a j^n = P/(P − C · (j − 1)), mas usa log na base C. Para tirar o n do expoente, a base do log tem de ser a base da potência: j.",
-    "B": "B não confere: −P/(P − C · (j − 1)) é negativo, porque P − C · (j − 1) > 0; não existe log de número negativo.",
-    "C": "Quem marca C troca j − 1 por j + 1 ao isolar j^n. O fator que multiplica C vem do denominador j − 1 do enunciado. Com j + 1, a fração fica sempre negativa (como P < C, o denominador P − C · (j + 1) é negativo), e não existe log de número negativo.",
-    "D": "D sai de trocar o sinal ao mover o termo: P · j^n + C · (j − 1) · j^n = P. A fração fica menor que 1 e daria n negativo."
+    "A": "Chega certo a j^n = P/(P − C × (j − 1)), mas usa log na base C. Para tirar o n do expoente, a base do log tem de ser a base da potência: j.",
+    "B": "Juntando os termos com j^n à esquerda, sai j^n × (C × (j − 1) − P) = −P; trocar o denominador para P − C × (j − 1) sem trocar o sinal do −P dá esta fração, que é negativa, e não existe log de número negativo. Além disso, a base tem de ser j, não P.",
+    "C": "Troca j − 1 por j + 1 ao isolar j^n, mas o fator que multiplica C vem do denominador j − 1 do enunciado. Com j + 1, o denominador P − C × (j + 1) é negativo (P < C), e não existe log de número negativo.",
+    "D": "Passa C × (j − 1) × j^n para o lado do P × j^n sem trocar o sinal: escreve P × j^n + C × (j − 1) × j^n = P e chega a P/(P + C × (j − 1)). Essa fração é menor que 1 e daria n negativo; com a troca de sinal certa, fica P − C × (j − 1)."
    },
-   "armadilha": "Ao mover C · (j − 1) · j^n para o lado do P · j^n, o sinal troca: fica P − C · (j − 1), não P + C · (j − 1).",
+   "armadilha": "Ao mover C × (j − 1) × j^n para o lado do P × j^n, o sinal troca: quem não troca chega a P + C × (j − 1) no denominador, alternativa D. O certo é P − C × (j − 1).",
    "alerta": "",
    "essencial": {
     "pede": "O número de parcelas n que zera o saldo devedor.",
@@ -549,23 +548,23 @@
   ],
   "quadro": [
    {
-    "linha": "C · j^n = P · (j^n − 1)/(j − 1)",
+    "linha": "C × j^n = P × (j^n − 1)/(j − 1)",
     "nota": "D(n) = 0"
    },
    {
-    "linha": "C · (j − 1) · j^n = P · j^n − P",
+    "linha": "C × (j − 1) × j^n = P × j^n − P",
     "nota": "(j − 1) passa multiplicando"
    },
    {
-    "linha": "P = j^n · (P − C · (j − 1))",
+    "linha": "P = j^n × (P − C × (j − 1))",
     "nota": "j^n em evidência"
    },
    {
-    "linha": "j^n = P/(P − C · (j − 1))",
-    "nota": "isolar j^n"
+    "linha": "j^n = P/(P − C × (j − 1))",
+    "nota": "isola j^n"
    },
    {
-    "linha": "n = log_j (P/(P − C · (j − 1)))",
+    "linha": "n = log_j (P/(P − C × (j − 1)))",
     "nota": "definição de log"
    }
   ],
@@ -579,7 +578,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P02cbda16": {
   "n": "33",

@@ -265,8 +265,8 @@
    "passos": [
     {
      "faz": "Mude de base",
-     "conta": "(log x/log 2) × (log x/log 3) = log 2 × log 3",
-     "porque": "Mudança para a base 10.",
+     "conta": "log₂ x × log₃ x = log 2 × log 3 → (log x/log 2) × (log x/log 3) = log 2 × log 3",
+     "porque": "Mudança de base: logₐ x = log x/log a, com log na base 10 (a nota da prova diz que log sem base é base 10). Assim os dois lados ficam na mesma base.",
      "tipo": "calcular"
     },
     {
@@ -278,28 +278,28 @@
     {
      "faz": "Tire a raiz",
      "conta": "log x₁ = log 2 × log 3 | log x₂ = −log 2 × log 3",
-     "porque": "Duas soluções, com sinais opostos.",
+     "porque": "Se um número ao quadrado dá c², ele é c ou −c. Os dois valores servem: x = 10 elevado a ±(log 2 × log 3) é positivo, como pede o domínio R+.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as soluções",
-     "conta": "log (x₁ × x₂) = log x₁ + log x₂ = 0 → x₁ × x₂ = 1 → alternativa A",
-     "porque": "Log do produto é soma dos logs, e eles se cancelam.",
+     "conta": "log (x₁ × x₂) = log x₁ + log x₂ = 0 → x₁ × x₂ = 10⁰ = 1",
+     "porque": "Log do produto é a soma dos logs, e as duas raízes têm sinais opostos e se cancelam. Log igual a 0 quer dizer que o número é 10⁰ = 1. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1.",
    "checagem": "As soluções são 10^c e 10^(−c), com c = log 2 × log 3 ≈ 0,144: uma é o inverso da outra, e o produto de um número pelo seu inverso é 1.",
    "erradas": {
-    "B": "6 é 2 × 3, o produto das bases; as soluções são inversas uma da outra, e seu produto é 1.",
-    "C": "3 é uma das bases, não o produto das soluções.",
-    "D": "2 é uma das bases, não o produto das soluções."
+    "B": "6 sai de achar que as soluções são as próprias bases, x = 2 e x = 3, comparando log₂ x × log₃ x com log 2 × log 3, e multiplicar: 2 × 3 = 6. Mas x = 2 dá log₂ 2 × log₃ 2 = log₃ 2 ≈ 0,63, e o lado direito é log 2 × log 3 ≈ 0,14.",
+    "C": "3 sai de tomar só a base 3 como solução, comparando log₃ x com log 3. Mas x = 3 dá log₂ 3 × log₃ 3 = log₂ 3 ≈ 1,58, e o lado direito é log 2 × log 3 ≈ 0,14.",
+    "D": "2 sai de tomar só a base 2 como solução, comparando log₂ x com log 2. Mas x = 2 dá log₂ 2 × log₃ 2 = log₃ 2 ≈ 0,63, e o lado direito é log 2 × log 3 ≈ 0,14."
    },
-   "armadilha": "Esquecer a solução negativa de (log x)² e ficar com um único valor de x.",
+   "armadilha": "Achar que as soluções são as próprias bases, x = 2 e x = 3, e marcar o produto 6, a alternativa B. Resolvendo, log x = ±(log 2 × log 3): as soluções são inversas uma da outra, e o produto é 1.",
    "alerta": "",
    "essencial": {
     "pede": "O produto das duas soluções.",
-    "chave": "(log x)² = (log 2 · log 3)² → log x₁ = −log x₂ → x₁x₂ = 1.",
+    "chave": "(log x)² = (log 2 × log 3)² → log x₁ = −log x₂ → x₁ × x₂ = 1.",
     "cuidado": "Quadrado tem duas raízes."
    }
   },
@@ -311,28 +311,20 @@
   ],
   "quadro": [
    {
-    "linha": "(log x)/(log 2) × (log x)/(log 3) = log 2 × log 3",
-    "nota": "muda para base 10"
+    "linha": "(log x/log 2) × (log x/log 3) = log 2 × log 3",
+    "nota": "muda para a base 10"
    },
    {
     "linha": "(log x)² = (log 2 × log 3)²",
     "nota": "multiplica por log 2 × log 3"
    },
    {
-    "linha": "log x = ±log 2 × log 3",
-    "nota": "tira a raiz"
-   },
-   {
-    "linha": "log x₁ + log x₂ = 0",
+    "linha": "log x₂ = −log 2 × log 3",
     "nota": "raízes opostas"
    },
    {
-    "linha": "log (x₁ × x₂) = 0",
-    "nota": "soma vira produto"
-   },
-   {
-    "linha": "x₁ × x₂ = 1",
-    "nota": "10⁰ = 1"
+    "linha": "x₁ × x₂ = 10⁰ = 1",
+    "nota": "log igual a 0"
    }
   ],
   "visual": null,
@@ -345,7 +337,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf42d49e8": {
   "n": "19",
