@@ -1,0 +1,91 @@
+/* "A matéria inteira" (Matemática): base comum dos três desenhos. Tokens e fontes vêm de base.css.
+   Aqui ficam só o topo (igual ao do livro aprovado), os botões do sistema, a busca e os tons das 6 áreas. */
+:root{
+  /* tons das áreas: sempre dentro do azul da Matemática, do mais fundo ao mais aberto */
+  --a1:#141F63;--a2:#1B2F8F;--a3:#1F3FA6;--a4:#2454C4;--a5:#2B66DA;--a6:#1E78D2;--a-ink:#FFFFFF;
+  --sombra:rgba(10,11,14,.26);
+  --trilha:color-mix(in srgb,var(--tinta) 30%,var(--folha));
+  --toque:color-mix(in srgb,var(--tinta) 7%,transparent);
+  --toque2:color-mix(in srgb,var(--tinta) 12%,transparent);
+  --lima-tinta:#17181C;
+}
+:root[data-theme="dark"]{
+  --a1:#C3D0FD;--a2:#A6BAFA;--a3:#8AA6F8;--a4:#6B93F6;--a5:#5C8AEC;--a6:#58A2EE;--a-ink:#0C0D10;
+  --sombra:rgba(0,0,0,.6);
+  --trilha:color-mix(in srgb,var(--tinta) 34%,var(--folha));
+}
+.ar1{--ac:var(--a1)}.ar2{--ac:var(--a2)}.ar3{--ac:var(--a3)}.ar4{--ac:var(--a4)}.ar5{--ac:var(--a5)}.ar6{--ac:var(--a6)}
+
+html,body{height:100%}
+body{overflow-x:hidden;display:flex;flex-direction:column;min-height:100%}
+main{flex:1;min-height:0;outline:0}
+[hidden]{display:none!important}
+a{color:inherit}
+p,ol,ul{margin:0}ol,ul{padding:0;list-style:none}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pula{position:absolute;left:12px;top:-60px;background:var(--tinta);color:var(--papel);padding:8px 14px;border-radius:8px;z-index:99;font-weight:600}
+.pula:focus{top:8px}
+/* foco de teclado em tinta: o lima fica só no "você está aqui" */
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+main:focus-visible{outline:0}
+.nome{font-family:var(--nome);color:var(--p);font-weight:700}
+mark{background:var(--p-suave);color:var(--tinta);font-weight:700;border-radius:3px;padding:0 1px}
+
+/* ---------- topo ---------- */
+.topo{height:56px;flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,440px) minmax(0,1fr);align-items:center;gap:24px;padding:0 28px;border-bottom:1px solid var(--linha);background:var(--papel);position:relative;z-index:30}
+.trilha{display:flex;align-items:center;gap:10px;min-width:0;font-size:15px;color:var(--lapis);white-space:nowrap}
+.trilha a{text-decoration:none;border-radius:4px}
+.trilha a:hover{text-decoration:underline;text-underline-offset:4px}
+.trilha .nome{font-size:27px;line-height:1;position:relative;top:1px}
+.trilha .sep{flex:none;width:7px;height:12px;fill:none;stroke:var(--fraco);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trilha .fim{color:var(--tinta);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.busca{position:relative;display:flex;align-items:center}
+.busca>svg{position:absolute;left:13px;width:17px;height:17px;fill:none;stroke:var(--lapis);stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.busca input{width:100%;height:40px;padding:0 42px 0 40px;border:1px solid var(--borda2);border-radius:10px;background:var(--folha);color:var(--tinta);font:500 15px var(--txt)}
+.busca input::placeholder{color:var(--fraco)}
+.busca input:focus{border-color:var(--p);outline:2px solid var(--tinta);outline-offset:2px}
+.busca input::-webkit-search-cancel-button{-webkit-appearance:none}
+.busca kbd{position:absolute;right:11px;font:600 13.5px/1 var(--txt);color:var(--fraco);border:1px solid var(--borda2);border-radius:5px;padding:3px 7px;pointer-events:none}
+.busca input:focus~kbd,.busca input:not(:placeholder-shown)~kbd{opacity:0}
+.ferr{display:flex;justify-content:flex-end;gap:8px}
+.bt{display:inline-flex;align-items:center;height:38px;padding:0 14px;border:1px solid var(--borda2);border-radius:10px;background:transparent;font:600 14.5px var(--txt);color:var(--tinta);white-space:nowrap;text-decoration:none}
+.bt:hover{border-color:var(--tinta)}
+.bt-tema{color:var(--lapis)}
+
+/* resultados da busca */
+.res{position:absolute;top:48px;left:-30px;right:-30px;max-height:min(70vh,560px);overflow-y:auto;background:var(--folha);border:1px solid var(--borda2);border-radius:12px;box-shadow:0 22px 44px -22px var(--sombra);padding:6px 0 8px;z-index:40}
+.res-g{padding:11px 18px 4px;font:600 14px/1 var(--txt);color:var(--fraco)}
+.res-i{display:grid;grid-template-columns:38px 1fr;align-items:baseline;gap:0 4px;width:100%;padding:8px 18px;border:0;background:none;text-align:left;font:500 16px/1.3 var(--txt);color:var(--tinta)}
+.res-i .n{font:800 17px/1 var(--titulo);color:var(--p);font-variant-numeric:tabular-nums}
+.res-i b{font:700 16.5px/1.25 var(--titulo);letter-spacing:-.01em}
+.res-i.top b{font:600 16px/1.3 var(--txt);letter-spacing:0}
+.res-i small{display:block;grid-column:2;font-size:13.5px;line-height:1.35;color:var(--lapis);margin-top:1px}
+.res-i:hover,.res-i[aria-selected="true"]{background:var(--toque)}
+.res-vazio{padding:16px 18px 12px;font-size:15.5px;color:var(--lapis)}
+
+/* ---------- botões do sistema: principal 56/13, secundário 46/11 ---------- */
+.bt-ir{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border:0;border-radius:13px;background:var(--p);color:var(--p-ink);font:600 18px/1 var(--txt);white-space:nowrap;text-decoration:none;transition:background .15s,transform .15s}
+.bt-ir svg,.bt-2 svg.seta{width:9px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.bt-ir:hover{background:color-mix(in srgb,var(--p) 86%,var(--tinta))}
+.bt-ir:hover svg{transform:translateX(3px)}
+.bt-ir:active{transform:translateY(1px)}
+.bt-2{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border:0;border-radius:11px;background:var(--toque);font:600 16px/1 var(--txt);color:var(--tinta);white-space:nowrap;text-decoration:none}
+.bt-2:hover{background:var(--toque2)}
+.bt-2.alto{height:56px;border-radius:13px;font-size:18px;padding:0 26px}
+.lk{border:0;background:none;padding:0;font:500 15px var(--txt);color:var(--lapis);text-decoration:underline;text-decoration-color:var(--borda2);text-underline-offset:4px;white-space:nowrap}
+.lk:hover{color:var(--tinta);text-decoration-color:var(--tinta)}
+
+/* aviso curto do protótipo */
+.aviso{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:70;max-width:min(92vw,640px);padding:13px 20px;background:var(--tinta);color:var(--papel);border-radius:12px;font-size:15.5px;font-weight:500;box-shadow:0 14px 30px -14px var(--sombra);animation:sobe .25s ease-out}
+@keyframes sobe{from{opacity:0;transform:translate(-50%,10px)}}
+
+/* marca de estado de um tópico (lista do capítulo em foco) */
+.tp{display:flex;align-items:flex-start;gap:10px;width:100%;padding:0;border:0;background:none;text-align:left;font:500 15.5px/1.3 var(--txt);color:var(--tinta);border-radius:6px}
+.tp:hover .tp-t{text-decoration:underline;text-decoration-color:var(--borda2);text-underline-offset:3px}
+.tp-m{flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;border:1.8px solid var(--borda2);display:grid;place-items:center}
+.tp-m svg{width:9px;height:9px;fill:none;stroke:var(--p-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:none}
+.tp.feito .tp-m{background:var(--p);border-color:var(--p)}.tp.feito .tp-m svg{display:block}
+.tp.feito{color:var(--lapis)}
+.tp.aqui{font-weight:700}.tp.aqui .tp-m{border-color:var(--p);border-width:4.5px}
+.tp.achado .tp-t{background:var(--p-suave);border-radius:3px;box-shadow:0 0 0 2px var(--p-suave)}
+.tp small{display:block;font:600 13.5px/1.2 var(--txt);color:var(--p);margin-top:1px}

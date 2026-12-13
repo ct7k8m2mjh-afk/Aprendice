@@ -27,3 +27,8 @@ Levada ao site em Matemática: `/m/mat/geral` abre o livro (as outras matérias 
 - Pergunta aberta na página de aprovação: o fundo padrão (`fundo-padrao`).
 - Só computador foi desenhado e feito; celular e tablet ficam para quando o dono retomar (regra "Só computador, por enquanto").
 - Lições dos outros 112 tópicos de Matemática: a escrever, cada uma passando pelas lentes (princípio 3).
+
+## Decisões de 13/12/2026 (página de aprovação)
+- Livro em **tela inteira** (sem o menu lateral do site): `rev-livro-menu`, escolha "Tela inteira". O modo alternativo `?menu=1` foi só para a comparação e sai do código.
+- Mapa da matéria inteira: desenho **Tabuleiro** (`rev-mapa-materia`, escolha "Tabuleiro"). Protótipo em `prototipo-tabuleiro/t2-tabuleiro/index.html` (kit em `prototipo-tabuleiro/kit/`: `materia.js` agrupa os capítulos em 6 áreas, une os nomes repetidos do índice e faz a busca). O progresso do protótipo é de exemplo; no site vem do progresso real do aluno.
+- Extras: marca-texto e palpite entram (Sim); "Só 5 minutos" não entra (Não, "está confuso").
