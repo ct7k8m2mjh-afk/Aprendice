@@ -734,33 +734,32 @@
    "pista": "Escreva os dois lados como potências de 3.",
    "passos": [
     {
-     "faz": "Iguale as bases",
-     "conta": "(3³)^(x² − x) > (3²)^(x − 1) → 3^(3x² − 3x) > 3^(2x − 2)",
-     "porque": "Potência de potência: multiplicam-se os expoentes.",
+     "faz": "Escreva tudo na base 3",
+     "conta": "27^(x² − x) > 9^(x − 1) → (3³)^(x² − x) > (3²)^(x − 1) → 3^(3x² − 3x) > 3^(2x − 2)",
+     "porque": "27 = 3 × 3 × 3 = 3³ e 9 = 3 × 3 = 3². Potência de potência multiplica os expoentes, (a^m)^n = a^(m × n): 3 × (x² − x) e 2 × (x − 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Compare os expoentes",
      "conta": "3x² − 3x > 2x − 2 → 3x² − 5x + 2 > 0",
-     "porque": "A base 3 é maior que 1: o sinal da desigualdade se mantém.",
+     "porque": "Com a mesma base 3, maior que 1, a potência maior tem o expoente maior: o sinal > se mantém. Passe 2x − 2 para a esquerda trocando os sinais (−2x e +2): −3x − 2x = −5x.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache as raízes",
-     "conta": "Δ = 25 − 24 = 1 → x = (5 ± 1)/6 → x = 1 ou x = 2/3",
-     "porque": "Bhaskara.",
+     "conta": "Δ = (−5)² − 4 × 3 × 2 = 25 − 24 = 1 | x = (5 + 1)/6 = 1 | x = (5 − 1)/6 = 4/6 = 2/3",
+     "porque": "As raízes (valores que zeram 3x² − 5x + 2) saem da fórmula de Bhaskara para ax² + bx + c: Δ = b² − 4ac e x = (−b ± √Δ)/(2a). Aqui a = 3, b = −5, c = 2; √1 = 1 e 2 × 3 = 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Estude o sinal",
-     "conta": "parábola aberta para cima: positiva fora das raízes → x < 2/3 ou x > 1",
-     "porque": "Entre as raízes a expressão é negativa.",
+     "conta": "x < 2/3 ou x > 1",
+     "porque": "O x² tem o número 3, positivo: o gráfico de 3x² − 5x + 2 é uma parábola (curva em U) aberta para cima, negativa entre as raízes 2/3 e 1 e positiva fora delas. A inequação pede maior que zero: fora das raízes.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "S = {x ∈ ℝ / x < 2/3 ou x > 1} → alternativa A",
-     "porque": "É o conjunto da alternativa A.",
+     "porque": "S = {x ∈ ℝ / x < 2/3 ou x > 1}, o conjunto da alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -768,11 +767,11 @@
    "checagem": "Teste: x = 0 (fora das raízes) dá 27⁰ = 1 > 9^(−1) = 1/9, verdadeiro. x = 0,8 (entre as raízes) dá expoentes 3 × (−0,16) = −0,48 e 2 × (−0,2) = −0,4, e −0,48 não é maior que −0,4: falso.",
    "erradas": {
     "B": "É o intervalo entre as raízes, onde 3x² − 5x + 2 é negativo; a inequação pede positivo.",
-    "C": "x > 2/3 inclui valores entre 2/3 e 1, que não servem (x = 0,8, por exemplo), e exclui x < 2/3, que serve.",
-    "D": "Usa as raízes −1/3 e 2, que não são as de 3x² − 5x + 2; as raízes são 2/3 e 1.",
-    "E": "Usa as raízes −1/3 e 2, que não são as da inequação, e ainda o intervalo entre elas."
+    "C": "x > 2/3 parte da menor raiz e segue para a direita, como se a expressão fosse positiva depois de 2/3. Mas entre 2/3 e 1 ela é negativa (x = 0,8 dá 3 × 0,8² − 5 × 0,8 + 2 = −0,08), e para x < 2/3 ela é positiva e ficou de fora.",
+    "D": "−1/3 e 2 saem de errar o sinal do 2 ao passar 2x − 2 para a esquerda: 3x² − 5x − 2 > 0, com raízes (5 ± 7)/6, ou seja, 2 e −1/3; fora delas, x < −1/3 ou x > 2. O certo é +2: raízes 2/3 e 1.",
+    "E": "−1/3 < x < 2 junta dois enganos: o sinal do 2 trocado (3x² − 5x − 2, com raízes −1/3 e 2) e o intervalo entre as raízes, onde a expressão é negativa. O certo é 3x² − 5x + 2 > 0: fora das raízes 2/3 e 1."
    },
-   "armadilha": "Escolher o intervalo entre as raízes: com a > 0 e sinal de maior, a solução fica fora delas.",
+   "armadilha": "Pegar o intervalo entre as raízes, 2/3 < x < 1, a alternativa B: ali 3x² − 5x + 2 é negativo, e a inequação pede maior que zero, fora das raízes.",
    "alerta": "",
    "essencial": {
     "pede": "O conjunto solução da inequação.",
@@ -787,6 +786,10 @@
    }
   ],
   "quadro": [
+   {
+    "linha": "27^(x² − x) > 9^(x − 1)",
+    "nota": "inequação dada"
+   },
    {
     "linha": "(3³)^(x² − x) > (3²)^(x − 1)",
     "nota": "escreve na base 3"
@@ -804,16 +807,16 @@
     "nota": "passa tudo para um lado"
    },
    {
-    "linha": "Δ = 25 − 24 = 1",
-    "nota": "discriminante"
+    "linha": "Δ = (−5)² − 4 × 3 × 2 = 25 − 24 = 1",
+    "nota": "Δ = b² − 4ac"
    },
    {
-    "linha": "x = (5 ± 1)/6",
-    "nota": "Bhaskara"
+    "linha": "x = (5 + 1)/6 = 1",
+    "nota": "raiz"
    },
    {
-    "linha": "x = 1 ou x = 2/3",
-    "nota": "raízes"
+    "linha": "x = (5 − 1)/6 = 4/6 = 2/3",
+    "nota": "raiz"
    },
    {
     "linha": "x < 2/3 ou x > 1",
@@ -830,7 +833,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P98ef6bec": {
   "n": "4",

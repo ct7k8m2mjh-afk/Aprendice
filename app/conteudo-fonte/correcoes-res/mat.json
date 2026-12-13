@@ -11859,5 +11859,152 @@
    "chave": "Exponencial não dá y negativo e bases diferentes cruzam no máximo uma vez; 3^(x + 66) = 3^(4x) dá x = 22.",
    "cuidado": "Curvas coladas no eixo x, à esquerda, não são cruzamento; o encontro real ocorre em x positivo."
   }
+ },
+ "f1509ef1": {
+  "antes": {
+   "texto": "Quando a incógnita está no expoente, o caminho é escrever os dois lados como potências da mesma base. Aqui a base natural é 2, porque 4 = 2² e 64 = 2^6. Duas regras fazem todo o serviço: potências de mesma base multiplicadas somam os expoentes, e divididas subtraem os expoentes. Falta uma terceira ideia: 1 dividido por uma potência é a mesma potência com o sinal do expoente trocado.",
+   "formulas": [
+    "2^m × 2^n = 2^(m + n) | 2^m/2^n = 2^(m − n)",
+    "4^x = (2²)^x = 2^(2x)",
+    "1/2^6 = 2^(−6)"
+   ],
+   "simbolos": [
+    [
+     "2^x",
+     "2 elevado a x, com o x desconhecido no expoente"
+    ],
+    [
+     "quadruplicar",
+     "multiplicar por 4"
+    ],
+    [
+     "2^(−6)",
+     "2 elevado a menos 6, que é 1/2^6 = 1/64"
+    ],
+    [
+     "(2²)^x",
+     "potência de potência: multiplicam-se os expoentes, 2 × x"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Traduza o texto em equação",
+    "conta": "(4 × 2^x)/4^x = 1/64",
+    "porque": "\"Quadruplicar 2^x\" é multiplicar por 4; \"dividir o resultado por 4^x\" coloca 4^x embaixo. O 1/64 é o valor que o enunciado garante para esse resultado.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Passe tudo para a base 2",
+    "conta": "4 = 2² | 4^x = (2²)^x = 2^(2x)",
+    "porque": "4 = 2 × 2 = 2². Potência de potência multiplica os expoentes, (a^m)^n = a^(m × n): (2²)^x = 2^(2x). Com tudo na base 2, dá para comparar expoentes no fim.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte os expoentes do lado esquerdo",
+    "conta": "(2² × 2^x)/2^(2x) = 2^(2 + x − 2x) = 2^(2 − x)",
+    "porque": "Multiplicação de mesma base soma os expoentes, o que dá 2 + x; a divisão subtrai o expoente de baixo, o que tira 2x. Sobra 2 + x − 2x = 2 − x.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva o lado direito como potência de 2",
+    "conta": "64 = 2^6 | 1/64 = 1/2^6 = 2^(−6)",
+    "porque": "64 = 2 × 2 × 2 × 2 × 2 × 2 = 2^6. Pela regra a^(−n) = 1/a^n, o inverso 1/2^6 é 2^(−6): o expoente fica negativo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Iguale os expoentes e resolva",
+    "conta": "2^(2 − x) = 2^(−6) → 2 − x = −6 → −x = −6 − 2 = −8 → x = 8",
+    "porque": "Com a mesma base, duas potências só são iguais se os expoentes forem iguais. Passando o 2 para o outro lado ele vira −2; depois multiplica-se tudo por −1 para o x ficar positivo: x = 8, a alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — x = 8",
+  "checagem": "Teste o 8 na frase original: 2^8 = 256, quadruplicado dá 4 × 256 = 1 024; e 4^8 = 65 536. A divisão 1 024/65 536 dá exatamente 1/64, que é o que o enunciado pede.",
+  "erradas": {
+   "B": "−8 sai de parar em −x = −8 e escrever x = −8, sem multiplicar por −1. Testando, com x = −8 a expressão vale 2^(2 + 8) = 2¹⁰ = 1 024, e não 1/64.",
+   "C": "−6 é o expoente do lado direito copiado como resposta: o aluno chega a 2^(2 − x) = 2^(−6) e marca o −6 em vez de resolver 2 − x = −6. O −6 é o valor do expoente, não o valor de x.",
+   "D": "4 = 6 − 2: sai de resolver 2 − x = −6 invertendo a ordem da subtração, como se fosse x = 6 − 2. Linha por linha: 2 − x = −6, depois −x = −8, depois x = 8.",
+   "E": "6 é o que sobra se o \"quadruplicar\" é ignorado: 2^x/4^x = 2^(x − 2x) = 2^(−x), e 2^(−x) = 2^(−6) dá x = 6. O fator 4 do começo soma 2 no expoente, e é ele que transforma 6 em 8."
+  },
+  "armadilha": "O 4 que multiplica entra como 2² e soma 2 no expoente: quem ignora esse 4 chega a 2^(−x) = 2^(−6), x = 6, e marca a alternativa E. Com o 4, fica 2^(2 − x) = 2^(−6) e x = 8.",
+  "essencial": {
+   "pede": "Achar x sabendo que quadruplicar 2^x e dividir por 4^x dá 1/64.",
+   "chave": "Levar tudo à base 2: 2^(2 − x) = 2^(−6), logo 2 − x = −6 e x = 8.",
+   "cuidado": "1/64 é 2^(−6); errar o sinal ao isolar x dá −8 ou 4, e ignorar o quadruplicar dá 6."
+  }
+ },
+ "e152c887": {
+  "antes": {
+   "texto": "Uma parábola com o número que multiplica x² negativo abre para baixo, então tem um ponto mais alto: o vértice, o \"ponto de máximo\". A abscissa do vértice é −(número que multiplica x)/(2 × número que multiplica x²), e a ordenada é o valor da função nessa abscissa. Atenção às letras: o enunciado chama o vértice de P(a, b). Achado o vértice, a condição g(a) = b vira uma equação exponencial, resolvida escrevendo os dois lados na mesma base.",
+   "formulas": [
+    "abscissa do vértice: x = −(número que multiplica x)/(2 × número que multiplica x²)",
+    "3^m = 3^n → m = n",
+    "9 = 3²"
+   ],
+   "simbolos": [
+    [
+     "P(a, b)",
+     "um ponto do plano: a é a coordenada x, b é a coordenada y"
+    ],
+    [
+     "ponto de máximo",
+     "o ponto mais alto do gráfico, o vértice da parábola que abre para baixo"
+    ],
+    [
+     "3^(−2x + k)",
+     "3 elevado à expressão −2x + k inteira"
+    ],
+    [
+     "g(a) = b",
+     "o valor da função g calculado em x = a tem de dar exatamente b"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Veja por que o vértice é o máximo",
+    "porque": "Em f(x) = −x² + 2x + 8 o número que multiplica x² é −1, negativo: a parábola (o gráfico em forma de U) abre para baixo, e o vértice, seu ponto mais alto, é o ponto de máximo P(a, b).",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Ache a abscissa do vértice",
+    "conta": "x = −2/(2 × (−1)) → x = −2/(−2) → x = 1",
+    "porque": "A abscissa (o x) do vértice é −(número que multiplica x)/(2 × número que multiplica x²): é o x em que a parábola para de subir e começa a descer. Negativo dividido por negativo dá positivo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache a altura do vértice",
+    "conta": "f(1) = −1² + 2 × 1 + 8 = −1 + 2 + 8 = 9",
+    "porque": "A altura do topo é o valor da função na abscissa do vértice. Cuidado com o sinal: −1² significa menos (1 × 1), ou seja, −1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva o que a condição g(a) = b exige",
+    "conta": "g(1) = 3^(−2 × 1 + k) = 3^(k − 2) = 9",
+    "porque": "O ponto de máximo é P(1, 9): a = 1 e b = 9, e g(a) = b vira g(1) = 9. No expoente −2x + k, x = 1 deixa k − 2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Iguale as bases e resolva",
+    "conta": "3^(k − 2) = 3² → k − 2 = 2 → k = 2 + 2 → k = 4",
+    "porque": "9 = 3 × 3 = 3². Com a mesma base 3, duas potências só são iguais se os expoentes forem iguais. O −2 passa para a direita como +2: k = 4, a alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — k = 4",
+  "checagem": "Teste k = 4 na função g: g(1) = 3^(−2 × 1 + 4) = 3² = 9, exatamente a altura do vértice. E confirme o vértice por simetria, sem fórmula: f(0) = 8 e f(2) = −4 + 4 + 8 = 8 têm a mesma altura, então o topo está no meio dos dois, em x = 1.",
+  "erradas": {
+   "A": "2 sai de esquecer o −2x e resolver apenas 3^k = 9, que dá k = 2. O a = 1 tem de entrar no expoente: −2 × 1 + k = k − 2, e esse −2 muda a resposta em duas unidades.",
+   "B": "3 sai de igualar o expoente a 1 em vez de 2 (k − 2 = 1), como se 9 fosse 3¹; mas 9 = 3 × 3 = 3², então k − 2 = 2 e k = 4. Com k = 3, g(1) = 3^(−2 + 3) = 3, e não 9.",
+   "D": "1 é a coordenada a do ponto P, não o k: o aluno acha o vértice (1, 9), vê o 1 na lista de alternativas e marca, esquecendo que a pergunta é sobre o k da função g.",
+   "E": "0 sai de trocar o sinal do expoente: lendo g(1) como 3^(2 + k) = 9 = 3², vem 2 + k = 2 e portanto k = 0. O expoente é −2x + k, então em x = 1 ele vale k − 2 e não k + 2."
+  },
+  "armadilha": "Esquecer o −2x no expoente e resolver 3^k = 9 dá k = 2, a alternativa A: em x = 1 o expoente é −2 × 1 + k = k − 2, e k − 2 = 2 dá k = 4.",
+  "essencial": {
+   "pede": "Achar k em g(x) = 3^(−2x + k), com g(a) = b no ponto de máximo P(a, b) de f.",
+   "chave": "O vértice de f é (1, 9); então g(1) = 3^(k − 2) = 9 dá k − 2 = 2 e k = 4.",
+   "cuidado": "Em x = 1 o expoente é k − 2, não k; ignorar o −2x e resolver 3^k = 9 dá k = 2."
+  }
  }
 }
