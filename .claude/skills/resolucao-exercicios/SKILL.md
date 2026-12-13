@@ -118,4 +118,4 @@ O que os fracos fazem e deve ser evitado: marcar a letra sem comentar as erradas
 - [ ] Cada letra errada tem origem real ("sai de…") ou teste objetivo ("não confere…"), sem especulação.
 - [ ] A `armadilha` e o `essencial` estão preenchidos.
 - [ ] As contas foram conferidas por código e o JSON é válido.
-- [ ] Vi a resolução renderizada no app (claro, escuro, 390 px) quando for integrar.
+- [ ] Vi a resolução renderizada no app (claro e escuro, 1280 e 1440 px — só computador por enquanto, dono 13/12/2026) quando for integrar.

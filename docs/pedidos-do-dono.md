@@ -128,3 +128,7 @@ Tudo o que o dono envia (texto, imagem, prancha) tem uso e fica registrado com d
 
 - Dono (12/12, depois): "eu só quero que as últimas 3 fiquem no artefato, o resto sai e sempre atualizando. automatize isso" e "pare de colocar essas informações inúteis". Como ficou: a página mostra sozinha só as 3 decisões mais novas (a mais nova em cima); alternativas da mesma decisão (mesmo `grupo` "Tela · ...") contam como uma decisão e aparecem como abas. Sem lista lateral, contadores, selos nem dicas: título, até 2 frases, antes e depois, Não e Sim. Clicar na imagem abre ela inteira (Antes/Depois no mesmo lugar, Ampliar com arrastar, Esc fecha).
 - Regra para as sessões: proposta nova vai sempre no **fim** de `const P = [...]`; texto com no máximo 2 frases.
+
+## 13/12/2026 — Só computador, por enquanto
+- Dono: "A produção do site no celular está travada, eu não quero que seja continuado no celular por enquanto. Só quando eu falar. Por enquanto as sessões trabalham só em cima da interface do computador e esquecem que tem outros dispositivos. O acesso ao site só vai ser pelo PC, então não precisa ficar fazendo ajustes no celular, design no celular; isso vai ser feito depois, tudo de uma vez só, quando o PC estiver pronto, e ele vai ser a referência."
+- Aplicado no `CLAUDE.md` (regra "Só computador, por enquanto", princípios 8 e 9, Plataforma), no `DESIGN.md`, no agente `revisor-design`, no prompt da Coordenação de design e nos prompts dos 5 designers.
