@@ -1,7 +1,7 @@
 import { useRegiao } from '../ui/FiltroRegiao';
 import { filtraTema, questoesTreinoGeral } from '../logica/regiao';
 import { Link, useParams } from 'react-router-dom';
-import { useEffect, useLayoutEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { urlCapa, useMateria, useQuestaoComTexto, type MateriaCarregada } from '../dados/conteudo';
 import { CAIXA_CAPA } from '../dados/capas';
 import { MATERIAS, ORDEM_MENU, materia as infoMateria } from '../dados/materias';
@@ -284,16 +284,17 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
       : `Em dia: a próxima volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`;
   const apoio = vazio ? `Com ${SAIDA} acertos em dias diferentes, a questão sai`
     : `${er.emRevisao} em revisão` + (er.superadas > 0 ? ` · ${er.superadas} ${er.superadas === 1 ? 'já superada' : 'já superadas'}` : '');
-  const rotulo = vazio
-    ? `Revise seus erros. Nenhum erro na revisão. A questão que você errar volta aqui na data certa, até você acertar ${SAIDA} vezes em dias diferentes.`
-    : cheio
-      ? `Revise seus erros. ${principal}. Abre a primeira: ${fonte}, ${sub}; ${marcou(letra)}.` + (fila.length ? ` Na fila também: ${plural(fila.length, 'questão', 'questões')}.` : '')
-      : `Revise seus erros. Em dia. ${plural(er.emRevisao, 'questão', 'questões')} em revisão. A próxima, ${fonte}, ${sub}, volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}; ${marcou(letra)}.`;
+  // o que a folha e a fila mostram, dito ao leitor de tela (elas ficam aria-hidden); o nome do bloco sai do texto visível
+  const descricao = vazio
+    ? `A questão que você errar volta aqui na data certa, até você acertar ${SAIDA} vezes em dias diferentes.`
+    : (cheio ? `Abre a primeira: ${fonte}, ${sub}; ${marcou(letra)}.` : `A próxima, ${fonte}, ${sub}, volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}; ${marcou(letra)}.`)
+      + (fila.length ? ` Na fila também: ${plural(fila.length, 'questão', 'questões')}.` : '');
+  const idTit = useId();
   const classe = 'grande-item er-bloco' + (cheio ? ' er-cheio' : ' er-calmo') + (vazio ? ' er-vazio' : '');
 
   const miolo = (
     <>
-      <span className="er-cab"><b className="grande-tit">Revise seus erros</b></span>
+      <span className="er-cab"><b className="grande-tit" id={idTit}>Revise seus erros</b></span>
       <span className={'er-folha' + (vazio ? ' er-exemplo' : '') + (anima ? ' er-anima' : '')} aria-hidden>
         {vazio && <span className="er-etq">exemplo</span>}
         {!vazio && (
@@ -329,11 +330,12 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
         {cheio && <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>}
         <span className="grande-num er-total">{principal}<small>{apoio}</small></span>
       </span>
+      <span className="sr">{descricao}</span>
     </>
   );
   return cheio && folhaId
-    ? <Link to={`/m/${mc.id}/q/${folhaId}?ctx=revisao`} className={classe} aria-label={rotulo}>{miolo}</Link>
-    : <div className={classe} role="group" aria-label={rotulo}>{miolo}</div>;
+    ? <Link to={`/m/${mc.id}/q/${folhaId}?ctx=revisao`} className={classe}>{miolo}</Link>
+    : <div className={classe} role="group" aria-labelledby={idTit}>{miolo}</div>;
 }
 
 const LETRAS_ALT: Letra[] = ['A', 'B', 'C', 'D', 'E'];
