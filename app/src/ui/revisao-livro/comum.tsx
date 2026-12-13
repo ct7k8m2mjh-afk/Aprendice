@@ -8,7 +8,9 @@ export function k(...nomes: (string | false | null | undefined)[]): string {
 }
 
 export const reduz = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const baixa = () => typeof matchMedia === 'function' && matchMedia('(max-height: 720px)').matches;
+/** Janela baixa (ex.: 1366x657, 1280x720): a tela liga a classe lv-baixa na raiz (telas/RevisaoLivro.tsx) e o estilo
+ *  usa cabeçalhos mais compactos; aqui, as medidas feitas em código (o mapa) seguem a mesma regra. */
+export const baixa = () => typeof document !== 'undefined' && !!document.querySelector('.lv.lv-baixa');
 
 /* ---------- desenhos pequenos (traço, sem preenchimento) ---------- */
 export const Seta = () => <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M3 3l6 7-6 7" /></svg>;
@@ -37,6 +39,8 @@ export interface OpcAbre { passo?: number; tudo?: boolean; onde?: PassoParada; m
 
 export interface LivroCtx {
   m: MateriaId;
+  /** modo com o menu do site (?menu=1): os endereços de dentro do livro levam o parâmetro junto */
+  menu: boolean;
   licao: Licao;
   spreads: Spread[];
   vista: VistaLicao;

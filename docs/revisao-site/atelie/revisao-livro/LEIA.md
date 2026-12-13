@@ -16,6 +16,8 @@ Levada ao site em Matemática: `/m/mat/geral` abre o livro (as outras matérias 
 - Conteúdo em dados: `docs/revisao/mat/licoes/M10.4.json`, formato em `docs/revisao/FORMATO-LICAO.md`.
 - Extras aprovados pelo dono em 13/12/2026 e já no site: marca-texto do aluno (vai para a Folha de véspera) e o palpite escrito na pergunta (volta no fecho). Não entram: "Só 5 minutos" (Não) e o mapa da matéria inteira (aprovado, com desenho novo a propor).
 
+- Decisão aberta para o dono: tela inteira sem o menu do site (como o protótipo; é o padrão) ou o livro dentro da casca, com o menu à vista. A segunda está pronta para comparar, só pelo endereço: `/m/mat/geral?menu=1`.
+
 ## Protótipo (referência visual)
 `prototipo/v2-unificada/index.html` (abre por file://) com o kit em `prototipo/kit/`:
 `conteudo.js` (lição M10.4, Ciclo trigonométrico e arcos, conferida pela lente de fatos em 12/12), `ciclo.js` (figura animada), `indice.js` (índice real de `docs/revisao/mat/geral.json`), `base.css`.

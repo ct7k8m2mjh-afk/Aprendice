@@ -57,6 +57,22 @@ export function RevisaoLivroTela() {
   const existe = useCallback((id: string) => porId.has(id), [porId]);
   const comLicao = useMemo(() => new Set(ind?.licoes || []), [ind]);
 
+  // modo alternativo em avaliação pelo dono: ?menu=1 mostra o livro DENTRO da casca do site (menu lateral e barra do site
+  // visíveis); sem o parâmetro, a tela inteira de sempre. O parâmetro acompanha todos os endereços de dentro do livro.
+  const comMenu = qs.get('menu') === '1';
+  const rl = useCallback((t: string, o: Parameters<typeof rotaLivro>[2] = {}) => rotaLivro(m, t, { ...o, menu: comMenu }), [m, comMenu]);
+  const rs = rotaSumario(m, comMenu);
+  const [buscaAberta, setBuscaAberta] = useState(false);
+  // janela baixa: cabeçalhos compactos (classe lv-baixa). Até 720 px na tela inteira (como o protótipo); com o menu do
+  // site, a barra dele fica por cima do livro, então a regra começa em 810 px
+  const limiteBaixa = comMenu ? 810 : 720;
+  const [janelaBaixa, setJanelaBaixa] = useState(() => typeof innerHeight === 'number' && innerHeight <= limiteBaixa);
+  useEffect(() => {
+    const f = () => setJanelaBaixa(innerHeight <= limiteBaixa);
+    f(); addEventListener('resize', f);
+    return () => removeEventListener('resize', f);
+  }, [limiteBaixa]);
+
   const noSumario = parte === 'sumario';
   const topico = parte && !noSumario ? porId.get(parte) || null : null;
   // o capítulo aberto: o da rota ou, no sumário, o último que o aluno abriu
@@ -132,14 +148,14 @@ export function RevisaoLivroTela() {
   const ir = useCallback((spread: string, opc?: OpcAbre) => {
     if (!idAberto) return;
     const estado = opc && (opc.onde || opc.marca) ? { onde: opc.onde, marca: opc.marca, n: Date.now() } : undefined;
-    nav(rotaLivro(m, idAberto, { p: spread, ...(opc?.tudo ? { passo: 'tudo' as const } : opc?.passo != null ? { passo: opc.passo } : {}) }), { state: estado });
-  }, [m, idAberto, nav]);
+    nav(rl(idAberto, { p: spread, ...(opc?.tudo ? { passo: 'tudo' as const } : opc?.passo != null ? { passo: opc.passo } : {}) }), { state: estado });
+  }, [rl, idAberto, nav]);
   const passoPag = useCallback((d: 1 | -1) => {
     if (!topico) return;
     if (spreads.length) { const n = Math.max(0, Math.min(spreads.length - 1, iSpread + d)); if (n !== iSpread) ir(spreads[n].id); return; }
     const i = topicos.indexOf(topico), viz = topicos[i + d];
-    if (viz) nav(rotaLivro(m, viz.id));
-  }, [topico, spreads, iSpread, ir, topicos, nav, m]);
+    if (viz) nav(rl(viz.id));
+  }, [topico, spreads, iSpread, ir, topicos, nav, rl]);
   const avanca = (d: 1 | -1) => { if (virando) return; if (ganchos.current?.avanca?.(d)) return; if (spreads.length) passoPag(d); };
 
   /* ---------- "Errei uma questão" ---------- */
@@ -154,7 +170,7 @@ export function RevisaoLivroTela() {
   useEffect(() => { if (duvida) modalRef.current?.querySelector<HTMLButtonElement>('.lv-dv')?.focus(); }, [duvida]);
   // ?duvida=1 abre a pergunta "Qual é a sua dúvida?" por cima do mapa
   const pediuDuvida = qs.get('duvida') === '1';
-  useEffect(() => { if (pediuDuvida && licao && topico && licao.id === topico.id) { setDuvida(true); nav(rotaLivro(m, topico.id), { replace: true }); } }, [pediuDuvida, licao, topico, nav, m]);
+  useEffect(() => { if (pediuDuvida && licao && topico && licao.id === topico.id) { setDuvida(true); nav(rl(topico.id), { replace: true }); } }, [pediuDuvida, licao, topico, nav, rl]);
 
   /* ---------- progresso do capítulo ---------- */
   const antesDeZerar = useRef<ProgressoLicao | undefined>(undefined);
@@ -162,7 +178,7 @@ export function RevisaoLivroTela() {
     if (!licao || !idAberto) return null;
     const id = idAberto;
     return {
-      m, licao, spreads: spreadsDaLicao(licao), vista, rota, reler,
+      m, menu: comMenu, licao, spreads: spreadsDaLicao(licao), vista, rota, reler,
       defineRota: (r) => setRotas((a) => ({ id, rota: r, reler: a.id === id ? a.reler : null })),
       defineReler: (b) => setRotas((a) => ({ id, rota: a.id === id ? a.rota : null, reler: b })),
       ir, abreDuvida,
@@ -177,7 +193,7 @@ export function RevisaoLivroTela() {
       mostraPop: setPop,
       fala: setVoz, ganchos,
     };
-  }, [m, licao, idAberto, vista, rota, reler, ir, abreDuvida]);
+  }, [m, comMenu, licao, idAberto, vista, rota, reler, ir, abreDuvida]);
   // a página que está saindo fica como estava quando a folha começou a virar (o progresso gravado na virada não a redesenha)
   const ctxParado = useRef<LivroCtx | null>(null);
   if (!virada.saindo) ctxParado.current = ctx;
@@ -216,7 +232,7 @@ export function RevisaoLivroTela() {
   teclas.current = (e: KeyboardEvent) => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     const al = e.target as HTMLElement, emCampo = !!al.matches?.('input,textarea,select,[role=slider]');
-    if (e.key === '/' && !emCampo) { e.preventDefault(); buscaRef.current?.focus(); buscaRef.current?.select(); return; }
+    if (e.key === '/' && !emCampo) { e.preventDefault(); setBuscaAberta(true); setTimeout(() => { buscaRef.current?.focus(); buscaRef.current?.select(); }, 0); return; }
     if (e.key === 'Escape') { setAviso(null); setPop(null); ganchos.current?.sairFoco?.(); return; }
     if (noSumario || !topico || emCampo || duvida || virando) return;
     const emBotao = !!al.matches?.('button,a,[role=button],summary');
@@ -244,14 +260,16 @@ export function RevisaoLivroTela() {
     if (!a || a === document.body || !a.isConnected || a.closest('.lv-velha')) livroRef.current?.focus({ preventScroll: true });
   }, [chave, virando]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (noSumario) mainRef.current?.scrollTo(0, 0); }, [noSumario]);
+  // a classe de janela baixa mudou as medidas das páginas: a página aberta refaz as suas
+  useEffect(() => { ganchos.current?.mede?.(); }, [janelaBaixa, comMenu]);
   // o livro cobre a casca do site: enquanto ele está aberto, o menu e a barra de trás não recebem foco nem são lidos
   const pronto = !!info && dados !== undefined && !!ind && !!dados && topicos.length > 0 && !!parte;
   useEffect(() => {
-    if (!pronto) return;
+    if (!pronto || comMenu) return;
     const els = [...document.querySelectorAll<HTMLElement>('.casca > .lado, .casca > a.sr, .casca > .principal > .topo, .casca > .tabs')].filter((e) => !e.hasAttribute('inert'));
     els.forEach((e) => e.setAttribute('inert', ''));
     return () => els.forEach((e) => e.removeAttribute('inert'));
-  }, [pronto]);
+  }, [pronto, comMenu]);
 
   /* ---------- rotas que só redirecionam ---------- */
   if (!info) return <div className="conteudo vazio"><h3>Matéria não encontrada</h3><Link to="/materias" className="btn sec">Ver matérias</Link></div>;
@@ -261,9 +279,9 @@ export function RevisaoLivroTela() {
     // /m/mat/geral: o tópico pedido por ?t= (endereço antigo da revisão geral), onde o aluno parou, ou o sumário
     const t = qs.get('t');
     const id = t && existe(t) ? t : topicoInicial(est.livro, existe, ind.licoes || []);
-    return <Navigate to={id ? rotaLivro(m, id) : rotaSumario(m)} replace />;
+    return <Navigate to={id ? rl(id) : rs} replace />;
   }
-  if (!noSumario && !topico) return <Navigate to={rotaSumario(m)} replace />;
+  if (!noSumario && !topico) return <Navigate to={rs} replace />;
   if (topico && comLicao.has(topico.id) && licao === undefined) return <div className="conteudo"><Carregando /></div>;
 
   const temLicao = !!(topico && licao && licao.id === topico.id && ctx);
@@ -280,24 +298,30 @@ export function RevisaoLivroTela() {
   const nTop = topicos.length;
   const temResultados = resAberto && toks.length > 0 && !noSumario;
   const sumAchados = toks.length ? achTop : null;
-  const voltaAoCapitulo = aberto ? rotaLivro(m, aberto.id) : rotaSumario(m);
+  const voltaAoCapitulo = aberto ? rl(aberto.id) : rs;
 
   return (
-    <div className="lv" onClick={(e) => { const al = e.target as HTMLElement; if (!al.closest('.lv-busca')) fechaRes(); if (pop && pop.modo === 'apagar' && !al.closest('.lv-pop,.lv-mt')) setPop(null); }}>
+    <div className={['lv', k(comMenu && 'com-menu', janelaBaixa && 'baixa')].filter(Boolean).join(' ')} onClick={(e) => { const al = e.target as HTMLElement; if (!al.closest('.lv-busca')) fechaRes(); if (pop && pop.modo === 'apagar' && !al.closest('.lv-pop,.lv-mt')) setPop(null); }}>
       <a className="sr" href="#lv-conteudo" onClick={(e) => { e.preventDefault(); mainRef.current?.focus(); }}>Ir para o conteúdo</a>
       <header className="lv-topo">
         <nav className="lv-trilha" aria-label="Você está em">
           <Link to="/revisao" title="Voltar à aba Revisão">Revisão</Link>
           <IcoSep />
-          <Link to={rotaSumario(m)} className="lv-nome" title="Sumário do livro de Matemática">{info.nome}</Link>
-          {aberto && <><IcoSep /><Link to={rotaLivro(m, aberto.id)} className="lv-fim" title={comLicao.has(aberto.id) ? 'Mapa do capítulo' : 'Abrir o tópico'}>{aberto.titulo}</Link></>}
+          <Link to={rs} className="lv-nome" title="Sumário do livro de Matemática">{info.nome}</Link>
+          {aberto && <><IcoSep /><Link to={rl(aberto.id)} className="lv-fim" title={comLicao.has(aberto.id) ? 'Mapa do capítulo' : 'Abrir o tópico'}>{aberto.titulo}</Link></>}
         </nav>
+        {/* com o menu do site à vista, a busca do livro fica recolhida num botão (a barra do site já tem a busca dela) */}
+        {comMenu && !buscaAberta && !q.trim() ? (
+          <button type="button" className="lv-bt lv-bt-busca" aria-keyshortcuts="/" onClick={() => { setBuscaAberta(true); setTimeout(() => buscaRef.current?.focus(), 0); }}>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg>Buscar no livro<kbd aria-hidden="true">/</kbd>
+          </button>
+        ) : (
         <div className="lv-busca" role="search">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg>
           <input ref={buscaRef} type="search" autoComplete="off" spellCheck={false} placeholder="Buscar: radiano, logaritmo, sen 150°" aria-label="Buscar na revisão de Matemática"
             role="combobox" aria-expanded={temResultados} aria-controls="lv-res" aria-autocomplete="list" value={q}
             onChange={(e) => { setQ(e.target.value); setResSel(-1); setResAberto(!noSumario && !!e.target.value.trim()); }}
-            onFocus={() => { if (q.trim() && !noSumario) setResAberto(true); }} onKeyDown={teclaBusca} />
+            onFocus={() => { if (q.trim() && !noSumario) setResAberto(true); }} onBlur={() => { if (!q.trim()) setBuscaAberta(false); }} onKeyDown={teclaBusca} />
           <kbd aria-hidden="true">/</kbd>
           {temResultados && (
             <div id="lv-res" className="lv-res" role="listbox" aria-label="Resultados da busca" ref={resRef}>
@@ -315,24 +339,25 @@ export function RevisaoLivroTela() {
                 if (topsOrd.length) {
                   out.push(<div className="lv-res-g" key="g2"><span className="lv-rt">No livro de Matemática</span><small>{topsOrd.length}{topsOrd.length === 1 ? ' tópico' : ' tópicos'}</small></div>);
                   topsOrd.slice(0, 6).forEach((x) => { const i = n++; out.push(
-                    <button key={'t' + x.t.id} className="lv-res-i" type="button" role="option" aria-selected={sel(i)} onClick={() => { fechaRes(); buscaRef.current?.blur(); nav(rotaLivro(m, x.t.id)); }}>
+                    <button key={'t' + x.t.id} className="lv-res-i" type="button" role="option" aria-selected={sel(i)} onClick={() => { fechaRes(); buscaRef.current?.blur(); nav(rl(x.t.id)); }}>
                       <span className="lv-n lv-capn" aria-hidden="true">{x.ci + 1}</span><b><Marcado t={x.t.titulo} toks={toks} /></b>
                       <small>Capítulo {x.ci + 1} · <Marcado t={x.c.capitulo} toks={toks} />{x.vias.length > 0 && <> · {x.vias.map((v, j) => <Fragment key={v}>{j > 0 && ', '}<Marcado t={v} toks={toks} /></Fragment>)}</>}</small>
                     </button>); });
                 }
                 if (!achPar.length && !topsOrd.length) out.push(<p className="lv-res-vazio" key="v">Nada com <b>{q.trim()}</b>. Tente outra palavra, como porcentagem, logaritmo ou radiano.</p>);
                 const i = n++;
-                out.push(<button key="pe" className="lv-res-pe" type="button" role="option" aria-selected={sel(i)} onClick={() => { fechaRes(); nav(rotaSumario(m)); }}>{topsOrd.length > 6 ? `Ver os ${topsOrd.length} tópicos no sumário do livro` : 'Abrir o sumário do livro'}</button>);
+                out.push(<button key="pe" className="lv-res-pe" type="button" role="option" aria-selected={sel(i)} onClick={() => { fechaRes(); nav(rs); }}>{topsOrd.length > 6 ? `Ver os ${topsOrd.length} tópicos no sumário do livro` : 'Abrir o sumário do livro'}</button>);
                 return out;
               })()}
             </div>
           )}
         </div>
+        )}
         <div className="lv-ferr">
           {noSumario
             ? <Link className="lv-bt" to={voltaAoCapitulo}>Voltar ao capítulo</Link>
-            : <Link className="lv-bt" to={rotaSumario(m)}>Sumário do livro</Link>}
-          <button type="button" className="lv-bt lv-bt-tema" aria-label="Trocar entre tema de dia e de noite" onClick={() => defineTema(escuro ? 'claro' : 'escuro')}>{escuro ? 'Dia' : 'Noite'}</button>
+            : <Link className="lv-bt" to={rs}>Sumário do livro</Link>}
+          {!comMenu && <button type="button" className="lv-bt lv-bt-tema" aria-label="Trocar entre tema de dia e de noite" onClick={() => defineTema(escuro ? 'claro' : 'escuro')}>{escuro ? 'Dia' : 'Noite'}</button>}
         </div>
       </header>
 
@@ -359,7 +384,7 @@ export function RevisaoLivroTela() {
                   <Resumo key={topico.id} m={m} t={topico} ant={topicos[iTop - 1] || null} prox={topicos[iTop + 1] || null}
                     lido={!!est.geral?.[topico.id]?.lido} marc={!!est.geral?.[topico.id]?.marc}
                     onLido={() => atualizaMateria(m, (x) => ({ ...x, geral: alternaLido(x.geral, topico.id) }))}
-                    onMarc={() => atualizaMateria(m, (x) => ({ ...x, geral: alternaMarcado(x.geral, topico.id) }))} />
+                    onMarc={() => atualizaMateria(m, (x) => ({ ...x, geral: alternaMarcado(x.geral, topico.id) }))} menu={comMenu} />
                 )}
                 <button type="button" className="lv-borda lv-borda-e" tabIndex={-1} aria-hidden="true" disabled={temLicao ? iSpread === 0 : iTop <= 0} onClick={() => passoPag(-1)}><SetaE /></button>
                 <button type="button" className="lv-borda lv-borda-d" tabIndex={-1} aria-hidden="true" disabled={temLicao ? iSpread >= spreads.length - 1 : iTop >= nTop - 1} onClick={() => passoPag(1)}><Seta /></button>
@@ -411,7 +436,7 @@ export function RevisaoLivroTela() {
                   const abre = t.id === aberto?.id, completa = comLicao.has(t.id);
                   return (
                     <li key={t.id}>
-                      <Link className={k('top', abre && 'abre', completa && 'completa')} to={rotaLivro(m, t.id)}>
+                      <Link className={k('top', abre && 'abre', completa && 'completa')} to={rl(t.id)}>
                         <span className="lv-tt"><Marcado t={t.titulo} toks={toks} /></span>
                         {(abre || completa) && <span className="lv-selo">{[completa && 'lição completa, em passos', abre && 'aberto agora'].filter(Boolean).join(' · ')}</span>}
                         {a.vias.length > 0 && <span className="lv-via">busca: {a.vias.map((v, j) => <Fragment key={v}>{j > 0 && ', '}<Marcado t={v} toks={toks} /></Fragment>)}</span>}

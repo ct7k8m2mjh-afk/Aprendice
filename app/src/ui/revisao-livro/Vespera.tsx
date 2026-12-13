@@ -37,7 +37,7 @@ export function Vespera({ n: nSpread, existe }: { n: number; existe: (id: string
     );
   };
   const outro = (x: { id: string; titulo: string }) => (existe(x.id)
-    ? <Link key={x.id} to={rotaLivro(licao.materia, x.id)}>{x.titulo}</Link>
+    ? <Link key={x.id} to={rotaLivro(licao.materia, x.id, { menu: L.menu })}>{x.titulo}</Link>
     : <span key={x.id}>{x.titulo}</span>);
   const np = licao.na_prova;
   return (

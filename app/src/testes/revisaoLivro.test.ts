@@ -13,7 +13,7 @@ import vm from 'node:vm';
 import {
   abreParada, abreTopico, achaParadas, achaTok, achaTopicos, alternaParagrafo, apagaMarca, chaveMarca, contaParadas, fatiasDaConta, guardaPalpite,
   marcaParada, marcaTrecho, mesclaLivro, normalizaLivro, palavrasInteiras, partesTexto, passosDaParada, proximaParada, realca, refazConfira,
-  respondeConfira, restauraLicao, rotaLivro, rotuloAvanca, spreadsDaLicao, temLivro, temProgresso, textoPuro, tokens, topicoInicial, totalMarcas,
+  respondeConfira, restauraLicao, rotaLivro, rotaSumario, rotuloAvanca, spreadsDaLicao, temLivro, temProgresso, textoPuro, tokens, topicoInicial, totalMarcas,
   trechosMarcados, validaLicao, vistaDaLicao, zeraLicao, PALPITE_MAX, type Licao, type ProgressoLivro,
 } from '../logica/revisaoLivro';
 import { agrupaPorCapitulo, type RevisaoGeral } from '../logica/revisaoGeral';
@@ -203,6 +203,13 @@ describe('texto da lição e passos da parada', () => {
     expect(rotaLivro('mat', 'M10.4', { p: 's2', passo: 3 })).toBe('/m/mat/geral/M10.4?p=s2&passo=3');
     expect(rotaLivro('mat', 'M10.4', { p: 's3', passo: 'tudo' })).toBe('/m/mat/geral/M10.4?p=s3&passo=tudo');
     expect(rotaLivro('mat')).toBe('/m/mat/geral');
+  });
+  it('modo com o menu do site (?menu=1, alternativa em avaliação): o parâmetro acompanha os endereços do livro', () => {
+    expect(rotaLivro('mat', 'M10.4', { menu: true })).toBe('/m/mat/geral/M10.4?menu=1');
+    expect(rotaLivro('mat', 'M10.4', { p: 's2', passo: 3, menu: true })).toBe('/m/mat/geral/M10.4?menu=1&p=s2&passo=3');
+    expect(rotaLivro('mat', 'M10.4', { menu: false })).toBe('/m/mat/geral/M10.4'); // sem o parâmetro: a tela inteira de sempre
+    expect(rotaSumario('mat')).toBe('/m/mat/geral/sumario');
+    expect(rotaSumario('mat', true)).toBe('/m/mat/geral/sumario?menu=1');
   });
 });
 
