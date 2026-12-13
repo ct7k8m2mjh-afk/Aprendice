@@ -884,38 +884,44 @@
    "pista": "Ache o ponto médio de LM.",
    "passos": [
     {
-     "faz": "Centro",
+     "faz": "Ache o centro",
      "conta": "médio de LM = ((3 + 5)/2, (5 + 3)/2) = (4, 4)",
-     "porque": "As diagonais se cortam no meio.",
+     "porque": "KN é uma diagonal, então L e M são os outros dois vértices opostos e LM é a outra diagonal. As diagonais do paralelogramo se cortam no ponto médio de cada uma (média dos x, média dos y); como KN é diâmetro, esse ponto é o centro da circunferência.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache N",
-     "conta": "(1 + p)/2 = 4 e (2 + q)/2 = 4 → N = (7, 6)",
-     "porque": "(4, 4) também é o meio de KN.",
+     "conta": "(1 + p)/2 = 4 → p = 7 | (2 + q)/2 = 4 → q = 6",
+     "porque": "(4, 4) também é o ponto médio de KN: N = (7, 6).",
      "tipo": "calcular"
     },
     {
-     "faz": "Raio²",
+     "faz": "Ache o raio²",
      "conta": "R² = (4 − 1)² + (4 − 2)² = 9 + 4 = 13",
-     "porque": "Do centro até K.",
+     "porque": "O raio vai do centro até K, ponta do diâmetro; distância² = (diferença dos x)² + (diferença dos y)².",
      "tipo": "calcular"
     },
     {
-     "faz": "Expanda e some",
-     "conta": "x² + y² − 8x − 8y + 32 − 13 = 0 → a = −8, b = −8, c = 19 → a + b + c = 3 → alternativa B",
-     "porque": "16 + 16 − 13 = 19.",
+     "faz": "Expanda a equação",
+     "conta": "(x − 4)² + (y − 4)² = 13 → x² − 8x + 16 + y² − 8y + 16 = 13 → x² + y² − 8x − 8y + 19 = 0",
+     "porque": "Circunferência de centro (x₀, y₀) e raio R: (x − x₀)² + (y − y₀)² = R², aqui com centro (4, 4) e R² = 13. (x − 4)² = x² − 8x + 16; 16 + 16 − 13 = 19.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Some a, b e c",
+     "conta": "a + b + c = −8 − 8 + 19 = 3",
+     "porque": "Comparando com x² + y² + ax + by + c = 0: a = −8, b = −8, c = 19. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3",
    "checagem": "Confira N na circunferência: 49 + 36 − 56 − 48 + 19 = 0.",
    "erradas": {
-    "A": "5 sai de tomar o valor da expressão em (1, 1), 2 + a + b + c = 5, sem descontar o 1² + 1² = 2.",
-    "C": "6 não confere: exigiria c = 22, mas c = 32 − 13 = 19.",
-    "D": "4 não confere: exigiria c = 20, mas c = 19."
+    "A": "5 sai de copiar a forma reduzida sem expandir: a = −4, b = −4 e c = 13 dão −4 − 4 + 13 = 5. Expandindo (x − 4)² + (y − 4)² = 13: x² + y² − 8x − 8y + 19 = 0, e a soma é 3.",
+    "C": "6 não sai de conta natural: exigiria c = 22, mas c = 16 + 16 − 13 = 19. O engano mais perto é não expandir a forma reduzida (dá 5, alternativa A).",
+    "D": "4 não sai de conta natural: exigiria c = 20, mas c = 19. O engano mais perto é não expandir a forma reduzida (dá 5, alternativa A)."
    },
-   "armadilha": "Achar que KN e LM não são as diagonais e montar o paralelogramo na ordem K-L-M-N.",
+   "armadilha": "Ler a equação reduzida (x − 4)² + (y − 4)² = 13 direto como a = −4, b = −4, c = 13 e somar 5, alternativa A. Na forma x² + y² + ax + by + c = 0 é preciso expandir: a = −8, b = −8, c = 19.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de a + b + c.",
@@ -935,7 +941,7 @@
     "nota": "Centro"
    },
    {
-    "linha": "(1 + p)/2 = 4 e (2 + q)/2 = 4 → N = (7, 6)",
+    "linha": "(1 + p)/2 = 4 → p = 7 | (2 + q)/2 = 4 → q = 6",
     "nota": "Ache N"
    },
    {
@@ -943,8 +949,12 @@
     "nota": "Raio²"
    },
    {
-    "linha": "x² + y² − 8x − 8y + 32 − 13 = 0 → a = −8, b = −8, c = 19 → a + b + c = 3",
-    "nota": "Expanda e some"
+    "linha": "x² + y² − 8x − 8y + 19 = 0",
+    "nota": "Expandida"
+   },
+   {
+    "linha": "a + b + c = −8 − 8 + 19 = 3",
+    "nota": "Soma"
    }
   ],
   "visual": null,
@@ -957,7 +967,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P52556c41": {
   "n": "22",
