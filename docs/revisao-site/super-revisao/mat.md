@@ -44,8 +44,10 @@ conteúdo. Crítico de tela por conteúdo.
 | M06.3 | 725 | 706 | 76 | 0 |
 | M06.4 | 251 | 247 | 27 | 0 |
 | M06.5 | 407 | 400 | 46 | 0 |
+| M07.1 | 362 | 358 | 55 | 0 |
+| M07.2 | 454 | 447 | 50 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51), M06.3 (76), M06.4 (27), M06.5 (46): todo o tema M06. Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51), M06.3 (76), M06.4 (27), M06.5 (46): todo o tema M06; M07.1 (55), M07.2 (50). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -71,6 +73,8 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M06.3 | 76 (5 texto-base-d12) | 54 | 22 | todas passaram na 2ª tentativa. O professor novo mandou refazer 19 questões, quase todas por erradas com "engano mais perto" que não chega ao valor da alternativa (voltaram ao teste direto) e por pegadinhas ligadas à letra errada (P466ce997). Para a coordenação: a pegadinha de P75749361 diz que a estimativa 0,515 leva à alternativa C, mas 0,515 fica mais perto da alternativa B (a certa); nenhum engano de sistema achado em python chega a outra letra. No arquivo do leigo, o "E" que abre frase antes de número sai mascarado como [?] (só no teste, o site está certo) |
 | M06.4 | 27 | 26 | 1 | P53727ca4 acertou a letra na 2ª tentativa, mas o arquivo do leigo2 não trazia o enunciado (falha do fluxo, não da resolução, que foi conferida): leigo-limite. O professor novo mandou refazer 10 questões, todas por erradas com "engano mais perto" que não chega ao valor |
 | M06.5 | 46 | 37 | 9 | todas passaram na 2ª tentativa. O professor novo mandou refazer 27 questões pelo mesmo motivo; P9e4c4002 ficou com pegadinha sem letra (nenhuma letra errada tem origem que se confira). Frase-chave com "÷" trocada por fração em P5eee62f8 e P15be0a68. Do M06.2 ao M06.5 o leigo da 2ª tentativa recebeu só a resolução, sem o enunciado; corrigido para os próximos (agora abre o aluno.json) |
+| M07.1 | 55 | 40 | 15 | 2ª tentativa (agora com o enunciado): 14 de 15 passaram; P1c36ab78 acerta a letra e trava só em tg 30° e tg 60° (ângulos notáveis, pré-requisito de trigonometria): leigo-limite. Professor novo: 3 questões com letra solta ("Quem marca D") |
+| M07.2 | 50 | 26 | 24 | todas passaram na 2ª tentativa. Professor novo: 10 questões (";" entre contas, letra solta, termo geral sem dizer quem é a₁ e q, pegadinha sem letra em Pa072675c e P617019ba) |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -204,6 +208,7 @@ Nenhum problema de conteúdo; todos são do motor ou da tela e ficam para a coor
 - Concluídos e no ramo: M01 a M05 inteiros (M01.1–M01.5, M02.1–M02.5, M03.1–M03.5, M04.1–M04.5, M05.1–M05.5). Em andamento: M06.1 (3 lotes). Faltam M06.2 em diante, até M17.2.
 - Fluxo desde M05.2: professor + aluno leigo → corretor (alinha o quadro) → professor novo (confere cada mudança, roda o motor) → `junta-revisao.py` → aplica → `quadro-sobra.ts` → commit; 2º aluno leigo nas que falharam.
 - Correções de ferramenta nesta etapa: máscara do aluno leigo (letra solta, listas, "Só C", texto da alternativa certa, número só inteiro, artigo "A"/conjunção "E" preservados); `quadro-sobra.ts` (365 linhas antigas tiradas de 222 questões); `junta-revisao.py` (recusa correção fora do formato do campo, depois do erro em 4 quadros, já consertado).
+- Para decidir (13/12): "Quem marca C …" nas erradas aparece cerca de 880 vezes no banco de Matemática, inclusive em conteúdos já revisados; a regra pede "Quem marca a alternativa C". Troca em massa pela coordenação, quando nenhuma sessão estiver gravando em resolucoes-mat.json.
 - Para decidir: troca em massa de "→ alternativa X" na conta (2 646 passos no banco todo); "não confere" nas erradas dos conteúdos revisados antes de 02/12; diferença entre motor em node e tela em P0b926498 (tela M04.3–M04.5); dados de questão (alternativas com sobra de PDF, texto-base-d12) listados acima.
 
 ## Divisão do trabalho (13/12, pedido do dono)
@@ -215,7 +220,7 @@ Matemática foi dividida em duas sessões, sem sobreposição:
 - Cada sessão faz commit e push logo depois de cada `aplica` (janela curta), com `git add` só dos arquivos-fonte, do seu registro e dos seus achados; `git pull --rebase` antes do push. Se o rebase der conflito, `git rebase --abort`, espera um minuto e tenta de novo; se continuar, anota no registro e para aquele lote.
 - No fim, a SR-1 junta o resumo das duas no `mat.md`.
 
-## CONTINUAR DE: M07.1 e M07.2 (fluxo com professor, leigo e corretor rodando nos 8 lotes). Pendente: crítico de tela do tema M06. Conflito de git com a SR-1B em correcoes-res/mat.json: `python3 ferramentas/super-revisao/junta-conflito.py app/conteudo-fonte/correcoes-res/mat.json`. Aluno leigo em sonnet (coordenação, 03/12)
+## CONTINUAR DE: M07.3 e M07.4 (fluxo com professor, leigo e corretor rodando nos 8 lotes). Depois: crítico de tela do tema M07. Conflito de git com a SR-1B em resoluções: `python3 ferramentas/super-revisao/junta-conflito.py <arquivo>`. Aluno leigo em sonnet (coordenação, 03/12)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
