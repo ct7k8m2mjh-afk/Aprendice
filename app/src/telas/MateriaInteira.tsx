@@ -54,6 +54,8 @@ export function MateriaInteiraTela() {
   const [q, setQ] = useState('');
   const [resAberto, setResAberto] = useState(false);
   const [sel, setSel] = useState(-1);
+  // depois de escolher um resultado da busca, o foco do teclado vai para o que foi escolhido (o tópico achado na carta ou a casa)
+  const focaDepois = useRef<{ n: number; top: string | null } | null>(null);
   const buscaRef = useRef<HTMLInputElement>(null), resRef = useRef<HTMLDivElement>(null), mainRef = useRef<HTMLElement>(null);
 
   const r = useMemo(() => (mi ? buscaMateria(mi, q) : null), [mi, q]);
@@ -69,8 +71,16 @@ export function MateriaInteiraTela() {
   const fecha = () => { setResAberto(false); setSel(-1); };
   const escolhe = (i: number) => {
     const it = itens[i]; if (!it) return;
-    fecha(); setQ(''); buscaRef.current?.blur(); foca(it.c, it.top);
+    fecha(); setQ(''); focaDepois.current = { n: it.c.n, top: it.top }; foca(it.c, it.top);
   };
+  // a carta é remontada a cada troca: o foco só pode ir para ela depois de desenhada
+  useEffect(() => {
+    const f = focaDepois.current; if (!f) return;
+    focaDepois.current = null;
+    const raiz = mainRef.current;
+    const alvo = (f.top && raiz?.querySelector<HTMLElement>('.lv-carta .lv-tp.lv-achado')) || raiz?.querySelector<HTMLElement>(`.lv-casa[data-n="${f.n}"]`);
+    alvo?.focus();
+  }, [troca]);
   const teclaBusca = (e: TeclaReact<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (itens.length) { setResAberto(true); setSel((s) => (s + 1) % itens.length); } }
     else if (e.key === 'ArrowUp') { e.preventDefault(); if (itens.length) { setResAberto(true); setSel((s) => (s - 1 + itens.length) % itens.length); } }

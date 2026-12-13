@@ -50,7 +50,8 @@ export interface TabuleiroProps {
 /**
  * O TABULEIRO da matéria inteira: as casas contornam a mesa (no sentido do relógio), agrupadas em territórios por área;
  * o peão fica na casa atual; no centro, "Você está em" e o botão principal; a carta mostra os tópicos da casa em foco.
- * As setas ← e → andam pelas casas (e focam a carta nelas).
+ * As setas ← e → andam pelas casas (e focam a carta nelas). Só a casa em foco entra na ordem do Tab (as outras ficam
+ * com tabIndex -1): um Tab sai das casas e vai para "Continuar" e para a carta.
  */
 export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, rotaTopico, rotaContinuar, onFoca }: TabuleiroProps) {
   const tabRef = useRef<HTMLDivElement>(null);
@@ -59,7 +60,7 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, rotaTo
 
   const casa = (c: CasaMateria): ReactNode => (
     <button key={c.n} type="button" data-n={c.n} className={k('casa', c.estado, c.atual && 'atual', c.n === foco.n && 'sel', filtro && filtro.has(c.n) && 'acha')}
-      style={{ ['--w' as string]: pesoCasa(c) }} aria-label={`Casa ${c.n}: ${c.nome}. ${linhaEstado(c)}`} aria-pressed={c.n === foco.n}
+      style={{ ['--w' as string]: pesoCasa(c) }} tabIndex={c.n === foco.n ? 0 : -1} aria-label={`Casa ${c.n}: ${c.nome}. ${linhaEstado(c)}`} aria-pressed={c.n === foco.n}
       onClick={() => onFoca(c, null)}>
       {c.atual && <Peao />}
       <span className="lv-cs-pp" aria-hidden="true">{c.topicos.map((t, i) => <i key={i} className={t.feito ? 'lv-f' : undefined} />)}</span>
@@ -86,6 +87,9 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, rotaTo
     const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length;
     e.preventDefault(); bs[j].focus(); onFoca(mi.casas[j], null);
   };
+
+  /** leva o foco do teclado para o botão de uma casa (a casa continua montada: só a carta é remontada na troca) */
+  const focaCasa = (n: number) => tabRef.current?.querySelector<HTMLButtonElement>(`.lv-casa[data-n="${n}"]`)?.focus();
 
   const pe = useMemo(() => topicoParaAbrir(foco), [foco]);
   const legenda = (
@@ -139,7 +143,7 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, rotaTo
           {!foco.atual && atual && (
             <p className="lv-ct-pe">
               {pe && <Link className="lv-bt-2" to={rotaTopico(pe.id)}>Abrir capítulo</Link>}
-              <button type="button" className="lv-lk" onClick={() => onFoca(atual, null)}>Voltar para {atual.nome}</button>
+              <button type="button" className="lv-lk" onClick={() => { onFoca(atual, null); focaCasa(atual.n); }}>Voltar para {atual.nome}</button>
             </p>
           )}
         </article>
