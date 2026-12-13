@@ -248,7 +248,7 @@ const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 
 /** Botão "Revise seus erros" da matéria (PROPOSTA de 13/12/2026): quantas questões voltam hoje, a agenda dos próximos
  *  7 dias, os conteúdos com mais erros e quantas estão em revisão. Sem erro nenhum, explica como a revisão funciona.
- *  Com questões para hoje, o botão já abre a primeira delas na revisão; sem nenhuma, abre a lista da Revisão. */
+ *  Com questões para hoje, o botão já abre a primeira delas na revisão; sem nenhuma, só informa. */
 function BotaoErros({ mc, s, ag, faixa }: { mc: MateriaCarregada; s: EstadoMateria; ag: Agenda; faixa: boolean }) {
   const er = useMemo(() => resumoErros(mc, s, Date.now(), ag), [mc, s, ag]);
   const nomeSub = useMemo(() => new Map(mc.conteudo.modulos.flatMap((x) => x.subs.map((c) => [c.id, c.nome] as const))), [mc]);
@@ -256,8 +256,9 @@ function BotaoErros({ mc, s, ag, faixa }: { mc: MateriaCarregada; s: EstadoMater
   const max = Math.max(1, ...er.dias.map((x) => x.n));
   const faltam = er.proxima !== null ? diasEntre(Date.now(), er.proxima) : 0;
   const lista = er.conteudos.slice(0, faixa ? 3 : 2);
-  return (
-    <Link to={er.primeira ? `/m/${mc.id}/q/${er.primeira}?ctx=revisao` : '/revisao?aba=questoes'} className={'grande-item er' + (faixa ? ' er-faixa' : '') + (vazio ? ' er-vazio' : '')}>
+  const classe = 'grande-item er' + (faixa ? ' er-faixa' : '') + (vazio ? ' er-vazio' : '');
+  const miolo = (
+    <>
       <span className="er-cab">
         <b className="grande-tit">Revise seus erros</b>
         {vazio ? <span className="grande-p">O que você errar volta aqui na data certa, até você acertar.</span>
@@ -293,14 +294,19 @@ function BotaoErros({ mc, s, ag, faixa }: { mc: MateriaCarregada; s: EstadoMater
         </>
       )}
       <span className="grande-pe">
-        <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>
+        {er.primeira && <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>}
         <span className="grande-num er-total">
           {vazio ? 'Nenhum erro na revisão' : plural(er.emRevisao, 'questão em revisão', 'questões em revisão')}
           {er.superadas > 0 && <small>{plural(er.superadas, 'erro já superado', 'erros já superados')}</small>}
         </span>
       </span>
-    </Link>
+    </>
   );
+  // as questões erradas se revisam a partir do Início e nunca pela aba Revisão (dono, 07/12/2026): com questão para hoje,
+  // o botão abre a primeira dela nesta matéria; sem nenhuma, só informa (não é link)
+  return er.primeira
+    ? <Link to={`/m/${mc.id}/q/${er.primeira}?ctx=revisao`} className={classe}>{miolo}</Link>
+    : <div className={classe + ' er-parado'}>{miolo}</div>;
 }
 
 function PreviasFlash({ mc }: { mc: MateriaCarregada }) {
