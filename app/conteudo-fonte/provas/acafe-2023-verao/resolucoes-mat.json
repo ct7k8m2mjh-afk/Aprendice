@@ -624,9 +624,9 @@
    "antes": {
     "texto": "As duas retas passam por A(0, 5), que está na circunferência: o ângulo entre elas em A é um ângulo inscrito que enxerga o arco BC. O ângulo central BOC é o dobro dele. O raio sai da distância de O até A. A área do setor é a fração θ/360° do círculo.",
     "formulas": [
-     "ângulo entre retas: tg θ = |(m₁ − m₂)/(1 + m₁·m₂)|",
+     "ângulo entre retas: tg θ = |(m₁ − m₂)/(1 + m₁ × m₂)|",
      "ângulo central = 2 × ângulo inscrito",
-     "área do setor = (θ/360°)·π·R²"
+     "área do setor = (θ/360°) × π × R²"
     ],
     "simbolos": [
      [
@@ -648,7 +648,7 @@
     {
      "faz": "Calcule o raio",
      "conta": "R² = (0 + 1)² + (5 − 1)² → R² = 1 + 16 = 17",
-     "porque": "A está na circunferência, então OA é raio. A área usa R², não precisa tirar a raiz.",
+     "porque": "A(0, 5), onde r e s se cruzam, está na circunferência, então OA é raio; pelo teorema de Pitágoras, R² = (diferença dos x)² + (diferença dos y)². A área usa R², não precisa tirar a raiz.",
      "tipo": "calcular"
     },
     {
@@ -659,8 +659,8 @@
     },
     {
      "faz": "Ache o ângulo inscrito BAC",
-     "conta": "tg θ = |(3 − (−2))/(1 + 3·(−2))| → tg θ = |5/(−5)| = 1 → θ = 45°",
-     "porque": "O ângulo entre as retas em A é o ângulo inscrito que enxerga o arco BC.",
+     "conta": "tg θ = |(3 − (−2))/(1 + 3 × (−2))| → tg θ = |5/(−5)| = 1 → θ = 45°",
+     "porque": "O ângulo θ entre duas retas de inclinações m₁ e m₂ sai de tg θ = |(m₁ − m₂)/(1 + m₁ × m₂)|. Esse ângulo, em A, é o ângulo inscrito (vértice na circunferência) que enxerga o arco BC.",
      "tipo": "calcular"
     },
     {
@@ -671,19 +671,19 @@
     },
     {
      "faz": "Calcule a área do setor",
-     "conta": "(90/360)·π·17 → 17π/4 = 4,25π → alternativa B",
-     "porque": "Um quarto do círculo de área 17π.",
+     "conta": "(90/360) × π × 17 → 17π/4 = 4,25π",
+     "porque": "O setor de 90° é 90/360 = 1/4 do círculo de área π × R² = 17π: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 4,25π unidades de área",
    "checagem": "Confira achando B e C: r corta a circunferência em C(−13/5, −14/5) e s em B(14/5, −3/5). Então OB = (19/5, −8/5) e OC = (−8/5, −19/5), cujo produto escalar é −152/25 + 152/25 = 0: o ângulo BOC é reto.",
    "erradas": {
-    "A": "72,25π sai de usar 17 como raio, e não como R²: (1/4)·π·17² = 289π/4 = 72,25π.",
+    "A": "72,25π sai de usar 17 como raio, e não como R²: (1/4) × π × 17² = 289π/4 = 72,25π.",
     "C": "17π/6 não confere: com R² = 17, essa área exigiria θ = 60°, mas o produto escalar de OB e OC é zero, ângulo de 90°.",
     "D": "289π/6 não confere: corresponde a raio 17 com ângulo de 60°, e nenhum dos dois vale; R² = 17 e BOC = 90°."
    },
-   "armadilha": "R² = 17 já é o que a área pede; tomar 17 como raio multiplica a resposta por 17.",
+   "armadilha": "R² = 17 já é o que a área pede; tomar 17 como raio multiplica a resposta por 17 e leva a 72,25π, a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A área do setor BOC.",
@@ -694,16 +694,16 @@
   "caminhos": [
    {
     "nome": "produto escalar",
-    "ideia": "Calcule B e C nas interseções, veja que OB·OC = 0 (90°) e use um quarto de 17π."
+    "ideia": "Calcule B e C nas interseções, veja que OB × OC = 0 (90°) e use um quarto de 17π."
    }
   ],
   "quadro": [
    {
-    "linha": "R² = 1² + 4² = 17",
+    "linha": "R² = 1 + 16 = 17",
     "nota": "distância de O a A"
    },
    {
-    "linha": "tg θ = |(3 + 2)/(1 − 6)| = 1 → θ = 45°",
+    "linha": "tg θ = |5/(−5)| = 1 → θ = 45°",
     "nota": "ângulo entre r e s"
    },
    {
@@ -711,8 +711,8 @@
     "nota": "central = dobro do inscrito"
    },
    {
-    "linha": "(90/360)·17π = 17π/4 = 4,25π",
-    "nota": "fração do círculo"
+    "linha": "17π/4 = 4,25π",
+    "nota": "um quarto do círculo"
    }
   ],
   "visual": null,
@@ -725,7 +725,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf8a51fec": {
   "n": "24",
