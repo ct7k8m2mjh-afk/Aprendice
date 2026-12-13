@@ -20,8 +20,8 @@ export function nomeProva(id: string | null | undefined): string {
 
 /**
  * Agenda da revisão (pilar 2, comando 24 fase 2): a data da próxima prova-alvo, quanto falta, o maior intervalo de hoje
- * e quantas questões voltam em cada um dos próximos 14 dias. Sem data de prova: a escala de sempre e o caminho para o
- * Perfil.
+ * e quantas questões voltam em cada um dos próximos 14 dias. Sem data de prova: a escala de sempre e o campo para
+ * informar a data ali mesmo.
  */
 export function AgendaRevisao({ ag, hoje, futuras, agora }: { ag: Agenda; hoje: number; futuras: number[]; agora: number }) {
   // a data é informada ali mesmo (dono, 03/12/2026): a da próxima prova, ou a da 1ª prova-alvo quando nenhuma tem data
@@ -52,7 +52,7 @@ export function AgendaRevisao({ ag, hoje, futuras, agora }: { ag: Agenda; hoje: 
         {provaDaData
           ? <DataProvaNoLugar id={provaDaData} valor={datas[provaDaData]} className="btn sec peq ag-btn" rotulo={ag.prova ? 'Trocar a data' : 'Informar a data'}
               rotuloAcessivel={`${ag.prova ? 'Trocar' : 'Informar'} a data da prova ${nomeProva(provaDaData)}`} />
-          : <Link to="/perfil#provas-alvo" className="btn sec peq ag-btn">Escolher as provas</Link>}
+          : <Link to="/" className="btn sec peq ag-btn">Escolher as provas</Link>}
       </div>
       <figure className="ag-graf" aria-label={`Questões que voltam nos próximos 14 dias: ${total}. ${dias.map((x) => `${DATA_CURTA.format(x.d)}: ${x.n}`).join('; ')}`}>
         <ol className="ag-dias" aria-hidden>

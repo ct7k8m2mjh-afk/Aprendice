@@ -531,8 +531,6 @@ button.pm:hover { background: var(--folha2); }
 .fontes { margin-top: 12px; font-size: 13.5px; color: var(--fraco); display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* ===================== perfil / config ===================== */
-.avatar.grande { width: 64px; height: 64px; font-size: 26px; }
-.perfil-pe { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; }
 .dados-acoes { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 10px; }
 .zona-perigo { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--linha); }
 .confirma-zera { padding: 14px 16px; border-radius: 12px; background: var(--errado-bg); display: flex; flex-direction: column; gap: 12px; }
@@ -725,6 +723,14 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 .mp-col i { max-height: calc(100% - 18px); }
 .mp-graf figcaption { font-size: 13px; }
 @media (min-width: 1101px) { .mp-graf { flex-basis: 100%; max-width: none; } } /* no computador o gráfico ocupa a largura do cartão */
+/* o gráfico nunca passa do cartão (correção de 13/12/2026): a largura mínima dele, 321 px, alargava a página em telas de
+   até 360 px e encostava na borda do cartão em 375, 390 e perto de 1280 px. Agora, quando falta espaço, o vão entre as
+   colunas encolhe de 5 até 2 px; se ainda faltar, a letra dos dias cai para 11 e depois 10 px. Onde já cabia, nada muda.
+   260, 239 e 218 px são a soma das larguras dos 14 rótulos em 12, 11 e 10 px. */
+.mp-graf { min-width: min(100%, 321px); container-type: inline-size; }
+.mp-cols { gap: clamp(2px, calc((100% - 260px) / 13), 5px); }
+@container (max-width: 298px) { .mp-col small { font-size: 11px; } .mp-cols { gap: clamp(2px, calc((100% - 239px) / 13), 5px); } }
+@container (max-width: 271px) { .mp-col small { font-size: 10px; } .mp-cols { gap: clamp(2px, calc((100% - 218px) / 13), 5px); } }
 
 /* ---------- arte exclusiva do Treino geral de cada matéria (dono, 10/11/2026) ----------
    Ilustração inteira (pessoas + objetos, ~4:3), centrada na vertical à direita do cartão, sem encostar nas bordas;

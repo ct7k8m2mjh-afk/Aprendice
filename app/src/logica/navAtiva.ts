@@ -3,7 +3,7 @@
  * - o simulado em andamento e o resultado (/simulado/...) são de "Simulados";
  * - a sessão de revisão abre a questão dentro da matéria (/m/<m>/q/<id>?ctx=revisao), mas é de "Revisão".
  */
-export type Destino = '/' | '/materias' | '/simulados' | '/revisao' | '/perfil' | '/hoje' | '/desempenho' | '/provas' | '/config' | null;
+export type Destino = '/' | '/materias' | '/simulados' | '/revisao' | '/hoje' | '/desempenho' | '/provas' | '/config' | null;
 
 export function destinoAtivo(pathname: string, search = ''): Destino {
   const ctx = new URLSearchParams(search).get('ctx');
@@ -12,16 +12,14 @@ export function destinoAtivo(pathname: string, search = ''): Destino {
   if (/^\/simulados?(\/|$)/.test(pathname) || pathname === '/provas' || pathname.startsWith('/provas/')) return '/simulados';
   if (pathname.startsWith('/revisao') || (pathname.startsWith('/m/') && ctx === 'revisao')) return '/revisao';
   if (pathname.startsWith('/m/') || pathname === '/materias' || pathname === '/treino-geral') return '/materias';
-  for (const d of ['/perfil', '/hoje', '/desempenho', '/provas', '/config'] as const) if (pathname === d || pathname.startsWith(d + '/')) return d;
+  for (const d of ['/hoje', '/desempenho', '/provas', '/config'] as const) if (pathname === d || pathname.startsWith(d + '/')) return d;
   return null;
 }
 
-/** Abas do celular (5 destinos): Configurações se abre pelo Perfil, então "Perfil" fica ativo em /config (revisão de
- *  20/11/2026, casca N6); Hoje, Desempenho e Provas não têm aba e nenhuma fica ativa. */
+/** Abas do celular (4 destinos: Início, Matérias, Simulados, Revisão). A aba "Perfil" saiu com a tela (dono, 12/12/2026:
+ *  o perfil é o painel do nome, no topo); Configurações, Hoje, Desempenho e Provas não têm aba e nenhuma fica ativa. */
 export function destinoAba(pathname: string, search = ''): Destino {
-  const d = destinoAtivo(pathname, search);
-  // Configurações e Desempenho se abrem pelo Perfil (Desempenho saiu do menu; dono, 02/12/2026)
-  return d === '/config' || d === '/desempenho' ? '/perfil' : d;
+  return destinoAtivo(pathname, search);
 }
 
 /** Matéria marcada no menu lateral: só quando o destino ativo é a matéria (na sessão de revisão, que abre a questão

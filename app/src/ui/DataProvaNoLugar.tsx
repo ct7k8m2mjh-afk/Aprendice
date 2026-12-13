@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { atualiza } from '../estado/loja';
 import { diaDaData, iniDia } from '../logica/revisao';
 
-/** Grava (ou apaga, com valor vazio) a data de uma prova-alvo no perfil. A mesma regra de Meu perfil. */
+/** Grava (ou apaga, com valor vazio) a data de uma prova-alvo no perfil. */
 export function salvaDataProva(id: string, valor: string) {
   atualiza((x) => {
     if (!x.perfil) return x;

@@ -1,4 +1,4 @@
-// "Informar a data" no lugar (dono, 03/12/2026): a data vale no perfil pela mesma regra de Meu perfil.
+// "Informar a data" no lugar (dono, 03/12/2026): a data é gravada no perfil do aluno.
 import { beforeEach, describe, expect, it } from 'vitest';
 import { estadoVazio } from '../estado/tipos';
 import { pegaEstado, substituiSemMarcar } from '../estado/loja';

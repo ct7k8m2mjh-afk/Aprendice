@@ -178,7 +178,7 @@ export function tempoCurto(min: number): string {
   return `cerca de ${h} h${m ? ` ${String(m).padStart(2, '0')}` : ''}`;
 }
 
-/** Questões por dia que o aluno prometeu: a meta semanal do cadastro (perfil.meta, trocável no Perfil) dividida pelos
+/** Questões por dia que o aluno prometeu: a meta semanal do cadastro (perfil.meta, trocável no painel do perfil, no topo) dividida pelos
  *  7 dias da semana, como o próprio cadastro diz ("70: 10 por dia"). Dono, 03/12/2026. */
 export function metaDoDia(metaSemanal: number | undefined): number { return Math.max(1, Math.round((metaSemanal || 150) / 7)); }
 

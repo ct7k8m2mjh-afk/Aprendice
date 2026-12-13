@@ -12,7 +12,7 @@ const { AxeBuilder } = require('@axe-core/playwright');
 const BASE = process.env.SITE || 'http://127.0.0.1:5173';
 const ROTAS = process.argv.slice(2).length ? process.argv.slice(2) : [
   '/', '/materias', '/m/mat', '/m/bio', '/m/bio/tema/B01', '/m/mat/escada/M01.1', '/m/bio/flashcards',
-  '/simulados', '/simulados?aba=conteudo', '/revisao', '/provas', '/perfil', '/config',
+  '/simulados', '/simulados?aba=conteudo', '/revisao', '/provas', '/config',
 ];
 
 (async () => {
