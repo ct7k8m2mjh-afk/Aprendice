@@ -183,6 +183,12 @@ def converte_trecho(t):
     # coeficiente colado na fórmula: "3HNO3" -> "3HNO₃" (só fórmula com dois ou mais elementos)
     t = COEF.sub(lambda m: m.group(1) + troca_formula_sem_carga(m.group(2))
                  if len(set(ATOMO.findall(m.group(2)))) >= 2 else m.group(0), t)
+    # hibridação "sp2", "sp3", "sp3d2" -> "sp²", "sp³", "sp³d²" (SR-5, 13/12)
+    t = re.sub(r'(?<![A-Za-z])([Ss]p)([23])(?:(d)([12]))?(?![0-9A-Za-z])',
+               lambda m: m.group(1) + m.group(2).translate(SUP) + (m.group(3) + m.group(4).translate(SUP) if m.group(3) else ''), t)
+    # unidade com expoente na linha depois de número ou barra: "89 m3", "g/cm3" -> "89 m³", "g/cm³" (SR-5, 13/12)
+    t = re.sub(r'(?:(?<=[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]\s)|(?<=[0-9/])|(?<=\bpor\s)|(?<=\bcada\s)|(?<=\bem\s))((?:c|d|k)?m)([23])(?![0-9A-Za-z₀-₉])(?=[\s,.;:)/]|$)',
+               lambda m: m.group(1) + m.group(2).translate(SUP), t)
     return t
 
 
