@@ -12,18 +12,21 @@ import {
 import { defineTema, usaTema } from '../ui/Casca';
 import { Carregando, useTitulo } from '../ui/comum';
 import { Confira } from '../ui/revisao-livro/Confira';
-import { IcoSep, k, Livro, PapelCtx, reduz, Seta, SetaE, type Ganchos, type LivroCtx, type OpcAbre, type Papel, type PopMarca } from '../ui/revisao-livro/comum';
+import { IcoSep, k, Livro, PapelCtx, reduz, Seta, SetaE, useCobreCasca, type Ganchos, type LivroCtx, type OpcAbre, type Papel, type PopMarca } from '../ui/revisao-livro/comum';
 import { Mapa } from '../ui/revisao-livro/Mapa';
 import { Parada } from '../ui/revisao-livro/Parada';
 import { Resumo } from '../ui/revisao-livro/Resumo';
 import { Vespera } from '../ui/revisao-livro/Vespera';
 import { RevisaoGeralTela } from './RevisaoGeral';
+import { MateriaInteiraTela } from './MateriaInteira';
+import { areasDe, rotaMateria } from '../logica/materiaInteira';
 import '../estilo/livro.css';
 
 /** A revisão geral de cada matéria: Matemática abre no livro; as outras continuam na tela de tópicos, sem mudança. */
 export function RevisaoGeralRota() {
-  const { m } = useParams() as { m: string };
-  return temLivro(m) ? <RevisaoLivroTela /> : <RevisaoGeralTela />;
+  const { m, parte } = useParams() as { m: string; parte?: string };
+  if (!temLivro(m)) return <RevisaoGeralTela />;
+  return parte === 'materia' && areasDe(m) ? <MateriaInteiraTela /> : <RevisaoLivroTela />;
 }
 
 const Marcado = ({ t, toks }: { t: string; toks: string[] }) => <>{realca(t, toks).map((x, i) => (x.marca ? <mark key={i}>{x.t}</mark> : <Fragment key={i}>{x.t}</Fragment>))}</>;
@@ -290,16 +293,7 @@ export function RevisaoLivroTela() {
   useEffect(() => { ganchos.current?.mede?.(); }, [janelaBaixa]);
   // o livro cobre a casca do site: enquanto ele está aberto, o menu e a barra de trás não recebem foco nem são lidos
   const pronto = !!info && dados !== undefined && !!ind && !!dados && topicos.length > 0 && !!parte;
-  useEffect(() => {
-    if (!pronto) return;
-    const els = [...document.querySelectorAll<HTMLElement>('.casca > .lado, .casca > a.sr, .casca > .principal > .topo, .casca > .tabs')].filter((e) => !e.hasAttribute('inert'));
-    els.forEach((e) => e.setAttribute('inert', ''));
-    // o logo do menu está coberto pelo livro: escondido, a abertura do site (ao recarregar) some em fade em vez de
-    // voar até ele por cima da migalha
-    const logo = document.querySelector<HTMLElement>('.casca > .lado [data-logo-alvo]'), antes = logo?.style.display;
-    if (logo) logo.style.display = 'none';
-    return () => { els.forEach((e) => e.removeAttribute('inert')); if (logo) logo.style.display = antes || ''; };
-  }, [pronto]);
+  useCobreCasca(pronto);
 
   /* ---------- rotas que só redirecionam ---------- */
   if (!info) return <div className="conteudo vazio"><h3>Matéria não encontrada</h3><Link to="/materias" className="btn sec">Ver matérias</Link></div>;
@@ -329,6 +323,7 @@ export function RevisaoLivroTela() {
   const temResultados = resAberto && toks.length > 0 && !noSumario;
   const sumAchados = toks.length ? achTop : null;
   const voltaAoCapitulo = aberto ? rl(aberto.id) : rs;
+  const temMateria = !!areasDe(m);
 
   return (
     <div className={['lv', k(janelaBaixa && 'baixa')].filter(Boolean).join(' ')} onClick={(e) => { const al = e.target as HTMLElement; if (!al.closest('.lv-busca')) fechaRes(); if (pop && pop.modo === 'apagar' && !al.closest('.lv-pop,.lv-mt')) setPop(null); }}>
@@ -377,6 +372,8 @@ export function RevisaoLivroTela() {
           )}
         </div>
         <div className="lv-ferr">
+          {/* acesso discreto à matéria inteira (tabuleiro): só na entrada de cada capítulo (mapa ou resumo) e no sumário */}
+          {temMateria && (noSumario || !spreads.length || sp?.id === 'mapa') && <Link className="lv-bt" to={rotaMateria(m)}>A matéria inteira</Link>}
           {noSumario
             ? <Link className="lv-bt" to={voltaAoCapitulo}>Voltar ao capítulo</Link>
             : <Link className="lv-bt" to={rs}>Sumário do livro</Link>}

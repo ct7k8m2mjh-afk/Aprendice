@@ -503,6 +503,9 @@ describe('as outras matérias continuam na tela de tópicos', () => {
     for (const m of outras) expect(desenha(`/m/${m}/geral`), m).toBe('TELA-DE-TOPICOS');
     expect(desenha('/m/fs/geral/sociologia')).toBe('TELA-DE-TOPICOS');
     expect(desenha('/m/mat/geral')).not.toContain('TELA-DE-TOPICOS');
+    // a matéria inteira (tabuleiro) só existe no livro de Matemática; nas outras, o endereço continua na tela de tópicos
+    expect(desenha('/m/mat/geral/materia')).not.toContain('TELA-DE-TOPICOS');
+    expect(desenha('/m/bio/geral/materia')).toBe('TELA-DE-TOPICOS');
   });
   it('o App usa essa rota nos dois endereços da revisão geral', () => {
     const app = readFileSync(join(RAIZ, 'app/src/App.tsx'), 'utf-8');
