@@ -214,10 +214,11 @@ export function Materia() {
         )}
         <ProgressoMateria mc={mc} s={s} />
         </div>
-        {/* PROPOSTA (página de aprovação, 12/12/2026; pedido do dono no mesmo dia): no lugar da barra de atalhos, dois
-            botões grandes. O de Flashcards mostra prévias dos cartões da matéria passando dentro dele. */}
-        <nav className="mat-grandes" aria-label={`Atalhos de ${info.nome}`}>
-          {nFlash > 0 && (
+        {/* Atalhos da matéria (dono, 12 e 13/12/2026): a barra de quatro atalhos saiu; ficam Flashcards e a revisão dos erros.
+            Flashcards é um botão grande, com prévias dos cartões da matéria passando dentro dele (aprovado em 13/12).
+            A revisão dos erros segue como estava na barra até o desenho novo dela ser aprovado. */}
+        {nFlash > 0 && (
+        <nav className="mat-grandes" aria-label={`Flashcards de ${info.nome}`}>
           <Link to={`/m/${m}/flashcards`} className="grande-item">
             <span className="grande-txt">
               <b className="grande-tit">Flashcards</b>
@@ -229,17 +230,11 @@ export function Materia() {
             </span>
             <PreviasFlash mc={mc} />
           </Link>
-          )}
-          <Link to="/revisao" className="grande-item so-desenho">
-            <span className="grande-txt">
-              <b className="grande-tit">Revise seus erros</b>
-              <span className="grande-p">O que você errou volta até você acertar.</span>
-              <span className="grande-pe">
-                <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>
-                <span className="grande-num">{r.vencidas ? plural(r.vencidas, 'volta hoje', 'voltam hoje') : 'Em dia'}</span>
-              </span>
-            </span>
-            <span className="grande-palco" aria-hidden><DesenhoAtalho tipo="erros" /></span>
+        </nav>
+        )}
+        <nav className="mat-atalhos" aria-label={`Revisão de ${info.nome}`}>
+          <Link to="/revisao" className="atalho">
+            <Icone nome="repetir" /><span><b>Revisão dos erros</b><small>{r.vencidas ? plural(r.vencidas, 'volta hoje', 'voltam hoje') : 'Em dia'}</small></span><Icone nome="direita" className="at-seta" />
           </Link>
         </nav>
       </div>
@@ -250,7 +245,7 @@ export function Materia() {
 
 function PreviasFlash({ mc }: { mc: MateriaCarregada }) {
   const previas = useMemo(() => previasFlash(mc.conteudo.flash, mc.conteudo.modulos), [mc]);
-  if (!previas.length) return <span className="grande-palco fp-vazio" aria-hidden><DesenhoAtalho tipo="flash" /></span>;
+  if (!previas.length) return <span className="grande-palco fp-vazio" aria-hidden><DesenhoPilha /></span>;
   return (
     <span className="grande-palco fp-palco" aria-hidden>
       {previas.map((x, i) => (
@@ -264,9 +259,9 @@ function PreviasFlash({ mc }: { mc: MateriaCarregada }) {
   );
 }
 
-/** Desenhos chapados na cor da matéria: pilha de cartões (Flashcards, quando não há prévia) e erro que vira acerto (Revise seus erros). */
-function DesenhoAtalho({ tipo }: { tipo: 'flash' | 'erros' }) {
-  return tipo === 'flash' ? (
+/** Pilha de cartões desenhada na cor da matéria: entra no botão de Flashcards quando a matéria não tem pergunta curta para a prévia. */
+function DesenhoPilha() {
+  return (
     <svg className="grande-des" viewBox="0 0 72 72" aria-hidden>
       <rect x="14" y="10" width="40" height="50" rx="7" transform="rotate(-12 34 35)" fill="var(--p)" stroke="none" opacity=".28" />
       <rect x="18" y="11" width="40" height="50" rx="7" transform="rotate(-3 38 36)" fill="var(--p)" stroke="none" opacity=".55" />
@@ -274,13 +269,6 @@ function DesenhoAtalho({ tipo }: { tipo: 'flash' | 'erros' }) {
       <g transform="rotate(7 42 38)" stroke="var(--p)" strokeWidth="3" strokeLinecap="round">
         <path d="M30 27h24" /><path d="M30 36h17" opacity=".55" /><path d="M30 45h21" opacity=".55" />
       </g>
-    </svg>
-  ) : (
-    <svg className="grande-des" viewBox="0 0 72 72" aria-hidden>
-      <rect x="10" y="12" width="40" height="50" rx="7" transform="rotate(-6 30 37)" fill="var(--folha)" stroke="var(--p)" strokeWidth="2.5" />
-      <g transform="rotate(-6 30 37)" stroke="var(--p)" strokeWidth="4" strokeLinecap="round"><path d="M22 29l16 16" /><path d="M38 29L22 45" /></g>
-      <circle cx="50" cy="48" r="15" fill="var(--p)" />
-      <path d="M43 48.5l5 5 9.5-10.5" fill="none" stroke="var(--p-ink)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
