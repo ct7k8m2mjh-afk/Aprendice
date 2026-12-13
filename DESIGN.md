@@ -84,20 +84,35 @@ Contraste (19/11/2026, todas as matérias e o creme, nos dois temas): tinta ≥ 
 > confundirem com o fundo. Os cartões (`--folha`) não mudaram. Os valores aprovados de Biologia citados acima valiam até
 > esta data.
 
-### Folha de caderno: o fundo de todas as telas (pedido do dono, 20/11/2026; `base.css`, bloco "FOLHA DE CADERNO")
-"A ref é a folha de um caderno": o fundo (`--papel`) é papel quadriculado, e os cartões e ícones (`--folha`, lisos) ficam
-por cima, destacados. Só CSS, sem imagem.
-- Grade: quadrado de 48 px (`--quadro-passo`; "quadriculado aberto", dono, 27/11/2026), linha de 1 px em `--quadro` = azul misturado ao próprio `--papel`
-  (claro: `#3F7FD6` 6%; escuro: `#8DB4E2` 4%). Por ser mistura com o fundo, acompanha o creme de fora e o véu de cada
-  matéria, nos dois temas.
-- Margem: linha vertical de 2 px em `--margem` (rosa `#E2487E` 22% no claro; `#EE6E9A` 16% no escuro (22/11)), no fundo da coluna
-  principal (`.principal`), no meio do espaço livre à esquerda do `.conteudo` (`--pag-x` × 0,5, somado à sobra quando o
-  conteúdo fica centralizado em telas largas); vai da barra do topo até o pé (a barra do topo, quase opaca, fica lisa).
-- Gráficos com linhas de referência finas (Início, "Seu desempenho por matéria") ficam sobre papel liso (`--papel`),
-  para não se confundirem com a grade.
-- Aplicada em `body` e `.casca.em-materia`. Regra de manutenção: o `body` usa `background-color` (a forma abreviada
-  `background` apagaria a grade). Barras fixas semitransparentes (topo, navegação da questão) ficam praticamente lisas por cima da folha.
-- Nada de animação; textos diretamente sobre o fundo mantêm contraste AA (a linha é fina e clara).
+### Fundo de todas as abas: papel, aguada e o "A" grande no canto (proposta fundo-a, opção fA2, aprovada pelo dono em 13/12/2026; `estilo/fundo.css`)
+Pedido do dono: "precisa aparecer o A do aprendice no fundo". O fundo vale para todas as abas do site; imagens em
+`src/assets/fundo/` (webp; nas aguadas e nas máscaras só o alfa conta).
+- **Fora das matérias** (Início, Simulados, Revisão, Provas, Configurações...): papel creme (`--papel`) com fibra leve
+  (`fibra-claro|escuro`, 520 px, alfa máximo 0,03), **sem quadriculado**, e a aguada lima da marca (`#A6BD22`) só no canto
+  de cima, à direita: duas máscaras (`corpo`, `veio`) do mesmo tamanho e lugar (`clamp(620px, 86%, 1340px)`, encostadas à
+  direita, logo abaixo da barra do topo); rola com a página, não repete e acaba sozinha.
+- **Dentro de uma matéria** (`.casca.em-materia`): a folha quadriculada continua e, por baixo dela, duas aguadas na cor da
+  matéria (`aguada-1` com os respingos de `aguada-3` na mesma máscara, e `aguada-2`; ladrilhos de 1600, 1024 e 1792 px),
+  misturadas com `darken` no claro e `lighten` no escuro (no escuro, máscaras de grão mais fino).
+  - Grade: quadrado de 48 px (`--quadro-passo`; "quadriculado aberto", dono, 27/11/2026), linha de 1 px azul translúcida
+    (claro: `#3F7FD6` 6%; escuro: `#8DB4E2` 4%), no fundo da coluna do conteúdo (`.conteudo-wrap`): a borda esquerda do
+    `.conteudo` cai numa linha vertical e a primeira linha horizontal fica meia linha abaixo da barra do topo.
+  - Margem: linha vertical de 2 px (rosa `#E2487E` 22% no claro; `#EE6E9A` 16% no escuro), no meio do espaço livre à
+    esquerda do `.conteudo` (`--pag-x` × 0,5, somado à sobra quando o conteúdo fica centralizado em telas largas), até o pé.
+  - `--quadro` e `--margem` (cores opacas, misturadas ao `--papel`) continuam em `base.css`: o livro de revisão as usa.
+- **O "A"**: um único "A" grande do logo, em relevo seco, como marca-d'água, fixo no canto de baixo à direita da área do
+  conteúdo (não rola, não repete): `right: clamp(16px, 2.6vw, 56px)`, `bottom: clamp(12px, 2.6vh, 40px)`, altura
+  `min(66vh, 46vw)`, proporção 1053/1320. Fora das matérias é uma imagem de luz e sombra (`a-claro|escuro`); na matéria,
+  a mesma letra em duas máscaras por cima das aguadas e por baixo da grade (uma na cor do papel, outra na da aguada). Em
+  abas cheias de cartões o "A" quase some, como no protótipo aprovado.
+- Camadas, todas dentro da coluna `.principal` (`isolation: isolate`): papel e fibra < aguadas (`::before/::after` da
+  `.principal`) < "A" (`::before/::after` da `.conteudo-wrap`) < grade < conteúdo; nada disso recebe clique. Janela aberta
+  de dentro da coluna (`.veu`, livro de revisão `.lv`): a `.principal` sobe para `z-index: 3`, acima do menu lateral.
+- Saíram: o quadriculado do `body`, o monograma repetido do Início/Revisão e a aquarela da Revisão (`.rm-aq`).
+- Gráficos com linhas de referência finas (Início, "Seu desempenho por matéria") ficam sobre papel liso (`--papel`).
+- Nada de animação. Textos diretamente sobre o fundo mantêm contraste AA (medido em 13/12/2026, 1280/1366/1440, claro e
+  escuro: o pior texto real fica em 4,86:1); os poucos pixels do fundo claro que dariam 4,37–4,42:1 contra `--fraco`
+  ficam atrás de cartões, sem texto solto em cima.
 - **Texto na grade (dono, 27/11/2026; `estilo/grade-texto.css` + `ui/gradeTexto.ts`, variante compacta aprovada).** No celular (≤700px), título que quebra fica com duas linhas por quadrado, como o texto (dono, 27/11/2026). O texto de apoio logo abaixo do título desce 6px a mais (dono, 28/11/2026). Navegador sem `text-box` (Firefox, Chrome antigo): `gradeTexto.ts` mede o espaço acima das maiúsculas e abaixo da base e compensa, para o texto ficar igual em todos os navegadores (dono, 28/11/2026).
   "Textos que estão sem base terão o fundo como a base deles": o texto que fica direto sobre a folha (fora de cartões e
   folhas, cujo interior não muda) é organizado como num caderno quadriculado.
@@ -204,8 +219,8 @@ Hover brilho +5%; pressionar desce 1px; foco contorno 2px `--t` afastado 2px; de
 ## Telas
 
 ### Início (`telas/Inicio.tsx`, `inicio.css`; redesenho montado com o dono em 01–02/12/2026)
-- Página lisa, montada aos poucos com o dono. Sem quadriculado (só nas telas de estudo), sem botões de matéria (estão no menu).
-- **Fundo**: monograma "A" cursivo em relevo seco (sem tinta, só luz e sombra) pela área do conteúdo, fixo, e o nome "Aprendice" em relevo maior no centro da aba, com um respiro sem "A" em volta. Imagens em `assets/inicio/` (miolo transparente, uma versão clara e uma escura). `.in2-fundo`.
+- Página lisa, montada aos poucos com o dono. Sem quadriculado (só nas matérias), sem botões de matéria (estão no menu).
+- **Fundo**: o fundo comum a todas as abas (seção "Fundo de todas as abas": papel creme, aguada lima no canto e o "A" grande em relevo) e o nome "Aprendice" em relevo no centro da aba, fixo. Imagens do nome em `assets/inicio/` (uma versão clara e uma escura). `.in2-fundo`.
 - **Prova em destaque**: abas de pasta com as provas-alvo do cadastro (a aberta se funde ao ingresso, com a curva de baixo em espaço próprio, sem a vizinha cobrir; o "+" abre a janela "Provas que você vai fazer", no meio da tela, com busca e filtro por região; cada prova marcada vira uma aba; dono, 02/12/2026) e o ingresso em tinta: "Sua prova em destaque", nome e ano (ano em lima), "Treinar só <prova>" (sessão só com questões dessa prova) e "Fazer um simulado". Canhoto lima picotado: semanas até a prova (dias, quando faltam 3 semanas ou menos) e o selo "previsto", "oficial" ou "sua data", com a fonte. Datas em `dados/datasProvas.ts`; a data do aluno (perfil) vale acima. Sem data: "a definir" e "Informar a data".
 - **Faça um simulado** (dono, 03/12/2026): no ingresso, no lugar de "Treinar só <prova>", os anos das provas anteriores (do mais novo ao mais antigo), cada um abre o simulado daquele ano (`.in2-anos`). Acima, "Faça um simulado" à mão (Caveat, lima) que se escreve ao abrir, ganha um traço, pisca 2 vezes e fica completa, com uma seta à mão apontando para os anos (`.in2-chamada`, `.in2-seta`). A escrita roda só na primeira entrada no Início; ao voltar, a frase já aparece pronta e parada, até fechar a aba do navegador (dono, 12/12/2026; `ui/EscritaSimulado.tsx`, sessionStorage). Sem simulados da prova: "Ver a prova" e "Simulado". Textos curtos: "Sua prova", sem frase de apoio; "tudo em dia"; "Seu desempenho".
 - **Revisão de hoje** (sem título; dono, 03/12/2026): número grande com marca-texto lima = o que falta da meta do dia (meta semanal do cadastro ÷ 7, menos o que já respondeu hoje), nunca mais que a fila de revisões vencidas (mesma conta da tela Revisão, com o filtro de região); ao lado, "N questões para revisar", o tempo pelo ritmo do aluno (em horas a partir de 60 min) e "de F na fila" quando N é menor que a fila; no lugar do botão, uma seta num círculo de 58 px em tinta (`.in2-rev-btn`, anda 3 px no hover), que abre só essas N questões e volta ao Início (`&n=` em `Questao.tsx`). Meta do dia feita com fila: "meta de hoje feita" e a seta abre a fila inteira. Os próximos 7 dias em barras de 42 px, com o número em cima de cada dia que tem questão e barra mínima visível; a 1ª coluna chama-se "Fila" quando N é menor que a fila. Regras em `metaDoDia`, `sessaoDeHoje`, `semanaDeRevisao` (`telas/Inicio.tsx`; teste `inicioRevisao`).
