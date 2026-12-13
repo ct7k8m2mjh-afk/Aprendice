@@ -6,6 +6,7 @@ import { atualiza, pegaEstado } from '../estado/loja';
 import { abreContaNova, voltaAConta } from '../estado/conta';
 import { sair, useConta } from '../estado/sessao';
 import { EscolhaProvas } from './EscolhaProvas';
+import { metaDoDia } from '../logica/perfil';
 import { MATERIAS_PRINCIPAIS } from '../dados/materias';
 import { IluMateria, temIlu } from '../ui/IconeMateria';
 import { Login } from './Login';
@@ -85,9 +86,9 @@ export function BoasVindas() {
             <h1>Qual é o seu ritmo?</h1>
             <p className="miolo">Defina quantas questões quer resolver por semana. O andamento da semana aparece no seu perfil, no alto da tela, onde a meta também pode ser alterada.</p>
             <div className="bv-metas" role="radiogroup" aria-label="Meta semanal">
-              {[[70, 'Leve', '10 por dia'], [150, 'Firme', 'cerca de 20 por dia'], [300, 'Intenso', 'cerca de 40 por dia']].map(([n, t, d]) => (
+              {([[70, 'Leve'], [150, 'Firme'], [300, 'Intenso']] as const).map(([n, t]) => (
                 <button key={n} role="radio" aria-checked={meta === n} className={'bv-meta' + (meta === n ? ' sel' : '')} onClick={() => setMeta(n as number)}>
-                  <b className="num">{n}</b><span>{t}</span><small>{d}</small>
+                  <b className="num">{n}</b><span>{t}</span><small>{n % 7 === 0 ? '' : 'cerca de '}{metaDoDia(n)} por dia</small>
                 </button>
               ))}
             </div>

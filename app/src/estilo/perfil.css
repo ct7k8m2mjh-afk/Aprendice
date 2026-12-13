@@ -1,46 +1,91 @@
 /* ============ Meu perfil: painel do nome, no topo (dono, 12/12/2026; ui/MenuPerfil.tsx) ============
-   A tela Meu perfil saiu. O nome do aluno, com uma seta, abre um painel pequeno logo abaixo, só com o que é pessoal:
-   nome, e-mail, meta semanal, Configurações e Sair. Só peças e medidas do sistema: campo de 48 px, chip, .linha-lista,
-   folha com borda de 1 px e canto 14, sombra alta (como as outras listas que abrem por cima da página). */
+   A tela Meu perfil saiu. O nome do aluno, com uma seta, abre um painel pequeno logo abaixo, ligado ao nome por uma ponta,
+   só com o que é pessoal: nome e e-mail (o nome se edita pelo lápis), onde o progresso fica guardado, a meta da semana,
+   Configurações e Sair. Só peças e medidas do sistema: título em Inter Tight, campo de 48 px, .btn-ic, chip, .linha-lista,
+   .etq, folha com borda de 1 px e canto 14, sombra alta (como as outras listas que abrem por cima da página). */
 .mpf { position: relative; display: flex; }
 
 /* o nome: botão em pílula; a seta diz que ele abre e vira quando o painel está aberto */
 .perfil-chip { min-height: 40px; padding: 4px 10px 4px 4px; gap: 8px; border: 0; background: none; cursor: pointer; font-family: inherit; }
 .perfil-chip:hover, .perfil-chip[aria-expanded='true'] { background: color-mix(in srgb, var(--tinta) 7%, transparent); }
 /* primeiro nome numa linha; só um nome de uma palavra com mais de umas 12 letras (vindo do e-mail, por exemplo) ganha reticências:
-   o nome inteiro está no campo do painel e no title do botão */
+   o nome inteiro está no título do painel e no title do botão */
 .perfil-chip .nome { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; line-height: 1.3; }
 .mpf-seta { flex: none; color: var(--lapis); transition: transform .18s var(--curva); }
 .perfil-chip[aria-expanded='true'] .mpf-seta { transform: rotate(180deg); }
 
-.mpf-painel { position: absolute; z-index: 40; top: calc(100% + 8px); right: 0; width: 320px; max-width: calc(100vw - 24px);
-  max-height: calc(100vh - var(--topo) - 24px); max-height: calc(100dvh - var(--topo) - 24px); overflow-y: auto; overscroll-behavior: contain;
-  display: flex; flex-direction: column; padding: 16px 16px 12px;
+/* o invólucro não corta nada (a ponta fica para fora); quem rola é o .mpf-corpo */
+.mpf-painel { position: absolute; z-index: 40; top: calc(100% + 21px); right: 0; width: 320px; max-width: calc(100vw - 24px);
   background: var(--folha); border: 1px solid var(--linha); border-radius: var(--r); box-shadow: var(--sombra-alta);
-  transform-origin: top right; animation: mpf-abre .16s var(--curva); }
-.mpf-painel:focus { outline: none; }
-@keyframes mpf-abre { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+  animation: mpf-abre .14s var(--curva); }
+/* a ponta: centro a 18 px da borda direita, sob a seta do botão do nome (padding 10 + metade dos 16 px) */
+.mpf-painel::before { content: ''; position: absolute; top: -7px; right: 11px; width: 12px; height: 12px;
+  background: var(--folha); border-top: 1px solid var(--linha); border-left: 1px solid var(--linha); transform: rotate(45deg); }
+@keyframes mpf-abre { from { opacity: 0; transform: translateY(-4px); } }
+.mpf-corpo { position: relative; display: flex; flex-direction: column; border-radius: 13px; overflow-y: auto; overscroll-behavior: contain;
+  max-height: calc(100vh - var(--topo) - 40px); max-height: calc(100dvh - var(--topo) - 40px); }
 
-.mpf-campos { display: grid; gap: 12px; }
-.mpf-rot-linha { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-/* altura zero: o aviso aparece e some sem mexer na altura da linha (o ícone é mais alto que o texto) */
-.mpf-salvo { display: inline-flex; align-items: center; align-self: center; gap: 4px; height: 0; font-size: var(--fs-info); font-weight: 600; color: var(--lapis); white-space: nowrap; }
-.mpf-campos input[readonly] { background: var(--folha2); color: var(--lapis); }
+/* 1. identidade */
+.mpf-id { padding: 16px; }
+.mpf-id-cab { display: grid; grid-template-columns: minmax(0, 1fr) 40px; column-gap: 12px; align-items: start; }
+.mpf-nome { margin: 0; font-family: var(--titulo); font-weight: 700; font-size: var(--fs-secao); line-height: 1.2; letter-spacing: -0.005em;
+  color: var(--tinta); overflow-wrap: anywhere; }
+.mpf-email { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.mpf-email > span:first-child:not(.etq) { min-width: 0; font-size: var(--fs-info); line-height: 1.4; color: var(--lapis); overflow-wrap: anywhere; }
+.mpf-editar .ic { width: 18px; height: 18px; }
+.mpf-ok { color: var(--certo); animation: mpf-surge .12s var(--curva); }
 
-.mpf-meta { margin-top: 16px; }
-.mpf-rot { font-weight: 600; font-size: var(--fs-botao); }
-.mpf-meta-and { font-size: var(--fs-info); color: var(--lapis); }
-.mpf-meta-ops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
-.mpf-meta-ops .chip { justify-content: center; padding: 7px 0; }
+.mpf-nome-bts { margin-top: 12px; display: flex; justify-content: flex-end; gap: 8px; }
+.mpf-painel .btn.peq { min-height: 40px; }
+.campo .mpf-erro { margin-top: 0; font-size: var(--fs-info); line-height: 1.4; color: var(--errado); }
 
-.mpf-acoes { margin-top: 16px; border-top: 1px solid var(--linha); }
-.mpf-acoes .linha-lista { gap: 12px; min-height: 48px; padding: 10px 4px; cursor: pointer; font-family: inherit; }
+/* onde o progresso fica guardado */
+.mpf-estado { margin-top: 12px; display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 10px; padding: 10px 12px;
+  border-radius: var(--r-p); background: var(--folha2); }
+.mpf-estado[data-aviso] { background: var(--aviso-bg); }
+.mpf-estado-ic { align-self: start; margin-top: 1px; color: var(--lapis); }
+.mpf-estado-ic.salvo { color: var(--certo); }
+.mpf-estado[data-aviso] .mpf-estado-ic { color: var(--aviso); }
+.mpf-estado p { margin: 0; font-size: var(--fs-info); font-weight: 500; line-height: 1.4; color: var(--tinta); }
+.mpf-estado-acao { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 8px;
+  margin: 0 0 -10px -8px; border: 0; border-radius: 8px; background: none; cursor: pointer;
+  font-family: inherit; font-weight: 600; font-size: var(--fs-info); color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; }
+.mpf-estado-acao:hover { background: color-mix(in srgb, var(--tinta) 7%, transparent); }
+.mpf-estado-acao.feito { color: var(--certo); text-decoration: none; cursor: default; background: none; animation: mpf-surge .12s var(--curva); }
+
+/* 2. meta de questões por semana */
+.mpf-meta { border-top: 1px solid var(--linha); padding: 16px; }
+.mpf-meta-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 20px; }
+.mpf-rot { font-weight: 600; font-size: var(--fs-botao); color: var(--tinta); }
+.mpf-salvo { display: inline-flex; align-items: center; gap: 4px; height: 20px; font-size: var(--fs-info); font-weight: 600; color: var(--certo); white-space: nowrap; }
+.mpf-salvo:not(:empty) { animation: mpf-surge .12s var(--curva); }
+.mpf-and { margin-top: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: var(--fs-info); color: var(--lapis); }
+.mpf-and b { font-weight: 700; font-size: var(--fs-tema); color: var(--tinta); }
+.mpf-batida { display: inline-flex; align-items: center; gap: 4px; align-self: center; font-weight: 600; color: var(--certo); white-space: nowrap; }
+.mpf-falta { white-space: nowrap; }
+.mpf-barra { margin-top: 8px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--tinta) 10%, transparent); overflow: hidden; }
+.mpf-barra i { display: block; height: 100%; border-radius: 3px; background: var(--c); transition: width .24s var(--curva); }
+.mpf-barra.batida i { background: var(--certo); }
+.mpf-meta-ops { margin-top: 14px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.mpf-meta-ops .chip { min-height: 40px; padding: 0; justify-content: center; cursor: pointer; }
+.mpf-ritmo { margin: 10px 0 0; font-size: var(--fs-info); line-height: 1.4; color: var(--lapis); }
+
+/* 3. ações */
+.mpf-acoes { border-top: 1px solid var(--linha); padding: 8px; }
+.mpf-acoes .linha-lista { min-height: 44px; padding: 0 8px; gap: 12px; border: 0; border-radius: var(--r-item); cursor: pointer; font-family: inherit; }
+.mpf-acoes .linha-lista:hover { background: color-mix(in srgb, var(--tinta) 7%, transparent); }
+.mpf-acoes .linha-lista:focus-visible { border-radius: var(--r-item); }
 .mpf-acoes .linha-lista > .ic:first-child { flex: none; color: var(--lapis); }
-.mpf-acoes .linha-lista .tit { font-size: var(--fs-texto); font-weight: 500; }
-.mpf-acoes .linha-lista:hover { background: var(--folha2); }
-.mpf-acoes .linha-lista:hover .tit { color: var(--tinta); }
-.mpf-acoes .linha-lista:last-child { border-bottom: 1px solid var(--linha); }
-.mpf-nota { margin: 10px 0 0; font-size: var(--fs-info); line-height: 1.4; color: var(--fraco); }
+.mpf-acoes .linha-lista .tit { font-size: var(--fs-texto); font-weight: 500; color: var(--tinta); }
+.mpf-chev { margin-left: auto; flex: none; color: var(--fraco); }
+.mpf-sair .tit { color: var(--lapis); }
+.mpf-sair:hover .tit, .mpf-sair:hover > .ic:first-child { color: var(--tinta); }
+.mpf-sair:disabled { cursor: default; }
+.mpf-sair-conf { padding: 12px; border-radius: var(--r-p); background: var(--folha2); }
+.mpf-sair-conf p { margin: 0; font-size: var(--fs-info); line-height: 1.4; color: var(--tinta); }
+.mpf-sair-conf .mpf-nome-bts { margin-top: 10px; }
+
+@keyframes mpf-surge { from { opacity: 0; } }
 
 /* tablet: só o avatar e a seta (o nome some, como antes) */
 @media (max-width: 900px) { .perfil-chip { padding-right: 6px; gap: 4px; } }
@@ -49,4 +94,7 @@
   .perfil-chip { display: flex; min-height: 44px; }
   .mpf-painel { max-height: calc(100vh - var(--topo) - 68px - 24px); max-height: calc(100dvh - var(--topo) - 68px - 24px - env(safe-area-inset-bottom)); }
 }
-@media (prefers-reduced-motion: reduce) { .mpf-painel { animation: none; } .mpf-seta { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .mpf-painel, .mpf-ok, .mpf-estado-acao.feito, .mpf-salvo:not(:empty) { animation: none; }
+  .mpf-seta, .mpf-barra i { transition: none; }
+}

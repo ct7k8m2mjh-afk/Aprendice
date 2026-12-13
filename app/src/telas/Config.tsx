@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { carregaMateria, MATERIAS_COM_CONTEUDO } from '../dados/conteudo';
 import { pegaEstado, substitui, useEstado, zera } from '../estado/loja';
 import { aplicaAlias, importaArquivo } from '../estado/migracao';
+import { baixaProgresso } from '../estado/copia';
 import { Toast, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
 import { defineTema } from '../ui/Casca';
@@ -24,12 +25,7 @@ export function Config() {
   const [zerando, setZerando] = useState(false);
 
   const exporta = () => {
-    const blob = new Blob([JSON.stringify(pegaEstado(), null, 1)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `aprendice-progresso-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    baixaProgresso();
     setToast('Arquivo de progresso baixado.');
   };
   const importa = async (f: File) => {
