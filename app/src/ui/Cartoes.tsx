@@ -21,6 +21,7 @@ export function corretorDe(m: MateriaId, cartoes: Flashcard[]) {
 
 const TIPO: Record<string, string> = { conceito: 'Conceito', formula: 'Fórmula', identificar: 'Como identificar', comparar: 'Comparação', processo: 'Processo', exemplo: 'Exemplo', imagem: 'Com imagem' };
 
+const HESITA_TXT = 'As ideias essenciais estão aí, mas você escreveu com dúvida. Por isso a sugestão é Quase: confirme se sabia mesmo.';
 const HESITA = /\b(acho|talvez|chutei|chute|esqueci|n[aã]o (lembro|sei|tenho certeza))\b/i;
 function cap1(x: string) { const t = String(x).trim(); return t.charAt(0).toUpperCase() + t.slice(1); }
 /** fonte do cartão (regra do dono: material de estudo sempre com fonte; protótipo, fonteCartao) */
@@ -152,14 +153,14 @@ function FlashcardCartao({ m, c, todos, aoNotar, usarIA = true, tema, conteudo }
           <span className="fc-tecla fraco">Enter corrige · Shift + Enter pula linha</span>
         </div>
       )}
-      <p className="sr" aria-live="polite">{fase === 'verso' ? (cor ? `${titVer(cor.veredito, hesita)}. ${cor.comentario}` : 'Resposta-modelo aberta.') : ''}</p>
+      <p className="sr" aria-live="polite">{fase === 'verso' ? (cor ? `${titVer(cor.veredito, hesita)}. ${hesita ? HESITA_TXT : cor.comentario}` : 'Resposta-modelo aberta.') : ''}</p>
       {fase === 'corrigindo' && <p className="fc-corrigindo fraco" role="status"><span className="giro-p" /> Corrigindo…</p>}
       {fase === 'verso' && (() => {
         const v: Veredito | 'nao' = cor ? cor.veredito : 'nao';
         const tit = v === 'nao' ? 'Resposta' : titVer(v, hesita);
         const ic = v === 'certo' ? 'check' : v === 'quase' ? 'alvo' : v === 'nao' ? 'olho' : 'fechar';
         const com = v === 'nao' ? 'Sem problema: leia a resposta-modelo com calma. Este cartão volta ainda hoje, para você tentar de novo.'
-          : hesita ? 'As ideias essenciais estão aí, mas você escreveu com dúvida. Por isso a sugestão é Quase: confirme se sabia mesmo.' : cor!.comentario;
+          : hesita ? HESITA_TXT : cor!.comentario;
         const fonte = linkFonte(c.fonte);
         return (
         <div className="fc-verso">
