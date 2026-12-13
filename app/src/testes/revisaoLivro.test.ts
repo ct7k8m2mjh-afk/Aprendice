@@ -11,7 +11,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import vm from 'node:vm';
 import {
-  abreParada, abreTopico, achaParadas, achaTok, achaTopicos, alternaParagrafo, apagaMarca, chaveMarca, contaParadas, fatiasDaConta, guardaPalpite,
+  abreParada, abreTopico, achaParadas, achaTok, achaTopicos, apagaMarca, chaveMarca, contaParadas, divideResumo, fatiasDaConta, guardaPalpite,
   marcaParada, marcaTrecho, mesclaLivro, normalizaLivro, palavrasInteiras, partesTexto, passosDaParada, proximaParada, realca, refazConfira,
   respondeConfira, restauraLicao, rotaLivro, rotaSumario, rotuloAvanca, spreadsDaLicao, temLivro, temProgresso, textoPuro, tokens, topicoInicial, totalMarcas,
   trechosMarcados, validaLicao, vistaDaLicao, zeraLicao, PALPITE_MAX, type Licao, type ProgressoLivro,
@@ -386,11 +386,41 @@ describe('marca-texto do aluno e palpite (extras aprovados em 13/12/2026)', () =
     p = apagaMarca(p, T, 'radiano', 2, 0, 13);
     expect(totalMarcas(vistaDaLicao(p, M104))).toBe(1);
   });
-  it('tecla M no parágrafo: marca o parágrafo inteiro, ou tira as marcas dele', () => {
-    let p = alternaParagrafo(undefined, T, 'radiano', 2, par, 10);
-    expect(vistaDaLicao(p, M104).marcas['radiano:2']).toEqual([[0, par.length]]);
-    p = alternaParagrafo(p, T, 'radiano', 2, par, 11);
-    expect(totalMarcas(vistaDaLicao(p, M104))).toBe(0);
+  it('tópico sem lição: os pontos se dividem pelas duas páginas sem cortar nenhum', () => {
+    const o = { cabeE: 200, cabeD: 180, vao: 22, altE: 600, altD: 600 };
+    // cabe de qualquer jeito: metade e o resto (como a Folha de véspera)
+    expect(divideResumo([80, 80, 80, 80, 80], o)).toEqual({ corte: 3, cabe: true });
+    expect(divideResumo([80, 80, 80, 80], o)).toEqual({ corte: 2, cabe: true });
+    // a metade não cabe na esquerda (cabeçalho alto): um ponto a menos nela
+    expect(divideResumo([150, 150, 150, 60, 60, 60], o)).toEqual({ corte: 2, cabe: true });
+    // a direita não comporta o resto ("Cuidado" comprido): mais pontos na esquerda
+    expect(divideResumo([80, 80, 80, 80, 80, 80], { ...o, cabeD: 420 })).toEqual({ corte: 5, cabe: true });
+    // tudo na esquerda quando só assim cabe; e, se nada cabe, avisa (a tela aperta o texto) com o corte que menos transborda
+    expect(divideResumo([100, 100, 100], { ...o, cabeD: 590 })).toEqual({ corte: 3, cabe: true });
+    const r = divideResumo([300, 300, 300, 300], o);
+    expect(r.cabe).toBe(false);
+    expect(r.corte).toBe(2);
+    expect(divideResumo([], o)).toEqual({ corte: 0, cabe: true });
+  });
+  it('a parada guarda o passo onde o aluno estava: voltar do mapa reabre ali, e "Entendi" (passo 0) recomeça', () => {
+    let p = abreParada(undefined, T, 'radiano', 10);
+    expect(vistaDaLicao(p, M104).pareiPasso).toBe(0);
+    p = abreParada(p, T, 'radiano', 11, 3);
+    expect(p.t[T].parei).toEqual({ id: 'radiano', ts: 11, p: 3 });
+    expect(vistaDaLicao(p, M104)).toMatchObject({ parei: 'radiano', pareiPasso: 3 });
+    // abrir a mesma parada de novo, sem dizer o passo (voltou do mapa), não perde o passo nem regrava nada
+    expect(abreParada(p, T, 'radiano', 12)).toBe(p);
+    expect(abreParada(p, T, 'radiano', 12, 3)).toBe(p);
+    // o passo viaja na sincronização (vale o registro mais recente) e resiste a dado estragado
+    expect(vistaDaLicao(mesclaLivro(p, abreParada(undefined, T, 'radiano', 5, 1))!, M104).pareiPasso).toBe(3);
+    expect(normalizaLivro({ t: { [T]: { parei: { id: 'radiano', ts: 9, p: 'x' } } } })!.t[T].parei).toEqual({ id: 'radiano', ts: 9 });
+    // "Entendi" guarda o passo 0; outra parada começa do início
+    expect(vistaDaLicao(abreParada(p, T, 'radiano', 13, 0), M104).pareiPasso).toBe(0);
+    const q = abreParada(p, T, 'arco', 14);
+    expect(q.t[T].parei).toEqual({ id: 'arco', ts: 14 });
+    // apagar o progresso e desfazer devolve a parada e o passo
+    const z = restauraLicao(zeraLicao(p, T, 20), T, p.t[T], 21);
+    expect(z.t[T].parei).toEqual({ id: 'radiano', ts: 21, p: 3 });
   });
   it('se o texto da lição mudar, a marca acompanha o trecho ou deixa de aparecer (o que está salvo fica)', () => {
     const p = marcaTrecho(undefined, T, 'radiano', 2, par, 6, 10, 10);

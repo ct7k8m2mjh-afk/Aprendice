@@ -24,6 +24,8 @@
   --lv-sen:var(--lv-p);--lv-cos:#B4501E;--lv-lima:#B6D312;
   --lv-mao:'Kalam','Caveat','Segoe Print',cursive;
   --titulo:'Inter Tight','Inter Tight Grego','Familjen Grotesk',system-ui,sans-serif;
+  /* texto corrido: a Familjen Grotesk não tem π nem θ; em vez de cair na fonte do sistema, as gregas vêm da Inter Tight */
+  --fonte:'Familjen Grotesk','Inter Tight Grego',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --lv-capa:color-mix(in srgb,var(--lv-p) 84%,#0A0B0E);
   --lv-capa-borda:color-mix(in srgb,var(--lv-p) 60%,#0A0B0E);
   --lv-marca:color-mix(in srgb,var(--lv-lima) 62%,transparent);
@@ -31,6 +33,7 @@
   --lv-sombra:rgba(10,11,14,.26);
   --lv-trilha:color-mix(in srgb,var(--tinta) 30%,var(--folha));
   --lv-lima-tinta:#17181C;
+  --lv-mais:color-mix(in srgb,var(--tinta) 13%,transparent);
   --lv-toque:color-mix(in srgb,var(--tinta) 7%,transparent);
   --lv-toque2:color-mix(in srgb,var(--tinta) 12%,transparent);
   /* caderno do site (DESIGN.md): papel creme quadriculado, tinta azul, caneta de correção */
@@ -48,7 +51,7 @@
   --lv-capa-borda:color-mix(in srgb,var(--lv-p) 50%,#0A0B0E);
   --lv-marca:color-mix(in srgb,var(--lv-lima) 38%,transparent);
   --lv-dobra:rgba(0,0,0,.42);
-  --lv-sombra:rgba(0,0,0,.6);
+  --lv-sombra:rgba(0,0,0,.6);--lv-mais:rgba(0,0,0,.5);
   --lv-trilha:color-mix(in srgb,var(--tinta) 34%,var(--folha));
   --lv-cad-grade:color-mix(in srgb,var(--cad-borda) 70%,transparent);--lv-cad-apoio:#B9B29C;
 }
@@ -93,6 +96,8 @@
 .lv .lv-trilha{display:flex;align-items:center;gap:10px;min-width:0;font-size:15px;color:var(--lapis);white-space:nowrap}
 .lv .lv-trilha a{text-decoration:none;border-radius:4px}
 .lv .lv-trilha a:hover{text-decoration:underline;text-underline-offset:4px}
+.lv .lv-trilha .lv-volta{display:inline-flex;align-items:center;gap:8px}
+.lv .lv-trilha .lv-volta svg{flex:none;width:7px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lv .lv-trilha .lv-nome{font-size:27px;line-height:1;position:relative;top:1px}
 .lv .lv-trilha .lv-sep{flex:none;width:7px;height:12px;fill:none;stroke:var(--fraco);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lv .lv-trilha .lv-fim{color:var(--tinta);font-weight:600;overflow:hidden;text-overflow:ellipsis}
@@ -157,6 +162,9 @@
 .lv .lv-folio{flex:none;height:46px;display:flex;align-items:center;gap:14px;font:500 13.5px/1 var(--fonte);color:var(--fraco);position:relative;z-index:3}
 .lv .lv-pag.lv-esq .lv-folio{padding:0 54px 2px 44px}
 .lv .lv-pag.lv-dir .lv-folio{padding:0 44px 2px 54px;justify-content:flex-end}
+.lv .lv-pag-in[data-rola]:not([data-fim])+.lv-folio::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:26px;pointer-events:none;
+  background:linear-gradient(to top,var(--lv-mais),color-mix(in srgb,var(--lv-mais) 30%,transparent) 45%,transparent)}
+.lv .lv-pag-in[data-rola]:focus-visible{outline:2px solid var(--tinta);outline-offset:-5px;border-radius:6px}
 .lv .lv-folio b{font:800 15px/1 var(--titulo);color:var(--tinta);font-variant-numeric:tabular-nums}
 .lv .lv-folio .lv-enche{flex:1}
 
@@ -397,6 +405,8 @@
 .lv .lv-fig{margin:0}
 .lv .lv-fig-cab{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:32px;margin-bottom:2px}
 .lv .lv-fig-cab .lv-dica{font-size:13.5px;color:var(--lapis)}
+/* figura livre: a dica é mais comprida e chegava até o "sen" do eixo; quebra em duas linhas, longe dele */
+.lv .lv-fig.lv-livre .lv-fig-cab .lv-dica{max-width:46%;line-height:1.2}
 .lv .lv-fig-c{display:grid;justify-items:center;gap:6px}
 .lv .lv-fig-c>.lv-ciclo{display:contents}
 .lv .lv-cad-w{display:contents}
@@ -469,7 +479,7 @@
 .lv .lv-rk.lv-longo::after{inset:34% 0 30%}
 .lv .lv-rk.lv-on::after{clip-path:inset(0 0 0 0)}
 .lv .lv-rk{transition:color .3s}
-.lv .lv-rk.lv-on{color:color-mix(in srgb,var(--cad-tinta) 50%,transparent)}
+.lv .lv-rk.lv-on{color:color-mix(in srgb,var(--cad-tinta) 68%,transparent)}
 .lv .lv-rv{position:absolute;left:50%;font-style:normal;font-size:.8em;line-height:1;color:var(--cad-caneta);font-weight:700;opacity:0;transform:translateX(-50%) scale(.6);transition:opacity .25s .2s,transform .25s .2s;white-space:nowrap}
 .lv .lv-rv.lv-cima{bottom:96%}.lv .lv-rv.lv-baixo{top:96%}
 .lv .lv-rk.lv-on .lv-rv{opacity:1;transform:translateX(-50%)}
@@ -479,6 +489,7 @@
 .lv .lv-cad-resp .lv-rt{flex:none;color:var(--lv-cad-apoio)}
 .lv .lv-resp{font-size:min(34px,5.6cqw);line-height:1.1;font-weight:700;position:relative;white-space:nowrap;isolation:isolate;color:var(--cad-tinta)}
 .lv .lv-resp .lv-seg{padding-bottom:2px}
+.lv .lv-resp .mao-g path{stroke-width:8.5}
 .lv .lv-resp::after{content:'';position:absolute;left:-4px;right:-4px;bottom:-6px;height:4px;border-radius:2px;background:var(--lv-p);transform:rotate(-.6deg) scaleX(0);transform-origin:0 50%;transition:transform .5s ease-out}
 .lv .lv-resp.lv-sub::after{transform:rotate(-.6deg) scaleX(1)}
 .lv .lv-zerando *,.lv .lv-zerando *::after,.lv .lv-medindo,.lv .lv-medindo *{transition:none!important;animation:none!important}
@@ -657,7 +668,7 @@
    (o protótipo não desenhou esta página: usa as peças da Folha de véspera e do fecho da parada) */
 .lv .lv-rs{display:flex;flex-direction:column;flex:1 0 auto;padding-bottom:14px}
 .lv .lv-rs-cab{margin-bottom:18px}
-.lv .lv-rs-cab .lv-rt{display:block;margin-bottom:10px;color:var(--lv-p)}
+.lv .lv-rs-cab .etq{margin-bottom:12px;font-size:13.5px;white-space:normal}
 .lv .lv-rs-cab h1{font-size:min(44px,7cqw);font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .lv .lv-rs-cab p{margin-top:12px;font-size:18px;line-height:1.4;color:var(--lapis)}
 .lv .lv-rs-pontos{list-style:none;margin:0;padding:0}
@@ -665,11 +676,25 @@
 .lv .lv-rs-pontos li:first-child{border-top:1.5px solid var(--tinta)}
 .lv .lv-rs-pontos p{font-size:clamp(18px,3.1cqw,20px);line-height:1.5;text-wrap:pretty;padding-top:3px}
 .lv .lv-rs-pontos .fm-em-linha,.lv .lv-rs-cuidado .fm-em-linha{font-size:1.24em}
-.lv .lv-rs-d{gap:22px;padding-top:6px}
+/* a fórmula não se parte no meio (um binomial ficava com o parêntese numa linha e o resto na outra): se não cabe no
+   fim da linha, desce inteira; só a que é mais larga que a linha quebra por dentro */
+.lv .lv-rs .fm-em-linha{display:inline-block;max-width:100%}
+.lv .lv-rs-d{gap:22px}
+.lv .lv-rs-d>.lv-rs-cuidado:first-child{margin-top:6px}
 .lv .lv-rs-cuidado{font-size:19px;line-height:1.48}
 .lv .lv-rs-fig{margin:0;border:1px solid var(--linha);border-radius:12px;overflow:hidden;background:var(--folha2)}
 .lv .lv-rs-fig img{display:block;width:100%;height:auto}
 .lv .lv-rs-acoes{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px}
+/* tópico comprido que não cabe nas duas páginas: o texto aperta um pouco, em até três degraus (ui/revisao-livro/Resumo.tsx) */
+.lv .lv-rs.lv-ap1 .lv-rs-cab{margin-bottom:14px}.lv .lv-rs.lv-ap1 .lv-rs-cab h1{font-size:min(38px,6.4cqw)}.lv .lv-rs.lv-ap1 .lv-rs-cab p{margin-top:8px;font-size:17px}
+.lv .lv-rs.lv-ap1 .lv-rs-pontos li{padding:9px 0 10px}.lv .lv-rs.lv-ap1 .lv-rs-pontos p{font-size:18px;line-height:1.44}.lv .lv-rs.lv-ap1 .lv-rs-cuidado{font-size:18px;line-height:1.42}
+.lv .lv-rs.lv-ap1.lv-rs-d{gap:16px}.lv .lv-rs.lv-ap1 .lv-rs-acoes{padding-top:10px}
+.lv .lv-rs.lv-ap2 .lv-rs-cab{margin-bottom:12px}.lv .lv-rs.lv-ap2 .lv-rs-cab h1{font-size:min(33px,5.8cqw)}.lv .lv-rs.lv-ap2 .lv-rs-cab p{margin-top:6px;font-size:16px}.lv .lv-rs.lv-ap2 .lv-rs-cab .etq{margin-bottom:8px}
+.lv .lv-rs.lv-ap2 .lv-rs-pontos li{grid-template-columns:44px 1fr;padding:7px 0 8px}.lv .lv-rs.lv-ap2 .lv-rs-pontos p{font-size:17px;line-height:1.4}.lv .lv-rs.lv-ap2 .lv-vp-n{font-size:27px}.lv .lv-rs.lv-ap2 .lv-rs-cuidado{font-size:17px;line-height:1.4}
+.lv .lv-rs.lv-ap2.lv-rs-d{gap:13px}.lv .lv-rs.lv-ap2 .lv-rs-acoes{padding-top:8px}
+.lv .lv-rs.lv-ap3 .lv-rs-cab{margin-bottom:10px}.lv .lv-rs.lv-ap3 .lv-rs-cab h1{font-size:min(29px,5.2cqw)}.lv .lv-rs.lv-ap3 .lv-rs-cab p{margin-top:5px;font-size:15px}.lv .lv-rs.lv-ap3 .lv-rs-cab .etq{margin-bottom:6px}
+.lv .lv-rs.lv-ap3 .lv-rs-pontos li{grid-template-columns:40px 1fr;padding:5px 0 6px}.lv .lv-rs.lv-ap3 .lv-rs-pontos p{font-size:16px;line-height:1.36}.lv .lv-rs.lv-ap3 .lv-vp-n{font-size:24px}.lv .lv-rs.lv-ap3 .lv-rs-cuidado{font-size:16px;line-height:1.36}
+.lv .lv-rs.lv-ap3.lv-rs-d{gap:10px}.lv .lv-rs.lv-ap3 .lv-rs-acoes{padding-top:6px}.lv .lv-rs.lv-ap3 .lv-bt-ir{height:48px}.lv .lv-rs.lv-ap3 .lv-bt-2{height:42px}
 .lv .lv-bt-2.lv-ligado{box-shadow:inset 0 0 0 1.5px var(--tinta)}
 .lv a.lv-volta-mapa{text-decoration:none;max-width:70%;min-width:0}
 .lv .lv-volta-mapa.lv-vai svg{width:6px;height:10px}
@@ -682,12 +707,19 @@
    Marca-texto do aluno (referência: protótipo e1) e palpite escrito na pergunta (referência: protótipo e2).
    Os dois ficam discretos: nada compete com o botão principal da página. */
 .lv{--lv-marca-forte:color-mix(in srgb,var(--lv-lima) 85%,transparent)}
-[data-theme='dark'] .lv{--lv-marca-forte:color-mix(in srgb,var(--lv-lima) 60%,transparent)}
+[data-theme='dark'] .lv{--lv-marca-forte:color-mix(in srgb,var(--lv-lima) 44%,transparent)}
 .lv .lv-sc-txt ::selection{background:var(--lv-marca-forte);color:inherit}
-.lv mark.lv-mt{background:var(--lv-marca);color:inherit;font-weight:inherit;border-radius:2px;padding:.08em 0;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer}
-.lv mark.lv-mt:hover{background:var(--lv-marca-forte)}
-.lv .lv-par.lv-ant mark.lv-mt,.lv .lv-par.lv-velho mark.lv-mt{cursor:inherit}
-.lv .lv-par:focus-visible{outline-offset:6px;border-radius:4px}
+.lv mark.lv-mt,.lv .lv-mt-bloco{background:var(--lv-marca);color:inherit;font-weight:inherit;border-radius:2px;padding:.08em 0;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer}
+/* fração (ou raiz) marcada: pintada inteira, como um bloco só; o respiro dos lados entra na pintura, para emendar com o texto marcado */
+.lv .lv-fr.lv-mt-bloco{margin:0;padding:.12em .24em .1em}
+.lv .lv-rz.lv-mt-bloco{margin:0;padding:.08em .06em}
+.lv mark.lv-mt:hover,.lv .lv-mt-bloco:hover{background:var(--lv-marca-forte)}
+.lv .lv-par.lv-ant .lv-mt,.lv .lv-par.lv-velho .lv-mt{cursor:inherit}
+/* no escuro, o texto dentro da marca vai todo em tinta (o negrito na cor da matéria não se lia sobre o lima) e o fundo
+   não clareia ao passar o mouse: um traço lima embaixo mostra que a marca responde ao clique */
+[data-theme='dark'] .lv .lv-sc-txt ::selection{color:var(--tinta)}
+[data-theme='dark'] .lv .lv-mt,[data-theme='dark'] .lv .lv-mt b,[data-theme='dark'] .lv .lv-par b .lv-mt,[data-theme='dark'] .lv .lv-vp-m q .lv-mt{color:var(--tinta)}
+[data-theme='dark'] .lv mark.lv-mt:hover,[data-theme='dark'] .lv .lv-mt-bloco:hover{background:var(--lv-marca);box-shadow:0 2px 0 var(--lv-lima)}
 /* balão do marca-texto: junto do trecho selecionado (passar) ou da marca clicada (apagar) */
 .lv .lv-pop{position:fixed;z-index:65;transform:translate(-50%,-100%);margin-top:-9px}
 .lv .lv-pop button{height:34px;padding:0 14px 0 12px;border:0;border-radius:17px;background:var(--tinta);color:var(--papel);font:700 13.5px var(--fonte);display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 6px 16px -6px var(--lv-sombra)}
@@ -699,11 +731,10 @@
 .lv .lv-vp-m q{display:block;quotes:none;color:var(--tinta)}
 .lv .lv-vp-m q+q{margin-top:3px}
 .lv .lv-vp-m .lv-fr{font-size:.82em}
-.lv .lv-vp-cab .lv-vp-dica{margin-top:6px;font-size:14.5px;line-height:1.4;color:var(--lapis)}
 /* palpite: campo discreto na pergunta e a frase do aluno de volta no fecho */
 .lv .lv-sc-palpite{flex:none;margin:26px 0 0;padding-left:20px;max-width:560px;display:flex;flex-direction:column;gap:6px}
 .lv .lv-sc-palpite label{font:500 14.5px/1.3 var(--fonte);color:var(--lapis)}
-.lv .lv-sc-palpite input{width:100%;height:40px;padding:0 2px;border:0;border-bottom:1.5px solid var(--borda2);border-radius:0;background:transparent;color:var(--tinta);font:400 18px/1.2 var(--fonte)}
+.lv .lv-sc-palpite input{width:100%;height:40px;padding:0 2px;border:0;border-bottom:1.5px solid var(--campo-borda);border-radius:0;background:transparent;color:var(--tinta);font:400 18px/1.2 var(--fonte)}
 .lv .lv-sc-palpite input:hover{border-bottom-color:var(--lapis)}
 .lv .lv-sc-palpite input:focus-visible{outline:0;border-bottom:2px solid var(--lv-p)}
 .lv .lv-sc-tinha{margin-top:18px;font-size:16px;line-height:1.45;color:var(--lapis);text-wrap:pretty}

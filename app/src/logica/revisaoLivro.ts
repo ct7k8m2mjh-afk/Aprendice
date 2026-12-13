@@ -350,7 +350,8 @@ export type EstadoParada = 'ok' | 'dep';
  *  `zerado` = momento em que o aluno apagou o progresso do capítulo (o que é anterior a ele não volta). */
 export interface ProgressoLicao {
   est?: Record<string, { e: EstadoParada; ts: number }>;
-  parei?: { id: string; ts: number };
+  /** a parada onde o aluno parou e, nela, o passo (a contar do zero) onde ele estava: é ali que ela reabre */
+  parei?: { id: string; ts: number; p?: number };
   quiz?: { r: (number | null)[]; ts: number };
   zerado?: number;
   /** marca-texto do aluno (extra aprovado pelo dono em 13/12/2026): por parágrafo ("<parada>:<nº do parágrafo>"), os
@@ -383,7 +384,7 @@ function normalizaLicao(x: unknown): ProgressoLicao | null {
   }
   if (Object.keys(est).length) out.est = est;
   const p = obj(o.parei);
-  if (p && typeof p.id === 'string' && p.id && tempo(p.ts) > zerado) out.parei = { id: p.id, ts: tempo(p.ts) };
+  if (p && typeof p.id === 'string' && p.id && tempo(p.ts) > zerado) out.parei = { id: p.id, ts: tempo(p.ts), ...(typeof p.p === 'number' && Number.isInteger(p.p) && p.p > 0 && p.p < 200 ? { p: p.p } : {}) };
   const q = obj(o.quiz);
   if (q && Array.isArray(q.r) && tempo(q.ts) > zerado) {
     const r = q.r.map((v) => (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < 8 ? v : null));
@@ -457,11 +458,14 @@ export function abreTopico(p: ProgressoLivro | undefined, topico: string, agora 
   return { ...b, ult: { id: topico, ts: agora } };
 }
 
-/** O aluno abriu uma parada: a fita "parei aqui" vai para ela. Sem mudança, devolve o mesmo objeto. */
-export function abreParada(p: ProgressoLivro | undefined, topico: string, bloco: string, agora = Date.now()): ProgressoLivro {
+/** O aluno abriu uma parada (ou andou um passo nela): a fita "parei aqui" vai para ela e o passo fica guardado, para a
+ *  parada reabrir onde ele estava. Sem `passo`, o passo já guardado dessa parada continua. Sem mudança, devolve o mesmo objeto. */
+export function abreParada(p: ProgressoLivro | undefined, topico: string, bloco: string, agora = Date.now(), passo?: number): ProgressoLivro {
   const b = base(p);
-  if (b.t[topico]?.parei?.id === bloco && b.ult?.id === topico && p === b) return b;
-  return { ...comLicao(b, topico, (l) => ({ ...l, parei: { id: bloco, ts: agora } })), ult: { id: topico, ts: agora } };
+  const at = b.t[topico]?.parei, mesma = at?.id === bloco;
+  const np = passo !== undefined ? (passo > 0 ? passo : undefined) : mesma ? at!.p : undefined;
+  if (mesma && at!.p === np && b.ult?.id === topico && p === b) return b;
+  return { ...comLicao(b, topico, (l) => ({ ...l, parei: { id: bloco, ts: agora, ...(np ? { p: np } : {}) } })), ult: { id: topico, ts: agora } };
 }
 
 /** "Entendi" (ok) ou "Ainda não" (dep) no fecho de uma parada. */
@@ -496,7 +500,7 @@ export function restauraLicao(p: ProgressoLivro | undefined, topico: string, ant
   return comLicao(p, topico, (l) => ({
     ...l,
     ...(antes.est ? { est: { ...Object.fromEntries(Object.entries(antes.est).map(([b, v]) => [b, { e: v.e, ts: agora }])), ...(l.est || {}) } } : {}),
-    ...(antes.parei && !l.parei ? { parei: { id: antes.parei.id, ts: agora } } : {}),
+    ...(antes.parei && !l.parei ? { parei: { ...antes.parei, ts: agora } } : {}),
     ...(antes.quiz && !l.quiz ? { quiz: { r: antes.quiz.r, ts: agora } } : {}),
   }));
 }
@@ -536,13 +540,6 @@ export function apagaMarca(p: ProgressoLivro | undefined, topico: string, bloco:
     return { ...l, marcas: { ...(l.marcas || {}), [k]: { f: at.f.filter((_, i) => i !== n), ts: agora } } };
   });
 }
-/** Tecla M no parágrafo em foco: marca o parágrafo inteiro, ou tira as marcas que ele tem. */
-export function alternaParagrafo(p: ProgressoLivro | undefined, topico: string, bloco: string, pi: number, par: string, agora = Date.now()): ProgressoLivro {
-  const tem = (base(p).t[topico]?.marcas?.[chaveMarca(bloco, pi)]?.f.length || 0) > 0;
-  if (!tem) return marcaTrecho(p, topico, bloco, pi, par, 0, par.length, agora);
-  return comLicao(p, topico, (l) => ({ ...l, marcas: { ...(l.marcas || {}), [chaveMarca(bloco, pi)]: { f: [], ts: agora } } }));
-}
-
 /** Guarda o palpite escrito na pergunta de uma parada (texto vazio apaga). Não é corrigido. */
 export function guardaPalpite(p: ProgressoLivro | undefined, topico: string, bloco: string, texto: string, agora = Date.now()): ProgressoLivro {
   const t = texto.replace(/\s+/g, ' ').trim().slice(0, PALPITE_MAX);
@@ -551,9 +548,31 @@ export function guardaPalpite(p: ProgressoLivro | undefined, topico: string, blo
   return comLicao(p, topico, (l) => ({ ...l, palpites: { ...(l.palpites || {}), [bloco]: { t, ts: agora } } }));
 }
 
+/**
+ * Tópico sem lição: quantos pontos do resumo ficam na página esquerda (o resto vai para a direita, antes de "Cuidado"
+ * e dos botões). `itens` = altura de cada ponto; `cabeE` e `cabeD` = o que cada página já tem além dos pontos (cabeçalho;
+ * "Cuidado", imagem e botões); `vao` = espaço entre a lista e o que vem depois dela, na direita.
+ * Escolhe a divisão que cabe nas duas páginas mais perto da metade (como a Folha de véspera: metade e o resto). Se
+ * nenhuma couber, `cabe` vem falso e o corte é o que menos transborda.
+ */
+export function divideResumo(itens: number[], o: { cabeE: number; cabeD: number; vao: number; altE: number; altD: number }): { corte: number; cabe: boolean } {
+  const n = itens.length, meio = Math.ceil(n / 2);
+  if (!n) return { corte: 0, cabe: o.cabeE <= o.altE + .5 && o.cabeD <= o.altD + .5 };
+  let melhor = { corte: meio, sobra: Infinity, dist: Infinity };
+  for (let c = 1; c <= n; c++) {
+    const e = o.cabeE + itens.slice(0, c).reduce((a, x) => a + x, 0);
+    const d = o.cabeD + (c < n ? itens.slice(c).reduce((a, x) => a + x, 0) + o.vao : 0);
+    const sobra = Math.max(0, e - o.altE - .5) + Math.max(0, d - o.altD - .5), dist = Math.abs(c - meio);
+    if (sobra < melhor.sobra - .01 || (Math.abs(sobra - melhor.sobra) <= .01 && dist < melhor.dist)) melhor = { corte: c, sobra, dist };
+  }
+  return { corte: melhor.corte, cabe: melhor.sobra === 0 };
+}
+
 /** O progresso de um capítulo como a tela usa: só as paradas que existem na lição, e o Confira do tamanho certo. */
 export interface VistaLicao {
   est: Record<string, EstadoParada>; parei: string | null; quiz: (number | null)[];
+  /** passo (a contar do zero) onde o aluno estava na parada em que parou */
+  pareiPasso: number;
   /** trechos marcados por parágrafo ("<parada>:<nº>"), já conferidos com o texto atual da lição */
   marcas: Record<string, [number, number][]>;
   /** palpite escrito em cada parada */
@@ -584,7 +603,7 @@ export function vistaDaLicao(p: ProgressoLivro | undefined, l: Licao): VistaLica
   });
   const palpites: Record<string, string> = {};
   for (const [id, v] of Object.entries(pl.palpites || {})) if (ids.has(id) && v.t) palpites[id] = v.t;
-  return { est, parei, quiz, marcas, palpites };
+  return { est, parei, pareiPasso: parei ? pl.parei!.p || 0 : 0, quiz, marcas, palpites };
 }
 
 /** Os trechos que o aluno marcou numa parada, na ordem do texto (para a Folha de véspera). */
