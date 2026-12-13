@@ -65,8 +65,13 @@ def _moldura(m, lados_abertos):
     return q
 
 
-def recorta(rgb, tolC=0.012, tolL=0.05, fecha=2, sigma=0.8):
-    """rgb = imagem (altura, largura, 3) de 0 a 1, sobre o cinza liso do gerador. Devolve RGBA de 0 a 1."""
+def recorta(rgb, tolC=0.012, tolL=0.05, fecha=2, sigma=0.8, entalhes=()):
+    """rgb = imagem (altura, largura, 3) de 0 a 1, sobre o cinza liso do gerador. Devolve RGBA de 0 a 1.
+    entalhes = caixas (x0, y0, x1, y1) onde o fundo entra em cunha entre duas pontas do personagem (espinhos do
+    papo): ali o halo claro do fundo ganha um pouco de cor das pontas vizinhas, escapa do critério e sobra como
+    mancha clara. Dentro dessas caixas, o que é quase sem cor (croma abaixo de 0,03, ou do 5º número da caixa,
+    quando as pontas vizinhas têm cor forte) e está a até 10 px do fundo também vira fundo, com o mesmo contorno
+    macio do resto."""
     H, W = rgb.shape[:2]
     lab = rgb2oklab(rgb)
     Lf, ab = modelo_fundo(lab)
@@ -95,6 +100,25 @@ def recorta(rgb, tolC=0.012, tolL=0.05, fecha=2, sigma=0.8):
     solido = ndi.binary_erosion(_moldura(corpo, abertos), iterations=2)[p:-p, p:-p]
     iy, ix = ndi.distance_transform_edt(~solido, return_distances=False, return_indices=True)
     cor = np.where(solido[..., None], rgb, rgb[iy, ix])
+    dL = lab[..., 0] - Lf
+    for x0, y0, x1, y1, *lim in entalhes:
+        c = (slice(y0, y1), slice(x0, x1))
+        fundo = ~corpo[c]
+        quase = (croma[c] < (lim[0] if lim else 0.03)) & (dL[c] > -0.04) & (dL[c] < 0.12)
+        cunha = ndi.binary_dilation(fundo, iterations=10, mask=quase | fundo) & ~fundo
+        rot, n = ndi.label(cunha)
+        if n:                                             # pontinhos soltos na beirada não são cunha
+            tam = ndi.sum(cunha, rot, range(1, n+1))
+            cunha = np.isin(rot, 1 + np.flatnonzero(tam >= 6))
+        if not cunha.any():
+            continue
+        g = ndi.gaussian_filter((~(fundo | cunha)).astype(float), sigma)
+        perto = ndi.binary_dilation(cunha, iterations=3)
+        alfa[c] = np.where(perto, np.minimum(alfa[c], np.clip((g - 0.25)/0.75, 0, 1)), alfa[c])
+        firme = ndi.binary_erosion(~(fundo | cunha), iterations=2)
+        iy, ix = ndi.distance_transform_edt(~firme, return_distances=False, return_indices=True)
+        cor[c] = np.where((perto & ~firme)[..., None], rgb[c][iy, ix], cor[c])
+    alfa[alfa < 0.012] = 0
     return np.dstack([cor, alfa])
 
 
