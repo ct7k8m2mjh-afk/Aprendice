@@ -97,7 +97,9 @@ dono. O fundo vale para todas as abas do site; imagens em
   direita, logo abaixo da barra do topo); rola com a página, não repete e acaba sozinha.
 - **Dentro de uma matéria** (`.casca.em-materia`): a folha quadriculada continua e, por baixo dela, duas aguadas na cor da
   matéria (`aguada-1` com os respingos de `aguada-3` na mesma máscara, e `aguada-2`; ladrilhos de 1600, 1024 e 1792 px),
-  misturadas com `darken` no claro e `lighten` no escuro (no escuro, máscaras de grão mais fino).
+  misturadas com `darken` no claro e `lighten` no escuro (no escuro, máscaras de grão mais fino). Cada aguada vem em duas
+  resoluções por `image-set()`: na tela comum (1x) o arquivo `-1x` já no tamanho do ladrilho, e na tela de alta densidade
+  (1,5x ou mais) o arquivo grande. O desenho é o mesmo; o grande, de 11 megapixels, atrasava a pintura da matéria (LCP).
   - Grade: quadrado de 48 px (`--quadro-passo`; "quadriculado aberto", dono, 27/11/2026), linha de 1 px azul translúcida
     (claro: `#3F7FD6` 6%; escuro: `#8DB4E2` 4%), no fundo da coluna do conteúdo (`.conteudo-wrap`): a borda esquerda do
     `.conteudo` cai numa linha vertical e a primeira linha horizontal fica meia linha abaixo da barra do topo.
