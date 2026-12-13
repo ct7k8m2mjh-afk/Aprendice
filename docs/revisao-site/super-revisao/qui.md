@@ -29,6 +29,7 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 | Q02.2 | 24 | 2 | 73 | 1/21/46 | — | 22 / 2 (Pcbc9bbd9 e Pe946502a só na 3ª tentativa) |
 | Q02.3 | 48 | 4 | 201 | 1/60/86 | — | 32 / 16 (P3600081b, Pcf042ed0, P39ee78db, P91e9d508 só na 3ª tentativa) |
 | Q02.4 | 111 | 10 | 375 | 22/112/209 | P3220cf43 discutível (dois professores marcaram D, oficial A); P994714e6 e Pdd800d60 confirmados com ressalva | 104 / 7 |
+| Q02.5 | 9 | 1 | 20 | 0/9/12 | — | 8 / 1 |
 | Q08.1 | 93 | 8 | 287 | 4/75/162 | Pd7e4692a discutível (PUCPR 2024/1 q24, oficial A; item IV com justificativa imprecisa) | 80 / 13 |
 | Q08.2 | 43 | 4 | 92 | 3/16/61 | — | 36 / 6 (P1d1c718d sem acerto direto em 3 tentativas: leigo-limite; aceitou a passagem da razão de exponenciais para ln sem ver a álgebra) |
 | Q08.3 | 32 | 3 | 91 | 1/18/55 | — | 29 / 3 |
