@@ -20,21 +20,27 @@
    "pista": "Percorra o contorno a partir de A anotando as coordenadas.",
    "passos": [
     {
-     "faz": "Monte D, E, K",
-     "conta": "A(0, 0) → (0, 2) → (2, 2) → D(2, 4) → E(4, 4) → … → K(10, 2) → L(10, 0)",
-     "porque": "Cada lado tem 2, menos AL = 10.",
+     "faz": "Monte D, E, K e L",
+     "conta": "D(2, 4) | E(4, 4) | K(10, 2) | L(10, 0)",
+     "porque": "Saindo de A(0, 0), cada lado mede 2 e vira em ângulo reto: sobe 2 até (0, 2), anda 2 até (2, 2), sobe 2 até D(2, 4) e anda 2 até E(4, 4). O lado de medida 10 é AL, sobre o eixo x: L = (10, 0); KL mede 2 e sobe em ângulo reto, então K = (10, 2).",
      "tipo": "localizar"
     },
     {
      "faz": "Pontos médios",
-     "conta": "DE: (3, 4) | KL: (10, 1)",
-     "porque": "Média das coordenadas.",
+     "conta": "DE: ((2 + 4)/2, (4 + 4)/2) = (3, 4) | KL: ((10 + 10)/2, (2 + 0)/2) = (10, 1)",
+     "porque": "O ponto médio fica no meio do lado: suas coordenadas são a média das coordenadas das pontas.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Diferenças",
+     "conta": "Δx = 10 − 3 = 7 | Δy = 1 − 4 = −3",
+     "porque": "Subtraia coordenada por coordenada.",
      "tipo": "calcular"
     },
     {
      "faz": "Distância",
-     "conta": "√(7² + 3²) = √(49 + 9) = √58 → alternativa E",
-     "porque": "Δx = 7, Δy = −3.",
+     "conta": "d = √(7² + (−3)²) → d = √(49 + 9) → d = √58",
+     "porque": "Pela fórmula da distância (Pitágoras: Δx e Δy são os catetos): alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -46,7 +52,7 @@
     "C": "√54 não confere: d² = 7² + 3² = 58.",
     "D": "√56 não confere: d² = 7² + 3² = 58."
    },
-   "armadilha": "Errar a altura dos pontos: D e E estão em y = 4 (duas subidas de 2), e K em y = 2.",
+   "armadilha": "Usar os vértices E(4, 4) e L(10, 0) no lugar dos pontos médios: 6² + 4² = 52, √52, a alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "A distância entre os pontos médios de DE e KL.",
@@ -62,15 +68,15 @@
   ],
   "quadro": [
    {
-    "linha": "D(2, 4) | E(4, 4) | K(10, 2)",
-    "nota": "vértices"
+    "linha": "Δx = 10 − 3 = 7",
+    "nota": "diferença em x"
    },
    {
-    "linha": "(3, 4) | (10, 1)",
-    "nota": "médios"
+    "linha": "Δy = 1 − 4 = −3",
+    "nota": "diferença em y"
    },
    {
-    "linha": "√(49 + 9) = √58",
+    "linha": "d = √58",
     "nota": "distância"
    }
   ],
@@ -84,7 +90,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0772f165": {
   "n": "38",
