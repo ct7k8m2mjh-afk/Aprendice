@@ -13,7 +13,7 @@ sinal de risco → corretor (`aplica --seco`) → professor novo (confere o que 
 refaz as que falharam (até 3 tentativas; depois prova com leigo sonnet) → registro. Crítico de tela (sonnet) por conteúdo.
 
 Divisão em duas sessões (13/12): `qui-divisao.md` — A: Q02.2 … Q07.4; B: Q08.1 … Q12.5.
-CONTINUAR DE (A): crítico de tela de Q02.2 + Q02.3 (rodando) e de Q02.4; Q02.5 e Q03.1 em fluxo (professor, leigo, corretor, professor novo).
+CONTINUAR DE (A): crítico de tela de Q02.4–Q03.3; Q03.4 e Q03.5 em fluxo; lotes de Q03.6, Q03.7, Q03.8 prontos.
 CONTINUAR DE (B): Q08.1 a Q08.3 fechados; Q08.4 e Q08.5 aplicados e registrados (falta tela e linha da tabela); Q08.6 e Q08.7 em fluxo; depois Q09.1.
 Correção em massa de "÷" e "→" (autorizada pela coordenação, 03/12): 12 pacotes, 1.246 campos trocados (frações a/b empilhadas; "→" usado como "logo"/"corresponde a" virou ":", "=", ", então", "|" ou palavras; "→" de reação, nox e transformação ficou), cada campo conferido por um professor novo (cerca de 20 ajustes dele aplicados, inclusive igualdades falsas e uma conta arredondada errada). Sobra no checa.py (03/12): 209 avisos de seta que os professores julgaram reação/transformação, 7 "÷" em razões só de palavras (o site empilha com "÷") e 16 avisos de sobrescrito novos; vão com cada conteúdo no fluxo normal.
 Correção em massa do passo final "… → alternativa X" e das unidades (13/12; dentro da autorização da coordenação para "→" como "logo"; a coordenação estava fora do ar): 1.205 campos em cerca de 1.120 questões (todos os conteúdos menos Q02.2 e Q02.3, corrigidos no ciclo): a seta virou ":" ou, quando o trecho já tinha ":", ", então"; "m3/cm3/m2" de unidade virou m³/cm³/m² (variáveis m1, m2, m3 ficaram). Programa + 6 professores novos (sonnet) conferindo todos os campos: 4 ajustes (P1fcb066b, Pf8c9b432, P2a43cd1a; P91b7dbde desfeito, era "→ resposta magnética", reação).
@@ -32,6 +32,7 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 | Q02.5 | 9 | 1 | 20 | 0/9/12 | — | 8 / 1 |
 | Q03.1 | 43 | 4 | 123 | 2/39/65 | P4642dd34 discutível | 38 / 4 (P4642dd34 sem acerto: o gabarito oficial só sai por eliminação; ver Gabaritos) |
 | Q03.2 | 39 | 4 | 102 | 0/31/67 | — | 28 / 11 |
+| Q03.3 | 65 | 6 | 167 | 11/39/109 | — | 61 / 4 |
 | Q08.1 | 93 | 8 | 287 | 4/75/162 | Pd7e4692a discutível (PUCPR 2024/1 q24, oficial A; item IV com justificativa imprecisa) | 80 / 13 |
 | Q08.2 | 43 | 4 | 92 | 3/16/61 | — | 36 / 6 (P1d1c718d sem acerto direto em 3 tentativas: leigo-limite; aceitou a passagem da razão de exponenciais para ln sem ver a álgebra) |
 | Q08.3 | 32 | 3 | 91 | 1/18/55 | — | 29 / 3 |
