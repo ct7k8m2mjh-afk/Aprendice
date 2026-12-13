@@ -25,7 +25,7 @@ from scipy import ndimage as ndi
 AQUI = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(AQUI, '..', 'imagens')
 
-# cor principal de cada matéria (docs/cores/paleta.json do site)
+# cor principal de cada matéria (paleta aprovada pelo dono: docs/cores/paleta.json, na branch do site, app-prototipo-completo)
 CORES = dict(bio='#3FA535', qui='#D31A8D', mat='#1F3FA6', por='#8A3FD1', fis='#F27700',
              geo='#0F6E7A', his='#75451D', ing='#AC002A', fs='#E8B616')
 VERDE = dict(L=0.645, C=0.130, h=123.0)   # o verde dele fora das matérias (OKLCH)
@@ -297,6 +297,11 @@ class Bicho:
             if n:
                 fora_da_faixa = ndi.minimum(self.lapis_larga, rot, range(1, n+1)) < 0.5
                 w = w * np.isin(rot, 1 + np.flatnonzero(fora_da_faixa))
+            # sombra esverdeada fina no lápis (a linha entre o anel de metal e o corpo amarelo, colada na cauda) não é
+            # pele; dedo, pé e cauda que passam na frente do lápis são largos e continuam pele
+            bin_ = ndi.binary_fill_holes(ndi.binary_closing((w > 0.12) & (self.a > 0.3), structure=_disco(2)))
+            largo = ndi.binary_dilation(ndi.binary_opening(bin_, structure=_disco(4)), iterations=2)
+            w = np.where((self.lapis_larga > 0.5) & ~largo, 0.0, w)
         # garras: marcadas pelo contorno, quando ele existe; senão, pela forma
         self._garras_duras = self._acha_garras(garras, corpo, man > 0)
         w = w * ~self._garras_duras
@@ -319,6 +324,8 @@ class Bicho:
         rot, n = ndi.label(o > 0)
         for i, sl in enumerate(ndi.find_objects(rot)):
             jan[sl] = np.maximum(jan[sl], _casco(rot[sl] == i+1))
+        # a janela não leva pálpebra (pele que entra na forma fechada) nem o aro claro de 1 px da borda da pálpebra
+        jan = ndi.binary_erosion((jan > 0.5) & (w < 0.5), iterations=1).astype(float)
         self.janela = sstep(ndi.gaussian_filter(jan, 1.0), 0.30, 0.70)
         # fora do lápis e dos olhos, o amarelado da barriga, do papo e dos dedos também é pele
         if self.lapis.max() > 0:
@@ -376,7 +383,7 @@ class Bicho:
     def pinta(self, hexcor, relevo=1.0):
         """Pele na cor dada. relevo < 1 achata sombras e faixas (usado na camuflagem)."""
         w = self.w[..., None]
-        return np.dstack([self.rgb*(1-w) + self._pele(hexcor, relevo)*w, self.a])     # manchas, olhos, garras e lápis: os mesmos pixels
+        return np.dstack([self.rgb*(1-w) + self._pele(hexcor, relevo)*w, self.a])     # manchas, olhos, garras e lápis não são tocados
 
     def creme(self):
         """As três manchas em creme (sem o reflexo verde da pele). Feito uma vez, na imagem-base."""
@@ -435,10 +442,13 @@ class Bicho:
         # garra: vira pele lisa do corpo camuflado, dentro e fora do lápis (o pé inteiro é uma silhueta só)
         # (com o vão escuro entre duas garras vizinhas e a linha da base, para não sobrar um ponto solto)
         junto = ndi.binary_closing(ndi.binary_dilation(self._garras_duras, iterations=1), structure=_disco(3)) & (self.a > 0.5)
-        gm = np.maximum(self.garras, borra(junto.astype(float), 0.8))
+        gm = np.maximum(self.garras, borra(junto.astype(float), 1.2))
         g = gm[..., None]
-        Lg = np.clip(ndi.gaussian_filter(self.L, 2.0), self.Lm - 0.05, self.Lm + 0.10)
-        corpo = corpo*(1 - g) + self._pele(fundo, relevo*0.5, L=Lg, C=liso)*g
+        # a garra guarda o próprio volume (a luz dela, recentrada na luz da pele), para não virar uma placa lisa
+        jf = junto.astype(float)
+        Lmed = ndi.gaussian_filter(self.L*jf, 5)/np.maximum(ndi.gaussian_filter(jf, 5), 1e-3)
+        Lg = self.Lm + np.clip(self.L - Lmed, -0.10, 0.10)
+        corpo = corpo*(1 - g) + self._pele(fundo, relevo, L=Lg, C=liso)*g
         if fica is None:
             fica = self.lapis_larga * (1 - self.w) * (1 - gm)
         p = np.clip(np.maximum(self.janela, fica), 0, 1)[..., None]
