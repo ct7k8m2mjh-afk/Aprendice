@@ -47,4 +47,22 @@ describe('resumo dos erros da matéria (botão Revise seus erros)', () => {
     expect(r.emRevisao).toBe(0);
     expect(r.superadas).toBe(1);
   });
+  it('lista os erros do aluno com a letra marcada: os de hoje primeiro, depois os próximos a voltar', () => {
+    const errou = (diasAtras: number, letra: 'B' | 'D' | null) => ({ letra, ok: false, ts: AGORA - diasAtras * DIA, seg: 30 });
+    const r = resumoErros(mc, estado({
+      a: { tent: [errou(0, 'B')] }, // volta amanhã
+      c: { tent: [errou(3, 'D')] }, // venceu há 2 dias
+      e: { tent: [errou(1, null)] }, // em branco no simulado; venceu hoje
+      f: { tent: [t(2, true)] }, // acertou: fora
+    }), AGORA);
+    expect(r.erros).toEqual([
+      { id: 'c', letra: 'D', ts: AGORA - 3 * DIA, hoje: true },
+      { id: 'e', letra: null, ts: AGORA - DIA, hoje: true },
+      { id: 'a', letra: 'B', ts: AGORA, hoje: false },
+    ]);
+  });
+  it('a letra é a do último erro, mesmo com acerto depois', () => {
+    const r = resumoErros(mc, estado({ a: { tent: [{ letra: 'C', ok: false, ts: AGORA - 2 * DIA, seg: 9 }, t(1, true)] } }), AGORA);
+    expect(r.erros).toEqual([{ id: 'a', letra: 'C', ts: AGORA - 2 * DIA, hoje: false }]);
+  });
 });
