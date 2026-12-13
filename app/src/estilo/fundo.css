@@ -16,6 +16,11 @@
    - Nas duas: um único "A" grande do logo, em relevo seco, como marca-d'água, fixo no canto de baixo, à direita da área
      do conteúdo (não rola, não repete), por cima do papel e por baixo do conteúdo.
 
+   As aguadas da matéria vêm em duas resoluções (image-set): a tela comum (1x) baixa e decodifica o ladrilho já no tamanho
+   em que ele aparece (aguada-N-1x, o alfa do original do protótipo reduzido em Lanczos), e a tela de alta densidade
+   (1,5x ou mais) continua com o arquivo grande. O desenho é o mesmo; o original de 11 megapixels atrasava em cerca de
+   100 ms a primeira pintura da aguada (o LCP da matéria).
+
    Camadas (todas dentro do contexto de empilhamento da coluna .principal, então nunca passam por cima do conteúdo nem
    recebem clique): fundo da .principal (papel + fibra) < aguadas (::before/::after da .principal) < "A" (::before/::after
    da .conteudo-wrap) < quadriculado (fundo da .conteudo-wrap, só na matéria) < conteúdo. */
@@ -62,14 +67,21 @@
    A tinta é transparente: 'darken' no claro e 'lighten' no escuro (onde duas se cruzam não soma). */
 .casca.em-materia .principal::before, .casca.em-materia .principal::after { z-index: -3; opacity: 1; mix-blend-mode: var(--aq-mix); }
 .casca.em-materia .principal::before { background: var(--aq-1);
-  -webkit-mask: url('../assets/fundo/aguada-1.webp') 0 0 / 1600px auto repeat, url('../assets/fundo/aguada-3.webp') 0 0 / 1024px auto repeat;
-  mask: url('../assets/fundo/aguada-1.webp') 0 0 / 1600px auto repeat, url('../assets/fundo/aguada-3.webp') 0 0 / 1024px auto repeat;
+  -webkit-mask: image-set(url('../assets/fundo/aguada-1-1x.webp') 1x, url('../assets/fundo/aguada-1.webp') 1.5x) 0 0 / 1600px auto repeat,
+    image-set(url('../assets/fundo/aguada-3-1x.webp') 1x, url('../assets/fundo/aguada-3.webp') 1.5x) 0 0 / 1024px auto repeat;
+  mask: image-set(url('../assets/fundo/aguada-1-1x.webp') 1x, url('../assets/fundo/aguada-1.webp') 1.5x) 0 0 / 1600px auto repeat,
+    image-set(url('../assets/fundo/aguada-3-1x.webp') 1x, url('../assets/fundo/aguada-3.webp') 1.5x) 0 0 / 1024px auto repeat;
   -webkit-mask-composite: source-over; mask-composite: add; }
 .casca.em-materia .principal::after { background: var(--aq-2);
-  -webkit-mask: url('../assets/fundo/aguada-2.webp') 0 0 / 1792px auto repeat; mask: url('../assets/fundo/aguada-2.webp') 0 0 / 1792px auto repeat; }
+  -webkit-mask: image-set(url('../assets/fundo/aguada-2-1x.webp') 1x, url('../assets/fundo/aguada-2.webp') 1.5x) 0 0 / 1792px auto repeat;
+  mask: image-set(url('../assets/fundo/aguada-2-1x.webp') 1x, url('../assets/fundo/aguada-2.webp') 1.5x) 0 0 / 1792px auto repeat; }
 /* escuro: as mesmas aguadas com o grão mais fino, para a falha do grão não virar furo preto */
-[data-theme='dark'] .casca.em-materia .principal::before { -webkit-mask-image: url('../assets/fundo/aguada-1-escuro.webp'), url('../assets/fundo/aguada-3.webp'); mask-image: url('../assets/fundo/aguada-1-escuro.webp'), url('../assets/fundo/aguada-3.webp'); }
-[data-theme='dark'] .casca.em-materia .principal::after { -webkit-mask-image: url('../assets/fundo/aguada-2-escuro.webp'); mask-image: url('../assets/fundo/aguada-2-escuro.webp'); }
+[data-theme='dark'] .casca.em-materia .principal::before {
+  -webkit-mask-image: image-set(url('../assets/fundo/aguada-1-escuro-1x.webp') 1x, url('../assets/fundo/aguada-1-escuro.webp') 1.5x), image-set(url('../assets/fundo/aguada-3-1x.webp') 1x, url('../assets/fundo/aguada-3.webp') 1.5x);
+  mask-image: image-set(url('../assets/fundo/aguada-1-escuro-1x.webp') 1x, url('../assets/fundo/aguada-1-escuro.webp') 1.5x), image-set(url('../assets/fundo/aguada-3-1x.webp') 1x, url('../assets/fundo/aguada-3.webp') 1.5x); }
+[data-theme='dark'] .casca.em-materia .principal::after {
+  -webkit-mask-image: image-set(url('../assets/fundo/aguada-2-escuro-1x.webp') 1x, url('../assets/fundo/aguada-2-escuro.webp') 1.5x);
+  mask-image: image-set(url('../assets/fundo/aguada-2-escuro-1x.webp') 1x, url('../assets/fundo/aguada-2-escuro.webp') 1.5x); }
 /* o quadriculado e a linha da margem ficam no fundo da coluna do conteúdo (.conteudo-wrap), acima das aguadas e do "A" e
    abaixo do conteúdo, até o pé da página. Origem: a borda esquerda do .conteudo cai numa linha vertical (também quando ele
    fica centralizado acima de --pag-max) e a primeira linha horizontal fica meia linha abaixo da barra do topo (a mesma
