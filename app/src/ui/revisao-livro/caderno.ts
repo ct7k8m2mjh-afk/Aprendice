@@ -53,7 +53,7 @@ interface Linha { li: HTMLElement; segs: Seg[]; spec: Risca; mov?: Mov | null; e
 export function criaCaderno(ex: ExemploLicao, aoMover: (m: Mov) => void): MotorCaderno {
   let ficha = 0, fator = 1;
   const fazSeg = (texto: string): Seg => {
-    const seg = h('span', 'lv-seg', ...domLicao(texto));
+    const seg = h('span', 'lv-seg', ...domLicao(texto, true));
     const w = h('span', 'lv-segw', seg, (() => { const p = h('i', 'lv-pena'); p.setAttribute('aria-hidden', 'true'); return p; })());
     return { seg, w };
   };

@@ -52,6 +52,8 @@ const G: Record<string, { w: number; d: string }> = {
   'Φ': { w: 68, d: 'M34 12 L34 92 M34 32 Q10 34 10 52 Q10 70 34 72 Q58 70 58 52 Q58 34 34 32' },
 };
 G['∆'] = G['Δ']; // o "incremento" do Unicode (U+2206) também aparece nos dados
+/** os sinais desenhados, para quem monta a conta fora do React (o caderno da revisão em livro, ui/revisao-livro/TextoLicao.tsx) */
+export const GLIFOS_MAO: Readonly<Record<string, { w: number; d: string }>> = G;
 // "¹²³" entram também (revisão de 19/11/2026, item 21): misturados com os outros ("3d¹⁰"), o "¹" miúdo da Caveat ao lado do
 // "0" escrito em <sup> se lia como "ᴾ"; e as letras pequenas dos índices ("XᴬXᵃ") saem com as letras da própria Caveat
 const PEQ_SOBE: Record<string, string> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−', '⁺': '+',
