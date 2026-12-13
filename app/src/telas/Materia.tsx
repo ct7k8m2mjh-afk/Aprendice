@@ -1,7 +1,7 @@
 import { useRegiao } from '../ui/FiltroRegiao';
-import { filtraRegiao, filtraTema, questoesTreinoGeral } from '../logica/regiao';
+import { filtraTema, questoesTreinoGeral } from '../logica/regiao';
 import { Link, useParams } from 'react-router-dom';
-import { useEffect, useLayoutEffect, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, type CSSProperties, type ReactNode } from 'react';
 import { urlCapa, useMateria, type MateriaCarregada } from '../dados/conteudo';
 import { CAIXA_CAPA } from '../dados/capas';
 import { MATERIAS, ORDEM_MENU, materia as infoMateria } from '../dados/materias';
@@ -15,8 +15,9 @@ import { IcTema } from '../ui/IconeTema';
 import { ProgressoMateria } from '../ui/ProgressoMateria';
 import { COPIAS_CICLO, propsCopia, useRoloHorizontal } from '../ui/rolo';
 import type { MateriaId } from '../dados/tipos';
+import { previasFlash } from '../logica/previasFlash';
+import { comFracoes } from '../ui/Fracao';
 import type { EstadoMateria } from '../estado/tipos';
-import { useIndiceRevisao } from '../dados/revisao';
 import { composicaoRodada, descreveTreino } from '../logica/rodadaTreino';
 import { AtalhosGeral } from './RevisaoGeral';
 
@@ -174,25 +175,12 @@ export function Materia() {
   const s = useMateriaEstado(m);
   const e = useEstado();
   const rg = useRegiao();
-  // revisão essencial (comando 33): atalho quando algum tema da matéria já tem
-  const indRev = useIndiceRevisao(info?.ativa ? m : null);
-  const temEssencial = !!indRev && Object.values(indRev.temas).some((t) => t.essencial);
   useTitulo(info?.nome || 'Matéria');
   if (!info) return <div className="conteudo vazio"><h3>Matéria não encontrada</h3><Link to="/materias" className="btn sec">Ver matérias</Link></div>;
   if (!info.ativa) return <EmPreparacao m={m} />;
   if (!mc) return <div className="conteudo"><Carregando /></div>;
 
   const r = resumoMateria(mc, s, Date.now(), agendaDe(e));
-  // "Continuar de onde parei" leva à próxima questão não respondida do conteúdo da última resposta (a mesma regra do
-  // Início e da tela do conteúdo; antes reabria a última já respondida; revisão 02/12)
-  const ultQ = (() => {
-    const u = s.ult ? mc.porId.get(s.ult) : null;
-    if (!u) return null;
-    const todasSub = mc.porSub.get(u.sub) || [];
-    const f = filtraRegiao(todasSub, rg.conj).l;
-    const escada = f.some((x) => x.id === u.id) ? f : todasSub;
-    return escada.find((x) => !s.q[x.id]?.tent.length) || u;
-  })();
   const nFlash = mc.conteudo.flash.length + mc.conteudo.flashImg.length;
   const temTreino = temTreinoGeral(mc, rg.conj);
 
@@ -226,33 +214,62 @@ export function Materia() {
         )}
         <ProgressoMateria mc={mc} s={s} />
         </div>
-        <nav className="mat-atalhos" aria-label={`Atalhos de ${info.nome}`}>
-          {ultQ && (
-            <Link to={`/m/${m}/q/${ultQ.id}?ctx=escada`} className="atalho">
-              <Icone nome="play" /><span><b>Continuar de onde parei</b><small>{mc.conteudo.modulos.find((x) => x.id === ultQ.modulo)?.nome} · {ultQ.escola} {ultQ.ano}</small></span><Icone nome="direita" className="at-seta" />
-            </Link>
-          )}
-          {nFlash > 0 && (
-          <Link to={`/m/${m}/flashcards`} className="atalho">
-            <Icone nome="cartas" /><span><b>Flashcards</b><small>{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : `${r.flashNovos} cartões novos`}</small></span><Icone nome="direita" className="at-seta" />
+        {/* Atalhos da matéria (dono, 12 e 13/12/2026): a barra de quatro atalhos saiu; ficam Flashcards e a revisão dos erros.
+            Flashcards é um botão grande, com prévias dos cartões da matéria passando dentro dele (aprovado em 13/12).
+            A revisão dos erros segue como estava na barra até o desenho novo dela ser aprovado. */}
+        {nFlash > 0 && (
+        <nav className="mat-grandes" aria-label={`Flashcards de ${info.nome}`}>
+          <Link to={`/m/${m}/flashcards`} className="grande-item">
+            <span className="grande-txt">
+              <b className="grande-tit">Flashcards</b>
+              <span className="grande-p">Responda com suas palavras e memorize cada conteúdo.</span>
+              <span className="grande-pe">
+                <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>
+                <span className="grande-num">{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : plural(r.flashNovos, 'cartão novo', 'cartões novos')}</span>
+              </span>
+            </span>
+            <PreviasFlash mc={mc} />
           </Link>
-          )}
-          <AtalhosGeral m={m} />
-          {temEssencial && (
-            <Link to={`/m/${m}/essencial`} className="atalho">
-              <Icone nome="livro" /><span><b>Revisão essencial</b><small>O que mais cai, tema a tema</small></span><Icone nome="direita" className="at-seta" />
-            </Link>
-          )}
+        </nav>
+        )}
+        <nav className="mat-atalhos" aria-label={`Revisão de ${info.nome}`}>
           <Link to="/revisao" className="atalho">
             <Icone nome="repetir" /><span><b>Revisão dos erros</b><small>{r.vencidas ? plural(r.vencidas, 'volta hoje', 'voltam hoje') : 'Em dia'}</small></span><Icone nome="direita" className="at-seta" />
-          </Link>
-          <Link to={`/simulados?aba=conteudo&m=${m}`} className="atalho">
-            <Icone nome="relogio" /><span><b>Simulados</b><small>Prova inteira ou por conteúdo</small></span><Icone nome="direita" className="at-seta" />
           </Link>
         </nav>
       </div>
       )}
     </div>
+  );
+}
+
+function PreviasFlash({ mc }: { mc: MateriaCarregada }) {
+  const previas = useMemo(() => previasFlash(mc.conteudo.flash, mc.conteudo.modulos), [mc]);
+  if (!previas.length) return <span className="grande-palco fp-vazio" aria-hidden><DesenhoPilha /></span>;
+  return (
+    <span className="grande-palco fp-palco" aria-hidden>
+      {previas.map((x, i) => (
+        <span className="fp-cartao" key={i} style={{ ['--i' as string]: i } as CSSProperties}>
+          <span className="fp-tema"><i className="ponto-sub" /><span>{x.tema}</span></span>
+          <span className="fp-frente">{comFracoes(x.c.frente)}</span>
+          <span className="fp-resp"><Icone nome="caneta" tam={14} />Sua resposta</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Pilha de cartões desenhada na cor da matéria: entra no botão de Flashcards quando a matéria não tem pergunta curta para a prévia. */
+function DesenhoPilha() {
+  return (
+    <svg className="grande-des" viewBox="0 0 72 72" aria-hidden>
+      <rect x="14" y="10" width="40" height="50" rx="7" transform="rotate(-12 34 35)" fill="var(--p)" stroke="none" opacity=".28" />
+      <rect x="18" y="11" width="40" height="50" rx="7" transform="rotate(-3 38 36)" fill="var(--p)" stroke="none" opacity=".55" />
+      <rect x="22" y="13" width="40" height="50" rx="7" transform="rotate(7 42 38)" fill="var(--folha)" stroke="var(--p)" strokeWidth="2.5" />
+      <g transform="rotate(7 42 38)" stroke="var(--p)" strokeWidth="3" strokeLinecap="round">
+        <path d="M30 27h24" /><path d="M30 36h17" opacity=".55" /><path d="M30 45h21" opacity=".55" />
+      </g>
+    </svg>
   );
 }
 
