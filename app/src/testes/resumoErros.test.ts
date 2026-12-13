@@ -14,7 +14,7 @@ const estado = (qs: EstadoMateria['q']): EstadoMateria => ({ q: qs, ult: null, s
 describe('resumo dos erros da matéria (botão Revise seus erros)', () => {
   it('sem erro nenhum, tudo zerado', () => {
     const r = resumoErros(mc, estado({ a: { tent: [t(2, true)] } }), AGORA);
-    expect(r).toMatchObject({ emRevisao: 0, hoje: 0, proxima: null, conteudos: [], superadas: 0 });
+    expect(r).toMatchObject({ emRevisao: 0, hoje: 0, proxima: null, conteudos: [], superadas: 0, primeira: null });
     expect(r.dias).toHaveLength(7);
     expect(r.dias[0].d).toBe(iniDia(AGORA));
   });
@@ -24,10 +24,12 @@ describe('resumo dos erros da matéria (botão Revise seus erros)', () => {
     expect(r.hoje).toBe(1);
     expect(r.dias.map((x) => x.n)).toEqual([1, 1, 0, 0, 0, 0, 0]);
     expect(r.proxima).toBe(iniDia(AGORA));
+    expect(r.primeira).toBe('a');
   });
   it('nada para hoje: diz quando é a próxima volta', () => {
     const r = resumoErros(mc, estado({ a: { tent: [t(0, false)] } }), AGORA);
     expect(r.hoje).toBe(0);
+    expect(r.primeira).toBeNull();
     expect(r.proxima).toBe(emNDias(AGORA, 1));
   });
   it('erro seguido de acerto na data volta mais à frente e continua na revisão', () => {

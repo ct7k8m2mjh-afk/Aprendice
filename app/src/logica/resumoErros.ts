@@ -18,6 +18,8 @@ export interface ResumoErros {
   conteudos: { sub: string; n: number }[];
   /** questões que já saíram da revisão por acerto */
   superadas: number;
+  /** a questão que volta hoje há mais tempo (por onde a revisão começa); null se nada volta hoje */
+  primeira: string | null;
 }
 
 export function resumoErros(mc: MateriaRevisao, s: EstadoMateria, agora = Date.now(), ag: Agenda = SEM_AGENDA): ResumoErros {
@@ -36,8 +38,9 @@ export function resumoErros(mc: MateriaRevisao, s: EstadoMateria, agora = Date.n
     if (dia) dia.n++;
     if (proxima === null || m.vence < proxima) proxima = iniDia(m.vence);
   }
-  const hoje = questoesVencidas(mc, s, agora, ag).length;
+  const vencidas = questoesVencidas(mc, s, agora, ag);
+  const hoje = vencidas.length;
   dias[0].n = hoje;
   const conteudos = [...porSub].map(([sub, n]) => ({ sub, n })).sort((a, b) => b.n - a.n);
-  return { emRevisao: Math.max(emRevisao, hoje), hoje, dias, proxima: hoje ? hoje0 : proxima, conteudos, superadas };
+  return { emRevisao: Math.max(emRevisao, hoje), hoje, dias, proxima: hoje ? hoje0 : proxima, conteudos, superadas, primeira: vencidas[0]?.id ?? null };
 }

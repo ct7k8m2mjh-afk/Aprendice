@@ -7,7 +7,7 @@ import { CAIXA_CAPA } from '../dados/capas';
 import { MATERIAS, ORDEM_MENU, materia as infoMateria } from '../dados/materias';
 import { useEstado, useMateriaEstado } from '../estado/loja';
 import { progressoEscada, resumoMateria } from '../logica/estatisticas';
-import { agendaDe, diasEntre, type Agenda } from '../logica/revisao';
+import { agendaDe, diasEntre, SAIDA, type Agenda } from '../logica/revisao';
 import { resumoErros } from '../logica/resumoErros';
 import { Anel, Barra, Carregando, plural, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
@@ -247,7 +247,8 @@ export function Materia() {
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 
 /** Botão "Revise seus erros" da matéria (PROPOSTA de 13/12/2026): quantas questões voltam hoje, a agenda dos próximos
- *  7 dias, os conteúdos com mais erros e quantas estão em revisão. Sem erro nenhum, explica como a revisão funciona. */
+ *  7 dias, os conteúdos com mais erros e quantas estão em revisão. Sem erro nenhum, explica como a revisão funciona.
+ *  Com questões para hoje, o botão já abre a primeira delas na revisão; sem nenhuma, abre a lista da Revisão. */
 function BotaoErros({ mc, s, ag, faixa }: { mc: MateriaCarregada; s: EstadoMateria; ag: Agenda; faixa: boolean }) {
   const er = useMemo(() => resumoErros(mc, s, Date.now(), ag), [mc, s, ag]);
   const nomeSub = useMemo(() => new Map(mc.conteudo.modulos.flatMap((x) => x.subs.map((c) => [c.id, c.nome] as const))), [mc]);
@@ -256,7 +257,7 @@ function BotaoErros({ mc, s, ag, faixa }: { mc: MateriaCarregada; s: EstadoMater
   const faltam = er.proxima !== null ? diasEntre(Date.now(), er.proxima) : 0;
   const lista = er.conteudos.slice(0, faixa ? 3 : 2);
   return (
-    <Link to="/revisao" className={'grande-item er' + (faixa ? ' er-faixa' : '') + (vazio ? ' er-vazio' : '')}>
+    <Link to={er.primeira ? `/m/${mc.id}/q/${er.primeira}?ctx=revisao` : '/revisao?aba=questoes'} className={'grande-item er' + (faixa ? ' er-faixa' : '') + (vazio ? ' er-vazio' : '')}>
       <span className="er-cab">
         <b className="grande-tit">Revise seus erros</b>
         {vazio ? <span className="grande-p">O que você errar volta aqui na data certa, até você acertar.</span>
@@ -267,7 +268,7 @@ function BotaoErros({ mc, s, ag, faixa }: { mc: MateriaCarregada; s: EstadoMater
         <span className="grande-palco er-passos" aria-hidden>
           <span><i>1</i>Você erra uma questão</span>
           <span><i>2</i>Ela volta na data certa</span>
-          <span><i>3</i>Com 3 acertos, sai da revisão</span>
+          <span><i>3</i>Com {SAIDA} acertos em dias diferentes, sai</span>
         </span>
       ) : (
         <>
@@ -284,9 +285,9 @@ function BotaoErros({ mc, s, ag, faixa }: { mc: MateriaCarregada; s: EstadoMater
             </span>
           </span>
           <span className="er-onde">
-            <span className="er-rot">Onde você mais erra</span>
+            <span className="er-rot">Conteúdos com mais erros</span>
             {lista.map((c) => (
-              <span key={c.sub} className="er-linha"><i className="ponto-sub" aria-hidden /><span>{nomeSub.get(c.sub) || c.sub}</span><b className="num">{c.n}</b></span>
+              <span key={c.sub} className="er-linha" title={nomeSub.get(c.sub) || c.sub}><i className="ponto-sub" aria-hidden /><span>{nomeSub.get(c.sub) || c.sub}</span><b className="num">{c.n}</b></span>
             ))}
           </span>
         </>
