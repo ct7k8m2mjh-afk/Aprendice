@@ -920,52 +920,47 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 }
 @media (max-width: 380px) { .fp-palco { min-height: 178px; } .fp-cartao { height: 132px; } .fp-frente { -webkit-line-clamp: 4; } }
 
-/* ===== PROPOSTA (13/12/2026): "Revise seus erros" com mais informação (dono: "pode conter mais informação e o design
-   melhore"). Só computador (regra de 13/12). Duas posições: ao lado do Flashcards (.mat-grandes.em-par) ou em faixa
-   inteira (.er-faixa). ===== */
+/* ===== PROPOSTA (13/12/2026, segunda versão): "Revise seus erros" ao lado do Flashcards (posição aprovada pelo dono).
+   Pedido dele: não parecer o bloco de desempenho e usar mais a cor da matéria, para ficar claro o que chama a atenção.
+   Com questão para hoje, o bloco inteiro fica na cor da matéria (o mesmo par de cores do botão do sistema, --c/--ink) e
+   é o ponto mais forte da linha; sem nenhuma, fica calmo, no véu da matéria. A agenda é em bolinhas, não em colunas.
+   Só computador (regra de 13/12). ===== */
 .mat-grandes.em-par { grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 22px; }
 .mat-grandes.em-par > :only-child { grid-column: 1 / -1; }
-.mat-grandes:not(.em-par) { gap: 22px; }
-.mat-grandes.em-par .fp-cartao { top: calc((100% - 180px) / 2); } /* a pilha fica no meio quando o botão ao lado é mais alto */
-.er { --er: var(--p); flex-direction: column; gap: 12px; padding: 26px 22px; }
-[data-theme='dark'] .er { --er: var(--c); }
-.m-fis .er, .m-fs .er { --er: var(--t); }
-[data-theme='dark'] .m-fis .er, [data-theme='dark'] .m-fs .er { --er: var(--c); }
-.er-cab { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.er .grande-p { margin-top: 0; }
-.er-hoje { display: flex; align-items: baseline; gap: 10px; }
-.er-hoje { white-space: nowrap; }
-.er-hoje b { font-size: clamp(40px, 3.4vw, 56px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; } /* o mesmo número do Meu progresso */
-.er-hoje span { font-size: 17px; color: var(--lapis); }
-.er-hoje.em-dia b { font-size: 28px; letter-spacing: -0.02em; }
-.er-rot { display: block; font-size: var(--fs-info); line-height: 1.3; font-weight: 600; color: var(--lapis); }
-.er-semana { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 10px; overflow: visible; }
-.er-cols { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; height: 72px; }
-.er-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; }
-.er-col b { font-size: var(--fs-info); line-height: 1; font-weight: 700; min-height: 14px; }
-.er-col i { display: block; width: 100%; max-width: 30px; border-radius: 5px 5px 2px 2px; background: color-mix(in srgb, var(--er) 78%, var(--sv)); } /* a mesma mistura das colunas do Meu progresso */
-.er-col.hoje i { background: color-mix(in srgb, var(--er) 86%, var(--tinta)); }
-.er-col small { font-size: 12px; line-height: 14px; font-weight: 500; color: var(--lapis); }
-.er-col.hoje small { color: var(--tinta); font-weight: 700; }
-.er-onde { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mat-grandes.em-par .fp-cartao { top: calc((100% - 180px) / 2); } /* a pilha fica no meio quando o bloco ao lado é mais alto */
+.er { flex-direction: column; gap: 16px; padding: 26px 22px; }
+.er-cheio { background: var(--c); border-color: transparent; color: var(--ink);
+  --er-apoio: var(--ink); --er-fio: color-mix(in srgb, var(--ink) 58%, var(--c)); --er-chip: transparent; --er-forte: var(--ink); --er-forte-ink: var(--c); } /* todo texto no par --c/--ink, o do botão do sistema */
+.er-calmo { background: var(--sv); border-color: transparent; box-shadow: none; cursor: default;
+  --er-apoio: var(--lapis); --er-fio: color-mix(in srgb, var(--tinta) 28%, var(--sv)); --er-chip: var(--folha); --er-forte: var(--c); --er-forte-ink: var(--ink); }
+@media (hover: hover) { .er-cheio:hover { border-color: transparent; filter: brightness(1.04); } .er-calmo:hover { transform: none; border-color: transparent; } }
+.er-cab { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.er .grande-p { margin-top: 0; color: var(--er-apoio); }
+.er-hoje { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.er-hoje b { font: 800 clamp(52px, 4.4vw, 68px)/0.9 var(--titulo); letter-spacing: -0.03em; }
+.er-hoje span { font-size: 17px; color: var(--er-apoio); }
+.er-hoje.em-dia b { font-size: 30px; line-height: 1; letter-spacing: -0.02em; }
+.er-rot { display: block; font-size: var(--fs-info); line-height: 1.3; font-weight: 600; color: var(--er-apoio); }
+.er-agenda { display: flex; flex-direction: column; gap: 10px; }
+.er-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.er-dia { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.er-dia b { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--er-fio); font-size: 15px; font-weight: 700; line-height: 1; }
+.er-dia.zero b { width: 8px; height: 8px; margin: 13px 0; border: 0; background: var(--er-fio); }
+.er-dia.hoje b { border-color: var(--er-forte); background: var(--er-forte); color: var(--er-forte-ink); }
+.er-dia.hoje.zero b { background: transparent; border: 1.5px solid var(--er-forte); width: 34px; height: 34px; margin: 0; }
+.er-dia small { font-size: 12px; line-height: 14px; font-weight: 500; color: var(--er-apoio); }
+.er-dia.hoje small { color: inherit; font-weight: 700; }
+.er-onde { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .er-linha { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 15px; line-height: 1.35; }
 .er-linha > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.er-linha b { min-width: 26px; padding: 2px 8px; border-radius: 99px; background: var(--sv); color: var(--t-texto); font-size: var(--fs-info); font-weight: 700; text-align: center; }
-.er .grande-pe { padding-top: 2px; }
-/* nada volta hoje: o bloco só informa (não é link), sem seta nem efeito ao passar o ponteiro */
-.er-parado, .er-parado:hover { transform: none; border-color: var(--cartao-borda); cursor: default; }
-.er-parado .grande-pe { min-height: 46px; }
+.er-linha b { min-width: 28px; padding: 2px 8px; border-radius: 99px; background: var(--er-chip); border: 1.5px solid var(--er-fio); font-size: var(--fs-info); font-weight: 700; text-align: center; }
+.er-calmo .er-linha b { border-color: transparent; }
+.er.er-cheio .ponto-sub, [data-theme] .er.er-cheio .ponto-sub { background: currentColor; box-shadow: none; }
+.er .grande-pe { padding-top: 0; min-height: 46px; }
+.er-cheio .grande-seta { background: var(--ink); color: var(--c); }
 .er-total { display: flex; flex-direction: column; gap: 2px; }
-.er-total small { font-size: var(--fs-info); font-weight: 400; color: var(--lapis); }
-/* sem erro nenhum: os três passos da revisão no lugar da agenda */
-.er-passos { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 16px 18px; }
+.er-total small { font-size: var(--fs-info); font-weight: 400; color: var(--er-apoio); }
+/* sem erro nenhum: os três passos da revisão */
+.er-passos { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 16px 18px; border-radius: 14px; background: var(--folha); }
 .er-passos > span { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; line-height: 1.3; }
-.er-passos i { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--folha); border: 1px solid var(--borda2); color: var(--t-texto); font-style: normal; font-size: var(--fs-info); font-weight: 700; }
-/* faixa inteira: à esquerda o título e a contagem; no meio a agenda; à direita os conteúdos */
-.er-faixa { display: grid; grid-template-columns: minmax(284px, 1fr) minmax(0, 360px) minmax(0, 320px); grid-template-rows: auto 1fr; grid-template-areas: "cab semana onde" "pe semana onde"; column-gap: 28px; row-gap: 12px; min-height: 0; padding: 26px 28px; }
-.er-faixa .er-cab { grid-area: cab; }
-.er-faixa .grande-pe { grid-area: pe; align-self: end; margin-top: 0; }
-.er-faixa .er-semana, .er-faixa .er-passos { grid-area: semana; }
-.er-faixa .er-onde { grid-area: onde; align-self: start; padding-top: 12px; gap: 10px; } /* o rótulo na linha do "Próximos 7 dias" */
-.er-faixa .er-cols { height: 96px; }
-.er-faixa.er-vazio { grid-template-columns: minmax(284px, 1fr) minmax(0, 420px); grid-template-areas: "cab semana" "pe semana"; }
+.er-passos i { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--sv); color: var(--t-texto); font-style: normal; font-size: var(--fs-info); font-weight: 700; }

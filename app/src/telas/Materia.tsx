@@ -188,7 +188,6 @@ export function Materia() {
   const vazia = mc.banco.length === 0;
   const acertoPct = r.feitas ? Math.round((r.acertos / r.feitas) * 100) : 0;
 
-  const erFaixa = new URLSearchParams(location.hash.split('?')[1] || '').get('er') === '2';
   return (
     <div className={`conteudo m-${m}`}>
       <CapaMateria m={m} nome={info.nome}>
@@ -219,9 +218,9 @@ export function Materia() {
         {/* Atalhos da matéria (dono, 12 e 13/12/2026): a barra de quatro atalhos saiu; ficam Flashcards e a revisão dos erros.
             Flashcards é um botão grande, com prévias dos cartões da matéria passando dentro dele (aprovado em 13/12).
             A revisão dos erros segue como estava na barra até o desenho novo dela ser aprovado. */}
-        {/* PROPOSTA (página de aprovação, 13/12/2026): "Revise seus erros" com mais informação, em duas posições:
-            ?er=1 ao lado do Flashcards, ?er=2 em faixa inteira embaixo (só neste ramo de proposta) */}
-        <nav className={'mat-grandes' + (erFaixa ? '' : ' em-par')} aria-label={`Flashcards e revisão dos erros de ${info.nome}`}>
+        {/* PROPOSTA (página de aprovação, 13/12/2026): "Revise seus erros" ao lado do Flashcards (posição aprovada pelo
+            dono), na cor da matéria quando há questão para hoje (pedido dele: usar mais a cor e não parecer o desempenho) */}
+        <nav className="mat-grandes em-par" aria-label={`Flashcards e revisão dos erros de ${info.nome}`}>
           {nFlash > 0 && (
           <Link to={`/m/${m}/flashcards`} className="grande-item">
             <span className="grande-txt">
@@ -235,7 +234,7 @@ export function Materia() {
             <PreviasFlash mc={mc} />
           </Link>
           )}
-          <BotaoErros mc={mc} s={s} ag={agendaDe(e)} faixa={erFaixa} />
+          <BotaoErros mc={mc} s={s} ag={agendaDe(e)} />
         </nav>
       </div>
       )}
@@ -246,17 +245,16 @@ export function Materia() {
 /** dias da semana, como no gráfico do Meu progresso */
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 
-/** Botão "Revise seus erros" da matéria (PROPOSTA de 13/12/2026): quantas questões voltam hoje, a agenda dos próximos
- *  7 dias, os conteúdos com mais erros e quantas estão em revisão. Sem erro nenhum, explica como a revisão funciona.
- *  Com questões para hoje, o botão já abre a primeira delas na revisão; sem nenhuma, só informa. */
-function BotaoErros({ mc, s, ag, faixa }: { mc: MateriaCarregada; s: EstadoMateria; ag: Agenda; faixa: boolean }) {
+/** Bloco "Revise seus erros" da matéria (PROPOSTA de 13/12/2026, segunda versão): quantas questões voltam hoje, a agenda
+ *  dos próximos 7 dias em bolinhas (não em colunas, para não se confundir com o gráfico do Meu progresso), os conteúdos
+ *  com mais erros e quantas estão em revisão. Com questão para hoje o bloco inteiro fica na cor da matéria e abre a
+ *  primeira delas; sem nenhuma, fica calmo e só informa (as questões erradas não se abrem pela aba Revisão: dono, 07/12). */
+function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag: Agenda }) {
   const er = useMemo(() => resumoErros(mc, s, Date.now(), ag), [mc, s, ag]);
   const nomeSub = useMemo(() => new Map(mc.conteudo.modulos.flatMap((x) => x.subs.map((c) => [c.id, c.nome] as const))), [mc]);
   const vazio = er.emRevisao === 0;
-  const max = Math.max(1, ...er.dias.map((x) => x.n));
   const faltam = er.proxima !== null ? diasEntre(Date.now(), er.proxima) : 0;
-  const lista = er.conteudos.slice(0, faixa ? 3 : 2);
-  const classe = 'grande-item er' + (faixa ? ' er-faixa' : '') + (vazio ? ' er-vazio' : '');
+  const classe = 'grande-item er' + (er.primeira ? ' er-cheio' : ' er-calmo') + (vazio ? ' er-vazio' : '');
   const miolo = (
     <>
       <span className="er-cab">
@@ -266,20 +264,19 @@ function BotaoErros({ mc, s, ag, faixa }: { mc: MateriaCarregada; s: EstadoMater
             : <span className="er-hoje em-dia"><b>Em dia</b><span>A próxima volta {faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}</span></span>}
       </span>
       {vazio ? (
-        <span className="grande-palco er-passos" aria-hidden>
+        <span className="er-passos" aria-hidden>
           <span><i>1</i>Você erra uma questão</span>
           <span><i>2</i>Ela volta na data certa</span>
           <span><i>3</i>Com {SAIDA} acertos em dias diferentes, sai</span>
         </span>
       ) : (
         <>
-          <span className="grande-palco er-semana" role="img" aria-label={`Questões que voltam nos próximos 7 dias: ${er.dias.map((x) => x.n).join(', ')}`}>
+          <span className="er-agenda" role="img" aria-label={`Questões que voltam nos próximos 7 dias: ${er.dias.map((x) => x.n).join(', ')}`}>
             <span className="er-rot">Próximos 7 dias</span>
-            <span className="er-cols" aria-hidden>
+            <span className="er-dias" aria-hidden>
               {er.dias.map((x, i) => (
-                <span key={x.d} className={'er-col' + (i === 0 ? ' hoje' : '')}>
+                <span key={x.d} className={'er-dia' + (i === 0 ? ' hoje' : '') + (x.n ? '' : ' zero')}>
                   <b className="num">{x.n || ''}</b>
-                  <i style={{ height: x.n ? `${Math.max(16, (x.n / max) * 100)}%` : 3 }} />
                   <small>{i === 0 ? 'hoje' : SEMANA[new Date(x.d).getDay()]}</small>
                 </span>
               ))}
@@ -287,7 +284,7 @@ function BotaoErros({ mc, s, ag, faixa }: { mc: MateriaCarregada; s: EstadoMater
           </span>
           <span className="er-onde">
             <span className="er-rot">Conteúdos com mais erros</span>
-            {lista.map((c) => (
+            {er.conteudos.slice(0, 2).map((c) => (
               <span key={c.sub} className="er-linha" title={nomeSub.get(c.sub) || c.sub}><i className="ponto-sub" aria-hidden /><span>{nomeSub.get(c.sub) || c.sub}</span><b className="num">{c.n}</b></span>
             ))}
           </span>
@@ -302,11 +299,9 @@ function BotaoErros({ mc, s, ag, faixa }: { mc: MateriaCarregada; s: EstadoMater
       </span>
     </>
   );
-  // as questões erradas se revisam a partir do Início e nunca pela aba Revisão (dono, 07/12/2026): com questão para hoje,
-  // o botão abre a primeira dela nesta matéria; sem nenhuma, só informa (não é link)
   return er.primeira
     ? <Link to={`/m/${mc.id}/q/${er.primeira}?ctx=revisao`} className={classe}>{miolo}</Link>
-    : <div className={classe + ' er-parado'}>{miolo}</div>;
+    : <div className={classe}>{miolo}</div>;
 }
 
 function PreviasFlash({ mc }: { mc: MateriaCarregada }) {
