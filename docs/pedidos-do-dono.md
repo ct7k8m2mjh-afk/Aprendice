@@ -141,3 +141,7 @@ Tudo o que o dono envia (texto, imagem, prancha) tem uso e fica registrado com d
 ## 13/12/2026 — Ferramentas por tarefa
 - Dono: "então precisa ser usado os dois [Chrome DevTools e Nano Banana]. Façam com que as sessões usem e calculem sempre o que será melhor para determinada tarefa."
 - Guia: `docs/design/ferramentas-por-tarefa.md`. Aplicado no `CLAUDE.md` (princípio 9), no agente `revisor-design`, no prompt da Coordenação de design e nos prompts dos designers.
+
+## 13/12/2026 — Página de aprovações com três respostas
+- Página refeita pelo Ateliê a pedido do dono ("design simples e direto; eu respondo se aprovo, se exijo mudanças ou se recuso e por quê"). Respostas na coleção `respostas`: `status` 'sim' (Aprovo), 'mudar' (Peço mudanças) ou 'nao' (Recuso); em 'mudar' e 'nao' o porquê é obrigatório e fica em `texto`; com opções, 'sim' + `escolha`.
+- Para as sessões: 'mudar' = refazer seguindo o comentário e trazer de volta à página como proposta nova; só 'sim' vai ao site. Formato de `const P = [...]` igual, propostas novas no fim.
