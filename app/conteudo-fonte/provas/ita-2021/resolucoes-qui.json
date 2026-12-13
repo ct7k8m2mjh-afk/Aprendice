@@ -1803,26 +1803,26 @@
    "passos": [
     {
      "faz": "Descubra a espécie dominante em pH < 1",
-     "conta": "[SO₄²⁻]/[HSO₄⁻] = Ka/[H⁺] = (1×10⁻²)/(1×10⁻¹) = 0,1 → HSO₄⁻ predomina",
-     "porque": "Com [H⁺] maior que 0,1 mol/L, o HSO₄⁻ quase não se dissocia. Então valem as semirreações com HSO₄⁻: ii no ânodo e iii no cátodo. A afirmação I (i e iv) está errada.",
+     "conta": "pH < 1: [H⁺] > 1×10⁻¹ mol/L | [SO₄²⁻]/[HSO₄⁻] = Ka/[H⁺] < (1×10⁻²)/(1×10⁻¹) = 0,1: HSO₄⁻ predomina",
+     "porque": "Como pH = −log[H⁺], pH < 1 quer dizer [H⁺] > 0,1 mol/L. Pela reação viii, Ka = [H⁺][SO₄²⁻]/[HSO₄⁻], então a razão entre as duas formas é Ka/[H⁺], menor que 0,1: há mais de 10 HSO₄⁻ para cada SO₄²⁻. Valem as semirreações com HSO₄⁻: ii no ânodo e iii no cátodo. A afirmação I (i e iv) está errada.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o potencial da bateria (afirmação II)",
-     "conta": "E = [1,63 + 0,03·log[HSO₄⁻] − 0,09·pH] − [−0,30 − 0,03·log[HSO₄⁻] − 0,03·pH] → E = 1,93 − 0,06·pH + 0,06·log[HSO₄⁻]",
-     "porque": "Na iii entram 3 H⁺ e 1 HSO₄⁻ com 2 elétrons (fator 0,06/2 = 0,03); na ii, H⁺ entra e HSO₄⁻ sai. Subtraindo, sobra exatamente a expressão da II, que está certa.",
+     "conta": "E = [1,63 + 0,03·log[HSO₄⁻] − 0,09·pH] − [−0,30 − 0,03·log[HSO₄⁻] − 0,03·pH] = 1,93 − 0,06·pH + 0,06·log[HSO₄⁻]",
+     "porque": "Pela equação de Nernst a 25 °C, E = E° − (0,06/n)·log Q, com Q = produtos sobre reagentes dissolvidos (sólidos e água ficam fora) e n = 2 elétrons (fator 0,03); log[H⁺] = −pH. Na iii entram 3 H⁺ (−0,09·pH) e 1 HSO₄⁻; na ii, H⁺ entra e HSO₄⁻ sai. Cátodo (iii) menos ânodo (ii) dá exatamente a expressão da II, que está certa.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com a água em condições padrão (III)",
      "conta": "ânodo Pb: −0,30 V < 0,00 V (H₂) | cátodo PbO₂: 1,63 V > 1,23 V (O₂)",
-     "porque": "O chumbo tem potencial abaixo do par H⁺/H₂, então pode reduzir H⁺ a H₂; o PbO₂ tem potencial acima do par O₂/H₂O, então pode oxidar a água a O₂. Pela termodinâmica, a decomposição da água sempre é favorável: III está certa.",
+     "porque": "A espécie de menor potencial de redução entrega elétrons à de maior. O chumbo tem potencial abaixo do par H⁺/H₂, então pode reduzir H⁺ a H₂; o PbO₂ tem potencial acima do par O₂/H₂O, então pode oxidar a água a O₂. Pela termodinâmica, a decomposição da água sempre é favorável: III está certa.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste a afirmação IV",
-     "conta": "pH = pKa = 2 → [HSO₄⁻] = [SO₄²⁻] → E(i) = E(ii) e E(iii) = E(iv)",
-     "porque": "O pH ≈ 2 é onde as semirreações principais com HSO₄⁻ e com SO₄²⁻ passam a ter o mesmo potencial (uma vira a outra), não onde elas encontram as da água. Os pares da água também caem com o pH, e o eletrodo de chumbo continua abaixo de H⁺/H₂: a IV está errada.",
+     "conta": "pH 2: H⁺/H₂ = 0,00 − 0,12 = −0,12 V; Pb (ii) = −0,30 − 0,06 = −0,36 V | O₂/H₂O = 1,23 − 0,12 = 1,11 V; PbO₂ (iii) = 1,63 − 0,18 = 1,45 V",
+     "porque": "Com [HSO₄⁻] = 1 mol/L, os potenciais da água em pH 2 não se igualam aos dos eletrodos: o chumbo continua abaixo do H⁺/H₂ e o PbO₂ acima do O₂/H₂O, então a decomposição da água continua favorável. pH 2 é o pKa (−log Ka = −log 10⁻² = 2), só onde HSO₄⁻ e SO₄²⁻ ficam em quantidades iguais. A IV está errada.",
      "tipo": "eliminar"
     },
     {
@@ -1835,7 +1835,7 @@
    "resposta": "Alternativa B — estão erradas apenas as afirmações I e IV.",
    "checagem": "Confira a II pelos valores padrão: com pH = 0 e [HSO₄⁻] = 1 mol/L, a fórmula dá E = 1,93 V, que é exatamente 1,63 − (−0,30). E a diferença entre i e ii (0,06 V) é igual a 0,03 × pKa (0,03 × 2), o que confirma que elas se igualam em pH = 2.",
    "erradas": {
-    "A": "Apenas I não confere: a IV também está errada, porque em pH ≈ 2 o que se iguala são i com ii e iii com iv (pH = pKa), não as semirreações da água com as principais.",
+    "A": "Apenas I não confere: a IV também está errada. Em pH 2, o H⁺/H₂ vale −0,12 V e o eletrodo de chumbo −0,36 V; o O₂/H₂O vale 1,11 V e o de PbO₂ 1,45 V: não se igualam, e a água continua podendo se decompor.",
     "C": "II está certa: (1,63 − 0,09·pH + 0,03·log[HSO₄⁻]) − (−0,30 − 0,03·pH − 0,03·log[HSO₄⁻]) dá exatamente 1,93 − 0,06·pH + 0,06·log[HSO₄⁻].",
     "D": "II e III estão certas: a II sai da Nernst com as semirreações ii e iii, e na III o Pb (−0,30 V) fica abaixo de 0,00 V e o PbO₂ (1,63 V) acima de 1,23 V, então a água pode se decompor.",
     "E": "III está certa (veja D), e falta a I: em pH < 1 predomina HSO₄⁻, pois [SO₄²⁻]/[HSO₄⁻] = 1×10⁻²/[H⁺] < 0,1; as semirreações certas são ii e iii, não i e iv."
@@ -1856,7 +1856,7 @@
   ],
   "quadro": [
    {
-    "linha": "[SO₄²⁻]/[HSO₄⁻] = Ka/[H⁺] = 0,01/0,1 = 0,1",
+    "linha": "[SO₄²⁻]/[HSO₄⁻] = Ka/[H⁺] < 0,01/0,1 = 0,1",
     "nota": "em pH < 1 domina HSO₄⁻"
    },
    {
