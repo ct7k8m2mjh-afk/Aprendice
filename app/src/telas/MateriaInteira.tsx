@@ -56,7 +56,7 @@ export function MateriaInteiraTela() {
   const [sel, setSel] = useState(-1);
   // depois de escolher um resultado da busca, o foco do teclado vai para o que foi escolhido (o tópico achado na carta ou a casa)
   const focaDepois = useRef<{ n: number; top: string | null } | null>(null);
-  const buscaRef = useRef<HTMLInputElement>(null), resRef = useRef<HTMLDivElement>(null), mainRef = useRef<HTMLElement>(null);
+  const buscaRef = useRef<HTMLInputElement>(null), resRef = useRef<HTMLDivElement>(null), mainRef = useRef<HTMLDivElement>(null);
 
   const r = useMemo(() => (mi ? buscaMateria(mi, q) : null), [mi, q]);
   const toks = useMemo(() => tokens(q.trim()), [q]);
@@ -111,7 +111,9 @@ export function MateriaInteiraTela() {
   const temUlt = !!ult && mi.casas.some((c) => c.topicos.some((t) => t.t.id === ult));
 
   return (
-    <div className="lv lv-mi" onClick={(e) => { if (!(e.target as HTMLElement).closest('.lv-busca')) fecha(); }}>
+    // key: sem ela o React reaproveitava o <div className="conteudo"> do "Carregando" (dentro da coluna do site) e a raiz
+    // saltava da coluna para a janela inteira já pintada (CLS de 0,17 no Lighthouse); com a key a raiz nasce na tela inteira
+    <div key="lv" className="lv lv-mi" onClick={(e) => { if (!(e.target as HTMLElement).closest('.lv-busca')) fecha(); }}>
       <a className="sr" href="#lv-conteudo" onClick={(e) => { e.preventDefault(); mainRef.current?.focus(); }}>Ir para o conteúdo</a>
       <header className="lv-topo">
         <nav className="lv-trilha" aria-label="Você está em">
@@ -157,10 +159,11 @@ export function MateriaInteiraTela() {
         </div>
       </header>
 
-      <main id="lv-conteudo" className="lv-main" tabIndex={-1} ref={mainRef}>
+      {/* div, não <main>: a tela já fica dentro do <main id="principal"> da casca (uma região principal só para o leitor de tela) */}
+      <div id="lv-conteudo" className="lv-main" tabIndex={-1} ref={mainRef}>
         <Tabuleiro mi={mi} nomeMateria={info.nome} foco={foco} achado={achado} troca={troca} filtro={filtro}
           rotaTopico={(id) => rotaLivro(m, id)} rotaContinuar={cont ? rotaLivro(m, cont.id) : rotaSumario(m)} onFoca={foca} />
-      </main>
+      </div>
     </div>
   );
 }

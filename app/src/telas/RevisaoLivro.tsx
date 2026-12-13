@@ -87,7 +87,7 @@ export function RevisaoLivroTela() {
   const [pop, setPop] = useState<PopMarca | null>(null);
   const [rotas, setRotas] = useState<{ id: string; rota: number | null; reler: string | null }>({ id: '', rota: null, reler: null });
   const rota = rotas.id === idAberto ? rotas.rota : null, reler = rotas.id === idAberto ? rotas.reler : null;
-  const buscaRef = useRef<HTMLInputElement>(null), resRef = useRef<HTMLDivElement>(null), livroRef = useRef<HTMLDivElement>(null), mainRef = useRef<HTMLElement>(null);
+  const buscaRef = useRef<HTMLInputElement>(null), resRef = useRef<HTMLDivElement>(null), livroRef = useRef<HTMLDivElement>(null), mainRef = useRef<HTMLDivElement>(null);
   const ganchos = useRef<Ganchos | null>(null);
   const focoAntes = useRef<HTMLElement | null>(null), modalRef = useRef<HTMLDivElement>(null);
 
@@ -326,7 +326,9 @@ export function RevisaoLivroTela() {
   const temMateria = !!areasDe(m);
 
   return (
-    <div className={['lv', k(janelaBaixa && 'baixa')].filter(Boolean).join(' ')} onClick={(e) => { const al = e.target as HTMLElement; if (!al.closest('.lv-busca')) fechaRes(); if (pop && pop.modo === 'apagar' && !al.closest('.lv-pop,.lv-mt')) setPop(null); }}>
+    // key: a raiz nasce nova na tela inteira, em vez de reaproveitar o <div className="conteudo"> do "Carregando", que
+    // fica na coluna do site (o salto da coluna para a janela inteira dava CLS de 0,18 no Lighthouse)
+    <div key="lv" className={['lv', k(janelaBaixa && 'baixa')].filter(Boolean).join(' ')} onClick={(e) => { const al = e.target as HTMLElement; if (!al.closest('.lv-busca')) fechaRes(); if (pop && pop.modo === 'apagar' && !al.closest('.lv-pop,.lv-mt')) setPop(null); }}>
       <a className="sr" href="#lv-conteudo" onClick={(e) => { e.preventDefault(); mainRef.current?.focus(); }}>Ir para o conteúdo</a>
       <header className="lv-topo">
         <nav className="lv-trilha" aria-label="Você está em">
@@ -381,7 +383,8 @@ export function RevisaoLivroTela() {
         </div>
       </header>
 
-      <main id="lv-conteudo" className={k('main', noSumario && 'rola')} tabIndex={-1} ref={mainRef}>
+      {/* div, não <main>: a tela já fica dentro do <main id="principal"> da casca (uma região principal só para o leitor de tela) */}
+      <div id="lv-conteudo" className={k('main', noSumario && 'rola')} tabIndex={-1} ref={mainRef}>
         {!noSumario && topico && (
           <section className="lv-vLivro" aria-label={`Livro aberto no capítulo ${topico.titulo}`}>
             <div className="lv-mesa">
@@ -476,7 +479,7 @@ export function RevisaoLivroTela() {
             </div>
           </section>
         )}
-      </main>
+      </div>
 
       {duvida && licao && (
         <div className="lv-modal" onClick={(e) => { if (e.target === e.currentTarget) fechaDuvida(); }}
