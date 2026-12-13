@@ -17,6 +17,9 @@ const Peao = () => (
 
 /** peso de uma casa na largura do lado: cresce com o número de tópicos (a casa atual ganha um pouco mais) */
 const pesoCasa = (c: CasaMateria) => 11 + c.total + (c.atual ? 5 : 0);
+/** nome comprido (mais de 22 letras): na casa atual de cima ou de baixo, a casa ganha mais largura (estilo/livro.css),
+ *  para o nome caber em até três linhas e não descer (ou subir) até a trilha de pontos */
+const nomeLongo = (c: CasaMateria) => c.atual && c.nome.length > 22;
 
 /** marcas de transferidor na arte do centro (só enfeite) */
 function ticos(): string {
@@ -59,7 +62,7 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, rotaTo
   const atual = mi.atual;
 
   const casa = (c: CasaMateria): ReactNode => (
-    <button key={c.n} type="button" data-n={c.n} className={k('casa', c.estado, c.atual && 'atual', c.n === foco.n && 'sel', filtro && filtro.has(c.n) && 'acha')}
+    <button key={c.n} type="button" data-n={c.n} className={k('casa', c.estado, c.atual && 'atual', nomeLongo(c) && 'nm-longo', c.n === foco.n && 'sel', filtro && filtro.has(c.n) && 'acha')}
       style={{ ['--w' as string]: pesoCasa(c) }} tabIndex={c.n === foco.n ? 0 : -1} aria-label={`Casa ${c.n}: ${c.nome}. ${linhaEstado(c)}`} aria-pressed={c.n === foco.n}
       onClick={() => onFoca(c, null)}>
       {c.atual && <Peao />}
