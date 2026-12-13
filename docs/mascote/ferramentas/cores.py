@@ -327,6 +327,9 @@ class Bicho:
         # a janela não leva pálpebra (pele que entra na forma fechada) nem o aro claro de 1 px da borda da pálpebra
         jan = ndi.binary_erosion((jan > 0.5) & (w < 0.5), iterations=1).astype(float)
         self.janela = sstep(ndi.gaussian_filter(jan, 1.0), 0.30, 0.70)
+        # na camuflagem a borda da janela fica à vista (o olho de um lado, a pálpebra na cor do fundo do outro):
+        # ali o contorno é alisado, para não sair em degraus
+        self.janela_lisa = sstep(ndi.gaussian_filter((ndi.gaussian_filter(jan, 2.0) > 0.55).astype(float), 1.0), 0.25, 0.75)
         # fora do lápis e dos olhos, o amarelado da barriga, do papo e dos dedos também é pele
         if self.lapis.max() > 0:
             solto = sstep(self.h, 76, 84) * (1 - sstep(self.h, 150, 165)) * sstep(self.C, 0.06, 0.08)
@@ -451,7 +454,7 @@ class Bicho:
         corpo = corpo*(1 - g) + self._pele(fundo, relevo, L=Lg, C=liso)*g
         if fica is None:
             fica = self.lapis_larga * (1 - self.w) * (1 - gm)
-        p = np.clip(np.maximum(self.janela, fica), 0, 1)[..., None]
+        p = np.clip(np.maximum(self.janela_lisa, fica), 0, 1)[..., None]
         return np.dstack([corpo*(1 - p) + self.rgb*p, self.a])
 
 
@@ -471,7 +474,7 @@ def refaz_heroi(origem=None, destino=None):
     webp(b.pinta('#6B93F6'), sai('heroi-matesc.webp'))            # Matemática no tema escuro
     webp(b.camufla('#F3D9E5', 0.24), sai('heroi-camu-qui.webp'))      # sobre o fundo #FFEEF5
     webp(b.camufla('#25355F', 0.28), sai('heroi-camu-matesc.webp'))   # sobre o fundo #1D2C51
-    webp(np.dstack([b.rgb, b.a*b.janela]), sai('heroi-olhos.webp'))
+    webp(np.dstack([b.rgb, b.a*b.janela_lisa]), sai('heroi-olhos.webp'))
     # a pele também fala (mesma imagem, só a camada da pele)
     webp(b.estado(clareia=0.035, matiz=-7, croma=1.04), sai('heroi-contente.webp'))
     webp(b.estado(relevo=1.45, croma=1.05), sai('heroi-alerta.webp'))
