@@ -16,7 +16,7 @@ Levada ao site em Matemática: `/m/mat/geral` abre o livro (as outras matérias 
 - Conteúdo em dados: `docs/revisao/mat/licoes/M10.4.json`, formato em `docs/revisao/FORMATO-LICAO.md`.
 - Extras aprovados pelo dono em 13/12/2026 e já no site: marca-texto do aluno (vai para a Folha de véspera) e o palpite escrito na pergunta (volta no fecho). Não entram: "Só 5 minutos" (Não) e o mapa da matéria inteira (aprovado, com desenho novo a propor).
 
-- Decisão aberta para o dono: tela inteira sem o menu do site (como o protótipo; é o padrão) ou o livro dentro da casca, com o menu à vista. A segunda está pronta para comparar, só pelo endereço: `/m/mat/geral?menu=1`.
+- Tela inteira, sem o menu do site (decisão do dono, 13/12/2026). O modo de comparação `?menu=1` saiu do código.
 
 ## Protótipo (referência visual)
 `prototipo/v2-unificada/index.html` (abre por file://) com o kit em `prototipo/kit/`:
@@ -29,6 +29,6 @@ Levada ao site em Matemática: `/m/mat/geral` abre o livro (as outras matérias 
 - Lições dos outros 112 tópicos de Matemática: a escrever, cada uma passando pelas lentes (princípio 3).
 
 ## Decisões de 13/12/2026 (página de aprovação)
-- Livro em **tela inteira** (sem o menu lateral do site): `rev-livro-menu`, escolha "Tela inteira". O modo alternativo `?menu=1` foi só para a comparação e sai do código.
+- Livro em **tela inteira** (sem o menu lateral do site): `rev-livro-menu`, escolha "Tela inteira". O modo alternativo `?menu=1` foi só para a comparação e saiu do código (13/12/2026).
 - Mapa da matéria inteira: desenho **Tabuleiro** (`rev-mapa-materia`, escolha "Tabuleiro"). Protótipo em `prototipo-tabuleiro/t2-tabuleiro/index.html` (kit em `prototipo-tabuleiro/kit/`: `materia.js` agrupa os capítulos em 6 áreas, une os nomes repetidos do índice e faz a busca). O progresso do protótipo é de exemplo; no site vem do progresso real do aluno.
 - Extras: marca-texto e palpite entram (Sim); "Só 5 minutos" não entra (Não, "está confuso").

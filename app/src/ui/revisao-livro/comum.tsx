@@ -39,8 +39,6 @@ export interface OpcAbre { passo?: number; tudo?: boolean; onde?: PassoParada; m
 
 export interface LivroCtx {
   m: MateriaId;
-  /** modo com o menu do site (?menu=1): os endereços de dentro do livro levam o parâmetro junto */
-  menu: boolean;
   licao: Licao;
   spreads: Spread[];
   vista: VistaLicao;

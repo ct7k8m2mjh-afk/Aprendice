@@ -20,8 +20,8 @@ const APERTO_MAX = 3;
  * janela muito baixa, a página rola por dentro.
  * Sem link para questões: a revisão é só conteúdo (dono, 11/11 e 07/12/2026).
  */
-export function Resumo({ m, t, ant, prox, lido, marc, onLido, onMarc, menu = false }: {
-  m: MateriaId; t: TopicoGeral; ant: TopicoGeral | null; prox: TopicoGeral | null; menu?: boolean;
+export function Resumo({ m, t, ant, prox, lido, marc, onLido, onMarc }: {
+  m: MateriaId; t: TopicoGeral; ant: TopicoGeral | null; prox: TopicoGeral | null;
   lido: boolean; marc: boolean; onLido: () => void; onMarc: () => void;
 }) {
   const [falhou, setFalhou] = useState(false);
@@ -86,8 +86,8 @@ export function Resumo({ m, t, ant, prox, lido, marc, onLido, onMarc, menu = fal
           </div>
         </div>
       }
-      folioE={<><b>1</b>{ant ? <Link className="lv-volta-mapa" to={rotaLivro(m, ant.id, { menu })} title={ant.titulo}><SetaE />{ant.titulo}</Link> : <span>{t.capitulo}</span>}</>}
-      folioD={<>{prox ? <Link className="lv-volta-mapa lv-vai" to={rotaLivro(m, prox.id, { menu })} title={prox.titulo}>{prox.titulo}<Seta /></Link> : <span>{t.titulo}</span>}<b>2</b></>}
+      folioE={<><b>1</b>{ant ? <Link className="lv-volta-mapa" to={rotaLivro(m, ant.id)} title={ant.titulo}><SetaE />{ant.titulo}</Link> : <span>{t.capitulo}</span>}</>}
+      folioD={<>{prox ? <Link className="lv-volta-mapa lv-vai" to={rotaLivro(m, prox.id)} title={prox.titulo}>{prox.titulo}<Seta /></Link> : <span>{t.titulo}</span>}<b>2</b></>}
     />
   );
 }

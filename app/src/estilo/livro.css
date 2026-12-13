@@ -636,8 +636,7 @@
 @keyframes lv-sobe{from{opacity:0;transform:translate(-50%,6px)}}
 
 /* janelas baixas (ex.: 1366x657, 1280x720): cabeçalhos mais compactos; o que não couber rola dentro da página.
-   A tela liga a classe lv-baixa na raiz pela altura da janela (até 720 px na tela inteira; até 810 px no modo com o
-   menu do site, que tem a barra do site por cima): telas/RevisaoLivro.tsx. */
+   A tela liga a classe lv-baixa na raiz pela altura da janela (até 720 px): telas/RevisaoLivro.tsx. */
 .lv.lv-baixa .lv-vLivro{padding:14px 20px 18px}
 .lv.lv-baixa .lv-pag.lv-esq .lv-pag-in{padding-top:26px}.lv.lv-baixa .lv-pag.lv-dir .lv-pag-in{padding-top:26px}
 .lv.lv-baixa .lv-pag.lv-mapa .lv-pag-in{padding-top:0}
@@ -740,23 +739,3 @@
 .lv .lv-sc-tinha{margin-top:18px;font-size:16px;line-height:1.45;color:var(--lapis);text-wrap:pretty}
 .lv .lv-sc-tinha q{quotes:'“' '”';font-style:italic;color:var(--tinta)}
 .lv .lv-sc.lv-tudo .lv-sc-tinha{grid-column:1 / -1;margin-top:14px}
-
-/* ================= MODO COM O MENU DO SITE (?menu=1; alternativa em avaliação pelo dono, 13/12/2026) =================
-   O livro fica DENTRO da casca: menu lateral e barra do site à vista. No lugar do topo próprio, uma linha fina com a
-   migalha, "Buscar no livro" (botão que vira o campo; a busca do site continua na barra de cima) e "Sumário do livro".
-   O livro ocupa toda a área de conteúdo; as medidas de texto são as mesmas (as páginas se ajustam pela própria largura). */
-.lv.lv-com-menu{position:relative;inset:auto;z-index:auto;height:calc(100dvh - var(--topo) - 1px);min-height:480px}
-.lv.lv-com-menu .lv-topo{height:48px;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;padding:0 70px 0 20px;border-bottom:0;background:transparent;z-index:5}
-.lv.lv-com-menu .lv-trilha .lv-nome{font-size:25px}
-.lv.lv-com-menu .lv-bt{height:36px}
-.lv .lv-bt-busca{gap:8px;color:var(--lapis)}
-.lv .lv-bt-busca:hover{color:var(--tinta)}
-.lv .lv-bt-busca svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.lv .lv-bt-busca kbd{font:600 13.5px/1 var(--fonte);color:var(--fraco);border:1px solid var(--borda2);border-radius:5px;padding:2px 6px;margin-left:2px}
-.lv.lv-com-menu .lv-busca{width:min(360px,36vw)}
-.lv.lv-com-menu .lv-busca input{height:36px}
-.lv.lv-com-menu .lv-res{left:auto;right:0;width:min(520px,60vw);top:44px}
-.lv.lv-com-menu .lv-vLivro{padding:8px 16px 20px 20px}
-.lv.lv-com-menu .lv-vSumario{padding-top:28px}
-/* página estreita (menu aberto numa janela de 1280): o texto do trilho fica sem os tracinhos, para não encostar no link */
-@container (max-width:540px){.lv .lv-trilho i{display:none}.lv .lv-trilho span{margin-left:0}}

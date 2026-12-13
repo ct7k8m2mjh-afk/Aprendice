@@ -631,17 +631,15 @@ export const temProgresso = (v: VistaLicao): boolean => Object.keys(v.est).lengt
 /* ============================================================ endereços */
 
 /** Endereço de um tópico do livro, de uma página dupla dele e, se pedido, do passo. */
-export function rotaLivro(m: MateriaId, topico?: string | null, o: { p?: string; passo?: number | 'tudo'; duvida?: boolean; menu?: boolean } = {}): string {
+export function rotaLivro(m: MateriaId, topico?: string | null, o: { p?: string; passo?: number | 'tudo'; duvida?: boolean } = {}): string {
   const q = new URLSearchParams();
-  // modo alternativo em avaliação (13/12/2026): ?menu=1 mostra o livro dentro da casca do site, com o menu lateral
-  if (o.menu) q.set('menu', '1');
   if (o.p && o.p !== 'mapa') q.set('p', o.p);
   if (o.passo !== undefined) q.set('passo', String(o.passo));
   if (o.duvida) q.set('duvida', '1');
   const s = q.toString();
   return `/m/${m}/geral${topico ? '/' + encodeURIComponent(topico) : ''}${s ? '?' + s : ''}`;
 }
-export const rotaSumario = (m: MateriaId, menu = false): string => `/m/${m}/geral/sumario${menu ? '?menu=1' : ''}`;
+export const rotaSumario = (m: MateriaId): string => `/m/${m}/geral/sumario`;
 
 /** O tópico que abre ao entrar no livro: o último aberto (se ainda existe), senão o primeiro com a lição completa,
  *  senão nenhum (abre o sumário). */
