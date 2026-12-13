@@ -85,7 +85,7 @@ export function MateriaInteiraTela() {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (itens.length) { setResAberto(true); setSel((s) => (s + 1) % itens.length); } }
     else if (e.key === 'ArrowUp') { e.preventDefault(); if (itens.length) { setResAberto(true); setSel((s) => (s - 1 + itens.length) % itens.length); } }
     else if (e.key === 'Enter') { if (mostraRes && itens.length) { e.preventDefault(); escolhe(Math.max(sel, 0)); } }
-    else if (e.key === 'Escape') { e.preventDefault(); setQ(''); fecha(); buscaRef.current?.blur(); }
+    else if (e.key === 'Escape') { e.preventDefault(); if (mostraRes) fecha(); else { setQ(''); buscaRef.current?.blur(); } }
   };
   // o item escolhido com as setas fica à vista na lista
   useEffect(() => { if (sel >= 0) resRef.current?.querySelector(`#lv-mi-r${sel}`)?.scrollIntoView({ block: 'nearest' }); }, [sel]);
