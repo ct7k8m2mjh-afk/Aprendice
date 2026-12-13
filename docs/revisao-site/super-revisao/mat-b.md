@@ -10,14 +10,18 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`. Regras de convivência: s
 | Conteúdo | Achados | Corrigidos | Questões corrigidas | Gabarito checado |
 |---|---|---|---|---|
 | M12.1 | 250 | 223 | 38 | 15 |
+| M12.3 | 173 | 149 | 24 | 9 |
 
 ## Aluno leigo
 
 | Conteúdo | Questões | Acertou de primeira só com a resolução | Precisaram de correção | Tentativas até passar |
 |---|---|---|---|---|
 | M12.1 | 38 (3 texto-base-d12) | 6 | 32 | 2ª tentativa: 22 de 32 passaram; 3ª: 2 de 6 (P5586d5f8 e P8389ddd3 receberam a última correção, conferida por professor novo, sem 4º leigo); leigo-limite: P248ba5fb, P8b3eeeb0, Pacf57c55, Pb56e4242, Pbfde8575 (trigonometria de outro conteúdo, contagem no print, valor escondido pelo teste) |
+| M12.3 | 24 (1 texto-base-d12) | 1 | 23 | 2ª tentativa: 7 de 23 passaram; 3ª: 2 de 6; leigo-limite: P0772f165 P1655a0cd P18859593 P1f8e839b P39555f3b P3f1b7f43 P5a24a21a P5b145ca0 P5e05d5de P798c333d P91be7e83 Pabe3156a |
 
 ## Dado da questão para a coordenação
+
+- **texto-base-d12 (M12.3)**: P1655a0cd (alternativas só no print). A resolução foi corrigida sem depender disso.
 
 - **texto-base-d12 (M12.1)**: Pba053b14 (o ponto R vem do item 7 da prova, que o site não mostra), P970d37c0 (o texto traz só a classificação; os perímetros das alternativas A e C só no print), P9e33892e (coordenadas de A e B só na figura). A resolução foi corrigida sem depender disso.
 
@@ -27,4 +31,4 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`. Regras de convivência: s
 
 Mesmo fluxo da SR-1 (professor + aluno leigo em sonnet → corretor → professor novo → `junta-revisao.py` → aplica → `quadro-sobra.ts` → commit; 2º e 3º leigo nas que falharam). Gabarito checado = o professor resolveu sozinho e bateu com o oficial (todos confirmados até aqui).
 
-## CONTINUAR DE: M12.2 (5 lotes em andamento: professor/leigo → corretor → professor novo)
+## CONTINUAR DE: M12.2 em andamento (5 lotes); M12.3 concluído; próximo M12.4
