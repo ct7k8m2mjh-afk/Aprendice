@@ -13,7 +13,7 @@ sinal de risco → corretor (`aplica --seco`) → professor novo (confere o que 
 refaz as que falharam (até 3 tentativas; depois prova com leigo sonnet) → registro. Crítico de tela (sonnet) por conteúdo.
 
 Divisão em duas sessões (13/12): `qui-divisao.md` — A: Q02.2 … Q07.4; B: Q08.1 … Q12.5.
-CONTINUAR DE (A): leigo 2ª tentativa de Q02.2 (2 questões) e Q02.3 (16); depois registro, tela e Q02.4.
+CONTINUAR DE (A): crítico de tela de Q02.2 + Q02.3; Q02.4 (10 lotes em fluxo: professor, leigo, corretor, professor novo).
 CONTINUAR DE (B): Q08.1 (início). Q01.1 a Q01.5 fechados; correção em massa de "÷" e "→" fechada.
 Correção em massa de "÷" e "→" (autorizada pela coordenação, 03/12): 12 pacotes, 1.246 campos trocados (frações a/b empilhadas; "→" usado como "logo"/"corresponde a" virou ":", "=", ", então", "|" ou palavras; "→" de reação, nox e transformação ficou), cada campo conferido por um professor novo (cerca de 20 ajustes dele aplicados, inclusive igualdades falsas e uma conta arredondada errada). Sobra no checa.py (03/12): 209 avisos de seta que os professores julgaram reação/transformação, 7 "÷" em razões só de palavras (o site empilha com "÷") e 16 avisos de sobrescrito novos; vão com cada conteúdo no fluxo normal.
 Correção em massa do passo final "… → alternativa X" e das unidades (13/12; dentro da autorização da coordenação para "→" como "logo"; a coordenação estava fora do ar): 1.205 campos em cerca de 1.120 questões (todos os conteúdos menos Q02.2 e Q02.3, corrigidos no ciclo): a seta virou ":" ou, quando o trecho já tinha ":", ", então"; "m3/cm3/m2" de unidade virou m³/cm³/m² (variáveis m1, m2, m3 ficaram). Programa + 6 professores novos (sonnet) conferindo todos os campos: 4 ajustes (P1fcb066b, Pf8c9b432, P2a43cd1a; P91b7dbde desfeito, era "→ resposta magnética", reação).
@@ -26,6 +26,8 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 |---|---|---|---|---|---|---|
 | Q01.5 | 52 | 4 | 229 | 10/48/121 | — | 49 / 3 (P0d022d4, P864df53e só na prova sonnet: leigo-limite; lote 1 refeito inteiro na tentativa 2 porque o 1º leigo leu questão e resolução juntas) |
 | Q02.1 | 45 | 3 | 168 | 10/31/114 | P2f4a4610 (já registrado como discutível; resolução agora diz que a I é falsa ao pé da letra e dá o caminho até B) | 33 / 12 |
+| Q02.2 | 24 | 2 | 73 | 1/21/46 | — | 22 / 2 (Pcbc9bbd9 e Pe946502a só na 3ª tentativa) |
+| Q02.3 | 48 | 4 | 201 | 1/60/86 | — | 32 / 16 (P3600081b, Pcf042ed0, P39ee78db, P91e9d508 só na 3ª tentativa) |
 | Q01.4 | 54 | 4 | 211 | 1/45/142 | Pdcee2417 (gabarito discutível) | 51 / 2 (P362e29d5 só na prova sonnet: leigo-limite; Pdcee2417 sem acerto direto: a B só sai por eliminação) |
 | Q01.3 | 33 | 3 | 299 | 3/53/167 | P8bd920c8 (gabarito discutível); P52a73952 confirmado | 20 / 13 (P52a73952, Pa708fdac, P68140e57, P8bd920c8 só na prova sonnet: leigo-limite) |
 | Q01.2 | 44 | 3 | 198 | 5/66/77 | — | 22 / 22 (1 só na prova sonnet: leigo-limite P4a70c180) |
