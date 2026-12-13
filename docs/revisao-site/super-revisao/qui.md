@@ -33,6 +33,7 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 | Q03.1 | 43 | 4 | 123 | 2/39/65 | P4642dd34 discutível | 38 / 4 (P4642dd34 sem acerto: o gabarito oficial só sai por eliminação; ver Gabaritos) |
 | Q03.2 | 39 | 4 | 102 | 0/31/67 | — | 28 / 11 |
 | Q03.3 | 65 | 6 | 167 | 11/39/109 | — | 61 / 4 |
+| Q03.6 | 6 | 1 | 9 | 0/3/6 | — | 6 / 0 |
 | Q08.1 | 93 | 8 | 287 | 4/75/162 | Pd7e4692a discutível (PUCPR 2024/1 q24, oficial A; item IV com justificativa imprecisa) | 80 / 13 |
 | Q08.2 | 43 | 4 | 92 | 3/16/61 | — | 36 / 6 (P1d1c718d sem acerto direto em 3 tentativas: leigo-limite; aceitou a passagem da razão de exponenciais para ln sem ver a álgebra) |
 | Q08.3 | 32 | 3 | 91 | 1/18/55 | — | 29 / 3 |
