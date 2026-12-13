@@ -12006,5 +12006,174 @@
    "chave": "O vértice de f é (1, 9); então g(1) = 3^(k − 2) = 9 dá k − 2 = 2 e k = 4.",
    "cuidado": "Em x = 1 o expoente é k − 2, não k; ignorar o −2x e resolver 3^k = 9 dá k = 2."
   }
+ },
+ "865aa9f8": {
+  "antes": {
+   "texto": "Crescer 10 % por ano sempre sobre o total do ano anterior é multiplicar por 1,1 a cada ano. Depois de n anos o número foi multiplicado por 1,1 n vezes seguidas, isto é, por (1,1)^n. Para descobrir o n que faz esse fator chegar a 2, usa-se o logaritmo, que é a ferramenta para tirar a incógnita de cima do expoente. No fim ainda falta uma decisão: como ano é número inteiro, a resposta é o primeiro ano em que o número já passou do dobro.",
+   "formulas": [
+    "número depois de n anos = P × (1,1)^n",
+    "log (a^n) = n × log a",
+    "n = log 2 ÷ log 1,1"
+   ],
+   "simbolos": [
+    [
+     "log",
+     "logaritmo decimal, de base 10: log N é o expoente que falta em 10 elevado a quê dá N"
+    ],
+    [
+     "log 2 = 0,30",
+     "o valor que a questão fornece: 10 elevado a 0,30 dá aproximadamente 2"
+    ],
+    [
+     "(1,1)^n",
+     "1,1 multiplicado por ele mesmo n vezes"
+    ],
+    [
+     "P",
+     "o número de pessoas deslocadas em 2014, o ponto de partida"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Monte o fator de crescimento",
+    "conta": "depois de n anos: P × (1,1)^n",
+    "porque": "Aumentar 10 % é multiplicar por 1 + 0,10 = 1,1. Como o aumento de cada ano incide sobre o total do ano anterior, os fatores se multiplicam ano após ano.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva a condição de dobrar",
+    "conta": "P × (1,1)^n = 2P → (1,1)^n = 2",
+    "porque": "Dobrar é chegar a duas vezes o valor de 2014. Dividindo os dois lados por P, o número inicial desaparece: a resposta não depende de quantas pessoas eram.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Aplique logaritmo nos dois lados",
+    "conta": "log (1,1)^n = log 2 → n × log 1,1 = log 2",
+    "porque": "O n está no expoente, e o logaritmo é a ferramenta que o tira de lá. log N (base 10) é o expoente a que se eleva 10 para dar N; o log de uma potência é o expoente vezes o log da base: log (1,1)^n = n × log 1,1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule n com os valores dados",
+    "conta": "n = (log 2)/(log 1,1) = 0,30/0,04 = 30/4 = 7,5",
+    "porque": "O log 1,1 que multiplica o n passa dividindo, com os valores do \"Adote\". Multiplicar em cima e embaixo por 100 não muda a fração e tira as vírgulas: 0,30/0,04 = 30/4.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Transforme 7,5 anos em ano do calendário",
+    "conta": "(1,1)^7 ≈ 1,95 | (1,1)^8 ≈ 2,14",
+    "porque": "Como 7,5 está entre 7 e 8: com n = 7 o fator 1,95 ainda não chegou a 2; com n = 8, 2,14 já passou. O primeiro ano já dobrado é o de n = 8.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Some ao ano de partida",
+    "conta": "2014 + 8 = 2022",
+    "porque": "O n conta anos a partir de 2014, que é o ano de referência do enunciado.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — no ano de 2022",
+  "checagem": "Confira sem logaritmo, multiplicando por 1,1 e acompanhando: 1,00; 1,10; 1,21; 1,33; 1,46; 1,61; 1,77; 1,95; 2,14. Foram 8 multiplicações para passar de 2, o que confirma 2014 + 8. Vale também a conferência grosseira da regra do 70: 70 ÷ 10 = 7 anos para dobrar, ou seja, a resposta tem de ficar logo depois de 2021.",
+  "erradas": {
+   "A": "2018 é 2014 + 4, e em 4 anos o fator é só (1,1)^4 ≈ 1,46, aumento de 46 %. Nenhuma conta com os dados dá 4; o engano mais perto é achar que 10 % composto dobra depressa, mas são precisos 0,30/0,04 = 7,5 anos.",
+   "B": "2020 é 2014 + 6. Sai de testar potências e aceitar (1,1)^6 ≈ 1,77 como \"quase 2\". 1,77 é aumento de 77 %, não de 100 %.",
+   "D": "2024 é 2014 + 10, a conta 100 %/10 % = 10 anos. Isso trata o aumento como 10 % sempre do valor de 2014 (juros simples). No crescimento composto o aumento de cada ano é maior que o do anterior, e o dobro chega em 7,5 anos.",
+   "E": "2026 é 2014 + 12, e em 12 anos o fator já é (1,1)^12 ≈ 3,14: o número mais que triplicou. Nenhuma conta com os dados dá 12; o engano mais perto é o dos juros simples (10 anos), que também passa do ponto."
+  },
+  "armadilha": "Contar 10 % sempre sobre o valor de 2014, como juros simples, dá 100 %/10 % = 10 anos, 2024, a alternativa D. O aumento é composto, cada ano sobre o total do ano anterior, e o dobro chega antes: 2014 + 8 = 2022.",
+  "essencial": {
+   "pede": "Achar o ano em que o número de deslocados dobra em relação a 2014, com 10 % ao ano.",
+   "chave": "Resolver 1,1^n = 2 por logaritmo: n = 0,30 ÷ 0,04 = 7,5, e o primeiro ano já dobrado é o de n = 8.",
+   "cuidado": "Com n = 7,5 o número só está dobrado no ano seguinte ao 7; arredondar para 7 deixa o fator em 1,95."
+  }
+ },
+ "P19be5ec": {
+  "antes": {
+   "texto": "A função M(t) = 200 × (1,1)ᵗ conta usuários em milhares, então “ultrapassar 300 mil” quer dizer M(t) maior que 300. Multiplicar por 1,1 toda semana é o mesmo que crescer 10 % por semana. Quando a incógnita está no expoente, a ferramenta é o logaritmo: ele desce o expoente e transforma potência em multiplicação. O “Note e adote” dá os logaritmos de 3, de 5 e de 11 — e os dois que a conta pede, log 2 e log 1,1, saem desses.",
+   "formulas": [
+    "logaritmo de uma potência: log (a elevado a t) = t × log a",
+    "log (a ÷ b) = log a − log b",
+    "log 10 = 1"
+   ],
+   "simbolos": [
+    [
+     "M(t)",
+     "o número de usuários, em milhares, t semanas depois do lançamento"
+    ],
+    [
+     "t",
+     "o tempo em semanas contado desde o lançamento"
+    ],
+    [
+     "(1,1)ᵗ",
+     "o 1,1 multiplicado por ele mesmo t vezes; cada semana multiplica o total por 1,1, ou seja, acrescenta 10 %"
+    ],
+    [
+     "log (logaritmo decimal)",
+     "log x é o expoente que o 10 precisa ter para dar x: log 100 = 2 porque 10² = 100, e log 10 = 1 porque 10 elevado a 1 é 10"
+    ]
+   ]
+  },
+  "pista": "Escreva primeiro a desigualdade que traduz “ultrapassa 300 mil” e isole a potência sozinha de um lado. Depois aplique log nos dois lados para descer o t do expoente. Antes de dividir, olhe de novo o “Note e adote”: ele não dá log 2 nem log 1,1, então esses dois vão ter de ser montados a partir de log 5 e de log 11, usando log 10 = 1.",
+  "passos": [
+   {
+    "faz": "Escreva a desigualdade do problema",
+    "conta": "200 × (1,1)ᵗ > 300",
+    "porque": "M(t) já está em milhares, então 300 mil usuários corresponde ao número 300. “Ultrapassa” é maior que, por isso o sinal > e não o sinal de igual.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole a potência dividindo os dois lados por 200",
+    "conta": "(1,1)^t > 300/200 = 1,5 = 3/2",
+    "porque": "Dividir os dois lados por um número positivo não muda o sentido da desigualdade. Deixar 3/2 em vez de 1,5 prepara o passo seguinte, porque os dados fornecem log 3.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Aplique logaritmo nos dois lados e desça o expoente",
+    "conta": "t × log 1,1 > log 3 − log 2",
+    "porque": "log x (base 10) é o expoente a que se eleva 10 para dar x; por isso log 10 = 1. O log de uma potência vira o expoente vezes o log da base, e o log de uma divisão vira subtração. Número maior tem log maior, então o sinal > se mantém.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte o log 2 a partir do log 5",
+    "conta": "log 2 = log (10/5) = log 10 − log 5 = 1 − 0,6990 = 0,3010",
+    "porque": "O 2 é o mesmo que 10 dividido por 5, e o logaritmo de uma divisão é a diferença dos logaritmos. É por isso que o enunciado dá log 5 em vez de log 2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte o log 1,1 a partir do log 11",
+    "conta": "log 1,1 = log (11/10) = log 11 − log 10 = 1,0414 − 1 = 0,0414",
+    "porque": "1,1 é 11 dividido por 10. Repare como o resultado é pequeno: é por isso que a base 1,1 cresce devagar e o t sai grande.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida para isolar o t",
+    "conta": "t > (0,4771 − 0,3010)/0,0414 = 0,1761/0,0414 ≈ 4,25",
+    "porque": "No lugar de log 3 entra o 0,4771 do \"Note e adote\"; log 2 e log 1,1 vêm dos passos 4 e 5. Como log 1,1 = 0,0414 é positivo, dividir por ele mantém o sinal >.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Traduza t > 4,25 para o intervalo pedido",
+    "conta": "4 < 4,25 < 6",
+    "porque": "A partir de aproximadamente 4,25 semanas o aplicativo passa de 300 mil usuários, e esse instante cai dentro do intervalo de 4 a 6 semanas. Os períodos das outras alternativas terminam todos antes de 4,25.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — entre 4 e 6 semanas (a marca de 300 mil é ultrapassada por volta de t ≈ 4,25 semanas).",
+  "checagem": "Confira sem logaritmo nenhum, multiplicando semana a semana por 1,1: 200 × 1,1 = 220 ; 220 × 1,1 = 242 ; 242 × 1,1 = 266,2 ; 266,2 × 1,1 = 292,82 ; 292,82 × 1,1 ≈ 322,1. Depois de 4 semanas ainda são 292,82 mil usuários (não passou de 300 mil) e depois de 5 semanas já são cerca de 322,1 mil (passou). A virada acontece entre a 4ª e a 5ª semana, dentro do intervalo de 4 a 6.",
+  "erradas": {
+   "A": "Quem usa log 1,1 = 1,0414, esquecendo de subtrair o log 10 = 1, faz 0,1761/1,0414 ≈ 0,17 e conclui que a marca cai antes da primeira semana. O número 1,0414 é o logaritmo de 11, não o de 1,1.",
+   "B": "Vem de ler M(t) = 200 × 1,1 × t, com multiplicação no lugar da potência: 220t > 300 dá t > 1,36, que cai entre 1 e 3 semanas. Crescer 10 % sobre o total de cada semana é diferente de somar uma parcela fixa por semana.",
+   "C": "2 e 4 sai do mesmo arredondamento da alternativa D: tomar 1,1^4 = 1,4641 como 1,5 e achar t = 4, a ponta do intervalo. Mas com 4 semanas são 292,82 mil usuários, ainda abaixo de 300 mil; pelos logs, t ≈ 4,25.",
+   "D": "Vem de testar potências de 1,1 e parar cedo demais: 1,1^3 = 1,331 e 1,1^4 = 1,4641. Quem arredonda 1,4641 para 1,5 conclui que o alvo foi atingido em pouco menos de 4 semanas. Mas 1,4641 é menor que 1,5, e só 1,1^5 ≈ 1,61 passa de 3/2."
+  },
+  "armadilha": "Usar 1,0414, que é o log 11, como se fosse log 1,1 dá t > 0,1761/1,0414 ≈ 0,17 e leva à alternativa A. O log 1,1 é log 11 − log 10 = 0,0414, e com ele t ≈ 4,25.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Dizer em que intervalo de semanas os usuários de M(t) = 200 × 1,1^t passam de 300 mil.",
+   "chave": "Resolver 1,1^t > 1,5 por logaritmo, com log 2 = 1 − log 5 e log 1,1 = log 11 − 1, o que dá t > 4,25.",
+   "cuidado": "O dado traz log 11, não log 1,1; usar 1,0414 como log 1,1 faz a marca cair antes da 1.ª semana."
+  }
  }
 }

@@ -134,37 +134,37 @@
     {
      "faz": "Ache a temperatura inicial",
      "conta": "T(0) = 30 + 150 × a^0 = 180",
-     "porque": "Qualquer base elevada a zero vale 1.",
+     "porque": "A temperatura inicial é a do instante em que o bolo sai do forno, t = 0. Aí o expoente é zero, e qualquer base elevada a zero vale 1: T(0) = 30 + 150 × 1 = 180.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a equação da metade",
-     "conta": "30 + 150 × a^(−0,05t) = 90 → a^(−0,05t) = 60/150 = 2/5",
-     "porque": "Metade de 180 é 90.",
+     "conta": "30 + 150 × a^(−0,05t) = 90 → 150 × a^(−0,05t) = 60 → a^(−0,05t) = 60/150 = 2/5",
+     "porque": "A metade de 180 é 180/2 = 90. O 30 que soma passa subtraindo (90 − 30 = 60) e o 150 que multiplica passa dividindo; 60/150 simplifica para 2/5.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o logaritmo",
-     "conta": "−0,05t = log de (2/5) na base a = 0,7 − 1,6 = −0,9",
-     "porque": "Log do quociente: log de 2 menos log de 5.",
+     "conta": "−0,05t = logₐ (2/5) = logₐ 2 − logₐ 5 = 0,7 − 1,6 = −0,9",
+     "porque": "logₐ N é o expoente a que se eleva a para dar N. Como a^(−0,05t) = 2/5, o expoente −0,05t é logₐ (2/5). O log de uma divisão é a diferença dos logs, com os valores dados logₐ 2 = 0,7 e logₐ 5 = 1,6.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole t",
-     "conta": "t = 0,9/0,05 = 18 → alternativa D",
-     "porque": "Os sinais de menos se cancelam.",
+     "conta": "t = (−0,9)/(−0,05) = 18",
+     "porque": "O −0,05 que multiplica o t passa dividindo; menos dividido por menos dá mais: 18 minutos, a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 18 minutos",
    "checagem": "De volta: em t = 18 o expoente é −0,9, e a^(−0,9) = a^(0,7 − 1,6) = 2/5. Então T = 30 + 150 × 2/5 = 30 + 60 = 90, metade de 180.",
    "erradas": {
-    "A": "10 minutos não confere: o expoente seria −0,5, e é preciso −0,9 para a potência valer 2/5.",
-    "B": "12 minutos não confere: o expoente seria −0,6, e é preciso −0,9.",
-    "C": "16 minutos não confere: o expoente seria −0,8, e é preciso −0,9.",
-    "E": "22 minutos não confere: o expoente seria −1,1, e é preciso −0,9."
+    "A": "10 minutos não confere: com t = 10 o expoente é −0,05 × 10 = −0,5, e para a potência valer 2/5 é preciso −0,9. O engano mais perto, esquecer o 30 ao tomar a metade, dá 14 minutos, não 10.",
+    "B": "12 minutos não confere: com t = 12 o expoente é −0,05 × 12 = −0,6, e é preciso −0,9. O engano mais perto, esquecer o 30 ao tomar a metade, dá a^(−0,05t) = 1/2 e t = 14, não 12.",
+    "C": "16 minutos não confere: com t = 16 o expoente é −0,05 × 16 = −0,8, e é preciso −0,9. O engano mais perto, esquecer o 30 ao tomar a metade, dá t = 0,7/0,05 = 14, não 16.",
+    "E": "22 minutos não confere: com t = 22 o expoente é −0,05 × 22 = −1,1, e é preciso −0,9; aos 22 minutos o bolo já está abaixo de 90 graus. O engano mais perto, esquecer o 30, dá 14, longe de 22."
    },
-   "armadilha": "Dividir por 2 só a parte exponencial: a metade é da temperatura toda, 180.",
+   "armadilha": "Tomar a metade só da parte 150 × a^(−0,05t), esquecendo o 30, dá a^(−0,05t) = 1/2 e t = 0,7/0,05 = 14 minutos, valor que nem está nas alternativas. A metade é da temperatura toda, 180/2 = 90: daí a^(−0,05t) = 2/5 e t = 18 minutos, a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo para o bolo chegar à metade da temperatura inicial.",
@@ -180,12 +180,8 @@
   ],
   "quadro": [
    {
-    "linha": "T(0) = 30 + 150 × a⁰",
-    "nota": "t = 0"
-   },
-   {
-    "linha": "T(0) = 180",
-    "nota": "a⁰ = 1"
+    "linha": "T(0) = 30 + 150 × a^0 = 180",
+    "nota": "t = 0 e a^0 = 1"
    },
    {
     "linha": "30 + 150 × a^(−0,05t) = 90",
@@ -196,28 +192,16 @@
     "nota": "subtrai 30"
    },
    {
-    "linha": "a^(−0,05t) = 60/150",
+    "linha": "a^(−0,05t) = 60/150 = 2/5",
     "nota": "divide por 150"
    },
    {
-    "linha": "a^(−0,05t) = 2/5",
-    "nota": "simplifica"
+    "linha": "−0,05t = logₐ (2/5) = logₐ 2 − logₐ 5 = 0,7 − 1,6 = −0,9",
+    "nota": "log da divisão"
    },
    {
-    "linha": "−0,05t = 0,7 − 1,6",
-    "nota": "log do quociente"
-   },
-   {
-    "linha": "−0,05t = −0,9",
-    "nota": "subtrai"
-   },
-   {
-    "linha": "t = 0,9/0,05",
-    "nota": "isola t"
-   },
-   {
-    "linha": "t = 18 min",
-    "nota": "divide"
+    "linha": "t = (−0,9)/(−0,05) = 18",
+    "nota": "o −0,05 vai dividindo"
    }
   ],
   "visual": null,
@@ -230,7 +214,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdd448202": {
   "n": "3",

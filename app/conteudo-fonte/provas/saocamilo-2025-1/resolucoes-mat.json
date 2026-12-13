@@ -248,43 +248,42 @@
     {
      "faz": "Identifique as bases e a altura",
      "conta": "bases: f(1) e f(2) | altura: 2 − 1 = 1",
-     "porque": "O trapézio é retângulo: os lados paralelos são verticais, em x = 1 e x = 2, e a distância entre eles é 1.",
+     "porque": "O trapézio é retângulo: os lados paralelos são verticais, em x = 1 e x = 2, e medem f(1) e f(2), as alturas do gráfico (troque x por 1 e por 2 em 4^(2x − k)). A distância entre eles é 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Ligue f(2) a f(1)",
-     "conta": "f(1) = 4^(2 − k) | f(2) = 4^(4 − k) = 4² · 4^(2 − k) = 16 · f(1)",
-     "porque": "Os dois expoentes diferem de 2, e 4² = 16. Chamando f(1) de u, as bases são u e 16u.",
+     "conta": "f(1) = 4^(2 − k) | f(2) = 4^(4 − k) = 4² × 4^(2 − k) = 16 × f(1)",
+     "porque": "Em x = 1 o expoente é 2 × 1 − k = 2 − k; em x = 2 é 4 − k = 2 + (2 − k). Potências de mesma base multiplicadas somam expoentes, a^(m + n) = a^m × a^n, então 4^(4 − k) = 4² × 4^(2 − k), e 4² = 16. Chamando f(1) de u, as bases são u e 16u.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a área",
      "conta": "(u + 16u)/2 × 1 = 17/8 → 17u/2 = 17/8 → u = 1/4",
-     "porque": "A área dada é 17/8; o 17 aparece dos dois lados e some.",
+     "porque": "Área do trapézio = (base maior + base menor)/2 × altura, com bases u e 16u e altura 1; a área dada é 17/8. O 17 aparece dos dois lados e se cancela: u/2 = 1/8, u = 2/8 = 1/4.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva a exponencial",
      "conta": "4^(2 − k) = 1/4 = 4^(−1) → 2 − k = −1 → k = 3",
-     "porque": "Com a mesma base 4 dos dois lados, os expoentes são iguais.",
+     "porque": "Potência de expoente negativo é o inverso: a^(−n) = 1/a^n, então 1/4 = 4^(−1). Com a mesma base 4, os expoentes são iguais: 2 − k = −1, e o k passa para a direita: k = 2 + 1 = 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue ao gabarito",
-     "conta": "k = 3 → alternativa D",
-     "porque": "A questão pede o valor de k.",
+     "porque": "A questão pede o valor de k: k = 3, a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — k = 3",
    "checagem": "Substitua k = 3: f(1) = 4^(−1) = 1/4 e f(2) = 4^1 = 4; área = (1/4 + 4)/2 = (17/4)/2 = 17/8, o valor dado.",
    "erradas": {
-    "A": "−3 é o valor certo com o sinal trocado; com k = −3, f(1) = 4^5 = 1 024 e a área seria 8 704.",
-    "B": "Quem marca B escreve 1/4 como 2^(−2), mas usa esse −2 como expoente da base 4: 2 − k = −2, logo k = 4. O certo é 1/4 = 4^(−1), então 2 − k = −1 e k = 3.",
-    "C": "Quem marca C chega a 4^(2 − k) = 1/4 e usa o 4 do denominador como expoente: 2 − k = 4, logo k = −2. Mas 1/4 = 4^(−1), então 2 − k = −1 e k = 3.",
-    "E": "2 não confere: f(1) = 4^0 = 1, f(2) = 16 e a área seria (1 + 16)/2 = 17/2."
+    "A": "−3 sai de errar o sinal ao isolar o k em 2 − k = −1: quem passa o 2 e esquece que o k está com menos escreve k = −1 − 2 = −3. Com k = −3, f(1) = 4^5 = 1 024 e a área seria 8 704.",
+    "B": "4 sai de escrever 1/4 como 2^(−2), mas usar esse −2 como expoente da base 4: 2 − k = −2, logo k = 4. O certo é 1/4 = 4^(−1), então 2 − k = −1 e k = 3.",
+    "C": "−2 sai de chegar a 4^(2 − k) = 1/4 e usar o 4 do denominador como expoente: 2 − k = 4, logo k = −2. Mas 1/4 = 4^(−1), então 2 − k = −1 e k = 3.",
+    "E": "2 não confere: com k = 2, f(1) = 4^0 = 1 e f(2) = 16, e a área seria (1 + 16)/2 × 1 = 17/2, quatro vezes os 17/8 dados. O engano mais perto é tomar f(1) = 1 (expoente zero), mas a conta da área pede f(1) = 1/4."
    },
-   "armadilha": "Ver f(2) e f(1) como dois números soltos, em vez de perceber que f(2) = 16 · f(1), e se perder na equação com duas potências.",
+   "armadilha": "De 2 − k = −1, quem erra o sinal ao isolar o k (esquecendo que ele está com menos) chega a k = −3, a alternativa A. O certo é k = 2 + 1 = 3.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de k para a área do trapézio ser 17/8.",
@@ -301,23 +300,35 @@
   "quadro": [
    {
     "linha": "bases: f(1) e f(2) | altura: 2 − 1 = 1",
-    "nota": "Identifique as bases e a altura"
+    "nota": "lados verticais em x = 1 e x = 2"
    },
    {
-    "linha": "f(1) = 4^(2 − k) | f(2) = 4^(4 − k) = 4² · 4^(2 − k) = 16 · f(1)",
-    "nota": "Ligue f(2) a f(1)"
+    "linha": "f(1) = 4^(2 − k) | f(2) = 4^(4 − k) = 4² × 4^(2 − k) = 16 × f(1)",
+    "nota": "4² = 16"
    },
    {
-    "linha": "(u + 16u)/2 × 1 = 17/8 → 17u/2 = 17/8 → u = 1/4",
-    "nota": "Monte a área"
+    "linha": "(u + 16u)/2 × 1 = 17/8",
+    "nota": "área do trapézio, u = f(1)"
    },
    {
-    "linha": "4^(2 − k) = 1/4 = 4^(−1) → 2 − k = −1 → k = 3",
-    "nota": "Resolva a exponencial"
+    "linha": "17u/2 = 17/8",
+    "nota": "soma as bases"
+   },
+   {
+    "linha": "u = 1/4",
+    "nota": "cancela o 17"
+   },
+   {
+    "linha": "4^(2 − k) = 1/4 = 4^(−1)",
+    "nota": "1/4 = 4^(−1)"
+   },
+   {
+    "linha": "2 − k = −1",
+    "nota": "bases iguais"
    },
    {
     "linha": "k = 3",
-    "nota": "Ligue ao gabarito"
+    "nota": "o k passa para a direita"
    }
   ],
   "visual": null,
@@ -330,7 +341,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0026"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2403686d": {
   "n": "39",

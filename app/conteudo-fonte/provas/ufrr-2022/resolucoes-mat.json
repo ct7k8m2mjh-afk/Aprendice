@@ -318,38 +318,38 @@
    "passos": [
     {
      "faz": "Substitua os dados",
-     "conta": "16 = 2 · e^(0,25(t − 1))",
-     "porque": "I(t) = 16, I₁ = 2 e r = 0,25.",
+     "conta": "2 × e^(0,25(t − 1)) = 16",
+     "porque": "O pedido é o dia t em que I(t) = 16. Do enunciado: I₁ = 2 (infectados no 1.º dia) e r = 0,25.",
      "tipo": "localizar"
     },
     {
      "faz": "Isole a potência de e",
-     "conta": "2 · e^(0,25(t − 1)) = 16 → e^(0,25(t − 1)) = 16/2 = 8",
+     "conta": "e^(0,25(t − 1)) = 16/2 = 8",
      "porque": "O 2 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o logaritmo natural",
      "conta": "0,25(t − 1) = ln 8 = 2,25 → t − 1 = 2,25/0,25 = 9",
-     "porque": "e^a = 8 quer dizer a = ln 8; o 0,25 que multiplica passa dividindo.",
+     "porque": "ln é o logaritmo na base e, o log_e do enunciado: ln 8 é o expoente a que se eleva e para dar 8. Se e elevado a 0,25(t − 1) dá 8, esse expoente é ln 8 = 2,25. Depois, o 0,25 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o dia",
-     "conta": "t − 1 = 9 → t = 9 + 1 = 10 → 10.º dia",
-     "porque": "O 1 atravessa o igual trocando de sinal.",
+     "conta": "t = 9 + 1 = 10",
+     "porque": "O 1 atravessa o igual trocando de sinal: 10.º dia, a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 10.º dia de infecção",
    "checagem": "Por dobras: e^(0,25(t − 1)) = 8 = 2³. Se ln 8 = 2,25, então ln 2 = 0,75 e o número dobra a cada 0,75/0,25 = 3 dias. De 2 para 16 são 3 dobras: 9 dias depois do dia 1, ou seja, dia 10.",
    "erradas": {
-    "A": "7.º dia não confere: com ln 8 = 2,25, o número dobra a cada 3 dias; do dia 1 ao 7 são 6 dias, 2 dobras: 2 → 8 infectados, não 16.",
-    "B": "8.º dia não confere: do dia 1 ao 8 são 7 dias, pouco mais de 2 dobras (7/3): cerca de 10 infectados, ainda menos que 16.",
+    "A": "7.º dia sai de contar só duas das três dobras de 2 até 16 (2 → 4 → 8 → 16). Cada dobra leva 3 dias (2,25/3 = 0,75 no expoente, e 0,75/0,25 = 3): duas dobras são 6 dias, dia 1 + 6 = 7, com só 8 infectados.",
+    "B": "8.º dia sai de errar o sinal ao passar o 1: de t − 1 = 9, quem escreve t = 9 − 1 chega a 8. O 1 que subtrai passa somando: t = 9 + 1 = 10. No 8.º dia ainda são cerca de 10 infectados.",
     "C": "9.º dia sai de usar t em vez de t − 1: 0,25t = 2,25 → t = 9.",
-    "E": "11.º dia não confere: do dia 1 ao 11 são 10 dias, mais de 3 dobras (10/3): cerca de 20 infectados, já acima de 16."
+    "E": "11.º dia não confere: aí já passaram 10 dias, e 0,25 × 10 = 2,5 é maior que ln 8 = 2,25, então já há mais de 16 infectados (cerca de 20). O engano mais perto é somar o 1 de novo depois de achar t = 10."
    },
-   "armadilha": "Esquecer o '− 1' do expoente (o 1.º dia é t = 1) e responder 9.",
+   "armadilha": "Esquecer o − 1 do expoente (o 1.º dia é t = 1) dá 0,25t = 2,25 e t = 9, a alternativa C. Com o − 1, t − 1 = 9 e o dia é o 10.º.",
    "alerta": "",
    "essencial": {
     "pede": "O dia em que havia 16 infectados.",
@@ -365,36 +365,24 @@
   ],
   "quadro": [
    {
-    "linha": "2 · e^(0,25(t − 1)) = 16",
+    "linha": "2 × e^(0,25(t − 1)) = 16",
     "nota": "modelo com os dados"
    },
    {
-    "linha": "e^(0,25(t − 1)) = 16/2",
+    "linha": "e^(0,25(t − 1)) = 16/2 = 8",
     "nota": "o 2 vai dividindo"
    },
    {
-    "linha": "e^(0,25(t − 1)) = 8",
-    "nota": "divide"
+    "linha": "0,25(t − 1) = ln 8 = 2,25",
+    "nota": "ln 8 = 2,25 (dado)"
    },
    {
-    "linha": "0,25(t − 1) = 2,25",
-    "nota": "ln 8 = 2,25"
-   },
-   {
-    "linha": "t − 1 = 2,25/0,25",
+    "linha": "t − 1 = 2,25/0,25 = 9",
     "nota": "o 0,25 vai dividindo"
    },
    {
-    "linha": "t − 1 = 9",
-    "nota": "divide"
-   },
-   {
-    "linha": "t = 9 + 1",
-    "nota": "o 1 troca de lado e de sinal"
-   },
-   {
-    "linha": "t = 10",
-    "nota": "10.º dia"
+    "linha": "t = 9 + 1 = 10",
+    "nota": "o 1 troca de lado e de sinal; 10.º dia"
    }
   ],
   "visual": null,
@@ -407,7 +395,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf56cf876": {
   "n": "17",
