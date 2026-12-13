@@ -21,13 +21,24 @@ export interface ResumoErros {
   superadas: number;
   /** a questão que volta hoje há mais tempo (por onde a revisão começa); null se nada volta hoje */
   primeira: string | null;
-  /** os erros do próprio aluno que estão na revisão, para o bloco mostrar: primeiro os que voltam hoje (o que venceu há
-   *  mais tempo primeiro), depois os próximos a voltar. `letra` = a letra marcada no último erro (null: em branco no
-   *  simulado); `ts` = quando errou; `vence` = quando volta. Só questões que o aluno respondeu (as que entram no lugar de retiradas ficam fora). */
+  /** as questões do próprio aluno que estão na revisão, para o bloco mostrar: primeiro as que voltam hoje (a que venceu
+   *  há mais tempo primeiro), depois as próximas a voltar. Uma por questão da fila do banco (as que entram no lugar de
+   *  retiradas ficam fora: o aluno ainda não as respondeu). */
   erros: ErroAluno[];
 }
 
-export interface ErroAluno { id: string; letra: Letra | null; ts: number; hoje: boolean; vence: number }
+export interface ErroAluno {
+  id: string;
+  /** a letra marcada no último erro; null: deixada em branco no simulado; undefined: não há letra a mostrar (a questão
+   *  está na revisão por um acerto com dica, ou a letra marcada é a certa pelo gabarito de hoje, porque o gabarito mudou) */
+  letra: Letra | null | undefined;
+  /** está na revisão só por ter acertado com a dica (nunca errou desde então) */
+  dica: boolean;
+  /** quando errou (ou acertou com a dica) */
+  ts: number;
+  hoje: boolean;
+  vence: number;
+}
 
 export function resumoErros(mc: MateriaRevisao, s: EstadoMateria, agora = Date.now(), ag: Agenda = SEM_AGENDA): ResumoErros {
   const hoje0 = iniDia(agora);
@@ -42,7 +53,10 @@ export function resumoErros(mc: MateriaRevisao, s: EstadoMateria, agora = Date.n
     emRevisao++;
     porSub.set(q.sub, (porSub.get(q.sub) || 0) + 1);
     const tent = s.q[q.id]!.tent;
-    for (let k = tent.length - 1; k >= 0; k--) if (!tent[k].ok) { erros.push({ id: q.id, letra: tent[k].letra, ts: tent[k].ts, hoje: m.vence <= agora, vence: m.vence }); break; }
+    const errada = [...tent].reverse().find((x) => !x.ok);
+    // a letra marcada só aparece se ainda for errada pelo gabarito de hoje (o oficial pode ter substituído o do Aprendice)
+    const letra = errada ? (errada.letra !== null && errada.letra === q.gab ? undefined : errada.letra) : undefined;
+    erros.push({ id: q.id, letra, dica: !errada, ts: (errada ?? tent[tent.length - 1]).ts, hoje: m.vence <= agora, vence: m.vence });
     if (m.vence <= agora) continue; // as de hoje vêm de questoesVencidas (conta também as que entram no lugar de retiradas)
     const dia = dias.find((x) => x.d === iniDia(m.vence));
     if (dia) dia.n++;

@@ -5,7 +5,7 @@ import type { MateriaRevisao } from '../dados/conteudo';
 import type { EstadoMateria } from '../estado/tipos';
 
 const AGORA = new Date(2026, 11, 13, 10, 0, 0).getTime();
-const q = (id: string, sub: string) => ({ id, sub, dif: 3, degrau: 1 }) as MateriaRevisao['banco'][number];
+const q = (id: string, sub: string) => ({ id, sub, dif: 3, degrau: 1, gab: 'E' }) as MateriaRevisao['banco'][number];
 const banco = [q('a', 'S1'), q('b', 'S1'), q('c', 'S2'), q('d', 'S2'), q('e', 'S3'), q('f', 'S3')];
 const mc = { id: 'por', banco, porSub: new Map(), retiradas: [] } as unknown as MateriaRevisao;
 const t = (diasAtras: number, ok: boolean) => ({ letra: 'A' as const, ok, ts: AGORA - diasAtras * DIA, seg: 30 });
@@ -55,7 +55,7 @@ describe('resumo dos erros da matéria (botão Revise seus erros)', () => {
       e: { tent: [errou(1, null)] }, // em branco no simulado; venceu hoje
       f: { tent: [t(2, true)] }, // acertou: fora
     }), AGORA);
-    expect(r.erros.map(({ vence: _, ...x }) => x)).toEqual([
+    expect(r.erros.map(({ vence: _v, dica: _d, ...x }) => x)).toEqual([
       { id: 'c', letra: 'D', ts: AGORA - 3 * DIA, hoje: true },
       { id: 'e', letra: null, ts: AGORA - DIA, hoje: true },
       { id: 'a', letra: 'B', ts: AGORA, hoje: false },
@@ -65,5 +65,14 @@ describe('resumo dos erros da matéria (botão Revise seus erros)', () => {
   it('a letra é a do último erro, mesmo com acerto depois', () => {
     const r = resumoErros(mc, estado({ a: { tent: [{ letra: 'C', ok: false, ts: AGORA - 2 * DIA, seg: 9 }, t(1, true)] } }), AGORA);
     expect(r.erros).toMatchObject([{ id: 'a', letra: 'C', ts: AGORA - 2 * DIA, hoje: false }]);
+  });
+  it('acerto com dica entra na lista sem letra marcada (nunca a letra da tentativa, que é a certa)', () => {
+    const r = resumoErros(mc, estado({ a: { tent: [{ letra: 'E', ok: true, dica: 1, ts: AGORA - DIA, seg: 20 }] } }), AGORA);
+    expect(r.emRevisao).toBe(1);
+    expect(r.erros).toMatchObject([{ id: 'a', letra: undefined, dica: true }]);
+  });
+  it('letra que virou a certa (gabarito trocado depois) não aparece como erro', () => {
+    const r = resumoErros(mc, estado({ a: { tent: [{ letra: 'E', ok: false, ts: AGORA - DIA, seg: 20 }] } }), AGORA);
+    expect(r.erros).toMatchObject([{ id: 'a', letra: undefined, dica: false }]);
   });
 });
