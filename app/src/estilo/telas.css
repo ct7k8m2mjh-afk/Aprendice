@@ -853,7 +853,7 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 .grande-item { display: flex; align-items: stretch; gap: 24px; padding: 26px 28px; min-height: 272px; border-radius: var(--r-dest); background: var(--folha);
   border: 1px solid var(--cartao-borda); box-shadow: var(--sombra-cartao); color: var(--tinta); text-decoration: none; transition: transform .2s var(--curva), border-color .2s var(--curva); }
 .grande-txt { flex: 1 0 212px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-.grande-tit { font: 700 clamp(25px, 2.1vw, 32px)/1.15 var(--titulo); letter-spacing: -0.4px; white-space: nowrap; }
+.grande-tit { font: 800 32px/1.15 var(--titulo); letter-spacing: -0.022em; word-spacing: .04em; white-space: nowrap; } /* título de tela, como o do Treino geral */
 .grande-p { margin-top: 8px; font-size: 17px; line-height: 1.55; color: var(--lapis); }
 .grande-pe { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 12px; }
 .grande-seta { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: var(--ink); transition: transform .4s var(--curva); }
@@ -865,7 +865,7 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 .grande-des { width: 72px; height: 72px; }
 .grande-des > rect, .grande-des > g { stroke: var(--t-texto); } /* traço legível também no escuro */
 /* Revise seus erros, na coluna estreita: título e frase em cima; embaixo a seta com a contagem e o desenho no canto */
-.grande-item.so-desenho { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; grid-template-areas: "tit tit tit" "p p p" "seta num palco"; column-gap: 12px; row-gap: 0; align-items: end; }
+.grande-item.so-desenho { padding-inline: 22px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; grid-template-areas: "tit tit tit" "p p p" "seta num palco"; column-gap: 12px; row-gap: 0; align-items: end; }
 .so-desenho .grande-txt, .so-desenho .grande-pe { display: contents; }
 .so-desenho .grande-tit { grid-area: tit; align-self: start; }
 .so-desenho .grande-p { grid-area: p; align-self: start; }
@@ -875,7 +875,7 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 /* o baralho de prévias, centrado no palco: o cartão da frente sai para a esquerda e os de trás avançam um lugar */
 .fp-palco { flex: 0 1 420px; min-width: 0; min-height: 220px; --fw: min(320px, calc(100% - 72px)); }
 .fp-cartao { position: absolute; top: 20px; left: calc((100% - var(--fw) - 40px) / 2 + 2px); width: var(--fw); height: 164px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
-  border-radius: 12px; background: var(--folha); border: 1px solid var(--borda2); box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--tinta) 35%, transparent);
+  border-radius: 12px; background: var(--folha); border: 1px solid var(--borda2); box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .3);
   transform-origin: 50% 100%; will-change: transform, opacity; animation: fp-passa 20s cubic-bezier(.4, 0, .2, 1) infinite; animation-delay: calc(var(--i) * 5s - 20s); }
 .fp-cartao:nth-child(1) { z-index: 4; }
 .fp-cartao:nth-child(2) { z-index: 3; transform: translate(14px, 6px) rotate(2deg); }
@@ -884,6 +884,7 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 @keyframes fp-passa {
   0%, 21% { transform: translate(0, 0) rotate(0deg); opacity: 1; z-index: 4; }
   21.01% { transform: translate(0, 0) rotate(0deg); opacity: 1; z-index: 5; }
+  23% { opacity: 1; }
   25% { transform: translate(-112%, 4px) rotate(-5deg); opacity: 0; z-index: 5; }
   25.01%, 46% { transform: translate(28px, 12px) rotate(4deg); opacity: 0; z-index: 1; }
   50%, 71% { transform: translate(28px, 12px) rotate(4deg); opacity: 1; z-index: 2; }
@@ -898,27 +899,29 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 @media (prefers-reduced-motion: reduce) { .fp-cartao, .fp-cartao > * { animation: none !important; } }
 .fp-tema { display: flex; align-items: center; gap: 8px; font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fp-tema .ponto-sub { flex: none; }
+.fp-tema > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .fp-frente { flex: 1; min-height: 0; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .fp-resp { display: flex; align-items: center; gap: 7px; min-height: 28px; padding: 0 10px; border-radius: 8px; background: var(--folha2); border: 1px solid var(--linha); font-size: var(--fs-info); color: var(--fraco); }
 .fp-resp .ic { color: var(--t); flex: none; }
-@media (max-width: 1439px) { .fp-frente { font-size: 15px; } .grande-item:not(.so-desenho) .grande-txt { flex-basis: 196px; } }
-/* uma coluna (como o bloco de cima): Flashcards em faixa inteira; Revise seus erros numa faixa baixa, sem miolo vazio */
-@media (max-width: 1250px) {
+@media (max-width: 1439px) { .grande-tit { font-size: 25px; } .fp-frente { font-size: 15px; } .grande-item:not(.so-desenho) .grande-txt { flex-basis: 196px; } }
+/* uma coluna (como o bloco de cima): Flashcards em faixa inteira; Revise seus erros numa faixa baixa, sem miolo vazio,
+   com o texto à esquerda e o desenho à direita, como no botão de cima */
+@media (max-width: 1100px) {
   .mat-grandes { grid-template-columns: minmax(0, 1fr); }
-  .grande-item.so-desenho { min-height: 0; padding-block: 20px; grid-template-rows: auto; grid-template-areas: "palco tit seta" "palco p seta" "palco num seta"; column-gap: 20px; align-items: center; }
+  .grande-item.so-desenho { min-height: 0; padding: 20px 28px; grid-template-rows: auto; grid-template-areas: "tit tit palco" "p p palco" "seta num palco"; column-gap: 12px; align-items: center; }
   .so-desenho .grande-tit, .so-desenho .grande-p { align-self: auto; }
   .so-desenho .grande-p { margin-top: 2px; }
-  .so-desenho .grande-num { height: auto; margin-top: 6px; }
-  .so-desenho .grande-palco { width: 96px; height: 96px; }
+  .so-desenho .grande-seta, .so-desenho .grande-num { margin-top: 12px; }
+  .so-desenho .grande-palco { width: 120px; height: 120px; }
 }
-@media (max-width: 899px) { .grande-item { padding-inline: 20px; } }
+@media (max-width: 899px) { .grande-item, .grande-item.so-desenho { padding-inline: 20px; } }
 /* celular: compacto (regra "celular poupa rolagem"); a frase sai, a seta sobe para a linha do título */
 @media (max-width: 760px) {
   .mat-grandes { gap: 12px; }
   .grande-item { padding: 16px 20px; min-height: 0; }
   .grande-item:not(.so-desenho) { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tit seta" "num seta" "palco palco"; column-gap: 12px; row-gap: 2px; align-items: center; }
   .grande-txt, .grande-pe { display: contents; }
-  .grande-tit { grid-area: tit; font-size: var(--fs-secao); line-height: 1.2; letter-spacing: -0.005em; }
+  .grande-tit { grid-area: tit; font-size: var(--fs-secao); font-weight: 700; line-height: 1.2; letter-spacing: -0.005em; word-spacing: normal; }
   .grande-p { display: none; }
   .grande-num { grid-area: num; font-size: var(--fs-info); font-weight: 400; color: var(--lapis); }
   .grande-seta { grid-area: seta; width: 40px; height: 40px; }
@@ -926,9 +929,11 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
   .fp-palco { grid-area: palco; margin-top: 12px; min-height: 158px; --fw: min(340px, calc(100% - 68px)); }
   .fp-cartao { top: 14px; height: 112px; padding: 12px 14px; gap: 6px; }
   .fp-resp { display: none; }
-  .grande-item.so-desenho { padding-block: 16px; grid-template-areas: "palco tit seta" "palco num seta"; column-gap: 14px; }
+  .grande-item.so-desenho { padding: 16px 20px; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "palco tit seta" "palco num seta"; column-gap: 14px; }
+  .so-desenho .grande-seta { margin-top: 0; }
   .so-desenho .grande-num { margin-top: 2px; }
   .so-desenho .grande-palco { width: 56px; height: 56px; border-radius: 12px; }
   .grande-des { width: 40px; height: 40px; }
 }
+@media (max-width: 350px) { .so-desenho .grande-tit { white-space: normal; } }
 @media (max-width: 380px) { .fp-palco { min-height: 178px; } .fp-cartao { height: 132px; } .fp-frente { -webkit-line-clamp: 4; } }

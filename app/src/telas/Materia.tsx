@@ -255,7 +255,7 @@ function PreviasFlash({ mc }: { mc: MateriaCarregada }) {
     <span className="grande-palco fp-palco" aria-hidden>
       {previas.map((x, i) => (
         <span className="fp-cartao" key={i} style={{ ['--i' as string]: i } as CSSProperties}>
-          <span className="fp-tema"><i className="ponto-sub" />{x.tema}</span>
+          <span className="fp-tema"><i className="ponto-sub" /><span>{x.tema}</span></span>
           <span className="fp-frente">{comFracoes(x.c.frente)}</span>
           <span className="fp-resp"><Icone nome="caneta" tam={14} />Sua resposta</span>
         </span>

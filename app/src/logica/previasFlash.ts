@@ -3,7 +3,7 @@ import type { Flashcard, Modulo } from '../dados/tipos';
 /** maior pergunta que cabe em três linhas no cartão pequeno do botão de Flashcards */
 export const MAX_PREVIA = 72;
 /** maior nome de tema que cabe numa linha do cartão pequeno */
-export const MAX_TEMA = 30;
+export const MAX_TEMA = 26;
 
 /** Os cartões que passam dentro do botão de Flashcards da matéria: 4 perguntas curtas e sem figura, uma por tema enquanto
  *  houver temas, trocando a cada dia. Com menos de 4 cartões curtos, eles se repetem; sem nenhum, a lista vem vazia. */
