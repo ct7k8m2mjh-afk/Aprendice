@@ -2,7 +2,7 @@
 
 Registro exato do texto (em inglês, a língua em que o gerador responde melhor) que produziu cada imagem final do mascote. Servem para gerar imagens novas do mesmo personagem: o bloco "CHARACTER" é a descrição fixa dele e deve ser repetido sem mudar; o que muda de uma imagem para outra é só a pose, o enquadramento e a expressão.
 
-Gerador: Figma AI (`generate_image`), modelo `gpt-image-2.5-sunburst`, só texto (sem imagem de referência). Data: 12/12/2026.
+Gerador: Figma AI (`generate_image`), modelo `gpt-image-2.5-sunburst`, só texto (sem imagem de referência). Data: 12/12/2026 (versão filhote) e 13/12/2026 (nova cara, no fim deste arquivo).
 
 ## Herói (corpo inteiro)
 
@@ -107,3 +107,75 @@ POSE, true to real chameleon behavior, REACHING UP: side three-quarter view faci
 
 CAMERA AND LIGHT: eye level, long lens; whole animal and pencil inside the frame with generous margin; soft large key light from upper left, gentle warm fill, subtle rim light; sharp focus. Plain flat light gray seamless background, no cast shadow, nothing else in the scene, no text, no logo.
 ```
+
+---
+
+# Nova cara (13/12/2026)
+
+Pedido do dono: rosto mais adulto, inteligente, simpático, alegre e extrovertido, com expressões mais fortes e olhar mais marcante, e **nada inventado no corpo** (um camaleão autêntico, sendo ele mesmo). O texto abaixo substitui o bloco "CHARACTER" da versão filhote. Três coisas mudam em relação a ele: a idade (jovem adulto), os olhos (raios naturais na pálpebra, íris com aro mais escuro) e as marcas (duas listras amarelo-lima, que são da espécie).
+
+## Retrato da nova cara (padrão do rosto novo)
+
+Imagem: `originais/adulto-retrato.png`
+
+```text
+Feature-animation quality 3D character render, close-up portrait of the head, neck and shoulders, filling the frame. A key pose from a top animated feature film: a pushed, clear, instantly readable expression with strong personality, on a completely authentic animal.
+
+CHARACTER (keep every detail exactly): an ORIGINAL mascot, not based on any existing film, game or brand character: a YOUNG ADULT veiled chameleon (Chamaeleo calyptratus), a true and authentic chameleon with nothing added to or changed on its body: no accessories, no clothes, no hat, no glasses, no invented body parts. Real chameleon anatomy and skin. Confident young adult, clearly not a baby: adult head proportion, well-defined medium-length snout with a firm clean jaw line, and the tall elegant pointed casque (helmet) of the species rising behind the eyes, entirely green and scaly up to its tip, with a central ridge and two side ridges traced by one delicate thin row of small pale yellow-green bead scales. A strong bony brow ridge above each eye acts like a very expressive eyebrow. Wide mouth line running back under the eye; lips edged by a tidy row of small pale yellow-green scales; two tiny nostrils. Small neat gular crest of short soft cone scales under the chin; dorsal crest of small pale cone scales behind the casque. Skin: crisp tidy fine mosaic of bead-like granular scales, larger plates on casque and jaw, matte satin.
+
+THE EYES, the most striking feature of the character, a gaze you remember: true chameleon turret eyes, large. Each turret is a cone-shaped dome of scaly eyelid skin, about 45 percent of the head height, and carries the natural pattern of the species: fine alternating lighter and deeper green stripes of tiny scales radiating from the eye window out to the base of the turret like sun rays, framing the eye and pulling attention to it. The round window at the apex is generous, half the turret diameter, edged by one thin line of darker green scales like natural eyeliner. Inside the window there is only the iris and the pupil: a luminous golden-amber iris with a darker burnt-orange outer ring and fine radial fibers, and a large round glossy black pupil with two crisp bright catchlights. The scaly green skin touches the iris directly: NO white, NO cream and NO pale ring around the iris, no visible eyeball, no cartoon eyes.
+
+NATURAL COLORS of an adult veiled chameleon, saturated and fresh: base bright leaf green; lighter yellow-green throat and lips; clearly deeper emerald green vertical bands on the casque side and shoulder. The natural bright marking of the species on the side of the head: one bold stripe of vivid chartreuse lime-yellow scales that starts just behind the eye turret and sweeps up and back along the side of the casque, tapering to a thin point, and one shorter matching lime-yellow stripe on the cheek under the eye. No other yellow stripes on the neck or shoulders. No blue, no red.
+
+EXPRESSION AND ACTING, pushed and strong: the look of a brilliant, warm, outgoing young teacher who has just caught your eye and is about to show you something great. Head in three-quarter view facing right, pushed forward toward the viewer, chin up, clearly tilted. The near eye turret is aimed exactly at the camera lens: an intense, bright, direct, magnetic gaze, the eye window wide open, the lower rim pushed up by the cheek into a smiling eye. The near brow ridge is arched very high in a clever, playful way; the far brow ridge is lowered. The far eye turret also swivels toward the viewer. A big, confident, asymmetrical grin: the near mouth corner pulled far up and back into a deep cheek fold, the other side lower, lips parted showing the pale pink mouth interior, no teeth, no tongue sticking out. Confident, kind and joyful; never arrogant, never sarcastic, never sleepy.
+
+CAMERA AND LIGHT: eye level, portrait lens, strong soft key light from upper left that makes the eyes sparkle, gentle warm fill, subtle rim light on the casque; the whole head including the full casque tip inside the frame with margin; razor sharp focus on the near eye. Plain flat light gray seamless background, nothing else, no text, no logo.
+```
+
+## Corpo inteiro da nova cara (estudo: gerado antes do retrato, sem os raios no olho)
+
+Imagem: `originais/adulto-corpo.png`
+
+```text
+Feature-animation quality 3D character render, full body. An appealing animated-film lead character with strong personality, built on a completely authentic animal.
+
+CHARACTER (keep every detail exactly): an ORIGINAL mascot, not based on any existing film, game or brand character: a YOUNG ADULT veiled chameleon (Chamaeleo calyptratus), a true and authentic chameleon with nothing added to or changed on its body: no accessories, no clothes, no hat, no glasses, no invented body parts. Real chameleon anatomy and skin; the charm comes only from his expression and posture. He is a confident young adult, clearly not a baby: head about 30 percent of the body length, a well-defined medium-length snout with a firm clean jaw line, and the tall elegant pointed casque (helmet) of the species rising behind the eyes, entirely green and scaly up to its tip, with a central ridge and two side ridges traced by one delicate thin row of small pale yellow-green bead scales. A strong bony brow ridge runs above each eye and acts like an expressive eyebrow. Lean leaf-shaped laterally compressed body with softly arched back; slender limbs. True chameleon turret eyes, large and expressive: each turret is a cone-shaped dome of scaly eyelid skin in the body green with concentric rings of tiny scales, about 40 percent of the head height; a generous round window at the apex, half the turret diameter, shows only a warm amber-gold iris and a large round glossy black pupil with two crisp bright catchlights; no white sclera, no cartoon eyeballs. Wide mouth line running back under the eye; lips edged by a tidy row of small pale yellow-green scales; two tiny nostrils. Small neat gular crest of short soft cone scales under the chin; dorsal crest of small evenly spaced pale cone scales along the back. Long prehensile tail rolled into a tidy flat spiral like a watch spring. Skin: crisp tidy fine mosaic of bead-like granular scales, finer on flanks and limbs, larger plates on casque and jaw; matte satin finish.
+
+NATURAL COLORS of an adult veiled chameleon, saturated and fresh: base bright leaf green; throat, belly, lips and inner tail lighter yellow-green; four clearly deeper emerald green vertical bands on the flank and faint bands on the tail; exactly three cream-white oval spots in one horizontal row on the mid flank, like an ellipsis. On each side of the head, the natural bright marking of the species: one bold stripe of vivid chartreuse lime-yellow scales that starts just behind the eye turret and sweeps up and back along the side of the casque, tapering to a thin point, and one shorter matching lime-yellow stripe on the cheek under the eye. Amber eyes. No blue, no red, no other colors.
+
+FEET, STRICT RULE: real zygodactyl chameleon feet. Every foot, including the raised one, is a two-part tong: exactly two thick opposing fused toe bundles shaped like a mitten or a crab pincer, each bundle ending in tiny short pale claws. NO separate fingers, NO spread fingers, NO human-like hands.
+
+POSE AND ACTING: perched on a classic yellow hexagonal wooden pencil with silver ferrule and pink eraser, held horizontally as a twig. Body in three-quarter front view facing right, posture upright, open and confident, chest out. Both hind feet and one front foot clamp the pencil; the other front foot is raised to chest height with its tong open and turned upward in a friendly presenting gesture, like a teacher saying "watch this, it is easier than it looks". Head turned toward the camera, chin slightly up, tilted with lively interest. The near eye turret points exactly at the camera lens with a knowing friendly sparkle; the far eye swivels independently up and forward. Near brow ridge arched high. A broad, charming, lopsided grin, lips parted showing a little pale pink mouth interior, no teeth, no tongue sticking out. Tail spiral hanging below the pencil. He is bright, witty, warm, cheerful and outgoing; confident but kind, never arrogant.
+
+CAMERA AND LIGHT: eye level, long lens; the whole animal, the full casque tip, the whole pencil and the tail inside the frame with generous margin on all sides; soft large key light from upper left, gentle warm fill, subtle rim light; everything in sharp focus. Plain flat light gray seamless background, no cast shadow, nothing else in the scene, no leaves, no text, no logo.
+```
+
+## Quatro expressões da nova cara (estudo: gerado antes do retrato, sem os raios no olho)
+
+Imagem: `originais/adulto-expressoes.png`
+
+```text
+Character EXPRESSION SHEET, feature-animation quality 3D render: four head-and-shoulders close-ups of the exact same character, arranged in a clean grid of 2 columns and 2 rows with generous empty space between them, all at the same scale. An appealing animated-film lead character with strong personality, built on a completely authentic animal.
+
+CHARACTER (identical in all four): an ORIGINAL mascot, not based on any existing film, game or brand character: a YOUNG ADULT veiled chameleon (Chamaeleo calyptratus), a true and authentic chameleon with nothing added to or changed on its body: no accessories, no clothes, no hat, no glasses, no invented body parts. Real chameleon anatomy and skin; the charm comes only from his expression. Confident young adult, clearly not a baby: adult head proportion, well-defined medium-length snout with a firm clean jaw line, and the tall elegant pointed casque (helmet) of the species rising behind the eyes, entirely green and scaly up to its tip, with a central ridge and two side ridges traced by one delicate thin row of small pale yellow-green bead scales. A strong bony brow ridge above each eye acts like an expressive eyebrow. Wide mouth line running back under the eye; lips edged by a tidy row of small pale yellow-green scales; two tiny nostrils. Small neat gular crest of short soft cone scales under the chin; dorsal crest of small pale cone scales behind the casque. Skin: crisp tidy fine mosaic of bead-like granular scales, larger plates on casque and jaw, matte satin.
+
+NATURAL COLORS of an adult veiled chameleon, saturated and fresh, identical in all four: base bright leaf green; lighter yellow-green throat and lips; clearly deeper emerald green vertical bands on the casque side and shoulder. On each side of the head, the natural bright marking of the species: one bold stripe of vivid chartreuse lime-yellow scales that starts just behind the eye turret and sweeps up and back along the side of the casque, tapering to a thin point, and one shorter matching lime-yellow stripe on the cheek under the eye. Amber eyes. No blue, no red.
+
+EYES, STRICT RULE FOR ALL FOUR: true chameleon turret eyes, large and expressive. Each eye is a cone-shaped dome of scaly green eyelid skin with concentric rings of tiny scales, about 40 percent of the head height; a round window at the apex, half the turret diameter, shows only a warm amber-gold iris and a large round glossy black pupil with two crisp bright catchlights. NO white and NO cream around the iris, no cartoon eyeballs. To look somewhere the whole turret swivels.
+
+THE FOUR EXPRESSIONS:
+1 top-left, EXPLAINING: three-quarter view facing right, chin slightly up, head tilted; near eye turret pointing exactly at the viewer with a knowing friendly sparkle; near brow ridge arched high; broad charming lopsided grin with lips parted, a little pale pink mouth interior.
+2 top-right, THINKING: three-quarter view facing right, head tilted the other way; both eye turrets swiveled up and to the side, looking at an idea above him; mouth closed in a small crooked thoughtful smile, one corner up; calm, clever.
+3 bottom-left, CELEBRATING: three-quarter view facing right, chin lifted high, casque high; mouth wide open in a big joyful laughing smile showing the pale pink mouth interior, no teeth; eye windows narrowed into happy arcs by the cheeks; skin a little brighter and more yellow-lime.
+4 bottom-right, FRIENDLY WINK: head turned almost frontal toward the viewer so both eyes are visible; one eye window closed into a thin curved slit in a playful wink; the other eye wide open looking straight at the viewer; closed lopsided smile, one corner pulled up high.
+
+Soft large key light from upper left, gentle warm fill, subtle rim light, sharp focus. The full casque tip of every head inside the frame, with empty gray space around every head and below every bust. Plain flat light gray seamless background. No text, no labels, no numbers, no frames, no logo.
+```
+
+## Caminhos descartados da nova cara
+
+Guardados em `estudos/rodada3-*.jpg`, sem o texto completo. Todos usaram a mesma base (jovem adulto, mesmo enquadramento do retrato), trocando só a marca:
+
+- **Risco lima** (`rodada3-risco-lima.jpg`): as listras amarelo-lima naturais da espécie. Foi o caminho que seguiu.
+- **Ponta de lápis no capacete** (`rodada3-ponta-de-lapis-descartada-1..4.jpg`): a ponta do capacete colorida como ponta de lápis apontado. Descartado pelo dono: nada inventado no corpo.
+- **Aros de giz nos olhos** (`rodada3-aros-descartada.jpg`): um aro creme em cada torre, como óculos. Descartado junto, pelo mesmo motivo.

@@ -2,14 +2,48 @@
 
 **Estado: proposta de personagem, só em imagem (13/12/2026).** Ainda não está no site e ainda não tem nome. A animação só começa com aprovação expressa do dono.
 
-Comece pelas quatro pranchas em `pranchas/`:
+**Em revisão.** O dono pediu um rosto mais adulto, inteligente e extrovertido. O rosto novo está na prancha 5 (ver "A nova cara"). As pranchas 1 a 4 ainda mostram a versão anterior, o filhote.
+
+Comece pelas cinco pranchas em `pranchas/`:
 
 1. `prancha-1-personagem.png` — quem ele é, parte por parte
 2. `prancha-2-rosto-e-olhar.png` — retrato e seis expressões
 3. `prancha-3-corpo-e-poses.png` — três vistas e seis poses
 4. `prancha-4-cor-e-camuflagem.png` — a pele em cada matéria, a pele conforme o humor e a camuflagem
+5. `prancha-5-nova-cara.png` — o rosto novo (adulto), quatro expressões e o corpo inteiro
 
-## O que é final e o que é estudo
+## A nova cara (13/12/2026)
+
+**O que o dono pediu.** Mais personalidade: um rosto mais adulto, inteligente, simpático, alegre e extrovertido, que se reconheça como o camaleão do Aprendice. Depois, vendo as primeiras tentativas, decidiu duas coisas:
+
+1. **Nada inventado no corpo.** A ponta de lápis no capacete foi descartada ("ficou feio"). O que chama a atenção é o animal ser autêntico, sendo ele mesmo, sem modificação no corpo.
+2. **Expressões mais fortes e olhar mais marcante.**
+
+**Como ficou.** Um jovem adulto: o veterano que já passou no vestibular e gosta de explicar. A persona vem só do que o animal tem:
+
+| Traço | O que é | De onde vem |
+|---|---|---|
+| Olhar raiado | Raios finos de escamas, claros e escuros, em volta da janela do olho; íris âmbar com aro mais escuro | É o desenho natural da pálpebra do camaleão. Leva o olhar de quem vê direto para a íris |
+| Sobrancelha de osso | A crista óssea sobre cada olho, que sobe e desce | O camaleão não tem sobrancelha de pelo; a crista faz esse papel |
+| Sorriso aberto, de canto | Boca aberta, um lado mais alto que o outro | A boca larga da espécie |
+| Listras lima | Duas, sempre as mesmas: uma sobe pelo capacete, outra fica na bochecha (`#D8DA45`, medida no retrato) | O camaleão-do-iêmen adulto tem listras amarelas de verdade |
+| Corpo de adulto | Cabeça menor em relação ao corpo, tronco mais longo | Deixa de valer a licença "capacete de adulto em corpo de filhote" |
+
+**A marca do Aprendice nele.** As listras amarelo-lima são vizinhas da lima do logo (`#B6D312`, o risco de giz embaixo da palavra Aprendice). Proposta: elas ficam lima em todas as matérias, enquanto a pele troca de cor. Assim ele tem uma marca que é do Aprendice e também é do animal. Isto ainda não foi feito por programa; se o dono quiser, a listra também pode ir para a lima exata do logo.
+
+**Continuam iguais:** olhos em torre sem branco, pés em pinça, cauda em espiral, as três manchas creme, o lápis como galho e a troca de cor por matéria.
+
+**O que é final e o que é estudo na nova cara.**
+
+| Imagem | Estado |
+|---|---|
+| `adulto-retrato.png` | Padrão do rosto novo. |
+| `adulto-exp-1..4.png` (Explicando, Pensando, Comemorando, Piscada) | Estudo. Geradas antes do retrato: sem os raios em volta do olho e com mais listras lima do que o retrato. |
+| `adulto-corpo.png` | Estudo. Gerado antes do retrato: sem os raios em volta do olho. O olho saiu com um aro claro em volta da íris, que não é do animal; foi pintado com o verde da pálpebra por retoque. |
+
+Falta refazer as expressões e o corpo no padrão do retrato, com expressões mais fortes, e depois levar o personagem novo para as pranchas 1 a 4 (herói, cores, camuflagem, poses). Isso depende de gerar imagens novas (ver "Próximos passos").
+
+## O que é final e o que é estudo (versão filhote, pranchas 1 a 4)
 
 | Padrão final do personagem | Estudo de direção (mostra a ideia; será refeito) |
 |---|---|
@@ -24,11 +58,13 @@ O herói, o retrato e a pose Alcançando foram gerados um a um e saíram iguais 
 
 Um **camaleão-do-iêmen** (*Chamaeleo calyptratus*), a espécie do capacete alto. A anatomia é a do animal de verdade, e é isso que dá autenticidade: olhos em torre, pés em pinça, cauda que agarra, pele de grânulos. Na forma, a licença do desenho é uma só: capacete de adulto em corpo de filhote, de cabeça grande e corpo curto (no animal, o capacete só fica alto assim depois de adulto).
 
-**Personalidade.** Paciente, atento e curioso. Anda devagar e não tem pressa: um olho na questão, o outro no aluno. É tímido no começo (fica camuflado na tela) e aparece quando tem algo a dizer. Nunca zomba do erro. A alegria dele é ver um erro antigo virar acerto.
+**Personalidade na versão filhote** (a da nova cara está em "A nova cara"). Paciente, atento e curioso. Anda devagar e não tem pressa: um olho na questão, o outro no aluno. É tímido no começo (fica camuflado na tela) e aparece quando tem algo a dizer. Nunca zomba do erro. A alegria dele é ver um erro antigo virar acerto.
 
 **Por que um camaleão combina com o site.** Ele muda de cor como o site muda de cor a cada matéria; ele some e reaparece, então pode estar presente sem atrapalhar o estudo; e o jeito do animal (lento, observador, bote certeiro) é o jeito de estudar que o Aprendice ensina.
 
 ## O que nunca muda (a ficha dele)
+
+A ficha abaixo é a da versão filhote. Na nova cara mudam três linhas: os olhos ganham os raios da pálpebra, o capacete ganha a listra lima e a boca passa a abrir no sorriso.
 
 | Parte | Como é | Para que serve na expressão |
 |---|---|---|
@@ -57,7 +93,7 @@ As três manchas são a assinatura do personagem: três pontos em linha, como re
 
 ## Rosto: as seis expressões
 
-Camaleão não tem sobrancelha nem branco no olho. Ele fala com o que tem: a direção de cada torre, a abertura da janela do olho, a boca, o papo, a inclinação da cabeça e a cor da pele.
+Estas são as expressões da versão filhote. Camaleão não tem sobrancelha de pelo nem branco no olho. Ele fala com o que tem: a direção de cada torre, a abertura da janela do olho, a boca, o papo, a inclinação da cabeça e a cor da pele.
 
 | Imagem | Expressão | Como se lê | Onde entraria no site |
 |---|---|---|---|
@@ -129,20 +165,20 @@ Ainda sem nome; a escolha é do dono. Sugestões: **Tino** ("ter tino" é ter ac
 
 | Pasta | Conteúdo |
 |---|---|
-| `pranchas/` | As quatro pranchas de apresentação (PNG, 2000 px de largura). |
-| `imagens/` | As imagens com fundo transparente: `heroi.png`, `retrato.png`, `vista-1..3.png`, `exp-1..6.png`, `pose-1..6.png` e as variações do herói (`heroi-*.webp`). |
+| `pranchas/` | As cinco pranchas de apresentação (PNG, 2000 px de largura). |
+| `imagens/` | As imagens com fundo transparente. Versão filhote: `heroi.png`, `retrato.png`, `vista-1..3.png`, `exp-1..6.png`, `pose-1..6.png` e as variações do herói (`heroi-*.webp`). Nova cara: `adulto-retrato.png`, `adulto-corpo.png`, `adulto-exp-1..4.png`. |
 | `originais/` | As imagens como saíram do gerador (fundo cinza, sem tratamento). Guardar: são a fonte. |
-| `estudos/` | O caminho até aqui: a primeira rodada (boneco, filme, massinha), descartada por ser genérica, e as tentativas descartadas da segunda rodada. |
-| `ferramentas/` | `cores.py` (troca de cor, humor, camuflagem e limpeza de recorte), `pranchas.html` + `render.js` (montam as pranchas), `fontes/`. |
-| `prompts.md` | O texto exato que gerou cada imagem final. |
+| `estudos/` | O caminho até aqui: a primeira rodada (boneco, filme, massinha), descartada por ser genérica; as tentativas descartadas da segunda rodada; e a terceira rodada, da nova cara (`rodada3-*`): o primeiro retrato com as listras lima e os dois caminhos descartados pelo dono (ponta de lápis no capacete e aros nos olhos). |
+| `ferramentas/` | `cores.py` (troca de cor, humor, camuflagem e limpeza de recorte), `recorte_por_cor.py` (recorte dos bustos da nova cara), `pranchas.html` + `render.js` (montam as pranchas), `fontes/`. |
+| `prompts.md` | O texto exato que gerou cada imagem final, da versão filhote e da nova cara. |
 
 Para refazer as variações do herói: `python3 cores.py` dentro de `ferramentas/` (precisa de `numpy`, `scipy` e `pillow`). Para refazer as pranchas: `node render.js` na mesma pasta (precisa do Playwright).
 
 ## Como foi feito
 
 - **Geração.** As imagens-base foram geradas por IA no Figma (modelo `gpt-image-2.5-sunburst`; um estudo com `gemini-3.1-flash-image`), só a partir de texto, sem nenhuma imagem de referência. Arquivo no Figma: https://www.figma.com/design/a39ojhhqaUuAvIHDS7ymoV
-- **Gasto.** É um recurso pago: cada imagem consome créditos de IA do plano do Figma do dono. Foram **16 imagens** (4 na primeira rodada, 12 na segunda); 6 viraram as imagens de `originais/` e 10 ficaram em `estudos/`. O teto declarado no começo era de cerca de 10 imagens e foi ultrapassado na segunda rodada. Por isso nenhuma imagem nova foi gerada depois da revisão: a próxima rodada depende de autorização do dono.
-- **Recorte e limpeza** (por programa): o fundo foi tirado com `rembg` e depois limpo com `limpa()` em `cores.py`. O recorte automático escurece a cor de todo pixel semitransparente; a limpeza recupera a cor verdadeira, tira o cinza do fundo misturado na borda (inclusive na ponta de madeira e no grafite do lápis), fecha os brilhos dos olhos e o anel do lápis que ficavam vazados, remove as sobras de fundo entre as pinças, fecha o fio claro que sobrava entre as voltas da cauda, dá a cada pixel da borda a cor do pixel sólido logo ali dentro (para não sobrar fio claro em fundo escuro, inclusive na borda do olho de trás) e suaviza a borda do recorte. Onde o recorte automático errou de um jeito que nenhuma regra geral resolve, houve retoque pontual, conferido ampliado um a um: vãos de fundo que ficaram opacos (entre o corpo e a cauda, no centro da espiral, entre a cauda e a mão), pedaço do anel de metal comido, ciscos claros e uma sobra ao lado do lápis na pose Escondido. As expressões foram cortadas retas na base, sem o esfumado do recorte automático.
+- **Gasto.** É um recurso pago: cada imagem consome créditos de IA do plano do Figma do dono. Foram **16 imagens** (4 na primeira rodada, 12 na segunda); 6 viraram as imagens de `originais/` e 10 ficaram em `estudos/`. O teto declarado no começo era de cerca de 10 imagens e foi ultrapassado na segunda rodada. Na terceira rodada, a da nova cara (13/12/2026), foram mais **9 imagens**, em dois lotes: o primeiro, com teto declarado de 8, foi usado inteiro (3 retratos de caminhos diferentes: risco lima, ponta de lápis e aros; mais 3 imagens da versão com ponta de lápis, descartada pelo dono; e o corpo e a folha de quatro expressões sem ela); o segundo, aberto para o pedido de expressões mais fortes, com teto de 6, parou na primeira imagem (o retrato), porque a geração seguinte foi barrada pela trava de gasto do ambiente. Das 9, 3 estão em `originais/` e 6 em `estudos/`. **Total até aqui: 25 imagens.** Qualquer geração nova depende de autorização do dono.
+- **Recorte e limpeza** (por programa): o fundo foi tirado com `rembg` e depois limpo com `limpa()` em `cores.py`. O recorte automático escurece a cor de todo pixel semitransparente; a limpeza recupera a cor verdadeira, tira o cinza do fundo misturado na borda (inclusive na ponta de madeira e no grafite do lápis), fecha os brilhos dos olhos e o anel do lápis que ficavam vazados, remove as sobras de fundo entre as pinças, fecha o fio claro que sobrava entre as voltas da cauda, dá a cada pixel da borda a cor do pixel sólido logo ali dentro (para não sobrar fio claro em fundo escuro, inclusive na borda do olho de trás) e suaviza a borda do recorte. Onde o recorte automático errou de um jeito que nenhuma regra geral resolve, houve retoque pontual, conferido ampliado um a um: vãos de fundo que ficaram opacos (entre o corpo e a cauda, no centro da espiral, entre a cauda e a mão), pedaço do anel de metal comido, ciscos claros e uma sobra ao lado do lápis na pose Escondido. As expressões foram cortadas retas na base, sem o esfumado do recorte automático. Na nova cara, o recorte automático falhou nos bustos (comeu o pescoço e a boca do retrato e os ombros de duas expressões); o retrato e as quatro expressões foram recortados pela cor do fundo cinza (`recorte_por_cor.py`), e só o corpo inteiro usou o recorte automático com a limpeza.
 - **Cor** (por programa): igualação do tom de verde entre as imagens (o gerador entrega um verde um pouco diferente a cada vez), garras em tom de osso (no herói e na pose Alcançando, com o contorno de cada garra marcado à mão), troca por matéria, humor e camuflagem.
 - **Revisão.** Revisores independentes (outros agentes, que não fizeram o trabalho) conferiram imagens, pranchas e textos, em rodadas. A primeira rodada separou o que é padrão final do que é estudo. A segunda apontou defeitos de acabamento, todos corrigidos por programa, sem gerar imagem nova: fio claro e furos na espiral da cauda, franja cinza na ponta do lápis, anel do lápis e brilho do olho vazados, borda serrilhada, olho de trás incompleto na imagem só dos olhos, contorno em volta das manchas e base esverdeada das garras nas trocas de cor, manchas e garras que não sumiam na camuflagem, e setas da prancha 1 fora do alvo. A terceira ampliou cada imagem nos dois temas e apontou o que restava, também corrigido sem gerar imagem nova: garras que pegavam a cor da matéria nas trocas de cor, remendo rosa no lápis das camuflagens, serrilhado onde o pé passa na frente do lápis, textura perdida na pele pálida do Dormindo, defeitos de recorte em sete estudos, fio claro em volta do recorte em fundo escuro (inclusive no olho de trás), fio cinza nas bordas das pranchas, a seta das manchas e a do sorriso, fileiras de altura diferente na prancha 4 e textos que não batiam com as imagens. A quarta confirmou esses pontos e listou acertos finos, corrigidos em seguida: rótulos da prancha 4 fora da fonte dos títulos, uma sobra de fundo no estudo Em dúvida, a sombra entre o anel e o corpo do lápis pegando a cor da matéria, um aro claro de 1 px em volta do olho na camuflagem, garras virando placa lisa na camuflagem, base tracejada do lápis no Passo lento, borda do lápis do herói em degraus, lápis das poses em alturas diferentes na prancha 3 e a medida das cores da tabela "Camadas de cor". A quinta não achou defeito grave e listou acertos pequenos, também corrigidos: rótulos das setas da prancha 1 fora da fonte dos títulos, uma palavra sozinha na última linha do cartão de cores, um arco vazado em cima da cauda no Dormindo, a fresta entre o braço e a barriga que virava entalhe na base do Em dúvida, a borda de cima do lápis tracejada no Passo lento, um cisco na cauda do Escondido, pixels claros entre as pontas do papo e entre os feixes da mão do herói, o contorno do olho em degraus na camuflagem e o alinhamento do lápis do Alcançando com os vizinhos na prancha 3 (agora pela base do lápis). Uma confirmação curta, por outro agente, checou esses acertos um a um; o que ela ainda apontou (o alinhamento do Alcançando, o contorno do olho no tema claro, o vinco do Dormindo, a sombra do Em dúvida e a folga da cauda do Dormindo no cartão) também foi ajustado.
 - As pranchas usam as cores, as fontes e as medidas do site (papel creme quadriculado, cartões lisos com borda de 1 px e canto 14, Inter Tight nos títulos, Familjen Grotesk nos textos, nome da matéria em Dancing Script, matérias na ordem das listas do site).
@@ -158,13 +194,14 @@ Para refazer as variações do herói: `python3 cores.py` dentro de `ferramentas
 ## Direito de uso
 
 - A imagem de referência enviada pelo dono é de um camaleão de desenho que lembra muito um personagem de filme conhecido (o Pascal, de "Enrolados", da Disney). Ela foi usada só como direção de clima (camaleão verde, 3D, simpático, num galho).
-- O mascote do Aprendice **não parte daquele desenho**: foi construído do zero a partir da espécie real, com marcas próprias que o identificam: capacete alto de três cristas, olhos em torre sem branco, pele de grânulos com faixas, as três manchas em linha e o lápis como galho. Todos os textos de geração pedem um personagem original, não baseado em nenhum personagem existente.
+- O mascote do Aprendice **não parte daquele desenho**: foi construído do zero a partir da espécie real, com marcas próprias que o identificam: capacete alto de três cristas, olhos em torre sem branco, pele de grânulos com faixas, as três manchas em linha e o lápis como galho. A nova cara, adulta, fica ainda mais longe dele, e também não parte de nenhum outro camaleão de filme: é a espécie real, sem roupa nem acessório. Todos os textos de geração pedem um personagem original, não baseado em nenhum personagem existente.
 - Imagem gerada por IA: vale conferir os termos de uso comercial do Figma AI e, antes de lançar o mascote como marca, fazer uma busca de marcas parecidas. A decisão de publicar é do dono.
 
 ## Próximos passos (dependem do dono)
 
-1. Aprovar o desenho do herói, ou dizer o que mudar (rosto, cor, proporção, o lápis).
-2. Autorizar a próxima rodada de geração: até **18 imagens** no Figma, para refazer uma a uma, no padrão do herói, as 6 expressões, as 5 poses e as 3 vistas (14 imagens, mais até 4 repetições se alguma sair fora da ficha). Cada uma já sai em tamanho cheio.
-3. Escolher o nome.
-4. Escolher quais ideias de interação entram no site.
-5. Só então planejar a animação.
+1. Dizer se o rosto novo (prancha 5) é o caminho, ou o que mudar nele.
+2. Autorizar a geração que falta para fechar a nova cara: até **6 imagens** no Figma (uma folha com seis expressões mais fortes, o corpo inteiro com o olhar raiado, e até 4 repetições se alguma sair fora da ficha).
+3. Com o rosto aprovado, autorizar a rodada que leva o personagem novo para as pranchas 1 a 4: expressões, poses e vistas refeitas uma a uma, em tamanho cheio (cerca de 18 imagens, como já estava previsto para a versão filhote). As cores por matéria, o humor e a camuflagem saem por programa, sem gerar imagem.
+4. Escolher o nome.
+5. Escolher quais ideias de interação entram no site.
+6. Só então planejar a animação.
