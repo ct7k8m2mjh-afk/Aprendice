@@ -24,7 +24,6 @@ const TELAS = [
   ['materia-fisica', '#/m/fis'],
   ['tema-fisica', '#/m/fis/tema/F02'],
   ['materia-geografia', '#/m/geo'],
-  ['perfil', '#/perfil'],
   ['config', '#/config'],
 ];
 const VISTAS = [['pc', 1366, 860, 'claro'], ['cel', 390, 844, 'claro'], ['cel-escuro', 390, 844, 'escuro'], ['pc-escuro', 1366, 860, 'escuro']];

@@ -188,7 +188,7 @@ export function Hoje() {
         <p>Cada conteúdo recebe três notas, calculadas a partir das suas respostas e do banco de questões reais: <b>peso</b> — {provasPeso.length
           ? <>quanto ele cai {provasPeso.length === 1 ? 'na sua prova-alvo' : 'nas suas provas-alvo'} ({nomesProvas}), pela participação {provasPeso.length === 1 ? 'dessa prova' : 'dessas provas'} no banco</>
           : <>quanto ele cai nas provas do banco{alvos.length ? ' (as suas provas-alvo ainda têm poucas questões no banco)' : ''}</>}; <b>fraqueza</b> — o que você errou, esqueceu ou ainda não fixou; <b>risco de esquecer</b> — quanto a lembrança já enfraqueceu desde a última revisão, segundo a agenda.
-          {' '}O tempo considera a sua média por questão.{!alvos.length && <> <Link to="/perfil" className="hj-link">Escolha suas provas-alvo</Link> para a ordem seguir o que elas cobram.</>}{alvos.length > 0 && !ag.prova && <> <Link to="/perfil#datas-prova" className="hj-link">Informe a data da sua prova</Link> e a revisão passa a contar a partir dela.</>}</p>
+          {' '}O tempo considera a sua média por questão.{!alvos.length && <> <Link to="/" className="hj-link">Escolha suas provas-alvo</Link> para a ordem seguir o que elas cobram.</>}{alvos.length > 0 && !ag.prova && <> <Link to="/" className="hj-link">Informe a data da sua prova</Link> e a revisão passa a contar a partir dela.</>}</p>
       </section>
     </div>
   );

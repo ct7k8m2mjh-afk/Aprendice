@@ -1,0 +1,52 @@
+/* ============ Meu perfil: painel do nome, no topo (dono, 12/12/2026; ui/MenuPerfil.tsx) ============
+   A tela Meu perfil saiu. O nome do aluno, com uma seta, abre um painel pequeno logo abaixo, só com o que é pessoal:
+   nome, e-mail, meta semanal, Configurações e Sair. Só peças e medidas do sistema: campo de 48 px, chip, .linha-lista,
+   folha com borda de 1 px e canto 14, sombra alta (como as outras listas que abrem por cima da página). */
+.mpf { position: relative; display: flex; }
+
+/* o nome: botão em pílula; a seta diz que ele abre e vira quando o painel está aberto */
+.perfil-chip { min-height: 40px; padding: 4px 10px 4px 4px; gap: 8px; border: 0; background: none; cursor: pointer; font-family: inherit; }
+.perfil-chip:hover, .perfil-chip[aria-expanded='true'] { background: color-mix(in srgb, var(--tinta) 7%, transparent); }
+/* primeiro nome numa linha; só um nome de uma palavra com mais de umas 12 letras (vindo do e-mail, por exemplo) ganha reticências:
+   o nome inteiro está no campo do painel e no title do botão */
+.perfil-chip .nome { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; line-height: 1.3; }
+.mpf-seta { flex: none; color: var(--lapis); transition: transform .18s var(--curva); }
+.perfil-chip[aria-expanded='true'] .mpf-seta { transform: rotate(180deg); }
+
+.mpf-painel { position: absolute; z-index: 40; top: calc(100% + 8px); right: 0; width: 320px; max-width: calc(100vw - 24px);
+  max-height: calc(100vh - var(--topo) - 24px); max-height: calc(100dvh - var(--topo) - 24px); overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; padding: 16px 16px 12px;
+  background: var(--folha); border: 1px solid var(--linha); border-radius: var(--r); box-shadow: var(--sombra-alta);
+  transform-origin: top right; animation: mpf-abre .16s var(--curva); }
+.mpf-painel:focus { outline: none; }
+@keyframes mpf-abre { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+
+.mpf-campos { display: grid; gap: 12px; }
+.mpf-rot-linha { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+/* altura zero: o aviso aparece e some sem mexer na altura da linha (o ícone é mais alto que o texto) */
+.mpf-salvo { display: inline-flex; align-items: center; align-self: center; gap: 4px; height: 0; font-size: var(--fs-info); font-weight: 600; color: var(--lapis); white-space: nowrap; }
+.mpf-campos input[readonly] { background: var(--folha2); color: var(--lapis); }
+
+.mpf-meta { margin-top: 16px; }
+.mpf-rot { font-weight: 600; font-size: var(--fs-botao); }
+.mpf-meta-and { font-size: var(--fs-info); color: var(--lapis); }
+.mpf-meta-ops { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.mpf-meta-ops .chip { justify-content: center; padding: 7px 0; }
+
+.mpf-acoes { margin-top: 16px; border-top: 1px solid var(--linha); }
+.mpf-acoes .linha-lista { gap: 12px; min-height: 48px; padding: 10px 4px; cursor: pointer; font-family: inherit; }
+.mpf-acoes .linha-lista > .ic:first-child { flex: none; color: var(--lapis); }
+.mpf-acoes .linha-lista .tit { font-size: var(--fs-texto); font-weight: 500; }
+.mpf-acoes .linha-lista:hover { background: var(--folha2); }
+.mpf-acoes .linha-lista:hover .tit { color: var(--tinta); }
+.mpf-acoes .linha-lista:last-child { border-bottom: 1px solid var(--linha); }
+.mpf-nota { margin: 10px 0 0; font-size: var(--fs-info); line-height: 1.4; color: var(--fraco); }
+
+/* tablet: só o avatar e a seta (o nome some, como antes) */
+@media (max-width: 900px) { .perfil-chip { padding-right: 6px; gap: 4px; } }
+/* celular: o perfil saiu das abas de baixo e fica no topo, ao lado da busca; o painel termina antes das abas */
+@media (max-width: 640px) {
+  .perfil-chip { display: flex; min-height: 44px; }
+  .mpf-painel { max-height: calc(100vh - var(--topo) - 68px - 24px); max-height: calc(100dvh - var(--topo) - 68px - 24px - env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .mpf-painel { animation: none; } .mpf-seta { transition: none; } }

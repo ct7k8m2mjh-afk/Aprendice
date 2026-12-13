@@ -137,28 +137,32 @@
 @media (min-width: 641px) {
   /* as laterais guardam pelo menos a largura do grupo da direita (Dia/Noite + Meu perfil), para a busca ficar no centro
      sem nunca encostar nele; a busca encolhe primeiro */
-  .topo { --topo-lado: 276px; display: grid; grid-template-columns: minmax(var(--topo-lado), 1fr) minmax(200px, 520px) minmax(var(--topo-lado), 1fr); }
+  /* o grupo da direita muda de largura com o nome no botão do perfil: ui/MenuPerfil.tsx mede o grupo (--topo-dir) e os
+     dois lados reservam o mesmo espaço, com a busca no centro; sem espaço para isso (janela estreita e nome comprido),
+     o lado esquerdo cede e a busca fica com o mínimo de 200 px, sem rolagem lateral (228 = busca mínima + 2 vãos de 14) */
+  .topo { --topo-lado: max(276px, var(--topo-dir, 276px)); display: grid;
+    grid-template-columns: minmax(max(0px, min(var(--topo-lado), calc(100% - 228px - var(--topo-lado)))), 1fr) minmax(200px, 520px) minmax(max-content, 1fr); }
   .perfil-chip .nome { white-space: nowrap; }
   .topo .abre-trilho { grid-column: 1; justify-self: start; }
   .topo .busca-btn { grid-column: 2; width: 100%; }
-  .topo .direita { grid-column: 3; justify-self: end; margin-left: 0; }
+  .topo .direita { grid-column: 3; justify-self: end; justify-content: flex-end; min-width: var(--topo-lado); margin-left: 0; }
 }
 @media (max-width: 1180px) { .busca-btn kbd { display: none; } }
 @media (max-width: 900px) {
-  .topo { --topo-lado: 130px; }
+  .topo { --topo-lado: 162px; } /* Dia/Noite só com ícones + avatar e seta do perfil */
   .busca-btn { flex: 1 1 auto; }
   .tema-seg .rotulo-t, .perfil-chip .nome { display: none; }
 }
 
 /* página: largura máxima de 1440 px, 22/32/48 px de margem (protótipo: .wrap da matéria) */
 .conteudo { width: 100%; max-width: var(--pag-max); margin: 0 auto; padding: var(--pag-topo) var(--pag-x) var(--pag-pe); }
-/* telas de uma coluna (configuração do simulado, detalhe da prova, Config, Perfil, treino): mesma coluna das outras telas,
+/* telas de uma coluna (configuração do simulado, detalhe da prova, Config, treino): mesma coluna das outras telas,
    título no mesmo x; nada de coluna estreita centralizada (auditoria rodada 3, item 1) */
 .conteudo.estreito { max-width: var(--pag-max); }
 @media (max-width: 700px) { :root { --pag-x: 16px; --pag-topo: 14px; --pag-pe: 32px; } }
 
 .tabs { display: none; }
-/* celular: sem menu lateral; barra de 5 destinos com rótulo, ícone dentro de uma pílula de 56 x 32 px */
+/* celular: sem menu lateral; barra de 4 destinos com rótulo (o perfil fica no topo desde 12/12/2026), ícone dentro de uma pílula de 56 x 32 px */
 @media (max-width: 640px) {
   :root { --topo: 57px; }
   .casca, .casca.menu-fechado { grid-template-columns: minmax(0, 1fr); }

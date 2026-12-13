@@ -23,7 +23,6 @@ import { EssencialMateria, RevisaoEssencial } from './telas/RevisaoEssencial';
 import { RevisaoGeralTela } from './telas/RevisaoGeral';
 import { SessaoHojeTela } from './telas/Hoje';
 import { Provas, ProvaDetalhe } from './telas/Provas';
-import { Perfil } from './telas/Perfil';
 import { Config } from './telas/Config';
 import { Abertura } from './ui/Abertura';
 import { defineTelaCheia, useTelaCheia } from './ui/telaCheia';
@@ -91,7 +90,8 @@ function Rotas() {
         <Route path="/desempenho" element={<Navigate to="/" replace />} />
         <Route path="/provas" element={<Provas />} />
         <Route path="/provas/:id" element={<ProvaDetalhe />} />
-        <Route path="/perfil" element={<Perfil />} />
+        {/* a tela Meu perfil saiu (dono, 12/12/2026): virou o painel do nome, no topo (ui/MenuPerfil.tsx) */}
+        <Route path="/perfil" element={<Navigate to="/" replace />} />
         <Route path="/config" element={<Config />} />
         <Route path="/privacidade" element={<Privacidade />} />
         <Route path="*" element={<NaoEncontrada />} />
