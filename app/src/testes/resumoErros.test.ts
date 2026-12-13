@@ -55,14 +55,15 @@ describe('resumo dos erros da matéria (botão Revise seus erros)', () => {
       e: { tent: [errou(1, null)] }, // em branco no simulado; venceu hoje
       f: { tent: [t(2, true)] }, // acertou: fora
     }), AGORA);
-    expect(r.erros).toEqual([
+    expect(r.erros.map(({ vence: _, ...x }) => x)).toEqual([
       { id: 'c', letra: 'D', ts: AGORA - 3 * DIA, hoje: true },
       { id: 'e', letra: null, ts: AGORA - DIA, hoje: true },
       { id: 'a', letra: 'B', ts: AGORA, hoje: false },
     ]);
+    expect(iniDia(r.erros[2].vence)).toBe(emNDias(AGORA, 1));
   });
   it('a letra é a do último erro, mesmo com acerto depois', () => {
     const r = resumoErros(mc, estado({ a: { tent: [{ letra: 'C', ok: false, ts: AGORA - 2 * DIA, seg: 9 }, t(1, true)] } }), AGORA);
-    expect(r.erros).toEqual([{ id: 'a', letra: 'C', ts: AGORA - 2 * DIA, hoje: false }]);
+    expect(r.erros).toMatchObject([{ id: 'a', letra: 'C', ts: AGORA - 2 * DIA, hoje: false }]);
   });
 });

@@ -23,18 +23,18 @@ export interface ResumoErros {
   primeira: string | null;
   /** os erros do próprio aluno que estão na revisão, para o bloco mostrar: primeiro os que voltam hoje (o que venceu há
    *  mais tempo primeiro), depois os próximos a voltar. `letra` = a letra marcada no último erro (null: em branco no
-   *  simulado); `ts` = quando errou. Só questões que o aluno respondeu (as que entram no lugar de retiradas ficam fora). */
+   *  simulado); `ts` = quando errou; `vence` = quando volta. Só questões que o aluno respondeu (as que entram no lugar de retiradas ficam fora). */
   erros: ErroAluno[];
 }
 
-export interface ErroAluno { id: string; letra: Letra | null; ts: number; hoje: boolean }
+export interface ErroAluno { id: string; letra: Letra | null; ts: number; hoje: boolean; vence: number }
 
 export function resumoErros(mc: MateriaRevisao, s: EstadoMateria, agora = Date.now(), ag: Agenda = SEM_AGENDA): ResumoErros {
   const hoje0 = iniDia(agora);
   const dias = [0, 1, 2, 3, 4, 5, 6].map((k) => ({ d: emNDias(hoje0, k), n: 0 }));
   const porSub = new Map<string, number>();
   let emRevisao = 0, superadas = 0, proxima: number | null = null;
-  const erros: (ErroAluno & { vence: number })[] = [];
+  const erros: ErroAluno[] = [];
   for (const q of mc.banco) {
     const m = memoriaDe(s.q[q.id], ag);
     if (!m) continue;
@@ -53,6 +53,5 @@ export function resumoErros(mc: MateriaRevisao, s: EstadoMateria, agora = Date.n
   dias[0].n = hoje;
   const conteudos = [...porSub].map(([sub, n]) => ({ sub, n })).sort((a, b) => b.n - a.n);
   erros.sort((a, b) => a.vence - b.vence || b.ts - a.ts);
-  return { emRevisao: Math.max(emRevisao, hoje), hoje, dias, proxima: hoje ? hoje0 : proxima, conteudos, superadas, primeira: vencidas[0]?.id ?? null,
-    erros: erros.map(({ id, letra, ts, hoje: h }) => ({ id, letra, ts, hoje: h })) };
+  return { emRevisao: Math.max(emRevisao, hoje), hoje, dias, proxima: hoje ? hoje0 : proxima, conteudos, superadas, primeira: vencidas[0]?.id ?? null, erros };
 }

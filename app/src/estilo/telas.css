@@ -920,48 +920,92 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 }
 @media (max-width: 380px) { .fp-palco { min-height: 178px; } .fp-cartao { height: 132px; } .fp-frente { -webkit-line-clamp: 4; } }
 
-/* ===== PROPOSTA (13/12/2026, segunda versão): "Revise seus erros" ao lado do Flashcards (posição aprovada pelo dono).
-   Pedido dele: não parecer o bloco de desempenho e usar mais a cor da matéria, para ficar claro o que chama a atenção.
-   Com questão para hoje, o bloco inteiro fica na cor da matéria (o mesmo par de cores do botão do sistema, --c/--ink) e
-   é o ponto mais forte da linha; sem nenhuma, fica calmo, no véu da matéria. A agenda é em bolinhas, não em colunas.
-   Só computador (regra de 13/12). ===== */
+/* ===== PROPOSTA (13/12/2026, terceira versão: "a folha corrigida"): "Revise seus erros" ao lado do Flashcards (posição
+   aprovada pelo dono). Pedido dele: trazer os erros da própria pessoa e uma referência de erro que diga de cara para que
+   serve o botão. No centro, uma folha de prova (papel do caderno, --cad-papel, diferente dos cartões --folha do
+   Flashcards) com um erro real do aluno e a letra que ele marcou riscada em vermelho, com "Sua" embaixo, como na tela da
+   questão. O vermelho (--errado) só aparece dentro da folha. Com questão para hoje o bloco fica na cor da matéria (o par
+   do botão do sistema, --c/--ink); sem nenhuma, calmo, no véu da matéria. Só computador (regra de 13/12). ===== */
 .mat-grandes.em-par { grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 22px; }
 .mat-grandes.em-par > :only-child { grid-column: 1 / -1; }
 .mat-grandes.em-par .fp-cartao { top: calc((100% - 180px) / 2); } /* a pilha fica no meio quando o bloco ao lado é mais alto */
-.er-bloco { flex-direction: column; gap: 16px; padding: 26px 22px; }
+.er-bloco { flex-direction: column; gap: 14px; padding: 24px 22px; }
 .er-cheio { background: var(--c); border-color: transparent; color: var(--ink);
-  --er-apoio: var(--ink); --er-fio: color-mix(in srgb, var(--ink) 72%, var(--c)); --er-chip: transparent; --er-forte: var(--ink); --er-forte-ink: var(--c); } /* todo texto no par --c/--ink, o do botão do sistema */
+  --er-apoio: var(--ink); --er-fio: color-mix(in srgb, var(--ink) 72%, var(--c)); }
 .er-calmo { background: var(--sv); border-color: color-mix(in srgb, var(--tinta) 10%, var(--sv)); box-shadow: none; cursor: default;
-  --er-apoio: var(--lapis); --er-fio: color-mix(in srgb, var(--tinta) 48%, var(--sv)); --er-chip: var(--folha); --er-forte: var(--c); --er-forte-ink: var(--ink); }
-@media (hover: hover) { .er-cheio:hover { border-color: transparent; filter: brightness(1.04); } .er-calmo:hover { transform: none; border-color: color-mix(in srgb, var(--tinta) 10%, var(--sv)); } }
-.er-cab { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.er-bloco .grande-p { margin-top: 0; color: var(--er-apoio); }
-.er-hoje { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
-.er-hoje b { font: 800 clamp(52px, 4.4vw, 68px)/0.9 var(--titulo); letter-spacing: -0.03em; }
-.er-hoje span { font-size: 17px; color: var(--er-apoio); }
-.er-hoje.em-dia b { font-size: 22px; line-height: 1.1; letter-spacing: -0.01em; }
-.er-rot { display: block; font-size: var(--fs-info); line-height: 1.3; font-weight: 600; color: var(--er-apoio); }
-.er-agenda { display: flex; flex-direction: column; gap: 10px; }
-.er-dias { display: flex; justify-content: space-between; } /* a primeira bolinha na margem dos textos, a última na margem direita */
-.er-dia { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 34px; flex: none; }
-.er-dia b { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--er-fio); font-size: 15px; font-weight: 700; line-height: 1; }
-.er-dia.zero b { width: 8px; height: 8px; margin: 13px 0; border: 0; background: var(--er-fio); }
-.er-dia.hoje b { border-color: var(--er-forte); background: var(--er-forte); color: var(--er-forte-ink); }
-.er-dia.hoje.zero b { background: transparent; border: 1.5px solid var(--er-forte); width: 34px; height: 34px; margin: 0; }
-.er-dia small { font-size: 12px; line-height: 14px; font-weight: 500; color: var(--er-apoio); }
-.er-dia.hoje small { color: inherit; font-weight: 700; }
-.er-onde { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.er-linha { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; align-items: start; gap: 10px; font-size: 15px; line-height: 1.35; }
-.er-linha .ponto-sub { margin-top: 6px; }
-.er-linha > span { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } /* o nome do conteúdo cabe em até duas linhas */
-.er-linha b { min-width: 28px; padding: 2px 8px; border-radius: 99px; background: var(--er-chip); border: 1.5px solid var(--er-fio); font-size: var(--fs-info); font-weight: 700; text-align: center; }
-.er-calmo .er-linha b { border-color: transparent; }
-.er-bloco.er-cheio .ponto-sub, [data-theme] .er-bloco.er-cheio .ponto-sub { background: currentColor; box-shadow: none; }
+  --er-apoio: var(--lapis); --er-fio: color-mix(in srgb, var(--tinta) 48%, var(--sv)); }
+.er-calmo .grande-tit { color: var(--t-texto); }
+@media (hover: hover) {
+  .er-cheio:hover { border-color: transparent; filter: brightness(1.04); }
+  .er-calmo:hover { transform: none; border-color: color-mix(in srgb, var(--tinta) 10%, var(--sv)); }
+  .er-cheio .er-folha { transition: transform 220ms var(--curva); }
+  .er-cheio:hover .er-folha { transform: translateY(-2px); }
+}
+.er-cheio:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
+.er-cab { display: flex; flex-direction: column; min-width: 0; }
+.er-rot { font-size: var(--fs-info); line-height: 1.3; font-weight: 600; color: var(--er-apoio); margin-right: 2px; }
+
+/* a folha de prova */
+.er-folha { position: relative; display: flex; flex-direction: column; padding: 12px 14px; border-radius: 8px; background: var(--cad-papel); border: 1px solid var(--cad-borda); color: var(--tinta);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 6px 14px -10px rgba(0, 0, 0, .35); }
+[data-theme='dark'] .er-folha { box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .6); }
+.er-fonte { display: flex; align-items: center; min-width: 0; font-size: var(--fs-info); line-height: 1.3; white-space: nowrap; overflow: hidden; }
+.er-fonte b { font-weight: 600; flex: none; }
+.er-sub { display: inline-flex; align-items: center; gap: 6px; min-width: 0; margin-left: 6px; color: var(--lapis); }
+.er-sub::before { content: '·'; margin-right: 0; }
+.er-sub > span, .er-enun.er-fig b > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.er-folha .ponto-sub, [data-theme] .er-bloco.er-cheio .er-folha .ponto-sub { background: var(--p); flex: none; }
+.er-enun { margin-top: 8px; height: 40px; font: 400 14.5px/1.38 var(--fonte); color: var(--tinta); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.er-enun .frac { font-size: .78em; line-height: 1.02; margin-block: -.15em; }
+.er-enun.er-fig { display: flex; flex-direction: column; justify-content: center; gap: 1px; -webkit-line-clamp: unset; }
+.er-enun.er-fig b { display: flex; align-items: center; gap: 7px; font-size: 15px; line-height: 1.3; font-weight: 600; white-space: nowrap; }
+.er-enun.er-fig small { font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); }
+.er-linha-l { position: relative; margin-top: 10px; padding-bottom: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.er-letras { display: flex; gap: 8px; }
+.er-l { position: relative; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; flex: none; font-size: 14px; font-weight: 700; line-height: 1;
+  background: var(--cad-papel); border: 1.5px solid color-mix(in srgb, var(--tinta) 28%, var(--cad-papel)); color: var(--lapis); }
+.er-l.er-sua { background: var(--errado-bg); border-color: var(--errado); color: var(--errado); }
+.er-l.er-sua::after { content: 'Sua'; position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-size: 11.5px; line-height: 1; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--errado); }
+.er-risco { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); overflow: visible; pointer-events: none; }
+.er-risco path { fill: none; stroke: var(--errado); stroke-width: 1.75px; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .8; }
+.er-branco { position: absolute; left: 0; top: calc(100% - 13px); font-size: 11.5px; line-height: 1; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--errado); }
+.er-quando { font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); white-space: nowrap; }
+.er-nova { margin-top: 2px; font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); }
+/* sem erro ainda: uma folha de exemplo, a única girada */
+.er-exemplo { border: 1px dashed var(--borda2); transform: rotate(-1.5deg); box-shadow: none; margin: 4px 4px 2px; }
+[data-theme='dark'] .er-exemplo { box-shadow: none; }
+.er-etq { position: absolute; top: 8px; right: 10px; font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); }
+.er-exemplo .er-enun.er-fig b { white-space: normal; }
+.er-exemplo .er-quando { white-space: normal; text-align: right; min-width: 0; }
+
+/* as letras marcadas nos outros erros da fila */
+.er-fila { display: flex; align-items: center; gap: 6px; height: 28px; min-width: 0; }
+.er-fi { position: relative; width: 28px; height: 28px; display: grid; place-items: center; flex: none; border-radius: 7px; font-size: 13px; font-weight: 700; line-height: 1;
+  border: 1.5px solid var(--er-fio); color: var(--ink); }
+.er-calmo .er-fi { color: var(--tinta); }
+.er-fi.hoje { background: var(--ink); border-color: var(--ink); color: var(--c); }
+.er-fi .er-risco { inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); }
+.er-fi .er-risco path { stroke: currentColor; stroke-width: 1.25px; opacity: .55; }
+.er-mais { font-size: var(--fs-info); font-weight: 600; color: var(--er-apoio); }
+
 .er-bloco .grande-pe { padding-top: 0; min-height: 46px; }
 .er-cheio .grande-seta, [data-theme='light'] .m-fs .er-cheio .grande-seta { background: var(--ink); color: var(--c); box-shadow: none; }
 .er-total { display: flex; flex-direction: column; gap: 2px; }
 .er-total small { font-size: var(--fs-info); font-weight: 400; color: var(--er-apoio); }
-/* sem erro nenhum: os três passos da revisão */
-.er-passos { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 16px 18px; border-radius: 14px; background: var(--folha); }
-.er-passos > span { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
-.er-passos i { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--sv); color: var(--t-texto); font-style: normal; font-size: var(--fs-info); font-weight: 700; }
+@media (max-width: 1439px) {
+  .er-letras { gap: 7px; }
+  .er-l { width: 26px; height: 26px; font-size: 13px; }
+  .er-fila { height: 26px; }
+  .er-fi { width: 26px; height: 26px; }
+}
+
+/* a letra se risca uma vez por sessão (o estado final já está no HTML; com "reduzir movimento" nada roda) */
+.er-anima .er-l.er-sua .er-risco path { stroke-dasharray: 1; animation: er-risca 320ms var(--curva) 300ms backwards; }
+.er-anima .er-l.er-sua::after { animation: er-sua 180ms ease-out 660ms backwards; }
+.er-fila.er-anima .er-fi .er-risco path { stroke-dasharray: 1; animation: er-risca 200ms var(--curva) calc(820ms + var(--i, 0) * 40ms) backwards; }
+@keyframes er-risca { from { stroke-dashoffset: 1; stroke-opacity: 0; } 10% { stroke-opacity: 1; } to { stroke-dashoffset: 0; } } /* sem o pontinho da ponta redonda antes de o traço começar */
+@keyframes er-sua { from { opacity: 0; transform: translate(-50%, -3px); } to { opacity: 1; transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .er-anima .er-risco path, .er-anima .er-l.er-sua::after { animation: none !important; }
+  .er-cheio:hover .er-folha { transform: none; }
+}

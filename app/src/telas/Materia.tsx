@@ -1,8 +1,8 @@
 import { useRegiao } from '../ui/FiltroRegiao';
 import { filtraTema, questoesTreinoGeral } from '../logica/regiao';
 import { Link, useParams } from 'react-router-dom';
-import { useEffect, useLayoutEffect, useMemo, type CSSProperties, type ReactNode } from 'react';
-import { urlCapa, useMateria, type MateriaCarregada } from '../dados/conteudo';
+import { useEffect, useLayoutEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { urlCapa, useMateria, useQuestaoComTexto, type MateriaCarregada } from '../dados/conteudo';
 import { CAIXA_CAPA } from '../dados/capas';
 import { MATERIAS, ORDEM_MENU, materia as infoMateria } from '../dados/materias';
 import { useEstado, useMateriaEstado } from '../estado/loja';
@@ -15,7 +15,9 @@ import { ArteTreinoMateria, CirculoMateria } from '../ui/IconeMateria';
 import { IcTema } from '../ui/IconeTema';
 import { ProgressoMateria } from '../ui/ProgressoMateria';
 import { COPIAS_CICLO, propsCopia, useRoloHorizontal } from '../ui/rolo';
-import type { MateriaId } from '../dados/tipos';
+import type { Letra, MateriaId } from '../dados/tipos';
+import { trechoDaQuestao } from '../logica/trecho';
+import { fonteDaQuestao } from '../logica/numeroProva';
 import { previasFlash } from '../logica/previasFlash';
 import { comFracoes } from '../ui/Fracao';
 import type { EstadoMateria } from '../estado/tipos';
@@ -245,64 +247,114 @@ export function Materia() {
 /** dias da semana, como no gráfico do Meu progresso */
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 
-/** Bloco "Revise seus erros" da matéria (PROPOSTA de 13/12/2026, segunda versão): quantas questões voltam hoje, a agenda
- *  dos próximos 7 dias em bolinhas (não em colunas, para não se confundir com o gráfico do Meu progresso), os conteúdos
- *  com mais erros e quantas estão em revisão. Com questão para hoje o bloco inteiro fica na cor da matéria e abre a
- *  primeira delas; sem nenhuma, fica calmo e só informa (as questões erradas não se abrem pela aba Revisão: dono, 07/12). */
+/** Bloco "Revise seus erros" da matéria (PROPOSTA de 13/12/2026, terceira versão: "a folha corrigida"). Pedido do dono:
+ *  trazer os erros da própria pessoa e uma referência de erro que mostre de cara para que serve o botão. No centro, uma
+ *  folha de prova com um erro real do aluno (fonte, conteúdo, começo do enunciado) e a fileira de letras com a letra que
+ *  ele marcou riscada em vermelho e "Sua" embaixo, como na tela da questão; a letra certa nunca aparece. Embaixo, a fila
+ *  com as letras marcadas nos outros erros. Com questão para hoje o bloco fica na cor da matéria e abre a questão da
+ *  folha; sem nenhuma, fica calmo e só informa (as erradas não se abrem fora da data: dono, 07/12). */
 function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag: Agenda }) {
+  const agora = Date.now();
   const er = useMemo(() => resumoErros(mc, s, Date.now(), ag), [mc, s, ag]);
   const nomeSub = useMemo(() => new Map(mc.conteudo.modulos.flatMap((x) => x.subs.map((c) => [c.id, c.nome] as const))), [mc]);
   const vazio = er.emRevisao === 0;
-  const faltam = er.proxima !== null ? diasEntre(Date.now(), er.proxima) : 0;
-  const classe = 'grande-item er-bloco' + (er.primeira ? ' er-cheio' : ' er-calmo') + (vazio ? ' er-vazio' : '');
+  const cheio = !!er.primeira;
+  // a folha: em (a) a questão por onde a revisão começa; em (b) a próxima a voltar; em (c) uma folha de exemplo
+  const erroFolha = cheio ? (er.erros.find((x) => x.id === er.primeira) ?? er.erros.find((x) => x.hoje)) : er.erros[0];
+  const folhaId = erroFolha?.id ?? (cheio ? er.primeira : null);
+  const nova = cheio && !erroFolha; // só vencem hoje questões que entram no lugar de retiradas: o aluno ainda não as respondeu
+  const qf = folhaId ? mc.porId.get(folhaId) : undefined;
+  const qt = useQuestaoComTexto(mc.id, qf);
+  const trecho = qt ? trechoDaQuestao(qt) : qt === undefined ? null : undefined; // undefined: o texto ainda carrega
+  const fila = er.erros.filter((x) => x !== erroFolha);
+  const resto = Math.max(0, fila.length - MAX_FILA);
+  const [anima] = useState(() => !vazio && podeAnimar(mc.id));
+  useEffect(() => { if (anima) marcaAnimado(mc.id); }, [anima, mc.id]);
+
+  const sub = qf ? nomeSub.get(qf.sub) || qf.sub : '';
+  const letras = qf ? LETRAS_ALT.filter((l) => l in qf.alts) : [];
+  const fileira = letras.length ? letras : LETRAS_ALT;
+  const letra = erroFolha ? erroFolha.letra : undefined; // null: em branco no simulado
+  const quando = vazio ? 'volta na data certa' : !erroFolha ? '' : erroFolha.hoje ? errouHa(diasEntre(erroFolha.ts, agora)) : voltaEm(diasEntre(agora, erroFolha.vence), erroFolha.vence);
+  const marcou = (l: Letra | null | undefined) => (l === null ? 'deixada em branco' : l ? `você marcou ${l}` : 'questão nova do mesmo conteúdo');
+  const fonte = qf ? fonteDaQuestao(qf) : '';
+  const faltam = er.proxima !== null ? diasEntre(agora, er.proxima) : 0;
+  const principal = vazio ? 'Nenhum erro na revisão'
+    : cheio ? (er.hoje === 1 ? '1 questão volta hoje' : `${er.hoje} questões voltam hoje`)
+      : `Em dia: a próxima volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`;
+  const apoio = vazio ? `Com ${SAIDA} acertos em dias diferentes, a questão sai`
+    : `${er.emRevisao} em revisão` + (er.superadas > 0 ? ` · ${er.superadas} ${er.superadas === 1 ? 'já superada' : 'já superadas'}` : '');
+  const rotulo = vazio
+    ? `Revise seus erros. Nenhum erro na revisão. A questão que você errar volta aqui na data certa, até você acertar ${SAIDA} vezes em dias diferentes.`
+    : cheio
+      ? `Revise seus erros. ${principal}. Abre a primeira: ${fonte}, ${sub}; ${marcou(letra)}.` + (fila.length ? ` Na fila também: ${plural(fila.length, 'questão', 'questões')}.` : '')
+      : `Revise seus erros. Em dia. ${plural(er.emRevisao, 'questão', 'questões')} em revisão. A próxima, ${fonte}, ${sub}, volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}; ${marcou(letra)}.`;
+  const classe = 'grande-item er-bloco' + (cheio ? ' er-cheio' : ' er-calmo') + (vazio ? ' er-vazio' : '');
+
   const miolo = (
     <>
-      <span className="er-cab">
-        <b className="grande-tit">Revise seus erros</b>
-        {vazio ? <span className="grande-p">O que você errar volta aqui na data certa, até você acertar.</span>
-          : er.hoje > 0 ? <span className="er-hoje"><b className="num">{er.hoje}</b><span>{er.hoje === 1 ? 'questão volta hoje' : 'questões voltam hoje'}</span></span>
-            : <span className="er-hoje em-dia"><b>Em dia</b><span>A próxima volta {faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}</span></span>}
-      </span>
-      {vazio ? (
-        <span className="er-passos">
-          <span><i>1</i>Você erra uma questão</span>
-          <span><i>2</i>Ela volta na data certa</span>
-          <span><i>3</i>Com {SAIDA} acertos em dias diferentes, sai</span>
+      <span className="er-cab"><b className="grande-tit">Revise seus erros</b></span>
+      <span className={'er-folha' + (vazio ? ' er-exemplo' : '') + (anima ? ' er-anima' : '')} aria-hidden>
+        {vazio && <span className="er-etq">exemplo</span>}
+        {!vazio && (
+          <span className="er-fonte"><b>{fonte}</b>{trecho !== null && <span className="er-sub"><i className="ponto-sub" /><span>{sub}</span></span>}</span>
+        )}
+        {vazio ? <span className="er-enun er-fig"><b>A questão que você errar aparece aqui</b></span>
+          : trecho === null ? <span className="er-enun er-fig"><b><i className="ponto-sub" /><span>{sub}</span></b><small>Enunciado completo na questão</small></span>
+            : <span className="er-enun">{trecho ? comFracoes(trecho) : null}</span>}
+        <span className="er-linha-l">
+          <span className="er-letras">
+            {fileira.map((l) => {
+              const sua = vazio ? l === 'C' : l === letra;
+              return <span key={l} className={'er-l' + (sua ? ' er-sua' : '')}>{l}{sua && <Risco />}</span>;
+            })}
+          </span>
+          {letra === null && <span className="er-branco">Em branco</span>}
+          {quando && <span className="er-quando">{quando}</span>}
         </span>
-      ) : (
-        <>
-          <span className="er-agenda" role="img" aria-label={`Questões que voltam nos próximos 7 dias: ${er.dias.map((x) => x.n).join(', ')}`}>
-            <span className="er-rot">Próximos 7 dias</span>
-            <span className="er-dias" aria-hidden>
-              {er.dias.map((x, i) => (
-                <span key={x.d} className={'er-dia' + (i === 0 ? ' hoje' : '') + (x.n ? '' : ' zero')}>
-                  <b className="num">{x.n || ''}</b>
-                  <small>{i === 0 ? 'hoje' : SEMANA[new Date(x.d).getDay()]}</small>
-                </span>
-              ))}
-            </span>
-          </span>
-          <span className="er-onde">
-            <span className="er-rot">Conteúdos com mais erros</span>
-            {er.conteudos.slice(0, 2).map((c) => (
-              <span key={c.sub} className="er-linha" title={nomeSub.get(c.sub) || c.sub}><i className="ponto-sub" aria-hidden /><span>{nomeSub.get(c.sub) || c.sub}</span><b className="num">{c.n}</b></span>
-            ))}
-          </span>
-        </>
+        {nova && <span className="er-nova">Questão nova do mesmo conteúdo</span>}
+      </span>
+      {fila.length > 0 && (
+        <span className={'er-fila' + (anima ? ' er-anima' : '')} aria-hidden>
+          <span className="er-rot">Na fila:</span>
+          {fila.slice(0, MAX_FILA).map((x, i) => {
+            const q = mc.porId.get(x.id);
+            const dica = q ? `${fonteDaQuestao(q)} · ${nomeSub.get(q.sub) || q.sub} · ${marcou(x.letra)} · ${x.hoje ? 'volta hoje' : voltaEm(diasEntre(agora, x.vence), x.vence)}` : undefined;
+            return <span key={x.id} className={'er-fi' + (x.hoje ? ' hoje' : '')} title={dica} style={{ ['--i' as string]: i } as CSSProperties}>{x.letra ?? '–'}<Risco /></span>;
+          })}
+          {resto > 0 && <span className="er-mais">+{resto}</span>}
+        </span>
       )}
       <span className="grande-pe">
-        {er.primeira && <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>}
-        <span className="grande-num er-total">
-          {vazio ? 'Nenhum erro na revisão' : plural(er.emRevisao, 'questão em revisão', 'questões em revisão')}
-          {er.superadas > 0 && <small>{plural(er.superadas, 'erro já superado', 'erros já superados')}</small>}
-        </span>
+        {cheio && <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>}
+        <span className="grande-num er-total">{principal}<small>{apoio}</small></span>
       </span>
     </>
   );
-  return er.primeira
-    ? <Link to={`/m/${mc.id}/q/${er.primeira}?ctx=revisao`} className={classe}>{miolo}</Link>
-    : <div className={classe}>{miolo}</div>;
+  return cheio && folhaId
+    ? <Link to={`/m/${mc.id}/q/${folhaId}?ctx=revisao`} className={classe} aria-label={rotulo}>{miolo}</Link>
+    : <div className={classe} role="group" aria-label={rotulo}>{miolo}</div>;
 }
+
+const LETRAS_ALT: Letra[] = ['A', 'B', 'C', 'D', 'E'];
+/** letras dos outros erros na fila do bloco "Revise seus erros"; o que passar disso vira "+N" */
+const MAX_FILA = 5;
+const errouHa = (d: number) => (d <= 0 ? 'errou hoje' : d === 1 ? 'errou ontem' : `errou há ${d} dias`);
+const voltaEm = (k: number, d: number) => (k <= 1 ? 'volta amanhã' : k < 7 ? `volta ${SEMANA[new Date(d).getDay()]}` : `volta ${new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}`);
+
+/** traço de caneta sobre a letra marcada */
+function Risco() {
+  return <svg className="er-risco" viewBox="0 0 30 30" aria-hidden><path d="M6 24 L24 6" pathLength={1} /></svg>;
+}
+
+/* a letra se risca uma vez por sessão em cada matéria (e nunca com "reduzir movimento"); o estado final já está no HTML */
+function podeAnimar(m: string): boolean {
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    return sessionStorage.getItem('er-riscado-' + m) !== '1';
+  } catch { return false; }
+}
+function marcaAnimado(m: string) { try { sessionStorage.setItem('er-riscado-' + m, '1'); } catch { /* sem armazenamento: só não marca */ } }
 
 function PreviasFlash({ mc }: { mc: MateriaCarregada }) {
   const previas = useMemo(() => previasFlash(mc.conteudo.flash, mc.conteudo.modulos), [mc]);
