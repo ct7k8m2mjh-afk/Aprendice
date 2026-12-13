@@ -21,6 +21,14 @@ export function corretorDe(m: MateriaId, cartoes: Flashcard[]) {
 
 const TIPO: Record<string, string> = { conceito: 'Conceito', formula: 'Fórmula', identificar: 'Como identificar', comparar: 'Comparação', processo: 'Processo', exemplo: 'Exemplo', imagem: 'Com imagem' };
 
+const HESITA = /\b(acho|talvez|chutei|chute|esqueci|n[aã]o (lembro|sei|tenho certeza))\b/i;
+function cap1(x: string) { const t = String(x).trim(); return t.charAt(0).toUpperCase() + t.slice(1); }
+/** fonte do cartão (regra do dono: material de estudo sempre com fonte; protótipo, fonteCartao) */
+function linkFonte(f?: string) {
+  const mu = String(f || '').match(/https?:\/\/[^\s·]+/); if (!mu) return null;
+  return { url: mu[0], dom: mu[0].replace(/^https?:\/\/(www\.)?/, '').split('/')[0] };
+}
+
 function rotuloVer(v: Veredito) { return v === 'certo' ? 'Parece certo' : v === 'quase' ? 'Quase' : 'Não bateu'; }
 
 export function Gosto({ m, id, tipo, mod }: { m: MateriaId; id: string; tipo?: string; mod?: string }) {
@@ -32,12 +40,12 @@ export function Gosto({ m, id, tipo, mod }: { m: MateriaId; id: string; tipo?: s
       <span>Curtiu este cartão?</span>
       <button className="chip" aria-pressed={g === 1} onClick={() => vota(1)}>Sim</button>
       <button className="chip" aria-pressed={g === -1} onClick={() => vota(-1)}>Não</button>
-      {g === -1 && <small className="fraco">Ele sai das próximas sessões.</small>}
+      <small className="fraco">{g === -1 ? 'Ele sai das próximas sessões.' : g === 1 ? 'Anotado.' : '“Não” tira o cartão das próximas sessões.'}</small>
     </div>
   );
 }
 
-export function BotoesNota({ aoNotar, sugestao, rec }: { aoNotar: (n: Nota) => void; sugestao?: Nota | null; rec?: Parameters<typeof quandoVolta>[0] }) {
+export function BotoesNota({ aoNotar, sugestao, rec, foca }: { aoNotar: (n: Nota) => void; sugestao?: Nota | null; rec?: Parameters<typeof quandoVolta>[0]; foca?: boolean }) {
   // teclas 1, 2 e 3 só levam o foco ao botão (Errei, Quase, Acertei); quem confirma é o aluno, com Enter ou clique.
   // Antes a tecla já gravava a nota e pulava o cartão sem o aluno escolher (dono, 01/12).
   const grupo = useRef<HTMLDivElement>(null);
@@ -55,12 +63,25 @@ export function BotoesNota({ aoNotar, sugestao, rec }: { aoNotar: (n: Nota) => v
     addEventListener('keydown', f);
     return () => removeEventListener('keydown', f);
   }, []);
+  // depois da correção o foco vai ao botão sugerido: Enter confirma, Tab troca (o campo some e o foco não cai no começo da página)
+  useEffect(() => {
+    if (!foca || !grupo.current) return;
+    const g = grupo.current;
+    (g.querySelector<HTMLButtonElement>('.nota.sugerida') || g.querySelector<HTMLButtonElement>('.nota'))?.focus({ preventScroll: true });
+    // se os botões ficaram abaixo da dobra, sobe a tela o bastante para eles aparecerem, sem esconder o veredito atrás da barra
+    const ver = g.closest('.flashcard')?.querySelector('.fc-veredito');
+    const falta = g.getBoundingClientRect().bottom + 24 - innerHeight;
+    if (falta > 0 && ver) {
+      const max = ver.getBoundingClientRect().top - 132;
+      scrollBy({ top: Math.max(0, Math.min(falta, max)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  }, [foca]);
   return (
     <div className="notas" role="group" aria-label="Como foi" ref={grupo}>
-      <span className="fraco">Como foi?</span>
+      <span className="fraco notas-pq">Como foi? Você decide.<small>Teclas 1, 2 e 3 escolhem · Enter confirma</small></span>
       {([['e', 'Errei', 1], ['q', 'Quase', 2], ['a', 'Acertei', 3]] as [Nota, string, number][]).map(([n, t, k]) => (
         <button key={n} className={'nota n-' + n + (sugestao === n ? ' sugerida' : '')} onClick={() => aoNotar(n)}>
-          <b>{t}</b><small>{quandoVolta(rec, n, Date.now(), agendaDe(pegaEstado()))}</small><kbd>{k}</kbd>
+          {sugestao === n && <i className="nota-sug">sugerido</i>}<b>{t}</b><small>{quandoVolta(rec, n, Date.now(), agendaDe(pegaEstado()))}</small><kbd>{k}</kbd>
         </button>
       ))}
     </div>
@@ -99,7 +120,9 @@ function FlashcardCartao({ m, c, todos, aoNotar, usarIA = true, tema, conteudo }
     } else { setCor(corrige(c, resp)); setOrigem('local'); }
     setFase('verso');
   };
-  const sug: Nota | null = cor ? (cor.veredito === 'certo' ? 'a' : cor.veredito === 'quase' ? 'q' : 'e') : origem === 'nao-sei' ? 'e' : null;
+  // resposta com dúvida ("acho que…") não recebe Acertei sugerido: acerto no chute conta como não sabido (Método, pilar 3; protótipo)
+  const hesita = !!cor && cor.veredito === 'certo' && HESITA.test(resp);
+  const sug: Nota | null = cor ? (cor.veredito === 'certo' ? (hesita ? 'q' : 'a') : cor.veredito === 'quase' ? 'q' : 'e') : origem === 'nao-sei' ? 'e' : null;
   const img = c.img ? (EH_PREVIA ? null : urlFlashImg(m, c.img)) : null;
 
   return (
@@ -116,9 +139,9 @@ function FlashcardCartao({ m, c, todos, aoNotar, usarIA = true, tema, conteudo }
       ) : <div className="fc-topo"><span className="etq cor">{TIPO[c.tipo || (c.img ? 'imagem' : '')] || 'Flashcard'}</span></div>}
       {img && <img className="fc-img" src={img} alt="" />}
       <h2 className="fc-frente">{comFracoes(c.frente)}</h2>
-      <label className="fc-lab" htmlFor={'fc-' + c.id}><Icone nome="caneta" tam={17} /> Escreva a resposta com suas palavras</label>
+      {fase !== 'verso' && <><label className="fc-lab" htmlFor={'fc-' + c.id}><Icone nome="caneta" tam={17} /> Escreva a resposta com suas palavras</label>
       <textarea id={'fc-' + c.id} ref={inp} className="fc-resp" rows={3} value={resp} readOnly={fase !== 'pergunta'} placeholder="Escreva aqui o que você lembra"
-        onChange={(e) => setResp(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (fase === 'pergunta') corrigir(); } }} />
+        onChange={(e) => setResp(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (fase === 'pergunta') corrigir(); } }} /></>}
       {fase === 'pergunta' && (
         <div className="fc-acoes fc-acoes-ini">
           <button className="btn fc-corr" onClick={() => corrigir()}><Icone nome="check" /> Corrigir</button>
@@ -127,23 +150,34 @@ function FlashcardCartao({ m, c, todos, aoNotar, usarIA = true, tema, conteudo }
         </div>
       )}
       {fase === 'corrigindo' && <p className="fc-corrigindo fraco" role="status"><span className="giro-p" /> Corrigindo…</p>}
-      {fase === 'verso' && (
+      <div className="fc-vivo" aria-live="polite">
+      {fase === 'verso' && (() => {
+        const v: Veredito | 'nao' = cor ? cor.veredito : 'nao';
+        const tit = v === 'nao' ? 'Resposta' : v === 'certo' ? (hesita ? 'Parece certo' : 'Certo') : v === 'quase' ? 'Quase' : 'Ainda não';
+        const ic = v === 'certo' ? 'check' : v === 'quase' ? 'alvo' : v === 'nao' ? 'olho' : 'fechar';
+        const com = v === 'nao' ? 'Sem problema: leia a resposta-modelo com calma. Este cartão volta ainda hoje, para você tentar de novo.' : cor!.comentario;
+        const fonte = linkFonte(c.fonte);
+        return (
         <div className="fc-verso">
-          {cor && (
-            <div className={'fc-veredito v-' + cor.veredito}>
-              <b>{rotuloVer(cor.veredito)}</b>
-              <p>{cor.comentario}</p>
-              {cor.faltou.length > 0 && cor.veredito !== 'certo' && <p className="fraco">Faltou: {cor.faltou.join('; ')}</p>}
-              <small className="fraco">{origem === 'ia-simulada' ? 'Correção feita no próprio aparelho' : 'Correção automática'}. É uma sugestão: a decisão final é sua.</small>
-            </div>
+          <div className={'fc-veredito v-' + v}>
+            <p className="fc-ver-cab"><Icone nome={ic as never} tam={26} /><b>{tit}</b>{v !== 'nao' && <small>Correção automática: confira você</small>}</p>
+            <p className="fc-ver-com">{com}</p>
+            {cor && cor.faltou.length > 0 && cor.veredito !== 'certo' && <p className="fc-ver-falta"><b>O que faltou:</b> {cor.faltou.map(cap1).join(' · ')}</p>}
+          </div>
+          <div className={'fc-cmp' + (resp.trim() ? '' : ' so')}>
+            {resp.trim() && <div className="fc-sua"><span>Sua resposta</span><p>{resp.trim()}</p></div>}
+            <div className="fc-modelo"><span>Resposta-modelo</span><p>{comFracoes(c.verso)}</p></div>
+          </div>
+          {c.erro_comum && v !== 'certo' && <p className="fc-cuid"><b>Cuidado</b>{comFracoes(c.erro_comum)}</p>}
+          {(fonte || c.credito) && (
+            <p className="fc-fonte"><Icone nome="livro" tam={16} /><span>{fonte ? <>Fonte: <a href={fonte.url} target="_blank" rel="noopener noreferrer">{fonte.dom}</a></> : null}{fonte && c.credito ? ' · ' : ''}{c.credito ? `Imagem: ${c.credito}` : ''}</span></p>
           )}
-          <div className="fc-modelo"><span className="fraco">Resposta-modelo</span><p>{comFracoes(c.verso)}</p></div>
-          {c.erro_comum && <p className="fc-erro"><b>Erro comum: </b>{comFracoes(c.erro_comum)}</p>}
-          {c.credito && <p className="fc-fonte fraco">Imagem: {c.credito}</p>}
           <Gosto m={m} id={c.id} tipo={c.tipo || (c.img ? 'imagem' : 'conceito')} mod={c.mod} />
-          <BotoesNota aoNotar={(n) => aoNotar(n, origem)} sugestao={sug} rec={s.flash[c.id]} />
+          <BotoesNota aoNotar={(n) => aoNotar(n, origem)} sugestao={sug} rec={s.flash[c.id]} foca />
         </div>
-      )}
+        );
+      })()}
+      </div>
     </article>
   );
 }
