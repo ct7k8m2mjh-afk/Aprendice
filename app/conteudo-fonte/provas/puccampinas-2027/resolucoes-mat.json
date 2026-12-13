@@ -13,8 +13,8 @@
     "texto": "Primeiro ache o vértice: n é o x do vértice e m é o valor máximo f(n). Depois calcule log_n m mudando para a base 10, onde valem os logs dados. Fatore 48 e 12 em 2 e 3.",
     "formulas": [
      "xv = −b/(2a)",
-     "log_n m = log m ÷ log n",
-     "log(a · b) = log a + log b; log a^k = k · log a"
+     "logₙ m = (log m)/(log n)",
+     "log (a × b) = log a + log b | log aᵏ = k × log a"
     ],
     "simbolos": [
      [
@@ -39,45 +39,44 @@
    "passos": [
     {
      "faz": "Calcule o x do vértice",
-     "conta": "xv = −18/(2 · (−3/4)) = −18/(−3/2) = 12 → n = 12",
-     "porque": "Com a = −3/4 < 0, a parábola tem concavidade para baixo e o vértice é o máximo.",
+     "conta": "xv = −18/(2 × (−3/4)) = −18/(−3/2) = 12",
+     "porque": "O x do vértice da parábola ax² + bx + c é −b/(2a), com a = −3/4 e b = 18 da função. Como a < 0, a parábola tem concavidade para baixo e o vértice é o ponto de máximo: n = 12.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o valor máximo",
-     "conta": "f(12) = −(3/4) · 144 + 18 · 12 − 60 = −108 + 216 − 60 = 48 → m = 48",
-     "porque": "O valor máximo é a função calculada no x do vértice.",
+     "conta": "f(12) = −(3/4) × 144 + 18 × 12 − 60 = −108 + 216 − 60 = 48",
+     "porque": "O valor máximo é a função calculada no x do vértice: m = 48.",
      "tipo": "calcular"
     },
     {
      "faz": "Mude para a base 10",
-     "conta": "log_12 48 = log 48/log 12 = log (2⁴ · 3)/log (2² · 3)",
-     "porque": "Os logs dados são de base 10; 48 = 16 · 3 e 12 = 4 · 3.",
+     "conta": "log₁₂ 48 = (log 48)/(log 12) = (log (2⁴ × 3))/(log (2² × 3))",
+     "porque": "Mudança de base: logₙ m = (log m)/(log n), com log na base 10, onde valem os logs dados. E 48 = 16 × 3 = 2⁴ × 3, 12 = 4 × 3 = 2² × 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os logs dados",
-     "conta": "(4 · 0,30 + 0,48)/(2 · 0,30 + 0,48) = 1,68/1,08 = 168/108 = 14/9",
-     "porque": "Dividindo 168 e 108 por 12, sobra 14/9.",
+     "conta": "(4 × 0,30 + 0,48)/(2 × 0,30 + 0,48) = 1,68/1,08 = 14/9",
+     "porque": "Log do produto é a soma dos logs e log da potência desce o expoente: log (2⁴ × 3) = 4 × log 2 + log 3. Dividindo 168 e 108 por 12, sobra 14/9.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "log_12 48 = 14/9 → alternativa D",
-     "porque": "É o logaritmo do máximo (48) na base do ponto de máximo (12).",
+     "porque": "É o logaritmo do máximo (48) na base do ponto de máximo (12): 14/9, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 14/9",
    "checagem": "Ordem de grandeza: 12¹ = 12 e 12² = 144; como 48 está entre eles, o log fica entre 1 e 2. E 14/9 ≈ 1,56, porque 48 = 12 · 4 e log_12 4 = 0,60/1,08 ≈ 0,56: 1 + 0,56 = 1,56.",
    "erradas": {
-    "A": "9/5 não confere: com os logs dados, 1,08 · 9/5 = 1,944, e log 48 = 1,68; 12^(9/5) daria cerca de 88, não 48.",
-    "B": "16/9 não confere: 1,08 · 16/9 = 1,92 ≠ 1,68; 12^(16/9) daria cerca de 83, não 48.",
-    "C": "5/3 não confere: 1,08 · 5/3 = 1,80 ≠ 1,68; 12^(5/3) daria cerca de 63, não 48.",
-    "E": "Quem marca E fatora 12 como 2 · 3 · 3, mas isso dá 18. Assim, log 12 vira 0,30 + 2 · 0,48 = 1,26, e 1,68/1,26 = 4/3. O certo é 12 = 2 · 2 · 3, com log 12 = 1,08."
+    "A": "9/5 não confere: exigiria log 48 = 1,08 × 9/5 ≈ 1,94, mas com os logs dados log 48 = 4 × 0,30 + 0,48 = 1,68. A razão é 1,68/1,08 = 14/9.",
+    "B": "16/9 não confere: exigiria log 48 = 1,08 × 16/9 = 1,92, mas log 48 = 4 × 0,30 + 0,48 = 1,68. A razão é 1,68/1,08 = 14/9.",
+    "C": "5/3 não confere: exigiria log m = 1,08 × 5/3 = 1,80 = 6 × 0,30, isto é, um valor máximo 64. Mas f(12) = −108 + 216 − 60 = 48, e log₁₂ 48 = 14/9.",
+    "E": "Quem marca a alternativa E fatora 12 como 2 × 3 × 3, mas isso dá 18. Assim, log 12 vira 0,30 + 2 × 0,48 = 1,26, e 1,68/1,26 = 4/3. O certo é 12 = 2 × 2 × 3, com log 12 = 1,08."
    },
-   "armadilha": "A base do log é o x do vértice (12) e o logaritmando é o valor máximo (48); trocar dá log_48 12 = 9/14.",
-   "alerta": "",
+   "armadilha": "Fatorar 12 errado, como 2 × 3 × 3: log 12 vira 0,30 + 2 × 0,48 = 1,26 e a razão 1,68/1,26 = 4/3, a alternativa E. Como 12 = 2² × 3, log 12 = 1,08 e a resposta é 14/9.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa D, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O logaritmo do valor máximo de f na base do ponto de máximo.",
     "chave": "Vértice (12, 48) e log 48/log 12 = 1,68/1,08 = 14/9.",
@@ -92,19 +91,19 @@
   ],
   "quadro": [
    {
-    "linha": "xv = −18/(−3/2) = 12",
+    "linha": "xv = −18/(2 × (−3/4)) = −18/(−3/2) = 12",
     "nota": "n: x do vértice"
    },
    {
-    "linha": "f(12) = −108 + 216 − 60 = 48",
+    "linha": "f(12) = −(3/4) × 144 + 18 × 12 − 60 = −108 + 216 − 60 = 48",
     "nota": "m: valor máximo"
    },
    {
-    "linha": "log 48/log 12 = (4 · 0,30 + 0,48)/(2 · 0,30 + 0,48)",
+    "linha": "log₁₂ 48 = (log 48)/(log 12) = (log (2⁴ × 3))/(log (2² × 3))",
     "nota": "mudança de base"
    },
    {
-    "linha": "1,68/1,08 = 14/9",
+    "linha": "(4 × 0,30 + 0,48)/(2 × 0,30 + 0,48) = 1,68/1,08 = 14/9",
     "nota": "simplifica por 12"
    }
   ],
@@ -118,7 +117,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7b9b3e8f": {
   "n": "22",

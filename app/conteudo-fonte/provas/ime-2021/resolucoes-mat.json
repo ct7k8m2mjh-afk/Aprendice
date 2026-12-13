@@ -1167,44 +1167,38 @@
    "passos": [
     {
      "faz": "Limite a área por baixo",
-     "conta": "ln 2 + ln 3 + … + ln 9 → ln(2 · 3 · … · 9) → ln(9!) ≈ 12,80 → A > ln(9!)",
-     "porque": "Em cada faixa [k, k + 1], o retângulo de altura ln k fica inteiro abaixo da curva. Como ln cresce de verdade, sobra área acima dele.",
+     "conta": "S₁ = ln 2 + ln 3 + … + ln 9 → S₁ = ln(2 × 3 × … × 9) → S₁ = ln(9!) = 7 × ln 2 + 4 × ln 3 + ln 5 + ln 7 ≈ 12,80",
+     "porque": "A é a área do enunciado. Em cada faixa de x = k a x = k + 1, o retângulo de largura 1 e altura ln k fica inteiro embaixo da curva y = ln x, que é crescente; então A > S₁. O log do produto é a soma dos logs, e 9! (fatorial) = 1 × 2 × … × 9 = 2⁷ × 3⁴ × 5 × 7; com ln 2 ≈ 0,69, ln 3 ≈ 1,10, ln 5 ≈ 1,61 e ln 7 ≈ 1,95, dá ≈ 12,80.",
      "tipo": "calcular"
     },
     {
      "faz": "Limite a área por cima",
-     "conta": "ln 3 + ln 4 + … + ln 10 → ln(10!/2) → ln(9!) + ln 5 ≈ 14,41 → A < ln(9!) + ln 5",
-     "porque": "O retângulo de altura ln(k + 1) cobre a curva na faixa. O produto 3 · 4 · … · 10 é 10!/2, e 10!/2 = 9! · 5.",
+     "conta": "S₂ = ln 3 + ln 4 + … + ln 10 → S₂ = ln(3 × 4 × … × 10) → S₂ = ln(9! × 5) = ln(9!) + ln 5 ≈ 14,41",
+     "porque": "O retângulo de altura ln(k + 1) cobre a curva na faixa, então A < S₂. 3 × 4 × … × 10 = 10!/2 = 9! × 5, e o log do produto é a soma: ln(9!) + ln 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a alternativa B",
      "conta": "A > ln(9!) → ln A > ln(ln 9!) | ln A < A < ln(9!) + ln 5 < ln(9!) + 2",
-     "porque": "ln é crescente, então a primeira desigualdade passa para os logs. Na segunda, ln A < A vale para todo A > 0, e ln 5 < 2 porque e² ≈ 7,39 > 5.",
+     "porque": "ln é crescente, então a primeira desigualdade passa para os logs. Na segunda, ln A < A vale para todo A > 0 (e^A é sempre maior que A), e ln 5 < 2 porque e² ≈ 7,39 > 5.",
      "tipo": "comparar"
     },
     {
      "faz": "Descarte as outras com os mesmos limites",
-     "conta": "A > ln(9!) > ln(160 000) = ln(20⁴) | A < ln(10!/2) | e^(−A) < 1/9! | 10 ln 10 − 2 ln 2 − 10 ≈ 11,64 < 12,80",
-     "porque": "Cada uma contradiz uma das duas somas: 9! = 362 880 passa de 20⁴; C exige a soma de cima; D inverte A > ln(9!); o teto de E fica abaixo da soma de baixo.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Marque a que sobrou",
-     "conta": "ln(ln 9!) ≤ ln A ≤ 2 + ln(9!) → alternativa B",
-     "porque": "Só a alternativa B é compatível com ln(9!) < A < ln(9!) + ln 5.",
+     "conta": "A > ln(9!) > ln(160 000) = ln(20⁴) | A < ln(10!/2) | e^(−A) < 1/9! | 10 ln 10 − 2 ln 2 − 10 ≈ 10 × 2,303 − 2 × 0,693 − 10 ≈ 11,64 < 12,80",
+     "porque": "Cada uma contradiz uma das duas somas: 9! = 362 880 passa de 20⁴ = 160 000 (cai a alternativa A); a alternativa C exige a soma de cima; a alternativa D inverte A > ln(9!); o teto da alternativa E fica abaixo da soma de baixo. Sobra a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — ln(ln(9!)) ≤ ln(A) ≤ 2 + ln(9!)",
    "checagem": "Estime A pela média das duas somas: (12,80 + 14,41)/2 ≈ 13,6. Então ln A ≈ ln 13,6 ≈ 2,61, que fica entre ln(12,80) ≈ 2,55 e 2 + 12,80 = 14,80, como B afirma.",
    "erradas": {
-    "A": "A ≤ ln(20⁴) não confere: 20⁴ = 160 000 e 9! = 362 880, então ln(20⁴) ≈ 11,98 < ln(9!) ≈ 12,80 < A.",
-    "C": "A ≥ ln(10!) − ln(2) não confere: ln(10!/2) ≈ 14,41 é a soma dos retângulos por cima da curva, e a área fica estritamente abaixo dela.",
-    "D": "1/9! ≤ e^(−A) não confere: ela equivale a A ≤ ln(9!), mas A > ln(9!) pelos retângulos por baixo. A parte e^(−A) < 20⁻⁴ é verdadeira, mas não basta.",
-    "E": "O teto de E sai da área exata 10 ln 10 − 2 ln 2 − 8 sem o + 2 do limite inferior: 10 ln 10 − 2 ln 2 − 10 ≈ 11,64, abaixo de ln(9!) ≈ 12,80 < A."
+    "A": "Esta exige a área abaixo de ln(20⁴) = ln 160 000; mas a área passa de ln(9!) = ln 362 880, que é maior. O engano mais perto é achar 20⁴ maior que 9! só porque 20 é maior que 9.",
+    "C": "Esta troca os retângulos: a soma ln 3 + … + ln 10 = ln(10!) − ln 2 ≈ 14,41 usa as alturas do lado direito de cada faixa, que ficam por cima da curva. Por isso a área é menor que essa soma, e não maior.",
+    "D": "Esta sai de não inverter a desigualdade ao passar para e^(−A): de A > ln(9!) vem e^(−A) < e^(−ln 9!) = 1/9!, porque e^(−x) diminui quando x cresce. A segunda parte, e^(−A) < 20⁻⁴, é verdadeira, mas a primeira está ao contrário.",
+    "E": "O teto desta sai de calcular a área exata, 10 ln 10 − 2 ln 2 − 8 ≈ 13,64, e perder o + 2 que vem do limite inferior: 10 ln 10 − 2 ln 2 − 10 ≈ 11,64 fica abaixo de ln(9!) ≈ 12,80, que é menor que a área."
    },
-   "armadilha": "Confundir os retângulos: os de altura no lado esquerdo ficam por baixo (dão ln 9!) e os do lado direito ficam por cima (dão ln(10!/2)), porque ln x é crescente.",
+   "armadilha": "Trocar os retângulos: achar que os de altura no lado direito (ln 3 + … + ln 10 = ln(10!) − ln 2) ficam por baixo da curva e marcar a alternativa C. Como ln x é crescente, esses ficam por cima, e a área é menor que essa soma.",
    "alerta": "",
    "essencial": {
     "pede": "Qual desigualdade sobre a área A sob y = ln x, de x = 2 a x = 10, é verdadeira.",
@@ -1220,19 +1214,15 @@
   ],
   "quadro": [
    {
-    "linha": "ln 2 + … + ln 9 = ln(9!) ≈ 12,80",
-    "nota": "retângulos por baixo"
+    "linha": "S₁ = ln(9!) = 7 × ln 2 + 4 × ln 3 + ln 5 + ln 7 ≈ 12,80",
+    "nota": "retângulos por baixo: A > S₁"
    },
    {
-    "linha": "ln 3 + … + ln 10 = ln(10!/2) ≈ 14,41",
-    "nota": "retângulos por cima"
+    "linha": "S₂ = ln(9! × 5) = ln(9!) + ln 5 ≈ 14,41",
+    "nota": "retângulos por cima: A < S₂"
    },
    {
-    "linha": "ln(9!) < A < ln(9!) + ln 5",
-    "nota": "a área fica entre as duas somas"
-   },
-   {
-    "linha": "ln(ln 9!) < ln A < A < ln(9!) + 2",
+    "linha": "ln A < A < ln(9!) + ln 5 < ln(9!) + 2",
     "nota": "ln crescente; ln A < A; ln 5 < 2"
    }
   ],
@@ -1246,7 +1236,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7c448baa": {
   "n": "11",

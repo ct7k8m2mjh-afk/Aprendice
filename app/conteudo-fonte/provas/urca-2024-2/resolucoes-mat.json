@@ -824,7 +824,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Leve log₅ 28 para a base 10: log 28 ÷ log 5. O numerador sai de 28 = 4 × 7. O denominador é o truque: 5 = 10/2, então log 5 = 1 − log 2, e log 2 é metade de log 4.",
+    "texto": "Leve log₅ 28 para a base 10: log 28/log 5. O numerador sai de 28 = 4 × 7. O denominador é o truque: 5 = 10/2, então log 5 = 1 − log 2, e log 2 é metade de log 4.",
     "formulas": [
      "log_5 28 = log 28/log 5",
      "log 5 = log (10/2) = 1 − log 2",
@@ -846,43 +846,37 @@
     {
      "faz": "Mude a base",
      "conta": "log₅ 28 = log 28/log 5",
-     "porque": "Mudança de base para a base 10, onde estão os dados.",
+     "porque": "Mudança de base: log₅ 28 é o log de 28 dividido pelo log de 5, os dois numa mesma base. Use a base 10 (log sem base), onde estão os dados.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o numerador",
      "conta": "log 28 = log (4 × 7) = x + y",
-     "porque": "Log do produto é soma.",
+     "porque": "Log do produto é soma: log 4 = x e log 7 = y pelo enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o denominador",
      "conta": "log 5 = log 10 − log 2 = 1 − x/2",
-     "porque": "5 = 10/2; log 10 = 1; log 2 = metade de log 4.",
+     "porque": "5 = 10/2, e log do quociente é diferença; log 10 = 1; e log 4 = log 2² = 2 log 2, então log 2 = x/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique a fração",
      "conta": "(x + y)/(1 − x/2) = 2(x + y)/(2 − x)",
-     "porque": "Multiplique em cima e embaixo por 2 para tirar a fração do denominador.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Responda",
-     "conta": "2(x + y)/(2 − x) → alternativa D",
-     "porque": "É a forma da alternativa D.",
+     "porque": "Multiplique em cima e embaixo por 2 para tirar a fração do denominador: 2 × (1 − x/2) = 2 − x. Dá 2(x + y)/(2 − x), alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 2(x + y)/(2 − x)",
    "checagem": "Com números: x = log 4 ≈ 0,602 e y = log 7 ≈ 0,845 dão 2 × 1,447/1,398 ≈ 2,070, e de fato 5^2,070 ≈ 28.",
    "erradas": {
-    "A": "(x + 2y)/(2 − x) não confere: dá cerca de 1,640, e log₅ 28 ≈ 2,070.",
-    "B": "(2x + y)/(1 − x) não confere: dá cerca de 5,150, e log₅ 28 ≈ 2,070.",
-    "C": "(x + y)/(1 − x) sai de usar log 5 = 1 − log 4, tomando x como log 2; dá cerca de 3,637.",
+    "A": "(x + 2y)/(2 − x) sai de multiplicar por 2 só o y ao tirar a fração do denominador: 2(x + y) vira x + 2y. O 2 multiplica o numerador inteiro: 2(x + y) = 2x + 2y, e a resposta é 2(x + y)/(2 − x).",
+    "B": "(2x + y)/(1 − x) sai de tomar x como log 2: aí 28 = 2² × 7 dá log 28 = 2x + y, e log 5 = 1 − log 2 = 1 − x. Mas x é log 4: log 28 = log (4 × 7) = x + y e log 2 = x/2.",
+    "C": "(x + y)/(1 − x) acerta o numerador, log 28 = x + y, mas no denominador troca log 2 por x e escreve log 5 = 1 − x. Só que x é log 4; log 2 é a metade, x/2, e log 5 = 1 − x/2.",
     "E": "(x + y)/(2 − x) sai de esquecer de multiplicar o numerador por 2 ao tirar a fração do denominador; dá cerca de 1,035."
    },
-   "armadilha": "x é log 4, não log 2: log 5 = 1 − x/2.",
+   "armadilha": "x é log 4, não log 2: quem usa log 5 = 1 − x no denominador chega a (x + y)/(1 − x), alternativa C. Como log 4 = 2 log 2, log 2 = x/2 e log 5 = 1 − x/2.",
    "alerta": "",
    "essencial": {
     "pede": "log₅ 28 em função de x = log 4 e y = log 7.",
@@ -902,11 +896,11 @@
     "nota": "mudança de base"
    },
    {
-    "linha": "log 28 = x + y",
+    "linha": "log 28 = log (4 × 7) = x + y",
     "nota": "28 = 4 × 7"
    },
    {
-    "linha": "log 5 = 1 − x/2",
+    "linha": "log 5 = log 10 − log 2 = 1 − x/2",
     "nota": "5 = 10/2, log 2 = x/2"
    },
    {
@@ -924,7 +918,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1c5351e6": {
   "n": "28",

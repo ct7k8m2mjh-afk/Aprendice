@@ -367,8 +367,8 @@
    "passos": [
     {
      "faz": "Liste os candidatos",
-     "conta": "2^k + 1: 2, 3, 5, 9, 17, 33, 65, 129",
-     "porque": "Com k de 0 a 7; o seguinte, 257, passa de 130.",
+     "conta": "log₂ (x − 1) = k → x − 1 = 2^k → x = 2^k + 1 | 2^k + 1: 2, 3, 5, 9, 17, 33, 65, 129",
+     "porque": "Pela definição de logaritmo (o log é o expoente), log₂ (x − 1) = k inteiro quer dizer x − 1 = 2^k. Primo é o número maior que 1 que só se divide por 1 e por ele mesmo; como x ≥ 2, x − 1 ≥ 1 e k vai de 0 a 7 (2^8 + 1 = 257 passa de 130).",
      "tipo": "calcular"
     },
     {
@@ -379,8 +379,8 @@
     },
     {
      "faz": "Some",
-     "conta": "2 + 3 + 5 + 17 = 27 → alternativa B",
-     "porque": "São os elementos de B.",
+     "conta": "2 + 3 + 5 + 17 = 27",
+     "porque": "São os elementos do conjunto B: a soma é 27, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -392,7 +392,7 @@
     "D": "10 é a soma 2 + 3 + 5; falta o 17, que é primo e tem 17 − 1 = 16 = 2⁴.",
     "E": "60 = 27 + 33: sai de contar 33 como primo, mas 33 = 3 × 11. A soma certa é 2 + 3 + 5 + 17 = 27."
    },
-   "armadilha": "Esquecer o 2: log₂ (2 − 1) = log₂ 1 = 0, que é inteiro.",
+   "armadilha": "Achar que 129 é primo (não é par nem termina em 5): 129 = 3 × 43. Contando o 129, a soma vira 27 + 129 = 156, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos elementos de B.",
@@ -408,40 +408,32 @@
   ],
   "quadro": [
    {
-    "linha": "x − 1 = 2^k",
-    "nota": "log₂ (x − 1) inteiro"
+    "linha": "log₂ (x − 1) = k → x − 1 = 2^k → x = 2^k + 1",
+    "nota": "definição de logaritmo"
    },
    {
-    "linha": "x = 2^k + 1",
-    "nota": "soma 1"
-   },
-   {
-    "linha": "x ∈ {2, 3, 5, 9, 17, 33, 65, 129}",
+    "linha": "2^k + 1: 2, 3, 5, 9, 17, 33, 65, 129",
     "nota": "k de 0 a 7"
    },
    {
-    "linha": "9 = 3 · 3",
+    "linha": "9 = 3 × 3",
     "nota": "não é primo"
    },
    {
-    "linha": "33 = 3 · 11",
+    "linha": "33 = 3 × 11",
     "nota": "não é primo"
    },
    {
-    "linha": "65 = 5 · 13",
+    "linha": "65 = 5 × 13",
     "nota": "não é primo"
    },
    {
-    "linha": "129 = 3 · 43",
+    "linha": "129 = 3 × 43",
     "nota": "não é primo"
-   },
-   {
-    "linha": "B = {2, 3, 5, 17}",
-    "nota": "sobram os primos"
    },
    {
     "linha": "2 + 3 + 5 + 17 = 27",
-    "nota": "soma"
+    "nota": "soma dos primos"
    }
   ],
   "visual": null,
@@ -454,7 +446,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P20a37d79": {
   "n": "9",

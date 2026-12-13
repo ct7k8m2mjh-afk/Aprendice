@@ -474,38 +474,37 @@
    "passos": [
     {
      "faz": "Localize as duas magnitudes",
-     "conta": "06/02: M1 = 7,8 | 27/02: M2 = 5,8",
-     "porque": "Segundo o texto I, o terremoto de 6 de fevereiro teve magnitude 7,8; segundo o texto II, o de 27 de fevereiro teve 5,8.",
+     "conta": "M1 = 7,8 | M2 = 5,8",
+     "porque": "M1 é a magnitude do terremoto de 06 de fevereiro (texto I: 7,8) e M2 a do de 27 de fevereiro (texto II: 5,8).",
      "tipo": "localizar"
     },
     {
      "faz": "Subtraia as duas fórmulas",
      "conta": "M1 − M2 = (log A1 − log A0) − (log A2 − log A0) = log A1 − log A2 = log(A1/A2)",
-     "porque": "O log A0 aparece nas duas e se cancela. A diferença de logs é o log da razão.",
+     "porque": "Chame de A1 e A2 as amplitudes máximas dos terremotos de 06 e de 27 de fevereiro e escreva M = log A − log A0 para cada um (log é o logaritmo decimal, de base 10). O log A0 aparece nos dois e se cancela, porque a referência A0 é a mesma. Pela propriedade do log do quociente, log x − log y = log(x/y).",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o log",
      "conta": "log(A1/A2) = 7,8 − 5,8 = 2 → A1/A2 = 10² = 100",
-     "porque": "Log decimal igual a 2 quer dizer que o número é 10 elevado a 2.",
+     "porque": "O 2 vem da diferença das magnitudes do passo 1. Pela definição de logaritmo, log x = 2 quer dizer que 10 elevado a 2 dá x.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "A1/A2 = 100 → alternativa E",
-     "porque": "A pergunta é a razão da amplitude de 06 de fevereiro para a de 27 de fevereiro, nessa ordem: o maior sobre o menor.",
+     "porque": "A pergunta é a razão da amplitude de 06 de fevereiro para a de 27 de fevereiro, nessa ordem: o maior sobre o menor. A razão 100 é a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 100",
-   "checagem": "Pense grau a grau: de 5,8 para 6,8 a amplitude multiplica por 10, e de 6,8 para 7,8 multiplica por 10 de novo. 10·10 = 100.",
+   "checagem": "Pense grau a grau: de 5,8 para 6,8 a amplitude multiplica por 10, e de 6,8 para 7,8 multiplica por 10 de novo. 10 × 10 = 100.",
    "erradas": {
     "A": "0,01 sai de inverter a razão: A2/A1 = 10^(5,8 − 7,8) = 10^(−2) = 0,01, a amplitude de 27 de fevereiro sobre a de 06.",
-    "B": "1 não confere: razão 1 daria log(A1/A2) = 0, ou seja, magnitudes iguais, mas elas são 7,8 e 5,8.",
-    "C": "10 não confere: razão 10 corresponde a uma diferença de 1 grau (log 10 = 1), e a diferença aqui é 7,8 − 5,8 = 2.",
-    "D": "0,1 não confere: daria log(A1/A2) = −1, uma diferença de −1 grau, com o terremoto de 06 de fevereiro mais fraco, o contrário do texto."
+    "B": "1 sai de confundir a amplitude de referência A0, que é a mesma nos dois terremotos, com a amplitude máxima A. Se as amplitudes máximas fossem iguais, a razão seria 1 e as magnitudes também seriam iguais, mas elas são 7,8 e 5,8; só o A0 é o mesmo, e ele se cancela na subtração.",
+    "C": "10 sai de lembrar que cada grau a mais multiplica a amplitude por 10, mas multiplicar uma vez só, esquecendo que a diferença é de 2 graus (7,8 − 5,8 = 2). Com 2 graus, multiplica por 10 duas vezes: 10 × 10 = 100.",
+    "D": "0,1 sai de juntar dois enganos: inverter a razão (a amplitude de 27 de fevereiro sobre a de 06, o que dá expoente negativo) e contar só 1 grau de diferença, o que dá 10^(−1) = 0,1. Com a ordem pedida (06 sobre 27) e a diferença de 2 graus, o resultado é 10² = 100."
    },
-   "armadilha": "Achar que 2 graus a mais é o dobro: na escala logarítmica, 2 graus a mais é 10² = 100 vezes.",
+   "armadilha": "Inverter a ordem da razão: a amplitude de 27 de fevereiro sobre a de 06 dá 10^(5,8 − 7,8) = 10^(−2) = 0,01, a alternativa A. A pergunta pede a de 06 (7,8) sobre a de 27 (5,8), que é 100.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre a amplitude do terremoto de 06/02 (7,8) e a do de 27/02 (5,8).",
@@ -516,12 +515,12 @@
   "caminhos": [
    {
     "nome": "uma fórmula por terremoto",
-    "ideia": "A1 = A0·10^7,8 e A2 = A0·10^5,8; dividindo, A1/A2 = 10^2 = 100"
+    "ideia": "A1 = A0 × 10^7,8 e A2 = A0 × 10^5,8; dividindo, A1/A2 = 10^2 = 100"
    }
   ],
   "quadro": [
    {
-    "linha": "M1 − M2 = log A1 − log A2",
+    "linha": "M1 − M2 = (log A1 − log A0) − (log A2 − log A0) = log A1 − log A2 = log(A1/A2)",
     "nota": "log A0 cancela"
    },
    {
@@ -543,6 +542,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

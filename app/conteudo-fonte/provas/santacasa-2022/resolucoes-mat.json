@@ -276,39 +276,39 @@
    "pista": "Ache o maior valor de −x² + 8x − 7 no intervalo dado.",
    "passos": [
     {
-     "faz": "Ache o máximo da quadrática",
-     "conta": "x = −8/(2 × (−1)) = 4 → −16 + 32 − 7 = 9",
-     "porque": "O vértice x = 4 está dentro do intervalo de 2 a 6.",
+     "faz": "Ache o maior valor de −x² + 8x − 7 entre 2 e 6",
+     "conta": "xv = −8/(2 × (−1)) = 4 | −(4²) + 8 × 4 − 7 = −16 + 32 − 7 = 9",
+     "porque": "As funções são f(x) = log₃ √(−x² + 8x − 7) e g(x) = √(log₃ (−x² + 8x − 7)), com 2 ≤ x ≤ 6. Log na base 3 e raiz quadrada crescem quando o número de dentro cresce, então f e g são máximas onde −x² + 8x − 7 é máxima. Essa parábola tem a = −1 (abre para baixo) e b = 8: o maior valor fica no vértice, xv = −b/(2a) = 4, que está entre 2 e 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o máximo de f",
-     "conta": "log de √9 na base 3 = log de 3 na base 3 = 1",
-     "porque": "√9 = 3.",
+     "conta": "f = log₃ √9 = log₃ 3 = 1",
+     "porque": "Em f a raiz vem antes do log: √9 = 3. E log₃ 3 = 1 porque 3¹ = 3 (o log da própria base é 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o máximo de g",
-     "conta": "√(log de 9 na base 3) = √2",
-     "porque": "9 = 3², então o logaritmo vale 2.",
+     "conta": "g = √(log₃ 9) = √2",
+     "porque": "Em g o log vem antes da raiz. log₃ 9 é o expoente que leva 3 até 9: 3² = 9, então log₃ 9 = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia na ordem pedida",
-     "conta": "√2 − 1 → alternativa B",
-     "porque": "Máximo de g menos máximo de f.",
+     "conta": "g − f = √2 − 1",
+     "porque": "Máximo de g menos máximo de f, na ordem pedida: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — √2 − 1",
    "checagem": "Nas pontas do intervalo a quadrática vale −4 + 16 − 7 = 5 (em x = 2 e em x = 6), menos que 9. E como é pelo menos 5, o logaritmo é positivo e a raiz de g existe em todo o intervalo.",
    "erradas": {
-    "A": "9/41 não confere: os máximos são √2 (de g) e 1 (de f), e a diferença é √2 − 1 ≈ 0,41.",
-    "C": "Quem marca C toma o log de 9 na base 3 como 3, confundindo logaritmo com divisão (9 ÷ 3), e chega a √3 − 1. Mas 3^2 = 9, então o log vale 2 e o máximo de g é √2.",
-    "D": "1/3 não confere: √2 − 1 ≈ 0,41.",
-    "E": "1/9 não confere: √2 − 1 ≈ 0,41."
+    "A": "9/41 ≈ 0,22 não confere: os máximos são 1 (de f) e √2 (de g), e a diferença é √2 − 1 ≈ 0,41.",
+    "C": "√3 − 1 sai de tratar log₃ 9 como divisão, 9/3 = 3, e fazer g = √3. O logaritmo pergunta o expoente: 3² = 9, então log₃ 9 = 2 e o máximo de g é √2.",
+    "D": "1/3 não confere: os máximos são f = log₃ √9 = log₃ 3 = 1 e g = √(log₃ 9) = √2, e a diferença é √2 − 1 ≈ 0,41, não 1/3 ≈ 0,33.",
+    "E": "1/9 não confere: os máximos são 1 (de f) e √2 (de g), e a diferença é √2 − 1 ≈ 0,41, não 1/9 ≈ 0,11."
    },
-   "armadilha": "Trocar a ordem das operações: em f a raiz vem antes do log; em g, o log vem antes da raiz.",
+   "armadilha": "Ler log₃ 9 como divisão, 9/3 = 3, e achar o máximo de g igual a √3: a diferença vira √3 − 1, a alternativa C. Logaritmo é expoente: 3² = 9, então log₃ 9 = 2 e o máximo de g é √2.",
    "alerta": "",
    "essencial": {
     "pede": "A diferença entre os máximos de g e de f.",
@@ -324,15 +324,11 @@
   ],
   "quadro": [
    {
-    "linha": "x = −8/(2 × (−1))",
-    "nota": "x do vértice"
+    "linha": "xv = −8/(2 × (−1)) = 4",
+    "nota": "x do vértice, entre 2 e 6"
    },
    {
-    "linha": "x = 4",
-    "nota": "dentro de 2 a 6"
-   },
-   {
-    "linha": "−16 + 32 − 7 = 9",
+    "linha": "−(4²) + 8 × 4 − 7 = −16 + 32 − 7 = 9",
     "nota": "máximo da quadrática"
    },
    {
@@ -345,7 +341,7 @@
    },
    {
     "linha": "g − f = √2 − 1",
-    "nota": "subtrai"
+    "nota": "subtrai na ordem pedida"
    }
   ],
   "visual": null,
@@ -358,7 +354,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0015"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5389b858": {
   "n": "77",

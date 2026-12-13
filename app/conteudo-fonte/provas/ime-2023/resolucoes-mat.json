@@ -366,43 +366,42 @@
     {
      "faz": "Escreva f(−x)",
      "conta": "f(−x) = log (√(x^2 + 1) − x)",
-     "porque": "Trocar x por −x muda o sinal do primeiro termo; x^2 não muda.",
-     "tipo": "localizar"
+     "porque": "Função ímpar é a que troca de sinal quando x troca de sinal, f(−x) = −f(x); par é a que não muda, f(−x) = f(x). Para decidir, troque x por −x: o x² não muda, (−x)² = x², mas o primeiro x vira −x.",
+     "tipo": "calcular"
     },
     {
      "faz": "Use o produto conjugado",
      "conta": "(√(x^2 + 1) − x)(√(x^2 + 1) + x) = x^2 + 1 − x^2 = 1",
-     "porque": "Produto da soma pela diferença.",
+     "porque": "Produto da soma pela diferença: (a − b)(a + b) = a² − b², com a = √(x² + 1) e b = x. Sobra x² + 1 − x² = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Reescreva f(−x)",
      "conta": "f(−x) = log (1/(x + √(x^2 + 1))) = −log (x + √(x^2 + 1)) = −f(x)",
-     "porque": "Se o produto é 1, um fator é o inverso do outro; log do inverso é o oposto.",
+     "porque": "Se o produto é 1, um fator é o inverso do outro: √(x² + 1) − x = 1/(x + √(x² + 1)). E log (1/A) = log 1 − log A = 0 − log A = −log A (propriedade do quociente, com log 1 = 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Elimine as outras",
-     "conta": "f(0) = log 1 = 0 | f(−1) ≈ −0,383 ≠ f(1) ≈ 0,383",
-     "porque": "Isso derruba \"par\" e \"não tem raiz\"; f é crescente, então tem só uma raiz.",
+     "conta": "f(0) = log 1 = 0 | f(1) = log (1 + √2) ≈ 0,383 | f(−1) = log (√2 − 1) ≈ −0,383",
+     "porque": "f(0) = 0 derruba a alternativa E (não tem raiz); f(−1) ≠ f(1) derruba a alternativa A (par). x + √(x² + 1) cresce com x, então f é crescente e só zera em x = 0: cai a alternativa D. E para x < 0, 2x fica mais à esquerda: f(−2) ≈ −0,627 < f(−1) ≈ −0,383, o que derruba a alternativa C.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "f(−x) = −f(x) → f é ímpar → alternativa B",
-     "porque": "É a definição de função ímpar.",
+     "porque": "f(−x) = −f(x) para todo x real é a definição de função ímpar: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — f(x) é uma função ímpar.",
    "checagem": "Numericamente: f(2) = log (2 + √5) ≈ 0,627 e f(−2) = log (√5 − 2) ≈ −0,627. Valores opostos, como numa função ímpar.",
    "erradas": {
-    "A": "Não confere: f(1) = log (1 + √2) ≈ 0,383 e f(−1) = log (√2 − 1) ≈ −0,383; são opostos, não iguais.",
-    "C": "Não confere: para x = −1, f(−2) ≈ −0,627 é menor que f(−1) ≈ −0,383, e não maior.",
-    "D": "Não confere: f é crescente, então tem uma raiz só, x = 0.",
-    "E": "Não confere: f(0) = log (0 + 1) = log 1 = 0, então x = 0 é raiz."
+    "A": "Vê o x² dentro da raiz e acha que trocar x por −x não muda nada. Mas o primeiro x, fora da raiz, troca de sinal: f(−x) = log (√(x² + 1) − x). Teste: f(1) = log (1 + √2) ≈ 0,383 e f(−1) = log (√2 − 1) ≈ −0,383, opostos, não iguais.",
+    "C": "Pensa só em x positivo: como f é crescente, dobrar x aumenta f quando x > 0. Mas para x < 0, 2x fica mais à esquerda: f(−2) ≈ −0,627 é menor que f(−1) ≈ −0,383.",
+    "D": "Vê o x² e espera duas soluções, uma positiva e uma negativa. Mas f(x) = 0 exige x + √(x² + 1) = 1, isto é, √(x² + 1) = 1 − x; elevando ao quadrado, x² + 1 = 1 − 2x + x², e sobra só x = 0.",
+    "E": "Acha que x + √(x² + 1) é sempre maior que 1, como acontece para x > 0, e conclui que o log nunca zera. Mas em x = 0, f(0) = log (0 + 1) = log 1 = 0: x = 0 é raiz."
    },
-   "armadilha": "x + √(x^2 + 1) e √(x^2 + 1) − x são inversos: é isso que faz f(−x) = −f(x).",
+   "armadilha": "Ver o x² dentro da raiz e achar que trocar x por −x não muda nada, marcando a alternativa A (função par): o primeiro x, fora da raiz, troca de sinal, e f(−x) = −f(x).",
    "alerta": "",
    "essencial": {
     "pede": "Qual propriedade vale para f(x) = log(x + √(x^2 + 1)).",
@@ -444,7 +443,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb66b6ca6": {
   "n": "12",

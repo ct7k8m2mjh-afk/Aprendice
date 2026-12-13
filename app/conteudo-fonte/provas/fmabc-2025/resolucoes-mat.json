@@ -254,38 +254,38 @@
    "passos": [
     {
      "faz": "Ache m com g",
-     "conta": "g(1) = m − log₂ 1 = m − 0 = 2 → m = 2",
-     "porque": "O logaritmo de 1 é zero em qualquer base.",
+     "conta": "g(1) = m − log₂ 1 = 2 → m − 0 = 2 → m = 2",
+     "porque": "O ponto (1, 2) está nos dois gráficos (é onde eles se cruzam), então g(1) = 2. log₂ 1 é o expoente que leva 2 até 1: 2⁰ = 1, então log₂ 1 = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache p com f",
-     "conta": "f(1) = 2^(2 − p) = 2 = 2¹ → 2 − p = 1 → p = 1",
-     "porque": "Bases iguais, expoentes iguais.",
+     "conta": "f(1) = 2^(2 × 1 − p) = 2¹ → 2 − p = 1 → p = 1",
+     "porque": "No print, f(x) = 2^(mx − p): o mx − p é expoente, e m = 2. O ponto (1, 2) também está em f, então f(1) = 2 = 2¹. Duas potências de 2 só são iguais se os expoentes forem iguais.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule k",
      "conta": "k = f(2) = 2^(2 × 2 − 1) = 2³ = 8",
-     "porque": "Com m = 2 e p = 1.",
+     "porque": "Com m = 2 e p = 1, f(x) = 2^(2x − 1). Troque x por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule g(k)",
-     "conta": "g(8) = 2 − log₂ 8 = 2 − 3 = −1 → alternativa A",
-     "porque": "2³ = 8.",
+     "conta": "g(8) = 2 − log₂ 8 = 2 − 3 = −1",
+     "porque": "k = 8 entra no lugar de x em g(x) = 2 − log₂ x, e log₂ 8 = 3 porque 2³ = 8. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — −1.",
    "checagem": "O gráfico de g é decrescente e vale 2 em x = 1; em x = 8, bem à direita, ele já está abaixo do eixo x, como na figura. Um valor negativo é coerente.",
    "erradas": {
-    "B": "Quem marca B acerta k = 8, mas toma log₂ 8 = 2, como se 2² desse 8. Aí g(8) = 2 − 2 = 0. O certo é 2³ = 8, então log₂ 8 = 3 e g(8) = −1.",
-    "C": "2 é o valor de g(1), a ordenada do ponto comum, não g(k).",
-    "D": "Quem marca D lê o ponto (1, 2) como se fosse f(2) = 2 e toma k = 2, trocando x por y. Assim g(2) = 2 − log₂ 2 = 1. Mas f(1) = 2, e k = f(2) = 8.",
-    "E": "Quem marca E acha k = 8 e log₂ 8 = 3, mas esquece de subtrair de m em g(x) = m − log₂ x. Fica só com o logaritmo, 3. O certo é g(8) = 2 − 3 = −1."
+    "B": "Acerta k = 8, mas toma log₂ 8 = 2, como se 2² desse 8: g(8) = 2 − 2 = 0. O certo é 2³ = 8, então log₂ 8 = 3 e g(8) = −1.",
+    "C": "Calcula g no ponto comum dos gráficos em vez de em k: g(1) = 2, a ordenada do ponto (1, 2). A pergunta é g(k), com k = f(2) = 8: g(8) = 2 − 3 = −1.",
+    "D": "Lê o ponto (1, 2) como se fosse f(2) = 2, trocando x por y, e toma k = 2: g(2) = 2 − log₂ 2 = 1. Mas o ponto diz f(1) = 2, e k = f(2) = 8.",
+    "E": "Acha k = 8 e log₂ 8 = 3, mas esquece o m de g(x) = m − log₂ x e fica só com o logaritmo, 3. O certo é g(8) = 2 − 3 = −1."
    },
-   "armadilha": "Calcular g(2) em vez de g(k): primeiro é preciso achar k = f(2).",
+   "armadilha": "Calcular g(2) em vez de g(k): g(2) = 2 − log₂ 2 = 2 − 1 = 1 leva à alternativa D. Primeiro é preciso achar k = f(2) = 8, e g(8) = −1.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de g(k), com k = f(2).",
@@ -301,20 +301,12 @@
   ],
   "quadro": [
    {
-    "linha": "m − log₂ 1 = 2",
-    "nota": "g(1) = 2"
-   },
-   {
     "linha": "m − 0 = 2",
     "nota": "log₂ 1 = 0"
    },
    {
     "linha": "m = 2",
     "nota": "valor de m"
-   },
-   {
-    "linha": "2^(2 − p) = 2¹",
-    "nota": "f(1) = 2"
    },
    {
     "linha": "2 − p = 1",
@@ -325,19 +317,11 @@
     "nota": "valor de p"
    },
    {
-    "linha": "k = 2^(2 × 2 − 1)",
+    "linha": "k = f(2) = 2^(2 × 2 − 1) = 2³ = 8",
     "nota": "f(2)"
    },
    {
-    "linha": "k = 2³ = 8",
-    "nota": "calcula"
-   },
-   {
-    "linha": "g(8) = 2 − log₂ 8",
-    "nota": "substitui x = 8"
-   },
-   {
-    "linha": "g(8) = 2 − 3 = −1",
+    "linha": "g(8) = 2 − log₂ 8 = 2 − 3 = −1",
     "nota": "log₂ 8 = 3"
    }
   ],
@@ -351,7 +335,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6832f982": {
   "n": "75",

@@ -273,30 +273,30 @@
     {
      "faz": "Abra a primeira parcela",
      "conta": "f(1/x) = log (1/x) = −log x",
-     "porque": "1/x = x⁻¹, e o expoente desce multiplicando.",
+     "porque": "Log sem base escrita é na base 10. 1/x = x⁻¹, e o log de uma potência traz o expoente para a frente: log (x⁻¹) = −1 × log x.",
      "tipo": "calcular"
     },
     {
      "faz": "Abra a segunda parcela",
      "conta": "f(100x) = log 100 + log x = 2 + log x",
-     "porque": "10² = 100.",
+     "porque": "Log do produto vira soma: log (100x) = log 100 + log x. E log 100 = 2 porque 10² = 100.",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "−log x + 2 + log x = 2 → alternativa B",
-     "porque": "Os termos com log x se cancelam.",
+     "conta": "−log x + 2 + log x = 2",
+     "porque": "Os termos com log x se cancelam: a soma vale 2 para qualquer x, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 2.",
    "checagem": "Atalho: a soma de logaritmos é o logaritmo do produto: log ((1/x) × 100x) = log 100 = 2. E com x = 10: log 0,1 + log 1000 = −1 + 3 = 2.",
    "erradas": {
-    "A": "Quem marca A cancela certo os termos com log x, mas sobra log 100 e o confunde com log 10, que vale 1. Na base 10, log 100 = 2, pois 10^2 = 100.",
-    "C": "Quem marca C cancela certo os termos com log x, mas lê log 100 como 3, contando os algarismos de 100. O log é o expoente: 10^2 = 100, logo vale 2. O 3 é log 1000.",
-    "D": "4 não confere: a soma vale log 100 = 2."
+    "A": "1 sai de cancelar certo os termos com log x e confundir o log 100 que sobra com log 10, que vale 1. Na base 10, log 100 = 2, pois 10² = 100.",
+    "C": "3 sai de cancelar certo os termos com log x, mas ler log 100 como 3, contando os algarismos de 100. O log é o expoente: 10² = 100, logo vale 2; o 3 é log 1000.",
+    "D": "4 não sai das propriedades; o engano mais perto é esquecer o sinal de log (1/x) = −log x, o que dá 2 + 2 log x, valor que depende de x (com x = 10, 4). Com o sinal certo, os termos com log x se cancelam e sobra 2."
    },
-   "armadilha": "Achar que o resultado depende de x: os dois termos com log x têm sinais opostos.",
+   "armadilha": "Ler log 100 como 3, contando os algarismos de 100, leva à alternativa C. O log é o expoente: 10² = 100, então log 100 = 2.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de f(1/x) + f(100x).",
@@ -312,20 +312,16 @@
   ],
   "quadro": [
    {
-    "linha": "S = log (1/x) + log (100x)",
-    "nota": "escreve as parcelas"
+    "linha": "f(1/x) = log (1/x) = −log x",
+    "nota": "log da potência: 1/x = x⁻¹"
    },
    {
-    "linha": "S = −log x + log 100 + log x",
-    "nota": "abre os logaritmos"
+    "linha": "f(100x) = log 100 + log x = 2 + log x",
+    "nota": "log do produto; log 100 = 2"
    },
    {
-    "linha": "S = −log x + 2 + log x",
-    "nota": "log 100 = 2"
-   },
-   {
-    "linha": "S = 2",
-    "nota": "cancela log x"
+    "linha": "−log x + 2 + log x = 2",
+    "nota": "log x se cancela"
    }
   ],
   "visual": null,
@@ -338,7 +334,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf5607aa0": {
   "n": "28",

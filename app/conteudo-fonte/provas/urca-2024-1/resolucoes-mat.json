@@ -213,7 +213,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Tire o logaritmo dos dois lados de a^b = b^a: os expoentes descem multiplicando. Depois, log_b a é o quociente log a ÷ log b (mudança de base), e a igualdade já dá esse quociente.",
+    "texto": "Tire o logaritmo dos dois lados de a^b = b^a: os expoentes descem multiplicando. Depois, log_b a é o quociente log a/log b (mudança de base), e a igualdade já dá esse quociente.",
     "formulas": [
      "log (a^b) = b × log a",
      "log_b a = log a/log b"
@@ -230,37 +230,31 @@
     {
      "faz": "Aplique log nos dois lados",
      "conta": "a^b = b^a → b × log a = a × log b",
-     "porque": "O expoente desce multiplicando.",
+     "porque": "Como a > 1 e b > 1, os dois lados são positivos e dá para tirar o log (log sem base escrita é na base 10) dos dois. Propriedade da potência: log aᵇ = b × log a, o expoente desce multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o quociente dos logs",
-     "conta": "b × log a = a × log b → log a/log b = a/b",
-     "porque": "Divida os dois lados por b × log b; log b ≠ 0 porque b > 1.",
+     "conta": "(b × log a)/(b × log b) = (a × log b)/(b × log b) → log a/log b = a/b",
+     "porque": "Divida os dois lados por b × log b; log b ≠ 0 porque b > 1 (só o log de 1 é zero). O b de cima e de baixo cancela à esquerda, e o log b cancela à direita.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a mudança de base",
      "conta": "log_b a = log a/log b = a/b",
-     "porque": "O log de a na base b é o quociente dos logs decimais.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Responda",
-     "conta": "log_b a = a/b → alternativa B",
-     "porque": "É a forma da alternativa B.",
+     "porque": "Mudança de base: o log de a na base b é o log de a dividido pelo log de b, os dois na base 10, e o passo anterior diz que esse quociente vale a/b. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — a/b",
    "checagem": "Teste com a = 4 e b = 2, que satisfazem 4^2 = 2^4 = 16: log₂ 4 = 2 e a/b = 4/2 = 2. Fecha.",
    "erradas": {
-    "A": "a + b não confere: com a = b = 2 (2^2 = 2^2), log₂ 2 = 1, mas a + b = 4.",
-    "C": "ab não confere: com a = b = 2, log₂ 2 = 1, mas ab = 4.",
-    "D": "a − b não confere: com a = b = 2, log₂ 2 = 1, mas a − b = 0.",
-    "E": "a + 2b não confere: com a = b = 2, log₂ 2 = 1, mas a + 2b = 6."
+    "A": "Lembra que log transforma produto em soma e escreve uma soma no lugar do quociente. Mas o que aparece é b × log a = a × log b, e dividir dá log a/log b = a/b. Teste com a = b = 2 (2² = 2²): log₂ 2 = 1, e a + b = 4.",
+    "C": "Vê os dois produtos b × log a e a × log b e multiplica em vez de dividir. Isolar o quociente pede dividir por b × log b: log a/log b = a/b. Teste com a = b = 2: log₂ 2 = 1, e ab = 4.",
+    "D": "Confunde log a/log b com log a − log b, que é o log do quociente, e chega a a − b. A mudança de base é um quociente: log_b a = log a/log b = a/b. Teste com a = b = 2: log₂ 2 = 1, e a − b = 0.",
+    "E": "a + 2b não confere. Teste com a = b = 2, que cumpre a > 1, b > 1 e 2² = 2²: log₂ 2 = 1, mas a + 2b = 6. Pela igualdade, b × log a = a × log b, e dividindo por b × log b fica log_b a = a/b."
    },
-   "armadilha": "Os expoentes descem multiplicando os logs; o que sobra é uma razão, não uma soma ou diferença.",
+   "armadilha": "Confundir log a/log b com log a − log b (que é o log do quociente) e marcar a alternativa D, a − b. A mudança de base dá um quociente de logs: log_b a = log a/log b = a/b.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de log_b a, sabendo que a^b = b^a.",
@@ -286,10 +280,6 @@
    {
     "linha": "log a/log b = a/b",
     "nota": "divide por b × log b"
-   },
-   {
-    "linha": "log_b a = a/b",
-    "nota": "mudança de base"
    }
   ],
   "visual": null,
@@ -302,7 +292,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P622a7b93": {
   "n": "21",

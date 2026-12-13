@@ -935,44 +935,38 @@
    "passos": [
     {
      "faz": "Desça o expoente da fórmula",
-     "conta": "β = log((P/10^(−12))^10) → β = 10 · log(P/10^(−12))",
-     "porque": "O expoente do logaritmando passa para a frente multiplicando. É ele que transforma o resultado em dezenas de decibéis.",
+     "conta": "β = log((P/10^(−12))^10) → β = 10 × log(P/10^(−12))",
+     "porque": "O expoente do logaritmando passa para a frente multiplicando (log da potência). É ele que transforma o resultado em dezenas de decibéis.",
      "tipo": "calcular"
     },
     {
      "faz": "Reescreva P/10^(−12)",
-     "conta": "P = 12,3 × 10^(−6) = 123 × 10^(−7) → P/10^(−12) = 123 × 10^(−7 + 12) = 123 × 10^5",
+     "conta": "P = 12,3 × 10^(−6) = 123 × 10^(−7) | P/10^(−12) = 123 × 10^(−7 + 12) = 123 × 10^5",
      "porque": "Passar a vírgula uma casa para a direita tira um do expoente, e assim aparece o 123 do log dado. Na divisão de potências de 10, os expoentes se subtraem.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule β",
-     "conta": "β = 10 · (log 123 + 5) → β = 10 · (2,09 + 5) = 10 · 7,09 = 70,9 dB",
+     "conta": "β = 10 × (log 123 + 5) → β = 10 × (2,09 + 5) = 10 × 7,09 = 70,9",
      "porque": "O log do produto é a soma dos logs, e log 10^5 = 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com o limite da noite",
-     "conta": "23h → período noturno, limite 60 dB → 70,9 − 60 = 10,9 dB acima",
-     "porque": "Das 22h às 6h o limite é 60 dB. O texto não diz que a medição foi no interior do imóvel, então às 23h vale o limite noturno de 60 dB, e não o de 55 dB.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "10,9 dB acima do limite → alternativa E",
-     "porque": "A pergunta é quanto o som passou do limite legal daquele horário.",
+     "conta": "70,9 − 60 = 10,9",
+     "porque": "Das 22h às 6h o limite é 60 dB. O texto não diz que a medição foi no interior do imóvel, então às 23h vale o limite noturno de 60 dB, e não o de 55 dB. 10,9 dB acima é a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 10,9 decibéis acima do limite estabelecido pela lei",
    "checagem": "Pela ordem de grandeza: se P fosse 10^(−5) W/m², β seria 10 · log(10^7) = 70 dB. Como 12,3 × 10^(−6) é um pouco mais que 10^(−5), β passa um pouco de 70, e 70,9 é coerente. Contra os 60 dB da noite, sobra perto de 11 dB.",
    "erradas": {
-    "A": "A sai de esquecer o expoente 10: log(123 × 10^5) = 7,09, que parece bem abaixo do limite. O expoente multiplica o log por 10: 70,9 dB.",
-    "B": "B sai de errar a vírgula: escrever 12,3 = 123 × 10^(−2) dá β = 10 · (2,09 + 4) = 60,9 dB, quase os 60 da noite. O certo é 123 × 10^(−1), e β = 70,9.",
-    "C": "C sai do limite errado: 70,9 − 70 = 0,9 usa o limite do dia. Às 23h vale o noturno, de 60 dB.",
-    "D": "D não confere: 6,9 dB acima exigiria β = 66,9 dB pelo limite da noite, e a conta dá 70,9 dB."
+    "A": "Abaixo do limite sai de esquecer o expoente 10 da fórmula: log(123 × 10^5) = 7,09 parece muito abaixo de 60 dB. O expoente desce multiplicando o log por 10: β = 70,9 dB.",
+    "B": "Praticamente no limite sai de errar o expoente ao mudar a vírgula: escrever 12,3 × 10^(−6) como 123 × 10^(−8) dá β = 10 × (2,09 + 4) = 60,9 dB, quase os 60 dB da noite. O certo é 123 × 10^(−7), e β = 70,9 dB.",
+    "C": "0,9 dB acima sai do limite errado: 70,9 − 70 = 0,9 usa o limite do dia. Às 23h vale o noturno, de 60 dB.",
+    "D": "6,9 dB acima não sai de conta com os dados: exigiria β = 66,9 dB contra os 60 dB da noite. O engano mais perto é errar a potência de 10, mas ela muda β de 10 em 10 dB (60,9, 70,9, 80,9), nunca para 66,9; a conta dá 70,9 − 60 = 10,9."
    },
-   "armadilha": "O horário decide o limite: às 23h vale 60 dB, e quem compara com os 70 dB do dia marca 0,9 dB acima.",
+   "armadilha": "O horário decide o limite: às 23h vale 60 dB, e quem compara com os 70 dB do dia marca 0,9 dB acima, a alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "Quanto o nível sonoro do bar, medido às 23h, ficou acima ou abaixo do limite da lei.",
@@ -988,15 +982,15 @@
   ],
   "quadro": [
    {
-    "linha": "β = 10 · log(P/10^(−12))",
+    "linha": "β = 10 × log(P/10^(−12))",
     "nota": "o expoente 10 desce multiplicando"
    },
    {
-    "linha": "P/10^(−12) = 123 × 10^5",
+    "linha": "P/10^(−12) = 123 × 10^(−7 + 12) = 123 × 10^5",
     "nota": "12,3 × 10^(−6) = 123 × 10^(−7)"
    },
    {
-    "linha": "β = 10 · (2,09 + 5) = 70,9",
+    "linha": "β = 10 × (2,09 + 5) = 10 × 7,09 = 70,9",
     "nota": "log do produto vira soma"
    },
    {
@@ -1019,7 +1013,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3eac4cbc": {
   "n": "15",

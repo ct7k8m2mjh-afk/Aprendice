@@ -520,12 +520,12 @@
     {
      "faz": "Junte a soma num só logaritmo",
      "conta": "f(n) = log (3/1 × 4/2 × 5/3 × … × (n + 2)/n)",
-     "porque": "Soma de logaritmos na mesma base é o logaritmo do produto.",
+     "porque": "Soma de logaritmos na mesma base é o logaritmo do produto, porque log de um número é o expoente de 10 que dá esse número, e multiplicar potências de 10 soma os expoentes.",
      "tipo": "calcular"
     },
     {
      "faz": "Cancele numeradores e denominadores",
-     "conta": "3 × 4 × 5 × … × (n + 2) ÷ (1 × 2 × 3 × … × n) = ((n + 1)(n + 2))/2",
+     "conta": "(3 × 4 × 5 × … × (n + 2))/(1 × 2 × 3 × … × n) = ((n + 1)(n + 2))/2",
      "porque": "Os fatores de 3 até n aparecem em cima e embaixo e se cancelam; sobram (n + 1)(n + 2) em cima e 1 × 2 embaixo.",
      "tipo": "calcular"
     },
@@ -537,27 +537,26 @@
     },
     {
      "faz": "Resolva e confira o domínio",
-     "conta": "(n + 1)(n + 2) = 20 → n² + 3n − 18 = 0 → n = 3 ou n = −6",
-     "porque": "Só n = 3 pertence a X; −6 não está no domínio, então há um único valor.",
+     "conta": "n² + 3n + 2 = 20 → n² + 3n − 18 = 0 → (n − 3)(n + 6) = 0 → n = 3 ou n = −6",
+     "porque": "Abra o produto e passe o 20 para a esquerda. Para fatorar, procure dois números com soma 3 e produto −18: 6 e −3. Só n = 3 pertence a X, o domínio (os valores de n que a função aceita: 3, 4, 5, …); −6 fica de fora.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "n = 3 → alternativa C",
-     "porque": "Existe exatamente um n em X, e ele é 3.",
+     "porque": "Existe exatamente um n em X, e ele é 3: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — n = 3",
    "checagem": "Substitua n = 3 direto na soma: log 3 + log 2 + log (5/3) = log (3 × 2 × 5/3) = log 10 = 1. Fecha.",
    "erradas": {
-    "A": "5 não confere: com n = 5 o produto é (6 × 7)/2 = 21, e log 21 ≈ 1,32, não 1.",
-    "B": "4 não confere: com n = 4 o produto é (5 × 6)/2 = 15, e log 15 ≈ 1,18, não 1.",
-    "D": "D sai de contar a raiz n = −6 da equação n² + 3n − 18 = 0; ela não pertence a X = {3, 4, 5, …}.",
-    "E": "E não confere: n = 3 está em X e dá f(3) = log 10 = 1."
+    "A": "5 sai de fatorar (n + 1)(n + 2) = 20 como 4 × 5 e tomar o 5 como n. Mas o 5 é n + 2, então n = 3. Conferindo: com n = 5 o produto seria (6 × 7)/2 = 21, e log 21 não é 1.",
+    "B": "4 sai de fatorar (n + 1)(n + 2) = 20 como 4 × 5 e tomar o 4 como n. Mas o 4 é n + 1, então n = 3. Conferindo: com n = 4 o produto seria (5 × 6)/2 = 15, e log 15 não é 1.",
+    "D": "Contar também a raiz n = −6 de n² + 3n − 18 = 0 dá dois números. Mas X = {3, 4, 5, …} só tem inteiros a partir de 3, e −6 fica de fora.",
+    "E": "Quem esquece o 2 do denominador chega a (n + 1)(n + 2) = 10, isto é, n² + 3n − 8 = 0, que não tem raiz inteira, e conclui que nenhum n serve. Com o 2, (n + 1)(n + 2) = 20 e n = 3 está em X."
    },
-   "armadilha": "Somar as frações em vez de multiplicá-las: soma de logaritmos é logaritmo do produto.",
-   "alerta": "",
+   "armadilha": "Fatorar 20 = 4 × 5 e tomar o 4 como n, marcando a alternativa B (ou o 5, alternativa A). Em (n + 1)(n + 2) = 4 × 5, o 4 é n + 1 e o 5 é n + 2, então n = 3.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa C, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O n em X para o qual a soma dos logaritmos vale 1.",
     "chave": "O produto das frações é telescópico e vale ((n + 1)(n + 2))/2; igualado a 10, dá n = 3.",
@@ -572,27 +571,27 @@
   ],
   "quadro": [
    {
-    "linha": "f(n) = log (3/1 × 4/2 × … × (n + 2)/n)",
+    "linha": "f(n) = log (3/1 × 4/2 × 5/3 × … × (n + 2)/n)",
     "nota": "soma de logs vira log do produto"
    },
    {
-    "linha": "f(n) = log (((n + 1)(n + 2))/2)",
-    "nota": "os fatores do meio se cancelam"
+    "linha": "(3 × 4 × 5 × … × (n + 2))/(1 × 2 × 3 × … × n) = ((n + 1)(n + 2))/2",
+    "nota": "os fatores de 3 a n se cancelam"
    },
    {
     "linha": "((n + 1)(n + 2))/2 = 10",
     "nota": "log A = 1 ⇔ A = 10"
    },
    {
-    "linha": "(n + 1)(n + 2) = 10 × 2",
-    "nota": "o 2 que divide passa multiplicando"
+    "linha": "(n + 1)(n + 2) = 10 × 2 = 20",
+    "nota": "o 2 passa multiplicando"
    },
    {
-    "linha": "(n + 1)(n + 2) = 20",
-    "nota": "4 × 5 = 20, logo n + 1 = 4"
+    "linha": "n² + 3n − 18 = 0",
+    "nota": "o 20 passa subtraindo"
    },
    {
-    "linha": "n = 3",
+    "linha": "n = 3 ou n = −6",
     "nota": "−6 está fora de X"
    }
   ],
@@ -614,7 +613,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P17552d28": {
   "n": "22",

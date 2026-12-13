@@ -280,7 +280,7 @@
    "antes": {
     "texto": "O log de um produto vira soma, e o log de uma potência traz o expoente para a frente. Escreva a raiz oitava como expoente 1/8 e use 4 = 2².",
     "formulas": [
-     "log₂(m · n) = log₂ m + log₂ n",
+     "log₂(m × n) = log₂ m + log₂ n",
      "log₂(2^k) = k",
      "⁸√i = i^(1/8)"
     ],
@@ -303,38 +303,38 @@
    "passos": [
     {
      "faz": "Substitua a idade",
-     "conta": "A = log₂(2^0,6 · ⁸√4)",
-     "porque": "i = 4 anos.",
+     "conta": "A = log₂(2^0,6 × ⁸√4)",
+     "porque": "A fórmula do enunciado é A = log₂(2^0,6 × ⁸√i), com A a altura em metros e i a idade em anos; a criança tem i = 4.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a raiz como potência de 2",
      "conta": "⁸√4 = (2²)^(1/8) = 2^(1/4) = 2^0,25",
-     "porque": "4 = 2² e 2 · 1/8 = 1/4.",
+     "porque": "Raiz oitava é expoente 1/8: ⁸√a = a^(1/8). Como 4 = 2², potência de potência multiplica os expoentes: 2 × 1/8 = 1/4 = 0,25.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte as potências",
-     "conta": "2^0,6 · 2^0,25 = 2^0,85",
-     "porque": "Mesma base: somam-se os expoentes.",
+     "conta": "2^0,6 × 2^0,25 = 2^(0,6 + 0,25) = 2^0,85",
+     "porque": "Produto de potências de mesma base: somam-se os expoentes.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o log",
-     "conta": "log₂(2^0,85) = 0,85 → alternativa D",
-     "porque": "O log na base 2 devolve o expoente.",
+     "conta": "log₂(2^0,85) = 0,85",
+     "porque": "Pela definição, log₂ de 2 elevado a um número é esse número (o expoente): a altura é 0,85 m, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 0,85 m",
    "checagem": "Ordem de grandeza: uma criança de 4 anos com 85 cm é plausível; e em i = 1 a fórmula dá 0,6 m, menor, como esperado.",
    "erradas": {
-    "A": "0,7 não confere: exigiria log₂(⁸√i) = 0,1, ou i = 2^0,8 ≈ 1,74 anos, não 4.",
-    "B": "0,75 não confere: exigiria log₂(⁸√i) = 0,15, ou i = 2^1,2 ≈ 2,30 anos.",
-    "C": "0,8 não confere: exigiria log₂(⁸√i) = 0,2, ou i = 2^1,6 ≈ 3,03 anos.",
-    "E": "0,9 não confere: exigiria log₂(⁸√i) = 0,3, ou i = 2^2,4 ≈ 5,28 anos."
+    "A": "0,7 sai de aplicar o log só à potência 2^0,6 e deixar a raiz multiplicando o resultado: altura = 0,6 × ⁸√4 ≈ 0,6 × 1,19 ≈ 0,71. Mas o log vale para o produto inteiro: 2^0,6 × 2^0,25 = 2^0,85, e a altura é 0,85 m.",
+    "B": "0,75 não sai de leitura da fórmula: exigiria log₂(⁸√4) = 0,15. O engano mais perto é esquecer o quadrado do 4 e usar 2^(1/8): 0,6 + 0,125 = 0,725. Como 4 = 2², ⁸√4 = 2^(2/8) = 2^0,25 e a altura é 0,6 + 0,25 = 0,85.",
+    "C": "0,8 sai de escrever 1/4 como 0,2: 0,6 + 0,2 = 0,8. Mas 1/4 = 0,25, e a altura é 0,6 + 0,25 = 0,85.",
+    "E": "0,9 sai de arredondar o expoente da raiz, 1/4 = 0,25, para 0,3 antes de somar: 0,6 + 0,3 = 0,9. Com o valor exato, a altura é 0,6 + 0,25 = 0,85."
    },
-   "armadilha": "⁸√4 = 2^(2/8) = 2^0,25: o expoente 2 do 4 entra na conta.",
+   "armadilha": "Aplicar o log só à potência 2^0,6 e deixar a raiz multiplicando: 0,6 × ⁸√4 ≈ 0,71 leva à alternativa A. O log vale para o produto inteiro: 2^0,6 × 2^0,25 = 2^(0,6 + 0,25) = 2^0,85, e log₂(2^0,85) = 0,85.",
    "alerta": "",
    "essencial": {
     "pede": "A altura de uma criança de 4 anos.",
@@ -350,12 +350,16 @@
   ],
   "quadro": [
    {
-    "linha": "⁸√4 = 2^(2/8) = 2^0,25",
+    "linha": "⁸√4 = (2²)^(1/8) = 2^(1/4) = 2^0,25",
     "nota": "raiz oitava de 2²"
    },
    {
-    "linha": "0,6 + 0,25 = 0,85",
+    "linha": "2^0,6 × 2^0,25 = 2^(0,6 + 0,25) = 2^0,85",
     "nota": "soma dos expoentes"
+   },
+   {
+    "linha": "log₂(2^0,85) = 0,85",
+    "nota": "o log devolve o expoente"
    }
   ],
   "visual": null,
@@ -368,7 +372,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0053"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf52c8d00": {
   "n": "7",

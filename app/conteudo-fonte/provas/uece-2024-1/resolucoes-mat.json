@@ -241,36 +241,36 @@
     {
      "faz": "Junte os dois primeiros termos",
      "conta": "3 log₂ (36/25) + 3 log₂ (6/27) = 3 log₂ ((36 × 6)/(25 × 27)) = 3 log₂ (8/25)",
-     "porque": "216/675: dividindo por 27, 8/25.",
+     "porque": "Os dois primeiros termos têm o mesmo 3 na frente: põe o 3 em evidência e usa a propriedade do produto, log₂ a + log₂ b = log₂ (a × b). (36 × 6)/(25 × 27) = 216/675; dividindo em cima e embaixo por 27, fica 8/25.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe os coeficientes para expoentes",
-     "conta": "log₂ (8/25)³ − log₂ (16/125)² = log₂ ((8³/25³) × (125²/16²))",
-     "porque": "Subtrair um log é dividir pelo número de dentro.",
+     "conta": "3 log₂ (8/25) − 2 log₂ (16/125) → log₂ (8/25)³ − log₂ (16/125)² → log₂ ((8³ × 125²)/(25³ × 16²))",
+     "porque": "Propriedade da potência: k × log₂ a = log₂ aᵏ, então 3 e 2 sobem como expoentes. Propriedade do quociente: log₂ a − log₂ b = log₂ (a/b); dividir por (16/125)² é multiplicar por (125/16)².",
      "tipo": "calcular"
     },
     {
      "faz": "Fatore e cancele",
-     "conta": "8³ = 2⁹ | 16² = 2⁸ | 25³ = 5⁶ | 125² = 5⁶ → 2⁹/2⁸ = 2",
-     "porque": "As potências de 5 se cancelam por completo.",
+     "conta": "(8³ × 125²)/(25³ × 16²) = (2⁹ × 5⁶)/(5⁶ × 2⁸) = 2⁹/2⁸ = 2",
+     "porque": "8 = 2³, 16 = 2⁴, 25 = 5² e 125 = 5³; potência de potência multiplica os expoentes, como (2³)³ = 2⁹. O 5⁶ de cima cancela com o de baixo, e 2⁹/2⁸ = 2⁹⁻⁸ = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "log₂ 2 = 1 → alternativa C",
-     "porque": "O logaritmo da própria base é 1.",
+     "conta": "log₂ 2 = 1",
+     "porque": "O logaritmo da própria base é 1, porque 2¹ = 2: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1,00.",
    "checagem": "Em decimais: log₂ (8/25) ≈ −1,644 e log₂ (16/125) ≈ −2,966. 3 × (−1,644) − 2 × (−2,966) ≈ −4,932 + 5,932 = 1.",
    "erradas": {
-    "A": "0,16 não confere: a expressão se reduz a log₂ 2 = 1.",
-    "B": "0,50 não confere: a expressão se reduz a log₂ 2 = 1.",
-    "D": "1,20 não confere: a expressão se reduz a log₂ 2 = 1."
+    "A": "0,16 não confere: a expressão se reduz a log₂ 2 = 1. Em decimais também dá 3 × (−1,644) − 2 × (−2,966) ≈ 1,00.",
+    "B": "0,50 seria log₂ √2 (porque 2^0,5 = √2). Mas o que sobra dentro do log, depois de cancelar as potências de 5, é 2⁹/2⁸ = 2, não √2, e log₂ 2 = 1.",
+    "D": "1,20 sai de calcular os logs em decimal e arredondar cedo: log₂ (8/25) ≈ −1,6 e log₂ (16/125) ≈ −3 dão 3 × (−1,6) − 2 × (−3) = −4,8 + 6 = 1,2. Sem arredondar, as potências de 5 se cancelam e sobra log₂ 2 = 1."
    },
-   "armadilha": "Errar o sinal do último termo: subtrair 2 log (16/125) é multiplicar por (125/16)².",
+   "armadilha": "Calcular cada logaritmo em decimal e arredondar cedo: com log₂ (8/25) ≈ −1,6 e log₂ (16/125) ≈ −3, sai 3 × (−1,6) − 2 × (−3) = −4,8 + 6 = 1,2, a alternativa D. Com as propriedades, o resultado é exato: log₂ 2 = 1.",
    "alerta": "",
    "essencial": {
     "pede": "O valor da expressão com logaritmos.",
@@ -286,12 +286,8 @@
   ],
   "quadro": [
    {
-    "linha": "3 log₂ (36/25) + 3 log₂ (6/27) = 3 log₂ ((36 × 6)/(25 × 27))",
-    "nota": "soma de logs"
-   },
-   {
-    "linha": "3 log₂ ((36 × 6)/(25 × 27)) = 3 log₂ (8/25)",
-    "nota": "simplifica por 27"
+    "linha": "3 log₂ (36/25) + 3 log₂ (6/27) = 3 log₂ ((36 × 6)/(25 × 27)) = 3 log₂ (8/25)",
+    "nota": "produto; simplifica por 27"
    },
    {
     "linha": "log₂ (8/25)³ − log₂ (16/125)²",
@@ -302,12 +298,12 @@
     "nota": "subtração vira divisão"
    },
    {
-    "linha": "log₂ ((2⁹ × 5⁶)/(5⁶ × 2⁸))",
-    "nota": "fatora em primos"
+    "linha": "(8³ × 125²)/(25³ × 16²) = (2⁹ × 5⁶)/(5⁶ × 2⁸) = 2⁹/2⁸ = 2",
+    "nota": "fatora e cancela"
    },
    {
     "linha": "log₂ 2 = 1",
-    "nota": "cancela"
+    "nota": "log da própria base"
    }
   ],
   "visual": null,
@@ -320,7 +316,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5a6d08c0": {
   "n": "21",

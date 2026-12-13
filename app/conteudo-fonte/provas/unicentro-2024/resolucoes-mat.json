@@ -774,38 +774,37 @@
    "passos": [
     {
      "faz": "Calcule o pH da marca A",
-     "conta": "pH = −log(2 × 10^(−5)) → pH = 5 − log 2 = 5 − 0,3 = 4,7",
-     "porque": "O log do produto é a soma log 2 + (−5); o sinal de menos da fórmula troca tudo. 4,7 está entre 4 e 6: a afirmativa I está certa.",
+     "conta": "pH = −log(2 × 10^(−5)) → pH = −(log 2 + log 10^(−5)) → pH = −(0,3 − 5) = 4,7",
+     "porque": "O log do produto é a soma dos logs, e log 10^(−5) = −5 pela definição (é o expoente de 10). O menos da fórmula troca os dois sinais. 4,7 fica entre 4 e 6: a afirmativa I está certa.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o pH da marca B",
-     "conta": "pH = −log(3 × 10^(−6)) → pH = 6 − log 3 = 6 − 0,5 = 5,5",
-     "porque": "Mesma conta com log 3 = 0,5. 5,5 está entre 4 e 6: a afirmativa II está certa.",
+     "conta": "pH = −log(3 × 10^(−6)) → pH = −(log 3 + log 10^(−6)) → pH = −(0,5 − 6) = 5,5",
+     "porque": "Mesma conta, com log 3 = 0,5 dado. 5,5 fica entre 4 e 6: a afirmativa II está certa.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o pH das marcas C e D",
-     "conta": "C: −log(1 × 10^(−9)) = 9 − 0 = 9 | D: −log(4 × 10^(−10)) → 10 − 2 · 0,3 = 9,4",
-     "porque": "log 1 = 0 e log 4 = 2 · log 2 = 0,6. Os valores certos são 9 e 9,4, e não 3,0 e 6,0; os dois ficam fora de 4 a 6. III e IV estão erradas.",
+     "conta": "−log(1 × 10^(−9)) = −(log 1 − 9) = −(0 − 9) = 9 | −log(4 × 10^(−10)) = −(log 4 − 10) = −(0,6 − 10) = 9,4",
+     "porque": "A primeira conta é a da marca C e a segunda a da marca D. log 1 = 0, porque 10⁰ = 1; log 4 = log 2² = 2 × log 2 = 0,6. Os pH certos são 9 e 9,4, e não 3,0 e 6,0; os dois ficam fora de 4 a 6, então III e IV estão erradas.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha a alternativa",
-     "conta": "I certa, II certa, III errada, IV errada → alternativa A",
-     "porque": "Só a alternativa A traz exatamente I e II.",
+     "porque": "Só I e II estão certas, exatamente o que diz a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — Somente as afirmativas I e II são corretas",
    "checagem": "Pela ordem de grandeza: pH entre 4 e 6 quer dizer [H+] entre 10^(−6) e 10^(−4) mol/L. As marcas A (2 × 10^(−5)) e B (3 × 10^(−6)) estão nessa faixa; C (10^(−9)) e D (4 × 10^(−10)) estão milhares de vezes abaixo, ou seja, são básicas.",
    "erradas": {
-    "B": "B inclui a IV, que não confere: pH de D = 10 − log 4 = 10 − 0,6 = 9,4. O 6,0 aparece se você subtrai 4 em vez de log 4 (10 − 4 = 6).",
-    "C": "C não confere: as duas afirmativas estão erradas. pH de C = 9 e pH de D = 9,4, ambos fora de 4 a 6.",
-    "D": "D inclui a III, que não confere: −log(1 × 10^(−9)) = 9 − log 1 = 9, e não 3,0; pH 9 é básico.",
-    "E": "E inclui III e IV, que não conferem: os pH certos de C e D são 9 e 9,4, fora da faixa de 4 a 6."
+    "B": "Quem marca esta alternativa aceita a IV, que sai de tirar o próprio 4 do 10 (10 − 4 = 6) em vez de log 4. O pH da marca D é 10 − log 4 = 10 − 0,6 = 9,4, fora da faixa de 4 a 6; e a II, que está certa, ficou de fora.",
+    "C": "Quem marca esta alternativa aceita a III e a IV sem refazer os pH. A IV sai de tirar 4 em vez de log 4 (10 − 4 = 6); a III dá −log(1 × 10^(−9)) = 9, e não 3,0. Os dois pH, 9 e 9,4, ficam fora de 4 a 6, e a I e a II, que estão certas, ficaram de fora.",
+    "D": "Quem marca esta alternativa acerta a I e a II, mas aceita a III sem fazer a conta: −log(1 × 10^(−9)) = −(0 − 9) = 9, e não 3,0. pH 9 é básico, fora da faixa de 4 a 6.",
+    "E": "Quem marca esta alternativa aceita a III e a IV e deixa a I de fora. Os pH certos das marcas C e D são 9 e 9,4, fora de 4 a 6; e a I está certa: 5 − 0,3 = 4,7."
    },
-   "armadilha": "Em 4 × 10^(−10), o log é de 4 (0,6), não o próprio 4: tirar 4 de 10 dá o falso pH 6,0 da afirmativa IV.",
+   "armadilha": "Em 4 × 10^(−10), tirar o próprio 4 do 10 em vez de log 4: 10 − 4 = 6, o falso pH 6,0 da afirmativa IV, e quem a aceita junto com a I marca a alternativa B. O certo é 10 − log 4 = 10 − 0,6 = 9,4.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre o pH dos sabonetes e a faixa de 4 a 6 estão corretas.",
@@ -821,20 +820,20 @@
   ],
   "quadro": [
    {
-    "linha": "A: pH = 5 − log 2 = 5 − 0,3 = 4,7",
-    "nota": "dentro de 4 a 6"
+    "linha": "pH = −(0,3 − 5) = 4,7",
+    "nota": "marca A: dentro de 4 a 6"
    },
    {
-    "linha": "B: pH = 6 − log 3 = 6 − 0,5 = 5,5",
-    "nota": "dentro de 4 a 6"
+    "linha": "pH = −(0,5 − 6) = 5,5",
+    "nota": "marca B: dentro de 4 a 6"
    },
    {
-    "linha": "C: pH = 9 − log 1 = 9",
-    "nota": "não é 3,0: fora"
+    "linha": "−log(1 × 10^(−9)) = −(log 1 − 9) = −(0 − 9) = 9",
+    "nota": "marca C: não é 3,0, fora"
    },
    {
-    "linha": "D: pH = 10 − 2 · 0,3 = 9,4",
-    "nota": "não é 6,0: fora"
+    "linha": "−log(4 × 10^(−10)) = −(log 4 − 10) = −(0,6 − 10) = 9,4",
+    "nota": "marca D: não é 6,0, fora"
    }
   ],
   "visual": null,
@@ -852,6 +851,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

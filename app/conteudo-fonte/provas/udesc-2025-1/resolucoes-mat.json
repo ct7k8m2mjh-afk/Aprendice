@@ -1324,44 +1324,38 @@
    "passos": [
     {
      "faz": "Escreva o pH com o inverso",
-     "conta": "pH = log (1/(5,6 · 10^(−8))) → pH = −log (5,6 · 10^(−8))",
-     "porque": "O log do inverso é o oposto do log.",
+     "conta": "pH = log(1/(5,6 × 10^(−8))) → pH = −log(5,6 × 10^(−8))",
+     "porque": "O pH é o log do inverso da concentração, como diz o enunciado. log(1/c) = log 1 − log c = −log c, porque log 1 = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Separe a potência de 10",
-     "conta": "−log (5,6 · 10^(−8)) = −(log 5,6 − 8) → pH = 8 − log 5,6",
-     "porque": "log 10^(−8) = −8, e o sinal de fora troca os dois termos.",
+     "conta": "pH = −(log 5,6 + log 10^(−8)) → pH = −(log 5,6 − 8) → pH = 8 − log 5,6",
+     "porque": "O log do produto é a soma dos logs, e log 10^(−8) = −8 pela definição (é o expoente de 10). O sinal de fora troca os dois termos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Decomponha 5,6 pela tabela",
-     "conta": "5,6 = 1,4 · 4 → log 5,6 = 0,146 + 0,602 = 0,748",
-     "porque": "5,6 não está na tabela, mas 1,4 e 4 estão, e o log do produto é a soma dos logs.",
+     "faz": "Calcule log 5,6 com a tabela",
+     "conta": "log 4 = (log 16)/2 = (1 + 0,204)/2 = 0,602 | log 5,6 = log(1,4 × 4) → log 5,6 = log 1,4 + log 4 = 0,146 + 0,602 = 0,748",
+     "porque": "log 4 não está no quadro: como 16 = 4², log 4 é a metade de log 16, e log 16 = log(10 × 1,6) = 1 + 0,204. 5,6 também não está, mas 1,4 × 4 = 5,6, e o log do produto é a soma dos logs.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o pH",
      "conta": "pH = 8 − 0,748 → pH = 7,252",
-     "porque": "Subtraia o log da mantissa do 8.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "pH = 7,252 → alternativa C",
-     "porque": "Concentração de H⁺ um pouco menor que 10^(−7) dá pH um pouco acima de 7.",
+     "porque": "Subtraia do 8 o log de 5,6. Concentração um pouco menor que 10^(−7) dá pH um pouco acima de 7. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — pH igual a 7,252.",
    "checagem": "Ordem de grandeza: 5,6 · 10^(−8) fica entre 10^(−8) e 10^(−7), então o pH tem de ficar entre 7 e 8. Só 7,018, 7,252 e 7,194 passam; e como 5,6 está perto de 10^(0,75), o pH fica perto de 8 − 0,75 = 7,25.",
    "erradas": {
-    "A": "A não confere: pH 7,018 exige log da mantissa 8 − 7,018 = 0,982, que é log 9,6, não log 5,6 (0,748).",
-    "B": "B não confere: 6,523 é menor que 7, mas a concentração é menor que 10^(−7) mol/l, então o pH passa de 7.",
-    "D": "Quem marca D escreve 5,6 = 4 + 1,6 e soma os logs: pH = 8 − (0,602 + 0,204) = 7,194. Log da soma não é soma dos logs: 5,6 = 4 × 1,4.",
-    "E": "E sai de somar o log da mantissa em vez de subtrair: 8 + 0,748 = 8,748. Como pH = −log c, o certo é 8 − 0,748."
+    "A": "7,018 não sai de 5,6: exige log da mantissa 8 − 7,018 = 0,982 = log 1,2 + log 2 + log 4, o log de 1,2 × 2 × 4 = 9,6. O engano mais perto é montar um produto com números da tabela sem conferir que ele dá 5,6; 1,4 × 4 = 5,6 dá log 5,6 = 0,748.",
+    "B": "6,523 sai de ler 5,6 como 5 e 6 e somar log 5 + log 6 = 0,699 + 0,778 = 1,477: 8 − 1,477 = 6,523. Mas 5,6 é cinco vírgula seis, e 5,6 = 1,4 × 4 dá log 5,6 = 0,146 + 0,602 = 0,748.",
+    "D": "Quem marca a alternativa D escreve 5,6 = 4 + 1,6 e soma os logs: pH = 8 − (0,602 + 0,204) = 7,194. Log da soma não é soma dos logs; o certo é o produto 5,6 = 4 × 1,4.",
+    "E": "8,748 sai de somar o log de 5,6 em vez de subtrair: 8 + 0,748. Como pH = −log c, o certo é 8 − 0,748 = 7,252."
    },
-   "armadilha": "O sinal: pH = −log c = 8 − log 5,6, e não 8 + log 5,6.",
+   "armadilha": "Errar o sinal ao separar a potência de 10 e fazer 8 + log 5,6 = 8,748, a alternativa E. Como o pH é −log c, o log de 5,6 é subtraído: 8 − 0,748 = 7,252.",
    "alerta": "",
    "essencial": {
     "pede": "O pH de uma solução com [H⁺] = 5,6 · 10^(−8) mol/l.",
@@ -1377,7 +1371,7 @@
   ],
   "quadro": [
    {
-    "linha": "pH = −log (5,6 · 10^(−8))",
+    "linha": "pH = −log(5,6 × 10^(−8))",
     "nota": "log do inverso"
    },
    {
@@ -1385,15 +1379,15 @@
     "nota": "log 10^(−8) = −8"
    },
    {
-    "linha": "log 5,6 = log 1,4 + log 4",
-    "nota": "5,6 = 1,4 · 4"
+    "linha": "log 4 = (log 16)/2 = (1 + 0,204)/2 = 0,602",
+    "nota": "16 = 4² e log 16 = 1 + log 1,6"
    },
    {
-    "linha": "log 5,6 = 0,146 + 0,602 = 0,748",
-    "nota": "valores da tabela"
+    "linha": "log 5,6 = log 1,4 + log 4 = 0,146 + 0,602 = 0,748",
+    "nota": "5,6 = 1,4 × 4"
    },
    {
-    "linha": "pH = 8 − 0,748 = 7,252",
+    "linha": "pH = 7,252",
     "nota": "subtrair"
    }
   ],
@@ -1407,7 +1401,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5b01ede7": {
   "n": "14",

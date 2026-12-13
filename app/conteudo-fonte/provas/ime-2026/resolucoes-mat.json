@@ -1144,8 +1144,8 @@
    "antes": {
     "texto": "O maior A que fica abaixo da expressão para todo x é o menor valor que a expressão assume no intervalo. Troque ln x por t: todos os logs viram expressões em t. O numerador vira a constante 8, e o problema se reduz a achar o maior valor do denominador, uma parábola em √t.",
     "formulas": [
-     "log_√e(x) = ln x / ln √e = 2·ln x",
-     "ln(a/b) = ln a − ln b ; ln(a·b) = ln a + ln b ; ln a^m = m·ln a",
+     "log_√e x = (ln x)/(ln √e) = 2 × ln x",
+     "ln(a/b) = ln a − ln b | ln(a × b) = ln a + ln b | ln aᵐ = m × ln a",
      "vértice: u_v = −b/(2a)"
     ],
     "simbolos": [
@@ -1175,32 +1175,32 @@
    "passos": [
     {
      "faz": "Troque a variável",
-     "conta": "t = ln x ; x ∈ [1, e) → t ∈ [0, 1)",
-     "porque": "ln 1 = 0 e ln e = 1. Todos os logs da expressão viram polinômios em t.",
+     "conta": "t = ln x | x ∈ [1, e) → t ∈ [0, 1)",
+     "porque": "A expressão do print é (log_√e x − 2 ln(x/e) + 6)/(3 − |ln(1/x⁵)| + √(ln(x⁴e²) − 2)). Com t = ln x (logaritmo na base e), ln 1 = 0 e ln e = 1, e todos os logs viram expressões em t.",
      "tipo": "localizar"
     },
     {
      "faz": "Simplifique o numerador",
-     "conta": "log_√e(x) = 2t ; 2·ln(x/e) = 2t − 2 → 2t − (2t − 2) + 6 = 8",
-     "porque": "ln √e = 1/2, então dividir por 1/2 dobra: 2t. E ln(x/e) = t − 1. O t se cancela e o numerador é sempre 8.",
+     "conta": "log_√e x = (ln x)/(ln √e) = t/(1/2) = 2t | 2 × ln(x/e) = 2 × (ln x − ln e) = 2t − 2 | 2t − (2t − 2) + 6 = 8",
+     "porque": "Mudança de base para ln, com ln √e = 1/2 porque √e = e^(1/2). Log do quociente vira subtração, e ln e = 1. O t se cancela e o numerador é sempre 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique o denominador",
-     "conta": "|ln(1/x⁵)| = |−5t| = 5t ; √(ln(x⁴e²) − 2) = √(4t + 2 − 2) = 2√t → 3 − 5t + 2√t",
-     "porque": "Como t ≥ 0, o módulo de −5t é 5t. E ln(x⁴e²) = 4t + 2, que menos 2 dá 4t, com raiz 2√t.",
+     "conta": "|ln(1/x⁵)| = |−5t| = 5t | √(ln(x⁴e²) − 2) = √(4t + 2 − 2) = 2√t | denominador = 3 − 5t + 2√t",
+     "porque": "Log da potência: ln(1/x⁵) = ln x^(−5) = −5t; como t ≥ 0, |−5t| = 5t. Log do produto e da potência: ln(x⁴e²) = 4 ln x + 2 ln e = 4t + 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Maximize o denominador",
-     "conta": "u = √t ∈ [0, 1) → −5u² + 2u + 3 → u_v = −2/(2·(−5)) = 1/5 → 3 + 2/5 − 1/5 = 16/5",
-     "porque": "Com u = √t o denominador é uma parábola de concavidade para baixo; o vértice u = 1/5 está dentro de [0, 1) e dá o maior denominador, 16/5.",
+     "conta": "u = √t | 3 − 5t + 2√t = −5u² + 2u + 3 | u_v = −2/(2 × (−5)) = 1/5 | −5 × (1/5)² + 2 × (1/5) + 3 = 16/5",
+     "porque": "Com u = √t, o denominador é uma parábola em u de concavidade para baixo (o número de u² é negativo). O topo fica no vértice, u = −b/(2a); u = 1/5 está dentro de [0, 1) e dá o maior denominador, 16/5.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o menor valor da fração",
-     "conta": "8/(16/5) = 8·5/16 = 5/2 → A ≤ 5/2 → alternativa A",
-     "porque": "Numerador fixo e denominador positivo: a fração é mínima quando o denominador é máximo. O maior A que cabe abaixo de todos os valores é esse mínimo, 5/2.",
+     "conta": "8/(16/5) = (8 × 5)/16 = 5/2",
+     "porque": "Numerador fixo e denominador positivo: a fração é mínima quando o denominador é máximo. O maior número A (o nome que a questão dá ao valor procurado) que fica abaixo de todos os valores da fração é esse mínimo, 5/2: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1209,10 +1209,10 @@
    "erradas": {
     "B": "8/3 sai de testar só x = 1 (t = 0), onde o denominador vale 3. Em x = e^(1/25) a expressão vale 5/2 < 8/3, então A = 8/3 não cumpre a desigualdade para todo x.",
     "C": "e/2 ≈ 1,36 não confere como resposta: é menor que 5/2, então cumpre a desigualdade, mas não é o maior A; qualquer número entre 1,36 e 2,5 também serve.",
-    "D": "8/5 = 1,6 não confere como resposta: exigiria denominador máximo 5, mas o denominador nunca passa de 16/5 = 3,2. Cumpre a desigualdade, mas não é o maior A.",
+    "D": "8/5 sai de esquecer o termo −|ln(1/x⁵)| = −5t: o denominador vira 3 + 2√t, que chega perto de 3 + 2 = 5 com t perto de 1, e a fração desce até 8/5. Com o −5t, o maior denominador é 16/5 e o menor valor da fração é 5/2.",
     "E": "6√e/5 ≈ 1,98 não confere como resposta: é menor que 5/2, então cumpre a desigualdade, mas não é o maior A."
    },
-   "armadilha": "Avaliar só na ponta x = 1 e achar 8/3: o mínimo está no interior, onde o denominador é máximo.",
+   "armadilha": "Testar só a ponta x = 1, onde a fração vale 8/3, e marcar a alternativa B. O menor valor está no interior, em x = e^(1/25), onde o denominador é máximo (16/5) e a fração vale 5/2.",
    "alerta": "",
    "essencial": {
     "pede": "O maior A que fica abaixo da expressão para todo x em [1, e).",
@@ -1228,23 +1228,27 @@
   ],
   "quadro": [
    {
-    "linha": "t = ln x ∈ [0, 1)",
-    "nota": "troca de variável"
+    "linha": "t ∈ [0, 1)",
+    "nota": "troca de variável t = ln x"
    },
    {
     "linha": "2t − (2t − 2) + 6 = 8",
     "nota": "numerador constante"
    },
    {
-    "linha": "3 − 5t + 2√t",
+    "linha": "denominador = 3 − 5t + 2√t",
     "nota": "denominador em t"
    },
    {
-    "linha": "u = √t → −5u² + 2u + 3 → u_v = 1/5 → 16/5",
+    "linha": "u_v = −2/(2 × (−5)) = 1/5",
     "nota": "vértice da parábola"
    },
    {
-    "linha": "8/(16/5) = 5/2",
+    "linha": "−5 × (1/5)² + 2 × (1/5) + 3 = 16/5",
+    "nota": "maior denominador"
+   },
+   {
+    "linha": "8/(16/5) = (8 × 5)/16 = 5/2",
     "nota": "valor mínimo da fração"
    }
   ],
@@ -1258,7 +1262,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1cd8f9be": {
   "n": "15",

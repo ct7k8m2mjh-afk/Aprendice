@@ -154,44 +154,38 @@
    "passos": [
     {
      "faz": "Calcule x",
-     "conta": "x = 2^(3 + log₂5) = 2³·2^(log₂5) = 8·5 = 40",
-     "porque": "Soma no expoente vira produto de potências, e 2^(log₂5) = 5.",
+     "conta": "x = 2^(3 + log₂ 5) → x = 2³ × 2^(log₂ 5) = 8 × 5 = 40",
+     "porque": "Soma no expoente vira produto de potências de mesma base. 2^(log₂ 5) = 5 pela definição: log₂ 5 é o expoente que leva 2 até 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule y",
-     "conta": "y = 3^(2 − log₃5) = 3²/3^(log₃5) = 9/5",
-     "porque": "Diferença no expoente vira divisão de potências, e 3^(log₃5) = 5.",
+     "conta": "y = 3^(2 − log₃ 5) → y = 3²/3^(log₃ 5) = 9/5",
+     "porque": "Diferença no expoente vira divisão de potências, e 3^(log₃ 5) = 5 pela mesma definição.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os logs de z num só",
-     "conta": "log₉4 = log_(3²)(2²) = log₃2 → log₃2·log₆3 = log₆2 → z = 6^(log₆2) = 2",
-     "porque": "Elevar base e logaritmando ao quadrado não muda o log. E log₃2·log₆3 é a mudança de base encadeada: o 3 se cancela e sobra log₆2.",
+     "conta": "log₉ 4 = (log 4)/(log 9) = (2 × log 2)/(2 × log 3) = log₃ 2 | z = 6^(log₃ 2 × log₆ 3) → z = 6^(log₆ 2) = 2",
+     "porque": "Pela mudança de base, log₉ 4 vira a divisão de logs, e o 2 de 4 = 2² e de 9 = 3² se cancela. Num produto log₆ 3 × log₃ 2, o 3 se cancela e sobra log₆ 2; e 6^(log₆ 2) = 2 pela definição.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique",
-     "conta": "x·y·z = 40·(9/5)·2 = 72·2 = 144",
-     "porque": "40·9/5 = 72, e vezes 2 dá 144.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "x·y·z = 144 → alternativa C",
-     "porque": "O resultado é um inteiro, sem nenhuma potência de 6 sobrando.",
+     "conta": "x × y × z = 40 × 9/5 × 2 = 72 × 2 = 144",
+     "porque": "O resultado é um inteiro, sem nenhuma potência de 6 sobrando: é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 144",
    "checagem": "Confira com valores aproximados: log₂5 ≈ 2,322 dá 2^5,322 ≈ 40; log₃5 ≈ 1,465 dá 3^0,535 ≈ 1,8; log₉4 ≈ 0,631 e log₆3 ≈ 0,613 dão 6^0,387 ≈ 2. E 40·1,8·2 = 144.",
    "erradas": {
-    "A": "52 não confere: como z = 2, daria x·y = 26, mas x·y = 40·9/5 = 72.",
-    "B": "72 sai de parar em x·y = 40·9/5 = 72, sem multiplicar por z = 2.",
-    "D": "156·6^(log₉4) não confere: vale cerca de 156·3,10 ≈ 483; z se simplifica até 2, sem sobrar potência de 6.",
-    "E": "216·6^(log₉4) não confere: vale cerca de 216·3,10 ≈ 669, longe de 144; z = 2 não deixa potência de 6."
+    "A": "52 sai de transformar soma e diferença no expoente em soma e diferença de potências: x = 2³ + 5 = 13 e y = 3² − 5 = 4, e 13 × 4 = 52, sem multiplicar por z. Soma no expoente vira produto (x = 8 × 5 = 40) e diferença vira divisão (y = 9/5).",
+    "B": "72 sai de parar em x × y = 40 × 9/5 = 72, sem multiplicar por z = 2.",
+    "D": "156 × 6^(log₉ 4) junta dois enganos: soma e diferença no expoente viram soma e diferença de potências (x = 8 + 5 = 13 e y = 9 − 5 = 4), e z vira 3 × 6^(log₉ 4), separando o produto do expoente: 13 × 4 × 3 = 156. O certo é x = 40, y = 9/5 e z = 2.",
+    "E": "216 × 6^(log₉ 4) sai de separar o produto no expoente: 6^(log₉ 4 × log₆ 3) virar 6^(log₉ 4) × 6^(log₆ 3) = 3 × 6^(log₉ 4), e 72 × 3 = 216. Só soma no expoente vira produto de potências; o certo é z = 6^(log₆ 2) = 2."
    },
-   "armadilha": "Travar em z: sem trocar log₉4 por log₃2, o produto de logs não vira um log só na base 6.",
+   "armadilha": "Separar o produto no expoente de z como se fosse soma: 6^(log₉ 4) × 6^(log₆ 3) = 3 × 6^(log₉ 4), o que leva a 216 × 6^(log₉ 4), a alternativa E. Produto no expoente não se separa; trocando log₉ 4 por log₃ 2, o expoente vira log₆ 2 e z = 2.",
    "alerta": "",
    "essencial": {
     "pede": "O produto x·y·z de três potências com logaritmos no expoente.",
@@ -207,19 +201,19 @@
   ],
   "quadro": [
    {
-    "linha": "x = 2³·2^(log₂5) = 8·5 = 40",
+    "linha": "x = 2³ × 2^(log₂ 5) = 8 × 5 = 40",
     "nota": "soma no expoente vira produto"
    },
    {
-    "linha": "y = 3²/3^(log₃5) = 9/5",
+    "linha": "y = 3²/3^(log₃ 5) = 9/5",
     "nota": "diferença vira divisão"
    },
    {
-    "linha": "log₃2·log₆3 = log₆2 → z = 2",
+    "linha": "z = 6^(log₆ 2) = 2",
     "nota": "mudança de base"
    },
    {
-    "linha": "40·(9/5)·2 = 144",
+    "linha": "x × y × z = 40 × 9/5 × 2 = 72 × 2 = 144",
     "nota": "produto final"
    }
   ],
@@ -233,7 +227,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb7a2742e": {
   "n": "16",

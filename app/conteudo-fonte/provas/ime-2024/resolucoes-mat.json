@@ -1859,13 +1859,13 @@
     {
      "faz": "Simplifique o fator com i",
      "conta": "i^(2n − 2) = (i²)^(n − 1) → (−1)^(n − 1)",
-     "porque": "Expoente par permite agrupar i²; e i² = −1.",
+     "porque": "Cada parcela da soma (Σ, de n = 1 até n = 1000) é i^(2n − 2) × ln(((n + 1)/(n + 2))^((−1)^(n − 1))). Como 2n − 2 = 2(n − 1), dá para agrupar i², e i² = −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Desça o expoente do ln",
-     "conta": "(−1)^(n − 1) · (−1)^(n − 1) · ln((n + 1)/(n + 2)) → ((−1)²)^(n − 1) · ln((n + 1)/(n + 2)) → ln((n + 1)/(n + 2))",
-     "porque": "ln(xᵏ) = k · ln x; o mesmo sinal aparece duas vezes e o produto é sempre 1.",
+     "conta": "(−1)^(n − 1) × (−1)^(n − 1) × ln((n + 1)/(n + 2)) → ((−1)²)^(n − 1) × ln((n + 1)/(n + 2)) → ln((n + 1)/(n + 2))",
+     "porque": "Log da potência: ln(xᵏ) = k × ln x, então o expoente (−1)^(n − 1) desce multiplicando. O mesmo sinal aparece duas vezes, e (−1)² = 1.",
      "tipo": "calcular"
     },
     {
@@ -1877,26 +1877,25 @@
     {
      "faz": "Calcule e elevado a −A",
      "conta": "e^(−A) = e^(−ln(1/501)) → e^(ln 501) → 501",
-     "porque": "−ln(1/501) = ln 501, e e elevado a ln x devolve x.",
+     "porque": "−ln(1/501) = ln 501 (o log do inverso troca o sinal), e e elevado a ln x devolve x, porque ln x é o expoente que leva o e até x.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "e^(−A) = 501 → alternativa C",
-     "porque": "É o valor da alternativa C.",
+     "porque": "e^(−A) = 501, o valor da alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — e^(−A) = 501.",
    "checagem": "Faça o mesmo com poucos termos: até n = 2, A = ln(2/3) + ln(3/4) = ln(1/2), e e^(−A) = 2 = (2 + 2)/2. A regra é (N + 2)/2; para N = 1000 dá 1002/2 = 501. Somando os 1000 termos no computador também sai 501.",
    "erradas": {
-    "A": "250 não confere: o produto que sobra é 2/1002, então e^(−A) = 1002/2 = 501 ≠ 250.",
-    "B": "500 não confere: o último termo é n = 1000, com denominador n + 2 = 1002; o produto telescópico deixa 1002/2 = 501.",
-    "D": "1000 não confere: e^(−A) = 1002/2 = 501; 1000 é só o número de parcelas da soma.",
-    "E": "1001 não confere: o produto telescópico deixa 2 em cima e 1002 embaixo, logo e^(−A) = 1002/2 = 501; 1001 é só o último numerador, n + 1 com n = 1000."
+    "A": "250 não confere: o produto telescópico deixa 2 em cima (n = 1) e 1002 embaixo (n = 1000), então e^(−A) = 1002/2 = 501.",
+    "B": "500 sai de deixar 1000 (o último n) em vez de 1002 (o último n + 2) no produto: 1000/2 = 500. O último termo é ln(1001/1002), então sobra 1002 e e^(−A) = 1002/2 = 501.",
+    "D": "1000 é só o número de parcelas da soma, não o valor pedido: o produto telescópico deixa 2 em cima e 1002 embaixo, e e^(−A) = 1002/2 = 501.",
+    "E": "1001 sai de tomar o último numerador, n + 1 = 1001, como o número que sobra embaixo. No produto, o 1001 se cancela e sobram 2 em cima e 1002 embaixo: e^(−A) = 1002/2 = 501."
    },
    "armadilha": "Achar que o i torna A complexo ou que os sinais se alternam: os dois fatores (−1)^(n − 1) se multiplicam e dão sempre 1.",
-   "alerta": "",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa C, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O valor de e^(−A) para a soma A dada.",
     "chave": "i^(2n − 2) = (−1)^(n − 1) cancela o expoente do ln; a soma telescópica dá A = ln(2/1002).",
@@ -1911,24 +1910,24 @@
   ],
   "quadro": [
    {
-    "linha": "i^(2n − 2) = (−1)^(n − 1)",
+    "linha": "i^(2n − 2) = (i²)^(n − 1)",
     "nota": "potência de i²"
    },
    {
-    "linha": "(−1)^(n − 1) · (−1)^(n − 1) = 1",
-    "nota": "o expoente desce do ln"
+    "linha": "((−1)²)^(n − 1) × ln((n + 1)/(n + 2))",
+    "nota": "os dois sinais se multiplicam"
    },
    {
     "linha": "A = ln(2/3) + ln(3/4) + … + ln(1001/1002)",
     "nota": "cada termo é ln((n + 1)/(n + 2))"
    },
    {
-    "linha": "A = ln(2/1002) = ln(1/501)",
+    "linha": "ln(2/1002)",
     "nota": "produto telescópico"
    },
    {
-    "linha": "e^(−A) = 501",
-    "nota": "alternativa C"
+    "linha": "e^(ln 501)",
+    "nota": "e elevado a ln x dá x"
    }
   ],
   "visual": null,
@@ -1954,6 +1953,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

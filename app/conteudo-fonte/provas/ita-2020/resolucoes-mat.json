@@ -615,38 +615,38 @@
    "passos": [
     {
      "faz": "Escreva cada x como logaritmo",
-     "conta": "x1 = log_2 4 | x2 = log_3 5 | x3 = log_4 6 | x4 = log_5 7 | x5 = log_6 8 | x6 = log_7 9",
-     "porque": "a^x = b quer dizer que x é o expoente que leva a até b.",
+     "conta": "2^(x₁) = 4 → x₁ = log₂ 4 | 3^(x₂) = 5 → x₂ = log₃ 5 | 4^(x₃) = 6 → x₃ = log₄ 6 | 5^(x₄) = 7 → x₄ = log₅ 7 | 6^(x₅) = 8 → x₅ = log₆ 8 | 7^(x₆) = 9 → x₆ = log₇ 9",
+     "porque": "São as seis equações do enunciado. Pela definição de logaritmo, a^x = b quer dizer x = log_a b (lê-se \"logaritmo de b na base a\"): o logaritmo é o expoente que leva a base a até b.",
      "tipo": "localizar"
     },
     {
      "faz": "Encadeie as bases pares",
-     "conta": "log_2 4 · log_4 6 · log_6 8 = log_2 8 = 3",
-     "porque": "O 4 de cima cancela com a base 4 e o 6 com a base 6; sobra log_2 8, e 2^3 = 8.",
+     "conta": "x₁ × x₃ × x₅ = log₂ 4 × log₄ 6 × log₆ 8 → x₁ × x₃ × x₅ = log₂ 8 = 3",
+     "porque": "Pela mudança de base, log_a b = (log b)/(log a); num produto log_a b × log_b c, o log b de cima cancela com o de baixo e sobra log_a c. Assim o 4 e o 6 somem e fica log₂ 8 = 3, porque 2³ = 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Encadeie as bases ímpares",
-     "conta": "log_3 5 · log_5 7 · log_7 9 = log_3 9 = 2",
-     "porque": "Mesma cadeia: sobra log_3 9, e 3^2 = 9.",
+     "conta": "x₂ × x₄ × x₆ = log₃ 5 × log₅ 7 × log₇ 9 → x₂ × x₄ × x₆ = log₃ 9 = 2",
+     "porque": "Mesma regra: o 5 e o 7 se cancelam e sobra log₃ 9 = 2, porque 3² = 9.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique os dois blocos",
-     "conta": "3 · 2 = 6 → alternativa A",
-     "porque": "A multiplicação pode ser reagrupada à vontade.",
+     "conta": "x₁ × x₂ × x₃ × x₄ × x₅ × x₆ = 3 × 2 = 6",
+     "porque": "A ordem dos fatores não muda o produto, então dá para multiplicar os dois blocos. O produto 6 é a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 6",
-   "checagem": "Em logaritmo natural: cada x é ln b ÷ ln a, e o produto vira (ln 4 · ln 5 · ln 6 · ln 7 · ln 8 · ln 9) ÷ (ln 2 · ln 3 · ln 4 · ln 5 · ln 6 · ln 7) = (ln 8 · ln 9) ÷ (ln 2 · ln 3) = 3 · 2 = 6. A conta numérica dá 2 · 1,465 · 1,292 · 1,209 · 1,161 · 1,129 ≈ 6,000.",
+   "checagem": "Em logaritmo natural, cada x é (ln b)/(ln a), e o produto vira (ln 4 × ln 5 × ln 6 × ln 7 × ln 8 × ln 9)/(ln 2 × ln 3 × ln 4 × ln 5 × ln 6 × ln 7) = (ln 8 × ln 9)/(ln 2 × ln 3) = 3 × 2 = 6. A conta numérica dá 2 × 1,465 × 1,292 × 1,209 × 1,161 × 1,129 ≈ 6,000.",
    "erradas": {
-    "B": "8 não confere: o produto numérico dos seis logaritmos é 2 · 1,465 · 1,292 · 1,209 · 1,161 · 1,129 ≈ 6,000.",
-    "C": "10 não confere: o bloco de bases pares dá log_2 8 = 3 e o de ímpares log_3 9 = 2; 3 · 2 = 6.",
-    "D": "12 não confere: só x1 = 2 é inteiro; os outros cinco estão entre 1 e 1,5, e o produto é exatamente 6.",
-    "E": "14 não confere: pela mudança para ln, o produto reduz a (ln 8 · ln 9) ÷ (ln 2 · ln 3) = 3 · 2 = 6."
+    "B": "8 não sai da cadeia: é perto da soma dos seis x (2 + 1,46 + 1,29 + 1,21 + 1,16 + 1,13 ≈ 8,3), e não do produto. O engano mais perto é somar os x em vez de multiplicar; o produto, encadeando as bases, é 3 × 2 = 6.",
+    "C": "10 não confere: só x₁ = 2 é inteiro, e os outros cinco ficam entre 1,1 e 1,5. O engano mais perto é estimar esses logaritmos por cima (2 × 1,4⁵ ≈ 10,8) em vez de encadear; a cadeia dá exatamente 3 × 2 = 6.",
+    "D": "12 sai de ler cada log_a b como a divisão b/a: (4/2) × (5/3) × (6/4) × (7/5) × (8/6) × (9/7) = (8 × 9)/(2 × 3) = 12. O logaritmo é um expoente, não a divisão; pela mudança de base, o produto é log₂ 8 × log₃ 9 = 3 × 2 = 6.",
+    "E": "14 não confere: mesmo arredondando os cinco logaritmos não inteiros para 1,5, o produto fica perto de 2 × 1,5⁵ ≈ 15, e só log₃ 5 ≈ 1,46 chega perto de 1,5. O engano mais perto é estimar em vez de encadear; a cadeia dá exatamente 3 × 2 = 6."
    },
-   "armadilha": "A cadeia não segue a ordem x1, x2, x3...: log_2 4 encaixa com log_4 6 (x3), não com log_3 5 (x2).",
+   "armadilha": "Ler cada log_a b como a divisão b/a: o produto vira (4 × 5 × 6 × 7 × 8 × 9)/(2 × 3 × 4 × 5 × 6 × 7) = (8 × 9)/(2 × 3) = 12, a alternativa D. Logaritmo é expoente, não divisão; encadeando as bases, o produto é 3 × 2 = 6.",
    "alerta": "",
    "essencial": {
     "pede": "O produto x1 · x2 · x3 · x4 · x5 · x6.",
@@ -662,23 +662,15 @@
   ],
   "quadro": [
    {
-    "linha": "x1 · x3 · x5 = log_2 4 · log_4 6 · log_6 8",
+    "linha": "x₁ × x₃ × x₅ = log₂ 8 = 3",
     "nota": "bloco das bases pares"
    },
    {
-    "linha": "= log_2 8 = 3",
-    "nota": "cadeia"
-   },
-   {
-    "linha": "x2 · x4 · x6 = log_3 5 · log_5 7 · log_7 9",
+    "linha": "x₂ × x₄ × x₆ = log₃ 9 = 2",
     "nota": "bloco das bases ímpares"
    },
    {
-    "linha": "= log_3 9 = 2",
-    "nota": "cadeia"
-   },
-   {
-    "linha": "3 · 2 = 6 → A",
+    "linha": "x₁ × x₂ × x₃ × x₄ × x₅ × x₆ = 3 × 2 = 6",
     "nota": "produto"
    }
   ],
@@ -692,7 +684,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P72fb3c16": {
   "n": "46",

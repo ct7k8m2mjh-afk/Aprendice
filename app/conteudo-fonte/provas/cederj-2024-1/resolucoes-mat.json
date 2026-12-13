@@ -208,9 +208,9 @@
    "antes": {
     "texto": "Leve tudo para a base 2. Em f, o expoente 3 sai multiplicando e log₈ = (log₂)/3, então os dois se cancelam. Em g, ponha 8 em evidência: log₂(8 · (2 + x²)) = 3 + log₂(2 + x²).",
     "formulas": [
-     "log_b(Aⁿ) = n · log_b A",
-     "log₈ A = log₂ A/3",
-     "log(A · B) = log A + log B"
+     "log_b(Aⁿ) = n × log_b A",
+     "log₈ A = (log₂ A)/3",
+     "log(A × B) = log A + log B"
     ],
     "simbolos": [
      [
@@ -223,41 +223,35 @@
      ]
     ]
    },
-   "pista": "Escreva 16 + 8x² como 8 · (2 + x²).",
+   "pista": "Escreva 16 + 8x² como 8 × (2 + x²).",
    "passos": [
     {
      "faz": "Simplifique f",
-     "conta": "f(x) = 3 · log₈(2 + x²) = 3 · log₂(2 + x²)/3 = log₂(2 + x²)",
-     "porque": "O expoente 3 e o divisor 3 da troca de base se cancelam.",
+     "conta": "f(x) = log₈ (2 + x²)³ = 3 × log₈ (2 + x²) = 3 × (log₂ (2 + x²))/3 = log₂ (2 + x²)",
+     "porque": "Propriedade da potência: o expoente 3 desce multiplicando. Mudança de base: log₈ A = (log₂ A)/(log₂ 8) = (log₂ A)/3, porque 2³ = 8. O 3 de fora e o 3 de baixo se cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique g",
-     "conta": "g(x) = log₂(8 · (2 + x²)) = log₂ 8 + log₂(2 + x²) = 3 + log₂(2 + x²)",
-     "porque": "Log do produto é a soma dos logs; log₂ 8 = 3.",
+     "conta": "g(x) = log₂ (16 + 8x²) = log₂ (8 × (2 + x²)) = log₂ 8 + log₂ (2 + x²) = 3 + log₂ (2 + x²)",
+     "porque": "Põe 8 em evidência: 16 + 8x² = 8 × (2 + x²). Propriedade do produto: log₂ (a × b) = log₂ a + log₂ b. E log₂ 8 = 3 porque 2³ = 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
-     "conta": "f − g = log₂(2 + x²) − 3 − log₂(2 + x²) = −3",
-     "porque": "Os logs iguais se cancelam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "(f − g)(x) = −3",
-     "porque": "É a alternativa D.",
+     "conta": "f − g = log₂ (2 + x²) − (3 + log₂ (2 + x²)) = −3",
+     "porque": "Os logs iguais se cancelam e sobra a constante −3: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — (f − g)(x) = −3",
    "checagem": "Teste x = 0: f(0) = log₈ 8 = 1 e g(0) = log₂ 16 = 4; f(0) − g(0) = 1 − 4 = −3.",
    "erradas": {
-    "A": "Não confere: em x = 0, f(0) − g(0) = 1 − 4 = −3, não −1/3.",
-    "B": "Não confere: em x = 0, a diferença é −3, não 1/3.",
+    "A": "−1/3 sai de trocar log₂ 8 por log₈ 2 = 1/3 ao abrir g: g = 1/3 + log₂ (2 + x²) e f − g = −1/3. Mas log₂ 8 é o expoente que leva 2 até 8: 2³ = 8, então log₂ 8 = 3.",
+    "B": "1/3 junta dois enganos: trocar log₂ 8 por log₈ 2 = 1/3 e fazer g − f em vez de f − g. Como 2³ = 8, log₂ 8 = 3, e f − g = −3.",
     "C": "Sai de fazer g − f em vez de f − g: 4 − 1 = 3."
    },
-   "armadilha": "Calcular g − f no lugar de f − g e trocar o sinal da resposta.",
+   "armadilha": "Fazer g − f em vez de f − g: dá 3, a alternativa C. A ordem pedida é f menos g, que dá −3.",
    "alerta": "",
    "essencial": {
     "pede": "A constante f − g.",
@@ -273,15 +267,15 @@
   ],
   "quadro": [
    {
-    "linha": "f(x) = 3 · log₈(2 + x²) = log₂(2 + x²)",
-    "nota": "troca de base"
+    "linha": "f(x) = log₈ (2 + x²)³ = 3 × log₈ (2 + x²) = 3 × (log₂ (2 + x²))/3 = log₂ (2 + x²)",
+    "nota": "potência e troca de base"
    },
    {
-    "linha": "g(x) = log₂ 8 + log₂(2 + x²) = 3 + log₂(2 + x²)",
-    "nota": "produto"
+    "linha": "g(x) = log₂ (16 + 8x²) = log₂ (8 × (2 + x²)) = log₂ 8 + log₂ (2 + x²) = 3 + log₂ (2 + x²)",
+    "nota": "produto; log₂ 8 = 3"
    },
    {
-    "linha": "f − g = −3",
+    "linha": "f − g = log₂ (2 + x²) − (3 + log₂ (2 + x²)) = −3",
     "nota": "cancela"
    }
   ],
@@ -295,7 +289,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4a70eda9": {
   "n": "32",

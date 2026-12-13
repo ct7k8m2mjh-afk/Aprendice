@@ -441,7 +441,7 @@
      "log_b a existe se a > 0, b > 0 e b ≠ 1",
      "sen² x + cos² x = 1",
      "n(P(X)) = 2^n(X)",
-     "1/x1 + 1/x2 = (x1 + x2)/(x1 · x2)"
+     "1/x1 + 1/x2 = (x1 + x2)/(x1 × x2)"
     ],
     "simbolos": [
      [
@@ -465,44 +465,43 @@
    "pista": "Em C, pergunte que subconjunto está ao mesmo tempo em P(A) e em P(B).",
    "passos": [
     {
-     "faz": "Teste o domínio em A",
-     "conta": "2x − 4 > 0 → x > 2 | 2x − 4 ≠ 1 → x ≠ 5/2 | −x² + 2x + 3 > 0 → −1 < x < 3 → D = ]2, 3[ − {5/2}",
-     "porque": "A base não pode valer 1, e 2x − 4 = 1 em x = 5/2, que está dentro de ]2, 3[. A é falsa.",
+     "faz": "Teste o domínio da alternativa A",
+     "conta": "2x − 4 > 0 → x > 2 | 2x − 4 ≠ 1 → x ≠ 5/2 | −x² + 2x + 3 > 0 → −1 < x < 3 | D = ]2, 3[ − {5/2}",
+     "porque": "Condição de existência do logaritmo: o logaritmando (o número de dentro) é positivo e a base é positiva e diferente de 1. As raízes de −x² + 2x + 3 são −1 e 3, e a parábola fica positiva entre elas. Como 2x − 4 = 1 em x = 5/2, dentro de ]2, 3[, a afirmação da alternativa A é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Simplifique f em B",
-     "conta": "3cos² x + 5sen² x + 2 = 3(cos² x + sen² x) + 2sen² x + 2 = 5 + 2sen² x → mínimo 5",
-     "porque": "O menor valor de sen² x é 0, então o mínimo de f é 5, não 3. B é falsa.",
+     "faz": "Simplifique f na alternativa B",
+     "conta": "f(x) = 3cos² x + 5sen² x + 2 = 3(cos² x + sen² x) + 2sen² x + 2 = 5 + 2sen² x | mínimo: 5 + 2 × 0 = 5",
+     "porque": "cos² x + sen² x = 1 para todo x (relação fundamental da trigonometria), então 3 × 1 + 2 = 5. O menor valor de sen² x é 0, e o mínimo de f é 5, não 3: a afirmação da alternativa B é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conte P(A) ∪ P(B) em C",
+     "faz": "Conte P(A) ∪ P(B) na alternativa C",
      "conta": "n(P(A)) + n(P(B)) − n(P(A) ∩ P(B)) = 2^6 + 2^8 − 1 = 64 + 256 − 1 = 319",
-     "porque": "Como A e B são disjuntos, o único subconjunto comum é o vazio, contado uma vez só. C é verdadeira.",
+     "porque": "Um conjunto com n elementos tem 2ⁿ subconjuntos (cada elemento entra ou não). Como os conjuntos A e B são disjuntos, o único subconjunto comum é o vazio, contado uma vez só. A afirmação da alternativa C é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste a soma dos inversos em D",
-     "conta": "1/x1 + 1/x2 = (x1 + x2)/(x1 · x2) = 8/4 = 2",
-     "porque": "Por soma e produto, x1 + x2 = 8 e x1 · x2 = 4. Dá 2, não 4. D é falsa.",
+     "faz": "Teste a soma dos inversos na alternativa D",
+     "conta": "1/x1 + 1/x2 = (x1 + x2)/(x1 × x2) = 8/4 = 2",
+     "porque": "Em x² − 8x + 4 = 0, a soma das raízes é −b/a = 8 e o produto é c/a = 4. Dá 2, não 4: a afirmação da alternativa D é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Marque a verdadeira",
-     "conta": "A, B e D falsas | C verdadeira → alternativa C",
-     "porque": "A questão pede a afirmação correta.",
+     "porque": "Só a afirmação da alternativa C é verdadeira, e a questão pede a correta.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — com A e B disjuntos, n(A) = 6 e n(B) = 8, n[P(A) ∪ P(B)] = 319",
    "checagem": "Em C, conte por complemento: P(A) tem 63 subconjuntos não vazios e P(B) tem 255; nenhum não vazio é comum (A e B são disjuntos). Junte o vazio uma vez: 63 + 255 + 1 = 319.",
    "erradas": {
-    "A": "A é falsa porque esquece a base diferente de 1: em x = 5/2 a base 2x − 4 vale 1, e o domínio é ]2, 3[ sem o 5/2.",
-    "B": "B é falsa: f = 5 + 2sen² x, com mínimo 5 (em sen x = 0). O 3 é só o coeficiente do cos² x.",
-    "D": "D é falsa: (x1 + x2)/(x1 · x2) = 8/4 = 2; o 4 sai de usar só o produto das raízes, x1 · x2 = 4."
+    "A": "Quem marca a alternativa A esquece que a base do log tem de ser diferente de 1: em x = 5/2 a base 2x − 4 vale 1, e o domínio é ]2, 3[ sem o 5/2.",
+    "B": "O 3 sai de achar o mínimo de 3cos² x + 5sen² x, que é 3 (em sen x = 0), e esquecer o + 2 do fim. Com o + 2, f = 5 + 2sen² x e o mínimo é 5.",
+    "D": "O 4 sai de usar só o produto das raízes, x1 × x2 = 4. A soma dos inversos é (x1 + x2)/(x1 × x2) = 8/4 = 2."
    },
-   "armadilha": "Em A, o domínio parece ]2, 3[, mas a base do logaritmo não pode valer 1, o que tira o x = 5/2.",
+   "armadilha": "O domínio da alternativa A parece ]2, 3[, e quem esquece que a base do logaritmo não pode valer 1 marca a alternativa A. Em x = 5/2 a base 2x − 4 vale 1, e esse ponto sai do domínio.",
    "alerta": "",
    "essencial": {
     "pede": "A única afirmação correta.",
@@ -518,20 +517,20 @@
   ],
   "quadro": [
    {
-    "linha": "2x − 4 = 1 → x = 5/2 ∈ ]2, 3[",
-    "nota": "A: falta tirar o 5/2"
+    "linha": "D = ]2, 3[ − {5/2}",
+    "nota": "o 5/2 sai do domínio"
    },
    {
-    "linha": "f = 5 + 2sen² x → mín = 5",
-    "nota": "B: falsa"
+    "linha": "mínimo: 5 + 2 × 0 = 5",
+    "nota": "não 3"
    },
    {
-    "linha": "2^6 + 2^8 − 1 = 64 + 256 − 1 = 319",
-    "nota": "C: verdadeira"
+    "linha": "n(P(A)) + n(P(B)) − n(P(A) ∩ P(B)) = 2^6 + 2^8 − 1 = 64 + 256 − 1 = 319",
+    "nota": "verdadeira"
    },
    {
-    "linha": "(x1 + x2)/(x1 · x2) = 8/4 = 2",
-    "nota": "D: falsa"
+    "linha": "1/x1 + 1/x2 = (x1 + x2)/(x1 × x2) = 8/4 = 2",
+    "nota": "não 4"
    }
   ],
   "visual": null,
@@ -544,7 +543,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfa3731af": {
   "n": "25",

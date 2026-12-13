@@ -32,43 +32,37 @@
     {
      "faz": "Fatore os números",
      "conta": "13,72 = 1372/100 = 7^3/5^2 | 6125 = 5^3 × 7^2",
-     "porque": "1372 = 4 × 343 = 2^2 × 7^3 e 100 = 2^2 × 5^2: o 2^2 cancela.",
-     "tipo": "localizar"
+     "porque": "1372 = 4 × 343 = 2^2 × 7^3 e 100 = 2^2 × 5^2: o 2^2 cancela. Os dois dados ficam só com 7 e 5, e o log de cada um vira conta com log₄₅ 7 e log₄₅ 5.",
+     "tipo": "calcular"
     },
     {
      "faz": "Monte o sistema",
-     "conta": "3u − 2v = 0,6880 | 3v + 2u = 2,2908",
-     "porque": "Log do quociente é diferença; o expoente desce multiplicando.",
+     "conta": "log₄₅ (7^3/5^2) = 3u − 2v = 0,6880 | log₄₅ (5^3 × 7^2) = 3v + 2u = 2,2908",
+     "porque": "Chame u = log₄₅ 7 (o que se pede) e v = log₄₅ 5. Log do quociente é diferença, log do produto é soma, e o expoente desce multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Elimine v",
-     "conta": "9u − 6v = 2,0640 | 4u + 6v = 4,5816 → 13u = 6,6456",
-     "porque": "Multiplique a 1ª por 3 e a 2ª por 2 e some: o v some.",
+     "conta": "9u − 6v = 2,0640 | 4u + 6v = 4,5816 | 13u = 6,6456",
+     "porque": "Multiplique a 1ª por 3 e a 2ª por 2 e some: −6v e +6v se cancelam (9u + 4u = 13u e 2,0640 + 4,5816 = 6,6456).",
      "tipo": "calcular"
     },
     {
      "faz": "Isole u",
-     "conta": "13u = 6,6456 → u = 6,6456/13 → u = 0,5112",
-     "porque": "O 13 que multiplica vai dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Responda",
-     "conta": "log₄₅ 7 ≈ 0,5112 → alternativa B",
-     "porque": "É o valor aproximado pedido.",
+     "conta": "u = 6,6456/13 = 0,5112",
+     "porque": "O 13 que multiplica vai dividindo. u = log₄₅ 7 ≈ 0,5112, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 0,5112",
    "checagem": "Com u = 0,5112, a 1ª equação dá v = (3 × 0,5112 − 0,6880)/2 = 0,4228. Na 2ª: 3 × 0,4228 + 2 × 0,5112 = 1,2684 + 1,0224 = 2,2908. Fecha.",
    "erradas": {
-    "A": "0,4886 não confere: com ela a 1ª equação dá v = 0,3889 e a 2ª daria 2,1439, não 2,2908.",
-    "C": "0,5193 não confere: com ela a 1ª equação dá v = 0,4350 e a 2ª daria 2,3434, não 2,2908.",
-    "D": "0,5224 não confere: com ela a 1ª equação dá v = 0,4396 e a 2ª daria 2,3636, não 2,2908.",
-    "E": "0,5385 não confere: com ela a 1ª equação dá v = 0,4637 e a 2ª daria 2,4682, não 2,2908."
+    "A": "0,4886 não sai de engano comum: com u = 0,4886, a 1ª equação dá v = (3 × 0,4886 − 0,6880)/2 = 0,3889, e a 2ª daria 3 × 0,3889 + 2 × 0,4886 = 2,1439, não 2,2908. O engano mais perto é errar uma conta ao resolver o sistema.",
+    "C": "0,5193 é onde pode parar quem estima com logs decimais de duas casas, log 7/log 45 ≈ 0,85/1,65 ≈ 0,515, que fica entre 0,5112 e 0,5193. O teste decide: com u = 0,5193, a 1ª equação dá v = 0,4350, e a 2ª daria 2,3434, não 2,2908.",
+    "D": "0,5224 não sai de engano comum: com u = 0,5224, a 1ª equação dá v = 0,4396, e a 2ª daria 3 × 0,4396 + 2 × 0,5224 = 2,3636, não 2,2908. O engano mais perto é errar uma conta ao resolver o sistema.",
+    "E": "0,5385 não sai de engano comum: com u = 0,5385, a 1ª equação dá v = 0,4637, e a 2ª daria 3 × 0,4637 + 2 × 0,5385 = 2,4682, não 2,2908. O engano mais perto é errar uma conta ao resolver o sistema."
    },
-   "armadilha": "Os números dados escondem a fatoração em 5 e 7: sem ela, não há como montar o sistema.",
+   "armadilha": "Estimar com logs decimais de duas casas: log 7/log 45 ≈ 0,85/1,65 ≈ 0,515, que fica entre 0,5112 e 0,5193 e pode levar à alternativa C. Só o sistema com os dados exatos decide: u = 0,5112.",
    "alerta": "",
    "essencial": {
     "pede": "O valor aproximado de log₄₅ 7.",
@@ -84,12 +78,20 @@
   ],
   "quadro": [
    {
-    "linha": "3u − 2v = 0,6880",
-    "nota": "13,72 = 7^3/5^2"
+    "linha": "13,72 = 1372/100 = 7^3/5^2",
+    "nota": "2^2 cancela"
    },
    {
-    "linha": "2u + 3v = 2,2908",
-    "nota": "6125 = 5^3 × 7^2"
+    "linha": "6125 = 5^3 × 7^2",
+    "nota": "fatoração"
+   },
+   {
+    "linha": "log₄₅ (7^3/5^2) = 3u − 2v = 0,6880",
+    "nota": "1º dado"
+   },
+   {
+    "linha": "log₄₅ (5^3 × 7^2) = 3v + 2u = 2,2908",
+    "nota": "2º dado"
    },
    {
     "linha": "9u − 6v = 2,0640",
@@ -104,12 +106,8 @@
     "nota": "soma: v cancela"
    },
    {
-    "linha": "u = 6,6456/13",
+    "linha": "u = 6,6456/13 = 0,5112",
     "nota": "o 13 vai dividindo"
-   },
-   {
-    "linha": "u = 0,5112",
-    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -122,7 +120,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6f0e5f3e": {
   "n": "5",

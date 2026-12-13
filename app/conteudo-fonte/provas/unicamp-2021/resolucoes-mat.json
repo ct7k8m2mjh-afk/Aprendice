@@ -124,21 +124,21 @@
    "pista": "Escreva os dois lados como potências de 10.",
    "passos": [
     {
-     "faz": "Reescreva a raiz",
+     "faz": "Reescreva a raiz como expoente",
      "conta": "10^((3x + 5)/2021) = 20",
-     "porque": "Raiz de índice 2021 é expoente dividido por 2021.",
+     "porque": "Raiz de índice 2021 é o expoente 1/2021: ela divide o expoente de dentro por 2021, porque (10^((3x + 5)/2021))^2021 = 10^(3x + 5).",
      "tipo": "calcular"
     },
     {
-     "faz": "Limite o 20",
-     "conta": "10 × 10^0,3 < 20 < 10 × 10^0,31 → 10^1,3 < 20 < 10^1,31",
-     "porque": "Multiplique a desigualdade dada por 10.",
+     "faz": "Limite o 20 entre potências de 10",
+     "conta": "10^0,3 < 2 < 10^0,31 → 10 × 10^0,3 < 20 < 10 × 10^0,31 → 10^1,3 < 20 < 10^1,31",
+     "porque": "20 = 10 × 2. Multiplicar a desigualdade dada por 10, que é positivo, não muda os sinais. E 10 × 10^0,3 = 10¹ × 10^0,3 = 10^(1 + 0,3): no produto de potências de mesma base, somam-se os expoentes.",
      "tipo": "calcular"
     },
     {
      "faz": "Limite o expoente",
      "conta": "1,3 < (3x + 5)/2021 < 1,31 → 2627,3 < 3x + 5 < 2647,51",
-     "porque": "2021 × 1,3 = 2627,3 e 2021 × 1,31 = 2647,51.",
+     "porque": "10^((3x + 5)/2021) = 20 fica entre 10^1,3 e 10^1,31; como 10ᵗ cresce com t, o expoente fica entre 1,3 e 1,31. Multiplicando tudo por 2021: 2021 × 1,3 = 2627,3 e 2021 × 1,31 = 2647,51.",
      "tipo": "calcular"
     },
     {
@@ -149,19 +149,18 @@
     },
     {
      "faz": "Conclua",
-     "conta": "x entre 874,1 e 880,84 → 870 ≤ x < 885 → alternativa B",
-     "porque": "É a única faixa que contém esse intervalo.",
+     "porque": "O intervalo de 874,1 a 880,84 cabe inteiro na faixa 870 ≤ x < 885, a alternativa B; nenhuma outra faixa o contém.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 870 ≤ x < 885.",
    "checagem": "Com log 2 ≈ 0,301: (3x + 5)/2021 ≈ 1,301, então 3x + 5 ≈ 2629,3 e x ≈ 874,8, dentro da faixa encontrada.",
    "erradas": {
-    "A": "855 ≤ x < 870 não confere: x é maior que 874,1.",
-    "C": "885 ≤ x < 900 não confere: x é menor que 880,84.",
-    "D": "900 ≤ x < 1005 não confere: x é menor que 880,84."
+    "A": "855 ≤ x < 870 pede um expoente (3x + 5)/2021 menor que 2615/2021 ≈ 1,294, mas o expoente passa de 1,3 porque 20 > 10^1,3. O engano mais perto é usar só a ponta de cima (x < 880,84) e não conferir a de baixo, x > 874,1, que tira essa faixa.",
+    "C": "885 ≤ x < 900 pede um expoente de pelo menos 2660/2021 ≈ 1,316, mas o expoente fica abaixo de 1,31 porque 20 < 10^1,31. O engano mais perto é usar só a ponta de baixo (x > 874,1) e não conferir a de cima, x < 880,84, que tira essa faixa.",
+    "D": "900 ≤ x < 1005 pede um expoente de pelo menos 2705/2021 ≈ 1,338, e o expoente fica abaixo de 1,31. O engano mais perto é usar só a ponta de baixo (x > 874,1); a ponta de cima, x < 880,84, tira essa faixa."
    },
-   "armadilha": "Esquecer o fator 10 de 20 = 10 × 2 e usar expoente entre 0,3 e 0,31.",
+   "armadilha": "Achar só a ponta de baixo: com o expoente 1,3, x > 874,1, e isso sozinho não descarta as alternativas C e D. É a ponta de cima, com 1,31, que dá x < 880,84 e as elimina.",
    "alerta": "",
    "essencial": {
     "pede": "A faixa em que está x.",
@@ -199,10 +198,6 @@
    {
     "linha": "874,1 < x < 880,84",
     "nota": "divide por 3"
-   },
-   {
-    "linha": "870 ≤ x < 885",
-    "nota": "faixa que contém"
    }
   ],
   "visual": null,
@@ -215,7 +210,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0516d29c": {
   "n": "43",

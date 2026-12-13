@@ -871,37 +871,31 @@
    "passos": [
     {
      "faz": "Localize x, y e z",
-     "conta": "x = a₁₂ ; y = a₂₂ ; z = a₂₃",
-     "porque": "x está na linha 1, coluna 2; y no centro; z na linha 2, coluna 3. A matriz é simétrica, por isso x e z se repetem.",
+     "conta": "x = a₁₂ | y = a₂₂ | z = a₂₃",
+     "porque": "aᵢⱼ é o elemento da linha i e coluna j. A matriz do enunciado tem linhas (0, x, 1), (x, y, z) e (1, z, 2): x está na linha 1, coluna 2; y na linha 2, coluna 2; z na linha 2, coluna 3.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique a lei de formação",
-     "conta": "x = log₃(1 · 2) = log₃ 2 ; y = log₃(2 · 2) = log₃ 4 ; z = log₃(2 · 3) = log₃ 6",
+     "conta": "x = log₃(1 × 2) = log₃ 2 | y = log₃(2 × 2) = log₃ 4 | z = log₃(2 × 3) = log₃ 6",
      "porque": "Cada elemento é o log na base 3 do produto linha × coluna.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte num logaritmo só",
-     "conta": "log₃ 2 + log₃ 6 − log₃ 4 = log₃((2 · 6)/4) = log₃ 3",
-     "porque": "Soma de logs de mesma base vira log do produto; subtração vira log da divisão.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "log₃ 3 = 1 → alternativa A",
-     "porque": "3 elevado a 1 dá 3.",
+     "conta": "x + z − y = log₃ 2 + log₃ 6 − log₃ 4 → x + z − y = log₃((2 × 6)/4) → x + z − y = log₃ 3 = 1",
+     "porque": "Na mesma base, soma de logs vira log do produto e subtração vira log do quociente. log₃ 3 = 1 porque 3¹ = 3. O valor 1 é a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — x + z − y = 1",
    "checagem": "Confira a lei nos elementos dados: a₁₁ = log₃ 1 = 0, a₁₃ = log₃ 3 = 1 e a₃₃ = log₃ 9 = 2, exatamente os números escritos na matriz. Em decimal: 0,631 + 1,631 − 1,262 = 1,000.",
    "erradas": {
-    "B": "B sai de parar em y = log₃ 4 e dar o valor de y, sem fazer x + z − y.",
-    "C": "C sai de parar em x = log₃ 2 e dar o valor de x, sem fazer x + z − y.",
-    "D": "D não confere: dar 0 exigiria (x · z)/y = 1, mas (2 · 6)/4 = 3, e log₃ 3 = 1."
+    "B": "log₃ 4 é o valor de y: sai de parar no elemento do centro da matriz, sem fazer x + z − y = log₃ 2 + log₃ 6 − log₃ 4 = log₃ 3 = 1.",
+    "C": "log₃ 2 é o valor de x: sai de parar no primeiro elemento calculado, sem fazer x + z − y = log₃ 2 + log₃ 6 − log₃ 4 = log₃ 3 = 1.",
+    "D": "0 é log₃ 1: só sairia se o número dentro do log desse 1. O engano mais perto é achar que x + z e y se anulam; mas (2 × 6)/4 = 3, e log₃ 3 = 1."
    },
-   "armadilha": "Trocar a ordem linha e coluna não muda nada aqui (a matriz é simétrica); o erro comum é não juntar os logaritmos e parar num deles.",
+   "armadilha": "Calcular só y = log₃ 4, o elemento do centro, e marcar a alternativa B. A pergunta é x + z − y, que junta os três em log₃((2 × 6)/4) = log₃ 3 = 1.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x + z − y.",
@@ -917,16 +911,16 @@
   ],
   "quadro": [
    {
-    "linha": "x = log₃ 2 ; y = log₃ 4 ; z = log₃ 6",
-    "nota": "aᵢⱼ = log₃(i · j)"
+    "linha": "x = log₃(1 × 2) = log₃ 2 | y = log₃(2 × 2) = log₃ 4 | z = log₃(2 × 3) = log₃ 6",
+    "nota": "aᵢⱼ = log₃(i × j)"
    },
    {
-    "linha": "x + z − y = log₃((2 · 6)/4)",
+    "linha": "x + z − y = log₃((2 × 6)/4)",
     "nota": "propriedades do log"
    },
    {
-    "linha": "log₃ 3 = 1",
-    "nota": "alternativa A"
+    "linha": "x + z − y = log₃ 3 = 1",
+    "nota": "log₃ 3 = 1"
    }
   ],
   "visual": null,
@@ -939,7 +933,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P72f1ad80": {
   "n": "18",
