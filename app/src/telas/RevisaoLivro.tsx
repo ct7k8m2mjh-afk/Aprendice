@@ -1,19 +1,18 @@
 import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as TeclaReact } from 'react';
-import { useMateria } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
 import { useGeral, useIndiceRevisao, useLicao } from '../dados/revisao';
 import type { MateriaId } from '../dados/tipos';
 import { atualizaMateria, useMateriaEstado } from '../estado/loja';
 import { agrupaPorCapitulo, alternaLido, alternaMarcado, type Capitulo, type TopicoGeral } from '../logica/revisaoGeral';
 import {
-  abreParada, abreTopico, achaParadas, achaTopicos, marcaParada, realca, refazConfira, respondeConfira, restauraLicao, rotaLivro, rotaSumario,
+  abreParada, abreTopico, achaParadas, achaTopicos, alternaParagrafo, apagaMarca, guardaPalpite, marcaParada, marcaTrecho, realca, refazConfira, respondeConfira, restauraLicao, rotaLivro, rotaSumario,
   spreadsDaLicao, temLivro, tokens, topicoInicial, vistaDaLicao, zeraLicao, type AchadoParada, type ProgressoLicao, type Spread,
 } from '../logica/revisaoLivro';
 import { defineTema, usaTema } from '../ui/Casca';
 import { Carregando, useTitulo } from '../ui/comum';
 import { Confira } from '../ui/revisao-livro/Confira';
-import { IcoSep, k, Livro, PapelCtx, reduz, Seta, SetaE, type Ganchos, type LivroCtx, type OpcAbre, type Papel } from '../ui/revisao-livro/comum';
+import { IcoSep, k, Livro, PapelCtx, reduz, Seta, SetaE, type Ganchos, type LivroCtx, type OpcAbre, type Papel, type PopMarca } from '../ui/revisao-livro/comum';
 import { Mapa } from '../ui/revisao-livro/Mapa';
 import { Parada } from '../ui/revisao-livro/Parada';
 import { Resumo } from '../ui/revisao-livro/Resumo';
@@ -47,7 +46,6 @@ export function RevisaoLivroTela() {
   const loc = useLocation();
   const nav = useNavigate();
   const info = infoMateria(m);
-  const mc = useMateria(info?.ativa ? m : null);
   const dados = useGeral(info?.ativa ? m : null);
   const ind = useIndiceRevisao(info?.ativa ? m : null);
   const est = useMateriaEstado(m);
@@ -58,11 +56,6 @@ export function RevisaoLivroTela() {
   const porId = useMemo(() => new Map(topicos.map((t) => [t.id, t])), [topicos]);
   const existe = useCallback((id: string) => porId.has(id), [porId]);
   const comLicao = useMemo(() => new Set(ind?.licoes || []), [ind]);
-  const nomeSub = useMemo(() => {
-    const mapa = new Map<string, string>();
-    mc?.conteudo.modulos.forEach((mod) => mod.subs.forEach((x) => mapa.set(x.id, x.nome)));
-    return (id: string) => mapa.get(id);
-  }, [mc]);
 
   const noSumario = parte === 'sumario';
   const topico = parte && !noSumario ? porId.get(parte) || null : null;
@@ -77,6 +70,7 @@ export function RevisaoLivroTela() {
   const [duvida, setDuvida] = useState(false);
   const [aviso, setAviso] = useState<Aviso | null>(null);
   const [voz, setVoz] = useState('');
+  const [pop, setPop] = useState<PopMarca | null>(null);
   const [rotas, setRotas] = useState<{ id: string; rota: number | null; reler: string | null }>({ id: '', rota: null, reler: null });
   const rota = rotas.id === idAberto ? rotas.rota : null, reler = rotas.id === idAberto ? rotas.reler : null;
   const buscaRef = useRef<HTMLInputElement>(null), resRef = useRef<HTMLDivElement>(null), livroRef = useRef<HTMLDivElement>(null), mainRef = useRef<HTMLElement>(null);
@@ -176,6 +170,11 @@ export function RevisaoLivroTela() {
       responde: (i, j) => atualizaMateria(m, (x) => ({ ...x, livro: respondeConfira(x.livro, id, licao.confira.length, i, j) })),
       refaz: () => atualizaMateria(m, (x) => ({ ...x, livro: refazConfira(x.livro, id, licao.confira.length) })),
       zera: () => atualizaMateria(m, (x) => { antesDeZerar.current = x.livro?.t[id]; return { ...x, livro: zeraLicao(x.livro, id) }; }),
+      marcaTexto: (bloco, pi, par, s, e) => atualizaMateria(m, (x) => ({ ...x, livro: marcaTrecho(x.livro, id, bloco, pi, par, s, e) })),
+      apagaMarca: (bloco, pi, n) => atualizaMateria(m, (x) => ({ ...x, livro: apagaMarca(x.livro, id, bloco, pi, n) })),
+      alternaPar: (bloco, pi, par) => atualizaMateria(m, (x) => ({ ...x, livro: alternaParagrafo(x.livro, id, bloco, pi, par) })),
+      guardaPalpite: (bloco, texto) => atualizaMateria(m, (x) => { const novo = guardaPalpite(x.livro, id, bloco, texto); return novo === x.livro ? x : { ...x, livro: novo }; }),
+      mostraPop: setPop,
       fala: setVoz, ganchos,
     };
   }, [m, licao, idAberto, vista, rota, reler, ir, abreDuvida]);
@@ -209,8 +208,8 @@ export function RevisaoLivroTela() {
     else if (e.key === 'Enter') { e.preventDefault(); const its = itensRes(); if (its.length) its[Math.max(0, resSel)].click(); }
   };
 
-  // ao mudar de página, a lista de resultados fecha
-  useEffect(() => { setResAberto(false); setResSel(-1); }, [loc.key]);
+  // ao mudar de página, a lista de resultados e o balão do marca-texto fecham
+  useEffect(() => { setResAberto(false); setResSel(-1); setPop(null); }, [loc.key]);
 
   /* ---------- teclado e janela ---------- */
   const teclas = useRef<(e: KeyboardEvent) => void>(() => {});
@@ -218,7 +217,7 @@ export function RevisaoLivroTela() {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     const al = e.target as HTMLElement, emCampo = !!al.matches?.('input,textarea,select,[role=slider]');
     if (e.key === '/' && !emCampo) { e.preventDefault(); buscaRef.current?.focus(); buscaRef.current?.select(); return; }
-    if (e.key === 'Escape') { setAviso(null); ganchos.current?.sairFoco?.(); return; }
+    if (e.key === 'Escape') { setAviso(null); setPop(null); ganchos.current?.sairFoco?.(); return; }
     if (noSumario || !topico || emCampo || duvida || virando) return;
     const emBotao = !!al.matches?.('button,a,[role=button],summary');
     if (e.key === 'ArrowRight') { e.preventDefault(); avanca(1); }
@@ -245,6 +244,14 @@ export function RevisaoLivroTela() {
     if (!a || a === document.body || !a.isConnected || a.closest('.lv-velha')) livroRef.current?.focus({ preventScroll: true });
   }, [chave, virando]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (noSumario) mainRef.current?.scrollTo(0, 0); }, [noSumario]);
+  // o livro cobre a casca do site: enquanto ele está aberto, o menu e a barra de trás não recebem foco nem são lidos
+  const pronto = !!info && dados !== undefined && !!ind && !!dados && topicos.length > 0 && !!parte;
+  useEffect(() => {
+    if (!pronto) return;
+    const els = [...document.querySelectorAll<HTMLElement>('.casca > .lado, .casca > a.sr, .casca > .principal > .topo, .casca > .tabs')].filter((e) => !e.hasAttribute('inert'));
+    els.forEach((e) => e.setAttribute('inert', ''));
+    return () => els.forEach((e) => e.removeAttribute('inert'));
+  }, [pronto]);
 
   /* ---------- rotas que só redirecionam ---------- */
   if (!info) return <div className="conteudo vazio"><h3>Matéria não encontrada</h3><Link to="/materias" className="btn sec">Ver matérias</Link></div>;
@@ -276,7 +283,7 @@ export function RevisaoLivroTela() {
   const voltaAoCapitulo = aberto ? rotaLivro(m, aberto.id) : rotaSumario(m);
 
   return (
-    <div className="lv" onClick={(e) => { if (!(e.target as HTMLElement).closest('.lv-busca')) fechaRes(); }}>
+    <div className="lv" onClick={(e) => { const al = e.target as HTMLElement; if (!al.closest('.lv-busca')) fechaRes(); if (pop && pop.modo === 'apagar' && !al.closest('.lv-pop,.lv-mt')) setPop(null); }}>
       <a className="sr" href="#lv-conteudo" onClick={(e) => { e.preventDefault(); mainRef.current?.focus(); }}>Ir para o conteúdo</a>
       <header className="lv-topo">
         <nav className="lv-trilha" aria-label="Você está em">
@@ -349,7 +356,7 @@ export function RevisaoLivroTela() {
                     </Livro.Provider>
                   </>
                 ) : (
-                  <Resumo key={topico.id} m={m} t={topico} ant={topicos[iTop - 1] || null} prox={topicos[iTop + 1] || null} nomeSub={nomeSub}
+                  <Resumo key={topico.id} m={m} t={topico} ant={topicos[iTop - 1] || null} prox={topicos[iTop + 1] || null}
                     lido={!!est.geral?.[topico.id]?.lido} marc={!!est.geral?.[topico.id]?.marc}
                     onLido={() => atualizaMateria(m, (x) => ({ ...x, geral: alternaLido(x.geral, topico.id) }))}
                     onMarc={() => atualizaMateria(m, (x) => ({ ...x, geral: alternaMarcado(x.geral, topico.id) }))} />
@@ -445,6 +452,11 @@ export function RevisaoLivroTela() {
             </div>
             <ol>{licao.blocos.map((b, i) => <li key={b.id}><button className="lv-dv" type="button" onClick={() => escolheDuvida(i)}><span className="lv-n">{i + 1}</span><span>{b.pergunta}</span><Seta /></button></li>)}</ol>
           </div>
+        </div>
+      )}
+      {pop && (
+        <div className={k('pop', pop.modo)} style={{ left: pop.x, top: pop.y }} onMouseDown={(e) => e.preventDefault()}>
+          <button type="button" onClick={() => { const a = pop.acao; setPop(null); a(); }}>{pop.rotulo}</button>
         </div>
       )}
       {aviso && (

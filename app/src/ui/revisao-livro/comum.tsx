@@ -52,10 +52,22 @@ export interface LivroCtx {
   responde: (i: number, j: number) => void;
   refaz: () => void;
   zera: () => void;
+  /** marca-texto do aluno: passa no trecho [s, e) do parágrafo `pi` (texto corrido em `par`), apaga a marca `n`, ou
+   *  (tecla M no parágrafo) marca o parágrafo inteiro / tira as marcas dele */
+  marcaTexto: (bloco: string, pi: number, par: string, s: number, e: number) => void;
+  apagaMarca: (bloco: string, pi: number, n: number) => void;
+  alternaPar: (bloco: string, pi: number, par: string) => void;
+  /** o palpite que o aluno escreveu na pergunta da parada */
+  guardaPalpite: (bloco: string, texto: string) => void;
+  /** balão do marca-texto, junto do trecho selecionado ou da marca clicada */
+  mostraPop: (p: PopMarca | null | ((atual: PopMarca | null) => PopMarca | null)) => void;
   /** texto para o leitor de tela (região viva) */
   fala: (t: string) => void;
   ganchos: MutableRefObject<Ganchos | null>;
 }
+
+/** Balão do marca-texto: onde aparece (meio do trecho, em cima), o que diz e o que faz. */
+export interface PopMarca { modo: 'marcar' | 'apagar'; x: number; y: number; rotulo: string; acao: () => void }
 
 export const Livro = createContext<LivroCtx | null>(null);
 export function useLivro(): LivroCtx {

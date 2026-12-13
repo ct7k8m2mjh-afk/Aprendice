@@ -4,7 +4,6 @@ import { urlRevisao } from '../../dados/revisao';
 import type { MateriaId } from '../../dados/tipos';
 import { escolheImagem, type TopicoGeral } from '../../logica/revisaoGeral';
 import { rotaLivro } from '../../logica/revisaoLivro';
-import { cap } from '../comum';
 import { TextoMat } from '../Formula';
 import { IcoCuidado, k, PaginaDupla, Seta, SetaE } from './comum';
 
@@ -13,15 +12,15 @@ import { IcoCuidado, k, PaginaDupla, Seta, SetaE } from './comum';
  * (docs/revisao/<m>/geral.json: pontos e pegadinha, desenhados pelo mesmo componente da revisão geral; a imagem do dono,
  * quando há). Sem passos e sem conteúdo novo. "Lido" e "marcado para rever" são os mesmos da revisão geral
  * (EstadoMateria.geral): o que o aluno já marcou continua valendo.
+ * Sem link para questões: a revisão é só conteúdo (dono, 11/11 e 07/12/2026).
  */
-export function Resumo({ m, t, ant, prox, nomeSub, lido, marc, onLido, onMarc }: {
-  m: MateriaId; t: TopicoGeral; ant: TopicoGeral | null; prox: TopicoGeral | null; nomeSub: (id: string) => string | undefined;
+export function Resumo({ m, t, ant, prox, lido, marc, onLido, onMarc }: {
+  m: MateriaId; t: TopicoGeral; ant: TopicoGeral | null; prox: TopicoGeral | null;
   lido: boolean; marc: boolean; onLido: () => void; onMarc: () => void;
 }) {
   const [falhou, setFalhou] = useState(false);
   useEffect(() => { setFalhou(false); }, [t.imagem.img]);
   const img = escolheImagem(t.imagem, falhou);
-  const subs = t.subs.filter((x) => nomeSub(x));
   return (
     <PaginaDupla classe="resumo"
       esq={
@@ -40,12 +39,6 @@ export function Resumo({ m, t, ant, prox, nomeSub, lido, marc, onLido, onMarc }:
         <div className="lv-rs lv-rs-d">
           {t.pegadinha && <div className="lv-cuidado lv-rs-cuidado"><IcoCuidado /><p><b>Cuidado</b><TextoMat t={t.pegadinha} /></p></div>}
           {img && <figure className="lv-rs-fig"><img src={urlRevisao(m, img)} alt={t.imagem.descricao} loading="lazy" onError={() => setFalhou(true)} /></figure>}
-          {subs.length > 0 && (
-            <div className="lv-rs-treino">
-              <span className="lv-rt">Treine com questões de prova</span>
-              {subs.map((x) => <Link key={x} to={`/m/${m}/escada/${x}`}>{cap(nomeSub(x)!)}<Seta /></Link>)}
-            </div>
-          )}
           <div className="lv-rs-acoes">
             <button type="button" className={lido ? 'lv-bt-2 lv-alto' : 'lv-bt-ir'} aria-pressed={lido} onClick={onLido}>{lido ? 'Lido' : 'Marcar como lido'}</button>
             <button type="button" className={k('bt-2 alto', marc && 'ligado')} aria-pressed={marc} onClick={onMarc}>{marc ? 'Marcado para rever' : 'Marcar para rever'}</button>

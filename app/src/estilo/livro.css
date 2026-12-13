@@ -669,12 +669,6 @@
 .lv .lv-rs-cuidado{font-size:19px;line-height:1.48}
 .lv .lv-rs-fig{margin:0;border:1px solid var(--linha);border-radius:12px;overflow:hidden;background:var(--folha2)}
 .lv .lv-rs-fig img{display:block;width:100%;height:auto}
-.lv .lv-rs-treino{border-top:1.5px solid var(--tinta);padding-top:12px}
-.lv .lv-rs-treino .lv-rt{display:block;margin-bottom:6px}
-.lv .lv-rs-treino a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--linha);font:500 17px/1.3 var(--fonte);color:var(--tinta);text-decoration:none}
-.lv .lv-rs-treino a svg{flex:none;width:8px;height:14px;fill:none;stroke:var(--fraco);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.lv .lv-rs-treino a:hover{color:var(--t-texto)}
-.lv .lv-rs-treino a:hover svg{stroke:currentColor}
 .lv .lv-rs-acoes{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px}
 .lv .lv-bt-2.lv-ligado{box-shadow:inset 0 0 0 1.5px var(--tinta)}
 .lv a.lv-volta-mapa{text-decoration:none;max-width:70%;min-width:0}
@@ -683,3 +677,35 @@
 .lv .lv-pag.lv-resumo .lv-volta-mapa svg{display:inline-block;vertical-align:-1px;margin:0 6px}
 /* sumário: a lição completa leva o título em peso maior e uma linha discreta */
 .lv .lv-top.lv-completa .lv-tt{font-weight:700}
+
+/* ================= EXTRAS aprovados pelo dono em 13/12/2026 =================
+   Marca-texto do aluno (referência: protótipo e1) e palpite escrito na pergunta (referência: protótipo e2).
+   Os dois ficam discretos: nada compete com o botão principal da página. */
+.lv{--lv-marca-forte:color-mix(in srgb,var(--lv-lima) 85%,transparent)}
+[data-theme='dark'] .lv{--lv-marca-forte:color-mix(in srgb,var(--lv-lima) 60%,transparent)}
+.lv .lv-sc-txt ::selection{background:var(--lv-marca-forte);color:inherit}
+.lv mark.lv-mt{background:var(--lv-marca);color:inherit;font-weight:inherit;border-radius:2px;padding:.08em 0;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer}
+.lv mark.lv-mt:hover{background:var(--lv-marca-forte)}
+.lv .lv-par.lv-ant mark.lv-mt,.lv .lv-par.lv-velho mark.lv-mt{cursor:inherit}
+.lv .lv-par:focus-visible{outline-offset:6px;border-radius:4px}
+/* balão do marca-texto: junto do trecho selecionado (passar) ou da marca clicada (apagar) */
+.lv .lv-pop{position:fixed;z-index:65;transform:translate(-50%,-100%);margin-top:-9px}
+.lv .lv-pop button{height:34px;padding:0 14px 0 12px;border:0;border-radius:17px;background:var(--tinta);color:var(--papel);font:700 13.5px var(--fonte);display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 6px 16px -6px var(--lv-sombra)}
+.lv .lv-pop button::before{content:'';width:12px;height:12px;border-radius:2px;background:var(--lv-lima);transform:rotate(-12deg)}
+.lv .lv-pop.lv-apagar button::before{background:transparent;border:2px solid var(--lv-lima)}
+/* Folha de véspera: o que o aluno marcou, junto da parada de onde saiu */
+.lv .lv-vp-m{margin:7px 0 0;padding:0 0 0 11px;border-left:3px solid var(--lv-lima);font-size:14.5px;line-height:1.45;color:var(--lapis)}
+.lv .lv-vp-m .lv-rot{display:block;color:var(--lapis);margin-bottom:4px}
+.lv .lv-vp-m q{display:block;quotes:none;color:var(--tinta)}
+.lv .lv-vp-m q+q{margin-top:3px}
+.lv .lv-vp-m .lv-fr{font-size:.82em}
+.lv .lv-vp-cab .lv-vp-dica{margin-top:6px;font-size:14.5px;line-height:1.4;color:var(--lapis)}
+/* palpite: campo discreto na pergunta e a frase do aluno de volta no fecho */
+.lv .lv-sc-palpite{flex:none;margin:26px 0 0;padding-left:20px;max-width:560px;display:flex;flex-direction:column;gap:6px}
+.lv .lv-sc-palpite label{font:500 14.5px/1.3 var(--fonte);color:var(--lapis)}
+.lv .lv-sc-palpite input{width:100%;height:40px;padding:0 2px;border:0;border-bottom:1.5px solid var(--borda2);border-radius:0;background:transparent;color:var(--tinta);font:400 18px/1.2 var(--fonte)}
+.lv .lv-sc-palpite input:hover{border-bottom-color:var(--lapis)}
+.lv .lv-sc-palpite input:focus-visible{outline:0;border-bottom:2px solid var(--lv-p)}
+.lv .lv-sc-tinha{margin-top:18px;font-size:16px;line-height:1.45;color:var(--lapis);text-wrap:pretty}
+.lv .lv-sc-tinha q{quotes:'“' '”';font-style:italic;color:var(--tinta)}
+.lv .lv-sc.lv-tudo .lv-sc-tinha{grid-column:1 / -1;margin-top:14px}
