@@ -856,11 +856,15 @@
 /* o anel lima sai 7px da casa: no lado onde está a casa atual, o nome do território se afasta 8px das casas para o anel
    não cobrir as letras (o lado inteiro, para as casas dos dois territórios continuarem alinhadas). Vale também em cima,
    em todas as alturas: sem a folga, em 1440x900 a perna do "g" de "álgebra" e a cedilha de "Funções" encostavam no anel */
-.lv-mi .lv-l-cima:has(.lv-atual) .lv-terr,.lv-mi .lv-l-dir:has(.lv-atual) .lv-terr,.lv-mi .lv-l-esq:has(.lv-atual) .lv-terr,.lv-mi .lv-l-baixo:has(.lv-atual) .lv-terr{gap:8px}
+.lv-mi .lv-l-cima:has(.lv-atual) .lv-terr,.lv-mi .lv-l-baixo:has(.lv-atual) .lv-terr{gap:8px}
+/* nos lados da direita e da esquerda (um território em cada), a folga só existe quando a casa atual é a que encosta no
+   nome (a primeira do território); com a atual mais adiante, a altura fica para as casas */
+.lv-mi .lv-l-dir .lv-terr:has(.lv-casa.lv-atual:first-child),.lv-mi .lv-l-esq .lv-terr:has(.lv-casa.lv-atual:first-child){gap:8px}
 /* nos cantos, a casa atual do fim de cima (ou do fim de baixo) encosta no nome do território do lado vizinho; a penúltima
    também, quando é larga (ex.: casa 10, "Exponenciais e logaritmos", com o anel a 3px de "Geometria plana") */
 .lv-mi .lv-tabu:has(.lv-l-cima .lv-terr:last-child .lv-casa:nth-last-child(-n+2).lv-atual) .lv-l-dir{padding-top:10px}
 .lv-mi .lv-tabu:has(.lv-l-baixo .lv-terr:last-child .lv-casa:nth-last-child(-n+2).lv-atual) .lv-l-esq{padding-bottom:10px}
+.lv-mi .lv-tabu:has(.lv-l-baixo .lv-terr:first-child .lv-casa:nth-child(-n+2).lv-atual) .lv-l-dir{padding-bottom:4px}
 /* nos lados, se as casas não couberem na altura (janela baixa), a mesa cresce e a tela rola: uma casa nunca cobre a outra */
 .lv-mi .lv-l-dir .lv-terr,.lv-mi .lv-l-esq .lv-terr,.lv-mi .lv-l-dir .lv-terr-c,.lv-mi .lv-l-esq .lv-terr-c{min-height:auto}
 .lv-mi .lv-peao{position:absolute;left:-27px;top:50%;width:54px;height:73px;margin-top:-47px;z-index:2;pointer-events:none;overflow:visible}
@@ -924,6 +928,11 @@
   .lv-mi .lv-carta{padding-bottom:14px}.lv-mi .lv-ct-cab{height:34px}.lv-mi .lv-carta h2{font-size:23px;padding-top:12px}.lv-mi .lv-carta ol{gap:5px;padding-top:11px;margin-top:10px}.lv-mi .lv-tp{font-size:14.5px}.lv-mi .lv-ct-pe{padding-top:12px}
   .lv-mi .lv-carta.lv-muitos h2{padding-top:10px}.lv-mi .lv-carta.lv-muitos ol{gap:3px;padding-top:9px;margin-top:8px}.lv-mi .lv-carta.lv-muitos .lv-ct-pe{padding-top:9px}.lv-mi .lv-carta.lv-muitos{padding-bottom:11px}
   .lv-mi .lv-terr-n{font-size:14.5px}
+  /* casa atual dos lados: as casas desta altura são mais baixas e o texto das vizinhas fica mais perto da borda; o anel
+     lima (7px para fora) cobria as letras e os pontos da casa de cima e da de baixo (ex.: "Razão de divisão de segmento"
+     com Trigonometria atual em 1366x657). A atual se afasta 5px das casas vizinhas do mesmo território */
+  .lv-mi .lv-l-dir .lv-casa.lv-atual:not(:first-child),.lv-mi .lv-l-esq .lv-casa.lv-atual:not(:last-child){margin-top:5px}
+  .lv-mi .lv-l-dir .lv-casa.lv-atual:not(:last-child),.lv-mi .lv-l-esq .lv-casa.lv-atual:not(:first-child){margin-bottom:5px}
 }
 /* janela baixa (ex.: 1366x657): casas mais baixas e a mesa mais justa, para caber sem rolar sempre que der */
 @media (max-height:700px){
@@ -934,21 +943,35 @@
   /* casa lateral baixa com muitos tópicos: se a coluna de pontos não couber na altura da casa, os pontos que sobram passam
      para uma segunda coluna ao lado, nas mesmas linhas da primeira, dentro da casa (com 5 ou 6 tópicos eles saíam pela
      borda de baixo). Quando cabem numa coluna, ficam espalhados como antes; a casa não cresce, para a mesa continuar
-     cabendo na janela sem rolar. A casa atual fica de fora: ela já cresce até caber o número e o nome */
-  .lv-mi .lv-l-dir .lv-casa:not(.lv-atual) .lv-cs-pp,.lv-mi .lv-l-esq .lv-casa:not(.lv-atual) .lv-cs-pp{display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fit,7px);grid-auto-columns:7px;gap:2px 3px;align-content:space-evenly;justify-content:center}
+     cabendo na janela sem rolar. Vale também para a casa atual (com 6 tópicos e 50px de altura, os pontos da casa 15
+     ficavam grudados numa coluna só) */
+  .lv-mi .lv-l-dir .lv-cs-pp,.lv-mi .lv-l-esq .lv-cs-pp{display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fit,7px);grid-auto-columns:7px;gap:2px 3px;align-content:space-evenly;justify-content:center}
   /* no lado esquerdo a trilha sobe (o primeiro tópico embaixo), como na coluna invertida de antes */
-  .lv-mi .lv-l-esq .lv-casa:not(.lv-atual) .lv-cs-pp{transform:scaleY(-1)}
+  .lv-mi .lv-l-esq .lv-cs-pp{transform:scaleY(-1)}
+  /* no lado da casa atual, as outras casas podem descer a 33px (o bastante para 6 pontos em duas colunas e o nome em uma
+     linha), mas nunca abaixo do nome (o de duas linhas segura a casa na altura dele): é a altura que a atual toma com o
+     número em cima do nome e com a folga de 5px para o anel, sem a mesa crescer */
+  .lv-mi .lv-l-dir:has(.lv-atual) .lv-casa:not(.lv-atual),.lv-mi .lv-l-esq:has(.lv-atual) .lv-casa:not(.lv-atual){min-height:auto}
+  .lv-mi .lv-l-dir:has(.lv-atual) .lv-casa:not(.lv-atual) .lv-cs-tx,.lv-mi .lv-l-esq:has(.lv-atual) .lv-casa:not(.lv-atual) .lv-cs-tx{min-height:31px}
   /* casa atual dos lados na janela baixa: número e nome um degrau menores e mais juntos, para o número em cima e as duas
      linhas do nome caberem sem tirar altura demais das vizinhas */
-  .lv-mi .lv-l-dir .lv-casa.lv-atual .lv-cs-tx,.lv-mi .lv-l-esq .lv-casa.lv-atual .lv-cs-tx{gap:3px;padding-top:5px;padding-bottom:5px}
+  .lv-mi .lv-l-dir .lv-casa.lv-atual .lv-cs-tx,.lv-mi .lv-l-esq .lv-casa.lv-atual .lv-cs-tx{gap:2px;padding-top:3px;padding-bottom:3px}
   .lv-mi .lv-l-dir .lv-casa.lv-atual .lv-cs-n,.lv-mi .lv-l-esq .lv-casa.lv-atual .lv-cs-n{font-size:17px}
   .lv-mi .lv-l-dir .lv-casa.lv-atual .lv-cs-nm,.lv-mi .lv-l-esq .lv-casa.lv-atual .lv-cs-nm{font-size:15px;line-height:1.1}
+  /* o peão desce 3px: com a casa atual mais baixa, a cabeça dele subia até as letras do nome do território (casa 12) */
+  .lv-mi .lv-l-dir .lv-peao,.lv-mi .lv-l-esq .lv-peao{margin-top:-44px}
   .lv-mi .lv-l-dir .lv-terr-n,.lv-mi .lv-l-esq .lv-terr-n{padding:3px 3px 4px}
-  .lv-mi .lv-centro{padding:2px 40px 2px 28px;grid-template-columns:minmax(0,1fr) minmax(290px,420px)}
+  /* à direita o nome fica em cima das casas: 2px a menos embaixo dele, para a casa 12 atual (nome em duas linhas, com a
+     folga de 8px para o anel) caber sem a mesa crescer */
+  .lv-mi .lv-l-dir .lv-terr-n{padding-bottom:2px}
+  /* carta no máximo 392px, como nas outras alturas; embaixo dela, 10px reservados para as duas folhas de trás (deslocadas
+     5 e 10px), que passavam por cima das casas de baixo com as cartas de 8 tópicos */
+  .lv-mi .lv-centro{padding:0 40px 0 28px;grid-template-columns:minmax(0,1fr) minmax(290px,392px)}
+  .lv-mi .lv-carta{margin-bottom:10px}
   .lv-mi .lv-onde .lv-nome{font-size:34px}.lv-mi .lv-onde h1{margin-top:10px}.lv-mi .lv-onde .lv-bt-ir{margin-top:12px}.lv-mi .lv-legs{margin-top:14px}
-  .lv-mi .lv-carta,.lv-mi .lv-carta.lv-muitos{padding-bottom:10px}.lv-mi .lv-ct-cab{height:32px}
-  .lv-mi .lv-carta h2,.lv-mi .lv-carta.lv-muitos h2{font-size:21px;padding-top:8px}
-  .lv-mi .lv-carta ol,.lv-mi .lv-carta.lv-muitos ol{gap:2px;padding-top:7px;margin-top:6px}.lv-mi .lv-tp{line-height:1.22}
-  .lv-mi .lv-ct-pe,.lv-mi .lv-carta.lv-muitos .lv-ct-pe{padding-top:8px}.lv-mi .lv-ct-pe .lv-bt-2{height:40px}
+  .lv-mi .lv-carta,.lv-mi .lv-carta.lv-muitos{padding-bottom:8px}.lv-mi .lv-ct-cab{height:32px}
+  .lv-mi .lv-carta h2,.lv-mi .lv-carta.lv-muitos h2{font-size:21px;padding-top:6px}
+  .lv-mi .lv-carta ol,.lv-mi .lv-carta.lv-muitos ol{gap:2px;padding-top:5px;margin-top:5px}.lv-mi .lv-tp{line-height:1.22}
+  .lv-mi .lv-ct-pe,.lv-mi .lv-carta.lv-muitos .lv-ct-pe{padding-top:6px}.lv-mi .lv-ct-pe .lv-bt-2{height:40px}
   .lv-mi .lv-carta.lv-muitos .lv-est{display:none}
 }
