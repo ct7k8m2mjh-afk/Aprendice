@@ -187,6 +187,14 @@ Sem erro de console, sem rolagem lateral, nenhuma fração na linha.
 - **baixa**: E2126cba, sobreposição passageira na troca do passo 2 para o 3; Pea5563ac, "12 000" quebra no meio da linha em 390 px; dígitos 7 e 9 parecidos na letra à mão.
 - Sem rolagem lateral, sem erro de console, sem animação travada e sem linha antiga do quadro voltando (o conserto do quadro funcionou na tela). O aviso de gabarito do Aprendice aparece em P5ba993c0.
 
+## Tela M06 (Pd6e06d7a, P8375d611, Pecb6fc10, P515fd1c, P75749361, P466ce997, P53727ca4, P92cfd74e, P9e4c4002, P5eee62f8; só computador, 1280 e 1440, claro e escuro)
+
+Nenhum problema de conteúdo; todos são do motor ou da tela e ficam para a coordenação (mudança visual pede o dono):
+- **média, motor:** expoente composto sai cru com "^" (P8375d611: `3^(2 × (−3/2))`, também no "Por que eu errei"); fração dentro do expoente fica na linha (P515fd1c: `x^4/6`, `8^1/6`, `2^1/2`).
+- **média, tela:** em P515fd1c o denominador `2√2` de uma fração empilhada no "Por que eu errei" cobre a linha de baixo; em 1440 a barra "Ampliar / Fonte" do print alto fica atrás da fileira de alternativas.
+- **baixa:** título "Calcule y/x" encosta no numerador da conta (P92cfd74e); índice da raiz cúbica solto ("3 √x²", P515fd1c); quebra de linha entre base e expoente (P515fd1c); recorte do print de P8375d611 pega o começo da questão seguinte; 7 e 9 da letra à mão parecem "?" (P466ce997, P9e4c4002).
+- Sem rolagem lateral, sem erro de console, sem animação travada, sem linha antiga do quadro voltando e sem "÷" na tela.
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
