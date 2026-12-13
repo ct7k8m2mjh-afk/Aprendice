@@ -634,51 +634,45 @@
    "pista": "Escreva os centros de duas circunferências seguidas e a distância entre eles; depois troque rk+1 por q·rk.",
    "passos": [
     {
-     "faz": "Leia centro e raio de Ck",
-     "conta": "Ck: centro (rk, m·rk) | raio rk",
-     "porque": "É a equação reduzida da circunferência.",
+     "faz": "Leia centro e raio de Cₖ",
+     "conta": "Cₖ: centro (rₖ, m × rₖ) | raio rₖ",
+     "porque": "(x − a)² + (y − b)² = R² é a circunferência de centro (a, b) e raio R. Em Cₖ, a = rₖ, b = m × rₖ e R = rₖ; rₖ₊₁ é o termo seguinte da PG.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a distância entre centros vizinhos",
-     "conta": "d = √((rk+1 − rk)² + m²(rk+1 − rk)²) → d = (rk+1 − rk)·√(m² + 1)",
-     "porque": "As duas coordenadas variam na mesma proporção; a PG é crescente, então rk+1 − rk > 0.",
+     "conta": "d = √((rₖ₊₁ − rₖ)² + m²(rₖ₊₁ − rₖ)²) → d = (rₖ₊₁ − rₖ) × √(m² + 1)",
+     "porque": "Distância entre pontos: raiz da soma dos quadrados das diferenças de x e de y. A diferença de y é m vezes a de x; (rₖ₊₁ − rₖ)² sai da raiz como rₖ₊₁ − rₖ, positivo porque a PG é crescente.",
      "tipo": "calcular"
     },
     {
-     "faz": "Imponha a tangência externa e troque rk+1 = q·rk",
-     "conta": "(q − 1)·rk·√(m² + 1) = (q + 1)·rk → (q − 1)·√(m² + 1) = q + 1",
-     "porque": "Distância = soma dos raios; o rk aparece dos dois lados e cancela.",
+     "faz": "Imponha a tangência externa e troque rₖ₊₁ = q × rₖ",
+     "conta": "(q − 1) × rₖ × √(m² + 1) = (q + 1) × rₖ → (q − 1) × √(m² + 1) = q + 1",
+     "porque": "Tangentes por fora, os centros ficam à distância da soma dos raios, rₖ + rₖ₊₁. Numa PG de razão q, cada termo é o anterior vezes q: rₖ₊₁ = q × rₖ. O rₖ aparece dos dois lados e cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole q",
-     "conta": "q·(√(m² + 1) − 1) = √(m² + 1) + 1 → q = (√(m² + 1) + 1)/(√(m² + 1) − 1)",
-     "porque": "Junte os termos com q de um lado e o resto do outro.",
+     "conta": "q × (√(m² + 1) − 1) = √(m² + 1) + 1 → q = (√(m² + 1) + 1)/(√(m² + 1) − 1)",
+     "porque": "Distribua, junte os termos com q de um lado e o resto do outro.",
      "tipo": "calcular"
     },
     {
      "faz": "Racionalize o denominador",
      "conta": "q = (√(m² + 1) + 1)²/((m² + 1) − 1) → q = ((√(m² + 1) + 1)/m)²",
-     "porque": "Multiplique em cima e embaixo por √(m² + 1) + 1; embaixo fica m².",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Compare com as alternativas",
-     "conta": "q = ((√(m² + 1) + 1)/m)² → alternativa B",
-     "porque": "É exatamente a forma da B.",
+     "porque": "Multiplique em cima e embaixo por √(m² + 1) + 1: embaixo, (√(m² + 1) − 1)(√(m² + 1) + 1) = (m² + 1) − 1 = m². É a forma da alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — q = ((√(m² + 1) + 1)/m)²",
    "checagem": "Teste m = 1: q = (√2 + 1)² = 3 + 2√2 ≈ 5,83. Com r1 = q ≈ 5,83 e r2 = q² ≈ 33,97, os centros (5,83; 5,83) e (33,97; 33,97) distam 28,14·√2 ≈ 39,80, e a soma dos raios é 5,83 + 33,97 = 39,80. Fecha.",
    "erradas": {
-    "A": "(√(m² + 1) + 1)/m é a raiz quadrada do q certo, como se tivesse esquecido o quadrado: com m = 1 dá 2,41, e a distância (2,41 − 1)·√2 = 2,0 não iguala a soma 3,41.",
+    "A": "(√(m² + 1) + 1)/m é a raiz quadrada do q certo, como se tivesse esquecido o quadrado: com m = 1 dá 2,41, e a distância (2,41 − 1) × √2 = 2,0 não iguala a soma 3,41.",
     "C": "(√(m² + 1) − 1)/m é menor que 1 (com m = 1 dá 0,41): a PG seria decrescente, contra o enunciado.",
     "D": "((√(m² + 1) − 1)/m)² é o inverso do q certo, menor que 1 (com m = 1 dá 0,17): PG decrescente, contra o enunciado.",
-    "E": "(m² + 1)/m não confere: com m = 1 dá q = 2, e a distância (2 − 1)·√2 ≈ 1,41 não iguala a soma dos raios 1 + 2 = 3."
+    "E": "(m² + 1)/m não confere: com m = 1 dá q = 2, e a distância (2 − 1) × √2 ≈ 1,41 não iguala a soma dos raios 1 + 2 = 3."
    },
-   "armadilha": "Na distância entre centros entram as duas coordenadas, o que gera o fator √(m² + 1); e o resultado só bate com a alternativa depois de racionalizar.",
+   "armadilha": "Ao isolar q, trocar numerador e denominador dá q = (√(m² + 1) − 1)/(√(m² + 1) + 1) = ((√(m² + 1) − 1)/m)², alternativa D. Esse valor é menor que 1, e a PG é crescente.",
    "alerta": "",
    "essencial": {
     "pede": "A razão q da PG dos raios, em função de m, para as circunferências serem tangentes externamente duas a duas.",
@@ -694,19 +688,15 @@
   ],
   "quadro": [
    {
-    "linha": "(q − 1)·rk·√(m² + 1) = (q + 1)·rk",
-    "nota": "distância entre centros = soma dos raios"
+    "linha": "(q − 1) × rₖ × √(m² + 1) = (q + 1) × rₖ → (q − 1) × √(m² + 1) = q + 1",
+    "nota": "distância entre centros = soma dos raios; cancelar rₖ"
    },
    {
-    "linha": "(q − 1)·√(m² + 1) = q + 1",
-    "nota": "cancelar rk"
-   },
-   {
-    "linha": "q = (√(m² + 1) + 1)/(√(m² + 1) − 1)",
+    "linha": "q × (√(m² + 1) − 1) = √(m² + 1) + 1 → q = (√(m² + 1) + 1)/(√(m² + 1) − 1)",
     "nota": "isolar q"
    },
    {
-    "linha": "q = ((√(m² + 1) + 1)/m)²",
+    "linha": "q = (√(m² + 1) + 1)²/((m² + 1) − 1) → q = ((√(m² + 1) + 1)/m)²",
     "nota": "racionalizar: embaixo fica m²"
    }
   ],
@@ -720,7 +710,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa1066bff": {
   "n": "10",

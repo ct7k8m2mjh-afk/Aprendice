@@ -31,26 +31,26 @@
    "passos": [
     {
      "faz": "Calcule a área do quadrado A",
-     "conta": "área de A = (2 · 2)/2 = 2",
-     "porque": "A é um quadrado de vértices (±1, 0) e (0, ±1); as duas diagonais medem 2.",
+     "conta": "área de A = (2 × 2)/2 = 2",
+     "porque": "Com y = 0, |x| = 1; com x = 0, |y| = 1: A é o quadrado de vértices (±1, 0) e (0, ±1), de diagonais 2. As diagonais o cortam em 4 triângulos retângulos, por isso área = (diagonal × diagonal)/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Localize o disco dentro de A",
      "conta": "centro (−1, 0) = vértice de A | ângulo no vértice = 90°",
-     "porque": "O centro do disco é o vértice esquerdo de A, e os lados de A que saem dali formam ângulo reto: dentro de A fica um setor de 90° do disco.",
+     "porque": "B (com ≥ 1) é o lado de fora do disco de centro (−1, 0) e raio 1. Esse centro é o vértice esquerdo de A, e os lados de A que saem dali formam ângulo reto: dentro de A fica um setor de 90° do disco.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a área desse quarto de disco",
-     "conta": "(π · 1²)/4 = π/4",
-     "porque": "O quarto de disco cabe inteiro em A: o ponto mais à direita dele é a origem, e o lado direito de A está mais longe.",
+     "conta": "(π × 1²)/4 = π/4",
+     "porque": "Disco de raio r tem área π × r², e 90° é um quarto da volta de 360°. O quarto de disco cabe inteiro em A: o ponto mais à direita dele é a origem, e o lado direito de A está mais longe.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
-     "conta": "área de A ∩ B = 2 − π/4 → alternativa A",
-     "porque": "A ∩ B é A sem os pontos de dentro do disco.",
+     "conta": "área de A ∩ B = 2 − π/4",
+     "porque": "A ∩ B (os pontos que estão em A e em B ao mesmo tempo) é A sem os pontos de dentro do disco. Alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -58,11 +58,11 @@
    "checagem": "Tamanho do pedaço: o disco dentro de A fica todo na metade esquerda (x ≤ 0), um triângulo de área 1. O quarto de disco, π/4 ≈ 0,785, cabe nela; meio disco, π/2 ≈ 1,57, não caberia. Então sobra 2 − π/4 ≈ 1,21.",
    "erradas": {
     "B": "2 − π/2 sai de tirar meio disco em vez de um quarto: o ângulo de A no vértice (−1, 0) é 90°, não 180°.",
-    "C": "4 + π/2 não confere: A ∩ B está dentro de A, que tem área 2, e 4 + π/2 ≈ 5,57 passa disso.",
+    "C": "4 + π/2 não confere: chega perto quem toma a área de A como 4 e soma meio disco em vez de tirar um quarto. O teste derruba: A ∩ B fica dentro de A, de área 2, e 4 + π/2 ≈ 5,57 passa disso.",
     "D": "4 − π/4 sai de tomar a área de A como 4 (tratando a diagonal 2 como lado), mas a área de A é 2; 4 − π/4 ≈ 3,21 passa da área de A.",
     "E": "Quem marca E soma à área de A (2) o meio disco que fica à esquerda de x = −1 (π/2), fora de A, como se a interseção juntasse as regiões. Interseção é o que está nas duas. Tire de A só a parte dentro do círculo: um quarto de disco, π/4, porque o canto de A em (−1, 0) mede 90°."
    },
-   "armadilha": "Tomar a área de A como 4: o 2 é a diagonal do quadrado, não o lado.",
+   "armadilha": "Tomar a área de A como 4 (usar a diagonal 2 como se fosse o lado) dá 4 − π/4, alternativa D. Pelas diagonais, a área de A é (2 × 2)/2 = 2.",
    "alerta": "",
    "essencial": {
     "pede": "A área dos pontos de A que ficam fora do disco de centro (−1, 0) e raio 1.",
@@ -78,16 +78,16 @@
   ],
   "quadro": [
    {
-    "linha": "área de A = (2 · 2)/2 = 2",
+    "linha": "área de A = (2 × 2)/2 = 2",
     "nota": "quadrado pelas diagonais"
    },
    {
-    "linha": "(π · 1²)/4 = π/4",
+    "linha": "(π × 1²)/4 = π/4",
     "nota": "quarto de disco dentro de A"
    },
    {
-    "linha": "2 − π/4",
-    "nota": "área de A ∩ B"
+    "linha": "área de A ∩ B = 2 − π/4",
+    "nota": "A sem o quarto de disco"
    }
   ],
   "visual": {
@@ -104,6 +104,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
