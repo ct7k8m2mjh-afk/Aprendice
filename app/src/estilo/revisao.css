@@ -426,8 +426,8 @@ span.fm:not(.fm-bloco) .fm-linha + .fm-linha { margin-left: 1em; }
 .rv-mats > .bloco > .fraco { color: #FCFAF5; opacity: .9; }
 
 /* ============ Revisão: tela inicial "Escolha uma matéria e revise." (maquete aprovada pelo dono, 03/12/2026) ============
- * Nove cartazes pintados (papel rasgado, tinta, fita crepe, peças ilustradas) sobre o monograma do Início e uma aquarela
- * bem diluída. Papel, tinta, fita e aquarela são imagens prontas (src/assets/revisao/, feitas por scripts/arte_revisao.cjs):
+ * Nove cartazes pintados (papel rasgado, tinta, fita crepe, peças ilustradas) sobre o fundo comum a todas as abas
+ * (estilo/fundo.css, aprovado pelo dono em 13/12/2026). Papel, tinta e fita são imagens prontas (src/assets/revisao/, feitas por scripts/arte_revisao.cjs):
  * nenhum filtro SVG roda na tela. Peças: public/conteudo/revisao/ (scripts/capas.py).
  * Três unidades (só valem DENTRO de .rm-in, que é o contêiner; no código, calc(var(--uw|--uh|--o) * N)):
  *   w(N) = N px quando o miolo tem 1132 px (janela de 1440): acompanha a largura do miolo;
@@ -441,19 +441,11 @@ span.fm:not(.fm-bloco) .fm-linha + .fm-linha { margin-left: 1em; }
   --rm-letra: #FFFBF2;
   --rm-btn: #FCFAF5;
 }
-/* como no Início: sem o quadriculado e sem a linha da margem; o fundo é o monograma em relevo (.in2-fundo, inicio.css) */
-.principal:has(.rm), html.grade-texto .principal:has(.rm) { background-image: none; overflow-x: clip; }
+/* como no Início: sem o quadriculado e sem a linha da margem; o fundo é o comum a todas as abas (estilo/fundo.css) */
+.principal:has(.rm) { overflow-x: clip; }
 html .conteudo.rm, html.grade-texto .conteudo.rm { position: relative; padding-top: 0; padding-bottom: 0; }
 .rm-in { position: relative; z-index: 1; max-width: 1376px; margin: 0 auto; container-type: inline-size; }
 .rm h1 { margin: 0; padding: 0; }
-
-/* aquarela: tinta bem diluída se desfazendo, por baixo do relevo e dos cartazes; passa 10,6% do miolo para a esquerda e
-   8,8% para a direita (a imagem foi pintada com essa sobra) */
-.rm-aq { position: absolute; z-index: 0; top: 0; bottom: 0; pointer-events: none;
-  --rm-miolo: min(100% - 2 * var(--pag-x), 1376px); --rm-borda: calc((100% - var(--rm-miolo)) / 2);
-  left: calc(var(--rm-borda) - var(--rm-miolo) * .106); right: calc(var(--rm-borda) - var(--rm-miolo) * .0883);
-  background: url('../assets/revisao/aquarela-claro.webp') 0 0 / 100% 100% no-repeat; }
-[data-theme='dark'] .rm-aq { background-image: url('../assets/revisao/aquarela-escuro.webp'); }
 
 .rm-tp { padding-top: calc(var(--uh) * 30); margin-bottom: calc(var(--uh) * 34); }
 .rm-tp h1 { font: 700 max(38px, calc(var(--uh) * 52))/1.05 var(--titulo); letter-spacing: -.022em; word-spacing: .04em; color: var(--tinta); text-wrap: balance; }
@@ -567,8 +559,6 @@ html .conteudo.rm, html.grade-texto .conteudo.rm { position: relative; padding-t
   .rm-baixo .rm-fs { --nome: 21px; }
 }
 @media (max-width: 1000px) { html .conteudo.rm, html.grade-texto .conteudo.rm { padding-bottom: var(--pag-pe); } }
-/* celular: a página é alta e estreita; a aquarela entra sem esticar (só o meio dela aparece) */
-@media (max-width: 700px) { .rm-aq { left: 0; right: 0; background-size: cover; background-position: 50% 50%; } }
 
 /* listas da revisão (?aba=...): o caminho de volta para os cartazes */
 .rm-volta a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
@@ -576,5 +566,3 @@ html .conteudo.rm, html.grade-texto .conteudo.rm { position: relative; padding-t
 /* celular: o pé não pode ficar atrás da barra de abas fixa (68 px) */
 @media (max-width: 640px) { html .conteudo.rm, html.grade-texto .conteudo.rm { padding-bottom: calc(var(--pag-pe) + 68px + env(safe-area-inset-bottom)); } }
 /* toque em tela larga (tablet deitado): alvos de 44 px no pé */
-/* a tinta se desfaz nas bordas: nada de corte reto no pé nem nas laterais */
-.rm-aq { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent), linear-gradient(to right, transparent, #000 60px, #000 calc(100% - 60px), transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent), linear-gradient(to right, transparent, #000 60px, #000 calc(100% - 60px), transparent); mask-composite: intersect; }

@@ -288,7 +288,7 @@ function DesempenhoGeral({ e }: { e: Estado }) {
 }
 
 /** Início (redesenho com o dono, 01–02/12/2026): página lisa montada aos poucos. Topo com as provas do aluno e a
- *  Revisão de hoje; fundo com o monograma "A" em relevo seco e o nome Aprendice no centro. */
+ *  Revisão de hoje; no fundo, o nome Aprendice em relevo no centro (sobre o fundo comum, estilo/fundo.css). */
 /** Passagem da Revisão de hoje (dono, 07/12/2026: as questões para revisar abrem direto do Início; a aba Revisão é só
  *  conteúdo teórico e flashcards). /inicio/revisar?seguir=<matérias já feitas>&n=<quantas faltam> abre a primeira questão
  *  vencida da próxima matéria, com o índice leve; quando não sobra nenhuma, volta ao Início. A questão (ctx=revisao)

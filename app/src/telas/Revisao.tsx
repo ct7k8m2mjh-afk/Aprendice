@@ -83,8 +83,6 @@ function CartazesRevisao() {
   const ativos = CARTAZES.filter((c) => MATERIAS_ATIVAS.some((m) => m.id === c.id));
   return (
     <div className="conteudo rm">
-      <div className="rm-aq" aria-hidden />
-      <div className="in2-fundo" aria-hidden />
       <div className="rm-in">
         <header className="rm-tp"><h1>Escolha uma matéria e revise.</h1></header>
         <section className="rm-fila rm-cima" aria-label="Matemática, Português, Química e Biologia">
