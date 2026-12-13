@@ -1,3 +1,5 @@
+> **Regra em vigor — só computador, por enquanto (dono, 13/12/2026):** o trabalho no celular e no tablet está parado até o dono mandar retomar. Trabalhe e confira só no computador (1280 e 1440 px, claro e escuro). Nada de ajuste, design, conferência ou correção para celular ou tablet. Toda menção a 390, 768, celular ou tablet neste arquivo fica suspensa até lá.
+
 ---
 name: APRENDICE
 description: Site de estudo para vestibulares pelas questões reais das provas, com fundo no tom da matéria (creme fora delas) e uma cor por matéria.

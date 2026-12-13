@@ -21,5 +21,5 @@ O dono decidiu usar o 21st.dev (07/12/2026): o Claude puxa os componentes de lá
    dependência (pergunte ao dono antes de adicionar qualquer pacote novo).
 4. **Registre a origem** (princípio 10): no comentário do componente, o link do 21st.dev e o autor; confira a
    licença do componente e avise o dono se ela não permitir uso livre.
-5. **Confira** como em qualquer mudança visual: 1280 e 1440, depois 768 e 390, claro e escuro, animação do início
+5. **Confira** como em qualquer mudança visual: 1280 e 1440 (só computador, regra do dono de 13/12/2026), claro e escuro, animação do início
    ao fim, acessibilidade (teclado, foco, contraste) e o agente `revisor-design`.
