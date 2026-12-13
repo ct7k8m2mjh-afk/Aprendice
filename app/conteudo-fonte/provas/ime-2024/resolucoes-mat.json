@@ -1074,39 +1074,39 @@
    "passos": [
     {
      "faz": "Ache a posição de aᵢ,ᵢ na PA",
-     "conta": "aᵢ,ⱼ está na posição k = 100(i − 1) + j → aᵢ,ᵢ: k = 101i − 100",
-     "porque": "Antes da linha i há i − 1 linhas completas de 100 termos; dentro da linha, a coluna j acrescenta j.",
+     "conta": "k = 100(i − 1) + j → k = 100(i − 1) + i → k = 101i − 100",
+     "porque": "k é a posição do elemento na PA, que anda pela linha 1 inteira, depois pela linha 2, e assim por diante. Antes da linha i há i − 1 linhas completas de 100 termos; dentro da linha, a coluna j acrescenta j. Na diagonal, a coluna é igual à linha: j = i.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o valor de aᵢ,ᵢ",
-     "conta": "aᵢ,ᵢ = 10 + (101i − 101) · 5 → aᵢ,ᵢ = 10 + 505(i − 1)",
-     "porque": "Termo geral com a₁ = 10 e r = 5. A diagonal vira uma PA de razão 505, de 10 até 10 + 505 · 99 = 50005.",
+     "conta": "aₖ = 10 + (k − 1) × 5 → aᵢ,ᵢ = 10 + (101i − 101) × 5 → aᵢ,ᵢ = 10 + 505(i − 1) | a₁₀₀,₁₀₀ = 10 + 505 × 99 = 50005",
+     "porque": "Termo geral da PA: aₖ = a₁ + (k − 1) × r, com a₁ = 10 e r = 5 dados no enunciado; troque k pela posição de aᵢ,ᵢ, 101i − 100. A diagonal vira uma PA de razão 505, e o último termo (i = 100) é 50005.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os 100 termos da diagonal",
-     "conta": "n = (10 + 50005) · 100/2 → n = 50015 · 50 = 2500750",
-     "porque": "Soma de PA: média do primeiro com o último, vezes o número de termos.",
+     "conta": "n = (10 + 50005) × 100/2 → n = 50015 × 50 → n = 2500750",
+     "porque": "Traço é a soma dos elementos da diagonal principal (linha igual à coluna): n = a₁,₁ + a₂,₂ + … + a₁₀₀,₁₀₀. Numa PA, primeiro + último, segundo + penúltimo… dão sempre o mesmo valor, e 100 termos formam 100/2 = 50 desses pares.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os algarismos de n",
-     "conta": "2 + 5 + 0 + 0 + 7 + 5 + 0 = 19 → alternativa B",
-     "porque": "A pergunta não é o traço, e sim a soma dos seus algarismos.",
+     "conta": "2 + 5 + 0 + 0 + 7 + 5 + 0 = 19",
+     "porque": "A pergunta não é o traço, e sim a soma dos seus algarismos: 19, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — a soma dos algarismos do traço é 19.",
    "checagem": "Separe o traço em duas partes: 100 parcelas de 10 dão 1000, e 505 · (0 + 1 + … + 99) = 505 · 4950 = 2499750. Total 1000 + 2499750 = 2500750, o mesmo n.",
    "erradas": {
-    "A": "10 sai de somar os algarismos do último elemento, a₁₀₀,₁₀₀ = 10 + 5 · 9999 = 50005, em vez do traço: 5 + 0 + 0 + 0 + 5 = 10. O traço é 2500750, cujos algarismos somam 19.",
+    "A": "10 sai de somar os algarismos do último elemento, a₁₀₀,₁₀₀ = 10 + 5 × 9999 = 50005, em vez do traço: 5 + 0 + 0 + 0 + 5 = 10. O traço é 2500750, cujos algarismos somam 19.",
     "C": "23 não confere: os algarismos de 2500750 somam 19, não 23.",
     "D": "28 não confere: os algarismos de 2500750 somam 19, não 28.",
     "E": "32 não confere: os algarismos de 2500750 somam 19, não 32."
    },
-   "armadilha": "Achar que a diagonal anda 100 posições por linha: de aᵢ,ᵢ para aᵢ₊₁,ᵢ₊₁ são 101 posições (uma linha inteira mais uma coluna).",
-   "alerta": "",
+   "armadilha": "Somar os algarismos do último elemento, a₁₀₀,₁₀₀ = 50005, dá 5 + 0 + 0 + 0 + 5 = 10, alternativa A; o traço é a soma dos 100 elementos da diagonal, n = 2500750, e seus algarismos somam 19.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa B, a mesma letra do gabarito preliminar do IME.",
    "essencial": {
     "pede": "A soma dos algarismos do traço de uma matriz 100 × 100 preenchida linha a linha por uma PA (a₁ = 10, r = 5).",
     "chave": "aᵢ,ᵢ = 10 + 505(i − 1) é outra PA; sua soma dá 2500750.",
@@ -1121,20 +1121,20 @@
   ],
   "quadro": [
    {
-    "linha": "k = 100(i − 1) + i = 101i − 100",
-    "nota": "posição de aᵢ,ᵢ"
+    "linha": "k = 101i − 100",
+    "nota": "posição de aᵢ,ᵢ na PA"
    },
    {
     "linha": "aᵢ,ᵢ = 10 + 505(i − 1)",
-    "nota": "termo geral com r = 5"
+    "nota": "termo geral com a₁ = 10 e r = 5"
    },
    {
-    "linha": "a₁₀₀,₁₀₀ = 10 + 505 · 99 = 50005",
+    "linha": "a₁₀₀,₁₀₀ = 10 + 505 × 99 = 50005",
     "nota": "último da diagonal"
    },
    {
-    "linha": "n = (10 + 50005) · 100/2 = 2500750",
-    "nota": "soma da PA da diagonal"
+    "linha": "n = 2500750",
+    "nota": "traço: soma da PA da diagonal"
    },
    {
     "linha": "2 + 5 + 0 + 0 + 7 + 5 + 0 = 19",
@@ -1164,7 +1164,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P38d0f2f7": {
   "n": "14",

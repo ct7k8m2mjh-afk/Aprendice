@@ -664,9 +664,9 @@
    "antes": {
     "texto": "Aumento diário de 10 % é multiplicar por 1,1 a cada dia; de 4,5 %, multiplicar por 1,045. São duas PGs que começam em t = 1, então o expoente é t − 1. Na razão dislikes/likes, as duas razões se juntam em 1,045/1,1 = 0,95, e é por isso que as alternativas têm base 0,95.",
     "formulas": [
-     "termo de PG: a_t = a_1·q^(t−1)",
+     "termo de PG: a_t = a₁ × q^(t − 1)",
      "q^k = A → k = log_q A",
-     "log_q A + 1 = log_q A + log_q q = log_q (A·q)"
+     "log_q A + 1 = log_q A + log_q q = log_q (A × q)"
     ],
     "simbolos": [
      [
@@ -687,48 +687,48 @@
    "passos": [
     {
      "faz": "Escreva as duas PGs",
-     "conta": "L(t) = 800·1,1^(t−1) | D(t) = 100·1,045^(t−1)",
-     "porque": "No dia 1 o expoente é zero e sobram os valores iniciais; cada dia seguinte multiplica pelo fator do aumento.",
+     "conta": "L(t) = 800 × 1,1^(t − 1) | D(t) = 100 × 1,045^(t − 1)",
+     "porque": "Aumento de 10 % ao dia é multiplicar por 1,1 a cada dia (e 4,5 %, por 1,045): são PGs (progressões geométricas). Termo geral: a_t = a₁ × q^(t − 1); no dia 1 o expoente é zero e sobram os valores iniciais.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a razão e iguale a 1/40",
-     "conta": "D/L = (100/800)·(1,045/1,1)^(t−1) = (1/8)·0,95^(t−1) = 1/40",
-     "porque": "As potências de mesmo expoente se dividem juntando as bases: 1,045/1,1 = 0,95.",
+     "conta": "(100/800) × (1,045/1,1)^(t − 1) = 1/40 → (1/8) × 0,95^(t − 1) = 1/40",
+     "porque": "A meta do enunciado é D/L ≈ 1/40. Potências de mesmo expoente se dividem juntando as bases: 1,045/1,1 = 0,95; e 100/800 = 1/8.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a potência",
-     "conta": "(1/8)·0,95^(t−1) = 1/40 → 0,95^(t−1) = 8/40 = 0,2",
-     "porque": "O 1/8 que multiplica passa para o outro lado multiplicando por 8.",
+     "conta": "0,95^(t − 1) = (1/40)/(1/8) → 0,95^(t − 1) = 8/40 → 0,95^(t − 1) = 0,2",
+     "porque": "O 1/8 que multiplica passa para o outro lado dividindo: dividir por 1/8 é multiplicar por 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o logaritmo na base 0,95",
-     "conta": "t − 1 = log_0,95 0,2 → t = log_0,95 0,2 + log_0,95 0,95 = log_0,95 (0,2·0,95) = log_0,95 0,19",
-     "porque": "O 1 que soma vira log_0,95 0,95, e soma de logs de mesma base é o log do produto.",
+     "conta": "t − 1 = log_0,95 0,2 → t = log_0,95 0,2 + log_0,95 0,95 → t = log_0,95 (0,2 × 0,95) → t = log_0,95 0,19",
+     "porque": "Definição de logaritmo: 0,95 elevado a (t − 1) dá 0,2 quer dizer t − 1 = log_0,95 0,2. O 1 que soma vira log_0,95 0,95 (log de um número na própria base vale 1), e soma de logs de mesma base é o log do produto.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "t = log_0,95 0,19 ≈ 32,4 → alternativa B",
-     "porque": "É a forma escrita na alternativa B; o valor numérico, perto de 32, é o dia em que a razão chega a 1/40.",
+     "conta": "t ≈ 32,4",
+     "porque": "t = log_0,95 0,19 é a forma escrita na alternativa B; o valor, perto de 32, é o dia em que a razão chega a 1/40.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — t ≈ log0,95 0,19, o logaritmo de 0,19 na base 0,95",
-   "checagem": "Substitua t = 32: D/L = (1/8)·0,95^31 ≈ 0,0255 e 1/40 = 0,025. A razão no dia 32 está colada em 1/40, como log_0,95 0,19 ≈ 32,4 prevê.",
+   "checagem": "Substitua t = 32: D/L = (1/8) × 0,95³¹ ≈ 0,0255 e 1/40 = 0,025. A razão no dia 32 está colada em 1/40, como log_0,95 0,19 ≈ 32,4 prevê.",
    "erradas": {
-    "A": "Quem marca A faz 0,95^(t−1) = 1/8 = 0,125 e usa a razão do 1º dia como meta. Isso leva a 0,125·0,95 ≈ 0,12. A meta é 1/40: (1/8)·0,95^(t−1) = 1/40 dá 0,2.",
-    "C": "Quem marca C acerta o número dentro do log (0,2·0,95 = 0,19), mas troca a base. Usa a taxa de queda, 1 − 0,95 = 0,05, em vez do fator diário 0,95.",
-    "D": "log_1,05 1,9 não confere: vale cerca de 13,2, e no dia 13 a razão é (1/8)·0,95^12 ≈ 0,068, longe de 1/40 = 0,025.",
-    "E": "Quem marca E erra duas vezes. Usa como base a taxa de queda 0,05, em vez do fator diário 0,95. E iguala a potência a 1/8, a razão do 1º dia, em vez de 0,2 (0,125·0,95 ≈ 0,12)."
+    "A": "0,12 sai de igualar a potência à razão do 1º dia, 0,95^(t − 1) = 100/800 = 0,125, em vez de 0,2, e somar o 1: 0,125 × 0,95 ≈ 0,12. A meta é 1/40: (1/8) × 0,95^(t − 1) = 1/40 dá 0,95^(t − 1) = 0,2.",
+    "C": "O 0,19 dentro do log está certo (0,2 × 0,95 = 0,19), mas a base está trocada: usa a queda diária da razão, 1 − 0,95 = 0,05, em vez do fator diário 0,95.",
+    "D": "log_1,05 1,9 não confere: vale cerca de 13,2, e no dia 13 a razão é (1/8) × 0,95¹² ≈ 0,068, longe de 1/40 = 0,025.",
+    "E": "log_0,05 0,12 junta dois enganos: base 0,05 (a queda diária, 1 − 0,95) em vez do fator 0,95, e potência igualada a 1/8, a razão do 1º dia, em vez de 0,2 (0,125 × 0,95 ≈ 0,12)."
    },
-   "armadilha": "O expoente é t − 1, porque t = 1 é o dia inicial: o +1 que sobra entra no logaritmo como o fator 0,95 (0,2·0,95 = 0,19).",
+   "armadilha": "Tomar como base a queda diária da razão, 1 − 0,95 = 0,05, leva à alternativa C (log_0,05 0,19); a base é o fator que multiplica a razão a cada dia, 1,045/1,1 = 0,95.",
    "alerta": "",
    "essencial": {
     "pede": "O dia t em que dislikes/likes ≈ 1/40.",
-    "chave": "(1/8)·0,95^(t−1) = 1/40 → 0,95^(t−1) = 0,2 → t = log_0,95 0,19.",
+    "chave": "(1/8) × 0,95^(t − 1) = 1/40 → 0,95^(t − 1) = 0,2 → t = log_0,95 0,19.",
     "cuidado": "Use t − 1 no expoente e junte as bases dividindo: 1,045/1,1 = 0,95."
    }
   },
@@ -740,24 +740,28 @@
   ],
   "quadro": [
    {
-    "linha": "D/L = (100·1,045^(t−1))/(800·1,1^(t−1))",
-    "nota": "razão das duas PGs"
+    "linha": "L(t) = 800 × 1,1^(t − 1)",
+    "nota": "likes: +10 % ao dia"
    },
    {
-    "linha": "D/L = (1/8)·0,95^(t−1) = 1/40",
+    "linha": "(1/8) × 0,95^(t − 1) = 1/40",
     "nota": "bases divididas: 1,045/1,1 = 0,95"
    },
    {
-    "linha": "0,95^(t−1) = 8/40 = 0,2",
-    "nota": "o 1/8 passa multiplicando por 8"
+    "linha": "0,95^(t − 1) = 0,2",
+    "nota": "o 1/8 passa dividindo"
    },
    {
     "linha": "t − 1 = log_0,95 0,2",
     "nota": "definição de logaritmo"
    },
    {
-    "linha": "t = log_0,95 (0,2·0,95) = log_0,95 0,19",
+    "linha": "t = log_0,95 0,19",
     "nota": "o 1 vira log_0,95 0,95"
+   },
+   {
+    "linha": "t ≈ 32,4",
+    "nota": "dia mais próximo: 32"
    }
   ],
   "visual": null,
@@ -770,7 +774,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P26674878": {
   "n": "86",

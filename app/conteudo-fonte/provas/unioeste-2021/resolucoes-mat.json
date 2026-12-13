@@ -115,8 +115,8 @@
    "passos": [
     {
      "faz": "Ache os casos do primeiro dia",
-     "conta": "a1 × (2^7 − 1) = 381 → a1 × 127 = 381 → a1 = 3",
-     "porque": "Com razão 2, a soma de 7 termos é a1 vezes 127.",
+     "conta": "S = a1 × (2^7 − 1)/(2 − 1) → 381 = a1 × 127 → a1 = 381/127 → a1 = 3",
+     "porque": "Cada dia é o dobro do anterior: PG (progressão geométrica) de razão q = 2. Soma de n termos da PG: S = a1 × (qⁿ − 1)/(q − 1); aqui n = 7 dias e S = 381, do enunciado.",
      "tipo": "calcular"
     },
     {
@@ -128,7 +128,7 @@
     {
      "faz": "Teste a alternativa C",
      "conta": "6 > 3 | 12 > 3 + 6 = 9 | 24 > 21 | 48 > 45 | 96 > 93 | 192 > 189",
-     "porque": "A soma de todos os dias anteriores é sempre o termo do dia menos 3: 2^k − 1 vezes 3 contra 2^k vezes 3.",
+     "porque": "Some os dias anteriores: 3, 3 + 6 = 9, 9 + 12 = 21, … Cada soma fica 3 abaixo do dia seguinte, então cada dia supera a soma de todos os anteriores.",
      "tipo": "comparar"
     },
     {
@@ -139,20 +139,20 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "cada dia supera a soma dos anteriores → alternativa C",
-     "porque": "É a única afirmação que vale para todos os dias.",
+     "conta": "",
+     "porque": "Cada dia supera a soma dos anteriores: é a única afirmação que vale, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — o número de casos de cada dia é sempre maior que a soma dos casos de todos os dias anteriores",
    "checagem": "Some a lista: 3 + 6 + 12 + 24 + 48 + 96 + 192 = 381, o total dado. Para a C, note que a soma até um dia é sempre o próximo termo menos 3 (por exemplo, 3 + 6 + 12 = 21 = 24 − 3).",
    "erradas": {
-    "A": "Não confere: o dobro do anterior é multiplicar por 2, o que dá PG de razão 2. As diferenças 3, 6, 12 não são constantes, então não é PA.",
-    "B": "Não confere: a soma 381 determina o primeiro termo, a1 × 127 = 381, logo a1 = 3.",
-    "D": "Não confere: os três últimos dias somam 48 + 96 + 192 = 336, não 335.",
-    "E": "Não confere: 6 × 12 = 72 e 24 + 48 = 72. Os valores são iguais, e a alternativa diz que são diferentes."
+    "A": "A razão é mesmo 2, mas o dobro do anterior é multiplicar por 2, o que faz uma PG, não uma PA. Numa PA as diferenças seriam iguais, e aqui são 3, 6, 12, …",
+    "B": "A soma 381 determina o primeiro termo: a1 × 127 = 381, então a1 = 3.",
+    "D": "Os três últimos dias somam 48 + 96 + 192 = 336, e não 335.",
+    "E": "6 × 12 = 72 e 24 + 48 = 72: os valores são iguais, e a alternativa diz que são diferentes."
    },
-   "armadilha": "\"o dobro do dia anterior\" é multiplicação pela razão 2, uma PG, e não soma de 2, que seria PA.",
+   "armadilha": "Ler “o dobro do dia anterior” como PA de razão 2 e marcar a alternativa A: dobrar é multiplicar por 2, o que faz uma PG; as diferenças 3, 6, 12 mudam.",
    "alerta": "",
    "essencial": {
     "pede": "Qual afirmação vale para 7 dias de casos dobrando a cada dia, com total 381.",
@@ -168,24 +168,24 @@
   ],
   "quadro": [
    {
-    "linha": "a1 × (2^7 − 1) = 381",
-    "nota": "soma da PG de razão 2"
-   },
-   {
-    "linha": "a1 × 127 = 381 → a1 = 3",
-    "nota": "primeiro dia"
+    "linha": "S = a1 × (2^7 − 1)/(2 − 1) → 381 = a1 × 127 → a1 = 381/127 → a1 = 3",
+    "nota": "soma da PG de razão 2: primeiro dia"
    },
    {
     "linha": "3, 6, 12, 24, 48, 96, 192",
     "nota": "os 7 dias"
    },
    {
-    "linha": "192 > 189 ; 96 > 93 ; ...",
-    "nota": "cada dia supera a soma anterior"
+    "linha": "192 > 189",
+    "nota": "cada dia supera a soma dos anteriores"
    },
    {
-    "linha": "48 + 96 + 192 = 336 ; 6 × 12 = 72 = 24 + 48",
-    "nota": "D e E caem → C"
+    "linha": "48 + 96 + 192 = 336",
+    "nota": "três últimos dias"
+   },
+   {
+    "linha": "6 × 12 = 72 = 24 + 48",
+    "nota": "produto igual à soma"
    }
   ],
   "visual": null,
@@ -198,7 +198,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc8f68a7f": {
   "n": "67",

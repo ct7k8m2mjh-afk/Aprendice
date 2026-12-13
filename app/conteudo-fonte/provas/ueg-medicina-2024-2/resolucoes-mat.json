@@ -373,44 +373,44 @@
    "passos": [
     {
      "faz": "Descubra o fator por iteração",
-     "conta": "1 lado → 4 lados de 1/3 → fator 4 · 1/3 = 4/3",
-     "porque": "O segmento do meio sai, mas entram dois do mesmo tamanho: ficam 4 pedaços de um terço.",
+     "conta": "fator = 4 × 1/3 = 4/3",
+     "porque": "Cada lado é dividido em 3 partes iguais; a do meio sai e entram dois lados do triângulo novo, do mesmo tamanho: o lado vira 4 pedaços de 1/3 do comprimento. Assim, a cada iteração (cada vez que os passos 1 e 2 são feitos) o perímetro é multiplicado por 4/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o perímetro na iteração n",
-     "conta": "P(0) = 3 · 1 = 3 → P(n) = 3 · (4/3)ⁿ",
-     "porque": "O triângulo inicial tem 3 lados de 1 cm, e cada iteração multiplica por 4/3.",
+     "conta": "P(0) = 3 × 1 = 3 | P(n) = 3 × (4/3)ⁿ",
+     "porque": "O triângulo inicial, a iteração 0, tem 3 lados de 1 cm. O perímetro forma uma PG (progressão geométrica: cada termo é o anterior vezes o mesmo número, a razão) que começa em 3 e tem razão 4/3; depois de n iterações, multiplicou-se n vezes por 4/3, que é (4/3)ⁿ.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale ao perímetro dado",
-     "conta": "3 · (4/3)ⁿ = 256/27 → (4/3)ⁿ = 256/81",
-     "porque": "O 3 que multiplica passa dividindo: 256/27 ÷ 3 = 256/81.",
+     "conta": "3 × (4/3)ⁿ = 256/27 → (4/3)ⁿ = 256/(27 × 3) → (4/3)ⁿ = 256/81",
+     "porque": "O perímetro dado no enunciado é 256/27 cm. O 3 que multiplica passa para o outro lado dividindo: 27 × 3 = 81.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva como potência de 4/3",
-     "conta": "256/81 = 4⁴/3⁴ = (4/3)⁴ → n = 4",
-     "porque": "256 = 4⁴ e 81 = 3⁴; com a mesma base, os expoentes são iguais.",
+     "conta": "256/81 = 4⁴/3⁴ = (4/3)⁴ | (4/3)ⁿ = (4/3)⁴ → n = 4",
+     "porque": "256 = 4 × 4 × 4 × 4 = 4⁴ e 81 = 3 × 3 × 3 × 3 = 3⁴; com a mesma base, os expoentes são iguais.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "iteração 4 → alternativa B",
-     "porque": "A questão pede o número da iteração, que é o expoente n.",
+     "conta": "",
+     "porque": "A questão pede o número da iteração, que é o expoente n = 4: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — iteração 4",
    "checagem": "Conte lados e tamanho: na iteração 4 há 3 · 4⁴ = 768 lados de 1/3⁴ = 1/81 cm; 768/81 = 256/27 cm. Fecha.",
    "erradas": {
-    "A": "3 sai de tirar o expoente do 27 = 3³; mas na iteração 3 o perímetro é 3 · (4/3)³ = 64/9 cm, e não 256/27.",
-    "C": "5 não confere: P(5) = 3 · (4/3)⁵ = 1024/81 cm, maior que 256/27 = 768/81.",
-    "D": "6 não confere: P(6) = 3 · (4/3)⁶ = 4096/243 cm, e 256/27 = 2304/243.",
-    "E": "7 não confere: P(7) = 3 · (4/3)⁷ = 16384/729 cm ≈ 22,47 cm, mais que o dobro de 256/27 ≈ 9,48 cm."
+    "A": "3 sai de tirar o expoente do 27 = 3³; mas na iteração 3 o perímetro é 3 × (4/3)³ = 64/9 cm, e não 256/27.",
+    "C": "5 sai de usar o termo geral aₙ = a₁ × qⁿ⁻¹ com a₁ = 3: 3 × (4/3)ⁿ⁻¹ = 256/27 dá n − 1 = 4 e n = 5. Mas o triângulo é a iteração 0, então o 5º termo é a iteração 4.",
+    "D": "Na iteração 6 o perímetro é 3 × (4/3)⁶ = 4096/243 cm, perto de 16,86 cm, bem mais que 256/27 cm, perto de 9,48 cm.",
+    "E": "Na iteração 7 o perímetro é 3 × (4/3)⁷ = 16384/729 cm, perto de 22,47 cm, mais que o dobro de 256/27 cm, perto de 9,48 cm."
    },
-   "armadilha": "O 27 do denominador é 3³, mas o expoente certo sai de 256/81 = (4/3)⁴, depois de dividir pelo 3 inicial.",
+   "armadilha": "Ver 27 = 3³ no denominador e marcar iteração 3, alternativa A. Antes é preciso dividir pelo perímetro inicial 3: (4/3)ⁿ = 256/81 = (4/3)⁴, iteração 4.",
    "alerta": "",
    "essencial": {
     "pede": "A iteração em que o perímetro vale 256/27 cm.",
@@ -426,19 +426,15 @@
   ],
   "quadro": [
    {
-    "linha": "fator = 4 · 1/3 = 4/3",
+    "linha": "fator = 4 × 1/3 = 4/3",
     "nota": "cada lado vira 4 de um terço"
    },
    {
-    "linha": "P(n) = 3 · (4/3)ⁿ",
+    "linha": "P(n) = 3 × (4/3)ⁿ",
     "nota": "PG que começa em 3 cm"
    },
    {
-    "linha": "3 · (4/3)ⁿ = 256/27",
-    "nota": "perímetro dado"
-   },
-   {
-    "linha": "(4/3)ⁿ = 256/81",
+    "linha": "3 × (4/3)ⁿ = 256/27 → (4/3)ⁿ = 256/(27 × 3) → (4/3)ⁿ = 256/81",
     "nota": "o 3 passa dividindo"
    },
    {
@@ -456,7 +452,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc2bd8b58": {
   "n": "23",

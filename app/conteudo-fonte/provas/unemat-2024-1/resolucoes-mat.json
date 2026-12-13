@@ -658,15 +658,15 @@
    "pista": "Escreva o raio e o centro do n-ésimo círculo antes de mexer nas áreas.",
    "passos": [
     {
-     "faz": "Leia o padrão da figura",
-     "conta": "1º: r = 1, centro (0, 0) | 2º: r = 3, centro (2, 0) | 3º: r = 5, centro (4, 0)",
-     "porque": "Raio e abscissa crescem 2 a cada círculo, e todos encostam em x = −1.",
-     "tipo": "localizar"
+     "faz": "Escreva raio e centro do círculo n",
+     "conta": "r_n = 1 + (n − 1) × 2 → r_n = 2n − 1 | x_n = 0 + (n − 1) × 2 → x_n = 2n − 2",
+     "porque": "O raio começa em 1 e a abscissa do centro (a coordenada x) começa em 0; os dois crescem 2 a cada círculo (termo geral da PA: primeiro termo + (n − 1) × razão). Na figura, todos os círculos encostam em (−1, 0) e cada novo envolve os anteriores, então a área coberta é a do maior círculo.",
+     "tipo": "calcular"
     },
     {
      "faz": "Escreva o aumento de área",
-     "conta": "π(2n − 1)² − π(2n − 3)² → π(8n − 8) = 8π(n − 1)",
-     "porque": "O círculo novo contém o anterior; o ganho é a coroa entre os dois. Os ganhos 8π, 16π, 24π, ... formam a PA de razão 8π do enunciado.",
+     "conta": "π(2n − 1)² − π(2n − 3)² → π(4n² − 4n + 1) − π(4n² − 12n + 9) → 8πn − 8π → 8π(n − 1)",
+     "porque": "Área do círculo: π × raio². O círculo novo (raio 2n − 1) contém o anterior (raio 2(n − 1) − 1 = 2n − 3), então o ganho é a coroa, o anel entre os dois. Os ganhos 8π, 16π, 24π, ... formam a PA de razão 8π do enunciado.",
      "tipo": "calcular"
     },
     {
@@ -677,26 +677,26 @@
     },
     {
      "faz": "Ache o centro do 8º círculo",
-     "conta": "x_8 = 2 · (8 − 1) = 14 → centro (14, 0) ; r_8 = 15",
-     "porque": "A abscissa do centro cresce 2 a cada círculo, a partir de 0.",
+     "conta": "x_8 = 2 × 8 − 2 → x_8 = 14",
+     "porque": "A abscissa do centro do círculo n é 2n − 2 (passo 1), e a ordenada é sempre 0, porque os centros ficam no eixo x: o centro é (14, 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Volte ao comando",
-     "conta": "centro (14, 0) → alternativa A",
-     "porque": "A pergunta pede as coordenadas do centro do círculo criado.",
+     "conta": "",
+     "porque": "A pergunta pede as coordenadas do centro do círculo criado, o 8º: (14, 0), alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — (14, 0)",
    "checagem": "Confira pelas áreas: o 8º círculo tem raio 15 e o 7º, raio 13; 225π − 169π = 56π. E o 8º vai de x = 14 − 15 = −1 a x = 29, ainda encostando em (−1, 0) como os outros.",
    "erradas": {
-    "B": "(15π, 0) mistura o raio do 8º círculo, 15, com π. A abscissa do centro não leva π: os centros são 0, 2, 4, ..., e o do 8º é 14.",
-    "C": "(8, 0) sai de usar o número do círculo, n = 8, como abscissa. O centro do n-ésimo círculo fica em 2(n − 1) = 14.",
+    "B": "(15π, 0) sai de trocar o centro pelo raio do 8º círculo, 2 × 8 − 1 = 15, e juntar o π da área. A abscissa do centro não leva π: é 2 × 8 − 2 = 14.",
+    "C": "(8, 0) sai de usar o número do círculo, n = 8, como abscissa. O centro do círculo n fica em 2n − 2 = 14.",
     "D": "(11π, 0) não confere: as abscissas dos centros são sempre pares e sem π (0, 2, 4, ...); 11π ≈ 34,6 não é nenhuma delas.",
-    "E": "(12, 0) sai de tomar 56π/8π = 7 como o número do círculo: o 7º tem centro 2 · 6 = 12. Mas 7 é o número de aumentos; o círculo criado é o 8º."
+    "E": "(12, 0) sai de tomar 56π/8π = 7 como o número do círculo: o 7º tem centro 2 × 7 − 2 = 12. Mas 7 é o número de aumentos; o círculo criado é o 8º."
    },
-   "armadilha": "56π ÷ 8π = 7 conta aumentos, não círculos: o 7º aumento acontece ao criar o 8º círculo.",
+   "armadilha": "Tomar 56π/8π = 7 como o número do círculo leva ao 7º círculo, de centro (12, 0), alternativa E; 7 é o número de aumentos, e o 7º aumento acontece ao criar o 8º círculo, de centro (14, 0).",
    "alerta": "",
    "essencial": {
     "pede": "O centro do círculo cuja criação aumentou a área coberta em 56π.",
@@ -712,19 +712,23 @@
   ],
   "quadro": [
    {
-    "linha": "r_n = 2n − 1 ; x_n = 2(n − 1)",
-    "nota": "padrão da figura"
+    "linha": "r_n = 2n − 1",
+    "nota": "raio cresce 2 a cada círculo"
    },
    {
-    "linha": "π(2n − 1)² − π(2n − 3)² = 8π(n − 1)",
+    "linha": "x_n = 2n − 2",
+    "nota": "centro anda 2 a cada círculo"
+   },
+   {
+    "linha": "8π(n − 1)",
     "nota": "aumento de área"
    },
    {
-    "linha": "8π(n − 1) = 56π → n − 1 = 7",
+    "linha": "8π(n − 1) = 56π → n − 1 = 56/8 = 7 → n = 8",
     "nota": "o 8π passa dividindo"
    },
    {
-    "linha": "n = 8 → x_8 = 2 · 7 = 14",
+    "linha": "x_8 = 14",
     "nota": "centro (14, 0)"
    }
   ],
@@ -743,7 +747,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcf7e05dd": {
   "n": "12",

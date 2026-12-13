@@ -257,33 +257,39 @@
    "pista": "Escreva o termo geral e aplique log de base 2. Qual é o sinal de log₂ (3/4)?",
    "passos": [
     {
+     "faz": "Monte a desigualdade",
+     "conta": "aₙ = 1 × (3/4)ⁿ⁻¹ | (3/4)ⁿ⁻¹ < 1/100",
+     "porque": "Termo geral da PG: aₙ = a₁ × qⁿ⁻¹, em que aₙ é o termo da posição n, com a₁ = 1 e q = 3/4 dados no enunciado. Procura-se o primeiro n em que o termo fica menor que 1/100.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Aplique log₂ nos dois lados",
+     "conta": "(n − 1) × log₂ (3/4) < log₂ (1/100)",
+     "porque": "log₂ x é o expoente a que se eleva 2 para dar x (log₂ 4 = 2, porque 2² = 4). Como a base 2 é maior que 1, o log₂ mantém o sentido da desigualdade, e log₂ (aᵐ) = m × log₂ a faz o expoente descer.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Calcule log₂ (3/4)",
-     "conta": "log₂ 3 − log₂ 4 = 1,6 − 2 = −0,4",
-     "porque": "log₂ 4 = 2.",
+     "conta": "log₂ (3/4) = log₂ 3 − log₂ 4 = 1,6 − 2 = −0,4",
+     "porque": "Logaritmo de uma divisão é a diferença: log₂ (a/b) = log₂ a − log₂ b; log₂ 3 = 1,6 é dado. Dá negativo porque 3/4 é menor que 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule log₂ (1/100)",
-     "conta": "−log₂ 100 = −2 × (1 + 2,3) = −6,6",
-     "porque": "100 = 10² e 10 = 2 × 5.",
+     "conta": "log₂ (1/100) = −log₂ 100 = −2 × (1 + 2,3) = −6,6",
+     "porque": "log₂ (1/100) = log₂ 1 − log₂ 100 = 0 − log₂ 100. Como 100 = 10², log₂ 100 = 2 × log₂ 10; e 10 = 2 × 5, então log₂ 10 = log₂ 2 + log₂ 5 = 1 + 2,3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte e resolva a inequação",
-     "conta": "(n − 1) × (−0,4) < −6,6 → n − 1 > 6,6/0,4 = 16,5",
-     "porque": "Dividir por número negativo inverte o sinal.",
+     "faz": "Resolva a inequação",
+     "conta": "(n − 1) × (−0,4) < −6,6 → n − 1 > 6,6/0,4 → n − 1 > 16,5",
+     "porque": "Dividir os dois lados por −0,4, número negativo, inverte o sinal da desigualdade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache n",
+     "faz": "Ache o primeiro termo",
      "conta": "n − 1 ≥ 17 → n ≥ 18",
-     "porque": "n é inteiro.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "18º termo → alternativa B",
-     "porque": "É o primeiro termo menor que 1/100.",
+     "porque": "n − 1 é inteiro e maior que 16,5, então o menor valor é 17: o 18º termo é o primeiro menor que 1/100, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -295,7 +301,7 @@
     "D": "O 21º é menor que 1/100, mas não é o primeiro: o 18º já é.",
     "E": "O 22º é menor que 1/100, mas não é o primeiro: o 18º já é."
    },
-   "armadilha": "Esquecer que o expoente do termo geral é n − 1: n − 1 = 17 dá o 18º termo, não o 17º.",
+   "armadilha": "Marcar um termo menor que 1/100 que não é o primeiro, como o 19º, alternativa A: ele também fica abaixo de 1/100, mas o 18º já fica, porque n − 1 > 16,5 dá n − 1 = 17.",
    "alerta": "",
    "essencial": {
     "pede": "O primeiro termo da PG menor que 1/100.",
@@ -311,24 +317,20 @@
   ],
   "quadro": [
    {
-    "linha": "log₂ (3/4) = 1,6 − 2",
-    "nota": "log₂ 3 − log₂ 4"
+    "linha": "(3/4)ⁿ⁻¹ < 1/100",
+    "nota": "termo geral menor que 1/100"
    },
    {
-    "linha": "log₂ (3/4) = −0,4",
-    "nota": "subtrai"
+    "linha": "(n − 1) × log₂ (3/4) < log₂ (1/100)",
+    "nota": "log₂ nos dois lados"
    },
    {
-    "linha": "log₂ (1/100) = −2 × (1 + 2,3)",
-    "nota": "−log₂ 100"
+    "linha": "log₂ (3/4) = log₂ 3 − log₂ 4 = 1,6 − 2 = −0,4",
+    "nota": "log da divisão"
    },
    {
-    "linha": "log₂ (1/100) = −6,6",
-    "nota": "multiplica"
-   },
-   {
-    "linha": "(n − 1) × (−0,4) < −6,6",
-    "nota": "log do termo geral"
+    "linha": "log₂ (1/100) = −log₂ 100 = −2 × (1 + 2,3) = −6,6",
+    "nota": "100 = 10² e 10 = 2 × 5"
    },
    {
     "linha": "n − 1 > 6,6/0,4",
@@ -339,12 +341,8 @@
     "nota": "divide"
    },
    {
-    "linha": "n − 1 ≥ 17",
-    "nota": "n inteiro"
-   },
-   {
     "linha": "n ≥ 18",
-    "nota": "soma 1"
+    "nota": "n − 1 inteiro: 17"
    }
   ],
   "visual": null,
@@ -357,7 +355,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8c637c8a": {
   "n": "79",

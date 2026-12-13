@@ -147,38 +147,32 @@
    "pista": "Que relação existe entre a₃ + a₁₈ e a₁ + a₂₀?",
    "passos": [
     {
-     "faz": "Use os termos equidistantes",
-     "conta": "a₁ + a₂₀ = a₃ + a₁₈ = 256",
-     "porque": "3 + 18 = 1 + 20 = 21.",
-     "tipo": "comparar"
+     "faz": "Troque a₃ + a₁₈ por a₁ + a₂₀",
+     "conta": "a₃ + a₁₈ = 256 → (a₁ + 2r) + (a₂₀ − 2r) = 256 → a₁ + a₂₀ = 256",
+     "porque": "Numa PA (progressão aritmética) cada termo é o anterior mais a razão r. O a₃ está 2 razões depois do a₁ (a₃ = a₁ + 2r) e o a₁₈ está 2 razões antes do a₂₀ (a₁₈ = a₂₀ − 2r). Na soma, o + 2r e o − 2r se cancelam.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Escreva como potência de 4",
-     "conta": "256 = 4⁴ → 256² = 4⁸",
-     "porque": "4⁴ = 256.",
+     "faz": "Escreva 256² como potência de 4",
+     "conta": "256 = 4 × 4 × 4 × 4 = 4⁴ | 256² = (4⁴)² = 4⁸",
+     "porque": "A base do logaritmo é 4, então convém escrever 256 como potência de 4. Ao elevar uma potência ao quadrado, multiplicam-se os expoentes: 4 × 2 = 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o logaritmo",
-     "conta": "log₄ (4⁸) = 8",
-     "porque": "O logaritmo devolve o expoente.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "8 → alternativa B",
-     "porque": "É o valor pedido.",
+     "conta": "log₄ (a₁ + a₂₀)² = log₄ 256² → log₄ (4⁸) = 8",
+     "porque": "log₄ N é o expoente que se põe no 4 para dar N. Como 256² = 4⁸, o expoente é 8. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 8.",
    "checagem": "Pela propriedade do expoente: log₄ (256²) = 2 × log₄ 256 = 2 × 4 = 8.",
    "erradas": {
-    "A": "Quem marca A eleva o logaritmo inteiro ao quadrado: calcula (log₄ 256)² = 4² = 16. Mas o quadrado vale só para a soma: log₄ (256²) = log₄ (4^8) = 8. Trocar a base 4 pela base 2 também leva a 16.",
-    "C": "4 é log₄ 256, sem o quadrado.",
+    "A": "16 sai de elevar o logaritmo inteiro ao quadrado: (log₄ 256)² = 4² = 16. Mas o quadrado está só em a₁ + a₂₀: log₄ (256²) = log₄ (4⁸) = 8. Trocar a base 4 pela 2 também dá 16: log₂ (2¹⁶) = 16.",
+    "C": "4 sai de esquecer o quadrado: log₄ 256 = 4, porque 4⁴ = 256. O logaritmo é de 256² = 4⁸, que dá 8.",
     "D": "32 não confere: exigiria (a₁ + a₂₀)² = 4³², e (a₁ + a₂₀)² = 256² = 4⁸."
    },
-   "armadilha": "Esquecer o expoente 2 e responder log₄ 256 = 4.",
+   "armadilha": "Esquecer o quadrado e responder log₄ 256 = 4, a alternativa C. O logaritmo é de 256² = 4⁸: vale 8.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de log₄ (a₁ + a₂₀)².",
@@ -194,24 +188,20 @@
   ],
   "quadro": [
    {
-    "linha": "a₃ + a₁₈ = 256",
-    "nota": "dado"
-   },
-   {
     "linha": "a₁ + a₂₀ = 256",
-    "nota": "termos equidistantes"
+    "nota": "termos à mesma distância das pontas"
    },
    {
-    "linha": "256 = 4⁴",
+    "linha": "256 = 4 × 4 × 4 × 4 = 4⁴",
     "nota": "potência de 4"
    },
    {
-    "linha": "256² = 4⁸",
-    "nota": "eleva ao quadrado"
+    "linha": "256² = (4⁴)² = 4⁸",
+    "nota": "multiplica os expoentes"
    },
    {
     "linha": "log₄ (4⁸) = 8",
-    "nota": "logaritmo da potência"
+    "nota": "o logaritmo é o expoente"
    }
   ],
   "visual": null,
@@ -224,7 +214,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4ce96098": {
   "n": "69",

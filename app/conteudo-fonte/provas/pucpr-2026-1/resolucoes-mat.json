@@ -342,38 +342,38 @@
    "passos": [
     {
      "faz": "Descubra o sinal de k",
-     "conta": "a₁₀ = k/3 × q⁹ = k/3 × 9 = 3k < 0 → k < 0",
-     "porque": "q⁹ = 9; o último termo negativo obriga k negativo.",
-     "tipo": "localizar"
+     "conta": "a₁₀ = k/3 × q⁹ = k/3 × 9 = 3k | 3k < 0 → k < 0",
+     "porque": "A razão é q = ⁹√9 (raiz nona de 9, o número que elevado a 9 dá 9), então q⁹ = 9. O último termo é o 10º: pelo termo geral aₙ = a₁ × qⁿ⁻¹, a₁₀ = a₁ × q⁹. Como ele é negativo, 3k < 0 obriga k a ser negativo.",
+     "tipo": "calcular"
     },
     {
      "faz": "Calcule o produto",
      "conta": "(k/3)¹⁰ × q⁴⁵ = k¹⁰/3¹⁰ × 9⁵ = k¹⁰/3¹⁰ × 3¹⁰ = k¹⁰",
-     "porque": "q⁴⁵ = (q⁹)⁵ = 9⁵ = 3¹⁰, que cancela com o 3¹⁰ de baixo.",
+     "porque": "A média geométrica de 10 números é a raiz décima do produto deles; comece pelo produto. a₁ × a₁q × a₁q² × … × a₁q⁹ = a₁¹⁰ × q^(0 + 1 + … + 9) = a₁¹⁰ × q⁴⁵, porque expoentes de mesma base somam. q⁴⁵ = (q⁹)⁵ = 9⁵ = 3¹⁰, que cancela com o 3¹⁰ de baixo.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz décima",
      "conta": "(k¹⁰)^(1/10) = |k|",
-     "porque": "Raiz de índice par devolve um número positivo.",
+     "porque": "Raiz décima é o mesmo que expoente 1/10. Raiz de índice par devolve um número positivo: o módulo |k|, que é k sem o sinal.",
      "tipo": "calcular"
     },
     {
      "faz": "Use o sinal de k",
-     "conta": "k < 0 → |k| = −k",
-     "porque": "O módulo de um número negativo é o oposto dele.",
+     "conta": "|k| = −k",
+     "porque": "k é negativo, e o módulo de um número negativo é o oposto dele: a média é −k, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — −k",
    "checagem": "Exemplo: k = −3 dá a₁ = −1 e q = 9^(1/9); o produto é (−1)¹⁰ × 9⁵ = 59049 = 3¹⁰, e a raiz décima é 3 = −k.",
    "erradas": {
-    "B": "B não confere: k/3 é o primeiro termo, negativo; a média geométrica de 10 números é raiz de índice par e não pode ser negativa.",
-    "C": "C não confere: (−k/3)¹⁰ = k¹⁰/3¹⁰, e o produto dos termos é k¹⁰; falta o fator q⁴⁵ = 3¹⁰.",
-    "D": "D sai de tirar a raiz sem olhar o sinal: (k¹⁰)^(1/10) = |k|, e como k < 0, isso é −k, não k.",
-    "E": "E não confere: 3k é o último termo, negativo; a média de dez termos não é o último termo."
+    "B": "k/3 é o primeiro termo, que é negativo porque k < 0. A média geométrica de 10 números é uma raiz de índice par e não pode ser negativa: vale |k| = −k.",
+    "C": "−k/3 sai de esquecer o fator q⁴⁵ e multiplicar como se os dez termos fossem k/3: a raiz décima de (k/3)¹⁰ é |k/3| = −k/3. O produto dos dez termos inclui q⁴⁵ = 3¹⁰ e fica k¹⁰, com raiz décima |k| = −k.",
+    "D": "k sai de tirar a raiz décima de k¹⁰ sem olhar o sinal. (k¹⁰)^(1/10) = |k|, e como k < 0, |k| = −k.",
+    "E": "3k é o último termo, que é negativo. A média geométrica dos dez termos é a raiz décima do produto k¹⁰, positiva: |k| = −k."
    },
-   "armadilha": "A raiz décima de k¹⁰ é |k|, e k é negativo: a resposta é −k, não k.",
+   "armadilha": "Tirar a raiz décima de k¹⁰ e responder k, alternativa D. Raiz de índice par dá |k|, e como k é negativo, |k| = −k.",
    "alerta": "",
    "essencial": {
     "pede": "A média geométrica dos dez termos.",
@@ -389,20 +389,24 @@
   ],
   "quadro": [
    {
-    "linha": "a₁₀ = k/3 × 9 = 3k",
+    "linha": "a₁₀ = k/3 × q⁹ = k/3 × 9 = 3k",
     "nota": "último termo"
    },
    {
-    "linha": "3k < 0 → k < 0",
+    "linha": "k < 0",
     "nota": "sinal de k"
    },
    {
-    "linha": "k¹⁰/3¹⁰ × 3¹⁰ = k¹⁰",
+    "linha": "(k/3)¹⁰ × q⁴⁵ = k¹⁰/3¹⁰ × 9⁵ = k¹⁰/3¹⁰ × 3¹⁰ = k¹⁰",
     "nota": "o 3¹⁰ se cancela"
    },
    {
-    "linha": "(k¹⁰)^(1/10) = |k| = −k",
+    "linha": "(k¹⁰)^(1/10) = |k|",
     "nota": "raiz décima"
+   },
+   {
+    "linha": "|k| = −k",
+    "nota": "k negativo"
    }
   ],
   "visual": null,
@@ -415,7 +419,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6e0dc1db": {
   "n": "29",

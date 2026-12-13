@@ -120,7 +120,7 @@
    "antes": {
     "texto": "As distâncias formam uma progressão aritmética: começam em 1 000 m e sobem 400 m a cada treino. Descubra em que treino ela chega a 42,2 km. Entre um treino e o seguinte passam 3 dias, então os dias corridos são 3 vezes o número de intervalos, não o número de treinos. A semana se repete a cada 7 dias: só o resto da divisão por 7 importa.",
     "formulas": [
-     "termo geral da PA: aₙ = a₁ + (n − 1) · r",
+     "termo geral da PA: aₙ = a₁ + (n − 1) × r",
      "dias corridos = 3 × (n − 1)",
      "dia da semana: resto da divisão por 7"
     ],
@@ -153,8 +153,8 @@
     },
     {
      "faz": "Ache o número do último treino",
-     "conta": "1 000 + (n − 1) · 400 = 42 200 → (n − 1) · 400 = 41 200 → n − 1 = 103 → n = 104",
-     "porque": "Cada treino acrescenta 400 m. De 1 000 m a 42 200 m são 41 200 m de aumento, ou seja, 103 aumentos.",
+     "conta": "1 000 + (n − 1) × 400 = 42 200 → (n − 1) × 400 = 41 200 → n − 1 = 41 200/400 → n − 1 = 103 → n = 104",
+     "porque": "Termo geral da PA, aₙ = a₁ + (n − 1) × r, com a₁ = 1 000 m (1º treino), r = 400 m (aumento por treino) e aₙ = 42 200 m (último treino). O 1 000 passa subtraindo, o 400 passa dividindo e o 1 passa somando.",
      "tipo": "calcular"
     },
     {
@@ -165,24 +165,24 @@
     },
     {
      "faz": "Tire as semanas inteiras",
-     "conta": "309 = 7 · 44 + 1 → resto 1",
+     "conta": "309 = 7 × 44 + 1",
      "porque": "Cada 7 dias o dia da semana volta a ser o mesmo; 44 semanas inteiras não mudam nada, sobra 1 dia.",
      "tipo": "calcular"
     },
     {
      "faz": "Ande o resto a partir do domingo",
      "conta": "domingo + 1 dia = segunda-feira",
-     "porque": "O treino começou num domingo; 309 dias depois é o mesmo que 1 dia depois.",
+     "porque": "O treino começou num domingo; 309 dias depois é o mesmo que 1 dia depois. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — segunda-feira.",
-   "checagem": "Por ciclos de treino: a cada 7 intervalos passam 21 dias, três semanas exatas, e o dia da semana se repete. Dos 103 intervalos, 103 = 7 · 14 + 5; sobram 5 intervalos, 15 dias, e 15 = 14 + 1. Domingo + 1 = segunda, como antes.",
+   "checagem": "Por ciclos de treino: a cada 7 intervalos passam 21 dias, três semanas exatas, e o dia da semana se repete. Dos 103 intervalos, 103 = 7 × 14 + 5; sobram 5 intervalos, 15 dias, e 15 = 14 + 1. Domingo + 1 = segunda, como antes.",
    "erradas": {
-    "B": "Quem marca B conta o próprio domingo inicial junto com os 309 dias passados e usa 310. Como 310 = 7 · 44 + 2, sobram 2 dias: domingo + 2 = terça. O certo é avançar só os 309 dias.",
+    "B": "Terça-feira sai de contar o próprio domingo inicial junto com os 309 dias e usar 310. Como 310 = 7 × 44 + 2, sobram 2 dias: domingo + 2 = terça. O certo é avançar só os 309 dias depois do domingo.",
     "C": "Quinta-feira sai de contar 104 intervalos em vez de 103: 104 × 3 = 312 dias, resto 4 na divisão por 7, domingo + 4 = quinta.",
     "D": "Quarta-feira não confere: seria preciso resto 3 na divisão por 7; os 309 dias corridos deixam resto 1.",
-    "E": "Sexta-feira sai de usar 102 intervalos: 102 × 3 = 306 dias, resto 5 na divisão por 7, domingo + 5 = sexta."
+    "E": "Sexta-feira sai de tomar 103 como o número de treinos e usar 103 − 1 = 102 intervalos: 102 × 3 = 306 dias, resto 5 na divisão por 7, domingo + 5 = sexta. Mas 103 já é n − 1, o número de intervalos."
    },
    "armadilha": "Contar treinos no lugar de intervalos: 104 treinos têm só 103 intervalos de 3 dias.",
    "alerta": "",
@@ -200,27 +200,27 @@
   ],
   "quadro": [
    {
-    "linha": "42,2 km = 42200 m",
+    "linha": "42,2 km = 42 200 m",
     "nota": "converte para m"
    },
    {
-    "linha": "1000 + (n − 1) · 400 = 42200",
+    "linha": "1 000 + (n − 1) × 400 = 42 200",
     "nota": "termo geral da PA"
    },
    {
-    "linha": "(n − 1) · 400 = 41200",
-    "nota": "tira 1000"
+    "linha": "(n − 1) × 400 = 41 200",
+    "nota": "tira 1 000"
    },
    {
     "linha": "n − 1 = 103",
-    "nota": "divide por 400"
+    "nota": "intervalos entre treinos"
    },
    {
-    "linha": "103 × 3 = 309 dias",
+    "linha": "103 intervalos × 3 dias = 309 dias",
     "nota": "intervalos de 3 dias"
    },
    {
-    "linha": "309 = 7 · 44 + 1",
+    "linha": "309 = 7 × 44 + 1",
     "nota": "resto 1"
    }
   ],
@@ -234,7 +234,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf1d1e51f": {
   "n": "37",

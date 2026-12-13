@@ -2026,27 +2026,20 @@
    "pista": "Continue as duas sequências. Em que mês I passa II? A pergunta é sobre esse mês ou sobre o seguinte?",
    "passos": [
     {
-     "faz": "Ache as variações",
-     "conta": "I: 80, 90, 100 → +10 por mês · II: 190, 170, 150 → −20 por mês",
-     "porque": "A variação se mantém.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Continue a tabela",
-     "conta": "julho: I = 110, II = 130 · agosto: I = 120, II = 110",
-     "porque": "Em julho II ainda vende mais; em agosto I passa à frente.",
+     "faz": "Ache a variação mensal de cada produto (I sobe, II desce)",
+     "conta": "90 − 80 = 10 | 170 − 190 = −20",
+     "porque": "O produto I ganha 10 unidades por mês e o II perde 20; o enunciado diz que essa variação se mantém.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique a regra do gerente",
-     "conta": "I supera II em agosto → a produção de II cessa no mês seguinte",
-     "porque": "“No mês seguinte àquele em que as vendas do produto I superassem as do II.”",
-     "tipo": "aplicar"
+     "faz": "Continue a tabela: julho e agosto",
+     "conta": "100 + 10 = 110 | 150 − 20 = 130 | 110 + 10 = 120 | 130 − 20 = 110",
+     "porque": "Em julho, I = 110 e II = 130: II ainda vende mais. Em agosto, I = 120 e II = 110: I passa à frente.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "setembro",
-     "porque": "É a alternativa D.",
+     "faz": "Aplique a regra do gerente: I passa II em agosto, então a produção de II para em setembro",
+     "porque": "O gerente cessa a produção no mês seguinte àquele em que as vendas de I superam as de II: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -2080,16 +2073,28 @@
   ],
   "quadro": [
    {
-    "linha": "julho: I = 100 + 10 = 110 · II = 150 − 20 = 130",
-    "nota": "II ainda vende mais"
+    "linha": "90 − 80 = 10",
+    "nota": "I: +10 por mês"
    },
    {
-    "linha": "agosto: I = 110 + 10 = 120 · II = 130 − 20 = 110",
-    "nota": "I supera II"
+    "linha": "170 − 190 = −20",
+    "nota": "II: −20 por mês"
    },
    {
-    "linha": "mês seguinte a agosto: setembro",
-    "nota": "fim da produção de II"
+    "linha": "100 + 10 = 110",
+    "nota": "I em julho"
+   },
+   {
+    "linha": "150 − 20 = 130",
+    "nota": "II em julho"
+   },
+   {
+    "linha": "110 + 10 = 120",
+    "nota": "I em agosto"
+   },
+   {
+    "linha": "130 − 20 = 110",
+    "nota": "II em agosto: I supera II"
    }
   ],
   "visual": {
@@ -2108,7 +2113,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote05"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2303c39c": {
   "n": 146,
@@ -3093,9 +3101,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "A cada metro, a intensidade é multiplicada por 2/3: L0, depois (2/3) · L0, depois (4/9) · L0, depois (8/27) · L0. O numerador é potência de 2 e o denominador, potência de 3, com o expoente igual à profundidade em metros.",
+    "texto": "A cada metro, a intensidade é multiplicada por 2/3: L0, depois 2/3 × L0, depois 4/9 × L0, depois 8/27 × L0. O numerador é potência de 2 e o denominador, potência de 3, com o expoente igual à profundidade em metros.",
     "formulas": [
-     "intensidade a n metros = (2/3)ⁿ · L0"
+     "intensidade a n metros = (2/3)ⁿ × L0"
     ],
     "simbolos": [
      [
@@ -3112,42 +3120,42 @@
    "passos": [
     {
      "faz": "Ache o padrão",
-     "conta": "1 m: 2/3 · 2 m: 4/9 = (2/3)² · 3 m: 8/27 = (2/3)³",
-     "porque": "Cada metro multiplica por 2/3.",
+     "conta": "2/3 × 2/3 = 4/9 | 4/9 × 2/3 = 8/27",
+     "porque": "No esquema, a intensidade é 2/3 de L0 a 1 m, 4/9 de L0 a 2 m e 8/27 de L0 a 3 m. Cada metro multiplica a anterior por 2/3: é uma PG (progressão geométrica) de razão 2/3, e o enunciado manda seguir o mesmo padrão.",
      "tipo": "localizar"
     },
     {
      "faz": "Generalize",
-     "conta": "profundidade n → (2/3)ⁿ · L0",
-     "porque": "O expoente é o número de metros.",
+     "conta": "Iₙ = (2/3)ⁿ × L0",
+     "porque": "Chame de Iₙ a intensidade a n metros. Na superfície (0 m) é L0 = (2/3)⁰ × L0, porque expoente 0 dá 1; cada metro acrescenta um fator 2/3, então o expoente é a profundidade em metros.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule para 6 m",
-     "conta": "2⁶ = 64 · 3⁶ = 729 → 64/729",
-     "porque": "Seis multiplicações por 2/3.",
+     "conta": "I₆ = (2/3)⁶ × L0 → I₆ = 2⁶/3⁶ × L0 → I₆ = 64/729 × L0",
+     "porque": "Elevar a fração a 6 é elevar o numerador e o denominador: 2⁶ = 2 × 2 × 2 × 2 × 2 × 2 = 64 e 3⁶ = 3 × 3 × 3 × 3 × 3 × 3 = 729.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "(64/729) · L0",
-     "porque": "É a alternativa D.",
+     "conta": "",
+     "porque": "A intensidade a 6 m é 64/729 × L0, alternativa D.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa D: a 6 m, a intensidade é (2/3)⁶ · L0 = (64/729) · L0.",
-   "checagem": "Continue o esquema: 4 m: 16/81 · 5 m: 32/243 · 6 m: 64/729. Ou eleve ao quadrado o valor de 3 m: (8/27)² = 64/729.",
+   "resposta": "Alternativa D: a 6 m, a intensidade é (2/3)⁶ × L0 = 64/729 × L0.",
+   "checagem": "Continue o esquema: 4 m: 16/81 | 5 m: 32/243 | 6 m: 64/729. Ou eleve ao quadrado o valor de 3 m: (8/27)² = 64/729.",
    "erradas": {
     "A": "1/9 sai de dividir 2/3 por 6. A intensidade não cai em proporção à profundidade: é multiplicada por 2/3 a cada metro.",
-    "B": "16/27 dobra o numerador de 8/27 e mantém o denominador: é o dobro da intensidade a 3 m. A luz diminui com a profundidade.",
+    "B": "16/27 sai de achar que, como 6 m é o dobro de 3 m, basta dobrar a intensidade de 3 m: 2 × 8/27 = 16/27. Mas a luz diminui: de 3 m para 6 m multiplica-se por (2/3)³ = 8/27, não por 2.",
     "C": "32/243 é (2/3)⁵: a intensidade a 5 m. Falta uma multiplicação por 2/3.",
     "E": "128/2 187 é (2/3)⁷: a intensidade a 7 m. Passou uma multiplicação."
    },
-   "armadilha": "Errar a contagem dos termos: a superfície é 0 m, com expoente 0; a 6 m o expoente é 6.",
+   "armadilha": "Achar que 6 m é o 6.º termo e usar o expoente 6 − 1 = 5: (2/3)⁵ = 32/243, alternativa C, que é a intensidade a 5 m. A superfície, 0 m, tem expoente 0, então a 6 m o expoente é 6: (2/3)⁶ = 64/729.",
    "alerta": "",
    "essencial": {
     "pede": "a intensidade luminosa a 6 m",
-    "chave": "(2/3)ⁿ · L0 com n = 6 → 64/729",
+    "chave": "(2/3)ⁿ × L0 com n = 6 dá 64/729 × L0.",
     "cuidado": "expoente = profundidade em metros"
    }
   },
@@ -3159,24 +3167,20 @@
   ],
   "quadro": [
    {
-    "linha": "1 m: 2/3",
-    "nota": ""
+    "linha": "2/3 × 2/3 = 4/9",
+    "nota": "2 m"
    },
    {
-    "linha": "2 m: 2/3 × 2/3 = 4/9",
-    "nota": ""
+    "linha": "4/9 × 2/3 = 8/27",
+    "nota": "3 m"
    },
    {
-    "linha": "3 m: 4/9 × 2/3 = 8/27",
-    "nota": ""
-   },
-   {
-    "linha": "n metros: (2/3)ⁿ",
+    "linha": "Iₙ = (2/3)ⁿ × L0",
     "nota": "padrão"
    },
    {
-    "linha": "6 m: 2⁶/3⁶ = 64/729",
-    "nota": "da intensidade na superfície"
+    "linha": "I₆ = 64/729 × L0",
+    "nota": "6 m"
    }
   ],
   "visual": {
@@ -3194,7 +3198,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P28aa8dfc": {
   "n": "176",

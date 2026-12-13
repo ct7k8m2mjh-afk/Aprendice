@@ -147,44 +147,44 @@
    "passos": [
     {
      "faz": "Localize a parcela mais cara",
-     "conta": "parcela 100 → paga 99 meses após a compra",
-     "porque": "Com acréscimo fixo, cada parcela é maior que a anterior; a 100ª é a maior.",
+     "conta": "parcela k: k − 1 meses após a compra | parcela 100: 100 − 1 = 99 meses após a compra",
+     "porque": "A imobiliária paga as parcelas que caem em maio, mês do aniversário: quanto mais caras elas forem, menos o cliente paga. Acréscimo percentual fixo é multiplicar sempre pelo mesmo fator maior que 1 (uma PG crescente), então a 100ª parcela é a mais cara. A 1ª é paga no mês da compra, logo a parcela k cai k − 1 meses depois.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache o mês da última parcela",
-     "conta": "99 = 8 × 12 + 3 → 3 meses depois do mês da compra",
-     "porque": "A cada 12 meses o mês se repete; sobram 3 meses.",
+     "conta": "99 = 8 × 12 + 3",
+     "porque": "A cada 12 meses o mês se repete: 8 anos inteiros (96 meses) voltam ao mês da compra e sobram 3 meses. A 100ª parcela cai 3 meses depois do mês da compra.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o mês da compra",
-     "conta": "maio − 3 meses → fevereiro | maio = parcelas 4, 16, …, 100",
-     "porque": "Comprando em fevereiro, maio recebe 9 parcelas, a 4ª, a 16ª e assim de 12 em 12, terminando na 100ª.",
+     "conta": "maio − 3 meses = fevereiro | pagas em maio: parcelas 4, 16, …, 100",
+     "porque": "Para a 100ª cair em maio, compra-se 3 meses antes, em fevereiro. Aí maio é o 4º mês de pagamento (fevereiro, março, abril, maio): parcela 4; de 12 em 12 vêm 16, 28, …, 100, ao todo 9 parcelas.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com as outras opções",
-     "conta": "abril: 2, …, 98 | maio: 1, …, 97 | junho: 12, …, 96 | agosto: 10, …, 94",
+     "conta": "compra em abril: 2, …, 98 | compra em maio: 1, …, 97 | compra em junho: 12, …, 96 | compra em agosto: 10, …, 94",
      "porque": "Abril e maio também dão 9 parcelas, mas cada uma vem antes (e mais barata) que a de fevereiro; junho e agosto dão só 8, sem a 100ª.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "fevereiro → alternativa A",
-     "porque": "Fevereiro faz o aniversário cobrir as parcelas mais caras possíveis.",
+     "conta": "",
+     "porque": "Comprando em fevereiro, o aniversário cobre as parcelas mais caras possíveis: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — Fevereiro",
-   "checagem": "Conte as parcelas de maio comprando em fevereiro: de 4 a 100, de 12 em 12, são (100 − 4) ÷ 12 + 1 = 9 parcelas, o máximo possível, e terminam na maior de todas.",
+   "checagem": "Conte as parcelas de maio comprando em fevereiro: de 4 a 100, de 12 em 12, são (100 − 4)/12 + 1 = 9 parcelas, o máximo possível, e terminam na maior de todas.",
    "erradas": {
     "B": "Quem marca B vê que abril também dá 9 parcelas em maio (2, 14, …, 98) e para na contagem. Faltou comparar valores: comprando em fevereiro, maio pega 4, 16, …, 100. As parcelas crescem, então essas valem mais.",
     "C": "Quem marca C compra no mês do aniversário para ganhar logo a 1ª parcela. Maio dá 9 parcelas (1, 13, …, 97), mas são as mais baratas, porque as parcelas crescem. Comprando em fevereiro, maio pega 4, 16, …, 100, todas maiores.",
     "D": "Junho dá só 8 parcelas de maio (12, 24, …, 96) e deixa de fora a 100ª, a mais cara.",
     "E": "Quem marca E sabe que a 100ª parcela cai 3 meses à frente do mês da compra, mas conta 3 meses para a frente de maio. O certo é voltar 3 meses: fevereiro. Comprando em agosto, maio recebe só 8 parcelas (10, 22, …, 94)."
    },
-   "armadilha": "Comprar no mês do aniversário parece vantagem, mas o melhor é que maio coincida com a última parcela, a mais cara.",
+   "armadilha": "Comprar no próprio mês do aniversário, maio, alternativa C, para ganhar já a 1ª parcela: maio pega 1, 13, …, 97, as mais baratas de cada ano. Comprando em fevereiro, maio pega 4, 16, …, 100, inclusive a mais cara.",
    "alerta": "",
    "essencial": {
     "pede": "O mês de compra que torna o total pago o menor possível.",
@@ -200,7 +200,7 @@
   ],
   "quadro": [
    {
-    "linha": "parcela 100 → 99 meses após a compra",
+    "linha": "parcela 100: 100 − 1 = 99 meses após a compra",
     "nota": "última e mais cara"
    },
    {
@@ -208,11 +208,11 @@
     "nota": "sobram 3 meses no ciclo"
    },
    {
-    "linha": "maio − 3 = fevereiro",
+    "linha": "maio − 3 meses = fevereiro",
     "nota": "mês da compra"
    },
    {
-    "linha": "maio: parcelas 4, 16, …, 100",
+    "linha": "pagas em maio: parcelas 4, 16, …, 100",
     "nota": "9 parcelas, as mais caras"
    }
   ],
@@ -226,7 +226,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P211472a7": {
   "n": "143",

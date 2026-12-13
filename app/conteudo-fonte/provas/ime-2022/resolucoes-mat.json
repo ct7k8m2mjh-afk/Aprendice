@@ -267,19 +267,19 @@
     {
      "faz": "Vá até 10 operações",
      "conta": "após 10: (5/9)¹⁰ × L² = 5¹⁰L²/9¹⁰",
-     "porque": "Cada operação é mais um fator 5/9.",
+     "porque": "Cada operação é mais um fator 5/9: ao final de 10 operações, (5/9)¹⁰ × L², alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 5¹⁰L²/9¹⁰",
    "checagem": "Conte peças: após 10 operações há 5¹⁰ quadradinhos, cada um de lado L/3¹⁰ e área L²/9¹⁰. Área total 5¹⁰ × L²/9¹⁰.",
    "erradas": {
-    "A": "A sai de contar 9 operações: (5/9)⁹ × L².",
-    "C": "C sai de contar 11 operações: (5/9)¹¹ × L².",
-    "D": "D é a área retirada, não a que sobra: L² − (5/9)¹⁰L² = (9¹⁰ − 5¹⁰)L²/9¹⁰.",
-    "E": "E não confere: como 5¹⁰ < 9¹⁰, a expressão é negativa, e área não pode ser negativa."
+    "A": "Usar o termo geral aₙ = a₁ × qⁿ⁻¹ com n = 10 e a₁ = L² dá (5/9)⁹ × L². Mas L² é a área antes de qualquer corte, e cada uma das 10 operações multiplica por 5/9: (5/9)¹⁰ × L².",
+    "C": "Partir da Figura B, (5/9) × L², e aplicar mais 10 operações dá (5/9)¹¹ × L². A Figura B já é o resultado da 1ª operação: ao final de 10 operações a área é (5/9)¹⁰ × L².",
+    "D": "(9¹⁰ − 5¹⁰)/9¹⁰ × L² é a área retirada, não a que sobra: L² − (5/9)¹⁰ × L².",
+    "E": "(5¹⁰ − 9¹⁰)/9¹⁰ × L² é negativo, porque 5¹⁰ < 9¹⁰; área não pode ser negativa."
    },
-   "armadilha": "A pergunta é a área que SOBRA; a área retirada (9¹⁰ − 5¹⁰)L²/9¹⁰ está ao lado para pegar quem lê rápido.",
+   "armadilha": "A pergunta é a área que sobra; a área retirada, (9¹⁰ − 5¹⁰)/9¹⁰ × L² (alternativa D), está ao lado para pegar quem lê rápido.",
    "alerta": "",
    "essencial": {
     "pede": "A área restante após 10 operações de corte.",
@@ -321,7 +321,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P73bdf6af": {
   "n": "12",
@@ -1071,14 +1074,14 @@
    "passos": [
     {
      "faz": "Ache a razão e o domínio",
-     "conta": "q = (16/(9x²))/(−4/(3x)) = −4/(3x) → |4/(3x)| < 1 → |x| > 4/3",
-     "porque": "Soma infinita só converge com |q| < 1; esse é o conjunto B.",
+     "conta": "q = (16/(9x²))/(−4/(3x)) = −4/(3x) | 4/(3|x|) < 1 → |x| > 4/3",
+     "porque": "A razão da PG (progressão geométrica) é um termo dividido pelo anterior. A soma infinita só dá um valor finito quando |q| < 1 (o módulo, valor sem sinal, menor que 1); isso define o conjunto B.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a PG infinita",
      "conta": "f(x) = (−4/(3x))/(1 + 4/(3x)) → f(x) = −4/(3x + 4)",
-     "porque": "Multiplique em cima e embaixo por 3x para tirar as frações internas.",
+     "porque": "Soma da PG infinita: S = a₁/(1 − q), com a₁ = −4/(3x) e q = −4/(3x), então 1 − q = 1 + 4/(3x). Multiplique em cima e embaixo por 3x para tirar as frações internas.",
      "tipo": "calcular"
     },
     {
@@ -1089,20 +1092,20 @@
     },
     {
      "faz": "Resolva",
-     "conta": "x = (−4 ± √64)/6 → x = 2/3 ou x = −2",
-     "porque": "Discriminante 16 + 48 = 64, raiz 8.",
+     "conta": "Δ = 4² − 4 × 3 × (−4) = 64 | x = (−4 ± 8)/6 → x = 2/3 ou x = −2",
+     "porque": "Fórmula de Bhaskara para ax² + bx + c = 0: Δ = b² − 4ac e x = (−b ± √Δ)/(2a), aqui com a = 3, b = 4 e c = −4; √64 = 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Descarte a raiz fora de B",
-     "conta": "|2/3| < 4/3 → sai | |−2| > 4/3 → fica",
-     "porque": "Em x = 2/3 a razão vale −2: a soma não existe ali, então 2/3 não é raiz de f(x) = −x.",
+     "conta": "q(2/3) = −4/2 = −2 | q(−2) = −4/(−6) = 2/3",
+     "porque": "Em x = 2/3 a razão vale −2, de módulo maior que 1: a soma infinita não existe, e 2/3 está fora do conjunto B. Em x = −2 a razão vale 2/3: −2 está no conjunto B.",
      "tipo": "eliminar"
     },
     {
      "faz": "Some as raízes válidas",
-     "conta": "soma = −2 → alternativa B",
-     "porque": "Só sobrou uma raiz em B, e a soma é ela mesma.",
+     "conta": "",
+     "porque": "Só a raiz −2 está no conjunto B; a soma das raízes válidas é ela mesma, −2: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1110,11 +1113,11 @@
    "checagem": "Substitua x = −2: a razão é −4/(−6) = 2/3, que tem módulo menor que 1; a soma é (2/3)/(1 − 2/3) = 2, e −x = 2. Fecha.",
    "erradas": {
     "A": "0 não confere: daria raízes simétricas, mas as raízes de 3x² + 4x − 4 = 0 são 2/3 e −2.",
-    "C": "−4/3 sai de somar as duas raízes da equação de 2º grau (−b/a = −4/3) sem tirar a que está fora de B.",
+    "C": "−4/3 sai de somar as duas raízes da equação de 2º grau (−b/a = −4/3) sem tirar a que está fora do conjunto B.",
     "D": "2/3 sai de ficar com a raiz errada: em x = 2/3 a razão é −2 e a soma infinita nem existe.",
     "E": "4/3 sai de trocar o sinal na soma das raízes: b/a = 4/3 em vez de −b/a = −4/3, e ainda sem descartar 2/3."
    },
-   "armadilha": "A raiz 2/3 da equação de 2º grau não pertence a B: lá a razão vale −2 e a soma infinita não existe.",
+   "armadilha": "Somar as duas raízes de 3x² + 4x − 4 = 0 pela fórmula −b/a dá −4/3, a alternativa C; a raiz 2/3 está fora do conjunto B (ali a razão vale −2), e só −2 conta.",
    "alerta": "",
    "essencial": {
     "pede": "A soma das raízes de f(x) = −x, sendo f a soma infinita da PG, apenas para x em que essa soma é finita.",
@@ -1131,23 +1134,27 @@
   "quadro": [
    {
     "linha": "q = −4/(3x)",
-    "nota": "razão: segundo termo ÷ primeiro"
+    "nota": "razão: termo dividido pelo anterior"
    },
    {
     "linha": "|x| > 4/3",
-    "nota": "condição |q| < 1"
+    "nota": "módulo da razão menor que 1"
    },
    {
     "linha": "f(x) = −4/(3x + 4)",
-    "nota": "soma a1/(1 − q)"
+    "nota": "soma a₁/(1 − q)"
    },
    {
     "linha": "3x² + 4x − 4 = 0",
     "nota": "igualar a −x"
    },
    {
-    "linha": "x = 2/3 (sai) ou x = −2",
-    "nota": "Bhaskara e domínio B"
+    "linha": "x = 2/3 ou x = −2",
+    "nota": "Bhaskara, Δ = 64"
+   },
+   {
+    "linha": "q(2/3) = −4/2 = −2",
+    "nota": "2/3 sai do conjunto B"
    }
   ],
   "visual": null,
@@ -1160,7 +1167,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdc929384": {
   "n": "15",

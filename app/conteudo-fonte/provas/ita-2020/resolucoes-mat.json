@@ -164,43 +164,43 @@
     {
      "faz": "Substitua os termos",
      "conta": "a² + a²k² = a²k⁴ → 1 + k² = k⁴",
-     "porque": "Divida tudo por a², que não é zero.",
+     "porque": "Na PG (progressão geométrica) de razão k, cada termo é o anterior vezes k: b = ak e c = ak². Substitua em a² + b² = c² e divida tudo por a², que não é zero.",
      "tipo": "calcular"
     },
     {
      "faz": "Troque k² por y",
-     "conta": "y² − y − 1 = 0 → y = (1 ± √5)/2",
-     "porque": "É uma equação de 2.º grau em y = k².",
+     "conta": "k⁴ − k² − 1 = 0 → y² − y − 1 = 0 | Δ = (−1)² − 4 × 1 × (−1) = 5 | y = (1 ± √5)/2",
+     "porque": "Passe tudo para um lado e troque k² por y (então k⁴ = y²): fica uma equação do 2º grau em y. Pela fórmula de Bhaskara, y = (1 ± √Δ)/(2 × 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Descarte a raiz negativa",
-     "conta": "(1 − √5)/2 < 0 → só k² = (1 + √5)/2",
-     "porque": "k² não pode ser negativo para k real.",
+     "conta": "(1 − √5)/2 ≈ −0,62 < 0 | k² = (1 + √5)/2",
+     "porque": "k² não pode ser negativo para k real (todo número real ao quadrado é zero ou positivo): fica só a raiz positiva.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ache os valores de k",
      "conta": "k = √((1 + √5)/2) ou k = −√((1 + √5)/2)",
-     "porque": "Dois valores opostos.",
+     "porque": "k² igual a um número positivo tem duas soluções reais, opostas: a raiz quadrada desse número e o seu oposto.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule P e S",
-     "conta": "S = 0 | P = −k² = −(1 + √5)/2",
-     "porque": "Opostos somam zero; o produto de k por −k é −k².",
+     "conta": "S = k + (−k) = 0 | P = k × (−k) = −k² = −(1 + √5)/2",
+     "porque": "Opostos somam zero, e o produto de k por −k é −k². É a alternativa D: P = −(1 + √5)/2 e S = 0.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — P = −(1 + √5)/2 e S = 0",
    "checagem": "Teste numérico: k² = (1 + √5)/2 ≈ 1,618 e k⁴ ≈ 2,618 = 1 + 1,618. Com a = 1: 1 + 1,618 = 2,618, fecha com a² + b² = c².",
    "erradas": {
-    "A": "A não confere: o produto de dois números opostos é −k², sempre negativo; não pode ser 1.",
-    "B": "B sai de resolver k² − k − 1 = 0 em k, esquecendo que a equação é em k²: soma 1 e produto −1.",
-    "C": "C não confere: como só k² aparece, os valores de k vêm aos pares opostos e a soma é 0, não −1.",
-    "E": "E não confere: o produto é −k², negativo; (1 + √5)²/4 é positivo."
+    "A": "P = 1 não confere: os valores de k são opostos, k e −k, e o produto deles é −k², sempre negativo; não pode ser 1.",
+    "B": "P = −1 e S = 1 saem de resolver k² − k − 1 = 0 como se fosse em k, esquecendo que a equação é k⁴ − k² − 1 = 0: nessa equação errada, a soma das raízes é 1 e o produto é −1.",
+    "C": "S = −1 não confere: como só k² aparece na equação, os valores de k vêm aos pares opostos e a soma é 0.",
+    "E": "P = (1 + √5)²/4 não confere: o produto de k por −k é −k², negativo, e (1 + √5)²/4 é positivo."
    },
-   "armadilha": "A equação é em k⁴ e k², não em k²  e k: resolva em y = k² e lembre que cada y positivo dá dois k.",
+   "armadilha": "Tratar 1 + k² = k⁴ como k² − k − 1 = 0, em k, dá soma 1 e produto −1, a alternativa B; a equação é k⁴ − k² − 1 = 0, e os valores de k vêm aos pares opostos, de soma 0.",
    "alerta": "",
    "essencial": {
     "pede": "Produto e soma dos valores possíveis da razão k.",
@@ -217,26 +217,30 @@
   "quadro": [
    {
     "linha": "a² + a²k² = a²k⁴",
-    "nota": "substitui b e c"
+    "nota": "substitui b = ak e c = ak²"
    },
    {
     "linha": "1 + k² = k⁴",
     "nota": "divide por a²"
    },
    {
-    "linha": "k⁴ − k² − 1 = 0",
-    "nota": "passa para um lado"
+    "linha": "y² − y − 1 = 0",
+    "nota": "y = k²"
+   },
+   {
+    "linha": "y = (1 ± √5)/2",
+    "nota": "Bhaskara, Δ = 5"
    },
    {
     "linha": "k² = (1 + √5)/2",
-    "nota": "raiz positiva em y = k²"
+    "nota": "só a raiz positiva"
    },
    {
-    "linha": "S = 0",
+    "linha": "S = k + (−k) = 0",
     "nota": "valores opostos"
    },
    {
-    "linha": "P = −(1 + √5)/2",
+    "linha": "P = k × (−k) = −k² = −(1 + √5)/2",
     "nota": "produto de k e −k"
    }
   ],
@@ -250,7 +254,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pca8b7334": {
   "n": "45",
