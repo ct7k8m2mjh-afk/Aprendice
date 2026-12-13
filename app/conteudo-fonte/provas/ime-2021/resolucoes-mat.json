@@ -1376,7 +1376,7 @@
    "antes": {
     "texto": "Cada PA é do 1º grau em n; o produto de duas delas é do 2º grau em n. Numa sequência de 2º grau, as diferenças entre termos vizinhos formam uma PA: a segunda diferença é constante. Com três termos você já tem essa segunda diferença e pode avançar até o sétimo.",
     "formulas": [
-     "(a + d·n)(b + e·n) = polinômio de 2º grau em n",
+     "(a + d × n)(b + e × n) = polinômio de 2º grau em n",
      "2º grau: diferenças sucessivas formam PA"
     ],
     "simbolos": [
@@ -1409,37 +1409,36 @@
     {
      "faz": "Calcule a segunda diferença",
      "conta": "549 − 787 = −238",
-     "porque": "Em sequência de 2º grau ela é constante, e as diferenças viram uma PA de razão −238.",
+     "porque": "Cada PA (soma sempre a mesma razão r) tem termo a + r(n − 1), do 1º grau em n; o produto de duas tem n², é do 2º grau. Numa sequência de 2º grau a segunda diferença é constante, então as diferenças formam uma PA de razão −238.",
      "tipo": "calcular"
     },
     {
      "faz": "Estenda as diferenças",
-     "conta": "549 → 311 → 73 → −165 → −403",
+     "conta": "549 − 238 = 311 | 311 − 238 = 73 | 73 − 238 = −165 | −165 − 238 = −403",
      "porque": "Cada diferença é a anterior menos 238.",
      "tipo": "calcular"
     },
     {
      "faz": "Some até o sétimo termo",
-     "conta": "4389 + 311 = 4700 → + 73 = 4773 → − 165 = 4608 → − 403 = 4205",
-     "porque": "São c4, c5, c6 e c7.",
+     "conta": "4389 + 311 = 4700 | 4700 + 73 = 4773 | 4773 − 165 = 4608 | 4608 − 403 = 4205",
+     "porque": "Cada termo é o anterior mais a diferença: são c4, c5, c6 e c7, o 4º ao 7º termos.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "c7 = 4205 → alternativa B",
-     "porque": "O pedido é o sétimo termo, não o sexto.",
+     "porque": "O pedido é o sétimo termo, 4205, a alternativa B; 4608 é o sexto.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 4205",
-   "checagem": "As PAs inteiras 43, 60, 77, ... (razão 17) e 71, 64, 57, ... (razão −7) dão 43·71 = 3053, 60·64 = 3840 e 77·57 = 4389. O sétimo par é 145 e 29, e 145·29 = 4205. Fecha.",
+   "checagem": "As PAs inteiras 43, 60, 77, ... (razão 17) e 71, 64, 57, ... (razão −7) dão 43 × 71 = 3053, 60 × 64 = 3840 e 77 × 57 = 4389. O sétimo par é 145 e 29, e 145 × 29 = 4205. Fecha.",
    "erradas": {
     "A": "3035 não confere: os termos de c4 a c8 são 4700, 4773, 4608, 4205 e 3564; 3035 não aparece nessa vizinhança.",
     "C": "4398 não confere: c6 = 4608 e c7 = 4205; 4398 não é termo da sequência.",
     "D": "4608 sai de parar um termo antes: é c6, o sexto termo.",
     "E": "5063 não confere: a sequência atinge o máximo em c5 = 4773 e depois cai, então nenhum termo a partir do quarto passa de 4773."
    },
-   "armadilha": "As diferenças não são constantes, como numa PA: o que é constante é a segunda diferença, −238.",
+   "armadilha": "Contar errado os termos ao estender e parar em 4608, que é o sexto termo, a alternativa D. O sétimo é 4608 − 403 = 4205.",
    "alerta": "",
    "essencial": {
     "pede": "O sétimo termo da sequência formada pelo produto de duas PAs de inteiros, dados os três primeiros: 3053, 3840 e 4389.",
@@ -1450,25 +1449,17 @@
   "caminhos": [
    {
     "nome": "achar as PAs",
-    "ideia": "Fatorando 3053 = 43·71 e testando, as PAs são 43 + 17(n − 1) e 71 − 7(n − 1); c7 = 145·29 = 4205."
+    "ideia": "Fatorando 3053 = 43 × 71 e testando, as PAs são 43 + 17(n − 1) e 71 − 7(n − 1), e c7 = 145 × 29 = 4205."
    }
   ],
   "quadro": [
-   {
-    "linha": "787 | 549",
-    "nota": "primeiras diferenças"
-   },
    {
     "linha": "549 − 787 = −238",
     "nota": "segunda diferença constante"
    },
    {
-    "linha": "311, 73, −165, −403",
-    "nota": "próximas diferenças"
-   },
-   {
-    "linha": "4700, 4773, 4608, 4205",
-    "nota": "c4 a c7"
+    "linha": "4608 − 403 = 4205",
+    "nota": "sétimo termo"
    }
   ],
   "visual": null,
@@ -1481,7 +1472,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb3b06ee8": {
   "n": "15",

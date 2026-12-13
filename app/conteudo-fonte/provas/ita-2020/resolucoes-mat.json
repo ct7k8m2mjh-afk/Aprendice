@@ -298,7 +298,7 @@
     {
      "faz": "Escreva o total usado até a idade n",
      "conta": "usado = 1 + 2 + … + n = n(n + 1)/2",
-     "porque": "Em cada aniversário a idade é o número de velas: 1, 2, 3, …, n. É a soma de uma PA de razão 1.",
+     "porque": "Em cada aniversário a idade é o número de velas: 1, 2, 3, …, n. É uma PA (progressão aritmética: cada termo é o anterior mais um valor fixo, aqui 1), e a soma de uma PA é (primeiro + último) × número de termos/2 = (1 + n) × n/2.",
      "tipo": "calcular"
     },
     {
@@ -309,14 +309,14 @@
     },
     {
      "faz": "Confira o limite: 23 e 24",
-     "conta": "n = 23: 276 = 276 | n = 24: 300 > 288",
-     "porque": "Aos 23 anos as velas usadas igualam as compradas: o estoque zera, mas ainda é suficiente. Aos 24 faltam 12.",
+     "conta": "usado = 23 × 24/2 = 276 | comprado = 12 × 23 = 276 | usado = 24 × 25/2 = 300 | comprado = 12 × 24 = 288",
+     "porque": "Aos 23 anos usado e comprado dão 276: o estoque zera, mas ainda basta. Aos 24, 300 passa de 288: faltam 12 velas.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue a idade à alternativa",
-     "conta": "primeiro ano com falta: 24 anos → C",
-     "porque": "O comando pede a idade no primeiro ano em que as velas não bastam, e isso acontece aos 24.",
+     "conta": "n = 24",
+     "porque": "O comando pede a idade no primeiro ano em que as velas não bastam: o primeiro inteiro maior que 23 é 24, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -328,7 +328,7 @@
     "D": "36 não confere: aos 24 anos já faltam velas (300 usadas contra 288 compradas), então 36 não é o primeiro ano de falta.",
     "E": "38 não confere: a falta começa aos 24 anos (300 > 288), muito antes dos 38."
    },
-   "armadilha": "Aos 23 anos as velas acabam exatamente, mas ainda bastam: o primeiro ano de falta é o seguinte.",
+   "armadilha": "Parar na igualdade e marcar a alternativa B (23 anos): aos 23 o estoque zera (276 usadas = 276 compradas), mas ainda basta; a primeira falta é aos 24.",
    "alerta": "",
    "essencial": {
     "pede": "A primeira idade em que as velas guardadas mais o pacote do ano não bastam.",
@@ -348,20 +348,16 @@
     "nota": "um pacote por aniversário"
    },
    {
-    "linha": "usado = n(n + 1)/2",
-    "nota": "soma 1 + 2 + … + n"
+    "linha": "usado = 1 + 2 + … + n = n(n + 1)/2",
+    "nota": "soma da PA 1, 2, …, n"
    },
    {
     "linha": "n(n + 1)/2 > 12n",
     "nota": "falta quando usado passa do comprado"
    },
    {
-    "linha": "n + 1 > 24 → n > 23",
+    "linha": "n > 23",
     "nota": "divide por n e multiplica por 2"
-   },
-   {
-    "linha": "n = 24 → 300 > 288",
-    "nota": "primeiro ano de falta"
    }
   ],
   "visual": null,
@@ -374,7 +370,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P28729564": {
   "n": "48",

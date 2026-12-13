@@ -632,19 +632,19 @@
     {
      "faz": "Julgue a afirmação I",
      "conta": "2^5 − 1 = 32 − 1 = 31",
-     "porque": "Cada uma das 5 lâmpadas tem 2 estados, e o caso todas apagadas não ilumina a sala. A I é correta.",
+     "porque": "Cada uma das 5 lâmpadas pode estar acesa ou apagada: 2 × 2 × 2 × 2 × 2 = 2^5 = 32 combinações. O caso todas apagadas não ilumina a sala e sai. A I é correta.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue a afirmação II",
-     "conta": "13 + 38 = 1 + 50 → a1 + a50 = 41 → S50 = (41 × 50)/2 = 1025",
-     "porque": "Numa PA, termos com a mesma soma de índices têm a mesma soma. A II é correta.",
+     "conta": "13 + 38 = 51 = 1 + 50 | a1 + a50 = a13 + a38 = 41 | S50 = (41 × 50)/2 = 1025",
+     "porque": "Numa PA (progressão aritmética: cada termo é o anterior mais a mesma razão r), an = a1 + (n − 1)r, então a13 + a38 = 2a1 + 49r = a1 + a50: índices com a mesma soma dão a mesma soma de termos. A soma dos n primeiros termos é S_n = (a1 + a_n) × n/2. A II é correta.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva III em x < −2",
      "conta": "−(2x + 4) − (3 − x) = −2 → −x − 7 = −2 → x = −5",
-     "porque": "Para x < −2 os dois módulos têm o conteúdo negativo e trocam de sinal; x = −5 está no intervalo e vale.",
+     "porque": "|u| (módulo de u) é u sem o sinal: |u| = u se u ≥ 0 e |u| = −u se u < 0. Cada módulo muda de forma onde zera: 2x + 4 = 0 em x = −2 e x − 3 = 0 em x = 3. Para x < −2 os dois conteúdos são negativos e trocam de sinal; x = −5 está no intervalo e vale.",
      "tipo": "calcular"
     },
     {
@@ -655,8 +655,8 @@
     },
     {
      "faz": "Some as soluções e conte as corretas",
-     "conta": "−5 + (−1) = −6 = 6 × (−1) → I, II e III corretas → 3 → alternativa D",
-     "porque": "−6 é divisível por 6, então a III também é correta; as três afirmações valem.",
+     "conta": "−5 + (−1) = −6 = 6 × (−1)",
+     "porque": "−6 é divisível por 6, então a III também é correta: as três afirmações valem, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -664,10 +664,10 @@
    "checagem": "Substitua as soluções de III: para x = −5, |−6| − |−8| = 6 − 8 = −2; para x = −1, |2| − |−4| = 2 − 4 = −2. As duas satisfazem a equação.",
    "erradas": {
     "A": "0 não confere: as três afirmações se verificam (31 modos, S50 = 1025 e soma das soluções −6).",
-    "B": "Quem marca B conta 2^5 = 32 modos, com a sala toda apagada (I falsa), e em III acha só x = −1 (III falsa). Iluminar exige ao menos uma acesa: 31. E x = −5 também resolve: soma −6.",
+    "B": "Sai de contar 2^5 = 32 modos, incluindo a sala toda apagada (I falsa), e achar em III só x = −1 (III falsa). Iluminar exige ao menos uma acesa: 31. E x = −5 também resolve: soma −6.",
     "C": "2 sai de achar só x = −1 em III, esquecendo o intervalo x < −2: a soma seria −1, não divisível por 6, e a III pareceria falsa."
    },
-   "armadilha": "Na equação modular, deixar de testar um dos intervalos e perder a solução x = −5.",
+   "armadilha": "Testar só o intervalo −2 ≤ x < 3 e perder a solução x = −5: a soma vira −1, a III parece falsa e cai em 2 corretas, alternativa C. Com x = −5, a soma é −6, divisível por 6.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas das três afirmações são corretas.",
@@ -683,27 +683,23 @@
   ],
   "quadro": [
    {
-    "linha": "I: 2^5 − 1 = 31",
+    "linha": "2^5 − 1 = 32 − 1 = 31",
     "nota": "cada lâmpada acesa ou apagada, menos todas apagadas"
    },
    {
-    "linha": "II: S50 = (41 × 50)/2 = 1025",
-    "nota": "a1 + a50 = a13 + a38 = 41"
+    "linha": "13 + 38 = 51 = 1 + 50 | a1 + a50 = a13 + a38 = 41 | S50 = (41 × 50)/2 = 1025",
+    "nota": "soma dos 50 primeiros termos da PA"
    },
    {
-    "linha": "x < −2: −x − 7 = −2 → x = −5",
-    "nota": "os dois módulos trocam de sinal"
+    "linha": "−(2x + 4) − (3 − x) = −2 → −x − 7 = −2 → x = −5",
+    "nota": "x < −2: os dois módulos trocam de sinal"
    },
    {
-    "linha": "−2 ≤ x < 3: 3x + 1 = −2 → x = −1",
-    "nota": "só o segundo troca de sinal"
+    "linha": "−2 ≤ x < 3: 3x + 1 = −2 → x = −1 | x ≥ 3: x + 7 = −2 → x = −9 (fora)",
+    "nota": "entre −2 e 3 só o segundo troca de sinal; x = −9 está fora"
    },
    {
-    "linha": "x ≥ 3: x + 7 = −2 → x = −9 (fora)",
-    "nota": "não está no intervalo"
-   },
-   {
-    "linha": "−5 + (−1) = −6",
+    "linha": "−5 + (−1) = −6 = 6 × (−1)",
     "nota": "divisível por 6: III correta"
    }
   ],
@@ -722,6 +718,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

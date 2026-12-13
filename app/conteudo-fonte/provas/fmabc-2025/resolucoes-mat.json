@@ -843,9 +843,9 @@
    "antes": {
     "texto": "Escreva tudo em função de r a partir do termo conhecido, 9 = a3: a2 = 9 − r e a4 = 9 + r. Na PG a2, a4, 24, o termo do meio ao quadrado é o produto dos vizinhos. Isso dá uma equação em r; a condição r = q + 1 escolhe a raiz certa. A PA tem só seis termos: o 24 não é dela.",
     "formulas": [
-     "PA: a_n = a_3 + (n − 3)·r",
-     "PG de três termos x, y, z: y² = x·z",
-     "soma da PA: S = (a1 + a6)·6/2"
+     "PA: a_n = a_3 + (n − 3) × r",
+     "PG de três termos x, y, z: y² = x × z",
+     "soma da PA: S = (a1 + a6) × 6/2"
     ],
     "simbolos": [
      [
@@ -863,31 +863,31 @@
     {
      "faz": "Escreva os termos em função de r",
      "conta": "a2 = 9 − r | a4 = 9 + r",
-     "porque": "Na PA, um passo para trás tira r e um passo para frente soma r.",
+     "porque": "PA (progressão aritmética): cada termo é o anterior mais a razão r. O 9 é o terceiro termo: a2, um passo antes, é 9 − r; a4, um passo depois, é 9 + r.",
      "tipo": "localizar"
     },
     {
      "faz": "Use a propriedade da PG",
-     "conta": "(9 + r)² = 24·(9 − r) → r² + 18r + 81 = 216 − 24r → r² + 42r − 135 = 0",
-     "porque": "Em a2, a4, 24, o termo do meio ao quadrado é o produto dos extremos.",
+     "conta": "(9 + r)² = 24 × (9 − r) → r² + 18r + 81 = 216 − 24r → r² + 42r − 135 = 0",
+     "porque": "PG (progressão geométrica): cada termo é o anterior vezes a razão q. Em a2, a4, 24, o termo do meio ao quadrado é o produto dos extremos. O 216 − 24r passa para a esquerda.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva e teste r = q + 1",
-     "conta": "r = 3 ou r = −45 | r = 3: 6, 12, 24 → q = 2 → q + 1 = 3 (serve) | r = −45: q = −2/3 → q + 1 = 1/3 ≠ −45",
-     "porque": "As duas raízes formam PG, mas só r = 3 cumpre a condição r = q + 1.",
+     "conta": "Δ = 42² − 4 × 1 × (−135) = 2304 | r = (−42 ± 48)/2 → r = 3 ou r = −45 | q = 12/6 = 2 | q = −36/54 = −2/3",
+     "porque": "Bhaskara com a = 1, b = 42 e c = −135: √2304 = 48. A razão da PG é q = a4/a2: com r = 3, a2 = 6 e a4 = 12, q = 2 e q + 1 = 3 (serve); com r = −45, a2 = 54 e a4 = −36, q = −2/3 e q + 1 = 1/3, diferente de −45. Fica r = 3.",
      "tipo": "eliminar"
     },
     {
      "faz": "Monte a PA e some",
-     "conta": "3, 6, 9, 12, 15, 18 → S = (3 + 18)·6/2 = 63",
-     "porque": "Com r = 3, a1 = 9 − 2·3 = 3 e a6 = 9 + 3·3 = 18.",
+     "conta": "a1 = 9 − 2 × 3 = 3 | a6 = 9 + 3 × 3 = 18 | S = (3 + 18) × 6/2 = 63",
+     "porque": "a1 fica dois passos antes do 9 e a6 três passos depois. Soma da PA: S = (a1 + a6) × 6/2, com os seis termos 3, 6, 9, 12, 15, 18; o 24 fica de fora.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "S = 63 → alternativa C",
-     "porque": "A pergunta é a soma dos termos da PA, os seis primeiros; o 24 fica de fora.",
+     "conta": "",
+     "porque": "A soma dos seis termos da PA é 63: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -899,7 +899,7 @@
     "D": "75 não confere: a soma da PA é 54 + 3r, e 75 exigiria r = 7, com a2 = 2 e a4 = 16; 16/2 = 8 e 24/16 = 3/2 não formam PG.",
     "E": "87 sai de incluir o 24 na soma: 63 + 24 = 87. O 24 é da PG, não é termo da PA."
    },
-   "armadilha": "A PA tem só seis termos (a1 a a6): o 24 entra só na PG, e a condição r = q + 1 é o que descarta a raiz r = −45.",
+   "armadilha": "Somar o 24 como se fosse da PA: 63 + 24 = 87, alternativa E. A PA tem só seis termos (a1 a a6); o 24 entra só na PG.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos seis termos da PA.",
@@ -910,28 +910,36 @@
   "caminhos": [
    {
     "nome": "testar a condição primeiro",
-    "ideia": "Com r = q + 1 e a4 = a2·q: 9 + r = (9 − r)(r − 1) dá r = 3 ou 6; só r = 3 faz 12·2 = 24."
+    "ideia": "Com r = q + 1 e a4 = a2 × q: 9 + r = (9 − r)(r − 1) dá r = 3 ou 6; só r = 3 faz 12 × 2 = 24."
    }
   ],
   "quadro": [
    {
-    "linha": "a2 = 9 − r ; a4 = 9 + r",
-    "nota": "termos em função de r"
+    "linha": "a2 = 9 − r",
+    "nota": "um passo antes do 9"
    },
    {
-    "linha": "(9 + r)² = 24·(9 − r)",
-    "nota": "PG: meio² = extremos"
+    "linha": "a4 = 9 + r",
+    "nota": "um passo depois do 9"
    },
    {
-    "linha": "r² + 42r − 135 = 0 → r = 3 ou r = −45",
+    "linha": "(9 + r)² = 24 × (9 − r)",
+    "nota": "PG: meio² = produto dos extremos"
+   },
+   {
+    "linha": "r² + 42r − 135 = 0",
     "nota": "o 216 − 24r passa para a esquerda"
    },
    {
-    "linha": "r = 3 → q = 12/6 = 2 → r = q + 1 vale",
-    "nota": "condição dada"
+    "linha": "r = 3 ou r = −45",
+    "nota": "Bhaskara"
    },
    {
-    "linha": "S = (3 + 18)·6/2 = 63",
+    "linha": "q = 12/6 = 2",
+    "nota": "r = 3: q + 1 = 3, serve"
+   },
+   {
+    "linha": "S = (3 + 18) × 6/2 = 63",
     "nota": "soma da PA"
    }
   ],
@@ -945,7 +953,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pea300408": {
   "n": "79",

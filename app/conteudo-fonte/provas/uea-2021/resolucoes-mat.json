@@ -249,8 +249,8 @@
    "passos": [
     {
      "faz": "Substitua na soma",
-     "conta": "(24 + 48) × n/2 = 180 → 36 × n = 180",
-     "porque": "Menor mais maior, vezes metade do número de termos.",
+     "conta": "(24 + 48) × n/2 = 180 → 72 × n/2 = 180 → 36 × n = 180",
+     "porque": "Os valores pagos formam uma PA (progressão aritmética: cada termo é o anterior mais o mesmo valor). Soma da PA: (menor + maior) × número de termos/2, porque os valores se juntam em pares de mesma soma, 24 + 48 = 72. Aqui n é o número de amigos.",
      "tipo": "calcular"
     },
     {
@@ -261,8 +261,8 @@
     },
     {
      "faz": "Conclua",
-     "conta": "5 amigos → alternativa C",
-     "porque": "É o número de amigos.",
+     "conta": "",
+     "porque": "O grupo tinha 5 amigos, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -270,11 +270,11 @@
    "checagem": "A PA é 24, 30, 36, 42, 48 (razão 6): soma 180.",
    "erradas": {
     "A": "7 não confere: 7 amigos pagando em média 36 dariam 252, e não 180.",
-    "B": "Quem marca B conta só os amigos do meio: tira os extremos (180 − 24 − 48 = 108) e divide pela média 36, achando 3. Faltou somar os dois que pagaram 24 e 48.",
-    "D": "Quem marca D monta a PA 24, 30, 36, 42, 48 e conta os saltos de 6: (48 − 24)/6 = 4. Isso conta os saltos; os termos são um a mais, 5.",
-    "E": "Quem marca E acha a PA 24, 30, 36, 42, 48 e responde a razão, 6, em vez do número de termos, que é 5."
+    "B": "3 sai de contar só os amigos do meio: tirando os extremos, 180 − 24 − 48 = 108, e dividindo pela média 36, 108/36 = 3. Faltou somar os dois que pagaram 24 e 48: são 5 amigos.",
+    "D": "4 sai de montar a PA 24, 30, 36, 42, 48 e contar os saltos de 6: (48 − 24)/6 = 4. Isso conta os saltos; os valores pagos são um a mais, 5.",
+    "E": "6 é a razão da PA 24, 30, 36, 42, 48, e não o número de termos, que é 5."
    },
-   "armadilha": "Procurar a razão antes do número de termos: a fórmula da soma só precisa dos extremos.",
+   "armadilha": "Contar os saltos de 6 entre 24 e 48: (48 − 24)/6 = 4, alternativa D. Os valores pagos são um a mais que os saltos: 24, 30, 36, 42, 48, 5 amigos.",
    "alerta": "",
    "essencial": {
     "pede": "O número de amigos do grupo.",
@@ -290,19 +290,11 @@
   ],
   "quadro": [
    {
-    "linha": "(24 + 48) · n/2 = 180",
+    "linha": "(24 + 48) × n/2 = 180 → 72 × n/2 = 180 → 36 × n = 180",
     "nota": "soma da PA"
    },
    {
-    "linha": "36 · n = 180",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "n = 180/36",
-    "nota": "divide por 36"
-   },
-   {
-    "linha": "n = 5",
+    "linha": "n = 180/36 = 5",
     "nota": "número de amigos"
    }
   ],
@@ -316,7 +308,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P423d0b11": {
   "n": "58",
@@ -345,13 +340,13 @@
    "passos": [
     {
      "faz": "Escreva os termos",
-     "conta": "a, 4a, 16a",
-     "porque": "Cada frasco tem 4 vezes o anterior.",
+     "conta": "a | 4 × a = 4a | 4 × 4a = 16a",
+     "porque": "Numa PG (progressão geométrica), cada termo é o anterior vezes o mesmo número, a razão, aqui 4. Chamando de a a menor quantidade, a do 1º frasco, o 2º tem 4 × a e o 3º tem 4 vezes o 2º.",
      "tipo": "localizar"
     },
     {
      "faz": "Some",
-     "conta": "a + 4a + 16a = 21a = 315",
+     "conta": "a + 4a + 16a = 315 → 21a = 315",
      "porque": "As três quantidades somam 315 mL.",
      "tipo": "calcular"
     },
@@ -363,8 +358,8 @@
     },
     {
      "faz": "Conclua",
-     "conta": "15 mL → alternativa D",
-     "porque": "É a menor quantidade.",
+     "conta": "",
+     "porque": "A menor quantidade é a, a do primeiro frasco: 15 mL, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -376,7 +371,7 @@
     "C": "30 mL não confere: os frascos somariam 21 × 30 = 630 mL.",
     "E": "10 mL não confere: os frascos somariam 21 × 10 = 210 mL."
    },
-   "armadilha": "Somar 4 a cada termo, como em uma PA: em PG, multiplica-se por 4.",
+   "armadilha": "Escrever o 3º frasco como 4a + 4a = 8a, somando 4a em vez de multiplicar por 4: a + 4a + 8a = 13a = 315 dá a = 315/13, pouco mais de 24, e leva a marcar a mais próxima, 25 mL (alternativa A). Em PG o 3º frasco é 4 × 4a = 16a, e a = 15 mL.",
    "alerta": "",
    "essencial": {
     "pede": "A menor quantidade de produto em um frasco.",
@@ -392,19 +387,11 @@
   ],
   "quadro": [
    {
-    "linha": "a + 4a + 16a = 315",
+    "linha": "a + 4a + 16a = 315 → 21a = 315",
     "nota": "soma dos frascos"
    },
    {
-    "linha": "21a = 315",
-    "nota": "junta os termos"
-   },
-   {
-    "linha": "a = 315/21",
-    "nota": "divide por 21"
-   },
-   {
-    "linha": "a = 15",
+    "linha": "a = 315/21 = 15",
     "nota": "menor quantidade"
    }
   ],
@@ -418,7 +405,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcde8c63e": {
   "n": "53",

@@ -1193,7 +1193,7 @@
     {
      "faz": "Iguale as somas",
      "conta": "1 + (1 + r) + (1 + 2r) + (1 + 3r) = 1 + q + q² + q³ → 4 + 6r = 1 + q + q² + q³",
-     "porque": "As duas sequências têm a mesma soma dos quatro termos.",
+     "porque": "Na PA soma-se r a cada termo: 1, 1 + r, 1 + 2r, 1 + 3r; na PG multiplica-se por q: 1, q, q², q³. As duas têm a mesma soma dos quatro termos.",
      "tipo": "calcular"
     },
     {
@@ -1204,20 +1204,20 @@
     },
     {
      "faz": "Ache a raiz que serve",
-     "conta": "q = 3: 27 + 9 − 33 − 3 = 0 → (q − 3)(q² + 4q + 1) = 0",
-     "porque": "As outras raízes, −2 ± √3, são negativas: a PG não seria crescente.",
+     "conta": "3³ + 3² − 11 × 3 − 3 = 27 + 9 − 33 − 3 = 0 | (q − 3)(q² + 4q + 1) = 0 | q² + 4q + 1 = 0 → q = −2 ± √3",
+     "porque": "Teste os divisores do termo independente, 3: q = 3 zera o polinômio, e dividindo por (q − 3) sobra q² + 4q + 1. As raízes dele, −2 ± √3 (pela fórmula de Bhaskara), são negativas: a PG não seria crescente. Fica q = 3.",
      "tipo": "eliminar"
     },
     {
      "faz": "Calcule r e a expressão",
-     "conta": "q = 3 | r = 6 → ((3 + 2)·√(6 + 3 + 7))/(6 + 4) = (5·4)/10 = 2",
-     "porque": "√16 = 4; o resto é aritmética.",
+     "conta": "r = 2 × 3 = 6 | ((q + 2) × √(r + q + 7))/(r + 4) → ((3 + 2) × √(6 + 3 + 7))/(6 + 4) → (5 × 4)/10 → 2",
+     "porque": "r é o dobro de q. A expressão pedida, que está no print, recebe q = 3 e r = 6; √16 = 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "valor = 2 → alternativa B",
-     "porque": "É o valor da B.",
+     "conta": "",
+     "porque": "A expressão vale 2: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1225,11 +1225,11 @@
    "checagem": "Confira as sequências: PA 1, 7, 13, 19 (razão 6) e PG 1, 3, 9, 27 (razão 3) somam 40 as duas, e 6 é o dobro de 3. Fecha.",
    "erradas": {
     "A": "1 não confere: com r = 2q a expressão vale √(3q + 7)/2, e dar 1 exigiria q = −1, que não é raiz de q³ + q² − 11q − 3 = 0.",
-    "C": "3 não confere: exigiria √(3q + 7) = 6, ou seja, q = 29/3, que não satisfaz a equação das somas.",
+    "C": "3 é o valor de q, a razão da PG, e não o da expressão pedida: com q = 3 e r = 6, ((3 + 2) × √16)/(6 + 4) = 2.",
     "D": "4 não confere: exigiria √(3q + 7) = 8, q = 19; com ela, a PG somaria 1 + 19 + 361 + 6859, muito mais que a PA.",
     "E": "5 não confere: exigiria √(3q + 7) = 10, q = 31, que não satisfaz q³ + q² − 11q − 3 = 0."
    },
-   "armadilha": "A equação é de 3º grau: ache a raiz por teste e descarte as negativas, porque as duas sequências são crescentes.",
+   "armadilha": "Parar em q = 3 e marcar 3, alternativa C: q é só a razão da PG; o pedido é ((q + 2) × √(r + q + 7))/(r + 4), que dá 2.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de ((q + 2)·√(r + q + 7))/(r + 4), sabendo que a PA e a PG de quatro termos começando em 1 têm a mesma soma e r = 2q.",
@@ -1245,19 +1245,19 @@
   ],
   "quadro": [
    {
-    "linha": "4 + 6r = 1 + q + q² + q³",
+    "linha": "1 + (1 + r) + (1 + 2r) + (1 + 3r) = 1 + q + q² + q³ → 4 + 6r = 1 + q + q² + q³",
     "nota": "somas iguais"
    },
    {
-    "linha": "q³ + q² − 11q − 3 = 0",
+    "linha": "4 + 12q = 1 + q + q² + q³ → q³ + q² − 11q − 3 = 0",
     "nota": "trocar r por 2q"
    },
    {
-    "linha": "(q − 3)(q² + 4q + 1) = 0 → q = 3",
-    "nota": "raiz que deixa a PG crescente"
+    "linha": "3³ + 3² − 11 × 3 − 3 = 27 + 9 − 33 − 3 = 0 | (q − 3)(q² + 4q + 1) = 0 | q² + 4q + 1 = 0 → q = −2 ± √3",
+    "nota": "as raízes −2 ± √3 são negativas; fica q = 3"
    },
    {
-    "linha": "((3 + 2)·√16)/(6 + 4) = 20/10 = 2",
+    "linha": "r = 2 × 3 = 6 | ((q + 2) × √(r + q + 7))/(r + 4) → ((3 + 2) × √(6 + 3 + 7))/(6 + 4) → (5 × 4)/10 → 2",
     "nota": "substituir q = 3 e r = 6"
    }
   ],
@@ -1271,7 +1271,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5595eaf8": {
   "n": "11",

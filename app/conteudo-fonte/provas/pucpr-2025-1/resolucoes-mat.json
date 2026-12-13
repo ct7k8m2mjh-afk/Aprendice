@@ -805,42 +805,42 @@
    "passos": [
     {
      "faz": "Ache a última leva completa",
-     "conta": "n(n + 1)/2 ≤ 1000 → 44 · 45/2 = 990 | 45 · 46/2 = 1035",
-     "porque": "Até a leva 44 usam-se 990 cartas; a leva 45 pediria 1035, mais do que há.",
+     "conta": "1 + 2 + … + 44 = 44 × 45/2 = 990 | 1 + 2 + … + 45 = 45 × 46/2 = 1035",
+     "porque": "Até a leva n usam-se 1 + 2 + … + n = n × (n + 1)/2 cartas (soma dos inteiros de 1 a n). Até a leva 44 são 990 cartas; a leva 45 pediria 1035, mais do que as 1000 do baralho.",
      "tipo": "calcular"
     },
     {
      "faz": "Coloque a sobra na coluna da vez",
-     "conta": "1000 − 990 = 10 cartas → leva 45 → 3.ª coluna",
-     "porque": "A leva 45 é múltipla de 3, então cabe à 3.ª coluna; ela recebe só as 10 que restam.",
+     "conta": "1000 − 990 = 10",
+     "porque": "Sobram 10 cartas para a leva 45. As colunas se revezam de 3 em 3: as levas 3, 6, 9, … (múltiplas de 3) vão para a 3.ª coluna, e 45 é múltiplo de 3. A 3.ª coluna recebe só essas 10 cartas.",
      "tipo": "calcular"
     },
     {
      "faz": "Some cada coluna como uma PA",
-     "conta": "1.ª: 1 + 4 + ... + 43 = 15 · 44/2 = 330 | 2.ª: 2 + 5 + ... + 44 = 15 · 46/2 = 345 | 3.ª: 3 + 6 + ... + 42 + 10 = 14 · 45/2 + 10 = 325",
-     "porque": "Cada coluna recebe levas de 3 em 3. A 1.ª e a 2.ª têm 15 levas; a 3.ª tem 14 levas completas mais a sobra.",
+     "conta": "1.ª: 1 + 4 + … + 43 = 15 × (1 + 43)/2 = 330 | 2.ª: 2 + 5 + … + 44 = 15 × (2 + 44)/2 = 345 | 3.ª: 3 + 6 + … + 42 + 10 = 14 × (3 + 42)/2 + 10 = 325",
+     "porque": "Cada coluna recebe levas de 3 em 3: uma PA (progressão aritmética) de razão 3. Soma da PA = número de termos × (primeiro + último)/2. A 1.ª e a 2.ª colunas têm 15 levas cada (1 a 43 e 2 a 44); a 3.ª tem 14 levas completas (3 a 42) mais as 10 cartas da sobra.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a diferença entre a maior e a menor",
-     "conta": "345 − 325 = 20",
+     "conta": "|345 − 325| = 20",
      "porque": "A 2.ª coluna é a que mais recebeu e a 3.ª, a que menos recebeu.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "|345 − 325| = 20 → alternativa C",
-     "porque": "A pergunta é a diferença em módulo, não um total.",
+     "conta": "",
+     "porque": "A diferença entre a coluna que mais recebeu (2.ª, 345) e a que menos recebeu (3.ª, 325) é 20: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 20",
    "checagem": "Some as três colunas: 330 + 345 + 325 = 1000, exatamente as cartas do baralho.",
    "erradas": {
-    "A": "A não confere: 10 é a sobra da última leva, não a diferença entre colunas; a diferença é 345 − 325 = 20.",
-    "B": "B sai de comparar a 2.ª com a 1.ª coluna: 345 − 330 = 15. A que menos recebeu é a 3.ª, com 325.",
-    "D": "D sai de esquecer a sobra de 10 cartas: a 3.ª coluna ficaria com 315 e 345 − 315 = 30.",
-    "E": "E não confere: as colunas têm 330, 345 e 325 cartas; a maior diferença entre duas delas é 20."
+    "A": "10 é a sobra da última leva (1000 − 990), que vai para a 3.ª coluna, e não a diferença entre colunas: a diferença é 345 − 325 = 20.",
+    "B": "15 sai de comparar a 2.ª com a 1.ª coluna: 345 − 330 = 15. A que menos recebeu é a 3.ª, com 325, e 345 − 325 = 20.",
+    "D": "30 sai de esquecer a sobra de 10 cartas: a 3.ª coluna ficaria com 315 e 345 − 315 = 30. Com a sobra ela tem 325, e a diferença é 20.",
+    "E": "As colunas ficam com 330, 345 e 325 cartas; a maior menos a menor dá 345 − 325 = 20, não 50."
    },
    "armadilha": "Esquecer as 10 cartas que sobram na leva incompleta: sem elas a 3.ª coluna fica com 315 e a diferença sai 30.",
    "alerta": "",
@@ -853,12 +853,12 @@
   "caminhos": [
    {
     "nome": "por rodadas",
-    "ideia": "cada rodada de 3 levas dá à 2.ª coluna uma carta a mais que à 1.ª; após 14 rodadas e as levas 43 e 44, a 2.ª tem 345; a 3.ª fica com 315 + 10"
+    "ideia": "Em cada rodada de 3 levas (k, k + 1, k + 2) a 2.ª coluna recebe 1 carta a mais que a 1.ª. Depois de 14 rodadas (levas 1 a 42) e das levas 43 (1.ª) e 44 (2.ª), a 1.ª tem 330 e a 2.ª 345; a 3.ª fica com 315 + 10 = 325."
    }
   ],
   "quadro": [
    {
-    "linha": "44 · 45/2 = 990",
+    "linha": "44 × 45/2 = 990",
     "nota": "levas completas"
    },
    {
@@ -866,20 +866,20 @@
     "nota": "sobra na leva 45, 3.ª coluna"
    },
    {
-    "linha": "1.ª: 15 · 44/2 = 330",
-    "nota": "levas 1, 4, ..., 43"
+    "linha": "15 × (1 + 43)/2 = 330",
+    "nota": "1.ª coluna"
    },
    {
-    "linha": "2.ª: 15 · 46/2 = 345",
-    "nota": "levas 2, 5, ..., 44"
+    "linha": "15 × (2 + 44)/2 = 345",
+    "nota": "2.ª coluna"
    },
    {
-    "linha": "3.ª: 14 · 45/2 + 10 = 325",
-    "nota": "levas 3, ..., 42 e a sobra"
+    "linha": "14 × (3 + 42)/2 + 10 = 325",
+    "nota": "3.ª coluna, com a sobra"
    },
    {
-    "linha": "345 − 325 = 20",
-    "nota": "alternativa C"
+    "linha": "|345 − 325| = 20",
+    "nota": "maior menos menor"
    }
   ],
   "visual": null,
@@ -892,6 +892,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

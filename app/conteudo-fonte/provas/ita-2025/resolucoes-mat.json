@@ -738,31 +738,31 @@
     {
      "faz": "Ache a relação entre an e bn",
      "conta": "an = Sn − Sn−1 = (bn+1 − b1) − (bn − b1) → an = bn+1 − bn",
-     "porque": "O b1 cancela; para n = 1, a1 = S1 = b2 − b1, a mesma fórmula.",
+     "porque": "Sn = a1 + a2 + ... + an é a soma dos n primeiros termos (o Σ do enunciado), e vale bn+1 − b1. Tirando dela a soma até n − 1, Sn−1 = bn − b1, sobra só o último termo, an. O b1 cancela; para n = 1, a1 = S1 = b2 − b1, a mesma fórmula.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste I",
-     "conta": "bn = b1·q^(n−1) → an = b1·q^(n−1)·(q − 1) → razão q",
-     "porque": "Cada an é o anterior vezes q: (an) é PG. I correta.",
+     "conta": "an = b1 × q^n − b1 × q^(n−1) → an = b1 × q^(n−1) × (q − 1)",
+     "porque": "Se (bn) é PG (progressão geométrica: cada termo é o anterior vezes a mesma razão q), bn = b1 × q^(n−1) e bn+1 = b1 × q^n. Então cada an é o anterior vezes q: (an) é PG. I correta.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste II com contraexemplo",
-     "conta": "an = 1, 1, 1, ... e b1 = 1 → bn = 1, 2, 3, ...",
-     "porque": "(an) é PG de razão 1, mas 2/1 ≠ 3/2: (bn) não é PG. II falsa.",
+     "conta": "an = 1 | b1 = 1 | bn+1 = 1 + Sn = 1 + n | bn = 1, 2, 3, ...",
+     "porque": "Com an = 1 para todo n (PG de razão 1) e b1 = 1, a soma é Sn = n e bn+1 = b1 + Sn = 1 + n. Mas 2/1 ≠ 3/2: (bn) não é PG. II falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste III com contraexemplo",
-     "conta": "an = 1, 2, 3, ... → Sn = 1, 3, 6, 10 → diferenças 2, 3, 4",
-     "porque": "As diferenças mudam: (Sn) não é PA. III falsa.",
+     "conta": "Sn = 1, 3, 6, 10 | 3 − 1 = 2 | 6 − 3 = 3 | 10 − 6 = 4",
+     "porque": "an = 1, 2, 3, ... é PA (progressão aritmética: cada termo é o anterior mais o mesmo valor, aqui 1). Somando, Sn = 1, 1 + 2, 1 + 2 + 3, ...; as diferenças mudam, então (Sn) não é PA. III falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Junte os resultados",
-     "conta": "I V | II F | III F → alternativa D",
-     "porque": "Só a afirmação I vale sempre.",
+     "conta": "",
+     "porque": "Só a afirmação I vale sempre (I verdadeira, II e III falsas): alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -772,9 +772,9 @@
     "A": "I e II não confere: II cai com an = 1 para todo n e b1 = 1, que dá bn = 1, 2, 3, ..., que não é PG.",
     "B": "II e III não confere: as duas caem por contraexemplo (bn = 1, 2, 3, ... e Sn = 1, 3, 6, 10), e ainda deixa de fora I, que é verdadeira.",
     "C": "I e III não confere: com an = 1, 2, 3, ... as somas 1, 3, 6, 10 têm diferenças 2, 3, 4, então (Sn) não é PA.",
-    "E": "nenhuma não confere: I é verdadeira, porque an = b1·q^(n−1)·(q − 1) é PG de razão q."
+    "E": "I é verdadeira: se (bn) é PG de razão q, an = b1 × q^(n−1) × (q − 1) também é PG de razão q; logo há ao menos uma afirmação correta."
    },
-   "armadilha": "Afirmação do tipo \"se..., então...\" precisa valer sempre: um único contraexemplo derruba II e III.",
+   "armadilha": "Testar II só com uma PG que funciona, como an = 2^(n−1) com b1 = 1 (dá bn = 2^(n−1)), e achá-la verdadeira leva à alternativa A; com an = 1, 1, 1, ... e b1 = 1, bn = 1, 2, 3, ... não é PG.",
    "alerta": "Se (bn) for constante (razão 1), (an) é a sequência nula. O gabarito oficial considera I correta; a sequência nula satisfaz an+1 = q·an.",
    "essencial": {
     "pede": "Quais das três afirmações sobre (an), (bn) e (Sn) são sempre verdadeiras, sabendo que Sn = bn+1 − b1.",
@@ -790,19 +790,19 @@
   ],
   "quadro": [
    {
-    "linha": "an = (bn+1 − b1) − (bn − b1) = bn+1 − bn",
+    "linha": "an = Sn − Sn−1 = (bn+1 − b1) − (bn − b1) → an = bn+1 − bn",
     "nota": "subtrair somas vizinhas"
    },
    {
-    "linha": "an = b1·q^(n−1)·(q − 1)",
+    "linha": "an = b1 × q^n − b1 × q^(n−1) → an = b1 × q^(n−1) × (q − 1)",
     "nota": "I: (an) é PG de razão q"
    },
    {
-    "linha": "an = 1 e b1 = 1 → bn = 1, 2, 3",
+    "linha": "an = 1 | b1 = 1 | bn+1 = 1 + Sn = 1 + n | bn = 1, 2, 3, ...",
     "nota": "II: contraexemplo"
    },
    {
-    "linha": "Sn = 1, 3, 6, 10",
+    "linha": "Sn = 1, 3, 6, 10 | 3 − 1 = 2 | 6 − 3 = 3 | 10 − 6 = 4",
     "nota": "III: diferenças 2, 3, 4, não é PA"
    }
   ],
@@ -816,7 +816,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf2f01bff": {
   "n": "8",

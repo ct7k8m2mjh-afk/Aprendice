@@ -482,26 +482,26 @@
    "passos": [
     {
      "faz": "Escreva a soma dos n primeiros dias",
-     "conta": "Sₙ = ((10 + 10n) × n)/2 → Sₙ = 5n(n + 1)",
-     "porque": "A soma de uma PA é a média do primeiro e do último termo vezes o número de termos. Tirando o 10 e dividindo por 2, sobra 5n(n + 1).",
+     "conta": "Sₙ = (10 + 10n) × n/2 → Sₙ = 10 × (1 + n) × n/2 → Sₙ = 5n(n + 1)",
+     "porque": "As vacinas por dia, 10, 20, 30, …, formam uma PA (progressão aritmética: cada termo é o anterior mais 10); no dia n são 10 × n = 10n. A soma de uma PA é (primeiro + último) × número de termos/2; Sₙ é o total dos n primeiros dias. Tirando o 10 em evidência, 10/2 = 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale à população",
      "conta": "5n(n + 1) ≥ 50000 → n(n + 1) ≥ 10000",
-     "porque": "A cidade fica imunizada quando o total aplicado alcança 50 000. O 5 que multiplica passa dividindo: 50 000 ÷ 5 = 10 000.",
+     "porque": "A cidade fica imunizada quando o total aplicado alcança 50 000. O 5 que multiplica passa dividindo: 50 000/5 = 10 000.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste o n perto de 100",
      "conta": "n = 99: 99 × 100 = 9900 < 10000 | n = 100: 100 × 101 = 10100 ≥ 10000",
-     "porque": "n(n + 1) é quase n²; n² = 10 000 dá n = 100. Em 99 dias ainda faltam doses; em 100 dias já passa.",
+     "porque": "n(n + 1) é quase n², e n² = 10 000 dá n = 100, porque 100 × 100 = 10 000. Em 99 dias ainda faltam doses; em 100 dias já passa.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "n = 100 dias → alternativa B",
-     "porque": "O enunciado pede o mínimo de dias: o primeiro n em que o acumulado chega a 50 000.",
+     "conta": "n = 100",
+     "porque": "O enunciado pede o mínimo de dias: o primeiro n em que o acumulado chega a 50 000, 100 dias, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -512,7 +512,7 @@
     "C": "150 dias não confere: em 100 dias já se aplicam 50 500 doses, mais que os 50 000 habitantes; 150 não é o mínimo.",
     "D": "160 dias não confere: o acumulado passa de 50 000 já no 100º dia (50 500 doses), então 160 não é o mínimo."
    },
-   "armadilha": "O que conta é a soma acumulada dos dias, não a quantidade aplicada num dia só.",
+   "armadilha": "Conferir só se o número de dias basta, e não se é o mínimo, e marcar a alternativa C: 150 dias dão 5 × 150 × 151 = 113 250 doses, mas 100 dias já dão 50 500 (e 99 dias, 49 500, não bastam).",
    "alerta": "",
    "essencial": {
     "pede": "O menor número de dias para o total de vacinas chegar a 50 000.",
@@ -528,24 +528,20 @@
   ],
   "quadro": [
    {
-    "linha": "Sₙ = ((10 + 10n) × n)/2",
+    "linha": "Sₙ = (10 + 10n) × n/2",
     "nota": "soma da PA"
    },
    {
     "linha": "Sₙ = 5n(n + 1)",
-    "nota": "simplifica"
+    "nota": "10/2 = 5"
    },
    {
-    "linha": "5n(n + 1) ≥ 50000 → n(n + 1) ≥ 10000",
+    "linha": "n(n + 1) ≥ 10000",
     "nota": "o 5 passa dividindo"
    },
    {
-    "linha": "100 × 101 = 10100 ≥ 10000",
-    "nota": "99 × 100 = 9900 não basta"
-   },
-   {
-    "linha": "n = 100",
-    "nota": "mínimo de dias"
+    "linha": "n = 100: 100 × 101 = 10100 ≥ 10000",
+    "nota": "99 dias não bastam"
    }
   ],
   "visual": null,
@@ -558,7 +554,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P55f4ad60": {
   "n": "38",

@@ -477,39 +477,39 @@
    "pista": "Teste a fórmula da soma nos primeiros setores (1, 1 + 3, 1 + 3 + 6) e depois procure onde ela passa de 1000.",
    "passos": [
     {
-     "faz": "Confira a fórmula",
-     "conta": "n = 3: 3 × 4 × 5/6 = 10 = 1 + 3 + 6",
-     "porque": "A fórmula reproduz os primeiros totais.",
-     "tipo": "comparar"
+     "faz": "Escreva o total de flores",
+     "conta": "Sₙ = n × (n + 1) × (n + 2)/6 | S₃ = 3 × 4 × 5/6 = 10",
+     "porque": "O setor n recebe o n-ésimo número triangular, n × (n + 1)/2 flores (1, 3, 6, 10, …). O total dos n primeiros setores, 1 + 3 + 6 + …, é n × (n + 1) × (n + 2)/6; com n = 3 dá 10 = 1 + 3 + 6, como na figura.",
+     "tipo": "localizar"
     },
     {
      "faz": "Teste n = 17",
-     "conta": "17 × 18 × 19/6 = 969",
-     "porque": "Ainda não passa de 1000.",
+     "conta": "S₁₇ = 17 × 18 × 19/6 = 969",
+     "porque": "Sₙ fica perto de n³/6; n³ perto de 6000 dá n perto de 18. Com 17 setores, 969 ainda não passa de 1000.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste n = 18",
-     "conta": "18 × 19 × 20/6 = 1140",
+     "conta": "S₁₈ = 18 × 19 × 20/6 = 1140",
      "porque": "Passa de 1000.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "mínimo de 18 setores → alternativa D",
-     "porque": "Com 17 setores faltam flores; com 18, sobram.",
+     "conta": "",
+     "porque": "Com 17 setores faltam flores; com 18, passa de 1000: mínimo de 18 setores, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 18",
    "checagem": "Somando a partir do total de 17 setores: o 18º setor recebe 18 × 19/2 = 171 flores, e 969 + 171 = 1140.",
    "erradas": {
-    "A": "16 não basta: 16 × 17 × 18/6 = 816 flores, menos de 1000.",
+    "A": "16 sai de usar a soma da PA com os triangulares, que não são PA (crescem 2, 3, 4, …): (1 + 136) × 16/2 = 1096, e com 15 setores (1 + 120) × 15/2 = 907,5. O total real com 16 setores é 16 × 17 × 18/6 = 816, menos de 1000.",
     "B": "22 passa de 1000 (22 × 23 × 24/6 = 2024), mas não é o mínimo: 18 já basta.",
     "C": "24 passa de 1000 (24 × 25 × 26/6 = 2600), mas não é o mínimo: 18 já basta.",
     "E": "31 passa de 1000 (31 × 32 × 33/6 = 5456), mas não é o mínimo: 18 já basta."
    },
-   "armadilha": "Procurar o setor que sozinho tem mais de 1000 flores (seria o 45º): a pergunta é sobre o total acumulado.",
+   "armadilha": "Usar a soma da PA, (primeiro + último) × n/2, como se os triangulares fossem uma PA: com 16 setores, (1 + 136) × 16/2 = 1096 já passaria de 1000, e marca-se 16, alternativa A. Eles crescem 2, 3, 4, …, não sempre o mesmo: com 16 setores são só 816 flores.",
    "alerta": "",
    "essencial": {
     "pede": "O número mínimo de setores para o total passar de 1000 flores.",
@@ -525,36 +525,20 @@
   ],
   "quadro": [
    {
-    "linha": "Sₙ = n(n + 1)(n + 2)/6",
+    "linha": "Sₙ = n × (n + 1) × (n + 2)/6",
     "nota": "soma dos triangulares"
    },
    {
-    "linha": "S₃ = (3 · 4 · 5)/6",
-    "nota": "testa n = 3"
+    "linha": "S₃ = 3 × 4 × 5/6 = 10",
+    "nota": "confere com 1 + 3 + 6"
    },
    {
-    "linha": "S₃ = 10 = 1 + 3 + 6",
-    "nota": "fórmula confere"
-   },
-   {
-    "linha": "S₁₇ = (17 · 18 · 19)/6",
-    "nota": "testa n = 17"
-   },
-   {
-    "linha": "S₁₇ = 969 < 1000",
+    "linha": "S₁₇ = 17 × 18 × 19/6 = 969",
     "nota": "ainda não passa"
    },
    {
-    "linha": "S₁₈ = (18 · 19 · 20)/6",
-    "nota": "testa n = 18"
-   },
-   {
-    "linha": "S₁₈ = 1140 > 1000",
+    "linha": "S₁₈ = 18 × 19 × 20/6 = 1140",
     "nota": "passa de 1000"
-   },
-   {
-    "linha": "n = 18",
-    "nota": "menor n"
    }
   ],
   "visual": null,
@@ -567,7 +551,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0020"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7adc136b": {
   "n": "6",

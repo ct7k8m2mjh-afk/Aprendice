@@ -237,14 +237,14 @@
    "passos": [
     {
      "faz": "Feche a soma infinita",
-     "conta": "a + ax + ax² + ... → f(x) = a/(1 − x)",
-     "porque": "Primeiro termo a, razão x, e |x| < 1 em D: a PG converge.",
+     "conta": "f(x) = a + ax + ax² + … = a/(1 − x)",
+     "porque": "Σ é somatório: com k = 1, 2, 3, … até o infinito, a × xᵏ⁻¹ dá a, ax, ax², …, uma PG (progressão geométrica: cada termo é o anterior vezes a razão) de primeiro termo a e razão x. Soma da PG infinita com |q| < 1: a₁/(1 − q); em D, x está entre −1 e 1, os termos encolhem e a soma existe.",
      "tipo": "calcular"
     },
     {
      "faz": "Some f(m) e f(−m)",
-     "conta": "a/(1 − m) + a/(1 + m) → (a(1 + m) + a(1 − m))/(1 − m²) → 2a/(1 − m²)",
-     "porque": "Denominador comum (1 − m)(1 + m) = 1 − m²; no numerador o m se cancela.",
+     "conta": "f(−m) = a/(1 − (−m)) = a/(1 + m) | a/(1 − m) + a/(1 + m) = (a(1 + m) + a(1 − m))/(1 − m²) = 2a/(1 − m²)",
+     "porque": "Para f(−m), troque x por −m. Denominador comum (1 − m)(1 + m) = 1 − m²; no numerador o m se cancela.",
      "tipo": "calcular"
     },
     {
@@ -255,14 +255,14 @@
     },
     {
      "faz": "Divida a soma pelo produto",
-     "conta": "(2a/(1 − m²)) ÷ (a²/(1 − m²)) → 2a/a² → 2/a",
-     "porque": "O 1 − m² cancela, e sobra 2a dividido por a².",
+     "conta": "(2a/(1 − m²))/(a²/(1 − m²)) → 2a/a² → 2/a",
+     "porque": "O 1 − m² de cima e o de baixo se cancelam, e sobra 2a/a²; cancelando um a (a ≠ 0), fica 2/a.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "2/a → alternativa D",
-     "porque": "O resultado não depende de m.",
+     "conta": "",
+     "porque": "A expressão vale 2/a, sem depender de m: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -271,10 +271,10 @@
    "erradas": {
     "A": "1/a sai de esquecer o fator 2 da soma: f(m) + f(−m) = 2a/(1 − m²), e não a/(1 − m²).",
     "B": "2/(am²) não confere: com a = 3 e m = 1/2 a expressão vale 2/3, e 2/(am²) daria 8/3.",
-    "C": "a/2 sai de inverter a divisão, produto sobre soma: (a²/(1 − m²)) ÷ (2a/(1 − m²)) = a/2.",
+    "C": "a/2 sai de inverter a divisão, produto sobre soma: (a²/(1 − m²))/(2a/(1 − m²)) = a²/(2a) = a/2.",
     "E": "2am² não confere: com a = 3 e m = 1/2 a expressão vale 2/3, e 2am² daria 3/2."
    },
-   "armadilha": "O m some da resposta: a soma e o produto têm o mesmo denominador 1 − m², que se cancela.",
+   "armadilha": "Esquecer o fator 2 da soma: f(m) + f(−m) = 2a/(1 − m²), e não a/(1 − m²). Sem o 2, o quociente vira 1/a, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "Simplificar (f(m) + f(−m))/(f(m)f(−m)) com f(x) = a/(1 − x).",
@@ -290,24 +290,24 @@
   ],
   "quadro": [
    {
-    "linha": "f(x) = a/(1 − x)",
+    "linha": "f(x) = a + ax + ax² + … = a/(1 − x)",
     "nota": "PG infinita de razão x"
    },
    {
-    "linha": "f(m) + f(−m) = 2a/(1 − m²)",
+    "linha": "f(−m) = a/(1 − (−m)) = a/(1 + m)",
+    "nota": "troca x por −m"
+   },
+   {
+    "linha": "a/(1 − m) + a/(1 + m) = (a(1 + m) + a(1 − m))/(1 − m²) = 2a/(1 − m²)",
     "nota": "denominador comum"
    },
    {
-    "linha": "f(m)f(−m) = a²/(1 − m²)",
+    "linha": "a/(1 − m) × a/(1 + m) → a²/(1 − m²)",
     "nota": "produto"
    },
    {
-    "linha": "(2a/(1 − m²)) ÷ (a²/(1 − m²)) = 2/a",
+    "linha": "(2a/(1 − m²))/(a²/(1 − m²)) → 2a/a² → 2/a",
     "nota": "cancela 1 − m²"
-   },
-   {
-    "linha": "2/a → D",
-    "nota": "resposta"
    }
   ],
   "visual": null,
@@ -320,7 +320,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P79f14a82": {
   "n": "8",
@@ -354,7 +357,7 @@
     {
      "faz": "Some os primeiros blocos",
      "conta": "S1 = 1 | S2 = 3 + 5 = 8 | S3 = 7 + 9 + 11 = 27 | S4 = 13 + 15 + 17 + 19 = 64",
-     "porque": "As somas 1, 8, 27, 64 são os cubos 1³, 2³, 3³, 4³: aparece o padrão soma de S_k = k³.",
+     "porque": "S_k é o bloco número k, com k ímpares. As somas 1, 8, 27, 64 são os cubos 1³, 2³, 3³, 4³: aparece o padrão soma de S_k = k³.",
      "tipo": "calcular"
     },
     {
@@ -365,26 +368,26 @@
     },
     {
      "faz": "Tire a soma acumulada anterior",
-     "conta": "(k(k + 1)/2)² − (k(k − 1)/2)² = (k²/4)·((k + 1)² − (k − 1)²) = (k²/4)·4k = k³",
-     "porque": "Soma dos m primeiros ímpares é m²; a soma de S_k é o acumulado até ele menos o acumulado até o anterior. Isso prova o padrão para todo k.",
+     "conta": "soma = (k(k + 1)/2)² − (k(k − 1)/2)² → soma = (k²/4) × ((k + 1)² − (k − 1)²) → soma = (k²/4) × ((k² + 2k + 1) − (k² − 2k + 1)) → soma = (k²/4) × 4k → soma = k³",
+     "porque": "A soma dos m primeiros ímpares é m² (1 = 1², 1 + 3 = 2², 1 + 3 + 5 = 3²). A soma de S_k é o acumulado até S_k (m = k(k + 1)/2) menos o acumulado até S_(k−1) (m = k(k − 1)/2); k²/4 sai como fator comum. Isso prova o padrão para todo k.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique em k = 2025",
      "conta": "soma de S_2025 = 2025³",
-     "porque": "Basta trocar k por 2025.",
+     "porque": "Basta trocar k por 2025. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 2025³",
    "checagem": "O bloco S_k tem k termos e é simétrico em torno do termo do meio, que vale k² (em S3, o meio é 9 = 3²; em S4, a média de 15 e 17 é 16 = 4²). Soma = número de termos × média = k × k² = k³.",
    "erradas": {
-    "B": "2024 · 2025² não confere: na forma (k − 1)·k², em k = 2 daria 1 · 4 = 4, mas S2 = 3 + 5 = 8.",
-    "C": "2025 · 2024² não confere: na forma k·(k − 1)², em k = 2 daria 2 · 1 = 2, mas S2 = 8.",
-    "D": "1012 · 2025² não confere: 1012 = (2025 − 1)/2, e a forma ((k − 1)/2)·k² em k = 3 daria 1 · 9 = 9, mas S3 = 7 + 9 + 11 = 27.",
+    "B": "2024 × 2025² não confere: na forma (k − 1) × k², em k = 2 daria 1 × 4 = 4, mas S2 = 3 + 5 = 8.",
+    "C": "2025 × 2024² não confere: na forma k × (k − 1)², em k = 2 daria 2 × 1 = 2, mas S2 = 8.",
+    "D": "1012 × 2025² não confere: 1012 = (2025 − 1)/2, e a forma ((k − 1)/2) × k² em k = 3 daria 1 × 9 = 9, mas S3 = 7 + 9 + 11 = 27.",
     "E": "2024³ sai de trocar o índice por um a menos: é a soma de S_2024, o bloco anterior, e não a de S_2025."
    },
-   "armadilha": "Errar o índice: 2024³ é a soma do bloco anterior; a de S_2025 é 2025³.",
+   "armadilha": "Errar o índice leva a 2024³, alternativa E: essa é a soma de S_2024, o bloco anterior; a de S_2025 é 2025³.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos 2025 ímpares do bloco S_2025.",
@@ -395,20 +398,40 @@
   "caminhos": [
    {
     "nome": "termo do meio",
-    "ideia": "O bloco k tem k ímpares com média k², então a soma é k · k² = k³."
+    "ideia": "O bloco k tem k ímpares com média k², então a soma é k × k² = k³."
    }
   ],
   "quadro": [
    {
-    "linha": "S1 = 1, S2 = 8, S3 = 27, S4 = 64",
-    "nota": "somas dos primeiros blocos"
+    "linha": "S1 = 1",
+    "nota": "1³"
    },
    {
-    "linha": "1, 8, 27, 64 = 1³, 2³, 3³, 4³",
-    "nota": "padrão"
+    "linha": "S2 = 3 + 5 = 8",
+    "nota": "2³"
    },
    {
-    "linha": "(k(k + 1)/2)² − (k(k − 1)/2)² = k³",
+    "linha": "S3 = 7 + 9 + 11 = 27",
+    "nota": "3³"
+   },
+   {
+    "linha": "S4 = 13 + 15 + 17 + 19 = 64",
+    "nota": "4³"
+   },
+   {
+    "linha": "1 + 2 + ... + k = k(k + 1)/2",
+    "nota": "ímpares até o fim de S_k"
+   },
+   {
+    "linha": "soma = (k(k + 1)/2)² − (k(k − 1)/2)²",
+    "nota": "acumulado menos o anterior"
+   },
+   {
+    "linha": "soma = (k²/4) × 4k",
+    "nota": "(k + 1)² − (k − 1)² = 4k"
+   },
+   {
+    "linha": "soma = k³",
     "nota": "prova do padrão"
    },
    {
@@ -426,7 +449,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb47432ec": {
   "n": "14",

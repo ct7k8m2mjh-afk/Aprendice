@@ -383,20 +383,20 @@
    "passos": [
     {
      "faz": "Identifique a PG",
-     "conta": "1, 2, 4, ... → a1 = 1 | q = 2 | n = 64",
-     "porque": "Vai dobrando de casa em casa, começando com 1 grão.",
+     "conta": "a1 = 1 | q = 2/1 = 2 | n = 64",
+     "porque": "Começa com 1 grão e vai dobrando: é uma PG (progressão geométrica, cada termo é o anterior vezes a mesma razão q), com 64 termos, um por casa.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique a soma da PG",
-     "conta": "S_64 = 1·(2^64 − 1)/(2 − 1) = 2^64 − 1",
-     "porque": "O denominador q − 1 = 1 some e fica só 2^64 − 1.",
+     "conta": "S_64 = 1 × (2^64 − 1)/(2 − 1) = 2^64 − 1",
+     "porque": "A soma dos n primeiros termos de uma PG é S_n = a1 × (q^n − 1)/(q − 1). Com a1 = 1, q = 2 e n = 64, o denominador 2 − 1 = 1 some.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "total = 2^64 − 1 → alternativa D",
-     "porque": "É o total pedido; bate com o número do título citado, 18.446.744.073.709.551.615.",
+     "conta": "",
+     "porque": "O total é 2^64 − 1: alternativa D. Bate com o número do título citado, 18.446.744.073.709.551.615.",
      "tipo": "concluir"
     }
    ],
@@ -404,11 +404,11 @@
    "checagem": "Veja o padrão em casas poucas: 1 = 2 − 1; 1 + 2 = 3 = 2² − 1; 1 + 2 + 4 = 7 = 2³ − 1. O total de n casas é sempre 2^n − 1, e para 64 casas é 2^64 − 1 = 18.446.744.073.709.551.615, o número do título do texto.",
    "erradas": {
     "A": "2^63 sai de responder só a casa 64: 2^(64−1) = 2^63 é o que vai na última casa, não o total das 64.",
-    "B": "2^7 − 1 = 127 é a soma de só 7 casas (1 + 2 + ... + 64), não das 64.",
+    "B": "2^7 − 1 = 127 sai de parar quando a casa recebe 64 grãos: 1 + 2 + 4 + ... + 64 = 127. Mas 64 é o número de casas; a última casa recebe 2^63 grãos.",
     "C": "2^5 + 1 = 33 não confere: só a casa 7 já recebe 2^6 = 64 grãos, mais que 33.",
-    "E": "Quem marca E soma como se os números crescessem de um valor fixo: (primeiro + último)·64/2 = (1 + 2^63)·32. Mas os grãos dobram a cada casa. Somando 1 + 2 + 4 + … até 2^63, dá 2^64 − 1."
+    "E": "Sai de somar como se os números crescessem de um valor fixo, com a fórmula da PA: (primeiro + último) × 64/2 = (1 + 2^63) × 32 = 2^5 × (2^63 + 1). Mas os grãos dobram a cada casa: 1 + 2 + 4 + … + 2^63 = 2^64 − 1."
    },
-   "armadilha": "2^63 é o que vai na casa 64; o total pedido soma todas as casas e dá 2^64 − 1.",
+   "armadilha": "Responder 2^63, alternativa A: esse é só o que vai na casa 64; o total soma as 64 casas e dá 2^64 − 1.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão do total de grãos nas 64 casas.",
@@ -424,16 +424,12 @@
   ],
   "quadro": [
    {
-    "linha": "a1 = 1 ; q = 2 ; n = 64",
+    "linha": "a1 = 1 | q = 2/1 = 2 | n = 64",
     "nota": "dados da PG"
    },
    {
-    "linha": "S_64 = 1·(2^64 − 1)/(2 − 1)",
-    "nota": "fórmula da soma"
-   },
-   {
-    "linha": "S_64 = (2^64 − 1)/1 = 2^64 − 1",
-    "nota": "o denominador vale 1"
+    "linha": "S_64 = 1 × (2^64 − 1)/(2 − 1) = 2^64 − 1",
+    "nota": "soma da PG; o denominador vale 1"
    }
   ],
   "visual": null,
@@ -446,6 +442,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

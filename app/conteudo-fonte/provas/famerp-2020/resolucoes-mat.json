@@ -367,26 +367,20 @@
    "passos": [
     {
      "faz": "Leia o padrão",
-     "conta": "verdes: 4, 6, 8, 10 → 2 × (n + 1) | brancas: 1, 4, 9, 16 → n²",
-     "porque": "Contagem nas figuras 1 a 4.",
+     "conta": "verdes = 2 × (n + 1) | brancas = n × n = n²",
+     "porque": "Nas figuras 1 a 4 há 4, 6, 8 e 10 verdes (duas fileiras, em cima e embaixo, com n + 1 bolas cada) e 1, 4, 9 e 16 brancas (um quadrado de n por n bolas).",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a condição",
-     "conta": "n² − 2 × (n + 1) = 286 → n² − 2n − 288 = 0",
-     "porque": "As brancas superam as verdes em 286.",
+     "conta": "n² − 2 × (n + 1) = 286 → n² − 2n − 2 = 286 → n² − 2n − 288 = 0",
+     "porque": "Brancas superam as verdes em 286 quer dizer brancas − verdes = 286. Depois o 286 passa para a esquerda subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "n = (2 ± √(4 + 1152))/2 = (2 ± 34)/2 → n = 18 ou n = −16",
-     "porque": "√1156 = 34.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "n = 18 → alternativa B",
-     "porque": "O número da figura é positivo.",
+     "conta": "Δ = (−2)² − 4 × 1 × (−288) = 4 + 1152 = 1156 | n = (2 − 34)/2 = −32/2 = −16 | n = (2 + 34)/2 = 36/2 = 18",
+     "porque": "Equação do 2º grau an² + bn + c = 0 com a = 1, b = −2 e c = −288. Fórmula de Bhaskara: n = (−b ± √Δ)/(2a), com Δ = b² − 4ac; √1156 = 34, porque 34 × 34 = 1156. O número da figura é positivo, então fica n = 18: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -395,15 +389,15 @@
    "erradas": {
     "A": "13 não confere: 169 brancas e 28 verdes, diferença 141.",
     "C": "14 não confere: 196 brancas e 30 verdes, diferença 166.",
-    "D": "Quem marca D chega a n² − 2n − 288 = 0, mas erra o sinal na fórmula de Bhaskara: usa (−2 ± 34)/2 e, ficando com a raiz positiva, acha 16. Como b = −2, −b = 2 e o certo é (2 + 34)/2 = 18.",
+    "D": "16 sai de errar o sinal na fórmula de Bhaskara: em n² − 2n − 288 = 0, b = −2, e quem usa (−2 + 34)/2 acha 16. O certo é −b = 2: n = (2 + 34)/2 = 18.",
     "E": "21 não confere: 441 brancas e 44 verdes, diferença 397."
    },
-   "armadilha": "Tratar as brancas como PA: elas crescem como quadrados (1, 4, 9, 16), não de um valor fixo.",
+   "armadilha": "Errar o sinal de b na fórmula de Bhaskara: com (−2 + 34)/2 sai 16 (alternativa D). Como b = −2, −b = 2 e n = (2 + 34)/2 = 18.",
    "alerta": "",
    "essencial": {
     "pede": "O número da figura em que as brancas superam as verdes em 286.",
-    "chave": "n² − 2(n + 1) = 286 → n = 18.",
-    "cuidado": "Brancas = n²; verdes = 2(n + 1)."
+    "chave": "n² − 2 × (n + 1) = 286 dá n = 18.",
+    "cuidado": "Brancas = n²; verdes = 2 × (n + 1)."
    }
   },
   "caminhos": [
@@ -414,23 +408,11 @@
   ],
   "quadro": [
    {
-    "linha": "n² − 2 × (n + 1) = 286",
-    "nota": "brancas menos verdes"
+    "linha": "Δ = (−2)² − 4 × 1 × (−288) = 4 + 1152 = 1156",
+    "nota": "Δ = b² − 4ac"
    },
    {
-    "linha": "n² − 2n − 288 = 0",
-    "nota": "passa 286 para a esquerda"
-   },
-   {
-    "linha": "n = (2 ± √(4 + 1152))/2",
-    "nota": "Bhaskara"
-   },
-   {
-    "linha": "n = (2 ± 34)/2",
-    "nota": "√1156 = 34"
-   },
-   {
-    "linha": "n = 18",
+    "linha": "n = (2 + 34)/2 = 36/2 = 18",
     "nota": "raiz positiva"
    }
   ],
@@ -444,7 +426,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd8662916": {
   "n": "77",
@@ -481,25 +466,25 @@
     {
      "faz": "Identifique a PG",
      "conta": "a₁ = 100 | q = 1,005 | n = 10 × 12 = 120",
-     "porque": "Aumentar 0,5% é multiplicar por 1,005.",
+     "porque": "PG (progressão geométrica): cada termo é o anterior vezes um número fixo, a razão q. Aumentar 0,5% é multiplicar por 1 + 0,005 = 1,005; o primeiro depósito é R$ 100,00, e 10 anos têm 10 × 12 = 120 depósitos mensais.",
      "tipo": "localizar"
     },
     {
      "faz": "Substitua na soma",
-     "conta": "100 × (1,005¹²⁰ − 1)/(1,005 − 1) = 100 × (1,819 − 1)/0,005",
-     "porque": "O enunciado dá 1,005¹²⁰ = 1,819.",
+     "conta": "S = 100 × (1,005¹²⁰ − 1)/(1,005 − 1) → S = 100 × (1,819 − 1)/0,005",
+     "porque": "O total é a soma dos n termos da PG: Sₙ = a₁ × (qⁿ − 1)/(q − 1), com a₁ = 100, q = 1,005 e n = 120. O enunciado dá 1,005¹²⁰ = 1,819.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule",
-     "conta": "100 × 0,819/0,005 = 100 × 163,8 = 16 380",
-     "porque": "0,819/0,005 = 163,8.",
+     "conta": "S = 100 × 0,819/0,005 → S = 100 × 163,8 → S = 16380",
+     "porque": "1,819 − 1 = 0,819, e 0,819/0,005 = 163,8.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "total depositado = R$ 16.380,00 → alternativa D",
-     "porque": "É a soma dos 120 depósitos.",
+     "conta": "",
+     "porque": "A soma dos 120 depósitos é R$ 16.380,00: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -511,7 +496,7 @@
     "C": "R$ 32.760,00 é o dobro do correto (2 × 16 380); passa do teto de 120 × 182 = R$ 21.840,00 que 120 depósitos menores que R$ 182,00 permitem.",
     "E": "R$ 6.500,00 não confere: só os 120 depósitos sem aumento já somariam 120 × 100 = R$ 12.000,00."
    },
-   "armadilha": "Calcular só o último depósito (100 × 1,005¹¹⁹) ou tratar como juros sobre o saldo: a pergunta é a soma dos depósitos.",
+   "armadilha": "Marcar R$ 32.760,00 (alternativa C) sem conferir a ordem de grandeza: 120 depósitos, todos menores que R$ 182,00, somam menos de 120 × 182 = R$ 21.840,00. O total certo é R$ 16.380,00.",
    "alerta": "",
    "essencial": {
     "pede": "O total depositado em 120 meses.",
@@ -557,7 +542,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P588940a9": {
   "n": "79",

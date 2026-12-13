@@ -1051,25 +1051,25 @@
    "passos": [
     {
      "faz": "Leia o tamanho do ciclo",
-     "conta": "T1 R R T2 R R T3 R T4 R R T5 R → 13 dias",
+     "conta": "T1 R R T2 R R T3 R T4 R R T5 R | ciclo = 13 dias",
      "porque": "Depois do 13º dia o atleta recomeça em T1, então a sequência é periódica de período 13.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache o primeiro dia da 24ª semana",
-     "conta": "23 × 7 = 161 → 161 + 1 = 162",
+     "conta": "23 × 7 = 161 | 161 + 1 = 162",
      "porque": "As 23 semanas completas antes dela ocupam 161 dias; a 24ª semana vai do dia 162 ao 168.",
      "tipo": "calcular"
     },
     {
      "faz": "Localize o dia 162 no ciclo",
-     "conta": "162 = 12 × 13 + 6 → posição 6",
-     "porque": "Depois de 12 ciclos completos (156 dias), o dia 162 é o 6º dia de um novo ciclo.",
+     "conta": "162 = 12 × 13 + 6",
+     "porque": "Dividindo o dia por 13, o resto dá a posição no ciclo: depois de 12 ciclos completos (12 × 13 = 156 dias), o dia 162 é o 6º dia de um ciclo novo.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia as posições 6 a 12",
-     "conta": "posições 6, 7, 8, 9, 10, 11, 12 → R T3 R T4 R R T5",
+     "conta": "168 = 12 × 13 + 12 | posições 6 a 12: R T3 R T4 R R T5",
      "porque": "Os sete dias da semana ocupam as posições 6 a 12 da tabela, sem passar do 13º dia.",
      "tipo": "concluir"
     }
@@ -1078,11 +1078,11 @@
    "checagem": "Pelo último dia: 24 × 7 = 168 = 12 × 13 + 12, posição 12, que é T5. A alternativa B é a única que termina em T5 ocupando as posições 6 a 12.",
    "erradas": {
     "A": "Você tomou 162 como dias já cumpridos: 162 = 12 × 13 + 6, e começou no 7º lugar do ciclo (T3). Mas só 161 dias passaram (23 × 7). O dia 162 é o 6º lugar: repouso.",
-    "C": "C não confere: R T4 R R T5 R T1 corresponde às posições 8 a 13 e 1, mas a semana começa na posição 6 e termina na 12 (dia 168).",
+    "C": "R T4 R R T5 R T1 são as posições 8 a 13 do ciclo seguidas da posição 1. A 24ª semana vai do dia 162 (posição 6) ao dia 168 (posição 12): começa em R T3, não em R T4.",
     "D": "Você tomou o 23 das semanas completas como se fosse o dia em que a semana começa: 23 = 13 + 10, e leu a partir do 10º lugar do ciclo. Faltou multiplicar por 7: as 23 semanas somam 161 dias, então a semana começa no dia 162, 6º lugar.",
     "E": "Você usou a semana 24 como se fosse o dia 24: 24 = 13 + 11, e leu a partir do 11º lugar do ciclo. Faltou converter semanas em dias: a semana começa no dia 162, 6º lugar."
    },
-   "armadilha": "A semana tem 7 dias e o ciclo tem 13: é preciso achar a posição do primeiro dia da semana no ciclo, e não contar semanas como se fossem ciclos.",
+   "armadilha": "Usar o número da semana como se fosse o número do dia: 24 = 13 + 11 manda ler a partir da posição 11 e leva à alternativa E. É preciso converter semanas em dias: a 24ª semana começa no dia 23 × 7 + 1 = 162, posição 6.",
    "alerta": "",
    "essencial": {
     "pede": "Os treinos dos sete dias da 24ª semana.",
@@ -1102,7 +1102,7 @@
     "nota": "período da sequência"
    },
    {
-    "linha": "23 × 7 = 161 → 1º dia da semana 24 = 162",
+    "linha": "23 × 7 = 161",
     "nota": "dias já passados"
    },
    {
@@ -1112,10 +1112,6 @@
    {
     "linha": "168 = 12 × 13 + 12",
     "nota": "último dia na posição 12"
-   },
-   {
-    "linha": "posições 6 a 12 → R T3 R T4 R R T5",
-    "nota": "leitura na tabela"
    }
   ],
   "visual": null,
@@ -1128,7 +1124,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe2ff8e40": {
   "n": "152",

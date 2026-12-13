@@ -360,15 +360,15 @@
    "pista": "Junte 1/aₖ − 1/aₖ₊₁ numa fração só e compare com 1/(aₖaₖ₊₁).",
    "passos": [
     {
-     "faz": "Ache A",
-     "conta": "1/aₖ − 1/aₖ₊₁ = 3/(aₖ × aₖ₊₁) → A = 1/3",
-     "porque": "O numerador é aₖ₊₁ − aₖ = r = 3; para sobrar 1 em cima, multiplica-se por 1/3.",
+     "faz": "Ache a constante",
+     "conta": "1/aₖ − 1/aₖ₊₁ = (aₖ₊₁ − aₖ)/(aₖ × aₖ₊₁) = 3/(aₖ × aₖ₊₁) | 1/(aₖ × aₖ₊₁) = 1/3 × (1/aₖ − 1/aₖ₊₁)",
+     "porque": "Com denominador comum aₖ × aₖ₊₁, o numerador é aₖ₊₁ − aₖ, que numa PA (cada termo é o anterior mais a razão) é a razão r = 3. A diferença das frações é 3 vezes a parcela; para dar a parcela, multiplica-se por 1/3: a constante vale 1/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o 10.º termo",
      "conta": "a₁₀ = 2 + 9 × 3 = 29",
-     "porque": "Nove razões depois do 2.",
+     "porque": "Termo geral da PA: aₙ = a₁ + (n − 1) × r, com a₁ = 2, n = 10 e r = 3.",
      "tipo": "calcular"
     },
     {
@@ -386,19 +386,19 @@
     {
      "faz": "Multiplique por A",
      "conta": "S = 1/3 × 27/58 = 9/58",
-     "porque": "Não esqueça o fator A = 1/3.",
+     "porque": "Não esqueça a constante 1/3. Constante 1/3 e S = 9/58: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — A = 1/3 e S = 9/58",
    "checagem": "Teste A na primeira parcela: 1/(2 × 5) = 1/10 e 1/3 × (1/2 − 1/5) = 1/3 × 3/10 = 1/10. Some as 9 frações direto e também dá 9/58.",
    "erradas": {
-    "A": "A troca A por r (3 no lugar de 1/3) e dá S sem o fator A: 27/58 é só 1/2 − 1/29.",
-    "C": "C não confere: com A = 3, a primeira parcela daria 3 × (1/2 − 1/5) = 9/10, e não 1/10.",
-    "D": "D sai de esquecer de multiplicar por A no fim: 1/2 − 1/29 = 27/58, sem o 1/3.",
-    "E": "E não confere: com A = 1, a primeira parcela daria 1/2 − 1/5 = 3/10, e não 1/10."
+    "A": "Com constante 3, a primeira parcela daria 3 × (1/2 − 1/5) = 9/10, mas ela vale 1/(2 × 5) = 1/10: a constante é 1/3. E 27/58 é só a sobra do cancelamento, 1/2 − 1/29, sem multiplicar por 1/3.",
+    "C": "A soma 9/58 está certa, mas a constante não: com 3, a primeira parcela daria 3 × (1/2 − 1/5) = 3 × 3/10 = 9/10, e ela vale 1/(2 × 5) = 1/10. A constante é 1/3.",
+    "D": "27/58 é o que sobra do cancelamento, 1/2 − 1/29 = (29 − 2)/58, sem multiplicar pela constante 1/3. O certo é S = 1/3 × 27/58 = 9/58.",
+    "E": "Com constante 1, a primeira parcela daria 1/2 − 1/5 = 3/10, mas ela vale 1/(2 × 5) = 1/10. A constante é 1/3, e S = 9/58."
    },
-   "armadilha": "Depois do cancelamento ainda falta multiplicar por A = 1/3.",
+   "armadilha": "Parar no cancelamento: 1/2 − 1/29 = 27/58 com a constante 1/3 é a alternativa D. Falta multiplicar pela constante: S = 1/3 × 27/58 = 9/58.",
    "alerta": "",
    "essencial": {
     "pede": "A constante A e a soma S.",
@@ -414,24 +414,24 @@
   ],
   "quadro": [
    {
-    "linha": "1/aₖ − 1/aₖ₊₁ = 3/(aₖ × aₖ₊₁)",
+    "linha": "1/aₖ − 1/aₖ₊₁ = (aₖ₊₁ − aₖ)/(aₖ × aₖ₊₁) = 3/(aₖ × aₖ₊₁)",
     "nota": "junta as frações"
    },
    {
-    "linha": "A = 1/3",
-    "nota": "constante"
+    "linha": "1/(aₖ × aₖ₊₁) = 1/3 × (1/aₖ − 1/aₖ₊₁)",
+    "nota": "constante 1/3"
    },
    {
     "linha": "a₁₀ = 2 + 9 × 3 = 29",
     "nota": "último termo"
    },
    {
-    "linha": "1/2 − 1/29 = 27/58",
-    "nota": "sobra da telescópica"
+    "linha": "1/2 − 1/29 = (29 − 2)/58 = 27/58",
+    "nota": "sobra do cancelamento"
    },
    {
     "linha": "S = 1/3 × 27/58 = 9/58",
-    "nota": "multiplica por A"
+    "nota": "multiplica pela constante"
    }
   ],
   "visual": null,
@@ -444,7 +444,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pba0336a8": {
   "n": "27",
@@ -1506,44 +1509,44 @@
    "passos": [
     {
      "faz": "Calcule o primeiro volume",
-     "conta": "V1 = π·2²·4 → V1 = 16π cm³",
-     "porque": "Raio 2 cm e altura 4 cm na fórmula do cilindro.",
+     "conta": "V1 = π × 2² × 4 → V1 = 16π cm³",
+     "porque": "Volume do cilindro = π × r² × h (área da base vezes a altura), com r = 2 cm e h = 4 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a razão dos volumes",
-     "conta": "q = (1/2)²·(3/4) → q = (1/4)·(3/4) = 3/16",
-     "porque": "O raio entra ao quadrado na fórmula; a altura entra uma vez.",
+     "conta": "q = (1/2)² × 3/4 → q = 1/4 × 3/4 = 3/16",
+     "porque": "Cada raio é a metade do anterior (× 1/2) e cada altura é 75% = 3/4 da anterior. O raio entra ao quadrado na fórmula; a altura entra uma vez.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a PG infinita",
      "conta": "S = 16π/(1 − 3/16) → S = 16π/(13/16)",
-     "porque": "A razão 3/16 está entre −1 e 1, então a soma existe.",
+     "porque": "Cada volume é o anterior vezes 3/16: os volumes formam uma PG (progressão geométrica). Uma PG infinita com −1 < q < 1 tem soma S = V1/(1 − q).",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pela fração",
-     "conta": "S = 16π·(16/13) → S = 256π/13 cm³",
+     "conta": "S = 16π × 16/13 → S = 256π/13 cm³",
      "porque": "Dividir por 13/16 é multiplicar por 16/13.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "S = 256π/13 cm³ → alternativa D",
-     "porque": "É o valor da D.",
+     "conta": "",
+     "porque": "A soma é 256π/13 cm³: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 256π/13 cm³",
    "checagem": "Confira pelos primeiros termos: V2 = π·1²·3 = 3π, e 3π/16π = 3/16, a razão usada. Somando 16π + 3π + 0,5625π ≈ 19,56π, já perto de 256π/13 ≈ 19,69π, sem passar dele.",
    "erradas": {
-    "A": "32π/13 não confere: como S = V1·16/13, precisaria de V1 = 2π, e o volume do primeiro cilindro é 16π.",
-    "B": "64π/13 sai de tratar 2 cm como diâmetro: raio 1 cm, V1 = π·1²·4 = 4π e S = 4π/(13/16) = 64π/13.",
+    "A": "32π/13 não confere: como S = V1 × 16/13, precisaria de V1 = 2π, e o volume do primeiro cilindro é 16π.",
+    "B": "64π/13 sai de tratar 2 cm como diâmetro: raio 1 cm, V1 = π × 1² × 4 = 4π e S = 4π/(13/16) = 64π/13.",
     "C": "128π/13 não confere: precisaria de V1 = 8π com a mesma razão 3/16; o volume do primeiro cilindro é 16π.",
     "E": "512π/13 não confere: precisaria de V1 = 32π, o dobro do volume do primeiro cilindro."
    },
-   "armadilha": "Raio pela metade reduz o volume a 1/4, não a 1/2, porque o raio entra ao quadrado: a razão é 3/16.",
+   "armadilha": "Ler 2 cm como diâmetro: raio 1 cm, V1 = 4π e S = 4π/(13/16) = 64π/13, alternativa B. O enunciado dá o raio, 2 cm, e V1 = 16π.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos volumes de infinitos cilindros, cada um com metade do raio e 75 % da altura do anterior.",
@@ -1559,19 +1562,19 @@
   ],
   "quadro": [
    {
-    "linha": "V1 = π·2²·4 = 16π",
+    "linha": "V1 = π × 2² × 4 → V1 = 16π cm³",
     "nota": "volume do 1º cilindro"
    },
    {
-    "linha": "q = (1/4)·(3/4) = 3/16",
+    "linha": "q = (1/2)² × 3/4 → q = 1/4 × 3/4 = 3/16",
     "nota": "raio ao quadrado vezes altura"
    },
    {
-    "linha": "S = 16π/(1 − 3/16) = 16π/(13/16)",
+    "linha": "S = 16π/(1 − 3/16) → S = 16π/(13/16)",
     "nota": "soma infinita"
    },
    {
-    "linha": "S = 256π/13",
+    "linha": "S = 16π × 16/13 → S = 256π/13 cm³",
     "nota": "multiplicar pelo inverso"
    }
   ],
@@ -1585,7 +1588,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb2f49d3e": {
   "n": "25",

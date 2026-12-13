@@ -758,8 +758,8 @@
    "antes": {
     "texto": "Para ir de a_1 até a_11 você dá 10 passos, e cada passo soma uma diferença: a_11 = a_1 + d_1 + d_2 + ... + d_10. As diferenças formam uma PA (5, 7, 9, ...), então essa soma sai pela fórmula da soma da PA.",
     "formulas": [
-     "d_n = d_1 + (n − 1)·r",
-     "soma da PA = ((primeiro + último) · quantidade)/2"
+     "d_n = d_1 + (n − 1) × r",
+     "soma da PA = ((primeiro + último) × quantidade)/2"
     ],
     "simbolos": [
      [
@@ -781,19 +781,19 @@
     {
      "faz": "Escreva a_11 com as diferenças",
      "conta": "a_11 = a_1 + d_1 + d_2 + ... + d_10",
-     "porque": "De a_1 a a_11 são 10 passos; cada passo soma uma diferença.",
+     "porque": "d_n = a_(n+1) − a_n é a diferença entre um termo e o seguinte. De a_1 a a_11 são 10 passos; cada passo soma uma diferença.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a 10ª diferença",
      "conta": "d_10 = 5 + (10 − 1) × 2 = 5 + 18 = 23",
-     "porque": "Termo geral da PA das diferenças, com d_1 = 5 e razão 2.",
+     "porque": "As diferenças formam uma PA (progressão aritmética: cada termo é o anterior mais um valor fixo, a razão). Termo geral: d_n = d_1 + (n − 1) × r, com d_1 = 5, r = 2 e n = 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as 10 diferenças",
      "conta": "((5 + 23) × 10)/2 = 140",
-     "porque": "Soma da PA: primeiro mais último, vezes a quantidade, dividido por 2.",
+     "porque": "Soma da PA: (primeiro + último) × quantidade/2, com primeiro d_1 = 5, último d_10 = 23 e 10 diferenças.",
      "tipo": "calcular"
     },
     {
@@ -804,25 +804,25 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "142 → alternativa C",
-     "porque": "O 11º termo é 142.",
+     "conta": "",
+     "porque": "O 11º termo é 142: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 142",
    "checagem": "Continuando a lista: 2, 7, 14, 23, 34, 47, 62, 79, 98, 119, 142 (somando 5, 7, 9, ..., 23). Ou pela fórmula a_n = n² + 2n − 1, que dá 2, 7, 14, 23 e, em n = 11, 121 + 22 − 1 = 142.",
    "erradas": {
-    "A": "121 não confere: está entre a_10 = 119 e a_11 = 142, então não é termo da sequência. Coincide com 11², mas a fórmula dos termos é n² + 2n − 1.",
+    "A": "121 não confere: fica entre a_10 = 119 e a_11 = 142, então não é termo da sequência.",
     "B": "132 não confere: também fica entre a_10 = 119 e a_11 = 142, sem ser termo da sequência.",
     "D": "152 sai de errar o termo geral das diferenças: d_10 = 5 + 10 × 2 = 25 em vez de 23; soma ((5 + 25) × 10)/2 = 150 e 2 + 150 = 152.",
     "E": "161 não confere: a_11 − a_1 = 159 teria de ser a soma de 10 diferenças ímpares (5, 7, 9, ...), e soma de 10 ímpares é par; 159 é ímpar."
    },
-   "armadilha": "De a_1 a a_11 são 10 diferenças, e a 10ª diferença é 5 + 9 × 2 = 23, não 5 + 10 × 2.",
-   "alerta": "",
+   "armadilha": "Usar d_10 = 5 + 10 × 2 = 25 leva a 2 + 150 = 152, alternativa D; a 10.ª diferença é 5 + 9 × 2 = 23.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram de forma independente e chegaram à alternativa C, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O 11º termo de (2, 7, 14, 23, ...).",
     "chave": "a_11 = 2 + (5 + 7 + ... + 23) = 2 + 140 = 142.",
-    "cuidado": "São 10 diferenças, e o termo geral usa (n − 1)·r."
+    "cuidado": "São 10 diferenças, e o termo geral usa (n − 1) × r."
    }
   },
   "caminhos": [
@@ -833,11 +833,11 @@
   ],
   "quadro": [
    {
-    "linha": "a_11 = a_1 + d_1 + ... + d_10",
+    "linha": "a_11 = a_1 + d_1 + d_2 + ... + d_10",
     "nota": "10 passos"
    },
    {
-    "linha": "d_10 = 5 + 9 × 2 = 23",
+    "linha": "d_10 = 5 + (10 − 1) × 2 = 5 + 18 = 23",
     "nota": "última diferença"
    },
    {
@@ -845,12 +845,8 @@
     "nota": "soma das diferenças"
    },
    {
-    "linha": "2 + 140 = 142",
-    "nota": "a_11"
-   },
-   {
-    "linha": "resposta: 142 (C)",
-    "nota": "conclusão"
+    "linha": "a_11 = 2 + 140 = 142",
+    "nota": "11.º termo"
    }
   ],
   "visual": null,
@@ -881,7 +877,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9e621521": {
   "n": "18",

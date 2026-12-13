@@ -126,37 +126,37 @@
     },
     {
      "faz": "Escreva o termo geral",
-     "conta": "aₙ = 180 + (n − 1) · 60 = 60n + 120",
-     "porque": "É o número de inscritos no dia n.",
+     "conta": "aₙ = 180 + (n − 1) × 60 → aₙ = 180 + 60n − 60 → aₙ = 60n + 120",
+     "porque": "Os inscritos de cada dia formam uma PA (progressão aritmética): cada dia tem 60 a mais que o anterior. Termo geral: aₙ = a₁ + (n − 1) × r, com a₁ = 180 e r = 60; dá os inscritos do dia n.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a soma",
-     "conta": "Sₙ = (180 + 60n + 120)n/2 = 30n² + 150n",
+     "conta": "Sₙ = (180 + 60n + 120) × n/2 → Sₙ = (60n + 300) × n/2 → Sₙ = 30n² + 150n",
      "porque": "Média do primeiro e do último dia vezes o número de dias.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale à meta",
      "conta": "30n² + 150n = 15 000 → n² + 5n − 500 = 0 → (n − 20)(n + 25) = 0 → n = 20",
-     "porque": "A raiz negativa não serve: é número de dias.",
+     "porque": "Dividindo tudo por 30 fica n² + 5n − 500 = 0. Dois números de soma 5 e produto −500 são 25 e −20, então n² + 5n − 500 = (n − 20)(n + 25). A raiz −25 não serve: é número de dias.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "S₂₀ = 30 · 400 + 150 · 20 = 15 000",
-     "porque": "No 20º dia o total chega exatamente a 15 000; em 19 dias seriam 13 680.",
+     "conta": "S₂₀ = 30 × 400 + 150 × 20 = 15 000",
+     "porque": "No 20.º dia o total chega exatamente a 15 000; em 19 dias seriam 13 680. O mínimo é 20 dias: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 20",
-   "checagem": "Some pela média: no 20º dia entram 180 + 19 · 60 = 1 320; a média de 180 e 1 320 é 750, e 750 × 20 = 15 000.",
+   "checagem": "Some pela média: no 20º dia entram 180 + 19 × 60 = 1 320; a média de 180 e 1 320 é 750, e 750 × 20 = 15 000.",
    "erradas": {
-    "A": "Não confere: S₁₂ = 30 · 144 + 150 · 12 = 6 120, bem abaixo de 15 000.",
-    "B": "Não confere: S₁₅ = 30 · 225 + 150 · 15 = 9 000.",
-    "C": "Não confere: S₁₈ = 30 · 324 + 150 · 18 = 12 420, ainda abaixo de 15 000."
+    "A": "Em 12 dias o total é S₁₂ = 30 × 12² + 150 × 12 = 6 120, bem abaixo de 15 000.",
+    "B": "15 sai de multiplicar os inscritos do último dia pelo número de dias: no 15.º dia entram 60 × 15 + 120 = 1 020, e 1 020 × 15 = 15 300 passa de 15 000. Mas os outros dias tiveram menos inscritos: a soma real em 15 dias é S₁₅ = 30 × 15² + 150 × 15 = 9 000.",
+    "C": "Em 18 dias o total é S₁₈ = 30 × 18² + 150 × 18 = 12 420, ainda abaixo de 15 000."
    },
-   "armadilha": "Usar o termo geral (inscritos de um dia) no lugar da soma (total acumulado).",
+   "armadilha": "Multiplicar os inscritos do último dia pelo número de dias, como se todo dia tivesse tanto quanto o último: (60n + 120) × n já passa de 15 000 com n = 15 (1 020 × 15 = 15 300), alternativa B. O total é a soma dos dias, que em 15 dias é só 9 000.",
    "alerta": "",
    "essencial": {
     "pede": "O menor número de dias para o total de inscritos chegar a 15 000.",
@@ -172,20 +172,24 @@
   ],
   "quadro": [
    {
-    "linha": "aₙ = 180 + (n − 1) · 60 = 60n + 120",
+    "linha": "aₙ = 60n + 120",
     "nota": "termo geral"
    },
    {
-    "linha": "Sₙ = (180 + 60n + 120)n/2 = 30n² + 150n",
+    "linha": "Sₙ = 30n² + 150n",
     "nota": "soma"
    },
    {
-    "linha": "30n² + 150n = 15 000 → n² + 5n − 500 = 0",
-    "nota": "iguala à meta"
+    "linha": "n² + 5n − 500 = 0",
+    "nota": "iguala à meta e divide por 30"
    },
    {
-    "linha": "(n − 20)(n + 25) = 0 → n = 20",
-    "nota": "raiz positiva"
+    "linha": "(n − 20)(n + 25) = 0",
+    "nota": "fatora: raiz positiva n = 20"
+   },
+   {
+    "linha": "S₂₀ = 30 × 400 + 150 × 20 = 15 000",
+    "nota": "confere"
    }
   ],
   "visual": null,
@@ -198,7 +202,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0054"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb92f55e2": {
   "n": "14",

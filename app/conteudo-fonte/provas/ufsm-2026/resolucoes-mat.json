@@ -349,13 +349,13 @@
     {
      "faz": "Ache o primeiro termo pela soma",
      "conta": "a1 × (2^10 − 1)/(2 − 1) = 20 460 → 1023a1 = 20 460 → a1 = 20",
-     "porque": "2^10 = 1024, logo 2^10 − 1 = 1023; dividindo 20 460 por 1023, sobram 20 livros no primeiro mês.",
+     "porque": "PG (progressão geométrica): cada termo é o anterior vezes a razão q, aqui 2. Soma dos n primeiros termos: S = a1 × (q^n − 1)/(q − 1), que sai de fazer q × S − S (quase todos os termos se cancelam). Com q = 2 e n = 10: 2^10 = 1024, fica 1023 × a1 = 20 460, e a1 = 20 livros.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o décimo termo",
      "conta": "a10 = 20 × 2^9 = 20 × 512 = 10 240",
-     "porque": "Do 1.º ao 10.º mês são 9 dobras, por isso o expoente é 9.",
+     "porque": "Termo geral da PG: an = a1 × q^(n − 1). Do 1.º ao 10.º mês são 9 dobras, por isso o expoente é 9.",
      "tipo": "calcular"
     },
     {
@@ -366,20 +366,20 @@
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "10 220 → A",
-     "porque": "É a diferença entre os livros do 10.º e os do 1.º mês.",
+     "conta": "",
+     "porque": "A diferença entre os livros do 10.º e do 1.º mês é 10 220, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 10 220 livros",
    "checagem": "Some os meses: 20, 40, 80, 160, 320, 640, 1280, 2560, 5120, 10 240 dão 20 460, o total do enunciado. A diferença também é 20 × (512 − 1) = 20 × 511 = 10 220.",
    "erradas": {
-    "B": "12 240 não confere: a diferença é a1 × (2^9 − 1) = 511 × a1, e 12 240 ÷ 511 não é inteiro (≈ 23,95).",
-    "C": "14 280 não confere: 14 280 ÷ 511 ≈ 27,95, não é inteiro; não pode ser 511 vezes um número de livros.",
-    "D": "16 800 não confere: 16 800 ÷ 511 ≈ 32,88, não é inteiro, então não é diferença entre o 10.º e o 1.º termo.",
-    "E": "19 600 não confere: 19 600 ÷ 511 ≈ 38,36, não é inteiro; e com a1 = 20 a diferença é 10 220."
+    "B": "12 240 não confere: a diferença é a1 × 2^9 − a1 = 511 × a1, um múltiplo de 511, e 12 240 fica entre 511 × 23 = 11 753 e 511 × 24 = 12 264.",
+    "C": "14 280 não confere: a diferença a1 × 2^9 − a1 = 511 × a1 é múltiplo de 511, e 14 280 fica entre 511 × 27 = 13 797 e 511 × 28 = 14 308.",
+    "D": "16 800 não confere: a diferença a1 × 2^9 − a1 = 511 × a1 é múltiplo de 511, e 16 800 fica entre 511 × 32 = 16 352 e 511 × 33 = 16 863.",
+    "E": "19 600 não confere: a diferença a1 × 2^9 − a1 = 511 × a1 é múltiplo de 511, e 19 600 fica entre 511 × 38 = 19 418 e 511 × 39 = 19 929; com a1 = 20 a diferença é 20 × 511 = 10 220."
    },
-   "armadilha": "Do 1.º ao 10.º mês há 9 multiplicações por 2, não 10: o décimo termo é a1 × 2^9.",
+   "armadilha": "Usar expoente 10 no décimo mês: 20 × 2^10 − 20 = 20 460, que não está nas alternativas e leva a marcar a mais próxima, 19 600 (alternativa E). Do 1.º ao 10.º mês são 9 dobras: 20 × 2^9 − 20 = 10 220.",
    "alerta": "",
    "essencial": {
     "pede": "A diferença entre os livros comprados no 10.º e no 1.º mês.",
@@ -395,19 +395,15 @@
   ],
   "quadro": [
    {
-    "linha": "S = a1 × (2^10 − 1)/(2 − 1)",
+    "linha": "q = 2 | n = 10 | S = 20 460",
+    "nota": "dados"
+   },
+   {
+    "linha": "a1 × (2^10 − 1)/(2 − 1) = 20 460 → 1023a1 = 20 460 → a1 = 20",
     "nota": "soma da PG"
    },
    {
-    "linha": "1023a1 = 20 460",
-    "nota": "2^10 − 1 = 1023"
-   },
-   {
-    "linha": "a1 = 20",
-    "nota": "divide por 1023"
-   },
-   {
-    "linha": "a10 = 20 × 2^9 = 10 240",
+    "linha": "a10 = 20 × 2^9 = 20 × 512 = 10 240",
     "nota": "9 dobras"
    },
    {
@@ -425,7 +421,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf9e1bbd5": {
   "n": "89",

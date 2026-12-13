@@ -121,31 +121,31 @@
     {
      "faz": "Anote a geração t",
      "conta": "a1 = 1 | a2 = 0 | a3 = 0 | a4 = 0 | ...",
-     "porque": "Só a primeira posição tem vida; todas as outras valem 0.",
+     "porque": "Só a primeira posição tem vida. A regra da prova: a'1 = 1 se a2 = 1; para n > 1, a'n = 1 se a(n+1) + a(n−1) = 1; nos demais casos, 0.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique a regra da posição 1",
-     "conta": "a2 = 0 → a'1 = 0",
+     "conta": "a2 = 0 ≠ 1 | a'1 = 0",
      "porque": "A posição 1 só ganha vida se a2 = 1. Como a2 = 0, ela fica sem vida, mesmo tendo a1 = 1 agora.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a regra da posição 2",
-     "conta": "a3 + a1 = 0 + 1 = 1 → a'2 = 1",
+     "conta": "a3 + a1 = 0 + 1 = 1 | a'2 = 1",
      "porque": "Para n = 2, os vizinhos são a1 e a3. A soma dá exatamente 1, então nasce vida ali.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a regra às posições 3 em diante",
-     "conta": "n = 3: a4 + a2 = 0 + 0 = 0 → a'3 = 0 ; n ≥ 4: 0 + 0 = 0 → a'n = 0",
+     "conta": "n = 3: a4 + a2 = 0 + 0 = 0 ≠ 1 | a'3 = 0 | n ≥ 4: a(n+1) + a(n−1) = 0 + 0 = 0 | a'n = 0",
      "porque": "Daí em diante os dois vizinhos valem 0, a soma é 0 e não é 1. Todas ficam sem vida.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a geração t + 1",
-     "conta": "0, 1, 0, 0, 0, ... → alternativa B",
-     "porque": "Só a posição 2 tem vida na geração seguinte.",
+     "conta": "t + 1: 0, 1, 0, 0, 0, ...",
+     "porque": "Só a posição 2 tem vida na geração seguinte: 0, 1, 0, 0, 0, ..., a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -155,9 +155,9 @@
     "A": "0, 0, 0, ... sai de olhar só o vizinho da direita, a(n+1), em todas as posições. Para n = 2 a regra soma também a1 = 1, e a soma 1 dá vida.",
     "C": "1, 1, 0, ... sai de manter a'1 = 1 porque a1 = 1. A regra da posição 1 olha a2, que vale 0, então a'1 = 0.",
     "D": "1, 1, 0, 1, 0, ... não confere: a'4 depende de a5 + a3 = 0 + 0 = 0, logo a'4 = 0; e a'1 = 0 porque a2 = 0.",
-    "E": "Quem marca E lê 'nos demais casos' como 1, mas a regra manda 0. Só a posição 2 tem vizinhos somando 1. A posição 1 tem a2 = 0, e a posição 3 tem 0 + 0 = 0: as duas dão 0."
+    "E": "1, 1, 1, 1, 1, ... sai de ler 'nos demais casos' como 1, mas a regra manda 0. Só a posição 2 tem vizinhos somando 1; a posição 1 tem a2 = 0 e a posição 3 tem a4 + a2 = 0 + 0 = 0: as duas dão 0."
    },
-   "armadilha": "O valor da própria posição não conta: a posição 1 tem vida em t, mas morre em t + 1 porque a2 = 0.",
+   "armadilha": "Achar que a posição 1 continua viva porque a1 = 1 leva à alternativa C. O valor da própria posição não conta: a posição 1 olha só a2, que vale 0, então a'1 = 0.",
    "alerta": "",
    "essencial": {
     "pede": "A geração seguinte a 1, 0, 0, 0, ... pela regra dada.",
@@ -173,19 +173,15 @@
   ],
   "quadro": [
    {
-    "linha": "t: 1, 0, 0, 0, 0, ...",
-    "nota": "geração dada"
-   },
-   {
-    "linha": "a'1: a2 = 0 → a'1 = 0",
+    "linha": "a'1 = 0",
     "nota": "regra da 1ª posição"
    },
    {
-    "linha": "a'2: a3 + a1 = 0 + 1 = 1 → a'2 = 1",
+    "linha": "a'2 = 1",
     "nota": "soma dos vizinhos é 1"
    },
    {
-    "linha": "a'3: a4 + a2 = 0 + 0 = 0 → a'3 = 0",
+    "linha": "a'3 = 0",
     "nota": "soma 0, sem vida"
    },
    {
@@ -203,7 +199,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7aec9c1b": {
   "n": "13",

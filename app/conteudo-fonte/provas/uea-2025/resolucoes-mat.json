@@ -577,14 +577,14 @@
    "passos": [
     {
      "faz": "Escreva o último termo",
-     "conta": "a₁₀ = a₁ + 27",
-     "porque": "Nove aumentos de 3 exercícios.",
+     "conta": "a₁₀ = a₁ + 9 × 3 = a₁ + 27",
+     "porque": "Os exercícios por dia formam uma PA (progressão aritmética) de razão 3: cada dia, 3 a mais. Termo geral: aₙ = a₁ + (n − 1) × r; do 1º ao 10º dia são 9 razões, o que bate com os 27 a mais do enunciado.",
      "tipo": "localizar"
     },
     {
      "faz": "Use a soma",
-     "conta": "(a₁ + a₁ + 27) × 10/2 = 185 → 2a₁ + 27 = 37 → a₁ = 5",
-     "porque": "Dividindo 185 por 5.",
+     "conta": "(a₁ + a₁ + 27) × 10/2 = 185 → (2a₁ + 27) × 5 = 185 → 2a₁ + 27 = 37 → 2a₁ = 10 → a₁ = 5",
+     "porque": "Soma da PA: (primeiro + último) × número de termos/2, com 10 dias. Depois, divida os dois lados por 5, tire 27 e divida por 2.",
      "tipo": "calcular"
     },
     {
@@ -595,8 +595,8 @@
     },
     {
      "faz": "Conclua",
-     "conta": "20 exercícios → alternativa E",
-     "porque": "É o total do sexto dia.",
+     "conta": "",
+     "porque": "No sexto dia ele resolveu 20 exercícios, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -605,10 +605,10 @@
    "erradas": {
     "A": "18 não confere: o sexto dia vale a₁ + 15, e 18 exigiria a₁ = 3, com soma (3 + 30) × 5 = 165.",
     "B": "30 não confere: exigiria a₁ = 15, com soma (15 + 42) × 5 = 285.",
-    "C": "26 é o número de exercícios do oitavo dia (5 + 7 × 3).",
+    "C": "26 não confere: o sexto dia vale a₁ + 15, e 26 exigiria a₁ = 11, com soma (11 + 38) × 5 = 245.",
     "D": "24 não confere: exigiria a₁ = 9, com soma (9 + 36) × 5 = 225."
    },
-   "armadilha": "Somar 6 razões para chegar ao sexto dia: do 1º ao 6º são 5.",
+   "armadilha": "Somar 6 razões para chegar ao sexto dia: 5 + 6 × 3 = 23, que não está nas alternativas e leva a marcar a mais próxima, 24 (alternativa D). Do 1º ao 6º dia são 5 razões: 5 + 5 × 3 = 20.",
    "alerta": "",
    "essencial": {
     "pede": "O número de exercícios resolvidos no sexto dia.",
@@ -624,36 +624,16 @@
   ],
   "quadro": [
    {
-    "linha": "a₁₀ = a₁ + 9 · 3 = a₁ + 27",
+    "linha": "a₁₀ = a₁ + 9 × 3 = a₁ + 27",
     "nota": "último termo"
    },
    {
-    "linha": "(a₁ + a₁ + 27) · 10/2 = 185",
+    "linha": "(a₁ + a₁ + 27) × 10/2 = 185 → (2a₁ + 27) × 5 = 185 → 2a₁ + 27 = 37 → 2a₁ = 10 → a₁ = 5",
     "nota": "soma da PA"
    },
    {
-    "linha": "(2a₁ + 27) · 5 = 185",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "2a₁ + 27 = 37",
-    "nota": "divide por 5"
-   },
-   {
-    "linha": "2a₁ = 10",
-    "nota": "subtrai 27"
-   },
-   {
-    "linha": "a₁ = 5",
-    "nota": "divide por 2"
-   },
-   {
-    "linha": "a₆ = 5 + 5 · 3",
-    "nota": "cinco razões"
-   },
-   {
-    "linha": "a₆ = 20",
-    "nota": "sexto dia"
+    "linha": "a₆ = 5 + 5 × 3 = 20",
+    "nota": "sexto dia, cinco razões"
    }
   ],
   "visual": null,
@@ -666,7 +646,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6baf2b74": {
   "n": "61",
@@ -696,25 +679,18 @@
     {
      "faz": "Ache a duração do ciclo",
      "conta": "5 + 5 = 10 s",
-     "porque": "Cinco segundos acendendo e cinco apagando.",
+     "porque": "Cinco segundos acendendo, uma parte por segundo, e cinco apagando, também uma por segundo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os ciclos em 1 minuto",
      "conta": "60/10 = 6",
-     "porque": "1 minuto = 60 segundos.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conte as vezes em que fica todo aceso",
-     "conta": "uma vez por ciclo → 6 vezes (aos 5, 15, 25, 35, 45 e 55 s)",
-     "porque": "Em cada ciclo isso acontece no 5º segundo.",
+     "porque": "1 minuto = 60 s, e cada ciclo de 10 s tem exatamente um momento todo aceso (no 5º segundo do ciclo); então basta contar quantos ciclos cabem em 60 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "6 vezes → alternativa C",
-     "porque": "É o número de vezes em 1 minuto.",
+     "porque": "O display fica todo aceso aos 5, 15, 25, 35, 45 e 55 s; o próximo seria aos 65 s, fora do minuto. São 6 vezes: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -722,11 +698,11 @@
    "checagem": "Listando os instantes: totalmente aceso em 5 s, 15 s, 25 s, 35 s, 45 s e 55 s; o seguinte seria 65 s, fora do minuto. São 6.",
    "erradas": {
     "A": "1 vez seria se o display parasse depois de acender; o processo se repete indefinidamente.",
-    "B": "Quem marca B supõe que as partes se apagam todas de uma vez: ciclo de 5 + 1 = 6 s, e 60/6 = 10. Elas se apagam uma a uma; o ciclo dura 10 s.",
-    "D": "3 vezes não confere: seria uma vez a cada 20 s, e o ciclo completo dura 10 s.",
-    "E": "Quem marca E conta intervalos, não instantes: do 1º momento aceso (5 s) ao último (55 s) há 50/10 = 5 intervalos. Os momentos acesos são 6: 5, 15, 25, 35, 45 e 55 s."
+    "B": "10 sai de supor que as partes se apagam todas de uma vez: ciclo de 5 + 1 = 6 s e 60/6 = 10. Elas se apagam uma a uma, então o ciclo dura 5 + 5 = 10 s.",
+    "D": "O ciclo de acender e apagar dura 5 + 5 = 10 s, e o display fica todo aceso uma vez por ciclo: 60/10 = 6 vezes, não 3.",
+    "E": "5 sai de contar os intervalos entre os momentos acesos, e não os momentos: de 5 s a 55 s há 50/10 = 5 intervalos. Os momentos todo aceso são 6: 5, 15, 25, 35, 45 e 55 s."
    },
-   "armadilha": "Dividir 60 por 5 (12 vezes): o display só volta a ficar todo aceso depois de apagar e acender de novo, a cada 10 s.",
+   "armadilha": "Achar que as cinco partes se apagam de uma vez e usar ciclo de 6 s: 60/6 = 10 (alternativa B). Elas se apagam uma a uma, o ciclo dura 10 s, e são 6 vezes.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas vezes o display fica totalmente aceso em 1 minuto.",
@@ -742,20 +718,12 @@
   ],
   "quadro": [
    {
-    "linha": "ciclo = 5 + 5 = 10 s",
-    "nota": "acende e apaga"
+    "linha": "5 + 5 = 10 s",
+    "nota": "ciclo: acende e apaga"
    },
    {
-    "linha": "60/10 = 6 ciclos",
+    "linha": "60/10 = 6",
     "nota": "ciclos em 1 minuto"
-   },
-   {
-    "linha": "6 · 1 = 6",
-    "nota": "um aceso por ciclo"
-   },
-   {
-    "linha": "t = 5, 15, 25, 35, 45, 55 s",
-    "nota": "instantes todo aceso"
    }
   ],
   "visual": null,
@@ -768,7 +736,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbd39bc74": {
   "n": "58",

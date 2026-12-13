@@ -1421,20 +1421,20 @@
    "passos": [
     {
      "faz": "Teste o somatório da alternativa A",
-     "conta": "Σ (3n + 1), n de 1 a 20: a1 = 4 | a20 = 61 → ((4 + 61) · 20)/2 = 650",
-     "porque": "As parcelas 4, 7, 10, ... formam uma PA de razão 3; a soma dá exatamente 650. A é verdadeira.",
+     "conta": "a1 = 3 × 1 + 1 = 4 | a20 = 3 × 20 + 1 = 61 | ((4 + 61) × 20)/2 = 650",
+     "porque": "Σ (3n + 1), com n de 1 a 20, é a soma das parcelas 3n + 1 para n = 1, 2, ..., 20: 4, 7, 10, ..., 61. Elas formam uma PA (progressão aritmética: cada termo é o anterior mais o mesmo valor, aqui 3), e soma da PA = (primeiro + último) × n/2. Dá 650: a alternativa A é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste B, C e E pela condição 2b = a + c",
-     "conta": "B: f(x) = ax + b preserva diferenças iguais | C: 2n = m + p e n² = mp → (m − p)² = 0 | E: multiplicando por mnp → (m, n, p)",
-     "porque": "Função afim multiplica as diferenças pelo mesmo número; PA e PG ao mesmo tempo obriga m = p e daí n = m; em E, 1/np, 1/mp, 1/mn são m, n, p divididos por mnp, logo seguem em PA. As três são verdadeiras.",
+     "faz": "Teste as alternativas B, C e E",
+     "conta": "f(n) − f(m) = a(n − m) | f(p) − f(n) = a(p − n) | (m + p)² = 4mp → (m − p)² = 0 | 1/np = m/(mnp) | 1/mp = n/(mnp) | 1/mn = p/(mnp)",
+     "porque": "Três números estão em PA quando a diferença se repete; em PG, quando a razão se repete. Alternativa B: a função afim multiplica as diferenças pelo mesmo número a. Alternativa C: PA dá 2n = m + p e PG dá n² = mp; daí (m + p)² = 4mp, o que obriga m = p e n = m. Alternativa E: os três termos são m, n, p divididos por mnp, logo seguem em PA. As três são verdadeiras.",
      "tipo": "eliminar"
     },
     {
      "faz": "Some a PG infinita da alternativa D",
-     "conta": "x + x/3 + x/9 + ... → x/(1 − 1/3) → (3x)/2",
-     "porque": "A partir de x, a razão é 1/3, que está entre −1 e 1, então a soma infinita existe e vale o primeiro termo dividido por 1 menos a razão.",
+     "conta": "x + x/3 + x/9 + ... = x/(1 − 1/3) → x/(2/3) → (3x)/2",
+     "porque": "O 1 da frente fica de fora. A partir de x, cada termo é o anterior vezes 1/3: PG (progressão geométrica) de razão 1/3, entre −1 e 1. A soma infinita vale o primeiro termo dividido por 1 menos a razão.",
      "tipo": "calcular"
     },
     {
@@ -1445,20 +1445,20 @@
     },
     {
      "faz": "Ligue à alternativa incorreta",
-     "conta": "x = 2 ≠ 2/3 → D é falsa → alternativa D",
-     "porque": "O comando pede a INCORRETA, e a única afirmação falsa é a D.",
+     "conta": "",
+     "porque": "A solução é x = 2, e não 2/3: a afirmação da alternativa D é a falsa, e o comando pede a INCORRETA.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a afirmação de que a solução de 1 + x + x/3 + x/9 + x/27 + x/81 + ... = 4 é x = 2/3; a solução verdadeira é x = 2.",
    "checagem": "Substitua os dois valores na equação: com x = 2, 1 + (3 · 2)/2 = 1 + 3 = 4, fecha; com x = 2/3, 1 + (3 · 2/3)/2 = 1 + 1 = 2, que não é 4. A afirmação D falha.",
    "erradas": {
-    "A": "A é verdadeira: a soma da PA 4, 7, ..., 61 dá ((4 + 61) · 20)/2 = 650. Quem a marca costuma somar 20 parcelas iguais a 3n ou esquecer o +1 de cada termo (3 · 210 = 630).",
-    "B": "B é verdadeira: com f(x) = ax + b, f(n) − f(m) = a(n − m) e f(p) − f(n) = a(p − n); diferenças iguais continuam iguais.",
-    "C": "C é verdadeira: 2n = m + p e n² = mp dão (m + p)² = 4mp, ou seja, (m − p)² = 0; logo m = p e n = m.",
-    "E": "E é verdadeira: 1/np, 1/mp, 1/mn são m/(mnp), n/(mnp), p/(mnp); como m, n, p está em PA, a sequência também está."
+    "A": "Quem esquece o + 1 de cada parcela soma só 3 × (1 + 2 + … + 20) = 3 × 210 = 630, acha a igualdade errada e marca esta. Com o + 1, as parcelas 4, 7, …, 61 formam uma PA e somam ((4 + 61) × 20)/2 = 650: a afirmação é verdadeira.",
+    "B": "A afirmação é verdadeira: com f(x) = ax + b, f(n) − f(m) = a(n − m) e f(p) − f(n) = a(p − n); diferenças iguais continuam iguais.",
+    "C": "A afirmação é verdadeira: 2n = m + p e n² = mp dão (m + p)² = 4mp, ou seja, (m − p)² = 0; logo m = p e n = m.",
+    "E": "A afirmação é verdadeira: 1/np, 1/mp, 1/mn são m/(mnp), n/(mnp), p/(mnp); como m, n, p está em PA, a sequência também está."
    },
-   "armadilha": "O comando pede a INCORRETA, e o 1 da frente não faz parte da PG: quem soma 1 + x + x/3 + ... como uma PG só erra a equação.",
+   "armadilha": "Esquecer o + 1 das parcelas da alternativa A: 3 × (1 + 2 + … + 20) = 630 ≠ 650, e ela parece a incorreta, alternativa A. Com o + 1 a soma dá 650; a incorreta é a D, que tem solução x = 2, não 2/3.",
    "alerta": "",
    "essencial": {
     "pede": "A única afirmação falsa sobre PA, PG e somatório.",
@@ -1474,20 +1474,12 @@
   ],
   "quadro": [
    {
-    "linha": "x + x/3 + x/9 + ... = x/(1 − 1/3)",
+    "linha": "x + x/3 + x/9 + ... = x/(1 − 1/3) → x/(2/3) → (3x)/2",
     "nota": "soma da PG infinita de razão 1/3"
    },
    {
-    "linha": "x/(1 − 1/3) = (3x)/2",
-    "nota": "1 − 1/3 = 2/3; dividir por 2/3 é multiplicar por 3/2"
-   },
-   {
-    "linha": "1 + (3x)/2 = 4 → (3x)/2 = 3",
-    "nota": "o 1 passa subtraindo"
-   },
-   {
-    "linha": "3x = 6 → x = 2",
-    "nota": "o 2 passa multiplicando e o 3 dividindo"
+    "linha": "1 + (3x)/2 = 4 → (3x)/2 = 3 → 3x = 6 → x = 2",
+    "nota": "o 1 passa subtraindo, o 2 multiplicando e o 3 dividindo"
    }
   ],
   "visual": null,
@@ -1500,7 +1492,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5d2762a2": {
   "n": "28",

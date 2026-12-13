@@ -30,8 +30,8 @@
    "passos": [
     {
      "faz": "Escreva f(n + 2) e f(n + 3)",
-     "conta": "f(n + 2) = f(n + 1) + f(n) → f(n + 3) = f(n + 2) + f(n + 1) = 2f(n + 1) + f(n)",
-     "porque": "f(n + 3) é a soma dos dois anteriores; troque f(n + 2) pelo que já foi escrito e junte os f(n + 1).",
+     "conta": "f(n + 2) = f(n + 1) + f(n) | f(n + 3) = f(n + 2) + f(n + 1) = [f(n + 1) + f(n)] + f(n + 1) = 2f(n + 1) + f(n)",
+     "porque": "A regra f(n + 2) = f(n + 1) + f(n) vale para todo n; trocando n por n + 1 nela, f(n + 3) = f(n + 2) + f(n + 1). Depois troque f(n + 2) pelo que já foi escrito e junte os f(n + 1).",
      "tipo": "calcular"
     },
     {
@@ -48,20 +48,19 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "f(n + 5) = 5f(n + 1) + 3f(n) → alternativa D",
-     "porque": "A pergunta é f(n + 5) em função de f(n + 1) e f(n), exatamente a expressão obtida.",
+     "porque": "A pergunta é f(n + 5) em função de f(n + 1) e f(n): 5f(n + 1) + 3f(n), a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — f(n + 5) = 5f(n + 1) + 3f(n)",
    "checagem": "Teste com n = 1: f(6) = 8 e 5f(2) + 3f(1) = 5 + 3 = 8. Com n = 2: f(7) = 13 e 5f(3) + 3f(2) = 10 + 3 = 13. Fecha nos dois.",
    "erradas": {
-    "A": "Quem marca A aplica a regra uma vez só e para em f(n + 2) = f(n + 1) + f(n). Faltam três degraus até f(n + 5). Com n = 1 dá 2, mas f(6) = 8.",
-    "B": "Quem marca B para em f(n + 3), que é 2f(n + 1) + f(n), e ainda inverte os coeficientes. Faltam dois degraus até f(n + 5). Com n = 1 dá 3, mas f(6) = 8.",
-    "C": "Quem marca C chega a f(n + 4) = 3f(n + 1) + 2f(n), mas inverte os coeficientes e ainda fica um degrau antes de f(n + 5). Com n = 1 dá 5, mas f(6) = 8.",
-    "E": "Quem marca E sobe um degrau a mais: f(n + 6) = 8f(n + 1) + 5f(n), e ainda inverte os coeficientes. Com n = 1 dá 5 + 8 = 13, mas f(6) = 8."
+    "A": "f(n + 1) + f(n) sai de aplicar a regra uma vez só: é f(n + 2), e faltam três degraus até f(n + 5). Com n = 1 dá 1 + 1 = 2, mas f(6) = 8.",
+    "B": "f(n + 1) + 2f(n) sai de parar em f(n + 3) = 2f(n + 1) + f(n) e ainda trocar os coeficientes de lugar. Com n = 1 dá 1 + 2 = 3, mas f(6) = 8.",
+    "C": "2f(n + 1) + 3f(n) sai de parar em f(n + 4) = 3f(n + 1) + 2f(n) e trocar os coeficientes de lugar. Com n = 1 dá 2 + 3 = 5, mas f(6) = 8.",
+    "E": "5f(n + 1) + 8f(n) sai de subir um degrau a mais, até f(n + 6) = 8f(n + 1) + 5f(n), e trocar os coeficientes de lugar. Com n = 1 dá 5 + 8 = 13, mas f(6) = 8."
    },
-   "armadilha": "Cada degrau tem de somar as DUAS expressões anteriores; somar só uma ou trocar os coeficientes leva às erradas.",
+   "armadilha": "Parar antes de f(n + 5): aplicar a regra uma vez só dá f(n + 2) = f(n + 1) + f(n), a alternativa A. É preciso subir degrau por degrau até f(n + 5), somando as duas expressões anteriores a cada vez.",
    "alerta": "",
    "essencial": {
     "pede": "f(n + 5) escrito com f(n + 1) e f(n), na sequência de Fibonacci.",
@@ -81,15 +80,15 @@
     "nota": "regra dada"
    },
    {
-    "linha": "f(n + 3) = 2f(n + 1) + f(n)",
+    "linha": "f(n + 3) = f(n + 2) + f(n + 1) = [f(n + 1) + f(n)] + f(n + 1) = 2f(n + 1) + f(n)",
     "nota": "soma das duas anteriores"
    },
    {
-    "linha": "f(n + 4) = 3f(n + 1) + 2f(n)",
+    "linha": "f(n + 4) = f(n + 3) + f(n + 2) = [2f(n + 1) + f(n)] + [f(n + 1) + f(n)] = 3f(n + 1) + 2f(n)",
     "nota": "soma das duas anteriores"
    },
    {
-    "linha": "f(n + 5) = 5f(n + 1) + 3f(n)",
+    "linha": "f(n + 5) = f(n + 4) + f(n + 3) = [3f(n + 1) + 2f(n)] + [2f(n + 1) + f(n)] = 5f(n + 1) + 3f(n)",
     "nota": "soma das duas anteriores"
    }
   ],
@@ -103,7 +102,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P465499f1": {
   "n": "46",

@@ -602,37 +602,37 @@
    "passos": [
     {
      "faz": "Descubra a regra",
-     "conta": "2², 3², 5², 7², 11²",
-     "porque": "As bases são os primos em ordem crescente.",
+     "conta": "4 = 2² | 9 = 3² | 25 = 5² | 49 = 7² | 121 = 11²",
+     "porque": "As bases 2, 3, 5, 7, 11 são os números primos (maiores que 1 e divisíveis só por 1 e por eles mesmos) em ordem crescente: a lista é a dos quadrados dos primos.",
      "tipo": "localizar"
     },
     {
      "faz": "Liste os primos até o nono",
      "conta": "2, 3, 5, 7, 11, 13, 17, 19, 23",
-     "porque": "O oitavo é 19 e o nono é 23.",
+     "porque": "Depois do 11, 12, 14, 15 = 3 × 5, 16, 18, 20, 21 = 3 × 7 e 22 não são primos. O oitavo primo é 19 e o nono é 23.",
      "tipo": "localizar"
     },
     {
      "faz": "Eleve ao quadrado",
      "conta": "19² = 361 | 23² = 529",
-     "porque": "Oitavo e nono números da lista.",
+     "porque": "19² e 23² são o oitavo e o nono números da lista.",
      "tipo": "calcular"
     },
     {
      "faz": "Some e conclua",
-     "conta": "361 + 529 = 890 → alternativa C",
-     "porque": "É a soma pedida.",
+     "conta": "361 + 529 = 890",
+     "porque": "É a soma do oitavo com o nono número: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 890.",
    "checagem": "A lista completa até o nono: 4, 9, 25, 49, 121, 169, 289, 361, 529.",
    "erradas": {
-    "A": "790 não confere: 790 − 361 = 429, que não é quadrado perfeito, e o nono número tem de ser o quadrado de um primo.",
-    "B": "970 troca a ordem dos algarismos de 890.",
-    "D": "980 não confere: 980 − 361 = 619, que não é quadrado perfeito, e o nono número tem de ser o quadrado de um primo."
+    "A": "O oitavo e o nono primos são 19 e 23: 19² + 23² = 361 + 529 = 890, não 790.",
+    "B": "O oitavo e o nono primos são 19 e 23: 19² + 23² = 361 + 529 = 890, não 970.",
+    "D": "O oitavo e o nono primos são 19 e 23: 19² + 23² = 361 + 529 = 890, não 980."
    },
-   "armadilha": "Incluir um número que não é primo (como 9, 15 ou 21) na lista das bases.",
+   "armadilha": "Trocar o 19 pelo 21 na lista dos primos: 21² + 23² = 441 + 529 = 970 (alternativa B). Mas 21 = 3 × 7 não é primo; o oitavo primo é 19, o nono é 23, e a soma é 361 + 529 = 890.",
    "alerta": "",
    "essencial": {
     "pede": "A soma do oitavo com o nono número da lista.",
@@ -647,14 +647,6 @@
    }
   ],
   "quadro": [
-   {
-    "linha": "4, 9, 25, 49, 121 = 2², 3², 5², 7², 11²",
-    "nota": "quadrados dos primos"
-   },
-   {
-    "linha": "primos: 2, 3, 5, 7, 11, 13, 17, 19, 23",
-    "nota": "até o nono"
-   },
    {
     "linha": "19² = 361",
     "nota": "oitavo número"
@@ -678,7 +670,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P372f7983": {
   "n": "54",
@@ -1488,13 +1483,13 @@
     "texto": "Com fatorial e potência, o jeito mais limpo de comparar dois termos seguidos é dividir um pelo outro: quase tudo se cancela. A desigualdade b(n+1) > b(n) vira razão maior que 1, que vira uma inequação do 2º grau em n. A pergunta é o maior n que ainda satisfaz essa inequação.",
     "formulas": [
      "b(n+1) > b(n) ⇔ b(n+1)/b(n) > 1 (termos positivos)",
-     "(n + 1)! = (n + 1) · n!",
-     "5^(n+1) = 5 · 5^n"
+     "(n + 1)! = (n + 1) × n!",
+     "5^(n+1) = 5 × 5^n"
     ],
     "simbolos": [
      [
       "n!",
-      "fatorial: 1 · 2 · 3 · ... · n"
+      "fatorial: 1 × 2 × 3 × ... × n"
      ],
      [
       "bn",
@@ -1510,8 +1505,8 @@
    "passos": [
     {
      "faz": "Monte a razão entre termos seguidos",
-     "conta": "b(n+1)/b(n) = [(2n + 3) · 5^(n+1) / (n + 1)!] · [n! / ((2n + 1) · 5^n)] → b(n+1)/b(n) = (5(2n + 3))/((n + 1)(2n + 1))",
-     "porque": "5^(n+1) dividido por 5^n sobra 5, e n! dividido por (n + 1)! sobra 1/(n + 1). Como os termos são positivos, comparar com 1 equivale a comparar os termos.",
+     "conta": "b(n+1)/b(n) = [((2n + 3) × 5^(n+1))/(n + 1)!] × [n!/((2n + 1) × 5^n)] → b(n+1)/b(n) = (5(2n + 3))/((n + 1)(2n + 1))",
+     "porque": "A fórmula dada é bn = ((2n + 1) × 5^n)/n!, em que n! (fatorial) é o produto 1 × 2 × ... × n. Para b(n+1), troque n por n + 1: 2(n + 1) + 1 = 2n + 3, 5^(n+1) e (n + 1)!. Como 5^(n+1) = 5 × 5^n e (n + 1)! = (n + 1) × n!, sobra 5 em cima e (n + 1) embaixo. Os termos são positivos, então b(n+1) > b(n) é o mesmo que a razão ser maior que 1.",
      "tipo": "calcular"
     },
     {
@@ -1522,31 +1517,30 @@
     },
     {
      "faz": "Ache a raiz positiva",
-     "conta": "n = (7 + √161)/4 ≈ (7 + 12,69)/4 ≈ 4,92",
-     "porque": "A parábola 2n² − 7n − 14 é negativa entre as raízes; a raiz negativa não interessa, então vale n < 4,92.",
+     "conta": "Δ = (−7)² − 4 × 2 × (−14) = 49 + 112 = 161 | n = (7 + √161)/4 ≈ (7 + 12,69)/4 ≈ 4,92",
+     "porque": "Pela fórmula de Bhaskara, as raízes de 2n² − 7n − 14 = 0 são n = (7 ± √Δ)/(2 × 2), com Δ = b² − 4ac (a = 2, b = −7, c = −14). Como o número que multiplica n² é positivo, a expressão é negativa entre as raízes; a outra raiz é negativa, então vale n < 4,92.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste os naturais na fronteira",
-     "conta": "n = 4: 2 · 16 − 28 − 14 = −10 < 0 (vale) ; n = 5: 2 · 25 − 35 − 14 = 1 > 0 (não vale)",
+     "conta": "n = 4: 2 × 16 − 28 − 14 = −10 < 0 | n = 5: 2 × 25 − 35 − 14 = 1 > 0",
      "porque": "Conferir os dois naturais em volta da raiz evita erro de arredondamento.",
      "tipo": "comparar"
     },
     {
      "faz": "Responda o maior n",
-     "conta": "maior n com b(n+1) > b(n): n = 4 → alternativa C",
-     "porque": "Para n = 4 ainda há crescimento (b5 > b4); a partir de n = 5 a sequência passa a cair.",
+     "porque": "Para n = 4 ainda há crescimento (b5 > b4); a partir de n = 5 a sequência cai. O maior n é 4, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 4",
-   "checagem": "Calcule os termos: b4 = (9 · 625)/24 = 234,375, b5 = (11 · 3125)/120 ≈ 286,46 e b6 = (13 · 15625)/720 ≈ 282,12. Sobe de b4 para b5 e desce de b5 para b6.",
+   "checagem": "Calcule os termos: b4 = (9 × 625)/24 = 234,375, b5 = (11 × 3125)/120 ≈ 286,46 e b6 = (13 × 15625)/720 ≈ 282,12. Sobe de b4 para b5 e desce de b5 para b6.",
    "erradas": {
-    "A": "Quem marca A cancela (2n + 3) com (2n + 1) na razão, como se fossem iguais: sobra 5/(n + 1) > 1, ou seja, n < 4, e o maior natural vira 3.",
+    "A": "3 sai de cancelar (2n + 3) com (2n + 1) na razão, como se fossem iguais: sobra 5/(n + 1) > 1, ou seja, n < 4, e o maior natural vira 3. Mas 2n + 3 e 2n + 1 são diferentes e não se cancelam.",
     "B": "5 sai de responder a posição do maior termo, b5. A pergunta é o maior n com b(n+1) > b(n); para n = 5, b6 ≈ 282,12 < b5 ≈ 286,46.",
-    "D": "Quem marca D calcula termos até a sequência cair e responde 6, a posição do primeiro termo menor: b6 ≈ 282,12 < b5 ≈ 286,46. O pedido é o maior n com b(n+1) > b(n)."
+    "D": "6 sai de calcular os termos até a sequência cair e responder a posição do primeiro termo menor: b6 ≈ 282,12 < b5 ≈ 286,46. O pedido é o maior n com b(n+1) > b(n), e para n = 6 já vale b7 < b6."
    },
-   "armadilha": "O maior termo é b5, mas a pergunta é o maior n com b(n+1) > b(n), que é n = 4 (b5 > b4).",
+   "armadilha": "O maior termo é b5, e responder 5 leva à alternativa B; mas a pergunta é o maior n com b(n+1) > b(n), que é n = 4 (b5 > b4).",
    "alerta": "",
    "essencial": {
     "pede": "O maior natural n com b(n+1) > b(n).",
@@ -1566,20 +1560,20 @@
     "nota": "cancela 5^n e n!"
    },
    {
-    "linha": "10n + 15 > 2n² + 3n + 1",
-    "nota": "razão maior que 1"
-   },
-   {
     "linha": "2n² − 7n − 14 < 0",
     "nota": "tudo para um lado"
    },
    {
-    "linha": "n < (7 + √161)/4 ≈ 4,92",
+    "linha": "n = (7 + √161)/4 ≈ (7 + 12,69)/4 ≈ 4,92",
     "nota": "raiz positiva"
    },
    {
-    "linha": "n = 4: −10 < 0 ; n = 5: 1 > 0",
-    "nota": "maior natural: 4"
+    "linha": "n = 4: 2 × 16 − 28 − 14 = −10 < 0",
+    "nota": "ainda cresce"
+   },
+   {
+    "linha": "n = 5: 2 × 25 − 35 − 14 = 1 > 0",
+    "nota": "já cai: maior n é 4"
    }
   ],
   "visual": null,
@@ -1592,7 +1586,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd24a7c2a": {
   "n": "53",
@@ -1987,37 +1984,37 @@
     },
     {
      "faz": "Some a PG infinita",
-     "conta": "a₁ = 2^x e q = 1/2 → soma = 2^x/(1 − 1/2) = 2^x/(1/2) = 2 · 2^x = 2^(x+1)",
-     "porque": "Cada termo é a metade do anterior; como |q| < 1, a soma infinita existe.",
+     "conta": "q = 2^(x−1)/2^x = 1/2 | S = 2^x/(1 − 1/2) → 2^x/(1/2) → 2 × 2^x → 2^(x+1)",
+     "porque": "Cada termo é a metade do anterior: PG (progressão geométrica, cada termo é o anterior vezes a mesma razão q) de primeiro termo a₁ = 2^x e razão q = 1/2. Uma PG infinita com −1 < q < 1 tem soma S = a₁/(1 − q); dividir por 1/2 é multiplicar por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o logaritmo",
      "conta": "2^(x+1) = 9 → x + 1 = log₂ 9 → x + 1 = 2 log₂ 3",
-     "porque": "O expoente é o logaritmo de 9 na base 2, e 9 = 3².",
+     "porque": "Pela definição de logaritmo, 2^k = 9 quer dizer k = log₂ 9 (o expoente que se dá ao 2 para obter 9). Como 9 = 3², log₂ 3² = 2 log₂ 3: o expoente sai multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole x",
-     "conta": "x + 1 = 2 log₂ 3 → x = −1 + 2 log₂ 3",
+     "conta": "x = −1 + 2 log₂ 3",
      "porque": "O 1 passa para o outro lado subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "x = −1 + 2 log₂ 3 → alternativa B",
-     "porque": "É a forma exata da alternativa B.",
+     "conta": "",
+     "porque": "x = −1 + 2 log₂ 3 é a forma exata da alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — x = −1 + 2log2(3), isto é, x = −1 + 2 log₂ 3.",
    "checagem": "Valor numérico: log₂ 3 ≈ 1,585, então x ≈ 2,17. Então 2^(x+1) ≈ 2^(3,17) ≈ 9, e 9 − 9 = 0: a soma infinita cancela o 9.",
    "erradas": {
-    "A": "A não confere: com x = −1 − 2log₂ 3, a soma vale 2^(x+1) = 1/9, e 9 − 1/9 ≠ 0. O sinal do logaritmo está trocado.",
-    "C": "C não confere: com x = −2 − log₂ 3, a soma vale 2^(x+1) = 1/6, e 9 − 1/6 ≠ 0.",
-    "D": "D não confere: com x = −2 + log₂ 3, a soma vale 2^(x+1) = 3/2, e 9 − 3/2 ≠ 0."
+    "A": "Com x = −1 − 2 log₂ 3, x + 1 = −2 log₂ 3 e a soma vale 2^(x+1) = 1/9, e não 9: o sinal do logaritmo está trocado.",
+    "C": "Com x = −2 − log₂ 3, a soma vale 2^(x+1) = 2^(−1 − log₂ 3) = 1/6, e não 9.",
+    "D": "Com x = −2 + log₂ 3, a soma vale 2^(x+1) = 2^(−1 + log₂ 3) = 3/2, e não 9."
    },
-   "armadilha": "Parar a soma no termo 2^(x−n), como se a PG fosse finita: as reticências finais indicam infinitos termos, e a soma fecha em 2^(x+1).",
+   "armadilha": "Trocar o sinal do logaritmo e marcar −1 − 2 log₂ 3, alternativa A: de 2^(x+1) = 9 sai x + 1 = log₂ 9 = 2 log₂ 3, positivo, porque 9 é maior que 1.",
    "alerta": "",
    "essencial": {
     "pede": "A solução da equação com uma soma infinita de potências de 2.",
@@ -2033,19 +2030,15 @@
   ],
   "quadro": [
    {
-    "linha": "2^x + 2^(x−1) + 2^(x−2) + ... = 9",
+    "linha": "9 − 2^x − 2^(x−1) − 2^(x−2) − ... = 0 → 2^x + 2^(x−1) + 2^(x−2) + ... = 9",
     "nota": "isolar a soma"
    },
    {
-    "linha": "2^x/(1 − 1/2) = 9",
+    "linha": "q = 2^(x−1)/2^x = 1/2 | S = 2^x/(1 − 1/2) → 2^x/(1/2) → 2 × 2^x → 2^(x+1)",
     "nota": "PG infinita de razão 1/2"
    },
    {
-    "linha": "2^(x+1) = 9",
-    "nota": "dividir por 1/2 dobra"
-   },
-   {
-    "linha": "x + 1 = 2 log₂ 3",
+    "linha": "2^(x+1) = 9 → x + 1 = log₂ 9 → x + 1 = 2 log₂ 3",
     "nota": "log₂ 9 = 2 log₂ 3"
    },
    {
@@ -2063,7 +2056,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P913c42a6": {
   "n": "52",
