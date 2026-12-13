@@ -1040,20 +1040,19 @@
    "passos": [
     {
      "faz": "Troque 7ˣ por y",
-     "conta": "7^(4x) − 10 · 7^(3x) + 17 · 7^(2x) + 40 · 7ˣ = 12 · 7 → y⁴ − 10y³ + 17y² + 40y − 84 = 0",
-     "porque": "Cada 7^(kx) é y^k. O 12 · 7 = 84 passa para a esquerda subtraindo.",
+     "conta": "7^(4x) − 10 × 7^(3x) + 17 × 7^(2x) + 40 × 7ˣ = 12 × 7 → y⁴ − 10y³ + 17y² + 40y − 84 = 0",
+     "porque": "Com y = 7ˣ, 7^(kx) = (7ˣ)^k = y^k, porque potência de potência multiplica os expoentes. O 12 × 7 = 84 passa para a esquerda subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Fatore o polinômio",
-     "conta": "y⁴ − 10y³ + 17y² + 40y − 84 = 0 → (y − 2)(y − 3)(y − 7)(y + 2) = 0",
-     "porque": "y = 2 e y = 7 zeram o polinômio (16 − 80 + 68 + 80 − 84 = 0). Dividindo por (y − 2)(y − 7) = y² − 9y + 14, sobra y² − y − 6 = (y − 3)(y + 2).",
+     "conta": "(y − 2)(y − 7)(y² − y − 6) = 0 → (y − 2)(y − 7)(y − 3)(y + 2) = 0",
+     "porque": "Raízes inteiras estão entre os divisores de 84. y = 2: 16 − 80 + 68 + 80 − 84 = 0; y = 7: 2401 − 3430 + 833 + 280 − 84 = 0. Dividindo por (y − 2)(y − 7) = y² − 9y + 14, sobra y² − y − 6 = (y − 3)(y + 2).",
      "tipo": "calcular"
     },
     {
      "faz": "Descarte a raiz negativa",
-     "conta": "7ˣ = −2 → sem solução real",
-     "porque": "7ˣ é sempre positivo. Ficam y = 2, 3 e 7: só três raízes reais x.",
+     "porque": "7ˣ é sempre positivo, então 7ˣ = −2 não tem solução real. Ficam y = 2, 3 e 7: três raízes x.",
      "tipo": "eliminar"
     },
     {
@@ -1064,20 +1063,20 @@
     },
     {
      "faz": "Teste a desigualdade triangular",
-     "conta": "log₇ 2 + log₇ 3 = log₇ 6 → log₇ 6 < 1 → não fecha triângulo → alternativa E",
-     "porque": "Com três segmentos, o único polígono possível é o triângulo. A soma dos dois menores, log₇ 6 ≈ 0,92, não passa do maior, que é 1, porque 6 < 7.",
+     "conta": "log₇ 2 + log₇ 3 = log₇ 6 ≈ 0,92 | 0,92 < 1",
+     "porque": "Com três segmentos, o único polígono possível é o triângulo, e ele só fecha se o maior lado for menor que a soma dos outros dois (desigualdade triangular). Soma de logs de mesma base é o log do produto: log₇ 2 + log₇ 3 = log₇ 6, menor que log₇ 7 = 1 porque 6 < 7. Não fecha: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — não é possível construir qualquer polígono",
    "checagem": "Substitua as raízes: para y = 3, 81 − 270 + 153 + 120 = 84; para y = 7, 2401 − 3430 + 833 + 280 = 84. E pela ordem de grandeza: 2 · 3 = 6 < 7 confirma log₇ 6 < 1 sem calculadora.",
    "erradas": {
-    "A": "Triângulo escaleno não confere: os três lados seriam log₇ 2, log₇ 3 e 1, mas log₇ 2 + log₇ 3 = log₇ 6 < 1, e a desigualdade triangular falha.",
-    "B": "Triângulo isósceles não confere: as três raízes são diferentes (≈ 0,356, ≈ 0,565 e 1), e nem triângulo elas formam.",
+    "A": "Triângulo escaleno (três lados diferentes) é o que se espera de log₇ 2, log₇ 3 e 1. Mas três medidas só fecham triângulo se o maior lado for menor que a soma dos outros dois: log₇ 2 + log₇ 3 = log₇ 6 ≈ 0,92 < 1.",
+    "B": "Triângulo isósceles sai de olhar as raízes em y e ver 2 e −2 com o mesmo módulo, como dois lados iguais. Mas y = −2 não dá x real, e os lados são log₇ 2 ≈ 0,356, log₇ 3 ≈ 0,565 e 1, todos diferentes e que nem fecham triângulo.",
     "C": "Quadrilátero sai de contar y = −2 como quarta raiz. Mas 7ˣ = −2 não tem solução real; são só três segmentos.",
-    "D": "Pentágono não confere: exigiria cinco segmentos, e um polinômio de 4º grau em y dá no máximo quatro raízes; aqui só três servem."
+    "D": "Pentágono pede cinco segmentos, e o polinômio de 4º grau em y tem no máximo quatro raízes. O engano mais perto é contar raízes a mais, como y = −2; mesmo assim seriam só quatro, e aqui só três servem."
    },
-   "armadilha": "Contar as quatro raízes do polinômio: y = −2 não vem de nenhum x real, porque 7ˣ é sempre positivo.",
+   "armadilha": "Contar as quatro raízes do polinômio e marcar quadrilátero, alternativa C: y = −2 não vem de nenhum x real, porque 7ˣ é sempre positivo.",
    "alerta": "",
    "essencial": {
     "pede": "Que polígono, se algum, se forma com segmentos de comprimento igual ao módulo das raízes reais não nulas.",
@@ -1094,7 +1093,7 @@
   "quadro": [
    {
     "linha": "y⁴ − 10y³ + 17y² + 40y − 84 = 0",
-    "nota": "y = 7ˣ; 12 · 7 = 84"
+    "nota": "y = 7ˣ; 12 × 7 = 84"
    },
    {
     "linha": "(y − 2)(y − 7)(y² − y − 6) = 0",
@@ -1105,11 +1104,11 @@
     "nota": "fatorar o 2º grau"
    },
    {
-    "linha": "x = log₇ 2, log₇ 3, 1",
-    "nota": "y = −2 não serve"
+    "linha": "x = 1",
+    "nota": "7¹ = 7"
    },
    {
-    "linha": "log₇ 2 + log₇ 3 = log₇ 6 < 1",
+    "linha": "log₇ 2 + log₇ 3 = log₇ 6 ≈ 0,92",
     "nota": "desigualdade triangular falha"
    }
   ],
@@ -1123,7 +1122,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd117e3ee": {
   "n": "7",

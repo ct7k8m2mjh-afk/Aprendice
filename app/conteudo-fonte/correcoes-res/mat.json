@@ -12175,5 +12175,190 @@
    "chave": "Resolver 1,1^t > 1,5 por logaritmo, com log 2 = 1 − log 5 e log 1,1 = log 11 − 1, o que dá t > 4,25.",
    "cuidado": "O dado traz log 11, não log 1,1; usar 1,0414 como log 1,1 faz a marca cair antes da 1.ª semana."
   }
+ },
+ "Pa51952e": {
+  "antes": {
+   "texto": "Aqui a palavra intervalo não significa diferença, significa divisão: o intervalo entre duas notas é a frequência maior dividida pela menor. E o enunciado avisa que somar intervalos corresponde a multiplicar essas razões. Então n tons e m semitons vira uma multiplicação de potências. O caminho é escrever tudo como potência de 2 e de 3: quando duas potências de mesma base são iguais, os expoentes também são.",
+   "formulas": [
+    "(9/8)^n × (256/243)^m = frequência maior/frequência menor",
+    "9/8 = 3²/2³ e 256/243 = 2⁸/3⁵"
+   ],
+   "simbolos": [
+    [
+     "Hz",
+     "hertz: número de vibrações por segundo, a unidade em que se mede a frequência de uma nota"
+    ],
+    [
+     "n",
+     "quantos intervalos de um tom cabem entre as duas notas"
+    ],
+    [
+     "m",
+     "quantos intervalos de um semitom cabem entre as duas notas"
+    ],
+    [
+     "2⁸",
+     "o número 2 multiplicado por ele mesmo 8 vezes, que dá 256"
+    ]
+   ]
+  },
+  "pista": "Comece dividindo 990 por 220 e simplifique a fração até o osso. Depois quebre 8, 9, 243 e 256 em fatores primos: só vão aparecer os números 2 e 3, e é isso que faz a questão fechar.",
+  "passos": [
+   {
+    "faz": "Calcule a razão entre as duas frequências",
+    "conta": "990/220 = 9/2",
+    "porque": "O intervalo entre duas notas é, pela definição dada no enunciado, a razão entre suas frequências. Dividi 990 e 220 por 110 para simplificar.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte a equação do enunciado",
+    "conta": "(9/8)^n × (256/243)^m = 9/2",
+    "porque": "Somar n tons com m semitons corresponde a multiplicar a razão do tom n vezes pela razão do semitom m vezes. Multiplicar um mesmo fator várias vezes é exatamente o que a potência escreve de forma curta.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Troque cada número por fatores primos",
+    "conta": "9 = 3² | 8 = 2³ | 256 = 2⁸ | 243 = 3⁵",
+    "porque": "Todos esses números só têm 2 e 3 como fatores primos. Escrever assim deixa tudo na mesma língua e permite comparar expoentes no fim.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte os expoentes de cada base",
+    "conta": "3^(2n − 5m) × 2^(8m − 3n) = 3² × 2^(−1)",
+    "porque": "Elevar 3²/2³ a n multiplica cada expoente por n, e o mesmo vale para 2⁸/3⁵ elevado a m. Potências de mesma base multiplicadas somam expoentes, e o que divide entra com expoente negativo: 9/2 = 3² × 2^(−1), porque 1/2 = 2^(−1).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Iguale os expoentes base por base",
+    "conta": "2n − 5m = 2 | 8m − 3n = −1",
+    "porque": "Os dois lados são o mesmo número escrito como produto de potências de 2 e de 3. Só existe um jeito de escrever um número assim, então o expoente do 3 de um lado tem de ser igual ao do outro, e o mesmo para o 2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva o sistema",
+    "conta": "n = (2 + 5m)/2 → 8m − 3 × (2 + 5m)/2 = −1 → 16m − 6 − 15m = −2 → m = 4",
+    "porque": "Isolei o n na equação mais simples e substituí na outra. Multipliquei os dois lados por 2 para sumir com a divisão antes de abrir os parênteses.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache n e some",
+    "conta": "2n − 5 × 4 = 2 → 2n = 22 → n = 11 | m + n = 4 + 11 = 15",
+    "porque": "Com o m conhecido, volto na primeira equação. A pergunta pede a soma m + n, não cada um separado: 15, alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — 15, formado por 11 tons e 4 semitons",
+  "checagem": "Confira pelo lado musical. Uma oitava (dobrar a frequência) vale, nessa escala, 5 tons e 2 semitons, porque (9 ÷ 8) elevado a 5 × (256 ÷ 243) elevado a 2 dá exatamente 2. De 220 Hz para 990 Hz a razão é 4,5, que é 2 × 2 × 1,125, ou seja duas oitavas mais um tom. Duas oitavas valem 10 tons e 4 semitons; com o tom extra ficam 11 tons e 4 semitons, somando 15.",
+  "erradas": {
+   "A": "Quem usou a oitava do piano moderno, em que 1 oitava vale 6 tons inteiros e não existe o semitom de 256/243. Contando 990/220 como duas oitavas mais um tom, dá 6 + 6 + 1 = 13 tons e nenhum semitom. Mas na escala pitagórica a oitava é 5 tons e 2 semitons, e o enunciado dá justamente essas duas razões.",
+   "B": "Quem contou certo que a oitava vale 5 tons e 2 semitons, ou seja 7 intervalos, e fez duas oitavas: 2 × 7 = 14. Esqueceu o tom que sobra, porque 990/220 = 4,5 não é só duas oitavas (que dariam 4) e sim duas oitavas vezes 9/8.",
+   "D": "Quem misturou as duas escalas: contou cada oitava como 6 tons e ainda manteve os 2 semitons, dando 2 × (6 + 2) = 16 intervalos para as duas oitavas, sem o tom extra. A contagem fica inchada porque o mesmo pedaço da escala é contado como tom e como semitom ao mesmo tempo.",
+   "E": "Quem fez a mesma mistura da alternativa D (6 tons mais 2 semitons por oitava, dando 16) e ainda somou o tom que falta: 16 + 1 = 17. O erro de origem é o mesmo: usar 6 tons por oitava em vez dos 5 tons e 2 semitons que as razões do enunciado produzem."
+  },
+  "armadilha": "Parar em duas oitavas: 990/220 = 4,5 não é 4. Quem conta só duas oitavas (10 tons e 4 semitons) marca 14, alternativa B; falta o tom extra, 4,5 = 4 × 9/8, e o total é 15.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Achar m + n, com n tons e m semitons entre 220 Hz e 990 Hz na escala pitagórica.",
+   "chave": "Igualar (9/8)^n × (256/243)^m a 9/2 em fatores primos: 2n − 5m = 2 e 8m − 3n = −1, logo m = 4 e n = 11.",
+   "cuidado": "Somar intervalos é multiplicar razões, não somar frações; e a oitava aqui vale 5 tons e 2 semitons."
+  }
+ },
+ "E57d7680": {
+  "enun": "Geraldo depositou R$ 1.000,00 em uma conta de investimento que rende p% por ano. Não tendo feito mais nenhum depósito nessa conta, após 30 anos, o saldo era de R$ 120.000,00. Usando log₁₀ 2 = 0,301, log₁₀ 3 = 0,477 e 10 elevado a 0,0231 = K, o valor de p é",
+  "alts": {
+   "A": "100 (K³ − 1)",
+   "B": "100 (1 − 1 ÷ K²)",
+   "C": "100 (K² − 1)",
+   "D": "100 (1 − 1 ÷ K)",
+   "E": "100 (K − 1)"
+  },
+  "figura": false,
+  "antes": {
+   "texto": "Render p % ao ano significa que, a cada ano, o saldo é multiplicado sempre pelo mesmo número: 1 + p/100. Por exemplo, render 10 % ao ano é multiplicar por 1,10 todo ano. Em 30 anos esse mesmo número aparece 30 vezes multiplicando, o que se escreve como uma potência de expoente 30. Como o p está preso dentro de uma potência, a ferramenta para tirá-lo de lá é o logaritmo: log de uma potência é o expoente vezes o log da base. E para desfazer o logaritmo no fim, basta voltar para a potência de 10. O enunciado já entrega os logaritmos de 2 e de 3 e batiza de K a potência 10^0,0231, que é a peça que vai montar a resposta.",
+   "formulas": [
+    "saldo final = saldo inicial × (1 + p/100)^(número de anos)",
+    "log₁₀ (aⁿ) = n × log₁₀ a",
+    "log₁₀ 5 = log₁₀(10/2) = 1 − log₁₀ 2"
+   ],
+   "simbolos": [
+    [
+     "p %",
+     "a taxa de juros em porcento ao ano; como fator de multiplicação ela vira 1 + p/100"
+    ],
+    [
+     "log₁₀ a",
+     "logaritmo de a na base 10: o expoente que falta, ou seja, 10 elevado a quê dá a"
+    ],
+    [
+     "K",
+     "nome dado pelo enunciado ao número 10^0,0231"
+    ],
+    [
+     "³⁰",
+     "expoente 30: o fator se repete 30 vezes na multiplicação"
+    ]
+   ]
+  },
+  "pista": "Monte primeiro a igualdade dos 30 anos e simplifique dividindo tudo por 1 000, para o número feio virar um 120 limpo. Depois aplique logaritmo na base 10 dos dois lados e lembre que 120 pode ser quebrado em 2 × 2 × 2 × 3 × 5. No fim, olhe para o número 0,0231 que o enunciado deu e pergunte: o meu resultado é quantas vezes esse 0,0231?",
+  "passos": [
+   {
+    "faz": "Escreva o que 30 anos de rendimento fazem com o depósito",
+    "conta": "1000 × (1 + p/100)³⁰ = 120000",
+    "porque": "A cada ano o saldo é multiplicado por 1 + p/100. Repetir isso 30 anos é multiplicar 30 vezes pelo mesmo fator, que é o significado do expoente 30. O resultado tem de ser o saldo final, 120 000 reais.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Limpe a equação dividindo os dois lados por 1 000",
+    "conta": "(1 + p/100)³⁰ = 120000/1000 = 120",
+    "porque": "Dividir os dois lados pelo mesmo número não muda a igualdade. O que sobra, 120, é quantas vezes o dinheiro se multiplicou em 30 anos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Aplique logaritmo na base 10 nos dois lados",
+    "conta": "30 × log₁₀(1 + p/100) = log₁₀ 120",
+    "porque": "O logaritmo é o que tira o expoente de cima: log de uma potência é o expoente multiplicando o log da base. É assim que o 30 sai da posição de expoente e vira um fator comum, que depois dá para dividir.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule log₁₀ 120 quebrando o 120 em fatores",
+    "conta": "120 = 2³ × 3 × 5 | log₁₀ 120 = 3 × 0,301 + 0,477 + (1 − 0,301) = 0,903 + 0,477 + 0,699 = 2,079",
+    "porque": "O logaritmo de um produto é a soma dos logaritmos. O enunciado deu log 2 e log 3; o log de 5 sai porque 5 = 10/2 e o logaritmo de um quociente é a diferença: 1 − 0,301 = 0,699. Sem o fator 5, 2 × 2 × 2 × 3 dá 24, e não 120.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida por 30 e compare com o 0,0231 do enunciado",
+    "conta": "log₁₀(1 + p/100) = 2,079/30 = 0,0693 = 3 × 0,0231",
+    "porque": "Dividir os dois lados por 30 isola o logaritmo do fator anual. O resultado 0,0693 é exatamente o triplo de 0,0231 — e é esse 3 que o enunciado plantou ao definir K.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Desfaça o logaritmo voltando para potência de 10",
+    "conta": "1 + p/100 = 10^(3 × 0,0231) = (10^0,0231)³ = K³",
+    "porque": "Se o logaritmo na base 10 de um número é 0,0693, o número é 10^0,0693. Potência de potência multiplica os expoentes, então 10^(3 × 0,0231) é o mesmo que (10^0,0231)³, ou seja, K³.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole o p",
+    "conta": "p/100 = K³ − 1 → p = 100 × (K³ − 1)",
+    "porque": "Passar o 1 para o outro lado subtraindo e depois multiplicar os dois lados por 100 deixa o p sozinho, escrito em função de K: alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — p = 100 (K³ − 1), que é a taxa de aproximadamente 17,3 % ao ano",
+  "checagem": "Coloque números para ver se fecha. K = 10 elevado a 0,0231 ≈ 1,055, então K³ ≈ 1,173 e p = 100 × (1,173 − 1) ≈ 17,3 % ao ano. Testando de volta: multiplicar por 1,173 durante 30 anos equivale a 10 elevado a (30 × 0,0693) = 10 elevado a 2,079 ≈ 120. E 1 000 × 120 = 120 000 reais, que é o saldo do enunciado. Ordem de grandeza coerente: uma taxa de 17 % ao ano multiplica o dinheiro por 120 em 30 anos.",
+  "erradas": {
+   "B": "Junta dois erros. Montar a conta como queda, 120 000 × (1 − p/100)³⁰ = 1 000, dá 1 − p/100 = 1/K³ e a forma 100 × (1 − 1/K³). E perder o fator 5 do 120 (usar 2³ × 3 = 24) dá 1,380/30 = 0,046 = 2 × 0,0231: o expoente 3 vira 2.",
+   "C": "Vem de esquecer o fator 5 ao decompor o 120: usando 2³ × 3 = 24, o logaritmo dá 3 × 0,301 + 0,477 = 1,380, e 1,380/30 = 0,046, que é 2 × 0,0231; por isso aparece K². Mas 120 = 2 × 2 × 2 × 3 × 5, e o log de 5 precisa entrar na soma, levando a 2,079 e ao expoente 3.",
+   "D": "Vem de montar a conta como queda, 120 000 × (1 − p/100)³⁰ = 1 000, o que dá a forma 100 × (1 − 1/K³), e ainda usar 0,0231 direto, sem o 3. Quem aplicou 1 000 e terminou com 120 000 teve ganho: o fator anual é maior que 1 e a forma correta é 100 × (K³ − 1).",
+   "E": "Chegou no 0,0693 e, na hora de voltar para potência de 10, esqueceu que 0,0693 é 3 × 0,0231: escreveu K em vez de K³. Isso daria uma taxa de só 5,5 % ao ano. Conferindo: 5,5 % ao ano em 30 anos multiplicaria o dinheiro por cerca de 5, chegando a 5 000 reais, e não a 120 000 reais."
+  },
+  "armadilha": "Usar 0,0231 direto como log do fator anual e marcar 100(K − 1), alternativa E: 2,079/30 = 0,0693 é 3 × 0,0231, e esse 3 vira o expoente de K.",
+  "alerta": "",
+  "essencial": {
+   "pede": "Achar p, a taxa anual, em função de K = 10^0,0231, sabendo que R$ 1.000 viram R$ 120.000 em 30 anos.",
+   "chave": "De (1 + p ÷ 100)³⁰ = 120: log do fator = 2,079 ÷ 30 = 0,0693 = 3 × 0,0231, então o fator é K³.",
+   "cuidado": "Sem o fator 5 na decomposição de 120 o expoente vira 2; esquecer que 0,0693 é 3 × 0,0231 dá K."
+  }
  }
 }

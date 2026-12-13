@@ -306,7 +306,7 @@
     {
      "faz": "Escreva o lado esquerdo na base 0,3",
      "conta": "0,3^(2(4 + x)) × [0,3^(−x^2/2)]^2 = 0,3^(8 + 2x − x^2)",
-     "porque": "0,09 = 0,3^2; (1/√0,3)^(x^2) = 0,3^(−x^2/2), e elevar ao quadrado dobra o expoente.",
+     "porque": "0,09 = 0,3 × 0,3 = 0,3^2, então 0,09^(4 + x) = 0,3^(2(4 + x)). Raiz é expoente 1/2 e o inverso troca o sinal do expoente (1/a^n = a^(−n)): 1/√0,3 = 0,3^(−1/2). Potência de potência multiplica os expoentes: (0,3^(−1/2))^(x^2) = 0,3^(−x^2/2), e o quadrado dá 0,3^(−x^2). No produto de mesma base somam-se os expoentes: 8 + 2x − x^2.",
      "tipo": "calcular"
     },
     {
@@ -318,25 +318,24 @@
     {
      "faz": "Resolva a inequação do 2º grau",
      "conta": "x^2 − 2x − 8 < 0 → (x − 4)(x + 2) < 0 → −2 < x < 4",
-     "porque": "Raízes −2 e 4; a parábola x^2 − 2x − 8 é negativa entre as raízes.",
+     "porque": "Multiplicar por −1 troca todos os sinais e inverte a desigualdade: x^2 − 2x − 8 < 0. Abrindo, (x − 4)(x + 2) = x^2 + 2x − 4x − 8 = x^2 − 2x − 8, então as raízes (valores que zeram) são 4 e −2. Com x^2 positivo, a parábola abre para cima e fica negativa entre as raízes.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o intervalo",
-     "conta": "(−2, 4) → alternativa B",
-     "porque": "É o intervalo das soluções.",
+     "porque": "O intervalo aberto (−2, 4) reúne todas as soluções: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — (−2, 4)",
    "checagem": "Teste x = 0, dentro do intervalo: 0,09^4 × 1 ≈ 0,0000656 < 1, vale. Teste x = 5, fora: o expoente vira 8 + 10 − 25 = −7 e 0,3^(−7) ≈ 4573 > 1, não vale.",
    "erradas": {
-    "A": "(−∞, 4) ∪ (8, ∞) não confere: x = 10 está nele, mas o expoente vira 8 + 20 − 100 = −72 e 0,3^(−72) é muito maior que 1.",
-    "C": "(4, 8) não confere: em x = 5 o expoente é −7 e 0,3^(−7) > 1, então a desigualdade falha.",
-    "D": "(−∞, ∞) não confere: em x = 5 a desigualdade falha, porque 0,3^(−7) > 1.",
+    "A": "(−∞, 4) ∪ (8, ∞) não confere: x = 10 está nele, mas o expoente vira 8 + 20 − 100 = −72 e 0,3^(−72) é muito maior que 1. O engano mais perto é não inverter o sentido, que dá o lado de fora das raízes: x < −2 ou x > 4.",
+    "C": "(4, 8) não confere: em x = 5 o expoente é 8 + 10 − 25 = −7 e 0,3^(−7) ≈ 4572 > 1. O engano mais perto é tomar o 8 do termo constante como raiz; as raízes de x^2 − 2x − 8 são −2 e 4.",
+    "D": "(−∞, ∞) sai de achar que uma potência de 0,3, número menor que 1, é sempre menor que 1. Isso só vale com expoente positivo: em x = 5 o expoente é −7 e 0,3^(−7) ≈ 4572 > 1.",
     "E": "(−∞, −2) ∪ (4, ∞) sai de não inverter o sinal: 8 + 2x − x^2 < 0 dá exatamente x < −2 ou x > 4."
    },
-   "armadilha": "Base 0,3 é menor que 1: ao passar para os expoentes, o sentido da desigualdade se inverte.",
+   "armadilha": "Base 0,3 é menor que 1: ao passar para os expoentes, o sentido se inverte. Quem não inverte resolve 8 + 2x − x^2 < 0 e marca x < −2 ou x > 4, alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "Os valores de x que satisfazem a inequação exponencial de base 0,3.",
@@ -352,11 +351,11 @@
   ],
   "quadro": [
    {
-    "linha": "x^2 − (x + 1)(x − 1) = 1",
+    "linha": "x^2 − (x + 1)(x − 1) = x^2 − x^2 + 1 = 1",
     "nota": "lado direito"
    },
    {
-    "linha": "0,3^(8 + 2x − x^2) < 0,3^0",
+    "linha": "0,3^(2(4 + x)) × [0,3^(−x^2/2)]^2 = 0,3^(8 + 2x − x^2)",
     "nota": "tudo na base 0,3"
    },
    {
@@ -394,7 +393,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3589710e": {
   "n": "13",
