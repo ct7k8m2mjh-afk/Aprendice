@@ -842,6 +842,18 @@
 .lv-mi .lv-l-cima .lv-casa.lv-atual .lv-cs-tx,.lv-mi .lv-l-baixo .lv-casa.lv-atual .lv-cs-tx{justify-content:flex-end;padding:1px 7px 7px 50px}
 .lv-mi .lv-l-baixo .lv-casa.lv-atual .lv-cs-tx{justify-content:flex-start;padding:8px 7px 1px 50px}
 .lv-mi .lv-l-esq .lv-casa.lv-atual .lv-cs-tx{padding:3px 36px 3px 6px}
+/* casa atual dos lados: nunca mais baixa que o número em cima do nome em duas ou três linhas (na janela baixa a casa
+   lateral desce a 36px e o nome saía da casa, cortado pelo anel); as outras casas do lado cedem a altura */
+.lv-mi .lv-l-dir .lv-casa.lv-atual,.lv-mi .lv-l-esq .lv-casa.lv-atual{min-height:auto;flex-shrink:0}
+.lv-mi .lv-l-dir .lv-casa.lv-atual .lv-cs-tx,.lv-mi .lv-l-esq .lv-casa.lv-atual .lv-cs-tx{padding-top:7px;padding-bottom:7px}
+/* o anel lima sai 7px da casa: no lado onde está a casa atual, o nome do território se afasta das casas para o anel
+   não cobrir as letras (o lado inteiro, para as casas dos dois territórios de cima e de baixo continuarem alinhadas) */
+.lv-mi .lv-lado:has(.lv-atual) .lv-terr{gap:8px}
+/* nos cantos, a casa atual do fim de cima (ou do fim de baixo) encosta no nome do território do lado vizinho */
+.lv-mi .lv-tabu:has(.lv-l-cima .lv-terr:last-child .lv-casa:last-child.lv-atual) .lv-l-dir{padding-top:10px}
+.lv-mi .lv-tabu:has(.lv-l-baixo .lv-terr:last-child .lv-casa:last-child.lv-atual) .lv-l-esq{padding-bottom:10px}
+/* nos lados, se as casas não couberem na altura (janela baixa), a mesa cresce e a tela rola: uma casa nunca cobre a outra */
+.lv-mi .lv-l-dir .lv-terr,.lv-mi .lv-l-esq .lv-terr,.lv-mi .lv-l-dir .lv-terr-c,.lv-mi .lv-l-esq .lv-terr-c{min-height:auto}
 .lv-mi .lv-peao{position:absolute;left:-27px;top:50%;width:54px;height:73px;margin-top:-47px;z-index:2;pointer-events:none;overflow:visible}
 .lv-mi .lv-l-cima .lv-peao,.lv-mi .lv-l-baixo .lv-peao{left:4px;width:46px;height:62px;margin-top:-34px}
 .lv-mi .lv-l-esq .lv-peao{left:auto;right:-27px}
@@ -879,6 +891,8 @@
 .lv-mi .lv-carta .lv-est{font-size:15.5px;line-height:1.3;color:var(--lapis);padding:5px 20px 0}
 .lv-mi .lv-carta ol{display:grid;gap:7px;padding:14px 20px 0;border-top:1px solid var(--linha);margin-top:13px}
 .lv-mi .lv-ct-pe{display:flex;align-items:center;gap:16px;padding:16px 20px 0}
+/* "Voltar para <capítulo>" com nome comprido quebra a linha dentro da carta (não passa da borda) */
+.lv-mi .lv-ct-pe .lv-bt-2{flex:none}.lv-mi .lv-ct-pe .lv-lk{min-width:0;white-space:normal;text-align:left;line-height:1.35;text-wrap:balance}
 .lv-mi .lv-carta.lv-muitos ol{gap:4px}.lv-mi .lv-carta.lv-muitos .lv-tp{line-height:1.22}
 .lv-mi .lv-carta.lv-troca{animation:lv-carta-vira .26s ease-out}
 @keyframes lv-carta-vira{from{opacity:0;transform:translateY(8px) rotate(-.6deg)}}
@@ -908,6 +922,11 @@
   .lv-mi .lv-tabu{--alt:108px;--faixa:24px;min-height:min(100%,850px)}
   .lv-mi .lv-l-cima .lv-cs-pp,.lv-mi .lv-l-baixo .lv-cs-pp{height:18px}
   .lv-mi .lv-l-dir .lv-casa,.lv-mi .lv-l-esq .lv-casa{min-height:36px}
+  /* casa atual dos lados na janela baixa: número e nome um degrau menores e mais juntos, para o número em cima e as duas
+     linhas do nome caberem sem tirar altura demais das vizinhas */
+  .lv-mi .lv-l-dir .lv-casa.lv-atual .lv-cs-tx,.lv-mi .lv-l-esq .lv-casa.lv-atual .lv-cs-tx{gap:3px;padding-top:5px;padding-bottom:5px}
+  .lv-mi .lv-l-dir .lv-casa.lv-atual .lv-cs-n,.lv-mi .lv-l-esq .lv-casa.lv-atual .lv-cs-n{font-size:17px}
+  .lv-mi .lv-l-dir .lv-casa.lv-atual .lv-cs-nm,.lv-mi .lv-l-esq .lv-casa.lv-atual .lv-cs-nm{font-size:15px;line-height:1.1}
   .lv-mi .lv-l-dir .lv-terr-n,.lv-mi .lv-l-esq .lv-terr-n{padding:3px 3px 4px}
   .lv-mi .lv-centro{padding:2px 40px 2px 28px;grid-template-columns:minmax(0,1fr) minmax(290px,420px)}
   .lv-mi .lv-onde .lv-nome{font-size:34px}.lv-mi .lv-onde h1{margin-top:10px}.lv-mi .lv-onde .lv-bt-ir{margin-top:12px}.lv-mi .lv-legs{margin-top:14px}
