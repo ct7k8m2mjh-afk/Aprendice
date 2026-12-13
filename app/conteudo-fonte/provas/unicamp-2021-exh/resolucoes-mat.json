@@ -697,31 +697,43 @@
    "passos": [
     {
      "faz": "Ache A e B",
-     "conta": "y = 0: x = 4 → A(4, 0) | x = 0: y = 2 → B(0, 2)",
-     "porque": "Cortes com os eixos.",
+     "conta": "y = 0: x = 4 → A(4, 0) | x = 0: 2y = 4 → y = 2 → B(0, 2)",
+     "porque": "A e B são os pontos em que x + 2y = 4 corta os eixos. No eixo x, y = 0: x + 2 × 0 = 4 dá x = 4. No eixo y, x = 0: 2y = 4 dá y = 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Médio e inclinação",
-     "conta": "médio (2, 1) | m(AB) = −1/2 → m⟂ = 2",
-     "porque": "Perpendicular: −1/m.",
+     "faz": "Ache o meio de AB",
+     "conta": "M = ((4 + 0)/2, (0 + 2)/2) → M = (2, 1)",
+     "porque": "A mediatriz de AB é a reta perpendicular a AB (que forma ângulo reto com ele) passando pelo meio dele; o meio é a média das coordenadas.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Inclinação de AB",
+     "conta": "m(AB) = (2 − 0)/(0 − 4) → m(AB) = −1/2",
+     "porque": "Inclinação é a variação de y dividida pela variação de x, de A(4, 0) a B(0, 2).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Inclinação da mediatriz",
+     "conta": "m = −1/(−1/2) → m = 2",
+     "porque": "Retas perpendiculares têm inclinações de produto −1: a da mediatriz é −1 dividido pela de AB.",
      "tipo": "calcular"
     },
     {
      "faz": "Equação",
-     "conta": "y − 1 = 2(x − 2) → y = 2x − 3 → 2x − y = 3 → alternativa A",
-     "porque": "Forma pedida.",
+     "conta": "y − 1 = 2(x − 2) → y = 2x − 3 → 2x − y = 3",
+     "porque": "y − y₀ = m(x − x₀) é a reta de inclinação m pelo ponto (x₀, y₀), aqui M(2, 1). Passando y para a direita e 3 para a esquerda, fica na forma das alternativas: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 2x − y = 3",
    "checagem": "Pontos da mediatriz equidistam de A e B: (2, 1) está a √5 de cada; (0, −3), também na reta, está a √(16 + 9) = 5 de A e a √(0 + 25) = 5 de B.",
    "erradas": {
-    "B": "Quem marca B acerta o ponto médio (2, 1) e a inclinação 2, mas erra o sinal ao passar o 1 para o outro lado. Em y − 1 = 2(x − 2), fica y = 2x − 4 + 1 = 2x − 3. Quem faz −4 − 1 chega a y = 2x − 5, ou seja, 2x − y = 5.",
-    "C": "2x + y = 3 não confere: tem inclinação −2, e a perpendicular a AB tem 2.",
-    "D": "2x + y = 5 passa por (2, 1), mas tem inclinação −2: não é perpendicular a AB."
+    "B": "Sai de acertar o ponto médio (2, 1) e a inclinação 2, mas errar o sinal ao passar o 1: em y − 1 = 2(x − 2), o certo é y = 2x − 4 + 1 = 2x − 3; com −4 − 1 chega-se a y = 2x − 5, ou 2x − y = 5.",
+    "C": "2x + y = 3 não confere: chega perto quem usa a inclinação −2 (só inverte, sem trocar o sinal). Mas em (2, 1) dá 2 × 2 + 1 = 5, e não 3: nem passa pelo meio de AB.",
+    "D": "Sai de só inverter −1/2 para −2, sem trocar o sinal: y − 1 = −2(x − 2) dá y = −2x + 5, ou 2x + y = 5. Passa pelo meio (2, 1), mas não é perpendicular a AB: −2 × (−1/2) = 1, e não −1."
    },
-   "armadilha": "Esquecer de trocar o sinal na perpendicular: 2, não −2.",
+   "armadilha": "Só inverter a inclinação de AB (−1/2 vira −2), sem trocar o sinal: y − 1 = −2(x − 2) dá 2x + y = 5, alternativa D, que passa pelo meio de AB mas não é perpendicular a ele.",
    "alerta": "",
    "essencial": {
     "pede": "A equação da mediatriz de AB.",
@@ -741,8 +753,16 @@
     "nota": "cortes"
    },
    {
-    "linha": "(2, 1) | m = 2",
-    "nota": "médio e inclinação"
+    "linha": "M = (2, 1)",
+    "nota": "meio de AB"
+   },
+   {
+    "linha": "m(AB) = −1/2",
+    "nota": "inclinação de AB"
+   },
+   {
+    "linha": "m = 2",
+    "nota": "perpendicular"
    },
    {
     "linha": "2x − y = 3",
@@ -759,7 +779,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8c087ccf": {
   "n": "21",

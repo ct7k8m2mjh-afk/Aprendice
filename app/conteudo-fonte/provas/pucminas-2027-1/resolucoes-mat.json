@@ -332,7 +332,7 @@
    "antes": {
     "texto": "\"Caminho mais curto\" até uma reta é sempre o segmento perpendicular a ela. A fórmula da distância de ponto a reta faz essa conta de uma vez, mas exige a reta na forma geral ax + by + c = 0. Por isso o primeiro trabalho é reescrever y = 4x + 3.",
     "formulas": [
-     "d = |a·x₀ + b·y₀ + c| / √(a² + b²)",
+     "d = |a × x₀ + b × y₀ + c|/√(a² + b²)",
      "racionalizar: 6/√17 = (6√17)/17"
     ],
     "simbolos": [
@@ -355,40 +355,40 @@
     {
      "faz": "Escreva a reta na forma geral",
      "conta": "y = 4x + 3 → 4x − y + 3 = 0",
-     "porque": "A fórmula da distância pede a, b e c: aqui a = 4, b = −1 e c = 3.",
+     "porque": "Passando y para a direita, a reta fica na forma ax + by + c = 0, com a = 4, b = −1 e c = 3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Substitua P = (2, 5) no numerador",
-     "conta": "|4 · 2 − 5 + 3| → |8 − 5 + 3| → 6",
-     "porque": "O numerador mede o quanto P deixa de satisfazer a equação da reta.",
+     "faz": "Use a fórmula da distância",
+     "conta": "d = |a × x₀ + b × y₀ + c|/√(a² + b²)",
+     "porque": "Distância de um ponto (x₀, y₀) à reta ax + by + c = 0, medida pela perpendicular, que é o caminho mais curto; aqui o ponto é P, x₀ = 2 e y₀ = 5. As barras | | (módulo) tiram o sinal.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o numerador",
+     "conta": "|4 × 2 − 5 + 3| → |8 − 5 + 3| → 6",
+     "porque": "Troque a = 4, b = −1, c = 3, x₀ = 2 e y₀ = 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o denominador",
      "conta": "√(4² + (−1)²) → √(16 + 1) → √17",
-     "porque": "O denominador corrige pelo tamanho do vetor normal (a, b).",
+     "porque": "Com a = 4 e b = −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e racionalize",
-     "conta": "d = 6/√17 → (6√17)/(√17 · √17) → (6√17)/17",
-     "porque": "Multiplicar em cima e embaixo por √17 tira a raiz do denominador, que é a forma das alternativas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "d = (6√17)/17 km ≈ 1,46 km → alternativa B",
-     "porque": "O caminho mais curto até a ciclovia é exatamente essa distância perpendicular.",
+     "conta": "d = 6/√17 → (6√17)/(√17 × √17) → (6√17)/17",
+     "porque": "Multiplicar em cima e embaixo por √17 tira a raiz do denominador, que é a forma das alternativas: d ≈ 1,46 km, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — (6√17)/17 km",
-   "checagem": "Pela distância vertical: acima de P, a reta passa em y = 4 · 2 + 3 = 11, a 6 km de P. A reta sobe 4 para cada 1 em x, então o ângulo θ com a horizontal tem tg θ = 4 e cos θ = 1/√17; a distância perpendicular é 6 · cos θ = 6/√17. Fecha.",
+   "checagem": "Pela distância vertical: acima de P, a reta passa em y = 4 × 2 + 3 = 11, a 6 km de P. A reta sobe 4 para cada 1 em x, então o ângulo θ com a horizontal tem tg θ = 4 e cos θ = 1/√17; a distância perpendicular é 6 × cos θ = 6/√17. Fecha.",
    "erradas": {
-    "A": "(4√17)/17 não confere: ela pede |4 · 2 − 5 + 3| = 4, mas a substituição de P = (2, 5) dá 6.",
-    "C": "(10√17)/17 não confere: ela pede numerador 10, mas |4 · 2 − 5 + 3| = 6; uma distância de cerca de 2,43 km é maior que a correta, de 1,46 km.",
-    "D": "11 sai de substituir x = 2 na reta: y = 4 · 2 + 3 = 11. Isso é a ordenada do ponto da ciclovia acima de P, não uma distância."
+    "A": "(4√17)/17 = 4/√17 não confere: exigiria numerador 4, mas |4 × 2 − 5 + 3| = 6. Teste: refaça a substituição de P = (2, 5) com o módulo.",
+    "C": "Sai de errar o sinal do y ao passar para a forma geral: 4x + y − 3 = 0 dá |4 × 2 + 5 − 3| = 10 e d = 10/√17 = (10√17)/17. Na forma certa, 4x − y + 3 = 0, o numerador é 6.",
+    "D": "11 sai de substituir x = 2 na reta: y = 4 × 2 + 3 = 11. Isso é a ordenada do ponto da ciclovia acima de P, não uma distância."
    },
    "armadilha": "Substituir o ponto em y = 4x + 3 e achar 11: esse número é uma coordenada da reta, não a distância de P até ela.",
    "alerta": "",
@@ -410,10 +410,6 @@
     "nota": "forma geral: a = 4, b = −1, c = 3"
    },
    {
-    "linha": "d = |4 · 2 − 5 + 3| / √(16 + 1)",
-    "nota": "substituir P = (2, 5)"
-   },
-   {
     "linha": "d = 6/√17",
     "nota": "numerador 6, denominador √17"
    },
@@ -432,7 +428,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P749008bd": {
   "n": "44",
