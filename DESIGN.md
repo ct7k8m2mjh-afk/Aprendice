@@ -85,7 +85,11 @@ Contraste (19/11/2026, todas as matérias e o creme, nos dois temas): tinta ≥ 
 > esta data.
 
 ### Fundo de todas as abas: papel, aguada e o "A" grande no canto (proposta fundo-a, opção fA2, aprovada pelo dono em 13/12/2026; `estilo/fundo.css`)
-Pedido do dono: "precisa aparecer o A do aprendice no fundo". O fundo vale para todas as abas do site; imagens em
+Pedido do dono, ao recusar a proposta anterior ("fundo-padrao"): "precisa aparecer o A do aprendice no fundo" e "abas
+que não são das matérias não ficaram com o fundo quadriculado". A proposta fundo-a, aprovada em seguida (Sim, sem
+comentário), dizia no texto: "Fora das matérias: sem quadriculado, com a aguada no canto e o A. Dentro das matérias:
+quadriculado com aquarela na cor da matéria e o A." Vale o aprovado; grade fora das matérias só com nova proposta ao
+dono. O fundo vale para todas as abas do site; imagens em
 `src/assets/fundo/` (webp; nas aguadas e nas máscaras só o alfa conta).
 - **Fora das matérias** (Início, Simulados, Revisão, Provas, Configurações...): papel creme (`--papel`) com fibra leve
   (`fibra-claro|escuro`, 520 px, alfa máximo 0,03), **sem quadriculado**, e a aguada lima da marca (`#A6BD22`) só no canto
