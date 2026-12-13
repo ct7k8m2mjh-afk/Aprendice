@@ -1113,44 +1113,43 @@
    "passos": [
     {
      "faz": "Monte a desigualdade com K = 64",
-     "conta": "64 · (1/2)^(t/2) ≤ 16",
-     "porque": "\"No máximo 16\" quer dizer 16 ou menos. A função dada já descreve o esquecimento.",
+     "conta": "64 × (1/2)^(t/2) ≤ 16",
+     "porque": "A função dada é f(t) = K × (1/2)^(t/2) (o expoente é t dividido por 2), e K = 64 é o número de palavras memorizadas no início. \"No máximo 16\" quer dizer 16 ou menos.",
      "tipo": "localizar"
     },
     {
      "faz": "Isole a potência",
-     "conta": "64 · (1/2)^(t/2) ≤ 16 → (1/2)^(t/2) ≤ 16/64 → (1/2)^(t/2) ≤ 1/4",
-     "porque": "O 64 que multiplica passa dividindo para o outro lado.",
+     "conta": "(1/2)^(t/2) ≤ 16/64 → (1/2)^(t/2) ≤ 1/4",
+     "porque": "O 64 que multiplica passa dividindo; 16/64, dividindo em cima e embaixo por 16, dá 1/4.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva 1/4 na base 1/2",
-     "conta": "1/4 = (1/2)² → (1/2)^(t/2) ≤ (1/2)²",
-     "porque": "Com a mesma base dos dois lados, dá para comparar só os expoentes.",
+     "conta": "(1/2)^(t/2) ≤ (1/2)²",
+     "porque": "1/4 = (1/2)², porque 2² = 4. Com a mesma base dos dois lados, dá para comparar só os expoentes.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare os expoentes",
-     "conta": "(1/2)^(t/2) ≤ (1/2)² → t/2 ≥ 2 → t ≥ 4",
+     "conta": "t/2 ≥ 2 → t ≥ 4",
      "porque": "A base 1/2 é menor que 1: a potência diminui quando o expoente cresce, e por isso o sinal inverte. O 2 que divide t passa multiplicando.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escolha o menor t e marque",
-     "conta": "t ≥ 4 → tempo mínimo = 4 horas → alternativa A",
-     "porque": "Em t = 4 a pessoa retém exatamente 16 palavras, e \"no máximo 16\" inclui o 16.",
+     "faz": "Escolha o menor t",
+     "porque": "O menor t com t ≥ 4 é 4 horas, a alternativa A; em t = 4 a pessoa retém exatamente 16 palavras, e \"no máximo 16\" inclui o 16.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 4 horas",
    "checagem": "Teste um tempo logo antes de 4 horas: f(3,9) = 64 · (1/2)^1,95 ≈ 16,6, ainda acima de 16. Como f só diminui, nenhum tempo menor que 4 serve.",
    "erradas": {
-    "B": "4 horas e meia não confere como mínimo: f(4,5) = 64 · (1/2)^2,25 ≈ 13,5, que já está abaixo de 16, mas em 4 horas a pessoa chegou a 16.",
-    "C": "6 horas não confere como mínimo: f(6) = 64 · (1/2)³ = 8 palavras; o limite de 16 já foi atingido em t = 4.",
-    "D": "8 horas e meia não confere como mínimo: f(8,5) = 64 · (1/2)^4,25 ≈ 3,4 palavras, muito abaixo de 16, que acontece em t = 4.",
-    "E": "10 horas não confere como mínimo: f(10) = 64 · (1/2)⁵ = 2 palavras; o máximo de 16 já foi alcançado em t = 4."
+    "B": "4 horas e meia não sai do modelo; o engano mais perto é ler \"no máximo 16\" como \"menos de 16\" e buscar um tempo depois de 4 horas. Mas em t = 4 restam exatamente 16, e \"no máximo\" inclui o 16; em 4,5 h já são f(4,5) = 64 × (1/2)^2,25 ≈ 13,5.",
+    "C": "Quem conta as metades pela função (cada metade leva 2 horas) e vai uma longe demais, 64, 32, 16, 8, soma 3 metades × 2 h = 6 h; mas 6 horas é quando restam 8 palavras (f(6) = 64 × (1/2)³ = 8). As 16 palavras chegam em 2 metades, t = 4.",
+    "D": "Nenhuma conta da função dá 8,5 horas; o engano mais perto é usar 1/16 = (1/2)⁴ no lugar de 16/64 = 1/4: t/2 = 4 dá t = 8, perto de 8,5. Mas 16/64 = 1/4 = (1/2)², então t/2 = 2 e t = 4; em 8,5 horas, f(8,5) = 64 × (1/2)^4,25 ≈ 3,4 palavras, bem abaixo de 16.",
+    "E": "10 horas é quando restam só 2 palavras (f(10) = 64 × (1/2)⁵ = 2); o engano mais perto é procurar o fim do esquecimento, e não o primeiro instante em que restam no máximo 16, que é t = 4."
    },
-   "armadilha": "Na base 1/2, o sinal da desigualdade inverte ao comparar os expoentes: (1/2)^(t/2) ≤ (1/2)² dá t/2 ≥ 2.",
+   "armadilha": "Contar uma metade a mais (64, 32, 16, 8) leva a 6 horas, alternativa C; pela função cada metade leva 2 horas, e as 16 palavras chegam depois de 2 metades: t = 4 horas, já que \"no máximo 16\" inclui o 16.",
    "alerta": "O texto diz que a cada hora se esquece metade das palavras, mas a função dada, com expoente t/2, reduz à metade a cada 2 horas (f(2) = 32). O comando manda usar a função, e é por ela que se chega a 4 horas; pela frase do texto seriam 2 horas, valor que não está entre as alternativas.",
    "essencial": {
     "pede": "O menor tempo t, em horas, para que restem no máximo 16 das 64 palavras.",
@@ -1166,11 +1165,11 @@
   ],
   "quadro": [
    {
-    "linha": "64 · (1/2)^(t/2) ≤ 16",
+    "linha": "64 × (1/2)^(t/2) ≤ 16",
     "nota": "\"no máximo 16\""
    },
    {
-    "linha": "(1/2)^(t/2) ≤ 16/64 = 1/4",
+    "linha": "(1/2)^(t/2) ≤ 1/4",
     "nota": "o 64 passa dividindo"
    },
    {
@@ -1196,7 +1195,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P37311a07": {
   "n": "9",

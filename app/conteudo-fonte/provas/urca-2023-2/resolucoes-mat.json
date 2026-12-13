@@ -1461,43 +1461,48 @@
     {
      "faz": "Some a diagonal principal",
      "conta": "tr(A) = −3x + x² + 2 → x² − 3x + 2",
-     "porque": "Diagonal principal: −3x, x² e 2; o resto da matriz não entra.",
+     "porque": "A diagonal principal vai do canto de cima à esquerda ao de baixo à direita: −3x, x² e 2; o resto da matriz não entra.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva 1 como potência de 1/2",
      "conta": "(1/2)^(x² − 3x + 2) ≥ 1 → (1/2)^(x² − 3x + 2) ≥ (1/2)⁰",
-     "porque": "Qualquer base não nula elevada a 0 dá 1.",
+     "porque": "Qualquer base não nula elevada a 0 dá 1; escrevendo 1 = (1/2)⁰, os dois lados ficam com a mesma base e dá para comparar só os expoentes.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare os expoentes, invertendo o sinal",
-     "conta": "(1/2)^(x² − 3x + 2) ≥ (1/2)⁰ → x² − 3x + 2 ≤ 0",
-     "porque": "Com base 1/2, potência maior vem de expoente menor, então ≥ vira ≤.",
+     "conta": "x² − 3x + 2 ≤ 0",
+     "porque": "Com base 1/2, potência maior vem de expoente menor: (1/2)⁰ = 1 é maior que (1/2)¹ = 1/2. Por isso ≥ vira ≤.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva a inequação do 2º grau",
-     "conta": "(x − 1)(x − 2) ≤ 0 → 1 ≤ x ≤ 2",
-     "porque": "As raízes são 1 e 2; a parábola abre para cima, então fica negativa ou nula entre as raízes.",
+     "faz": "Ache as raízes",
+     "conta": "Δ = (−3)² − 4 × 1 × 2 = 9 − 8 = 1 | x = (3 − 1)/2 = 1 | x = (3 + 1)/2 = 2",
+     "porque": "As raízes (valores que zeram x² − 3x + 2) saem da fórmula de Bhaskara para ax² + bx + c: Δ = b² − 4ac e x = (−b ± √Δ)/(2a). Aqui a = 1, b = −3, c = 2; √1 = 1.",
      "tipo": "calcular"
+    },
+    {
+     "faz": "Estude o sinal",
+     "conta": "1 ≤ x ≤ 2",
+     "porque": "O número que multiplica x² é 1, positivo: o gráfico de x² − 3x + 2 é uma parábola (curva em U) aberta para cima, negativa entre as raízes 1 e 2 e nula nelas. A inequação pede ≤ 0: entre as raízes, com 1 e 2 incluídos.",
+     "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "{x ∈ ℝ; 1 ≤ x ≤ 2} → alternativa E",
-     "porque": "É o intervalo fechado entre as raízes.",
+     "porque": "S = {x ∈ ℝ; 1 ≤ x ≤ 2}, o conjunto da alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — {x ∈ ℝ; 1 ≤ x ≤ 2}",
    "checagem": "Teste x = 1,5: tr = 2,25 − 4,5 + 2 = −0,25 e (1/2)^(−0,25) ≈ 1,19 ≥ 1, serve. Teste x = 0: tr = 2 e (1/2)² = 1/4 < 1, não serve. Teste x = 3: tr = 2 e de novo 1/4 < 1, não serve.",
    "erradas": {
-    "A": "A não confere: x = 3 está em x ≥ 2, mas dá tr = 2 e (1/2)² = 1/4 < 1.",
-    "B": "B não confere: x = 0 está em x ≤ 1, mas dá tr = 2 e (1/2)² = 1/4 < 1.",
-    "C": "C não confere: x = 3 está em x ≥ 1, mas dá (1/2)² = 1/4 < 1.",
-    "D": "D sai de não inverter o sinal: x² − 3x + 2 ≥ 0 dá x ≤ 1 ou x ≥ 2, o lado de fora das raízes."
+    "A": "{x ≥ 2} é metade da resposta de quem esquece de inverter o sinal (x ≤ 1 ou x ≥ 2) e fica só com a raiz maior. Teste: x = 3 dá tr(A) = 9 − 9 + 2 = 2 e (1/2)² = 1/4, menor que 1.",
+    "B": "{x ≤ 1} é a outra metade da resposta de quem esquece de inverter o sinal (x ≤ 1 ou x ≥ 2), ficando só com a raiz menor. Teste: x = 0 dá tr(A) = 2 e (1/2)² = 1/4, menor que 1.",
+    "C": "Quem inverte o sinal certo mas guarda só o limite de baixo, x ≥ 1, esquece que a parábola volta a ficar positiva depois de x = 2. Teste: x = 3 dá tr(A) = 2 e (1/2)² = 1/4, menor que 1.",
+    "D": "Quem compara os expoentes mantendo o ≥ resolve x² − 3x + 2 ≥ 0 e fica com o lado de fora das raízes, x ≤ 1 ou x ≥ 2. Mas com base 1/2 o sinal inverte: x = 0, por exemplo, dá (1/2)² = 1/4, menor que 1."
    },
-   "armadilha": "Manter o ≥ ao passar para os expoentes: com base 1/2 o sentido se inverte.",
+   "armadilha": "Manter o ≥ ao passar para os expoentes dá x² − 3x + 2 ≥ 0, isto é, x ≤ 1 ou x ≥ 2 (alternativa D); com base 1/2 o sentido se inverte e o certo é 1 ≤ x ≤ 2.",
    "alerta": "",
    "essencial": {
     "pede": "Os x reais com (1/2)^tr(A) ≥ 1.",
@@ -1525,7 +1530,19 @@
     "nota": "base menor que 1: inverte"
    },
    {
-    "linha": "(x − 1)(x − 2) ≤ 0 → 1 ≤ x ≤ 2",
+    "linha": "Δ = (−3)² − 4 × 1 × 2 = 9 − 8 = 1",
+    "nota": "Δ = b² − 4ac"
+   },
+   {
+    "linha": "x = (3 − 1)/2 = 1",
+    "nota": "raiz"
+   },
+   {
+    "linha": "x = (3 + 1)/2 = 2",
+    "nota": "raiz"
+   },
+   {
+    "linha": "1 ≤ x ≤ 2",
     "nota": "entre as raízes"
    }
   ],
@@ -1539,6 +1556,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
