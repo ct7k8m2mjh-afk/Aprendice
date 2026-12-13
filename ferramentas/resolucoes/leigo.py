@@ -183,11 +183,13 @@ def _verbos_de_eliminacao(t, troca):
     """SR-2 (03/12): "Cai C.", "Caem B e E", "D diz:" entregam letras mesmo quando o enunciado tem rótulo de figura."""
     par = r'(?:\s*\([^()]{0,60}\))?'
     lista = _LET + par + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + par + r')*'
-    t = _sub_fora_gene(r'\b([Cc]ai|[Cc]aem|[Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Ss]obra[m]?|[Rr]esta[m]?|[Jj]ulgue|[Cc]onfira)\s+(' + lista + ')',
+    t = _sub_fora_gene(r'\b([Cc]ai|[Cc]aem|[Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Ss]obra[m]?|[Rr]esta[m]?|[Jj]ulgue|[Cc]onfira|[Cc]onfirma[m]?|[Vv]alida[m]?|[Mm]ant[ée]m|[Ss]alva[m]?|[Ll]eva[m]? (?:à|a)|[Aa]ponta[m]? para|[Ff]ica[m]? com)\s+(' + lista + ')',
                        lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: troca(k.group(0)), m.group(2)), t)
     t = _sub_fora_gene(r'(' + lista + r')(?=\s+(?:dizem|descrevem|afirmam|trazem|falam|citam|apresentam|diz|descreve|afirma|traz|fala|cita|propõe|sugere|apresenta|associa|relaciona|atribui|confunde|inverte)\b)', lambda m: troca(m.group(1)), t)
     t = _sub_fora_gene(r'\b(é a|é|fica a|resposta|resposta é a|[Mm]arque a|[Mm]arque|[Mm]arca a|[Mm]arca)\s+(' + _LET + r')(?=\s*[.,;:)]|\s*$)',
                        lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    # "(na coluna errada, C)", "(ânodo, A)": letra no fim de um parêntese, depois de vírgula (SR-5, 13/12)
+    t = _sub_fora_gene(r',\s*(' + _LET + r')(?=\))', lambda m: ', ' + troca(m.group(1)), t)
     # "A errada", "C correta", "B e D falsas", "D: certa" (SR-2, 03/12)
     t = _sub_fora_gene(r'(' + lista + r')(?!\s+(?:corret|cert)as?\s+(?:é|são|fica|:))(?=\s*:?\s*(?:est[áã]o?\s+|é\s+(?:a\s+|o\s+)?|s[ãa]o\s+(?:as\s+|os\s+)?)?(?:errad|fals|corret|incorret|cert|verdadeir|inv[áa]lid|v[áa]lid)[ao]s?\b)',
                        lambda m: re.sub(_LET, lambda k: troca(k.group(0)), m.group(1)), t)
