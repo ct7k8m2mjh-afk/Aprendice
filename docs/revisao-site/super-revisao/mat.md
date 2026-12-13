@@ -190,6 +190,15 @@ Sem erro de console, sem rolagem lateral, nenhuma fração na linha.
 - Correções de ferramenta nesta etapa: máscara do aluno leigo (letra solta, listas, "Só C", texto da alternativa certa, número só inteiro, artigo "A"/conjunção "E" preservados); `quadro-sobra.ts` (365 linhas antigas tiradas de 222 questões); `junta-revisao.py` (recusa correção fora do formato do campo, depois do erro em 4 quadros, já consertado).
 - Para decidir: troca em massa de "→ alternativa X" na conta (2 646 passos no banco todo); "não confere" nas erradas dos conteúdos revisados antes de 02/12; diferença entre motor em node e tela em P0b926498 (tela M04.3–M04.5); dados de questão (alternativas com sobra de PDF, texto-base-d12) listados acima.
 
+## Divisão do trabalho (13/12, pedido do dono)
+
+Matemática foi dividida em duas sessões, sem sobreposição:
+- **SR-1 (esta)**: M06.2 a M11.8 (1 365 questões). Registro aqui (`mat.md`, `mat-achados.jsonl`).
+- **SR-1B (segunda sessão)**: M12.1 a M17.2 (1 364 questões). Registro em `mat-b.md` e `mat-b-achados.jsonl`; não escreve em `mat.md` nem em `mat-achados.jsonl`.
+- Ferramentas (`sr.py`, `checa.py`, `junta-revisao.py`, `quadro-sobra.ts`) e `papeis-sr1.md` só a SR-1 altera; a SR-1B pede a mudança anotando em `mat-b.md` (seção "Para a SR-1"). `quadro-sobra.ts` lê os dois arquivos de achados.
+- Cada sessão faz commit e push logo depois de cada `aplica` (janela curta), com `git add` só dos arquivos-fonte, do seu registro e dos seus achados; `git pull --rebase` antes do push. Se o rebase der conflito, `git rebase --abort`, espera um minuto e tenta de novo; se continuar, anota no registro e para aquele lote.
+- No fim, a SR-1 junta o resumo das duas no `mat.md`.
+
 ## CONTINUAR DE: M06.2 (4 lotes; lote 1 no corretor; lotes 2 e 3 no professor; lote 4 montado). Aluno leigo em sonnet (coordenação, 03/12)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
