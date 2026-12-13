@@ -546,8 +546,8 @@
    "antes": {
     "texto": "Setor e triângulo têm os mesmos dois lados: os raios CP e CQ, com o ângulo α entre eles. O raio r aparece ao quadrado nas duas áreas e some na razão; o que importa é o ângulo.",
     "formulas": [
-     "setor = (α · r²)/2, com α em radianos",
-     "triângulo = (r · r · sen α)/2"
+     "setor = (α × r²)/2, com α em radianos",
+     "triângulo = (r × r × sen α)/2"
     ],
     "simbolos": [
      [
@@ -568,76 +568,72 @@
    "passos": [
     {
      "faz": "Área do setor",
-     "conta": "setor = (α · r²)/2 = ((π/3) · r²)/2 = (π · r²)/6",
-     "porque": "Com o ângulo em radianos, o setor é α/(2π) do círculo πr², o que dá αr²/2.",
+     "conta": "setor = (α × r²)/2 = ((π/3) × r²)/2 = (π × r²)/6",
+     "porque": "CP e CQ são raios, de medida r, e o enunciado dá α = π/3 radianos. Radiano é outra unidade de ângulo: a volta inteira vale 2π radianos (360°), então π/3 = 180°/3 = 60°. O setor é a fração α/(2π) do círculo de área π × r², o que dá (α × r²)/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Área do triângulo",
-     "conta": "triângulo = (r · r · sen(π/3))/2 = (r² · (√3)/2)/2 = (√3 · r²)/4",
-     "porque": "Dois lados (os raios) e o ângulo entre eles: área = (1/2) · lado · lado · seno do ângulo. sen 60° = √3/2.",
+     "conta": "triângulo = (r × r × sen(π/3))/2 = (r² × (√3/2))/2 = (√3 × r²)/4",
+     "porque": "Com base CQ = r, a altura que sai de P mede r × sen α (seno = cateto oposto/hipotenusa no triângulo retângulo da altura). Área = base × altura/2 = (r × r × sen α)/2, e sen 60° = √3/2 (ângulo notável).",
      "tipo": "calcular"
     },
     {
      "faz": "Divida as áreas",
-     "conta": "((π · r²)/6) ÷ ((√3 · r²)/4) = (π/6) · (4/(√3)) = (4π)/(6√3) = (2π)/(3√3)",
+     "conta": "((π × r²)/6)/((√3 × r²)/4) = (π/6) × (4/√3) = (4π)/(6√3) = (2π)/(3√3)",
      "porque": "O r² de cima cancela com o de baixo; dividir por uma fração é multiplicar pela inversa.",
      "tipo": "calcular"
     },
     {
      "faz": "Racionalize",
-     "conta": "(2π)/(3√3) · (√3)/(√3) = (2π√3)/9",
-     "porque": "Multiplicar em cima e embaixo por √3 tira a raiz do denominador: 3√3 · √3 = 9.",
+     "conta": "(2π)/(3√3) × (√3/√3) = (2π√3)/9",
+     "porque": "Multiplicar em cima e embaixo por √3 tira a raiz do denominador: 3√3 × √3 = 3 × 3 = 9.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque a letra",
-     "conta": "(2π√3)/9 → alternativa C",
-     "porque": "É a forma racionalizada que aparece nas alternativas.",
+     "conta": "",
+     "porque": "A razão entre a área do setor e a do triângulo é (2π√3)/9: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — (2π√3)/9",
    "checagem": "Ordem de grandeza: (2π√3)/9 ≈ 1,21. O setor contém o triângulo e ainda o pedaço curvo entre a corda PQ e o arco, então a razão tem de ser um pouco maior que 1. Confere.",
    "erradas": {
-    "A": "Você acerta as áreas e chega a 2π/(3√3). Ao tirar a raiz de baixo, multiplica 3√3 por √3 e escreve 6. O certo é 3 · 3 = 9. Com 6, sai π√3/3.",
-    "B": "(2π)/3 sai de usar sen 30° = 1/2 no lugar de sen 60°: (π/6) ÷ (1/4) = (2π)/3.",
+    "A": "Você acerta as áreas e chega a (2π)/(3√3). Ao tirar a raiz de baixo, multiplica 3√3 por √3 e escreve 6. O certo é 3 × 3 = 9. Com 6, sai (2π√3)/6 = (π√3)/3.",
+    "B": "(2π)/3 sai de usar sen 30° = 1/2 no lugar de sen 60°: o triângulo fica com (r² × 1/2)/2 = r²/4, e (π/6)/(1/4) = (π/6) × 4 = (2π)/3.",
     "D": "(π√3)/6 ≈ 0,91 não confere: é menor que 1, mas o setor contém o triângulo e tem de ser maior.",
-    "E": "(4π√3)/9 sai de esquecer o 1/2 do setor: (π/3) ÷ (√3/4) = (4π)/(3√3) = (4π√3)/9."
+    "E": "(4π√3)/9 sai de esquecer o 1/2 da área do setor: (π/3)/(√3/4) = (π/3) × (4/√3) = (4π)/(3√3) = (4π√3)/9."
    },
-   "armadilha": "Esquecer o 1/2 da área do setor (ou trocar sen 60° por sen 30°) leva direto a uma alternativa errada.",
+   "armadilha": "Esquecer o 1/2 da área do setor e dividir (π/3) × r² por (√3/4) × r² dá (4π√3)/9 (alternativa E): a área do setor é (α × r²)/2, metade de α × r².",
    "alerta": "",
    "essencial": {
     "pede": "Área do setor PCQ dividida pela do triângulo PCQ.",
-    "chave": "(αr²/2) ÷ (r² sen α/2) = α/sen α = (π/3) ÷ ((√3)/2).",
+    "chave": "((α × r²)/2)/((r² × sen α)/2) = α/sen α = (π/3)/(√3/2)",
     "cuidado": "Ângulo em radianos no setor e sen 60° = (√3)/2 no triângulo."
    }
   },
   "caminhos": [
    {
     "nome": "atalho α/sen α",
-    "ideia": "Como os dois têm (1/2) · r², a razão é α ÷ sen α = (π/3) ÷ ((√3)/2) = (2π)/(3√3) = (2π√3)/9."
+    "ideia": "Como os dois têm (1/2) × r², a razão é α/sen α = (π/3)/(√3/2) = (2π)/(3√3) = (2π√3)/9."
    }
   ],
   "quadro": [
    {
-    "linha": "setor = ((π/3) · r²)/2 = (π · r²)/6",
-    "nota": "αr²/2"
+    "linha": "setor = (α × r²)/2 = ((π/3) × r²)/2 = (π × r²)/6",
+    "nota": "setor: fração α/(2π) do círculo"
    },
    {
-    "linha": "triângulo = (r² · sen 60°)/2 = (√3 · r²)/4",
-    "nota": "(1/2) · r · r · sen α"
+    "linha": "triângulo = (r × r × sen(π/3))/2 = (r² × (√3/2))/2 = (√3 × r²)/4",
+    "nota": "base × altura/2"
    },
    {
-    "linha": "((π r²)/6) ÷ ((√3 r²)/4) = (π/6) · (4/(√3))",
+    "linha": "((π × r²)/6)/((√3 × r²)/4) = (π/6) × (4/√3) = (4π)/(6√3) = (2π)/(3√3)",
     "nota": "r² cancela; inverte e multiplica"
    },
    {
-    "linha": "(4π)/(6√3) = (2π)/(3√3)",
-    "nota": "simplifica por 2"
-   },
-   {
-    "linha": "(2π)/(3√3) · (√3)/(√3) = (2π√3)/9",
+    "linha": "(2π)/(3√3) × (√3/√3) = (2π√3)/9",
     "nota": "racionaliza"
    }
   ],
@@ -656,6 +652,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-pend-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

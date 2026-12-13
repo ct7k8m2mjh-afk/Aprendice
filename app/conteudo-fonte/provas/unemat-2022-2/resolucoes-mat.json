@@ -689,8 +689,8 @@
    "passos": [
     {
      "faz": "Ache o raio do 20º círculo",
-     "conta": "a_n = 1 + (n − 1) · 1 → a20 = 1 + 19 = 20",
-     "porque": "Os raios formam uma PA de primeiro termo 1 e razão 1.",
+     "conta": "a20 = 1 + (20 − 1) × 1 → a20 = 1 + 19 → a20 = 20",
+     "porque": "Os raios formam uma PA (progressão aritmética: cada termo é o anterior mais a razão) de primeiro termo 1 e razão 1. Termo geral: aₙ = a₁ + (n − 1) × razão.",
      "tipo": "localizar"
     },
     {
@@ -701,32 +701,32 @@
     },
     {
      "faz": "Calcule a área do círculo",
-     "conta": "πR² = π · 20² = 400π",
-     "porque": "A fatia é uma parte dessa área.",
+     "conta": "área do círculo = π × 20² = 400π",
+     "porque": "A área do círculo é π × raio²; a fatia é uma parte dessa área.",
      "tipo": "calcular"
     },
     {
      "faz": "Tome a fração",
-     "conta": "(1/8) · 400π = 400π/8 = 50π",
+     "conta": "1/8 × 400π = 400π/8 = 50π",
      "porque": "O setor de π/4 rad é 1/8 do círculo, então tem 1/8 da área.",
      "tipo": "calcular"
     },
     {
      "faz": "Volte ao comando",
-     "conta": "área do setor = 50π → alternativa E",
-     "porque": "A pergunta pede a área do setor no vigésimo círculo.",
+     "conta": "",
+     "porque": "A área do setor no vigésimo círculo é 50π, a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 50π",
    "checagem": "Use a fórmula do setor em radianos, θ · R²/2: (π/4) · 400/2 = (π/4) · 200 = 50π. Mesmo valor por outro caminho.",
    "erradas": {
-    "A": "100π sai de esquecer o 1/2 da fórmula do setor: θ · R² = (π/4) · 400 = 100π. Isso seria 1/4 do círculo, e π/4 rad é 1/8 da volta.",
-    "B": "5π sai do comprimento do arco, θ · R = (π/4) · 20 = 5π. É uma medida de comprimento, não de área.",
-    "C": "400π sai da área do círculo inteiro, π · 20² = 400π, sem tomar a fatia de 1/8.",
+    "A": "100π sai de tomar π/4 rad como 1/4 da volta: 400π/4 = 100π. A volta inteira tem 2π rad, e π/4 é 1/8 dela.",
+    "B": "5π sai do comprimento do arco, θ × R = π/4 × 20 = 5π. É uma medida de comprimento, não de área.",
+    "C": "400π sai da área do círculo inteiro, π × 20² = 400π, sem tomar a fatia de 1/8.",
     "D": "20π não confere: 20π é 1/20 do círculo de 400π, mas o ângulo π/4 é 1/8 da volta; 1/8 de 400π é 50π."
    },
-   "armadilha": "π/4 rad é 1/8 da volta, não 1/4: a volta inteira tem 2π rad.",
+   "armadilha": "Tomar π/4 rad como 1/4 da volta dá 400π/4 = 100π, a alternativa A; a volta inteira tem 2π rad, e π/4 é 1/8 dela.",
    "alerta": "",
    "essencial": {
     "pede": "A área do setor de ângulo π/4 rad no vigésimo círculo, de raio 20.",
@@ -742,7 +742,7 @@
   ],
   "quadro": [
    {
-    "linha": "a20 = 1 + 19 · 1 = 20",
+    "linha": "a20 = 1 + (20 − 1) × 1 → a20 = 1 + 19 → a20 = 20",
     "nota": "raio do 20º círculo"
    },
    {
@@ -750,11 +750,11 @@
     "nota": "fração da volta"
    },
    {
-    "linha": "π · 20² = 400π",
+    "linha": "área do círculo = π × 20² = 400π",
     "nota": "área do círculo"
    },
    {
-    "linha": "400π/8 = 50π",
+    "linha": "1/8 × 400π = 400π/8 = 50π",
     "nota": "1/8 da área"
    }
   ],
@@ -773,7 +773,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe7806670": {
   "n": "10",
@@ -816,32 +819,26 @@
     },
     {
      "faz": "Aplique a área do equilátero",
-     "conta": "A = (2²·√3)/4 → A = (4√3)/4",
-     "porque": "Lado ao quadrado vezes √3, dividido por 4.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Simplifique",
-     "conta": "A = (4√3)/4 → A = √3 cm²",
-     "porque": "O 4 de cima cancela com o 4 de baixo.",
+     "conta": "área = (2² × √3)/4 → área = (4 × √3)/4 → área = √3",
+     "porque": "EFD é equilátero de lado 2, e a área do equilátero de lado ℓ é (ℓ² × √3)/4 (base ℓ vezes a altura (ℓ × √3)/2, dividido por 2). O 4 de cima cancela com o 4 de baixo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "A = √3 cm² → alternativa E",
-     "porque": "É a área pedida, do triângulo de dentro.",
+     "conta": "",
+     "porque": "A área do triângulo EFD é √3 cm²: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — √3 cm²",
    "checagem": "Área de ABC: (4²·√3)/4 = 4√3 cm². Os pontos médios dividem ABC em 4 triângulos iguais, então EFD tem 4√3/4 = √3 cm². Fecha.",
    "erradas": {
-    "A": "√3/4 cm² sai de usar lado 1 cm, metade da metade: (1²·√3)/4.",
+    "A": "√3/4 cm² sai de usar lado 1 cm, metade da metade: (1² × √3)/4.",
     "B": "2√3 cm² sai de achar que EFD é metade de ABC: 4√3/2. Os pontos médios dividem ABC em 4 partes iguais, não em 2.",
-    "C": "4√3 cm² é a área de ABC, o triângulo de fora: (4²·√3)/4.",
+    "C": "4√3 cm² é a área de ABC, o triângulo de fora: (4² × √3)/4.",
     "D": "4 cm² sai de fazer só o lado ao quadrado, 2² = 4, sem o fator √3/4."
    },
-   "armadilha": "Lado pela metade divide a área por 4, não por 2: EFD é um quarto de ABC.",
+   "armadilha": "Achar que, com o lado pela metade, a área cai pela metade: (4√3)/2 = 2√3, alternativa B. Lado pela metade divide a área por 4: √3 cm².",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo EFD formado pelos pontos médios de um equilátero de lado 4 cm.",
@@ -857,16 +854,16 @@
   ],
   "quadro": [
    {
-    "linha": "ℓ = 4/2 = 2",
+    "linha": "ℓ = 2 cm",
     "nota": "lado do triângulo dos pontos médios"
    },
    {
-    "linha": "A = (2²·√3)/4",
+    "linha": "área = (2² × √3)/4",
     "nota": "fórmula do equilátero"
    },
    {
-    "linha": "A = (4√3)/4 = √3",
-    "nota": "cancelar o 4"
+    "linha": "área = √3",
+    "nota": "cancela o 4, em cm²"
    }
   ],
   "visual": null,
@@ -879,6 +876,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

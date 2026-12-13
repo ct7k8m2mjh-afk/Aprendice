@@ -228,27 +228,33 @@
    "pista": "Onde ficam os pontos que estão à mesma distância de Y e de P?",
    "passos": [
     {
+     "faz": "Ponha o quadrado em coordenadas",
+     "conta": "W = (0, 0) | X = (2, 0) | Y = (2, 2) | P = (1, 1)",
+     "porque": "Com W na origem e lado 2, o lado WX fica no eixo x (y = 0). O centro P é o ponto médio da diagonal YW, que fica sobre a reta y = x.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Escreva a mediatriz de YP",
-     "conta": "ponto médio (1,5; 1,5), perpendicular à diagonal y = x → x + y = 3",
-     "porque": "A mediatriz passa pelo ponto médio e é perpendicular a YP.",
+     "conta": "M = ((2 + 1)/2; (2 + 1)/2) → M = (1,5; 1,5) | x + y = 1,5 + 1,5 → x + y = 3",
+     "porque": "Mediatriz é a reta dos pontos à mesma distância de Y e de P; como YPK é isósceles de base YP, K está nela. Ela passa pelo ponto médio M de YP e é perpendicular à diagonal y = x, por isso tem a forma x + y = constante; a constante sai das coordenadas de M.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache K",
-     "conta": "y = 0 → x = 3 → K = (3, 0)",
-     "porque": "K está na reta do lado WX, 1 cm além de X.",
+     "conta": "x + 0 = 3 → K = (3, 0)",
+     "porque": "K está no prolongamento de WX, a reta y = 0: troque y por 0 na mediatriz. K fica 1 cm além de X = (2, 0).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule base e altura",
-     "conta": "base YP = √2 | altura: distância de (3, 0) à reta y = x = 3/√2",
-     "porque": "YP é metade da diagonal 2√2.",
+     "faz": "Calcule a base YP e a altura KM",
+     "conta": "YP = √((2 − 1)² + (2 − 1)²) → YP = √2 | KM = √((3 − 1,5)² + (0 − 1,5)²) → KM = √4,5 → KM = 3/√2",
+     "porque": "A distância entre dois pontos sai de Pitágoras: raiz de (diferença dos x)² + (diferença dos y)². No isósceles, a altura relativa à base vai do vértice K ao ponto médio M da base. Como 4,5 = 9/2, √4,5 = 3/√2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área e conclua",
-     "conta": "(√2 × 3/√2)/2 = 3/2 = 1,5 → alternativa C",
-     "porque": "As raízes se cancelam.",
+     "conta": "A = (√2 × 3/√2)/2 → A = 3/2 → A = 1,5 cm²",
+     "porque": "Área = base × altura/2; o √2 se cancela. A área é 1,5 cm², alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -259,7 +265,7 @@
     "B": "1,6 não confere: com base √2, exigiria altura de 3,2/√2 ≈ 2,26, e a altura é 3/√2 ≈ 2,12.",
     "D": "1,4 não confere: com base √2, exigiria altura de 2,8/√2 ≈ 1,98, e a altura é 3/√2 ≈ 2,12."
    },
-   "armadilha": "Colocar K sobre o próprio lado WX, entre W e X: a mediatriz só encontra a reta desse lado fora do quadrado.",
+   "armadilha": "Usar o lado KP como altura, em vez de KM, dá (√2 × √5)/2 ≈ 1,58, perto de 1,6 (alternativa B). A altura relativa à base YP vai de K ao ponto médio M e mede 3/√2, e a área é 1,5 cm².",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo isósceles YPK.",
@@ -275,12 +281,12 @@
   ],
   "quadro": [
    {
-    "linha": "mediatriz de YP: x + y = 3",
-    "nota": "pelo ponto médio (1,5; 1,5)"
+    "linha": "M = (1,5; 1,5)",
+    "nota": "ponto médio de YP"
    },
    {
-    "linha": "y = 0 → x = 3",
-    "nota": "reta de WX"
+    "linha": "x + y = 3",
+    "nota": "mediatriz de YP"
    },
    {
     "linha": "K = (3, 0)",
@@ -288,23 +294,15 @@
    },
    {
     "linha": "YP = √2",
-    "nota": "metade da diagonal"
+    "nota": "base"
    },
    {
-    "linha": "h = 3/√2",
-    "nota": "distância de K a y = x"
+    "linha": "KM = 3/√2",
+    "nota": "altura"
    },
    {
-    "linha": "A = (√2 × (3/√2))/2",
-    "nota": "base vezes altura"
-   },
-   {
-    "linha": "A = 3/2",
-    "nota": "raízes se cancelam"
-   },
-   {
-    "linha": "A = 1,5 cm²",
-    "nota": "resultado"
+    "linha": "A = (√2 × 3/√2)/2",
+    "nota": "base × altura/2"
    }
   ],
   "visual": null,
@@ -317,7 +315,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0020"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb09f59a8": {
   "n": "18",

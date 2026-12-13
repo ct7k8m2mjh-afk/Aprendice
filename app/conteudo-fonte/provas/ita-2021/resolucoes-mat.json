@@ -158,32 +158,32 @@
    "passos": [
     {
      "faz": "Teste a I com um contraexemplo",
-     "conta": "OA = 1 | OC = 3 | OB = OD = 2 → AC = BD = 4",
-     "porque": "Com diagonais perpendiculares de 4 cada, cortando-se fora do meio de AC, AB² = 1 + 4 = 5 e BC² = 9 + 4 = 13: lados diferentes, então não é losango. A I é falsa.",
+     "conta": "AC = 1 + 3 = 4 | BD = 2 + 2 = 4 | AB² = 1² + 2² = 5 | BC² = 3² + 2² = 13",
+     "porque": "Losango é o quadrilátero de quatro lados iguais; \"intersectam ortogonalmente\" quer dizer que as diagonais se cruzam em ângulo reto. Para derrubar a I basta um exemplo. Chamando de O o encontro das diagonais, tome OA = 1, OC = 3 e OB = OD = 2: as diagonais medem 4 cada e são perpendiculares. Cada lado é a hipotenusa de um triângulo retângulo com catetos nos pedaços das diagonais (Pitágoras: hipotenusa² = cateto² + cateto²), e AB ≠ BC: não é losango. A I é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Escreva as quatro áreas na II",
-     "conta": "OA·OB = OB·OC = OC·OD = OD·OA",
-     "porque": "Cada triângulo tem área (1/2)·(dois pedaços de diagonal)·sen θ, com o mesmo sen θ (ângulos opostos pelo vértice ou suplementares). Áreas iguais dão esses produtos iguais.",
+     "conta": "OA × OB = OB × OC = OC × OD = OD × OA",
+     "porque": "As diagonais cortam ABCD em quatro triângulos com vértice em O. A área de um triângulo é (1/2) × lado × lado × seno do ângulo entre eles. Os ângulos em O são iguais (opostos pelo vértice) ou somam 180° e, nesse caso, têm o mesmo seno. Então cada área é (1/2) × (dois pedaços de diagonal) × o mesmo seno, e áreas iguais dão esses produtos iguais.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a conclusão da II",
-     "conta": "OA·OB = OB·OC → OA = OC | OB·OC = OC·OD → OB = OD",
-     "porque": "As diagonais se cortam ao meio, e quadrilátero com diagonais que se cortam ao meio é paralelogramo. A II é verdadeira.",
+     "conta": "OA × OB = OB × OC → OA = OC | OB × OC = OC × OD → OB = OD",
+     "porque": "Na primeira igualdade dividem-se os dois lados por OB e, na segunda, por OC (nenhum é zero). As diagonais se cortam ao meio, e quadrilátero com diagonais que se cortam ao meio é paralelogramo (lados opostos paralelos). A II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Analise a III",
-     "conta": "OA = OB = OC = OD = R → AC = BD = 2R",
-     "porque": "O centro do círculo está à mesma distância R dos quatro vértices. Então O é o meio das duas diagonais (paralelogramo) e as diagonais são iguais: paralelogramo com diagonais iguais é retângulo. A III é verdadeira.",
+     "conta": "AC = OA + OC = 2R | BD = OB + OD = 2R",
+     "porque": "O círculo que circunscreve o quadrilátero passa pelos quatro vértices, e o centro dele fica à mesma distância R (o raio) de todos: OA = OB = OC = OD = R. Então O é o meio das duas diagonais (paralelogramo) e as diagonais são iguais: paralelogramo com diagonais iguais é retângulo. A III é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os resultados",
-     "conta": "I falsa | II verdadeira | III verdadeira → alternativa E",
-     "porque": "Apenas II e III são verdadeiras.",
+     "conta": "",
+     "porque": "A I é falsa, a II e a III são verdadeiras: apenas II e III, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -195,7 +195,7 @@
     "C": "Apenas III não confere: falta a II, que vale porque áreas iguais forçam OA = OC e OB = OD.",
     "D": "I e II não confere: a I é falsa; diagonais iguais e perpendiculares não precisam se cortar ao meio, e sem isso o quadrilátero pode ter lados diferentes."
    },
-   "armadilha": "Achar que diagonais iguais e perpendiculares bastam para o losango: falta elas se cortarem ao meio.",
+   "armadilha": "Aceitar a I porque diagonais iguais e perpendiculares lembram o quadrado, e marcar apenas I e II (alternativa D). Sem se cortarem ao meio, as diagonais podem formar lados diferentes.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das três implicações sobre diagonais de um quadrilátero convexo são verdadeiras.",
@@ -211,28 +211,24 @@
   ],
   "quadro": [
    {
-    "linha": "I: OA = 1, OC = 3, OB = OD = 2",
-    "nota": "diagonais de 4, perpendiculares"
+    "linha": "AB² = 1² + 2² = 5",
+    "nota": "I: lado AB"
    },
    {
-    "linha": "AB² = 1 + 4 = 5 | BC² = 9 + 4 = 13",
+    "linha": "BC² = 3² + 2² = 13",
     "nota": "lados diferentes: I falsa"
    },
    {
-    "linha": "OA·OB = OB·OC → OA = OC",
+    "linha": "OA × OB = OB × OC → OA = OC",
     "nota": "II: áreas iguais"
    },
    {
-    "linha": "OB·OC = OC·OD → OB = OD",
+    "linha": "OB × OC = OC × OD → OB = OD",
     "nota": "diagonais se cortam ao meio: paralelogramo"
    },
    {
-    "linha": "OA = OB = OC = OD = R",
-    "nota": "III: O é centro do círculo"
-   },
-   {
-    "linha": "AC = BD = 2R → retângulo",
-    "nota": "paralelogramo de diagonais iguais"
+    "linha": "BD = OB + OD = 2R",
+    "nota": "III: diagonais iguais, retângulo"
    }
   ],
   "visual": null,
@@ -245,7 +241,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe2db4f84": {
   "n": "53",
