@@ -48,8 +48,11 @@ conteúdo. Crítico de tela por conteúdo.
 | M07.2 | 454 | 447 | 50 | 0 |
 | M07.3 | 668 | 650 | 72 | 0 |
 | M07.4 | 307 | 302 | 43 | 0 |
+| M08.1 | 291 | 284 | 33 | 0 |
+| M08.2 | 214 | 210 | 24 | 0 |
+| M08.3 | 460 | 449 | 61 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51), M06.3 (76), M06.4 (27), M06.5 (46): todo o tema M06; M07.1 (55), M07.2 (50), M07.3 (72), M07.4 (41): todo o tema M07. Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51), M06.3 (76), M06.4 (27), M06.5 (46): todo o tema M06; M07.1 (55), M07.2 (50), M07.3 (72), M07.4 (41): todo o tema M07; M08.1 (33), M08.2 (24), M08.3 (61). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -79,6 +82,9 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M07.2 | 50 | 26 | 24 | todas passaram na 2ª tentativa. Professor novo: 10 questões (";" entre contas, letra solta, termo geral sem dizer quem é a₁ e q, pegadinha sem letra em Pa072675c e P617019ba) |
 | M07.3 | 72 | 56 | 16 | todas passaram na 2ª tentativa. Professor novo: 4 questões (pegadinha de Pad96ee0b levava à alternativa certa; origem inventada em P57974eaa; texto repetido; origem errada em P7626aec2). Para a coordenação: Pb78d02f3 com pegadinha sem letra (nenhum engano chega a 5, 9 ou 11) |
 | M07.4 | 41 | 40 | 1 | passou na 2ª tentativa. Professor novo: 15 questões, a maioria "·" e "÷" em antes, checagem, caminhos e essencial (fora das partes revisadas pelo corretor) e pegadinhas que levavam a valor fora das alternativas (P390a0500, P4636f3d2) ou com fato falso (Pf42d49e8). Para a coordenação: P1fdc78bb com pegadinha que chega a 8, fora das alternativas |
+| M08.1 | 33 | 30 | 3 | 2ª tentativa: 44b8a69e passou; Pb2f49d3e e P240f3760 acertam a letra e travam só em seno e cosseno de 30°, 60° e 120° (pré-requisito de trigonometria): leigo-limite. Professor novo: pegadinhas de P559a812f (motivo inventado) e P822bf167 (valor fora das alternativas); P2a454691 com letra solta |
+| M08.2 | 24 | 16 | 8 | 2ª tentativa: 7 de 8 passaram; Pb41adae acerta a letra e trava só em sen 30° (pré-requisito): leigo-limite |
+| M08.3 | 61 | 39 | 22 | 2ª tentativa: 19 de 21 passaram; P9160dc50 (só o valor escondido pelo teste) e Pb91c0777 (sen e cos de 30°, pré-requisito) acertam a letra: leigo-limite. Pb39d9452 passou na 3ª, depois de explicar os desvios de 45° e 135° da fita. Erros de conteúdo achados pelo professor novo: P44e0710d somava um pedaço de outro lado (TB em AB); P99bad5b9 dizia arredondar 2,866 para 2,8; P1f23be48 sem a conta da metade. Para a coordenação: Pc2b30c10 com pegadinha sem letra |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -224,7 +230,7 @@ Matemática foi dividida em duas sessões, sem sobreposição:
 - Cada sessão faz commit e push logo depois de cada `aplica` (janela curta), com `git add` só dos arquivos-fonte, do seu registro e dos seus achados; `git pull --rebase` antes do push. Se o rebase der conflito, `git rebase --abort`, espera um minuto e tenta de novo; se continuar, anota no registro e para aquele lote.
 - No fim, a SR-1 junta o resumo das duas no `mat.md`.
 
-## CONTINUAR DE: crítico de tela do tema M07; M08.1–M08.3 no fluxo (professor, leigo e corretor, 10 lotes). Conflito de git com a SR-1B em resoluções: `python3 ferramentas/super-revisao/junta-conflito.py <arquivo>`. Aluno leigo em sonnet (coordenação, 03/12)
+## CONTINUAR DE: M08.4–M08.6 no fluxo (professor, leigo e corretor, 9 lotes); crítico de tela do tema M07 rodando; depois o do tema M08. Conflito de git com a SR-1B em resoluções: `python3 ferramentas/super-revisao/junta-conflito.py <arquivo>`. Aluno leigo em sonnet (coordenação, 03/12)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
