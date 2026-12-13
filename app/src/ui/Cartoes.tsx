@@ -29,6 +29,9 @@ function linkFonte(f?: string) {
   return { url: mu[0], dom: mu[0].replace(/^https?:\/\/(www\.)?/, '').split('/')[0] };
 }
 
+/** título do veredito do flashcard (protótipo: Certo, Quase, Ainda não; "Parece certo" quando a resposta tem dúvida) */
+function titVer(v: Veredito, hesita: boolean) { return v === 'certo' ? (hesita ? 'Parece certo' : 'Certo') : v === 'quase' ? 'Quase' : 'Ainda não'; }
+
 function rotuloVer(v: Veredito) { return v === 'certo' ? 'Parece certo' : v === 'quase' ? 'Quase' : 'Não bateu'; }
 
 export function Gosto({ m, id, tipo, mod }: { m: MateriaId; id: string; tipo?: string; mod?: string }) {
@@ -149,20 +152,21 @@ function FlashcardCartao({ m, c, todos, aoNotar, usarIA = true, tema, conteudo }
           <span className="fc-tecla fraco">Enter corrige · Shift + Enter pula linha</span>
         </div>
       )}
+      <p className="sr" aria-live="polite">{fase === 'verso' ? (cor ? `${titVer(cor.veredito, hesita)}. ${cor.comentario}` : 'Resposta-modelo aberta.') : ''}</p>
       {fase === 'corrigindo' && <p className="fc-corrigindo fraco" role="status"><span className="giro-p" /> Corrigindo…</p>}
-      <div className="fc-vivo" aria-live="polite">
       {fase === 'verso' && (() => {
         const v: Veredito | 'nao' = cor ? cor.veredito : 'nao';
-        const tit = v === 'nao' ? 'Resposta' : v === 'certo' ? (hesita ? 'Parece certo' : 'Certo') : v === 'quase' ? 'Quase' : 'Ainda não';
+        const tit = v === 'nao' ? 'Resposta' : titVer(v, hesita);
         const ic = v === 'certo' ? 'check' : v === 'quase' ? 'alvo' : v === 'nao' ? 'olho' : 'fechar';
-        const com = v === 'nao' ? 'Sem problema: leia a resposta-modelo com calma. Este cartão volta ainda hoje, para você tentar de novo.' : cor!.comentario;
+        const com = v === 'nao' ? 'Sem problema: leia a resposta-modelo com calma. Este cartão volta ainda hoje, para você tentar de novo.'
+          : hesita ? 'As ideias essenciais estão aí, mas você escreveu com dúvida. Por isso a sugestão é Quase: confirme se sabia mesmo.' : cor!.comentario;
         const fonte = linkFonte(c.fonte);
         return (
         <div className="fc-verso">
-          <div className={'fc-veredito v-' + v}>
-            <p className="fc-ver-cab"><Icone nome={ic as never} tam={26} /><b>{tit}</b>{v !== 'nao' && <small>Correção automática: confira você</small>}</p>
+          <div className={'fc-veredito fc-ver v-' + v}>
+            <p className="fc-ver-cab"><Icone nome={ic as never} tam={28} /><b>{tit}</b>{v !== 'nao' && <small>Correção automática: confira você</small>}</p>
             <p className="fc-ver-com">{com}</p>
-            {cor && cor.faltou.length > 0 && cor.veredito !== 'certo' && <p className="fc-ver-falta"><b>O que faltou:</b> {cor.faltou.map(cap1).join(' · ')}</p>}
+            {cor && cor.faltou.length > 0 && cor.veredito !== 'certo' && <p className="fc-ver-falta"><b>O que faltou:</b> {cor.faltou.map((x, k) => <span key={k}>{k ? ' · ' : ''}{comFracoes(cap1(x))}</span>)}</p>}
           </div>
           <div className={'fc-cmp' + (resp.trim() ? '' : ' so')}>
             {resp.trim() && <div className="fc-sua"><span>Sua resposta</span><p>{resp.trim()}</p></div>}
@@ -170,14 +174,13 @@ function FlashcardCartao({ m, c, todos, aoNotar, usarIA = true, tema, conteudo }
           </div>
           {c.erro_comum && v !== 'certo' && <p className="fc-cuid"><b>Cuidado</b>{comFracoes(c.erro_comum)}</p>}
           {(fonte || c.credito) && (
-            <p className="fc-fonte"><Icone nome="livro" tam={16} /><span>{fonte ? <>Fonte: <a href={fonte.url} target="_blank" rel="noopener noreferrer">{fonte.dom}</a></> : null}{fonte && c.credito ? ' · ' : ''}{c.credito ? `Imagem: ${c.credito}` : ''}</span></p>
+            <p className="fc-fonte"><Icone nome="livro" tam={16} /><span>{fonte ? <>Fonte: <a href={fonte.url} target="_blank" rel="noopener noreferrer">{fonte.dom}<span className="sr"> (abre em outra aba)</span></a></> : null}{fonte && c.credito ? ' · ' : ''}{c.credito ? `Imagem: ${c.credito}` : ''}</span></p>
           )}
           <Gosto m={m} id={c.id} tipo={c.tipo || (c.img ? 'imagem' : 'conceito')} mod={c.mod} />
           <BotoesNota aoNotar={(n) => aoNotar(n, origem)} sugestao={sug} rec={s.flash[c.id]} foca />
         </div>
         );
       })()}
-      </div>
     </article>
   );
 }
