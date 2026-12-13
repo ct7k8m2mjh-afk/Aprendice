@@ -40,4 +40,16 @@ describe('trecho do enunciado no bloco Revise seus erros', () => {
     expect(trechoDaQuestao(tr('I. Em “Até que, de dor e cansaço, ambos cochilam”, a palavra destacada é um adjetivo.'))).toBeNull();
     expect(trechoDaQuestao(tr('Nela, at´e agora, n˜ao pudemos saber que haja ouro, nem prata, nem coisa alguma.'))).toBeNull();
   });
+  it('referência bibliográfica, rótulo de excerto e instrução no meio ficam fora', () => {
+    expect(trechoDaQuestao(tr('Leia o texto a seguir. O príncipe deve ser temido e amado.', 'MAQUIAVEL, N. Comentários sobre a primeira década de Tito Lívio. Brasília: UnB, 1994. p. 32.'))).toBeNull();
+    expect(trechoDaQuestao(tr('Excerto 1 A cidade cresceu depressa demais naqueles anos de ouro.'))).toBeNull();
+    expect(trechoDaQuestao(tr('Trecho (1) O livro é uma coleção dedicada à divulgação do conhecimento.'))).toBeNull();
+    expect(trechoDaQuestao(tr('Trecho de “A Marselhesa (Hino Nacional Francês traduzido)”:'))).toBeNull();
+    expect(trechoDaQuestao(tr('A seca atingiu o sertão em 1915. Leia o trecho e responda ao que se pede.'))).toBeNull();
+    expect(trechoDaQuestao(tr('Com base no texto a seguir, identifique a ideia central do autor:'))).toBeNull();
+  });
+  it('mantém as lacunas do jeito da prova, mesmo com duas no parágrafo', () => {
+    const p = 'A planta é formada pelo _____. As folhas são sustentadas pelo _____ durante o crescimento.';
+    expect(trechoDaQuestao(tr(p))).toBe(p);
+  });
 });

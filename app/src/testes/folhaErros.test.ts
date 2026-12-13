@@ -31,7 +31,9 @@ describe('folha e fila do bloco Revise seus erros', () => {
   it('a primeira que já está na fila com volta futura é substituta, não o erro dela', () => {
     const f = folhaErros(res('a', [e('a', false), e('b', true)]));
     expect(f).toMatchObject({ folhaId: 'b', substituta: false });
-    expect(folhaErros(res('a', [e('a', false)]))).toMatchObject({ folhaId: 'a', erro: null, substituta: true });
+    const s = folhaErros(res('a', [e('a', false)]));
+    expect(s).toMatchObject({ folhaId: 'a', erro: null, substituta: true, resto: 0 });
+    expect(s.fila).toEqual([]); // a folha não aparece de novo na fila
   });
   it('erros sem letra a mostrar não viram ficha: entram no "+N"', () => {
     const f = folhaErros(res('a', [e('a', true), e('b', true, { letra: undefined, dica: true }), e('c', false)]));

@@ -23,7 +23,7 @@ export function folhaErros(er: ResumoErros): FolhaErros {
   // a primeira só conta como erro do aluno se a volta dela é hoje (senão ela é a substituta de uma retirada)
   const erro = (cheio ? (er.erros.find((x) => x.id === er.primeira && x.hoje) ?? er.erros.find((x) => x.hoje)) : er.erros[0]) ?? null;
   const folhaId = erro?.id ?? (cheio ? er.primeira : null);
-  const outros = er.erros.filter((x) => x !== erro);
+  const outros = er.erros.filter((x) => x !== erro && x.id !== folhaId); // a folha não volta na fila
   const fila = outros.filter((x) => x.letra !== undefined).slice(0, MAX_FILA);
   return { erro, folhaId, substituta: cheio && !erro, fila, resto: outros.length - fila.length };
 }

@@ -272,7 +272,8 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
   const fileira = letras.length ? letras : LETRAS_ALT;
   const letra = erroFolha?.letra; // null: em branco no simulado; undefined: nenhuma letra a mostrar
   const quando = vazio ? 'volta na data certa' : !erroFolha ? ''
-    : erroFolha.dica ? 'acertou com dica' : erroFolha.hoje ? errouHa(diasEntre(erroFolha.ts, agora)) : voltaEm(diasEntre(agora, erroFolha.vence), erroFolha.vence);
+    : erroFolha.dica ? 'acertou com dica' : !erroFolha.hoje ? voltaEm(diasEntre(agora, erroFolha.vence), erroFolha.vence)
+      : erroFolha.letra === undefined ? 'na revisão' : errouHa(diasEntre(erroFolha.ts, agora)); // sem letra a mostrar (gabarito trocado): não diz que errou
   const marcou = (x: ErroAluno | null) => (!x ? 'no lugar de uma questão retirada' : x.letra === null ? 'deixada em branco' : x.letra ? `você marcou ${x.letra}` : x.dica ? 'acertou com dica' : 'na revisão');
   const fonte = qf ? fonteDaQuestao(qf) : '';
   const faltam = er.proxima !== null ? diasEntre(agora, er.proxima) : 0;

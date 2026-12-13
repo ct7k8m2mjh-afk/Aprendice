@@ -13,7 +13,16 @@ const NAO_SERVE = [
   /\bquestions? (that )?follow/i,
   /\banswer (the )?(\w+ )?questions?/i,
   /^(leia|considere|observe|analise|examine|atenção|instru[çc][ãa]o|responda|read|consider|look at|answer)\b/i,
-  /^textos?\s+([ivx]+|\d+)\b/i,
+  /^(textos?|texts?|excertos?|trechos?|fragmentos?|documentos?)\s*\(?([ivx]+|\d+)\)?(\s|$)/i,
+  /^(textos?|trechos?|excertos?|fragmentos?)\s+(de|do|da|dos|das)\b.*:$/i,
+  // instrução de leitura no meio do parágrafo, e comando que só remete a um texto que não está no trecho
+  /(^|[.!?]\s)(leia|read)\b/i,
+  /^(com base|a partir|de acordo com|considerando|segundo)\b[^.]*\b(texto|trecho|fragmento|excerto|text|poema|tirinha|charge)\b[^.]*:$/i,
+  // referência bibliográfica (ABNT): sobrenome em caixa alta no começo, página, edição, "In:" ou citação entre parênteses
+  /^\(?[A-ZÀ-Ý][A-ZÀ-Ý'’\- ]{2,}[,.]\s/u,
+  /\bp\.\s*\d|\bIn\s*:|\d\.?\s*ed\.|\bapud\b/,
+  /\((?:[A-ZÀ-Ý][\p{L}]+, [A-ZÀ-Ý][\p{L}]+\.|[A-ZÀ-Ý]{3,}, )/u,
+  /^\(?(fonte|source)\b/i,
   /https?:|www\.|acesso em|dispon[ií]vel em|\bfonte\s*:|\(?adaptado de|\bsource\s*:/i,
   /^[A-ZÀ-Ý\s–-]+(QUESTÕES|QUESTOES)/,
   // item solto de lista ("( ) A queda…", "I. Em…"): não é o começo do enunciado
@@ -31,7 +40,7 @@ export function trechoDaQuestao(q: Pick<Questao, 'transcricao'>): string | null 
   const tr = q.transcricao;
   if (!tr || !tr.enun?.length) return null;
   const pars = tr.enun
-    .map((p) => p.t.replace(/\*\*|~~/g, '').replace(/__(?=\S)([^_]+?)__/g, '$1').replace(/\s*\n\s*/g, ' ').replace(/\s+/g, ' ').trim())
+    .map((p) => p.t.replace(/\*\*|~~/g, '').replace(/(?<!_)__(?=[^\s_])([^_]+?)(?<=[^\s_])__(?!_)/g, '$1').replace(/\s*\n\s*/g, ' ').replace(/\s+/g, ' ').trim())
     .filter(Boolean)
     .slice(0, 3);
   const t = pars.find((p) =>
