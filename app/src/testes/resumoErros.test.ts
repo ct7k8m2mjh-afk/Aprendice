@@ -75,4 +75,8 @@ describe('resumo dos erros da matéria (botão Revise seus erros)', () => {
     const r = resumoErros(mc, estado({ a: { tent: [{ letra: 'E', ok: false, ts: AGORA - DIA, seg: 20 }] } }), AGORA);
     expect(r.erros).toMatchObject([{ id: 'a', letra: undefined, dica: false }]);
   });
+  it('o motivo é a última tentativa fraca: erro antigo superado e acerto com dica agora mostra a dica, não a letra antiga', () => {
+    const r = resumoErros(mc, estado({ a: { tent: [{ letra: 'B', ok: false, ts: AGORA - 40 * DIA, seg: 9 }, t(39, true), t(36, true), t(29, true), { letra: 'E', ok: true, dica: 1, ts: AGORA - DIA, seg: 9 }] } }), AGORA);
+    expect(r.erros).toMatchObject([{ id: 'a', letra: undefined, dica: true, ts: AGORA - DIA }]);
+  });
 });

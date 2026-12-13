@@ -2,7 +2,7 @@ import type { MateriaRevisao } from '../dados/conteudo';
 import type { EstadoMateria } from '../estado/tipos';
 import type { Letra } from '../dados/tipos';
 import { questoesVencidas } from './estatisticas';
-import { emNDias, iniDia, memoriaDe, SEM_AGENDA, type Agenda } from './revisao';
+import { emNDias, fraca, iniDia, memoriaDe, SEM_AGENDA, type Agenda } from './revisao';
 
 /** O que o botão "Revise seus erros" da matéria mostra: quantas questões erradas estão na revisão, quando voltam e em
  *  que conteúdos se concentram. Tudo refeito a partir das tentativas (nada guardado à parte). */
@@ -53,10 +53,12 @@ export function resumoErros(mc: MateriaRevisao, s: EstadoMateria, agora = Date.n
     emRevisao++;
     porSub.set(q.sub, (porSub.get(q.sub) || 0) + 1);
     const tent = s.q[q.id]!.tent;
-    const errada = [...tent].reverse().find((x) => !x.ok);
+    // o motivo de estar na fila é a última tentativa fraca: um erro (com a letra marcada) ou um acerto com a dica
+    const motivo = [...tent].reverse().find(fraca) ?? tent[tent.length - 1];
+    const errou = !motivo.ok;
     // a letra marcada só aparece se ainda for errada pelo gabarito de hoje (o oficial pode ter substituído o do Aprendice)
-    const letra = errada ? (errada.letra !== null && errada.letra === q.gab ? undefined : errada.letra) : undefined;
-    erros.push({ id: q.id, letra, dica: !errada, ts: (errada ?? tent[tent.length - 1]).ts, hoje: m.vence <= agora, vence: m.vence });
+    const letra = errou ? (motivo.letra !== null && motivo.letra === q.gab ? undefined : motivo.letra) : undefined;
+    erros.push({ id: q.id, letra, dica: !errou, ts: motivo.ts, hoje: m.vence <= agora, vence: m.vence });
     if (m.vence <= agora) continue; // as de hoje vêm de questoesVencidas (conta também as que entram no lugar de retiradas)
     const dia = dias.find((x) => x.d === iniDia(m.vence));
     if (dia) dia.n++;
