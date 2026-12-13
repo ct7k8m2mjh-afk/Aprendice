@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { contaParadas, rotaLivro, totalMarcas, trechosMarcados, type BlocoLicao } from '../../logica/revisaoLivro';
+import { contaParadas, rotaLivro, trechosMarcados, type BlocoLicao } from '../../logica/revisaoLivro';
 import { Bandeira, k, PaginaDupla, useGanchos, useLivro } from './comum';
 import { TextoLicao } from './TextoLicao';
 
@@ -11,7 +11,6 @@ export function Vespera({ n: nSpread, existe }: { n: number; existe: (id: string
   const L = useLivro();
   const { licao, vista } = L, B = licao.blocos;
   const { dep } = contaParadas(vista, licao);
-  const nMarcas = totalMarcas(vista);
   const ordem = [...B.filter((b) => vista.est[b.id] === 'dep'), ...B.filter((b) => vista.est[b.id] !== 'dep')];
   useGanchos({ avanca: () => false }, L.ganchos);
   const item = (b: BlocoLicao) => {
@@ -47,7 +46,6 @@ export function Vespera({ n: nSpread, existe }: { n: number; existe: (id: string
           <header className="lv-vp-cab">
             <h2>Folha de véspera</h2>
             <p>{dep ? (dep === 1 ? 'A parada que você marcou para voltar depois vem primeiro, com marca-texto.' : `As ${dep} paradas que você marcou para voltar depois vêm primeiro, com marca-texto.`) : 'O que guardar de cada parada, em uma página.'}</p>
-            {nMarcas === 0 && <p className="lv-vp-dica">Para trazer um trecho do texto para cá, selecione-o na parada e passe o marca-texto.</p>}
           </header>
           <ol className="lv-vp-lista">{ordem.slice(0, 6).map(item)}</ol>
         </article>

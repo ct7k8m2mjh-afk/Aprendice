@@ -22,6 +22,7 @@ Você é o revisor de design do Aprendice. Você não fez o trabalho que está r
 - Para cada tela afetada:
   - Olhe os prints de verdade. Confira se nada está cortado, se não há rolagem lateral (`scrollWidth > innerWidth`), se nada está sobreposto ou desalinhado da grade, se o texto nunca está em branco puro ou preto puro sobre o fundo e se não há erro no console.
   - Compare com a versão anterior (HEAD~ ou o commit de antes): `node scripts/confere/compara.cjs antes.png depois.png diferenca.png` mostra em vermelho o que mudou. Mudou algo que não devia no computador? Isso é o defeito mais grave.
+  - Auditoria do Chrome DevTools (MCP `chrome-devtools`): `lighthouse_audit` e gravação de desempenho na tela alterada, em 1440×900; compare com o que está no ar e aponte qualquer piora (CLS, LCP, contraste, nome acessível).
   - Acessibilidade: `node scripts/confere/acessibilidade.cjs <rotas>` (axe-core, claro e escuro). Contraste mínimo de 4,5:1 para texto e 3:1 para texto grande e ícones.
   - Animação: rode do começo ao fim e tire prints em vários momentos. Confira o fim parado e o caso "reduzir movimento".
 - Guia das ferramentas: `docs/revisao-site/atelie/FERRAMENTAS.md`.

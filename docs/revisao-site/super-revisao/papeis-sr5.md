@@ -111,3 +111,13 @@ Grave `trabalho/div/qui-div-<k>.correcoes.json` no formato do `sr3.py aplica` ({
 "campo","antes" (copie exato),"novo","motivo","papel":"programa"}), só os que mudam, e rode da raiz
 `python3 ferramentas/resolucoes/sr3.py aplica docs/revisao-site/super-revisao/trabalho/div/qui-div-<k>.correcoes.json --seco`
 (SÓ --seco; conserte até passar). Responda em 2 linhas.
+
+## PROFESSOR NOVO DA CORREÇÃO EM MASSA DO "→ alternativa" E DAS UNIDADES (13/12)
+Pacote `trabalho/seta/qui-seta-<k>.correcoes.json` (formato do `sr3.py aplica`: id, campo, "antes", "novo", motivo),
+feito por programa: o passo final "… → alternativa X" (seta usada como "logo") virou "…: alternativa X" ou, quando já
+havia ":" no mesmo trecho, "…, então alternativa X"; e unidades com expoente na linha viraram sobrescrito ("m3" → "m³",
+"cm3" → "cm³", "m2" → "m²"). Confira TODOS os itens: só isso mudou; a frase ficou certa e legível (sem ": :" nem
+", então" sem sentido); "→" de reação ou de transformação que vinha antes continua; "m2/m3" que é nome de variável
+(massa 2, amostra 3) NÃO virou sobrescrito; texto citado da prova (entre aspas) não mudou.
+Grave `trabalho/seta/qui-seta-<k>.conferencia.json`: só os problemas `[{"id","campo","ok":false,"problema",
+"como_deve_ficar": valor final completo}]` (lista vazia se tudo certo). Não aplique nada. Responda em 2 linhas.

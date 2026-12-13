@@ -21,6 +21,8 @@ export interface MotorFigura {
   valor(): number;
   /** põe o foco do teclado no controle da figura (o ponto que o aluno move) */
   foca(): void;
+  /** quanto as letras da figura estão aumentadas (420 / largura em px): os rótulos se afastam do traço na mesma medida */
+  escala(k: number): void;
 }
 
 export interface TipoFigura {

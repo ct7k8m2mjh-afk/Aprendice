@@ -57,7 +57,8 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
   const tipo = figura(L.licao.figura);
 
   const [st, setSt] = useState<Est>(() => {
-    let p = Math.max(0, Math.min(ULTP, opc.passo || 0));
+    // sem passo pedido no endereço, a parada reabre onde o aluno estava (voltar do mapa não recomeça do passo 1)
+    let p = Math.max(0, Math.min(ULTP, opc.passo ?? L.passoDe(b.id)));
     if (opc.onde) { const o = opc.onde; const j = PASSOS.findIndex((x) => x.t === o.t && (!('i' in x) || ('i' in o && x.i === o.i))); if (j >= 0) p = j; }
     return { p, tudo: !!opc.tudo, ajuda: false, livre: false, anim: false, n: 0 };
   });
@@ -107,6 +108,7 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
     if (c) { let ps = 96; c.style.removeProperty('--passo'); while (!tudo && pin.scrollHeight > pin.clientHeight + 1 && ps > 76) { ps -= 4; c.style.setProperty('--passo', ps + 'px'); } }
     if (antes && !reduz()) { el.style.setProperty('--fig', antes); void el.offsetWidth; }
     rd.classList.remove('lv-medindo'); poe(t);
+    fig.current?.motor.escala(420 / t);
   }, [lado, tudo, b.tabela]);
 
   /* página que rola por dentro: a esquerda volta ao topo a cada passo; a direita mostra a linha do caderno que está sendo escrita */
@@ -121,6 +123,9 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
       if (r.bottom > cx.bottom - 8) pd.scrollTop += r.bottom - cx.bottom + 14; else if (lis[passo.i].getBoundingClientRect().top < cx.top) pd.scrollTop = 0;
     } else pd.scrollTop = 0;
   }, [tudo, passo]);
+
+  /* o passo fica guardado (na parada que está saindo na virada, não) */
+  useEffect(() => { if (papel.estado !== 'sai') L.guardaPasso(b.id, kp); }, [kp]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* figura e caderno acompanham o passo */
   const entrou = papel.estado === 'fixo';
@@ -154,6 +159,9 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
     mede(); if (chegou) mede();
     sobe();
     if (focoAcoes.current) { focoAcoes.current = false; acoesRef.current?.querySelector('button')?.focus({ preventScroll: true }); }
+    // o que tinha o foco saiu da tela neste passo (o campo do palpite, um botão): o foco fica no livro, não no corpo da página
+    const ativo = document.activeElement;
+    if (entrou && (!ativo || ativo === document.body)) scRef.current?.closest<HTMLElement>('.lv-livro')?.focus({ preventScroll: true });
   }, [st, entrou, papel.estado]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const muda = (x: Partial<Est>, anim = true) => {
@@ -163,7 +171,7 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
   };
   const vai = (p2: number) => { const p = Math.max(0, Math.min(ULTP, p2)); muda(PASSOS[p].t !== 'f' ? { p, ajuda: false, livre: false } : { p }); };
   const seguinte = () => L.ir(L.spreads[n + 1].id);
-  const entendi = () => { L.marca(b.id, 'ok'); if (L.rota === n - 1) L.defineRota(null); if (L.reler === b.id) L.defineReler(null); seguinte(); };
+  const entendi = () => { L.marca(b.id, 'ok'); L.guardaPasso(b.id, 0); if (L.rota === n - 1) L.defineRota(null); if (L.reler === b.id) L.defineReler(null); seguinte(); };
   const aindaNao = () => { L.marca(b.id, 'dep'); muda({ ajuda: true }, false); };
   const alterna = () => muda({ tudo: !tudo });
   const avanca = (d: 1 | -1): boolean => {
@@ -223,19 +231,18 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
   const cliquePar = (ev: React.MouseEvent<HTMLParagraphElement>, i: number, c: string) => {
     if (typeof getSelection === 'function' && !getSelection()?.isCollapsed) return; // está selecionando: não navega nem apaga
     if (!tudo && (c === 'ant' || c === 'velho')) { vai(1 + i); return; }
-    const mk0 = (ev.target as HTMLElement).closest<HTMLElement>('mark.lv-mt');
+    const mk0 = (ev.target as HTMLElement).closest<HTMLElement>('.lv-mt');
     if (!mk0) return;
     const rc = mk0.getBoundingClientRect(), n = +mk0.dataset.f!;
     L.mostraPop({ modo: 'apagar', x: rc.left + rc.width / 2, y: Math.max(50, rc.top), rotulo: 'Apagar a marca', acao: () => L.apagaMarca(b.id, i, n) });
   };
-  /** tecla M: com um trecho selecionado, passa o marca-texto; num parágrafo em foco, marca o parágrafo inteiro (ou tira as marcas) */
+  /** tecla M: só com um trecho selecionado passa o marca-texto; sem seleção, M é o mapa (a moldura cuida). A marca só se apaga pelo balão. */
   const teclaM = (e: KeyboardEvent): boolean => {
     if (e.key !== 'm' && e.key !== 'M') return false;
     const x = selecao();
-    if (x) { passaMarca(x.ps); L.mostraPop(null); return true; }
-    const al = e.target as HTMLElement;
-    if (al.matches?.('.lv-par[data-i]')) { const pi = +al.dataset.i!; L.alternaPar(b.id, pi, textoPuro(b.texto[pi])); return true; }
-    return false;
+    if (!x) return false;
+    passaMarca(x.ps); L.mostraPop(null);
+    return true;
   };
 
   useGanchos({ avanca, enter: () => { avanca(1); }, mede, tecla: teclaM }, L.ganchos);
@@ -284,8 +291,7 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
             <div className="lv-sc-txt">
               {b.texto.map((t, i) => {
                 const c = classePar(i);
-                // o parágrafo em leitura recebe o foco do teclado (tecla M passa o marca-texto nele)
-                return <p key={i} className={k('par', c)} data-n={i + 1} data-i={i} tabIndex={tudo || c === 'atual' ? 0 : undefined} aria-keyshortcuts={tudo || c === 'atual' ? 'M' : undefined}
+                return <p key={i} className={k('par', c)} data-n={i + 1} data-i={i}
                   onClick={(ev) => cliquePar(ev, i, c)}><TextoLicao t={t} marca={mk} faixas={L.vista.marcas[chaveMarca(b.id, i)]} /></p>;
               })}
             </div>
@@ -322,7 +328,7 @@ export function Parada({ s, opc }: { s: Spread; opc: OpcAbre }) {
       }
       dir={
         <div className={k('rd', tudo && 'tudo', lado && 'lado')} data-fase={fase} ref={rdRef}>
-          <figure className="lv-fig">
+          <figure className={k('fig', livre && 'livre')}>
             <figcaption className="lv-fig-cab">
               <span className="lv-dica">{tipo ? (livre ? tipo.dicaLivre : tipo.dica) : ''}</span>
               <button className="lv-mini" type="button" onClick={() => { setSt((a) => ({ ...a, livre: false })); fig.current?.toca(); }}>Tocar de novo</button>

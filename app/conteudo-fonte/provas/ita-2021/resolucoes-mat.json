@@ -649,14 +649,14 @@
    "passos": [
     {
      "faz": "Aplique logaritmo dos dois lados",
-     "conta": "7ˣ = 59⁽ˣ⁻¹⁾ → x · log 7 = (x − 1) · log 59",
+     "conta": "7ˣ = 59^(x − 1) → x × log 7 = (x − 1) × log 59",
      "porque": "O logaritmo de uma potência traz o expoente para a frente; assim o x sai do expoente.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole x",
-     "conta": "x · log 7 = x · log 59 − log 59 → x · (log 59 − log 7) = log 59 → x = (log 59)/(log 59 − log 7)",
-     "porque": "Os termos com x vão para um lado; o x · log 7 passa subtraindo e o log 59 passa somando.",
+     "conta": "x × log 7 = x × log 59 − log 59 → x × (log 59 − log 7) = log 59 → x = (log 59)/(log 59 − log 7)",
+     "porque": "Os termos com x vão para um lado; o x × log 7 passa subtraindo e o log 59 passa somando.",
      "tipo": "calcular"
     },
     {
@@ -667,26 +667,25 @@
     },
     {
      "faz": "Teste os extremos da alternativa C",
-     "conta": "x > 4/3 ⇔ t > 1/4 ⇔ 7⁴ > 59: 2401 > 59 | x ≤ 5/2 ⇔ t ≤ 3/5 ⇔ 7⁵ ≤ 59³: 16807 ≤ 205379",
-     "porque": "x = 1/(1 − t) cresce com t. Então x > 4/3 equivale a 1 − t < 3/4, e x ≤ 5/2 equivale a 1 − t ≥ 2/5. Multiplicando por log 59, cada uma vira potência contra potência.",
+     "conta": "7⁴ = 2401 > 59 | 7⁵ = 16807 < 59³ = 205379",
+     "porque": "x = 1/(1 − t) cresce com t. x > 4/3 pede 1 − t < 3/4, isto é, t > 1/4: 4 × log 7 > log 59, ou log(7⁴) > log 59, ou 7⁴ > 59. x ≤ 5/2 pede 1 − t ≥ 2/5, isto é, t ≤ 3/5: 5 × log 7 ≤ 3 × log 59, ou 7⁵ ≤ 59³. Com base maior que 1, o log maior vem do número maior.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue ao intervalo",
-     "conta": "4/3 < x ≤ 5/2 → alternativa C",
-     "porque": "As duas comparações são verdadeiras, então a raiz está no intervalo da C.",
+     "porque": "As duas comparações são verdadeiras: 4/3 < x ≤ 5/2, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a solução pertence ao intervalo (4/3, 5/2].",
    "checagem": "Teste o sinal de 7ˣ − 59⁽ˣ⁻¹⁾ em dois pontos. Em x = 4/3, eleve ao cubo: 7⁴ = 2401 contra 59¹ = 59, o lado esquerdo ganha. Em x = 2: 7² = 49 contra 59, o direito ganha. A troca acontece entre 4/3 e 2, dentro de C. Com log 7 ≈ 0,845 e log 59 ≈ 1,771, x ≈ 1,91.",
    "erradas": {
-    "A": "(0, 2/5] não confere: x = 1/(1 − t) com 0 < t < 1 é sempre maior que 1.",
-    "B": "(2/5, 4/3] não confere: exigiria x ≤ 4/3, isto é, 7⁴ ≤ 59, mas 7⁴ = 2401.",
-    "D": "(5/2, 10/3] não confere: exigiria x > 5/2, isto é, 7⁵ > 59³, mas 16807 < 205379.",
-    "E": "(10/3, 4] não confere: exigiria x > 10/3, isto é, 7¹⁰ > 59⁷, mas 7¹⁰ ≈ 2,8 · 10⁸ e 59⁷ ≈ 2,5 · 10¹²."
+    "A": "(0, 2/5] sai de achar que x é menor que 1 porque 7 é menor que 59. Mas x = 1/(1 − t), com 0 < t < 1, é sempre maior que 1.",
+    "B": "(2/5, 4/3] sai de parar em t = (log 7)/(log 59) ≈ 0,48 e tomar t como a resposta. Mas x = 1/(1 − t), e x ≤ 4/3 exigiria 7⁴ ≤ 59, falso: 7⁴ = 2401.",
+    "D": "(5/2, 10/3] não confere: x > 5/2 exigiria 7⁵ > 59³, mas 7⁵ = 16 807 é menor que 59³ = 205 379. O engano mais perto é estimar os logaritmos de cabeça em vez de comparar potências inteiras.",
+    "E": "(10/3, 4] não confere: x > 10/3 exigiria 7¹⁰ > 59⁷, mas 7¹⁰ ≈ 2,8 × 10⁸ e 59⁷ ≈ 2,5 × 10¹². É o mesmo engano de estimativa, ainda maior."
    },
-   "armadilha": "Errar o sinal ao passar os termos com x, ou tentar calcular a raiz com logaritmos de cabeça em vez de comparar potências inteiras.",
+   "armadilha": "Achar que x fica perto de 1 porque 59 é bem maior que 7 e marcar (2/5, 4/3], alternativa B. O teste do extremo 4/3 dá 7⁴ = 2401 > 59, então x passa de 4/3 (x ≈ 1,91).",
    "alerta": "",
    "essencial": {
     "pede": "O intervalo que contém a raiz de 7ˣ = 59⁽ˣ⁻¹⁾.",
@@ -702,28 +701,24 @@
   ],
   "quadro": [
    {
-    "linha": "7ˣ = 59⁽ˣ⁻¹⁾",
-    "nota": "a equação"
-   },
-   {
-    "linha": "x · log 7 = (x − 1) · log 59",
+    "linha": "x × log 7 = (x − 1) × log 59",
     "nota": "logaritmo dos dois lados"
    },
    {
-    "linha": "x · (log 59 − log 7) = log 59",
+    "linha": "x × (log 59 − log 7) = log 59",
     "nota": "termos com x de um lado"
    },
    {
-    "linha": "x = 1/(1 − t), t = (log 7)/(log 59)",
+    "linha": "x = 1/(1 − t), com t = (log 7)/(log 59) e 0 < t < 1",
     "nota": "divide por log 59"
    },
    {
-    "linha": "7⁴ = 2401 > 59 → x > 4/3",
-    "nota": "extremo esquerdo"
+    "linha": "7⁴ = 2401 > 59",
+    "nota": "x > 4/3"
    },
    {
-    "linha": "7⁵ = 16807 ≤ 59³ = 205379 → x ≤ 5/2",
-    "nota": "extremo direito"
+    "linha": "7⁵ = 16807 < 59³ = 205379",
+    "nota": "x ≤ 5/2"
    }
   ],
   "visual": {
@@ -741,7 +736,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P17c82bb3": {
   "n": "45",

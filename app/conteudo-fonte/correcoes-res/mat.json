@@ -11859,5 +11859,506 @@
    "chave": "Exponencial não dá y negativo e bases diferentes cruzam no máximo uma vez; 3^(x + 66) = 3^(4x) dá x = 22.",
    "cuidado": "Curvas coladas no eixo x, à esquerda, não são cruzamento; o encontro real ocorre em x positivo."
   }
+ },
+ "f1509ef1": {
+  "antes": {
+   "texto": "Quando a incógnita está no expoente, o caminho é escrever os dois lados como potências da mesma base. Aqui a base natural é 2, porque 4 = 2² e 64 = 2^6. Duas regras fazem todo o serviço: potências de mesma base multiplicadas somam os expoentes, e divididas subtraem os expoentes. Falta uma terceira ideia: 1 dividido por uma potência é a mesma potência com o sinal do expoente trocado.",
+   "formulas": [
+    "2^m × 2^n = 2^(m + n) | 2^m/2^n = 2^(m − n)",
+    "4^x = (2²)^x = 2^(2x)",
+    "1/2^6 = 2^(−6)"
+   ],
+   "simbolos": [
+    [
+     "2^x",
+     "2 elevado a x, com o x desconhecido no expoente"
+    ],
+    [
+     "quadruplicar",
+     "multiplicar por 4"
+    ],
+    [
+     "2^(−6)",
+     "2 elevado a menos 6, que é 1/2^6 = 1/64"
+    ],
+    [
+     "(2²)^x",
+     "potência de potência: multiplicam-se os expoentes, 2 × x"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Traduza o texto em equação",
+    "conta": "(4 × 2^x)/4^x = 1/64",
+    "porque": "\"Quadruplicar 2^x\" é multiplicar por 4; \"dividir o resultado por 4^x\" coloca 4^x embaixo. O 1/64 é o valor que o enunciado garante para esse resultado.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Passe tudo para a base 2",
+    "conta": "4 = 2² | 4^x = (2²)^x = 2^(2x)",
+    "porque": "4 = 2 × 2 = 2². Potência de potência multiplica os expoentes, (a^m)^n = a^(m × n): (2²)^x = 2^(2x). Com tudo na base 2, dá para comparar expoentes no fim.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte os expoentes do lado esquerdo",
+    "conta": "(2² × 2^x)/2^(2x) = 2^(2 + x − 2x) = 2^(2 − x)",
+    "porque": "Multiplicação de mesma base soma os expoentes, o que dá 2 + x; a divisão subtrai o expoente de baixo, o que tira 2x. Sobra 2 + x − 2x = 2 − x.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva o lado direito como potência de 2",
+    "conta": "64 = 2^6 | 1/64 = 1/2^6 = 2^(−6)",
+    "porque": "64 = 2 × 2 × 2 × 2 × 2 × 2 = 2^6. Pela regra a^(−n) = 1/a^n, o inverso 1/2^6 é 2^(−6): o expoente fica negativo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Iguale os expoentes e resolva",
+    "conta": "2^(2 − x) = 2^(−6) → 2 − x = −6 → −x = −6 − 2 = −8 → x = 8",
+    "porque": "Com a mesma base, duas potências só são iguais se os expoentes forem iguais. Passando o 2 para o outro lado ele vira −2; depois multiplica-se tudo por −1 para o x ficar positivo: x = 8, a alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — x = 8",
+  "checagem": "Teste o 8 na frase original: 2^8 = 256, quadruplicado dá 4 × 256 = 1 024; e 4^8 = 65 536. A divisão 1 024/65 536 dá exatamente 1/64, que é o que o enunciado pede.",
+  "erradas": {
+   "B": "−8 sai de parar em −x = −8 e escrever x = −8, sem multiplicar por −1. Testando, com x = −8 a expressão vale 2^(2 + 8) = 2¹⁰ = 1 024, e não 1/64.",
+   "C": "−6 é o expoente do lado direito copiado como resposta: o aluno chega a 2^(2 − x) = 2^(−6) e marca o −6 em vez de resolver 2 − x = −6. O −6 é o valor do expoente, não o valor de x.",
+   "D": "4 = 6 − 2: sai de resolver 2 − x = −6 invertendo a ordem da subtração, como se fosse x = 6 − 2. Linha por linha: 2 − x = −6, depois −x = −8, depois x = 8.",
+   "E": "6 é o que sobra se o \"quadruplicar\" é ignorado: 2^x/4^x = 2^(x − 2x) = 2^(−x), e 2^(−x) = 2^(−6) dá x = 6. O fator 4 do começo soma 2 no expoente, e é ele que transforma 6 em 8."
+  },
+  "armadilha": "O 4 que multiplica entra como 2² e soma 2 no expoente: quem ignora esse 4 chega a 2^(−x) = 2^(−6), x = 6, e marca a alternativa E. Com o 4, fica 2^(2 − x) = 2^(−6) e x = 8.",
+  "essencial": {
+   "pede": "Achar x sabendo que quadruplicar 2^x e dividir por 4^x dá 1/64.",
+   "chave": "Levar tudo à base 2: 2^(2 − x) = 2^(−6), logo 2 − x = −6 e x = 8.",
+   "cuidado": "1/64 é 2^(−6); errar o sinal ao isolar x dá −8 ou 4, e ignorar o quadruplicar dá 6."
+  }
+ },
+ "e152c887": {
+  "antes": {
+   "texto": "Uma parábola com o número que multiplica x² negativo abre para baixo, então tem um ponto mais alto: o vértice, o \"ponto de máximo\". A abscissa do vértice é −(número que multiplica x)/(2 × número que multiplica x²), e a ordenada é o valor da função nessa abscissa. Atenção às letras: o enunciado chama o vértice de P(a, b). Achado o vértice, a condição g(a) = b vira uma equação exponencial, resolvida escrevendo os dois lados na mesma base.",
+   "formulas": [
+    "abscissa do vértice: x = −(número que multiplica x)/(2 × número que multiplica x²)",
+    "3^m = 3^n → m = n",
+    "9 = 3²"
+   ],
+   "simbolos": [
+    [
+     "P(a, b)",
+     "um ponto do plano: a é a coordenada x, b é a coordenada y"
+    ],
+    [
+     "ponto de máximo",
+     "o ponto mais alto do gráfico, o vértice da parábola que abre para baixo"
+    ],
+    [
+     "3^(−2x + k)",
+     "3 elevado à expressão −2x + k inteira"
+    ],
+    [
+     "g(a) = b",
+     "o valor da função g calculado em x = a tem de dar exatamente b"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Veja por que o vértice é o máximo",
+    "porque": "Em f(x) = −x² + 2x + 8 o número que multiplica x² é −1, negativo: a parábola (o gráfico em forma de U) abre para baixo, e o vértice, seu ponto mais alto, é o ponto de máximo P(a, b).",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Ache a abscissa do vértice",
+    "conta": "x = −2/(2 × (−1)) → x = −2/(−2) → x = 1",
+    "porque": "A abscissa (o x) do vértice é −(número que multiplica x)/(2 × número que multiplica x²): é o x em que a parábola para de subir e começa a descer. Negativo dividido por negativo dá positivo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache a altura do vértice",
+    "conta": "f(1) = −1² + 2 × 1 + 8 = −1 + 2 + 8 = 9",
+    "porque": "A altura do topo é o valor da função na abscissa do vértice. Cuidado com o sinal: −1² significa menos (1 × 1), ou seja, −1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva o que a condição g(a) = b exige",
+    "conta": "g(1) = 3^(−2 × 1 + k) = 3^(k − 2) = 9",
+    "porque": "O ponto de máximo é P(1, 9): a = 1 e b = 9, e g(a) = b vira g(1) = 9. No expoente −2x + k, x = 1 deixa k − 2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Iguale as bases e resolva",
+    "conta": "3^(k − 2) = 3² → k − 2 = 2 → k = 2 + 2 → k = 4",
+    "porque": "9 = 3 × 3 = 3². Com a mesma base 3, duas potências só são iguais se os expoentes forem iguais. O −2 passa para a direita como +2: k = 4, a alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — k = 4",
+  "checagem": "Teste k = 4 na função g: g(1) = 3^(−2 × 1 + 4) = 3² = 9, exatamente a altura do vértice. E confirme o vértice por simetria, sem fórmula: f(0) = 8 e f(2) = −4 + 4 + 8 = 8 têm a mesma altura, então o topo está no meio dos dois, em x = 1.",
+  "erradas": {
+   "A": "2 sai de esquecer o −2x e resolver apenas 3^k = 9, que dá k = 2. O a = 1 tem de entrar no expoente: −2 × 1 + k = k − 2, e esse −2 muda a resposta em duas unidades.",
+   "B": "3 sai de igualar o expoente a 1 em vez de 2 (k − 2 = 1), como se 9 fosse 3¹; mas 9 = 3 × 3 = 3², então k − 2 = 2 e k = 4. Com k = 3, g(1) = 3^(−2 + 3) = 3, e não 9.",
+   "D": "1 é a coordenada a do ponto P, não o k: o aluno acha o vértice (1, 9), vê o 1 na lista de alternativas e marca, esquecendo que a pergunta é sobre o k da função g.",
+   "E": "0 sai de trocar o sinal do expoente: lendo g(1) como 3^(2 + k) = 9 = 3², vem 2 + k = 2 e portanto k = 0. O expoente é −2x + k, então em x = 1 ele vale k − 2 e não k + 2."
+  },
+  "armadilha": "Esquecer o −2x no expoente e resolver 3^k = 9 dá k = 2, a alternativa A: em x = 1 o expoente é −2 × 1 + k = k − 2, e k − 2 = 2 dá k = 4.",
+  "essencial": {
+   "pede": "Achar k em g(x) = 3^(−2x + k), com g(a) = b no ponto de máximo P(a, b) de f.",
+   "chave": "O vértice de f é (1, 9); então g(1) = 3^(k − 2) = 9 dá k − 2 = 2 e k = 4.",
+   "cuidado": "Em x = 1 o expoente é k − 2, não k; ignorar o −2x e resolver 3^k = 9 dá k = 2."
+  }
+ },
+ "865aa9f8": {
+  "antes": {
+   "texto": "Crescer 10 % por ano sempre sobre o total do ano anterior é multiplicar por 1,1 a cada ano. Depois de n anos o número foi multiplicado por 1,1 n vezes seguidas, isto é, por (1,1)^n. Para descobrir o n que faz esse fator chegar a 2, usa-se o logaritmo, que é a ferramenta para tirar a incógnita de cima do expoente. No fim ainda falta uma decisão: como ano é número inteiro, a resposta é o primeiro ano em que o número já passou do dobro.",
+   "formulas": [
+    "número depois de n anos = P × (1,1)^n",
+    "log (a^n) = n × log a",
+    "n = log 2 ÷ log 1,1"
+   ],
+   "simbolos": [
+    [
+     "log",
+     "logaritmo decimal, de base 10: log N é o expoente que falta em 10 elevado a quê dá N"
+    ],
+    [
+     "log 2 = 0,30",
+     "o valor que a questão fornece: 10 elevado a 0,30 dá aproximadamente 2"
+    ],
+    [
+     "(1,1)^n",
+     "1,1 multiplicado por ele mesmo n vezes"
+    ],
+    [
+     "P",
+     "o número de pessoas deslocadas em 2014, o ponto de partida"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Monte o fator de crescimento",
+    "conta": "depois de n anos: P × (1,1)^n",
+    "porque": "Aumentar 10 % é multiplicar por 1 + 0,10 = 1,1. Como o aumento de cada ano incide sobre o total do ano anterior, os fatores se multiplicam ano após ano.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva a condição de dobrar",
+    "conta": "P × (1,1)^n = 2P → (1,1)^n = 2",
+    "porque": "Dobrar é chegar a duas vezes o valor de 2014. Dividindo os dois lados por P, o número inicial desaparece: a resposta não depende de quantas pessoas eram.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Aplique logaritmo nos dois lados",
+    "conta": "log (1,1)^n = log 2 → n × log 1,1 = log 2",
+    "porque": "O n está no expoente, e o logaritmo é a ferramenta que o tira de lá. log N (base 10) é o expoente a que se eleva 10 para dar N; o log de uma potência é o expoente vezes o log da base: log (1,1)^n = n × log 1,1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule n com os valores dados",
+    "conta": "n = (log 2)/(log 1,1) = 0,30/0,04 = 30/4 = 7,5",
+    "porque": "O log 1,1 que multiplica o n passa dividindo, com os valores do \"Adote\". Multiplicar em cima e embaixo por 100 não muda a fração e tira as vírgulas: 0,30/0,04 = 30/4.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Transforme 7,5 anos em ano do calendário",
+    "conta": "(1,1)^7 ≈ 1,95 | (1,1)^8 ≈ 2,14",
+    "porque": "Como 7,5 está entre 7 e 8: com n = 7 o fator 1,95 ainda não chegou a 2; com n = 8, 2,14 já passou. O primeiro ano já dobrado é o de n = 8.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Some ao ano de partida",
+    "conta": "2014 + 8 = 2022",
+    "porque": "O n conta anos a partir de 2014, que é o ano de referência do enunciado.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — no ano de 2022",
+  "checagem": "Confira sem logaritmo, multiplicando por 1,1 e acompanhando: 1,00; 1,10; 1,21; 1,33; 1,46; 1,61; 1,77; 1,95; 2,14. Foram 8 multiplicações para passar de 2, o que confirma 2014 + 8. Vale também a conferência grosseira da regra do 70: 70 ÷ 10 = 7 anos para dobrar, ou seja, a resposta tem de ficar logo depois de 2021.",
+  "erradas": {
+   "A": "2018 é 2014 + 4, e em 4 anos o fator é só (1,1)^4 ≈ 1,46, aumento de 46 %. Nenhuma conta com os dados dá 4; o engano mais perto é achar que 10 % composto dobra depressa, mas são precisos 0,30/0,04 = 7,5 anos.",
+   "B": "2020 é 2014 + 6. Sai de testar potências e aceitar (1,1)^6 ≈ 1,77 como \"quase 2\". 1,77 é aumento de 77 %, não de 100 %.",
+   "D": "2024 é 2014 + 10, a conta 100 %/10 % = 10 anos. Isso trata o aumento como 10 % sempre do valor de 2014 (juros simples). No crescimento composto o aumento de cada ano é maior que o do anterior, e o dobro chega em 7,5 anos.",
+   "E": "2026 é 2014 + 12, e em 12 anos o fator já é (1,1)^12 ≈ 3,14: o número mais que triplicou. Nenhuma conta com os dados dá 12; o engano mais perto é o dos juros simples (10 anos), que também passa do ponto."
+  },
+  "armadilha": "Contar 10 % sempre sobre o valor de 2014, como juros simples, dá 100 %/10 % = 10 anos, 2024, a alternativa D. O aumento é composto, cada ano sobre o total do ano anterior, e o dobro chega antes: 2014 + 8 = 2022.",
+  "essencial": {
+   "pede": "Achar o ano em que o número de deslocados dobra em relação a 2014, com 10 % ao ano.",
+   "chave": "Resolver 1,1^n = 2 por logaritmo: n = 0,30 ÷ 0,04 = 7,5, e o primeiro ano já dobrado é o de n = 8.",
+   "cuidado": "Com n = 7,5 o número só está dobrado no ano seguinte ao 7; arredondar para 7 deixa o fator em 1,95."
+  }
+ },
+ "P19be5ec": {
+  "antes": {
+   "texto": "A função M(t) = 200 × (1,1)ᵗ conta usuários em milhares, então “ultrapassar 300 mil” quer dizer M(t) maior que 300. Multiplicar por 1,1 toda semana é o mesmo que crescer 10 % por semana. Quando a incógnita está no expoente, a ferramenta é o logaritmo: ele desce o expoente e transforma potência em multiplicação. O “Note e adote” dá os logaritmos de 3, de 5 e de 11 — e os dois que a conta pede, log 2 e log 1,1, saem desses.",
+   "formulas": [
+    "logaritmo de uma potência: log (a elevado a t) = t × log a",
+    "log (a ÷ b) = log a − log b",
+    "log 10 = 1"
+   ],
+   "simbolos": [
+    [
+     "M(t)",
+     "o número de usuários, em milhares, t semanas depois do lançamento"
+    ],
+    [
+     "t",
+     "o tempo em semanas contado desde o lançamento"
+    ],
+    [
+     "(1,1)ᵗ",
+     "o 1,1 multiplicado por ele mesmo t vezes; cada semana multiplica o total por 1,1, ou seja, acrescenta 10 %"
+    ],
+    [
+     "log (logaritmo decimal)",
+     "log x é o expoente que o 10 precisa ter para dar x: log 100 = 2 porque 10² = 100, e log 10 = 1 porque 10 elevado a 1 é 10"
+    ]
+   ]
+  },
+  "pista": "Escreva primeiro a desigualdade que traduz “ultrapassa 300 mil” e isole a potência sozinha de um lado. Depois aplique log nos dois lados para descer o t do expoente. Antes de dividir, olhe de novo o “Note e adote”: ele não dá log 2 nem log 1,1, então esses dois vão ter de ser montados a partir de log 5 e de log 11, usando log 10 = 1.",
+  "passos": [
+   {
+    "faz": "Escreva a desigualdade do problema",
+    "conta": "200 × (1,1)ᵗ > 300",
+    "porque": "M(t) já está em milhares, então 300 mil usuários corresponde ao número 300. “Ultrapassa” é maior que, por isso o sinal > e não o sinal de igual.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole a potência dividindo os dois lados por 200",
+    "conta": "(1,1)^t > 300/200 = 1,5 = 3/2",
+    "porque": "Dividir os dois lados por um número positivo não muda o sentido da desigualdade. Deixar 3/2 em vez de 1,5 prepara o passo seguinte, porque os dados fornecem log 3.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Aplique logaritmo nos dois lados e desça o expoente",
+    "conta": "t × log 1,1 > log 3 − log 2",
+    "porque": "log x (base 10) é o expoente a que se eleva 10 para dar x; por isso log 10 = 1. O log de uma potência vira o expoente vezes o log da base, e o log de uma divisão vira subtração. Número maior tem log maior, então o sinal > se mantém.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte o log 2 a partir do log 5",
+    "conta": "log 2 = log (10/5) = log 10 − log 5 = 1 − 0,6990 = 0,3010",
+    "porque": "O 2 é o mesmo que 10 dividido por 5, e o logaritmo de uma divisão é a diferença dos logaritmos. É por isso que o enunciado dá log 5 em vez de log 2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte o log 1,1 a partir do log 11",
+    "conta": "log 1,1 = log (11/10) = log 11 − log 10 = 1,0414 − 1 = 0,0414",
+    "porque": "1,1 é 11 dividido por 10. Repare como o resultado é pequeno: é por isso que a base 1,1 cresce devagar e o t sai grande.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida para isolar o t",
+    "conta": "t > (0,4771 − 0,3010)/0,0414 = 0,1761/0,0414 ≈ 4,25",
+    "porque": "No lugar de log 3 entra o 0,4771 do \"Note e adote\"; log 2 e log 1,1 vêm dos passos 4 e 5. Como log 1,1 = 0,0414 é positivo, dividir por ele mantém o sinal >.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Traduza t > 4,25 para o intervalo pedido",
+    "conta": "4 < 4,25 < 6",
+    "porque": "A partir de aproximadamente 4,25 semanas o aplicativo passa de 300 mil usuários, e esse instante cai dentro do intervalo de 4 a 6 semanas. Os períodos das outras alternativas terminam todos antes de 4,25.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — entre 4 e 6 semanas (a marca de 300 mil é ultrapassada por volta de t ≈ 4,25 semanas).",
+  "checagem": "Confira sem logaritmo nenhum, multiplicando semana a semana por 1,1: 200 × 1,1 = 220 ; 220 × 1,1 = 242 ; 242 × 1,1 = 266,2 ; 266,2 × 1,1 = 292,82 ; 292,82 × 1,1 ≈ 322,1. Depois de 4 semanas ainda são 292,82 mil usuários (não passou de 300 mil) e depois de 5 semanas já são cerca de 322,1 mil (passou). A virada acontece entre a 4ª e a 5ª semana, dentro do intervalo de 4 a 6.",
+  "erradas": {
+   "A": "Quem usa log 1,1 = 1,0414, esquecendo de subtrair o log 10 = 1, faz 0,1761/1,0414 ≈ 0,17 e conclui que a marca cai antes da primeira semana. O número 1,0414 é o logaritmo de 11, não o de 1,1.",
+   "B": "Vem de ler M(t) = 200 × 1,1 × t, com multiplicação no lugar da potência: 220t > 300 dá t > 1,36, que cai entre 1 e 3 semanas. Crescer 10 % sobre o total de cada semana é diferente de somar uma parcela fixa por semana.",
+   "C": "2 e 4 sai do mesmo arredondamento da alternativa D: tomar 1,1^4 = 1,4641 como 1,5 e achar t = 4, a ponta do intervalo. Mas com 4 semanas são 292,82 mil usuários, ainda abaixo de 300 mil; pelos logs, t ≈ 4,25.",
+   "D": "Vem de testar potências de 1,1 e parar cedo demais: 1,1^3 = 1,331 e 1,1^4 = 1,4641. Quem arredonda 1,4641 para 1,5 conclui que o alvo foi atingido em pouco menos de 4 semanas. Mas 1,4641 é menor que 1,5, e só 1,1^5 ≈ 1,61 passa de 3/2."
+  },
+  "armadilha": "Usar 1,0414, que é o log 11, como se fosse log 1,1 dá t > 0,1761/1,0414 ≈ 0,17 e leva à alternativa A. O log 1,1 é log 11 − log 10 = 0,0414, e com ele t ≈ 4,25.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Dizer em que intervalo de semanas os usuários de M(t) = 200 × 1,1^t passam de 300 mil.",
+   "chave": "Resolver 1,1^t > 1,5 por logaritmo, com log 2 = 1 − log 5 e log 1,1 = log 11 − 1, o que dá t > 4,25.",
+   "cuidado": "O dado traz log 11, não log 1,1; usar 1,0414 como log 1,1 faz a marca cair antes da 1.ª semana."
+  }
+ },
+ "Pa51952e": {
+  "antes": {
+   "texto": "Aqui a palavra intervalo não significa diferença, significa divisão: o intervalo entre duas notas é a frequência maior dividida pela menor. E o enunciado avisa que somar intervalos corresponde a multiplicar essas razões. Então n tons e m semitons vira uma multiplicação de potências. O caminho é escrever tudo como potência de 2 e de 3: quando duas potências de mesma base são iguais, os expoentes também são.",
+   "formulas": [
+    "(9/8)^n × (256/243)^m = frequência maior/frequência menor",
+    "9/8 = 3²/2³ e 256/243 = 2⁸/3⁵"
+   ],
+   "simbolos": [
+    [
+     "Hz",
+     "hertz: número de vibrações por segundo, a unidade em que se mede a frequência de uma nota"
+    ],
+    [
+     "n",
+     "quantos intervalos de um tom cabem entre as duas notas"
+    ],
+    [
+     "m",
+     "quantos intervalos de um semitom cabem entre as duas notas"
+    ],
+    [
+     "2⁸",
+     "o número 2 multiplicado por ele mesmo 8 vezes, que dá 256"
+    ]
+   ]
+  },
+  "pista": "Comece dividindo 990 por 220 e simplifique a fração até o osso. Depois quebre 8, 9, 243 e 256 em fatores primos: só vão aparecer os números 2 e 3, e é isso que faz a questão fechar.",
+  "passos": [
+   {
+    "faz": "Calcule a razão entre as duas frequências",
+    "conta": "990/220 = 9/2",
+    "porque": "O intervalo entre duas notas é, pela definição dada no enunciado, a razão entre suas frequências. Dividi 990 e 220 por 110 para simplificar.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte a equação do enunciado",
+    "conta": "(9/8)^n × (256/243)^m = 9/2",
+    "porque": "Somar n tons com m semitons corresponde a multiplicar a razão do tom n vezes pela razão do semitom m vezes. Multiplicar um mesmo fator várias vezes é exatamente o que a potência escreve de forma curta.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Troque cada número por fatores primos",
+    "conta": "9 = 3² | 8 = 2³ | 256 = 2⁸ | 243 = 3⁵",
+    "porque": "Todos esses números só têm 2 e 3 como fatores primos. Escrever assim deixa tudo na mesma língua e permite comparar expoentes no fim.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte os expoentes de cada base",
+    "conta": "3^(2n − 5m) × 2^(8m − 3n) = 3² × 2^(−1)",
+    "porque": "Elevar 3²/2³ a n multiplica cada expoente por n, e o mesmo vale para 2⁸/3⁵ elevado a m. Potências de mesma base multiplicadas somam expoentes, e o que divide entra com expoente negativo: 9/2 = 3² × 2^(−1), porque 1/2 = 2^(−1).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Iguale os expoentes base por base",
+    "conta": "2n − 5m = 2 | 8m − 3n = −1",
+    "porque": "Os dois lados são o mesmo número escrito como produto de potências de 2 e de 3. Só existe um jeito de escrever um número assim, então o expoente do 3 de um lado tem de ser igual ao do outro, e o mesmo para o 2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva o sistema",
+    "conta": "n = (2 + 5m)/2 → 8m − 3 × (2 + 5m)/2 = −1 → 16m − 6 − 15m = −2 → m = 4",
+    "porque": "Isolei o n na equação mais simples e substituí na outra. Multipliquei os dois lados por 2 para sumir com a divisão antes de abrir os parênteses.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache n e some",
+    "conta": "2n − 5 × 4 = 2 → 2n = 22 → n = 11 | m + n = 4 + 11 = 15",
+    "porque": "Com o m conhecido, volto na primeira equação. A pergunta pede a soma m + n, não cada um separado: 15, alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — 15, formado por 11 tons e 4 semitons",
+  "checagem": "Confira pelo lado musical. Uma oitava (dobrar a frequência) vale, nessa escala, 5 tons e 2 semitons, porque (9 ÷ 8) elevado a 5 × (256 ÷ 243) elevado a 2 dá exatamente 2. De 220 Hz para 990 Hz a razão é 4,5, que é 2 × 2 × 1,125, ou seja duas oitavas mais um tom. Duas oitavas valem 10 tons e 4 semitons; com o tom extra ficam 11 tons e 4 semitons, somando 15.",
+  "erradas": {
+   "A": "Quem usou a oitava do piano moderno, em que 1 oitava vale 6 tons inteiros e não existe o semitom de 256/243. Contando 990/220 como duas oitavas mais um tom, dá 6 + 6 + 1 = 13 tons e nenhum semitom. Mas na escala pitagórica a oitava é 5 tons e 2 semitons, e o enunciado dá justamente essas duas razões.",
+   "B": "Quem contou certo que a oitava vale 5 tons e 2 semitons, ou seja 7 intervalos, e fez duas oitavas: 2 × 7 = 14. Esqueceu o tom que sobra, porque 990/220 = 4,5 não é só duas oitavas (que dariam 4) e sim duas oitavas vezes 9/8.",
+   "D": "Quem misturou as duas escalas: contou cada oitava como 6 tons e ainda manteve os 2 semitons, dando 2 × (6 + 2) = 16 intervalos para as duas oitavas, sem o tom extra. A contagem fica inchada porque o mesmo pedaço da escala é contado como tom e como semitom ao mesmo tempo.",
+   "E": "Quem fez a mesma mistura da alternativa D (6 tons mais 2 semitons por oitava, dando 16) e ainda somou o tom que falta: 16 + 1 = 17. O erro de origem é o mesmo: usar 6 tons por oitava em vez dos 5 tons e 2 semitons que as razões do enunciado produzem."
+  },
+  "armadilha": "Parar em duas oitavas: 990/220 = 4,5 não é 4. Quem conta só duas oitavas (10 tons e 4 semitons) marca 14, alternativa B; falta o tom extra, 4,5 = 4 × 9/8, e o total é 15.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Achar m + n, com n tons e m semitons entre 220 Hz e 990 Hz na escala pitagórica.",
+   "chave": "Igualar (9/8)^n × (256/243)^m a 9/2 em fatores primos: 2n − 5m = 2 e 8m − 3n = −1, logo m = 4 e n = 11.",
+   "cuidado": "Somar intervalos é multiplicar razões, não somar frações; e a oitava aqui vale 5 tons e 2 semitons."
+  }
+ },
+ "E57d7680": {
+  "enun": "Geraldo depositou R$ 1.000,00 em uma conta de investimento que rende p% por ano. Não tendo feito mais nenhum depósito nessa conta, após 30 anos, o saldo era de R$ 120.000,00. Usando log₁₀ 2 = 0,301, log₁₀ 3 = 0,477 e 10 elevado a 0,0231 = K, o valor de p é",
+  "alts": {
+   "A": "100 (K³ − 1)",
+   "B": "100 (1 − 1 ÷ K²)",
+   "C": "100 (K² − 1)",
+   "D": "100 (1 − 1 ÷ K)",
+   "E": "100 (K − 1)"
+  },
+  "figura": false,
+  "antes": {
+   "texto": "Render p % ao ano significa que, a cada ano, o saldo é multiplicado sempre pelo mesmo número: 1 + p/100. Por exemplo, render 10 % ao ano é multiplicar por 1,10 todo ano. Em 30 anos esse mesmo número aparece 30 vezes multiplicando, o que se escreve como uma potência de expoente 30. Como o p está preso dentro de uma potência, a ferramenta para tirá-lo de lá é o logaritmo: log de uma potência é o expoente vezes o log da base. E para desfazer o logaritmo no fim, basta voltar para a potência de 10. O enunciado já entrega os logaritmos de 2 e de 3 e batiza de K a potência 10^0,0231, que é a peça que vai montar a resposta.",
+   "formulas": [
+    "saldo final = saldo inicial × (1 + p/100)^(número de anos)",
+    "log₁₀ (aⁿ) = n × log₁₀ a",
+    "log₁₀ 5 = log₁₀(10/2) = 1 − log₁₀ 2"
+   ],
+   "simbolos": [
+    [
+     "p %",
+     "a taxa de juros em porcento ao ano; como fator de multiplicação ela vira 1 + p/100"
+    ],
+    [
+     "log₁₀ a",
+     "logaritmo de a na base 10: o expoente que falta, ou seja, 10 elevado a quê dá a"
+    ],
+    [
+     "K",
+     "nome dado pelo enunciado ao número 10^0,0231"
+    ],
+    [
+     "³⁰",
+     "expoente 30: o fator se repete 30 vezes na multiplicação"
+    ]
+   ]
+  },
+  "pista": "Monte primeiro a igualdade dos 30 anos e simplifique dividindo tudo por 1 000, para o número feio virar um 120 limpo. Depois aplique logaritmo na base 10 dos dois lados e lembre que 120 pode ser quebrado em 2 × 2 × 2 × 3 × 5. No fim, olhe para o número 0,0231 que o enunciado deu e pergunte: o meu resultado é quantas vezes esse 0,0231?",
+  "passos": [
+   {
+    "faz": "Escreva o que 30 anos de rendimento fazem com o depósito",
+    "conta": "1000 × (1 + p/100)³⁰ = 120000",
+    "porque": "A cada ano o saldo é multiplicado por 1 + p/100. Repetir isso 30 anos é multiplicar 30 vezes pelo mesmo fator, que é o significado do expoente 30. O resultado tem de ser o saldo final, 120 000 reais.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Limpe a equação dividindo os dois lados por 1 000",
+    "conta": "(1 + p/100)³⁰ = 120000/1000 = 120",
+    "porque": "Dividir os dois lados pelo mesmo número não muda a igualdade. O que sobra, 120, é quantas vezes o dinheiro se multiplicou em 30 anos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Aplique logaritmo na base 10 nos dois lados",
+    "conta": "30 × log₁₀(1 + p/100) = log₁₀ 120",
+    "porque": "O logaritmo é o que tira o expoente de cima: log de uma potência é o expoente multiplicando o log da base. É assim que o 30 sai da posição de expoente e vira um fator comum, que depois dá para dividir.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule log₁₀ 120 quebrando o 120 em fatores",
+    "conta": "120 = 2³ × 3 × 5 | log₁₀ 120 = 3 × 0,301 + 0,477 + (1 − 0,301) = 0,903 + 0,477 + 0,699 = 2,079",
+    "porque": "O logaritmo de um produto é a soma dos logaritmos. O enunciado deu log 2 e log 3; o log de 5 sai porque 5 = 10/2 e o logaritmo de um quociente é a diferença: 1 − 0,301 = 0,699. Sem o fator 5, 2 × 2 × 2 × 3 dá 24, e não 120.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida por 30 e compare com o 0,0231 do enunciado",
+    "conta": "log₁₀(1 + p/100) = 2,079/30 = 0,0693 = 3 × 0,0231",
+    "porque": "Dividir os dois lados por 30 isola o logaritmo do fator anual. O resultado 0,0693 é exatamente o triplo de 0,0231 — e é esse 3 que o enunciado plantou ao definir K.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Desfaça o logaritmo voltando para potência de 10",
+    "conta": "1 + p/100 = 10^(3 × 0,0231) = (10^0,0231)³ = K³",
+    "porque": "Se o logaritmo na base 10 de um número é 0,0693, o número é 10^0,0693. Potência de potência multiplica os expoentes, então 10^(3 × 0,0231) é o mesmo que (10^0,0231)³, ou seja, K³.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole o p",
+    "conta": "p/100 = K³ − 1 → p = 100 × (K³ − 1)",
+    "porque": "Passar o 1 para o outro lado subtraindo e depois multiplicar os dois lados por 100 deixa o p sozinho, escrito em função de K: alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — p = 100 (K³ − 1), que é a taxa de aproximadamente 17,3 % ao ano",
+  "checagem": "Coloque números para ver se fecha. K = 10 elevado a 0,0231 ≈ 1,055, então K³ ≈ 1,173 e p = 100 × (1,173 − 1) ≈ 17,3 % ao ano. Testando de volta: multiplicar por 1,173 durante 30 anos equivale a 10 elevado a (30 × 0,0693) = 10 elevado a 2,079 ≈ 120. E 1 000 × 120 = 120 000 reais, que é o saldo do enunciado. Ordem de grandeza coerente: uma taxa de 17 % ao ano multiplica o dinheiro por 120 em 30 anos.",
+  "erradas": {
+   "B": "Junta dois erros. Montar a conta como queda, 120 000 × (1 − p/100)³⁰ = 1 000, dá 1 − p/100 = 1/K³ e a forma 100 × (1 − 1/K³). E perder o fator 5 do 120 (usar 2³ × 3 = 24) dá 1,380/30 = 0,046 = 2 × 0,0231: o expoente 3 vira 2.",
+   "C": "Vem de esquecer o fator 5 ao decompor o 120: usando 2³ × 3 = 24, o logaritmo dá 3 × 0,301 + 0,477 = 1,380, e 1,380/30 = 0,046, que é 2 × 0,0231; por isso aparece K². Mas 120 = 2 × 2 × 2 × 3 × 5, e o log de 5 precisa entrar na soma, levando a 2,079 e ao expoente 3.",
+   "D": "Vem de montar a conta como queda, 120 000 × (1 − p/100)³⁰ = 1 000, o que dá a forma 100 × (1 − 1/K³), e ainda usar 0,0231 direto, sem o 3. Quem aplicou 1 000 e terminou com 120 000 teve ganho: o fator anual é maior que 1 e a forma correta é 100 × (K³ − 1).",
+   "E": "Chegou no 0,0693 e, na hora de voltar para potência de 10, esqueceu que 0,0693 é 3 × 0,0231: escreveu K em vez de K³. Isso daria uma taxa de só 5,5 % ao ano. Conferindo: 5,5 % ao ano em 30 anos multiplicaria o dinheiro por cerca de 5, chegando a 5 000 reais, e não a 120 000 reais."
+  },
+  "armadilha": "Usar 0,0231 direto como log do fator anual e marcar 100(K − 1), alternativa E: 2,079/30 = 0,0693 é 3 × 0,0231, e esse 3 vira o expoente de K.",
+  "alerta": "",
+  "essencial": {
+   "pede": "Achar p, a taxa anual, em função de K = 10^0,0231, sabendo que R$ 1.000 viram R$ 120.000 em 30 anos.",
+   "chave": "De (1 + p ÷ 100)³⁰ = 120: log do fator = 2,079 ÷ 30 = 0,0693 = 3 × 0,0231, então o fator é K³.",
+   "cuidado": "Sem o fator 5 na decomposição de 120 o expoente vira 2; esquecer que 0,0693 é 3 × 0,0231 dá K."
+  }
  }
 }

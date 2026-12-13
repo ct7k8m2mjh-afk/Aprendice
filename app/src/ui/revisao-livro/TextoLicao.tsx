@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
 import type { NoMat } from '../../logica/latex';
 import { matPura, partesTexto, realca } from '../../logica/revisaoLivro';
+import { GLIFOS_MAO } from '../maoGlifos';
 
 /**
  * Texto de uma lição da revisão em livro (docs/revisao/FORMATO-LICAO.md): negrito entre `**…**` e matemática entre
@@ -75,21 +76,28 @@ function oculto(v: string, d: Desenho, k: string, inteiro: boolean): ReactNode {
 function mat(ns: NoMat[], d: Desenho, k: string, inteiro = false): ReactNode[] {
   return ns.map((n, i) => {
     const c = `${k}${i}`;
-    // fração e raiz são inteiras: no recorte, entram por completo se o trecho pegar um pedaço delas
-    let dentro = inteiro;
-    if ((n.t === 'frac' || n.t === 'raiz') && d.recorte && !inteiro) {
-      const tam = matPura([n]).length;
-      if (d.pos + tam <= d.recorte[0] || d.pos >= d.recorte[1]) { d.pos += tam; return null; }
-      dentro = true;
+    // fração e raiz são inteiras: no recorte, entram por completo se o trecho pegar um pedaço delas; e o marca-texto do
+    // aluno pinta a fração (ou a raiz) inteira, como um bloco só, em vez de retalhos no numerador e no denominador
+    let dentro = inteiro, marcaN: number | undefined, guardadas: Desenho['faixas'];
+    if (n.t === 'frac' || n.t === 'raiz') {
+      const tam = matPura([n]).length, ini = d.pos;
+      if (d.recorte && !inteiro) {
+        if (ini + tam <= d.recorte[0] || ini >= d.recorte[1]) { d.pos += tam; return null; }
+        dentro = true;
+      }
+      const fi = d.faixas ? d.faixas.findIndex(([s, e]) => s < ini + tam && e > ini) : -1;
+      if (fi >= 0) { marcaN = fi; guardadas = d.faixas; d.faixas = undefined; }
     }
+    const bloco = marcaN !== undefined ? ' lv-mt lv-mt-bloco' : '';
+    const fecha = <T,>(x: T): T => { if (marcaN !== undefined) d.faixas = guardadas; return x; };
     switch (n.t) {
       case 'txt': return folha(n.v, d, c, inteiro);
-      case 'frac': return <span key={c} className="frac lv-fr"><span className="frac-n">{mat(n.n, d, c + 'n', dentro)}</span>{oculto(' sobre ', d, c + 's', dentro)}<span className="frac-d">{mat(n.d, d, c + 'd', dentro)}</span></span>;
-      case 'raiz': return (
-        <span key={c} className="lv-rz">
+      case 'frac': return fecha(<span key={c} className={'frac lv-fr' + bloco} data-f={marcaN}><span className="frac-n">{mat(n.n, d, c + 'n', dentro)}</span>{oculto(' sobre ', d, c + 's', dentro)}<span className="frac-d">{mat(n.d, d, c + 'd', dentro)}</span></span>);
+      case 'raiz': return fecha(
+        <span key={c} className={'lv-rz' + bloco} data-f={marcaN}>
           <svg className="lv-rz-s" viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d={RAIZ_D} /></svg>
           {oculto('raiz de ', d, c + 's', dentro)}<span className="lv-rz-v">{mat(n.v, d, c + 'r', dentro)}</span>
-        </span>
+        </span>,
       );
       case 'sup': return <sup key={c}>{mat(n.v, d, c + 's', inteiro)}</sup>;
       case 'sub': return <sub key={c}>{mat(n.v, d, c + 's', inteiro)}</sub>;
@@ -124,29 +132,49 @@ const NS = 'http://www.w3.org/2000/svg';
 function span(cl: string, ...filhos: (Node | string)[]): HTMLSpanElement {
   const e = document.createElement('span'); if (cl) e.className = cl; e.append(...filhos); return e;
 }
-function matDom(ns: NoMat[]): (Node | string)[] {
+/** Na letra à mão: os sinais que a Caveat não tem ("≈", "≤", "≥", "≠", setas, letras gregas) saem desenhados no traço da
+ *  caneta, com as medidas do site (ui/maoGlifos.tsx; regra do DESIGN.md). O "π" fica de fora: vem da Kalam, com o "L".
+ *  O caractere continua no documento, escondido (leitor de tela, copiar e colar). */
+function maoDom(v: string): (Node | string)[] {
+  const out: (Node | string)[] = [];
+  let texto = '';
+  for (const ch of v) {
+    const g = ch !== 'π' ? GLIFOS_MAO[ch] : undefined;
+    if (!g) { texto += ch; continue; }
+    if (texto) { out.push(texto); texto = ''; }
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'mao-g'); svg.setAttribute('viewBox', `0 0 ${g.w} 100`); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+    svg.style.width = `${g.w / 100}em`;
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', g.d); svg.appendChild(p);
+    out.push(svg, span('sr', ch));
+  }
+  if (texto) out.push(texto);
+  return out;
+}
+function matDom(ns: NoMat[], mao: boolean): (Node | string)[] {
+  const txt = (v: string) => (mao ? maoDom(v) : [v]);
   return ns.flatMap((n): (Node | string)[] => {
     switch (n.t) {
-      case 'txt': return [n.v];
-      case 'frac': return [span('frac lv-fr', span('frac-n', ...matDom(n.n)), span('sr', ' sobre '), span('frac-d', ...matDom(n.d)))];
+      case 'txt': return txt(n.v);
+      case 'frac': return [span('frac lv-fr', span('frac-n', ...matDom(n.n, mao)), span('sr', ' sobre '), span('frac-d', ...matDom(n.d, mao)))];
       case 'raiz': {
         const svg = document.createElementNS(NS, 'svg');
         svg.setAttribute('class', 'lv-rz-s'); svg.setAttribute('viewBox', '0 0 10 20'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
         const p = document.createElementNS(NS, 'path'); p.setAttribute('d', RAIZ_D); svg.appendChild(p);
-        return [span('lv-rz', svg, span('sr', 'raiz de '), span('lv-rz-v', ...matDom(n.v)))];
+        return [span('lv-rz', svg, span('sr', 'raiz de '), span('lv-rz-v', ...matDom(n.v, mao)))];
       }
-      case 'sup': { const e = document.createElement('sup'); e.append(...matDom(n.v)); return [e]; }
-      case 'sub': { const e = document.createElement('sub'); e.append(...matDom(n.v)); return [e]; }
-      case 'esp': return [n.w === 1 ? ' ' : ' '];
-      case 'vet': case 'sobre': return matDom(n.v);
+      case 'sup': { const e = document.createElement('sup'); e.append(...matDom(n.v, mao)); return [e]; }
+      case 'sub': { const e = document.createElement('sub'); e.append(...matDom(n.v, mao)); return [e]; }
+      case 'esp': return [n.w === 1 ? '\u2009' : ' '];
+      case 'vet': case 'sobre': return matDom(n.v, mao);
     }
   });
 }
 
-/** O texto da lição como nós do documento (para o motor do caderno). */
-export function domLicao(t: string): (Node | string)[] {
+/** O texto da lição como nós do documento (para o motor do caderno). `mao`: o texto vai na letra à mão (a conta). */
+export function domLicao(t: string, mao = false): (Node | string)[] {
   return partesTexto(t).flatMap((p): (Node | string)[] => {
-    const dentro = p.t === 'txt' ? [p.v] : matDom(p.nos);
+    const dentro = p.t === 'txt' ? (mao ? maoDom(p.v) : [p.v]) : matDom(p.nos, mao);
     if (!p.forte) return dentro;
     const b = document.createElement('b'); b.append(...dentro); return [b];
   });

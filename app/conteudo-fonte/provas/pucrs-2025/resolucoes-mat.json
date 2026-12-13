@@ -314,7 +314,7 @@
     {
      "faz": "Monte as duas funções",
      "conta": "A(n) = 729 × 2^n | B(n) = 64 × 3^n",
-     "porque": "Dobrar a cada semana é multiplicar por 2 a cada semana; triplicar, por 3.",
+     "porque": "Dobrar a cada semana é multiplicar por 2 a cada semana; triplicar, por 3. Depois de n semanas, a população do tipo A é 729 × 2^n e a do tipo B, 64 × 3^n.",
      "tipo": "localizar"
     },
     {
@@ -325,8 +325,8 @@
     },
     {
      "faz": "Reconheça a mesma base",
-     "conta": "(3/2)^n ≥ (3/2)^6",
-     "porque": "729 = 3^6 e 64 = 2^6.",
+     "conta": "(3/2)^n ≥ 3^6/2^6 → (3/2)^n ≥ (3/2)^6",
+     "porque": "729 = 3^6 (3 × 3 × 3 × 3 × 3 × 3) e 64 = 2^6. Potências com o mesmo expoente se dividem juntando as bases: 3^n/2^n = (3/2)^n e 3^6/2^6 = (3/2)^6. Os dois lados ficam com a base 3/2.",
      "tipo": "calcular"
     },
     {
@@ -337,19 +337,19 @@
     },
     {
      "faz": "Responda o menor tempo",
-     "conta": "n = 6 semanas → alternativa B",
-     "porque": "O primeiro n que satisfaz é 6; nessa semana as duas populações empatam, e o enunciado aceita igual.",
+     "conta": "n = 6",
+     "porque": "O primeiro n que satisfaz é 6 semanas, a alternativa B; nessa semana as duas populações empatam, e o enunciado aceita igual.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 6 semanas",
    "checagem": "Conte direto: com 5 semanas, A = 729 × 32 = 23328 e B = 64 × 243 = 15552 (B ainda menor). Com 6 semanas, A = 729 × 64 = 46656 e B = 64 × 729 = 46656 (empate).",
    "erradas": {
-    "A": "5 não confere: com 5 semanas B = 15552 e A = 23328, B ainda é menor.",
-    "C": "7 é uma semana depois do necessário: desde a 6.ª semana B já é igual a A, e o enunciado aceita maior ou igual.",
-    "D": "8 é duas semanas depois do necessário: desde a 6.ª semana B já é igual a A."
+    "A": "5 semanas é cedo: com n = 5 a população do tipo B tem 64 × 3^5 = 15 552 e a do tipo A, 729 × 2^5 = 23 328, ainda maior. Nenhuma conta com os dados dá 5; o engano mais perto é ler n ≥ 6 como n > 5 e responder o 5, mas com n = 5 a população do tipo B ainda não alcançou a do tipo A.",
+    "C": "7 sai de ler a condição como \"maior que\" e descartar o empate: na 6.ª semana as duas populações valem 46 656, e só na 7.ª a do tipo B passa. Mas o enunciado pede maior ou igual, então a 6.ª semana já serve.",
+    "D": "8 não confere: já na 6.ª semana a população do tipo B é igual à do tipo A (46 656). O engano mais perto é exigir a do tipo B estritamente maior, e mesmo esse dá 7 semanas, não 8."
    },
-   "armadilha": "O enunciado pede maior ou igual: o empate na 6.ª semana já conta.",
+   "armadilha": "Ler só \"maior\" e descartar o empate leva a 7 semanas, a alternativa C. O enunciado pede maior ou igual, e na 6.ª semana as duas populações já valem 46 656.",
    "alerta": "",
    "essencial": {
     "pede": "O menor número de semanas para B alcançar ou passar A.",
@@ -366,7 +366,7 @@
   "quadro": [
    {
     "linha": "64 × 3^n ≥ 729 × 2^n",
-    "nota": "condição B ≥ A"
+    "nota": "condição: tipo B ≥ tipo A"
    },
    {
     "linha": "3^n/2^n ≥ 729/64",
@@ -391,7 +391,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P97a57de0": {
   "n": "11",

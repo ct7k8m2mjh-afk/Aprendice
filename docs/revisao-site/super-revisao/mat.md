@@ -40,8 +40,9 @@ conteúdo. Crítico de tela por conteúdo.
 | M05.4 | 244 | 243 | 37 | 0 |
 | M05.5 | 510 | 489 | 55 | 0 |
 | M06.1 | 328 | 324 | 40 | 0 |
+| M06.2 | 506 | 495 | 51 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -63,6 +64,7 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M05.4 | 37 | 28 | 9 | 2ª tentativa: 1 de 9 fechou 100%; as 8 restantes acertaram a letra e travaram em conta básica (√4 = 2, menos com menos, fatorar, dividir fração) ou no valor da resposta que o teste esconde (Pae2a006f já escreve 1/4 = 25/100 = 0,25): leigo-limite, sem 3ª tentativa. Erro de conteúdo achado pelo professor novo: notas do quadro de P71648cd4 trocadas (corrigido) |
 | M05.5 | 55 (1 texto-base-d12) | 35 | 20 | 2ª tentativa: 15 de 19 passaram; as 4 restantes acertaram a letra e travaram em conta básica (somar frações, isolar a letra) ou no valor que o teste esconde: leigo-limite. Erro de conteúdo corrigido: pegadinha de Pbffcd60f (trocar a ordem da composição não muda o ponto médio). Alerta de gabarito do Aprendice posto em Pe3c7103d e P5ba993c0 (só gabarito preliminar) |
 | M06.1 | 40 | 34 | 6 | 2ª tentativa: 5 de 6 passaram; Pd6e06d7a (ITA) usa derivada, fora do ensino médio: leigo-limite. O professor novo tirou 4 origens inventadas nas erradas (Pc97d2e5a, faccb8b7, Pf4f0d440, P929fa4b4) |
+| M06.2 | 51 | 35 | 16 | todas passaram na 2ª tentativa (lote 1: 6 de 6; lote 2: 5 de 5; lote 3: 5 de 5). O professor novo achou a pegadinha errada de P8375d611 (levava à alternativa certa) e notas do quadro trocadas em Pecb6fc10 (corrigidas) |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -190,7 +192,16 @@ Sem erro de console, sem rolagem lateral, nenhuma fração na linha.
 - Correções de ferramenta nesta etapa: máscara do aluno leigo (letra solta, listas, "Só C", texto da alternativa certa, número só inteiro, artigo "A"/conjunção "E" preservados); `quadro-sobra.ts` (365 linhas antigas tiradas de 222 questões); `junta-revisao.py` (recusa correção fora do formato do campo, depois do erro em 4 quadros, já consertado).
 - Para decidir: troca em massa de "→ alternativa X" na conta (2 646 passos no banco todo); "não confere" nas erradas dos conteúdos revisados antes de 02/12; diferença entre motor em node e tela em P0b926498 (tela M04.3–M04.5); dados de questão (alternativas com sobra de PDF, texto-base-d12) listados acima.
 
-## CONTINUAR DE: M06.2 (4 lotes; lote 1 no corretor; lotes 2 e 3 no professor; lote 4 montado). Aluno leigo em sonnet (coordenação, 03/12)
+## Divisão do trabalho (13/12, pedido do dono)
+
+Matemática foi dividida em duas sessões, sem sobreposição:
+- **SR-1 (esta)**: M06.2 a M11.8 (1 365 questões). Registro aqui (`mat.md`, `mat-achados.jsonl`).
+- **SR-1B (segunda sessão, "SR-1B — Super revisão Matemática M12.1–M17.2", aberta em 13/12)**: M12.1 a M17.2 (1 364 questões). Registro em `mat-b.md` e `mat-b-achados.jsonl`; não escreve em `mat.md` nem em `mat-achados.jsonl`.
+- Ferramentas (`sr.py`, `checa.py`, `junta-revisao.py`, `quadro-sobra.ts`) e `papeis-sr1.md` só a SR-1 altera; a SR-1B pede a mudança anotando em `mat-b.md` (seção "Para a SR-1"). `quadro-sobra.ts` lê os dois arquivos de achados.
+- Cada sessão faz commit e push logo depois de cada `aplica` (janela curta), com `git add` só dos arquivos-fonte, do seu registro e dos seus achados; `git pull --rebase` antes do push. Se o rebase der conflito, `git rebase --abort`, espera um minuto e tenta de novo; se continuar, anota no registro e para aquele lote.
+- No fim, a SR-1 junta o resumo das duas no `mat.md`.
+
+## CONTINUAR DE: M06.3 (6 lotes, 76 questões: professor, leigo e corretor rodando no fluxo). Aluno leigo em sonnet (coordenação, 03/12)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e

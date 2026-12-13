@@ -230,43 +230,43 @@
     {
      "faz": "Iguale as funções",
      "conta": "2^x − 8 = 1/2^x − 4 → u − 8 = 1/u − 4 → u − 4 = 1/u",
-     "porque": "Com u = 2^x; some 4 nos dois lados.",
+     "porque": "No ponto P as duas funções têm o mesmo y, então f(x) = g(x). Chamando 2^x de u (troca de variável), 1/2^x vira 1/u e a equação fica só com u. Depois, some 4 nos dois lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Chegue ao 2º grau",
      "conta": "u² − 4u = 1 → u² − 4u − 1 = 0",
-     "porque": "Multiplique por u.",
+     "porque": "Multiplique os dois lados por u (u = 2^x nunca é zero) para tirar a fração: u × u = u², 4 × u = 4u e 1/u × u = 1. Depois o 1 passa subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "Δ = 16 + 4 = 20 → u = (4 ± 2√5)/2 = 2 ± √5",
-     "porque": "√20 = 2√5.",
+     "conta": "Δ = (−4)² − 4 × 1 × (−1) = 16 + 4 = 20 | u = (4 ± √20)/2 = (4 ± 2√5)/2 = 2 ± √5",
+     "porque": "É uma equação do 2.º grau, au² + bu + c = 0 com a = 1, b = −4 e c = −1, resolvida pela fórmula de Bhaskara: Δ = b² − 4ac e u = (−b ± √Δ)/(2a). E √20 = √(4 × 5) = 2√5.",
      "tipo": "calcular"
     },
     {
      "faz": "Descarte a raiz negativa",
-     "conta": "2 − √5 < 0 → u = 2 + √5",
+     "conta": "2 − √5 ≈ −0,24 < 0 | u = 2 + √5",
      "porque": "2^x nunca é negativo, e √5 ≈ 2,24.",
      "tipo": "eliminar"
     },
     {
      "faz": "Volte a x",
-     "conta": "2^x = 2 + √5 → x = log₂ (2 + √5) → alternativa A",
-     "porque": "Definição de logaritmo.",
+     "conta": "2^x = 2 + √5 → x = log₂ (2 + √5)",
+     "porque": "log₂ N é o expoente a que se eleva 2 para dar N. Se 2^x = 2 + √5, então x = log₂ (2 + √5), a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — log₂ (2 + √5)",
    "checagem": "Com u = 2 + √5 ≈ 4,24: f = 4,24 − 8 ≈ −3,76 e g = 1/4,24 − 4 ≈ −3,76. Iguais, e negativos, como o ponto P da figura, abaixo do eixo x.",
    "erradas": {
-    "B": "log₂ (2 + √2) não confere: com u = 2 + √2, u² − 4u − 1 = −3, e a equação exige zero.",
-    "C": "log₂ (1 + 2√2) não confere: com u = 1 + 2√2, u² − 4u − 1 = 4 − 4√2, diferente de zero.",
-    "D": "log₂ (3 + √3) não confere: com u = 3 + √3, u² − 4u − 1 = 2√3 − 1, diferente de zero.",
-    "E": "log₂ (3 + √5) não confere: com u = 3 + √5, u² − 4u − 1 = 1 + 2√5, diferente de zero."
+    "B": "log₂ (2 + √2) não confere: com u = 2 + √2, u² − 4u − 1 = −3, e a equação exige zero. O engano mais perto é trocar o sinal do 1 ao passá-lo (u² − 4u + 1 = 0), que dá u = 2 ± √3, também fora.",
+    "C": "log₂ (1 + 2√2) não confere: com u = 1 + 2√2, u² − 4u − 1 = 4 − 4√2, diferente de zero. O engano mais perto é simplificar mal (4 ± √20)/2; o certo é √20 = 2√5 e (4 + 2√5)/2 = 2 + √5.",
+    "D": "log₂ (3 + √3) não confere: com u = 3 + √3, u² − 4u − 1 = 2√3 − 1, diferente de zero. O engano mais perto é trocar o sinal do 1 ao passá-lo (u² − 4u + 1 = 0, √12 = 2√3), que dá u = 2 + √3, não 3 + √3.",
+    "E": "log₂ (3 + √5) não confere: com u = 3 + √5, u² − 4u − 1 = 1 + 2√5, diferente de zero. O engano mais perto é dividir mal (4 + 2√5)/2: cada termo dividido por 2 dá 2 + √5, não 3 + √5."
    },
-   "armadilha": "Esquecer de multiplicar todos os termos por u ao tirar a fração.",
+   "armadilha": "Bhaskara dá duas raízes, 2 + √5 e 2 − √5. Como √5 ≈ 2,24, 2 − √5 é negativo e não pode ser 2^x, que é sempre positivo: só serve u = 2 + √5, e a abscissa de P é log₂ (2 + √5), a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A abscissa do ponto P.",
@@ -298,16 +298,12 @@
     "nota": "passa o 1"
    },
    {
-    "linha": "u = (4 ± √20)/2",
+    "linha": "Δ = (−4)² − 4 × 1 × (−1) = 16 + 4 = 20",
     "nota": "Bhaskara"
    },
    {
-    "linha": "u = (4 ± 2√5)/2",
+    "linha": "u = (4 ± √20)/2 = (4 ± 2√5)/2 = 2 ± √5",
     "nota": "√20 = 2√5"
-   },
-   {
-    "linha": "u = 2 ± √5",
-    "nota": "divide por 2"
    },
    {
     "linha": "u = 2 + √5",
@@ -328,7 +324,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbab3dbe9": {
   "n": "74",

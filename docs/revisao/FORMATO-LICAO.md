@@ -112,7 +112,7 @@ A lição pede a figura pelo nome (`figura`) e, em cada parada, a `cena`. Os mot
 
 ## Progresso do aluno
 
-Fica no estado do aluno, em `materias[<m>].livro` (campo novo e opcional; a versão do estado não mudou): por tópico, o estado de cada parada (`ok` = Entendi, `dep` = voltar depois), a parada onde ele parou (a fita "parei aqui"), as respostas do Confira, os trechos que ele marcou com marca-texto (por parágrafo) e o palpite que escreveu em cada pergunta. Cada parte guarda o momento da mudança; ao juntar dois aparelhos fica a mais recente. "Lido" e "marcado para rever" dos tópicos sem lição continuam em `materias[<m>].geral`, como na revisão geral.
+Fica no estado do aluno, em `materias[<m>].livro` (campo novo e opcional; a versão do estado não mudou): por tópico, o estado de cada parada (`ok` = Entendi, `dep` = voltar depois), a parada onde ele parou (a fita "parei aqui") e o passo onde estava nela (`parei.p`, opcional: é ali que a parada reabre), as respostas do Confira, os trechos que ele marcou com marca-texto (por parágrafo) e o palpite que escreveu em cada pergunta. Cada parte guarda o momento da mudança; ao juntar dois aparelhos fica a mais recente. "Lido" e "marcado para rever" dos tópicos sem lição continuam em `materias[<m>].geral`, como na revisão geral.
 
 ## Antes de publicar uma lição
 

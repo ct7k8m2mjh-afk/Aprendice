@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, type MutableRefObject, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, type MutableRefObject, type ReactNode } from 'react';
 import type { MateriaId } from '../../dados/tipos';
 import type { Licao, PassoParada, Spread, VistaLicao, EstadoParada } from '../../logica/revisaoLivro';
 
@@ -56,11 +56,12 @@ export interface LivroCtx {
   responde: (i: number, j: number) => void;
   refaz: () => void;
   zera: () => void;
-  /** marca-texto do aluno: passa no trecho [s, e) do parágrafo `pi` (texto corrido em `par`), apaga a marca `n`, ou
-   *  (tecla M no parágrafo) marca o parágrafo inteiro / tira as marcas dele */
+  /** marca-texto do aluno: passa no trecho [s, e) do parágrafo `pi` (texto corrido em `par`) ou apaga a marca `n` */
   marcaTexto: (bloco: string, pi: number, par: string, s: number, e: number) => void;
   apagaMarca: (bloco: string, pi: number, n: number) => void;
-  alternaPar: (bloco: string, pi: number, par: string) => void;
+  /** o passo onde o aluno está na parada (a contar do zero): fica guardado para ela reabrir ali */
+  guardaPasso: (bloco: string, p: number) => void;
+  passoDe: (bloco: string) => number;
   /** o palpite que o aluno escreveu na pergunta da parada */
   guardaPalpite: (bloco: string, texto: string) => void;
   /** balão do marca-texto, junto do trecho selecionado ou da marca clicada */
@@ -104,6 +105,28 @@ export function PaginaDupla({ esq, dir, folioE, folioD, classe, refE, refD }: {
   refE?: (e: HTMLDivElement | null) => void; refD?: (e: HTMLDivElement | null) => void;
 }) {
   const { estado, dir: lado } = usePapel();
+  // página que não cabe na janela (janela baixa) rola por dentro: ganha o sinal de "tem mais" no pé (data-rola, sem
+  // data-fim) e recebe o foco do teclado, para rolar com as setas
+  const pe = useRef<HTMLDivElement | null>(null), pd = useRef<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    if (estado === 'sai') return;
+    const els = [pe.current, pd.current].filter((x): x is HTMLDivElement => !!x);
+    const olha = (x: HTMLDivElement) => {
+      const sobra = x.scrollHeight - x.clientHeight;
+      if (sobra > 1) {
+        x.tabIndex = 0; x.setAttribute('role', 'region');
+        x.setAttribute('aria-label', (x === pe.current ? 'Página da esquerda' : 'Página da direita') + ': role para ver o resto');
+      } else { x.removeAttribute('tabindex'); x.removeAttribute('role'); x.removeAttribute('aria-label'); }
+      // o sinal no pé só aparece quando falta mesmo conteúdo (meia linha ou mais), não por 1 ou 2 px
+      if (sobra > 6) { x.dataset.rola = '1'; if (x.scrollTop + x.clientHeight >= x.scrollHeight - 2) x.dataset.fim = '1'; else delete x.dataset.fim; }
+      else { delete x.dataset.rola; delete x.dataset.fim; }
+    };
+    const todas = () => els.forEach(olha);
+    todas();
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(todas) : null;
+    els.forEach((x) => { ro?.observe(x); if (x.firstElementChild) ro?.observe(x.firstElementChild); x.addEventListener('scroll', todas, { passive: true }); });
+    return () => { ro?.disconnect(); els.forEach((x) => x.removeEventListener('scroll', todas)); };
+  }, [estado]);
   // para a frente: sai a página direita antiga, entra a esquerda nova; para trás, o contrário
   const viraE = estado === 'entra' && lado > 0 ? 'vira entra-vai' : estado === 'sai' && lado < 0 ? 'vira sai-volta' : '';
   const viraD = estado === 'sai' && lado > 0 ? 'vira sai-vai' : estado === 'entra' && lado < 0 ? 'vira entra-volta' : '';
@@ -112,11 +135,11 @@ export function PaginaDupla({ esq, dir, folioE, folioD, classe, refE, refD }: {
   return (
     <>
       <section className={k('pag esq', classe, viraE, estado === 'sai' && 'velha')} {...some}>
-        <div className="lv-pag-in" ref={refE}>{esq}</div>
+        <div className="lv-pag-in" ref={(e) => { pe.current = e; refE?.(e); }}>{esq}</div>
         <footer className="lv-folio">{folioE}</footer>
       </section>
       <section className={k('pag dir', classe, viraD, estado === 'sai' && 'velha')} {...some}>
-        <div className="lv-pag-in" ref={refD}>{dir}</div>
+        <div className="lv-pag-in" ref={(e) => { pd.current = e; refD?.(e); }}>{dir}</div>
         <footer className="lv-folio">{folioD}</footer>
       </section>
     </>

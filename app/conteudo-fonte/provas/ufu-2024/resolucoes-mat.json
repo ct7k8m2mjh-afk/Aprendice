@@ -258,36 +258,36 @@
     {
      "faz": "Calcule o que falta vender",
      "conta": "25% de 16 384 = 16 384/4 = 4096 = 2¹²",
-     "porque": "75% vendidos deixam 25%.",
+     "porque": "75% vendidos deixam 25% = 1/4 do total. 16 384 = 2¹⁴, e 2¹⁴/4 = 2¹⁴/2² = 2¹² = 4096 (na divisão de mesma base, subtraem-se os expoentes).",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale à parcela da fórmula",
      "conta": "2^(−(t − 14)) = 2¹² → −(t − 14) = 12",
-     "porque": "p(t) = 16 384 menos o que falta.",
+     "porque": "Os vendidos são o total menos a parcela, p(t) = 16 384 − 2^(−(t − 14)): essa parcela é o que falta vender. Com a mesma base 2, os expoentes são iguais.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "14 − t = 12 → t = 2 horas",
-     "porque": "Expoentes iguais.",
+     "conta": "14 − t = 12 → −t = 12 − 14 → −t = −2 → t = 2",
+     "porque": "−(t − 14) = −t + 14 = 14 − t: o menos na frente troca os sinais do parêntese. O 14 passa para a direita como −14; depois, multiplique por −1. t = 2 horas.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta e conclua",
-     "conta": "2 × 60 = 120 minutos → alternativa B",
-     "porque": "A pergunta pede minutos.",
+     "conta": "2 × 60 = 120",
+     "porque": "A pergunta pede minutos, e 1 hora = 60 minutos: 120 minutos, a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 120",
    "checagem": "De volta: p(2) = 16 384 − 2¹² = 16 384 − 4096 = 12 288, e 12 288/16 384 = 0,75.",
    "erradas": {
-    "A": "Quem marca A erra a potência da parte que falta vender. Faltam 25% de 16384, ou seja, 4096 = 2^12. Usar 2^13 = 8192 dá 14 − t = 13, t = 1 h = 60 min, com só 50% vendidos.",
-    "C": "23 não confere: é um tempo menor que 1 hora, e em t = 1 só 50% foram vendidos.",
-    "D": "Quem marca D faz a parte não vendida igual a 2^11 = 2048, que é 1/8 do total, e não 1/4. Sai 14 − t = 11, t = 3 h = 180 min, com 87,5% vendidos. Devem faltar 25%: 4096 = 2^12."
+    "A": "60 minutos é 1 hora, uma metade só: faltam 2^(14 − 1) = 2^13 = 8192, metade de 16 384, e só 50% foram vendidos. Para faltar 1/4 são duas metades, 2 horas = 120 minutos.",
+    "C": "23 minutos não confere: é menos de 1 hora, e em 1 hora só 50% foram vendidos (faltam 2^13 = 8192). O engano mais perto é misturar horas e minutos: t = 2 horas, 120 minutos.",
+    "D": "180 minutos não confere: em 3 horas faltam 2^(14 − 3) = 2^11 = 2048, 1/8 do total, e 87,5% já foram vendidos. O engano mais perto é contar uma metade a mais: 1/4 = 1/2 × 1/2 pede só 2 horas."
    },
-   "armadilha": "Deixar a resposta em horas (2) sem converter para minutos, ou igualar a parcela exponencial a 75% em vez de 25%.",
+   "armadilha": "Cada hora corta pela metade o que falta vender: em 1 hora (60 minutos, a alternativa A) só metade foi vendida; para faltar 1/4 são duas metades, 2 horas = 120 minutos.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo, em minutos, para vender 75% dos ingressos.",
@@ -319,12 +319,16 @@
     "nota": "tira o parêntese"
    },
    {
-    "linha": "t = 2 h",
-    "nota": "isola t"
+    "linha": "−t = 12 − 14",
+    "nota": "o 14 passa subtraindo"
    },
    {
-    "linha": "2 × 60 = 120 min",
-    "nota": "converte para minutos"
+    "linha": "t = 2",
+    "nota": "horas"
+   },
+   {
+    "linha": "2 × 60 = 120",
+    "nota": "minutos"
    }
   ],
   "visual": null,
@@ -337,7 +341,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa970570a": {
   "n": "69",

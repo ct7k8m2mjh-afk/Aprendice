@@ -6,8 +6,8 @@ import type { MateriaId } from '../dados/tipos';
 import { atualizaMateria, useMateriaEstado } from '../estado/loja';
 import { agrupaPorCapitulo, alternaLido, alternaMarcado, type Capitulo, type TopicoGeral } from '../logica/revisaoGeral';
 import {
-  abreParada, abreTopico, achaParadas, achaTopicos, alternaParagrafo, apagaMarca, guardaPalpite, marcaParada, marcaTrecho, realca, refazConfira, respondeConfira, restauraLicao, rotaLivro, rotaSumario,
-  spreadsDaLicao, temLivro, tokens, topicoInicial, vistaDaLicao, zeraLicao, type AchadoParada, type ProgressoLicao, type Spread,
+  abreParada, abreTopico, achaParadas, achaTopicos, apagaMarca, guardaPalpite, marcaParada, marcaTrecho, realca, refazConfira, respondeConfira, restauraLicao, rotaLivro, rotaSumario,
+  spreadsDaLicao, temLivro, tokens, topicoInicial, vistaDaLicao, zeraLicao, type AchadoParada, type ProgressoLicao, type Spread, type VistaLicao,
 } from '../logica/revisaoLivro';
 import { defineTema, usaTema } from '../ui/Casca';
 import { Carregando, useTitulo } from '../ui/comum';
@@ -97,7 +97,7 @@ export function RevisaoLivroTela() {
   const pUrl = qs.get('p') || 'mapa';
   const iSpread = spreads.length ? Math.max(0, spreads.findIndex((x) => x.id === pUrl)) : 0;
   const sp = spreads[iSpread];
-  const vista = useMemo(() => (licao ? vistaDaLicao(est.livro, licao) : { est: {}, parei: null, quiz: [], marcas: {}, palpites: {} }), [est.livro, licao]);
+  const vista: VistaLicao = useMemo(() => (licao ? vistaDaLicao(est.livro, licao) : { est: {}, parei: null, pareiPasso: 0, quiz: [], marcas: {}, palpites: {} }), [est.livro, licao]);
 
   useTitulo(noSumario ? 'Sumário do livro · Revisão de Matemática' : !topico ? 'Revisão de Matemática' : sp && sp.id !== 'mapa' ? `${sp.titulo} · ${topico.titulo} · Revisão de Matemática` : `${topico.titulo} · Revisão de Matemática`);
 
@@ -125,16 +125,21 @@ export function RevisaoLivroTela() {
   const virando = !!virada.saindo;
 
   /* ---------- progresso: último tópico aberto e a fita "parei aqui" ---------- */
-  const [fitaEm, setFitaEm] = useState<string | null | undefined>(undefined);
-  useEffect(() => { setFitaEm(undefined); }, [idAberto]);
-  useEffect(() => { if (fitaEm === undefined && licao) setFitaEm(vista.parei); }, [fitaEm, licao, vista.parei]);
+  // A fita marca a parada onde o aluno tinha parado ANTES de abrir a página de agora: o valor é lido na primeira vez que
+  // o capítulo é desenhado, antes de a própria página aberta gravar "parei aqui" (abrir uma parada pelo endereço, sem ter
+  // parado nela, não estica a fita). Depois ela só muda quando o aluno sai da leitura ou apaga o progresso.
+  const pareiAntes = useRef<{ id: string; parei: string | null; n: number }>({ id: '', parei: null, n: 0 });
+  if (licao && idAberto && licao.id === idAberto && pareiAntes.current.id !== idAberto) pareiAntes.current = { id: idAberto, parei: vista.parei, n: pareiAntes.current.n + 1 };
+  const [fitaMov, setFitaMov] = useState<{ n: number; em: string | null } | null>(null);
+  const setFitaEm = useCallback((em: string | null) => setFitaMov({ n: pareiAntes.current.n, em }), []);
+  const fitaEm = pareiAntes.current.id !== idAberto ? null : fitaMov && fitaMov.n === pareiAntes.current.n ? fitaMov.em : pareiAntes.current.parei;
   const blocoAnt = useRef<string | null>(null);
   useEffect(() => {
     // saiu da leitura (para o mapa, o Confira, a véspera ou o sumário): a fita fica na parada onde ele estava
     const agora = !noSumario && sp?.bloco ? sp.bloco.id : null;
     if (blocoAnt.current && !agora) setFitaEm(blocoAnt.current);
     blocoAnt.current = agora;
-  }, [sp, noSumario]);
+  }, [sp, noSumario, setFitaEm]);
   useEffect(() => {
     if (!topico) return;
     const bloco = sp?.bloco?.id;
@@ -174,6 +179,8 @@ export function RevisaoLivroTela() {
 
   /* ---------- progresso do capítulo ---------- */
   const antesDeZerar = useRef<ProgressoLicao | undefined>(undefined);
+  // o passo onde o aluno estava em cada parada (enquanto o livro está aberto): voltar do mapa reabre ali
+  const passos = useRef<Record<string, number>>({});
   const ctx: LivroCtx | null = useMemo(() => {
     if (!licao || !idAberto) return null;
     const id = idAberto;
@@ -188,7 +195,11 @@ export function RevisaoLivroTela() {
       zera: () => atualizaMateria(m, (x) => { antesDeZerar.current = x.livro?.t[id]; return { ...x, livro: zeraLicao(x.livro, id) }; }),
       marcaTexto: (bloco, pi, par, s, e) => atualizaMateria(m, (x) => ({ ...x, livro: marcaTrecho(x.livro, id, bloco, pi, par, s, e) })),
       apagaMarca: (bloco, pi, n) => atualizaMateria(m, (x) => ({ ...x, livro: apagaMarca(x.livro, id, bloco, pi, n) })),
-      alternaPar: (bloco, pi, par) => atualizaMateria(m, (x) => ({ ...x, livro: alternaParagrafo(x.livro, id, bloco, pi, par) })),
+      guardaPasso: (bloco, p) => {
+        passos.current[id + '|' + bloco] = p;
+        atualizaMateria(m, (x) => { const novo = abreParada(x.livro, id, bloco, Date.now(), p); return novo === x.livro ? x : { ...x, livro: novo }; });
+      },
+      passoDe: (bloco) => passos.current[id + '|' + bloco] ?? (vista.parei === bloco ? vista.pareiPasso : 0),
       guardaPalpite: (bloco, texto) => atualizaMateria(m, (x) => { const novo = guardaPalpite(x.livro, id, bloco, texto); return novo === x.livro ? x : { ...x, livro: novo }; }),
       mostraPop: setPop,
       fala: setVoz, ganchos,
@@ -198,7 +209,7 @@ export function RevisaoLivroTela() {
   const ctxParado = useRef<LivroCtx | null>(null);
   if (!virada.saindo) ctxParado.current = ctx;
   const zerou = () => {
-    setRotas({ id: idAberto || '', rota: null, reler: null }); setFitaEm(null);
+    setRotas({ id: idAberto || '', rota: null, reler: null }); setFitaEm(null); passos.current = {};
     const id = idAberto, antes = antesDeZerar.current;
     // apagar progresso tem volta: "Desfazer" devolve as paradas, a fita e o Confira, com a data de agora
     setAviso({ texto: 'Progresso deste capítulo apagado.', botao: 'Desfazer', n: Date.now(), acao: () => {
@@ -232,9 +243,31 @@ export function RevisaoLivroTela() {
   teclas.current = (e: KeyboardEvent) => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     const al = e.target as HTMLElement, emCampo = !!al.matches?.('input,textarea,select,[role=slider]');
-    if (e.key === '/' && !emCampo) { e.preventDefault(); setBuscaAberta(true); setTimeout(() => { buscaRef.current?.focus(); buscaRef.current?.select(); }, 0); return; }
-    if (e.key === 'Escape') { setAviso(null); setPop(null); ganchos.current?.sairFoco?.(); return; }
+    if (e.key === '/' && !emCampo) {
+      // o campo já está na tela (tela inteira): o foco vai na hora, para nenhuma letra digitada em seguida se perder
+      e.preventDefault(); setBuscaAberta(true);
+      const foca = () => { buscaRef.current?.focus(); buscaRef.current?.select(); };
+      if (buscaRef.current) foca(); else setTimeout(foca, 0);
+      return;
+    }
+    if (e.key === 'Escape') {
+      // Esc fecha primeiro o que estiver por cima (aviso, balão); no mapa do capítulo (ou no resumo de um tópico), na
+      // tela inteira, sai do livro e volta para a aba Revisão
+      const tinha = !!aviso || !!pop;
+      setAviso(null); setPop(null); ganchos.current?.sairFoco?.();
+      if (!tinha && !comMenu && !emCampo && !duvida && !virando && !noSumario && topico && (!spreads.length || sp?.id === 'mapa')) nav('/revisao');
+      return;
+    }
     if (noSumario || !topico || emCampo || duvida || virando) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      // página que rola por dentro (janela baixa): as setas para baixo e para cima rolam a página
+      const d = e.key === 'ArrowDown' ? 1 : -1;
+      const pode = (x: HTMLElement) => (d > 0 ? x.scrollTop + x.clientHeight < x.scrollHeight - 1 : x.scrollTop > 0);
+      const rolam = [...(livroRef.current?.querySelectorAll<HTMLElement>('.lv-pag:not(.lv-velha) > .lv-pag-in[data-rola]') || [])];
+      const alvo = rolam.find((x) => x.contains(al)) || rolam.find(pode);
+      if (alvo) { e.preventDefault(); alvo.scrollBy({ top: d * 72, behavior: reduz() ? 'auto' : 'smooth' }); }
+      return;
+    }
     const emBotao = !!al.matches?.('button,a,[role=button],summary');
     if (e.key === 'ArrowRight') { e.preventDefault(); avanca(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); avanca(-1); }
@@ -242,7 +275,7 @@ export function RevisaoLivroTela() {
     else if (e.key === 'PageUp') { e.preventDefault(); passoPag(-1); }
     else if (e.key === 'Enter' && !emBotao && ganchos.current?.enter) { e.preventDefault(); ganchos.current.enter(); }
     else if (ganchos.current?.tecla?.(e)) e.preventDefault();
-    else if ((e.key === 'm' || e.key === 'M') && !emBotao && spreads.length) ir('mapa');
+    else if ((e.key === 'm' || e.key === 'M') && spreads.length) ir('mapa'); // M: com trecho selecionado, a parada passa o marca-texto (acima); sem seleção, é sempre o mapa
   };
   useEffect(() => {
     const f = (e: KeyboardEvent) => teclas.current(e);
@@ -268,7 +301,11 @@ export function RevisaoLivroTela() {
     if (!pronto || comMenu) return;
     const els = [...document.querySelectorAll<HTMLElement>('.casca > .lado, .casca > a.sr, .casca > .principal > .topo, .casca > .tabs')].filter((e) => !e.hasAttribute('inert'));
     els.forEach((e) => e.setAttribute('inert', ''));
-    return () => els.forEach((e) => e.removeAttribute('inert'));
+    // o logo do menu está coberto pelo livro: escondido, a abertura do site (ao recarregar) some em fade em vez de
+    // voar até ele por cima da migalha
+    const logo = document.querySelector<HTMLElement>('.casca > .lado [data-logo-alvo]'), antes = logo?.style.display;
+    if (logo) logo.style.display = 'none';
+    return () => { els.forEach((e) => e.removeAttribute('inert')); if (logo) logo.style.display = antes || ''; };
   }, [pronto, comMenu]);
 
   /* ---------- rotas que só redirecionam ---------- */
@@ -305,7 +342,9 @@ export function RevisaoLivroTela() {
       <a className="sr" href="#lv-conteudo" onClick={(e) => { e.preventDefault(); mainRef.current?.focus(); }}>Ir para o conteúdo</a>
       <header className="lv-topo">
         <nav className="lv-trilha" aria-label="Você está em">
-          <Link to="/revisao" title="Voltar à aba Revisão">Revisão</Link>
+          {comMenu
+            ? <Link to="/revisao" title="Voltar à aba Revisão">Revisão</Link>
+            : <Link to="/revisao" className="lv-volta" title="Voltar à aba Revisão (Esc, no mapa)"><SetaE />Revisão</Link>}
           <IcoSep />
           <Link to={rs} className="lv-nome" title="Sumário do livro de Matemática">{info.nome}</Link>
           {aberto && <><IcoSep /><Link to={rl(aberto.id)} className="lv-fim" title={comLicao.has(aberto.id) ? 'Mapa do capítulo' : 'Abrir o tópico'}>{aberto.titulo}</Link></>}

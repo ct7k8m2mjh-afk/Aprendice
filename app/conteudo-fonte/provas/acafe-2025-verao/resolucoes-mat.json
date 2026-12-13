@@ -26,13 +26,13 @@
     {
      "faz": "Monte a inequação",
      "conta": "2 × (1/2)^t < 1/16 → (1/2)^t < 1/32",
-     "porque": "0,0625 = 1/16; divida os dois lados por 2.",
+     "porque": "0,0625 = 625/10 000 = 1/16. O 2 que multiplica passa dividindo: (1/16)/2 = 1/32.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva na mesma base",
      "conta": "(1/2)^t < (1/2)⁵",
-     "porque": "32 = 2⁵.",
+     "porque": "32 = 2^5, e (1/2)^5 = 1/2^5 = 1/32; assim os dois lados ficam com a base 1/2.",
      "tipo": "calcular"
     },
     {
@@ -43,19 +43,19 @@
     },
     {
      "faz": "Pegue o menor inteiro",
-     "conta": "t > 5 → t = 6 → alternativa C",
-     "porque": "Em t = 5 o nível é igual ao limite, não menor.",
+     "conta": "t = 6",
+     "porque": "Em t = 5 o nível é igual ao limite, não menor; o menor inteiro acima de 5 é 6, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 6",
    "checagem": "Tabela: N(4) = 2/16 = 0,125; N(5) = 2/32 = 0,0625 (igual ao limite, ainda não apto); N(6) = 2/64 = 0,03125 (abaixo do limite).",
    "erradas": {
-    "A": "Quem marca A esquece o 2 na frente da potência e iguala (1/2)^t a 1/16 = (1/2)^4, chegando a t = 4. Com o 2, N(4) = 2/16 = 0,125 g/L, o dobro do limite.",
-    "B": "Quem marca B resolve a igualdade 2 · (1/2)^t = 1/16 e para em t = 5. Ali N(5) = 0,0625 g/L, igual ao limite; o atleta só fica apto com nível menor.",
+    "A": "4 sai de esquecer o 2 na frente da potência e igualar (1/2)^t a 1/16 = (1/2)^4, chegando a t = 4. Com o 2, N(4) = 2/16 = 0,125 g/L, o dobro do limite.",
+    "B": "5 sai de resolver a igualdade 2 × (1/2)^t = 1/16 e parar em t = 5. Ali N(5) = 0,0625 g/L, igual ao limite; o atleta só fica apto com nível menor.",
     "D": "7 satisfaz a condição, mas não é o menor inteiro: com 6 horas o nível já é 0,03125 g/L."
    },
-   "armadilha": "Marcar 5: nesse instante o nível é igual ao limite, e a regra exige menor.",
+   "armadilha": "Resolver a igualdade e responder t = 5 leva à alternativa B: em 5 horas o nível é igual a 0,0625 g/L, e a regra exige menor. O menor inteiro com nível abaixo do limite é 6.",
    "alerta": "",
    "essencial": {
     "pede": "O menor número inteiro de horas de espera.",
@@ -101,7 +101,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfc77bdfe": {
   "n": "22",
@@ -265,43 +268,42 @@
    "passos": [
     {
      "faz": "Monte as duas equações",
-     "conta": "8 = C · 10^k | 64 = C · 100^k",
-     "porque": "Cada linha da tabela dá um par (x, y): 1ª medição x = 8 e y = 10; 2ª medição x = 64 e y = 100.",
+     "conta": "8 = C × 10^k | 64 = C × 100^k",
+     "porque": "Cada linha da tabela dá um par (x, y) para pôr em x = C × y^k: 1ª medição x = 8 e y = 10; 2ª medição x = 64 e y = 100.",
      "tipo": "localizar"
     },
     {
      "faz": "Divida para eliminar C",
-     "conta": "64/8 = (C · 100^k)/(C · 10^k) → 8 = 10^k",
+     "conta": "64/8 = (C × 100^k)/(C × 10^k) → 8 = 10^k",
      "porque": "O C se cancela e 100^k/10^k = (100/10)^k = 10^k.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule k",
-     "conta": "10^k = 8 → k = log 8 = 3 · log 2 = 3 · 0,30 = 0,90 = 9/10",
-     "porque": "k é o expoente de 10 que dá 8, ou seja, log 8; e 8 = 2³.",
+     "conta": "k = log 8 = 3 × log 2 = 3 × 0,30 = 0,90 = 9/10",
+     "porque": "k é o expoente a que se eleva 10 para dar 8, ou seja, log 8 (logaritmo na base 10). Como 8 = 2³ e o log de uma potência traz o expoente para a frente, log a^m = m × log a, log 8 = 3 × log 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule C",
-     "conta": "8 = C · 10^(9/10) → 10^0,90 = 7,95 → C = 8/7,95 = 800/795 = 160/159",
-     "porque": "Pelo dado log 7,95 = 0,90, 10^0,90 = 7,95. Dividindo 800 e 795 por 5, sobra 160/159.",
+     "conta": "8 = C × 10^0,90 → 8 = C × 7,95 → C = 8/7,95 = 800/795 = 160/159",
+     "porque": "Pelo dado log 7,95 = 0,90, 10^0,90 = 7,95. O 7,95 que multiplica C passa dividindo; multiplicando em cima e embaixo por 100 e dividindo 800 e 795 por 5, sobra 160/159.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "C = 160/159 | k = 9/10 → alternativa A",
-     "porque": "As duas constantes batem com a alternativa A.",
+     "porque": "C = 160/159 e k = 9/10 são as duas constantes da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — C = 160/159 e k = 9/10",
    "checagem": "Use a 2ª medição: C · 100^0,9 = (160/159) · 10^1,8 = (160/159) · 7,95² ≈ 1,006 · 63,2 ≈ 63,6, perto dos 64 mm, com a diferença vinda do arredondamento dos logs dados.",
    "erradas": {
-    "B": "B sai de trocar as constantes: os valores certos são C = 160/159 e k = 9/10, e a alternativa B inverte quem é quem.",
+    "B": "Quem acha os dois valores certos, 160/159 e 9/10, mas os encaixa trocados, com 9/10 como C e 160/159 como k, marca esta. k é o expoente de y e sai de 10^k = 8, ou seja, k = 9/10; C é o fator da frente, 160/159.",
     "C": "k = 27/1000 sai de calcular log 8 como (log 2)³ = 0,30³ = 0,027; o certo é log 2³ = 3 · log 2 = 0,90.",
     "D": "C = 8/9 sai de trocar 10^k por 10 · k: 8 = C · 10 · 0,9 = 9C dá C = 8/9; o certo é 10^0,9 = 7,95."
    },
-   "armadilha": "log 2³ é 3 · log 2, não (log 2)³; e 10^0,9 não é 10 · 0,9: o log 7,95 = 0,90 foi dado para isso.",
+   "armadilha": "log 2³ é 3 × log 2 = 0,90, não (log 2)³ = 0,027 (alternativa C); e 10^0,9 é potência, igual a 7,95 pelo dado, não 10 × 0,9 = 9 (alternativa D).",
    "alerta": "Com logaritmos exatos, k = log 8 e C = 8/10^(log 8) = 8/8 = 1; o valor 160/159 ≈ 1,006 vem dos arredondamentos que o enunciado manda adotar (log 2 = 0,30 e log 7,95 = 0,90). Com os valores adotados, a alternativa A é a correta.",
    "essencial": {
     "pede": "As constantes C e k da lei x = C · y^k para os dois órgãos.",
@@ -317,19 +319,19 @@
   ],
   "quadro": [
    {
-    "linha": "8 = C · 10^k | 64 = C · 100^k",
+    "linha": "8 = C × 10^k | 64 = C × 100^k",
     "nota": "duas medições"
    },
    {
-    "linha": "64/8 = 10^k → 8 = 10^k",
+    "linha": "8 = 10^k",
     "nota": "o C se cancela"
    },
    {
-    "linha": "k = log 8 = 3 · 0,30 = 9/10",
+    "linha": "k = log 8 = 3 × log 2 = 3 × 0,30 = 0,90 = 9/10",
     "nota": "log dado"
    },
    {
-    "linha": "C = 8/10^0,9 = 8/7,95 = 160/159",
+    "linha": "C = 8/7,95 = 800/795 = 160/159",
     "nota": "log 7,95 = 0,90"
    }
   ],
@@ -343,7 +345,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb91c0777": {
   "n": "25",

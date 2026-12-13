@@ -652,44 +652,43 @@
    "passos": [
     {
      "faz": "Escreva a condição de existência",
-     "conta": "10^(2x) − (m + 2)·10ˣ + 2m > 0",
-     "porque": "Raiz quadrada no denominador: o radicando não pode ser negativo nem zero.",
+     "conta": "10^(2x) − (m + 2) × 10ˣ + 2m > 0",
+     "porque": "Raiz quadrada no denominador: o radicando (o que está dentro da raiz) não pode ser negativo nem zero.",
      "tipo": "localizar"
     },
     {
      "faz": "Troque 10ˣ por y e fatore",
      "conta": "y² − (m + 2)y + 2m = (y − 2)(y − m) > 0",
-     "porque": "Soma das raízes m + 2 e produto 2m: as raízes são 2 e m.",
+     "porque": "Com y = 10ˣ, 10^(2x) = (10ˣ)² = y², porque potência de potência multiplica os expoentes. Abrindo, (y − 2)(y − m) = y² − my − 2y + 2m = y² − (m + 2)y + 2m: as raízes (valores que zeram) são 2 e m.",
      "tipo": "calcular"
     },
     {
      "faz": "Traduza o domínio dado para y",
-     "conta": "x < log 2 ⇔ y < 2 | x > log 3 ⇔ y > 3",
-     "porque": "10ˣ é crescente, então log 2 e log 3 viram 2 e 3.",
+     "conta": "10^(log 2) = 2 | 10^(log 3) = 3",
+     "porque": "log 2 é o expoente que leva 10 a 2 (log é o logaritmo na base 10). Como 10ˣ cresce com x, x < log 2 é o mesmo que y < 2, e x > log 3 o mesmo que y > 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare as raízes",
-     "conta": "(y − 2)(y − m) > 0 ⇔ y < 2 ou y > m → m = 3",
+     "conta": "y < 2 ou y > m | y < 2 ou y > 3 | m = 3",
      "porque": "O produto é positivo fora das raízes; a raiz maior tem de ser 3.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "m = 3 → alternativa C",
-     "porque": "Com m = 3 o domínio fica exatamente (−∞, log 2) ∪ (log 3, +∞).",
+     "porque": "Com m = 3 o domínio fica exatamente (−∞, log 2) ∪ (log 3, +∞): alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — m = 3",
    "checagem": "Substitua m = 3: 10^(2x) − 5·10ˣ + 6 = (10ˣ − 2)(10ˣ − 3), que se anula em x = log 2 e x = log 3 e é positivo fora desse intervalo. Fecha.",
    "erradas": {
-    "A": "m = 1 não confere: as raízes seriam y = 1 e y = 2, e o domínio ficaria (−∞, 0) ∪ (log 2, +∞).",
-    "B": "m = 2 não confere: (y − 2)² > 0 vale para todo y ≠ 2, e o domínio seria ℝ menos o ponto log 2.",
-    "D": "m = 4 não confere: o domínio seria (−∞, log 2) ∪ (log 4, +∞).",
+    "A": "m = 1 sai de igualar o coeficiente m + 2 à raiz maior 3. Mas m + 2 é a soma das raízes; com m = 1 as raízes seriam y = 1 e y = 2, e o domínio ficaria (−∞, 0) ∪ (log 2, +∞).",
+    "B": "m = 2 sai de ver log 2 no domínio e achar que m é 2. Mas a raiz 2 já está fixa; com m = 2 o radicando é (y − 2)², positivo para todo y ≠ 2, e o domínio seria ℝ menos o ponto log 2.",
+    "D": "m = 4 sai de igualar m + 2 ao produto das raízes, 2 × 3 = 6. O m + 2 é a soma, 2 + 3 = 5, que dá m = 3; com m = 4 o domínio seria (−∞, log 2) ∪ (log 4, +∞).",
     "E": "m = 6 sai de tomar m como o produto das raízes 2 × 3 = 6, confundindo m com o termo independente 2m; com m = 6 o domínio seria (−∞, log 2) ∪ (log 6, +∞)."
    },
-   "armadilha": "Ver log 2 e log 3 e esquecer que, em y = 10ˣ, eles valem 2 e 3: as raízes do trinômio são 2 e m.",
+   "armadilha": "Ver log 2 no domínio e tomar m = 2, alternativa B: em y = 10ˣ, log 2 e log 3 viram 2 e 3; a raiz 2 já está fixa e m é a outra, 3.",
    "alerta": "",
    "essencial": {
     "pede": "O m que faz o domínio ser (−∞, log 2) ∪ (log 3, +∞).",
@@ -705,24 +704,20 @@
   ],
   "quadro": [
    {
-    "linha": "10^(2x) − (m + 2)·10ˣ + 2m > 0",
+    "linha": "10^(2x) − (m + 2) × 10ˣ + 2m > 0",
     "nota": "radicando positivo"
    },
    {
-    "linha": "y² − (m + 2)y + 2m > 0",
-    "nota": "y = 10ˣ"
+    "linha": "y² − (m + 2)y + 2m = (y − 2)(y − m) > 0",
+    "nota": "y = 10ˣ; raízes 2 e m"
    },
    {
-    "linha": "(y − 2)(y − m) > 0",
-    "nota": "raízes 2 e m"
+    "linha": "10^(log 2) = 2 | 10^(log 3) = 3",
+    "nota": "domínio dado em y"
    },
    {
     "linha": "y < 2 ou y > 3",
-    "nota": "domínio dado, com 10^(log 2) = 2 e 10^(log 3) = 3"
-   },
-   {
-    "linha": "m = 3",
-    "nota": "a outra raiz é 3"
+    "nota": "domínio dado: a outra raiz m é 3"
    }
   ],
   "visual": null,
@@ -743,7 +738,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P191c7778": {
   "n": "19",
