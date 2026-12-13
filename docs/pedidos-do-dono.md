@@ -132,3 +132,8 @@ Tudo o que o dono envia (texto, imagem, prancha) tem uso e fica registrado com d
 ## 13/12/2026 — Só computador, por enquanto
 - Dono: "A produção do site no celular está travada, eu não quero que seja continuado no celular por enquanto. Só quando eu falar. Por enquanto as sessões trabalham só em cima da interface do computador e esquecem que tem outros dispositivos. O acesso ao site só vai ser pelo PC, então não precisa ficar fazendo ajustes no celular, design no celular; isso vai ser feito depois, tudo de uma vez só, quando o PC estiver pronto, e ele vai ser a referência."
 - Aplicado no `CLAUDE.md` (regra "Só computador, por enquanto", princípios 8 e 9, Plataforma), no `DESIGN.md`, no agente `revisor-design`, no prompt da Coordenação de design e nos prompts dos 5 designers.
+
+## 13/12/2026 — Pasta IDENTIDADE VISUAL
+- Dono: "crie uma pasta IDENTIDADE VISUAL, lá coloque o ícone, cor e logo juntos, um original de cada, todos com a maior resolução possível, e isso serve para todas as tarefas."
+- Drive: pasta APRENDICE › IDENTIDADE VISUAL, com `Aprendice - logo.png` (6000 px, fundo transparente, logo refinado com o giz lima), `Aprendice - ícone.png` (2048 px, ícone escolhido em 07/12, com margem para recorte redondo de perfil) e `Aprendice - cores.pdf`. Cópia no repositório: `docs/identidade-visual/` (com o logo também em SVG).
+- Regra para todas as sessões: logo, ícone e cores oficiais saem sempre dessa pasta. Quando um deles mudar, troca-se o original lá (um de cada, na maior resolução possível), no Drive e em `docs/identidade-visual/`.
