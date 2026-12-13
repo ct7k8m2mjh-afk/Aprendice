@@ -72,7 +72,9 @@ function cria(raiz: HTMLElement, op: { arrastar?: boolean; cena?: string } = {})
   mk('circle', { cx: C, cy: C, r: RAIO, class: 'lv-c-circ' }, g0);
   const tx = (x: number, y: number, t: string, cl = '', pai: Element = svg) => { const e = mk('text', { x, y, class: ('lv-c-t ' + cl).trim() }, pai); e.textContent = t; return e; };
   tx(396, C - 8, 'cos', 'lv-c-cos'); tx(C + 8, 30, 'sen', 'lv-c-sen');
-  const qRot = ['1.º', '2.º', '3.º', '4.º'].map((t, q) => tx(C + 62 * Math.cos(rad(q * 90 + 45)), C - 62 * Math.sin(rad(q * 90 + 45)) + 5, t, 'lv-c-q'));
+  // o nome de cada quadrante fica no canto da figura, fora do ciclo: por dentro, na diagonal, o raio passava por cima
+  // dele quando o ponto parava em 45°, 135°, 225° e 315°
+  const qRot = ['1.º', '2.º', '3.º', '4.º'].map((t, q) => tx(C + 165 * Math.sign(Math.cos(rad(q * 90 + 45))), C - 165 * Math.sign(Math.sin(rad(q * 90 + 45))) + 5, t, 'lv-c-q'));
   const gNot = mk('g', { class: 'lv-c-not' }, svg);
   NOTAVEIS.forEach((a) => { mk('circle', { cx: C + RAIO * Math.cos(rad(a)), cy: C - RAIO * Math.sin(rad(a)), r: 3 }, gNot); tx(C + (RAIO + 20) * Math.cos(rad(a)), C - (RAIO + 20) * Math.sin(rad(a)) + 4, a + '°', 'lv-c-n', gNot); });
   const arco = mk('path', { class: 'lv-c-arco' }, svg), arcoR = mk('path', { class: 'lv-c-arco lv-c-arcoR' }, svg);
@@ -80,11 +82,14 @@ function cria(raiz: HTMLElement, op: { arrastar?: boolean; cena?: string } = {})
   const tri = mk('path', { class: 'lv-c-tri' }, svg);
   const lcos = mk('line', { class: 'lv-c-lcos' }, svg), lsen = mk('line', { class: 'lv-c-lsen' }, svg), raio = mk('line', { class: 'lv-c-raio' }, svg);
   const pj1 = mk('line', { class: 'lv-c-pj' }, svg), pj2 = mk('line', { class: 'lv-c-pj' }, svg);
-  mk('circle', { cx: C + RAIO, cy: C, r: 4, class: 'lv-c-A' }, svg); tx(C + RAIO + 8, C + 18, 'A', 'lv-c-n');
+  mk('circle', { cx: C + RAIO, cy: C, r: 4, class: 'lv-c-A' }, svg); const rotA = tx(C + RAIO + 8, C + 18, 'A', 'lv-c-n');
   const P = mk('circle', { r: 8, class: 'lv-c-P' }, svg), rotP = tx(0, 0, 'P', 'lv-c-rp'), um = tx(0, 0, '1', 'lv-c-um');
   const leg = el('div', 'lv-c-leg'); raiz.appendChild(leg);
 
   let ang = 40, cenaAt = 'livre', raf = 0, tCena: ReturnType<typeof setTimeout> | undefined, f: Flags = {};
+  // fk = quanto as letras da figura foram aumentadas para não ficarem pequenas quando a figura encolhe (420 / largura);
+  // acima de 1,15 (figura ao lado do caderno) os rótulos "A", "1" e "P" se afastam do traço na mesma medida
+  let fk = 1, focado = false;
   const ouv: ((ev: EventoFigura) => void)[] = [];
   const arcD = (a: number, r: number) => {
     const n = Math.min(Math.abs(a), 359.99) * Math.sign(a || 1), x = C + r * Math.cos(rad(n)), y = C - r * Math.sin(rad(n));
@@ -99,9 +104,16 @@ function cria(raiz: HTMLElement, op: { arrastar?: boolean; cena?: string } = {})
     const n = ((ang % 360) + 360) % 360, c = Math.cos(rad(ang)), s = Math.sin(rad(ang)), x = C + RAIO * c, y = C - RAIO * s;
     const q = Math.min(3, Math.floor(n / 90)), noEixo = Math.abs(n / 90 - Math.round(n / 90)) < 0.004;
     raiz.dataset.cena = cenaAt;
-    at(P, { cx: x, cy: y }); at(rotP, { x: x + 12 * (c >= 0 ? 1 : -2.2), y: y - 10 * (s >= 0 ? 1 : -2) });
+    // com o foco do teclado no ponto, o "P" se afasta para o anel de foco não cobrir a letra
+    const kp = (focado ? 1.9 : 1) * (fk > 1.15 ? .55 + .45 * fk : 1);
+    at(P, { cx: x, cy: y }); at(rotP, { x: x + 12 * kp * (c >= 0 ? 1 : -2.2), y: y - 10 * kp * (s >= 0 ? 1 : -2) });
     at(raio, { x1: C, y1: C, x2: x, y2: y });
-    at(um, { x: C + RAIO * c / 2 - 12 * s, y: C - RAIO * s / 2 - 12 * c }); sh(um, f.tri);
+    const pequena = fk > 1.15, du = pequena ? 7 + 8 * fk : 12;
+    um.setAttribute('dominant-baseline', pequena ? 'central' : 'auto');
+    // figura pequena: o "1" fica do lado de fora do triângulo (na grande, a posição aprovada no protótipo)
+    const fora = pequena && s * c < 0 ? -1 : 1;
+    at(um, { x: C + RAIO * c / 2 - fora * du * s, y: C - RAIO * s / 2 - fora * du * c }); sh(um, f.tri);
+    at(rotA, { x: C + RAIO + (pequena ? 3.5 + 4.6 * fk : 8), y: C + (pequena ? 6 + 9.8 * fk : 18) });
     arco.setAttribute('d', arcD(Math.abs(ang) >= 360 ? 359.99 * Math.sign(ang) : ang, f.compr ? RAIO : 34)); sh(arco, f.arco); arco.classList.toggle('lv-c-grosso', !!f.compr);
     arcoR.setAttribute('d', arcD(180 / Math.PI, RAIO)); sh(arcoR, f.rad1);
     [lcos, lsen, pj1, pj2].forEach((e) => sh(e, f.proj));
@@ -147,7 +159,8 @@ function cria(raiz: HTMLElement, op: { arrastar?: boolean; cena?: string } = {})
     cenaAt = FLAGS[nome] ? nome : 'livre'; f = FLAGS[cenaAt];
     const r = ROT[cenaAt]; let i = 0;
     cancelAnimationFrame(raf); clearTimeout(tCena);
-    if (parada) { ang = r[r.length - 1][0]; des(); return; }
+    // parada, ou com "reduzir movimento": a figura vai direto ao fim da cena, sem passar de ponto em ponto
+    if (parada || reduz()) { ang = r[r.length - 1][0]; des(); return; }
     const prox = () => { if (i >= r.length) return; const [a, ms] = r[i++]; anima(a, ms, () => { tCena = setTimeout(prox, i === 1 ? 250 : 900); }); };
     prox();
   }
@@ -163,6 +176,8 @@ function cria(raiz: HTMLElement, op: { arrastar?: boolean; cena?: string } = {})
     svg.addEventListener('pointermove', (e) => { if (pega) arrasta(e); });
     svg.addEventListener('pointerup', () => { pega = false; }); svg.addEventListener('pointercancel', () => { pega = false; });
     P.setAttribute('tabindex', '0'); P.setAttribute('role', 'slider'); P.setAttribute('aria-label', 'Ângulo do ponto P; use as setas para girar de 5 em 5 graus');
+    P.addEventListener('focus', () => { focado = P.matches(':focus-visible'); if (focado) des(); });
+    P.addEventListener('blur', () => { if (focado) { focado = false; des(); } });
     P.addEventListener('keydown', (e) => {
       const d = ({ ArrowLeft: 5, ArrowUp: 5, ArrowRight: -5, ArrowDown: -5 } as Record<string, number>)[e.key];
       const fixo = e.key === 'Home' ? 0 : e.key === 'End' ? 355 : null;
@@ -178,6 +193,7 @@ function cria(raiz: HTMLElement, op: { arrastar?: boolean; cena?: string } = {})
     para: () => { cancelAnimationFrame(raf); clearTimeout(tCena); },
     valor: () => ang,
     foca: () => { try { (P as unknown as HTMLElement).focus({ preventScroll: true }); } catch { /* sem foco */ } },
+    escala: (k) => { const n = k > 0 ? k : 1; if (Math.abs(n - fk) > .005) { fk = n; des(); } },
   };
   cena(op.cena || 'livre', true);
   return api;

@@ -12,7 +12,9 @@ export class Tocador {
   cena(nome: string, parada?: boolean) { clearTimeout(this.t); this.motor.cena(nome, parada); }
   rota(r: RotaFigura | null | undefined) {
     clearTimeout(this.t); this.motor.para();
-    if (!r) return;
+    if (!r || !r.length) return;
+    // com "reduzir movimento", a figura vai direto ao último ponto do passo (cada passo aparece pronto)
+    if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) { this.motor.vai(r[r.length - 1][0], 0); return; }
     let i = 0;
     const prox = () => {
       if (i >= r.length) return;
