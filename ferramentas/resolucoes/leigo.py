@@ -171,8 +171,8 @@ def troca_rotulos(t, troca, rotulo):
     t = _sub_fora_gene(r'\(([A-E])\)', lambda m: '(' + troca(m.group(1)) + ')', t)
     # Química (SR-5, 13/12): "C: 4 + H: 3 × 1" é contagem de átomos; com outro símbolo de elemento como rótulo, a
     # letra antes de ":" é o carbono/boro, não a alternativa
-    if not re.search(r'(?:^|[|;+]\s*)(?![A-E]\s*:)[A-Z][a-z]?\s*:', t):
-        t = re.sub(r'(^|\|\s*|;\s*|\n)([A-E])(?=\s*:)', lambda m: m.group(1) + troca(m.group(2)), t)
+    if not re.search(r'(?:^|[|;+·×,]\s*)(?![A-E]\s*:)[A-Z][a-z]?\s*:', t):
+        t = re.sub(r'(^|\|\s*|;\s*|·\s*|×\s*|,\s*|\n)([A-E])(?=\s*:)', lambda m: m.group(1) + troca(m.group(2)), t)
     t = _sub_fora_gene(r'\b([Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Cc]ompare|[Cc]onfira|[Jj]ulgue|[Ff]ica[m]?|[Ss]obra[m]?|[Rr]esta[m]?|com)\s+(' + _LET + ')',
                        lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
     t = _sub_fora_gene(r'\b([Nn][ao])\s+(' + _LET + r')(?=\s*[,:])', lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
