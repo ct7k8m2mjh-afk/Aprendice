@@ -196,7 +196,7 @@
     "formulas": [
      "a₁ ≠ a₂ → um único ponto comum",
      "a₁ = a₂ e b₁ ≠ b₂ → paralelas, nenhum ponto comum",
-     "perpendiculares: a₁ · a₂ = −1"
+     "perpendiculares: a₁ × a₂ = −1"
     ],
     "simbolos": [
      [
@@ -217,26 +217,20 @@
    "passos": [
     {
      "faz": "Teste a C",
-     "conta": "b₁ = b₂ = b e a₁ ≠ a₂ → (0, b) comum e direções diferentes → um só ponto",
-     "porque": "As duas cortam o eixo y no mesmo ponto; como têm direções diferentes, só se encontram ali.",
+     "conta": "a₁x + b = a₂x + b → (a₁ − a₂)x = 0 → x = 0",
+     "porque": "Em y = ax + b, a é a inclinação (coeficiente angular) e b é onde a reta corta o eixo y. O ponto comum é onde as retas têm o mesmo y: com b₁ = b₂ = b, iguale as duas. Como a₁ − a₂ não é zero, só x = 0 serve: um único ponto comum, (0, b). A C é verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Derrube a A e a B",
-     "conta": "A: a₁ = a₂, b₁ ≠ b₂ → paralelas, 0 ponto | B: 2a₂x + 2b₂ = a₂x + b₂ → x = −b₂/a₂, um ponto só",
-     "porque": "Em A as retas nunca se encontram; em B os coeficientes angulares são diferentes, logo um único ponto.",
+     "conta": "A: a₁x + b₁ = a₁x + b₂ → b₁ = b₂ | B: 2a₂x + 2b₂ = a₂x + b₂ → a₂x = −b₂ → x = −b₂/a₂",
+     "porque": "Iguale as retas de novo. Em A (a₁ = a₂ e b₁ ≠ b₂) o x some e sobra b₁ = b₂, que é falso: retas paralelas, nenhum ponto comum. Em B (a₁ = 2a₂ e b₁ = 2b₂) sai um único x: um ponto só, não mais de um.",
      "tipo": "eliminar"
     },
     {
      "faz": "Derrube a D e a E",
-     "conta": "D: a₁ = a₂ = 1 → produto 1, retas paralelas | E: a₁ = 1, a₂ = −2 → produto −2 ≠ −1",
-     "porque": "Perpendicular exige produto −1; os contraexemplos satisfazem a hipótese e não são perpendiculares.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "só a C vale → alternativa C",
-     "porque": "É a única afirmação correta.",
+     "conta": "D: 1 × 1 = 1 | E: 1 + (−2) = −1 | 1 × (−2) = −2",
+     "porque": "Retas perpendiculares têm inclinações com produto −1 (uma é o inverso da outra com o sinal trocado). Em D, a₁ = a₂ = 1 cumpre a hipótese (produto 1), mas as retas são paralelas. Em E, a₁ = 1 e a₂ = −2 cumprem a hipótese (soma −1), mas o produto é −2. Só a C é sempre verdadeira: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -253,7 +247,7 @@
    "essencial": {
     "pede": "Qual afirmação sobre a posição de r₁ e r₂ é correta.",
     "chave": "Coeficientes angulares diferentes: um único ponto comum.",
-    "cuidado": "Para perpendicular, cobre o produto a₁ · a₂ = −1."
+    "cuidado": "Para perpendicular, cobre o produto a₁ × a₂ = −1."
    }
   },
   "caminhos": [
@@ -264,19 +258,15 @@
   ],
   "quadro": [
    {
-    "linha": "b₁ = b₂, a₁ ≠ a₂ → (0, b) comum",
-    "nota": "C: um ponto só"
+    "linha": "a₁x + b = a₂x + b → (a₁ − a₂)x = 0 → x = 0",
+    "nota": "C: um ponto só, (0, b)"
    },
    {
-    "linha": "a₁ = a₂, b₁ ≠ b₂ → paralelas",
-    "nota": "A falsa"
+    "linha": "A: a₁x + b₁ = a₁x + b₂ → b₁ = b₂ | B: 2a₂x + 2b₂ = a₂x + b₂ → a₂x = −b₂ → x = −b₂/a₂",
+    "nota": "A e B falsas"
    },
    {
-    "linha": "2a₂x + 2b₂ = a₂x + b₂ → x = −b₂/a₂",
-    "nota": "B: um ponto só"
-   },
-   {
-    "linha": "1 · 1 = 1; 1 · (−2) = −2",
+    "linha": "D: 1 × 1 = 1 | E: 1 + (−2) = −1 | 1 × (−2) = −2",
     "nota": "D e E: não perpendiculares"
    }
   ],
@@ -295,7 +285,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P44f0ffd7": {
   "n": "16",
