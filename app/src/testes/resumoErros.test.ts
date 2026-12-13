@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import { resumoErros } from '../logica/resumoErros';
+import { DIA, emNDias, iniDia } from '../logica/revisao';
+import type { MateriaRevisao } from '../dados/conteudo';
+import type { EstadoMateria } from '../estado/tipos';
+
+const AGORA = new Date(2026, 11, 13, 10, 0, 0).getTime();
+const q = (id: string, sub: string) => ({ id, sub, dif: 3, degrau: 1 }) as MateriaRevisao['banco'][number];
+const banco = [q('a', 'S1'), q('b', 'S1'), q('c', 'S2'), q('d', 'S2'), q('e', 'S3'), q('f', 'S3')];
+const mc = { id: 'por', banco, porSub: new Map(), retiradas: [] } as unknown as MateriaRevisao;
+const t = (diasAtras: number, ok: boolean) => ({ letra: 'A' as const, ok, ts: AGORA - diasAtras * DIA, seg: 30 });
+const estado = (qs: EstadoMateria['q']): EstadoMateria => ({ q: qs, ult: null, sims: [], flash: {}, flg: {}, sessoes: [] });
+
+describe('resumo dos erros da matéria (botão Revise seus erros)', () => {
+  it('sem erro nenhum, tudo zerado', () => {
+    const r = resumoErros(mc, estado({ a: { tent: [t(2, true)] } }), AGORA);
+    expect(r).toMatchObject({ emRevisao: 0, hoje: 0, proxima: null, conteudos: [], superadas: 0 });
+    expect(r.dias).toHaveLength(7);
+    expect(r.dias[0].d).toBe(iniDia(AGORA));
+  });
+  it('erro de ontem volta hoje; erro de hoje volta amanhã', () => {
+    const r = resumoErros(mc, estado({ a: { tent: [t(1, false)] }, c: { tent: [t(0, false)] } }), AGORA);
+    expect(r.emRevisao).toBe(2);
+    expect(r.hoje).toBe(1);
+    expect(r.dias.map((x) => x.n)).toEqual([1, 1, 0, 0, 0, 0, 0]);
+    expect(r.proxima).toBe(iniDia(AGORA));
+  });
+  it('nada para hoje: diz quando é a próxima volta', () => {
+    const r = resumoErros(mc, estado({ a: { tent: [t(0, false)] } }), AGORA);
+    expect(r.hoje).toBe(0);
+    expect(r.proxima).toBe(emNDias(AGORA, 1));
+  });
+  it('erro seguido de acerto na data volta mais à frente e continua na revisão', () => {
+    // errou há 2 dias, acertou ontem (na data): volta 3 dias depois do acerto, ou seja, daqui a 2 dias
+    const r = resumoErros(mc, estado({ a: { tent: [t(2, false), t(1, true)] } }), AGORA);
+    expect(r.emRevisao).toBe(1);
+    expect(r.dias.map((x) => x.n)).toEqual([0, 0, 1, 0, 0, 0, 0]);
+  });
+  it('conteúdos do que tem mais questões na revisão para o que tem menos', () => {
+    const r = resumoErros(mc, estado({ a: { tent: [t(1, false)] }, c: { tent: [t(1, false)] }, d: { tent: [t(1, false)] } }), AGORA);
+    expect(r.conteudos).toEqual([{ sub: 'S2', n: 2 }, { sub: 'S1', n: 1 }]);
+  });
+  it('questão que saiu da revisão com 3 acertos na data conta como superada', () => {
+    const r = resumoErros(mc, estado({ a: { tent: [t(40, false), t(39, true), t(36, true), t(29, true)] } }), AGORA);
+    expect(r.emRevisao).toBe(0);
+    expect(r.superadas).toBe(1);
+  });
+});
