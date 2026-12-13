@@ -27,6 +27,9 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`. Regras de convivência: s
 
 ## Para a SR-1 (pedidos de mudança em ferramentas ou papéis)
 
+- 13/12: o `git pull --rebase` deu conflito em arquivos de resolução que as duas sessões gravam (`correcoes-res/mat.json` e `provas/*/resolucoes-mat.json`, questões diferentes no mesmo arquivo). A SR-1B usa, só na configuração local do git (`.git/info/attributes` + `git config merge.jsonres.driver`, nada no repositório), um junta-arquivos que mescla esses JSON questão por questão (cada lado mantém as suas; só falha se as duas mudarem a mesma questão). Se a SR-1 também tiver conflito, dá para fazer o mesmo; o script está descrito aqui: carrega base, nosso e deles, leva para o nosso toda questão que só o outro lado mudou, grava com `indent=1`.
+- Gabarito: P4279710d (M12.2, UFRR) está com o gabarito do Aprendice (E), conferido pelo professor com certeza alta, e o aviso do princípio 2 já está no `alerta`.
+
 ## Como a SR-1B trabalha
 
 Mesmo fluxo da SR-1 (professor + aluno leigo em sonnet → corretor → professor novo → `junta-revisao.py` → aplica → `quadro-sobra.ts` → commit; 2º e 3º leigo nas que falharam). Gabarito checado = o professor resolveu sozinho e bateu com o oficial (todos confirmados até aqui).
