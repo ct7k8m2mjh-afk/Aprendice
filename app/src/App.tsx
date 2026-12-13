@@ -20,7 +20,7 @@ import { NumeroDaProva } from './logica/numeroProva';
 import { Revisao } from './telas/Revisao';
 import { RevisaoSlides } from './telas/RevisaoSlides';
 import { EssencialMateria, RevisaoEssencial } from './telas/RevisaoEssencial';
-import { RevisaoGeralTela } from './telas/RevisaoGeral';
+import { RevisaoGeralRota } from './telas/RevisaoLivro';
 import { SessaoHojeTela } from './telas/Hoje';
 import { Provas, ProvaDetalhe } from './telas/Provas';
 import { Config } from './telas/Config';
@@ -70,8 +70,9 @@ function Rotas() {
         <Route path="/m/:m/revisao/:sub" element={<RevisaoSlides />} />
         <Route path="/m/:m/essencial" element={<EssencialMateria />} />
         <Route path="/m/:m/essencial/:tema" element={<RevisaoEssencial />} />
-        <Route path="/m/:m/geral" element={<RevisaoGeralTela />} />
-        <Route path="/m/:m/geral/:parte" element={<RevisaoGeralTela />} />
+        {/* Matemática abre no livro de revisão (dono, 13/12/2026); as outras matérias continuam na tela de tópicos */}
+        <Route path="/m/:m/geral" element={<RevisaoGeralRota />} />
+        <Route path="/m/:m/geral/:parte" element={<RevisaoGeralRota />} />
         <Route path="/m/:m/flashcards" element={<NovaPorVisita><Flashcards /></NovaPorVisita>} />
         <Route path="/m/:m/flashcards/sessao" element={<NovaPorVisita><Flashcards sessao /></NovaPorVisita>} />
         <Route path="/simulados" element={<Simulados />} />

@@ -10,11 +10,20 @@ Comentário dele sobre o mapa: os textos estavam parecidos demais e não deixava
 - Fecho de cada parada: "Guarde", "Cuidado", "Entendi" ou "Ainda não" (pintam o mapa).
 - "Errei uma questão" acende o caminho até a parada da dúvida. Fim: "Confira se entendeu" e "Folha de véspera".
 
-## Protótipo (referência; ainda não está no site)
+## No site (13/12/2026)
+Levada ao site em Matemática: `/m/mat/geral` abre o livro (as outras matérias continuam na tela de tópicos). O capítulo "Ciclo trigonométrico e arcos" (M10.4) está completo; os outros 112 tópicos abrem no mesmo livro com o resumo da revisão geral. Só computador (1280 e 1440). Ainda não publicado no link público.
+- Código: `app/src/telas/RevisaoLivro.tsx`, `app/src/ui/revisao-livro/`, `app/src/estilo/livro.css`, regras em `app/src/logica/revisaoLivro.ts`; testes em `app/src/testes/revisaoLivro.test.ts`.
+- Conteúdo em dados: `docs/revisao/mat/licoes/M10.4.json`, formato em `docs/revisao/FORMATO-LICAO.md`.
+- Extras aprovados pelo dono em 13/12/2026 e já no site: marca-texto do aluno (vai para a Folha de véspera) e o palpite escrito na pergunta (volta no fecho). Não entram: "Só 5 minutos" (Não) e o mapa da matéria inteira (aprovado, com desenho novo a propor).
+
+- Decisão aberta para o dono: tela inteira sem o menu do site (como o protótipo; é o padrão) ou o livro dentro da casca, com o menu à vista. A segunda está pronta para comparar, só pelo endereço: `/m/mat/geral?menu=1`.
+
+## Protótipo (referência visual)
 `prototipo/v2-unificada/index.html` (abre por file://) com o kit em `prototipo/kit/`:
 `conteudo.js` (lição M10.4, Ciclo trigonométrico e arcos, conferida pela lente de fatos em 12/12), `ciclo.js` (figura animada), `indice.js` (índice real de `docs/revisao/mat/geral.json`), `base.css`.
 
 ## Pendências
 - Lacunas de conteúdo do capítulo apontadas pela lente de fatos: redução e côngruos em radianos com exemplo; caminho de volta (valor → ângulos); simetrias (arco negativo, suplementares, complementares); tangente no ciclo; secante, cossecante e cotangente; uso de −1 ≤ sen x ≤ 1; arcos em radianos sem π; aplicações de comprimento de arco.
-- Perguntas abertas na página de aprovação: ideias extras (`rev-extra-1` a `rev-extra-4`) e o fundo padrão (`fundo-padrao`).
-- Só computador foi desenhado; celular fica para depois (conferido por dentro, não vai ao dono).
+- Pergunta aberta na página de aprovação: o fundo padrão (`fundo-padrao`).
+- Só computador foi desenhado e feito; celular e tablet ficam para quando o dono retomar (regra "Só computador, por enquanto").
+- Lições dos outros 112 tópicos de Matemática: a escrever, cada uma passando pelas lentes (princípio 3).
