@@ -13,6 +13,7 @@ import './estilo/perfil.css'; // Meu perfil: painel do nome, no topo (dono, 12/1
 import './estilo/tipografia.css'; // guia tipográfico: carregado por último
 import './estilo/correcao.css'; // correção em 4 blocos + resolução animada (comando 20)
 import './estilo/grade-texto.css'; // texto na grade do caderno (dono, 27/11/2026)
+import './estilo/fundo.css'; // fundo de todas as abas: papel, aguada e o "A" grande no canto (dono, 13/12/2026)
 import { App } from './App';
 import { preparaConteudo } from './dados/conteudo';
 import { iniciaConta } from './estado/sessao';
