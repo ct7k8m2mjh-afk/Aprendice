@@ -235,26 +235,32 @@
    "passos": [
     {
      "faz": "Teste I",
-     "conta": "(x − 3)² + (y − 2)² = 9 + 4 − 9 = 4 → R = 2, não 3 → falsa",
-     "porque": "O centro (3, 2) está certo, o raio não.",
+     "conta": "x² − 6x + y² − 4y = −9 → (x − 3)² + (y − 2)² = −9 + 9 + 4 → (x − 3)² + (y − 2)² = 4 → R = 2",
+     "porque": "Completar quadrados: x² − 6x = (x − 3)² − 9 e y² − 4y = (y − 2)² − 4; o 9 e o 4 passam somando. Na forma (x − a)² + (y − b)² = R², o centro é (3, 2) e R² = 4: o raio é 2, não 3. I é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste II",
-     "conta": "d = |9 + 8 − 27|/5 = 2 = R | P = (3, 2) + 2 × (3, 4)/5 = (21/5, 18/5) | r no eixo x: (9, 0) | PE = √(4,8² + 3,6²) = 6 → verdadeira",
-     "porque": "Tangente; o ponto de contato fica na direção normal (3, 4).",
+     "faz": "Teste II: r é tangente?",
+     "conta": "d = |3 × 3 + 4 × 2 − 27|/√(3² + 4²) → d = 10/5 = 2",
+     "porque": "Distância do ponto (x₀, y₀) à reta ax + by + c = 0: |ax₀ + by₀ + c|/√(a² + b²), o comprimento da perpendicular. Do centro (3, 2) até r dá 2 = R: r toca α num ponto só, P.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache P e E",
+     "conta": "P = (3 + 2 × 3/5, 2 + 2 × 4/5) → P = (21/5, 18/5) | 3x + 4 × 0 = 27 → x = 9",
+     "porque": "O raio até P é perpendicular a r, e a direção perpendicular a r é (3, 4), os números de x e y na equação. (3, 4) mede √(3² + 4²) = 5, então andar 1 nessa direção é andar (3/5, 4/5); andando 2 (o raio) a partir do centro, chega-se a P, que está em r: 3 × 21/5 + 4 × 18/5 = 27. E é onde r corta o eixo x (y = 0): E = (9, 0).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule PE",
+     "conta": "PE = √((9 − 21/5)² + (0 − 18/5)²) → PE = √((24/5)² + (18/5)²) → PE = √36 = 6",
+     "porque": "Distância entre dois pontos, por Pitágoras. Dá 6: II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste III e IV",
-     "conta": "III: diagonal 4 → área 4²/2 = 8 ≠ 16 → falsa | IV: 16 + 1 − 24 − 4 + 9 = −2 < 0 → interno → verdadeira",
-     "porque": "Valor negativo da expressão: ponto dentro.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao gabarito",
-     "conta": "II e IV → alternativa D",
-     "porque": "Só essas são corretas.",
+     "conta": "área = 4²/2 = 8 | 4² + 1² − 6 × 4 − 4 × 1 + 9 = −2",
+     "porque": "III: a diagonal do quadrado inscrito é o diâmetro, 4, e a área do quadrado é diagonal²/2 (dois triângulos de base 4 e altura 2); 8 ≠ 16, III falsa. IV: pondo Q(4, 1) no lado esquerdo da equação, sai (distância ao centro)² − R²; negativo quer dizer ponto dentro, IV verdadeira. Só II e IV: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -265,7 +271,7 @@
     "B": "Inclui I e III, falsas: o raio é 2 (não 3) e a área do quadrado é 8.",
     "C": "Inclui I, falsa: completando quadrados, R² = 4, raio 2."
    },
-   "armadilha": "Ler o raio como 3 olhando o termo +9: o raio sai de 9 + 4 − 9 = 4, raio 2.",
+   "armadilha": "Achar o raio 3 olhando o termo +9, como afirma I: completando quadrados, R² = 9 + 4 − 9 = 4 e o raio é 2. Quem aceita a I cai na alternativa C (I e IV) ou na alternativa B (I e III).",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações são corretas.",
@@ -281,20 +287,24 @@
   ],
   "quadro": [
    {
-    "linha": "R² = 4 → R = 2",
+    "linha": "x² − 6x + y² − 4y = −9 → (x − 3)² + (y − 2)² = −9 + 9 + 4 → (x − 3)² + (y − 2)² = 4 → R = 2",
     "nota": "I falsa"
    },
    {
-    "linha": "PE = √(23,04 + 12,96) = 6",
+    "linha": "d = |3 × 3 + 4 × 2 − 27|/√(3² + 4²) → d = 10/5 = 2",
+    "nota": "r tangente"
+   },
+   {
+    "linha": "P = (3 + 2 × 3/5, 2 + 2 × 4/5) → P = (21/5, 18/5) | 3x + 4 × 0 = 27 → x = 9",
+    "nota": "P e E"
+   },
+   {
+    "linha": "PE = √((9 − 21/5)² + (0 − 18/5)²) → PE = √((24/5)² + (18/5)²) → PE = √36 = 6",
     "nota": "II verdadeira"
    },
    {
-    "linha": "4²/2 = 8",
-    "nota": "III falsa"
-   },
-   {
-    "linha": "−2 < 0",
-    "nota": "IV verdadeira"
+    "linha": "área = 4²/2 = 8 | 4² + 1² − 6 × 4 − 4 × 1 + 9 = −2",
+    "nota": "III falsa | IV verdadeira"
    }
   ],
   "visual": null,
@@ -307,7 +317,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5e621c84": {
   "n": "23",

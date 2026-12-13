@@ -321,8 +321,8 @@
    "antes": {
     "texto": "O raio é perpendicular à tangente no ponto de contato, então C, A e P formam um triângulo retângulo em A. A corda AB é perpendicular a CP e é dividida ao meio por ele; metade de AB é a altura desse triângulo relativa à hipotenusa CP.",
     "formulas": [
-     "PA² = PC² − r²",
-     "AB/2 = (PA · r)/PC"
+     "PA² = PC² − R²",
+     "AB/2 = (PA × R)/PC"
     ],
     "simbolos": [
      [
@@ -340,76 +340,66 @@
     {
      "faz": "Ache centro e raio",
      "conta": "x² + 20x + y² − 4y = 121 → (x + 10)² + (y − 2)² = 121 + 100 + 4 → (x + 10)² + (y − 2)² = 225",
-     "porque": "Somam-se 100 e 4 dos dois lados: centro (−10, 2), raio 15.",
+     "porque": "Completar quadrados: x² + 20x = (x + 10)² − 100 e y² − 4y = (y − 2)² − 4, por isso somam-se 100 e 4 dos dois lados. Na forma (x − a)² + (y − b)² = R²: centro C(−10, 2), raio 15.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule PC",
      "conta": "PC² = (10 + 10)² + (17 − 2)² → PC² = 400 + 225 = 625 → PC = 25",
-     "porque": "Distância de P(10, 17) ao centro (−10, 2).",
+     "porque": "Distância de P(10, 17) ao centro C(−10, 2), por Pitágoras com as diferenças dos x e dos y.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a tangente PA",
      "conta": "PA² = 25² − 15² → PA² = 625 − 225 = 400 → PA = 20",
-     "porque": "Pitágoras no triângulo retângulo em A.",
+     "porque": "O raio CA é perpendicular à tangente PA no ponto de contato, então o triângulo CAP é retângulo em A, com hipotenusa PC.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule metade da corda",
-     "conta": "AB/2 = (20 · 15)/25 → AB/2 = 12 → AB = 24",
-     "porque": "Altura relativa à hipotenusa: produto dos catetos dividido pela hipotenusa.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "AB = 24 → alternativa C",
-     "porque": "É a distância entre os pontos de tangência.",
+     "faz": "Calcule a corda AB",
+     "conta": "AB/2 = (20 × 15)/25 → AB/2 = 12 → AB = 24",
+     "porque": "Pela simetria, a corda AB é perpendicular a CP e CP a corta ao meio: AB/2 é a altura do triângulo CAP sobre a hipotenusa CP. A área de dois jeitos, (20 × 15)/2 = (25 × altura)/2, dá altura = produto dos catetos dividido pela hipotenusa. AB = 24: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 24",
-   "checagem": "Área do triângulo CAP de dois jeitos: (15 · 20)/2 = 150 e (25 · 12)/2 = 150. Fecha.",
+   "checagem": "Área do triângulo CAP de dois jeitos: (15 × 20)/2 = 150 e (25 × 12)/2 = 150. Fecha.",
    "erradas": {
-    "A": "A sai de parar na metade da corda, AB/2 = 12, sem dobrar.",
-    "B": "B sai de responder o raio, 15, em vez da corda.",
-    "D": "D sai de responder o diâmetro, 2 · 15 = 30.",
-    "E": "E sai de somar as duas tangentes, PA + PB = 20 + 20 = 40."
+    "A": "12 sai de parar na metade da corda, AB/2 = 12, sem dobrar.",
+    "B": "15 sai de responder o raio em vez da corda.",
+    "D": "30 sai de responder o diâmetro, 2 × 15 = 30.",
+    "E": "40 sai de somar as duas tangentes, PA + PB = 20 + 20 = 40."
    },
-   "armadilha": "Achar 12 (a altura do triângulo) e esquecer que ela é só metade da corda AB.",
+   "armadilha": "Achar 12 (a altura do triângulo, alternativa A) e esquecer que ela é só metade da corda AB.",
    "alerta": "",
    "essencial": {
     "pede": "A distância entre os pontos de tangência A e B.",
-    "chave": "C(−10, 2), r = 15, PC = 25, PA = 20, AB/2 = 20 · 15/25 = 12.",
+    "chave": "C(−10, 2), R = 15, PC = 25, PA = 20, AB/2 = (20 × 15)/25 = 12.",
     "cuidado": "Dobre a altura: AB = 24."
    }
   },
   "caminhos": [
    {
     "nome": "semelhança",
-    "ideia": "No triângulo CAP, sen do ângulo em P = 15/25; metade da corda = PA · 15/25 = 20 · 3/5 = 12, logo AB = 24."
+    "ideia": "No triângulo CAP, sen do ângulo em P = 15/25; metade da corda = PA × 15/25 = 20 × 3/5 = 12, logo AB = 24."
    }
   ],
   "quadro": [
    {
-    "linha": "(x + 10)² + (y − 2)² = 225",
+    "linha": "x² + 20x + y² − 4y = 121 → (x + 10)² + (y − 2)² = 121 + 100 + 4 → (x + 10)² + (y − 2)² = 225",
     "nota": "+100 e +4: r = 15"
    },
    {
-    "linha": "PC² = 20² + 15² = 625 → PC = 25",
+    "linha": "PC² = (10 + 10)² + (17 − 2)² → PC² = 400 + 225 = 625 → PC = 25",
     "nota": "P(10, 17) ao centro (−10, 2)"
    },
    {
-    "linha": "PA² = 625 − 225 = 400 → PA = 20",
+    "linha": "PA² = 25² − 15² → PA² = 625 − 225 = 400 → PA = 20",
     "nota": "Pitágoras, ângulo reto em A"
    },
    {
-    "linha": "AB/2 = (20 · 15)/25 = 12",
-    "nota": "altura sobre a hipotenusa"
-   },
-   {
-    "linha": "AB = 2 · 12 = 24",
-    "nota": "a corda é o dobro"
+    "linha": "AB/2 = (20 × 15)/25 → AB/2 = 12 → AB = 24",
+    "nota": "altura sobre a hipotenusa; a corda é o dobro"
    }
   ],
   "visual": null,
@@ -422,7 +412,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb4f46cc4": {
   "n": "34",

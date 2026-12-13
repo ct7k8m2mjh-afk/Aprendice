@@ -879,10 +879,10 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "A circunferência passa pela origem, então o raio é a distância do centro (1, 2) até (0, 0). Cruzando com y = x, acha-se P. O ponto diametralmente oposto é o outro extremo do diâmetro que sai de P: o centro é o ponto médio entre P e Q.",
+    "texto": "A circunferência passa pela origem, então o raio R é a distância do centro (1, 2) até (0, 0). Cruzando com y = x, acha-se P. O ponto diametralmente oposto é o outro extremo do diâmetro que sai de P: o centro é o ponto médio entre P e Q.",
     "formulas": [
-     "(x − a)² + (y − b)² = r²",
-     "centro = ponto médio de P e Q → Q = 2 · centro − P"
+     "(x − a)² + (y − b)² = R²",
+     "centro = ponto médio de P e Q → Q = 2 × centro − P"
     ],
     "simbolos": [
      [
@@ -911,26 +911,20 @@
    "passos": [
     {
      "faz": "Escreva a equação de C",
-     "conta": "r² = 1² + 2² = 5 → (x − 1)² + (y − 2)² = 5",
-     "porque": "O raio vai do centro (1, 2) até a origem, que está em C.",
+     "conta": "R² = 1² + 2² = 5 → (x − 1)² + (y − 2)² = 5",
+     "porque": "Os pontos de uma circunferência de centro (a, b) e raio R obedecem a (x − a)² + (y − b)² = R² (Pitágoras com os catetos x − a e y − b). C passa pela origem, então R é a distância de (0, 0) ao centro (1, 2).",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache P substituindo y = x",
-     "conta": "(x − 1)² + (x − 2)² = 5 → 2x² − 6x = 0 → x = 0 ou x = 3",
-     "porque": "x = 0 é a origem; a outra interseção é x = 3, logo P = (3, 3).",
+     "faz": "Ache P, onde a reta y = x corta C",
+     "conta": "(x − 1)² + (x − 2)² = 5 → 2x² − 6x + 5 = 5 → 2x(x − 3) = 0 → x = 0 ou x = 3",
+     "porque": "Os pontos comuns à reta e a C (interseção) têm y = x. Um produto é zero quando um fator é zero. x = 0 é a origem; a outra interseção é x = 3, logo P = (3, 3).",
      "tipo": "calcular"
     },
     {
      "faz": "Use o centro como ponto médio",
-     "conta": "Q = (2 · 1 − 3, 2 · 2 − 3) → Q = (−1, 1)",
-     "porque": "O centro fica no meio do diâmetro PQ: cada coordenada do centro é a média das de P e Q.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "Q = (−1, 1) → alternativa C",
-     "porque": "É o ponto pedido.",
+     "conta": "Q = (2 × 1 − 3, 2 × 2 − 3) → Q = (−1, 1)",
+     "porque": "Diametralmente oposto a P é a outra ponta do diâmetro que sai de P, e o centro fica no meio dele: 1 = (3 + x)/2 dá x = 2 × 1 − 3, e o mesmo com y. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -939,14 +933,14 @@
    "erradas": {
     "A": "(−3, −3) sai de refletir P em torno da origem, e não do centro; nem está em C: (−4)² + (−5)² = 41, não 5.",
     "B": "(2; 2,5) sai de tomar o ponto médio entre P(3, 3) e o centro (1, 2); esse ponto fica dentro do círculo: 1² + 0,5² = 1,25, não 5.",
-    "D": "(−2, 2) não confere: (−3)² + 0² = 9, não 5; o ponto nem está na circunferência.",
+    "D": "(−2, 2) não confere: o engano que chega mais perto é fazer só centro − P no x (1 − 3 = −2) e copiar o y do centro (2), em vez de Q = 2 × centro − P; e o teste derruba: (−2 − 1)² + (2 − 2)² = 9, não 5, o ponto nem está em C.",
     "E": "(−1, −2) não confere: é o simétrico do centro em relação à origem e não está em C: (−2)² + (−4)² = 20, não 5."
    },
-   "armadilha": "Diametralmente oposto é a reflexão de P no CENTRO (1, 2), não na origem.",
+   "armadilha": "Diametralmente oposto é a reflexão de P no centro (1, 2), não na origem: refletir P(3, 3) na origem dá (−3, −3), a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "O ponto de C na outra ponta do diâmetro que sai de P.",
-    "chave": "Raio² = 5, P = (3, 3) e Q = 2 · centro − P = (−1, 1).",
+    "chave": "R² = 5, P = (3, 3) e Q = 2 × centro − P = (−1, 1).",
     "cuidado": "Reflita no centro da circunferência e descarte x = 0, que é a origem."
    }
   },
@@ -958,19 +952,15 @@
   ],
   "quadro": [
    {
-    "linha": "r² = 1² + 2² = 5",
+    "linha": "R² = 1² + 2² = 5 → (x − 1)² + (y − 2)² = 5",
     "nota": "raio pela origem"
    },
    {
-    "linha": "(x − 1)² + (x − 2)² = 5",
-    "nota": "substitui y = x"
-   },
-   {
-    "linha": "2x² − 6x = 0 → x = 3",
+    "linha": "(x − 1)² + (x − 2)² = 5 → 2x² − 6x + 5 = 5 → 2x(x − 3) = 0 → x = 0 ou x = 3",
     "nota": "P = (3, 3)"
    },
    {
-    "linha": "Q = (2 − 3, 4 − 3) = (−1, 1)",
+    "linha": "Q = (2 × 1 − 3, 2 × 2 − 3) → Q = (−1, 1)",
     "nota": "centro é ponto médio"
    }
   ],
@@ -989,7 +979,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5431e62f": {
   "n": "28",
