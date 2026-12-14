@@ -228,36 +228,36 @@
     {
      "faz": "Escolha o diretor",
      "conta": "C(5, 1) → 5",
-     "porque": "Há 5 diretores e a comissão leva 1.",
+     "porque": "C(n, k) (combinação) é o número de grupos de k escolhidos entre n, sem ordem. Há 5 diretores e a comissão leva 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha os 2 gerentes",
-     "conta": "C(8, 2) → (8 · 7)/(2 · 1) → 56/2 → 28",
-     "porque": "A dupla de gerentes é a mesma em qualquer ordem, por isso se divide por 2!.",
+     "conta": "C(8, 2) → (8 × 7)/(2 × 1) → 56/2 → 28",
+     "porque": "8 × 7 conta cada dupla de gerentes nas suas 2 ordens; por isso divide por 2! = 2 × 1 (o ! é o fatorial: o produto do número até 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha os 4 técnicos",
-     "conta": "C(12, 4) → (12 · 11 · 10 · 9)/(4 · 3 · 2 · 1) → 11880/24 → 495",
-     "porque": "Mesmo raciocínio: os 4 técnicos formam um grupo sem ordem, então se divide por 4!.",
+     "conta": "C(12, 4) → (12 × 11 × 10 × 9)/(4 × 3 × 2 × 1) → 11880/24 → 495",
+     "porque": "Mesmo raciocínio: 12 × 11 × 10 × 9 conta cada grupo de 4 técnicos nas suas 4! = 4 × 3 × 2 × 1 = 24 ordens, então divide por 24.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique e marque",
-     "conta": "5 · 28 · 495 → 140 · 495 → 69300 → alternativa B",
-     "porque": "As três escolhas acontecem juntas na mesma comissão, então se multiplicam.",
+     "conta": "5 × 28 × 495 → 140 × 495 → 69300",
+     "porque": "As três escolhas acontecem juntas na mesma comissão, então se multiplicam. São 69300 comissões, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 69300 comissões",
    "checagem": "Pela ordem de grandeza: C(12, 4) ≈ 500 e 5 · 28 = 140, logo o total fica perto de 140 · 500 = 70000; só 69300 está nessa faixa.",
    "erradas": {
-    "A": "12860 não confere: sem o fator 5 do diretor sairia 28 · 495 = 13860, e com ele 69300; 12860 não é múltiplo de 495.",
-    "C": "665280 sai de contar a ordem e esquecer o diretor: (8 · 7) · (12 · 11 · 10 · 9) = 56 · 11880 = 665280.",
-    "D": "3326400 sai de contar a ordem dentro da comissão: 5 · (8 · 7) · (12 · 11 · 10 · 9) = 5 · 56 · 11880 = 3326400, sem dividir por 2! e 4!."
+    "A": "12860 não confere: o engano mais perto é esquecer o diretor, 28 × 495 = 13860, que ainda é diferente de 12860; com o diretor, 5 × 13860 = 69300.",
+    "C": "665280 sai de contar a ordem e esquecer o diretor: (8 × 7) × (12 × 11 × 10 × 9) = 56 × 11880 = 665280.",
+    "D": "3326400 sai de contar a ordem dentro da comissão: 5 × (8 × 7) × (12 × 11 × 10 × 9) = 5 × 56 × 11880 = 3326400, sem dividir por 2! e 4!."
    },
-   "armadilha": "Comissão não tem ordem: sem dividir por 2! e por 4!, o resultado fica 48 vezes maior.",
+   "armadilha": "Comissão não tem ordem: sem dividir por 2! e por 4!, o resultado fica 48 vezes maior, 3326400, a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas comissões com 1 diretor, 2 gerentes e 4 técnicos podem ser formadas.",
@@ -273,19 +273,19 @@
   ],
   "quadro": [
    {
-    "linha": "C(5, 1) = 5",
+    "linha": "C(5, 1) → 5",
     "nota": "1 diretor entre 5"
    },
    {
-    "linha": "C(8, 2) = 56/2 = 28",
+    "linha": "C(8, 2) → (8 × 7)/(2 × 1) → 56/2 → 28",
     "nota": "2 gerentes entre 8"
    },
    {
-    "linha": "C(12, 4) = 11880/24 = 495",
+    "linha": "C(12, 4) → (12 × 11 × 10 × 9)/(4 × 3 × 2 × 1) → 11880/24 → 495",
     "nota": "4 técnicos entre 12"
    },
    {
-    "linha": "5 · 28 · 495 = 69300",
+    "linha": "5 × 28 × 495 → 140 × 495 → 69300",
     "nota": "as escolhas se multiplicam"
    }
   ],
@@ -299,7 +299,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P41c1c6fd": {
   "n": "33",

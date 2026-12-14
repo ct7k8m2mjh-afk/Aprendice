@@ -718,13 +718,13 @@
     {
      "faz": "Separe os dois grupos da tabela",
      "conta": "indígenas: 6 | não indígenas: 12 + 5 + 7 = 24",
-     "porque": "Exatamente dois indígenas obriga os outros dois a sair de quem não é indígena; a soma dos três grupos restantes dá 24 (e 6 + 24 = 30 confere com o total).",
+     "porque": "Pela tabela: 12 pardos, 6 indígenas, 5 negros e 7 brancos. Exatamente dois indígenas obriga os outros dois a sair de quem não é indígena (e 6 + 24 = 30 confere com o total).",
      "tipo": "localizar"
     },
     {
      "faz": "Escolha os 2 indígenas",
      "conta": "C(6, 2) = (6 × 5)/2 → 30/2 → 15",
-     "porque": "Dois entre seis, sem ordem: o produto 6 × 5 conta cada par duas vezes, por isso se divide por 2.",
+     "porque": "C(6, 2) (combinação) é o número de pares escolhidos entre 6, sem ordem: o produto 6 × 5 conta cada par duas vezes, por isso se divide por 2.",
      "tipo": "calcular"
     },
     {
@@ -736,25 +736,19 @@
     {
      "faz": "Multiplique as duas escolhas",
      "conta": "15 × 23 × 12 = 4140",
-     "porque": "Cada par de indígenas pode ser combinado com cada par de não indígenas: as escolhas se multiplicam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ache o produto entre as alternativas",
-     "conta": "23 × 15 × 12 → alternativa D",
-     "porque": "É exatamente o produto C(6, 2) × C(24, 2) com os fatores em outra ordem.",
+     "porque": "Cada par de indígenas pode ser combinado com cada par de não indígenas: as escolhas se multiplicam. É o produto da alternativa D, 23 × 15 × 12, com os fatores em outra ordem.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 23 × 15 × 12",
    "checagem": "Some os grupos de 4 por número de indígenas (0 a 4): C(24, 4) + 6 · C(24, 3) + 4140 + 20 · 24 + 15 = 10626 + 12144 + 4140 + 480 + 15 = 27405, que é exatamente C(30, 4), o total de grupos de 4 entre os 30. O caso de 2 indígenas, 4140, entra na soma sem faltar nem sobrar grupo.",
    "erradas": {
-    "A": "30 × 21 × 2 × 7 não confere: o produto vale 8820, mais que o dobro dos 4140 grupos com exatamente dois indígenas.",
+    "A": "30 × 21 × 2 × 7 não confere: vale 8820. O engano mais perto é contar a ordem dos indígenas (6 × 5 = 30 em vez de C(6, 2) = 15). Teste: toda contagem certa tem o fator C(24, 2) = 12 × 23, e 8820 não é múltiplo de 23.",
     "B": "30 × 2 × 23 não confere: vale 1380, um terço de 4140; falta o fator 3 que vem de 15 × 12 = 180 = 3 × (30 × 2).",
-    "C": "30 × 23 × 21 não confere: vale 14490, mais de três vezes os 4140 grupos possíveis.",
-    "E": "23 × 21 × 7 não confere: vale 3381, e 3381 não é múltiplo de 15 = C(6, 2), fator que toda contagem com 2 indígenas entre 6 precisa ter."
+    "C": "30 × 23 × 21 não confere: vale 14490. O engano mais perto é contar a ordem dos indígenas (6 × 5 = 30 em vez de 15); e 14490 não é múltiplo de C(24, 2) = 276.",
+    "E": "23 × 21 × 7 não confere: vale 3381. Esquece o C(6, 2) = 15 dos indígenas, e 3381 não é múltiplo de 15 nem de 276 = C(24, 2)."
    },
-   "armadilha": "Os outros dois candidatos não podem ser indígenas: escolhê-los entre os 28 restantes (e não entre os 24 não indígenas) permitiria três ou quatro indígenas.",
+   "armadilha": "Contar a ordem dos dois indígenas (6 × 5 = 30) leva ao fator 30 das alternativas A, B e C; o par de indígenas não tem ordem, e o fator certo é C(6, 2) = 15.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos grupos de 4 candidatos têm exatamente 2 indígenas.",
@@ -770,15 +764,15 @@
   ],
   "quadro": [
    {
-    "linha": "12 + 5 + 7 = 24",
-    "nota": "não indígenas"
+    "linha": "indígenas: 6 | não indígenas: 12 + 5 + 7 = 24",
+    "nota": "grupos da tabela"
    },
    {
-    "linha": "C(6, 2) = (6 × 5)/2 = 15",
+    "linha": "C(6, 2) = (6 × 5)/2 → 30/2 → 15",
     "nota": "pares de indígenas"
    },
    {
-    "linha": "C(24, 2) = (24 × 23)/2 = 12 × 23 = 276",
+    "linha": "C(24, 2) = (24 × 23)/2 → 12 × 23 → 276",
     "nota": "pares de não indígenas"
    },
    {
@@ -796,7 +790,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P25513608": {
   "n": "20",

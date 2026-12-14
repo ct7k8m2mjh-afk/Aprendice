@@ -554,19 +554,13 @@
     {
      "faz": "Escolha 2 em cada curso, sem ordem",
      "conta": "Produção: C(28, 2) = (28 × 27)/2 = 14 × 27\nElétrica: C(18, 2) = (18 × 17)/2 = 9 × 17\nTelecomunicações: C(12, 2) = (12 × 11)/2 = 6 × 11",
-     "porque": "Escolher Ana e Beto é a mesma dupla que Beto e Ana, então divide-se o arranjo por 2.",
+     "porque": "C(28, 2) (combinação) é o número de duplas escolhidas entre 28, sem ordem: 28 × 27 conta cada dupla duas vezes (Ana e Beto, Beto e Ana), por isso divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os cursos multiplicando",
      "conta": "C(28, 2) × C(18, 2) × C(12, 2) → 14 × 27 × 9 × 17 × 6 × 11",
-     "porque": "A comissão exige as três duplas ao mesmo tempo: cada dupla de um curso combina com todas as dos outros.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "14 × 27 × 9 × 17 × 6 × 11 → alternativa B",
-     "porque": "É exatamente o produto escrito na alternativa B (vale 3 817 044).",
+     "porque": "A comissão exige as três duplas ao mesmo tempo: cada dupla de um curso combina com todas as dos outros, então as contagens se multiplicam. É o produto da alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -574,10 +568,10 @@
    "checagem": "Valores: C(28, 2) = 378, C(18, 2) = 153, C(12, 2) = 66, e 378 × 153 × 66 = 3 817 044, igual a 14 × 27 × 9 × 17 × 6 × 11. Fecha.",
    "erradas": {
     "A": "(14 × 27) + (9 × 17) + (6 × 11) sai de somar os cursos: isso conta comissões com dois alunos de um curso só. A comissão exige os três cursos, então multiplica.",
-    "C": "28 × 27 × 18 × 17 × 12 × 11 sai de contar a ordem dentro de cada dupla (arranjo): conta cada comissão 2 × 2 × 2 = 8 vezes.",
+    "C": "28 × 27 × 18 × 17 × 12 × 11 sai de contar a ordem dentro de cada dupla (não dividir por 2): conta cada comissão 2 × 2 × 2 = 8 vezes.",
     "D": "(28 × 27) + (18 × 17) + (12 × 11) junta os dois erros: conta a ordem dentro da dupla e soma os cursos em vez de multiplicar."
    },
-   "armadilha": "Somar os cursos quando a comissão exige os três ao mesmo tempo, ou esquecer de dividir por 2 a ordem dentro de cada dupla.",
+   "armadilha": "Somar os cursos quando a comissão exige os três ao mesmo tempo leva à alternativa A; não dividir por 2 a ordem dentro de cada dupla leva à alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas comissões com 2 formandos de cada curso podem ser formadas.",
@@ -593,15 +587,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(28, 2) = (28 × 27)/2 = 14 × 27",
+    "linha": "Produção: C(28, 2) = (28 × 27)/2 = 14 × 27",
     "nota": "Produção"
    },
    {
-    "linha": "C(18, 2) = (18 × 17)/2 = 9 × 17",
+    "linha": "Elétrica: C(18, 2) = (18 × 17)/2 = 9 × 17",
     "nota": "Elétrica"
    },
    {
-    "linha": "C(12, 2) = (12 × 11)/2 = 6 × 11",
+    "linha": "Telecomunicações: C(12, 2) = (12 × 11)/2 = 6 × 11",
     "nota": "Telecomunicações"
    },
    {
@@ -624,6 +618,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

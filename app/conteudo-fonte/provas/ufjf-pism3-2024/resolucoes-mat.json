@@ -253,26 +253,20 @@
    "passos": [
     {
      "faz": "Veja quais quantidades são permitidas",
-     "conta": "cada forma: pelo menos 1 e no máximo 2 → quantidade 1 ou 2",
+     "conta": "cada forma: 1 ≤ quantidade ≤ 2",
      "porque": "Pelo menos uma de cada forma impõe o mínimo 1, e o estojo só tem 2 de cada forma.",
      "tipo": "localizar"
     },
     {
-     "faz": "Descubra quantas formas levam 2",
-     "conta": "4 · 1 + x = 6 → x = 6 − 4 → x = 2",
-     "porque": "Pegando uma de cada forma já são 4 peças; cada forma que sobe para 2 acrescenta uma peça, e faltam 2.",
+     "faz": "Descubra quantas formas levam 2 (x)",
+     "conta": "4 + x = 6 → x = 6 − 4 → x = 2",
+     "porque": "x é o número de formas que entram com 2 peças. Pegando uma de cada forma já são 4 peças; cada forma que sobe para 2 acrescenta uma peça, e faltam 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha quais formas levam 2",
-     "conta": "C(4, 2) = (4 · 3)/(2 · 1) → 6",
-     "porque": "Basta decidir quais 2 das 4 formas entram em dobro; a ordem dessas duas não importa.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "6 maneiras → alternativa A",
-     "porque": "Como as peças da mesma forma são idênticas, cada escolha de formas em dobro é uma única maneira.",
+     "conta": "C(4, 2) = (4 × 3)/(2 × 1) → 6",
+     "porque": "C(4, 2) (combinação) é o número de grupos de 2 escolhidos entre 4, sem ordem: 4 × 3 conta cada dupla de formas duas vezes. Como as peças da mesma forma são idênticas, cada escolha das 2 formas em dobro é uma única maneira: 6, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -280,11 +274,11 @@
    "checagem": "Liste: com Q, T, D e E para as formas, os pares em dobro são QT, QD, QE, TD, TE e DE. São 6, e cada um completa 2 + 2 + 1 + 1 = 6 peças.",
    "erradas": {
     "B": "10 sai de esquecer o limite de 2 peças por forma: as soluções de a + b + c + d = 6 com cada termo pelo menos 1 são C(5, 3) = 10, contando casos como 3 + 1 + 1 + 1.",
-    "C": "12 sai de dar ordem às duas formas em dobro: 4 · 3 = 12. Escolher quadrado e triângulo é o mesmo que escolher triângulo e quadrado.",
-    "D": "24 sai de tratar peças da mesma forma como diferentes: C(4, 2) · 2 · 2 = 24, escolhendo qual das duas peças entra nas formas simples.",
+    "C": "12 sai de dar ordem às duas formas em dobro: 4 × 3 = 12. Escolher quadrado e triângulo é o mesmo que escolher triângulo e quadrado.",
+    "D": "24 sai de tratar peças da mesma forma como diferentes: C(4, 2) × 2 × 2 = 24, escolhendo qual das duas peças entra nas formas simples.",
     "E": "30 não confere: mesmo sem exigir uma de cada forma, só há 10 modos de tirar 6 peças com no máximo 2 por forma."
    },
-   "armadilha": "As peças da mesma forma são idênticas: o que muda uma escolha é só quais formas entram com 2 peças.",
+   "armadilha": "Tratar peças da mesma forma como diferentes leva a 24 (alternativa D); esquecer o máximo de 2 por forma leva a 10 (alternativa B). Só muda quais formas entram com 2 peças.",
    "alerta": "",
    "essencial": {
     "pede": "O número de modos de escolher 6 das 8 peças com ao menos uma de cada forma.",
@@ -300,20 +294,16 @@
   ],
   "quadro": [
    {
-    "linha": "quantidade por forma: 1 ou 2",
+    "linha": "cada forma: 1 ≤ quantidade ≤ 2",
     "nota": "mínimo 1, máximo 2"
    },
    {
-    "linha": "4 + x = 6",
+    "linha": "4 + x = 6 → x = 6 − 4 → x = 2",
     "nota": "uma de cada forma já dá 4"
    },
    {
-    "linha": "x = 6 − 4 = 2",
-    "nota": "o 4 passa subtraindo"
-   },
-   {
-    "linha": "C(4, 2) = 6",
-    "nota": "quais formas levam 2: alternativa A"
+    "linha": "C(4, 2) = (4 × 3)/(2 × 1) → 6",
+    "nota": "quais formas levam 2"
    }
   ],
   "visual": null,
@@ -326,7 +316,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6b6b9540": {
   "n": "17",

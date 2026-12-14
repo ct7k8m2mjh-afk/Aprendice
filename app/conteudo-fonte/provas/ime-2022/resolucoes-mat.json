@@ -958,31 +958,25 @@
     {
      "faz": "Confira B pela relação de Pascal",
      "conta": "C(100, 39) + C(100, 40) = C(101, 40)",
-     "porque": "Dois vizinhos da linha 100 do triângulo de Pascal somam o número logo abaixo, na linha 101 e na posição do maior índice. B está correta.",
+     "porque": "C(n, k) (coeficiente binomial) é o número de grupos de k escolhidos entre n. Relação de Pascal: C(n, k − 1) + C(n, k) = C(n + 1, k), porque, entre n + 1 pessoas, os grupos de k com uma pessoa fixa são C(n, k − 1) e os sem ela são C(n, k). Com n = 100 e k = 40, B está correta.",
      "tipo": "eliminar"
     },
     {
      "faz": "Confira D e C derivando (1 + x)¹⁰⁰",
-     "conta": "Σ k · C(100, k) xᵏ⁻¹ = 100(1 + x)⁹⁹ → x = 1: 100 · 2⁹⁹ ; Σ k(k − 1) · C(100, k) xᵏ⁻² = 100 · 99 (1 + x)⁹⁸ → x = 1: 9 900 · 2⁹⁸",
-     "porque": "Derivar uma vez traz o fator k; derivar duas traz k(k − 1). Com x = 1 saem exatamente D e C. As duas estão corretas.",
+     "conta": "Σ k × C(100, k) xᵏ⁻¹ = 100(1 + x)⁹⁹ → Σ k × C(100, k) = 100 × 2⁹⁹ | Σ k(k − 1) × C(100, k) xᵏ⁻² = 100 × 99 (1 + x)⁹⁸ → Σ k(k − 1) × C(100, k) = 9900 × 2⁹⁸",
+     "porque": "Pelo binômio de Newton, (1 + x)¹⁰⁰ = Σ C(100, k) xᵏ, em que Σ quer dizer a soma dos termos para k de 0 a 100. Derivar xᵏ dá k xᵏ⁻¹ (o expoente desce multiplicando) e derivar (1 + x)¹⁰⁰ dá 100(1 + x)⁹⁹; derivando de novo saem k(k − 1) e 100 × 99 (1 + x)⁹⁸. Com x = 1 saem exatamente D e C: as duas estão corretas.",
      "tipo": "eliminar"
     },
     {
      "faz": "Confira E com x = −1",
      "conta": "(1 − 1)¹⁰⁰ = 1 − C(100, 1) + C(100, 2) − ... + C(100, 100) = 0",
-     "porque": "Pondo x = −1 em (1 + x)¹⁰⁰, os sinais alternam e o total é 0¹⁰⁰ = 0. E está correta.",
+     "porque": "Pondo x = −1 em (1 + x)¹⁰⁰ = Σ C(100, k) xᵏ, os sinais alternam e o total é 0¹⁰⁰ = 0. E está correta.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste A pela contagem de comissões",
-     "conta": "Σ C(100, k) · C(100, 100 − k) = C(200, 100) ≠ C(200, 100)²",
-     "porque": "Como C(100, k) = C(100, 100 − k), a soma dos quadrados conta as comissões de 100 tiradas de 200 (k de um time e 100 − k do outro): dá C(200, 100), sem o quadrado.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a incorreta",
-     "conta": "A é a única falsa → alternativa A",
-     "porque": "O comando pede a identidade INCORRETA.",
+     "faz": "Teste A pela contagem de grupos",
+     "conta": "Σ C(100, k) × C(100, 100 − k) = C(200, 100) ≠ C(200, 100)²",
+     "porque": "Um grupo de 100 entre 200 pessoas (dois times de 100) tira k do 1º time e 100 − k do 2º, de C(100, k) × C(100, 100 − k) modos; somando todos os k dá C(200, 100). Como C(100, 100 − k) = C(100, k) (escolher quem entra é o mesmo que escolher quem fica fora), essa é a soma dos quadrados, e vale C(200, 100), sem o quadrado. A é a incorreta, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -990,11 +984,11 @@
    "checagem": "Caso pequeno com n = 2: 1² + 2² + 1² = 6 = C(4, 2), enquanto C(4, 2)² = 36. O padrão de A falha já em n = 2.",
    "erradas": {
     "B": "B é verdadeira: é a relação de Pascal, C(n, k − 1) + C(n, k) = C(n + 1, k), com n = 100 e k = 40.",
-    "C": "C é verdadeira: derivando (1 + x)¹⁰⁰ duas vezes e fazendo x = 1, Σ k(k − 1) · C(100, k) = 100 · 99 · 2⁹⁸ = 9 900 · 2⁹⁸.",
-    "D": "D é verdadeira: derivando (1 + x)¹⁰⁰ uma vez e fazendo x = 1, Σ k · C(100, k) = 100 · 2⁹⁹.",
+    "C": "C é verdadeira: derivando (1 + x)¹⁰⁰ duas vezes e fazendo x = 1, Σ k(k − 1) × C(100, k) = 100 × 99 × 2⁹⁸ = 9900 × 2⁹⁸.",
+    "D": "D é verdadeira: derivando (1 + x)¹⁰⁰ uma vez e fazendo x = 1, Σ k × C(100, k) = 100 × 2⁹⁹.",
     "E": "E é verdadeira: é (1 − 1)¹⁰⁰ = 0 desenvolvido pelo binômio."
    },
-   "armadilha": "A soma dos QUADRADOS dos coeficientes dá C(200, 100), não o quadrado dele; o quadrado no lado direito é a falha.",
+   "armadilha": "Estranhar o 2⁹⁸ e marcar a alternativa C (ou o 2⁹⁹ e marcar a alternativa D): esses expoentes vêm de derivar (1 + x)¹⁰⁰ e fazer x = 1, e estão certos. A falha está no quadrado do lado direito de A.",
    "alerta": "",
    "essencial": {
     "pede": "A identidade binomial falsa.",
@@ -1010,23 +1004,23 @@
   ],
   "quadro": [
    {
-    "linha": "(1 + x)¹⁰⁰ = Σ C(100, k) xᵏ",
-    "nota": "binômio de Newton"
+    "linha": "C(100, 39) + C(100, 40) = C(101, 40)",
+    "nota": "B correta (Pascal)"
    },
    {
-    "linha": "x = −1 → Σ (−1)ᵏ C(100, k) = 0",
-    "nota": "E correta"
-   },
-   {
-    "linha": "derivada, x = 1 → Σ k C(100, k) = 100 · 2⁹⁹",
+    "linha": "Σ k × C(100, k) xᵏ⁻¹ = 100(1 + x)⁹⁹ → Σ k × C(100, k) = 100 × 2⁹⁹",
     "nota": "D correta"
    },
    {
-    "linha": "2.ª derivada, x = 1 → Σ k(k − 1) C(100, k) = 9 900 · 2⁹⁸",
+    "linha": "Σ k(k − 1) × C(100, k) xᵏ⁻² = 100 × 99 (1 + x)⁹⁸ → Σ k(k − 1) × C(100, k) = 9900 × 2⁹⁸",
     "nota": "C correta"
    },
    {
-    "linha": "Σ C(100, k)² = C(200, 100) ≠ C(200, 100)²",
+    "linha": "(1 − 1)¹⁰⁰ = 1 − C(100, 1) + C(100, 2) − ... + C(100, 100) = 0",
+    "nota": "E correta"
+   },
+   {
+    "linha": "Σ C(100, k) × C(100, 100 − k) = C(200, 100) ≠ C(200, 100)²",
     "nota": "A falsa"
    }
   ],
@@ -1040,7 +1034,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3368e49e": {
   "n": "2",

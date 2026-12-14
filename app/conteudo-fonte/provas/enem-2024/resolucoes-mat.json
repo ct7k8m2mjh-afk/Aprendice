@@ -890,32 +890,26 @@
    "passos": [
     {
      "faz": "Separe os casos de \"pelo menos 3\"",
-     "conta": "cardiologistas + neurologistas = 5 → 3 + 2 | 4 + 1 | 5 + 0",
+     "conta": "cardiologistas + neurologistas = 5: 3 + 2 | 4 + 1 | 5 + 0",
      "porque": "Com 7 cardiologistas disponíveis, a equipe pode ter 3, 4 ou 5 deles; o resto até 5 vem dos neurologistas.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte o caso 3 + 2",
      "conta": "C(7, 3) × C(6, 2) = 7!/(3! × 4!) × 6!/(2! × 4!) → 35 × 15 = 525",
-     "porque": "Escolhem-se 3 dos 7 cardiologistas E 2 dos 6 neurologistas: as duas escolhas acontecem juntas, então multiplicam.",
+     "porque": "C(7, 3) (combinação) é o número de grupos de 3 escolhidos entre 7, sem ordem, e vale 7!/(3! × 4!), com n! (fatorial) = n × (n − 1) × ... × 1: 7! conta as filas dos 7, e divide-se pelas ordens de quem entra (3!) e de quem fica fora (4!). Escolhem-se 3 cardiologistas E 2 neurologistas juntos, então multiplicam.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os casos 4 + 1 e 5 + 0",
      "conta": "7!/(4! × 3!) × 6!/(1! × 5!) = 35 × 6 = 210 | 7!/(5! × 2!) × 6!/(0! × 6!) = 21 × 1 = 21",
-     "porque": "Mesmo raciocínio: combinação para cada especialidade e produto dentro do caso. No último, nenhum neurologista: C(6, 0) = 1.",
+     "porque": "Mesmo raciocínio: combinação para cada especialidade e produto dentro do caso. No último, nenhum neurologista: C(6, 0) = 1 (0! vale 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Some os três casos",
      "conta": "525 + 210 + 21 = 756",
-     "porque": "Uma equipe tem 3, OU 4, OU 5 cardiologistas, nunca dois desses ao mesmo tempo: os casos não se repetem e se somam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue a expressão à alternativa",
-     "conta": "(caso 3 + 2) + (caso 4 + 1) + (caso 5 + 0) → alternativa E",
-     "porque": "A alternativa E é exatamente a soma dos três produtos de combinações escritos com fatoriais.",
+     "porque": "Uma equipe tem 3, OU 4, OU 5 cardiologistas, nunca dois desses ao mesmo tempo: os casos se somam. A alternativa E é exatamente essa soma dos três produtos escritos com fatoriais.",
      "tipo": "concluir"
     }
    ],
@@ -927,7 +921,7 @@
     "C": "C soma onde deveria multiplicar: escolher cardiologistas E neurologistas forma uma equipe só. Além disso, 5!/(1! × 4!) não corresponde a nenhum grupo de médicos do hospital.",
     "D": "Quem marca D troca o \"e\" pelo \"ou\". Em cada caso (3, 4 ou 5 cardiologistas), soma os grupos em vez de multiplicar (35 + 15 = 50). Depois, multiplica os casos (50 × 41 × 22). O certo: multiplicar dentro do caso e somar os casos."
    },
-   "armadilha": "\"Pelo menos 3\" inclui 4 e 5 cardiologistas: são três casos que se somam, e dentro de cada um as escolhas se multiplicam.",
+   "armadilha": "\"Pelo menos 3\" inclui 4 e 5 cardiologistas: ficar só no caso de exatamente 3 dá a alternativa B. São três casos que se somam, e dentro de cada um as escolhas se multiplicam.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão que conta as equipes de 5 médicos com pelo menos 3 cardiologistas.",
@@ -943,15 +937,15 @@
   ],
   "quadro": [
    {
-    "linha": "3 + 2: 7!/(3! × 4!) × 6!/(2! × 4!) = 35 × 15 = 525",
+    "linha": "C(7, 3) × C(6, 2) = 7!/(3! × 4!) × 6!/(2! × 4!) → 35 × 15 = 525",
     "nota": "exatamente 3 cardiologistas"
    },
    {
-    "linha": "4 + 1: 7!/(4! × 3!) × 6!/(1! × 5!) = 35 × 6 = 210",
+    "linha": "7!/(4! × 3!) × 6!/(1! × 5!) = 35 × 6 = 210",
     "nota": "exatamente 4 cardiologistas"
    },
    {
-    "linha": "5 + 0: 7!/(5! × 2!) × 6!/(0! × 6!) = 21 × 1 = 21",
+    "linha": "7!/(5! × 2!) × 6!/(0! × 6!) = 21 × 1 = 21",
     "nota": "os 5 são cardiologistas"
    },
    {
@@ -969,7 +963,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd1e19170": {
   "n": "165",

@@ -498,31 +498,25 @@
     {
      "faz": "Ache os pares de graus que dão 3",
      "conta": "i + 2j = 3 → (i, j) = (1, 1) ou (3, 0)",
-     "porque": "j = 0 pede i = 3; j = 1 pede i = 1; com j ≥ 2 o grau já passa de 3.",
+     "porque": "Coeficiente é o número que multiplica x³. Cada termo do produto junta um termo de (1 + x)⁴ com xⁱ e um de (2 − x²)⁵ com j fatores −x² (grau 2j), então o grau é i + 2j. j = 0 pede i = 3; j = 1 pede i = 1; com j ≥ 2 o grau já passa de 3.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o caso i = 1 e j = 1",
      "conta": "C(4, 1) × C(5, 1) × 2⁴ × (−1) = 4 × 5 × 16 × (−1) = −320",
-     "porque": "Do 1º fator sai 4x; do 2º, o termo com um −x² e quatro fatores 2: 5 × 16 × (−x²) = −80x².",
+     "porque": "Binômio de Newton: o termo de (a + b)ⁿ que usa b exatamente k vezes é C(n, k) × aⁿ⁻ᵏ × bᵏ, com C(n, k) (combinação) o número de modos de escolher esses k fatores entre os n. Do 1º fator sai C(4, 1) × x = 4x; do 2º, C(5, 1) × 2⁴ × (−x²) = −80x² (um −x² e os outros 4 fatores valem 2).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o caso i = 3 e j = 0",
      "conta": "C(4, 3) × C(5, 0) × 2⁵ = 4 × 1 × 32 = 128",
-     "porque": "Do 1º fator sai 4x³; do 2º, o termo sem x, 2⁵ = 32.",
+     "porque": "Do 1º fator sai C(4, 3) × x³ = 4x³; do 2º, nenhum −x²: os 5 fatores valem 2, e 2⁵ = 32.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as contribuições",
      "conta": "−320 + 128 = −192",
-     "porque": "As duas maneiras de chegar em x³ se somam no coeficiente final.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "coeficiente de x³ = −192 → alternativa C",
-     "porque": "A soma das contribuições é o coeficiente pedido.",
+     "porque": "As duas maneiras de chegar em x³ se somam no coeficiente final: −192, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -534,7 +528,7 @@
     "D": "128 sai de pegar só o caso x³ × 2⁵ = 4 × 32 = 128, esquecendo a contribuição negativa de −320.",
     "E": "320 sai do primeiro caso com o sinal trocado: o termo do 2º fator é −x², então a contribuição é −320, não +320; e falta ainda o +128."
    },
-   "armadilha": "x³ aparece de duas formas (x · x² e x³ · 1): quem pega só uma delas, ou erra o sinal de −x², cai em outra alternativa.",
+   "armadilha": "x³ aparece de duas formas (x × x² e x³ × 1): quem pega só x × (−x²) marca −320, a alternativa A; quem pega só x³ × 2⁵ marca 128, a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "O coeficiente de x³ no produto (1 + x)⁴ (2 − x²)⁵.",
@@ -550,16 +544,16 @@
   ],
   "quadro": [
    {
-    "linha": "i + 2j = 3 → (1, 1) ou (3, 0)",
+    "linha": "i + 2j = 3 → (i, j) = (1, 1) ou (3, 0)",
     "nota": "pares de graus possíveis"
    },
    {
-    "linha": "4 × 5 × 16 × (−1) = −320",
-    "nota": "caso x · (−x²)"
+    "linha": "C(4, 1) × C(5, 1) × 2⁴ × (−1) = 4 × 5 × 16 × (−1) = −320",
+    "nota": "caso x × (−x²)"
    },
    {
-    "linha": "4 × 1 × 32 = 128",
-    "nota": "caso x³ · 2⁵"
+    "linha": "C(4, 3) × C(5, 0) × 2⁵ = 4 × 1 × 32 = 128",
+    "nota": "caso x³ × 2⁵"
    },
    {
     "linha": "−320 + 128 = −192",
@@ -576,7 +570,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P91d7f0e1": {
   "n": "6",

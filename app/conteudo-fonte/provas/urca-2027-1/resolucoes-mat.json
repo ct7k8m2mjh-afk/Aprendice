@@ -1326,26 +1326,20 @@
    "passos": [
     {
      "faz": "Liste os valores possíveis de y",
-     "conta": "y par em S: 2, 4, 6 → 3 valores",
-     "porque": "A relação exige y par; os ímpares nunca formam par válido.",
+     "conta": "y par em S: y = 2, 4 ou 6 (3 valores)",
+     "porque": "Cada par (X, y) junta um conjunto X de 3 elementos de S = {1, 2, 3, 4, 5, 6} com um número y de S. A relação só vale com y dentro de X e y par; os ímpares nunca formam par válido.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os X que contêm um y fixo",
-     "conta": "C(5, 2) = (5 · 4)/2 = 10",
-     "porque": "Com y dentro de X, faltam 2 dos 3 elementos, escolhidos entre os outros 5 números de S.",
+     "conta": "C(5, 2) = (5 × 4)/2 = 10",
+     "porque": "C(5, 2) (combinação) é o número de grupos de 2 escolhidos entre 5, sem ordem. Com y dentro de X, faltam os outros 2 dos 3 elementos, escolhidos entre os 5 números de S diferentes de y; 5 × 4 conta cada dupla duas vezes, por isso divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pelos valores de y",
-     "conta": "3 · 10 = 30",
-     "porque": "Cada um dos 3 valores pares tem 10 conjuntos que o contêm, e pares com y diferentes são pares diferentes.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "30 pares → alternativa C",
-     "porque": "A pergunta é o número de pares ordenados (X, y) que satisfazem a relação.",
+     "conta": "3 × 10 = 30",
+     "porque": "Cada um dos 3 valores pares tem 10 conjuntos que o contêm, e pares com y diferentes são pares diferentes. São 30 pares, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1353,11 +1347,11 @@
    "checagem": "Conte pelo X: dos C(6, 3) = 20 conjuntos, 1 não tem par ({1, 3, 5}), 9 têm um par (3 · C(3, 2)), 9 têm dois pares (C(3, 2) · 3) e 1 tem três ({2, 4, 6}). Pares: 0 + 9 + 18 + 3 = 30.",
    "erradas": {
     "A": "20 sai de C(6, 3) = 20: é o número de conjuntos X, e não o número de pares (X, y); um mesmo X pode formar par com até três valores de y.",
-    "B": "24 não confere: trocando 1 ↔ 2, 3 ↔ 4 e 5 ↔ 6, pares viram ímpares; então metade das 20 · 3 = 60 posições nos conjuntos é de número par: 30.",
-    "D": "36 não confere: trocando 1 ↔ 2, 3 ↔ 4 e 5 ↔ 6, pares viram ímpares; então metade das 20 · 3 = 60 posições nos conjuntos é de número par: 30.",
-    "E": "60 sai de esquecer que y tem de ser par: cada um dos 20 conjuntos tem 3 elementos, e 20 · 3 = 60 conta também os y ímpares."
+    "B": "24 não confere: nenhum caminho comum chega a 24. Teste: cada um dos 3 valores pares está em C(5, 2) = 10 conjuntos, total 3 × 10 = 30; o engano mais perto é contar só os conjuntos X (20).",
+    "D": "36 não confere: seria 12 conjuntos para cada valor par, mas com y fixo faltam 2 elementos entre os outros 5 números, C(5, 2) = 10; 3 × 10 = 30.",
+    "E": "60 sai de esquecer que y tem de ser par: cada um dos 20 conjuntos tem 3 elementos, e 20 × 3 = 60 conta também os y ímpares."
    },
-   "armadilha": "Contar conjuntos em vez de pares (20), ou esquecer a condição de y ser par (60).",
+   "armadilha": "Contar conjuntos em vez de pares dá 20 (alternativa A); esquecer que y tem de ser par dá 60 (alternativa E).",
    "alerta": "",
    "essencial": {
     "pede": "O número de pares (X, y) com X de três elementos de S e y par dentro de X.",
@@ -1373,15 +1367,15 @@
   ],
   "quadro": [
    {
-    "linha": "y ∈ {2, 4, 6} → 3 valores",
+    "linha": "y par em S: y = 2, 4 ou 6 (3 valores)",
     "nota": "só os pares servem"
    },
    {
-    "linha": "C(5, 2) = (5 · 4)/2 = 10",
+    "linha": "C(5, 2) = (5 × 4)/2 = 10",
     "nota": "conjuntos que contêm cada y"
    },
    {
-    "linha": "3 · 10 = 30",
+    "linha": "3 × 10 = 30",
     "nota": "total de pares (X, y)"
    }
   ],
@@ -1403,7 +1397,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P86784579": {
   "n": "28",

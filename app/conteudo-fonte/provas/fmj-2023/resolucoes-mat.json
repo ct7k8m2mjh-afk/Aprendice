@@ -1080,37 +1080,31 @@
     {
      "faz": "Traduza as condições",
      "conta": "guarda-vidas ↔ par de postos",
-     "porque": "Cada guarda-vidas atua em 2 postos (um par) e cada par tem exatamente 1 guarda-vidas: a correspondência é um para um.",
+     "porque": "Cada guarda-vidas atua em exatamente 2 postos, então corresponde a um par de postos; e cada par de postos tem exatamente 1 guarda-vidas em comum. Contar guarda-vidas é contar pares de postos.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os pares de postos",
-     "conta": "C(9, 2) = 9 · 8/2 = 72/2 = 36",
-     "porque": "O par {posto 1, posto 2} é o mesmo que {posto 2, posto 1}; por isso divide por 2.",
+     "conta": "C(9, 2) = (9 × 8)/2 → 72/2 → 36",
+     "porque": "C(9, 2) (combinação) é o número de pares escolhidos entre 9, sem ordem: o par {posto 1, posto 2} é o mesmo que {posto 2, posto 1}, e 9 × 8 conta cada par duas vezes; por isso divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Confira por posto",
-     "conta": "cada posto: 8 guarda-vidas | 9 · 8 = 72 → 72/2 = 36",
-     "porque": "Cada posto forma par com os outros 8, então tem 8 guarda-vidas; somando os 9 postos, cada guarda-vidas foi contado duas vezes.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "36 guarda-vidas → alternativa B",
-     "porque": "O número de guarda-vidas é o número de pares de postos.",
+     "conta": "cada posto: 8 guarda-vidas | 9 × 8 = 72 → 72/2 = 36",
+     "porque": "Cada posto forma par com os outros 8, então tem 8 guarda-vidas. Somando os 9 postos (72), cada guarda-vidas aparece duas vezes, uma em cada um dos seus 2 postos; por isso divide por 2. São 36 guarda-vidas, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 36",
    "checagem": "Volte às condições: 36 guarda-vidas em 2 postos cada dão 72 atuações, divididas igualmente entre 9 postos, 8 por posto; e cada posto precisa de exatamente 1 guarda-vidas em comum com cada um dos outros 8. Fecha.",
    "erradas": {
-    "A": "54 não confere: daria 54 · 2/9 = 12 guarda-vidas por posto, mas cada posto só tem 8 (um para cada um dos outros 8 postos).",
-    "C": "27 não confere: daria 27 · 2/9 = 6 guarda-vidas por posto, poucos para dividir 1 com cada um dos outros 8 postos.",
-    "D": "18 não confere: daria 18 · 2/9 = 4 guarda-vidas por posto, e cada posto precisa de 8.",
-    "E": "45 não confere: daria 45 · 2/9 = 10 guarda-vidas por posto, mas cada posto tem 8; 45 seria C(10, 2), com 10 postos."
+    "A": "54 não confere: daria (54 × 2)/9 = 12 guarda-vidas por posto, mas cada posto só tem 8 (um para cada um dos outros 8 postos).",
+    "C": "27 não confere: daria (27 × 2)/9 = 6 guarda-vidas por posto, poucos para dividir 1 com cada um dos outros 8 postos.",
+    "D": "18 sai de multiplicar os 9 postos pelos 2 postos de cada guarda-vidas (9 × 2); a conta certa conta os pares de postos: (9 × 8)/2 = 36.",
+    "E": "45 sai de fazer (9 × 10)/2, como se cada posto fizesse par com 9 outros; cada posto só faz par com os outros 8, e (9 × 8)/2 = 36."
    },
-   "armadilha": "Somar os guarda-vidas de cada posto (9 · 8 = 72) sem perceber que cada um foi contado em 2 postos.",
+   "armadilha": "Contar os pares de postos como (9 × 10)/2 = 45 (alternativa E), como se cada posto fizesse par com 9 outros: são só os outros 8, então (9 × 8)/2 = 36.",
    "alerta": "",
    "essencial": {
     "pede": "O número total de guarda-vidas da praia.",
@@ -1126,19 +1120,11 @@
   ],
   "quadro": [
    {
-    "linha": "guarda-vidas = pares de postos",
+    "linha": "guarda-vidas ↔ par de postos",
     "nota": "cada um ocupa um par, e cada par tem um"
    },
    {
-    "linha": "C(9, 2) = 9 · 8/2",
-    "nota": "combinação de 9 tomados 2 a 2"
-   },
-   {
-    "linha": "9 · 8/2 = 72/2",
-    "nota": "multiplica 9 por 8"
-   },
-   {
-    "linha": "72/2 = 36",
+    "linha": "C(9, 2) = (9 × 8)/2 → 72/2 → 36",
     "nota": "divide por 2: a ordem do par não importa"
    }
   ],
@@ -1152,6 +1138,9 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0084"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

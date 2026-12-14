@@ -632,38 +632,32 @@
    "passos": [
     {
      "faz": "Conte as enfermeiras",
-     "conta": "C(34, 15)·C(19, 15) = 34!/(15!·19!) · 19!/(15!·4!) → 34!/(15!·15!·4!)",
-     "porque": "Sábado: 15 entre 34. Domingo: 15 entre as 19 restantes. O 19! cancela.",
+     "conta": "C(34, 15) × C(19, 15) = 34!/(15! × 19!) × 19!/(15! × 4!) → 34!/(15! × 15! × 4!)",
+     "porque": "C(34, 15) (combinação) é o número de grupos de 15 escolhidos entre 34, sem ordem, e vale 34!/(15! × 19!), com n! (fatorial) = n × (n − 1) × ... × 1. Sábado: 15 entre 34. Domingo: 15 entre as 19 restantes. O 19! está em cima e embaixo e cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as médicas",
-     "conta": "C(12, 5)·C(7, 5) = 12!/(5!·7!) · 7!/(5!·2!) → 12!/(5!·5!·2!)",
+     "conta": "C(12, 5) × C(7, 5) = 12!/(5! × 7!) × 7!/(5! × 2!) → 12!/(5! × 5! × 2!)",
      "porque": "Sábado: 5 entre 12. Domingo: 5 entre as 7 restantes. O 7! cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as duas contagens",
-     "conta": "(34!·12!)/((15!·15!·4!)·(5!·5!·2!)) → (34!·12!)/((15!·5!)²·4!·2!)",
-     "porque": "Enfermeiras e médicas são escolhas independentes; junte os fatoriais iguais no quadrado.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "(34!·12!)/((15!·5!)²·4!·2!) → alternativa B",
-     "porque": "A expressão bate com B.",
+     "conta": "(34! × 12!)/((15! × 15! × 4!) × (5! × 5! × 2!)) → (34! × 12!)/((15! × 5!)² × 4! × 2!)",
+     "porque": "Enfermeiras e médicas são escolhas independentes, então multiplicam. 15! × 15! × 5! × 5! = (15! × 5!)², porque o quadrado é o número vezes ele mesmo. É a expressão da alternativa B.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — (34!·12!)/((15!·5!)²·4!·2!)",
+   "resposta": "Alternativa B — (34! × 12!)/((15! × 5!)² × 4! × 2!)",
    "checagem": "Confira pela divisão de todos de uma vez: separar as 34 enfermeiras em três grupos com rótulo (15 no sábado, 15 no domingo, 4 de folga) dá 34!/(15!·15!·4!), e as 12 médicas em 5, 5 e 2 dão 12!/(5!·5!·2!): o mesmo produto.",
    "erradas": {
-    "A": "A sai de pôr o 2 das médicas que sobram no numerador em vez de dividir por 2!: (2·34!·12!)/((15!·5!)²·4!) é 4 vezes B.",
-    "C": "Quem marca C põe as pessoas em fila: 34!/4! e 12!/2! contam a ordem delas dentro de cada equipe. Ainda multiplica por 2 nas enfermeiras e por 2 nas médicas (2·2 = 4) para trocar sábado e domingo. Mas equipe não tem ordem (falta dividir por (15!·5!)²), e a troca dos dias já está contada, porque sábado e domingo são dias distintos.",
-    "D": "D sai de contar a ordem dentro das equipes (arranjo, sem o (15!·5!)²) e ainda multiplicar por 2 trocando sábado e domingo, que já são dias distintos.",
-    "E": "E sai de usar arranjo em vez de combinação: 34!/4! e 12!/2! contam a ordem das pessoas, que não importa numa equipe de plantão."
+    "A": "A sai de pôr o 2 das médicas que sobram no numerador em vez de dividir por 2!: (2 × 34! × 12!)/((15! × 5!)² × 4!) é 4 vezes B.",
+    "C": "Quem marca C põe as pessoas em fila: 34!/4! e 12!/2! contam a ordem delas dentro de cada equipe. Ainda multiplica por 2 nas enfermeiras e por 2 nas médicas (2 × 2 = 4) para trocar sábado e domingo. Mas equipe não tem ordem (falta dividir por (15! × 5!)²), e a troca dos dias já está contada, porque sábado e domingo são dias distintos.",
+    "D": "D sai de contar a ordem dentro das equipes (sem o (15! × 5!)² no denominador) e ainda multiplicar por 2 trocando sábado e domingo, que já são dias distintos.",
+    "E": "E sai de contar a ordem das pessoas: 34!/4! e 12!/2! põem cada equipe em fila, e a ordem não importa numa equipe de plantão."
    },
-   "armadilha": "Equipe é grupo sem ordem: falta dividir por 15! e por 5! de cada dia, o que tira o (15!·5!)² do denominador.",
+   "armadilha": "Equipe é grupo sem ordem: sem dividir por 15! e por 5! de cada dia, some o (15! × 5!)² do denominador e sobra (34! × 12!)/(4! × 2!), a alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "O número de escalas diferentes de sábado e domingo.",
@@ -679,15 +673,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(34,15)·C(19,15) = 34!/(15!·15!·4!)",
+    "linha": "C(34, 15) × C(19, 15) = 34!/(15! × 19!) × 19!/(15! × 4!) → 34!/(15! × 15! × 4!)",
     "nota": "enfermeiras de sábado e de domingo"
    },
    {
-    "linha": "C(12,5)·C(7,5) = 12!/(5!·5!·2!)",
+    "linha": "C(12, 5) × C(7, 5) = 12!/(5! × 7!) × 7!/(5! × 2!) → 12!/(5! × 5! × 2!)",
     "nota": "médicas de sábado e de domingo"
    },
    {
-    "linha": "(34!·12!)/((15!·5!)²·4!·2!)",
+    "linha": "(34! × 12!)/((15! × 5!)² × 4! × 2!)",
     "nota": "multiplica e agrupa os fatoriais"
    }
   ],
@@ -701,6 +695,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

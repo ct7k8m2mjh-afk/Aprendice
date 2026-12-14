@@ -33512,5 +33512,130 @@
    "chave": "Cada menino rotula um grupo; escolha as meninas: C(6,2) × C(4,2) × C(2,2) = 15 × 6 × 1.",
    "cuidado": "Não divida por 3! no fim: os grupos já são distintos, cada um com um menino diferente."
   }
+ },
+ "Pc037c48": {
+  "antes": {
+   "texto": "Combinação conta de quantos jeitos escolher um grupo quando a ordem não importa: tanto faz escolher Ana e Bruno ou Bruno e Ana, é o mesmo grupo. Mas aqui o problema não termina no grupo: depois de escolhido, ainda é preciso apontar um líder dentro dele, e o enunciado diz que trocar o líder já conta como outra composição. Então cada grupo de k pessoas gera k composições diferentes. E a comissão tem de ter de 2 a 6 pessoas, nunca uma só.",
+   "formulas": [
+    "C(6,k) = 6! ÷ (k! × (6 − k)!)",
+    "total = soma de k × C(6,k), para k de 2 até 6"
+   ],
+   "simbolos": [
+    [
+     "C(6,k)",
+     "combinação: de quantos jeitos escolher k pessoas entre 6 quando a ordem não importa"
+    ],
+    [
+     "!",
+     "fatorial: o produto de todos os inteiros de 1 até o número. 4! = 4 × 3 × 2 × 1 = 24"
+    ],
+    [
+     "k",
+     "o número de pessoas da comissão, que aqui pode ser 2, 3, 4, 5 ou 6"
+    ]
+   ]
+  },
+  "pista": "Decida o que você escolhe primeiro. Ou você separa por tamanho de comissão (2, 3, 4, 5 e 6 pessoas) e multiplica cada caso pelo número de escolhas de líder, ou escolhe o líder antes de todo mundo e só depois decide quem vai acompanhá-lo.",
+  "passos": [
+   {
+    "faz": "Conte os grupos possíveis de cada tamanho",
+    "conta": "C(6, 2) = 15 | C(6, 3) = 20 | C(6, 4) = 15 | C(6, 5) = 6 | C(6, 6) = 1",
+    "porque": "C(6, k) (combinação) é o número de grupos de k pessoas entre as 6, sem ordem. Por exemplo, C(6, 2) = (6 × 5)/(2 × 1) = 15: divide-se por 2 × 1 porque Ana e Bruno é o mesmo grupo que Bruno e Ana; C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) = 20. Escolher 4, 5 ou 6 é o mesmo que escolher os 2, 1 ou 0 que ficam fora: 15, 6 e 1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique cada grupo pelo número de líderes possíveis dentro dele",
+    "conta": "2 × 15 = 30 | 3 × 20 = 60 | 4 × 15 = 60 | 5 × 6 = 30 | 6 × 1 = 6",
+    "porque": "Num grupo de k pessoas há k maneiras de escolher quem será o líder. Como o enunciado diz que mudar o líder já é outra composição, cada grupo precisa ser contado k vezes.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some os cinco casos",
+    "conta": "30 + 60 + 60 + 30 + 6 = 186",
+    "porque": "Os cinco tamanhos são situações que não se misturam: uma comissão não pode ter 3 e 4 pessoas ao mesmo tempo. Casos que não se sobrepõem se somam: 186, alternativa E.",
+    "tipo": "concluir"
+   },
+   {
+    "faz": "Confirme que a comissão de 1 pessoa ficou de fora",
+    "conta": "1 × C(6, 1) = 6 | 186 + 6 = 192",
+    "porque": "A comissão de 1 pessoa não vale (mínimo 2); se entrasse, o total seria 192, a alternativa D.",
+    "tipo": "eliminar"
+   }
+  ],
+  "resposta": "Alternativa E — 186 composições diferentes",
+  "checagem": "Refaça por um caminho completamente diferente. Escolha primeiro o líder: 6 maneiras. Depois, cada uma das 5 pessoas restantes ou entra ou não entra na comissão: 2 × 2 × 2 × 2 × 2 = 32 possibilidades. Dessas 32, uma é não entra ninguém, que deixaria a comissão com o líder sozinho, proibido pelo enunciado. Sobram 31. Total: 6 × 31 = 186. Bate com a soma anterior.",
+  "erradas": {
+   "A": "204 não confere: o engano mais perto é somar as comissões de 1 pessoa (192, alternativa D); 204 não sai de nenhuma contagem por tamanho, que dá 30 + 60 + 60 + 30 + 6 = 186.",
+   "B": "210 não confere: nem contando também a comissão de 1 pessoa (192) se chega a 210; a soma certa por tamanho é 30 + 60 + 60 + 30 + 6 = 186.",
+   "C": "Quem chegou a 192 pelo caminho do líder (6 × 32) e, na hora de tirar as 6 comissões de uma pessoa só, somou em vez de subtrair: 192 + 6 = 198. O caso proibido tem de sair da conta, não entrar de novo.",
+   "D": "Quem fez tudo certo mas começou em k = 1, incluindo as 6 comissões formadas por uma única pessoa (que seria o próprio líder): 186 + 6 = 192. O enunciado pede no mínimo 2 pessoas, então esse caso não vale."
+  },
+  "armadilha": "Esquecer o mínimo de 2 pessoas e incluir as 6 comissões de uma pessoa só leva a 192, a alternativa D.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Quantas composições de comissão (2 a 6 pessoas entre 6, com um líder) são possíveis.",
+   "chave": "Para cada tamanho k, C(6,k) grupos vezes k líderes; somar de k = 2 a 6: 30 + 60 + 60 + 30 + 6.",
+   "cuidado": "O mínimo é 2 pessoas: incluir a comissão de uma só soma 6 e leva a 192, que está entre as alternativas."
+  }
+ },
+ "6bc6b76c": {
+  "antes": {
+   "texto": "A loja perto da casa de Verônica não é uma loja qualquer: é uma loja específica, entre as 9. Quando um elemento já está decidido, ele sai da conta e o conjunto de escolha diminui. Como o tamanho dos grupos muda conforme essa loja ser ou não de Verônica, a questão se parte em dois casos que não podem acontecer juntos. Casos que não acontecem juntos se somam no fim.",
+   "formulas": [
+    "C(n,p) = n! ÷ (p! × (n − p)!)",
+    "C(n,p) = C(n, n − p)"
+   ],
+   "simbolos": [
+    [
+     "C(8,5)",
+     "combinação: de quantos jeitos escolher 5 lojas entre 8 quando a ordem não importa"
+    ],
+    [
+     "n!",
+     "fatorial de n — o produto de n por todos os inteiros abaixo dele até 1; 4! = 4 × 3 × 2 × 1 = 24"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Separe em dois casos",
+    "conta": "",
+    "porque": "O enunciado dá dois cenários com tamanhos diferentes: se L é de Verônica ela fica com 6 lojas; se não é, ela fica com 4. Ou L é dela, ou não é — não existe meio caminho, então os dois casos não se sobrepõem.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Caso 1 — L é de Verônica",
+    "conta": "C(8, 5) = C(8, 3) = (8 × 7 × 6)/(3 × 2 × 1) → 336/6 → 56",
+    "porque": "Ela fica com 6 lojas e uma já está decidida (a L): faltam 5, escolhidas entre as outras 8; Vanessa recebe as 3 que sobram. C(8, 5) (combinação) é o número de grupos de 5 entre 8, sem ordem; escolher as 5 dela é o mesmo que escolher as 3 que ficam de fora, então C(8, 5) = C(8, 3). Em 8 × 7 × 6 cada trio aparece nas suas 3 × 2 × 1 = 6 ordens, por isso divide por 6.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Caso 2 — L não é de Verônica",
+    "conta": "C(8, 4) = (8 × 7 × 6 × 5)/(4 × 3 × 2 × 1) → 1680/24 → 70",
+    "porque": "Agora ela fica com 4 lojas e nenhuma delas pode ser a L, então as 4 saem das outras 8. Vanessa recebe as 5 restantes, que incluem a L.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some os dois casos",
+    "conta": "56 + 70 = 126",
+    "porque": "Cada divisão possível de lojas aparece em um caso só, nunca nos dois. Nessa situação o total é a soma simples, sem descontar nada: 126, alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 126 maneiras",
+  "checagem": "Conte pelo lado de Vanessa. No caso 1 ela fica com 3 lojas, todas entre as 8 que não são a L: C(8,3) = 56. No caso 2 ela fica com 5 lojas, sendo a L obrigatória e as outras 4 entre as 8 restantes: C(8,4) = 70. Soma: 56 + 70 = 126. Contando pela outra pessoa o resultado tem de bater — e bate.",
+  "erradas": {
+   "A": "135 não confere. Com a loja vizinha, Verônica escolhe mais 5 das outras 8, C(8,5) = 56; sem ela, escolhe 4 das 8, C(8,4) = 70. Total 126.",
+   "B": "108 não confere: é 18 a menos que 126; nenhum caso fica contado duas vezes, porque a loja L está com Verônica no caso 1 e com Vanessa no caso 2.",
+   "C": "117 não confere: é 126 − 9, como se a loja L tivesse sido contada duas vezes; não foi, os dois casos são separados.",
+   "D": "144 não confere: é 126 + 18; os dois casos já cobrem todas as divisões, não há nada a acrescentar."
+  },
+  "armadilha": "Achar que a loja L foi contada duas vezes e descontá-la (126 − 9 = 117, alternativa C): os dois casos não se sobrepõem, então só se somam, 56 + 70 = 126.",
+  "essencial": {
+   "pede": "De quantas maneiras as 9 lojas são divididas entre as duas, conforme a loja perto da casa de Verônica.",
+   "chave": "Separar em dois casos pela loja L: dela, C(8,5) = 56; não dela, C(8,4) = 70. Somar.",
+   "cuidado": "No caso 1 uma das 6 lojas já está decidida: são 5 escolhas entre 8. Não some nem desconte 9 ao final."
+  }
  }
 }
