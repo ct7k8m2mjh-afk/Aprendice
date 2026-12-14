@@ -1385,14 +1385,14 @@
    "passos": [
     {
      "faz": "Conte as vitórias de João para cada j",
-     "conta": "j = 1, 2, 3, 4, 5, 6 → j × j = 1, 4, 9, 16, 25, 36",
-     "porque": "João vence se os dois dados de Artur estão entre 1 e j: são j opções para cada dado, j × j pares.",
+     "conta": "1 × 1 = 1 | 2 × 2 = 4 | 3 × 3 = 9 | 4 × 4 = 16 | 5 × 5 = 25 | 6 × 6 = 36",
+     "porque": "Seja j o número de João. Ele vence quando o maior dado de Artur não passa de j (o empate é dele), isto é, quando os dois dados de Artur ficam entre 1 e j: j opções para cada dado, j × j pares.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os casos de João",
-     "conta": "1 + 4 + 9 + 16 + 25 + 36 = 91 → P(João) = 91/216",
-     "porque": "Os seis valores de j não se misturam, então os casos se somam e se dividem pelos 216 resultados.",
+     "conta": "1 + 4 + 9 + 16 + 25 + 36 = 91 | P(João) = 91/216",
+     "porque": "Os seis valores de j não se misturam, então os casos se somam. Os três dados dão 6 × 6 × 6 = 216 resultados, e a chance é casos favoráveis sobre o total.",
      "tipo": "calcular"
     },
     {
@@ -1403,26 +1403,20 @@
     },
     {
      "faz": "Compare as duas chances",
-     "conta": "125/216 > 91/216 → Artur tem a maior chance",
-     "porque": "Mesmo denominador: basta comparar os numeradores.",
+     "conta": "125/216 > 91/216",
+     "porque": "Mesmo denominador: basta comparar os numeradores. Artur tem a maior chance, 125/216: alternativa E.",
      "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "Artur, 125/216 → alternativa E",
-     "porque": "A alternativa precisa dizer o jogador certo e a probabilidade certa.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — Artur, com probabilidade de 125/216",
    "checagem": "Conte direto as vitórias de Artur: se João tira j, Artur vence nos 36 − j² pares restantes: 35 + 32 + 27 + 20 + 11 + 0 = 125. Com as 91 de João, dá 216, todos os resultados.",
    "erradas": {
     "A": "2/3 sai de pensar que cada um dos três dados tem a mesma chance de ser o maior e Artur tem 2 dos 3 dados; isso esquece os empates, que são todos de João.",
-    "B": "4/9 não confere: João vence em 91 dos 216 resultados (91/216 ≈ 0,42), e 4/9 = 96/216. Além disso, Artur tem chance maior que João.",
-    "C": "C troca os jogadores: 91/216 é a chance de João, não a de Artur; a de Artur é 1 − 91/216 = 125/216.",
-    "D": "D traz a chance certa de João, 91/216, mas ela é menor que a de Artur (125/216); João não é quem tem a maior probabilidade."
+    "B": "4/9 não confere. O engano que chega perto é calcular a chance de João, 91/216 ≈ 0,42, e achar que ela é a maior; mas 4/9 = 96/216, e Artur tem 125/216.",
+    "C": "91/216 é a chance de João, não a de Artur; a de Artur é 1 − 91/216 = 125/216.",
+    "D": "91/216 é mesmo a chance de João, mas ela é menor que a de Artur (125/216): João não é quem tem a maior probabilidade."
    },
-   "armadilha": "O empate é de João: por isso o raciocínio \"2 dados contra 1, logo 2/3\" falha, e a conta precisa considerar os empates.",
+   "armadilha": "O empate é de João: o raciocínio \"2 dados contra 1, logo 2/3\" leva à alternativa A e falha porque ignora que todo empate vai para João.",
    "alerta": "",
    "essencial": {
     "pede": "Qual jogador tem mais chance de vencer e com que probabilidade.",
@@ -1438,15 +1432,11 @@
   ],
   "quadro": [
    {
-    "linha": "João vence: 1 + 4 + 9 + 16 + 25 + 36 = 91",
+    "linha": "1 + 4 + 9 + 16 + 25 + 36 = 91 | P(João) = 91/216",
     "nota": "j × j pares de Artur para cada j"
    },
    {
-    "linha": "P(João) = 91/216",
-    "nota": "dividir pelos 216 resultados"
-   },
-   {
-    "linha": "P(Artur) = 1 − 91/216 = 125/216",
+    "linha": "P(Artur) = 1 − 91/216 → (216 − 91)/216 → 125/216",
     "nota": "evento complementar"
    },
    {
@@ -1464,7 +1454,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa5c4b4d6": {
   "n": "128",

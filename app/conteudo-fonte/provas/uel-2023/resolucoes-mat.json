@@ -600,21 +600,21 @@
    "antes": {
     "texto": "As dicas cortam quase todas as matrizes. A dica I diz que a₄₄ = 1. A II diz que nenhum outro elemento da diagonal é 1. A III diz que a matriz é simétrica: todo 1 fora da diagonal vem com o seu espelho. Sobram exatamente dois uns, que formam um único par (i, j) e (j, i). A probabilidade é casos favoráveis dividido pelos casos possíveis desse espaço reduzido.",
     "formulas": [
-     "probabilidade = casos favoráveis ÷ casos possíveis",
-     "C(n, 2) = n·(n − 1)/2"
+     "probabilidade = casos favoráveis/casos possíveis",
+     "C(n, 2) = (n × (n − 1))/2"
     ],
     "simbolos": [
      [
-      "a_{i,j}",
+      "aᵢⱼ",
       "elemento da linha i e coluna j"
      ],
      [
       "diagonal",
-      "elementos a_{i,i}, com linha igual à coluna"
+      "elementos aᵢᵢ, com linha igual à coluna"
      ],
      [
       "simétrica",
-      "a_{i,j} = a_{j,i}: a matriz é igual ao seu espelho pela diagonal"
+      "aᵢⱼ = aⱼᵢ: a matriz é igual ao seu espelho pela diagonal"
      ]
     ]
    },
@@ -622,32 +622,32 @@
    "passos": [
     {
      "faz": "Aplique as dicas I e II",
-     "conta": "a₄₄ ≠ 0 → a₄₄ = 1 | a_{i,i} = 0 para i ≠ 4",
-     "porque": "Só existem entradas 0 e 1, então a₄₄ é 1. Pela II, nenhum outro elemento da diagonal pode ser 1.",
+     "conta": "a₄₄ ≠ 0 → a₄₄ = 1 | aᵢᵢ = 0 para i ≠ 4",
+     "porque": "aᵢⱼ é o número na linha i e coluna j da matriz (a tabela 7 × 7); a diagonal são as posições com linha igual à coluna, aᵢᵢ. Só existem entradas 0 e 1, então a₄₄ é 1 (dica I). Pela dica II, nenhum outro elemento da diagonal pode ser 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique a dica III",
-     "conta": "3 − 1 = 2 uns fora da diagonal → um par a_{i,j} = a_{j,i} = 1, com i < j",
-     "porque": "Pela simetria, cada 1 fora da diagonal tem o seu espelho; dois uns formam exatamente um par.",
+     "conta": "3 − 1 = 2",
+     "porque": "Sobram 2 uns fora da diagonal. Pela dica III, cada 1 em aᵢⱼ tem o espelho aⱼᵢ = 1, então os dois uns formam exatamente um par espelhado.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os pares possíveis",
-     "conta": "C(7, 2) = (7·6)/2 = 21",
-     "porque": "O par é escolhido entre os pares de índices distintos {i, j}, todos igualmente prováveis.",
+     "conta": "C(7, 2) = (7 × 6)/2 → 21",
+     "porque": "O par espelhado é definido por dois índices diferentes {i, j} de 1 a 7 (o 4 pode entrar, como em {4, 6}). C(7, 2) conta esses pares sem ordem: 7 × 6 em ordem, divididos por 2. O sorteio é honesto, então as 21 possibilidades têm a mesma chance.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte o caso favorável",
-     "conta": "a₆₄ = 1 ⇔ par {4, 6} → 1 caso",
-     "porque": "Se a₆₄ = 1, então a₄₆ = 1 e os três uns já estão definidos.",
+     "conta": "a₆₄ = a₄₆ = 1",
+     "porque": "a₆₄ = 1 só acontece quando o par escolhido é {4, 6}, com o espelho a₄₆ = 1: 1 caso.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a probabilidade",
-     "conta": "P = 1/21 → alternativa B",
-     "porque": "Um caso favorável em 21 possíveis.",
+     "conta": "P = 1/21",
+     "porque": "Probabilidade é casos favoráveis sobre casos possíveis: um caso em 21, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -655,11 +655,11 @@
    "checagem": "Conte pelo triângulo acima da diagonal: são 1 + 2 + 3 + 4 + 5 + 6 = 21 posições, e o 1 de cima fica em exatamente uma delas. A posição a₄₆ é uma das 21, então P = 1/21.",
    "erradas": {
     "A": "Quem marca A trata a₆₄ como uma moeda: ou vale 0 ou vale 1, então 1/2. Mas os dois casos não têm a mesma chance: das 21 matrizes possíveis, só 1 tem a₆₄ = 1.",
-    "C": "1/28 sai de contar as 28 posições do triângulo superior com a diagonal, 7·8/2 = 28; a dica II proíbe a diagonal fora de a₄₄.",
+    "C": "1/28 sai de contar as 28 posições do triângulo superior com a diagonal, (7 × 8)/2 = 28; a dica II proíbe a diagonal fora de a₄₄.",
     "D": "3/49 sai de ignorar as dicas: 3 uns espalhados em 49 entradas. As dicas reduzem o espaço a 21 matrizes.",
     "E": "Quem marca E vê que 2 dos 3 uns ficam fora da diagonal e faz 2/3. Mas esses 2 uns formam um par espelhado, com 21 lugares possíveis. Só um inclui a₆₄: 1/21."
    },
-   "armadilha": "O espaço amostral não são as 49 entradas: as dicas deixam só 21 matrizes possíveis.",
+   "armadilha": "O espaço amostral não são as 49 entradas: quem espalha 3 uns em 49 entradas chega a 3/49, alternativa D. As dicas deixam só 21 matrizes possíveis.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de a₆₄ = 1 entre as matrizes que obedecem às dicas.",
@@ -675,11 +675,11 @@
   ],
   "quadro": [
    {
-    "linha": "a₄₄ = 1 | 3 − 1 = 2",
+    "linha": "3 − 1 = 2",
     "nota": "uns que sobram fora da diagonal"
    },
    {
-    "linha": "C(7, 2) = (7·6)/2 = 21",
+    "linha": "C(7, 2) = (7 × 6)/2 → 21",
     "nota": "pares simétricos possíveis"
    },
    {
@@ -697,7 +697,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa6a3b07e": {
   "n": "52",

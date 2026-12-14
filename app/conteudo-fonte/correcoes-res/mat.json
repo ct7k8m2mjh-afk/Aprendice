@@ -34749,5 +34749,157 @@
    "chave": "Somar três casos, um por cor, com denominador 15 × 14 = 210: (30 + 20 + 12) ÷ 210.",
    "cuidado": "Mesma cor são três contas, não uma; e a bola não volta, então o segundo denominador é 14."
   }
+ },
+ "e6f69a62": {
+  "antes": {
+   "texto": "Esta questão tem duas partes: primeiro uma investigação de lógica, depois uma conta curta de probabilidade. Na lógica, o jeito seguro é testar uma hipótese por vez — suponha que o criminoso é o Álvaro e veja quem mentiu; depois repita supondo Bernardo; depois Cláudio. Em cada teste, cada declaração é verdadeira ou falsa, e o enunciado exige exatamente uma verdade e duas mentiras. As hipóteses que não respeitam essa contagem estão eliminadas, e só as que sobram entram na probabilidade, todas com o mesmo peso.",
+   "formulas": [
+    "P = casos compatíveis com o que se procura/casos que sobraram"
+   ],
+   "simbolos": [
+    [
+     "V e F",
+     "verdadeiro e falso — o valor de cada declaração dentro de uma hipótese"
+    ],
+    [
+     "P",
+     "probabilidade, aqui lida em por cento"
+    ],
+    [
+     "1/2",
+     "a fração um meio, igual a 0,5 ou 50 %"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Teste a hipótese o criminoso é Álvaro",
+    "conta": "Álvaro F, Bernardo F, Cláudio V → 1 verdade",
+    "porque": "Álvaro disse que foi Cláudio, o que seria falso. Bernardo disse que foi ele mesmo, também falso. Cláudio disse que não foi Bernardo, e nessa hipótese isso é verdade. Uma verdade e duas mentiras: compatível com o enunciado.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Teste a hipótese o criminoso é Bernardo",
+    "conta": "Álvaro F, Bernardo V, Cláudio F → 1 verdade",
+    "porque": "Álvaro acusou Cláudio, falso. Bernardo confessou, verdadeiro. Cláudio disse que não foi Bernardo, agora falso. De novo uma verdade e duas mentiras: também compatível.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Teste a hipótese o criminoso é Cláudio",
+    "conta": "Álvaro V, Bernardo F, Cláudio V → 2 verdades",
+    "porque": "Se foi Cláudio, a acusação de Álvaro é verdadeira e a frase de Cláudio (não foi Bernardo) também é verdadeira. Isso dá duas verdades, e o enunciado garante que há apenas uma: essa hipótese está eliminada.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Conte os cenários que sobraram",
+    "conta": "2 cenários: criminoso Álvaro ou criminoso Bernardo",
+    "porque": "Os dados não dão nenhuma informação a mais que distinga um do outro, então os dois cenários restantes têm o mesmo peso. É só entre eles que a probabilidade pode ser calculada.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule a probabilidade pedida",
+    "conta": "1/2 = 0,5 = 50 %",
+    "porque": "Probabilidade é casos favoráveis sobre casos possíveis: Bernardo é o criminoso em 1 dos 2 cenários possíveis. Vale checar as outras afirmações: Álvaro também tem 50 % (e não 100 %), Cláudio mente só no cenário Bernardo, ou seja 50 %, e Álvaro mente nos dois cenários, logo a chance de ele ter dito a verdade é 0 %.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — a probabilidade de Bernardo ser o criminoso é de 50 %",
+  "checagem": "Elimine Cláudio sem testar hipótese nenhuma. As falas de Bernardo (fui eu) e de Cláudio (não foi Bernardo) dizem coisas opostas: uma delas é sempre verdadeira, qualquer que seja o criminoso. Como o total de verdades é 1, essa verdade já está usada — e portanto Álvaro mente com certeza. Se Álvaro mente, não foi Cláudio, e sobram apenas Álvaro e Bernardo: 1 em 2, ou seja, 50 %.",
+  "erradas": {
+   "A": "O aluno encontra apenas o cenário em que o criminoso é Bernardo, no qual Cláudio de fato mente, e conclui 100 %. Mas no cenário em que o criminoso é Álvaro a frase de Cláudio (não foi Bernardo) é verdadeira. Logo Cláudio mente em 1 dos 2 cenários: 50 %.",
+   "B": "O aluno descarta o cenário do Bernardo supondo que ninguém confessaria um crime, e fica só com Álvaro: 100 %. O enunciado não diz nada sobre quem confessa ou não; a única regra é duas mentiras e uma verdade, e o cenário Bernardo respeita essa regra.",
+   "D": "O aluno não elimina o cenário do Cláudio e divide a probabilidade igualmente entre os três suspeitos: 1/3. A condição de uma verdade e duas mentiras elimina Cláudio, porque com ele haveria duas declarações verdadeiras.",
+   "E": "O aluno aplica os 50 % automaticamente a qualquer afirmação, por existirem dois cenários. Mas Álvaro acusa Cláudio, que está eliminado nos dois cenários: Álvaro mente nos dois, e a chance de ele ter dito a verdade é 0 %."
+  },
+  "armadilha": "A condição duas mentiras e uma verdade não é enfeite: ela elimina Cláudio antes de qualquer divisão. Quem divide entre os três suspeitos chega a 1/3, alternativa D; o certo é 1 em 2.",
+  "essencial": {
+   "pede": "Qual afirmação de probabilidade sobre o crime vale, sabendo que há uma verdade e duas mentiras.",
+   "chave": "Testar cada suspeito: com Cláudio seriam duas verdades, então sobram Álvaro e Bernardo.",
+   "cuidado": "A regra de uma verdade e duas mentiras elimina um suspeito antes de dividir: é 1 em 2, não 1 em 3."
+  }
+ },
+ "ea7808d7": {
+  "antes": {
+   "texto": "Quando a quantidade que interessa é desconhecida, dá-se um nome a ela: chame de x o número de engenheiros. Como são 81 profissionais no total e cada um é de uma formação ou da outra, os administradores são 81 − x. Dois sorteados formam um par, e contar pares sem ordem é uma combinação; já os pares de formações diferentes se contam de outro jeito, porque cada engenheiro pode formar par com cada administrador. Igualar a probabilidade dada ao que foi contado gera uma equação do 2.º grau, e a palavra maioria é o que decide qual das duas raízes serve.",
+   "formulas": [
+    "C(81, 2) = (81 × 80)/2",
+    "pares com formações diferentes = x × (81 − x)",
+    "x = (−b ± √Δ)/(2a), com Δ = b² − 4ac"
+   ],
+   "simbolos": [
+    [
+     "x",
+     "o número de engenheiros — a quantidade que não se conhece"
+    ],
+    [
+     "C(81,2)",
+     "combinação: de quantos jeitos escolher 2 pessoas entre 81 quando a ordem não importa"
+    ],
+    [
+     "Δ",
+     "delta — a conta b² − 4ac (b² quer dizer b × b), feita com os três números da equação escrita na forma ax² + bx + c = 0; aqui a = 1, b = −81 e c = 1 134. O delta diz se a equação do 2.º grau tem raiz e quais são"
+    ],
+    [
+     "±",
+     "mais ou menos — a fórmula manda fazer duas contas, uma somando e outra subtraindo a raiz, e por isso ela entrega duas respostas"
+    ],
+    [
+     "√2 025",
+     "raiz quadrada de 2 025 — o número que multiplicado por si mesmo dá 2 025"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Dê nome às quantidades",
+    "conta": "engenheiros = x, administradores = 81 − x",
+    "porque": "Todos os 81 têm formação apenas em engenharia ou apenas em administração, sem ninguém de fora e sem ninguém nas duas. Então, sabendo x, o outro grupo é o que falta para 81.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte todos os pares possíveis de sorteados",
+    "conta": "C(81, 2) = (81 × 80)/2 → 6 480/2 → 3 240",
+    "porque": "São dois sorteados entre 81 e não importa quem saiu primeiro, porque os dois escrevem a mesma resenha. Multiplicar 81 × 80 conta cada par duas vezes (uma em cada ordem), e por isso se divide por 2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte os pares de formações diferentes",
+    "conta": "x × (81 − x)",
+    "porque": "Um par misto tem um engenheiro e um administrador. Para cada um dos x engenheiros existem 81 − x administradores possíveis, e cada combinação dessas aparece uma única vez, porque os dois escolhidos vêm de grupos diferentes.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte a equação com a probabilidade dada",
+    "conta": "(x × (81 − x))/3 240 = 7/20 → x × (81 − x) = (7 × 3 240)/20 → x × (81 − x) = 1 134",
+    "porque": "Probabilidade é casos favoráveis sobre casos possíveis, e o enunciado diz que esse valor é 7/20. O 3 240 que divide passa multiplicando.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva a equação do 2.º grau",
+    "conta": "x² − 81x + 1 134 = 0 | Δ = 81² − 4 × 1 134 → 6 561 − 4 536 → 2 025 | x = (81 + 45)/2 = 63 | x = (81 − 45)/2 = 18",
+    "porque": "Abrindo x × (81 − x) = 1 134 vem 81x − x² = 1 134, que organizado dá x² − 81x + 1 134 = 0. Pela fórmula de Bhaskara, x = (81 ± √Δ)/2, em que Δ (delta) = b² − 4ac com a = 1, b = −81 e c = 1 134; √2 025 = 45, porque 45 × 45 = 2 025. As duas raízes, 63 e 18, somam 81, como tem de ser.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use a palavra maioria e responda o que foi pedido",
+    "conta": "63 − 18 = 45",
+    "porque": "A maioria é de engenheiros, então são 63 engenheiros e 18 administradores. A pergunta é quanto um grupo supera o outro, a diferença: 45, alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 45 (são 63 engenheiros e 18 administradores)",
+  "checagem": "Substitua de volta. Com 63 engenheiros e 18 administradores, os pares mistos são 63 × 18 = 1 134, e 1 134/3 240 = 0,35 = 35 %, que é exatamente 7/20. Confira também a soma: 63 + 18 = 81 profissionais.",
+  "erradas": {
+   "B": "29 não confere: diferença 29 daria 55 engenheiros e 26 administradores, e (55 × 26)/3 240 ≈ 0,44, e não 7/20 = 0,35.",
+   "C": "33 não confere: diferença 33 daria 57 engenheiros e 24 administradores, e (57 × 24)/3 240 ≈ 0,42, e não 7/20 = 0,35.",
+   "D": "37 não confere: diferença 37 daria 59 engenheiros e 22 administradores, e (59 × 22)/3 240 ≈ 0,40, e não 7/20 = 0,35.",
+   "E": "41 não confere: diferença 41 daria 61 engenheiros e 20 administradores, e (61 × 20)/3 240 ≈ 0,38, e não 7/20 = 0,35."
+  },
+  "armadilha": "A pergunta não é quantos engenheiros há, é quanto um grupo supera o outro: quem para em x = 63 não encontra seu número na lista. E os pares mistos são x × (81 − x), não uma combinação.",
+  "essencial": {
+   "pede": "Em quanto os engenheiros superam os administradores, dada a probabilidade de pares mistos.",
+   "chave": "Montar (x × (81 − x))/3 240 = 7/20 e usar a maioria para escolher x = 63.",
+   "cuidado": "A pergunta é a diferença 63 − 18, não a quantidade de engenheiros."
+  }
  }
 }

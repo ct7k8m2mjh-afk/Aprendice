@@ -1265,7 +1265,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Com reposição, cada sorteio tem 101 resultados e a dupla ordenada tem 101 · 101 = 101² resultados igualmente prováveis. Primeiro conte os empates, que são o caso mais fácil. Os pares restantes se dividem meio a meio entre segunda maior e segunda menor, porque trocar a ordem das bolas transforma um caso no outro.",
+    "texto": "Com reposição, cada sorteio tem 101 resultados e a dupla ordenada tem 101 × 101 = 101² resultados igualmente prováveis. Primeiro conte os empates, que são o caso mais fácil. Os pares restantes se dividem meio a meio entre segunda maior e segunda menor, porque trocar a ordem das bolas transforma um caso no outro.",
     "formulas": [
      "probabilidade = (casos favoráveis)/(casos possíveis)",
      "P1 + P2 + P3 = 1",
@@ -1274,7 +1274,7 @@
     "simbolos": [
      [
       "101²",
-      "101 · 101 = 10 201 pares ordenados (primeira, segunda)"
+      "101 × 101 = 10 201 pares ordenados (primeira, segunda)"
      ],
      [
       "P1, P2, P3",
@@ -1290,38 +1290,38 @@
    "passos": [
     {
      "faz": "Conte os resultados possíveis",
-     "conta": "101 · 101 → 101² = 10 201 pares ordenados",
-     "porque": "A bola volta para a urna, então o segundo sorteio também tem 101 opções.",
+     "conta": "101 × 101 → 10 201",
+     "porque": "A bola volta para a urna, então o segundo sorteio também tem 101 opções (bolas de 0 a 100). Cada primeira combina com cada segunda: 101² = 10 201 pares em ordem, todos com a mesma chance.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a chance de empate",
      "conta": "P3 = 101/101² → P3 = 1/101",
-     "porque": "Há um par igual para cada número de 0 a 100: (0, 0), (1, 1), ..., (100, 100). Simplificando por 101, sai 1/101.",
+     "porque": "Probabilidade é casos favoráveis sobre casos possíveis. Há um par igual para cada número de 0 a 100: (0, 0), (1, 1), ..., (100, 100). Simplificando por 101, sai 1/101.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida o resto ao meio",
-     "conta": "(101² − 101)/2 = (10 201 − 101)/2 → 5050 pares",
-     "porque": "Para cada par com a segunda maior, trocar a ordem dá um par com a segunda menor, e vice-versa. Por isso os dois grupos têm o mesmo tamanho.",
+     "conta": "10 201 − 101 = 10 100 | 10 100/2 = 5050",
+     "porque": "Tirados os 101 empates, para cada par com a segunda maior, trocar a ordem dá um par com a segunda menor, e vice-versa. Por isso os dois grupos têm o mesmo tamanho.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue os três valores à alternativa",
-     "conta": "P1 = P2 = 5050/101² | P3 = 1/101 → alternativa A",
-     "porque": "É exatamente o trio que aparece na alternativa A.",
+     "faz": "Escreva as três chances",
+     "conta": "P1 = P2 = 5050/101² | P3 = 1/101",
+     "porque": "Cada grupo de 5050 pares dividido pelo total 101². É exatamente o trio da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — P1 = P2 = 5050/101² e P3 = 1/101",
    "checagem": "Some: 5050 + 5050 + 101 = 10 201 = 101², então P1 + P2 + P3 = 1. Pela soma 0 + 1 + ... + 100 = 5050 também se chega aos pares com a segunda maior: se a primeira é k, a segunda pode ser um dos 100 − k números acima.",
    "erradas": {
-    "B": "B não confere: 5050 + 5149 + 2 · 101 = 10 401, mais que 101² = 10 201, então as três chances somariam mais de 1. Além disso, P1 e P2 têm de ser iguais.",
-    "C": "C sai de contar os empates junto: 5151 = 5050 + 101 são os pares com a segunda maior ou igual. Com P3 = 2/101 a soma dá 10 504, mais que 10 201.",
-    "D": "D não confere: há só 101 empates em 10 201 pares, então P3 = 1/101, e P1 e P2 têm de ser iguais por simetria.",
-    "E": "E não confere: 50/101 = 5050/101², então as três chances seriam iguais e somariam 15 150/10 201, mais que 1."
+    "B": "5149 não confere. O engano que chega perto é juntar os empates a um dos lados (5050 + 101 = 5151, alternativa C). Teste: com P3 = 2/101 são 202 empates, e 5050 + 5149 + 202 = 10 401, mais que os 10 201 pares; além disso, P1 e P2 têm de ser iguais.",
+    "C": "5151 = 5050 + 101 conta os empates junto (segunda maior ou igual). Com P3 = 2/101 são 202 empates, e 5151 + 5151 + 202 = 10 504, mais que os 10 201 pares.",
+    "D": "Troca P2 com P3: há só 101 empates em 10 201 pares, então P3 = 1/101, e P1 e P2 têm de ser iguais por simetria.",
+    "E": "Pôr 5050/101² também nos empates deixa as três chances iguais (50/101 = 5050/101²), como se maior, menor e igual tivessem o mesmo peso; somariam 15 150/10 201, mais que 1. Há só 101 empates: P3 = 1/101."
    },
-   "armadilha": "Os empates não entram em maior nem em menor: tire os 101 pares iguais antes de dividir ao meio.",
+   "armadilha": "Os empates não entram em maior nem em menor: quem conta \"segunda maior ou igual\" chega a 5151/101², alternativa C. Tire os 101 pares iguais antes de dividir ao meio.",
    "alerta": "",
    "essencial": {
     "pede": "As chances de a segunda bola ser maior, menor ou igual à primeira, com reposição.",
@@ -1337,24 +1337,20 @@
   ],
   "quadro": [
    {
-    "linha": "total = 101 · 101 = 10 201",
+    "linha": "101 × 101 → 10 201",
     "nota": "pares ordenados com reposição"
    },
    {
-    "linha": "P3 = 101/10 201 = 1/101",
+    "linha": "P3 = 101/101² → P3 = 1/101",
     "nota": "101 empates; simplifica por 101"
    },
    {
-    "linha": "10 201 − 101 = 10 100",
-    "nota": "pares sem empate"
-   },
-   {
-    "linha": "10 100/2 = 5050",
+    "linha": "10 201 − 101 = 10 100 | 10 100/2 = 5050",
     "nota": "metade para cada lado"
    },
    {
-    "linha": "P1 = P2 = 5050/101²",
-    "nota": "alternativa A"
+    "linha": "P1 = P2 = 5050/101² | P3 = 1/101",
+    "nota": "as três chances"
    }
   ],
   "visual": null,
@@ -1367,7 +1363,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3e1c51b1": {
   "n": "19",

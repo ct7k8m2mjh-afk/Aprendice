@@ -1644,25 +1644,25 @@
     {
      "faz": "Traduza 'José à frente'",
      "conta": "1 + X > Y → X ≥ Y",
-     "porque": "Os pontos são inteiros: 1 + X > Y é o mesmo que Y ≤ X. Empate em X e Y já basta, por causa do ponto do primeiro jogo.",
+     "porque": "Cada um joga 5 partidas, e a de José contra Maria já foi. X = vitórias de José nas 4 partidas restantes dele, Y = vitórias de Maria nas 4 dela; José termina com 1 + X pontos e Maria com Y. Os pontos são inteiros: 1 + X > Y é o mesmo que Y ≤ X. Empate em X e Y já basta, por causa do ponto do primeiro jogo.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a chance de X = Y",
-     "conta": "P(X = Y) = (1² + 4² + 6² + 4² + 1²)/(16 · 16) → P(X = Y) = 70/256 = 35/128",
-     "porque": "X e Y são independentes e têm a mesma distribuição: P(X = k e Y = k) = (C(4, k)/16)², somado de k = 0 a 4.",
+     "conta": "P(X = Y) = (1² + 4² + 6² + 4² + 1²)/(16 × 16) → 70/256",
+     "porque": "C(4, k) = 1, 4, 6, 4, 1 é o número de jeitos de vencer k das 4 partidas (k = 0 a 4), entre 2⁴ = 16 resultados igualmente prováveis. X e Y vêm de partidas diferentes (independentes) e seguem a mesma conta, então P(X = k e Y = k) = (C(4, k)/16)², somado de k = 0 a 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a simetria",
-     "conta": "P(X ≥ Y) = (1 + 70/256)/2 → P(X ≥ Y) = (326/256)/2 = 326/512 = 163/256",
+     "conta": "P(X ≥ Y) = (1 + 70/256)/2 → (326/256)/2 → 163/256",
      "porque": "P(X > Y) e P(X < Y) são iguais (José e Maria estão em situação idêntica nas 4 partidas restantes); juntas, elas são 1 − P(X = Y). Some uma delas com o empate.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some p e q e marque",
-     "conta": "p/q = 163/256 → p + q = 163 + 256 = 419 → alternativa D",
-     "porque": "163 é ímpar e 256 = 2⁸, então a fração já é irredutível: p = 163 e q = 256.",
+     "faz": "Some p e q",
+     "conta": "p + q = 163 + 256 = 419",
+     "porque": "163 é ímpar e 256 = 2⁸, então a fração já é irredutível: p = 163 e q = 256, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1674,7 +1674,7 @@
     "C": "C não confere: p + q = 257 dá 1/256, a chance de um único resultado específico das 8 partidas, como José vencer as 4 e Maria perder as 4; o pedido inclui muitos resultados.",
     "E": "E não confere: p + q = 4097 dá 1/4096 = (1/2)¹², chance de 12 partidas saírem de um jeito fixo; só 8 partidas ainda decidem a disputa."
    },
-   "armadilha": "O ponto do primeiro jogo faz o empate em X e Y valer vitória para José: a condição é X ≥ Y, não X > Y.",
+   "armadilha": "O ponto do primeiro jogo faz o empate em X e Y valer vitória para José: a condição é X ≥ Y. Quem usa X > Y chega a 93/256 e p + q = 349, que nem está entre as alternativas.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de José terminar com mais pontos que Maria, sabendo que ele venceu o confronto direto, e o valor de p + q.",
@@ -1685,24 +1685,20 @@
   "caminhos": [
    {
     "nome": "tabela de casos",
-    "ideia": "Some C(4, x) · C(4, y) para todos os pares com y ≤ x numa tabela 5 × 5: dá 163 dos 256 resultados."
+    "ideia": "Some C(4, x) × C(4, y) para todos os pares com y ≤ x numa tabela 5 × 5: dá 163 dos 256 resultados."
    }
   ],
   "quadro": [
-   {
-    "linha": "José: 1 + X | Maria: Y",
-    "nota": "pontos finais na disputa"
-   },
    {
     "linha": "1 + X > Y → X ≥ Y",
     "nota": "o ponto do 1º jogo desempata"
    },
    {
-    "linha": "P(X = Y) = (1 + 16 + 36 + 16 + 1)/256 = 70/256",
+    "linha": "P(X = Y) = (1² + 4² + 6² + 4² + 1²)/(16 × 16) → 70/256",
     "nota": "soma de (C(4, k)/16)²"
    },
    {
-    "linha": "P = (1 + 70/256)/2 = 163/256",
+    "linha": "P(X ≥ Y) = (1 + 70/256)/2 → (326/256)/2 → 163/256",
     "nota": "simetria: P(X > Y) = P(X < Y)"
    },
    {
@@ -1720,6 +1716,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

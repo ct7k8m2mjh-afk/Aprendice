@@ -1250,10 +1250,10 @@
    "antes": {
     "texto": "Dois vértices pertencem a uma mesma aresta exatamente quando são as duas pontas de uma aresta. Então os casos favoráveis são as arestas e os casos possíveis são os pares de vértices sem ordem. O trabalho real é contar arestas e vértices a partir das 12 faces pentagonais, lembrando que cada aresta é compartilhada por 2 faces e cada vértice por 3.",
     "formulas": [
-     "arestas = (faces · lados por face)/2",
-     "vértices = (faces · vértices por face)/3 (3 faces em cada vértice)",
+     "arestas = (faces × lados por face)/2",
+     "vértices = (faces × vértices por face)/3 (3 faces em cada vértice)",
      "probabilidade = (casos favoráveis)/(casos possíveis)",
-     "pares sem ordem: C(n, 2) = (n · (n − 1))/2"
+     "pares sem ordem: C(n, 2) = (n × (n − 1))/2"
     ],
     "simbolos": [
      [
@@ -1274,43 +1274,43 @@
    "passos": [
     {
      "faz": "Conte as arestas pelas faces",
-     "conta": "A = (12 · 5)/2 → A = 30",
-     "porque": "Cada pentágono tem 5 lados, mas cada aresta é lado de duas faces vizinhas, então a soma 60 conta cada aresta duas vezes.",
+     "conta": "A = (12 × 5)/2 → A = 30",
+     "porque": "O dodecaedro tem 12 faces, todas pentágonos (5 lados); cada lado de face é uma aresta, o segmento onde duas faces se encontram. Cada aresta é lado de duas faces vizinhas, então a soma 60 conta cada aresta duas vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os vértices pelas faces",
-     "conta": "V = (12 · 5)/3 → V = 20",
-     "porque": "No dodecaedro regular, 3 pentágonos se encontram em cada vértice. Euler confirma: V − A + F = 20 − 30 + 12 = 2.",
+     "conta": "V = (12 × 5)/3 → V = 20",
+     "porque": "Cada pentágono tem 5 vértices (pontas), e no dodecaedro regular 3 pentágonos se encontram em cada vértice, então 60 conta cada vértice três vezes. A relação de Euler, V − A + F = 2, confirma: 20 − 30 + 12 = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os pares de vértices",
-     "conta": "C(20, 2) = (20 · 19)/2 → 190",
-     "porque": "A escolha é de 2 vértices distintos e a ordem não importa.",
+     "conta": "C(20, 2) = (20 × 19)/2 → 190",
+     "porque": "C(20, 2) é o número de pares de 2 vértices distintos sem ordem: 20 × 19 pares em ordem, divididos por 2 porque cada par aparece duas vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
-     "conta": "30/190 → 3/19 → alternativa B",
-     "porque": "Cada aresta corresponde a um único par de vértices vizinhos. Dividindo numerador e denominador por 10, sai 3/19.",
+     "conta": "30/190 → 3/19",
+     "porque": "Dois vértices estão na mesma aresta quando são as duas pontas dela, então cada aresta é um par favorável. Probabilidade é casos favoráveis sobre casos possíveis; dividindo numerador e denominador por 10, sai 3/19: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3/19",
    "checagem": "Olhe de um vértice só: escolhido o primeiro, sobram 19 para o segundo, e só 3 deles são vizinhos (3 arestas saem de cada vértice). A chance é 3/19, a mesma.",
    "erradas": {
-    "A": "15/100 sai de contar os pares como 20²/2 = 200, sem tirar o vértice repetido: 30/200 = 15/100. O certo é (20 · 19)/2 = 190.",
-    "C": "15/190 sai de dividir as 30 arestas pelos pares com ordem, 20 · 19 = 380: 30/380 = 15/190. Ou se conta ordem em cima e embaixo, ou em nenhum.",
-    "D": "5/12 não confere: 5/12 de 190 pares dá 79,17, que não é número inteiro de pares favoráveis.",
-    "E": "2/5 não confere: 2/5 de 190 pares são 76 pares, mas o dodecaedro tem só 30 arestas."
+    "A": "15/100 sai de contar os pares como 20²/2 = 200, sem tirar o vértice repetido: 30/200 = 15/100. O certo é (20 × 19)/2 = 190.",
+    "C": "15/190 sai de dividir as 30 arestas pelos pares com ordem, 20 × 19 = 380: 30/380 = 15/190. Ou se conta ordem em cima e embaixo, ou em nenhum.",
+    "D": "5/12 não confere: nenhuma contagem de arestas e pares chega a esse valor; os enganos comuns na contagem dos pares dão valores menores que 3/19 (alternativas A e C). Teste: 5/12 de 190 pares dá 79,17, que nem é um número inteiro de pares favoráveis.",
+    "E": "2/5 não confere: nenhuma contagem de arestas e pares chega a esse valor; os enganos comuns na contagem dos pares dão valores menores que 3/19 (alternativas A e C). Teste: 2/5 de 190 pares são 76 pares, mas o dodecaedro tem só 30 arestas."
    },
-   "armadilha": "Na contagem pelas faces, cada aresta aparece duas vezes e cada vértice três: sem dividir, os números de arestas e vértices saem errados.",
+   "armadilha": "Os pares de vértices não têm ordem: quem conta 20 × 19 = 380 pares chega a 30/380 = 15/190, alternativa C; quem faz 20²/2 = 200 chega a 30/200 = 15/100, alternativa A. O certo é (20 × 19)/2 = 190.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de dois vértices sorteados do dodecaedro serem as pontas de uma aresta.",
     "chave": "30 arestas sobre C(20, 2) = 190 pares: 30/190 = 3/19.",
-    "cuidado": "Divida 12 · 5 por 2 para arestas e por 3 para vértices, e conte os pares sem ordem."
+    "cuidado": "Divida 12 × 5 por 2 para arestas e por 3 para vértices, e conte os pares sem ordem."
    }
   },
   "caminhos": [
@@ -1321,20 +1321,20 @@
   ],
   "quadro": [
    {
-    "linha": "A = (12 · 5)/2 = 30",
+    "linha": "A = (12 × 5)/2 → A = 30",
     "nota": "cada aresta em 2 faces"
    },
    {
-    "linha": "V = (12 · 5)/3 = 20",
+    "linha": "V = (12 × 5)/3 → V = 20",
     "nota": "cada vértice em 3 faces"
    },
    {
-    "linha": "C(20, 2) = (20 · 19)/2 = 190",
+    "linha": "C(20, 2) = (20 × 19)/2 → 190",
     "nota": "pares de vértices"
    },
    {
-    "linha": "30/190 = 3/19",
-    "nota": "simplifica por 10: alternativa B"
+    "linha": "30/190 → 3/19",
+    "nota": "simplifica por 10"
    }
   ],
   "visual": null,
@@ -1347,7 +1347,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P363f15d5": {
   "n": "49",

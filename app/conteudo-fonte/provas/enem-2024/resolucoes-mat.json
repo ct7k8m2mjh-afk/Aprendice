@@ -1002,39 +1002,33 @@
    "pista": "Escreva a nova chance de cada sinal com a redução como incógnita, lembrando que os dois sinais ficam iguais.",
    "passos": [
     {
-     "faz": "Dê nome à redução",
-     "conta": "vermelho: 15 → 15 − r → p = (15 − r)/60",
-     "porque": "Cada sinal perde r segundos de vermelho, e o ciclo continua de 60 s.",
+     "faz": "Escreva a chance de cada sinal",
+     "conta": "p = (15 − r)/60",
+     "porque": "Com chegada aleatória, a chance de pegar o vermelho é a fração do ciclo em que o sinal fica vermelho: hoje 15/60. Cada sinal perde r segundos de vermelho, e o ciclo continua de 60 s.",
      "tipo": "localizar"
     },
     {
      "faz": "Iguale o produto a 4/100",
      "conta": "p × p = 4/100 → p² = 4/100 → p = 2/10",
-     "porque": "Eventos independentes: a chance dos dois juntos é o produto. Probabilidade é positiva, então fica só a raiz positiva.",
+     "porque": "Eventos independentes (um sinal não muda a chance do outro): a chance dos dois juntos é o produto. p = 2/10 porque 2/10 × 2/10 = 4/100; probabilidade é positiva, então fica só a raiz positiva.",
      "tipo": "calcular"
     },
     {
      "faz": "Volte para segundos",
      "conta": "(15 − r)/60 = 2/10 → 15 − r = 60 × 2/10 → 15 − r = 12 → r = 3",
-     "porque": "O 60 que divide passa multiplicando; depois o r troca de lado com o 12.",
+     "porque": "O 60 que divide passa multiplicando; depois o r troca de lado com o 12. A pergunta é quanto o vermelho diminuiu (de 15 s para 12 s), e não quanto ele passou a durar: 3 s, alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue a redução à alternativa",
-     "conta": "redução de 3 s (15 s → 12 s) → alternativa B",
-     "porque": "A pergunta é quanto o vermelho diminuiu, e não quanto ele passou a durar.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3,00 segundos",
    "checagem": "Com 12 s de vermelho, cada sinal fica vermelho 12/60 = 1/5 do ciclo; os dois juntos, 1/5 × 1/5 = 1/25, que é 4/100. Fecha.",
    "erradas": {
     "A": "1,35 sai de tratar a chance conjunta como se fosse tempo: (1/16 − 4/100) × 60 = 1,35, com 1/16 = (15/60)². A conversão para segundos vale para cada sinal, não para o produto.",
-    "C": "9,00 não confere: com 15 − 9 = 6 s de vermelho, a chance de encontrar os dois vermelhos é 6/60 × 6/60 = 1/100, e não 4/100.",
+    "C": "9,00 não confere: nenhuma conta com os dados chega a 9. O engano comum nesta questão é usar 4/100 em cada sinal, que leva a 12,60, alternativa D. Teste: com 15 − 9 = 6 s de vermelho, a chance dos dois vermelhos fica 6/60 × 6/60 = 1/100, e não 4/100.",
     "D": "12,60 sai de usar 4/100 para cada sinal, sem tirar a raiz: (15 − r)/60 = 4/100 dá 15 − r = 2,4 e r = 12,6.",
     "E": "13,80 sai de dividir 4/100 por 2 em vez de tirar a raiz: (15 − r)/60 = 2/100 dá 15 − r = 1,2 e r = 13,8."
    },
-   "armadilha": "4/100 é a chance dos dois sinais juntos: para cada sinal vale a raiz, 2/10, e não 4/100 nem a metade disso.",
+   "armadilha": "4/100 é a chance dos dois sinais juntos: para cada sinal vale a raiz, 2/10. Quem usa 4/100 direto em cada sinal chega a 12,60, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "A redução, em segundos, do vermelho de cada sinal para que a chance de pegar os dois vermelhos seja 4/100.",
@@ -1054,15 +1048,11 @@
     "nota": "chance de cada sinal com a redução"
    },
    {
-    "linha": "p² = 4/100 → p = 2/10",
+    "linha": "p × p = 4/100 → p² = 4/100 → p = 2/10",
     "nota": "independentes: produto; raiz positiva"
    },
    {
-    "linha": "(15 − r)/60 = 2/10 → 15 − r = 12",
-    "nota": "o 60 passa multiplicando"
-   },
-   {
-    "linha": "r = 3",
+    "linha": "(15 − r)/60 = 2/10 → 15 − r = 60 × 2/10 → 15 − r = 12 → r = 3",
     "nota": "redução em segundos"
    }
   ],
@@ -1076,7 +1066,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5c6ce2a3": {
   "n": "169",
@@ -1109,41 +1102,35 @@
    "passos": [
     {
      "faz": "Conte os padrões possíveis",
-     "conta": "26 letras − o próprio A → 25 padrões",
-     "porque": "O A codificado vira outra letra; só uma das 25 é a certa.",
+     "conta": "26 − 1 = 25",
+     "porque": "O A pode ter virado qualquer uma das outras 25 letras (virar o próprio A não codificaria nada); só uma delas é o padrão certo.",
      "tipo": "localizar"
     },
     {
      "faz": "Erre a 1.ª tentativa",
-     "conta": "P(errar) = 24/25 → descarta 1 → sobram 24",
-     "porque": "Há 24 padrões errados entre 25; o testado sai da lista.",
+     "conta": "P(errar a 1.ª) = 24/25 | 25 − 1 = 24",
+     "porque": "Chance é casos que servem sobre o total: 24 padrões errados entre 25. O padrão testado sai da lista, e restam 24.",
      "tipo": "calcular"
     },
     {
      "faz": "Erre a 2.ª tentativa",
-     "conta": "P(errar) = 23/24 → descarta 1 → sobram 23",
-     "porque": "Agora são 24 candidatos, 23 deles errados.",
+     "conta": "P(errar a 2.ª) = 23/24 | 24 − 1 = 23",
+     "porque": "Agora são 24 candidatos, 23 deles errados; descartado mais um, restam 23.",
      "tipo": "calcular"
     },
     {
      "faz": "Acerte a 3.ª e multiplique",
-     "conta": "24/25 × 23/24 × 1/23 → 1/25",
-     "porque": "Entre os 23 que restam, 1 é o certo. Os 24 e os 23 se cancelam no produto.",
+     "conta": "P(acertar a 3.ª) = 1/23 | 24/25 × 23/24 × 1/23 → 1/25",
+     "porque": "Entre os 23 que restam, 1 é o certo. Errar, errar e acertar têm de acontecer um depois do outro, e chances em sequência se multiplicam. O produto 24/25 × 23/24 × 1/23 é a alternativa E; nele o 24 e o 23 se cancelam, e o valor é 1/25.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue a expressão à alternativa",
-     "conta": "24/25 × 23/24 × 1/23 → alternativa E",
-     "porque": "É o produto de errar, errar e acertar, com o denominador caindo a cada descarte.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 24/25 × 23/24 × 1/23",
    "checagem": "Pense na fila das 25 tentativas: com o descarte, o padrão certo tem a mesma chance de estar em qualquer posição dela, 1/25. O produto da alternativa E vale 1/25, e as 25 posições somam 25 × 1/25 = 1.",
    "erradas": {
-    "A": "A soma 1/25 três vezes: 3/25 é a chance de acertar em até três tentativas (na 1.ª, na 2.ª ou na 3.ª), e não apenas na terceira.",
-    "B": "B soma etapas que precisam acontecer juntas (errar e errar e acertar), que se multiplicam; a soma passa de 1, pois 24/25 + 23/24 já é maior que 1.",
-    "C": "C multiplica três acertos: 1/25 × 1/24 × 1/23 seria acertar nas três tentativas, mas as duas primeiras têm de ser erros (24/25 e 23/24).",
+    "A": "Somar 1/25 três vezes dá 3/25, a chance de acertar em até três tentativas (na 1.ª, na 2.ª ou na 3.ª), e não apenas na terceira.",
+    "B": "Somar 24/25 + 23/24 + 1/23 junta etapas que precisam acontecer juntas (errar e errar e acertar), e etapas em sequência se multiplicam; a soma até passa de 1, pois 24/25 + 23/24 já é maior que 1.",
+    "C": "1/25 × 1/24 × 1/23 seria acertar nas três tentativas, mas as duas primeiras têm de ser erros (24/25 e 23/24).",
     "D": "Quem marca D desconta o padrão descartado só no numerador (24 e depois 23 errados) e mantém 25 embaixo. O descarte também reduz o total: restam 24 e depois 23 candidatos. O certo é 24/25 × 23/24 × 1/23."
    },
    "armadilha": "\"Apenas na terceira\" exige errar as duas primeiras: os fatores de erro entram no produto, e o descarte faz o denominador cair de 25 para 24 e 23.",
@@ -1162,19 +1149,19 @@
   ],
   "quadro": [
    {
-    "linha": "1.ª: errar = 24/25",
+    "linha": "26 − 1 = 25",
+    "nota": "padrões possíveis"
+   },
+   {
+    "linha": "P(errar a 1.ª) = 24/25 | 25 − 1 = 24",
     "nota": "24 errados entre 25"
    },
    {
-    "linha": "2.ª: errar = 23/24",
+    "linha": "P(errar a 2.ª) = 23/24 | 24 − 1 = 23",
     "nota": "um padrão já descartado"
    },
    {
-    "linha": "3.ª: acertar = 1/23",
-    "nota": "1 certo entre os 23 restantes"
-   },
-   {
-    "linha": "24/25 × 23/24 × 1/23 = 1/25",
+    "linha": "P(acertar a 3.ª) = 1/23 | 24/25 × 23/24 × 1/23 → 1/25",
     "nota": "eventos em sequência se multiplicam"
    }
   ],
@@ -1188,6 +1175,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

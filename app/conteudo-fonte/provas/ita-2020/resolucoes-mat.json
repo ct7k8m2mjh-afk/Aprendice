@@ -1458,8 +1458,8 @@
     "texto": "Pense em cada 1 na posição (i, j) como uma seta de i para j. O quadrado da matriz só ganha um número diferente de zero quando duas setas se encadeiam: uma chega em j e outra sai de j (inclusive a mesma seta, quando i = j). Então M² = 0 exige que nenhuma seta se encadeie. Conte L e R separados e multiplique, porque as escolhas são independentes.",
     "formulas": [
      "P = favoráveis/possíveis",
-     "Eᵢⱼ · Eₖₗ = Eᵢₗ se j = k, e 0 se j ≠ k",
-     "eventos independentes: P(A e B) = P(A) · P(B)"
+     "Eᵢⱼ × Eₖₗ = Eᵢₗ se j = k, e 0 se j ≠ k",
+     "eventos independentes: P(A e B) = P(A) × P(B)"
     ],
     "simbolos": [
      [
@@ -1472,7 +1472,7 @@
      ],
      [
       "L² = 0",
-      "L · L é a matriz nula"
+      "L × L é a matriz nula"
      ],
      [
       "C(16, 2)",
@@ -1484,32 +1484,32 @@
    "passos": [
     {
      "faz": "Conte os casos de L",
-     "conta": "L = Eᵢⱼ → L² = Eᵢⱼ se i = j | L² = 0 se i ≠ j → 6/9 = 2/3",
-     "porque": "O produto só sobrevive quando a coluna do 1º fator é a linha do 2º, isto é, j = i. Das 9 posições, as 3 da diagonal falham e as 6 de fora servem.",
+     "conta": "9 − 3 = 6 | P(L² = 0) = 6/9 = 2/3",
+     "porque": "L² é L × L, a matriz multiplicada por ela mesma. Com um só 1 na posição (i, j), L² tem 1 na posição (i, j) se i = j (o 1 da diagonal se multiplica por ele mesmo) e é a matriz nula se i ≠ j. Das 9 posições, as 6 fora da diagonal servem.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os casos possíveis de R",
-     "conta": "C(16, 2) = (16 · 15)/2 = 120",
-     "porque": "R é qualquer escolha de 2 posições entre as 16 da matriz 4 × 4.",
+     "conta": "C(16, 2) = (16 × 15)/2 = 120",
+     "porque": "R tem dois 1 em 2 das 16 posições da matriz 4 × 4. C(16, 2) conta os jeitos de escolher 2 posições sem ordem: 16 × 15 em ordem, divididos por 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Exija duas setas fora da diagonal",
-     "conta": "posições fora da diagonal: 16 − 4 = 12 → C(12, 2) = 66",
-     "porque": "Um 1 na diagonal (seta i → i) se encadeia consigo mesmo e já faz R² ≠ 0.",
+     "faz": "Exija os dois 1 fora da diagonal",
+     "conta": "16 − 4 = 12 | C(12, 2) = (12 × 11)/2 = 66",
+     "porque": "Pense em cada 1 na posição (i, j) como uma seta de i para j: R² ganha um 1 sempre que uma seta termina onde outra começa (de i para j e depois de j para l). Um 1 na diagonal, (i, i), se encadeia consigo mesmo, então os dois 1 têm de ficar entre as 12 posições fora da diagonal.",
      "tipo": "eliminar"
     },
     {
      "faz": "Tire os pares que se encadeiam",
-     "conta": "encadeados i → j → l: 4 · 3 · 3 = 36 | pares de ida e volta contados duas vezes: C(4, 2) = 6 → 36 − 6 = 30 → 66 − 30 = 36",
-     "porque": "Para cada meio j há 3 escolhas de i ≠ j e 3 de l ≠ j. O par (i, j) com (j, i) se encadeia nos dois sentidos e foi contado duas vezes. Sobram 36 pares sem encadeamento.",
+     "conta": "4 × 3 × 3 = 36 | 36 − 6 = 30 | 66 − 30 = 36",
+     "porque": "Pares que se encadeiam: escolha o meio j (4 modos), a origem i ≠ j (3) e o fim l ≠ j (3). Os 6 pares de ida e volta, (i, j) com (j, i), foram contados duas vezes, então se tira 6. Sobram 36 escolhas sem encadeamento.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as duas probabilidades",
-     "conta": "P(R² = 0) = 36/120 = 3/10 → (2/3) · (3/10) = 6/30 = 1/5 → alternativa B",
-     "porque": "L e R são sorteados de forma independente, e o enunciado pede os dois eventos ao mesmo tempo (\"e\").",
+     "conta": "P(R² = 0) = 36/120 = 3/10 | 2/3 × 3/10 → 6/30 → 1/5",
+     "porque": "L e R são sorteados de forma independente, e o enunciado pede os dois eventos ao mesmo tempo (\"e\"), então as chances se multiplicam: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1537,23 +1537,23 @@
   ],
   "quadro": [
    {
-    "linha": "P(L² = 0) = 6/9 = 2/3",
+    "linha": "9 − 3 = 6 | P(L² = 0) = 6/9 = 2/3",
     "nota": "L: o 1 fora da diagonal"
    },
    {
-    "linha": "C(16, 2) = 120",
+    "linha": "C(16, 2) = (16 × 15)/2 = 120",
     "nota": "todas as matrizes R"
    },
    {
-    "linha": "C(12, 2) = 66",
+    "linha": "16 − 4 = 12 | C(12, 2) = (12 × 11)/2 = 66",
     "nota": "os dois 1 fora da diagonal"
    },
    {
-    "linha": "66 − (36 − 6) = 36",
+    "linha": "4 × 3 × 3 = 36 | 36 − 6 = 30 | 66 − 30 = 36",
     "nota": "tira os pares encadeados"
    },
    {
-    "linha": "(2/3) · (36/120) = (2/3) · (3/10) = 1/5",
+    "linha": "P(R² = 0) = 36/120 = 3/10 | 2/3 × 3/10 → 6/30 → 1/5",
     "nota": "independentes: multiplica"
    }
   ],
@@ -1567,7 +1567,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P844b0b43": {
   "n": "50",

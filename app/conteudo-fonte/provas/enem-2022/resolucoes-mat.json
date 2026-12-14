@@ -2066,7 +2066,7 @@
    "passos": [
     {
      "faz": "Traduza o que falta para cada time",
-     "conta": "time 1: 1 vitória → precisa de mais 3 | rival: 0 → precisa de 4",
+     "conta": "time 1: 4 − 1 = 3 | rival: 4 − 0 = 4",
      "porque": "O campeão é quem completa 4 vitórias primeiro, e o time já tem uma.",
      "tipo": "localizar"
     },
@@ -2079,13 +2079,13 @@
     {
      "faz": "Some os casos de 3 a 6 vitórias",
      "conta": "C(6,3) + C(6,4) + C(6,5) + C(6,6) = 20 + 15 + 6 + 1 = 42",
-     "porque": "Com pelo menos 3 vitórias nos 6 jogos, o time 1 soma 4 antes que o rival consiga 4.",
+     "porque": "C(6, 3) é o número de jeitos de escolher em quais 3 dos 6 jogos o time vence (e assim por diante). Com pelo menos 3 vitórias nos 6 jogos, o time 1 soma 4 antes que o rival consiga 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo total",
-     "conta": "P = 42/64 → alternativa C",
-     "porque": "Cada sequência de 6 resultados tem probabilidade (1/2)⁶ = 1/64.",
+     "conta": "P = 42/64",
+     "porque": "Cada sequência de 6 resultados tem probabilidade (1/2)⁶ = 1/64: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -2093,11 +2093,11 @@
    "checagem": "Conte pelo jogo em que a série acaba: o 3.º triunfo extra vem no jogo 4 com (1/2)³ = 8/64; no jogo 5, C(3, 2) × (1/2)⁴ = 12/64; no jogo 6, C(4, 2) × (1/2)⁵ = 12/64; no jogo 7, C(5, 2) × (1/2)⁶ = 10/64. Soma: 8 + 12 + 12 + 10 = 42/64.",
    "erradas": {
     "A": "Quem marca A conta só 3 ou 4 vitórias nos 6 jogos restantes: 20 + 15 = 35. Mas basta vencer pelo menos 3. Faltam 5 e 6 vitórias (6 + 1), e o total vira 42/64.",
-    "B": "40/64 não confere: daria ao rival 24/64, mas ele só é campeão vencendo 4 ou mais dos 6 jogos, 15 + 6 + 1 = 22/64.",
-    "D": "44/64 não confere: o rival precisaria ter 20/64, mas ele vence 4, 5 ou 6 dos 6 jogos em 15 + 6 + 1 = 22 das 64 sequências.",
-    "E": "52/64 não confere: daria ao rival 12/64, mas ele vence 4, 5 ou 6 dos 6 jogos em 15 + 6 + 1 = 22 das 64 sequências."
+    "B": "40/64 não confere. O engano que chega perto é esquecer as sequências com 5 e 6 vitórias (35/64, alternativa A). Teste: daria ao rival 24/64, mas ele só é campeão vencendo 4 ou mais dos 6 jogos, 15 + 6 + 1 = 22/64.",
+    "D": "44/64 não confere. O engano que chega perto é esquecer as sequências com 5 e 6 vitórias (35/64, alternativa A). Teste: o rival precisaria ter 20/64, mas ele vence 4, 5 ou 6 dos 6 jogos em 15 + 6 + 1 = 22 das 64 sequências.",
+    "E": "52/64 não confere. O engano que chega perto é esquecer as sequências com 5 e 6 vitórias (35/64, alternativa A). Teste: daria ao rival 12/64, mas ele vence 4, 5 ou 6 dos 6 jogos em 15 + 6 + 1 = 22 das 64 sequências."
    },
-   "armadilha": "Esquecer que o time já tem uma vitória: ele precisa de só mais 3, enquanto o rival precisa de 4.",
+   "armadilha": "O time já tem uma vitória e precisa de pelo menos mais 3 nos 6 jogos restantes. Quem conta só 3 ou 4 vitórias, achando que a série para antes de 5 ou 6, chega a 20 + 15 = 35, ou 35/64, alternativa A; nos 6 jogos imaginados, vencer 5 ou 6 também faz campeão.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de o vencedor do 1.º jogo ser o campeão.",
@@ -2113,20 +2113,20 @@
   ],
   "quadro": [
    {
-    "linha": "faltam: time 1 → 3 | rival → 4",
+    "linha": "time 1: 4 − 1 = 3 | rival: 4 − 0 = 4",
     "nota": "o 1.º jogo já foi do time 1"
    },
    {
-    "linha": "6 jogos → 2⁶ = 64",
+    "linha": "2⁶ = 64",
     "nota": "sequências igualmente prováveis"
    },
    {
-    "linha": "20 + 15 + 6 + 1 = 42",
+    "linha": "C(6,3) + C(6,4) + C(6,5) + C(6,6) = 20 + 15 + 6 + 1 = 42",
     "nota": "3, 4, 5 ou 6 vitórias"
    },
    {
     "linha": "P = 42/64",
-    "nota": "favoráveis ÷ total"
+    "nota": "casos favoráveis sobre o total"
    }
   ],
   "visual": {
@@ -2143,7 +2143,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8479bfaa": {
   "n": "141",
