@@ -699,8 +699,8 @@
    "antes": {
     "texto": "A equipe tem duas escolhas independentes: os 2 árbitros e os 3 assistentes. Dentro de cada grupo a ordem não importa (combinação), e como as duas escolhas acontecem juntas (\"e\"), os resultados se multiplicam.",
     "formulas": [
-     "equipes = C(5, 2) · C(8, 3)",
-     "C(n, p) = n! ÷ (p! · (n − p)!)"
+     "equipes = C(5, 2) × C(8, 3)",
+     "C(n, p) = n!/(p! × (n − p)!)"
     ],
     "simbolos": [
      [
@@ -717,62 +717,56 @@
    "passos": [
     {
      "faz": "Escolha os árbitros",
-     "conta": "C(5, 2) = (5 · 4)/2 = 10",
+     "conta": "C(5, 2) = (5 × 4)/2 = 10",
      "porque": "Dois árbitros entre 5, sem ordem: não há função diferente entre eles.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha os assistentes",
-     "conta": "C(8, 3) = (8 · 7 · 6)/(3 · 2 · 1) = 336/6 = 56",
+     "conta": "C(8, 3) = (8 × 7 × 6)/(3 × 2 × 1) = 336/6 = 56",
      "porque": "Três assistentes entre 8, também sem ordem.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as escolhas",
-     "conta": "10 · 56 = 560",
-     "porque": "Cada dupla de árbitros pode ir com qualquer um dos 56 trios de assistentes.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "560 equipes → alternativa B",
-     "porque": "A pergunta é o número de equipes completas, com os dois grupos.",
+     "conta": "10 × 56 = 560",
+     "porque": "Cada dupla de árbitros pode ir com qualquer um dos 56 trios de assistentes. São 560 equipes, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 560 maneiras.",
    "checagem": "Confira a escolha dos árbitros listando: com árbitros 1 a 5, as duplas são 12, 13, 14, 15, 23, 24, 25, 34, 35, 45, exatamente 10. E 560 é múltiplo de 56 (trios de assistentes), como deve ser.",
    "erradas": {
-    "A": "1120 sai de contar os árbitros com ordem: 5 · 4 = 20 duplas ordenadas, e 20 · 56 = 1120. A dupla de árbitros não tem ordem, então são 10.",
-    "C": "156 não confere: o total é 10 × (trios de assistentes), logo tem de ser múltiplo de 10, e 156 não é.",
+    "A": "1120 sai de contar os árbitros com ordem: 5 × 4 = 20 duplas ordenadas, e 20 × 56 = 1120. A dupla de árbitros não tem ordem, então são 10.",
+    "C": "156 não confere: o total é 10 × (trios de assistentes), logo tem de ser múltiplo de 10, e 156 não é. O engano mais próximo é somar as escolhas em vez de multiplicar: 10 + 56 = 66.",
     "D": "56 sai de parar no meio: C(8, 3) = 56 conta só os trios de assistentes, sem multiplicar pelas 10 duplas de árbitros.",
-    "E": "18 não confere: só os trios de assistentes já são 56; a equipe inteira não pode ter menos opções que isso."
+    "E": "18 sai de somar os números do enunciado (5 + 8 + 2 + 3 = 18) em vez de contar escolhas; só os trios de assistentes já são 56."
    },
-   "armadilha": "Contar só um dos grupos (56) ou tratar a dupla de árbitros como ordenada (1120).",
+   "armadilha": "Contar só os trios de assistentes (56, alternativa D) ou tratar a dupla de árbitros como ordenada (1120, alternativa A).",
    "alerta": "",
    "essencial": {
     "pede": "O número de equipes com 2 dos 5 árbitros e 3 dos 8 assistentes.",
-    "chave": "C(5, 2) · C(8, 3) = 10 · 56 = 560.",
+    "chave": "C(5, 2) × C(8, 3) = 10 × 56 = 560.",
     "cuidado": "Combinação dentro de cada grupo; entre os grupos, multiplique."
    }
   },
   "caminhos": [
    {
     "nome": "pelo complemento",
-    "ideia": "escolher os 3 árbitros que ficam de fora também dá C(5, 3) = 10; 10 · 56 = 560"
+    "ideia": "escolher os 3 árbitros que ficam de fora também dá C(5, 3) = 10, e 10 × 56 = 560"
    }
   ],
   "quadro": [
    {
-    "linha": "C(5, 2) = (5 · 4)/2 = 10",
+    "linha": "C(5, 2) = (5 × 4)/2 = 10",
     "nota": "duplas de árbitros"
    },
    {
-    "linha": "C(8, 3) = 336/6 = 56",
+    "linha": "C(8, 3) = (8 × 7 × 6)/(3 × 2 × 1) = 336/6 = 56",
     "nota": "trios de assistentes"
    },
    {
-    "linha": "10 · 56 = 560",
+    "linha": "10 × 56 = 560",
     "nota": "cada dupla com cada trio"
    }
   ],
@@ -786,7 +780,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9ab0166c": {
   "n": "76",

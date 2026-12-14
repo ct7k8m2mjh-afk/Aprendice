@@ -3463,9 +3463,9 @@
   "conceito": "Combinações e princípio multiplicativo: escolher 2 tecidos entre 6 E 5 pedras entre 15.",
   "resolucao": {
    "antes": {
-    "texto": "A fantasia é definida pelos materiais escolhidos, e a ordem em que são escolhidos não importa: é combinação. Escolher k entre n, sem ordem, dá n! dividido por (n − k)! · k!. Como a pessoa escolhe os tecidos E as pedras, os dois números se multiplicam.",
+    "texto": "A fantasia é definida pelos materiais escolhidos, e a ordem em que são escolhidos não importa: é combinação. Escolher k entre n, sem ordem, dá n! dividido por (n − k)! × k!. Como a pessoa escolhe os tecidos E as pedras, os dois números se multiplicam.",
     "formulas": [
-     "C(n, k) = n! ÷ ((n − k)! · k!)"
+     "C(n, k) = n!/((n − k)! × k!)"
     ],
     "simbolos": [
      [
@@ -3482,26 +3482,25 @@
    "passos": [
     {
      "faz": "Escolha dos tecidos",
-     "conta": "2 entre 6, sem ordem: 6! ÷ (4! · 2!)",
-     "porque": "Combinação de 6 tomados 2 a 2.",
-     "tipo": "aplicar"
+     "conta": "C(6, 2) = 6!/(4! × 2!) = (6 × 5)/(2 × 1) = 15",
+     "porque": "A fantasia depende só de quais tecidos entram, não da ordem: é combinação, C(6, 2), o número de grupos de 2 entre 6. n! (fatorial) é n × (n − 1) × ... × 1: 6! conta as ordens dos 6 tecidos, e divide-se por 2! (ordens dos 2 escolhidos) e por 4! (ordens dos 4 que ficam de fora); no 6!/4! sobram só 6 × 5.",
+     "tipo": "calcular"
     },
     {
      "faz": "Escolha das pedras",
-     "conta": "5 entre 15, sem ordem: 15! ÷ (10! · 5!)",
-     "porque": "Combinação de 15 tomados 5 a 5.",
-     "tipo": "aplicar"
+     "conta": "C(15, 5) = 15!/(10! × 5!) = (15 × 14 × 13 × 12 × 11)/(5 × 4 × 3 × 2 × 1) = 3003",
+     "porque": "Mesma regra: 5 pedras entre 15, sem ordem. No 15!/10! sobram os 5 fatores de 15 a 11.",
+     "tipo": "calcular"
     },
     {
      "faz": "Junte as duas escolhas",
-     "conta": "tecidos E pedras → multiplicar",
-     "porque": "Cada grupo de tecidos pode ser usado com cada grupo de pedras.",
+     "porque": "Cada par de tecidos combina com cada grupo de 5 pedras: escolhas feitas juntas (\"e\") se multiplicam.",
      "tipo": "aplicar"
     },
     {
      "faz": "Conclua",
-     "conta": "6! ÷ (4! · 2!) × 15! ÷ (10! · 5!)",
-     "porque": "É a alternativa A.",
+     "conta": "6!/(4! × 2!) × 15!/(10! × 5!) = 15 × 3003 = 45045",
+     "porque": "O produto das duas combinações é a expressão da alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -3509,11 +3508,11 @@
    "checagem": "Em números: 15 maneiras de escolher os tecidos e 3 003 de escolher as pedras; 15 × 3 003 = 45 045 fantasias.",
    "erradas": {
     "B": "As combinações estão certas, mas somadas. A fantasia leva tecidos E pedras: para cada escolha de tecidos há todas as escolhas de pedras. Multiplica-se.",
-    "C": "Faltam 4! e 10! nos denominadores, e as escolhas foram somadas. O número de modos sem ordem é n! ÷ ((n − k)! · k!), e as duas escolhas se multiplicam.",
-    "D": "O produto está certo, mas faltam 4! e 10! nos denominadores: a combinação é n! ÷ ((n − k)! · k!).",
-    "E": "21! ÷ (7! · 14!) escolhe 7 materiais quaisquer entre os 21, misturando tecidos e pedras. Têm de ser exatamente 2 tecidos e 5 pedras."
+    "C": "Faltam 4! e 10! nos denominadores, e as escolhas foram somadas. O número de modos sem ordem é n!/((n − k)! × k!), e as duas escolhas se multiplicam.",
+    "D": "O produto está certo, mas faltam 4! e 10! nos denominadores: a combinação é n!/((n − k)! × k!).",
+    "E": "21!/(7! × 14!) escolhe 7 materiais quaisquer entre os 21, misturando tecidos e pedras. Têm de ser exatamente 2 tecidos e 5 pedras."
    },
-   "armadilha": "Somar as duas combinações; “e” entre escolhas independentes pede multiplicação.",
+   "armadilha": "Somar as duas combinações, alternativa B: \"e\" entre escolhas independentes pede multiplicação.",
    "alerta": "",
    "essencial": {
     "pede": "a expressão do número de fantasias",
@@ -3535,15 +3534,15 @@
   ],
   "quadro": [
    {
-    "linha": "tecidos: 6!/(4! · 2!) = 15",
-    "nota": "2 entre 6"
+    "linha": "C(6, 2) = 6!/(4! × 2!) = (6 × 5)/(2 × 1) = 15",
+    "nota": "2 tecidos entre 6"
    },
    {
-    "linha": "pedras: 15!/(10! · 5!) = 3 003",
-    "nota": "5 entre 15"
+    "linha": "C(15, 5) = 15!/(10! × 5!) = (15 × 14 × 13 × 12 × 11)/(5 × 4 × 3 × 2 × 1) = 3003",
+    "nota": "5 pedras entre 15"
    },
    {
-    "linha": "15 × 3 003 = 45 045",
+    "linha": "6!/(4! × 2!) × 15!/(10! × 5!) = 15 × 3003 = 45045",
     "nota": "tecidos E pedras: multiplique"
    }
   ],
@@ -3563,7 +3562,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote05"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb2623f68": {
   "n": "163",

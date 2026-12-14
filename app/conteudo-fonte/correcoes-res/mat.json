@@ -33322,5 +33322,136 @@
    "chave": "Complementar: todas as equipes C(12,4) = 495 menos as sem enfermeiro, C(8,4) = 70.",
    "cuidado": "O grupo sem enfermeiro tem 8 pessoas (12 − 4). Subtraia as 70 equipes uma só vez."
   }
+ },
+ "Pd553662": {
+  "antes": {
+   "texto": "Cada cilindro só tem dois estados possíveis: ligado ou desligado. Quando cada elemento tem duas opções independentes das outras, o total de combinações é 2 multiplicado por ele mesmo tantas vezes quantos forem os elementos. Com 6 cilindros isso dá 2⁶ = 64 combinações. Uma delas é a de todos desligados, que não é motorização nenhuma e precisa ser descartada.",
+   "formulas": [
+    "número de subconjuntos de um conjunto de n elementos = 2 elevado a n",
+    "C(n,1) + C(n,2) + … + C(n,n) = 2 elevado a n, menos 1"
+   ],
+   "simbolos": [
+    [
+     "C(6,2)",
+     "combinação: de quantos jeitos escolher 2 entre 6 quando a ordem não importa"
+    ],
+    [
+     "2⁶",
+     "2 multiplicado por ele mesmo 6 vezes, igual a 64"
+    ],
+    [
+     "triângulo de Pascal",
+     "tabela em que cada linha traz todas as combinações de um mesmo número de elementos; a soma de uma linha dá 2 elevado a esse número"
+    ]
+   ]
+  },
+  "pista": "Esqueça as cilindradas: os números 200, 250, 300, 400, 800 e 1 850 não entram em conta nenhuma. O que importa é apenas quantos cilindros existem. Teste sua ideia nos dois casos que o próprio enunciado dá: 3 cilindros dão 7 configurações e 4 cilindros dão 15.",
+  "passos": [
+   {
+    "faz": "Conte só os cilindros",
+    "conta": "6 cilindros: 200, 250, 300, 400, 800 e 1 850",
+    "porque": "O que se conta é quais cilindros ficam ligados, como no próprio enunciado (3 cilindros dão 7 configurações, 4 dão 15). As cilindradas não entram na conta.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Pense em cada cilindro como uma chave",
+    "conta": "2 × 2 × 2 × 2 × 2 × 2 = 2⁶ = 64",
+    "porque": "Cada cilindro pode estar ligado ou desligado, e essa escolha não depende da dos outros. Multiplicar as possibilidades de cada um dá o total de combinações.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Tire a configuração vazia",
+    "conta": "64 − 1 = 63",
+    "porque": "A combinação com todos os cilindros desligados existe na contagem, mas não é uma opção de motorização: o motor estaria parado.",
+    "tipo": "concluir"
+   },
+   {
+    "faz": "Confira pelo caminho das combinações",
+    "conta": "C(6,1) + C(6,2) + C(6,3) + C(6,4) + C(6,5) + C(6,6) = 6 + 15 + 20 + 15 + 6 + 1 = 63",
+    "porque": "C(6, k) é o número de grupos de k cilindros escolhidos entre 6, sem ordem. Somar os grupos de 1, 2, …, 6 cilindros ligados é a mesma contagem feita de outro jeito: é a linha do 6 no triângulo de Pascal sem o primeiro 1, que representa justamente o caso de nenhum cilindro ligado.",
+    "tipo": "calcular"
+   }
+  ],
+  "resposta": "Alternativa B — 63 opções de motorização",
+  "checagem": "Aplique a mesma regra nos exemplos do próprio enunciado: com 3 cilindros, 2³ − 1 = 8 − 1 = 7, exatamente as 7 configurações citadas; com 4 cilindros, 2⁴ − 1 = 16 − 1 = 15, também igual ao texto. A regra passa nos dois testes antes de ser usada nos 6 cilindros.",
+  "erradas": {
+   "A": "30 sai de 6 × 5 = 30, escolher 2 cilindros em ordem; mas a ordem não importa e valem grupos de 1 a 6 cilindros: 2⁶ − 1 = 63.",
+   "C": "64 sai de 2⁶ = 64 sem descartar a configuração com todos os cilindros desligados, que não é motorização.",
+   "D": "36 sai de 6 × 6 = 36, que repete casos e deixa de fora os grupos de 3 ou mais cilindros ligados.",
+   "E": "72 não confere: passa de 2⁶ = 64, o total de jeitos de ligar ou desligar 6 cilindros, então é impossível. O engano mais próximo é não descartar a configuração com tudo desligado (64, alternativa C)."
+  },
+  "armadilha": "Contar também a configuração com todos os cilindros desligados: 2⁶ = 64, alternativa C. Ela não é motorização: o motor estaria parado.",
+  "alerta": "A última linha do triângulo de Pascal impressa na prova traz 1 6 15 20 10 6 1; o quinto número deveria ser 15, já que a linha é simétrica. O erro não atrapalha a resolução, porque o caminho usado é 2⁶ − 1.",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Quantas opções de motorização o motor oferece, ligando ou desligando seus cilindros.",
+   "chave": "Cada cilindro liga ou desliga: 2⁶ = 64 configurações, menos a vazia (todos desligados).",
+   "cuidado": "As cilindradas não entram na conta. Esquecer de tirar a configuração com tudo desligado leva a 64."
+  }
+ },
+ "100e9c64": {
+  "antes": {
+   "texto": "O aluno escolhe uma disciplina ou duas, nunca mais que isso. A e B andam coladas: ou entram as duas juntas (e aí já preenchem o limite de duas), ou nenhuma das duas entra. Então o caminho é separar em casos que não se misturam — escolher uma só, ou escolher duas — e, em cada caso, ver o que a restrição proíbe. Casos separados se somam.",
+   "formulas": [
+    "C(n, 2) = (n × (n − 1))/2",
+    "C(5, 2) = (5 × 4)/2 = 10"
+   ],
+   "simbolos": [
+    [
+     "C(5,2)",
+     "combinação: de quantos jeitos escolher 2 disciplinas entre 5 quando a ordem não importa"
+    ],
+    [
+     "C(7,2)",
+     "combinação: de quantos jeitos escolher 2 disciplinas entre 7 sem nenhuma restrição"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Nomeie as 7 opcionais",
+    "conta": "A, B, D1, D2, D3, D4, D5",
+    "porque": "Separar as duas disciplinas com regra especial (A e B) das cinco livres deixa a restrição visível e evita contar pares proibidos sem perceber.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Caso 1 — cursar uma única disciplina",
+    "conta": "5 maneiras (D1, D2, D3, D4 ou D5)",
+    "porque": "A sozinha é proibida, porque A só pode ser cursada junto com B; B sozinha, pelo mesmo motivo, também é proibida. Sobram as cinco livres, e cada uma delas pode ser cursada isolada.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Caso 2, parte 1 — duas disciplinas, sendo elas A e B",
+    "conta": "1 maneira",
+    "porque": "É a única forma de A e B aparecerem: juntas. E cabe, porque o limite é de duas disciplinas por ano — não sobra espaço para uma terceira.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Caso 2, parte 2 — duas disciplinas entre as cinco livres",
+    "conta": "C(5, 2) = (5 × 4)/2 = 10",
+    "porque": "Pares como A com D3 estão proibidos (A viria sem B), então os únicos pares possíveis se formam dentro das cinco livres. Divide-se por 2 porque o par D1 com D2 é o mesmo par D2 com D1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some os casos",
+    "conta": "5 + 1 + 10 = 16",
+    "porque": "São situações que não se sobrepõem — uma disciplina, o par AB, ou um par de livres — e contagens de casos disjuntos se somam.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 16 maneiras distintas.",
+  "checagem": "Pelo complementar: sem restrição nenhuma seriam 7 escolhas de uma disciplina mais C(7, 2) = (7 × 6)/2 = 21 escolhas de duas, total 28. As proibidas são: A sozinha e B sozinha (2 casos) e os pares em que A ou B aparece com uma das cinco livres (5 + 5 = 10 casos). Então 28 − 2 − 10 = 16 (confere). Repare que o par AB não entra no desconto, porque ele é permitido.",
+  "erradas": {
+   "A": "Conta os pares corretamente (1 do par AB + 10 entre as livres = 11) mas, nas escolhas de uma única disciplina, usa as 7 — ou seja, deixa A sozinha e B sozinha entrarem: 7 + 11 = 18. São exatamente esses dois casos que a restrição proíbe.",
+   "B": "21 é C(7, 2) = (7 × 6)/2 = 21, o número de pares entre 7 disciplinas sem restrição alguma. Ignora a regra do A com B e também esquece as escolhas de uma única disciplina.",
+   "C": "Conta só o caso de duas disciplinas: 1 (par AB) + 10 (pares entre as livres) = 11, esquecendo que o aluno pode cursar uma só — e cinco disciplinas podem ir sozinhas.",
+   "D": "13 não confere: há 5 escolhas de uma disciplina só, 1 par AB e C(5, 2) = 10 pares entre as livres, 5 + 1 + 10 = 16. O engano mais próximo é esquecer o par AB: 5 + 10 = 15."
+  },
+  "armadilha": "Deixar A sozinha e B sozinha entrarem nas escolhas de uma disciplina: 7 + 11 = 18, alternativa A. A e B só podem aparecer juntas, como o par AB.",
+  "essencial": {
+   "pede": "De quantas maneiras o aluno escolhe uma ou duas das 7 opcionais, com A e B só juntas.",
+   "chave": "Separar A e B das cinco livres: 5 escolhas de uma, mais o par AB, mais C(5,2) = 10 pares.",
+   "cuidado": "Juntas não tira A e B do jogo: o par AB vale. O proibido é A ou B aparecer sem a outra."
+  }
  }
 }

@@ -645,32 +645,32 @@
    "pista": "Quais grupos de 3 notas somam 50 ou menos?",
    "passos": [
     {
-     "faz": "Total",
-     "conta": "C(7, 3) = 35",
-     "porque": "Sete notas, três retiradas.",
+     "faz": "Conte todas as retiradas",
+     "conta": "C(7, 3) = (7 × 6 × 5)/(3 × 2 × 1) = 210/6 = 35",
+     "porque": "Retirar 2, 5 e 10 é a mesma retirada que 10, 5 e 2: a ordem não importa, é combinação, C(7, 3), grupos de 3 entre 7. 7 × 6 × 5 conta os trios em ordem, e cada trio aparece 3 × 2 × 1 = 6 vezes.",
      "tipo": "calcular"
     },
     {
-     "faz": "Não servem",
-     "conta": "só com 2, 5, 10, 20: C(4, 3) = 4 (somas 17, 27, 32, 35)",
-     "porque": "Todas até 50.",
+     "faz": "Conte as que não servem",
+     "conta": "C(4, 3) = 4",
+     "porque": "Qualquer trio com a nota de 50, 100 ou 200 passa de 50: a menor soma possível é 2 + 5 + 50 = 57. Só não servem os trios feitos só com 2, 5, 10 e 20, que somam 17, 27, 32 e 35: escolher 3 dessas 4 notas dá 4 trios.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
-     "conta": "35 − 4 = 31 → alternativa C",
-     "porque": "Somam mais que 50.",
+     "conta": "35 − 4 = 31",
+     "porque": "Sobram as retiradas que somam mais que 50: 31, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 31",
    "checagem": "Contando direto: com a nota de 200: C(6, 2) = 15; sem 200 e com 100: C(5, 2) = 10; sem 200 e 100 e com 50: C(4, 2) = 6; 15 + 10 + 6 = 31.",
    "erradas": {
-    "A": "Quem marca A tira 6 grupos dos 35 trios possíveis, porque escolhe só 2 notas entre 2, 5, 10 e 20. Mas cada retirada tem 3 notas. São só 4 trios pequenos, e 35 − 4 = 31.",
-    "B": "Quem marca B tira 5 trios dos 35: os 4 formados por 2, 5, 10 e 20, mais um com a nota de 50. Mas todo trio com a nota de 50 passa de 50, como 2 + 5 + 50 = 57.",
-    "D": "Quem marca D tira só 3 trios dos 35 e esquece um dos quatro formados por 2, 5, 10 e 20 (somas 17, 27, 32 e 35). Os quatro ficam até 50, e 35 − 4 = 31."
+    "A": "29 sai de tirar 6 dos 35 trios, contando pares de 2 entre 2, 5, 10 e 20 (C(4, 2) = 6). Mas cada retirada tem 3 notas: são só 4 trios pequenos, e 35 − 4 = 31.",
+    "B": "30 sai de tirar 5 dos 35 trios: os 4 formados por 2, 5, 10 e 20, mais um com a nota de 50. Mas todo trio com a nota de 50 passa de 50, como 2 + 5 + 50 = 57.",
+    "D": "32 sai de tirar só 3 dos 35 trios, esquecendo um dos quatro formados por 2, 5, 10 e 20 (somas 17, 27, 32 e 35). Os quatro ficam até 50, e 35 − 4 = 31."
    },
-   "armadilha": "Achar que algum grupo com a nota de 50 não passa de 50: com quaisquer outras duas, passa.",
+   "armadilha": "Achar que algum trio com a nota de 50 não passa de 50 e tirar um caso a mais: 35 − 5 = 30, alternativa B. Com quaisquer outras duas notas, a de 50 já passa (2 + 5 + 50 = 57).",
    "alerta": "",
    "essencial": {
     "pede": "Quantas retiradas somam mais que 50.",
@@ -686,7 +686,7 @@
   ],
   "quadro": [
    {
-    "linha": "C(7, 3) = 35",
+    "linha": "C(7, 3) = (7 × 6 × 5)/(3 × 2 × 1) = 210/6 = 35",
     "nota": "total"
    },
    {
@@ -708,7 +708,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P28ce2c08": {
   "n": "31",

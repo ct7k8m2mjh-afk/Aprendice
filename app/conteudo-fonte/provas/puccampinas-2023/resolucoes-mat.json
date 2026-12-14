@@ -29,26 +29,26 @@
    "passos": [
     {
      "faz": "Calcule a primeira diferença",
-     "conta": "n(n − 1)/2 − (n − 1)(n − 2)/2 = n − 1",
-     "porque": "Pondo (n − 1)/2 em evidência: (n − 1)/2 × 2.",
+     "conta": "n(n − 1)/2 − (n − 1)(n − 2)/2 = (n − 1)/2 × (n − (n − 2)) = (n − 1)/2 × 2 = n − 1",
+     "porque": "C(n, 2), o binomial do enunciado (escolher 2 entre n, sem ordem), vale n(n − 1)/2; C(n − 1, 2) é a mesma fórmula com n − 1 no lugar de n: (n − 1)(n − 2)/2. Os dois têm o fator (n − 1)/2; pondo-o em evidência sobra n − (n − 2) = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a segunda diferença",
-     "conta": "(n − 2)(n − 3)/2 − (n − 3)(n − 4)/2 = n − 3",
-     "porque": "Mesma conta, começando em n − 2.",
+     "conta": "(n − 2)(n − 3)/2 − (n − 3)(n − 4)/2 = (n − 3)/2 × 2 = n − 3",
+     "porque": "Mesma conta com n − 2 no lugar de n: o fator comum é (n − 3)/2 e sobra (n − 2) − (n − 4) = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a equação",
      "conta": "(n − 1) + (n − 3) = 86 → 2n − 4 = 86",
-     "porque": "A soma das duas diferenças é 86.",
+     "porque": "A expressão do enunciado é a soma das duas diferenças e vale 86.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "n = 90/2 = 45",
-     "porque": "É a alternativa C.",
+     "faz": "Resolva",
+     "conta": "2n − 4 = 86 → 2n = 86 + 4 → 2n = 90 → n = 90/2 → n = 45",
+     "porque": "O 4 que subtrai passa para o outro lado somando; o 2 que multiplica passa dividindo. n = 45, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -57,10 +57,10 @@
    "erradas": {
     "A": "90 sai de 2n = 90 sem dividir por 2. O valor de n é 45.",
     "B": "41 sai de 2n = 86 − 4: passou o 4 para o outro lado sem trocar o sinal. O certo é 2n = 86 + 4.",
-    "D": "50 não confere: 2 × 50 − 4 = 96, não 86.",
-    "E": "70 não confere: 2 × 70 − 4 = 136, não 86."
+    "D": "50 não confere: 2 × 50 − 4 = 96, não 86. Os enganos comuns aqui dão 41 (trocar o sinal do 4, alternativa B) ou 90 (não dividir por 2, alternativa A); nenhum chega a 50.",
+    "E": "70 não confere: 2 × 70 − 4 = 136, não 86. Os enganos comuns aqui dão 41 (trocar o sinal do 4, alternativa B) ou 90 (não dividir por 2, alternativa A); nenhum chega a 70."
    },
-   "armadilha": "Desenvolver os quatro binomiais por extenso e errar um sinal; agrupar em duas diferenças evita a conta longa.",
+   "armadilha": "Passar o 4 para o outro lado sem trocar o sinal: 2n = 86 − 4 = 82, n = 41, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "o valor de n",
@@ -76,20 +76,20 @@
   ],
   "quadro": [
    {
-    "linha": "n(n − 1)/2 − (n − 1)(n − 2)/2 = n − 1",
-    "nota": "Calcule a primeira diferença"
+    "linha": "n(n − 1)/2 − (n − 1)(n − 2)/2 = (n − 1)/2 × (n − (n − 2)) = (n − 1)/2 × 2 = n − 1",
+    "nota": "primeira diferença"
    },
    {
-    "linha": "(n − 2)(n − 3)/2 − (n − 3)(n − 4)/2 = n − 3",
-    "nota": "Calcule a segunda diferença"
+    "linha": "(n − 2)(n − 3)/2 − (n − 3)(n − 4)/2 = (n − 3)/2 × 2 = n − 3",
+    "nota": "segunda diferença"
    },
    {
     "linha": "(n − 1) + (n − 3) = 86 → 2n − 4 = 86",
-    "nota": "Monte a equação"
+    "nota": "monte a equação"
    },
    {
-    "linha": "n = 90/2 = 45",
-    "nota": "Conclua"
+    "linha": "2n − 4 = 86 → 2n = 86 + 4 → 2n = 90 → n = 90/2 → n = 45",
+    "nota": "resolva"
    }
   ],
   "visual": {
@@ -107,7 +107,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9f0fbb37": {
   "n": "26",

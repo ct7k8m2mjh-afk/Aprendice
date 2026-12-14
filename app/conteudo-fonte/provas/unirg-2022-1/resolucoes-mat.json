@@ -449,32 +449,26 @@
    "passos": [
     {
      "faz": "Escolha os médicos com função",
-     "conta": "UTI: 5 | pronto-socorro: 4 → 5 × 4 = 20",
-     "porque": "Escolhido o da UTI, sobram 4 para o pronto-socorro; trocar os dois muda a equipe.",
+     "conta": "5 × 4 = 20",
+     "porque": "5 opções para a UTI; escolhido esse, sobram 4 para o pronto-socorro. Trocar os dois de posto muda a equipe, então a ordem importa.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha os 3 enfermeiros",
-     "conta": "C(4, 3) = 4",
-     "porque": "Três de quatro, sem função: é o mesmo que escolher o que fica de fora.",
+     "conta": "C(4, 3) = (4 × 3 × 2)/(3 × 2 × 1) = 24/6 = 4",
+     "porque": "C(4, 3) (combinação) é o número de grupos de 3 escolhidos entre 4, sem ordem: 4 × 3 × 2 conta os trios em ordem, e cada trio aparece 3 × 2 × 1 = 6 vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha os 2 atendentes",
-     "conta": "C(4, 2) = (4 × 3)/2 → 6",
-     "porque": "Dois de quatro, sem ordem.",
+     "conta": "C(4, 2) = (4 × 3)/2 = 6",
+     "porque": "Dois de quatro, sem ordem: 4 × 3 conta cada par duas vezes (Ana com Bia e Bia com Ana), por isso divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as etapas",
      "conta": "20 × 4 × 6 = 480",
-     "porque": "Cada dupla de médicos combina com cada trio de enfermeiros e cada par de atendentes.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "480 → alternativa A",
-     "porque": "O diretor pode formar 480 equipes.",
+     "porque": "Cada dupla de médicos combina com cada trio de enfermeiros e cada par de atendentes: as escolhas se multiplicam. São 480 equipes, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -482,10 +476,10 @@
    "checagem": "Pelo caminho sem função: C(5, 2) = 10 pares de médicos, e cada par pode ser distribuído de 2 maneiras entre UTI e pronto-socorro, 10 × 2 = 20; 20 × 4 × 6 = 480. Fecha.",
    "erradas": {
     "B": "240 sai de escolher os médicos como par sem função: C(5, 2) × C(4, 3) × C(4, 2) = 10 × 4 × 6 = 240, ignorando que UTI e pronto-socorro são postos diferentes.",
-    "C": "140 não confere: as etapas valem 20, 4 e 6, com produto 480; nem tirando nem trocando uma etapa se chega a 140, já que 480/140 ≈ 3,43 não é inteiro.",
+    "C": "140 não confere: as etapas valem 20, 4 e 6, e o total é o produto 480. Os enganos comuns aqui dão 240 (médicos como par sem posto) ou 120 (esquecer os enfermeiros); nenhum chega a 140.",
     "D": "120 sai de esquecer os enfermeiros: 20 × 6 = 120, sem multiplicar pelas 4 escolhas de 3 enfermeiros."
    },
-   "armadilha": "A frase \"um médico para a UTI e outro para o pronto-socorro\" torna a ordem dos médicos importante: tratar como par simples divide o total por 2.",
+   "armadilha": "A frase \"um médico para a UTI e outro para o pronto-socorro\" torna a ordem dos médicos importante: tratar os dois como par sem posto dá C(5, 2) = 10 em vez de 20 e leva a 240, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas equipes de 2 médicos (com postos distintos), 3 enfermeiros e 2 atendentes.",
@@ -505,7 +499,7 @@
     "nota": "médico da UTI e do pronto-socorro"
    },
    {
-    "linha": "C(4, 3) = 4",
+    "linha": "C(4, 3) = (4 × 3 × 2)/(3 × 2 × 1) = 24/6 = 4",
     "nota": "trios de enfermeiros"
    },
    {
@@ -527,7 +521,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P503c943e": {
   "n": "41",

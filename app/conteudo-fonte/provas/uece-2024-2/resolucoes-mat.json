@@ -839,14 +839,14 @@
    "passos": [
     {
      "faz": "Escolha um grupo",
-     "conta": "C(10, 5) = 252",
-     "porque": "O outro fica determinado.",
+     "conta": "C(10, 5) = (10 × 9 × 8 × 7 × 6)/(5 × 4 × 3 × 2 × 1) = 30240/120 = 252",
+     "porque": "Escolher as 5 pessoas de um grupo, sem ordem (combinação, C(10, 5): grupos de 5 entre 10), já deixa as outras 5 no outro grupo. 10 × 9 × 8 × 7 × 6 conta as escolhas em ordem, e cada grupo aparece 5 × 4 × 3 × 2 × 1 = 120 vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Grupos sem nome",
-     "conta": "252/2 = 126 → alternativa C",
-     "porque": "Cada divisão foi contada 2 vezes.",
+     "conta": "252/2 = 126",
+     "porque": "Escolher {1, 2, 3, 4, 5} ou escolher {6, 7, 8, 9, 10} dá a mesma divisão, porque os grupos não têm nome: cada divisão foi contada 2 vezes. São 126, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -854,26 +854,26 @@
    "checagem": "Fixe uma pessoa P: o grupo de P se completa com 4 das outras 9, C(9, 4) = 126; isso já dá cada divisão uma vez só.",
    "erradas": {
     "A": "252 é C(10, 5): conta cada divisão duas vezes, como se os grupos tivessem nome.",
-    "B": "212 não confere: C(10, 5)/2 = 126.",
-    "D": "104 não confere: C(10, 5)/2 = 126."
+    "B": "212 não confere: C(10, 5)/2 = 126. O engano mais próximo é não dividir por 2 (252, alternativa A).",
+    "D": "104 não confere: C(10, 5)/2 = 126. O engano mais próximo é dividir por 2 duas vezes, 252/4 = 63; nenhum caminho chega a 104."
    },
-   "armadilha": "Não dividir por 2: os dois grupos de 5 não são distinguidos.",
+   "armadilha": "Não dividir por 2 e marcar 252, alternativa A: os dois grupos de 5 não têm nome.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas divisões em dois grupos de 5.",
     "chave": "C(10, 5)/2 = 126.",
-    "cuidado": "Grupos iguais sem nome: ÷ 2."
+    "cuidado": "Grupos iguais sem nome: divida por 2."
    }
   },
   "caminhos": [
    {
     "nome": "enfileirar e marcar",
-    "ideia": "Marque 5 das 10 pessoas como grupo X e as outras 5 como grupo Y: 10!/(5! × 5!) = 252; os grupos não têm nome, ÷ 2 = 126."
+    "ideia": "Marque 5 das 10 pessoas como grupo X e as outras 5 como grupo Y: 10!/(5! × 5!) = 252; os grupos não têm nome, então 252/2 = 126."
    }
   ],
   "quadro": [
    {
-    "linha": "C(10, 5) = 252",
+    "linha": "C(10, 5) = (10 × 9 × 8 × 7 × 6)/(5 × 4 × 3 × 2 × 1) = 30240/120 = 252",
     "nota": "escolhas"
    },
    {
@@ -891,6 +891,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
