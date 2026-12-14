@@ -209,6 +209,14 @@ Nenhum problema de conteúdo; todos são do motor ou da tela e ficam para a coor
 - **baixa:** título "Calcule y/x" encosta no numerador da conta (P92cfd74e); índice da raiz cúbica solto ("3 √x²", P515fd1c); quebra de linha entre base e expoente (P515fd1c); recorte do print de P8375d611 pega o começo da questão seguinte; 7 e 9 da letra à mão parecem "?" (P466ce997, P9e4c4002).
 - Sem rolagem lateral, sem erro de console, sem animação travada, sem linha antiga do quadro voltando e sem "÷" na tela.
 
+## Tela M07 (P1c36ab78, P6ceda328, Pdd1871fa, P617019ba, Pa9b678ee, Pad96ee0b, P045b696e, P4c191973, P4636f3d2, P31a319ce; só computador, 1280 e 1440, claro e escuro)
+
+- **alta, motor:** P31a319ce, passo 1: o risco que cancela o k! sai como uma diagonal que atravessa o título do passo, e o k! do numerador fica sem risco. Para a coordenação.
+- **média, motor/tela:** log com base decimal (Pa9b678ee): "log_0,95" aparece cru no quadro, e nos textos o índice pega só o 1º dígito ("log₀,95"), também nas erradas D e E. Para a coordenação (o dado escreve log_0,95 como as outras questões).
+- **média, conteúdo, corrigido:** Pad96ee0b escrevia "número de termos/2" na linha; agora "metade do número de termos" (antes.texto e passos.1.porque).
+- **baixa:** expoente encostado no parêntese (Pa9b678ee); destaque amarelo deslocado do número (P4636f3d2, P4c191973); índice k em outra fonte (P045b696e); 7 da letra à mão parece "?"; quebras irregulares no enunciado de Pdd1871fa; o resumo da lista de M07.2 usa "·" (não vem de res/).
+- Sem erro de console, rolagem lateral, animação travada ou "÷"; os 4 blocos abrem em todas.
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
