@@ -1,7 +1,8 @@
 # Super revisão — Matemática, segunda sessão (SR-1B)
 
 Divisão (13/12, pedido do dono): a SR-1B revisa **M12.1 a M17.2** (1 364 questões), na ordem de `sr.py subs mat`.
-A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`. Regras de convivência: seção "Divisão do trabalho" de `mat.md`.
+A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
+**Nova divisão (14/12, pedido da SR-1):** a SR-1 assumiu M15.1–M17.2 (registro em `mat.md`); a SR-1B fica com **M12.1 a M14.5**. Nenhum lote de M15–M17 foi montado pela SR-1B. Regras de convivência: seção "Divisão do trabalho" de `mat.md`.
 
 ## Andamento (conteúdo: achados, corrigidos, questões, gabarito)
 
@@ -34,4 +35,4 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`. Regras de convivência: s
 
 Mesmo fluxo da SR-1 (professor + aluno leigo em sonnet → corretor → professor novo → `junta-revisao.py` → aplica → `quadro-sobra.ts` → commit; 2º e 3º leigo nas que falharam). Gabarito checado = o professor resolveu sozinho e bateu com o oficial (todos confirmados até aqui).
 
-## CONTINUAR DE: M12.2 em andamento (5 lotes); M12.3 concluído; próximo M12.4
+## CONTINUAR DE: M12.2 (3ª tentativa do leigo, lotes 3 e 5), M12.4 (2ª tentativa do leigo, 6 lotes), M12.5 (rodada 1, 3 lotes); depois M12.6, M13.1 ... M14.5
