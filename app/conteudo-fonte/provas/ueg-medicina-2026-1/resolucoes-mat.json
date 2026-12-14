@@ -351,8 +351,8 @@
    "antes": {
     "texto": "O mostrador tem 12 marcas numa volta de 360°, então cada marca corresponde a 30°. Na figura os números crescem no sentido horário (0, 1, 2, ... no sentido dos ponteiros do relógio). Girar no sentido anti-horário, portanto, faz o número diminuir; girar no horário faz o número aumentar. Cada giro começa onde o anterior terminou, e a questão soma as três posições em que o ponteiro para.",
     "formulas": [
-     "ângulo entre marcas vizinhas = 360° ÷ 12 = 30°",
-     "número de marcas percorridas = ângulo ÷ 30°",
+     "ângulo entre marcas vizinhas = 360°/12 = 30°",
+     "número de marcas percorridas = ângulo/30°",
      "anti-horário: posição diminui; horário: posição aumenta (contando módulo 12)"
     ],
     "simbolos": [
@@ -370,32 +370,32 @@
    "passos": [
     {
      "faz": "Ache o valor de cada marca",
-     "conta": "360° ÷ 12 = 30° por marca",
-     "porque": "São 12 marcas igualmente espaçadas numa volta inteira.",
+     "conta": "360°/12 = 30°",
+     "porque": "São 12 marcas (0 a 11) igualmente espaçadas numa volta de 360°. Na figura, o 0 está no alto e 1, 2, 3... seguem no sentido horário, então girar no horário aumenta o número e girar no anti-horário diminui.",
      "tipo": "calcular"
     },
     {
      "faz": "Gire +120° a partir do 0",
-     "conta": "120° ÷ 30° = 4 marcas → 0 − 4 = −4 → posição 8",
-     "porque": "Anti-horário anda contra a numeração. Quatro marcas para trás a partir do 0 passam por 11, 10, 9 e param no 8.",
+     "conta": "120°/30° = 4 | 0 − 4 + 12 = 8",
+     "porque": "+120° é anti-horário, contra a numeração: 4 marcas para trás a partir do 0. Antes do 0 vem o 11, então somar uma volta (12 marcas) dá a posição 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Gire −45° a partir do 8",
-     "conta": "45° ÷ 30° = 1,5 marca → 8 + 1,5 → posição 9,5",
+     "conta": "45°/30° = 1,5 | 8 + 1,5 = 9,5",
      "porque": "O giro horário anda a favor da numeração. Uma marca e meia leva o ponteiro ao meio do caminho entre 9 e 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Gire +75° a partir do 9,5",
-     "conta": "75° ÷ 30° = 2,5 marcas → 9,5 − 2,5 → posição 7",
+     "conta": "75°/30° = 2,5 | 9,5 − 2,5 = 7",
      "porque": "De novo anti-horário, contra a numeração, partindo de onde o ponteiro parou.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as três posições",
-     "conta": "8 + 9,5 + 7 = 24,5 → alternativa D",
-     "porque": "A pergunta é a soma dos valores das posições do ponteiro em cada etapa da senha.",
+     "conta": "8 + 9,5 + 7 = 24,5",
+     "porque": "A pergunta é a soma dos valores das posições do ponteiro em cada etapa da senha: 24,5, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -404,10 +404,10 @@
    "erradas": {
     "A": "7 sai de responder só a posição final do ponteiro, sem somar as paradas 8 e 9,5 que vêm antes.",
     "B": "11,5 sai de inverter os sentidos (anti-horário aumentando o número): as paradas viram 4, 2,5 e 5, e 4 + 2,5 + 5 = 11,5.",
-    "C": "15 não confere: as paradas pela senha são 8, 9,5 e 7, que somam 24,5; com os sentidos trocados, 4 + 2,5 + 5 = 11,5. Nenhuma leitura dá 15.",
-    "E": "26 não confere: pela senha as paradas são 8, 9,5 e 7 (soma 24,5); trocando os sentidos ficam 4, 2,5 e 5 (soma 11,5). Nenhuma dessas leituras chega a 26."
+    "C": "15 não confere: pela senha o ponteiro para em 8, 9,5 e 7, e 8 + 9,5 + 7 = 24,5.",
+    "E": "26 não confere: pela senha o ponteiro para em 8, 9,5 e 7, e 8 + 9,5 + 7 = 24,5."
    },
-   "armadilha": "Na figura os números crescem no sentido horário, então o giro anti-horário (sinal +) faz a posição diminuir.",
+   "armadilha": "Na figura os números crescem no sentido horário, então o giro anti-horário (sinal +) faz a posição diminuir; quem faz o + aumentar o número para em 4, 2,5 e 5 e soma 11,5, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos valores das três posições do ponteiro ao seguir a senha +120°, −45°, +75° a partir do 0.",
@@ -423,24 +423,24 @@
   ],
   "quadro": [
    {
-    "linha": "360° ÷ 12 = 30°",
+    "linha": "360°/12 = 30°",
     "nota": "valor de cada marca"
    },
    {
-    "linha": "0 − 120°/30° = 0 − 4 → 8",
+    "linha": "0 − 4 + 12 = 8",
     "nota": "anti-horário: 4 marcas para trás"
    },
    {
-    "linha": "8 + 45°/30° = 8 + 1,5 → 9,5",
+    "linha": "8 + 1,5 = 9,5",
     "nota": "horário: 1,5 marca para frente"
    },
    {
-    "linha": "9,5 − 75°/30° = 9,5 − 2,5 → 7",
+    "linha": "9,5 − 2,5 = 7",
     "nota": "anti-horário: 2,5 marcas para trás"
    },
    {
     "linha": "8 + 9,5 + 7 = 24,5",
-    "nota": "soma das paradas, alternativa D"
+    "nota": "soma das paradas"
    }
   ],
   "visual": null,
@@ -453,7 +453,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe56e85ad": {
   "n": "20",

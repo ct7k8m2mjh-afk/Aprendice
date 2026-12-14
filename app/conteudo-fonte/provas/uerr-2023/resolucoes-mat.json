@@ -467,7 +467,7 @@
     "texto": "Como t é o número do mês, basta ver quanto o seno vale nos ângulos que aparecem: múltiplos de π/3. O período é 2π/(π/3) = 6 meses, então só há seis valores possíveis, repetidos a cada 6 meses. Para cada alternativa, transforme o mês em t e veja em qual dos seis casos ele cai.",
     "formulas": [
      "período = 2π/(π/3) = 6 meses",
-     "F(t) > 31 ⇔ sen > 1/3 ; F(t) < 29 ⇔ sen < −1/3"
+     "F(t) > 31 ⇔ sen > 1/3 | F(t) < 29 ⇔ sen < −1/3"
     ],
     "simbolos": [
      [
@@ -484,26 +484,32 @@
    "passos": [
     {
      "faz": "Calcule um período completo",
-     "conta": "F(2) = 3 · sen(π/3) + 30 → F(2) = 3 · √3/2 + 30 → F(2) ≈ 32,6",
-     "porque": "Para t = 1, 2, 3, 4, 5, 6 o ângulo é 0, π/3, 2π/3, π, 4π/3, 5π/3; o seno vale 0, √3/2, √3/2, 0, −√3/2, −√3/2, e F vale 30; 32,6; 32,6; 30; 27,4; 27,4.",
+     "conta": "F(2) = 3 × sen(π/3) + 30 → F(2) = 3 × √3/2 + 30 → F(2) ≈ 32,6 | F(5) = 3 × sen(4π/3) + 30 → F(5) = 3 × (−√3/2) + 30 → F(5) ≈ 27,4",
+     "porque": "F(t) = 3 sen[π/3 × (t − 1)] + 30. De um mês para o outro o ângulo cresce π/3 (60°): para t = 1 a 6 ele vale 0, π/3, 2π/3, π, 4π/3 e 5π/3. O seno vale 0 em 0 e em π, √3/2 ≈ 0,866 em π/3 e 2π/3, e −√3/2 em 4π/3 e 5π/3 (3.º e 4.º quadrantes, seno negativo).",
      "tipo": "calcular"
     },
     {
      "faz": "Use o resto da divisão por 6",
-     "conta": "resto 2 ou 3 → F ≈ 32,6 > 31 | resto 5 ou 0 → F ≈ 27,4 < 29 | resto 1 ou 4 → F = 30",
-     "porque": "O período é de 6 meses; o resto de t por 6 diz em qual caso o mês cai.",
+     "conta": "resto 2 ou 3: F ≈ 32,6 > 31 | resto 5 ou 0: F ≈ 27,4 < 29 | resto 1 ou 4: F = 30",
+     "porque": "A cada 6 meses o ângulo cresce 6 × π/3 = 2π, uma volta inteira, e os valores se repetem. Por isso basta o resto da divisão de t por 6 (o que sobra depois de tirar grupos de 6): ele diz em qual dos seis casos o mês cai.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a alternativa A",
-     "conta": "fev/2019: t = 14 → 14 = 2 · 6 + 2 → F ≈ 32,6 | nov/2019: t = 23 → 23 = 3 · 6 + 5 → F ≈ 27,4",
-     "porque": "Janeiro de 2019 é t = 13, então fevereiro é 14 e novembro é 23. Acima de 31 e abaixo de 29: as duas partes valem.",
+     "conta": "t = 14 = 2 × 6 + 2 | F(14) ≈ 32,6 | t = 23 = 3 × 6 + 5 | F(23) ≈ 27,4",
+     "porque": "Janeiro de 2019 é t = 13, então fevereiro de 2019 é t = 14 e novembro de 2019 é t = 23. Acima de 31 e abaixo de 29: as duas partes valem.",
      "tipo": "comparar"
     },
     {
+     "faz": "Teste as outras alternativas",
+     "conta": "F(4) = 30 | F(25) = 30 | F(6) ≈ 27,4 | F(19) = 30",
+     "porque": "Na alternativa B, abril de 2018 é t = 4 (resto 4): 30 °C, não acima de 31. Na alternativa C, janeiro de 2020 é t = 25 = 4 × 6 + 1: 30 °C, não abaixo de 29. Na alternativa D, junho de 2018 é t = 6 (resto 0): abaixo de 29, não acima de 31. Na alternativa E, julho de 2019 é t = 19 = 3 × 6 + 1: 30 °C.",
+     "tipo": "eliminar"
+    },
+    {
      "faz": "Conclua",
-     "conta": "32,6 > 31 e 27,4 < 29 → alternativa A",
-     "porque": "A é a única em que os dois meses caem nos casos certos.",
+     "conta": "",
+     "porque": "Só na alternativa A os dois meses caem nos casos certos: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -511,11 +517,11 @@
    "checagem": "Calcule direto: F(14) = 3 sen(13π/3) + 30 = 3 sen(π/3) + 30 ≈ 32,6 °C, e F(23) = 3 sen(22π/3) + 30 = 3 sen(4π/3) + 30 ≈ 27,4 °C, porque 13π/3 = 4π + π/3 e 22π/3 = 6π + 4π/3.",
    "erradas": {
     "B": "Abril de 2018 é t = 4, ângulo π: F = 30 °C, não acima de 31. Outubro de 2019 (t = 22) também dá 30 °C.",
-    "C": "Agosto de 2019 (t = 20) dá cerca de 32,6 °C, certo, mas janeiro de 2020 é t = 25, ângulo 8π: F = 30 °C, não abaixo de 29.",
+    "C": "Quem marca C conta janeiro de 2020 como t = 24 (dois anos de 12 meses), que daria cerca de 27,4 °C. Mas t = 1 é janeiro de 2018, então janeiro de 2020 é t = 25 = 4 × 6 + 1: F = 30 °C, não abaixo de 29.",
     "D": "Junho de 2018 é t = 6, ângulo 5π/3, seno negativo: F ≈ 27,4 °C, abaixo e não acima de 31.",
     "E": "Julho de 2019 é t = 19, ângulo 6π: F = 30 °C, não acima de 31. Dezembro de 2019 (t = 24) dá cerca de 27,4 °C, mas a primeira parte já falha."
    },
-   "armadilha": "Contar os meses errado: janeiro de 2019 é t = 13, não t = 12, porque t = 1 é janeiro de 2018.",
+   "armadilha": "Contar janeiro de 2020 como t = 24, esquecendo que t = 1 é janeiro de 2018: F(24) ≈ 27,4 e a alternativa C pareceria certa. Janeiro de 2020 é t = 25, e F(25) = 30 °C.",
    "alerta": "",
    "essencial": {
     "pede": "Em qual par de meses a temperatura passou de 31 °C e ficou abaixo de 29 °C.",
@@ -531,20 +537,20 @@
   ],
   "quadro": [
    {
-    "linha": "período = 2π/(π/3) = 6 meses",
-    "nota": "os valores se repetem a cada 6"
-   },
-   {
-    "linha": "F(2) = 3 sen(π/3) + 30 = 3 · √3/2 + 30 ≈ 32,6",
+    "linha": "F(2) = 3 × sen(π/3) + 30 → F(2) = 3 × √3/2 + 30 → F(2) ≈ 32,6",
     "nota": "mês quente"
    },
    {
-    "linha": "F(5) = 3 sen(4π/3) + 30 = −3 · √3/2 + 30 ≈ 27,4",
+    "linha": "F(5) = 3 × sen(4π/3) + 30 → F(5) = 3 × (−√3/2) + 30 → F(5) ≈ 27,4",
     "nota": "mês frio"
    },
    {
-    "linha": "t = 14 → resto 2 ; t = 23 → resto 5",
-    "nota": "fevereiro e novembro de 2019"
+    "linha": "t = 14 = 2 × 6 + 2",
+    "nota": "fevereiro de 2019"
+   },
+   {
+    "linha": "t = 23 = 3 × 6 + 5",
+    "nota": "novembro de 2019"
    }
   ],
   "visual": null,
@@ -557,7 +563,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P798c333d": {
   "n": "26",

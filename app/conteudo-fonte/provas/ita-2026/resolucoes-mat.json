@@ -750,80 +750,80 @@
      ]
     ]
    },
-   "pista": "Chame sen y ÷ cos x de u e olhe a segunda equação de novo.",
+   "pista": "Chame (sen y)/(cos x) de u e olhe a segunda equação de novo.",
    "passos": [
     {
-     "faz": "Resolva a segunda equação com u",
-     "conta": "u + 1/u = 2 → u² − 2u + 1 = 0 → (u − 1)² = 0 → u = 1",
-     "porque": "Multiplicar por u (que é positivo no 1º quadrante) gera um quadrado perfeito, que só zera em u = 1.",
+     "faz": "Chame u = (sen y)/(cos x) na segunda equação",
+     "conta": "(sen y)/(cos x) + (cos x)/(sen y) = 2 → u + 1/u = 2 → u² − 2u + 1 = 0 → (u − 1)² = 0 → u = 1",
+     "porque": "A segunda parcela é o inverso da primeira, 1/u. Com x e y em ]0, π/2[ (1º quadrante, arcos entre 0 e 90°), seno e cosseno são positivos, então u > 0 e dá para multiplicar os dois lados por u. Sai um quadrado perfeito, que só zera em u = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Traduza u = 1 em relação entre x e y",
      "conta": "sen y = cos x → y = π/2 − x",
-     "porque": "No 1º quadrante, seno de um arco igual ao cosseno de outro significa arcos complementares.",
+     "porque": "Pela propriedade dos arcos complementares, cos x = sen(π/2 − x). Então sen y = sen(π/2 − x), e no 1º quadrante isso só acontece com y = π/2 − x.",
      "tipo": "calcular"
     },
     {
-     "faz": "Simplifique o lado esquerdo da primeira",
-     "conta": "tg y · tg(y/2) = (sen y)/(cos y) · (1 − cos y)/(sen y) → (1 − cos y)/(cos y)",
-     "porque": "O sen y cancela. Como o lado direito também é dividido por cos y, os denominadores se cancelam: 1 − cos y = cos 2x.",
+     "faz": "Simplifique a primeira equação",
+     "conta": "tg y × tg(y/2) = cos 2x × sec y → (sen y)/(cos y) × (1 − cos y)/(sen y) = (cos 2x)/(cos y) → (1 − cos y)/(cos y) = (cos 2x)/(cos y) → 1 − cos y = cos 2x",
+     "porque": "Use tg y = (sen y)/(cos y), a fórmula do arco metade tg(y/2) = (1 − cos y)/(sen y) e sec y (secante) = 1/(cos y). O sen y se cancela e, como os dois lados estão divididos por cos y (diferente de 0 no intervalo), sobra 1 − cos y = cos 2x.",
      "tipo": "calcular"
     },
     {
      "faz": "Troque x por π/2 − y e resolva",
-     "conta": "1 − cos y = cos(π − 2y) → 1 − cos y = 1 − 2cos²y → cos y(2cos y − 1) = 0 → cos y = 1/2",
-     "porque": "cos(π − 2y) = −cos 2y = 1 − 2cos²y. cos y = 0 não serve, porque y < π/2.",
+     "conta": "1 − cos y = cos(π − 2y) → 1 − cos y = 1 − 2cos²y → 2cos²y − cos y = 0 → cos y(2cos y − 1) = 0 → cos y = 1/2",
+     "porque": "Com x = π/2 − y, 2x = π − 2y. Arco suplementar: cos(π − a) = −cos a; cosseno do arco duplo: cos 2y = 2cos²y − 1. Então cos(π − 2y) = 1 − 2cos²y. Corte o 1 dos dois lados e fatore; cos y = 0 não serve, porque y < π/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache x, y e o produto",
-     "conta": "y = π/3 | x = π/2 − π/3 = π/6 → x · y = π/6 · π/3 = π²/18 → alternativa E",
-     "porque": "Só há uma solução no intervalo, então o produto é o de x por y.",
+     "conta": "y = π/3 | x = π/2 − π/3 = π/6 | x × y = π/6 × π/3 = π²/18",
+     "porque": "cos(π/3) = 1/2, e π/3 é o único arco de ]0, π/2[ com esse cosseno. Só há um par (x, y) no intervalo, então o produto é o de x por y: π²/18, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — o produto é π²/18",
-   "checagem": "Substitua x = π/6 e y = π/3: tg(π/3)·tg(π/6) = √3 · (√3/3) = 1 e cos(π/3)·sec(π/3) = 1/2 · 2 = 1; sen(π/3)/cos(π/6) + cos(π/6)/sen(π/3) = 1 + 1 = 2. As duas equações fecham.",
+   "checagem": "Substitua x = π/6 e y = π/3: tg(π/3) × tg(π/6) = √3 × √3/3 = 1 e cos(π/3) × sec(π/3) = 1/2 × 2 = 1. Na segunda, sen(π/3)/cos(π/6) + cos(π/6)/sen(π/3) = 1 + 1 = 2. As duas equações fecham.",
    "erradas": {
     "A": "π²/24 não confere: o sistema só tem x = π/6 e y = π/3, cujo produto é π²/18.",
-    "B": "B, π⁴/324, é (π²/18)²: elevou o produto ao quadrado, como se cada valor entrasse duas vezes.",
-    "C": "C não confere: x · y = π²/50 não sai de nenhum par que satisfaça sen y = cos x e cos y = 1/2.",
-    "D": "D sai de x = y = π/4, que satisfaz só a segunda equação: na primeira, tg(π/4)·tg(π/8) ≈ 0,41, mas cos(π/2)·sec(π/4) = 0."
+    "B": "π⁴/324 sai de contar também o par trocado x = π/3, y = π/6, que satisfaz a segunda equação mas não a primeira (tg(π/6) × tg(π/12) ≈ 0,15, enquanto cos(2π/3) × sec(π/6) ≈ −0,58), e multiplicar os quatro valores: π/6 × π/3 × π/3 × π/6 = π⁴/324.",
+    "C": "π²/50 não confere: o único par que satisfaz as duas equações é x = π/6 e y = π/3, e π/6 × π/3 = π²/18.",
+    "D": "π²/16 sai de x = y = π/4, que satisfaz a segunda equação (sen y = cos x) mas não a primeira: tg(π/4) × tg(π/8) ≈ 0,41, enquanto cos(π/2) × sec(π/4) = 0."
    },
-   "armadilha": "A segunda equação parece difícil, mas u + 1/u = 2 só tem u = 1; quem não vê isso tenta expandir tudo e se perde.",
+   "armadilha": "O par trocado x = π/3, y = π/6 também satisfaz a segunda equação; contá-lo como solução dá π/6 × π/3 × π/3 × π/6 = π⁴/324, alternativa B. Ele não satisfaz a primeira, e o único par é x = π/6, y = π/3.",
    "alerta": "",
    "essencial": {
     "pede": "O produto dos valores de x e y que resolvem o sistema no 1º quadrante.",
-    "chave": "u + 1/u = 2 dá sen y = cos x, y = π/2 − x; a primeira vira cos y = 1/2, logo y = π/3, x = π/6 e x·y = π²/18.",
+    "chave": "u + 1/u = 2 dá sen y = cos x, y = π/2 − x; a primeira vira cos y = 1/2, logo y = π/3, x = π/6 e x × y = π²/18.",
     "cuidado": "Descarte cos y = 0, que não está no intervalo aberto."
    }
   },
   "caminhos": [
    {
     "nome": "teste das alternativas",
-    "ideia": "Com y = π/2 − x, teste pares notáveis: só x = π/6, y = π/3 satisfaz a primeira equação, e π/6 · π/3 = π²/18."
+    "ideia": "Com y = π/2 − x, teste pares notáveis: só x = π/6, y = π/3 satisfaz a primeira equação, e π/6 × π/3 = π²/18."
    }
   ],
   "quadro": [
    {
-    "linha": "u + 1/u = 2 → (u − 1)² = 0 → u = 1",
-    "nota": "u = sen y ÷ cos x"
+    "linha": "u = 1",
+    "nota": "u = (sen y)/(cos x)"
    },
    {
-    "linha": "sen y = cos x → y = π/2 − x",
+    "linha": "y = π/2 − x",
     "nota": "arcos complementares"
    },
    {
-    "linha": "(1 − cos y)/(cos y) = (cos 2x)/(cos y) → 1 − cos y = cos 2x",
+    "linha": "1 − cos y = cos 2x",
     "nota": "tg(y/2) e cancelar cos y"
    },
    {
-    "linha": "1 − cos y = 1 − 2cos²y → cos y = 1/2",
-    "nota": "cos 2x = −cos 2y"
+    "linha": "cos y = 1/2",
+    "nota": "cos(π − 2y) = 1 − 2cos²y"
    },
    {
-    "linha": "y = π/3, x = π/6 → x·y = π²/18",
+    "linha": "x × y = π/6 × π/3 = π²/18",
     "nota": "produto"
    }
   ],
@@ -837,7 +837,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P981b38f7": {
   "n": "7",

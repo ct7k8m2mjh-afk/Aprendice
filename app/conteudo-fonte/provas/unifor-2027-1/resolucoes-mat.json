@@ -600,39 +600,39 @@
    "pista": "Veja em quais dias o cosseno vale 1.",
    "passos": [
     {
-     "faz": "Reescreva o ângulo",
-     "conta": "πx/3 − 2π/3 = π(x − 2)/3",
-     "porque": "Pôr π/3 em evidência deixa o ângulo mais fácil de ler.",
+     "faz": "Escreva o modelo e reescreva o ângulo",
+     "conta": "πx/3 − 2π/3 → π(x − 2)/3",
+     "porque": "O modelo do print é f(x) = 10 + (x + 1) × cos(πx/3 − 2π/3), com x inteiro de 1 a 10. Pôr π/3 em evidência deixa o ângulo mais fácil de ler.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache os dias com cosseno 1",
      "conta": "π(x − 2)/3 = 0 → x = 2 | π(x − 2)/3 = 2π → x = 8",
-     "porque": "Para x de 1 a 10, só esses ângulos são múltiplos de 2π.",
+     "porque": "O cosseno vale 1 quando o ângulo é múltiplo de 2π: cos 0 = 1 e cos 2π = 1. Com x de 1 a 10, o ângulo π(x − 2)/3 vai de −π/3 a 8π/3, e só 0 e 2π são múltiplos de 2π nesse trecho.",
      "tipo": "localizar"
     },
     {
      "faz": "Compare os dois dias",
-     "conta": "f(2) = 10 + 3 · 1 = 13 | f(8) = 10 + 9 · 1 = 19",
-     "porque": "No dia 8 o fator x + 1 é maior.",
+     "conta": "f(2) = 10 + 3 × 1 = 13 | f(8) = 10 + 9 × 1 = 19",
+     "porque": "Com cosseno 1, f(x) = 10 + (x + 1): o fator x + 1 vale 3 no dia 2 e 9 no dia 8.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "x = 8 e 19 bolsas",
-     "porque": "Nenhum outro dia passa de 19: o cosseno é no máximo 1 e x + 1 ≤ 11, mas nos dias 9 e 10 o cosseno vale 1/2 e −1/2.",
+     "conta": "",
+     "porque": "Nenhum outro dia passa de 19. Só os dias 9 e 10 têm x + 1 maior que 9, e neles o cosseno é menor que 1: no dia 9 o ângulo é 7π/3 = 2π + π/3, cos = 1/2 e f(9) = 15; no dia 10 é 8π/3 = 2π + 2π/3, cos = −1/2 e f(10) = 4,5. Dia 8 e 19 bolsas: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 8 e 19.",
-   "checagem": "Calcule os dias vizinhos: f(7) = 10 + 8 · 1/2 = 14, f(9) = 10 + 10 · 1/2 = 15 e f(10) = 10 + 11 · (−1/2) = 4,5. Todos abaixo de 19.",
+   "checagem": "Calcule os dias vizinhos: f(7) = 10 + 8 × 1/2 = 14, f(9) = 10 + 10 × 1/2 = 15 e f(10) = 10 + 11 × (−1/2) = 4,5. Todos abaixo de 19.",
    "erradas": {
     "A": "Sai do outro dia com cosseno 1, x = 2: f(2) = 13. Mas no dia 8 o fator x + 1 é maior e dá 19.",
-    "B": "Não confere: no dia 3 o ângulo é π/3 e f(3) = 10 + 4 · 1/2 = 12, menor que 19.",
-    "C": "Não confere: no dia 5 o ângulo é π e o cosseno vale −1: f(5) = 10 − 6 = 4, não 16.",
-    "E": "Não confere: no dia 9 o ângulo é 7π/3 e o cosseno vale 1/2: f(9) = 10 + 5 = 15, não 20."
+    "B": "O par 3 e 12 está certo como valor: no dia 3 o ângulo é π/3, cos(π/3) = 1/2 e f(3) = 10 + 4 × 1/2 = 12. Mas não é o máximo: no dia 8, f(8) = 19.",
+    "C": "16 sai de usar cos π = 1 no dia 5: 10 + 6 × 1 = 16. Mas cos π = −1, e f(5) = 10 + 6 × (−1) = 4.",
+    "E": "20 sai de supor cosseno 1 no dia 9: 10 + 10 × 1 = 20. Mas no dia 9 o ângulo é 7π/3 = 2π + π/3, e cos(7π/3) = cos(π/3) = 1/2: f(9) = 10 + 10 × 1/2 = 15."
    },
-   "armadilha": "Achar que o maior x (dia 10) dá o maior valor: no dia 10 o cosseno é negativo.",
+   "armadilha": "Parar no primeiro dia com cosseno 1, x = 2, e marcar a alternativa A (13 bolsas): no dia 8 o cosseno também vale 1 e o fator x + 1 = 9 é maior, dando 19.",
    "alerta": "",
    "essencial": {
     "pede": "O dia de coleta máxima e o número de bolsas.",
@@ -648,19 +648,15 @@
   ],
   "quadro": [
    {
-    "linha": "π(x − 2)/3 = 0 → x = 2",
+    "linha": "πx/3 − 2π/3 → π(x − 2)/3",
+    "nota": "ângulo"
+   },
+   {
+    "linha": "π(x − 2)/3 = 0 → x = 2 | π(x − 2)/3 = 2π → x = 8",
     "nota": "cos = 1"
    },
    {
-    "linha": "π(x − 2)/3 = 2π → x = 8",
-    "nota": "cos = 1"
-   },
-   {
-    "linha": "f(2) = 10 + 3 = 13",
-    "nota": "dia 2"
-   },
-   {
-    "linha": "f(8) = 10 + 9 = 19",
+    "linha": "f(2) = 10 + 3 × 1 = 13 | f(8) = 10 + 9 × 1 = 19",
     "nota": "dia 8: máximo"
    }
   ],
@@ -674,7 +670,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0055"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd9229b56": {
   "n": "4",

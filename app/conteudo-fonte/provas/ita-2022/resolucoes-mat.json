@@ -261,43 +261,43 @@
     {
      "faz": "Reescreva o 1.º cosseno",
      "conta": "cos(β + θ) = cos(180° − α) → cos(β + θ) = −cos α",
-     "porque": "β + θ é o que falta para α completar 180°.",
+     "porque": "Os três ângulos internos de um triângulo somam 180°, então β + θ = 180° − α. Ângulos que somam 180° têm cossenos opostos: cos(180° − α) = −cos α.",
      "tipo": "calcular"
     },
     {
      "faz": "Reescreva o 2.º cosseno",
      "conta": "α + 2β = 180° + (β − θ) → cos(α + 2β) = −cos(β − θ)",
-     "porque": "α + 2β = (α + β + θ) + β − θ; somar 180° troca o sinal do cosseno.",
+     "porque": "Somando e subtraindo θ, α + 2β = (α + β + θ) + β − θ = 180° + (β − θ). Andar meia volta (180°) no ciclo leva o ponto ao lado oposto, e o cosseno troca de sinal: cos(180° + x) = −cos x.",
      "tipo": "calcular"
     },
     {
      "faz": "Troque cossenos por ângulos",
      "conta": "−cos α ≤ −cos(β − θ) → cos α ≥ cos|β − θ| → α ≤ |β − θ|",
-     "porque": "Multiplicar por −1 inverte o sinal; α e |β − θ| estão entre 0° e 180°, onde o cosseno decresce, e cosseno maior significa ângulo menor.",
+     "porque": "A hipótese cos(β + θ) ≤ cos(α + 2β), com os passos 1 e 2, vira −cos α ≤ −cos(β − θ). Multiplicar por −1 inverte a desigualdade. Um ângulo e o seu oposto têm o mesmo cosseno, então cos(β − θ) = cos|β − θ|. Entre 0° e 180° o cosseno diminui quando o ângulo cresce (vai de 1 a −1): cosseno maior significa ângulo menor.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a conclusão sobre o maior ângulo",
-     "conta": "β ≥ θ: α + θ ≤ β → 180° − β ≤ β → β ≥ 90°",
-     "porque": "Se θ ≥ β, a mesma conta dá θ ≥ 90°. Em qualquer caso, há um ângulo de 90° ou mais.",
+     "conta": "α ≤ β − θ → α + θ ≤ β → 180° − β ≤ β → 180° ≤ 2β → β ≥ 90°",
+     "porque": "Se β ≥ θ, o valor absoluto |β − θ| é o próprio β − θ. O θ passa para a esquerda somando, e α + θ = 180° − β, porque os três ângulos somam 180°. Se θ ≥ β, a mesma conta dá θ ≥ 90°. Em qualquer caso, há um ângulo de 90° ou mais.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "ângulo ≥ 90° → não é acutângulo → alternativa C",
-     "porque": "Um triângulo com ângulo reto ou obtuso não pode ter os três ângulos agudos.",
+     "conta": "",
+     "porque": "Acutângulo é o triângulo com os três ângulos agudos, menores que 90°. Com um ângulo de 90° ou mais, o triângulo não é acutângulo, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — o triângulo não é acutângulo",
    "checagem": "Teste o equilátero, que é acutângulo: cos(120°) = −0,5 e cos(180°) = −1, e −0,5 ≤ −1 é falso. Já o triângulo 45°, 90°, 45° dá cos 135° = cos 225° ≈ −0,707: vale com igualdade.",
    "erradas": {
-    "A": "Não se garante: α = 30°, β = 120°, θ = 30° é isósceles e satisfaz, pois cos 150° ≈ −0,866 ≤ cos 270° = 0.",
-    "B": "Não se garante: α = 45°, β = 90°, θ = 45° é retângulo e satisfaz com igualdade, cos 135° = cos 225° ≈ −0,707.",
-    "D": "Não se garante: o triângulo 30°, 120°, 30° é obtusângulo e satisfaz a desigualdade.",
-    "E": "Não confere: a desigualdade obriga β ≥ 90° ou θ ≥ 90°, então garante que o triângulo não é acutângulo."
+    "A": "Isósceles (dois ângulos iguais) não se pode excluir: α = 30°, β = 120°, θ = 30° é isósceles e satisfaz, pois cos 150° ≈ −0,866 ≤ cos 270° = 0.",
+    "B": "Retângulo (com um ângulo de 90°) não se pode excluir: α = 45°, β = 90°, θ = 45° satisfaz com igualdade, cos 135° = cos 225° ≈ −0,707.",
+    "D": "Obtusângulo (com um ângulo maior que 90°) não se pode excluir: o triângulo 30°, 120°, 30° é obtusângulo e satisfaz a desigualdade.",
+    "E": "Há uma garantia: a desigualdade obriga β ≥ 90° ou θ ≥ 90°, então o triângulo sempre tem um ângulo reto ou obtuso e não é acutângulo."
    },
-   "armadilha": "Ao multiplicar −cos α ≤ −cos(β − θ) por −1, o sinal da desigualdade inverte; e cosseno maior corresponde a ângulo menor.",
+   "armadilha": "Esquecer de inverter a desigualdade ao multiplicar por −1 dá cos α ≤ cos|β − θ|, que até o triângulo equilátero satisfaz; parece que nada se garante, a alternativa E. Com a inversão, α ≤ |β − θ|, e o equilátero fica de fora: cos 120° = −0,5 ≤ cos 180° = −1 é falso.",
    "alerta": "A prova escreve \"actuângulo\" e \"isóceles\"; as formas corretas são acutângulo e isósceles. Isso não muda a questão.",
    "essencial": {
     "pede": "O que se garante sobre o triângulo se cos(β + θ) ≤ cos(α + 2β).",
@@ -308,7 +308,7 @@
   "caminhos": [
    {
     "nome": "teste de casos",
-    "ideia": "O equilátero falha (−0,5 ≤ −1 é falso), enquanto um retângulo e um obtusângulo isósceles passam; só C resiste."
+    "ideia": "O equilátero falha (−0,5 ≤ −1 é falso), enquanto um retângulo e um obtusângulo isósceles passam; só a alternativa C resiste."
    }
   ],
   "quadro": [
@@ -321,7 +321,7 @@
     "nota": "α + 2β = 180° + β − θ"
    },
    {
-    "linha": "−cos α ≤ −cos(β − θ) → cos α ≥ cos(β − θ)",
+    "linha": "cos α ≥ cos|β − θ|",
     "nota": "multiplicou por −1"
    },
    {
@@ -329,8 +329,12 @@
     "nota": "cosseno decrescente"
    },
    {
-    "linha": "α + θ ≤ β → β ≥ 90°",
-    "nota": "trocou α + θ por 180° − β"
+    "linha": "180° − β ≤ β",
+    "nota": "α + θ = 180° − β"
+   },
+   {
+    "linha": "β ≥ 90°",
+    "nota": "um ângulo de 90° ou mais"
    }
   ],
   "visual": null,
@@ -343,7 +347,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P345e64d7": {
   "n": "50",
@@ -591,7 +598,7 @@
     "texto": "Três números estão em PA quando o do meio é a média dos outros dois: tan(x − r) + tan(x + r) = 2 tan x. Escreva as duas tangentes pelas fórmulas da soma e da diferença, com t = tan x e u = tan r. Não divida por t sem antes olhar o caso t = 0: é ele que decide a questão.",
     "formulas": [
      "a, b, c em PA ⇔ a + c = 2b",
-     "tan(x ± r) = (tan x ± tan r)/(1 ∓ tan x · tan r)"
+     "tan(x ± r) = (tan x ± tan r)/(1 ∓ tan x × tan r)"
     ],
     "simbolos": [
      [
@@ -618,49 +625,49 @@
     },
     {
      "faz": "Some as duas tangentes",
-     "conta": "(t − u)/(1 + tu) + (t + u)/(1 − tu) → (2t + 2tu²)/(1 − t²u²) → (2t(1 + u²))/(1 − t²u²)",
-     "porque": "No denominador comum, os termos com u e com t²u se cancelam entre as duas frações.",
+     "conta": "(t − u)/(1 + tu) + (t + u)/(1 − tu) → [(t − u)(1 − tu) + (t + u)(1 + tu)]/(1 − t²u²) → (2t + 2tu²)/(1 − t²u²) → (2t(1 + u²))/(1 − t²u²)",
+     "porque": "Com t = tan x e u = tan r, a fórmula da tangente da soma e da diferença dá tan(x − r) = (t − u)/(1 + tu) e tan(x + r) = (t + u)/(1 − tu). O denominador comum é (1 + tu)(1 − tu) = 1 − t²u²; no numerador, os termos com u e com t²u se cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a 2t e fatore",
-     "conta": "(2t(1 + u²))/(1 − t²u²) = 2t → 2t[(1 + u²) − (1 − t²u²)] = 0 → 2t · u²(1 + t²) = 0",
-     "porque": "Multiplique pelo denominador e ponha 2t em evidência, sem cancelar t.",
+     "conta": "(2t(1 + u²))/(1 − t²u²) = 2t → 2t[(1 + u²) − (1 − t²u²)] = 0 → 2t × u²(1 + t²) = 0",
+     "porque": "Multiplique os dois lados pelo denominador: 2t(1 + u²) = 2t(1 − t²u²). Passe tudo para um lado e ponha 2t em evidência, sem cancelar t.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia os dois casos",
-     "conta": "t = 0 → x = 0, qualquer r | u = 0 → r = 0, qualquer x",
-     "porque": "1 + t² nunca é zero. Com x = 0, a sequência é −tan r, 0, tan r: PA para todo r em [0, π/2).",
+     "conta": "t = 0 → x = 0 | u = 0 → r = 0",
+     "porque": "Um produto é zero quando um fator é zero, e 1 + t² nunca é zero. u = 0 dá r = 0 (os três termos iguais). t = 0 dá x = 0, e então a sequência é −tan r, 0, tan r: PA para todo r de 0 até antes de π/2.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "x = 0 e 0 ≤ r < π/2 → PA para infinitos valores de r",
-     "porque": "O enunciado permite x = 0 com qualquer r em [0, π/2). Isso é a alternativa D.",
+     "conta": "",
+     "porque": "O enunciado permite x = 0 com qualquer r de 0 até antes de π/2: são infinitos valores de r, a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — pode determinar uma PA para infinitos valores distintos de r",
    "checagem": "Teste numérico: x = 0 e r = 1 rad (permitido, pois 1 < π/2) dão tan(−1) ≈ −1,557, 0 e tan 1 ≈ 1,557, uma PA de razão 1,557. Com r = 0,5 rad o mesmo acontece: já são dois valores de r diferentes de 0.",
    "erradas": {
-    "A": "A não confere: r = 0 dá a sequência constante tan x, tan x, tan x, que é PA de razão zero; e x = 0 dá PA para qualquer r.",
-    "B": "B sai de dividir por tan x sem olhar o caso tan x = 0: sobra só u²(1 + t²) = 0, isto é, r = 0. Com x = 0, qualquer r serve.",
-    "C": "C não confere: com x = π/6 e r = √3/3, tan(x − r) + tan(x + r) ≈ 1,916, enquanto 2 tan x ≈ 1,155. Não é PA.",
-    "E": "E não confere: com x = π/6 e r = π/6 os termos são 0, √3/3 ≈ 0,577 e √3 ≈ 1,732; as diferenças 0,577 e 1,155 não são iguais."
+    "A": "Com r = 0 a sequência é tan x, tan x, tan x, uma PA de razão zero; e com x = 0 os termos −tan r, 0, tan r formam PA para qualquer r.",
+    "B": "Sai de dividir por tan x sem olhar o caso tan x = 0: sobra só u²(1 + t²) = 0, isto é, r = 0. Mas com x = 0 qualquer r serve.",
+    "C": "Com x = 0, os termos −tan r, 0 e tan r formam PA para qualquer r, por exemplo r = 1: os valores de r não se limitam a 0 e √3/3.",
+    "E": "Teste com x = π/6 e r = π/6: os termos são 0, √3/3 ≈ 0,577 e √3 ≈ 1,732; as diferenças 0,577 e 1,155 não são iguais, então não é PA para todo x e r."
    },
-   "armadilha": "Dividir por tan x apaga o caso x = 0, que é justamente o que dá infinitos valores de r.",
+   "armadilha": "Dividir por tan x, achar só r = 0 e marcar a alternativa B: o caso tan x = 0, isto é, x = 0, dá PA para qualquer r.",
    "alerta": "",
    "essencial": {
     "pede": "Quando tan(x − r), tan x e tan(x + r) formam PA.",
-    "chave": "A condição de PA vira 2 tan x · tan² r · (1 + tan² x) = 0: ou r = 0, ou x = 0 com qualquer r em [0, π/2).",
+    "chave": "A condição de PA vira 2 tan x × tan² r × (1 + tan² x) = 0: ou r = 0, ou x = 0 com qualquer r de 0 até antes de π/2.",
     "cuidado": "Ponha tan x em evidência em vez de cancelar; o caso tan x = 0 é o que importa."
    }
   },
   "caminhos": [
    {
     "nome": "simetria",
-    "ideia": "Para x = 0, tan(−r) = −tan r: os termos −tan r, 0, tan r são simétricos em torno de 0 e formam PA para qualquer r, o que já derruba A, B, C; E cai com um contraexemplo."
+    "ideia": "Para x = 0, tan(−r) = −tan r: os termos −tan r, 0, tan r são simétricos em torno de 0 e formam PA para qualquer r, o que já derruba as alternativas A, B e C; a alternativa E cai com um contraexemplo."
    }
   ],
   "quadro": [
@@ -669,20 +676,16 @@
     "nota": "condição de PA"
    },
    {
-    "linha": "(2t(1 + u²))/(1 − t²u²) = 2t",
-    "nota": "soma das frações, t = tan x e u = tan r"
+    "linha": "(t − u)/(1 + tu) + (t + u)/(1 − tu) → [(t − u)(1 − tu) + (t + u)(1 + tu)]/(1 − t²u²) → (2t + 2tu²)/(1 − t²u²) → (2t(1 + u²))/(1 − t²u²)",
+    "nota": "t = tan x e u = tan r"
    },
    {
-    "linha": "2t · u²(1 + t²) = 0",
+    "linha": "(2t(1 + u²))/(1 − t²u²) = 2t → 2t[(1 + u²) − (1 − t²u²)] = 0 → 2t × u²(1 + t²) = 0",
     "nota": "multiplica pelo denominador e põe 2t em evidência"
    },
    {
-    "linha": "t = 0 ou u = 0",
+    "linha": "t = 0 → x = 0 | u = 0 → r = 0",
     "nota": "1 + t² nunca zera"
-   },
-   {
-    "linha": "x = 0: −tan r, 0, tan r",
-    "nota": "PA para todo r em [0, π/2)"
    }
   ],
   "visual": null,
@@ -695,7 +698,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7428ceb2": {
   "n": "54",
@@ -730,7 +736,7 @@
     {
      "faz": "Troque tudo por c = cos² x",
      "conta": "cos²(2x) = (2c − 1)² → (2c − 1)² = 3 − c³ − 5c",
-     "porque": "cos(2x) = 2c − 1 e cos⁶ x = c³.",
+     "porque": "Cosseno do arco duplo: cos(2x) = 2cos² x − 1 = 2c − 1. E cos⁶ x = (cos² x)³ = c³.",
      "tipo": "calcular"
     },
     {
@@ -741,30 +747,30 @@
     },
     {
      "faz": "Fatore pela raiz c = −1",
-     "conta": "(−1)³ + 4 − 1 − 2 = 0 → (c + 1)(c² + 3c − 2) = 0",
-     "porque": "Testar ±1 e ±2 (divisores de 2) acha c = −1; a divisão dá o fator do 2º grau.",
+     "conta": "(−1)³ + 4 × (−1)² + (−1) − 2 = 0 | c³ + 4c² + c − 2 = (c + 1)(c² + 3c − 2)",
+     "porque": "Testando os divisores de 2 (±1 e ±2), c = −1 zera a cúbica; então c + 1 é fator, e a divisão por c + 1 dá c² + 3c − 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Fique só com c entre 0 e 1",
-     "conta": "c = −1 (não serve) | c = (−3 ± √17)/2 → c = (√17 − 3)/2 ≈ 0,562",
-     "porque": "cos² x não é negativo, então c = −1 e c = (−3 − √17)/2 caem. Só (√17 − 3)/2 está entre 0 e 1.",
+     "conta": "Δ = 3² − 4 × 1 × (−2) = 17 | c = (−3 ± √17)/2 → c = (√17 − 3)/2 ≈ 0,562",
+     "porque": "Bhaskara em c² + 3c − 2 = 0. Como c = cos² x não é negativo, caem c = −1 e c = (−3 − √17)/2 ≈ −3,56; só (√17 − 3)/2 fica entre 0 e 1.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conte os x",
-     "conta": "cos x = ±√0,562 ≈ ±0,749 → 2 arcos para + e 2 para − → 4 soluções",
-     "porque": "Como 0 < 0,749 < 1, cada valor de cos x aparece em dois arcos de [0, 2π[. São 4: alternativa C.",
+     "conta": "cos x = ±√((√17 − 3)/2) ≈ ±0,749 | 2 + 2 = 4",
+     "porque": "Se cos² x = c, então cos x = √c ou −√c. Como 0 < 0,749 < 1, cos x = 0,749 dá dois arcos em [0, 2π[ e cos x = −0,749 dá outros dois. São 4: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 4 soluções",
-   "checagem": "Pela paridade: se x é solução, 2π − x também é, e x ≠ 2π − x, pois em x = 0 ou π o cos² vale 1 ≠ 0,562. As soluções vêm em pares, o número é par. Pela calculadora: x ≈ 0,724; 2,418; 3,865 e 5,559 rad satisfazem a equação.",
+   "checagem": "Pela paridade: se x é solução, 2π − x também é, e x ≠ 2π − x, pois em x = 0 ou π o cos² vale 1 ≠ 0,562. As soluções vêm em pares, o número é par. Pela calculadora, satisfazem a equação x ≈ 0,724, x ≈ 2,418, x ≈ 3,865 e x ≈ 5,559 rad.",
    "erradas": {
-    "A": "A sai de esquecer o ± na raiz: cos x = +0,749 dá só 2 arcos (x ≈ 0,724 e 5,559). O valor cos x = −0,749 dá outros 2.",
-    "B": "B não confere: as soluções vêm em pares (x e 2π − x são distintos, pois cos² x ≈ 0,562 ≠ 1), então o total é par.",
-    "D": "D não confere: o total é par, porque cada solução x tem a parceira 2π − x, distinta dela; 5 é ímpar.",
-    "E": "E não confere: 6 soluções exigiriam outro valor de c entre 0 e 1, mas as outras raízes da cúbica, −1 e (−3 − √17)/2 ≈ −3,56, são negativas."
+    "A": "Sai de esquecer o ± na raiz: cos x = 0,749 dá só 2 arcos (x ≈ 0,724 e 5,559). O valor cos x = −0,749 dá outros 2.",
+    "B": "3 não serve: as soluções vêm em pares (x e 2π − x são distintos, pois cos² x ≈ 0,562 ≠ 1), então o total é par.",
+    "D": "5 não serve: o total é par, porque cada solução x tem a parceira 2π − x, distinta dela.",
+    "E": "6 soluções exigiriam outro valor de c entre 0 e 1, mas as outras raízes da cúbica, −1 e (−3 − √17)/2 ≈ −3,56, são negativas."
    },
    "armadilha": "Depois de achar cos² x, a raiz dá cos x = ± √c: quem pega só o sinal + conta metade das soluções.",
    "alerta": "",
@@ -790,15 +796,15 @@
     "nota": "tudo para a esquerda"
    },
    {
-    "linha": "(c + 1)(c² + 3c − 2) = 0",
+    "linha": "c³ + 4c² + c − 2 = (c + 1)(c² + 3c − 2)",
     "nota": "c = −1 é raiz"
    },
    {
     "linha": "c = (√17 − 3)/2 ≈ 0,562",
-    "nota": "única raiz em [0, 1]"
+    "nota": "única raiz entre 0 e 1"
    },
    {
-    "linha": "cos x = ±0,749 → 4 soluções",
+    "linha": "2 + 2 = 4",
     "nota": "dois arcos para cada sinal"
    }
   ],
@@ -812,7 +818,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P90014aad": {
   "n": "49",

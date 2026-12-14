@@ -457,26 +457,26 @@
    "passos": [
     {
      "faz": "Use o ponto P",
-     "conta": "f(0) = a + b × 1 = −1",
-     "porque": "P(0, −1) está no gráfico.",
+     "conta": "f(0) = a + b × cos 0 = −1 → a + b × 1 = −1 → a + b = −1",
+     "porque": "P(0, −1) está no gráfico de f(x) = a + b cos x: em x = 0, f vale −1. cos 0 = 1 (no ciclo, o cosseno é a coordenada horizontal do ponto, e o ângulo 0 é o ponto (1, 0)).",
      "tipo": "calcular"
     },
     {
      "faz": "Use o ponto Q",
      "conta": "f(π) = a + b × (−1) = 5 → a − b = 5",
-     "porque": "Q(π, 5) está no gráfico.",
+     "porque": "Q(π, 5) está no gráfico, e cos π = −1 (meia volta: o ponto (−1, 0) do ciclo).",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o sistema",
-     "conta": "2a = 4 → a = 2 | b = −1 − 2 = −3",
-     "porque": "Somando as duas equações, b se cancela.",
+     "conta": "(a + b) + (a − b) = −1 + 5 → 2a = 4 → a = 2 | b = −1 − 2 = −3",
+     "porque": "Somando as duas equações, b se cancela. Com a = 2 em a + b = −1, b = −1 − a.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule f(π/3)",
-     "conta": "2 − 3 × 1/2 = 2 − 1,5 = 0,5 → alternativa C",
-     "porque": "cos(π/3) = 1/2.",
+     "conta": "f(π/3) = 2 − 3 × 1/2 → f(π/3) = 2 − 1,5 → f(π/3) = 0,5",
+     "porque": "Com a = 2 e b = −3, f(x) = 2 − 3cos x. cos(π/3) = cos 60° = 1/2: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -484,22 +484,22 @@
    "checagem": "Pelo gráfico: π/3 ≈ 1,05 fica logo depois do primeiro zero da curva (x ≈ 0,84, onde cos x = 2/3); o valor é pequeno e positivo, como 0,5.",
    "erradas": {
     "A": "−1 é o valor em x = 0 (ponto P), não em π/3.",
-    "B": "Quem marca −0,5 usa √3/2 para cos(π/3), mas esse é o valor do seno. Faz 2 − 3 × 0,87 ≈ −0,6 e escolhe a mais perto, −0,5. Pela tabela, cos(π/3) = 1/2.",
+    "B": "−0,5 não confere: com a = 2 e b = −3, f(π/3) = 2 − 3 × 1/2 = 0,5, positivo. Para sair −0,5, cos(π/3) teria de valer 5/6, e ele vale 1/2.",
     "D": "2 sai de usar cos(π/3) = 0: sobra só a = 2.",
     "E": "3,5 sai de usar cos(π/3) = −1/2: 2 − 3 × (−1/2) = 3,5."
    },
-   "armadilha": "Trocar o sinal de b: com mínimo em x = 0 e máximo em π, b é negativo (b = −3).",
+   "armadilha": "Errar o sinal na conta final: quem troca o sinal de b ou de cos(π/3) faz 2 + 3 × 1/2 = 3,5 e marca a alternativa E. Com b = −3 e cos(π/3) = 1/2, f(π/3) = 2 − 1,5 = 0,5.",
    "alerta": "",
    "essencial": {
     "pede": "A imagem de π/3.",
-    "chave": "a + b = −1 e a − b = 5 dão a = 2 e b = −3; f(π/3) = 2 − 1,5 = 0,5.",
+    "chave": "a + b = −1 e a − b = 5 dão a = 2 e b = −3. f(π/3) = 2 − 1,5 = 0,5.",
     "cuidado": "cos(π/3) é +1/2; o sinal negativo é do b."
    }
   },
   "caminhos": [
    {
     "nome": "meio e amplitude",
-    "ideia": "Meio (5 − 1)/2 = 2 e amplitude 3, com mínimo em 0: f = 2 − 3cos x; f(π/3) = 0,5."
+    "ideia": "Meio (5 − 1)/2 = 2 e amplitude 3, com mínimo em 0: f = 2 − 3cos x. f(π/3) = 0,5."
    }
   ],
   "quadro": [
@@ -512,12 +512,12 @@
     "nota": "Q(π, 5)"
    },
    {
-    "linha": "a = 2 | b = −3",
+    "linha": "b = −1 − 2 = −3",
     "nota": "sistema"
    },
    {
-    "linha": "2 − 3 × 1/2 = 0,5",
-    "nota": "f(π/3)"
+    "linha": "f(π/3) = 2 − 3 × 1/2 → f(π/3) = 2 − 1,5 → f(π/3) = 0,5",
+    "nota": "cos(π/3) = 1/2"
    }
   ],
   "visual": null,
@@ -530,7 +530,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc7983236": {
   "n": "16",

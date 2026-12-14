@@ -828,11 +828,11 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Como sen(−3x) = −sen 3x, o numerador é sen 5x + sen 3x, que vira produto: 2sen 4x cos x. Com sen 4x = 2sen 2x cos 2x e sen x cos x = sen 2x ÷ 2, a fração toda vira 8cos 2x. A equação fica cos 2x = −7/8; o cuidado é que x em [0, 2π] faz 2x andar até 4π, duas voltas.",
+    "texto": "Como sen(−3x) = −sen 3x, o numerador é sen 5x + sen 3x, que vira produto: 2sen 4x cos x. Com sen 4x = 2sen 2x cos 2x e sen x cos x = (sen 2x)/2, a fração toda vira 8cos 2x. A equação fica cos 2x = −7/8; o cuidado é que x em [0, 2π] faz 2x andar até 4π, duas voltas.",
     "formulas": [
-     "sen p + sen q = 2·sen((p + q)/2)·cos((p − q)/2)",
-     "sen 4x = 2·sen 2x·cos 2x",
-     "sen x·cos x = (sen 2x)/2"
+     "sen p + sen q = 2sen((p + q)/2)cos((p − q)/2)",
+     "sen 4x = 2sen 2x cos 2x",
+     "sen x cos x = (sen 2x)/2"
     ],
     "simbolos": [
      [
@@ -850,37 +850,37 @@
     {
      "faz": "Transforme o numerador em produto",
      "conta": "sen 5x − sen(−3x) → sen 5x + sen 3x → 2sen 4x cos x",
-     "porque": "Seno é ímpar, então −sen(−3x) = +sen 3x. Soma em produto: (5x + 3x)/2 = 4x e (5x − 3x)/2 = x.",
+     "porque": "A equação é (sen 5x − sen(−3x))/(sen x cos²x) = −7, com x em [0, 2π]. O seno é ímpar, isto é, sen(−a) = −sen a, então −sen(−3x) = +sen 3x. Soma em produto: sen p + sen q = 2sen((p + q)/2)cos((p − q)/2), com (5x + 3x)/2 = 4x e (5x − 3x)/2 = x.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique a fração",
-     "conta": "(2sen 4x cos x)/(sen x cos²x) → (2sen 4x)/(sen x cos x) → (2 · 2sen 2x cos 2x)/((sen 2x)/2) → 8cos 2x",
-     "porque": "Um cos x cancela; sen x cos x é metade de sen 2x, e o sen 2x cancela com o de sen 4x. Vale para sen x ≠ 0 e cos x ≠ 0.",
+     "conta": "(2sen 4x cos x)/(sen x cos²x) → (2sen 4x)/(sen x cos x) → (2 × 2sen 2x cos 2x)/((sen 2x)/2) → 8cos 2x",
+     "porque": "Um cos x cancela. Pelo arco duplo, sen 2a = 2sen a cos a: sen 4x = 2sen 2x cos 2x e sen x cos x = (sen 2x)/2. Dividir por (sen 2x)/2 é multiplicar por 2/(sen 2x), e o sen 2x cancela: 2 × 2 × 2 = 8. Vale para sen x ≠ 0 e cos x ≠ 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva e conte as soluções",
-     "conta": "8cos 2x = −7 → cos 2x = −7/8 → 2x ∈ [0, 4π]: α, 2π − α, 2π + α, 4π − α",
-     "porque": "Com α = arccos(−7/8), cada volta tem duas soluções, e 2x dá duas voltas. Como cos 2x ≠ ±1, nenhuma delas tem sen x = 0 ou cos x = 0.",
+     "conta": "8cos 2x = −7 → cos 2x = −7/8 | 2x = α ou 2π − α ou 2π + α ou 4π − α",
+     "porque": "Seja α = arccos(−7/8), o arco entre 0 e π com cosseno −7/8. Numa volta há α e 2π − α, pois cos(2π − α) = cos α. Como x vai até 2π, 2x vai até 4π: a segunda volta soma 2π a cada uma. Como cos 2x ≠ ±1, nenhuma delas tem sen x = 0 ou cos x = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Some e divida por 2",
-     "conta": "α + (2π − α) + (2π + α) + (4π − α) = 8π → soma dos x = 8π/2 = 4π → alternativa A",
-     "porque": "Os α se cancelam aos pares. A soma acima é de 2x; a dos x é a metade.",
+     "conta": "α + (2π − α) + (2π + α) + (4π − α) = 8π | soma dos x = 8π/2 = 4π",
+     "porque": "Os α se cancelam aos pares. A soma acima é de 2x; a dos x é a metade: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 4π",
    "checagem": "Simetria: as quatro soluções em x são α/2, π − α/2, π + α/2 e 2π − α/2; as duas primeiras somam π e as duas últimas somam 3π, total 4π. Em número: α/2 ≈ 0,42π, e 0,42π + 0,58π + 1,42π + 1,58π = 4π.",
    "erradas": {
-    "B": "B não confere: as quatro soluções somam 4π; nenhuma combinação de três delas dá 3π (as somas de três seriam 2,42π, 2,58π, 3,42π ou 3,58π).",
-    "C": "C sai de olhar só uma volta de 2x e esquecer de dividir por 2: α + (2π − α) = 2π.",
-    "D": "D sai de olhar só uma volta de 2x (x entre 0 e π): α/2 + (π − α/2) = π. Esqueceu que 2x vai até 4π.",
-    "E": "E não confere: há quatro soluções, todas positivas, em [0, 2π]; a soma não pode ser 0."
+    "B": "As quatro soluções, cerca de 0,42π, 0,58π, 1,42π e 1,58π, somam 4π; deixar de fora qualquer uma delas dá 2,42π, 2,58π, 3,42π ou 3,58π, nunca 3π.",
+    "C": "Quem marca a alternativa C olha só uma volta de 2x (de 0 a 2π) e esquece de dividir por 2: α + (2π − α) = 2π. Mas x vai até 2π, então 2x vai até 4π: são quatro soluções, e a soma dos x é 8π/2 = 4π.",
+    "D": "Quem marca a alternativa D olha só uma volta de 2x (x entre 0 e π): α/2 + (π − α/2) = π. Esqueceu que, com x até 2π, 2x vai até 4π e há mais duas soluções, que somam 3π.",
+    "E": "Quem marca a alternativa E usa a solução geral 2x = ±α + 2kπ só com k = 0: x = α/2 e x = −α/2, que somam 0. Mas −α/2 é negativo e fica fora de [0, 2π]; no intervalo há quatro soluções positivas, cerca de 0,42π, 0,58π, 1,42π e 1,58π, que somam 4π."
    },
-   "armadilha": "x em [0, 2π] quer dizer 2x em [0, 4π]: são duas voltas e quatro soluções, não duas.",
+   "armadilha": "Resolver cos 2x = −7/8 numa volta só: as duas soluções de x somam π, a alternativa D. Como x vai até 2π, 2x vai até 4π: são quatro soluções, e a soma é 4π.",
    "alerta": "",
    "essencial": {
     "pede": "A soma das soluções em [0, 2π].",
@@ -896,19 +896,19 @@
   ],
   "quadro": [
    {
-    "linha": "sen 5x + sen 3x = 2sen 4x cos x",
+    "linha": "sen 5x − sen(−3x) → sen 5x + sen 3x → 2sen 4x cos x",
     "nota": "seno ímpar e soma em produto"
    },
    {
-    "linha": "(2sen 4x cos x)/(sen x cos²x) = 8cos 2x",
-    "nota": "arco dobro e cancelamentos"
+    "linha": "(2sen 4x cos x)/(sen x cos²x) → (2sen 4x)/(sen x cos x) → (2 × 2sen 2x cos 2x)/((sen 2x)/2) → 8cos 2x",
+    "nota": "arco duplo e cancelamentos"
    },
    {
     "linha": "8cos 2x = −7 → cos 2x = −7/8",
     "nota": "o 8 passa dividindo"
    },
    {
-    "linha": "2x: α, 2π − α, 2π + α, 4π − α → soma 8π",
+    "linha": "2x = α ou 2π − α ou 2π + α ou 4π − α",
     "nota": "duas voltas"
    },
    {
@@ -926,7 +926,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P63532cd4": {
   "n": "34",

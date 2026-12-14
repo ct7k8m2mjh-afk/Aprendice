@@ -555,7 +555,7 @@
     "texto": "A equação, lida no print, é 2 cos (2θ) + 5 cos (θ) = 4, com 0° < θ ≤ 90°. Para ficar com uma só função, troca-se cos 2θ por 2 cos² θ − 1. Fica uma equação do segundo grau em cos θ. Depois, compara-se o valor achado com os cossenos conhecidos; no primeiro quadrante, o cosseno diminui quando o ângulo aumenta.",
     "formulas": [
      "cos 2θ = 2 × cos² θ − 1",
-     "cos 30° ≈ 0,866 | cos 45° ≈ 0,707 | cos 60° = 0,5"
+     "cos 30° = √3/2 ≈ 0,866 | cos 45° = √2/2 ≈ 0,707 | cos 60° = 1/2"
     ],
     "simbolos": [
      [
@@ -568,14 +568,14 @@
    "passos": [
     {
      "faz": "Troque o arco duplo",
-     "conta": "2 × (2c² − 1) + 5c = 4 → 4c² + 5c − 6 = 0",
-     "porque": "c = cos θ.",
+     "conta": "2 cos 2θ + 5 cos θ = 4 → 2 × (2c² − 1) + 5c = 4 → 4c² − 2 + 5c = 4 → 4c² + 5c − 6 = 0",
+     "porque": "A equação do print é 2 cos 2θ + 5 cos θ = 4. Para ficar só com cos θ, troca-se cos 2θ por 2 cos² θ − 1 (arco duplo) e chama-se c = cos θ. Distribuindo o 2, 4c² − 2 + 5c = 4, e o 4 passa para a esquerda: 4c² + 5c − 6 = 0.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva",
-     "conta": "c = (−5 ± √(25 + 96))/8 = (−5 ± 11)/8 → c = 3/4 ou c = −2",
-     "porque": "√121 = 11.",
+     "faz": "Resolva a equação do 2º grau",
+     "conta": "Δ = 5² − 4 × 4 × (−6) → Δ = 25 + 96 → Δ = 121 | c = (−5 ± 11)/8 → c = 3/4 ou c = −2",
+     "porque": "Fórmula de Bhaskara para 4c² + 5c − 6 = 0, com coeficientes 4, 5 e −6: Δ = b² − 4ac e c = (−b ± √Δ)/(2a). √121 = 11 e o denominador é 2 × 4 = 8.",
      "tipo": "calcular"
     },
     {
@@ -587,13 +587,13 @@
     {
      "faz": "Localize o ângulo",
      "conta": "0,707 < 0,75 < 0,866 → 30° < θ < 45°",
-     "porque": "Cosseno decrescente no 1º quadrante.",
+     "porque": "cos 45° = √2/2 ≈ 0,707 e cos 30° = √3/2 ≈ 0,866. No 1º quadrante o cosseno diminui quando o ângulo cresce, então cos θ entre 0,707 e 0,866 põe θ entre 30° e 45°.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "30° < θ ≤ 45° → alternativa B",
-     "porque": "Intervalo de θ.",
+     "conta": "",
+     "porque": "θ ≈ 41,4° fica em 30° < θ ≤ 45°, a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -604,7 +604,7 @@
     "C": "Entre 45° e 60° o cosseno fica entre 0,5 e 0,707, e cos θ = 0,75.",
     "D": "Entre 60° e 90° o cosseno fica abaixo de 0,5, e cos θ = 0,75."
    },
-   "armadilha": "Cosseno maior é ângulo menor: 0,75 está entre os cossenos de 45° e de 30°, com o ângulo entre 30° e 45°.",
+   "armadilha": "Comparar 0,75 com os senos em vez dos cossenos: sen 45° ≈ 0,707 < 0,75 < sen 60° ≈ 0,866 levaria a 45° < θ < 60°, a alternativa C. O 0,75 é cos θ: cos 45° ≈ 0,707 < 0,75 < cos 30° ≈ 0,866, e θ fica entre 30° e 45°.",
    "alerta": "A equação e os intervalos das alternativas foram lidos no print.",
    "essencial": {
     "pede": "O intervalo em que está θ.",
@@ -624,20 +624,12 @@
     "nota": "equação do print"
    },
    {
-    "linha": "2(2c² − 1) + 5c = 4",
+    "linha": "4c² + 5c − 6 = 0",
     "nota": "cos 2θ = 2c² − 1"
    },
    {
-    "linha": "4c² + 5c − 6 = 0",
-    "nota": "organiza"
-   },
-   {
-    "linha": "c = (−5 ± √(25 + 96))/8",
-    "nota": "bhaskara"
-   },
-   {
-    "linha": "c = (−5 ± 11)/8",
-    "nota": "√121 = 11"
+    "linha": "Δ = 121",
+    "nota": "Bhaskara"
    },
    {
     "linha": "c = 3/4 ou c = −2",
@@ -646,10 +638,6 @@
    {
     "linha": "cos θ = 3/4 = 0,75",
     "nota": "descarta −2"
-   },
-   {
-    "linha": "0,707 < 0,75 < 0,866",
-    "nota": "cos 45° e cos 30°"
    },
    {
     "linha": "30° < θ < 45°",
@@ -666,7 +654,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0025"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2cbb1056": {
   "n": "40",
@@ -696,36 +687,36 @@
     {
      "faz": "Some o numerador",
      "conta": "[cos θ(cos θ + sen θ) + sen θ(cos θ − sen θ)]/(sen θ cos θ) = (cos²θ + 2 sen θ cos θ − sen²θ)/(sen θ cos θ)",
-     "porque": "Denominador comum sen θ cos θ; as parcelas sen θ cos θ se somam.",
+     "porque": "O numerador da expressão é (cos θ + sen θ)/sen θ + (cos θ − sen θ)/cos θ. Com denominador comum sen θ cos θ, cada numerador é multiplicado pelo denominador da outra fração; as parcelas sen θ cos θ se somam.",
      "tipo": "calcular"
     },
     {
      "faz": "Some o denominador",
      "conta": "[sen θ(cos θ + sen θ) + cos θ(cos θ − sen θ)]/(sen θ cos θ) = (sen²θ + cos²θ)/(sen θ cos θ) = 1/(sen θ cos θ)",
-     "porque": "Aqui as parcelas sen θ cos θ se cancelam e sobra sen² + cos² = 1.",
+     "porque": "O denominador da expressão é (cos θ + sen θ)/cos θ + (cos θ − sen θ)/sen θ. Aqui as parcelas sen θ cos θ se cancelam e sobra sen²θ + cos²θ, que vale 1 pela relação fundamental.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida",
-     "conta": "cos²θ − sen²θ + 2 sen θ cos θ",
-     "porque": "Os dois têm o mesmo denominador sen θ cos θ, que se cancela na divisão.",
+     "conta": "(cos²θ + 2 sen θ cos θ − sen²θ)/(sen θ cos θ) × sen θ cos θ → cos²θ + 2 sen θ cos θ − sen²θ",
+     "porque": "Dividir pelo denominador 1/(sen θ cos θ) é multiplicar pelo inverso, sen θ cos θ, que cancela o sen θ cos θ de baixo do numerador.",
      "tipo": "calcular"
     },
     {
      "faz": "Reconheça os arcos duplos",
-     "conta": "cos 2θ + sen 2θ → alternativa B",
-     "porque": "cos² − sen² = cos 2θ e 2 sen cos = sen 2θ.",
+     "conta": "(cos²θ − sen²θ) + 2 sen θ cos θ → cos 2θ + sen 2θ",
+     "porque": "Fórmulas do arco duplo (ângulo dobrado): cos 2θ = cos²θ − sen²θ e sen 2θ = 2 sen θ cos θ. O resultado é a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — cos(2θ) + sen(2θ)",
    "checagem": "Teste θ = π/6: a expressão original dá cerca de 1,366, e cos(π/3) + sen(π/3) = 0,5 + 0,866 = 1,366.",
    "erradas": {
-    "A": "Quem marca A reconhece cos²θ − sen²θ = cos 2θ, mas esquece a parcela 2 sen θ cos θ que também sobra no numerador. Ela vale sen 2θ, e o resultado é cos 2θ + sen 2θ.",
-    "C": "Quem marca C erra o sinal das parcelas sen θ cos θ no numerador e chega a cos²θ − sen²θ − 2 sen θ cos θ. Elas se somam: +2 sen θ cos θ = sen 2θ, e o resultado é cos 2θ + sen 2θ.",
-    "D": "Quem marca D vê sen²θ + cos²θ = 1 no denominador e supõe que o numerador também vira 1. Mas no numerador as parcelas sen θ cos θ se somam em vez de se cancelar. Sobra cos²θ − sen²θ + 2 sen θ cos θ = cos 2θ + sen 2θ, que não é igual a 1 para todo θ: com θ = π/6, vale cerca de 1,366."
+    "A": "cos²θ − sen²θ sai de cancelar também no numerador as parcelas sen θ cos θ, como no denominador. No numerador elas se somam: sobra + 2 sen θ cos θ = sen 2θ, e o resultado é cos 2θ + sen 2θ.",
+    "C": "cos 2θ − sen 2θ sai de errar o sinal das parcelas sen θ cos θ no numerador e chegar a cos²θ − sen²θ − 2 sen θ cos θ. Elas se somam: +2 sen θ cos θ = sen 2θ, e o resultado é cos 2θ + sen 2θ.",
+    "D": "1 sai de ver sen²θ + cos²θ = 1 no denominador e supor que o numerador também vira 1. O numerador dá cos²θ − sen²θ + 2 sen θ cos θ = cos 2θ + sen 2θ, que em θ = π/6 vale cerca de 1,366, e não 1."
    },
-   "armadilha": "No denominador, as parcelas sen θ cos θ se cancelam; no numerador, elas se somam. Trocar isso muda o resultado.",
+   "armadilha": "Achar que no numerador as parcelas sen θ cos θ também se cancelam, como no denominador: sobra cos²θ − sen²θ, a alternativa A. No numerador elas se somam e dão 2 sen θ cos θ = sen 2θ.",
    "alerta": "",
    "essencial": {
     "pede": "Uma expressão equivalente à fração dada.",
@@ -741,19 +732,19 @@
   ],
   "quadro": [
    {
-    "linha": "num = (cos² + 2 sen cos − sen²)/(sen cos)",
+    "linha": "(cos²θ + 2 sen θ cos θ − sen²θ)/(sen θ cos θ)",
     "nota": "numerador"
    },
    {
-    "linha": "den = (sen² + cos²)/(sen cos) = 1/(sen cos)",
+    "linha": "1/(sen θ cos θ)",
     "nota": "denominador"
    },
    {
-    "linha": "num ÷ den = cos² − sen² + 2 sen cos",
-    "nota": "cancela"
+    "linha": "cos²θ + 2 sen θ cos θ − sen²θ",
+    "nota": "cancela sen θ cos θ"
    },
    {
-    "linha": "= cos 2θ + sen 2θ",
+    "linha": "cos 2θ + sen 2θ",
     "nota": "arcos duplos"
    }
   ],
@@ -767,7 +758,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcc687d8b": {
   "n": "39",

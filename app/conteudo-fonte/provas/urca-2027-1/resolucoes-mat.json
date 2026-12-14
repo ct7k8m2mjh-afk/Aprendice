@@ -895,7 +895,8 @@
    "antes": {
     "texto": "Escreva tg x e cotg x em seno e cosseno. As duas frações passam a ter o mesmo denominador, cos x − sen x, e no numerador aparece cos²x − sen²x, uma diferença de quadrados que se fatora e cancela.",
     "formulas": [
-     "tg x = sen x / cos x ; cotg x = cos x / sen x",
+     "tg x = sen x/cos x",
+     "cotg x = cos x/sen x",
      "a² − b² = (a − b)(a + b)"
     ],
     "simbolos": [
@@ -914,13 +915,13 @@
     {
      "faz": "Arrume a 1ª fração",
      "conta": "cos x/(1 − sen x/cos x) → cos x/((cos x − sen x)/cos x) → cos²x/(cos x − sen x)",
-     "porque": "Dividir por uma fração é multiplicar pelo inverso: o cos x de baixo sobe.",
+     "porque": "Tangente é seno sobre cosseno, tg x = sen x/cos x. No denominador, 1 = cos x/cos x junta as frações; dividir por uma fração é multiplicar pelo inverso: o cos x de baixo sobe.",
      "tipo": "calcular"
     },
     {
      "faz": "Arrume a 2ª fração",
      "conta": "sen x/(cos x/sen x − 1) → sen x/((cos x − sen x)/sen x) → sen²x/(cos x − sen x)",
-     "porque": "Mesmo movimento: o sen x de baixo sobe.",
+     "porque": "Cotangente é cosseno sobre seno, cotg x = cos x/sen x. Mesmo movimento: 1 = sen x/sen x e o sen x de baixo sobe.",
      "tipo": "calcular"
     },
     {
@@ -932,26 +933,25 @@
     {
      "faz": "Fatore e cancele",
      "conta": "(cos x − sen x)(cos x + sen x)/(cos x − sen x) → cos x + sen x",
-     "porque": "Diferença de quadrados; cos x − sen x ≠ 0 porque tg x ≠ 1 no domínio.",
+     "porque": "Diferença de quadrados: cos²x − sen²x = (cos x − sen x)(cos x + sen x), como 9 − 4 = (3 − 2)(3 + 2). O fator cos x − sen x cancela; ele não é zero, porque quando cos x = sen x a tangente vale 1 e o 1 − tg x do enunciado zera.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "E = sen x + cos x → alternativa A",
-     "porque": "É a expressão da letra A.",
+     "porque": "cos x + sen x é a expressão da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — sen x + cos x",
-   "checagem": "Teste com x = π/6: cos x/(1 − tg x) ≈ 2,049 e sen x/(cotg x − 1) ≈ 0,683, logo E ≈ 1,366; e sen x + cos x = 0,5 + 0,866 = 1,366. Fecha.",
+   "checagem": "Teste com x = π/6: cos x/(1 − tg x) ≈ 2,049 e sen x/(cotg x − 1) ≈ 0,683, logo E ≈ 1,366. E sen x + cos x = 0,5 + 0,866 = 1,366. Fecha.",
    "erradas": {
-    "B": "B não confere: em x = π/6, sen x − cos x ≈ −0,366, mas E ≈ 1,366.",
-    "C": "C não confere: em x = π/6, tg x ≈ 0,577, mas E ≈ 1,366.",
-    "D": "D não confere: em x = π/6, sec x + cotg x ≈ 1,155 + 1,732 = 2,887, mas E ≈ 1,366.",
-    "E": "E não confere: em x = π/6, E ≈ 1,366, não 1; cos²x − sen²x não é a relação fundamental, que tem sinal de mais."
+    "B": "Em x = π/6, sen x − cos x = 0,5 − 0,866 ≈ −0,366, mas E ≈ 1,366.",
+    "C": "Em x = π/6, tg x ≈ 0,577, mas E ≈ 1,366.",
+    "D": "Em x = π/6, sec x + cotg x ≈ 1,155 + 1,732 = 2,887, mas E ≈ 1,366.",
+    "E": "Em x = π/6, E ≈ 2,049 − 0,683 = 1,366, e não 1."
    },
-   "armadilha": "Ver cos²x − sen²x e trocar por 1: a relação fundamental é com soma; a diferença se fatora em (cos x − sen x)(cos x + sen x).",
-   "alerta": "",
+   "armadilha": "Marcar sen x − cos x (alternativa B), que difere da resposta só no sinal do cosseno: depois de cancelar cos x − sen x, sobra cos x + sen x, com sinal de mais. Em x = π/6, E ≈ 1,366 e sen x − cos x ≈ −0,366.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa A, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "A forma simplificada de E.",
     "chave": "Em seno e cosseno, E = (cos²x − sen²x)/(cos x − sen x) = cos x + sen x.",
@@ -966,11 +966,11 @@
   ],
   "quadro": [
    {
-    "linha": "cos x/(1 − tg x) = cos²x/(cos x − sen x)",
+    "linha": "cos²x/(cos x − sen x)",
     "nota": "tg x = sen x/cos x"
    },
    {
-    "linha": "sen x/(cotg x − 1) = sen²x/(cos x − sen x)",
+    "linha": "sen²x/(cos x − sen x)",
     "nota": "cotg x = cos x/sen x"
    },
    {
@@ -978,7 +978,7 @@
     "nota": "mesmo denominador"
    },
    {
-    "linha": "E = (cos x − sen x)(cos x + sen x)/(cos x − sen x) = cos x + sen x",
+    "linha": "cos x + sen x",
     "nota": "diferença de quadrados"
    }
   ],
@@ -1005,7 +1005,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P62f8e05c": {
   "n": "29",

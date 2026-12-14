@@ -571,26 +571,26 @@
    "passos": [
     {
      "faz": "Monte a desigualdade",
-     "conta": "1,5 + sen(πt/6) > 2 → sen(πt/6) > 0,5",
+     "conta": "1,5 + sen(πt/6) > 2 → sen(πt/6) > 1/2",
      "porque": "O 1,5 passa para o outro lado subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva na primeira volta",
      "conta": "π/6 < πt/6 < 5π/6 → 1 < t < 5",
-     "porque": "O seno passa de 1/2 entre π/6 e 5π/6; multiplicando tudo por 6/π sobra t.",
+     "porque": "sen(π/6) = 1/2 e sen(5π/6) = 1/2, e entre esses ângulos o seno passa de 1/2. Multiplicando tudo por 6/π, sobra t.",
      "tipo": "calcular"
     },
     {
      "faz": "Repita na segunda volta",
-     "conta": "período = 2π/(π/6) = 12 h → 13 < t < 17",
-     "porque": "O dia de 24 horas tem duas voltas de 12 horas; o mesmo trecho aparece 12 horas depois.",
+     "conta": "2π/(π/6) = 12 | 1 + 12 = 13 | 5 + 12 = 17",
+     "porque": "O seno se repete a cada volta, 2π, do ângulo. O ângulo πt/6 dá uma volta quando t anda 2π/(π/6) = 12 horas: esse é o período (2π dividido pelo número que multiplica t). O dia de 24 horas tem duas voltas, e o trecho acima de 2 m volta 12 horas depois: de t = 13 a t = 17.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os trechos",
-     "conta": "(5 − 1) + (17 − 13) = 4 + 4 = 8 h → alternativa C",
-     "porque": "A pergunta é o tempo total no dia acima de 2 m, somando os dois trechos.",
+     "conta": "(5 − 1) + (17 − 13) = 4 + 4 = 8 h",
+     "porque": "A pergunta é o tempo total no dia acima de 2 m, somando os dois trechos: 8 horas, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -598,11 +598,11 @@
    "checagem": "Nas pontas, H(1) = 1,5 + sen(π/6) = 2 e H(5) = 1,5 + sen(5π/6) = 2, e no meio, H(3) = 1,5 + 1 = 2,5 m, acima de 2. A cada volta de 12 h, o seno fica acima de 1/2 em um terço da volta (de 30° a 150°, 120° de 360°): 1/3 de 24 h = 8 h.",
    "erradas": {
     "A": "4 horas sai de contar só a primeira volta, de t = 1 a t = 5. O dia tem duas voltas de 12 h e o trecho se repete de 13 h a 17 h.",
-    "B": "5 horas não confere: 5 é o instante em que o primeiro trecho termina, não a sua duração; de 1 h a 5 h são 4 horas.",
-    "D": "10 horas não confere: seria preciso 5 horas acima de 2 m em cada volta, mas o seno só passa de 1/2 em 4 das 12 horas (de 1 a 5).",
+    "B": "5 horas sai de tomar o instante em que o primeiro trecho termina (t = 5) como duração: de 1 h a 5 h são 4 horas, e o dia tem dois trechos, 4 + 4 = 8 horas.",
+    "D": "10 horas sai de tomar 5 h, o instante em que o trecho termina, como duração de cada volta: 2 × 5 = 10. Cada trecho dura 5 − 1 = 4 h, e 4 + 4 = 8 h.",
     "E": "16 horas sai do tempo complementar: 24 − 8 = 16 h é o tempo em que a água fica em 2 m ou abaixo."
    },
-   "armadilha": "O período é de 12 horas, e o dia tem duas voltas: contar só a primeira dá 4 horas.",
+   "armadilha": "Contar só a primeira volta, de t = 1 a t = 5, e marcar 4 horas, alternativa A: o período é 12 horas e o dia tem duas voltas, então são 4 + 4 = 8 horas.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas horas do dia a água fica acima de 2 m.",
@@ -618,19 +618,19 @@
   ],
   "quadro": [
    {
-    "linha": "1,5 + sen(πt/6) > 2 → sen(πt/6) > 1/2",
+    "linha": "sen(πt/6) > 1/2",
     "nota": "isola o seno"
    },
    {
-    "linha": "π/6 < πt/6 < 5π/6 → 1 < t < 5",
+    "linha": "1 < t < 5",
     "nota": "multiplica por 6/π"
    },
    {
-    "linha": "2π/(π/6) = 12 → 13 < t < 17",
-    "nota": "repete 12 h depois"
+    "linha": "2π/(π/6) = 12",
+    "nota": "período: repete 12 h depois"
    },
    {
-    "linha": "4 + 4 = 8 h",
+    "linha": "(5 − 1) + (17 − 13) = 4 + 4 = 8 h",
     "nota": "soma os dois trechos"
    }
   ],
@@ -644,7 +644,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0e525d0d": {
   "n": "35",

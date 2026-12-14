@@ -790,7 +790,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Substitua x = 3π/4: o argumento vira b × 3π/4 ÷ 3 = bπ/4. A condição f = 2 pede sen(bπ/4) = 1, o que acontece quando bπ/4 = π/2 mais voltas inteiras.",
+    "texto": "Substitua x = 3π/4: o argumento vira b × (3π/4)/3 = bπ/4. A condição f = 2 pede sen(bπ/4) = 1, o que acontece quando bπ/4 = π/2 mais voltas inteiras.",
     "formulas": [
      "sen θ = 1 ⇔ θ = π/2 + 2kπ"
     ],
@@ -805,26 +805,26 @@
    "passos": [
     {
      "faz": "Substitua x",
-     "conta": "f(3π/4) = 2 sen(b × 3π/4 ÷ 3) = 2 sen(bπ/4)",
-     "porque": "O 3 do numerador cancela com o 3 do denominador.",
+     "conta": "f(3π/4) = 2 × sen(b × (3π/4)/3) → 2 × sen(bπ/4)",
+     "porque": "Troque x por 3π/4 na fórmula f(x) = 2 × sen(bx/3). O 3 de 3π/4 cancela com o 3 do denominador.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a 2",
-     "conta": "2 sen(bπ/4) = 2 → sen(bπ/4) = 1",
+     "conta": "2 × sen(bπ/4) = 2 → sen(bπ/4) = 1",
      "porque": "Divida por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "bπ/4 = π/2 + 2kπ → b = 2 + 8k",
-     "porque": "Multiplique por 4/π.",
+     "conta": "bπ/4 = π/2 + 2kπ → b = π/2 × 4/π + 2kπ × 4/π → b = 2 + 8k",
+     "porque": "O seno é a altura do ponto no ciclo: vale 1 só no topo, no ângulo π/2, e de novo a cada volta inteira (2kπ, com k inteiro). Multiplicando os dois lados por 4/π, sai b.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha entre as alternativas",
-     "conta": "k = 0 → b = 2 → alternativa D",
-     "porque": "Entre as opções, só 2 tem a forma 2 + 8k.",
+     "conta": "b = 2 + 8 × 0 = 2",
+     "porque": "Com k = 0, b = 2; com k = −1, b = −6, que não está entre as alternativas. Só 2 tem a forma 2 + 8k: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -833,10 +833,10 @@
    "erradas": {
     "A": "Quem marca A confunde seno com cosseno: lembra que o valor 1 aparece no ângulo 0 (cos 0 = 1) e faz bπ/4 = 0. Mas sen 0 = 0; o seno vale 1 em π/2.",
     "B": "Quem marca B erra o sinal do ângulo: faz bπ/4 = −π/2 e chega a b = −2. Mas sen(−π/2) = −1, e f(3π/4) fica −2. O seno vale 1 em π/2.",
-    "C": "−1 não confere: f(3π/4) = 2 sen(−π/4) = −√2.",
+    "C": "−1 não confere: f(3π/4) = 2 × sen(−π/4) = 2 × (−√2/2) = −√2, e não 2.",
     "E": "Quem marca E para em sen(bπ/4) = 1 e toma esse 1 como o valor de b. O 1 é o valor do seno; falta achar o ângulo: bπ/4 = π/2, então b = 2."
    },
-   "armadilha": "Errar a simplificação do argumento: b × (3π/4)/3 = bπ/4, o 3 se cancela.",
+   "armadilha": "Parar em sen(bπ/4) = 1 e marcar b = 1, a alternativa E: o 1 é o valor do seno; o ângulo é π/2, então bπ/4 = π/2 e b = 2.",
    "alerta": "",
    "essencial": {
     "pede": "O valor da constante b.",
@@ -852,16 +852,20 @@
   ],
   "quadro": [
    {
-    "linha": "2 sen(b × 3π/4 ÷ 3) = 2 sen(bπ/4)",
-    "nota": "substitui"
+    "linha": "2 × sen(bπ/4)",
+    "nota": "o 3 cancela"
    },
    {
     "linha": "sen(bπ/4) = 1",
     "nota": "divide por 2"
    },
    {
-    "linha": "bπ/4 = π/2 → b = 2",
-    "nota": "seno máximo"
+    "linha": "b = 2 + 8k",
+    "nota": "seno 1 em π/2 + 2kπ"
+   },
+   {
+    "linha": "b = 2 + 8 × 0 = 2",
+    "nota": "k = 0"
    }
   ],
   "visual": null,
@@ -874,7 +878,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8c1daccc": {
   "n": "11",

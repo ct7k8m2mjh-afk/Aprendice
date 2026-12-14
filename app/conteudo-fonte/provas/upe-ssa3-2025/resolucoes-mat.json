@@ -1268,7 +1268,7 @@
     {
      "faz": "Iguale o argumento a π/2",
      "conta": "2π(t − 80)/365 = π/2 → t − 80 = 365/4",
-     "porque": "Divida por 2π e multiplique por 365.",
+     "porque": "L(t) = 12 + 2,8 sen[2π(t − 80)/365]. O seno vai de −1 a 1 e o 2,8 é positivo: L é máxima quando o seno vale 1, o que acontece no ângulo π/2 (90°). Divida os dois lados por 2π e multiplique por 365.",
      "tipo": "calcular"
     },
     {
@@ -1279,14 +1279,14 @@
     },
     {
      "faz": "Ache o mês",
-     "conta": "jan + fev + mar + abr + mai = 31 + 28 + 31 + 30 + 31 = 151 → dia 171 = 20 de junho",
-     "porque": "Os 151 primeiros dias vão até 31 de maio; 171 − 151 = 20.",
+     "conta": "31 + 28 + 31 + 30 + 31 = 151 | 171 − 151 = 20",
+     "porque": "Janeiro a maio têm 31, 28, 31, 30 e 31 dias (o modelo usa ano de 365 dias, com fevereiro de 28): até 31 de maio são 151 dias. O dia 171 é o 20º dia de junho.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue ao gabarito",
-     "conta": "junho → alternativa B",
-     "porque": "O dia mais longo cai em junho.",
+     "conta": "",
+     "porque": "O dia mais longo, 20 de junho, cai em junho: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1298,7 +1298,7 @@
     "D": "Agosto não confere: agosto vai do dia 213 ao 243, e o máximo é no dia 171.",
     "E": "Quem marca setembro acha que o seno é máximo em meia volta e iguala o ângulo dentro dele a π: t − 80 = 365/2, t ≈ 262, 19 de setembro. Em π o seno vale 0; o máximo é em π/2."
    },
-   "armadilha": "Somar errado os dias dos meses: até 31 de maio são 151 dias, então o dia 171 é 20 de junho.",
+   "armadilha": "Pôr o máximo no meio do ano, t = 365/2 ≈ 182 (1º de julho), e marcar a alternativa C (julho). O seno é máximo quando o ângulo vale π/2: t ≈ 171, 20 de junho.",
    "alerta": "",
    "essencial": {
     "pede": "O mês com a maior duração da luz solar.",
@@ -1314,11 +1314,11 @@
   ],
   "quadro": [
    {
-    "linha": "2π(t − 80)/365 = π/2",
+    "linha": "2π(t − 80)/365 = π/2 → t − 80 = 365/4",
     "nota": "seno = 1"
    },
    {
-    "linha": "t = 80 + 365/4 = 171,25",
+    "linha": "t = 80 + 91,25 = 171,25",
     "nota": "dia do ano"
    },
    {
@@ -1336,7 +1336,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa4ab6263": {
   "n": "51",
@@ -1364,26 +1367,26 @@
    "passos": [
     {
      "faz": "Monte as equações",
-     "conta": "f(π/2) = a + b = 3 | f(3π/2) = a − b = 1",
-     "porque": "Nesses pontos o seno vale 1 e −1.",
+     "conta": "a + b × 1 = 3 → a + b = 3 | a + b × (−1) = 1 → a − b = 1",
+     "porque": "O gráfico marca os pontos (π/2, 3) e (3π/2, 1). Em f(x) = a + b sen(x), sen(π/2) = 1 (90°, ponto mais alto do ciclo) e sen(3π/2) = −1 (270°, ponto mais baixo).",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "2a = 4 → a = 2 | b = 1",
-     "porque": "Somando as equações, b se cancela.",
+     "conta": "2a = 4 → a = 2 | b = 3 − 2 = 1",
+     "porque": "Somando as equações, b se cancela. Com a = 2 em a + b = 3, b = 3 − a.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule f(2π/3)",
      "conta": "2 + 1 × √3/2 = 2 + 1,73/2 = 2 + 0,865 = 2,865",
-     "porque": "2π/3 = 120°, no 2.º quadrante: seno positivo, √3/2.",
+     "porque": "2π/3 = 120°, no 2.º quadrante (de 90° a 180°), onde o seno é positivo: sen 120° = sen 60° = √3/2. A prova manda usar √3 = 1,73.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue ao gabarito",
-     "conta": "≈ 2,87 → alternativa A",
-     "porque": "Arredondando 2,865 para duas casas.",
+     "conta": "2,865 ≈ 2,87",
+     "porque": "Arredondando para duas casas: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1395,32 +1398,36 @@
     "D": "2,55 não confere: exigiria sen(2π/3) = 0,55, mas sen(2π/3) ≈ 0,865.",
     "E": "2,38 não confere: exigiria sen(2π/3) = 0,38, mas sen(2π/3) ≈ 0,865."
    },
-   "armadilha": "Usar o seno negativo para 2π/3 (é do 2.º quadrante, onde o seno é positivo).",
+   "armadilha": "Ler o 1 do gráfico como a e a diferença 3 − 1 = 2 como b: f(2π/3) = 1 + 2 × 0,865 = 2,73, e a mais próxima é 2,75, alternativa B. O ponto mais alto é a + b = 3 e o mais baixo a − b = 1: a = 2, b = 1 e f(2π/3) ≈ 2,87.",
    "alerta": "O enunciado fala em \"a, b e c inteiros\", mas a função f(x) = a + b sen(x) não tem c; isso não muda a resolução.",
    "essencial": {
     "pede": "O valor aproximado de f(2π/3).",
-    "chave": "a + b = 3 e a − b = 1 dão a = 2 e b = 1; f(2π/3) = 2 + √3/2 ≈ 2,87.",
+    "chave": "a + b = 3 e a − b = 1 dão a = 2 e b = 1. f(2π/3) = 2 + √3/2 ≈ 2,87.",
     "cuidado": "No 2.º quadrante o seno é positivo."
    }
   },
   "caminhos": [
    {
     "nome": "meio e amplitude",
-    "ideia": "Linha do meio (3 + 1)/2 = 2 e amplitude (3 − 1)/2 = 1: f = 2 + sen x; f(2π/3) = 2 + 0,865."
+    "ideia": "Linha do meio (3 + 1)/2 = 2 e amplitude (3 − 1)/2 = 1: f = 2 + sen x. f(2π/3) = 2 + 0,865 ≈ 2,87."
    }
   ],
   "quadro": [
    {
-    "linha": "a + b = 3 | a − b = 1",
-    "nota": "máx e mín"
+    "linha": "a + b = 3",
+    "nota": "x = π/2"
    },
    {
-    "linha": "a = 2 | b = 1",
-    "nota": "sistema"
+    "linha": "a − b = 1",
+    "nota": "x = 3π/2"
    },
    {
-    "linha": "2 + 1,73/2 = 2,865 ≈ 2,87",
-    "nota": "f(2π/3)"
+    "linha": "2a = 4 → a = 2",
+    "nota": "soma as equações"
+   },
+   {
+    "linha": "2,865 ≈ 2,87",
+    "nota": "duas casas"
    }
   ],
   "visual": null,
@@ -1433,7 +1440,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1962abbe": {
   "n": "64",

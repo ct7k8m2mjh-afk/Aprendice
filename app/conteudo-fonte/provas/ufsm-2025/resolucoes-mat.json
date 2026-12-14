@@ -1201,7 +1201,7 @@
    "antes": {
     "texto": "\"Melhor ano\" quer dizer maior T; \"pior ano\", menor T. Calcule o ângulo π(x/20 − 99) nos anos citados: os valores são frações simples de π. O cosseno vai de −1 a 1, então T vai de 15 − 10 = 5 a 15 + 10 = 25.",
     "formulas": [
-     "T = 15 + 10·cos(π(x/20 − 99))",
+     "T = 15 + 10 × cos(π(x/20 − 99))",
      "cos(π/2) = 0 | cos π = −1 | cos(3π/2) = 0 | cos 2π = 1"
     ],
     "simbolos": [
@@ -1219,38 +1219,38 @@
    "passos": [
     {
      "faz": "Ache o ângulo de cada ano",
-     "conta": "1990: 1990/20 − 99 = 0,5 | 2000: 1 | 2010: 1,5 | 2020: 2",
-     "porque": "Dividindo o ano por 20 e tirando 99, sobram números simples; o ângulo é π vezes esse número.",
+     "conta": "1990/20 − 99 = 0,5 | 2000/20 − 99 = 1 | 2010/20 − 99 = 1,5 | 2020/20 − 99 = 2",
+     "porque": "No modelo T = 15 + 10 × cos(π(x/20 − 99)), o ângulo do cosseno é π vezes (x/20 − 99). Divida cada ano por 20 e tire 99: os ângulos são π/2, π, 3π/2 e 2π.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule T nesses anos",
-     "conta": "1990: 15 + 10·cos(π/2) = 15 | 2000: 15 + 10·cos π = 5 | 2010: 15 + 10·cos(3π/2) = 15 | 2020: 15 + 10·cos 2π = 25",
-     "porque": "Com os cossenos notáveis, cada T sai direto.",
+     "conta": "T(1990) = 15 + 10 × cos(π/2) = 15 | T(2000) = 15 + 10 × cos π = 5 | T(2010) = 15 + 10 × cos(3π/2) = 15 | T(2020) = 15 + 10 × cos 2π = 25",
+     "porque": "O cosseno é a coordenada horizontal do ponto no ciclo: cos(π/2) = 0, cos π = −1, cos(3π/2) = 0 e cos 2π = 1. Ano melhor é o de mais material reciclado, isto é, maior T.",
      "tipo": "calcular"
     },
     {
      "faz": "Veja o mínimo e o máximo do período",
-     "conta": "de 1990 a 2020 o ângulo vai de π/2 a 2π → T mínimo 5 (2000), T máximo 25 (2020)",
-     "porque": "Nesse trecho o cosseno chega a −1 em π e a 1 em 2π, então 2000 é o pior ano e 2020 o melhor.",
+     "conta": "15 − 10 ≤ T ≤ 15 + 10 → 5 ≤ T ≤ 25",
+     "porque": "O cosseno fica sempre entre −1 e 1, então T fica entre 5 e 25. 2000 atinge o mínimo (T = 5) e 2020 o máximo (T = 25): nenhum ano é pior que 2000 nem melhor que 2020.",
      "tipo": "comparar"
     },
     {
-     "faz": "Julgue as afirmativas",
-     "conta": "I: 25 > 15 V | II: T = 5 é o mínimo V | III: 5 < 15 V | IV: nada passa de 25 F → alternativa D",
-     "porque": "Há anos melhores que 1990 (2020), 2000 é o pior, há anos piores que 2010 (2000), mas nenhum ano supera 2020.",
+     "faz": "Julgue as afirmativas e marque a alternativa D",
+     "conta": "",
+     "porque": "I é verdadeira: 2020 (T = 25) supera 1990 (T = 15). II é verdadeira: 2000 tem o menor T, 5. III é verdadeira: 2000 (T = 5) é pior que 2010 (T = 15). IV é falsa: 25, em 2020, é o máximo. Corretas: I, II e III, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — apenas I, II e III",
    "checagem": "Pelos limites do modelo: T nunca passa de 15 + 10 = 25 nem fica abaixo de 15 − 10 = 5. 2020 dá 25 e 2000 dá 5, os extremos possíveis; logo IV (algum ano melhor que 2020) é impossível.",
    "erradas": {
-    "A": "A deixa de fora II e III, que são verdadeiras: 2000 dá T = 5, o menor valor possível, e é pior que 2010 (T = 15).",
-    "B": "B deixa de fora I e III: 2020 (T = 25) é melhor que 1990 (T = 15), e 2000 (T = 5) é pior que 2010.",
-    "C": "C inclui IV, que é falsa: 2020 dá T = 15 + 10·cos 2π = 25, o máximo do modelo; nenhum ano é melhor.",
-    "E": "E inclui IV, que é falsa: T = 25 em 2020 é o valor máximo, pois o cosseno não passa de 1."
+    "A": "Marcar apenas I deixa de fora II e III, que também são verdadeiras: 2000 dá T = 15 + 10 × cos π = 5, o menor valor possível, e é pior que 2010 (T = 15).",
+    "B": "Marcar apenas II deixa de fora I e III: 2020 (T = 25) é melhor que 1990 (T = 15), e 2000 (T = 5) é pior que 2010 (T = 15).",
+    "C": "Marcar III e IV é achar que algum ano supera 2020, mas IV é falsa: 2020 dá T = 15 + 10 × cos 2π = 25, o máximo do modelo. E I e II, deixadas de fora, são verdadeiras.",
+    "E": "Marcar todas inclui IV, que é falsa: T = 25 em 2020 é o valor máximo, pois o cosseno não passa de 1."
    },
-   "armadilha": "Achar que 2020, o último ano, pode ser superado: ali o cosseno vale 1 e T atinge o máximo, 25 toneladas.",
+   "armadilha": "Achar que algum ano supera 2020 e aceitar IV junto com as outras, marcando a alternativa E: em 2020 o cosseno vale 1 (cos 2π = 1) e T atinge o máximo, 25 toneladas.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre melhores e piores anos estão corretas.",
@@ -1266,24 +1266,24 @@
   ],
   "quadro": [
    {
-    "linha": "2000/20 − 99 = 100 − 99 = 1",
+    "linha": "2000/20 − 99 = 1",
     "nota": "ângulo π em 2000"
    },
    {
-    "linha": "T = 15 + 10·(−1) = 5",
-    "nota": "cos π = −1: pior ano"
-   },
-   {
-    "linha": "2020/20 − 99 = 101 − 99 = 2",
+    "linha": "2020/20 − 99 = 2",
     "nota": "ângulo 2π em 2020"
    },
    {
-    "linha": "T = 15 + 10·1 = 25",
+    "linha": "T(2000) = 15 + 10 × cos π = 5",
+    "nota": "cos π = −1: pior ano"
+   },
+   {
+    "linha": "T(2020) = 15 + 10 × cos 2π = 25",
     "nota": "cos 2π = 1: melhor ano"
    },
    {
-    "linha": "1990 e 2010: cos = 0 → T = 15",
-    "nota": "ângulos π/2 e 3π/2"
+    "linha": "5 ≤ T ≤ 25",
+    "nota": "cosseno entre −1 e 1"
    }
   ],
   "visual": null,
@@ -1296,7 +1296,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4e9813ce": {
   "n": "52",

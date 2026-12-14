@@ -699,26 +699,25 @@
    "passos": [
     {
      "faz": "Monte h ∘ g",
-     "conta": "(h ∘ g)(x) = h(tg x) = 2tg²x + 1",
-     "porque": "Primeiro g, depois h.",
+     "conta": "(h ∘ g)(x) = h(tg x) → 2 × (tg x)² + 1",
+     "porque": "Com f(x) = sen x, g(x) = tg x e h(x) = 2x² + 1, a composição h ∘ g aplica g primeiro e põe tg x no lugar do x de h.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste o período",
-     "conta": "2tg²(x + π) + 1 = 2tg²x + 1",
-     "porque": "A tangente repete a cada π, então tudo o que depende só dela também repete.",
+     "conta": "2 × (tg(x + π))² + 1 = 2 × (tg x)² + 1",
+     "porque": "Periódica é a função que repete os valores a cada intervalo fixo. tg x = sen x/cos x; somar π troca o sinal do seno e do cosseno, e a divisão não muda: a tangente repete a cada π, e tudo o que depende só dela também.",
      "tipo": "calcular"
     },
     {
      "faz": "Descarte as outras",
-     "conta": "f ∘ h = sen(2x² + 1) | f·h = (2x² + 1) sen x | g/h = tg x/(2x² + 1) | f + h = sen x + 2x² + 1",
+     "conta": "f ∘ h = sen(2x² + 1) | f × h = (2x² + 1) × sen x | g/h = tg x/(2x² + 1) | f + h = sen x + 2x² + 1",
      "porque": "Em todas, o 2x² + 1 cresce com x: a oscilação muda de ritmo, de tamanho ou ganha uma tendência, e nada se repete.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue ao gabarito",
-     "conta": "h ∘ g → alternativa B",
-     "porque": "É a única periódica.",
+     "porque": "É a única periódica: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -726,11 +725,11 @@
    "checagem": "Teste numérico: h(g(0)) = 2 × 0 + 1 = 1 e h(g(π)) = 2tg²π + 1 = 1; h(g(π/4)) = 2 × 1 + 1 = 3 e h(g(5π/4)) = 3. Os valores se repetem a cada π.",
    "erradas": {
     "A": "Quem marca A acha que basta ter seno para a função ser periódica. Em sen(2x² + 1), o seno recebe 2x² + 1, que não se repete: as ondas encurtam sem parar.",
-    "C": "Quem marca C vê que (2x² + 1) · sen x zera a cada π e toma isso como período. Mas a amplitude 2x² + 1 cresce sem parar, e os valores nunca se repetem.",
+    "C": "Quem marca C vê que (2x² + 1) × sen x zera a cada π e toma isso como período. Mas a amplitude 2x² + 1 cresce sem parar, e os valores nunca se repetem.",
     "D": "Quem marca D olha só o numerador: tg x se repete a cada π. Mas o denominador 2x² + 1 cresce com x, então tg x/(2x² + 1) encolhe e nunca repete os valores.",
     "E": "Quem marca E acha que somar seno mantém a função periódica. A oscilação de sen x continua, mas a parcela 2x² + 1 sobe sem parar, e os valores nunca voltam a se repetir."
    },
-   "armadilha": "Achar que basta ter seno ou tangente na expressão: a periodicidade se perde quando o x aparece também fora da função periódica.",
+   "armadilha": "Achar que basta ter seno na expressão e marcar f ∘ h = sen(2x² + 1), a alternativa A: o seno recebe 2x² + 1, que não se repete, e a periodicidade se perde.",
    "alerta": "",
    "essencial": {
     "pede": "Qual das funções é periódica.",
@@ -746,16 +745,12 @@
   ],
   "quadro": [
    {
-    "linha": "(h ∘ g)(x) = 2tg²x + 1",
-    "nota": "composição"
+    "linha": "2 × (tg x)² + 1",
+    "nota": "composição h ∘ g"
    },
    {
-    "linha": "tg(x + π) = tg x",
+    "linha": "2 × (tg(x + π))² + 1 = 2 × (tg x)² + 1",
     "nota": "período π"
-   },
-   {
-    "linha": "2tg²(x + π) + 1 = 2tg²x + 1",
-    "nota": "periódica"
    }
   ],
   "visual": null,
@@ -768,7 +763,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd221e699": {
   "n": "13",

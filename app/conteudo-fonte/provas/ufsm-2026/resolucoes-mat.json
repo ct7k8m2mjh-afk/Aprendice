@@ -561,7 +561,7 @@
     "texto": "O ano tem 4 trimestres, t = 1, 2, 3 e 4. Com o ângulo π/2 · (t − 1), os quatro trimestres percorrem 0, π/2, π e 3π/2: uma volta inteira. Numa volta assim, os cossenos somam zero e os senos também, então só sobram as partes fixas.",
     "formulas": [
      "total = soma de V1(t) + V2(t) para t = 1, 2, 3, 4",
-     "cos: 1, 0, −1, 0 ; sen: 0, 1, 0, −1"
+     "cos: 1, 0, −1, 0 | sen: 0, 1, 0, −1"
     ],
     "simbolos": [
      [
@@ -578,42 +578,41 @@
    "passos": [
     {
      "faz": "Liste os ângulos do ano",
-     "conta": "t = 1, 2, 3, 4 → π/2 · (t − 1) = 0, π/2, π, 3π/2",
-     "porque": "Os quatro trimestres dão uma volta completa no ciclo.",
+     "conta": "π/2 × (1 − 1) = 0 | π/2 × (2 − 1) = π/2 | π/2 × (3 − 1) = π | π/2 × (4 − 1) = 3π/2",
+     "porque": "O ângulo de cada trimestre sai de trocar t por 1, 2, 3 e 4 em π/2 × (t − 1). Os quatro dão uma volta completa no ciclo.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as partes que oscilam",
-     "conta": "cos: 1 + 0 − 1 + 0 = 0 | sen: 0 + 1 + 0 − 1 = 0",
-     "porque": "Numa volta completa, o que sobe compensa o que desce.",
+     "conta": "cos 0 + cos(π/2) + cos π + cos(3π/2) = 1 + 0 − 1 + 0 = 0 | sen 0 + sen(π/2) + sen π + sen(3π/2) = 0 + 1 + 0 − 1 = 0",
+     "porque": "O total do ano é a soma de V1(t) + V2(t) de t = 1 a 4. No ciclo (raio 1), o cosseno é a coordenada horizontal do ponto e o seno, a vertical; em 0, π/2, π e 3π/2 o ponto está à direita, no topo, à esquerda e embaixo. As partes 200 × cos e 200 × sen somam 200 × 0 = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as partes fixas",
-     "conta": "4 · (500 + 600) → 4 · 1 100 = 4 400",
-     "porque": "Cada trimestre contribui com 500 mil didáticos e 600 mil não didáticos na parte fixa.",
+     "conta": "4 × (500 + 600) → 4 × 1 100 = 4 400",
+     "porque": "Sobram as partes fixas, os números que não multiplicam cos nem sen: 500 mil didáticos e 600 mil não didáticos em cada um dos 4 trimestres.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "total no ano = 4 400 mil → alternativa E",
-     "porque": "A pergunta é o total do ano inteiro, em milhares.",
+     "porque": "O total do ano é 4 400 mil livros: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 4 400 milhares de livros",
-   "checagem": "Somando trimestre a trimestre: t = 1: 700 + 600 = 1 300; t = 2: 500 + 800 = 1 300; t = 3: 300 + 600 = 900; t = 4: 500 + 400 = 900. Total: 1 300 + 1 300 + 900 + 900 = 4 400.",
+   "checagem": "Somando trimestre a trimestre: t = 1: 700 + 600 = 1 300 | t = 2: 500 + 800 = 1 300 | t = 3: 300 + 600 = 900 | t = 4: 500 + 400 = 900. Total: 1 300 + 1 300 + 900 + 900 = 4 400.",
    "erradas": {
     "A": "1 100 sai de somar só as partes fixas de um trimestre, 500 + 600, sem multiplicar pelos 4 trimestres do ano.",
     "B": "1 300 sai de calcular só o primeiro trimestre: V1(1) + V2(1) = 700 + 600 = 1 300.",
-    "C": "2 300 não confere: o menor trimestre vende 900 mil, então o ano tem pelo menos 4 · 900 = 3 600 mil.",
-    "D": "3 100 não confere: é menos que 3 600, o mínimo possível para quatro trimestres de pelo menos 900 mil cada."
+    "C": "2 300 não confere: as partes que oscilam somam zero no ano, e as partes fixas dão 4 × (500 + 600) = 4 400.",
+    "D": "3 100 não confere: as partes que oscilam somam zero no ano, e as partes fixas dão 4 × (500 + 600) = 4 400."
    },
-   "armadilha": "Calcular um trimestre só, quando a pergunta é o ano inteiro, que tem quatro trimestres.",
+   "armadilha": "Calcular só o primeiro trimestre, 700 + 600 = 1 300, e marcar a alternativa B: a pergunta é o ano inteiro, que tem quatro trimestres.",
    "alerta": "",
    "essencial": {
     "pede": "O total de livros vendidos no ano, em milhares.",
-    "chave": "Em t = 1 a 4 os ângulos dão uma volta: senos e cossenos somam zero, e o total é 4 · 1 100 = 4 400.",
+    "chave": "Em t = 1 a 4 os ângulos dão uma volta: senos e cossenos somam zero, e o total é 4 × 1 100 = 4 400.",
     "cuidado": "Some os quatro trimestres, não só um."
    }
   },
@@ -625,15 +624,19 @@
   ],
   "quadro": [
    {
-    "linha": "π/2 · (t − 1) = 0, π/2, π, 3π/2",
+    "linha": "π/2 × (4 − 1) = 3π/2",
     "nota": "uma volta em 4 trimestres"
    },
    {
-    "linha": "cos: 1 + 0 − 1 + 0 = 0 ; sen: 0 + 1 + 0 − 1 = 0",
-    "nota": "as oscilações se anulam"
+    "linha": "cos 0 + cos(π/2) + cos π + cos(3π/2) = 1 + 0 − 1 + 0 = 0",
+    "nota": "cossenos se anulam"
    },
    {
-    "linha": "4 · (500 + 600) = 4 · 1 100 = 4 400",
+    "linha": "sen 0 + sen(π/2) + sen π + sen(3π/2) = 0 + 1 + 0 − 1 = 0",
+    "nota": "senos se anulam"
+   },
+   {
+    "linha": "4 × 1 100 = 4 400",
     "nota": "sobram as partes fixas"
    }
   ],
@@ -647,7 +650,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbca928e0": {
   "n": "94",

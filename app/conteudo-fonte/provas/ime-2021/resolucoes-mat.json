@@ -260,7 +260,7 @@
     {
      "faz": "Troque e^θ por u e use o arco duplo",
      "conta": "2 sen² u − 4√3 sen u cos u − cos 2u = 1 → (1 − cos 2u) − 2√3 sen 2u − cos 2u = 1",
-     "porque": "2 sen² u vale 1 − cos 2u, e 4√3 sen u cos u é 2√3 vezes 2 sen u cos u = 2√3 sen 2u.",
+     "porque": "Chame u = e^θ (o número e ≈ 2,718 elevado a θ). Pelo arco duplo, cos 2u = 1 − 2 sen² u, logo 2 sen² u = 1 − cos 2u. E sen 2u = 2 sen u cos u, logo 4√3 sen u cos u = 2√3 × 2 sen u cos u = 2√3 sen 2u.",
      "tipo": "calcular"
     },
     {
@@ -272,7 +272,7 @@
     {
      "faz": "Escreva todas as soluções",
      "conta": "2u = 5π/6 + kπ → u = 5π/12 + kπ/2",
-     "porque": "A tangente vale −√3/3 em 5π/6 e se repete a cada π; dividindo por 2, o período vira π/2.",
+     "porque": "A tangente de π/6 é √3/3, e em 5π/6 = π − π/6 (2º quadrante) ela vale −√3/3. A tangente se repete a cada π, e dividindo por 2 o período vira π/2.",
      "tipo": "calcular"
     },
     {
@@ -284,19 +284,19 @@
     {
      "faz": "Volte para θ",
      "conta": "e^θ = 5π/12 → θ = ln(5π/12)",
-     "porque": "Como u = e^θ, θ é o logaritmo natural de u.",
+     "porque": "Como u = e^θ, θ = ln u: ln é o logaritmo natural, a operação que desfaz o e elevado a. θ = ln(5π/12) é a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — ln(5π/12)",
-   "checagem": "Substitua u = 5π/12 na forma reduzida: 2u = 5π/6, cos(5π/6) + √3 sen(5π/6) = −√3/2 + √3 · 1/2 = 0. Fecha.",
+   "checagem": "Substitua u = 5π/12 na forma reduzida: 2u = 5π/6, cos(5π/6) + √3 sen(5π/6) = −√3/2 + √3 × 1/2 = 0. Fecha.",
    "erradas": {
     "A": "ln(π/6) não confere: π/6 ≈ 0,52 < 1 dá θ negativo, e ainda 2u = π/3 dá cos + √3 sen = 1/2 + 3/2 = 2, diferente de 0.",
-    "B": "ln(π/3) não confere: com 2u = 2π/3, cos 2u + √3 sen 2u = −1/2 + 3/2 = 1, diferente de 0; não é raiz.",
-    "C": "ln(5π/6) não confere: com 2u = 5π/3, cos 2u + √3 sen 2u = 1/2 − 3/2 = −1, diferente de 0; não é raiz.",
+    "B": "ln(π/3) sai de inverter a divisão: de cos 2u = −√3 sen 2u, escrever tg 2u = −√3 em vez de −1/√3 = −√3/3. Então 2u = 2π/3 e u = π/3. Com 2u = 2π/3, cos 2u + √3 sen 2u = −1/2 + 3/2 = 1, e não 0.",
+    "C": "ln(5π/6) sai de achar 2u = 5π/6 e esquecer de dividir por 2: u = 5π/6. Com u = 5π/6, 2u = 5π/3 e cos 2u + √3 sen 2u = 1/2 + √3 × (−√3/2) = 1/2 − 3/2 = −1, diferente de 0.",
     "D": "ln(π/12) não confere: π/12 ≈ 0,26 < 1 dá θ negativo, e 2u = π/6 dá √3/2 + √3/2 = √3, diferente de 0."
    },
-   "armadilha": "A incógnita é θ, não o arco: depois de achar u, é preciso exigir e^θ > 1 e voltar com o logaritmo.",
+   "armadilha": "Achar 2u = 5π/6 e esquecer de dividir por 2: dá u = 5π/6 e θ = ln(5π/6), alternativa C. O certo é u = 5π/12.",
    "alerta": "",
    "essencial": {
     "pede": "O menor θ positivo que satisfaz a equação, com arco e^θ.",
@@ -307,7 +307,7 @@
   "caminhos": [
    {
     "nome": "teste das alternativas",
-    "ideia": "Substitua 2u = 2 e^θ de cada alternativa em cos 2u + √3 sen 2u: só 5π/6, da letra E, zera."
+    "ideia": "Substitua 2u = 2e^θ de cada alternativa em cos 2u + √3 sen 2u: só 5π/6, da alternativa E, zera."
    }
   ],
   "quadro": [
@@ -316,7 +316,7 @@
     "nota": "u = e^θ"
    },
    {
-    "linha": "1 − cos 2u − 2√3 sen 2u − cos 2u = 1",
+    "linha": "(1 − cos 2u) − 2√3 sen 2u − cos 2u = 1",
     "nota": "arco duplo"
    },
    {
@@ -332,8 +332,12 @@
     "nota": "todas as soluções"
    },
    {
-    "linha": "u = 5π/12 > 1 → θ = ln(5π/12)",
+    "linha": "k = 0: u = 5π/12 ≈ 1,31 > 1",
     "nota": "menor u acima de 1"
+   },
+   {
+    "linha": "e^θ = 5π/12 → θ = ln(5π/12)",
+    "nota": "volta para θ"
    }
   ],
   "visual": null,
@@ -346,7 +350,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paf34d3c4": {
   "n": "12",

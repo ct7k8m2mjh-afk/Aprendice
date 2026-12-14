@@ -371,44 +371,44 @@
    "passos": [
     {
      "faz": "Teste a I com n = 1",
-     "conta": "f(2π) = sen(2π) = 0 ; g(2π) = 2π ≈ 6,28 → 0 ≠ 6,28",
-     "porque": "Basta um contraexemplo para derrubar um \"para todo\". A igualdade só vale com n = 0: I é falsa.",
+     "conta": "f(2π) = sen(2π) = 0 | g(2π) = 2π ≈ 6,28 | 0 ≠ 6,28",
+     "porque": "Basta um contraexemplo para derrubar um \"para todo\". No ciclo trigonométrico o seno é a altura do ponto: em 2π (uma volta inteira) o ponto volta ao eixo horizontal e o seno vale 0. A igualdade só vale com n = 0: I é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a II",
-     "conta": "f(π/2) = sen(π/2) = 1 ; g(π/2) = π/2 ≈ 1,57 → 1 ≠ 1,57",
-     "porque": "Nesses pontos o seno vale 1 ou −1, mas (2n + 1)π/2 tem módulo pelo menos π/2 ≈ 1,57. Nunca coincidem: II é falsa.",
+     "conta": "f(π/2) = sen(π/2) = 1 | g(π/2) = π/2 ≈ 1,57 | 1 ≠ 1,57",
+     "porque": "Em π/2 (90°) o ponto do ciclo está no topo, e o seno vale 1, o seu maior valor. Nos pontos (2n + 1)π/2 o seno vale 1 ou −1, mas (2n + 1)π/2 tem módulo pelo menos π/2 ≈ 1,57. Nunca coincidem: II é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a III com x = 0",
-     "conta": "f(0) = sen 0 = 0 ; g(0) = 0 → 0 = 0",
+     "conta": "f(0) = sen 0 = 0 | g(0) = 0",
      "porque": "O ponto (0, 0) está nos dois gráficos, então a intersecção não é vazia: III é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue a IV pelo período",
      "conta": "sen(x + 2nπ) = sen x → f(x + 2nπ) = f(x)",
-     "porque": "Somar voltas inteiras de 2π leva ao mesmo ponto do ciclo trigonométrico: IV é verdadeira.",
+     "porque": "O seno é periódico de período 2π: somar voltas inteiras de 2π leva ao mesmo ponto do ciclo trigonométrico. IV é verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Junte os julgamentos",
-     "conta": "I F ; II F ; III V ; IV V → alternativa C",
-     "porque": "A resposta do chatbot erra os pontos, mas acerta a conclusão de que há intersecção.",
+     "conta": "I F | II F | III V | IV V",
+     "porque": "A resposta do chatbot erra os pontos, mas acerta a conclusão de que há intersecção: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — Somente as afirmativas III e IV são corretas.",
    "checagem": "Pela imagem do seno: como −1 ≤ sen x ≤ 1, só pode haver intersecção com |x| ≤ 1. Os pontos 2nπ com n ≠ 0 e todos os (2n + 1)π/2 ficam fora desse intervalo; dentro dele, x = 0 serve.",
    "erradas": {
-    "A": "Aceita I e II, as duas falsas: sen(2π) = 0 ≠ 2π e sen(π/2) = 1 ≠ π/2. Ficam de fora as duas corretas.",
+    "A": "Quem marca a alternativa A aceita sem testar os dois tipos de ponto que o chatbot deu, repetidos nas afirmativas I e II. Mas sen(2π) = 0 ≠ 2π e sen(π/2) = 1 ≠ π/2. E deixa de fora a III, que vale com x = 0 (sen 0 = 0), e a IV, que é o período do seno.",
     "B": "Aceita a I, falsa: com n = 1, f(2π) = 0 e g(2π) = 2π. E deixa de fora a III, que vale com x = 0.",
-    "D": "Aceita I e II, falsas (sen(2π) = 0 ≠ 2π; sen(π/2) = 1 ≠ π/2), e deixa de fora a IV, que é o período do seno.",
+    "D": "Quem marca a alternativa D aceita tudo o que o chatbot disse: os dois tipos de ponto (I e II) e a conclusão (III). Mas sen(2π) = 0 ≠ 2π e sen(π/2) = 1 ≠ π/2. E deixa de fora a IV, que vale porque o seno se repete a cada 2π.",
     "E": "Aceita a II, falsa: nos pontos (2n + 1)π/2 o seno vale ±1, e |(2n + 1)π/2| ≥ π/2 ≈ 1,57."
    },
-   "armadilha": "Confiar no \"para todo n\" do chatbot sem testar um n diferente de zero.",
+   "armadilha": "Confiar no chatbot sem testar: aceitar os pontos que ele deu (I e II) e a conclusão (III) leva à alternativa D. Com n = 1, sen(2π) = 0 e g(2π) = 2π ≈ 6,28: a afirmativa I já cai.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre a intersecção de sen x e x são corretas.",
@@ -424,19 +424,19 @@
   ],
   "quadro": [
    {
-    "linha": "sen(2π) = 0 ; 2π ≈ 6,28 → 0 ≠ 6,28",
+    "linha": "0 ≠ 6,28",
     "nota": "I falsa com n = 1"
    },
    {
-    "linha": "sen(π/2) = 1 ; π/2 ≈ 1,57 → 1 ≠ 1,57",
+    "linha": "1 ≠ 1,57",
     "nota": "II falsa"
    },
    {
-    "linha": "sen 0 = 0 = g(0)",
+    "linha": "g(0) = 0",
     "nota": "III verdadeira: ponto (0, 0)"
    },
    {
-    "linha": "sen(x + 2nπ) = sen x",
+    "linha": "sen(x + 2nπ) = sen x → f(x + 2nπ) = f(x)",
     "nota": "IV verdadeira: período 2π"
    }
   ],
@@ -455,7 +455,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P74d40ae9": {
   "n": "60",

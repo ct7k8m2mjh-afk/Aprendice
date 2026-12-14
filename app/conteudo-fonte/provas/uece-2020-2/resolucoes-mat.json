@@ -666,55 +666,59 @@
    "passos": [
     {
      "faz": "Troque sen²x",
-     "conta": "f(x) = 2(1 − cos²x) + 5cos²x − 1 = 1 + 3cos²x",
-     "porque": "Agora só cos²x varia.",
+     "conta": "f(x) = 2sen²x + 5cos²x − 1 → f(x) = 2(1 − cos²x) + 5cos²x − 1 → f(x) = 2 − 2cos²x + 5cos²x − 1 → f(x) = 1 + 3cos²x",
+     "porque": "Pela relação fundamental, sen²x + cos²x = 1 para todo x, então sen²x = 1 − cos²x. O 2 multiplica os dois termos do parêntese. Assim só cos²x varia.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache M e m",
-     "conta": "cos²x = 1 → M = 4 | cos²x = 0 → m = 1",
-     "porque": "cos²x vai de 0 a 1.",
+     "conta": "cos²x = 1: M = 1 + 3 × 1 = 4 | cos²x = 0: m = 1 + 3 × 0 = 1",
+     "porque": "cos x vai de −1 a 1, então cos²x (um quadrado, nunca negativo) vai de 0 a 1. O maior cos²x dá M; o menor, m.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a média",
-     "conta": "(4 + 1)/2 = 2,5 → alternativa B",
-     "porque": "Média aritmética de M e m.",
+     "conta": "(4 + 1)/2 = 2,5",
+     "porque": "Média aritmética de M e m: a soma dividida por 2. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 2,5",
-   "checagem": "Teste nos extremos: x = 0 dá 2 × 0 + 5 × 1 − 1 = 4; x = π/2 dá 2 × 1 + 5 × 0 − 1 = 1. Média 2,5.",
+   "checagem": "Teste nos extremos: x = 0 dá 2 × 0 + 5 × 1 − 1 = 4. x = π/2 dá 2 × 1 + 5 × 0 − 1 = 1. Média 2,5.",
    "erradas": {
     "A": "Quem marca A troca 2sen²x por 1 − cos²x e esquece o 2 na frente. Aí f vira 4cos²x, de 0 a 4, com média 2,0. O certo é 2(1 − cos²x).",
     "C": "Quem marca C acha M = 4, mas busca o mínimo zerando sen²x e cos²x juntos: m = −1 e média 1,5. Isso nunca acontece, pois sen²x + cos²x = 1; o mínimo é 1.",
     "D": "Quem marca D multiplica o 2 só pelo 1: escreve 2 − cos²x em vez de 2 − 2cos²x. Aí f vira 1 + 4cos²x, de 1 a 5, e a média sai 3,0."
    },
-   "armadilha": "Pôr sen²x = 1 e cos²x = 1 ao mesmo tempo para achar o máximo: isso nunca acontece, porque sen²x + cos²x = 1.",
+   "armadilha": "Buscar o mínimo zerando sen²x e cos²x ao mesmo tempo: m = −1 e, com M = 4, a média sai 1,5, alternativa C. Como sen²x + cos²x = 1, os dois nunca são 0 juntos; o mínimo é 1.",
    "alerta": "",
    "essencial": {
     "pede": "A média entre o máximo e o mínimo de f.",
-    "chave": "f = 1 + 3cos²x, com M = 4 e m = 1; média 2,5.",
+    "chave": "f = 1 + 3cos²x, com M = 4 e m = 1. Média (4 + 1)/2 = 2,5.",
     "cuidado": "Deixe a função com uma só variável antes de buscar extremos."
    }
   },
   "caminhos": [
    {
     "nome": "com cos 2x",
-    "ideia": "cos²x = (1 + cos 2x)/2: f = 1 + 1,5 + 1,5cos 2x = 2,5 + 1,5cos 2x; a linha do meio, 2,5, é a média de M e m."
+    "ideia": "cos²x = (1 + cos 2x)/2: f = 1 + 1,5 + 1,5cos 2x = 2,5 + 1,5cos 2x. A linha do meio, 2,5, é a média de M e m."
    }
   ],
   "quadro": [
    {
-    "linha": "f = 2(1 − cos²x) + 5cos²x − 1",
-    "nota": "sen² = 1 − cos²"
+    "linha": "f(x) = 1 + 3cos²x",
+    "nota": "sen²x = 1 − cos²x"
    },
    {
-    "linha": "f = 1 + 3cos²x",
-    "nota": "simplifica"
+    "linha": "cos²x = 1: M = 1 + 3 × 1 = 4",
+    "nota": "máximo"
    },
    {
-    "linha": "M = 4 | m = 1 → (4 + 1)/2 = 2,5",
+    "linha": "cos²x = 0: m = 1 + 3 × 0 = 1",
+    "nota": "mínimo"
+   },
+   {
+    "linha": "(4 + 1)/2 = 2,5",
     "nota": "média"
    }
   ],
@@ -728,7 +732,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf23371b4": {
   "n": "19",

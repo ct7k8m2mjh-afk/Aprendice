@@ -476,20 +476,20 @@
    "passos": [
     {
      "faz": "Tire o denominador comum",
-     "conta": "sen x/(1 + cos x) + sen x/(1 − cos x) → (sen x·(1 − cos x) + sen x·(1 + cos x))/((1 + cos x)(1 − cos x))",
+     "conta": "sen x/(1 + cos x) + sen x/(1 − cos x) → (sen x × (1 − cos x) + sen x × (1 + cos x))/((1 + cos x)(1 − cos x))",
      "porque": "Cada numerador é multiplicado pelo denominador da outra fração.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique o numerador",
-     "conta": "sen x − sen x·cos x + sen x + sen x·cos x → 2sen x",
-     "porque": "Os termos sen x·cos x têm sinais opostos e se cancelam.",
+     "conta": "sen x × (1 − cos x) + sen x × (1 + cos x) → sen x − sen x × cos x + sen x + sen x × cos x → 2sen x",
+     "porque": "Distribui o sen x em cada parênteses; as parcelas sen x × cos x têm sinais opostos e se cancelam, e sobram dois sen x.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique o denominador",
      "conta": "(1 + cos x)(1 − cos x) → 1 − cos²x → sen²x",
-     "porque": "Produto da soma pela diferença e depois a relação fundamental.",
+     "porque": "Produto da soma pela diferença: (a + b)(a − b) = a² − b², com a = 1 e b = cos x. Pela relação fundamental sen²x + cos²x = 1, 1 − cos²x = sen²x.",
      "tipo": "calcular"
     },
     {
@@ -500,20 +500,20 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "2/sen x → alternativa B",
-     "porque": "É a expressão da letra B.",
+     "conta": "",
+     "porque": "2/sen x é a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 2/sen x",
    "checagem": "Teste com x = π/6 (sen = 1/2, cos = √3/2): a expressão dá ≈ 0,268 + 3,732 = 4, e 2/sen x = 2/(1/2) = 4. Fecha.",
    "erradas": {
-    "A": "A não confere: em x = π/6, 2sen x = 1, mas a expressão vale 4.",
-    "C": "C sai de perder o 2 do numerador, contando sen x·(1 − cos x) + sen x·(1 + cos x) como sen x; em x = π/6 dá 2, não 4.",
-    "D": "D não confere: em x = π/6, 2cos x = √3 ≈ 1,73, mas a expressão vale 4.",
-    "E": "E não confere: em x = π/6, 2cos x/sen x = 2√3 ≈ 3,46, mas a expressão vale 4."
+    "A": "2sen x é o numerador sozinho: sai de tratar o denominador (1 + cos x)(1 − cos x) como 1, esquecendo o −cos²x. O denominador é 1 − cos²x = sen²x, e 2sen x/sen²x = 2/sen x.",
+    "C": "1/sen x sai de perder o 2 do numerador: sen x × (1 − cos x) + sen x × (1 + cos x) tem dois sen x, que somam 2sen x, e não sen x. Em x = π/6, 1/sen x = 2, mas a expressão vale 4.",
+    "D": "2cos x não confere: em x = π/6, com sen x = 1/2 e cos x = √3/2, 2cos x = √3 ≈ 1,73, mas a expressão vale 4.",
+    "E": "2cos x/sen x não confere: em x = π/6, com sen x = 1/2 e cos x = √3/2, 2cos x/sen x = 2√3 ≈ 3,46, mas a expressão vale 4."
    },
-   "armadilha": "Não reconhecer que (1 + cos x)(1 − cos x) = 1 − cos²x = sen²x, que é o que permite simplificar.",
+   "armadilha": "Parar em 2sen x/(1 − cos²x) e trocar 1 − cos²x por 1, como se fosse a relação fundamental inteira, dá 2sen x, a alternativa A. Pela relação fundamental, 1 − cos²x = sen²x, e o resultado é 2/sen x.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão mais simples equivalente à soma das duas frações.",
@@ -529,19 +529,19 @@
   ],
   "quadro": [
    {
-    "linha": "(sen x(1 − cos x) + sen x(1 + cos x))/((1 + cos x)(1 − cos x))",
+    "linha": "(sen x × (1 − cos x) + sen x × (1 + cos x))/((1 + cos x)(1 − cos x))",
     "nota": "denominador comum"
    },
    {
-    "linha": "= 2sen x/(1 − cos²x)",
-    "nota": "os sen x·cos x se cancelam"
+    "linha": "2sen x",
+    "nota": "os sen x × cos x se cancelam"
    },
    {
-    "linha": "= 2sen x/sen²x",
+    "linha": "sen²x",
     "nota": "relação fundamental"
    },
    {
-    "linha": "= 2/sen x",
+    "linha": "2/sen x",
     "nota": "cancela um sen x"
    }
   ],
@@ -555,7 +555,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7dfc2e37": {
   "n": "21",
@@ -594,26 +597,25 @@
     },
     {
      "faz": "Descubra o intervalo de s",
-     "conta": "s = √2·sen(x + π/4) → −√2 ≤ s ≤ √2",
-     "porque": "O seno varia de −1 a 1, então √2 vezes ele varia de −√2 a √2. O valor √2 ocorre em x = π/4, que está em [0, 2π].",
+     "conta": "s = √2 × sen(x + π/4) | −1 ≤ sen(x + π/4) ≤ 1 → −√2 ≤ s ≤ √2",
+     "porque": "Pela soma de arcos, sen(x + π/4) = sen x × cos(π/4) + cos x × sen(π/4) = √2/2 × (sen x + cos x), pois sen(π/4) = cos(π/4) = √2/2; multiplicando por √2 (√2 × √2/2 = 1) sai s. O seno vai de −1 a 1, e o valor √2 ocorre em x = π/4, que está em [0, 2π].",
      "tipo": "calcular"
     },
     {
      "faz": "Ache onde a parábola é máxima",
-     "conta": "s² + s − 1: vértice em s = −1/2 → máx na ponta s = √2",
-     "porque": "A parábola abre para cima e tem mínimo em s = −1/2; no intervalo, o máximo fica na ponta mais distante do vértice, s = √2.",
+     "conta": "s = −1/(2 × 1) = −1/2",
+     "porque": "Em s² + s − 1 (a mesma f, reordenada) o vértice fica em s = −(número que multiplica s)/(2 × número que multiplica s²). Esse 1 de s² é positivo: a parábola abre para cima, com mínimo no vértice; no intervalo, o máximo fica na ponta mais distante dele, s = √2.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule o valor máximo",
-     "conta": "s = √2 → √2 + (√2)² − 1 → √2 + 2 − 1 = 1 + √2",
+     "conta": "f = √2 + (√2)² − 1 → √2 + 2 − 1 = 1 + √2",
      "porque": "(√2)² = 2, e 2 − 1 = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "f máx = 1 + √2 → alternativa C",
-     "porque": "O valor máximo pedido é 1 + √2 ≈ 2,41.",
+     "porque": "O valor máximo pedido é 1 + √2 ≈ 2,41: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -625,7 +627,7 @@
     "D": "2 não confere: em x = π/4 a função já vale 1 + √2 ≈ 2,41, que é maior que 2.",
     "E": "2 + √2 sai de esquecer o −1 do fim da fórmula: √2 + (√2)² = 2 + √2."
    },
-   "armadilha": "Achar que sen x + cos x vai até 1 ou 2; o máximo dessa soma é √2.",
+   "armadilha": "Achar que sen x + cos x vai no máximo até 1, como um seno sozinho, e chegar a 1 + 1² − 1 = 1, a alternativa B: o máximo dessa soma é √2.",
    "alerta": "",
    "essencial": {
     "pede": "O maior valor de f(x) em [0, 2π].",
@@ -641,24 +643,20 @@
   ],
   "quadro": [
    {
-    "linha": "s = sen x + cos x",
-    "nota": "nome para o que se repete"
+    "linha": "f = s + s² − 1",
+    "nota": "s = sen x + cos x"
    },
    {
-    "linha": "f = s² + s − 1",
-    "nota": "função em s"
-   },
-   {
-    "linha": "s = √2·sen(x + π/4) → −√2 ≤ s ≤ √2",
+    "linha": "−√2 ≤ s ≤ √2",
     "nota": "intervalo de s"
    },
    {
-    "linha": "vértice s = −1/2 → máx em s = √2",
-    "nota": "ponta mais distante"
+    "linha": "s = −1/(2 × 1) = −1/2",
+    "nota": "vértice"
    },
    {
-    "linha": "f = 2 + √2 − 1 = 1 + √2",
-    "nota": "(√2)² = 2"
+    "linha": "√2 + 2 − 1 = 1 + √2",
+    "nota": "máximo em s = √2"
    }
   ],
   "visual": null,
@@ -671,7 +669,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9fecbd9b": {
   "n": "26",

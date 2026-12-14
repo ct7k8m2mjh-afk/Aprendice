@@ -337,11 +337,11 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Troque tangente e secante por seno e cosseno: o cosseno à potência n se cancela e fn(x) vira (senⁿx + cosⁿx)/n. Depois, sen⁴ + cos⁴ e sen⁶ + cos⁶ se escrevem com o produto sen²x·cos²x, e esse produto se cancela na diferença.",
+    "texto": "Troque tangente e secante por seno e cosseno: o cosseno à potência n se cancela e fn(x) vira (senⁿx + cosⁿx)/n. Depois, sen⁴ + cos⁴ e sen⁶ + cos⁶ se escrevem com o produto sen²x × cos²x, e esse produto se cancela na diferença.",
     "formulas": [
-     "tg x = sen x/cos x ; sec x = 1/cos x",
-     "sen⁴x + cos⁴x = 1 − 2sen²x·cos²x",
-     "sen⁶x + cos⁶x = 1 − 3sen²x·cos²x"
+     "tg x = sen x/cos x | sec x = 1/cos x",
+     "sen⁴x + cos⁴x = 1 − 2 × sen²x × cos²x",
+     "sen⁶x + cos⁶x = 1 − 3 × sen²x × cos²x"
     ],
     "simbolos": [
      [
@@ -358,7 +358,7 @@
      ],
      [
       "p",
-      "abreviação de sen²x·cos²x"
+      "abreviação de sen²x × cos²x"
      ]
     ]
    },
@@ -367,11 +367,11 @@
     {
      "faz": "Simplifique fn(x)",
      "conta": "fn = (senⁿx/cosⁿx + 1)/(n/cosⁿx) → fn = (senⁿx + cosⁿx)/n",
-     "porque": "Multiplicar em cima e embaixo por cosⁿx cancela o cosseno do denominador da tangente e da secante.",
+     "porque": "Tangente é sen x/cos x e secante é 1/cos x, então tgⁿx = senⁿx/cosⁿx e secⁿx = 1/cosⁿx. Multiplicar em cima e embaixo por cosⁿx cancela esses denominadores.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva f4 com p = sen²x·cos²x",
+     "faz": "Escreva f4 com p = sen²x × cos²x",
      "conta": "sen⁴x + cos⁴x = (sen²x + cos²x)² − 2p → f4 = (1 − 2p)/4",
      "porque": "O quadrado de sen²x + cos²x = 1 tem o termo cruzado 2p, que se subtrai.",
      "tipo": "calcular"
@@ -390,8 +390,8 @@
     },
     {
      "faz": "Some 1/3 e conclua",
-     "conta": "g = −1/12 + 1/3 → g = −1/12 + 4/12 → g = 3/12 = 1/4 → alternativa B",
-     "porque": "g é constante e vale 1/4 para todo x permitido.",
+     "conta": "g = −1/12 + 1/3 → g = −1/12 + 4/12 → g = 3/12 → g = 1/4",
+     "porque": "g é constante e vale 1/4 para todo x permitido: é a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -400,21 +400,21 @@
    "erradas": {
     "A": "cos(x) + 3 não confere: em x = π/4 (permitido), f6 = 1/24 e f4 = 1/8, logo g(π/4) = 1/24 − 1/8 + 1/3 = 1/4, mas cos(π/4) + 3 ≈ 3,71.",
     "C": "sen(x) − 2 não confere: em x = π/4 ela vale ≈ −1,29, e g(π/4) = 1/4.",
-    "D": "1/12 não confere: em x = π/4, g(π/4) = 1/24 − 1/8 + 1/3 = 1/4. O 1/12 é f4 − f6, a diferença com a ordem trocada e sem o 1/3 do enunciado.",
+    "D": "1/12 sai de fazer a diferença na ordem trocada e esquecer o + 1/3: f4 − f6 = 1/12. O pedido é f6 − f4 + 1/3 = −1/12 + 4/12 = 1/4.",
     "E": "tg(x) − 1/3 não confere: em x = π/4 ela vale 1 − 1/3 = 2/3, e g(π/4) = 1/4."
    },
-   "armadilha": "Ficar preso a tg e sec: escritas com seno e cosseno, as potências do cosseno se cancelam e o produto sen²x·cos²x some na diferença.",
+   "armadilha": "Esquecer o + 1/3 do fim e fazer a diferença na ordem trocada dá f4 − f6 = 1/12, alternativa D. O certo é f6 − f4 + 1/3 = −1/12 + 4/12 = 1/4.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão de g(x) = f6(x) − f4(x) + 1/3.",
-    "chave": "fn = (senⁿx + cosⁿx)/n; com p = sen²x·cos²x, f6 − f4 = (1 − 3p)/6 − (1 − 2p)/4 = −1/12.",
+    "chave": "fn = (senⁿx + cosⁿx)/n. Com p = sen²x × cos²x, f6 − f4 = (1 − 3p)/6 − (1 − 2p)/4 = −1/12.",
     "cuidado": "Não esqueça de somar o 1/3 no fim: −1/12 + 1/3 = 1/4."
    }
   },
   "caminhos": [
    {
     "nome": "caso particular",
-    "ideia": "Como todas as alternativas são funções diferentes, teste x = π/4 (x = 0 está fora do domínio, pois k = −1 dá (k + 1)π/2 = 0): f6 = 1/24, f4 = 1/8, g = 1/24 − 1/8 + 1/3 = 1/4, e só B serve."
+    "ideia": "Como todas as alternativas são funções diferentes, teste x = π/4 (x = 0 está fora do domínio, pois k = −1 dá (k + 1)π/2 = 0): f6 = 1/24, f4 = 1/8, g = 1/24 − 1/8 + 1/3 = 1/4, e só a alternativa B serve."
    }
   ],
   "quadro": [
@@ -423,15 +423,19 @@
     "nota": "multiplica em cima e embaixo por cosⁿx"
    },
    {
-    "linha": "f4 = (1 − 2p)/4 ; f6 = (1 − 3p)/6",
-    "nota": "p = sen²x·cos²x"
+    "linha": "f4 = (1 − 2p)/4",
+    "nota": "p = sen²x × cos²x"
    },
    {
-    "linha": "f6 − f4 = 1/6 − p/2 − 1/4 + p/2 = −1/12",
+    "linha": "f6 = (1 − 3p)/6",
+    "nota": "soma de cubos"
+   },
+   {
+    "linha": "f6 − f4 = −1/12",
     "nota": "o p se cancela"
    },
    {
-    "linha": "g = −1/12 + 4/12 = 3/12 = 1/4",
+    "linha": "g = −1/12 + 1/3",
     "nota": "soma o 1/3"
    }
   ],
@@ -445,7 +449,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5f3139b2": {
   "n": "7",

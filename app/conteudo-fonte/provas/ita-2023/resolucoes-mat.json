@@ -140,8 +140,8 @@
    "antes": {
     "texto": "Distribua o cos(x) e reagrupe: cos x·cos(x/3) − sen x·sen(x/3) é o cosseno da soma, cos(4x/3), e 2 sen x·cos x é sen(2x). A equação vira cos(4x/3) + sen(2x) = 2. Como cada parcela vale no máximo 1, a soma só dá 2 se as duas valerem 1 no mesmo x.",
     "formulas": [
-     "cos(a + b) = cos a·cos b − sen a·sen b",
-     "sen(2x) = 2 sen x·cos x",
+     "cos(a + b) = cos a × cos b − sen a × sen b",
+     "sen(2x) = 2 sen x × cos x",
      "cos e sen ficam entre −1 e 1"
     ],
     "simbolos": [
@@ -159,20 +159,20 @@
    "passos": [
     {
      "faz": "Reescreva f com fórmulas de soma",
-     "conta": "cos x·cos(x/3) − sen x·sen(x/3) + 2 sen x·cos x − 2 → f(x) = cos(4x/3) + sen(2x) − 2",
-     "porque": "x + x/3 = 4x/3 pelo cosseno da soma, e 2 sen x·cos x é o seno do arco duplo.",
+     "conta": "f(x) = cos x × [cos(x/3) + 2 sen x] − sen x × sen(x/3) − 2 → f(x) = cos x × cos(x/3) − sen x × sen(x/3) + 2 sen x × cos x − 2 → f(x) = cos(4x/3) + sen(2x) − 2",
+     "porque": "Distribua o cos x. Pelo cosseno da soma, cos a × cos b − sen a × sen b = cos(a + b), com a = x e b = x/3: x + x/3 = 4x/3. Pelo seno do arco duplo, 2 sen x × cos x = sen(2x).",
      "tipo": "calcular"
     },
     {
      "faz": "Use o limite de seno e cosseno",
-     "conta": "cos(4x/3) + sen(2x) = 2 → cos(4x/3) = 1 e sen(2x) = 1",
-     "porque": "Cada parcela é no máximo 1; a soma só chega a 2 se as duas forem 1 ao mesmo tempo.",
+     "conta": "f(x) = 0 → cos(4x/3) + sen(2x) = 2",
+     "porque": "O 2 passa somando. Seno e cosseno valem no máximo 1, então a soma só chega a 2 se cos(4x/3) = 1 e sen(2x) = 1 no mesmo x.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva cada condição",
      "conta": "4x/3 = 2πk → x = 3πk/2 | 2x = π/2 + 2πm → x = π/4 + πm",
-     "porque": "Cosseno vale 1 em múltiplos de 2π; seno vale 1 em π/2 mais voltas inteiras.",
+     "porque": "O cosseno vale 1 em 0 e a cada volta (cos 0 = 1): 4x/3 = 2πk. O seno vale 1 em π/2 mais voltas (sen(π/2) = 1): 2x = π/2 + 2πm. k e m são inteiros que contam as voltas.",
      "tipo": "calcular"
     },
     {
@@ -182,9 +182,9 @@
      "tipo": "comparar"
     },
     {
-     "faz": "Conclua",
-     "conta": "nenhum x comum → f(x) = 0 sem solução em I → alternativa A",
-     "porque": "As duas condições nunca acontecem juntas, em I nem fora dele.",
+     "faz": "Marque a alternativa A",
+     "conta": "",
+     "porque": "As duas condições nunca acontecem juntas, em I nem fora dele: f(x) = 0 não tem solução, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -194,9 +194,9 @@
     "B": "Uma única solução não confere: o candidato natural x = 0 dá cos 0 = 1, mas sen 0 = 0, e f(0) = −1. Não existe x em que as duas parcelas valham 1.",
     "C": "Duas soluções não conferem: em x = 3π/2 e x = −3π/2 o cosseno de 4x/3 vale 1, mas sen(±3π) = 0, e f = −1 nos dois.",
     "D": "Três soluções não conferem: cos(4x/3) = 1 acontece em 5 pontos de I (x = 0, ±3π/2, ±3π), e em nenhum deles sen(2x) = 1.",
-    "E": "Quatro soluções não conferem: em x = π/4, sen(2x) = 1, mas cos(π/3) = 1/2 e f(π/4) = −1/2; o mesmo acontece nos outros pontos em que sen(2x) = 1."
+    "E": "Quatro soluções não conferem: em x = π/4, sen(2x) = 1, mas cos(π/3) = 1/2 e f(π/4) = −1/2. Nos outros pontos em que sen(2x) = 1, cos(4x/3) vale 1/2 ou −1, nunca 1, e f fica negativa."
    },
-   "armadilha": "Tentar resolver com uma das condições só, contando onde o cosseno vale 1 ou onde o seno vale 1, sem exigir as duas no mesmo x.",
+   "armadilha": "Achar que x = 0 resolve, porque cos 0 = 1, e marcar uma única solução, alternativa B: em x = 0, sen(2 × 0) = 0 e f(0) = 1 + 0 − 2 = −1.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas soluções f(x) = 0 tem em ]−4π, 4π[.",
@@ -212,19 +212,15 @@
   ],
   "quadro": [
    {
-    "linha": "f = cos x·cos(x/3) − sen x·sen(x/3) + 2 sen x·cos x − 2",
-    "nota": "distribui o cos x"
-   },
-   {
-    "linha": "f = cos(4x/3) + sen(2x) − 2",
+    "linha": "f(x) = cos(4x/3) + sen(2x) − 2",
     "nota": "cosseno da soma e arco duplo"
    },
    {
-    "linha": "f = 0 → cos(4x/3) = 1 e sen(2x) = 1",
-    "nota": "cada parcela no máximo 1"
+    "linha": "f(x) = 0 → cos(4x/3) + sen(2x) = 2",
+    "nota": "cada parcela vale no máximo 1"
    },
    {
-    "linha": "x = 3πk/2 e x = π/4 + πm → 6k = 1 + 4m",
+    "linha": "6k = 1 + 4m",
     "nota": "par = ímpar: impossível"
    }
   ],
@@ -238,7 +234,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P00768b5e": {
   "n": "38",
