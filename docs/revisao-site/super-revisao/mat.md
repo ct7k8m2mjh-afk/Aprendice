@@ -307,6 +307,15 @@ Nenhum problema de conteúdo; todos são do motor ou da tela e ficam para a coor
 - **baixa:** barra da raiz solta no resumo; título do passo colado na conta; "→" sobrando no fim da linha; letra de texto misturada com letra à mão; marca-texto fora do lugar; 7 e G à mão parecidos com "?" e 6; expoente encostado; quebra entre número e unidade.
 - Sem erro de console, rolagem lateral, animação travada ou "÷".
 
+## Tela M15–M17 (P2b7ef1ad, P5303d68f, P981b38f7, P520ce2ed, P8023d3f6, P5f3139b2, P3a63a4c7, Pf670fe9d, P837e8ec4, c1a7a6af, Ed396d93, Pab4fa232; só computador, 1280 e 1440, claro e escuro)
+
+- **alta, dado da questão (para a coordenação):** Ed396d93 aparece só em texto (figura=False), e a conta ALBERT + EINSTEIN = 90697875, que o enunciado manda analisar, some; deveria sair como print.
+- **alta, motor e tela (para a coordenação):** o motor não desenha matriz nem determinante: P5303d68f escreve as matrizes como listas na linha ([[2, 3], [4, 5]]) e P520ce2ed e Pf670fe9d dão as linhas do determinante só no texto; em 1440 a conta longa de P520ce2ed passa da borda e é cortada.
+- **média, conteúdo, corrigido:** P5f3139b2 escrevia p1, p2, p3 sem índice ("p1x²" parece p × 1 × x²); agora p₁, p₂, p₃ em todos os campos e no quadro. Pf670fe9d tinha "|D|/2" na linha; agora "metade de |D|".
+- **média, para a coordenação:** print de P520ce2ed recortado rente à alternativa e; destaque amarelo na última linha e não no melhor trio (P5f3139b2); L à mão como "(" e 7 parecido com 9 (Ed396d93, c1a7a6af — na lista em linguagem de programação de c1a7a6af, "−2 1" parece "−21", mas a notação é a da prova); resumos de M15.1 e M16.1 com "·", "÷" e fórmula colada na palavra seguinte.
+- **baixa:** mistura de letra à mão e digitada no mesmo quadro; título do cabeçalho quebrando em 1280; destaque do resultado quase invisível no tema escuro.
+- Sem erro de console, rolagem lateral ou animação travada.
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
