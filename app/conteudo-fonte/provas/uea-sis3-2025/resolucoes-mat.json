@@ -517,21 +517,21 @@
    "pista": "Quantos grupos de 3 não têm nenhum dos irmãos?",
    "passos": [
     {
-     "faz": "Grupos",
-     "conta": "C(8, 3) = 56",
-     "porque": "Sem ordem.",
+     "faz": "Conte os grupos possíveis",
+     "conta": "C(8, 3) = (8 × 7 × 6)/(3 × 2 × 1) = 56",
+     "porque": "C(8, 3) é o número de grupos de 3 que dá para formar com 8 pessoas, sem importar a ordem: 8 × 7 × 6 conta as escolhas em ordem, e dividir por 3 × 2 × 1 tira as ordens repetidas do mesmo grupo. O sorteio dá a mesma chance a todos os grupos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Sem irmãos",
-     "conta": "C(6, 3) = 20",
-     "porque": "Só os outros 6.",
+     "faz": "Conte os grupos sem os irmãos",
+     "conta": "C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) = 20",
+     "porque": "Nenhum dos irmãos escolhido: os 3 saem dos outros 6 jogadores.",
      "tipo": "calcular"
     },
     {
-     "faz": "Pelo menos um",
-     "conta": "1 − 20/56 = 36/56 = 9/14 → alternativa E",
-     "porque": "Complementar.",
+     "faz": "Pelo menos um dos irmãos",
+     "conta": "1 − 20/56 = 36/56 = 9/14",
+     "porque": "\"Alice ou Ricardo\" é o contrário (complementar) de \"nenhum dos dois\"; as duas chances somam 1. Simplificando 36/56 por 4: 9/14, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -541,9 +541,9 @@
     "A": "3/4 = 3/8 + 3/8 soma as chances sem tirar o caso dos dois juntos.",
     "B": "3/8 é a chance de um irmão só (Alice, por exemplo).",
     "C": "5/8 = 1 − 3/8 é a chance de Alice NÃO ser escolhida, não a de Alice ou Ricardo.",
-    "D": "3/11 não confere: 1 − 20/56 = 9/14."
+    "D": "3/11 não confere: o 11 não sai de nenhuma contagem do sorteio (os grupos possíveis são 56). Teste: só a chance de Alice já é 3/8, maior que 3/11, e a de Alice ou Ricardo não pode ser menor que ela."
    },
-   "armadilha": "Somar as chances individuais (3/8 + 3/8) sem tirar a interseção.",
+   "armadilha": "Somar as chances individuais sem tirar o caso dos dois juntos: 3/8 + 3/8 = 3/4, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "P(Alice ou Ricardo).",
@@ -559,15 +559,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(8, 3) = 56",
+    "linha": "C(8, 3) = (8 × 7 × 6)/(3 × 2 × 1) = 56",
     "nota": "grupos"
    },
    {
-    "linha": "C(6, 3) = 20",
+    "linha": "C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) = 20",
     "nota": "sem irmãos"
    },
    {
-    "linha": "36/56 = 9/14",
+    "linha": "1 − 20/56 = 36/56 = 9/14",
     "nota": "probabilidade"
    }
   ],
@@ -581,7 +581,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf2609c74": {
   "n": "37",

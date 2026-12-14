@@ -289,7 +289,7 @@
    "antes": {
     "texto": "Cada paciente está em uma só faixa etária, então \"adulto ou idoso\" é somar os dois grupos, sem nada repetido. A chance é esse total dividido pelos 150 prontuários. O resultado não é redondo: as alternativas trazem o valor arredondado.",
     "formulas": [
-     "probabilidade = casos favoráveis ÷ casos possíveis",
+     "probabilidade = casos favoráveis/casos possíveis",
      "grupos sem interseção, \"ou\": some os casos"
     ],
     "simbolos": [
@@ -304,25 +304,19 @@
     {
      "faz": "Some adultos e idosos",
      "conta": "70 + 30 → 100",
-     "porque": "Ninguém é adulto e idoso ao mesmo tempo, então somar os dois grupos não conta ninguém duas vezes.",
+     "porque": "Servem os 70 adultos e os 30 idosos do enunciado. Ninguém é adulto e idoso ao mesmo tempo, então o \"ou\" é somar os dois grupos, sem contar ninguém duas vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo total",
      "conta": "100/150 → 2/3",
-     "porque": "Os 150 prontuários são igualmente prováveis; 100 e 150 se simplificam por 50.",
+     "porque": "Probabilidade é o número de casos que servem dividido pelo número de casos possíveis, quando todos têm a mesma chance: o sorteio é \"completamente aleatório\" entre os 150 prontuários. 100 e 150 se simplificam por 50.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe para porcentagem",
      "conta": "2/3 → 0,666... → 66,67% ≈ 67%",
-     "porque": "2 ÷ 3 é a dízima 0,666...; arredondando para o inteiro mais próximo, o 6 depois da vírgula sobe o 66 para 67.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "≈ 67% → alternativa D",
-     "porque": "É o valor arredondado da alternativa D.",
+     "porque": "2/3 é a dízima 0,666...; vezes 100 dá 66,67%. Arredondando para o inteiro mais próximo, o 6 depois da vírgula sobe o 66 para 67: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -333,11 +327,11 @@
     "B": "75% não confere: 75% de 150 = 112,5 pacientes, bem acima dos 100 adultos e idosos.",
     "C": "80% sai de somar jovens e adultos: (50 + 70)/150 = 120/150 = 80%; o pedido é adulto ou idoso, 70 + 30 = 100."
    },
-   "armadilha": "Leia quais grupos entram: adultos e idosos (70 + 30), não jovens e adultos.",
+   "armadilha": "Somar jovens e adultos em vez de adultos e idosos: (50 + 70)/150 = 80%, alternativa C. O pedido é 70 + 30 = 100.",
    "alerta": "O valor exato é 2/3 = 66,666...%; a alternativa D traz 67%, que é o arredondamento para o inteiro mais próximo.",
    "essencial": {
     "pede": "A chance de um prontuário sorteado ser de adulto ou de idoso.",
-    "chave": "(70 + 30) ÷ 150 = 2/3 ≈ 66,7%, arredondado para 67%.",
+    "chave": "(70 + 30)/150 = 2/3 ≈ 66,7%, arredondado para 67%.",
     "cuidado": "Arredonde 66,67% para 67%; truncar daria 66%."
    }
   },
@@ -349,15 +343,15 @@
   ],
   "quadro": [
    {
-    "linha": "70 + 30 = 100",
+    "linha": "70 + 30 → 100",
     "nota": "adultos ou idosos"
    },
    {
-    "linha": "100/150 = 2/3",
+    "linha": "100/150 → 2/3",
     "nota": "favoráveis sobre o total"
    },
    {
-    "linha": "2/3 = 0,666... ≈ 67%",
+    "linha": "2/3 → 0,666... → 66,67% ≈ 67%",
     "nota": "porcentagem arredondada"
    }
   ],
@@ -371,7 +365,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5387dc6a": {
   "n": "42",

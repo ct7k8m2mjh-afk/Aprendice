@@ -35709,5 +35709,155 @@
    "chave": "A região é M e F fora de S: dois e, mais um não.",
    "cuidado": "O buraco branco dentro da região pintada é o não estão no segundo semestre."
   }
+ },
+ "P228b516": {
+  "antes": {
+   "texto": "Cada seta traz a probabilidade de um carro seguir por ela. Quando um percurso tem várias setas em sequência, as coisas precisam acontecer todas, uma depois da outra: nesse caso as probabilidades se MULTIPLICAM. Quando existem caminhos diferentes que levam ao mesmo destino, o carro vai por um ou por outro, nunca pelos dois: nesse caso as probabilidades se SOMAM. Então o trabalho é listar todos os caminhos que chegam em F, multiplicar dentro de cada um e somar no fim.",
+   "formulas": [
+    "probabilidade de um caminho = produto das probabilidades das setas desse caminho",
+    "probabilidade total = soma das probabilidades dos caminhos diferentes"
+   ],
+   "simbolos": [
+    [
+     "A-C-F",
+     "o caminho que sai de A, passa por C e termina em F, sempre no sentido das setas"
+    ],
+    [
+     "0,2",
+     "vinte por cento, ou 2 em cada 10 carros"
+    ]
+   ]
+  },
+  "pista": "Antes de multiplicar qualquer coisa, olhe quem aponta para F: só chegam setas de C e de D. Agora pergunte de quantos jeitos dá para chegar em C e de quantos jeitos dá para chegar em D. Cada combinação é um caminho a ser listado.",
+  "passos": [
+   {
+    "faz": "Anote todas as setas da figura",
+    "conta": "A-C 0,2 | A-B 0,8 | B-C 0,1 | B-D 0,9 | C-E 0,4 | C-F 0,6 | D-F 0,3 | D-G 0,7",
+    "porque": "É a leitura direta do desenho: A-C é a seta que vai de A para C. Repare que as setas que saem de uma mesma cidade somam 1: de A, 0,2 + 0,8 = 1; de B, 0,1 + 0,9 = 1; de C, 0,4 + 0,6 = 1; de D, 0,3 + 0,7 = 1. Isso confirma que a leitura está certa, porque todo carro que chega numa cidade segue por alguma das setas.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Liste os caminhos que terminam em F",
+    "conta": "A-C-F | A-B-C-F | A-B-D-F",
+    "porque": "F só recebe setas de C e de D. Para chegar em C há dois jeitos: direto de A, ou passando por B. Para chegar em D há um jeito só: por B. Isso dá três caminhos no total, e nenhum deles pode ser esquecido.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Multiplique as setas do primeiro caminho",
+    "conta": "A-C-F: 0,2 × 0,6 = 0,12",
+    "porque": "O carro precisa primeiro pegar a seta de A para C (chance 0,2) e depois a de C para F (chance 0,6). Como as duas coisas têm de acontecer na sequência, multiplicam-se.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique as setas do segundo caminho",
+    "conta": "A-B-C-F: 0,8 × 0,1 × 0,6 = 0,048",
+    "porque": "Mesmo raciocínio com três setas: 0,8 para ir de A a B, 0,1 para desviar de B até C, e 0,6 para fechar de C em F. É o caminho mais fácil de esquecer, porque ele passa por B e mesmo assim volta para C.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique as setas do terceiro caminho",
+    "conta": "A-B-D-F: 0,8 × 0,9 × 0,3 = 0,216",
+    "porque": "0,8 de A até B, 0,9 de B até D e 0,3 de D até F. É o caminho mais provável dos três, porque as duas primeiras setas são as mais largas do desenho.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some os três caminhos",
+    "conta": "0,12 + 0,048 + 0,216 = 0,384",
+    "porque": "Os três percursos são alternativas que não acontecem juntas: um mesmo carro faz um deles só. Quando os casos se excluem assim, a probabilidade total é a soma: 0,384, alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 0,384, ou seja, 38,4 % dos carros",
+  "checagem": "Faça a mesma conta para os outros dois destinos e veja se o total fecha em 1, porque todo carro acaba em E, F ou G. Para E: 0,2 × 0,4 + 0,8 × 0,1 × 0,4 = 0,08 + 0,032 = 0,112. Para G: 0,8 × 0,9 × 0,7 = 0,504. Somando tudo: 0,112 + 0,384 + 0,504 = 1,000. Fecha exatamente, o que confirma que nenhum caminho até F ficou de fora.",
+  "erradas": {
+   "A": "Contou só o caminho mais curto, A-C-F: 0,2 × 0,6 = 0,120, e parou aí. Esqueceu que a maioria dos carros (0,8) vai primeiro para B, e que de B ainda dá para chegar em F por dois trajetos.",
+   "B": "Contou só o caminho A-B-D-F: 0,8 × 0,9 × 0,3 = 0,216. É o caminho mais provável dos três, e por isso é o que mais chama atenção no desenho, mas sozinho ele não responde a pergunta.",
+   "C": "Somou só os caminhos que passam por B (0,048 + 0,216 = 0,264) e deixou de fora o caminho direto A-C-F, que vale 0,2 × 0,6 = 0,12. Com os três: 0,384.",
+   "D": "Somou o caminho direto com o de D (0,12 + 0,216 = 0,336) e perdeu justamente o desvio A-B-C-F, que vale 0,048. É o esquecimento mais comum aqui, porque esse trajeto parece um retrocesso: o carro passa por B e depois vai para C."
+  },
+  "armadilha": "São três caminhos até F, e o que quase todo mundo perde é o A-B-C-F, que passa por B e depois ainda vai para C: sem ele, 0,12 + 0,216 = 0,336, alternativa D.",
+  "alerta": "",
+  "nota_dif": "Eu daria 5 em vez de 6: não há fórmula a lembrar nem conta pesada, só multiplicar ao longo de cada caminho e somar; o único risco real é deixar o trajeto A→B→C→F de fora.",
+  "essencial": {
+   "pede": "Probabilidade de um carro ir de A até F, somando os caminhos do grafo.",
+   "chave": "Há três caminhos até F; multiplicar as setas de cada um e somar: 0,12 + 0,048 + 0,216.",
+   "cuidado": "O caminho A-B-C-F parece um retrocesso e é o que mais se esquece."
+  }
+ },
+ "E7191586": {
+  "antes": {
+   "texto": "A tabela da figura está pela metade: cinco células aparecem pintadas de azul claro e os números delas foram apagados. Antes de pensar em probabilidade você precisa completar a tabela, e isso é possível porque cada linha e cada coluna tem que fechar no seu próprio total. Depois vem a regra do 'ou': somar quem é mulher com quem votou na opção 1 conta duas vezes as mulheres que votaram na opção 1. Por isso elas são descontadas — uma vez só, porque foram contadas duas vezes e não três.",
+   "formulas": [
+    "Em cada linha: opção 1 + opção 2 = total da linha",
+    "Em cada coluna: mulheres + homens = total da coluna",
+    "P(A ou B) = P(A) + P(B) − P(A e B)"
+   ],
+   "simbolos": [
+    [
+     "ou (união)",
+     "serve quem cumpre pelo menos uma das condições: ser mulher, ter votado na opção 1, ou as duas coisas ao mesmo tempo."
+    ],
+    [
+     "P(A e B) (interseção)",
+     "a parte comum às duas condições; aqui, as mulheres que votaram na opção 1."
+    ],
+    [
+     "P( )",
+     "a probabilidade do que está nos parênteses: casos favoráveis/total de estudantes."
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Leia o que a figura já entrega",
+    "conta": "mulheres na opção 1 = 4 | homens na opção 2 = 10 | total da opção 2 = 19 | total geral = 30",
+    "porque": "A tabela tem três linhas (Mulheres, Homens, Total) e três colunas de números (Opção 1, Opção 2, Total). As células pintadas são as apagadas: opção 2 das mulheres, total das mulheres, opção 1 dos homens, total dos homens e total da opção 1. Sobram visíveis apenas esses quatro números.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Complete a coluna da opção 2",
+    "conta": "19 − 10 = 9 mulheres na opção 2",
+    "porque": "Na coluna da opção 2 o total é 19 e os homens são 10. Como a classe só tem homens e mulheres, o que não é homem é mulher: 19 − 10 = 9.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Feche a linha das mulheres e a linha dos homens",
+    "conta": "mulheres = 4 + 9 = 13 | homens = 30 − 13 = 17 | homens na opção 1 = 17 − 10 = 7",
+    "porque": "Cada estudante escolheu uma das duas opções, então a linha das mulheres fecha somando as duas colunas. O total geral é 30, então os homens são o que sobra. E dentro da linha dos homens, quem não votou na opção 2 votou na opção 1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Feche a coluna da opção 1 e confira a tabela",
+    "conta": "opção 1 = 4 + 7 = 11 | conferindo: 11 + 19 = 30",
+    "porque": "A coluna da opção 1 soma mulheres e homens. A conferência serve de trava: se as duas opções não somassem 30, algum número anterior estaria errado.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte a união sem contar ninguém duas vezes",
+    "conta": "13 + 11 − 4 = 20 estudantes",
+    "porque": "São 13 mulheres e 11 votos na opção 1. Mas as 4 mulheres da opção 1 estão nos dois números, então foram contadas duas vezes. Tirando 4 uma vez, cada estudante da união passa a ser contado exatamente uma vez.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida pelo total da classe",
+    "conta": "P = 20/30 → 2/3",
+    "porque": "Todos os 30 estudantes têm a mesma chance de serem sorteados, então a probabilidade é a fatia que a união ocupa no total. Simplificando por 10: 20/30 = 2/3, alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 2/3",
+  "checagem": "Conte pelo avesso, olhando quem fica de fora. Quem NÃO é mulher e NÃO votou na opção 1 são exatamente os homens da opção 2, e a tabela dá esse número pronto: 10. Então a união tem 30 − 10 = 20 estudantes, e 20/30 = 2/3. Dois caminhos diferentes, mesmo resultado.",
+  "erradas": {
+   "A": "6/5 é maior que 1, e nenhuma probabilidade pode passar de 1. Sai de somar os dois grupos sem descontar a interseção (13 mulheres + 11 da opção 1 = 24) e dividir pelos 20 da união em vez dos 30 da classe: 24/20 = 6/5. Embaixo vai sempre o total de estudantes, 30.",
+   "C": "8/15 é o mesmo que 16/30. Sai de descontar as 4 mulheres da opção 1 duas vezes: 13 + 11 − 4 − 4 = 16. A interseção se desconta uma única vez, porque ela foi contada duas vezes na soma, e não três.",
+   "D": "1/2 = 15/30 não confere. A união tem 13 mulheres + 11 da opção 1 − 4 contadas duas vezes = 20 estudantes, e 20/30 = 2/3.",
+   "E": "2/5 é o mesmo que 12/30, menos que o número de mulheres sozinhas, que já são 13 em 30. Como a união contém todas as mulheres, a resposta não pode ser menor que 13/30."
+  },
+  "armadilha": "Descontar as 4 mulheres da opção 1 duas vezes: 13 + 11 − 8 = 16 e 16/30 = 8/15, alternativa C. A interseção se desconta uma vez só: 13 + 11 − 4 = 20.",
+  "essencial": {
+   "pede": "Probabilidade de sortear uma mulher ou quem votou na opção 1, completando a tabela.",
+   "chave": "Completar a tabela e descontar a interseção uma vez: 13 + 11 − 4 = 20, em 30.",
+   "cuidado": "O ou soma os grupos e desconta as 4 mulheres da opção 1 uma única vez."
+  }
  }
 }

@@ -146,44 +146,38 @@
    "passos": [
     {
      "faz": "Ache o contrário do evento",
-     "conta": "pelo menos uma vitória × nenhuma vitória",
-     "porque": "Os dois juntos cobrem todos os casos, então somam 1.",
+     "conta": "P(pelo menos uma) = 1 − P(nenhuma)",
+     "porque": "P( ) é a chance do que está nos parênteses. \"Pelo menos uma vitória\" e \"nenhuma vitória\" são contrários (complementares): juntos cobrem todos os casos, então somam 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a chance de não vencer uma partida",
      "conta": "1 − 0,4 = 0,6",
-     "porque": "Não vencer é perder ou empatar: tudo menos os 40%.",
+     "porque": "Não vencer é perder ou empatar: tudo menos os 40% do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique para as 3 partidas",
-     "conta": "P(nenhuma) = 0,6 · 0,6 · 0,6 = 0,216",
-     "porque": "As partidas são independentes, então as chances se multiplicam.",
+     "conta": "P(nenhuma) = 0,6 × 0,6 × 0,6 = 0,216",
+     "porque": "Nenhuma vitória é não vencer na 1ª, na 2ª e na 3ª; uma partida não muda a chance da outra (independentes), então as chances se multiplicam.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire de 1",
      "conta": "1 − 0,216 = 0,784 = 78,4%",
-     "porque": "O que sobra é a chance de pelo menos uma vitória.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "78,4%",
-     "porque": "É a alternativa D.",
+     "porque": "O que sobra é a chance de pelo menos uma vitória: 78,4%, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 78,4%.",
-   "checagem": "Somando os casos: 1 vitória 3 · 0,4 · 0,36 = 0,432; 2 vitórias 3 · 0,16 · 0,6 = 0,288; 3 vitórias 0,064. Total 0,784.",
+   "checagem": "Somando os casos: 1 vitória 3 × 0,4 × 0,36 = 0,432 | 2 vitórias 3 × 0,16 × 0,6 = 0,288 | 3 vitórias 0,064. Total 0,784.",
    "erradas": {
-    "A": "A não confere: 40,2% está próximo da chance de uma única partida, mas com 3 partidas a chance de vencer alguma tem de ser maior que 40%; o valor certo é 78,4%.",
-    "B": "B sai de calcular \"no máximo uma\" vitória: 0,216 + 0,432 = 0,648.",
-    "C": "C não confere: é menor que 40%, a chance de vencer só a primeira partida; com 3 tentativas a chance não pode diminuir.",
-    "E": "E não confere: os casos de 1, 2 e 3 vitórias somam 0,432 + 0,288 + 0,064 = 0,784, não 0,526."
+    "A": "40,2% não confere: fica perto dos 40% de uma partida só, mas com 3 partidas a chance de vencer alguma tem de ser maior que 40%. Teste: 1 − 0,6 × 0,6 × 0,6 = 0,784.",
+    "B": "64,8% sai de calcular \"no máximo uma\" vitória: nenhuma (0,216) + exatamente uma (3 × 0,4 × 0,36 = 0,432) = 0,648.",
+    "C": "30,5% não confere: é menor que os 40% de vencer uma única partida; com 3 tentativas a chance de vencer alguma não pode diminuir.",
+    "E": "52,6% não confere. O engano comum que chega mais perto é parar em exatamente uma vitória (43,2%). Teste: 1, 2 e 3 vitórias somam 0,432 + 0,288 + 0,064 = 0,784."
    },
-   "armadilha": "\"Pelo menos uma\" não é \"exatamente uma\" nem \"no máximo uma\": o caminho seguro é 1 − P(nenhuma).",
+   "armadilha": "Calcular \"no máximo uma\" vitória, nenhuma (0,216) + exatamente uma (0,432) = 0,648, leva a 64,8%, alternativa B. \"Pelo menos uma\" é 1 − P(nenhuma).",
    "alerta": "",
    "essencial": {
     "pede": "a chance de A vencer ao menos uma de 3 partidas",
@@ -199,16 +193,20 @@
   ],
   "quadro": [
    {
-    "linha": "P(não vencer) = 1 − 0,4 = 0,6",
-    "nota": "complementar de uma partida"
+    "linha": "P(pelo menos uma) = 1 − P(nenhuma)",
+    "nota": "complementar"
    },
    {
-    "linha": "P(nenhuma) = 0,6³ = 0,216",
+    "linha": "1 − 0,4 = 0,6",
+    "nota": "não vencer uma partida"
+   },
+   {
+    "linha": "P(nenhuma) = 0,6 × 0,6 × 0,6 = 0,216",
     "nota": "3 partidas independentes"
    },
    {
-    "linha": "P(pelo menos uma) = 1 − 0,216 = 0,784",
-    "nota": "complementar do total"
+    "linha": "1 − 0,216 = 0,784 = 78,4%",
+    "nota": "pelo menos uma"
    }
   ],
   "visual": {
@@ -226,7 +224,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0083"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4a4657e6": {
   "n": "38",
