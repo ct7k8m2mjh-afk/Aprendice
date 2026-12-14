@@ -21,8 +21,8 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 | M13.3 | 651 | 591 | 87 | 31 |
 | M13.4 | 938 | 898 | 132 | 18 |
 | M13.5 | 284 | 277 | 49 | 2 |
-| M13.6 | 481 | 460 | 79 | 4 |
-| M13.9 | 203 | 191 | 30 | 3 |
+| M13.6 | 513 | 478 | 79 | 4 |
+| M13.9 | 219 | 204 | 30 | 3 |
 
 ## Aluno leigo
 
@@ -39,8 +39,12 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 | M13.3 | 87 | 16 | 71 | 2ª tentativa: 52 de 71 passaram; 3ª: 6 de 11; leigo-limite: 5395cc99 7046d25d P3af453bc P45312a17 P6293f42f P6567018f P8238a39e P980876b8 Pa5731620 Pa5d0c2c5 Paa2c58f8 Pc9e4e512 Pcb403b49 Pea0103d5 Pf5fdb224 Pf6a336bb |
 | M13.5 | 49 | 20 | 29 | 2ª tentativa: 29 de 29 passaram; 3ª: 0 de 0; leigo-limite: nenhuma |
 | M13.4 | 132 | 51 | 81 | 2ª tentativa: 59 de 81 passaram; 3ª: 4 de 12; leigo-limite: 9a79ecbf P3b8cfc68 P62ea83ec P68469e74 P74feb1b9 P78a314dd P7ea72ef3 P8479bfaa P8ad2a15 P8ead823c Paed92e89 Pcc687d8b Pd8d7af4a Pea2e077e Pf4da4ff1 Pffe8727e |
+| M13.6 | 79 (3 texto-base-d12) | 34 | 45 | 2ª tentativa: 29 de 45 passaram; 3ª: 5 de 9; leigo-limite: 5d1362cf P01c814e8 P03ba6758 P07c0c8f1 P0dd76e8b P3eac4cbc P426bb809 Pc260e90f Pe77091fe Pe92b4a2 c7b5fef2 |
+| M13.9 | 30 | 3 | 27 | 2ª tentativa: 18 de 27 passaram; 3ª: 4 de 7; leigo-limite: P1128d9d9 P7b93c864 Pc99e3797 Pdb5c0ef7 |
 
 ## Dado da questão para a coordenação
+
+- **texto-base-d12 (M13.6)**: P502beac5 (as definições dos tipos estão no enunciado da prova, que o site mostra; leigo-limite para "antígeno" (vocabulário de Biologia)); E7191586 (a tabela está no print da prova; os quatro números listados estão certos); P358f0018 (os seis números estão no diagrama do print da prova). A resolução foi corrigida sem depender disso.
 
 - **texto-base-d12 (M13.2)**: P0a22fe81 (texto do site saiu do OCR incompleto/embaralhado; o aluno depende do print (enunciado não se muda)); Pd85895ec (texto do site saiu do OCR incompleto/embaralhado; o aluno depende do print (enunciado não se muda)); Pe626c783 (texto do site saiu do OCR incompleto/embaralhado; o aluno depende do print (enunciado não se muda)); Pe02178b3 (alternativas só no print (OCR quebrado)); 73d93f58 (grupos de 44 e 8 cartas só se veem na figura); Pf66a7188 (alternativas com fórmula só no print). A resolução foi corrigida sem depender disso.
 
@@ -69,4 +73,4 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 
 Mesmo fluxo da SR-1 (professor + aluno leigo em sonnet → corretor → professor novo → `junta-revisao.py` → aplica → `quadro-sobra.ts` → commit; 2º e 3º leigo nas que falharam). Gabarito checado = o professor resolveu sozinho e bateu com o oficial (todos confirmados até aqui).
 
-## CONTINUAR DE: M13.6 e M13.9 (2ª tentativa do leigo). O tema M14 passou para a SR-1 (14/12)
+## CONTINUAR DE: concluído: M12.1–M13.9 (faixa da SR-1B). Falta só o fechamento (tsc, vitest, converte.py)
