@@ -126,6 +126,15 @@ def esconde_letras(r, e):
             or re.search(r'(?<![A-Za-zÀ-ú0-9])' + L + r'(?![a-zà-ú0-9])', alts)}
     troca = lambda t: solta.sub(lambda m: m.group(0) if e_gene(t, m.start(), m.end()) or m.group(1) in elem
                                 else mapa.get(m.group(1), m.group(1)), t)
+    # SR-5 (14/12): "alternativa C" e listas de 3+ rótulos "B: … | C: … | D: …" são sempre alternativas, mesmo que
+    # C/B seja também símbolo de elemento na questão
+    def forte(t):
+        t = re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+(' + _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')*)',
+                   lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: mapa.get(k.group(0), k.group(0)), m.group(2)), t)
+        cab = re.compile(r'(^|\|\s*|;\s*|:\s+|\n)([A-E])(?=\s*:)')
+        if len(cab.findall(t)) + len(re.findall(r'\[◆\d\]\s*:', t)) >= 3:
+            t = cab.sub(lambda m: m.group(1) + mapa.get(m.group(2), m.group(2)), t)
+        return t
     for p in r.get('passos') or []:
         if isinstance(p, dict):
             if isinstance(p.get('faz'), str):
@@ -135,7 +144,7 @@ def esconde_letras(r, e):
                 p['conta'] = troca(c)
             for k in ('conta', 'porque'):
                 if isinstance(p.get(k), str):
-                    p[k] = troca_rotulos(p[k], troca, rotulo_no_texto(e))
+                    p[k] = troca_rotulos(forte(p[k]), troca, rotulo_no_texto(e))
     # o quadro também entrega a letra ("certa: A", linha só com a letra) (SR-5, 14/12)
     def no_quadro(v):
         if isinstance(v, str):
