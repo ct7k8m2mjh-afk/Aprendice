@@ -29956,5 +29956,142 @@
    "chave": "O ano é fixo: conte os sequenciais de 0001 a 9999 (9 999) e multiplique pelas 8 secretarias.",
    "cuidado": "A contagem começa em 0001, não em 0000: esse código a menos por secretaria separa 79 992 de 80 000."
   }
+ },
+ "4b2af4b8": {
+  "antes": {
+   "texto": "Esta questão se resolve contando a MESMA coisa de dois jeitos diferentes. A mesma coisa é o número de ligações aluno-startup: cada vez que um aluno atende uma startup, isso conta como uma ligação. Olhando pelo lado das startups você chega a um total; olhando pelo lado dos alunos você chega ao mesmo total, só organizado de outra forma. Igualando as duas contagens aparece a equação que resolve o problema. Nenhuma fórmula de combinação é necessária aqui.",
+   "formulas": [
+    "total de ligações = número de startups × alunos por startup",
+    "total de ligações = número de alunos × startups por aluno",
+    "igualando as duas contagens: 32 × 3 = 8 × k"
+   ],
+   "simbolos": [
+    [
+     "k",
+     "a letra que representa o que se procura: quantas startups cada aluno atende"
+    ],
+    [
+     "ligação aluno-startup",
+     "cada par formado por um aluno e uma startup que ele atende; é isso que está sendo contado duas vezes"
+    ],
+    [
+     "×",
+     "sinal de multiplicação"
+    ],
+    [
+     "÷",
+     "sinal de divisão"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte as ligações pelo lado das startups",
+    "conta": "32 × 3 = 96 ligações",
+    "porque": "Cada uma das 32 startups é auxiliada por exatamente 3 alunos, então cada startup gera 3 ligações aluno-startup. Multiplicando o número de startups pelas 3 ligações de cada uma sai o total.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte as mesmas ligações pelo lado dos alunos",
+    "conta": "8 × k = 96",
+    "porque": "Agora olhe de cada aluno para fora: são 8 alunos e o enunciado garante que todos auxiliam a mesma quantidade k de startups. Cada aluno gera k ligações, logo o total é 8 × k. É o mesmo conjunto de ligações contado por outro caminho, então o total continua 96.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole o k",
+    "conta": "k = 96/8 → k = 12",
+    "porque": "Para desfazer uma multiplicação por 8, divide-se por 8. E 8 × 12 = 96 confirma a divisão.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Interprete o resultado",
+    "conta": "",
+    "porque": "O k é o número de startups que cada aluno auxilia: 12. Cada aluno participa de 12 das 32 startups, e as 8 × 12 = 96 ligações se repartem em 32 grupos de 3 alunos. É a alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 12 startups por aluno.",
+  "checagem": "Por fração, que é um caminho diferente: cada startup usa 3 dos 8 alunos, ou seja, 3/8 do grupo. Se todos trabalham igual, cada aluno participa de 3/8 de todas as startups: 3/8 × 32 = 3 × 4 = 12. E o teste de consistência: 8 alunos × 12 startups = 96, enquanto 32 startups × 3 alunos = 96, o mesmo número pelos dois lados.",
+  "erradas": {
+   "C": "Divide 32 por 3 e trunca: 32/3 ≈ 10,67, marcando 10. Essa divisão repartiria as startups em trios, não diz quantas cada aluno atende, e nem dá número inteiro, sinal de que a conta é outra.",
+   "D": "Faz a mesma divisão 32/3 ≈ 10,67, agora arredondada para cima, 11. O caminho é contar as 96 ligações aluno-startup, e não repartir as 32 startups em trios.",
+   "A": "Repete um número do enunciado: 8, que é a quantidade de ALUNOS, não de startups por aluno. Dá para ver que não serve: 8 alunos × 8 startups daria 64 ligações, e são 96.",
+   "B": "9 não confere: 8 alunos × 9 startups dariam 72 ligações, e são 32 × 3 = 96. Cada aluno auxilia 96/8 = 12."
+  },
+  "armadilha": "Dividir as 32 startups pelos 3 alunos de cada uma: 32/3 ≈ 10,67 leva às alternativas C (10) ou D (11). O que se divide é o total de ligações (32 × 3 = 96) pelos 8 alunos.",
+  "essencial": {
+   "pede": "Quantas startups cada aluno auxilia, já que todos os alunos auxiliam o mesmo número.",
+   "chave": "Contar as ligações aluno-startup dos dois lados: 32 × 3 = 96 = 8 × k, logo k = 96/8 = 12.",
+   "cuidado": "Não divida 32 por 3: o que se divide é o total de ligações (96) pelos 8 alunos."
+  }
+ },
+ "4b73ca13": {
+  "antes": {
+   "texto": "São quatro nomes para quatro cães, um nome por cão, sem sobra e sem repetição. Sem nenhuma proibição, isso seria 4! = 4 × 3 × 2 × 1 = 24 distribuições. As duas proibições cortam parte dessas 24, e o jeito seguro de contar com proibições é separar em casos pelo elemento mais restrito — aqui, o vira-lata. No fim, somam-se os casos.",
+   "formulas": [
+    "4! = 4 × 3 × 2 × 1 = 24 (todas as maneiras de dar 4 nomes a 4 cães)",
+    "Contagem por casos: total = caso 1 + caso 2, quando os casos não se sobrepõem"
+   ],
+   "simbolos": [
+    [
+     "4!",
+     "fatorial de 4: 4 × 3 × 2 × 1 = 24"
+    ],
+    [
+     "2!",
+     "fatorial de 2: 2 × 1 = 2"
+    ],
+    [
+     "3!",
+     "fatorial de 3: 3 × 2 × 1 = 6; aparece na checagem, quando três cães dividem três nomes"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte sem olhar as proibições",
+    "conta": "4! = 4 × 3 × 2 × 1 = 24",
+    "porque": "São 4 nomes diferentes para 4 cães, um para cada. O primeiro cão tem 4 nomes à disposição; escolhido o dele, o segundo tem 3, o terceiro 2 e o último fica com o que sobrou.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva o que cada proibição permite",
+    "conta": "vira-lata: 2 nomes possíveis (Fumaça ou Soneca) | pastor alemão: 3 nomes possíveis (todos menos Soneca)",
+    "porque": "O vira-lata não pode ser Mingau nem Nuvem, então sobram 2 nomes para ele — é o cão com menos opções, e por isso é por ele que se separam os casos. O pastor alemão perde apenas Soneca.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Caso 1 — vira-lata chamado Fumaça",
+    "conta": "2 × 2! = 2 × 2 = 4",
+    "porque": "Sobram Mingau, Soneca e Nuvem. Soneca ainda está na mesa, então o pastor alemão só pode pegar Mingau ou Nuvem: 2 opções. Os dois nomes restantes vão para labrador e buldogue em 2! = 2 ordens.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Caso 2 — vira-lata chamado Soneca",
+    "conta": "3 × 2! = 3 × 2 = 6",
+    "porque": "Com Soneca já usado, a proibição do pastor alemão não aperta mais nada: ele escolhe entre Fumaça, Mingau e Nuvem, 3 opções. Os dois cães restantes ficam com os 2 últimos nomes em 2! = 2 ordens.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some os dois casos",
+    "conta": "4 + 6 = 10",
+    "porque": "Ou o vira-lata é Fumaça, ou é Soneca: nenhuma distribuição está nos dois casos ao mesmo tempo, então somar não conta nada duas vezes e cobre todas as possibilidades. São 10 formas: alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 10 formas diferentes de distribuir os nomes.",
+  "checagem": "Conte pelo avesso, a partir das 24: há 6 distribuições com o pastor alemão chamado Soneca (os outros 3 cães se arrumam em 3! = 6 ordens) e 12 com o vira-lata chamado Mingau ou Nuvem (2 × 3! = 12). Dessas, 4 têm os dois defeitos ao mesmo tempo e foram contadas duas vezes. Proibidas = 6 + 12 − 4 = 14, e 24 − 14 = 10.",
+  "erradas": {
+   "A": "É 24 − 12 = 12, de quem aplica só a proibição do vira-lata e esquece o pastor alemão. A mesma conta aparece como 2 × 3 × 2 × 1 = 12, multiplicando '2 nomes para o vira-lata' por '3 para o pastor' como se fossem independentes — mas o pastor tem 3 opções quando o vira-lata fica com Soneca e só 2 quando fica com Fumaça.",
+   "B": "É 24 − 12 + 4 = 16, de quem faz a conta do avesso pela metade: tira as 12 distribuições proibidas pelo vira-lata, devolve as 4 que estavam contadas duas vezes, mas esquece de tirar as 6 em que o pastor alemão é Soneca.",
+   "C": "É exatamente o número de distribuições PROIBIDAS: 6 + 12 − 4 = 14. Erro de quem faz a conta do avesso corretamente e esquece o último passo, 24 − 14 = 10.",
+   "D": "É 24 − 6 = 18, de quem aplica só a proibição do pastor alemão (6 distribuições têm o pastor chamado Soneca) e esquece que o vira-lata também está limitado a dois nomes."
+  },
+  "armadilha": "Multiplicar 2 nomes para o vira-lata por 3 para o pastor como se fossem independentes: 2 × 3 × 2 × 1 = 12, alternativa A. Se o vira-lata ficar com Soneca, a proibição do pastor deixa de valer; se ficar com Fumaça, o pastor tem só 2 nomes.",
+  "essencial": {
+   "pede": "De quantas formas distribuir os quatro nomes entre os cães, respeitando as duas proibições.",
+   "chave": "Separar casos pelo vira-lata, que tem só 2 nomes: Fumaça (4 formas) ou Soneca (6 formas).",
+   "cuidado": "As proibições se cruzam: com Soneca no vira-lata, a restrição do pastor some. Não dá para multiplicar 2 × 3."
+  }
  }
 }

@@ -1165,38 +1165,32 @@
    "pista": "Conte os trios (três últimos algarismos) que têm 2 e 5.",
    "passos": [
     {
-     "faz": "Trios com 2 e 5",
+     "faz": "Conte os trios com 2 e 5",
      "conta": "1000 − 9³ − 9³ + 8³ = 1000 − 729 − 729 + 512 = 54",
-     "porque": "Inclusão-exclusão.",
+     "porque": "De 0001 a 1999 o primeiro algarismo é 0 ou 1, então o 2 e o 5 ficam nos três últimos algarismos (o trio, de 000 a 999: 1000 trios). Tire os trios sem 2 (9 opções por casa: 9³ = 729) e os sem 5 (729). Os que não têm nem 2 nem 5 (8³ = 512) foram tirados duas vezes, então voltam uma vez.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste I",
-     "conta": "primeiro algarismo 0 ou 1: 2 × 54 = 108 → verdadeira",
-     "porque": "2000 fica fora (não tem 5).",
+     "faz": "Teste a I",
+     "conta": "2 × 54 = 108",
+     "porque": "Cada trio serve com o primeiro algarismo 0 ou 1; a 2000 fica fora (não tem 5). A I é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste II e III",
-     "conta": "II: com 1 e 5 → 54 (início 0) + 271 (início 1, só precisa de um 5) = 325 > 108 → falsa | III: trios com 2, 5 e 3: 3! = 6 → 2 × 6 = 12 ≠ 18 → falsa",
-     "porque": "Com início 1, o 1 já está presente.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Ligue ao gabarito",
-     "conta": "só I → alternativa B",
-     "porque": "II e III são falsas.",
+     "faz": "Teste a II e a III",
+     "conta": "II: 1000 − 729 = 271 | 54 + 271 = 325 | III: 3 × 2 × 1 = 6 | 2 × 6 = 12",
+     "porque": "II, com 1 e 5: começando por 0, o trio precisa de 1 e de 5, conta igual à do 2 e 5 (54); começando por 1, o 1 já está e o trio só precisa de um 5 (1000 trios menos os 9³ sem 5). 325 é mais que 108: II falsa. III: o trio é 2, 5 e 3 em alguma ordem (6 ordens), com início 0 ou 1: 12, não 18. III falsa. Só a I vale: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — Apenas a afirmação I é verdadeira",
    "checagem": "Conte direto os trios com 2 e 5: os dois em posições distintas e o terceiro algarismo livre: 3 × 2 × 8 (terceiro diferente de 2 e 5) = 48, mais os com repetição (225, 252, 522, 255, 525, 552) = 6; 48 + 6 = 54.",
    "erradas": {
-    "A": "Quem marca A aceita II e III. Em II, esquece que as cartelas que começam com 1 já têm o 1 e só precisam de um 5: são 325 com 1 e 5, mais que 108. Em III, o início só pode ser 0 ou 1: 2 × 6 = 12.",
-    "C": "Quem marca C acha que com 1 e 5 haveria menos cartelas. Esquece que as cartelas que começam com 1 já têm o 1 e só precisam de um 5: são 271, total 325, mais que 108. E I vale: 2 × 54 = 108.",
-    "D": "Quem marca D aceita III contando 3 inícios (0, 1 e 2): 3 × 6 = 18. Mas começar com 2 passaria de 2000. Só 0 ou 1 servem. Com 2, 5 e 3 em 6 ordens, são 2 × 6 = 12."
+    "A": "Aceita II e III. Na II, esquece que as cartelas que começam com 1 já têm o 1 e só precisam de um 5: são 325 com 1 e 5, mais que 108. Na III, o início só pode ser 0 ou 1: 2 × 6 = 12, não 18.",
+    "C": "Acha que com 1 e 5 haveria menos cartelas. Esquece que as cartelas que começam com 1 já têm o 1 e só precisam de um 5: 271 delas, que somadas às 54 que começam com 0 dão 325, mais que 108. E a I vale: 2 × 54 = 108.",
+    "D": "Aceita a III contando 3 inícios (0, 1 e 2): 3 × 6 = 18. Mas começar com 2 passaria de 2000; só 0 ou 1 servem. Com 2, 5 e 3 em 6 ordens, são 2 × 6 = 12."
    },
-   "armadilha": "Ler \"exibisse 2 e 5, e nenhuma a mais\" como \"só um 2 e só um 5\": os exemplos (1205, 0025) mostram que outros algarismos podem aparecer.",
+   "armadilha": "Na III, contar também as cartelas que começam com 2: 3 × 6 = 18 faz a III parecer verdadeira e leva à alternativa D (ou A). Mas toda cartela com 2 na frente passa de 2000; só os inícios 0 e 1 servem: 2 × 6 = 12.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações são verdadeiras.",
@@ -1212,20 +1206,20 @@
   ],
   "quadro": [
    {
-    "linha": "1000 − 729 − 729 + 512 = 54",
-    "nota": "trios"
+    "linha": "1000 − 9³ − 9³ + 8³ = 1000 − 729 − 729 + 512 = 54",
+    "nota": "trios com 2 e 5"
    },
    {
     "linha": "2 × 54 = 108",
-    "nota": "I"
+    "nota": "I verdadeira"
    },
    {
     "linha": "54 + 271 = 325",
-    "nota": "II"
+    "nota": "II falsa"
    },
    {
     "linha": "2 × 6 = 12",
-    "nota": "III"
+    "nota": "III falsa"
    }
   ],
   "visual": null,
@@ -1238,7 +1232,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9df44eec": {
   "n": "47",

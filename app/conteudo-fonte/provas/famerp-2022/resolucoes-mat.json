@@ -552,33 +552,39 @@
    "pista": "Marque, a partir do fim, quantos caminhos saem de cada cruzamento até o nó antes de Q.",
    "passos": [
     {
-     "faz": "Do cruzamento de baixo",
-     "conta": "rua 8 → 1 caminho",
-     "porque": "Só a rua 8 sai dele.",
+     "faz": "Siga as setas",
+     "conta": "",
+     "porque": "De P só sai a rua 1. Onde ela termina, há duas saídas: a rua 3, para o cruzamento de baixo, e a rua 2, para o cruzamento de onde saem as ruas 4, 5, 6 e 7 (o cruzamento da rua 2). Todo trajeto acaba no cruzamento de onde a rua 13 leva a Q. Os trajetos que passam por um cruzamento são a soma dos trajetos de cada rua que sai dele.",
      "tipo": "localizar"
     },
     {
-     "faz": "Do cruzamento central",
-     "conta": "6 | 7 → 8 | 5 → 12 | 5 → 9 → 11 | 4 → 10 → 11: total 5 caminhos",
-     "porque": "Cada saída seguindo as setas.",
+     "faz": "Do cruzamento de baixo",
+     "conta": "",
+     "porque": "Dele só sai a rua 8, que chega ao cruzamento da rua 13: 1 trajeto.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Do cruzamento da rua 2",
+     "conta": "1 + 1 + 1 + 1 + 1 = 5",
+     "porque": "Seguindo as setas, os trajetos até o cruzamento da rua 13 são: rua 6; ruas 7 e 8; ruas 5 e 12; ruas 5, 9 e 11; ruas 4, 10 e 11. A rua 7 só desce.",
      "tipo": "calcular"
     },
     {
      "faz": "De P",
-     "conta": "1 → 3 → 8: 1 | 1 → 2 → (5 caminhos): 5 → 6 → alternativa C",
-     "porque": "Depois, a rua 13 até Q.",
+     "conta": "1 + 5 = 6",
+     "porque": "Pela rua 3, o 1 trajeto do cruzamento de baixo; pela rua 2, os 5 do cruzamento da rua 2. Depois, a rua 13 até Q. São 6 trajetos: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 6",
    "checagem": "Pela rua que chega ao nó antes de Q: pela 6, 1 trajeto (1-2-6); pela 8, 2 (1-3 ou 1-2-7); pela 12, 1 (1-2-5); pela 11, 2 (via 9 ou via 4-10). Total 1 + 2 + 1 + 2 = 6.",
    "erradas": {
-    "A": "8 não confere: a listagem completa seguindo as setas tem 6 trajetos.",
-    "B": "Quem marca B ignora a seta da rua 7 e anda por ela nos dois sentidos. Assim conta 5 trajetos saindo pela rua 3 e 5 pela rua 2, total 10. Respeitando a seta, a rua 7 só desce e sobram 6.",
-    "D": "9 não confere: a listagem completa tem 6 trajetos.",
-    "E": "7 não confere: a listagem completa tem 6 trajetos."
+    "A": "8 não confere: a listagem seguindo as setas tem 6 trajetos. O engano comum mais perto é andar contra a seta da rua 7, que dá 10.",
+    "B": "Ignora a seta da rua 7 e anda por ela nos dois sentidos. Assim conta 5 trajetos saindo pela rua 3 (a rua 8, mais 4 subindo a 7) e 5 pela rua 2, total 10. Respeitando a seta, a rua 7 só desce e sobram 6.",
+    "D": "9 não confere: a listagem seguindo as setas tem 6 trajetos. O engano comum mais perto é andar contra a seta da rua 7, que dá 10.",
+    "E": "7 não confere: a listagem seguindo as setas tem 6 trajetos (1 pelo cruzamento de baixo e 5 pelo cruzamento da rua 2). Um trajeto a mais só aparece andando contra alguma seta."
    },
-   "armadilha": "Andar contra a seta em alguma rua de mão única.",
+   "armadilha": "Andar pela rua 7 contra a seta, subindo do cruzamento de baixo: aparecem 4 trajetos que não existem e o total chega a 10, alternativa B. A seta da rua 7 só desce.",
    "alerta": "",
    "essencial": {
     "pede": "O número de trajetos de P a Q.",
@@ -594,16 +600,12 @@
   ],
   "quadro": [
    {
-    "linha": "baixo: 1",
-    "nota": "rua 8"
-   },
-   {
-    "linha": "central: 6, 7-8, 5-12, 5-9-11, 4-10-11 = 5",
-    "nota": "saídas"
+    "linha": "1 + 1 + 1 + 1 + 1 = 5",
+    "nota": "saídas do cruzamento da rua 2"
    },
    {
     "linha": "1 + 5 = 6",
-    "nota": "total"
+    "nota": "pela rua 3 ou pela rua 2"
    }
   ],
   "visual": null,
@@ -616,7 +618,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa691e46c": {
   "n": "75",
