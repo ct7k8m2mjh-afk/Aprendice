@@ -657,8 +657,8 @@
    "antes": {
     "texto": "Leia os vértices na malha: A(0, 0), B(1, 4), C(4, 6), D(6, 3) e E(6, 0). Como o lado AE está no eixo x, o pentágono é a região entre o contorno de cima (A–B–C–D) e o eixo. Fatie em pedaços verticais: um triângulo e dois trapézios.",
     "formulas": [
-     "trapézio: (base maior + base menor) · altura/2",
-     "triângulo: base · altura/2"
+     "trapézio: (base maior + base menor) × altura/2",
+     "triângulo: base × altura/2"
     ],
     "simbolos": [
      [
@@ -681,38 +681,32 @@
     },
     {
      "faz": "Calcule o triângulo sob AB",
-     "conta": "1 · 4/2 → 2",
-     "porque": "De x = 0 a x = 1, a figura é um triângulo de base 1 e altura 4.",
+     "conta": "1 × 4/2 = 2",
+     "porque": "De x = 0 a x = 1, entre o lado AB e o eixo x, a figura é um triângulo de base 1 e altura 4 (o y de B). Área do triângulo = base × altura/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule os trapézios sob BC e CD",
-     "conta": "(4 + 6)/2 · 3 → 15 | (6 + 3)/2 · 2 → 9",
-     "porque": "De x = 1 a 4, lados verticais 4 e 6; de x = 4 a 6, lados 6 e 3.",
+     "conta": "(4 + 6)/2 × 3 = 15 | (6 + 3)/2 × 2 = 9",
+     "porque": "De x = 1 a 4, entre BC e o eixo x, há um trapézio (quadrilátero com dois lados paralelos, aqui os verticais) de lados verticais 4 e 6 e largura 3; de x = 4 a 6, lados 6 e 3 e largura 2. Área do trapézio = (soma dos lados paralelos)/2 × distância entre eles.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os pedaços",
-     "conta": "2 + 15 + 9 → 26",
-     "porque": "Os três pedaços cobrem o pentágono sem sobrepor; o lado DE é a vertical x = 6.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "26 u.a. → alternativa B",
-     "porque": "É a área do pentágono.",
+     "conta": "2 + 15 + 9 = 26",
+     "porque": "Os três pedaços cobrem o pentágono sem sobrepor; o lado DE é a vertical x = 6. São 26 u.a. (unidades de área), alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 26",
-   "checagem": "Pelo quadrado 6 × 6 = 36: fora do pentágono ficam o triângulo C–(6, 6)–D, 2 · 3/2 = 3, e o quadrilátero A–B–C–(0, 6), de área 7 pelo determinante. 36 − 3 − 7 = 26.",
+   "checagem": "Pelo quadrado 6 × 6 = 36: fora do pentágono ficam o triângulo C–(6, 6)–D, 2 × 3/2 = 3, e o quadrilátero A–B–C–(0, 6), de área 7 pelo determinante. 36 − 3 − 7 = 26.",
    "erradas": {
-    "A": "27 não confere: as fatias verticais dão 2 + 15 + 9 = 26, uma unidade a menos.",
-    "C": "24 não confere: 2 + 15 + 9 = 26; para dar 24 faltariam 2 u.a., o triângulo inteiro sob AB.",
+    "A": "Sai de ler D como (6, 4): o trapézio sob CD vira (6 + 4)/2 × 2 = 10 e a soma, 2 + 15 + 10 = 27. D está em y = 3.",
+    "C": "Sai de esquecer o triângulo sob AB, de x = 0 a x = 1: 15 + 9 = 24. Esse triângulo tem base 1 e altura 4, área 2, e a soma certa é 26.",
     "D": "21 não confere: 36 − 3 − 7 = 26 pelo quadrado envolvente, não 21.",
     "E": "18 não confere: as fatias verticais somam 2 + 15 + 9 = 26; só o trapézio sob BC já mede 15 e, com o de CD, passa de 18."
    },
-   "armadilha": "Ler as coordenadas certas na malha: C é (4, 6) e D é (6, 3), e o lado DE é vertical.",
+   "armadilha": "Ler D como (6, 4): o ponto fica abaixo da linha 4, em y = 3. Com D(6, 4) o trapézio sob CD vira (6 + 4)/2 × 2 = 10 e a soma dá 27, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A área do pentágono ABCDE.",
@@ -728,16 +722,12 @@
   ],
   "quadro": [
    {
-    "linha": "1 · 4/2 = 2",
+    "linha": "1 × 4/2 = 2",
     "nota": "triângulo sob AB"
    },
    {
-    "linha": "(4 + 6)/2 · 3 = 15",
-    "nota": "trapézio sob BC"
-   },
-   {
-    "linha": "(6 + 3)/2 · 2 = 9",
-    "nota": "trapézio sob CD"
+    "linha": "(4 + 6)/2 × 3 = 15 | (6 + 3)/2 × 2 = 9",
+    "nota": "trapézios sob BC e CD"
    },
    {
     "linha": "2 + 15 + 9 = 26",
@@ -754,7 +744,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb0745b55": {
   "n": "80",
