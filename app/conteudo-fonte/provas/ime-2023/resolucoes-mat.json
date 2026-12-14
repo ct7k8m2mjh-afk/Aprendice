@@ -697,8 +697,8 @@
    "antes": {
     "texto": "CD é perpendicular a DA e a DB, logo é perpendicular ao plano ABD: é a altura do tetraedro sobre a face ABD. Com isso o volume sai fácil. A distância de D ao plano ABC é a altura sobre a outra face, ABC: iguale os dois cálculos do mesmo volume.",
     "formulas": [
-     "V = (1/3) · área da base · altura",
-     "área do triângulo = (1/2) · a · b · sen θ",
+     "V = (área da base × altura)/3",
+     "área do triângulo = (a × b × sen θ)/2",
      "d = 3V/área(ABC)"
     ],
     "simbolos": [
@@ -720,32 +720,26 @@
    "passos": [
     {
      "faz": "Calcule a área da face ABD",
-     "conta": "(1/2) · 4 · 4 · sen 60° → 8 · √3/2 → 4√3",
-     "porque": "Dois lados de 4 cm com ângulo de π/3 = 60° entre eles. Como AD = BD e o ângulo é 60°, ABD é equilátero e AB = 4.",
+     "conta": "área(ABD) = (4 × 4 × sen 60°)/2 = (16 × √3)/4 = 4√3",
+     "porque": "A área de um triângulo com dois lados e o ângulo entre eles é (lado × lado × seno do ângulo)/2. Aqui AD = BD = 4 e o ângulo em D é π/3 = 60°, de seno (√3)/2. Como AD = BD e o ângulo é 60°, o triângulo ABD é equilátero e AB = 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume com altura CD",
-     "conta": "V = (1/3) · 4√3 · 3 → V = 4√3",
-     "porque": "CD é perpendicular a DA e DB, então é perpendicular ao plano ABD e serve de altura.",
+     "conta": "V = (4√3 × 3)/3 = 4√3",
+     "porque": "Os ângulos CDA e CDB são retos (π/2), então CD é perpendicular a DA e a DB, duas retas concorrentes do plano ABD; logo CD é perpendicular a esse plano e é a altura sobre a face ABD. Volume = (área da base × altura)/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área da face ABC",
-     "conta": "CA = CB = √(3² + 4²) = 5 | AB = 4 → altura = √(5² − 2²) = √21 → área = (1/2) · 4 · √21 = 2√21",
-     "porque": "CDA e CDB são retângulos em D, então CA = CB = 5; o triângulo isósceles 5, 5, 4 tem altura √21 sobre a base AB.",
+     "conta": "CA = √(3² + 4²) = 5 | altura = √(5² − 2²) = √21 | área(ABC) = (4 × √21)/2 = 2√21",
+     "porque": "CDA e CDB são retângulos em D, com catetos 3 e 4, então CA = CB = 5 (Pitágoras). No triângulo isósceles ABC (lados 5, 5 e 4), a altura relativa a AB cai no meio de AB, a 2 de cada ponta: Pitágoras dá √21.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale o volume com base ABC",
-     "conta": "(1/3) · 2√21 · d = 4√3 → d = 12√3/(2√21) → d = 6/√7 = 6√7/7",
-     "porque": "O mesmo volume com a face ABC como base tem altura d; o 2√21/3 passa dividindo, e √3/√21 = 1/√7.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "d = (6/7)√7 cm → alternativa A",
-     "porque": "É a distância pedida, cerca de 2,27 cm.",
+     "conta": "(2√21 × d)/3 = 4√3 → 2√21 × d = 12√3 → d = (12√3)/(2√21) → d = (6√3)/(√3 × √7) → d = 6/√7 → d = (6√7)/7",
+     "porque": "O mesmo tetraedro, com a face ABC como base, tem altura d, a distância de D ao plano ABC. Como 21 = 3 × 7, √21 = √3 × √7 e o √3 cancela. Para tirar a raiz de baixo, multiplique em cima e embaixo por √7: d = (6√7)/7 ≈ 2,27 cm.",
      "tipo": "concluir"
     }
    ],
@@ -753,15 +747,15 @@
    "checagem": "Com coordenadas D = (0, 0, 0), A = (4, 0, 0), B = (2, 2√3, 0), C = (0, 0, 3), o plano ABC fica a 6√7/7 ≈ 2,268 cm da origem. Também faz sentido: d é menor que CD = 3 e que a distância de D a AB, 2√3 ≈ 3,46.",
    "erradas": {
     "B": "3 é a medida de CD, a distância de D ao ponto C, não ao plano ABC. A distância a um plano é menor que a distância a qualquer ponto dele: 2,27 < 3.",
-    "C": "2√3 sai da altura do triângulo equilátero ABD: 4 · √3/2 = 2√3, que é a distância de D à reta AB, não ao plano ABC.",
+    "C": "2√3 sai da altura do triângulo equilátero ABD: (4 × √3)/2 = 2√3, que é a distância de D à reta AB, não ao plano ABC.",
     "D": "4 é a medida de AD (ou BD), distância de D ao ponto A, não ao plano ABC.",
     "E": "5 é a medida de CA (e CB), uma aresta da face ABC, e não toca D. A distância de D ao plano tem de ser menor que DC = 3."
    },
-   "armadilha": "Confundir a distância ao plano com uma aresta que sai de D: a perpendicular ao plano é sempre menor que essas arestas.",
+   "armadilha": "Tomar CD = 3, a aresta perpendicular que sai de D, como a distância de D ao plano ABC e marcar a alternativa B: CD é perpendicular ao plano ABD, não ao plano ABC; a distância a ABC é menor, (6√7)/7 ≈ 2,27.",
    "alerta": "",
    "essencial": {
     "pede": "A distância do vértice D ao plano da face ABC.",
-    "chave": "V = (1/3) · 4√3 · 3 = 4√3; com área(ABC) = 2√21, d = 3V/área = 6√7/7.",
+    "chave": "V = (4√3 × 3)/3 = 4√3 | área(ABC) = 2√21 | d = 3V/área(ABC) = (6√7)/7",
     "cuidado": "CD é perpendicular ao plano ABD; a face ABC é isósceles 5, 5, 4."
    }
   },
@@ -773,24 +767,20 @@
   ],
   "quadro": [
    {
-    "linha": "área(ABD) = (1/2) · 4 · 4 · √3/2 = 4√3",
+    "linha": "área(ABD) = (4 × 4 × sen 60°)/2 = (16 × √3)/4 = 4√3",
     "nota": "ângulo de 60° em D"
    },
    {
-    "linha": "V = (1/3) · 4√3 · 3 = 4√3",
+    "linha": "V = (4√3 × 3)/3 = 4√3",
     "nota": "CD é a altura"
    },
    {
-    "linha": "CA = CB = √(9 + 16) = 5",
+    "linha": "CA = √(3² + 4²) = 5",
     "nota": "Pitágoras nos ângulos retos em D"
    },
    {
-    "linha": "área(ABC) = (1/2) · 4 · √21 = 2√21",
-    "nota": "altura do isósceles √(25 − 4)"
-   },
-   {
-    "linha": "d = 3 · 4√3/(2√21) = 6/√7 = 6√7/7",
-    "nota": "mesmo volume, base ABC"
+    "linha": "área(ABC) = (4 × √21)/2 = 2√21",
+    "nota": "altura do isósceles √21"
    }
   ],
   "visual": null,
@@ -803,7 +793,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P433fc42f": {
   "n": "10",

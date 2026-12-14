@@ -89,7 +89,7 @@
     "texto": "Pintar a lateral externa do vaso é cobrir a área lateral do cilindro: um retângulo de largura igual ao comprimento da base e altura do vaso. Com a área, conte quantas receitas de 450 cm² são necessárias. Depois calcule o custo de uma receita, com o azeite e o urucum, e multiplique.",
     "formulas": [
      "área lateral do cilindro = 2πr × h",
-     "receitas = área ÷ 450 cm²",
+     "receitas = área/450 cm²",
      "custo de um ingrediente = quantidade usada × preço por unidade"
     ],
     "simbolos": [
@@ -111,8 +111,8 @@
    "passos": [
     {
      "faz": "Calcule a área lateral",
-     "conta": "2 × 3 × 10 × 30 = 1 800 cm²",
-     "porque": "A lateral aberta é um retângulo: comprimento da base (2πr = 60 cm) por altura (30 cm). Base e boca não são pintadas.",
+     "conta": "A = 2π × r × h → A = 2 × 3 × 10 × 30 → A = 1800 cm²",
+     "porque": "Só a lateral é pintada. Aberta, ela é um retângulo: comprimento da base (2πr) por altura. O texto dá raio 10 cm e altura 30 cm, e a questão manda usar π = 3.",
      "tipo": "calcular"
     },
     {
@@ -123,20 +123,14 @@
     },
     {
      "faz": "Calcule o custo de uma receita",
-     "conta": "30 × 60/1000 = 1,80 | 12 × 2/100 = 0,24 → 1,80 + 0,24 = 2,04",
+     "conta": "30 × 60/1000 = 1,80 | 12 × 2/100 = 0,24 | 1,80 + 0,24 = 2,04",
      "porque": "O azeite custa R$ 60,00 por 1 000 mL e a receita usa 30 mL; o urucum custa R$ 2,00 por 100 g e a receita usa 12 g.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pelas receitas",
      "conta": "4 × 2,04 = 8,16",
-     "porque": "Quatro receitas, cada uma a R$ 2,04.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "R$ 8,16 → alternativa A",
-     "porque": "É o custo total de matéria-prima para pintar a lateral.",
+     "porque": "Quatro receitas, cada uma a R$ 2,04: R$ 8,16 de matéria-prima.",
      "tipo": "concluir"
     }
    ],
@@ -144,11 +138,11 @@
    "checagem": "Some os ingredientes todos de uma vez: 4 receitas usam 120 mL de azeite (120 × 0,06 = R$ 7,20) e 48 g de urucum (48 × 0,02 = R$ 0,96). Total: 7,20 + 0,96 = R$ 8,16.",
    "erradas": {
     "B": "R$ 7,20 sai de contar só o azeite: 4 × 1,80 = 7,20. Faltou o urucum, R$ 0,96.",
-    "C": "R$ 4,50 não confere: dividido pelo custo de uma receita, 4,50 ÷ 2,04 ≈ 2,2, que não é o número de receitas para cobrir 1 800 cm².",
+    "C": "R$ 4,50 não confere: dividido pelo custo de uma receita, 4,50/2,04 ≈ 2,2, que não é o número de receitas para cobrir 1 800 cm² (são 4).",
     "D": "R$ 1,68 não confere: é menos que uma única receita (R$ 2,04), que pinta só 450 cm² dos 1 800 cm².",
     "E": "R$ 0,96 sai de contar só o urucum: 4 × 0,24 = 0,96. Faltou o azeite, R$ 7,20."
    },
-   "armadilha": "Esquecer um dos dois ingredientes da receita: o custo é azeite mais urucum.",
+   "armadilha": "Contar só o azeite, 4 × 1,80 = R$ 7,20 (alternativa B): a receita leva também 12 g de urucum, R$ 0,24 por receita, e o total é 4 × 2,04 = R$ 8,16.",
    "alerta": "",
    "essencial": {
     "pede": "O custo da tinta para pintar a área lateral de um cilindro de raio 10 cm e altura 30 cm.",
@@ -164,8 +158,8 @@
   ],
   "quadro": [
    {
-    "linha": "2 × 3 × 10 × 30 = 1 800",
-    "nota": "área lateral em cm²"
+    "linha": "A = 2π × r × h → A = 2 × 3 × 10 × 30 → A = 1800 cm²",
+    "nota": "área lateral"
    },
    {
     "linha": "1800/450 = 4",
@@ -190,7 +184,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6163d54d": {
   "n": "14",
@@ -205,8 +202,8 @@
    "antes": {
     "texto": "Miniatura proporcional quer dizer que raio e altura encolhem pelo mesmo fator. O raio passou de 10 cm para 2 cm, fator 1/5; então a altura vai de 30 cm para 6 cm. Depois é só a fórmula do cilindro.",
     "formulas": [
-     "fator = raio da miniatura ÷ raio do vaso",
-     "V = π · r² · h"
+     "fator = raio da miniatura/raio do vaso",
+     "V = π × r² × h"
     ],
     "simbolos": [
      [
@@ -228,66 +225,62 @@
     {
      "faz": "Ache o fator de redução",
      "conta": "k = 2/10 → k = 1/5",
-     "porque": "Comparar o raio da miniatura com o do vaso diz quanto tudo encolheu.",
+     "porque": "Proporcional quer dizer que todas as medidas são multiplicadas pelo mesmo fator. O raio passou de 10 cm (vaso) para 2 cm (miniatura).",
      "tipo": "calcular"
     },
     {
      "faz": "Reduza a altura no mesmo fator",
-     "conta": "h = 30 · 1/5 → h = 6 cm",
-     "porque": "Proporcional: altura e raio diminuem na mesma razão.",
+     "conta": "h = 30 × 1/5 → h = 6 cm",
+     "porque": "A altura do vaso, 30 cm, é multiplicada pelo mesmo fator do raio.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume da miniatura",
-     "conta": "V = π · 2² · 6 → V = π · 4 · 6 = 24π cm³",
-     "porque": "Área da base vezes altura.",
+     "conta": "V = π × r² × h → V = π × 2² × 6 → V = π × 4 × 6 → V = 24π cm³",
+     "porque": "Volume do cilindro: área da base (π × r²) vezes a altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "24π cm³ → alternativa B",
-     "porque": "É o volume da miniatura pedido.",
+     "conta": "",
+     "porque": "24π cm³ é o volume da miniatura: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 24π cm³",
-   "checagem": "Pelo fator ao cubo: o vaso tem π · 10² · 30 = 3000π cm³, e (1/5)³ = 1/125; 3000π/125 = 24π. Fecha.",
+   "checagem": "Pelo fator ao cubo: o vaso tem π × 10² × 30 = 3000π cm³, e (1/5)³ = 1/125, então 3000π/125 = 24π. Fecha.",
    "erradas": {
-    "A": "30π não confere: π · 2² · h = 30π exigiria altura de 7,5 cm, mas a altura proporcional é 30 ÷ 5 = 6 cm.",
-    "C": "18π não confere: exigiria altura de 18 ÷ 4 = 4,5 cm, e a altura proporcional é 6 cm.",
-    "D": "12π sai de esquecer o quadrado do raio: π · 2 · 6 = 12π. A fórmula é π · r² · h = π · 4 · 6.",
-    "E": "6π não confere: exigiria altura de 6 ÷ 4 = 1,5 cm, e a altura proporcional é 6 cm."
+    "A": "30π não confere: π × 2² × h = 30π exigiria altura de 30/4 = 7,5 cm, mas a altura proporcional é 30/5 = 6 cm.",
+    "C": "18π não confere: π × 2² × h = 18π exigiria altura de 18/4 = 4,5 cm, e a altura proporcional é 6 cm.",
+    "D": "12π sai de esquecer o quadrado do raio: π × 2 × 6 = 12π. A fórmula é π × r² × h = π × 4 × 6.",
+    "E": "6π não confere: π × 2² × h = 6π exigiria altura de 6/4 = 1,5 cm, e a altura proporcional é 6 cm."
    },
-   "armadilha": "Manter a altura de 30 cm ou esquecer de elevar o raio ao quadrado: na miniatura proporcional, a altura também cai para 1/5.",
+   "armadilha": "Esquecer de elevar o raio ao quadrado: π × 2 × 6 = 12π, a alternativa D. A fórmula é π × r² × h = π × 4 × 6 = 24π.",
    "alerta": "",
    "essencial": {
     "pede": "O volume da miniatura proporcional com raio 2 cm.",
-    "chave": "Fator 1/5: altura 6 cm, V = π · 4 · 6 = 24π cm³.",
+    "chave": "Fator 1/5: altura 6 cm, V = π × 4 × 6 = 24π cm³.",
     "cuidado": "Reduza a altura pelo mesmo fator e eleve o raio ao quadrado."
    }
   },
   "caminhos": [
    {
     "nome": "fator ao cubo",
-    "ideia": "Volumes de sólidos semelhantes variam com o cubo do fator: 3000π · (1/5)³ = 3000π/125 = 24π."
+    "ideia": "Volumes de sólidos semelhantes variam com o cubo do fator: 3000π × (1/5)³ = 3000π/125 = 24π."
    }
   ],
   "quadro": [
    {
-    "linha": "k = 2/10 = 1/5",
+    "linha": "k = 2/10 → k = 1/5",
     "nota": "fator do raio"
    },
    {
-    "linha": "h = 30 · 1/5 = 6",
+    "linha": "h = 30 × 1/5 → h = 6 cm",
     "nota": "altura no mesmo fator"
    },
    {
-    "linha": "V = π · 2² · 6",
-    "nota": "fórmula do cilindro"
-   },
-   {
-    "linha": "V = π · 4 · 6 = 24π cm³",
-    "nota": "2² = 4"
+    "linha": "V = π × r² × h → V = π × 2² × 6 → V = π × 4 × 6 → V = 24π cm³",
+    "nota": "volume do cilindro, 2² = 4"
    }
   ],
   "visual": null,
@@ -300,7 +293,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb07c4be7": {
   "n": "26",

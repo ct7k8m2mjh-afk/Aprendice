@@ -567,27 +567,21 @@
    "pista": "Desenvolva (α + 1)³ antes de subtrair.",
    "passos": [
     {
-     "faz": "Monte a diferença",
-     "conta": "(α + 1)³ − α³ = 3α² + 3α + 1 = 271",
-     "porque": "O α³ se cancela.",
+     "faz": "Monte a diferença dos volumes",
+     "conta": "(α + 1)³ − α³ = 271 → α³ + 3α² + 3α + 1 − α³ = 271 → 3α² + 3α + 1 = 271",
+     "porque": "α é a aresta do cubo inicial, em metros. O volume do cubo é a aresta ao cubo, e o cubo novo tem aresta α + 1. Pelo cubo da soma, (α + 1)³ = α³ + 3α² + 3α + 1, e o α³ se cancela com o do cubo inicial.",
      "tipo": "calcular"
     },
     {
-     "faz": "Simplifique",
-     "conta": "3α² + 3α − 270 = 0 → α² + α − 90 = 0",
-     "porque": "Divida tudo por 3.",
+     "faz": "Simplifique a equação",
+     "conta": "3α² + 3α + 1 − 271 = 0 → 3α² + 3α − 270 = 0 → α² + α − 90 = 0",
+     "porque": "O 271 passa para o lado esquerdo subtraindo (1 − 271 = −270); depois divida tudo por 3, o que deixa os números menores.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva",
-     "conta": "(α + 10)(α − 9) = 0 → α = 9 ou α = −10",
-     "porque": "Dois números com produto −90 e soma 1: 10 e −9.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Descarte a negativa",
-     "conta": "α = 9 → alternativa C",
-     "porque": "Aresta não pode ser negativa.",
+     "faz": "Resolva e descarte a raiz negativa",
+     "conta": "(α + 10)(α − 9) = 0 → α = 9",
+     "porque": "Dois números com soma 1 e produto −90 são 10 e −9, então α² + α − 90 = (α + 10)(α − 9). Um produto é zero só quando um dos fatores é zero: α = −10 ou α = 9. Aresta não pode ser negativa: α = 9, a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -614,15 +608,15 @@
   ],
   "quadro": [
    {
-    "linha": "3α² + 3α + 1 = 271",
-    "nota": "diferença"
+    "linha": "(α + 1)³ − α³ = 271 → α³ + 3α² + 3α + 1 − α³ = 271 → 3α² + 3α + 1 = 271",
+    "nota": "cubo da soma"
    },
    {
-    "linha": "α² + α − 90 = 0",
+    "linha": "3α² + 3α + 1 − 271 = 0 → 3α² + 3α − 270 = 0 → α² + α − 90 = 0",
     "nota": "divide por 3"
    },
    {
-    "linha": "α = 9",
+    "linha": "(α + 10)(α − 9) = 0 → α = 9",
     "nota": "raiz positiva"
    }
   ],
@@ -636,7 +630,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6c47f927": {
   "n": "22",
@@ -667,27 +664,33 @@
    "pista": "Escreva uma equação de Pitágoras para cada diagonal.",
    "passos": [
     {
-     "faz": "Monte o sistema",
+     "faz": "Monte uma equação por diagonal",
      "conta": "a² + b² = 400 | a² + h² = 169 | b² + h² = 281",
-     "porque": "20² = 400, 13² = 169 e (√281)² = 281.",
+     "porque": "Chame de a e b os lados da base e de h a profundidade. Cada diagonal de face é a hipotenusa de um triângulo retângulo cujos catetos são os dois lados da face (teorema de Pitágoras: hipotenusa² = soma dos quadrados dos catetos). Por isso 20² = 400, 13² = 169 e (√281)² = 281.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva nos quadrados",
-     "conta": "b² − a² = 281 − 169 = 112 e a² + b² = 400 → b² = 256, a² = 144 → h² = 169 − 144 = 25",
-     "porque": "Subtraindo as laterais, h² some.",
+     "faz": "Subtraia as duas laterais",
+     "conta": "b² − a² = 281 − 169 = 112",
+     "porque": "Subtraindo a 2ª equação da 3ª, (b² + h²) − (a² + h²) = b² − a²: o h² se cancela.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache os três quadrados",
+     "conta": "2b² = 400 + 112 = 512 → b² = 256 | a² = 400 − 256 = 144 | h² = 169 − 144 = 25",
+     "porque": "Somando b² − a² = 112 com a² + b² = 400, o a² se cancela e fica 2b² = 512. Depois a² sai da diagonal da base e h² da diagonal de 13 m.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire as raízes",
-     "conta": "a = 12 | b = 16 | h = 5",
-     "porque": "Medidas positivas.",
+     "conta": "a = √144 = 12 | b = √256 = 16 | h = √25 = 5",
+     "porque": "Raiz quadrada é o número que, multiplicado por ele mesmo, dá o valor: 12 × 12 = 144. Medidas são positivas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a capacidade",
-     "conta": "12 × 16 × 5 = 960 m³ = 960000 L → alternativa C",
-     "porque": "Cada m³ tem 1 000 litros.",
+     "faz": "Calcule a capacidade em litros",
+     "conta": "12 × 16 × 5 = 960 m³ | 960 × 1 000 = 960 000 L",
+     "porque": "Volume do paralelepípedo = comprimento × largura × altura. Como 1 m = 10 dm, 1 m³ = 10 × 10 × 10 = 1 000 dm³, e o enunciado diz que 1 dm³ = 1 L. São 960 000 L, a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -698,11 +701,11 @@
     "B": "940 000 não confere: daria 940 m³, mas 12 × 16 × 5 = 960.",
     "D": "920 000 não confere: daria 920 m³, mas 12 × 16 × 5 = 960."
    },
-   "armadilha": "Esquecer que √281 já vem com raiz: o quadrado da diagonal é 281, não 281².",
+   "armadilha": "Parar nos 960: esse é o volume em m³, e as alternativas estão em litros. Como 1 m³ = 1 000 dm³ = 1 000 L, a capacidade é 960 × 1 000 = 960 000 L.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos litros a cisterna acumula.",
-    "chave": "a² + b² = 400, a² + h² = 169, b² + h² = 281 dão 12, 16 e 5; 960 m³.",
+    "chave": "a² + b² = 400, a² + h² = 169 e b² + h² = 281 dão 12, 16 e 5; 12 × 16 × 5 = 960 m³ = 960 000 L.",
     "cuidado": "Trabalhe com os quadrados e converta para litros."
    }
   },
@@ -715,15 +718,23 @@
   "quadro": [
    {
     "linha": "a² + b² = 400 | a² + h² = 169 | b² + h² = 281",
-    "nota": "diagonais"
+    "nota": "Pitágoras em cada face"
    },
    {
-    "linha": "a² = 144 | b² = 256 | h² = 25",
+    "linha": "b² − a² = 281 − 169 = 112",
+    "nota": "h² se cancela"
+   },
+   {
+    "linha": "2b² = 400 + 112 = 512 → b² = 256 | a² = 400 − 256 = 144 | h² = 169 − 144 = 25",
     "nota": "quadrados"
    },
    {
-    "linha": "12 × 16 × 5 = 960 m³",
-    "nota": "volume"
+    "linha": "a = √144 = 12 | b = √256 = 16 | h = √25 = 5",
+    "nota": "medidas"
+   },
+   {
+    "linha": "12 × 16 × 5 = 960 m³ | 960 × 1 000 = 960 000 L",
+    "nota": "1 m³ = 1 000 L"
    }
   ],
   "visual": null,
@@ -736,7 +747,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc9279d36": {
   "n": "21",
@@ -764,20 +778,20 @@
    "passos": [
     {
      "faz": "Ache o lado",
-     "conta": "l = 3√3",
-     "porque": "Triângulo equilátero inscrito: l = R√3.",
+     "conta": "l = R√3 → l = 3√3",
+     "porque": "A base de pirâmide triangular regular é um triângulo equilátero. Inscrita quer dizer com os três vértices sobre a circunferência, cujo centro fica a 2/3 da altura do triângulo (l√3/2): R = 2/3 × l√3/2 = l√3/3, ou seja, l = R√3, com R = 3 m do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a área da base",
-     "conta": "(3√3)² × √3/4 = 27√3/4",
-     "porque": "Área do equilátero.",
+     "conta": "Ab = (3√3)² × √3/4 → Ab = 27√3/4",
+     "porque": "Área do triângulo equilátero de lado l = (l² × √3)/4: base l vezes a altura l√3/2, dividido por 2. (3√3)² = 9 × 3 = 27.",
      "tipo": "calcular"
     },
     {
      "faz": "Volume",
-     "conta": "27√3/4 × 4/3 = 9√3 → alternativa D",
-     "porque": "Altura 4.",
+     "conta": "V = 27√3/4 × 4/3 → V = 9√3 m³",
+     "porque": "Volume de pirâmide = (área da base × altura)/3, com a altura de 4 m do enunciado: multiplicar por 4 e dividir por 3 é fazer × 4/3. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -788,11 +802,11 @@
     "B": "5√3 não confere: exigiria área de base 15√3/4, mas a base tem 27√3/4.",
     "C": "7√3 não confere: exigiria área de base 21√3/4, mas a base tem 27√3/4."
    },
-   "armadilha": "Tomar o raio do círculo como lado do triângulo.",
+   "armadilha": "Tomar o raio 3 como lado do triângulo dá área 9√3/4 e volume 9√3/4 × 4/3 = 3√3, alternativa A. No triângulo equilátero inscrito, o lado é R√3 = 3√3, e o volume é 9√3.",
    "alerta": "",
    "essencial": {
     "pede": "O volume da pirâmide.",
-    "chave": "l = 3√3; base 27√3/4; volume × 4/3 = 9√3.",
+    "chave": "l = 3√3, Ab = 27√3/4 e V = 27√3/4 × 4/3 = 9√3.",
     "cuidado": "No equilátero inscrito, lado = R√3."
    }
   },
@@ -804,15 +818,15 @@
   ],
   "quadro": [
    {
-    "linha": "l = 3√3",
+    "linha": "l = R√3 → l = 3√3",
     "nota": "lado"
    },
    {
-    "linha": "27√3/4",
+    "linha": "Ab = (3√3)² × √3/4 → Ab = 27√3/4",
     "nota": "base"
    },
    {
-    "linha": "27√3/4 × 4/3 = 9√3",
+    "linha": "V = 27√3/4 × 4/3 → V = 9√3 m³",
     "nota": "volume"
    }
   ],
@@ -826,7 +840,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0030"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4376597e": {
   "n": "17",

@@ -239,7 +239,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Cada retângulo da planificação tem base igual ao comprimento da circunferência: área ÷ altura. Com π = 3, o de 8 cm tem comprimento 24 e raio 4; o de 6 cm tem comprimento 30 e raio 5. O mais alto (8 cm) é o de dentro. A água enche o de dentro e o que sobra transborda para o espaço entre os dois, uma coroa circular.",
+    "texto": "Cada retângulo da planificação tem base igual ao comprimento da circunferência: área/altura. Com π = 3, o de 8 cm tem comprimento 24 e raio 4; o de 6 cm tem comprimento 30 e raio 5. O mais alto (8 cm) é o de dentro. A água enche o de dentro e o que sobra transborda para o espaço entre os dois, uma coroa circular.",
     "formulas": [
      "comprimento da circunferência = 2πr",
      "volume do cilindro = πr²h",
@@ -256,37 +256,37 @@
    "passos": [
     {
      "faz": "Ache os raios",
-     "conta": "192/8 = 24 = 2 × 3 × r → r = 4 | 180/6 = 30 = 2 × 3 × R → R = 5",
-     "porque": "A base do retângulo é a volta do cilindro.",
+     "conta": "2 × 3 × r = 192/8 → 6r = 24 → r = 4 | 2 × 3 × R = 180/6 → 6R = 30 → R = 5",
+     "porque": "Pelo print: um retângulo tem altura 8 cm e área 192 cm², o outro altura 6 cm e área 180 cm². A base de cada retângulo é área/altura, e ela é a volta inteira da base do cilindro, o comprimento da circunferência 2πr, com π = 3. O cilindro de 8 cm, de raio 4, é o de dentro.",
      "tipo": "calcular"
     },
     {
      "faz": "Encha o cilindro de dentro",
-     "conta": "3 × 4² × 8 = 384 cm³ → sobram 465 − 384 = 81 cm³",
-     "porque": "A água despejada no cilindro alto transborda depois de enchê-lo.",
+     "conta": "V = 3 × 4² × 8 = 384 cm³ | 465 − 384 = 81 cm³",
+     "porque": "Volume do cilindro = π × r² × h. A água é despejada no cilindro alto (o de dentro), enche os 384 cm³ dele e os 81 cm³ que sobram transbordam.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a área da coroa",
      "conta": "3 × (5² − 4²) = 3 × 9 = 27 cm²",
-     "porque": "A água que sobra fica entre os dois cilindros.",
+     "porque": "A água que transborda fica entre os dois cilindros, numa coroa (faixa entre os dois círculos): área = π × (R² − r²) = 3 × (5² − 4²).",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a altura",
-     "conta": "81/27 = 3 cm → alternativa A",
-     "porque": "A altura é o volume dividido pela área da base.",
+     "conta": "h = 81/27 = 3 cm",
+     "porque": "A altura é o volume dividido pela área da base, aqui a coroa. Os 3 cm ficam abaixo dos 6 cm do cilindro de fora, então a água cabe ali. Resultado da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 3,00",
    "checagem": "A altura 3 cm é menor que os 6 cm do cilindro de fora, então a água não transborda dele. E o total fecha: 384 + 27 × 3 = 465.",
    "erradas": {
-    "B": "Quem marca B multiplica por π de novo a área do anel entre os cilindros, que já é 27 cm². Faz 3 × 27 = 81 e divide os 81 cm³ que transbordam por 81: dá 1,00. O certo é 81 ÷ 27 = 3 cm.",
+    "B": "Sai de multiplicar por π de novo a área da coroa, que já vale 27 cm²: 3 × 27 = 81, e 81/81 = 1,00. A coroa já leva o π: 81/27 = 3 cm.",
     "C": "1,08 sai de dividir os 81 cm³ pela base inteira do cilindro de fora (3 × 25 = 75), sem descontar o de dentro.",
     "D": "1,69 sai de dividir os 81 cm³ pela base do cilindro de dentro (3 × 16 = 48)."
    },
-   "armadilha": "Usar a base inteira do cilindro de fora: o cilindro de dentro ocupa o meio, e a água só tem a coroa.",
+   "armadilha": "Dividir os 81 cm³ pela base inteira do cilindro de fora, 3 × 5² = 75 cm², dá 1,08 cm (alternativa C). O cilindro de dentro ocupa o meio, e a água só tem a coroa de 27 cm²: 81/27 = 3 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A altura da água no cilindro menor (o de fora).",
@@ -297,24 +297,28 @@
   "caminhos": [
    {
     "nome": "razão das bases",
-    "ideia": "A coroa tem 27/48 = 9/16 da base do cilindro de dentro; os 81 cm³ subiriam 81/48 = 27/16 cm sobre ela; na coroa sobem (27/16) ÷ (9/16) = 3 cm."
+    "ideia": "A coroa tem 27/48 = 9/16 da base do cilindro de dentro. Os 81 cm³ subiriam 81/48 = 27/16 cm sobre essa base, e na coroa sobem (27/16)/(9/16) = 3 cm."
    }
   ],
   "quadro": [
    {
-    "linha": "192/8 = 24 → r = 4 | 180/6 = 30 → R = 5",
-    "nota": "raios"
+    "linha": "r = 4",
+    "nota": "raio de dentro"
    },
    {
-    "linha": "465 − 3 × 16 × 8 = 81",
+    "linha": "R = 5",
+    "nota": "raio de fora"
+   },
+   {
+    "linha": "465 − 384 = 81 cm³",
     "nota": "sobra"
    },
    {
-    "linha": "3 × (25 − 16) = 27",
+    "linha": "3 × (5² − 4²) = 3 × 9 = 27 cm²",
     "nota": "coroa"
    },
    {
-    "linha": "81/27 = 3",
+    "linha": "h = 81/27 = 3 cm",
     "nota": "altura"
    }
   ],
@@ -328,7 +332,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6886a0fa": {
   "n": "72",

@@ -1219,44 +1219,43 @@
    "passos": [
     {
      "faz": "Ache a sombra do vértice no chão",
-     "conta": "luz: altura 3R | vértice: altura 3R/2 → o raio desce 3R/2 e anda 2R → desce mais 3R/2 e anda mais 2R → V' a 2R do centro, do lado oposto à luz",
-     "porque": "O vértice está na metade da altura da luz. O raio de luz que passa pelo vértice percorre na horizontal, até o chão, a mesma distância que percorreu até o vértice.",
+     "conta": "3R/(2R + x) = (3R/2)/x → 3Rx = (3R/2) × (2R + x) → 3Rx = 3R² + (3R/2)x → (3R/2)x = 3R² → x = 2R",
+     "porque": "Luz, vértice do cone e V' (a sombra do vértice no chão) estão na mesma reta. Chame de x a distância do centro da base até V'. Os triângulos retângulos de alturas 3R (luz) e 3R/2 (vértice), com bases 2R + x e x, têm os mesmos ângulos (são semelhantes), então altura/base é igual nos dois. V' fica a 2R do centro, do lado oposto à luz.",
      "tipo": "calcular"
     },
     {
      "faz": "Trace as tangentes de V' ao círculo",
-     "conta": "cos α = R/(2R) = 1/2 → α = 60° → arco de sombra = 2 · 60° = 120° → arco iluminado = 360° − 120° = 240°",
-     "porque": "No triângulo centro, ponto de tangência e V', o raio é perpendicular à tangente. As geratrizes com o pé no arco voltado para V' ficam na sombra.",
+     "conta": "cos α = R/(2R) → cos α = 1/2 → α = 60° | sombra = 2 × 60° → sombra = 120° | luz = 360° − 120° → luz = 240°",
+     "porque": "De V' saem duas tangentes à borda da base (retas que tocam o círculo num ponto só, perpendiculares ao raio ali). No triângulo centro O, ponto de tangência e V', o ângulo reto fica na tangência e a hipotenusa é OV' = 2R; cosseno = cateto adjacente/hipotenusa, e cos 60° = 1/2. Há uma tangente de cada lado de OV': o arco entre elas, voltado para V', mede 2 × 60° e fica na sombra.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área lateral inteira",
-     "conta": "g = √(R² + (3R/2)²) = √(13R²/4) = (R√13)/2 → A lateral = π · R · (R√13)/2 = (πR²√13)/2",
-     "porque": "A geratriz é a hipotenusa do triângulo com o raio e a altura do cone.",
+     "conta": "g = √(R² + (3R/2)²) → g = √(13R²/4) → g = (R√13)/2 | A lateral = π × R × g → A lateral = π × R × (R√13)/2 → A lateral = (πR²√13)/2",
+     "porque": "A geratriz g (segmento do vértice até a borda da base) é a hipotenusa do triângulo de catetos R e 3R/2 (Pitágoras). Área lateral do cone = π × R × g.",
      "tipo": "calcular"
     },
     {
      "faz": "Tome a fração iluminada",
-     "conta": "S = (240/360) · (πR²√13)/2 → S = (2/3) · (πR²√13)/2 → S = (πR²√13)/3",
-     "porque": "Na planificação, a lateral é um setor circular; cada fatia de ângulo da base corresponde à mesma fração da área.",
+     "conta": "S = (240/360) × (πR²√13)/2 → S = (2/3) × (πR²√13)/2 → S = (πR²√13)/3",
+     "porque": "Cada geratriz fica toda na luz ou toda na sombra, e elas se distribuem igualmente em volta do eixo: cada fatia de ângulo da base leva a mesma fração da área lateral. 240° de 360° são 2/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "S = (πR²√13)/3 → alternativa D",
-     "porque": "A base está apoiada no solo e não recebe luz; a área iluminada é só essa parte da lateral.",
+     "porque": "A base está apoiada no solo e não recebe luz; a área iluminada é só essa parte da lateral, (πR²√13)/3: alternativa D.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa D — S = πR²·√13/3",
+   "resposta": "Alternativa D — S = (πR²√13)/3",
    "checagem": "Pelo plano tangente: a geratriz que sai do ponto de ângulo θ da base fica no plano x·cos θ + y·sen θ + (2/3)·z = R. A luz (2R, 0, 3R) fica do lado de fora quando 2R·cos θ + 2R > R, ou seja, cos θ > −1/2: θ entre −120° e 120°, os mesmos 240°.",
    "erradas": {
-    "A": "πR²√13 não confere: é o dobro da área lateral inteira, (πR²√13)/2, e a região iluminada não pode passar da lateral.",
-    "B": "2πR²√13/3 não confere: vale 4/3 da área lateral inteira, mais do que toda a lateral do cone.",
-    "C": "πR²√13/2 sai de supor que, com a luz acima do vértice, toda a lateral fica iluminada: é a área lateral inteira, π·R·(R√13)/2. O lado oposto à luz, num arco de 120°, fica na sombra.",
-    "E": "13πR²/4 não confere: 13/4 = 3,25, maior que √13/2 ≈ 1,80, então a área passaria da lateral inteira."
+    "A": "πR²√13 sai de usar 2 × π × R × g, a fórmula da lateral do cilindro: 2 × π × R × (R√13)/2 = πR²√13. A lateral do cone é π × R × g = (πR²√13)/2, e só 2/3 dela recebe luz.",
+    "B": "(2πR²√13)/3 sai de acertar a fração iluminada, 2/3, mas aplicá-la a 2 × π × R × g, a fórmula da lateral do cilindro: (2/3) × πR²√13. A lateral do cone é π × R × g = (πR²√13)/2, e (2/3) × (πR²√13)/2 = (πR²√13)/3.",
+    "C": "(πR²√13)/2 sai de supor que, com a luz acima do vértice, toda a lateral fica iluminada: é a área lateral inteira, π × R × (R√13)/2. O lado oposto à luz, num arco de 120°, fica na sombra.",
+    "E": "(13πR²)/4 sai de calcular π × g², com g² = 13R²/4: é a área do círculo inteiro de raio g da planificação, não do setor que forma a lateral, π × R × g = (πR²√13)/2."
    },
-   "armadilha": "A luz estar acima do vértice não ilumina a lateral toda: um arco de 120° da base, do lado oposto à luz, fica na sombra.",
+   "armadilha": "Achar que a luz, por estar acima do vértice, ilumina a lateral inteira leva a (πR²√13)/2, alternativa C; um arco de 120° da base, do lado oposto à luz, fica na sombra.",
    "alerta": "",
    "essencial": {
     "pede": "A área da parte do cone iluminada por um ponto de luz a 3R de altura e 2R do eixo.",
@@ -1272,23 +1271,23 @@
   ],
   "quadro": [
    {
-    "linha": "V' a 2R do centro, oposto à luz",
-    "nota": "sombra do vértice: o vértice está na metade da altura da luz"
+    "linha": "x = 2R",
+    "nota": "sombra do vértice, do lado oposto à luz"
    },
    {
-    "linha": "cos α = R/(2R) = 1/2 → α = 60°",
+    "linha": "α = 60°",
     "nota": "tangentes de V' ao círculo da base"
    },
    {
-    "linha": "sombra: 120° ; luz: 240°",
-    "nota": "arco voltado para V' fica escuro"
+    "linha": "luz = 240°",
+    "nota": "arco de 120° voltado para V' fica escuro"
    },
    {
-    "linha": "g = (R√13)/2 ; A lateral = (πR²√13)/2",
-    "nota": "Pitágoras e π·R·g"
+    "linha": "A lateral = (πR²√13)/2",
+    "nota": "Pitágoras e π × R × g"
    },
    {
-    "linha": "S = (2/3) · (πR²√13)/2 = (πR²√13)/3",
+    "linha": "S = (πR²√13)/3",
     "nota": "240° de 360° são 2/3"
    }
   ],
@@ -1302,7 +1301,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb411bc22": {
   "n": "8",

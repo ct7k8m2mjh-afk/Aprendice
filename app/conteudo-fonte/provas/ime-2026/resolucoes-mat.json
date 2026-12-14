@@ -1312,7 +1312,7 @@
    "antes": {
     "texto": "No octaedro regular, cada face é um triângulo equilátero de lado a, e as diagonais ligam vértices opostos. Como AE, BF e CD são diagonais, A é vizinho de F, D e B, e D é vizinho de B e F. Os pontos dados cortam as arestas em terços, o que cria triângulos equiláteros menores e segmentos paralelos às arestas. O ângulo sai da lei dos cossenos no triângulo MNP.",
     "formulas": [
-     "lei dos cossenos: MP² = MN² + NP² − 2 · MN · NP · cos N",
+     "lei dos cossenos: MP² = MN² + NP² − 2 × MN × NP × cos N",
      "octaedro com centro na origem: vértices em ±a/√2 sobre os eixos"
     ],
     "simbolos": [
@@ -1346,32 +1346,32 @@
     },
     {
      "faz": "Calcule os três lados do triângulo",
-     "conta": "MN² = (4s²/9)·2 = 4a²/9 | NP² = (s²/9)·2 = a²/9 | MP² = s² + 4s²/9 + s²/9 = 14s²/9 = 7a²/9",
-     "porque": "Cada quadrado é a soma dos quadrados das diferenças de coordenadas; troque s² por a²/2 no fim.",
+     "conta": "MN² = (2s/3)² + (2s/3)² = 8s²/9 = 4a²/9 | NP² = (s/3)² + (s/3)² = 2s²/9 = a²/9 | MP² = s² + (2s/3)² + (s/3)² = 14s²/9 = 7a²/9",
+     "porque": "Distância entre dois pontos: raiz da soma dos quadrados das diferenças de coordenadas (Pitágoras no espaço). No fim, troque s² por a²/2, porque s = a/√2.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a lei dos cossenos em N",
-     "conta": "cos N = (4a²/9 + a²/9 − 7a²/9)/(2 · 2a/3 · a/3) → (−2a²/9)/(4a²/9) → −1/2",
-     "porque": "MN = 2a/3 e NP = a/3; o lado oposto a N é MP. O cosseno negativo indica ângulo obtuso.",
+     "conta": "cos N = (4a²/9 + a²/9 − 7a²/9)/(2 × 2a/3 × a/3) → (−2a²/9)/(4a²/9) → −1/2",
+     "porque": "Lei dos cossenos: MP² = MN² + NP² − 2 × MN × NP × cos N, com MN = 2a/3, NP = a/3 e MP o lado oposto a N; isolando cos N sai a conta. O cosseno negativo indica ângulo obtuso.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue ao ângulo",
-     "conta": "cos N = −1/2 → N = 2π/3 → alternativa D",
-     "porque": "O ângulo entre 0 e π com cosseno −1/2 é 120°, isto é, 2π/3.",
+     "conta": "cos N = −1/2 → N = 2π/3",
+     "porque": "cos 60° = 1/2, e o ângulo suplementar, 180° − 60° = 120°, tem cosseno −1/2. Como π rad = 180°, 120° = 2π/3. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — o ângulo MN̂P mede 2π/3.",
    "checagem": "Pelas faces: na face AFD, AM = AN = 2a/3, então AMN é equilátero e MN = 2a/3, paralelo a FD. Na face ADB, DN = DP = a/3, então DNP é equilátero e NP = a/3, paralelo a AB. Em vetores, NM = (2/3)(F − D) e NP = (1/3)(B − A); (F − D)·(B − A) = −s² = −a²/2, e cos N = ((2/9)(−a²/2))/((2a/3)(a/3)) = −1/2. Fecha.",
    "erradas": {
-    "A": "π/4 não confere: cos(π/4) = √2/2, positivo, mas o cosseno em N dá −1/2.",
-    "B": "π/3 sai de pegar o ângulo entre as retas FD e AB (agudo, cosseno +1/2) e não o ângulo entre os segmentos NM e NP, que é o suplementar.",
-    "C": "π/2 não confere: exigiria MP² = MN² + NP² = 5a²/9, mas MP² = 7a²/9.",
-    "E": "3π/4 não confere: cos(3π/4) = −√2/2 ≈ −0,71, e o cosseno em N é exatamente −1/2."
+    "A": "cos(π/4) = √2/2, positivo, mas a lei dos cossenos dá cos N = −1/2: o ângulo em N é obtuso.",
+    "B": "Esqueceu o sinal do cosseno: com cos N = 1/2 o ângulo seria π/3. A lei dos cossenos dá cos N = −1/2, negativo, e o ângulo em N é obtuso, 2π/3.",
+    "C": "Um ângulo de π/2 exigiria MP² = MN² + NP² = 4a²/9 + a²/9 = 5a²/9, mas MP² = 7a²/9.",
+    "E": "cos(3π/4) = −√2/2 ≈ −0,71, e o cosseno em N é exatamente −1/2."
    },
-   "armadilha": "Perder o sinal do cosseno e marcar π/3: o ângulo em N é obtuso, porque MP é maior que o lado que daria 90°.",
+   "armadilha": "Perder o sinal do cosseno e marcar π/3 (alternativa B): o ângulo em N é obtuso, porque MP² = 7a²/9 é maior que os 5a²/9 que dariam 90°.",
    "alerta": "",
    "essencial": {
     "pede": "O ângulo MN̂P formado por pontos que dividem arestas do octaedro em terços.",
@@ -1387,23 +1387,19 @@
   ],
   "quadro": [
    {
-    "linha": "M = (−2s/3, 0, s/3) | N = (0, −2s/3, s/3) | P = (s/3, −2s/3, 0)",
+    "linha": "M = F + (A − F)/3 = (−2s/3, 0, s/3) | N = D + (A − D)/3 = (0, −2s/3, s/3) | P = D + (B − D)/3 = (s/3, −2s/3, 0)",
     "nota": "coordenadas, s = a/√2"
    },
    {
-    "linha": "MN² = 4a²/9 | NP² = a²/9 | MP² = 7a²/9",
+    "linha": "MN² = (2s/3)² + (2s/3)² = 8s²/9 = 4a²/9 | NP² = (s/3)² + (s/3)² = 2s²/9 = a²/9 | MP² = s² + (2s/3)² + (s/3)² = 14s²/9 = 7a²/9",
     "nota": "lados do triângulo MNP"
    },
    {
-    "linha": "cos N = (4a²/9 + a²/9 − 7a²/9)/(2 · 2a/3 · a/3)",
+    "linha": "cos N = (4a²/9 + a²/9 − 7a²/9)/(2 × 2a/3 × a/3) → (−2a²/9)/(4a²/9) → −1/2",
     "nota": "lei dos cossenos"
    },
    {
-    "linha": "cos N = (−2a²/9)/(4a²/9) = −1/2",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "N = 2π/3",
+    "linha": "cos N = −1/2 → N = 2π/3",
     "nota": "ângulo obtuso de cosseno −1/2"
    }
   ],
@@ -1421,7 +1417,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd1cefcaf": {
   "n": "13",

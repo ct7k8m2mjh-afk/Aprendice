@@ -465,8 +465,8 @@
     "texto": "Com o cilindro deitado, o líquido ocupa na boca circular um pedaço do círculo de raio 9 m, e o volume é essa área vezes o comprimento de 12 m. A linha do líquido fica 13,5 − 9 = 4,5 m acima do centro, e o pedaço vazio de cima é um segmento circular. Como 4,5 é metade do raio, o ângulo central desse segmento é de 120°.",
     "formulas": [
      "área do segmento = área do setor − área do triângulo",
-     "setor de 120° = (1/3) · πr²",
-     "triângulo com dois lados r e ângulo θ = (r² · sen θ)/2"
+     "setor de 120° = (1/3) × π × r²",
+     "triângulo com dois lados r e ângulo θ = (r² × sen θ)/2"
     ],
     "simbolos": [
      [
@@ -486,45 +486,39 @@
    "pista": "Ache primeiro o ângulo central do pedaço vazio usando a distância da linha do líquido ao centro.",
    "passos": [
     {
-     "faz": "Ache o ângulo do segmento vazio",
-     "conta": "r = 18/2 = 9 ; 13,5 − 9 = 4,5 → cos(θ/2) = 4,5/9 = 1/2 → θ/2 = 60° → θ = 120°",
-     "porque": "O raio até a ponta da linha do líquido e a distância 4,5 m formam um triângulo retângulo; cosseno 1/2 dá metade do ângulo igual a 60°.",
+     "faz": "Ache o ângulo do pedaço vazio",
+     "conta": "r = 18/2 = 9 | d = 13,5 − 9 = 4,5 | cos(θ/2) = 4,5/9 → cos(θ/2) = 1/2 → θ/2 = 60° → θ = 120°",
+     "porque": "Deitado, o tanque toca o chão por uma geratriz (uma reta da lateral do cilindro), no ponto B; por isso o centro C fica um raio, 9 m, acima do chão, e a linha do líquido fica 4,5 m acima de C. θ é o ângulo em C entre os raios que vão às pontas dessa linha. O raio (9) e a distância 4,5 formam um triângulo retângulo com ângulo θ/2 em C: cosseno = cateto junto ao ângulo/hipotenusa = 1/2, e o ângulo de cosseno 1/2 é 60°.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área vazia",
-     "conta": "27π − (81 · √3/2)/2 = 27π − (81√3)/4",
-     "porque": "Setor de 120° é um terço do círculo: 81π ÷ 3 = 27π. O triângulo de lados 9, 9 e ângulo 120° tem área (81 · sen 120°)/2. O segmento é o setor menos o triângulo.",
+     "conta": "segmento = (120/360) × π × 9² − (9 × 9 × sen 120°)/2 → segmento = 27π − (81 × √3/2)/2 → segmento = 27π − (81√3)/4",
+     "porque": "O pedaço vazio de cima é um segmento circular: o setor de 120° (a fatia do círculo entre os dois raios) menos o triângulo formado pelos dois raios e a linha do líquido. O setor é 120/360 = 1/3 do círculo; o triângulo com dois lados 9 e 120° entre eles tem área (9 × 9 × sen 120°)/2, com sen 120° = sen 60° = √3/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área com líquido",
-     "conta": "81π − (27π − (81√3)/4) = 54π + (81√3)/4",
-     "porque": "A área com líquido é o círculo inteiro menos o segmento vazio; o sinal do triângulo vira mais.",
+     "conta": "A = π × 9² − (27π − (81√3)/4) → A = 81π − 27π + (81√3)/4 → A = 54π + (81√3)/4",
+     "porque": "A área com líquido é o círculo inteiro menos o segmento vazio; ao tirar o parêntese, o sinal do triângulo vira mais.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pelo comprimento",
-     "conta": "(54π + (81√3)/4) · 12 = 648π + 243√3",
-     "porque": "O tanque tem 12 m de altura, que, deitado, é o comprimento do prisma de seção circular.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "648π + 243√3 m³ → alternativa E",
-     "porque": "O volume de líquido é 648π + 243√3 m³.",
+     "conta": "V = (54π + (81√3)/4) × 12 → V = 648π + 243√3 m³",
+     "porque": "Deitado, o tanque tem a mesma seção circular em todo o comprimento, que é a altura de 12 m: volume = área da seção × comprimento. São 54 × 12 = 648 e (81 × 12)/4 = 243: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 648π + 243√3 m³",
-   "checagem": "Por ordem de grandeza: o tanque inteiro tem 81π · 12 = 972π ≈ 3054 m³ e a parte vazia tem 12 · (27π − 81√3/4) ≈ 597 m³. Então o líquido é ≈ 3054 − 597 ≈ 2457 m³, e 648π + 243√3 ≈ 2457. Fecha.",
+   "checagem": "Por ordem de grandeza: o tanque inteiro tem 81π × 12 = 972π ≈ 3054 m³ e a parte vazia tem 12 × (27π − (81√3)/4) ≈ 597 m³. Então o líquido é ≈ 3054 − 597 ≈ 2457 m³, e 648π + 243√3 ≈ 2457. Fecha.",
    "erradas": {
     "A": "81π + 162√3 não confere: ≈ 535 m³, menos da metade do tanque (≈ 1527 m³), mas o líquido passa do centro.",
     "B": "162π + 81√3 não confere: ≈ 649 m³, menos da metade do tanque (≈ 1527 m³), mas o líquido passa do centro.",
     "C": "328π + 243√3 não confere: ≈ 1451 m³, menos da metade do tanque (≈ 1527 m³), mas o líquido passa do centro.",
-    "D": "Você chegou aos números certos, 648 e 243, mas trocou qual deles acompanha o π. O 648 vem da parte circular: 54π · 12. O 243 vem do triângulo: (81√3/4) · 12. O certo é 648π + 243√3."
+    "D": "243π + 648√3 sai de trocar qual número acompanha o π. O 648 vem da parte circular: 54π × 12. O 243 vem do triângulo: (81√3)/4 × 12. O certo é 648π + 243√3."
    },
-   "armadilha": "A conta pronta é a do segmento vazio; o líquido é o círculo menos ele, e o sinal do triângulo vira positivo.",
+   "armadilha": "Os números certos, 648 e 243, aparecem trocados na alternativa D: o 648 vem da parte com π (54π × 12) e o 243 do triângulo ((81√3)/4 × 12), então o certo é 648π + 243√3.",
    "alerta": "",
    "essencial": {
     "pede": "O volume de líquido num tanque cilíndrico deitado, de raio 9 m e comprimento 12 m, com líquido até 13,5 m do chão.",
@@ -540,23 +534,19 @@
   ],
   "quadro": [
    {
-    "linha": "cos(θ/2) = 4,5/9 = 1/2 → θ = 120°",
-    "nota": "ângulo do segmento vazio"
+    "linha": "r = 18/2 = 9 | d = 13,5 − 9 = 4,5 | cos(θ/2) = 4,5/9 → cos(θ/2) = 1/2 → θ/2 = 60° → θ = 120°",
+    "nota": "ângulo do pedaço vazio"
    },
    {
-    "linha": "setor = 81π/3 = 27π",
-    "nota": "um terço do círculo"
+    "linha": "segmento = (120/360) × π × 9² − (9 × 9 × sen 120°)/2 → segmento = 27π − (81 × √3/2)/2 → segmento = 27π − (81√3)/4",
+    "nota": "setor menos triângulo"
    },
    {
-    "linha": "triângulo = (81 · √3/2)/2 = (81√3)/4",
-    "nota": "dois raios e 120°"
-   },
-   {
-    "linha": "81π − 27π + (81√3)/4 = 54π + (81√3)/4",
+    "linha": "A = π × 9² − (27π − (81√3)/4) → A = 81π − 27π + (81√3)/4 → A = 54π + (81√3)/4",
     "nota": "área com líquido"
    },
    {
-    "linha": "12 · (54π + (81√3)/4) = 648π + 243√3",
+    "linha": "V = (54π + (81√3)/4) × 12 → V = 648π + 243√3 m³",
     "nota": "vezes o comprimento"
    }
   ],
@@ -570,7 +560,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1bbc96c0": {
   "n": "25",

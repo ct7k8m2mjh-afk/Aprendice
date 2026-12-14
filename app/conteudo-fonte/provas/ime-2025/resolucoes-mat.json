@@ -1341,45 +1341,45 @@
    "passos": [
     {
      "faz": "Monte as coordenadas com l = 1",
-     "conta": "A(0, 0, 1) | B(1, 0, 1) | D(0, 1, 1) | G(1, 1, 0) | H(0, 1, 0) → B1(1/3, 0, 1) | D1(0, 1/3, 1) | H1(2/3, 1, 0)",
-     "porque": "B1 anda 1/3 de A para B e D1 anda 1/3 de A para D. H1 está a 1/3 de G na aresta GH, então fica a 2/3 de H.",
+     "conta": "B1(1/3, 0, 1) | D1(0, 1/3, 1) | H1(2/3, 1, 0)",
+     "porque": "Ponha E na origem, com o eixo x de A para B, o eixo y de A para D e o eixo z de E para A, e use l = 1: A(0, 0, 1), B(1, 0, 1), D(0, 1, 1), G(1, 1, 0) e H(0, 1, 0). B1 anda 1/3 de A para B e D1 anda 1/3 de A para D. H1 está a 1/3 de G na aresta GH, então fica a 2/3 de H.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva dois lados a partir de B1",
      "conta": "u = D1 − B1 = (−1/3, 1/3, 0) | v = H1 − B1 = (1/3, 1, −1)",
-     "porque": "Os dois vetores saem do mesmo vértice B1 e formam o triângulo.",
+     "porque": "Vetor é a seta de um ponto a outro: coordenadas do ponto final menos as do inicial. Os dois vetores saem do mesmo vértice B1 e são dois lados do triângulo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o produto vetorial",
-     "conta": "u × v = (1/3·(−1) − 0·1, 0·1/3 − (−1/3)·(−1), (−1/3)·1 − 1/3·1/3) → (−1/3, −1/3, −4/9)",
-     "porque": "Cada coordenada é um determinante 2 × 2 das outras duas; o módulo desse vetor é a área do paralelogramo de lados u e v.",
+     "conta": "u × v = ((1/3) × (−1) − 0 × 1, 0 × (1/3) − (−1/3) × (−1), (−1/3) × 1 − (1/3) × (1/3)) → (−1/3, −1/3, −4/9)",
+     "porque": "Com u = (u₁, u₂, u₃) e v = (v₁, v₂, v₃), o produto vetorial é u × v = (u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁). O módulo (comprimento) desse vetor é a área do paralelogramo de lados u e v.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o módulo e divida por 2",
-     "conta": "|u × v| = √(1/9 + 1/9 + 16/81) = √(34/81) = √34/9 → área = √34/18",
-     "porque": "O triângulo é metade do paralelogramo. Somando 9/81 + 9/81 + 16/81 = 34/81.",
+     "conta": "|u × v| = √(1/9 + 1/9 + 16/81) → √(34/81) → √34/9 | área = √34/(9 × 2) = √34/18",
+     "porque": "O módulo é a raiz da soma dos quadrados das coordenadas: 9/81 + 9/81 + 16/81 = 34/81. O triângulo é metade do paralelogramo.",
      "tipo": "calcular"
     },
     {
      "faz": "Volte com l² e marque",
-     "conta": "área = (l²√34)/18 → alternativa E",
-     "porque": "Com aresta l, todas as medidas multiplicam por l e a área por l².",
+     "conta": "área = (l²√34)/18",
+     "porque": "Com aresta l, todas as medidas multiplicam por l e a área por l²: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — l²√34/18",
-   "checagem": "Por projeção no plano da face de cima (z = 1): a sombra do triângulo tem vértices (1/3, 0), (0, 1/3) e (2/3, 1), com área |(−1/3)·1 − (1/3)·(1/3)|/2 = 2/9. A normal (3, 3, 4) faz com o eixo vertical cosseno 4/√34, e área = (2/9)/(4/√34) = √34/18. Mesmo valor.",
+   "checagem": "Por projeção no plano da face de cima (z = 1): a sombra do triângulo tem vértices (1/3, 0), (0, 1/3) e (2/3, 1), com área |(−1/3) × 1 − (1/3) × (1/3)|/2 = 2/9. A normal (3, 3, 4) faz com o eixo vertical cosseno 4/√34, e área = (2/9)/(4/√34) = √34/18. Mesmo valor.",
    "erradas": {
-    "A": "l²/9 não confere: B1D1 = l√2/3 está na face de cima e H1 na de baixo, então a altura relativa a B1D1 é pelo menos l, e a área é pelo menos (l√2/3)·l/2 ≈ 0,236 l², mais que 1/9 ≈ 0,111.",
-    "B": "l²√3/18 sai de tratar o triângulo como equilátero de lado B1D1 = l√2/3: (√3/4)·(2l²/9) = l²√3/18. Os lados são diferentes: B1H1 = l√19/3 e D1H1 = l√17/3.",
-    "C": "5l²√34/18 ≈ 1,62 l² não confere: a área não passa de (B1H1 · D1H1)/2 = (l√19/3)(l√17/3)/2 ≈ 0,998 l².",
-    "D": "2l²√2/9 não confere: o quadrado dela é 8l⁴/81 ≈ 0,0988 l⁴, mas o quadrado da área certa é 34l⁴/324 ≈ 0,1049 l⁴."
+    "A": "H1 está na face de baixo e o lado B1D1 = l√2/3 está na de cima, então a altura do triângulo sobre B1D1 é pelo menos a aresta l, e a área é pelo menos (l√2/3 × l)/2 ≈ 0,236 l². l²/9 ≈ 0,111 l² é menor que isso.",
+    "B": "l²√3/18 sai de tratar o triângulo como equilátero de lado B1D1 = l√2/3: (√3/4) × (2l²/9) = l²√3/18. Os lados são diferentes: B1H1 = l√19/3 e D1H1 = l√17/3.",
+    "C": "5l²√34/18 ≈ 1,62 l², e a área do triângulo não passa de (B1H1 × D1H1)/2 = (l√19/3 × l√17/3)/2 ≈ 0,998 l². A conta dá l²√34/18 ≈ 0,324 l², cinco vezes menos.",
+    "D": "2l²√2/9 ≈ 0,314 l², e a área certa é |u × v|/2 = l²√34/18 ≈ 0,324 l²."
    },
-   "armadilha": "H1 está a l/3 de G (não de H): com o ponto no lugar errado a área muda; a medida GH1 = l/3 manda H1 ficar a 2l/3 de H.",
-   "alerta": "",
+   "armadilha": "A pegadinha é achar que o triângulo é equilátero, com os três lados iguais a B1D1 = l√2/3: a área vira (√3/4) × (2l²/9) = l²√3/18, alternativa B. Os lados são diferentes: B1H1 = l√19/3 e D1H1 = l√17/3.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa E, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "A área do triângulo B1D1H1 no cubo de aresta l.",
     "chave": "Coordenadas B1(1/3, 0, 1), D1(0, 1/3, 1), H1(2/3, 1, 0) e área = |u × v|/2 = √34/18 para l = 1.",
@@ -1389,7 +1389,7 @@
   "caminhos": [
    {
     "nome": "área projetada",
-    "ideia": "Projete o triângulo na face de cima (área 2/9) e divida pelo cosseno 4/√34 entre o plano do triângulo e a face: (2/9)·(√34/4) = √34/18."
+    "ideia": "Projete o triângulo na face de cima (área 2/9) e divida pelo cosseno 4/√34 entre o plano do triângulo e a face: (2/9) × (√34/4) = √34/18."
    }
   ],
   "quadro": [
@@ -1398,20 +1398,20 @@
     "nota": "coordenadas com l = 1"
    },
    {
-    "linha": "u = (−1/3, 1/3, 0) | v = (1/3, 1, −1)",
+    "linha": "u = D1 − B1 = (−1/3, 1/3, 0) | v = H1 − B1 = (1/3, 1, −1)",
     "nota": "lados saindo de B1"
    },
    {
-    "linha": "u × v = (−1/3, −1/3, −4/9)",
+    "linha": "u × v = ((1/3) × (−1) − 0 × 1, 0 × (1/3) − (−1/3) × (−1), (−1/3) × 1 − (1/3) × (1/3)) → (−1/3, −1/3, −4/9)",
     "nota": "produto vetorial"
    },
    {
-    "linha": "|u × v| = √(34/81) = √34/9",
-    "nota": "módulo"
+    "linha": "|u × v| = √(1/9 + 1/9 + 16/81) → √(34/81) → √34/9 | área = √34/(9 × 2) = √34/18",
+    "nota": "módulo e metade"
    },
    {
-    "linha": "área = (√34/9)/2 = (l²√34)/18",
-    "nota": "metade, vezes l²: alternativa E"
+    "linha": "área = (l²√34)/18",
+    "nota": "vezes l²"
    }
   ],
   "visual": null,
@@ -1432,7 +1432,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9eb01b32": {
   "n": "12",

@@ -764,9 +764,9 @@
    "antes": {
     "texto": "No cilindro oblíquo, o volume continua sendo área da base vezes altura, mas a altura não é a geratriz: é a distância vertical entre as bases. A geratriz inclinada a 75° é a hipotenusa de um triângulo retângulo cuja altura é o cateto oposto ao ângulo. Precisa de sen 75°, que sai de sen(45° + 30°).",
     "formulas": [
-     "V = π · r² · h",
-     "h = g · sen 75°",
-     "sen(a + b) = sen a · cos b + sen b · cos a"
+     "V = π × r² × h",
+     "h = g × sen 75°",
+     "sen(a + b) = sen a × cos b + sen b × cos a"
     ],
     "simbolos": [
      [
@@ -787,71 +787,57 @@
    "passos": [
     {
      "faz": "Calcule sen 75°",
-     "conta": "sen 75° = sen 45° · cos 30° + sen 30° · cos 45° → (√2/2)(√3/2) + (1/2)(√2/2) → (√6 + √2)/4",
-     "porque": "75° = 45° + 30°, dois ângulos notáveis.",
+     "conta": "sen 75° = sen 45° × cos 30° + sen 30° × cos 45° → sen 75° = (√2/2) × (√3/2) + (1/2) × (√2/2) → sen 75° = (√6 + √2)/4",
+     "porque": "75° = 45° + 30°, dois ângulos notáveis, e o seno da soma é sen(a + b) = sen a × cos b + sen b × cos a. Valores: sen 45° = cos 45° = √2/2, cos 30° = √3/2, sen 30° = 1/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a altura",
-     "conta": "h = 20 · (√6 + √2)/4 → h = 5(√6 + √2) cm",
-     "porque": "A altura é o cateto oposto ao ângulo de 75°, e a geratriz é a hipotenusa.",
+     "conta": "h = 20 × sen 75° → h = 20 × (√6 + √2)/4 → h = 5(√6 + √2) cm",
+     "porque": "No cilindro oblíquo a altura é a distância entre os planos das bases, não a geratriz. A geratriz (20 cm, do enunciado) é a hipotenusa de um triângulo retângulo, e a altura é o cateto oposto ao ângulo de 75°: seno = cateto oposto/hipotenusa, então h = 20 × sen 75°.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume",
-     "conta": "V = π · 3² · 5(√2 + √6) → V = 45(√2 + √6)π cm³",
-     "porque": "Área da base 9π vezes a altura; 9 · 5 = 45.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "45(√2 + √6)π → alternativa B",
-     "porque": "É a forma da alternativa B.",
+     "conta": "V = π × r² × h → V = π × 3² × 5(√2 + √6) → V = 45(√2 + √6)π cm³",
+     "porque": "O volume do cilindro, mesmo oblíquo, é a área da base (π × r²) vezes a altura. Raio 3 cm: 9 × 5 = 45.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 45(√2 + √6)π cm³",
-   "checagem": "Ordem de grandeza: sen 75° ≈ 0,966, então h ≈ 19,3 cm, um pouco menos que a geratriz de 20 cm, e V ≈ 9 · 3,14 · 19,3 ≈ 546 cm³; 45(1,414 + 2,449) · 3,1416 ≈ 546. Fecha.",
+   "checagem": "Ordem de grandeza: sen 75° ≈ 0,966, então h ≈ 19,3 cm, um pouco menos que a geratriz de 20 cm, e V ≈ 9 × 3,1416 × 19,32 ≈ 546 cm³. Pela alternativa B, 45 × (1,414 + 2,449) × 3,1416 ≈ 546. Fecha.",
    "erradas": {
-    "A": "15(√2 + √6)π sai de usar o raio sem elevar ao quadrado: π · 3 · 5(√2 + √6) = 15(√2 + √6)π.",
-    "C": "45√6π não confere: daria altura 5√6 ≈ 12,2 cm, e a altura é 20 · sen 75° ≈ 19,3 cm.",
+    "A": "15(√2 + √6)π sai de usar o raio sem elevar ao quadrado: π × 3 × 5(√2 + √6) = 15(√2 + √6)π. A área da base é π × 3² = 9π.",
+    "C": "45√6π sai de usar só a primeira parcela do seno da soma, sen 75° ≈ √6/4, esquecendo a parcela √2/4 (sen 30° × cos 45°): h = 20 × √6/4 = 5√6 e V = 9π × 5√6 = 45√6π. O seno certo é (√6 + √2)/4, e a altura é 5(√6 + √2) ≈ 19,3 cm.",
     "D": "45(√2 − √6)π não confere: como √2 < √6, o valor é negativo (cerca de −146 cm³), e volume não pode ser negativo.",
     "E": "15(√2 − √6)π não confere: também é negativo, porque √2 < √6."
    },
-   "armadilha": "A geratriz de 20 cm não é a altura: no cilindro oblíquo a altura é 20 · sen 75°.",
+   "armadilha": "Esquecer de elevar o raio ao quadrado: π × 3 × 5(√2 + √6) = 15(√2 + √6)π (alternativa A). A área da base é π × 3² = 9π, e o volume é 45(√2 + √6)π.",
    "alerta": "",
    "essencial": {
     "pede": "O volume do cilindro oblíquo de geratriz 20 cm a 75° da base e raio 3 cm.",
-    "chave": "h = 20 · sen 75° = 5(√6 + √2) e V = 9π · h = 45(√2 + √6)π.",
+    "chave": "h = 20 × sen 75° = 5(√6 + √2) e V = 9π × h = 45(√2 + √6)π.",
     "cuidado": "Use a altura, não a geratriz, e eleve o raio ao quadrado."
    }
   },
   "caminhos": [
    {
     "nome": "eliminação",
-    "ideia": "Descarte D e E (negativas); entre A, B e C, só 45(√2 + √6)π ≈ 546 bate com 9π · 19,3."
+    "ideia": "Descarte as alternativas D e E (negativas); entre A, B e C, só 45(√2 + √6)π ≈ 546 bate com 9π × 19,3."
    }
   ],
   "quadro": [
    {
-    "linha": "sen 75° = sen 45° cos 30° + sen 30° cos 45°",
+    "linha": "sen 75° = sen 45° × cos 30° + sen 30° × cos 45° → sen 75° = (√2/2) × (√3/2) + (1/2) × (√2/2) → sen 75° = (√6 + √2)/4",
     "nota": "seno da soma"
    },
    {
-    "linha": "sen 75° = (√6 + √2)/4",
-    "nota": "ângulos notáveis"
-   },
-   {
-    "linha": "h = 20 · (√6 + √2)/4 = 5(√6 + √2)",
+    "linha": "h = 20 × sen 75° → h = 20 × (√6 + √2)/4 → h = 5(√6 + √2) cm",
     "nota": "altura pela geratriz"
    },
    {
-    "linha": "V = π · 3² · 5(√2 + √6)",
-    "nota": "área da base vezes altura"
-   },
-   {
-    "linha": "V = 45(√2 + √6)π cm³",
-    "nota": "9 · 5 = 45"
+    "linha": "V = π × r² × h → V = π × 3² × 5(√2 + √6) → V = 45(√2 + √6)π cm³",
+    "nota": "área da base × altura"
    }
   ],
   "visual": null,
@@ -864,7 +850,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P474e6ae3": {
   "n": "17",

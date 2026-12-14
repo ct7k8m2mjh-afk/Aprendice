@@ -565,33 +565,27 @@
    "pista": "Ache primeiro o traço do plano na base (a reta FB) e depois descubra a que altura o plano passa por cima dos vértices C e E.",
    "passos": [
     {
-     "faz": "Ache o traço na base",
-     "conta": "base ABCDEF: plano ∩ base = segmento FB",
-     "porque": "F e B estão no plano e na base, então o plano corta a base exatamente na diagonal FB, que separa o vértice A do resto.",
+     "faz": "Ache o corte na base",
+     "conta": "plano ∩ base = segmento FB",
+     "porque": "O símbolo ∩ é a interseção, o que o plano e a face têm em comum. F e B estão no plano e na base, então o plano corta a base na diagonal FB (segmento entre dois vértices não vizinhos), que separa o vértice A do resto. Cada lado da seção plana é um corte como esse numa face.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache o traço no topo",
-     "conta": "topo: reta por I paralela a FB → toca o topo só em I",
-     "porque": "Faces paralelas são cortadas por retas paralelas. A paralela a FB por I é perpendicular à diagonal maior LI e fica do lado de fora do hexágono de cima, encostando só em I.",
+     "faz": "Ache o corte no topo",
+     "conta": "plano ∩ topo = {I}",
+     "porque": "As duas bases do prisma são paralelas, e um plano corta dois planos paralelos em retas paralelas: no topo, o corte fica na reta por I paralela a FB. I está sobre D, o vértice mais longe de FB, e essa reta só encosta no hexágono de cima em I.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a altura sobre C e E",
-     "conta": "distância a FB: em C e E = s; em D = 3s/2 → altura em C = h × s/(3s/2) = 2h/3",
-     "porque": "O plano sobe de 0 (na reta FB) até h (em I, sobre D) de forma proporcional à distância até FB. C e E estão a 2/3 desse caminho, então o plano corta CH e EJ a 2h/3 de altura, dentro das arestas.",
+     "conta": "distância até FB: C e E = s | D = 3s/2 | altura em C = h × s/(3s/2) → altura em C = 2h/3",
+     "porque": "No hexágono regular de lado s, A fica a s/2 de FB, D fica a s/2 de EC, e a diagonal maior AD mede 2s: entre FB e EC sobram 2s − s/2 − s/2 = s, e D fica a s + s/2 = 3s/2 de FB. O plano sobe de 0 (na reta FB) até a altura h do prisma (em I, sobre D) na proporção da distância até FB; C e E estão a s/(3s/2) = 2/3 desse caminho, então o plano corta as arestas laterais CH e EJ (as verticais sobre C e E) a 2h/3 de altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o polígono e compare lados",
-     "conta": "seção F → B → P → I → Q; BP² = s² + (2h/3)² e PI² = s² + (h/3)² → BP > PI",
-     "porque": "São 5 vértices, então é pentágono. BP sobe 2h/3 e PI sobe só mais h/3 com o mesmo afastamento horizontal s, então BP é sempre maior que PI.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "5 vértices, lados diferentes → pentágono de lados não congruentes",
-     "porque": "Basta um par de lados diferentes para o pentágono não ser regular.",
+     "conta": "BP² = s² + (2h/3)² | PI² = s² + (h/3)² | BP² − PI² = 4h²/9 − h²/9 → BP² − PI² = h²/3",
+     "porque": "A seção tem 5 vértices, F, B, P, I e Q (P em CH e Q em EJ): é um pentágono. De B a P anda-se s na horizontal (lado BC) e sobe-se 2h/3; de P a I, s na horizontal (lado CD) e só mais h/3. Por Pitágoras, cada lado² = s² + subida². A diferença h²/3 é positiva, então BP > PI e os lados não são todos iguais: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -603,7 +597,7 @@
     "C": "Pentágono regular não confere: BP² = s² + (2h/3)² é maior que PI² = s² + (h/3)² para qualquer altura h.",
     "E": "Triângulo seria a seção se o plano fosse direto de FB até I sem cortar faces laterais; mas ele corta as arestas CH e EJ a 2h/3 de altura, ganhando mais dois vértices."
    },
-   "armadilha": "Imaginar que o plano passa só pelos três vértices citados e responder triângulo, sem ver que ele atravessa as arestas laterais CH e EJ.",
+   "armadilha": "Imaginar que o plano passa só pelos três vértices citados e responder triângulo, alternativa E, sem ver que ele atravessa as arestas laterais CH e EJ e ganha mais dois vértices.",
    "alerta": "",
    "essencial": {
     "pede": "A forma da seção do prisma hexagonal regular reto pelo plano que contém I, F e B.",
@@ -619,7 +613,7 @@
   ],
   "quadro": [
    {
-    "linha": "plano ∩ base = FB",
+    "linha": "plano ∩ base = segmento FB",
     "nota": "F e B estão na base"
    },
    {
@@ -627,20 +621,12 @@
     "nota": "paralela a FB por I só encosta em I"
    },
    {
-    "linha": "altura em C = h × s/(3s/2) = 2h/3",
+    "linha": "distância até FB: C e E = s | D = 3s/2 | altura em C = h × s/(3s/2) → altura em C = 2h/3",
     "nota": "proporção da distância até FB"
    },
    {
-    "linha": "BP² = s² + (2h/3)²",
-    "nota": "lado que sobe 2h/3"
-   },
-   {
-    "linha": "PI² = s² + (h/3)²",
-    "nota": "lado que sobe h/3"
-   },
-   {
-    "linha": "BP ≠ PI → pentágono irregular",
-    "nota": "letra D"
+    "linha": "BP² = s² + (2h/3)² | PI² = s² + (h/3)² | BP² − PI² = 4h²/9 − h²/9 → BP² − PI² = h²/3",
+    "nota": "BP maior que PI"
    }
   ],
   "visual": null,
@@ -653,7 +639,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3ba83008": {
   "n": "76",

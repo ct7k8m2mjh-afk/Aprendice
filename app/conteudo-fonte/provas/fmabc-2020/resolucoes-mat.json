@@ -537,7 +537,7 @@
     "texto": "Primeiro descubra a aresta de cada compartimento: os 32 cm de comprimento incluem três paredes de 4 cm e duas arestas. A água enche o compartimento 1 até o furo A (6 cm do fundo) e só então passa para o 2. O furo B está a 5 cm do chão, mas o fundo tem 4 cm: dentro do compartimento 2 ele fica só 1 cm acima do fundo.",
     "formulas": [
      "volume = aresta × aresta × altura da água",
-     "tempo = volume ÷ vazão",
+     "tempo = volume/vazão",
      "1 L = 1 000 cm³"
     ],
     "simbolos": [
@@ -551,39 +551,33 @@
    "passos": [
     {
      "faz": "Ache a aresta interna",
-     "conta": "32 − 3 × 4 = 20 → aresta = 20/2 = 10 cm | confere: 18 − 2 × 4 = 10",
-     "porque": "No comprimento há três paredes (duas de fora e a do meio); na largura, duas.",
+     "conta": "32 − 3 × 4 = 20 | 20/2 = 10 cm | 18 − 2 × 4 = 10 cm",
+     "porque": "A figura dá 32 cm de comprimento, 18 cm de largura e paredes e fundo de 4 cm. No comprimento há três paredes (duas de fora e a do meio) e duas arestas; na largura, duas paredes e uma aresta, o que confere.",
      "tipo": "calcular"
     },
     {
      "faz": "Encha o compartimento 1 até A",
      "conta": "10 × 10 × 6 = 600 cm³",
-     "porque": "Só depois de chegar ao furo A a água passa para o 2.",
+     "porque": "Volume de água = aresta × aresta × altura da água: 10 × 10 × 6, com o furo A a 6 cm do fundo. Só depois de chegar ao furo A a água passa para o 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Encha o compartimento 2 até B",
-     "conta": "altura de B no compartimento: 5 − 4 = 1 cm → 10 × 10 × 1 = 100 cm³",
+     "conta": "5 − 4 = 1 cm | 10 × 10 × 1 = 100 cm³",
      "porque": "B é medido do chão; descontando o fundo de 4 cm, fica 1 cm acima do fundo interno.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o tempo",
-     "conta": "700 cm³ = 0,7 L → 0,7/2 = 0,35 min = 0,35 × 60 = 21 s",
-     "porque": "A vazão é de 2 litros por minuto.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao gabarito",
-     "conta": "21 segundos → alternativa C",
-     "porque": "É quando a água começa a sair por B.",
+     "conta": "600 + 100 = 700 cm³ = 0,7 L | 0,7/2 = 0,35 min | 0,35 × 60 = 21 s",
+     "porque": "Tempo = volume/vazão, com vazão de 2 L por minuto. 1 L = 1000 cm³ (700/1000 = 0,7) e 1 min = 60 s. Em 21 s a água começa a sair por B, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 21 segundos",
    "checagem": "Em 21 s a torneira despeja 2 × 21/60 = 0,7 L = 700 cm³, exatamente 600 no compartimento 1 e 100 no 2.",
    "erradas": {
-    "A": "Quem marca A esquece o fundo de 4 cm e mede tudo a partir do chão: A a 10 cm, B a 5 cm. Dá 10×10×10 + 10×10×5 = 1 500 cm³ = 1,5 L, ou 45 s. Acima do fundo, são só 6 cm e 1 cm.",
+    "A": "45 s sai de somar o fundo em vez de descontar: B a 5 + 4 = 9 cm do fundo interno. Dá 600 + 10 × 10 × 9 = 1500 cm³ = 1,5 L, e 1,5/2 = 0,75 min = 45 s. B fica a 5 − 4 = 1 cm do fundo interno.",
     "B": "1 min e 10 s não confere: seriam cerca de 2,33 L, mais que os 0,7 L necessários.",
     "D": "1 min e 18 s não confere: seriam 2,6 L, mais que os 0,7 L necessários.",
     "E": "56 segundos não confere: seriam cerca de 1,87 L, mais que os 0,7 L necessários."
@@ -599,24 +593,24 @@
   "caminhos": [
    {
     "nome": "por segundo",
-    "ideia": "A torneira dá 2000/60 ≈ 33,3 cm³ por segundo; 700 ÷ 33,3 = 21 s."
+    "ideia": "A torneira dá 2000/60 ≈ 33,3 cm³ por segundo, e 700/33,3 ≈ 21 s."
    }
   ],
   "quadro": [
    {
-    "linha": "(32 − 3 × 4)/2 = 10",
+    "linha": "20/2 = 10 cm",
     "nota": "aresta"
    },
    {
-    "linha": "10 × 10 × 6 = 600",
+    "linha": "10 × 10 × 6 = 600 cm³",
     "nota": "até A"
    },
    {
-    "linha": "10 × 10 × (5 − 4) = 100",
+    "linha": "10 × 10 × 1 = 100 cm³",
     "nota": "até B"
    },
    {
-    "linha": "0,7/2 × 60 = 21 s",
+    "linha": "0,35 × 60 = 21 s",
     "nota": "tempo"
    }
   ],
@@ -630,7 +624,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5a24a21a": {
   "n": "79",

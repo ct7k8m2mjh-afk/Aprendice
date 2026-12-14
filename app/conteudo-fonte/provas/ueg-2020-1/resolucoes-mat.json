@@ -514,19 +514,13 @@
     {
      "faz": "Substitua na relação de Euler",
      "conta": "V − A + F = 2 → V − 2V + 8 = 2",
-     "porque": "Troque A por 2V e F por 8.",
+     "porque": "Em todo poliedro convexo vale a relação de Euler: vértices menos arestas mais faces dá 2 (V − A + F = 2). Troque A por 2V e F por 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva a equação",
      "conta": "−V + 8 = 2 → −V = −6 → V = 6",
-     "porque": "O 8 passa para o outro lado subtraindo; depois troque o sinal dos dois lados.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "V = 6 → alternativa E",
-     "porque": "A pergunta é o número de vértices.",
+     "porque": "V − 2V = −V. O 8 passa para o outro lado subtraindo; depois troque o sinal dos dois lados. São 6 vértices, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -538,7 +532,7 @@
     "C": "12 sai de trocar vértices por arestas: o octaedro tem 12 arestas (o dobro dos 6 vértices).",
     "D": "8 sai de trocar vértices por faces: o octaedro tem 8 faces, como diz o nome."
    },
-   "armadilha": "Octa indica 8 faces, não 8 vértices; e as 12 arestas também aparecem nas alternativas.",
+   "armadilha": "Ler “octa” como 8 vértices e marcar a alternativa D: o nome conta as faces (8); os vértices são 6.",
    "alerta": "",
    "essencial": {
     "pede": "O número de vértices do octaedro.",
@@ -554,20 +548,16 @@
   ],
   "quadro": [
    {
-    "linha": "F = 8 ; A = 2V",
+    "linha": "F = 8 | A = 2V",
     "nota": "dados: octaedro e condição do enunciado"
    },
    {
-    "linha": "V − 2V + 8 = 2",
-    "nota": "substitui na relação de Euler"
+    "linha": "V − A + F = 2 → V − 2V + 8 = 2",
+    "nota": "relação de Euler"
    },
    {
-    "linha": "−V = 2 − 8 → −V = −6",
-    "nota": "o 8 passa subtraindo"
-   },
-   {
-    "linha": "V = 6",
-    "nota": "troca o sinal dos dois lados"
+    "linha": "−V + 8 = 2 → −V = −6 → V = 6",
+    "nota": "o 8 passa subtraindo; troca o sinal dos dois lados"
    }
   ],
   "visual": null,
@@ -580,7 +570,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P69e52388": {
   "n": "15",
@@ -1014,8 +1007,8 @@
    "antes": {
     "texto": "Ao girar, a porta varre um cilindro: a base é o círculo do piso e a altura é a da porta. O enunciado dá o diâmetro, e a fórmula usa o raio, que é metade dele. O raio entra ao quadrado; a altura entra uma vez só.",
     "formulas": [
-     "r = d ÷ 2",
-     "V = π · r² · h"
+     "r = d/2",
+     "V = π × r² × h"
     ],
     "simbolos": [
      [
@@ -1040,67 +1033,57 @@
    "passos": [
     {
      "faz": "Tire o raio do diâmetro",
-     "conta": "r = 1,60 m ÷ 2 → r = 0,80 m",
-     "porque": "O raio vai do centro (o eixo da porta) até a borda, que é metade do diâmetro.",
+     "conta": "r = 1,60/2 → r = 0,80 m",
+     "porque": "O raio vai do centro (o eixo da porta) até a borda, que é metade do diâmetro de 1,60 m.",
      "tipo": "calcular"
     },
     {
      "faz": "Eleve o raio ao quadrado",
      "conta": "r² = 0,80 × 0,80 → r² = 0,64 m²",
-     "porque": "A área da base é π r², e o r² é o que mais engana: 0,8² não é 1,6.",
+     "porque": "A área da base é π × r², e o r² é o que mais engana: 0,8² não é 1,6.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pela altura",
-     "conta": "V = π · 0,64 · 2,30 → V = 1,472π m³",
-     "porque": "O volume do cilindro é a área da base vezes a altura: 0,64 × 2,30 = 1,472.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1,472π m³ → alternativa B",
-     "porque": "A pergunta é o volume do cilindro ocupado ao girar, que é o valor calculado.",
+     "conta": "V = π × r² × h → V = π × 0,64 × 2,30 → V = 1,472π m³",
+     "porque": "Ao girar, a porta varre um cilindro: a base é o círculo do piso e a altura é a da porta, 2,30 m. O volume do cilindro é a área da base (π × r²) vezes a altura: 0,64 × 2,30 = 1,472. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1,472π m³",
-   "checagem": "Pela fórmula com o diâmetro, V = π d² h ÷ 4 = π · 2,56 · 2,30 ÷ 4 = 5,888π ÷ 4 = 1,472π m³. Ordem de grandeza: 1,472 × 3,14 ≈ 4,6 m³, plausível para uma porta giratória.",
+   "checagem": "Pela fórmula com o diâmetro, V = (π × d² × h)/4 = (π × 2,56 × 2,30)/4 = 5,888π/4 = 1,472π m³. Ordem de grandeza: 1,472 × 3,14 ≈ 4,6 m³, plausível para uma porta giratória.",
    "erradas": {
-    "A": "3,68π m³ sai de usar o diâmetro sem elevar ao quadrado: π · 1,60 · 2,30 = 3,68π.",
-    "C": "1,84π m³ sai de esquecer o quadrado do raio: π · 0,80 · 2,30 = 1,84π.",
-    "D": "3,3856π m³ sai de multiplicar pela altura duas vezes: π · 0,64 · 2,30 · 2,30 = 3,3856π.",
-    "E": "4,232π m³ sai de trocar os papéis, elevando a altura ao quadrado: π · 0,80 · 2,30² = 4,232π."
+    "A": "3,68π m³ sai de usar o diâmetro sem elevar ao quadrado: π × 1,60 × 2,30 = 3,68π.",
+    "C": "1,84π m³ sai de esquecer o quadrado do raio: π × 0,80 × 2,30 = 1,84π.",
+    "D": "3,3856π m³ sai de multiplicar pela altura duas vezes: π × 0,64 × 2,30 × 2,30 = 3,3856π.",
+    "E": "4,232π m³ sai de trocar os papéis, elevando a altura ao quadrado: π × 0,80 × 2,30² = 4,232π."
    },
-   "armadilha": "O dado é o diâmetro: sem dividir por 2 (ou sem elevar o raio ao quadrado) o volume sai errado.",
+   "armadilha": "Esquecer de elevar o raio ao quadrado dá π × 0,80 × 2,30 = 1,84π, a alternativa C; o certo é 0,80² = 0,64, que dá 1,472π.",
    "alerta": "",
    "essencial": {
     "pede": "O volume do cilindro que a porta varre, com diâmetro 1,60 m e altura 2,30 m.",
-    "chave": "r = 0,80 m e V = π · 0,64 · 2,30 = 1,472π m³.",
+    "chave": "r = 0,80 m e V = π × 0,64 × 2,30 = 1,472π m³.",
     "cuidado": "Divida o diâmetro por 2 e eleve o raio, não a altura, ao quadrado."
    }
   },
   "caminhos": [
    {
     "nome": "pelo diâmetro",
-    "ideia": "Use V = π d² h ÷ 4: π · 2,56 · 2,30 ÷ 4 = 1,472π m³, sem passar pelo raio."
+    "ideia": "Use V = (π × d² × h)/4: (π × 2,56 × 2,30)/4 = 1,472π m³, sem passar pelo raio."
    }
   ],
   "quadro": [
    {
-    "linha": "r = 1,60 ÷ 2 = 0,80 m",
+    "linha": "r = 1,60/2 → r = 0,80 m",
     "nota": "raio é metade do diâmetro"
    },
    {
-    "linha": "r² = 0,80² = 0,64 m²",
+    "linha": "r² = 0,80 × 0,80 → r² = 0,64 m²",
     "nota": "raio ao quadrado"
    },
    {
-    "linha": "V = π · 0,64 · 2,30",
+    "linha": "V = π × r² × h → V = π × 0,64 × 2,30 → V = 1,472π m³",
     "nota": "base vezes altura"
-   },
-   {
-    "linha": "V = 1,472π m³",
-    "nota": "alternativa B"
    }
   ],
   "visual": null,
@@ -1113,7 +1096,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3a507027": {
   "n": "22",

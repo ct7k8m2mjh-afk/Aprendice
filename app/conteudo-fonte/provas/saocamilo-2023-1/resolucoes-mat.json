@@ -339,8 +339,8 @@
    "antes": {
     "texto": "A face quadrada ABEH tem área 16, então o lado é 4; a aresta EF mede 6. M (centro da face EFGH) e N (meio de FG) estão na linha que liga os pontos médios de EH e de FG. Chame de Q o ponto médio de EH: Q, M e N ficam alinhados, numa reta perpendicular à face ABEH. A pirâmide MABN é a pirâmide ABQN menos a pirâmide ABQM.",
     "formulas": [
-     "volume da pirâmide = área da base × altura ÷ 3",
-     "área do triângulo = base × altura ÷ 2"
+     "volume da pirâmide = (área da base × altura)/3",
+     "área do triângulo = (base × altura)/2"
     ],
     "simbolos": [
      [
@@ -352,45 +352,45 @@
    "pista": "Procure um ponto da face ABEH que fique alinhado com M e N.",
    "passos": [
     {
-     "faz": "Leia as medidas",
-     "conta": "AB = 4 | EH = 4 | EF = 6 | QM = 3 | QN = 6",
-     "porque": "Face de área 16 tem lado 4; QN é paralelo a EF e vai até o meio de FG, por isso mede 6, e M fica no meio dele.",
+     "faz": "Leia as medidas e marque o ponto Q",
+     "conta": "AB = √16 = 4 | QN = EF = 6 | QM = 6/2 = 3",
+     "porque": "A face ABEH é um quadrado de área 16, então o lado é √16 = 4. Chame de Q o ponto médio da aresta EH: o segmento QN liga os meios de EH e de FG, é paralelo a EF e mede 6; o centro M da face EFGH fica no meio dele, a 3 de Q.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a base ABQ",
-     "conta": "área(ABQ) = (4 · 4)/2 = 8 cm²",
-     "porque": "Q está na aresta EH, oposta a AB no quadrado, a 4 cm de AB.",
+     "faz": "Calcule a área do triângulo ABQ",
+     "conta": "área(ABQ) = (4 × 4)/2 = 8",
+     "porque": "O triângulo ABQ está na face ABEH: a base é AB = 4, e Q, na aresta EH oposta a AB, fica a 4 cm dela (o lado do quadrado). Área do triângulo = (base × altura)/2, em cm².",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a pirâmide ABQN",
-     "conta": "(8 · 6)/3 = 16 cm³",
-     "porque": "A reta QN é perpendicular à face ABEH, então QN = 6 é a altura dessa pirâmide.",
+     "faz": "Calcule o volume da pirâmide ABQN",
+     "conta": "V(ABQN) = (8 × 6)/3 = 16",
+     "porque": "Volume da pirâmide = (área da base × altura)/3. A base é ABQ; QN é paralelo à aresta EF, que é perpendicular à face ABEH, então QN = 6 é a altura (a distância de N ao plano da base).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a pirâmide ABQM",
-     "conta": "(8 · 3)/3 = 8 cm³",
-     "porque": "Mesma base; M está a 3 cm da face ABEH.",
+     "faz": "Calcule o volume da pirâmide ABQM",
+     "conta": "V(ABQM) = (8 × 3)/3 = 8",
+     "porque": "Mesma base ABQ; M está no segmento QN, a QM = 3 cm da face ABEH, e essa é a altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia e conclua",
-     "conta": "16 − 8 = 8 cm³ → alternativa A",
-     "porque": "Como M está no segmento QN, a pirâmide ABQN se divide em ABQM e MABN.",
+     "conta": "V(MABN) = 16 − 8 = 8",
+     "porque": "Como M está no segmento QN, o plano ABM corta a pirâmide ABQN em duas: ABQM e MABN. O volume pedido é a diferença, 8 cm³.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 8 cm³.",
-   "checagem": "Por coordenadas: A = (0, 0, 0), B = (0, 4, 0), M = (3, 2, 4) e N = (6, 2, 4). O volume é o módulo do determinante dos vetores AB, AM e AN dividido por 6: 48 ÷ 6 = 8 cm³.",
+   "checagem": "Por coordenadas: A = (0, 0, 0), B = (0, 4, 0), M = (3, 2, 4) e N = (6, 2, 4). O volume é o módulo do determinante dos vetores AB, AM e AN dividido por 6: 48/6 = 8 cm³.",
    "erradas": {
     "B": "6 cm³ não confere: a pirâmide MABN é ABQN (16 cm³) menos ABQM (8 cm³); para dar 6, a parte retirada teria de valer 10 cm³.",
     "C": "4 cm³ não confere: exigiria tirar 12 cm³ de ABQN, mas ABQM, com M no meio de QN, vale exatamente metade, 8 cm³.",
-    "D": "10 sai de tomar MN = 3 como altura sobre a base ABM, de área 10 cm²: (10 · 3) ÷ 3 = 10; mas MN não é perpendicular ao plano ABM.",
+    "D": "10 sai de tomar MN = 3 como altura sobre a base ABM: o triângulo ABM tem base AB = 4 e altura 5 (de M até AB, √(3² + 4²) = 5), área 10 cm², e (10 × 3)/3 = 10. Mas MN não é perpendicular ao plano ABM, então não é a altura dessa pirâmide.",
     "E": "2 cm³ não confere: exigiria tirar 14 cm³ de ABQN, mas ABQM vale 8 cm³."
    },
-   "armadilha": "Procurar a altura da pirâmide MABN diretamente; o caminho fácil é completar até a pirâmide ABQN e subtrair.",
+   "armadilha": "Tomar MN = 3 como altura da pirâmide sobre a base ABM (área 10 cm²) dá (10 × 3)/3 = 10 cm³, alternativa D; MN não é perpendicular ao plano ABM. O caminho seguro é completar até a pirâmide ABQN e tirar ABQM: 16 − 8 = 8 cm³.",
    "alerta": "",
    "essencial": {
     "pede": "O volume da pirâmide de vértices M, A, B e N.",
@@ -401,29 +401,25 @@
   "caminhos": [
    {
     "nome": "arestas reversas",
-    "ideia": "AB e MN são perpendiculares e distam 4; volume = AB · MN · 4 ÷ 6 = 4 · 3 · 4 ÷ 6 = 8."
+    "ideia": "AB e MN são perpendiculares e a distância entre as duas retas é 4, então volume = (AB × MN × 4)/6 = (4 × 3 × 4)/6 = 8."
    }
   ],
   "quadro": [
    {
-    "linha": "área(ABQ) = (4 · 4)/2 = 8 cm²",
-    "nota": "base comum"
+    "linha": "área(ABQ) = (4 × 4)/2 = 8",
+    "nota": "base comum, em cm²"
    },
    {
-    "linha": "V(ABQN) = (8 · 6)/3 = 16 cm³",
+    "linha": "V(ABQN) = (8 × 6)/3 = 16",
     "nota": "altura QN = 6"
    },
    {
-    "linha": "V(ABQM) = (8 · 3)/3 = 8 cm³",
+    "linha": "V(ABQM) = (8 × 3)/3 = 8",
     "nota": "altura QM = 3"
    },
    {
-    "linha": "V(MABN) = 16 − 8",
-    "nota": "subtrai as pirâmides"
-   },
-   {
-    "linha": "V(MABN) = 8 cm³",
-    "nota": "resultado"
+    "linha": "V(MABN) = 16 − 8 = 8",
+    "nota": "volume em cm³"
    }
   ],
   "visual": null,
@@ -436,7 +432,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paf67ed4e": {
   "n": "40",

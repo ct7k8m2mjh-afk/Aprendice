@@ -645,8 +645,10 @@
     "texto": "É uma questão de testar cada afirmação com uma conta curta ou um contraexemplo. Lembre que volume tem três dimensões, que poliedro só tem faces planas poligonais e que cone e cilindro de mesma base e mesma altura têm volumes na razão 1 para 3.",
     "formulas": [
      "volume do cubo = a³",
-     "volume do cilindro = B · h ; volume do cone = (B · h)/3",
-     "diagonal da face = a√2 ; diagonal do cubo = a√3"
+     "volume do cilindro = B × h",
+     "volume do cone = (B × h)/3",
+     "diagonal da face = a√2",
+     "diagonal do cubo = a√3"
     ],
     "simbolos": [
      [
@@ -671,32 +673,36 @@
    "passos": [
     {
      "faz": "Teste A: dobrar a aresta do cubo",
-     "conta": "a³ → (2a)³ = 8a³",
-     "porque": "O 2 multiplica as três dimensões: o volume fica 8 vezes maior, não 4.",
+     "conta": "(2a)³ = 2a × 2a × 2a → (2a)³ = 8a³",
+     "porque": "Volume do cubo = a³. Dobrar a aresta multiplica por 2 as três dimensões: o volume fica 8 vezes maior, não 4.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste B e E pelas definições",
-     "conta": "círculo não é polígono → cilindro não é poliedro | cubo de aresta 1: diagonal = √3 ≈ 1,73 × face = √2 ≈ 1,41",
-     "porque": "Poliedro só tem faces poligonais planas; o cilindro tem superfície curva. A diagonal do cubo é sempre maior que a da face.",
+     "faz": "Teste B pela definição",
+     "porque": "Poliedro é sólido limitado só por polígonos planos. O cilindro tem bases circulares (círculo não é polígono) e superfície lateral curva: é corpo redondo.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste D com um contraexemplo",
-     "conta": "cubo 2 × 2 × 2: V = 8, área = 6 · 4 = 24 | caixa 1 × 1 × 8: V = 8, área = 2 · (1 + 8 + 8) = 34",
-     "porque": "Mesmo volume, áreas diferentes: basta um exemplo para derrubar o \"obrigatoriamente\".",
+     "faz": "Teste E com aresta 1",
+     "conta": "diagonal da face = √(1² + 1²) → diagonal da face = √2 ≈ 1,41 | diagonal do cubo = √((√2)² + 1²) → diagonal do cubo = √3 ≈ 1,73",
+     "porque": "Pitágoras: hipotenusa² = soma dos quadrados dos catetos. A diagonal da face é a hipotenusa de catetos 1 e 1; a do cubo é a hipotenusa de catetos √2 (diagonal da face) e 1 (aresta). √3 é maior que √2: as diagonais não são iguais.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Teste D: cubo 2 × 2 × 2 e caixa 1 × 1 × 8",
+     "conta": "cubo: V = 2 × 2 × 2 = 8 | área = 6 × (2 × 2) = 24 | caixa: V = 1 × 1 × 8 = 8 | área = 2 × (1 × 1 + 1 × 8 + 1 × 8) = 34",
+     "porque": "Volume da caixa = comprimento × largura × altura; a área da superfície é a soma das 6 faces, que vêm em pares iguais. Mesmo volume, áreas diferentes: basta um exemplo para derrubar o \"obrigatoriamente\".",
      "tipo": "eliminar"
     },
     {
      "faz": "Confirme C pela razão dos volumes",
-     "conta": "V cone/V cilindro = ((B · h)/3)/(B · h) = 1/3",
-     "porque": "Com mesma área da base e mesma altura, o B·h cancela e sobra 1/3.",
+     "conta": "V cone/V cilindro = ((B × h)/3)/(B × h) → V cone/V cilindro = 1/3",
+     "porque": "Volume do cilindro = B × h e volume do cone = (B × h)/3, com B a área da base e h a altura. Com a mesma base e a mesma altura, o B × h cancela e sobra 1/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "C verdadeira → alternativa C",
-     "porque": "É a única afirmação que vale sempre, dentro da condição que ela mesma impõe.",
+     "porque": "É a única afirmação que vale sempre, dentro da condição que ela mesma impõe: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -712,7 +718,7 @@
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta sobre propriedades dos sólidos.",
-    "chave": "Cone e cilindro de mesma base e altura: (B·h/3) ÷ (B·h) = 1/3.",
+    "chave": "Cone e cilindro de mesma base e altura: ((B × h)/3)/(B × h) = 1/3.",
     "cuidado": "Dobrar a aresta multiplica o volume por 8, e um único contraexemplo derruba uma afirmação com \"obrigatoriamente\"."
    }
   },
@@ -725,19 +731,19 @@
   "quadro": [
    {
     "linha": "(2a)³ = 8a³",
-    "nota": "A: o volume octuplica"
+    "nota": "o volume octuplica"
    },
    {
-    "linha": "cubo 2×2×2: área 24 ; caixa 1×1×8: área 34",
-    "nota": "D: mesmo volume 8, áreas diferentes"
+    "linha": "diagonal do cubo = √3 ≈ 1,73",
+    "nota": "maior que a da face, √2 ≈ 1,41"
    },
    {
-    "linha": "√3 ≈ 1,73 ≠ √2 ≈ 1,41",
-    "nota": "E: diagonal do cubo × diagonal da face"
+    "linha": "área = 2 × (1 × 1 + 1 × 8 + 1 × 8) = 34",
+    "nota": "mesmo volume 8, áreas 24 e 34"
    },
    {
-    "linha": "((B · h)/3)/(B · h) = 1/3",
-    "nota": "C: o B·h cancela"
+    "linha": "V cone/V cilindro = 1/3",
+    "nota": "o B × h cancela"
    }
   ],
   "visual": null,
@@ -750,6 +756,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

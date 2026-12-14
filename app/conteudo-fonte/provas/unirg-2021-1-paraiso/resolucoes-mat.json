@@ -339,8 +339,8 @@
    "antes": {
     "texto": "Veja quantos pacotes cabem em cada direção da caixa: as medidas da caixa são o dobro das do pacote. Depois divida os 100 pacotes pela capacidade de uma caixa e arredonde para cima, porque não existe meia caixa.",
     "formulas": [
-     "pacotes por caixa = (40 ÷ 20) × (40 ÷ 20) × (60 ÷ 30)",
-     "caixas = 100 ÷ pacotes por caixa, arredondado para cima"
+     "pacotes por caixa = (40/20) × (40/20) × (60/30)",
+     "caixas = 100/(pacotes por caixa), arredondado para cima"
     ],
     "simbolos": [
      [
@@ -354,65 +354,55 @@
     {
      "faz": "Conte os pacotes por caixa",
      "conta": "(40/20) × (40/20) × (60/30) → 2 × 2 × 2 → 8",
-     "porque": "Cada medida da caixa comporta exatamente 2 pacotes enfileirados.",
+     "porque": "Cada medida da caixa é o dobro da medida do pacote: cabem 2 pacotes enfileirados em cada direção, e o total é o produto.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida o total",
+     "faz": "Divida o total pela capacidade",
      "conta": "100/8 → 12,5",
      "porque": "São 12 caixas cheias e ainda sobram pacotes.",
      "tipo": "calcular"
     },
     {
      "faz": "Arredonde para cima",
-     "conta": "12 caixas → 96 pacotes; 13 caixas → 104 pacotes",
-     "porque": "12 caixas deixam 4 pacotes de fora; a 13ª caixa leva o resto.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "13 caixas → alternativa C",
-     "porque": "É a menor quantidade que leva os 100 pacotes.",
+     "conta": "12 × 8 = 96 | 13 × 8 = 104",
+     "porque": "12 caixas levam 96 pacotes e deixam 4 de fora. Com 13 caixas cabem 104, e os 100 pacotes vão todos: 13 caixas, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 13 caixas",
-   "checagem": "Pelo volume: a caixa tem 40 × 40 × 60 = 96.000 cm³ e o pacote 20 × 20 × 30 = 12.000 cm³; 96.000 ÷ 12.000 = 8, então nenhuma arrumação põe mais de 8 pacotes numa caixa.",
+   "checagem": "Pelo volume: a caixa tem 40 × 40 × 60 = 96000 cm³ e o pacote 20 × 20 × 30 = 12000 cm³. Como 96000/12000 = 8, nenhuma arrumação põe mais de 8 pacotes numa caixa.",
    "erradas": {
     "A": "7 caixas não confere: 7 × 8 = 56 pacotes, bem menos que 100.",
     "B": "10 caixas não confere: 10 × 8 = 80 pacotes, faltam 20.",
     "D": "16 caixas levam os pacotes, mas não é o mínimo: 13 caixas já comportam 104 pacotes."
    },
-   "armadilha": "12,5 não é resposta: meia caixa não existe, então são 13.",
+   "armadilha": "16 caixas (alternativa D) também levam os 100 pacotes, mas a pergunta pede a MENOR quantidade: 100/8 = 12,5 sobe para 13, porque não existe meia caixa.",
    "alerta": "",
    "essencial": {
     "pede": "O menor número de caixas para 100 pacotes.",
-    "chave": "Cabem 2 × 2 × 2 = 8 por caixa; 100 ÷ 8 = 12,5, logo 13 caixas.",
+    "chave": "Cabem 2 × 2 × 2 = 8 por caixa | 100/8 = 12,5, logo 13 caixas.",
     "cuidado": "Arredonde para cima."
    }
   },
   "caminhos": [
    {
     "nome": "pelo volume",
-    "ideia": "96.000 cm³ ÷ 12.000 cm³ = 8 pacotes por caixa; 100 ÷ 8 = 12,5, arredonda para 13."
+    "ideia": "96000/12000 = 8 pacotes por caixa | 100/8 = 12,5, arredonda para 13."
    }
   ],
   "quadro": [
    {
-    "linha": "(40/20) · (40/20) · (60/30) = 8",
+    "linha": "(40/20) × (40/20) × (60/30) → 2 × 2 × 2 → 8",
     "nota": "pacotes por caixa"
    },
    {
-    "linha": "100/8 = 12,5",
+    "linha": "100/8 → 12,5",
     "nota": "caixas necessárias"
    },
    {
-    "linha": "12 · 8 = 96 < 100",
-    "nota": "12 não bastam"
-   },
-   {
-    "linha": "13 · 8 = 104 ≥ 100",
-    "nota": "13 caixas"
+    "linha": "12 × 8 = 96 | 13 × 8 = 104",
+    "nota": "13 caixas bastam"
    }
   ],
   "visual": null,
@@ -425,7 +415,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P93516b5f": {
   "n": "40",
