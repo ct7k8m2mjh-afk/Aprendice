@@ -710,13 +710,13 @@
    "passos": [
     {
      "faz": "Conte as opções do 1º lance",
-     "conta": "8 peças × 2 avanços = 16",
-     "porque": "Qualquer peça pode ser a primeira a se mexer, e no primeiro movimento ela escolhe avançar uma ou duas casas.",
+     "conta": "8 × 2 = 16",
+     "porque": "Qualquer uma das 8 peças pode ser a primeira a se mexer, e no primeiro movimento ela escolhe avançar uma ou duas casas: 2 opções por peça.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as opções do 2º lance",
-     "conta": "mesma peça: 1 | outra peça: 7 × 2 = 14 → 1 + 14 = 15",
+     "conta": "mesma peça: 1 | outra peça: 7 × 2 = 14\n1 + 14 = 15",
      "porque": "A peça que já se mexeu só anda uma casa; cada uma das outras 7 ainda está no primeiro movimento e tem duas opções. Os dois casos se excluem, então se somam.",
      "tipo": "calcular"
     },
@@ -729,25 +729,19 @@
     {
      "faz": "Junte os dois jogadores",
      "conta": "240 × 240 = 57 600",
-     "porque": "O outro jogador tem as mesmas regras e as mesmas 240 sequências, e cada sequência de um combina com cada sequência do outro.",
+     "porque": "O outro jogador tem as mesmas regras e as mesmas 240 sequências, e cada sequência de um combina com cada sequência do outro. São 57 600 sequências: alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o total à alternativa",
-     "conta": "57 600 sequências → alternativa A",
-     "porque": "É o número de sequências dos dois primeiros lances de cada jogador, que é o pedido.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 57 600 sequências",
    "checagem": "Teste o modelo na figura 2: lá cada jogador mexeu duas peças das pontas, cada uma avançando duas casas de uma vez. A única escolha é a ordem das duas peças: 2 ordens para as brancas × 2 para as pretas = 4 sequências, exatamente as 4 que o enunciado diz.",
    "erradas": {
-    "B": "53 760 não confere: 53 760 não é o quadrado de nenhum número inteiro (231² = 53 361 e 232² = 53 824), mas os dois jogadores têm as mesmas regras, então o total é um número de opções ao quadrado.",
+    "B": "53 760 sai de, no 2º lance de um dos jogadores, contar só as outras peças (7 × 2 = 14) e esquecer que a peça já mexida pode andar mais uma casa: 240 × (16 × 14) = 240 × 224 = 53 760. Nos dois jogadores o 2º lance tem 1 + 14 = 15 opções.",
     "C": "43 680 sai de tratar os 4 lances como escolhas sem repetição entre as 16 opções: 16 × 15 × 14 × 13 = 43 680. Cada jogador tem as suas próprias 16 opções, e o 2º lance segue a regra da peça já mexida.",
-    "D": "60 436 não confere: não é o quadrado de nenhum número inteiro (245² = 60 025 e 246² = 60 516), e o total, com regras iguais para os dois jogadores, tem de ser um quadrado.",
+    "D": "60 436 não confere: nenhuma contagem dos lances chega a esse valor. O engano que chega perto é dar 16 opções a todos os lances (65 536, alternativa E). O teste que derruba: com as mesmas regras para os dois jogadores, o total é um número ao quadrado (240 × 240), e 60 436 não é quadrado (245² = 60 025 e 246² = 60 516).",
     "E": "65 536 sai de dar 16 opções a cada um dos 4 lances: 16 × 16 × 16 × 16 = 65 536. Esquece que a peça que já andou só pode avançar uma casa: no 2º lance são 15 opções, não 16."
    },
-   "armadilha": "No 2º lance a peça que já se moveu tem uma opção só, e não duas: quem dá 16 opções de novo chega a 65 536.",
+   "armadilha": "No 2º lance a peça que já se mexeu só anda uma casa. Quem dá de novo 16 opções a cada lance faz 16 × 16 × 16 × 16 = 65 536, a alternativa E; são 16 × 15 = 240 por jogador.",
    "alerta": "Pela figura 1, as peças começam nas fileiras 1 e 8. Em dois lances, uma peça avança no máximo três casas (até a fileira 4 de um lado e a 5 do outro), então nenhuma peça chega a bloquear outra e a regra de bloqueio não muda a conta.",
    "essencial": {
     "pede": "O número de sequências diferentes nos dois primeiros lances de cada jogador.",
@@ -763,12 +757,12 @@
   ],
   "quadro": [
    {
-    "linha": "1º lance: 8 × 2 = 16",
-    "nota": "8 peças, cada uma anda 1 ou 2 casas"
+    "linha": "8 × 2 = 16",
+    "nota": "1º lance: 8 peças, cada uma anda 1 ou 2 casas"
    },
    {
-    "linha": "2º lance: 1 + 7 × 2 = 15",
-    "nota": "mesma peça anda 1; outra peça anda 1 ou 2"
+    "linha": "1 + 14 = 15",
+    "nota": "2º lance: mesma peça anda 1; outra peça anda 1 ou 2"
    },
    {
     "linha": "16 × 15 = 240",
@@ -789,7 +783,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pab2325ac": {
   "n": "20",

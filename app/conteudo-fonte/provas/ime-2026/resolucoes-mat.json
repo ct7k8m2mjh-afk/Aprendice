@@ -1574,7 +1574,7 @@
     "formulas": [
      "pares da diagonal: n, cada um com 2 escolhas (entra ou não)",
      "grupos {(x, y), (y, x)} com x ≠ y: (n² − n)/2, cada um com 3 escolhas",
-     "total = 2^n · 3^((n² − n)/2)"
+     "total = 2^n × 3^((n² − n)/2)"
     ],
     "simbolos": [
      [
@@ -1595,48 +1595,42 @@
    "passos": [
     {
      "faz": "Conte as escolhas na diagonal",
-     "conta": "n pares (x, x), 2 escolhas cada → 2^n",
-     "porque": "Se x = y, a condição já é satisfeita: cada (x, x) pode entrar ou não, sem restrição.",
+     "conta": "2 × 2 × … × 2 (n vezes) = 2^n",
+     "porque": "Uma relação sobre S é uma escolha de quais pares ordenados (x, y), entre os n × n = n² possíveis, entram nela; (x, y) ∈ R quer dizer que o par (x, y) está em R. Os n pares (x, x), de elementos iguais, formam a diagonal. Se x = y, a antissimetria já vale: cada (x, x) pode entrar ou não, 2 escolhas.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os grupos de elementos distintos",
-     "conta": "n² − n pares fora da diagonal → (n² − n)/2 grupos {(x, y), (y, x)}",
-     "porque": "Dos n² pares, n estão na diagonal; os outros se juntam de dois em dois, (x, y) com (y, x).",
+     "conta": "n² − n → (n² − n)/2",
+     "porque": "Dos n² pares, n estão na diagonal; os outros n² − n se juntam de dois em dois, (x, y) com (y, x): são (n² − n)/2 grupos.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as escolhas de cada grupo",
-     "conta": "nenhum | só (x, y) | só (y, x) → 3 escolhas (os dois juntos não pode)",
-     "porque": "Ter os dois pares com x ≠ y fere a antissimetria; as outras três situações são permitidas.",
+     "conta": "nenhum | só (x, y) | só (y, x)",
+     "porque": "São 3 escolhas por grupo; ter os dois pares com x ≠ y fere a antissimetria, que só deixa (x, y) e (y, x) juntos quando x = y.",
      "tipo": "localizar"
     },
     {
      "faz": "Multiplique as escolhas",
-     "conta": "2^n · 3^((n² − n)/2)",
-     "porque": "As decisões são independentes, então pelo princípio multiplicativo multiplicam-se.",
+     "conta": "2^n × 3^((n² − n)/2)",
+     "porque": "As decisões são independentes, então pelo princípio multiplicativo multiplicam-se. É a expressão da alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue a fórmula à alternativa",
-     "conta": "2^n · 3^((n² − n)/2) → alternativa D",
-     "porque": "É exatamente a expressão da alternativa D.",
-     "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa D — 2^n · 3^((n² − n)/2)",
-   "checagem": "Teste n = 2, S = {1, 2}: a fórmula dá 2² · 3¹ = 12. Contando todas as 16 relações, só as 4 que têm (1, 2) e (2, 1) juntos falham: 16 − 4 = 12. Fecha.",
+   "resposta": "Alternativa D — 2^n × 3^((n² − n)/2)",
+   "checagem": "Teste n = 2, S = {1, 2}: a fórmula dá 2² × 3¹ = 12. Contando todas as 16 relações, só as 4 que têm (1, 2) e (2, 1) juntos falham: 16 − 4 = 12. Fecha.",
    "erradas": {
     "A": "2^n sai de contar só a diagonal, esquecendo os pares de elementos distintos. Para n = 2 daria 4, mas são 12.",
     "B": "2^((n² + n)/2) sai de dar 2 escolhas a cada grupo e à diagonal, que é a contagem das relações simétricas. Para n = 2 daria 8, não 12.",
-    "C": "2^(n²) · 3^(n/2) não confere: para n = 1 daria 2 · √3, que nem é inteiro, mas um conjunto de 1 elemento tem 2 relações.",
-    "E": "2^n · 3^((n² + n)/2) não confere: para n = 1 daria 2 · 3 = 6, mas um conjunto de 1 elemento só tem 2 relações ao todo."
+    "C": "2^(n²) × 3^(n/2) não confere: para n = 1 daria 2 × √3, que nem é inteiro, mas um conjunto de 1 elemento tem 2 relações.",
+    "E": "2^n × 3^((n² + n)/2) não confere: para n = 1 daria 2 × 3 = 6, mas um conjunto de 1 elemento só tem 2 relações ao todo."
    },
-   "armadilha": "A antissimetria não obriga escolher um dos dois pares: ficar sem nenhum também vale, por isso são 3 escolhas por grupo, não 2.",
+   "armadilha": "Achar que a antissimetria obriga escolher um dos dois pares (2 escolhas por grupo) dá 2^n × 2^((n² − n)/2) = 2^((n² + n)/2), a alternativa B; ficar sem nenhum dos dois também vale, então são 3 escolhas por grupo.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas relações binárias antissimétricas existem num conjunto de n elementos.",
-    "chave": "Diagonal livre (2^n) e cada um dos (n² − n)/2 grupos {(x, y), (y, x)} com 3 escolhas: 2^n · 3^((n² − n)/2).",
+    "chave": "Diagonal livre (2^n) e cada um dos (n² − n)/2 grupos {(x, y), (y, x)} com 3 escolhas: 2^n × 3^((n² − n)/2).",
     "cuidado": "Separe a diagonal dos pares distintos e conte a opção de não pôr nenhum par."
    }
   },
@@ -1648,19 +1642,19 @@
   ],
   "quadro": [
    {
-    "linha": "diagonal: 2^n",
-    "nota": "cada (x, x) entra ou não"
+    "linha": "2 × 2 × … × 2 (n vezes) = 2^n",
+    "nota": "diagonal: cada (x, x) entra ou não"
    },
    {
-    "linha": "grupos: (n² − n)/2",
+    "linha": "n² − n → (n² − n)/2",
     "nota": "pares com x ≠ y, de dois em dois"
    },
    {
-    "linha": "cada grupo: 3 escolhas",
-    "nota": "nenhum, só (x, y), só (y, x)"
+    "linha": "nenhum | só (x, y) | só (y, x)",
+    "nota": "3 escolhas por grupo"
    },
    {
-    "linha": "total = 2^n · 3^((n² − n)/2)",
+    "linha": "2^n × 3^((n² − n)/2)",
     "nota": "princípio multiplicativo"
    }
   ],
@@ -1674,7 +1668,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdbcacf6b": {
   "n": "4",

@@ -950,38 +950,32 @@
     },
     {
      "faz": "Pinte A e D",
-     "conta": "A: 6 cores → D: 1 (a mesma de A)",
-     "porque": "Escolhida a cor de A, a de D está decidida.",
+     "conta": "A: 6 | D: 1",
+     "porque": "Escolhida a cor de A (6 opções), a de D está decidida: é a mesma.",
      "tipo": "calcular"
     },
     {
      "faz": "Pinte B, C e E",
-     "conta": "B ≠ A: 5 | C ≠ B e C ≠ D: 4 | E ≠ D = A: 5",
-     "porque": "C foge de duas cores diferentes (B e D). E é vizinho de D e de A, que têm a mesma cor, então perde só 1 cor.",
+     "conta": "B: 6 − 1 = 5 | C: 6 − 2 = 4 | E: 6 − 1 = 5",
+     "porque": "B foge da cor de A. C foge de duas cores diferentes (B e D). E é vizinho de D e de A, que têm a mesma cor, então perde só 1 cor.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique",
-     "conta": "6 · 5 · 4 · 5 = 600",
-     "porque": "Princípio multiplicativo: as escolhas são feitas em sequência.",
+     "conta": "6 × 5 × 4 × 5 = 600",
+     "porque": "Princípio multiplicativo: as escolhas são feitas em sequência. São 600 maneiras, alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "600 maneiras → alternativa D",
-     "porque": "Todas as restrições já foram usadas na contagem.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 600 maneiras",
-   "checagem": "Conte em outra ordem: A (6, e D junto), E (5), B (5: foge só de A, e pode repetir a cor de E, que não é vizinho dele) e C (4: foge de B e de D). 6 · 5 · 5 · 4 = 600. Fecha.",
+   "checagem": "Conte em outra ordem: A (6, e D junto), E (5), B (5: foge só de A, e pode repetir a cor de E, que não é vizinho dele) e C (4: foge de B e de D). 6 × 5 × 5 × 4 = 600. Fecha.",
    "erradas": {
-    "A": "360 = 6 · 5 · 4 · 3 sai de tirar de E três cores, como se ele fosse vizinho também de B e de C (fugindo de 3 cores); E só encosta em D e A, que têm a mesma cor.",
-    "B": "480 = 6 · 5 · 4 · 4 sai de tirar de E duas cores, como se A e D tivessem cores diferentes; como A = D, E perde só uma.",
-    "C": "540 não confere: 540 ÷ (6 · 5) = 18, e C e E juntos têm 4 · 5 = 20 combinações.",
-    "E": "720 = 6 · 5 · 4 · 3 · 2 sai de pintar os 5 setores com cores todas diferentes, o que contraria A e D com a mesma cor."
+    "A": "360 = 6 × 5 × 4 × 3 sai de tirar de E três cores, como se ele fosse vizinho também de B e de C (fugindo de 3 cores); E só encosta em D e A, que têm a mesma cor.",
+    "B": "480 = 6 × 5 × 4 × 4 sai de tirar de E duas cores, como se A e D tivessem cores diferentes; como A = D, E perde só uma.",
+    "C": "540 não confere: 540/(6 × 5) = 18, e C e E juntos têm 4 × 5 = 20 combinações. O engano que chega perto é tirar de E duas cores (480, alternativa B); o teste: E só foge da cor de A = D, 5 opções.",
+    "E": "720 = 6 × 5 × 4 × 3 × 2 sai de pintar os 5 setores com cores todas diferentes, o que contraria A e D com a mesma cor."
    },
-   "armadilha": "E é vizinho de D e de A, mas como os dois têm a mesma cor, E perde só uma opção: são 5, não 4.",
+   "armadilha": "Tirar de E duas cores, uma por vizinho, dá 6 × 5 × 4 × 4 = 480, a alternativa B; como A e D têm a mesma cor, E perde só uma: 5 opções.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas pinturas com A e D da mesma cor e vizinhos de cores diferentes.",
@@ -992,13 +986,13 @@
   "caminhos": [
    {
     "nome": "pelos pares",
-    "ideia": "A=D (6) e B (5); depois C e E são independentes: C tem 4 e E tem 5, total 6 · 5 · 20 = 600."
+    "ideia": "A=D (6) e B (5); depois C e E são independentes: C tem 4 e E tem 5, total 6 × 5 × 20 = 600."
    }
   ],
   "quadro": [
    {
-    "linha": "A: 6 | D = A",
-    "nota": "D não tem escolha"
+    "linha": "A: 6 | D: 1",
+    "nota": "D repete a cor de A"
    },
    {
     "linha": "B: 6 − 1 = 5",
@@ -1013,7 +1007,7 @@
     "nota": "foge de D = A"
    },
    {
-    "linha": "6 · 5 · 4 · 5 = 600",
+    "linha": "6 × 5 × 4 × 5 = 600",
     "nota": "princípio multiplicativo"
    }
   ],
@@ -1027,6 +1021,9 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
