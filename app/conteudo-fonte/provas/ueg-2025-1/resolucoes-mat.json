@@ -19,33 +19,39 @@
    "pista": "Preencha o diagrama de dentro para fora, começando pelos 3 que gostam dos três.",
    "passos": [
     {
-     "faz": "Centro",
+     "faz": "Comece pelo centro do diagrama",
      "conta": "F ∩ V ∩ B = 3",
-     "porque": "Dado.",
+     "porque": "Desenhe três círculos que se cruzam: F (futebol), V (vôlei) e B (basquete); cada região é um grupo sem repetição. Os 3 que gostam dos três esportes (enunciado) ficam no centro, a parte comum aos três círculos.",
      "tipo": "calcular"
     },
     {
-     "faz": "F e V sem B",
+     "faz": "Separe futebol e vôlei sem basquete",
      "conta": "13 − 3 = 10",
-     "porque": "Tira o centro.",
+     "porque": "Os 13 que gostam de futebol e vôlei (enunciado) incluem os 3 que gostam também de basquete.",
      "tipo": "calcular"
     },
     {
-     "faz": "Só vôlei",
+     "faz": "Ache só vôlei",
      "conta": "27 − 10 − 3 = 14",
-     "porque": "Sem outras interseções com B.",
+     "porque": "Dos 27 de vôlei, tire os que também gostam de futebol (10 + 3). O enunciado não dá ninguém com vôlei e basquete fora do centro: a leitura oficial considera essa região vazia.",
      "tipo": "calcular"
     },
     {
-     "faz": "Total",
-     "conta": "só F: 19 − 13 = 6; só B: 12 − 3 = 9; total 6 + 14 + 9 + 10 + 3 = 42",
-     "porque": "Soma das regiões.",
+     "faz": "Ache só futebol e só basquete",
+     "conta": "19 − 13 = 6 | 12 − 3 = 9",
+     "porque": "Só futebol: tire dos 19 os 13 que também gostam de vôlei. Só basquete: tire dos 12 os 3 do centro (mesma leitura).",
      "tipo": "calcular"
     },
     {
-     "faz": "Probabilidade",
-     "conta": "14/42 = 1/3 ≈ 33% → alternativa A",
-     "porque": "Só vôlei sobre o total.",
+     "faz": "Some as regiões",
+     "conta": "6 + 14 + 9 + 10 + 3 = 42",
+     "porque": "As cinco regiões não se sobrepõem e cobrem o grupo todo: são 42 jovens.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a probabilidade",
+     "conta": "14/42 = 1/3 ≈ 33%",
+     "porque": "Todo jovem tem a mesma chance: casos favoráveis (só vôlei) sobre o total. 1/3 = 0,333..., cerca de 33 em cada 100: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -53,11 +59,11 @@
    "checagem": "Pela inclusão e exclusão: n(F ∪ V ∪ B) = 19 + 27 + 12 − 13 − 3 − 3 + 3 = 42 (as interseções F ∩ B e V ∩ B valem 3). Só vôlei = 27 − 13 = 14. 14/42 = 33,3%. Confere.",
    "erradas": {
     "B": "35% ≈ 14/40 exigiria 40 jovens no grupo; o diagrama dá 42.",
-    "C": "37% de 42 seria cerca de 15,5 jovens; só vôlei são 14.",
-    "D": "43% de 42 seria cerca de 18 jovens; só vôlei são 27 − 13 = 14.",
+    "C": "37% não confere: 14 jovens de só vôlei dariam 37% com cerca de 38 no grupo, e o grupo tem 42. O engano que chega perto é esquecer de devolver os 3 do centro ao juntar os grupos (19 + 27 + 12 − 13 − 3 − 3 = 39) e fazer 14/39 ≈ 36%.",
+    "D": "43% não confere: daria 18 jovens de só vôlei em 42, e só vôlei são 27 − 10 − 3 = 14. O engano que chega perto é deixar os 3 do centro dentro de só vôlei (27 − 10 = 17) e fazer 17/42 ≈ 40%.",
     "E": "45% ≈ 19/42: dividiu os 19 que gostam de futebol pelo total, em vez dos 14 de só vôlei."
    },
-   "armadilha": "Fazer só vôlei = 27 − 13 + 3 ou dividir por 58 (19 + 27 + 12), somando pessoas repetidas.",
+   "armadilha": "Dividir os 19 de futebol pelo total dá 19/42 ≈ 45%, alternativa E; a pergunta é só vôlei, 14 de 42.",
    "alerta": "O enunciado não informa quantos gostam de futebol e basquete, nem de vôlei e basquete. O gabarito oficial (33%) supõe que essas interseções têm só os 3 que gostam dos três esportes.",
    "essencial": {
     "pede": "P(só vôlei).",
@@ -74,23 +80,27 @@
   "quadro": [
    {
     "linha": "F ∩ V ∩ B = 3",
-    "nota": "Centro"
+    "nota": "centro"
    },
    {
     "linha": "13 − 3 = 10",
-    "nota": "F e V sem B"
+    "nota": "futebol e vôlei sem basquete"
    },
    {
     "linha": "27 − 10 − 3 = 14",
-    "nota": "Só vôlei"
+    "nota": "só vôlei"
    },
    {
-    "linha": "só F: 19 − 13 = 6; só B: 12 − 3 = 9; total 6 + 14 + 9 + 10 + 3 = 42",
-    "nota": "Total"
+    "linha": "19 − 13 = 6 | 12 − 3 = 9",
+    "nota": "só futebol | só basquete"
+   },
+   {
+    "linha": "6 + 14 + 9 + 10 + 3 = 42",
+    "nota": "total"
    },
    {
     "linha": "14/42 = 1/3 ≈ 33%",
-    "nota": "Probabilidade"
+    "nota": "probabilidade"
    }
   ],
   "visual": null,
@@ -103,7 +113,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0045"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5480d6be": {
   "n": "21",
