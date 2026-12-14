@@ -24,7 +24,8 @@ for k in conf.values():
         r = LG.res_atual(e)
         try:
             pai, ch = sr3.caminho(r, k['campo'])
-            pai[ch]
+            if type(pai[ch]) is not type(k['como_deve_ficar']):
+                raise TypeError('tipo diferente')
         except (KeyError, IndexError, TypeError, ValueError):
             print('fora das correções, campo fora da resolução (não aplicado):', k['id'], k['campo'])
             continue
