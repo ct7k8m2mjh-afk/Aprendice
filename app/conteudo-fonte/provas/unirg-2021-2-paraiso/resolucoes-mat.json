@@ -460,7 +460,7 @@
    "antes": {
     "texto": "A informação \"a validade era inferior a um mês\" vira o novo universo: só contam os pacotes com validade curta. Imagine 10 000 pacotes, separe por marca e conte quantos de cada marca têm validade curta. A resposta é a fatia de Q dentro desse grupo.",
     "formulas": [
-     "P(Q | curta) = (pacotes Q com validade curta) ÷ (todos com validade curta)"
+     "P(Q | curta) = (pacotes Q com validade curta)/(todos com validade curta)"
     ],
     "simbolos": [
      [
@@ -477,8 +477,8 @@
    "passos": [
     {
      "faz": "Divida os pacotes por marca",
-     "conta": "10 000 pacotes → P: 2 500 | Q: 7 500",
-     "porque": "25% são da marca P; o resto, 75%, é Q.",
+     "conta": "25% de 10 000 = 2 500 | 10 000 − 2 500 = 7 500",
+     "porque": "Escolha um total redondo, 10 000 pacotes (ele se cancela na divisão); 25% são P e o resto é Q.",
      "tipo": "calcular"
     },
     {
@@ -494,20 +494,20 @@
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a fatia de Q e ligue à alternativa",
-     "conta": "375/875 = 3/7 ≈ 42,9% ≈ 43% → alternativa A",
-     "porque": "Entre os 875 de validade curta, 375 são de Q.",
+     "faz": "Calcule a fatia de Q",
+     "conta": "375/875 = 3/7 ≈ 42,9%",
+     "porque": "Entre os 875 de validade curta, 375 são de Q. 375 e 875 dividem por 125; 3/7 ≈ 0,429 = 42,9% ≈ 43%, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — aproximadamente 43%",
    "checagem": "Pelo complementar: a chance de ser da marca P é 500/875 = 4/7 ≈ 57,1%, e 57,1% + 42,9% = 100%. Faz sentido Q ficar abaixo de 50%: tem mais pacotes, mas a taxa de validade curta dela é quatro vezes menor.",
    "erradas": {
-    "B": "50% não confere: exigiria tantos pacotes Q quanto P com validade curta, mas são 375 contra 500.",
+    "B": "50% sai de não pesar a taxa de Q pela fatia de Q: P curta = 0,25 × 20% = 5% contra os 5% de Q tomados sozinhos, 5/(5 + 5) = 50%. Q curta é 0,75 × 5% = 3,75%: 375 pacotes contra 500 de P.",
     "C": "54% não confere: passaria de 50%, mas os pacotes Q de validade curta (375) são menos que os de P (500).",
     "D": "38% não confere: 38% de 875 = 332,5, e os pacotes Q de validade curta são 375."
    },
-   "armadilha": "Dividir pelo total de pacotes ou achar que Q domina só por ter 75% das vendas: o denominador é o grupo de validade curta.",
+   "armadilha": "Esquecer de pesar a taxa de Q pela fatia de Q: P curta = 0,25 × 20% = 5% e Q \"curta\" = 5% (a taxa sozinha) dão 5/(5 + 5) = 50%, alternativa B. Os 5% valem só dentro dos 75% de Q: 0,75 × 5% = 3,75%.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de o pacote ser de Q, sabendo que a validade é menor que um mês.",
@@ -518,16 +518,16 @@
   "caminhos": [
    {
     "nome": "fórmula de Bayes",
-    "ideia": "P(Q | curta) = (0,75 × 0,05) ÷ (0,25 × 0,2 + 0,75 × 0,05) = 0,0375 ÷ 0,0875 ≈ 0,43."
+    "ideia": "P(Q | curta) = (0,75 × 0,05)/(0,25 × 0,2 + 0,75 × 0,05) = 0,0375/0,0875 ≈ 0,43."
    }
   ],
   "quadro": [
    {
-    "linha": "P: 2 500 | Q: 7 500",
-    "nota": "25% e 75% de 10 000"
+    "linha": "25% de 10 000 = 2 500 | 10 000 − 2 500 = 7 500",
+    "nota": "pacotes por marca"
    },
    {
-    "linha": "0,2 × 2 500 = 500 | 0,05 × 7 500 = 375",
+    "linha": "P: 20% × 2 500 = 500 | Q: 5% × 7 500 = 375",
     "nota": "validade curta por marca"
    },
    {
@@ -535,7 +535,7 @@
     "nota": "grupo de validade curta"
    },
    {
-    "linha": "375/875 = 3/7 ≈ 43%",
+    "linha": "375/875 = 3/7 ≈ 42,9%",
     "nota": "fatia de Q"
    }
   ],
@@ -549,7 +549,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5bf9c3fc": {
   "n": "24",
