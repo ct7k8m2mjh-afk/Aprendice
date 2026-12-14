@@ -54,8 +54,14 @@ conteúdo. Crítico de tela por conteúdo.
 | M08.4 | 128 | 122 | 20 | 1 |
 | M08.5 | 630 | 626 | 73 | 0 |
 | M08.6 | 166 | 160 | 23 | 0 |
+| M09.1 | 308 | 300 | 39 | 0 |
+| M09.2 | 19 | 19 | 1 | 0 |
+| M09.3 | 320 | 316 | 43 | 1 |
+| M09.4 | 96 | 91 | 13 | 0 |
+| M09.5 | 220 | 210 | 33 | 0 |
+| M09.6 | 65 | 61 | 9 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51), M06.3 (76), M06.4 (27), M06.5 (46): todo o tema M06; M07.1 (55), M07.2 (50), M07.3 (72), M07.4 (41): todo o tema M07; M08.1 (33), M08.2 (24), M08.3 (61), M08.4 (20), M08.5 (73), M08.6 (23): todo o tema M08. Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51), M06.3 (76), M06.4 (27), M06.5 (46): todo o tema M06; M07.1 (55), M07.2 (50), M07.3 (72), M07.4 (41): todo o tema M07; M08.1 (33), M08.2 (24), M08.3 (61), M08.4 (20), M08.5 (73), M08.6 (23): todo o tema M08; M09.1 (38), M09.2 (1), M09.3 (43), M09.4 (13), M09.5 (33), M09.6 (9): todo o tema M09. Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -91,6 +97,12 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M08.4 | 20 | 19 | 1 | passou na 2ª tentativa. Gabarito preliminar de P7b9b3e8f confirmado pelo professor e pelo corretor (python), com o alerta do gabarito do Aprendice; Pe9220ef7 e Pe9cd1f75 também ganharam o alerta |
 | M08.5 | 73 | 62 | 11 | todas passaram na 2ª tentativa. Erros de conteúdo achados pelo professor novo: Pec20b2f6 dizia que a regra dos produtos só vale com E no cruzamento das diagonais (vale com E em qualquer ponto de uma diagonal); Eaa64e21 com origem incoerente; P3e949e9a com pegadinha que dizia não levar a letra nenhuma (leva à alternativa A); Pe5498342 com erradas.B contradizendo a pegadinha |
 | M08.6 | 23 | 18 | 5 | todas passaram na 2ª tentativa; em 7005b0e9, 007e3626 e eba0e6af o leigo chegou ao valor certo da alternativa (22 280, R$ 35,00 e 28) mas não pôde ligar ao símbolo, porque a resolução só nomeia letras erradas: contadas como aprovadas |
+| M09.1 | 38 | 29 | 9 | todas passaram na 2ª tentativa. Professor novo: origens forçadas em P8358bdd0 e P234dadcd (nenhum engano real chega a 46; a pegadinha aponta √37, fora das alternativas) e título de passo sem conta em b4eadbcb |
+| M09.2 | 1 | 0 | 1 | passou na 2ª tentativa |
+| M09.3 | 43 | 32 | 11 | todas passaram na 2ª tentativa. Professor novo: pegadinhas sem letra (P88ac1a22, P122af27d, Pf68bd2d6, esta com engano real 4√3 × 2√3 = 8 que leva à alternativa C) |
+| M09.4 | 13 | 10 | 3 | 2ª tentativa: as 3 (Paa32e410, Pd690e202, P74b085b9) acertam a letra e travam só em pré-requisitos (Pitágoras, sen 30°, área do triângulo, soma dos ângulos): leigo-limite. Professor novo: Paa32e410 explicava a alternativa D por um caminho que a resolução não usa |
+| M09.5 | 33 | 19 | 14 | todas passaram na 2ª tentativa. Professor novo: P606311bb citava uma tabela que não existe; P72fb3c16 punha o ângulo externo em D (é em O); pegadinhas sem letra em P7f8f605f, Pbbb6027f, Pe375fc3b |
+| M09.6 | 9 | 9 | 0 | — (letras soltas em P71d9432a corrigidas pelo professor novo) |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -251,7 +263,7 @@ Matemática foi dividida em duas sessões, sem sobreposição:
 - Cada sessão faz commit e push logo depois de cada `aplica` (janela curta), com `git add` só dos arquivos-fonte, do seu registro e dos seus achados; `git pull --rebase` antes do push. Se o rebase der conflito, `git rebase --abort`, espera um minuto e tenta de novo; se continuar, anota no registro e para aquele lote.
 - No fim, a SR-1 junta o resumo das duas no `mat.md`.
 
-## CONTINUAR DE: tema M09 no fluxo (professor, leigo e corretor, 12 lotes); crítico de tela do tema M08 pendente. Conflito de git com a SR-1B em resoluções: `python3 ferramentas/super-revisao/junta-conflito.py <arquivo>`. Aluno leigo em sonnet (coordenação, 03/12)
+## CONTINUAR DE: M10.1–M10.3 no fluxo (professor, leigo e corretor, 10 lotes); crítico de tela do tema M09 pendente. Conflito de git com a SR-1B em resoluções: `python3 ferramentas/super-revisao/junta-conflito.py <arquivo>`. Aluno leigo em sonnet (coordenação, 03/12)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
