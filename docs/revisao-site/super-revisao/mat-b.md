@@ -2,7 +2,7 @@
 
 Divisão (13/12, pedido do dono): a SR-1B revisa **M12.1 a M17.2** (1 364 questões), na ordem de `sr.py subs mat`.
 A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
-**Nova divisão (14/12, pedido da SR-1):** a SR-1 assumiu M15.1–M17.2 (registro em `mat.md`); a SR-1B fica com **M12.1 a M14.5**. Nenhum lote de M15–M17 foi montado pela SR-1B. Regras de convivência: seção "Divisão do trabalho" de `mat.md`.
+**Nova divisão (14/12, pedido da SR-1):** a SR-1 assumiu M15.1–M17.2 (registro em `mat.md`); a SR-1B fica com **M12.1 a M14.5**. Nenhum lote de M15–M17 foi montado pela SR-1B. **14/12, de novo a pedido da SR-1:** o tema M14 (M14.1–M14.5) também passou para a SR-1 (nenhum lote tocado aqui); a SR-1B fica com **M12.1 a M13.9** (744 questões). Regras de convivência: seção "Divisão do trabalho" de `mat.md`.
 
 ## Andamento (conteúdo: achados, corrigidos, questões, gabarito)
 
@@ -19,8 +19,9 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 | M13.1 | 380 | 371 | 64 | 6 |
 | M13.2 | 447 | 422 | 72 | 2 |
 | M13.3 | 651 | 591 | 87 | 31 |
-| M13.4 | 923 | 887 | 132 | 18 |
+| M13.4 | 938 | 898 | 132 | 18 |
 | M13.5 | 284 | 277 | 49 | 2 |
+| M13.6 | 481 | 460 | 79 | 4 |
 | M13.9 | 203 | 191 | 30 | 3 |
 
 ## Aluno leigo
@@ -37,6 +38,7 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 | M13.2 | 71 (6 texto-base-d12) | 26 | 45 | 2ª tentativa: 35 de 45 passaram; 3ª: 1 de 5; leigo-limite: P221addbf Pa541926c Pbb7326e2 Pde1d331e Pdec11a5b Pe02178b3 Pf66a7188 Pfb273300 |
 | M13.3 | 87 | 16 | 71 | 2ª tentativa: 52 de 71 passaram; 3ª: 6 de 11; leigo-limite: 5395cc99 7046d25d P3af453bc P45312a17 P6293f42f P6567018f P8238a39e P980876b8 Pa5731620 Pa5d0c2c5 Paa2c58f8 Pc9e4e512 Pcb403b49 Pea0103d5 Pf5fdb224 Pf6a336bb |
 | M13.5 | 49 | 20 | 29 | 2ª tentativa: 29 de 29 passaram; 3ª: 0 de 0; leigo-limite: nenhuma |
+| M13.4 | 132 | 51 | 81 | 2ª tentativa: 59 de 81 passaram; 3ª: 4 de 12; leigo-limite: 9a79ecbf P3b8cfc68 P62ea83ec P68469e74 P74feb1b9 P78a314dd P7ea72ef3 P8479bfaa P8ad2a15 P8ead823c Paed92e89 Pcc687d8b Pd8d7af4a Pea2e077e Pf4da4ff1 Pffe8727e |
 
 ## Dado da questão para a coordenação
 
@@ -55,6 +57,7 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 - `sr.py leigo` (M12.4, 2º leigo): em Geometria Analítica os pontos se chamam A, B, C, D, E; a máscara troca por [◆n] também o nome do ponto quando vem depois de "é o", "o ponto" ou entre parênteses ("(C)", "é o A"), e o leigo perde a referência (P52470dab, P46477e4f, P5d2762a2). Em Análise Combinatória o mesmo acontece com o C de C(n, p) e o A de A(n, p) (P1088e958, Pde1d331e, P8117b06d). O leigo acertou a letra mesmo assim. Sugestão: só mascarar quando a letra vier com "alternativa"/"letra" ou quando a questão não tiver pontos com esse nome.
 
 - 13/12: o `git pull --rebase` deu conflito em arquivos de resolução que as duas sessões gravam (`correcoes-res/mat.json` e `provas/*/resolucoes-mat.json`, questões diferentes no mesmo arquivo). A SR-1B usa, só na configuração local do git (`.git/info/attributes` + `git config merge.jsonres.driver`, nada no repositório), um junta-arquivos que mescla esses JSON questão por questão (cada lado mantém as suas; só falha se as duas mudarem a mesma questão). Se a SR-1 também tiver conflito, dá para fazer o mesmo; o script está descrito aqui: carrega base, nosso e deles, leva para o nosso toda questão que só o outro lado mudou, grava com `indent=1`.
+- Gabarito (M13.6): P6a0e94b1 (C) e P8b6710f0 (B) só com o preliminar: confirmados e com o aviso do princípio 2 no `alerta`. Com ressalva: P426bb809 (33% só sai supondo que F ∩ B e V ∩ B têm só os 3 do centro) e P3eac4cbc (retificado B: 190/110 lidos só entre os interessados); ressalva no `alerta`.
 - Gabarito (M13.4–M13.5): P838cbbf3 (só o provisório, A) e Pae5b5dc2 (só o preliminar do IME, D) com o gabarito do Aprendice e o aviso no `alerta`. P68469e74: as alternativas do print saem ilegíveis (fonte quebrada); o professor confirmou a A pela ordem dos valores. Com ressalva: Pf829ea0b (Mackenzie, B: ao pé da letra daria 9/100, que não está nas alternativas; a banca pediu a chance entre os 270 de bairro próximo) e P183bec3d (Unifor, C retificado: ambíguo sobre a marcação ao acaso). Os dois ficaram com a letra oficial, e a ressalva está no passo ou no `alerta`.
 - Gabarito com ressalva (M13.3): P6184f6e8 (oficial D = 96, contando só a linha dos primos; lendo as letras como números dá 16, alternativa A). O professor confirmou a D, não achou errata nem anulação, e a ambiguidade está no `alerta`. Candidata a análise da coordenação.
 - Gabarito só preliminar (M13.2): P91294d43 e P7627ed86 (B nas duas); professor e aluno leigo chegaram à B de forma independente, e o aviso do princípio 2 está no `alerta`.
@@ -66,4 +69,4 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 
 Mesmo fluxo da SR-1 (professor + aluno leigo em sonnet → corretor → professor novo → `junta-revisao.py` → aplica → `quadro-sobra.ts` → commit; 2º e 3º leigo nas que falharam). Gabarito checado = o professor resolveu sozinho e bateu com o oficial (todos confirmados até aqui).
 
-## CONTINUAR DE: M13.4 (3ª tentativa do leigo), M13.9 (2ª tentativa), M13.6 (rodada 1); depois M14.1 ... M14.5
+## CONTINUAR DE: M13.6 e M13.9 (2ª tentativa do leigo). O tema M14 passou para a SR-1 (14/12)
