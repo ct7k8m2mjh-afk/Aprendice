@@ -285,7 +285,7 @@
     "simbolos": [
      [
       "n!",
-      "fatorial: n · (n − 1) · ... · 2 · 1"
+      "fatorial: n × (n − 1) × ... × 2 × 1"
      ],
      [
       "C(n, k)",
@@ -301,38 +301,38 @@
    "passos": [
     {
      "faz": "Transforme cada casal em um bloco",
-     "conta": "20 cadeiras − 16 pessoas → 4 vazias | 8 blocos + 4 vazias → 12 objetos",
-     "porque": "Um casal junto ocupa duas cadeiras vizinhas e se comporta como uma peça só. As cadeiras vazias são iguais entre si.",
+     "conta": "20 − 16 = 4 cadeiras vazias | 8 blocos + 4 vazias = 12 objetos",
+     "porque": "16 pessoas (8 casais) em 20 cadeiras deixam 4 vazias. Um casal junto ocupa duas cadeiras vizinhas e se comporta como uma peça só, um bloco. A fila vira uma sequência de 8 blocos e 4 cadeiras vazias, e as cadeiras vazias são iguais entre si.",
      "tipo": "localizar"
     },
     {
      "faz": "Escolha as posições dos blocos",
-     "conta": "C(12, 4) = (12!)/(4!·8!) → 495",
-     "porque": "Entre os 12 objetos da fila, basta escolher quais 4 são cadeiras vazias; os outros 8 lugares são dos blocos.",
+     "conta": "C(12, 4) = 12!/(4! × 8!) = 495",
+     "porque": "Na fila de 12 objetos, basta escolher quais 4 lugares são cadeiras vazias; os outros 8 lugares são dos blocos. C(12, 4) conta os modos de escolher 4 lugares entre 12 sem importar a ordem: 12!/(4! × 8!), em que n! (fatorial) é n × (n − 1) × … × 1; divide-se por 4! e por 8! porque trocar vazias entre si ou blocos entre si não muda os lugares escolhidos.",
      "tipo": "calcular"
     },
     {
      "faz": "Distribua os casais e a ordem interna",
-     "conta": "8 casais nos 8 blocos → 8! | noivo e noiva em cada bloco → 2 · 2 · ... · 2 = 2^8",
-     "porque": "Os casais são diferentes, então a ordem dos blocos importa (8!). Em cada bloco, o noivo pode ficar à esquerda ou à direita: 2 opções por casal.",
+     "conta": "casais nos blocos: 8! | lados em cada bloco: 2 × 2 × ... × 2 = 2^8",
+     "porque": "Os casais são diferentes, então trocar casais de bloco gera outra arrumação: 8! ordens. Em cada bloco, o noivo pode ficar à esquerda ou à direita: 2 opções por casal, e 8 casais dão o 2 multiplicado 8 vezes, 2^8.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as três etapas",
-     "conta": "2^8 · (12!)/(4!·8!) · 8! → alternativa B",
+     "conta": "2^8 × 12!/(4! × 8!) × 8!",
      "porque": "As etapas são independentes e acontecem juntas, então os totais se multiplicam. É exatamente a expressão da alternativa B.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — 2^8 · (12!)/(4!·8!) · 8!",
-   "checagem": "Teste a mesma ideia num caso pequeno: 6 cadeiras e 2 casais. A regra dá 2^2 · C(4, 2) · 2! = 4 · 6 · 2 = 48, e listando todas as arrumações uma a uma também se chega a 48. Fecha.",
+   "resposta": "Alternativa B — 2^8 × 12!/(4! × 8!) × 8!",
+   "checagem": "Teste a mesma ideia num caso pequeno: 6 cadeiras e 2 casais. A regra dá 2^2 × C(4, 2) × 2! = 4 × 6 × 2 = 48, e listando todas as arrumações uma a uma também se chega a 48. Fecha.",
    "erradas": {
-    "A": "2^20 · 18! · 4! não confere: passa de 20!/4!, que é o total de jeitos de sentar 16 pessoas em 20 cadeiras sem restrição nenhuma.",
-    "C": "2^4 · (20!)/(12!) · (8!)/(2!·6!) não confere: o total tem de ser múltiplo de 2^8 · 8! (trocar noivo e noiva ou trocar casais gera outra arrumação válida), e essa expressão dividida por 2^8 · 8! dá 440895/2, que não é inteiro.",
-    "D": "2^20 · (16!)/(2!·2!) · 8! não confere: passa de 20!/4!, o total de jeitos de sentar 16 pessoas em 20 cadeiras sem restrição.",
-    "E": "1/2 · (16!)/(2!·2!) · 4! não confere: dividida por 2^8 · 8!, daria 6081075 escolhas de cadeiras vazias, mas só existem C(20, 4) = 4845 modos de escolher 4 cadeiras."
+    "A": "2^20 × 18! × 4! não confere: passa de 20!/4!, que é o total de jeitos de sentar 16 pessoas em 20 cadeiras sem restrição nenhuma.",
+    "C": "2^4 × 20!/12! × 8!/(2! × 6!) não confere: o total tem de ser múltiplo de 2^8 × 8! (trocar noivo e noiva ou trocar casais gera outra arrumação válida), e essa expressão dividida por 2^8 × 8! dá 440895/2, que não é inteiro.",
+    "D": "2^20 × 16!/(2! × 2!) × 8! não confere: passa de 20!/4!, o total de jeitos de sentar 16 pessoas em 20 cadeiras sem restrição.",
+    "E": "1/2 × 16!/(2! × 2!) × 4! não confere: dividida por 2^8 × 8!, daria 6081075 escolhas de cadeiras vazias, mas só existem C(20, 4) = 4845 modos de escolher 4 cadeiras."
    },
-   "armadilha": "As 4 cadeiras vazias também entram na fila: quem esquece delas não vê que são 12 objetos para arrumar, e não 8.",
+   "armadilha": "Esquecer as 4 cadeiras vazias como objetos da fila deixa só 2^8 × 8!, com os blocos grudados, sem a escolha C(12, 4) dos lugares. E partir das 20 cadeiras soltas, como no 20!/12! da alternativa C, ignora que cada casal ocupa duas cadeiras vizinhas.",
    "alerta": "",
    "essencial": {
     "pede": "De quantos modos 8 casais sentam em 20 cadeiras em fila com cada casal lado a lado.",
@@ -343,7 +343,7 @@
   "caminhos": [
    {
     "nome": "lacunas",
-    "ideia": "Enfileire os 8 blocos (8! · 2^8) e distribua as 4 cadeiras vazias nos 9 espaços entre e ao redor deles, podendo repetir: C(12, 4) modos."
+    "ideia": "Enfileire os 8 blocos (8! × 2^8) e distribua as 4 cadeiras vazias nos 9 espaços entre e ao redor deles, podendo repetir: C(12, 4) modos."
    }
   ],
   "quadro": [
@@ -356,15 +356,11 @@
     "nota": "cada casal é um bloco"
    },
    {
-    "linha": "C(12, 4) = (12!)/(4!·8!)",
+    "linha": "C(12, 4) = 12!/(4! × 8!) = 495",
     "nota": "onde ficam os blocos"
    },
    {
-    "linha": "× 8! × 2^8",
-    "nota": "casais nos blocos e ordem interna"
-   },
-   {
-    "linha": "2^8 · (12!)/(4!·8!) · 8!",
+    "linha": "2^8 × 12!/(4! × 8!) × 8!",
     "nota": "alternativa B"
    }
   ],
@@ -378,7 +374,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P16fe390f": {
   "n": "19",

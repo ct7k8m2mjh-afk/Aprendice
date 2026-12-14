@@ -519,7 +519,7 @@
      ],
      [
       "8!",
-      "8 · 7 · 6 · 5 · 4 · 3 · 2 · 1"
+      "8 × 7 × 6 × 5 × 4 × 3 × 2 × 1"
      ]
     ]
    },
@@ -527,62 +527,56 @@
    "passos": [
     {
      "faz": "Conte todas as bijeções",
-     "conta": "bijeções de A em A = 8! = 40 320",
-     "porque": "F(1), F(2), ..., F(8) é uma arrumação dos 8 números sem repetição.",
+     "conta": "8! = 40320",
+     "porque": "Uma bijeção de A em A associa a cada número de 1 a 8 um número de 1 a 8, sem repetir nenhum (F(1) é o número associado ao 1). Então F(1), F(2), ..., F(8) é uma arrumação dos 8 números: 8 escolhas para F(1), 7 para F(2), e assim por diante, 8! = 8 × 7 × … × 1 = 40320 (8! é o fatorial de 8).",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a ordem do grupo {1, 5, 3}",
-     "conta": "40320 → 40320/3! = 40320/6 = 6 720",
-     "porque": "Os três valores F(1), F(5), F(3) podem sair em 3! = 6 ordens, todas igualmente frequentes; só a crescente F(1) < F(5) < F(3) serve.",
+     "conta": "40320/3! → 40320/6 → 6720",
+     "porque": "Os valores F(1), F(5), F(3) podem sair em 3! = 6 ordens (qual deles é o menor, o do meio e o maior). Trocar esses três valores entre si leva cada arrumação às outras 5 ordens, então as 6 ordens aparecem no mesmo número de arrumações; só a crescente F(1) < F(5) < F(3) serve: 1 em cada 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a ordem do grupo {7, 2}",
-     "conta": "6720 → 6720/2! = 6720/2 = 3 360",
-     "porque": "Os grupos não têm elemento em comum, então a condição F(7) < F(2) corta mais metade, de forma independente.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "8!/(3! · 2!) = 3 360 → alternativa A",
-     "porque": "É a quantidade de bijeções que cumprem as duas condições ao mesmo tempo.",
+     "conta": "6720/2! → 6720/2 → 3360",
+     "porque": "Do mesmo jeito, F(7) e F(2) têm 2! = 2 ordens e só F(7) < F(2) serve: metade. Os grupos {1, 5, 3} e {7, 2} não têm elemento em comum, então um corte não mexe no outro: 3360 bijeções, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 3 360",
-   "checagem": "Construção direta: escolha os 3 valores do grupo {1, 5, 3} entre 8, C(8, 3) = 56, e ponha-os em ordem crescente (1 jeito); escolha os 2 de {7, 2} entre os 5 restantes, C(5, 2) = 10 (1 jeito); os 3 elementos livres recebem os 3 valores que sobraram em 3! = 6 jeitos. 56 · 10 · 6 = 3 360.",
+   "checagem": "Construção direta: escolha os 3 valores do grupo {1, 5, 3} entre 8, C(8, 3) = 56, e ponha-os em ordem crescente (1 jeito); escolha os 2 de {7, 2} entre os 5 restantes, C(5, 2) = 10 (1 jeito); os 3 elementos livres recebem os 3 valores que sobraram em 3! = 6 jeitos. 56 × 10 × 6 = 3 360.",
    "erradas": {
-    "B": "4 200 não confere: as 12 ordens possíveis dos dois grupos dividem as 8! permutações em partes iguais, e 4 200 · 12 = 50 400 ≠ 40 320.",
+    "B": "4 200 não confere: as 12 ordens possíveis dos dois grupos dividem as 8! permutações em partes iguais, e 4 200 × 12 = 50 400 ≠ 40 320.",
     "C": "5 040 sai de somar 3! + 2! = 8 em vez de multiplicar: 40320/8 = 5 040. As duas condições valem juntas, então os fatores se multiplicam.",
-    "D": "5 880 não confere: 5 880 · 12 = 70 560 ≠ 8! = 40 320.",
+    "D": "5 880 não confere: 5 880 × 12 = 70 560 ≠ 8! = 40 320.",
     "E": "6 720 sai de aplicar só a primeira condição (40320/6) e esquecer F(7) < F(2)."
    },
-   "armadilha": "Esquecer a segunda condição ou somar os fatores 3! e 2! em vez de multiplicá-los.",
+   "armadilha": "Aplicar só F(1) < F(5) < F(3) e esquecer F(7) < F(2) dá 8!/3! = 6 720, a alternativa E; somar 3! + 2! = 8 em vez de multiplicar dá 8!/8 = 5 040, a alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas permutações de {1, ..., 8} têm F(1) < F(5) < F(3) e F(7) < F(2).",
-    "chave": "Ordem fixada num grupo divide por k!: 8!/(3! · 2!) = 3 360.",
+    "chave": "Ordem fixada num grupo divide por k!: 8!/(3! × 2!) = 3 360.",
     "cuidado": "As duas condições valem juntas: divida pelos dois fatores, multiplicados."
    }
   },
   "caminhos": [
    {
     "nome": "escolher posições",
-    "ideia": "C(8, 3) · C(5, 2) · 3! = 56 · 10 · 6 = 3 360: escolha os valores de cada grupo (já ordenados) e permute os livres."
+    "ideia": "C(8, 3) × C(5, 2) × 3! = 56 × 10 × 6 = 3 360: escolha os valores de cada grupo (já ordenados) e permute os livres."
    }
   ],
   "quadro": [
    {
-    "linha": "8! = 40 320",
+    "linha": "8! = 40320",
     "nota": "todas as bijeções"
    },
    {
-    "linha": "40320/3! = 6 720",
+    "linha": "40320/3! → 40320/6 → 6720",
     "nota": "ordem fixa em F(1), F(5), F(3)"
    },
    {
-    "linha": "6720/2! = 3 360",
+    "linha": "6720/2! → 6720/2 → 3360",
     "nota": "ordem fixa em F(7), F(2)"
    }
   ],
@@ -596,7 +590,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P229ec8fe": {
   "n": "12",

@@ -783,7 +783,7 @@
    "antes": {
     "texto": "As divisórias são fixas, uma por via, e cada seringa vai para a divisória da sua via. O que pode variar é a ordem das seringas dentro de cada divisória. Então separe as seringas por via, permute cada grupo e multiplique, porque as escolhas de uma divisória não mexem nas outras.",
     "formulas": [
-     "k objetos em fila: k! = k · (k − 1) · … · 1",
+     "k objetos em fila: k! = k × (k − 1) × … × 1",
      "total = produto das permutações de cada grupo"
     ],
     "simbolos": [
@@ -802,60 +802,50 @@
     {
      "faz": "Separe as seringas por via",
      "conta": "intradérmica: 1 mL | intramuscular: 3 e 5 mL | endovenosa: 10, 20 e 50 mL | dieta enteral: 60 mL",
-     "porque": "É o próprio enunciado: cada seringa tem a sua indicação, e a via define a divisória.",
+     "porque": "É o próprio enunciado: cada seringa tem a sua indicação, e a via define a divisória (o \"50 mil\" do enunciado é a seringa de 50 mL).",
      "tipo": "localizar"
     },
     {
      "faz": "Conte as ordens em cada divisória",
      "conta": "1! = 1 | 2! = 2 | 3! = 6 | 1! = 1",
-     "porque": "Como as divisórias são fixas, o que muda é só a ordem das seringas dentro de cada uma.",
+     "porque": "Como as divisórias são fixas, o que muda é só a ordem das seringas dentro de cada uma. k seringas diferentes em fila têm k! ordens (fatorial: a 1ª posição tem k candidatas, a 2ª tem k − 1, e assim por diante): 2! = 2 × 1 = 2 e 3! = 3 × 2 × 1 = 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as divisórias",
-     "conta": "1 · 2 · 6 · 1 = 12",
-     "porque": "A arrumação de uma divisória é independente das outras, então as contagens se multiplicam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o total à alternativa",
-     "conta": "12 maneiras → alternativa D",
-     "porque": "É o número de maneiras de colocar as seringas nas suas divisórias.",
+     "conta": "1 × 2 × 6 × 1 = 12",
+     "porque": "Cada ordem de uma divisória combina com cada ordem das outras, então as contagens se multiplicam: 12 maneiras, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 12 maneiras",
-   "checagem": "Liste pelo grupo maior: as 3 de endovenosa têm 6 ordens (10-20-50, 10-50-20, 20-10-50, 20-50-10, 50-10-20, 50-20-10); para cada uma, a de intramuscular tem 2 ordens (3-5 ou 5-3). São 6 · 2 = 12; as outras divisórias têm uma seringa só.",
+   "checagem": "Liste pelo grupo maior: as 3 de endovenosa têm 6 ordens (10-20-50, 10-50-20, 20-10-50, 20-50-10, 50-10-20, 50-20-10); para cada uma, a de intramuscular tem 2 ordens (3-5 ou 5-3). São 6 × 2 = 12; as outras divisórias têm uma seringa só.",
    "erradas": {
     "A": "6 sai de permutar só a divisória da endovenosa, 3! = 6, esquecendo as 2 ordens da intramuscular.",
     "B": "7 não confere: é o número de seringas, não de arrumações; só a endovenosa já admite 3! = 6 e a intramuscular dobra isso.",
     "C": "10 sai de somar em vez de multiplicar: 1 + 2 + 6 + 1 = 10. As divisórias são arrumadas ao mesmo tempo, então se multiplica."
    },
-   "armadilha": "As escolhas das divisórias acontecem juntas, então as contagens se multiplicam, e não se somam.",
-   "alerta": "O enunciado não diz com todas as letras que a ordem dentro da divisória conta. O gabarito 12 só sai com essa leitura (1! · 2! · 3! · 1!), e é a que a banca adotou.",
+   "armadilha": "Somar as ordens das divisórias, 1 + 2 + 6 + 1 = 10, leva à alternativa C; as divisórias são arrumadas ao mesmo tempo, então as contagens se multiplicam.",
+   "alerta": "O enunciado não diz com todas as letras que a ordem dentro da divisória conta. O gabarito 12 só sai com essa leitura (1! × 2! × 3! × 1!), e é a que a banca adotou.",
    "essencial": {
     "pede": "De quantas maneiras as sete seringas podem ser colocadas nas quatro divisórias fixas, uma por via.",
-    "chave": "Grupos de 1, 2, 3 e 1 seringas; ordens 1! · 2! · 3! · 1! = 12.",
+    "chave": "Grupos de 1, 2, 3 e 1 seringas; ordens 1! × 2! × 3! × 1! = 12.",
     "cuidado": "Multiplique as permutações dos grupos, não some."
    }
   },
   "caminhos": [
    {
     "nome": "árvore de escolhas",
-    "ideia": "Escolha a ordem das 3 endovenosas (6 jeitos) e depois a das 2 intramusculares (2 jeitos): 6 · 2 = 12."
+    "ideia": "Escolha a ordem das 3 endovenosas (6 jeitos) e depois a das 2 intramusculares (2 jeitos): 6 × 2 = 12."
    }
   ],
   "quadro": [
    {
-    "linha": "grupos: 1 | 2 | 3 | 1",
-    "nota": "seringas por via"
-   },
-   {
-    "linha": "1! · 2! · 3! · 1!",
+    "linha": "1! = 1 | 2! = 2 | 3! = 6 | 1! = 1",
     "nota": "ordens dentro de cada divisória"
    },
    {
-    "linha": "1 · 2 · 6 · 1 = 12",
+    "linha": "1 × 2 × 6 × 1 = 12",
     "nota": "princípio multiplicativo"
    }
   ],
@@ -869,6 +859,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

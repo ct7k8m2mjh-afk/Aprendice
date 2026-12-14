@@ -30908,5 +30908,285 @@
    "chave": "Mudanças = blocos − 1: 3 mudanças são 4 blocos, 2 mudanças são 3 blocos. Contar cada caso: 16 + 18.",
    "cuidado": "Fronteiras: mais de 8 é 9, 10 ou 11 descidas; menos de 3 é 0, 1 ou 2. Com 2 descidas, conte juntas e separadas."
   }
+ },
+ "90a6da61": {
+  "antes": {
+   "texto": "Anagrama é qualquer reordenação das letras da palavra, com ou sem sentido. FAMEMA tem letras repetidas, e trocar duas letras iguais entre si dá a MESMA palavra escrita — por isso se divide pelo fatorial de cada letra repetida. Para a palavra começar e terminar com a mesma letra, essa letra precisa ter duas cópias disponíveis. Então o caminho é resolver por casos: um caso para cada letra que aparece duas vezes.",
+   "formulas": [
+    "permutação com repetição = n!/(p! × q!)",
+    "4!/2! = 24/2 = 12 (ordens de 4 letras quando duas delas são iguais)",
+    "casos que não se sobrepõem se somam"
+   ],
+   "simbolos": [
+    [
+     "4!",
+     "fatorial de 4: 4 × 3 × 2 × 1 = 24"
+    ],
+    [
+     "6!",
+     "fatorial de 6: 6 × 5 × 4 × 3 × 2 × 1 = 720"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Inventarie as letras da palavra",
+    "conta": "FAMEMA: 6 letras | A duas vezes | M duas vezes | F e E uma vez",
+    "porque": "Toda questão de anagrama começa por isso: quantas letras existem e quais repetem. O F e o E aparecem uma única vez cada um.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Descubra quais letras podem abrir e fechar a palavra",
+    "conta": "só o A ou só o M",
+    "porque": "Usar a mesma letra na primeira e na última casa gasta duas cópias dela. O F e o E têm uma cópia só, logo não servem. Ficam dois casos, e eles não se misturam: nenhuma palavra começa com A e com M ao mesmo tempo.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Resolva o caso com A nas pontas",
+    "conta": "A _ _ _ _ A | miolo F, M, M, E: 4!/2! → 24/2 → 12",
+    "porque": "Com as pontas fixas, restam 4 letras para as 4 casas do meio. Se fossem todas diferentes, seriam 4! = 4 × 3 × 2 × 1 = 24 ordens (4! é o fatorial de 4: 4 escolhas para a 1ª casa, 3 para a 2ª, 2 para a 3ª e 1 para a última). Mas os dois M são iguais: trocar um M pelo outro dá a mesma palavra, então cada palavra aparece 2! = 2 vezes nas 24, e divide-se por 2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva o caso com M nas pontas",
+    "conta": "M _ _ _ _ M | miolo F, A, A, E: 4!/2! → 24/2 → 12",
+    "porque": "É a mesma estrutura do caso anterior: 4 letras no miolo com uma letra repetida (agora o A). Por isso o resultado também é 12.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some os dois casos",
+    "conta": "12 + 12 = 24",
+    "porque": "Os casos são separados (nenhuma palavra está nos dois) e, quando os casos não se sobrepõem, as contagens se somam. Não se multiplica aqui: não são duas decisões, são duas situações alternativas. São 24 anagramas: alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 24 anagramas.",
+  "checagem": "Confira pela proporção: o total de anagramas de FAMEMA é 6!/(2! × 2!) = 720/4 = 180. A resposta diz que 24 deles começam e terminam com a mesma letra, isto é 24/180 ≈ 0,13, cerca de 13 % — valor plausível, porque a última letra precisa repetir a primeira e só duas das quatro letras da palavra permitem isso. Se o resultado passasse de 180, estaria errado na certa.",
+  "erradas": {
+   "A": "20 não sai de nenhum raciocínio plausível: com A nas pontas o miolo FMEM dá 4!/2! = 12, e com M nas pontas o miolo FAEA dá mais 12, total 24. O engano mais comum é resolver só um dos casos, que dá 12.",
+   "B": "28 não sai de nenhum raciocínio plausível: só A e M têm duas cópias para abrir e fechar a palavra, e cada caso dá 4!/2! = 12, total 12 + 12 = 24. O engano que mais se aproxima é esquecer a divisão por 2! em um dos casos, que dá 24 + 12 = 36.",
+   "C": "Divide 4! por 3! = 6 em cada caso (dando 4 em cada um) e soma: 4 + 4 = 8. A divisão é pelo fatorial da letra repetida, e no miolo só uma letra repete, com duas cópias: é 2!, não 3!.",
+   "D": "Resolve um único caso — em geral o do A nas pontas — e entrega 12, esquecendo que o M também tem duas cópias e rende outros 12 anagramas."
+  },
+  "armadilha": "Resolver só o caso do A nas pontas dá 12, a alternativa D: o M também tem duas cópias e rende outros 12, e os dois casos se somam.",
+  "essencial": {
+   "pede": "Quantos anagramas de FAMEMA começam e terminam com a mesma letra.",
+   "chave": "Só A ou M podem abrir e fechar (têm duas cópias): 4!/2! = 12 em cada caso, e os casos se somam.",
+   "cuidado": "Em cada caso o miolo ainda tem uma letra repetida e pede a divisão por 2!. Resolver só um caso dá 12."
+  }
+ },
+ "dce44dbc": {
+  "antes": {
+   "texto": "Os quatro caracteres são sempre os mesmos (#, F, a e 1); o que muda é a ordem. Sem regra nenhuma, 4 caracteres distintos em 4 posições dão 4! = 24 ordens. A regra proíbe que qualquer caractere fique na posição que ele ocupava em #Fa1, e basta UM caractere na casa antiga para a senha ser inválida. Esse tipo de contagem tem nome: permutação caótica, também chamada de desarranjo.",
+   "formulas": [
+    "4! = 4 × 3 × 2 × 1 = 24 (todas as ordens dos 4 caracteres)",
+    "Desarranjo de 4: D(4) = 4! × (1 − 1/1! + 1/2! − 1/3! + 1/4!)"
+   ],
+   "simbolos": [
+    [
+     "4!",
+     "fatorial de 4: 4 × 3 × 2 × 1 = 24"
+    ],
+    [
+     "D(4)",
+     "número de desarranjos de 4 elementos: as ordens em que NENHUM elemento fica no lugar original"
+    ],
+    [
+     "#Fa1",
+     "a senha de referência: # na 1.ª posição, F na 2.ª, a na 3.ª e 1 na 4.ª"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte todas as ordens possíveis",
+    "conta": "4! = 4 × 3 × 2 × 1 = 24",
+    "porque": "São 4 caracteres distintos para 4 posições, um em cada: a 1.ª posição tem 4 candidatos, a 2.ª tem 3, a 3.ª tem 2 e a 4.ª fica com o que sobrou. Esse produto é 4! (fatorial de 4).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva a proibição posição por posição",
+    "conta": "1.ª ≠ # | 2.ª ≠ F | 3.ª ≠ a | 4.ª ≠ 1",
+    "porque": "A senha nova não pode ter nenhum caractere no mesmo lugar de #Fa1. Cada posição perde exatamente um candidato — mas não dá para multiplicar 3 × 3 × 3 × 3, porque os caracteres se gastam e as proibições se cruzam.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Liste por casos, começando pela 1.ª posição",
+    "conta": "começando por F: F#1a | Fa1# | F1#a",
+    "porque": "Na 1.ª posição cabem F, a ou 1, porque o # está proibido ali. Fixado o F, sobram #, a e 1 para as posições 2, 3 e 4, com o a fora da 3.ª e o 1 fora da 4.ª. Das 3! = 6 ordens desses três, caem F#a1, Fa#1 e F1a# (a na 3.ª ou 1 na 4.ª): sobram 3 senhas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Repita para os outros dois inícios",
+    "conta": "começando por a: a#1F | a1#F | a1F# | começando por 1: 1#Fa | 1a#F | 1aF#",
+    "porque": "Com a ou com 1 na 1.ª posição, o mesmo teste das 6 ordens dos três caracteres que sobram deixa 3 senhas em cada caso.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some os casos",
+    "conta": "3 + 3 + 3 = 9",
+    "porque": "Os três casos são separados — a senha começa por F, por a ou por 1, nunca por dois deles — e juntos cobrem todas as possibilidades, porque começar por # é proibido.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 9 senhas distintas.",
+  "checagem": "Pegue qualquer senha da lista e teste as quatro proibições: em Fa1#, o # não está na 1.ª posição, F não está na 2.ª, a não está na 3.ª e 1 não está na 4.ª. Outra conferência, de ordem de grandeza: o número de desarranjos fica sempre perto do total de ordens dividido por 2,718 (o número e, uma constante que aparece nesse tipo de contagem), ou seja 24/2,718 ≈ 8,8 — e o valor exato, sendo inteiro, é 9.",
+  "erradas": {
+   "A": "4 é o número de caracteres, não de senhas. As ordens em que nenhum caractere fica na posição antiga são 9, como Fa1#, F#1a e a1#F.",
+   "C": "10 sai de listar as 9 senhas válidas e contar junto a própria senha gerada, #Fa1: 9 + 1 = 10. Mas #Fa1 tem todos os caracteres na posição antiga, então está proibida.",
+   "D": "23 sai de 24 − 1 = 23, de quem descarta apenas a senha original #Fa1. Mas #a1F, por exemplo, já é inválida porque o # continua na 1.ª posição. São 15 ordens com pelo menos um caractere na casa antiga, e 24 − 15 = 9.",
+   "E": "É 4! puro, de quem conta todas as ordens e ignora a segunda exigência do Sr. Cavalcante. Nem precisaria contar: a própria senha #Fa1 tem de ser descartada, então 24 já está acima do máximo possível."
+  },
+  "armadilha": "Descartar só a senha #Fa1 dá 24 − 1 = 23, a alternativa D. Basta um único caractere na posição antiga para a senha cair: #a1F, por exemplo, também é proibida.",
+  "essencial": {
+   "pede": "Quantas senhas com #, F, a e 1 deixam todo caractere fora da posição que tinha em #Fa1.",
+   "chave": "É contar permutações sem ponto fixo de 4 elementos: por casos da 1.ª posição, 3 + 3 + 3 = 9.",
+   "cuidado": "Não vale 3 × 3 × 3 × 3 nem 24 − 1: basta um caractere na posição antiga para a senha cair."
+  }
+ },
+ "5362d01e": {
+  "antes": {
+   "texto": "Cinco amigos escolhem karts, e dois amigos não podem ficar com o mesmo kart. Sem restrição isso é um arranjo: 8 opções para o primeiro, 7 para o segundo, e assim por diante. Com duas proibições, o caminho mais seguro é contar tudo e tirar o que é proibido. Mas há um cuidado: quem viola as duas regras ao mesmo tempo (Luís no kart 1 E Antônio no kart 7) acaba descontado duas vezes, e precisa voltar uma vez.",
+   "formulas": [
+    "A(8,5) = 8 × 7 × 6 × 5 × 4 = 6 720",
+    "válidos = total − (proibidos por Luís) − (proibidos por Antônio) + (proibidos pelos dois ao mesmo tempo)"
+   ],
+   "simbolos": [
+    [
+     "A(8,5)",
+     "arranjo de 8 karts tomados 5 a 5: as maneiras de 5 pessoas escolherem karts distintos entre 8, importando quem pegou qual"
+    ],
+    [
+     "inclusão-exclusão",
+     "a regra de devolver o que foi descontado duas vezes quando duas proibições se cruzam"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte todas as escolhas, sem restrição",
+    "conta": "8 × 7 × 6 × 5 × 4 = 6 720",
+    "porque": "Os karts são numerados e não podem repetir: o primeiro amigo tem 8 karts à disposição, o segundo 7, o terceiro 6, o quarto 5 e o quinto 4. Multiplicar essas escolhas é o princípio multiplicativo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte os casos proibidos por causa de Luís",
+    "conta": "Luís no kart 1: 1 × 7 × 6 × 5 × 4 = 840",
+    "porque": "Fixe Luís no kart 1 (há 1 único jeito, justamente o proibido). Os outros 4 amigos escolhem entre os 7 karts que restam: 7 × 6 × 5 × 4 = 840 escolhas a descartar.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte os casos proibidos por causa de Antônio",
+    "conta": "Antônio no kart 7: 1 × 7 × 6 × 5 × 4 = 840",
+    "porque": "Mesma lógica: Antônio fica fixo no kart 7 e os outros 4 amigos se distribuem nos 7 karts restantes.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte a interseção: Luís no 1 e Antônio no 7 ao mesmo tempo",
+    "conta": "1 × 1 × 6 × 5 × 4 = 120",
+    "porque": "Com os dois fixos nos karts proibidos, sobram 6 karts para os outros 3 amigos: 6 × 5 × 4 = 120. Essas 120 escolhas estão nas duas contagens de proibidos, a de Luís e a de Antônio.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte o total de proibidos sem contar nada duas vezes",
+    "conta": "proibidos = 840 + 840 − 120 = 1 560",
+    "porque": "Somar 840 + 840 conta as 120 escolhas da interseção duas vezes. Para que cada escolha proibida apareça uma única vez, devolve-se 120 — essa é a inclusão-exclusão.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Subtraia do total",
+    "conta": "6 720 − 1 560 = 5 160",
+    "porque": "O que sobra são exatamente as escolhas em que Luís não está no kart 1 e Antônio não está no kart 7, que é o que o enunciado pede.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — 5 160 maneiras distintas.",
+  "checagem": "Conte direto, separando o caso em que Luís pega justamente o kart 7 (o kart proibido para Antônio). Luís no kart 7: 1 jeito; Antônio pode pegar qualquer um dos 7 karts restantes, porque o 7 já saiu; os outros três amigos escolhem em 6 × 5 × 4 = 120 → 1 × 7 × 120 = 840. Luís em um dos outros 6 karts permitidos: 6 jeitos; Antônio tem 6 opções (sobram 7 karts, menos o kart 7, que continua livre); os outros três em 120 → 6 × 6 × 120 = 4 320. Soma: 840 + 4 320 = 5 160 (confere), por um caminho completamente diferente.",
+  "erradas": {
+   "A": "Desconta as duas contagens de proibidos e esquece de devolver a interseção: 6 720 − 840 − 840 = 5 040. As 120 escolhas com Luís no 1 e Antônio no 7 foram tiradas duas vezes, e uma delas tem de voltar.",
+   "B": "Tira apenas a interseção: 6 720 − 120 = 6 600, como se o único caso proibido fosse Luís no 1 junto com Antônio no 7. São duas proibições separadas: Luís no kart 1 já é proibido mesmo que Antônio nem chegue perto do kart 7.",
+   "C": "Dá 7 opções a Luís e 7 a Antônio: 7 × 7 × 6 × 5 × 4 = 5 880. Mas Antônio só tem 7 opções quando Luís pegou o kart 7 (1 caso); nos outros 6 casos de Luís, Antônio tem 6. São 1 × 7 + 6 × 6 = 43 pares (Luís, Antônio), e 43 × 120 = 5 160.",
+   "E": "É o total sem restrição, A(8,5) = 8 × 7 × 6 × 5 × 4 = 6 720: quem monta o arranjo e esquece de descontar as proibições para exatamente aqui."
+  },
+  "armadilha": "As duas proibições se cruzam: 840 + 840 tira duas vezes os 120 casos em que as duas acontecem juntas, e sem devolver esses 120 a resposta cai em 5 040, a alternativa A.",
+  "essencial": {
+   "pede": "Quantas maneiras 5 amigos têm de escolher karts entre 8, com Luís fora do 1 e Antônio fora do 7.",
+   "chave": "Total 8 × 7 × 6 × 5 × 4 menos os proibidos, por inclusão-exclusão: 840 + 840 − 120.",
+   "cuidado": "840 + 840 conta duas vezes os 120 casos em que as duas proibições ocorrem juntas. Sem devolvê-los, o total cai a 5 040."
+  }
+ },
+ "73d93f58": {
+  "antes": {
+   "texto": "Embaralhar 52 cartas quer dizer sortear uma das ordens possíveis delas, e todas as ordens têm a mesma chance. Probabilidade aqui é uma divisão: quantas ordens refazem o desenho da caneta, dividido por quantas ordens existem no total. O detalhe que resolve a questão é este: como a letra foi riscada na lateral do bloco, cada carta ficou com um pedacinho do risco na sua borda, e duas cartas que ficaram com pedaços IGUAIS podem trocar de lugar sem estragar a letra. Então as ordens favoráveis são as trocas internas dentro de cada grupo de cartas com risco igual.",
+   "formulas": [
+    "número de ordens de n cartas = n! (fatorial de n)",
+    "P = casos favoráveis/casos possíveis",
+    "casos favoráveis = (tamanho do grupo 1)! × (tamanho do grupo 2)! × ..."
+   ],
+   "simbolos": [
+    [
+     "52!",
+     "fatorial de 52: o produto 52 × 51 × 50 × ... × 2 × 1; é de quantas ordens diferentes 52 cartas podem ficar"
+    ],
+    [
+     "P",
+     "probabilidade: um número entre 0 e 1"
+    ],
+    [
+     "≈",
+     "aproximadamente igual a"
+    ],
+    [
+     "C(52,8)",
+     "combinação: de quantos jeitos escolher 8 posições entre 52 quando a ordem não importa; aparece só na checagem e vale 752 538 150"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte os casos possíveis",
+    "conta": "casos possíveis = 52!",
+    "porque": "Embaralhar é sortear uma das ordens das 52 cartas. O número de ordens de 52 objetos distintos é 52!, e o enunciado diz que o embaralhamento é aleatório, ou seja, todas essas ordens têm a mesma chance.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Entenda quais cartas podem trocar de lugar",
+    "conta": "",
+    "porque": "A caneta passou pela lateral do bloco, então cada carta levou um pedaço do risco na sua própria borda. Se duas cartas levaram pedaços idênticos (por exemplo, duas cartas que pegaram o traço atravessando a largura inteira), trocar as duas não muda nada no desenho. Se os pedaços são diferentes, a troca quebra a letra.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Separe as cartas em grupos de risco igual",
+    "conta": "grupo das marcadas: 4 + 4 = 8 cartas | grupo das demais: 52 − 8 = 44 cartas",
+    "porque": "Na figura, os dois traços compridos da letra descem pelo bloco de uma ponta à outra: eles passam por todas as 52 cartas e deixam em cada uma o mesmo par de risquinhos na borda. Além deles, a figura marca duas faixas de 4 cartas cada uma — são as cartas em que a caneta pintou a borda de ponta a ponta, ligando um traço comprido ao outro. Essas 4 + 4 = 8 cartas têm todas exatamente a mesma marca (a faixa de cima e a faixa do meio são riscos iguais), e as 52 − 8 = 44 cartas restantes também são todas iguais entre si.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte as ordens que refazem a letra",
+    "conta": "favoráveis = 44! × 8!",
+    "porque": "Dentro de um grupo as cartas se permutam livremente: as 44 cartas de risco igual têm 44! ordens internas e as 8 cartas marcadas têm 8!. Repare num ponto decisivo: uma carta da faixa de cima pode ir para a faixa do meio, porque as duas faixas receberam o mesmo risco — por isso é 8! = 40 320, e não 4! × 4! = 576. As duas permutações acontecem ao mesmo tempo, então se multiplicam (princípio multiplicativo). Já uma troca entre os dois grupos estragaria o desenho.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte a probabilidade",
+    "conta": "P = (44! × 8!)/52!",
+    "porque": "Probabilidade é favoráveis divididos por possíveis, e os possíveis são as 52! ordens do passo 1. Essa expressão é exatamente a alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — a probabilidade é (44! × 8!)/52!, cerca de 1 chance em 752 milhões.",
+  "checagem": "Confira por um caminho que nem usa fatorial. A letra reaparece exatamente quando as 8 cartas marcadas caem nas 8 posições marcadas do bloco, não importa em que ordem entre elas. O número de maneiras de escolher 8 posições entre as 52 é C(52,8) = 752 538 150, e só uma dessas maneiras serve, logo P = 1/752538150 ≈ 0,000 000 001 3. Isso é a mesma coisa que (44! × 8!)/52!, porque C(52,8) = 52!/(8! × 44!). Vale ainda um filtro rápido nas alternativas: os fatoriais de baixo têm de repartir exatamente as 52 cartas, e já caem por aí a alternativa C (44 + 8 + 4 = 56) e a alternativa D (44 + 4 = 48).",
+  "erradas": {
+   "A": "(22! × 22! × 4! × 4!)/52! — quebra o baralho em quatro grupos: as cartas sem faixa viram dois blocos de 22 (um de cada lado da faixa do meio) e as 8 marcadas viram dois blocos de 4. A soma até fecha 52, mas os dois traços compridos atravessam o bloco inteiro e deixam a mesma marca nas 44 cartas sem faixa, que por isso formam um grupo só; e as duas faixas de 4 também têm risco igual uma à outra.",
+   "C": "(44! × 8! × 4!)/52! — acrescenta um terceiro grupo de 4 cartas que não existe na figura. Some os números de baixo: 44 + 8 + 4 = 56, e o baralho tem 52 cartas. Esse 4! sobrando multiplica a resposta certa por 24.",
+   "D": "(44! × 4!)/52! — conta só uma das duas faixas marcadas e esquece a outra. De novo a soma denuncia: 44 + 4 = 48 cartas, faltam 4 do baralho.",
+   "E": "(44! × 4! × 4!)/52! — trata a faixa de cima e a faixa do meio como dois grupos separados, como se uma carta de uma faixa não pudesse ocupar o lugar de uma carta da outra. Mas as duas faixas receberam o mesmo risco, a borda pintada de ponta a ponta, então as 8 cartas formam um grupo único: 8! = 40 320, e não 4! × 4! = 576."
+  },
+  "armadilha": "As duas faixas marcadas têm exatamente o mesmo risco, então as 8 cartas formam um grupo único: 8! = 40 320. Separar a faixa de cima e a do meio em dois grupos dá 4! × 4! = 576 e leva à alternativa E.",
+  "essencial": {
+   "pede": "A probabilidade de, após embaralhar as 52 cartas, a face marcada voltar a indicar a mesma letra.",
+   "chave": "Possíveis: 52!. Favoráveis: 44! × 8!, pois as 44 cartas sem faixa e as 8 marcadas se permutam em dois grupos.",
+   "cuidado": "As duas faixas têm o mesmo risco: as 8 cartas formam um grupo só (8!, não 4! × 4!). Não se pede a ordem original."
+  }
  }
 }

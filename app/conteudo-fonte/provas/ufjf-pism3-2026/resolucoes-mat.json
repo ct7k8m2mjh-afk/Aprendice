@@ -368,7 +368,7 @@
     "simbolos": [
      [
       "n!",
-      "fatorial: n · (n − 1) · ... · 2 · 1"
+      "fatorial: n × (n − 1) × ... × 2 × 1"
      ],
      [
       "bloco",
@@ -380,26 +380,20 @@
    "passos": [
     {
      "faz": "Ordene os três blocos",
-     "conta": "sertanejo, clássica, rock em qualquer ordem → 3! = 6",
-     "porque": "Os blocos podem tocar em qualquer ordem entre si, e são 3 blocos diferentes.",
+     "conta": "3! = 3 × 2 × 1 = 6",
+     "porque": "Os 3 blocos (sertanejo, clássica, rock) podem tocar em qualquer ordem entre si: 3 escolhas para o 1º bloco, 2 para o 2º e 1 para o último. Esse produto é 3! (fatorial de 3).",
      "tipo": "calcular"
     },
     {
      "faz": "Ordene as músicas dentro de cada bloco",
      "conta": "sertanejo: 2! | clássica: 4! | rock: 6!",
-     "porque": "Dentro de um bloco as músicas são diferentes e tocam em ordem aleatória, então cada bloco tem tantas ordens quanto o fatorial do seu tamanho.",
+     "porque": "Dentro de um bloco as músicas são diferentes e tocam em ordem aleatória, então cada bloco tem tantas ordens quanto o fatorial do seu tamanho: 2! = 2, 4! = 4 × 3 × 2 × 1 = 24 e 6! = 6 × 5 × 4 × 3 × 2 × 1 = 720.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique tudo",
-     "conta": "3! × 2! × 4! × 6! → 6 × 2 × 24 × 720 = 207360",
-     "porque": "Para cada ordem dos blocos, cada bloco escolhe a sua ordem interna: as escolhas se combinam, então multiplica.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "3! × 2! × 4! × 6! → alternativa B",
-     "porque": "A expressão obtida é a da alternativa B.",
+     "conta": "3! × 2! × 4! × 6! → 6 × 2 × 24 × 720 → 207360",
+     "porque": "Para cada ordem dos blocos, cada bloco escolhe a sua ordem interna: as escolhas se combinam, então multiplica. A expressão 3! × 2! × 4! × 6! é a da alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -409,9 +403,9 @@
     "A": "12! sai de ignorar os blocos e ordenar as 12 músicas livremente, o que inclui ordens com gêneros misturados.",
     "C": "3! + 2! + 4! + 6! sai de somar as etapas em vez de multiplicar: 6 + 2 + 24 + 720 = 752. As etapas acontecem juntas, então multiplica.",
     "D": "3 × 2! × 4! × 6! sai de contar 3 ordens para os blocos, em vez de 3! = 6; isso dá metade do total certo.",
-    "E": "12 × 2! × 4! × 6! não confere: as ordens possíveis dos 3 blocos são 3! = 6, e não 12; essa expressão dá 414720, o dobro do total certo."
+    "E": "12 × 2! × 4! × 6! sai de usar o total de músicas, 12, no lugar das ordens dos 3 blocos. As ordens dos blocos são 3! = 6, então essa expressão dá 414720, o dobro do total certo."
    },
-   "armadilha": "Os blocos também trocam de lugar entre si: esquecer o 3! (ou contar só 3 ordens) dá um total menor que o certo.",
+   "armadilha": "Os blocos também trocam de lugar entre si: contar só 3 ordens para eles dá 3 × 2! × 4! × 6!, a alternativa D, metade do total certo.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas ordens de reprodução há com cada gênero tocando num bloco só.",
@@ -422,25 +416,21 @@
   "caminhos": [
    {
     "nome": "etapas na ordem da playlist",
-    "ideia": "Escolha o 1º gênero (3), o 2º (2) e o 3º (1), e em cada bloco ordene as músicas: 3 · 2 · 1 · 2! · 4! · 6!, a mesma conta."
+    "ideia": "Escolha o 1º gênero (3), o 2º (2) e o 3º (1), e em cada bloco ordene as músicas: 3 × 2 × 1 × 2! × 4! × 6!, a mesma conta."
    }
   ],
   "quadro": [
    {
-    "linha": "blocos: 3! = 6",
+    "linha": "3! = 3 × 2 × 1 = 6",
     "nota": "ordem dos três gêneros"
    },
    {
-    "linha": "dentro: 2! · 4! · 6!",
+    "linha": "sertanejo: 2! | clássica: 4! | rock: 6!",
     "nota": "ordem das músicas em cada bloco"
    },
    {
-    "linha": "3! × 2! × 4! × 6! = 6 × 2 × 24 × 720",
+    "linha": "3! × 2! × 4! × 6! → 6 × 2 × 24 × 720 → 207360",
     "nota": "multiplica as etapas"
-   },
-   {
-    "linha": "= 207360",
-    "nota": "alternativa B"
    }
   ],
   "visual": null,
@@ -453,7 +443,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf292215c": {
   "n": "20",

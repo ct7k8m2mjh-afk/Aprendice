@@ -752,32 +752,26 @@
    "passos": [
     {
      "faz": "Fixe uma pérola para tirar os giros",
-     "conta": "6! = 720 → 720/6 = 5! = 120",
-     "porque": "Cada arrumação em fila tem 6 giros que dão a mesma pulseira; fixar a azul e arrumar as outras 5 dá o mesmo resultado.",
+     "conta": "6! = 720 | 720/6 = 120",
+     "porque": "Em fila, as 6 pérolas teriam 6! = 6 × 5 × 4 × 3 × 2 × 1 = 720 ordens (6! é o fatorial de 6: 6 escolhas para a 1ª posição, 5 para a 2ª, e assim por diante). Na pulseira não há começo: girá-la de uma, duas, até cinco casas, mais a posição de partida, dá 6 posições que mostram a mesma pulseira. Cada pulseira aparece 6 vezes entre as 720, então divide-se por 6; é o mesmo que fixar a azul num lugar e arrumar as outras 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte cada arrumação com o seu espelho",
-     "conta": "120 → 120/2 = 60",
-     "porque": "Virar a pulseira inverte o sentido de leitura. Com 6 cores diferentes, nenhuma arrumação é igual ao próprio espelho, então elas se juntam de duas em duas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "(6 − 1)!/2 = 60 → alternativa E",
-     "porque": "Esse é o número máximo de pulseiras diferentes, sem nenhuma repetida.",
+     "conta": "120/2 = 60",
+     "porque": "Virar a pulseira do avesso inverte o sentido de leitura (A-B-C-D-V-R vira A-R-V-D-C-B) e dá a mesma pulseira. Com 6 cores diferentes, nenhuma arrumação é igual ao próprio espelho, então elas se juntam de duas em duas: 60 pulseiras, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 60",
-   "checagem": "Contagem por vizinhas da azul: as duas vizinhas são um par escolhido entre 5 cores, C(5, 2) = 10 (sem ordem, porque virar troca os lados); as 3 cores restantes ocupam as 3 posições opostas em 3! = 6 ordens. 10 · 6 = 60.",
+   "checagem": "Contagem por vizinhas da azul: as duas vizinhas são um par escolhido entre 5 cores, C(5, 2) = 10 (sem ordem, porque virar troca os lados); as 3 cores restantes ocupam as 3 posições opostas em 3! = 6 ordens. 10 × 6 = 60.",
    "erradas": {
     "A": "720 sai de 6!, contando as pérolas em fila: cada pulseira é contada 12 vezes (6 giros e 2 sentidos).",
-    "B": "24 não confere: só as duas vizinhas da azul já se escolhem de C(5, 2) = 10 jeitos, e para cada escolha há 3! = 6 ordens das outras; são 60.",
+    "B": "24 = 4! sai de fixar duas pérolas (a azul e uma vizinha) e permutar só as outras 4. Mas a vizinha da azul pode ser qualquer uma das 5 outras cores: 5 × 24 = 120 rodas, e virar a pulseira junta de duas em duas, 120/2 = 60.",
     "C": "120 sai de (6 − 1)! = 5!, que tira os giros mas trata a pulseira e o seu espelho como diferentes.",
     "D": "240 sai de multiplicar 5! por 2 em vez de dividir: virar a pulseira junta arrumações, não cria novas."
    },
-   "armadilha": "Esquecer que a pulseira pode ser virada: 120 conta duas vezes cada pulseira.",
+   "armadilha": "Esquecer que a pulseira pode ser virada dá (6 − 1)! = 120, a alternativa C: cada pulseira é contada duas vezes, uma em cada sentido.",
    "alerta": "",
    "essencial": {
     "pede": "O número máximo de pulseiras diferentes com as 6 cores, uma pérola de cada.",
@@ -788,7 +782,7 @@
   "caminhos": [
    {
     "nome": "vizinhas da azul",
-    "ideia": "Escolha o par de vizinhas da azul, C(5, 2) = 10, e ordene as outras 3 cores, 3! = 6: 10 · 6 = 60."
+    "ideia": "Escolha o par de vizinhas da azul, C(5, 2) = 10, e ordene as outras 3 cores, 3! = 6: 10 × 6 = 60."
    }
   ],
   "quadro": [
@@ -815,7 +809,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd105fa28": {
   "n": "37",
