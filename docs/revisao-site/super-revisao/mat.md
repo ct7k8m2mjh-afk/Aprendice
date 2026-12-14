@@ -284,6 +284,15 @@ Nenhum problema de conteúdo; todos são do motor ou da tela e ficam para a coor
 - **baixa:** marca-texto deslocado; frações coladas no passo 5 de Pf2f01bff; "sin" em letra de texto no meio da conta à mão (Pdde3119a); em 1440, conta quebrada com a linha de baixo começando por "−", "+" ou "=".
 - Sem erro de console, rolagem lateral, animação travada ou botão sem resposta.
 
+## Tela M11 (E0110b96, Pfb3a39b9, P86af0b7d, Pdc929384, E4bb3dab, P5c77d4f2, P90014aad, Pde4102b, P937aad4b, P38d0f2f7; só computador, 1280 e 1440, claro e escuro)
+
+- **alta, conteúdo, corrigido:** P90014aad usava "l" (L minúsculo) para a aresta, e na letra de texto e na letra à mão ele se lê como 1 ("0,144l" vira 0,1441); agora "ℓ" em todos os campos, como no resto do banco.
+- **alta, letra à mão (para a coordenação):** o L maiúsculo à mão sai igual a "(" (ponto L em E4bb3dab: "CL" vira "C("; litros em Pfb3a39b9: "48000 L" vira "48000 (") — já apontado nas telas M10 e M08.
+- **média, conteúdo, corrigido:** frações na linha em P38d0f2f7 (conta reescrita como área(ABCD) = área(A′B′C′D′) × cos 30°, quadro alinhado), Pdc929384 ("altura/base" virou "a altura dividida pela base") e P937aad4b (erradas.B por extenso).
+- **média, para a coordenação:** "·" no resumo das listas M11.1 e M11.3 (não vem de res/); o motor não risca π, r² e r que se cancelam em P937aad4b; em 1440 o print largo de P90014aad fica com letras de cerca de 9 px.
+- **baixa:** barra da raiz solta no resumo; título do passo colado na conta; "→" sobrando no fim da linha; letra de texto misturada com letra à mão; marca-texto fora do lugar; 7 e G à mão parecidos com "?" e 6; expoente encostado; quebra entre número e unidade.
+- Sem erro de console, rolagem lateral, animação travada ou "÷".
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
