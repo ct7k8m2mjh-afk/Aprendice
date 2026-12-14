@@ -30300,5 +30300,163 @@
    "chave": "F = C e A = E reduzem a 3 escolhas: par F/C (5), par A/E (4) e T (4): 5 × 4 × 4.",
    "cuidado": "O T só precisa diferir de A/E, pois não é vizinho do F: pode repetir a cor de F/C. Não são cinco escolhas livres."
   }
+ },
+ "7cac20c7": {
+  "antes": {
+   "texto": "As retiradas seguem uma ordem fixa que se repete: urna 1, urna 2, urna 3, urna 1, urna 2, urna 3, e assim por diante. Então o número de retiradas decide quantas letras cada urna vai ceder. O outro lado do problema é saber de que urna cada letra de PRAZER pode vir, porque algumas letras existem numa urna só. E 'mínimo' aqui significa o melhor caso: você pode escolher qual letra tirar de dentro da urna.",
+   "formulas": [
+    "Em retiradas cíclicas 1-2-3: a urna 1 cede as retiradas 1, 4, 7...; a urna 2 cede as 2, 5, 8...; a urna 3 cede as 3, 6, 9...",
+    "PRAZER = P + R + A + Z + E + R (6 letras, com o R aparecendo duas vezes)"
+   ],
+   "simbolos": [
+    [
+     "cíclico",
+     "que volta ao começo: depois da urna 3, a retirada seguinte é outra vez da urna 1"
+    ],
+    [
+     "número mínimo de retiradas",
+     "o menor número de retiradas que já permite montar a palavra, escolhendo as letras da melhor maneira possível"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Liste o conteúdo de cada urna",
+    "conta": "urna 1 (OURO): O, U, R, O | urna 2 (PRATA): P, R, A, T, A | urna 3 (BRONZE): B, R, O, N, Z, E",
+    "porque": "Só dá para tirar de uma urna o que existe dentro dela. Repare que OURO tem um único R — as letras repetidas ali são os dois O.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Veja o que PRAZER exige e de onde cada letra pode vir",
+    "conta": "P e A: só na urna 2 | Z e E: só na urna 3 | R: PRAZER tem dois, e há R nas três urnas",
+    "porque": "P e A não aparecem em OURO nem em BRONZE, então são obrigatoriamente da urna 2. Z e E não aparecem em OURO nem em PRATA, então são da urna 3. Isso já obriga pelo menos 2 retiradas da urna 2 e 2 da urna 3.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Traduza o ciclo em quantidades",
+    "conta": "7 retiradas: urna 1 cede 3 (1.ª, 4.ª, 7.ª) | urna 2 cede 2 (2.ª, 5.ª) | urna 3 cede 2 (3.ª, 6.ª)",
+    "porque": "A ordem das retiradas é 1, 2, 3, 1, 2, 3, 1. Como o ciclo começa na urna 1, ela é sempre a mais servida, e a urna 2 só cede a sua terceira letra na 8.ª retirada.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Mostre que 7 retiradas não bastam",
+    "conta": "urna 2 gasta suas 2 em P e A | urna 3 gasta suas 2 em Z e E | sobra a urna 1 com 1 R só",
+    "porque": "Com apenas 2 retiradas da urna 2, não há espaço para tirar também o R dela; o mesmo vale para a urna 3. O único R restante seria o de OURO, e PRAZER precisa de dois R. Com 6 retiradas é ainda pior: 2, 2 e 2.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Teste 8 retiradas",
+    "conta": "8 retiradas: urna 1 cede 3 | urna 2 cede 3 | urna 3 cede 2",
+    "porque": "A sequência é 1, 2, 3, 1, 2, 3, 1, 2: a 8.ª retirada cai na urna 2, que passa a ceder 3 letras.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte PRAZER com essas 8 retiradas",
+    "conta": "urna 2: P, A, R | urna 3: Z, E | urna 1: R",
+    "porque": "Juntas, essas letras formam P, R, A, Z, E, R: as seis de PRAZER, com os dois R vindos de urnas diferentes (um de PRATA, um de OURO). As outras 2 letras tiradas da urna 1 simplesmente não são usadas na palavra.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Conclua o mínimo",
+    "conta": "mínimo = 8 retiradas",
+    "porque": "6 e 7 retiradas foram descartadas no passo 4 e 8 funciona no passo 6. Como não existe número entre 7 e 8, o mínimo é 8.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 8 retiradas.",
+  "checagem": "Olhe pelo lado do segundo R. A urna 1 tem um R só, então o segundo R tem de sair da urna 2 (junto com P e A, ou seja 3 retiradas dela) ou da urna 3 (junto com Z e E, ou seja 3 retiradas dela). A urna 2 chega a 3 letras na 8.ª retirada; a urna 3 só na 9.ª. O caminho mais curto é o da urna 2: 8.",
+  "erradas": {
+   "B": "É o número de letras de PRAZER, de quem supõe que cada retirada já traz a letra certa. Não funciona: em 6 retiradas as urnas cedem 2, 2 e 2 letras, e as duas que vêm da urna 2 são obrigatoriamente P e A, deixando o segundo R sem origem.",
+   "C": "10 funciona, mas não é o mínimo. Com 8 retiradas, a urna 2 pode ceder P, A e R, a urna 3, Z e E, e a urna 1, o outro R.",
+   "D": "É o ciclo fechado em 3 voltas inteiras (3 letras de cada urna), de quem só se sente seguro completando a rodada. Com 9 funciona, mas a 8.ª retirada já cai justamente na urna 2 e resolve antes.",
+   "E": "É 'as 6 letras mais uma sobra'. Em 7 retiradas as quantidades são 3, 2 e 2: as urnas 2 e 3 continuam com 2 letras cada, todas comprometidas com P, A, Z e E, e o segundo R fica sem de onde sair."
+  },
+  "armadilha": "Achar que bastam as 6 letras de PRAZER (alternativa B) ou 7 retiradas (alternativa E). PRAZER tem dois R e OURO só um, e em 7 retiradas a urna 2 cede só 2 letras, já gastas em P e A.",
+  "essencial": {
+   "pede": "Menor número de retiradas, em ciclo pelas urnas 1, 2 e 3, até ser possível formar PRAZER.",
+   "chave": "Contar quanto cada urna cede no ciclo: a urna 2 só cede a terceira letra na 8.ª retirada.",
+   "cuidado": "PRAZER tem dois R e OURO tem um só. Com 7 retiradas, as urnas 2 e 3 cedem 2 letras cada, já tomadas por P, A, Z e E."
+  }
+ },
+ "360e4cbb": {
+  "antes": {
+   "texto": "A senha tem 9 posições e nenhum caractere se repete, então cada escolha diminui as opções da escolha seguinte. O enunciado também congela um bloco de 8 caracteres: três letras, um caractere não alfanumérico e quatro algarismos, nessa ordem. O caractere não alfanumérico que sobra fica no começo OU no fim, o que divide a contagem em dois casos de mesmo tamanho. Como as alternativas vêm em forma de produto, o objetivo é montar o produto certo, não calcular o número final.",
+   "formulas": [
+    "Total = 2 × (modos de colocar os 2 caracteres não alfanuméricos) × (modos das 3 letras) × (modos dos 4 algarismos)",
+    "Escolhas sem repetição em k posições a partir de n opções: n × (n − 1) × (n − 2) × ... (k fatores)"
+   ],
+   "simbolos": [
+    [
+     "caractere não alfanumérico",
+     "caractere que não é letra nem algarismo; aqui só valem !, %, & e >"
+    ],
+    [
+     "distinção entre maiúscula e minúscula",
+     "a e A contam como caracteres diferentes, então as 6 letras permitidas valem 12 opções"
+    ],
+    [
+     "12² (e 12³, 10², 10⁴, 4²)",
+     "o número pequeno escrito em cima diz quantas vezes o número grande entra na multiplicação: 12² é 12 × 12 = 144, 12³ é 12 × 12 × 12, 10² é 10 × 10 = 100 e 4² é 4 × 4 = 16"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte o estoque de cada tipo de caractere",
+    "conta": "letras: 6 × 2 = 12 | não alfanuméricos: 4 | algarismos: 10",
+    "porque": "Não alfanumérico é o caractere que não é letra nem algarismo. As letras saem de {a, i, p, g, k, v} e há distinção de maiúscula e minúscula, então cada uma vale por 2 (a e A): 12 opções. Os não alfanuméricos permitidos são !, %, & e >: 4 opções. Os algarismos vão de 0 a 9: 10 opções.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Descubra os moldes possíveis da senha",
+    "conta": "molde 1: N L L L N D D D D | molde 2: L L L N D D D D N",
+    "porque": "N = caractere não alfanumérico, L = letra, D = algarismo. O enunciado diz que as três letras são seguidas por um não alfanumérico seguido por quatro algarismos: esse bloco de 8 caracteres é fixo. O nono caractere é o outro não alfanumérico, e a senha 'ou começará ou terminará' por ele — exatamente 2 moldes, um para cada exemplo dado no enunciado.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte as três letras, sem repetir",
+    "conta": "12 × 11 × 10",
+    "porque": "A senha tem nove caracteres que não se repetem. A primeira letra tem 12 opções; usada uma, a segunda tem 11; depois, a terceira tem 10.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte os quatro algarismos, sem repetir",
+    "conta": "10 × 9 × 8 × 7",
+    "porque": "Mesma lógica: o primeiro algarismo tem 10 opções (0 a 9) e cada algarismo usado sai da lista para os seguintes.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte os dois caracteres não alfanuméricos",
+    "conta": "4 × 3 = 12",
+    "porque": "São dois lugares diferentes — um dentro do bloco e outro na ponta — e os dois caracteres têm de ser distintos, pela regra de não repetir: 4 opções para um, 3 para o outro.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique um molde e dobre",
+    "conta": "2 × 12 × (12 × 11 × 10) × (10 × 9 × 8 × 7)",
+    "porque": "Dentro de um molde, cada escolha combina com todas as outras, então as três contagens se multiplicam (princípio multiplicativo). Os dois moldes dão totais iguais e não se misturam (a senha começa por não alfanumérico ou termina por ele, nunca as duas coisas), então somar os dois casos é o mesmo que multiplicar por 2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Reagrupe para achar a alternativa",
+    "conta": "12 × 12 × 11 × 10 × 10 × 9 × 8 × 7 × 2 = 12² × 11 × 10² × 9 × 8 × 7 × 2",
+    "porque": "É só juntar os fatores iguais: os dois 12 viram 12² e os dois 10 viram 10². Esse é o formato da alternativa B, e o valor é 159 667 200 senhas.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 12² × 11 × 10² × 9 × 8 × 7 × 2, que vale 159 667 200 senhas.",
+  "checagem": "Confira pelos fatores, sem calcular nada: o produto precisa ter três fatores de letras (12, 11, 10), quatro de algarismos (10, 9, 8, 7), dois de não alfanuméricos (4 × 3, que juntos são o 12 extra) e o 2 dos moldes. A alternativa B tem isso: um dos 12 é o 4 × 3 dos símbolos e o outro é a primeira letra; um dos 10 é a terceira letra e o outro é o primeiro algarismo.",
+  "erradas": {
+   "A": "Lida como 12³ × 10⁴ × 4², é a conta de quem permite repetição em tudo — 12 três vezes para as letras, 10 quatro vezes para os algarismos, 4 duas vezes para os símbolos — e ainda esquece os dois moldes. O enunciado exige nove caracteres que NÃO se repetem, por isso aparecem 12 × 11 × 10 e 10 × 9 × 8 × 7.",
+   "C": "É a expressão certa com 3 no lugar do 2, de quem conta três posições possíveis para o caractere não alfanumérico solto (começo, meio e fim). O enunciado diz 'ou começará ou terminará': são dois casos, e esse 2 é a única diferença entre a alternativa certa e esta.",
+   "D": "Sai de dois enganos juntos, não de um só: contar só duas letras (12 × 11, faltando o 10) e ainda trocar o 2 dos moldes por 4. O produto certo tem três fatores de letras (12, 11, 10) e quatro de algarismos (10, 9, 8, 7), por isso leva 10²; nesta expressão o 10 aparece uma vez só.",
+   "E": "É a alternativa B dividida por 10, de quem perde um fator pelo caminho: normalmente conta as letras como 12 × 11 (duas, não três) ou os algarismos como 9 × 8 × 7 (três, não quatro). São 3 letras e 4 algarismos."
+  },
+  "armadilha": "Dois pontos de queda: 'nove caracteres que não se repetem' vale para tudo, inclusive para os dois símbolos (daí 4 × 3), e 'ou começará ou terminará' dá exatamente 2 moldes — é esse 2 que separa a alternativa B da C.",
+  "essencial": {
+   "pede": "Quantas senhas de 9 caracteres sem repetição existem, com letras, algarismos e símbolos em posições fixas.",
+   "chave": "Dois moldes (símbolo no início ou no fim); em cada um: letras 12 × 11 × 10, algarismos 10 × 9 × 8 × 7, símbolos 4 × 3.",
+   "cuidado": "Nada se repete, nem os símbolos (4 × 3). São 2 moldes, não 3: esse 2 separa a alternativa certa da vizinha."
+  }
  }
 }

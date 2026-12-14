@@ -536,18 +536,18 @@
    "antes": {
     "texto": "Cada posição da placa é uma escolha independente: 26 letras para cada letra e 10 algarismos para cada número. Multiplique as escolhas de cada modelo e compare os dois totais. Trocar um algarismo (10 opções) por uma letra (26 opções) muda o total.",
     "formulas": [
-     "placa antiga: 26³ · 10⁴",
-     "placa Mercosul: 26⁴ · 10³",
+     "placa antiga: 26³ × 10⁴",
+     "placa Mercosul: 26⁴ × 10³",
      "razão = 26/10"
     ],
     "simbolos": [
      [
       "26³",
-      "26 · 26 · 26, as escolhas de três letras"
+      "26 × 26 × 26, as escolhas de três letras"
      ],
      [
       "10⁴",
-      "10 · 10 · 10 · 10, as escolhas de quatro algarismos"
+      "10 × 10 × 10 × 10, as escolhas de quatro algarismos"
      ]
     ]
    },
@@ -555,48 +555,42 @@
    "passos": [
     {
      "faz": "Conte as placas do modelo antigo",
-     "conta": "26³ · 10⁴ = 17.576 · 10.000 = 175.760.000",
-     "porque": "Três posições com 26 letras e quatro com 10 algarismos; as escolhas se multiplicam.",
+     "conta": "26³ × 10⁴ = 17.576 × 10.000 = 175.760.000",
+     "porque": "O alfabeto tem 26 letras e há 10 algarismos (0 a 9). São três posições de letra e quatro de algarismo, e cada escolha combina com todas as outras, por isso as opções se multiplicam (princípio multiplicativo).",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as placas Mercosul",
-     "conta": "26⁴ · 10³ = 456.976 · 1.000 = 456.976.000",
+     "conta": "26⁴ × 10³ = 456.976 × 1.000 = 456.976.000",
      "porque": "Agora são quatro letras e três algarismos.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare os dois totais",
      "conta": "456.976.000/175.760.000 = 26/10 = 2,6",
-     "porque": "Uma posição de 10 opções virou uma de 26; o total cresce 2,6 vezes, e não 16, nem fica igual.",
+     "porque": "Na divisão, três 26 e três 10 se cancelam e sobra 26/10: uma posição de 10 opções virou uma de 26. O total cresce 2,6 vezes, e não 16, nem fica igual.",
      "tipo": "comparar"
     },
     {
      "faz": "Julgue as afirmações",
      "conta": "I: F (2,6, não 16) | II: V | III: V | IV: F",
-     "porque": "II e III batem com as contas; I erra a razão e IV ignora que letra tem mais opções que algarismo.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "apenas II e III verdadeiras → alternativa D",
-     "porque": "É a única alternativa que marca exatamente II e III como verdadeiras.",
+     "porque": "II e III batem com as contas; I erra a razão e IV ignora que letra tem mais opções que algarismo. Só II e III são verdadeiras, e a única alternativa que diz exatamente isso é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — Apenas II e III são verdadeiras",
-   "checagem": "Confira pela razão: 175.760.000 · 2,6 = 456.976.000, que é o número da afirmação III. As duas contagens e a razão 26/10 se confirmam uma à outra.",
+   "checagem": "Confira pela razão: 175.760.000 × 2,6 = 456.976.000, que é o número da afirmação III. As duas contagens e a razão 26/10 se confirmam uma à outra.",
    "erradas": {
-    "A": "Apenas I e II não confere: I é falsa, pois a razão é 2,6, e III é verdadeira, 26⁴ · 10³ = 456.976.000.",
-    "B": "Somente III falsa não confere: III é verdadeira, e I e IV são falsas.",
-    "C": "Apenas III e IV não confere: IV é falsa, pois os totais são 175.760.000 e 456.976.000, e II também é verdadeira.",
-    "E": "Somente IV verdadeira não confere: IV é falsa, pois 175.760.000 ≠ 456.976.000, e II e III são verdadeiras."
+    "A": "Vem de fazer 26 − 10 = 16 e ler isso como '16 vezes maior', aceitando a I. Mas a troca de um algarismo por uma letra multiplica o total por 26/10 = 2,6, então a I é falsa; e a III também é verdadeira: 26⁴ × 10³ = 456.976.000.",
+    "B": "Marcar 'somente a III é falsa' é aceitar ao mesmo tempo a I (total 16 vezes maior) e a IV (total igual), que se contradizem. E a III é verdadeira: 26⁴ × 10³ = 456.976.000; I e IV é que são falsas.",
+    "C": "Vem de achar que, com 7 posições nas duas placas, o total não muda (IV) e conferir só a III. Mas cada letra tem 26 opções e cada algarismo 10: a IV é falsa, porque os totais são 175.760.000 e 456.976.000, e a II também é verdadeira.",
+    "E": "Vem de contar só as posições: 3 + 4 = 7 na antiga e 4 + 3 = 7 na Mercosul, logo 'o mesmo total'. Isso ignora que letra tem 26 opções e algarismo 10: 175.760.000 ≠ 456.976.000, e II e III são verdadeiras."
    },
-   "armadilha": "A quantidade de posições é a mesma, mas uma letra tem 26 opções e um algarismo só 10: o total muda.",
+   "armadilha": "Contar só as posições (7 nas duas placas) e achar que o total não muda leva à alternativa E. Uma letra tem 26 opções e um algarismo só 10: trocar um algarismo por uma letra multiplica o total por 2,6.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre o número de placas antigas e Mercosul são verdadeiras.",
-    "chave": "Antiga 26³ · 10⁴ = 175.760.000; Mercosul 26⁴ · 10³ = 456.976.000; razão 2,6.",
+    "chave": "Antiga 26³ × 10⁴ = 175.760.000; Mercosul 26⁴ × 10³ = 456.976.000; razão 2,6.",
     "cuidado": "Conte as opções de cada posição, não só o número de posições."
    }
   },
@@ -608,15 +602,15 @@
   ],
   "quadro": [
    {
-    "linha": "26³ · 10⁴ = 175.760.000",
+    "linha": "26³ × 10⁴ = 17.576 × 10.000 = 175.760.000",
     "nota": "placa antiga"
    },
    {
-    "linha": "26⁴ · 10³ = 456.976.000",
+    "linha": "26⁴ × 10³ = 456.976 × 1.000 = 456.976.000",
     "nota": "placa Mercosul"
    },
    {
-    "linha": "456.976.000/175.760.000 = 2,6",
+    "linha": "456.976.000/175.760.000 = 26/10 = 2,6",
     "nota": "razão entre os totais"
    }
   ],
@@ -630,6 +624,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
