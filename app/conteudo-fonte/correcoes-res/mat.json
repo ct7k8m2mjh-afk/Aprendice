@@ -30639,5 +30639,64 @@
    "chave": "Comece pelo tubo com restrição: A tem 3 lugares, B tem 4, C tem 3. Multiplique 3 × 4 × 3.",
    "cuidado": "Os tubos são distintos e dois lugares ficam vazios: a restrição vai primeiro, e B e C podem trocar de lugar."
   }
+ },
+ "c6944ef3": {
+  "antes": {
+   "texto": "Cada folha de respostas é uma sequência de 10 letras: a resposta da questão 1, depois a da 2, e assim até a 10. A exigência do professor é que cada letra (A, B, C, D e E) apareça exatamente 2 vezes. Contar essas folhas é a mesma coisa que contar os anagramas de uma palavra de 10 letras com cinco pares repetidos: conte 10! e desconte as trocas internas de cada par.",
+   "formulas": [
+    "permutação com repetição = n!/(n1! × n2! × ...)",
+    "C(n,k) = n!/(k! × (n − k)!)"
+   ],
+   "simbolos": [
+    [
+     "10!",
+     "fatorial de 10: 10 × 9 × 8 × ... × 2 × 1 = 3 628 800"
+    ],
+    [
+     "C(10,2)",
+     "combinação: de quantos jeitos escolher 2 questões entre 10 quando a ordem não importa"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Traduza a folha de respostas em uma palavra de 10 letras",
+    "conta": "A A B B C C D D E E",
+    "porque": "Cada posição da palavra é uma questão (da 1.ª à 10.ª) e a letra escrita ali é a alternativa marcada com X. Duas folhas diferentes são duas palavras diferentes, e vice-versa.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte as ordens como se as 10 letras fossem distintas",
+    "conta": "10! = 3 628 800",
+    "porque": "Com 10 símbolos distintos há 10 escolhas para a primeira posição, 9 para a segunda, 8 para a terceira, e assim por diante: o produto é 10!.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Desconte as trocas invisíveis de cada par",
+    "conta": "2! × 2! × 2! × 2! × 2! = 2 × 2 × 2 × 2 × 2 = 32",
+    "porque": "As duas questões que recebem a letra A podem ser trocadas entre si sem mudar a folha: isso dobra a contagem. Como há cinco letras repetidas duas vezes cada, são cinco fatores 2, um para cada letra.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida",
+    "conta": "3 628 800/32 = 113 400",
+    "porque": "Cada folha realmente diferente apareceu 32 vezes nas 10! ordens (2 modos para o par do A × 2 para o do B × ... × 2 para o do E). Dividindo por 32, cada folha é contada uma única vez: 113 400 folhas, alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 113 400 folhas de respostas diferentes.",
+  "checagem": "Multiplique de volta: 113 400 × 32 = 3 628 800 = 10! (confere). E confira por um caminho diferente, escolhendo as questões de cada letra: C(10,2) × C(8,2) × C(6,2) × C(4,2) × C(2,2) = 45 × 28 × 15 × 6 × 1 = 113 400 (confere).",
+  "erradas": {
+   "A": "302 400 = 10!/12 não confere: cada uma das 5 letras aparece 2 vezes, então 10!/2⁵ = 3 628 800/32 = 113 400.",
+   "C": "Divide por 16 em vez de 32, isto é, desconta a troca interna de apenas quatro dos cinco pares: 3 628 800/16 = 226 800. Repare que 226 800 é exatamente o dobro de 113 400, a marca de quem esqueceu um único 2!.",
+   "D": "Fixa uma questão (por exemplo, a 1.ª com a letra A), permuta as outras 9 (9! = 362 880) e divide por um único 2!: 362 880/2 = 181 440. Fixar uma questão não dispensa os descontos dos outros pares.",
+   "E": "Divide 10! por 3! = 6, confundindo a quantidade de letras repetidas com um fatorial de 3: 3 628 800/6 = 604 800. A divisão correta é pelo produto dos fatoriais das repetições, isto é, 2! cinco vezes."
+  },
+  "armadilha": "São cinco divisões por 2!, uma para cada letra do gabarito. Quem desconta só quatro pares divide 10! por 16 e chega a 226 800, o dobro do certo: alternativa C.",
+  "essencial": {
+   "pede": "Quantas folhas de respostas diferentes existem, com duas questões marcadas em cada alternativa.",
+   "chave": "A folha é uma palavra AABBCCDDEE: 10! ordens divididas por 2! cinco vezes, 10!/32.",
+   "cuidado": "São cinco divisões por 2!, uma por letra repetida. Dividir uma vez só ou por 3! não serve."
+  }
  }
 }

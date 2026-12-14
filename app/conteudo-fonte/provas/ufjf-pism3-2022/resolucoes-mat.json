@@ -427,36 +427,36 @@
    "passos": [
     {
      "faz": "Conte as letras e as repetições",
-     "conta": "C, O, M, B, I, N, A, T, O, R, I, A → 12 letras | O: 2, I: 2, A: 2",
-     "porque": "As outras letras (C, M, B, N, T, R) aparecem uma vez cada.",
+     "conta": "COMBINATORIA: 12 letras | O: 2, I: 2, A: 2",
+     "porque": "Letra por letra: C, O, M, B, I, N, A, T, O, R, I, A. O, I e A aparecem duas vezes; C, M, B, N, T e R, uma vez cada.",
      "tipo": "localizar"
     },
     {
-     "faz": "Monte a permutação com repetição",
-     "conta": "12! → 12!/(2! · 2! · 2!)",
-     "porque": "Cada par de letras iguais pode trocar de lugar sem mudar a palavra: divide-se por 2! para o O, para o I e para o A.",
+     "faz": "Conte as ordens como se as letras fossem todas diferentes",
+     "conta": "12! = 12 × 11 × 10 × ... × 1",
+     "porque": "12! (fatorial de 12) é o produto de 12 por todos os inteiros menores até 1: 12 escolhas para a 1ª posição, 11 para a 2ª, e assim por diante.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "12!/(2! · 2! · 2!) → alternativa B",
-     "porque": "É exatamente a expressão de B.",
-     "tipo": "concluir"
+     "faz": "Desconte as trocas de letras iguais",
+     "conta": "12! → 12!/(2! × 2! × 2!)",
+     "porque": "Trocar os dois O de lugar dá a mesma palavra, então em 12! cada anagrama aparece 2! = 2 vezes por causa do O; o mesmo vale para o I e para o A. Divide-se por 2! uma vez para cada letra repetida: é a alternativa B.",
+     "tipo": "calcular"
     }
    ],
-   "resposta": "Alternativa B — 12!/(2! · 2! · 2!)",
+   "resposta": "Alternativa B — 12!/(2! × 2! × 2!)",
    "checagem": "Confira a soma: 2 + 2 + 2 + 6 letras únicas = 12, todas contadas. Teste a regra numa palavra curta: ASA tem 3!/2! = 3 anagramas (ASA, AAS, SAA), que se listam à mão.",
    "erradas": {
     "A": "12!/2! sai de descontar só uma letra repetida (por exemplo, o O) e esquecer que I e A também aparecem duas vezes.",
     "C": "12! sai de tratar as 12 letras como distintas, sem descontar as trocas entre letras iguais.",
     "D": "12!/6! sai de dividir pelas seis letras repetidas como se fossem todas iguais; são três pares diferentes, e cada par vale 2!.",
-    "E": "12!/4! não confere: 4! = 24, mas o desconto certo é 2! · 2! · 2! = 8."
+    "E": "12!/4! não confere: 4! = 24, mas o desconto certo é 2! × 2! × 2! = 8."
    },
-   "armadilha": "São três letras repetidas (O, I e A), e cada uma pede o seu 2! no denominador.",
+   "armadilha": "Descontar só uma letra repetida (por exemplo, o O) dá 12!/2!, a alternativa A; O, I e A aparecem duas vezes cada, e cada uma pede o seu 2!.",
    "alerta": "",
    "essencial": {
     "pede": "O número de anagramas de COMBINATORIA.",
-    "chave": "12 letras com O, I e A duas vezes cada: 12!/(2! · 2! · 2!).",
+    "chave": "12 letras com O, I e A duas vezes cada: 12!/(2! × 2! × 2!).",
     "cuidado": "Conte todas as repetições; não junte pares diferentes num só fatorial."
    }
   },
@@ -472,11 +472,11 @@
     "nota": "contar as letras"
    },
    {
-    "linha": "O ×2, I ×2, A ×2",
+    "linha": "O: 2, I: 2, A: 2",
     "nota": "repetições"
    },
    {
-    "linha": "12!/(2! · 2! · 2!)",
+    "linha": "12!/(2! × 2! × 2!)",
     "nota": "permutação com repetição"
    }
   ],
@@ -490,7 +490,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1f48fc17": {
   "n": "19",

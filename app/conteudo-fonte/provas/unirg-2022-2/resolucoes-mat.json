@@ -433,8 +433,8 @@
    "antes": {
     "texto": "Os gols formam uma sequência de 6 marcações: 4 do Goiás (G) e 2 do Iporá (I). Os gols de um mesmo time não se distinguem na ordenação, então o problema é contar os anagramas de GGGGII. Equivale a escolher quais 2 das 6 posições são do Iporá.",
     "formulas": [
-     "permutação com repetição: n!/(a! · b!)",
-     "C(n, p) = n!/(p! · (n − p)!)"
+     "permutação com repetição: n!/(a! × b!)",
+     "C(n, p) = n!/(p! × (n − p)!)"
     ],
     "simbolos": [
      [
@@ -451,21 +451,15 @@
    "passos": [
     {
      "faz": "Traduza o placar em sequência",
-     "conta": "4 a 2 → GGGGII → 6 gols",
-     "porque": "Cada ordenação dos gols é uma arrumação diferente dessas 6 letras.",
+     "conta": "GGGGII | 6 gols",
+     "porque": "G é gol do Goiás e I, gol do Iporá; cada ordenação dos gols é uma arrumação diferente dessas 6 letras.",
      "tipo": "localizar"
     },
     {
      "faz": "Permute com repetição",
-     "conta": "6!/(4! · 2!) → 720/(24 · 2) → 720/48 → 15",
-     "porque": "Os 4 G são iguais entre si e os 2 I também: divide-se pelas trocas internas.",
+     "conta": "6!/(4! × 2!) → 720/(24 × 2) → 720/48 → 15",
+     "porque": "6! = 6 × 5 × 4 × 3 × 2 × 1 = 720 (fatorial de 6) conta as ordens de 6 gols diferentes. Como os 4 G são iguais, cada ordenação aparece 4! = 24 vezes, e pelos 2 I, 2! = 2 vezes: divide-se por 4! × 2!. São 15 ordenações, alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "15 ordenações → alternativa A",
-     "porque": "A pergunta é o total de ordens possíveis dos gols.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 15 ordenações",
@@ -473,13 +467,13 @@
    "erradas": {
     "B": "18 não confere: o número de modos de escolher as posições dos gols do Iporá é C(6, 2) = 15, e nenhum C(6, p) vale 18 (os valores são 1, 6, 15 e 20).",
     "C": "20 não confere: 20 = C(6, 3) seria a contagem para um placar de 3 a 3; com 4 a 2 é C(6, 2) = 15.",
-    "D": "26 não confere: nenhuma escolha de posições entre 6 vale 26; o total é 6!/(4! · 2!) = 15."
+    "D": "26 não confere: nenhuma escolha de posições entre 6 vale 26; o total é 6!/(4! × 2!) = 15."
    },
    "armadilha": "Tratar os gols de um mesmo time como distintos: as trocas entre gols do mesmo time não mudam a ordenação.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas ordens possíveis têm os 6 gols de um 4 a 2.",
-    "chave": "Anagramas de GGGGII: 6!/(4! · 2!) = 15.",
+    "chave": "Anagramas de GGGGII: 6!/(4! × 2!) = 15.",
     "cuidado": "Divida pelas repetições: os gols do mesmo time são iguais na contagem."
    }
   },
@@ -495,11 +489,11 @@
     "nota": "placar 4 a 2 em sequência"
    },
    {
-    "linha": "6!/(4! · 2!) = 720/48",
+    "linha": "6!/(4! × 2!)",
     "nota": "permutação com repetição"
    },
    {
-    "linha": "720/48 = 15",
+    "linha": "720/48",
     "nota": "dividir"
    }
   ],
@@ -513,7 +507,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P23293a81": {
   "n": "40",

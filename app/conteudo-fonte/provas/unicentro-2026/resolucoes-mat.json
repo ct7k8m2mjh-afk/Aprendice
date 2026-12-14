@@ -801,8 +801,8 @@
    "antes": {
     "texto": "Com jogo em casa e fora, a partida A × B (A em casa) é diferente de B × A (B em casa). Então a ordem importa: cada jogo é um par ordenado mandante–visitante, um arranjo de 18 equipes tomadas 2 a 2.",
     "formulas": [
-     "partidas = 18 · 17 (mandante · visitante)",
-     "ou: 2 · C(18, 2), dois jogos por par de times"
+     "partidas = 18 × 17 (mandante × visitante)",
+     "ou: 2 × C(18, 2), dois jogos por par de times"
     ],
     "simbolos": [
      [
@@ -823,36 +823,29 @@
    "passos": [
     {
      "faz": "Conte mandante e visitante",
-     "conta": "mandante 18 · visitante 17 → 306",
-     "porque": "Qualquer uma das 18 equipes pode jogar em casa, e o visitante é qualquer um dos outros 17 times; cada time recebe todos os outros em casa.",
+     "conta": "mandante: 18 | visitante: 17 | 18 × 17 = 306",
+     "porque": "Qualquer uma das 18 equipes pode jogar em casa, e o visitante é qualquer um dos outros 17 times; cada mandante combina com cada visitante, por isso multiplica.",
      "tipo": "calcular"
     },
     {
      "faz": "Confirme que não há repetição",
-     "conta": "A × B ≠ B × A → 306 partidas distintas",
-     "porque": "O jogo com A em casa e o com B em casa são as duas partidas do mesmo confronto, ambas previstas no regulamento.",
+     "porque": "Para dois times quaisquer, o jogo com o primeiro em casa e o jogo com o segundo em casa são partidas diferentes (turno e returno), e a conta mandante × visitante conta as duas, cada uma uma vez: 306 partidas, alternativa C.",
      "tipo": "eliminar"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "306 partidas → alternativa C",
-     "porque": "A pergunta é o total de partidas, contando turno e returno.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 306 partidas.",
-   "checagem": "Conte por confrontos: C(18, 2) = (18 · 17)/2 = 153 pares de times, e cada par se enfrenta duas vezes: 2 · 153 = 306.",
+   "checagem": "Conte por confrontos: C(18, 2) = (18 × 17)/2 = 153 pares de times, e cada par se enfrenta duas vezes: 2 × 153 = 306.",
    "erradas": {
     "A": "153 sai de contar só um turno: C(18, 2) = 153 é o número de confrontos, mas cada par de times joga duas vezes.",
     "B": "182 não confere: cada time faz 17 jogos em casa, então o total é múltiplo de 17, e 182/17 não é inteiro.",
     "D": "406 não confere: o total tem de ser 17 jogos em casa para cada time, um múltiplo de 17, e 406/17 não é inteiro.",
     "E": "432 não confere: o total tem de ser múltiplo de 17 (17 jogos em casa por time), e 432/17 não é inteiro."
    },
-   "armadilha": "Usar combinação (153) e esquecer que cada par de times se enfrenta duas vezes.",
+   "armadilha": "Contar só os pares de times, (18 × 17)/2 = 153, e esquecer que cada par se enfrenta duas vezes (em casa e fora) leva à alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "O número de partidas de um torneio de 18 times em turno e returno.",
-    "chave": "Mandante e visitante: 18 · 17 = 306.",
+    "chave": "Mandante e visitante: 18 × 17 = 306.",
     "cuidado": "Em casa e fora são jogos diferentes: a ordem importa."
    }
   },
@@ -864,11 +857,7 @@
   ],
   "quadro": [
    {
-    "linha": "mandante: 18 | visitante: 17",
-    "nota": "escolha ordenada de dois times"
-   },
-   {
-    "linha": "18 · 17 = 306",
+    "linha": "18 × 17 = 306",
     "nota": "total de partidas"
    }
   ],
@@ -882,7 +871,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9cc33ba5": {
   "n": "71",

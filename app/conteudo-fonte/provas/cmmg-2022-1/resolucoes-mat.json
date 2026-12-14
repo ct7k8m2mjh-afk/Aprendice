@@ -316,7 +316,7 @@
     "texto": "Ao redor de uma mesa, o que importa é quem senta ao lado de quem, não a cadeira exata: se todos giram uma posição juntos, a disposição é a mesma. Por isso não se contam 6! ordens, e sim as ordens dos outros em relação a uma pessoa fixa.",
     "formulas": [
      "permutação circular de n elementos: (n − 1)!",
-     "equivalente: n! ÷ n (cada disposição aparece em n giros)"
+     "equivalente: n!/n (cada disposição aparece em n giros)"
     ],
     "simbolos": [
      [
@@ -333,25 +333,19 @@
    "passos": [
     {
      "faz": "Fixe um estudante",
-     "conta": "6 estudantes → 1 fixo + 5 para ordenar",
+     "conta": "6 estudantes = 1 fixo + 5 para ordenar",
      "porque": "Fixar alguém tira o efeito do giro: a posição dos outros passa a ser medida a partir dele.",
      "tipo": "localizar"
     },
     {
      "faz": "Ordene os outros cinco",
      "conta": "(6 − 1)! = 5! = 5 × 4 × 3 × 2 × 1 = 120",
-     "porque": "Os 5 restantes ocupam os 5 lugares em volta do fixo em qualquer ordem.",
+     "porque": "Os 5 restantes ocupam os 5 lugares em volta do fixo em qualquer ordem: 5 escolhas para o primeiro lugar, 4 para o seguinte, e assim por diante (5!, fatorial de 5). São 120 formas, alternativa C.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "120 formas → alternativa C",
-     "porque": "É o valor de C.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 120 formas.",
-   "checagem": "Divida a fila pelos giros: em fila seriam 6! = 720 ordens; cada disposição na mesa aparece em 6 giros diferentes, e 720 ÷ 6 = 120.",
+   "checagem": "Divida a fila pelos giros: em fila seriam 6! = 720 ordens; cada disposição na mesa aparece em 6 giros diferentes, e 720/6 = 120.",
    "erradas": {
     "A": "20 formas não confere: fixando um estudante, cada uma das 5! = 120 ordens dos outros dá vizinhos diferentes; 20 é menor que isso.",
     "B": "30 formas não confere: com um estudante fixo, os outros 5 já se ordenam de 5! = 120 jeitos distintos; 30 não chega a isso.",
@@ -368,17 +362,13 @@
   "caminhos": [
    {
     "nome": "fila dividida pelos giros",
-    "ideia": "6! ÷ 6 = 720 ÷ 6 = 120."
+    "ideia": "6!/6 = 720/6 = 120."
    }
   ],
   "quadro": [
    {
-    "linha": "PC(6) = (6 − 1)!",
+    "linha": "(6 − 1)! = 5! = 5 × 4 × 3 × 2 × 1 = 120",
     "nota": "permutação circular: fixa-se um"
-   },
-   {
-    "linha": "(6 − 1)! = 5! = 120",
-    "nota": "ordem dos outros cinco"
    }
   ],
   "visual": null,
@@ -391,7 +381,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P543375d6": {
   "n": "48",

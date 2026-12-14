@@ -575,7 +575,7 @@
    "antes": {
     "texto": "Letras que devem ficar juntas viram um bloco só, que se permuta com as outras letras; depois o bloco se embaralha por dentro. ARSENELUPIN tem 11 letras, com E e N repetidos duas vezes cada, e esse desconto não pode ser esquecido.",
     "formulas": [
-     "anagramas = (número de unidades)! ÷ repetições × (ordens dentro do bloco)"
+     "anagramas = ((número de unidades)! × (ordens dentro do bloco))/(fatoriais das repetições)"
     ],
     "simbolos": [
      [
@@ -592,71 +592,69 @@
    "passos": [
     {
      "faz": "Conte letras e repetições",
-     "conta": "A, R, S, E, N, E, L, U, P, I, N → 11 letras | E: 2, N: 2",
-     "porque": "As demais (A, R, S, L, U, P, I) aparecem uma vez.",
+     "conta": "ARSENELUPIN: 11 letras | E: 2, N: 2",
+     "porque": "Sem o espaço: A, R, S, E, N, E, L, U, P, I, N. E e N aparecem duas vezes; as demais, uma vez. n! (fatorial de n) = n × (n − 1) × ... × 1: o número de ordens de n peças diferentes.",
      "tipo": "localizar"
     },
     {
      "faz": "Junte L, U e P num bloco",
-     "conta": "11 letras → [LUP] + 8 letras → 9 unidades",
-     "porque": "As três letras juntas ocupam o lugar de uma unidade só.",
+     "conta": "[LUP] + 8 letras = 9 unidades",
+     "porque": "As três letras juntas andam como uma peça só; com as 8 letras restantes, são 9 peças para ordenar.",
      "tipo": "calcular"
     },
     {
      "faz": "Permute as 9 unidades com repetição",
-     "conta": "9! → 9!/(2! · 2!) → 9!/4",
-     "porque": "O E e o N aparecem duas vezes; trocar letras iguais não cria anagrama novo.",
+     "conta": "9! → 9!/(2! × 2!) → 9!/4",
+     "porque": "Trocar os dois E de lugar dá a mesma palavra, então em 9! cada anagrama aparece 2! = 2 vezes por causa do E, e mais 2 vezes por causa do N: divide-se por 2! × 2! = 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Permute o bloco por dentro",
      "conta": "9!/4 → 9!/4 × 3! → (9! × 3!)/4",
-     "porque": "L, U e P podem ficar em 3! = 6 ordens dentro do bloco (LUP, LPU, ULP...).",
+     "porque": "Para cada arrumação das 9 peças, L, U e P podem ficar em 3! = 6 ordens dentro do bloco (LUP, LPU, ULP...); cada ordem combina com cada arrumação, por isso multiplica. É a alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "(9! × 3!)/4 → alternativa D",
-     "porque": "É a expressão de D.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — (9! × 3!)/4",
-   "checagem": "Em números: 9! = 362 880; × 6 = 2 177 280; ÷ 4 = 544 320. Isso é menor que o total sem restrição, 11!/(2! · 2!) = 9 979 200, como deve ser.",
+   "checagem": "Em números: 9! = 362 880; × 6 = 2 177 280; 2 177 280/4 = 544 320. Isso é menor que o total sem restrição, 11!/(2! × 2!) = 9 979 200, como deve ser.",
    "erradas": {
     "A": "10!/2 não confere: com o bloco LUP são 9 unidades, não 10; o valor 1 814 400 também passa do total certo de 544 320.",
     "B": "9! × 6 sai de esquecer as repetições: 9! × 3!, sem dividir por 2! do E nem por 2! do N.",
-    "C": "(9! × 3!)/2 sai de descontar só uma repetição, a do E ou a do N; são duas, e o divisor é 2! · 2! = 4."
+    "C": "(9! × 3!)/2 sai de descontar só uma repetição, a do E ou a do N; são duas, e o divisor é 2! × 2! = 4."
    },
-   "armadilha": "Esquecer uma das letras repetidas: E e N aparecem duas vezes cada, e o divisor é 4, não 2.",
+   "armadilha": "Descontar só a repetição do E (ou só a do N) dá (9! × 3!)/2, a alternativa C; E e N aparecem duas vezes cada, e o divisor é 2! × 2! = 4.",
    "alerta": "",
    "essencial": {
     "pede": "O número de anagramas de ARSENELUPIN com L, U e P juntos.",
-    "chave": "Bloco LUP + 8 letras = 9 unidades: 9!/(2! · 2!) × 3!.",
+    "chave": "Bloco LUP + 8 letras = 9 unidades: 9!/(2! × 2!) × 3!.",
     "cuidado": "Divida pelas duas repetições (E e N) e multiplique pelas 3! ordens do bloco."
    }
   },
   "caminhos": [
    {
     "nome": "por posições",
-    "ideia": "O bloco ocupa 9 posições iniciais possíveis; as 8 letras restantes se arrumam em 8!/(2! · 2!) modos; × 3!: 9 × 8!/4 × 6 = (9! × 3!)/4."
+    "ideia": "O bloco ocupa 9 posições iniciais possíveis; as 8 letras restantes se arrumam em 8!/(2! × 2!) modos; × 3!: 9 × 8!/4 × 6 = (9! × 3!)/4."
    }
   ],
   "quadro": [
    {
-    "linha": "ARSENELUPIN: 11 letras ; E ×2, N ×2",
+    "linha": "ARSENELUPIN: 11 letras",
+    "nota": "contar as letras"
+   },
+   {
+    "linha": "E: 2, N: 2",
     "nota": "repetições"
    },
    {
-    "linha": "[LUP] + 8 = 9 unidades",
+    "linha": "[LUP] + 8 letras = 9 unidades",
     "nota": "bloco"
    },
    {
-    "linha": "9!/(2! · 2!) = 9!/4",
+    "linha": "9!/(2! × 2!)",
     "nota": "permutação com repetição"
    },
    {
-    "linha": "9!/4 × 3! = (9! × 3!)/4",
+    "linha": "(9! × 3!)/4",
     "nota": "ordens dentro do bloco"
    }
   ],
@@ -670,6 +668,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

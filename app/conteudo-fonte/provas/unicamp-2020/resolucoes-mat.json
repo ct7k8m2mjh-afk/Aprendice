@@ -914,7 +914,7 @@
    "antes": {
     "texto": "É mais fácil contar o contrário: quantas filas põem as duas pessoas lado a lado. Trate as duas como um bloco só; o bloco e as outras três pessoas se permutam, e dentro do bloco as duas trocam de lugar. Do total de filas, tire essas.",
     "formulas": [
-     "permutação de n pessoas: n! = n · (n − 1) · ... · 1",
+     "permutação de n pessoas: n! = n × (n − 1) × ... × 1",
      "casos pedidos = total − casos proibidos"
     ],
     "simbolos": [
@@ -932,57 +932,51 @@
    "passos": [
     {
      "faz": "Conte todas as filas",
-     "conta": "5! = 5 · 4 · 3 · 2 · 1 = 120",
-     "porque": "Sem restrição, as cinco pessoas se permutam livremente.",
+     "conta": "5! = 5 × 4 × 3 × 2 × 1 = 120",
+     "porque": "Sem restrição, as cinco pessoas se permutam livremente: 5 escolhas para o 1º lugar, 4 para o 2º, e assim por diante (5!, fatorial de 5).",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as filas com as duas juntas",
-     "conta": "4! · 2! = 24 · 2 = 48",
-     "porque": "O bloco e as outras três são 4 elementos (4! ordens); dentro do bloco, as duas trocam de lugar (2!).",
+     "conta": "4! × 2! = 24 × 2 = 48",
+     "porque": "O bloco das duas e as outras três são 4 elementos: 4! = 4 × 3 × 2 × 1 = 24 ordens; dentro do bloco, as duas trocam de lugar (2! = 2).",
      "tipo": "calcular"
     },
     {
      "faz": "Tire as proibidas do total",
      "conta": "120 − 48 = 72",
-     "porque": "Toda fila ou tem as duas juntas ou não tem; o que sobra são as permitidas.",
+     "porque": "Toda fila tem as duas juntas ou não tem; sobram 72 posições permitidas, alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "72 posições → alternativa B",
-     "porque": "É a contagem pedida.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 72",
-   "checagem": "Conte direto as posições das duas pessoas: das 5 · 4 = 20 ordens para as duas, 8 são vizinhas (4 pares de lugares, 2 ordens cada), sobram 12; as outras três ocupam os 3 lugares restantes de 3! = 6 modos: 12 · 6 = 72. Fecha.",
+   "checagem": "Conte direto as posições das duas pessoas: das 5 × 4 = 20 ordens para as duas, 8 são vizinhas (4 pares de lugares, 2 ordens cada), sobram 12; as outras três ocupam os 3 lugares restantes de 3! = 6 modos: 12 × 6 = 72. Fecha.",
    "erradas": {
-    "A": "48 sai de responder as filas proibidas: 4! · 2! = 48 é o número de filas com as duas juntas.",
+    "A": "48 sai de responder as filas proibidas: 4! × 2! = 48 é o número de filas com as duas juntas.",
     "C": "96 sai de esquecer que as duas podem trocar de lugar dentro do bloco: 120 − 4! = 120 − 24 = 96.",
     "D": "120 sai de ignorar a restrição: 5! = 120 conta também as filas em que as duas ficam juntas."
    },
-   "armadilha": "As duas pessoas, dentro do bloco, podem aparecer em duas ordens: o número de filas proibidas é 4! · 2, e não 4!.",
+   "armadilha": "As duas pessoas, dentro do bloco, podem aparecer em duas ordens: as filas proibidas são 4! × 2 = 48, não 4! = 24. Quem esquece essa troca faz 120 − 24 = 96 e marca a alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas filas das cinco pessoas deixam as duas separadas.",
-    "chave": "Total 5! = 120 menos as juntas 4! · 2! = 48.",
+    "chave": "Total 5! = 120 menos as juntas 4! × 2! = 48.",
     "cuidado": "Multiplique o bloco por 2! e lembre de subtrair do total."
    }
   },
   "caminhos": [
    {
     "nome": "lugares das duas pessoas",
-    "ideia": "Das 20 ordens possíveis para as duas, 8 são vizinhas; sobram 12, e as outras três se arrumam em 3! = 6 modos: 12 · 6 = 72."
+    "ideia": "Das 20 ordens possíveis para as duas, 8 são vizinhas; sobram 12, e as outras três se arrumam em 3! = 6 modos: 12 × 6 = 72."
    }
   ],
   "quadro": [
    {
-    "linha": "5! = 120",
+    "linha": "5! = 5 × 4 × 3 × 2 × 1 = 120",
     "nota": "todas as filas"
    },
    {
-    "linha": "4! · 2! = 24 · 2 = 48",
+    "linha": "4! × 2! = 24 × 2 = 48",
     "nota": "filas com as duas juntas"
    },
    {
@@ -1000,7 +994,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfa2b8b14": {
   "n": "34",
