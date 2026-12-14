@@ -495,20 +495,20 @@
    "passos": [
     {
      "faz": "Possíveis",
-     "conta": "C(26, 4) = (26 × 25 × 24 × 23)/24 = 14 950",
-     "porque": "Sem ordem.",
+     "conta": "C(26, 4) = (26 × 25 × 24 × 23)/(4 × 3 × 2 × 1) = 358800/24 = 14950",
+     "porque": "Os 4 cartões saem de uma vez, então só importa quais letras vieram, não a ordem. Em ordem seriam 26 × 25 × 24 × 23 escolhas; cada grupo de 4 aparece em 4 × 3 × 2 × 1 = 24 ordens, então divide-se por 24. Esse número de grupos se escreve C(26, 4) (combinação).",
      "tipo": "calcular"
     },
     {
      "faz": "Favorável",
-     "conta": "{V, I, D, A} → 1",
-     "porque": "As 4 letras de VIDA são distintas.",
+     "conta": "favoráveis = 1",
+     "porque": "O enunciado aceita VIDA em qualquer ordem, então serve o grupo com V, I, D e A; como as 4 letras são distintas, é um grupo só.",
      "tipo": "localizar"
     },
     {
      "faz": "Probabilidade",
-     "conta": "1/14 950 → alternativa D",
-     "porque": "Um conjunto.",
+     "conta": "1/14950",
+     "porque": "Probabilidade = favoráveis/possíveis: 1 grupo entre 14 950. Alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -516,11 +516,11 @@
    "checagem": "Com ordem: as 4 letras de VIDA podem sair em 4! = 24 ordens, entre 26 × 25 × 24 × 23 = 358 800 sequências; 24/358 800 = 1/14 950.",
    "erradas": {
     "A": "Quem marca A conta 4 casos favoráveis, um para cada letra de VIDA: 4/14950 = 2/7475. Mas as letras não formam casos separados: o que se sorteia é o grupo de 4 cartões, e só um grupo serve, com V, I, D e A juntos. Favorável é 1.",
-    "B": "1/7475 = 2/14 950 não confere: só um conjunto serve em 14 950.",
-    "C": "3/1495 = 30/14 950 não confere: só um conjunto serve.",
-    "E": "6/7475 = 12/14 950 não confere: só um conjunto serve."
+    "B": "1/7475 = 2/14950 não confere. O engano mais perto é contar um caso por letra de VIDA (4/14950 = 2/7475, alternativa A). Teste: só o grupo {V, I, D, A} serve, 1 em 14 950.",
+    "C": "3/1495 = 30/14950 não confere. O engano mais perto é contar um caso por letra de VIDA (4/14950 = 2/7475, alternativa A). Teste: só o grupo {V, I, D, A} serve, 1 em 14 950.",
+    "E": "6/7475 = 12/14950 não confere. O engano mais perto é contar um caso por letra de VIDA (4/14950 = 2/7475, alternativa A). Teste: só o grupo {V, I, D, A} serve, 1 em 14 950."
    },
-   "armadilha": "Multiplicar por 4! os favoráveis sem contar ordem nos possíveis: ou os dois têm ordem, ou nenhum.",
+   "armadilha": "Contar 4 casos favoráveis, um por letra de VIDA, dá 4/14950 = 2/7475 e leva à alternativa A; o que se sorteia é o grupo de 4 cartões, e só um grupo forma VIDA.",
    "alerta": "",
    "essencial": {
     "pede": "P(formar VIDA).",
@@ -531,21 +531,21 @@
   "caminhos": [
    {
     "nome": "ordem de grandeza",
-    "ideia": "(26 × 25 × 24 × 23) ÷ 24 dá cerca de 15 mil grupos e só 1 serve: perto de 1 em 15 mil. Só D tem essa ordem; A, B e E ficam entre 1 em 7 500 e 1 em 1 250, e C perto de 1 em 500."
+    "ideia": "(26 × 25 × 24 × 23)/24 dá cerca de 15 mil grupos e só 1 serve: perto de 1 em 15 mil. Só D tem essa ordem; A, B e E ficam entre 1 em 7 500 e 1 em 1 250, e C perto de 1 em 500."
    }
   ],
   "quadro": [
    {
-    "linha": "C(26, 4) = (26 × 25 × 24 × 23)/24 = 14 950",
-    "nota": "Possíveis"
+    "linha": "C(26, 4) = (26 × 25 × 24 × 23)/(4 × 3 × 2 × 1) = 358800/24 = 14950",
+    "nota": "possíveis"
    },
    {
-    "linha": "{V, I, D, A} → 1",
-    "nota": "Favorável"
+    "linha": "favoráveis = 1",
+    "nota": "favorável"
    },
    {
-    "linha": "P = 1/14950",
-    "nota": "Probabilidade"
+    "linha": "1/14950",
+    "nota": "probabilidade"
    }
   ],
   "visual": null,
@@ -558,7 +558,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6b132fc8": {
   "n": "77",

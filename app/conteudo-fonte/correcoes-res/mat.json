@@ -34449,5 +34449,75 @@
    "chave": "Fatorar 87 = 3 × 29 e listar as duplas ordenadas de cada divisor: 7 casos em 900.",
    "cuidado": "O produto é que deve dividir 87, não cada cartão; (3, 3) não serve, e as duplas contam nas duas ordens."
   }
+ },
+ "97a0eb21": {
+  "antes": {
+   "texto": "Aqui cada porcentagem vale apenas dentro do seu próprio grupo: os 80 % falam somente das 55 crianças com problema bilateral, e os 30 % somente das 70 com problema unilateral. Repare ainda que uma porcentagem é de meninas e a outra é de meninos, o que obriga a fazer uma subtração antes de somar. O jeito seguro é montar uma tabela com duas colunas (unilateral e bilateral) e duas linhas (meninas e meninos) e preencher casa por casa. No fim, probabilidade é só a conta de quantas meninas há dividido pelo total de crianças.",
+   "formulas": [
+    "parte de um grupo: (porcentagem/100) × tamanho do grupo",
+    "meninas do grupo = tamanho do grupo − meninos do grupo",
+    "P = casos favoráveis/total de casos"
+   ],
+   "simbolos": [
+    [
+     "RVU",
+     "refluxo vesicoureteral, o problema urinário citado; aqui é só o nome da doença e não entra em nenhuma conta"
+    ],
+    [
+     "%",
+     "por cento — quantos em cada 100; 80 % é 80 em cada 100, ou 0,80"
+    ],
+    [
+     "P(menina)",
+     "probabilidade de a criança sorteada ser menina"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Preencha a coluna bilateral",
+    "conta": "0,80 × 55 = 44 meninas, e 55 − 44 = 11 meninos",
+    "porque": "O enunciado diz que 80 % das crianças com problema bilateral eram meninas, e as bilaterais são 55. Os 80 % se aplicam a 55, não a 125. Quem não é menina nesse grupo é menino, e por isso a subtração fecha a coluna.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Preencha a coluna unilateral",
+    "conta": "0,30 × 70 = 21 meninos, e 70 − 21 = 49 meninas",
+    "porque": "Aqui a porcentagem dada é de meninos, não de meninas: 30 % dos 70 unilaterais. Por isso o 21 vai na linha dos meninos, e as meninas aparecem como o que sobra na coluna.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some a linha das meninas",
+    "conta": "44 + 49 = 93 meninas",
+    "porque": "As duas colunas tratam de crianças diferentes (ou o problema é unilateral, ou é bilateral), então somar as meninas das duas colunas não conta ninguém duas vezes. Confira o total: 70 + 55 = 125, igual ao enunciado.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida pelo total de crianças",
+    "conta": "93/125 = 0,744",
+    "porque": "Como o enunciado diz que esses dados representam o padrão das crianças com RVU, a probabilidade é a frequência relativa: o número de meninas sobre o número total de crianças.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva em porcentagem",
+    "conta": "0,744 × 100 = 74,4 %",
+    "porque": "Multiplicar por 100 passa o decimal para a forma por cento, que é a forma usada nas alternativas.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 74,4 %",
+  "checagem": "Conte pelos meninos, que é o caminho oposto: 11 meninos bilaterais mais 21 meninos unilaterais dão 32 meninos, e 32/125 = 0,256 = 25,6 %. Como toda criança é menina ou menino, as duas porcentagens têm de somar 100 %: 74,4 % + 25,6 % = 100 % exatos. Há um segundo teste rápido: a porcentagem certa, aplicada a 125 crianças, precisa dar um número inteiro de crianças, e 0,744 × 125 = 93.",
+  "erradas": {
+   "A": "72,8% corresponde a 91 meninas em 125, 2 a menos que as contadas; nenhuma leitura dos dados dá 91. Conte de novo: 0,80 × 55 = 44 meninas bilaterais e 70 − 21 = 49 unilaterais; 93/125 = 74,4%.",
+   "B": "Não existe número inteiro de meninas que dê 68,5 %: 0,685 × 125 = 85,625 criança. Cada menina vale 1/125 = 0,8 %, então as porcentagens possíveis aqui andam de 0,8 em 0,8, e 68,5 % não é uma delas — por conta certa ou errada, ele não sai. A contagem correta é 44 meninas bilaterais mais 49 unilaterais, 93 meninas, ou seja 93/125 = 74,4 %.",
+   "C": "Mesmo teste: 0,725 × 125 = 90,625 criança, e não existe 90,625 criança. Como cada menina vale 0,8 %, só valores múltiplos de 0,8 % podem aparecer nesta questão, e 72,5 % não é um deles. Para comparar, as duas alternativas que correspondem a contagens reais de meninas são 72,8 % (91 meninas) e 74,4 % (93 meninas, a resposta).",
+   "D": "Mesmo teste: 0,735 × 125 = 91,875 criança. Só múltiplos de 0,8 % podem aparecer aqui, porque cada menina vale 1/125 = 0,8 %, e 73,5 % não é um deles. O caminho que chega mais perto é contar 92 meninas em vez de 93, mas isso dá 92/125 = 73,6 %, que também não está impresso. A contagem que fecha é 93 meninas: 74,4 %."
+  },
+  "armadilha": "Cada porcentagem pertence a um grupo diferente e uma delas fala de meninos: 80 % de 55 são meninas, mas 30 % de 70 são meninos, e as meninas unilaterais só aparecem depois da subtração 70 − 21.",
+  "essencial": {
+   "pede": "Probabilidade de sortear uma menina entre as 125 crianças, dadas porcentagens por grupo.",
+   "chave": "Montar uma tabela unilateral × bilateral e contar as meninas casa por casa: 44 + 49 = 93.",
+   "cuidado": "Uma porcentagem é de meninas e a outra de meninos: as meninas unilaterais saem de 70 − 21."
+  }
  }
 }
