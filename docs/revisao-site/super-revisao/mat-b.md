@@ -2,7 +2,7 @@
 
 Divisão (13/12, pedido do dono): a SR-1B revisa **M12.1 a M17.2** (1 364 questões), na ordem de `sr.py subs mat`.
 A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
-**Nova divisão (14/12, pedido da SR-1):** a SR-1 assumiu M15.1–M17.2 (registro em `mat.md`); a SR-1B fica com **M12.1 a M14.5**. Nenhum lote de M15–M17 foi montado pela SR-1B. **14/12, de novo a pedido da SR-1:** o tema M14 (M14.1–M14.5) também passou para a SR-1 (nenhum lote tocado aqui); a SR-1B fica com **M12.1 a M13.9** (744 questões). Regras de convivência: seção "Divisão do trabalho" de `mat.md`.
+**Nova divisão (14/12, pedido da SR-1):** a SR-1 assumiu M15.1–M17.2 (registro em `mat.md`); a SR-1B fica com **M12.1 a M14.5**. Nenhum lote de M15–M17 foi montado pela SR-1B. **14/12, de novo a pedido da SR-1:** o tema M14 (M14.1–M14.5) também passou para a SR-1 (nenhum lote tocado aqui); a SR-1B fica com **M12.1 a M13.9** (784 questões). Regras de convivência: seção "Divisão do trabalho" de `mat.md`.
 
 ## Andamento (conteúdo: achados, corrigidos, questões, gabarito)
 
@@ -73,4 +73,15 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 
 Mesmo fluxo da SR-1 (professor + aluno leigo em sonnet → corretor → professor novo → `junta-revisao.py` → aplica → `quadro-sobra.ts` → commit; 2º e 3º leigo nas que falharam). Gabarito checado = o professor resolveu sozinho e bateu com o oficial (todos confirmados até aqui).
 
-## CONTINUAR DE: concluído: M12.1–M13.9 (faixa da SR-1B). Falta só o fechamento (tsc, vitest, converte.py)
+## Resumo final da SR-1B (14/12)
+
+- Faixa revisada: **M12.1 a M13.9** (13 conteúdos, 784 questões), na ordem de `sr.py subs mat`. M14–M17 passaram para a SR-1 a pedido dela (14/12); nenhum lote deles foi tocado aqui.
+- 5249 achados registrados em `mat-b-achados.jsonl`, 4926 corrigidos, em 783 questões (2 linhas de achado têm id malformado: "*" e uma lista de ids de M12.4; os achados valem para essas questões). Nenhuma letra de gabarito mudou. Gabaritos só preliminares ou provisórios receberam o aviso do princípio 2 no `alerta` (ver "Para a SR-1"). Os gabaritos com ressalva estão listados lá, para a coordenação.
+- Aluno leigo: na 1ª rodada, 220 das 784 questões foram resolvidas só com a resolução. As outras foram corrigidas e refeitas por um leigo novo, em até 3 tentativas. O que ainda trava só em conta básica, em pré-requisito de outro conteúdo ou no valor que o teste esconde ficou como leigo-limite (tabela acima).
+- Fluxo: professor + aluno leigo (sonnet) → corretor (alinha o quadro e confere no motor) → professor novo (junta-revisao.py) → aplica → `quadro-sobra.ts` (em todos os lotes só sobrou a P7b775975, que já se sabia) → commit e push.
+- Fechamento:
+  - `npx tsc --noEmit`: sem erro.
+  - `npx vitest run`: 1 367 testes passam e 6 falham, em 2 arquivos (`fracaoPassada10.test.ts`, `numeroDeMassa.test.ts`). Os 6 testes fixam o texto antigo de questões de fora desta faixa: Mat M04–M07 (SR-1), Química e Física. Exemplos: P5be7ca9e, P1aee808c, Pf90acda4, Pd7109aee. As revisões das outras sessões mudaram esse texto. Nenhum dos 6 é de M12–M13. Atualizar esses testes cabe a quem revisou aquelas questões.
+  - `python3 scripts/converte.py`: rodou sem erro; Mat com 3 914 questões com resolução.
+
+## CONTINUAR DE: nada (faixa da SR-1B concluída)
