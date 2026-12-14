@@ -242,6 +242,13 @@ Nenhum problema de conteúdo; todos são do motor ou da tela e ficam para a coor
 - **baixa:** motor risca o 1² de (π × 1²)/2 em P1f23be48 como se cancelasse; L maiúsculo da letra à mão parece "(" (P3e949e9a); o 11 passa sobre o título durante a animação (passageiro); em 1440 a coluna estreita quebra as cadeias de conta deixando "→" sozinha no fim da linha (P822bf167, Pb39d9452); a lista de M08.3 tem duas linhas "ENEM 2024" sem número da questão.
 - Sem erro de console, rolagem lateral, "÷", "·" ou animação travada.
 
+## Tela M09 (P8358bdd0, b4eadbcb, P234dadcd, Pbbc2921b, Pad3d4234, Pf68bd2d6, Paa32e410, P74b085b9, P72fb3c16, P71d9432a; só computador, 1280 e 1440, claro e escuro)
+
+- **média, conteúdo, corrigido:** P71d9432a escrevia "cima-direita", e o motor desenha o hífen como sinal de menos; agora "acima à direita" (contas e quadro). Pad3d4234 tinha "oposto/adjacente" e "adjacente/hipotenusa" na linha nas notas do quadro; agora "tangente de Â" e "cosseno de Â".
+- **média, tela (para a coordenação):** o cartão do print tem rolagem interna sem sinal e esconde alternativas (P234dadcd mostra só A e B em 1280, só A em 1440); em 1440 a coluna estreita faz frações empilhadas do texto encostarem nas linhas vizinhas (Pf68bd2d6, Pad3d4234); no quadro à mão, o expoente de CC''² bate nas aspas (P234dadcd); no Resumo e Pegadinha da lista de M09.4, "·" nas fórmulas à mão e fórmula colada na palavra seguinte ("a · me c²") — vem do resumo do conteúdo, não de res/.
+- **baixa:** marca-texto do resultado curto e deslocado; 7 da letra à mão parece "?"; 4 colado no radical (4√3); traço da raiz solto em ℓ√2 (resumo de M09.1); "Transformações geométricas" sem frase de descrição na lista do tema.
+- Sem erro de console, rolagem lateral ou animação travada.
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
