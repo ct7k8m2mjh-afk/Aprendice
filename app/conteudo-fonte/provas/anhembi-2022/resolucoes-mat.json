@@ -826,8 +826,8 @@
    "antes": {
     "texto": "Escolher livros para ler não depende da ordem: levar A e B é o mesmo que levar B e A. Por isso cada escolha é uma combinação. Como Diogo precisa de 3 policiais E 2 de aventura E 1 de ficção, as três escolhas acontecem juntas e se multiplicam.",
     "formulas": [
-     "combinação: C(n, p) = n!/(p! · (n − p)!)",
-     "\"e\" multiplica: total = C(12, 3) · C(8, 2) · C(5, 1)"
+     "combinação: C(n, p) = n!/(p! × (n − p)!)",
+     "\"e\" multiplica: total = C(12, 3) × C(8, 2) × C(5, 1)"
     ],
     "simbolos": [
      [
@@ -848,26 +848,20 @@
    "passos": [
     {
      "faz": "Decida se a ordem importa",
-     "conta": "escolher livros → ordem não importa → combinação",
-     "porque": "O conjunto de livros levados é o mesmo, seja qual for a ordem em que foram pegos.",
+     "conta": "",
+     "porque": "Escolher livros não depende da ordem: levar A e B é o mesmo que levar B e A. Por isso cada escolha é uma combinação, C(n, p): quantos grupos de p livros se formam com n, sem ordem.",
      "tipo": "localizar"
     },
     {
-     "faz": "Escreva cada escolha",
-     "conta": "policial: C(12, 3) | aventura: C(8, 2) | ficção: C(5, 1) = 5",
-     "porque": "Cada tipo tem sua própria estante: 3 entre 12, 2 entre 8 e 1 entre 5.",
+     "faz": "Calcule cada escolha",
+     "conta": "policial: C(12, 3) = (12 × 11 × 10)/(3 × 2 × 1) = 220 | aventura: C(8, 2) = (8 × 7)/(2 × 1) = 28 | ficção: C(5, 1) = 5",
+     "porque": "Cada tipo tem sua própria estante: 3 entre 12, 2 entre 8 e 1 entre 5. Divide-se pelas ordens dos livros escolhidos (3 × 2 × 1 e 2 × 1), que formam o mesmo grupo.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as escolhas",
-     "conta": "C(12, 3) · C(8, 2) · 5 → 220 · 28 · 5 → 30800",
-     "porque": "As três escolhas acontecem juntas (3 policiais e 2 de aventura e 1 de ficção), então se multiplicam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "C12,3 · C8,2 · 5 → alternativa D",
-     "porque": "É a expressão com combinações em cada tipo, multiplicadas, e C(5, 1) = 5.",
+     "conta": "C(12, 3) × C(8, 2) × 5 → 220 × 28 × 5 → 30800",
+     "porque": "As três escolhas acontecem juntas (3 policiais e 2 de aventura e 1 de ficção), então se multiplicam. Nas alternativas o ponto indica multiplicação: C12,3 . C8,2 . 5 é esta expressão, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -879,7 +873,7 @@
     "C": "A12,3 · A8,2 sai de contar a ordem (arranjo) e esquecer o livro de ficção científica.",
     "E": "C12,3 + C8,2 + C5,5 sai de somar escolhas que acontecem juntas e de tomar 5 livros de ficção em vez de 1."
    },
-   "armadilha": "As três escolhas acontecem juntas: multiplicam-se, não se somam, e em cada uma a ordem não importa.",
+   "armadilha": "Somar as três escolhas, alternativa E, ou contar a ordem com arranjo, alternativa C: 3 policiais e 2 de aventura e 1 de ficção acontecem juntos e se multiplicam, e em cada escolha a ordem não importa.",
    "alerta": "",
    "essencial": {
     "pede": "O número de modos de escolher 3 policiais, 2 de aventura e 1 de ficção.",
@@ -895,19 +889,11 @@
   ],
   "quadro": [
    {
-    "linha": "C(12, 3) = (12 · 11 · 10)/(3 · 2 · 1) = 220",
-    "nota": "3 policiais entre 12"
+    "linha": "policial: C(12, 3) = (12 × 11 × 10)/(3 × 2 × 1) = 220 | aventura: C(8, 2) = (8 × 7)/(2 × 1) = 28 | ficção: C(5, 1) = 5",
+    "nota": "3 policiais, 2 de aventura e 1 de ficção"
    },
    {
-    "linha": "C(8, 2) = (8 · 7)/(2 · 1) = 28",
-    "nota": "2 de aventura entre 8"
-   },
-   {
-    "linha": "C(5, 1) = 5",
-    "nota": "1 de ficção entre 5"
-   },
-   {
-    "linha": "220 · 28 · 5 = 30800",
+    "linha": "C(12, 3) × C(8, 2) × 5 → 220 × 28 × 5 → 30800",
     "nota": "as escolhas se multiplicam"
    }
   ],
@@ -921,7 +907,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pff4442dc": {
   "n": "17",

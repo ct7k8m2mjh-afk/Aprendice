@@ -33064,5 +33064,200 @@
    "chave": "Montar a tabela de 13 casais de letras, testá-la em BOA PROVA e trocar cada letra pela do par.",
    "cuidado": "A 6.ª célula é B, a primeira letra ainda não usada, e não D; errar isso desloca a tabela inteira."
   }
+ },
+ "3306cb4c": {
+  "antes": {
+   "texto": "Cada horário tem exatamente 4 vagas e são 8 funcionários, então decidir quem almoça às 12h já decide quem almoça às 13h. As preferências travam quase tudo: os 2 que preferem as 12h ocupam vagas das 12h e os 3 que preferem as 13h ocupam vagas das 13h. Sobra pouca coisa para escolher — e o que sobra é uma escolha SEM ordem: importa quais pessoas, não em que sequência elas foram escolhidas.",
+   "formulas": [
+    "C(n, p) = n!/(p! × (n − p)!)",
+    "C(3, 2) = (3 × 2)/(2 × 1) = 3"
+   ],
+   "simbolos": [
+    [
+     "C(3,2)",
+     "combinação: de quantos jeitos escolher 2 pessoas entre 3 quando a ordem não importa"
+    ],
+    [
+     "n!",
+     "fatorial de n — o produto de n por todos os inteiros abaixo dele até 1; 3! = 3 × 2 × 1 = 6"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Monte as duas caixas",
+    "conta": "12h: 4 vagas | 13h: 4 vagas (4 + 4 = 8 funcionários)",
+    "porque": "O enunciado diz que em cada horário devem almoçar 4 funcionários, e a empresa tem 8 — ou seja, as vagas são exatamente suficientes e ninguém fica de fora.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Encaixe quem tem preferência",
+    "conta": "as 12h recebem os 2 que preferem 12h | as 13h recebem os 3 que preferem 13h",
+    "porque": "A distribuição tem de respeitar as preferências manifestadas, então esses 5 funcionários não são decisão nenhuma: a posição deles é obrigatória.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Veja o que sobra para decidir",
+    "conta": "12h: 4 − 2 = 2 vagas | 13h: 4 − 3 = 1 vaga | sobraram 3 funcionários indiferentes",
+    "porque": "As vagas vazias (2 + 1 = 3) são exatamente o número de funcionários que aceitam qualquer horário. Toda a contagem se resume a distribuir esses 3.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escolha quais dois indiferentes vão às 12h",
+    "conta": "C(3, 2) = (3 × 2)/(2 × 1) = 3",
+    "porque": "C(3, 2) é a combinação: quantas duplas se formam com 3 pessoas, sem ordem. Escolhidos os dois das 12h, o terceiro vai para a única vaga das 13h. 3 × 2 conta cada dupla duas vezes (X e Y, Y e X), por isso divide por 2 × 1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Liste para ter certeza",
+    "conta": "{X, Y} | {X, Z} | {Y, Z}: 3 maneiras",
+    "porque": "Chamando os indiferentes de X, Y e Z, a lista completa tem 3 duplas e não existe uma quarta: 3 maneiras, alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 3 maneiras distintas.",
+  "checagem": "Conte pelo outro lado: em vez de escolher os 2 indiferentes que vão às 12h, escolha o único indiferente que vai às 13h — há 3 candidatos para essa vaga, logo 3 maneiras. Os dois caminhos têm de dar o mesmo número, e dão. (É a propriedade C(3,2) = C(3,1).)",
+  "erradas": {
+   "A": "12 não confere. Chega perto quem multiplica as 3 duplas pelas 4 vagas de um horário (3 × 4 = 12), mas as vagas não são escolhas: só se decide quais 2 dos 3 indiferentes vão às 12h, e a lista {X, Y}, {X, Z}, {Y, Z} tem 3.",
+   "C": "Conta a ordem na escolha dos indiferentes: 3 × 2 = 6 (o arranjo A(3,2)), ou 3! = 6. Escolher X e depois Y dá a mesma dupla que escolher Y e depois X, e é por isso que se divide por 2: sobram 3.",
+   "D": "2 não confere: são 3 indiferentes para 2 vagas às 12h e 1 às 13h, e isso dá C(3,2) = 3 maneiras.",
+   "E": "Permuta os 4 funcionários dentro de um horário: 4! = 24. De novo, ordem dentro do horário não existe neste problema — almoçar às 12h é almoçar às 12h, não importa quem chegou primeiro."
+  },
+  "armadilha": "Contar a ordem dos dois indiferentes que vão às 12h: 3 × 2 = 6, alternativa C. Escolher X e depois Y dá a mesma dupla que Y e depois X: divide por 2 e sobram 3.",
+  "essencial": {
+   "pede": "De quantas maneiras 8 funcionários se dividem em dois horários de 4, respeitadas as preferências.",
+   "chave": "Os 5 com preferência ficam fixos; sobram 3 indiferentes para 2 vagas às 12h e 1 às 13h: C(3,2).",
+   "cuidado": "Dentro de um horário não há ordem: multiplicar por 2!, 3! ou 4! infla a resposta."
+  }
+ },
+ "582157df": {
+  "antes": {
+   "texto": "Os dois barcos têm horários fixos e levam 8 turistas cada. As preferências já colocam 3 turistas no barco das 8h e 2 no das 10h: esses cinco não são decisão sua. Resta preencher as vagas que sobraram com os 11 sem preferência, e basta decidir QUEM vai no primeiro barco — o segundo fica automaticamente com todo o resto. Escolher pessoas sem ordem é combinação.",
+   "formulas": [
+    "C(n, p) = n!/(p! × (n − p)!)",
+    "C(11, 5) = (11 × 10 × 9 × 8 × 7)/(5 × 4 × 3 × 2 × 1)"
+   ],
+   "simbolos": [
+    [
+     "C(11,5)",
+     "combinação: de quantos jeitos escolher 5 pessoas entre 11 quando a ordem não importa"
+    ],
+    [
+     "C(16,3)",
+     "combinação: de quantos jeitos escolher 3 pessoas entre 16 quando a ordem não importa"
+    ],
+    [
+     "n!",
+     "fatorial de n — o produto de n por todos os inteiros abaixo dele até 1; 5! = 5 × 4 × 3 × 2 × 1 = 120"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Coloque quem tem preferência",
+    "conta": "barco das 8h: 3 turistas | barco das 10h: 2 turistas",
+    "porque": "As preferências precisam ser respeitadas e os horários dos barcos são fixos (8h e 10h), então esses cinco turistas vão para lugares obrigatórios.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Veja quantas vagas sobraram no primeiro barco",
+    "conta": "8 − 3 = 5 vagas, a serem ocupadas pelos 11 sem preferência",
+    "porque": "O barco das 8h leva 8 pessoas e três já estão dentro. Quem pode ocupar essas 5 vagas é apenas quem não tem preferência — os que preferem as 10h estão impedidos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte as escolhas, sem ordem",
+    "conta": "C(11, 5) = (11 × 10 × 9 × 8 × 7)/(5 × 4 × 3 × 2 × 1) → 55440/120 → 462",
+    "porque": "C(11, 5) é a combinação: grupos de 5 entre 11, sem ordem. Importa quais 5 pessoas embarcam às 8h, não em que ordem foram escolhidas. Divide-se por 5! = 5 × 4 × 3 × 2 × 1 = 120 porque as 120 ordens dos mesmos 5 turistas formam um único grupo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confirme que o segundo barco não gera escolha nova",
+    "conta": "6 indiferentes restantes + 2 que preferem 10h = 8 pessoas, exatamente a lotação",
+    "porque": "Decidido o primeiro barco, o segundo fica com todos os que sobraram: 6 sem preferência + 2 que preferem as 10h = 8, a lotação dele. Não há escolha nova, e a resposta é o próprio 462, alternativa D.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — 462 maneiras distintas.",
+  "checagem": "Conte pelo outro barco: o das 10h tem 8 lugares, 2 já ocupados pelos que preferem esse horário, e faltam 6 vagas para os 11 indiferentes. C(11, 6) = (11 × 10 × 9 × 8 × 7 × 6)/(6 × 5 × 4 × 3 × 2 × 1) = 332640/720 = 462 (confere). Os dois caminhos coincidem porque escolher os 5 que vão às 8h é a mesma coisa que escolher os 6 que vão às 10h.",
+  "erradas": {
+   "A": "90 não confere: as 5 vagas livres do barco das 8h saem de 5 dos 11 sem preferência, sem ordem: C(11,5) = 462.",
+   "B": "264 não confere: as 5 vagas livres do barco das 8h saem de 5 dos 11 sem preferência, sem ordem: C(11,5) = 462.",
+   "C": "Multiplica em vez de combinar: 11 pessoas × 6 vagas = 66 (ou usa C(12,2) = 66). Preencher 5 vagas com 11 candidatos não é uma multiplicação de pessoas por vagas; é C(11,5) = 462.",
+   "E": "Ignora as preferências e escolhe 3 turistas quaisquer entre os 16: C(16, 3) = (16 × 15 × 14)/6 = 560. Isso conta como se o barco das 8h levasse só 3 pessoas e como se qualquer um dos 16 pudesse ser escolhido, inclusive quem prefere as 10h."
+  },
+  "armadilha": "Ignorar as preferências e escolher 3 turistas quaisquer dos 16: C(16, 3) = 560, alternativa E. Quem tem preferência já tem lugar; só se escolhem 5 dos 11 sem preferência para as vagas das 8h.",
+  "essencial": {
+   "pede": "De quantas maneiras 16 turistas se distribuem nos dois barcos de 8, respeitadas as preferências.",
+   "chave": "Os 5 com preferência têm lugar fixo. Escolha só quais 5 dos 11 indiferentes vão às 8h: C(11,5).",
+   "cuidado": "Escolhido o primeiro barco, o segundo fica decidido: não multiplique por mais nada nem conte ordem."
+  }
+ },
+ "P930d099": {
+  "antes": {
+   "texto": "Combinação é a contagem de quantos grupos diferentes dá para formar escolhendo alguns itens de um conjunto quando a ordem não importa. Aqui a prova é um pacote: duas questões de Matemática e seis de Física, e o enunciado avisa que a ordem em que as questões aparecem não conta. Então você conta separadamente os grupos possíveis de Matemática e os de Física e, como cada grupo de Matemática pode ser acompanhado de qualquer grupo de Física, multiplica os dois resultados. Esse multiplicar é o princípio multiplicativo: escolhas independentes feitas em sequência se combinam por multiplicação.",
+   "formulas": [
+    "C(n, p) = n!/(p! × (n − p)!)",
+    "n! = n × (n − 1) × (n − 2) × … × 1",
+    "total = (modos de escolher Matemática) × (modos de escolher Física)"
+   ],
+   "simbolos": [
+    [
+     "C(3,2)",
+     "combinação: de quantos jeitos escolher 2 itens entre 3 quando a ordem não importa"
+    ],
+    [
+     "!",
+     "fatorial: 4! significa 4 × 3 × 2 × 1 = 24"
+    ],
+    [
+     "C(8,6)",
+     "de quantos jeitos escolher 6 questões entre 8 sem levar em conta a ordem"
+    ]
+   ]
+  },
+  "pista": "Trate as duas matérias como duas decisões separadas. Pergunte primeiro: de quantos jeitos escolho 2 questões entre as 3 de Matemática? Depois: de quantos jeitos escolho 6 entre as 8 de Física? Só no fim junte as duas respostas, e pense se junta somando ou multiplicando.",
+  "passos": [
+   {
+    "faz": "Conte as escolhas de Matemática",
+    "conta": "C(3, 2) = 3!/(2! × 1!) → 6/2 → 3",
+    "porque": "São 3 questões no banco e é preciso levar 2, sem ordem: é combinação, C(3, 2). O ! é o fatorial: 3! = 3 × 2 × 1 = 6, 2! = 2 × 1 = 2 e 1! = 1. Conferindo na mão: os pares (1, 2), (1, 3) e (2, 3) são 3 modos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte as escolhas de Física",
+    "conta": "C(8, 6) = 8!/(6! × 2!) → (8 × 7)/(2 × 1) → 56/2 → 28",
+    "porque": "São 8 questões e é preciso levar 6. Escolher 6 para levar é o mesmo que escolher as 2 que ficam de fora, e por isso a conta encurta para 8 × 7 dividido por 2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Decida se soma ou multiplica",
+    "conta": "",
+    "porque": "Cada um dos 3 grupos de Matemática pode vir acompanhado de qualquer um dos 28 grupos de Física. São escolhas independentes feitas uma depois da outra, e nesse caso o total é o produto, não a soma. Somar responderia a outra pergunta: quantos grupos de um tipo ou de outro.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Multiplique",
+    "conta": "3 × 28 = 84",
+    "porque": "Pelo princípio multiplicativo, o número de provas distintas é o produto das escolhas de cada matéria: 84 provas diferentes, alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 84 (oitenta e quatro provas distintas)",
+  "checagem": "Conte pelo avesso e veja se dá o mesmo. Montar a prova equivale a decidir o que fica de fora: 1 questão de Matemática entre 3 e 2 questões de Física entre 8. Isso dá C(3, 1) = 3 e C(8, 2) = (8 × 7)/2 = 28, portanto 3 × 28 = 84. Mesmo número, por outro caminho.",
+  "erradas": {
+   "A": "Dividiu o resultado correto por 2 ao 'descontar a ordem' das duas questões de Matemática mais uma vez: 84/2 = 42. A combinação C(3, 2) já tinha cuidado disso; dividir de novo tira do total metade das provas que são de fato diferentes.",
+   "B": "54 não confere: são C(3,2) = 3 escolhas na Matemática e C(8,6) = 28 na Física, que se multiplicam: 3 × 28 = 84.",
+   "C": "62 não confere: são C(3,2) = 3 escolhas na Matemática e C(8,6) = 28 na Física, que se multiplicam: 3 × 28 = 84.",
+   "D": "Calculou a parte de Física como (8 × 6)/2 = 24, misturando o total de questões com a quantidade escolhida, e multiplicou pelos 3 modos da Matemática: 3 × 24 = 72. A conta certa é (8 × 7)/2 = 28, porque escolher 6 entre 8 equivale a descartar 2 entre 8."
+  },
+  "armadilha": "Na Física, fazer (8 × 6)/2 = 24, misturando o total com a quantidade escolhida, e chegar a 3 × 24 = 72, alternativa D. Escolher 6 de 8 é descartar 2 de 8: (8 × 7)/2 = 28, e 3 × 28 = 84.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Quantas provas distintas, com 2 questões de Matemática e 6 de Física, saem do banco de questões.",
+   "chave": "Escolher 2 de 3 (3 jeitos) e 6 de 8 (28 jeitos) e multiplicar as duas escolhas independentes.",
+   "cuidado": "As matérias se multiplicam, não se somam. Na Física é mais rápido contar as 2 questões que ficam de fora."
+  }
  }
 }
