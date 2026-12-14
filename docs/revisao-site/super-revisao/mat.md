@@ -296,6 +296,8 @@ Matemática foi dividida em duas sessões, sem sobreposição:
 - Cada sessão faz commit e push logo depois de cada `aplica` (janela curta), com `git add` só dos arquivos-fonte, do seu registro e dos seus achados; `git pull --rebase` antes do push. Se o rebase der conflito, `git rebase --abort`, espera um minuto e tenta de novo; se continuar, anota no registro e para aquele lote.
 - No fim, a SR-1 junta o resumo das duas no `mat.md`.
 
+- **Redivisão (14/12):** a SR-1 terminou a faixa dela (M06.2–M11.8) enquanto a SR-1B fechou M12.1 e M12.3. A SR-1 assumiu, do fim para o começo, M17.2, M17.1, M16.2, M16.1, M15.3, M15.2 e M15.1 (registro aqui e em mat-achados.jsonl). A SR-1B fica com M12.2 até M14.5 e foi avisada por mensagem.
+
 ## CONTINUAR DE: M11.4–M11.8 no fluxo (professor, leigo e corretor, 10 lotes); depois crítico de tela do tema M11 e o fechamento da SR-1 (juntar o resumo da SR-1B, tsc, vitest, converte). Conflito de git com a SR-1B em resoluções: `python3 ferramentas/super-revisao/junta-conflito.py <arquivo>`. Aluno leigo em sonnet (coordenação, 03/12)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
