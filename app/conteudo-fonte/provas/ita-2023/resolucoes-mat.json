@@ -962,7 +962,7 @@
     "texto": "Cada moeda é lançada até dar coroa e então sai; as moedas não interferem umas nas outras. O jogo dura mais do que três rodadas quando, depois da 3ª rodada, ainda sobra pelo menos uma moeda. Pelo menos uma é difícil de contar direto; o complementar, todas saíram até a 3ª rodada, é um produto simples.",
     "formulas": [
      "P(pelo menos uma) = 1 − P(nenhuma)",
-     "eventos independentes: P(A e B) = P(A) · P(B)"
+     "eventos independentes: P(A e B) = P(A) × P(B)"
     ],
     "simbolos": [
      [
@@ -980,31 +980,25 @@
     {
      "faz": "Traduza o que o comando pede",
      "conta": "mais de 3 rodadas ⇔ depois da 3ª rodada sobra pelo menos 1 moeda",
-     "porque": "Se ainda há moeda depois da 3ª rodada, haverá uma 4ª. Se não há, o jogo terminou em até 3 rodadas.",
+     "porque": "Moeda que dá coroa sai; só a que dá cara fica. Se ainda há moeda depois da 3ª rodada, haverá uma 4ª. Se não há, o jogo terminou em até 3 rodadas.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a chance de uma moeda sobreviver",
-     "conta": "cara nas 3 rodadas: (1/2)³ → 1/8 | saiu até a 3ª: 1 − 1/8 → 7/8",
-     "porque": "Uma moeda continua no jogo só se der cara em cada uma das três rodadas.",
+     "faz": "Calcule a chance de uma moeda sair",
+     "conta": "(1/2)³ = 1/8 | 1 − 1/8 = 7/8",
+     "porque": "Uma moeda continua no jogo só se der cara nas três rodadas: (1/2)³ = 1/8. Então ela sai até a 3ª rodada com chance 1 − 1/8 = 7/8.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a chance de todas saírem",
-     "conta": "(7/8)⁴ → 2401/4096",
-     "porque": "As quatro moedas são independentes, então a chance de todas terem saído até a 3ª rodada é o produto.",
+     "conta": "(7/8)⁴ = 2401/4096",
+     "porque": "As quatro moedas são independentes (o resultado de uma não muda o das outras), então a chance de todas terem saído até a 3ª rodada é o produto: 7⁴ = 2401 e 8⁴ = 4096.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe ao complementar",
      "conta": "1 − 2401/4096 → (4096 − 2401)/4096 → 1695/4096",
-     "porque": "Durar mais de três rodadas é o contrário de todas terem saído até a terceira.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1695/4096 → alternativa B",
-     "porque": "É a chance pedida, e não a do evento contrário, que aparece na alternativa D.",
+     "porque": "Durar mais de três rodadas é o contrário de todas terem saído até a terceira. É a chance pedida, alternativa B; o evento contrário, 2401/4096, é a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1012,11 +1006,11 @@
    "checagem": "Por inclusão e exclusão: a chance de uma moeda sobreviver é 1/8; somando para 4 moedas e corrigindo as sobreposições, 4/8 − 6/64 + 4/512 − 1/4096 = (2048 − 384 + 32 − 1)/4096 = 1695/4096. Fecha.",
    "erradas": {
     "A": "1341/4096 não confere: só os dois primeiros termos da inclusão e exclusão já dão 4/8 − 6/64 = 1664/4096, e a chance certa não pode ficar abaixo disso.",
-    "C": "2049/4096 não confere: a chance de alguma das 4 moedas sobreviver não passa de 4 · 1/8 = 2048/4096, e 2049 já passa.",
+    "C": "2049/4096 não confere: a chance de alguma das 4 moedas sobreviver não passa de 4 × 1/8 = 2048/4096, e 2049 já passa. O engano mais perto é somar 4 × 1/8 = 1/2 sem descontar as sobreposições.",
     "D": "2401/4096 sai do evento contrário: (7/8)⁴ é a chance de todas as moedas saírem em até 3 rodadas. O pedido é o complemento.",
-    "E": "2755/4096 não confere: passa do teto de 4 · 1/8 = 2048/4096 para a chance de pelo menos uma moeda sobreviver às 3 rodadas."
+    "E": "2755/4096 não confere: passa do teto de 4 × 1/8 = 2048/4096 para a chance de pelo menos uma moeda sobreviver às 3 rodadas."
    },
-   "armadilha": "(7/8)⁴ é a chance de o jogo acabar em até três rodadas; o pedido é durar mais, que é 1 menos esse valor.",
+   "armadilha": "Parar em (7/8)⁴ = 2401/4096 e marcar a alternativa D: essa é a chance de o jogo acabar em até três rodadas; o pedido é durar mais, 1 − 2401/4096.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de o jogo com 4 moedas durar mais de 3 rodadas.",
@@ -1027,25 +1021,21 @@
   "caminhos": [
    {
     "nome": "inclusão e exclusão",
-    "ideia": "4 · (1/8) − 6 · (1/64) + 4 · (1/512) − 1/4096 = 1695/4096."
+    "ideia": "4 × 1/8 − 6 × 1/64 + 4 × 1/512 − 1/4096 = 1695/4096."
    }
   ],
   "quadro": [
    {
-    "linha": "P(moeda sai até a 3ª) = 1 − (1/2)³ = 7/8",
+    "linha": "(1/2)³ = 1/8 | 1 − 1/8 = 7/8",
     "nota": "uma moeda"
    },
    {
-    "linha": "P(todas saem) = (7/8)⁴ = 2401/4096",
+    "linha": "(7/8)⁴ = 2401/4096",
     "nota": "moedas independentes"
    },
    {
-    "linha": "P(mais de 3) = 1 − 2401/4096",
+    "linha": "1 − 2401/4096 → (4096 − 2401)/4096 → 1695/4096",
     "nota": "evento complementar"
-   },
-   {
-    "linha": "= 1695/4096",
-    "nota": "alternativa B"
    }
   ],
   "visual": null,
@@ -1058,7 +1048,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3882c4e7": {
   "n": "40",

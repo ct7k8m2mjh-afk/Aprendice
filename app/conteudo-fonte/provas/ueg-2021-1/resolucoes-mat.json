@@ -999,7 +999,7 @@
     "formulas": [
      "P(pelo menos um) = 1 − P(nenhum)",
      "P(errar) = 1 − P(acertar)",
-     "eventos independentes: P(A e B) = P(A) · P(B)"
+     "eventos independentes: P(A e B) = P(A) × P(B)"
     ],
     "simbolos": [
      [
@@ -1017,25 +1017,19 @@
     {
      "faz": "Ache a chance de um aluno errar",
      "conta": "1 − 3/7 = 4/7",
-     "porque": "Acertar e errar são complementares: as duas chances somam 1.",
+     "porque": "A chance 3/7 de acertar vem do enunciado. Acertar e errar são complementares: as duas chances somam 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a chance de os quatro errarem",
      "conta": "(4/7)⁴ = 256/2401 ≈ 0,107",
-     "porque": "Os quatro alunos são independentes; para nenhum acertar, cada um precisa errar, e as chances se multiplicam.",
+     "porque": "Os quatro alunos são independentes; para nenhum acertar, cada um precisa errar, e as chances se multiplicam: 4⁴ = 256 e 7⁴ = 2401.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire do total",
-     "conta": "1 − 256/2401 = 2145/2401 ≈ 0,893",
-     "porque": "Ou ninguém acerta, ou pelo menos um acerta; as duas chances somam 1.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "≈ 0,89 → alternativa E",
-     "porque": "A pergunta é a chance de pelo menos um aluno acertar, aproximada em duas casas.",
+     "conta": "1 − 256/2401 = 2145/2401 ≈ 0,893 ≈ 0,89",
+     "porque": "Ou ninguém acerta, ou pelo menos um acerta; as duas chances somam 1. Aproximada em duas casas, a chance de pelo menos um acertar é 0,89: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1044,10 +1038,10 @@
    "erradas": {
     "A": "0,42 sai de parar na chance de um único aluno acertar: 3/7 = 0,428…, que truncado dá 0,42, ignorando que são quatro alunos.",
     "B": "0,03 sai de calcular a chance de os quatro acertarem: (3/7)⁴ ≈ 0,034. A pergunta é pelo menos um, não todos.",
-    "C": "0,59 não confere: daria uma chance de ninguém acertar de 1 − 0,59 = 0,41, mas (4/7)⁴ ≈ 0,107.",
+    "C": "0,59 não confere: daria uma chance de ninguém acertar de 1 − 0,59 = 0,41, mas (4/7)⁴ ≈ 0,107. O engano mais perto é usar 4/7 ≈ 0,57 (a chance de um aluno errar) como resposta; com quatro alunos é 1 − (4/7)⁴ ≈ 0,89.",
     "D": "0,96 sai de trocar acerto por erro no complementar: 1 − (3/7)⁴ ≈ 0,966, que é a chance de pelo menos um ERRAR."
    },
-   "armadilha": "Para \"pelo menos um acerta\", o que se eleva à quarta é a chance de ERRAR (4/7), não a de acertar.",
+   "armadilha": "Elevar à quarta a chance de acertar: 1 − (3/7)⁴ ≈ 0,966, alternativa D. Para \"pelo menos um acerta\", o que se eleva à quarta é a chance de ERRAR, 4/7.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de pelo menos um de quatro alunos resolver a questão, se cada um acerta com 3/7.",
@@ -1058,25 +1052,21 @@
   "caminhos": [
    {
     "nome": "soma dos casos",
-    "ideia": "Some P(1) + P(2) + P(3) + P(4) acertos com combinações: 4·(3/7)(4/7)³ + 6·(3/7)²(4/7)² + 4·(3/7)³(4/7) + (3/7)⁴ ≈ 0,89, bem mais longo."
+    "ideia": "Some P(1) + P(2) + P(3) + P(4) acertos com combinações: 4 × (3/7) × (4/7)³ + 6 × (3/7)² × (4/7)² + 4 × (3/7)³ × (4/7) + (3/7)⁴ ≈ 0,89, bem mais longo."
    }
   ],
   "quadro": [
    {
-    "linha": "P(errar) = 1 − 3/7 = 4/7",
+    "linha": "1 − 3/7 = 4/7",
     "nota": "complementar de acertar"
    },
    {
-    "linha": "P(nenhum) = (4/7)⁴ = 256/2401 ≈ 0,107",
+    "linha": "(4/7)⁴ = 256/2401 ≈ 0,107",
     "nota": "quatro erros independentes"
    },
    {
-    "linha": "P(pelo menos um) = 1 − 256/2401 = 2145/2401",
+    "linha": "1 − 256/2401 = 2145/2401 ≈ 0,893 ≈ 0,89",
     "nota": "tira do total"
-   },
-   {
-    "linha": "2145/2401 ≈ 0,89",
-    "nota": "valor aproximado"
    }
   ],
   "visual": null,
@@ -1089,7 +1079,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P72418e95": {
   "n": "16",

@@ -35942,5 +35942,146 @@
    "chave": "Multiplicar a chance do time 1 (0,30) pela soma dos adversários (0,25 + 0,225).",
    "cuidado": "Os 50 % da semifinal entram em cada caminho; ignorar essa etapa é o erro típico."
   }
+ },
+ "b2bdad51": {
+  "antes": {
+   "texto": "Existe uma diferença enorme entre 'pode acontecer' e 'está garantido'. Garantido significa que vale até na pior sorte possível, aquela em que as retiradas conspiram contra você. Para garantir pelo menos um item de uma certa categoria, pense assim: no pior caso você tira primeiro todos os itens que NÃO são dessa categoria; só depois é obrigado a pegar um que é. Então o número seguro é a quantidade de itens de fora, mais 1.",
+   "formulas": [
+    "para garantir 1 item de uma categoria: (quantidade de itens que não são dessa categoria) + 1",
+    "quantidade de itens de fora = 10 − quantidade de itens da categoria"
+   ],
+   "simbolos": [
+    [
+     "pelo menos um",
+     "no mínimo um, valendo em qualquer retirada possível"
+    ],
+    [
+     "garantir",
+     "valer sempre, inclusive no pior caso; não é o mesmo que ser provável"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Entenda o que a pergunta cobra",
+    "conta": "",
+    "porque": "Ela pede o que é certo em toda retirada possível, e não o que costuma acontecer. Uma única retirada que desminta a frase já derruba a alternativa. Para testar, pense no pior caso: tirar primeiro tudo o que não é da categoria.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Monte a regra do pior caso para a categoria grãos",
+    "conta": "não são grãos: 3 + 2 + 1 = 6",
+    "porque": "Fora os 4 grãos, há 3 farináceos, 2 doces e 1 sal. Na pior sorte, as 6 primeiras retiradas são justamente esses 6 itens.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Teste a alternativa D",
+    "conta": "6 + 1 = 7",
+    "porque": "Depois de esgotados os 6 itens que não são grãos, só restam grãos na cesta. Então a 7.ª retirada é obrigatoriamente um grão, qualquer que seja a sorte. A frase da D é verdadeira.",
+    "tipo": "concluir"
+   },
+   {
+    "faz": "Teste a alternativa E",
+    "conta": "não são doces: 4 + 3 + 1 = 8 | 8 + 1 = 9",
+    "porque": "Fora os doces há 4 grãos, 3 farináceos e 1 sal: 8 itens. Uma retirada de 8 pode deixar gelatina e goiabada na cesta; só a 9.ª retirada garantiria um doce. A frase é falsa.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Teste a alternativa B",
+    "conta": "não são farináceos: 4 + 2 + 1 = 7",
+    "porque": "Como 5 é menor que 7, dá para tirar 5 itens sem tocar em nenhum farináceo: os 4 grãos e o sal, por exemplo. A frase é falsa.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Teste as alternativas A e C com contraexemplos",
+    "conta": "4 itens = 3 farináceos + 1 sal (nenhum grão) | 6 itens = 4 grãos + 2 doces (só 2 categorias)",
+    "porque": "Cada contraexemplo é uma retirada válida que desmente a frase. A alternativa A pede 2 grãos em 4 retiradas e a C pede 3 categorias em 6 retiradas; as duas falham.",
+    "tipo": "eliminar"
+   }
+  ],
+  "resposta": "Alternativa D — retirando 7 itens, pelo menos um deles será um grão",
+  "checagem": "Aplique a mesma regra a um caso que você já sabe responder: o sal é único, e há 9 itens que não são sal, logo só com 10 retiradas o sal estaria garantido, ou seja, tirando a cesta inteira. A regra 'itens de fora mais 1' funciona nos dois extremos, e nos grãos ela dá 6 + 1 = 7.",
+  "erradas": {
+   "A": "Para ser verdadeira, toda retirada de 4 itens precisaria trazer 2 grãos. Contraexemplo: fubá, farinha de trigo, farinha de mandioca e sal — 4 itens, nenhum grão. Com 4 retiradas nem um grão está garantido, quanto mais dois.",
+   "B": "Há 7 itens que não são farináceos (4 grãos, 2 doces e 1 sal). Como 5 cabe dentro desses 7, dá para tirar feijão, arroz, milho, lentilha e sal sem nenhum farináceo. O número que garantiria um farináceo é 7 + 1 = 8.",
+   "C": "Contraexemplo com 6 itens: os 4 grãos mais a gelatina e a goiabada — só duas categorias. Para garantir três categorias seria preciso furar as duas maiores juntas, 4 grãos + 3 farináceos = 7 itens, logo só com 8 retiradas.",
+   "E": "Há exatamente 8 itens que não são doces, então uma retirada de 8 pode deixar os dois doces na cesta. O número que garante um doce é 8 + 1 = 9. Achar que 'faltam só 2, é quase impossível escapar' é confundir improvável com impossível."
+  },
+  "armadilha": "Achar que, com só 2 doces e 8 retiradas, \"quase certamente\" sai um doce e marcar a alternativa E: há 8 itens que não são doces, então 8 retiradas podem deixar os dois doces na cesta; só 9 garantem.",
+  "essencial": {
+   "pede": "Achar a afirmação sobre retiradas que vale em toda retirada possível.",
+   "chave": "Pior caso: itens de fora da categoria mais 1; para grãos, 6 + 1 = 7 garante um grão.",
+   "cuidado": "Certeza não é o que costuma acontecer: um contraexemplo derruba a frase."
+  }
+ },
+ "c7b5fef2": {
+  "antes": {
+   "texto": "Quando a pergunta é 'qual a chance de ao menos um', quase sempre vale a pena responder o contrário e virar no final. 'Ao menos uma' esconde dois casos (entra uma veterana, ou entram as duas), enquanto o contrário é um caso só: nenhuma veterana entra. Para contar grupos em que a ordem não importa usamos combinação. E vale sempre que a chance de um evento é 1 menos a chance de ele não acontecer.",
+   "formulas": [
+    "C(n,p) = produto de p números decrescentes a partir de n, dividido pelo produto de 1 até p",
+    "P(ao menos uma) = 1 − P(nenhuma)",
+    "probabilidade = (grupos que servem)/(grupos possíveis)"
+   ],
+   "simbolos": [
+    [
+     "C(15,5)",
+     "combinação: de quantos jeitos dá para escolher 5 pessoas entre 15 quando a ordem não importa"
+    ],
+    [
+     "ao menos uma",
+     "pelo menos uma, ou seja, uma ou as duas"
+    ],
+    [
+     "≈",
+     "aproximadamente igual"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte todos os grupos possíveis",
+    "conta": "C(15,5) = (15 × 14 × 13 × 12 × 11)/(5 × 4 × 3 × 2 × 1) = 360360/120 = 3003",
+    "porque": "O grupo é um conjunto de 5 pessoas: trocar a ordem do sorteio não cria grupo novo, por isso se usa combinação. C(15,5) conta os grupos de 5 entre 15: 15 × 14 × 13 × 12 × 11 conta as escolhas em ordem, e a divisão por 5 × 4 × 3 × 2 × 1 = 120 tira as ordens diferentes do mesmo grupo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte os grupos em que nenhuma veterana entra",
+    "conta": "15 − 2 = 13 | C(13,5) = (13 × 12 × 11 × 10 × 9)/120 = 154440/120 = 1287",
+    "porque": "Se nenhuma das 2 veteranas pode aparecer, as 5 vagas são preenchidas pelas 13 enfermeiras restantes.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule a probabilidade de nenhuma veterana",
+    "conta": "1287/3003 = 3/7 ≈ 0,4286",
+    "porque": "Todos os grupos têm a mesma chance, então a probabilidade é grupos sem veterana/total de grupos. 1287 e 3003 se simplificam por 429.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Vire para o evento pedido",
+    "conta": "1 − 3/7 = 4/7 ≈ 0,5714",
+    "porque": "Ou nenhuma veterana entra, ou ao menos uma entra; não há terceira possibilidade, então as duas probabilidades somam 1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Converta em porcentagem",
+    "conta": "0,5714 × 100 ≈ 57%",
+    "porque": "As alternativas estão em porcentagem e a questão pede valor aproximado: 57%, alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — aproximadamente 57 % (a fração exata é 4 sétimos)",
+  "checagem": "Refaça sem combinações. A chance de uma veterana específica estar no grupo é 5/15 ≈ 0,3333 (5 vagas para 15 pessoas). A chance de as duas estarem é 5/15 × 4/14 ≈ 0,0952. Então \"uma ou a outra\" vale 0,3333 + 0,3333 − 0,0952 = 0,5714, o mesmo 57%.",
+  "erradas": {
+   "B": "55% sai de tratar as duas veteranas como independentes: 1 − (10/15)² = 5/9 ≈ 55,6%. Sem reposição, P(nenhuma) = C(13,5)/C(15,5) = 3/7.",
+   "C": "52% sai de calcular P(exatamente uma veterana) = 1430/3003 ≈ 47,6% e tratar esse número como \"nenhuma veterana\", tirando de 1: 1 − 0,476 ≈ 52%. O contrário de \"ao menos uma\" é \"nenhuma\", não \"exatamente uma\".",
+   "D": "48% é P(exatamente uma veterana) = 2 × C(13,4)/C(15,5) = 1430/3003 ≈ 47,6%. Fica de fora o caso em que as duas veteranas caem no mesmo grupo, 286/3003 ≈ 9,5%. Somando: 47,6% + 9,5% ≈ 57%.",
+   "E": "46% não confere: daria P(nenhuma) ≈ 54%, mas P(nenhuma) = C(13,5)/C(15,5) = 1287/3003 = 3/7 ≈ 43%. O engano mais perto é parar em P(nenhuma) ≈ 43% sem tirar de 1; a resposta é 1 − 3/7 ≈ 57%."
+  },
+  "armadilha": "'Ao menos uma' inclui o caso das duas juntas; quem conta só 'exatamente uma' perde 9,5 % pelo caminho e cai na alternativa D.",
+  "essencial": {
+   "pede": "Probabilidade de o grupo de 5 sorteadas ter ao menos uma das 2 enfermeiras veteranas.",
+   "chave": "Usar o complementar: 1 − C(13,5)/C(15,5) = 1 − 3/7 = 4/7.",
+   "cuidado": "Ao menos uma inclui as duas juntas; contar só exatamente uma leva a 47,6 %."
+  }
  }
 }
