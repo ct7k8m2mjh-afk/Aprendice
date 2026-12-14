@@ -728,8 +728,8 @@
    "passos": [
     {
      "faz": "Conte os casos possíveis",
-     "conta": "C(8,3) = (8 · 7 · 6)/(3 · 2 · 1) = 336/6 = 56",
-     "porque": "São todos os grupos de 3 pessoas que podem sair do grupo de 8.",
+     "conta": "C(8,3) = (8 × 7 × 6)/(3 × 2 × 1) = 336/6 = 56",
+     "porque": "C(8,3) é o número de grupos de 3 escolhidos entre 8 sem importar a ordem: 8 × 7 × 6 conta as escolhas em ordem, e dividir por 3 × 2 × 1 tira as 6 ordens de cada grupo.",
      "tipo": "calcular"
     },
     {
@@ -740,20 +740,14 @@
     },
     {
      "faz": "Conte os favoráveis",
-     "conta": "C(4,1) · C(4,2) = 4 · 6 = 24",
-     "porque": "Escolhe-se o homem (4 jeitos) e, para cada um, a dupla de mulheres (6 jeitos): \"e\" multiplica.",
+     "conta": "C(4,1) = 4 | C(4,2) = (4 × 3)/(2 × 1) = 6 | 4 × 6 = 24",
+     "porque": "Há 4 jeitos de escolher o homem e C(4,2) = 6 duplas entre as 4 mulheres; cada homem vai com cada dupla, então multiplica.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
      "conta": "24/56 = 3/7",
-     "porque": "Dividindo em cima e embaixo por 8.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "3/7 → alternativa E",
-     "porque": "É a probabilidade pedida.",
+     "porque": "Probabilidade = grupos que servem/grupos possíveis; dividindo em cima e embaixo por 8: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -762,10 +756,10 @@
    "erradas": {
     "A": "3/14 = 12/56 não confere: é a metade dos 24 grupos com exatamente um homem; os 56 grupos se dividem em 4 sem homem, 24 com um, 24 com dois e 4 com três.",
     "B": "9/14 = 36/56 não confere: nenhuma contagem do grupo dá 36; um homem são 24 grupos, e pelo menos um homem são 52.",
-    "C": "9/28 = 18/56 não confere: os grupos com exatamente um homem são 4 · 6 = 24, e não 18.",
+    "C": "9/28 = 18/56 não confere: os grupos com exatamente um homem são 4 × 6 = 24, e não 18.",
     "D": "15/28 = 30/56 não confere: os grupos com exatamente um homem são 24 dos 56."
    },
-   "armadilha": "Contar o sorteio em ordem e esquecer as 3 posições do homem dá 1/7; contando por grupos, 24/56 já resolve sem esse risco.",
+   "armadilha": "Calcular em ordem, (4/8) × (4/7) × (3/6) = 1/7, esquece que o homem pode sair em 1.º, 2.º ou 3.º lugar: falta multiplicar por 3. O 1/7 não está nas alternativas; contando grupos, 24/56 = 3/7.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de sair exatamente 1 homem num sorteio de 3 entre 4 homens e 4 mulheres.",
@@ -781,11 +775,11 @@
   ],
   "quadro": [
    {
-    "linha": "C(8,3) = (8 · 7 · 6)/6 = 56",
+    "linha": "C(8,3) = (8 × 7 × 6)/(3 × 2 × 1) = 336/6 = 56",
     "nota": "casos possíveis"
    },
    {
-    "linha": "C(4,1) · C(4,2) = 4 · 6 = 24",
+    "linha": "4 × 6 = 24",
     "nota": "1 homem e 2 mulheres"
    },
    {
@@ -808,7 +802,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0084"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P107cbeb1": {
   "n": "12",

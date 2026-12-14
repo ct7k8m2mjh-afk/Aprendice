@@ -34094,5 +34094,131 @@
    "chave": "10 com 7 na unidade e 10 com 7 na dezena; o 77 tem dois 7 e sai dos dois grupos: 18/100 = 9/50.",
    "cuidado": "Apenas um 7 não é o mesmo que pelo menos um 7; a diferença é o 77."
   }
+ },
+ "P027ff1a": {
+  "antes": {
+   "texto": "Num dado honesto de 6 faces, cada face tem a mesma chance de sair, e a probabilidade de um evento é o número de faces que servem dividido por 6. Quando dois lançamentos acontecem um depois do outro e o resultado de um não interfere no outro, eles são independentes: a probabilidade de os dois darem certo é o produto das duas probabilidades. Aqui, em vez de somar todos os caminhos em que Ana termina na frente, é mais curto exigir que ela sobreviva aos dois lançamentos.",
+   "formulas": [
+    "P(evento) = casos favoráveis ÷ 6",
+    "eventos independentes: P(A e B) = P(A) × P(B)",
+    "P(não acontecer) = 1 − P(acontecer)"
+   ],
+   "simbolos": [
+    [
+     "P",
+     "probabilidade, um número entre 0 e 1 que mede a chance de algo acontecer"
+    ],
+    [
+     "eventos independentes",
+     "dois acontecimentos em que o resultado de um não muda a chance do outro"
+    ]
+   ]
+  },
+  "pista": "Ana não lança dado nenhum: ela só pode ser tirada da frente pelas outras duas. Então liste o que precisa acontecer para ela ficar onde está. No lançamento de Bia, quais faces deixam Ana na frente? No lançamento de Ceci, quais faces deixam Ana na frente? Pense também se existe algum jeito de Ana sair e depois voltar.",
+  "passos": [
+   {
+    "faz": "Veja em que condição Ana sobrevive ao lançamento de Bia",
+    "conta": "P = 3/6 = 1/2",
+    "porque": "O enunciado diz que Bia troca de lugar com Ana se o número for maior do que 3, isto é, se sair 4, 5 ou 6. Para Ana continuar na frente, o número tem de não ser maior que 3, o que deixa as faces 1, 2 e 3. São 3 faces favoráveis entre as 6 possíveis.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Veja em que condição Ana sobrevive ao lançamento de Ceci",
+    "conta": "P = 5/6",
+    "porque": "Ceci só troca de lugar com quem está na frente se sair 6. Para Ana permanecer na frente, basta que não saia 6, o que deixa 5 faces favoráveis entre as 6. Observe que a troca de Ceci é com quem estiver na frente, então Ana só é atingida se ainda estiver lá.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Descarte a hipótese de Ana sair e voltar",
+    "conta": "",
+    "porque": "Se Bia tirar 4, 5 ou 6, Ana vai para trás e Bia assume a frente. No segundo lançamento, se Ceci tirar 6, ela troca com quem estiver na frente, que nesse caso é Bia, não Ana. Logo Ana nunca retorna ao banco da frente. Isso garante que não existe nenhum caminho extra a somar: o único jeito de Ana terminar na frente é não ter sido deslocada em nenhum dos dois lançamentos.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Multiplique as duas probabilidades",
+    "conta": "P = (1/2) × (5/6) = (1 × 5)/(2 × 6) = 5/12",
+    "porque": "Os dois lançamentos são do mesmo dado equilibrado e um não altera o outro: são independentes. Para eventos independentes, a chance de os dois acontecerem é o produto das chances. Ao multiplicar frações, multiplica-se numerador com numerador e denominador com denominador. 5/12 é a alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — 5/12",
+  "checagem": "Conte os casos diretamente, um a um. Os dois lançamentos juntos produzem 6 × 6 = 36 pares de resultados igualmente prováveis. Ana fica na frente nos pares em que o dado de Bia dá 1, 2 ou 3 (3 opções) e o de Ceci dá 1, 2, 3, 4 ou 5 (5 opções): são 3 × 5 = 15 pares. Então P = 15 ÷ 36, e dividindo em cima e embaixo por 3 dá 5 ÷ 12. Confere. Repare também que o resultado é menor que 1 ÷ 2, o que faz sentido: Ana já perde metade das chances logo no primeiro lançamento.",
+  "erradas": {
+   "A": "O 1/12 sai de inverter as duas condições, calculando a chance de Ana ser deslocada nos dois lançamentos: (3/6) × (1/6) = 1/12. Isso responde 'qual a chance de as duas trocas acontecerem', e não 'qual a chance de Ana permanecer na frente'.",
+   "B": "7/12 é a chance de Ana sair da frente: sai no dado de Bia (1/2) ou fica e sai no de Ceci, (1/2) × (1/6) = 1/12; 1/2 + 1/12 = 7/12. É o evento contrário ao pedido.",
+   "D": "O 1/6 vem de usar só o segundo lançamento e ainda pelo lado errado: a única face que tira Ana no lançamento de Ceci é o 6, e 1/6 é exatamente essa chance. Quem marca D esquece o lançamento de Bia e troca permanecer por sair.",
+   "E": "1/3 vem de supor que as três amigas têm a mesma chance de terminar na frente, 1 em 3. Os dados não dão chances iguais: Ana precisa escapar dos dois lançamentos, (1/2) × (5/6) = 5/12."
+  },
+  "armadilha": "Calcular a chance de Ana sair da frente, 1/2 + (1/2) × (1/6) = 7/12, em vez de ela ficar, leva à alternativa B.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Probabilidade de Ana continuar no banco da frente após os dois lançamentos.",
+   "chave": "Ana permanece se Bia tira 1, 2 ou 3 e Ceci não tira 6: (1 ÷ 2) × (5 ÷ 6).",
+   "cuidado": "Ana não volta depois de sair, então não há parcela extra a somar."
+  }
+ },
+ "f66416d7": {
+  "antes": {
+   "texto": "Probabilidade aqui é uma divisão: quantos casos servem, dividido por quantos casos existem. Como as três substâncias são escolhidas de uma vez e a ordem não muda a poção, o total de casos é uma combinação. O ponto que decide a questão está na leitura: sem efeito reativo é o que o enunciado pede, e isso acontece quando as duas substâncias que se anulam estão as duas dentro do mesmo trio. Se apenas uma delas entrar, não há o que anular.",
+   "formulas": [
+    "P = casos favoráveis ÷ casos possíveis",
+    "C(n,p) = n! ÷ (p! × (n − p)!)"
+   ],
+   "simbolos": [
+    [
+     "C(5,3)",
+     "combinação: de quantos jeitos escolher 3 substâncias entre 5 quando a ordem não importa"
+    ],
+    [
+     "n!",
+     "fatorial de n — o produto de n por todos os inteiros abaixo dele até 1; 3! = 3 × 2 × 1 = 6"
+    ],
+    [
+     "P",
+     "probabilidade — um número entre 0 e 1, que pode ser lido em por cento"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte todos os trios possíveis",
+    "conta": "C(5,3) = (5 × 4 × 3)/(3 × 2 × 1) = 60/6 = 10",
+    "porque": "Chame de X e Y as duas substâncias que se anulam e de S1, S2 e S3 as outras. Ele escolhe 3 das 5, e misturar X, Y, S1 dá a mesma poção que S1, X, Y: a ordem não conta. C(5,3) conta esses trios: 5 × 4 × 3 conta as escolhas em ordem, e dividir por 3 × 2 × 1 tira as 6 ordens de cada trio.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Traduza a expressão sem efeito reativo",
+    "conta": "",
+    "porque": "O enunciado diz que duas dessas cinco substâncias, quando misturadas, anulam qualquer efeito reativo. Logo a poção fica sem efeito exatamente quando X e Y estão juntas no trio. Uma delas sozinha não anula nada.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte os trios favoráveis",
+    "conta": "C(3,1) = 3",
+    "porque": "Com X e Y em duas das três vagas, a última vaga fica com S1, S2 ou S3 (escolher 1 entre 3): são 3 trios, X-Y-S1, X-Y-S2 e X-Y-S3.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida favoráveis por possíveis",
+    "conta": "3/10 = 0,3 = 30 %",
+    "porque": "Todos os trios têm a mesma chance, então a probabilidade é trios que servem/total de trios: alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 30 %",
+  "checagem": "Conte o contrário e veja se fecha em 10. Os trios que ainda têm efeito são os que não contêm X e Y juntos: o trio A-B-C (1 trio) e os trios com exatamente uma das duas, que são 2 × C(3,2) = 2 × 3 = 6. Total: 1 + 6 = 7 trios com efeito. Somando com os 3 favoráveis: 7 + 3 = 10, o total previsto. E 3 ÷ 10 = 30 %, com 70 % do outro lado.",
+  "erradas": {
+   "A": "O aluno conta 2 casos favoráveis em vez de 3, trocando substâncias por trios: ele vê as duas substâncias que se anulam e escreve 2/10 = 20 %. O que se conta são trios, e a terceira vaga ainda pode ser preenchida de 3 maneiras.",
+   "C": "É 2/5 = 40 %: a chance de uma única substância sorteada ser uma das duas que se anulam. Isso responde outra pergunta — aqui se escolhem três substâncias de uma vez, e o total de casos é 10 trios, não 5 substâncias.",
+   "D": "50 % não confere: dos C(5,3) = 10 trios possíveis, só 3 contêm as duas substâncias que se anulam, e 3/10 = 30 %.",
+   "E": "É 6/10 = 60 %, a quantidade de trios que contêm exatamente uma das duas substâncias: 2 escolhas de qual delas entra, vezes C(3,2) = 3 maneiras de completar com as outras. Esse caminho lê o enunciado como se cada uma das duas anulasse a poção sozinha, mas elas só anulam quando estão misturadas."
+  },
+  "armadilha": "Contar como favoráveis só as 2 substâncias que se anulam, 2/10 = 20%, leva à alternativa A: o que se conta são trios, e com X e Y fixas a terceira vaga tem 3 escolhas.",
+  "essencial": {
+   "pede": "Probabilidade de um trio de substâncias não ter efeito reativo, com duas delas incompatíveis.",
+   "chave": "Sem efeito é o trio que contém as duas juntas: 3 trios favoráveis em C(5,3) = 10.",
+   "cuidado": "Sem efeito reativo exige as duas substâncias juntas, e a terceira vaga ainda tem 3 escolhas."
+  }
  }
 }
