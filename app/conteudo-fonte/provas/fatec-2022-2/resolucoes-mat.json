@@ -990,31 +990,25 @@
     {
      "faz": "Separe os dois grupos",
      "conta": "36 = 20 (W ou H) + 16 (nem W nem H)",
-     "porque": "O texto diz que somente 20 dos 36 estiveram em Wuhan ou em Huanggang.",
+     "porque": "W = Wuhan, H = Huanggang, E = Ezhou. O texto diz que somente 20 dos 36 estiveram em W ou em H; os outros 16 não estiveram em nenhuma das duas.",
      "tipo": "localizar"
     },
     {
      "faz": "Elimine os pares com Ezhou",
      "conta": "W e E: 0 | H e E: 0",
-     "porque": "Quem esteve em W ou H está entre os 20, e nenhum deles esteve em Ezhou.",
+     "porque": "Quem esteve em W ou H está entre os 20, e o texto diz que nenhum deles esteve em Ezhou.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conte quem esteve em exatamente duas",
-     "conta": "W ∩ H = 6 → exatamente duas cidades: 6 passageiros",
-     "porque": "Sobra só o par Wuhan e Huanggang; os 6 não estiveram em Ezhou, logo estiveram em exatamente duas. Os 16 de fora estiveram no máximo em uma.",
+     "conta": "exatamente duas = W e H = 6",
+     "porque": "Sobra só o par W e H, e o texto diz que exatamente 6 dos 20 estiveram nas duas; como não foram a Ezhou, estiveram em exatamente duas. Os 16 de fora só podem ter ido a Ezhou, isto é, a no máximo uma cidade.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo total",
      "conta": "6/36 = 1/6",
-     "porque": "O sorteio é entre todos os 36 selecionados e examinados.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1/6 → alternativa A",
-     "porque": "É a probabilidade pedida.",
+     "porque": "O sorteio é entre todos os 36 selecionados e examinados: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1024,9 +1018,9 @@
     "B": "1/3 sai de contar os 6 duas vezes, uma em Wuhan e outra em Huanggang: 12/36 = 1/3.",
     "C": "5/9 sai de usar os 20 que estiveram em Wuhan ou em Huanggang: 20/36 = 5/9.",
     "D": "7/9 não confere: daria 28 passageiros em duas cidades, mas quem esteve em duas das três passou por W ou H e está entre os 20; 28 > 20.",
-    "E": "17/36 não confere: 17 em duas cidades exigiria 11 além dos 6 de W ∩ H, todos em Ezhou, mas nenhum dos 20 esteve em Ezhou e os 16 de fora não estiveram em W nem H."
+    "E": "17/36 não confere: 17 em duas cidades exigiria 11 além dos 6 que estiveram em W e H, todos passando por Ezhou, mas nenhum dos 20 esteve em Ezhou e os 16 de fora não estiveram em W nem H."
    },
-   "armadilha": "Usar os 20 de \"Wuhan ou Huanggang\" ou dividir por 20: o sorteio é entre os 36 e só os 6 da interseção estiveram em duas cidades.",
+   "armadilha": "Usar os 20 de \"Wuhan ou Huanggang\" como se fossem os de duas cidades dá 20/36 = 5/9, a alternativa C; só os 6 que estiveram em W e H passaram por duas cidades, e o sorteio é entre os 36.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de um dos 36 ter estado em exatamente duas das três cidades.",
@@ -1042,15 +1036,15 @@
   ],
   "quadro": [
    {
-    "linha": "36 = 20 + 16",
+    "linha": "36 = 20 (W ou H) + 16 (nem W nem H)",
     "nota": "W ou H | fora"
    },
    {
-    "linha": "W ∩ E = 0 | H ∩ E = 0",
+    "linha": "W e E: 0 | H e E: 0",
     "nota": "nenhum dos 20 em Ezhou"
    },
    {
-    "linha": "exatamente duas = W ∩ H = 6",
+    "linha": "exatamente duas = W e H = 6",
     "nota": "só sobra esse par"
    },
    {
@@ -1068,7 +1062,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb4a215cc": {
   "n": "47",

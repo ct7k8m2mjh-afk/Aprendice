@@ -655,32 +655,32 @@
    "passos": [
     {
      "faz": "Conte os triângulos dentro de cada hexágono",
-     "conta": "ACE, BDF (1º hexágono) | FHJ, GIK (2º) → 4 triângulos de lado s√3",
-     "porque": "Num hexágono regular, vértices alternados formam um triângulo equilátero; cada hexágono tem dois desses. O lado é a diagonal menor do hexágono, s√3.",
+     "conta": "lado s√3: ACE, BDF (1º hexágono) | FHJ, GIK (2º): 4",
+     "porque": "Os dois hexágonos são regulares e equivalentes (mesma área), então têm o mesmo lado; chame-o de s. O perímetro de ABCDEF é 6 × s = 6s. Triângulo equilátero tem os três lados iguais. Num hexágono regular, vértices alternados formam um equilátero, e cada hexágono tem dois. O lado é a diagonal menor do hexágono, s√3 (duas alturas, de s√3/2 cada, dos triângulos equiláteros de lado s que formam o hexágono).",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os triângulos pequenos em volta de F",
-     "conta": "EFK, AFG → 2 triângulos de lado s",
+     "conta": "lado s: EFK, AFG: 2",
      "porque": "EF e FK são lados dos hexágonos (medem s), e EK também mede s, pois E e K estão na mesma horizontal, a uma distância igual ao lado. O mesmo vale embaixo, com A, F e G.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os triângulos que atravessam as figuras",
-     "conta": "EG = AK = 2s → BEG, EGJ, ADK, AHK → 4 triângulos de lado 2s",
+     "conta": "EG = AK = s + s = 2s | lado 2s: BEG, EGJ, ADK, AHK: 4",
      "porque": "E, F e G estão alinhados, e A, F e K também; por isso EG e AK medem s + s = 2s. Os pontos B e J (para EG) e D e H (para AK) ficam a 2s das duas pontas, fechando quatro triângulos equiláteros grandes.",
      "tipo": "localizar"
     },
     {
      "faz": "Compare os perímetros com 6s",
-     "conta": "lado s√3: 3√3 s ≈ 5,2s ≠ 6s | lado s: 3s ≠ 6s | lado 2s: 3 · 2s = 6s",
+     "conta": "lado s√3: 3 × s√3 ≈ 5,2s ≠ 6s | lado s: 3 × s = 3s ≠ 6s | lado 2s: 3 × 2s = 6s",
      "porque": "Só os triângulos de lado 2s têm o mesmo perímetro do hexágono ABCDEF. Os outros 4 + 2 = 6 têm perímetro diferente.",
      "tipo": "comparar"
     },
     {
-     "faz": "Divida e ligue à alternativa",
-     "conta": "P = 6/10 = 0,60 → alternativa B",
-     "porque": "São 10 triângulos equiláteros possíveis, e 6 deles têm perímetro diferente de 6s.",
+     "faz": "Divida",
+     "conta": "P = 6/10 = 0,60",
+     "porque": "São 4 + 2 + 4 = 10 triângulos equiláteros possíveis, e 6 deles têm perímetro diferente de 6s: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -692,7 +692,7 @@
     "D": "0,80 não confere: seriam 8 de 10 triângulos com perímetro diferente, mas os 4 de lado 2s têm perímetro 6s, igual ao do hexágono; ficam só 6.",
     "E": "1,00 sai de contar só os triângulos de dentro dos hexágonos e os pequenos (6 triângulos), esquecendo os 4 de lado 2s, que têm perímetro igual: 6/6 = 1."
    },
-   "armadilha": "Os triângulos de lado 2s, que usam vértices dos dois hexágonos, são justamente os de perímetro igual ao do hexágono; quem não os vê erra o espaço amostral e a resposta.",
+   "armadilha": "Quem não vê os 4 triângulos de lado 2s, que usam vértices dos dois hexágonos, fica com 6 triângulos, todos de perímetro diferente, e marca a alternativa E (6/6 = 1,00). Justamente esses 4 têm perímetro 6s, igual ao do hexágono.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de o triângulo equilátero sorteado ter perímetro diferente do perímetro do hexágono ABCDEF.",
@@ -708,24 +708,20 @@
   ],
   "quadro": [
    {
-    "linha": "lado s√3: ACE, BDF, FHJ, GIK → 4",
+    "linha": "lado s√3: ACE, BDF (1º hexágono) | FHJ, GIK (2º): 4",
     "nota": "vértices alternados de cada hexágono"
    },
    {
-    "linha": "lado s: EFK, AFG → 2",
+    "linha": "lado s: EFK, AFG: 2",
     "nota": "triângulos pequenos em F"
    },
    {
-    "linha": "lado 2s: BEG, EGJ, ADK, AHK → 4",
+    "linha": "EG = AK = s + s = 2s | lado 2s: BEG, EGJ, ADK, AHK: 4",
     "nota": "apoiados em EG e AK, que medem 2s"
    },
    {
-    "linha": "total = 4 + 2 + 4 = 10",
-    "nota": "espaço amostral"
-   },
-   {
-    "linha": "perímetro ≠ 6s: 4 + 2 = 6",
-    "nota": "só os de lado 2s têm 3 · 2s = 6s"
+    "linha": "lado s√3: 3 × s√3 ≈ 5,2s ≠ 6s | lado s: 3 × s = 3s ≠ 6s | lado 2s: 3 × 2s = 6s",
+    "nota": "só os de lado 2s têm perímetro 6s"
    },
    {
     "linha": "P = 6/10 = 0,60",
@@ -742,7 +738,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P736fcbfd": {
   "n": "33",

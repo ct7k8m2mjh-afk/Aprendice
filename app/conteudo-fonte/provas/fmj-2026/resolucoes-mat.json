@@ -153,44 +153,38 @@
    "passos": [
     {
      "faz": "Conte os resultados possíveis",
-     "conta": "6 · 6 · 6 = 216",
-     "porque": "Cada dado tem 6 faces e os dados são distinguíveis; os 216 resultados são igualmente prováveis.",
+     "conta": "6 × 6 × 6 = 216",
+     "porque": "Cada dado tem 6 faces e cada face de um combina com todas as dos outros (por isso multiplica); os dados são distinguíveis e os 216 resultados são igualmente prováveis.",
      "tipo": "calcular"
     },
     {
      "faz": "Liste os trios sem face 1 com soma 10",
      "conta": "2 + 2 + 6 | 2 + 3 + 5 | 2 + 4 + 4 | 3 + 3 + 4",
-     "porque": "Com faces de 2 a 6, essas são as únicas combinações que somam 10.",
+     "porque": "Com faces de 2 a 6, fixe a menor face. Menor 2: as outras duas somam 8 sem ser menores que 2 (2 + 6, 3 + 5, 4 + 4). Menor 3: somam 7 sem ser menores que 3 (3 + 4). Menor 4: 4 + 4 + 4 = 12 já passa de 10. São só esses quatro.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte as ordens de cada trio",
-     "conta": "(2, 2, 6): 3 | (2, 3, 5): 6 | (2, 4, 4): 3 | (3, 3, 4): 3 → 3 + 6 + 3 + 3 = 15",
-     "porque": "Trio com um par repetido sai em 3 ordens; trio com três faces diferentes sai em 3! = 6.",
+     "conta": "(2, 2, 6): 3 | (2, 3, 5): 6 | (2, 4, 4): 3 | (3, 3, 4): 3 | 3 + 6 + 3 + 3 = 15",
+     "porque": "Os dados são distintos, então cada ordem é um resultado diferente. Com três faces diferentes há 3 × 2 × 1 = 6 ordens (3 escolhas para o 1º dado, 2 para o 2º, 1 para o 3º). Com uma face repetida, basta escolher qual dado mostra a face diferente: 3 ordens.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
      "conta": "15/216 = 5/72",
-     "porque": "Favoráveis sobre possíveis; dividindo por 3, fica 5/72.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "5/72 → alternativa A",
-     "porque": "É a probabilidade de soma 10 sem nenhuma face 1.",
+     "porque": "Favoráveis sobre possíveis; dividindo 15 e 216 por 3, fica 5/72: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 5/72",
-   "checagem": "Por substituição: tirando 2 de cada face (y = face − 2, de 0 a 4), a soma vira y1 + y2 + y3 = 4, que tem (6 · 5)/2 = 15 soluções, todas com y ≤ 4. Mesmos 15 casos.",
+   "checagem": "Por substituição: tirando 2 de cada face (y = face − 2, de 0 a 4), a soma vira y1 + y2 + y3 = 4, que tem (6 × 5)/2 = 15 soluções, todas com y ≤ 4. Mesmos 15 casos.",
    "erradas": {
     "B": "1/15 não confere: com 216 resultados igualmente prováveis, a probabilidade é k/216, e o denominador simplificado só tem fatores 2 e 3; 15 tem fator 5.",
     "C": "23/360 não confere: 360 tem fator 5, e qualquer probabilidade k/216 simplificada tem denominador só com fatores 2 e 3.",
     "D": "11/180 não confere: 180 tem fator 5, impossível para uma fração k/216.",
     "E": "7/120 não confere: 120 tem fator 5, impossível para uma fração k/216."
    },
-   "armadilha": "Contar os trios sem ordem (4) em vez dos resultados ordenados (15): cada ordem nos três dados é um resultado diferente.",
+   "armadilha": "Contar os 4 trios sem ordem dá 4/216 = 1/54, que nem aparece nas alternativas: sinal de que faltou contar as ordens. Cada ordem nos três dados é um resultado diferente: são 15 resultados, e 15/216 = 5/72.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de soma 10 com nenhuma face 1 em três dados.",
@@ -206,16 +200,16 @@
   ],
   "quadro": [
    {
-    "linha": "possíveis: 6 · 6 · 6 = 216",
+    "linha": "6 × 6 × 6 = 216",
     "nota": "três dados"
    },
    {
-    "linha": "2-2-6: 3 | 2-3-5: 6 | 2-4-4: 3 | 3-3-4: 3",
-    "nota": "ordens de cada trio"
+    "linha": "2 + 2 + 6 | 2 + 3 + 5 | 2 + 4 + 4 | 3 + 3 + 4",
+    "nota": "trios sem face 1"
    },
    {
-    "linha": "3 + 6 + 3 + 3 = 15",
-    "nota": "favoráveis"
+    "linha": "(2, 2, 6): 3 | (2, 3, 5): 6 | (2, 4, 4): 3 | (3, 3, 4): 3 | 3 + 6 + 3 + 3 = 15",
+    "nota": "ordens de cada trio"
    },
    {
     "linha": "15/216 = 5/72",
@@ -232,7 +226,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7bf8a983": {
   "n": "12",

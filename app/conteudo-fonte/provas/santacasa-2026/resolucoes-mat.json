@@ -240,32 +240,26 @@
    "passos": [
     {
      "faz": "Ache quantos cachorros-quentes cabem",
-     "conta": "k cachorros-quentes e 6 − k pães: 6 − k > k → k < 3 ; k ≥ 1 → k = 1 ou k = 2",
-     "porque": "Mais pão que cachorro-quente exige k menor que 3, e pelo menos um cachorro-quente exige k ≥ 1.",
+     "conta": "6 − k > k → 6 > 2 × k → k < 3 | k ≥ 1 e k < 3: k = 1 ou k = 2",
+     "porque": "Chame de k o número de cachorros-quentes; os outros 6 − k quartos pediram pão com queijo. Mais pão que cachorro-quente exige k menor que 3 (isso tira o empate 3 a 3 e os casos com mais cachorros-quentes), e pelo menos um cachorro-quente exige k ≥ 1. Com k = 1 ou 2 há também pelo menos um pão.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte o caso de 1 cachorro-quente",
      "conta": "C(6, 1) = 6",
-     "porque": "Basta escolher qual quarto pediu o cachorro-quente; os outros cinco pediram pão com queijo.",
+     "porque": "C(6, k) é o número de jeitos de escolher k quartos entre 6, sem importar a ordem. Com k = 1, basta escolher qual quarto pediu o cachorro-quente; os outros cinco pediram pão com queijo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte o caso de 2 cachorros-quentes",
      "conta": "C(6, 2) = (6 × 5)/2 = 15",
-     "porque": "Escolha os dois quartos do cachorro-quente; a ordem entre eles não importa, por isso divide por 2.",
+     "porque": "Para os dois quartos do cachorro-quente há 6 opções para o primeiro e 5 para o segundo; cada dupla foi contada duas vezes (quartos 1 e 2 é o mesmo que 2 e 1), por isso divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Some e inverta",
-     "conta": "6 + 15 = 21 → P = 1/21",
-     "porque": "São 21 distribuições igualmente possíveis para Renato, e só uma é a real.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "P = 1/21 → alternativa B",
-     "porque": "A probabilidade de acertar todos os pedidos é 1/21.",
+     "conta": "6 + 15 = 21 | P = 1/21",
+     "porque": "São 21 distribuições que combinam com as lembranças, e Renato não tem motivo para preferir nenhuma (todas igualmente possíveis); só uma é a real: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -274,10 +268,10 @@
    "erradas": {
     "A": "1/31 sai de esquecer o empate: (64 − 2)/2 = 31. Os 20 casos de 3 a 3 não têm mais pão que cachorro-quente; sem eles, (62 − 20)/2 = 21.",
     "C": "1/63 sai de tirar só o caso sem pão com queijo: 64 − 1 = 63, ignorando o resto das lembranças.",
-    "D": "1/119 não confere: 6 quartos com 2 opções cada têm só 2^6 = 64 distribuições ao todo; 119 casos compatíveis é impossível.",
-    "E": "1/215 não confere: passa de 64 = 2^6, o total de distribuições de dois lanches entre 6 quartos, com ou sem restrição."
+    "D": "1/119 não confere: 6 quartos com 2 opções cada têm só 2^6 = 64 distribuições ao todo, e 119 passa disso. Chega perto quem usa fatorial, como se os quartos formassem uma fila (5! − 1 = 119); mas aqui só se escolhe o lanche de cada quarto.",
+    "E": "1/215 não confere: passa de 2^6 = 64, o total de distribuições de dois lanches entre 6 quartos. Chega perto quem troca base e expoente, 6^3 − 1 = 215, em vez de 2 opções para cada um dos 6 quartos, 2^6."
    },
-   "armadilha": "\"Mais pão com queijo\" exclui o empate 3 a 3, que tem 20 distribuições: quem só divide por 2 o total sem os extremos chega a 31.",
+   "armadilha": "\"Mais pão com queijo\" exclui o empate 3 a 3, que tem 20 distribuições: quem só tira os dois casos extremos e divide por 2, (64 − 2)/2 = 31, marca a alternativa A (1/31).",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de acertar todos os seis pedidos chutando uma distribuição compatível com as lembranças.",
@@ -293,7 +287,7 @@
   ],
   "quadro": [
    {
-    "linha": "k < 3 e k ≥ 1 → k = 1 ou 2",
+    "linha": "6 − k > k → 6 > 2 × k → k < 3 | k ≥ 1 e k < 3: k = 1 ou k = 2",
     "nota": "número de cachorros-quentes"
    },
    {
@@ -301,11 +295,11 @@
     "nota": "um cachorro-quente"
    },
    {
-    "linha": "C(6, 2) = 15",
+    "linha": "C(6, 2) = (6 × 5)/2 = 15",
     "nota": "dois cachorros-quentes"
    },
    {
-    "linha": "6 + 15 = 21 → P = 1/21",
+    "linha": "6 + 15 = 21 | P = 1/21",
     "nota": "uma só é a certa"
    }
   ],
@@ -319,6 +313,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

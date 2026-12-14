@@ -1534,44 +1534,38 @@
    "passos": [
     {
      "faz": "Conte os casos possíveis",
-     "conta": "C(10, 5) = (10 · 9 · 8 · 7 · 6)/(5 · 4 · 3 · 2 · 1) = 252",
-     "porque": "Escolher os 5 removidos ou os 5 que ficam dá a mesma contagem, e todos os conjuntos são igualmente prováveis.",
+     "conta": "C(10, 5) = (10 × 9 × 8 × 7 × 6)/(5 × 4 × 3 × 2 × 1) = 252",
+     "porque": "C(10, 5) é o número de jeitos de escolher 5 entre 10 sem importar a ordem: 10 × 9 × 8 × 7 × 6 conta as escolhas em fila, e divide-se pelas 5 × 4 × 3 × 2 × 1 ordens de cada grupo. Escolher os 5 removidos ou os 5 que ficam dá a mesma contagem, e todos os grupos têm a mesma chance.",
      "tipo": "calcular"
     },
     {
      "faz": "Traduza PG em posições",
-     "conta": "a·qⁱ¹, ..., a·qⁱ⁵ em PG ⇔ i₂ − i₁ = i₃ − i₂ = ... = d",
-     "porque": "A razão entre dois termos seguidos é q elevado à diferença de posições; com q > 1, ela só fica constante se o salto for o mesmo.",
+     "conta": "a × q^0, a × q^1, ..., a × q^9 | (a × q^j)/(a × q^i) = q^(j − i)",
+     "porque": "PG (progressão geométrica) é uma sequência em que cada termo é o anterior vezes um mesmo número, a razão q. Então os 10 números são a vezes q elevado à posição, de 0 a 9, e a razão entre dois deles é q elevado à diferença das posições. Com q > 1, os 5 que ficam só formam PG se as posições tiverem saltos iguais, isto é, formarem uma PA (progressão aritmética: de uma posição à seguinte soma-se sempre o mesmo salto).",
      "tipo": "localizar"
     },
     {
-     "faz": "Conte as PAs de 5 posições em 0 a 9",
-     "conta": "salto 1: 0-4, 1-5, ..., 5-9 → 6 | salto 2: 0-8, 1-9 → 2 | salto 3: precisa de 12 > 9 → 0 ; total 8",
-     "porque": "Com salto d, o último índice é o primeiro mais 4d, que não pode passar de 9.",
+     "faz": "Conte as PAs de 5 posições entre 0 e 9",
+     "conta": "salto 1: de 0 a 4, ..., de 5 a 9: 6 | salto 2: 0, 2, 4, 6, 8 e 1, 3, 5, 7, 9: 2 | salto 3: 0 + 4 × 3 = 12 > 9: 0 | 6 + 2 = 8",
+     "porque": "Com salto d, a última posição é a primeira mais 4 × d, que não pode passar de 9. Com salto 1 a primeira posição vai de 0 a 5 (6 casos); com salto 2, de 0 a 1 (2 casos); com salto 3 nem começando em 0 cabe.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
      "conta": "8/252 = 2/63",
-     "porque": "Favoráveis sobre possíveis; dividindo por 4, fica 2/63.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "2/63 → alternativa D",
-     "porque": "É a probabilidade de os 5 restantes formarem PG.",
+     "porque": "Favoráveis sobre possíveis; dividindo por 4, fica 2/63: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 2/63",
    "checagem": "Fórmula das PAs: com salto d, há 10 − 4d escolhas do primeiro termo; d = 1 dá 6 e d = 2 dá 2, total 8; e 8/252 = 2/63. Fecha.",
    "erradas": {
-    "A": "1/252 não confere: só os blocos de 5 termos seguidos já são 6 casos favoráveis (0-4 até 5-9).",
+    "A": "1/252 sai de achar que só um grupo serve (por exemplo, os 5 primeiros termos); mas qualquer bloco de 5 termos seguidos também é PG, e só esses já são 6 casos.",
     "B": "1/126 = 2/252 sai de contar só os 2 casos de salto 2 e esquecer os 6 blocos seguidos.",
     "C": "3/126 = 6/252 sai de contar só os 6 blocos de termos seguidos e esquecer os 2 de salto 2.",
     "E": "3/63 = 12/252 não confere: com 10 termos só existem saltos 1 (6 casos) e 2 (2 casos), total 8, não 12."
    },
-   "armadilha": "Contar só os 5 termos consecutivos: termos alternados (salto 2) também formam PG, de razão q².",
+   "armadilha": "Contar só os 5 termos seguidos (6 casos) e esquecer os alternados (salto 2, razão q²) dá 6/252 = 3/126, a alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de os 5 números restantes de uma PG de 10 termos formarem PG.",
@@ -1587,16 +1581,16 @@
   ],
   "quadro": [
    {
-    "linha": "C(10, 5) = 252",
+    "linha": "C(10, 5) = (10 × 9 × 8 × 7 × 6)/(5 × 4 × 3 × 2 × 1) = 252",
     "nota": "conjuntos que ficam"
    },
    {
-    "linha": "salto 1: 6 | salto 2: 2",
-    "nota": "posições em PA"
+    "linha": "a × q^0, a × q^1, ..., a × q^9 | (a × q^j)/(a × q^i) = q^(j − i)",
+    "nota": "PG em posições"
    },
    {
-    "linha": "6 + 2 = 8",
-    "nota": "favoráveis"
+    "linha": "salto 1: de 0 a 4, ..., de 5 a 9: 6 | salto 2: 0, 2, 4, 6, 8 e 1, 3, 5, 7, 9: 2 | salto 3: 0 + 4 × 3 = 12 > 9: 0 | 6 + 2 = 8",
+    "nota": "posições em PA"
    },
    {
     "linha": "8/252 = 2/63",
@@ -1613,7 +1607,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pabe3156a": {
   "n": "3",

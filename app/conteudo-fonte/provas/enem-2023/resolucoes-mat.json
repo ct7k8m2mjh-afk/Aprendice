@@ -974,38 +974,32 @@
    "passos": [
     {
      "faz": "Descubra a urna B atual",
-     "conta": "4/T = 0,25 → T = 4/0,25 = 16 → brancas = 16 − 4 = 12",
-     "porque": "As 4 pretas são 25 % da urna, então ela tem 16 bolinhas, 12 delas brancas.",
+     "conta": "4/T = 0,25 → T = 4/0,25 = 16 | brancas = 16 − 4 = 12",
+     "porque": "T = total de bolinhas da urna B hoje. As 4 pretas são 25 % dela, então T = 16, e 12 são brancas.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o limite para a urna B",
      "conta": "0,2 × p ≤ 0,01 → p ≤ 0,01/0,2 → p ≤ 0,05",
-     "porque": "A regra continua: preta em A e preta em B. O 0,2 de A passa dividindo.",
+     "porque": "p = chance de tirar preta na urna B depois da mudança; 0,2 é a chance de preta na urna A (20 %). Ganhar exige preta em A e preta em B, retiradas que não interferem uma na outra, então a chance de ganhar é o produto 0,2 × p, que tem de ser no máximo 1 % = 0,01. O 0,2 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a inequação com as brancas novas",
      "conta": "4/(16 + x) ≤ 0,05 → 16 + x ≥ 4/0,05 → 16 + x ≥ 80 → x ≥ 64",
-     "porque": "O total de B passa a ser 16 + x; para a fração de pretas cair a 5 %, o total tem de chegar a 80.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Volte ao que se pede",
-     "conta": "x mínimo = 64 → alternativa C",
-     "porque": "A pergunta é quantas brancas o gerente deve adicionar, não o total da urna.",
+     "porque": "x = brancas adicionadas; o total de B passa a 16 + x. Uma fração de numerador fixo diminui quando o denominador cresce, por isso o sinal vira: o total tem de chegar a pelo menos 80. Tirando os 16 que já estão lá, x ≥ 64; o mínimo é 64, e a pergunta é quantas brancas adicionar: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 64 bolinhas brancas",
    "checagem": "Substitua: com 64 a mais, B tem 80 bolinhas, P(preta em B) = 4/80 = 5 % e P(ganhar) = 0,2 × 0,05 = 1 %. Com 63, seriam 79 bolinhas e 0,2 × 4/79 ≈ 1,01 %, acima do limite.",
    "erradas": {
-    "A": "20 não confere: com 20 a mais, B teria 36 bolinhas, 4/36 ≈ 11 %, e 0,2 × 4/36 ≈ 2,2 %, acima de 1 %.",
+    "A": "20 sai de usar os 20 % da urna A como número de bolinhas; o teste derruba: com 20 a mais, B teria 36 bolinhas e 0,2 × 4/36 ≈ 2,2 %, acima de 1 %.",
     "B": "60 sai de tomar as 16 bolinhas atuais como se fossem todas brancas: brancas necessárias 80 − 4 = 76, e 76 − 16 = 60.",
     "D": "68 sai de descontar só as 12 brancas atuais do total necessário: 80 − 12 = 68, esquecendo que as 4 pretas também estão nesse total.",
     "E": "80 sai de responder o total que a urna B deve ter, 4/0,05 = 80, em vez de quantas brancas adicionar."
    },
-   "armadilha": "Confundir o total que a urna precisa ter (80) com o número de bolinhas a adicionar (64).",
+   "armadilha": "Confundir o total que a urna B precisa ter (80) com o número de brancas a adicionar (64) leva à alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas bolinhas brancas, no mínimo, adicionar à urna B para a chance de ganhar ficar em até 1 %.",
@@ -1021,20 +1015,16 @@
   ],
   "quadro": [
    {
-    "linha": "4/T = 0,25 → T = 16",
+    "linha": "4/T = 0,25 → T = 4/0,25 = 16 | brancas = 16 − 4 = 12",
     "nota": "urna B hoje"
    },
    {
-    "linha": "0,2 × p ≤ 0,01 → p ≤ 0,05",
+    "linha": "0,2 × p ≤ 0,01 → p ≤ 0,01/0,2 → p ≤ 0,05",
     "nota": "o 0,2 passa dividindo"
    },
    {
-    "linha": "4/(16 + x) ≤ 0,05 → 16 + x ≥ 80",
-    "nota": "isolar o total"
-   },
-   {
-    "linha": "x ≥ 80 − 16 → x ≥ 64",
-    "nota": "o 16 passa subtraindo"
+    "linha": "4/(16 + x) ≤ 0,05 → 16 + x ≥ 4/0,05 → 16 + x ≥ 80 → x ≥ 64",
+    "nota": "isolar o total e o x"
    }
   ],
   "visual": {
@@ -1051,7 +1041,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pecd7cbea": {
   "n": "160",

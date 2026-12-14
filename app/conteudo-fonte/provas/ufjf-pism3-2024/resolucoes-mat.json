@@ -41,7 +41,7 @@
     {
      "faz": "Calcule a chance de cor nova a cada dia",
      "conta": "dia 2: 4/4 | dia 3: 3/4 | dia 4: 2/4 | dia 5: 1/4",
-     "porque": "As já usadas que estão disponíveis são todas menos a de ontem. No 3º dia, das 4 disponíveis, só a do 1º dia é repetida: 3 novas. No 4º, 2 novas; no 5º, 1.",
+     "porque": "Das 4 disponíveis, a de ontem nunca está. No 2º dia nenhuma foi usada: 4 novas. No 3º, só a do 1º dia já foi usada: 3 novas. No 4º, as dos dias 1 e 2: 2 novas. No 5º, as dos dias 1, 2 e 3: 1 nova.",
      "tipo": "calcular"
     },
     {
@@ -52,8 +52,8 @@
     },
     {
      "faz": "Escreva como nas alternativas",
-     "conta": "3/32 = 3/2^5 → alternativa D",
-     "porque": "32 = 2^5.",
+     "conta": "3/32 = 3/2^5",
+     "porque": "32 = 2^5: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -61,11 +61,11 @@
    "checagem": "Por contagem: há 5 × 4^4 = 1280 sequências possíveis, todas igualmente prováveis (5 escolhas no 1º dia e 4 nos demais). As de cores todas diferentes são 5! = 120. Então 120/1280 = 3/32 = 3/2^5. Fecha.",
    "erradas": {
     "A": "1/5^5 sai de achar que todo dia há 5 camisas disponíveis e contar uma única sequência; nem há 5 disponíveis do 2º dia em diante, nem há uma só sequência favorável (são 5! = 120).",
-    "B": "1/(5 · 4^4) é a probabilidade de UMA sequência específica de camisas; as sequências com cores todas diferentes são 5! = 120, então a resposta é 120/(5 · 4^4).",
+    "B": "1/(5 × 4^4) é a probabilidade de UMA sequência específica de camisas; as sequências com cores todas diferentes são 5! = 120, então a resposta é 120/(5 × 4^4).",
     "C": "1/5! é a chance de acertar uma ordem fixa das 5 cores; o pedido é qualquer ordem com cores diferentes.",
     "E": "5/4! não confere: 5/24 ≈ 0,208, mais que o dobro de 3/32 ≈ 0,094 que o produto dia a dia dá."
    },
-   "armadilha": "A camisa de ontem não está disponível: as escolhas são entre 4, e a chance de repetir só vem das usadas antes de ontem.",
+   "armadilha": "Contar uma única sequência de camisas como se fosse a pedida dá 1/(5 × 4^4), a alternativa B; mas qualquer ordem com cores diferentes serve (5! = 120 sequências), e 120/(5 × 4^4) = 3/32.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de 5 dias com cores diferentes.",
@@ -81,19 +81,19 @@
   ],
   "quadro": [
    {
-    "linha": "disponíveis: 5, 4, 4, 4, 4",
+    "linha": "dia 1: 5 | dias 2 a 5: 5 − 1 = 4",
     "nota": "a de ontem está lavando"
    },
    {
-    "linha": "P = 1 × 4/4 × 3/4 × 2/4 × 1/4",
+    "linha": "dia 2: 4/4 | dia 3: 3/4 | dia 4: 2/4 | dia 5: 1/4",
     "nota": "cor nova a cada dia"
    },
    {
-    "linha": "P = 6/64 = 3/32",
+    "linha": "1 × 4/4 × 3/4 × 2/4 × 1/4 = 6/64 = 3/32",
     "nota": "multiplicar e simplificar"
    },
    {
-    "linha": "3/32 = 3/2^5 → D",
+    "linha": "3/32 = 3/2^5",
     "nota": "forma da alternativa"
    }
   ],
@@ -107,7 +107,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5b7a018a": {
   "n": "19",

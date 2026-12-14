@@ -34602,5 +34602,152 @@
    "chave": "Voltar ao zero exige D = E: contar 1 + 20 + 30 = 51 sequências entre 3⁵ = 243.",
    "cuidado": "São três cenários (0, 1 ou 2 pares), cada um com várias ordens; não é só ficar parada."
   }
+ },
+ "Pe41b829": {
+  "antes": {
+   "texto": "Probabilidade aqui é só uma fração: quantos casos servem dividido por quantos casos existem no total. O trabalho da questão é descobrir esses dois números, e para isso cada frase do enunciado vira uma equação. Uma frase é traiçoeira: \"as meninas canhotas são um quarto do total de estudantes canhotos\" conta as próprias meninas canhotas dentro desse total. Isso gera uma equação em que a incógnita aparece dos dois lados, e ela se resolve normalmente, juntando os termos iguais. Como ninguém é ambidestro, cada pessoa é canhota ou destra, nunca as duas coisas.",
+   "formulas": [
+    "P(evento) = casos favoráveis/total de casos",
+    "um quarto de A = A/4",
+    "três décimos de A = (3 × A)/10"
+   ],
+   "simbolos": [
+    [
+     "h",
+     "o número de meninos da sala"
+    ],
+    [
+     "m",
+     "o número de meninas da sala"
+    ],
+    [
+     "mc",
+     "o número de meninas canhotas"
+    ],
+    [
+     "P",
+     "probabilidade"
+    ],
+    [
+     "h + m",
+     "o total de estudantes da sala"
+    ]
+   ]
+  },
+  "pista": "Chame de h o número de meninos e de m o de meninas, e de mc o número de meninas canhotas. Escreva uma linha para cada frase do enunciado. Na frase das meninas canhotas, cuidado: elas fazem parte do total de canhotos, então o nome mc vai aparecer dos dois lados do sinal de igual.",
+  "passos": [
+   {
+    "faz": "Dê nomes e reparta os meninos",
+    "conta": "meninos canhotos = h/4 | meninos destros = (3 × h)/4",
+    "porque": "Chame h = número de meninos, m = número de meninas (o total da sala é h + m) e mc = número de meninas canhotas. Ninguém é ambidestro (quem usa as duas mãos igualmente), então cada um é canhoto ou destro: se um quarto dos meninos é canhoto, os outros três quartos são destros.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Traduza a frase das meninas canhotas",
+    "conta": "mc = (h/4 + mc)/4",
+    "porque": "O total de estudantes canhotos é a soma dos meninos canhotos (h/4) com as meninas canhotas (mc). O enunciado diz que mc é um quarto desse total, por isso mc aparece também dentro do parêntese.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva essa equação",
+    "conta": "4 × mc = h/4 + mc → 4 × mc − mc = h/4 → 3 × mc = h/4 → mc = h/12",
+    "porque": "Multipliquei os dois lados por 4 para tirar a fração, depois juntei os termos com mc do mesmo lado. Quatro vezes mc menos um mc dá três mc. No fim, dividi por 3.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use a informação dos meninos destros para achar o total da sala",
+    "conta": "(3 × h)/4 = (3 × (h + m))/10 → 30 × h = 12 × (h + m) → h + m = (30 × h)/12 = (5 × h)/2",
+    "porque": "O enunciado diz que os meninos destros são três décimos do total da sala (h + m). Multipliquei os dois lados por 40 para sumir com as duas frações de uma vez (40 dividido por 4 dá 10 e 40 dividido por 10 dá 4), e depois isolei o total h + m.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte a probabilidade",
+    "conta": "P = mc/(h + m) = h/12 × 2/(5 × h) = 2/60 = 1/30",
+    "porque": "Probabilidade = casos favoráveis (meninas canhotas, mc) sobre o total de casos (todos os estudantes, h + m). Dividir por (5 × h)/2 é multiplicar pelo inverso, 2/(5 × h); o h corta com o h e sobra um número puro: alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — a probabilidade é 1/30, isto é, 1 em 30",
+  "checagem": "Monte uma sala concreta com h = 12 meninos. Então os meninos canhotos são 3, as meninas canhotas são 12/12 = 1, e o total de canhotos é 3 + 1 = 4 — de fato 1 é um quarto de 4. O total da sala é (5 × 12)/2 = 30, logo há 18 meninas. Os meninos destros são 9, que é mesmo três décimos de 30. Sorteando entre as 30 pessoas, só 1 é menina canhota: 1/30.",
+  "erradas": {
+   "A": "Respondeu a probabilidade de sortear uma menina qualquer, esquecendo o \"canhota\": na sala de 30 pessoas são 18 meninas, e 18/30 = 3/5.",
+   "C": "1/15 = 2/30 sai de repartir os 4 canhotos meio a meio entre meninos e meninas (2 meninas canhotas em 30). Mas as meninas canhotas são um quarto dos canhotos: numa sala de 30 há 3 meninos canhotos, e mc = (3 + mc)/4 dá mc = 1: 1/30.",
+   "D": "Respondeu a probabilidade de sortear um menino canhoto em vez de uma menina canhota: na sala de 30 são 3 meninos canhotos, e 3/30 = 1/10.",
+   "E": "Respondeu a probabilidade de sortear um canhoto qualquer, sem separar por sexo: são 4 canhotos em 30 pessoas, e 4/30 = 2/15."
+  },
+  "armadilha": "Montada a sala (30 alunos, 4 canhotos: 3 meninos e 1 menina), quem responde a chance de sortear um canhoto qualquer marca a alternativa E (4/30 = 2/15), e quem pega o menino canhoto marca a alternativa D (3/30 = 1/10). A pergunta é só a menina canhota: 1/30.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Probabilidade de sortear uma aluna canhota nessa sala.",
+   "chave": "Com h meninos: mc = h/12 e total da sala = (5 × h)/2, então P = 1/30.",
+   "cuidado": "As meninas canhotas fazem parte do total de canhotos, então mc aparece dos dois lados da equação."
+  }
+ },
+ "a2b339b5": {
+  "antes": {
+   "texto": "A primeira pessoa fica com a bola, ou seja, ela não volta para a urna: a segunda retirada acontece entre 14 bolas. O fato de ninguém ver a cor não muda nada nas contas, porque a probabilidade descreve o que pode acontecer, não o que se sabe. Mesma cor não é um caso, são três casos separados: as duas pretas, as duas brancas ou as duas vermelhas. Cada caso se calcula multiplicando a chance da primeira pela chance da segunda depois dela, e no fim os três casos se somam, porque não podem ocorrer juntos.",
+   "formulas": [
+    "P(A e depois B) = P(A) × P(B depois de A), sem reposição",
+    "casos mutuamente exclusivos: somam-se as probabilidades",
+    "P = casos favoráveis ÷ casos possíveis"
+   ],
+   "simbolos": [
+    [
+     "P",
+     "probabilidade — um número entre 0 e 1, que pode ser lido em por cento"
+    ],
+    [
+     "≈",
+     "aproximadamente igual — o valor foi arredondado"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Veja que não há reposição",
+    "conta": "15 bolas na 1.ª retirada, 14 na 2.ª",
+    "porque": "O enunciado diz que a primeira pessoa mantém a bola consigo, então ela não volta para a urna. O fato de ela não mostrar a cor não altera a conta, porque todas as cores continuam possíveis.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Calcule o caso das duas pretas",
+    "conta": "6/15 × 5/14 = 30/210",
+    "porque": "São 6 pretas em 15 bolas na primeira retirada. Se saiu uma preta, restam 5 pretas em 14 bolas. Multiplicam-se as duas chances porque os dois fatos têm de acontecer em sequência.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule os casos das brancas e das vermelhas",
+    "conta": "5/15 × 4/14 = 20/210 | 4/15 × 3/14 = 12/210",
+    "porque": "A mesma lógica vale para as 5 brancas (sobram 4 em 14) e para as 4 vermelhas (sobram 3 em 14). Repare que o denominador 210 = 15 × 14 é o mesmo nas três linhas, o que facilita a soma.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some os três casos",
+    "conta": "(30 + 20 + 12)/210 = 62/210",
+    "porque": "As duas bolas não podem ser pretas e brancas ao mesmo tempo, então os três casos são mutuamente exclusivos. Para eventos assim, a probabilidade de qualquer um deles acontecer é a soma.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Passe para porcentagem",
+    "conta": "62/210 ≈ 0,295 = 29,5 %",
+    "porque": "Dividindo 62 por 210 chega-se ao decimal; em por cento (vezes 100) fica cerca de 29,5 %, valor entre 25 % e 35 %: alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — entre 25 % e 35 % (o valor exato é 62/210, cerca de 29,5 %)",
+  "checagem": "Refaça por combinações, sem pensar em ordem. Os pares possíveis de 2 bolas entre 15 são C(15, 2) = (15 × 14)/2 = 105. Os pares de mesma cor são C(6, 2) + C(5, 2) + C(4, 2) = 15 + 10 + 6 = 31. Logo 31/105 ≈ 0,295 = 29,5 %, o mesmo valor. Vale também o teste de bom senso: há três cores em quantidades parecidas, então mesma cor deveria ficar perto de um terço, e 29,5 % está perto de 33 %.",
+  "erradas": {
+   "A": "O aluno calcula só duas das três cores — por exemplo pretas e brancas — e esquece as vermelhas: (30 + 20)/210 = 50/210 ≈ 23,8 %, que cai entre 15 % e 25 %. Faltou a linha das vermelhas, 12/210.",
+   "C": "Ele calcula o caso das pretas e multiplica por 3, achando que as três cores dão o mesmo valor: 3 × 30/210 = 90/210 ≈ 42,9 %, entre 35 % e 45 %. As três cores têm quantidades diferentes (6, 5 e 4), então as três linhas valem 30, 20 e 12 — não 30 três vezes.",
+   "D": "Ele calcula apenas o caso das pretas: 6/15 × 5/14 = 30/210 = 1/7 ≈ 14,3 %, valor inferior a 15 %. É só um pedaço da resposta: faltam branca com branca e vermelha com vermelha.",
+   "E": "Ele responde a pergunta oposta, a de cores diferentes: 1 − 0,2952 = 0,7048, cerca de 70,5 %, acima de 45 %. Esse número é o complemento da resposta e serve de conferência: 29,5 % + 70,5 % = 100 %."
+  },
+  "armadilha": "Mesma cor são três casos, um por cor: quem calcula só as duas pretas para em 30/210 ≈ 14,3 % e marca a alternativa D; quem esquece as vermelhas fica em 50/210 ≈ 23,8 % e marca a alternativa A.",
+  "essencial": {
+   "pede": "Probabilidade de as duas bolas retiradas, sem reposição, terem a mesma cor.",
+   "chave": "Somar três casos, um por cor, com denominador 15 × 14 = 210: (30 + 20 + 12) ÷ 210.",
+   "cuidado": "Mesma cor são três contas, não uma; e a bola não volta, então o segundo denominador é 14."
+  }
  }
 }
