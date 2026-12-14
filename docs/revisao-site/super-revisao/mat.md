@@ -73,6 +73,11 @@ conteúdo. Crítico de tela por conteúdo.
 | M11.6 | 228 | 228 | 26 | 0 |
 | M11.7 | 87 | 86 | 7 | 0 |
 | M11.8 | 73 | 71 | 6 | 0 |
+| M14.1 | 898 | 873 | 98 | 0 |
+| M14.2 | 934 | 927 | 102 | 0 |
+| M14.3 | 115 | 106 | 14 | 0 |
+| M14.4 | 232 | 230 | 31 | 0 |
+| M14.5 | 31 | 29 | 2 | 0 |
 | M15.1 | 454 | 450 | 47 | 1 |
 | M15.2 | 488 | 477 | 52 | 0 |
 | M15.3 | 72 | 72 | 11 | 0 |
@@ -81,7 +86,7 @@ conteúdo. Crítico de tela por conteúdo.
 | M17.1 | 421 | 411 | 56 | 0 |
 | M17.2 | 222 | 221 | 24 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51), M06.3 (76), M06.4 (27), M06.5 (46): todo o tema M06; M07.1 (55), M07.2 (50), M07.3 (72), M07.4 (41): todo o tema M07; M08.1 (33), M08.2 (24), M08.3 (61), M08.4 (20), M08.5 (73), M08.6 (23): todo o tema M08; M09.1 (38), M09.2 (1), M09.3 (43), M09.4 (13), M09.5 (33), M09.6 (9): todo o tema M09; M10.1 (96), M10.2 (11), M10.3 (26), M10.4 (68), M10.5 (70): todo o tema M10; M11.1 (79), M11.2 (55), M11.3 (52), M11.4 (24), M11.5 (56), M11.6 (26), M11.7 (7), M11.8 (6): todo o tema M11 e toda a faixa da SR-1 (M06.2–M11.8); da redivisão: M15.1 (47), M15.2 (52), M15.3 (11), M16.1 (95), M16.2 (48), M17.1 (56), M17.2 (24). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51), M06.3 (76), M06.4 (27), M06.5 (46): todo o tema M06; M07.1 (55), M07.2 (50), M07.3 (72), M07.4 (41): todo o tema M07; M08.1 (33), M08.2 (24), M08.3 (61), M08.4 (20), M08.5 (73), M08.6 (23): todo o tema M08; M09.1 (38), M09.2 (1), M09.3 (43), M09.4 (13), M09.5 (33), M09.6 (9): todo o tema M09; M10.1 (96), M10.2 (11), M10.3 (26), M10.4 (68), M10.5 (70): todo o tema M10; M11.1 (79), M11.2 (55), M11.3 (52), M11.4 (24), M11.5 (56), M11.6 (26), M11.7 (7), M11.8 (6): todo o tema M11 e toda a faixa da SR-1 (M06.2–M11.8); da redivisão: M14.1 (98), M14.2 (102), M14.3 (14), M14.4 (31), M14.5 (2), M15.1 (47), M15.2 (52), M15.3 (11), M16.1 (95), M16.2 (48), M17.1 (56), M17.2 (24). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -136,6 +141,11 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M11.6 | 26 | 23 | 3 | 2ª tentativa: 2 de 3; P937aad4b acerta a letra e só pede a origem da fórmula do volume da esfera (fórmula do conteúdo, dita no passo): leigo-limite |
 | M11.7 | 7 | 3 | 4 | 2ª tentativa: 3 de 4; P38d0f2f7 acerta a letra e trava em cos 30° (pré-requisito e valor escondido pelo teste): leigo-limite |
 | M11.8 | 6 | 3 | 3 | todas passaram na 2ª tentativa |
+| M14.1 | 98 | 80 | 18 | todas passaram na 2ª tentativa (P0fb72b0 com o valor da alternativa certa, 8). Erros de conteúdo achados pelo professor novo: P98772a9d ("17/3 dá 5 e sobra 2"; agora 3 × 5 = 15, sobra 2); P9bee9d68 (os dois rótulos de baixo do gráfico estão errados, não trocados, e o espaçamento só é igual de 20k a 80k); Pf5400384 (a alternativa E compara mediana com média); erradas que não seguiam o caminho da pegadinha em P17de0d9, P9476593a, P28ce2c08 |
+| M14.2 | 102 | 101 | 1 | passou na 2ª tentativa. Professor novo: origem da alternativa D de P42d7c7f3 refeita pela figura (6 + 2 = 8 de 20); P2e3fd58f sem a 5ª fonte não renovável; Pdfcfe2a2 justificava a 5ª proposição com a contagem da 4ª; P37bafd0 com pegadinha na divisa entre as alternativas A e B. Gabarito preliminar de P7f949635 (PUC-Campinas 2027): o corretor pôs um alerta dizendo "dois especialistas independentes" e o professor novo o tirou; a SR-1 pôs o alerta do princípio 2 sem essa afirmação (letra C igual ao preliminar) |
+| M14.3 | 14 | 13 | 1 | passou na 2ª tentativa |
+| M14.4 | 31 | 31 | 0 | — (professor novo: pegadinha de P66d1f7b sem letra concreta) |
+| M14.5 | 2 | 2 | 0 | — (professor novo: letra solta em P81eae4ef) |
 | M15.1 | 47 | 39 | 8 | 2ª tentativa: 7 de 8; P860ab6f3 acerta a letra e depende das matrizes de partida, que estão só no print: leigo-limite. Professor novo: letras soltas e "A A é falsa" (matriz A e alternativa A) em P2b7ef1ad; "B" do vetor lido como alternativa em P981b38f7 |
 | M15.2 | 52 | 46 | 6 | todas passaram na 2ª tentativa. Professor novo: erradas que começavam com "Sai de" sem o valor (P741209bd, P8023d3f6, Pb602a48f); Δ = b² − 4ac com a letra a já usada (P520ce2ed); para a coordenação, P41b96343, Pd7ef2066 e P2daf5ace com pegadinha sem letra (nenhum engano chega às erradas) |
 | M15.3 | 11 | 9 | 2 | todas passaram na 2ª tentativa (P6b132fc8 com pegadinha sem letra, para a coordenação) |
@@ -346,7 +356,7 @@ Matemática foi dividida em duas sessões, sem sobreposição:
 - **Redivisão (14/12):** a SR-1 terminou a faixa dela (M06.2–M11.8) enquanto a SR-1B fechou M12.1 e M12.3. A SR-1 assumiu, do fim para o começo, M17.2, M17.1, M16.2, M16.1, M15.3, M15.2 e M15.1 (registro aqui e em mat-achados.jsonl). A SR-1B fica com M12.2 até M14.5 e foi avisada por mensagem.
 - **Redivisão 2 (14/12):** a SR-1 assumiu também o tema M14 inteiro (M14.1–M14.5), confirmado pela SR-1B, que não tinha tocado nele. A SR-1B fica com M12.1–M13.9.
 
-## CONTINUAR DE: tema M14 (redivisão 2) no fluxo (professor, leigo e corretor, 19 lotes); crítico de tela de M14–M17; depois o fechamento (resumo da SR-1B, tsc, vitest, converte). Conflito de git com a SR-1B em resoluções: `python3 ferramentas/super-revisao/junta-conflito.py <arquivo>`. Aluno leigo em sonnet (coordenação, 03/12)
+## CONTINUAR DE: crítico de tela do tema M14; fechamento da Matemática (resumo da SR-1B neste arquivo, tsc, vitest, converte)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
