@@ -63,8 +63,10 @@ conteúdo. Crítico de tela por conteúdo.
 | M10.1 | 889 | 858 | 96 | 1 |
 | M10.2 | 134 | 132 | 11 | 0 |
 | M10.3 | 260 | 255 | 26 | 1 |
+| M10.4 | 644 | 632 | 68 | 0 |
+| M10.5 | 561 | 552 | 71 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51), M06.3 (76), M06.4 (27), M06.5 (46): todo o tema M06; M07.1 (55), M07.2 (50), M07.3 (72), M07.4 (41): todo o tema M07; M08.1 (33), M08.2 (24), M08.3 (61), M08.4 (20), M08.5 (73), M08.6 (23): todo o tema M08; M09.1 (38), M09.2 (1), M09.3 (43), M09.4 (13), M09.5 (33), M09.6 (9): todo o tema M09; M10.1 (96), M10.2 (11), M10.3 (26). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51), M06.3 (76), M06.4 (27), M06.5 (46): todo o tema M06; M07.1 (55), M07.2 (50), M07.3 (72), M07.4 (41): todo o tema M07; M08.1 (33), M08.2 (24), M08.3 (61), M08.4 (20), M08.5 (73), M08.6 (23): todo o tema M08; M09.1 (38), M09.2 (1), M09.3 (43), M09.4 (13), M09.5 (33), M09.6 (9): todo o tema M09; M10.1 (96), M10.2 (11), M10.3 (26), M10.4 (68), M10.5 (70): todo o tema M10. Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -109,6 +111,8 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M10.1 | 96 | 49 | 47 | 2ª tentativa: 43 de 47 passaram; P95be1d90, P5034c35b, P3f580d08 e P3589710e acertam a letra e travam só porque o teste esconde o valor final, que é também o valor do ângulo notável escrito no passo (45°, √3, 30°): leigo-limite (o site mostra o valor). Professor novo: posição da vaga da moto errada em P7573dc94; pegadinhas sem letra em Pc8a632c1 (corrigida); para a coordenação, P6d3a7f73, P54759b13, 11b1e878 e Pa7779ff8 sem engano real que leve a letra errada |
 | M10.2 | 11 | 11 | 0 | — (professor novo: pegadinha de Pa9eb23da citava a alternativa B numa forma diferente da prova) |
 | M10.3 | 26 | 14 | 12 | todas passaram na 2ª tentativa. Professor novo: P2b37326b sem a origem do 3/4 e do sinal de cos 60° |
+| M10.4 | 68 | 25 | 43 | 2ª tentativa: 42 de 43 passaram; Pf2f01bff passou na 3ª, depois de dois passos novos que leem no ciclo onde sen x ≥ 1/2 e cos x ≥ −1/2 e mostram a interseção. Professor novo: pegadinhas com origem errada em Pdde3119a (a conta dá −0,49, não −1) e P947f7dc9 (o engano é trocar o sinal de 2a); muitos ";" entre contas e "·" em antes, checagem, caminhos e essencial |
+| M10.5 | 70 | 55 | 15 | todas passaram na 2ª tentativa. Professor novo: Pbb6c4644 com pegadinha que precisava dos dois enganos para chegar à alternativa B; "·" na resposta de Peb50d44c; letras soltas em Pb3ca7386 e Pbe0989e0 |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -265,6 +269,7 @@ Nenhum problema de conteúdo; todos são do motor ou da tela e ficam para a coor
 - Fluxo desde M05.2: professor + aluno leigo → corretor (alinha o quadro) → professor novo (confere cada mudança, roda o motor) → `junta-revisao.py` → aplica → `quadro-sobra.ts` → commit; 2º aluno leigo nas que falharam.
 - Correções de ferramenta nesta etapa: máscara do aluno leigo (letra solta, listas, "Só C", texto da alternativa certa, número só inteiro, artigo "A"/conjunção "E" preservados); `quadro-sobra.ts` (365 linhas antigas tiradas de 222 questões); `junta-revisao.py` (recusa correção fora do formato do campo, depois do erro em 4 quadros, já consertado).
 - Para decidir (13/12): "Quem marca C …" nas erradas aparece cerca de 880 vezes no banco de Matemática, inclusive em conteúdos já revisados; a regra pede "Quem marca a alternativa C". Troca em massa pela coordenação, quando nenhuma sessão estiver gravando em resolucoes-mat.json.
+- Para decidir (14/12): "·" como sinal de vezes ainda aparece cerca de 9 000 vezes em 1 128 questões de Matemática, quase tudo em campos de apoio (antes, checagem, caminhos, essencial, resposta) que o corretor não toca; os professores novos acham e trocam por "×" lote a lote. Troca em massa "·" → "×" pela coordenação, quando nenhuma sessão estiver gravando.
 - Para decidir: troca em massa de "→ alternativa X" na conta (2 646 passos no banco todo); "não confere" nas erradas dos conteúdos revisados antes de 02/12; diferença entre motor em node e tela em P0b926498 (tela M04.3–M04.5); dados de questão (alternativas com sobra de PDF, texto-base-d12) listados acima.
 
 ## Divisão do trabalho (13/12, pedido do dono)
@@ -276,7 +281,7 @@ Matemática foi dividida em duas sessões, sem sobreposição:
 - Cada sessão faz commit e push logo depois de cada `aplica` (janela curta), com `git add` só dos arquivos-fonte, do seu registro e dos seus achados; `git pull --rebase` antes do push. Se o rebase der conflito, `git rebase --abort`, espera um minuto e tenta de novo; se continuar, anota no registro e para aquele lote.
 - No fim, a SR-1 junta o resumo das duas no `mat.md`.
 
-## CONTINUAR DE: M10.4–M10.5 no fluxo (professor, leigo e corretor, 10 lotes); depois crítico de tela do tema M10 e o tema M11. Conflito de git com a SR-1B em resoluções: `python3 ferramentas/super-revisao/junta-conflito.py <arquivo>`. Aluno leigo em sonnet (coordenação, 03/12)
+## CONTINUAR DE: M11.1–M11.3 no fluxo (professor, leigo e corretor, 14 lotes); crítico de tela do tema M10 pendente; depois M11.4–M11.8. Conflito de git com a SR-1B em resoluções: `python3 ferramentas/super-revisao/junta-conflito.py <arquivo>`. Aluno leigo em sonnet (coordenação, 03/12)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
