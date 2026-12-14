@@ -29759,5 +29759,202 @@
    "chave": "Contar 2 × 2 símbolos, 4 × 4 letras e 3 × 3 algarismos e multiplicar: 4 × 16 × 9.",
    "cuidado": "Cada item descreve dois campos e permite repetição; contar um campo por item ou proibir repetir cai em outra opção."
   }
+ },
+ "22e0b068": {
+  "antes": {
+   "texto": "O código tem seis posições, e em cada uma cabe um algarismo de 0 a 9 ou uma letra de A até F. O primeiro trabalho é contar quantos símbolos diferentes cabem numa única posição. Como as posições podem repetir símbolos, esse número se multiplica por si mesmo uma vez para cada posição. No fim é preciso reescrever o resultado como potência de 2, porque todas as alternativas estão nessa forma.",
+   "formulas": [
+    "Total = (símbolos por posição) elevado ao (número de posições)",
+    "Potência de potência: (2 elevado a 4) elevado a 6 = 2 elevado a (4 × 6)"
+   ],
+   "simbolos": [
+    [
+     "#",
+     "sinal de sustenido; aparece em todo código, é sempre o mesmo e não oferece escolha nenhuma"
+    ],
+    [
+     "2 elevado a 4",
+     "2 × 2 × 2 × 2 = 16"
+    ],
+    [
+     "potência de potência",
+     "elevar uma potência a outro expoente; nesse caso os expoentes se multiplicam"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte os símbolos de uma posição",
+    "conta": "10 algarismos (0 a 9) + 6 letras (A, B, C, D, E, F) = 16",
+    "porque": "O enunciado diz que cada um dos seis caracteres pode ser algarismo de 0 a 9 ou letra de A a F. De 0 a 9 são 10 valores, porque o zero conta; de A a F são 6 letras.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Descarte o sustenido da contagem",
+    "conta": "",
+    "porque": "O # abre todos os códigos, sempre igual. Quem não oferece opção não entra na multiplicação.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Multiplique as seis posições",
+    "conta": "16 × 16 × 16 × 16 × 16 × 16 = 16⁶",
+    "porque": "As posições são independentes e podem repetir símbolos (o exemplo #FF00FF repete F e 0), então cada uma das 6 mantém suas 16 opções. 16⁶ (16 elevado a 6) é o 16 multiplicado 6 vezes.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Reescreva 16 como potência de 2",
+    "conta": "16 = 2 × 2 × 2 × 2 = 2⁴",
+    "porque": "As alternativas estão em base 2, então é preciso traduzir o 16 para essa base. São quatro fatores 2, não três: 2 × 2 × 2 = 8 e só com o quarto fator chega a 16.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use a potência de potência",
+    "conta": "(2⁴)⁶ = 2²⁴",
+    "porque": "Elevar à sexta é repetir seis vezes o bloco 2 × 2 × 2 × 2, o que dá 24 fatores 2 no total: os expoentes se multiplicam, 4 × 6 = 24. É a alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 2 elevado a 24, que vale 16 777 216 cores.",
+  "checagem": "Confira a ordem de grandeza: 2 elevado a 10 é 1 024, perto de mil. Então 2 elevado a 24 é 2 elevado a 20 vezes 2 elevado a 4, aproximadamente (mil × mil) × 16, ou seja uns 16 milhões. É justamente o que se chama de '16 milhões de cores' nas telas, e bate com 16 elevado a 6 = 16 777 216.",
+  "erradas": {
+   "A": "Lida como 2 elevado a 6: conta 2 opções por posição, como se a escolha fosse só entre as categorias 'algarismo' ou 'letra'. Cada posição tem 16 símbolos concretos, não 2 categorias.",
+   "B": "Lida como 2 elevado a 10: é 4 + 6 = 10, de quem SOMA os expoentes. Somar expoentes serve para multiplicar potências de mesma base (2 elevado a 4 vezes 2 elevado a 6). Aqui é potência de potência, e então os expoentes se multiplicam.",
+   "C": "Lida como 2 elevado a 12: é (2 elevado a 4) elevado a 3, isto é 16 × 16 × 16, de quem conta três posições em vez de seis — o código costuma ser lido em três pares (vermelho, verde e azul), mas cada par vale 16 × 16, e as seis posições são todas livres.",
+   "D": "Lida como 2 elevado a 18: é (2 elevado a 3) elevado a 6, de quem escreve 16 = 2 elevado a 3. Mas 2 × 2 × 2 = 8; para chegar a 16 são quatro fatores 2."
+  },
+  "armadilha": "Ao trocar 16 por 2⁴, somar os expoentes (4 + 6 = 10, alternativa B) em vez de multiplicá-los: em potência de potência os expoentes se multiplicam, 4 × 6 = 24.",
+  "essencial": {
+   "pede": "Quantas cores o código com # e seis caracteres (0 a 9 ou A a F) representa, em potência de 2.",
+   "chave": "São 16 símbolos por posição, 16 elevado a 6; com 16 = 2⁴, vira (2⁴)⁶ = 2²⁴.",
+   "cuidado": "Em potência de potência os expoentes se multiplicam (4 × 6 = 24), não se somam. E 16 é 2⁴, não 2³."
+  }
+ },
+ "53139e38": {
+  "antes": {
+   "texto": "A pergunta não é quantos crachás existem, e sim quantas pessoas garantem uma repetição. O raciocínio é o da casa dos pombos: se existem N tipos de crachá, N participantes ainda podem ter todos tipos diferentes, mas o participante número N + 1 é obrigado a repetir algum tipo. Então o trabalho é contar quantos tipos de crachá interessam e somar 1. E atenção: o tipo é o PAR (letra inicial, letra final), porque a pergunta exige as duas coincidências ao mesmo tempo.",
+   "formulas": [
+    "Tipos que interessam = (vogais possíveis na 1.ª letra) × (letras possíveis na 2.ª letra)",
+    "Casa dos pombos: com N tipos, o mínimo que garante repetição é N + 1"
+   ],
+   "simbolos": [
+    [
+     "SM",
+     "o crachá de Sílvio de Paiva Morais: S é a inicial do primeiro nome e M a inicial do último sobrenome"
+    ],
+    [
+     "vogais",
+     "A, E, I, O, U — cinco letras"
+    ],
+    [
+     "N + 1",
+     "um participante a mais do que o número de tipos; é esse 'a mais' que transforma 'pode repetir' em 'repete com certeza'"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Descreva o tipo de crachá que a pergunta quer repetido",
+    "conta": "1.ª letra: vogal (A, E, I, O, U): 5 opções | 2.ª letra: qualquer das 26: 26 opções",
+    "porque": "O enunciado pede dois crachás que comecem com a MESMA vogal e terminem com a MESMA letra. Então o que precisa repetir é o par formado pelas duas letras, não uma letra só.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte quantos pares desses existem",
+    "conta": "5 × 26 = 130",
+    "porque": "Para cada vogal inicial há 26 finais possíveis: AA, AB, ..., AZ são 26 crachás. Isso se repete para E, I, O e U, o que dá 5 blocos de 26.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Imagine o pior caso",
+    "conta": "130 participantes podem ter os 130 tipos, todos diferentes",
+    "porque": "Nada impede que cada participante tenha um par distinto dos outros. Logo 130 pessoas não garantem repetição nenhuma, e 130 não pode ser a resposta.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Acrescente um participante",
+    "conta": "130 + 1 = 131",
+    "porque": "Com 131 crachás para 130 tipos possíveis, pelo menos dois caem no mesmo tipo: é a casa dos pombos (131 pombos em 130 casas, alguma casa recebe dois).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confirme que 131 é o MÍNIMO",
+    "conta": "130: pode não haver repetição | 131: repetição garantida",
+    "porque": "Para ser o mínimo, é preciso que o número anterior admita um exemplo sem repetição — e o passo 3 mostrou esse exemplo com 130. Então não existe número menor que 131 com a garantia.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 131 participantes.",
+  "checagem": "Faça o mesmo problema num tamanho que dá para desenhar: com 2 vogais e 3 letras finais há 2 × 3 = 6 tipos (AA, AB, AC, EA, EB, EC). Com 6 pessoas pode não haver repetição; com 7 ela é inevitável, ou seja 6 + 1. A estrutura é a mesma: (tipos) + 1.",
+  "erradas": {
+   "A": "É 26 + 1 = 27, de quem aplica a casa dos pombos só à última letra. Isso garantiria dois crachás terminando na mesma letra, mas eles poderiam começar com vogais diferentes (AM e EM), e a pergunta exige as duas coincidências.",
+   "C": "É 26 + 5 + 1 = 32, de quem SOMA as opções em vez de multiplicar. Somar contaria 'ou uma vogal inicial ou uma letra final'; como o tipo do crachá é o par das duas letras, as opções se multiplicam: 5 × 26 = 130.",
+   "D": "É 5 × 21 = 105, de quem tira as vogais das letras finais (26 − 5 = 21 consoantes). O enunciado diz 'dentre as 26 letras do alfabeto' para a letra final, sem excluir vogais — SA e SE são crachás possíveis. E ainda falta o + 1.",
+   "E": "211 não confere: os tipos de crachá são 5 vogais × 26 letras = 130, e o mínimo que garante repetição é 130 + 1 = 131."
+  },
+  "armadilha": "Aplicar a casa dos pombos só à última letra dá 26 + 1 = 27, a alternativa A; o que precisa repetir é o par (vogal, letra): 5 × 26 = 130 tipos, e 130 + 1 = 131.",
+  "alerta": "Rigorosamente, o número 131 só fecha se todos os crachás começarem por vogal: um participante com inicial consoante nunca entra na condição pedida, e com ele seria possível ter muita gente sem nenhuma repetição de par. É assim que a banca contou, e o gabarito oficial é B (131) — a conta 5 × 26 + 1 está correta dentro dessa leitura.",
+  "essencial": {
+   "pede": "Menor número de participantes que garante dois crachás com a mesma vogal inicial e a mesma letra final.",
+   "chave": "O tipo de crachá é o par (vogal, letra): 5 × 26 = 130 tipos. Casa dos pombos: 130 + 1.",
+   "cuidado": "O que repete é o par: 130 tipos, não 26 nem 31; o + 1 dá a certeza. A conta supõe todos com inicial vogal."
+  }
+ },
+ "P3bef75f": {
+  "antes": {
+   "texto": "O código tem 10 dígitos repartidos em três blocos: 4 para o ano, 4 para o número sequencial e 2 para a secretaria. Como o enunciado fixa um ano só, os dígitos do ano não geram variedade nenhuma; o que varia é o sequencial, dentro de cada uma das 8 secretarias. Para contar possibilidades de campos independentes, multiplicam-se as possibilidades de cada campo. Só que contar de 0001 até 9999 não é a mesma coisa que contar todos os números de 4 dígitos.",
+   "formulas": [
+    "total = (nº de secretarias) × (nº de sequenciais possíveis)",
+    "quantidade de inteiros de a até b, contando os dois = b − a + 1"
+   ],
+   "simbolos": [
+    [
+     "princípio multiplicativo",
+     "quando uma escolha tem m possibilidades e outra, independente dela, tem n, o par tem m × n possibilidades"
+    ]
+   ]
+  },
+  "pista": "Escreva qual é o primeiro número sequencial possível e qual é o último, e conte quantos números existem entre eles, incluindo os dois. Só depois multiplique pelo número de secretarias.",
+  "passos": [
+   {
+    "faz": "Separe o que varia do que é fixo",
+    "conta": "",
+    "porque": "O enunciado manda considerar um ano só, então os 4 dígitos do ano ficam travados e não multiplicam nada. Ele também manda considerar as 8 secretarias. Sobra o número sequencial de 4 dígitos como único campo livre dentro de cada secretaria.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Ache o primeiro e o último sequencial",
+    "conta": "primeiro = 0001 e último = 9999",
+    "porque": "O enunciado diz que a contagem é iniciada em 0001 para cada secretaria. Com 4 dígitos, o maior valor que cabe é 9999. O 0000 não é usado, porque a contagem começa no 0001.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte quantos sequenciais existem por secretaria",
+    "conta": "9 999 − 1 + 1 = 9 999",
+    "porque": "Para contar inteiros de a até b incluindo os dois extremos, faz-se b − a + 1. De 1 até 9 999 são 9 999 números, um para cada bem.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique pelas 8 secretarias",
+    "conta": "8 × 9 999 = 79 992",
+    "porque": "Cada secretaria tem a sua própria contagem, também começando em 0001. Como o bloco de 2 dígitos identifica a secretaria, os mesmos 9 999 sequenciais podem ser reaproveitados 8 vezes sem repetir código.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — no máximo 79 992 bens.",
+  "checagem": "Conte pelo avesso. Se o 0000 valesse, cada secretaria teria 10 000 sequenciais e o total seria 8 × 10 000 = 80 000. Como o 0000 não vale, some um código a menos por secretaria: 80 000 − 8 = 79 992. Bate.",
+  "erradas": {
+   "A": "Contar como se cada secretaria tivesse só 1 000 sequenciais, confundindo o número de dígitos com a quantidade de números: 8 × 1 000 = 8 000.",
+   "B": "Usar 3 dígitos em vez de 4 no sequencial. De 001 até 999 são 999 valores, e 8 × 999 = 7 992. O enunciado diz 4 dígitos.",
+   "C": "Incluir o 0000 na contagem, chegando a 10 000 sequenciais por secretaria: 8 × 10 000 = 80 000. É o erro de contar todos os números de 4 dígitos em vez de contar de 0001 a 9999.",
+   "D": "989 901 sai de usar todos os códigos de secretaria que cabem em 2 dígitos (01 a 99) em vez das 8 secretarias: 99 × 9 999 = 989 901. A prefeitura tem só 8 secretarias: 8 × 9 999 = 79 992."
+  },
+  "armadilha": "Começar em 0001 e não em 0000 tira exatamente um código de cada secretaria; é só isso que separa o 80 000 da alternativa C do 79 992 correto.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Quantos bens uma prefeitura com 8 secretarias consegue identificar em um só ano.",
+   "chave": "O ano é fixo: conte os sequenciais de 0001 a 9999 (9 999) e multiplique pelas 8 secretarias.",
+   "cuidado": "A contagem começa em 0001, não em 0000: esse código a menos por secretaria separa 79 992 de 80 000."
+  }
  }
 }

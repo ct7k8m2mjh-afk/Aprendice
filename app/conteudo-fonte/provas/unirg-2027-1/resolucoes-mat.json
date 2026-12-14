@@ -498,9 +498,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Todas as senhas válidas têm a mesma chance, então a probabilidade é favoráveis ÷ possíveis. Conte as possíveis posição por posição, com a restrição de que os dois algarismos do meio são diferentes. Nas favoráveis, a 1ª e a 4ª posições ficam presas (A e #), e o miolo continua livre do mesmo jeito.",
+    "texto": "Todas as senhas válidas têm a mesma chance, então a probabilidade é o número de senhas favoráveis dividido pelo de possíveis. Conte as possíveis posição por posição, com a restrição de que os dois algarismos do meio são diferentes. Nas favoráveis, a 1ª e a 4ª posições ficam presas (A e #), e o miolo continua livre do mesmo jeito.",
     "formulas": [
-     "probabilidade = casos favoráveis ÷ casos possíveis",
+     "probabilidade = casos favoráveis/casos possíveis",
      "princípio multiplicativo: escolhas de cada posição se multiplicam"
     ],
     "simbolos": [
@@ -518,27 +518,21 @@
    "passos": [
     {
      "faz": "Conte as senhas possíveis",
-     "conta": "vogal: 5 | 2º: 10 | 3º: 9 | símbolo: 4 → 5 × 10 × 9 × 4 = 1800",
-     "porque": "O 3º caractere não pode repetir o 2º, então sobram 9 algarismos para ele. As quatro escolhas são independentes e se multiplicam.",
+     "conta": "5 × 10 × 9 × 4 = 1800",
+     "porque": "São 5 vogais, 10 algarismos no 2º caractere, 9 no 3º (não pode repetir o 2º) e 4 símbolos. Cada escolha combina com todas as outras, então se multiplicam.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as senhas favoráveis",
-     "conta": "A: 1 | 2º: 10 | 3º: 9 | #: 1 → 1 × 10 × 9 × 1 = 90",
-     "porque": "Começar com A e terminar com # deixa uma só opção nas pontas; o miolo continua com 10 × 9 opções.",
+     "conta": "1 × 10 × 9 × 1 = 90",
+     "porque": "Começar com A e terminar com # deixa uma só opção em cada ponta; o meio continua com 10 × 9 opções.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida favoráveis por possíveis",
      "conta": "90/1800 → 1/20",
-     "porque": "Cancelando o 90 de cima com o de baixo (1800 = 90 × 20), sobra 1 em 20.",
+     "porque": "Como todas as senhas têm a mesma chance, a probabilidade é a fração favoráveis/possíveis. Dividindo em cima e embaixo por 90 (1800 = 90 × 20), sobra 1/20, alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "1/20 → alternativa A",
-     "porque": "A fração pedida é 1/20, a alternativa A.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1/20",
@@ -548,7 +542,7 @@
     "C": "1/12 não confere: 1/12 × 1800 = 150 senhas favoráveis, mas fixando A e # sobram só 10 × 9 = 90.",
     "D": "1/5 sai de olhar só a letra inicial: a chance de começar com A é 1/5, mas falta exigir também o # no fim (× 1/4)."
    },
-   "armadilha": "A restrição dos algarismos distintos assusta, mas aparece igual em cima e embaixo e se cancela; o que decide são só as pontas.",
+   "armadilha": "Exigir só a letra A e esquecer o # no fim dá 1/5, a alternativa D; as duas condições valem juntas: 1/5 × 1/4 = 1/20.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de a senha começar com A e terminar com #.",
@@ -573,7 +567,7 @@
    },
    {
     "linha": "90/1800 = 1/20",
-    "nota": "favoráveis ÷ possíveis, simplificando por 90"
+    "nota": "favoráveis divididas pelas possíveis, simplificando por 90"
    }
   ],
   "visual": null,
@@ -594,7 +588,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc5b5f0f8": {
   "n": "38",
