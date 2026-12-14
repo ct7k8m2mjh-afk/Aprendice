@@ -701,7 +701,7 @@
    "antes": {
     "texto": "Dois lançamentos de um dado formam 6 × 6 = 36 resultados igualmente prováveis, e a ordem conta: (1, 2) e (2, 1) são resultados diferentes. A soma mínima é 2, então as somas ímpares menores que 7 são só 3 e 5. Conte os pares de cada uma e divida por 36.",
     "formulas": [
-     "probabilidade = casos favoráveis ÷ casos possíveis",
+     "probabilidade = casos favoráveis/casos possíveis",
      "dois lançamentos: 6 × 6 = 36 pares ordenados"
     ],
     "simbolos": [
@@ -715,26 +715,20 @@
    "passos": [
     {
      "faz": "Liste as somas que servem",
-     "conta": "somas ímpares < 7: 1, 3, 5 → só 3 e 5",
-     "porque": "A soma de dois dados vai de 2 a 12; a soma 1 é impossível, sobram 3 e 5.",
+     "conta": "somas ímpares menores que 7 possíveis: 3 | 5",
+     "porque": "A soma de dois dados vai de 2 a 12; ímpar e menor que 7 seria 1, 3 ou 5, mas a soma 1 é impossível.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os pares de cada soma",
-     "conta": "soma 3: (1, 2), (2, 1) → 2 | soma 5: (1, 4), (4, 1), (2, 3), (3, 2) → 4",
-     "porque": "Cada par aparece nas duas ordens, porque o primeiro e o segundo lançamento são resultados distintos.",
+     "conta": "soma 3: (1, 2), (2, 1) = 2 pares | soma 5: (1, 4), (4, 1), (2, 3), (3, 2) = 4 pares",
+     "porque": "No par (a, b), a é o 1.º lançamento e b o 2.º. Cada par aparece nas duas ordens, porque o 1.º e o 2.º lançamento são resultados distintos.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo total de resultados",
-     "conta": "(2 + 4)/36 → 6/36 → 1/6",
-     "porque": "São 6 resultados favoráveis entre 36 igualmente prováveis; 6 e 36 se simplificam por 6.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1/6 → alternativa A",
-     "porque": "A fração simplificada é exatamente a da alternativa A.",
+     "conta": "(2 + 4)/36 = 6/36 = 1/6",
+     "porque": "Cada lançamento tem 6 faces, então são 6 × 6 = 36 pares igualmente prováveis; probabilidade = favoráveis/possíveis = 6/36, que simplifica por 6. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -746,7 +740,7 @@
     "D": "1/12 sai de contar os pares sem ordem, {1, 2}, {1, 4} e {2, 3}, e dividir pelos 36 resultados ordenados: 3/36 = 1/12; no numerador cada par vale duas vezes.",
     "E": "1/4 não confere: seriam 9 resultados de 36, e as somas 3 e 5 dão só 2 + 4 = 6; nem acrescentando a soma 7 (mais 6 pares) se chega a 9."
    },
-   "armadilha": "A ordem dos lançamentos conta: (1, 2) e (2, 1) são dois resultados, tanto no total de 36 quanto nos casos favoráveis.",
+   "armadilha": "Contar os pares sem ordem, {1, 2}, {1, 4} e {2, 3}, e dividir por 36: 3/36 = 1/12, alternativa D. (1, 2) e (2, 1) são resultados diferentes.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de a soma de dois lançamentos ser ímpar e menor que 7.",
@@ -762,15 +756,15 @@
   ],
   "quadro": [
    {
-    "linha": "somas ímpares < 7 possíveis: 3 e 5",
+    "linha": "somas ímpares menores que 7 possíveis: 3 | 5",
     "nota": "a soma 1 não existe"
    },
    {
-    "linha": "2 + 4 = 6",
+    "linha": "soma 3: (1, 2), (2, 1) = 2 pares | soma 5: (1, 4), (4, 1), (2, 3), (3, 2) = 4 pares",
     "nota": "pares ordenados favoráveis"
    },
    {
-    "linha": "6/36 = 1/6",
+    "linha": "(2 + 4)/36 = 6/36 = 1/6",
     "nota": "divide pelos 36 resultados"
    }
   ],
@@ -784,7 +778,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P63f6ecd3": {
   "n": "16",

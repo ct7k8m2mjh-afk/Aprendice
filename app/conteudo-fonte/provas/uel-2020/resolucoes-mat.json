@@ -662,42 +662,42 @@
    "passos": [
     {
      "faz": "Ache a chance de uma posição",
-     "conta": "1 letra certa entre A, C, G, T → 1/4",
-     "porque": "O sorteio é honesto e só a letra da cadeia fixada serve.",
+     "conta": "P(1 posição) = 1/4",
+     "porque": "As 4 letras A, C, G, T são sorteadas honestamente (mesma chance) e só a letra da cadeia fixada serve.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as posições",
-     "conta": "1/4 × 1/4 × … (n vezes) → (1/4)ⁿ, n = 1,5 × 10⁸",
-     "porque": "Os sorteios são independentes; acertar a sequência é acertar todas as posições.",
+     "conta": "1/4 × 1/4 × … (n vezes) = (1/4)ⁿ | n = 1,5 × 10⁸",
+     "porque": "n é o número de posições de uma cadeia: 150 milhões = 1,5 × 10⁸, do enunciado. Os sorteios são independentes (um não muda o outro); acertar a sequência é acertar todas as posições, e as chances se multiplicam.",
      "tipo": "calcular"
     },
     {
      "faz": "Troque 4 por 2²",
      "conta": "(1/4)ⁿ → 4⁻ⁿ → 2⁻²ⁿ",
-     "porque": "1/4 = 4⁻¹ e 4 = 2², então o expoente dobra.",
+     "porque": "Expoente negativo é o inverso: 4⁻¹ = 1/4, então (1/4)ⁿ = 4⁻ⁿ. Como 4 = 2², fica (2²)⁻ⁿ, e potência de potência multiplica os expoentes: 2⁻²ⁿ.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ponha o número no expoente",
-     "conta": "2n = 2 × 1,5 × 10⁸ → 3 × 10⁸ → P = 2^(−3 × 10⁸)",
+     "faz": "Calcule o expoente",
+     "conta": "2n = 2 × 1,5 × 10⁸ = 3 × 10⁸",
      "porque": "Dobrar 150 milhões dá 300 milhões.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
+     "faz": "Escreva a probabilidade",
      "conta": "P = 2^(−3 × 10⁸)",
-     "porque": "É a alternativa B.",
+     "porque": "É 2⁻²ⁿ com 2n = 3 × 10⁸. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 2^(−3×10⁸)",
    "checagem": "Por contagem: o programa pode gerar 4ⁿ sequências diferentes, todas com a mesma chance, e só uma é a cadeia. P = 1/4ⁿ = 4^(−1,5 × 10⁸) = 2^(−3 × 10⁸).",
    "erradas": {
-    "A": "A sai de errar a potência de 10: 2 × 1,5 × 10⁸ = 3 × 10⁸, não 3 × 10⁷.",
-    "C": "C sai de dobrar duas vezes: 4^(−3 × 10⁸) = 2^(−6 × 10⁸), como se fossem 300 milhões de posições na base 4 (contou as duas cadeias).",
-    "D": "D sai de somar em vez de multiplicar: 1/(4 × 1,5 × 10⁸) = 1/(6 × 10⁸) = 60⁻¹ × 10⁻⁷, tratando as posições como uma escolha só.",
-    "E": "Você fez 1/(4n), multiplicando 4 por n em vez de elevar. Ainda usou n = 1,5 × 10^9, não 1,5 × 10^8. Cada letra tem chance 1/4, e as chances se multiplicam: (1/4)^n."
+    "A": "2^(−3 × 10⁷) sai de errar a potência de 10 ao dobrar: 2 × 1,5 × 10⁸ = 3 × 10⁸, não 3 × 10⁷.",
+    "C": "4^(−3 × 10⁸) sai de contar as duas cadeias do DNA (300 milhões de posições) e deixar a base 4. Só uma cadeia foi fixada: (1/4)^(1,5 × 10⁸) = 2^(−3 × 10⁸).",
+    "D": "60⁻¹ × 10⁻⁷ sai de multiplicar 4 por n em vez de elevar: 1/(4 × 1,5 × 10⁸) = 1/(6 × 10⁸) = 60⁻¹ × 10⁻⁷. Cada posição tem chance 1/4 e as chances se multiplicam: (1/4)ⁿ.",
+    "E": "60⁻¹ × 10⁻⁸ sai de fazer 1/(4n) com n = 1,5 × 10⁹: 1/(6 × 10⁹). Erra duas vezes: multiplica 4 por n em vez de elevar, e usa 10⁹ em vez de 10⁸."
    },
    "armadilha": "Acertar a sequência é acertar TODAS as posições: as chances se multiplicam (expoente), não se dividem pelo número de posições.",
    "alerta": "",
@@ -719,16 +719,20 @@
     "nota": "uma letra certa em quatro"
    },
    {
-    "linha": "P = (1/4)^(1,5 × 10⁸)",
+    "linha": "1/4 × 1/4 × … (n vezes) = (1/4)ⁿ | n = 1,5 × 10⁸",
     "nota": "posições independentes: multiplica"
    },
    {
-    "linha": "(1/4)ⁿ = (2²)⁻ⁿ = 2⁻²ⁿ",
+    "linha": "(1/4)ⁿ → 4⁻ⁿ → 2⁻²ⁿ",
     "nota": "4 vira 2², o expoente dobra"
    },
    {
-    "linha": "2 × 1,5 × 10⁸ = 3 × 10⁸ → P = 2^(−3 × 10⁸)",
+    "linha": "2n = 2 × 1,5 × 10⁸ = 3 × 10⁸",
     "nota": "conta do expoente"
+   },
+   {
+    "linha": "P = 2^(−3 × 10⁸)",
+    "nota": "probabilidade"
    }
   ],
   "visual": null,
@@ -746,7 +750,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0082"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P97acd2b2": {
   "n": "39",

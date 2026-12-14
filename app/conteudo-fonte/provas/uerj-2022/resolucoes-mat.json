@@ -549,7 +549,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Depois do prego I, a bolinha desvia 5 vezes (para as linhas 2, 3, 4, 5 e para baixo da linha 5), cada vez para a direita ou a esquerda com chance 1/2. O recipiente fica entre o 3.º e o 4.º prego da última linha: chega lá quem desviou 3 vezes para a direita e 2 para a esquerda, em qualquer ordem.",
+    "texto": "No prego I e em cada linha seguinte, a bolinha desvia para a direita ou a esquerda com chance 1/2: 5 desvios até o recipiente. O recipiente fica entre o 3.º e o 4.º prego da última linha: chega lá quem desviou 3 vezes para a direita e 2 para a esquerda, em qualquer ordem.",
     "formulas": [
      "P = C(n, k) × (1/2)ⁿ"
     ],
@@ -558,21 +558,21 @@
    "pista": "No esquema, quantos desvios para a direita e para a esquerda a bolinha faz até o recipiente?",
    "passos": [
     {
-     "faz": "Desvios",
+     "faz": "Conte os desvios",
      "conta": "5 desvios: 3 para a direita e 2 para a esquerda",
-     "porque": "Pelo caminho do esquema.",
+     "porque": "A bolinha bate num prego por linha, e cada prego a desvia para a direita ou para a esquerda (chance 1/2): da linha 1 para a 2, da 2 para a 3, da 3 para a 4, da 4 para a 5 e da 5 para o recipiente, 5 desvios. O caminho do esquema tem 3 para a direita e 2 para a esquerda; qualquer ordem desses 5 desvios termina no mesmo recipiente.",
      "tipo": "localizar"
     },
     {
-     "faz": "Caminhos",
-     "conta": "C(5, 3) = 10",
-     "porque": "Ordens de 3 D e 2 E.",
+     "faz": "Conte os caminhos",
+     "conta": "C(5, 3) = (5 × 4 × 3)/(3 × 2 × 1) = 10",
+     "porque": "C(5, 3) (combinação) conta de quantos modos escolher quais 3 dos 5 desvios vão para a direita; os outros 2 vão para a esquerda.",
      "tipo": "calcular"
     },
     {
      "faz": "Probabilidade",
-     "conta": "10 × (1/2)⁵ = 10/32 = 5/16 → alternativa C",
-     "porque": "Cada caminho tem chance 1/32.",
+     "conta": "10 × (1/2)⁵ = 10/32 = 5/16",
+     "porque": "Cada caminho tem 5 desvios de chance 1/2, que se multiplicam: (1/2)⁵ = 1/32. São 10 caminhos; dividindo 10/32 em cima e embaixo por 2, 5/16. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -583,7 +583,7 @@
     "B": "Quem marca B conta só 4 desvios e põe o recipiente sob o prego do meio da 5.ª linha: 2 para cada lado, 6 caminhos em 16, ou 3/8. São 5 desvios, 3 à direita: 10 em 32, ou 5/16.",
     "D": "7/12 não confere: as probabilidades têm denominador potência de 2 (32)."
    },
-   "armadilha": "Contar só 4 desvios (até a linha 5) e esquecer o último, para dentro do recipiente.",
+   "armadilha": "Contar só 4 desvios (até a linha 5) e esquecer o último, para dentro do recipiente: 3 para a direita e 1 para a esquerda dão 4 caminhos em 16, 1/4, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "P(cair no recipiente).",
@@ -599,15 +599,15 @@
   ],
   "quadro": [
    {
-    "linha": "3 D + 2 E",
+    "linha": "5 desvios: 3 para a direita e 2 para a esquerda",
     "nota": "desvios"
    },
    {
-    "linha": "C(5, 3) = 10",
+    "linha": "C(5, 3) = (5 × 4 × 3)/(3 × 2 × 1) = 10",
     "nota": "caminhos"
    },
    {
-    "linha": "10/32 = 5/16",
+    "linha": "10 × (1/2)⁵ = 10/32 = 5/16",
     "nota": "probabilidade"
    }
   ],
@@ -621,7 +621,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3c033930": {
   "n": "21",

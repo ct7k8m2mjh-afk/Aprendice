@@ -592,7 +592,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "O número formado é par exatamente quando o algarismo das unidades (a segunda bola) é par. Por simetria, a segunda bola tem a mesma chance de ser qualquer uma das 5, como a primeira.",
+    "texto": "O número formado é par exatamente quando o algarismo das unidades (a segunda bola) é par. São 5 × 4 = 20 números possíveis, todos com a mesma chance; conte os que terminam em 2 ou 4.",
     "formulas": [
      "P = favoráveis/possíveis"
     ],
@@ -601,32 +601,32 @@
    "pista": "Qual algarismo decide se o número é par?",
    "passos": [
     {
-     "faz": "Decisor",
+     "faz": "Ache o algarismo que decide",
      "conta": "unidades = segunda bola",
-     "porque": "Paridade depende só das unidades.",
+     "porque": "Um número é par quando termina em algarismo par; o algarismo das unidades é a segunda bola.",
      "tipo": "localizar"
     },
     {
-     "faz": "Chance da segunda ser par",
-     "conta": "pares 2 e 4: 2 de 5 → 2/5",
-     "porque": "Qualquer bola tem a mesma chance de sair em 2.º.",
+     "faz": "Conte os números pares",
+     "conta": "5 × 4 = 20 números | unidade 2 ou 4: 2 × 4 = 8",
+     "porque": "A 1ª bola tem 5 opções e a 2ª, 4 (a 1ª não volta). Par é terminar em 2 ou 4: para cada uma dessas 2 unidades, a dezena é uma das outras 4 bolas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Converta",
-     "conta": "2/5 = 40% → alternativa A",
-     "porque": "Ganha a primeira criança.",
+     "faz": "Probabilidade",
+     "conta": "8/20 = 2/5 = 40%",
+     "porque": "Os 20 números têm a mesma chance: P = 8/20; dividindo por 4, 2/5, que é 40/100 = 40%. Número par dá o picolé à primeira criança. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 40%",
    "checagem": "Liste os números: são 5 × 4 = 20 ordens; terminam em 2: 12, 32, 42, 52 (4); em 4: 14, 24, 34, 54 (4); 8 de 20 = 40%.",
    "erradas": {
-    "B": "45% não confere: 8 dos 20 números são pares, 40%.",
+    "B": "45% não confere: são 8 números pares em 20, 40%. Nem com reposição muda: 10 pares em 25, também 40%.",
     "C": "60% é a chance de o número ser ímpar, a da segunda criança.",
-    "D": "65% não confere: 8 dos 20 números são pares, 40%."
+    "D": "65% não confere: a chance de ímpar, a da segunda criança, é 60%, e a de par, 40%; nenhuma contagem chega a 65%."
    },
-   "armadilha": "Achar que a retirada da primeira bola muda a chance da segunda ser par: em média, não muda.",
+   "armadilha": "Trocar as crianças: 60% é a chance de o número ser ímpar, que dá o picolé à segunda criança (alternativa C). A primeira ganha com número par: 40%.",
    "alerta": "",
    "essencial": {
     "pede": "P(a primeira criança ganha).",
@@ -642,11 +642,11 @@
   ],
   "quadro": [
    {
-    "linha": "2, 4 de 1 a 5",
+    "linha": "5 × 4 = 20 números | unidade 2 ou 4: 2 × 4 = 8",
     "nota": "pares"
    },
    {
-    "linha": "2/5 = 40%",
+    "linha": "8/20 = 2/5 = 40%",
     "nota": "probabilidade"
    }
   ],
@@ -660,7 +660,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8da64689": {
   "n": "32",
