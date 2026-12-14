@@ -34519,5 +34519,88 @@
    "chave": "Montar uma tabela unilateral × bilateral e contar as meninas casa por casa: 44 + 49 = 93.",
    "cuidado": "Uma porcentagem é de meninas e a outra de meninos: as meninas unilaterais saem de 70 − 21."
   }
+ },
+ "P28e377c": {
+  "antes": {
+   "texto": "Probabilidade aqui é contagem: quantas sequências de jogadas levam a seta de volta ao zero, dividido por quantas sequências existem no total. Cada rodada tem 3 resultados possíveis (direita, esquerda ou parada) e eles têm a mesma chance, então todas as sequências de 5 rodadas são igualmente prováveis. Para voltar ao zero, o número de passos para a direita tem de ser igual ao número de passos para a esquerda — eles se cancelam. As paradas completam o resto das rodadas. Para contar de quantas ordens cada combinação pode acontecer, usa-se a permutação com elementos repetidos.",
+   "formulas": [
+    "total de sequências = 3 × 3 × 3 × 3 × 3 = 3⁵ = 243",
+    "permutação com repetição = 5! ÷ (quantidade de D! × quantidade de E! × quantidade de P!)",
+    "probabilidade = casos favoráveis ÷ casos possíveis"
+   ],
+   "simbolos": [
+    [
+     "3⁵ (três elevado a cinco)",
+     "o 3 multiplicado por ele mesmo cinco vezes: 3 × 3 × 3 × 3 × 3 = 243"
+    ],
+    [
+     "5! (cinco fatorial)",
+     "o produto de todos os inteiros de 1 até 5: 5 × 4 × 3 × 2 × 1 = 120"
+    ],
+    [
+     "D, E, P",
+     "os três resultados de uma rodada: direita, esquerda e parada (ficar no mesmo lugar)"
+    ],
+    [
+     "permutação com elementos repetidos",
+     "de quantas ordens diferentes se pode arrumar uma fila em que há peças iguais entre si"
+    ]
+   ]
+  },
+  "pista": "Chame as três possibilidades de D (direita), E (esquerda) e P (parada), e pense numa sequência de 5 letras. Pergunte o que precisa ser verdade nessa palavra de 5 letras para a seta terminar no zero. Depois liste as combinações possíveis de quantidades — não as sequências uma por uma — e só então conte as ordens de cada combinação.",
+  "passos": [
+   {
+    "faz": "Conte quantas sequências de 5 rodadas existem ao todo",
+    "conta": "3 × 3 × 3 × 3 × 3 = 3⁵ = 243",
+    "porque": "Cada rodada tem 3 resultados possíveis e eles não dependem das rodadas anteriores. Pelo princípio multiplicativo, o número de sequências é o 3 multiplicado por ele mesmo uma vez para cada rodada. Como as três possibilidades têm a mesma chance, essas 243 sequências são igualmente prováveis — por isso dá para resolver só contando.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Traduza \"voltar ao zero\" em uma condição sobre as letras",
+    "conta": "quantidade de D = quantidade de E",
+    "porque": "Cada D empurra a seta uma unidade para a direita e cada E a puxa uma unidade para a esquerda; cada P não mexe. Para a posição final ser o zero, os empurrões de um lado têm de ser cancelados, um a um, pelos do outro lado.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Liste as combinações de quantidades que cabem em 5 rodadas",
+    "conta": "0 D, 0 E, 5 P | 1 D, 1 E, 3 P | 2 D, 2 E, 1 P",
+    "porque": "Com D e E em quantidades iguais, cada \"par\" (um D com um E) consome 2 rodadas, e as rodadas que sobram são todas P. Com 5 rodadas disponíveis cabem 0, 1 ou 2 pares, porque 3 pares já pediriam 6 rodadas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte em quantas ordens cada combinação pode sair",
+    "conta": "1 D, 1 E, 3 P: 5!/(1! × 1! × 3!) = 120/6 = 20 | 2 D, 2 E, 1 P: 5!/(2! × 2! × 1!) = 120/4 = 30",
+    "porque": "São 5 posições para preencher. Se todas as letras fossem diferentes, haveria 5! = 5 × 4 × 3 × 2 × 1 = 120 filas. Mas trocar de lugar letras iguais (os dois D, por exemplo) não cria uma sequência nova, por isso se divide pelo fatorial da quantidade de cada letra repetida. Só com P (5 P) existe uma única sequência: PPPPP.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some os casos favoráveis",
+    "conta": "1 + 20 + 30 = 51",
+    "porque": "As três combinações são excludentes — uma sequência tem exatamente 0, 1 ou 2 pares, nunca duas dessas coisas ao mesmo tempo. Então as contagens podem ser somadas sem risco de repetir nenhuma sequência.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte a probabilidade e simplifique",
+    "conta": "51/243 → 17/81",
+    "porque": "Casos favoráveis sobre possíveis, todos igualmente prováveis; 51 e 243 são divisíveis por 3 (somas dos algarismos 6 e 9): alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — a probabilidade é 17/81 (aproximadamente 0,21, ou seja, cerca de 21 %).",
+  "checagem": "Teste a mesma receita com um número pequeno de rodadas, em que dá para conferir na mão. Com 2 rodadas as sequências são 9, e voltam ao zero PP, DE e ED: 3 em 9, ou seja, 1/3. Pela receita: nenhum par (PP) dá 1 e um par dá 2! ÷ (1! × 1!) = 2, total 3 em 3² = 9. Bate. Vale também a conferência de tamanho: 17/81 ≈ 0,21, e a seta pode parar em 11 posições diferentes depois de 5 rodadas, sendo o zero a mais provável de todas — um valor pouco acima de 1/11 ≈ 0,09 e bem abaixo de 1/3 é o esperado.",
+  "erradas": {
+   "A": "1/9 = 27/243 não confere. O engano que chega perto é esquecer o cenário de dois pares: 1 + 20 = 21 sequências (21/243). Teste: com as 30 ordens de 2 D, 2 E e 1 P, são 51, e 51/243 = 17/81.",
+   "C": "Responde a probabilidade de uma única rodada: entre as três possibilidades, exatamente uma (ficar parada) mantém a seta no zero, o que dá 1/3, e estende isso para as cinco rodadas sem refazer a contagem. Em 5 rodadas a seta pode voltar ao zero de muitas outras maneiras além de parar todas as vezes.",
+   "D": "Acerta os 51 casos favoráveis mas troca a base pelo expoente no total, usando 5³ = 125 em vez de 3⁵ = 243. São 3 opções em cada uma das 5 rodadas, então o 3 é a base e o 5 é o expoente.",
+   "E": "Acerta o total 3⁵ = 243 mas conta os favoráveis como 5³ = 125, com a mesma troca de base e expoente, agora no numerador. Repare que 125 nem poderia estar certo: seria mais da metade de todas as sequências, enquanto voltar exatamente ao zero é o resultado de apenas 51 delas."
+  },
+  "armadilha": "Voltar ao zero não é só ficar parada. Quem usa a chance de uma rodada só, 1/3 (ficar parada), chega à alternativa C; em 5 rodadas são três cenários (0, 1 ou 2 pares de passos opostos), cada um em várias ordens: 1 + 20 + 30 = 51 de 243.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Probabilidade de a seta estar de volta ao zero após 5 rodadas de três movimentos.",
+   "chave": "Voltar ao zero exige D = E: contar 1 + 20 + 30 = 51 sequências entre 3⁵ = 243.",
+   "cuidado": "São três cenários (0, 1 ou 2 pares), cada um com várias ordens; não é só ficar parada."
+  }
  }
 }

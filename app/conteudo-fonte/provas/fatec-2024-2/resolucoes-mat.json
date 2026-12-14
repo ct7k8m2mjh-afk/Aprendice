@@ -490,13 +490,13 @@
     {
      "faz": "Conte os pares possíveis",
      "conta": "C(32, 2) = (32 × 31)/2 = 496",
-     "porque": "O amistoso é entre dois países diferentes, e a ordem do sorteio não importa.",
+     "porque": "C(32, 2) é o número de pares sem ordem de países diferentes, porque o amistoso é entre dois países e a ordem do sorteio não importa: 32 × 31 pares em ordem, divididos por 2 porque cada par aparece duas vezes (Brasil com Uruguai e Uruguai com Brasil).",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os pares favoráveis",
      "conta": "C(6, 2) = (6 × 5)/2 = 15",
-     "porque": "Os dois sorteados precisam estar entre os 6 latino-americanos.",
+     "porque": "Os dois sorteados precisam estar entre os 6 latino-americanos: pares sem ordem formados com 6 países.",
      "tipo": "calcular"
     },
     {
@@ -507,7 +507,7 @@
     },
     {
      "faz": "Encaixe na faixa",
-     "conta": "2,2 % < 3,02 % < 3,3 % → alternativa C",
+     "conta": "2,2 % < 3,02 % < 3,3 %",
      "porque": "Só a faixa da alternativa C contém 3,02 %.",
      "tipo": "concluir"
     }
@@ -515,12 +515,12 @@
    "resposta": "Alternativa C — maior que 2,2 % e menor que 3,3 % (cerca de 3,02 %)",
    "checagem": "Por retiradas sucessivas: 6/32 × 5/31 = 30/992 = 15/496 ≈ 3,02 %. Mesmo valor.",
    "erradas": {
-    "A": "Menor que 1 % não confere: 1 % de 496 pares é 4,96 pares, e os pares só de latino-americanos são 15, mais que isso.",
-    "B": "Entre 1,0 % e 2,2 % não confere: essa faixa vai de 4,96 a cerca de 10,9 pares favoráveis em 496, e são 15.",
+    "A": "Menor que 1 % não confere. O engano que chega perto é misturar contagens com e sem ordem (dá cerca de 1,5 %, alternativa B). Teste: 1 % de 496 pares é 4,96 pares, e os pares só de latino-americanos são 15.",
+    "B": "Entre 1,0 % e 2,2 % sai de contar os favoráveis sem ordem (15 pares) e os possíveis com ordem (32 × 31 = 992): 15/992 ≈ 1,5 %. As duas contagens têm de ser do mesmo tipo: 15/496 ou 30/992.",
     "D": "Entre 3,3 % e 4,9 % sai de sortear com reposição: 6/32 × 6/32 ≈ 3,52 %. Mas o segundo país não pode ser o mesmo; restam 5 de 31.",
     "E": "Maior que 4,9 % sai de calcular só a chance do primeiro sorteado: 6/32 = 18,75 %, esquecendo que o segundo também tem de ser latino-americano."
    },
-   "armadilha": "Sortear com reposição: o segundo país sai dos 31 restantes, entre os quais só 5 são latino-americanos.",
+   "armadilha": "Sortear com reposição: 6/32 × 6/32 ≈ 3,52 % cai na faixa da alternativa D. O segundo país sai dos 31 restantes, e só 5 deles são latino-americanos.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de os dois países sorteados entre os 32 serem latino-americanos.",
@@ -536,15 +536,15 @@
   ],
   "quadro": [
    {
-    "linha": "possíveis: C(32, 2) = (32 × 31)/2 = 496",
+    "linha": "C(32, 2) = (32 × 31)/2 = 496",
     "nota": "pares de países"
    },
    {
-    "linha": "favoráveis: C(6, 2) = (6 × 5)/2 = 15",
+    "linha": "C(6, 2) = (6 × 5)/2 = 15",
     "nota": "pares latino-americanos"
    },
    {
-    "linha": "P = 15/496 ≈ 3,02 %",
+    "linha": "15/496 ≈ 0,0302 → 3,02 %",
     "nota": "favoráveis sobre possíveis"
    }
   ],
@@ -558,7 +558,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfe098717": {
   "n": "9",

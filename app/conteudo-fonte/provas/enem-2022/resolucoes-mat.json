@@ -2172,26 +2172,26 @@
    "passos": [
     {
      "faz": "Veja o que falta na cartela",
-     "conta": "linha 1: 03, 48, 27 → falta 12 | coluna 4: 27, 07 → faltam 05 e 45 | diagonal: 03, 07 → faltam 11 e 19",
-     "porque": "Só a 1.ª linha está a um número de fechar; a coluna da direita e a diagonal principal precisam de dois.",
+     "conta": "linha 1: falta 12 | coluna 4: faltam 05 e 45 | diagonal: faltam 11 e 19",
+     "porque": "Já marcados: 03, 48 e 27 na 1.ª linha; 27 e 07 na coluna da direita; 03 e 07 na diagonal. Só a 1.ª linha está a um número de fechar; a coluna e a diagonal precisam de dois.",
      "tipo": "localizar"
     },
     {
      "faz": "Ganhar na 5.ª rodada",
-     "conta": "sai o 12 → P = 1/46",
-     "porque": "Restam 46 números; só o 12 completa algo com um sorteio.",
+     "conta": "P = 1/46",
+     "porque": "Já saíram 4 dos 50 números: restam 46, cada um com a mesma chance. Só o 12 completa algo com um sorteio.",
      "tipo": "calcular"
     },
     {
      "faz": "Ganhar só na 6.ª rodada",
-     "conta": "12 na 6.ª: 45 × 1 | 11 e 19: 2 ordens | 05 e 45: 2 ordens → 45 + 2 + 2 = 49 pares",
-     "porque": "Sem ter saído o 12 na 5.ª (45 opções), basta o 12 na 6.ª; ou saem, nas duas rodadas, os dois que fecham a diagonal ou os dois que fecham a coluna, em qualquer ordem.",
+     "conta": "45 + 2 + 2 = 49",
+     "porque": "Pares em ordem (número da 5.ª, número da 6.ª) que dão a vitória só na 6.ª: um dos 45 números diferentes do 12 na 5.ª e o 12 na 6.ª (45 pares); 11 e 19 em 2 ordens; 05 e 45 em 2 ordens.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os dois casos",
-     "conta": "P = 1/46 + 49/(46 × 45) → alternativa E",
-     "porque": "Os 49 pares ordenados favoráveis estão entre 46 × 45 pares possíveis; os dois casos não acontecem ao mesmo tempo, então se somam.",
+     "conta": "P = 1/46 + 49/(46 × 45)",
+     "porque": "Na 5.ª há 46 números e na 6.ª sobram 45: são 46 × 45 pares em ordem possíveis, e ganhar só na 6.ª tem chance 49/(46 × 45). Os dois casos não acontecem juntos, então se somam: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -2200,10 +2200,10 @@
    "erradas": {
     "A": "1/46 + 1/45 sai de pôr na 6.ª rodada só a chance do 12 entre os 45 que sobram, sem multiplicar pela chance de o 12 não ter saído antes (45/46) e sem os pares da coluna e da diagonal.",
     "B": "1/46 + 2/(46 × 45) sai de contar na 6.ª rodada só um par (11 e 19, nas duas ordens), esquecendo o par 05 e 45 e os 45 casos em que o 12 sai na 6.ª.",
-    "C": "1/46 + 8/(46 × 45) não confere: os pares que fecham coluna ou diagonal são só 4 (11-19, 19-11, 05-45, 45-05), e ainda faltam os 45 casos do 12 na 6.ª rodada.",
-    "D": "1/46 + 43/(46 × 45) não confere: só o 12 na 6.ª rodada já dá 45 pares (um para cada número diferente do 12 na 5.ª), mais que 43."
+    "C": "1/46 + 8/(46 × 45) sai de contar as ordens duas vezes nos pares de coluna e diagonal (4 pares × 2 = 8) e esquecer os 45 casos do 12 na 6.ª rodada. São 4 pares em ordem (11-19, 19-11, 05-45, 45-05) mais os 45.",
+    "D": "1/46 + 43/(46 × 45) não confere. O engano que chega perto é contar só o 12 na 6.ª rodada (45 pares). Teste: só esse caso já dá 45, mais que 43, e ainda faltam os 4 pares da coluna e da diagonal."
    },
-   "armadilha": "Na 6.ª rodada, esquecer que a linha ainda pode fechar com o 12 (se ele não saiu na 5.ª) e que a coluna e a diagonal fecham com dois sorteios seguidos.",
+   "armadilha": "Na 6.ª rodada, pôr só a chance do 12 entre os 45 que sobram (1/45), sem exigir que ele não tenha saído na 5.ª e sem a coluna e a diagonal, leva à alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de Pedro ganhar na 5.ª ou na 6.ª rodada.",
@@ -2219,20 +2219,16 @@
   ],
   "quadro": [
    {
-    "linha": "5.ª rodada: 1/46",
-    "nota": "sai o 12"
+    "linha": "P = 1/46",
+    "nota": "sai o 12 na 5.ª"
    },
    {
-    "linha": "6.ª rodada: 45 + 2 + 2 = 49",
+    "linha": "45 + 2 + 2 = 49",
     "nota": "12 depois de outro; 11-19; 05-45"
    },
    {
-    "linha": "49/(46 × 45)",
-    "nota": "pares favoráveis ÷ pares possíveis"
-   },
-   {
     "linha": "P = 1/46 + 49/(46 × 45)",
-    "nota": "casos que não se misturam somam"
+    "nota": "pares favoráveis sobre pares possíveis; casos separados somam"
    }
   ],
   "visual": {
@@ -2249,7 +2245,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P21fb1da8": {
   "n": "163",

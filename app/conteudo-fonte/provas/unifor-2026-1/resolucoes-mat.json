@@ -652,27 +652,21 @@
    "passos": [
     {
      "faz": "Conte todos os trios possíveis",
-     "conta": "C(20, 3) = (20 · 19 · 18)/(3 · 2 · 1) = 6840/6 = 1140",
-     "porque": "A ordem em que as camisetas vão para a sacola não importa, então é combinação de 20 tomados 3 a 3.",
+     "conta": "C(20, 3) = (20 × 19 × 18)/(3 × 2 × 1) = 6840/6 = 1140",
+     "porque": "C(20, 3) é o número de trios sem ordem escolhidos entre 20: 20 × 19 × 18 trios em ordem, divididos por 3 × 2 × 1 = 6, as ordens de um mesmo trio. A ordem em que as camisetas vão para a sacola não importa.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os trios com as duas defeituosas",
-     "conta": "C(2, 2) · C(18, 1) = 1 · 18 = 18",
-     "porque": "As 2 defeituosas entram obrigatoriamente (1 jeito); a terceira peça é uma das 18 boas.",
+     "conta": "C(2, 2) × C(18, 1) = 1 × 18 = 18",
+     "porque": "C(2, 2) = 1: só há um jeito de levar as 2 defeituosas. C(18, 1) = 18: a terceira peça é uma das 18 boas.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
      "conta": "18/1140 = 3/190",
-     "porque": "Dividindo em cima e embaixo por 6: 18 ÷ 6 = 3 e 1140 ÷ 6 = 190.",
+     "porque": "Favoráveis sobre possíveis; divida em cima e embaixo por 6 (18 = 6 × 3 e 1140 = 6 × 190): alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "3/190 → alternativa A",
-     "porque": "A pergunta é a chance de as duas peças defeituosas estarem na compra.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 3/190",
@@ -680,10 +674,10 @@
    "erradas": {
     "B": "1/10 sai de dar a fração de peças defeituosas no lote: 2/20 = 1/10. Isso não é a chance de levar as duas.",
     "C": "3/20 sai de calcular a chance de uma peça específica entrar no trio: 3 vagas em 20. Para as duas, falta multiplicar por 2/19.",
-    "D": "2/170 não confere: as chances aqui têm a forma k/1140, e 1140 · 2/170 ≈ 13,4 não é número inteiro de trios.",
-    "E": "1/90 não confere: daria 1140/90 ≈ 12,7 trios favoráveis, que não é inteiro; os favoráveis são 18."
+    "D": "2/170 não confere. O engano que chega perto é esquecer as 3 posições da peça boa: 2/20 × 1/19 = 1/190. Teste: 1140 × 2/170 ≈ 13,4 não é número inteiro de trios; os favoráveis são 18.",
+    "E": "1/90 não confere. O engano que chega perto é esquecer as 3 posições da peça boa: 2/20 × 1/19 = 1/190. Teste: 1140/90 ≈ 12,7 trios favoráveis, que não é inteiro; são 18."
    },
-   "armadilha": "Achar que a chance é 2/20 por haver 2 defeituosas em 20: a pergunta exige as DUAS no mesmo trio.",
+   "armadilha": "Achar que a chance é 2/20 = 1/10, a alternativa B, por haver 2 defeituosas em 20: a pergunta exige as DUAS no mesmo trio.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de um trio sorteado de 20 camisetas conter as 2 defeituosas.",
@@ -699,11 +693,11 @@
   ],
   "quadro": [
    {
-    "linha": "C(20, 3) = 6840/6 = 1140",
+    "linha": "C(20, 3) = (20 × 19 × 18)/(3 × 2 × 1) = 6840/6 = 1140",
     "nota": "todos os trios"
    },
    {
-    "linha": "C(2, 2) · C(18, 1) = 18",
+    "linha": "C(2, 2) × C(18, 1) = 1 × 18 = 18",
     "nota": "trios com as duas defeituosas"
    },
    {
@@ -721,7 +715,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pec75a529": {
   "n": "2",

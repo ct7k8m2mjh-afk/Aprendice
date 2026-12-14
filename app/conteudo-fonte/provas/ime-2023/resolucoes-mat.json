@@ -955,26 +955,26 @@
    "passos": [
     {
      "faz": "Conte os quadriláteros possíveis",
-     "conta": "4 vértices entre 2n → C(2n, 4)",
-     "porque": "Escolher 4 vértices ao acaso é escolher um grupo sem ordem; cada grupo forma um único quadrilátero convexo.",
+     "conta": "C(2n, 4)",
+     "porque": "C(2n, 4) é o número de grupos de 4 vértices escolhidos entre os 2n, sem ordem. Os vértices de um polígono regular ficam todos num mesmo círculo, então cada grupo de 4 forma um único quadrilátero.",
      "tipo": "calcular"
     },
     {
      "faz": "Reconheça o retângulo pelas diagonais",
-     "conta": "retângulo inscrito ⇔ as 2 diagonais são diâmetros",
-     "porque": "Num retângulo as diagonais são iguais e se cortam ao meio; inscrito, esse ponto é o centro, então cada diagonal é um diâmetro. Dois diâmetros quaisquer também formam um retângulo.",
+     "conta": "retângulo: as 2 diagonais são diâmetros",
+     "porque": "Diâmetro é a corda que passa pelo centro do círculo. Num retângulo as diagonais são iguais e se cortam ao meio; com os vértices no círculo, esse ponto é o centro, então cada diagonal é um diâmetro. E dois diâmetros quaisquer também formam um retângulo.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os diâmetros e escolha 2",
-     "conta": "2n vértices → n pares opostos → C(n, 2) retângulos",
-     "porque": "Como 2n é par, cada vértice tem um oposto; são n diâmetros, e cada par deles dá um retângulo diferente.",
+     "conta": "2n/2 = n diâmetros | C(n, 2) retângulos",
+     "porque": "Com 2n vértices (número par), cada vértice tem um oposto, do outro lado do centro; ligar os opostos dá n diâmetros. Cada par desses diâmetros, sem ordem, dá um retângulo diferente.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a probabilidade",
-     "conta": "P = C(n, 2)/C(2n, 4) → alternativa A",
-     "porque": "Favoráveis sobre possíveis, exatamente como aparece na alternativa A.",
+     "conta": "P = C(n, 2)/C(2n, 4)",
+     "porque": "Favoráveis sobre possíveis, exatamente como na alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -982,11 +982,11 @@
    "checagem": "Teste no hexágono (n = 3): os retângulos são 3 (pares de diâmetros entre 3), e os quadriláteros são C(6, 4) = 15, P = 3/15 = 1/5. A fórmula dá C(3, 2)/C(6, 4) = 3/15 = 1/5. Fecha.",
    "erradas": {
     "B": "(n − 1)/C(2n, 4) sai de fixar um diâmetro e contar só as n − 1 escolhas do segundo; no hexágono daria 2/15, mas são 3 retângulos.",
-    "C": "C(n + 2, 4)/C(2n, 4) não confere: no hexágono daria C(5, 4)/15 = 5/15, e o hexágono tem só 3 retângulos.",
-    "D": "C(2n, 2)/(6 · C(2n, 4)) não confere: no hexágono o numerador C(6, 2)/6 = 15/6 = 2,5 não é número inteiro de retângulos.",
-    "E": "(n² + 2n + 4)/(12 · C(2n, 4)) não confere: no hexágono o numerador (9 + 6 + 4)/12 = 19/12 não é número inteiro de retângulos."
+    "C": "C(n + 2, 4)/C(2n, 4) não confere. O engano que chega perto é fixar um diâmetro (alternativa B). Teste no hexágono (n = 3): daria C(5, 4) = 5 retângulos, e são só C(3, 2) = 3.",
+    "D": "C(2n, 2)/(6 × C(2n, 4)) não confere. O engano que chega perto é escolher 2 vértices quaisquer em vez de 2 diâmetros. Teste no hexágono: C(6, 2)/6 = 15/6 = 2,5, que não é número inteiro de retângulos.",
+    "E": "(n² + 2n + 4)/(12 × C(2n, 4)) não confere. O engano que chega perto é fixar um diâmetro (alternativa B). Teste no hexágono: (9 + 6 + 4)/12 = 19/12, que não é número inteiro de retângulos."
    },
-   "armadilha": "Com n = 2 (quadrado) todas as alternativas dão 1; só um caso maior, como o hexágono, separa a fórmula certa.",
+   "armadilha": "Contar os retângulos fixando um diâmetro e escolhendo só o segundo dá n − 1 retângulos, a alternativa B. Cada par de diâmetros tem de ser contado uma vez só: C(n, 2).",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de 4 vértices sorteados de um 2n-ágono regular formarem um retângulo.",
@@ -1002,16 +1002,8 @@
   ],
   "quadro": [
    {
-    "linha": "possíveis: C(2n, 4)",
-    "nota": "4 vértices quaisquer"
-   },
-   {
-    "linha": "diâmetros: 2n/2 = n",
+    "linha": "2n/2 = n diâmetros",
     "nota": "pares de vértices opostos"
-   },
-   {
-    "linha": "favoráveis: C(n, 2)",
-    "nota": "2 diâmetros formam 1 retângulo"
    },
    {
     "linha": "P = C(n, 2)/C(2n, 4)",
@@ -1028,7 +1020,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa1a1b644": {
   "n": "1",

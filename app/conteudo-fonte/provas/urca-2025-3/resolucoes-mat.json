@@ -1035,8 +1035,8 @@
    "passos": [
     {
      "faz": "Ache a chance de soma 5 num turno",
-     "conta": "(1, 4), (2, 3), (3, 2), (4, 1) → 4/16 → 1/4",
-     "porque": "Cada dado tem 4 faces, então há 4 × 4 = 16 pares igualmente prováveis; 4 deles somam 5. A chance de não sair 5 é 1 − 1/4 = 3/4.",
+     "conta": "4/16 → 1/4",
+     "porque": "Cada dado tem 4 faces: 4 × 4 = 16 pares igualmente prováveis, e 4 somam 5: (1, 4), (2, 3), (3, 2), (4, 1). A chance de não sair 5 é 1 − 1/4 = 3/4.",
      "tipo": "calcular"
     },
     {
@@ -1048,25 +1048,25 @@
     {
      "faz": "Some a PG infinita",
      "conta": "S = (1/4)/(1 − 9/16) → (1/4)/(7/16) → 1/4 × 16/7 → 4/7",
-     "porque": "O primeiro termo é 1/4 e a razão é (3/4)² = 9/16, menor que 1, então a soma infinita é a₁ ÷ (1 − q); dividir por 7/16 é multiplicar por 16/7.",
+     "porque": "É uma PG (progressão geométrica: cada termo é o anterior vezes a mesma razão). O primeiro termo é a₁ = 1/4 e a razão é q = (3/4)² = 9/16, menor que 1, então a soma infinita é a₁/(1 − q); dividir por 7/16 é multiplicar por 16/7.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "P(X vence) = 4/7 → alternativa A",
-     "porque": "A soma de todas as chances de X é 4/7, a fração da alternativa A.",
+     "conta": "P(X vence) = 4/7",
+     "porque": "A soma de todas as chances de X é 4/7: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 4/7",
    "checagem": "Por equação, sem a série: seja P a chance de quem joga primeiro vencer. Ou X vence no 1.º turno (1/4), ou falha (3/4) e Y passa a ser o primeiro, ficando X com 1 − P. Então P = 1/4 + 3/4 × (1 − P), donde 7P/4 = 1 e P = 4/7. A chance de Y fica 3/7, e 4/7 + 3/7 = 1.",
    "erradas": {
-    "B": "3/7 sai de calcular a chance de Y vencer: (3/4 × 1/4) ÷ (1 − 9/16) = (3/16)/(7/16) = 3/7; Y só joga depois de X falhar.",
-    "C": "2/7 não confere: X joga primeiro, então tem vantagem e a chance dele passa de 1/2; 2/7 deixaria Y com 5/7, mais do que X.",
-    "D": "1/7 não confere: só a primeira jogada já dá a X a chance de 1/4, que é maior que 1/7.",
-    "E": "Nenhuma das anteriores não confere: a soma da PG dá 4/7, que é exatamente a alternativa A."
+    "B": "3/7 sai de calcular a chance de Y vencer: (3/4 × 1/4)/(1 − 9/16) = (3/16)/(7/16) = 3/7. Y só joga depois de X falhar.",
+    "C": "2/7 não confere. O engano que chega perto é trocar X por Y (3/7, alternativa B). Teste: X joga primeiro, então a chance dele passa de 1/2; 2/7 deixaria Y com 5/7.",
+    "D": "1/7 não confere. O engano que chega perto é trocar X por Y (3/7, alternativa B). Teste: só a primeira jogada já dá a X a chance de 1/4, maior que 1/7.",
+    "E": "Nenhuma das anteriores sai de usar a razão 3/4 (a falha de um jogador só): (1/4)/(1 − 3/4) = 1, que não está nas alternativas. A razão é a rodada inteira sem vencedor, (3/4)², e a soma dá 4/7."
    },
-   "armadilha": "X não vence só na primeira jogada: as chances de todas as jogadas dele, depois de rodadas sem vencedor, se somam numa PG infinita.",
+   "armadilha": "A razão da PG é uma rodada inteira sem vencedor, (3/4)² = 9/16. Quem usa só 3/4 chega a (1/4)/(1 − 3/4) = 1, que não é nenhuma fração das alternativas, e marca a alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de X, que começa, ser o primeiro a tirar soma 5 com dois dados de 4 faces.",
@@ -1082,19 +1082,11 @@
   ],
   "quadro": [
    {
-    "linha": "p = 4/16 = 1/4",
+    "linha": "4/16 → 1/4",
     "nota": "soma 5 em um turno"
    },
    {
-    "linha": "1 − 1/4 = 3/4",
-    "nota": "turno sem vencedor"
-   },
-   {
-    "linha": "q = (3/4)² = 9/16",
-    "nota": "rodada X e Y sem vencedor"
-   },
-   {
-    "linha": "S = (1/4)/(7/16) = 4/7",
+    "linha": "S = (1/4)/(1 − 9/16) → (1/4)/(7/16) → 1/4 × 16/7 → 4/7",
     "nota": "soma da PG infinita"
    }
   ],
@@ -1108,7 +1100,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P67fa8c4b": {
   "n": "19",
