@@ -868,8 +868,8 @@
    "passos": [
     {
      "faz": "Ache quem atuou nos três setores",
-     "conta": "28 − 21 − 13 + t = 4 → 28 − 34 + t = 4 → t = 10",
-     "porque": "Tirando de i as duas interseções, o centro sai duas vezes; somando t de volta, sobra só quem fez apenas i, que são 4.",
+     "conta": "28 − 21 − 13 + t = 4 → −6 + t = 4 → t = 4 + 6 → t = 10",
+     "porque": "i, ii e iii são os três setores. Chame de t quem atuou nos três (o centro do diagrama de três círculos). Os 21 de i e ii e os 13 de i e iii estão dentro dos 28 de i, e os dois grupos contêm o t; tirar os dois de 28 tira o t duas vezes, então soma-se t uma vez. O que sobra é quem atuou apenas em i: 4.",
      "tipo": "calcular"
     },
     {
@@ -881,19 +881,13 @@
     {
      "faz": "Use o total para achar só ii",
      "conta": "44 − (4 + 1 + 11 + 3 + 1 + 10) = 44 − 30 = 14",
-     "porque": "Todos os 44 estão em pelo menos um setor, então só ii é o que falta para fechar o total.",
+     "porque": "Todos os 44 estão em pelo menos um setor: só i (4), só iii (1), as três faixas de dois setores (11, 3 e 1) e o centro (10). O que falta para 44 é quem atuou só em ii.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as regiões de ii",
      "conta": "14 + 11 + 1 + 10 = 36",
-     "porque": "Urgência e emergência conta só ii, as duas faixas com ii e o centro.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "n(ii) = 36 → alternativa D",
-     "porque": "O número de candidatos com experiência em urgência e emergência é 36.",
+     "porque": "Urgência e emergência (ii) junta só ii, as duas faixas com ii (11 e 1) e o centro. São 36 candidatos: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -905,7 +899,7 @@
     "C": "28 é o total da alternativa i (cirurgia geral), dado no enunciado; a pergunta é sobre ii.",
     "E": "38 sai de tomar os 44 − 28 = 16 que não fizeram i como \"só ii\": 16 + 21 + 11 − 10 = 38. Desses 16, 1 fez só iii e 1 fez ii e iii."
    },
-   "armadilha": "\"21 pessoas às alternativas i e ii\" inclui quem fez os três setores; sem achar o centro (10) antes, todas as regiões saem erradas.",
+   "armadilha": "'21 pessoas às alternativas i e ii' inclui os 10 que fizeram os três. Quem toma os 44 − 28 = 16 sem cirurgia como 'só ii' chega a 16 + 21 + 11 − 10 = 38 (alternativa E); desses 16, 1 fez só iii e 1 fez ii e iii.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos dos 44 candidatos atuaram em urgência e emergência.",
@@ -929,15 +923,11 @@
     "nota": "centro do diagrama"
    },
    {
-    "linha": "11 | 3 | 1",
-    "nota": "interseções menos o centro"
+    "linha": "44 − 30 = 14",
+    "nota": "só ii"
    },
    {
-    "linha": "só ii = 44 − 30 = 14",
-    "nota": "fechar o total"
-   },
-   {
-    "linha": "n(ii) = 14 + 11 + 1 + 10 = 36",
+    "linha": "14 + 11 + 1 + 10 = 36",
     "nota": "somar as regiões de ii"
    }
   ],
@@ -951,7 +941,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe77091fe": {
   "n": "4",
@@ -966,7 +959,7 @@
    "antes": {
     "texto": "As duas porcentagens falam do mesmo grupo, os que dominam as duas habilidades, mas cada uma é tomada de um conjunto diferente. Chame esse grupo de b: ele é 20% dos de imagem e 80% dos de procedimentos. Daí cada conjunto sai em função de b, e a união, que é o total de 105 (todos dominam ao menos uma), dá a equação.",
     "formulas": [
-     "n(I ∪ C) = n(I) + n(C) − n(I ∩ C)",
+     "n(I ∪ P) = n(I) + n(P) − n(I ∩ P)",
      "20% de n(I) = b → n(I) = b/0,2 = 5b"
     ],
     "simbolos": [
@@ -975,7 +968,7 @@
       "médicos que interpretam exames de imagem"
      ],
      [
-      "C",
+      "P",
       "médicos que realizam procedimentos cirúrgicos minimamente invasivos"
      ],
      [
@@ -992,32 +985,26 @@
    "passos": [
     {
      "faz": "Escreva I em função de b",
-     "conta": "0,2 · n(I) = b → n(I) = b/0,2 = 5b",
-     "porque": "Os que dominam as duas são 20% dos de imagem, então os de imagem são 5 vezes esse grupo.",
+     "conta": "0,2 × n(I) = b → n(I) = b/0,2 = 5b",
+     "porque": "Chame de b quem domina as duas habilidades, de I o grupo de imagem e de P o de procedimentos; n(I) é quantos médicos há em I. Os b são 20% = 0,2 dos de imagem; o 0,2 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva C em função de b",
-     "conta": "0,8 · n(C) = b → n(C) = b/0,8 = 5b/4",
-     "porque": "Os mesmos b são 80% dos que fazem procedimentos.",
+     "faz": "Escreva P em função de b",
+     "conta": "0,8 × n(P) = b → n(P) = b/0,8 = 5b/4",
+     "porque": "Os mesmos b são 80% = 0,8 dos que fazem procedimentos.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a união igual a 105",
-     "conta": "5b + 5b/4 − b = 105 → 21b/4 = 105",
-     "porque": "Todo médico domina ao menos uma habilidade, então a união é o grupo inteiro; tira-se b uma vez porque foi contado nos dois conjuntos.",
+     "conta": "5b + 5b/4 − b = 105 → 4b + 5b/4 = 105 → 16b/4 + 5b/4 = 105 → 21b/4 = 105",
+     "porque": "Todo médico domina ao menos uma habilidade, então a união é o grupo inteiro; tira-se b uma vez porque foi contado nos dois grupos. 5b − b = 4b, e 4b = 16b/4 para somar frações de mesmo denominador.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva a equação",
-     "conta": "21b/4 = 105 → b = (105 · 4)/21 → b = 20",
-     "porque": "O 4 que divide passa multiplicando e o 21 passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "b = 20 → alternativa C",
-     "porque": "São 20 médicos com as duas habilidades.",
+     "conta": "21b/4 = 105 → b = (105 × 4)/21 → b = 20",
+     "porque": "O 4 que divide passa multiplicando e o 21 passa dividindo. São 20 médicos com as duas habilidades: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1026,14 +1013,14 @@
    "erradas": {
     "A": "5 sai de calcular quem faz só procedimentos: 25 − 20 = 5. A pergunta é quem domina as duas habilidades.",
     "B": "12 não confere: com b = 12, imagem = 60 e procedimentos = 15, e a união seria 60 + 15 − 12 = 63, não 105.",
-    "D": "28 não confere: com b = 28, os de imagem seriam 5 · 28 = 140, mais que os 105 médicos.",
-    "E": "35 não confere: com b = 35, os de imagem seriam 5 · 35 = 175, mais que os 105 médicos."
+    "D": "28 não confere: com b = 28, os de imagem seriam 5 × 28 = 140, mais que os 105 médicos.",
+    "E": "35 não confere: com b = 35, os de imagem seriam 5 × 35 = 175, mais que os 105 médicos."
    },
-   "armadilha": "As porcentagens são de conjuntos diferentes (20% dos de imagem, 80% dos de procedimentos), não de 105; tomar 20% de 105 não leva a lugar nenhum.",
+   "armadilha": "Achar os grupos e responder outra região: n(P) = 25, e 25 − 20 = 5 é quem só faz procedimentos (alternativa A); a pergunta é quem domina as duas.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos dos 105 médicos dominam as duas habilidades.",
-    "chave": "n(I) = 5b, n(C) = 5b/4 e 5b + 5b/4 − b = 105 dão b = 20.",
+    "chave": "n(I) = 5b, n(P) = 5b/4 e 5b + 5b/4 − b = 105 dão b = 20.",
     "cuidado": "Cada porcentagem é de um conjunto, não do total; e a interseção sai da união uma vez."
    }
   },
@@ -1049,7 +1036,7 @@
     "nota": "20% dos de imagem"
    },
    {
-    "linha": "n(C) = b/0,8 = 5b/4",
+    "linha": "n(P) = b/0,8 = 5b/4",
     "nota": "80% dos de procedimentos"
    },
    {
@@ -1061,8 +1048,12 @@
     "nota": "juntar os termos em b"
    },
    {
-    "linha": "b = (105 · 4)/21 = 20",
+    "linha": "b = (105 × 4)/21",
     "nota": "isolar b"
+   },
+   {
+    "linha": "b = 20",
+    "nota": "as duas habilidades"
    }
   ],
   "visual": null,
@@ -1075,7 +1066,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbf0d48cb": {
   "n": "6",

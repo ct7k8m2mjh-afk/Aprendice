@@ -35507,5 +35507,141 @@
    "chave": "Pior caso: esvaziar os números de 1 a 9 (45) e tirar 9 de cada um dos outros 91 (819): 864 + 1.",
    "cuidado": "Os números de 1 a 9 têm menos de 10 cartões e entram inteiros no pior caso."
   }
+ },
+ "5d886d41": {
+  "antes": {
+   "texto": "Quando duas listas de pessoas se misturam, somar os dois tamanhos conta duas vezes quem está nas duas listas. Para corrigir isso existe uma regra simples: some os dois grupos e desconte uma vez o pedaço repetido. O resultado dessa soma corrigida é o número de pessoas que estão em pelo menos uma das listas. Cuidado com um terceiro grupo que quase sempre aparece: quem não está em nenhuma das duas. Essas pessoas contam no total geral, mas ficam fora dessa soma.",
+   "formulas": [
+    "pessoas em pelo menos um dos grupos = total − quem não está em nenhum",
+    "tamanho do grupo A + tamanho do grupo B − quem está nos dois = pessoas em pelo menos um"
+   ],
+   "simbolos": [
+    [
+     "n(A)",
+     "quantidade de pessoas no grupo A"
+    ],
+    [
+     "x",
+     "o nome que damos ao número desconhecido; aqui, quantos participaram das duas atividades"
+    ],
+    [
+     "PIC e SBPC",
+     "as duas atividades: Projeto de Iniciação Científica e reunião da Sociedade Brasileira para o Progresso da Ciência"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Separe quem participou de pelo menos uma atividade",
+    "conta": "75 − 17 = 58",
+    "porque": "Dos 75 entrevistados, 17 não participaram de nenhuma das duas atividades. Os outros 58 participaram do PIC, da SBPC ou das duas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Veja a contagem dupla",
+    "conta": "42 + 36 = 78",
+    "porque": "Somar as duas listas dá 78, mais que os 58 alunos que participaram de alguma: quem participou das duas está nas duas listas e foi contado duas vezes.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Escreva e resolva a equação",
+    "conta": "42 + 36 − x = 58 → 78 − x = 58 → x = 78 − 58 → x = 20",
+    "porque": "x é quem participou das duas. Descontando x uma vez, cada aluno conta uma vez e a soma dá os 58 reais. Para isolar x, o 58 e o x trocam de lado, trocando de sinal.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confira",
+    "conta": "só PIC: 42 − 20 = 22 | só SBPC: 36 − 20 = 16 | 22 + 16 + 20 + 17 = 75",
+    "porque": "Separando quem fez só o PIC, só a SBPC, as duas e nenhuma, cada aluno aparece uma vez e a soma dá os 75 entrevistados. São 20 nas duas atividades: alternativa D.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — 20 alunos participaram do PIC e da reunião da SBPC",
+  "checagem": "Some as quatro fatias que não se misturam: 22 só no PIC, 16 só na SBPC, 20 nas duas e 17 em nenhuma. 22 + 16 + 20 + 17 = 75, o total de entrevistados. Com qualquer outro valor de x essa soma não fecharia em 75.",
+  "erradas": {
+   "A": "10 não confere: com 10 nas duas atividades, quem fez alguma seria 42 + 36 − 10 = 68 e sobrariam 75 − 68 = 7 sem nenhuma; o enunciado diz 17. Chega perto quem acha os 20 e divide por 2, achando que ainda estão contados em dobro.",
+   "B": "Com x = 12, quem fez alguma atividade seria 42 + 36 − 12 = 66, e sobrariam 75 − 66 = 9 sem nenhuma. O enunciado diz 17.",
+   "C": "É quem participou só da reunião da SBPC: 36 − 20 = 16. É uma fatia verdadeira do diagrama, mas a pergunta é pelo miolo, onde as duas listas se cruzam.",
+   "E": "É quem participou só do PIC: 42 − 20 = 22. Sai também da conta 75 − 36 − 17 = 22, que parece direta mas responde outra coisa: ela tira do total os 36 da SBPC e os 17 de nenhuma, deixando justamente os exclusivos do PIC."
+  },
+  "armadilha": "A conta 75 − 36 − 17 = 22 parece direta, mas dá só quem fez o PIC sem a SBPC (alternativa E). A pergunta é quem fez as duas: 42 + 36 − 58 = 20.",
+  "essencial": {
+   "pede": "Número de alunos que participaram do PIC e da reunião da SBPC.",
+   "chave": "Tirar os 17 de fora: 42 + 36 − x = 58, logo x = 20.",
+   "cuidado": "Os 17 que não fizeram nada saem do total antes da soma: compare 78 com 58, não com 75."
+  }
+ },
+ "2342cfb9": {
+  "antes": {
+   "texto": "A palavra 'ou' em probabilidade quer dizer 'um, o outro, ou os dois'. Por isso, ao somar as duas probabilidades, quem está nos dois casos ao mesmo tempo acaba contado duas vezes, e precisa ser descontado uma vez. Esse pedaço repetido é a intersecção: os dois acontecendo juntos. Quando os eventos são independentes — um não muda a chance do outro — a intersecção sai de uma multiplicação. E porcentagem multiplicada por porcentagem encolhe muito: 3 % de 1 % não é 3 %, é 0,03 %.",
+   "formulas": [
+    "p(A ou B) = p(A) + p(B) − p(A e B)",
+    "eventos independentes: p(A e B) = p(A) × p(B)",
+    "para multiplicar, escreva em decimal: 3 % = 0,03 e 1 % = 0,01"
+   ],
+   "simbolos": [
+    [
+     "p(A)",
+     "probabilidade do evento A, escrita como decimal entre 0 e 1 ou como porcentagem"
+    ],
+    [
+     "∪",
+     "sinal de união; p(A ∪ B) se lê 'probabilidade de A ou B': acontece A, acontece B, ou acontecem os dois"
+    ],
+    [
+     "∩",
+     "sinal de intersecção; p(A ∩ B) se lê 'probabilidade de A e B': os dois acontecem ao mesmo tempo, na mesma pessoa"
+    ],
+    [
+     "frequência relativa",
+     "a fatia do grupo em porcentagem; ela já serve como probabilidade de sortear alguém daquele grupo"
+    ],
+    [
+     "independentes",
+     "um evento não altera a chance do outro, então a chance dos dois juntos é o produto das duas"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Nomeie os dois eventos e pegue cada probabilidade na sua tabela",
+    "conta": "p(A) = 3% = 0,03 | p(B) = 1% = 0,01",
+    "porque": "A é 'viajou por outros motivos', que está na primeira tabela. B é 'não atendeu as expectativas', que está na segunda. A frequência relativa de cada linha já é a probabilidade procurada.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Calcule a parte que seria contada duas vezes",
+    "conta": "0,03 × 0,01 = 0,0003 = 0,03 %",
+    "porque": "Existem turistas que viajaram por outros motivos E avaliaram como 'não atendeu'. Como o enunciado diz que os eventos são independentes, a chance dos dois juntos é o produto das duas probabilidades.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva a união e desconte",
+    "conta": "0,03 + 0,01 − 0,0003 = 0,0397",
+    "porque": "Ao somar 0,03 com 0,01, quem está nos dois grupos entrou nas duas parcelas. Tirar 0,0003 uma vez deixa cada turista contado exatamente uma vez.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Volte para porcentagem",
+    "conta": "0,0397 × 100 = 3,97%",
+    "porque": "As alternativas estão em porcentagem. Multiplicar o decimal por 100 é o caminho de volta: 3,97%, alternativa D.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — 3,97 %",
+  "checagem": "Refaça por um caminho totalmente diferente: a chance de NÃO cair em nenhum dos dois é 0,97 × 0,99 = 0,9603. Então a chance de cair em pelo menos um é 1 − 0,9603 = 0,0397, ou seja, 3,97 %. Dois caminhos independentes, o mesmo número.",
+  "erradas": {
+   "A": "1% é só a chance de 'não atendeu as expectativas'; faltou somar os 3% de 'outros motivos' e descontar a interseção: 0,03 + 0,01 − 0,0003 = 3,97%.",
+   "B": "2,56% não confere: a chance de A ou B nunca é menor que a maior das duas, 3%, nem maior que a soma, 4%. Chega perto quem desconta um valor grande demais da soma; a interseção é só 0,0003: 0,03 + 0,01 − 0,0003 = 3,97%.",
+   "C": "3,45 % não confere: a interseção é 0,03 × 0,01 = 0,0003, e p = 0,03 + 0,01 − 0,0003 = 3,97 %.",
+   "E": "4,00 % sai de somar 3 % + 1 % sem descontar a interseção. Ela vale 0,03 × 0,01 = 0,03 %, e o resultado é 3,97 %."
+  },
+  "armadilha": "O desconto da intersecção vale 0,03 % e não 3 %: três por cento de um por cento é três décimos de milésimo, e é essa vírgula que decide entre a D e a E.",
+  "alerta": "No caderno original, o quadro 'Lembre-se de que' traz a segunda regra escrita com o sinal de união no lugar do sinal de intersecção, como se p(A ou B) fosse p(A) × p(B) quando os eventos são independentes. É erro de digitação da prova: o produto vale para a intersecção, os dois juntos. Seguir o quadro ao pé da letra daria 0,03 %, que nem aparece entre as alternativas. O caminho do gabarito D é somar as duas e descontar o produto.",
+  "essencial": {
+   "pede": "Probabilidade de A ou B, com A = outros motivos e B = não atendeu, eventos independentes.",
+   "chave": "Usar p(A) + p(B) − p(A) × p(B) = 0,03 + 0,01 − 0,0003.",
+   "cuidado": "O quadro da prova tem erro de digitação: p(A) × p(B) é a intersecção, não a união; e ela vale 0,03 %, não 3 %."
+  }
  }
 }
