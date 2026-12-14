@@ -466,42 +466,36 @@
     {
      "faz": "Separe os dados",
      "conta": "n: 5 membros | k: 3 contaminados | p: 1/3 | 1 − p: 2/3",
-     "porque": "Exatamente três significa que os outros dois não podem ser contaminados, e cada um deles entra com 2/3.",
+     "porque": "Exatamente três significa que os outros dois não podem ser contaminados, e cada um deles entra com 1 − 1/3 = 2/3.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule uma escolha específica",
-     "conta": "(1/3)³ · (2/3)² → (1/27) · (4/9) → 4/243",
-     "porque": "Para três pessoas determinadas pegarem o vírus e as outras duas não, multiplicam-se as cinco chances, porque os casos são independentes.",
+     "conta": "(1/3)³ × (2/3)² → (1/27) × (4/9) → 4/243",
+     "porque": "Para três pessoas determinadas pegarem o vírus e as outras duas não, multiplicam-se as cinco chances, porque os casos são independentes (um não muda a chance do outro).",
      "tipo": "calcular"
     },
     {
      "faz": "Conte quem pode ser contaminado",
-     "conta": "C(5, 3) = (5 · 4 · 3)/(3 · 2 · 1) → 10",
-     "porque": "Qualquer trio da família serve, e cada trio tem a mesma chance 4/243.",
+     "conta": "C(5, 3) = (5 × 4 × 3)/(3 × 2 × 1) = 10",
+     "porque": "C(5, 3) é a combinação: quantos trios se formam com 5 pessoas, sem ordem. 5 × 4 × 3 conta cada trio em 3 × 2 × 1 = 6 ordens, por isso divide. Cada trio tem a mesma chance 4/243.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique e passe para porcentagem",
-     "conta": "10 · 4/243 → 40/243 ≈ 0,1646 ≈ 16,46%",
-     "porque": "São 10 casos que não se sobrepõem, cada um com 4/243; somar dez vezes é multiplicar por 10.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "40/243 ≈ 16,46% → alternativa B",
-     "porque": "40/243 ≈ 16,46%; a alternativa mais próxima é 16,4% (B)",
+     "conta": "10 × 4/243 → 40/243 ≈ 0,1646 ≈ 16,46%",
+     "porque": "São 10 casos que não se sobrepõem, cada um com 4/243; somar dez vezes é multiplicar por 10. O valor mais próximo entre as opções é 16,4%: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — aproximadamente 16,4%",
    "checagem": "Some a distribuição inteira: com 0, 1, 2, 3, 4 e 5 contaminados, as chances são 32, 80, 80, 40, 10 e 1 sobre 243, e 32 + 80 + 80 + 40 + 10 + 1 = 243. O 40 do caso de três contaminados se encaixa e o total fecha em 1.",
    "erradas": {
-    "A": "12,5% não confere: toda chance aqui é um inteiro sobre 243, e 12,5% de 243 dá 30,4. O valor certo é 40/243 ≈ 16,46%.",
+    "A": "12,5% chega perto de quem arredonda 1/3 para 0,3 e 2/3 para 0,7: 10 × 0,3³ × 0,7² ≈ 13,2%. Com as frações exatas, 10 × 4/243 = 40/243 ≈ 16,46%.",
     "C": "17,8% não confere: 17,8% de 243 dá 43,3, e nenhum caso com 3 contaminados soma isso; o certo é 40 sobre 243.",
     "D": "18,2% não confere: 18,2% de 243 dá 44,2, acima dos 40/243 que a conta binomial dá para três contaminados."
    },
-   "armadilha": "Exatamente três exige que os outros dois não peguem o vírus: o fator (2/3)² e o C(5, 3) não podem ser esquecidos.",
+   "armadilha": "Arredondar 1/3 para 0,3 e 2/3 para 0,7 dá 10 × 0,3³ × 0,7² ≈ 13,2%, que puxa para a alternativa A (12,5%). Faça com as frações: 40/243 ≈ 16,46%.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de exatamente 3 dos 5 membros pegarem o vírus, cada um com chance 1/3.",
@@ -517,20 +511,16 @@
   ],
   "quadro": [
    {
-    "linha": "P = C(5, 3) · (1/3)³ · (2/3)²",
-    "nota": "binomial com n = 5, k = 3"
+    "linha": "(1/3)³ × (2/3)² → (1/27) × (4/9) → 4/243",
+    "nota": "um trio fixo"
    },
    {
-    "linha": "(1/3)³ · (2/3)² = 4/243",
-    "nota": "uma escolha de trio"
-   },
-   {
-    "linha": "C(5, 3) = 10",
+    "linha": "C(5, 3) = (5 × 4 × 3)/(3 × 2 × 1) = 10",
     "nota": "trios possíveis"
    },
    {
-    "linha": "10 · 4/243 = 40/243 ≈ 0,1646",
-    "nota": "≈ 16,46%: alternativa B"
+    "linha": "10 × 4/243 → 40/243 ≈ 0,1646 ≈ 16,46%",
+    "nota": "alternativa B"
    }
   ],
   "visual": null,
@@ -543,6 +533,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

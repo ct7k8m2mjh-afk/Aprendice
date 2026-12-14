@@ -35434,5 +35434,78 @@
    "chave": "Pagar o mínimo (12) e ver que sobram 11 livros para 6 alunos: alguém fica com 4 ou mais.",
    "cuidado": "Necessariamente exige valer em toda distribuição; uma distribuição válida desmente as outras frases."
   }
+ },
+ "Pc141080": {
+  "antes": {
+   "texto": "Quando a questão diz 'para ter CERTEZA', ela não está falando de sorte: ela pede o número que funciona até no cenário mais azarado possível. O método é sempre o mesmo: calcule o maior número de cartões que dá para tirar AINDA SEM conseguir o que se quer, e some 1. O detalhe decisivo aqui é que a urna não tem 10 cartões de cada número: o número 1 tem um cartão só, o número 2 tem dois, e assim por diante — então os números de 1 a 9 podem ser esvaziados inteiros sem nunca formar um grupo de 10 iguais.",
+   "formulas": [
+    "resposta = (maior quantidade possível sem o que se quer) + 1",
+    "1 + 2 + 3 + … + 9 = ((1 + 9) × 9)/2 = 45",
+    "quantidade de números de 10 a 100 = 100 − 10 + 1 = 91"
+   ],
+   "simbolos": [
+    [
+     "princípio das gavetas (ou casa dos pombos)",
+     "se você distribui objetos em gavetas, em algum momento uma gaveta passa do limite; aqui as gavetas são os números de 1 a 100"
+    ],
+    [
+     "pior caso",
+     "a sequência de retiradas mais azarada possível, a que adia ao máximo o resultado desejado"
+    ],
+    [
+     "PA (progressão aritmética)",
+     "sequência que cresce sempre de 1 em 1 (ou de outro passo fixo); a soma dela é ((primeiro + último) × quantidade)/2"
+    ]
+   ]
+  },
+  "pista": "Não pense na sorte, pense no azar máximo: qual é o maior monte de cartões que você conseguiria tirar SEM nunca juntar 10 de um mesmo número? E repare numa coisa antes de começar: o número 7, por exemplo, só tem 7 cartões na urna — ele nunca vai chegar a 10.",
+  "passos": [
+   {
+    "faz": "Separe os números em dois grupos",
+    "conta": "de 1 a 9: o número k tem k cartões, menos de 10 | de 10 a 100: cada número tem 10 cartões ou mais",
+    "porque": "Para ter certeza, pense no pior azar: tirar o máximo de cartões sem fechar 10 iguais; um cartão a mais garante. Só forma 10 iguais quem tem pelo menos 10 cartões na urna; os números de 1 a 9 nunca conseguem, então entram inteiros no azar.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Esvazie o primeiro grupo no pior caso",
+    "conta": "1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = ((1 + 9) × 9)/2 = 45",
+    "porque": "Dá para tirar TODOS os cartões de 1 a 9 sem ter 10 iguais, porque o maior desses grupos tem 9 cartões. A soma: juntando o primeiro com o último (1 + 9), o segundo com o penúltimo (2 + 8) e assim por diante, cada par dá 10; a lista somada com ela mesma ao contrário dá 9 vezes 10, e a soma é a metade.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Pegue 9 de cada número do segundo grupo",
+    "conta": "91 números × 9 cartões = 819",
+    "porque": "De cada número de 10 a 100 dá para tirar 9 cartões (um a menos que os 10 que fechariam o grupo) sem atingir o objetivo. De 10 até 100 são 100 − 10 + 1 = 91 números.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some o azar máximo",
+    "conta": "45 + 819 = 864",
+    "porque": "Esse é o maior monte possível ainda sem 10 cartões de um mesmo número: nove grupos esgotados e noventa e um grupos parados em 9.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Acrescente um cartão",
+    "conta": "864 + 1 = 865",
+    "porque": "Depois de 864, qualquer cartão seguinte é de algum número de 10 a 100 (os de 1 a 9 acabaram), e todos eles já estão com 9: esse cartão fecha um grupo de 10 iguais. É a alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 865 cartões",
+  "checagem": "Confira que o cenário azarado é possível de verdade: 864 é bem menos que os 5 050 cartões da urna, então dá mesmo para montar essa retirada. Isso prova que 864 não basta — existe um jeito de tirar 864 cartões sem 10 iguais — e, portanto, a resposta é obrigatoriamente maior que 864. Entre as alternativas, só 865 e 1 001 passam de 864, e a questão pede a quantidade MÍNIMA.",
+  "erradas": {
+   "B": "253 não garante. Dá para tirar todos os cartões de 1 a 9 (45) e 9 de cada número de 10 a 100 (819) sem 10 iguais. São 864, e o mínimo é 865.",
+   "C": "Soma 1 + 2 + … + 10 = 55, achando que basta esgotar os números de 1 a 10. Mas esgotar o número 10 já significaria ter 10 cartões iguais, e o pior caso não faz isso: ele para em 9 por número e continua para o 11, o 12 e assim por diante.",
+   "D": "Toma 10 cartões de cada um dos 100 números e soma 1: 10 × 100 + 1 = 1 001. Tirar 1 001 cartões de fato garante o resultado, mas não é o mínimo — e a conta ainda pede 10 cartões de números que nem têm 10 cartões na urna.",
+   "E": "Aplica a casa dos pombos como se houvesse só 10 gavetas: 10 + 1 = 11. Esse raciocínio garante 2 cartões repetidos quando há 10 números diferentes, não 10 cartões de um mesmo número entre 100 números."
+  },
+  "armadilha": "Esquecer que os números de 1 a 9 não têm 10 cartões leva a pedir 10 de cada número: 10 × 100 + 1 = 1 001, a alternativa D. O pior caso esvazia esses nove (45 cartões) e só depois para em 9 por número.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Mínimo de cartões a retirar para ter certeza de 10 iguais.",
+   "chave": "Pior caso: esvaziar os números de 1 a 9 (45) e tirar 9 de cada um dos outros 91 (819): 864 + 1.",
+   "cuidado": "Os números de 1 a 9 têm menos de 10 cartões e entram inteiros no pior caso."
+  }
  }
 }

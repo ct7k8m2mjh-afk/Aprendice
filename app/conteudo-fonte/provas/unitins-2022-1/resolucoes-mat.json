@@ -420,32 +420,32 @@
    "passos": [
     {
      "faz": "Conte os pares com algarismos distintos",
-     "conta": "final 0: 9 × 8 = 72 | final 2, 4, 6 ou 8: 4 × 8 × 8 = 256 → 72 + 256 = 328",
-     "porque": "Com final 0, a centena tem 9 opções (1 a 9) e a dezena 8. Com final 2, 4, 6 ou 8, a centena não pode ser 0 nem o final (8 opções) e a dezena não pode repetir os dois já usados (8 opções).",
+     "conta": "final 0: 9 × 8 = 72 | final 2, 4, 6 ou 8: 4 × 8 × 8 = 256 | 72 + 256 = 328",
+     "porque": "Distintos: nenhum algarismo se repete; par: termina em 0, 2, 4, 6 ou 8. Com final 0, a centena tem 9 opções (1 a 9) e a dezena 8. Com final 2, 4, 6 ou 8 (4 opções), a centena não pode ser 0 nem o final (8 opções) e a dezena não pode repetir os dois já usados (8 opções).",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelos 900 números do intervalo",
-     "conta": "999 − 100 + 1 = 900 → 328/900 = 82/225",
-     "porque": "Dividindo 328 e 900 por 4, sai 82/225: a afirmação I é verdadeira.",
+     "conta": "999 − 100 + 1 = 900 | 328/900 = 82/225",
+     "porque": "De 100 a 999 são 999 − 100 + 1 = 900 números (o 100 também conta). A chance é o número de casos bons dividido pelo total; dividindo 328 e 900 por 4, sai 82/225: I é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Desconte a repetição do A em PALMAS",
      "conta": "6!/2! = 720/2 = 360",
-     "porque": "São 6 letras com o A duas vezes. Os 720 de 6! contam cada anagrama duas vezes (os dois A trocados), então são 360, não 720: II é falsa.",
+     "porque": "Anagrama é cada arrumação das letras da palavra. 6! (fatorial) = 6 × 5 × 4 × 3 × 2 × 1 = 720 conta as ordens de 6 letras diferentes. PALMAS tem o A duas vezes, e trocar os dois A não muda a palavra: cada anagrama foi contado 2 vezes, então são 360, não 720. II é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os grupos de 5 entre 7",
-     "conta": "C(7, 5) = 7!/(5! 2!) = (7 × 6)/2 = 21",
-     "porque": "Num grupo de viajantes a ordem não importa, então é combinação. Saem 21 grupos: III é verdadeira.",
+     "conta": "C(7, 5) = C(7, 2) = (7 × 6)/2 = 21",
+     "porque": "C(7, 5) é a combinação: quantos grupos de 5 se formam com 7 pessoas, sem ordem (num grupo de viajantes a ordem não importa). Escolher os 5 que vão é escolher os 2 que ficam; 7 × 6 conta cada dupla duas vezes, por isso divide por 2. Saem 21 grupos: III é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os julgamentos",
-     "conta": "I V | II F | III V → I e III → alternativa B",
-     "porque": "Só I e III resistem às contas.",
+     "conta": "I V | II F | III V",
+     "porque": "Só I e III resistem às contas: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -453,11 +453,11 @@
    "checagem": "Em I, conte pela centena: centena ímpar (1, 3, 5, 7 ou 9) deixa 5 finais pares e 8 dezenas, 5 × 5 × 8 = 200; centena par não nula (2, 4, 6 ou 8) deixa só 4 finais pares diferentes dela e 8 dezenas, 4 × 4 × 8 = 128. Total 200 + 128 = 328, o mesmo de antes. Em III, conte com ordem e desconte as ordens: 7 × 6 × 5 × 4 × 3 = 2520 filas de 5, e cada grupo aparece em 5! = 120 ordens; 2520/120 = 21.",
    "erradas": {
     "A": "I e II sai de dois erros: tomar 6! = 720 sem descontar o A repetido e tratar III como arranjo, 7 × 6 × 5 × 4 × 3 = 2520, o que contaria cada grupo em todas as ordens.",
-    "C": "Só III sai de errar I contando 5 × 9 × 8 = 360 (centena sempre com 9 opções) → 360/900 = 2/5. Com final 2, 4, 6 ou 8 a centena tem só 8 opções.",
-    "D": "II e III sai de esquecer a repetição do A (6! = 720) e errar I com 5 × 9 × 8 = 360 → 2/5. A contagem certa dá 328/900 = 82/225 e 6!/2! = 360.",
+    "C": "Só III sai de errar I contando 5 × 9 × 8 = 360 pares (centena sempre com 9 opções): 360/900 = 2/5. Com final 2, 4, 6 ou 8 a centena tem só 8 opções.",
+    "D": "II e III sai de esquecer a repetição do A (6! = 720) e errar I com 5 × 9 × 8 = 360, que dá 360/900 = 2/5. A contagem certa dá 328/900 = 82/225 e 6!/2! = 360.",
     "E": "Só I sai de tratar III como arranjo: 7 × 6 × 5 × 4 × 3 = 2520. Os mesmos 5 viajantes em outra ordem formam o mesmo grupo, por isso é C(7, 5) = 21."
    },
-   "armadilha": "PALMAS tem dois A: 6! = 720 conta cada anagrama duas vezes, e o certo é 6!/2! = 360.",
+   "armadilha": "PALMAS tem dois A: quem aceita 6! = 720 julga II verdadeira e cai na alternativa A ou D. Trocar os dois A de lugar não cria palavra nova, então são 6!/2! = 360.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar uma probabilidade com algarismos distintos, o número de anagramas de PALMAS e o número de grupos de 5 entre 7.",
@@ -485,7 +485,7 @@
     "nota": "II falsa: o A se repete"
    },
    {
-    "linha": "C(7, 5) = (7 × 6)/2 = 21",
+    "linha": "C(7, 5) = C(7, 2) = (7 × 6)/2 = 21",
     "nota": "III verdadeira"
    }
   ],
@@ -499,6 +499,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

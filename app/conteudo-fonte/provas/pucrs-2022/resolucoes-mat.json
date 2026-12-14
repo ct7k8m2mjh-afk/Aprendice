@@ -249,26 +249,26 @@
    "passos": [
     {
      "faz": "Escolha o complementar",
-     "conta": "P(X ≤ 2) = 1 − P(3) − P(4)",
-     "porque": "O contrário de 'no máximo duas' é 'três ou quatro'.",
+     "conta": "P(no máximo 2) = 1 − P(3) − P(4)",
+     "porque": "P(k) é a chance de exatamente k das 4 pessoas passarem mal. O contrário (complementar) de 'no máximo duas' é 'três ou quatro', e a chance de um caso mais a do seu contrário dá 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule P(4)",
      "conta": "P(4) = 0,6⁴ = 0,1296 = 81/625",
-     "porque": "Todas as quatro passam mal.",
+     "porque": "60% do enunciado é 0,6 para cada pessoa. As pessoas são independentes (uma não muda a chance da outra), então a chance de as quatro passarem mal é o produto 0,6 × 0,6 × 0,6 × 0,6. Como 0,6 = 3/5, fica 3⁴/5⁴ = 81/625.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule P(3)",
      "conta": "P(3) = 4 × 0,6³ × 0,4 = 4 × 0,216 × 0,4 = 0,3456 = 216/625",
-     "porque": "Há 4 jeitos de escolher quem NÃO passa mal.",
+     "porque": "Quem não passa mal tem chance 1 − 0,6 = 0,4. Essa pessoa pode ser qualquer uma das 4 (4 jeitos), e cada jeito vale 0,6³ × 0,4.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia do total",
      "conta": "1 − 216/625 − 81/625 = (625 − 297)/625 = 328/625",
-     "porque": "A soma de todos os casos é 1 = 625/625.",
+     "porque": "Todos os casos juntos somam 1 = 625/625; tirando três e quatro pessoas, sobra o pedido: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -276,10 +276,10 @@
    "checagem": "Some os três casos direto: P(0) = 16/625, P(1) = 4 × 0,6 × 0,4³ = 96/625 e P(2) = 6 × 0,36 × 0,16 = 216/625; 16 + 96 + 216 = 328. Fecha.",
    "erradas": {
     "A": "312/625 sai de esquecer o caso de nenhuma pessoa: 96 + 216 = 312.",
-    "C": "528/625 não confere com 'no máximo duas': 528 = 96 + 216 + 216 é a soma dos casos de 1, 2 e 3 pessoas, que inclui três e deixa de fora zero.",
+    "C": "528/625 sai de somar os casos de 1, 2 e 3 pessoas: 96 + 216 + 216 = 528. Isso inclui três pessoas, que 'no máximo duas' exclui, e deixa de fora o caso de nenhuma.",
     "D": "544/625 sai de tirar do total só o caso de quatro pessoas: 1 − 81/625 = 544/625, esquecendo de tirar também o de três."
    },
-   "armadilha": "Tirar só P(4) do total, ou esquecer o caso de zero pessoas: 'no máximo duas' inclui 0, 1 e 2.",
+   "armadilha": "Tirar do total só o caso de quatro pessoas (1 − 81/625 = 544/625) leva à alternativa D; esquecer o caso de nenhuma pessoa (96/625 + 216/625 = 312/625) leva à alternativa A. 'No máximo duas' é 0, 1 ou 2 pessoas.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de no máximo 2 das 4 pessoas terem problemas.",
@@ -295,23 +295,19 @@
   ],
   "quadro": [
    {
-    "linha": "P(4) = 0,6⁴ = 81/625",
-    "nota": "todas"
-   },
-   {
-    "linha": "P(3) = 4 × 0,6³ × 0,4 = 216/625",
-    "nota": "três de quatro"
-   },
-   {
-    "linha": "P(X ≤ 2) = 1 − 216/625 − 81/625",
+    "linha": "P(no máximo 2) = 1 − P(3) − P(4)",
     "nota": "complementar"
    },
    {
-    "linha": "P(X ≤ 2) = (625 − 297)/625",
-    "nota": "mesmo denominador"
+    "linha": "P(4) = 0,6⁴ = 0,1296 = 81/625",
+    "nota": "todas"
    },
    {
-    "linha": "P(X ≤ 2) = 328/625",
+    "linha": "P(3) = 4 × 0,6³ × 0,4 = 4 × 0,216 × 0,4 = 0,3456 = 216/625",
+    "nota": "três de quatro"
+   },
+   {
+    "linha": "1 − 216/625 − 81/625 = (625 − 297)/625 = 328/625",
     "nota": "resultado"
    }
   ],
@@ -325,7 +321,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdd1871fa": {
   "n": "17",

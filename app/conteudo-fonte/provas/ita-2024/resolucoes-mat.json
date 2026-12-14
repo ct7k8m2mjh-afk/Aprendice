@@ -1120,37 +1120,37 @@
     {
      "faz": "Forme as casas",
      "conta": "{1, 256} | {2, 128} | {4, 64} | {8, 32} | {16}",
-     "porque": "Os expoentes que somam 8 são 0 e 8, 1 e 7, 2 e 6, 3 e 5. O 16 = 2⁴ só faria 256 com outro 16, e um subconjunto não repete elemento.",
+     "porque": "Todos são potências de 2 (1 = 2⁰, 2 = 2¹, ..., 256 = 2⁸), e multiplicar potências de 2 soma os expoentes: o produto dá 256 = 2⁸ quando os expoentes somam 8 (0 e 8, 1 e 7, 2 e 6, 3 e 5). O 16 = 2⁴ só faria 256 com outro 16, e um subconjunto (parte do conjunto) não repete elemento.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte o maior subconjunto sem par",
-     "conta": "{1, 2, 4, 8, 16} → maior produto 8 · 16 = 128 < 256",
+     "conta": "{1, 2, 4, 8, 16}: maior produto 8 × 16 = 128 < 256",
      "porque": "Um elemento de cada uma das 5 casas não forma par nenhum: com 5 elementos ainda dá para fugir do 256.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique as casas dos pombos",
-     "conta": "5 casas e 6 elementos → 6 − 5 = 1 casa com dois",
-     "porque": "Com 6 elementos, duas escolhas caem na mesma casa. Não pode ser a casa do 16 (ela tem um elemento só), então é um dos pares de produto 256.",
+     "conta": "6 elementos em 5 casas: 6 − 5 = 1 casa com dois",
+     "porque": "Princípio das casas dos pombos: pondo mais objetos do que casas, alguma casa recebe dois. Não pode ser a casa do 16 (ela tem um elemento só), então é um dos pares de produto 256.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua o menor n",
-     "conta": "máximo sem par = 5 → n = 5 + 1 = 6 → alternativa B",
-     "porque": "Com 5 há subconjunto sem par; com 6 o par é obrigatório. O menor n é 6.",
+     "conta": "n = 5 + 1 = 6",
+     "porque": "Com 5 há subconjunto sem par; com 6 o par é obrigatório. O menor n é 6: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — n = 6",
    "checagem": "Teste os vizinhos: com n = 5 o conjunto {16, 32, 64, 128, 256} também escapa (o menor produto é 16 · 32 = 512, acima de 256, e 256 só sai de pares que somam expoente 8). Então 5 não basta; e 6 é o primeiro que força o par.",
    "erradas": {
-    "A": "n = 5 não serve: o subconjunto {1, 2, 4, 8, 16} tem 5 elementos e nenhum par com produto 256 (o maior é 8 · 16 = 128).",
+    "A": "n = 5 não serve: o subconjunto {1, 2, 4, 8, 16} tem 5 elementos e nenhum par com produto 256 (o maior é 8 × 16 = 128).",
     "C": "n = 7 garante o par, mas não é o menor: com 6 elementos o par já é obrigatório.",
     "D": "n = 8 garante o par, mas não é o menor: 6 elementos já obrigam o produto 256.",
-    "E": "n = 9 é o conjunto inteiro, que tem o par 1 · 256; mas a pergunta é o MENOR n, e 6 já basta."
+    "E": "n = 9 é o conjunto inteiro, que tem o par 1 × 256; mas a pergunta é o MENOR n, e 6 já basta."
    },
-   "armadilha": "O 16 não faz par consigo mesmo: são 5 casas, não 4, e por isso o subconjunto sem par chega a 5 elementos.",
+   "armadilha": "Esquecer o 16, que fica sozinho, conta só 4 casas e leva a n = 5, a alternativa A; mas {1, 2, 4, 8, 16} tem 5 elementos e nenhum produto 256.",
    "alerta": "",
    "essencial": {
     "pede": "O menor tamanho de subconjunto de A que obriga a existência de dois elementos com produto 256.",
@@ -1170,11 +1170,11 @@
     "nota": "5 casas: expoentes que somam 8"
    },
    {
-    "linha": "{1, 2, 4, 8, 16}: 8 · 16 = 128 < 256",
+    "linha": "{1, 2, 4, 8, 16}: maior produto 8 × 16 = 128 < 256",
     "nota": "5 elementos sem par"
    },
    {
-    "linha": "6 elementos em 5 casas → 6 − 5 = 1 casa com dois",
+    "linha": "6 elementos em 5 casas: 6 − 5 = 1 casa com dois",
     "nota": "casas dos pombos"
    },
    {
@@ -1192,7 +1192,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pab4dcb68": {
   "n": "42",

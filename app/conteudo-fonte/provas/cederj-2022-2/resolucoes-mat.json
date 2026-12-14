@@ -567,20 +567,20 @@
     },
     {
      "faz": "Calcule uma sequência específica",
-     "conta": "D D B B B B B B B B → (0,3%)² · (99,7%)⁸",
-     "porque": "As placas são independentes, então a probabilidade de uma sequência fixa é o produto: duas vezes 0,3% e oito vezes 99,7%.",
+     "conta": "P(D D B B B B B B B B) = (0,3%)² × (99,7%)⁸",
+     "porque": "D é defeituosa e B é boa. As placas são independentes (o defeito de uma não muda a chance da outra), então a chance de uma ordem fixa é o produto: duas vezes 0,3% e oito vezes 99,7%.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as posições das defeituosas",
-     "conta": "C(10, 2) = (10 · 9)/2 → C(10, 2) = 90/2 = 45",
-     "porque": "Escolher quais 2 placas são defeituosas não depende da ordem: trocar as duas entre si dá o mesmo grupo, por isso divide-se por 2.",
+     "conta": "C(10, 2) = (10 × 9)/2 = 90/2 = 45",
+     "porque": "C(10, 2) é a combinação: quantos grupos de 2 placas se formam com 10, sem ordem. 10 × 9 conta cada dupla duas vezes (trocar as duas dá o mesmo grupo), por isso divide por 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Junte e marque",
-     "conta": "P = 45 · (0,3%)² · (99,7%)⁸ → alternativa B",
-     "porque": "As 45 sequências são resultados diferentes, cada uma com a mesma probabilidade, então somam: 45 vezes o valor de uma.",
+     "faz": "Junte as posições",
+     "conta": "P = 45 × (0,3%)² × (99,7%)⁸",
+     "porque": "As 45 ordens são resultados diferentes, cada uma com a mesma chance, então somam: 45 vezes o valor de uma. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -588,10 +588,10 @@
    "checagem": "Confira o fator 45 contando as posições à mão: se a 1ª defeituosa é a placa 1, a outra pode ser 2, 3, ..., 10 (9 casos); se é a placa 2, sobram 8 casos depois dela; e assim por diante: 9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 45.",
    "erradas": {
     "A": "(0,3%)² (99,7%)⁸ sai de esquecer as posições: é a chance de UMA sequência fixa (por exemplo, as duas primeiras defeituosas); faltou multiplicar por C(10, 2) = 45.",
-    "C": "C não confere: 0,3% vale 0,003, não 0,03; e a placa boa tem 99,7%, não 9,97%. Além disso, o fator 10 conta 1 defeituosa, não 2.",
-    "D": "D usa 90 = 10 · 9, que conta a ordem das duas defeituosas (cada par contado duas vezes), e ainda troca 0,3% por 0,03 e 99,7% por 9,97%."
+    "C": "10 × (0,03)² × (9,97%)⁸ sai de correr a vírgula ao passar de porcentagem (0,3% é 0,003, não 0,03; a boa é 99,7%, não 9,97%) e de usar 10 no lugar de C(10, 2) = 45, que escolhe as 2 defeituosas.",
+    "D": "90 = 10 × 9 conta a ordem das duas defeituosas (cada par contado duas vezes); o certo é dividir por 2: 45. E ainda troca 0,3% por 0,03 e 99,7% por 9,97%."
    },
-   "armadilha": "Calcular só (0,3%)² · (99,7%)⁸ é a chance de uma ordem específica; as duas defeituosas podem estar em 45 posições diferentes.",
+   "armadilha": "Calcular só (0,3%)² × (99,7%)⁸, a chance de uma ordem fixa, leva à alternativa A; as duas defeituosas podem ser quaisquer 2 das 10 placas, C(10, 2) = 45 escolhas.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de exatamente 2 das 10 placas serem defeituosas, com defeito de 0,3% por placa.",
@@ -607,20 +607,20 @@
   ],
   "quadro": [
    {
-    "linha": "defeituosa: 0,3% | boa: 99,7%",
+    "linha": "defeituosa: 0,3% | boa: 100% − 0,3% = 99,7%",
     "nota": "probabilidades de cada placa"
    },
    {
-    "linha": "uma sequência: (0,3%)² · (99,7%)⁸",
+    "linha": "P(D D B B B B B B B B) = (0,3%)² × (99,7%)⁸",
     "nota": "2 defeituosas e 8 boas numa ordem fixa"
    },
    {
-    "linha": "C(10, 2) = (10 · 9)/2 = 45",
+    "linha": "C(10, 2) = (10 × 9)/2 = 90/2 = 45",
     "nota": "quais 2 das 10 são as defeituosas"
    },
    {
-    "linha": "P = 45 · (0,3%)² · (99,7%)⁸",
-    "nota": "45 sequências com a mesma chance"
+    "linha": "P = 45 × (0,3%)² × (99,7%)⁸",
+    "nota": "45 ordens com a mesma chance"
    }
   ],
   "visual": null,
@@ -633,7 +633,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P88ac1a22": {
   "n": "18",

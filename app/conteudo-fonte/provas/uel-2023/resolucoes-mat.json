@@ -851,7 +851,7 @@
     {
      "faz": "Julgue a 1ª afirmativa",
      "conta": "f(a) = f(b) → f(f(a)) = f(f(b)) → a = b | y = f(f(y))",
-     "porque": "Aplicando f aos dois lados, I mostra que f é injetora; e todo y é imagem de f(y), então é sobrejetora. V.",
+     "porque": "Injetora: elementos diferentes têm imagens diferentes; sobrejetora: todo elemento de X é imagem de algum. Se f(a) = f(b), aplicar f dos dois lados e usar I dá a = b: injetora. E todo y é a imagem de f(y), pois f(f(y)) = y: sobrejetora. V.",
      "tipo": "comparar"
     },
     {
@@ -868,8 +868,8 @@
     },
     {
      "faz": "Conte as funções",
-     "conta": "10 elementos: 9 · 7 · 5 · 3 · 1 = 945 | com f(x1) = x2: 7 · 5 · 3 · 1 = 105",
-     "porque": "x1 escolhe o par entre 9; o próximo livre entre 7; e assim por diante. Fixando o par {x1, x2}, sobram 8 elementos. V e V.",
+     "conta": "10 elementos: 9 × 7 × 5 × 3 × 1 = 945 | com f(x1) = x2: 7 × 5 × 3 × 1 = 105",
+     "porque": "Por I e II, se f(a) = b então f(b) = a, com b ≠ a: f troca os elementos aos pares, e escolher f é dividir os 10 em 5 pares. x1 escolhe seu par entre os 9 outros; o primeiro que sobra escolhe entre 7; depois 5, 3 e 1. Com o par {x1, x2} já fixo, sobram 8 elementos: 7 × 5 × 3 × 1. V e V.",
      "tipo": "calcular"
     },
     {
@@ -882,10 +882,10 @@
    "resposta": "Alternativa A — V, F, F, V, V",
    "checagem": "Pela fórmula de pares: 10! ÷ (2⁵ · 5!) = 3 628 800 ÷ (32 · 120) = 945, e 8! ÷ (2⁴ · 4!) = 40 320 ÷ 384 = 105. Batem com a contagem passo a passo.",
    "erradas": {
-    "B": "B erra a 4ª: com f(x1) = x2 fixado, sobram 8 elementos para emparelhar, 7 · 5 · 3 · 1 = 105, então ela é V.",
-    "C": "C erra a 2ª e a 3ª (f(f(x1)) = x2 viola I; f(f(f(x))) = f(x) ≠ x) e também as contagens, que são V.",
-    "D": "D erra a 1ª (f é bijetora, logo V), a 2ª (viola I) e a 5ª (945 está certo).",
-    "E": "E erra a 1ª, a 3ª e a 4ª: f é bijetora, f³(x) = f(x) ≠ x e há 105 funções com f(x1) = x2."
+    "B": "Julgar falsa a 4ª é esquecer que, com o par {x1, x2} já formado, basta emparelhar os 8 que sobram: 7 × 5 × 3 × 1 = 105. Ela é V.",
+    "C": "Achar a 2ª e a 3ª verdadeiras e as contagens falsas: mas f(f(x1)) = x2 ≠ x1 viola I, f(f(f(x))) = f(x) ≠ x, e as contagens 105 e 945 estão certas.",
+    "D": "Achar que f pode não ser injetora e sobrejetora e aceitar f(x1) = x5 com f(x5) = x2: mas f(f(x)) = x faz f desfazer a si mesma, essa escolha viola I, e 945 está certo.",
+    "E": "Achar f(f(f(x))) = x por analogia com f(f(x)) = x: três aplicações dão f(x), que nunca é x. Além disso f é injetora e sobrejetora (1ª V) e há 105 funções com f(x1) = x2 (4ª V)."
    },
    "armadilha": "Achar que f(f(f(x))) = x porque f(f(x)) = x: três aplicações dão f(x), que nunca é x.",
    "alerta": "",
@@ -903,19 +903,15 @@
   ],
   "quadro": [
    {
-    "linha": "f(f(f(x))) = f(x) → f(x) ≠ x",
-    "nota": "f(f(x)) vira x: 3ª afirmativa é F"
+    "linha": "f(f(f(x))) = f(x) ≠ x",
+    "nota": "3ª afirmativa é F"
    },
    {
-    "linha": "10 elementos → 9 · 7 · 5 · 3 · 1",
-    "nota": "x1 escolhe o par, depois o próximo livre"
-   },
-   {
-    "linha": "9 · 7 · 5 · 3 · 1 = 945",
+    "linha": "9 × 7 × 5 × 3 × 1 = 945",
     "nota": "5ª afirmativa é V"
    },
    {
-    "linha": "par {x1, x2} fixo → 7 · 5 · 3 · 1 = 105",
+    "linha": "7 × 5 × 3 × 1 = 105",
     "nota": "sobram 8 elementos: 4ª é V"
    }
   ],
@@ -934,7 +930,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0082"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P02bedf89": {
   "n": "60",

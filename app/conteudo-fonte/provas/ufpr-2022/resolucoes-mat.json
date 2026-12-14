@@ -346,26 +346,26 @@
    "passos": [
     {
      "faz": "Traduza as condições",
-     "conta": "inteiro | 50 < valor < 200 → valor de 51 a 199 | soma dos algarismos = 6",
-     "porque": "Maior que 50 exclui o 50; menor que 200 exclui o 200.",
+     "conta": "inteiro | 50 < valor < 200 → 51 ≤ valor ≤ 199 | soma dos algarismos = 6",
+     "porque": "Maior que 50 exclui o 50; menor que 200 exclui o 200. Então o valor tem dois algarismos (51 a 99) ou três começando por 1 (100 a 199).",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os de dois algarismos",
-     "conta": "dezena + unidade = 6 com dezena ≥ 5 → 51, 60 → 2 valores",
-     "porque": "Com dezena 5 a unidade é 1; com dezena 6 a unidade é 0. Dezena 7 ou mais já passa de 6.",
+     "conta": "dezena + unidade = 6, dezena ≥ 5: 51 e 60",
+     "porque": "Acima de 50, a dezena é 5 ou mais. Dezena 5 pede unidade 1; dezena 6 pede unidade 0; dezena 7 ou mais já passa de 6. São 2 valores.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os de três algarismos",
-     "conta": "1 + b + c = 6 → b + c = 5 → 105, 114, 123, 132, 141, 150 → 6 valores",
-     "porque": "O 1 da centena passa para o outro lado subtraindo; b pode ir de 0 a 5 e c completa.",
+     "conta": "1 + b + c = 6 → b + c = 5 | 105, 114, 123, 132, 141, 150",
+     "porque": "A centena é 1 (o valor vai até 199); b é a dezena e c a unidade. O 1 passa para o outro lado subtraindo; b vai de 0 a 5 e c completa 5: 6 valores.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os casos",
-     "conta": "2 + 6 = 8 → alternativa C",
-     "porque": "Os dois casos não se repetem, então o total é a soma.",
+     "conta": "2 + 6 = 8",
+     "porque": "Os dois grupos não têm número em comum, então o total é a soma: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -377,7 +377,7 @@
     "D": "Quem marca D esquece o 1 da centena. Faz dezena + unidade = 6, em vez de 5. Acha 7 números entre 100 e 199 (106, 115, 124, 133, 142, 151, 160); com 51 e 60, dá 9. O certo são 6 números nessa faixa (dezena + unidade = 5), e o total é 8.",
     "E": "10 não confere: acima de 50 só existem 2 casos de dois algarismos e 6 de três; 2 + 6 = 8."
    },
-   "armadilha": "O 51 entra: 5 + 1 = 6 e 51 é maior que 50, e é fácil pular esse caso.",
+   "armadilha": "Pular o 51 (5 + 1 = 6 e 51 é maior que 50) dá 7 valores, a alternativa B. Comece a lista de dois algarismos pela dezena 5.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos inteiros de 51 a 199 têm soma dos algarismos 6.",
@@ -393,11 +393,11 @@
   ],
   "quadro": [
    {
-    "linha": "50 < n < 200 → 51 ≤ n ≤ 199",
+    "linha": "50 < valor < 200 → 51 ≤ valor ≤ 199",
     "nota": "intervalo dos inteiros"
    },
    {
-    "linha": "d + u = 6, d ≥ 5 → 51, 60",
+    "linha": "dezena + unidade = 6, dezena ≥ 5: 51 e 60",
     "nota": "dois algarismos: 2 valores"
    },
    {
@@ -405,8 +405,8 @@
     "nota": "três algarismos"
    },
    {
-    "linha": "b = 0, 1, 2, 3, 4, 5 → 6 valores",
-    "nota": "c completa a soma"
+    "linha": "105, 114, 123, 132, 141, 150",
+    "nota": "6 valores"
    },
    {
     "linha": "2 + 6 = 8",
@@ -423,7 +423,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P112abb8f": {
   "n": "16",

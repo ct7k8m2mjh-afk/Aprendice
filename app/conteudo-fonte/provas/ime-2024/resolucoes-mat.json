@@ -1486,26 +1486,20 @@
     },
     {
      "faz": "Fixe o degrau da preta",
-     "conta": "preta em k → branca em 0 a k − 1 → k/n",
-     "porque": "Como n > m > k, todos os degraus abaixo de k estão ao alcance da branca, e cada um vale 1/n.",
+     "conta": "P(branca abaixo de k) = k/n",
+     "porque": "Se a preta parou no degrau k, a branca precisa parar num dos k degraus 0, 1, ..., k − 1. Como n > m > k, todos estão ao alcance da branca, e cada um vale 1/n: k vezes 1/n dá k/n.",
      "tipo": "calcular"
     },
     {
      "faz": "Some sobre todos os degraus da preta",
-     "conta": "(1/m) · (0 + 1 + ... + (m − 1))/n → (1/m) · (m(m − 1))/(2n)",
-     "porque": "Cada degrau k da preta tem chance 1/m, e as bolas são independentes; os casos não se sobrepõem, então se somam.",
+     "conta": "(1/m) × (0 + 1 + ... + (m − 1))/n → (1/m) × (m(m − 1))/(2n)",
+     "porque": "Cada degrau k da preta tem chance 1/m, e as bolas são independentes, então cada caso vale (1/m) × k/n; os casos não se sobrepõem, então se somam. 0 + 1 + ... + (m − 1) cresce de 1 em 1 (PA), e a soma é ((primeiro + último) × quantidade)/2 = ((m − 1) × m)/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique",
      "conta": "(m(m − 1))/(2mn) → (m − 1)/(2n)",
-     "porque": "O m do numerador cancela com o m do denominador.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "(m − 1)/(2n) → alternativa E",
-     "porque": "É a chance pedida de a branca parar mais baixo que a preta.",
+     "porque": "O m do numerador cancela com o m do denominador. É a chance pedida: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1513,11 +1507,11 @@
    "checagem": "Teste m = 3 e n = 4: a preta para em 0, 1 ou 2 (1/3 cada) e a branca abaixo dela tem chance 0, 1/4 e 2/4. Média: (0 + 1/4 + 2/4)/3 = 1/4, e (3 − 1)/(2 · 4) = 1/4. Fecha. Com m = 1 a preta sempre para no 0 e a fórmula dá 0, como deve.",
    "erradas": {
     "A": "A não confere: com m = 3 e n = 4, (m − 1)²/(2n) = 4/8 = 1/2, mas a chance correta, contando os casos, é 1/4.",
-    "B": "B não confere: com m = 2 e n = 3, (m² − 1)/(2n) = 3/6 = 1/2, mas a preta para em 0 ou 1 e a chance correta é (1/2) · (1/3) = 1/6.",
-    "C": "C não confere: com m = 1 a preta sempre para no degrau 0 e a branca não tem como ficar abaixo, então a chance é 0; m/(2n) daria 1/(2n).",
+    "B": "B não confere: com m = 2 e n = 3, (m² − 1)/(2n) = 3/6 = 1/2, mas a preta para em 0 ou 1 e a chance correta é (1/2) × (1/3) = 1/6.",
+    "C": "m/(2n) sai de deixar a preta parar também no degrau m: (1/(m + 1)) × (0 + 1 + ... + m)/n = m/(2n). Mas a bola para só abaixo do degrau de lançamento; com m = 1 a preta sempre para no 0 e a chance certa é 0, não 1/(2n).",
     "D": "D não confere: com m = 1 a chance tem de ser 0, pois a preta para no degrau 0; m²/(2n) daria 1/(2n)."
    },
-   "armadilha": "A bola lançada do degrau m não pode parar no próprio degrau m: os resultados vão de 0 a m − 1, e é isso que leva ao fator m − 1.",
+   "armadilha": "Deixar a preta parar também no próprio degrau m (m + 1 degraus, de 0 a m, cada um 1/(m + 1)) dá m/(2n), a alternativa C. A bola só para abaixo do degrau de onde foi lançada: de 0 a m − 1.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de a bola branca, lançada de n, parar abaixo da preta, lançada de m.",
@@ -1533,20 +1527,16 @@
   ],
   "quadro": [
    {
-    "linha": "P = soma de (1/m) · (k/n), k = 0 a m − 1",
+    "linha": "P(branca abaixo de k) = k/n",
     "nota": "fixa o degrau da preta"
    },
    {
-    "linha": "= (1/(mn)) · (0 + 1 + ... + (m − 1))",
-    "nota": "põe 1/(mn) em evidência"
+    "linha": "(1/m) × (0 + 1 + ... + (m − 1))/n → (1/m) × (m(m − 1))/(2n)",
+    "nota": "soma sobre os degraus da preta"
    },
    {
-    "linha": "= (1/(mn)) · (m(m − 1))/2",
-    "nota": "soma dos m primeiros naturais"
-   },
-   {
-    "linha": "= (m − 1)/(2n)",
-    "nota": "o m se cancela: alternativa E"
+    "linha": "(m(m − 1))/(2mn) → (m − 1)/(2n)",
+    "nota": "o m se cancela"
    }
   ],
   "visual": null,
@@ -1567,7 +1557,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pda9df7a9": {
   "n": "6",

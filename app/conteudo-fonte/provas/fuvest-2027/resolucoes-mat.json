@@ -735,7 +735,7 @@
     "texto": "Sem a regra de equivalência, basta escolher 2 das 36 casas. A rotação de 120° em torno do centro junta as pinturas em grupos: cada pintura, girada uma e duas vezes, gera outras duas equivalentes. Se nenhum grupo tiver menos de 3 pinturas, o número de pinturas diferentes é o total dividido por 3.",
     "formulas": [
      "C(36, 2) = (36 × 35)/2 : pares de casas sem ordem",
-     "pinturas não equivalentes = total ÷ 3, se cada classe tem 3 pinturas"
+     "pinturas não equivalentes = total/3, se cada classe tem 3 pinturas"
     ],
     "simbolos": [
      [
@@ -757,31 +757,25 @@
     {
      "faz": "Conte as pinturas sem rotação",
      "conta": "C(36, 2) = (36 × 35)/2 = 630",
-     "porque": "Escolher 2 casas para pintar, sem ordem, porque as duas são amarelas.",
+     "porque": "C(36, 2) é a combinação: quantos pares de casas se formam com 36, sem ordem; 36 × 35 conta cada par duas vezes. A ordem não importa porque as duas casas são amarelas.",
      "tipo": "calcular"
     },
     {
      "faz": "Veja se alguma casa fica parada",
-     "conta": "centro = vértice da malha → nenhuma das 36 casas fica no lugar",
-     "porque": "No desenho, as três linhas vermelhas se cruzam num vértice da malha. Girando 120°, toda casa vai para outra casa.",
+     "conta": "casas paradas no giro: 0 de 36",
+     "porque": "No desenho, as três linhas vermelhas (bissetrizes) se cruzam num vértice da malha, não no meio de uma casa. Girando 120° em torno desse ponto, toda casa vai para outra casa.",
      "tipo": "localizar"
     },
     {
      "faz": "Veja se alguma pintura fica parada",
-     "conta": "2 casas trocadas entre si exigiriam giro de ordem 2, mas o de 120° tem ordem 3 → nenhuma pintura fixa",
-     "porque": "Três giros de 120° voltam ao início; um par de casas não se repete em ciclo de 3 sem uma casa parada.",
+     "conta": "pinturas paradas no giro: 0 de 630",
+     "porque": "Uma pintura só fica igual depois do giro se ele levar uma casa amarela na outra e vice-versa; aí dois giros devolveriam cada casa ao lugar, mas o giro de 120° só devolve depois de três (360°). Então nenhuma pintura fica igual a si mesma.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Divida pelo tamanho das classes",
+     "faz": "Divida pelo tamanho dos grupos",
      "conta": "630/3 = 210",
-     "porque": "Cada pintura gera exatamente outras duas diferentes, então as 630 se agrupam de 3 em 3.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "210 pinturas não equivalentes → alternativa A",
-     "porque": "Há 210 pinturas que não se obtêm uma da outra por rotação.",
+     "porque": "Girando 120° e 240°, cada pintura dá outras duas, diferentes dela, e o terceiro giro volta ao início: as 630 se juntam de 3 em 3, e cada grupo é uma pintura não equivalente. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -793,7 +787,7 @@
     "D": "630 sai de não aplicar a equivalência: C(36, 2) = 630 conta como diferentes pinturas que se obtêm por rotação.",
     "E": "1260 sai de contar a ordem das casas: 36 × 35 = 1260. As duas casas são amarelas, então a ordem não importa, e ainda falta a rotação."
    },
-   "armadilha": "A rotação de 120° junta as pinturas de 3 em 3, e não de 2 em 2: cada pintura tem duas outras equivalentes (giro de 120° e de 240°).",
+   "armadilha": "Dividir 630 por 2, como se cada pintura tivesse uma só equivalente, dá 315, a alternativa B. A rotação junta as pinturas de 3 em 3 (giro de 120° e de 240°): 630/3 = 210.",
    "alerta": "",
    "essencial": {
     "pede": "O número de pinturas de duas casas que não se obtêm uma da outra por rotação de 120°.",
@@ -813,16 +807,16 @@
     "nota": "pares de casas"
    },
    {
-    "linha": "casas fixas = 0",
+    "linha": "casas paradas no giro: 0 de 36",
     "nota": "centro é vértice da malha"
    },
    {
-    "linha": "pinturas fixas = 0",
-    "nota": "giro de ordem 3"
+    "linha": "pinturas paradas no giro: 0 de 630",
+    "nota": "giro de 120° só volta em três"
    },
    {
     "linha": "630/3 = 210",
-    "nota": "classes de 3 pinturas"
+    "nota": "grupos de 3 pinturas"
    }
   ],
   "visual": null,
@@ -835,7 +829,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P52694ea1": {
   "n": "13",
