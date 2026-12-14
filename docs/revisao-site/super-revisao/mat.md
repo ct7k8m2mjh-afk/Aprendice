@@ -316,6 +316,11 @@ Nenhum problema de conteúdo; todos são do motor ou da tela e ficam para a coor
 - **baixa:** mistura de letra à mão e digitada no mesmo quadro; título do cabeçalho quebrando em 1280; destaque do resultado quase invisível no tema escuro.
 - Sem erro de console, rolagem lateral ou animação travada.
 
+## Testes no fim (14/12)
+
+- `src/testes/fracaoPassada10.test.ts` conferia o motor com o texto de verdade de algumas resoluções. Os casos de Matemática que a super revisão reescreveu (P146f445c, P466ce997, P84c242f6, P38be2c42, P1aee808c, P5be7ca9e, P12681577, Pc9132e4a) foram atualizados pela SR-1 depois de conferir que a regra de cada teste continua valendo (sem linha repetida, nada depois da conclusão, um jogador por linha).
+- **Para a coordenação (não é Matemática):** continuam falhando 5 testes de Química e Física, com texto mudado pelas sessões dessas matérias: quí P988a6ce2 (linhas do quadro depois da conclusão "…: B" — parece sobra de quadro de verdade), quí Pdeb86dd5 (o passo 1 tinha 6 linhas, agora 2), quí Pf90acda4 ("→ alternativa A" virou ": alternativa A"), quí P16af84a2 (linha do item I no passo 1 e linha depois da conclusão) e `numeroDeMassa.test.ts` (quí Pd7109aee com "235U" na linha). A SR-1 não mexe nessas matérias.
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
