@@ -405,97 +405,75 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Com os quatro vértices em ordem, a área sai da fórmula do determinante (a regra do cadarço): metade do valor absoluto da soma dos produtos cruzados. Antes, vale olhar os lados: aqui os quatro medem 5, o que já sugere um quadrado.",
+    "texto": "Os quatro vértices A(0, 0), B(−4, 3), C(−1, 7) e D(3, 4) têm coordenadas inteiras. Um quadrado com lados nas retas x = −4, x = 3, y = 0 e y = 7 cerca ABCD; tirando dele os quatro triângulos retângulos dos cantos, sobra a área do quadrilátero.",
     "formulas": [
-     "Área = |x₁y₂ − x₂y₁ + x₂y₃ − x₃y₂ + x₃y₄ − x₄y₃ + x₄y₁ − x₁y₄| ÷ 2",
-     "d² = (Δx)² + (Δy)²"
+     "área do quadrado = lado × lado",
+     "área do triângulo retângulo = cateto × cateto/2"
     ],
     "simbolos": [
      [
       "u.a.",
       "unidades de área"
-     ],
-     [
-      "Δx, Δy",
-      "diferença entre as abscissas e entre as ordenadas de dois pontos"
-     ],
-     [
-      "| |",
-      "valor absoluto: o número sem o sinal"
      ]
     ]
    },
    "pista": "Escreva os vértices na ordem A, B, C, D e volte ao A no fim; depois multiplique em cruz.",
    "passos": [
     {
-     "faz": "Monte os produtos cruzados na ordem A, B, C, D",
-     "conta": "A(0, 0) | B(−4, 3) | C(−1, 7) | D(3, 4) | volta em A(0, 0)",
-     "porque": "A fórmula só funciona com os vértices em sequência ao redor da figura, fechando no primeiro.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Calcule cada produto cruzado",
-     "conta": "0·3 − (−4)·0 = 0\n(−4)·7 − (−1)·3 = −28 + 3 = −25\n(−1)·4 − 3·7 = −4 − 21 = −25\n3·0 − 0·4 = 0",
-     "porque": "Cada parcela é x de um vértice vezes y do seguinte, menos x do seguinte vezes y do vértice.",
+     "faz": "Cerque o quadrilátero com um quadrado",
+     "conta": "3 − (−4) = 7 | 7 − 0 = 7 | 7 × 7 = 49",
+     "porque": "O menor x dos vértices é −4 (B) e o maior é 3 (D); o menor y é 0 (A) e o maior é 7 (C). As retas x = −4, x = 3, y = 0 e y = 7 formam um quadrado de lado 7 que contém ABCD, com um vértice de ABCD em cada lado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some e divida por 2",
-     "conta": "0 − 25 − 25 + 0 = −50 → |−50| ÷ 2 = 25",
-     "porque": "O sinal negativo só indica o sentido em que os vértices foram percorridos; a área é o valor absoluto dividido por 2.",
+     "faz": "Calcule os quatro cantos que sobram",
+     "conta": "(4 × 3)/2 = 6 | 4 × 6 = 24",
+     "porque": "Fora de ABCD ficam quatro triângulos retângulos iguais, de catetos 4 e 3. Por exemplo, A(0, 0), o canto (−4, 0) e B(−4, 3): 4 na horizontal e 3 na vertical. Cada um é metade de um retângulo: cateto × cateto/2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "Área = 25 u.a. → alternativa D",
-     "porque": "O valor bate com a alternativa D.",
+     "faz": "Tire os cantos do quadrado",
+     "conta": "49 − 24 = 25",
+     "porque": "O quadrado grande é ABCD mais os quatro cantos; tirando os cantos, sobra ABCD: 25 u.a. (unidades de área). Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 25 u.a.",
    "checagem": "Os lados: AB² = 4² + 3² = 25, BC² = 3² + 4² = 25, CD² = 4² + 3² = 25, DA² = 3² + 4² = 25, e AB·BC = (−4)·3 + 3·4 = 0 (ângulo reto). É um quadrado de lado 5: área 5² = 25.",
    "erradas": {
-    "A": "16 não confere: o quadrilátero é um quadrado de lado 5 (todos os lados com d² = 25 e ângulo reto em B), e 5² = 25, não 16.",
-    "B": "18 não confere: a soma dos produtos cruzados é −50, e 50 ÷ 2 = 25. Nenhuma parcela correta leva a 36, que daria 18.",
-    "C": "20 sai de confundir área com perímetro: os quatro lados medem 5, e 4 × 5 = 20. A área do quadrado é 5 × 5 = 25."
+    "A": "16 não confere: cada lado de ABCD é a hipotenusa de um canto de catetos 3 e 4 e mede 5, e a área é 49 − 24 = 25 = 5 × 5. O engano que chega perto é tomar como lado o cateto 4: 4 × 4 = 16.",
+    "B": "18 não confere: o quadrado de lado 7 tem 49, os quatro cantos somam 24, e sobra 25. O engano que chega perto é errar um canto; cada um tem catetos 4 e 3: (4 × 3)/2 = 6.",
+    "C": "20 sai de confundir área com perímetro: os quatro lados medem 5 (hipotenusa de catetos 3 e 4), e 4 × 5 = 20. A área é 49 − 24 = 25."
    },
-   "armadilha": "Esquecer a divisão por 2 (daria 50) ou trocar área por perímetro (daria 20).",
+   "armadilha": "Confundir área com perímetro: cada lado de ABCD é a hipotenusa de um canto de catetos 3 e 4 e mede 5 (3² + 4² = 25 = 5²); os quatro lados somam 4 × 5 = 20, alternativa C. A área é 25.",
    "alerta": "",
    "essencial": {
     "pede": "A área do quadrilátero de vértices A(0, 0), B(−4, 3), C(−1, 7) e D(3, 4).",
-    "chave": "Produtos cruzados somam −50; área = 50 ÷ 2 = 25 (é um quadrado de lado 5).",
-    "cuidado": "Percorra os vértices em ordem e divida por 2 no fim."
+    "chave": "Quadrado de lado 7 (49) menos quatro cantos de 6: área 25 (ABCD é um quadrado de lado 5).",
+    "cuidado": "Tire os quatro cantos; cada um é metade de 4 × 3."
    }
   },
   "caminhos": [
    {
+    "nome": "produtos cruzados",
+    "ideia": "Com A, B, C, D em ordem e voltando a A: 0 − 25 − 25 + 0 = −50; área = 50/2 = 25."
+   },
+   {
     "nome": "quadrado",
-    "ideia": "Os quatro lados medem 5 e AB é perpendicular a BC: é um quadrado, área 5² = 25."
+    "ideia": "Os quatro lados medem 5 e AB é perpendicular a BC: é um quadrado, área 5 × 5 = 25."
    }
   ],
   "quadro": [
    {
-    "linha": "0·3 − (−4)·0 = 0",
-    "nota": "par A, B"
+    "linha": "3 − (−4) = 7 | 7 − 0 = 7 | 7 × 7 = 49",
+    "nota": "quadrado que cerca ABCD"
    },
    {
-    "linha": "(−4)·7 − (−1)·3 = −25",
-    "nota": "par B, C"
+    "linha": "(4 × 3)/2 = 6 | 4 × 6 = 24",
+    "nota": "quatro cantos"
    },
    {
-    "linha": "(−1)·4 − 3·7 = −25",
-    "nota": "par C, D"
-   },
-   {
-    "linha": "3·0 − 0·4 = 0",
-    "nota": "par D, A"
-   },
-   {
-    "linha": "0 − 25 − 25 + 0 = −50",
-    "nota": "soma"
-   },
-   {
-    "linha": "|−50| ÷ 2 = 25",
+    "linha": "49 − 24 = 25",
     "nota": "área"
    }
   ],
@@ -514,7 +492,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2cb2d23f": {
   "n": "48",

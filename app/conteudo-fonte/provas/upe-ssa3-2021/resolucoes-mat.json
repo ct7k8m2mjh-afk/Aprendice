@@ -547,62 +547,67 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Com os quatro vértices A(−3, 1), B(0, 4), C(5, 4) e D(−2, −3), a área sai da fórmula do polígono, somando os produtos cruzados em ordem.",
+    "texto": "Os quatro vértices A(−3, 1), B(0, 4), C(5, 4) e D(−2, −3) estão nas linhas da malha. Um retângulo com lados nas linhas da malha cerca ABCD; tirando dele os triângulos retângulos dos cantos, sobra a área do quadrilátero.",
     "formulas": [
-     "área = |Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)|/2"
+     "área do retângulo = base × altura",
+     "área do triângulo retângulo = cateto × cateto/2"
     ],
     "simbolos": []
    },
    "pista": "Liste os vértices na ordem A, B, C, D e volte ao A.",
    "passos": [
     {
-     "faz": "Produtos cruzados",
-     "conta": "A→B: −3 × 4 − 0 × 1 = −12 | B→C: 0 × 4 − 5 × 4 = −20 | C→D: 5 × (−3) − (−2) × 4 = −7 | D→A: −2 × 1 − (−3)(−3) = −11",
-     "porque": "xᵢyᵢ₊₁ − xᵢ₊₁yᵢ.",
+     "faz": "Cerque o quadrilátero com um retângulo",
+     "conta": "5 − (−3) = 8 | 4 − (−3) = 7 | 8 × 7 = 56",
+     "porque": "O menor x dos vértices é −3 (A) e o maior é 5 (C); o menor y é −3 (D) e o maior é 4 (B e C). O retângulo de lados nas linhas x = −3, x = 5, y = −3 e y = 4 contém ABCD; cada lado mede a diferença das coordenadas.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some",
-     "conta": "−12 − 20 − 7 − 11 = −50",
-     "porque": "Soma dos produtos.",
+     "faz": "Calcule os três cantos que sobram",
+     "conta": "(3 × 3)/2 = 4,5 | (7 × 7)/2 = 24,5 | (1 × 4)/2 = 2",
+     "porque": "Fora de ABCD ficam três triângulos retângulos, com catetos nas linhas da malha: A, B e o canto (−3, 4), de catetos 3 e 3; C, D e o canto (5, −3), de catetos 7 e 7; D, A e o canto (−3, −3), de catetos 1 e 4. Cada um é metade de um retângulo: cateto × cateto/2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Área",
-     "conta": "|−50|/2 = 25 → alternativa E",
-     "porque": "Metade do módulo.",
+     "faz": "Tire os cantos do retângulo",
+     "conta": "56 − 4,5 − 24,5 − 2 = 25",
+     "porque": "O retângulo é o quadrilátero mais os três cantos; tirando os cantos, sobra ABCD. Alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 25",
    "checagem": "Corte pela diagonal AC. ABC tem base BC = 5 na reta y = 4 e altura 4 − 1 = 3 até A: 5 × 3/2 = 7,5. ACD pela fórmula: |(−3)(4 + 3) + 5(−3 − 1) + (−2)(1 − 4)|/2 = |−21 − 20 + 6|/2 = 17,5. Soma 7,5 + 17,5 = 25.",
    "erradas": {
-    "A": "14√2 não confere: a área por coordenadas é inteira, 25 (14√2 ≈ 19,8).",
-    "B": "22 não confere: a soma dos produtos cruzados é −50, área 25.",
-    "C": "18√2 não confere: 18√2 ≈ 25,46, e a área é exatamente 25.",
-    "D": "24 não confere: a soma dos produtos cruzados é −50, área 25."
+    "A": "14√2 ≈ 19,8 não confere: todas as medidas da conta são horizontais ou verticais na malha, e a área exata é 56 − 4,5 − 24,5 − 2 = 25, sem raiz. A raiz só aparece nos lados inclinados, como AB = 3√2 e CD = 7√2; usá-los como se ABCD fosse retângulo é o engano que leva a respostas com raiz, mas ABCD é um trapézio e nenhuma dessas contas dá 25.",
+    "B": "22 não confere: o retângulo tem 56 e os três cantos somam 4,5 + 24,5 + 2 = 31; sobra 25. O engano que chega perto é errar um canto; confira cada um com cateto × cateto/2.",
+    "C": "18√2 ≈ 25,46 fica perto de 25, e quem estima a área contando quadradinhos pode cair nela. Mas a conta exata, 56 − 4,5 − 24,5 − 2, dá 25, sem raiz.",
+    "D": "24 não confere: o retângulo tem 56 e os três cantos somam 4,5 + 24,5 + 2 = 31; sobra 25. O engano que chega perto é errar um canto; confira cada um com cateto × cateto/2."
    },
-   "armadilha": "Tratar ABCD como retângulo e multiplicar lados: AB = 3√2 e CD = 7√2 são paralelos, mas BC = 5 e DA = √17 não; é um trapézio.",
+   "armadilha": "18√2 ≈ 25,46 fica muito perto de 25: quem estima a área contando quadradinhos da malha pode marcar a alternativa C. A conta exata dá 25, sem raiz.",
    "alerta": "",
    "essencial": {
     "pede": "A área do quadrilátero ABCD.",
-    "chave": "Produtos cruzados somam −50; área 25.",
-    "cuidado": "Mantenha a ordem dos vértices."
+    "chave": "Retângulo 8 × 7 = 56 menos os cantos 4,5, 24,5 e 2: área 25.",
+    "cuidado": "Confira os catetos de cada canto na malha."
    }
   },
   "caminhos": [
    {
-    "nome": "retângulo envolvente",
-    "ideia": "O retângulo de x = −3 a 5 e y = −3 a 4 tem 8 × 7 = 56. Fora do quadrilátero ficam três triângulos: A, B e o canto (−3, 4), 3 × 3/2 = 4,5; C, D e o canto (5, −3), 7 × 7/2 = 24,5; D, A e o canto (−3, −3), 1 × 4/2 = 2. 56 − 4,5 − 24,5 − 2 = 25."
+    "nome": "produtos cruzados",
+    "ideia": "Com A, B, C, D em ordem e voltando a A: −12 − 20 − 7 − 11 = −50; área = 50/2 = 25."
    }
   ],
   "quadro": [
    {
-    "linha": "−12 − 20 − 7 − 11 = −50",
-    "nota": "produtos"
+    "linha": "5 − (−3) = 8 | 4 − (−3) = 7 | 8 × 7 = 56",
+    "nota": "retângulo que cerca ABCD"
    },
    {
-    "linha": "50/2 = 25",
+    "linha": "(3 × 3)/2 = 4,5 | (7 × 7)/2 = 24,5 | (1 × 4)/2 = 2",
+    "nota": "cantos"
+   },
+   {
+    "linha": "56 − 4,5 − 24,5 − 2 = 25",
     "nota": "área"
    }
   ],
@@ -616,7 +621,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7c100bf7": {
   "n": "15",
