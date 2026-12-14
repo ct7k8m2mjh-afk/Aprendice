@@ -19,6 +19,9 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 | M13.1 | 380 | 371 | 64 | 6 |
 | M13.2 | 447 | 422 | 72 | 2 |
 | M13.3 | 651 | 591 | 87 | 31 |
+| M13.4 | 923 | 887 | 132 | 18 |
+| M13.5 | 284 | 277 | 49 | 2 |
+| M13.9 | 203 | 191 | 30 | 3 |
 
 ## Aluno leigo
 
@@ -33,6 +36,7 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 | M13.1 | 64 | 37 | 27 | 2ª tentativa: 22 de 27 passaram; 3ª: 1 de 4; leigo-limite: Pb1080e42 |
 | M13.2 | 71 (6 texto-base-d12) | 26 | 45 | 2ª tentativa: 35 de 45 passaram; 3ª: 1 de 5; leigo-limite: P221addbf Pa541926c Pbb7326e2 Pde1d331e Pdec11a5b Pe02178b3 Pf66a7188 Pfb273300 |
 | M13.3 | 87 | 16 | 71 | 2ª tentativa: 52 de 71 passaram; 3ª: 6 de 11; leigo-limite: 5395cc99 7046d25d P3af453bc P45312a17 P6293f42f P6567018f P8238a39e P980876b8 Pa5731620 Pa5d0c2c5 Paa2c58f8 Pc9e4e512 Pcb403b49 Pea0103d5 Pf5fdb224 Pf6a336bb |
+| M13.5 | 49 | 20 | 29 | 2ª tentativa: 29 de 29 passaram; 3ª: 0 de 0; leigo-limite: nenhuma |
 
 ## Dado da questão para a coordenação
 
@@ -62,4 +66,4 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 
 Mesmo fluxo da SR-1 (professor + aluno leigo em sonnet → corretor → professor novo → `junta-revisao.py` → aplica → `quadro-sobra.ts` → commit; 2º e 3º leigo nas que falharam). Gabarito checado = o professor resolveu sozinho e bateu com o oficial (todos confirmados até aqui).
 
-## CONTINUAR DE: M13.4 (rodada 1, 9 lotes), M13.5 (rodada 1, 4 lotes); depois M13.6, M13.9, M14.1 ... M14.5
+## CONTINUAR DE: M13.4 (3ª tentativa do leigo), M13.9 (2ª tentativa), M13.6 (rodada 1); depois M14.1 ... M14.5
