@@ -768,32 +768,32 @@
    "passos": [
     {
      "faz": "Distribua as viagens pelas linhas",
-     "conta": "3 viagens em 3 linhas → 3! = 6",
-     "porque": "Qualquer viagem pode ir para qualquer linha, uma por linha.",
+     "conta": "3! = 3 × 2 × 1 = 6",
+     "porque": "Qualquer viagem pode ir para qualquer das 3 linhas, uma por linha: 3 opções para a 1.ª linha, 2 para a 2.ª, 1 para a 3.ª. Esse produto se escreve 3! (fatorial de 3).",
      "tipo": "calcular"
     },
     {
      "faz": "Arranje as fotos de Salvador",
-     "conta": "A(4, 3) = 4!/1! → 24 = 4!",
-     "porque": "Escolhem-se 3 das 4 fotos e a ordem nas três posições importa.",
+     "conta": "A(4, 3) = 4 × 3 × 2 = 24 = 4!",
+     "porque": "Escolhem-se 3 das 4 fotos e a ordem nas três posições importa (arranjo, A(n, p) = n!/(n − p)!): 4 opções para a 1.ª posição, 3 para a 2.ª, 2 para a 3.ª.",
      "tipo": "calcular"
     },
     {
      "faz": "Arranje Jalapão e Rio",
-     "conta": "A(5, 3) = 5!/2! → 60 | Rio: 60",
-     "porque": "Cada uma tem 5 fotos para 3 posições ordenadas.",
+     "conta": "Jalapão: A(5, 3) = 5 × 4 × 3 = 60 | Rio: A(5, 3) = 60",
+     "porque": "Cada uma tem 5 fotos para 3 posições ordenadas: 5, depois 4, depois 3 opções. Em fatoriais, A(5, 3) = 5!/2!.",
      "tipo": "calcular"
     },
     {
-     "faz": "Multiplique e reescreva",
+     "faz": "Multiplique",
+     "conta": "6 × 24 × 60 × 60 = 518 400",
+     "porque": "Cada escolha de linhas combina com cada arrumação das fotos (princípio multiplicativo).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Reescreva na forma das alternativas",
      "conta": "3! × 4! × (5!/2!) × (5!/2!) → 3! × 4! × (5!)²/4 → (5!)² × 3! × 6 → (5!)² × (3!)²",
-     "porque": "4!/4 = 6 = 3!, então o fator 4! junto com o 4 do denominador vira mais um 3!. Valor: 6 × 24 × 60 × 60 = 518 400.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "(5!)² × (3!)² → alternativa B",
-     "porque": "É a forma da alternativa B.",
+     "porque": "2! × 2! = 4 vai para baixo de (5!)², e 4!/4 = 24/4 = 6 = 3!. Confere: (5!)² × (3!)² = 14 400 × 36 = 518 400. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -804,7 +804,7 @@
     "C": "(5!)² × (4!)² não confere: vale 8 294 400, 16 vezes o total certo de 518 400.",
     "D": "5! × 4! não confere: vale 2 880, menos que só as fotos do Jalapão e do Rio combinadas (60 × 60 = 3 600)."
    },
-   "armadilha": "Esquecer que a escolha de qual viagem fica em cada linha também conta: são 3! modos.",
+   "armadilha": "Esquecer que a escolha de qual viagem fica em cada linha também conta (3! modos): sai 4! × 60 × 60 = (5!)² × 3!, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "O número total de modos de Carol organizar as 9 fotos na grade.",
@@ -820,20 +820,20 @@
   ],
   "quadro": [
    {
-    "linha": "3! = 6",
+    "linha": "3! = 3 × 2 × 1 = 6",
     "nota": "viagens nas linhas"
    },
    {
-    "linha": "A(4,3) = 24 ; A(5,3) = 60 ; A(5,3) = 60",
-    "nota": "fotos em cada linha"
+    "linha": "A(4, 3) = 4 × 3 × 2 = 24 = 4!",
+    "nota": "Salvador"
+   },
+   {
+    "linha": "Jalapão: A(5, 3) = 5 × 4 × 3 = 60 | Rio: A(5, 3) = 60",
+    "nota": "Jalapão e Rio"
    },
    {
     "linha": "6 × 24 × 60 × 60 = 518 400",
     "nota": "princípio multiplicativo"
-   },
-   {
-    "linha": "(5!)² × (3!)² = 14 400 × 36 = 518 400",
-    "nota": "mesma conta na forma da alternativa"
    }
   ],
   "visual": null,
@@ -846,6 +846,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

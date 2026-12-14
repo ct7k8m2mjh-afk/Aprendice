@@ -1118,38 +1118,38 @@
    "pista": "Quantos números de 4 dígitos distintos existem no total?",
    "passos": [
     {
-     "faz": "Total",
+     "faz": "Conte todos os números de 4 algarismos distintos",
      "conta": "9 × 9 × 8 × 7 = 4 536",
-     "porque": "Milhar de 1 a 9; os outros sem repetir.",
+     "porque": "Milhar: 9 opções (1 a 9; o 0 não pode começar o número). Centena: 9 (de 0 a 9, menos o algarismo do milhar). Dezena: 8. Unidade: 7. Cada escolha combina com todas as outras (princípio multiplicativo), então as opções se multiplicam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Começam com 1",
+     "faz": "Tire os que começam com 1",
      "conta": "9 × 8 × 7 = 504",
-     "porque": "Todos menores que 2 500.",
+     "porque": "Todos ficam abaixo de 2 000. Com o 1 fixo no milhar: centena 9 opções (0 a 9 menos o 1), dezena 8, unidade 7.",
      "tipo": "calcular"
     },
     {
-     "faz": "Começam com 2 e centena 0, 1, 3 ou 4",
+     "faz": "Tire os que começam com 2 e centena 0, 1, 3 ou 4",
      "conta": "4 × 8 × 7 = 224",
-     "porque": "Abaixo de 2 500 (o 2 já está usado).",
+     "porque": "Com milhar 2, fica abaixo de 2 500 quem tem centena menor que 5: 0, 1, 3 ou 4 (o 2 já foi usado), 4 opções; dezena 8, unidade 7. Com centena 5 a 9 o número passa de 2 500 (o menor é 2 501); o próprio 2 500 repete o 0 e não entra.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
-     "conta": "4 536 − 504 − 224 = 3 808 → alternativa B",
-     "porque": "Maiores que 2 500.",
+     "conta": "4 536 − 504 − 224 = 3 808",
+     "porque": "Sobram os maiores que 2 500: 3 808, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3808.",
    "checagem": "Contando direto: milhar de 3 a 9: 7 × 9 × 8 × 7 = 3 528; milhar 2 com centena 5 a 9: 5 × 8 × 7 = 280; 3 528 + 280 = 3 808.",
    "erradas": {
-    "A": "3917 não confere: o total 4 536 menos os 728 que não passam de 2 500 dá 3 808.",
+    "A": "3 917 não confere: fixados milhar e centena, dezena e unidade têm sempre 8 × 7 = 56 escolhas, então a resposta é múltiplo de 56 (3 808 = 56 × 68), e 3 917 nem é par. O engano mais comum, tirar todos os que começam com 2, dá 3 528.",
     "C": "3528 são só os que começam com 3 a 9; faltam os que começam com 25 a 29 (280).",
-    "D": "3712 não confere: 4 536 − 504 − 224 = 3 808."
+    "D": "3 712 não confere: a resposta é múltiplo de 56 (8 × 7 escolhas de dezena e unidade para cada milhar e centena), e 3 712/56 não dá inteiro. O engano mais comum, tirar todos os que começam com 2, dá 3 528."
    },
-   "armadilha": "Tirar todos os que começam com 2: os de 2 503 em diante passam de 2 500.",
+   "armadilha": "Tirar todos os que começam com 2: 4 536 − 504 − 504 = 3 528, alternativa C. Os de milhar 2 e centena 5 a 9 (de 2 501 em diante) passam de 2 500 e contam.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos números maiores que 2500 com 4 dígitos distintos.",
@@ -1169,16 +1169,16 @@
     "nota": "total"
    },
    {
-    "linha": "504",
-    "nota": "início 1"
+    "linha": "9 × 8 × 7 = 504",
+    "nota": "começam com 1"
    },
    {
-    "linha": "224",
-    "nota": "início 20 a 24"
+    "linha": "4 × 8 × 7 = 224",
+    "nota": "começam com 20 a 24"
    },
    {
-    "linha": "3 808",
-    "nota": "resultado"
+    "linha": "4 536 − 504 − 224 = 3 808",
+    "nota": "maiores que 2 500"
    }
   ],
   "visual": null,
@@ -1191,7 +1191,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfd932bf8": {
   "n": "56",

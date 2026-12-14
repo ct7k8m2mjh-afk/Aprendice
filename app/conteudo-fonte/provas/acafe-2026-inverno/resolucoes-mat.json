@@ -272,27 +272,27 @@
    "pista": "Em A, quais algarismos podem formar produto 35?",
    "passos": [
     {
-     "faz": "Teste A",
-     "conta": "algarismos: um 5, um 7 e sete 1 → posição do 5: 9, do 7: 8 → 72 = 18 × 4 → verdadeira",
-     "porque": "35 = 5 × 7, primos.",
+     "faz": "Teste a sentença A",
+     "conta": "posição do 5: 9 | posição do 7: 8 | 9 × 8 = 72 = 18 × 4",
+     "porque": "35 = 5 × 7, e 5 e 7 são primos (só se dividem por 1 e por si mesmos). Nenhum algarismo pode ser 0 (o produto daria 0) e nenhum outro maior que 1 cabe no produto: o número tem um 5, um 7 e sete algarismos 1. O 5 vai numa das 9 posições e o 7 numa das 8 que sobram: 72 números. Como 72 = 18 × 4, é divisível por 18: A é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste B",
-     "conta": "p(2) = 64 − 32 − 20 + 4 − 1 = 15 ≠ 0 → falsa",
-     "porque": "Teorema do resto.",
+     "faz": "Teste a sentença B",
+     "conta": "p(2) = 2 × 32 − 4 × 8 − 5 × 4 + 2 × 2 − 1 = 15",
+     "porque": "Teorema do resto: o resto da divisão de p(x) por x − 2 é p(2), o valor de p com x = 2; só há divisão exata se p(2) = 0. Como dá 15, B é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste C e D",
-     "conta": "C: múltiplos de 3 de 72 a 927: (927 − 72)/3 + 1 = 286 < 290 → falsa | D: 6a² = 54 → a = 3, r = 1,5 → V = 4π(3,375)/3 = 4,5π ≠ 36π → falsa",
-     "porque": "Contagem e volume.",
+     "faz": "Teste a sentença C",
+     "conta": "(927 − 72)/3 + 1 = 286",
+     "porque": "O primeiro múltiplo de 3 depois de 70 é 72 (3 × 24) e o último antes de 929 é 927 (3 × 309). De 72 a 927, de 3 em 3, são (927 − 72)/3 = 285 saltos, logo 285 + 1 = 286 números, menos de 290: C é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ligue ao gabarito",
-     "conta": "só A → alternativa A",
-     "porque": "Única correta.",
+     "faz": "Teste a sentença D",
+     "conta": "6a² = 54 → a² = 9 → a = 3 | r = 3/2 = 1,5 | V = 4π × 1,5³/3 = 4,5π",
+     "porque": "A área total do cubo são 6 faces quadradas de área a² (a = aresta). A esfera inscrita toca faces opostas do cubo, então seu diâmetro é a aresta e o raio é a metade. Volume da esfera: V = 4πr³/3. Dá 4,5π cm³, não 36π: D é falsa. Só A é verdadeira: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -301,9 +301,9 @@
    "erradas": {
     "B": "p(2) = 2 × 32 − 4 × 8 − 5 × 4 + 2 × 2 − 1 = 15, resto diferente de zero: x − 2 não divide p.",
     "C": "Entre 70 e 929 há 286 múltiplos de 3 (de 72 a 927), menos de 290.",
-    "D": "Quem marca D usa a aresta do cubo, 3 cm, como raio da esfera: 4/3 · π · 3³ = 36π. Na esfera inscrita, o diâmetro é a aresta: raio 1,5 cm e volume 4,5π cm³."
+    "D": "36π sai de usar a aresta do cubo, 3 cm, como raio: 4π × 3³/3 = 36π. Na esfera inscrita, o diâmetro é a aresta: raio 1,5 cm e volume 4,5π cm³."
    },
-   "armadilha": "Em D, usar a aresta como raio: a esfera inscrita tem diâmetro igual à aresta.",
+   "armadilha": "Usar a aresta (3 cm) como raio da esfera: 4π × 3³/3 = 36π, exatamente o volume da sentença D, e marcar a alternativa D. Na esfera inscrita, o diâmetro é a aresta.",
    "alerta": "",
    "essencial": {
     "pede": "A sentença correta.",
@@ -323,15 +323,15 @@
     "nota": "A"
    },
    {
-    "linha": "p(2) = 15",
+    "linha": "p(2) = 2 × 32 − 4 × 8 − 5 × 4 + 2 × 2 − 1 = 15",
     "nota": "B"
    },
    {
-    "linha": "286 < 290",
+    "linha": "(927 − 72)/3 + 1 = 286",
     "nota": "C"
    },
    {
-    "linha": "4,5π ≠ 36π",
+    "linha": "V = 4π × 1,5³/3 = 4,5π",
     "nota": "D"
    }
   ],
@@ -345,7 +345,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P40523278": {
   "n": "27",

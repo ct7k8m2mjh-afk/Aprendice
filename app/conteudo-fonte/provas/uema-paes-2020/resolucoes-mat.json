@@ -195,44 +195,38 @@
    "passos": [
     {
      "faz": "Veja se há letra repetida",
-     "conta": "PEDRA → P, E, D, R, A → 5 letras distintas",
-     "porque": "Sem repetição, não há o que descontar: é permutação simples.",
+     "conta": "PEDRA: P, E, D, R, A | 5 letras distintas",
+     "porque": "Sem repetição, não há o que descontar: cada ordem das 5 letras é um anagrama diferente.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o número de anagramas",
-     "conta": "5! = 5 × 4 × 3 × 2 × 1 → 120",
-     "porque": "Há 5 escolhas para a 1ª posição, 4 para a 2ª, e assim por diante.",
+     "conta": "5! = 5 × 4 × 3 × 2 × 1 = 120",
+     "porque": "Há 5 escolhas para a 1.ª posição, 4 para a 2.ª, e assim por diante; as escolhas se multiplicam. Esse produto se escreve 5! (fatorial de 5).",
      "tipo": "calcular"
     },
     {
      "faz": "Descarte as alternativas sem 120",
-     "conta": "B: 60 | C: 60 | D: 240 → fora; sobram A e E",
-     "porque": "A quantidade é a mesma para qualquer anagrama de PEDRA, então só A e E podem estar certas.",
+     "conta": "B: 60 | C: 60 | D: 240",
+     "porque": "A quantidade de anagramas de PEDRA é uma só, 120: B, C e D saem. Sobram A e E.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste os exemplos de A e E",
-     "conta": "A: PERDA, DRAEP, DEPRA, DRAPE → só P, E, D, R, A | E: MADRE → tem M",
-     "porque": "MADRE troca o P por M, então não é anagrama de PEDRA; os quatro de A usam exatamente as cinco letras.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "120 anagramas e quatro exemplos válidos → alternativa A",
-     "porque": "A é a única que acerta a quantidade e os exemplos.",
+     "conta": "A: PERDA, DRAEP, DEPRA, DRAPE: só P, E, D, R, A | E: MADRE tem M",
+     "porque": "MADRE troca o P por M, então não é anagrama de PEDRA; os quatro de A usam exatamente as cinco letras: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 120 anagramas; exemplos PERDA, DRAEP, DEPRA e DRAPE",
    "checagem": "Conte por posição: fixando a 1ª letra (5 escolhas), sobram 4! = 24 arranjos para as outras; 5 × 24 = 120, o mesmo valor de 5!.",
    "erradas": {
-    "B": "60 sai de dividir 5! por 2, como se houvesse letra repetida (120 ÷ 2 = 60); além disso, PERDI e DIPRA têm a letra I, que PEDRA não tem.",
+    "B": "60 sai de dividir 5! por 2, como se houvesse letra repetida (120/2 = 60); além disso, PERDI e DIPRA têm a letra I, que PEDRA não tem.",
     "C": "60 sai de dividir 5! por 2 sem haver letra repetida; e ORDEP tem a letra O, que não está em PEDRA.",
     "D": "240 sai de dobrar 5! (2 × 120); e PERDE tem dois E e nenhum A, então não é anagrama de PEDRA.",
     "E": "A quantidade 120 está certa, mas MADRE tem a letra M no lugar do P: não é anagrama de PEDRA."
    },
-   "armadilha": "Acertar o 120 não basta: em E há o exemplo MADRE, que troca uma letra e por isso não é anagrama.",
+   "armadilha": "Acertar o 120 não basta: a alternativa E também traz 120, mas tem o exemplo MADRE, que troca o P por M e por isso não é anagrama.",
    "alerta": "",
    "essencial": {
     "pede": "O número de anagramas de PEDRA e quatro exemplos válidos.",
@@ -248,20 +242,12 @@
   ],
   "quadro": [
    {
-    "linha": "PEDRA: 5 letras distintas",
+    "linha": "PEDRA: P, E, D, R, A | 5 letras distintas",
     "nota": "nenhuma repetida"
    },
    {
-    "linha": "5! = 5 × 4 × 3 × 2 × 1",
-    "nota": "permutação simples"
-   },
-   {
-    "linha": "5! = 120",
+    "linha": "5! = 5 × 4 × 3 × 2 × 1 = 120",
     "nota": "total de anagramas"
-   },
-   {
-    "linha": "MADRE tem M → E fora",
-    "nota": "exemplo inválido"
    }
   ],
   "visual": null,
@@ -274,7 +260,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6cba1fb3": {
   "n": "49",

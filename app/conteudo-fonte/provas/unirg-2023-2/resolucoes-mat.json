@@ -317,7 +317,7 @@
    "antes": {
     "texto": "Num dedo, só dá para tirar primeiro o anel de cima (o mais perto da ponta); depois o seguinte, e assim por diante. Então a ordem dentro de cada dedo é fixa, e o que varia é como as retiradas dos dedos se intercalam. Pela figura, os 7 anéis estão em três dedos: um dedo com 3 anéis e dois dedos com 2 anéis cada.",
     "formulas": [
-     "sequências com grupos de ordem fixa: n!/(a! · b! · c!)"
+     "sequências com grupos de ordem fixa: n!/(a! × b! × c!)"
     ],
     "simbolos": [
      [
@@ -330,41 +330,35 @@
    "passos": [
     {
      "faz": "Leia a figura",
-     "conta": "dedo 1: 3 anéis | dedo 2: 2 | dedo 3: 2 → 7 anéis",
-     "porque": "Cada anel é distinto, mas num mesmo dedo eles saem em ordem obrigatória, da ponta para a base.",
+     "conta": "dedo 1: 3 anéis | dedo 2: 2 | dedo 3: 2 | 3 + 2 + 2 = 7",
+     "porque": "Na figura, um dedo tem 3 anéis e dois têm 2. Os anéis são distintos, mas num mesmo dedo só sai o de cima (o mais perto da ponta): a ordem dentro do dedo é fixa, da ponta para a base.",
      "tipo": "localizar"
     },
     {
-     "faz": "Traduza em palavra com letras repetidas",
-     "conta": "retirada = sequência de 7 dedos → 1 1 1 2 2 3 3",
-     "porque": "Cada retirada se identifica pelo dedo; dentro do dedo, o anel que sai é sempre o de cima.",
-     "tipo": "calcular"
+     "faz": "Anote cada retirada pelo dedo",
+     "conta": "1 1 1 2 2 3 3",
+     "porque": "Uma retirada completa é uma ordem desses 7 números (o número do dedo de onde sai cada anel). Sabendo o dedo, sabe-se o anel, que é sempre o de cima: cada ordem é um modo de retirar.",
+     "tipo": "localizar"
     },
     {
      "faz": "Permute com repetição",
-     "conta": "7!/(3! · 2! · 2!) → 5040/(6 · 2 · 2) → 5040/24 → 210",
-     "porque": "As trocas entre retiradas do mesmo dedo não geram ordem nova, porque a ordem no dedo é fixa.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "210 modos → alternativa D",
-     "porque": "É o total de ordens de retirada possíveis.",
+     "conta": "7!/(3! × 2! × 2!) = 5040/(6 × 2 × 2) = 5040/24 = 210",
+     "porque": "Se os 7 números fossem diferentes, seriam 7! = 7 × 6 × 5 × 4 × 3 × 2 × 1 = 5040 ordens. Trocar entre si os três 1 (3! = 6 modos), os dois 2 ou os dois 3 (2! = 2 cada) não muda a sequência: divide-se por 3! × 2! × 2! = 24. São 210, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 210 modos",
    "checagem": "Por escolhas de posições: das 7 retiradas, escolha as 3 do dedo com 3 anéis, C(7, 3) = 35; das 4 restantes, as 2 de outro dedo, C(4, 2) = 6; as do último dedo ficam determinadas. 35 × 6 = 210.",
    "erradas": {
-    "A": "24 sai de contar as ordens dentro dos dedos, 3! · 2! · 2! = 24, que é justamente o que não pode variar.",
-    "B": "96 não confere: o total é 7!/(3! · 2! · 2!) = 210, e 96 × 24 = 2 304 não é 7! = 5 040.",
-    "C": "120 não confere: 120 × 24 = 2 880, diferente de 7! = 5 040; o total certo é 210."
+    "A": "24 sai de contar as ordens dentro dos dedos, 3! × 2! × 2! = 24, que é justamente o que não pode variar.",
+    "B": "96 não confere: o total é 7!/(3! × 2! × 2!) = 210, e 96 × 24 = 2 304 não é 7! = 5 040. O engano mais comum aqui é contar só as ordens dentro dos dedos, 24.",
+    "C": "120 não confere: 120 × 24 = 2 880, diferente de 7! = 5 040; o total certo é 210. O engano mais comum aqui é contar só as ordens dentro dos dedos, 24."
    },
-   "armadilha": "Tratar os 7 anéis como livres (7!) ou esquecer que, num mesmo dedo, o anel de baixo só sai depois do de cima.",
+   "armadilha": "Contar as ordens dentro de cada dedo, 3! × 2! × 2! = 24, alternativa A: justamente essas ordens são fixas (o anel de cima sai primeiro).",
    "alerta": "O enunciado não diz com palavras que os anéis de um dedo saem na ordem da ponta para a base; a resposta 210 vem da figura, com 3, 2 e 2 anéis por dedo.",
    "essencial": {
     "pede": "De quantos modos ela retira os 7 anéis, um de cada vez.",
-    "chave": "Ordem fixa dentro de cada dedo (3, 2 e 2 anéis): 7!/(3! · 2! · 2!) = 210.",
+    "chave": "Ordem fixa dentro de cada dedo (3, 2 e 2 anéis): 7!/(3! × 2! × 2!) = 210.",
     "cuidado": "Leia na figura quantos anéis há em cada dedo antes de contar."
    }
   },
@@ -376,16 +370,12 @@
   ],
   "quadro": [
    {
-    "linha": "dedos com 3, 2 e 2 anéis",
+    "linha": "dedo 1: 3 anéis | dedo 2: 2 | dedo 3: 2 | 3 + 2 + 2 = 7",
     "nota": "ler a figura"
    },
    {
-    "linha": "7!/(3! · 2! · 2!)",
+    "linha": "7!/(3! × 2! × 2!) = 5040/(6 × 2 × 2) = 5040/24 = 210",
     "nota": "ordem fixa em cada dedo"
-   },
-   {
-    "linha": "5040/24 = 210",
-    "nota": "dividir"
    }
   ],
   "visual": null,
@@ -398,7 +388,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P80c5143b": {
   "n": "40",

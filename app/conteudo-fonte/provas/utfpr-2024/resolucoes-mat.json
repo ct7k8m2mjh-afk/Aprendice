@@ -212,7 +212,7 @@
    "antes": {
     "texto": "O nome MARCOS tem 6 letras, todas diferentes, e a senha tem 6 caracteres sem repetir letra. Então cada senha é uma ordem das 6 letras: é uma permutação simples. A cada casa preenchida, sobra uma letra a menos para a próxima.",
     "formulas": [
-     "permutação simples: P(n) = n! = n · (n − 1) · ... · 1"
+     "permutação simples: P(n) = n! = n × (n − 1) × ... × 1"
     ],
     "simbolos": [
      [
@@ -229,7 +229,7 @@
    "passos": [
     {
      "faz": "Liste as letras do nome",
-     "conta": "MARCOS → M, A, R, C, O, S → 6 letras distintas",
+     "conta": "MARCOS: M, A, R, C, O, S | 6 letras distintas",
      "porque": "Só podem ser usadas essas letras, e nenhuma aparece duas vezes no nome.",
      "tipo": "localizar"
     },
@@ -241,26 +241,20 @@
     },
     {
      "faz": "Multiplique as opções",
-     "conta": "6 · 5 · 4 · 3 · 2 · 1 → 6! = 720",
-     "porque": "Pelo princípio multiplicativo, cada escolha de uma casa combina com todas as escolhas das outras.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "720 senhas → alternativa A",
-     "porque": "A senha tem exatamente 6 caracteres, então usa todas as letras: é a permutação das 6.",
+     "conta": "6! = 6 × 5 × 4 × 3 × 2 × 1 = 720",
+     "porque": "Pelo princípio multiplicativo, cada escolha de uma casa combina com todas as das outras. Esse produto se escreve 6! (fatorial de 6): é a permutação das 6 letras, 720 senhas, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 720 senhas",
-   "checagem": "Fixe a primeira letra: começando com M, as outras 5 letras se ordenam de 5! = 120 modos. São 6 letras possíveis para começar, então 6 · 120 = 720.",
+   "checagem": "Fixe a primeira letra: começando com M, as outras 5 letras se ordenam de 5! = 120 modos. São 6 letras possíveis para começar, então 6 × 120 = 720.",
    "erradas": {
-    "B": "512 não confere: 512 = 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 não tem os fatores 3 e 5, que estão em 6 · 5 · 4 · 3 · 2 · 1.",
+    "B": "512 não confere: 512 = 2⁹ só tem o fator 2, e 6! = 6 × 5 × 4 × 3 × 2 × 1 tem os fatores 3 e 5.",
     "C": "1125 não confere: sem repetir letra, as 6 letras só se ordenam de 6! = 720 modos; nenhuma contagem passa disso.",
     "D": "925 não confere: é maior que 6! = 720, o total de ordens das 6 letras sem repetição.",
     "E": "816 não confere: é maior que 6! = 720, o total de ordens das 6 letras sem repetição."
    },
-   "armadilha": "Senha de 6 caracteres sem repetir com 6 letras disponíveis é a permutação das 6 letras, 6!, e não uma contagem com repetição.",
+   "armadilha": "O enunciado diz \"combinações\", mas na senha a ordem importa (MARCOS e SOCRAM são senhas diferentes): conta-se a permutação, 6! = 720, e não a combinação das 6 letras, que daria 1 só.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas senhas de 6 caracteres, sem repetir letra, saem das letras de MARCOS.",
@@ -271,20 +265,16 @@
   "caminhos": [
    {
     "nome": "fixar a primeira letra",
-    "ideia": "6 escolhas para a 1ª letra e 5! = 120 ordens para as demais: 6 · 120 = 720"
+    "ideia": "6 escolhas para a 1ª letra e 5! = 120 ordens para as demais: 6 × 120 = 720"
    }
   ],
   "quadro": [
    {
-    "linha": "MARCOS → 6 letras distintas",
-    "nota": "conferir que nenhuma se repete"
+    "linha": "MARCOS: M, A, R, C, O, S | 6 letras distintas",
+    "nota": "nenhuma se repete"
    },
    {
-    "linha": "6 · 5 · 4 · 3 · 2 · 1",
-    "nota": "uma opção a menos em cada casa"
-   },
-   {
-    "linha": "6! = 720",
+    "linha": "6! = 6 × 5 × 4 × 3 × 2 × 1 = 720",
     "nota": "permutação das 6 letras"
    }
   ],
@@ -298,7 +288,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbdcb780d": {
   "n": "48",

@@ -30753,5 +30753,160 @@
    "chave": "Contar os blocos de 3 cadeiras livres e coladas (7) e multiplicar pelas 3! = 6 ordens dos amigos.",
    "cuidado": "Bloco exige três cadeiras livres e consecutivas: varra fileira por fileira. Contar blocos não é contar maneiras."
   }
+ },
+ "3d72a078": {
+  "antes": {
+   "texto": "A frase 'cada rapaz sentou-se entre duas moças' é uma regra sobre vizinhos: à esquerda e à direita de todo rapaz tem de haver uma moça. Com 4 moças e 3 rapazes em 7 cadeiras enfileiradas, isso só acontece num único desenho, o alternado. Descoberto o desenho, resta embaralhar as moças entre as cadeiras delas e os rapazes entre as deles.",
+   "formulas": [
+    "4! = 4 × 3 × 2 × 1 = 24 (ordens das 4 moças nas 4 cadeiras delas)",
+    "3! = 3 × 2 × 1 = 6 (ordens dos 3 rapazes nas 3 cadeiras deles)",
+    "Total = 4! × 3!"
+   ],
+   "simbolos": [
+    [
+     "4!",
+     "fatorial de 4: 4 × 3 × 2 × 1 = 24"
+    ],
+    [
+     "3!",
+     "fatorial de 3: 3 × 2 × 1 = 6"
+    ],
+    [
+     "M R M R M R M",
+     "o desenho da fileira: M é cadeira de moça e R é cadeira de rapaz"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Separe o grupo",
+    "conta": "moças: Ana, Deise, Ester, Gabriela → 4 | rapazes: Beto, Caio, Fábio → 3",
+    "porque": "A restrição fala de rapaz cercado por moças, então o primeiro dado importante é quantas pessoas há de cada lado: 4 e 3.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Ache o desenho obrigatório das cadeiras",
+    "conta": "M R M R M R M (cadeiras 1 a 7)",
+    "porque": "Um rapaz na cadeira 1 ou na 7 teria um vizinho só, e nunca estaria entre duas moças. Dois rapazes vizinhos também quebram a regra, porque um deles teria rapaz de um lado. Com os 3 rapazes nas cadeiras 2, 4 e 6 e as 4 moças nas cadeiras 1, 3, 5 e 7, todo rapaz fica cercado — e esse é o único desenho possível.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Embaralhe as moças nas cadeiras delas",
+    "conta": "4! = 4 × 3 × 2 × 1 = 24",
+    "porque": "As cadeiras 1, 3, 5 e 7 são lugares distintos. Para a cadeira 1 há 4 moças; para a 3 sobram 3; para a 5, duas; para a 7, uma.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Embaralhe os rapazes nas cadeiras deles",
+    "conta": "3! = 3 × 2 × 1 = 6",
+    "porque": "Mesma ideia nas cadeiras 2, 4 e 6, agora com 3 rapazes: 3 opções, depois 2, depois 1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique os dois embaralhamentos",
+    "conta": "24 × 6 = 144",
+    "porque": "As duas escolhas são independentes: qualquer ordem das moças combina com qualquer ordem dos rapazes, e cada combinação é uma fileira diferente. 144 é a alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 144 modos distintos de ocupar os sete lugares.",
+  "checagem": "Olhe por cima: sem regra nenhuma seriam 7! = 5 040 arrumações. A regra escolhe 1 desenho de M e R entre os 35 possíveis (C(7,3) = 35 é de quantos jeitos escolher as 3 cadeiras dos rapazes entre 7, quando a ordem não importa). E 5 040/35 = 144, exatamente o resultado.",
+  "erradas": {
+   "B": "360 não confere: trocar as moças entre as cadeiras delas e os rapazes entre as deles nunca quebra a regra, então o total é múltiplo de 4! × 3! = 144, e 360/144 = 2,5. Chega perto quem acha mais de um desenho de cadeiras (2 desenhos dariam 288).",
+   "C": "É 5! × 3! = 120 × 6 = 720, de quem cola os 3 rapazes num bloco único e permuta 5 peças (o bloco e as 4 moças). Isso responderia 'os rapazes ficam todos juntos', que é quase o oposto da regra pedida. O mesmo 720 é 6!, de quem fixa uma pessoa e permuta as outras seis.",
+   "D": "1 240 não é múltiplo de 6, e a resposta tem de ser, pois os rapazes trocam entre si de 3! = 6 modos. O total é 4! × 3! = 144.",
+   "E": "É 7 × 6 × 5 × 4 × 3 = 2 520, de quem acomoda só 5 das 7 pessoas (ou calcula 7! = 5 040 e divide por 2). Todas as sete se sentam, e a arrumação não é livre: o desenho alternado é obrigatório."
+  },
+  "armadilha": "Colar os 3 rapazes num bloco e permutar 5 peças: 5! × 3! = 720, alternativa C. A regra pede cada rapaz entre duas moças, o que obriga o desenho alternado M R M R M R M.",
+  "essencial": {
+   "pede": "De quantos modos 4 moças e 3 rapazes ocupam 7 cadeiras, com cada rapaz entre duas moças.",
+   "chave": "A regra fixa o desenho M R M R M R M. Só falta ordenar: 4! para as moças e 3! para os rapazes.",
+   "cuidado": "Não há liberdade de posição. Colar os rapazes em bloco ou dividir por 2 responde outra pergunta."
+  }
+ },
+ "b821aede": {
+  "enun": "Considere a montagem a seguir, que forma a palavra COMBINATÓRIA ao se fazer um caminho que inicia em uma das letras C e segue, sempre, para a direita ou para baixo.\n\n                      C\n                    C O\n                  C O M\n                C O M B\n              C O M B I\n            C O M B I N\n          C O M B I N A\n        C O M B I N A T\n      C O M B I N A T Ó\n    C O M B I N A T Ó R\n  C O M B I N A T Ó R I\nC O M B I N A T Ó R I A\n\nNa palavra em destaque na montagem, o caminho partiu de C, foi para a direita, desceu, foi para a direita, desceu e foi para a direita, mudando de direção 4 vezes e descendo um total de 6 letras. Caso o caminho começasse da letra C mais ao alto, só seria possível descer; logo, não teria acontecido mudança de direção e teria descido 11 letras. Caso o caminho começasse da letra C mais abaixo, só seria possível ir para a direita; logo, não teria acontecido mudança de direção e não teria descido letra alguma. O número de caminhos distintos que se pode fazer para formar COMBINATÓRIA, de modo a descer mais de 8 letras e mudar de direção exatamente 3 vezes, ou a descer menos de 3 letras e mudar de direção exatamente 2 vezes, é igual a",
+  "alts": {
+   "A": "31.",
+   "B": "34.",
+   "C": "41.",
+   "D": "15.",
+   "E": "63."
+  },
+  "figura": true,
+  "antes": {
+   "texto": "A montagem é um triângulo de letras: a linha de cima tem só um C, a de baixo tem a palavra COMBINATÓRIA inteira, e cada linha do meio tem uma letra a mais que a de cima. Cada passo do caminho, seja para a direita ou para baixo, avança exatamente uma letra da palavra. Como COMBINATÓRIA tem 12 letras e todo caminho começa num C (letra 1) e termina no A final (letra 12), todo caminho tem exatamente 11 passos — nem mais, nem menos. Então cada caminho é uma sequência de 11 passos feita só de B (baixo) e D (direita), e o C de partida fica determinado por quantos desses 11 passos são para baixo. Mudar de direção significa trocar de letra no meio da sequência; por isso o número de mudanças de direção é igual ao número de blocos de letras iguais menos 1. Por exemplo, B B D D B tem três blocos e, portanto, duas mudanças de direção.",
+   "formulas": [
+    "número de passos = 11 (sempre), com descidas + direitas = 11",
+    "mudanças de direção = número de blocos − 1",
+    "repartir n passos iguais em j blocos não vazios: C(n − 1, j − 1) maneiras"
+   ],
+   "simbolos": [
+    [
+     "B",
+     "passo para baixo (descer uma letra)"
+    ],
+    [
+     "D",
+     "passo para a direita"
+    ],
+    [
+     "C(n,j)",
+     "combinação: de quantos jeitos escolher j entre n quando a ordem não importa"
+    ],
+    [
+     "C(8,1)",
+     "escolher 1 entre 8, o que dá 8 maneiras"
+    ]
+   ]
+  },
+  "pista": "Troque o desenho por uma palavra de 11 letras feita só de B e D. Em seguida traduza as duas exigências: 'descer k letras' diz quantos B existem na sequência, e 'mudar de direção t vezes' diz que a sequência tem t + 1 blocos de letras iguais, alternando B e D. Conte caso por caso.",
+  "passos": [
+   {
+    "faz": "Traduza cada caminho numa sequência de 11 passos",
+    "conta": "descidas + direitas = 11",
+    "porque": "Cada passo avança uma letra, e da primeira letra (C) até a décima segunda (o A final) são 11 avanços. Quem desce 6 letras, como no exemplo destacado, dá 6 passos B e 5 passos D. E o próprio enunciado confirma os extremos: começando do C mais alto são 11 descidas e nenhuma direita; do C mais baixo são 11 direitas e nenhuma descida.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Traduza 'mudar de direção' em número de blocos",
+    "conta": "mudanças de direção = número de blocos − 1",
+    "porque": "A direção só muda quando um B é seguido de um D ou um D é seguido de um B, isto é, nas emendas entre blocos de letras iguais. Com 4 blocos há 3 emendas, logo 3 mudanças; com 3 blocos há 2 mudanças. Os blocos sempre se alternam, então uma sequência com 4 blocos é do tipo B D B D ou D B D B.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Primeiro caso: descer mais de 8 letras com exatamente 3 mudanças",
+    "conta": "descer 9: 8 + 8 = 16 | descer 10: 0 | descer 11: 0 | 16 + 0 + 0 = 16",
+    "porque": "Descer mais de 8 é descer 9, 10 ou 11 vezes. 3 mudanças são 4 blocos: 2 de B e 2 de D. Com 10 descidas sobra 1 passo D, que não forma 2 blocos; com 11, nenhum. Com 9 descidas e 2 direitas, cada bloco de D tem 1 passo. No tipo B D B D, as 9 descidas se repartem em 2 blocos não vazios de 8 maneiras (o corte fica em um dos 8 vãos entre elas); no tipo D B D B, outras 8. Total 16.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Segundo caso: descer menos de 3 letras com exatamente 2 mudanças",
+    "conta": "descer 0: 0 | descer 1: 9 | descer 2: 1 + 8 = 9 | 0 + 9 + 9 = 18",
+    "porque": "Descer menos de 3 é descer 0, 1 ou 2 vezes; 2 mudanças são 3 blocos. Sem descida, há um bloco só: não serve. Com 1 descida, o tipo é D B D: a descida fica entre direitas, da 2.ª à 10.ª posição, 9 maneiras. Com 2 descidas: as duas juntas no meio, D BB D, com as 9 direitas repartidas em 2 blocos de 8 maneiras (o corte num dos 8 vãos); ou uma em cada ponta, B D B, 1 maneira. Total 9 + 9 = 18.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some os dois casos",
+    "conta": "16 + 18 = 34",
+    "porque": "O enunciado liga as duas condições pela palavra 'ou', então os caminhos de um caso se somam aos do outro, sem repetição (nenhum caminho desce ao mesmo tempo mais de 8 e menos de 3 letras). 34 é a alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 34 caminhos distintos",
+  "checagem": "Use a simetria da montagem para conferir o primeiro caso. Trocar todos os passos B por D e todos os D por B espelha o desenho e não altera quantas emendas existem entre blocos, ou seja, preserva o número de mudanças de direção. Por isso a quantidade de sequências com 9 descidas e 2 direitas e 3 mudanças tem de ser igual à de 2 descidas e 9 direitas e 3 mudanças: nos dois casos, 2 × 8 × 1 = 16. E o segundo caso dá para listar na mão: com 1 descida, as 9 posições internas; com 2 descidas, os 8 blocos colados mais a única sequência com uma descida em cada ponta.",
+  "erradas": {
+   "A": "31 não confere: os dois casos valem 16 e 18, e o \"ou\" soma: 34. O engano mais perto é esquecer, no segundo caso, a sequência B D B (uma descida em cada ponta), que dá 33.",
+   "C": "41 não confere: incluir as fronteiras também não chega lá (descer 8 com 3 mudanças soma mais 28 caminhos, e descer 3 com 2 mudanças, mais 9: 62 ou 43). 'Mais de 8' são 9, 10 ou 11 descidas; 'menos de 3' são 0, 1 ou 2.",
+   "D": "Resolveu só um dos dois casos e parou. As duas condições estão ligadas por 'ou', então os resultados se somam: 16 do caso de descer mais de 8 letras com 3 mudanças, mais 18 do caso de descer menos de 3 letras com 2 mudanças. O 15 fica perto do 16 do primeiro caso sozinho, sem a soma do segundo.",
+   "E": "Jogar fora a exigência sobre as mudanças de direção dá 67 caminhos em cada um dos dois casos: C(11,9) + C(11,10) + C(11,11) = 55 + 11 + 1 = 67 para quem desce 9, 10 ou 11 letras, e os mesmos 67 para quem desce 0, 1 ou 2. Nenhuma dessas contas dá 63, e nenhuma soma de casos do enunciado dá 63 tampouco: é alternativa de preenchimento. Contando com a condição das mudanças, os casos valem 16 e 18, cuja soma é 34."
+  },
+  "armadilha": "Resolver só o primeiro caso (16 caminhos) e marcar o valor mais perto, 15, alternativa D: o 'ou' manda somar os dois casos, 16 + 18 = 34.",
+  "alerta": "",
+  "essencial": {
+   "pede": "Quantos caminhos formam COMBINATÓRIA descendo mais de 8 com 3 mudanças ou menos de 3 com 2 mudanças.",
+   "chave": "Mudanças = blocos − 1: 3 mudanças são 4 blocos, 2 mudanças são 3 blocos. Contar cada caso: 16 + 18.",
+   "cuidado": "Fronteiras: mais de 8 é 9, 10 ou 11 descidas; menos de 3 é 0, 1 ou 2. Com 2 descidas, conte juntas e separadas."
+  }
  }
 }

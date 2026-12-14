@@ -30,44 +30,38 @@
    "passos": [
     {
      "faz": "Decida o valor de a × b e da soma",
-     "conta": "55 = 5 × 11 → a × b = 5 e c + d + e = 11",
-     "porque": "A soma de três algarismos distintos fica entre 3 e 24, então não pode ser 1 nem 55; a soma 5 exigiria a × b = 11, e 11 não é produto de dois algarismos; a × b = 55 também não é; a × b = 1 exigiria a = b = 1.",
+     "conta": "55 = 5 × 11 | a × b = 5 | c + d + e = 11",
+     "porque": "A condição da senha a b c d e é a × b × (c + d + e) = 55, e 55 só se escreve como 1 × 55 ou 5 × 11. A soma de três algarismos distintos fica entre 0 + 1 + 2 = 3 e 9 + 8 + 7 = 24, então não é 1 nem 55. Se fosse 5, a × b seria 11, que não é produto de dois algarismos. Sobram a × b = 5 e soma 11.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conte as escolhas de a e b",
-     "conta": "a × b = 5 → (1, 5) ou (5, 1) → 2 opções",
-     "porque": "5 é primo, então só 1 × 5 serve, nas duas ordens.",
+     "conta": "(a, b) = (1, 5) ou (5, 1)",
+     "porque": "5 é primo (só se divide por 1 e por 5), então só 1 × 5 serve, nas duas ordens: 2 opções.",
      "tipo": "calcular"
     },
     {
      "faz": "Liste os conjuntos de soma 11 sem 1 e 5",
-     "conta": "{0, 2, 9} | {0, 3, 8} | {0, 4, 7} | {2, 3, 6} → 4 conjuntos",
-     "porque": "Os algarismos 1 e 5 já foram usados e a senha tem algarismos distintos.",
+     "conta": "{0, 2, 9} | {0, 3, 8} | {0, 4, 7} | {2, 3, 6}",
+     "porque": "O 1 e o 5 já foram usados e a senha não repete algarismo. Com o 0, faltam dois de soma 11: 2 + 9, 3 + 8, 4 + 7 (6 + 5 usa o 5). Sem o 0, o menor é 2 e faltam dois de soma 9: só 3 + 6 (4 + 5 usa o 5); começando em 3, faltaria 4 + 4, repetido. São 4 conjuntos.",
      "tipo": "localizar"
     },
     {
      "faz": "Ordene e multiplique",
-     "conta": "4 × 3! → 4 × 6 = 24 ternas | 2 × 24 → 48",
-     "porque": "Cada conjunto pode ser colocado em c, d, e de 3! = 6 modos, e cada terna combina com as 2 escolhas de a e b.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o total à alternativa",
-     "conta": "48 senhas → alternativa A",
-     "porque": "O número máximo de senhas é a contagem completa dos casos.",
+     "conta": "4 × 3! = 4 × 6 = 24 | 2 × 24 = 48",
+     "porque": "Cada conjunto vai para c, d, e em 3! = 3 × 2 × 1 = 6 ordens (fatorial de 3): 24 ternas. Cada terna combina com as 2 escolhas de a e b: 48 senhas, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 48 senhas",
    "checagem": "Ordem de grandeza: mesmo sem a condição da soma, com a × b = 5 haveria no máximo 2 × 8 × 7 × 6 = 672 senhas; C, D e E passam desse teto. Um exemplo confere: 1 5 0 2 9 dá 1 × 5 × (0 + 2 + 9) = 55.",
    "erradas": {
-    "B": "60 não confere: exigiria 5 conjuntos de três algarismos de soma 11 sem o 1 e o 5 (5 × 6 × 2 = 60), mas há só 4.",
+    "B": "60 não confere: exigiria 5 conjuntos de soma 11 sem o 1 e o 5 (5 × 3! × 2 = 60), mas há só 4. Esquecer de tirar o 5 também não chega a 60: entram {0, 5, 6} e {2, 4, 5}, 6 conjuntos, 72 senhas.",
     "C": "1 512 não confere: com a × b = 5 obrigatório, o total não passa de 2 × 8 × 7 × 6 = 672 senhas.",
     "D": "1 890 não confere: passa do teto de 2 × 8 × 7 × 6 = 672 senhas possíveis com a × b = 5.",
     "E": "2 592 não confere: passa do teto de 2 × 8 × 7 × 6 = 672 senhas possíveis com a × b = 5."
    },
-   "armadilha": "Esquecer que c, d e e não podem repetir os algarismos 1 e 5 usados em a e b, nem um ao outro.",
+   "armadilha": "Esquecer de tirar o 1 e o 5 da lista de c, d, e: aparecem 9 conjuntos de soma 11 e a conta passa de 48 (2 × 9 × 3! = 108). Só valem os 4 conjuntos sem 1 e 5.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas senhas de 5 algarismos distintos satisfazem a × b × (c + d + e) = 55.",
@@ -83,20 +77,12 @@
   ],
   "quadro": [
    {
-    "linha": "a × b × (c + d + e) = 55",
-    "nota": "condição da senha"
+    "linha": "55 = 5 × 11 | a × b = 5 | c + d + e = 11",
+    "nota": "condição a × b × (c + d + e) = 55"
    },
    {
-    "linha": "a × b = 5 ; c + d + e = 11",
-    "nota": "55 = 5 × 11"
-   },
-   {
-    "linha": "4 conjuntos × 3! = 24",
-    "nota": "ternas sem 1 e 5"
-   },
-   {
-    "linha": "2 × 24 = 48",
-    "nota": "casos de a e b"
+    "linha": "4 × 3! = 4 × 6 = 24 | 2 × 24 = 48",
+    "nota": "ternas e casos de a e b"
    }
   ],
   "visual": null,
@@ -109,7 +95,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7d8ba75e": {
   "n": "16",
