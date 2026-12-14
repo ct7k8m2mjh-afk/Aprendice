@@ -30458,5 +30458,186 @@
    "chave": "Dois moldes (símbolo no início ou no fim); em cada um: letras 12 × 11 × 10, algarismos 10 × 9 × 8 × 7, símbolos 4 × 3.",
    "cuidado": "Nada se repete, nem os símbolos (4 × 3). São 2 moldes, não 3: esse 2 separa a alternativa certa da vizinha."
   }
+ },
+ "cb871319": {
+  "antes": {
+   "texto": "Sigla aqui é uma ordem das letras B, E, L, R, R. Mudar duas letras de lugar cria uma sigla nova — menos quando você troca duas letras IGUAIS entre si, porque o que fica escrito é exatamente a mesma coisa. O jeito de contar é sempre o mesmo: conte todas as ordens como se as letras fossem diferentes e depois divida pelas trocas que não mudam nada.",
+   "formulas": [
+    "n! = n × (n − 1) × ... × 2 × 1",
+    "permutação com repetição = n!/(p! × q! × ...), em que p, q são quantas vezes cada letra repete"
+   ],
+   "simbolos": [
+    [
+     "5!",
+     "fatorial de 5: 5 × 4 × 3 × 2 × 1 = 120"
+    ],
+    [
+     "2!",
+     "fatorial de 2: 2 × 1 = 2"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte as letras e veja o que repete",
+    "conta": "B, E, L, R, R: 5 letras | R aparece 2 vezes",
+    "porque": "As iniciais são de Beatriz, Eduardo, Luísa, Regina e Ronaldo: Regina e Ronaldo dão dois R. Toda a dificuldade da questão está nesse par repetido.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte as ordens como se as 5 letras fossem diferentes",
+    "conta": "5! = 5 × 4 × 3 × 2 × 1 = 120",
+    "porque": "São 5 posições na sigla: 5 letras podem ocupar a primeira, sobram 4 para a segunda, 3 para a terceira, 2 para a quarta e 1 para a última. Multiplicar essas escolhas é o princípio multiplicativo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Veja quantas vezes cada sigla apareceu repetida",
+    "conta": "2! = 2 × 1 = 2",
+    "porque": "Com os R pintados, R₁BELR₂ e R₂BELR₁ são duas das 120 ordens — mas, apagadas as cores, são a mesma sigla, RBELR. Toda sigla foi contada 2 vezes, uma para cada ordem dos dois R.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida para desfazer a contagem dobrada",
+    "conta": "5!/2! = 120/2 = 60",
+    "porque": "Se cada sigla distinta apareceu exatamente 2 vezes nas 120 ordens, o número de siglas distintas é 120 dividido por 2: 60, alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 60 siglas distintas.",
+  "checagem": "Teste a mesma regra num caso pequeno, que dá para listar na mão: com as letras B, R, R a fórmula diz 3!/2! = 6/2 = 3. Listando: BRR, RBR, RRB — exatamente 3 siglas. A regra de dividir pelo fatorial da letra repetida funciona, e é a mesma usada com as 5 letras.",
+  "erradas": {
+   "A": "72 não confere: as siglas distintas são as 120 ordens divididas pelas 2 trocas dos R, e 72 nem divide 120 em partes inteiras (120/72 não é inteiro). O engano mais perto é não descontar nada e ficar com 5! = 120.",
+   "C": "Divide 120 por 2 duas vezes (ou por 4 de uma vez): 120/4 = 30. Isso valeria se houvesse DOIS pares de letras repetidas, como em RROO. Aqui só o R repete, então há uma única divisão por 2! a fazer.",
+   "D": "Cola os dois R como se fossem uma única letra, ficando com 4 blocos (B, E, L e RR) e 4! = 24 ordens. Essa conta responde outra pergunta: quantas siglas têm os dois R vizinhos. Siglas com os R separados, como RBELR, ficam de fora.",
+   "E": "Divide 120 por 2 uma vez para cada letra que imagina precisar de desconto: 120/(2 × 2 × 2) = 15. Letra que aparece uma única vez não gera troca invisível nenhuma, e por isso não entra na divisão."
+  },
+  "armadilha": "São 5 letras, mas só 4 símbolos diferentes: o único desconto é o 2! dos dois R. Dividir também por outro 2!, 120/4 = 30, dá a alternativa C e joga siglas legítimas fora.",
+  "essencial": {
+   "pede": "Quantas siglas distintas de 5 letras podem ser formadas com B, E, L, R e R.",
+   "chave": "Permutar as 5 letras (5! = 120) e dividir por 2!, porque o R se repete: 120/2.",
+   "cuidado": "São 5 letras mas 4 símbolos diferentes. Só 5! conta cada sigla duas vezes; dividir mais de uma vez perde siglas válidas."
+  }
+ },
+ "6421ab82": {
+  "antes": {
+   "texto": "Uma sequência de golpes é uma ordem dos 6 golpes, do primeiro ao sexto. Os dois jabs são iguais entre si e os dois diretos também: trocar um jab pelo outro não cria sequência nova, porque o pugilista executa exatamente a mesma coisa. Então conte as 6! ordens como se os 6 golpes fossem diferentes e depois divida pelas trocas invisíveis — uma divisão para cada golpe que repete.",
+   "formulas": [
+    "n! = n × (n − 1) × ... × 2 × 1",
+    "permutação com repetição = n!/(k1! × k2! × ...)"
+   ],
+   "simbolos": [
+    [
+     "6!",
+     "fatorial de 6: 6 × 5 × 4 × 3 × 2 × 1 = 720"
+    ],
+    [
+     "k1, k2",
+     "quantas vezes cada golpe repetido aparece: aqui k1 = 2 (jabs) e k2 = 2 (diretos)"
+    ],
+    [
+     "C(6,2)",
+     "combinação: de quantos jeitos escolher 2 posições entre 6 quando a ordem não importa"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Liste os 6 golpes com suas repetições",
+    "conta": "jab, jab, direto, direto, cruzado, gancho: 6 golpes | jab 2 vezes | direto 2 vezes",
+    "porque": "O enunciado manda usar necessariamente dois jabs, dois diretos, um cruzado e um gancho. São 6 golpes para 6 posições, sem sobra e sem falta.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte as ordens como se os 6 golpes fossem todos diferentes",
+    "conta": "6! = 6 × 5 × 4 × 3 × 2 × 1 = 720",
+    "porque": "Com 6 golpes distintos haveria 6 opções para o primeiro golpe, 5 para o segundo, 4 para o terceiro, e assim por diante. O produto dessas escolhas é 6!.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte as trocas que não mudam a sequência",
+    "conta": "2! × 2! = 2 × 2 = 4",
+    "porque": "Trocar o primeiro jab pelo segundo dá a mesma sequência de golpes: isso dobra a contagem. O mesmo acontece com os dois diretos. São dois golpes repetidos, logo dois fatores 2!.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida",
+    "conta": "6!/(2! × 2!) = 720/4 = 180",
+    "porque": "Cada sequência realmente diferente apareceu 4 vezes nas 720 ordens (2 ordens dos jabs × 2 ordens dos diretos). Dividindo por 4, cada uma passa a ser contada uma única vez: 180 sequências, alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 180 sequências diferentes.",
+  "checagem": "Caminho totalmente diferente, por escolha de posições: as 2 posições dos jabs entre as 6 dão C(6,2) = (6 × 5)/2 = 15, as 2 posições dos diretos entre as 4 que restam dão C(4,2) = (4 × 3)/2 = 6, e sobram 2 posições para o cruzado e o gancho, em 2 ordens possíveis. Então 15 × 6 × 2 = 180 (confere) — o mesmo número, sem usar a fórmula do enunciado.",
+  "erradas": {
+   "B": "160 não confere: 6!/(2! × 2!) = 720/4 = 180. Com 160 sequências, as ordens seriam 160 × 4 = 640, e não 720.",
+   "C": "140 é número de enchimento: as alternativas descem de 20 em 20 (180, 160, 140, 120, 100) e só a 180 sai de uma conta do enunciado. Dá para descartar pelo caminho de volta: se existissem 140 sequências diferentes, as ordens com os golpes repetidos pintados seriam 140 × 4 = 560, mas elas são 6! = 720. Nada no enunciado proíbe sequência alguma: todas as 180 ordens valem.",
+   "D": "Divide 720 por 3! = 6 em vez de 2! × 2! = 4, confundindo 'dois golpes repetidos' com 'divida por fatorial de 3': 720/6 = 120. A divisão é por 2! uma vez para o jab e outra vez para o direto.",
+   "E": "100 não confere: 6!/(2! × 2!) = 720/4 = 180. Com 100 sequências, as ordens seriam 100 × 4 = 400, e não 720."
+  },
+  "armadilha": "Dividir 6! por 3! = 6 em vez de 2! × 2! = 4: 720/6 = 120, alternativa D. São dois golpes repetidos, cada um com seu 2!.",
+  "essencial": {
+   "pede": "Quantas sequências de 6 golpes com dois jabs, dois diretos, um cruzado e um gancho.",
+   "chave": "Permutação com repetição: 6!/(2! × 2!) = 720/4.",
+   "cuidado": "São dois golpes repetidos, logo duas divisões por 2!. Dividir uma vez só (360) ou por 3! (120) erra."
+  }
+ },
+ "36541f44": {
+  "antes": {
+   "texto": "Os três tubos têm rótulos diferentes (A, B e C), então trocar dois tubos de lugar dá uma disposição nova. São 5 lugares para 3 tubos: dois lugares ficam vazios, e isso é permitido. A regra de ouro em contagem com restrição é esta: resolva primeiro o elemento restrito (o tubo A, que não pode ficar nas pontas) e só depois os livres, porque assim a restrição nunca atrapalha as contas seguintes.",
+   "formulas": [
+    "princípio multiplicativo: total = (opções da 1.ª decisão) × (opções da 2.ª) × ...",
+    "A(5,3) = 5 × 4 × 3 = 60 (maneiras sem restrição)"
+   ],
+   "simbolos": [
+    [
+     "A(5,3)",
+     "arranjo de 5 lugares tomados 3 a 3: as maneiras de colocar 3 tubos distintos em 5 lugares, importando qual tubo vai em qual lugar"
+    ],
+    [
+     "C(4,2)",
+     "combinação: de quantos jeitos escolher 2 lugares entre 4 quando a ordem não importa"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Coloque primeiro o tubo que tem restrição",
+    "conta": "lugares 2, 3 ou 4: 3 opções",
+    "porque": "As extremidades do suporte são os lugares 1 e 5, proibidos para o A pelo enunciado. Sobram os três lugares do meio.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Coloque o tubo B",
+    "conta": "4 opções",
+    "porque": "Dos 5 lugares, um já está ocupado pelo A. O B não tem restrição nenhuma, então pode ir em qualquer dos 4 lugares restantes — inclusive numa ponta.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Coloque o tubo C",
+    "conta": "3 opções",
+    "porque": "Já há dois lugares ocupados (pelo A e pelo B), então sobram 3 lugares livres para o C, também sem restrição.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique as três decisões",
+    "conta": "3 × 4 × 3 = 36",
+    "porque": "As decisões são tomadas em sequência e cada combinação delas dá uma disposição diferente: é o princípio multiplicativo. Os dois lugares que sobram ficam vazios e não precisam ser contados. São 36 maneiras, alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — 36 maneiras distintas.",
+  "checagem": "Pelo caminho oposto (o complementar): sem restrição nenhuma seriam 5 × 4 × 3 = 60 maneiras. As proibidas são as que têm o A numa extremidade: 2 lugares para o A, 4 para o B e 3 para o C, isto é 2 × 4 × 3 = 24. Então 60 − 24 = 36 (confere) — o mesmo resultado por outro raciocínio.",
+  "erradas": {
+   "A": "Multiplica as 3 posições do A pelas 4 do B e para aí: 3 × 4 = 12, esquecendo que o tubo C ainda tem 3 lugares para escolher. Faltou a terceira decisão.",
+   "B": "24 é exatamente o número de disposições PROIBIDAS, as que têm o A numa das duas pontas (2 × 4 × 3 = 24). Quem monta o caminho do complementar e entrega esse número esqueceu de subtrair: a resposta é 60 − 24 = 36.",
+   "D": "Escolhe de uma vez os dois lugares do B e do C, C(4,2) = (4 × 3)/2 = 6, e faz 3 × 6 = 18. Mas B e C têm rótulos diferentes: cada par de lugares rende 2 disposições (o B no primeiro ou o C no primeiro). A conta certa por esse caminho é 3 × 6 × 2 = 36.",
+   "E": "Escolhe quais 3 dos 5 lugares serão usados, C(5,3) = 10, e multiplica pelas 3 posições do A: 10 × 3 = 30. Essa conta mistura duas contagens: depois de escolher os lugares, ainda falta decidir qual tubo ocupa cada um deles."
+  },
+  "armadilha": "Escolher juntos os 2 lugares de B e C, C(4,2) = (4 × 3)/2 = 6, e fazer 3 × 6 = 18 (alternativa D): B e C são diferentes, então cada par de lugares vale 2 disposições.",
+  "essencial": {
+   "pede": "De quantas maneiras 3 tubos rotulados cabem em 5 lugares, com o tubo A fora das extremidades.",
+   "chave": "Comece pelo tubo com restrição: A tem 3 lugares, B tem 4, C tem 3. Multiplique 3 × 4 × 3.",
+   "cuidado": "Os tubos são distintos e dois lugares ficam vazios: a restrição vai primeiro, e B e C podem trocar de lugar."
+  }
  }
 }

@@ -656,21 +656,21 @@
    "pista": "Quantos padrões de tipo (R e P) alternados existem?",
    "passos": [
     {
-     "faz": "Padrões",
-     "conta": "RPRPRPRP ou PRPRPRPR → 2",
-     "porque": "Começa por retrato ou por pintura.",
+     "faz": "Veja os padrões possíveis (R = retrato, P = pintura)",
+     "conta": "RPRPRPRP | PRPRPRPR",
+     "porque": "Sem dois quadros do mesmo tipo vizinhos, os tipos se alternam na fila toda: escolhido o tipo do 1º quadro, o resto fica decidido. A fila pode começar por retrato ou por pintura, então há 2 padrões.",
      "tipo": "localizar"
     },
     {
-     "faz": "Dentro de cada padrão",
+     "faz": "Arrume os quadros dentro de um padrão",
      "conta": "4! × 4! = 24 × 24 = 576",
-     "porque": "Quadros diferentes entre si.",
+     "porque": "Os 4 retratos, diferentes entre si, ocupam as 4 posições R em qualquer ordem: 4 opções para a 1ª, 3 para a 2ª, 2 e 1, ou seja 4! (fatorial de 4) = 4 × 3 × 2 × 1 = 24. O mesmo vale para as 4 pinturas nas posições P. Cada ordem dos retratos combina com cada ordem das pinturas (princípio multiplicativo).",
      "tipo": "calcular"
     },
     {
-     "faz": "Multiplique",
-     "conta": "2 × 576 = 1 152 → alternativa D",
-     "porque": "Dois padrões.",
+     "faz": "Multiplique pelos 2 padrões",
+     "conta": "2 × 576 = 1 152",
+     "porque": "Cada um dos 2 padrões tem 576 arrumações: 1 152 maneiras, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -678,11 +678,11 @@
    "checagem": "Posição a posição: 8 escolhas para a 1.ª (qualquer quadro), 4 para a 2.ª (do outro tipo), 3, 3, 2, 2, 1, 1: 8 × 4 × 3 × 3 × 2 × 2 × 1 × 1 = 1 152.",
    "erradas": {
     "A": "40 320 é 8!, sem a restrição de intercalar.",
-    "B": "8 192 não confere: 2 × 4! × 4! = 1 152.",
+    "B": "8 192 não confere: 8 192 = 2¹³ só tem fatores 2, e toda arrumação dos retratos traz 4! = 24 = 3 × 8, com o fator 3. O engano mais perto desta questão é parar em um padrão só, 576.",
     "C": "576 é 4! × 4! para um padrão só; esquece que a fila pode começar por pintura.",
     "E": "20 160 é 8!/2, sem relação com a alternância."
    },
-   "armadilha": "Esquecer o padrão que começa pelo outro tipo.",
+   "armadilha": "Contar só as filas que começam por retrato: 4! × 4! = 576, alternativa C. A fila também pode começar por pintura, o que dobra a conta.",
    "alerta": "",
    "essencial": {
     "pede": "De quantas maneiras pendurar os 8 quadros.",
@@ -698,12 +698,12 @@
   ],
   "quadro": [
    {
-    "linha": "2",
-    "nota": "padrões"
+    "linha": "RPRPRPRP | PRPRPRPR",
+    "nota": "2 padrões"
    },
    {
-    "linha": "4! × 4! = 576",
-    "nota": "permutações"
+    "linha": "4! × 4! = 24 × 24 = 576",
+    "nota": "em cada padrão"
    },
    {
     "linha": "2 × 576 = 1 152",
@@ -720,7 +720,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P896403e1": {
   "n": "79",

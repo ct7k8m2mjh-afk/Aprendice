@@ -851,15 +851,21 @@
    "pista": "Divida cada parcela do numerador por n(n − 1)/2 separadamente; o n(n − 1) some.",
    "passos": [
     {
+     "faz": "Escreva cada símbolo pela fórmula",
+     "conta": "(A(n,3) + P(n))/C(n,2) = 2n + 44 → (n(n − 1)(n − 2) + n!)/(n(n − 1)/2) = 2n + 44",
+     "porque": "A(n,3) (arranjo) conta as filas de 3 escolhidos entre n, com ordem: n opções para o 1º, n − 1 para o 2º e n − 2 para o 3º. P(n) (permutação) conta as ordens de n elementos: n! (fatorial de n) = n × (n − 1) × ... × 2 × 1. C(n,2) (combinação) conta os pares sem ordem: as n(n − 1) filas de 2 divididas por 2, porque AB e BA são o mesmo par.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Divida a primeira parcela",
      "conta": "(n(n − 1)(n − 2))/(n(n − 1)/2) → 2(n − 2)",
-     "porque": "O n(n − 1) cancela, e dividir por 1/2 é multiplicar por 2.",
+     "porque": "Uma fração com soma em cima se divide parcela por parcela. O n(n − 1) cancela, e dividir por 1/2 é multiplicar por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida a segunda parcela",
      "conta": "n!/(n(n − 1)/2) → 2(n − 2)!",
-     "porque": "n! = n(n − 1)(n − 2)!, então o n(n − 1) cancela de novo.",
+     "porque": "n! = n(n − 1)(n − 2)!, porque o fatorial de n é n vezes n − 1 vezes o fatorial de n − 2; então o n(n − 1) cancela de novo.",
      "tipo": "calcular"
     },
     {
@@ -871,25 +877,25 @@
     {
      "faz": "Ache n",
      "conta": "(n − 2)! = 24 = 4! → n − 2 = 4 → n = 6",
-     "porque": "4! = 4 × 3 × 2 × 1 = 24, e o 2 passa somando.",
+     "porque": "4! = 4 × 3 × 2 × 1 = 24, e só o fatorial de 4 dá 24 (3! = 6 e 5! = 120). O 2 passa somando.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste as afirmações",
-     "conta": "n = 6 → n + 1 = 7, primo → alternativa A",
-     "porque": "7 só é divisível por 1 e por 7.",
+     "conta": "n + 1 = 6 + 1 = 7",
+     "porque": "7 é primo: só é divisível (dá divisão sem resto) por 1 e por ele mesmo. É a alternativa A. As outras falham com n = 6: 6 não é quadrado perfeito, 6 + 2 = 8 é par, 6 não é divisível por 5 e 6 − 3 = 3 é ímpar.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — n + 1 é um número primo",
    "checagem": "Substitua n = 6 no enunciado: A(6,3) = 120, P(6) = 720, C(6,2) = 15; (120 + 720)/15 = 56, e 2 × 6 + 44 = 56. Fecha.",
    "erradas": {
-    "B": "Com n = 6, B não confere: 6 não é quadrado perfeito (fica entre 4 e 9).",
+    "B": "Sai de parar em (n − 2)! = 4! e achar n = 4, que é quadrado perfeito. Mas 4 é n − 2, então n = 6, e 6 não é quadrado perfeito (fica entre 4 e 9).",
     "C": "Com n = 6, C não confere: n + 2 = 8 é par.",
     "D": "Com n = 6, D não confere: 6 não é divisível por 5.",
     "E": "Com n = 6, E não confere: n − 3 = 3 é ímpar, não divisível por 2."
    },
-   "armadilha": "Esquecer o 2 do denominador de C(n,2): sem ele, a equação não se simplifica num fatorial exato.",
+   "armadilha": "Chegar a (n − 2)! = 4! e tomar n = 4: 4 = 2 × 2 é quadrado perfeito, alternativa B. Mas 4 é o valor de n − 2, então n = 6.",
    "alerta": "",
    "essencial": {
     "pede": "Qual propriedade vale para o n que satisfaz a equação.",
@@ -914,14 +920,14 @@
    },
    {
     "linha": "2(n − 2)! = 48",
-    "nota": "2n cancela; −4 passa somando"
+    "nota": "2n cancela, −4 passa somando"
    },
    {
     "linha": "(n − 2)! = 24 = 4!",
     "nota": "o 2 passa dividindo"
    },
    {
-    "linha": "n = 6 ; n + 1 = 7",
+    "linha": "n + 1 = 6 + 1 = 7",
     "nota": "primo"
    }
   ],
@@ -935,7 +941,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3ed3ed3c": {
   "n": "25",

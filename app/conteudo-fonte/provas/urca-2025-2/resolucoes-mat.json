@@ -1173,7 +1173,7 @@
    "antes": {
     "texto": "Quando algumas letras precisam ficar juntas, amarre-as num bloco e trate o bloco como uma letra só. Conte primeiro as ordens dos elementos de fora com o bloco e, depois, as ordens das letras dentro do bloco. As duas contagens se multiplicam, porque cada ordem de fora combina com cada ordem de dentro.",
     "formulas": [
-     "permutação de n elementos distintos: n! = n · (n − 1) · ... · 1",
+     "permutação de n elementos distintos: n! = n × (n − 1) × ... × 1",
      "com bloco: (ordens com o bloco) × (ordens dentro do bloco)"
     ],
     "simbolos": [
@@ -1183,7 +1183,7 @@
      ],
      [
       "n!",
-      "fatorial de n: produto de n até 1, por exemplo 5! = 5 · 4 · 3 · 2 · 1"
+      "fatorial de n: produto de n até 1, por exemplo 5! = 5 × 4 × 3 × 2 × 1"
      ]
     ]
    },
@@ -1191,66 +1191,66 @@
    "passos": [
     {
      "faz": "Separe vogais e consoantes",
-     "conta": "LEANDRO → vogais: E, A, O | consoantes: L, N, D, R",
-     "porque": "São 7 letras, todas diferentes. As 3 vogais precisam ficar juntas, então elas formam o bloco.",
+     "conta": "vogais: E, A, O | consoantes: L, N, D, R",
+     "porque": "LEANDRO tem 7 letras, todas diferentes. As 3 vogais precisam ficar juntas, então elas formam um bloco.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os elementos com o bloco",
-     "conta": "[EAO] + L + N + D + R → 5 elementos → 5! = 120",
-     "porque": "O bloco ocupa o lugar de uma letra só. Sobram 5 elementos diferentes para ordenar em fila.",
+     "conta": "[EAO], L, N, D, R: 5 elementos | 5! = 5 × 4 × 3 × 2 × 1 = 120",
+     "porque": "O bloco ocupa o lugar de uma letra só. Sobram 5 elementos diferentes para ordenar em fila: 5 opções para o 1º lugar, 4 para o 2º, e assim até 1, produto que se escreve 5! (fatorial de 5).",
      "tipo": "calcular"
     },
     {
      "faz": "Permute as vogais dentro do bloco",
-     "conta": "E, A, O → 3! = 6",
+     "conta": "3! = 3 × 2 × 1 = 6",
      "porque": "Dentro do bloco as vogais podem aparecer em qualquer ordem (EAO, AEO, OAE...), e cada ordem gera um anagrama diferente.",
      "tipo": "calcular"
     },
     {
-     "faz": "Multiplique e marque",
-     "conta": "120 · 6 → 720 → alternativa D",
-     "porque": "Cada uma das 120 ordens de fora combina com cada uma das 6 ordens de dentro.",
+     "faz": "Multiplique",
+     "conta": "5! × 3! = 120 × 6 = 720",
+     "porque": "Cada uma das 120 ordens de fora combina com cada uma das 6 ordens de dentro (princípio multiplicativo): 720 anagramas, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 720 anagramas",
-   "checagem": "Pense pela posição do bloco: as 3 vogais juntas podem começar na 1ª, 2ª, 3ª, 4ª ou 5ª casa (5 posições); as vogais se ordenam de 3! = 6 modos e as 4 consoantes, nas 4 casas restantes, de 4! = 24 modos. 5 · 6 · 24 = 720.",
+   "checagem": "Pense pela posição do bloco: as 3 vogais juntas podem começar na 1ª, 2ª, 3ª, 4ª ou 5ª casa (5 posições), as vogais se ordenam de 3! = 6 modos e as 4 consoantes, nas 4 casas restantes, de 4! = 24 modos. 5 × 6 × 24 = 720.",
    "erradas": {
     "A": "60 não confere: só a ordem dos 5 elementos com o bloco já dá 5! = 120, e qualquer arrumação das vogais só aumenta esse número.",
     "B": "120 sai de parar no bloco: 5! = 120, esquecendo que as vogais dentro dele trocam de lugar (× 3! = 6).",
-    "C": "360 sai de multiplicar por 3 em vez de 3!: 120 · 3 = 360. As 3 vogais se ordenam de 3 · 2 · 1 = 6 modos.",
-    "E": "840 não confere: toda contagem com o bloco é 120 vezes o número de ordens das vogais, e 840 ÷ 120 = 7, que não é 3! = 6."
+    "C": "360 sai de multiplicar por 3 em vez de 3!: 120 × 3 = 360. As 3 vogais se ordenam de 3 × 2 × 1 = 6 modos.",
+    "E": "840 não confere: toda contagem com o bloco é 120 vezes o número de ordens das vogais, e 840/120 = 7, que não é 3! = 6."
    },
-   "armadilha": "Depois de amarrar as vogais num bloco, é preciso multiplicar pelas 3! ordens das vogais dentro dele.",
+   "armadilha": "Amarrar as vogais num bloco e parar em 5! = 120, alternativa B: as 3 vogais ainda trocam de lugar dentro do bloco (× 3! = 6).",
    "alerta": "",
    "essencial": {
     "pede": "O número de anagramas de LEANDRO com as vogais E, A, O juntas.",
-    "chave": "Bloco das vogais + 4 consoantes = 5 elementos: 5! · 3! = 120 · 6 = 720.",
+    "chave": "Bloco das vogais + 4 consoantes = 5 elementos: 5! × 3! = 120 × 6 = 720.",
     "cuidado": "Não esqueça a permutação interna do bloco."
    }
   },
   "caminhos": [
    {
     "nome": "posição do bloco",
-    "ideia": "o bloco de 3 vogais começa em 5 posições possíveis: 5 · 3! · 4! = 5 · 6 · 24 = 720"
+    "ideia": "o bloco de 3 vogais começa em 5 posições possíveis: 5 × 3! × 4! = 5 × 6 × 24 = 720"
    }
   ],
   "quadro": [
    {
-    "linha": "LEANDRO: vogais E, A, O; consoantes L, N, D, R",
+    "linha": "vogais: E, A, O | consoantes: L, N, D, R",
     "nota": "separar o que fica junto"
    },
    {
-    "linha": "[EAO] L N D R → 5! = 120",
+    "linha": "5! = 5 × 4 × 3 × 2 × 1 = 120",
     "nota": "o bloco conta como um elemento"
    },
    {
-    "linha": "dentro do bloco → 3! = 6",
+    "linha": "3! = 3 × 2 × 1 = 6",
     "nota": "as vogais trocam de lugar"
    },
    {
-    "linha": "120 · 6 = 720",
+    "linha": "5! × 3! = 120 × 6 = 720",
     "nota": "multiplicar as duas contagens"
    }
   ],
@@ -1264,7 +1264,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pef9d892c": {
   "n": "23",
