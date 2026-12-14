@@ -1236,44 +1236,38 @@
    "passos": [
     {
      "faz": "Corte c1 com o eixo x",
-     "conta": "y = 0 → 16x² − 224x + 640 = 0 → x² − 14x + 40 = 0 → x = 4 ou x = 10",
-     "porque": "Dividindo por 16 a equação fica simples; soma 14 e produto 40 dão 4 e 10. Então P = (4, 0) e Q = (10, 0).",
+     "conta": "16x² − 224x + 640 = 0 → x² − 14x + 40 = 0 → (x − 4)(x − 10) = 0 → x = 4 ou x = 10",
+     "porque": "No eixo x vale y = 0: em c1 somem os termos com y. Dividindo por 16 a equação fica simples; 4 e 10 têm soma 14 e produto 40. P = (4, 0) e Q = (10, 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Corte c2 com o eixo y",
-     "conta": "x = 0 → y² − 10y + 13 = 0 → Δ = 100 − 52 = 48 → y = (10 ± 4√3)/2 = 5 ± 2√3",
-     "porque": "√48 = 4√3, e o 2 do denominador divide o 10 e o 4. R = (0, 5 − 2√3) e S = (0, 5 + 2√3).",
+     "conta": "y² − 10y + 13 = 0 | Δ = (−10)² − 4 × 1 × 13 = 100 − 52 = 48 | y = (10 ± √48)/2 → y = (10 ± 4√3)/2 → y = 5 ± 2√3",
+     "porque": "No eixo y vale x = 0: em c2 sobra y² − 10y + 13 = 0. Fórmula de Bhaskara: y = (−b ± √Δ)/(2a), com Δ = b² − 4ac; aqui a = 1, b = −10, c = 13. √48 = √(16 × 3) = 4√3, e o 2 de baixo divide o 10 e o 4. R = (0, 5 − 2√3) e S = (0, 5 + 2√3).",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a área por diferença",
      "conta": "área = área(O, Q, S) − área(O, P, R)",
-     "porque": "Ligando R, P, Q, S, a figura é o triângulo OQS sem o canto OPR perto da origem; os dois têm catetos nos eixos.",
+     "porque": "O é a origem (0, 0). Ligando R, P, Q, S, a figura é o triângulo OQS sem o canto OPR perto da origem; os dois são triângulos retângulos com os catetos nos eixos, de área cateto × cateto/2.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule as duas áreas",
-     "conta": "(10 · (5 + 2√3))/2 − (4 · (5 − 2√3))/2 = (25 + 10√3) − (10 − 4√3) → 15 + 14√3",
-     "porque": "O sinal de menos na frente do parêntese troca o sinal do −4√3, que vira +4√3.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "15 + 14√3 → alternativa C",
-     "porque": "É a área do quadrilátero PQSR, já descontado o triângulo pequeno.",
+     "conta": "(10 × (5 + 2√3))/2 − (4 × (5 − 2√3))/2 = (25 + 10√3) − (10 − 4√3) → 15 + 14√3",
+     "porque": "OQ = 10, OS = 5 + 2√3, OP = 4 e OR = 5 − 2√3. O sinal de menos na frente do parêntese troca os sinais: −10 e +4√3. A área é 15 + 14√3, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a área do quadrilátero PQRS é 15 + 14√3",
    "checagem": "Pela fórmula do cadarço, na ordem R(0; 5 − 2√3), P(4, 0), Q(10, 0), S(0; 5 + 2√3): a soma dá 2 · área = 30 + 28√3, ou seja, área = 15 + 14√3 ≈ 39,2. E ela é maior que o triângulo PQS, de área (6 · (5 + 2√3))/2 ≈ 25,4, como deve ser.",
    "erradas": {
-    "A": "A sai de errar a raiz do discriminante, √48 tomado como 2√3: y = 5 ± √3, e então 5 · (5 + √3) − 2 · (5 − √3) = 15 + 7√3.",
-    "B": "B não confere: 15 − 7√3 ≈ 2,9, menor que o triângulo PQS (≈ 25,4) que está dentro do quadrilátero.",
-    "D": "D não confere: 15 − 14√3 ≈ −9,2 é negativo, e área não pode ser negativa.",
-    "E": "E sai de calcular só o triângulo grande OQS, (10 · (5 + 2√3))/2 = 25 + 10√3, sem descontar o triângulo OPR."
+    "A": "15 + 7√3 sai de errar a raiz do discriminante, √48 tomado como 2√3: y = 5 ± √3, e então (10 × (5 + √3))/2 − (4 × (5 − √3))/2 = 15 + 7√3.",
+    "B": "15 − 7√3 ≈ 2,9 não confere: é menor que o triângulo PQS (≈ 25,4), que fica dentro do quadrilátero.",
+    "D": "15 − 14√3 ≈ −9,2 não confere: é negativo, e área não pode ser negativa.",
+    "E": "25 + 10√3 sai de calcular só o triângulo grande OQS, (10 × (5 + 2√3))/2, sem descontar o triângulo OPR."
    },
-   "armadilha": "O quadrilátero não inclui o canto perto da origem: é o triângulo OQS menos o triângulo OPR.",
+   "armadilha": "Calcular só o triângulo OQS dá 25 + 10√3, alternativa E: o canto OPR, perto da origem, não faz parte do quadrilátero e tem de ser descontado.",
    "alerta": "",
    "essencial": {
     "pede": "A área do quadrilátero com vértices nos cortes de c1 com o eixo x e de c2 com o eixo y.",
@@ -1289,24 +1283,16 @@
   ],
   "quadro": [
    {
-    "linha": "x² − 14x + 40 = 0 → x = 4, 10",
+    "linha": "x² − 14x + 40 = 0",
     "nota": "P e Q"
    },
    {
-    "linha": "y² − 10y + 13 = 0 → y = 5 ± 2√3",
+    "linha": "y = 5 ± 2√3",
     "nota": "R e S"
    },
    {
-    "linha": "(10 · (5 + 2√3))/2 = 25 + 10√3",
-    "nota": "triângulo OQS"
-   },
-   {
-    "linha": "(4 · (5 − 2√3))/2 = 10 − 4√3",
-    "nota": "triângulo OPR"
-   },
-   {
-    "linha": "25 + 10√3 − (10 − 4√3) = 15 + 14√3",
-    "nota": "diferença"
+    "linha": "(25 + 10√3) − (10 − 4√3) → 15 + 14√3",
+    "nota": "OQS menos OPR"
    }
   ],
   "visual": null,
@@ -1319,7 +1305,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P82e16b5f": {
   "n": "51",
