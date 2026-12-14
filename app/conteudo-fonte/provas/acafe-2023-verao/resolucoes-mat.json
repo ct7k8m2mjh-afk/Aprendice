@@ -750,27 +750,27 @@
    "pista": "Separe a população em doentes e não doentes e pergunte qual erro do teste pode ocorrer em cada grupo.",
    "passos": [
     {
-     "faz": "Separe os grupos e as taxas de erro",
-     "conta": "doentes: 10% | erro: 100% − 95% = 5% || saudáveis: 90% | erro: 100% − 85% = 15%",
-     "porque": "O teste erra 5% dos doentes (falso negativo) e 15% dos não doentes (falso positivo).",
-     "tipo": "localizar"
+     "faz": "Ache as taxas de erro do teste",
+     "conta": "100% − 95% = 5% | 100% − 85% = 15%",
+     "porque": "Sensibilidade 95% = acerta 95% dos doentes e erra 5% (falso negativo: doente com teste negativo). Especificidade 85% = acerta 85% dos saudáveis e erra 15% (falso positivo: saudável com teste positivo). A prevalência diz que 10% são doentes; 90% são saudáveis.",
+     "tipo": "calcular"
     },
     {
      "faz": "Calcule o falso negativo",
      "conta": "0,10 × 0,05 = 0,005",
-     "porque": "É doente e o teste dá negativo.",
+     "porque": "Ser doente (10%) e o teste errar (5%): \"e\" multiplica.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o falso positivo",
      "conta": "0,90 × 0,15 = 0,135",
-     "porque": "Não é doente e o teste dá positivo.",
+     "porque": "Ser saudável (90%) e o teste errar (15%).",
      "tipo": "calcular"
     },
     {
-     "faz": "Some e ligue à alternativa",
-     "conta": "0,005 + 0,135 = 0,14 → 14% → alternativa C",
-     "porque": "Falso positivo ou falso negativo: os dois casos não se sobrepõem, então se somam.",
+     "faz": "Some os dois erros",
+     "conta": "0,005 + 0,135 = 0,14 = 14%",
+     "porque": "A pessoa é doente ou saudável, nunca os dois: os dois erros se somam. 0,14 vezes 100 dá 14%, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -781,7 +781,7 @@
     "B": "20% sai de somar as taxas de erro sem ponderar pelos grupos: 5% + 15% = 20%. Os 15% valem só para os 90% saudáveis.",
     "D": "Quem marca D aplica as duas taxas de erro aos 90% sem a doença: 0,90 × (0,05 + 0,15) = 0,18. O falso negativo vale só para os 10% doentes: 0,10 × 0,05."
    },
-   "armadilha": "Somar 5% e 15% direto, sem multiplicar cada taxa pelo tamanho do grupo em que ela acontece.",
+   "armadilha": "Somar 5% e 15% direto, sem multiplicar cada taxa pelo grupo em que ela acontece: dá 20%, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de o teste errar (falso positivo ou falso negativo) para uma pessoa sorteada.",
@@ -797,11 +797,11 @@
   ],
   "quadro": [
    {
-    "linha": "FN = 0,10 × (1 − 0,95) = 0,10 × 0,05 = 0,005",
+    "linha": "0,10 × 0,05 = 0,005",
     "nota": "doente com teste negativo"
    },
    {
-    "linha": "FP = 0,90 × (1 − 0,85) = 0,90 × 0,15 = 0,135",
+    "linha": "0,90 × 0,15 = 0,135",
     "nota": "saudável com teste positivo"
    },
    {
@@ -824,6 +824,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

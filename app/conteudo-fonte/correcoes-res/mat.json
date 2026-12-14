@@ -35101,5 +35101,148 @@
    "chave": "Usar 1 000 geladeiras e olhar só as 26 defeituosas: 2 são da marca B, 2 ÷ 26.",
    "cuidado": "Parar em B e defeito (2 em 1 000) sem dividir pelo total de defeituosas, 26 em 1 000."
   }
+ },
+ "P40630c1": {
+  "antes": {
+   "texto": "A pergunta não é \"qual a chance de o sistema apitar\": é \"dado que ele apitou, qual a chance de a mensagem ser mesmo maliciosa\". Isso inverte o sentido da informação dada e se chama probabilidade condicional. O jeito mais seguro de resolver, sem fórmula nenhuma, é imaginar um número redondo de mensagens, contar quantas caem em cada caso e comparar as contagens. Os alertas vêm de duas origens: os que acertaram e os falsos — e existem muito mais mensagens inofensivas do que maliciosas, o que faz os falsos alertas pesarem mais do que parece.",
+   "formulas": [
+    "probabilidade = casos favoráveis ÷ casos possíveis",
+    "total de alertas = alertas corretos + alertas falsos",
+    "P(maliciosa dado que houve alerta) = alertas corretos ÷ total de alertas"
+   ],
+   "simbolos": [
+    [
+     "% (por cento)",
+     "partes em cada 100; 95 % das maliciosas quer dizer 95 de cada 100 mensagens maliciosas"
+    ],
+    [
+     "alerta falso (falso positivo)",
+     "o sistema apita, mas a mensagem é inofensiva"
+    ],
+    [
+     "probabilidade condicional",
+     "a chance de um acontecimento sabendo que outro já aconteceu; aqui, saber que o alerta tocou"
+    ]
+   ]
+  },
+  "pista": "Imagine 1 000 mensagens chegando na caixa de entrada e monte a contagem no papel: quantas são maliciosas, quantas não são, quantos alertas vêm de cada grupo. No fim, olhe só para a pilha dos alertas e pergunte que fatia dela é de mensagens realmente maliciosas.",
+  "passos": [
+   {
+    "faz": "Escolha um total redondo e separe os dois grupos",
+    "conta": "0,10 × 1 000 = 100 | 1 000 − 100 = 900",
+    "porque": "10% de todas as mensagens são maliciosas (100); as outras 900 não são. 1 000 deixa as contas inteiras.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte os alertas que o sistema acertou",
+    "conta": "0,95 × 100 = 95",
+    "porque": "Os 95% são das maliciosas: o 0,95 multiplica as 100, não as 1 000.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte os alertas falsos",
+    "conta": "0,03 × 900 = 27",
+    "porque": "Os 3% incidem sobre as 900 não maliciosas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte todos os alertas",
+    "conta": "95 + 27 = 122",
+    "porque": "Houve alerta: o sorteio é entre os 122 alertas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule a fatia de alertas verdadeiros",
+    "conta": "95/122 ≈ 0,78 = 78%",
+    "porque": "Dos 122 alertas, 95 vêm de mensagens maliciosas de verdade: cerca de 78%, alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — aproximadamente 78% (95/122 ≈ 0,779)",
+  "checagem": "Teste o limite com números arredondados: se o sistema acertasse todos os alertas das maliciosas (100 em vez de 95), a conta seria 100 ÷ (100 + 27) = 100 ÷ 127 ≈ 79 %. Como o valor real tem de ser um pouco menor que isso, 78 % é coerente e 82 %, 85 %, 92 % e 95 % estão todos acima do teto. Repetir a contagem com outro total confirma: em 10 000 mensagens seriam 950 alertas corretos e 270 falsos, e 950 ÷ 1 220 dá o mesmo 0,7787.",
+  "erradas": {
+   "B": "85% não confere: dos 122 alertas, 85% seriam 0,85 × 122 ≈ 104 maliciosos, e são 95. O engano comum perto é responder os 95% do sistema (alternativa E), deixando de fora os 27 alertas falsos.",
+   "C": "82% não confere: daria 0,82 × 122 ≈ 100 alertas verdadeiros, e são 95. Os 27 alertas falsos das 900 inofensivas puxam a fatia para 95/122 ≈ 78%.",
+   "D": "92% não confere: daria 0,92 × 122 ≈ 112 alertas verdadeiros, e são 95. Fica perto dos 95% do sistema (alternativa E), o engano de ignorar os 27 alertas falsos.",
+   "E": "Responde o próprio dado do enunciado, confundindo os dois sentidos: 95 % é a chance de haver alerta sabendo que a mensagem é maliciosa, e a questão pede a chance de a mensagem ser maliciosa sabendo que houve alerta. Trocar a ordem dessas duas condições é o erro central da questão."
+  },
+  "armadilha": "Responder os 95% de acerto do sistema, alternativa E: 95% é a chance de alerta sabendo que a mensagem é maliciosa; a pergunta é o contrário, e os 27 falsos alertas das 900 inofensivas derrubam para 78%.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Probabilidade de a mensagem ser maliciosa, sabendo que o sistema emitiu alerta.",
+   "chave": "Contar os alertas em 1 000 mensagens e dividir os verdadeiros pelo total: 95 ÷ 122.",
+   "cuidado": "Os 3 % de falsos alertas incidem sobre as 900 não maliciosas e dão 27 alertas, o que derruba o 95 %."
+  }
+ },
+ "e7cbdda3": {
+  "antes": {
+   "texto": "Um teste pode dar positivo por dois motivos bem diferentes: a pessoa está doente e o teste acertou (verdadeiro positivo), ou a pessoa está saudável e o teste errou (falso positivo). A pergunta 'testou positivo, qual a chance de estar doente?' compara esses dois grupos — e só eles. O detalhe que decide tudo é o tamanho de cada grupo: quando a doença é rara, o grupo saudável é enorme, e mesmo uma taxa pequena de erro produz muita gente positiva à toa. Por isso nunca se responde essa pergunta com a taxa de acerto do teste.",
+   "formulas": [
+    "verdadeiros positivos = infectados × taxa que testa positivo",
+    "falsos positivos = não infectados × taxa de erro",
+    "chance de estar infectado dado que testou positivo = verdadeiros positivos ÷ (verdadeiros positivos + falsos positivos)"
+   ],
+   "simbolos": [
+    [
+     "P(A | B)",
+     "probabilidade de A acontecer sabendo que B já aconteceu; a barra se lê 'dado que'"
+    ],
+    [
+     "prevalência",
+     "a fatia do grupo que está realmente infectada; aqui, 2 %"
+    ],
+    [
+     "≈",
+     "aproximadamente igual"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escolha um grupo de 10 000 voluntários e separe infectados de não infectados",
+    "conta": "0,02 × 10 000 = 200 | 10 000 − 200 = 9 800",
+    "porque": "10 000 evita decimais em todas as contas seguintes. A resposta em porcentagem não muda com o tamanho do grupo escolhido.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte os infectados que testam positivo",
+    "conta": "100% − 10% = 90% | 0,90 × 200 = 180",
+    "porque": "10% dos infectados testam negativo; quem não testou negativo testou positivo, então sobram 90% dos 200. Esses 180 são os verdadeiros positivos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte os não infectados que testam positivo",
+    "conta": "0,03 × 9 800 = 294",
+    "porque": "São os 3 % de erro aplicados ao grupo saudável. Repare que esses 3 % incidem sobre 9 800 pessoas, e não sobre 200 — é daí que vem o resultado surpreendente.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte todo mundo que recebeu resultado positivo",
+    "conta": "180 + 294 = 474",
+    "porque": "A pergunta começa com 'quando uma pessoa testa positivo'. Então o grupo de onde ela sai é formado por todos os positivos, verdadeiros e falsos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Veja que fatia desses positivos está realmente infectada",
+    "conta": "180/474 ≈ 0,38 = 38%",
+    "porque": "Dentro dos 474 que testaram positivo, só 180 têm o vírus: cerca de 38%, alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — aproximadamente 38 % (180 realmente infectados entre 474 resultados positivos)",
+  "checagem": "Compare os dois grupos antes de dividir: 3 % de 9 800 pessoas dá 294, e 90 % de 200 dá 180. Como os falsos positivos são mais numerosos que os verdadeiros, a resposta tem de ficar abaixo de 50 %. Só por essa estimativa caem 98 %, 90 % e 56 %.",
+  "erradas": {
+   "A": "É o complementar da prevalência: 100% − 2% = 98%, a fatia de gente não infectada, que não responde à pergunta. Chega-se perto do mesmo número aplicando os 3% no grupo errado: quem calcula 3% dos 200 infectados conta só 6 positivos a mais e faz 180/186 ≈ 97%.",
+   "B": "É a taxa de acerto do teste nos doentes: dos infectados, 90 % testam positivo. Trocar 'positivo dado que está infectado' por 'infectado dado que testou positivo' é inverter a condição. Uma pergunta olha para os 200 doentes; a outra, para os 474 que testaram positivo.",
+   "C": "65% não confere: dos 474 positivos, 65% seriam 0,65 × 474 ≈ 308 infectados, e são 180. O engano comum perto é responder os 90% de acerto do teste (alternativa B), esquecendo os 294 falsos positivos; a conta certa é 180/474 ≈ 38%.",
+   "D": "56% não confere: 0,56 × 474 ≈ 265 infectados entre os positivos, e são 180. Deixar de lado parte dos 294 falsos positivos sobe a porcentagem; com todos eles, 180/474 ≈ 38%."
+  },
+  "armadilha": "Responder os 90% de acerto do teste nos infectados, alternativa B: é a chance de dar positivo sabendo que está infectado, o contrário do que se pede. Os 294 falsos positivos dos 9 800 saudáveis superam os 180 verdadeiros.",
+  "essencial": {
+   "pede": "Probabilidade de estar infectado quem testa positivo, com infecção rara.",
+   "chave": "Contar positivos em 10 000: 180 verdadeiros e 294 falsos, então 180 ÷ 474.",
+   "cuidado": "Os 3 % de erro incidem sobre os 9 800 saudáveis; 90 % é a condição invertida e 98 % é só quem não está infectado."
+  }
  }
 }

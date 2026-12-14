@@ -344,32 +344,26 @@
    "passos": [
     {
      "faz": "Separe a população",
-     "conta": "100 pessoas → 10 doentes | 90 sadias",
-     "porque": "Uma população de 100 deixa as porcentagens virarem pessoas: 10% de 100 = 10 doentes.",
-     "tipo": "localizar"
+     "conta": "10% × 100 = 10 | 100 − 10 = 90",
+     "porque": "Imagine 100 pessoas: 10% têm a doença (10 doentes) e as outras 90 são sadias.",
+     "tipo": "calcular"
     },
     {
      "faz": "Conte os positivos entre os doentes",
-     "conta": "90% × 10 = 9 verdadeiros positivos",
-     "porque": "A eficiência de 90% vale para quem tem a doença.",
+     "conta": "90% × 10 = 9",
+     "porque": "Eficiência de 90% = o exame dá positivo em 90% de quem tem a doença; vale só para os 10 doentes.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os falsos positivos",
-     "conta": "10% × 90 = 9 falsos positivos",
-     "porque": "Os 10% de falso positivo valem para os sadios, que são 90.",
+     "conta": "10% × 90 = 9",
+     "porque": "Falso positivo = exame positivo em quem é sadio; atinge 10% dos 90 sadios.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo total de positivos",
      "conta": "9/(9 + 9) = 9/18 = 1/2 = 0,5",
-     "porque": "Dado o positivo, só os 18 positivos contam, e 9 deles estão doentes.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "P = 0,5 → alternativa D",
-     "porque": "Metade dos positivos tem a doença de fato.",
+     "porque": "O exame deu positivo: a conta é só entre os 18 positivos, e 9 deles estão doentes. Metade: 0,5, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -377,11 +371,11 @@
    "checagem": "Pela fórmula de Bayes com as probabilidades direto: (0,1 × 0,9)/(0,1 × 0,9 + 0,9 × 0,1) = 0,09/0,18 = 0,5. Mesmo resultado sem população inventada.",
    "erradas": {
     "A": "0,1 sai de responder a prevalência, os 10% da população que têm a doença, sem usar o exame positivo.",
-    "B": "0,2 não confere: com 9 verdadeiros positivos, exigiria 9 × 0,8/0,2 = 36 falsos positivos em 100 pessoas, mas são 10% × 90 = 9.",
-    "C": "0,9 sai de inverter a condicional: 0,9 é P(positivo | doente), a eficiência do teste, e não P(doente | positivo).",
+    "B": "0,2 não confere: dos 18 positivos, 0,2 seriam 3,6 doentes, e são 9. O engano comum que chega perto é parar na chance de dar positivo, 18/100 = 0,18, sem se restringir aos positivos; dado o positivo, 9/18 = 0,5.",
+    "C": "0,9 sai de inverter a pergunta: 0,9 é a chance de dar positivo sabendo que está doente (a eficiência), e não a de estar doente sabendo que deu positivo.",
     "E": "0,4 não confere: com 9 verdadeiros positivos, exigiria 9 × 0,6/0,4 = 13,5 falsos positivos em 100 pessoas, mas são 9."
    },
-   "armadilha": "Os 10% de falso positivo incidem sobre os 90% de sadios e geram tantos positivos quanto os doentes: confundir P(doente | positivo) com os 90% de eficiência é o erro.",
+   "armadilha": "Responder a eficiência de 90%, alternativa C: é a chance de dar positivo sabendo que está doente. Os 10% de falso positivo sobre 90 sadios dão 9 positivos, tantos quanto os 9 doentes.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de a pessoa ter a doença sabendo que o exame deu positivo.",
@@ -397,15 +391,15 @@
   ],
   "quadro": [
    {
-    "linha": "10 doentes | 90 sadios",
+    "linha": "10% × 100 = 10 | 100 − 10 = 90",
     "nota": "população de 100"
    },
    {
-    "linha": "0,9 × 10 = 9",
+    "linha": "90% × 10 = 9",
     "nota": "verdadeiros positivos"
    },
    {
-    "linha": "0,1 × 90 = 9",
+    "linha": "10% × 90 = 9",
     "nota": "falsos positivos"
    },
    {
@@ -423,6 +417,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

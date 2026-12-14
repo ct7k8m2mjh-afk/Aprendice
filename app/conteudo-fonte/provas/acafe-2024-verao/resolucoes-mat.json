@@ -699,33 +699,27 @@
    "pista": "Em I, use a tangência para achar BP e coloque Z na reta horizontal que passa por O. Em II, quantos pares e quantos ímpares há de 1 a 15?",
    "passos": [
     {
-     "faz": "Ache o comprimento da tangente BP",
-     "conta": "OB² = 8² + 4² = 80 → BP² = 80 − 4² = 64 → BP = 8",
-     "porque": "Com A na origem, O = (0, 4) e B = (8, 0). OPB é retângulo em P, com OP = 4 de raio.",
+     "faz": "Na I, ache onde fica Z",
+     "conta": "z² = (8 − z)² + 4² → z² = 64 − 16z + z² + 16 → 16z = 80 → z = 5",
+     "porque": "Tangente é perpendicular ao raio no ponto de contato (ângulos retos em P e Q). Pela simetria da figura, Z fica na altura de O; seja M o meio de BC e z = OZ. Os triângulos OPZ e BMZ têm ângulo reto (em P e em M), o mesmo ângulo em Z (opostos pelo vértice) e OP = BM = 4: são iguais. Então ZB = OZ = z e MZ = 8 − z, e no triângulo retângulo BMZ vale Pitágoras: ZB² = MZ² + BM².",
      "tipo": "calcular"
     },
     {
-     "faz": "Localize Z e calcule a área de OPZQ",
-     "conta": "Z = (z, 4): √(z² − 16) + √((8 − z)² + 16) = 8 → z = 5 → PZ = 3 → área = 2 × (4 × 3)/2 = 12",
-     "porque": "Z está em BP e, por simetria, na altura de O. Com z = 5: PZ = 3 e ZB = 5 somam 8. A I é correta.",
+     "faz": "Calcule a área de OPZQ",
+     "conta": "PZ = 8 − 5 = 3 | área = 2 × (4 × 3)/2 = 12",
+     "porque": "PZ = MZ = 8 − z. OPZQ são dois triângulos retângulos iguais (OPZ e OQZ), de catetos OP = 4 e PZ = 3; área do triângulo retângulo = cateto × cateto/2. Dá 12 cm²: a I é correta.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conte os subconjuntos ambidestros",
-     "conta": "pares: 7 → 2^7 − 1 = 127 | ímpares: 8 → 2^8 − 1 = 255 → 127 + 255 = 382",
-     "porque": "De 1 a 15 há 7 pares e 8 ímpares; tira-se o vazio de cada contagem. A II é correta.",
+     "faz": "Na II, conte os subconjuntos ambidestros",
+     "conta": "2^7 − 1 = 127 | 2^8 − 1 = 255 | 127 + 255 = 382",
+     "porque": "Ambidestro = não vazio e só com pares ou só com ímpares. De 1 a 15 há 7 pares e 8 ímpares. Com n elementos, cada um entra ou não: 2^n subconjuntos; tira-se o vazio (− 1). A II é correta.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a condicional da III",
-     "conta": "0,45 × 0,12 = 0,054 | 0,55 × 0,47 = 0,2585 → 0,054/0,3125 = 0,1728",
-     "porque": "O denominador é o total de doentes, 0,054 + 0,2585 = 0,3125. Dá 17,28%, entre 17% e 18%: a III é correta.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conte as afirmações corretas",
-     "conta": "I, II e III corretas → 3 → alternativa A",
-     "porque": "As três afirmações se confirmaram nas contas.",
+     "faz": "Na III, calcule a chance de ser adulto entre os doentes",
+     "conta": "0,45 × 0,12 = 0,054 | 0,55 × 0,47 = 0,2585 | 0,054 + 0,2585 = 0,3125 | 0,054/0,3125 = 0,1728",
+     "porque": "Adulto com cólera: 45% são adultos e 12% deles têm cólera, \"e\" multiplica; o mesmo com as crianças. A pessoa já está com cólera: a conta é só entre os doentes (0,3125), dos quais 0,054 são adultos. 0,1728 = 17,28%, entre 17% e 18%: a III é correta. As três são corretas: 3, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -733,10 +727,10 @@
    "checagem": "Em I, confira por semelhança: ZB = 5 e a distância de Z até AB é 4, então o triângulo de Z até B tem catetos 3 e 4, o mesmo formato de OPZ (4, 3, 5). Em III, com 10000 pessoas: 540 adultos e 2585 crianças doentes; 540 ÷ 3125 = 17,28%.",
    "erradas": {
     "B": "2 sai de contar o vazio em II: 2^7 + 2^8 = 128 + 256 = 384, e a II pareceria falsa; o enunciado exige conjunto não vazio.",
-    "C": "Quem marca C conta o conjunto vazio na II (2^7 + 2^8 = 384) e, na III, para em 0,45 · 0,12 = 0,054. Faltou dividir pelo total de doentes: 0,054/0,3125 = 17,28%.",
-    "D": "0 não confere: as três afirmações se verificam (12 cm², 382 subconjuntos e 17,28%)."
+    "C": "1 sai de contar o conjunto vazio na II (2^7 + 2^8 = 384) e, na III, parar em 0,45 × 0,12 = 0,054 = 5,4%. Faltou dividir pelo total com cólera: 0,054/0,3125 = 17,28%.",
+    "D": "0 não confere: exigiria as três afirmações falsas, e as contas confirmam as três (12 cm², 382 e 17,28%). O engano mais perto, contar o vazio na II e parar em 0,054 na III, ainda deixa a I correta: alternativa C."
    },
-   "armadilha": "Na II, esquecer de tirar o conjunto vazio de cada contagem; na III, dividir por todas as pessoas em vez de só pelas que estão com cólera.",
+   "armadilha": "Na II, contar o conjunto vazio: 2^7 + 2^8 = 384, a II parece falsa e sobram 2 corretas, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas das três afirmações são corretas.",
@@ -752,23 +746,19 @@
   ],
   "quadro": [
    {
-    "linha": "BP² = OB² − OP² = 80 − 16 = 64 → BP = 8",
-    "nota": "tangente perpendicular ao raio"
+    "linha": "16z = 80 → z = 5",
+    "nota": "triângulos OPZ e BMZ iguais"
    },
    {
-    "linha": "PZ + ZB = 3 + 5 = 8 → z = 5",
-    "nota": "Z na altura de O"
+    "linha": "área = 2 × (4 × 3)/2 = 12",
+    "nota": "I correta: 12 cm²"
    },
    {
-    "linha": "área = 2 × (4 × 3)/2 = 12 cm²",
-    "nota": "I correta"
-   },
-   {
-    "linha": "(2^7 − 1) + (2^8 − 1) = 127 + 255 = 382",
+    "linha": "127 + 255 = 382",
     "nota": "II correta"
    },
    {
-    "linha": "0,054/(0,054 + 0,2585) = 0,054/0,3125 = 0,1728",
+    "linha": "0,054/0,3125 = 0,1728",
     "nota": "III correta: 17,28%"
    }
   ],
@@ -787,6 +777,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

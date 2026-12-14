@@ -487,37 +487,31 @@
    "passos": [
     {
      "faz": "Liste os caminhos até F",
-     "conta": "A → B → F | A → C → B → F | A → C → D → F",
-     "porque": "De A sai-se para B ou C; de C, para B ou D; só B e D têm seta para F.",
+     "conta": "A-B-F | A-C-B-F | A-C-D-F",
+     "porque": "Pelas setas da figura: de A sai-se para B ou C; de C, para B ou D; só B e D têm seta para F.",
      "tipo": "localizar"
     },
     {
      "faz": "Multiplique ao longo de cada caminho",
-     "conta": "0,7 · 0,4 = 0,28 | 0,3 · 0,2 · 0,4 = 0,024 | 0,3 · 0,8 · 0,5 = 0,12",
-     "porque": "Para seguir um caminho, o visitante precisa escolher cada seta dele; escolhas em sequência multiplicam as chances.",
+     "conta": "0,7 × 0,4 = 0,28 | 0,3 × 0,2 × 0,4 = 0,024 | 0,3 × 0,8 × 0,5 = 0,12",
+     "porque": "Números das setas na figura: A-B 0,7, B-F 0,4, A-C 0,3, C-B 0,2, C-D 0,8, D-F 0,5. Para seguir um caminho, o visitante escolhe cada seta dele; escolhas em sequência multiplicam as chances.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os caminhos",
      "conta": "0,28 + 0,024 + 0,12 = 0,424",
-     "porque": "Os três caminhos são maneiras diferentes, que não acontecem juntas, de chegar a F.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "0,424 → alternativa D",
-     "porque": "É a probabilidade total de um visitante ir de A até F.",
+     "porque": "Os três caminhos são maneiras diferentes, que não acontecem juntas, de chegar a F: as chances se somam. 0,424, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 0,424",
    "checagem": "Pelos pontos de passagem: chega-se a B com 0,7 + 0,3 · 0,2 = 0,76 e a D com 0,3 · 0,8 = 0,24. Então P(F) = 0,76 · 0,4 + 0,24 · 0,5 = 0,304 + 0,12 = 0,424. Fecha.",
    "erradas": {
-    "A": "0,400 sai de esquecer o caminho A → C → B → F: 0,28 + 0,12 = 0,40, faltando os 0,024 desse caminho.",
-    "B": "0,408 não confere: fica 0,016 abaixo da soma dos três caminhos, 0,28 + 0,024 + 0,12 = 0,424, e nenhum caminho até F vale 0,016.",
-    "C": "0,420 não confere: os três caminhos até F valem 0,28, 0,024 e 0,12, e nenhuma combinação deles dá 0,420."
+    "A": "0,400 sai de esquecer o caminho A-C-B-F: 0,28 + 0,12 = 0,40, faltando os 0,024 desse caminho.",
+    "B": "0,408 não confere: fica 0,016 abaixo da soma dos três caminhos, 0,28 + 0,024 + 0,12 = 0,424, e nenhum caminho até F vale 0,016. O engano comum perto é esquecer o caminho A-C-B-F, que dá 0,400 (alternativa A).",
+    "C": "0,420 não confere: os três caminhos até F valem 0,28, 0,024 e 0,12, e nenhuma combinação deles dá 0,420. O engano comum perto é esquecer o caminho A-C-B-F, que dá 0,400 (alternativa A)."
    },
-   "armadilha": "O caminho A → C → B → F é fácil de esquecer: a seta de C sobe para B, e é ela que leva o resultado de 0,400 para 0,424.",
+   "armadilha": "Esquecer o caminho A-C-B-F (a seta de C sobe para B): a soma fica em 0,28 + 0,12 = 0,400, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de um visitante sair de A e chegar à lanchonete F.",
@@ -533,19 +527,19 @@
   ],
   "quadro": [
    {
-    "linha": "A → B → F: 0,7 · 0,4 = 0,28",
-    "nota": "1º caminho"
+    "linha": "0,7 × 0,4 = 0,28",
+    "nota": "A-B-F"
    },
    {
-    "linha": "A → C → B → F: 0,3 · 0,2 · 0,4 = 0,024",
-    "nota": "2º caminho, pela seta C → B"
+    "linha": "0,3 × 0,2 × 0,4 = 0,024",
+    "nota": "A-C-B-F, pela seta C-B"
    },
    {
-    "linha": "A → C → D → F: 0,3 · 0,8 · 0,5 = 0,12",
-    "nota": "3º caminho"
+    "linha": "0,3 × 0,8 × 0,5 = 0,12",
+    "nota": "A-C-D-F"
    },
    {
-    "linha": "P(F) = 0,28 + 0,024 + 0,12 = 0,424",
+    "linha": "0,28 + 0,024 + 0,12 = 0,424",
     "nota": "soma dos caminhos"
    }
   ],
@@ -559,6 +553,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
