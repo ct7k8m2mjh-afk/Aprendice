@@ -411,43 +411,37 @@
    "passos": [
     {
      "faz": "Separe doentes e sadios",
-     "conta": "10 000 pessoas → doentes: 4% = 400 | sadios: 9 600",
-     "porque": "A prevalência de 4% diz quantos têm a doença.",
+     "conta": "4% × 10 000 = 400 | 10 000 − 400 = 9 600",
+     "porque": "Imagine 10 000 pessoas: a prevalência (porcentagem de pessoas com a doença, dada no enunciado) é 4%; o resto é sadio.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os verdadeiros positivos",
      "conta": "95% × 400 = 380",
-     "porque": "A sensibilidade age só sobre os doentes.",
+     "porque": "A sensibilidade (95%) é a chance de o teste dar positivo em quem tem a doença: age só sobre os 400 doentes. Esses 380 são os verdadeiros positivos.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os falsos positivos",
      "conta": "(100% − 98%) × 9 600 = 2% × 9 600 = 192",
-     "porque": "Os sadios que não dão negativo (2%) dão positivo por engano.",
+     "porque": "A especificidade (98%) é a chance de dar negativo em quem é sadio; os outros 2% dos sadios dão positivo por engano: são os falsos positivos.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o VPP",
      "conta": "380/(380 + 192) = 380/572 ≈ 0,664 ≈ 66%",
-     "porque": "Entre os 572 positivos, 380 estão doentes.",
+     "porque": "O VPP é a chance de estar doente tendo dado positivo: entre os 572 positivos, 380 estão doentes. Alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "≈ 66% → alternativa B",
-     "porque": "O VPP pedido é a fração de doentes entre os positivos.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 66%",
    "checagem": "Pelo lado dos enganos: dos 572 positivos, 192 são sadios, 192 ÷ 572 ≈ 33,6%, e 100% − 33,6% = 66,4%. Faz sentido o VPP ficar bem abaixo de 95%: a doença é rara, e 2% de muitos sadios pesa contra 95% de poucos doentes.",
    "erradas": {
-    "A": "64% não confere: 64% dos 572 positivos são 366, e os doentes com teste positivo são 380.",
+    "A": "64% sai de pôr no denominador todos os 400 doentes em vez dos 380 que deram positivo: 380/(400 + 192) = 380/592 ≈ 0,64. Os positivos são 380 + 192 = 572, e 380/572 ≈ 66%.",
     "C": "68% sai de esquecer a sensibilidade e contar todos os 400 doentes como positivos: 400/(400 + 192) ≈ 0,676.",
     "D": "70% sai de pôr no numerador todos os 400 doentes sobre os 572 positivos: 400/572 ≈ 0,699. Só 380 doentes dão positivo."
    },
-   "armadilha": "Confundir VPP com sensibilidade: 95% é a chance de dar positivo estando doente, não a de estar doente tendo dado positivo.",
+   "armadilha": "Esquecer a sensibilidade e contar os 400 doentes como positivos: 400/(400 + 192) ≈ 68% (alternativa C). Só 95% dos doentes, 380, dão positivo.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de quem deu positivo estar doente (VPP).",
@@ -463,20 +457,20 @@
   ],
   "quadro": [
    {
-    "linha": "doentes 400 | sadios 9 600",
-    "nota": "4% de 10 000"
+    "linha": "4% × 10 000 = 400 | 10 000 − 400 = 9 600",
+    "nota": "doentes e sadios"
    },
    {
-    "linha": "0,95 × 400 = 380",
+    "linha": "95% × 400 = 380",
     "nota": "verdadeiros positivos"
    },
    {
-    "linha": "0,02 × 9 600 = 192",
+    "linha": "(100% − 98%) × 9 600 = 2% × 9 600 = 192",
     "nota": "falsos positivos"
    },
    {
-    "linha": "380/572 ≈ 0,664",
-    "nota": "VPP ≈ 66%"
+    "linha": "380/(380 + 192) = 380/572 ≈ 0,664 ≈ 66%",
+    "nota": "VPP"
    }
   ],
   "visual": null,
@@ -489,7 +483,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pff5241b4": {
   "n": "40",

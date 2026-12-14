@@ -413,44 +413,38 @@
    "passos": [
     {
      "faz": "Some cada linha e o total",
-     "conta": "técnicos: 5 + 8 + 4 + 11 = 28 | professores: 8 + 12 + 20 + 32 = 72 | total: 100",
-     "porque": "Esses três totais são os denominadores possíveis; a condição de cada afirmação diz qual usar.",
+     "conta": "5 + 8 + 4 + 11 = 28 | 8 + 12 + 20 + 32 = 72 | 28 + 72 = 100",
+     "porque": "Na tabela, cada linha é um tipo de servidor (técnicos e professores) e cada coluna, uma progressão (I a IV). Esses totais são os denominadores possíveis; o \"dado que\" de cada afirmação diz qual usar.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmação I",
-     "conta": "8/28 = 2/7 → verdadeira",
-     "porque": "Dado que é técnico, o denominador é 28; na progressão II há 8 técnicos.",
+     "conta": "8/28 = 2/7",
+     "porque": "Dado que é técnico, o denominador são os 28 técnicos; na linha dos técnicos, coluna II, há 8. Dá 2/7, como diz a I: verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmação II",
-     "conta": "20/72 = 5/18 ≠ 5/6 → falsa",
-     "porque": "Dado que é professor, o denominador é 72; na progressão III há 20 professores.",
+     "conta": "20/72 = 5/18",
+     "porque": "Dado que é professor, o denominador são os 72 professores; na linha dos professores, coluna III, há 20. A II diz 5/6, mas dá 5/18: falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmação III",
-     "conta": "(11 + 32)/100 = 43/100 → verdadeira",
-     "porque": "Sem condição, o denominador é o total de 100 servidores; na progressão IV há 11 técnicos e 32 professores.",
+     "conta": "(11 + 32)/100 = 43/100",
+     "porque": "A III não tem \"dado que\": o denominador é o total de 100 servidores; na coluna IV há 11 técnicos e 32 professores. Dá 43/100, como diz a III: verdadeira. Só I e III valem: alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue às alternativas",
-     "conta": "I e III verdadeiras → alternativa A",
-     "porque": "Só a II é falsa.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — I e III, apenas",
    "checagem": "Confira os totais pelas colunas: I: 5 + 8 = 13; II: 8 + 12 = 20; III: 4 + 20 = 24; IV: 11 + 32 = 43. Soma 13 + 20 + 24 + 43 = 100, igual a 28 + 72. Os denominadores estão certos.",
    "erradas": {
     "B": "I e II erra a II: 5/6 sai de dividir pelo total da coluna III, 20/(4 + 20) = 20/24 = 5/6. Dado que é professor, divide-se por 72: 20/72 = 5/18.",
-    "C": "Só a III esquece que a I também vale: 8 técnicos na progressão II entre 28 técnicos dá 8/28 = 2/7.",
-    "D": "Só a II é justamente a única falsa: 20/72 = 5/18, não 5/6.",
+    "C": "Marcar só a III vem de dividir a I pelo total da coluna II (8 + 12 = 20): 8/20 = 2/5, e julgá-la falsa. Dado que é técnico, divide-se pelos 28 técnicos: 8/28 = 2/7, verdadeira.",
+    "D": "Marcar só a II vem de dividir pelo total da coluna em vez do da linha: na II, 20/(4 + 20) = 20/24 = 5/6, que parece confirmar a afirmação (e na I, 8/(8 + 12) = 8/20 = 2/5, que parece derrubá-la). O \"dado que\" fixa a linha: a II dá 20/72 = 5/18, falsa, e a I dá 8/28 = 2/7, verdadeira; a III também vale, 43/100.",
     "E": "Só a I esquece que a III também vale: (11 + 32)/100 = 43/100."
    },
-   "armadilha": "Na II, dividir pelo total da coluna III (24) em vez do total de professores (72): é o \"dado que\" que escolhe o denominador.",
+   "armadilha": "Na II, dividir os 20 professores da progressão III pelo total da coluna III (4 + 20 = 24) dá 20/24 = 5/6 e leva a marcar I e II (alternativa B); o \"dado que é professor\" põe no denominador os 72 professores.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das três afirmações sobre sorteio de servidores estão certas.",
@@ -466,8 +460,12 @@
   ],
   "quadro": [
    {
-    "linha": "28 | 72 | 100",
-    "nota": "técnicos, professores e total"
+    "linha": "5 + 8 + 4 + 11 = 28",
+    "nota": "técnicos"
+   },
+   {
+    "linha": "8 + 12 + 20 + 32 = 72",
+    "nota": "professores"
    },
    {
     "linha": "8/28 = 2/7",
@@ -478,7 +476,7 @@
     "nota": "II: falsa (não é 5/6)"
    },
    {
-    "linha": "43/100",
+    "linha": "(11 + 32)/100 = 43/100",
     "nota": "III: verdadeira"
    }
   ],
@@ -492,6 +490,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

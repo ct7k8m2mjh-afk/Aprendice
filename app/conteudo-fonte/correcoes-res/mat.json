@@ -35032,5 +35032,74 @@
    "chave": "Montar a tabela e dividir as estampadas M pelo total M: 24/50.",
    "cuidado": "A palavra sabendo troca o total: são as 50 do tamanho M, não as 150 do lote."
   }
+ },
+ "E4e0d261": {
+  "antes": {
+   "texto": "A pergunta vem ao contrário do que o enunciado conta. O enunciado dá a chance de uma geladeira de cada marca sair com defeito; a pergunta já sabe que a geladeira TEM defeito e quer a chance de ela ser da marca B. Isso é probabilidade condicional: a informação nova encolhe o universo. Agora só contam as geladeiras defeituosas, e dentro desse grupo menor você vê que fatia é da marca B. O jeito mais seguro de enxergar isso é inventar um estoque de 1 000 geladeiras e contar cabeça por cabeça.",
+   "formulas": [
+    "P(defeito) = soma, marca por marca, de (fatia da marca) × (taxa de defeito da marca)",
+    "P(B dado defeito) = P(B e defeito) ÷ P(defeito)"
+   ],
+   "simbolos": [
+    [
+     "P(B | defeito)",
+     "lê-se 'probabilidade de ser da marca B DADO QUE a geladeira tem defeito'. A barra vertical significa 'sabendo que'."
+    ],
+    [
+     "P(B e defeito)",
+     "a chance de as duas coisas valerem ao mesmo tempo: ser da marca B e estar com defeito."
+    ],
+    [
+     "%",
+     "por cento: 5 % é 5 em cada 100, ou seja 0,05."
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Monte um estoque de números fáceis",
+    "conta": "0,40 × 1 000 = 400 | 0,20 × 1 000 = 200 | 0,40 × 1 000 = 400",
+    "porque": "Imagine 1 000 geladeiras: proporção vale para qualquer total, e com 1 000 as contas dão inteiros (marcas A, B e C, nessa ordem).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte as defeituosas de cada marca",
+    "conta": "0,01 × 400 = 4 | 0,01 × 200 = 2 | 0,05 × 400 = 20",
+    "porque": "Cada taxa de defeito vale só para a sua marca: 1% das 400 da A, 1% das 200 da B, 5% das 400 da C.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some as defeituosas",
+    "conta": "4 + 2 + 20 = 26",
+    "porque": "Toda defeituosa veio de uma das três marcas: são 26 em 1 000.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Olhe só a pilha das defeituosas",
+    "conta": "2/26 = 1/13",
+    "porque": "Ela estava com defeito: o universo são as 26 defeituosas, e 2 delas são da marca B; 2 e 26 dividem por 2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confirme em probabilidade",
+    "conta": "0,40 × 0,01 + 0,20 × 0,01 + 0,40 × 0,05 = 0,026 | 0,002/0,026 = 1/13",
+    "porque": "Mesma conta: a chance de ser B e ter defeito (0,20 × 0,01 = 0,002) sobre a chance de ter defeito (0,026). Alternativa C.",
+    "tipo": "calcular"
+   }
+  ],
+  "resposta": "Alternativa C — 1/13",
+  "checagem": "1 ÷ 13 ≈ 0,077, ou seja, cerca de 7,7 % das geladeiras defeituosas são da marca B. Faz sentido: a marca B é só 20 % do estoque e ainda está entre as de menor taxa de defeito (1 %), enquanto a marca C sozinha produz 20 das 26 defeituosas. A fatia de B dentro da pilha tinha mesmo que ser pequena — bem menor que os 20 % que ela ocupa no estoque total.",
+  "erradas": {
+   "A": "3/13 é a chance de a geladeira defeituosa ser da marca A ou da marca B: (4 + 2)/26 = 6/26 = 3/13. A pergunta é só sobre a marca B, que responde por 2 das 26.",
+   "B": "99/487 é a conta virada do avesso: a chance de ser da marca B sabendo que a geladeira NÃO tem defeito, (0,20 × 0,99)/(0,40 × 0,99 + 0,20 × 0,99 + 0,40 × 0,95) = 0,198/0,974 = 99/487. O enunciado diz que a geladeira da Mariana estava com defeito.",
+   "D": "1/400 não confere: o engano mais perto é parar em P(B e defeito) = 0,20 × 0,01 = 1/500, sem dividir por P(defeito) = 0,026. O resultado é 2/26 = 1/13.",
+   "E": "1/26 sai de pôr no numerador a taxa de defeito da marca B (1 em 100, o \"1\") em vez das 2 geladeiras defeituosas dela: 1/26. Na marca B, 1% de 200 = 2; então 2/26 = 1/13."
+  },
+  "armadilha": "Ler a pergunta ao contrário e calcular a marca B entre as geladeiras sem defeito: 0,198/0,974 = 99/487 (alternativa B). Mariana comprou uma com defeito: o universo são as 26 defeituosas.",
+  "essencial": {
+   "pede": "Probabilidade de a geladeira defeituosa ser da marca B.",
+   "chave": "Usar 1 000 geladeiras e olhar só as 26 defeituosas: 2 são da marca B, 2 ÷ 26.",
+   "cuidado": "Parar em B e defeito (2 em 1 000) sem dividir pelo total de defeituosas, 26 em 1 000."
+  }
  }
 }
