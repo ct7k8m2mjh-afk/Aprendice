@@ -781,31 +781,25 @@
     {
      "faz": "Escolha as duplas em sequência",
      "conta": "C(6, 2) × C(4, 2) × C(2, 2) = 15 × 6 × 1 = 90",
-     "porque": "A 1ª dupla sai entre 6 pessoas, a 2ª entre as 4 que sobram e a última fica com as 2 restantes.",
+     "porque": "C(n, p) é a combinação: quantos grupos de p itens se tiram de n, sem ordem. C(6, 2) = (6 × 5)/2 = 15 e C(4, 2) = (4 × 3)/2 = 6 (cada dupla foi contada duas vezes). A 1ª dupla sai entre 6 pessoas, a 2ª entre as 4 que sobram e a última fica com as 2 restantes (um jeito).",
      "tipo": "calcular"
     },
     {
      "faz": "Desconte a ordem das três duplas",
      "conta": "90/6 = 15",
-     "porque": "As mesmas três duplas aparecem em 3! = 6 ordens diferentes na conta anterior, mas formam uma divisão só.",
+     "porque": "As mesmas três duplas aparecem em 3! = 3 × 2 × 1 = 6 ordens na conta anterior (3! é o fatorial de 3: quantas filas se fazem com 3 coisas), mas formam uma divisão só.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça o mesmo com os trios",
-     "conta": "C(6, 3) × C(3, 3) = 20 → 20/2 = 10",
-     "porque": "O 1º trio sai entre 6 pessoas e o 2º é o resto; os dois trios aparecem em 2! = 2 ordens.",
+     "conta": "C(6, 3) × C(3, 3) = 20 × 1 = 20 | 20/2 = 10",
+     "porque": "O 1º trio sai entre 6 pessoas, C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) = 20, e o 2º é o resto (um jeito); os dois trios aparecem em 2! = 2 ordens.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare as quantidades",
-     "conta": "15 − 10 = 5 → 5 formas a mais de duplas",
-     "porque": "Há 15 divisões em duplas e 10 em trios.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "5 a mais de duplas → alternativa B",
-     "porque": "A alternativa que diz exatamente isso é a B.",
+     "conta": "15 − 10 = 5",
+     "porque": "Há 15 divisões em duplas e 10 em trios: as duplas têm 5 formas a mais, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -813,11 +807,11 @@
    "checagem": "Conte os trios de outro jeito: fixe uma pessoa, a Ana; o trio dela é ela mais 2 das outras 5, C(5, 2) = 10, e o outro trio fica determinado. Nas duplas, a Ana tem 5 parceiros e as 4 que sobram formam 3 pares de duplas: 5 × 3 = 15.",
    "erradas": {
     "A": "A inverte a comparação: são 15 formas de duplas e 10 de trios, então as duplas é que têm 5 a mais.",
-    "C": "C inverte o sentido da diferença de 70, que já vem da conta errada da D: são as duplas, e não os trios, que dão mais formas.",
+    "C": "70 sai de não descontar a ordem das equipes: 90 sequências de duplas e 20 de trios, diferença 70; e a C ainda põe os trios na frente. Descontando a ordem: 15 divisões em duplas e 10 em trios, as duplas têm 5 a mais.",
     "D": "70 sai de não dividir pela ordem das equipes: 90 sequências de duplas − 20 sequências de trios = 70. Cada divisão em duplas foi contada 6 vezes e cada divisão em trios 2 vezes.",
     "E": "E não confere: 15 divisões em duplas e 10 em trios não são a mesma quantidade."
    },
-   "armadilha": "As equipes não têm nome: escolher a 1ª, a 2ª e a 3ª dupla conta a mesma divisão 3! = 6 vezes.",
+   "armadilha": "Não descontar a ordem das equipes: 90 sequências de duplas − 20 de trios = 70, alternativa D. As duplas não têm nome: 90/3! = 15 e 20/2! = 10.",
    "alerta": "",
    "essencial": {
     "pede": "Comparar o número de maneiras de dividir 6 pessoas em 3 duplas e em 2 trios.",
@@ -833,7 +827,7 @@
   ],
   "quadro": [
    {
-    "linha": "duplas: 15 × 6 × 1 = 90",
+    "linha": "C(6, 2) × C(4, 2) × C(2, 2) = 15 × 6 × 1 = 90",
     "nota": "escolhas em sequência"
    },
    {
@@ -841,7 +835,7 @@
     "nota": "tira as 3! ordens das duplas"
    },
    {
-    "linha": "trios: 20 × 1 = 20",
+    "linha": "C(6, 3) × C(3, 3) = 20 × 1 = 20",
     "nota": "escolhas em sequência"
    },
    {
@@ -863,7 +857,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P77ae133f": {
   "n": "78",

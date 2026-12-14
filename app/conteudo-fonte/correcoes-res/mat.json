@@ -33259,5 +33259,68 @@
    "chave": "Escolher 2 de 3 (3 jeitos) e 6 de 8 (28 jeitos) e multiplicar as duas escolhas independentes.",
    "cuidado": "As matérias se multiplicam, não se somam. Na Física é mais rápido contar as 2 questões que ficam de fora."
   }
+ },
+ "755b27c3": {
+  "antes": {
+   "texto": "'Pelo menos um enfermeiro' quer dizer 1, 2, 3 ou 4 enfermeiros — quatro casos para contar. É muito mais rápido contar TODAS as equipes possíveis e tirar as únicas proibidas: as que não têm enfermeiro nenhum. Equipe é um grupo sem ordem (o time formado pelas mesmas 4 pessoas é o mesmo time em qualquer ordem), então a ferramenta é combinação, não arranjo.",
+   "formulas": [
+    "C(n, p) = n!/(p! × (n − p)!)",
+    "pelo menos um = total − nenhum"
+   ],
+   "simbolos": [
+    [
+     "C(12,4)",
+     "combinação: de quantos jeitos escolher 4 pessoas entre 12 quando a ordem não importa"
+    ],
+    [
+     "C(8,4)",
+     "combinação: de quantos jeitos escolher 4 pessoas entre os 8 que não são enfermeiros"
+    ],
+    [
+     "n!",
+     "fatorial de n — o produto de n por todos os inteiros abaixo dele até 1; 4! = 4 × 3 × 2 × 1 = 24"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte as pessoas da unidade",
+    "conta": "4 + 2 + 2 + 2 + 1 + 1 = 12 pessoas, sendo 4 enfermeiros e 12 − 4 = 8 não enfermeiros",
+    "porque": "São 4 enfermeiros, 2 clínicos gerais, 2 pediatras, 2 ginecologistas, 1 psicólogo e 1 dentista. Essa soma é o alicerce da questão: errar aqui estraga tudo o que vem depois.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte todas as equipes de 4 pessoas",
+    "conta": "C(12, 4) = (12 × 11 × 10 × 9)/(4 × 3 × 2 × 1) = 11 880/24 = 495",
+    "porque": "Escolher 4 entre 12 sem olhar a ordem é combinação. Divide-se por 4! = 24 justamente porque as 24 ordens das mesmas 4 pessoas formam uma única equipe.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte as equipes proibidas, as sem nenhum enfermeiro",
+    "conta": "C(8, 4) = (8 × 7 × 6 × 5)/24 = 1 680/24 = 70",
+    "porque": "Uma equipe sem enfermeiro só pode ser montada com os 8 profissionais que não são enfermeiros. Essas 70 equipes são as únicas que desobedecem à condição.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Subtraia",
+    "conta": "495 − 70 = 425",
+    "porque": "Toda equipe ou tem pelo menos um enfermeiro ou não tem nenhum: não existe terceira possibilidade. Logo, tirar as 70 do total deixa exatamente as equipes que o enunciado quer.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — 425 maneiras de compor a equipe.",
+  "checagem": "Caminho longo, caso a caso, para conferir: exatamente 1 enfermeiro, C(4,1) × C(8,3) = 4 × 56 = 224; exatamente 2, C(4,2) × C(8,2) = 6 × 28 = 168; exatamente 3, C(4,3) × C(8,1) = 4 × 8 = 32; os 4 enfermeiros, C(4,4) = 1. Somando: 224 + 168 + 32 + 1 = 425 (confere) — bate com a subtração.",
+  "erradas": {
+   "A": "95 não confere. Chega perto quem separa por número de enfermeiros e esquece de escolher quais enfermeiros entram: C(8, 3) + C(8, 2) + C(8, 1) + C(8, 0) = 56 + 28 + 8 + 1 = 93. O teste que derruba: só as equipes com exatamente 1 enfermeiro já são C(4, 1) × C(8, 3) = 4 × 56 = 224, mais que 95. O total certo é 495 − 70 = 425.",
+   "B": "285 = 495 − 210 usa C(10,4) = 210 equipes sem enfermeiro. Mas sem os 4 enfermeiros sobram 8 pessoas, e C(8,4) = 70.",
+   "C": "Desconta as 70 equipes sem enfermeiro duas vezes: 495 − 70 − 70 = 355. A subtração é uma só: as equipes sem enfermeiro formam um único grupo de 70.",
+   "E": "Não pode nem ser resposta: existem apenas 495 equipes de 4 pessoas na unidade, e 920 é maior que isso. O caminho que chega nesse número é somar onde se deveria subtrair, contando o total duas vezes: 495 + 495 − 70 = 920."
+  },
+  "armadilha": "Descontar duas vezes as equipes sem enfermeiro: 495 − 70 − 70 = 355, alternativa C. As 70 equipes sem enfermeiro são um grupo só e saem uma vez: 495 − 70 = 425.",
+  "essencial": {
+   "pede": "De quantas maneiras compor uma equipe de 4 pessoas com pelo menos um enfermeiro, entre as 12.",
+   "chave": "Complementar: todas as equipes C(12,4) = 495 menos as sem enfermeiro, C(8,4) = 70.",
+   "cuidado": "O grupo sem enfermeiro tem 8 pessoas (12 − 4). Subtraia as 70 equipes uma só vez."
+  }
  }
 }

@@ -604,33 +604,33 @@
    "pista": "Com quem pode ficar a camisa 5?",
    "passos": [
     {
-     "faz": "5 com o pai",
-     "conta": "Henrique completa com 2 de {2, 3, 4, 6, 7}: C(5, 2) = 10; Gustavo leva as 3 restantes",
-     "porque": "Distribuição fica determinada.",
+     "faz": "Caso 1: a 5 fica com o pai",
+     "conta": "C(5, 2) = (5 × 4)/2 = 10",
+     "porque": "Gustavo não pode ter a 5, então ela fica com o pai ou com Henrique: dois casos. Aqui, com o pai. Henrique já tem a 1 e escolhe mais 2 entre 2, 3, 4, 6 e 7, sem ordem. C(n, p) é a combinação: quantos grupos de p itens se tiram de n, sem ordem. 5 × 4 conta cada dupla duas vezes. Gustavo leva as 3 que sobram, um jeito só.",
      "tipo": "calcular"
     },
     {
-     "faz": "5 com Henrique",
-     "conta": "Henrique: 1, 5 e mais 1 de 5 → 5 | Gustavo: 3 das 4 restantes → C(4, 3) = 4 → 20",
-     "porque": "A que sobra vai para o pai.",
+     "faz": "Caso 2: a 5 fica com Henrique",
+     "conta": "C(5, 1) × C(4, 3) = 5 × 4 = 20",
+     "porque": "Henrique tem a 1 e a 5 e escolhe mais 1 entre 2, 3, 4, 6 e 7 (5 jeitos). Sobram 4 camisas; Gustavo escolhe 3, o que é deixar 1 de fora (4 jeitos), e a última vai para o pai. Cada escolha de Henrique combina com cada uma de Gustavo: multiplica.",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "10 + 20 = 30 → alternativa D",
-     "porque": "Casos disjuntos.",
+     "conta": "10 + 20 = 30",
+     "porque": "A 5 fica com o pai ou com Henrique, nunca com os dois: os casos se somam. 30 é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 30.",
    "checagem": "Pelo complementar: sem a regra da 5, Henrique escolhe 2 de 6 (15) e Gustavo 3 de 4 (4): 60; com Gustavo pegando a 5: Henrique 2 de 5 sem a 5 (10) e Gustavo 5 + 2 de 3 (3): 30; 60 − 30 = 30.",
    "erradas": {
-    "A": "Quem marca A tira a camisa 5 de Henrique, e não de Gustavo. Henrique escolhe 2 entre 2, 3, 4, 6 e 7 (10 modos). Gustavo escolhe 3 das 4 restantes, entre elas a 5 (4 modos): 10 · 4 = 40. Mas quem não pode ter a 5 é Gustavo.",
+    "A": "Quem marca A tira a camisa 5 de Henrique, e não de Gustavo. Henrique escolhe 2 entre 2, 3, 4, 6 e 7 (10 modos). Gustavo escolhe 3 das 4 restantes, entre elas a 5 (4 modos): 10 × 4 = 40. Mas quem não pode ter a 5 é Gustavo.",
     "B": "Quem marca B erra o caso em que a 5 fica com o pai. Deixa a 5 entre as opções de Henrique e conta 2 de 6 (15 modos), e não 2 de 5 (10 modos). Somando os 20 modos da 5 com Henrique: 15 + 20 = 35.",
-    "C": "45 não confere: os casos dão 10 + 20 = 30.",
-    "E": "Sem a restrição da camisa 5 (Henrique já com a 1), há 60 distribuições. Quem marca E desconta só 10 casos com a 5 em Gustavo. Esquece que Gustavo, já com a 5, ainda escolhe 2 de 3 (3 modos). São 10 · 3 = 30 casos, então 60 − 30 = 30."
+    "C": "45 não confere: sem a regra da 5 há C(6, 2) × C(4, 3) = 15 × 4 = 60 distribuições, e em 30 delas Gustavo fica com a 5; sobram 60 − 30 = 30, não 45.",
+    "E": "Sem a restrição da camisa 5 (Henrique já com a 1), há 60 distribuições. Quem marca E desconta só 10 casos com a 5 em Gustavo. Esquece que Gustavo, já com a 5, ainda escolhe 2 de 3 (3 modos). São 10 × 3 = 30 casos, então 60 − 30 = 30."
    },
-   "armadilha": "Esquecer que a camisa 5 pode ficar com Henrique.",
+   "armadilha": "Aplicar a regra da camisa 5 a Henrique em vez de Gustavo: Henrique escolhe 2 entre 2, 3, 4, 6 e 7 (10 jeitos) e Gustavo 3 das 4 restantes (4 jeitos), 10 × 4 = 40, alternativa A. Quem não pode ter a 5 é Gustavo.",
    "alerta": "",
    "essencial": {
     "pede": "De quantas maneiras distribuir.",
@@ -646,15 +646,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(5, 2) = 10",
+    "linha": "C(5, 2) = (5 × 4)/2 = 10",
     "nota": "5 com o pai"
    },
    {
-    "linha": "5 × 4 = 20",
+    "linha": "C(5, 1) × C(4, 3) = 5 × 4 = 20",
     "nota": "5 com Henrique"
    },
    {
-    "linha": "30",
+    "linha": "10 + 20 = 30",
     "nota": "total"
    }
   ],
@@ -668,7 +668,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf7ac7be7": {
   "n": "74",

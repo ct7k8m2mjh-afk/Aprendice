@@ -143,42 +143,36 @@
     {
      "faz": "Conte as frutas",
      "conta": "C(5, 3) + C(5, 4) + C(5, 5) = 10 + 5 + 1 = 16",
-     "porque": "No mínimo três tipos.",
+     "porque": "No mínimo três = 3, 4 ou 5 tipos de fruta; cada salada cai em um só desses casos, então se somam. C(n, p) é a combinação: quantos grupos de p itens se tiram de n, sem ordem. C(5, 3) = (5 × 4 × 3)/(3 × 2 × 1) = 10. Escolher 4 de 5 é deixar 1 de fora (5 jeitos), e pegar as 5 é um jeito só.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a equação",
-     "conta": "16 × C(n, 2) = 96 → C(n, 2) = 6",
-     "porque": "Princípio multiplicativo.",
+     "conta": "16 × C(n, 2) = 96 → C(n, 2) = 96/16 = 6",
+     "porque": "Cada um dos 16 grupos de frutas combina com cada dupla de oleaginosas, por isso multiplica; o enunciado diz que são 96 saladas.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache n",
      "conta": "n(n − 1)/2 = 6 → n(n − 1) = 12 → n = 4",
-     "porque": "4 × 3 = 12.",
+     "porque": "Duplas sem ordem entre n: n escolhas para a 1ª, n − 1 para a 2ª, e divide por 2 porque cada dupla foi contada duas vezes. n é inteiro positivo, e o inteiro que vezes o anterior dá 12 é 4 (4 × 3 = 12).",
      "tipo": "calcular"
     },
     {
      "faz": "Classifique",
-     "conta": "4 = 2²",
-     "porque": "Quadrado perfeito.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "quadrado perfeito",
-     "porque": "É a alternativa D.",
+     "conta": "4 = 2 × 2 = 2²",
+     "porque": "Quadrado perfeito é o quadrado de um número inteiro; 4 é o quadrado de 2. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D: n = 4, que é um quadrado perfeito.",
    "checagem": "Com 4 oleaginosas há 6 duplas; 16 × 6 = 96 saladas.",
    "erradas": {
-    "A": "4 não é divisível por 3: 4 = 3 + 1.",
-    "B": "4 não é múltiplo de 5.",
-    "C": "4 não é primo: é divisível por 2."
+    "A": "Quem marca A acha n = 3: conta as duplas de oleaginosas com ordem, 16 × n(n − 1) = 96, n(n − 1) = 6, n = 3. Mas a dupla não tem ordem: n(n − 1)/2 = 6 dá n = 4, e 4 não é divisível por 3.",
+    "B": "Nenhum caminho comum dá n múltiplo de 5. Teste: com n = 5 seriam 16 × C(5, 2) = 16 × 10 = 160 saladas, não 96.",
+    "C": "Quem marca C chega a n = 3, que é primo, contando as duplas de oleaginosas com ordem: n(n − 1) = 6. Sem ordem, n(n − 1)/2 = 6 dá n = 4, que não é primo (4 = 2 × 2)."
    },
-   "armadilha": "Contar só as escolhas de exatamente três frutas (10): “no mínimo três” inclui quatro e cinco.",
+   "armadilha": "Contar as duplas de oleaginosas com ordem: 16 × n(n − 1) = 96 dá n(n − 1) = 6 e n = 3, que é divisível por 3 e primo (alternativas A e C). Castanha com amêndoa é a mesma salada que amêndoa com castanha: divide por 2, e n = 4.",
    "alerta": "",
    "essencial": {
     "pede": "a natureza do número n",
@@ -199,19 +193,15 @@
    },
    {
     "linha": "16 × C(n, 2) = 96",
-    "nota": ""
-   },
-   {
-    "linha": "C(n, 2) = 6",
-    "nota": ""
+    "nota": "96 saladas"
    },
    {
     "linha": "n(n − 1) = 12",
     "nota": ""
    },
    {
-    "linha": "n = 4 = 2²",
-    "nota": ""
+    "linha": "4 = 2 × 2 = 2²",
+    "nota": "quadrado perfeito"
    }
   ],
   "visual": {
@@ -229,7 +219,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0010"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P232b3260": {
   "n": "72",
