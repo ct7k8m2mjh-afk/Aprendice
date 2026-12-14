@@ -259,6 +259,15 @@ Nenhum problema de conteúdo; todos são do motor ou da tela e ficam para a coor
 - **baixa:** marca-texto do resultado curto e deslocado; 7 da letra à mão parece "?"; 4 colado no radical (4√3); traço da raiz solto em ℓ√2 (resumo de M09.1); "Transformações geométricas" sem frase de descrição na lista do tema.
 - Sem erro de console, rolagem lateral ou animação travada.
 
+## Tela M10 (P7573dc94, Pa9eb23da, P2b37326b, P95be1d90, P3589710e, Pdde3119a, P947f7dc9, Pf2f01bff, Peb50d44c, Pbb6c4644; só computador, 1280 e 1440, claro e escuro)
+
+- **alta, motor (para a coordenação):** Pa9eb23da, "4√2(√3 + 3)/3" sai desenhado errado: o 2 sai de baixo da raiz e vai para o numerador (na animação, na resposta e na pegadinha). O dado está certo; o motor lê mal raiz seguida de parêntese.
+- **alta, letra à mão (para a coordenação):** o L maiúsculo da fonte manuscrita sai igual a "(" ("a = (/2" em P3589710e); o J (joule) sai igual a "]" (Pbb6c4644).
+- **média, conteúdo, corrigido:** "·" na resposta e na checagem de Pbb6c4644 (agora "×"); notas "oposto/adjacente" de P95be1d90 (agora "tangente de α em AOH" e "tangente de β em COH").
+- **média, motor:** fração dentro de parênteses na conta fica na linha ("1 + ab/d²", P3589710e); o risco que cancela 5/6 cai na barra (P95be1d90); "y = a + b · sen(cx)" na lista do tema (resumo, não vem de res/).
+- **baixa:** marca-texto deslocado; frações coladas no passo 5 de Pf2f01bff; "sin" em letra de texto no meio da conta à mão (Pdde3119a); em 1440, conta quebrada com a linha de baixo começando por "−", "+" ou "=".
+- Sem erro de console, rolagem lateral, animação travada ou botão sem resposta.
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
