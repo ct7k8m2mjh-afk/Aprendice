@@ -258,7 +258,7 @@
     "texto": "A diagonal divide a praça em dois triângulos retângulos de catetos 300 e 400 e hipotenusa 500. Cada poste é o pé da altura de um desses triângulos. A relação 'cateto² = hipotenusa × projeção' diz a que distância cada pé fica do canto de baixo à esquerda; a distância entre os postes é a diferença.",
     "formulas": [
      "diagonal: d² = 300² + 400²",
-     "cateto² = hipotenusa × projeção desse cateto, logo projeção = cateto² ÷ hipotenusa"
+     "cateto² = hipotenusa × projeção desse cateto, logo projeção = cateto²/hipotenusa"
     ],
     "simbolos": [
      [
@@ -282,13 +282,13 @@
     {
      "faz": "Posicione A pela projeção do lado de 300",
      "conta": "m = 300²/500 → m = 90000/500 = 180",
-     "porque": "No triângulo de cima, o lado de 300 parte do canto de baixo à esquerda; sua projeção na diagonal vai desse canto até A.",
+     "porque": "A é o pé da perpendicular que sai do canto de cima à esquerda até a diagonal: é a altura do triângulo de cima (catetos 300 e 400, hipotenusa 500). Cateto² = hipotenusa × projeção (sai da semelhança entre o triângulo menor e o grande); a projeção do lado de 300 é o pedaço da diagonal entre o canto de baixo à esquerda e A, então m = 300²/500.",
      "tipo": "calcular"
     },
     {
      "faz": "Posicione B pela projeção do lado de 400",
      "conta": "n = 400²/500 → n = 160000/500 = 320",
-     "porque": "No triângulo de baixo, o lado de 400 também parte do canto de baixo à esquerda; sua projeção vai desse canto até B.",
+     "porque": "B é o pé da perpendicular que sai do canto de baixo à direita. No triângulo de baixo, o lado de 400 também parte do canto de baixo à esquerda; pela mesma relação, sua projeção vai desse canto até B.",
      "tipo": "calcular"
     },
     {
@@ -299,48 +299,60 @@
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "AB = 140 m → alternativa E",
-     "porque": "A pergunta é a distância entre os postes.",
+     "conta": "",
+     "porque": "Os postes ficam a 140 m um do outro: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 140 m",
    "checagem": "Pela simetria do retângulo, B fica a 180 m do canto de cima à direita, assim como A fica a 180 m do canto de baixo à esquerda. Então AB = 500 − 2 × 180 = 140 m. Fecha.",
    "erradas": {
-    "A": "180 m sai de parar na primeira projeção: 300² ÷ 500 = 180 é a distância de A até o canto, e não até B.",
-    "B": "320 m sai de parar na segunda projeção: 400² ÷ 500 = 320 é a distância de B até o canto, e não até A.",
+    "A": "180 m sai de parar na primeira projeção: 300²/500 = 180 é a distância de A até o canto de baixo à esquerda, e não até B.",
+    "B": "320 m sai de parar na segunda projeção: 400²/500 = 320 é a distância de B até o canto de baixo à esquerda, e não até A.",
     "C": "500 m é a diagonal inteira, de canto a canto; os postes ficam dentro dela.",
-    "D": "250 m sai de tomar o ponto médio da diagonal (500 ÷ 2); nenhum poste está no centro da praça."
+    "D": "250 m sai de tomar o ponto médio da diagonal, 500/2 = 250; nenhum poste está no centro da praça."
    },
-   "armadilha": "Responder uma das projeções (180 ou 320) em vez da diferença entre elas.",
+   "armadilha": "Parar na projeção do lado de 400, 400²/500 = 320 m (alternativa B): é a distância de B até o canto, e não até A. A distância pedida é a diferença, 320 − 180 = 140 m.",
    "alerta": "",
    "essencial": {
     "pede": "A distância entre os pés das alturas traçadas dos dois cantos até a diagonal.",
-    "chave": "Projeções 300² ÷ 500 = 180 e 400² ÷ 500 = 320 a partir do mesmo canto; AB = 320 − 180 = 140 m.",
+    "chave": "Projeções 300²/500 = 180 e 400²/500 = 320 a partir do mesmo canto; AB = 320 − 180 = 140 m.",
     "cuidado": "Meça as duas projeções a partir do mesmo vértice antes de subtrair."
    }
   },
   "caminhos": [
    {
     "nome": "simetria",
-    "ideia": "Cada poste fica a 300² ÷ 500 = 180 m de uma ponta da diagonal; AB = 500 − 2 × 180 = 140 m."
+    "ideia": "Cada poste fica a 300²/500 = 180 m de uma ponta da diagonal; AB = 500 − 2 × 180 = 140 m."
    }
   ],
   "quadro": [
    {
-    "linha": "d² = 300² + 400² = 250000 → d = 500",
+    "linha": "d² = 300² + 400²",
     "nota": "diagonal por Pitágoras"
    },
    {
-    "linha": "m = 300²/500 = 180",
+    "linha": "d = 500",
+    "nota": "hipotenusa dos dois triângulos"
+   },
+   {
+    "linha": "m = 300²/500",
     "nota": "projeção do lado de 300 (até A)"
    },
    {
-    "linha": "n = 400²/500 = 320",
+    "linha": "m = 90000/500 = 180",
+    "nota": "A fica a 180 m do canto"
+   },
+   {
+    "linha": "n = 400²/500",
     "nota": "projeção do lado de 400 (até B)"
    },
    {
-    "linha": "AB = 320 − 180 = 140",
+    "linha": "n = 160000/500 = 320",
+    "nota": "B fica a 320 m do canto"
+   },
+   {
+    "linha": "AB = 140",
     "nota": "diferença das posições"
    }
   ],
@@ -354,7 +366,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbe10c097": {
   "n": "13",

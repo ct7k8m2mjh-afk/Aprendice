@@ -828,8 +828,8 @@
     "texto": "A base do retângulo é o segmento DE e a largura é a altura de D (ou de E) em relação ao lado AC. Tudo sai do triângulo AMD: M é o centro, D é o ponto de tangência, então MD é perpendicular a AB. Como o ângulo A mede 60°, AMD é um triângulo 30-60-90 com hipotenusa AM = 4 cm.",
     "formulas": [
      "raio no ponto de tangência é perpendicular ao lado",
-     "no triângulo retângulo: cateto adjacente = hipotenusa × cos, cateto oposto = hipotenusa × sen",
-     "cos 60° = 1/2 ; sen 60° = (√3)/2"
+     "no triângulo 30°-60°-90°, o lado oposto a 30° é metade da hipotenusa",
+     "Pitágoras: hipotenusa² = cateto² + cateto²"
     ],
     "simbolos": [
      [
@@ -841,8 +841,8 @@
       "pontos onde a semicircunferência toca AB e BC"
      ],
      [
-      "AD",
-      "distância de A até o ponto de tangência D"
+      "P",
+      "pé da perpendicular de D até AC, canto do retângulo"
      ]
     ]
    },
@@ -850,44 +850,50 @@
    "passos": [
     {
      "faz": "Ache AD no triângulo AMD",
-     "conta": "AD = AM × cos 60° → AD = 4 × 1/2 → AD = 2 cm",
-     "porque": "AMD é retângulo em D e AM = 8/2 = 4 cm. AD é o cateto junto ao ângulo de 60°.",
+     "conta": "AM = 8/2 = 4 | AD = 4/2 = 2 cm",
+     "porque": "M é o meio de AC, então AM = 8/2. MD é raio e chega ao ponto de tangência D; o raio no ponto de tangência é perpendicular ao lado, então AMD é retângulo em D. O ângulo A mede 60° (ABC é equilátero), logo o ângulo em M mede 30°; AD, de frente para 30°, é metade da hipotenusa AM (sen 30° = 1/2).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o canto P do retângulo",
+     "conta": "AP = 2/2 = 1 cm",
+     "porque": "Chame de P o pé da perpendicular de D até AC (canto de baixo do retângulo). No triângulo APD, retângulo em P, o ângulo A é 60° e o ângulo em D é 30°; AP fica de frente para 30°, então é metade de AD.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a largura do retângulo",
-     "conta": "largura = AD × sen 60° → 2 × (√3)/2 → largura = √3 cm",
-     "porque": "A largura é a altura de D até AC. No triângulo de hipotenusa AD e ângulo de 60° em A, essa altura é o cateto oposto.",
+     "conta": "DP² = 2² − 1² = 3 → DP = √3 cm",
+     "porque": "A largura é DP, a altura de D sobre AC; sai de Pitágoras no triângulo APD, de hipotenusa AD = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a base DE",
-     "conta": "projeção de AD sobre AC = 2 × cos 60° = 1 → DE = 8 − 1 − 1 → DE = 6 cm",
-     "porque": "Por simetria, a ponta de cada lado do retângulo fica 1 cm para dentro de A e de C; o que sobra de AC é a base.",
+     "conta": "DE = 8 − 1 − 1 = 6 cm",
+     "porque": "A figura é simétrica em relação a M, então E também fica 1 cm para dentro de C. A base é AC menos 1 cm de cada ponta.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida base por largura",
-     "conta": "6/(√3) → (6√3)/3 → 2√3",
+     "conta": "6/√3 → (6√3)/3 → 2√3",
      "porque": "A ordem pedida é base e depois largura. Multiplique em cima e embaixo por √3 para tirar a raiz do denominador.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "razão = 2√3 → alternativa D",
-     "porque": "A razão base/largura é 2√3, que é a alternativa D.",
+     "conta": "",
+     "porque": "A razão base/largura é 2√3: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 2√3",
    "checagem": "Confira pelo raio: MD é a distância de M ao lado AB, AM × sen 60° = 2√3. Pelo Pitágoras, D está √3 acima de AC e 4 − 1 = 3 à esquerda de M: √(3 + 9) = √12 = 2√3. Fecha com o raio.",
    "erradas": {
-    "A": "(√6)/2 ≈ 1,22 não confere: a base mede 6 cm e a largura √3 cm, e 6/(√3) = 2√3 ≈ 3,46.",
-    "B": "(√3)/6 sai de inverter a ordem: largura ÷ base = (√3)/6. A questão pede base ÷ largura.",
-    "C": "(√6)/3 ≈ 0,82 não confere: daria uma base menor que a largura, mas no desenho e na conta a base (6 cm) é bem maior que a largura (√3 cm).",
-    "E": "√6 ≈ 2,45 não confere: com base 6 e largura √3, a razão é 6/(√3) ≈ 3,46, não 2,45."
+    "A": "√6/2 ≈ 1,22: a base mede 6 cm e a largura √3 cm, e 6/√3 = 2√3 ≈ 3,46.",
+    "B": "√3/6 sai de inverter a ordem: largura/base = √3/6. A questão pede base/largura.",
+    "C": "√6/3 ≈ 0,82 é menor que 1, o que daria base menor que a largura, mas a base mede 6 cm e a largura √3 cm.",
+    "E": "√6 ≈ 2,45: com base 6 cm e largura √3 cm, a razão é 6/√3 = 2√3 ≈ 3,46."
    },
-   "armadilha": "A largura do retângulo não é o raio MD (2√3 cm): é a altura do ponto D sobre AC, que mede √3 cm.",
+   "armadilha": "Inverter a ordem pedida: largura/base = √3/6 (alternativa B). A questão pede base/largura, 6/√3 = 2√3.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre a base e a largura do retângulo DE-AC.",
@@ -904,22 +910,26 @@
   "quadro": [
    {
     "linha": "AM = 8/2 = 4",
-    "nota": "M é ponto médio de AC"
+    "nota": "M é o meio de AC"
    },
    {
-    "linha": "AD = 4 × 1/2 = 2",
-    "nota": "cateto junto ao 60°"
+    "linha": "AD = 4/2 = 2 cm",
+    "nota": "oposto a 30° no triângulo AMD"
    },
    {
-    "linha": "largura = 2 × (√3)/2 = √3",
-    "nota": "altura de D sobre AC"
+    "linha": "AP = 2/2 = 1 cm",
+    "nota": "oposto a 30° no triângulo APD"
    },
    {
-    "linha": "base = 8 − 2 × 1 = 6",
-    "nota": "tira 1 cm de cada ponta"
+    "linha": "DP = √3 cm",
+    "nota": "largura, por Pitágoras"
    },
    {
-    "linha": "6/(√3) = (6√3)/3 = 2√3",
+    "linha": "DE = 8 − 1 − 1 = 6 cm",
+    "nota": "base"
+   },
+   {
+    "linha": "2√3",
     "nota": "racionaliza"
    }
   ],
@@ -933,7 +943,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcb9db07e": {
   "n": "77",

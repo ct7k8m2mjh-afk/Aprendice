@@ -339,25 +339,19 @@
     {
      "faz": "Monte o triângulo retângulo",
      "conta": "hipotenusa: R + r | cateto horizontal: R | cateto vertical: R − r",
-     "porque": "Diferença de alturas dos centros: R − r.",
+     "porque": "Ligue o centro de um círculo grande ao centro do pequeno. Cada centro fica acima da reta à altura do próprio raio, então a diferença vertical é R − r. Os dois grandes se tocam, seus centros distam 2R, e o pequeno, no meio, fica a R de cada um na horizontal. Círculos que se tocam (tangentes): a distância entre os centros é a soma dos raios, R + r, a hipotenusa.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique Pitágoras",
      "conta": "(R + r)² = R² + (R − r)² → R² + 2Rr + r² = R² + R² − 2Rr + r²",
-     "porque": "Desenvolvendo os quadrados.",
+     "porque": "Pitágoras: hipotenusa² = soma dos quadrados dos catetos. Depois desenvolva cada quadrado: (R + r)² = R² + 2Rr + r² e (R − r)² = R² − 2Rr + r².",
      "tipo": "calcular"
     },
     {
-     "faz": "Simplifique",
-     "conta": "4Rr = R² → R = 4r",
-     "porque": "Cancelando R² e r² e dividindo por R.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "R/r = 4 → alternativa C",
-     "porque": "É a razão pedida.",
+     "faz": "Simplifique até a razão",
+     "conta": "2Rr = R² − 2Rr → 4Rr = R² → 4r = R → R/r = 4",
+     "porque": "R² e r² aparecem dos dois lados e se cancelam, sobrando 2Rr = R² − 2Rr. O −2Rr passa para a esquerda somando: 4Rr = R². Divida os dois lados por R e depois por r. A razão é 4, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -368,7 +362,7 @@
     "B": "√10 não confere: com r = 1 e R = √10 ≈ 3,16, (R + r)² ≈ 17,3, e R² + (R − r)² ≈ 14,7.",
     "D": "2√5 não confere: com r = 1 e R = 2√5 ≈ 4,47, (R + r)² ≈ 29,9, e R² + (R − r)² ≈ 32,1."
    },
-   "armadilha": "Usar R + r como cateto vertical: os centros estão às alturas R e r acima da reta, e a diferença é R − r.",
+   "armadilha": "Tomar como cateto vertical a altura do centro grande, R, esquecendo que o centro pequeno também está acima da reta: (R + r)² = R² + R² dá R/r ≈ 2,4, valor que não está nas alternativas. O cateto vertical é a diferença das alturas, R − r, e a razão é 4.",
    "alerta": "",
    "essencial": {
     "pede": "A razão R/r.",
@@ -385,7 +379,7 @@
   "quadro": [
    {
     "linha": "(R + r)² = R² + (R − r)²",
-    "nota": "pitágoras"
+    "nota": "Pitágoras"
    },
    {
     "linha": "R² + 2Rr + r² = R² + R² − 2Rr + r²",
@@ -397,7 +391,7 @@
    },
    {
     "linha": "4Rr = R²",
-    "nota": "2Rr passa somando"
+    "nota": "−2Rr passa somando"
    },
    {
     "linha": "4r = R",
@@ -405,7 +399,7 @@
    },
    {
     "linha": "R/r = 4",
-    "nota": "razão pedida"
+    "nota": "divide por r"
    }
   ],
   "visual": null,
@@ -418,7 +412,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0020"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P35d84317": {
   "n": "46",
@@ -450,47 +447,47 @@
    "passos": [
     {
      "faz": "Aplique Pitágoras",
-     "conta": "a²q⁴ = a² + a²q² → q⁴ − q² − 1 = 0",
-     "porque": "Dividindo por a².",
+     "conta": "(aq²)² = a² + (aq)² → a²q⁴ = a² + a²q² → q⁴ − q² − 1 = 0",
+     "porque": "Em uma progressão geométrica (PG), cada termo é o anterior vezes a razão q. Como a é o menor lado, q > 1 e os lados são a, aq e aq². O maior, aq², é a hipotenusa, e Pitágoras diz que o quadrado dela é a soma dos quadrados dos catetos. Dividindo tudo por a² e passando os termos para a esquerda, sobra uma equação só em q.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva em q²",
-     "conta": "q² = (1 + √5)/2",
-     "porque": "Raiz positiva da equação do 2º grau em q².",
+     "conta": "q² = (1 ± √(1 + 4))/2 → q² = (1 + √5)/2",
+     "porque": "Chamando q² de t, a equação fica t² − t − 1 = 0, do 2º grau. A fórmula de Bhaskara com os coeficientes 1, −1 e −1 dá t = (1 ± √(1 + 4))/2. Com o sinal de menos o resultado é negativo, e q² não pode ser negativo.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a área",
      "conta": "A = a² × q/2 = a² × √((1 + √5)/2)/2",
-     "porque": "Catetos a e aq.",
+     "porque": "A área do triângulo retângulo é a metade do produto dos catetos, a e aq. O q é a raiz quadrada do q² do passo anterior.",
      "tipo": "calcular"
     },
     {
      "faz": "Ajuste a forma",
-     "conta": "√((1 + √5)/2)/2 = √((1 + √5)/8) = √((2 + 2√5)/16) = √(2√5 + 2)/4",
-     "porque": "Levando o 2 para dentro da raiz e multiplicando por 2/2.",
+     "conta": "A = a² × √((1 + √5)/8) → A = a² × √((2 + 2√5)/16) → A = a² × √(2√5 + 2)/4",
+     "porque": "O 2 de fora entra na raiz como 4, porque 2 = √4: (1 + √5)/2 dividido por 4 dá (1 + √5)/8. Multiplicando em cima e embaixo por 2, o denominador vira 16, e √16 = 4 sai da raiz.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "A = a² × √(2√5 + 2)/4 → alternativa A",
-     "porque": "Expressão da área.",
+     "conta": "",
+     "porque": "A área é a² × √(2√5 + 2)/4: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — A = a² × √(2√5 + 2)/4",
    "checagem": "Em decimal, com a = 1: q² ≈ 1,618, q ≈ 1,272; área ≈ 0,636. Pela alternativa A: √(4,472 + 2)/4 = √6,472/4 ≈ 2,544/4 ≈ 0,636.",
    "erradas": {
-    "B": "Com a = 1 daria ≈ 0,393, e a área é ≈ 0,636. Sai de montar Pitágoras com a como hipotenusa (q⁴ + q² − 1 = 0, q² = (√5 − 1)/2) e manter a área a² × q/2.",
-    "C": "Quem marca C calcula a área como produto dos catetos, a × aq = a²q, e esquece de dividir por 2. Com a = 1, sai 1,272 em vez de 0,636.",
-    "D": "Quem marca D toma a como hipotenusa: q⁴ + q² − 1 = 0 dá q² = (√5 − 1)/2. Depois mantém a e aq como catetos, esquece de dividir por 2 e chega a a²q ≈ 0,786. Mas a é o menor lado; a hipotenusa é aq²."
+    "B": "Vem de errar o sinal ao passar o q² para o outro lado: q⁴ + q² − 1 = 0, que dá q² = (√5 − 1)/2 ≈ 0,618 e q ≈ 0,786. Com a área a² × q/2 sai a² × √(2√5 − 2)/4. Mas esse q é menor que 1, e a razão tem de ser maior que 1, porque a é o menor lado.",
+    "C": "Vem de calcular a área como o produto dos catetos, a × aq = a²q, sem dividir por 2: com a = 1, sai cerca de 1,272 em vez de 0,636. A área do triângulo retângulo é a metade do produto dos catetos.",
+    "D": "Vem de dois enganos juntos: errar o sinal ao passar o q² (q⁴ + q² − 1 = 0, q² = (√5 − 1)/2) e esquecer de dividir o produto dos catetos por 2, chegando a a²q = a² × √(2√5 − 2)/2. A razão q tem de ser maior que 1, porque a é o menor lado, e a área é a metade do produto dos catetos."
    },
-   "armadilha": "Esquecer a divisão por 2 da área do triângulo (alternativa C dá o valor de q).",
+   "armadilha": "Esquecer de dividir por 2 o produto dos catetos: a área sairia a²q = a² × √(2√5 + 2)/2, alternativa C. A área do triângulo retângulo é a metade desse produto: a² × √(2√5 + 2)/4.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo em função do menor lado.",
-    "chave": "q² = (1 + √5)/2; A = a²q/2 = a²√(2√5 + 2)/4.",
+    "chave": "q² = (1 + √5)/2 e A = a²q/2 = a²√(2√5 + 2)/4.",
     "cuidado": "A hipotenusa é o maior termo, aq²."
    }
   },
@@ -503,11 +500,7 @@
   "quadro": [
    {
     "linha": "(aq²)² = a² + (aq)²",
-    "nota": "pitágoras"
-   },
-   {
-    "linha": "a²q⁴ = a² + a²q²",
-    "nota": "desenvolve"
+    "nota": "Pitágoras: a hipotenusa é aq²"
    },
    {
     "linha": "q⁴ − q² − 1 = 0",
@@ -515,26 +508,22 @@
    },
    {
     "linha": "q² = (1 + √5)/2",
-    "nota": "bhaskara em q²"
+    "nota": "Bhaskara, raiz positiva"
    },
    {
-    "linha": "A = (a² × q)/2",
+    "linha": "A = a² × q/2 = a² × √((1 + √5)/2)/2",
     "nota": "metade do produto dos catetos"
    },
    {
-    "linha": "A = (a² × √((1 + √5)/2))/2",
-    "nota": "substitui q"
-   },
-   {
     "linha": "A = a² × √((1 + √5)/8)",
-    "nota": "2 entra na raiz"
+    "nota": "o 2 entra na raiz como 4"
    },
    {
     "linha": "A = a² × √((2 + 2√5)/16)",
     "nota": "multiplica por 2/2"
    },
    {
-    "linha": "A = (a² × √(2√5 + 2))/4",
+    "linha": "A = a² × √(2√5 + 2)/4",
     "nota": "√16 = 4"
    }
   ],
@@ -548,7 +537,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa5c8fdea": {
   "n": "41",

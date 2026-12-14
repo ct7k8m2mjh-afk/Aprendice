@@ -286,7 +286,7 @@
     {
      "faz": "Monte a proporção",
      "conta": "x/(x + 10) = log x/log (x + 10)",
-     "porque": "Largura sobre altura nos dois retângulos.",
+     "porque": "Retângulos semelhantes têm lados proporcionais: largura de R1/altura de R1 = largura de R2/altura de R2. R1: largura x e altura x + 10 (supera a largura em 10); R2: largura log x e altura log (x + 10), com log = logaritmo na base 10.",
      "tipo": "localizar"
     },
     {
@@ -298,31 +298,25 @@
     {
      "faz": "Leve os fatores para os expoentes",
      "conta": "log (x + 10)ˣ = log xˣ⁺¹⁰",
-     "porque": "k × log a = log aᵏ.",
+     "porque": "Propriedade do logaritmo: k × log a = log aᵏ (o número que multiplica o log vira expoente).",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale os logaritmandos",
      "conta": "(x + 10)ˣ = xˣ⁺¹⁰",
-     "porque": "Logaritmos iguais na mesma base.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "(x + 10)ˣ = xˣ⁺¹⁰ → alternativa C",
-     "porque": "É a equação da situação.",
+     "porque": "Se dois logaritmos na mesma base são iguais, os números de dentro (logaritmandos) também são iguais: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — (x+10)ˣ = xˣ⁺¹⁰",
    "checagem": "Pela outra proporção (lado de R1 com o lado correspondente de R2): x/log x = (x + 10)/log (x + 10). Multiplicando cruzado, volta a x × log (x + 10) = (x + 10) × log x, a mesma equação.",
    "erradas": {
-    "A": "(x+10)ˣ⁺¹⁰ = xˣ vem de (x + 10) × log (x + 10) = x × log x: multiplica cada lado pelo seu próprio logaritmo, sem cruzar.",
-    "B": "(x+10)ˣ = x perde o expoente x + 10 do lado direito.",
-    "D": "xˣ⁺¹⁰ = x perde a base x + 10 e o expoente x do outro lado.",
-    "E": "xˣ⁺¹⁰ = x + 10 perde o expoente x de (x + 10)."
+    "A": "(x+10)ˣ⁺¹⁰ = xˣ sai de parear x com log (x + 10): x/(x + 10) = log (x + 10)/log x dá x × log x = (x + 10) × log (x + 10), e os fatores viram expoentes. Na semelhança, largura vai com largura: x com log x.",
+    "B": "Aplicando log aos dois lados de (x+10)ˣ = x: x × log (x + 10) = log x. A semelhança exige x × log (x + 10) = (x + 10) × log x.",
+    "D": "Aplicando log aos dois lados de xˣ⁺¹⁰ = x: (x + 10) × log x = log x. A semelhança exige (x + 10) × log x = x × log (x + 10).",
+    "E": "Aplicando log aos dois lados de xˣ⁺¹⁰ = x + 10: (x + 10) × log x = log (x + 10). A semelhança exige (x + 10) × log x = x × log (x + 10)."
    },
-   "armadilha": "Na multiplicação cruzada, o x multiplica o logaritmo de (x + 10), não o seu próprio logaritmo.",
+   "armadilha": "Parear x com log (x + 10) na proporção dá x × log x = (x + 10) × log (x + 10), isto é, (x+10)ˣ⁺¹⁰ = xˣ, alternativa A. Largura vai com largura: x/(x + 10) = log x/log (x + 10).",
    "alerta": "",
    "essencial": {
     "pede": "A equação em x que traduz a semelhança entre R1 e R2.",
@@ -338,11 +332,11 @@
   ],
   "quadro": [
    {
-    "linha": "x/(x + 10) = (log x)/(log (x + 10))",
+    "linha": "x/(x + 10) = log x/log (x + 10)",
     "nota": "proporção dos lados"
    },
    {
-    "linha": "x · log (x + 10) = (x + 10) · log x",
+    "linha": "x × log (x + 10) = (x + 10) × log x",
     "nota": "multiplica cruzado"
    },
    {
@@ -364,7 +358,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbcd0a089": {
   "n": "87",
@@ -392,45 +389,39 @@
    "pista": "Onde os segmentos UE e AO se cruzam? Que polígonos esse ponto ajuda a formar?",
    "passos": [
     {
-     "faz": "Use o triângulo AXE",
-     "conta": "ângulo AX̂E = 180° − Â − Ê",
-     "porque": "Soma dos ângulos do triângulo.",
-     "tipo": "localizar"
+     "faz": "Nomeie o cruzamento e use o triângulo AXE",
+     "conta": "AX̂E = 180° − Â − Ê",
+     "porque": "Chame de X o ponto onde os segmentos UE e AO se cruzam (ele não tem nome na figura). A, X e E formam um triângulo, e os três ângulos de um triângulo somam 180°.",
+     "tipo": "calcular"
     },
     {
      "faz": "Ache o ângulo do hexágono em X",
-     "conta": "360° − (180° − Â − Ê) = 180° + Â + Ê",
-     "porque": "UX̂O = AX̂E, opostos pelo vértice.",
+     "conta": "X̂ = 360° − (180° − Â − Ê) = 180° + Â + Ê",
+     "porque": "O hexágono T, R, U, X, O, S tem em X um ângulo maior que 180° (reentrante), que é a volta inteira menos UX̂O. E UX̂O = AX̂E, porque são opostos pelo vértice (formados pelas mesmas duas retas, um de frente para o outro, e por isso iguais).",
      "tipo": "calcular"
     },
     {
      "faz": "Some os ângulos do hexágono",
-     "conta": "T̂ + R̂ + Û + (180° + Â + Ê) + Ô + Ŝ = 720°",
-     "porque": "Hexágono T, R, U, X, O, S.",
-     "tipo": "comparar"
+     "conta": "(6 − 2) × 180° = 720° | T̂ + R̂ + Û + (180° + Â + Ê) + Ô + Ŝ = 720°",
+     "porque": "Os ângulos internos de um polígono de n lados somam (n − 2) × 180°. Em T, R, U, O e S, os ângulos do hexágono são os marcados na figura; em X entra o valor do passo anterior.",
+     "tipo": "calcular"
     },
     {
      "faz": "Isole a soma pedida",
      "conta": "T̂ + Ê + Ŝ + Ô + Û + R̂ + Â = 720° − 180° = 540°",
-     "porque": "Passando 180° para o outro lado.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "540° → alternativa B",
-     "porque": "Soma dos sete ângulos.",
+     "porque": "O 180° passa para o outro lado subtraindo. É a soma dos sete ângulos marcados: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 540º.",
    "checagem": "Pelo giro: percorrendo a linha fechada, em cada vértice vira-se 180° menos o ângulo marcado, sempre para o mesmo lado, e a figura dá duas voltas completas (720°). Então 7 × 180° − soma = 720°, e a soma é 1260° − 720° = 540°.",
    "erradas": {
-    "A": "Pelo giro, a soma é 7 × 180° − 360° × (número de voltas). 600° pediria 1,83 volta, e a linha fechada dá um número inteiro de voltas (2).",
-    "C": "Pelo giro, 660° pediria (1260° − 660°)/360° = 1,67 volta, e a linha fechada dá um número inteiro de voltas (2).",
+    "A": "Se a soma fosse 600°, o hexágono T, R, U, X, O, S somaria 600° + 180° = 780°, mas os ângulos de um hexágono somam (6 − 2) × 180° = 720°.",
+    "C": "Se a soma fosse 660°, o hexágono T, R, U, X, O, S somaria 660° + 180° = 840°, mas os ângulos de um hexágono somam (6 − 2) × 180° = 720°.",
     "D": "720° é a soma dos ângulos do hexágono T, R, U, X, O, S; falta descontar os 180° que vêm do ângulo em X.",
-    "E": "Pelo giro, 750° pediria (1260° − 750°)/360° = 1,42 volta, e a linha fechada dá um número inteiro de voltas (2)."
+    "E": "Se a soma fosse 750°, o hexágono T, R, U, X, O, S somaria 750° + 180° = 930°, mas os ângulos de um hexágono somam (6 − 2) × 180° = 720°."
    },
-   "armadilha": "A fórmula (n − 2) × 180° com n = 7 daria 900°, mas ela vale para polígonos cujos lados não se cruzam.",
+   "armadilha": "Parar na soma do hexágono, 720° (alternativa D): ela inclui o ângulo em X, que vale 180° + Â + Ê. Tirando os 180° que não são ângulo marcado, os sete ângulos somam 540°.",
    "alerta": "O ponto X não tem nome na figura; é o cruzamento dos segmentos AO e EU.",
    "essencial": {
     "pede": "A soma dos ângulos marcados nos sete vértices.",
@@ -450,23 +441,15 @@
     "nota": "triângulo AXE"
    },
    {
-    "linha": "X̂ = 360° − (180° − Â − Ê)",
+    "linha": "X̂ = 360° − (180° − Â − Ê) = 180° + Â + Ê",
     "nota": "ângulo reentrante em X"
    },
    {
-    "linha": "X̂ = 180° + Â + Ê",
-    "nota": "tira os parênteses"
-   },
-   {
-    "linha": "T̂ + R̂ + Û + 180° + Â + Ê + Ô + Ŝ = 720°",
+    "linha": "(6 − 2) × 180° = 720°",
     "nota": "soma do hexágono"
    },
    {
-    "linha": "T̂ + Ê + Ŝ + Ô + Û + R̂ + Â = 720° − 180°",
-    "nota": "180° passa subtraindo"
-   },
-   {
-    "linha": "T̂ + Ê + Ŝ + Ô + Û + R̂ + Â = 540°",
+    "linha": "T̂ + Ê + Ŝ + Ô + Û + R̂ + Â = 720° − 180° = 540°",
     "nota": "soma pedida"
    }
   ],
@@ -480,7 +463,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc9abfc04": {
   "n": "85",
@@ -867,8 +853,8 @@
    "passos": [
     {
      "faz": "Ache o raio e a altura do retângulo",
-     "conta": "AD = BC = 9 + 4 = 13 → R = 13/2 = 6,5 → AB = 6,5",
-     "porque": "A semicircunferência inscrita toca BC no ponto mais alto, que fica a um raio de AD.",
+     "conta": "AD = BC = 9 + 4 = 13 | R = 13/2 = 6,5 | AB = R = 6,5",
+     "porque": "O raio R é metade do diâmetro AD, e AD = BC (lados opostos do retângulo). A semicircunferência inscrita toca BC no ponto mais alto, que fica a um raio de AD: por isso a altura AB também é R.",
      "tipo": "calcular"
     },
     {
@@ -885,48 +871,52 @@
     },
     {
      "faz": "Desconte da altura do retângulo",
-     "conta": "QP = 6,5 − 6 = 0,5 → alternativa D",
-     "porque": "P está no lado BC, à altura 6,5; Q está logo abaixo, à altura 6.",
+     "conta": "QP = 6,5 − 6 = 0,5 cm",
+     "porque": "P está no lado BC, à altura 6,5; Q está logo abaixo, à altura 6. QP = 0,5 cm: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 0,50 cm",
    "checagem": "Substitua no círculo: a 2,5 cm do centro e a 6,5 − 0,5 = 6 cm de altura, 2,5² + 6² = 6,25 + 36 = 42,25 = 6,5². Q está mesmo sobre a semicircunferência. (Também é a terna 5, 12, 13 dividida por 2.)",
    "erradas": {
-    "A": "0,75 não confere: Q ficaria a 6,5 − 0,75 = 5,75 de altura, e 2,5² + 5,75² ≈ 39,31, diferente de 6,5² = 42,25.",
+    "A": "Com QP = 0,75, Q ficaria a 6,5 − 0,75 = 5,75 cm de altura (6,5 é o raio, igual à altura do retângulo). A 2,5 cm do centro na horizontal, Pitágoras daria 2,5² + 5,75² ≈ 39,31, diferente de 6,5² = 42,25: Q não estaria na semicircunferência.",
     "B": "0,60 não confere: Q ficaria a 5,9 de altura, e 2,5² + 5,9² = 41,06, diferente de 42,25.",
     "C": "0,25 não confere: Q ficaria a 6,25 de altura, e 2,5² + 6,25² ≈ 45,31, que passa de 42,25 (fora da semicircunferência).",
     "E": "0,40 não confere: Q ficaria a 6,1 de altura, e 2,5² + 6,1² = 43,46, diferente de 42,25."
    },
-   "armadilha": "Medir a distância horizontal a partir de B (9) em vez de a partir do centro (9 − 6,5 = 2,5).",
+   "armadilha": "Confundir 2,5² = 6,25 com a altura de Q: 6,5 − 6,25 = 0,25 cm, alternativa C. A altura de Q sai de y² = 42,25 − 6,25 = 36, ou seja y = 6, e QP = 6,5 − 6 = 0,5 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A medida de QP.",
-    "chave": "Raio 6,5 = altura do retângulo; Pitágoras com 2,5 dá altura 6 para Q; QP = 6,5 − 6 = 0,5.",
+    "chave": "O raio 6,5 é a altura do retângulo. Pitágoras com 2,5 dá altura 6 para Q, e QP = 6,5 − 6 = 0,5.",
     "cuidado": "A distância horizontal é contada do centro da semicircunferência, não do vértice B."
    }
   },
   "caminhos": [
    {
     "nome": "relação métrica",
-    "ideia": "A projeção de Q em AD divide o diâmetro em 9 e 4; a altura é √(9 · 4) = 6, e QP = 6,5 − 6 = 0,5."
+    "ideia": "A projeção de Q em AD divide o diâmetro em 9 e 4; a altura é √(9 × 4) = 6, e QP = 6,5 − 6 = 0,5."
    }
   ],
   "quadro": [
    {
-    "linha": "R = (9 + 4)/2 = 6,5",
+    "linha": "R = 13/2 = 6,5",
     "nota": "raio = altura do retângulo"
    },
    {
-    "linha": "9 − 6,5 = 2,5",
+    "linha": "BP − R = 9 − 6,5 = 2,5",
     "nota": "distância do centro à vertical de P"
    },
    {
-    "linha": "y² = 6,5² − 2,5² = 42,25 − 6,25 = 36 → y = 6",
+    "linha": "y² + 2,5² = 6,5²",
     "nota": "Pitágoras com o raio"
    },
    {
-    "linha": "QP = 6,5 − 6 = 0,5",
+    "linha": "y = 6",
+    "nota": "raiz de 36"
+   },
+   {
+    "linha": "QP = 6,5 − 6 = 0,5 cm",
     "nota": "o que falta até BC"
    }
   ],
@@ -944,6 +934,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

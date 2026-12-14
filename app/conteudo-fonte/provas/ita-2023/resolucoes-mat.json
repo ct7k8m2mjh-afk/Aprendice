@@ -480,8 +480,8 @@
     "texto": "As paralelas aos catetos passando por D formam, com o ângulo reto em B, o retângulo BEDF. Num retângulo as diagonais são iguais, então EF = BD. Minimizar EF vira minimizar a distância de B a um ponto da hipotenusa, e a menor distância de um ponto a uma reta é a perpendicular: a altura relativa à hipotenusa.",
     "formulas": [
      "num retângulo, as duas diagonais são iguais",
-     "altura relativa à hipotenusa: h = (cateto · cateto)/hipotenusa",
-     "tg 30° = √3/3"
+     "altura relativa à hipotenusa: h = (cateto × cateto)/hipotenusa",
+     "lado oposto a 30° = hipotenusa/2"
     ],
     "simbolos": [
      [
@@ -506,44 +506,44 @@
    "passos": [
     {
      "faz": "Descubra os lados do triângulo",
-     "conta": "BC = 1 | AB = BC/tg 30° = √3 | AC = 2 · BC = 2",
-     "porque": "O reto está em B (AC é a hipotenusa). Contra o ângulo de 30° fica BC, que é a metade da hipotenusa.",
+     "conta": "BC = 1 | AC = 2 × 1 = 2 | AB² = 2² − 1² = 3 → AB = √3",
+     "porque": "O ângulo de 30° está em A e AC é a hipotenusa, então o reto está em B. BC = 1 fica de frente para 30°, e o lado oposto a 30° é metade da hipotenusa (sen 30° = 1/2, valor de tabela): AC = 2. AB sai de Pitágoras.",
      "tipo": "calcular"
     },
     {
      "faz": "Reconheça o retângulo BEDF",
-     "conta": "DE ∥ AB ⊥ BC e DF ∥ BC ⊥ AB → BEDF é retângulo → EF = BD",
-     "porque": "Os quatro ângulos de BEDF são retos; EF e BD são as suas diagonais, que num retângulo são iguais.",
+     "conta": "EF = BD",
+     "porque": "DE é paralela a AB e DF é paralela a BC; como AB e BC são perpendiculares, os quatro ângulos de BEDF são retos: é um retângulo. EF e BD são as suas diagonais, que num retângulo são iguais.",
      "tipo": "localizar"
     },
     {
      "faz": "Troque o problema: minimize BD",
      "conta": "menor EF = menor BD = distância de B à reta AC",
-     "porque": "D anda sobre a hipotenusa; o segmento mais curto de B até a reta AC é o perpendicular a ela.",
+     "porque": "D anda sobre a hipotenusa. De B até a reta AC, o caminho mais curto é o perpendicular: qualquer outro segmento BD é hipotenusa de um triângulo retângulo que tem a perpendicular como cateto, e a hipotenusa é sempre maior.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule a altura relativa à hipotenusa",
-     "conta": "h = (AB · BC)/AC → h = (√3 · 1)/2 = √3/2",
-     "porque": "A área pode ser escrita com os catetos ou com a hipotenusa e a altura: AB · BC = AC · h.",
+     "conta": "h = (AB × BC)/AC → h = (√3 × 1)/2 → h = √3/2",
+     "porque": "A área pode ser escrita com os catetos, (AB × BC)/2, ou com a hipotenusa e a altura, (AC × h)/2; igualando, AB × BC = AC × h.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "menor EF = √3/2 ≈ 0,866 → alternativa D",
-     "porque": "O pé da altura cai dentro da hipotenusa, então esse D existe.",
+     "conta": "",
+     "porque": "O pé da altura cai dentro da hipotenusa, então esse D existe: o menor EF é √3/2 ≈ 0,866, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — o menor valor de EF é √3/2",
-   "checagem": "Pelo seno: no triângulo ABH (H, pé da altura), BH = AB · sen 30° = √3 · 1/2 = √3/2. Mesmo valor, sem passar pela área.",
+   "checagem": "Pelo seno: no triângulo ABH (H, pé da altura), BH = AB × sen 30° = √3 × 1/2 = √3/2. Mesmo valor, sem passar pela área.",
    "erradas": {
-    "A": "√2/5 ≈ 0,283 não confere: é menor que a altura √3/2 ≈ 0,866, e BD nunca é menor que a distância de B à reta AC.",
-    "B": "√2/2 ≈ 0,707 não confere: fica abaixo da altura √3/2 ≈ 0,866, que é o menor BD possível.",
-    "C": "√3/3 ≈ 0,577 não confere: é menor que a altura √3/2 ≈ 0,866, e nenhum ponto D da hipotenusa fica tão perto de B.",
+    "A": "√2/5 ≈ 0,283 é menor que a altura √3/2 ≈ 0,866, e BD nunca fica abaixo da distância de B à reta AC.",
+    "B": "√2/2 ≈ 0,707 fica abaixo da altura √3/2 ≈ 0,866, que é o menor BD possível.",
+    "C": "√3/3 ≈ 0,577 é menor que a altura √3/2 ≈ 0,866, e nenhum ponto D da hipotenusa fica tão perto de B.",
     "E": "√3 é AB, o valor de EF com D em A: é o maior, não o menor."
    },
-   "armadilha": "A questão parece pedir otimização com função, mas EF = BD (diagonais do retângulo); o mínimo é só a altura.",
+   "armadilha": "Tomar D numa ponta da hipotenusa: com D em A, EF = AB = √3 (alternativa E), que é o maior valor, não o menor. O menor é a altura relativa à hipotenusa, √3/2.",
    "alerta": "",
    "essencial": {
     "pede": "O menor comprimento possível de EF quando D percorre a hipotenusa.",
@@ -559,19 +559,19 @@
   ],
   "quadro": [
    {
-    "linha": "AB = 1/tg 30° = √3",
-    "nota": "cateto oposto a 60°"
+    "linha": "AC = 2 × 1 = 2",
+    "nota": "hipotenusa: o dobro do cateto oposto a 30°"
    },
    {
-    "linha": "AC = 2 · 1 = 2",
-    "nota": "hipotenusa: o dobro do cateto oposto a 30°"
+    "linha": "AB = √3",
+    "nota": "Pitágoras"
    },
    {
     "linha": "EF = BD",
     "nota": "diagonais do retângulo BEDF"
    },
    {
-    "linha": "h = (√3 · 1)/2 = √3/2",
+    "linha": "h = √3/2",
     "nota": "menor BD: altura relativa à hipotenusa"
    }
   ],
@@ -585,7 +585,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd74bbdd1": {
   "n": "46",

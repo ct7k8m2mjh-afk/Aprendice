@@ -132,14 +132,14 @@
    "passos": [
     {
      "faz": "Ache BC por Pitágoras",
-     "conta": "BC² = x² − y² → BC = √(x² − y²)",
-     "porque": "AB = x é a hipotenusa (oposta ao ângulo reto C) e AC = y é um cateto.",
+     "conta": "x² = y² + BC² → BC² = x² − y² → BC = √(x² − y²)",
+     "porque": "Pitágoras no triângulo ABC, retângulo em C: hipotenusa² = cateto² + cateto². A hipotenusa (lado oposto ao ângulo reto) é AB = x, e AC = y é um cateto.",
      "tipo": "calcular"
     },
     {
      "faz": "Associe os lados correspondentes",
      "conta": "BC ↔ BD (junto de B) | AC ↔ DE (oposto a B)",
-     "porque": "Nos dois triângulos, um cateto encosta no ângulo de B e o outro fica de frente para ele.",
+     "porque": "ABC e EBD têm ângulo reto (em C e em D) e ângulos iguais em B (opostos pelo vértice), então são semelhantes. A seta ↔ liga os lados que se correspondem: um cateto encosta no ângulo de B e o outro fica de frente para ele.",
      "tipo": "localizar"
     },
     {
@@ -151,25 +151,19 @@
     {
      "faz": "Isole DE",
      "conta": "DE = y × y/(√(x² − y²)) → DE = y²/(√(x² − y²))",
-     "porque": "O y que divide DE passa multiplicando para o outro lado.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "DE = y²/(√(x² − y²)) → alternativa D",
-     "porque": "É a expressão da alternativa D.",
+     "porque": "O y que divide DE passa multiplicando para o outro lado. É a expressão da alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — y²/(√(x² − y²))",
-   "checagem": "Pela tangente do ângulo em B: no triângulo ABC, tg B = AC/BC = y/(√(x² − y²)); no BDE, tg B = DE/BD = DE/y. Igualando, DE = y²/(√(x² − y²)). Unidade: comprimento² ÷ comprimento = comprimento, como deve ser.",
+   "checagem": "Pela tangente do ângulo em B: no triângulo ABC, tg B = AC/BC = y/(√(x² − y²)); no BDE, tg B = DE/BD = DE/y. Igualando, DE = y²/(√(x² − y²)). Unidade: comprimento ao quadrado dividido por comprimento dá comprimento, como deve ser.",
    "erradas": {
     "A": "y/(√(x² − y²)) é só a razão AC/BC, a tangente de B, sem multiplicar por BD = y. É um número sem unidade, não um comprimento.",
     "B": "√(x² − y²)/y é BC/AC, a razão invertida e sem multiplicar por BD. Também não tem unidade de comprimento.",
-    "C": "y√(x² − y²) sai de multiplicar BD por BC em vez de dividir; tem unidade de área, não de comprimento.",
-    "E": "√(x² − y²)/y² sai de inverter a resposta certa; tem unidade de 1 ÷ comprimento, então não pode ser um segmento."
+    "C": "y√(x² − y²) não confere: é BD × BC, o produto de dois comprimentos, com unidade de área, e não pode ser a medida de um segmento.",
+    "E": "√(x² − y²)/y² não confere: é comprimento dividido por comprimento ao quadrado, o inverso de um comprimento, e não pode ser a medida de um segmento."
    },
-   "armadilha": "O lado correspondente a DE é AC (os dois ficam de frente para o ângulo B), não BC.",
+   "armadilha": "Parar na razão AC/BC = y/(√(x² − y²)) e marcar a alternativa A: essa razão ainda tem de ser multiplicada por BD = y, porque DE/BD = AC/BC. Assim, DE = y²/(√(x² − y²)).",
    "alerta": "",
    "essencial": {
     "pede": "O comprimento de DE em função de x e y.",
@@ -180,24 +174,20 @@
   "caminhos": [
    {
     "nome": "análise dimensional",
-    "ideia": "Só a D tem unidade de comprimento (y² ÷ √(x² − y²)); A e B são números puros, C é área e E é 1 ÷ comprimento."
+    "ideia": "Só a alternativa D tem unidade de comprimento (y² dividido por √(x² − y²)); as alternativas A e B são números puros, a alternativa C é área e a alternativa E é o inverso de um comprimento."
    }
   ],
   "quadro": [
    {
-    "linha": "BC = √(x² − y²)",
+    "linha": "x² = y² + BC² → BC² = x² − y² → BC = √(x² − y²)",
     "nota": "Pitágoras em ABC"
    },
    {
-    "linha": "(DE)/(AC) = (BD)/(BC)",
-    "nota": "triângulos semelhantes"
+    "linha": "(DE)/(AC) = (BD)/(BC) → (DE)/y = y/(√(x² − y²))",
+    "nota": "triângulos semelhantes; AC = BD = y"
    },
    {
-    "linha": "(DE)/y = y/(√(x² − y²))",
-    "nota": "AC = BD = y"
-   },
-   {
-    "linha": "DE = y²/(√(x² − y²))",
+    "linha": "DE = y × y/(√(x² − y²)) → DE = y²/(√(x² − y²))",
     "nota": "o y passa multiplicando"
    }
   ],
@@ -211,7 +201,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P51f6542a": {
   "n": "13",

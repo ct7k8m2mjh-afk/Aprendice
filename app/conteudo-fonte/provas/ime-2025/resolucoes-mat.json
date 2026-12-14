@@ -1056,7 +1056,7 @@
    "antes": {
     "texto": "A semirreta AI é a bissetriz do ângulo A, e a bissetriz corta a circunferência circunscrita no ponto médio do arco BC que não contém A. Por isso as cordas BL e CL são iguais. Com A, B, L e C na mesma circunferência, o teorema de Ptolomeu relaciona os quatro lados e as duas diagonais.",
     "formulas": [
-     "Ptolomeu (ABLC inscrito): AB · CL + AC · BL = AL · BC",
+     "Ptolomeu (ABLC inscrito): AB × CL + AC × BL = AL × BC",
      "L no meio do arco BC ⇒ BL = CL"
     ],
     "simbolos": [
@@ -1078,48 +1078,42 @@
    "passos": [
     {
      "faz": "Mostre que BL = CL",
-     "conta": "ângulo BAL = ângulo LAC → arco BL = arco LC → BL = CL",
-     "porque": "AI é bissetriz de A; ângulos inscritos iguais enxergam arcos iguais, e arcos iguais têm cordas iguais.",
+     "conta": "ângulo BAL = ângulo LAC | arco BL = arco LC | BL = CL",
+     "porque": "O incentro I é o encontro das bissetrizes (retas que dividem cada ângulo do triângulo ao meio), então AI divide o ângulo A em dois iguais. Ângulos inscritos (com vértice na circunferência) iguais enxergam arcos iguais, e arcos iguais têm cordas iguais.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique Ptolomeu em ABLC",
-     "conta": "AB · CL + AC · BL = AL · BC → BL · (AB + AC) = AL · BC",
-     "porque": "Em ABLC os lados opostos são AB com CL e AC com BL, e as diagonais são AL e BC. Como CL = BL, BL sai em evidência.",
+     "conta": "AB × CL + AC × BL = AL × BC → BL × (AB + AC) = AL × BC",
+     "porque": "Ptolomeu: num quadrilátero inscrito numa circunferência, a soma dos produtos dos lados opostos é igual ao produto das diagonais. Em ABLC os lados opostos são AB com CL e AC com BL, e as diagonais são AL e BC. Como CL = BL, BL sai em evidência.",
      "tipo": "calcular"
     },
     {
      "faz": "Use AB + AC = 2BC",
-     "conta": "BL · 2BC = AL · BC → 2BL = AL",
-     "porque": "O BC aparece dos dois lados e se cancela.",
+     "conta": "BL × 2BC = AL × BC → 2BL = AL",
+     "porque": "Troque AB + AC por 2BC, como dá o enunciado. O BC aparece dos dois lados e se cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a razão pedida",
-     "conta": "2BL = AL → BL/AL = 1/2",
-     "porque": "O AL passa dividindo e o 2 também.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "BL/AL = 1/2 → alternativa A",
-     "porque": "A questão pede BL sobre AL, nessa ordem.",
+     "conta": "BL/AL = BL/(2BL) → BL/AL = 1/2",
+     "porque": "Troque AL por 2BL; o BL de cima cancela com o de baixo. A questão pede BL sobre AL, nessa ordem: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1/2",
-   "checagem": "Teste o triângulo 3, 4, 5 com BC = 4, AC = 3 e AB = 5 (5 + 3 = 2 · 4). Em coordenadas, B = (0, 0), C = (4, 0), A = (4, 3); a semirreta AI corta a circunferência em L com BL = √5 e AL = 2√5. A razão é √5 ÷ 2√5 = 1/2. Fecha.",
+   "checagem": "Teste o triângulo 3, 4, 5 com BC = 4, AC = 3 e AB = 5 (5 + 3 = 2 × 4). Em coordenadas, B = (0, 0), C = (4, 0), A = (4, 3); a semirreta AI corta a circunferência em L = (2, −1), com BL = √5 e AL = 2√5. A razão é √5/(2√5) = 1/2. Fecha.",
    "erradas": {
     "B": "1 não confere: Ptolomeu dá BL/AL = BC/(AB + AC) = BC/(2BC) = 1/2; e no triângulo 3, 4, 5, BL = √5 e AL = 2√5 são diferentes.",
     "C": "3/2 não confere: Ptolomeu dá BL/AL = BC/(AB + AC) = BC/(2BC) = 1/2; no triângulo 3, 4, 5, √5/(2√5) = 1/2.",
     "D": "2 sai de inverter a razão: a conta dá AL = 2BL, ou seja, AL/BL = 2. Pede-se BL/AL, que é 1/2.",
     "E": "5/2 não confere: com BL = √5 e AL = 2√5 no triângulo 3, 4, 5, a razão é 1/2, e não 5/2."
    },
-   "armadilha": "Ptolomeu dá AL = 2BL; a pergunta é BL sobre AL, então a resposta é 1/2, e não 2.",
-   "alerta": "",
+   "armadilha": "Ptolomeu dá AL = 2BL, e quem lê a razão ao contrário marca 2 (alternativa D). A pergunta é BL sobre AL, que vale 1/2.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa A, a mesma letra do gabarito preliminar do IME.",
    "essencial": {
     "pede": "A razão BL/AL quando AB + AC = 2BC.",
-    "chave": "L é o meio do arco BC (BL = CL); Ptolomeu em ABLC dá BL · (AB + AC) = AL · BC.",
+    "chave": "L é o meio do arco BC (BL = CL); Ptolomeu em ABLC dá BL × (AB + AC) = AL × BC.",
     "cuidado": "Respeite a ordem da razão pedida: BL em cima."
    }
   },
@@ -1131,20 +1125,16 @@
   ],
   "quadro": [
    {
-    "linha": "AB · CL + AC · BL = AL · BC",
-    "nota": "Ptolomeu em ABLC"
+    "linha": "AB × CL + AC × BL = AL × BC → BL × (AB + AC) = AL × BC",
+    "nota": "Ptolomeu em ABLC; CL = BL, em evidência"
    },
    {
-    "linha": "BL · (AB + AC) = AL · BC",
-    "nota": "CL = BL, em evidência"
+    "linha": "BL × 2BC = AL × BC → 2BL = AL",
+    "nota": "AB + AC = 2BC; BC se cancela"
    },
    {
-    "linha": "BL · 2BC = AL · BC",
-    "nota": "AB + AC = 2BC"
-   },
-   {
-    "linha": "2BL = AL → BL/AL = 1/2",
-    "nota": "BC se cancela; AL passa dividindo"
+    "linha": "BL/AL = BL/(2BL) → BL/AL = 1/2",
+    "nota": "troca AL por 2BL"
    }
   ],
   "visual": null,
@@ -1165,7 +1155,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P37a5169b": {
   "n": "11",

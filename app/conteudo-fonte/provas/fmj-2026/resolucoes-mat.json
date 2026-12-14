@@ -371,7 +371,7 @@
    "antes": {
     "texto": "Como AB = BC, o triângulo ABC tem os ângulos da base iguais: BÂC = BĈA = 30°. AB está em pé sobre a reta r, então AC faz 30° com a vertical em A. Com isso você sabe a que altura C fica de r. A translação empurra C 5 cm para a direita, e a reflexão em r joga o ponto para baixo de r, à mesma distância: CC'' vira a hipotenusa de um triângulo retângulo.",
     "formulas": [
-     "cateto adjacente = hipotenusa · cos",
+     "cateto adjacente = hipotenusa × cos",
      "d² = (Δx)² + (Δy)²"
     ],
     "simbolos": [
@@ -397,14 +397,14 @@
    "passos": [
     {
      "faz": "Ache o ângulo de AC com a vertical",
-     "conta": "AB = BC → BÂC = BĈA = 30°",
+     "conta": "BÂC = BĈA = 30°",
      "porque": "Triângulo isósceles tem os ângulos da base iguais. Como AB é perpendicular a r, o ângulo de 30° em A fica entre AC e a vertical.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a altura de C sobre r",
-     "conta": "altura de C = 4 · cos 30° → 4 · (√3)/2 → 2√3",
-     "porque": "AC = 4 é a hipotenusa e a altura é o cateto adjacente ao ângulo de 30° em A.",
+     "conta": "altura de C = 4 × cos 30° → altura de C = 4 × (√3)/2 → altura de C = 2√3",
+     "porque": "No triângulo retângulo com hipotenusa AC = 4 e ângulo de 30° em A, a altura de C é o cateto adjacente a esse ângulo. Cosseno = cateto adjacente/hipotenusa, e cos 30° = √3/2 (valor da tabela dos ângulos notáveis), então cateto adjacente = 4 × cos 30°.",
      "tipo": "calcular"
     },
     {
@@ -415,26 +415,26 @@
     },
     {
      "faz": "Aplique Pitágoras",
-     "conta": "CC''² = 5² + (4√3)² → CC''² = 25 + 48 = 73 → CC'' = √73",
-     "porque": "O deslocamento horizontal e o vertical são os catetos; CC'' é a hipotenusa.",
+     "conta": "CC''² = 5² + (4√3)² → CC''² = 25 + 16 × 3 → CC''² = 25 + 48 = 73 → CC'' = √73",
+     "porque": "O deslocamento horizontal e o vertical são os catetos; CC'' é a hipotenusa. (4√3)² = 4² × (√3)² = 16 × 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "CC'' = √73 cm → alternativa B",
-     "porque": "A pergunta é a distância entre C e C'', e foi ela que a conta deu.",
+     "conta": "",
+     "porque": "A pergunta é a distância entre C e C'', √73 cm, que é a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — √73 cm",
-   "checagem": "Confira a altura de C passando por B: AB = BC = 4/√3 (metade de AC dividida por cos 30°), e o trecho BC, que faz 60° com a vertical, sobe mais BC · cos 60° = 2/√3. A altura de C é 4/√3 + 2/√3 = 6/√3 = 2√3, a mesma do passo 2; com Δx = 5 e Δy = 4√3 sai de novo √73.",
+   "checagem": "Confira a altura de C passando por B: AB = BC = 4/√3 (metade de AC dividida por cos 30°), e o trecho BC, que faz 60° com a vertical, sobe mais BC × cos 60° = 2/√3. A altura de C é 4/√3 + 2/√3 = 6/√3 = 2√3, a mesma do passo 2; com Δx = 5 e Δy = 4√3 sai de novo √73.",
    "erradas": {
     "A": "√69 não confere: exigiria (Δy)² = 69 − 25 = 44, mas a diferença de altura entre C e C'' é 4√3, cujo quadrado é 48.",
     "C": "√71 não confere: exigiria (Δy)² = 71 − 25 = 46, e (4√3)² = 48.",
     "D": "√65 não confere: exigiria (Δy)² = 65 − 25 = 40, e a diferença de altura 4√3 tem quadrado 48.",
     "E": "√67 não confere: exigiria (Δy)² = 67 − 25 = 42, e (4√3)² = 48."
    },
-   "armadilha": "A reflexão dobra a altura: a distância vertical entre C e C'' é 2 · 2√3 = 4√3, não 2√3.",
+   "armadilha": "Esquecer que a reflexão dobra a altura: com Δy = 2√3 sai CC''² = 25 + 12 = 37, que não está entre as alternativas. C'' fica 2√3 abaixo de r e C fica 2√3 acima, então Δy = 4√3 e CC''² = 25 + 48 = 73.",
    "alerta": "",
    "essencial": {
     "pede": "A distância entre C e C'' depois de uma translação de 5 cm e de uma reflexão na reta r.",
@@ -454,15 +454,15 @@
     "nota": "isósceles: ângulos da base iguais"
    },
    {
-    "linha": "altura de C = 4 · cos 30° = 2√3",
+    "linha": "altura de C = 4 × cos 30°",
     "nota": "cateto adjacente ao 30°"
    },
    {
-    "linha": "Δx = 5 | Δy = 2√3 + 2√3 = 4√3",
-    "nota": "translação e reflexão"
+    "linha": "Δy = 2√3 + 2√3 = 4√3",
+    "nota": "a reflexão dobra a altura"
    },
    {
-    "linha": "CC''² = 5² + (4√3)² = 25 + 48 = 73",
+    "linha": "CC''² = 5² + (4√3)²",
     "nota": "Pitágoras"
    },
    {
@@ -480,6 +480,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

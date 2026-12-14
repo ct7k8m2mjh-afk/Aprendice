@@ -894,26 +894,20 @@
    "passos": [
     {
      "faz": "Analise a homotetia",
-     "conta": "r = 2 → lados × 2, ângulos iguais",
-     "porque": "Mesma forma, medidas lineares dobradas: A está correta.",
+     "conta": "base 2 → 2 × 2 → 4 | altura 2 → 2 × 2 → 4",
+     "porque": "Homotetia (ampliação ou redução a partir de um centro) de razão r multiplica toda medida linear (comprimento) por r e mantém os ângulos, então a forma fica a mesma. No gráfico, a base passa de 2 para 4 e a altura de 2 para 4: a afirmação da alternativa A confere.",
      "tipo": "comparar"
     },
     {
      "faz": "Confira a área",
-     "conta": "área × 2² = × 4",
-     "porque": "A área não é preservada: C está errada.",
+     "conta": "área original = (2 × 2)/2 = 2 | área nova = (4 × 4)/2 = 8",
+     "porque": "Área do triângulo é a base vezes a altura, dividido por 2. Com os lados dobrados, a área fica 2 × 2 = 4 vezes maior: não é preservada, e a alternativa C está errada.",
      "tipo": "eliminar"
     },
     {
      "faz": "Analise a reflexão",
-     "conta": "mantém tamanho e formato; inverte a orientação",
-     "porque": "B, D e E estão erradas.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "alternativa A",
-     "porque": "Única afirmação correta.",
+     "conta": "reflexão: base 2 → 2 | altura 2 → 2",
+     "porque": "A reflexão é isometria (não muda distâncias): mantém tamanho e formato, o contrário do que dizem as alternativas B e E. Ela inverte a orientação (o sentido em que se percorrem os vértices: o horário vira anti-horário), e a homotetia de razão positiva não desfaz isso: a alternativa D está errada. Sobra a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -925,7 +919,7 @@
     "D": "A reflexão inverte a orientação da figura, e a homotetia de razão positiva não desfaz isso.",
     "E": "A reflexão não aumenta nem diminui: o triângulo refletido tem as mesmas medidas do original."
    },
-   "armadilha": "Manter a forma não é manter a área: dobrar os lados quadruplica a área.",
+   "armadilha": "Achar que manter a forma é manter a área leva à alternativa C; com os lados dobrados, a área quadruplica (2 → 8 no gráfico).",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta sobre homotetia e reflexão.",
@@ -941,27 +935,15 @@
   ],
   "quadro": [
    {
-    "linha": "r = 2",
-    "nota": "razão da homotetia"
-   },
-   {
-    "linha": "lados × 2",
-    "nota": "medidas lineares dobram"
-   },
-   {
-    "linha": "base 2 → 4 | altura 2 → 4",
+    "linha": "base 2 → 2 × 2 → 4",
     "nota": "lê no gráfico"
    },
    {
-    "linha": "área × 2² = área × 4",
-    "nota": "área cresce com r²"
+    "linha": "área nova = (4 × 4)/2 = 8",
+    "nota": "área × 4: não preserva"
    },
    {
-    "linha": "área 2 → 8",
-    "nota": "não preserva a área"
-   },
-   {
-    "linha": "reflexão: lados × 1",
+    "linha": "reflexão: base 2 → 2",
     "nota": "isometria"
    }
   ],
@@ -975,7 +957,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf5978cc5": {
   "n": "57",
@@ -1004,38 +989,32 @@
    "passos": [
     {
      "faz": "Translade para o norte",
-     "conta": "(5, 2) → (5, 4)",
-     "porque": "y aumenta 2.",
+     "conta": "(5, 2) → (5, 2 + 2) → (5, 4)",
+     "porque": "O enunciado diz que y cresce para o norte: some 2 ao y; o x não muda.",
      "tipo": "calcular"
     },
     {
      "faz": "Translade para o leste",
-     "conta": "(5, 4) → (9, 4)",
-     "porque": "x aumenta 4.",
+     "conta": "(5, 4) → (5 + 4, 4) → (9, 4)",
+     "porque": "O x cresce para o leste: some 4 ao x; o y não muda.",
      "tipo": "calcular"
     },
     {
      "faz": "Gire 90° no sentido anti-horário",
-     "conta": "(9, 4) → (−4, 9)",
-     "porque": "(x, y) → (−y, x).",
+     "conta": "(x, y) → (−y, x) | (9, 4) → (−4, 9)",
+     "porque": "Anti-horário é contra o ponteiro do relógio. Um quarto de volta assim leva o leste ao norte, (1, 0) → (0, 1), e o norte ao oeste, (0, 1) → (−1, 0): o x novo é −y e o y novo é x. Com x = 9 e y = 4, a posição final é (−4, 9), alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "(−4, 9) → alternativa D",
-     "porque": "Posição final.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — (−4, 9)",
    "checagem": "A rotação mantém a distância à origem: 9² + 4² = 97 antes e (−4)² + 9² = 97 depois. E um ponto do 1º quadrante, girado 90° no sentido anti-horário, vai para o 2º quadrante (x negativo, y positivo), como (−4, 9).",
    "erradas": {
-    "A": "(9, 4) é o ponto depois das translações, sem a rotação.",
-    "B": "(−9, 4) é a reflexão de (9, 4) no eixo y, não uma rotação de 90°.",
-    "C": "(4, −9) é a rotação de 90° no sentido horário: (x, y) → (y, −x).",
-    "E": "(−4, −9) fica no 3º quadrante; a rotação de 90° anti-horária de um ponto do 1º quadrante cai no 2º."
+    "A": "Sai de parar depois das duas translações: (9, 4) é a posição antes da rotação.",
+    "B": "Sai de só trocar o sinal de x em (9, 4), sem trocar a ordem das coordenadas. Isso é refletir no eixo y, e não girar 90°, que leva a (−4, 9).",
+    "C": "Sai de girar no sentido horário, com (x, y) → (y, −x): (9, 4) vai a (4, −9). O enunciado pede anti-horário.",
+    "E": "Tem as duas coordenadas negativas; o giro de 90° anti-horário leva (9, 4), com x e y positivos, a um ponto com x negativo e y positivo: (−4, 9)."
    },
-   "armadilha": "A rotação no sentido horário leva a (4, −9); no anti-horário, a (−4, 9).",
+   "armadilha": "Girar no sentido horário leva (9, 4) a (4, −9), alternativa C; o enunciado pede anti-horário, que leva a (−4, 9).",
    "alerta": "",
    "essencial": {
     "pede": "A coordenada final da escultura.",
@@ -1051,15 +1030,11 @@
   ],
   "quadro": [
    {
-    "linha": "P = (5, 2)",
-    "nota": "posição inicial"
-   },
-   {
-    "linha": "(5, 2 + 2) = (5, 4)",
+    "linha": "(5, 2) → (5, 2 + 2) → (5, 4)",
     "nota": "2 para o norte"
    },
    {
-    "linha": "(5 + 4, 4) = (9, 4)",
+    "linha": "(5, 4) → (5 + 4, 4) → (9, 4)",
     "nota": "4 para o leste"
    },
    {
@@ -1081,7 +1056,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pca84b98c": {
   "n": "65",
@@ -2013,7 +1991,7 @@
    "antes": {
     "texto": "O lado de cima do quadrado é paralelo à base AB. Por isso o triângulo pequeno que sobra em cima, com vértice C, é semelhante ao triângulo ABC inteiro. A base do pequeno é x e a altura dele é o que sobra da altura grande depois do quadrado: 24 − x. Basta igualar as razões base sobre altura dos dois triângulos.",
     "formulas": [
-     "Triângulos semelhantes: base do pequeno ÷ base do grande = altura do pequeno ÷ altura do grande",
+     "Triângulos semelhantes: base do pequeno/base do grande = altura do pequeno/altura do grande",
      "altura do triângulo de cima = 24 − x"
     ],
     "simbolos": [
@@ -2031,7 +2009,7 @@
    "passos": [
     {
      "faz": "Ache o triângulo semelhante ao ABC",
-     "conta": "triângulo de cima: base x | altura 24 − x ; triângulo ABC: base 36 | altura 24",
+     "conta": "triângulo de cima: base x | altura 24 − x | triângulo ABC: base 36 | altura 24",
      "porque": "O lado de cima do quadrado é paralelo a AB, então o triângulo com vértice C tem os mesmos ângulos de ABC. A altura dele é a altura total menos o lado do quadrado.",
      "tipo": "localizar"
     },
@@ -2043,32 +2021,26 @@
     },
     {
      "faz": "Multiplique cruzado",
-     "conta": "x/36 = (24 − x)/24 → 24x = 36(24 − x) → 24x = 864 − 36x",
+     "conta": "24x = 36 × (24 − x) → 24x = 864 − 36x",
      "porque": "O 24 de baixo da direita sobe multiplicando o x, e o 36 de baixo da esquerda multiplica o (24 − x). Depois, distribua o 36.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o x",
-     "conta": "24x = 864 − 36x → 24x + 36x = 864 → 60x = 864 → x = 864/60 = 14,4",
-     "porque": "O −36x atravessa o sinal de igual somando; o 60 que multiplica o x vai para o outro lado dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "x = 14,4 m → alternativa E",
-     "porque": "A pergunta é o lado do quadrado, que é exatamente o x encontrado.",
+     "conta": "24x + 36x = 864 → 60x = 864 → x = 864/60 = 14,4",
+     "porque": "O −36x atravessa o sinal de igual somando; o 60 que multiplica o x vai para o outro lado dividindo. O lado do quadrado é x = 14,4 m: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 14,4 metros de lado",
-   "checagem": "Substitua: com x = 14,4, o triângulo de cima tem base 14,4 e altura 24 − 14,4 = 9,6. A razão 14,4 ÷ 9,6 = 1,5 é a mesma de 36 ÷ 24 = 1,5. Fecha.",
+   "checagem": "Substitua: com x = 14,4, o triângulo de cima tem base 14,4 e altura 24 − 14,4 = 9,6. A razão 14,4/9,6 = 1,5 é a mesma de 36/24 = 1,5.",
    "erradas": {
-    "A": "6,2 não confere: com x = 6,2, o triângulo de cima teria base 6,2 e altura 17,8; 6,2 ÷ 17,8 ≈ 0,35, longe da razão 36 ÷ 24 = 1,5 do triângulo ABC.",
-    "B": "8,6 não confere: com x = 8,6, a altura de cima seria 15,4 e 8,6 ÷ 15,4 ≈ 0,56, diferente de 1,5. O quadrado ficaria sem encostar nos lados AC e BC.",
-    "C": "9 não confere: altura de cima 24 − 9 = 15, e 9 ÷ 15 = 0,6, diferente de 36 ÷ 24 = 1,5.",
-    "D": "12 sai de supor que o quadrado ocupa metade da altura: 24 ÷ 2 = 12. Teste: altura de cima 12, e 12 ÷ 12 = 1, não 1,5."
+    "A": "Com x = 6,2, o triângulo de cima teria base 6,2 e altura 24 − 6,2 = 17,8; 6,2/17,8 ≈ 0,35, longe da razão 36/24 = 1,5 do triângulo ABC.",
+    "B": "Com x = 8,6, o triângulo de cima teria altura 24 − 8,6 = 15,4, e 8,6/15,4 ≈ 0,56, diferente de 36/24 = 1,5.",
+    "C": "Com x = 9, o triângulo de cima teria altura 24 − 9 = 15, e 9/15 = 0,6, diferente de 36/24 = 1,5.",
+    "D": "12 sai de supor que o quadrado ocupa metade da altura: 24/2 = 12. Teste: a altura de cima seria 12, e 12/12 = 1, não 1,5."
    },
-   "armadilha": "A altura do triângulo de cima não é 24, e sim 24 − x: o quadrado já come parte da altura.",
+   "armadilha": "Supor que o quadrado ocupa metade da altura: 24/2 = 12, alternativa D. A altura do triângulo de cima é 24 − x, e x/36 = (24 − x)/24 dá x = 14,4.",
    "alerta": "",
    "essencial": {
     "pede": "O lado x do quadrado inscrito no triângulo de base 36 m e altura 24 m.",
@@ -2079,7 +2051,7 @@
   "caminhos": [
    {
     "nome": "fórmula do quadrado inscrito",
-    "ideia": "O lado do quadrado apoiado na base é base × altura ÷ (base + altura): 36 × 24 ÷ 60 = 14,4."
+    "ideia": "O lado do quadrado apoiado na base é (base × altura)/(base + altura): (36 × 24)/60 = 14,4."
    }
   ],
   "quadro": [
@@ -2088,20 +2060,12 @@
     "nota": "proporção entre o triângulo de cima e o ABC"
    },
    {
-    "linha": "24x = 36(24 − x)",
-    "nota": "multiplicação cruzada"
+    "linha": "24x = 36 × (24 − x) → 24x = 864 − 36x",
+    "nota": "multiplicação cruzada e distributiva"
    },
    {
-    "linha": "24x = 864 − 36x",
-    "nota": "distributiva"
-   },
-   {
-    "linha": "60x = 864",
-    "nota": "o −36x passa somando"
-   },
-   {
-    "linha": "x = 864/60 = 14,4",
-    "nota": "o 60 passa dividindo"
+    "linha": "24x + 36x = 864 → 60x = 864 → x = 864/60 = 14,4",
+    "nota": "isola o x"
    }
   ],
   "visual": null,
@@ -2114,7 +2078,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P95eb4453": {
   "n": "67",

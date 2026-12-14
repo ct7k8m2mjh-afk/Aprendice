@@ -619,10 +619,11 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Coloque o centro O na origem: a circunferência inscrita tem raio 5 e equação x² + y² = 25. Os pontos de tangência N e M são os pontos médios dos lados XW e YZ: N = (−5, 0) e M = (5, 0); NM é um diâmetro horizontal. O vértice X é (−5, 5). O ponto I está sobre a reta XM e sobre a circunferência; IP, perpendicular a NM, é a altura de I acima do diâmetro, isto é, a coordenada y de I.",
+    "texto": "A circunferência inscrita toca o quadrado no meio de cada lado: NM é um diâmetro de 10 m, o raio é 5 e XN = 5. IP e XN são perpendiculares a NM, então os triângulos IPM e XNM são semelhantes e PM = 2 × IP. Com OP = PM − 5 e OI = 5 (raio), Pitágoras no triângulo OPI dá uma equação só em IP.",
     "formulas": [
-     "circunferência: x² + y² = 25",
-     "reta XM: passa por (−5, 5) e (5, 0)"
+     "IP/XN = PM/NM (triângulos semelhantes)",
+     "OP = PM − r",
+     "Pitágoras: OI² = OP² + IP²"
     ],
     "simbolos": [
      [
@@ -632,58 +633,70 @@
      [
       "P",
       "pé da perpendicular de I sobre NM"
+     ],
+     [
+      "h",
+      "a medida de IP, que se procura"
+     ],
+     [
+      "r",
+      "raio da circunferência, 5 m"
      ]
     ]
    },
-   "pista": "Escreva a reta XM e veja onde ela corta a circunferência, além de M.",
+   "pista": "Compare o triângulo IPM com o triângulo XNM: os dois têm um ângulo reto e o ângulo em M.",
    "passos": [
     {
-     "faz": "Escreva a reta XM",
-     "conta": "inclinação (0 − 5)/(5 − (−5)) = −1/2 → y = (5 − x)/2",
-     "porque": "Passa por M(5, 0).",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Substitua na circunferência",
-     "conta": "x² + (5 − x)²/4 = 25 → 4x² + 25 − 10x + x² = 100 → 5x² − 10x − 75 = 0 → x² − 2x − 15 = 0",
-     "porque": "Multiplicando por 4 e dividindo por 5.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Resolva",
-     "conta": "x = 5 (ponto M) ou x = −3 → I = (−3, 4)",
-     "porque": "y = (5 − (−3))/2 = 4.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Leia IP",
-     "conta": "IP = 4 m",
-     "porque": "Distância de I ao diâmetro NM.",
+     "faz": "Marque o raio, XN e o diâmetro NM",
+     "conta": "r = 10/2 = 5 | XN = 10/2 = 5 | NM = 10",
+     "porque": "A circunferência inscrita toca cada lado do quadrado no ponto médio: N é o meio de XW e M é o meio de YZ, então NM passa pelo centro O e é um diâmetro de 10 m. O raio r é metade dele, e XN é metade do lado XW.",
      "tipo": "localizar"
     },
     {
+     "faz": "Compare os triângulos IPM e XNM",
+     "conta": "IP/XN = PM/NM → h/5 = PM/10 → PM = 2h",
+     "porque": "Chame IP de h. IP e XN são perpendiculares a NM, e os dois triângulos têm o ângulo em M em comum: são semelhantes (mesma forma, tamanhos diferentes), e lados correspondentes são proporcionais.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Escreva OP em função de h",
+     "conta": "OP = PM − r = 2h − 5",
+     "porque": "De M até P passa-se por O; tirando o raio OM = 5, sobra OP, como diz a nota da prova.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Use Pitágoras no triângulo OPI",
+     "conta": "h² + (2h − 5)² = 5² → h² + 4h² − 20h + 25 = 25 → 5h² − 20h = 0 → 5h × (h − 4) = 0 → h = 4",
+     "porque": "O triângulo OPI é reto em P, e a hipotenusa OI é um raio, porque I está na circunferência. A outra solução, h = 0, é o próprio ponto M e não serve.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Conclua",
-     "conta": "4,0 → alternativa C",
-     "porque": "Medida de IP.",
+     "conta": "",
+     "porque": "IP mede 4,0 m: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 4,0.",
-   "checagem": "Conferindo: (−3)² + 4² = 25, I está na circunferência; e de I(−3, 4) a M(5, 0) a inclinação é −4/8 = −1/2, a mesma de XM. É o triângulo 3, 4, 5: OP = 3, IP = 4, OI = 5.",
+   "checagem": "Com IP = 4: PM = 8 e OP = 8 − 5 = 3. O triângulo OPI tem lados 3, 4 e 5, e 3² + 4² = 9 + 16 = 25 = 5²: I está mesmo na circunferência.",
    "erradas": {
-    "A": "3,5 não confere: com IP = 3,5 e OI = 5, OP seria √(25 − 12,25) ≈ 3,57, e o ponto (−3,57; 3,5) não está na reta XM (nela, y = (5 + 3,57)/2 ≈ 4,29).",
-    "B": "3,0 é a medida de OP, não de IP.",
-    "D": "4,5 não confere: com IP = 4,5 e OI = 5, OP seria √(25 − 20,25) ≈ 2,18, e o ponto (−2,18; 4,5) não está na reta XM (nela, y ≈ 3,59)."
+    "A": "Com IP = 3,5, PM seria 2 × 3,5 = 7 (semelhança com o triângulo XNM) e OP = 7 − 5 = 2. Pitágoras no triângulo OPI daria 3,5² + 2² = 16,25, mas OI é raio e OI² = 25.",
+    "B": "3,0 é a medida de OP, o outro cateto do triângulo OPI: OP = 2 × 4 − 5 = 3. IP é o cateto perpendicular a NM e mede 4.",
+    "D": "Com IP = 4,5, PM seria 2 × 4,5 = 9 (semelhança com o triângulo XNM) e OP = 9 − 5 = 4. Pitágoras no triângulo OPI daria 4,5² + 4² = 36,25, mas OI é raio e OI² = 25."
    },
-   "armadilha": "Trocar IP por OP: o triângulo OPI tem catetos 3 e 4, e IP é o de 4.",
-   "alerta": "",
+   "armadilha": "Trocar IP por OP, o outro cateto do triângulo OPI: OP = 2 × 4 − 5 = 3,0, alternativa B. IP é o cateto perpendicular a NM e mede 4,0.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. A alternativa C, resolvida por dois especialistas de forma independente, é a mesma do gabarito preliminar.",
    "essencial": {
     "pede": "A medida do segmento IP.",
-    "chave": "I = (−3, 4): IP = 4 m.",
+    "chave": "Pitágoras no triângulo OPI, com PM = 2 × IP e OP = PM − 5, dá IP = 4 m.",
     "cuidado": "IP é a distância de I ao diâmetro NM."
    }
   },
   "caminhos": [
+   {
+    "nome": "coordenadas",
+    "ideia": "Com O na origem, a circunferência é x² + y² = 25, X = (−5, 5) e M = (5, 0). A reta XM é y = (5 − x)/2; substituindo, x² − 2x − 15 = 0, x = −3 e I = (−3, 4). IP é a altura de I: 4."
+   },
    {
     "nome": "potência de ponto",
     "ideia": "XN = 5 é tangente à circunferência, então XI × XM = XN² = 25. Como XM = √(10² + 5²) = 5√5, XI = √5 e IM = 4√5, isto é, 4/5 de XM. A altura cai na mesma proporção: IP = 4/5 × 5 = 4."
@@ -691,40 +704,24 @@
   ],
   "quadro": [
    {
-    "linha": "m = (0 − 5)/(5 − (−5)) = −1/2",
-    "nota": "inclinação de XM"
+    "linha": "r = 10/2 = 5",
+    "nota": "raio: metade do lado"
    },
    {
-    "linha": "y = (5 − x)/2",
-    "nota": "reta XM"
+    "linha": "IP/XN = PM/NM",
+    "nota": "triângulos IPM e XNM semelhantes"
    },
    {
-    "linha": "x² + ((5 − x)²)/4 = 25",
-    "nota": "substitui na circunferência"
+    "linha": "OP = PM − r = 2h − 5",
+    "nota": "nota da prova"
    },
    {
-    "linha": "4x² + 25 − 10x + x² = 100",
-    "nota": "multiplica por 4"
+    "linha": "h² + (2h − 5)² = 5²",
+    "nota": "Pitágoras no triângulo OPI"
    },
    {
-    "linha": "5x² − 10x − 75 = 0",
-    "nota": "junta os termos"
-   },
-   {
-    "linha": "x² − 2x − 15 = 0",
-    "nota": "divide por 5"
-   },
-   {
-    "linha": "x = 5 ou x = −3",
-    "nota": "raízes"
-   },
-   {
-    "linha": "y = (5 − (−3))/2 = 4",
-    "nota": "I = (−3, 4)"
-   },
-   {
-    "linha": "IP = 4 m",
-    "nota": "altura de I"
+    "linha": "h = 4",
+    "nota": "h = 0 seria o ponto M"
    }
   ],
   "visual": null,
@@ -747,7 +744,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P01c642cb": {
   "n": "17",

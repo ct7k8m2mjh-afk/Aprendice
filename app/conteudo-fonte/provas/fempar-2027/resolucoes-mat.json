@@ -802,19 +802,19 @@
     {
      "faz": "Aplique a reflexão em x = 1",
      "conta": "(a, b) → (2 − a, b)",
-     "porque": "A distância até a reta x = 1 se mantém, do outro lado: a abscissa nova é 1 + (1 − a) = 2 − a.",
+     "porque": "A distância até a reta x = 1 se mantém, do outro lado: a abscissa nova (a coordenada x) é 1 + (1 − a) = 2 − a; o y não muda.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a rotação horária",
      "conta": "(2 − a, b) → (b, −(2 − a)) = (b, a − 2)",
-     "porque": "Girar 90° no sentido horário leva (x, y) em (y, −x): por exemplo, (0, 1) vai para (1, 0).",
+     "porque": "Girar 90° no sentido horário leva o norte ao leste, (0, 1) → (1, 0), e o leste ao sul, (1, 0) → (0, −1): o x novo é y e o y novo é −x.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale ao ponto final",
-     "conta": "(b, a − 2) = (−5, 1) → b = −5 e a = 3",
-     "porque": "Coordenada por coordenada: b = −5; a − 2 = 1, então a = 3.",
+     "conta": "(b, a − 2) = (−5, 1) → b = −5 | a − 2 = 1 → a = 1 + 2 → a = 3",
+     "porque": "Pontos iguais têm as coordenadas iguais, uma a uma: b = −5 e a − 2 = 1; o 2 passa para o outro lado somando.",
      "tipo": "calcular"
     },
     {
@@ -825,11 +825,11 @@
     }
    ],
    "resposta": "Alternativa E — antes do processamento, o ponto era (3, −5).",
-   "checagem": "Faça o caminho de ida com (3, −5): a reflexão em x = 1 dá (2 − 3, −5) = (−1, −5); a rotação horária dá (−5, −(−1)) = (−5, 1). É o ponto final dado.",
+   "checagem": "Faça o caminho de ida com (3, −5): a reflexão em x = 1 dá (2 − 3, −5) = (−1, −5). A rotação horária dá (−5, −(−1)) = (−5, 1), o ponto final dado.",
    "erradas": {
     "A": "(−3, 5) não confere: a reflexão dá (5, 5) e a rotação horária dá (5, −5), e não (−5, 1).",
     "B": "(−1, −5) sai de desfazer só a rotação: (−5, 1) girado 90° no anti-horário volta a (−1, −5). Falta desfazer a reflexão em x = 1, que leva a (3, −5).",
-    "C": "(1, 5) sai de girar no sentido anti-horário: com (x, y) → (−y, x), o ponto (1, 5) vai a (1, 5) e depois a (−5, 1). O enunciado pede rotação horária.",
+    "C": "Sai de girar no sentido anti-horário, com (x, y) → (−y, x): a reflexão em x = 1 deixa (1, 5) no lugar, porque o ponto está sobre essa reta, e o giro anti-horário leva (1, 5) a (−5, 1). Mas o enunciado pede rotação horária.",
     "D": "(5, −3) não confere: a reflexão dá (−3, −3) e a rotação horária dá (−3, 3), e não (−5, 1)."
    },
    "armadilha": "O sentido da rotação: com giro anti-horário a conta leva a (1, 5), alternativa C.",
@@ -843,7 +843,7 @@
   "caminhos": [
    {
     "nome": "desfazer de trás para frente",
-    "ideia": "Desfaça a rotação girando 90° no anti-horário: (−5, 1) → (−1, −5); desfaça a reflexão em x = 1: (2 − (−1), −5) = (3, −5)."
+    "ideia": "Desfaça a rotação girando 90° no anti-horário: (−5, 1) → (−1, −5). Desfaça a reflexão em x = 1: (2 − (−1), −5) = (3, −5)."
    }
   ],
   "quadro": [
@@ -852,11 +852,11 @@
     "nota": "reflexão em x = 1"
    },
    {
-    "linha": "(2 − a, b) → (b, a − 2)",
+    "linha": "(2 − a, b) → (b, −(2 − a)) = (b, a − 2)",
     "nota": "rotação horária de 90°"
    },
    {
-    "linha": "(b, a − 2) = (−5, 1) → b = −5, a = 3",
+    "linha": "(b, a − 2) = (−5, 1) → b = −5",
     "nota": "iguala ao ponto final"
    },
    {
@@ -879,7 +879,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P89960998": {
   "n": "80",
