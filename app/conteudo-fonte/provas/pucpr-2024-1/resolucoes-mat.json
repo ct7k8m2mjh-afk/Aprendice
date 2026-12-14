@@ -684,19 +684,19 @@
     {
      "faz": "Ache as casas permitidas",
      "conta": "linhas primas: 2, 3, 5, 7 | colunas: a até h, todas",
-     "porque": "O tabuleiro tem colunas de a até h e linhas de 1 até 8. No par (letra, número) só a linha é número, e entre 1 e 8 os primos são 2, 3, 5 e 7.",
+     "porque": "O tabuleiro tem colunas de a até h e linhas de 1 até 8. No par (letra, número) só a linha é número. Primo é o número com exatamente dois divisores, 1 e ele mesmo (1 não é primo): entre 1 e 8 são 2, 3, 5 e 7.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte o caso da mesma linha",
-     "conta": "C(8 − 2, 3) = C(6, 3) = 20 | 4 × 20 = 80",
-     "porque": "C(6, 3) (combinação) é o número de grupos de 3 escolhidos entre 6, sem ordem. Numa linha prima as 8 colunas servem. Tire as 2 casas vazias obrigatórias (uma entre a 1ª e a 2ª peça, outra entre a 2ª e a 3ª): sobram 6 casas. Cada escolha de 3 delas, devolvendo uma casa vazia depois da 1ª e da 2ª peça, dá uma arrumação sem vizinhas (as casas 1, 2, 3 das 6 viram as colunas a, c, e), e vice-versa. São 4 linhas primas.",
+     "conta": "C(8 − 2, 3) = C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) = 20 | 4 × 20 = 80",
+     "porque": "C(6, 3) (combinação) é o número de grupos de 3 escolhidos entre 6, sem ordem: há 6 × 5 × 4 escolhas em ordem e cada grupo aparece em 3 × 2 × 1 ordens. Numa linha prima as 8 colunas servem. Tire as 2 casas vazias obrigatórias (uma entre a 1ª e a 2ª peça, outra entre a 2ª e a 3ª): sobram 6 casas. Cada escolha de 3 delas, devolvendo uma casa vazia depois da 1ª e da 2ª peça, dá uma arrumação sem vizinhas (as casas 1, 2, 3 das 6 viram as colunas a, c, e), e vice-versa. São 4 linhas primas.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte o caso da mesma coluna",
      "conta": "trios sem vizinhas: {2, 5, 7} e {3, 5, 7} | 8 × 2 = 16",
-     "porque": "Numa coluna só as linhas 2, 3, 5 e 7 servem, e os trios são {2, 3, 5}, {2, 3, 7}, {2, 5, 7} e {3, 5, 7}. Os que têm 2 e 3 juntos têm casas vizinhas; 5 e 7 têm a linha 6 entre elas. Sobram 2 trios em cada uma das 8 colunas.",
+     "porque": "Numa coluna só as linhas 2, 3, 5 e 7 servem, e os trios são {2, 3, 5}, {2, 3, 7}, {2, 5, 7} e {3, 5, 7}. Entre elas só 2 e 3 são vizinhas (3 e 5 têm a linha 4 no meio, 5 e 7 têm a 6, 2 e 5 ou 2 e 7 estão mais longe). Os trios com 2 e 3 juntos caem; sobram 2 trios em cada uma das 8 colunas.",
      "tipo": "calcular"
     },
     {
@@ -734,7 +734,7 @@
     "nota": "só a linha é número"
    },
    {
-    "linha": "C(8 − 2, 3) = C(6, 3) = 20 | 4 × 20 = 80",
+    "linha": "C(8 − 2, 3) = C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) = 20 | 4 × 20 = 80",
     "nota": "mesma linha: 3 casas não vizinhas entre 8"
    },
    {
@@ -758,6 +758,7 @@
    "lote": "mat-0079"
   },
   "super_revisao": [
+   "2026-11-23",
    "2026-11-23",
    "2026-11-23"
   ]
