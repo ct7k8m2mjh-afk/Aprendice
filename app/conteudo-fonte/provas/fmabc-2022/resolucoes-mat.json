@@ -470,21 +470,21 @@
    "pista": "Qual é a chance de cartela vencida em cada caixa?",
    "passos": [
     {
-     "faz": "Por caixa",
+     "faz": "Chance de vencida em cada caixa",
      "conta": "P: 4/10 | Q: 1/6 | R: 3/9 = 1/3",
-     "porque": "Vencidas sobre o total.",
+     "porque": "Dentro de cada caixa as cartelas têm a mesma chance: cartelas vencidas/total de cartelas da caixa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some com peso 1/3",
-     "conta": "(1/3)(4/10 + 1/6 + 1/3) = (1/3)(12/30 + 5/30 + 10/30) = (1/3)(27/30)",
-     "porque": "Caixas igualmente prováveis.",
+     "faz": "Junte os três caminhos",
+     "conta": "(1/3) × (4/10 + 1/6 + 1/3) = (1/3) × (12/30 + 5/30 + 10/30) = (1/3) × (27/30)",
+     "porque": "A caixa é escolhida ao acaso, cada uma com chance 1/3. Cada caminho é escolher a caixa e depois tirar uma vencida nela: multiplica-se ao longo do caminho e somam-se os três caminhos; o 1/3, comum aos três, fica fora do parêntese. Para somar, as frações vão ao denominador 30.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resultado",
-     "conta": "27/90 = 3/10 → alternativa D",
-     "porque": "Simplifique.",
+     "faz": "Calcule o resultado",
+     "conta": "(1/3) × (27/30) = 27/90 = 3/10",
+     "porque": "Multiplica em cima com em cima e embaixo com embaixo; dividindo 27/90 por 9 em cima e embaixo, fica 3/10. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -492,11 +492,11 @@
    "checagem": "Com 90 tentativas imaginárias: 30 vão a cada caixa; vencidas esperadas 30 × 4/10 = 12, 30 × 1/6 = 5, 30 × 1/3 = 10; 27 de 90 = 3/10.",
    "erradas": {
     "A": "Quem marca A olha só a caixa P e conta as cartelas dentro do prazo: 6 em 10 = 3/5. Mas a pergunta é pelas vencidas, e cada caixa tem chance 1/3 de ser escolhida. Fica a média de 4/10, 1/6 e 3/9, que dá 3/10.",
-    "B": "1/3 é só a chance da caixa R.",
-    "C": "4/15 não confere: os três caminhos somam 27/90.",
+    "B": "Quem marca B olha só a caixa R: 3 vencidas em 9, 3/9 = 1/3. Mas a caixa é sorteada entre três: (1/3) × (4/10 + 1/6 + 3/9) = 3/10.",
+    "C": "4/15 não confere: os três caminhos somam 27/90 = 3/10. O engano que chega perto, juntar as cartelas das três caixas, dá 8/25, também fora.",
     "E": "Quem marca E olha só a caixa R e conta as cartelas dentro do prazo: 6 em 9 = 2/3. Mas a pergunta é pelas vencidas, e cada caixa tem chance 1/3 de ser escolhida. Fica a média de 4/10, 1/6 e 3/9, que dá 3/10."
    },
-   "armadilha": "Juntar todas as cartelas, 8 vencidas em 25 (8/25): as caixas são escolhidas com chance igual, não as cartelas.",
+   "armadilha": "Olhar uma caixa só: na caixa R, 3/9 = 1/3, alternativa B. A caixa também é sorteada, então entram as três, cada uma com peso 1/3.",
    "alerta": "",
    "essencial": {
     "pede": "P(cartela vencida).",
@@ -512,15 +512,15 @@
   ],
   "quadro": [
    {
-    "linha": "4/10, 1/6, 1/3",
+    "linha": "P: 4/10 | Q: 1/6 | R: 3/9 = 1/3",
     "nota": "por caixa"
    },
    {
-    "linha": "(1/3)(27/30)",
+    "linha": "(1/3) × (27/30)",
     "nota": "média"
    },
    {
-    "linha": "3/10",
+    "linha": "27/90 = 3/10",
     "nota": "probabilidade"
    }
   ],
@@ -534,7 +534,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcfd70398": {
   "n": "78",

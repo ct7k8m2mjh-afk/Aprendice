@@ -1412,21 +1412,27 @@
    "pista": "Quais primos estão entre 2 e 12?",
    "passos": [
     {
-     "faz": "Primos",
-     "conta": "2, 3, 5, 7, 11",
-     "porque": "Somas de 2 a 12.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Pares",
-     "conta": "2: 1 | 3: 2 | 5: 4 | 7: 6 | 11: 2 → 15",
-     "porque": "Contagem por soma.",
+     "faz": "Conte os resultados possíveis",
+     "conta": "6 × 6 = 36",
+     "porque": "Mesmo idênticos, os dados são dois: (1, 2) e (2, 1) são resultados diferentes. Cada face do 1º combina com as 6 do 2º, e os 36 pares têm a mesma chance.",
      "tipo": "calcular"
     },
     {
-     "faz": "Probabilidade",
-     "conta": "15/36 = 5/12 → alternativa D",
-     "porque": "Simplifique.",
+     "faz": "Liste as somas primas",
+     "conta": "2, 3, 5, 7, 11",
+     "porque": "A soma vai de 1 + 1 = 2 a 6 + 6 = 12; primo é o número com exatamente dois divisores (1 e ele mesmo).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Conte os pares de cada soma",
+     "conta": "soma 2: (1, 1) | soma 3: (1, 2), (2, 1) | soma 5: (1, 4), (2, 3), (3, 2), (4, 1) | soma 7: (1, 6), (2, 5), …, (6, 1) | soma 11: (5, 6), (6, 5) | 1 + 2 + 4 + 6 + 2 = 15",
+     "porque": "Para cada valor do 1º dado, o 2º é o que falta para a soma (só vale de 1 a 6). Na soma 7, o 1º dado vai de 1 a 6: 6 pares.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a probabilidade",
+     "conta": "15/36 = 5/12",
+     "porque": "Favoráveis/possíveis = 15/36; dividindo em cima e embaixo por 3, 5/12. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1434,11 +1440,11 @@
    "checagem": "Pela tabela 6 × 6: em cada linha do 1.º dado, as somas primas são 1: (1, 2, 4, 6) → 4; 2: (1, 3, 5) → 3; 3: (2, 4) → 2; 4: (1, 3) → 2; 5: (2, 6) → 2; 6: (1, 5) → 2; total 15.",
    "erradas": {
     "A": "Quem marca A esquece que 2 é primo. Conta só as somas 3, 5, 7 e 11: 2+4+6+2 = 14 resultados, ou 14/36 = 7/18. Falta a soma 2 (1+1): são 15 resultados.",
-    "B": "Quem marca B calcula a probabilidade de cada dado mostrar um primo (2, 3 ou 5): 3/6 · 3/6 = 1/4. Mas a pergunta é sobre a soma dos dois ser prima, o que dá 15/36.",
+    "B": "Quem marca B calcula a chance de cada dado mostrar um primo (2, 3 ou 5): 3/6 × 3/6 = 1/4. Mas a pergunta é sobre a soma dos dois ser prima, o que dá 15/36.",
     "C": "Quem marca C só olha as somas primas até 6 (2, 3 e 5), como se fosse um dado só: 1+2+4 = 7 resultados, ou 7/36. Mas as somas vão até 12: faltam 7 (6 resultados) e 11 (2).",
     "E": "11/36 não confere: são 15 pares; 11 é uma das somas, não a contagem."
    },
-   "armadilha": "Esquecer o 2 como primo ou a soma 11.",
+   "armadilha": "Esquecer que 2 é primo: sem a soma 2 ficam 14 resultados, 14/36 = 7/18, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "P(soma prima).",
@@ -1454,6 +1460,14 @@
   ],
   "quadro": [
    {
+    "linha": "6 × 6 = 36",
+    "nota": "possíveis"
+   },
+   {
+    "linha": "1 + 2 + 4 + 6 + 2 = 15",
+    "nota": "favoráveis"
+   },
+   {
     "linha": "15/36 = 5/12",
     "nota": "Probabilidade"
    }
@@ -1468,7 +1482,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P27314319": {
   "n": "62",
