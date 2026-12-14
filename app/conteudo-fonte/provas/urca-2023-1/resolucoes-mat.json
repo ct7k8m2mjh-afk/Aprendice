@@ -874,26 +874,26 @@
    "passos": [
     {
      "faz": "Separe os pares do conjunto",
-     "conta": "A = {0, 3, 4, 6, 7, 8, 9} → pares: 0, 4, 6, 8",
-     "porque": "O último algarismo só pode ser um desses quatro, e o zero exige um tratamento à parte por causa da primeira posição.",
+     "conta": "pares em A: 0, 4, 6, 8",
+     "porque": "A tem 7 algarismos. Número par termina em algarismo par, então o último só pode ser 0, 4, 6 ou 8. O zero vai à parte, porque também não pode abrir o número.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os que terminam em 0",
-     "conta": "último: 1 | 1º: 6 | 2º: 5 | 3º: 4 → 6 × 5 × 4 = 120",
-     "porque": "Com o zero já no fim, os 6 algarismos restantes podem abrir o número; depois sobram 5 e 4.",
+     "conta": "6 × 5 × 4 = 120",
+     "porque": "Com o zero fixo no fim, sobram 6 algarismos para o 1º lugar (nenhum é zero). Distintos quer dizer sem repetir: cada algarismo usado sai da lista, então o 2º lugar tem 5 e o 3º tem 4. As opções se multiplicam.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os que terminam em 4, 6 ou 8",
-     "conta": "último: 3 | 1º: 5 | 2º: 5 | 3º: 4 → 3 × 5 × 5 × 4 = 300",
-     "porque": "O primeiro não pode ser zero nem o par já usado: 7 − 2 = 5 opções. O zero volta a valer no 2º lugar, que tem 5 opções, e o 3º tem 4.",
+     "conta": "3 × 5 × 5 × 4 = 300",
+     "porque": "3 opções para o último (4, 6 ou 8). O 1º não pode ser zero nem o par já usado no fim: 7 − 2 = 5. O 2º pode ser zero e só perde os dois já usados: 7 − 2 = 5. O 3º perde três: 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os dois casos",
-     "conta": "120 + 300 = 420 → alternativa B",
-     "porque": "Os casos não se sobrepõem (o último algarismo é diferente), então somam.",
+     "conta": "120 + 300 = 420",
+     "porque": "Os casos não se sobrepõem (o último algarismo é diferente), então somam: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -902,10 +902,10 @@
    "erradas": {
     "A": "840 sai de ignorar paridade e zero na frente: 7 × 6 × 5 × 4 = 840 sequências de quatro algarismos distintos quaisquer.",
     "C": "343 não confere: 343 = 7 × 7 × 7, conta de três posições com repetição, e a questão pede quatro algarismos distintos.",
-    "D": "210 não confere: só os que terminam em 4, 6 ou 8 já são 3 × 5 × 5 × 4 = 300, mais que 210.",
+    "D": "210 sai de contar só três posições com algarismos distintos: 7 × 6 × 5 = 210. O número tem quatro algarismos, é par e não começa com zero: 120 + 300 = 420.",
     "E": "120 sai de contar só os números que terminam em 0 (6 × 5 × 4) e esquecer os que terminam em 4, 6 ou 8."
    },
-   "armadilha": "O zero é par e também não pode abrir o número: sem separar o caso do zero no fim, a contagem da 1ª posição sai errada.",
+   "armadilha": "O zero é par e também não pode abrir o número: quem conta só o caso do zero no fim para em 120, alternativa E; quem ignora paridade e zero na frente chega a 840, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos pares de quatro algarismos distintos se formam com {0, 3, 4, 6, 7, 8, 9}.",
@@ -921,12 +921,12 @@
   ],
   "quadro": [
    {
-    "linha": "termina em 0: 6 × 5 × 4 = 120",
+    "linha": "6 × 5 × 4 = 120",
     "nota": "zero fixo no fim"
    },
    {
-    "linha": "termina em 4, 6 ou 8: 3 × 5 × 5 × 4 = 300",
-    "nota": "primeiro sem zero e sem o par usado"
+    "linha": "3 × 5 × 5 × 4 = 300",
+    "nota": "termina em 4, 6 ou 8"
    },
    {
     "linha": "120 + 300 = 420",
@@ -943,7 +943,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pced1f550": {
   "n": "20",

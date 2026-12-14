@@ -29507,5 +29507,257 @@
    "chave": "Reflexão preserva área; área de PQRS = 2 × 7 + 1 + 8 = 23.",
    "cuidado": "Não refaça os pontos refletidos: a área não muda, calcule a do quadrilátero original."
   }
+ },
+ "d3f6deb4": {
+  "antes": {
+   "texto": "Quando o grupo precisa de um representante de cada país, você faz várias escolhas ao mesmo tempo, uma por país, e nenhuma interfere na outra. Para contar todos os resultados possíveis, multiplicam-se as opções de cada escolha. Somar serviria para outra pergunta: quando as opções se excluem, do tipo 'ou isto ou aquilo'.",
+   "formulas": [
+    "Princípio multiplicativo: total = n₁ × n₂ × ... (um fator por escolha, até acabarem as escolhas)"
+   ],
+   "simbolos": [
+    [
+     "×",
+     "multiplicação; aqui ela aparece porque as cinco escolhas acontecem juntas, uma para cada país"
+    ],
+    [
+     "n₁, n₂",
+     "apelidos para 'número de opções da 1.ª escolha', 'da 2.ª escolha', e assim por diante"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Monte uma casa para cada país",
+    "conta": "EUA: 4 | Índia: 3 | China: 2 | Brasil: 1 | Grã-Bretanha: 1",
+    "porque": "O enunciado pede um único candidato de cada país mencionado, então são cinco escolhas, uma por país, e o grupo fica com 5 pessoas.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Confirme que as escolhas são independentes",
+    "conta": "",
+    "porque": "Escolher o americano não muda nada nas opções de indiano: ninguém disputa duas vagas. É exatamente a situação em que o princípio multiplicativo vale.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Multiplique as opções",
+    "conta": "4 × 3 × 2 × 1 × 1 = 24",
+    "porque": "Cada um dos 4 americanos pode formar dupla com cada um dos 3 indianos: 4 × 3 = 12 duplas. Cada dupla pode receber cada um dos 2 chineses: 12 × 2 = 24. Brasil e Grã-Bretanha têm um candidato só, então entram multiplicando por 1 e não mudam o total.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Leia o que o número significa",
+    "conta": "24 grupos de 5 expedicionários",
+    "porque": "Cada resultado da multiplicação é um grupo diferente. Trocar apenas o chinês, mantendo todos os outros, já forma outro grupo.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — 24 grupos diferentes de expedicionários.",
+  "checagem": "Conte por blocos: fixe um indiano e veja quantos grupos saem com ele — 4 americanos × 2 chineses = 8 grupos. Como há 3 indianos possíveis, o total é 3 × 8 = 24. Mesmo número por um caminho diferente.",
+  "erradas": {
+   "A": "É a SOMA 4 + 3 + 2 + 1 + 1 = 11. Somar responde outra pergunta: 'de quantos jeitos escolher UM único expedicionário, de qualquer país'. Aqui o grupo leva cinco pessoas ao mesmo tempo.",
+   "B": "É 4 × 3 × 1 × 1 = 12, de quem usa a China como se tivesse um só candidato (ou simplesmente esquece o fator 2 na multiplicação). Faltou dobrar: 12 × 2 = 24.",
+   "D": "É 4 × 3 × 2 = 24 e depois + 1 = 25, de quem multiplica os países com vários candidatos e SOMA um país de candidato único. Quem tem 1 opção entra como fator 1, e multiplicar por 1 não muda nada.",
+   "E": "Mesmo erro da alternativa D, agora somando os dois países de candidato único: 24 + 1 + 1 = 26. Brasil e Grã-Bretanha não acrescentam grupos novos, só preenchem uma vaga cada um em todos os 24 grupos."
+  },
+  "armadilha": "A expressão 'totalizando 5 expedicionários' puxa para somar 4 + 3 + 2 + 1 + 1 = 11, alternativa A; e somar 1 por país de candidato único, em vez de multiplicar por 1, leva a 25 ou 26 (alternativas D e E). São cinco escolhas feitas juntas: as opções se multiplicam.",
+  "essencial": {
+   "pede": "Quantos grupos de 5 expedicionários, com um candidato de cada país, podem ser formados.",
+   "chave": "Uma escolha independente por país: multiplicar 4 × 3 × 2 × 1 × 1.",
+   "cuidado": "País com um só candidato entra como fator 1, não soma. O 'totalizando 5' puxa para somar quando é preciso multiplicar."
+  }
+ },
+ "278973d0": {
+  "antes": {
+   "texto": "Pense em cada pixel como uma casinha que você vai pintar, com 256 cores à disposição. O número de cores não diminui quando você passa para a casinha seguinte: repetir cor é permitido. Quando a mesma quantidade de opções se repete em muitas casas, a multiplicação é escrita como potência. Aí vale uma regra de leitura: a base é o número de opções por casa, e o expoente é o número de casas.",
+   "formulas": [
+    "Contagem com repetição: total = (opções por casa) elevado ao (número de casas)",
+    "256 × 256 × ... (25 fatores iguais) = 256 elevado a 25"
+   ],
+   "simbolos": [
+    [
+     "matriz de 25 pixels",
+     "um quadro com 25 quadradinhos; duas matrizes são diferentes se pelo menos um quadradinho tem cor diferente"
+    ],
+    [
+     "base e expoente",
+     "em 'a elevado a n', a base a é quantas opções cada casa tem e o expoente n é quantas casas existem"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte as opções de UM pixel",
+    "conta": "256 cores",
+    "porque": "O enunciado diz que cada pixel pode receber qualquer uma das 256 cores da escala de cinza. Nenhuma cor é proibida em nenhuma posição.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Verifique se as casas gastam opções",
+    "conta": "",
+    "porque": "Pintar o primeiro pixel de cinza-escuro não impede o segundo de ser cinza-escuro também. Como a repetição é permitida, todos os 25 pixels mantêm as 256 opções.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Faça o caso pequeno para achar o padrão",
+    "conta": "2 pixels: 256 × 256 | 3 pixels: 256 × 256 × 256",
+    "porque": "Cada pixel novo multiplica tudo o que já estava contado: para cada imagem de 2 pixels existem 256 continuações no terceiro. Com 25 pixels, são 25 fatores iguais a 256.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva a multiplicação como potência",
+    "conta": "256 × 256 × ... (25 fatores) = 256 elevado a 25",
+    "porque": "Potência é a forma curta de uma multiplicação de fatores iguais. A base 256 é o número de cores e o expoente 25 é o número de pixels.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Compare com as alternativas",
+    "conta": "256 elevado a 25",
+    "porque": "É a alternativa D, a única com 256 na base e 25 no expoente. Trocar os dois de lugar muda completamente o valor: 25 elevado a 256 seria outro número, de outro problema.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — 256 elevado a 25, isto é, 256 multiplicado por si mesmo 25 vezes.",
+  "checagem": "Teste a regra num tamanho que dá para contar na mão: 2 pixels com 3 cores dão 3 × 3 = 9 imagens, e não 2 × 2 × 2 = 8. Ou seja, base = número de cores, expoente = número de pixels. O problema grande tem exatamente esse esqueleto.",
+  "erradas": {
+   "A": "Lida como 255 elevado a 256, traz dois erros somados: base e expoente trocados (o 256 virou número de casas) e 255 cores em vez de 256, erro de quem conta 'de 0 a 255' e esquece que isso são 256 valores, porque o zero conta.",
+   "B": "127²⁵ acerta o expoente e erra a base: cada pixel tem 256 opções, sem descarte, e o total é 256²⁵.",
+   "C": "Lida como 25 elevado a 25, usa o número de pixels nos dois lugares e perde a informação das cores. A base tem de ser o número de opções por pixel, que é 256.",
+   "E": "Lida como 0 elevado a 256, que vale 0, porque toda potência de base zero com expoente positivo dá zero. Dizer que existem zero matrizes é um absurdo: pintar os 25 pixels todos da mesma cor já é uma matriz válida, e só aí já são 256 matrizes diferentes. É a alternativa de descarte da prova, feita para ser eliminada de imediato."
+  },
+  "armadilha": "O enunciado oferece dois números, 25 e 256, e conta com a troca de papéis: usar o 25 nos dois lugares dá 25²⁵, alternativa C, e pôr o número de cores no expoente é o caminho da alternativa A (255²⁵⁶). O número de cores (256) fica na base e o de pixels (25) no expoente.",
+  "essencial": {
+   "pede": "Quantas matrizes distintas de 25 pixels existem, com 256 cores possíveis em cada pixel.",
+   "chave": "Cada pixel tem 256 opções independentes: 25 fatores 256, isto é, 256 elevado a 25.",
+   "cuidado": "Cores na base, pixels no expoente: trocar os dois números muda completamente o valor."
+  }
+ },
+ "96a07d8c": {
+  "antes": {
+   "texto": "São duas jogadas em ordem fixa: primeiro a bola grande, depois a pequena. O prêmio depende do par de letras formado, e a primeira letra do par é sempre a do buraco da bola grande. Contar prêmios é, então, contar pares ordenados: opções da primeira bola vezes opções da segunda.",
+   "formulas": [
+    "Total de pares ordenados = (opções da bola grande) × (opções da bola pequena)"
+   ],
+   "simbolos": [
+    [
+     "AG",
+     "par ordenado de letras: a primeira é o buraco da bola grande, a segunda é o buraco da bola pequena"
+    ],
+    [
+     "as 15 primeiras letras do alfabeto",
+     "A, B, C, D, E, F, G, H, I, J, K, L, M, N, O"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte os buracos da bola grande",
+    "conta": "4 + 4 = 8",
+    "porque": "O enunciado lista A, B, C, D (4 buracos) e L, M, N, O (outros 4). Os buracos de E até K ficam proibidos para ela.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte os buracos da bola pequena",
+    "conta": "15 buracos (de A até O)",
+    "porque": "O enunciado diz que a bola pequena pode cair em qualquer um dos buracos, e eles são nomeados com as 15 primeiras letras do alfabeto.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Verifique se uma jogada atrapalha a outra",
+    "conta": "",
+    "porque": "O enunciado diz que é possível as duas bolas caírem no mesmo buraco, e o exemplo AA está lá para confirmar. Então a bola grande não tira opção da pequena: continuam 15.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Multiplique as duas etapas",
+    "conta": "8 × 15 = 120",
+    "porque": "Para cada um dos 8 buracos possíveis da bola grande existem 15 continuações da bola pequena. São 8 blocos de 15 pares de letras.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Traduza pares de letras em prêmios",
+    "conta": "120 arranjos de letras = 120 prêmios",
+    "porque": "O enunciado diz que os prêmios são distintos de acordo com o arranjo de letras formado, então cada par diferente corresponde a um prêmio diferente.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 120 prêmios distintos.",
+  "checagem": "Em vez de multiplicar, some: com a bola grande em A saem 15 pares (AA, AB, ..., AO). O mesmo acontece com B, C, D, L, M, N e O. São oito parcelas de 15: 15 + 15 + 15 + 15 + 15 + 15 + 15 + 15 = 120.",
+  "erradas": {
+   "B": "É 6 × 15 = 90, de quem conta mal a lista da bola grande e usa 6 buracos. A lista tem 8 nomes: A, B, C, D são quatro, e L, M, N, O são outros quatro.",
+   "C": "É 2 × 120 = 240, de quem conta cada par duas vezes, como se AG e GA fossem dois prêmios possíveis. A ordem é fixa: a bola grande sempre desce primeiro, e G nem é buraco permitido para ela.",
+   "D": "180 = 12 × 15 exigiria 12 buracos para a bola grande. Ela tem 8 (A, B, C, D, L, M, N, O), e 8 × 15 = 120.",
+   "E": "É 120/2 = 60, de quem decide que AG e GA são o mesmo prêmio e corta o total pela metade. Como a ordem das bolas é fixa, nenhum par foi contado duas vezes: não há o que dividir."
+  },
+  "armadilha": "O 15 salta aos olhos e o 8 fica escondido numa lista de nomes de buracos. E a ordem é fixa (bola grande primeiro): tratar AG e GA como o mesmo prêmio e dividir por 2 leva a 60, alternativa E; contar cada par duas vezes leva a 240, alternativa C.",
+  "essencial": {
+   "pede": "Quantos prêmios distintos existem, cada um dado por um par de letras (bola grande, bola pequena).",
+   "chave": "Bola grande: 8 buracos; bola pequena: 15; uma jogada não atrapalha a outra, então 8 × 15.",
+   "cuidado": "O 8 está escondido na lista de nomes, e a frase sobre cair no mesmo buraco é permissão de repetir, não caso a descontar."
+  }
+ },
+ "2923ee06": {
+  "antes": {
+   "texto": "Uma senha é uma fila de campos, e cada campo é uma escolha separada. Quando o enunciado diz 'iguais ou distintos', ele está avisando que repetir é permitido: o campo seguinte continua com o mesmo número de opções. O total de senhas é o produto das opções de todos os campos.",
+   "formulas": [
+    "Total = (opções do campo 1) × (opções do campo 2) × ... × (opções do campo 6)",
+    "Com repetição permitida, 2 campos de n opções cada dão n × n = n²"
+   ],
+   "simbolos": [
+    [
+     "{#, &}",
+     "as chaves indicam um conjunto, ou seja, a lista do que é permitido; aqui são 2 opções"
+    ],
+    [
+     "2²",
+     "2 elevado ao quadrado, isto é 2 × 2 = 4: dois campos com 2 opções cada"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Desenhe os seis campos com suas opções",
+    "conta": "2 | 2 | 4 | 4 | 3 | 3",
+    "porque": "Cada item do enunciado fala de DOIS campos: dois símbolos do conjunto {#, &} (2 opções cada), dois elementos de {a, b, A, B} (4 opções cada) e dois de {0, 2, 4} (3 opções cada).",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Confirme que pode repetir",
+    "conta": "",
+    "porque": "Os três itens dizem 'iguais ou distintos', e o enunciado avisa que aA é diferente de AA. Então nenhum campo perde opções por causa do campo vizinho, e maiúscula conta como caractere diferente da minúscula.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Multiplique dentro de cada bloco",
+    "conta": "2 × 2 = 2² = 4 | 4 × 4 = 4² = 16 | 3 × 3 = 3² = 9",
+    "porque": "Dentro de um bloco há dois campos independentes: para cada opção do primeiro existem todas as opções do segundo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte os três blocos",
+    "conta": "4 × 16 × 9 → 64 × 9",
+    "porque": "Escolher o bloco dos símbolos, o das letras e o dos algarismos são decisões independentes entre si, então também se multiplicam.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Feche a conta",
+    "conta": "64 × 9 = 576",
+    "porque": "576 é o número de filas diferentes de seis campos que respeitam as três regras, ou seja, o maior número de senhas que Camila pode escolher: alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 576 senhas diferentes.",
+  "checagem": "Como os três blocos têm o mesmo formato (dois campos cada), dá para agrupar de outro jeito: 2² × 4² × 3² = (2 × 4 × 3)² = 24² = 576. E 24 × 24 = 576 é uma conta que você confere na mão.",
+  "erradas": {
+   "A": "É 4 × 12 × 9 = 432, de quem obriga as duas letras a serem distintas (4 × 3 = 12). O enunciado permite repetir, então AA é senha válida e o bloco das letras vale 4 × 4 = 16.",
+   "C": "É 2 × 12 × 6 = 144, de quem proíbe repetição em todos os blocos: 2 × 1 = 2 símbolos, 4 × 3 = 12 letras, 3 × 2 = 6 algarismos. Os três itens dizem 'iguais ou distintos': com repetição, 4 × 16 × 9 = 576.",
+   "D": "É 2 × 16 × 9 = 288, de quem conta UM campo de símbolo em vez de dois. São dois campos de símbolo, logo 2 × 2 = 4.",
+   "E": "524 não é múltiplo de 9 (5 + 2 + 4 = 11), e a resposta tem de ser, pelo bloco final 3² = 9. O total é 4 × 16 × 9 = 576."
+  },
+  "armadilha": "Cada item do enunciado descreve DOIS campos e permite repetição. Contar um só campo de símbolo dá 2 × 16 × 9 = 288, alternativa D; proibir repetir as letras dá 4 × 12 × 9 = 432, alternativa A.",
+  "essencial": {
+   "pede": "Quantas senhas de seis campos, em três blocos de dois campos, Camila pode escolher.",
+   "chave": "Contar 2 × 2 símbolos, 4 × 4 letras e 3 × 3 algarismos e multiplicar: 4 × 16 × 9.",
+   "cuidado": "Cada item descreve dois campos e permite repetição; contar um campo por item ou proibir repetir cai em outra opção."
+  }
  }
 }

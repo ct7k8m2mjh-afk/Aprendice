@@ -577,39 +577,45 @@
    "pista": "Fixe o primeiro dígito e veja quais pares podem fechar a senha.",
    "passos": [
     {
-     "faz": "a = 1",
-     "conta": "c = 4: 2 | c = 6: 4 | c = 8: 6 → 12",
-     "porque": "O meio fica entre 1 e c; o c = 2 não deixa espaço para o meio.",
+     "faz": "Dê nome aos dígitos",
+     "conta": "a < b < c",
+     "porque": "a é o 1º dígito (ímpar: 1, 3, 5, 7 ou 9), b o do meio e c o 3º (par: 0, 2, 4, 6 ou 8). Estritamente crescente quer dizer que cada dígito é maior que o anterior; por isso c nunca é 0. Escolhidos a e c, o b é qualquer dígito entre eles: são c − a − 1 opções (a = 1 e c = 4 deixam o 2 e o 3).",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Comece com a = 1",
+     "conta": "2 + 4 + 6 = 12",
+     "porque": "c = 2 não deixa dígito no meio; c = 4 deixa 2 (2 e 3), c = 6 deixa 4 (de 2 a 5) e c = 8 deixa 6 (de 2 a 7).",
      "tipo": "calcular"
     },
     {
-     "faz": "a = 3 e a = 5",
-     "conta": "a = 3: c = 6 → 2, c = 8 → 4 → 6 | a = 5: c = 8 → 2",
-     "porque": "Mesmo raciocínio.",
+     "faz": "Agora a = 3",
+     "conta": "2 + 4 = 6",
+     "porque": "c = 4 não deixa espaço; c = 6 deixa 4 e 5 (2 opções) e c = 8 deixa de 4 a 7 (4 opções).",
      "tipo": "calcular"
     },
     {
-     "faz": "a = 7 e a = 9",
-     "conta": "a = 7: c = 8 não deixa dígito no meio → 0 | a = 9: nenhum par maior → 0",
-     "porque": "Sem espaço.",
+     "faz": "a = 5, a = 7 e a = 9",
+     "conta": "",
+     "porque": "a = 5: só c = 8 serve, com 6 ou 7 no meio, 2 senhas. a = 7 com c = 8 não deixa dígito no meio, e a = 9 não tem par maior: nenhuma senha.",
      "tipo": "eliminar"
     },
     {
      "faz": "Some",
-     "conta": "12 + 6 + 2 = 20 → alternativa B",
-     "porque": "Total de senhas.",
+     "conta": "12 + 6 + 2 = 20",
+     "porque": "São 12 senhas começando com 1, 6 com 3 e 2 com 5: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 20.",
    "checagem": "Contando pelo dígito do meio b: b = 2 (a = 1; c = 4, 6, 8): 3; b = 3 (a = 1; c 4, 6, 8): 3; b = 4 (a 1, 3; c 6, 8): 4; b = 5 (a 1, 3; c 6, 8): 4; b = 6 (a 1, 3, 5; c 8): 3; b = 7 (a 1, 3, 5; c 8): 3. Soma 20.",
    "erradas": {
-    "A": "24 não confere: a lista por primeiro dígito dá 12 + 6 + 2 = 20.",
-    "C": "60 não confere: só há 20 senhas crescentes com início ímpar e fim par.",
-    "D": "48 não confere: a lista por primeiro dígito dá 12 + 6 + 2 = 20.",
+    "A": "24 não confere: nenhuma leitura das regras chega a 24. O engano mais perto é deixar o meio repetir o último dígito (como 1, 4, 4), que dá 30; com cada dígito maior que o anterior, a lista dá 12 + 6 + 2 = 20.",
+    "C": "60 não confere: nenhuma leitura das regras chega a 60. O engano mais perto é deixar o meio igual a uma das pontas (como 1, 1, 4), que dá 40; com cada dígito maior que o anterior, a lista dá 12 + 6 + 2 = 20.",
+    "D": "48 não confere: mesmo deixando o meio igual a uma das pontas (como 1, 1, 4), chega-se a 40, não a 48. Com cada dígito maior que o anterior, a lista dá 12 + 6 + 2 = 20.",
     "E": "12 é só o caso que começa com 1; faltam os que começam com 3 (6) e com 5 (2)."
    },
-   "armadilha": "Esquecer que o dígito do meio precisa caber entre o primeiro e o último: a = 7 com c = 8 não serve.",
+   "armadilha": "Parar no caso que começa com 1 dá 12, alternativa E; faltam os que começam com 3 (6) e com 5 (2). E o dígito do meio precisa caber entre o primeiro e o último: a = 7 com c = 8 não serve.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas senhas crescentes, com 1.º ímpar e 3.º par.",
@@ -625,16 +631,12 @@
   ],
   "quadro": [
    {
-    "linha": "a = 1: 2 + 4 + 6 = 12",
+    "linha": "2 + 4 + 6 = 12",
     "nota": "início 1"
    },
    {
-    "linha": "a = 3: 2 + 4 = 6",
+    "linha": "2 + 4 = 6",
     "nota": "início 3"
-   },
-   {
-    "linha": "a = 5: 2",
-    "nota": "início 5"
    },
    {
     "linha": "12 + 6 + 2 = 20",
@@ -651,7 +653,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pea3c066c": {
   "n": "74",
