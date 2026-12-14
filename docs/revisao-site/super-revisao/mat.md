@@ -68,8 +68,13 @@ conteúdo. Crítico de tela por conteúdo.
 | M11.1 | 613 | 596 | 79 | 0 |
 | M11.2 | 412 | 405 | 56 | 1 |
 | M11.3 | 454 | 440 | 52 | 0 |
+| M11.4 | 230 | 228 | 24 | 0 |
+| M11.5 | 497 | 480 | 56 | 0 |
+| M11.6 | 228 | 228 | 26 | 0 |
+| M11.7 | 87 | 86 | 7 | 0 |
+| M11.8 | 73 | 71 | 6 | 0 |
 
-Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51), M06.3 (76), M06.4 (27), M06.5 (46): todo o tema M06; M07.1 (55), M07.2 (50), M07.3 (72), M07.4 (41): todo o tema M07; M08.1 (33), M08.2 (24), M08.3 (61), M08.4 (20), M08.5 (73), M08.6 (23): todo o tema M08; M09.1 (38), M09.2 (1), M09.3 (43), M09.4 (13), M09.5 (33), M09.6 (9): todo o tema M09; M10.1 (96), M10.2 (11), M10.3 (26), M10.4 (68), M10.5 (70): todo o tema M10; M11.1 (79), M11.2 (55), M11.3 (52). Gabaritos suspeitos checados: todos
+Conteúdos completos e no ramo: todo o tema M01 (M01.1 a M01.5) todo o tema M02 (M02.1 a M02.5), M03.1 (137 questões), M03.2 (52), M03.3 (16), M03.4 (26), M03.5 (12), M04.1 (12), M04.2 (34), M04.3 (85), M04.4 (40), M04.5 (98) e M05.1 (42), M05.2 (133), M05.3 (43), M05.4 (37), M05.5 (55): todo o tema M05; M06.1 (40), M06.2 (51), M06.3 (76), M06.4 (27), M06.5 (46): todo o tema M06; M07.1 (55), M07.2 (50), M07.3 (72), M07.4 (41): todo o tema M07; M08.1 (33), M08.2 (24), M08.3 (61), M08.4 (20), M08.5 (73), M08.6 (23): todo o tema M08; M09.1 (38), M09.2 (1), M09.3 (43), M09.4 (13), M09.5 (33), M09.6 (9): todo o tema M09; M10.1 (96), M10.2 (11), M10.3 (26), M10.4 (68), M10.5 (70): todo o tema M10; M11.1 (79), M11.2 (55), M11.3 (52), M11.4 (24), M11.5 (56), M11.6 (26), M11.7 (7), M11.8 (6): todo o tema M11 e toda a faixa da SR-1 (M06.2–M11.8). Gabaritos suspeitos checados: todos
 confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em andamento.
 
 ## Aluno leigo (dono, 02/12/2026; a partir de M03.2)
@@ -119,6 +124,11 @@ confirmados (oficial vale; ponto sutil no `alerta`). Crítico de tela: M01.1 em 
 | M11.1 | 79 | 68 | 11 | 2ª tentativa: 10 de 11 passaram; P4c7b1707 acerta a letra e trava em montar a planificação do sólido sem desenho (a figura está só no print): leigo-limite. Erros de conteúdo achados pelo professor novo: E0110b96 (ignorar o bico dá o triângulo FAI, 6,5 cm², não 7,5) e Pfb3a39b9 (a face de diagonal 4√2 é mesmo 4 × 4; o erro é só a 3ª aresta) |
 | M11.2 | 55 | 41 | 14 | todas passaram na 2ª tentativa (em Pe71f8909, Pb5244b7b, Pf4ccc24 e 3a7ec1ed o leigo chegou ao valor da alternativa certa, mas a resolução só nomeia letras erradas: contadas como aprovadas). Professor novo: origem inventada em P11300aec; para a coordenação, P1c5351e6 com pegadinha que chega a 150 cm³, fora das alternativas |
 | M11.3 | 52 | 33 | 19 | 2ª tentativa: 18 de 19 passaram (Pa902ec20 com o valor certo, R$ 1.024,00); P1cd8f9be (octaedro em coordenadas) acerta a letra e trava em pré-requisitos (lei dos cossenos, cos 120°, ponto a um terço do segmento): leigo-limite. Professor novo: P86af0b7d usava a mesma letra para medidas de cones diferentes (agora R e G no cone maior) |
+| M11.4 | 24 | 11 | 13 | todas passaram na 2ª tentativa (P92b356cf, P5596b367 e 34d15a77 com o valor da alternativa certa; a resolução só nomeia letras erradas). Professor novo: P90014aad com fórmula do antes que o passo não usa mais |
+| M11.5 | 56 | 55 | 1 | passou na 2ª tentativa. Erro de conteúdo achado pelo professor novo: pegadinha de P5c77d4f2 (o engano descrito dá 167, não 152); frase sem fonte em Pc01c9b7e tirada |
+| M11.6 | 26 | 23 | 3 | 2ª tentativa: 2 de 3; P937aad4b acerta a letra e só pede a origem da fórmula do volume da esfera (fórmula do conteúdo, dita no passo): leigo-limite |
+| M11.7 | 7 | 3 | 4 | 2ª tentativa: 3 de 4; P38d0f2f7 acerta a letra e trava em cos 30° (pré-requisito e valor escondido pelo teste): leigo-limite |
+| M11.8 | 6 | 3 | 3 | todas passaram na 2ª tentativa |
 
 Nota M03.2: na 2ª tentativa de P3c20b144 e P16f1af45 o leigo novo travou no passo final porque a ferramenta escondia
 o passo de conclusão inteiro (onde estava a explicação acrescentada). Corrigido no `sr.py leigo` (esconde só o
@@ -298,7 +308,7 @@ Matemática foi dividida em duas sessões, sem sobreposição:
 
 - **Redivisão (14/12):** a SR-1 terminou a faixa dela (M06.2–M11.8) enquanto a SR-1B fechou M12.1 e M12.3. A SR-1 assumiu, do fim para o começo, M17.2, M17.1, M16.2, M16.1, M15.3, M15.2 e M15.1 (registro aqui e em mat-achados.jsonl). A SR-1B fica com M12.2 até M14.5 e foi avisada por mensagem.
 
-## CONTINUAR DE: M11.4–M11.8 no fluxo (professor, leigo e corretor, 10 lotes); depois crítico de tela do tema M11 e o fechamento da SR-1 (juntar o resumo da SR-1B, tsc, vitest, converte). Conflito de git com a SR-1B em resoluções: `python3 ferramentas/super-revisao/junta-conflito.py <arquivo>`. Aluno leigo em sonnet (coordenação, 03/12)
+## CONTINUAR DE: crítico de tela do tema M11; M17.2, M17.1 e M16.2 no fluxo (professor, leigo e corretor, 10 lotes); depois M16.1, M15.3, M15.2, M15.1 (redivisão de 14/12). Conflito de git com a SR-1B em resoluções: `python3 ferramentas/super-revisao/junta-conflito.py <arquivo>`. Aluno leigo em sonnet (coordenação, 03/12)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
