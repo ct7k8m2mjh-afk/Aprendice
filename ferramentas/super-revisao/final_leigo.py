@@ -22,7 +22,12 @@ for k in conf.values():
     if k.get('fora_das_correcoes') and k.get('como_deve_ficar'):
         e = ent[k['id']]
         r = LG.res_atual(e)
-        pai, ch = sr3.caminho(r, k['campo'])
+        try:
+            pai, ch = sr3.caminho(r, k['campo'])
+            pai[ch]
+        except (KeyError, IndexError, TypeError, ValueError):
+            print('fora das correções, campo fora da resolução (não aplicado):', k['id'], k['campo'])
+            continue
         c = {'id': k['id'], 'fonte': e['fonte'], 'campo': k['campo'], 'antes': pai[ch], 'novo': k['como_deve_ficar'],
              'motivo': k.get('problema', ''), 'papel': 'professor-novo'}
         if 'fonte_id' in e:
