@@ -223,6 +223,13 @@ Nenhum problema de conteúdo; todos são do motor ou da tela e ficam para a coor
 - **baixa:** expoente encostado no parêntese (Pa9b678ee); destaque amarelo deslocado do número (P4636f3d2, P4c191973); índice k em outra fonte (P045b696e); 7 da letra à mão parece "?"; quebras irregulares no enunciado de Pdd1871fa; o resumo da lista de M07.2 usa "·" (não vem de res/).
 - Sem erro de console, rolagem lateral, animação travada ou "÷"; os 4 blocos abrem em todas.
 
+## Tela M08 (P44e0710d, P99bad5b9, P1f23be48, Pb39d9452, P822bf167, Pcccde0b4, Pec20b2f6, Eaa64e21, P3e949e9a, 7005b0e9; só computador, 1280 e 1440, claro e escuro)
+
+- **média, motor:** P822bf167, passo 5: o risco que cancela o √2 cai sobre a barra da fração 3/√2. Para a coordenação.
+- **média, conteúdo, corrigido:** P822bf167 escrevia "base × altura/2" na linha (antes, fórmula, porque e nota do quadro); agora "metade de base × altura".
+- **baixa:** motor risca o 1² de (π × 1²)/2 em P1f23be48 como se cancelasse; L maiúsculo da letra à mão parece "(" (P3e949e9a); o 11 passa sobre o título durante a animação (passageiro); em 1440 a coluna estreita quebra as cadeias de conta deixando "→" sozinha no fim da linha (P822bf167, Pb39d9452); a lista de M08.3 tem duas linhas "ENEM 2024" sem número da questão.
+- Sem erro de console, rolagem lateral, "÷", "·" ou animação travada.
+
 ## Gabarito para a coordenação (anular / errata)
 
 - **anular** E109d981 (M02.1; questão antiga do protótipo): ao pé da letra o enunciado dá 365 pares (teto de 1 200 valendo para as mortas, 40% de vivas), que não está entre as alternativas; o oficial C (205) só sai torcendo o teto para o total ou lendo os 40% como vivas sobre mortas. Conferido por dois professores (corretor e professor novo). A resolução ficou com o oficial e o alerta, à espera da decisão.
