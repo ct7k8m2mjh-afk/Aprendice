@@ -14,6 +14,8 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 | M12.2 | 460 | 434 | 71 | 1 |
 | M12.3 | 173 | 149 | 24 | 9 |
 | M12.4 | 495 | 477 | 78 | 0 |
+| M12.5 | 308 | 280 | 43 | 13 |
+| M12.6 | 131 | 122 | 18 | 1 |
 
 ## Aluno leigo
 
@@ -23,8 +25,12 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 | M12.3 | 24 (1 texto-base-d12) | 1 | 23 | 2ª tentativa: 7 de 23 passaram; 3ª: 2 de 6; leigo-limite: P0772f165 P1655a0cd P18859593 P1f8e839b P39555f3b P3f1b7f43 P5a24a21a P5b145ca0 P5e05d5de P798c333d P91be7e83 Pabe3156a |
 | M12.2 | 71 | 14 | 57 | 2ª tentativa: 35 de 57 passaram; 3ª: 8 de 9; leigo-limite: E45b9cc5 P41db8b44 P4832b0ef P4db62c13 P51f6542a P5d7839a1 P8405f40f P8da9dc42 P9563ac2 Pa121f096 Pb7a2742e Pc12c4e77 Pcbc58a61 Pce4f7105 Pfc81221c |
 | M12.4 | 78 (1 texto-base-d12) | 8 | 70 | 2ª tentativa: 57 de 70 passaram; 3ª: 3 de 6; leigo-limite: P19b1b0c2 P474e6ae3 P52470dab P74d40ae9 Pa802be5d Paafa0ad5 Paf34d3c4 Pbaa3d932 Pca9d5b1e Pcf750708 Pd3e485fa Pdc0b730 Pec424329 Pf562a746 |
+| M12.5 | 43 (1 texto-base-d12) | 1 | 42 | 2ª tentativa: 31 de 42 passaram; 3ª: 5 de 6; leigo-limite: Ebda433a P01b3d647 P12f2c58e P3ca782f1 P568fa424 P7bf0c14d Pc06f8f94 Pe12aee9b |
+| M12.6 | 18 | 3 | 15 | 2ª tentativa: 9 de 15 passaram; 3ª: 3 de 5; leigo-limite: P18a8dc68 P469d78ba P984fdc3e Peccab88e |
 
 ## Dado da questão para a coordenação
+
+- **texto-base-d12 (M12.5)**: P2614d3fa (enunciado incompleto na camada de texto (questão depende do print)). A resolução foi corrigida sem depender disso.
 
 - **texto-base-d12 (M12.4)**: P4dab5d78 (a ordem das regiões A, B, C e D vem da figura da prova). A resolução foi corrigida sem depender disso.
 
@@ -37,10 +43,11 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 - `sr.py leigo` (M12.4, 2º leigo): em Geometria Analítica os pontos se chamam A, B, C, D, E; a máscara troca por [◆n] também o nome do ponto quando vem depois de "é o", "o ponto" ou entre parênteses ("(C)", "é o A"), e o leigo perde a referência (P52470dab, P46477e4f, P5d2762a2). O leigo acertou a letra mesmo assim. Sugestão: só mascarar quando a letra vier com "alternativa"/"letra" ou quando a questão não tiver pontos com esse nome.
 
 - 13/12: o `git pull --rebase` deu conflito em arquivos de resolução que as duas sessões gravam (`correcoes-res/mat.json` e `provas/*/resolucoes-mat.json`, questões diferentes no mesmo arquivo). A SR-1B usa, só na configuração local do git (`.git/info/attributes` + `git config merge.jsonres.driver`, nada no repositório), um junta-arquivos que mescla esses JSON questão por questão (cada lado mantém as suas; só falha se as duas mudarem a mesma questão). Se a SR-1 também tiver conflito, dá para fazer o mesmo; o script está descrito aqui: carrega base, nosso e deles, leva para o nosso toda questão que só o outro lado mudou, grava com `indent=1`.
+- Gabarito: P16fcc180 (M12.6) só tem gabarito preliminar (E); dois resolvedores independentes chegaram à E e o aviso do princípio 2 está no `alerta`.
 - Gabarito: P4279710d (M12.2, UFRR) está com o gabarito do Aprendice (E), conferido pelo professor com certeza alta, e o aviso do princípio 2 já está no `alerta`.
 
 ## Como a SR-1B trabalha
 
 Mesmo fluxo da SR-1 (professor + aluno leigo em sonnet → corretor → professor novo → `junta-revisao.py` → aplica → `quadro-sobra.ts` → commit; 2º e 3º leigo nas que falharam). Gabarito checado = o professor resolveu sozinho e bateu com o oficial (todos confirmados até aqui).
 
-## CONTINUAR DE: M12.5 (rodada 1, 3 lotes); depois M12.6, M13.1 ... M14.5
+## CONTINUAR DE: M13.1 (rodada 1, 5 lotes); depois M13.2 ... M14.5
