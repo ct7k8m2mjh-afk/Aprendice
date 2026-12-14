@@ -206,9 +206,10 @@
    "antes": {
     "texto": "Não há termo independente, então x = 0 é raiz e x sai em evidência. Sobra um fator de 2º grau, e o sinal do seu Δ diz se ele tem raízes reais. O trabalho real é calcular (√2 − 3)² sem esquecer o termo do meio.",
     "formulas": [
-     "p(x) = x·(x² + (√2 − 3)x + 2)",
-     "Δ = b² − 4ac ; Δ < 0 → nenhuma raiz real",
-     "(a − b)² = a² − 2ab + b²"
+     "p(x) = x(x² + (√2 − 3)x + 2)",
+     "Δ = b² − 4ac",
+     "Δ < 0: nenhuma raiz real",
+     "(m − n)² = m² − 2mn + n²"
     ],
     "simbolos": [
      [
@@ -225,35 +226,35 @@
    "passos": [
     {
      "faz": "Coloque x em evidência",
-     "conta": "p(x) = x³ + (√2 − 3)x² + 2x → x·(x² + (√2 − 3)x + 2)",
-     "porque": "Todo termo tem x, então x = 0 é uma raiz.",
+     "conta": "p(x) = x³ + (√2 − 3)x² + 2x → p(x) = x(x² + (√2 − 3)x + 2)",
+     "porque": "Todo termo tem x, então x = 0 é uma raiz (raiz: valor de x que zera p). As outras raízes são as do fator de 2º grau.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule Δ do fator de 2º grau",
-     "conta": "Δ = (√2 − 3)² − 4·1·2 → (2 − 6√2 + 9) − 8 → 3 − 6√2",
-     "porque": "O quadrado da diferença tem o termo −2·√2·3 = −6√2.",
+     "faz": "Calcule o Δ do fator de 2º grau",
+     "conta": "Δ = (√2 − 3)² − 4 × 1 × 2 → (2 − 6√2 + 9) − 8 → 3 − 6√2",
+     "porque": "O fator x² + (√2 − 3)x + 2 só tem raiz real se o discriminante Δ = b² − 4ac for maior ou igual a 0; aqui a = 1, b = √2 − 3 (o número que multiplica x) e c = 2. O quadrado da diferença tem o termo do meio: −2 × √2 × 3 = −6√2.",
      "tipo": "calcular"
     },
     {
      "faz": "Decida o sinal de Δ",
-     "conta": "6√2 ≈ 8,49 → Δ ≈ 3 − 8,49 ≈ −5,49 < 0",
-     "porque": "Δ negativo: o fator de 2º grau não tem raiz real.",
+     "conta": "Δ ≈ 3 − 8,49 → Δ ≈ −5,49",
+     "porque": "√2 ≈ 1,414, então 6√2 ≈ 8,49. Δ negativo: o fator de 2º grau não tem raiz real.",
      "tipo": "comparar"
     },
     {
-     "faz": "Conte as raízes",
-     "conta": "só x = 0 → 1 raiz real",
-     "porque": "As outras duas raízes são complexas não reais.",
+     "faz": "Conte as raízes reais",
+     "conta": "x = 0 | raízes reais distintas = 1",
+     "porque": "As outras duas raízes são complexas, não reais: a fórmula delas teria a raiz quadrada de Δ, que é negativo.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — o polinômio tem 1 raiz real.",
    "checagem": "Sem raiz quadrada: 6√2 > 3 equivale a 2√2 > 1, e 2√2 = √8 > 1. Logo Δ = 3 − 6√2 é negativo. Outra conferência: o fator q(x) = x² + (√2 − 3)x + 2 tem mínimo positivo, pois −Δ/4 ≈ 1,37 > 0.",
    "erradas": {
-    "A": "A não confere: p(0) = 0, então x = 0 é raiz; e todo polinômio real de grau ímpar tem pelo menos uma raiz real.",
-    "C": "C não confere: 2 raízes distintas exigiriam Δ = 0 ou o fator de 2º grau zerar em x = 0; mas Δ = 3 − 6√2 ≠ 0 e q(0) = 2.",
-    "D": "D sai de esquecer o termo do meio: (√2 − 3)² = 2 + 9 = 11, Δ = 11 − 8 = 3 > 0, e aí seriam 3 raízes."
+    "A": "0 sai de olhar só o fator de 2º grau: Δ < 0, e ele não tem raiz real. Mas o x posto em evidência dá a raiz x = 0, pois p(0) = 0.",
+    "C": "2 raízes reais distintas exigiriam que o fator x² + (√2 − 3)x + 2 tivesse raiz dupla (Δ = 0) ou zerasse em x = 0. Mas Δ = 3 − 6√2 ≠ 0, e o fator vale 2 em x = 0.",
+    "D": "3 sai de esquecer o termo do meio no quadrado: (√2 − 3)² = 2 + 9 = 11, Δ = 11 − 8 = 3 > 0, e o fator teria 2 raízes reais. O certo é (√2 − 3)² = 11 − 6√2, e Δ = 3 − 6√2 < 0."
    },
    "armadilha": "(√2 − 3)² não é 2 + 9: falta o −6√2, e é ele que deixa Δ negativo.",
    "alerta": "",
@@ -271,24 +272,16 @@
   ],
   "quadro": [
    {
-    "linha": "p(x) = x·(x² + (√2 − 3)x + 2)",
-    "nota": "x em evidência: x = 0 é raiz"
+    "linha": "p(x) = x(x² + (√2 − 3)x + 2)",
+    "nota": "x = 0 é raiz"
    },
    {
-    "linha": "Δ = (√2 − 3)² − 8",
-    "nota": "discriminante do fator"
+    "linha": "3 − 6√2",
+    "nota": "Δ do fator"
    },
    {
-    "linha": "Δ = 2 − 6√2 + 9 − 8 = 3 − 6√2",
-    "nota": "quadrado da diferença"
-   },
-   {
-    "linha": "Δ ≈ −5,49 < 0",
+    "linha": "Δ ≈ −5,49",
     "nota": "sem raiz real no fator"
-   },
-   {
-    "linha": "1 raiz real",
-    "nota": "só x = 0"
    }
   ],
   "visual": null,
@@ -301,7 +294,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P28ed538d": {
   "n": "33",

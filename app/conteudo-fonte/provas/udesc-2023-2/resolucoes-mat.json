@@ -371,39 +371,33 @@
    "pista": "Quanto vale a reta y = 2x + 1 em x = 2? A função tem de dar o mesmo valor.",
    "passos": [
     {
-     "faz": "Calcule o determinante",
-     "conta": "(1 × 2 × 1 + 1 × a × 1 + 0) − (0 + 1 × a × (−1) + 1 × x × 1) = 2 + a + a − x",
-     "porque": "Linhas (1, 1, 0), (x, 2, a) e (1, −1, 1), pela regra de Sarrus.",
+     "faz": "Calcule o determinante pela regra de Sarrus",
+     "conta": "(1 × 2 × 1 + 1 × a × 1 + 0 × x × (−1)) − (0 × 2 × 1 + 1 × a × (−1) + 1 × x × 1) → (2 + a + 0) − (0 − a + x) → 2 + a + a − x → 2 + 2a − x",
+     "porque": "As linhas da matriz são (1, 1, 0), (x, 2, a) e (1, −1, 1). Pela regra de Sarrus (repete as duas primeiras colunas ao lado), o determinante 3 × 3 é a soma dos três produtos que descem para a direita menos a soma dos três que descem para a esquerda. O menos na frente do 2º parêntese troca os sinais: −a vira +a e x vira −x. Assim f(x) = 2 + 2a − x.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva a função",
-     "conta": "f(x) = 2 + 2a − x",
-     "porque": "Uma função afim em x.",
+     "faz": "Calcule a reta e a função em x = 2",
+     "conta": "y = 2 × 2 + 1 → y = 5 | f(2) = 2 + 2a − 2 → f(2) = 2a",
+     "porque": "O ponto comum tem abscissa x = 2: troque x por 2 na reta y = 2x + 1 e em f(x).",
      "tipo": "calcular"
     },
     {
-     "faz": "Use o ponto de interseção",
-     "conta": "reta: y = 2 × 2 + 1 = 5 | f(2) = 2 + 2a − 2 = 2a → 2a = 5",
-     "porque": "No ponto comum, as duas valem o mesmo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "a = 5/2 → alternativa D",
-     "porque": "É o valor de a.",
+     "faz": "Iguale os dois valores",
+     "conta": "2a = 5 → a = 5/2",
+     "porque": "No ponto em que o gráfico de f cruza a reta, os dois têm o mesmo y. O 2 que multiplica a passa dividindo. a = 5/2 é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 5/2",
    "checagem": "Com a = 5/2: f(x) = 7 − x, e f(2) = 5, o mesmo valor da reta em x = 2.",
    "erradas": {
-    "A": "Quem marca A iguala f(2) à abscissa 2: 2a = 2 dá a = 1. No ponto comum, f(2) vale o mesmo que a reta: 2 × 2 + 1 = 5.",
+    "A": "Igualar f(2) à abscissa x = 2 dá 2a = 2 e a = 1. Mas no ponto comum o que se iguala é o valor de y: a reta vale 2 × 2 + 1 = 5, então 2a = 5.",
     "B": "5/3 não confere: f(2) = 2a = 10/3, e a reta vale 5.",
     "C": "5/4 não confere: f(2) = 2a = 5/2, e a reta vale 5.",
     "E": "5/6 não confere: f(2) = 2a = 5/3, e a reta vale 5."
    },
-   "armadilha": "Errar o sinal do termo com −1 no determinante: 1 × a × (−1) entra subtraindo, e vira +a.",
+   "armadilha": "Igualar f(2) à abscissa 2 em vez do valor da reta: 2a = 2 dá a = 1, a alternativa A. No ponto comum, f(2) tem de valer o mesmo que a reta, 2 × 2 + 1 = 5, e 2a = 5.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de a.",
@@ -419,32 +413,16 @@
   ],
   "quadro": [
    {
-    "linha": "(1 · 2 · 1 + 1 · a · 1 + 0) − (0 + 1 · a · (−1) + 1 · x · 1)",
+    "linha": "(1 × 2 × 1 + 1 × a × 1 + 0 × x × (−1)) − (0 × 2 × 1 + 1 × a × (−1) + 1 × x × 1) → (2 + a + 0) − (0 − a + x) → 2 + a + a − x → 2 + 2a − x",
     "nota": "regra de Sarrus"
    },
    {
-    "linha": "(2 + a) − (−a + x)",
-    "nota": "efetua os produtos"
+    "linha": "y = 2 × 2 + 1 → y = 5 | f(2) = 2 + 2a − 2 → f(2) = 2a",
+    "nota": "reta e função em x = 2"
    },
    {
-    "linha": "f(x) = 2 + 2a − x",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "y = 2 · 2 + 1 = 5",
-    "nota": "reta em x = 2"
-   },
-   {
-    "linha": "f(2) = 2 + 2a − 2 = 2a",
-    "nota": "função em x = 2"
-   },
-   {
-    "linha": "2a = 5",
-    "nota": "iguala os valores"
-   },
-   {
-    "linha": "a = 5/2",
-    "nota": "divide por 2"
+    "linha": "2a = 5 → a = 5/2",
+    "nota": "mesmo y"
    }
   ],
   "visual": null,
@@ -457,7 +435,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb0763da1": {
   "n": "7",
@@ -1081,25 +1062,31 @@
    "pista": "Qual condição sai de n(−1) = −12?",
    "passos": [
     {
-     "faz": "Ache a",
-     "conta": "n(−1) = −1 + 1 − 4 + a = −12 → a = −8",
-     "porque": "Resto.",
+     "faz": "Escreva os dados do enunciado",
+     "conta": "m(x) = x⁴ + ax² + b | q(x) = x² − 4 | n(x) = x³ + x² + 4x + a | p(x) = x + 1",
+     "porque": "m é divisível por q, e n dividido por p deixa resto −12.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache a pelo teorema do resto",
+     "conta": "n(−1) = (−1)³ + (−1)² + 4 × (−1) + a → −1 + 1 − 4 + a → a − 4 | a − 4 = −12 → a = −8",
+     "porque": "Teorema do resto: o resto da divisão por x + 1 é o valor de n no número que zera x + 1, x = −1. Esse resto é −12; passe o −4 para o outro lado somando.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache b",
-     "conta": "m(2) = 16 + 4a + b = 0 → 16 − 32 + b = 0 → b = 16",
-     "porque": "Divisibilidade.",
+     "faz": "Ache b pela divisibilidade",
+     "conta": "m(2) = 2⁴ + (−8) × 2² + b → 16 − 32 + b → b − 16 | b − 16 = 0 → b = 16",
+     "porque": "Divisível quer dizer que a divisão deixa resto 0. Como x² − 4 = (x − 2)(x + 2), m também é divisível por x − 2, e pelo teorema do resto m(2) = 0. (m(−2) = 0 dá a mesma equação.)",
      "tipo": "calcular"
     },
     {
-     "faz": "Produto",
-     "conta": "ab = −8 × 16 = −128 → alternativa C",
-     "porque": "Resultado.",
+     "faz": "Multiplique a por b",
+     "conta": "ab = (−8) × 16 → ab = −128",
+     "porque": "É o produto que o enunciado pede.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — -128",
+   "resposta": "Alternativa C — −128.",
    "checagem": "Com a = −8 e b = 16: m(x) = x⁴ − 8x² + 16 = (x² − 4)², divisível por x² − 4.",
    "erradas": {
     "A": "−12 é o resto dado, não o produto.",
@@ -1107,7 +1094,7 @@
     "D": "−48 não confere: ab = −8 × 16 = −128.",
     "E": "48 não confere: ab = −128."
    },
-   "armadilha": "Usar n(1) em vez de n(−1): o divisor x + 1 tem raiz −1.",
+   "armadilha": "Tomar o resto −12 do enunciado como resposta, alternativa A: ele serve só para achar a. O pedido é o produto ab = (−8) × 16 = −128.",
    "alerta": "",
    "essencial": {
     "pede": "O produto ab.",
@@ -1123,16 +1110,16 @@
   ],
   "quadro": [
    {
-    "linha": "n(−1) = −1 + 1 − 4 + a = −12 → a = −8",
-    "nota": "Ache a"
+    "linha": "a − 4 = −12 → a = −8",
+    "nota": "resto −12"
    },
    {
-    "linha": "m(2) = 16 + 4a + b = 0 → 16 − 32 + b = 0 → b = 16",
-    "nota": "Ache b"
+    "linha": "b − 16 = 0 → b = 16",
+    "nota": "resto 0"
    },
    {
-    "linha": "ab = −8 × 16 = −128",
-    "nota": "Produto"
+    "linha": "ab = (−8) × 16 → ab = −128",
+    "nota": "produto"
    }
   ],
   "visual": null,
@@ -1145,7 +1132,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4873c8ff": {
   "n": "13",

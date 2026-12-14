@@ -977,21 +977,21 @@
    "pista": "Quanto vale o resto R = A(−1)?",
    "passos": [
     {
-     "faz": "Resto",
-     "conta": "R = (−1)⁹⁸ − 2 = −1",
-     "porque": "Teorema do resto.",
+     "faz": "Calcule o resto R",
+     "conta": "R = A(−1) = (−1)⁹⁸ − 2 → 1 − 2 → −1",
+     "porque": "A(x) = x⁹⁸ − 2 e B(x) = x + 1. Pelo teorema do resto, o resto da divisão por x + 1 é o valor de A em −1, o número que zera x + 1. Expoente par: (−1)⁹⁸ = 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Quociente",
-     "conta": "x⁹⁸ − 1 = (x + 1)(x⁹⁷ − x⁹⁶ + x⁹⁵ − … − 1)",
-     "porque": "98 termos alternados.",
+     "faz": "Escreva A como B vezes Q mais R",
+     "conta": "x⁹⁸ − 2 = (x + 1) × Q(x) − 1 → x⁹⁸ − 1 = (x + 1) × Q(x) → Q(x) = x⁹⁷ − x⁹⁶ + x⁹⁵ − … + x − 1",
+     "porque": "Dividir é escrever A = B × Q + R. Passando o −1 para a esquerda, sobra x⁹⁸ − 1. Ruffini com −1 (cada coeficiente novo é o de cima, 0, mais −1 vezes o anterior) dá os coeficientes de Q alternando 1, −1, 1, …, −1: são 98 termos, de x⁹⁷ até o −1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Q(−1)",
-     "conta": "cada termo vale −1 em x = −1 → 98 × (−1) = −98 → alternativa C",
-     "porque": "(−1)⁹⁷ = −1, −(−1)⁹⁶ = −1, …",
+     "faz": "Calcule Q(−1)",
+     "conta": "Q(−1) = (−1)⁹⁷ − (−1)⁹⁶ + … + (−1) − 1 → (−1) + (−1) + … + (−1) → 98 × (−1) → −98",
+     "porque": "Expoente ímpar dá −1, e o sinal de menos na frente de expoente par também dá −1: os 98 termos valem −1 cada. Q(−1) = −98 é a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -999,15 +999,15 @@
    "checagem": "Com um caso pequeno: x² − 2 = (x + 1)(x − 1) − 1, quociente x − 1, Q(−1) = −2 = −(expoente). Para x⁹⁸ − 2, o padrão dá −98.",
    "erradas": {
     "A": "−1 é o resto R, não Q(−1).",
-    "B": "Quem marca B soma os coeficientes do quociente do Briot-Ruffini (1, −1, 1, …, −1) e chega a 0, mas essa soma é Q(1). Em x = −1, cada um dos 98 termos vale −1.",
+    "B": "0 é a soma dos coeficientes de Q (1, −1, 1, …, −1), e essa soma é Q(1), não Q(−1). Em x = −1, cada um dos 98 termos vale −1.",
     "D": "1 não confere: Q(−1) = −98.",
     "E": "98 esquece o sinal: cada termo vale −1."
    },
-   "armadilha": "Confundir Q(−1) com o resto A(−1).",
+   "armadilha": "Responder o resto R = A(−1) = −1 leva à alternativa A: o pedido é o quociente em −1, Q(−1) = −98.",
    "alerta": "",
    "essencial": {
     "pede": "Q(−1).",
-    "chave": "Q = x⁹⁷ − x⁹⁶ + … − 1; Q(−1) = −98.",
+    "chave": "Q = x⁹⁷ − x⁹⁶ + … − 1 | Q(−1) = −98.",
     "cuidado": "Não confunda com o resto."
    }
   },
@@ -1019,15 +1019,15 @@
   ],
   "quadro": [
    {
-    "linha": "R = (−1)⁹⁸ − 2 = −1",
-    "nota": "Resto"
+    "linha": "−1",
+    "nota": "resto R"
    },
    {
-    "linha": "x⁹⁸ − 1 = (x + 1)(x⁹⁷ − x⁹⁶ + x⁹⁵ − … − 1)",
-    "nota": "Quociente"
+    "linha": "Q(x) = x⁹⁷ − x⁹⁶ + x⁹⁵ − … + x − 1",
+    "nota": "quociente"
    },
    {
-    "linha": "cada termo vale −1 em x = −1 → 98 × (−1) = −98",
+    "linha": "−98",
     "nota": "Q(−1)"
    }
   ],
@@ -1041,7 +1041,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0666aa96": {
   "n": "9",
@@ -1193,43 +1196,37 @@
     {
      "faz": "Troque a transposta por rotação",
      "conta": "(R(π/4))^t = R(−π/4)",
-     "porque": "Transpor R(θ) troca de lugar o −sen θ e o sen θ; isso é o mesmo que trocar θ por −θ, porque cos(−θ) = cos θ e sen(−θ) = −sen θ.",
+     "porque": "R(θ) = [[cos θ, −sen θ], [sen θ, cos θ]]. Transpor troca de lugar o −sen θ e o sen θ; isso é o mesmo que trocar θ por −θ, porque cos(−θ) = cos θ e sen(−θ) = −sen θ.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte as duas rotações",
-     "conta": "R(5π/4)·R(−π/4) = R(5π/4 − π/4) = R(π)",
-     "porque": "Girar 5π/4 e depois voltar π/4 é girar π de uma vez: os ângulos se somam.",
+     "conta": "R(5π/4) × R(−π/4) = R(5π/4 − π/4) = R(π)",
+     "porque": "Girar 5π/4 e depois girar −π/4 (voltar π/4) é o mesmo que girar 5π/4 − π/4 = π de uma vez: em rotações seguidas, os ângulos se somam.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva R(π) e multiplique por 4",
      "conta": "R(π) = [[−1, 0], [0, −1]] = −I → 4R(π) = −4I",
-     "porque": "cos π = −1 e sen π = 0: a rotação de meia volta troca o sinal das duas coordenadas.",
+     "porque": "cos π = −1 e sen π = 0: a rotação de meia volta troca o sinal das duas coordenadas. I é a matriz identidade [[1, 0], [0, 1]].",
      "tipo": "calcular"
     },
     {
      "faz": "Eleve ao cubo",
-     "conta": "(−4I)³ = (−4)³·I³ = −64I = [[−64, 0], [0, −64]]",
-     "porque": "Número vezes identidade se eleva como número: (−4)³ = −64, e I³ = I.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "[[−64, 0], [0, −64]] → alternativa B",
-     "porque": "É a matriz com −64 na diagonal e zeros fora dela.",
+     "conta": "(−4I)³ = (−4)³ × I³ = −64I = [[−64, 0], [0, −64]]",
+     "porque": "Número vezes identidade se eleva como número: (−4)³ = −64, e I³ = I. É a matriz com −64 na diagonal e zeros fora dela: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — a matriz [[−64, 0], [0, −64]]",
    "checagem": "Pelo determinante: det(R) = cos² + sen² = 1, então det(4R(5π/4)R(π/4)^t) = 4² · 1 · 1 = 16 e o cubo tem determinante 16³ = 4096; em B, (−64)·(−64) − 0 = 4096. Fecha.",
    "erradas": {
-    "A": "A não confere: [[0, 64], [−64, 0]] é 64·R(3π/2), giro de 270°; o produto dá giro de π, e três giros de π somam 3π, que equivale a π, de novo diagonal.",
-    "C": "C não confere: o determinante de [[−8, 0], [0, −8]] é 64, mas a matriz pedida tem determinante 16³ = 4096.",
-    "D": "D não confere: o determinante de [[0, −8], [8, 0]] é 0 − (−64) = 64, longe dos 4096 da matriz pedida; e ela é giro de 90°, não de π.",
-    "E": "E não confere: o determinante de [[0, −2], [2, 0]] é 4, e a matriz pedida tem determinante 4096."
+    "A": "[[0, 64], [−64, 0]] sai de tratar a transposta como a própria R(π/4) e elevar ao cubo só o 4: 4³ × R(5π/4 + π/4) = 64 × R(3π/2). A transposta gira ao contrário, o produto é R(π) = −I, e o cubo de −4I é −64I.",
+    "C": "[[−8, 0], [0, −8]] é −8I = (−2I)³: viria de −2I, mas o produto é 4R(π) = −4I, e (−4)³ = −64.",
+    "D": "(−4I)³ só tem números na diagonal; [[0, −8], [8, 0]] tem zeros justamente na diagonal.",
+    "E": "(−4I)³ só tem números na diagonal; [[0, −2], [2, 0]] tem zeros justamente na diagonal."
    },
-   "armadilha": "Tratar a transposta como se fosse a própria R(π/4): a transposta de uma rotação gira para o lado contrário.",
+   "armadilha": "Tratar a transposta como a própria R(π/4) e elevar ao cubo só o 4: sai 64 × R(3π/2) = [[0, 64], [−64, 0]], a alternativa A. A transposta gira ao contrário, e o produto certo é R(π).",
    "alerta": "",
    "essencial": {
     "pede": "A matriz [4·R(5π/4)·(R(π/4))^t]³.",
@@ -1249,15 +1246,15 @@
     "nota": "transposta gira ao contrário"
    },
    {
-    "linha": "R(5π/4)·R(−π/4) = R(π) = −I",
+    "linha": "R(5π/4) × R(−π/4) = R(5π/4 − π/4) = R(π)",
     "nota": "somar os ângulos"
    },
    {
-    "linha": "4R(π) = −4I",
+    "linha": "R(π) = [[−1, 0], [0, −1]] = −I → 4R(π) = −4I",
     "nota": "multiplicar pelo 4"
    },
    {
-    "linha": "(−4I)³ = −64I",
+    "linha": "(−4I)³ = (−4)³ × I³ = −64I = [[−64, 0], [0, −64]]",
     "nota": "elevar ao cubo"
    }
   ],
@@ -1271,6 +1268,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

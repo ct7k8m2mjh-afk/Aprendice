@@ -381,32 +381,32 @@
     },
     {
      "faz": "Leia o confronto Luís × Ana",
-     "conta": "Luís venceu Ana: s13 = 7 | Ana venceu Luís: s31 = 6 → 7 − 6 = 1",
-     "porque": "s13 é Ana perdendo para Luís, isto é, vitória de Luís; s31 é Luís perdendo para Ana.",
+     "conta": "s13 = 7 | s31 = 6 | 7 − 6 = 1",
+     "porque": "Pelo enunciado, s13 = 7 são partidas que Ana (1) perdeu para Luís (3), isto é, vitórias de Luís sobre Ana; s31 = 6 são vitórias de Ana sobre Luís. No confronto direto (as partidas de um contra o outro), Luís tem 1 vitória a mais. As alternativas comparam duas pessoas, e é pelo confronto direto que se leem: no total de vitórias (soma de cada coluna: Ana 13, Bernardo 15, Luís 13), nenhuma delas confere.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste os outros confrontos",
-     "conta": "Bernardo × Ana: s12 = 8, s21 = 7 (só 1 a mais) | Luís × Bernardo: s23 = 6, s32 = 7 (Bernardo 1 a mais)",
-     "porque": "A, C e D pedem diferenças de 5 ou 3 que não aparecem em confronto nenhum.",
+     "conta": "s12 − s21 = 8 − 7 = 1 | s32 − s23 = 7 − 6 = 1",
+     "porque": "Bernardo tem 8 vitórias sobre Ana e Ana 7 sobre ele: diferença 1, não 5 (alternativas A e D, esta ainda com o sentido trocado). Bernardo tem 7 sobre Luís e Luís 6 sobre ele: Bernardo à frente, não Luís (alternativa C), e os dois não empatam (alternativa E).",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "Luís tem 7 vitórias sobre Ana e Ana tem 6 sobre Luís → alternativa B",
-     "porque": "A única afirmação que se confirma é a do confronto entre Luís e Ana.",
+     "conta": "",
+     "porque": "Só a afirmação sobre Luís e Ana se confirma: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — Luís tem uma vitória a mais que Ana (7 a 6 no confronto entre os dois)",
-   "checagem": "Pelo total de cada um (soma das colunas: Ana 13, Bernardo 15, Luís 13), nenhuma alternativa é verdadeira: A diz 5 a mais e Bernardo tem só 2 a mais que Ana; C e D dão diferenças de 3 e 5, e no total Luís e Ana têm 2 a menos que Bernardo; E compara 15 com 13. Só a leitura do confronto direto torna uma alternativa verdadeira, e é a B.",
+   "checagem": "Pelo total de cada um (soma das colunas: Ana 13, Bernardo 15, Luís 13), nenhuma alternativa é verdadeira: a alternativa A diz 5 a mais e Bernardo tem só 2 a mais que Ana; as alternativas C e D dão diferenças de 3 e 5, e no total Luís e Ana têm 2 a menos que Bernardo; a alternativa E compara 15 com 13. Só a leitura do confronto direto torna uma alternativa verdadeira, a B.",
    "erradas": {
-    "A": "Não confere: no confronto direto Bernardo venceu Ana 8 vezes e perdeu 7, só 1 a mais; no total, 15 contra 13, só 2 a mais.",
-    "C": "Inverte o confronto: Bernardo venceu Luís 7 vezes (s32) e Luís venceu Bernardo 6 (s23); Bernardo está 1 à frente.",
-    "D": "Inverte o sentido: Ana venceu Bernardo 7 vezes (s21) e perdeu 8 (s12); quem tem mais é Bernardo.",
-    "E": "Não confere: no total Bernardo tem 15 vitórias e Luís 13; no confronto direto Bernardo tem 7 e Luís 6."
+    "A": "No confronto direto Bernardo venceu Ana 8 vezes e perdeu 7, só 1 a mais; no total, 15 contra 13, só 2 a mais.",
+    "C": "Luís venceu Bernardo 6 vezes (s23, derrotas de Bernardo para Luís) e Bernardo venceu Luís 7 (s32): quem está à frente é Bernardo, por 1. No total, Luís tem 13 vitórias e Bernardo 15.",
+    "D": "Ana venceu Bernardo 7 vezes (s21) e perdeu 8 (s12): quem está à frente é Bernardo, por 1. No total, Ana tem 13 vitórias e Bernardo 15.",
+    "E": "Sai de somar as linhas como se fossem vitórias: Bernardo 7 + 6 = 13 e Luís 6 + 7 = 13. Mas a linha guarda derrotas; vitórias estão nas colunas: Bernardo 8 + 7 = 15 e Luís 7 + 6 = 13."
    },
-   "armadilha": "Ler a linha de alguém como vitórias: pelo enunciado, o número na linha i é partida que i perdeu.",
+   "armadilha": "Ler a linha de alguém como vitórias: pelo enunciado, o número na linha i é partida que i perdeu. Somando as linhas, Bernardo e Luís ficam com 13 cada, e quem faz isso marca a alternativa E.",
    "alerta": "A banca não diz se \"vitórias a mais\" é no total ou no confronto entre os dois. Pelo total (Ana 13, Bernardo 15, Luís 13) nenhuma alternativa é verdadeira; só a leitura do confronto direto (Luís 7 × 6 Ana) torna a B verdadeira, e é a do gabarito oficial.",
    "essencial": {
     "pede": "Qual comparação de vitórias está certa após as três rodadas.",
@@ -422,20 +422,16 @@
   ],
   "quadro": [
    {
-    "linha": "S = R1 + R2 + R3",
-    "nota": "somar elemento a elemento"
+    "linha": "S = [0 1+2+5 3+1+3; 2+1+4 0 4+1+1; 3+2+1 1+4+2 0] = [0 8 7; 7 0 6; 6 7 0]",
+    "nota": "soma elemento a elemento"
    },
    {
-    "linha": "S = [0 8 7; 7 0 6; 6 7 0]",
-    "nota": "matriz das três rodadas"
+    "linha": "s13 = 7 | s31 = 6 | 7 − 6 = 1",
+    "nota": "Luís tem 1 vitória a mais que Ana"
    },
    {
-    "linha": "Luís sobre Ana: s13 = 7 | Ana sobre Luís: s31 = 6",
-    "nota": "ler o confronto"
-   },
-   {
-    "linha": "7 − 6 = 1",
-    "nota": "Luís tem 1 a mais"
+    "linha": "s12 − s21 = 8 − 7 = 1 | s32 − s23 = 7 − 6 = 1",
+    "nota": "Bernardo à frente de Ana e de Luís"
    }
   ],
   "visual": null,
@@ -448,7 +444,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf4db7c1b": {
   "n": "10",

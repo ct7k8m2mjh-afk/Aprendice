@@ -1101,32 +1101,32 @@
    "pista": "Resolva u² − 10u + 9 = 0.",
    "passos": [
     {
-     "faz": "Em u",
-     "conta": "u = 1 ou u = 9",
-     "porque": "Soma 10, produto 9.",
+     "faz": "Troque x² por u",
+     "conta": "x⁴ − 10x² + 9 = 0 → u² − 10u + 9 = 0 → u = 1 ou u = 9",
+     "porque": "O gráfico cruza o eixo x onde f(x) = 0. A equação é biquadrada (só tem x⁴ e x²): com u = x², vira do 2º grau. Dois números de soma 10 e produto 9: 1 e 9.",
      "tipo": "calcular"
     },
     {
-     "faz": "Em x",
-     "conta": "x² = 1 → ±1 | x² = 9 → ±3",
-     "porque": "Quatro raízes.",
+     "faz": "Volte para x",
+     "conta": "x² = 1 → x = ±1 | x² = 9 → x = ±3",
+     "porque": "Como u = x², x² = 1 dá x = 1 ou x = −1, e x² = 9 dá x = 3 ou x = −3: são os quatro pontos de corte.",
      "tipo": "calcular"
     },
     {
-     "faz": "Soma dos quadrados",
-     "conta": "1 + 1 + 9 + 9 = 20 → alternativa C",
-     "porque": "a² + b² + c² + d².",
+     "faz": "Some os quadrados",
+     "conta": "(−1)² + 1² + (−3)² + 3² → 1 + 1 + 9 + 9 → 20",
+     "porque": "a, b, c e d são as quatro raízes −1, 1, −3 e 3: a soma é 20, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 20.",
-   "checagem": "Por Girard: a + b + c + d = 0 e a soma dos produtos dois a dois é −10; a² + … = 0² − 2(−10) = 20.",
+   "checagem": "Por Girard: a + b + c + d = 0 e a soma dos produtos dois a dois é −10 | a² + b² + c² + d² = 0² − 2 × (−10) = 20.",
    "erradas": {
     "A": "22 não confere: 1 + 1 + 9 + 9 = 20.",
     "B": "16 não confere: 1 + 1 + 9 + 9 = 20.",
-    "D": "18 soma só 9 + 9, esquecendo ±1."
+    "D": "18 sai de usar só as raízes ±3: 9 + 9 = 18, esquecendo que ±1 também cortam o eixo x."
    },
-   "armadilha": "Somar as raízes de u (1 + 9 = 10) e esquecer que cada uma vem de duas raízes x.",
+   "armadilha": "Usar só as raízes ±3 e somar 9 + 9 = 18 leva à alternativa D: as raízes ±1 também cortam o eixo x, e a soma é 1 + 1 + 9 + 9 = 20.",
    "alerta": "",
    "essencial": {
     "pede": "a² + b² + c² + d².",
@@ -1143,15 +1143,19 @@
   "quadro": [
    {
     "linha": "u = 1 ou u = 9",
-    "nota": "Em u"
+    "nota": "u = x²"
    },
    {
-    "linha": "x² = 1 → ±1 | x² = 9 → ±3",
-    "nota": "Em x"
+    "linha": "x = ±1",
+    "nota": "raízes de x² = 1"
    },
    {
-    "linha": "1 + 1 + 9 + 9 = 20",
-    "nota": "Soma dos quadrados"
+    "linha": "x = ±3",
+    "nota": "raízes de x² = 9"
+   },
+   {
+    "linha": "20",
+    "nota": "soma dos quadrados"
    }
   ],
   "visual": null,
@@ -1164,7 +1168,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6679cd85": {
   "n": "52",
@@ -1178,43 +1185,49 @@
    "antes": {
     "texto": "Escreva P em termos de Q: x² + x + 1 = (x² − x + 1) + 2x = Q + 2x. Então P = (Q + 2x)² = Q² + 4xQ + 4x². Só o 4x² ainda precisa ser dividido por Q.",
     "formulas": [
-     "P = Q · quociente + R, grau de R < 2"
+     "P = Q × quociente + R, com grau de R menor que 2"
     ],
     "simbolos": []
    },
    "pista": "Como x² + x + 1 se escreve usando Q(x)?",
    "passos": [
     {
-     "faz": "Reescreva",
-     "conta": "P = (Q + 2x)² = Q² + 4xQ + 4x²",
-     "porque": "x² + x + 1 = Q + 2x.",
+     "faz": "Escreva x² + x + 1 usando Q(x)",
+     "conta": "x² + x + 1 = (x² − x + 1) + 2x → x² + x + 1 = Q + 2x",
+     "porque": "Somando 2x a Q(x) = x² − x + 1 sai x² + x + 1. O resto R(x) é o que sobra da divisão por Q, com grau menor que o de Q (2); escrevendo P com Q, as partes múltiplas de Q não deixam resto.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resto de 4x²",
-     "conta": "4x² = 4Q + 4x − 4 → resto 4x − 4",
-     "porque": "x² = Q + x − 1.",
+     "faz": "Eleve ao quadrado",
+     "conta": "P = (Q + 2x)² → P = Q² + 4xQ + 4x²",
+     "porque": "Quadrado da soma: (m + n)² = m² + 2mn + n², com m = Q e n = 2x. Q² e 4xQ são múltiplos de Q e deixam resto 0: só 4x² ainda precisa ser dividido por Q.",
      "tipo": "calcular"
     },
     {
-     "faz": "R(2)",
-     "conta": "R(x) = 4x − 4 → R(2) = 4 → alternativa A",
-     "porque": "Valor numérico.",
+     "faz": "Ache o resto de 4x² na divisão por Q",
+     "conta": "x² = Q + x − 1 → 4x² = 4Q + 4x − 4 | R(x) = 4x − 4",
+     "porque": "De Q = x² − x + 1 sai x² = Q + x − 1; multiplique por 4. 4Q é múltiplo de Q, e sobra 4x − 4, de grau menor que 2: esse é o resto R(x).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule R(2)",
+     "conta": "R(2) = 4 × 2 − 4 → R(2) = 4",
+     "porque": "O valor numérico R(2) é quanto R(x) = 4x − 4 vale quando x = 2.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 4.",
    "checagem": "Teste a divisão: (x² − x + 1)(x² + 3x + 5) + 4x − 4 = x⁴ + 2x³ + 3x² + 2x + 1 = P(x). Em x = 2: 3 × 15 + 4 = 49 = P(2). Confere.",
    "erradas": {
-    "B": "0 não confere: R(x) = 4x − 4, R(2) = 4.",
-    "C": "Quem marca C erra o sinal: na divisão por x² − x + 1, o x² vira x − 1 no resto, e você usou x + 1. Aí 4x² vira 4x + 4, e R(2) = 12.",
-    "D": "Quem marca D troca x² só por x e esquece o −1: 4x² vira 4x, e R(2) = 8. Como x² vira x − 1, o resto é 4x − 4, e R(2) = 4."
+    "B": "O resto é R(x) = 4x − 4, que só zera em x = 1. Em x = 2: R(2) = 4 × 2 − 4 = 4, e não 0.",
+    "C": "12 sai de errar o sinal ao reduzir x²: de x² − x + 1 sai x² = Q + x − 1, mas quem troca x² por x + 1 faz 4x² virar 4x + 4, e R(2) = 4 × 2 + 4 = 12.",
+    "D": "8 sai de trocar x² só por x e esquecer o −1: 4x² vira 4x, e R(2) = 8. Como x² = Q + x − 1, o resto é 4x − 4, e R(2) = 4."
    },
-   "armadilha": "Calcular P(2) (= 49) em vez de R(2).",
+   "armadilha": "Trocar x² por x + 1 ao reduzir 4x² (erro de sinal): o resto vira 4x + 4 e R(2) = 12, alternativa C. De Q = x² − x + 1 sai x² = Q + x − 1, e R(2) = 4.",
    "alerta": "",
    "essencial": {
     "pede": "R(2).",
-    "chave": "R(x) = 4x − 4; R(2) = 4.",
+    "chave": "R(x) = 4x − 4, e R(2) = 4.",
     "cuidado": "Reescreva P com Q."
    }
   },
@@ -1226,12 +1239,8 @@
   ],
   "quadro": [
    {
-    "linha": "P = (Q + 2x)²",
+    "linha": "x² + x + 1 = (x² − x + 1) + 2x → x² + x + 1 = Q + 2x",
     "nota": "reescrita"
-   },
-   {
-    "linha": "resto 4x − 4",
-    "nota": "R(x)"
    },
    {
     "linha": "R(2) = 4",
@@ -1248,7 +1257,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P40614bca": {
   "n": "48",
@@ -1808,9 +1820,9 @@
    "antes": {
     "texto": "Não é preciso calcular M elevada a 2021. O determinante de um produto é o produto dos determinantes, então det(Mⁿ) = (det M)ⁿ. Basta achar det M e elevar à potência.",
     "formulas": [
-     "det(A·B) = det A · det B",
+     "det(A × B) = det A × det B",
      "det(Mⁿ) = (det M)ⁿ",
-     "det [[a, b], [c, d]] = a·d − b·c"
+     "det [[a, b], [c, d]] = a × d − b × c"
     ],
     "simbolos": [
      [
@@ -1827,37 +1839,30 @@
    "passos": [
     {
      "faz": "Calcule o determinante de M",
-     "conta": "det M = (−3/5)·(3/5) − (4/5)·(4/5) = −9/25 − 16/25 = −25/25 = −1",
-     "porque": "Diagonal principal menos diagonal secundária. Os dois produtos têm denominador 25 e somam −25/25.",
+     "conta": "det M = (−3/5) × (3/5) − (4/5) × (4/5) → −9/25 − 16/25 → −25/25 → −1",
+     "porque": "M tem linhas (−3/5, 4/5) e (4/5, 3/5). Diagonal principal menos diagonal secundária; os dois produtos têm denominador 25.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a propriedade da potência",
-     "conta": "det(M²⁰²¹) = (det M)²⁰²¹ = (−1)²⁰²¹",
-     "porque": "Cada M do produto contribui com um fator det M; são 2021 fatores iguais.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Resolva a potência de −1",
-     "conta": "(−1)²⁰²¹ = −1",
-     "porque": "2021 é ímpar: um número ímpar de fatores −1 deixa o sinal negativo.",
+     "conta": "det(M²⁰²¹) = (det M)²⁰²¹ → (−1)²⁰²¹ → −1",
+     "porque": "O determinante de um produto é o produto dos determinantes: det(A × B) = det A × det B. M²⁰²¹ tem 2021 fatores M, então dá (det M)²⁰²¹. Como 2021 é ímpar, (−1)²⁰²¹ = −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "det(M²⁰²¹) = −1 → alternativa D",
-     "porque": "O determinante pedido é −1.",
+     "porque": "O determinante pedido é −1, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — −1",
    "checagem": "Por outro caminho: M·M = [[9/25 + 16/25, −12/25 + 12/25], [−12/25 + 12/25, 16/25 + 9/25]] = I. Então M²⁰²¹ = (M²)¹⁰¹⁰·M = M, e det M = −1. Fecha.",
    "erradas": {
-    "A": "A não confere: |det M| = 1, então |det(M²⁰²¹)| = 1²⁰²¹ = 1; nenhum determinante de potência de M chega a 2021.",
-    "B": "B sai de errar a paridade: (−1)²⁰²¹ lido como (−1) elevado a número par, que dá 1. Como 2021 é ímpar, o resultado é −1.",
-    "C": "C sai de multiplicar em vez de elevar: 2021 × det M = 2021 × (−1) = −2021. A propriedade é (det M)²⁰²¹."
+    "A": "(det M)²⁰²¹ com det M = −1 só pode dar 1 ou −1, nunca 2021: o expoente eleva o determinante, não o multiplica.",
+    "B": "Vem de tratar 2021 como expoente par: (−1)²⁰²¹ lido como 1. Como 2021 é ímpar, um número ímpar de fatores −1 dá −1.",
+    "C": "Vem de multiplicar em vez de elevar: 2021 × det M = 2021 × (−1) = −2021. A propriedade é det(M²⁰²¹) = (det M)²⁰²¹."
    },
-   "armadilha": "O expoente vai para o determinante como potência, e não como fator multiplicando: det(Mⁿ) = (det M)ⁿ.",
+   "armadilha": "Multiplicar pelo expoente em vez de elevar: 2021 × (−1) = −2021, alternativa C. O certo é det(M²⁰²¹) = (det M)²⁰²¹ = (−1)²⁰²¹ = −1.",
    "alerta": "",
    "essencial": {
     "pede": "O determinante de M²⁰²¹.",
@@ -1873,16 +1878,12 @@
   ],
   "quadro": [
    {
-    "linha": "det M = −9/25 − 16/25 = −1",
+    "linha": "det M = (−3/5) × (3/5) − (4/5) × (4/5) → −9/25 − 16/25 → −25/25 → −1",
     "nota": "diagonal principal menos secundária"
    },
    {
-    "linha": "det(M²⁰²¹) = (det M)²⁰²¹",
-    "nota": "determinante do produto"
-   },
-   {
-    "linha": "(−1)²⁰²¹ = −1",
-    "nota": "expoente ímpar mantém o sinal"
+    "linha": "det(M²⁰²¹) = (det M)²⁰²¹ → (−1)²⁰²¹ → −1",
+    "nota": "determinante do produto; expoente ímpar"
    }
   ],
   "visual": null,
@@ -1895,6 +1896,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

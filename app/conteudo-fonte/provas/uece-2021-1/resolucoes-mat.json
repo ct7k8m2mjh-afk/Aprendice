@@ -606,27 +606,27 @@
    "passos": [
     {
      "faz": "det N",
-     "conta": "a(ab · b − 0) − 1(b − 0) + b(0 − ab · a) = a²b² − b − a²b² = −b = 1 → b = −1",
-     "porque": "Cofatores da 1.ª linha.",
+     "conta": "det N = a × (ab × b − 0 × 0) − 1 × (1 × b − 0 × a) + b × (1 × 0 − ab × a) = a²b² − b − a²b² = −b | −b = 1 → b = −1",
+     "porque": "N tem linhas (a, 1, b), (1, ab, 0) e (a, 0, b). Laplace na 1ª linha: cada elemento vezes o determinante 2 × 2 que sobra ao riscar sua linha e sua coluna, com sinais +, −, +. Os termos a²b² se cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "det M",
-     "conta": "ab(b − a) = a(−1)(−1 − a) = a(1 + a) = 2 → a² + a − 2 = 0 → a = 1 ou a = −2",
-     "porque": "Com b = −1.",
+     "conta": "det M = a × b² − b × a² = a × 1 − (−1) × a² = a + a² | a² + a − 2 = 0 → (a − 1) × (a + 2) = 0 → a = 1 ou a = −2",
+     "porque": "M tem linhas (a, b) e (a², b²): diagonal principal menos secundária. Com b = −1, b² = 1. Igualando a 2 e passando o 2 para o outro lado, sai a² + a − 2 = 0; dois números de soma 1 e produto −2 são 2 e −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Produto ab",
-     "conta": "1 × (−1) = −1 | (−2)(−1) = 2 → alternativa A",
-     "porque": "Dois casos.",
+     "conta": "a = 1: ab = 1 × (−1) = −1 | a = −2: ab = (−2) × (−1) = 2",
+     "porque": "Os dois valores de a servem, então ab pode ser −1 ou 2: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — −1 ou 2.",
-   "checagem": "Teste a = −2, b = −1: det M = (−2)(1) − (4)(−1) = −2 + 4 = 2; det N = −b = 1.",
+   "checagem": "Teste a = −2, b = −1: det M = (−2) × 1 − (−1) × 4 = −2 + 4 = 2 | det N = −b = 1.",
    "erradas": {
-    "B": "Quem marca B responde os valores de a (1 e −2, raízes de a² + a − 2 = 0) e esquece de multiplicar por b = −1. O produto ab = −a vale −1 ou 2.",
+    "B": "1 ou −2 sai de responder os valores de a (1 e −2, raízes de a² + a − 2 = 0) e esquecer de multiplicar por b = −1. O produto ab = −a vale −1 ou 2.",
     "C": "−1 ou −2: −2 seria a = 2, mas a = 2 dá det M = 2 × 3 = 6.",
     "D": "1 ou 2: ab = 1 exigiria a = −1, que dá det M = 0."
    },
@@ -646,16 +646,16 @@
   ],
   "quadro": [
    {
-    "linha": "a(ab · b − 0) − 1(b − 0) + b(0 − ab · a) = a²b² − b − a²b² = −b = 1 → b = −1",
-    "nota": "det N"
+    "linha": "det N = a × (ab × b − 0 × 0) − 1 × (1 × b − 0 × a) + b × (1 × 0 − ab × a) = a²b² − b − a²b² = −b",
+    "nota": "Laplace na 1ª linha"
    },
    {
-    "linha": "ab(b − a) = a(−1)(−1 − a) = a(1 + a) = 2 → a² + a − 2 = 0 → a = 1 ou a = −2",
-    "nota": "det M"
+    "linha": "a² + a − 2 = 0 → (a − 1) × (a + 2) = 0 → a = 1 ou a = −2",
+    "nota": "det M = 2"
    },
    {
-    "linha": "1 × (−1) = −1 | (−2)(−1) = 2",
-    "nota": "Produto ab"
+    "linha": "a = −2: ab = (−2) × (−1) = 2",
+    "nota": "produto ab"
    }
   ],
   "visual": null,
@@ -668,7 +668,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0c467013": {
   "n": "18",

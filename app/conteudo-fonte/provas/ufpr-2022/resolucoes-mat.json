@@ -442,7 +442,7 @@
     "texto": "Calcule o determinante por Sarrus ou pela primeira linha e simplifique com sen²θ + cos²θ = 1. A equação que sobra junta 2·senθ·cosθ e cos²θ − sen²θ, que são o seno e o cosseno do arco duplo 2θ. Como θ vai de 0 a π, o arco 2θ vai de 0 a 2π: conte as soluções nesse intervalo.",
     "formulas": [
      "sen²θ + cos²θ = 1",
-     "sen 2θ = 2·senθ·cosθ",
+     "sen 2θ = 2 × senθ × cosθ",
      "cos 2θ = cos²θ − sen²θ"
     ],
     "simbolos": [
@@ -468,32 +468,32 @@
    "passos": [
     {
      "faz": "Expanda pela primeira linha",
-     "conta": "det A = senθ·(7cosθ − 13senθ) − 7·(cos²θ − sen²θ) − cosθ·(13cosθ − 7senθ)",
-     "porque": "Cada elemento da primeira linha multiplica o determinante 2 × 2 que sobra ao riscar a linha e a coluna dele; o do meio entra com sinal de menos.",
+     "conta": "det A = senθ × (7cosθ − 13senθ) − 7 × (cos²θ − sen²θ) − cosθ × (13cosθ − 7senθ)",
+     "porque": "A tem linhas (senθ, 7, −cosθ), (cosθ, 7, senθ) e (senθ, 13, cosθ). Cada elemento da primeira linha multiplica o determinante 2 × 2 que sobra ao riscar a linha e a coluna dele; o do meio entra com sinal de menos.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os termos semelhantes",
      "conta": "7senθcosθ − 13sen²θ − 7cos²θ + 7sen²θ − 13cos²θ + 7senθcosθ → 14senθcosθ − 6sen²θ − 20cos²θ",
-     "porque": "Os dois produtos senθ·cosθ somam 14; os sen² dão −13 + 7 = −6 e os cos² dão −7 − 13 = −20.",
+     "porque": "Os dois produtos senθ × cosθ somam 14; os sen² dão −13 + 7 = −6 e os cos² dão −7 − 13 = −20.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a −13 e simplifique",
      "conta": "14senθcosθ − 6sen²θ − 20cos²θ = −13sen²θ − 13cos²θ → 14senθcosθ + 7sen²θ − 7cos²θ = 0 → sen 2θ − cos 2θ = 0",
-     "porque": "Escrever −13 como −13·(sen²θ + cos²θ) deixa tudo do mesmo grau. Dividindo por 7, aparecem 2senθcosθ = sen 2θ e cos²θ − sen²θ = cos 2θ.",
+     "porque": "Como sen²θ + cos²θ = 1, escreva −13 como −13 × (sen²θ + cos²θ). Dividindo por 7, aparecem 2senθcosθ = sen 2θ e sen²θ − cos²θ = −cos 2θ (fórmulas do arco duplo).",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva no intervalo do arco duplo",
      "conta": "sen 2θ = cos 2θ → tg 2θ = 1 → 2θ = π/4 ou 2θ = 5π/4 → θ = π/8 ou θ = 5π/8",
-     "porque": "Dividir por cos 2θ é seguro: se ele fosse 0, o seno também teria de ser 0, o que nunca acontece junto. Com θ em [0, π], 2θ está em [0, 2π] e a tangente vale 1 duas vezes.",
+     "porque": "A tangente é seno dividido por cosseno; dividir por cos 2θ é seguro, pois ele e o seno nunca são zero juntos. A tangente vale 1 em π/4 (45°) e meia volta depois, em 5π/4. Com θ em [0, π], 2θ está em [0, 2π]: são essas duas.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as soluções",
-     "conta": "π/8 + 5π/8 = 6π/8 → 3π/4 → alternativa C",
-     "porque": "A questão pede a soma dos valores de θ, não os valores de 2θ.",
+     "conta": "π/8 + 5π/8 → 6π/8 → 3π/4",
+     "porque": "A questão pede a soma dos valores de θ, não os valores de 2θ: 3π/4 é a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -501,11 +501,11 @@
    "checagem": "Substitua θ = 5π/8 na forma simplificada: sen ≈ 0,924 e cos ≈ −0,383 dão 14·sen·cos ≈ −4,95, −6sen² ≈ −5,12 e −20cos² ≈ −2,93; a soma é −13,0. Fecha.",
    "erradas": {
     "A": "π/4 sai de parar no arco duplo: 2θ = π/4 é a primeira solução para 2θ, e ainda falta dividir por 2 e somar a segunda solução, 5π/8.",
-    "B": "2π/3 não confere: as soluções têm a forma θ = π/8 + k·π/2, e a soma de duas delas é π/4 + m·π/2 (π/4, 3π/4, 5π/4…); 2π/3 não está nessa lista.",
+    "B": "2π/3 não confere: as soluções têm a forma θ = π/8 + k × π/2, e a soma de duas delas é π/4 + m × π/2 (π/4, 3π/4, 5π/4…); 2π/3 não está nessa lista.",
     "D": "2π não confere: dois ângulos de [0, π] só somam 2π se os dois forem π, e em θ = π o determinante vale −20cos²π = −20, não −13.",
     "E": "4π não confere: dois ângulos de [0, π] somam no máximo π + π = 2π, então 4π é impossível."
    },
-   "armadilha": "Resolver para 2θ e esquecer de dividir por 2, ou ficar só com a primeira solução: em [0, π] há dois valores de θ.",
+   "armadilha": "Parar no arco duplo: 2θ = π/4 é a primeira solução de tg 2θ = 1, e quem a toma como resposta marca a alternativa A. Falta dividir por 2 e somar a segunda solução: π/8 + 5π/8 = 3π/4.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos θ em [0, π] com det A = −13.",
@@ -521,27 +521,23 @@
   ],
   "quadro": [
    {
-    "linha": "det A = 14senθcosθ − 6sen²θ − 20cos²θ",
+    "linha": "det A = senθ × (7cosθ − 13senθ) − 7 × (cos²θ − sen²θ) − cosθ × (13cosθ − 7senθ)",
     "nota": "expansão pela 1ª linha"
    },
    {
-    "linha": "14senθcosθ − 6sen²θ − 20cos²θ = −13(sen²θ + cos²θ)",
+    "linha": "7senθcosθ − 13sen²θ − 7cos²θ + 7sen²θ − 13cos²θ + 7senθcosθ → 14senθcosθ − 6sen²θ − 20cos²θ",
+    "nota": "junta os termos"
+   },
+   {
+    "linha": "14senθcosθ − 6sen²θ − 20cos²θ = −13sen²θ − 13cos²θ → 14senθcosθ + 7sen²θ − 7cos²θ = 0 → sen 2θ − cos 2θ = 0",
     "nota": "−13 vezes o 1 trigonométrico"
    },
    {
-    "linha": "14senθcosθ + 7sen²θ − 7cos²θ = 0",
-    "nota": "o −13 passa somando"
+    "linha": "sen 2θ = cos 2θ → tg 2θ = 1 → 2θ = π/4 ou 2θ = 5π/4 → θ = π/8 ou θ = 5π/8",
+    "nota": "tangente igual a 1"
    },
    {
-    "linha": "sen 2θ − cos 2θ = 0",
-    "nota": "divide por 7 e usa o arco duplo"
-   },
-   {
-    "linha": "tg 2θ = 1 → 2θ = π/4 ou 5π/4",
-    "nota": "duas voltas da tangente em [0, 2π]"
-   },
-   {
-    "linha": "θ = π/8 ou 5π/8 → soma = 3π/4",
+    "linha": "π/8 + 5π/8 → 6π/8 → 3π/4",
     "nota": "divide por 2 e soma"
    }
   ],
@@ -555,7 +551,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P43eb4c32": {
   "n": "14",

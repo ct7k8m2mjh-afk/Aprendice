@@ -465,33 +465,39 @@
    "pista": "Teste x = 5 em P.",
    "passos": [
     {
-     "faz": "Raiz 5",
-     "conta": "P(5) = 125 − 200 − 195 + 270 = 0",
-     "porque": "Divisor de 270.",
+     "faz": "Teste divisores de 270 até achar uma raiz",
+     "conta": "P(5) = 5³ − 8 × 5² − 39 × 5 + 270 → 125 − 200 − 195 + 270 → 0",
+     "porque": "Raiz é o valor de x que zera P. Com coeficiente de x³ igual a 1 e coeficientes inteiros, toda raiz inteira divide o termo sem x, 270 (pela relação de Girard, o produto das raízes é −270). Testando 1, 2, 3, −1, −2, −3, nenhum zera P; x = 5 zera.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida",
-     "conta": "P(x) = (x − 5)(x² − 3x − 54) = (x − 5)(x − 9)(x + 6)",
-     "porque": "Ruffini.",
+     "faz": "Divida P(x) por x − 5",
+     "conta": "1 × 5 − 8 = −3 | −3 × 5 − 39 = −54 | −54 × 5 + 270 = 0 | P(x) = (x − 5)(x² − 3x − 54)",
+     "porque": "Dispositivo de Briot-Ruffini (divisão rápida por x − 5): desça o 1 e repita “multiplica por 5 e soma o próximo coeficiente”. Saem 1, −3 e −54, os coeficientes do quociente, e o último número, 0, é o resto.",
      "tipo": "calcular"
     },
     {
-     "faz": "Maior − menor",
-     "conta": "raízes −6, 5, 9 (9 − 5 = 4) → 9 − (−6) = 15 → alternativa E",
-     "porque": "Diferença 4 confirmada.",
+     "faz": "Resolva a equação de 2º grau que sobrou",
+     "conta": "x² − 3x − 54 = 0 → (x − 9)(x + 6) = 0 → x = 9 | x = −6",
+     "porque": "Dois números com soma 3 e produto −54: 9 e −6. As raízes são −6, 5 e 9, e 9 − 5 = 4 confere com o enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Subtraia a menor raiz da maior",
+     "conta": "9 − (−6) → 9 + 6 → 15",
+     "porque": "Maior raiz 9, menor raiz −6. Subtrair um número negativo é somar o oposto.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 15.",
    "checagem": "Girard: soma 5 + 9 − 6 = 8 (coeficiente −8) e produto 5 × 9 × (−6) = −270 (termo +270 com sinal trocado).",
    "erradas": {
-    "A": "Quem marca A esquece o sinal da menor raiz e faz 9 − 6 = 3. A menor raiz é −6, e subtrair um negativo soma: 9 − (−6) = 15.",
-    "B": "6 é o módulo da menor raiz.",
-    "C": "9 é a maior raiz.",
-    "D": "12 não confere: 9 − (−6) = 15."
+    "A": "3 sai de esquecer o sinal da menor raiz: 9 − 6 = 3. A menor raiz é −6, e subtrair um negativo soma: 9 − (−6) = 15.",
+    "B": "6 é o tamanho da menor raiz, −6, sem o sinal; não é diferença entre duas raízes. Com raízes −6, 5 e 9, a maior menos a menor é 9 − (−6) = 15.",
+    "C": "9 é a maior raiz sozinha: falta subtrair a menor, −6. 9 − (−6) = 15.",
+    "D": "Com raízes −6, 5 e 9, as diferenças entre duas delas são 4, 11 e 15: nenhuma dá 12. A maior menos a menor é 9 − (−6) = 15."
    },
-   "armadilha": "Usar a diferença dada (4) como resposta, ou o módulo das raízes.",
+   "armadilha": "Esquecer o sinal da menor raiz e fazer 9 − 6 = 3, alternativa A. A menor raiz é −6, e 9 − (−6) = 15.",
    "alerta": "",
    "essencial": {
     "pede": "Maior raiz − menor raiz.",
@@ -507,16 +513,8 @@
   ],
   "quadro": [
    {
-    "linha": "P(5) = 0",
-    "nota": "raiz"
-   },
-   {
-    "linha": "x² − 3x − 54",
+    "linha": "P(x) = (x − 5)(x² − 3x − 54)",
     "nota": "quociente"
-   },
-   {
-    "linha": "9 − (−6) = 15",
-    "nota": "diferença"
    }
   ],
   "visual": null,
@@ -529,7 +527,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb220170f": {
   "n": "44",
@@ -551,21 +552,27 @@
    "pista": "Escreva P(1) em função de m e n.",
    "passos": [
     {
-     "faz": "P(1) = 40",
+     "faz": "Use o teorema do resto em x = 1",
      "conta": "−5 + 1 + m + n + 1 = 40 → m + n = 43",
-     "porque": "x = 1.",
+     "porque": "Teorema do resto: o resto da divisão de P(x) por (x − a) é P(a), o valor de P quando x vale a (o número que zera x − a). Aqui a = 1 e o resto é 40; com x = 1 toda potência de x vale 1, e −5 + 1 + 1 = −3 passa somando: 40 + 3 = 43.",
      "tipo": "calcular"
     },
     {
-     "faz": "P(2) = 21",
-     "conta": "−80 + 8 + 4m + 2n + 1 = 21 → 4m + 2n = 92 → 2m + n = 46",
-     "porque": "x = 2.",
+     "faz": "Use o teorema do resto em x = 2",
+     "conta": "−5 × 16 + 8 + 4m + 2n + 1 = 21 → 4m + 2n = 92 → 2m + n = 46",
+     "porque": "O resto da divisão por (x − 2) é P(2) = 21. Com 2⁴ = 16, 2³ = 8 e 2² = 4, os números somam −80 + 8 + 1 = −71, que passa somando: 21 + 71 = 92. No fim, divida tudo por 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva",
-     "conta": "m = 3, n = 40 → m − n = −37 → alternativa D",
-     "porque": "Subtraia as equações.",
+     "faz": "Subtraia as equações",
+     "conta": "(2m + n) − (m + n) = 46 − 43 → m = 3 | 3 + n = 43 → n = 40",
+     "porque": "Tirando a primeira equação da segunda, o n se cancela e sobra m. Depois troque m por 3 em m + n = 43.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule m − n",
+     "conta": "m − n = 3 − 40 → −37",
+     "porque": "É o que se pede: −37, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -577,7 +584,7 @@
     "C": "−23 não confere: m − n = −37.",
     "E": "−42 não confere: m − n = −37."
    },
-   "armadilha": "Errar o sinal de −5 × 2⁴ = −80.",
+   "armadilha": "Errar o sinal de −5 × 2⁴ e usar +80 dá m − n = −197, que nem está entre as alternativas: o termo vale −5 × 16 = −80, e o certo é −37, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "m − n.",
@@ -594,15 +601,19 @@
   "quadro": [
    {
     "linha": "−5 + 1 + m + n + 1 = 40 → m + n = 43",
-    "nota": "P(1) = 40"
+    "nota": "Use o teorema do resto em x = 1"
    },
    {
-    "linha": "−80 + 8 + 4m + 2n + 1 = 21 → 4m + 2n = 92 → 2m + n = 46",
-    "nota": "P(2) = 21"
+    "linha": "−5 × 16 + 8 + 4m + 2n + 1 = 21 → 4m + 2n = 92 → 2m + n = 46",
+    "nota": "Use o teorema do resto em x = 2"
    },
    {
-    "linha": "m = 3, n = 40 → m − n = −37",
-    "nota": "Resolva"
+    "linha": "(2m + n) − (m + n) = 46 − 43 → m = 3 | 3 + n = 43 → n = 40",
+    "nota": "Subtraia as equações"
+   },
+   {
+    "linha": "m − n = 3 − 40 → −37",
+    "nota": "Calcule m − n"
    }
   ],
   "visual": null,
@@ -615,7 +626,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2130d6a0": {
   "n": "40",

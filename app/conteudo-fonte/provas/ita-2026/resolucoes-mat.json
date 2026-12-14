@@ -276,43 +276,42 @@
     {
      "faz": "Reescreva a lei",
      "conta": "aij = 1 + (1 − i)(1 − j) → aij = 1 + (i − 1)(j − 1)",
-     "porque": "Dois sinais trocados ao mesmo tempo não mudam o produto.",
+     "porque": "aij é o número da linha i, coluna j. Trocar o sinal dos dois fatores ao mesmo tempo não muda o produto: (1 − i)(1 − j) = (i − 1)(j − 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a simetria",
-     "conta": "aji = 1 + (j − 1)(i − 1) = aij → I verdadeira",
-     "porque": "A multiplicação é comutativa, então trocar i com j dá o mesmo número.",
+     "conta": "aji = 1 + (j − 1)(i − 1) → aji = 1 + (i − 1)(j − 1) = aij",
+     "porque": "Matriz simétrica é a que não muda quando se troca linha por coluna (aij = aji). Como a multiplicação é comutativa, (j − 1)(i − 1) = (i − 1)(j − 1): a afirmação I é verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste as linhas",
-     "conta": "linha i: aij − ai(j−1) = (i − 1) → razão constante → II verdadeira",
-     "porque": "Para i fixo, aij é do 1º grau em j: cresce sempre i − 1. Linha 1: 1, 1, 1...; linha 2: 1, 2, 3...",
+     "conta": "aij − ai(j − 1) = [1 + (i − 1)(j − 1)] − [1 + (i − 1)(j − 2)] → aij − ai(j − 1) = (i − 1)(j − 1 − j + 2) → aij − ai(j − 1) = i − 1",
+     "porque": "ai(j − 1) é o elemento anterior na mesma linha. Numa progressão aritmética (PA) a diferença entre um termo e o anterior é sempre a mesma (a razão). Na linha i essa diferença é i − 1, que não depende de j: a afirmação II é verdadeira. Linha 1: 1, 1, 1, ...; linha 2: 1, 2, 3, ...",
      "tipo": "calcular"
     },
     {
      "faz": "Teste se é singular",
-     "conta": "L1 = (1, 1, 1, ...) | L2 = (1, 2, 3, ...) | L3 = (1, 3, 5, ...) → L3 = 2·L2 − L1 → det A = 0",
-     "porque": "Com uma linha combinação de outras, o determinante é zero; III verdadeira.",
+     "conta": "L1 = (1, 1, 1, ...) | L2 = (1, 2, 3, ...) | L3 = (1, 3, 5, ...) | 2 × L2 − L1 = (2 − 1, 4 − 1, 6 − 1, ...) = (1, 3, 5, ...) | det A = 0",
+     "porque": "L1, L2 e L3 são as linhas 1, 2 e 3 (i = 1, 2, 3 na lei). Vale em toda coluna: 2 × [1 + (j − 1)] − 1 = 1 + 2(j − 1), que é a linha 3. Quando uma linha é combinação de outras, o determinante (o número que a matriz quadrada define) é zero; matriz de determinante zero é singular (não tem inversa). A afirmação III é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "I, II e III verdadeiras → alternativa E",
-     "porque": "As três afirmações se confirmam.",
+     "porque": "I, II e III são verdadeiras: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — I, II e III",
    "checagem": "Outro olhar: aij = 1 + (i − 1)(j − 1) é soma da matriz de uns com u·uᵀ, u = (0, 1, ..., 99): cada parcela tem posto 1, então A tem posto no máximo 2, bem menor que 100, e não pode ter determinante diferente de zero.",
    "erradas": {
-    "A": "Apenas I esquece que a linha i é PA de razão i − 1 e que L3 = 2·L2 − L1 zera o determinante.",
+    "A": "Apenas I esquece que a linha i é PA de razão i − 1 e que L3 = 2 × L2 − L1 zera o determinante.",
     "B": "Apenas II esquece a simetria: aij = 1 + (i − 1)(j − 1) não muda ao trocar i com j.",
-    "C": "Apenas I e II esquece que a matriz é singular: L3 = 2·L2 − L1, logo det A = 0.",
+    "C": "Apenas I e II esquece que a matriz é singular: L3 = 2 × L2 − L1, logo det A = 0.",
     "D": "Apenas I e III esquece que cada linha cresce sempre i − 1, o que é uma PA."
    },
-   "armadilha": "Achar que uma matriz 100 × 100 sem zeros óbvios tem determinante diferente de zero; as linhas são dependentes.",
+   "armadilha": "Achar que uma matriz 100 × 100 sem zeros tem determinante diferente de zero e marcar a alternativa C (apenas I e II): a linha 3 é 2 × L2 − L1, então o determinante é zero.",
    "alerta": "",
    "essencial": {
     "pede": "Quais propriedades vale a matriz aij = 1 + (1 − i)(1 − j).",
@@ -328,20 +327,20 @@
   ],
   "quadro": [
    {
-    "linha": "aij = 1 + (i − 1)(j − 1)",
-    "nota": "reescrever"
+    "linha": "aij = 1 + (1 − i)(1 − j) → aij = 1 + (i − 1)(j − 1)",
+    "nota": "reescrever a lei"
    },
    {
-    "linha": "aji = aij",
+    "linha": "aji = 1 + (j − 1)(i − 1) → aji = 1 + (i − 1)(j − 1) = aij",
     "nota": "simétrica"
    },
    {
-    "linha": "aij − ai(j−1) = i − 1",
-    "nota": "PA na linha i"
+    "linha": "aij − ai(j − 1) = [1 + (i − 1)(j − 1)] − [1 + (i − 1)(j − 2)] → aij − ai(j − 1) = (i − 1)(j − 1 − j + 2) → aij − ai(j − 1) = i − 1",
+    "nota": "PA de razão i − 1"
    },
    {
-    "linha": "L3 = 2·L2 − L1",
-    "nota": "dependência"
+    "linha": "2 × L2 − L1 = (2 − 1, 4 − 1, 6 − 1, ...) = (1, 3, 5, ...)",
+    "nota": "é a linha 3"
    },
    {
     "linha": "det A = 0",
@@ -358,7 +357,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8405f40f": {
   "n": "9",
@@ -853,7 +855,7 @@
     "texto": "A matriz A tem cos 30° = √3/2 e sen 30° = 1/2 na forma de rotação: multiplicar por A gira um vetor 30° no sentido anti-horário. Então A^31 gira 31 vezes 30°, e voltas inteiras de 360° não mudam nada. O vetor B = (√2/2, √2/2) tem comprimento 1 e aponta a 45°; basta somar os ângulos e ler cosseno e seno do ângulo final.",
     "formulas": [
      "rotação de θ: [cos θ  −sen θ ; sen θ  cos θ]",
-     "A^n = rotação de n·θ",
+     "A^n = rotação de n × θ",
      "vetor unitário de ângulo α: (cos α, sen α)"
     ],
     "simbolos": [
@@ -878,45 +880,50 @@
    "pista": "Compare as entradas de A com cosseno e seno de um ângulo conhecido. O que essa matriz faz com um vetor?",
    "passos": [
     {
-     "faz": "Reconheça A como uma rotação",
-     "conta": "A = [cos 30°  −sen 30° ; sen 30°  cos 30°]",
-     "porque": "√3/2 é cos 30° e 1/2 é sen 30°, na posição exata da matriz de rotação. Cada multiplicação por A gira o vetor 30°.",
+     "faz": "Reconheça a matriz A como uma rotação",
+     "conta": "cos 30° = √3/2 | sen 30° = 1/2",
+     "porque": "Uma matriz de rotação de ângulo θ tem cos θ na diagonal, −sen θ em cima à direita e sen θ embaixo à esquerda; multiplicada por um vetor, ela gira o vetor θ no sentido anti-horário sem mudar o comprimento. A matriz A tem √3/2 na diagonal, −1/2 em cima à direita e 1/2 embaixo à esquerda: é a rotação de 30°.",
      "tipo": "localizar"
     },
     {
      "faz": "Some os giros e tire as voltas inteiras",
-     "conta": "31 · 30° = 930° → 930° − 2 · 360° = 210°",
-     "porque": "A^31 aplica 31 giros de 30°. Duas voltas completas (720°) deixam o vetor onde estava, então sobra um giro de 210°.",
+     "conta": "31 × 30° = 930° → 930° − 2 × 360° = 210°",
+     "porque": "A^31 é a matriz A multiplicada por ela mesma 31 vezes: aplica 31 giros de 30°. Cada volta completa (360°) deixa o vetor onde estava; tirando duas voltas (720°), sobra um giro de 210°.",
      "tipo": "calcular"
     },
     {
      "faz": "Gire o vetor B",
-     "conta": "B: ângulo 45° → 45° + 210° = 255°",
-     "porque": "B = (√2/2, √2/2) tem comprimento 1 e ângulo 45°. A rotação não muda o comprimento, só soma o ângulo.",
+     "conta": "45° + 210° = 255°",
+     "porque": "Um vetor de comprimento 1 que aponta no ângulo α tem coordenadas (cos α, sen α). B = (√2/2, √2/2) e √2/2 = cos 45° = sen 45°: B tem comprimento 1 e aponta a 45°. A rotação não muda o comprimento, só soma 210° ao ângulo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule cos 75° e sen 75°",
+     "conta": "cos 75° = √2/2 × √3/2 − √2/2 × 1/2 → (√6 − √2)/4 | sen 75° = √2/2 × √3/2 + √2/2 × 1/2 → (√6 + √2)/4",
+     "porque": "255° = 180° + 75°, e 75° = 45° + 30°. Pela soma de arcos, cos(a + b) = cos a × cos b − sen a × sen b e sen(a + b) = sen a × cos b + cos a × sen b, com os valores de 45° e 30° dos passos anteriores.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia as coordenadas do ângulo final",
      "conta": "(cos 255°, sen 255°) = (−cos 75°, −sen 75°) → (−(√6 − √2)/4, −(√6 + √2)/4) → (−(√2/4)(√3 − 1), −(√2/4)(1 + √3))",
-     "porque": "255° = 180° + 75° fica no 3.º quadrante: as duas coordenadas são negativas. Colocando √2/4 em evidência, (√6 − √2)/4 = (√2/4)(√3 − 1).",
+     "porque": "Somar 180° leva o vetor para o lado oposto, no 3º quadrante: cos(180° + α) = −cos α e sen(180° + α) = −sen α, as duas coordenadas negativas. Como √6 = √2 × √3, √2/4 sai em evidência: (√6 − √2)/4 = (√2/4)(√3 − 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o vetor à alternativa",
-     "conta": "(−(√2/4)(√3 − 1), −(√2/4)(1 + √3)) → alternativa A",
      "porque": "As duas coordenadas coincidem com as da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — o vetor coluna com −(√2/4)(√3 − 1) em cima e −(√2/4)(1 + √3) embaixo",
-   "checagem": "Confira pelas propriedades do giro: o resultado tem de ter comprimento 1 e estar no 3.º quadrante. Em A, (√2/4)²·[(√3 − 1)² + (1 + √3)²] = (2/16)·8 = 1, e as duas coordenadas são negativas. Fecha.",
+   "checagem": "Confira pelas propriedades do giro: o resultado tem de ter comprimento 1 e estar no 3º quadrante. Na alternativa A, (√2/4)² × [(√3 − 1)² + (1 + √3)²] = (2/16) × 8 = 1, e as duas coordenadas são negativas. Fecha.",
    "erradas": {
-    "B": "B não confere: a 1.ª coordenada, −(√2/4)(1 − √3) = (√6 − √2)/4 ≈ 0,26, é positiva. Esse vetor está a 285°, no 4.º quadrante; o giro leva B a 255°, no 3.º.",
-    "C": "C não confere: o comprimento do vetor é √(7/4) = √7/2 ≈ 1,32, pois [(1 − √6)² + (1 + √6)²]/8 = 14/8. A rotação preserva o comprimento de B, que é 1.",
-    "D": "D não confere: como em C, o comprimento é √7/2 ≈ 1,32, e não 1; uma rotação de B não pode gerar esse vetor.",
-    "E": "E não confere: o vetor obtido, (−(√2/4)(√3 − 1), −(√2/4)(1 + √3)), é exatamente o da alternativa A."
+    "B": "Quem tira √2/4 em evidência em −(√6 − √2)/4 e inverte a ordem dentro do parêntese escreve −(√2/4)(1 − √3), a 1ª coordenada desta alternativa. Mas √6 − √2 = √2 × (√3 − 1), então o certo é −(√2/4)(√3 − 1) ≈ −0,26: negativo, como todo ponto a 255°, no 3º quadrante. A coordenada desta alternativa é positiva (≈ 0,26).",
+    "C": "O comprimento deste vetor é √(7/4) = √7/2 ≈ 1,32, pois (2√2)² = 8 e [(1 − √6)² + (1 + √6)²]/8 = 14/8 = 7/4. Girar não muda o comprimento, e o vetor B tem comprimento 1. Além disso, a 2ª coordenada é positiva, e a 255° as duas são negativas.",
+    "D": "As duas coordenadas são positivas, o que põe o vetor no 1º quadrante, mas o giro leva o vetor B a 255°, no 3º, onde as duas são negativas. E o comprimento é √7/2 ≈ 1,32, pois [(√6 − 1)² + (1 + √6)²]/8 = 14/8, e não 1, que é o comprimento do vetor B.",
+    "E": "O vetor obtido, (−(√2/4)(√3 − 1), −(√2/4)(1 + √3)), está escrito exatamente na alternativa A; por isso \"nenhuma das alternativas anteriores\" não vale."
    },
-   "armadilha": "Tentar multiplicar A por ela mesma 31 vezes em vez de reconhecer a rotação de 30° e descartar as voltas inteiras.",
+   "armadilha": "Ao pôr √2/4 em evidência em −(√6 − √2)/4, inverter a ordem dentro do parêntese e escrever −(√2/4)(1 − √3): a 1ª coordenada fica positiva e o vetor vira o da alternativa B. O certo é √6 − √2 = √2 × (√3 − 1), que dá −(√2/4)(√3 − 1), negativo, como pede o 3º quadrante.",
    "alerta": "",
    "essencial": {
     "pede": "O vetor A^31 × B, com A de rotação de 30° e B unitário a 45°.",
@@ -927,20 +934,16 @@
   "caminhos": [
    {
     "nome": "potência menor",
-    "ideia": "A^6 é um giro de 180°, ou seja, A^6 = −I; então A^31 = (A^6)^5 · A = −A, e −A·B = (−(√6 − √2)/4, −(√2 + √6)/4)."
+    "ideia": "A^6 é um giro de 180°, ou seja, A^6 = −I; então A^31 = (A^6)^5 × A = −A, e −A × B = (−(√6 − √2)/4, −(√2 + √6)/4)."
    }
   ],
   "quadro": [
    {
-    "linha": "A = rotação de 30°",
-    "nota": "cos 30° = √3/2 e sen 30° = 1/2"
+    "linha": "cos 30° = √3/2 | sen 30° = 1/2",
+    "nota": "matriz A: rotação de 30°"
    },
    {
-    "linha": "A^31 = rotação de 31 · 30° = 930°",
-    "nota": "cada potência soma 30°"
-   },
-   {
-    "linha": "930° − 720° = 210°",
+    "linha": "31 × 30° = 930° → 930° − 2 × 360° = 210°",
     "nota": "tira duas voltas inteiras"
    },
    {
@@ -948,12 +951,12 @@
     "nota": "ângulo final do vetor B"
    },
    {
-    "linha": "(cos 255°, sen 255°) = (−(√6 − √2)/4, −(√6 + √2)/4)",
-    "nota": "3.º quadrante: os dois sinais negativos"
+    "linha": "cos 75° = √2/2 × √3/2 − √2/2 × 1/2 → (√6 − √2)/4 | sen 75° = √2/2 × √3/2 + √2/2 × 1/2 → (√6 + √2)/4",
+    "nota": "soma de arcos: 75° = 45° + 30°"
    },
    {
-    "linha": "= (−(√2/4)(√3 − 1), −(√2/4)(1 + √3))",
-    "nota": "√2/4 em evidência"
+    "linha": "(cos 255°, sen 255°) = (−cos 75°, −sen 75°) → (−(√6 − √2)/4, −(√6 + √2)/4) → (−(√2/4)(√3 − 1), −(√2/4)(1 + √3))",
+    "nota": "3º quadrante: os dois sinais negativos"
    }
   ],
   "visual": null,
@@ -966,7 +969,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcae96488": {
   "n": "8",
@@ -1003,9 +1009,9 @@
    "pista": "Chame x de t e pense em g(t) = p(2 + t). Que tipo de função satisfaz g(t) = −g(−t)?",
    "passos": [
     {
-     "faz": "Traduza a condição para uma função ímpar",
-     "conta": "g(t) = p(2 + t) → g(t) = −g(−t) → g(t) = t³ + m·t",
-     "porque": "p(2 − t) = g(−t). Polinômio ímpar só tem potências ímpares, e o coeficiente de t³ é 1 porque p é mônico.",
+     "faz": "Troque de variável",
+     "conta": "g(t) = p(2 + t) | p(2 + t) = −p(2 − t) → g(t) = −g(−t) | g(t) = t³ + mt",
+     "porque": "Com g(t) = p(2 + t), o p(2 − t) do enunciado é g(−t). Então g é ímpar (troca de sinal quando t vira −t), e polinômio ímpar só tem potências ímpares de t (um termo com t² ou sem t não trocaria de sinal). O coeficiente de t³ é 1, o mesmo de x³ em p(x) = x³ + bx² + cx + d; m é o coeficiente de t, a descobrir.",
      "tipo": "calcular"
     },
     {
@@ -1016,32 +1022,26 @@
     },
     {
      "faz": "Imponha raízes reais",
-     "conta": "(x − 2)² = −m → raízes reais só se −m ≥ 0 → m ≤ 0",
-     "porque": "Um quadrado não pode ser negativo: se m > 0, as outras duas raízes são complexas.",
+     "conta": "(x − 2)² + m = 0 → (x − 2)² = −m | −m ≥ 0 → m ≤ 0",
+     "porque": "As outras duas raízes saem de (x − 2)² = −m. Quadrado de número real nunca é negativo: para serem reais, −m ≥ 0. Se m > 0, elas são complexas não reais.",
      "tipo": "comparar"
     },
     {
-     "faz": "Calcule p(0) e minimize",
-     "conta": "p(0) = (−2)³ + m·(−2) → p(0) = −8 − 2m → m ≤ 0 dá −2m ≥ 0 → p(0) ≥ −8",
-     "porque": "O menor valor ocorre em m = 0, com p(x) = (x − 2)³ e raiz tripla 2, todas reais.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o mínimo à alternativa",
-     "conta": "menor p(0) = −8 → alternativa B",
-     "porque": "É o menor valor que p(0) atinge com todas as raízes reais.",
+     "faz": "Calcule p(0) e ache o menor valor",
+     "conta": "p(0) = (−2)³ + m × (−2) → −8 − 2m | m ≤ 0 → −2m ≥ 0 → −8 − 2m ≥ −8 | p(0) = −8 − 2 × 0 → −8",
+     "porque": "Troque x por 0 em p(x) = (x − 2)³ + m(x − 2). Como m ≤ 0, p(0) nunca fica abaixo de −8, e chega a −8 em m = 0, com p(x) = (x − 2)³ e raiz tripla 2, real: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — −8",
    "checagem": "Teste o caso extremo m = 0: p(x) = (x − 2)³ = x³ − 6x² + 12x − 8. Então p(2 + x) = x³ e −p(2 − x) = −(−x)³ = x³: a condição vale, a raiz 2 é real (tripla) e p(0) = −8. Com m = −1, p(x) = (x − 1)(x − 2)(x − 3) e p(0) = −6, maior.",
    "erradas": {
-    "A": "A sai de m = 1: p(x) = (x − 2)³ + (x − 2) dá p(0) = −8 − 2 = −10, mas (x − 2)² + 1 = 0 tem raízes 2 ± i, não reais.",
-    "C": "C é possível (m = −1, raízes 1, 2 e 3), mas não é o menor: −8 < −6.",
-    "D": "D é possível (m = −2, raízes 2 e 2 ± √2), mas não é o menor: −8 < −4.",
-    "E": "E é possível (m = −3, raízes 2 e 2 ± √3), mas não é o menor: −8 < −2."
+    "A": "−10 vem de m = 1: p(x) = (x − 2)³ + (x − 2) dá p(0) = −8 − 2 = −10, mas (x − 2)² + 1 = 0 tem raízes 2 ± i, não reais.",
+    "C": "−6 é possível (m = −1, raízes 1, 2 e 3), mas não é o menor: −8 < −6.",
+    "D": "−4 é possível (m = −2, raízes 2 e 2 ± √2), mas não é o menor: −8 < −4.",
+    "E": "−2 é possível (m = −3, raízes 2 e 2 ± √3), mas não é o menor: −8 < −2."
    },
-   "armadilha": "Esquecer a condição de raízes reais: sem ela, m pode ser positivo e p(0) = −8 − 2m não tem mínimo.",
+   "armadilha": "Esquecer que as raízes têm de ser reais e marcar o menor valor da lista, −10, alternativa A: ele vem de m = 1, e então (x − 2)² + 1 = 0 tem raízes 2 ± i, não reais.",
    "alerta": "",
    "essencial": {
     "pede": "O menor p(0) para a cúbica mônica com p(2 + x) = −p(2 − x) e raízes reais.",
@@ -1052,28 +1052,28 @@
   "caminhos": [
    {
     "nome": "coeficientes",
-    "ideia": "Comparando p(2 + x) + p(2 − x) = 0 termo a termo: b = −6 e d = 16 − 2c; com p = (x − 2)(x² − 4x + e), raízes reais exigem e ≤ 4 e p(0) = −2e ≥ −8."
+    "ideia": "Comparando p(2 + x) + p(2 − x) = 0 termo a termo: b = −6 e d = 16 − 2c. Com p = (x − 2)(x² − 4x + e), raízes reais exigem e ≤ 4, e p(0) = −2e ≥ −8."
    }
   ],
   "quadro": [
    {
-    "linha": "g(t) = p(2 + t), g(t) = −g(−t)",
+    "linha": "g(t) = −g(−t)",
     "nota": "g é ímpar"
    },
    {
-    "linha": "g(t) = t³ + m·t",
-    "nota": "só potências ímpares, mônico"
+    "linha": "g(t) = t³ + mt",
+    "nota": "só potências ímpares de t"
    },
    {
     "linha": "p(x) = (x − 2)[(x − 2)² + m]",
     "nota": "t vira x − 2"
    },
    {
-    "linha": "(x − 2)² = −m → m ≤ 0",
+    "linha": "m ≤ 0",
     "nota": "raízes reais"
    },
    {
-    "linha": "p(0) = −8 − 2m ≥ −8",
+    "linha": "p(0) = −8 − 2 × 0 → −8",
     "nota": "mínimo em m = 0"
    }
   ],
@@ -1087,7 +1087,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0fabcd8e": {
   "n": "1",

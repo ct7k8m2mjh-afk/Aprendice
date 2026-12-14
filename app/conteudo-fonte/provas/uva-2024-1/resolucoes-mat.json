@@ -220,7 +220,7 @@
     "texto": "C(x) é o custo total de x metros. Para A e B, calcule C(10), C(1) e C(5). Para C e D, \"custo relativamente menor\" é o custo por metro, C(x)/x. Como C tem termo em x³, o custo por metro cresce como 0,1x² quando x aumenta.",
     "formulas": [
      "C(x) = 0,1x³ − 0,3x² + 0,2x + 0,5",
-     "custo por metro = C(x) ÷ x"
+     "custo por metro = C(x)/x"
     ],
     "simbolos": [
      [
@@ -233,42 +233,47 @@
    "passos": [
     {
      "faz": "Calcule C(10)",
-     "conta": "C(10) = 100 − 30 + 2 + 0,5 = 72,5",
-     "porque": "Custo real de 10 m.",
+     "conta": "C(10) = 0,1 × 1 000 − 0,3 × 100 + 0,2 × 10 + 0,5 → 100 − 30 + 2 + 0,5 → 72,5",
+     "porque": "Troque x por 10 no polinômio: 10³ = 1 000 e 10² = 100. É o custo real de 10 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste A e B",
-     "conta": "10 · C(1) = 10 · 0,5 = 5 | C(5) + C(5) = 6,5 + 6,5 = 13",
-     "porque": "Nenhum dá 72,5: polinômio não é proporcional.",
+     "faz": "Calcule C(1), C(2) e C(5)",
+     "conta": "C(1) = 0,1 − 0,3 + 0,2 + 0,5 → 0,5 | C(2) = 0,8 − 1,2 + 0,4 + 0,5 → 0,5 | C(5) = 12,5 − 7,5 + 1 + 0,5 → 6,5",
+     "porque": "Do mesmo jeito, troque x por 1, 2 e 5 (2³ = 8, 2² = 4, 5³ = 125, 5² = 25).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste as alternativas A e B",
+     "conta": "10 × C(1) = 10 × 0,5 → 5 | C(5) + C(5) = 6,5 + 6,5 → 13",
+     "porque": "Nenhum dá 72,5: o custo não é proporcional ao comprimento, porque o x³ cresce muito mais rápido. As alternativas A e B são falsas.",
      "tipo": "eliminar"
     },
     {
      "faz": "Calcule o custo por metro",
-     "conta": "C(2)/2 = 0,25 | C(5)/5 = 1,3 | C(10)/10 = 7,25",
-     "porque": "Medida de custo relativo.",
+     "conta": "C(1)/1 → 0,5 | C(2)/2 → 0,25 | C(5)/5 → 1,3 | C(10)/10 → 7,25",
+     "porque": "Custo relativo é o custo de cada metro, C(x)/x. Ele cai de 1 m para 2 m, mas depois só sobe.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "custo por metro cresce com x → comprar mais não barateia → alternativa D",
-     "porque": "O termo 0,1x³ faz o custo por metro subir.",
+     "porque": "A alternativa C diz que comprar mais barateia o metro, mas a partir de cerca de 2 m o custo por metro sobe (1,3 em 5 m, 7,25 em 10 m). Então a alternativa C é falsa como regra, e vale a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — adquirir mais metros não torna o custo relativamente menor",
    "checagem": "Para x grande, C(x)/x = 0,1x² − 0,3x + 0,2 + 0,5/x, dominado por 0,1x², que só cresce. Em 20 m: C(20)/20 = 40 − 6 + 0,2 + 0,025 = 34,225 por metro.",
    "erradas": {
-    "A": "Falsa: 10 · C(1) = 5, mas C(10) = 72,5. Polinômio com x³ e termo fixo não é proporcional.",
+    "A": "Falsa: 10 × C(1) = 5, mas C(10) = 72,5. Polinômio com x³ e termo fixo não é proporcional.",
     "B": "Falsa: C(5) + C(5) = 13, mas C(10) = 72,5.",
     "C": "Falsa como regra: o custo por metro vai de 0,25 (2 m) para 1,3 (5 m) e 7,25 (10 m); cresce."
    },
-   "armadilha": "Custo relativo é por metro, C(x)/x, e não o custo total.",
+   "armadilha": "Ver que de 1 m para 2 m o custo por metro cai (0,5 para 0,25) e marcar a alternativa C. A partir de cerca de 2,1 m ele só sobe: 1,3 em 5 m, 7,25 em 10 m.",
    "alerta": "Até cerca de 2,1 m o custo por metro cai (0,5 em 1 m, 0,25 em 2 m); a partir daí só sobe (1,3 em 5 m, 7,25 em 10 m). A banca toma C como regra geral (\"comprar mais barateia\"), que é falsa, e D como a sua negação, que é a correta. Vale o gabarito oficial.",
    "essencial": {
     "pede": "Qual afirmação sobre o custo do rodapé é correta.",
     "chave": "C(10) = 72,5 derruba A e B; C(x)/x cresce (0,25; 1,3; 7,25), então D.",
-    "cuidado": "Polinômio não é proporcional: C(10) ≠ 10 · C(1)."
+    "cuidado": "Polinômio não é proporcional: C(10) ≠ 10 × C(1)."
    }
   },
   "caminhos": [
@@ -279,20 +284,20 @@
   ],
   "quadro": [
    {
-    "linha": "C(10) = 100 − 30 + 2 + 0,5 = 72,5",
-    "nota": "custo de 10 m"
+    "linha": "C(10) = 0,1 × 1 000 − 0,3 × 100 + 0,2 × 10 + 0,5 → 100 − 30 + 2 + 0,5 → 72,5",
+    "nota": "Calcule C(10)"
    },
    {
-    "linha": "10 · C(1) = 10 · 0,5 = 5",
-    "nota": "alternativa A"
+    "linha": "C(1) = 0,1 − 0,3 + 0,2 + 0,5 → 0,5 | C(2) = 0,8 − 1,2 + 0,4 + 0,5 → 0,5 | C(5) = 12,5 − 7,5 + 1 + 0,5 → 6,5",
+    "nota": "Calcule C(1), C(2) e C(5)"
    },
    {
-    "linha": "C(5) + C(5) = 6,5 + 6,5 = 13",
-    "nota": "alternativa B"
+    "linha": "10 × C(1) = 10 × 0,5 → 5 | C(5) + C(5) = 6,5 + 6,5 → 13",
+    "nota": "Teste as alternativas A e B"
    },
    {
-    "linha": "C(10)/10 = 72,5/10 = 7,25",
-    "nota": "custo por metro"
+    "linha": "C(1)/1 → 0,5 | C(2)/2 → 0,25 | C(5)/5 → 1,3 | C(10)/10 → 7,25",
+    "nota": "Calcule o custo por metro"
    }
   ],
   "visual": null,
@@ -305,7 +310,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0053"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe0fd6868": {
   "n": "31",

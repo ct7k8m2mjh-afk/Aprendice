@@ -247,13 +247,13 @@
    "passos": [
     {
      "faz": "Monte V1 com os maiores de T1 e T3",
-     "conta": "linha 1: máx(0,4; 0,7) = 0,7 | máx(1; 0,5) = 1\nlinha 2: 0,7 | 0,9\nlinha 3: 0,9 | 0,8",
+     "conta": "linha 1: máx(0,4; 0,7) = 0,7 | máx(1; 0,5) = 1\nlinha 2: máx(0,6; 0,7) = 0,7 | máx(0,8; 0,9) = 0,9\nlinha 3: máx(0,9; 0,4) = 0,9 | máx(0,8; 0,6) = 0,8",
      "porque": "Em cada posição fica o maior dos dois números.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte V2 com os maiores de T2 e T4",
-     "conta": "linha 1: 0,3 | 0,3\nlinha 2: 0,4 | 1\nlinha 3: 0,2 | 0,8",
+     "conta": "linha 1: máx(0,3; 0,2) = 0,3 | máx(0,1; 0,3) = 0,3\nlinha 2: máx(0,2; 0,4) = 0,4 | máx(1; 0,8) = 1\nlinha 3: máx(0,2; 0,1) = 0,2 | máx(0,8; 0,5) = 0,8",
      "porque": "Mesmo critério, agora com T2 e T4.",
      "tipo": "calcular"
     },
@@ -265,26 +265,26 @@
     },
     {
      "faz": "Escolha a maior coluna de cada linha",
-     "conta": "Ana: 0,7 > 0,4 → úlcera\nBianca: 0,3 > −0,1 → hipertensão\nCarlos: 0,7 > 0 → hipertensão",
-     "porque": "O diagnóstico é o da coluna com maior valor na linha do paciente.",
+     "conta": "Ana: 0,7 > 0,4\nBianca: 0,3 > −0,1\nCarlos: 0,7 > 0",
+     "porque": "Coluna 1 é hipertensão e coluna 2 é úlcera; vence a coluna de maior valor: Ana com úlcera (0,7 na coluna 2), Bianca e Carlos com hipertensão.",
      "tipo": "comparar"
     },
     {
      "faz": "Ache a alternativa compatível",
-     "conta": "Ana úlcera e Carlos hipertensão → alternativa B",
-     "porque": "As duas afirmações da B batem com a tabela de diagnósticos.",
+     "conta": "",
+     "porque": "Ana com úlcera e Carlos com hipertensão: é a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — Ana com úlcera e Carlos com hipertensão.",
    "checagem": "Confira só as posições que decidem: para Ana, a úlcera tem 1 em V1 (o maior valor possível) contra 0,3 em V2, folga de 0,7, maior que qualquer folga de hipertensão (0,7 − 0,3 = 0,4). Para Carlos, a úlcera empata em 0,8 nas duas matrizes e zera, enquanto a hipertensão fica positiva.",
    "erradas": {
-    "A": "A erra Carlos: Bianca tem mesmo hipertensão, mas Carlos tem 0,7 em hipertensão e 0 em úlcera, então é hipertensão.",
-    "C": "C erra Carlos: a linha dele em M é 0,7 e 0, e o maior está na coluna da hipertensão.",
-    "D": "D erra Ana: a linha dela em M é 0,4 e 0,7, e o maior está na coluna da úlcera.",
-    "E": "E sai de comparar T1 com T2 e T3 com T4, em vez de T1 com T3: a subtração dá Ana (−0,3; 0,5), Bianca (−0,1; 0,1) e Carlos (0,5; 0,2), ou seja, Ana úlcera, Bianca úlcera e Carlos hipertensão."
+    "A": "Bianca com hipertensão está certo (0,3 > −0,1), mas Carlos não: a linha dele em M é 0,9 − 0,2 = 0,7 na hipertensão e 0,8 − 0,8 = 0 na úlcera, e o maior valor está na hipertensão.",
+    "C": "Ana com úlcera está certo (0,7 > 0,4), mas Carlos não: na linha dele em M, a hipertensão vale 0,7 e a úlcera vale 0, e o maior valor está na hipertensão.",
+    "D": "Bianca com hipertensão está certo, mas Ana não: na linha dela em M, a hipertensão vale 0,7 − 0,3 = 0,4 e a úlcera vale 1 − 0,3 = 0,7; o maior valor está na úlcera.",
+    "E": "Sai de comparar T1 com T2 e T3 com T4, em vez de T1 com T3: a subtração dá Ana (−0,3 e 0,5), Bianca (−0,1 e 0,1) e Carlos (0,5 e 0,2), ou seja, Ana e Bianca com úlcera."
    },
-   "armadilha": "Trocar a ordem da subtração (V2 − V1) ou comparar T1 com T2 em vez de T1 com T3.",
+   "armadilha": "Comparar T1 com T2 (e T3 com T4) em vez de T1 com T3: Ana e Bianca saem com úlcera, e quem faz isso marca a alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "Qual diagnóstico sai da matriz M = V1 − V2.",
@@ -300,24 +300,16 @@
   ],
   "quadro": [
    {
-    "linha": "V1 = (0,7 | 1; 0,7 | 0,9; 0,9 | 0,8)",
-    "nota": "maiores de T1 e T3"
-   },
-   {
-    "linha": "V2 = (0,3 | 0,3; 0,4 | 1; 0,2 | 0,8)",
-    "nota": "maiores de T2 e T4"
-   },
-   {
     "linha": "Ana: 0,7 − 0,3 = 0,4 | 1 − 0,3 = 0,7",
-    "nota": "úlcera (0,7 > 0,4)"
+    "nota": "linha de Ana em M"
    },
    {
     "linha": "Bianca: 0,7 − 0,4 = 0,3 | 0,9 − 1 = −0,1",
-    "nota": "hipertensão (0,3 > −0,1)"
+    "nota": "linha de Bianca em M"
    },
    {
     "linha": "Carlos: 0,9 − 0,2 = 0,7 | 0,8 − 0,8 = 0",
-    "nota": "hipertensão (0,7 > 0)"
+    "nota": "linha de Carlos em M"
    }
   ],
   "visual": null,
@@ -330,7 +322,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1e1ea71a": {
   "n": "39",

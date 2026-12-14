@@ -459,7 +459,7 @@
    "antes": {
     "texto": "A primeira linha de M tem dois zeros, então o determinante sai pela regra de Laplace nessa linha: só sobra o termo de −x + 2 vezes um determinante 2×2. Com f(x) em mãos, III e IV são só substituição. Para crescer ou decrescer, olhe a derivada (ou o gráfico da cúbica).",
     "formulas": [
-     "det M = (−x + 2) · [(−x)·x − x·(−6)] (Laplace na 1ª linha)",
+     "det M = (−x + 2) × [(−x) × x − x × (−6)] (Laplace na 1ª linha)",
      "f crescente onde f'(x) > 0"
     ],
     "simbolos": [
@@ -477,8 +477,8 @@
    "passos": [
     {
      "faz": "Abra o determinante pela 1ª linha",
-     "conta": "det M = (−x + 2) · (−x·x − x·(−6)) → f(x) = (−x + 2)(−x² + 6x)",
-     "porque": "Os dois zeros da 1ª linha anulam os outros termos; sobra o elemento −x + 2 vezes o menor 2×2 da direita.",
+     "conta": "det M = (−x + 2) × [(−x) × x − x × (−6)] → f(x) = (−x + 2)(−x² + 6x)",
+     "porque": "M tem linhas (−x + 2, 0, 0), (x² + 1, −x, x) e (x³ − 1, −6, x). Pela regra de Laplace, cada elemento da 1ª linha multiplica o determinante 2 × 2 que sobra ao riscar a linha e a coluna dele (o menor). Os dois zeros anulam os outros termos; sobra −x + 2 (sinal +) vezes o 2 × 2 de linhas (−x, x) e (−6, x): diagonal principal menos secundária.",
      "tipo": "calcular"
     },
     {
@@ -489,32 +489,31 @@
     },
     {
      "faz": "Teste III e IV",
-     "conta": "f(1) = 1 − 8 + 12 = 5 | f(4) = 64 − 128 + 48 = −16",
-     "porque": "Substituição direta: as duas afirmações são verdadeiras.",
+     "conta": "f(1) = 1 − 8 + 12 → f(1) = 5 | f(4) = 64 − 128 + 48 → f(4) = −16",
+     "porque": "Troque x por 1 e por 4 em x³ − 8x² + 12x: as duas afirmações são verdadeiras.",
      "tipo": "calcular"
     },
     {
      "faz": "Estude o crescimento",
      "conta": "f'(x) = 3x² − 16x + 12 = 0 → x = (16 ± √112)/6 → x ≈ 0,90 ou x ≈ 4,43",
-     "porque": "f sobe em [0; 0,90], desce em [0,90; 4,43] e sobe a partir de 4,43. Logo I é falsa, II é falsa (no começo de [0, 6] ela sobe) e V é verdadeira (5 > 4,43).",
+     "porque": "A derivada f'(x) diz se f sobe (f' > 0) ou desce (f' < 0); cada xⁿ vira n × xⁿ⁻¹, então x³ − 8x² + 12x dá 3x² − 16x + 12. Bhaskara com 3, −16 e 12: Δ = 256 − 144 = 112. Entre as raízes f' é negativa e fora delas é positiva: f sobe em [0; 0,90], desce em [0,90; 4,43] e sobe a partir de 4,43. Logo I é falsa, II é falsa (no começo de [0, 6] ela sobe) e V é verdadeira (5 > 4,43).",
      "tipo": "comparar"
     },
     {
      "faz": "Junte as verdadeiras",
-     "conta": "III, IV e V verdadeiras → alternativa D",
-     "porque": "É a única alternativa com exatamente essas três.",
+     "porque": "III, IV e V são verdadeiras, e a alternativa D é a única com exatamente essas três.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — Somente as afirmações III, IV e V são verdadeiras.",
    "checagem": "Pela forma fatorada f(x) = x(x − 2)(x − 6): f(0) = 0, f(2) = 0 e f(6) = 0, mas f(1) = 5 > 0. Se f subisse de 0 até 1 e voltasse a 0 em 2, ela não pode ser decrescente em todo [0, 6] nem crescente sempre.",
    "erradas": {
-    "A": "A inclui I e II, que se contradizem: I diz crescente sempre, II diz decrescente em [0, 6]; e f(0) = 0 < f(1) = 5 derruba as duas.",
-    "B": "B inclui II, mas f(0) = 0 e f(1) = 5: a função sobe no começo de [0, 6], então não é decrescente nesse intervalo.",
-    "C": "C deixa de fora IV e V, que são verdadeiras (f(4) = −16 e f' > 0 para x ≥ 5), e inclui II, que é falsa.",
-    "E": "E esquece IV: f(4) = 64 − 128 + 48 = −16, verdadeira."
+    "A": "I e II se contradizem (crescente sempre e decrescente em [0, 6]) e as duas são falsas: f(0) = 0 < f(1) = 5 mostra que f sobe no começo de [0, 6] (II falsa), e f(1) = 5 > f(4) = −16 mostra que f também desce (I falsa).",
+    "B": "Vem de ver f(0) = f(2) = f(6) = 0 e f(4) = −16 e achar que f desce em todo [0, 6]. Mas f(0) = 0 e f(1) = 5: a função sobe no começo do intervalo, então a II é falsa (III e IV estão certas).",
+    "C": "Junta o erro da II (f sobe de f(0) = 0 para f(1) = 5, então não é decrescente em [0, 6]) e deixa de fora IV e V, que são verdadeiras: f(4) = 64 − 128 + 48 = −16 e, para x ≥ 5, f'(x) > 0.",
+    "E": "Deixa de fora a IV, que também é verdadeira: f(4) = 4³ − 8 × 4² + 12 × 4 = 64 − 128 + 48 = −16."
    },
-   "armadilha": "Achar que, porque f(0) = f(2) = f(6) = 0 e f é negativa entre 2 e 6, ela desce em todo [0, 6]: no começo ela sobe até x ≈ 0,90.",
+   "armadilha": "Achar que, porque f(0) = f(2) = f(6) = 0 e f é negativa entre 2 e 6, ela desce em todo [0, 6] e marcar a alternativa B: no começo ela sobe até x ≈ 0,90.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre f(x) = det M são verdadeiras.",
@@ -530,24 +529,20 @@
   ],
   "quadro": [
    {
-    "linha": "f(x) = (−x + 2) · (−x·x − x·(−6))",
+    "linha": "det M = (−x + 2) × [(−x) × x − x × (−6)] → f(x) = (−x + 2)(−x² + 6x)",
     "nota": "Laplace na 1ª linha"
    },
    {
-    "linha": "f(x) = (−x + 2)(−x² + 6x)",
-    "nota": "menor 2×2 calculado"
-   },
-   {
-    "linha": "f(x) = x³ − 8x² + 12x",
+    "linha": "(−x + 2)(−x² + 6x) → x³ − 6x² − 2x² + 12x → f(x) = x³ − 8x² + 12x",
     "nota": "produto expandido"
    },
    {
-    "linha": "f(1) = 5 | f(4) = −16",
+    "linha": "f(1) = 1 − 8 + 12 → f(1) = 5 | f(4) = 64 − 128 + 48 → f(4) = −16",
     "nota": "III e IV verdadeiras"
    },
    {
-    "linha": "f'(x) = 3x² − 16x + 12 = 0 → x ≈ 0,90 ou x ≈ 4,43",
-    "nota": "sobe, desce e volta a subir: V verdadeira"
+    "linha": "f'(x) = 3x² − 16x + 12 = 0 → x = (16 ± √112)/6 → x ≈ 0,90 ou x ≈ 4,43",
+    "nota": "sobe, desce e volta a subir"
    }
   ],
   "visual": null,
@@ -560,7 +555,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa730a175": {
   "n": "34",
@@ -607,31 +605,31 @@
     },
     {
      "faz": "Use Girard na II",
-     "conta": "raízes 3 + 2i, 3 − 2i, r: soma 6 + r = −m | produto 13r = −m → 6 + r = 13r → r = 6/12 = 1/2",
-     "porque": "Coeficientes reais trazem a conjugada; (3 + 2i)(3 − 2i) = 9 + 4 = 13. Soma e produto valem os dois −m: iguale. II é correta.",
+     "conta": "6 + r = −m | 13r = −m | 6 + r = 13r → 6 = 12r → r = 6/12 → r = 1/2",
+     "porque": "Em x³ + mx² + nx + m = 0, com m e n reais, a conjugada de 3 + 2i (o mesmo número com o sinal do termo com i trocado), 3 − 2i, também é raiz; chame de r a terceira. Por Girard, a soma das raízes é o oposto do coeficiente de x²: (3 + 2i) + (3 − 2i) + r = 6 + r = −m. O produto é o oposto do termo independente: (3 + 2i)(3 − 2i) = 9 + 4 = 13 (i² = −1), e 13r = −m. As duas valem −m: iguale. II é correta.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as raízes da III",
-     "conta": "−5, 2, −1 − i, 3i + conjugadas −1 + i, −3i → 6 raízes",
-     "porque": "Com coeficientes reais, as duas raízes complexas trazem as conjugadas: o grau mínimo é 6, não 4. III é falsa.",
+     "conta": "4 + 2 = 6",
+     "porque": "As raízes dadas são 4: −5, 2, −1 − i e 3i. Com coeficientes reais, −1 − i traz a conjugada −1 + i e 3i traz −3i: são 4 + 2 = 6 raízes. O grau (maior expoente de x) é o número de raízes, então o grau mínimo é 6, não 4. III é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Avalie a IV",
-     "conta": "grau 3 (ímpar) e coeficientes reais → ao menos uma raiz real",
-     "porque": "As raízes não reais vêm em pares; de três raízes, pelo menos uma sobra real. IV é correta.",
+     "conta": "",
+     "porque": "As raízes não reais vêm em pares (cada uma com a sua conjugada); de três raízes, pelo menos uma sobra real. IV é correta.",
      "tipo": "comparar"
     },
     {
      "faz": "Junte as corretas",
-     "conta": "I, II e IV corretas → alternativa C",
-     "porque": "Só a III é falsa.",
+     "conta": "",
+     "porque": "Só a III é falsa: I, II e IV, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — I, II e IV",
-   "checagem": "Na II, com r = 1/2: m = −13/2; a soma dá 3 + 3 + 1/2 = 13/2 = −m. Confere. Na III, só a alternativa C não contém a III; as outras quatro caem juntas.",
+   "checagem": "Na II, com r = 1/2: m = −13/2, e a soma 3 + 3 + 1/2 = 13/2 = −m confere. Na III, só a alternativa C não contém a III: as outras quatro caem juntas.",
    "erradas": {
     "A": "III e IV deixa de fora I e II, que são corretas (−5 é raiz da I e 1/2 sai de Girard na II), e inclui a III, falsa: o grau mínimo é 6.",
     "B": "II, III e IV inclui a III, falsa (com as conjugadas −1 + i e −3i são 6 raízes), e deixa de fora a I, correta: x = −5 é raiz.",
@@ -654,20 +652,16 @@
   ],
   "quadro": [
    {
-    "linha": "(x + 5)(x² − 5) = 0 → x = −5",
+    "linha": "x³ + 5x² − 5x − 25 = x²(x + 5) − 5(x + 5) = (x + 5)(x² − 5) → x = −5",
     "nota": "I correta"
    },
    {
-    "linha": "6 + r = −m | 13r = −m → r = 1/2",
+    "linha": "6 + r = −m | 13r = −m | 6 + r = 13r → 6 = 12r → r = 6/12 → r = 1/2",
     "nota": "II correta (Girard)"
    },
    {
-    "linha": "−5, 2, −1 ± i, ±3i → grau 6",
-    "nota": "III falsa"
-   },
-   {
-    "linha": "grau 3 com coeficientes reais → raiz real",
-    "nota": "IV correta: alternativa C"
+    "linha": "4 + 2 = 6",
+    "nota": "III falsa: grau mínimo 6"
    }
   ],
   "visual": null,
@@ -680,7 +674,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6a5a84ee": {
   "n": "37",
@@ -695,8 +692,8 @@
    "antes": {
     "texto": "O divisor x² − x tem grau 2, então o resto tem grau no máximo 1: R(x) = ax + b. Nas raízes do divisor (0 e 1), P e R valem o mesmo. Depois é só calcular os determinantes das alternativas e ver qual dá esse resto.",
     "formulas": [
-     "P(x) = D(x)·Q(x) + R(x), com grau de R menor que o de D",
-     "|p q; r s| = p·s − q·r"
+     "P(x) = D(x) × Q(x) + R(x), com grau de R menor que o de D",
+     "|p q; r s| = p × s − q × r"
     ],
     "simbolos": [
      [
@@ -717,44 +714,38 @@
    "passos": [
     {
      "faz": "Escreva a forma do resto",
-     "conta": "D(x) = x² − x = x(x − 1) → R(x) = ax + b",
-     "porque": "Resto tem grau menor que o do divisor, que é 2.",
+     "conta": "x² − x → x(x − 1) | R(x) = ax + b",
+     "porque": "Na divisão, P(x) = D(x) × Q(x) + R(x), e o resto R tem grau menor que o do divisor (grau 2): no máximo 1, R(x) = ax + b. O divisor zera em x = 0 e em x = 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Use x = 0",
-     "conta": "P(0) = 0 − 0 + 1 = 1 → R(0) = b = 1",
-     "porque": "Em x = 0 o divisor zera, então P(0) = R(0).",
+     "conta": "P(0) = 0⁴ − 2 × 0² + 1 → 1 | R(0) = b = 1",
+     "porque": "Em x = 0 o divisor vale 0, então D(0) × Q(0) some e P(0) = R(0) = a × 0 + b = b.",
      "tipo": "calcular"
     },
     {
      "faz": "Use x = 1",
-     "conta": "P(1) = 1 − 2 + 1 = 0 → a + 1 = 0 → a = −1 → R(x) = −x + 1",
-     "porque": "Em x = 1 o divisor também zera; o 1 passa subtraindo.",
+     "conta": "P(1) = 1⁴ − 2 × 1² + 1 → 0 | R(1) = a + 1 = 0 → a = −1 | R(x) = −x + 1",
+     "porque": "Em x = 1 o divisor também zera: P(1) = R(1) = a × 1 + b, com b = 1. O 1 passa subtraindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o determinante da A",
-     "conta": "|x −1; 1 −1| = x·(−1) − (−1)·1 = −x + 1",
-     "porque": "Diagonal principal menos secundária; é o resto encontrado.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "R(x) = −x + 1 → alternativa A",
-     "porque": "Só a A dá exatamente −x + 1.",
+     "faz": "Calcule o determinante da alternativa A",
+     "conta": "|x −1; 1 −1| = x × (−1) − (−1) × 1 → −x + 1",
+     "porque": "Determinante 2 × 2: produto da diagonal principal (x e −1) menos o da secundária (−1 e 1). Dá −x + 1, o resto encontrado: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — o determinante |x −1; 1 −1|, que vale 1 − x",
    "checagem": "Faça a divisão longa: x⁴ − 2x² + 1 = (x² − x)(x² + x − 1) + (1 − x). Expanda: (x² − x)(x² + x − 1) = x⁴ − 2x² + x; somando 1 − x volta x⁴ − 2x² + 1.",
    "erradas": {
-    "B": "B não confere: |2 −3; −x 1| = 2·1 − (−3)(−x) = 2 − 3x, e R(1) daria −1, mas P(1) = 0.",
-    "C": "C não confere: |−2 3; −x −1| = (−2)(−1) − 3(−x) = 2 + 3x, e R(0) daria 2, mas P(0) = 1.",
-    "D": "D sai do resto com o sinal trocado: |x 1; 1 1| = x − 1, o oposto de 1 − x; em x = 0 daria −1, mas P(0) = 1.",
-    "E": "E não confere: |−x 1; 1 x| = −x² − 1 tem grau 2, e o resto da divisão por um polinômio de grau 2 tem grau no máximo 1."
+    "B": "2 − 3x não confere: |2 −3; −x 1| = 2 × 1 − (−3) × (−x) = 2 − 3x, e em x = 1 daria −1, mas P(1) = 0.",
+    "C": "2 + 3x não confere: |−2 3; −x −1| = (−2) × (−1) − 3 × (−x) = 2 + 3x, e em x = 0 daria 2, mas P(0) = 1.",
+    "D": "Fazer o determinante ao contrário, secundária menos principal, dá |x 1; 1 1| = 1 × 1 − x × 1 = 1 − x, igual ao resto. Na ordem certa, x × 1 − 1 × 1 = x − 1, o oposto do resto.",
+    "E": "|−x 1; 1 x| = −x² − 1 tem grau 2, e o resto da divisão por um polinômio de grau 2 tem grau no máximo 1."
    },
-   "armadilha": "Trocar a ordem da subtração no determinante (secundária menos principal) e chegar a x − 1 no lugar de 1 − x.",
+   "armadilha": "Fazer o determinante como secundária menos principal: |x 1; 1 1| vira 1 − x, igual ao resto, e leva à alternativa D. Na ordem certa (principal menos secundária), quem dá 1 − x é |x −1; 1 −1|.",
    "alerta": "",
    "essencial": {
     "pede": "O resto da divisão de x⁴ − 2x² + 1 por x² − x, escrito como determinante.",
@@ -770,24 +761,20 @@
   ],
   "quadro": [
    {
-    "linha": "R(x) = ax + b",
-    "nota": "resto de grau no máximo 1"
+    "linha": "x² − x → x(x − 1) | R(x) = ax + b",
+    "nota": "Escreva a forma do resto"
    },
    {
-    "linha": "P(0) = 1 → b = 1",
-    "nota": "x = 0 zera o divisor"
+    "linha": "P(0) = 0⁴ − 2 × 0² + 1 → 1 | R(0) = b = 1",
+    "nota": "Use x = 0"
    },
    {
-    "linha": "P(1) = 0 → a + 1 = 0 → a = −1",
-    "nota": "x = 1 zera o divisor"
+    "linha": "P(1) = 1⁴ − 2 × 1² + 1 → 0 | R(1) = a + 1 = 0 → a = −1 | R(x) = −x + 1",
+    "nota": "Use x = 1"
    },
    {
-    "linha": "R(x) = −x + 1",
-    "nota": "resto"
-   },
-   {
-    "linha": "|x −1; 1 −1| = −x + 1",
-    "nota": "determinante da alternativa A"
+    "linha": "|x −1; 1 −1| = x × (−1) − (−1) × 1 → −x + 1",
+    "nota": "Calcule o determinante da alternativa A"
    }
   ],
   "visual": null,
@@ -800,7 +787,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P04511c00": {
   "n": "29",

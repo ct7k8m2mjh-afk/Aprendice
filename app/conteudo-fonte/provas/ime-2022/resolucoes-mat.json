@@ -485,20 +485,20 @@
    "passos": [
     {
      "faz": "Aplique Girard",
-     "conta": "soma = −p1/1 | produto = −p3/1 → razão = p1/p3",
-     "porque": "Os sinais negativos se cancelam; p2 nem aparece na razão.",
+     "conta": "soma = −p1 | produto = −p3 | razão = (−p1)/(−p3) → razão = p1/p3",
+     "porque": "Relações de Girard em x³ + p1x² + p2x + p3 = 0 (coeficiente de x³ igual a 1): soma das raízes = −p1 e produto = −p3. Na razão os dois sinais de menos se cancelam, e p2 nem aparece.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escolha primos consecutivos",
-     "conta": "p1 < p2 < p3 consecutivos → p1/p3 maior",
-     "porque": "Entre p1 e p3 tem de caber um primo p2; o mais perto possível é um trio consecutivo.",
+     "faz": "Veja o que deixa p1/p3 grande",
+     "conta": "1 − p1/p3 = (p3 − p1)/p3",
+     "porque": "p1/p3 é maior quando (p3 − p1)/p3 é menor: p1 perto de p3, com p3 grande. Como p2 fica entre eles, o melhor é um trio de primos consecutivos (sem outro primo entre eles).",
      "tipo": "localizar"
     },
     {
      "faz": "Compare os melhores trios",
-     "conta": "67/73 ≈ 0,918 | 71/79 ≈ 0,899 | 79/89 ≈ 0,888 | 73/83 ≈ 0,880",
-     "porque": "O trio 67, 71, 73 tem p3 − p1 = 6 com primos grandes, o que dá a maior razão.",
+     "conta": "67/73 ≈ 0,918 | 71/79 ≈ 0,899 | 79/89 ≈ 0,888 | 73/83 ≈ 0,880 | 83/97 ≈ 0,856",
+     "porque": "Trios perto de 100: 67, 71, 73; 71, 73, 79; 79, 83, 89; 73, 79, 83; 83, 89, 97. Só trios de primos pequenos (2, 3, 5; 2, 3, 7; 2, 5, 7; 3, 5, 7) têm p3 − p1 menor que 6, e a razão deles não passa de 3/7. Com distância 6, 67, 71, 73 é o trio de maior p3.",
      "tipo": "comparar"
     },
     {
@@ -511,12 +511,12 @@
    "resposta": "Alternativa A — p2 + p3 = 144 (primos 67, 71 e 73).",
    "checagem": "Conferido por busca em todos os trios de primos menores que 100: o máximo de p1/p3 é 67/73 ≈ 0,918. Note que 1 − p1/p3 = (p3 − p1)/p3; entre os trios com p3 − p1 = 6 (a menor distância além de 3, 5, 7), 67, 71, 73 é o de maior p3 abaixo de 100.",
    "erradas": {
-    "B": "B sai do trio 71, 73, 79: 73 + 79 = 152, mas 71/79 ≈ 0,899 < 67/73 ≈ 0,918.",
-    "C": "C sai do trio 73, 79, 83: 79 + 83 = 162, mas 73/83 ≈ 0,880 < 0,918.",
-    "D": "D sai do trio 79, 83, 89: 83 + 89 = 172, mas 79/89 ≈ 0,888 < 0,918.",
-    "E": "E não confere: com p3 < 100, o maior p2 + p3 possível é 89 + 97 = 186, menor que 196."
+    "B": "152 sai de escolher primos consecutivos grandes, 71, 73 e 79: 73 + 79 = 152. Mas a razão desse trio é 71/79 ≈ 0,899, menor que 67/73 ≈ 0,918.",
+    "C": "162 sai do trio de primos grandes 73, 79, 83: 79 + 83 = 162. A razão é 73/83 ≈ 0,880, menor que 67/73 ≈ 0,918.",
+    "D": "172 sai do trio 79, 83, 89, perto do limite 100: 83 + 89 = 172. A razão é 79/89 ≈ 0,888, menor que 67/73 ≈ 0,918.",
+    "E": "Com primos menores que 100, a maior soma possível de p2 + p3 é 89 + 97 = 186, menor que 196."
    },
-   "armadilha": "Escolher os primos maiores não basta: o que importa é a distância entre p1 e p3 relativa a p3.",
+   "armadilha": "Escolher um trio de primos consecutivos grandes, como 79, 83, 89, e marcar 172, alternativa D: a razão 79/89 ≈ 0,888 perde para 67/73 ≈ 0,918, porque o que conta é a distância entre p1 e p3 relativa a p3.",
    "alerta": "",
    "essencial": {
     "pede": "p2 + p3 que torna máxima a razão soma/produto das raízes.",
@@ -532,20 +532,12 @@
   ],
   "quadro": [
    {
-    "linha": "soma = −p1 ; produto = −p3",
-    "nota": "Girard"
-   },
-   {
     "linha": "razão = p1/p3",
     "nota": "sinais se cancelam"
    },
    {
     "linha": "67/73 ≈ 0,918",
     "nota": "melhor trio: 67, 71, 73"
-   },
-   {
-    "linha": "71/79 ≈ 0,899 ; 79/89 ≈ 0,888",
-    "nota": "trios concorrentes"
    },
    {
     "linha": "71 + 73 = 144",
@@ -562,7 +554,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdeec308a": {
   "n": "3",
@@ -1453,38 +1448,37 @@
    "passos": [
     {
      "faz": "Descreva as linhas da matriz",
-     "conta": "L_1 = (1, 1, 1, …, 1) | L_i (i ≥ 2) = (1, …, 1, 0, 1, …, 1), com 0 na coluna i",
-     "porque": "Na linha 1 tudo vale 1 (inclusive a11). Nas outras, só o elemento da diagonal é 0.",
+     "conta": "L_1 = (1, 1, 1, …, 1) | L_i = (1, …, 1, 0, 1, …, 1)",
+     "porque": "Na linha 1 tudo vale 1 (inclusive a11). Nas outras linhas (i ≥ 2), só o elemento da diagonal, na coluna i, é 0.",
      "tipo": "localizar"
     },
     {
      "faz": "Subtraia a 1.ª linha de cada outra",
-     "conta": "L_i − L_1 = (0, …, 0, −1, 0, …, 0), com −1 na coluna i",
-     "porque": "Onde as duas linhas têm 1, a diferença é 0; na diagonal fica 0 − 1 = −1. Essa operação não muda o determinante.",
+     "conta": "L_i − L_1 = (0, …, 0, −1, 0, …, 0)",
+     "porque": "Onde as duas linhas têm 1, a diferença é 0; na diagonal (coluna i) fica 0 − 1 = −1. Trocar uma linha por ela menos outra linha não muda o determinante.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique a diagonal da matriz triangular",
-     "conta": "diagonal: 1, −1, −1, …, −1 (2020 vezes) → det A = 1 · (−1)^2020 → det A = 1",
-     "porque": "Abaixo da diagonal só há zeros. São 2020 linhas com −1 (da 2 à 2021), e expoente par dá +1.",
+     "conta": "det A = 1 × (−1)^2020 → det A = 1",
+     "porque": "Agora abaixo da diagonal só há zeros (matriz triangular), e o determinante de matriz triangular é o produto da diagonal: 1 e 2020 vezes −1 (linhas 2 a 2021). Expoente par dá +1.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "det A = 1 → alternativa D",
-     "porque": "É o determinante pedido.",
+     "porque": "O determinante pedido é 1, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 1",
    "checagem": "Teste ordens pequenas: n = 2 dá det [1  1 ; 1  0] = −1; n = 3 dá det [1  1  1 ; 1  0  1 ; 1  1  0] = 1. O sinal alterna como (−1)^(n − 1); para n = 2021, (−1)^2020 = 1.",
    "erradas": {
-    "A": "A não confere: depois das subtrações a diagonal só tem 1 e −1, e o determinante, produto deles, tem módulo 1.",
-    "B": "B não confere: pelo mesmo motivo, o determinante só pode ser 1 ou −1, nunca 2021.",
-    "C": "C não confere: a matriz triangular obtida tem diagonal sem zeros, então o determinante é diferente de zero.",
-    "E": "E sai de contar 2021 fatores −1, incluindo a 1.ª linha: (−1)^2021 = −1. Mas a11 = 1, e só 2020 fatores valem −1."
+    "A": "−2021 não sai: depois de subtrair a 1ª linha das outras, a diagonal só tem 1 e −1, e o determinante, produto deles, só pode ser 1 ou −1.",
+    "B": "2021 não sai: a diagonal da matriz triangular só tem 1 e −1, então o determinante só pode ser 1 ou −1.",
+    "C": "0 não sai: a matriz triangular obtida não tem zero na diagonal (1 e 2020 vezes −1), então o produto da diagonal não é zero.",
+    "E": "Vem de contar 2021 fatores −1, incluindo a 1ª linha: (−1)^2021 = −1. Mas a11 = 1, e só 2020 fatores valem −1."
    },
-   "armadilha": "Errar a contagem dos −1 na diagonal: a 1.ª entrada é 1, então são 2020 fatores −1, expoente par.",
+   "armadilha": "Contar 2021 fatores −1 na diagonal e marcar a alternativa E (−1): a 1ª entrada é 1, então são 2020 fatores −1, expoente par, e det A = 1.",
    "alerta": "",
    "essencial": {
     "pede": "O determinante da matriz 2021×2021 dada.",
@@ -1500,19 +1494,15 @@
   ],
   "quadro": [
    {
-    "linha": "L_1 = (1, 1, …, 1); L_i = (1, …, 0, …, 1)",
+    "linha": "L_1 = (1, 1, 1, …, 1) | L_i = (1, …, 1, 0, 1, …, 1)",
     "nota": "0 só na diagonal das linhas i ≥ 2"
    },
    {
-    "linha": "L_i − L_1 = (0, …, −1, …, 0)",
+    "linha": "L_i − L_1 = (0, …, 0, −1, 0, …, 0)",
     "nota": "subtrair linha não muda o det"
    },
    {
-    "linha": "diagonal: 1, −1, …, −1",
-    "nota": "matriz triangular"
-   },
-   {
-    "linha": "det A = 1 · (−1)^2020 = 1",
+    "linha": "det A = 1 × (−1)^2020 → det A = 1",
     "nota": "2020 fatores −1, expoente par"
    }
   ],
@@ -1526,7 +1516,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0625b7a8": {
   "n": "5",

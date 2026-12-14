@@ -986,32 +986,31 @@
    "passos": [
     {
      "faz": "Monte Q7",
-     "conta": "2n² = 2·49 = 98 | −n = −7 | n + 1 = 8 | 1",
-     "porque": "Cada elemento é uma fórmula em n; com n = 7 a matriz vira [98 −7; 8 1].",
+     "conta": "a11 = 2 × 7² = 2 × 49 = 98 | a12 = −7 | a21 = 7 + 1 = 8 | a22 = 1",
+     "porque": "Qn tem 1ª linha (2n², −n) e 2ª linha (n + 1, 1); aij é o elemento da linha i, coluna j. Com n = 7, Q7 tem linhas (98, −7) e (8, 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a regra do 2 × 2",
-     "conta": "det = 98·1 − (−7)·8 = 98 + 56 = 154",
-     "porque": "O produto da secundária é negativo, e menos um número negativo vira soma.",
+     "conta": "det Q7 = 98 × 1 − (−7) × 8 = 98 + 56 = 154",
+     "porque": "Determinante 2 × 2: produto da diagonal principal menos o da secundária. O produto da secundária é negativo, e menos um número negativo vira soma.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "det Q7 = 154 → alternativa A",
-     "porque": "O valor bate com a primeira alternativa.",
+     "porque": "det Q7 = 154: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 154",
    "checagem": "Pela fórmula geral: det Qn = 2n²·1 − (−n)(n + 1) = 3n² + n; com n = 7, 3·49 + 7 = 147 + 7 = 154.",
    "erradas": {
-    "B": "172 não confere: o determinante é 3n² + n, e 3n² + n = 172 não tem solução inteira (n = 7 dá 154 e n = 8 dá 200).",
-    "C": "178 não confere: 3n² + n vale 154 em n = 7 e 200 em n = 8; 178 fica entre os dois e não é valor de n inteiro.",
-    "D": "160 não confere: com n = 7 os produtos são 98 e −56; 98 + 56 = 154, não 160.",
-    "E": "166 não confere: 3n² + n = 166 não tem n inteiro; para n = 7 o valor é 154."
+    "B": "172 não confere: det Q7 = 98 × 1 − (−7) × 8 = 98 + 56 = 154.",
+    "C": "178 não confere: det Q7 = 98 × 1 − (−7) × 8 = 98 + 56 = 154.",
+    "D": "160 não confere: det Q7 = 98 × 1 − (−7) × 8 = 98 + 56 = 154.",
+    "E": "166 não confere: det Q7 = 98 × 1 − (−7) × 8 = 98 + 56 = 154."
    },
-   "armadilha": "Errar o sinal da secundária: (−7)·8 = −56, e subtrair −56 é somar 56; quem subtrai acha 42, que não está nas alternativas.",
+   "armadilha": "Errar o sinal da secundária: (−7) × 8 = −56, e subtrair −56 é somar 56. Quem subtrai 56 chega a 42, que não está nas alternativas; o certo é 98 + 56 = 154.",
    "alerta": "",
    "essencial": {
     "pede": "O determinante de Q7.",
@@ -1027,20 +1026,12 @@
   ],
   "quadro": [
    {
-    "linha": "Q7 = [2·7² −7; 7 + 1 1]",
+    "linha": "a11 = 2 × 7² = 2 × 49 = 98",
     "nota": "n = 7"
    },
    {
-    "linha": "Q7 = [98 −7; 8 1]",
-    "nota": "calcular os elementos"
-   },
-   {
-    "linha": "det = 98·1 − (−7)·8",
+    "linha": "det Q7 = 98 × 1 − (−7) × 8 = 98 + 56 = 154",
     "nota": "principal menos secundária"
-   },
-   {
-    "linha": "det = 98 + 56 = 154",
-    "nota": "sinal"
    }
   ],
   "visual": null,
@@ -1053,6 +1044,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

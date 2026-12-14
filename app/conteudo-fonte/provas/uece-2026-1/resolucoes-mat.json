@@ -714,32 +714,38 @@
    "pista": "Escreva as três equações do sistema.",
    "passos": [
     {
-     "faz": "2.ª − 1.ª",
-     "conta": "(2x + 2y + z) − (x + y + z) = 7 − 6 → x + y = 1 → z = 6 − 1 = 5",
-     "porque": "Some e subtraia.",
+     "faz": "Escreva o sistema",
+     "conta": "x + y + z = 6 | 2x + 2y + z = 7 | x + 2y + z = 8",
+     "porque": "Na multiplicação de matrizes, cada linha da 1.ª matriz vezes a coluna (x, y, z), número a número e somando, dá o número da mesma linha do resultado: 1 × x + 1 × y + 1 × z = 6, e assim por diante.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Subtraia a 1.ª equação da 2.ª",
+     "conta": "(2x + 2y + z) − (x + y + z) = 7 − 6 → x + y = 1 | z = 6 − (x + y) = 6 − 1 = 5",
+     "porque": "As duas têm um z só; subtraindo, o z some e sobra x + y = 1. Levando x + y = 1 para a 1.ª equação, sai z.",
      "tipo": "calcular"
     },
     {
-     "faz": "3.ª − 1.ª",
-     "conta": "(x + 2y + z) − (x + y + z) = 8 − 6 → y = 2 → x = 1 − 2 = −1",
-     "porque": "Elimine x e z.",
+     "faz": "Subtraia a 1.ª equação da 3.ª",
+     "conta": "(x + 2y + z) − (x + y + z) = 8 − 6 → y = 2 | x = 1 − y = 1 − 2 = −1",
+     "porque": "Agora x e z somem juntos e sobra só y. Com y = 2 em x + y = 1, sai x.",
      "tipo": "calcular"
     },
     {
-     "faz": "Produto",
-     "conta": "(−1) × 2 × 5 = −10 → alternativa C",
-     "porque": "xyz.",
+     "faz": "Multiplique os três valores",
+     "conta": "x × y × z = (−1) × 2 × 5 = −10",
+     "porque": "A questão pede o produto x.y.z: −10, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — – 10.",
    "checagem": "Teste na 2.ª equação: 2(−1) + 2(2) + 5 = −2 + 4 + 5 = 7. Confere.",
    "erradas": {
-    "A": "−4 não confere: x = −1, y = 2, z = 5 dão −10.",
-    "B": "−8 não confere: x = −1, y = 2, z = 5 dão −10.",
-    "D": "−6 não confere: x = −1, y = 2, z = 5 dão −10."
+    "A": "Com x = −1, y = 2 e z = 5 as três equações fecham (6, 7 e 8), e o produto é (−1) × 2 × 5 = −10, não −4.",
+    "B": "Ao achar z pela 1.ª equação, esquecer o x: z = 6 − y = 6 − 2 = 4, e o produto fica (−1) × 2 × 4 = −8. Na 1.ª equação entram as três incógnitas: z = 6 − (−1) − 2 = 5.",
+    "D": "Errar o sinal do x ao achar z: z = 6 − 1 − 2 = 3 em vez de 6 − (−1) − 2 = 5. O produto fica (−1) × 2 × 3 = −6; o certo é (−1) × 2 × 5 = −10."
    },
-   "armadilha": "Errar a ordem linha × coluna e montar as equações pelas colunas da matriz.",
+   "armadilha": "Errar o sinal do x ao achar z pela 1.ª equação: z = 6 − 1 − 2 = 3 dá o produto (−1) × 2 × 3 = −6, alternativa D. Como x = −1, tirar x é somar 1: z = 6 − (−1) − 2 = 5.",
    "alerta": "",
    "essencial": {
     "pede": "O produto xyz.",
@@ -755,16 +761,20 @@
   ],
   "quadro": [
    {
-    "linha": "(2x + 2y + z) − (x + y + z) = 7 − 6 → x + y = 1 → z = 6 − 1 = 5",
-    "nota": "2.ª − 1.ª"
+    "linha": "x + y + z = 6 | 2x + 2y + z = 7 | x + 2y + z = 8",
+    "nota": "linha × coluna"
    },
    {
-    "linha": "(x + 2y + z) − (x + y + z) = 8 − 6 → y = 2 → x = 1 − 2 = −1",
-    "nota": "3.ª − 1.ª"
+    "linha": "(2x + 2y + z) − (x + y + z) = 7 − 6 → x + y = 1 | z = 6 − (x + y) = 6 − 1 = 5",
+    "nota": "z some"
    },
    {
-    "linha": "(−1) × 2 × 5 = −10",
-    "nota": "Produto"
+    "linha": "(x + 2y + z) − (x + y + z) = 8 − 6 → y = 2 | x = 1 − y = 1 − 2 = −1",
+    "nota": "x e z somem"
+   },
+   {
+    "linha": "x × y × z = (−1) × 2 × 5 = −10",
+    "nota": "produto"
    }
   ],
   "visual": null,
@@ -777,7 +787,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P880735a8": {
   "n": "16",
@@ -799,21 +812,27 @@
    "pista": "Quanto vale ab + ac + bc? E abc?",
    "passos": [
     {
-     "faz": "Girard",
-     "conta": "ab + ac + bc = 4 | abc = 2",
-     "porque": "Coeficientes 1, −3, 4, −2.",
+     "faz": "Junte as três frações num denominador só",
+     "conta": "2/a + 2/b + 2/c = (2bc + 2ac + 2ab)/(abc) → 2(ab + ac + bc)/(abc)",
+     "porque": "O denominador comum é abc: cada fração é multiplicada em cima e embaixo pelas outras duas raízes. Assim aparecem ab + ac + bc e abc, que as relações de Girard dão sem achar as raízes.",
      "tipo": "calcular"
     },
     {
-     "faz": "Soma",
-     "conta": "2(4)/2 = 4",
-     "porque": "Mesmo denominador.",
+     "faz": "Leia ab + ac + bc e abc nos coeficientes",
+     "conta": "ab + ac + bc = 4/1 → 4 | abc = −(−2)/1 → 2",
+     "porque": "Relações de Girard em x³ − 3x² + 4x − 2 = 0 (coeficientes 1, −3, 4, −2): a soma dos produtos dois a dois é o coeficiente de x dividido pelo de x³; o produto das raízes é o termo sem x com o sinal trocado, dividido pelo de x³.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule a soma das frações",
+     "conta": "2 × 4/2 → 4",
+     "porque": "Troque ab + ac + bc por 4 e abc por 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Logaritmo",
-     "conta": "log na base 1/2 de 4 = −2 → alternativa A",
-     "porque": "(1/2)⁻² = 4.",
+     "faz": "Calcule o logaritmo na base 1/2",
+     "conta": "(1/2)ʸ = 4 → 2⁻ʸ = 2² → −y = 2 → y = −2",
+     "porque": "O logaritmo de 4 na base 1/2 é o expoente y que leva 1/2 a 4. Como 1/2 = 2⁻¹ e 4 = 2², os expoentes de 2 têm de ser iguais.",
      "tipo": "concluir"
     }
    ],
@@ -821,14 +840,14 @@
    "checagem": "Pelas raízes: x³ − 3x² + 4x − 2 = (x − 1)(x² − 2x + 2), raízes 1 e 1 ± i; 2/1 + 2/(1 + i) + 2/(1 − i) = 2 + (1 − i) + (1 + i) = 4.",
    "erradas": {
     "B": "−1 sai de esquecer o fator 2: 1/a + 1/b + 1/c = 4/2 = 2 e log na base 1/2 de 2 = −1.",
-    "C": "0 = log de 1: não confere, a soma é 4.",
-    "D": "1 = log na base 1/2 de 1/2: não confere."
+    "C": "0 seria o logaritmo de 1, pois (1/2)⁰ = 1: a soma 2/a + 2/b + 2/c teria de valer 1. Ela vale 2 × 4/2 = 4, e (1/2)⁻² = 4.",
+    "D": "1 seria o logaritmo de 1/2, pois (1/2)¹ = 1/2: a soma 2/a + 2/b + 2/c teria de valer 1/2. Ela vale 2 × 4/2 = 4, e (1/2)⁻² = 4."
    },
-   "armadilha": "Somar as raízes (3) em vez de usar (ab + ac + bc)/abc.",
+   "armadilha": "Esquecer o fator 2 do numerador: 1/a + 1/b + 1/c = 4/2 = 2, e o logaritmo de 2 na base 1/2 dá −1, alternativa B. A soma pedida é 2 × 4/2 = 4, e o logaritmo é −2.",
    "alerta": "",
    "essencial": {
     "pede": "log₁/₂ (2/a + 2/b + 2/c).",
-    "chave": "2 × 4/2 = 4; log₁/₂ 4 = −2.",
+    "chave": "2 × 4/2 = 4, e o logaritmo de 4 na base 1/2 é −2.",
     "cuidado": "Some frações com Girard."
    }
   },
@@ -840,16 +859,12 @@
   ],
   "quadro": [
    {
-    "linha": "ab + ac + bc = 4 | abc = 2",
-    "nota": "Girard"
+    "linha": "2 × 4/2 → 4",
+    "nota": "soma das frações"
    },
    {
-    "linha": "2 × 4/2 = 4",
-    "nota": "soma"
-   },
-   {
-    "linha": "−2",
-    "nota": "log"
+    "linha": "y = −2",
+    "nota": "logaritmo"
    }
   ],
   "visual": null,
@@ -862,7 +877,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbf9ff35c": {
   "n": "13",

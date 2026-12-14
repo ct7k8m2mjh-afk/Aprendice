@@ -1284,9 +1284,9 @@
    "antes": {
     "texto": "A codificação é N = C · M, com a chave C à esquerda. Para voltar à senha, você precisa desfazer a multiplicação por C, e isso se faz multiplicando pela inversa de C, também à esquerda: M = C⁻¹ · N. A lista 80, 33, 44, 31 entra na matriz linha por linha, como no exemplo 9, 14, 7, 10.",
     "formulas": [
-     "N = C · M, logo M = C⁻¹ · N",
-     "inversa de [[a, b], [c, d]] = (1/det) · [[d, −b], [−c, a]]",
-     "det [[a, b], [c, d]] = a·d − b·c"
+     "N = C × M, logo M = C⁻¹ × N",
+     "inversa de [[a, b], [c, d]] = 1/det × [[d, −b], [−c, a]]",
+     "det [[a, b], [c, d]] = a × d − b × c"
     ],
     "simbolos": [
      [
@@ -1321,32 +1321,32 @@
     },
     {
      "faz": "Calcule a inversa da chave",
-     "conta": "det C = 3·2 − 2·1 = 4 → C⁻¹ = (1/4) · [[2, −2], [−1, 3]]",
-     "porque": "Na matriz 2 × 2, troque de lugar os elementos da diagonal principal, troque o sinal dos da secundária e divida tudo pelo determinante.",
+     "conta": "det C = 3 × 2 − 2 × 1 → det C = 4 | C⁻¹ = 1/4 × [[2, −2], [−1, 3]]",
+     "porque": "A chave é C = [[3, 2], [1, 2]]. Na matriz 2 × 2, troque de lugar os elementos da diagonal principal, troque o sinal dos da secundária e divida tudo pelo determinante.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique C⁻¹ por N",
-     "conta": "(2·80 − 2·44)/4 = 72/4 = 18 | (2·33 − 2·31)/4 = 4/4 = 1 | (−80 + 3·44)/4 = 52/4 = 13 | (−33 + 3·31)/4 = 60/4 = 15",
-     "porque": "Como N = C · M, multiplicar os dois lados por C⁻¹ pela esquerda isola M. Cada elemento é linha de C⁻¹ vezes coluna de N.",
+     "conta": "(2 × 80 − 2 × 44)/4 = 72/4 = 18 | (2 × 33 − 2 × 31)/4 = 4/4 = 1 | (−80 + 3 × 44)/4 = 52/4 = 13 | (−33 + 3 × 31)/4 = 60/4 = 15",
+     "porque": "Como N = C × M, multiplicar os dois lados por C⁻¹ pela esquerda isola M. Cada elemento é linha de C⁻¹ vezes coluna de N.",
      "tipo": "calcular"
     },
     {
      "faz": "Troque números por letras",
-     "conta": "M = [[18, 1], [13, 15]] → r, a, m, o → ramo",
-     "porque": "A 18ª letra é r, a 1ª é a, a 13ª é m e a 15ª é o, lidas na ordem das posições a, b, c, d.",
+     "conta": "M = [[18, 1], [13, 15]]",
+     "porque": "A 18ª letra é r, a 1ª é a, a 13ª é m e a 15ª é o, lidas na ordem das posições a, b, c, d: ramo, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a senha era ramo",
    "checagem": "Resolva só pelas colunas, sem inversa: na 1ª coluna, 3r + 2m = 80 e r + 2m = 44; subtraindo, 2r = 36, r = 18 e m = 13. Na 2ª, 3a + 2o = 33 e a + 2o = 31 dão 2a = 2, a = 1 e o = 15. Mesmas letras.",
    "erradas": {
-    "A": "Quem marca A acha a matriz certa (1ª linha: 18 e 1; 2ª linha: 13 e 15), mas lê a 2ª linha primeiro: 13, 15, 18, 1 vira mora. No exemplo, a senha começa pela 1ª linha.",
-    "B": "amor não confere: [[1, 13], [15, 18]] dá 3·1 + 2·15 = 33 na primeira posição; o 33 da mensagem está na segunda, então a ordem não bate.",
-    "C": "roma não confere: [[18, 15], [13, 1]] dá 80 e 44 na primeira coluna, mas a segunda vira 3·15 + 2·1 = 47 e 15 + 2 = 17, não 33 e 31.",
-    "E": "omar não confere: [[15, 13], [1, 18]] dá 3·15 + 2·1 = 47 na primeira posição, e a mensagem começa por 80."
+    "A": "Achar a matriz certa (1ª linha: 18 e 1; 2ª linha: 13 e 15) e ler a 2ª linha primeiro dá 13, 15, 18, 1, que vira mora. No exemplo, a senha começa pela 1ª linha.",
+    "B": "amor = [[1, 13], [15, 18]] codifica em 3 × 1 + 2 × 15 = 33, 3 × 13 + 2 × 18 = 75, 1 + 2 × 15 = 31 e 13 + 2 × 18 = 49: 33, 75, 31, 49, e não 80, 33, 44, 31.",
+    "C": "roma = [[18, 15], [13, 1]] dá 80 e 44 na primeira coluna, mas a segunda vira 3 × 15 + 2 × 1 = 47 e 15 + 2 × 1 = 17, e não 33 e 31.",
+    "E": "omar = [[15, 13], [1, 18]] dá 3 × 15 + 2 × 1 = 47 na primeira posição, e a mensagem começa por 80."
    },
-   "armadilha": "Para decodificar é preciso a inversa de C multiplicando pela esquerda; montar a lista na ordem errada ou multiplicar do lado errado troca as letras de lugar.",
+   "armadilha": "Achar M = [[18, 1], [13, 15]] e ler a 2.ª linha primeiro: 13, 15, 18, 1 vira mora, a alternativa A. No exemplo, a senha começa pela 1.ª linha.",
    "alerta": "",
    "essencial": {
     "pede": "A senha cuja codificação por C dá 80, 33, 44, 31.",
@@ -1366,20 +1366,16 @@
     "nota": "lista em linhas, como no exemplo"
    },
    {
-    "linha": "det C = 6 − 2 = 4",
+    "linha": "det C = 3 × 2 − 2 × 1 → det C = 4",
     "nota": "determinante da chave"
    },
    {
-    "linha": "C⁻¹ = (1/4)·[[2, −2], [−1, 3]]",
+    "linha": "C⁻¹ = 1/4 × [[2, −2], [−1, 3]]",
     "nota": "troca a diagonal, inverte sinais, divide por 4"
    },
    {
-    "linha": "M = C⁻¹ · N = [[72/4, 4/4], [52/4, 60/4]]",
-    "nota": "linha de C⁻¹ vezes coluna de N"
-   },
-   {
-    "linha": "M = [[18, 1], [13, 15]] → ramo",
-    "nota": "posição no alfabeto vira letra"
+    "linha": "M = [[18, 1], [13, 15]]",
+    "nota": "posição no alfabeto: r, a, m, o"
    }
   ],
   "visual": null,
@@ -1392,7 +1388,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4b521380": {
   "n": "2",
@@ -1430,38 +1429,32 @@
    "passos": [
     {
      "faz": "Tire o resto de A",
-     "conta": "A(x) − 3 = x⁴⁹ + x²⁴ + 1 − 3 → x⁴⁹ + x²⁴ − 2 = (x⁴⁹ − 1) + (x²⁴ − 1)",
-     "porque": "A(x) − R(x) é exatamente (x − 1)·Q(x). Escrever −2 como −1 − 1 separa dois blocos que se anulam em x = 1.",
+     "conta": "A(x) − 3 = x⁴⁹ + x²⁴ + 1 − 3 → x⁴⁹ + x²⁴ − 2 → (x⁴⁹ − 1) + (x²⁴ − 1)",
+     "porque": "O enunciado dá A(x) = x⁴⁹ + x²⁴ + 1, divisor x − 1 e resto 3: A(x) = (x − 1) × Q(x) + 3, então A(x) − 3 = (x − 1) × Q(x). Escrever −2 como −1 − 1 separa dois blocos que se anulam em x = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida cada bloco por x − 1",
      "conta": "Q(x) = (x⁴⁹ − 1)/(x − 1) + (x²⁴ − 1)/(x − 1) → Q(x) = (1 + x + … + x⁴⁸) + (1 + x + … + x²³)",
-     "porque": "(xⁿ − 1)/(x − 1) é a soma das potências de x de 0 até n − 1, sem resto.",
+     "porque": "(xⁿ − 1)/(x − 1) é a soma das potências de x de 0 até n − 1, sem resto, porque (x − 1) × (1 + x + … + xⁿ⁻¹) = xⁿ − 1: os termos do meio se cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule Q(1)",
-     "conta": "Q(1) = (1 + 1 + … + 1, 49 vezes) + (1 + 1 + … + 1, 24 vezes) → 49 + 24 = 73",
-     "porque": "Em x = 1 cada potência vale 1. De x⁰ a x⁴⁸ são 49 parcelas; de x⁰ a x²³ são 24.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "soma dos coeficientes de Q = Q(1) = 73 → alternativa C",
-     "porque": "A soma dos coeficientes de um polinômio é o seu valor em x = 1.",
+     "conta": "Q(1) = (1 + 1 + … + 1) + (1 + 1 + … + 1) → 49 + 24 → 73",
+     "porque": "A soma dos coeficientes de um polinômio é o seu valor em x = 1, porque cada potência de x vira 1. De x⁰ a x⁴⁸ são 49 parcelas; de x⁰ a x²³ são 24: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a soma dos coeficientes de Q(x) é 73",
    "checagem": "Teste o padrão num caso pequeno: x³ + x² + 1 dividido por x − 1 dá quociente x² + 2x + 2 e resto 3, pois (x − 1)(x² + 2x + 2) + 3 = x³ + x² + 1. A soma 1 + 2 + 2 = 5 é 3 + 2, os dois expoentes somados, como 49 + 24.",
    "erradas": {
-    "A": "51 não confere: os 24 coeficientes de grau 0 a 23 valem 2 cada (aparecem nos dois blocos) e já somam 48; os 25 de grau 24 a 48 valem 1 e somam mais 25.",
-    "B": "50 não confere: só o bloco (x⁴⁹ − 1)/(x − 1) já vale 49 em x = 1; o bloco de x²⁴ acrescenta 24, e não 1.",
+    "A": "Q(1) = 49 + 24 = 73, e não 51: o bloco de x⁴⁹ dá 49 parcelas iguais a 1 e o de x²⁴ dá 24.",
+    "B": "Q(1) = 49 + 24 = 73, e não 50: além das 49 parcelas do bloco de x⁴⁹, o bloco de x²⁴ soma mais 24.",
     "D": "75 sai de contar uma parcela a mais em cada bloco: 50 + 25 = 75. De x⁰ a x⁴⁸ são 49 parcelas, não 50; de x⁰ a x²³, 24.",
-    "E": "4 não confere: Q tem 49 coeficientes inteiros positivos (graus 0 a 48), então a soma deles é pelo menos 49."
+    "E": "Q tem 49 coeficientes inteiros positivos (graus 0 a 48), então a soma deles é pelo menos 49, e não 4."
    },
-   "armadilha": "Substituir x = 1 direto na divisão: o divisor zera e a conta não informa Q(1); é preciso montar Q antes.",
+   "armadilha": "Contar uma parcela a mais em cada bloco: de x⁰ a x⁴⁸ são 49 parcelas, e não 50; de x⁰ a x²³, 24, e não 25. Com 50 + 25 sai 75, a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos coeficientes do quociente Q(x).",
@@ -1477,23 +1470,19 @@
   ],
   "quadro": [
    {
-    "linha": "A(x) − 3 = x⁴⁹ + x²⁴ − 2",
+    "linha": "x⁴⁹ + x²⁴ − 2",
     "nota": "tira o resto"
    },
    {
-    "linha": "= (x⁴⁹ − 1) + (x²⁴ − 1)",
+    "linha": "(x⁴⁹ − 1) + (x²⁴ − 1)",
     "nota": "−2 vira −1 − 1"
-   },
-   {
-    "linha": "Q(x) = (x⁴⁹ − 1)/(x − 1) + (x²⁴ − 1)/(x − 1)",
-    "nota": "divide cada bloco"
    },
    {
     "linha": "Q(x) = (1 + x + … + x⁴⁸) + (1 + x + … + x²³)",
     "nota": "soma de potências"
    },
    {
-    "linha": "Q(1) = 49 + 24 = 73",
+    "linha": "73",
     "nota": "cada potência vale 1"
    }
   ],
@@ -1507,6 +1496,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -1062,42 +1062,48 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Faça A · B (2 × 2 vezes 2 × 1) e iguale a C elemento a elemento. Isso dá um sistema em x e y.",
+    "texto": "Faça A × B (2 × 2 vezes 2 × 1) e iguale a C elemento a elemento. Isso dá um sistema em x e y.",
     "formulas": [
-     "(A · B)ᵢ = linha i de A × coluna B"
+     "(A × B)ᵢ = linha i de A × coluna B"
     ],
     "simbolos": []
    },
-   "pista": "Calcule a primeira linha de A · B.",
+   "pista": "Calcule a primeira linha de A × B.",
    "passos": [
     {
-     "faz": "Produto",
-     "conta": "1.ª: 4(2x − 1) − 2(5y + 2) = 8x − 10y − 8 | 2.ª: 4(3x − 2) − 2(4y + 3) = 12x − 8y − 14",
-     "porque": "Linhas × coluna.",
+     "faz": "Multiplique A pela coluna B",
+     "conta": "4 × (2x − 1) + (−2) × (5y + 2) → 8x − 4 − 10y − 4 → 8x − 10y − 8 | 4 × (3x − 2) + (−2) × (4y + 3) → 12x − 8 − 8y − 6 → 12x − 8y − 14",
+     "porque": "Do enunciado: A = [[2x − 1, 5y + 2], [3x − 2, 4y + 3]], B = [[4], [−2]] e C = [[2y − 12], [6x + 2]]. Em A × B, cada linha de A multiplica a coluna (4, −2) termo a termo e os produtos se somam; a distributiva abre os parênteses.",
      "tipo": "calcular"
     },
     {
-     "faz": "Sistema",
-     "conta": "8x − 10y − 8 = 2y − 12 → 2x − 3y = −1 | 12x − 8y − 14 = 6x + 2 → 3x − 4y = 8",
-     "porque": "Iguale a C.",
+     "faz": "Iguale a C e simplifique",
+     "conta": "8x − 10y − 8 = 2y − 12 → 8x − 12y = −12 + 8 → 8x − 12y = −4 → 2x − 3y = −1 | 12x − 8y − 14 = 6x + 2 → 6x − 8y = 2 + 14 → 6x − 8y = 16 → 3x − 4y = 8",
+     "porque": "Duas matrizes são iguais quando cada elemento é igual ao da mesma posição: a 1ª linha de A × B é igual a 2y − 12 e a 2ª, a 6x + 2. O 2y e o 6x passam subtraindo, o −8 e o −14 passam somando; no fim, divide-se a 1ª equação por 4 e a 2ª por 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva",
-     "conta": "x = (3y − 1)/2 → 3(3y − 1)/2 − 4y = 8 → y − 3 = 16 → y = 19, x = 28 → x + y = 47 → alternativa C",
-     "porque": "Substituição.",
+     "faz": "Isole x e ache y",
+     "conta": "2x = 3y − 1 → x = (3y − 1)/2 | 3 × (3y − 1)/2 − 4y = 8 → 9y − 3 − 8y = 16 → y − 3 = 16 → y = 19",
+     "porque": "Isola-se x na 1ª equação e troca-se na 2ª. Multiplicando tudo por 2, o denominador some; depois o −3 passa somando.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache x e some",
+     "conta": "x = (3 × 19 − 1)/2 = 56/2 = 28 | x + y = 28 + 19 = 47",
+     "porque": "Volte com y = 19 na expressão de x e some os dois: 47, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 47",
-   "checagem": "Confira: A · B com x = 28, y = 19: 4 × 55 − 2 × 97 = 220 − 194 = 26 = 2 × 19 − 12; 4 × 82 − 2 × 79 = 328 − 158 = 170 = 6 × 28 + 2.",
+   "checagem": "Confira: A × B com x = 28 e y = 19: 4 × 55 − 2 × 97 = 220 − 194 = 26 = 2 × 19 − 12, e 4 × 82 − 2 × 79 = 328 − 158 = 170 = 6 × 28 + 2.",
    "erradas": {
     "A": "1/10 não confere: o sistema dá x = 28 e y = 19, inteiros.",
     "B": "Quem marca 33 erra o sinal na primeira equação: põe 8x − 12y = 4, mas −12 + 8 = −4. Com 2x − 3y = 1 e 3x − 4y = 8, acha x = 20, y = 13.",
     "D": "1/20 não confere: o sistema dá x = 28 e y = 19.",
-    "E": "11 não confere: x + y = 47."
+    "E": "11 não confere: o sistema dá x = 28 e y = 19, e 28 + 19 = 47."
    },
-   "armadilha": "Multiplicar B · A em vez de A · B, ou errar o sinal do −2 da segunda entrada de B.",
+   "armadilha": "Ao passar o −8 para o outro lado, errar o sinal e escrever 8x − 12y = 4 em vez de −4: o sistema vira 2x − 3y = 1 e 3x − 4y = 8, dá x = 20 e y = 13, soma 33, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x + y.",
@@ -1108,21 +1114,25 @@
   "caminhos": [
    {
     "nome": "eliminação",
-    "ideia": "Multiplique 2x − 3y = −1 por 3 e 3x − 4y = 8 por 2: 6x − 9y = −3 e 6x − 8y = 16; subtraindo, y = 19."
+    "ideia": "Multiplique 2x − 3y = −1 por 3 e 3x − 4y = 8 por 2: 6x − 9y = −3 e 6x − 8y = 16. Subtraindo, y = 19."
    }
   ],
   "quadro": [
    {
-    "linha": "1.ª: 4(2x − 1) − 2(5y + 2) = 8x − 10y − 8 | 2.ª: 4(3x − 2) − 2(4y + 3) = 12x − 8y − 14",
-    "nota": "Produto"
+    "linha": "4 × (2x − 1) + (−2) × (5y + 2) → 8x − 4 − 10y − 4 → 8x − 10y − 8 | 4 × (3x − 2) + (−2) × (4y + 3) → 12x − 8 − 8y − 6 → 12x − 8y − 14",
+    "nota": "linhas de A × coluna B"
    },
    {
-    "linha": "8x − 10y − 8 = 2y − 12 → 2x − 3y = −1 | 12x − 8y − 14 = 6x + 2 → 3x − 4y = 8",
-    "nota": "Sistema"
+    "linha": "8x − 10y − 8 = 2y − 12 → 8x − 12y = −12 + 8 → 8x − 12y = −4 → 2x − 3y = −1 | 12x − 8y − 14 = 6x + 2 → 6x − 8y = 2 + 14 → 6x − 8y = 16 → 3x − 4y = 8",
+    "nota": "iguala a C"
    },
    {
-    "linha": "x = (3y − 1)/2 → 3(3y − 1)/2 − 4y = 8 → y − 3 = 16 → y = 19, x = 28 → x + y = 47",
-    "nota": "Resolva"
+    "linha": "2x = 3y − 1 → x = (3y − 1)/2 | 3 × (3y − 1)/2 − 4y = 8 → 9y − 3 − 8y = 16 → y − 3 = 16 → y = 19",
+    "nota": "substituição"
+   },
+   {
+    "linha": "x = (3 × 19 − 1)/2 = 56/2 = 28 | x + y = 28 + 19 = 47",
+    "nota": "x + y"
    }
   ],
   "visual": null,
@@ -1135,7 +1145,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P91b0c5c5": {
   "n": "8",

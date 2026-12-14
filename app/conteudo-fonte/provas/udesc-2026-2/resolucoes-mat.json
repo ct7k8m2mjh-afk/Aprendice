@@ -796,30 +796,24 @@
    "pista": "Quais são os elementos da diagonal de M?",
    "passos": [
     {
-     "faz": "det M",
-     "conta": "x × 1 × (−y) × 1 = −xy",
-     "porque": "Diagonal x, 1, −y, 1.",
+     "faz": "Calcule det M pela diagonal",
+     "conta": "det M = x × 1 × (−y) × 1 → det M = −xy",
+     "porque": "As linhas de M são (x, 0, y, 1), (0, 1, 0, y), (0, 0, −y, x) e (0, 0, 0, 1). Tudo abaixo da diagonal principal é zero (matriz triangular), e o determinante de uma matriz triangular é o produto dos elementos da diagonal: x, 1, −y e 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "det M²",
-     "conta": "(−xy)² = x²y²",
-     "porque": "Quadrado.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao gabarito",
-     "conta": "x²y² → alternativa A",
-     "porque": "Resultado.",
+     "faz": "Eleve ao quadrado",
+     "conta": "det M² = (det M)² → det M² = (−xy)² → det M² = x²y²",
+     "porque": "O determinante de um produto de matrizes é o produto dos determinantes: M² = M × M, então det M² = det M × det M. Menos vezes menos dá mais. x²y² é a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — x²y²",
    "checagem": "M² também é triangular, com diagonal x², 1, y², 1; o produto é x²y².",
    "erradas": {
-    "B": "Quem marca B acha que os zeros da última linha zeram o determinante. Zeros só fazem isso ocupando a linha inteira, e ali há o 1. M é triangular: det M = −xy e det M² = x²y².",
+    "B": "M é triangular (tudo abaixo da diagonal é zero), então det M = x × 1 × (−y) × 1 = −xy e det M² = (−xy)² = x²y², que só vale 0 quando x ou y é 0.",
     "C": "−x²y² esquece que o quadrado de −xy é positivo.",
-    "D": "−1 não confere: det M² = x²y².",
+    "D": "det M² = (det M)² é um quadrado: nunca dá número negativo como −1.",
     "E": "−x²y eleva só o x ao quadrado."
    },
    "armadilha": "Calcular det M² como −(det M)² (esquecendo que o quadrado tira o sinal).",
@@ -838,12 +832,12 @@
   ],
   "quadro": [
    {
-    "linha": "x · 1 · (−y) · 1 = −xy",
-    "nota": "det M"
+    "linha": "det M = x × 1 × (−y) × 1 → det M = −xy",
+    "nota": "produto da diagonal"
    },
    {
-    "linha": "x²y²",
-    "nota": "det M²"
+    "linha": "det M² = (det M)² → det M² = (−xy)² → det M² = x²y²",
+    "nota": "det do produto"
    }
   ],
   "visual": null,
@@ -856,7 +850,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3fbe983b": {
   "n": "6",
@@ -878,21 +875,27 @@
    "pista": "Quanto vale p(1)? E D?",
    "passos": [
     {
-     "faz": "Leitura",
-     "conta": "raízes −2, 1, 2 | p(0) = D = 8",
-     "porque": "Pelo gráfico.",
+     "faz": "Leia no gráfico as raízes e o ponto no eixo y",
+     "conta": "p(−2) = 0 | p(1) = 0 | p(2) = 0 | p(0) = 8",
+     "porque": "A curva corta o eixo x em −2, 1 e 2 (onde p vale 0) e passa por (0, 8), marcado no gráfico. A, B, C e D aqui são os coeficientes do polinômio, não as alternativas.",
      "tipo": "localizar"
     },
     {
-     "faz": "p(1)",
-     "conta": "1 é raiz → p(1) = 0 = A + B + C + D",
-     "porque": "Soma dos coeficientes.",
+     "faz": "Ache o coeficiente D",
+     "conta": "p(0) = A × 0³ + B × 0² + C × 0 + D → p(0) = D → D = 8",
+     "porque": "Em x = 0 todos os termos com x somem e sobra D; o gráfico dá p(0) = 8.",
      "tipo": "calcular"
     },
     {
-     "faz": "A + B + C",
-     "conta": "0 − 8 = −8 → alternativa D",
-     "porque": "Tire o D.",
+     "faz": "Use a raiz x = 1",
+     "conta": "A × 1³ + B × 1² + C × 1 + D = 0 → A + B + C + D = 0",
+     "porque": "Com x = 1, toda potência de x vale 1, e p(1) é a soma dos coeficientes. Como 1 é raiz, p(1) = 0.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire o D",
+     "conta": "A + B + C + 8 = 0 → A + B + C = −8",
+     "porque": "Troque D por 8 e passe o 8 para o outro lado, subtraindo.",
      "tipo": "concluir"
     }
    ],
@@ -900,11 +903,11 @@
    "checagem": "Com p(x) = 2x³ − 2x² − 8x + 8, p(−1) = −2 − 2 + 8 + 8 = 12, que bate com o topo da curva perto de x = −1 no gráfico. A + B + C = 2 − 2 − 8 = −8.",
    "erradas": {
     "A": "0 é A + B + C + D (que vale p(1)); falta tirar D = 8.",
-    "B": "Quem marca B supõe A = 1: (x + 2)(x − 1)(x − 2) = x³ − x² − 4x + 4, e 1 − 1 − 4 = −4. Faltou ver que p(0) = 8 obriga A = 2.",
-    "C": "Quem marca C troca o sinal das raízes: A(x − 2)(x + 1)(x + 2) com p(0) = 8 dá −2x³ − 2x² + 8x + 8, e −2 − 2 + 8 = 4.",
-    "E": "8 é o valor de D, com sinal trocado em relação à resposta."
+    "B": "−4 sai de supor o coeficiente de x³ igual a 1: (x + 2)(x − 1)(x − 2) = x³ − x² − 4x + 4, e 1 − 1 − 4 = −4. Mas esse polinômio vale 4 em x = 0, e o gráfico passa por (0, 8): o coeficiente de x³ é 2, e todos os coeficientes dobram.",
+    "C": "4 sai de trocar o sinal das três raízes: com raízes 2, −1 e −2 e p(0) = 8, o polinômio fica −2x³ − 2x² + 8x + 8, e −2 − 2 + 8 = 4. O gráfico corta o eixo x em −2, 1 e 2.",
+    "E": "8 é o próprio coeficiente D, lido no ponto (0, 8). A + B + C é o que sobra de A + B + C + D = 0 depois de tirar esse 8: −8."
    },
-   "armadilha": "Responder p(1) = 0 sem tirar o D.",
+   "armadilha": "Parar em p(1) = A + B + C + D = 0 e marcar 0, alternativa A: o pedido deixa o D de fora, e D = 8.",
    "alerta": "",
    "essencial": {
     "pede": "A + B + C.",
@@ -920,16 +923,16 @@
   ],
   "quadro": [
    {
-    "linha": "raízes −2, 1, 2 | p(0) = D = 8",
-    "nota": "Leitura"
+    "linha": "p(0) = 8",
+    "nota": "ponto (0, 8)"
    },
    {
-    "linha": "1 é raiz → p(1) = 0 = A + B + C + D",
-    "nota": "p(1)"
+    "linha": "A + B + C + D = 0",
+    "nota": "x = 1 é raiz"
    },
    {
-    "linha": "0 − 8 = −8",
-    "nota": "A + B + C"
+    "linha": "A + B + C = −8",
+    "nota": "o pedido"
    }
   ],
   "visual": null,
@@ -942,7 +945,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa51bcf06": {
   "n": "4",

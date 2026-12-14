@@ -470,8 +470,8 @@
    "passos": [
     {
      "faz": "Calcule os elementos",
-     "conta": "2·sen 30° = 2·(1/2) = 1 | 2·cos 60° = 2·(1/2) = 1 | log₂ 8 = 3 | 3! = 6 | 5⁰ = 1 | 0! = 1",
-     "porque": "Valores notáveis e definições: 2³ = 8; qualquer número não nulo elevado a 0 dá 1; 0! = 1.",
+     "conta": "2 × sen 30° → 2 × 1/2 → 1 | 2 × cos 60° → 2 × 1/2 → 1 | log₂ 8 → 3 | 3! → 3 × 2 × 1 → 6 | 5⁰ → 1 | 0! → 1",
+     "porque": "A matriz tem linhas (2 × sen 30°, 2, 2 × cos 60°), (log₂ 8, 3!, 3) e (5⁰, 0!, 2). sen 30° = cos 60° = 1/2 (ângulos notáveis). log₂ 8 é o expoente que leva 2 a 8: 2³ = 8. O fatorial n! é o produto de n até 1, e por definição 0! = 1. Todo número diferente de zero elevado a 0 dá 1.",
      "tipo": "calcular"
     },
     {
@@ -482,26 +482,26 @@
     },
     {
      "faz": "Compare as linhas",
-     "conta": "linha 2 = 3·linha 1 → (3, 6, 3) = 3·(1, 2, 1)",
-     "porque": "Linhas proporcionais tornam o determinante nulo.",
+     "conta": "(3, 6, 3) = 3 × (1, 2, 1)",
+     "porque": "A 2ª linha é o triplo da 1ª. Propriedade: matriz com duas linhas proporcionais tem determinante zero.",
      "tipo": "comparar"
     },
     {
-     "faz": "Conclua",
-     "conta": "det A = 0 → alternativa A",
-     "porque": "Sarrus confirma: (12 + 6 + 3) − (6 + 3 + 12) = 0.",
+     "faz": "Confirme pela regra de Sarrus",
+     "conta": "(1 × 6 × 2 + 2 × 3 × 1 + 1 × 3 × 1) − (1 × 6 × 1 + 1 × 3 × 1 + 2 × 3 × 2) → (12 + 6 + 3) − (6 + 3 + 12) → 21 − 21 → 0",
+     "porque": "Produtos que descem para a direita menos os que descem para a esquerda (repetindo as duas primeiras colunas ao lado): dá 0, como a proporção previa. det A = 0 é a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 0.",
    "checagem": "Por Laplace na 3ª linha (1, 1, 2): os três menores, det [[2, 1], [6, 3]] = 6 − 6 = 0, det [[1, 1], [3, 3]] = 3 − 3 = 0 e det [[1, 2], [3, 6]] = 6 − 6 = 0, valem zero; então det A = 1·0 − 1·0 + 2·0 = 0.",
    "erradas": {
-    "B": "−3 sai de errar log₂ 8 como 8 ÷ 2 = 4 (ou 3! como 3): a linha 2 deixa de ser o triplo da 1ª e o det vira −3.",
+    "B": "−3 sai de calcular log₂ 8 como 8/2 = 4 (o certo é 3, porque 2³ = 8): a linha 2 vira (4, 6, 3), deixa de ser o triplo de (1, 2, 1), e a regra de Sarrus dá 22 − 25 = −3. Errar 3! como 3 também leva a −3.",
     "C": "−4 não confere: com a linha 2 igual ao triplo da linha 1, o det é 0 qualquer que seja a linha 3.",
     "D": "1 não confere: a linha 2 é o triplo da linha 1, o que força det = 0.",
     "E": "2 não confere: as linhas 1 e 2 são proporcionais, então det = 0."
    },
-   "armadilha": "Errar um valor notável (log₂ 8 = 3, 0! = 1, 5⁰ = 1) e perder a proporcionalidade entre as linhas.",
+   "armadilha": "Calcular log₂ 8 como 8/2 = 4 tira a proporção entre as linhas e leva a −3, a alternativa B; log₂ 8 = 3, porque 2³ = 8.",
    "alerta": "",
    "essencial": {
     "pede": "O determinante da matriz com valores trigonométricos, log e fatorial.",
@@ -517,19 +517,19 @@
   ],
   "quadro": [
    {
-    "linha": "A = [[2·(1/2), 2, 2·(1/2)], [3, 6, 3], [1, 1, 2]]",
+    "linha": "2 × sen 30° → 2 × 1/2 → 1 | 2 × cos 60° → 2 × 1/2 → 1 | log₂ 8 → 3 | 3! → 3 × 2 × 1 → 6 | 5⁰ → 1 | 0! → 1",
     "nota": "valores notáveis"
    },
    {
     "linha": "A = [[1, 2, 1], [3, 6, 3], [1, 1, 2]]",
-    "nota": "elementos simplificados"
+    "nota": "só números"
    },
    {
-    "linha": "(3, 6, 3) = 3·(1, 2, 1)",
+    "linha": "(3, 6, 3) = 3 × (1, 2, 1)",
     "nota": "linhas proporcionais"
    },
    {
-    "linha": "det A = 21 − 21 = 0",
+    "linha": "(1 × 6 × 2 + 2 × 3 × 1 + 1 × 3 × 1) − (1 × 6 × 1 + 1 × 3 × 1 + 2 × 3 × 2) → (12 + 6 + 3) − (6 + 3 + 12) → 21 − 21 → 0",
     "nota": "Sarrus confirma"
    }
   ],
@@ -543,6 +543,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

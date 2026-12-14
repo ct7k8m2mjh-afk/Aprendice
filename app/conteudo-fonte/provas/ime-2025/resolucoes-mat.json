@@ -276,7 +276,7 @@
    "antes": {
     "texto": "Não se resolve a equação: por Girard, a + b = p e ab = q, e toda soma simétrica se escreve com esses dois. O caminho é subir de grau aos poucos: primeiro a² + b², depois eleve ao quadrado e tire o termo cruzado 2a²b².",
     "formulas": [
-     "a + b = p ; ab = q",
+     "a + b = p | ab = q",
      "a² + b² = (a + b)² − 2ab",
      "a⁴ + b⁴ = (a² + b²)² − 2a²b²"
     ],
@@ -309,25 +309,19 @@
      "faz": "Calcule a⁴ + b⁴",
      "conta": "(p² − 2q)² − 2q² → p⁴ − 4p²q + 4q² − 2q² → p⁴ + 2q² − 4p²q",
      "porque": "(a² + b²)² = a⁴ + 2a²b² + b⁴; tira-se 2a²b² = 2q².",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ache a alternativa",
-     "conta": "p⁴ + 2q² − 4p²q → C",
-     "porque": "É a expressão da alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a⁴ + b⁴ = p⁴ + 2q² − 4p²q",
    "checagem": "Teste um caso: x² − 2x + 1 = 0 tem a = b = 1, então a⁴ + b⁴ = 2; com p = 2 e q = 1, C dá 16 + 2 − 16 = 2. Fecha.",
    "erradas": {
-    "A": "A não confere: com p = 2, q = 1 (a = b = 1) dá 16 + 4 − 8 = 12, e o certo é 2.",
-    "B": "B sai de esquecer o −2a²b²: parar em (a² + b²)² = (p² − 2q)² = p⁴ − 4p²q + 4q².",
-    "D": "D não confere: com p = 2, q = 1 dá 16 + 4 − 64 = −44, mas a⁴ + b⁴ nunca é negativo com raízes reais.",
-    "E": "E não confere: com p = 2, q = 1 dá 16 + 2 − 8 = 10, e o certo é 2."
+    "A": "Com p = 2 e q = 1, a equação é x² − 2x + 1 = 0, com a = b = 1 e a⁴ + b⁴ = 2. Essa expressão dá 16 + 4 − 8 = 12, e não 2.",
+    "B": "p⁴ + 4q² − 4p²q é só (a² + b²)² = (p² − 2q)²: faltou tirar o termo cruzado 2a²b² = 2q².",
+    "D": "Com p = 2 e q = 1 (a = b = 1, a⁴ + b⁴ = 2), essa expressão dá 16 + 4 − 64 = −44, e não 2.",
+    "E": "p⁴ + 2q² − 2p²q sai de esquecer o 2 do termo do meio ao abrir (p² − 2q)²: fica p⁴ − 2p²q + 4q², e tirando 2q² sobra p⁴ + 2q² − 2p²q. O termo do meio é 2 × p² × 2q = 4p²q."
    },
    "armadilha": "Ao elevar a² + b² ao quadrado aparece 2a²b²; quem não tira esse termo marca B.",
-   "alerta": "",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial.",
    "essencial": {
     "pede": "a⁴ + b⁴ em função de p e q.",
     "chave": "a² + b² = p² − 2q e a⁴ + b⁴ = (p² − 2q)² − 2q².",
@@ -342,24 +336,16 @@
   ],
   "quadro": [
    {
-    "linha": "a + b = p ; ab = q",
+    "linha": "a + b = p",
     "nota": "Girard"
    },
    {
-    "linha": "a² + b² = p² − 2q",
-    "nota": "quadrado da soma menos 2ab"
+    "linha": "p² − 2q",
+    "nota": "a² + b²"
    },
    {
-    "linha": "a⁴ + b⁴ = (p² − 2q)² − 2q²",
-    "nota": "quadrado menos 2a²b²"
-   },
-   {
-    "linha": "= p⁴ − 4p²q + 4q² − 2q²",
-    "nota": "expandir"
-   },
-   {
-    "linha": "= p⁴ + 2q² − 4p²q",
-    "nota": "juntar q²"
+    "linha": "p⁴ + 2q² − 4p²q",
+    "nota": "a⁴ + b⁴"
    }
   ],
   "visual": null,
@@ -380,7 +366,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd7f0ad5f": {
   "n": "5",
@@ -396,7 +385,7 @@
     "texto": "Não tente achar as raízes: a cúbica não tem raiz racional simples. Use que α + β + γ = s, então cada soma de duas raízes é s menos a terceira. Assim o produto pedido vira (s − γ)(s − α)(s − β), que é o próprio polinômio calculado em x = s.",
     "formulas": [
      "x³ + ax² + bx + c = 0: soma = −a, soma dos produtos dois a dois = b, produto = −c",
-     "(α + β)(β + γ)(γ + α) = s·(αβ + βγ + γα) − αβγ"
+     "(α + β)(β + γ)(γ + α) = s × (αβ + βγ + γα) − αβγ"
     ],
     "simbolos": [
      [
@@ -421,39 +410,39 @@
    "passos": [
     {
      "faz": "Tire as relações de Girard",
-     "conta": "x³ + 6x² − 6x − 3: s = −6 | αβ + βγ + γα = −6 | αβγ = 3",
-     "porque": "Com coeficiente líder 1, a soma é o oposto do 2º coeficiente, a soma dos produtos dois a dois é o 3º e o produto é o oposto do termo independente.",
+     "conta": "s = −6 | αβ + βγ + γα = −6 | αβγ = 3",
+     "porque": "As relações de Girard ligam coeficientes e raízes. Em x³ + 6x² − 6x − 3 = 0, com o número na frente de x³ igual a 1: a soma das raízes, s = α + β + γ, é o oposto do 2º coeficiente (6 → s = −6); a soma dos produtos dois a dois é o 3º coeficiente (−6); o produto αβγ é o oposto do termo independente (−3 → 3).",
      "tipo": "localizar"
     },
     {
      "faz": "Troque cada soma de duas raízes",
-     "conta": "α + β = s − γ → (α + β)(β + γ)(γ + α) = (s − γ)(s − α)(s − β)",
+     "conta": "α + β = s − γ | β + γ = s − α | γ + α = s − β",
      "porque": "Como as três raízes somam s, a soma de duas delas é s menos a que ficou de fora.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o polinômio em x = s",
-     "conta": "(s − α)(s − β)(s − γ) = P(s) → P(−6) = −216 + 216 + 36 − 3 = 33",
-     "porque": "P(x) = (x − α)(x − β)(x − γ), porque o coeficiente líder é 1; trocar x por s dá exatamente o produto pedido.",
+     "conta": "(s − α)(s − β)(s − γ) = P(s) → P(−6) = (−6)³ + 6 × (−6)² − 6 × (−6) − 3 → −216 + 216 + 36 − 3 → 33",
+     "porque": "P(x) = x³ + 6x² − 6x − 3 = (x − α)(x − β)(x − γ), porque α, β e γ são as raízes e o número na frente de x³ é 1. Trocar x por s dá exatamente o produto do passo anterior, em outra ordem.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "(α + β)(β + γ)(γ + α) = 33 → alternativa D",
-     "porque": "O valor saiu sem precisar conhecer nenhuma raiz.",
+     "conta": "",
+     "porque": "O valor saiu sem precisar conhecer nenhuma raiz: 33, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 33",
-   "checagem": "Pela identidade (α + β)(β + γ)(γ + α) = s·(αβ + βγ + γα) − αβγ: (−6)·(−6) − 3 = 36 − 3 = 33. Mesmo valor.",
+   "checagem": "Pela identidade (α + β)(β + γ)(γ + α) = s × (αβ + βγ + γα) − αβγ: (−6) × (−6) − 3 = 36 − 3 = 33. Mesmo valor.",
    "erradas": {
-    "A": "12 não confere: pela identidade, o produto é s·(αβ + βγ + γα) − αβγ = 36 − 3 = 33; para dar 12, s·(αβ + βγ + γα) teria de valer 15.",
-    "B": "18 não confere: P(−6) = −216 + 216 + 36 − 3 = 33, e não 18.",
-    "C": "27 não confere: 36 − 3 = 33; para chegar a 27 seria preciso subtrair 9, mas o produto das raízes é 3.",
-    "E": "42 não confere: com os sinais certos, s·(αβ + βγ + γα) = (−6)·(−6) = 36 e o resultado é 36 − 3 = 33, não 42."
+    "A": "O produto pedido é (s − α)(s − β)(s − γ) = P(−6) = −216 + 216 + 36 − 3 = 33, e não 12.",
+    "B": "O produto pedido é (s − α)(s − β)(s − γ) = P(−6) = −216 + 216 + 36 − 3 = 33, e não 18.",
+    "C": "27 sai de abrir o produto e esquecer um pedaço: os seis termos do tipo α²β somam s × (αβ + βγ + γα) − 3αβγ = 36 − 9 = 27, mas o produto ainda tem 2αβγ = 6. Total: 27 + 6 = 33.",
+    "E": "42 sai de abrir o produto e tomar os termos do tipo α²β como s × (αβ + βγ + γα) = 36, sem tirar 3αβγ = 9: 36 + 2 × 3 = 42. O certo é 36 − 9 + 6 = 33."
    },
-   "armadilha": "Trocar o sinal de alguma relação de Girard: a soma é o oposto do 2º coeficiente e o produto é o oposto do termo independente.",
-   "alerta": "",
+   "armadilha": "Abrir o produto e esquecer o termo 2αβγ: os seis termos do tipo α²β somam s × (αβ + βγ + γα) − 3αβγ = 36 − 9 = 27, e se marca a alternativa C. Somando 2αβγ = 6, o produto é 33.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa D, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O valor de (α + β)(β + γ)(γ + α) para as raízes de x³ + 6x² − 6x − 3 = 0.",
     "chave": "Cada soma de duas raízes é s − (a terceira), então o produto é P(s) = P(−6) = 33.",
@@ -463,7 +452,7 @@
   "caminhos": [
    {
     "nome": "identidade direta",
-    "ideia": "(α + β)(β + γ)(γ + α) = s·(αβ + βγ + γα) − αβγ = (−6)(−6) − 3 = 33"
+    "ideia": "(α + β)(β + γ)(γ + α) = s × (αβ + βγ + γα) − αβγ = (−6) × (−6) − 3 = 33"
    }
   ],
   "quadro": [
@@ -472,16 +461,12 @@
     "nota": "relações de Girard"
    },
    {
-    "linha": "(α + β)(β + γ)(γ + α) = (s − γ)(s − α)(s − β)",
+    "linha": "α + β = s − γ | β + γ = s − α | γ + α = s − β",
     "nota": "cada soma de duas é s menos a terceira"
    },
    {
-    "linha": "= P(−6) = −216 + 216 + 36 − 3",
+    "linha": "(s − α)(s − β)(s − γ) = P(s) → P(−6) = (−6)³ + 6 × (−6)² − 6 × (−6) − 3 → −216 + 216 + 36 − 3 → 33",
     "nota": "o produto é o polinômio em x = s"
-   },
-   {
-    "linha": "= 33",
-    "nota": "resultado: alternativa D"
    }
   ],
   "visual": null,
@@ -502,7 +487,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3b7c7e71": {
   "n": "1",
@@ -1724,32 +1712,31 @@
    "passos": [
     {
      "faz": "Leia a 1ª linha e a diagonal",
-     "conta": "L₁ = (2, 0, 1, 2, …, 2022) | na coluna j ≥ 2 vale j − 2 | diagonal: 2, x, x, …, x",
+     "conta": "L₁ = (2, 0, 1, 2, …, 2022) | diagonal: 2, x, x, …, x",
      "porque": "A linha i (i ≥ 2) é igual à 1ª, só que com x na posição i. Na coluna j ≥ 2, a 1ª linha tem o número j − 2.",
      "tipo": "localizar"
     },
     {
      "faz": "Subtraia a 1ª linha de cada linha",
      "conta": "Lᵢ − L₁ = (0, …, 0, x − (i − 2), 0, …, 0)",
-     "porque": "As entradas iguais se cancelam; sobra só a da diagonal, x menos o número que a 1ª linha tinha naquela coluna. Substituir Lᵢ por Lᵢ − L₁ não altera o determinante.",
+     "porque": "As entradas iguais se cancelam; sobra só a da diagonal, x menos o número que a 1ª linha tinha naquela coluna. Trocar Lᵢ por Lᵢ − L₁ não altera o determinante.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique a diagonal da triangular",
-     "conta": "det(A) = 2 · (x − 0)(x − 1)(x − 2) ⋯ (x − 2022)",
-     "porque": "Abaixo da diagonal tudo virou zero (a 1ª coluna também: 2 − 2 = 0), então o determinante é o produto da diagonal: o 2 da 1ª linha e os 2023 fatores x − (i − 2), de i = 2 a i = 2024.",
+     "conta": "det(A) = 2 × (x − 0)(x − 1)(x − 2) ⋯ (x − 2022)",
+     "porque": "Abaixo da diagonal tudo virou zero (a 1ª coluna também: 2 − 2 = 0), e o determinante de matriz triangular é o produto da diagonal: o 2 da 1ª linha e os 2023 fatores x − (i − 2), de i = 2 a i = 2024.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as raízes",
-     "conta": "raízes: 0, 1, 2, …, 2022 → soma = (2022 · 2023)/2 = 1011 × 2023",
-     "porque": "Cada fator x − k zera em x = k. O 2 da frente não cria raiz. A soma 0 + 1 + … + 2022 é a de Gauss, com n = 2022.",
+     "conta": "0 + 1 + 2 + … + 2022 = (2022 × 2023)/2 → 1011 × 2023",
+     "porque": "Cada fator x − k zera em x = k, então as raízes são 0, 1, 2, …, 2022; o 2 da frente não cria raiz. Soma de Gauss: 0 + 1 + … + n = n(n + 1)/2, com n = 2022.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "1011 × 2023 = 2 045 253 → alternativa E",
-     "porque": "A soma pedida é exatamente o produto da alternativa E.",
+     "porque": "A soma pedida, 1011 × 2023 = 2 045 253, é exatamente o produto da alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1759,10 +1746,10 @@
     "A": "2024 × 2023 = 4 094 552 não confere: é o dobro de 0 + 1 + … + 2023. As raízes vão só até 2022, e a soma correta, 2 045 253, é cerca de metade disso.",
     "B": "2025² = 4 100 625 não confere: a soma de 2023 números de 0 a 2022 não passa de 2023 × 2022 = 4 090 506, menor que 2025².",
     "C": "2024 × 2025 = 4 098 600 não confere: é o dobro de 1 + 2 + … + 2024; a soma das raízes 0, 1, …, 2022 é 2 045 253.",
-    "D": "1012 × 2025 = 2 049 300 não confere: é 1 + 2 + … + 2024, a soma de 2024 números. O polinômio tem grau 2023 (a 1ª linha não tem x), e as raízes vão de 0 a 2022."
+    "D": "Vem de achar que, por ser de ordem 2024, o polinômio tem as raízes 1, 2, …, 2024: (2024 × 2025)/2 = 1012 × 2025. Mas a 1ª linha não tem x: o grau é 2023, e as raízes são 0, 1, …, 2022."
    },
-   "armadilha": "A 1ª linha não tem x: o polinômio tem grau 2023, e não 2024, e as raízes são os números da 1ª linha, de 0 a 2022.",
-   "alerta": "",
+   "armadilha": "Achar que, por ser de ordem 2024, o polinômio tem as raízes 1, 2, …, 2024 e somar 1 + 2 + … + 2024 = 1012 × 2025, alternativa D. A 1ª linha não tem x: o grau é 2023, e as raízes são 0, 1, …, 2022.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa E, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "A soma das raízes de p(x) = det(A), com A de ordem 2024.",
     "chave": "Lᵢ − L₁ deixa a matriz triangular: p(x) = 2x(x − 1)⋯(x − 2022), raízes de 0 a 2022.",
@@ -1777,15 +1764,15 @@
   ],
   "quadro": [
    {
-    "linha": "Lᵢ − L₁ = (0, …, x − (i − 2), …, 0)",
+    "linha": "Lᵢ − L₁ = (0, …, 0, x − (i − 2), 0, …, 0)",
     "nota": "subtrai a 1ª linha de cada linha"
    },
    {
-    "linha": "det(A) = 2 · x(x − 1)(x − 2) ⋯ (x − 2022) → raízes: 0, 1, …, 2022",
-    "nota": "triangular: produto da diagonal; cada fator x − k zera em k"
+    "linha": "det(A) = 2 × (x − 0)(x − 1)(x − 2) ⋯ (x − 2022)",
+    "nota": "triangular: produto da diagonal"
    },
    {
-    "linha": "(2022 · 2023)/2 = 1011 × 2023",
+    "linha": "0 + 1 + 2 + … + 2022 = (2022 × 2023)/2 → 1011 × 2023",
     "nota": "soma de Gauss"
    }
   ],
@@ -1807,7 +1794,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1ddbe8c2": {
   "n": "3",

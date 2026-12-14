@@ -259,9 +259,9 @@
    "pista": "Isole Y na segunda equação e veja o que sobra para decidir o número de soluções.",
    "passos": [
     {
-     "faz": "Isole Y na 2ª equação",
+     "faz": "Isole Y na 2.ª equação",
      "conta": "DX + Y = C → Y = C − DX",
-     "porque": "Para cada X, existe um único Y. A segunda equação nunca trava o sistema.",
+     "porque": "X e Y são matrizes quadradas n × n de números reais (é o que diz Mn(R)). Para cada X existe um único Y: a 2.ª equação nunca trava o sistema.",
      "tipo": "calcular"
     },
     {
@@ -271,33 +271,32 @@
      "tipo": "localizar"
     },
     {
-     "faz": "Teste I com A = B = 0",
-     "conta": "0·X = 0 → qualquer X serve",
-     "porque": "det A = 0 e o sistema tem infinitas soluções: possível, não impossível. Também det D = 0 não muda nada. I é falsa.",
+     "faz": "Teste a afirmação I com A = B = 0",
+     "conta": "0 × X = 0",
+     "porque": "0 é a matriz nula (todos os elementos zero). Como 0 × X = 0 para qualquer X, toda matriz X serve: infinitas soluções, embora det A = 0 (det é o determinante). E det D = 0 também não atrapalha, porque Y = C − DX sai sempre. A afirmação I é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste II e III",
-     "conta": "A = B = 0: infinitas | A = I, D = 0: única",
-     "porque": "Em II, A = B = 0 tem infinitas soluções. Em III, A = I e D = 0 dão solução única X = B, Y = C, mesmo com D não inversível.",
+     "faz": "Teste as afirmações II e III",
+     "conta": "Iₙ × X = B → X = B | Y = C − 0 × B → Y = C",
+     "porque": "Em II: A = B = 0 cumpre A = B e, pelo passo anterior, tem infinitas soluções; II é falsa. Em III: tome A = Iₙ, a matriz identidade (1 na diagonal e 0 fora dela, que faz Iₙ × X = X), e D = 0. A única solução é X = B, Y = C, embora D = 0 não seja inversível (inversível é a matriz que tem inversa, ou seja, determinante diferente de zero). III é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "I falsa | II falsa | III falsa → nenhuma",
-     "porque": "Nenhuma das três resiste a um contraexemplo.",
+     "porque": "Nenhuma das três afirmações resiste a um caso que a desmente: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — nenhuma das afirmações é verdadeira.",
    "checagem": "Pense por blocos: a matriz do sistema em (X, Y) é [A 0; D I], cujo determinante é det A · det I = det A. Solução única ⇔ det A ≠ 0, sem nenhuma exigência sobre D.",
    "erradas": {
-    "A": "A não confere: com A = B = 0 temos det A = 0 e o sistema tem infinitas soluções; e det D = 0 nunca impede achar Y = C − DX.",
-    "B": "B não confere: com A = B = 0, a hipótese A = B vale e o sistema tem infinitas soluções, não uma só.",
-    "C": "C não confere: A = I e D = 0 dão solução única (X = B, Y = C) sem D ser inversível.",
-    "D": "D não confere: II e III caem com os contraexemplos A = B = 0 e D = 0, respectivamente."
+    "A": "Achar que determinante zero sempre deixa o sistema sem solução. Com as matrizes A = B = 0 (matriz nula), det A = 0 e a 1.ª equação vira 0 × X = 0: qualquer X serve, infinitas soluções. E det D = 0 não atrapalha, porque Y = C − DX existe para qualquer X. A afirmação I é falsa.",
+    "B": "Pensar que A = B obriga X = Iₙ (matriz identidade) como solução única. X = Iₙ resolve AX = A, mas com as matrizes A = B = 0 qualquer X resolve 0 × X = 0: infinitas soluções. A afirmação II é falsa.",
+    "C": "Achar que D também precisa ser inversível para a solução ser única. Mas Y = C − DX sai direto para cada X, sem dividir por D: com A = Iₙ (matriz identidade) e D = 0, a única solução é X = B e Y = C. A afirmação III é falsa.",
+    "D": "Juntar os dois enganos: a afirmação II cai com as matrizes A = B = 0 (infinitas soluções), e a afirmação III cai com A = Iₙ e D = 0 (solução única sem D inversível)."
    },
-   "armadilha": "Achar que D precisa ser inversível: Y aparece sozinho na 2ª equação, então D não decide nada.",
+   "armadilha": "Achar que D precisa ser inversível e marcar a alternativa C (apenas III): Y aparece sozinho na 2.ª equação, Y = C − DX, então D não decide nada.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre o sistema AX = B, DX + Y = C são verdadeiras.",
@@ -317,16 +316,16 @@
     "nota": "Y sempre determinado"
    },
    {
-    "linha": "sistema ⇔ AX = B",
+    "linha": "nº de soluções (X, Y) = nº de soluções de AX = B",
     "nota": "só A e B decidem"
    },
    {
-    "linha": "A = B = 0 → 0·X = 0",
-    "nota": "infinitas soluções: I e II caem"
+    "linha": "0 × X = 0",
+    "nota": "infinitas soluções: afirmações I e II caem"
    },
    {
-    "linha": "A = I, D = 0 → X = B, Y = C",
-    "nota": "única sem D inversível: III cai"
+    "linha": "Iₙ × X = B → X = B | Y = C − 0 × B → Y = C",
+    "nota": "única sem D inversível: afirmação III cai"
    }
   ],
   "visual": null,
@@ -339,7 +338,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Peccab88e": {
   "n": "48",
@@ -641,45 +643,39 @@
    "pista": "Escreva a soma das raízes de um polinômio só em função de dois coeficientes; depois pergunte quantos polinômios têm aquele mesmo par.",
    "passos": [
     {
-     "faz": "Use Girard em um polinômio",
-     "conta": "a4x⁴ + a3x³ + ... + a0 → soma das raízes = −a3/a4",
-     "porque": "Num polinômio de grau 4, a soma das raízes (com multiplicidade) é menos o coeficiente de x³ dividido pelo de x⁴. Os outros coeficientes não entram.",
+     "faz": "Use Girard em cada polinômio",
+     "conta": "x1 + x2 + x3 + x4 = −a3/a4",
+     "porque": "Relação de Girard (liga coeficientes e raízes): escrevendo o polinômio como a4(x − x1)(x − x2)(x − x3)(x − x4) e abrindo, o coeficiente de x³ é a3 = −a4(x1 + x2 + x3 + x4). Raiz repetida conta tantas vezes quanto se repete (multiplicidade). Os outros coeficientes não entram.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os polinômios de cada par (a3, a4)",
-     "conta": "a3 = i, a4 = j (i ≠ j) → a2, a1, a0 com os 3 restantes: 3! = 6 polinômios",
-     "porque": "Fixados a3 e a4, sobram três números para três posições, e todos são diferentes: 3 · 2 · 1 = 6 jeitos. Ao todo, 5 · 4 · 6 = 120 polinômios.",
+     "conta": "3 × 2 × 1 = 6 | 5 × 4 × 6 = 120",
+     "porque": "Chame de i o valor de a3 e de j o de a4, com i ≠ j. Fixados os dois, sobram três números para a2, a1 e a0, todos diferentes: 3 × 2 × 1 = 6 jeitos. Há 5 escolhas para a3 e 4 para a4, então são 120 polinômios, e cada par (i, j) aparece em 6 deles, cada um com soma −i/j.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some i/j em todos os pares distintos",
-     "conta": "Σ i/j (todos os pares) = 15 · (137/60) = 137/4 → tirando i = j (5 parcelas iguais a 1): 137/4 − 5 = 117/4",
-     "porque": "Somar i/j em todos os pares, inclusive i = j, é multiplicar a soma 1 + 2 + 3 + 4 + 5 = 15 pela soma 1 + 1/2 + 1/3 + 1/4 + 1/5 = 137/60. Os 5 pares com i = j dão 1 cada e não valem, porque os coeficientes são distintos.",
+     "faz": "Some i/j nos pares com i ≠ j",
+     "conta": "15 × 137/60 → 137/4 | 137/4 − 5 → 117/4",
+     "porque": "Somar i/j em todos os pares, inclusive i = j, é multiplicar 1 + 2 + 3 + 4 + 5 = 15 por 1 + 1/2 + 1/3 + 1/4 + 1/5 = 137/60 (denominador comum 60); como 15/60 = 1/4, dá 137/4. Os 5 pares com i = j valem 1 cada e saem, porque os coeficientes são distintos.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique por 6 e ponha o sinal",
-     "conta": "−6 · (117/4) = −702/4 = −351/2",
-     "porque": "Cada par aparece em 6 polinômios, e cada um contribui com −i/j.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "−351/2 → alternativa D",
-     "porque": "É a soma das raízes dos 120 polinômios, como pede o enunciado.",
+     "conta": "−6 × 117/4 → −702/4 → −351/2",
+     "porque": "Cada par aparece em 6 polinômios, e cada um contribui com −i/j. Simplificando por 2, a soma é −351/2, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — −351/2",
    "checagem": "Pares invertidos: i/j + j/i para os 10 pares {i, j}. Por exemplo, {1, 2} dá 2 + 1/2 = 5/2. Somando os 10 pares: 5/2 + 10/3 + 17/4 + 26/5 + 13/6 + 5/2 + 29/10 + 25/12 + 34/15 + 41/20 = 117/4. Vezes 6 e com sinal: −351/2. Fecha.",
    "erradas": {
-    "A": "−17125/4 sai de esquecer que os coeficientes são distintos: com repetição, cada par (a3, a4) aparece 5³ = 125 vezes, e 125 · 15 · (137/60) = 17125/4.",
-    "B": "−1800 não confere: cada polinômio tem soma −a3/a4, que vale no máximo 5 em módulo (5/1). Os 120 polinômios somam no máximo 600 em módulo.",
-    "C": "−360 sai de somar só −a3, sem dividir por a4: cada número aparece 24 vezes como a3, e 24 · 15 = 360.",
-    "E": "−101/4 não confere: para cada par {i, j}, i/j + j/i ≥ 2. São 10 pares em 6 polinômios cada, então a soma tem módulo de pelo menos 6 · 10 · 2 = 120, e 101/4 é cerca de 25."
+    "A": "−17125/4 sai de esquecer que os coeficientes são distintos: com repetição, cada par (a3, a4) aparece 5 × 5 × 5 = 125 vezes, inclusive com a3 = a4, e 125 × 15 × 137/60 = 17125/4.",
+    "B": "Cada polinômio tem soma −a3/a4, que em módulo vale no máximo 5/1 = 5. Os 120 polinômios somam no máximo 120 × 5 = 600 em módulo, menos que 1800.",
+    "C": "−360 sai de somar só −a3, sem dividir por a4: cada número aparece 24 vezes como a3, e 24 × 15 = 360.",
+    "E": "Para cada par {i, j}, i/j + j/i ≥ 2. São 10 pares, cada um em 6 polinômios, então a soma tem módulo de pelo menos 6 × 10 × 2 = 120, e 101/4 é cerca de 25."
    },
-   "armadilha": "Tentar achar raízes ou esquecer quantos polinômios repetem o mesmo par (a3, a4): a soma é −a3/a4, e cada par aparece 6 vezes.",
+   "armadilha": "Contar os polinômios como se os coeficientes pudessem se repetir faz cada par (a3, a4) aparecer 5 × 5 × 5 = 125 vezes e leva a −17125/4, alternativa A; com coeficientes distintos, cada par com a3 ≠ a4 aparece 6 vezes.",
    "alerta": "",
    "essencial": {
     "pede": "A soma das raízes de todos os 120 polinômios com coeficientes distintos tirados de {1, 2, 3, 4, 5}.",
@@ -695,19 +691,19 @@
   ],
   "quadro": [
    {
-    "linha": "soma das raízes = −a3/a4",
+    "linha": "x1 + x2 + x3 + x4 = −a3/a4",
     "nota": "Girard no grau 4"
    },
    {
-    "linha": "cada par (a3, a4) → 3! = 6 polinômios",
-    "nota": "os outros três coeficientes"
+    "linha": "3 × 2 × 1 = 6",
+    "nota": "polinômios por par de coeficientes de x³ e x⁴"
    },
    {
-    "linha": "Σ i/j = 15 · 137/60 − 5 = 117/4",
-    "nota": "todos os pares menos os 5 com i = j"
+    "linha": "137/4 − 5 → 117/4",
+    "nota": "tira os 5 pares de números iguais"
    },
    {
-    "linha": "−6 · 117/4 = −351/2",
+    "linha": "−6 × 117/4 → −702/4 → −351/2",
     "nota": "seis polinômios por par, com sinal"
    }
   ],
@@ -721,7 +717,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P930cd982": {
   "n": "45",
@@ -1236,42 +1235,36 @@
    "passos": [
     {
      "faz": "Escreva as relações de Girard",
-     "conta": "soma: a · (1/q + 1 + q) = −3 | produtos 2 a 2: a² · (1/q + 1 + q) = −6 | produto: a³ = −k",
-     "porque": "(a/q)·a + (a/q)·aq + a·aq = a²/q + a² + a²q, que tem o mesmo fator da soma.",
+     "conta": "a/q + a + aq = −3 → a(1/q + 1 + q) = −3 | (a/q) × a + (a/q) × aq + a × aq = −6 → a²(1/q + 1 + q) = −6 | (a/q) × a × aq = −k → a³ = −k",
+     "porque": "Raízes em PG (progressão geométrica: cada termo é o anterior vezes a razão q) se escrevem a/q, a e aq. Pelas relações de Girard (ligam coeficientes e raízes), em x³ + 3x² − 6x + k a soma das raízes é o oposto do coeficiente de x² (−3), a soma dos produtos dois a dois é o coeficiente de x (−6) e o produto é o oposto do termo independente (−k).",
      "tipo": "calcular"
     },
     {
      "faz": "Divida as duas primeiras relações",
-     "conta": "(a² · (1/q + 1 + q))/(a · (1/q + 1 + q)) = (−6)/(−3) → a = 2",
+     "conta": "(a²(1/q + 1 + q))/(a(1/q + 1 + q)) = (−6)/(−3) → a = 2",
      "porque": "O fator (1/q + 1 + q) se cancela e um a de cima cancela com o de baixo.",
      "tipo": "calcular"
     },
     {
      "faz": "Use o produto para achar k",
      "conta": "a³ = −k → 2³ = −k → k = −8",
-     "porque": "O produto das raízes de x³ + … + k é −k.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "k = −8 → alternativa C",
-     "porque": "É o valor de k que põe as raízes em PG.",
+     "porque": "O produto das raízes é a³ = −k; com a = 2: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — −8",
-   "checagem": "Com k = −8, p(x) = x³ + 3x² − 6x − 8 = (x − 2)(x + 1)(x + 4): raízes −4, 2 e −1, que formam a PG de razão −1/2 (−4 · (−1/2) = 2; 2 · (−1/2) = −1). Fecha.",
+   "checagem": "Com k = −8, p(x) = x³ + 3x² − 6x − 8 = (x − 2)(x + 1)(x + 4): raízes −4, 2 e −1, que formam a PG de razão −1/2: −4 × (−1/2) = 2 | 2 × (−1/2) = −1. Fecha.",
    "erradas": {
-    "A": "A não confere: o termo do meio da PG, 2, tem de ser raiz, mas p(2) = 8 + 12 − 12 − 18 = −10 ≠ 0.",
-    "B": "B não confere: com k = −16, p(2) = 8 − 16 = −8 ≠ 0; 2 não é raiz.",
-    "D": "D não confere: com k = −2, p(2) = 8 − 2 = 6 ≠ 0.",
-    "E": "E não confere: com k = −1, p(2) = 8 − 1 = 7 ≠ 0."
+    "A": "Com k = −18, p(2) = 8 + 12 − 12 − 18 = −10, e não 0: o termo do meio da PG, 2, não seria raiz.",
+    "B": "−16 sai de trocar o sinal da soma de Girard: com soma 3, a = (−6)/3 = −2, e p(−2) = −8 + 12 + 12 + k = 0 dá k = −16. A soma das raízes é −3, então a = 2.",
+    "D": "Com k = −2, p(2) = 8 + 12 − 12 − 2 = 6, e não 0: 2 não seria raiz.",
+    "E": "Com k = −1, p(2) = 8 + 12 − 12 − 1 = 7, e não 0: 2 não seria raiz."
    },
-   "armadilha": "Procurar a PG nas raízes em ordem de tamanho: o termo do meio é 2, mas a PG é −4, 2, −1, com razão negativa.",
+   "armadilha": "Trocar o sinal da soma de Girard: com soma 3, a = (−6)/3 = −2, e impor p(−2) = 0 dá −8 + 12 + 12 + k = 0, k = −16, a alternativa B. A soma é −3, e a = 2.",
    "alerta": "",
    "essencial": {
     "pede": "O k que põe as raízes de x³ + 3x² − 6x + k em PG.",
-    "chave": "Dividindo produtos 2 a 2 pela soma: a = (−6)/(−3) = 2; a³ = −k, k = −8.",
+    "chave": "Produtos dois a dois divididos pela soma: a = (−6)/(−3) = 2 | a³ = −k → k = −8.",
     "cuidado": "O produto das raízes do cúbico mônico é −k, não k."
    }
   },
@@ -1283,24 +1276,24 @@
   ],
   "quadro": [
    {
-    "linha": "raízes: a/q, a, aq",
-    "nota": "forma da PG"
-   },
-   {
-    "linha": "a · (1/q + 1 + q) = −3",
+    "linha": "a(1/q + 1 + q) = −3",
     "nota": "soma das raízes"
    },
    {
-    "linha": "a² · (1/q + 1 + q) = −6",
-    "nota": "soma dos produtos 2 a 2"
+    "linha": "a²(1/q + 1 + q) = −6",
+    "nota": "soma dos produtos dois a dois"
    },
    {
-    "linha": "a = (−6)/(−3) = 2",
-    "nota": "divide e cancela o fator comum"
-   },
-   {
-    "linha": "a³ = −k → 8 = −k → k = −8",
+    "linha": "a³ = −k",
     "nota": "produto das raízes"
+   },
+   {
+    "linha": "a = 2",
+    "nota": "o fator comum se cancela"
+   },
+   {
+    "linha": "k = −8",
+    "nota": "com a = 2"
    }
   ],
   "visual": null,
@@ -1313,7 +1306,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P08bd1f74": {
   "n": "46",

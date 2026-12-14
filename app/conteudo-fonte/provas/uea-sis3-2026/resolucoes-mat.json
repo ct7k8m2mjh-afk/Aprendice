@@ -722,40 +722,40 @@
    "antes": {
     "texto": "Só a segunda linha interessa. Calcule 2 × (linha 2 de A) + 3 × (linha 2 de B − linha 2 de C), elemento a elemento, e some.",
     "formulas": [
-     "(kA)ᵢⱼ = k · aᵢⱼ"
+     "(kA)ᵢⱼ = k × aᵢⱼ"
     ],
     "simbolos": []
    },
    "pista": "Qual é a segunda linha de B − C?",
    "passos": [
     {
-     "faz": "B − C (linha 2)",
-     "conta": "(8, 4, 1) − (−2, −3, 9) = (10, 7, −8)",
-     "porque": "Elemento a elemento.",
+     "faz": "Calcule B − C na linha 2",
+     "conta": "(8, 4, 1) − (−2, −3, 9) → (8 + 2, 4 + 3, 1 − 9) → (10, 7, −8)",
+     "porque": "Só a segunda linha de D é pedida, e cada linha de D sai só da mesma linha de A, B e C. Do enunciado: linha 2 de A = (2, 2, 8), de B = (8, 4, 1) e de C = (−2, −3, 9). Subtrair matrizes é subtrair elemento a elemento; menos um número negativo vira mais.",
      "tipo": "calcular"
     },
     {
-     "faz": "D (linha 2)",
-     "conta": "2 × (2, 2, 8) + 3 × (10, 7, −8) = (4, 4, 16) + (30, 21, −24) = (34, 25, −8)",
-     "porque": "Multiplique e some.",
+     "faz": "Calcule D na linha 2",
+     "conta": "2 × (2, 2, 8) + 3 × (10, 7, −8) → (4, 4, 16) + (30, 21, −24) → (34, 25, −8)",
+     "porque": "Multiplicar uma matriz por um número multiplica cada elemento por ele; depois soma-se elemento a elemento.",
      "tipo": "calcular"
     },
     {
-     "faz": "Soma",
-     "conta": "34 + 25 − 8 = 51 → alternativa D",
-     "porque": "Elementos da linha.",
+     "faz": "Some a linha",
+     "conta": "34 + 25 − 8 = 51",
+     "porque": "A soma pedida é a dos três elementos da segunda linha de D: 51, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 51.",
-   "checagem": "Pelas somas das linhas: linha 2 de A soma 12, de B soma 13, de C soma 4; 2 × 12 + 3 × (13 − 4) = 24 + 27 = 51.",
+   "checagem": "Pelas somas das linhas: linha 2 de A soma 12, de B soma 13 e de C soma 4, e 2 × 12 + 3 × (13 − 4) = 24 + 27 = 51.",
    "erradas": {
     "A": "Quem marca 21 esquece o 2 e o 3 que multiplicam as matrizes e faz só A + B − C. As segundas linhas somam 12, 13 e 4: 12 + 13 − 4 = 21.",
-    "B": "31 não confere: a segunda linha de D soma 51.",
-    "C": "41 não confere: a segunda linha de D soma 51.",
-    "E": "61 não confere: a segunda linha de D soma 51."
+    "B": "31 não confere: a linha 2 de D é (34, 25, −8), e 34 + 25 − 8 = 51.",
+    "C": "41 não confere: a linha 2 de D é (34, 25, −8), e 34 + 25 − 8 = 51.",
+    "E": "61 não confere: a linha 2 de D é (34, 25, −8), e 34 + 25 − 8 = 51."
    },
-   "armadilha": "Errar o sinal em 8 − (−2) ou 4 − (−3).",
+   "armadilha": "Esquecer o 2 e o 3 que multiplicam as matrizes e fazer só A + B − C: a linha 2 soma 12 + 13 − 4 = 21, alternativa A. O certo é 2 × 12 + 3 × (13 − 4) = 51.",
    "alerta": "",
    "essencial": {
     "pede": "Soma da segunda linha de D.",
@@ -766,21 +766,21 @@
   "caminhos": [
    {
     "nome": "distribuir o 3",
-    "ideia": "D = 2A + 3B − 3C; linha 2 = (4 + 24 + 6, 4 + 12 + 9, 16 + 3 − 27) = (34, 25, −8)."
+    "ideia": "D = 2A + 3B − 3C, e a linha 2 fica (4 + 24 + 6, 4 + 12 + 9, 16 + 3 − 27) = (34, 25, −8)."
    }
   ],
   "quadro": [
    {
-    "linha": "(8, 4, 1) − (−2, −3, 9) = (10, 7, −8)",
+    "linha": "(8, 4, 1) − (−2, −3, 9) → (8 + 2, 4 + 3, 1 − 9) → (10, 7, −8)",
     "nota": "B − C (linha 2)"
    },
    {
-    "linha": "2 × (2, 2, 8) + 3 × (10, 7, −8) = (4, 4, 16) + (30, 21, −24) = (34, 25, −8)",
-    "nota": "D (linha 2)"
+    "linha": "2 × (2, 2, 8) + 3 × (10, 7, −8) → (4, 4, 16) + (30, 21, −24) → (34, 25, −8)",
+    "nota": "D = 2A + 3(B − C), linha 2"
    },
    {
     "linha": "34 + 25 − 8 = 51",
-    "nota": "Soma"
+    "nota": "soma da linha 2"
    }
   ],
   "visual": null,
@@ -793,6 +793,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

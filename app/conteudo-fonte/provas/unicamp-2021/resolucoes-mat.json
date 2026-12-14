@@ -869,28 +869,28 @@
    "pista": "Para quais valores de a o determinante é zero?",
    "passos": [
     {
-     "faz": "Determinante",
-     "conta": "a · a − (−1)(a − 2) = a² + a − 2 = 0 → a = 1 ou a = −2",
-     "porque": "Raízes.",
+     "faz": "Iguale o determinante a zero",
+     "conta": "a × a − (−1) × (a − 2) = 0 → a² + a − 2 = 0 → (a − 1)(a + 2) = 0 → a = 1 ou a = −2",
+     "porque": "A equação matricial é um sistema de duas equações (linha × coluna). Se o determinante da matriz dos coeficientes não é zero, o sistema tem uma solução só; por isso só os valores que zeram o determinante podem deixá-lo sem solução. Determinante 2 × 2: produto da diagonal principal menos o da outra diagonal. Para fatorar a² + a − 2, procure dois números de soma 1 e produto −2: 2 e −1.",
      "tipo": "calcular"
     },
     {
-     "faz": "a = 1",
-     "conta": "x − y = 3 e −x + y = −3: mesma equação → infinitas soluções",
-     "porque": "Compatível.",
+     "faz": "Teste a = 1",
+     "conta": "x − y = 3 | −x + y = −3 → x − y = 3",
+     "porque": "Com a = 1 a matriz vira [[1, −1], [−1, 1]] e o lado direito (3, −3). Multiplicando a 2.ª equação por −1 ela fica igual à 1.ª: é a mesma equação, com infinitas soluções. Não serve.",
      "tipo": "eliminar"
     },
     {
-     "faz": "a = −2",
-     "conta": "−2x − y = 3 e −4x − 2y = −6 → a 2.ª dá −2x − y = −3: contradição → sem solução → alternativa D",
-     "porque": "Incompatível.",
+     "faz": "Teste a = −2",
+     "conta": "−2x − y = 3 | −4x − 2y = −6 → −2x − y = −3",
+     "porque": "Com a = −2 a matriz vira [[−2, −1], [−4, −2]] e o lado direito (3, −6). Dividindo a 2.ª por 2, o lado esquerdo fica igual ao da 1.ª, mas o direito dá −3 e não 3: as equações se contradizem e não há solução. Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — −2.",
-   "checagem": "Teste a = 0 (B): −y = 3 e −2x = −4 dão x = 2, y = −3, então tem solução; com a = −1 (C), det = 1 − 1 − 2 = −2 ≠ 0, solução única. Só a = −2 fica sem solução.",
+   "checagem": "Teste a = 0 (alternativa B): −y = 3 e −2x = −4 dão x = 2, y = −3, então tem solução; com a = −1 (alternativa C), det = 1 − 1 − 2 = −2 ≠ 0, solução única. Só a = −2 fica sem solução.",
    "erradas": {
-    "A": "Com a = 1 o sistema tem infinitas soluções, não nenhuma.",
+    "A": "Parar no determinante zero e ficar com a raiz a = 1. Determinante zero não garante falta de solução: com a = 1, x − y = 3 e −x + y = −3 são a mesma equação, com infinitas soluções.",
     "B": "Com a = 0 o determinante é −2: solução única.",
     "C": "Com a = −1 o determinante é −2: solução única."
    },
@@ -910,16 +910,16 @@
   ],
   "quadro": [
    {
-    "linha": "a² + a − 2 = 0",
-    "nota": "det"
+    "linha": "a × a − (−1) × (a − 2) = 0 → a² + a − 2 = 0 → (a − 1)(a + 2) = 0 → a = 1 ou a = −2",
+    "nota": "det = 0"
    },
    {
-    "linha": "a = 1: infinitas",
-    "nota": "teste"
+    "linha": "x − y = 3 | −x + y = −3 → x − y = 3",
+    "nota": "a = 1: mesma equação"
    },
    {
-    "linha": "a = −2: impossível",
-    "nota": "resposta"
+    "linha": "−2x − y = 3 | −4x − 2y = −6 → −2x − y = −3",
+    "nota": "a = −2: contradição"
    }
   ],
   "visual": null,
@@ -932,7 +932,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdaecbe3e": {
   "n": "38",
@@ -1053,7 +1056,7 @@
    "antes": {
     "texto": "p é divisível por q quando o resto da divisão é o polinômio nulo. Faça a divisão de x³ − x² + a por x² + x + 2 pelo método da chave, carregando a como letra; o resto vai depender de a. Depois iguale esse resto a zero.",
     "formulas": [
-     "p = q · quociente + resto",
+     "p = q × quociente + resto",
      "divisível: resto = 0"
     ],
     "simbolos": [
@@ -1075,13 +1078,13 @@
    "passos": [
     {
      "faz": "Primeiro termo do quociente",
-     "conta": "x³ ÷ x² = x → x·(x² + x + 2) = x³ + x² + 2x → (x³ − x² + a) − (x³ + x² + 2x) = −2x² − 2x + a",
-     "porque": "O termo de maior grau de p dividido pelo de q dá x. Multiplica-se q por x e subtrai-se de p.",
+     "conta": "x³/x² = x | x × (x² + x + 2) = x³ + x² + 2x | (x³ − x² + a) − (x³ + x² + 2x) = −2x² − 2x + a",
+     "porque": "Divida p(x) = x³ − x² + a por q(x) = x² + x + 2 pelo método da chave: o termo de maior grau de p dividido pelo de q dá x; multiplique q por x e subtraia de p.",
      "tipo": "calcular"
     },
     {
      "faz": "Segundo termo do quociente",
-     "conta": "−2x² ÷ x² = −2 → −2·(x² + x + 2) = −2x² − 2x − 4 → (−2x² − 2x + a) − (−2x² − 2x − 4) = a + 4",
+     "conta": "−2x²/x² = −2 | (−2) × (x² + x + 2) = −2x² − 2x − 4 | (−2x² − 2x + a) − (−2x² − 2x − 4) = a + 4",
      "porque": "Repete-se o processo com o que sobrou. O −4 subtraído vira +4.",
      "tipo": "calcular"
     },
@@ -1093,19 +1096,19 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "a = −4 → alternativa D",
-     "porque": "O quociente é x − 2 e o resto só some com a = −4.",
+     "conta": "",
+     "porque": "O quociente é x − 2 e o resto só some com a = −4, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a = −4",
-   "checagem": "Substitua x = 1 com a = −4: p(1) = 1 − 1 − 4 = −4, q(1) = 4 e o quociente x − 2 vale −1; 4 · (−1) = −4, igual a p(1), sem resto.",
+   "checagem": "Substitua x = 1 com a = −4: p(1) = 1 − 1 − 4 = −4, q(1) = 4 e o quociente x − 2 vale −1, e 4 × (−1) = −4, igual a p(1), sem resto.",
    "erradas": {
     "A": "a = 3 não confere: o resto da divisão é a + 4, que daria 7, e p não seria divisível por q.",
     "B": "a = 2 não confere: o resto a + 4 daria 6, diferente de zero.",
-    "C": "a = −1 não confere: o resto a + 4 daria 3; em x = 0, p(0) = −1, mas q(0) · (0 − 2) = 2 · (−2) = −4."
+    "C": "Com a = −1, o resto a + 4 vale −1 + 4 = 3, diferente de zero: p não seria divisível por q."
    },
-   "armadilha": "Na segunda subtração, −(−4) vira +4: errar esse sinal muda o valor de a.",
+   "armadilha": "Na 2ª subtração, −(−4) vira +4: com o sinal errado o resto sairia a − 4 e a = 4, que nem está nas alternativas. O resto certo é a + 4, e a + 4 = 0 dá a = −4, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de a que torna p divisível por q.",
@@ -1121,16 +1124,12 @@
   ],
   "quadro": [
    {
-    "linha": "x³ − x² + a ÷ x² + x + 2",
-    "nota": "divisão pela chave"
-   },
-   {
-    "linha": "− (x³ + x² + 2x) → −2x² − 2x + a",
+    "linha": "x³/x² = x | x × (x² + x + 2) = x³ + x² + 2x | (x³ − x² + a) − (x³ + x² + 2x) = −2x² − 2x + a",
     "nota": "quociente x"
    },
    {
-    "linha": "− (−2x² − 2x − 4) → a + 4",
-    "nota": "quociente −2"
+    "linha": "−2x²/x² = −2 | (−2) × (x² + x + 2) = −2x² − 2x − 4 | (−2x² − 2x + a) − (−2x² − 2x − 4) = a + 4",
+    "nota": "quociente −2: resto a + 4"
    },
    {
     "linha": "a + 4 = 0 → a = −4",
@@ -1147,7 +1146,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd4ed1f8a": {
   "n": "32",

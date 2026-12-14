@@ -1038,10 +1038,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Isole X antes de fazer qualquer conta: multiplique os dois lados por A à direita para sumir com a inversa. Depois use que a transposta do produto inverte a ordem dos fatores. Por fim, inverta a matriz 2 × 2 pela regra da adjunta.",
+    "texto": "Isole X antes de fazer qualquer conta: multiplique os dois lados por A à direita para sumir com a inversa. Depois transponha B A para achar X. Por fim, inverta a matriz 2 × 2 pela regra da adjunta.",
     "formulas": [
      "X^T A^(−1) = B → X^T = B A",
-     "(B A)^T = A^T B^T",
      "inversa 2 × 2 = (1/det) × (d  −b ; −c  a)"
     ],
     "simbolos": [
@@ -1068,7 +1067,7 @@
     {
      "faz": "Isole X^T",
      "conta": "X^T A^(−1) A = B A → X^T = B A",
-     "porque": "A^(−1) A é a identidade. A multiplicação foi pelo lado direito nos dois membros, porque matriz não comuta.",
+     "porque": "A^(−1) A é a identidade I (1 na diagonal principal e 0 fora dela), que faz o papel do número 1: X^T I = X^T. A multiplicação por A foi pelo lado direito nos dois membros, porque em matriz a ordem do produto muda o resultado.",
      "tipo": "calcular"
     },
     {
@@ -1085,13 +1084,13 @@
     },
     {
      "faz": "Inverta X",
-     "conta": "det X = 12 × 11 − 5 × 39 → 132 − 195 → −63 ; X^(−1) = −1/63 × (11 −5 ; −39 12)",
-     "porque": "Na adjunta, 12 e 11 trocam de lugar, e 5 e 39 trocam de sinal; tudo dividido por −63.",
+     "conta": "det X = 12 × 11 − 5 × 39 → 132 − 195 → −63 | X^(−1) = −1/63 × (11 −5 ; −39 12)",
+     "porque": "Inversa de matriz 2 × 2: troque de lugar os números da diagonal principal (12 e 11), troque o sinal dos da secundária (5 e 39) e divida tudo pelo determinante (produto da diagonal principal menos o da secundária), aqui −63. Com essa divisão, X vezes a inversa dá a identidade.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com as alternativas",
-     "conta": "−1/63 × (11 −5 ; −39 12) → alternativa B",
+     "conta": "",
      "porque": "É exatamente a matriz da alternativa B.",
      "tipo": "concluir"
     }
@@ -1099,12 +1098,12 @@
    "resposta": "Alternativa B — X^(−1) = −1/63 × (11  −5 ; −39  12)",
    "checagem": "Multiplique X pela resposta: (12 5 ; 39 11) × (11 −5 ; −39 12) = (132 − 195  −60 + 60 ; 429 − 429  −195 + 132) = (−63 0 ; 0 −63); vezes −1/63 dá a identidade.",
    "erradas": {
-    "A": "Não confere: usa 1/7, que é 1/det A, mas det X = −63; e X × A = (−51/7 −5/7 ; 39/7 −74/7), que não é a identidade.",
+    "A": "Usa 1/7, que vem de det A = 2 × 5 − 3 × 1 = 7, mas quem divide é o determinante de X, det X = −63. Além disso, (−12 5 ; 39 −11) troca o sinal da diagonal principal de X em vez de trocar 12 e 11 de lugar.",
     "C": "Sai de esquecer a transposta e usar B A = (12 39 ; 5 11), só trocando o sinal da secundária sem trocar 12 e 11 de lugar: −1/63 × (12 −39 ; −5 11).",
     "D": "Sai de trocar o sinal da diagonal principal de X em vez de trocá-la de lugar e mudar o sinal da secundária: −1/63 × (−12 5 ; 39 −11).",
-    "E": "Não confere: X × E dá, na 1ª linha e 1ª coluna, −107/63 em vez de 1."
+    "E": "Multiplicando X = (12 5 ; 39 11) por esta matriz, a 1ª linha e 1ª coluna dá −107/63, e não 1, como na identidade."
    },
-   "armadilha": "Multiplicar por A do lado errado ou esquecer que X^T = B A ainda precisa ser transposta para virar X.",
+   "armadilha": "Esquecer de transpor e inverter B A direto, trocando só os sinais da secundária sem trocar 12 e 11 de lugar: dá −1/63 × (12 −39 ; −5 11), a alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "A inversa de X, sabendo que X^T A^(−1) = B.",
@@ -1120,28 +1119,20 @@
   ],
   "quadro": [
    {
-    "linha": "X^T A^(−1) = B",
-    "nota": "dado"
-   },
-   {
-    "linha": "X^T = B A",
+    "linha": "X^T A^(−1) A = B A → X^T = B A",
     "nota": "multiplica por A à direita"
    },
    {
-    "linha": "B A = (12 39 ; 5 11)",
+    "linha": "(3 6 ; 2 1) × (2 3 ; 1 5) → (6 + 6  9 + 30 ; 4 + 1  6 + 5) → (12 39 ; 5 11)",
     "nota": "linha de B vezes coluna de A"
    },
    {
-    "linha": "X = (12 5 ; 39 11)",
+    "linha": "X = (12 39 ; 5 11)^T → (12 5 ; 39 11)",
     "nota": "transpõe"
    },
    {
-    "linha": "det X = 132 − 195 = −63",
-    "nota": "diagonal principal menos secundária"
-   },
-   {
-    "linha": "X^(−1) = −1/63 × (11 −5 ; −39 12)",
-    "nota": "adjunta dividida pelo determinante"
+    "linha": "det X = 12 × 11 − 5 × 39 → 132 − 195 → −63 | X^(−1) = −1/63 × (11 −5 ; −39 12)",
+    "nota": "troca, muda o sinal e divide pelo determinante"
    }
   ],
   "visual": null,
@@ -1154,7 +1145,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5acc6467": {
   "n": "7",
@@ -1187,14 +1181,14 @@
    "passos": [
     {
      "faz": "Desenvolva por Sarrus",
-     "conta": "principal: x³ + 12 + 18 | secundária: 6x + 9x + 4x → x³ + 30 − 19x = 0 → x³ − 19x + 30 = 0",
-     "porque": "Principal: x·x·x, 2·3·2, 3·2·3; secundária: 3·x·2, x·3·3, 2·2·x.",
+     "conta": "principal: x³ + 12 + 18 = x³ + 30 | secundária: 6x + 9x + 4x = 19x | x³ + 30 − 19x = 0 → x³ − 19x + 30 = 0",
+     "porque": "Sarrus calcula o determinante 3 × 3: soma os produtos das três diagonais que descem para a direita (principal) e subtrai os das três que sobem (secundária). Principal: x × x × x, 2 × 3 × 2 e 3 × 2 × 3; secundária: 3 × x × 2, x × 3 × 3 e 2 × 2 × x.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache uma raiz e fatore",
-     "conta": "x = 2: 8 − 38 + 30 = 0 → x³ − 19x + 30 = (x − 2)(x² + 2x − 15)",
-     "porque": "Um divisor de 30 que zera o polinômio dá um fator; a divisão por (x − 2) deixa um 2º grau.",
+     "conta": "x = 2: 2³ − 19 × 2 + 30 = 8 − 38 + 30 = 0 | (x³ − 19x + 30)/(x − 2) = x² + 2x − 15",
+     "porque": "Raiz (solução) é o valor de x que zera o polinômio; as raízes inteiras dividem o termo independente 30, e x = 2 serve. Então (x − 2) é fator. Dividindo por ele (Briot-Ruffini: desce o 1; cada coeficiente soma 2 vezes o número anterior: 0 + 2 = 2, −19 + 4 = −15, 30 − 30 = 0), sobra x² + 2x − 15.",
      "tipo": "calcular"
     },
     {
@@ -1205,18 +1199,18 @@
     },
     {
      "faz": "Some os inversos",
-     "conta": "1/2 + 1/3 − 1/5 = (15 + 10 − 6)/30 = 19/30 → alternativa E",
-     "porque": "Com mínimo múltiplo comum 30, os numeradores ficam 15, 10 e −6.",
+     "conta": "1/2 + 1/3 − 1/5 = (15 + 10 − 6)/30 = 19/30",
+     "porque": "O inverso de cada solução é 1 dividido por ela: 1/2, 1/3 e 1/(−5) = −1/5. Com o mínimo múltiplo comum 30, os numeradores ficam 15, 10 e −6. A soma 19/30 é a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 19/30",
-   "checagem": "Por Girard em x³ + 0x² − 19x + 30: soma dos produtos dois a dois = −19 e produto = −30; (−19)/(−30) = 19/30. Bate com a conta direta.",
+   "checagem": "Por Girard em x³ + 0x² − 19x + 30: soma dos produtos dois a dois = −19 | produto = −30 | (−19)/(−30) = 19/30. Bate com a conta direta.",
    "erradas": {
     "A": "0 sai de somar as raízes em vez dos inversos: 2 + 3 + (−5) = 0.",
     "B": "−19/30 sai de errar o sinal do produto das raízes em Girard: −19 dividido por +30.",
-    "C": "−15 é o produto das raízes do fator x² + 2x − 15, isto é, 3·(−5); não é soma de inversos.",
-    "D": "15 não confere: a soma dos inversos de 2, 3 e −5 é 19/30, menor que 1."
+    "C": "−15 não confere: as soluções são 2, 3 e −5, e a soma dos inversos é 1/2 + 1/3 − 1/5 = 19/30.",
+    "D": "15 não confere: as soluções são 2, 3 e −5, e a soma dos inversos é 1/2 + 1/3 − 1/5 = 19/30."
    },
    "armadilha": "Responder a soma das raízes (0) em vez da soma dos inversos pedida no comando.",
    "alerta": "",
@@ -1234,24 +1228,20 @@
   ],
   "quadro": [
    {
-    "linha": "x³ + 12 + 18 − (6x + 9x + 4x) = 0",
-    "nota": "Sarrus"
+    "linha": "x³ + 30 − 19x = 0 → x³ − 19x + 30 = 0",
+    "nota": "Sarrus: principal menos secundária"
    },
    {
-    "linha": "x³ − 19x + 30 = 0",
-    "nota": "juntar termos"
+    "linha": "(x³ − 19x + 30)/(x − 2) = x² + 2x − 15",
+    "nota": "x = 2 é raiz"
    },
    {
-    "linha": "(x − 2)(x² + 2x − 15) = 0",
-    "nota": "raiz x = 2"
+    "linha": "x² + 2x − 15 = 0 → (x − 3)(x + 5) = 0 → x = 3 ou x = −5",
+    "nota": "soma −2, produto −15"
    },
    {
-    "linha": "(x − 2)(x − 3)(x + 5) = 0",
-    "nota": "fatorar"
-   },
-   {
-    "linha": "1/2 + 1/3 − 1/5 = 19/30",
-    "nota": "somar inversos"
+    "linha": "1/2 + 1/3 − 1/5 = (15 + 10 − 6)/30 = 19/30",
+    "nota": "soma dos inversos"
    }
   ],
   "visual": null,
@@ -1264,7 +1254,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pff8f9b9b": {
   "n": "2",

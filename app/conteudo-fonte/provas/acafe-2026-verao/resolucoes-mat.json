@@ -697,42 +697,48 @@
     {
      "faz": "Teste x = 1",
      "conta": "P(1) = 1 − 5 + 9 − 7 + 2 → P(1) = 0",
-     "porque": "Em x = 1 cada termo vira o próprio coeficiente; soma zero quer dizer que 1 é raiz.",
+     "porque": "Raiz é o valor de x que zera P. Em x = 1 cada termo vira o próprio coeficiente; a soma dá zero, então 1 é raiz.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida por (x − 1) pela 1ª vez",
-     "conta": "1 −5 9 −7 2 → 1 −4 5 −2 | resto 0",
-     "porque": "Resto zero: P(x) = (x − 1)(x³ − 4x² + 5x − 2). O quociente também tem coeficientes de soma 0, então 1 é raiz de novo.",
+     "faz": "Divida por x − 1 (Briot-Ruffini)",
+     "conta": "−5 + 1 × 1 = −4 | 9 + 1 × (−4) = 5 | −7 + 1 × 5 = −2 | 2 + 1 × (−2) = 0",
+     "porque": "Briot-Ruffini é um atalho para dividir por x − r, aqui r = 1: baixe o 1º coeficiente, 1; cada número seguinte é o próximo coeficiente mais r vezes o número anterior. O último é o resto, 0; os outros, 1, −4, 5, −2, formam o quociente: P(x) = (x − 1)(x³ − 4x² + 5x − 2).",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida por (x − 1) de novo",
-     "conta": "1 −4 5 −2 → 1 −3 2 | resto 0 ; 1 −3 2 → 1 −2 | resto 0",
-     "porque": "Mais duas divisões exatas: P(x) = (x − 1)³(x − 2).",
+     "faz": "Divida o quociente por x − 1 de novo",
+     "conta": "−4 + 1 × 1 = −3 | 5 + 1 × (−3) = 2 | −2 + 1 × 2 = 0",
+     "porque": "Os coeficientes agora são 1, −4, 5, −2. Resto zero de novo: x³ − 4x² + 5x − 2 = (x − 1)(x² − 3x + 2).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Divida mais uma vez",
+     "conta": "−3 + 1 × 1 = −2 | 2 + 1 × (−2) = 0",
+     "porque": "Com 1, −3, 2, o resto também é zero: x² − 3x + 2 = (x − 1)(x − 2). Então P(x) = (x − 1)³(x − 2).",
      "tipo": "calcular"
     },
     {
      "faz": "Confira se o 1 aparece uma 4ª vez",
-     "conta": "1 −2 → 1 −1 | resto −1 ≠ 0",
-     "porque": "O que sobrou é x − 2, que não zera em x = 1. A raiz 1 tem multiplicidade 3 e a raiz 2, multiplicidade 1.",
+     "conta": "1 − 2 = −1",
+     "porque": "O que sobrou é x − 2, que em x = 1 vale −1, e não zero: o fator x − 1 não aparece uma 4ª vez. A raiz 1 tem multiplicidade 3 e a raiz 2, multiplicidade 1.",
      "tipo": "eliminar"
     },
     {
      "faz": "Escolha a maior multiplicidade",
-     "conta": "m(1) = 3 ; m(2) = 1 → máx = 3",
+     "conta": "máx(3, 1) = 3",
      "porque": "O valor máximo de mᵢ é 3: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 3",
-   "checagem": "Pelas relações de Girard: com raízes 1, 1, 1 e 2, a soma é 1 + 1 + 1 + 2 = 5 (igual a −(−5)/1) e o produto é 1 · 1 · 1 · 2 = 2 (igual ao termo independente). Fecha.",
+   "checagem": "Pelas relações de Girard: com raízes 1, 1, 1 e 2, a soma é 1 + 1 + 1 + 2 = 5 (igual a −(−5)/1) e o produto é 1 × 1 × 1 × 2 = 2 (igual ao termo independente). Fecha.",
    "erradas": {
-    "A": "1 sai de parar na raiz 2, que aparece uma vez só: m(2) = 1. A raiz 1 aparece três vezes, e o pedido é a maior multiplicidade.",
+    "A": "1 é a multiplicidade da raiz 2, que aparece uma vez só. O pedido é a maior multiplicidade, e a raiz 1 aparece três vezes: P(x) = (x − 1)³(x − 2).",
     "B": "2 sai de parar na segunda divisão: depois de (x − 1)² sobra x² − 3x + 2, cujos coeficientes somam 1 − 3 + 2 = 0, então ainda há mais um (x − 1).",
     "D": "4 sai de usar o grau: 4 é a soma das multiplicidades, 3 + 1. Multiplicidade 4 exigiria P(x) = (x − 1)⁴ = x⁴ − 4x³ + ..., e o coeficiente de x³ é −5."
    },
-   "armadilha": "Parar de dividir cedo: o quociente continua tendo 1 como raiz, e só a divisão com resto diferente de zero encerra a contagem.",
+   "armadilha": "Parar na segunda divisão por x − 1 dá multiplicidade 2, alternativa B. O quociente x² − 3x + 2 ainda tem 1 como raiz (1 − 3 + 2 = 0), e a terceira divisão também dá resto zero: multiplicidade 3.",
    "alerta": "",
    "essencial": {
     "pede": "A maior multiplicidade entre as raízes de x⁴ − 5x³ + 9x² − 7x + 2.",
@@ -748,23 +754,23 @@
   ],
   "quadro": [
    {
-    "linha": "P(1) = 1 − 5 + 9 − 7 + 2 = 0",
+    "linha": "P(1) = 1 − 5 + 9 − 7 + 2 → P(1) = 0",
     "nota": "1 é raiz"
    },
    {
-    "linha": "P(x) = (x − 1)(x³ − 4x² + 5x − 2)",
+    "linha": "−7 + 1 × 5 = −2 | 2 + 1 × (−2) = 0",
     "nota": "1ª divisão, resto 0"
    },
    {
-    "linha": "x³ − 4x² + 5x − 2 = (x − 1)(x² − 3x + 2)",
+    "linha": "−2 + 1 × 2 = 0",
     "nota": "2ª divisão, resto 0"
    },
    {
-    "linha": "x² − 3x + 2 = (x − 1)(x − 2)",
+    "linha": "−3 + 1 × 1 = −2 | 2 + 1 × (−2) = 0",
     "nota": "3ª divisão, resto 0"
    },
    {
-    "linha": "P(x) = (x − 1)³(x − 2)",
+    "linha": "máx(3, 1) = 3",
     "nota": "raiz 1 com multiplicidade 3"
    }
   ],
@@ -778,6 +784,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

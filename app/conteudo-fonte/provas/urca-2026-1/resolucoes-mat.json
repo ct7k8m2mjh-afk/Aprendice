@@ -1140,8 +1140,8 @@
    "antes": {
     "texto": "Calcule det(A − xI) em letras: sai um polinômio de 2.º grau em x. A soma e o produto das raízes vêm direto dos coeficientes (relações de Girard), sem achar as raízes. O enunciado já dá os dois números de que você precisa: a + d e ad − bc.",
     "formulas": [
-     "det (p  q / r  s) = ps − qr",
-     "em x² + Bx + C: soma das raízes = −B e produto = C"
+     "det [[p, q], [r, s]] = ps − qr",
+     "em x² + mx + n: soma das raízes = −m e produto = n"
     ],
     "simbolos": [
      [
@@ -1162,44 +1162,32 @@
    "passos": [
     {
      "faz": "Monte A − xI",
-     "conta": "A − xI = (a − x   b / c   d − x)",
-     "porque": "Subtrair xI tira x apenas dos elementos da diagonal principal.",
+     "conta": "A − xI = [[a − x, b], [c, d − x]]",
+     "porque": "A tem linhas (a, b) e (c, d). A matriz identidade I tem 1 na diagonal principal e 0 fora dela; xI tem x na diagonal, então subtrair xI tira x só dos elementos da diagonal.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o determinante",
-     "conta": "(a − x)(d − x) − bc → x² − (a + d)x + (ad − bc)",
-     "porque": "Multiplique a diagonal principal e tire o produto da secundária; reorganize por potências de x.",
+     "faz": "Calcule o determinante e troque os dados",
+     "conta": "(a − x)(d − x) − bc → ad − ax − dx + x² − bc → x² − (a + d)x + (ad − bc) → x² − 5x + 6",
+     "porque": "Determinante 2 × 2: produto da diagonal principal menos o da secundária. Agrupe por potências de x e troque a + d por 5 e ad − bc por 6, valores dados no enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Substitua os dados",
-     "conta": "x² − (a + d)x + (ad − bc) → x² − 5x + 6",
-     "porque": "O enunciado dá a + d = 5 e ad − bc = 6.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Leia soma e produto",
-     "conta": "S = −(−5) = 5 | P = 6 → S + P = 11",
-     "porque": "Em x² + Bx + C, a soma das raízes é −B e o produto é C.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "S + P = 11 → alternativa D",
-     "porque": "O pedido é a soma S + P.",
+     "faz": "Some S e P",
+     "conta": "S = −(−5) → S = 5 | P = 6 | S + P = 5 + 6 → S + P = 11",
+     "porque": "Em um polinômio x² + mx + n, a soma das raízes é −m e o produto é n (relações de Girard); aqui m = −5 e n = 6. 11 é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 11",
    "checagem": "Resolva x² − 5x + 6 = 0: as raízes são 2 e 3, porque 2 + 3 = 5 e 2·3 = 6. Então S + P = 5 + 6 = 11.",
    "erradas": {
-    "A": "A sai de parar na soma das raízes, S = 5, sem somar o produto.",
-    "B": "B sai de parar no produto das raízes, P = 6, sem somar a soma.",
-    "C": "C não confere: as raízes são 2 e 3, com S = 5 e P = 6; nenhuma combinação delas dá 10 (S·P = 30, S + P = 11).",
-    "E": "E não confere: S e P são positivos (5 e 6), então S + P não pode ser 0."
+    "A": "5 é só a soma das raízes, S = 5; falta somar o produto P = 6.",
+    "B": "6 é só o produto das raízes, P = 6; falta somar a soma S = 5.",
+    "C": "As raízes de x² − 5x + 6 = 0 são 2 e 3: S = 5, P = 6 e S + P = 11, não 10.",
+    "E": "S = 5 e P = 6 são positivos; a soma deles não pode dar 0."
    },
-   "armadilha": "Responder só a soma (5) ou só o produto (6): o pedido é S + P.",
+   "armadilha": "Parar na soma das raízes, S = 5, e marcar a alternativa A; o pedido é S + P = 5 + 6 = 11.",
    "alerta": "",
    "essencial": {
     "pede": "S + P, a soma e o produto das raízes de det(A − xI).",
@@ -1215,24 +1203,16 @@
   ],
   "quadro": [
    {
-    "linha": "det(A − xI) = (a − x)(d − x) − bc",
-    "nota": "determinante 2×2"
+    "linha": "A − xI = [[a − x, b], [c, d − x]]",
+    "nota": "x só na diagonal"
    },
    {
-    "linha": "= x² − (a + d)x + (ad − bc)",
-    "nota": "distributiva e organização por x"
+    "linha": "(a − x)(d − x) − bc → ad − ax − dx + x² − bc → x² − (a + d)x + (ad − bc) → x² − 5x + 6",
+    "nota": "principal menos secundária"
    },
    {
-    "linha": "= x² − 5x + 6",
-    "nota": "a + d = 5 e ad − bc = 6"
-   },
-   {
-    "linha": "S = 5 | P = 6",
-    "nota": "soma = −B e produto = C"
-   },
-   {
-    "linha": "S + P = 11",
-    "nota": "o que a questão pede"
+    "linha": "S = −(−5) → S = 5 | P = 6 | S + P = 5 + 6 → S + P = 11",
+    "nota": "soma = −m e produto = n"
    }
   ],
   "visual": null,
@@ -1245,7 +1225,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbc284255": {
   "n": "24",
@@ -1279,26 +1262,26 @@
    "passos": [
     {
      "faz": "Calcule P(1)",
-     "conta": "P(1) = (1 + 1)²⁵ · (2 − 1)¹⁵ → 2²⁵ · 1 → 2²⁵",
-     "porque": "Com x = 1 todas as potências de x valem 1: sobra a soma de todos os coeficientes.",
+     "conta": "P(1) = (1 + 1)²⁵ × (2 − 1)¹⁵ → 2²⁵ × 1 → 2²⁵",
+     "porque": "Em P(x) = a₀ + a₁x + a₂x² + …, cada aₖ é o coeficiente (o número que multiplica) de xᵏ. Com x = 1 todas as potências de x valem 1: sobra a soma de todos os coeficientes.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule P(−1)",
-     "conta": "P(−1) = (1 − 1)²⁵ · (2 + 1)¹⁵ → 0 · 3¹⁵ → 0",
+     "conta": "P(−1) = (1 − 1)²⁵ × (2 + 1)¹⁵ → 0 × 3¹⁵ → 0",
      "porque": "O fator (1 + x)²⁵ zera em x = −1, e isso zera o produto inteiro.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a soma dos ímpares",
-     "conta": "P(1) − P(−1) = 2(a₁ + a₃ + …) → (2²⁵ − 0)/2 → 2²⁴",
-     "porque": "Na subtração os coeficientes pares se cancelam e os ímpares aparecem duas vezes; o 2 passa dividindo.",
+     "conta": "a₁ + a₃ + a₅ + … = (P(1) − P(−1))/2 → (2²⁵ − 0)/2 → 2²⁵/2 → 2²⁴",
+     "porque": "P(1) = a₀ + a₁ + a₂ + a₃ + … e P(−1) = a₀ − a₁ + a₂ − a₃ + …, porque −1 elevado a expoente ímpar dá −1. Subtraindo, os pares se cancelam e os ímpares aparecem duas vezes; o 2 passa dividindo, e 2²⁵/2 = 2²⁴ (na divisão de potências de mesma base, subtraem-se os expoentes: 25 − 1 = 24).",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "a₁ + a₃ + a₅ + … = 2²⁴ → alternativa A",
-     "porque": "É a soma pedida.",
+     "conta": "",
+     "porque": "É a soma pedida: 2²⁴, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1306,11 +1289,11 @@
    "checagem": "Como P(−1) = 0, a soma dos pares é igual à dos ímpares; as duas juntas dão P(1) = 2²⁵, então cada uma é 2²⁵/2 = 2²⁴.",
    "erradas": {
     "B": "2²⁵ sai de parar em P(1): essa é a soma de todos os coeficientes, pares e ímpares, e falta dividir por 2.",
-    "C": "2³⁹ sai de tratar (2 − x)¹⁵ como 2¹⁵ em x = 1: P(1) viraria 2²⁵ · 2¹⁵ = 2⁴⁰, e a metade, 2³⁹. Mas 2 − 1 = 1.",
+    "C": "A soma dos ímpares é (P(1) − P(−1))/2 = (2²⁵ − 0)/2 = 2²⁴, e não 2³⁹.",
     "D": "3¹⁵ sai de olhar só o fator (2 + 1)¹⁵ de P(−1), esquecendo que o outro fator, (1 − 1)²⁵, vale 0.",
     "E": "0 sai de responder P(−1), que é a diferença entre pares e ímpares, e não a soma dos ímpares."
    },
-   "armadilha": "P(1) dá a soma de todos os coeficientes; a dos ímpares é (P(1) − P(−1))/2.",
+   "armadilha": "Parar em P(1) = 2²⁵, que é a soma de todos os coeficientes, pares e ímpares, e marcar a alternativa B; a soma só dos ímpares é a metade, 2²⁴.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos coeficientes de grau ímpar de (1 + x)²⁵(2 − x)¹⁵.",
@@ -1326,15 +1309,15 @@
   ],
   "quadro": [
    {
-    "linha": "P(1) = 2²⁵ · 1¹⁵ = 2²⁵",
+    "linha": "P(1) = (1 + 1)²⁵ × (2 − 1)¹⁵ → 2²⁵ × 1 → 2²⁵",
     "nota": "soma de todos os coeficientes"
    },
    {
-    "linha": "P(−1) = 0²⁵ · 3¹⁵ = 0",
+    "linha": "P(−1) = (1 − 1)²⁵ × (2 + 1)¹⁵ → 0 × 3¹⁵ → 0",
     "nota": "pares menos ímpares"
    },
    {
-    "linha": "(2²⁵ − 0)/2 = 2²⁴",
+    "linha": "a₁ + a₃ + a₅ + … = (P(1) − P(−1))/2 → (2²⁵ − 0)/2 → 2²⁵/2 → 2²⁴",
     "nota": "isolar os ímpares"
    }
   ],
@@ -1348,7 +1331,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P601053c2": {
   "n": "16",

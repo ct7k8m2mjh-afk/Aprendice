@@ -841,32 +841,32 @@
     },
     {
      "faz": "Calcule a 1ª linha de A·Bt",
-     "conta": "(−6)·4 + 3·(−1) + 0·5 = −27 | (−6)·2 + 3·0 + 0·0 = −12",
+     "conta": "(−6) × 4 + 3 × (−1) + 0 × 5 = −27 | (−6) × 2 + 3 × 0 + 0 × 0 = −12",
      "porque": "Linha 1 de A = (−6, 3, 0) contra cada coluna de Bt.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a 2ª linha de A·Bt",
-     "conta": "2·4 + 1·(−1) + 1·5 = 12 | 2·2 + 1·0 + 1·0 = 4",
+     "conta": "2 × 4 + 1 × (−1) + 1 × 5 = 12 | 2 × 2 + 1 × 0 + 1 × 0 = 4",
      "porque": "Linha 2 de A = (2, 1, 1) contra cada coluna de Bt.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o maior elemento",
-     "conta": "A·Bt = [[−27, −12], [12, 4]] → maior = 12 → alternativa D",
-     "porque": "Entre −27, −12, 12 e 4, o maior é 12. Negativo grande em módulo é pequeno.",
+     "conta": "−27 < −12 < 4 < 12",
+     "porque": "A × Bt tem os elementos −27, −12, 12 e 4. Comparando com o sinal, o maior é 12: alternativa D. Um negativo como −27 fica abaixo de todos, mesmo sendo o maior número sem o sinal.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 12",
    "checagem": "Sem montar Bt: cada elemento de A·Bt é uma linha de A vezes uma LINHA de B. Linha 2 de A com linha 1 de B: 2·4 + 1·(−1) + 1·5 = 12. Mesmo resultado.",
    "erradas": {
-    "A": "−9 não confere: os quatro elementos de A·Bt são −27, −12, 12 e 4; nenhum vale −9.",
-    "B": "−4 não confere: o elemento da linha 2, coluna 2 é 2·2 + 1·0 + 1·0 = +4, positivo; nenhum elemento vale −4.",
+    "A": "Os quatro elementos de A × Bt são −27, −12, 12 e 4; nenhum vale −9.",
+    "B": "O elemento da linha 2, coluna 2 é 2 × 2 + 1 × 0 + 1 × 0 = +4, positivo; nenhum elemento vale −4.",
     "C": "0 não confere: nenhum dos quatro elementos (−27, −12, 12, 4) é zero.",
-    "E": "27 sai de tomar o módulo: o elemento −27 é o MENOR da matriz, não o maior. O sinal conta."
+    "E": "27 sai de tomar o módulo (o número sem o sinal) de −27: mas −27 é o MENOR elemento da matriz, não o maior. O sinal conta."
    },
-   "armadilha": "O maior elemento é o maior com sinal: −27 tem o maior módulo, mas é o menor número da matriz.",
+   "armadilha": "Tomar o módulo (o número sem o sinal): −27 tem o maior módulo, mas é o menor número da matriz; quem o toma como 27 marca a alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "O maior elemento de A·Bt.",
@@ -882,28 +882,20 @@
   ],
   "quadro": [
    {
-    "linha": "Bt = [[4, 2], [−1, 0], [5, 0]]",
+    "linha": "B = [[4, −1, 5], [2, 0, 0]] → Bt = [[4, 2], [−1, 0], [5, 0]]",
     "nota": "linhas de B viram colunas"
    },
    {
-    "linha": "(−6)·4 + 3·(−1) + 0·5 = −27",
-    "nota": "linha 1 × coluna 1"
+    "linha": "(−6) × 4 + 3 × (−1) + 0 × 5 = −27 | (−6) × 2 + 3 × 0 + 0 × 0 = −12",
+    "nota": "linha 1 de A × colunas de Bt"
    },
    {
-    "linha": "(−6)·2 + 3·0 + 0·0 = −12",
-    "nota": "linha 1 × coluna 2"
+    "linha": "2 × 4 + 1 × (−1) + 1 × 5 = 12 | 2 × 2 + 1 × 0 + 1 × 0 = 4",
+    "nota": "linha 2 de A × colunas de Bt"
    },
    {
-    "linha": "2·4 + 1·(−1) + 1·5 = 12",
-    "nota": "linha 2 × coluna 1"
-   },
-   {
-    "linha": "2·2 + 1·0 + 1·0 = 4",
-    "nota": "linha 2 × coluna 2"
-   },
-   {
-    "linha": "maior entre −27, −12, 12, 4 = 12",
-    "nota": "resposta"
+    "linha": "−27 < −12 < 4 < 12",
+    "nota": "o maior é 12"
    }
   ],
   "visual": null,
@@ -916,7 +908,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P37914d34": {
   "n": "25",

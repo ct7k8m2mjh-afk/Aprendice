@@ -534,7 +534,7 @@
     {
      "faz": "Iguale posição por posição",
      "conta": "2x − y = w + y | 8 = w − 1 | 1 = y − z | z = 3 − x",
-     "porque": "Cada posição de A tem de ser igual à mesma posição de B.",
+     "porque": "Do enunciado: A = [[2x − y, 8], [1, z]] e B = [[w + y, w − 1], [y − z, 3 − x]]. Duas matrizes são iguais quando cada posição de A é igual à mesma posição de B.",
      "tipo": "localizar"
     },
     {
@@ -563,12 +563,12 @@
     }
    ],
    "resposta": "Alternativa C — x = 17/4, y = −1/4, z = −5/4 e w = 9",
-   "checagem": "Substitua nas matrizes: 2x − y = 34/4 + 1/4 = 35/4 e w + y = 36/4 − 1/4 = 35/4; y − z = −1/4 + 5/4 = 1; 3 − x = 12/4 − 17/4 = −5/4 = z. Todas as posições fecham.",
+   "checagem": "Substitua nas matrizes: 2x − y = 34/4 + 1/4 = 35/4 e w + y = 36/4 − 1/4 = 35/4 | y − z = −1/4 + 5/4 = 1 | 3 − x = 12/4 − 17/4 = −5/4 = z. Todas as posições fecham.",
    "erradas": {
-    "A": "A não confere: com x = −17/4, a posição (2, 2) exige z = 3 − x = 29/4, e a alternativa dá z = −5/4.",
-    "B": "B sai de errar a 1ª conta: w − 1 = 8 feito como w = 8 − 1 = 7; seguindo com w = 7, sai x = 15/4, y = 1/4 e z = −3/4.",
-    "D": "D não confere: a posição (1, 2) (8 = w − 1) fixa w = 9; w não pode ser qualquer valor.",
-    "E": "E não confere: com x = −17/4, a posição (2, 2) exige z = 29/4, não 25/4; e w − 1 = 8 dá w = 9, não −9."
+    "A": "Com x = −17/4, a posição (2, 2) exige z = 3 − x = 3 + 17/4 = 29/4, e a alternativa dá z = −5/4.",
+    "B": "Sai de errar a conta da posição (1, 2): w − 1 = 8 feito como w = 8 − 1 = 7. Seguindo com w = 7, sai x = 15/4, y = 1/4 e z = −3/4. O −1 passa somando: w = 9.",
+    "D": "A posição (1, 2), 8 = w − 1, fixa w = 9: w não pode ser qualquer valor.",
+    "E": "Com x = −17/4, a posição (2, 2) exige z = 3 + 17/4 = 29/4, não 25/4. E w − 1 = 8 dá w = 9, não −9."
    },
    "armadilha": "Na passagem de w − 1 = 8, o −1 vai para o outro lado SOMANDO: quem subtrai chega a w = 7 e à alternativa B, toda coerente com esse erro.",
    "alerta": "",
@@ -586,32 +586,24 @@
   ],
   "quadro": [
    {
-    "linha": "w − 1 = 8 → w = 9",
+    "linha": "2x − y = w + y | 8 = w − 1 | 1 = y − z | z = 3 − x",
+    "nota": "posição por posição"
+   },
+   {
+    "linha": "w − 1 = 8 → w = 8 + 1 → w = 9",
     "nota": "o −1 passa somando"
    },
    {
-    "linha": "z = 3 − x | y = 1 + z = 4 − x",
+    "linha": "y − z = 1 → y = 1 + z → y = 1 + 3 − x → y = 4 − x",
     "nota": "tudo em função de x"
    },
    {
-    "linha": "2x − (4 − x) = 9 + (4 − x)",
-    "nota": "posição (1, 1) com w = 9"
-   },
-   {
-    "linha": "3x − 4 = 13 − x",
-    "nota": "posição (1, 1) arrumada"
-   },
-   {
-    "linha": "3x + x = 13 + 4",
-    "nota": "−x e −4 trocam de lado"
-   },
-   {
-    "linha": "4x = 17",
-    "nota": "junta os termos"
-   },
-   {
-    "linha": "x = 17/4 | y = −1/4 | z = −5/4",
+    "linha": "2x − (4 − x) = 9 + (4 − x) → 3x − 4 = 13 − x → 3x + x = 13 + 4 → 4x = 17 → x = 17/4",
     "nota": "o 4 passa dividindo"
+   },
+   {
+    "linha": "y = 4 − 17/4 = −1/4 | z = 3 − 17/4 = −5/4 | w = 9",
+    "nota": "y e z com x = 17/4"
    }
   ],
   "visual": null,
@@ -629,6 +621,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-pend-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

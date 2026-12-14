@@ -1489,32 +1489,26 @@
    "pista": "Quanto vale det M?",
    "passos": [
     {
-     "faz": "det M",
-     "conta": "x · x − y · y = x² − y²",
-     "porque": "Diagonal menos diagonal.",
+     "faz": "Calcule det M",
+     "conta": "det M = x × x − y × y → det M = x² − y²",
+     "porque": "M tem linhas (x, y) e (y, x). Determinante 2 × 2: produto da diagonal principal menos o da secundária.",
      "tipo": "calcular"
     },
     {
-     "faz": "det M²",
-     "conta": "(x² − y²)²",
-     "porque": "Quadrado do det.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao gabarito",
-     "conta": "(x² − y²)² → alternativa B",
-     "porque": "Forma da alternativa.",
+     "faz": "Eleve ao quadrado",
+     "conta": "det M² = (det M)² → det M² = (x² − y²)²",
+     "porque": "O determinante de um produto de matrizes é o produto dos determinantes: M² = M × M, então det M² = det M × det M. (x² − y²)² é a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — (x² − y²)².",
    "checagem": "Calcule M² direto: [[x² + y², 2xy], [2xy, x² + y²]]; det = (x² + y²)² − 4x²y² = x⁴ − 2x²y² + y⁴ = (x² − y²)².",
    "erradas": {
-    "A": "(x² + y²)² é o quadrado da entrada da diagonal de M², sem tirar 4x²y².",
-    "C": "Quem marca C eleva cada número de M ao quadrado e acha determinante x⁴ − y⁴. Mas M² é M vezes M: seu determinante é o quadrado do de M, (x² − y²)².",
+    "A": "(x² + y²)² é só o produto da diagonal principal de M² = [[x² + y², 2xy], [2xy, x² + y²]]; falta subtrair o da secundária, (2xy)² = 4x²y².",
+    "C": "x⁴ − y⁴ sai de elevar cada elemento de M ao quadrado, [[x², y²], [y², x²]], e calcular x² × x² − y² × y². Mas M² é M vezes M (linha por coluna), e det M² = (det M)² = (x² − y²)².",
     "D": "x⁴ + y⁴ esquece o termo −2x²y²."
    },
-   "armadilha": "Elevar cada termo ao quadrado (x⁴ − y⁴) em vez de elevar o determinante.",
+   "armadilha": "Elevar cada elemento de M ao quadrado e calcular x² × x² − y² × y² = x⁴ − y⁴ leva à alternativa C; o certo é elevar o determinante: (x² − y²)².",
    "alerta": "",
    "essencial": {
     "pede": "det(M²).",
@@ -1530,12 +1524,12 @@
   ],
   "quadro": [
    {
-    "linha": "x² − y²",
-    "nota": "det M"
+    "linha": "det M = x × x − y × y → det M = x² − y²",
+    "nota": "principal menos secundária"
    },
    {
-    "linha": "(x² − y²)²",
-    "nota": "det M²"
+    "linha": "det M² = (det M)² → det M² = (x² − y²)²",
+    "nota": "det do produto"
    }
   ],
   "visual": null,
@@ -1548,7 +1542,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe9d06f5a": {
   "n": "52",
@@ -2035,25 +2032,19 @@
     {
      "faz": "Some as três raízes por Girard",
      "conta": "1 + v + w = −0/1 → 1 + v + w = 0",
-     "porque": "Em z³ − 1 não há termo em z², então a soma das raízes é zero.",
+     "porque": "Pela relação de Girard (liga os coeficientes às raízes), em az³ + bz² + cz + d a soma das raízes é −b/a. Em z³ − 1, o coeficiente de z³ é 1 e o de z² é 0, pois não há termo em z²; as raízes são 1, v e w.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole v + w",
-     "conta": "1 + v + w = 0 → v + w = −1",
+     "conta": "v + w = 0 − 1 → v + w = −1",
      "porque": "O 1 passa para o outro lado subtraindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique P em −1",
-     "conta": "P(−1) = (−1)³ − 1 → −1 − 1 = −2",
-     "porque": "Cubo de número negativo continua negativo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "P(v + w) = −2 → alternativa D",
-     "porque": "O valor pedido é −2.",
+     "faz": "Calcule P(v + w)",
+     "conta": "P(v + w) = P(−1) = (−1)³ − 1 → −1 − 1 → −2",
+     "porque": "Como v + w = −1, P(v + w) é P(−1): troque z por −1 em z³ − 1. Cubo de número negativo continua negativo: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -2061,10 +2052,10 @@
    "checagem": "Pelo produto: Girard também dá 1 · v · w = 1, logo vw = 1. Então (v + w)³ = v³ + w³ + 3vw(v + w) = 1 + 1 + 3 · 1 · (−1) = −1, e P(v + w) = −1 − 1 = −2. Fecha.",
    "erradas": {
     "A": "0 sai de trocar o sinal na soma de Girard: com v + w = 1 (em vez de −1), P(1) = 1 − 1 = 0. A soma das três raízes é 0, então v + w = 0 − 1 = −1.",
-    "B": "Quem marca B troca o cubo da soma pela soma dos cubos: v³ + w³ = 2, e P = 1. Mas as três raízes somam zero, então v + w = −1, e (−1)³ = −1.",
+    "B": "1 sai de trocar o cubo da soma pela soma dos cubos: v e w são raízes de z³ − 1, então v³ = w³ = 1, e v³ + w³ − 1 = 1. Mas P(v + w) = (v + w)³ − 1, com v + w = −1: (−1)³ − 1 = −2.",
     "C": "−1 sai de tomar a soma das três raízes, 0, como se fosse v + w: P(0) = 0 − 1 = −1. Falta descontar a raiz 1."
    },
-   "armadilha": "Esquecer que a raiz 1 entra na soma de Girard: a soma zero é de 1 + v + w, não de v + w.",
+   "armadilha": "Esquecer a raiz 1 na soma de Girard: com v + w = 0, P(0) = 0 − 1 = −1, a alternativa C. A soma zero é de 1 + v + w, então v + w = −1.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de P(v + w) para P(z) = z³ − 1, com v e w as raízes não reais.",
@@ -2088,8 +2079,8 @@
     "nota": "o 1 passa subtraindo"
    },
    {
-    "linha": "P(−1) = (−1)³ − 1 = −2",
-    "nota": "valor pedido"
+    "linha": "−2",
+    "nota": "P(v + w) = P(−1)"
    }
   ],
   "visual": null,
@@ -2102,6 +2093,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

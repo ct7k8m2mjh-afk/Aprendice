@@ -917,48 +917,48 @@
    "passos": [
     {
      "faz": "Troque os sinais dentro dos parênteses",
-     "conta": "(2 − x)(1 − x)¹³ = (−(x − 2)) · (−(x − 1)¹³) → (x − 2)(x − 1)¹³",
+     "conta": "(2 − x)(1 − x)¹³ = (−(x − 2)) × (−(x − 1)¹³) → (x − 2)(x − 1)¹³",
      "porque": "Dois sinais de menos se cancelam. O (1 − x)¹³ vira −(x − 1)¹³ porque a potência é ímpar.",
      "tipo": "calcular"
     },
     {
      "faz": "Fatore o (x − 2) comum",
-     "conta": "x¹³(x − 2) − (x − 2)(x − 1)¹³ → (x − 2)[x¹³ − (x − 1)¹³]",
+     "conta": "p(x) = x¹⁴ − 2x¹³ − (x − 2)(x − 1)¹³ → x¹³(x − 2) − (x − 2)(x − 1)¹³ → (x − 2)[x¹³ − (x − 1)¹³]",
      "porque": "x¹⁴ − 2x¹³ = x¹³(x − 2). As duas parcelas têm (x − 2), que sai em evidência. Uma raiz é 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Expanda o colchete",
      "conta": "x¹³ − (x¹³ − 13x¹² + 78x¹¹ − …) → 13x¹² − 78x¹¹ + …",
-     "porque": "O x¹³ se cancela: o colchete tem grau 12, coeficiente líder 13 e coeficiente seguinte −78.",
+     "porque": "Pelo binômio de Newton, (x − 1)¹³ = x¹³ − 13x¹² + 78x¹¹ − …: o 13 conta de quantos jeitos se escolhe um dos 13 fatores (x − 1) para dar o −1, e 78 = (13 × 12)/2, de quantos jeitos se escolhem dois. O x¹³ se cancela: o colchete tem grau 12, coeficiente líder 13 e coeficiente seguinte −78.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as raízes do colchete",
      "conta": "−(−78)/13 → 6",
-     "porque": "Pela relação de Girard, a soma das 12 raízes do colchete é 78/13.",
+     "porque": "Pela relação de Girard, a soma das raízes é −(coeficiente do 2.º termo)/(coeficiente líder, o que multiplica a maior potência) = −(−78)/13: as 12 raízes do colchete somam 6.",
      "tipo": "calcular"
     },
     {
-     "faz": "Junte a raiz 2 e classifique",
-     "conta": "2 + 6 = 8 = 2³ → alternativa E",
-     "porque": "As 13 raízes somam 8, que é o cubo de 2.",
+     "faz": "Junte a raiz 2",
+     "conta": "2 + 6 → 8",
+     "porque": "As 13 raízes de p são 2 e as 12 do colchete. A soma 8 = 2 × 2 × 2 = 2³ é um cubo perfeito (o cubo de um inteiro): alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — é um cubo perfeito (a soma vale 8 = 2³)",
    "checagem": "Expanda p(x) direto: o x¹⁴ se cancela e sobra 13x¹³ − 104x¹² + …; a soma das raízes é 104/13 = 8, o mesmo valor.",
    "erradas": {
-    "A": "A não confere: os coeficientes de p(x) são inteiros, e a soma das raízes, 104/13 = 8, é racional.",
-    "B": "B não confere: com coeficientes reais, as raízes não reais vêm em pares conjugados, cujas partes imaginárias se anulam na soma. A soma é 8, real.",
-    "C": "C não confere: a soma é 2 (raiz do fator x − 2) mais 78/13 = 6 do colchete, total 8, não 0.",
-    "D": "D não confere: o coeficiente líder de p(x) é 13, não 1, e a soma das raízes dá 104/13 = 8, não 1."
+    "A": "2 + 6 = 8: a soma das raízes é um inteiro, e não um número irracional.",
+    "B": "Com coeficientes reais, as raízes não reais vêm em pares conjugados, e as partes imaginárias se anulam na soma: a soma é 8, real.",
+    "C": "Somando a raiz 2, do fator x − 2, e 78/13 = 6 do colchete, dá 8, e não 0.",
+    "D": "2 + 78/13 = 2 + 6 = 8: a soma das raízes é 8, e não 1."
    },
-   "armadilha": "O x¹⁴ desaparece: o polinômio tem grau 13 e coeficiente líder 13, e quem usa o x¹⁴ − 2x¹³ como se fosse o começo de p(x) erra a soma.",
+   "armadilha": "Achar que, por haver raízes não reais, a soma não é real, alternativa B: com coeficientes reais, as raízes não reais vêm em pares conjugados, as partes imaginárias se anulam e a soma é 8.",
    "alerta": "",
    "essencial": {
     "pede": "Classificar a soma de todas as raízes de p(x).",
-    "chave": "p(x) = (x − 2)[x¹³ − (x − 1)¹³]; soma = 2 + 78/13 = 8 = 2³.",
+    "chave": "p(x) = (x − 2)[x¹³ − (x − 1)¹³] | soma = 2 + 78/13 = 8 = 2³.",
     "cuidado": "Os termos de maior grau se cancelam: ache o grau e o coeficiente líder verdadeiros."
    }
   },
@@ -970,23 +970,23 @@
   ],
   "quadro": [
    {
-    "linha": "(2 − x)(1 − x)¹³ = (x − 2)(x − 1)¹³",
+    "linha": "(x − 2)(x − 1)¹³",
     "nota": "dois sinais trocados"
    },
    {
-    "linha": "p(x) = (x − 2)[x¹³ − (x − 1)¹³]",
-    "nota": "fator comum"
+    "linha": "(x − 2)[x¹³ − (x − 1)¹³]",
+    "nota": "fator comum: uma raiz é 2"
    },
    {
-    "linha": "x¹³ − (x − 1)¹³ = 13x¹² − 78x¹¹ + …",
+    "linha": "13x¹² − 78x¹¹ + …",
     "nota": "o x¹³ some"
    },
    {
-    "linha": "soma no colchete = 78/13 = 6",
-    "nota": "Girard"
+    "linha": "6",
+    "nota": "Girard no colchete"
    },
    {
-    "linha": "2 + 6 = 8 = 2³",
+    "linha": "8",
     "nota": "com a raiz 2"
    }
   ],
@@ -1000,6 +1000,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

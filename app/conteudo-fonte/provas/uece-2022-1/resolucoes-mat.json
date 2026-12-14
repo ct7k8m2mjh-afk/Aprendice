@@ -589,32 +589,32 @@
    "pista": "Compare as colunas de Z depois de calculá-la.",
    "passos": [
     {
-     "faz": "Calcule Z",
-     "conta": "2X = [[4, 2], [0, 6], [2, 0]] | Z = [[8, 4, 18], [0, 0, 6], [4, 2, 8]]",
-     "porque": "Produto 3 × 2 por 2 × 3.",
+     "faz": "Calcule 2X e Z",
+     "conta": "2X = [[4, 2], [0, 6], [2, 0]] | 4 × 2 + 2 × 0 → 8 | 4 × 1 + 2 × 0 → 4 | 4 × 4 + 2 × 1 → 18 | Z = [[8, 4, 18], [0, 0, 6], [4, 2, 8]]",
+     "porque": "X tem linhas (2, 1), (0, 3), (1, 0) e Y tem linhas (2, 1, 4), (0, 0, 1). 2X dobra cada elemento de X. Cada elemento de Z é uma linha de 2X vezes uma coluna de Y, número a número e somando (a conta mostra a 1ª linha). 3 linhas de 2X e 3 colunas de Y dão Z de ordem 3 × 3: quadrada, então tem determinante.",
      "tipo": "calcular"
     },
     {
-     "faz": "Colunas",
-     "conta": "a 2.ª coluna (4, 0, 2) é metade da 1.ª (8, 0, 4)",
-     "porque": "Colunas proporcionais.",
-     "tipo": "localizar"
+     "faz": "Compare as colunas",
+     "conta": "(8, 0, 4) = 2 × (4, 0, 2)",
+     "porque": "A 1ª coluna de Z é o dobro da 2ª. Propriedade: matriz com duas colunas proporcionais tem determinante zero.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Determinante",
-     "conta": "det Z = 0 → alternativa D",
-     "porque": "Colunas proporcionais.",
+     "faz": "Confirme pela 2ª linha",
+     "conta": "det Z = −6 × (8 × 2 − 4 × 4) → −6 × (16 − 16) → −6 × 0 → 0",
+     "porque": "Pelo desenvolvimento de Laplace na 2ª linha, (0, 0, 6), só o 6 conta: ele multiplica o determinante 2 × 2 que sobra ao riscar a linha e a coluna dele, [[8, 4], [4, 2]]. O sinal é − porque está na linha 2 e coluna 3, e 2 + 3 é ímpar. det Z = 0 é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 0.",
    "checagem": "Pelo cofator da 2.ª linha (0, 0, 6): det Z = −6 × det[[8, 4], [4, 2]] = −6 × (16 − 16) = 0.",
    "erradas": {
-    "A": "12 não confere: a 1.ª e a 2.ª colunas de Z são proporcionais, det 0.",
-    "B": "16 não confere: det Z = 0.",
-    "C": "4 não confere: det Z = 0."
+    "A": "A 1ª coluna de Z, (8, 0, 4), é o dobro da 2ª, (4, 0, 2): com colunas proporcionais, det Z = 0, não 12.",
+    "B": "Pela 2ª linha, det Z = −6 × (8 × 2 − 4 × 4) = −6 × 0 = 0, não 16.",
+    "C": "Pela 2ª linha, det Z = −6 × (8 × 2 − 4 × 4) = −6 × 0 = 0, não 4."
    },
-   "armadilha": "Tentar usar det(2X) · det(Y): X e Y não são quadradas e não têm determinante.",
+   "armadilha": "Tentar calcular det(2X) × det(Y): X e Y não são quadradas e não têm determinante; é preciso montar Z primeiro, e ela dá 0.",
    "alerta": "",
    "essencial": {
     "pede": "O determinante de Z.",
@@ -630,16 +630,16 @@
   ],
   "quadro": [
    {
-    "linha": "Z = [[8, 4, 18], [0, 0, 6], [4, 2, 8]]",
-    "nota": "produto"
+    "linha": "2X = [[4, 2], [0, 6], [2, 0]] | 4 × 2 + 2 × 0 → 8 | 4 × 1 + 2 × 0 → 4 | 4 × 4 + 2 × 1 → 18 | Z = [[8, 4, 18], [0, 0, 6], [4, 2, 8]]",
+    "nota": "linha de 2X vezes coluna de Y"
    },
    {
-    "linha": "col 2 = col 1/2",
-    "nota": "proporcionais"
+    "linha": "(8, 0, 4) = 2 × (4, 0, 2)",
+    "nota": "colunas proporcionais"
    },
    {
-    "linha": "0",
-    "nota": "det"
+    "linha": "det Z = −6 × (8 × 2 − 4 × 4) → −6 × (16 − 16) → −6 × 0 → 0",
+    "nota": "Laplace na 2ª linha"
    }
   ],
   "visual": null,
@@ -652,7 +652,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7a36a057": {
   "n": "18",

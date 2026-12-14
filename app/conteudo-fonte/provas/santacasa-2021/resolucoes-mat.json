@@ -548,31 +548,31 @@
     {
      "faz": "Total de quadrantes",
      "conta": "17 + 12 + 8 + 5 + 5 + 3 = 50 m²",
-     "porque": "Soma de Q.",
+     "porque": "Q diz quantos quadrantes têm cada quantidade de bromélias; somando Q, contam-se todos os quadrantes. Cada quadrante tem 1 m², então a área estudada é 50 m².",
      "tipo": "calcular"
     },
     {
      "faz": "Total de bromélias",
-     "conta": "Bᵗ · Q = 0 × 17 + 1 × 12 + 2 × 8 + 3 × 5 + 4 × 5 + 5 × 3 = 78",
-     "porque": "Linha 1 × 6 vezes coluna 6 × 1.",
+     "conta": "Bᵗ × Q = 0 × 17 + 1 × 12 + 2 × 8 + 3 × 5 + 4 × 5 + 5 × 3 = 78",
+     "porque": "Bᵗ é a transposta de B: a coluna B deitada como linha (1 linha e 6 colunas). Linha vezes coluna multiplica posição a posição e soma: cada número de bromélias vezes quantos quadrantes o têm dá o total de bromélias, 78.",
      "tipo": "calcular"
     },
     {
      "faz": "Média",
-     "conta": "Bᵗ · Q/50 = 0,02 · Bᵗ · Q → alternativa A",
-     "porque": "1/50 = 0,02.",
+     "conta": "(Bᵗ × Q)/50 → (1/50) × Bᵗ × Q → 0,02 × Bᵗ × Q",
+     "porque": "Média por m² é o total de bromélias dividido pela área, 50 quadrantes de 1 m². Dividir por 50 é multiplicar por 1/50 = 0,02: é a alternativa A (78/50 = 1,56 bromélia por m²).",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 0,02 · Bᵗ · Q",
    "checagem": "Ordens das matrizes: Bᵗ é 1 × 6 e Q é 6 × 1, então Bᵗ · Q é 1 × 1, um número (78), e 0,02 × 78 = 1,56 bromélia por m².",
    "erradas": {
-    "B": "B⁻¹ não existe: B é uma matriz coluna (6 × 1), não quadrada.",
-    "C": "Q⁻¹ não existe: Q é uma matriz coluna, não quadrada.",
-    "D": "B · Qᵗ é 6 × 6, uma matriz, não um número; e 0,3 não é 1/50.",
-    "E": "B · Qᵗ é uma matriz 6 × 6, não o número total de bromélias."
+    "B": "B⁻¹ não existe: só matriz quadrada (mesmo número de linhas e colunas) tem inversa, e B é 6 × 1. Além disso, a média divide o total por 50, e aqui se multiplica por 50.",
+    "C": "Q⁻¹ não existe: só matriz quadrada (mesmo número de linhas e colunas) tem inversa, e Q é 6 × 1. Além disso, a média divide o total por 50, e aqui se multiplica por 50.",
+    "D": "Usa B × Qᵗ, coluna vezes linha, (6 × 1) × (1 × 6), que dá uma matriz 6 × 6, não o total de bromélias; e 0,3 não é 1/50 = 0,02.",
+    "E": "Acerta o 0,02 (1/50), mas transpõe Q em vez de B: B × Qᵗ é (6 × 1) × (1 × 6), uma matriz 6 × 6 com cada produto separado, e não a soma 78 de Bᵗ × Q."
    },
-   "armadilha": "Multiplicar B · Qᵗ (coluna vezes linha), que dá uma matriz 6 × 6.",
+   "armadilha": "Transpor Q em vez de B: B × Qᵗ é coluna vezes linha, (6 × 1) × (1 × 6), e dá uma matriz 6 × 6, não a soma 78; quem faz isso marca a alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "A operação que dá a média por m².",
@@ -589,15 +589,15 @@
   "quadro": [
    {
     "linha": "17 + 12 + 8 + 5 + 5 + 3 = 50 m²",
-    "nota": "Total de quadrantes"
+    "nota": "total de quadrantes"
    },
    {
-    "linha": "Bᵗ · Q = 0 × 17 + 1 × 12 + 2 × 8 + 3 × 5 + 4 × 5 + 5 × 3 = 78",
-    "nota": "Total de bromélias"
+    "linha": "Bᵗ × Q = 0 × 17 + 1 × 12 + 2 × 8 + 3 × 5 + 4 × 5 + 5 × 3 = 78",
+    "nota": "total de bromélias"
    },
    {
-    "linha": "Bᵗ · Q/50 = 0,02 · Bᵗ · Q",
-    "nota": "Média"
+    "linha": "(Bᵗ × Q)/50 → (1/50) × Bᵗ × Q → 0,02 × Bᵗ × Q",
+    "nota": "média por m²"
    }
   ],
   "visual": null,
@@ -610,6 +610,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

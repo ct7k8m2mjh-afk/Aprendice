@@ -118,14 +118,14 @@
    "passos": [
     {
      "faz": "Calcule B²",
-     "conta": "linha 1: (−1)(−1) + 0 · 3 = 1 | (−1) · 0 + 0 · 3 = 0\nlinha 2: 3(−1) + 3 · 3 = 6 | 3 · 0 + 3 · 3 = 9",
-     "porque": "Cada elemento é a soma dos produtos da linha da primeira pela coluna da segunda.",
+     "conta": "linha 1: (−1) × (−1) + 0 × 3 = 1 | (−1) × 0 + 0 × 3 = 0\nlinha 2: 3 × (−1) + 3 × 3 = 6 | 3 × 0 + 3 × 3 = 9",
+     "porque": "No print, B tem 1ª linha −1 e 0 e 2ª linha 3 e 3; A tem 1ª linha 2 e p − 6 e 2ª linha 3 e p. B² é B × B: cada elemento é a linha de B vezes a coluna de B, termo a termo, somando; não é o quadrado de cada número.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule A + B",
-     "conta": "1 | p − 6\n6 | p + 3",
-     "porque": "Soma de matrizes é posição por posição: 2 − 1 = 1, 3 + 3 = 6.",
+     "conta": "linha 1: 2 + (−1) = 1 | (p − 6) + 0 = p − 6\nlinha 2: 3 + 3 = 6 | p + 3",
+     "porque": "Soma de matrizes é posição por posição: cada número de A mais o número de B na mesma posição.",
      "tipo": "calcular"
     },
     {
@@ -136,20 +136,20 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "p = 6 → alternativa E",
-     "porque": "As duas condições concordam, então p = 6 é a resposta.",
+     "conta": "",
+     "porque": "As duas condições dão p = 6: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 6.",
    "checagem": "Substitua p = 6: A = [[2, 0], [3, 6]] e A + B = [[1, 0], [6, 9]], igual a B². Com qualquer outro p, a posição da linha 1, coluna 2 deixa de ser 0.",
    "erradas": {
-    "A": "Quem marca A compara posições diferentes. Iguala p + 3 ao 6 de B², mas esse 6 fica na linha 2, coluna 1. O p + 3 está na linha 2, coluna 2, onde B² vale 9. Logo p = 6.",
+    "A": "Sai de igualar posições diferentes: p + 3 = 6 → p = 3. Mas o 6 de B² fica na linha 2, coluna 1, e o p + 3 está na linha 2, coluna 2, onde B² vale 9: p + 3 = 9 dá p = 6.",
     "B": "4 não confere: com p = 4, a posição (1, 2) de A + B vale −2, e em B² ela vale 0.",
     "C": "2 não confere: com p = 2, a posição (1, 2) de A + B vale −4, e em B² ela vale 0.",
     "D": "5 não confere: com p = 5, a posição (1, 2) de A + B vale −1, e em B² ela vale 0."
    },
-   "armadilha": "Elevar cada elemento de B ao quadrado em vez de multiplicar B por B: a posição (2, 1) daria 9 em vez de 6.",
+   "armadilha": "Igualar posições diferentes: quem iguala p + 3 (linha 2, coluna 2 de A + B) ao 6 de B² (linha 2, coluna 1) acha p = 3 e marca a alternativa A; na mesma posição, B² vale 9, e p + 3 = 9 dá p = 6.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de p que faz B² = A + B.",
@@ -165,40 +165,28 @@
   ],
   "quadro": [
    {
-    "linha": "(−1)(−1) + 0 · 3 = 1",
-    "nota": "B², linha 1 coluna 1"
+    "linha": "linha 1: (−1) × (−1) + 0 × 3 = 1 | (−1) × 0 + 0 × 3 = 0",
+    "nota": "B², linha 1"
    },
    {
-    "linha": "(−1) · 0 + 0 · 3 = 0",
-    "nota": "B², linha 1 coluna 2"
+    "linha": "linha 2: 3 × (−1) + 3 × 3 = 6 | 3 × 0 + 3 × 3 = 9",
+    "nota": "B², linha 2"
    },
    {
-    "linha": "3(−1) + 3 · 3 = 6",
-    "nota": "B², linha 2 coluna 1"
+    "linha": "linha 1: 2 + (−1) = 1 | (p − 6) + 0 = p − 6",
+    "nota": "A + B, linha 1"
    },
    {
-    "linha": "3 · 0 + 3 · 3 = 9",
-    "nota": "B², linha 2 coluna 2"
+    "linha": "linha 2: 3 + 3 = 6 | p + 3",
+    "nota": "A + B, linha 2"
    },
    {
-    "linha": "A + B = (1 | p − 6; 6 | p + 3)",
-    "nota": "soma A e B"
+    "linha": "p − 6 = 0 → p = 6",
+    "nota": "iguala a posição (1, 2)"
    },
    {
-    "linha": "p − 6 = 0",
-    "nota": "iguala posição (1, 2)"
-   },
-   {
-    "linha": "p = 6",
-    "nota": "isola p"
-   },
-   {
-    "linha": "p + 3 = 9",
-    "nota": "iguala posição (2, 2)"
-   },
-   {
-    "linha": "p = 6",
-    "nota": "confirma p"
+    "linha": "p + 3 = 9 → p = 6",
+    "nota": "iguala a posição (2, 2)"
    }
   ],
   "visual": null,
@@ -211,7 +199,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0eea1b22": {
   "n": "38",

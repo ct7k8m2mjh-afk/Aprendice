@@ -145,39 +145,21 @@
    "pista": "Escreva primeiro a diagonal principal e reconheça o produto notável.",
    "passos": [
     {
-     "faz": "Escreva a diferença das diagonais",
-     "conta": "det A = (a − b)(a + b) − a·a",
-     "porque": "Principal menos secundária.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Use a soma pela diferença",
-     "conta": "(a − b)(a + b) − a² → a² − b² − a²",
-     "porque": "O produto da soma pela diferença dá o quadrado do primeiro menos o quadrado do segundo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Cancele os a²",
-     "conta": "a² − b² − a² → −b²",
-     "porque": "O a² e o −a² se anulam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "det A = −b² → alternativa C",
-     "porque": "Só a C traz −b².",
+     "faz": "Calcule principal menos secundária",
+     "conta": "det A = (a − b) × (a + b) − a × a → det A = a² − b² − a² → det A = −b²",
+     "porque": "A tem linhas (a − b, a) e (a, a + b). Determinante 2 × 2: produto da diagonal principal menos o da secundária. (a − b)(a + b) é o produto da soma pela diferença, que dá a² − b²; depois a² e −a² se anulam. −b² é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — det A = −b².",
    "checagem": "Caso particular: a = 2 e b = 1 dá A = [[1, 2], [2, 3]], det = 3 − 4 = −1 = −1².",
    "erradas": {
-    "A": "a² não confere: com a = 1 e b = 0 a matriz é [[1, 1], [1, 1]], det = 0, e A dá 1.",
-    "B": "b² sai de inverter a ordem da subtração: a·a − (a − b)(a + b) = a² − (a² − b²) = b².",
-    "D": "−a² não confere: com a = 1 e b = 0, det = 0, e D dá −1.",
-    "E": "a² + b² não confere: com a = 1 e b = 0, det = 0, e E dá 1."
+    "A": "Com a = 1 e b = 0, a matriz fica [[1, 1], [1, 1]] e o determinante vale 1 − 1 = 0, mas a² dá 1.",
+    "B": "b² sai de inverter a ordem da subtração: a × a − (a − b)(a + b) = a² − (a² − b²) = b².",
+    "D": "Com a = 1 e b = 0, a matriz fica [[1, 1], [1, 1]] e o determinante vale 1 − 1 = 0, mas −a² dá −1.",
+    "E": "Com a = 1 e b = 0, a matriz fica [[1, 1], [1, 1]] e o determinante vale 1 − 1 = 0, mas a² + b² dá 1."
    },
-   "armadilha": "Fazer secundária menos principal e chegar a b², com o sinal trocado.",
+   "armadilha": "Fazer secundária menos principal, a × a − (a − b)(a + b), dá b², a alternativa B; o determinante é principal menos secundária e dá −b².",
    "alerta": "",
    "essencial": {
     "pede": "O det da matriz 2×2 com a e b.",
@@ -193,16 +175,8 @@
   ],
   "quadro": [
    {
-    "linha": "det A = (a − b)(a + b) − a·a",
+    "linha": "det A = (a − b) × (a + b) − a × a → det A = a² − b² − a² → det A = −b²",
     "nota": "principal menos secundária"
-   },
-   {
-    "linha": "det A = a² − b² − a²",
-    "nota": "soma pela diferença"
-   },
-   {
-    "linha": "det A = −b²",
-    "nota": "a² cancelado"
    }
   ],
   "visual": null,
@@ -215,7 +189,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pda8489db": {
   "n": "58",

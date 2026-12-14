@@ -983,36 +983,42 @@
    "pista": "Expanda a(a + 3r) − (a + r)(a + 2r).",
    "passos": [
     {
-     "faz": "Expanda",
-     "conta": "a² + 3ar − (a² + 3ar + 2r²)",
-     "porque": "Distributiva.",
+     "faz": "Escreva os termos da PA",
+     "conta": "b = a + r | c = a + 2r | d = a + 3r",
+     "porque": "Numa progressão aritmética (PA) cada termo é o anterior mais a razão r, um número fixo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Simplifique",
-     "conta": "D = −2r²",
-     "porque": "Os termos com a somem.",
+     "faz": "Monte o determinante",
+     "conta": "D = a × d − b × c → D = a × (a + 3r) − (a + r) × (a + 2r)",
+     "porque": "Determinante 2 × 2: produto da diagonal principal (a e d) menos o da secundária (b e c).",
      "tipo": "calcular"
     },
     {
-     "faz": "Razão pedida",
-     "conta": "D/r² = −2 → alternativa B",
-     "porque": "r ≠ 0.",
+     "faz": "Expanda e simplifique",
+     "conta": "D = a² + 3ar − (a² + 2ar + ar + 2r²) → D = a² + 3ar − a² − 3ar − 2r² → D = −2r²",
+     "porque": "Distributiva: cada termo de um parêntese multiplica cada termo do outro (r × 2r = 2r²); o menos troca o sinal de tudo no parêntese, e a² e 3ar se cancelam.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Divida por r²",
+     "conta": "D/r² = −2r²/r² → D/r² = −2",
+     "porque": "Como r ≠ 0, dá para dividir, e r² se cancela: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — −2.",
-   "checagem": "Teste com a PA 1, 2, 3, 4 (r = 1): D = 1 × 4 − 2 × 3 = −2; D/r² = −2.",
+   "checagem": "Teste com a PA 1, 2, 3, 4 (r = 1): D = 1 × 4 − 2 × 3 = −2 | D/r² = −2.",
    "erradas": {
-    "A": "Quem marca A erra a conta de bc = (a + r)(a + 2r): faz r · 2r = r² e chega a a² + 3ar + r². Aí D = −r² e D/r² = −1. O certo é r · 2r = 2r², logo D = −2r².",
-    "C": "Quem marca C soma os números de r e 2r em vez de multiplicar: faz r · 2r = 3r² e escreve bc = (a + r)(a + 2r) = a² + 3ar + 3r². Aí D = −3r². O certo é 1 · 2 = 2, logo D = −2r².",
-    "D": "−4 não confere: com 1, 2, 3, 4, D = −2."
+    "A": "−1 sai de errar a conta de bc = (a + r)(a + 2r): fazer r × 2r = r² e chegar a a² + 3ar + r². Aí D = −r² e D/r² = −1. O certo é r × 2r = 2r², logo D = −2r².",
+    "C": "−3 não confere: na PA 1, 2, 3, 4 (r = 1), D = 1 × 4 − 2 × 3 = −2, e D/r² = −2.",
+    "D": "−4 não confere: na PA 1, 2, 3, 4 (r = 1), D = 1 × 4 − 2 × 3 = −2, e D/r² = −2."
    },
-   "armadilha": "Errar o produto (a + r)(a + 2r) = a² + 3ar + 2r².",
+   "armadilha": "Fazer r × 2r = r² ao expandir (a + r)(a + 2r): sai D = −r² e a alternativa A (−1). O certo é r × 2r = 2r².",
    "alerta": "",
    "essencial": {
     "pede": "D/r².",
-    "chave": "D = −2r²; D/r² = −2.",
+    "chave": "D = −2r² | D/r² = −2.",
     "cuidado": "O valor de a não importa."
    }
   },
@@ -1024,16 +1030,16 @@
   ],
   "quadro": [
    {
-    "linha": "a² + 3ar − a² − 3ar − 2r²",
-    "nota": "expansão"
+    "linha": "D = a × d − b × c → D = a × (a + 3r) − (a + r) × (a + 2r)",
+    "nota": "det 2 × 2"
    },
    {
-    "linha": "−2r²",
-    "nota": "D"
+    "linha": "D = a² + 3ar − (a² + 2ar + ar + 2r²) → D = a² + 3ar − a² − 3ar − 2r² → D = −2r²",
+    "nota": "distributiva"
    },
    {
-    "linha": "−2",
-    "nota": "D/r²"
+    "linha": "D/r² = −2r²/r² → D/r² = −2",
+    "nota": "r² se cancela"
    }
   ],
   "visual": null,
@@ -1046,7 +1052,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P226ca37e": {
   "n": "30",

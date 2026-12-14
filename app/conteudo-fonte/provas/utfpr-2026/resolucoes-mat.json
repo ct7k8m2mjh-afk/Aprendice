@@ -503,48 +503,47 @@
    "passos": [
     {
      "faz": "Monte A pela lei de formação",
-     "conta": "a11 = 1 + 2 = 3 | a12 = 1 + 4 = 5 | a21 = 4 + 2 = 6 | a22 = 4 + 4 = 8 → A = [3  5 ; 6  8]",
-     "porque": "i é a linha e j a coluna; i² vem da linha e 2j da coluna.",
+     "conta": "a11 = 1² + 2 × 1 = 3 | a12 = 1² + 2 × 2 = 5 | a21 = 2² + 2 × 1 = 6 | a22 = 2² + 2 × 2 = 8",
+     "porque": "A lei do enunciado é aij = i² + 2j, em que i é a linha e j a coluna: eleve a linha ao quadrado e some o dobro da coluna. Fica A = [3  5 ; 6  8].",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule det A",
-     "conta": "det A = 3 · 8 − 5 · 6 → 24 − 30 → −6",
-     "porque": "Diagonal principal menos diagonal secundária.",
+     "conta": "det A = 3 × 8 − 5 × 6 = 24 − 30 = −6",
+     "porque": "Determinante 2 × 2: produto da diagonal principal menos o produto da diagonal secundária.",
      "tipo": "calcular"
     },
     {
      "faz": "Use as propriedades para as três parcelas",
-     "conta": "det B = det A^t = −6 | det(2A) = 2² · (−6) = −24 | det C = (−6)² = 36",
-     "porque": "Transpor não muda; o 2 sai de cada uma das duas linhas, por isso 2²; e det(A·A) = det A · det A.",
+     "conta": "det B = det A^t = −6 | det(2A) = 2² × (−6) = −24 | det C = (−6)² = 36",
+     "porque": "O enunciado dá B = A^t e C = A² = A × A. Transpor (trocar linhas por colunas) não muda o determinante. Em 2A o 2 multiplica cada uma das duas linhas, e cada uma põe um 2 para fora: sai 2². E o determinante de um produto é o produto dos determinantes: (−6) × (−6) = 36.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a expressão pedida",
-     "conta": "−6 + (−24) − 36 → −30 − 36 → −66",
-     "porque": "det(B) + det(2A) − det(C), com cada sinal no lugar.",
+     "conta": "det(B) + det(2A) − det(C) = −6 + (−24) − 36 = −66",
+     "porque": "Cada parcela entra com o sinal da expressão pedida: det(C) é subtraído.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "−66 → alternativa E",
-     "porque": "É o valor da expressão pedida.",
+     "porque": "−66 é o valor da expressão pedida: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — −66",
-   "checagem": "Calcule as matrizes direto: 2A = [6  10 ; 12  16], det = 96 − 120 = −24; A² = [39  55 ; 66  94], det = 3666 − 3630 = 36. As parcelas batem com as propriedades: −6 − 24 − 36 = −66.",
+   "checagem": "Calcule as matrizes direto: 2A = [6  10 ; 12  16], det = 96 − 120 = −24 | A² = [39  55 ; 66  94], det = 3666 − 3630 = 36. As parcelas batem com as propriedades: −6 − 24 − 36 = −66.",
    "erradas": {
-    "A": "A sai de calcular det A com a diagonal trocada, 5 · 6 − 3 · 8 = 6: então 6 + 4 · 6 − 36 = −6.",
-    "B": "B não confere: det(B) = −6 e det(2A) = −24 são negativos e det(C) = 36 entra subtraindo, então a expressão tem de ser negativa.",
-    "C": "C sai de parar em det(2A) = 4 · (−6) = −24, sem somar det(B) nem subtrair det(C).",
-    "D": "D não confere: tem o sinal trocado; as três parcelas, −6, −24 e −36, são todas negativas e somam −66."
+    "A": "−6 sai de calcular det A com as diagonais trocadas, 5 × 6 − 3 × 8 = 6: então det(B) + det(2A) − det(C) = 6 + 4 × 6 − 36 = −6. O certo é det A = 3 × 8 − 5 × 6 = −6.",
+    "B": "24 é positivo, mas det(B) = −6 e det(2A) = −24 são negativos e det(C) = 36 entra subtraindo: −6 + (−24) − 36 = −66.",
+    "C": "−24 é só a parcela det(2A) = 4 × (−6): falta somar det(B) = −6 e subtrair det(C) = 36, e o total é −66.",
+    "D": "66 é positivo, mas as três parcelas são negativas: det(B) = −6, det(2A) = −24 e −det(C) = −36, que somam −66."
    },
-   "armadilha": "Achar que det(2A) = 2·det A: numa matriz 2×2 o fator 2 sai das duas linhas, e o determinante fica multiplicado por 4.",
+   "armadilha": "Calcular det A com as diagonais trocadas, 5 × 6 − 3 × 8 = 6, leva a 6 + 4 × 6 − 36 = −6, a alternativa A. O certo é 3 × 8 − 5 × 6 = −6, e a expressão vale −66.",
    "alerta": "",
    "essencial": {
     "pede": "det(A^t) + det(2A) − det(A²), com a_ij = i² + 2j.",
-    "chave": "A = [3  5 ; 6  8], det A = −6; parcelas −6, −24 e 36: total −66.",
+    "chave": "A = [3  5 ; 6  8] e det A = −6. As parcelas são −6, −24 e 36: total −66.",
     "cuidado": "det(2A) = 4·det A na ordem 2, e det(A²) = (det A)² é positivo."
    }
   },
@@ -556,11 +555,11 @@
   ],
   "quadro": [
    {
-    "linha": "A = [3  5 ; 6  8]",
-    "nota": "a_ij = i² + 2j"
+    "linha": "a11 = 1² + 2 × 1 = 3 | a12 = 1² + 2 × 2 = 5 | a21 = 2² + 2 × 1 = 6 | a22 = 2² + 2 × 2 = 8",
+    "nota": "aij = i² + 2j"
    },
    {
-    "linha": "det A = 24 − 30 = −6",
+    "linha": "det A = 3 × 8 − 5 × 6 = 24 − 30 = −6",
     "nota": "diagonal principal menos secundária"
    },
    {
@@ -568,15 +567,15 @@
     "nota": "transpor não muda o determinante"
    },
    {
-    "linha": "det(2A) = 2² · (−6) = −24",
+    "linha": "det(2A) = 2² × (−6) = −24",
     "nota": "o 2 sai das duas linhas"
    },
    {
     "linha": "det C = (−6)² = 36",
-    "nota": "det(A·A) = det A · det A"
+    "nota": "det(A × A) = det A × det A"
    },
    {
-    "linha": "−6 + (−24) − 36 = −66",
+    "linha": "det(B) + det(2A) − det(C) = −6 + (−24) − 36 = −66",
     "nota": "expressão pedida"
    }
   ],
@@ -590,6 +589,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

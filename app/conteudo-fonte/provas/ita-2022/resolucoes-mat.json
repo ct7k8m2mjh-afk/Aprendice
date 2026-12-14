@@ -1231,48 +1231,47 @@
    "passos": [
     {
      "faz": "Teste I com duas inversíveis",
-     "conta": "(1 1; 0 1)(1 0; 1 1) = (2 1; 1 1) ; (1 0; 1 1)(1 1; 0 1) = (1 1; 1 2)",
-     "porque": "As duas matrizes têm determinante 1, logo são inversíveis, e mesmo assim AB ≠ BA. I é falsa.",
+     "conta": "(1 1; 0 1)(1 0; 1 1) = (2 1; 1 1) | (1 0; 1 1)(1 1; 0 1) = (1 1; 1 2)",
+     "porque": "Com A = (1 1; 0 1) e B = (1 0; 1 1): as duas têm determinante 1 × 1 − 1 × 0 = 1 ≠ 0, logo são inversíveis (têm inversa). Cada casa do produto é uma linha da 1ª vezes uma coluna da 2ª, somando. AB ≠ BA mesmo assim: I é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste II com matrizes de zeros e uns",
-     "conta": "A = (1 0; 0 0), B = (0 0; 1 0) → AB = (0 0; 0 0) ; BA = (0 0; 1 0)",
-     "porque": "AB = 0 não obriga BA = 0, porque a ordem do produto muda tudo. II é falsa.",
+     "conta": "(1 0; 0 0)(0 0; 1 0) = (0 0; 0 0) | (0 0; 1 0)(1 0; 0 0) = (0 0; 1 0)",
+     "porque": "Com A = (1 0; 0 0) e B = (0 0; 1 0), AB é a matriz nula, mas BA não: a ordem do produto muda o resultado. II é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Aplique determinante na III",
-     "conta": "det(Aᵀ) = det(−A²) → det A = (−1)ⁿ (det A)² → det A = (−1)ⁿ",
-     "porque": "Como A é inversível, det A ≠ 0 e dá para dividir por det A. O resultado depende de n.",
+     "conta": "det(Aᵀ) = det(−A²) → det A = (−1)ⁿ × (det A)² → 1 = (−1)ⁿ × det A → det A = (−1)ⁿ",
+     "porque": "AT no enunciado é a transposta Aᵀ (linhas trocadas por colunas), que tem o mesmo determinante de A. O sinal de menos multiplica as n linhas de A², então sai como (−1)ⁿ; e det(A²) = (det A)². Como A é inversível, det A ≠ 0 e dá para dividir por det A; e 1/(−1)ⁿ = (−1)ⁿ. O resultado depende de n.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache um contraexemplo para III com n = 2",
-     "conta": "A = (1/2   √3/2; −√3/2   1/2) → Aᵀ = −A² e det A = 1/4 + 3/4 = 1",
-     "porque": "É uma rotação de 120° com o sinal trocado; a conta confirma Aᵀ = −A², e o determinante é 1, não −1. III é falsa.",
+     "conta": "A² = (−1/2  √3/2; −√3/2  −1/2) | −A² = (1/2  −√3/2; √3/2  1/2) = Aᵀ | det A = 1/2 × 1/2 − (√3/2) × (−√3/2) = 1/4 + 3/4 = 1",
+     "porque": "Tome A = (1/2  √3/2; −√3/2  1/2). Multiplicando A por ela mesma (por exemplo, 1/2 × 1/2 + (√3/2) × (−√3/2) = −1/2) e trocando os sinais, sai exatamente Aᵀ. Com n = 2, det A = (−1)² = 1, e a conta confirma 1, não −1: III é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "I, II e III falsas → nenhuma afirmação → alternativa E",
-     "porque": "As três caem com contraexemplos 2 × 2.",
+     "porque": "As três afirmações caem com contraexemplos 2 × 2: nenhuma é verdadeira, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — nenhuma das afirmações é verdadeira",
    "checagem": "Em III, com n ímpar a regra dá det A = −1 (A = −I de ordem 3 cumpre Aᵀ = −A²), mas com n par dá +1. Como a afirmação vale para todo n ≥ 2, basta o caso n = 2 para derrubá-la.",
    "erradas": {
-    "A": "A não confere: I cai com (1 1; 0 1) e (1 0; 1 1), ambas de determinante 1 e com AB ≠ BA.",
-    "B": "B não confere: II cai com A = (1 0; 0 0) e B = (0 0; 1 0), em que AB = 0 mas BA = (0 0; 1 0).",
-    "C": "C sai de fazer III só com n ímpar: det A = (−1)ⁿ dá −1 quando n é ímpar, mas dá +1 quando n é par.",
-    "D": "D junta dois erros: I cai com duas inversíveis que não comutam, e III só vale para n ímpar (com n = 2, det A = 1)."
+    "A": "Apenas I exige que duas matrizes inversíveis sempre comutem. Não é assim: (1 1; 0 1) e (1 0; 1 1) têm determinante 1, são inversíveis, e os produtos nas duas ordens dão (2 1; 1 1) e (1 1; 1 2). I é falsa.",
+    "B": "Apenas II trata matrizes como números, em que ab = 0 dá ba = 0. Com (1 0; 0 0) e (0 0; 1 0), o produto numa ordem é a matriz nula, mas na outra dá (0 0; 1 0). II é falsa.",
+    "C": "Apenas III sai de tratar det(−A²) como −det(A²): fica det A = −(det A)², e det A = −1 para todo n. Mas o sinal sai elevado a n: det A = (−1)ⁿ, e com n = 2 dá det A = 1. III é falsa.",
+    "D": "Apenas I e III junta dois enganos: duas inversíveis podem não comutar, como (1 1; 0 1) e (1 0; 1 1), e det A = (−1)ⁿ vale 1 com n = 2, não −1."
    },
-   "armadilha": "Tratar det(−A²) como −det(A²), esquecendo que o sinal sai elevado a n: (−1)ⁿ.",
+   "armadilha": "Tratar det(−A²) como −det(A²), esquecendo que o sinal sai elevado a n, dá det A = −1 para todo n e leva à alternativa C (apenas III). Com n = 2, (−1)² = 1 e det A = 1.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das três afirmações sobre matrizes n × n são verdadeiras.",
-    "chave": "Contraexemplos 2 × 2 derrubam I e II; em III, det A = (−1)ⁿ, que é +1 para n par.",
+    "chave": "Contraexemplos 2 × 2 derrubam I e II. Em III, det A = (−1)ⁿ, que é +1 para n par.",
     "cuidado": "det(kA) = kⁿ det(A): o fator sai elevado à ordem da matriz."
    }
   },
@@ -1284,20 +1283,20 @@
   ],
   "quadro": [
    {
-    "linha": "(1 1; 0 1)(1 0; 1 1) = (2 1; 1 1) ≠ (1 1; 1 2)",
+    "linha": "(1 1; 0 1)(1 0; 1 1) = (2 1; 1 1) | (1 0; 1 1)(1 1; 0 1) = (1 1; 1 2)",
     "nota": "I falsa"
    },
    {
-    "linha": "(1 0; 0 0)(0 0; 1 0) = 0, mas (0 0; 1 0)(1 0; 0 0) ≠ 0",
+    "linha": "(1 0; 0 0)(0 0; 1 0) = (0 0; 0 0) | (0 0; 1 0)(1 0; 0 0) = (0 0; 1 0)",
     "nota": "II falsa"
    },
    {
-    "linha": "det A = (−1)ⁿ (det A)² → det A = (−1)ⁿ",
+    "linha": "det(Aᵀ) = det(−A²) → det A = (−1)ⁿ × (det A)² → 1 = (−1)ⁿ × det A → det A = (−1)ⁿ",
     "nota": "determinante dos dois lados"
    },
    {
-    "linha": "n = 2 → det A = 1 ≠ −1",
-    "nota": "III falsa"
+    "linha": "det A = 1/2 × 1/2 − (√3/2) × (−√3/2) = 1/4 + 3/4 = 1",
+    "nota": "n = 2: III falsa"
    }
   ],
   "visual": null,
@@ -1310,7 +1309,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1e9413bb": {
   "n": "43",

@@ -584,14 +584,14 @@
    "passos": [
     {
      "faz": "Monte A pela lei de formação",
-     "conta": "aᵢⱼ = 2i + j → A = (3 4; 5 6; 7 8)",
-     "porque": "Linha 1: 2 + 1 = 3 e 2 + 2 = 4; linha 2: 5 e 6; linha 3: 7 e 8. A 3ª linha bate com a de B.",
+     "conta": "a₁₁ = 2 × 1 + 1 = 3 | a₁₂ = 2 × 1 + 2 = 4 | a₂₁ = 2 × 2 + 1 = 5 | a₂₂ = 2 × 2 + 2 = 6 | a₃₁ = 2 × 3 + 1 = 7 | a₃₂ = 2 × 3 + 2 = 8",
+     "porque": "aᵢⱼ é o elemento da linha i e coluna j; A é 3 × 2: 3 linhas e 2 colunas. Em cada posição, troca-se i pelo número da linha e j pelo da coluna na lei 2i + j. A 3ª linha, 7 e 8, já é igual à 3ª linha de B.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache y pela posição (1, 2)",
      "conta": "y + 1 = 4 → y = 4 − 1 → y = 3",
-     "porque": "Só aparece y nessa posição; o 1 passa subtraindo.",
+     "porque": "Duas matrizes são iguais quando cada elemento de uma é igual ao da mesma posição na outra. Na posição (1, 2), linha 1 e coluna 2, B tem y + 1 e A tem a₁₂ = 4. Só aparece y; o 1 que soma passa para o outro lado subtraindo.",
      "tipo": "calcular"
     },
     {
@@ -608,20 +608,20 @@
     },
     {
      "faz": "Confira a posição (1, 1) e conclua",
-     "conta": "−x − 2z = −3 + 6 = 3, confere → x = 3, y = 3, z = −3 → alternativa C",
-     "porque": "A posição que sobrou também fecha, então os três valores servem juntos.",
+     "conta": "−x − 2z = −3 − 2 × (−3) = −3 + 6 = 3",
+     "porque": "Na posição (1, 1), A tem a₁₁ = 3, e a conta também dá 3: os três valores servem juntos. x = 3, y = 3 e z = −3 é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — x = 3, y = 3 e z = −3",
-   "checagem": "Substitua em B: −3 − 2(−3) = 3 ; 3 + 1 = 4 ; 2 · 3 − 3/3 = 5 ; 3 − (−3) = 6 ; 7 ; 8. Sai (3 4; 5 6; 7 8), que é A.",
+   "checagem": "Substitua em B: −3 − 2 × (−3) = 3 | 3 + 1 = 4 | 2 × 3 − 3/3 = 5 | 3 − (−3) = 6 | 7 | 8. Sai a matriz de linhas 3 e 4, 5 e 6, 7 e 8, que é A.",
    "erradas": {
-    "A": "A não confere: y = 1 dá y + 1 = 2, mas a₁₂ = 2 · 1 + 2 = 4.",
-    "B": "B não confere: y = 2 dá y + 1 = 3, mas a₁₂ = 4.",
-    "D": "D não confere: y = 4 dá y + 1 = 5, mas a₁₂ = 4; e −x − 2z = −4 + 8 = 4, não 3.",
-    "E": "E não confere: y = 5 dá y + 1 = 6, mas a₁₂ = 4."
+    "A": "Com y = 1, a posição (1, 2) de B vale y + 1 = 2, mas a₁₂ = 2 × 1 + 2 = 4: as matrizes não ficam iguais.",
+    "B": "Quem esquece o 2 da lei e usa aᵢⱼ = i + j acha a₁₂ = 1 + 2 = 3, e y + 1 = 3 dá y = 2, o y desta alternativa. Mas a lei é aᵢⱼ = 2i + j: a₁₂ = 2 × 1 + 2 = 4, então y + 1 = 4 e y = 3.",
+    "D": "Quem troca linha e coluna na lei calcula a₁₂ = 2 × 2 + 1 = 5, e y + 1 = 5 dá y = 4, o y desta alternativa. Mas em a₁₂ a linha é i = 1 e a coluna é j = 2: a₁₂ = 2 × 1 + 2 = 4, então y = 3.",
+    "E": "Quem passa o 1 para o outro lado somando faz y + 1 = 4 virar y = 4 + 1 = 5, o y desta alternativa. O 1 que soma passa subtraindo: y = 4 − 1 = 3."
    },
-   "armadilha": "Trocar i e j na lei (2j + i), o que muda a matriz A e todas as equações.",
+   "armadilha": "Na posição (1, 2), passar o 1 para o outro lado somando: y + 1 = 4 vira y = 5, e a alternativa E parece certa. O 1 que soma passa subtraindo: y = 4 − 1 = 3.",
    "alerta": "",
    "essencial": {
     "pede": "x, y e z para que A = B.",
@@ -632,25 +632,29 @@
   "caminhos": [
    {
     "nome": "teste das alternativas",
-    "ideia": "Todas têm x = y e z = −y; basta y + 1 = 4, que dá y = 3, e só a C tem y = 3."
+    "ideia": "Todas têm x = y e z = −y; basta y + 1 = 4, que dá y = 3, e só a alternativa C tem y = 3."
    }
   ],
   "quadro": [
    {
-    "linha": "A = (3 4; 5 6; 7 8)",
+    "linha": "a₁₁ = 2 × 1 + 1 = 3 | a₁₂ = 2 × 1 + 2 = 4 | a₂₁ = 2 × 2 + 1 = 5 | a₂₂ = 2 × 2 + 2 = 6 | a₃₁ = 2 × 3 + 1 = 7 | a₃₂ = 2 × 3 + 2 = 8",
     "nota": "aᵢⱼ = 2i + j"
    },
    {
-    "linha": "y + 1 = 4 → y = 3",
+    "linha": "y + 1 = 4 → y = 4 − 1 → y = 3",
     "nota": "posição (1, 2)"
    },
    {
-    "linha": "2x − 1 = 5 → x = 3",
+    "linha": "2x − y/3 = 5 → 2x − 3/3 = 5 → 2x = 6 → x = 3",
     "nota": "posição (2, 1)"
    },
    {
-    "linha": "3 − z = 6 → z = −3",
+    "linha": "y − z = 6 → 3 − z = 6 → z = −3",
     "nota": "posição (2, 2)"
+   },
+   {
+    "linha": "−x − 2z = −3 − 2 × (−3) = −3 + 6 = 3",
+    "nota": "posição (1, 1) confere"
    }
   ],
   "visual": null,
@@ -663,6 +667,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

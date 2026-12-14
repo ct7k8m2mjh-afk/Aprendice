@@ -744,15 +744,15 @@
    "pista": "Olhe a 2ª coluna de cada linha: é dela que saem os outros elementos da linha.",
    "passos": [
     {
-     "faz": "Identifique os elementos característicos",
-     "conta": "linhas: (1, 1, 1, 1), (1, 2, 4, 8), (1, 3, 9, 27), (1, x, x², x³) → números 1, 2, 3, x",
-     "porque": "Cada linha é 1, a, a², a³: a = 1, 2, 3 e x.",
+     "faz": "Identifique os números de cada linha",
+     "conta": "(1, 1, 1, 1) = (1, 1, 1², 1³) | (1, 2, 4, 8) = (1, 2, 2², 2³) | (1, 3, 9, 27) = (1, 3, 3², 3³)",
+     "porque": "Cada linha é 1, a, a², a³ (potências 0, 1, 2 e 3 de um número a), e a última já é (1, x, x², x³): é a matriz de Vandermonde, com a = 1, 2, 3 e x.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva o determinante pela fórmula",
      "conta": "det A = (2 − 1)(3 − 1)(x − 1)(3 − 2)(x − 2)(x − 3) → det A = 2(x − 1)(x − 2)(x − 3)",
-     "porque": "Produto de todas as diferenças 'número de baixo menos número de cima'; as que não têm x dão 1·2·1 = 2.",
+     "porque": "O determinante de Vandermonde é o produto de todas as diferenças entre esses números, sempre o de baixo menos o de cima. As diferenças sem x dão 1 × 2 × 1 = 2.",
      "tipo": "calcular"
     },
     {
@@ -763,20 +763,19 @@
     },
     {
      "faz": "Conclua",
-     "conta": "conjunto {1, 2, 3} → alternativa D",
-     "porque": "Com x = 1, 2 ou 3 a última linha repete uma das outras.",
+     "porque": "Os valores são x = 1, 2 ou 3: com eles a última linha repete uma das outras, e matriz com duas linhas iguais tem determinante zero. O conjunto {1, 2, 3} é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — o conjunto {1, 2, 3}.",
    "checagem": "Com x = 2, a última linha vira (1, 2, 4, 8), igual à 2ª: duas linhas iguais zeram o determinante. Com x = 4 nenhuma linha se repete e det = 2·3·2·1 = 12 ≠ 0.",
    "erradas": {
-    "A": "{1, 4, 9} sai de pegar a 3ª coluna (os quadrados 1, 4, 9) em vez dos números 1, 2, 3; com x = 4, det = 2·3·2·1 = 12 ≠ 0.",
-    "B": "{1, 8, 27} sai de pegar a 4ª coluna (os cubos); com x = 8, det = 2·7·6·5 = 420 ≠ 0.",
+    "A": "{1, 4, 9} sai de pegar a 3ª coluna (os quadrados 1, 4, 9) em vez dos números 1, 2, 3; com x = 4, det = 2 × 3 × 2 × 1 = 12 ≠ 0.",
+    "B": "{1, 8, 27} sai de pegar a 4ª coluna (os cubos); com x = 8, det = 2 × 7 × 6 × 5 = 420 ≠ 0.",
     "C": "{2, 4, 8} sai de pegar os elementos da 2ª linha; com x = 4, det = 12 ≠ 0.",
-    "E": "{3, 9, 27} sai de pegar os elementos da 3ª linha; com x = 9, det = 2·8·7·6 = 672 ≠ 0."
+    "E": "{3, 9, 27} sai de pegar os elementos da 3ª linha; com x = 9, det = 2 × 8 × 7 × 6 = 672 ≠ 0."
    },
-   "armadilha": "Confundir os números característicos (1, 2, 3) com as potências deles que aparecem nas outras colunas.",
+   "armadilha": "Pegar os quadrados da 3ª coluna (1, 4, 9) em vez dos números 1, 2, 3 da 2ª coluna e marcar a alternativa A: o determinante só zera com x = 1, 2 ou 3.",
    "alerta": "",
    "essencial": {
     "pede": "Os x que zeram o det da matriz 4×4.",
@@ -792,19 +791,15 @@
   ],
   "quadro": [
    {
-    "linha": "det A = (2 − 1)(3 − 1)(3 − 2)·(x − 1)(x − 2)(x − 3)",
+    "linha": "(1, 1, 1, 1) = (1, 1, 1², 1³) | (1, 2, 4, 8) = (1, 2, 2², 2³) | (1, 3, 9, 27) = (1, 3, 3², 3³)",
+    "nota": "potências de 1, 2, 3 e x"
+   },
+   {
+    "linha": "det A = (2 − 1)(3 − 1)(x − 1)(3 − 2)(x − 2)(x − 3) → det A = 2(x − 1)(x − 2)(x − 3)",
     "nota": "fórmula de Vandermonde"
    },
    {
-    "linha": "det A = 2(x − 1)(x − 2)(x − 3)",
-    "nota": "1·2·1 = 2"
-   },
-   {
-    "linha": "2(x − 1)(x − 2)(x − 3) = 0",
-    "nota": "condição do enunciado"
-   },
-   {
-    "linha": "x = 1 ou x = 2 ou x = 3",
+    "linha": "2(x − 1)(x − 2)(x − 3) = 0 → x = 1 ou x = 2 ou x = 3",
     "nota": "cada fator igualado a zero"
    }
   ],
@@ -818,7 +813,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P940140fd": {
   "n": "17",
@@ -834,13 +832,13 @@
     "texto": "Substituir √2 − 1 direto na sexta potência dá muito trabalho. Repare que x + 1 = √2, então (x + 1)² = 2, ou seja, x² + 2x − 1 = 0. Divida P(x) por x² + 2x − 1: no ponto x = √2 − 1 o divisor vale zero e sobra só o resto, que é de 1º grau.",
     "formulas": [
      "x = √2 − 1 ⇒ x² + 2x − 1 = 0",
-     "P(x) = (x² + 2x − 1) · D(x) + R(x)",
+     "P(x) = (x² + 2x − 1) × Q(x) + R(x)",
      "P(√2 − 1) = R(√2 − 1)"
     ],
     "simbolos": [
      [
-      "D(x)",
-      "quociente da divisão"
+      "Q(x)",
+      "quociente da divisão, aqui x⁴ + x"
      ],
      [
       "R(x)",
@@ -852,38 +850,43 @@
    "passos": [
     {
      "faz": "Ache a equação que x satisfaz",
-     "conta": "x + 1 = √2 → (x + 1)² = 2 → x² + 2x − 1 = 0",
-     "porque": "Elevar ao quadrado elimina a raiz e dá um trinômio que vale zero no ponto pedido.",
+     "conta": "x + 1 = √2 → (x + 1)² = 2 → x² + 2x + 1 = 2 → x² + 2x − 1 = 0",
+     "porque": "Chame x = √2 − 1; então x + 1 = √2. Elevar ao quadrado elimina a raiz e dá um trinômio (polinômio de três termos) que vale zero nesse x.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida P(x) pelo trinômio",
-     "conta": "x⁶ + 2x⁵ − x⁴ + x³ + 2x² − 3x − 2 → (x² + 2x − 1)(x⁴ + x) + (−2x − 2)",
-     "porque": "Na divisão, x⁴ elimina os três primeiros termos e x elimina x³ + 2x² − x; sobra −2x − 2.",
+     "faz": "Comece a dividir P(x) pelo trinômio",
+     "conta": "x⁴ × (x² + 2x − 1) = x⁶ + 2x⁵ − x⁴ | P(x) − (x⁶ + 2x⁵ − x⁴) = x³ + 2x² − 3x − 2",
+     "porque": "Divide-se como na conta armada de números: o termo que, vezes x², dá x⁶ é x⁴; multiplique o trinômio inteiro por x⁴ e subtraia de P(x).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o resto no ponto",
-     "conta": "P(√2 − 1) = 0 · D + (−2x − 2) → −2(x + 1) → −2√2",
-     "porque": "O produto com o trinômio some, porque o trinômio vale zero em x = √2 − 1; e x + 1 = √2.",
+     "faz": "Repita com o que sobrou",
+     "conta": "x × (x² + 2x − 1) = x³ + 2x² − x | x³ + 2x² − 3x − 2 − (x³ + 2x² − x) = −2x − 2",
+     "porque": "Agora x vezes x² dá x³. O que sobra, −2x − 2, tem grau menor que 2 e é o resto: P(x) = (x² + 2x − 1)(x⁴ + x) + (−2x − 2).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule P no ponto",
+     "conta": "P(√2 − 1) = 0 × (x⁴ + x) + (−2x − 2) → −2(x + 1) → −2 × √2 → −2√2",
+     "porque": "O trinômio vale zero em x = √2 − 1, então o produto some e P vale o resto nesse ponto. E x + 1 = √2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "P(√2 − 1) = −2√2 → alternativa C",
-     "porque": "É exatamente o valor da alternativa C.",
+     "porque": "P(√2 − 1) = −2√2: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — P(√2 − 1) = −2√2.",
-   "checagem": "Pela aproximação decimal: √2 − 1 ≈ 0,4142, e substituindo na calculadora P(0,4142) ≈ −2,828, que é −2 · 1,414. Fecha com −2√2.",
+   "checagem": "Pela aproximação decimal: √2 − 1 ≈ 0,4142, e substituindo na calculadora P(0,4142) ≈ −2,828, que é −2 × 1,414. Fecha com −2√2.",
    "erradas": {
-    "A": "√2 não confere: P(√2 − 1) ≈ −2,83, negativo, e √2 ≈ 1,41 é positivo. √2 é o valor de x + 1, não de P.",
-    "B": "1 + √2 não confere: vale cerca de 2,41, positivo, enquanto P(√2 − 1) ≈ −2,83.",
+    "A": "√2 é o valor de x + 1, e não de P: o resto é −2x − 2 = −2(x + 1), e o fator −2 não pode ficar de fora: −2 × √2 = −2√2.",
+    "B": "P(√2 − 1) = −2(x + 1) = −2√2 ≈ −2,83, negativo, e 1 + √2 ≈ 2,41 é positivo.",
     "D": "2√2 sai de trocar o sinal do resto: 2x + 2 = 2(√2 − 1) + 2 = 2√2. Na divisão, o resto é −2x − 2.",
-    "E": "1 − √2 não confere: vale cerca de −0,41, e P(√2 − 1) ≈ −2,83."
+    "E": "P(√2 − 1) = −2(x + 1) = −2√2 ≈ −2,83, e 1 − √2 ≈ −0,41."
    },
-   "armadilha": "Na divisão, o resto sai com sinal negativo (−2x − 2); perder esse sinal leva a 2√2.",
+   "armadilha": "Na divisão, o resto sai negativo, −2x − 2; trocar esse sinal dá 2x + 2 = 2(x + 1) = 2√2, alternativa D. O certo é −2(x + 1) = −2√2.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de P(√2 − 1).",
@@ -899,24 +902,16 @@
   ],
   "quadro": [
    {
-    "linha": "x + 1 = √2 → (x + 1)² = 2",
-    "nota": "eliminar a raiz"
-   },
-   {
     "linha": "x² + 2x − 1 = 0",
     "nota": "equação de x"
    },
    {
-    "linha": "P(x) = (x² + 2x − 1)(x⁴ + x) − 2x − 2",
-    "nota": "divisão de P"
+    "linha": "x³ + 2x² − 3x − 2 − (x³ + 2x² − x) = −2x − 2",
+    "nota": "resto da divisão"
    },
    {
-    "linha": "P(√2 − 1) = −2(x + 1)",
-    "nota": "o divisor vale 0"
-   },
-   {
-    "linha": "−2(x + 1) = −2√2",
-    "nota": "alternativa C"
+    "linha": "P(√2 − 1) = 0 × (x⁴ + x) + (−2x − 2) → −2(x + 1) → −2 × √2 → −2√2",
+    "nota": "o trinômio vale 0"
    }
   ],
   "visual": null,
@@ -929,7 +924,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa2c94438": {
   "n": "16",

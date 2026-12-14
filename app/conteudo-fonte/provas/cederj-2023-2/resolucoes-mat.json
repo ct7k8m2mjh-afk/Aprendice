@@ -407,8 +407,8 @@
    "antes": {
     "texto": "A primeira coluna tem dois zeros: desenvolvendo o determinante por ela (Laplace), só um termo sobrevive, e o determinante vira uma conta 2×2. Nessa conta só aparece log₂(x), então log₃(x) e log₃(2) nem entram. Depois é só resolver log₂(x) = número.",
     "formulas": [
-     "Laplace: det = soma de a_ij·(−1)^(i+j)·menor_ij numa linha ou coluna",
-     "det de [a b; c d] = a·d − b·c",
+     "Laplace: det = soma de a_ij × (−1)^(i+j) × menor_ij numa linha ou coluna",
+     "det de [a b; c d] = a × d − b × c",
      "log₂x = m ⇔ x = 2^m"
     ],
     "simbolos": [
@@ -430,14 +430,14 @@
    "passos": [
     {
      "faz": "Desenvolva pela 1ª coluna",
-     "conta": "det A = (−1)·(−1)^(2+1)·det[log₂x 1/3 ; log₂x 1]",
-     "porque": "Na 1ª coluna só o −1 (linha 2) não é zero. Riscando a linha 2 e a coluna 1, sobra a matriz 2×2 das linhas 1 e 3, colunas 2 e 3.",
+     "conta": "det A = (−1) × (−1)^(2+1) × det[[a, 1/3], [a, 1]]",
+     "porque": "A tem linhas (0, log₂x, 1/3), (−1, log₃x, log₃2) e (0, log₂x, 1). Chame a = log₂x. Na 1ª coluna só o −1 (linha 2) não é zero. Pela regra de Laplace, ele multiplica o 2 × 2 que sobra ao riscar a linha 2 e a coluna 1 (linhas 1 e 3, colunas 2 e 3), com o sinal (−1)^(linha + coluna) = (−1)^(2+1).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o menor 2×2",
-     "conta": "a·1 − (1/3)·a = 2a/3 → det A = (−1)·(−1)·2a/3 = 2a/3",
-     "porque": "Com a = log₂x, o menor vale a − a/3 = 2a/3. Os dois sinais negativos se anulam.",
+     "faz": "Calcule o menor 2 × 2",
+     "conta": "det[[a, 1/3], [a, 1]] = a × 1 − (1/3) × a → 2a/3 | det A = (−1) × (−1) × 2a/3 → det A = 2a/3",
+     "porque": "Diagonal principal menos secundária: a − a/3 = 2a/3. Os dois sinais negativos se anulam.",
      "tipo": "calcular"
     },
     {
@@ -447,20 +447,20 @@
      "tipo": "calcular"
     },
     {
-     "faz": "Volte para x e ligue à alternativa",
-     "conta": "log₂x = 3/2 → x = 2^(3/2) = 2·√2 → alternativa A",
-     "porque": "2^(3/2) = 2¹·2^(1/2) = 2√2, que é positivo, como o logaritmando exige.",
+     "faz": "Volte para x",
+     "conta": "log₂x = 3/2 → x = 2^(3/2) → x = 2¹ × 2^(1/2) → x = 2√2",
+     "porque": "Pela definição de logaritmo, log₂x = m quer dizer x = 2^m; e 2^(1/2) = √2. 2√2 é positivo, como o logaritmando exige: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — x = 2√2",
    "checagem": "Faça por Sarrus, com a = log₂x e b = log₃x: diagonais principais 0·b·1 + a·log₃2·0 + (1/3)·(−1)·a = −a/3; secundárias (1/3)·b·0 + 0·log₃2·a + a·(−1)·1 = −a. det = −a/3 − (−a) = 2a/3, o mesmo resultado.",
    "erradas": {
-    "B": "3√2 não confere: log₂(3√2) ≈ 2,085, e o determinante daria (2/3)·2,085 ≈ 1,39, não 1.",
-    "C": "2√3 não confere: log₂(2√3) ≈ 1,792, e o determinante daria (2/3)·1,792 ≈ 1,19, não 1.",
+    "B": "3√2 não confere: log₂(3√2) ≈ 2,085, e o determinante daria (2/3) × 2,085 ≈ 1,39, não 1.",
+    "C": "2√3 não confere: log₂(2√3) ≈ 1,792, e o determinante daria (2/3) × 1,792 ≈ 1,19, não 1.",
     "D": "3√3 sai de usar log₃x no lugar de log₂x: log₃x = 3/2 dá x = 3^(3/2) = 3√3. Mas o menor que sobra só tem log₂x; com x = 3√3 o determinante dá ≈ 1,58."
    },
-   "armadilha": "Pegar a entrada errada ao riscar linha e coluna: o menor do −1 usa só log₂(x), das linhas 1 e 3.",
+   "armadilha": "Usar log₃x, que está na linha riscada, no lugar de log₂x: log₃x = 3/2 dá x = 3√3, alternativa D. O 2 × 2 que sobra do −1 só tem log₂x, das linhas 1 e 3.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x para o qual o determinante da matriz vale 1.",
@@ -476,11 +476,11 @@
   ],
   "quadro": [
    {
-    "linha": "det A = (−1)·(−1)^(2+1)·(a·1 − (1/3)·a)",
+    "linha": "det A = (−1) × (−1)^(2+1) × det[[a, 1/3], [a, 1]]",
     "nota": "Laplace pela 1ª coluna"
    },
    {
-    "linha": "det A = 2a/3",
+    "linha": "det[[a, 1/3], [a, 1]] = a × 1 − (1/3) × a → 2a/3 | det A = (−1) × (−1) × 2a/3 → det A = 2a/3",
     "nota": "sinais se anulam"
    },
    {
@@ -488,7 +488,7 @@
     "nota": "isolar a = log₂x"
    },
    {
-    "linha": "x = 2^(3/2) = 2√2",
+    "linha": "log₂x = 3/2 → x = 2^(3/2) → x = 2¹ × 2^(1/2) → x = 2√2",
     "nota": "definição de log"
    }
   ],
@@ -502,7 +502,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8e9d8143": {
   "n": "34",

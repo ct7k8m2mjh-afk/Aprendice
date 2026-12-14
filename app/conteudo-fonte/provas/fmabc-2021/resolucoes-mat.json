@@ -877,8 +877,8 @@
    "antes": {
     "texto": "A é 2 × 3 e B é 3 × 2, então AB é 2 × 2. Calcule AB deixando x como letra, use a soma dos elementos para achar x e só então calcule o determinante. Não dá para usar det(AB) = det A · det B, porque A e B não são quadradas.",
     "formulas": [
-     "elemento (i, j) de AB = linha i de A · coluna j de B",
-     "det [[a, b], [c, d]] = a·d − b·c"
+     "elemento (i, j) de AB = linha i de A vezes coluna j de B",
+     "det [[a, b], [c, d]] = a × d − b × c"
     ],
     "simbolos": [
      [
@@ -899,8 +899,8 @@
    "passos": [
     {
      "faz": "Multiplique A por B",
-     "conta": "[[1·2 + (−2)·0 + 2·0, 1·2 + (−2)·1 + 2·x], [4·2 + 5·0 + (−1)·0, 4·2 + 5·1 + (−1)·x]] → AB = [[2, 2x], [8, 13 − x]]",
-     "porque": "Cada elemento é a linha de A vezes a coluna de B, termo a termo, somando. Os zeros de B anulam boa parte das parcelas.",
+     "conta": "[[1 × 2 + (−2) × 0 + 2 × 0, 1 × 2 + (−2) × 1 + 2 × x], [4 × 2 + 5 × 0 + (−1) × 0, 4 × 2 + 5 × 1 + (−1) × x]] → AB = [[2, 2x], [8, 13 − x]]",
+     "porque": "A tem linhas (1, −2, 2) e (4, 5, −1); B tem linhas (2, 2), (0, 1) e (0, x). Cada elemento de AB é uma linha de A vezes uma coluna de B, termo a termo, somando. Os zeros de B anulam boa parte das parcelas.",
      "tipo": "calcular"
     },
     {
@@ -911,20 +911,19 @@
     },
     {
      "faz": "Substitua x na matriz",
-     "conta": "AB = [[2, 2·(−3)], [8, 13 − (−3)]] → AB = [[2, −6], [8, 16]]",
+     "conta": "AB = [[2, 2 × (−3)], [8, 13 − (−3)]] → AB = [[2, −6], [8, 16]]",
      "porque": "Com x = −3, o 2x vira −6 e o 13 − x vira 13 + 3 = 16.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o determinante",
-     "conta": "det(AB) = 2·16 − (−6)·8 → 32 + 48 = 80",
+     "conta": "det(AB) = 2 × 16 − (−6) × 8 → det(AB) = 32 + 48 → det(AB) = 80",
      "porque": "Diagonal principal menos diagonal secundária. Menos com menos: −(−48) vira +48.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "det(AB) = 80 → alternativa B",
-     "porque": "A pergunta é o determinante de AB, e a soma 20 foi só a pista para achar x.",
+     "porque": "A pergunta é o determinante de AB, 80, alternativa B; a soma 20 foi só a pista para achar x.",
      "tipo": "concluir"
     }
    ],
@@ -932,11 +931,11 @@
    "checagem": "Volte ao enunciado com x = −3: os elementos 2, −6, 8 e 16 somam 2 − 6 + 8 + 16 = 20, como diz a questão.",
    "erradas": {
     "A": "20 sai de responder a soma dos elementos de AB, que é o dado do enunciado, e não o determinante.",
-    "C": "−80 sai de inverter a ordem das diagonais: (−6)·8 − 2·16 = −48 − 32 = −80. O determinante é principal menos secundária.",
-    "D": "Quem marca D erra o sinal de (−1)·x e escreve 13 + x em vez de 13 − x. Aí a soma 23 + 3x = 20 dá x = −1. Depois faz secundária menos principal: −16 − 24 = −40.",
-    "E": "Quem marca E erra o sinal de (−1)·x e escreve 13 + x em vez de 13 − x. Aí a soma 23 + 3x = 20 dá x = −1, e o determinante sai 2·12 − (−2)·8 = 40. O certo é 13 − x."
+    "C": "−80 sai de inverter a ordem das diagonais: (−6) × 8 − 2 × 16 = −48 − 32 = −80. O determinante é principal menos secundária.",
+    "D": "Vem de errar o sinal de (−1) × x e escrever 13 + x em vez de 13 − x: a soma 23 + 3x = 20 dá x = −1 e AB = [[2, −2], [8, 12]]. Depois faz secundária menos principal: −16 − 24 = −40.",
+    "E": "Vem de errar o sinal de (−1) × x e escrever 13 + x em vez de 13 − x: a soma 23 + 3x = 20 dá x = −1, e o determinante sai 2 × 12 − (−2) × 8 = 40. O certo é 13 − x, que dá x = −3."
    },
-   "armadilha": "O determinante 2 × 2 é diagonal principal menos secundária, e o −6 traz um sinal que vira + na conta: 32 + 48.",
+   "armadilha": "Inverter a ordem das diagonais, (−6) × 8 − 2 × 16 = −80, e marcar a alternativa C: o determinante é principal menos secundária, 2 × 16 − (−6) × 8 = 80.",
    "alerta": "",
    "essencial": {
     "pede": "O determinante de AB, sabendo que a soma dos seus elementos é 20.",
@@ -952,23 +951,19 @@
   ],
   "quadro": [
    {
-    "linha": "AB = [[2, 2x], [8, 13 − x]]",
+    "linha": "[[1 × 2 + (−2) × 0 + 2 × 0, 1 × 2 + (−2) × 1 + 2 × x], [4 × 2 + 5 × 0 + (−1) × 0, 4 × 2 + 5 × 1 + (−1) × x]] → AB = [[2, 2x], [8, 13 − x]]",
     "nota": "linha de A vezes coluna de B"
    },
    {
-    "linha": "2 + 2x + 8 + 13 − x = 20",
+    "linha": "2 + 2x + 8 + 13 − x = 20 → x + 23 = 20 → x = −3",
     "nota": "soma dos elementos"
    },
    {
-    "linha": "x + 23 = 20 → x = −3",
-    "nota": "o 23 passa subtraindo"
-   },
-   {
-    "linha": "AB = [[2, −6], [8, 16]]",
+    "linha": "AB = [[2, 2 × (−3)], [8, 13 − (−3)]] → AB = [[2, −6], [8, 16]]",
     "nota": "substitui x"
    },
    {
-    "linha": "det = 2·16 − (−6)·8 = 32 + 48 = 80",
+    "linha": "det(AB) = 2 × 16 − (−6) × 8 → det(AB) = 32 + 48 → det(AB) = 80",
     "nota": "principal menos secundária"
    }
   ],
@@ -982,7 +977,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P911453b3": {
   "n": "72",
@@ -1028,37 +1026,37 @@
     {
      "faz": "Substitua x = −1 em q",
      "conta": "−1 + 3 − a − c = −3 → 2 − a − c = −3 → a + c = 5",
-     "porque": "(−1)³ = −1, 3·(−1)² = 3 e a·(−1) = −a. O 2 passa subtraindo e os sinais trocam.",
+     "porque": "(−1)³ = −1, 3 × (−1)² = 3 e a × (−1) = −a. O 2 passa subtraindo e os sinais trocam.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache b",
-     "conta": "a + b + c = 6 e a + c = 5 → b = 6 − 5 = 1",
+     "conta": "b = (a + b + c) − (a + c) → b = 6 − 5 → b = 1",
      "porque": "A soma a + c já é conhecida; o que falta para 6 é b.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a e c",
-     "conta": "4a + 2·1 + c = 4 → 4a + c = 2 | (4a + c) − (a + c) = 2 − 5 → 3a = −3 → a = −1 e c = 6",
+     "conta": "4a + 2 × 1 + c = 4 → 4a + c = 2 | (4a + c) − (a + c) = 2 − 5 → 3a = −3 → a = −1 | c = 5 − (−1) → c = 6",
      "porque": "Subtraindo as duas equações, o c some. Com a = −1, a + c = 5 dá c = 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as constantes",
-     "conta": "abc = (−1)·1·6 = −6 → alternativa A",
-     "porque": "A pergunta é o produto, não a soma.",
+     "conta": "abc = (−1) × 1 × 6 = −6",
+     "porque": "A pergunta é o produto, não a soma: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — o produto abc vale −6",
    "checagem": "Volte aos dados com a = −1, b = 1 e c = 6: p(2) = −8 + 4 + 12 + 14 = 22 e q(−1) = −1 + 3 + 1 − 6 = −3. Batem os dois.",
    "erradas": {
-    "B": "Quem marca B acerta a = −1, mas erra ao isolar c em a + c = 5: faz 5 − 1 = 4, esquecendo que 5 − (−1) = 6. Daí abc = (−1)·1·4 = −4.",
-    "C": "Quem marca C erra no b. Em 4a + 2b + c = 4, com a = −1 e c = 6, sai 2b = 2. Você esquece de dividir por 2 e usa b = 2: (−1)·2·6 = −12. O certo é b = 1.",
+    "B": "−4 sai de errar o sinal ao isolar c em a + c = 5: com a = −1, fazer c = 5 − 1 = 4 em vez de c = 5 − (−1) = 6. Daí abc = (−1) × 1 × 4 = −4.",
+    "C": "−12 sai de esquecer de dividir por 2 ao achar b: em 4a + 2b + c = 4, com a = −1 e c = 6, sai 2b = 2, e usar b = 2 dá (−1) × 2 × 6 = −12. O certo é b = 1.",
     "D": "6 sai de somar em vez de multiplicar: a + b + c = 6 é a primeira equação do sistema, não o produto.",
-    "E": "12 não confere: a = −1 é o único negativo entre a, b e c, então o produto tem de ser negativo."
+    "E": "Com a = −1, b = 1 e c = 6, só a é negativo, então o produto é negativo: abc = (−1) × 1 × 6 = −6, e não 12."
    },
-   "armadilha": "q(−1) tem a·(−1) = −a e o −c já negativo: os dois somam com sinal de menos, o que dá a + c = 5.",
+   "armadilha": "Isolar c em a + c = 5 com a = −1 é c = 5 − (−1) = 6. Fazer 5 − 1 = 4 dá abc = (−1) × 1 × 4 = −4, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "O produto abc.",
@@ -1078,23 +1076,23 @@
     "nota": "p(1)"
    },
    {
-    "linha": "8a + 4b + 2c + 14 = 22 → 4a + 2b + c = 4",
+    "linha": "8a + 4b + 2c + 14 = 22 → 8a + 4b + 2c = 8 → 4a + 2b + c = 4",
     "nota": "p(2), dividido por 2"
    },
    {
-    "linha": "−1 + 3 − a − c = −3 → a + c = 5",
+    "linha": "−1 + 3 − a − c = −3 → 2 − a − c = −3 → a + c = 5",
     "nota": "q(−1)"
    },
    {
-    "linha": "b = 6 − 5 = 1",
+    "linha": "b = (a + b + c) − (a + c) → b = 6 − 5 → b = 1",
     "nota": "subtrai a 3ª da 1ª"
    },
    {
-    "linha": "4a + c = 2 e a + c = 5 → 3a = −3 → a = −1, c = 6",
-    "nota": "subtrai as duas"
+    "linha": "(4a + c) − (a + c) = 2 − 5 → 3a = −3 → a = −1",
+    "nota": "subtrai as duas: c some"
    },
    {
-    "linha": "abc = (−1)·1·6 = −6",
+    "linha": "abc = (−1) × 1 × 6 = −6",
     "nota": "produto"
    }
   ],
@@ -1108,6 +1106,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

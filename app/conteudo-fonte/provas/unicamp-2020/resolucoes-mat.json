@@ -1161,19 +1161,18 @@
     },
     {
      "faz": "Calcule o determinante da soma",
-     "conta": "det = 2p · 2p − 2 · 2 = 4p² − 4",
+     "conta": "det = 2p × 2p − 2 × 2 = 4p² − 4",
      "porque": "Produto da diagonal principal menos o da secundária.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a zero e resolva",
-     "conta": "4p² − 4 = 0 → 4p² = 4 → p² = 1 → |p| = 1",
-     "porque": "Singular quer dizer determinante zero. O 4 passa somando, o 4 que multiplica passa dividindo, e p² = 1 dá p = 1 ou p = −1, ou seja, |p| = 1.",
+     "conta": "4p² − 4 = 0 → 4p² = 4 → p² = 1 → p = 1 ou p = −1 → |p| = 1",
+     "porque": "Singular quer dizer determinante zero. O 4 passa somando, o 4 que multiplica passa dividindo; p² = 1 dá p = 1 ou p = −1, porque 1² = 1 e (−1)² = 1. |p| é o módulo de p, a distância de p ao zero: vale 1 nos dois casos.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "p = 1 ou p = −1 → |p| = 1 → alternativa B",
      "porque": "As duas soluções têm módulo 1, e é exatamente isso que a alternativa B diz.",
      "tipo": "concluir"
     }
@@ -1183,9 +1182,9 @@
    "erradas": {
     "A": "p = 0 sai de calcular o determinante de A, e não o de A + Aᵀ: det A = p² = 0. Com p = 0, a soma [[0, 2], [2, 0]] tem determinante −4.",
     "C": "|p| = 2 sai de não dobrar a diagonal: [[p, 2], [2, p]] dá p² − 4 = 0. A diagonal da soma é 2p; com |p| = 2, det = 12.",
-    "D": "p = 3 não confere: 4 · 3² − 4 = 32, diferente de zero, então a matriz tem inversa."
+    "D": "p = 3 não confere: 4 × 3² − 4 = 32, diferente de zero, então a matriz tem inversa."
    },
-   "armadilha": "A condição é sobre A + Aᵀ, não sobre A: o determinante de A sozinha dá p = 0, que está nas alternativas.",
+   "armadilha": "A condição é sobre A + Aᵀ, não sobre A: o determinante de A sozinha, p² = 0, leva a p = 0, a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A condição sobre p para que A + Aᵀ não tenha inversa.",
@@ -1201,28 +1200,16 @@
   ],
   "quadro": [
    {
-    "linha": "A + Aᵀ = [[2p, 2], [2, 2p]]",
+    "linha": "A + Aᵀ = [[p + p, 2 + 0], [0 + 2, p + p]] = [[2p, 2], [2, 2p]]",
     "nota": "soma elemento a elemento"
    },
    {
-    "linha": "det = 2p · 2p − 2 · 2",
+    "linha": "det = 2p × 2p − 2 × 2 = 4p² − 4",
     "nota": "diagonal principal menos secundária"
    },
    {
-    "linha": "4p² − 4 = 0",
+    "linha": "4p² − 4 = 0 → 4p² = 4 → p² = 1 → p = 1 ou p = −1 → |p| = 1",
     "nota": "singular: determinante zero"
-   },
-   {
-    "linha": "4p² = 4",
-    "nota": "o 4 passa somando"
-   },
-   {
-    "linha": "p² = 1",
-    "nota": "o 4 que multiplica passa dividindo"
-   },
-   {
-    "linha": "|p| = 1",
-    "nota": "p = 1 ou p = −1"
    }
   ],
   "visual": null,
@@ -1235,7 +1222,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8c54e0e3": {
   "n": "38",
@@ -1494,32 +1484,32 @@
    "passos": [
     {
      "faz": "Ache a ordenada comum",
-     "conta": "B no eixo y → x = 0 → f(0) = 1",
-     "porque": "Todos os termos com x somem; sobra o 1.",
+     "conta": "f(0) = 0³ − 0² − 2 × 0 + 1 = 1",
+     "porque": "Na figura, B está sobre o eixo y, então sua abscissa (coordenada x) é 0 e sua ordenada (coordenada y) é f(0), com f(x) = x³ − x² − 2x + 1. A e C têm essa mesma ordenada.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a equação",
      "conta": "x³ − x² − 2x + 1 = 1 → x³ − x² − 2x = 0",
-     "porque": "O 1 passa para o outro lado subtraindo e some.",
+     "porque": "A e C são os outros pontos do gráfico com ordenada 1, ou seja, f(x) = 1. O 1 passa para o outro lado subtraindo e some.",
      "tipo": "calcular"
     },
     {
      "faz": "Fatore",
-     "conta": "x(x² − x − 2) = 0 → x(x − 2)(x + 1) = 0 → x = −1, 0, 2",
-     "porque": "Produto de fatores é zero quando um deles é zero; x = 0 é o ponto B.",
+     "conta": "x(x² − x − 2) = 0 → x(x − 2)(x + 1) = 0 → x = −1 ou x = 0 ou x = 2",
+     "porque": "Ponha x em evidência; x² − x − 2 se fatora com dois números de soma 1 e produto −2: 2 e −1. Um produto é zero quando um dos fatores é zero; x = 0 é o ponto B.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache A e C e a distância",
-     "conta": "A = (−1, 1), C = (2, 1) → AC = 2 − (−1) = 3",
-     "porque": "Pela figura, A fica à esquerda de B e C à direita; mesma ordenada, distância horizontal.",
+     "conta": "AC = 2 − (−1) → AC = 3",
+     "porque": "Pela figura, A fica à esquerda de B, então A = (−1, 1), e C à direita, C = (2, 1). Com a mesma ordenada, a distância é a diferença das abscissas.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "AC = 3 → alternativa C",
-     "porque": "A distância pedida é a de A até C, passando por cima de B.",
+     "conta": "",
+     "porque": "A distância pedida é a de A até C, passando por cima de B: 3, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1546,27 +1536,19 @@
   ],
   "quadro": [
    {
-    "linha": "f(0) = 1",
+    "linha": "f(0) = 0³ − 0² − 2 × 0 + 1 = 1",
     "nota": "ordenada de B"
    },
    {
-    "linha": "x³ − x² − 2x + 1 = 1",
+    "linha": "x³ − x² − 2x + 1 = 1 → x³ − x² − 2x = 0",
     "nota": "mesma ordenada"
    },
    {
-    "linha": "x³ − x² − 2x = 0",
-    "nota": "o 1 passa subtraindo"
+    "linha": "x(x² − x − 2) = 0 → x(x − 2)(x + 1) = 0 → x = −1 ou x = 0 ou x = 2",
+    "nota": "abscissas de A, B e C"
    },
    {
-    "linha": "x(x − 2)(x + 1) = 0",
-    "nota": "fatorar"
-   },
-   {
-    "linha": "x = −1 ou x = 2",
-    "nota": "abscissas de A e C"
-   },
-   {
-    "linha": "2 − (−1) = 3",
+    "linha": "AC = 2 − (−1) → AC = 3",
     "nota": "distância AC"
    }
   ],
@@ -1580,6 +1562,9 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

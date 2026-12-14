@@ -812,39 +812,33 @@
    "pista": "Escreva as seis diagonais separadamente antes de juntar termos.",
    "passos": [
     {
-     "faz": "Multiplique as diagonais principais",
-     "conta": "y·5·3 + 2·x·(−1) + (−1)·4·2 → 15y − 2x − 8",
-     "porque": "São as três diagonais que descem para a direita.",
+     "faz": "Some os produtos que descem para a direita",
+     "conta": "y × 5 × 3 + 2 × x × (−1) + (−1) × 4 × 2 → 15y − 2x − 8",
+     "porque": "As linhas da matriz são (y, 2, −1), (4, 5, x) e (−1, 2, 3). Pela regra de Sarrus, repita as duas primeiras colunas à direita; cada diagonal pega um número de cada linha. O determinante 3 × 3 é a soma dos três produtos que descem para a direita (começam no y, no 2 e no −1 da 1ª linha) menos a soma dos três que descem para a esquerda.",
      "tipo": "calcular"
     },
     {
-     "faz": "Multiplique as diagonais secundárias",
-     "conta": "(−1)·5·(−1) + y·x·2 + 2·4·3 → 5 + 2xy + 24 = 2xy + 29",
-     "porque": "São as três que descem para a esquerda; essa soma inteira será subtraída.",
+     "faz": "Some os produtos que descem para a esquerda",
+     "conta": "(−1) × 5 × (−1) + y × x × 2 + 2 × 4 × 3 → 5 + 2xy + 24 → 2xy + 29",
+     "porque": "Começam no −1, no y e no 2 da 1ª linha (com as colunas repetidas) e descem para a esquerda. Menos vezes menos dá mais: (−1) × 5 × (−1) = 5. Essa soma inteira vai ser subtraída.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia as duas somas",
-     "conta": "(15y − 2x − 8) − (2xy + 29) → −2x − 2xy + 15y − 37",
-     "porque": "O sinal de menos troca o sinal de cada termo da segunda soma: +2xy vira −2xy e +29 vira −29.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Compare com as alternativas",
-     "conta": "−2x − 2xy + 15y − 37 → alternativa C",
-     "porque": "Só a C tem exatamente esses quatro termos.",
+     "conta": "(15y − 2x − 8) − (2xy + 29) → 15y − 2x − 8 − 2xy − 29 → −2x − 2xy + 15y − 37",
+     "porque": "O menos na frente do parêntese troca o sinal de cada termo de dentro: +2xy vira −2xy e +29 vira −29. Depois, −8 − 29 = −37. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — −2x − 2xy + 15y − 37.",
    "checagem": "Teste x = 1 e y = 1: a matriz fica [[1, 2, −1], [4, 5, 1], [−1, 2, 3]], cujo determinante numérico é −26; a C dá −2 − 2 + 15 − 37 = −26.",
    "erradas": {
-    "A": "−4x²y + 15y − 37 não confere: com x = 1 e y = 0 o determinante é −39, e A dá −37.",
-    "B": "−2x + 17xy² − 37 não confere: com x = 1 e y = 1 o determinante é −26, e B dá −22.",
-    "D": "−2x + 2xy − 15y − 37 sai de trocar o sinal de 2xy e de 15y; com x = 0 e y = 1 o determinante é −22, e D dá −52.",
-    "E": "−2x²y − 17xy² − 37 não confere: com x = 1 e y = 0 o determinante é −39, e E dá −37."
+    "A": "Com x = 1 e y = 0, o determinante vale −2 − 37 = −39, e −4x²y + 15y − 37 dá −37.",
+    "B": "Com x = 1 e y = 1, o determinante vale −2 − 2 + 15 − 37 = −26, e −2x + 17xy² − 37 dá −2 + 17 − 37 = −22.",
+    "D": "Com x = 0 e y = 1, o determinante vale 15 − 37 = −22, e −2x + 2xy − 15y − 37 dá −15 − 37 = −52.",
+    "E": "Com x = 1 e y = 0, o determinante vale −2 − 37 = −39, e −2x²y − 17xy² − 37 dá −37."
    },
-   "armadilha": "Esquecer que a soma das diagonais secundárias é subtraída inteira: o +2xy vira −2xy.",
+   "armadilha": "Conferir só se os termos aparecem, sem olhar os sinais, leva à alternativa D, que tem −2x, 2xy, 15y e −37 com os sinais de 2xy e de 15y trocados. O determinante é −2x − 2xy + 15y − 37.",
    "alerta": "",
    "essencial": {
     "pede": "O determinante 3×3 com x e y.",
@@ -860,20 +854,16 @@
   ],
   "quadro": [
    {
-    "linha": "15y − 2x − 8",
-    "nota": "diagonais principais"
+    "linha": "y × 5 × 3 + 2 × x × (−1) + (−1) × 4 × 2 → 15y − 2x − 8",
+    "nota": "descem para a direita"
    },
    {
-    "linha": "2xy + 29",
-    "nota": "diagonais secundárias"
+    "linha": "(−1) × 5 × (−1) + y × x × 2 + 2 × 4 × 3 → 5 + 2xy + 24 → 2xy + 29",
+    "nota": "descem para a esquerda"
    },
    {
-    "linha": "(15y − 2x − 8) − (2xy + 29)",
-    "nota": "principais menos secundárias"
-   },
-   {
-    "linha": "−2x − 2xy + 15y − 37",
-    "nota": "sinais trocados ao tirar o parêntese"
+    "linha": "(15y − 2x − 8) − (2xy + 29) → 15y − 2x − 8 − 2xy − 29 → −2x − 2xy + 15y − 37",
+    "nota": "o menos troca os sinais"
    }
   ],
   "visual": null,
@@ -886,7 +876,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1f973c5d": {
   "n": "21",
@@ -919,31 +912,31 @@
    "passos": [
     {
      "faz": "Agrupe os termos",
-     "conta": "x³ − 2x² + x − 2 = x²(x − 2) + 1·(x − 2) → (x − 2)(x² + 1)",
-     "porque": "x − 2 aparece nos dois grupos e vai para a evidência.",
+     "conta": "x³ − 2x² + x − 2 = x²(x − 2) + 1(x − 2) → (x − 2)(x² + 1)",
+     "porque": "Em P(x) = x³ − 2x² + x − 2, x − 2 aparece nos dois grupos e vai para a evidência (sai como fator comum).",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o fator do 1º grau",
      "conta": "x − 2 = 0 → x = 2",
-     "porque": "O −2 passa somando.",
+     "porque": "O produto (x − 2)(x² + 1) é zero quando um dos fatores é zero. No fator x − 2 = 0, o −2 passa para o outro lado somando.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o fator do 2º grau",
      "conta": "x² + 1 = 0 → x² = −1 → x = ±i",
-     "porque": "Não há real cujo quadrado seja −1; as raízes são i e −i.",
+     "porque": "Nenhum número real tem quadrado −1. A unidade imaginária i é o número com i² = −1, e também (−i)² = −1: as raízes são i e −i.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "raízes 2, −i e i → alternativa A",
-     "porque": "Bate com a alternativa A.",
+     "conta": "",
+     "porque": "As raízes 2, −i e i são as da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 2, −i e i",
-   "checagem": "Girard: a soma das raízes deve ser 2 (o oposto de −2) e o produto, 2 (o oposto de −2). Soma: 2 + (−i) + i = 2; produto: 2·(−i)·i = 2·1 = 2. Fecha.",
+   "checagem": "Girard: a soma das raízes deve ser 2 (o oposto de −2) e o produto, 2 (o oposto de −2). Soma: 2 + (−i) + i = 2 | produto: 2 × (−i) × i = 2 × 1 = 2. Fecha.",
    "erradas": {
     "B": "−2, −1 e 1 não confere: a soma daria −2, mas pelo coeficiente −2x² a soma das raízes é 2; e P(−2) = −20 ≠ 0.",
     "C": "−2, −i e i sai de trocar o sinal da raiz de x − 2 = 0; mas P(−2) = −8 − 8 − 2 − 2 = −20 ≠ 0.",
@@ -966,16 +959,16 @@
   ],
   "quadro": [
    {
-    "linha": "x²(x − 2) + 1·(x − 2)",
+    "linha": "x³ − 2x² + x − 2 = x²(x − 2) + 1(x − 2) → (x − 2)(x² + 1)",
     "nota": "agrupamento"
    },
    {
-    "linha": "(x − 2)(x² + 1) = 0",
-    "nota": "fator comum em evidência"
+    "linha": "x − 2 = 0 → x = 2",
+    "nota": "1º fator"
    },
    {
-    "linha": "x = 2 | x² = −1 → x = ±i",
-    "nota": "raízes: alternativa A"
+    "linha": "x² + 1 = 0 → x² = −1 → x = ±i",
+    "nota": "2º fator"
    }
   ],
   "visual": null,
@@ -988,7 +981,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfa918462": {
   "n": "23",

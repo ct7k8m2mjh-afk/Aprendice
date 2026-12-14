@@ -960,33 +960,44 @@
    "pista": "Se AᵀA = I, quanto vale (det A)²?",
    "passos": [
     {
-     "faz": "Teste E",
-     "conta": "[[√3/2, −1/2], [1/2, √3/2]]: colunas de comprimento 1 e perpendiculares (−√3/4 + √3/4 = 0); det = 3/4 + 1/4 = 1 → verdadeira",
-     "porque": "Rotação de 30°.",
+     "faz": "Teste as colunas da matriz da alternativa E",
+     "conta": "(√3/2)² + (1/2)² = 3/4 + 1/4 = 1 | (−1/2)² + (√3/2)² = 1/4 + 3/4 = 1 | (√3/2) × (−1/2) + (1/2) × (√3/2) = 0",
+     "porque": "AᵀA é a transposta (linhas trocadas pelas colunas) vezes A: cada elemento da diagonal é uma coluna de A multiplicada por ela mesma, termo a termo e somando, e os de fora são uma coluna vezes a outra. AᵀA = I (1 na diagonal, 0 fora) exige que cada coluna dê 1 e que as duas juntas deem 0, como aqui: a matriz da alternativa E é ortogonal.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste A, B e C",
-     "conta": "A: Aᵀ = A⁻¹, não A | B: det pode ser −1 | C: coluna (√2, 1) tem comprimento √3 → não ortogonal",
-     "porque": "Falsas.",
+     "faz": "Calcule o determinante da matriz da alternativa E",
+     "conta": "det = (√3/2) × (√3/2) − (−1/2) × (1/2) = 3/4 + 1/4 = 1",
+     "porque": "Determinante de uma matriz 2 × 2: produto da diagonal principal menos o da secundária. Dá 1, então a alternativa E é toda verdadeira.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste a matriz da alternativa C",
+     "conta": "(√2)² + 1² = 2 + 1 = 3",
+     "porque": "A primeira coluna da matriz da alternativa C, (√2, 1), dá 3, e numa matriz ortogonal cada coluna dá 1: ela não é ortogonal, e a alternativa C é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste D",
-     "conta": "ortogonal, mas det = −1/4 − 3/4 = −1, não 1 → falsa → alternativa E",
-     "porque": "Reflexão.",
+     "faz": "Teste a matriz da alternativa D",
+     "conta": "det = (1/2) × (−1/2) − (√3/2) × (√3/2) = −1/4 − 3/4 = −1",
+     "porque": "As colunas dessa matriz, (1/2, √3/2) e (√3/2, −1/2), também dão 1 cada e 0 juntas, então ela é ortogonal, mas o determinante é −1, não 1: a alternativa D é falsa. Ela também derruba a alternativa B, que diz que toda ortogonal tem determinante 1.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Derrube a alternativa A e conclua",
+     "porque": "AᵀA = I quer dizer que Aᵀ é a inversa de A (a matriz que, multiplicada por A, dá I), e não a própria A: na matriz da alternativa E, a transposta troca o −1/2 com o 1/2 e fica diferente dela. A alternativa A é falsa, e sobra a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — A matriz [[√3/2, −1/2], [1/2, √3/2]] é ortogonal e tem determinante igual a 1.",
    "checagem": "Multiplique AᵀA em E: [[√3/2, 1/2], [−1/2, √3/2]] × [[√3/2, −1/2], [1/2, √3/2]] = [[3/4 + 1/4, 0], [0, 1/4 + 3/4]] = I.",
    "erradas": {
-    "A": "O determinante é 1 ou −1, mas a transposta coincide com a inversa, não com a própria matriz.",
-    "B": "Há ortogonais com determinante −1 (como a matriz da D).",
-    "C": "A coluna (√2, 1) tem comprimento √3, não 1: não é ortogonal.",
+    "A": "O determinante é mesmo 1 ou −1, mas a transposta coincide com a inversa, não com a própria matriz: na matriz da alternativa E, que é ortogonal, a transposta troca o −1/2 com o 1/2 e fica diferente dela.",
+    "B": "Há matrizes ortogonais com determinante −1: a da alternativa D tem det = −1/4 − 3/4 = −1.",
+    "C": "A primeira coluna, (√2, 1), dá (√2)² + 1² = 3, e numa matriz ortogonal cada coluna dá 1: não é ortogonal (o determinante 2 − 1 = 1 não basta).",
     "D": "É ortogonal, mas o determinante é −1/4 − 3/4 = −1."
    },
-   "armadilha": "Confundir \"transposta igual à inversa\" com \"transposta igual à própria matriz\" (simétrica).",
+   "armadilha": "Confundir \"transposta igual à inversa\" com \"transposta igual à própria matriz\" e marcar a alternativa A. A matriz ortogonal da alternativa E não é igual à sua transposta.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta.",
@@ -1002,16 +1013,20 @@
   ],
   "quadro": [
    {
-    "linha": "[[√3/2, −1/2], [1/2, √3/2]]: colunas de comprimento 1 e perpendiculares (−√3/4 + √3/4 = 0); det = 3/4 + 1/4 = 1 → verdadeira",
-    "nota": "Teste E"
+    "linha": "(√3/2)² + (1/2)² = 3/4 + 1/4 = 1 | (−1/2)² + (√3/2)² = 1/4 + 3/4 = 1 | (√3/2) × (−1/2) + (1/2) × (√3/2) = 0",
+    "nota": "colunas (alternativa E)"
    },
    {
-    "linha": "A: Aᵀ = A⁻¹, não A | B: det pode ser −1 | C: coluna (√2, 1) tem comprimento √3 → não ortogonal",
-    "nota": "Teste A, B e C"
+    "linha": "det = (√3/2) × (√3/2) − (−1/2) × (1/2) = 3/4 + 1/4 = 1",
+    "nota": "det (alternativa E)"
    },
    {
-    "linha": "ortogonal, mas det = −1/4 − 3/4 = −1, não 1 → falsa",
-    "nota": "Teste D"
+    "linha": "(√2)² + 1² = 2 + 1 = 3",
+    "nota": "1ª coluna (alternativa C)"
+   },
+   {
+    "linha": "det = (1/2) × (−1/2) − (√3/2) × (√3/2) = −1/4 − 3/4 = −1",
+    "nota": "det (alternativa D)"
    }
   ],
   "visual": null,
@@ -1024,7 +1039,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4c7b3b39": {
   "n": "10",

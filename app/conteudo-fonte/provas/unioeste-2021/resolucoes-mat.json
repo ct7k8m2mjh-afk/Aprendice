@@ -651,7 +651,7 @@
     "texto": "O polinômio tem um parâmetro a, então procure uma raiz que não dependa dele. O termo x² + x vale zero em x = −1, e aí os termos ax³ e a se cancelam. Depois de tirar o fator x + 1, sobra uma equação do 2º grau que se fatora.",
     "formulas": [
      "r é raiz ⇔ P(r) = 0",
-     "P(x) = (x + 1) · (quociente)"
+     "P(x) = (x + 1) × (quociente)"
     ],
     "simbolos": [
      [
@@ -679,7 +679,7 @@
     {
      "faz": "Tire o fator x + 1",
      "conta": "P(x) = (x + 1)(ax² − (1 + a²)x + a)",
-     "porque": "Expandindo o produto, voltam os termos ax³ + (a − 1 − a²)x² + (a − 1 − a²)x + a.",
+     "porque": "Como −1 é raiz, x + 1 é fator. Divida os coeficientes a, a − 1 − a², a − 1 − a² e a por x + 1 pelo dispositivo de Briot-Ruffini (multiplique por −1 e some ao próximo): sai a, depois −1 − a², depois a, e resto 0.",
      "tipo": "calcular"
     },
     {
@@ -690,26 +690,26 @@
     },
     {
      "faz": "Teste cada alternativa",
-     "conta": "raízes: −1, a, 1/a | a = 1 → 1, 1, −1 (repetida) | a = 2 → −1, 2, 1/2",
+     "conta": "a = 1: (x + 1)(x − 1)(x − 1) | a = 2: (x + 1)(2x − 1)(x − 2)",
      "porque": "As três raízes são reais, mas −1 não depende de a, e com a = 1 aparecem raízes iguais.",
      "tipo": "eliminar"
     },
     {
      "faz": "Marque a afirmação correta",
-     "conta": "x = −1 vale para todo a → alternativa D",
-     "porque": "Só a D descreve a raiz −1, que não depende de a.",
+     "conta": "",
+     "porque": "Só a alternativa D descreve a raiz −1, que não depende de a.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — P(x) possui uma raiz que não depende de a.",
    "checagem": "Com a = 2: P(x) = 2x³ − 3(x² + x) + 2 = 2x³ − 3x² − 3x + 2. Em x = −1: −2 − 3 + 3 + 2 = 0; em x = 2: 16 − 12 − 6 + 2 = 0; em x = 1/2: 1/4 − 3/4 − 3/2 + 2 = 0. As três raízes −1, 2 e 1/2 conferem.",
    "erradas": {
-    "A": "Não confere: as raízes −1, a e 1/a são todas reais, porque a é inteiro e diferente de zero. São três reais, não apenas duas.",
-    "B": "Não confere: as três são reais, mas −1 não é dada em função de a; ela é a mesma para todo a.",
-    "C": "Não confere: com a = 2, as raízes são −1, 2 e 1/2, e não 2, 4 e 8; em x = 4, P = 128 − 60 + 2 = 70, diferente de zero.",
-    "E": "Não confere: com a = 1, as raízes são 1, 1 e −1, e 1 aparece duas vezes; com a = −1, as três valem −1."
+    "A": "As raízes −1, a e 1/a são todas reais, porque a é inteiro e diferente de zero: são três raízes reais, e não apenas duas.",
+    "B": "As três raízes são reais, mas nem todas dependem de a: −1 é raiz para qualquer a, porque P(−1) = −a + 0 + a = 0.",
+    "C": "As raízes são −1, a e 1/a, e não a, a² e a³: com a = 2, P(x) = 2x³ − 3x² − 3x + 2 e P(4) = 128 − 48 − 12 + 2 = 70, diferente de zero.",
+    "E": "Com a = 1, as raízes são −1, 1 e 1: o 1 aparece duas vezes. Com a = −1, as três valem −1."
    },
-   "armadilha": "O parâmetro distrai: a raiz −1 aparece testando o valor que anula x² + x, sem nenhuma conta com a.",
+   "armadilha": "Achar as raízes a e 1/a, que dependem de a, e concluir que todas dependem dele leva à alternativa B. Mas −1 é raiz para todo a: P(−1) = −a + 0 + a = 0.",
    "alerta": "",
    "essencial": {
     "pede": "Qual afirmação sobre as raízes de P(x) é correta.",
@@ -725,7 +725,7 @@
   ],
   "quadro": [
    {
-    "linha": "P(−1) = −a + 0 + a = 0",
+    "linha": "P(−1) = a(−1)³ + (a − 1 − a²)(1 − 1) + a → −a + 0 + a → 0",
     "nota": "−1 é raiz para todo a"
    },
    {
@@ -733,8 +733,8 @@
     "nota": "tirar o fator x + 1"
    },
    {
-    "linha": "ax² − (1 + a²)x + a = (ax − 1)(x − a) → raízes: −1, a, 1/a",
-    "nota": "fatorar o trinômio; alternativa D"
+    "linha": "ax² − (1 + a²)x + a → (ax − 1)(x − a) → x = 1/a ou x = a",
+    "nota": "raízes que dependem de a"
    }
   ],
   "visual": null,
@@ -747,6 +747,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -1216,20 +1216,20 @@
    "passos": [
     {
      "faz": "Cofatores",
-     "conta": "1 × det[[−cos x, 1], [sen x, 0]] + 1 × det[[sen x, −cos x], [cos x, sen x]] = (0 − sen x) + (sen² x + cos² x)",
-     "porque": "Sinais + − +.",
+     "conta": "det M = 1 × [(−cos x) × 0 − 1 × sen x] + 1 × [sen x × sen x − (−cos x) × cos x] = −sen x + sen² x + cos² x",
+     "porque": "M tem linhas (sen x, −cos x, 1), (cos x, sen x, 0) e (1, 0, 1). Laplace na 3ª linha: cada elemento vezes o 2 × 2 que sobra ao riscar sua linha e sua coluna; o 0 apaga um termo, e as posições (3, 1) e (3, 3) têm sinal + porque 3 + 1 e 3 + 3 são pares.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique",
-     "conta": "det M = 1 − sen x = 0 → sen x = 1",
-     "porque": "Identidade fundamental.",
+     "conta": "det M = −sen x + 1 | 1 − sen x = 0 → sen x = 1",
+     "porque": "Identidade fundamental: sen² x + cos² x = 1 para todo x. Igualando o determinante a zero, sen x passa para o outro lado.",
      "tipo": "calcular"
     },
     {
      "faz": "Soluções",
-     "conta": "x = π/2 + 2kπ → alternativa A",
-     "porque": "Seno 1 só em π/2 a cada volta.",
+     "conta": "x = π/2 + 2kπ",
+     "porque": "No ciclo trigonométrico o seno vale 1 só no ponto π/2 (90°). Uma volta completa mede 2π (360°), e a cada volta o seno se repete: somando 2kπ, com k inteiro, saem todas as soluções. Alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1256,16 +1256,16 @@
   ],
   "quadro": [
    {
-    "linha": "−sen x + sen² x + cos² x",
-    "nota": "expansão"
+    "linha": "det M = 1 × [(−cos x) × 0 − 1 × sen x] + 1 × [sen x × sen x − (−cos x) × cos x] = −sen x + sen² x + cos² x",
+    "nota": "Laplace na 3ª linha"
    },
    {
-    "linha": "1 − sen x = 0",
-    "nota": "equação"
+    "linha": "1 − sen x = 0 → sen x = 1",
+    "nota": "det M = 0"
    },
    {
-    "linha": "π/2 + 2kπ",
-    "nota": "soluções"
+    "linha": "x = π/2 + 2kπ",
+    "nota": "uma volta = 2π"
    }
   ],
   "visual": null,
@@ -1278,7 +1278,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P19239604": {
   "n": "42",
@@ -1300,35 +1303,35 @@
    "passos": [
     {
      "faz": "Ache k",
-     "conta": "P(1) = 1 + 1 + 1 + 1 + 1 + k = 0 → k = −5",
-     "porque": "Teorema do resto.",
+     "conta": "P(1) = 1 + 1 + 1 + 1 + 1 + k → 5 + k = 0 → k = −5",
+     "porque": "Divisível por x − 1 quer dizer resto zero. Pelo teorema do resto, esse resto é P(1), o valor de P no número que zera x − 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "P(2) e P(−2)",
+     "faz": "Calcule P(2) e P(−2)",
      "conta": "P(2) = 32 + 16 + 8 + 4 + 2 − 5 = 57 | P(−2) = −32 + 16 − 8 + 4 − 2 − 5 = −27",
-     "porque": "Substitua.",
+     "porque": "Com k = −5, troque x por 2 e por −2. Potência par de −2 fica positiva (16 e 4); ímpar fica negativa (−32 e −8).",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "57 − 27 = 30 → alternativa B",
-     "porque": "Soma.",
+     "conta": "P(2) + P(−2) = 57 + (−27) → 30",
+     "porque": "A questão pede a soma dos dois valores: 30, a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 30.",
    "checagem": "Por Ruffini, P(x) = (x − 1)(x⁴ + 2x³ + 3x² + 4x + 5). P(2) = 1 × 57 = 57 e P(−2) = (−3) × 9 = −27. Soma 30.",
    "erradas": {
-    "A": "10 não confere: P(2) + P(−2) = 2(16 + 4) + 2(−5) = 30.",
-    "C": "20 não confere: P(2) + P(−2) = 30.",
-    "D": "40 esquece o 2k = −10 na soma."
+    "A": "Com k = −5, P(2) + P(−2) = 57 + (−27) = 30, e não 10.",
+    "C": "Com k = −5, P(2) + P(−2) = 57 + (−27) = 30, e não 20.",
+    "D": "40 sai de calcular P(2) e P(−2) sem o k: 62 + (−22) = 40. Com k = −5 em cada um, a soma perde 10 e dá 30."
    },
-   "armadilha": "Usar k = 5 (sinal trocado).",
+   "armadilha": "Calcular P(2) e P(−2) sem o k = −5 dá 62 + (−22) = 40, a alternativa D: com o k, 57 + (−27) = 30.",
    "alerta": "",
    "essencial": {
     "pede": "P(2) + P(−2).",
-    "chave": "k = −5; 57 − 27 = 30.",
+    "chave": "k = −5 | 57 − 27 = 30.",
     "cuidado": "P(1) = 0 dá k."
    }
   },
@@ -1340,16 +1343,20 @@
   ],
   "quadro": [
    {
-    "linha": "P(1) = 1 + 1 + 1 + 1 + 1 + k = 0 → k = −5",
-    "nota": "Ache k"
+    "linha": "k = −5",
+    "nota": "P(1) = 0"
    },
    {
-    "linha": "P(2) = 32 + 16 + 8 + 4 + 2 − 5 = 57 | P(−2) = −32 + 16 − 8 + 4 − 2 − 5 = −27",
-    "nota": "P(2) e P(−2)"
+    "linha": "P(2) = 32 + 16 + 8 + 4 + 2 − 5 = 57",
+    "nota": "P(2)"
    },
    {
-    "linha": "57 − 27 = 30",
-    "nota": "Some"
+    "linha": "P(−2) = −32 + 16 − 8 + 4 − 2 − 5 = −27",
+    "nota": "P(−2)"
+   },
+   {
+    "linha": "30",
+    "nota": "soma"
    }
   ],
   "visual": null,
@@ -1362,7 +1369,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9a461e6b": {
   "n": "50",
@@ -1383,32 +1393,44 @@
    "pista": "Quanto valem P(1) e P(−1)?",
    "passos": [
     {
-     "faz": "Valores",
-     "conta": "P(1) = (−2)³ + (−1)² = −7 | P(−1) = (−4)³ + (−3)² = −55",
-     "porque": "Substitua.",
+     "faz": "Escreva a divisão com o resto ax + b",
+     "conta": "P(x) = (x + 1)(x − 1) × Q(x) + ax + b",
+     "porque": "Dividendo = divisor × quociente + resto; Q(x) é o quociente. O divisor tem grau 2, então o resto tem grau menor que 2: ax + b. Em x = 1 e x = −1 o divisor vale 0, e P fica igual ao resto.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule P(1) e P(−1)",
+     "conta": "P(1) = (1 − 3)³ + (1 − 2)² → −8 + 1 → −7 | P(−1) = (−1 − 3)³ + (−1 − 2)² → −64 + 9 → −55",
+     "porque": "Troque x por 1 e por −1. Expoente ímpar mantém o sinal: (−4)³ = −64; expoente par deixa positivo: (−3)² = 9.",
      "tipo": "calcular"
     },
     {
-     "faz": "Sistema",
-     "conta": "a + b = −7 e −a + b = −55 → b = −31, a = 24",
-     "porque": "Some e subtraia.",
+     "faz": "Monte o sistema",
+     "conta": "a + b = −7 | −a + b = −55",
+     "porque": "Em x = 1 o resto vale a + b; em x = −1 vale −a + b. Cada um é igual ao valor de P ali.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Resolva o sistema",
+     "conta": "2b = −62 → b = −31 | a = −7 − (−31) → a = 24",
+     "porque": "Somando as duas equações o a some: 2b = −7 + (−55). Depois volte em a + b = −7.",
      "tipo": "calcular"
     },
     {
-     "faz": "a² − b²",
-     "conta": "576 − 961 = −385 → alternativa A",
-     "porque": "Diferença de quadrados.",
+     "faz": "Calcule a² − b²",
+     "conta": "24² − (−31)² → 576 − 961 → −385",
+     "porque": "Troque a por 24 e b por −31; o quadrado de −31 é positivo, 961.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — –385.",
    "checagem": "Teste R(x) = 24x − 31: R(1) = −7 = P(1) e R(−1) = −55 = P(−1). Confere.",
    "erradas": {
-    "B": "−399 não confere: (a + b)(a − b) = (−7)(55) = −385.",
-    "C": "−388 não confere: a² − b² = −385.",
-    "D": "−397 não confere: a² − b² = −385."
+    "B": "Com a = 24 e b = −31, que saem de P(1) = −7 e P(−1) = −55, a² − b² = 576 − 961 = −385, e não −399.",
+    "C": "Com a = 24 e b = −31, que saem de P(1) = −7 e P(−1) = −55, a² − b² = 576 − 961 = −385, e não −388.",
+    "D": "Com a = 24 e b = −31, que saem de P(1) = −7 e P(−1) = −55, a² − b² = 576 − 961 = −385, e não −397."
    },
-   "armadilha": "Errar o sinal de (−4)³ = −64.",
+   "armadilha": "Errar o sinal de (−4)³ e usar +64: P(−1) vira 73 e a² − b² dá 511, que nem está nas alternativas. Expoente ímpar mantém o sinal: (−4)³ = −64, e a² − b² = −385.",
    "alerta": "",
    "essencial": {
     "pede": "a² − b².",
@@ -1424,16 +1446,12 @@
   ],
   "quadro": [
    {
-    "linha": "P(1) = (−2)³ + (−1)² = −7 | P(−1) = (−4)³ + (−3)² = −55",
-    "nota": "Valores"
+    "linha": "a + b = −7",
+    "nota": "em x = 1"
    },
    {
-    "linha": "a + b = −7 e −a + b = −55 → b = −31, a = 24",
-    "nota": "Sistema"
-   },
-   {
-    "linha": "576 − 961 = −385",
-    "nota": "a² − b²"
+    "linha": "−a + b = −55",
+    "nota": "em x = −1"
    }
   ],
   "visual": null,
@@ -1446,7 +1464,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pae16f57e": {
   "n": "49",
@@ -2032,11 +2053,11 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Polinômio com coeficientes reais que tem 1 + i como raiz tem também o conjugado 1 − i. Com duas raízes conhecidas, a terceira sai do produto das raízes, e depois p e q saem das outras relações de Girard. Na equação nova, a soma dos quadrados se escreve com soma e produto: x₁² + x₂² = S² − 2P.",
+    "texto": "Polinômio com coeficientes reais que tem 1 + i como raiz tem também o conjugado 1 − i. Com duas raízes conhecidas, a terceira sai do produto das raízes, e depois p e q saem das outras relações de Girard. Na equação nova, a soma dos quadrados se escreve com soma e produto: x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.",
     "formulas": [
-     "x³ + px² + qx + d: soma das raízes = −p; soma dos produtos dois a dois = q; produto = −d",
-     "x² + Bx + C: S = −B e P = C",
-     "x₁² + x₂² = S² − 2P"
+     "x³ + px² + qx + d: soma das raízes = −p | soma dos produtos dois a dois = q | produto = −d",
+     "x² + bx + c = 0: x₁ + x₂ = −b | x₁ × x₂ = c",
+     "x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂"
     ],
     "simbolos": [
      [
@@ -2048,8 +2069,8 @@
       "conjugado de 1 + i"
      ],
      [
-      "S, P",
-      "soma e produto das raízes x₁ e x₂"
+      "x₁, x₂",
+      "raízes da equação x² + qx − p = 0"
      ],
      [
       "Girard",
@@ -2060,81 +2081,75 @@
    "pista": "Lembre que raiz complexa de polinômio com coeficientes reais nunca vem sozinha.",
    "passos": [
     {
-     "faz": "Identifique as raízes conhecidas",
-     "conta": "P(1 + i) = 0, coeficientes reais → raízes 1 + i, 1 − i e r",
-     "porque": "Com p e q reais, a raiz conjugada também zera P. Falta descobrir a terceira raiz, r.",
+     "faz": "Ache as raízes conhecidas",
+     "conta": "raízes de P(x): 1 + i, 1 − i e r",
+     "porque": "Como p e q são reais, a raiz 1 + i vem junto com a conjugada 1 − i (o mesmo número com o sinal da parte imaginária trocado). Falta a terceira raiz, r.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache r pelo produto das raízes",
-     "conta": "(1 + i)(1 − i)·r = −(−2) → 2r = 2 → r = 1",
-     "porque": "(1 + i)(1 − i) = 1 − i² = 2. Em x³ + px² + qx − 2, o produto das raízes é o oposto do termo independente.",
+     "conta": "(1 + i) × (1 − i) × r = −(−2) → 2r = 2 → r = 1",
+     "porque": "Pelas relações de Girard (ligam os coeficientes às raízes), em x³ + px² + qx − 2 o produto das três raízes é o oposto do termo independente: −(−2) = 2. E (1 + i) × (1 − i) = 1 − i² = 1 + 1 = 2, porque i² = −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache p e q por Girard",
-     "conta": "(1 + i) + (1 − i) + 1 = 3 = −p → p = −3 | (1 + i)(1 − i) + 1·(1 + i) + 1·(1 − i) = 2 + 2 = 4 = q",
-     "porque": "A soma das raízes é −p; a soma dos produtos dois a dois é q. As partes imaginárias se cancelam.",
+     "conta": "(1 + i) + (1 − i) + 1 = −p → 3 = −p → p = −3 | (1 + i) × (1 − i) + 1 × (1 + i) + 1 × (1 − i) = q → 2 + 2 = q → q = 4",
+     "porque": "Ainda por Girard, a soma das raízes é −p e a soma dos produtos dois a dois é q. As partes com i se cancelam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use soma e produto na nova equação",
-     "conta": "x² + 4x − (−3) = 0 → x² + 4x + 3 = 0 → S = −4, P = 3 → x₁² + x₂² = (−4)² − 2·3 = 16 − 6 = 10",
-     "porque": "(x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², então x₁² + x₂² = S² − 2P. Atenção: −p com p = −3 vira +3.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "x₁² + x₂² = 10 → alternativa A",
-     "porque": "A pergunta é a soma dos quadrados das raízes da equação nova.",
+     "faz": "Use soma e produto na equação nova",
+     "conta": "x² + 4x − (−3) = 0 → x² + 4x + 3 = 0 | x₁ + x₂ = −4 | x₁ × x₂ = 3 | x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ → (−4)² − 2 × 3 → 16 − 6 → 10",
+     "porque": "Troque q = 4 e p = −3 em x² + qx − p = 0 (−p com p = −3 vira +3). Na equação do 2.º grau com x² sozinho, as raízes somam o oposto do coeficiente de x e têm produto igual ao termo independente. Como (x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², a soma dos quadrados é (x₁ + x₂)² − 2x₁x₂: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — x₁² + x₂² = 10",
    "checagem": "Fatore a equação: x² + 4x + 3 = (x + 1)(x + 3), raízes −1 e −3; os quadrados são 1 e 9, que somam 10.",
    "erradas": {
-    "B": "5 não confere: com S = −4, x₁² + x₂² = 16 − 2P; para dar 5, o produto seria P = 11/2, mas a equação x² + 4x + 3 = 0 tem P = 3.",
-    "C": "26 não confere: 16 − 2P = 26 exigiria P = −5, e o termo independente da equação é +3.",
-    "D": "Quem marca D troca p e q de lugar: usa x² − 3x − 4 = 0 e chega a 9 + 8 = 17. A equação certa é x² + 4x + 3 = 0."
+    "B": "As raízes de x² + 4x + 3 = 0 são −1 e −3, e (−1)² + (−3)² = 1 + 9 = 10, e não 5.",
+    "C": "As raízes de x² + 4x + 3 = 0 são −1 e −3, e (−1)² + (−3)² = 1 + 9 = 10, e não 26.",
+    "D": "17 sai de trocar p e q de lugar na equação nova: x² + px − q = x² − 3x − 4 = 0, com soma 3 e produto −4, dá 3² − 2 × (−4) = 9 + 8 = 17. A equação certa é x² + qx − p = x² + 4x + 3 = 0."
    },
-   "armadilha": "Esquecer que 1 − i também é raiz: sem ela não há como achar a terceira raiz nem p e q.",
+   "armadilha": "Trocar p e q na equação nova: x² + px − q = x² − 3x − 4 dá 3² − 2 × (−4) = 9 + 8 = 17, a alternativa D. A equação do enunciado é x² + qx − p = x² + 4x + 3, que dá 10.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos quadrados das raízes de x² + qx − p = 0.",
-    "chave": "Raízes de P: 1 + i, 1 − i e 1; daí p = −3, q = 4 e x² + 4x + 3 = 0, com S² − 2P = 10.",
+    "chave": "Raízes de P(x): 1 + i, 1 − i e 1 | p = −3 e q = 4 | x² + 4x + 3 = 0 | x₁² + x₂² = 16 − 6 = 10.",
     "cuidado": "Com p = −3, o termo −p da equação vira +3."
    }
   },
   "caminhos": [
    {
     "nome": "substituir 1 + i",
-    "ideia": "(1 + i)² = 2i e (1 + i)³ = −2 + 2i; P(1 + i) = (q − 4) + (2 + 2p + q)i = 0 dá q = 4 e p = −3."
+    "ideia": "(1 + i)² = 2i | (1 + i)³ = −2 + 2i | P(1 + i) = (q − 4) + (2 + 2p + q)i = 0 dá q = 4 e p = −3."
    }
   ],
   "quadro": [
    {
-    "linha": "raízes: 1 + i, 1 − i, r",
-    "nota": "conjugada também é raiz"
+    "linha": "raízes de P(x): 1 + i, 1 − i e r",
+    "nota": "a conjugada também é raiz"
    },
    {
-    "linha": "(1 + i)(1 − i)·r = 2 → 2r = 2 → r = 1",
+    "linha": "(1 + i) × (1 − i) × r = −(−2) → 2r = 2 → r = 1",
     "nota": "produto das raízes"
    },
    {
-    "linha": "1 + i + 1 − i + 1 = 3 = −p → p = −3",
+    "linha": "p = −3",
     "nota": "soma das raízes"
    },
    {
-    "linha": "2 + (1 + i) + (1 − i) = 4 = q",
-    "nota": "produtos dois a dois"
+    "linha": "q = 4",
+    "nota": "soma dos produtos dois a dois"
    },
    {
-    "linha": "x² + 4x + 3 = 0 → S = −4, P = 3",
+    "linha": "x² + 4x + 3 = 0",
     "nota": "equação nova"
    },
    {
-    "linha": "x₁² + x₂² = 16 − 6 = 10",
-    "nota": "S² − 2P"
+    "linha": "10",
+    "nota": "soma dos quadrados"
    }
   ],
   "visual": null,
@@ -2147,6 +2162,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

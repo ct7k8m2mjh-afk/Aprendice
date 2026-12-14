@@ -958,33 +958,33 @@
    "pista": "Quanto vale a soma da diagonal principal?",
    "passos": [
     {
-     "faz": "I e III",
-     "conta": "det M = 1(0 − 4) − 2(−2 − 6) + 3(4 − 0) = −4 + 16 + 12 = 24 → I verdadeira; det ≠ 0 → III verdadeira",
-     "porque": "Cofatores da 1.ª linha.",
+     "faz": "Calcule o determinante (I e III)",
+     "conta": "det M = 1 × (0 × (−1) − 2 × 2) − 2 × (2 × (−1) − 2 × 3) + 3 × (2 × 2 − 0 × 3) → 1 × (−4) − 2 × (−8) + 3 × 4 → −4 + 16 + 12 → 24",
+     "porque": "As linhas de M são (1, 2, 3), (2, 0, 2) e (3, 2, −1). Pela 1ª linha (Laplace), cada elemento multiplica o determinante 2 × 2 que sobra ao riscar a linha e a coluna dele, com sinais + − +. Deu 24: I é verdadeira. Uma matriz quadrada tem inversa (é invertível) quando o determinante não é zero: III também é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "II",
-     "conta": "traço 1 + 0 + (−1) = 0 → \"não nulo\" é falsa",
-     "porque": "Diagonal.",
+     "faz": "Calcule o traço (II)",
+     "conta": "1 + 0 + (−1) → 0",
+     "porque": "O traço é a soma da diagonal principal: 1, 0 e −1. Dá 0, então II (traço não nulo) é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "IV e contagem",
-     "conta": "M simétrica: M² = [[14, 8, 4], [8, 8, 4], [4, 4, 14]] → todos positivos → verdadeira → I, III e IV: 3 → alternativa C",
-     "porque": "Linhas × colunas.",
+     "faz": "Calcule M² (IV)",
+     "conta": "1 × 1 + 2 × 2 + 3 × 3 → 14 | 1 × 2 + 2 × 0 + 3 × 2 → 8 | 1 × 3 + 2 × 2 + 3 × (−1) → 4 | 2 × 2 + 0 × 0 + 2 × 2 → 8 | 2 × 3 + 0 × 2 + 2 × (−1) → 4 | 3 × 3 + 2 × 2 + (−1) × (−1) → 14",
+     "porque": "Cada elemento de M² é uma linha de M vezes uma coluna de M, número a número e somando. Como M é simétrica (a linha i é igual à coluna i), bastam esses seis: M² = [[14, 8, 4], [8, 8, 4], [4, 4, 14]], todos positivos, e IV é verdadeira. Verdadeiras: I, III e IV, 3 afirmações, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 3.",
    "checagem": "Confira o det por Sarrus: diagonais (0 + 12 + 12) − (0 + 4 − 4) = 24 − 0 = 24.",
    "erradas": {
-    "A": "4 inclui II, falsa: o traço é 1 + 0 − 1 = 0.",
-    "B": "2 deixa de fora uma verdadeira: I, III e IV valem.",
-    "D": "1 deixa de fora duas verdadeiras."
+    "A": "4 inclui II, que é falsa: o traço (soma da diagonal principal) é 1 + 0 − 1 = 0.",
+    "B": "2 sai de julgar IV falsa por causa do −1 de M. Mas cada elemento de M² é uma linha vezes uma coluna e todos dão positivo: 14, 8, 4, 8, 4 e 14. Verdadeiras: I, III e IV.",
+    "D": "Uma só afirmação correta não confere: det M = 24 torna I e III verdadeiras, e M² tem todos os elementos positivos, o que torna IV verdadeira."
    },
-   "armadilha": "Achar que algum elemento de M² é negativo porque M tem um −1.",
-   "alerta": "",
+   "armadilha": "Achar que algum elemento de M² é negativo por causa do −1 de M e julgar IV falsa leva a 2 afirmações, a alternativa B; todos os elementos de M² são positivos (o menor é 4).",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa C, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "Quantas afirmações são corretas.",
     "chave": "det 24, traço 0, invertível, M² positiva: 3.",
@@ -999,20 +999,16 @@
   ],
   "quadro": [
    {
-    "linha": "det = 24",
-    "nota": "I e III"
+    "linha": "det M = 1 × (0 × (−1) − 2 × 2) − 2 × (2 × (−1) − 2 × 3) + 3 × (2 × 2 − 0 × 3) → 1 × (−4) − 2 × (−8) + 3 × 4 → −4 + 16 + 12 → 24",
+    "nota": "Laplace na 1ª linha"
    },
    {
-    "linha": "traço = 0",
-    "nota": "II falsa"
+    "linha": "1 + 0 + (−1) → 0",
+    "nota": "traço"
    },
    {
-    "linha": "M² > 0",
-    "nota": "IV"
-   },
-   {
-    "linha": "3",
-    "nota": "corretas"
+    "linha": "1 × 1 + 2 × 2 + 3 × 3 → 14 | 1 × 2 + 2 × 0 + 3 × 2 → 8 | 1 × 3 + 2 × 2 + 3 × (−1) → 4 | 2 × 2 + 0 × 0 + 2 × 2 → 8 | 2 × 3 + 0 × 2 + 2 × (−1) → 4 | 3 × 3 + 2 × 2 + (−1) × (−1) → 14",
+    "nota": "linha vezes coluna"
    }
   ],
   "visual": null,
@@ -1033,6 +1029,9 @@
    "fontes_web": [],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

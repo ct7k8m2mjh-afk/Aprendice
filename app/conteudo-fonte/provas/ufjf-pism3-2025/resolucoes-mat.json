@@ -392,12 +392,13 @@
    "antes": {
     "texto": "Um sistema 2 × 2 é possível e determinado exatamente quando o determinante da matriz dos coeficientes é diferente de zero. Calcule esse determinante em função de k e veja quando ele zera. No valor que zera, teste as equações para saber se o sistema fica impossível ou indeterminado.",
     "formulas": [
-     "D = (coef. de x na 1ª)(coef. de y na 2ª) − (coef. de y na 1ª)(coef. de x na 2ª)",
-     "D ≠ 0 → SPD; D = 0 → SPI ou SI (testar)"
+     "det = (coef. de x na 1.ª)(coef. de y na 2.ª) − (coef. de y na 1.ª)(coef. de x na 2.ª)",
+     "det ≠ 0 → SPD",
+     "det = 0 → SPI ou SI (testar)"
     ],
     "simbolos": [
      [
-      "D",
+      "det",
       "determinante da matriz dos coeficientes"
      ],
      [
@@ -422,42 +423,41 @@
    "passos": [
     {
      "faz": "Calcule o determinante dos coeficientes",
-     "conta": "D = 3 · (−1) − k · 1 → D = −3 − k",
-     "porque": "Diagonal principal menos diagonal secundária. Os termos independentes 2 e 1 não entram.",
+     "conta": "det = 3 × (−1) − k × 1 → det = −3 − k",
+     "porque": "Diagonal principal menos diagonal secundária; os termos independentes 2 e 1 não entram. Se det ≠ 0, o sistema tem uma única solução; se det = 0, as equações ficam com o lado esquerdo proporcional e o sistema é impossível ou tem infinitas soluções.",
      "tipo": "calcular"
     },
     {
      "faz": "Veja quando o determinante zera",
-     "conta": "−3 − k = 0 → k = −3",
-     "porque": "O −3 passa para o outro lado e o sinal do k se ajusta. Para qualquer outro k, D ≠ 0 e a solução é única.",
+     "conta": "−3 − k = 0 → −k = 3 → k = −3",
+     "porque": "O −3 passa para o outro lado como +3, e os dois lados são multiplicados por −1. Para qualquer outro k, det ≠ 0 e a solução é única.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste o caso k = −3",
      "conta": "3x − 3y = 2 | x − y = 1 → 3x − 3y = 3",
-     "porque": "Multiplicando a 2ª por 3, o lado esquerdo fica igual ao da 1ª, mas o direito dá 3, não 2. As equações se contradizem: com k = −3 o sistema é impossível.",
+     "porque": "Multiplicando a 2.ª por 3, o lado esquerdo fica igual ao da 1.ª, mas o direito dá 3, não 2. As equações se contradizem: com k = −3 o sistema é impossível.",
      "tipo": "comparar"
     },
     {
      "faz": "Escolha a classificação certa",
-     "conta": "k ≠ −3 → SPD → alternativa E",
-     "porque": "A única frase verdadeira é a da E: possível e determinado sempre que k for diferente de −3.",
+     "porque": "Para k ≠ −3 o sistema é possível (tem solução) e determinado (uma solução só): alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — possível e determinado se k ≠ −3",
-   "checagem": "Teste k = 0: 3x = 2 dá x = 2/3, e x − y = 1 dá y = −1/3, uma única solução. Com k = −3 não há solução, o que derruba A e confirma que a exceção é só esse valor.",
+   "checagem": "Teste k = 0: 3x = 2 dá x = 2/3, e x − y = 1 dá y = −1/3, uma única solução. Com k = −3 não há solução, o que derruba a alternativa A e confirma que a exceção é só esse valor.",
    "erradas": {
-    "A": "A não confere: com k = −3, D = 0 e as equações viram 3x − 3y = 2 e 3x − 3y = 3, sem solução. Não vale para qualquer k.",
-    "B": "B não confere: com k = 0 a solução é única, x = 2/3 e y = −1/3, então o sistema não é indeterminado para todo k.",
-    "C": "C sai de inverter a condição: k ≠ −3 dá D ≠ 0, que é solução única. Impossível é só com k = −3.",
-    "D": "D sai de errar o sinal ao zerar D (−3 − k = 0 lido como k = 3). Com k = 3, D = −6 ≠ 0 e o sistema é determinado."
+    "A": "Achar que o sistema sempre tem uma solução só. Com k = −3 o determinante zera e as equações viram 3x − 3y = 2 e 3x − 3y = 3 (a 2.ª vezes 3): sem solução. Então não vale para qualquer k.",
+    "B": "Com k = 0 o sistema tem uma solução só, x = 2/3 e y = −1/3 (de 3x = 2 e x − y = 1); então não é indeterminado para todo k.",
+    "C": "Inverter a condição: para k ≠ −3 o determinante −3 − k não é zero e a solução é única. Impossível é só com k = −3.",
+    "D": "Errar o sinal ao zerar o determinante: ler −3 − k = 0 como k = 3. Com k = 3 o determinante vale −3 − 3 = −6 ≠ 0, e o sistema tem uma solução só."
    },
-   "armadilha": "Determinante zero não diz sozinho se o sistema é impossível ou indeterminado: é preciso testar as equações no valor de k que zera D.",
+   "armadilha": "Resolver −3 − k = 0 com o sinal trocado e achar k = 3 leva à alternativa D; o determinante zera em k = −3, e só aí o sistema muda (fica impossível).",
    "alerta": "",
    "essencial": {
     "pede": "A classificação do sistema conforme o valor de k.",
-    "chave": "D = −3 − k; D ≠ 0 para k ≠ −3 (SPD), e com k = −3 as equações se contradizem (SI).",
+    "chave": "det = −3 − k; det ≠ 0 para k ≠ −3 (SPD), e com k = −3 as equações se contradizem (SI).",
     "cuidado": "Resolva −3 − k = 0 com o sinal certo: k = −3, não 3."
    }
   },
@@ -469,24 +469,16 @@
   ],
   "quadro": [
    {
-    "linha": "D = 3 · (−1) − k · 1",
+    "linha": "det = 3 × (−1) − k × 1 → det = −3 − k",
     "nota": "coeficientes de x e y"
    },
    {
-    "linha": "D = −3 − k",
-    "nota": "simplificar"
+    "linha": "−3 − k = 0 → −k = 3 → k = −3",
+    "nota": "quando det zera"
    },
    {
-    "linha": "−3 − k = 0 → k = −3",
-    "nota": "quando D zera"
-   },
-   {
-    "linha": "k = −3: 3x − 3y = 2 e 3x − 3y = 3",
-    "nota": "2ª vezes 3: contradição"
-   },
-   {
-    "linha": "k ≠ −3 → SPD",
-    "nota": "D ≠ 0"
+    "linha": "3x − 3y = 2 | x − y = 1 → 3x − 3y = 3",
+    "nota": "2.ª vezes 3: contradição"
    }
   ],
   "visual": null,
@@ -499,7 +491,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P95642262": {
   "n": "18",
@@ -512,15 +507,15 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Na divisão, F(x) = Q(x) · D(x) + R(x). Ser divisível por x − 1 quer dizer que x = 1 é raiz. Se F(1) = 0 e Q(1) = 0, sobra R(1) = 0. Com isso você acha a e sabe uma raiz de R.",
+    "texto": "Na divisão, F(x) = Q(x) × G(x) + R(x), com G(x) o quociente. Ser divisível por x − 1 quer dizer que x = 1 é raiz. Se F(1) = 0 e Q(1) = 0, sobra R(1) = 0. Com isso você acha a e sabe uma raiz de R.",
     "formulas": [
-     "F(x) = Q(x) · D(x) + R(x)",
+     "F(x) = Q(x) × G(x) + R(x)",
      "divisível por x − 1 ⇔ valor em 1 é 0",
      "i² = −1"
     ],
     "simbolos": [
      [
-      "D(x)",
+      "G(x)",
       "quociente da divisão de F por Q"
      ],
      [
@@ -537,12 +532,12 @@
      ]
     ]
    },
-   "pista": "Escreva a divisão como F = Q · D + R e troque x por 1 nos dois lados.",
+   "pista": "Escreva a divisão como F = Q × G + R e troque x por 1 nos dois lados.",
    "passos": [
     {
      "faz": "Use x = 1 na divisão",
-     "conta": "F(1) = Q(1) · D(1) + R(1) → 0 = 0 · D(1) + R(1) → R(1) = 0",
-     "porque": "F e Q divisíveis por x − 1 têm valor zero em x = 1, então o resto também vale zero ali.",
+     "conta": "F(1) = Q(1) × G(1) + R(1) → 0 = 0 × G(1) + R(1) → R(1) = 0",
+     "porque": "Na divisão, F(x) = Q(x) × G(x) + R(x), com G(x) o quociente. F e Q divisíveis por x − 1 valem zero em x = 1, então o resto também vale zero ali.",
      "tipo": "calcular"
     },
     {
@@ -560,25 +555,25 @@
     {
      "faz": "Resolva o fator do 2º grau",
      "conta": "x² + 9 = 0 → x² = −9 → x = ±3i",
-     "porque": "Raiz quadrada de −9 é 3i, porque (3i)² = 9 · i² = −9.",
+     "porque": "i é a unidade imaginária, o número com i² = −1, criado para que exista raiz quadrada de negativo. Por isso √(−9) = 3i: (3i)² = 9 × i² = −9.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte as três raízes",
-     "conta": "{1, 3i, −3i} → alternativa C",
-     "porque": "R tem grau 3: as três raízes são 1, 3i e −3i.",
+     "conta": "{−3i, 1, 3i}",
+     "porque": "R tem grau 3: as três raízes são 1, 3i e −3i, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — as raízes de R(x) formam o conjunto {−3i, 1, 3i}.",
-   "checagem": "Pelas relações de Girard em x³ − x² + 9x − 9: soma das raízes 1 + 3i − 3i = 1 (deve ser 1) e produto 1 · 3i · (−3i) = 9 (deve ser 9). Fecha.",
+   "checagem": "Pelas relações de Girard em x³ − x² + 9x − 9: soma das raízes 1 + 3i − 3i = 1 (deve ser 1) e produto 1 × 3i × (−3i) = 9 (deve ser 9). Fecha.",
    "erradas": {
-    "A": "{−3, −1, 3} não confere: 1 tem de ser raiz de R, e não está no conjunto; além disso a soma −3 − 1 + 3 = −1, e não 1.",
-    "B": "{−i, 3, i} não confere: falta a raiz 1, e (x − 3)(x² + 1) = x³ − 3x² + x − 3, que não é R(x).",
-    "D": "{−9i, −1, 9i} não confere: falta a raiz 1, e (9i)² = −81, não −9; quem resolve x² = −9 tira a raiz quadrada: x = ±3i.",
-    "E": "{−√3 i, 1, √3 i} não confere: o produto 1 · √3 i · (−√3 i) = 3, mas o produto das raízes de R é 9; seria raiz de x² + 3, e não de x² + 9."
+    "A": "1 tem de ser raiz de R, porque R(1) = 0, e não está nesse conjunto. Com a = 9, R(x) = (x − 1)(x² + 9), e as outras raízes são ±3i.",
+    "B": "1 tem de ser raiz de R e não está nesse conjunto; além disso, (x − 3)(x² + 1) = x³ − 3x² + x − 3, que não é R(x) = x³ − x² + 9x − 9.",
+    "D": "±9i sai de esquecer de tirar a raiz quadrada em x² = −9: (9i)² = −81, e não −9. O certo é x = ±3i; e a raiz real é 1, e não −1.",
+    "E": "±√3 i são raízes de x² + 3 = 0, porque (√3 i)² = −3. Com a = 9, R(x) = (x − 1)(x² + 9), e x² = −9 dá x = ±3i."
    },
-   "armadilha": "O resto R não é divisível por Q, mas herda a raiz comum de F e Q: R(1) = 0 é o que dá a.",
+   "armadilha": "Resolver x² + 9 = 0 sem tirar a raiz quadrada de 9 dá ±9i, como na alternativa D. O certo é x = ±3i, porque (3i)² = 9 × i² = −9.",
    "alerta": "",
    "essencial": {
     "pede": "As raízes do resto R(x) = x³ − x² + ax − 9.",
@@ -589,29 +584,25 @@
   "caminhos": [
    {
     "nome": "eliminação",
-    "ideia": "1 tem de ser raiz (sobram C e E) e o produto das raízes tem de ser 9: só C dá 1 · 3i · (−3i) = 9."
+    "ideia": "1 tem de ser raiz (sobram C e E) e o produto das raízes tem de ser 9: só C dá 1 × 3i × (−3i) = 9."
    }
   ],
   "quadro": [
    {
-    "linha": "F(1) = Q(1) · D(1) + R(1)",
-    "nota": "x = 1 na divisão"
-   },
-   {
-    "linha": "0 = 0 + R(1) → R(1) = 0",
+    "linha": "F(1) = Q(1) × G(1) + R(1) → 0 = 0 × G(1) + R(1) → R(1) = 0",
     "nota": "F e Q zeram em 1"
    },
    {
-    "linha": "1 − 1 + a − 9 = 0 → a = 9",
+    "linha": "1 − 1 + a − 9 = 0 → a − 9 = 0 → a = 9",
     "nota": "condição no resto"
    },
    {
-    "linha": "x³ − x² + 9x − 9 = (x − 1)(x² + 9)",
+    "linha": "x³ − x² + 9x − 9 → x²(x − 1) + 9(x − 1) → (x − 1)(x² + 9)",
     "nota": "agrupamento"
    },
    {
-    "linha": "x² = −9 → x = ±3i → {−3i, 1, 3i}",
-    "nota": "raízes complexas; alternativa C"
+    "linha": "x² + 9 = 0 → x² = −9 → x = ±3i",
+    "nota": "raízes complexas"
    }
   ],
   "visual": null,
@@ -624,6 +615,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

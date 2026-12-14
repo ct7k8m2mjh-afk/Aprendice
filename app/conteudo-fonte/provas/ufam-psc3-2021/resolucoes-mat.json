@@ -132,26 +132,26 @@
    "passos": [
     {
      "faz": "Leia os coeficientes",
-     "conta": "4x³ − 36x² + 5x + 2 = 0 → a = 4 | b = −36 | d = 2",
-     "porque": "São os únicos que entram na soma e no produto.",
+     "conta": "a = 4 | b = −36 | d = 2",
+     "porque": "Os valores de x que tornam a equação verdadeira são as raízes. Comparando ax³ + bx² + cx + d = 0 com 4x³ − 36x² + 5x + 2 = 0: a = 4, b = −36 e d = 2, os únicos que entram na soma e no produto (o c = 5 não entra).",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a soma",
      "conta": "−b/a = −(−36)/4 → 36/4 → 9",
-     "porque": "No 3º grau, a soma das raízes é −b/a.",
+     "porque": "Relações de Girard: abrindo a(x − r₁)(x − r₂)(x − r₃), o termo em x² é −a(r₁ + r₂ + r₃)x², então a soma das raízes é −b/a.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o produto",
      "conta": "−d/a = −2/4 → −1/2",
-     "porque": "Com grau ímpar o produto leva o sinal de menos: −d/a.",
+     "porque": "Na mesma conta, o termo sem x é −a × r₁ × r₂ × r₃, então o produto das raízes é −d/a: com grau ímpar ele leva o sinal de menos.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "soma 9 | produto −1/2 → alternativa A",
-     "porque": "A ordem pedida é soma e depois produto.",
+     "conta": "",
+     "porque": "A ordem pedida é soma e depois produto: 9 e −1/2, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -163,7 +163,7 @@
     "D": "8 e −1/2 não confere: o produto está certo, mas a soma é 36/4 = 9, não 8.",
     "E": "9 e 1/2 sai de usar d/a para o produto, como no 2º grau: 2/4 = 1/2. No 3º grau o produto é −d/a."
    },
-   "armadilha": "No 3º grau o produto das raízes é −d/a, não d/a como no 2º grau.",
+   "armadilha": "Usar d/a para o produto, como no 2º grau: 2/4 = 1/2, alternativa E. No 3º grau o produto é −d/a = −1/2.",
    "alerta": "",
    "essencial": {
     "pede": "A soma e o produto das raízes de 4x³ − 36x² + 5x + 2 = 0.",
@@ -174,17 +174,21 @@
   "caminhos": [
    {
     "nome": "dividir por a",
-    "ideia": "Divida tudo por 4: x³ − 9x² + (5/4)x + 1/2 = 0; a soma é o oposto de −9 e o produto é o oposto de 1/2."
+    "ideia": "Divida tudo por 4: x³ − 9x² + (5/4)x + 1/2 = 0, e a soma é o oposto de −9 e o produto é o oposto de 1/2."
    }
   ],
   "quadro": [
    {
-    "linha": "soma = −(−36)/4 = 36/4 = 9",
-    "nota": "−b/a"
+    "linha": "a = 4 | b = −36 | d = 2",
+    "nota": "coeficientes"
    },
    {
-    "linha": "produto = −2/4 = −1/2",
-    "nota": "−d/a, sinal de grau ímpar"
+    "linha": "−b/a = −(−36)/4 → 36/4 → 9",
+    "nota": "soma das raízes"
+   },
+   {
+    "linha": "−d/a = −2/4 → −1/2",
+    "nota": "produto das raízes"
    }
   ],
   "visual": null,
@@ -197,7 +201,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8389ddd3": {
   "n": "54",
@@ -590,7 +597,7 @@
    "antes": {
     "texto": "O resto da divisão de P(x) por x + 2 é P(−2), sem precisar dividir. Substituindo x = −2, o k aparece numa equação de 1º grau. O cuidado está nos sinais: potências ímpares de −2 dão negativo, e o termo −kx vira +2k.",
     "formulas": [
-     "resto de P(x) ÷ (x − a) = P(a)",
+     "resto da divisão de P(x) por (x − a) = P(a)",
      "x + 2 = x − (−2) → a = −2"
     ],
     "simbolos": [
@@ -609,43 +616,37 @@
     {
      "faz": "Ache o valor que zera o divisor",
      "conta": "x + 2 = 0 → x = −2",
-     "porque": "Pelo teorema do resto, o resto é P(−2).",
+     "porque": "Pelo teorema do resto, o resto da divisão de P(x) por x − a é P(a), o valor de P no número que zera o divisor. x + 2 = x − (−2), então a = −2 e o resto é P(−2).",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule cada potência de −2",
-     "conta": "(−2)⁵ = −32 ; (−2)⁴ = 16 ; (−2)³ = −8",
+     "conta": "(−2)⁵ = −32 | (−2)⁴ = 16 | (−2)³ = −8",
      "porque": "Expoente ímpar mantém o sinal negativo; expoente par deixa positivo.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua em P(x)",
-     "conta": "P(−2) = 3·(−32) + 16 − 2·(−8) − k·(−2) + 7 = −96 + 16 + 16 + 2k + 7 = 2k − 57",
-     "porque": "O −kx com x = −2 vira +2k.",
+     "conta": "P(−2) = 3 × (−32) + 16 − 2 × (−8) − k × (−2) + 7 → −96 + 16 + 16 + 2k + 7 → 2k − 57",
+     "porque": "Troque x por −2 em P(x) = 3x⁵ + x⁴ − 2x³ − kx + 7. O −kx com x = −2 vira +2k.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale ao resto dado",
-     "conta": "2k − 57 = −43 → 2k = −43 + 57 = 14 → k = 14/2 = 7",
-     "porque": "O −57 passa para o outro lado somando, e o 2 que multiplica passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque o valor de k",
-     "conta": "k = 7 → alternativa E",
-     "porque": "É o único valor que dá resto −43.",
+     "conta": "2k − 57 = −43 → 2k = −43 + 57 → 2k = 14 → k = 14/2 → k = 7",
+     "porque": "O enunciado diz que o resto é −43. O −57 passa para o outro lado somando, e o 2 que multiplica passa dividindo: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 7",
    "checagem": "Com k = 7, P(−2) = −96 + 16 + 16 + 14 + 7 = −43, o resto pedido. Fecha.",
    "erradas": {
-    "A": "A não confere: com k = 0, P(−2) = −57, e não −43.",
-    "B": "B não confere: com k = 4, P(−2) = 8 − 57 = −49, e não −43.",
-    "C": "C não confere: com k = 5, P(−2) = 10 − 57 = −47, e não −43.",
-    "D": "D não confere: com k = 6, P(−2) = 12 − 57 = −45, e não −43."
+    "A": "Com k = 0, P(−2) = 2 × 0 − 57 = −57, e não −43.",
+    "B": "Com k = 4, P(−2) = 8 − 57 = −49, e não −43.",
+    "C": "Com k = 5, P(−2) = 10 − 57 = −47, e não −43.",
+    "D": "Com k = 6, P(−2) = 12 − 57 = −45, e não −43."
    },
-   "armadilha": "O divisor é x + 2: substitua x = −2, e não x = 2, e cuide do sinal de −k·(−2) = +2k.",
+   "armadilha": "Trocar o sinal do termo −kx: com x = −2 ele vira +2k; quem escreve −2k chega a −2k − 57 = −43 e k = −7, valor que não está em nenhuma alternativa. Com +2k, k = 7.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de k para que o resto de P(x) por x + 2 seja −43.",
@@ -661,24 +662,16 @@
   ],
   "quadro": [
    {
-    "linha": "x + 2 = 0 → x = −2",
+    "linha": "x = −2",
     "nota": "raiz do divisor"
    },
    {
-    "linha": "−96 + 16 + 16 + 2k + 7 = −43",
-    "nota": "P(−2) igual ao resto"
+    "linha": "P(−2) = 3 × (−32) + 16 − 2 × (−8) − k × (−2) + 7 → −96 + 16 + 16 + 2k + 7 → 2k − 57",
+    "nota": "x = −2 em P(x)"
    },
    {
-    "linha": "2k − 57 = −43",
-    "nota": "juntar os números"
-   },
-   {
-    "linha": "2k = 14",
-    "nota": "o −57 passa somando"
-   },
-   {
-    "linha": "k = 14/2 = 7",
-    "nota": "o 2 passa dividindo"
+    "linha": "2k − 57 = −43 → 2k = −43 + 57 → 2k = 14 → k = 14/2 → k = 7",
+    "nota": "resto dado: −43"
    }
   ],
   "visual": null,
@@ -691,6 +684,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

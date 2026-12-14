@@ -912,50 +912,49 @@
    "passos": [
     {
      "faz": "Expanda pela primeira linha",
-     "conta": "p = q·(0·1 − 1·1) − (x + 2)·[(x² + x) − (x + 1)] + (x² + 2x)·(x² + x) → p = −q − (x + 2)(x² − 1) + (x² + 2x)(x² + x)",
-     "porque": "Cada elemento da primeira linha multiplica o determinante 2 × 2 que sobra; o do meio entra com sinal de menos.",
+     "conta": "p = q × (0 × 1 − 1 × 1) − (x + 2) × [(x² + x) × 1 − 1 × (x + 1)] + (x² + 2x) × [(x² + x) × 1 − 0 × (x + 1)] → p = −q − (x + 2)(x² − 1) + (x² + 2x)(x² + x)",
+     "porque": "As linhas são (q, x + 2, x² + 2x), (x² + x, 0, 1) e (x + 1, 1, 1). Cada elemento da primeira linha multiplica o determinante 2 × 2 que sobra ao riscar a linha e a coluna dele (diagonal principal menos secundária); o do meio entra com sinal de menos.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique e fatore o resto",
-     "conta": "−(x³ + 2x² − x − 2) + (x⁴ + 3x³ + 2x²) = x⁴ + 2x³ + x + 2 → x³(x + 2) + (x + 2) = (x + 2)(x + 1)(x² − x + 1)",
-     "porque": "Agrupando, x + 2 aparece duas vezes e sai em evidência; x³ + 1 é soma de cubos e fatora em (x + 1)(x² − x + 1).",
+     "conta": "−(x³ + 2x² − x − 2) + (x⁴ + 3x³ + 2x²) → x⁴ + 2x³ + x + 2 → x³(x + 2) + (x + 2) → (x + 2)(x³ + 1) → (x + 2)(x + 1)(x² − x + 1)",
+     "porque": "Abra os dois produtos e junte os termos. Agrupando, x + 2 aparece duas vezes e sai em evidência; x³ + 1 é soma de cubos e fatora em (x + 1)(x² − x + 1).",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva q pelas raízes",
-     "conta": "q = a(x + 1)(x + 2) → p = (x + 1)(x + 2)(x² − x + 1 − a)",
-     "porque": "q tem as raízes −2 e −1, então tem esses dois fatores. Colocando (x + 1)(x + 2) em evidência no p, sobra x² − x + 1 − a.",
+     "faz": "Troque q pela forma com as raízes",
+     "conta": "p = −a(x + 1)(x + 2) + (x + 2)(x + 1)(x² − x + 1) → p = (x + 1)(x + 2)(x² − x + 1 − a)",
+     "porque": "Um polinômio de 2º grau com raízes −2 e −1 é a(x + 1)(x + 2). Trocando q por isso no p, o fator (x + 1)(x + 2) sai em evidência e sobra x² − x + 1 − a.",
      "tipo": "calcular"
     },
     {
      "faz": "Proíba raízes reais no fator que sobra",
-     "conta": "Δ = (−1)² − 4·1·(1 − a) = 4a − 3 → 4a − 3 < 0 → a < 3/4",
-     "porque": "Se x² − x + 1 − a tivesse raiz real, p teria uma raiz além de −2 e −1. Ela só não tem com Δ negativo.",
+     "conta": "Δ = (−1)² − 4 × 1 × (1 − a) → Δ = 1 − 4 + 4a → Δ = 4a − 3 | 4a − 3 < 0 → 4a < 3 → a < 3/4",
+     "porque": "Se x² − x + 1 − a tivesse raiz real, p teria uma raiz além de −2 e −1. Nesse fator, o número que multiplica x² é 1, o que multiplica x é −1 e o termo sem x é 1 − a, daí a conta do Δ. O Δ decide: Δ < 0, nenhuma raiz real; Δ = 0, uma; Δ > 0, duas.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule o discriminante de q",
-     "conta": "q = ax² + 3ax + 2a → b² − 4ac = 9a² − 8a² = a² > 0",
-     "porque": "Expandindo a(x + 1)(x + 2), b = 3a e c = 2a. Como a ≠ 0 (q é de 2º grau), a² é positivo: q tem duas raízes reais distintas, como deve.",
+     "conta": "q = ax² + 3ax + 2a | b² − 4ac = (3a)² − 4 × a × 2a → 9a² − 8a² → a²",
+     "porque": "Expandindo a(x + 1)(x + 2), b = 3a e c = 2a. Como a ≠ 0 (q é de 2º grau), a² é positivo: b² − 4ac > 0, e q tem duas raízes reais distintas, como deve.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte as duas conclusões",
-     "conta": "b² − 4ac > 0 e a < 3/4 → alternativa C",
-     "porque": "O discriminante de q é positivo e a fica abaixo de 3/4: é a combinação da letra C.",
+     "porque": "O discriminante de q é positivo e a fica abaixo de 3/4: é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — b² − 4ac > 0 e a < 3/4",
    "checagem": "Teste dois valores de a: com a = 1/2, x² − x + 1/2 tem Δ = 1 − 2 = −1 e p fica só com −2 e −1; com a = 1, x² − x = x(x − 1) traz as raízes 0 e 1, que o enunciado proíbe.",
    "erradas": {
-    "A": "Quem marca A usa b² − 4ac < 0 no próprio q. Mas q tem raízes −2 e −1, então b² − 4ac = a² > 0. O \"< 0\" vale só para o outro fator de p, x² − x + 1 − a, e dá a < 3/4, não a > 3/4.",
-    "B": "Quem marca B acerta a < 3/4, mas leva o \"b² − 4ac < 0\" do outro fator de p para o q. Como q = a(x + 1)(x + 2) tem duas raízes reais, b² − 4ac = 9a² − 8a² = a² > 0.",
-    "D": "Quem marca D acerta b² − 4ac > 0 em q, mas inverte o sinal no outro fator de p, x² − x + 1 − a. Com 4a − 3 > 0, ele ganha raízes reais extras. Com a = 1, surgem 0 e 1. Precisa 4a − 3 < 0.",
-    "E": "Quem marca E acha que discriminante igual a zero significa \"sem raiz real\". Com a = 3/4, o outro fator vira x² − x + 1/4 = (x − 1/2)². Ele tem a raiz dupla 1/2, que é real. O discriminante desse fator precisa ser negativo: 4a − 3 < 0, logo a < 3/4."
+    "A": "Usa b² − 4ac < 0 no próprio q e ainda inverte a desigualdade de a. Mas q tem raízes −2 e −1, então b² − 4ac = a² > 0. O \"< 0\" vale só para o outro fator de p, x² − x + 1 − a, e dá a < 3/4, não a > 3/4.",
+    "B": "Acerta a < 3/4, mas leva o \"b² − 4ac < 0\" do outro fator de p para o q. Como q = a(x + 1)(x + 2) tem duas raízes reais, b² − 4ac = 9a² − 8a² = a² > 0.",
+    "D": "Acerta b² − 4ac > 0 em q, mas inverte o sinal no outro fator de p, x² − x + 1 − a. Com 4a − 3 > 0, ele ganha raízes reais extras: com a = 1, surgem 0 e 1. Precisa 4a − 3 < 0.",
+    "E": "Vem de achar que discriminante igual a zero significa \"sem raiz real\". Com a = 3/4, o outro fator vira x² − x + 1/4 = (x − 1/2)², que tem a raiz dupla 1/2, real. O discriminante desse fator precisa ser negativo: 4a − 3 < 0, logo a < 3/4."
    },
-   "armadilha": "Exigir Δ > 0 no fator que sobra: o enunciado quer que ele NÃO tenha raiz real, então o Δ dele tem de ser negativo.",
+   "armadilha": "Exigir Δ > 0 no fator que sobra, x² − x + 1 − a, e chegar a a > 3/4 (alternativa D): o enunciado quer que esse fator não tenha raiz real, então o Δ dele tem de ser negativo, e a < 3/4.",
    "alerta": "",
    "essencial": {
     "pede": "O sinal do discriminante de q e a posição de a em relação a 3/4.",
@@ -971,27 +970,23 @@
   ],
   "quadro": [
    {
-    "linha": "p = −q − (x + 2)(x² − 1) + (x² + 2x)(x² + x)",
+    "linha": "p = q × (0 × 1 − 1 × 1) − (x + 2) × [(x² + x) × 1 − 1 × (x + 1)] + (x² + 2x) × [(x² + x) × 1 − 0 × (x + 1)] → p = −q − (x + 2)(x² − 1) + (x² + 2x)(x² + x)",
     "nota": "expansão pela 1ª linha"
    },
    {
-    "linha": "p = −q + x⁴ + 2x³ + x + 2",
-    "nota": "junta os termos"
-   },
-   {
-    "linha": "x⁴ + 2x³ + x + 2 = (x + 2)(x + 1)(x² − x + 1)",
+    "linha": "−(x³ + 2x² − x − 2) + (x⁴ + 3x³ + 2x²) → x⁴ + 2x³ + x + 2 → x³(x + 2) + (x + 2) → (x + 2)(x³ + 1) → (x + 2)(x + 1)(x² − x + 1)",
     "nota": "evidência e soma de cubos"
    },
    {
-    "linha": "p = (x + 1)(x + 2)(x² − x + 1 − a)",
+    "linha": "p = −a(x + 1)(x + 2) + (x + 2)(x + 1)(x² − x + 1) → p = (x + 1)(x + 2)(x² − x + 1 − a)",
     "nota": "q = a(x + 1)(x + 2)"
    },
    {
-    "linha": "Δ = 4a − 3 < 0 → a < 3/4",
+    "linha": "Δ = (−1)² − 4 × 1 × (1 − a) → Δ = 1 − 4 + 4a → Δ = 4a − 3 | 4a − 3 < 0 → 4a < 3 → a < 3/4",
     "nota": "fator sem raiz real"
    },
    {
-    "linha": "b² − 4ac = 9a² − 8a² = a² > 0",
+    "linha": "q = ax² + 3ax + 2a | b² − 4ac = (3a)² − 4 × a × 2a → 9a² − 8a² → a²",
     "nota": "discriminante de q"
    }
   ],
@@ -1005,6 +1000,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -517,31 +517,31 @@
     },
     {
      "faz": "Escreva C1",
-     "conta": "C1 = 0,82·C0 + 0,06·S0",
+     "conta": "C1 = 0,82 × C0 + 0,06 × S0",
      "porque": "O centro fica com 82% dos seus e recebe 6% do subúrbio.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva S1",
-     "conta": "S1 = 0,18·C0 + 0,94·S0",
+     "conta": "S1 = 0,18 × C0 + 0,94 × S0",
      "porque": "O subúrbio recebe os 18% que saíram do centro e mantém 94% dos seus.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe para a forma matricial",
-     "conta": "(C1, S1) = (0,82  0,06 / 0,18  0,94)·(C0, S0) → alternativa B",
-     "porque": "Os coeficientes de C1 formam a 1.ª linha da matriz, e os de S1 a 2.ª.",
+     "conta": "(C1 ; S1) = (0,82  0,06 ; 0,18  0,94) × (C0 ; S0)",
+     "porque": "O ; separa as linhas de cada matriz. Matriz vezes coluna: a 1ª linha (0,82 e 0,06) vezes C0 e S0 dá C1, e a 2ª linha (0,18 e 0,94) dá S1. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — a matriz com 0,82 e 0,06 na 1.ª linha e 0,18 e 0,94 na 2.ª",
    "checagem": "Cada coluna da matriz soma 1: 0,82 + 0,18 = 1 e 0,06 + 0,94 = 1. Ninguém some nem aparece: todo morador do centro e do subúrbio está em algum lugar depois de um ano.",
    "erradas": {
-    "A": "A não confere: usa 0,08 e 0,92 na coluna do subúrbio, mas saem 6% dele, então ficam 0,94 e chegam ao centro 0,06.",
-    "C": "C não confere: a 1.ª coluna soma 1,80 + 1,06 = 2,86, o que criaria moradores; quem fica no centro é 1 − 0,18 = 0,82.",
-    "D": "D não confere: a 1.ª coluna soma 1,80 + 1,06 = 2,86 e a 2.ª usa 0,08 e 0,92; as taxas certas são 0,82, 0,18, 0,06 e 0,94."
+    "A": "A coluna do centro (0,82 e 0,18) está certa, mas a do subúrbio usa 0,08 e 0,92, como se saíssem 8%; saem 6%, então chegam ao centro 0,06 e ficam 0,94.",
+    "C": "A 1ª coluna soma 1,80 + 1,06 = 2,86: o centro mandaria quase 3 vezes os moradores que tem. Quem fica no centro é 1 − 0,18 = 0,82, e quem vai ao subúrbio é 0,18.",
+    "D": "A 1ª coluna soma 1,80 + 1,06 = 2,86 e a 2ª usa 0,08 e 0,92; as taxas certas são 0,82 e 0,18 na coluna do centro e 0,06 e 0,94 na do subúrbio."
    },
-   "armadilha": "Pôr na matriz a taxa de quem sai no lugar de quem fica: no centro ficam 0,82, não 0,18.",
+   "armadilha": "Conferir só a coluna do centro, 0,82 e 0,18, que é igual nas alternativas A e B, e marcar a alternativa A: na coluna do subúrbio ela usa 0,08 e 0,92, mas saem 6% do subúrbio, então vão 0,06 ao centro e ficam 0,94.",
    "alerta": "",
    "essencial": {
     "pede": "A equação matricial que dá C1 e S1 depois de um ano.",
@@ -557,20 +557,20 @@
   ],
   "quadro": [
    {
-    "linha": "1 − 0,18 = 0,82 | 1 − 0,06 = 0,94",
+    "linha": "centro: 100% − 18% = 82% → 0,82 | subúrbio: 100% − 6% = 94% → 0,94",
     "nota": "quem fica em cada região"
    },
    {
-    "linha": "C1 = 0,82·C0 + 0,06·S0",
+    "linha": "C1 = 0,82 × C0 + 0,06 × S0",
     "nota": "fica no centro + chega do subúrbio"
    },
    {
-    "linha": "S1 = 0,18·C0 + 0,94·S0",
+    "linha": "S1 = 0,18 × C0 + 0,94 × S0",
     "nota": "chega do centro + fica no subúrbio"
    },
    {
-    "linha": "(0,82  0,06 / 0,18  0,94)",
-    "nota": "coeficientes em linhas: alternativa B"
+    "linha": "(C1 ; S1) = (0,82  0,06 ; 0,18  0,94) × (C0 ; S0)",
+    "nota": "coeficientes em linhas"
    }
   ],
   "visual": null,
@@ -583,6 +583,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

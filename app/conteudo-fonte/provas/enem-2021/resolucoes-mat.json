@@ -1056,7 +1056,7 @@
    "passos": [
     {
      "faz": "Identifique o que se soma",
-     "conta": "destino j → coluna j",
+     "conta": "a_ij: i = origem | j = destino",
      "porque": "O segundo índice é o destino; fixar j e variar i reúne todas as famílias que chegaram à região j.",
      "tipo": "localizar"
     },
@@ -1083,11 +1083,11 @@
    "checagem": "A soma de todas as colunas tem de bater com a de todas as linhas, pois cada mudança é contada uma vez: 4 + 8 + 10 + 11 + 12 = 45 e 13 + 11 + 7 + 7 + 7 = 45. Fecha.",
    "erradas": {
     "A": "1 sai de somar as linhas: a linha 1 dá 0 + 4 + 2 + 2 + 5 = 13, a maior. Mas linha é origem: a região 1 é a que mais perdeu famílias.",
-    "B": "Quem marca B pega o maior número da matriz, 6, e escolhe a linha dele, a 2. Mas a linha mostra de onde as famílias saem: esse 6 saiu da região 2 para a 3. O destino está na coluna, e a coluna 5 soma 12.",
+    "B": "Pegar o maior número da matriz, 6, e escolher a linha dele leva à região 2. Mas a linha mostra de onde as famílias saem: esse 6 saiu da região 2 para a 3. O destino está na coluna, e a coluna 5 soma 12.",
     "C": "3 sai de olhar o maior elemento isolado, a_23 = 6 (da região 2 para a 3). O pedido é o total que chega, e a coluna 3 soma só 10.",
-    "D": "Quem marca D conta quantas regiões mandam famílias para a 4. São quatro valores diferentes de zero na coluna 4, mais que nas outras. Mas a pergunta pede o total de famílias: a coluna 4 soma 11 e a 5 soma 12."
+    "D": "Contar quantas regiões mandam famílias para cada uma leva à região 4: a coluna 4 tem quatro valores diferentes de zero, mais que as outras. Mas a pergunta pede o total de famílias: a coluna 4 soma 11 e a 5 soma 12."
    },
-   "armadilha": "Trocar linha por coluna: em a_ij o destino é o segundo índice, então soma-se a coluna.",
+   "armadilha": "Trocar linha por coluna: somar as linhas dá 13 na linha 1, a alternativa A, mas linha é de onde as famílias saem. Em a_ij o destino é o segundo índice, então soma-se a coluna.",
    "alerta": "",
    "essencial": {
     "pede": "A região que recebeu mais famílias.",
@@ -1103,19 +1103,19 @@
   ],
   "quadro": [
    {
-    "linha": "a_ij: i = origem, j = destino",
+    "linha": "a_ij: i = origem | j = destino",
     "nota": "ler o índice"
    },
    {
-    "linha": "col1 = 4, col2 = 8, col3 = 10",
+    "linha": "col1: 0 + 0 + 2 + 1 + 1 = 4",
     "nota": "somas das colunas"
    },
    {
-    "linha": "col4 = 11, col5 = 12",
+    "linha": "col5: 5 + 3 + 0 + 4 + 0 = 12",
     "nota": "somas das colunas"
    },
    {
-    "linha": "máximo = 12 → região 5",
+    "linha": "4 < 8 < 10 < 11 < 12 → maior: região 5",
     "nota": "destino do maior fluxo"
    }
   ],
@@ -1133,6 +1133,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -350,7 +350,7 @@
     {
      "faz": "Ache o valor que zera o divisor",
      "conta": "x − 1 = 0 → x = 1",
-     "porque": "Pelo teorema do resto, o resto da divisão por x − 1 é P(1).",
+     "porque": "Divisível quer dizer resto zero. Pelo teorema do resto, o resto da divisão por x − 1 é o valor de P no número que zera o divisor: P(1).",
      "tipo": "localizar"
     },
     {
@@ -367,20 +367,20 @@
     },
     {
      "faz": "Marque o valor de c",
-     "conta": "c = −2 → alternativa B",
-     "porque": "É o único valor que zera o resto.",
+     "conta": "",
+     "porque": "c = −2 é o único valor que zera o resto: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — −2.",
-   "checagem": "Com c = −2, divida por Briot-Ruffini com a = 1: 3; 3 + 4 = 7; 7 − 5 = 2; 2 − 2 = 0. Resto zero e quociente 3x² + 7x + 2. Fecha.",
+   "checagem": "Com c = −2, divida por Briot-Ruffini com a raiz 1: 3 | 1 × 3 + 4 = 7 | 1 × 7 − 5 = 2 | 1 × 2 − 2 = 0. Resto zero e quociente 3x² + 7x + 2. Fecha.",
    "erradas": {
-    "A": "A não confere: com c = −4, P(1) = 2 − 4 = −2, resto diferente de zero.",
-    "C": "C não confere: com c = 0, P(1) = 2, resto diferente de zero.",
-    "D": "D não confere: com c = 1, P(1) = 3, resto diferente de zero.",
-    "E": "E não confere: com c = 3, P(1) = 5, resto diferente de zero."
+    "A": "Com c = −4, P(1) = 3 + 4 − 5 − 4 = −2: o resto da divisão por x − 1 não é zero.",
+    "C": "0 sai de substituir x = 0 em vez da raiz do divisor: P(0) = c = 0. A raiz de x − 1 é 1, e P(1) = 2 + c = 0 dá c = −2.",
+    "D": "Com c = 1, P(1) = 3 + 4 − 5 + 1 = 3: o resto da divisão por x − 1 não é zero.",
+    "E": "Com c = 3, P(1) = 3 + 4 − 5 + 3 = 5: o resto da divisão por x − 1 não é zero."
    },
-   "armadilha": "O valor a substituir é a raiz do divisor, x = 1; usar x = −1 daria c = −6, que nem está entre as opções.",
+   "armadilha": "Substituir x = 0 em vez da raiz do divisor dá P(0) = c = 0, alternativa C. A raiz de x − 1 é 1, e P(1) = 2 + c = 0 dá c = −2.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de c para que 3x³ + 4x² − 5x + c seja divisível por x − 1.",
@@ -400,16 +400,12 @@
     "nota": "raiz do divisor"
    },
    {
-    "linha": "3 + 4 − 5 + c = 0",
-    "nota": "P(1) = 0: divisível"
+    "linha": "P(1) = 3 + 4 − 5 + c = 2 + c",
+    "nota": "resto da divisão por x − 1"
    },
    {
-    "linha": "2 + c = 0",
-    "nota": "juntar os números"
-   },
-   {
-    "linha": "c = −2",
-    "nota": "o 2 passa subtraindo"
+    "linha": "2 + c = 0 → c = −2",
+    "nota": "divisível: resto zero"
    }
   ],
   "visual": null,
@@ -422,7 +418,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa0d186b0": {
   "n": "51",
@@ -456,49 +455,49 @@
    "passos": [
     {
      "faz": "Leia os coeficientes",
-     "conta": "8x³ + 0x² − 32x + 24 = 0 → a = 8, b = 0, d = 24",
+     "conta": "8x³ + 0x² − 32x + 24 = 0 | a = 8 | b = 0 | c = −32 | d = 24",
      "porque": "Sem termo em x², b = 0.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache α + β pela soma",
      "conta": "α + β + 1 = −0/8 = 0 → α + β = −1",
-     "porque": "A soma das três raízes é zero; o 1 passa para o outro lado subtraindo.",
+     "porque": "Relações de Girard: abrindo a(x − α)(x − β)(x − 1) e comparando com ax³ + bx² + cx + d, a soma das raízes é −b/a e o produto é −d/a. Aqui −b/a = −0/8 = 0; o 1 passa para o outro lado subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache αβ pelo produto",
-     "conta": "α·β·1 = −24/8 = −3 → αβ = −3",
+     "conta": "α × β × 1 = −24/8 = −3 → αβ = −3",
      "porque": "O produto das três raízes é −d/a, e multiplicar por 1 não muda nada.",
      "tipo": "calcular"
     },
     {
      "faz": "Use o quadrado da soma",
-     "conta": "α² + β² = (α + β)² − 2αβ = (−1)² − 2·(−3) = 1 + 6 = 7",
+     "conta": "α² + β² = (α + β)² − 2αβ = (−1)² − 2 × (−3) = 1 + 6 = 7",
      "porque": "(α + β)² = α² + 2αβ + β²; tirando o 2αβ, sobram os dois quadrados.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque o valor",
-     "conta": "α² + β² = 7 → alternativa D",
-     "porque": "É o valor pedido.",
+     "conta": "",
+     "porque": "α² + β² = 7: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 7.",
    "checagem": "Divida a equação por 8 e tire a raiz 1: x³ − 4x + 3 = (x − 1)(x² + x − 3). As raízes de x² + x − 3 são (−1 ± √13)/2, e a soma dos quadrados dá (1 + 13 + 1 + 13)/4 = 28/4 = 7. Fecha.",
    "erradas": {
-    "A": "A não confere: α² + β² = (α + β)² − 2αβ = 1 + 6 = 7, e não 3; 3 é só o módulo do produto αβ = −3.",
-    "B": "B sai de esquecer o 2 da identidade: (α + β)² − αβ = 1 − (−3) = 4.",
-    "C": "C sai de esquecer o (α + β)²: só −2αβ = −2·(−3) = 6.",
-    "E": "E sai de elevar o produto ao quadrado: (αβ)² = (−3)² = 9, que não é α² + β²."
+    "A": "α² + β² = (α + β)² − 2αβ = (−1)² − 2 × (−3) = 1 + 6 = 7, e não 3.",
+    "B": "4 sai de esquecer o 2 da identidade: (α + β)² − αβ = 1 − (−3) = 4. O certo é (α + β)² − 2αβ = 1 + 6 = 7.",
+    "C": "6 sai de esquecer o (α + β)²: só −2αβ = −2 × (−3) = 6. Falta somar (α + β)² = (−1)² = 1: 1 + 6 = 7.",
+    "E": "9 sai de elevar o produto ao quadrado: (αβ)² = (−3)² = 9, que não é α² + β²; o certo é (α + β)² − 2αβ = 1 + 6 = 7."
    },
-   "armadilha": "α² + β² não é (α + β)²: falta subtrair 2αβ, e como αβ é negativo, a subtração vira soma.",
+   "armadilha": "Na identidade α² + β² = (α + β)² − 2αβ, esquecer o 2 dá 1 − (−3) = 4, alternativa B. Com o 2, e como αβ = −3 é negativo, a subtração vira soma: 1 + 6 = 7.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de α² + β², sendo α, β e 1 as raízes de 8x³ − 32x + 24 = 0.",
     "chave": "Girard: α + β = −1 e αβ = −3; α² + β² = 1 + 6 = 7.",
-    "cuidado": "O coeficiente de x² é zero; cuide do sinal em −2·(−3)."
+    "cuidado": "O coeficiente de x² é zero; cuide do sinal em −2 × (−3)."
    }
   },
   "caminhos": [
@@ -509,24 +508,16 @@
   ],
   "quadro": [
    {
-    "linha": "α + β + 1 = 0",
-    "nota": "soma das raízes: −b/a com b = 0"
+    "linha": "α + β + 1 = −0/8 = 0 → α + β = −1",
+    "nota": "soma das raízes: −b/a"
    },
    {
-    "linha": "α + β = −1",
-    "nota": "o 1 passa subtraindo"
-   },
-   {
-    "linha": "αβ·1 = −24/8 = −3",
+    "linha": "α × β × 1 = −24/8 = −3 → αβ = −3",
     "nota": "produto das raízes: −d/a"
    },
    {
-    "linha": "α² + β² = (−1)² − 2·(−3)",
+    "linha": "α² + β² = (α + β)² − 2αβ = (−1)² − 2 × (−3) = 1 + 6 = 7",
     "nota": "quadrado da soma menos o dobro do produto"
-   },
-   {
-    "linha": "α² + β² = 1 + 6 = 7",
-    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -539,7 +530,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9fc24bc2": {
   "n": "52",

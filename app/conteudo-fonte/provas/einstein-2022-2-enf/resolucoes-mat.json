@@ -947,63 +947,57 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "O sistema é A · (x, y) = (1, 0), com A a matriz do enunciado. Então (x, y) = A⁻¹ · (1, 0), que é a primeira coluna de A⁻¹.",
+    "texto": "O sistema é M × (x, y) = (1, 0), com M a matriz do enunciado. Então (x, y) = M⁻¹ × (1, 0), que é a primeira coluna de M⁻¹.",
     "formulas": [
-     "X = A⁻¹ · B"
+     "X = M⁻¹ × (lado direito)"
     ],
     "simbolos": []
    },
-   "pista": "Que parte de A⁻¹ sobra ao multiplicar por (1, 0)?",
+   "pista": "Que parte de M⁻¹ sobra ao multiplicar por (1, 0)?",
    "passos": [
     {
-     "faz": "Solução",
-     "conta": "(x, y) = 1.ª coluna de A⁻¹ = (726/5437, −126/5437)",
-     "porque": "Vetor (1, 0).",
+     "faz": "Use a inversa",
+     "conta": "x = (726 × 1 + 4851 × 0)/5437 = 726/5437 | y = (−126 × 1 + 2618 × 0)/5437 = −126/5437",
+     "porque": "Os coeficientes do sistema (17/3, −21/2, 3/11 e 11/7) são os da matriz dada, que aqui chamamos de M, e o lado direito é (1, 0). A inversa M⁻¹ desfaz a multiplicação por M: multiplicando os dois lados por M⁻¹, sobra (x, y) = M⁻¹ × (1, 0). Cada linha de M⁻¹ vezes (1, 0) pega só o 1.º número da linha, ou seja, a 1.ª coluna de M⁻¹.",
      "tipo": "calcular"
     },
     {
-     "faz": "Diferença",
-     "conta": "x − y = (726 + 126)/5437 = 852/5437",
-     "porque": "Subtraia.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao gabarito",
-     "conta": "852/5437 → alternativa A",
-     "porque": "Resultado.",
+     "faz": "Calcule x − y",
+     "conta": "x − y = 726/5437 − (−126/5437) = (726 + 126)/5437 = 852/5437",
+     "porque": "Subtrair um número negativo é somar. A questão pede x − y: 852/5437, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 852/5437",
    "checagem": "Teste na 2.ª equação: (3/11)(726/5437) + (11/7)(−126/5437) = (198 − 198)/5437 = 0. Confere.",
    "erradas": {
-    "B": "1452/5437 não confere: x − y = 726/5437 + 126/5437 = 852/5437.",
-    "C": "2233 = 4851 − 2618: usou a 2.ª coluna de A⁻¹, que resolve o sistema com lado direito (0, 1).",
-    "D": "Quem marca D soma a 2.ª linha da matriz inversa: 2618 + (−126) = 2492. São dois erros: usa a linha no lugar da coluna e soma em vez de subtrair. O certo é a 1.ª coluna: 726 − (−126) = 852.",
-    "E": "2744 = 2618 − (−126): usou a 2.ª linha de A⁻¹ em vez da 1.ª coluna."
+    "B": "Pela 1.ª coluna de M⁻¹, x = 726/5437 e y = −126/5437; então x − y = (726 + 126)/5437 = 852/5437, não 1452/5437.",
+    "C": "Usar a 2.ª coluna de M⁻¹: x − y = (4851 − 2618)/5437 = 2233/5437. Essa coluna resolve o sistema com lado direito (0, 1); aqui o lado direito é (1, 0).",
+    "D": "Pela 1.ª coluna de M⁻¹, x = 726/5437 e y = −126/5437; então x − y = (726 + 126)/5437 = 852/5437, não 2492/5437.",
+    "E": "Pela 1.ª coluna de M⁻¹, x = 726/5437 e y = −126/5437; então x − y = (726 + 126)/5437 = 852/5437, não 2744/5437."
    },
-   "armadilha": "Usar a primeira linha de A⁻¹ (726 e 4 851) em vez da primeira coluna.",
+   "armadilha": "Pegar a 2.ª coluna de M⁻¹ em vez da 1.ª: dá x − y = (4851 − 2618)/5437 = 2233/5437, alternativa C. Como o lado direito do sistema é (1, 0), só a 1.ª coluna de M⁻¹ entra.",
    "alerta": "",
    "essencial": {
     "pede": "x − y.",
     "chave": "(x, y) = (726, −126)/5437; x − y = 852/5437.",
-    "cuidado": "A⁻¹ × (1, 0) = 1.ª coluna."
+    "cuidado": "M⁻¹ × (1, 0) = 1.ª coluna."
    }
   },
   "caminhos": [
    {
     "nome": "Cramer",
-    "ideia": "x = det[[1, −21/2], [0, 11/7]]/det A e y = det[[17/3, 1], [3/11, 0]]/det A dão a mesma 1.ª coluna da inversa."
+    "ideia": "x = det[[1, −21/2], [0, 11/7]]/det M e y = det[[17/3, 1], [3/11, 0]]/det M dão a mesma 1.ª coluna da inversa."
    }
   ],
   "quadro": [
    {
-    "linha": "(x, y) = 1.ª coluna de A⁻¹ = (726/5437, −126/5437)",
-    "nota": "Solução"
+    "linha": "x = (726 × 1 + 4851 × 0)/5437 = 726/5437 | y = (−126 × 1 + 2618 × 0)/5437 = −126/5437",
+    "nota": "1.ª coluna de M⁻¹"
    },
    {
-    "linha": "x − y = (726 + 126)/5437 = 852/5437",
-    "nota": "Diferença"
+    "linha": "x − y = 726/5437 − (−126/5437) = (726 + 126)/5437 = 852/5437",
+    "nota": "x − y"
    }
   ],
   "visual": null,
@@ -1016,6 +1010,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

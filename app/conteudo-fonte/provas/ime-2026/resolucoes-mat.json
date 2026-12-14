@@ -727,27 +727,27 @@
    "pista": "Calcule os três determinantes com x antes de pensar na PA.",
    "passos": [
     {
-     "faz": "Calcule det A e det B",
-     "conta": "det A = (x + 1 + 0) − 0 = x + 1 | det B = (x + 1)·2 + 1 = 2x + 3",
-     "porque": "Sarrus: em A, x·1·1 + 1·1·1; em B, (x + 1)·2·1 + 1·1·1; as secundárias dão zero.",
+     "faz": "Calcule det A e det B pela regra de Sarrus",
+     "conta": "det A = x × 1 × 1 + 1 × 1 × 1 + 0 − 0 → det A = x + 1 | det B = (x + 1) × 2 × 1 + 1 × 1 × 1 + 0 − 0 → det B = 2x + 3",
+     "porque": "A tem linhas (x, 1, 0), (0, 1, 1), (1, 0, 1) e B tem linhas (x + 1, 1, 0), (0, 2, 1), (1, 0, 1). Pela regra de Sarrus (repete as duas primeiras colunas ao lado), o determinante 3 × 3 é a soma dos três produtos que descem para a direita menos a soma dos três que descem para a esquerda. Nas duas, os três produtos que descem para a esquerda passam por um zero e valem 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule det C",
-     "conta": "det C = (x + 1)(x + 1)·1 − 0 = (x + 1)² = x² + 2x + 1",
-     "porque": "Só a principal sobrevive: todos os produtos da secundária passam por um zero da 1ª linha ou da 3ª.",
+     "conta": "det C = (x + 1) × (x + 1) × 1 + 0 + 0 − 0 → det C = (x + 1)² → det C = x² + 2x + 1",
+     "porque": "C tem linhas (x + 1, 0, 0), (0, x + 1, x), (1, 0, 1). Só o produto da diagonal principal não passa por um zero.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a condição de PA",
      "conta": "2(2x + 3) = (x + 1) + (x² + 2x + 1) → 4x + 6 = x² + 3x + 2 → x² − x − 4 = 0",
-     "porque": "O termo do meio, det B, é a média dos outros dois.",
+     "porque": "Em uma progressão aritmética (PA), a diferença entre termos vizinhos é constante; por isso o termo do meio, det B, é a média dos outros dois: 2 × det B = det A + det C.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as raízes",
-     "conta": "Δ = 1 + 16 = 17 > 0 → soma = −(−1)/1 = 1 → alternativa C",
-     "porque": "As duas raízes são reais (Δ > 0), como pede o enunciado, e somam −b/a = 1.",
+     "conta": "Δ = (−1)² − 4 × 1 × (−4) → Δ = 1 + 16 → Δ = 17 | x₁ + x₂ = −(−1)/1 → x₁ + x₂ = 1",
+     "porque": "Δ = 17 é positivo: há duas raízes reais, como exigem os coeficientes reais. Em ax² + bx + c = 0, a soma das raízes é −b/a (relação de Girard); aqui a = 1 e b = −1. A soma 1 é a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -759,7 +759,7 @@
     "D": "2 não confere: as raízes de x² − x − 4 = 0 somam (1 + √17)/2 + (1 − √17)/2 = 1.",
     "E": "4 não confere: as raízes (1 + √17)/2 ≈ 2,56 e (1 − √17)/2 ≈ −1,56 somam 1."
    },
-   "armadilha": "Confundir soma (−b/a) com produto (c/a) das raízes, ou errar o sinal de −b/a.",
+   "armadilha": "Usar o produto das raízes, c/a = −4/1 = −4, no lugar da soma leva à alternativa A; a soma é −b/a = −(−1)/1 = 1.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos valores de x que deixam det A, det B, det C em PA.",
@@ -775,24 +775,20 @@
   ],
   "quadro": [
    {
-    "linha": "det A = x + 1 | det B = 2x + 3 | det C = (x + 1)²",
-    "nota": "Sarrus nas três"
+    "linha": "det A = x × 1 × 1 + 1 × 1 × 1 + 0 − 0 → det A = x + 1 | det B = (x + 1) × 2 × 1 + 1 × 1 × 1 + 0 − 0 → det B = 2x + 3",
+    "nota": "Sarrus em A e em B"
    },
    {
-    "linha": "2(2x + 3) = (x + 1) + (x + 1)²",
-    "nota": "condição de PA"
+    "linha": "det C = (x + 1) × (x + 1) × 1 + 0 + 0 − 0 → det C = (x + 1)² → det C = x² + 2x + 1",
+    "nota": "só a principal"
    },
    {
-    "linha": "4x + 6 = x² + 3x + 2",
-    "nota": "expandir"
+    "linha": "2(2x + 3) = (x + 1) + (x² + 2x + 1) → 4x + 6 = x² + 3x + 2 → x² − x − 4 = 0",
+    "nota": "2 × det B = det A + det C"
    },
    {
-    "linha": "x² − x − 4 = 0",
-    "nota": "passar tudo para um lado"
-   },
-   {
-    "linha": "soma = −(−1)/1 = 1",
-    "nota": "Girard"
+    "linha": "Δ = (−1)² − 4 × 1 × (−4) → Δ = 1 + 16 → Δ = 17 | x₁ + x₂ = −(−1)/1 → x₁ + x₂ = 1",
+    "nota": "soma = −b/a"
    }
   ],
   "visual": null,
@@ -805,7 +801,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe15f2d72": {
   "n": "11",
@@ -822,7 +821,8 @@
     "formulas": [
      "det ≠ 0 → sistema possível e determinado",
      "det = 0 → impossível ou indeterminado (testar)",
-     "sen²θ + cos²θ = 1 ; 2·senθ·cosθ = sen 2θ"
+     "sen²θ + cos²θ = 1",
+     "2 × senθ × cosθ = sen 2θ"
     ],
     "simbolos": [
      [
@@ -843,44 +843,44 @@
    "passos": [
     {
      "faz": "Calcule o determinante por Sarrus",
-     "conta": "det = 2·sen³θ·cosθ + 2·senθ·cos³θ → 2·senθ·cosθ·(sen²θ + cos²θ) → sen 2θ",
-     "porque": "Os termos com sen³θ·cosθ e senθ·cos³θ aparecem duas vezes; colocando 2·senθ·cosθ em evidência sobra sen²θ + cos²θ = 1.",
+     "conta": "det = 2 × sen³θ × cosθ + 2 × senθ × cos³θ → 2 × senθ × cosθ × (sen²θ + cos²θ) → 2 × senθ × cosθ → sen 2θ",
+     "porque": "Regra de Sarrus: produtos das diagonais que descem, sen³θcosθ, senθcos³θ e −senθcos³θ; das que sobem, −sen³θcosθ, −senθcos³θ e −senθcos³θ. Os que descem menos os que sobem dão 2sen³θcosθ + 2senθcos³θ. Com 2senθcosθ em evidência, sobra sen²θ + cos²θ, que vale 1 para todo θ; e 2senθcosθ = sen 2θ (seno do arco duplo).",
      "tipo": "calcular"
     },
     {
      "faz": "Ache onde o determinante zera",
      "conta": "sen 2θ = 0 → 2θ = kπ → θ = kπ/2",
-     "porque": "Só nesses valores o sistema pode deixar de ter solução única.",
+     "porque": "O seno zera nos múltiplos inteiros de π (0, π, 2π, ...), por isso 2θ = kπ com k inteiro. Só nesses valores o sistema pode deixar de ter solução única.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste senθ = 0 (θ = kπ)",
-     "conta": "θ = 0: −y = 2025 e y = 2030 → contradição",
-     "porque": "Com senθ = 0 e cosθ = ±1, a 1ª equação fixa y = ∓2025 e a 3ª fixa y = 2030: não há y que sirva.",
+     "conta": "−y = 2025 → y = −2025 | y = 2030",
+     "porque": "Em θ = 0 (sen 0 = 0, cos 0 = 1) a 1.ª equação vira −y = 2025 e a 3.ª vira y = 2030: não há y que sirva. Nos outros θ = kπ, cosθ = ±1 e acontece o mesmo.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste cosθ = 0 (θ = π/2 + kπ)",
-     "conta": "θ = π/2: 3ª linha → 0x + 0y + 0z = 2030 → 0 = 2030",
-     "porque": "Com cosθ = 0, todos os coeficientes da 3ª equação somem e o lado direito continua 2030: impossível.",
+     "conta": "0x + 0y + 0z = 2030 → 0 = 2030",
+     "porque": "Com cosθ = 0, como em θ = π/2, todos os coeficientes da 3.ª equação somem e o lado direito continua 2030: impossível.",
      "tipo": "comparar"
     },
     {
      "faz": "Junte os dois casos",
      "conta": "kπ ∪ (π/2 + kπ) = kπ/2",
-     "porque": "Todos os zeros do determinante dão sistema impossível, então o conjunto pedido é exatamente {kπ/2}.",
+     "porque": "Todos os zeros do determinante dão sistema impossível, então o conjunto pedido é exatamente {kπ/2}, com k inteiro: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — {kπ/2 | k ∈ Z}",
    "checagem": "Teste um valor fora do conjunto, θ = π/4: o determinante vale sen(π/2) = 1 ≠ 0, então o sistema tem solução única ali. Isso confirma que nenhum valor além de kπ/2 entra.",
    "erradas": {
-    "A": "A sai de testar só θ = 0: ele torna o sistema impossível, mas π/2, π, 3π/2... também tornam, e a questão pede todos.",
-    "B": "B sai de olhar só senθ = 0. Com cosθ = 0 (θ = π/2) a 3ª equação vira 0 = 2030, também impossível.",
-    "D": "D não confere: em θ = π/4 o determinante é sen(π/2) = 1 ≠ 0; o sistema tem solução única.",
-    "E": "E não confere: em θ = π/3 o determinante é sen(2π/3) = √3/2 ≠ 0; o sistema tem solução única."
+    "A": "Testar só θ = 0: ele torna o sistema impossível, mas π/2, π, 3π/2... também tornam, e a questão pede todos os valores.",
+    "B": "Olhar só sen θ = 0 (θ = kπ). Com cos θ = 0, como em θ = π/2, todos os coeficientes da 3.ª equação somem e ela vira 0 = 2030: também impossível.",
+    "D": "Em θ = π/4 o determinante é sen(2 × π/4) = sen(π/2) = 1 ≠ 0: o sistema tem solução única, não é impossível.",
+    "E": "Em θ = π/3 o determinante é sen(2π/3) = √3/2 ≠ 0: o sistema tem solução única, não é impossível."
    },
-   "armadilha": "Determinante zero não basta: é preciso testar os dois casos (seno nulo e cosseno nulo) para garantir que o sistema é impossível em todo o conjunto.",
+   "armadilha": "Testar só sen θ = 0 e marcar a alternativa B: os valores com cos θ = 0 (π/2, 3π/2...) também zeram o determinante e deixam a 3.ª equação como 0 = 2030. O conjunto completo é kπ/2, com k inteiro.",
    "alerta": "",
    "essencial": {
     "pede": "Todos os θ que deixam o sistema sem solução.",
@@ -896,28 +896,24 @@
   ],
   "quadro": [
    {
-    "linha": "det = 2·sen³θ·cosθ + 2·senθ·cos³θ",
-    "nota": "Sarrus, juntando termos iguais"
+    "linha": "det = 2 × sen³θ × cosθ + 2 × senθ × cos³θ → 2 × senθ × cosθ × (sen²θ + cos²θ) → 2 × senθ × cosθ → sen 2θ",
+    "nota": "Sarrus"
    },
    {
-    "linha": "det = 2·senθ·cosθ·(sen²θ + cos²θ)",
-    "nota": "fator comum em evidência"
-   },
-   {
-    "linha": "det = sen 2θ",
-    "nota": "sen²θ + cos²θ = 1"
-   },
-   {
-    "linha": "sen 2θ = 0 → θ = kπ/2",
+    "linha": "sen 2θ = 0 → 2θ = kπ → θ = kπ/2",
     "nota": "zeros do determinante"
    },
    {
-    "linha": "θ = 0: y = −2025 e y = 2030",
-    "nota": "contradição"
+    "linha": "−y = 2025 → y = −2025 | y = 2030",
+    "nota": "θ = 0: contradição"
    },
    {
-    "linha": "θ = π/2: 0 = 2030",
-    "nota": "contradição"
+    "linha": "0x + 0y + 0z = 2030 → 0 = 2030",
+    "nota": "θ = π/2: contradição"
+   },
+   {
+    "linha": "kπ ∪ (π/2 + kπ) = kπ/2",
+    "nota": "os dois casos"
    }
   ],
   "visual": null,
@@ -930,7 +926,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe70b61d3": {
   "n": "5",
@@ -945,7 +944,7 @@
    "antes": {
     "texto": "O polinômio tem coeficientes reais, então a conjugada da raiz dada também é raiz. As duas juntas formam um fator do 2º grau; dividindo por ele, sobra uma cúbica. O trabalho real é fatorar essa cúbica e ver quantas raízes dela são reais.",
     "formulas": [
-     "raízes z e z̄ → fator x² − (z + z̄)x + z·z̄",
+     "raízes z e z̄ → fator x² − (z + z̄)x + z × z̄",
      "ax² + bx + c tem raízes reais só se Δ = b² − 4ac ≥ 0"
     ],
     "simbolos": [
@@ -967,32 +966,32 @@
    "passos": [
     {
      "faz": "Monte o fator das raízes conjugadas",
-     "conta": "z = (−1 + i√3)/2 e z̄ = (−1 − i√3)/2 → soma = −1 | produto = 1 → x² + x + 1",
-     "porque": "Coeficientes reais garantem que z̄ também é raiz. O fator é x² − (soma)x + produto.",
+     "conta": "z + z̄ = −1/2 − 1/2 → −1 | z × z̄ = 1/4 + 3/4 → 1 | x² − (−1)x + 1 → x² + x + 1",
+     "porque": "Com coeficientes reais, a conjugada z̄ = (−1 − i√3)/2 (mesma parte real, sinal do i trocado) também é raiz. Na soma os i√3 se cancelam; no produto, (a + bi)(a − bi) = a² + b², com a = −1/2 e b = √3/2. As duas raízes formam o fator x² − (soma)x + produto.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida o polinômio pelo fator",
-     "conta": "(x⁵ + x⁴ + 7x³ + 26x² + 26x + 20) ÷ (x² + x + 1) = x³ + 6x + 20, resto 0",
-     "porque": "Sobram três raízes, que são as da cúbica.",
+     "conta": "x⁵ + x⁴ + 7x³ + 26x² + 26x + 20 = (x² + x + 1)(x³ + 6x + 20)",
+     "porque": "Divisão pelo método da chave: x³ × (x² + x + 1) tira x⁵ + x⁴ + x³ e sobra 6x³ + 26x² + 26x + 20; 6x × (x² + x + 1) tira 6x³ + 6x² + 6x e sobra 20x² + 20x + 20 = 20(x² + x + 1); resto 0. As três raízes que faltam são as da cúbica.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache uma raiz da cúbica",
-     "conta": "x = −2: (−2)³ + 6(−2) + 20 = −8 − 12 + 20 = 0 → x³ + 6x + 20 = (x + 2)(x² − 2x + 10)",
-     "porque": "Teste os divisores de 20; −2 zera a cúbica, e Briot-Ruffini dá o quociente do 2º grau.",
+     "conta": "(−2)³ + 6 × (−2) + 20 → −8 − 12 + 20 → 0 | x³ + 6x + 20 = (x + 2)(x² − 2x + 10)",
+     "porque": "Uma raiz inteira divide o termo independente: teste os divisores de 20; x = −2 zera a cúbica. Briot-Ruffini (divisão rápida por x + 2) em 1, 0, 6, 20 (o 0 é o x² que falta) dá 1, −2, 10 e resto 0: sobra x² − 2x + 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste o fator do 2º grau",
-     "conta": "x² − 2x + 10: Δ = 4 − 40 = −36 < 0",
-     "porque": "Discriminante negativo: as duas raízes são complexas, não reais.",
-     "tipo": "comparar"
+     "conta": "Δ = (−2)² − 4 × 1 × 10 → 4 − 40 → −36",
+     "porque": "Δ = b² − 4ac (discriminante) diz se o 2º grau tem raiz real: com Δ < 0 não tem, e as duas raízes são complexas.",
+     "tipo": "calcular"
     },
     {
      "faz": "Conte as raízes reais",
-     "conta": "reais: só x = −2 → 1 raiz real → alternativa D",
-     "porque": "As outras quatro raízes formam dois pares de complexas conjugadas.",
+     "conta": "5 − 2 − 2 → 1",
+     "porque": "Das 5 raízes, 2 são de x² + x + 1 e 2 de x² − 2x + 10, todas não reais; sobra só x = −2. Uma raiz real: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1002,9 +1001,9 @@
     "A": "4 sai de achar que só a raiz dada é complexa: 5 − 1 = 4. Com coeficientes reais, a conjugada também é raiz, e x² − 2x + 10 não tem raízes reais.",
     "B": "3 sai de supor que x² − 2x + 10 tem raízes reais: 1 + 2 = 3. Mas Δ = 4 − 40 = −36 < 0.",
     "C": "2 não confere: as raízes não reais vêm em pares conjugados, então de 5 raízes as reais são 1, 3 ou 5 (ímpar); aqui são as de (x + 2)(x² − 2x + 10), só uma.",
-    "E": "0 não confere: polinômio de grau ímpar com coeficientes reais tem pelo menos uma raiz real; aqui, x = −2 dá (−2)³ + 6(−2) + 20 = 0."
+    "E": "0 não confere: polinômio de grau ímpar com coeficientes reais tem pelo menos uma raiz real; aqui, x = −2 dá (−2)³ + 6 × (−2) + 20 = 0."
    },
-   "armadilha": "Esquecer que a conjugada da raiz dada também é raiz, ou não testar o Δ do fator do 2º grau que sobra.",
+   "armadilha": "Supor que x² − 2x + 10 tem raízes reais: aí seriam 3 raízes reais (−2 e as duas desse fator), alternativa B. Mas Δ = 4 − 40 = −36 < 0.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas das cinco raízes do polinômio são reais.",
@@ -1020,24 +1019,24 @@
   ],
   "quadro": [
    {
-    "linha": "z + z̄ = −1 | z·z̄ = 1 → x² + x + 1",
-    "nota": "fator das raízes conjugadas"
+    "linha": "z + z̄ = −1/2 − 1/2 → −1 | z × z̄ = 1/4 + 3/4 → 1 | x² − (−1)x + 1 → x² + x + 1",
+    "nota": "Monte o fator das raízes conjugadas"
    },
    {
     "linha": "x⁵ + x⁴ + 7x³ + 26x² + 26x + 20 = (x² + x + 1)(x³ + 6x + 20)",
-    "nota": "divisão exata"
+    "nota": "Divida o polinômio pelo fator"
    },
    {
-    "linha": "x³ + 6x + 20 = (x + 2)(x² − 2x + 10)",
-    "nota": "x = −2 é raiz"
+    "linha": "(−2)³ + 6 × (−2) + 20 → −8 − 12 + 20 → 0 | x³ + 6x + 20 = (x + 2)(x² − 2x + 10)",
+    "nota": "Ache uma raiz da cúbica"
    },
    {
-    "linha": "Δ = 4 − 40 = −36 < 0",
-    "nota": "o fator do 2º grau não tem raiz real"
+    "linha": "Δ = (−2)² − 4 × 1 × 10 → 4 − 40 → −36",
+    "nota": "Teste o fator do 2º grau"
    },
    {
-    "linha": "raízes reais: x = −2 → 1",
-    "nota": "resultado: alternativa D"
+    "linha": "5 − 2 − 2 → 1",
+    "nota": "Conte as raízes reais"
    }
   ],
   "visual": null,
@@ -1050,7 +1049,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pda0de8a1": {
   "n": "3",

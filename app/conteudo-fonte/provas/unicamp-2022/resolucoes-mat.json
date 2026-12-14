@@ -1155,21 +1155,27 @@
    "pista": "Monte B = A + Aᵀ e veja para quais k o determinante zera.",
    "passos": [
     {
-     "faz": "B geral",
-     "conta": "[[2, k + 3], [k + 3, 2k²]] → det = 4k² − (k + 3)²",
-     "porque": "Soma com a transposta.",
+     "faz": "Monte B = A + Aᵀ",
+     "conta": "A + Aᵀ = [[1 + 1, k + 3], [3 + k, k² + k²]] → [[2, k + 3], [k + 3, 2k²]] | det B = 2 × 2k² − (k + 3)² = 4k² − (k + 3)²",
+     "porque": "A transposta Aᵀ troca linhas por colunas: Aᵀ = [[1, 3], [k, k²]]. Soma-se elemento a elemento. O determinante decide: diferente de zero, solução única; igual a zero, nenhuma ou infinitas soluções, e aí é preciso olhar o lado direito.",
      "tipo": "calcular"
     },
     {
-     "faz": "k = −1",
-     "conta": "B = [[2, 2], [2, 2]]: 2x + 2y = 2021 e 2x + 2y = 2022 → contradição → sem solução",
-     "porque": "C verdadeira; B falsa.",
+     "faz": "Teste k = −1",
+     "conta": "B = [[2, 2], [2, 2]] | 2x + 2y = 2021 | 2x + 2y = 2022",
+     "porque": "As duas equações têm o mesmo lado esquerdo e lados direitos diferentes: 2x + 2y não pode valer 2021 e 2022 ao mesmo tempo. Sem solução: a alternativa C é verdadeira e a alternativa B é falsa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Outras",
-     "conta": "k = 0: det = −9 ≠ 0, solução única → A falsa | k = 3: B = [[2, 6], [6, 18]], 3 × 2021 ≠ 2022 → sem solução → D falsa → alternativa C",
-     "porque": "Testes.",
+     "faz": "Teste k = 0",
+     "conta": "det B = 4 × 0² − (0 + 3)² = −9",
+     "porque": "Determinante diferente de zero: solução única, então a alternativa A é falsa.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Teste k = 3",
+     "conta": "B = [[2, 6], [6, 18]] | 3 × (2x + 6y) = 3 × 2021 → 6x + 18y = 6063 | 6x + 18y = 2022",
+     "porque": "A 2.ª linha de B é 3 vezes a 1.ª. Multiplicando a 1.ª equação por 3, o lado esquerdo fica igual ao da 2.ª, mas os lados direitos dão 6063 e 2022: nenhuma solução, e a alternativa D é falsa. Sobra a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1177,10 +1183,10 @@
    "checagem": "Pelas raízes de det = 0: 4k² = (k + 3)² → 2k = ±(k + 3) → k = 3 ou k = −1; nos dois casos o lado direito (2021, 2022) não acompanha a proporção das linhas, então o sistema nunca tem infinitas soluções.",
    "erradas": {
     "A": "Com k = 0, det B = −9 ≠ 0: há solução única.",
-    "B": "Com k = −1, as duas equações têm o mesmo lado esquerdo e lados direitos diferentes: nenhuma solução.",
-    "D": "Com k = 3, a 2.ª linha é 3 vezes a 1.ª, mas 3 × 2021 ≠ 2022: nenhuma solução."
+    "B": "Ver det B = 0 em k = −1 e concluir infinitas soluções sem olhar o lado direito. Com B = [[2, 2], [2, 2]], as equações 2x + 2y = 2021 e 2x + 2y = 2022 se contradizem: nenhuma solução.",
+    "D": "Ver det B = 0 em k = 3 e concluir infinitas soluções sem olhar o lado direito. A 2.ª linha de B é 3 vezes a 1.ª, mas 3 × 2021 = 6063, não 2022: nenhuma solução."
    },
-   "armadilha": "Concluir \"infinitas soluções\" só porque det = 0, sem olhar o lado direito.",
+   "armadilha": "Concluir \"infinitas soluções\" só porque det B = 0, sem olhar o lado direito: leva à alternativa B (k = −1) ou à alternativa D (k = 3). Nos dois casos os lados direitos 2021 e 2022 não acompanham a proporção das linhas, e o sistema não tem solução.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta sobre o sistema.",
@@ -1196,16 +1202,20 @@
   ],
   "quadro": [
    {
-    "linha": "B = [[2, k + 3], [k + 3, 2k²]]",
-    "nota": "B"
+    "linha": "A + Aᵀ = [[1 + 1, k + 3], [3 + k, k² + k²]] → [[2, k + 3], [k + 3, 2k²]] | det B = 2 × 2k² − (k + 3)² = 4k² − (k + 3)²",
+    "nota": "B = A + Aᵀ"
    },
    {
-    "linha": "k = −1: [[2, 2], [2, 2]]",
-    "nota": "contradição"
+    "linha": "B = [[2, 2], [2, 2]] | 2x + 2y = 2021 | 2x + 2y = 2022",
+    "nota": "k = −1: contradição"
    },
    {
-    "linha": "C",
-    "nota": "resposta"
+    "linha": "det B = 4 × 0² − (0 + 3)² = −9",
+    "nota": "k = 0: solução única"
+   },
+   {
+    "linha": "B = [[2, 6], [6, 18]] | 3 × (2x + 6y) = 3 × 2021 → 6x + 18y = 6063 | 6x + 18y = 2022",
+    "nota": "k = 3: contradição"
    }
   ],
   "visual": null,
@@ -1218,7 +1228,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P51100f6a": {
   "n": "23",
@@ -1246,19 +1259,19 @@
     {
      "faz": "Expanda",
      "conta": "(2x² − x + 4)(x + k) = 2x³ + (2k − 1)x² + (4 − k)x + 4k",
-     "porque": "Quociente x + k.",
+     "porque": "Divisível quer dizer resto zero, então p(x) = divisor × quociente. Para dar 2x³, o quociente tem grau 1 e começa por x (2x² × x = 2x³): é x + k, com k a descobrir.",
      "tipo": "calcular"
     },
     {
      "faz": "Coeficientes",
      "conta": "a = 2k − 1 | b = 4 − k | c = 4k",
-     "porque": "Compare.",
+     "porque": "Polinômios iguais têm o mesmo coeficiente em cada potência de x: compare com p(x) = 2x³ + ax² + bx + c.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule",
-     "conta": "c + 2b − a = 4k + 8 − 2k − 2k + 1 = 9 → alternativa A",
-     "porque": "O k some.",
+     "faz": "Calcule c + 2b − a",
+     "conta": "c + 2b − a = 4k + 2 × (4 − k) − (2k − 1) → 4k + 8 − 2k − 2k + 1 → 9",
+     "porque": "Os termos com k se cancelam (4k − 2k − 2k = 0): o valor não depende de k e é 9, a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1273,7 +1286,7 @@
    "alerta": "",
    "essencial": {
     "pede": "c + 2b − a.",
-    "chave": "a = 2k − 1, b = 4 − k, c = 4k; 9.",
+    "chave": "a = 2k − 1 | b = 4 − k | c = 4k | c + 2b − a = 9.",
     "cuidado": "Quociente x + k."
    }
   },
@@ -1303,7 +1316,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1ceeaf64": {
   "n": "39",

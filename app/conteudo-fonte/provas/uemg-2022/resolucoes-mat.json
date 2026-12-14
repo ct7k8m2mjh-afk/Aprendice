@@ -514,44 +514,43 @@
    "passos": [
     {
      "faz": "Calcule det B",
-     "conta": "log y · 1 − log x · 0 = 0 → log y = 0 → y = 1",
-     "porque": "O produto com o 0 desaparece; log y = 0 só acontece para y = 1.",
+     "conta": "det B = log y × 1 − log x × 0 = 0 → log y = 0 → y = 1",
+     "porque": "A matriz B tem 1ª linha (log y, log x) e 2ª linha (0, 1). Determinante 2 × 2: produto da diagonal principal menos o da secundária; o produto com 0 some. Sem base escrita, log é na base 10, e log y = 0 quer dizer y = 10⁰ = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule det A",
-     "conta": "2·log x − log y · 1 = 2 → 2·log x − 0 = 2 → log x = 1",
-     "porque": "Com y = 1, log y = 0; o 2 que multiplica log x passa dividindo.",
+     "conta": "det A = log x × 2 − log y × 1 = 2 → 2 × log x − 0 = 2 → log x = 1",
+     "porque": "A matriz A tem 1ª linha (log x, log y) e 2ª linha (1, 2): diagonal principal menos secundária. Com y = 1, log y = 0; o 2 que multiplica log x passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache x",
-     "conta": "log x = 1 → x = 10",
-     "porque": "Na base 10, log x = 1 significa x = 10¹. O valor −10 nem aparece aqui, porque log de número negativo não existe.",
+     "conta": "x = 10¹ = 10",
+     "porque": "Na base 10, log x = 1 quer dizer x = 10¹ = 10. O log só existe para número positivo (condição de existência), por isso um x negativo nunca serviria.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste as alternativas",
      "conta": "x/y = 10/1 = 10 | x + y = 10 + 1 = 11",
-     "porque": "A diz 10 < 10 (falso); B diz 10 < 1 (falso); C admite x + y = −9, que exigiria x = −10; D diz x + y = 11.",
+     "porque": "Na alternativa A, x/y < x vira 10 < 10 (falso); na alternativa B, 10 < 1 (falso); a alternativa C admite x + y = −9, que exigiria x = −10, e log(−10) não existe; a alternativa D diz x + y = 11, verdadeiro.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "x + y = 11 → alternativa D",
-     "porque": "É a única afirmação verdadeira.",
+     "porque": "x + y = 11 é a única afirmação verdadeira: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — x + y = 11.",
    "checagem": "Substitua x = 10 e y = 1 nas matrizes: A = [[1, 0], [1, 2]] tem det 1·2 − 0·1 = 2 e B = [[0, 1], [0, 1]] tem det 0·1 − 1·0 = 0. As duas condições fecham.",
    "erradas": {
-    "A": "A afirma x/y < x, mas x/y = 10/1 = 10, que é igual a x, não menor.",
-    "B": "B afirma x/y < y, mas x/y = 10 e y = 1: 10 < 1 é falso.",
-    "C": "C sai de escrever 2·log x como log x² e resolver x² = 100 com x = ±10; x = −10 dá x + y = −9, mas log(−10) não existe."
+    "A": "x/y < x não vale: com x = 10 e y = 1, x/y = 10/1 = 10, que é igual a x, não menor.",
+    "B": "x/y < y não vale: x/y = 10/1 = 10 e y = 1, e 10 < 1 é falso.",
+    "C": "x + y = −9 ou x + y = 11 sai de escrever 2 × log x como log x² e resolver log x² = 2: x² = 100 dá x = 10 ou x = −10, e com y = 1 sai x + y = 11 ou x + y = −9. Mas log(−10) não existe (o log só aceita número positivo): x + y só pode ser 11."
    },
-   "armadilha": "Trocar 2·log x por log x² e aceitar x = −10: a condição de existência do log exige x > 0.",
-   "alerta": "",
+   "armadilha": "Trocar 2 × log x por log x² e aceitar x = −10, marcando a alternativa C: o log só existe para x > 0, então só x = 10 serve.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa D, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O que é verdade sobre x e y a partir de det A = 2 e det B = 0.",
     "chave": "det B dá log y = 0 (y = 1); det A dá log x = 1 (x = 10).",
@@ -566,24 +565,20 @@
   ],
   "quadro": [
    {
-    "linha": "det B = log y · 1 − log x · 0 = 0",
-    "nota": "definição do det 2×2"
+    "linha": "det B = log y × 1 − log x × 0 = 0 → log y = 0 → y = 1",
+    "nota": "det 2 × 2 de B"
    },
    {
-    "linha": "log y = 0 → y = 1",
-    "nota": "o termo com 0 some"
+    "linha": "det A = log x × 2 − log y × 1 = 2 → 2 × log x − 0 = 2 → log x = 1",
+    "nota": "det 2 × 2 de A"
    },
    {
-    "linha": "det A = 2·log x − log y = 2",
-    "nota": "definição do det 2×2"
-   },
-   {
-    "linha": "2·log x = 2 → log x = 1 → x = 10",
-    "nota": "log y = 0 e o 2 passa dividindo"
+    "linha": "x = 10¹ = 10",
+    "nota": "log na base 10"
    },
    {
     "linha": "x + y = 10 + 1 = 11",
-    "nota": "alternativa D"
+    "nota": "soma pedida"
    }
   ],
   "visual": null,
@@ -604,6 +599,9 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

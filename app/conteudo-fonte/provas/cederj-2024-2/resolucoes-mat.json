@@ -568,41 +568,35 @@
    "passos": [
     {
      "faz": "Use a raiz conjugada",
-     "conta": "i raiz → −i raiz → (x − i)(x + i) = x² + 1",
-     "porque": "Com coeficientes reais, as raízes não reais vêm aos pares conjugados.",
-     "tipo": "localizar"
+     "conta": "(x − i)(x + i) → x² − i² → x² + 1",
+     "porque": "Com coeficientes reais, raiz não real vem com a conjugada (o mesmo número com o sinal da parte imaginária trocado): se i é raiz, −i também é, e p é divisível por (x − i)(x + i). Como i² = −1, −i² = +1.",
+     "tipo": "calcular"
     },
     {
      "faz": "Divida p por x² + 1",
-     "conta": "(x⁴ − 5x³ + 7x² − 5x + 6) ÷ (x² + 1) = x² − 5x + 6, resto 0",
-     "porque": "Conferindo: (x² + 1)(x² − 5x + 6) = x⁴ − 5x³ + 6x² + x² − 5x + 6 = p(x).",
+     "conta": "(x⁴ − 5x³ + 7x² − 5x + 6)/(x² + 1) → x² − 5x + 6",
+     "porque": "A divisão é exata (resto 0). Conferindo: (x² + 1)(x² − 5x + 6) = x⁴ − 5x³ + 6x² + x² − 5x + 6 = p(x).",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o quociente",
      "conta": "x² − 5x + 6 = 0 → (x − 2)(x − 3) = 0 → x = 2 ou x = 3",
-     "porque": "Soma 5 e produto 6: os números são 2 e 3.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Classifique as outras raízes",
-     "conta": "−i (complexa, diferente de i), 2 e 3 (inteiras) → alternativa D",
-     "porque": "As três raízes que faltam são −i, 2 e 3.",
+     "porque": "Dois números com soma 5 e produto 6 são 2 e 3, inteiros. As outras raízes são −i (complexa, diferente de i), 2 e 3: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — outra raiz complexa, diferente de i, e duas raízes inteiras",
    "checagem": "Pelas relações de Girard: soma das raízes i + (−i) + 2 + 3 = 5, que é −(−5)/1; produto i · (−i) · 2 · 3 = 1 · 6 = 6, o termo independente. Fecha.",
    "erradas": {
-    "A": "A não confere: p(2) = 16 − 40 + 28 − 10 + 6 = 0, então 2 é raiz, e é real.",
-    "B": "B não confere: −i também é raiz (coeficientes reais), e o quociente x² − 5x + 6 em x = i vale 5 − 5i ≠ 0, então i não se repete.",
-    "C": "C não confere: x² − 5x + 6 tem Δ = 25 − 24 = 1, quadrado perfeito; as raízes são 2 e 3, inteiras, não irracionais."
+    "A": "p(2) = 16 − 40 + 28 − 10 + 6 = 0: 2 é raiz e é real, então as outras três raízes não são todas não reais.",
+    "B": "Com coeficientes reais, a outra raiz não real é a conjugada −i, e não i de novo: o quociente x² − 5x + 6 em x = i vale i² − 5i + 6 = 5 − 5i, que não é zero.",
+    "C": "x² − 5x + 6 tem Δ = 25 − 24 = 1, quadrado perfeito: as raízes são 2 e 3, inteiras, e não irracionais."
    },
-   "armadilha": "Esquecer que −i é raiz junto com i e tentar achar três raízes novas sem usar o fator x² + 1.",
+   "armadilha": "Tomar i como raiz dupla, alternativa B: com coeficientes reais, a raiz que acompanha i é a conjugada −i, e o quociente x² − 5x + 6 em x = i vale 5 − 5i, que não é zero.",
    "alerta": "",
    "essencial": {
     "pede": "Classificar as outras três raízes de p, sabendo que i é raiz.",
-    "chave": "−i também é raiz; p ÷ (x² + 1) = x² − 5x + 6, raízes 2 e 3.",
+    "chave": "−i também é raiz | p(x)/(x² + 1) = x² − 5x + 6, com raízes 2 e 3.",
     "cuidado": "A conjugada só é garantida porque os coeficientes são reais."
    }
   },
@@ -614,19 +608,15 @@
   ],
   "quadro": [
    {
-    "linha": "i raiz → −i raiz",
-    "nota": "coeficientes reais"
+    "linha": "x² + 1",
+    "nota": "i e −i são raízes"
    },
    {
-    "linha": "(x − i)(x + i) = x² + 1",
-    "nota": "fator de p"
+    "linha": "x² − 5x + 6",
+    "nota": "quociente, resto 0"
    },
    {
-    "linha": "p(x) = (x² + 1)(x² − 5x + 6)",
-    "nota": "divisão exata"
-   },
-   {
-    "linha": "x² − 5x + 6 = 0 → x = 2 ou x = 3",
+    "linha": "x = 2 ou x = 3",
     "nota": "soma 5, produto 6"
    }
   ],
@@ -640,6 +630,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

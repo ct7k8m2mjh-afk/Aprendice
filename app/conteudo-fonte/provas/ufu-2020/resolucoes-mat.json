@@ -621,16 +621,16 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Tudo fica fácil depois de pôr x² em evidência: x² + x³ = x²·(1 + x). Elevando à 20, p(x) = x⁴⁰·(1 + x)²⁰. Com essa forma, raízes, grau e coeficientes saem direto.",
+    "texto": "Tudo fica fácil depois de pôr x² em evidência: x² + x³ = x² × (1 + x). Elevando à 20, p(x) = x⁴⁰ × (1 + x)²⁰. Com essa forma, raízes, grau e coeficientes saem direto.",
     "formulas": [
-     "(a·b)ⁿ = aⁿ·bⁿ",
+     "(a × b)ⁿ = aⁿ × bⁿ",
      "p(x) divisível por x + 1 ⇔ p(−1) = 0",
      "em (1 + x)ⁿ, o coeficiente de xᵏ é C(n, k)"
     ],
     "simbolos": [
      [
       "C(n, k)",
-      "número binomial: n!/(k!·(n − k)!)"
+      "número binomial: n!/(k! × (n − k)!)"
      ],
      [
       "grau",
@@ -642,13 +642,13 @@
    "passos": [
     {
      "faz": "Fatore o polinômio",
-     "conta": "(x² + x³)²⁰ = (x²·(1 + x))²⁰ = x⁴⁰·(1 + x)²⁰",
+     "conta": "(x² + x³)²⁰ = (x² × (1 + x))²⁰ = x⁴⁰ × (1 + x)²⁰",
      "porque": "x² é comum às duas parcelas. A potência se distribui: (x²)²⁰ = x⁴⁰.",
      "tipo": "calcular"
     },
     {
      "faz": "Analise I e III",
-     "conta": "x⁴⁰·(1 + x)²⁰ = 0 → x = 0 ou x = −1 ; p(−1) = 0",
+     "conta": "x⁴⁰ × (1 + x)²⁰ = 0 → x = 0 ou x = −1 | p(−1) = (−1)⁴⁰ × 0²⁰ = 0",
      "porque": "Só há duas raízes distintas, 0 e −1 (com repetição). Como −1 é raiz, p é divisível por x + 1: I e III verdadeiras.",
      "tipo": "calcular"
     },
@@ -660,53 +660,53 @@
     },
     {
      "faz": "Analise IV",
-     "conta": "x⁴³ = x⁴⁰·x³ → coeficiente = C(20, 3) = 1140 ≠ C(20, 2) = 190",
-     "porque": "Para chegar a x⁴³, o fator (1 + x)²⁰ tem de fornecer x³; o coeficiente de x³ ali é C(20, 3). IV é falsa.",
+     "conta": "x⁴³ = x⁴⁰ × x³ | C(20, 3) = (20 × 19 × 18)/(3 × 2 × 1) = 1140 | C(20, 2) = (20 × 19)/2 = 190",
+     "porque": "Pelo binômio de Newton, em (1 + x)ⁿ o coeficiente de xᵏ é o número binomial C(n, k). Para chegar a x⁴³, o fator (1 + x)²⁰ tem de fornecer x³: o coeficiente é C(20, 3) = 1140, e não C(20, 2) = 190. IV é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "I e III verdadeiras → alternativa D",
-     "porque": "Só I e III resistem.",
+     "conta": "",
+     "porque": "Só I e III resistem: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — apenas I e III",
    "checagem": "Teste numérico de III: p(−1) = ((−1)² + (−1)³)²⁰ = (1 − 1)²⁰ = 0. E o maior termo de (x² + x³)²⁰ é (x³)²⁰ = x⁶⁰, confirmando o grau 60.",
    "erradas": {
-    "A": "A deixa I de fora, mas I é verdadeira: x⁴⁰·(1 + x)²⁰ só se anula em x = 0 e x = −1.",
-    "B": "B sai de somar os expoentes antes de multiplicar, (2 + 3)·20 = 100, e de tomar C(20, 2); o grau é 3·20 = 60 e o coeficiente de x⁴³ é C(20, 3).",
-    "C": "C inclui IV, que é falsa: x⁴³ pede x³ do fator (1 + x)²⁰, coeficiente C(20, 3) = 1140, e não C(20, 2) = 190."
+    "A": "Apenas III deixa de fora a I, que é verdadeira: contando com repetição há 60 raízes (0 quarenta vezes e −1 vinte vezes), mas a I fala de raízes distintas, e só há duas, 0 e −1.",
+    "B": "II e IV saem de dois enganos: somar os expoentes, (2 + 3) × 20 = 100, quando o grau é o do maior termo, (x³)²⁰ = x⁶⁰; e tomar C(20, 2), quando x⁴³ = x⁴⁰ × x³ pede C(20, 3). E ficam de fora I e III, que são verdadeiras.",
+    "C": "I e III estão certas, mas IV é falsa: x⁴³ = x⁴⁰ × x³ pede o x³ do fator (1 + x)²⁰, de coeficiente C(20, 3) = 1140, e não C(20, 2) = 190."
    },
-   "armadilha": "Somar os expoentes 2 + 3 dentro do parêntese: o grau é o do maior termo, (x³)²⁰ = x⁶⁰.",
+   "armadilha": "Somar os expoentes dentro do parêntese, (2 + 3) × 20 = 100, faz aceitar a II, que só aparece na alternativa B. O grau é o do maior termo: (x³)²⁰ = x⁶⁰.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das afirmações I a IV sobre (x² + x³)²⁰ são corretas.",
-    "chave": "p(x) = x⁴⁰·(1 + x)²⁰: raízes 0 e −1, grau 60, x⁴³ com coeficiente C(20, 3).",
+    "chave": "p(x) = x⁴⁰ × (1 + x)²⁰: raízes 0 e −1, grau 60, x⁴³ com coeficiente C(20, 3).",
     "cuidado": "Desconte o x⁴⁰ antes de buscar o coeficiente: sobra x³, não x²."
    }
   },
   "caminhos": [
    {
     "nome": "teste de casos",
-    "ideia": "p(0) = 0 e p(−1) = 0; o termo de maior grau é x⁶⁰; e x⁴³ = (x²)¹⁷·(x³)³ dá C(20, 3)"
+    "ideia": "p(0) = 0 e p(−1) = 0; o termo de maior grau é x⁶⁰; e x⁴³ = (x²)¹⁷ × (x³)³ dá C(20, 3)"
    }
   ],
   "quadro": [
    {
-    "linha": "(x² + x³)²⁰ = x⁴⁰·(1 + x)²⁰",
+    "linha": "(x² + x³)²⁰ = (x² × (1 + x))²⁰ = x⁴⁰ × (1 + x)²⁰",
     "nota": "x² em evidência"
    },
    {
-    "linha": "raízes: x = 0 ou x = −1",
+    "linha": "p(−1) = (−1)⁴⁰ × 0²⁰ = 0",
     "nota": "I e III verdadeiras"
    },
    {
-    "linha": "grau = 40 + 20 = 60",
+    "linha": "grau = 40 + 20 = 60 ≠ 100",
     "nota": "II falsa"
    },
    {
-    "linha": "x⁴³ = x⁴⁰·x³ → C(20, 3)",
+    "linha": "C(20, 3) = (20 × 19 × 18)/(3 × 2 × 1) = 1140",
     "nota": "IV falsa"
    }
   ],
@@ -720,7 +720,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P837e8ec4": {
   "n": "71",

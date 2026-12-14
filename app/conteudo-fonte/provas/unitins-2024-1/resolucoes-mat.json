@@ -446,44 +446,43 @@
    "passos": [
     {
      "faz": "Escolha a 2ª coluna",
-     "conta": "2ª coluna: (2, 3, 0, 0) → det A = 2·(−1)^(1+2)·M12 + 3·(−1)^(2+2)·M22",
-     "porque": "Os zeros anulam dois termos; sobram a12 = 2 e a22 = 3.",
+     "conta": "det A = 2 × (−1)^(1 + 2) × M12 + 3 × (−1)^(2 + 2) × M22",
+     "porque": "A matriz A tem linhas (1, 2, 3, 4), (4, 3, 2, 1), (2, 0, 1, 3) e (3, 0, 2, 0). Laplace: o determinante é a soma de cada elemento de uma fila vezes seu cofator, que é o menor Mij (determinante que sobra ao riscar a linha i e a coluna j) com sinal (−1)^(i + j). A 2ª coluna, (2, 3, 0, 0), tem dois zeros, que apagam dois termos.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule M12",
-     "conta": "M12 = det [[4, 2, 1], [2, 1, 3], [3, 2, 0]] → (0 + 18 + 4) − (3 + 24 + 0) = −5",
-     "porque": "Tirando a linha 1 e a coluna 2; Sarrus: principais menos secundárias.",
+     "conta": "M12 = (0 + 18 + 4) − (3 + 24 + 0) = 22 − 27 = −5",
+     "porque": "Riscando a linha 1 e a coluna 2 sobra o 3 × 3 de linhas (4, 2, 1), (2, 1, 3) e (3, 2, 0). Sarrus (diagonais que descem menos as que sobem): principal 4 × 1 × 0, 2 × 3 × 3 e 1 × 2 × 2; secundária 1 × 1 × 3, 4 × 3 × 2 e 2 × 2 × 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule M22",
-     "conta": "M22 = det [[1, 3, 4], [2, 1, 3], [3, 2, 0]] → (0 + 27 + 16) − (12 + 6 + 0) = 25",
-     "porque": "Tirando a linha 2 e a coluna 2.",
+     "conta": "M22 = (0 + 27 + 16) − (12 + 6 + 0) = 43 − 18 = 25",
+     "porque": "Riscando a linha 2 e a coluna 2 sobra o 3 × 3 de linhas (1, 3, 4), (2, 1, 3) e (3, 2, 0). Sarrus: principal 1 × 1 × 0, 3 × 3 × 3 e 4 × 2 × 2; secundária 4 × 1 × 3, 1 × 3 × 2 e 3 × 2 × 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte com os sinais",
-     "conta": "det A = 2·(−1)·(−5) + 3·(+1)·25 → 10 + 75 = 85",
-     "porque": "Posição (1, 2) tem sinal −; posição (2, 2) tem sinal +.",
+     "conta": "det A = 2 × (−1) × (−5) + 3 × 1 × 25 = 10 + 75 = 85",
+     "porque": "Posição (1, 2): (−1)^3 = −1; posição (2, 2): (−1)^4 = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "det A = 85 → alternativa B",
-     "porque": "Valor encontrado entre as alternativas.",
+     "porque": "det A = 85: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 85.",
    "checagem": "Por outra fila: a 4ª linha (3, 0, 2, 0) também tem dois zeros. det A = 3·(−1)^(4+1)·M41 + 2·(−1)^(4+3)·M43 = −3·M41 − 2·M43; com M41 = det [[2, 3, 4], [3, 2, 1], [0, 1, 3]] = −5 e M43 = det [[1, 2, 4], [4, 3, 1], [2, 0, 3]] = −35, dá −3·(−5) − 2·(−35) = 15 + 70 = 85.",
    "erradas": {
-    "A": "0 não confere: não há fila nula nem filas proporcionais, e a expansão pela 2ª coluna dá 85.",
-    "C": "42 não confere: a expansão pela 2ª coluna dá 2·5 + 3·25 = 85; esquecendo o sinal do 1º termo daria 65, não 42.",
+    "A": "0 não confere: a expansão pela 2ª coluna dá 2 × (−1) × (−5) + 3 × 25 = 10 + 75 = 85.",
+    "C": "42 não confere: a expansão pela 2ª coluna dá 2 × (−1) × (−5) + 3 × 25 = 10 + 75 = 85.",
     "D": "−35 não confere: os dois termos da expansão, 10 e 75, são positivos; a soma é 85.",
-    "E": "125 não confere: com M12 = −5 e M22 = 25 a expansão dá 85; nem sem sinais (65) chega a 125."
+    "E": "125 não confere: a expansão pela 2ª coluna dá 2 × (−1) × (−5) + 3 × 25 = 10 + 75 = 85."
    },
-   "armadilha": "Esquecer o sinal (−1)^(i + j) do cofator na posição (1, 2), que é negativo.",
+   "armadilha": "Ver dois zeros na 2ª coluna e concluir que o determinante é 0 (alternativa A): os zeros só apagam os termos deles; sobram 2 × (−1) × M12 + 3 × M22 = 10 + 75 = 85.",
    "alerta": "",
    "essencial": {
     "pede": "O determinante da matriz 4×4.",
@@ -499,20 +498,20 @@
   ],
   "quadro": [
    {
-    "linha": "det A = 2·(−1)^3·M12 + 3·(−1)^4·M22",
+    "linha": "det A = 2 × (−1)^(1 + 2) × M12 + 3 × (−1)^(2 + 2) × M22",
     "nota": "Laplace na 2ª coluna"
    },
    {
-    "linha": "M12 = −5 | M22 = 25",
-    "nota": "Sarrus nos menores"
+    "linha": "M12 = (0 + 18 + 4) − (3 + 24 + 0) = 22 − 27 = −5",
+    "nota": "Sarrus"
    },
    {
-    "linha": "det A = 2·(−1)·(−5) + 3·25",
-    "nota": "valores substituídos"
+    "linha": "M22 = (0 + 27 + 16) − (12 + 6 + 0) = 43 − 18 = 25",
+    "nota": "Sarrus"
    },
    {
-    "linha": "det A = 10 + 75 = 85",
-    "nota": "soma final"
+    "linha": "det A = 2 × (−1) × (−5) + 3 × 1 × 25 = 10 + 75 = 85",
+    "nota": "cofatores somados"
    }
   ],
   "visual": null,
@@ -525,6 +524,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

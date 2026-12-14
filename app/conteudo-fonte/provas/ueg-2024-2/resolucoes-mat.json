@@ -1305,8 +1305,8 @@
    "antes": {
     "texto": "Na codificação, cada par de números (p q) é multiplicado pela chave e vira um par codificado. Para decodificar, faça o caminho de volta: escreva o produto com letras e resolva o sisteminha, ou multiplique pela inversa da chave. Depois troque números por letras pela tabela.",
     "formulas": [
-     "(p q) · (0 1; 1 2) = (q   p + 2q)",
-     "(p q) = (codificado) · chave⁻¹"
+     "(p q) × [[0, 1], [1, 2]] = (q   p + 2q)",
+     "(p q) = (codificado) × chave⁻¹"
     ],
     "simbolos": [
      [
@@ -1327,38 +1327,38 @@
    "passos": [
     {
      "faz": "Multiplique um par genérico pela chave",
-     "conta": "(p q) · (0 1; 1 2) = (p · 0 + q · 1   p · 1 + q · 2) = (q   p + 2q)",
-     "porque": "Linha vezes coluna: o primeiro número codificado é q e o segundo é p + 2q.",
+     "conta": "(p q) × [[0, 1], [1, 2]] = (p × 0 + q × 1   p × 1 + q × 2) → (q   p + 2q)",
+     "porque": "Como no exemplo, a palavra vira pares (p q) e cada par é multiplicado pela chave [[0, 1], [1, 2]], linha vezes coluna: o primeiro número codificado é q e o segundo é p + 2q.",
      "tipo": "calcular"
     },
     {
      "faz": "Decodifique o primeiro par",
-     "conta": "(q   p + 2q) = (15   34) → q = 15 ; p + 30 = 34 → p = 4",
-     "porque": "O 30 passa subtraindo: p = 34 − 30 = 4.",
+     "conta": "q = 15 | p + 2 × 15 = 34 → p = 34 − 30 → p = 4",
+     "porque": "O par codificado 15 34 dá q = 15 e p + 2q = 34; o 2 × 15 = 30 passa subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Decodifique o segundo par",
-     "conta": "(q   p + 2q) = (5   13) → q = 5 ; p + 10 = 13 → p = 3",
-     "porque": "O 10 passa subtraindo: p = 13 − 10 = 3.",
+     "conta": "q = 5 | p + 2 × 5 = 13 → p = 13 − 10 → p = 3",
+     "porque": "O par codificado 5 13 dá q = 5 e p + 2q = 13; o 2 × 5 = 10 passa subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Troque os números por letras",
-     "conta": "4 15 3 5 → D O C E → alternativa C",
-     "porque": "Pela tabela: 4 = D, 15 = O, 3 = C, 5 = E.",
+     "conta": "4, 15, 3, 5",
+     "porque": "Cada par original é (p q): 4 15 e 3 5. Pela tabela, 4 = D, 15 = O, 3 = C e 5 = E. A palavra é DOCE: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a palavra original é DOCE",
    "checagem": "Codifique DOCE: (4 15) · (0 1; 1 2) = (15   4 + 30) = (15 34) e (3 5) · (0 1; 1 2) = (5   3 + 10) = (5 13). Sai 15 34 5 13, a sequência dada.",
    "erradas": {
-    "A": "A não confere: VIDA = 22 9 4 1 codifica em (9 40) e (1 6), não em 15 34 5 13.",
-    "B": "B não confere: HORA = 8 15 18 1 codifica em (15 38) e (1 20); só o 15 coincide.",
-    "D": "D não confere: ERMO = 5 18 13 15 codifica em (18 41) e (15 43), longe de 15 34 5 13.",
-    "E": "E não confere: OBRA = 15 2 18 1 codifica em (2 19) e (1 20), não em 15 34 5 13."
+    "A": "VIDA = 22, 9, 4, 1 codifica em 9, 40, 1, 6, e não em 15, 34, 5, 13.",
+    "B": "HORA = 8, 15, 18, 1 codifica em 15, 38, 1, 20; só o primeiro número, 15, coincide com 15, 34, 5, 13.",
+    "D": "ERMO = 5, 18, 13, 15 codifica em 18, 41, 15, 43, e não em 15, 34, 5, 13.",
+    "E": "OBRA = 15, 2, 18, 1 codifica em 2, 19, 1, 20, e não em 15, 34, 5, 13."
    },
-   "armadilha": "Multiplicar a sequência codificada pela chave de novo, em vez de desfazer a multiplicação.",
+   "armadilha": "Conferir só o primeiro número codificado: HORA também começa por 15, a alternativa B, mas o segundo dá 8 + 2 × 15 = 38, e não 34.",
    "alerta": "",
    "essencial": {
     "pede": "A palavra original que gera 15 34 5 13 com a chave (0 1; 1 2).",
@@ -1374,20 +1374,20 @@
   ],
   "quadro": [
    {
-    "linha": "(p q)(0 1; 1 2) = (q   p + 2q)",
+    "linha": "(p q) × [[0, 1], [1, 2]] = (p × 0 + q × 1   p × 1 + q × 2) → (q   p + 2q)",
     "nota": "produto genérico"
    },
    {
-    "linha": "q = 15 ; p = 34 − 30 = 4",
-    "nota": "1º par: D O"
+    "linha": "q = 15 | p + 2 × 15 = 34 → p = 34 − 30 → p = 4",
+    "nota": "1º par"
    },
    {
-    "linha": "q = 5 ; p = 13 − 10 = 3",
-    "nota": "2º par: C E"
+    "linha": "q = 5 | p + 2 × 5 = 13 → p = 13 − 10 → p = 3",
+    "nota": "2º par"
    },
    {
-    "linha": "4 15 3 5 = DOCE",
-    "nota": "alternativa C"
+    "linha": "4, 15, 3, 5",
+    "nota": "pares (p q) na ordem"
    }
   ],
   "visual": null,
@@ -1400,6 +1400,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

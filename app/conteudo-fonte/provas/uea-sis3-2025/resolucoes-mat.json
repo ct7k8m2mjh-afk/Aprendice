@@ -606,33 +606,33 @@
    "pista": "Para quais i e j o elemento é o maior?",
    "passos": [
     {
-     "faz": "Menor",
-     "conta": "b₁₁ = 1 + 2 − 2 = 1",
-     "porque": "i e j mínimos.",
+     "faz": "Ache o menor elemento",
+     "conta": "b₁₁ = 1 + 2 × 1 − 2 = 1",
+     "porque": "B é 2 × 3: 2 linhas e 3 colunas, então i (a linha) vai de 1 a 2 e j (a coluna) vai de 1 a 3. Na lei bᵢⱼ = i + 2j − 2, o elemento cresce quando i ou j crescem; o menor, m, fica na menor linha e na menor coluna, i = 1 e j = 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Maior",
-     "conta": "b₂₃ = 2 + 6 − 2 = 6",
-     "porque": "i e j máximos.",
+     "faz": "Ache o maior elemento",
+     "conta": "b₂₃ = 2 + 2 × 3 − 2 = 6",
+     "porque": "Pelo mesmo motivo, o maior, M, fica na última linha e na última coluna: i = 2 e j = 3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Diferença",
-     "conta": "6 − 1 = 5 → alternativa D",
-     "porque": "M − m.",
+     "faz": "Faça a diferença",
+     "conta": "M − m = 6 − 1 = 5",
+     "porque": "A diferença pedida é o maior menos o menor: 5, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 5.",
    "checagem": "Monte a matriz: linha 1: 1, 3, 5; linha 2: 2, 4, 6. Maior 6, menor 1.",
    "erradas": {
-    "A": "−12 não confere: M − m é positivo, 6 − 1 = 5.",
-    "B": "−4 não confere: 6 − 1 = 5.",
-    "C": "0 não confere: os elementos vão de 1 a 6.",
-    "E": "11 não confere: 6 − 1 = 5."
+    "A": "M é o maior e m o menor elemento, então M − m não pode ser negativo: 6 − 1 = 5.",
+    "B": "Sai de ler 2 × 3 como 3 linhas e 2 colunas e ainda inverter a ordem da diferença: o maior viraria b₃₂ = 3 + 2 × 2 − 2 = 5, e 1 − 5 = −4. Com 2 linhas e 3 colunas, M = b₂₃ = 6, m = b₁₁ = 1 e M − m = 5.",
+    "C": "0 exigiria todos os elementos iguais, mas eles vão de b₁₁ = 1 a b₂₃ = 6: M − m = 6 − 1 = 5.",
+    "E": "11 não confere: o maior elemento é b₂₃ = 6 e o menor é b₁₁ = 1, e 6 − 1 = 5."
    },
-   "armadilha": "Trocar o papel de i e j (i até 3, j até 2): daria outra matriz.",
+   "armadilha": "Ler 2 × 3 como 3 linhas e 2 colunas e ainda fazer menor menos maior: o maior viraria b₃₂ = 3 + 2 × 2 − 2 = 5, e 1 − 5 = −4, alternativa B. B tem 2 linhas e 3 colunas: M = b₂₃ = 6 e M − m = 5.",
    "alerta": "",
    "essencial": {
     "pede": "M − m.",
@@ -648,16 +648,16 @@
   ],
   "quadro": [
    {
-    "linha": "b₁₁ = 1 + 2 − 2 = 1",
-    "nota": "Menor"
+    "linha": "b₁₁ = 1 + 2 × 1 − 2 = 1",
+    "nota": "menor: i = 1, j = 1"
    },
    {
-    "linha": "b₂₃ = 2 + 6 − 2 = 6",
-    "nota": "Maior"
+    "linha": "b₂₃ = 2 + 2 × 3 − 2 = 6",
+    "nota": "maior: i = 2, j = 3"
    },
    {
-    "linha": "6 − 1 = 5",
-    "nota": "Diferença"
+    "linha": "M − m = 6 − 1 = 5",
+    "nota": "diferença"
    }
   ],
   "visual": null,
@@ -670,7 +670,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd8714884": {
   "n": "38",
@@ -692,21 +695,21 @@
    "pista": "Quanto vale D em função de k?",
    "passos": [
     {
-     "faz": "Determinante",
-     "conta": "D = 7k + 6",
-     "porque": "k · 7 − (−3) · 2.",
+     "faz": "Calcule D",
+     "conta": "D = k × 7 − (−3) × 2 → D = 7k + 6",
+     "porque": "M tem linhas (k, −3) e (2, 7). Determinante 2 × 2: produto da diagonal principal menos o da secundária. (−3) × 2 = −6, e menos com −6 vira +6.",
      "tipo": "calcular"
     },
     {
-     "faz": "Equação",
-     "conta": "2(7k + 6 − 3) = −3(9 − k) → 14k + 6 = −27 + 3k",
-     "porque": "Substitua.",
+     "faz": "Substitua D na equação",
+     "conta": "2(7k + 6 − 3) = −3(9 − k) → 2(7k + 3) = −3(9 − k) → 14k + 6 = −27 + 3k",
+     "porque": "Troque D por 7k + 6 em 2(D − 3) = −3(9 − k), a equação do enunciado. Depois aplique a distributiva: 2 × 7k = 14k e 2 × 3 = 6. Do outro lado, −3 × 9 = −27 e −3 × (−k) = +3k.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache k",
-     "conta": "11k = −33 → k = −3 → alternativa B",
-     "porque": "Isole k.",
+     "faz": "Isole k",
+     "conta": "14k − 3k = −27 − 6 → 11k = −33 → k = −33/11 → k = −3",
+     "porque": "O 3k passa para a esquerda subtraindo e o 6 passa para a direita subtraindo; o 11 que multiplica k passa dividindo. k = −3 é a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -718,7 +721,7 @@
     "D": "11 é o coeficiente que multiplica k (11k = −33), não o valor de k.",
     "E": "14 não confere: com k = 14, D = 104 e os lados dão 202 e 15."
    },
-   "armadilha": "Errar o sinal de −(−3)(2) e escrever D = 7k − 6.",
+   "armadilha": "Parar em 11k = −33 e marcar 11, a alternativa D: 11 é o número que multiplica k. Falta dividir: k = −33/11 = −3.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de k.",
@@ -734,16 +737,16 @@
   ],
   "quadro": [
    {
-    "linha": "D = 7k + 6",
-    "nota": "Determinante"
+    "linha": "D = k × 7 − (−3) × 2 → D = 7k + 6",
+    "nota": "principal menos secundária"
    },
    {
-    "linha": "2(7k + 6 − 3) = −3(9 − k) → 14k + 6 = −27 + 3k",
-    "nota": "Equação"
+    "linha": "2(7k + 6 − 3) = −3(9 − k) → 2(7k + 3) = −3(9 − k) → 14k + 6 = −27 + 3k",
+    "nota": "distributiva"
    },
    {
-    "linha": "11k = −33 → k = −3",
-    "nota": "Ache k"
+    "linha": "14k − 3k = −27 − 6 → 11k = −33 → k = −33/11 → k = −3",
+    "nota": "isola k"
    }
   ],
   "visual": null,
@@ -756,6 +759,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

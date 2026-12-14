@@ -1640,31 +1640,31 @@
    "passos": [
     {
      "faz": "det P e det Q",
-     "conta": "det P = x · (x − 0) − 0 + 1 · (0 − 1) = x² − 1 | det Q = 1 − x²",
-     "porque": "Expansão pela 1.ª linha.",
+     "conta": "det P = x × (1 × x − 0 × 0) − 0 + 1 × (0 × 0 − 1 × 1) = x² − 1 | det Q = 1 × (1 × 1 − 0 × 0) − 0 + x × (0 × 0 − 1 × x) = 1 − x²",
+     "porque": "P tem linhas (x, 0, 1), (0, 1, 0) e (1, 0, x); Q, (1, 0, x), (0, 1, 0) e (x, 0, 1). Laplace na 1ª linha: cada elemento vezes o 2 × 2 que sobra ao riscar sua linha e sua coluna, sinais +, −, +; o 0 do meio apaga um termo.",
      "tipo": "calcular"
     },
     {
      "faz": "det M = 0",
-     "conta": "(x² − 1)(1 − x²) = −(x² − 1)² = 0 → x² = 1 → x = 1 ou x = −1",
-     "porque": "Produto nulo.",
+     "conta": "det M = det P × det Q = (x² − 1) × (1 − x²) = −(x² − 1)² | −(x² − 1)² = 0 → x² − 1 = 0 → x² = 1 → x = 1 ou x = −1",
+     "porque": "Teorema de Binet: o determinante de um produto de matrizes é o produto dos determinantes. Como 1 − x² = −(x² − 1), o produto é −(x² − 1)², que só dá zero quando x² − 1 = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Soma dos quadrados",
-     "conta": "1² + (−1)² = 2 → alternativa A",
-     "porque": "Dois valores.",
+     "conta": "1² + (−1)² = 1 + 1 = 2",
+     "porque": "Os valores de x são 1 e −1; a soma dos quadrados é 2: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 2.",
    "checagem": "Teste x = 1 direto: P = [[1, 0, 1], [0, 1, 0], [1, 0, 1]] tem a 1.ª e a 3.ª linhas iguais, então det P = 0 e det M = 0.",
    "erradas": {
-    "B": "10 não confere: só x = 1 e x = −1 anulam o determinante.",
+    "B": "10 não confere: só x = 1 e x = −1 anulam o determinante, e 1² + (−1)² = 2.",
     "C": "4 soma duas vezes as mesmas raízes, ±1 de det P e ±1 de det Q (1 + 1 + 1 + 1); os valores distintos de x são só 1 e −1, e a soma dos quadrados é 2.",
-    "D": "5 não confere: só x = ±1 anulam o determinante."
+    "D": "5 não confere: só x = 1 e x = −1 anulam o determinante, e 1² + (−1)² = 2."
    },
-   "armadilha": "Calcular M = P · Q por inteiro e errar alguma entrada: basta multiplicar os determinantes.",
+   "armadilha": "Contar duas vezes as raízes, ±1 de det P e ±1 de det Q, e somar 1 + 1 + 1 + 1 = 4 (alternativa C): os valores de x são só 1 e −1, e a soma dos quadrados é 2.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos quadrados dos x com det M = 0.",
@@ -1680,16 +1680,16 @@
   ],
   "quadro": [
    {
-    "linha": "det P = x · (x − 0) − 0 + 1 · (0 − 1) = x² − 1 | det Q = 1 − x²",
-    "nota": "det P e det Q"
+    "linha": "det Q = 1 × (1 × 1 − 0 × 0) − 0 + x × (0 × 0 − 1 × x) = 1 − x²",
+    "nota": "Laplace na 1ª linha"
    },
    {
-    "linha": "(x² − 1)(1 − x²) = −(x² − 1)² = 0 → x² = 1 → x = 1 ou x = −1",
+    "linha": "−(x² − 1)² = 0 → x² − 1 = 0 → x² = 1 → x = 1 ou x = −1",
     "nota": "det M = 0"
    },
    {
-    "linha": "1² + (−1)² = 2",
-    "nota": "Soma dos quadrados"
+    "linha": "1² + (−1)² = 1 + 1 = 2",
+    "nota": "soma dos quadrados"
    }
   ],
   "visual": null,
@@ -1702,7 +1702,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P80bbe091": {
   "n": "49",
@@ -1725,30 +1728,30 @@
     {
      "faz": "Fatore",
      "conta": "P(x) = (x − 1)(x − 2)(x − 3)",
-     "porque": "Três raízes.",
+     "porque": "P(1) = P(2) = P(3) = 0 quer dizer que 1, 2 e 3 são raízes. P tem grau 3 e o x³ tem coeficiente 1, então P(x) = (x − 1)(x − 2)(x − 3).",
      "tipo": "localizar"
     },
     {
      "faz": "Expanda",
-     "conta": "(x² − 3x + 2)(x − 3) = x³ − 6x² + 11x − 6",
-     "porque": "Distributiva.",
+     "conta": "(x − 1)(x − 2) = x² − 2x − x + 2 → x² − 3x + 2 | (x² − 3x + 2)(x − 3) → x³ − 3x² − 3x² + 9x + 2x − 6 → x³ − 6x² + 11x − 6",
+     "porque": "Multiplique termo a termo (distributiva): primeiro (x − 1)(x − 2), depois o resultado por (x − 3). O termo em x junta 9x + 2x = 11x.",
      "tipo": "calcular"
     },
     {
-     "faz": "Coeficiente",
-     "conta": "p = 11 → alternativa B",
-     "porque": "Coeficiente de x.",
+     "faz": "Leia o coeficiente de x",
+     "conta": "p = 11",
+     "porque": "p é o coeficiente de x em x³ + mx² + px + q, e na expansão ele vale 11: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 11.",
    "checagem": "Por Girard: p é a soma dos produtos dois a dois: 1 × 2 + 1 × 3 + 2 × 3 = 2 + 3 + 6 = 11.",
    "erradas": {
-    "A": "13 não confere: 1 × 2 + 1 × 3 + 2 × 3 = 11.",
-    "C": "10 não confere: a soma dos produtos dois a dois é 11.",
-    "D": "Quem marca 12 somou 1 + 2 em (x − 1)(x − 2), em vez de multiplicar: escreveu x² − 3x + 3. Vezes (x − 3), o termo em x vira 9x + 3x = 12x."
+    "A": "Na expansão, o termo em x é 9x + 2x = 11x: p = 11, e não 13.",
+    "C": "Na expansão, o termo em x é 9x + 2x = 11x: p = 11, e não 10.",
+    "D": "12 sai de escrever (x − 1)(x − 2) = x² − 3x + 3, somando 1 + 2 em vez de multiplicar 1 × 2: vezes (x − 3), o termo em x vira 9x + 3x = 12x."
    },
-   "armadilha": "Trocar o sinal: p é +11 (soma dos produtos dois a dois), e m é −6.",
+   "armadilha": "Errar o termo constante de (x − 1)(x − 2) leva à alternativa D: é 1 × 2 = 2, e não 1 + 2 = 3. Com 3, o coeficiente de x vira 9 + 3 = 12.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de p.",
@@ -1764,8 +1767,8 @@
   ],
   "quadro": [
    {
-    "linha": "(x − 1)(x − 2)(x − 3)",
-    "nota": "fatorada"
+    "linha": "x² − 3x + 2",
+    "nota": "(x − 1)(x − 2)"
    },
    {
     "linha": "x³ − 6x² + 11x − 6",
@@ -1773,7 +1776,7 @@
    },
    {
     "linha": "p = 11",
-    "nota": "coeficiente"
+    "nota": "coeficiente de x"
    }
   ],
   "visual": null,
@@ -1786,7 +1789,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P90e61a55": {
   "n": "41",
@@ -1916,40 +1922,40 @@
     {
      "faz": "Substitua x = 1 para achar X",
      "conta": "1 − 2 = X(1 − 4 + 5) + 0 → −1 = 2X → X = −1/2",
-     "porque": "Com x = 1 o fator (x − 1) zera e some o termo com Y e Z. O 2 que multiplica X passa dividindo.",
+     "porque": "Sem os denominadores, os dois lados são polinômios iguais para todo x ≠ 1, e por isso iguais também em x = 1. Com x = 1, o fator (x − 1) zera e some o termo com Y e Z. O 2 que multiplica X passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare os coeficientes de x²",
-     "conta": "à esquerda: 0 | à direita: X + Y → X + Y = 0 → Y = 1/2",
-     "porque": "O lado esquerdo não tem x². À direita, x² aparece em X·x² e em Yx·x.",
+     "conta": "0 = X + Y → Y = −X → Y = 1/2",
+     "porque": "Os dois lados são o mesmo polinômio, então os coeficientes de cada potência de x são iguais. O lado esquerdo, x − 2, não tem x² (coeficiente 0); à direita, x² aparece em X × x² e em Yx × x. Com X = −1/2, Y = 1/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare os termos independentes",
-     "conta": "−2 = 5X − Z → Z = 5X + 2 → Z = −5/2 + 2 = −1/2",
-     "porque": "Sem x sobram 5X do primeiro produto e Z·(−1) do segundo.",
+     "conta": "−2 = 5X − Z → Z = 5X + 2 → Z = 5 × (−1/2) + 2 → Z = −1/2",
+     "porque": "O termo sem x do lado esquerdo é −2; à direita, sobram 5X de X(x² − 4x + 5) e Z × (−1) de (Yx + Z)(x − 1).",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste as alternativas",
-     "conta": "X + Y + Z = −1/2 + 1/2 − 1/2 = −1/2 → alternativa B",
-     "porque": "Calcule cada combinação pedida com X = −1/2, Y = 1/2, Z = −1/2; só a soma dá −1/2.",
+     "faz": "Calcule cada combinação das alternativas",
+     "conta": "X × Y × Z = 1/8 | X − Y + Z = −3/2 | X + Y − Z = 1/2 | X + Y + Z = −1/2 + 1/2 − 1/2 → −1/2",
+     "porque": "Com X = −1/2, Y = 1/2 e Z = −1/2, só a soma X + Y + Z dá −1/2: alternativa B. O produto de dois negativos e um positivo é positivo.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — X + Y + Z = −1/2",
    "checagem": "Teste x = 0 na identidade: 0 − 2 = X·5 + Z·(−1) → −2 = −5/2 + 1/2 = −2. E x = 2: 0 = X·1 + (2Y + Z)·1 = −1/2 + 1/2 = 0. Fecha.",
    "erradas": {
-    "A": "A erra o sinal: X·Y·Z = (−1/2)(1/2)(−1/2) = 1/8, positivo, e não −1/8.",
-    "C": "Quem marca C erra o sinal de Z: em (Yx + Z)(x − 1), o termo sem x é −Z. Usando +Z, sai Z = 1/2 e X − Y + Z = −1/2. Certo: Z = −1/2.",
-    "D": "Quem marca D erra o sinal de Z: em (Yx + Z)(x − 1), o termo sem x é −Z. Usando +Z, sai Z = 1/2 e X + Y − Z = −1/2. Certo: Z = −1/2."
+    "A": "−1/8 sai de errar o sinal de Z: em (Yx + Z)(x − 1), o termo sem x é −Z. Usando +Z, sai Z = 1/2 e X × Y × Z = (−1/2) × (1/2) × (1/2) = −1/8. Com Z = −1/2, o produto é 1/8.",
+    "C": "−1/2 sai de errar o sinal de Z: em (Yx + Z)(x − 1), o termo sem x é −Z. Usando +Z, sai Z = 1/2 e X − Y + Z = −1/2 − 1/2 + 1/2 = −1/2. Com Z = −1/2, X − Y + Z = −3/2.",
+    "D": "−1/2 sai de errar o sinal de Z: em (Yx + Z)(x − 1), o termo sem x é −Z. Usando +Z, sai Z = 1/2 e X + Y − Z = −1/2 + 1/2 − 1/2 = −1/2. Com Z = −1/2, X + Y − Z = 1/2."
    },
-   "armadilha": "No termo independente, Z vem multiplicado por −1 (o −1 de x − 1): esquecer esse sinal troca o valor de Z.",
+   "armadilha": "Esquecer o −1 que multiplica Z no termo independente: sai Z = 1/2 e X × Y × Z = (−1/2) × (1/2) × (1/2) = −1/8, a alternativa A. Com Z = −1/2, o produto é 1/8.",
    "alerta": "",
    "essencial": {
     "pede": "Qual relação entre X, Y e Z está correta na decomposição da fração.",
-    "chave": "x − 2 = X(x² − 4x + 5) + (Yx + Z)(x − 1); x = 1 dá X = −1/2, x² dá Y = 1/2, termo independente dá Z = −1/2.",
+    "chave": "x − 2 = X(x² − 4x + 5) + (Yx + Z)(x − 1) | x = 1: X = −1/2 | coeficiente de x²: Y = 1/2 | termo independente: Z = −1/2.",
     "cuidado": "Cuide dos sinais ao comparar os coeficientes e ao multiplicar três números negativos e positivos."
    }
   },
@@ -1965,20 +1971,20 @@
     "nota": "tira os denominadores"
    },
    {
-    "linha": "x = 1: −1 = 2X → X = −1/2",
-    "nota": "zera o termo com Y e Z"
+    "linha": "1 − 2 = X(1 − 4 + 5) + 0 → −1 = 2X → X = −1/2",
+    "nota": "x = 1 zera o termo com Y e Z"
    },
    {
-    "linha": "x²: 0 = X + Y → Y = 1/2",
-    "nota": "compara coeficientes de x²"
+    "linha": "0 = X + Y → Y = −X → Y = 1/2",
+    "nota": "coeficientes de x²"
    },
    {
-    "linha": "constante: −2 = 5X − Z → Z = −1/2",
-    "nota": "compara termos independentes"
+    "linha": "−2 = 5X − Z → Z = 5X + 2 → Z = 5 × (−1/2) + 2 → Z = −1/2",
+    "nota": "termos independentes"
    },
    {
-    "linha": "X + Y + Z = −1/2",
-    "nota": "testa as alternativas"
+    "linha": "X + Y + Z = −1/2 + 1/2 − 1/2 → −1/2",
+    "nota": "a única combinação que dá −1/2"
    }
   ],
   "visual": null,
@@ -1991,6 +1997,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
