@@ -294,7 +294,7 @@
    "antes": {
     "texto": "ENCHENTE tem 8 letras, mas algumas se repetem. Trocar dois E de lugar não forma anagrama novo, então se divide 8! pelo fatorial de cada repetição. O trabalho real é contar certo quantas vezes cada letra aparece.",
     "formulas": [
-     "permutação com repetição: n!/(a! · b!), com a e b as repetições"
+     "permutação com repetição: n!/(a! × b!), com a e b as repetições"
     ],
     "simbolos": [
      [
@@ -311,62 +311,56 @@
    "passos": [
     {
      "faz": "Conte as letras repetidas",
-     "conta": "E N C H E N T E → 8 letras | E: 3 | N: 2 | C, H, T: 1",
-     "porque": "São três E e dois N; as demais aparecem uma vez.",
+     "conta": "8 letras | E: 3 | N: 2 | C, H, T: 1",
+     "porque": "Letra por letra: E, N, C, H, E, N, T, E. Anagrama é qualquer reordenação dessas letras. São três E e dois N; as demais aparecem uma vez.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a permutação com repetição",
-     "conta": "8!/(3! · 2!) → 40320/(6 · 2) → 40320/12",
-     "porque": "Divide-se por 3! porque as trocas entre os três E não mudam a palavra, e por 2! pelos dois N.",
+     "conta": "8!/(3! × 2!) → 40320/(6 × 2) → 40320/12",
+     "porque": "8! (fatorial de 8) = 8 × 7 × … × 1 = 40320 conta as ordens como se as 8 letras fossem diferentes. Trocar os três E entre si (3! = 6 trocas) ou os dois N (2! = 2) não muda a palavra: cada anagrama foi contado 6 × 2 = 12 vezes, por isso se divide por 12.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a divisão",
      "conta": "40320/12 → 3360",
-     "porque": "É o número de sequências realmente diferentes.",
+     "porque": "São 3360 anagramas diferentes: alternativa E.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "3360 anagramas → alternativa E",
-     "porque": "A contagem já descontou as duas repetições.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 3360 anagramas",
-   "checagem": "Conte por escolha de casas: escolha as 3 casas dos E entre 8, C(8, 3) = 56; as 2 casas dos N entre as 5 restantes, C(5, 2) = 10; as 3 letras C, H, T nas 3 casas finais, 3! = 6. 56 · 10 · 6 = 3360.",
+   "checagem": "Conte por escolha de casas: escolha as 3 casas dos E entre 8, C(8, 3) = 56; as 2 casas dos N entre as 5 restantes, C(5, 2) = 10; as 3 letras C, H, T nas 3 casas finais, 3! = 6. 56 × 10 × 6 = 3360.",
    "erradas": {
-    "A": "336 sai de 8!/5! = 8 · 7 · 6: divide por 5! = 120 em vez de 3! · 2! = 12. As repetições de ENCHENTE são três E e dois N.",
+    "A": "336 sai de 8!/5! = 8 × 7 × 6: divide por 5! = 120 em vez de 3! × 2! = 12. As repetições de ENCHENTE são três E e dois N.",
     "B": "40320 sai de usar só 8! = 40320, sem dividir pelas letras repetidas.",
     "C": "6720 sai de dividir só pelos três E: 40320/6 = 6720, esquecendo os dois N.",
     "D": "20160 sai de dividir só pelos dois N: 40320/2 = 20160, esquecendo os três E."
    },
-   "armadilha": "São duas repetições, E (3 vezes) e N (2 vezes): é preciso dividir por 3! e por 2!.",
+   "armadilha": "Dividir só pelos três E dá 40320/6 = 6720, alternativa C: os dois N também se repetem, então se divide por 3! e por 2!.",
    "alerta": "",
    "essencial": {
     "pede": "O número de anagramas de ENCHENTE.",
-    "chave": "8!/(3! · 2!) = 40320/12 = 3360.",
+    "chave": "8!/(3! × 2!) = 40320/12 = 3360.",
     "cuidado": "Conte todas as letras repetidas antes de dividir."
    }
   },
   "caminhos": [
    {
     "nome": "escolher as casas",
-    "ideia": "C(8, 3) casas para os E, C(5, 2) para os N e 3! para C, H, T: 56 · 10 · 6 = 3360"
+    "ideia": "C(8, 3) casas para os E, C(5, 2) para os N e 3! para C, H, T: 56 × 10 × 6 = 3360"
    }
   ],
   "quadro": [
    {
-    "linha": "ENCHENTE: 8 letras, E 3 vezes, N 2 vezes",
+    "linha": "8 letras | E: 3 | N: 2 | C, H, T: 1",
     "nota": "contar repetições"
    },
    {
-    "linha": "8!/(3! · 2!) = 40320/12",
+    "linha": "8!/(3! × 2!) → 40320/(6 × 2) → 40320/12",
     "nota": "dividir pelas trocas que não mudam a palavra"
    },
    {
-    "linha": "40320/12 = 3360",
+    "linha": "40320/12 → 3360",
     "nota": "anagramas distintos"
    }
   ],
@@ -380,7 +374,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa986587a": {
   "n": "13",

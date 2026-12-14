@@ -334,46 +334,46 @@
     "texto": "E e F juntos: trate como um bloco (2 ordens internas). C à esquerda de D: metade das filas. A não ao lado de B: conte o total e tire as filas com A e B juntos.",
     "formulas": [
      "bloco: (n − 1)! × 2",
-     "ordem fixa entre dois: ÷ 2"
+     "ordem fixa entre dois: divide por 2"
     ],
     "simbolos": []
    },
    "pista": "Comece contando as filas com E e F juntos e C antes de D.",
    "passos": [
     {
-     "faz": "Bloco EF",
+     "faz": "Junte E e F num bloco",
      "conta": "unidades [EF], A, B, C, D: 5! × 2 = 240",
-     "porque": "EF ou FE.",
+     "porque": "E e F colados andam como uma peça só, o bloco [EF]: com A, B, C, D são 5 peças, que se ordenam de 5! = 5 × 4 × 3 × 2 × 1 = 120 maneiras; o bloco pode ser EF ou FE: × 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "C antes de D",
+     "faz": "Ponha C antes de D",
      "conta": "240/2 = 120",
-     "porque": "Metade das filas.",
+     "porque": "Trocar C com D numa fila dá outra fila; em cada par assim, exatamente uma tem C à esquerda de D: fica a metade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Tire A junto de B",
-     "conta": "blocos [EF], [AB], C, D: 4! × 2 × 2 = 96 → 96/2 = 48",
-     "porque": "Mesmas regras com A e B colados.",
+     "faz": "Conte as filas com A ao lado de B",
+     "conta": "4! × 2 × 2 = 96 | 96/2 = 48",
+     "porque": "Com as mesmas regras, [EF] e [AB] viram blocos; com C e D são 4 peças, 4! = 24 ordens, e cada bloco tem 2 ordens internas (EF ou FE, AB ou BA): × 2 × 2. Metade tem C antes de D: 48.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
-     "conta": "120 − 48 = 72 → alternativa B",
-     "porque": "A separado de B.",
+     "conta": "120 − 48 = 72",
+     "porque": "Das 120 filas com E ao lado de F e C antes de D, tirando as 48 com A ao lado de B, sobram 72: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 72",
    "checagem": "Trocando a ordem: com o bloco EF há 240 filas; tire as 96 com A junto de B (240 − 96 = 144) e só no fim divida por 2 pela ordem de C e D: 144/2 = 72.",
    "erradas": {
-    "A": "54 não confere: as filas válidas são 120 − 48 = 72.",
-    "C": "68 não confere: as filas válidas são 120 − 48 = 72.",
-    "D": "84 não confere: as filas válidas são 120 − 48 = 72.",
-    "E": "36 sai de esquecer as duas ordens do bloco EF: 72/2."
+    "A": "54 não confere: nenhuma contagem com as três regras chega a 54. O engano mais comum, esquecer que o bloco pode ser FE, dá 36 (alternativa E); a conta certa é 120 − 48 = 72.",
+    "C": "68 não confere: nenhuma contagem com as três regras chega a 68. O engano mais comum, esquecer que o bloco pode ser FE, dá 36 (alternativa E); a conta certa é 120 − 48 = 72.",
+    "D": "84 não confere: nenhuma contagem com as três regras chega a 84. O engano mais comum, esquecer que o bloco pode ser FE, dá 36 (alternativa E); a conta certa é 120 − 48 = 72.",
+    "E": "36 sai de esquecer que o bloco pode ser FE: 5!/2 = 60 filas, menos 4! × 2/2 = 24 com A ao lado de B, dá 36. Com EF e FE, tudo dobra: 72."
    },
-   "armadilha": "Esquecer que o bloco EF pode ser FE: dobra a contagem.",
+   "armadilha": "Esquecer que o bloco pode ser EF ou FE conta só metade das filas: 36, alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "O número de formações.",
@@ -389,7 +389,7 @@
   ],
   "quadro": [
    {
-    "linha": "5! × 2 = 240",
+    "linha": "unidades [EF], A, B, C, D: 5! × 2 = 240",
     "nota": "bloco EF"
    },
    {
@@ -397,8 +397,8 @@
     "nota": "C antes de D"
    },
    {
-    "linha": "4! × 4/2 = 48",
-    "nota": "AB juntos"
+    "linha": "4! × 2 × 2 = 96 | 96/2 = 48",
+    "nota": "A junto de B"
    },
    {
     "linha": "120 − 48 = 72",
@@ -415,7 +415,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfd6de9f4": {
   "n": "26",

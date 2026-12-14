@@ -284,7 +284,7 @@
     "texto": "As cadeiras são numeradas, então trocar duas pessoas de lugar muda a fila: a ordem importa. As 7 gestantes ocupam exatamente as 7 primeiras cadeiras, então só se permutam. Para as 3 últimas cadeiras é preciso escolher e ordenar 3 dos 15 hipertensos. As duas partes se multiplicam.",
     "formulas": [
      "permutação: P(7) = 7!",
-     "arranjo: A(15, 3) = 15 · 14 · 13",
+     "arranjo: A(15, 3) = 15 × 14 × 13",
      "total = P(7) × A(15, 3)"
     ],
     "simbolos": [
@@ -306,67 +306,67 @@
    "passos": [
     {
      "faz": "Permute as gestantes nas 7 cadeiras",
-     "conta": "7 gestantes em 7 cadeiras → 7! = 5040",
-     "porque": "Todas as 7 gestantes entram; só muda a ordem delas nas cadeiras numeradas.",
+     "conta": "7! = 5040",
+     "porque": "As 7 gestantes ocupam exatamente as 7 primeiras cadeiras, numeradas: só muda a ordem delas. 7! (fatorial de 7) = 7 × 6 × 5 × 4 × 3 × 2 × 1: 7 escolhas para a 1ª cadeira, 6 para a 2ª, e assim por diante.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha e ordene 3 hipertensos",
-     "conta": "15 hipertensos em 3 cadeiras → 15 · 14 · 13 = 2730",
-     "porque": "Só 3 dos 15 recebem a vacina, e a cadeira de cada um conta: é arranjo, uma opção a menos por cadeira.",
+     "conta": "15 × 14 × 13 = 2730",
+     "porque": "Só 3 dos 15 hipertensos recebem a vacina, e a cadeira de cada um conta: 15 escolhas para a 8ª cadeira, 14 para a 9ª e 13 para a 10ª (escolher e ordenar se chama arranjo).",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as duas partes",
-     "conta": "5040 · 2730 → 13759200",
-     "porque": "Cada arrumação das gestantes combina com cada arrumação dos hipertensos.",
+     "conta": "5040 × 2730 = 13759200",
+     "porque": "Cada fila precisa das duas partes ao mesmo tempo: cada arrumação das gestantes combina com cada arrumação dos hipertensos, então se multiplica, não se soma.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva em notação científica",
-     "conta": "13759200 → 1,37592 · 10^7 → alternativa D (1,37 · 10^7, com as casas cortadas)",
-     "porque": "A vírgula anda 7 casas para a esquerda; a alternativa corta o número em 1,37 em vez de arredondar para 1,38; nenhuma outra chega perto.",
+     "conta": "13759200 → 1,37592 × 10^7",
+     "porque": "10^7 = 10 000 000: a vírgula anda 7 casas para a esquerda. O enunciado pede o valor aproximado, e 1,37592 × 10^7 fica perto de 1,37 × 10^7, alternativa D; B e C estão longe.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — aproximadamente 1,37 × 10^7 filas",
-   "checagem": "Por ordem de grandeza: 7! ≈ 5 · 10^3 e 15 · 14 · 13 ≈ 2,7 · 10^3; o produto fica perto de 13,5 · 10^6, ou seja, na casa de 10^7 e começando por 1,3.",
+   "checagem": "Por ordem de grandeza: 7! ≈ 5 × 10^3 e 15 × 14 × 13 ≈ 2,7 × 10^3; o produto fica perto de 13,5 × 10^6, ou seja, na casa de 10^7 e começando por 1,3.",
    "erradas": {
-    "A": "3,02 × 10^4 sai de não escolher quem dos 15 recebe a vacina: 7! · 3! = 5040 · 6 = 30240, só ordenando 3 pessoas já definidas.",
-    "B": "0,46 × 10^7 não confere: dividindo por 7! = 5040 sobrariam cerca de 910 modos para os hipertensos, que não é 15 · 14 · 13 = 2730.",
-    "C": "4,65 × 10^7 não confere: dividindo por 7! = 5040 sobrariam cerca de 9226 modos para os hipertensos, que não é 2730; é mais que o triplo do correto.",
+    "A": "3,02 × 10^4 sai de não escolher quem dos 15 recebe a vacina: 7! × 3! = 5040 × 6 = 30240, só ordenando 3 pessoas já definidas.",
+    "B": "0,46 × 10^7 não confere: dividido por 7! = 5040, sobram cerca de 910 modos para os hipertensos, e nenhuma contagem dos 3 entre os 15 dá 910. O engano comum mais perto, escolher os 3 sem ordenar, C(15, 3) = 455, dá 5040 × 455 = 2293200 ≈ 0,23 × 10^7; com cadeiras numeradas a ordem conta: 5040 × 2730.",
+    "C": "4,65 × 10^7 sai de escolher os 3 das últimas cadeiras entre as 22 pessoas do grupo: 7! × 22 × 21 × 20 = 5040 × 9240 = 46569600. Essas cadeiras são só dos 15 hipertensos: 15 × 14 × 13.",
     "E": "1,37 × 10^3 sai de errar o expoente: 13759200 tem 8 algarismos, então a vírgula anda 7 casas, e não 3."
    },
-   "armadilha": "Nas 3 últimas cadeiras é preciso escolher 3 dos 15 hipertensos e ordená-los: 15 · 14 · 13, não só 3!.",
+   "armadilha": "Nas 3 últimas cadeiras é preciso escolher 3 dos 15 hipertensos e ordená-los, 15 × 14 × 13; usar só 3! dá 7! × 3! = 30240, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "O número aproximado de filas com as 7 gestantes nas 7 primeiras cadeiras e 3 hipertensos nas outras 3.",
-    "chave": "7! · (15 · 14 · 13) = 5040 · 2730 = 13759200 = 1,37592 · 10^7, que a alternativa D corta em 1,37 · 10^7.",
+    "chave": "7! × (15 × 14 × 13) = 5040 × 2730 = 13759200 = 1,37592 × 10^7, que a alternativa D corta em 1,37 × 10^7.",
     "cuidado": "Cadeiras numeradas: a ordem importa nas duas partes."
    }
   },
   "caminhos": [
    {
     "nome": "combinação e depois ordem",
-    "ideia": "escolha os 3 hipertensos, C(15, 3) = 455, ordene-os, 3! = 6, e as gestantes, 7!: 455 · 6 · 5040 = 13759200"
+    "ideia": "escolha os 3 hipertensos, C(15, 3) = 455, ordene-os, 3! = 6, e as gestantes, 7!: 455 × 6 × 5040 = 13759200"
    }
   ],
   "quadro": [
    {
-    "linha": "gestantes: 7! = 5040",
-    "nota": "7 pessoas em 7 cadeiras"
+    "linha": "7! = 5040",
+    "nota": "7 gestantes em 7 cadeiras"
    },
    {
-    "linha": "hipertensos: 15 · 14 · 13 = 2730",
-    "nota": "3 escolhidos e ordenados"
+    "linha": "15 × 14 × 13 = 2730",
+    "nota": "3 hipertensos escolhidos e ordenados"
    },
    {
-    "linha": "5040 · 2730 = 13759200",
+    "linha": "5040 × 2730 = 13759200",
     "nota": "princípio multiplicativo"
    },
    {
-    "linha": "13759200 = 1,37592 · 10^7",
-    "nota": "notação científica; a alternativa D corta em 1,37"
+    "linha": "13759200 → 1,37592 × 10^7",
+    "nota": "notação científica"
    }
   ],
   "visual": null,
@@ -379,7 +379,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2c9f2eaa": {
   "n": "12",

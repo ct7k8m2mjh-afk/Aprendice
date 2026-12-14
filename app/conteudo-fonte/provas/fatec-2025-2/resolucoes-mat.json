@@ -957,7 +957,7 @@
    "antes": {
     "texto": "Anagramas de uma palavra com letras repetidas: ordene as 8 letras como se fossem diferentes (8!) e divida pelas trocas que não mudam a palavra, que são as trocas entre letras iguais. O trabalho real é contar certo as repetições.",
     "formulas": [
-     "permutação com repetição: n! ÷ (k₁! × k₂! × …)"
+     "permutação com repetição: n!/(k₁! × k₂! × …)"
     ],
     "simbolos": [
      [
@@ -974,32 +974,26 @@
    "passos": [
     {
      "faz": "Conte as letras repetidas",
-     "conta": "S, E, M, E, N, T, E, S → E: 3 | S: 2 | M, N, T: 1",
-     "porque": "O E aparece três vezes e o S duas; M, N e T aparecem uma vez e não dividem nada.",
+     "conta": "E: 3 | S: 2 | M, N, T: 1",
+     "porque": "Letra por letra: S, E, M, E, N, T, E, S. O E aparece três vezes e o S duas; M, N e T aparecem uma vez e não dividem nada.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a permutação com repetição",
-     "conta": "P = 8!/(3! · 2!) = 40320/12 = 3360",
-     "porque": "Divide-se por 3! pelas trocas entre os três E e por 2! pelas trocas entre os dois S.",
+     "conta": "8!/(3! × 2!) → 40320/12 → 3360",
+     "porque": "8! (fatorial de 8) = 8 × 7 × … × 1 = 40320 conta as ordens como se as 8 letras fossem diferentes. Trocar os três E entre si (3! = 6 trocas) ou os dois S (2! = 2) dá a mesma palavra: cada anagrama foi contado 6 × 2 = 12 vezes, por isso se divide por 3! × 2!. A expressão 8!/(3! × 2!) é a da alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "8! ÷ (3! · 2!) → alternativa B",
-     "porque": "É a expressão de B.",
-     "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — 8! ÷ (3! · 2!)",
-   "checagem": "Escolha as posições em vez de dividir: os 3 E vão para 3 das 8 casas (C(8,3) = 56), os 2 S para 2 das 5 que sobram (C(5,2) = 10), e M, N, T para as 3 últimas em 3! = 6 ordens: 56 × 10 × 6 = 3360 = 8!/(3! · 2!).",
+   "resposta": "Alternativa B — 8!/(3! × 2!)",
+   "checagem": "Escolha as posições em vez de dividir: os 3 E vão para 3 das 8 casas (C(8,3) = 56), os 2 S para 2 das 5 que sobram (C(5,2) = 10), e M, N, T para as 3 últimas em 3! = 6 ordens: 56 × 10 × 6 = 3360 = 8!/(3! × 2!).",
    "erradas": {
     "A": "8! trata as 8 letras como diferentes: conta como novas as trocas entre os três E e entre os dois S.",
-    "C": "8! ÷ (8 − 8)! é o arranjo de 8 tomados 8 a 8, que vale 8!/0! = 8!: o mesmo erro de A, sem descontar as repetições.",
-    "D": "8! ÷ (2! · 2! · 2!) sai de contar três letras repetidas duas vezes; em SEMENTES o E aparece três vezes e só o S se repete duas.",
-    "E": "8! ÷ (2! · 2!) sai de achar dois E e dois S; o E aparece três vezes, então o divisor do E é 3!, não 2!."
+    "C": "8!/(8 − 8)! é o arranjo de 8 tomados 8 a 8, que vale 8!/0! = 8!: o mesmo erro de A, sem descontar as repetições.",
+    "D": "8!/(2! × 2! × 2!) sai de contar três letras repetidas duas vezes; em SEMENTES o E aparece três vezes e só o S se repete duas.",
+    "E": "8!/(2! × 2!) sai de achar dois E e dois S; o E aparece três vezes, então o divisor do E é 3!, não 2!."
    },
-   "armadilha": "Contar mal o E: ele aparece três vezes em SEMENTES, então o divisor é 3!, não 2!.",
+   "armadilha": "Contar só dois E em SEMENTES leva a 8!/(2! × 2!), alternativa E: o E aparece três vezes, então o divisor é 3! × 2!.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão que dá o número de anagramas de SEMENTES.",
@@ -1015,16 +1009,12 @@
   ],
   "quadro": [
    {
-    "linha": "E: 3 | S: 2",
+    "linha": "E: 3 | S: 2 | M, N, T: 1",
     "nota": "letras repetidas de SEMENTES"
    },
    {
-    "linha": "8!/(3! · 2!)",
+    "linha": "8!/(3! × 2!) → 40320/12 → 3360",
     "nota": "divide pelas trocas entre iguais"
-   },
-   {
-    "linha": "40320/12 = 3360",
-    "nota": "valor da contagem"
    }
   ],
   "visual": null,
@@ -1037,7 +1027,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P38550123": {
   "n": "45",

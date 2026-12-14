@@ -465,43 +465,37 @@
     {
      "faz": "Liste os formatos possíveis",
      "conta": "5 = 5 (roda única) | 5 = 2 + 3 (dupla + roda de 3)",
-     "porque": "Ninguém pode ficar num ciclo de 1, porque daria presente a si mesmo; 4 + 1 e 3 + 1 + 1 ficam de fora.",
+     "porque": "Siga quem dá para quem: como todos dão e recebem um presente, as trocas fecham rodas (A dá a B, B dá a C, …, o último dá ao primeiro); uma dupla que troca entre si é uma roda de 2. Ninguém pode ficar numa roda de 1, porque daria presente a si mesmo: 4 + 1 e 3 + 1 + 1 ficam de fora.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte a roda com as 5 pessoas",
      "conta": "(5 − 1)! = 4! = 24",
-     "porque": "Fixe uma pessoa na roda; as outras 4 se ordenam em 4! maneiras de seguir a cadeia de presentes.",
+     "porque": "Fixe uma pessoa no começo da roda (girar a roda não muda quem dá a quem); as outras 4 entram na sequência de presentes em qualquer ordem: 4! = 4 × 3 × 2 × 1 = 24.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte dupla mais roda de 3",
      "conta": "C(5, 2) × (3 − 1)! = 10 × 2 = 20",
-     "porque": "Escolha a dupla que troca entre si (10 formas); as 3 restantes formam uma roda, que pode girar em 2 sentidos.",
+     "porque": "C(5, 2) = (5 × 4)/2 = 10 é o número de duplas que dá para escolher entre 5 pessoas (a ordem dentro da dupla não importa). As 3 restantes formam uma roda: fixada uma delas, ela dá à 2ª ou à 3ª, (3 − 1)! = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os dois formatos",
      "conta": "24 + 20 = 44",
-     "porque": "Os formatos não se misturam, então os casos se somam.",
+     "porque": "Os formatos não se misturam, então os casos se somam: 44 maneiras, alternativa C.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "44 maneiras → alternativa C",
-     "porque": "É o número de distribuições em que todos dão e recebem um presente de outra pessoa.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 44 maneiras",
-   "checagem": "Pelo princípio da inclusão e exclusão: 5! − C(5, 1)·4! + C(5, 2)·3! − C(5, 3)·2! + C(5, 4)·1! − 1 = 120 − 120 + 60 − 20 + 5 − 1 = 44. Um programa que testa as 120 permutações também acha 44.",
+   "checagem": "Pelo princípio da inclusão e exclusão: 5! − C(5, 1) × 4! + C(5, 2) × 3! − C(5, 3) × 2! + C(5, 4) × 1! − 1 = 120 − 120 + 60 − 20 + 5 − 1 = 44. Um programa que testa as 120 permutações também acha 44.",
    "erradas": {
     "A": "20 sai de contar só o formato dupla + roda de 3: 10 × 2 = 20, esquecendo a roda com as 5 pessoas.",
     "B": "24 sai de contar só a roda com as 5 pessoas: 4! = 24, esquecendo as trocas em que uma dupla presenteia entre si.",
     "D": "116 não confere: das 120 distribuições, as que deixam alguém com o próprio presente são 120 − 44 = 76, e não só 4.",
     "E": "120 sai de contar todas as permutações dos 5: 5! = 120, incluindo aquelas em que alguém dá presente a si mesmo, o que a regra proíbe."
    },
-   "armadilha": "A troca não precisa ser uma roda única: uma dupla pode trocar entre si enquanto os outros três formam uma roda.",
+   "armadilha": "Contar só a roda com as 5 pessoas dá 4! = 24, alternativa B: uma dupla também pode trocar entre si enquanto os outros três formam uma roda.",
    "alerta": "",
    "essencial": {
     "pede": "De quantos modos 5 pessoas trocam presentes sem ninguém se presentear.",
@@ -517,12 +511,12 @@
   ],
   "quadro": [
    {
-    "linha": "roda de 5: 4! = 24",
-    "nota": "uma cadeia com todos"
+    "linha": "(5 − 1)! = 4! = 24",
+    "nota": "roda de 5"
    },
    {
-    "linha": "dupla + trio: 10 × 2 = 20",
-    "nota": "a dupla troca entre si"
+    "linha": "C(5, 2) × (3 − 1)! = 10 × 2 = 20",
+    "nota": "dupla + roda de 3"
    },
    {
     "linha": "24 + 20 = 44",
@@ -539,7 +533,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4dab5d78": {
   "n": "37",

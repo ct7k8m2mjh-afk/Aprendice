@@ -3746,7 +3746,7 @@
    "antes": {
     "texto": "A frase “I AM POTTER” tem 9 letras: 4 vogais (I, A, O, E) e 5 consoantes (M, P, T, T, R). Para intercalar 5 consoantes com 4 vogais, só há um jeito: começar e terminar com consoante. Depois, permute as vogais nos seus lugares e as consoantes nos delas, lembrando que o T aparece duas vezes.",
     "formulas": [
-     "permutações com repetição: n! ÷ (repetições)!"
+     "permutações com repetição: n!/(repetições)!"
     ],
     "simbolos": [
      [
@@ -3767,32 +3767,32 @@
    "passos": [
     {
      "faz": "Separe as letras",
-     "conta": "vogais: I, A, O, E (4) · consoantes: M, P, T, T, R (5)",
-     "porque": "Sem contar o espaço.",
+     "conta": "vogais: I, A, O, E (4) | consoantes: M, P, T, T, R (5)",
+     "porque": "I AM POTTER, sem contar o espaço, tem 9 letras. Anagrama é qualquer reordenação delas.",
      "tipo": "localizar"
     },
     {
      "faz": "Defina o padrão",
      "conta": "C V C V C V C V C",
-     "porque": "Com 5 consoantes e 4 vogais, a única forma de intercalar começa por consoante.",
+     "porque": "C = consoante, V = vogal. Com 5 consoantes e 4 vogais alternando, as consoantes ficam nas pontas; começar por vogal deixaria duas consoantes juntas.",
      "tipo": "localizar"
     },
     {
      "faz": "Permute as vogais",
-     "conta": "4!",
-     "porque": "Quatro vogais diferentes em quatro lugares.",
+     "conta": "4! = 24",
+     "porque": "As 4 vogais, todas diferentes, nas 4 casas V: 4! (fatorial de 4) = 4 × 3 × 2 × 1 = 24 ordens.",
      "tipo": "calcular"
     },
     {
      "faz": "Permute as consoantes",
-     "conta": "5! ÷ 2",
-     "porque": "Cinco consoantes com o T repetido duas vezes.",
+     "conta": "5!/2 → 120/2 → 60",
+     "porque": "As 5 consoantes nas 5 casas C dão 5! = 120 ordens, mas trocar os dois T entre si não muda o anagrama: cada um foi contado 2 vezes, então se divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique",
-     "conta": "4! × 5! ÷ 2",
-     "porque": "É a alternativa E.",
+     "conta": "4! × 5!/2 → 24 × 60 → 1440",
+     "porque": "Cada arrumação das vogais combina com cada arrumação das consoantes: multiplica-se. A expressão 4! × 5!/2 é a da alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -3804,7 +3804,7 @@
     "C": "2 × 4! 5! supõe duas formas de intercalar (começando por vogal ou por consoante). Com 5 consoantes e 4 vogais só há uma, e ainda falta dividir pelo T repetido.",
     "D": "9!/2 desconta o T repetido, mas não impõe a intercalação de vogais e consoantes."
    },
-   "armadilha": "Esquecer que o T aparece duas vezes, ou multiplicar por 2 achando que o anagrama pode começar por vogal.",
+   "armadilha": "Esquecer que o T aparece duas vezes dá 4! × 5!, alternativa B; achar que o anagrama também pode começar por vogal dobra a conta, como em C (2 × 4! × 5!). Com 5 consoantes e 4 vogais, só C V C V C V C V C.",
    "alerta": "",
    "essencial": {
     "pede": "o número de anagramas com vogais e consoantes intercaladas",
@@ -3820,15 +3820,15 @@
   ],
   "quadro": [
    {
-    "linha": "vogais: 4! = 24",
-    "nota": "I, A, O, E"
+    "linha": "4! = 24",
+    "nota": "vogais I, A, O, E"
    },
    {
-    "linha": "consoantes: 5!/2 = 60",
-    "nota": "M, P, T, T, R"
+    "linha": "5!/2 → 120/2 → 60",
+    "nota": "consoantes M, P, T, T, R"
    },
    {
-    "linha": "4! × 5!/2 = 1 440",
+    "linha": "4! × 5!/2 → 24 × 60 → 1440",
     "nota": "anagramas"
    }
   ],
@@ -3847,7 +3847,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6d43d76c": {
   "n": "121",

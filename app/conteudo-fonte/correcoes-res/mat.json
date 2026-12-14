@@ -30698,5 +30698,60 @@
    "chave": "A folha é uma palavra AABBCCDDEE: 10! ordens divididas por 2! cinco vezes, 10!/32.",
    "cuidado": "São cinco divisões por 2!, uma por letra repetida. Dividir uma vez só ou por 3! não serve."
   }
+ },
+ "10b415ed": {
+  "antes": {
+   "texto": "São duas decisões encaixadas. A primeira: qual trio de cadeiras vizinhas e livres os amigos vão ocupar — isso se conta olhando o mapa de assentos, fileira por fileira. A segunda: qual amigo senta em qual das três cadeiras daquele trio — e isso é sempre 3! = 6, porque eles são três pessoas distintas e o enunciado diz que a troca de posições conta. No fim, multiplica-se o número de trios pelas 6 ordens.",
+   "formulas": [
+    "3! = 3 × 2 × 1 = 6",
+    "total = (número de blocos de 3 cadeiras livres vizinhas) × 3!"
+   ],
+   "simbolos": [
+    [
+     "3!",
+     "fatorial de 3: 3 × 2 × 1 = 6, o número de ordens de três pessoas em três cadeiras"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Separe as duas decisões",
+    "conta": "",
+    "porque": "Escolher o bloco de três cadeiras e distribuir os amigos dentro do bloco são decisões independentes: qualquer bloco aceita qualquer das ordens dos amigos. Decisões independentes se multiplicam.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte os blocos de 3 cadeiras livres e vizinhas, fileira por fileira",
+    "conta": "1.ª fileira: 2 | 6.ª fileira: 1 | 9.ª fileira: 4 | 2 + 1 + 4 = 7 blocos",
+    "porque": "Só vale trecho de cadeiras livres e coladas; num trecho de 4 livres seguidas a janela de 3 cabe em 2 posições, num de 5, em 3. Contando as fileiras de cima para baixo no mapa: a 1.ª tem um trecho de 4 (2 blocos), a 6.ª (a primeira larga) um de 3 (1 bloco) e a 9.ª um de 3 e um de 5 (1 + 3 = 4); nas outras não há 3 livres seguidas.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte as ordens dos amigos dentro de um bloco",
+    "conta": "3! = 3 × 2 × 1 = 6",
+    "porque": "O enunciado diz 'considerando a troca de posições entre eles': sentar na ordem Ana-Beto-Caio é diferente de sentar na ordem Caio-Beto-Ana. Três pessoas em três cadeiras dão 6 ordens.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique",
+    "conta": "7 × 6 = 42",
+    "porque": "Cada um dos 7 blocos pode ser ocupado nas 6 ordens, e blocos diferentes usam cadeiras diferentes: 42, alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 42 maneiras diferentes.",
+  "checagem": "A resposta tem de ser múltiplo de 6, porque cada bloco encontrado contribui com exatamente 6 maneiras. Entre as alternativas, 4, 7 e 16 não são múltiplos de 6 e caem fora de imediato; sobram 24 (que seria 4 blocos) e 42 (7 blocos). Dividindo o resultado: 42/6 = 7 blocos, número inteiro e coerente com o mapa.",
+  "erradas": {
+   "A": "Entrega o número de blocos de uma única fileira, a 9.ª, que é a que concentra mais blocos (4) — e ainda troca blocos por maneiras: não multiplica pelas 6 ordens dos amigos nem olha as outras fileiras.",
+   "B": "Faz a conta certa na primeira fileira (2 × 6 = 12) e depois apenas SOMA os 4 blocos da 9.ª fileira, sem multiplicar cada um por 6: 12 + 4 = 16. Todo bloco, em qualquer fileira, vale 6 maneiras — e nessa conta ainda ficou de fora o bloco da 6.ª fileira.",
+   "C": "Acha os 7 blocos corretamente e para aí, esquecendo que em cada bloco os três amigos podem se sentar em 6 ordens: 7 × 6 = 42. Contar blocos não é contar maneiras.",
+   "D": "Usa só a fileira com 4 blocos: 4 × 3! = 24, deixando de fora os 3 blocos das outras fileiras. O enunciado não limita a escolha a uma fileira."
+  },
+  "armadilha": "Contar os 7 blocos e parar dá 7, alternativa C: em cada bloco os três amigos se sentam em 3! = 6 ordens, então são 7 × 6 = 42.",
+  "essencial": {
+   "pede": "De quantas maneiras três amigos ocupam três cadeiras livres e vizinhas do mapa, contando as trocas.",
+   "chave": "Contar os blocos de 3 cadeiras livres e coladas (7) e multiplicar pelas 3! = 6 ordens dos amigos.",
+   "cuidado": "Bloco exige três cadeiras livres e consecutivas: varra fileira por fileira. Contar blocos não é contar maneiras."
+  }
  }
 }

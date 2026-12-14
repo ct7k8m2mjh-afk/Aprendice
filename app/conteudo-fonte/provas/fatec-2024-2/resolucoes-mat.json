@@ -371,7 +371,7 @@
    "antes": {
     "texto": "Há dois filtros. Primeiro o texto: só valem países que ele põe na América Latina; Guiana e Jamaica ele exclui, e o Canadá nem aparece na lista. Depois a conta: anagramas de uma palavra com letras repetidas são n! dividido pelo fatorial de cada repetição (o acento não conta como letra diferente).",
     "formulas": [
-     "anagramas = n! ÷ (k₁! × k₂! × …), em que k é quantas vezes cada letra se repete"
+     "anagramas = n!/(k₁! × k₂! × …), em que k é quantas vezes cada letra se repete"
     ],
     "simbolos": [
      [
@@ -389,25 +389,25 @@
     {
      "faz": "Filtre os países pelo texto",
      "conta": "Canadá: fora da lista | Guiana: fora | Jamaica: fora | México: dentro | Panamá: dentro",
-     "porque": "O texto diz que 'Guiana, Suriname, Jamaica e Belize não a integram', e o Canadá não está entre os países listados. Sobram México e Panamá.",
+     "porque": "O texto lista os 20 países da América Latina e diz que 'Guiana, Suriname, Jamaica e Belize não a integram'; o Canadá não está na lista. Sobram México e Panamá. Anagrama é qualquer reordenação de todas as letras da palavra.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conte os anagramas de MÉXICO",
-     "conta": "6 letras distintas → 6! = 720",
-     "porque": "M, E, X, I, C, O são todas diferentes, então nada se divide.",
+     "conta": "MEXICO: 6! = 720",
+     "porque": "M, E, X, I, C, O são 6 letras diferentes: 6 escolhas para a 1ª casa, 5 para a 2ª, e assim por diante. 6! (fatorial de 6) = 6 × 5 × 4 × 3 × 2 × 1 = 720.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os anagramas de PANAMÁ",
-     "conta": "6 letras, A três vezes → 6!/3! = 720/6 = 120",
-     "porque": "Trocar os três A entre si não cria anagrama novo; divide-se por 3!.",
+     "conta": "PANAMA: 6!/3! → 720/6 → 120",
+     "porque": "O acento não conta como letra diferente, então há três A. Trocar os três A entre si (3! = 6 trocas) não cria anagrama novo: cada anagrama foi contado 6 vezes nos 720, e divide-se por 3!.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare e conclua",
-     "conta": "720 > 120 → México → alternativa D",
-     "porque": "Entre os países latino-americanos das alternativas, México tem mais anagramas.",
+     "conta": "720 > 120",
+     "porque": "Entre os países latino-americanos das alternativas, México tem mais anagramas: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -419,7 +419,7 @@
     "C": "Jamaica tem de fato o maior número de anagramas, 7!/3! = 840, mas o texto diz que ela não integra a América Latina.",
     "E": "Panamá é latino-americano, mas PANAMA tem três A: 6!/3! = 120, menos que os 720 de México."
    },
-   "armadilha": "Jamaica tem mais anagramas (840), mas não é país da América Latina segundo o texto.",
+   "armadilha": "A conta sozinha leva a Jamaica (alternativa C): JAMAICA, com 7 letras e três A, dá 7!/3! = 5040/6 = 840, mais que México, mas o texto diz que ela não integra a América Latina.",
    "alerta": "",
    "essencial": {
     "pede": "Qual país latino-americano das alternativas tem mais anagramas.",
@@ -439,12 +439,12 @@
     "nota": "seis letras distintas"
    },
    {
-    "linha": "PANAMA: 6!/3! = 720/6 = 120",
+    "linha": "PANAMA: 6!/3! → 720/6 → 120",
     "nota": "três A: divide por 3!"
    },
    {
-    "linha": "720 > 120 → México",
-    "nota": "compara os dois que o texto aceita"
+    "linha": "720 > 120",
+    "nota": "México vence"
    }
   ],
   "visual": null,
@@ -457,7 +457,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9e89b181": {
   "n": "44",
