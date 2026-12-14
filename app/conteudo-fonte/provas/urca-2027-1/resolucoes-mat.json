@@ -1536,7 +1536,7 @@
    "antes": {
     "texto": "Use o termo geral: cada termo de (x² + a/x)⁶ é escolher k vezes o a/x e 6 − k vezes o x². O expoente de x fica 2(6 − k) − k = 12 − 3k. Com isso, primeiro ache o k do termo em x³ para descobrir a; depois ache o k do termo independente (expoente 0).",
     "formulas": [
-     "T(k) = C(6, k) · (x²)⁶⁻ᵏ · (a/x)ᵏ = C(6, k) · aᵏ · x¹²⁻³ᵏ",
+     "T(k) = C(6, k) × (x²)⁶⁻ᵏ × (a/x)ᵏ = C(6, k) × aᵏ × x¹²⁻³ᵏ",
      "C(n, k) = n!/(k!(n − k)!)"
     ],
     "simbolos": [
@@ -1557,49 +1557,49 @@
    "pista": "Escreva o expoente de x no termo geral em função de k e iguale a 3.",
    "passos": [
     {
+     "faz": "Monte o termo geral",
+     "conta": "C(6, k) × (x²)^(6 − k) × (a/x)^k = C(6, k) × aᵏ × x^(12 − 3k)",
+     "porque": "Pelo binômio de Newton, cada termo escolhe k vezes o a/x e 6 − k vezes o x² (k = 0, 1, ..., 6); C(6, k) conta de quantos jeitos dá para escolher quais k dos 6 fatores dão o a/x. O x² dá expoente 2(6 − k) = 12 − 2k e cada 1/x tira mais 1: sobra 12 − 3k.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Ache o k do termo em x³",
      "conta": "12 − 3k = 3 → 3k = 9 → k = 3",
-     "porque": "O expoente de x no termo geral é 12 − 3k.",
+     "porque": "O termo em x³ tem expoente 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Descubra a pelo coeficiente 160",
-     "conta": "C(6, 3) · a³ = 160 → 20a³ = 160 → a³ = 160/20 = 8 → a = 2",
-     "porque": "C(6, 3) = (6 · 5 · 4)/(3 · 2 · 1) = 20; o 20 que multiplica passa dividindo, e o único real com cubo 8 é 2.",
+     "conta": "C(6, 3) × a³ = 160 → 20a³ = 160 → a³ = 160/20 → a³ = 8 → a = 2",
+     "porque": "C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) = 20; o 20 que multiplica passa dividindo, e o único real com cubo 8 é 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o k do termo independente",
      "conta": "12 − 3k = 0 → 3k = 12 → k = 4",
-     "porque": "Termo independente é o de expoente zero.",
+     "porque": "Termo independente é o termo sem x: expoente zero.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o coeficiente",
-     "conta": "C(6, 4) · a⁴ = 15 · 2⁴ = 15 · 16 = 240",
-     "porque": "C(6, 4) = (6 · 5)/(2 · 1) = 15 e a⁴ = 16.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "240 → alternativa B",
-     "porque": "O termo independente de x tem coeficiente 240.",
+     "conta": "C(6, 4) × a⁴ = 15 × 2⁴ = 15 × 16 = 240",
+     "porque": "C(6, 4) = (6 × 5)/(2 × 1) = 15 (escolher 4 de 6 é o mesmo que deixar 2 de fora) e a⁴ = 2⁴ = 16. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 240",
-   "checagem": "Com a = 2, os coeficientes são C(6, k) · 2ᵏ: k = 3 dá 20 · 8 = 160 (bate com o enunciado) e a soma de todos, com x = 1, é (1 + 2)⁶ = 729 = 1 + 12 + 60 + 160 + 240 + 192 + 64. Fecha.",
+   "checagem": "Com a = 2, os coeficientes são C(6, k) × 2ᵏ: k = 3 dá 20 × 8 = 160 (bate com o enunciado) e a soma de todos, com x = 1, é (1 + 2)⁶ = 729 = 1 + 12 + 60 + 160 + 240 + 192 + 64. Fecha.",
    "erradas": {
     "A": "200 não confere: o termo independente vale 15a⁴, e 200 exigiria a⁴ = 200/15 = 40/3; com a = 2, a⁴ = 16.",
     "C": "260 não confere: 15a⁴ = 260 exigiria a⁴ = 260/15 = 52/3; com a = 2, a⁴ = 16.",
     "D": "300 não confere: 15a⁴ = 300 exigiria a⁴ = 20; mas a³ = 8 obriga a = 2 e a⁴ = 16.",
-    "E": "320 sai de usar o número binomial do termo em x³ no termo independente: C(6, 3) · 2⁴ = 20 · 16 = 320. O termo independente é k = 4, com C(6, 4) = 15."
+    "E": "320 sai de usar o número binomial do termo em x³ no termo independente: C(6, 3) × 2⁴ = 20 × 16 = 320. O termo independente é k = 4, com C(6, 4) = 15."
    },
-   "armadilha": "O expoente de x cai 3 a cada k (o x² perde 2 e o 1/x tira mais 1); quem usa o expoente errado escolhe o k errado e mistura os coeficientes.",
-   "alerta": "",
+   "armadilha": "Usar no termo independente o número binomial do termo em x³: C(6, 3) × 2⁴ = 20 × 16 = 320 (alternativa E). O termo independente é k = 4, com C(6, 4) = 15: 15 × 16 = 240.",
+   "alerta": "Gabarito do Aprendice: a banca publicou só o gabarito preliminar; a letra B foi confirmada por dois especialistas de forma independente e coincide com o preliminar. Se sair o gabarito definitivo, vale o oficial.",
    "essencial": {
     "pede": "O coeficiente do termo sem x em (x² + a/x)⁶, sabendo que o de x³ é 160.",
-    "chave": "Termo geral C(6, k) · aᵏ · x¹²⁻³ᵏ: k = 3 dá 20a³ = 160, a = 2; k = 4 dá 15 · 16 = 240.",
+    "chave": "Termo geral C(6, k) × aᵏ × x¹²⁻³ᵏ: k = 3 dá 20a³ = 160, a = 2; k = 4 dá 15 × 16 = 240.",
     "cuidado": "Use C(6, 4) = 15 no termo independente, não o C(6, 3) do termo em x³."
    }
   },
@@ -1611,23 +1611,23 @@
   ],
   "quadro": [
    {
-    "linha": "T(k) = C(6, k) · aᵏ · x¹²⁻³ᵏ",
+    "linha": "C(6, k) × (x²)^(6 − k) × (a/x)^k = C(6, k) × aᵏ × x^(12 − 3k)",
     "nota": "termo geral"
    },
    {
-    "linha": "12 − 3k = 3 → k = 3",
+    "linha": "12 − 3k = 3 → 3k = 9 → k = 3",
     "nota": "termo em x³"
    },
    {
-    "linha": "20a³ = 160 → a³ = 8 → a = 2",
+    "linha": "C(6, 3) × a³ = 160 → 20a³ = 160 → a³ = 160/20 → a³ = 8 → a = 2",
     "nota": "achar a constante"
    },
    {
-    "linha": "12 − 3k = 0 → k = 4",
+    "linha": "12 − 3k = 0 → 3k = 12 → k = 4",
     "nota": "termo independente"
    },
    {
-    "linha": "15 · 2⁴ = 240",
+    "linha": "C(6, 4) × a⁴ = 15 × 2⁴ = 15 × 16 = 240",
     "nota": "coeficiente pedido"
    }
   ],
@@ -1649,7 +1649,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbfc6659b": {
   "n": "27",

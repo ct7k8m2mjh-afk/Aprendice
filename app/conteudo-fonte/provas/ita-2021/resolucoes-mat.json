@@ -290,20 +290,20 @@
     },
     {
      "faz": "Conte os pares (A, C) para cada k",
-     "conta": "A de 3 até 48 − 2k − 3 → 48 − 2k − 5 = 43 − 2k pares",
-     "porque": "A pode ir de 3 até deixar 3 para C; o número de valores é o último menos o primeiro mais 1.",
+     "conta": "48 − 2k − A ≥ 3 → A ≤ 45 − 2k | (45 − 2k) − 3 + 1 = 43 − 2k",
+     "porque": "C = 48 − 2k − A precisa de pelo menos 3, então A vai de 3 até 45 − 2k. A quantidade de inteiros de 3 até 45 − 2k é o último menos o primeiro mais 1: 43 − 2k pares.",
      "tipo": "calcular"
     },
     {
      "faz": "Some todos os casos",
-     "conta": "k = 3: 37 | k = 4: 35 | ... | k = 21: 1 → 37 + 35 + ... + 1 = 19² = 361",
-     "porque": "São os 19 ímpares de 1 a 37, e a soma dos n primeiros ímpares é n².",
+     "conta": "k = 3: 37 | k = 4: 35 | ... | k = 21: 1 | 37 + 35 + ... + 1 = 19² = 361",
+     "porque": "São os ímpares de 1 a 37, que são (37 + 1)/2 = 19. A soma dos n primeiros ímpares é n² (1 + 3 = 2², 1 + 3 + 5 = 3², ...): cada ímpar novo completa o quadrado seguinte.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "361 distribuições → alternativa B",
-     "porque": "Cada k dá distribuições diferentes, e os casos não se repetem, então somam.",
+     "conta": "361 distribuições",
+     "porque": "Cada k dá distribuições diferentes, e os casos não se repetem, então somam. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -312,10 +312,10 @@
    "erradas": {
     "A": "190 sai de tratar A e C como iguais, contando só pares com A ≤ C: para cada k são 22 − k pares, e 19 + 18 + ... + 1 = 190. Mas as tigelas A e C são diferentes.",
     "C": "722 não confere: é o dobro de 361; como B = D, trocar o conteúdo de B e D não cria distribuição nova, e nada mais justifica dobrar.",
-    "D": "1083 não confere: a soma tem 19 parcelas (k de 3 a 21) e a maior delas é 37, então o total é no máximo 19 · 37 = 703, e 1083 passa desse limite.",
+    "D": "1083 não confere: a soma tem 19 parcelas (k de 3 a 21) e a maior delas é 37, então o total é no máximo 19 × 37 = 703, e 1083 passa desse limite.",
     "E": "1444 não confere: é 4 × 361 = 38²; a maior parcela é 37 (k = 3) e são só 19 parcelas, cuja soma é 361."
    },
-   "armadilha": "(A, C) = (3, 39) e (39, 3) são distribuições diferentes: as tigelas têm nome.",
+   "armadilha": "Contar (A, C) = (3, 39) e (39, 3) como uma só distribuição leva a 190 (alternativa A); as tigelas têm nome, então são distribuições diferentes.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas distribuições de 48 balas em A, B, C, D, com pelo menos 3 em cada e B = D.",
@@ -331,19 +331,19 @@
   ],
   "quadro": [
    {
-    "linha": "A + C + 2k = 48",
+    "linha": "A + k + C + k = 48 → A + C = 48 − 2k",
     "nota": "B e D valem k"
    },
    {
-    "linha": "A + C = 48 − 2k",
-    "nota": "o 2k passa subtraindo"
+    "linha": "48 − 2k ≥ 6 → 2k ≤ 42 → k ≤ 21 | k de 3 a 21",
+    "nota": "A e C com pelo menos 3"
    },
    {
-    "linha": "pares (A, C): 43 − 2k",
-    "nota": "A vai de 3 a 45 − 2k"
+    "linha": "48 − 2k − A ≥ 3 → A ≤ 45 − 2k | (45 − 2k) − 3 + 1 = 43 − 2k",
+    "nota": "pares (A, C) para cada k"
    },
    {
-    "linha": "37 + 35 + ... + 1 = 19² = 361",
+    "linha": "k = 3: 37 | k = 4: 35 | ... | k = 21: 1 | 37 + 35 + ... + 1 = 19² = 361",
     "nota": "soma dos 19 primeiros ímpares"
    }
   ],
@@ -357,7 +357,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P02582d92": {
   "n": "41",

@@ -1027,21 +1027,21 @@
    "pista": "Com 3 crianças, de quantos modos nenhuma pega o próprio brinquedo?",
    "passos": [
     {
-     "faz": "Escolha as duas",
-     "conta": "C(5, 2) = 10",
-     "porque": "Quem acerta.",
+     "faz": "Escolha as duas que acertam",
+     "conta": "C(5, 2) = (5 × 4)/2 = 10",
+     "porque": "C(5, 2) é o número de jeitos de escolher quais 2 das 5 crianças pegam o próprio brinquedo: 5 × 4 em ordem, dividido por 2 porque a ordem não importa.",
      "tipo": "calcular"
     },
     {
      "faz": "As outras três erram",
-     "conta": "permutações de 3 sem ponto fixo: BCA e CAB → 2",
-     "porque": "Desarranjo de 3.",
+     "conta": "(2, 3, 1) | (3, 1, 2) | 2 jeitos",
+     "porque": "Chame as 3 restantes de 1, 2 e 3; (2, 3, 1) quer dizer que a 1 pega o brinquedo da 2, a 2 o da 3 e a 3 o da 1. Para ninguém pegar o seu, a 1 pega o da 2 ou o da 3, e o resto fica forçado: 2 jeitos. Se uma delas pegasse o próprio, seriam 3 acertos.",
      "tipo": "calcular"
     },
     {
      "faz": "Probabilidade",
-     "conta": "(10 × 2)/120 = 20/120 = 1/6 → alternativa B",
-     "porque": "Sobre 5!.",
+     "conta": "5! = 5 × 4 × 3 × 2 × 1 = 120 | (10 × 2)/120 = 20/120 = 1/6",
+     "porque": "Os 5 brinquedos podem ser retirados de 5! = 120 jeitos, todos com a mesma chance; os favoráveis são 10 × 2 = 20. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1050,9 +1050,9 @@
    "erradas": {
     "A": "1/5 é a chance de uma criança específica pegar o próprio brinquedo. Quem marca A para aí. Falta exigir que mais uma acerte e que as outras três errem. São 20 casos favoráveis em 120, ou seja, 1/6.",
     "C": "1/25 = (1/5)² trata as retiradas como independentes e esquece as outras três.",
-    "D": "1/30 não confere: são 20 permutações favoráveis em 120."
+    "D": "1/30 não confere: 1/30 = 4/120, e os casos favoráveis são 20 de 120. O engano que chega perto é esquecer a escolha das duas crianças: um par fixo acerta e as outras três erram em só 2 casos de 120, 1/60; com os 10 pares, 20/120 = 1/6."
    },
-   "armadilha": "Esquecer que as outras três precisam errar todas (senão seriam 3 ou mais acertos).",
+   "armadilha": "Multiplicar 1/5 × 1/5 = 1/25 (alternativa C), como se as retiradas fossem independentes, e esquecer que as outras três crianças precisam errar.",
    "alerta": "",
    "essencial": {
     "pede": "P(exatamente duas acertam).",
@@ -1068,15 +1068,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(5, 2) = 10",
+    "linha": "C(5, 2) = (5 × 4)/2 = 10",
     "nota": "quem acerta"
    },
    {
-    "linha": "2",
-    "nota": "desarranjo de 3"
+    "linha": "(2, 3, 1) | (3, 1, 2) | 2 jeitos",
+    "nota": "as outras três erram"
    },
    {
-    "linha": "20/120 = 1/6",
+    "linha": "5! = 5 × 4 × 3 × 2 × 1 = 120 | (10 × 2)/120 = 20/120 = 1/6",
     "nota": "probabilidade"
    }
   ],
@@ -1090,7 +1090,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7117d1bc": {
   "n": "45",

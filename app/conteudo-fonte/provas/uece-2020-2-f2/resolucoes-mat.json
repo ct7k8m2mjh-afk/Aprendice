@@ -931,31 +931,31 @@
    "passos": [
     {
      "faz": "Linhas pares",
-     "conta": "1 − 2 + 1 = 0 | 1 − 4 + 6 − 4 + 1 = 0 → todas 0",
-     "porque": "Sinais alternados.",
+     "conta": "1 − 2 + 1 = 0 | 1 − 4 + 6 − 4 + 1 = 0 | 1 − 6 + 15 − 20 + 15 − 6 + 1 = 0",
+     "porque": "Sem os sinais, o quadro é o triângulo de Pascal: cada número é a soma dos dois acima dele. Nas linhas pares os sinais alternam, e a soma é (1 − 1)ⁿ = 0: as linhas 2, 4, 6, 8 e 10 somam 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Linhas ímpares",
-     "conta": "linha 1: 2 | linha 3: 8 | linha 5: 32 | linha 7: 128 | linha 9: 512",
-     "porque": "Potências de 2.",
+     "conta": "1 + 1 = 2 | 1 + 3 + 3 + 1 = 8 | 1 + 5 + 10 + 10 + 5 + 1 = 32 | linha 7: 2⁷ = 128 | linha 9: 2⁹ = 512",
+     "porque": "Nas linhas ímpares tudo é positivo. Como cada número é a soma dos dois acima, cada número de uma linha entra duas vezes na linha de baixo: a soma dobra a cada linha, e a linha n soma 2ⁿ.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as 10 linhas",
-     "conta": "2 + 8 + 32 + 128 + 512 = 682 → alternativa B",
-     "porque": "Pares não contam.",
+     "conta": "2 + 8 + 32 + 128 + 512 = 682",
+     "porque": "As linhas pares somam 0. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 682.",
    "checagem": "Pela PG: 2 + 8 + 32 + 128 + 512 tem razão 4 e 5 termos: 2(4⁵ − 1)/(4 − 1) = 2 × 1023/3 = 682.",
    "erradas": {
-    "A": "826 não confere: as linhas ímpares somam 2 + 8 + 32 + 128 + 512 = 682.",
-    "C": "862 não confere: as linhas ímpares somam 682 e as pares, 0.",
-    "D": "628 não confere: as linhas ímpares somam 682 e as pares, 0."
+    "A": "826 não confere: é 682 com os algarismos embaralhados, engano de quem faz a soma 2 + 8 + 32 + 128 + 512 com pressa. A soma certa é 682.",
+    "C": "862 não confere: é 682 com os algarismos embaralhados, engano de quem faz a soma 2 + 8 + 32 + 128 + 512 com pressa. A soma certa é 682.",
+    "D": "628 não confere: é 682 com os algarismos embaralhados, engano de quem faz a soma 2 + 8 + 32 + 128 + 512 com pressa. A soma certa é 682."
    },
-   "armadilha": "Somar 2ⁿ em todas as linhas (2 + 4 + … + 1024 = 2046), ignorando os sinais das pares.",
+   "armadilha": "As alternativas A, C e D (826, 862 e 628) usam os mesmos algarismos de 682: quem faz a soma de cabeça e troca a ordem dos dígitos cai nelas. Confira 2 + 8 + 32 + 128 + 512 = 682 com calma.",
    "alerta": "",
    "essencial": {
     "pede": "A soma das 10 primeiras linhas.",
@@ -971,15 +971,15 @@
   ],
   "quadro": [
    {
-    "linha": "pares: 0",
-    "nota": "(1 − 1)ⁿ"
+    "linha": "1 − 2 + 1 = 0 | 1 − 4 + 6 − 4 + 1 = 0 | 1 − 6 + 15 − 20 + 15 − 6 + 1 = 0",
+    "nota": "pares: 0"
    },
    {
-    "linha": "2 + 8 + 32 + 128 + 512",
-    "nota": "ímpares"
+    "linha": "1 + 1 = 2 | 1 + 3 + 3 + 1 = 8 | 1 + 5 + 10 + 10 + 5 + 1 = 32 | linha 7: 2⁷ = 128 | linha 9: 2⁹ = 512",
+    "nota": "ímpares: 2ⁿ"
    },
    {
-    "linha": "682",
+    "linha": "2 + 8 + 32 + 128 + 512 = 682",
     "nota": "soma"
    }
   ],
@@ -993,7 +993,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe67d090f": {
   "n": "41",

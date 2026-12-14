@@ -949,8 +949,8 @@
    "passos": [
     {
      "faz": "Equação",
-     "conta": "a + b + c + d = 10 e a + b = 2c → 3c + d = 10",
-     "porque": "d ≥ 1 limita c.",
+     "conta": "a + b + c + d = 10 → 2c + c + d = 10 → 3c + d = 10",
+     "porque": "a, b, c, d são os livros de Ana, Beatriz, Carmen e Dirce, cada uma com pelo menos 1. Como a + b = 2c, troca-se a + b por 2c.",
      "tipo": "calcular"
     },
     {
@@ -962,13 +962,13 @@
     {
      "faz": "Pares (a, b)",
      "conta": "a + b = 2: 1 | a + b = 4: 3 | a + b = 6: 5",
-     "porque": "s − 1 pares em cada.",
+     "porque": "Com a + b = s e cada uma com pelo menos 1, a vai de 1 até s − 1: são s − 1 pares (Ana com 1 e Beatriz com 3 é diferente do inverso).",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "1 + 3 + 5 = 9 → alternativa D",
-     "porque": "Distribuições.",
+     "conta": "1 + 3 + 5 = 9",
+     "porque": "Cada valor de c dá distribuições diferentes, sem repetir, então os casos somam. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -976,11 +976,11 @@
    "checagem": "Liste todas (Ana, Beatriz, Carmen, Dirce): c = 1: (1, 1, 1, 7); c = 2: (1, 3, 2, 4), (2, 2, 2, 4), (3, 1, 2, 4); c = 3: (1, 5, 3, 1), (2, 4, 3, 1), (3, 3, 3, 1), (4, 2, 3, 1), (5, 1, 3, 1): 9 distribuições.",
    "erradas": {
     "A": "Você contou os pares de Ana e Beatriz sem ordem: as somas 2, 4 e 6 dão 1 + 2 + 3 = 6. Mas Ana com 1 e Beatriz com 3 é diferente do inverso. Com ordem: 1 + 3 + 5 = 9.",
-    "B": "8 não confere: os casos dão 1 + 3 + 5 = 9.",
+    "B": "8 sai de esquecer o caso c = 1 (Ana 1, Beatriz 1, Carmen 1, Dirce 7): 3 + 5 = 8. Com ele, 1 + 3 + 5 = 9.",
     "C": "10 não confere: os casos dão 1 + 3 + 5 = 9.",
     "E": "5 é só o caso c = 3; faltam c = 1 e c = 2."
    },
-   "armadilha": "Contar (a, b) e (b, a) como iguais: Ana e Beatriz são pessoas diferentes.",
+   "armadilha": "Contar (a, b) e (b, a) como iguais dá 1 + 2 + 3 = 6 (alternativa A): Ana e Beatriz são pessoas diferentes.",
    "alerta": "",
    "essencial": {
     "pede": "De quantas maneiras distribuir.",
@@ -996,12 +996,16 @@
   ],
   "quadro": [
    {
-    "linha": "3c + d = 10",
+    "linha": "a + b + c + d = 10 → 2c + c + d = 10 → 3c + d = 10",
     "nota": "equação"
    },
    {
-    "linha": "c = 1, 2, 3",
+    "linha": "c = 1 (d = 7) | c = 2 (d = 4) | c = 3 (d = 1)",
     "nota": "casos"
+   },
+   {
+    "linha": "a + b = 2: 1 | a + b = 4: 3 | a + b = 6: 5",
+    "nota": "pares (a, b)"
    },
    {
     "linha": "1 + 3 + 5 = 9",
@@ -1018,6 +1022,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

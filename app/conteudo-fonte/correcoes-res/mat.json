@@ -35311,5 +35311,128 @@
    "chave": "Comparar os dois galhos com o 1/2 da moeda em ambos: (4/128) ÷ (5/128).",
    "cuidado": "O 1/2 da moeda entra nos dois galhos; esquecê-lo em um lado leva ao 8/9."
   }
+ },
+ "0e9877e3": {
+  "antes": {
+   "texto": "Este é o raciocínio da casa dos pombos: se você tem mais objetos do que gavetas, alguma gaveta recebe dois. Aqui as gavetas são os 13 cursos e os objetos são os alunos. A palavra-chave do enunciado é 'garantir': a resposta precisa valer na pior situação possível, aquela em que os alunos se espalham o máximo que conseguem. Por isso a pergunta é sempre 'até quando dá para escapar da repetição?'.",
+   "formulas": [
+    "para garantir 2 no mesmo grupo, com g grupos disponíveis: N = g + 1"
+   ],
+   "simbolos": [
+    [
+     "N",
+     "o número de alunos na reunião, que é o que a questão procura"
+    ],
+    [
+     "garantir",
+     "valer em qualquer situação possível, inclusive na mais espalhada de todas"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Monte o pior caso",
+    "conta": "",
+    "porque": "Garantir significa valer em toda situação, então a situação que precisa ser vencida é a mais espalhada: cada aluno num curso diferente.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Veja até onde dá para espalhar",
+    "conta": "13 × 1 = 13",
+    "porque": "Um aluno em cada um dos 13 cursos: com 13 alunos ainda existe um arranjo sem nenhuma repetição. Logo 13 não garante nada.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Chame o próximo aluno",
+    "conta": "13 + 1 = 14",
+    "porque": "O 14.º aluno precisa estar em algum curso, e todos os 13 já estão ocupados. Seja qual for a escolha dele, haverá dois alunos no mesmo curso.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confirme que 14 é o MENOR número com essa propriedade",
+    "conta": "N = 14",
+    "porque": "Com 13 ainda existe fuga possível; com 14 não existe nenhuma. Como a questão pede o valor mínimo que garante, a resposta é 14.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — N = 14 alunos",
+  "checagem": "Teste os dois vizinhos do valor encontrado. Com 13 alunos é possível montar a reunião sem repetição (um por curso), então 13 não serve. Com 14, qualquer distribuição deixa um curso com 2 alunos. Um número é o mínimo quando ele funciona e o anterior não funciona — é o caso do 14.",
+  "erradas": {
+   "A": "Com 11 alunos, cada um pode estar num curso diferente, e ainda sobram 2 cursos. Para garantir repetição, são precisos 13 + 1 = 14.",
+   "B": "É 13 − 1. Com 12 alunos sobram cursos de sobra: dá para pôr cada um em um curso diferente e ainda deixar 1 curso vazio. Está longe de garantir repetição.",
+   "C": "É o número de cursos, e é a armadilha central: com 13 alunos ainda existe o arranjo em que cada um está num curso diferente. Garantir exige que nenhuma distribuição escape, e essa escapa.",
+   "E": "15 garante repetição, mas não é o mínimo: com 14 alunos e 13 cursos, dois já coincidem."
+  },
+  "armadilha": "Responder 13, o número de cursos (alternativa C): com 13 alunos ainda dá para pôr um aluno em cada curso, sem repetição; só o 14.º aluno força dois no mesmo curso.",
+  "essencial": {
+   "pede": "Menor número de alunos que garante dois no mesmo curso, com 13 cursos.",
+   "chave": "Pior caso: 13 alunos em cursos diferentes ainda escapam, então o seguinte garante: 14.",
+   "cuidado": "13 ainda deixa uma saída; 15 passa do necessário. O pedido é o mínimo."
+  }
+ },
+ "a2a7359d": {
+  "antes": {
+   "texto": "A palavra que manda nesta questão é 'necessariamente': a frase certa tem de valer em TODA distribuição possível dos livros, sem exceção. Uma frase que só acontece às vezes é falsa aqui, e para derrubá-la basta exibir uma distribuição válida que a desminta. Quando há um mínimo obrigatório por pessoa, o caminho é pagar esse mínimo primeiro e ver quanto sobra na mão. Se a sobra for maior que o número de pessoas, alguém recebe dois extras — não há como espalhar de outro jeito.",
+   "formulas": [
+    "livros que sobram = total − (quantidade de alunos × mínimo por aluno)",
+    "se a sobra é maior que o número de alunos, algum aluno recebe pelo menos 2 livros extras"
+   ],
+   "simbolos": [
+    [
+     "pelo menos quatro",
+     "quatro ou mais"
+    ],
+    [
+     "necessariamente",
+     "em toda distribuição possível, sem nenhuma exceção"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Pague o mínimo obrigatório de todo mundo",
+    "conta": "6 × 2 = 12",
+    "porque": "O enunciado exige que cada um dos 6 alunos receba pelo menos 2 livros. Esses 12 livros estão comprometidos antes de qualquer escolha.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Veja quantos livros sobram para distribuir livremente",
+    "conta": "23 − 12 = 11",
+    "porque": "Os 11 restantes podem ir para quem quer que seja, mas todos têm de ser distribuídos: a coleção inteira será entregue.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Tente espalhar a sobra dando no máximo 1 extra a cada aluno",
+    "conta": "11 − 6 = 5",
+    "porque": "Mesmo dando 1 livro extra a cada um dos 6 alunos, ainda ficariam 5 livros na mão. Como eles precisam ir para alguém, algum aluno recebe um segundo livro extra.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some o mínimo com os dois extras desse aluno",
+    "conta": "2 + 2 = 4",
+    "porque": "O aluno que recebe 2 extras fica com 2 do mínimo mais 2 extras. Logo, em qualquer distribuição, existe alguém com 4 livros ou mais.",
+    "tipo": "concluir"
+   },
+   {
+    "faz": "Derrube as outras frases com distribuições concretas",
+    "conta": "2 + 2 + 2 + 2 + 2 + 13 = 23 | 4 + 4 + 4 + 4 + 4 + 3 = 23",
+    "porque": "As duas distribuições são válidas (todas somam 23 e ninguém fica com menos de 2). A primeira mostra alunos com apenas 2 livros; a segunda mostra cinco alunos empatados em 4. Juntas, elas desmentem A, C, D e E.",
+    "tipo": "eliminar"
+   }
+  ],
+  "resposta": "Alternativa B — algum aluno receberá, pelo menos, quatro livros",
+  "checagem": "Faça pelo lado da média: 23/6 ≈ 3,83 livros por aluno. Se todos ficassem com 3 ou menos, o total máximo seria 6 × 3 = 18, que é menos que 23. Como os 23 livros serão todos entregues, alguém passa de 3 — ou seja, chega a 4 ou mais, exatamente o que a B afirma.",
+  "erradas": {
+   "A": "Afirma o contrário do que a conta mostra. A distribuição 4, 4, 4, 4, 4, 3 soma 23 e respeita o mínimo de 2, e nela cinco alunos recebem quatro livros. Uma única distribuição assim já derruba o 'nenhum aluno receberá quatro'.",
+   "C": "Confunde o que pode acontecer com o que necessariamente acontece. A distribuição 2, 2, 2, 2, 2, 13 soma 23 e respeita o mínimo: nela cinco alunos ficam com apenas 2 livros. Logo não é verdade que todos receberão pelo menos três.",
+   "D": "Descreve uma distribuição possível (4 + 4 + 4 + 4 + 4 + 3 = 23) e trata ela como se fosse a única. A distribuição 2, 2, 2, 2, 2, 13 também soma 23 e não tem cinco alunos com quatro livros, então essa frase não vale sempre.",
+   "E": "Diz que não pode haver empate na quantidade recebida, mas 4, 4, 4, 4, 4, 3 tem cinco alunos empatados e é válida. Aliás, repartir sem nenhum empate exigiria no mínimo 2 + 3 + 4 + 5 + 6 + 7 = 27 livros, e só existem 23."
+  },
+  "armadilha": "Marcar a alternativa D: 4, 4, 4, 4, 4 e 3 é uma distribuição possível, mas não obrigatória (2, 2, 2, 2, 2 e 13 também vale). \"Necessariamente\" exige que a frase valha em toda distribuição, e só a B vale sempre.",
+  "essencial": {
+   "pede": "Achar a afirmação que vale sempre na distribuição de 23 livros entre 6 alunos, mínimo 2 cada.",
+   "chave": "Pagar o mínimo (12) e ver que sobram 11 livros para 6 alunos: alguém fica com 4 ou mais.",
+   "cuidado": "Necessariamente exige valer em toda distribuição; uma distribuição válida desmente as outras frases."
+  }
  }
 }

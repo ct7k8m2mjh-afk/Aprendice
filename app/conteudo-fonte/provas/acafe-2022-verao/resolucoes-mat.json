@@ -762,26 +762,26 @@
    "passos": [
     {
      "faz": "Teste I",
-     "conta": "tamanho k: C(9, k − 1) → Σ (k = 1 a 10) = 2⁹ = 512 → verdadeira",
-     "porque": "Soma de uma linha de Pascal.",
+     "conta": "C(9, 0) + C(9, 1) + ... + C(9, 9) = 2⁹ = 512",
+     "porque": "Um egoísta de tamanho k já contém o próprio número k; os outros k − 1 elementos saem dos 9 números restantes: C(9, k − 1) jeitos (C(n, p) = jeitos de escolher p de n). Somando k de 1 a 10, contam-se todos os subconjuntos de um conjunto de 9 elementos, e cada elemento entra ou não: 2⁹ = 512. I é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste II",
-     "conta": "ordenada par: a ∈ {2, 4} → 6 pares | soma par: b = 6 → 2 pares | 2/6 = 1/3 ≠ 1/6 → falsa",
-     "porque": "Condicional.",
+     "conta": "ordenada par: 3 × 2 = 6 pares | soma par: 2 pares, (6, 2) e (6, 4) | 2/6 = 1/3",
+     "porque": "Em B × A o par é (b, a), com b em B e a em A; a ordenada é a segunda coordenada, a. \"Sabendo que a ordenada é par\" restringe o total aos 6 pares com a = 2 ou 4; a soma b + a só é par quando b também é par (b = 6). 1/3 ≠ 1/6: II é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste III",
-     "conta": "região no 4.º quadrante entre o gráfico e o eixo: triângulo (0, 0), (2, 0), (1, −1): área 2 × 1/2 = 1 ≠ 2 → falsa",
-     "porque": "Vértice em (1, −1).",
+     "conta": "f(0) = |0 − 1| − 1 = 0 | f(1) = |1 − 1| − 1 = −1 | f(2) = |2 − 1| − 1 = 0 | (2 × 1)/2 = 1",
+     "porque": "O gráfico de f é um V com ponta em (1, −1). Entre x = 0 e x = 2 ele fica abaixo do eixo x, no 4.º quadrante: a região entre o gráfico e o eixo é um triângulo de base 2 (de 0 a 2) e altura 1. Área 1 ≠ 2: III é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue ao gabarito",
-     "conta": "só I → alternativa C",
-     "porque": "Única correta.",
+     "conta": "só I verdadeira",
+     "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -792,8 +792,8 @@
     "B": "II é falsa: dada a ordenada par, a soma é par em 2 dos 6 pares, 1/3.",
     "D": "II e III são falsas: 1/3 em vez de 1/6 e área 1 em vez de 2."
    },
-   "armadilha": "Em II, dividir por todos os 12 pares de B × A em vez dos 6 com ordenada par.",
-   "alerta": "Em III, \"f(x) ≥ 0\" no 4.º quadrante é ambíguo; a leitura usual é a região entre o gráfico e o eixo x, de área 1.",
+   "armadilha": "Em III, esquecer de dividir por 2 a área do triângulo (2 × 1 = 2) torna III verdadeira e leva à alternativa A (I, III); o triângulo tem base 2 e altura 1, então a área é (2 × 1)/2 = 1.",
+   "alerta": "Gabarito do Aprendice: a banca publicou só o gabarito preliminar; a letra C foi confirmada por dois especialistas de forma independente e coincide com o preliminar. Se sair o gabarito definitivo, vale o oficial. Em III, \"f(x) ≥ 0\" no 4.º quadrante é ambíguo; a leitura usual é a região entre o gráfico e o eixo x, de área 1.",
    "essencial": {
     "pede": "Quais afirmações são corretas.",
     "chave": "I: 512 (verdadeira); II: 1/3; III: área 1.",
@@ -808,15 +808,15 @@
   ],
   "quadro": [
    {
-    "linha": "Σ C(9, k − 1) = 512",
+    "linha": "C(9, 0) + C(9, 1) + ... + C(9, 9) = 2⁹ = 512",
     "nota": "I"
    },
    {
-    "linha": "2/6 = 1/3",
+    "linha": "ordenada par: 3 × 2 = 6 pares | soma par: 2 pares, (6, 2) e (6, 4) | 2/6 = 1/3",
     "nota": "II"
    },
    {
-    "linha": "2 × 1/2 = 1",
+    "linha": "f(0) = |0 − 1| − 1 = 0 | f(1) = |1 − 1| − 1 = −1 | f(2) = |2 − 1| − 1 = 0 | (2 × 1)/2 = 1",
     "nota": "III"
    }
   ],
@@ -838,7 +838,10 @@
    "fontes_web": [],
    "data": "2026-11-12",
    "lote": "mat-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbbeb215d": {
   "n": "28",

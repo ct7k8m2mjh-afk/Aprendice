@@ -1050,13 +1050,13 @@
    "passos": [
     {
      "faz": "Traduza o que se pede",
-     "conta": "frase garantida para todo jeito de distribuir N pacientes",
+     "conta": "",
      "porque": "\"Suficiente\" quer dizer: com aquele N, não existe distribuição que deixe a frase falsa.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte o pior caso",
-     "conta": "3 pacientes × 6 sintomas → 18 pacientes sem 4 iguais",
+     "conta": "3 × 6 = 18",
      "porque": "Com 3 por sintoma ninguém chega a 4; então 18 pacientes ainda não garantem a frase.",
      "tipo": "calcular"
     },
@@ -1074,8 +1074,8 @@
     },
     {
      "faz": "Conclua",
-     "conta": "19 > 3 × 6 → alternativa C",
-     "porque": "19 pacientes bastam para garantir 4 com o mesmo sintoma.",
+     "conta": "19 > 18",
+     "porque": "19 pacientes bastam para garantir 4 com o mesmo sintoma. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1087,7 +1087,7 @@
     "D": "9 não basta: 2, 2, 2, 1, 1 e 1 pacientes nos seis sintomas somam 9 e nenhum sintoma tem 4.",
     "E": "4 não basta: os 4 pacientes podem ter sintomas diferentes (1, 1, 1, 1, 0, 0), e então ninguém repete sintoma."
    },
-   "armadilha": "Multiplicar 4 × 6 = 24 em vez de pensar no pior caso, que é 3 por sintoma mais 1.",
+   "armadilha": "Multiplicar 4 × 6 = 24 leva às alternativas A e B; o pior caso é 3 por sintoma (18), e 18 + 1 = 19 já garante.",
    "alerta": "",
    "essencial": {
     "pede": "Um valor de N que garanta 4 pacientes com o mesmo sintoma entre 6 sintomas.",
@@ -1103,19 +1103,15 @@
   ],
   "quadro": [
    {
-    "linha": "6 sintomas, queremos 4 iguais",
-    "nota": "dados"
+    "linha": "3 × 6 = 18",
+    "nota": "pior caso: 3 por sintoma"
    },
    {
-    "linha": "pior caso: 3 + 3 + 3 + 3 + 3 + 3 = 18",
-    "nota": "3 por sintoma, ninguém chega a 4"
+    "linha": "N = 3 × 6 + 1 → 18 + 1 → 19",
+    "nota": "mais um paciente força o 4.º"
    },
    {
-    "linha": "18 + 1 = 19",
-    "nota": "mais um paciente força o 4º"
-   },
-   {
-    "linha": "N = 19 → garantido",
+    "linha": "19 > 18",
     "nota": "alternativa C"
    }
   ],
@@ -1129,6 +1125,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

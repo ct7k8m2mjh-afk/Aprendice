@@ -1195,8 +1195,8 @@
    "antes": {
     "texto": "Antes de expandir qualquer coisa, olhe o expoente de x em cada termo. Em (x + 1/x)⁶ os expoentes são todos pares; em (x − 2/x)⁵, todos ímpares. Par mais ímpar é sempre ímpar, e zero é par.",
     "formulas": [
-     "termo de (x + 1/x)⁶: C(6, i) · x^(6 − 2i)",
-     "termo de (x − 2/x)⁵: C(5, j) · (−2)^j · x^(5 − 2j)"
+     "termo de (x + 1/x)⁶: C(6, i) × x^(6 − 2i)",
+     "termo de (x − 2/x)⁵: C(5, j) × (−2)^j × x^(5 − 2j)"
     ],
     "simbolos": [
      [
@@ -1213,44 +1213,44 @@
    "passos": [
     {
      "faz": "Expoentes do primeiro fator",
-     "conta": "x^(6 − i) · (1/x)^i = x^(6 − 2i) → 6, 4, 2, 0, −2, −4, −6",
-     "porque": "Cada 1/x tira 1 do expoente, e cada x a menos também: o expoente cai de 2 em 2 a partir de 6, sempre par.",
+     "conta": "x^(6 − i) × (1/x)^i = x^(6 − 2i) | expoentes: 6, 4, 2, 0, −2, −4, −6",
+     "porque": "Pelo binômio de Newton, cada termo de (x + 1/x)⁶ escolhe i vezes o 1/x e 6 − i vezes o x (i = 0, 1, ..., 6), com um número na frente. Cada 1/x tira 1 do expoente: fica 6 − 2i, sempre par.",
      "tipo": "calcular"
     },
     {
      "faz": "Expoentes do segundo fator",
-     "conta": "x^(5 − j) · (−2/x)^j → expoente de x: 5 − 2j → 5, 3, 1, −1, −3, −5",
-     "porque": "Mesmo raciocínio a partir de 5: sempre ímpar.",
+     "conta": "x^(5 − j) × (−2/x)^j = (−2)^j × x^(5 − 2j) | expoentes: 5, 3, 1, −1, −3, −5",
+     "porque": "Mesmo raciocínio em (x − 2/x)⁵, com j = 0, 1, ..., 5: o −2 só muda o número na frente, não o expoente. Fica 5 − 2j, sempre ímpar.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os expoentes",
      "conta": "(6 − 2i) + (5 − 2j) = 0 → 2(i + j) = 11 → i + j = 11/2",
-     "porque": "Ao multiplicar dois termos, os expoentes de x se somam; o termo independente precisa de soma 0.",
+     "porque": "Ao multiplicar um termo de cada fator, os expoentes de x se somam; o termo independente (o termo sem x) precisa de soma 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a solução",
-     "conta": "i + j = 11/2 não é inteiro → nenhum termo tem x⁰",
-     "porque": "i e j contam termos (são inteiros); par + ímpar nunca dá 0.",
+     "conta": "par + ímpar = ímpar ≠ 0",
+     "porque": "i e j contam quantas vezes se escolheu o 1/x ou o −2/x, então são inteiros, mas i + j = 11/2 não é: nenhum termo tem x⁰.",
      "tipo": "eliminar"
     },
     {
      "faz": "Marque a letra",
-     "conta": "termo independente = 0 → alternativa C",
-     "porque": "Se nenhum termo é constante, o coeficiente do termo constante é 0.",
+     "conta": "termo independente = 0",
+     "porque": "Se nenhum termo é constante, o coeficiente do termo constante é 0. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 0",
    "checagem": "Trocando x por −x, (x + 1/x)⁶ não muda e (x − 2/x)⁵ troca de sinal; o produto é função ímpar, e função ímpar não tem termo constante. Confere.",
    "erradas": {
-    "A": "−18 não confere: todo termo do produto tem expoente ímpar de x, então nenhum é constante.",
-    "B": "−12 não confere: todo termo do produto tem expoente ímpar de x, então nenhum é constante.",
-    "D": "12 não confere: todo termo do produto tem expoente ímpar de x, então nenhum é constante.",
-    "E": "18 não confere: todo termo do produto tem expoente ímpar de x, então nenhum é constante."
+    "A": "−18 não confere: nenhum termo do produto é constante, então o termo independente vale 0. O engano comum é juntar um par de termos achando que os expoentes se anulam, como x² do primeiro fator com x⁻¹ do segundo, que dá x¹, não x⁰. Teste: o primeiro fator só tem expoentes pares e o segundo só ímpares; par + ímpar nunca dá 0.",
+    "B": "−12 não confere: nenhum termo do produto é constante, então o termo independente vale 0. O engano comum é juntar um par de termos achando que os expoentes se anulam, como x² do primeiro fator com x⁻¹ do segundo, que dá x¹, não x⁰. Teste: o primeiro fator só tem expoentes pares e o segundo só ímpares; par + ímpar nunca dá 0.",
+    "D": "12 não confere: nenhum termo do produto é constante, então o termo independente vale 0. O engano comum é juntar um par de termos achando que os expoentes se anulam, como x² do primeiro fator com x⁻¹ do segundo, que dá x¹, não x⁰. Teste: o primeiro fator só tem expoentes pares e o segundo só ímpares; par + ímpar nunca dá 0.",
+    "E": "18 não confere: nenhum termo do produto é constante, então o termo independente vale 0. O engano comum é juntar um par de termos achando que os expoentes se anulam, como x² do primeiro fator com x⁻¹ do segundo, que dá x¹, não x⁰. Teste: o primeiro fator só tem expoentes pares e o segundo só ímpares; par + ímpar nunca dá 0."
    },
-   "armadilha": "Sair expandindo e combinando coeficientes, quando a paridade dos expoentes já mostra que não há termo sem x.",
+   "armadilha": "Achar que toda expansão tem um termo sem x e forçar um par de termos cujos expoentes não se anulam (como x² com x⁻¹, que dá x¹) para escolher entre −18, −12, 12 ou 18 (alternativas A, B, D ou E); par + ímpar nunca dá 0, então o termo independente vale 0.",
    "alerta": "",
    "essencial": {
     "pede": "O termo independente do produto.",
@@ -1266,24 +1266,20 @@
   ],
   "quadro": [
    {
-    "linha": "(x + 1/x)⁶: x^(6 − 2i)",
+    "linha": "x^(6 − i) × (1/x)^i = x^(6 − 2i) | expoentes: 6, 4, 2, 0, −2, −4, −6",
     "nota": "expoentes pares"
    },
    {
-    "linha": "(x − 2/x)⁵: x^(5 − 2j)",
+    "linha": "x^(5 − j) × (−2/x)^j = (−2)^j × x^(5 − 2j) | expoentes: 5, 3, 1, −1, −3, −5",
     "nota": "expoentes ímpares"
    },
    {
-    "linha": "(6 − 2i) + (5 − 2j) = 0 → 2(i + j) = 11",
+    "linha": "(6 − 2i) + (5 − 2j) = 0 → 2(i + j) = 11 → i + j = 11/2",
     "nota": "expoentes se somam"
    },
    {
-    "linha": "i + j = 11/2 → impossível",
-    "nota": "i, j inteiros"
-   },
-   {
     "linha": "termo independente = 0",
-    "nota": "alternativa C"
+    "nota": "nenhum termo sem x"
    }
   ],
   "visual": null,
@@ -1301,6 +1297,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-pend-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
