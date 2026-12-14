@@ -35244,5 +35244,72 @@
    "chave": "Contar positivos em 10 000: 180 verdadeiros e 294 falsos, então 180 ÷ 474.",
    "cuidado": "Os 3 % de erro incidem sobre os 9 800 saudáveis; 90 % é a condição invertida e 98 % é só quem não está infectado."
   }
+ },
+ "Eaeeca7d": {
+  "antes": {
+   "texto": "O experimento tem dois andares. Primeiro a moeda decide qual aplicativo entra em jogo; só depois o aplicativo sorteia os números. Como a moeda é equilibrada, cada aplicativo tem chance 1/2 de ser o escolhido — e esse 1/2 entra nos DOIS caminhos, não em um só. Em seguida vem a informação nova: saiu o número 1 nas duas execuções. Essa informação encolhe o universo, porque só sobrevivem os caminhos capazes de produzir 1 e 1. A resposta é o tamanho do caminho 'coroa' comparado ao universo encolhido.",
+   "formulas": [
+    "Execuções independentes: P(sair 1 duas vezes) = P(sair 1) × P(sair 1)",
+    "P(coroa | 1 e 1) = P(coroa e 1 e 1) ÷ [P(coroa e 1 e 1) + P(cara e 1 e 1)]"
+   ],
+   "simbolos": [
+    [
+     "P(coroa | 1 e 1)",
+     "probabilidade de ter saído coroa SABENDO que o aplicativo sorteou 1 nas duas execuções. A barra vertical significa 'sabendo que'."
+    ],
+    [
+     "1/8",
+     "a chance de o aplicativo honesto sortear o número 1: são 8 números com a mesma chance, então 1 ÷ 8."
+    ],
+    [
+     "1/4",
+     "a chance de o aplicativo viciado sortear o número 1; esse valor vem dado no enunciado."
+    ],
+    [
+     "independentes",
+     "o resultado de uma execução não muda a chance da outra, por isso as probabilidades se multiplicam."
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Calcule o galho da coroa, que leva ao aplicativo viciado",
+    "conta": "1/2 × 1/4 × 1/4 = 1/32",
+    "porque": "Cada face da moeda abre um caminho (um galho). A moeda dá coroa com chance 1/2. Escolhido o viciado, cada execução sorteia o número 1 com chance 1/4, valor dado no enunciado. As duas execuções são independentes (a primeira não mexe na segunda), então as três chances se multiplicam.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule o galho da cara, que leva ao aplicativo honesto",
+    "conta": "1/2 × 1/8 × 1/8 = 1/128",
+    "porque": "A moeda dá cara também com chance 1/2. No aplicativo honesto os 8 números têm a mesma chance, então sair o 1 vale 1/8 em cada execução. De novo os três fatores se multiplicam.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some os dois galhos para achar a chance de 'saiu 1 duas vezes'",
+    "conta": "1/32 + 1/128 = 4/128 + 1/128 = 5/128",
+    "porque": "Esses são os dois únicos jeitos de sair 1 duas vezes. Para somar frações é preciso o mesmo denominador: 32 × 4 = 128, então 1/32 vira 4/128. Como sabemos que saiu 1 duas vezes, só esses 5/128 podem ter acontecido: é o novo total.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida o galho da coroa pelo novo total",
+    "conta": "(4/128)/(5/128) = 4/5",
+    "porque": "A chance de coroa, sabendo o que saiu, é a parte da coroa dividida pelo total que sobrou (parte/total). Os dois valores têm o mesmo denominador 128, que se cancela, e sobra 4/5: alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — 4/5",
+  "checagem": "Imagine o experimento inteiro repetido 128 vezes. 'Coroa e dois uns' aparece 4 vezes; 'cara e dois uns' aparece 1 vez. Dos 5 casos em que saíram dois uns, 4 vieram da coroa: 4 em 5. O sentido também fecha: tirar o número 1 duas vezes é bem mais fácil no aplicativo viciado (1/4 por execução) do que no honesto (1/8 por execução), então ver dois uns é um indício forte de coroa — a resposta tinha que ficar bem acima de 1/2.",
+  "erradas": {
+   "A": "3/4 é 1 − 1/4, a chance de o aplicativo viciado NÃO sortear o número 1 em uma execução. É um número que aparece no caminho da conta, mas não responde à pergunta, que compara os dois galhos entre si.",
+   "B": "8/9 sai de esquecer o 1/2 da moeda no galho da coroa: esse galho fica 1/4 × 1/4 = 1/16 = 8/128, contra 1/2 × 1/8 × 1/8 = 1/128 no galho da cara, e a fatia da coroa vira 8/(8 + 1) = 8/9. A moeda é equilibrada e pesa 1/2 nos dois lados.",
+   "D": "5/8 não confere: nenhum caminho com os dados chega a 5/8. O engano que chega perto é usar uma execução só: 1/2 × 1/4 = 1/8 contra 1/2 × 1/8 = 1/16, e a coroa fica (1/8)/(3/16) = 2/3. Mas o aplicativo rodou duas vezes: 4/128 contra 1/128, e a coroa é 4/(4 + 1) = 4/5.",
+   "E": "7/8 é 1 − 1/8, a chance de o aplicativo honesto NÃO sortear o número 1 em uma execução. Como o 3/4, é um valor intermediário do raciocínio e não a probabilidade condicional pedida."
+  },
+  "armadilha": "O 1/2 da moeda entra nos dois galhos: quem o esquece no galho da coroa faz 1/4 × 1/4 = 1/16 = 8/128 contra 1/128 da cara, acha 8/(8 + 1) = 8/9 e marca a alternativa B.",
+  "essencial": {
+   "pede": "Probabilidade condicional de a moeda ter sido coroa, sabendo que saiu 1 duas vezes.",
+   "chave": "Comparar os dois galhos com o 1/2 da moeda em ambos: (4/128) ÷ (5/128).",
+   "cuidado": "O 1/2 da moeda entra nos dois galhos; esquecê-lo em um lado leva ao 8/9."
+  }
  }
 }

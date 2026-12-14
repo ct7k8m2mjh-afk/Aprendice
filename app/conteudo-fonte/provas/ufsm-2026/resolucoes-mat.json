@@ -1623,43 +1623,37 @@
     {
      "faz": "Calcule os totais que serão usados",
      "conta": "1º ano: 120 + 30 + 100 = 250 | dramático: 100 + 50 + 40 = 190 | épico: 120 + 80 + 120 = 320",
-     "porque": "A primeira afirmação usa a linha do 1º ano e a coluna do dramático; a segunda usa a coluna do épico.",
+     "porque": "Some a linha do 1º ano e as colunas do dramático e do épico da tabela. A casa \"1º ano e dramático\" (100) entra no total do 1º ano e no do dramático.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste a 1ª afirmação (união)",
+     "faz": "Teste a 1ª afirmação (\"1º ano ou dramático\")",
      "conta": "(250 + 190 − 100)/600 = 340/600 = 17/30 (V)",
-     "porque": "Os 100 alunos do 1º ano que escolheram dramático estão nas duas contagens; tira-se uma vez.",
+     "porque": "\"Ou\" junta os dois grupos, mas os 100 do 1º ano que escolheram dramático foram contados duas vezes: tira-se uma vez. Divide-se pelos 600 alunos; dividindo em cima e embaixo por 20, 340/600 vira 17/30.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste a 2ª afirmação (condicional)",
+     "faz": "Teste a 2ª afirmação (\"2º ano, dado que épico\")",
      "conta": "80/320 = 1/4 (V)",
-     "porque": "\"Dado que declarou épico\" põe o sorteio entre os 320 do épico; 80 deles são do 2º ano.",
+     "porque": "\"Dado que declarou épico\" quer dizer que já se sabe que o aluno é do épico: o sorteio fica entre os 320 do épico, e 80 deles são do 2º ano. Dividindo por 80, 80/320 vira 1/4.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste a 3ª afirmação (interseção)",
+     "faz": "Teste a 3ª afirmação (\"lírico e 3º ano\")",
      "conta": "40/600 = 1/15 ≠ 2/3 (F)",
-     "porque": "Lírico E 3º ano é uma célula só, 40 alunos, sobre os 600 da escola. 2/3 seria 400 alunos, mais do que todo o 3º ano (200).",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "V – V – F → alternativa D",
-     "porque": "As duas primeiras são verdadeiras e a terceira é falsa.",
+     "porque": "\"Lírico e 3º ano\" é uma casa só da tabela, 40 alunos, sobre os 600 da escola; dividindo por 40, vira 1/15. 2/3 seria 400 alunos, mais do que todo o 3º ano (200). Fica V – V – F: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — V – V – F.",
    "checagem": "Confira a união contando as células: 1º ano inteiro (250) mais dramático dos outros anos (50 + 40 = 90) dá 340, e 340/600 = 17/30. E a total da tabela fecha: 250 + 150 + 200 = 600.",
    "erradas": {
-    "A": "Não confere: a 3ª é falsa, pois lírico e 3º ano são 40 de 600, ou seja, 1/15, e não 2/3.",
-    "B": "Não confere: a 2ª é verdadeira (80 do 2º ano entre os 320 do épico, 1/4) e a 3ª é falsa (40/600 = 1/15).",
-    "C": "Não confere: a 1ª é verdadeira (340/600 = 17/30), a 2ª também (80/320 = 1/4) e a 3ª é falsa.",
-    "E": "Não confere: a 1ª é verdadeira; descontada a interseção de 100, a união tem 340 alunos, e 340/600 = 17/30."
+    "A": "Aceitar a 3ª afirmação sem fazer a conta leva a V – V – V. \"Lírico e 3º ano\" é uma casa só da tabela: 40 alunos entre os 600, e 40/600 = 1/15, bem longe de 2/3.",
+    "B": "Julgar a 2ª falsa vem de dividir os 80 do 2º ano pelo grupo errado (os 150 do 2º ano ou os 600 da escola); aceitando a 3ª sem conta, fica V – F – V. \"Dado que declarou épico\" põe o sorteio entre os 320 do épico: 80/320 = 1/4, verdadeira. E a 3ª é falsa: 40/600 = 1/15.",
+    "C": "Somar 250 + 190 = 440 sem tirar os 100 contados duas vezes (440/600 = 11/15) faz julgar a 1ª falsa; errando também a 2ª e a 3ª, fica F – F – V. Descontados os 100, 340/600 = 17/30 (V); a 2ª é V (80/320 = 1/4) e a 3ª é F (40/600 = 1/15).",
+    "E": "Julgar a 1ª falsa vem de somar 250 + 190 = 440 sem descontar os 100 do 1º ano que escolheram dramático: 440/600 = 11/15; com a 2ª V e a 3ª F, fica F – V – F. Descontados os 100, ficam 340 alunos, e 340/600 = 17/30: verdadeira."
    },
-   "armadilha": "Cada afirmação usa uma base diferente: na união, tira-se a interseção; na condicional, o denominador é o grupo dado (320); na interseção, é o total (600).",
+   "armadilha": "Na 1ª afirmação, quem soma 250 + 190 sem tirar os 100 contados duas vezes acha 440/600 = 11/15, julga a 1ª falsa e cai na alternativa E (F – V – F).",
    "alerta": "",
    "essencial": {
     "pede": "Julgar três probabilidades lidas na tabela de ano × gênero literário.",
@@ -1675,20 +1669,20 @@
   ],
   "quadro": [
    {
-    "linha": "n(1º) = 250 | n(dram.) = 190 | n(1º e dram.) = 100",
-    "nota": "totais da 1ª afirmação"
+    "linha": "1º ano: 120 + 30 + 100 = 250 | dramático: 100 + 50 + 40 = 190 | épico: 120 + 80 + 120 = 320",
+    "nota": "totais"
    },
    {
-    "linha": "(250 + 190 − 100)/600 = 340/600 = 17/30",
-    "nota": "união: V"
+    "linha": "(250 + 190 − 100)/600 = 340/600 = 17/30 (V)",
+    "nota": "\"ou\": V"
    },
    {
-    "linha": "n(épico) = 120 + 80 + 120 = 320 → 80/320 = 1/4",
-    "nota": "condicional: V"
+    "linha": "80/320 = 1/4 (V)",
+    "nota": "\"dado que\": V"
    },
    {
-    "linha": "40/600 = 1/15 ≠ 2/3",
-    "nota": "interseção: F"
+    "linha": "40/600 = 1/15 ≠ 2/3 (F)",
+    "nota": "\"e\": F"
    }
   ],
   "visual": null,
@@ -1701,7 +1695,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdd84812d": {
   "n": "63",

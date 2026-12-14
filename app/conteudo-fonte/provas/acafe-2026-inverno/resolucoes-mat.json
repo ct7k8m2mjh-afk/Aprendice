@@ -736,43 +736,43 @@
    "passos": [
     {
      "faz": "Separe a população",
-     "conta": "1000 pessoas → 200 doentes | 800 sadios",
-     "porque": "A doença afeta 20% da comunidade: 20% de 1000 = 200.",
+     "conta": "20% × 1000 = 200 | 1000 − 200 = 800",
+     "porque": "Imagine 1000 pessoas, só para trabalhar com números inteiros: a resposta é uma porcentagem e não depende desse total. A doença afeta 20% delas: 200 doentes; os outros 800 são sadios.",
      "tipo": "localizar"
     },
     {
-     "faz": "Conte os verdadeiros positivos",
+     "faz": "Conte os verdadeiros positivos (doentes que dão positivo)",
      "conta": "90% × 200 = 180",
-     "porque": "A sensibilidade de 90% diz quantos doentes o teste detecta.",
+     "porque": "A sensibilidade de 90% é, pelo enunciado, a porcentagem de doentes que dão positivo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conte os falsos positivos",
-     "conta": "100% − 70% = 30% → 30% × 800 = 240",
-     "porque": "Especificidade de 70% quer dizer que 70% dos sadios dão negativo; os outros 30% dão positivo.",
+     "faz": "Conte os falsos positivos (sadios que dão positivo)",
+     "conta": "100% − 70% = 30% | 30% × 800 = 240",
+     "porque": "A especificidade de 70% é, pelo enunciado, a porcentagem de sadios que dão negativo; os outros 30% dão positivo.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo total de positivos",
      "conta": "180/(180 + 240) = 180/420 = 3/7 ≈ 0,4286",
-     "porque": "Entre os 420 positivos, 180 têm a doença.",
+     "porque": "O indivíduo deu positivo, então ele é um dos 420 positivos, e 180 deles têm a doença. Dividindo em cima e embaixo por 60, 180/420 vira 3/7.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "3/7 ≈ 42,9% → alternativa C",
-     "porque": "A probabilidade aproximada é 42,9%.",
+     "conta": "0,4286 × 100 = 42,86% ≈ 42,9%",
+     "porque": "Multiplicar por 100 passa o decimal para porcentagem: cerca de 42,9%, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 42,9%",
    "checagem": "Reconstrua o teste com os números achados: dos 200 doentes, 180 positivos dão 180/200 = 90% de sensibilidade; dos 800 sadios, 800 − 240 = 560 negativos dão 560/800 = 70% de especificidade. Os dados fecham, então 180/420 vale.",
    "erradas": {
-    "A": "22,22% não confere: com 180 verdadeiros positivos, exigiria 180 × (1 − 0,2222)/0,2222 ≈ 630 falsos positivos, mas são 30% × 800 = 240.",
-    "B": "28,6% não confere: com 180 verdadeiros positivos, exigiria cerca de 449 falsos positivos em 1000 pessoas, mas os sadios positivos são 240.",
-    "D": "50,8% não confere: exigiria cerca de 174 falsos positivos, menos que os 240 que saem de 30% dos 800 sadios."
+    "A": "22,22% não confere com os dados. O engano que chega perto é tomar a especificidade de 70% como taxa de falso positivo: 70% × 800 = 560 sadios positivos e 180/(180 + 560) ≈ 24,3%. O certo é 30% × 800 = 240, e 180/420 ≈ 42,9%.",
+    "B": "28,6% não confere: nenhum caminho com os dados chega a ele. O engano que chega perto é usar 70% como falso positivo (dá cerca de 24,3%); o teste que derruba: os sadios positivos são 30% × 800 = 240, e 180/420 ≈ 42,9%.",
+    "D": "50,8% não confere: exigiria cerca de 174 sadios positivos. O engano que chega perto é contar menos falsos positivos do que há; o teste que derruba: 30% dos 800 sadios são 240, e 180/(180 + 240) ≈ 42,9%."
    },
-   "armadilha": "Especificidade de 70% não é a taxa de falso positivo: o falso positivo é o que falta, 30% dos sadios.",
+   "armadilha": "Especificidade de 70% não é a taxa de falso positivo: quem usa 70% × 800 = 560 sadios positivos acha 180/(180 + 560) ≈ 24,3% e acaba na alternativa A (22,22%), a mais próxima. O falso positivo é o que falta: 30% dos sadios.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de quem testou positivo estar de fato doente.",
@@ -788,19 +788,19 @@
   ],
   "quadro": [
    {
-    "linha": "200 doentes | 800 sadios",
-    "nota": "20% de 1000"
+    "linha": "20% × 1000 = 200 | 1000 − 200 = 800",
+    "nota": "doentes e sadios"
    },
    {
     "linha": "90% × 200 = 180",
     "nota": "verdadeiros positivos"
    },
    {
-    "linha": "30% × 800 = 240",
+    "linha": "100% − 70% = 30% | 30% × 800 = 240",
     "nota": "falsos positivos"
    },
    {
-    "linha": "180/420 = 3/7 ≈ 42,9%",
+    "linha": "180/(180 + 240) = 180/420 = 3/7 ≈ 0,4286",
     "nota": "dado o positivo"
    }
   ],
@@ -814,6 +814,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

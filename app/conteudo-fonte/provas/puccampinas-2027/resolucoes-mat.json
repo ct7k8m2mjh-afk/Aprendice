@@ -648,8 +648,8 @@
     },
     {
      "faz": "Divida e ligue à alternativa",
-     "conta": "0,24/0,31 = 24/31 → alternativa A",
-     "porque": "A pergunta quer a parte de baterias baixas dentro das bicicletas com alerta.",
+     "conta": "0,24/0,31 = 24/31",
+     "porque": "A bicicleta escolhida é uma das que deram alerta, então a chance é a parte das baixas dentro desse total. Multiplicando em cima e embaixo por 100, 0,24/0,31 vira 24/31: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -657,11 +657,11 @@
    "checagem": "Com 1000 devoluções: 300 baixas, das quais 240 dão alerta; 700 boas, das quais 70 dão alerta. São 310 alertas e 240 deles verdadeiros: 240/310 = 24/31 ≈ 77%.",
    "erradas": {
     "B": "4/5 é a chance de o alerta tocar dado que a bateria está baixa (80%); a pergunta é o contrário: bateria baixa dado que o alerta tocou.",
-    "C": "24/29 não confere: exigiria 0,29 de alertas, mas o total é 0,24 + 0,07 = 0,31.",
-    "D": "6/7 não confere: daria 0,24 sobre 0,28, e o total de alertas é 0,31.",
+    "C": "24/29 não confere: nenhum caminho com os dados dá 0,29 de alertas. O engano que chega perto é errar a parte dos alertas indevidos; o teste que derruba: as boas são 1 − 0,3 = 0,7, e 0,7 × 0,1 = 0,07, então o total de alertas é 0,24 + 0,07 = 0,31, e a resposta é 24/31.",
+    "D": "6/7 não confere: seria 0,24/0,28, e nenhum caminho com os dados dá 0,28 de alertas. O engano que chega perto é errar os alertas indevidos; o teste que derruba: 0,7 × 0,1 = 0,07, total 0,24 + 0,07 = 0,31, e a resposta é 24/31.",
     "E": "8/9 sai de ignorar que só 30% das bicicletas têm bateria baixa: 0,8/(0,8 + 0,1) = 8/9, como se os dois grupos fossem do mesmo tamanho."
    },
-   "armadilha": "Confundir P(alerta | baixa) = 80% com P(baixa | alerta), que é o que se pede.",
+   "armadilha": "Confundir a chance de o alerta tocar sabendo que a bateria está baixa (80%) com a chance de a bateria estar baixa sabendo que o alerta tocou, que é o que se pede: quem usa os 80% direto marca a alternativa B (4/5).",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de a bateria estar baixa sabendo que o sensor deu alerta.",
@@ -677,16 +677,16 @@
   ],
   "quadro": [
    {
-    "linha": "baixa e alerta: 0,3 × 0,8 = 0,24",
+    "linha": "0,3 × 0,8 = 0,24",
     "nota": "alerta verdadeiro"
    },
    {
-    "linha": "boa e alerta: 0,7 × 0,1 = 0,07",
+    "linha": "(1 − 0,3) × 0,1 = 0,7 × 0,1 = 0,07",
     "nota": "alerta indevido"
    },
    {
-    "linha": "alertas: 0,24 + 0,07 = 0,31",
-    "nota": "novo espaço amostral"
+    "linha": "0,24 + 0,07 = 0,31",
+    "nota": "novo total: só os alertas"
    },
    {
     "linha": "0,24/0,31 = 24/31",
@@ -708,7 +708,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb9eee94f": {
   "n": "27",
