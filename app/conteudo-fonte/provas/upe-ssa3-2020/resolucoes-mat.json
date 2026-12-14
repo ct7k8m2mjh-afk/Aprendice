@@ -931,7 +931,7 @@
    "antes": {
     "texto": "Às 9h15 o ponteiro dos minutos aponta para o 3 e o das horas está logo depois do 9: os dois vetores ficam quase opostos. Vetores opostos se subtraem, e a resultante aponta para o lado do vetor maior. A lei dos cossenos confirma o valor aproximado.",
     "formulas": [
-     "|R|² = a² + b² + 2ab · cos θ (θ = ângulo entre os vetores)",
+     "|R|² = a² + b² + 2 × a × b × cos θ (θ = ângulo entre os vetores)",
      "ponteiro das horas: 0,5° por minuto além do número"
     ],
     "simbolos": [
@@ -953,26 +953,25 @@
    "passos": [
     {
      "faz": "Ache o ângulo entre os ponteiros",
-     "conta": "horas: 9 h + 15 · 0,5° = 7,5° além do 9 → θ = 180° − 7,5° = 172,5°",
-     "porque": "O 9 e o 3 estão em lados opostos do mostrador (180°). Em 15 minutos o ponteiro das horas avança 7,5° rumo ao 10, aproximando-se um pouco do 3.",
+     "conta": "15 × 0,5° = 7,5° | θ = 180° − 7,5° = 172,5°",
+     "porque": "O ponteiro das horas dá uma volta de 360° em 12 horas: 30° por hora, ou 30°/60 = 0,5° por minuto. Às 9h15 ele passou 7,5° do 9, rumo ao 10, enquanto o dos minutos está no 3. O 9 e o 3 ficam em lados opostos (180°), então o ângulo entre os ponteiros é 180° − 7,5°.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a lei dos cossenos",
-     "conta": "|R|² = 3² + 5² + 2 · 3 · 5 · cos 172,5° = 34 − 29,74 ≈ 4,26 → |R| ≈ 2,06",
-     "porque": "Na soma de vetores, o termo 2ab cos θ entra com o cosseno do ângulo entre eles; cos 172,5° ≈ −0,991, quase −1.",
+     "conta": "|R|² = 3² + 5² + 2 × 3 × 5 × cos 172,5° → |R|² ≈ 9 + 25 + 30 × (−0,9914) → |R|² ≈ 34 − 29,74 → |R|² ≈ 4,26 → |R| ≈ 2,06",
+     "porque": "A resultante R (o vetor soma) é a diagonal do paralelogramo formado pelos dois vetores, e |R| é o tamanho dela (o módulo). No triângulo que ela fecha, o ângulo oposto a R mede 180° − 172,5°, e cos (180° − θ) = −cos θ; por isso a lei dos cossenos vira |R|² = a² + b² + 2 × a × b × cos θ. cos 172,5° ≈ −0,9914 (calculadora), quase −1, porque 172,5° é quase 180°.",
      "tipo": "calcular"
     },
     {
      "faz": "Decida o sentido da resultante",
-     "conta": "5 cm (para o 3) > 3 cm (perto do 9) → R aponta para o 3",
-     "porque": "Com vetores quase opostos, a resultante fica no sentido do maior, que é o ponteiro dos minutos, voltado para o 3.",
+     "conta": "5 cm > 3 cm",
+     "porque": "Com vetores quase opostos, a resultante fica no sentido do maior, que é o ponteiro dos minutos, de 5 cm, voltado para o 3.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "|R| ≈ 2 cm, sentido do 3 → alternativa C",
-     "porque": "O módulo arredonda para 2 cm e o sentido é o do ponteiro dos minutos.",
+     "porque": "O módulo arredonda para 2 cm e o sentido é o do ponteiro dos minutos, voltado para o 3: a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -982,13 +981,13 @@
     "A": "8 cm sai de somar os tamanhos, 3 + 5 = 8, como se os ponteiros apontassem no mesmo sentido; e o sentido do 9 é o do ponteiro menor.",
     "B": "8 cm sai de somar os tamanhos, 3 + 5 = 8. Isso só vale para vetores no mesmo sentido, e às 9h15 os ponteiros estão quase opostos.",
     "D": "O módulo de 2 cm está certo, mas o sentido do 9 é o do ponteiro menor, de 3 cm; a resultante segue o maior, de 5 cm, voltado para o 3.",
-    "E": "Quem marca E monta o triângulo 3-4-5: toma o ponteiro de 5 cm como hipotenusa e o de 3 cm como cateto, e faz raiz de 25 − 9 = 4. Pitágoras só vale com ângulo reto, e às 9h15 os ponteiros estão quase opostos: a resultante é cerca de 5 − 3 = 2 cm, para o 3."
+    "E": "Vem de usar Pitágoras como se o ponteiro de 5 cm fosse a hipotenusa e o de 3 cm um cateto: √(25 − 9) = 4. Pitágoras só vale com ângulo reto, e às 9h15 os ponteiros estão quase opostos: a resultante é cerca de 5 − 3 = 2 cm, para o 3."
    },
-   "armadilha": "Somar vetores não é somar tamanhos: ponteiros quase opostos se descontam, e a resultante vai para o lado do maior.",
+   "armadilha": "Somar vetores não é somar tamanhos: 3 + 5 = 8 cm só valeria com os ponteiros no mesmo sentido, e leva à alternativa B. Às 9h15 eles estão quase opostos e se descontam: a resultante tem cerca de 5 − 3 = 2 cm, no sentido do maior, o 3.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo e o sentido da soma dos vetores dos ponteiros (3 cm e 5 cm) às 9h15.",
-    "chave": "Os ponteiros ficam a 172,5°: |R|² = 34 + 30 · cos 172,5° ≈ 4,26, |R| ≈ 2 cm, para o 3.",
+    "chave": "Os ponteiros ficam a 172,5°: |R|² = 34 + 30 × cos 172,5° ≈ 4,26 | |R| ≈ 2 cm, para o 3.",
     "cuidado": "Vetores opostos se subtraem; a resultante segue o vetor maior."
    }
   },
@@ -1000,19 +999,15 @@
   ],
   "quadro": [
    {
-    "linha": "θ = 180° − 15 · 0,5° = 172,5°",
+    "linha": "θ = 180° − 7,5° = 172,5°",
     "nota": "ângulo entre os ponteiros"
    },
    {
-    "linha": "|R|² = 9 + 25 + 30 · cos 172,5°",
-    "nota": "lei dos cossenos"
-   },
-   {
-    "linha": "|R|² ≈ 34 − 29,74 = 4,26 → |R| ≈ 2,06",
+    "linha": "|R| ≈ 2,06",
     "nota": "módulo da resultante"
    },
    {
-    "linha": "5 > 3 → sentido do 3",
+    "linha": "5 cm > 3 cm",
     "nota": "vence o ponteiro maior"
    }
   ],
@@ -1026,6 +1021,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

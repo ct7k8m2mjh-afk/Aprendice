@@ -754,9 +754,9 @@
     "texto": "Com um lado e os cossenos de dois ângulos, o triângulo está determinado. Os senos saem de sen² + cos² = 1, o terceiro ângulo sai de C = 180° − A − B, e a lei dos senos dá os outros dois lados. O raio inscrito vem da área: área = r · p, com p o semiperímetro.",
     "formulas": [
      "sen² x + cos² x = 1",
-     "sen C = sen(A + B) = sen A · cos B + cos A · sen B",
+     "sen C = sen(A + B) = sen A × cos B + cos A × sen B",
      "lei dos senos: a/sen A = b/sen B = c/sen C",
-     "área = r · p (p = semiperímetro)"
+     "área = r × p (p = semiperímetro)"
     ],
     "simbolos": [
      [
@@ -781,76 +781,80 @@
    "passos": [
     {
      "faz": "Ache os senos dos ângulos dados",
-     "conta": "cos A = 3/5 → sen A = 4/5 | cos B = 5/13 → sen B = 12/13",
-     "porque": "sen² + cos² = 1, com seno positivo porque ângulo de triângulo fica entre 0° e 180°.",
+     "conta": "sen A = √(1 − 9/25) = 4/5 | sen B = √(1 − 25/169) = 12/13",
+     "porque": "sen² x + cos² x = 1 (sen² x quer dizer (sen x)²), com seno positivo porque ângulo de triângulo fica entre 0° e 180°.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule sen C pelo seno da soma",
-     "conta": "sen C = (4/5)(5/13) + (3/5)(12/13) → sen C = 20/65 + 36/65 = 56/65",
-     "porque": "C = 180° − (A + B), e o seno de um ângulo é igual ao do seu suplemento: sen C = sen(A + B).",
+     "conta": "sen C = (4/5) × (5/13) + (3/5) × (12/13) → sen C = 20/65 + 36/65 → sen C = 56/65",
+     "porque": "C = 180° − (A + B), e um ângulo e seu suplemento têm o mesmo seno: sen C = sen(A + B) = sen A × cos B + cos A × sen B.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a lei dos senos com AB = 14",
-     "conta": "14/(56/65) = 65/4 → a = (65/4)(4/5) = 13 | b = (65/4)(12/13) = 15",
-     "porque": "AB é oposto a C; o quociente 65/4 vale para os três lados.",
+     "conta": "14/(56/65) = 65/4 | a = (65/4) × (4/5) = 13 | b = (65/4) × (12/13) = 15",
+     "porque": "Lei dos senos: em qualquer triângulo, cada lado dividido pelo seno do ângulo oposto dá o mesmo número. AB = 14 é oposto a C, então esse número é 65/4; a = BC é oposto a A e b = AC é oposto a B.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule área e semiperímetro",
-     "conta": "p = (13 + 14 + 15)/2 = 21 → área = √(21 · 8 · 7 · 6) = 84",
-     "porque": "Fórmula de Heron com p − a = 8, p − b = 6 e p − c = 7.",
+     "conta": "p = (13 + 14 + 15)/2 = 21 | área = √(21 × 8 × 7 × 6) = √7056 = 84",
+     "porque": "p é o semiperímetro, metade do perímetro. Fórmula de Heron: área = √(p × (p − a) × (p − b) × (p − c)), com p − a = 8, p − b = 6 e p − c = 7.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o raio inscrito",
-     "conta": "84 = r · 21 → r = 84/21 = 4 → alternativa D",
-     "porque": "A área do triângulo é a soma de três triângulos de altura r com bases nos lados.",
+     "conta": "84 = r × 21 → r = 84/21 → r = 4",
+     "porque": "Ligando o centro da circunferência inscrita aos vértices, o triângulo se divide em três triângulos de altura r, com bases a, b e c: área = r × a/2 + r × b/2 + r × c/2 = r × p. O raio é 4, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — o raio inscrito mede 4",
-   "checagem": "Pela altura relativa a AB: h = AC · sen A = 15 · 4/5 = 12, então área = (14 · 12)/2 = 84, o mesmo valor de Heron. E r = 84/21 = 4.",
+   "checagem": "Pela altura relativa a AB: h = AC × sen A = 15 × 4/5 = 12, então área = (14 × 12)/2 = 84, o mesmo valor de Heron. E r = 84/21 = 4.",
    "erradas": {
     "A": "2 sai de dividir a área pelo perímetro inteiro: 84/42 = 2. A fórmula usa o semiperímetro, 21.",
-    "B": "2√2 não confere: r · p = 2√2 · 21 ≈ 59,4, e a área do triângulo 13-14-15 é 84.",
-    "C": "3 não confere: r · p = 3 · 21 = 63, e a área do triângulo é 84.",
-    "E": "4√2 não confere: r · p = 4√2 · 21 ≈ 118,8, bem acima da área 84."
+    "B": "2√2 não confere: r × p = 2√2 × 21 ≈ 59,4, e a área do triângulo 13-14-15 é 84.",
+    "C": "3 não confere: r × p = 3 × 21 = 63, e a área do triângulo é 84.",
+    "E": "4√2 não confere: r × p = 4√2 × 21 ≈ 118,8, bem acima da área 84."
    },
-   "armadilha": "Área = r · p usa o semiperímetro; com o perímetro inteiro o raio sai pela metade, e 2 está nas alternativas.",
+   "armadilha": "Dividir a área pelo perímetro inteiro: 84/42 = 2, alternativa A. A fórmula área = r × p usa o semiperímetro, p = 21, e r = 84/21 = 4.",
    "alerta": "",
    "essencial": {
     "pede": "O raio da circunferência inscrita num triângulo com AB = 14, cos A = 3/5 e cos B = 5/13.",
-    "chave": "Senos 4/5 e 12/13, sen C = 56/65, lados 13, 14 e 15; área 84 = r · 21.",
+    "chave": "Senos 4/5 e 12/13, sen C = 56/65, lados 13, 14 e 15. Área 84 = r × 21.",
     "cuidado": "Use sen C = sen(A + B) e divida a área pelo semiperímetro, não pelo perímetro."
    }
   },
   "caminhos": [
    {
     "nome": "altura sobre AB",
-    "ideia": "Com h a altura de C, AH = h · 3/4 e HB = h · 5/12 somam 14h/12 = 14, logo h = 12, AC = 15, BC = 13 e r = 84/21 = 4."
+    "ideia": "Com h a altura de C, AH = h × 3/4 e HB = h × 5/12 somam 14h/12 = 14, logo h = 12, AC = 15, BC = 13 e r = 84/21 = 4."
    }
   ],
   "quadro": [
    {
-    "linha": "sen A = 4/5 | sen B = 12/13",
+    "linha": "sen B = √(1 − 25/169) = 12/13",
     "nota": "sen² + cos² = 1"
    },
    {
-    "linha": "sen C = 20/65 + 36/65 = 56/65",
+    "linha": "sen C = (4/5) × (5/13) + (3/5) × (12/13) → sen C = 20/65 + 36/65 → sen C = 56/65",
     "nota": "seno da soma"
    },
    {
-    "linha": "2R = 14/(56/65) = 65/4",
+    "linha": "14/(56/65) = 65/4",
     "nota": "lei dos senos com AB"
    },
    {
-    "linha": "a = 13 | b = 15",
-    "nota": "lados opostos a A e B"
+    "linha": "b = (65/4) × (12/13) = 15",
+    "nota": "lados BC e AC"
    },
    {
-    "linha": "84 = r · 21 → r = 4",
+    "linha": "área = √(21 × 8 × 7 × 6) = √7056 = 84",
+    "nota": "fórmula de Heron"
+   },
+   {
+    "linha": "84 = r × 21 → r = 84/21 → r = 4",
     "nota": "área dividida pelo semiperímetro"
    }
   ],
@@ -864,7 +868,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7c99fa0e": {
   "n": "51",

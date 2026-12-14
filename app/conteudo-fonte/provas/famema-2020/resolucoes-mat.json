@@ -300,11 +300,11 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "O quadrilátero ABDC é o triângulo ABC com o triângulo DBC recortado. Os dois têm a mesma base BC e as alturas caem no mesmo ponto médio M de BC, porque os dois são isósceles. Então a área pedida é (BC · (AM − DM))/2. Com sen β você acha cos β, e daí BC e DM saem do triângulo DMB.",
+    "texto": "O quadrilátero ABDC é o triângulo ABC com o triângulo DBC recortado. Os dois têm a mesma base BC e as alturas caem no mesmo ponto médio M de BC, porque os dois são isósceles. Então a área pedida é (BC × (AM − DM))/2. Com sen β você acha cos β, e daí BC e DM saem do triângulo DMB.",
     "formulas": [
      "sen² β + cos² β = 1",
-     "No triângulo retângulo: cateto adjacente = hipotenusa · cos, cateto oposto = hipotenusa · sen",
-     "Área do triângulo = (base · altura)/2"
+     "No triângulo retângulo: cateto adjacente = hipotenusa × cos, cateto oposto = hipotenusa × sen",
+     "Área do triângulo = (base × altura)/2"
     ],
     "simbolos": [
      [
@@ -324,82 +324,72 @@
    "pista": "Trace a altura de A até BC e repare que ela passa por D.",
    "passos": [
     {
-     "faz": "Ache cos β",
+     "faz": "Ache cos β pela relação fundamental",
      "conta": "cos² β = 1 − (√6/4)² → cos² β = 1 − 6/16 = 10/16 → cos β = √10/4",
-     "porque": "β é agudo, então o cosseno é positivo.",
+     "porque": "O enunciado dá sen β = √6/4. A relação fundamental sen² β + cos² β = 1 vale para qualquer ângulo, então cos² β = 1 − sen² β. β é agudo (menor que 90°), então o cosseno é positivo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache BM e DM no triângulo DMB",
-     "conta": "BM = 2 · √10/4 = √10/2 | DM = 2 · √6/4 = √6/2",
-     "porque": "DMB é retângulo em M com hipotenusa DB = 2. BM é adjacente a β e DM é oposto.",
+     "conta": "BM = 2 × √10/4 = √10/2 | DM = 2 × √6/4 = √6/2",
+     "porque": "Chame de M o ponto médio de BC. No isósceles DBC (DB = DC) a altura que sai de D cai em M, e no isósceles ABC (AB = AC) a altura que sai de A cai no mesmo M; por isso A, D e M ficam na mesma reta, perpendicular a BC. O triângulo DMB é retângulo em M, com hipotenusa (o lado de frente para o ângulo reto) DB = 2 cm. Cosseno = cateto adjacente/hipotenusa e seno = cateto oposto/hipotenusa: BM encosta em β, então BM = 2 × cos β; DM fica de frente para β, então DM = 2 × sen β.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache AM no triângulo AMB",
-     "conta": "AM² = 4² − (√10/2)² → AM² = 16 − 10/4 = 54/4 → AM = (3√6)/2",
-     "porque": "AMB é retângulo em M com hipotenusa AB = 4 e cateto BM = √10/2.",
+     "conta": "AM² = 4² − (√10/2)² → AM² = 16 − 10/4 = 54/4 → AM = √54/2 = (3√6)/2",
+     "porque": "AMB é retângulo em M, com hipotenusa AB = 4 cm e cateto BM = √10/2. Pelo teorema de Pitágoras (hipotenusa² = soma dos quadrados dos catetos), AM² = AB² − BM². E √54 = 3√6, porque 54 = 9 × 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia as áreas",
-     "conta": "(√10 · (3√6)/2)/2 − (√10 · √6/2)/2 → (√10 · √6)/2 → √60/2 = √15",
-     "porque": "As duas áreas têm a mesma base BC = 2 · BM = √10, então basta usar a diferença das alturas, AM − DM = √6. E √60 = 2√15.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "área de ABDC = √15 cm² → alternativa E",
-     "porque": "É a área do quadrilátero, já descontado o triângulo DBC.",
+     "conta": "BC = 2 × √10/2 = √10 | área = (√10 × (3√6)/2)/2 − (√10 × √6/2)/2 → área = (√10 × √6)/2 → área = √60/2 = √15",
+     "porque": "Área de triângulo = (base × altura)/2. A área de ABDC é a de ABC menos a de DBC. As duas têm a mesma base BC = 2 × BM, e as alturas AM e DM diferem em (3√6)/2 − √6/2 = √6. E √60 = √(4 × 15) = 2√15: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — a área do quadrilátero ABDC é √15 cm²",
-   "checagem": "Pelos triângulos ABD e ACD, que são iguais: área de ABDC = 2 · (AD · BM)/2 = AD · BM, com AD = AM − DM = √6 e BM = √10/2. Dá √6 · √10/2 = √60/2 = √15.",
+   "checagem": "Pelos triângulos ABD e ACD, que são iguais: área de ABDC = 2 × (AD × BM)/2 = AD × BM, com AD = AM − DM = √6 e BM = √10/2. Dá √6 × √10/2 = √60/2 = √15.",
    "erradas": {
-    "A": "√35 não confere: dá cerca de 5,92 cm², mais que a área do triângulo ABC inteiro, (√10 · (3√6)/2)/2 = (3√15)/2 ≈ 5,81 cm²; o quadrilátero é parte dele.",
+    "A": "√35 não confere: dá cerca de 5,92 cm², mais que a área do triângulo ABC inteiro, (√10 × (3√6)/2)/2 = (3√15)/2 ≈ 5,81 cm²; o quadrilátero é parte dele.",
     "B": "6 não confere: é mais que os (3√15)/2 ≈ 5,81 cm² do triângulo ABC inteiro, que contém o quadrilátero.",
-    "C": "4 não confere: 4 = √16, e a diferença das áreas dá (√10 · √6)/2 = √15 ≈ 3,87.",
-    "D": "√5 não confere: exigiria AM − DM = √2 na fórmula (√10 · (AM − DM))/2, mas AM − DM = (3√6)/2 − √6/2 = √6."
+    "C": "4 não confere: 4 = √16, e a diferença das áreas dá (√10 × √6)/2 = √15 ≈ 3,87.",
+    "D": "√5 não confere: exigiria AM − DM = √2 na fórmula (√10 × (AM − DM))/2, mas AM − DM = (3√6)/2 − √6/2 = √6."
    },
-   "armadilha": "A área do triângulo DBC usa o ângulo β em B, entre BD e BC: não use (1/2) · DB · DC · sen β, porque β não é o ângulo entre DB e DC.",
+   "armadilha": "Usar (1/2) × DB × DC × sen β para a área de DBC: β fica em B, entre BD e BC, e não entre DB e DC. Essa conta dá √6/2 para DBC e (3√15)/2 − √6/2 ≈ 4,58 cm² para ABDC, valor que nem está entre as alternativas; o certo é √15 ≈ 3,87 cm².",
    "alerta": "",
    "essencial": {
     "pede": "A área do quadrilátero côncavo ABDC.",
-    "chave": "Área de ABC menos área de DBC, com base comum BC = √10 e alturas AM = (3√6)/2 e DM = √6/2: (√10 · √6)/2 = √15.",
+    "chave": "Área de ABC menos área de DBC, com base comum BC = √10 e alturas AM = (3√6)/2 e DM = √6/2: (√10 × √6)/2 = √15.",
     "cuidado": "Ache cos β para ter BC; e confira qual é o ângulo entre os lados que você usa na fórmula com seno."
    }
   },
   "caminhos": [
    {
     "nome": "dois triângulos iguais",
-    "ideia": "ABDC = ABD + ACD = 2 · (AD · BM)/2, com AD = √6 e BM = √10/2."
+    "ideia": "ABDC = ABD + ACD = 2 × (AD × BM)/2, com AD = √6 e BM = √10/2."
    }
   ],
   "quadro": [
    {
-    "linha": "cos β = √(1 − 6/16) = √10/4",
+    "linha": "cos β = √10/4",
     "nota": "relação fundamental"
    },
    {
-    "linha": "BC = 2 · 2 · √10/4 = √10",
-    "nota": "dobro de BM"
-   },
-   {
-    "linha": "DM = 2 · √6/4 = √6/2",
+    "linha": "DM = 2 × √6/4 = √6/2",
     "nota": "altura de DBC"
    },
    {
-    "linha": "AM² = 16 − 10/4 → AM = (3√6)/2",
+    "linha": "AM = √54/2 = (3√6)/2",
     "nota": "Pitágoras no AMB"
    },
    {
-    "linha": "área = (√10 · ((3√6)/2 − √6/2))/2",
-    "nota": "diferença das áreas"
+    "linha": "BC = 2 × √10/2 = √10",
+    "nota": "dobro de BM"
    },
    {
     "linha": "área = √60/2 = √15",
-    "nota": "simplificar"
+    "nota": "ABC menos DBC"
    }
   ],
   "visual": null,
@@ -412,6 +402,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

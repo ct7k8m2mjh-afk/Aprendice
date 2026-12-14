@@ -124,7 +124,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "A escada é a mesma nas duas posições: a hipotenusa vale L nas duas. O que muda é a distância do pé à parede, que é o cateto adjacente ao ângulo com o piso: L · cos 30° na primeira posição e L · cos 60° na segunda. A diferença entre elas é o deslocamento de 4 m.",
+    "texto": "A escada é a mesma nas duas posições: a hipotenusa vale L nas duas. O que muda é a distância do pé à parede, que é o cateto adjacente ao ângulo com o piso: L × cos 30° na primeira posição e L × cos 60° na segunda. A diferença entre elas é o deslocamento de 4 m.",
     "formulas": [
      "cateto adjacente = hipotenusa × cos do ângulo",
      "cos 30° = √3/2 | cos 60° = 1/2",
@@ -149,37 +149,31 @@
    "passos": [
     {
      "faz": "Escreva as duas distâncias à parede",
-     "conta": "d₁ = L · √3/2 | d₂ = L · 1/2",
-     "porque": "O piso é o cateto adjacente ao ângulo que a escada faz com ele, e a escada é a hipotenusa.",
+     "conta": "d₁ = L × cos 30° → d₁ = L × √3/2 | d₂ = L × cos 60° → d₂ = L × 1/2",
+     "porque": "d₁ é a distância do pé à parede na 1ª posição (30°) e d₂ na 2ª (60°). Ela é o cateto encostado no ângulo com o piso (cateto adjacente), e a escada é a hipotenusa: cos = adjacente/hipotenusa, então adjacente = L × cos. cos 30° = √3/2 e cos 60° = 1/2 (valores de tabela).",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a diferença a 4 m",
-     "conta": "L · √3/2 − L · 1/2 = 4 → L(√3 − 1)/2 = 4 → L = 8/(√3 − 1)",
-     "porque": "Mais deitada (30°), a escada fica mais longe da parede; a diferença é o trecho de 4 m da figura.",
+     "conta": "L × √3/2 − L × 1/2 = 4 → L × (√3 − 1)/2 = 4 → L = 8/(√3 − 1)",
+     "porque": "Mais deitada (30°), a escada fica mais longe da parede; a diferença é o trecho de 4 m da figura. O 2 que divide passa multiplicando e o (√3 − 1) passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Use √3 = 1,7",
      "conta": "L = 8/(1,7 − 1) → L = 8/0,7 → L ≈ 11,4 m",
-     "porque": "A prova manda usar 1,7.",
+     "porque": "A prova manda usar √3 = 1,7. A mais próxima de 11,4 m é 11 m, alternativa A; com √3 exato, L ≈ 10,9 m, também perto de 11.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "L ≈ 11,4 m → alternativa A (11 m)",
-     "porque": "A mais próxima de 11,4 m é 11 m; com √3 exato, L ≈ 10,9 m, também perto de 11.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — aproximadamente 11 m",
-   "checagem": "Com L = 11: d₁ = 11 · 0,85 = 9,35 m e d₂ = 11 · 0,5 = 5,5 m; a diferença é 3,85 m, perto dos 4 m. Com 13 m a diferença já seria 4,55 m.",
+   "checagem": "Com L = 11: d₁ = 11 × 0,85 = 9,35 m e d₂ = 11 × 0,5 = 5,5 m, e a diferença é 3,85 m, perto dos 4 m. Com 13 m a diferença já seria 4,55 m.",
    "erradas": {
-    "B": "13 m não confere: L(1,7 − 1)/2 = 13 · 0,35 = 4,55 m, longe dos 4 m.",
-    "C": "16 m não confere: 16 · 0,35 = 5,6 m de deslocamento, e não 4 m.",
-    "D": "18 m não confere: 18 · 0,35 = 6,3 m de deslocamento, e não 4 m."
+    "B": "13 m não confere: 13 × (1,7 − 1)/2 = 13 × 0,35 = 4,55 m de deslocamento, e não 4 m.",
+    "C": "16 m não confere: 16 × (1,7 − 1)/2 = 16 × 0,35 = 5,6 m de deslocamento, e não 4 m.",
+    "D": "18 m não confere: 18 × (1,7 − 1)/2 = 18 × 0,35 = 6,3 m de deslocamento, e não 4 m."
    },
-   "armadilha": "O dado é a diferença entre as duas distâncias à parede, não uma das distâncias; é preciso escrever as duas com o mesmo L e subtrair.",
+   "armadilha": "Tomar os 4 m como a distância do pé à parede na segunda posição: L = 4/cos 60° = 8 m, que nem está nas alternativas. Os 4 m são a diferença L × cos 30° − L × cos 60°, e L ≈ 11 m.",
    "alerta": "",
    "essencial": {
     "pede": "O comprimento L da escada, sabendo que o pé dela se desloca 4 m ao passar de 30° para 60°.",
@@ -195,19 +189,23 @@
   ],
   "quadro": [
    {
-    "linha": "d₁ = L · √3/2 | d₂ = L · 1/2",
-    "nota": "cateto adjacente = L × cos"
+    "linha": "d₁ = L × √3/2",
+    "nota": "cos 30° = √3/2"
    },
    {
-    "linha": "L · √3/2 − L · 1/2 = 4",
+    "linha": "d₂ = L × 1/2",
+    "nota": "cos 60° = 1/2"
+   },
+   {
+    "linha": "L × √3/2 − L × 1/2 = 4",
     "nota": "diferença das distâncias"
    },
    {
-    "linha": "L(√3 − 1)/2 = 4 → L = 8/(√3 − 1)",
+    "linha": "L = 8/(√3 − 1)",
     "nota": "o 2 passa multiplicando, o (√3 − 1) passa dividindo"
    },
    {
-    "linha": "L = 8/0,7 ≈ 11,4",
+    "linha": "L = 8/0,7",
     "nota": "com √3 = 1,7"
    }
   ],
@@ -221,7 +219,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2a85434d": {
   "n": "39",

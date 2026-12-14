@@ -440,8 +440,8 @@
    "antes": {
     "texto": "Trace a vertical que sobe de V pelo lado esquerdo de Q2: ela divide β em dois ângulos, um até VA e outro até VB, cujas tangentes saem das medidas dos quadrados. Esses dois ângulos e 180° − β somam 180°, então a relação dada no enunciado se aplica a eles. Como tg(180° − β) = −tg β, sobra uma equação de 1.º grau em tg β.",
     "formulas": [
-     "tg α + tg β + tg γ = tg α · tg β · tg γ, se α + β + γ = 180°",
-     "tg do ângulo com a vertical = deslocamento horizontal ÷ deslocamento vertical",
+     "tg α + tg β + tg γ = tg α × tg β × tg γ, se α + β + γ = 180°",
+     "tg do ângulo com a vertical = deslocamento horizontal/deslocamento vertical",
      "tg(180° − β) = −tg β"
     ],
     "simbolos": [
@@ -468,43 +468,37 @@
     {
      "faz": "Localize A e B a partir de V",
      "conta": "A: 2 + 5 = 7 à direita, 3 + 5 = 8 acima | B: 4 − 2 = 2 à esquerda, 2 + 4 = 6 acima",
-     "porque": "Q5 fica sobre Q3 e começa no lado direito de Q2; Q4 fica sobre Q2 com o lado direito alinhado ao de Q2, então passa 2 cm para a esquerda de V.",
+     "porque": "Pela figura, Q5 fica sobre Q3 e começa no lado direito de Q2; Q4 fica sobre Q2 com o lado direito alinhado ao de Q2, então passa 2 cm para a esquerda de V.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache as tangentes com a vertical",
      "conta": "tg θ₁ = 7/8 | tg θ₂ = 2/6 = 1/3",
-     "porque": "Em cada triângulo retângulo com a vertical, o cateto oposto ao ângulo é o deslocamento horizontal e o adjacente é o vertical.",
+     "porque": "θ₁ é o ângulo entre a vertical que sobe de V e o segmento VA; θ₂, entre essa vertical e VB. Em cada triângulo retângulo com a vertical, o cateto oposto ao ângulo é o deslocamento horizontal e o adjacente é o vertical: tangente = oposto/adjacente.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a relação a θ₁, θ₂ e 180° − β",
-     "conta": "7/8 + 1/3 − t = (7/8)·(1/3)·(−t) → 29/24 − t = −7t/24",
-     "porque": "β = θ₁ + θ₂, então θ₁ + θ₂ + (180° − β) = 180°; e a tangente de 180° − β é −t.",
+     "conta": "7/8 + 1/3 − t = (7/8) × (1/3) × (−t) → 29/24 − t = −7t/24",
+     "porque": "Chame tg β de t. Como β = θ₁ + θ₂, os ângulos θ₁, θ₂ e 180° − β somam 180°, e a relação do enunciado vale para eles. A tangente de 180° − β é −t (ângulos suplementares têm tangentes opostas). 7/8 + 1/3 = 21/24 + 8/24 = 29/24.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole t",
      "conta": "29/24 = t − 7t/24 → 29/24 = 17t/24 → t = 29/17",
-     "porque": "O −t passa para a esquerda e o −7t/24 para a direita; com o mesmo denominador 24, ele se cancela.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "tg β = 29/17 → alternativa A",
-     "porque": "A questão pede tg β, e é esse o valor de t.",
+     "porque": "O −t passa para a esquerda e o −7t/24 para a direita; com o mesmo denominador 24, ele se cancela. A questão pede tg β = t = 29/17, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 29/17",
-   "checagem": "Pela calculadora: arctg(7/8) ≈ 41,2° e arctg(1/3) ≈ 18,4°, então β ≈ 59,6°, e tg 59,6° ≈ 1,706, que é 29 ÷ 17 ≈ 1,706.",
+   "checagem": "Pela calculadora: arctg(7/8) ≈ 41,19° e arctg(1/3) ≈ 18,43°, então β ≈ 59,62°, e tg 59,62° ≈ 1,706, que é 29/17 ≈ 1,706.",
    "erradas": {
     "B": "23/11 não confere: 23/11 ≈ 2,09 é a tangente de cerca de 64,4°, mas β ≈ 41,2° + 18,4° = 59,6°.",
     "C": "19/7 não confere: 19/7 ≈ 2,71 é a tangente de cerca de 69,8°, longe dos 59,6° de β.",
     "D": "11/7 não confere: 11/7 ≈ 1,57 é a tangente de cerca de 57,5°, e β ≈ 59,6°.",
     "E": "7/5 não confere: 7/5 = 1,4 é a tangente de cerca de 54,5°, e β ≈ 59,6°."
    },
-   "armadilha": "A relação do enunciado precisa de três ângulos que somem 180°: o terceiro é 180° − β, cuja tangente é −tg β.",
+   "armadilha": "Usar +tg β para o terceiro ângulo: a equação vira 29/24 + t = 7t/24 e dá t = −29/17, negativo, que não está entre as alternativas. O terceiro ângulo é 180° − β, e tg(180° − β) = −tg β.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de tg β, com β = AV̂B, a partir das medidas dos quatro quadrados.",
@@ -515,21 +509,17 @@
   "caminhos": [
    {
     "nome": "tangente da soma",
-    "ideia": "tg(θ₁ + θ₂) = (tg θ₁ + tg θ₂)/(1 − tg θ₁ · tg θ₂) = (29/24)/(17/24) = 29/17."
+    "ideia": "tg(θ₁ + θ₂) = (tg θ₁ + tg θ₂)/(1 − tg θ₁ × tg θ₂) = (29/24)/(17/24) = 29/17."
    }
   ],
   "quadro": [
    {
-    "linha": "A: (7, 8) | B: (−2, 6)",
-    "nota": "posições a partir de V, em cm"
-   },
-   {
-    "linha": "tg θ₁ = 7/8 | tg θ₂ = 2/6 = 1/3",
+    "linha": "tg θ₁ = 7/8",
     "nota": "horizontal sobre vertical"
    },
    {
-    "linha": "7/8 + 1/3 − t = −(7/24)t",
-    "nota": "relação com θ₁, θ₂ e 180° − β"
+    "linha": "tg θ₂ = 2/6 = 1/3",
+    "nota": "horizontal sobre vertical"
    },
    {
     "linha": "29/24 − t = −7t/24",
@@ -554,7 +544,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1612d932": {
   "n": "19",

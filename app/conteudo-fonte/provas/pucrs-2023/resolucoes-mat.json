@@ -478,26 +478,26 @@
    "passos": [
     {
      "faz": "Calcule a área do triângulo BDC",
-     "conta": "(4 · 4 · sen 45°)/2 = (16 · √2/2)/2 → 4√2",
-     "porque": "Você conhece dois lados (BD e DC) e o ângulo entre eles, exatamente o que a fórmula com seno pede.",
+     "conta": "(4 × 4 × sen 45°)/2 = (16 × √2/2)/2 → 4√2",
+     "porque": "A área de um triângulo com dois lados e o ângulo entre eles é (a × b × sen θ)/2. Aqui BD = DC = 4 dam (enunciado) e o ângulo entre eles é 45° (figura), com sen 45° = √2/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache BC² pela lei dos cossenos",
-     "conta": "BC² = 16 + 16 − 2 · 4 · 4 · √2/2 → BC² = 32 − 16√2",
-     "porque": "BC é o lado oposto ao ângulo de 45° no triângulo BDC; não precisa tirar a raiz, porque a área do outro triângulo usa BC².",
+     "conta": "BC² = 4² + 4² − 2 × 4 × 4 × cos 45° → BC² = 16 + 16 − 32 × √2/2 → BC² = 32 − 16√2",
+     "porque": "A lei dos cossenos dá o lado oposto a um ângulo a partir dos dois lados que o formam: BC é oposto ao ângulo de 45° entre BD = 4 e DC = 4, e cos 45° = √2/2. Não tire a raiz: a área do outro triângulo usa BC².",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do triângulo ABC",
-     "conta": "2 · AB² = 32 − 16√2 → AB² = 16 − 8√2 → área = AB²/2 = 8 − 4√2",
-     "porque": "ABC é retângulo em A com AB = AC; por Pitágoras, AB² + AC² = BC², e a área é cateto vezes cateto sobre 2.",
+     "conta": "2 × AB² = 32 − 16√2 → AB² = (32 − 16√2)/2 = 16 − 8√2 | área ABC = AB²/2 = 8 − 4√2",
+     "porque": "ABC é retângulo em A (marca na figura) com AB = AC: por Pitágoras, AB² + AC² = BC², isto é, 2 × AB² = BC²; divida por 2. A área é cateto × cateto sobre 2, e AB × AC = AB².",
      "tipo": "calcular"
     },
     {
      "faz": "Some as duas áreas",
-     "conta": "4√2 + (8 − 4√2) = 8 dam² → alternativa C",
-     "porque": "O terreno é a união dos dois triângulos; os termos com √2 se anulam.",
+     "conta": "4√2 + (8 − 4√2) = 8 dam²",
+     "porque": "O terreno é a união dos dois triângulos; os termos com √2 se anulam: 8 dam², a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -508,40 +508,36 @@
     "B": "4√2 sai de calcular só o triângulo BDC e esquecer o triângulo ABC, que acrescenta 8 − 4√2 ≈ 2,34 dam².",
     "D": "8√2 sai de dobrar a área do BDC (2 × 4√2), como se ABC fosse igual a ele; ABC mede só 8 − 4√2 ≈ 2,34 dam²."
    },
-   "armadilha": "O triângulo ABC não é igual ao BDC: seus catetos não medem 4, e a área dele vem de BC², que você tira da lei dos cossenos.",
+   "armadilha": "Achar que o triângulo ABC é igual ao BDC e dobrar a área, 2 × 4√2 = 8√2 (alternativa D). Os catetos de ABC não medem 4: a área dele vem de BC², pela lei dos cossenos, e vale 8 − 4√2.",
    "alerta": "",
    "essencial": {
     "pede": "A área do terreno ABDC.",
-    "chave": "Diagonal BC: área BDC = 4√2 e área ABC = BC²/4 = 8 − 4√2; soma 8.",
+    "chave": "Diagonal BC: área BDC = 4√2 | área ABC = BC²/4 = 8 − 4√2 | soma = 8.",
     "cuidado": "Não tire a raiz de BC²: a área do triângulo retângulo isósceles usa o quadrado direto."
    }
   },
   "caminhos": [
    {
     "nome": "altura do BDC",
-    "ideia": "A altura do BDC relativa a BD vale 4 · sen 45° = 2√2, área 4 · 2√2/2 = 4√2; o resto segue igual."
+    "ideia": "A altura do BDC relativa a BD vale 4 × sen 45° = 2√2 | área = (4 × 2√2)/2 = 4√2. O resto segue igual."
    }
   ],
   "quadro": [
    {
-    "linha": "área BDC = (4 · 4 · √2/2)/2 = 4√2",
-    "nota": "dois lados e o ângulo entre eles"
+    "linha": "4√2",
+    "nota": "área com dois lados e o ângulo"
    },
    {
-    "linha": "BC² = 16 + 16 − 16√2 = 32 − 16√2",
+    "linha": "BC² = 32 − 16√2",
     "nota": "lei dos cossenos"
    },
    {
-    "linha": "AB² = (32 − 16√2)/2 = 16 − 8√2",
-    "nota": "Pitágoras com AB = AC"
+    "linha": "área ABC = AB²/2 = 8 − 4√2",
+    "nota": "área de ABC"
    },
    {
-    "linha": "área ABC = (16 − 8√2)/2 = 8 − 4√2",
-    "nota": "(cateto × cateto)/2"
-   },
-   {
-    "linha": "4√2 + 8 − 4√2 = 8",
-    "nota": "os radicais se cancelam"
+    "linha": "4√2 + (8 − 4√2) = 8 dam²",
+    "nota": "soma das áreas"
    }
   ],
   "visual": null,
@@ -554,7 +550,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6b2c8df8": {
   "n": "13",

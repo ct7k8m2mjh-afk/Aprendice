@@ -358,8 +358,8 @@
    "antes": {
     "texto": "α não está num triângulo retângulo pronto, mas é a diferença entre dois ângulos que estão: o ângulo de AP com o lado AD e o de AQ com o lado AD. Cada um tem tangente fácil de ler no retângulo. A tangente da diferença junta as duas.",
     "formulas": [
-     "tg(x − y) = (tg x − tg y) ÷ (1 + tg x · tg y)",
-     "tg = cateto oposto ÷ cateto adjacente"
+     "tg(x − y) = (tg x − tg y)/(1 + tg x × tg y)",
+     "tg = cateto oposto/cateto adjacente"
     ],
     "simbolos": [
      [
@@ -387,7 +387,7 @@
     {
      "faz": "Tangente do ângulo de AP com AD",
      "conta": "tg x = 6/2 → tg x = 3",
-     "porque": "Baixando de P até AD, o triângulo tem altura AB = 6 e base BP = 2.",
+     "porque": "x é o ângulo em A entre AD e AP. Baixando a perpendicular de P até AD, o pé fica a 2 de A (a mesma medida de BP) e a altura é AB = 6: o cateto oposto a x é 6 e o adjacente é 2. Tangente é cateto oposto/cateto adjacente.",
      "tipo": "calcular"
     },
     {
@@ -398,31 +398,25 @@
     },
     {
      "faz": "Aplique a tangente da diferença",
-     "conta": "tg α = (3 − 3/4)/(1 + 3 · 3/4) → tg α = (9/4)/(13/4) → tg α = 9/13",
-     "porque": "α = x − y. Os quartos de cima e de baixo se cancelam.",
+     "conta": "tg α = (tg x − tg y)/(1 + tg x × tg y) → tg α = (3 − 3/4)/(1 + 3 × 3/4) → tg α = (9/4)/(13/4) → tg α = 9/13",
+     "porque": "α = x − y, porque AQ fica entre AD e AP. A tangente de uma diferença de ângulos é (tg x − tg y)/(1 + tg x × tg y). Os quartos de cima e de baixo se cancelam: tg α = 9/13, alternativa E.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "tg α = 9/13 → alternativa E",
-     "porque": "É o valor pedido.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 9/13",
-   "checagem": "Pelos ângulos: arctg 3 ≈ 71,57° e arctg 0,75 ≈ 36,87°; a diferença é ≈ 34,70°, cuja tangente é ≈ 0,692 = 9/13. Fecha.",
+   "checagem": "Pelos ângulos: arctg 3 ≈ 71,57° e arctg 0,75 ≈ 36,87°, e a diferença ≈ 34,70° tem tangente ≈ 0,692 = 9/13. Fecha.",
    "erradas": {
-    "A": "13/9 sai de inverter a fração da tangente da diferença: (1 + tg x · tg y)/(tg x − tg y) = (13/4)/(9/4) = 13/9. Isso é a cotangente de α.",
-    "B": "7/13 não confere: 7/13 ≈ 0,538 corresponde a um ângulo de ≈ 28,3°, e α mede ≈ 34,7°.",
-    "C": "13/7 não confere: 13/7 ≈ 1,857 corresponde a ≈ 61,7°, quase o dobro de α.",
-    "D": "13/6 não confere: 13/6 ≈ 2,167 corresponde a ≈ 65,2°, e α mede ≈ 34,7°."
+    "A": "13/9 sai de inverter a fração da tangente da diferença: (1 + tg x × tg y)/(tg x − tg y) = (13/4)/(9/4) = 13/9. Isso é a cotangente de α, não a tangente.",
+    "B": "7/13 não confere: x = α + y, então com tg α = 7/13 o ângulo de AP com AD teria tangente (7/13 + 3/4)/(1 − 7/13 × 3/4) ≈ 2,16, e ela vale 6/2 = 3.",
+    "C": "13/7 não confere: x = α + y, então com tg α = 13/7 o ângulo de AP com AD teria tangente (13/7 + 3/4)/(1 − 13/7 × 3/4) ≈ −6,64, negativa, e ela vale 6/2 = 3.",
+    "D": "13/6 não confere: x = α + y, então com tg α = 13/6 o ângulo de AP com AD teria tangente (13/6 + 3/4)/(1 − 13/6 × 3/4) ≈ −4,67, negativa, e ela vale 6/2 = 3."
    },
-   "armadilha": "α não é ângulo de triângulo retângulo; quem tenta ler oposto sobre adjacente direto na figura erra. Ele é a diferença de dois ângulos que têm tangente conhecida.",
+   "armadilha": "Trocar numerador e denominador na fórmula da tangente da diferença: (1 + 3 × 3/4)/(3 − 3/4) = 13/9, alternativa A, que é a cotangente de α. O certo é tg x − tg y em cima, e tg α = 9/13.",
    "alerta": "",
    "essencial": {
     "pede": "A tangente do ângulo PAQ no retângulo de lados 4 e 6, com P e Q pontos médios.",
     "chave": "tg α = tg(x − y) com tg x = 3 e tg y = 3/4, que dá 9/13.",
-    "cuidado": "Na fórmula da diferença, o denominador é 1 + tg x · tg y; trocar numerador e denominador dá a cotangente."
+    "cuidado": "Na fórmula da diferença, o denominador é 1 + tg x × tg y. Trocar numerador e denominador dá a cotangente."
    }
   },
   "caminhos": [
@@ -433,7 +427,7 @@
   ],
   "quadro": [
    {
-    "linha": "tg x = 6/2 = 3",
+    "linha": "tg x = 6/2",
     "nota": "ângulo de AP com AD"
    },
    {
@@ -441,8 +435,12 @@
     "nota": "ângulo de AQ com AD"
    },
    {
-    "linha": "tg α = (3 − 3/4)/(1 + 3 · 3/4)",
+    "linha": "tg α = (tg x − tg y)/(1 + tg x × tg y)",
     "nota": "tangente da diferença"
+   },
+   {
+    "linha": "tg α = (3 − 3/4)/(1 + 3 × 3/4)",
+    "nota": "substitui"
    },
    {
     "linha": "tg α = (9/4)/(13/4)",
@@ -463,7 +461,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P44428a4e": {
   "n": "14",

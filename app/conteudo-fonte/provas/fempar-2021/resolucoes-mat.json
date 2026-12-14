@@ -421,10 +421,10 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Ligue o centro grande aos centros de dois círculos pequenos vizinhos. Cada um desses segmentos mede R + r, porque os círculos se tangenciam por fora. Os dois centros pequenos ficam a 2r um do outro. São 12 círculos em volta, então o ângulo entre dois vizinhos é 360° ÷ 12 = 30°. A altura desse triângulo isósceles divide o ângulo em dois de 15° e forma um triângulo retângulo.",
+    "texto": "Ligue o centro grande aos centros de dois círculos pequenos vizinhos. Cada um desses segmentos mede R + r, porque os círculos se tangenciam por fora. Os dois centros pequenos ficam a 2r um do outro. São 12 círculos em volta, então o ângulo entre dois vizinhos é 360°/12 = 30°. A altura desse triângulo isósceles divide o ângulo em dois de 15° e forma um triângulo retângulo.",
     "formulas": [
      "distância entre centros de círculos tangentes por fora = soma dos raios",
-     "sen θ = cateto oposto ÷ hipotenusa"
+     "sen θ = cateto oposto/hipotenusa"
     ],
     "simbolos": [
      [
@@ -446,43 +446,37 @@
     {
      "faz": "Ache o ângulo central entre vizinhos",
      "conta": "360°/12 = 30°",
-     "porque": "Os 12 centros pequenos estão igualmente espalhados em volta do centro grande.",
+     "porque": "Os 12 centros pequenos ficam igualmente espalhados em volta do centro grande, e a volta toda tem 360°.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o triângulo retângulo",
      "conta": "hipotenusa: R + r | cateto oposto a 15°: r",
-     "porque": "A altura do triângulo isósceles divide o ângulo de 30° em dois de 15° e o lado 2r em duas metades r. O ângulo reto fica no ponto de tangência entre os dois pequenos.",
+     "porque": "Ligue o centro grande aos centros de dois pequenos vizinhos: cada segmento mede R + r, porque círculos que se tocam por fora têm os centros à distância da soma dos raios; os dois centros pequenos ficam a r + r = 2r. A altura desse triângulo isósceles divide o 30° em dois de 15° e o lado 2r em duas metades r; o ângulo reto fica no ponto onde os dois pequenos se tocam.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva o seno de 15°",
-     "conta": "sen 15° = r/(R + r) → r = R·sen 15° + r·sen 15°",
-     "porque": "Cateto oposto r sobre hipotenusa R + r. Multiplicando em cruz e distribuindo, aparece r dos dois lados.",
+     "conta": "sen 15° = r/(R + r) → r = R × sen 15° + r × sen 15°",
+     "porque": "Seno = cateto oposto/hipotenusa: oposto r, hipotenusa R + r. Multiplicando em cruz e distribuindo, aparece r dos dois lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole r",
-     "conta": "r − r·sen 15° = R·sen 15° → r(1 − sen 15°) = R·sen 15° → r = (R·sen 15°)/(1 − sen 15°)",
-     "porque": "Junte os termos com r de um lado, ponha r em evidência e divida.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "r = (R·sen 15°)/(1 − sen 15°) → alternativa C",
-     "porque": "É a expressão da alternativa C.",
+     "conta": "r − r × sen 15° = R × sen 15° → r(1 − sen 15°) = R × sen 15° → r = (R × sen 15°)/(1 − sen 15°)",
+     "porque": "Junte os termos com r de um lado, ponha r em evidência e divida. É a expressão da alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — r = (R·sen 15°)/(1 − sen 15°)",
+   "resposta": "Alternativa C — r = (R × sen 15°)/(1 − sen 15°)",
    "checagem": "Teste com números: para R = 1, sen 15° ≈ 0,2588 dá r ≈ 0,3492. Então R + r ≈ 1,3492 e a distância entre dois centros pequenos vizinhos é 2 × 1,3492 × sen 15° ≈ 0,6984, igual a 2r. Os pequenos se tocam, como pede o enunciado.",
    "erradas": {
-    "A": "Sai de usar o ângulo inteiro de 30° no triângulo retângulo: r = (R + r)·sen 30° dá r = R. Com r = R cabem só 6 círculos em volta, não 12.",
-    "B": "Sai de usar tangente: r = (R + r)·tg 15°. Isso trataria R + r como cateto, mas R + r é a hipotenusa, oposta ao ângulo reto.",
-    "D": "Sai de medir a distância entre centros como R − r: r = (R − r)·sen 15° dá r(1 + sen 15°) = R·sen 15°. Os círculos se tocam por fora, então a distância é R + r.",
-    "E": "Não confere: para R = 1 dá r ≈ 0,732, e então 2(1 + 0,732)·sen 15° ≈ 0,897, longe de 2r ≈ 1,464. Os pequenos não ficariam tangentes."
+    "A": "(R × sen 30°)/(1 − sen 30°) sai de usar o ângulo inteiro de 30° no triângulo retângulo: r = (R + r) × sen 30°. Como sen 30° = 1/2, isso dá r = R, e com r = R cabem só 6 círculos em volta, não 12.",
+    "B": "(R × tg 15°)/(1 − tg 15°) sai de usar a tangente: r = (R + r) × tg 15°. Isso trataria R + r como cateto, mas R + r é a hipotenusa, oposta ao ângulo reto.",
+    "D": "(R × sen 15°)/(1 + sen 15°) sai de medir a distância entre centros como R − r: r = (R − r) × sen 15° dá r(1 + sen 15°) = R × sen 15°. Os círculos se tocam por fora, então a distância é R + r.",
+    "E": "(R × (1 − tg 30°))/tg 30° não confere: para R = 1 dá r ≈ 0,732, e a distância entre dois centros pequenos vizinhos seria 2 × (1 + 0,732) × sen 15° ≈ 0,897, menor que 2r ≈ 1,464: os pequenos ficariam um sobre o outro, em vez de só se tocarem."
    },
-   "armadilha": "Usar o ângulo de 30° inteiro: o triângulo retângulo tem metade dele, 15°.",
+   "armadilha": "Usar o ângulo de 30° inteiro no triângulo retângulo: sen 30° = r/(R + r) leva à alternativa A, que dá r = R. O triângulo retângulo tem metade do ângulo, 15°.",
    "alerta": "",
    "essencial": {
     "pede": "O raio r dos 12 círculos pequenos em função do raio R do central.",
@@ -493,25 +487,25 @@
   "caminhos": [
    {
     "nome": "eliminação por caso",
-    "ideia": "Com 12 círculos o pequeno é menor que o central; teste R = 1 em cada alternativa e verifique se 2(R + r)·sen 15° = 2r: só a C passa."
+    "ideia": "Com 12 círculos o pequeno é menor que o central. Teste R = 1 em cada alternativa e verifique se 2 × (R + r) × sen 15° = 2r: só a alternativa C passa."
    }
   ],
   "quadro": [
    {
-    "linha": "360°/12 = 30° → 15°",
-    "nota": "ângulo do triângulo retângulo"
+    "linha": "360°/12 = 30°",
+    "nota": "ângulo entre vizinhos"
    },
    {
     "linha": "sen 15° = r/(R + r)",
-    "nota": "oposto ÷ hipotenusa"
+    "nota": "oposto sobre hipotenusa"
    },
    {
-    "linha": "r(1 − sen 15°) = R·sen 15°",
+    "linha": "r(1 − sen 15°) = R × sen 15°",
     "nota": "r em evidência"
    },
    {
-    "linha": "r = (R·sen 15°)/(1 − sen 15°)",
-    "nota": "resposta"
+    "linha": "r = (R × sen 15°)/(1 − sen 15°)",
+    "nota": "r em função de R"
    }
   ],
   "visual": null,
@@ -524,7 +518,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P562e193b": {
   "n": "73",

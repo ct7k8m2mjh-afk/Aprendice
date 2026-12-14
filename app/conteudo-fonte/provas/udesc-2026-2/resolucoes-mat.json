@@ -330,45 +330,39 @@
    "pista": "Escreva cada lado em função do seno do ângulo oposto e some os quadrados.",
    "passos": [
     {
-     "faz": "Escreva os lados",
+     "faz": "Escreva os lados pela lei dos senos",
      "conta": "a = 2 sen α | b = 2 sen β | c = 2 sen γ",
-     "porque": "Lei dos senos com R = 1.",
-     "tipo": "localizar"
+     "porque": "Lei dos senos: em um triângulo inscrito numa circunferência de raio R, cada lado dividido pelo seno do ângulo oposto dá 2R. Pela figura, a = BC fica de frente para α, b = AC para β e c = AB para γ, e o enunciado dá R = 1; então cada lado é 2 vezes o seno do ângulo oposto.",
+     "tipo": "calcular"
     },
     {
      "faz": "Some os quadrados",
      "conta": "a² + b² + c² = 4 × (sen² α + sen² β + sen² γ)",
-     "porque": "Cada quadrado traz o fator 4.",
+     "porque": "sen² α quer dizer (sen α)². Elevar ao quadrado eleva os dois fatores: (2 sen α)² = 4 sen² α, e o mesmo vale para b e c. O 4 fica em evidência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use a identidade",
-     "conta": "sen² α + sen² β + sen² γ = 2 + 2 × (−1/3) = 2 − 2/3 = 4/3",
-     "porque": "O produto dos cossenos vale −1/3.",
+     "faz": "Use a identidade dos três ângulos",
+     "conta": "sen² α + sen² β + sen² γ = 2 + 2 × (−1/3) → sen² α + sen² β + sen² γ = 2 − 2/3 → sen² α + sen² β + sen² γ = 4/3",
+     "porque": "Para os três ângulos de um triângulo (que somam 180°) vale cos² α + cos² β + cos² γ + 2 × cos α × cos β × cos γ = 1. Trocando cada cos² por 1 − sen² (porque sen² x + cos² x = 1), ela vira sen² α + sen² β + sen² γ = 2 + 2 × cos α × cos β × cos γ. O enunciado dá cos α × cos β × cos γ = −1/3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule",
-     "conta": "4 × 4/3 = 16/3",
-     "porque": "Soma dos quadrados dos lados.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "16/3 → alternativa D",
-     "porque": "Valor de a² + b² + c².",
+     "faz": "Substitua e conclua",
+     "conta": "a² + b² + c² = 4 × 4/3 → a² + b² + c² = 16/3",
+     "porque": "É o valor pedido, a² + b² + c², que é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 16/3",
    "checagem": "Teste da identidade no triângulo equilátero (60°, 60°, 60°): sen² 60° × 3 = 3 × 3/4 = 9/4, e 2 + 2 × (1/2)³ = 2 + 1/4 = 9/4. Confere. E, no problema, o produto negativo dos cossenos indica um ângulo obtuso: a soma 16/3 ≈ 5,33 fica abaixo de 8, valor de um triângulo retângulo inscrito (hipotenusa 2).",
    "erradas": {
-    "A": "4 não confere: exigiria soma dos quadrados dos senos igual a 1, e ela vale 2 + 2 × (−1/3) = 4/3.",
-    "B": "8/3 é 2 × 4/3: usa a² = 2 sen² α; o certo é a² = 4 sen² α.",
-    "C": "12/3 = 4 não confere: é o mesmo valor da alternativa A.",
-    "E": "20/3 é 4 × 5/3: sai de 2 − 1/3 = 5/3, esquecendo o fator 2 que multiplica o produto dos cossenos."
+    "A": "4 não confere: exigiria sen² α + sen² β + sen² γ = 1, mas pela identidade ela vale 2 + 2 × (−1/3) = 4/3, e a² + b² + c² = 4 × 4/3 = 16/3.",
+    "B": "8/3 sai de elevar ao quadrado só o seno e não o 2: (2 sen α)² escrito como 2 sen² α. Assim a² + b² + c² = 2 × 4/3 = 8/3. O certo é (2 sen α)² = 4 sen² α, e o resultado é 4 × 4/3 = 16/3.",
+    "C": "12/3 é o mesmo que 4, e 4 não confere: exigiria sen² α + sen² β + sen² γ = 1, mas pela identidade ela vale 2 + 2 × (−1/3) = 4/3, e a² + b² + c² = 4 × 4/3 = 16/3.",
+    "E": "20/3 sai de esquecer o 2 que multiplica o produto dos cossenos: 2 − 1/3 = 5/3 e 4 × 5/3 = 20/3. O certo é 2 + 2 × (−1/3) = 4/3."
    },
-   "armadilha": "Esquecer o fator 2 que multiplica o produto dos cossenos na identidade.",
+   "armadilha": "Esquecer o 2 que multiplica o produto dos cossenos na identidade: sen² α + sen² β + sen² γ = 2 − 1/3 = 5/3 e a² + b² + c² = 4 × 5/3 = 20/3, alternativa E. O certo é 2 + 2 × (−1/3) = 4/3, e o resultado é 16/3.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de a² + b² + c².",
@@ -384,32 +378,20 @@
   ],
   "quadro": [
    {
-    "linha": "a = 2 sen α, b = 2 sen β, c = 2 sen γ",
-    "nota": "lei dos senos, R = 1"
+    "linha": "a = 2 sen α",
+    "nota": "lei dos senos com R = 1"
    },
    {
-    "linha": "a² + b² + c² = 4 · (sen² α + sen² β + sen² γ)",
-    "nota": "soma os quadrados"
+    "linha": "a² + b² + c² = 4 × (sen² α + sen² β + sen² γ)",
+    "nota": "soma dos quadrados"
    },
    {
-    "linha": "sen² α + sen² β + sen² γ = 2 + 2 · (−1/3)",
-    "nota": "usa a identidade"
+    "linha": "sen² α + sen² β + sen² γ = 2 + 2 × (−1/3) → sen² α + sen² β + sen² γ = 2 − 2/3 → sen² α + sen² β + sen² γ = 4/3",
+    "nota": "identidade dos três ângulos"
    },
    {
-    "linha": "sen² α + sen² β + sen² γ = 2 − 2/3",
-    "nota": "multiplica"
-   },
-   {
-    "linha": "sen² α + sen² β + sen² γ = 4/3",
-    "nota": "subtrai"
-   },
-   {
-    "linha": "a² + b² + c² = 4 · 4/3",
-    "nota": "substitui"
-   },
-   {
-    "linha": "a² + b² + c² = 16/3",
-    "nota": "multiplica"
+    "linha": "a² + b² + c² = 4 × 4/3 → a² + b² + c² = 16/3",
+    "nota": "valor pedido"
    }
   ],
   "visual": null,
@@ -422,7 +404,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0021"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P18859593": {
   "n": "2",

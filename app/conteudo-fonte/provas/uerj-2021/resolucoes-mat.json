@@ -674,8 +674,8 @@
     "texto": "No círculo de raio 1 com centro O, o ponto P a um ângulo α de OC tem distância horizontal cos α e vertical sen α até os diâmetros. Q é o ponto oposto a P, então fica cos α à esquerda e sen α abaixo. R está em OD, na mesma altura de Q, porque QR é paralelo a AC. Com isso, QR é uma base horizontal e a altura é a distância vertical de P até ela.",
     "formulas": [
      "Ponto do círculo de raio 1: horizontal = cos α, vertical = sen α",
-     "Área do triângulo = (base · altura)/2",
-     "sen 2α = 2 sen α · cos α (dado)"
+     "Área do triângulo = (base × altura)/2",
+     "sen 2α = 2 sen α × cos α (dado)"
     ],
     "simbolos": [
      [
@@ -697,7 +697,7 @@
     {
      "faz": "Localize P, Q e R",
      "conta": "P: cos α à direita, sen α acima | Q: cos α à esquerda, sen α abaixo | R: em OD, sen α abaixo de O",
-     "porque": "Raio 1: as projeções de OP valem cos α e sen α. Q é simétrico de P em relação a O. QR ∥ AC deixa R na mesma altura de Q.",
+     "porque": "Raio 1: no triângulo retângulo com hipotenusa OP = 1 e ângulo α em O, o cateto horizontal é 1 × cos α e o vertical é 1 × sen α (cosseno = adjacente/hipotenusa, seno = oposto/hipotenusa). Q é simétrico de P em relação a O (PQ é diâmetro). QR paralelo a AC deixa R na mesma altura de Q.",
      "tipo": "localizar"
     },
     {
@@ -714,36 +714,30 @@
     },
     {
      "faz": "Calcule a área",
-     "conta": "(cos α · 2 sen α)/2 → sen α · cos α → (sen 2α)/2",
-     "porque": "O 2 da altura cancela com o 2 da fórmula; depois use o dado 2 sen α · cos α = sen 2α, logo sen α · cos α = (sen 2α)/2.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "(sen 2α)/2 → alternativa A",
-     "porque": "É exatamente a expressão da alternativa A.",
+     "conta": "(cos α × 2 sen α)/2 → sen α × cos α → (sen 2α)/2",
+     "porque": "Área = (base × altura)/2. O 2 da altura cancela com o 2 da fórmula; depois use o dado 2 sen α × cos α = sen 2α, logo sen α × cos α = (sen 2α)/2. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — a área do triângulo PQR é (sen 2α)/2",
-   "checagem": "Por outro caminho: O é ponto médio de PQ, então a área de PQR é o dobro da área de OQR. OQR é retângulo em R, com catetos QR = cos α e OR = sen α: área (sen α · cos α)/2. O dobro é sen α · cos α = (sen 2α)/2.",
+   "checagem": "Por outro caminho: O é ponto médio de PQ, então a área de PQR é o dobro da área de OQR. OQR é retângulo em R, com catetos QR = cos α e OR = sen α: área (sen α × cos α)/2. O dobro é sen α × cos α = (sen 2α)/2.",
    "erradas": {
-    "B": "Quem marca B acerta a área, sen α · cos α, mas converte errado: troca sen 2α por cos 2α. O dado é sen 2α = 2 sen α · cos α, então sen α · cos α = (sen 2α)/2.",
-    "C": "sen 2α sai de esquecer a metade da fórmula da área: cos α · 2 sen α = 2 sen α · cos α = sen 2α.",
-    "D": "Quem marca D multiplica a base cos α pela altura 2 sen α e esquece de dividir por 2. Depois ainda troca sen 2α por cos 2α. Com a metade, a área é (sen 2α)/2."
+    "B": "(cos 2α)/2 não confere: para α = 45°, a área é sen 45° × cos 45° = (√2/2) × (√2/2) = 1/2, mas (cos 90°)/2 = 0.",
+    "C": "sen 2α sai de esquecer a metade da fórmula da área: cos α × 2 sen α = 2 sen α × cos α = sen 2α.",
+    "D": "cos 2α não confere: para α = 45°, a área é sen 45° × cos 45° = (√2/2) × (√2/2) = 1/2, mas cos 90° = 0."
    },
-   "armadilha": "A altura do triângulo não é sen α: P está acima de AC e a base QR está abaixo, então a altura é 2 sen α.",
+   "armadilha": "Esquecer de dividir por 2 na fórmula da área: cos α × 2 sen α = sen 2α, alternativa C. A área do triângulo é (base × altura)/2 = (sen 2α)/2.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo PQR em função de α.",
-    "chave": "QR = cos α é base horizontal e a altura de P até QR é 2 sen α; área = sen α · cos α = (sen 2α)/2.",
+    "chave": "QR = cos α é base horizontal e a altura de P até QR é 2 sen α, então área = sen α × cos α = (sen 2α)/2.",
     "cuidado": "Não esqueça a metade da fórmula da área nem a parte da altura abaixo de AC."
    }
   },
   "caminhos": [
    {
     "nome": "dobro do OQR",
-    "ideia": "O é ponto médio de PQ, então área(PQR) = 2 · área(OQR) = 2 · (cos α · sen α)/2."
+    "ideia": "O é ponto médio de PQ, então área(PQR) = 2 × área(OQR) = 2 × (cos α × sen α)/2."
    }
   ],
   "quadro": [
@@ -752,20 +746,20 @@
     "nota": "base horizontal"
    },
    {
-    "linha": "h = sen α + sen α = 2 sen α",
+    "linha": "altura = 2 sen α",
     "nota": "altura de P até QR"
    },
    {
-    "linha": "área = (cos α · 2 sen α)/2",
+    "linha": "(cos α × 2 sen α)/2",
     "nota": "fórmula da área"
    },
    {
-    "linha": "área = sen α · cos α",
+    "linha": "sen α × cos α",
     "nota": "o 2 cancela"
    },
    {
-    "linha": "área = (sen 2α)/2",
-    "nota": "usar sen 2α = 2 sen α cos α"
+    "linha": "(sen 2α)/2",
+    "nota": "usou sen 2α = 2 sen α × cos α"
    }
   ],
   "visual": null,
@@ -778,6 +772,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

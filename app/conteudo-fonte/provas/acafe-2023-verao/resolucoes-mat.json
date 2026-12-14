@@ -378,8 +378,8 @@
     "texto": "No triângulo BCD você conhece os lados BC = 5 e CD = 8, e os ângulos opostos a eles são θ (em D) e 2θ (em B). A lei dos senos com sen 2θ = 2 sen θ cos θ dá o cosseno de θ. O ângulo em B é o mesmo nos triângulos BCD e ABC, então sen B dá a área de ABC com os dois lados que a questão dá.",
     "formulas": [
      "lado/sen(ângulo oposto) é igual para os três lados",
-     "sen 2θ = 2 · sen θ · cos θ",
-     "área = (1/2) · AB · BC · sen B"
+     "sen 2θ = 2 × sen θ × cos θ",
+     "área = (1/2) × AB × BC × sen B"
     ],
     "simbolos": [
      [
@@ -400,47 +400,41 @@
    "passos": [
     {
      "faz": "Monte a lei dos senos em BCD",
-     "conta": "BC/sen θ = CD/sen 2θ → 5/sen θ = 8/(2 · sen θ · cos θ)",
-     "porque": "BC = 5 fica oposto ao ângulo em D (θ) e CD = 8 fica oposto ao ângulo em B (2θ). Abrir sen 2θ deixa tudo em função de θ.",
+     "conta": "BC/sen θ = CD/sen 2θ → 5/sen θ = 8/(2 × sen θ × cos θ)",
+     "porque": "A lei dos senos diz que, em qualquer triângulo, cada lado dividido pelo seno do ângulo oposto dá o mesmo número; serve porque em BCD conhecemos dois lados e seus ângulos opostos. BC = 5 fica oposto ao ângulo em D (θ) e CD = 8 fica oposto ao ângulo em B (2θ). A fórmula do arco duplo, sen 2θ = 2 × sen θ × cos θ, deixa tudo em função de θ.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole cos θ",
-     "conta": "5 · 2 · cos θ = 8 → cos θ = 8/10 = 4/5 → sen θ = 3/5",
-     "porque": "O sen θ aparece nos dois lados e se cancela. Com cos θ = 4/5, sen² θ = 1 − 16/25 = 9/25.",
+     "faz": "Isole cos θ e ache sen θ",
+     "conta": "5 × 2 × sen θ × cos θ = 8 × sen θ → 10 × cos θ = 8 → cos θ = 8/10 → cos θ = 4/5 | sen² θ = 1 − 16/25 → sen² θ = 9/25 → sen θ = 3/5",
+     "porque": "Multiplicação cruzada; o sen θ aparece nos dois lados e se cancela. Depois, sen² θ + cos² θ = 1 dá o seno, positivo porque θ é ângulo de triângulo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule sen B",
-     "conta": "sen 2θ = 2 · 3/5 · 4/5 = 24/25",
+     "conta": "sen B = sen 2θ = 2 × 3/5 × 4/5 = 24/25",
      "porque": "O ângulo DBC é o próprio ângulo B do triângulo ABC, porque D está sobre o lado AB.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a área de ABC",
-     "conta": "(1/2) · 10 · 5 · 24/25 = 25 · 24/25 = 24",
-     "porque": "AB = 10 e BC = 5 são os dois lados que formam o ângulo B; a área é metade do produto deles vezes o seno do ângulo entre eles.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue a área à alternativa",
-     "conta": "área de ABC = 24 cm² → alternativa C",
-     "porque": "A pergunta pede a área do triângulo maior, ABC, e não a de BCD.",
+     "faz": "Calcule a área de ABC e conclua",
+     "conta": "área = (1/2) × 10 × 5 × 24/25 → área = 25 × 24/25 → área = 24 cm²",
+     "porque": "AB = 10 e BC = 5 formam o ângulo B; a altura que sai de C até AB mede BC × sen B, então a área é (1/2) × AB × BC × sen B. É a área do triângulo maior, ABC, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 24 cm²",
    "checagem": "Confira a lei dos senos com os valores achados: 5/sen θ = 5/(3/5) = 25/3 e 8/sen 2θ = 8/(24/25) = 200/24 = 25/3. As duas razões são iguais, então cos θ = 4/5 está certo.",
    "erradas": {
-    "A": "25 sai de tratar o ângulo B como reto: (1/2) · 10 · 5 = 25, com sen B = 1. Pela lei dos senos, sen B = 24/25.",
-    "B": "16 não confere: exigiria sen B = 16/25 = 0,64, mas sen B = 2 · 3/5 · 4/5 = 24/25 = 0,96.",
-    "D": "20 sai de usar cos θ = 4/5 no lugar de sen 2θ: 25 · 4/5 = 20. O ângulo B é 2θ, e seu seno é 24/25."
+    "A": "25 sai de tratar o ângulo B como reto, com sen B = 1: (1/2) × 10 × 5 = 25. Pela lei dos senos, sen B = 24/25, e a área é 24 cm².",
+    "B": "16 não confere: exigiria sen B = 16/25 = 0,64, mas sen B = 2 × 3/5 × 4/5 = 24/25 = 0,96, e a área é (1/2) × 10 × 5 × 24/25 = 24 cm².",
+    "D": "20 sai de usar cos θ = 4/5 no lugar de sen 2θ: (1/2) × 10 × 5 × 4/5 = 20. O ângulo B é 2θ, e seu seno é 24/25."
    },
-   "armadilha": "O seno do ângulo B é sen 2θ = 24/25, e não o cos θ = 4/5 que a lei dos senos entrega primeiro.",
+   "armadilha": "Usar o cos θ = 4/5, que a lei dos senos entrega primeiro, como se fosse o seno do ângulo B: (1/2) × 10 × 5 × 4/5 = 20 cm², alternativa D. O ângulo B mede 2θ, e sen 2θ = 24/25.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo ABC com AB = 10 cm e BC = 5 cm.",
-    "chave": "Lei dos senos em BCD dá cos θ = 4/5; sen B = sen 2θ = 24/25; área = 25 · 24/25 = 24 cm².",
+    "chave": "Lei dos senos em BCD dá cos θ = 4/5. sen B = sen 2θ = 24/25. Área = 25 × 24/25 = 24 cm².",
     "cuidado": "Ponha cada lado oposto ao seu ângulo e abra sen 2θ = 2 sen θ cos θ."
    }
   },
@@ -452,19 +446,23 @@
   ],
   "quadro": [
    {
-    "linha": "5/sen θ = 8/(2 · sen θ · cos θ)",
+    "linha": "BC/sen θ = CD/sen 2θ → 5/sen θ = 8/(2 × sen θ × cos θ)",
     "nota": "lei dos senos em BCD"
    },
    {
-    "linha": "cos θ = 8/10 = 4/5 → sen θ = 3/5",
+    "linha": "5 × 2 × sen θ × cos θ = 8 × sen θ → 10 × cos θ = 8 → cos θ = 8/10 → cos θ = 4/5",
     "nota": "sen θ se cancela"
    },
    {
-    "linha": "sen 2θ = 2 · 3/5 · 4/5 = 24/25",
+    "linha": "sen² θ = 1 − 16/25 → sen² θ = 9/25 → sen θ = 3/5",
+    "nota": "sen² θ + cos² θ = 1"
+   },
+   {
+    "linha": "sen B = sen 2θ = 2 × 3/5 × 4/5 = 24/25",
     "nota": "seno do ângulo B"
    },
    {
-    "linha": "(1/2) · 10 · 5 · 24/25 = 24",
+    "linha": "área = (1/2) × 10 × 5 × 24/25 → área = 25 × 24/25 → área = 24 cm²",
     "nota": "área de ABC"
    }
   ],
@@ -478,7 +476,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P17c551eb": {
   "n": "26",

@@ -469,7 +469,7 @@
     "texto": "O raio R = 5 entra pela lei dos senos: BC/sen A = 2R dá o seno do ângulo A. Mas o seno não decide se A é agudo ou obtuso, e cada caso gera um triângulo diferente. Resolva os dois pela lei dos cossenos e use a condição de B agudo para descartar um deles.",
     "formulas": [
      "lei dos senos: BC/sen A = 2R",
-     "lei dos cossenos: BC² = AB² + AC² − 2 · AB · AC · cos A",
+     "lei dos cossenos: BC² = AB² + AC² − 2 × AB × AC × cos A",
      "B agudo ⇔ AC² < AB² + BC²"
     ],
     "simbolos": [
@@ -495,32 +495,26 @@
    "passos": [
     {
      "faz": "Lei dos senos com o raio",
-     "conta": "6/sen A = 2 · 5 → sen A = 6/10 = 3/5 → cos A = ±4/5",
-     "porque": "BC é oposto a A. O cosseno pode ser positivo (A agudo) ou negativo (A obtuso): os dois servem para o seno.",
+     "conta": "6/sen A = 2 × 5 → sen A = 6/10 → sen A = 3/5 | cos A = ±√(1 − 9/25) = ±4/5",
+     "porque": "Lei dos senos com o raio da circunferência circunscrita (a que passa pelos três vértices): cada lado dividido pelo seno do ângulo oposto dá 2R. BC = 6 é oposto a A. Como sen² A + cos² A = 1, o cosseno pode ser positivo (A agudo) ou negativo (A obtuso): os dois servem para o mesmo seno.",
      "tipo": "calcular"
     },
     {
      "faz": "Caso A agudo: lei dos cossenos",
-     "conta": "36 = 20 + x² − 2 · 2√5 · x · (4/5) → x² − (16√5/5)x − 16 = 0 → x = 4√5",
-     "porque": "A raiz negativa da equação não serve como comprimento; sobra x = 4√5.",
+     "conta": "36 = 20 + x² − 2 × 2√5 × x × 4/5 → x² − (16√5/5)x − 16 = 0 → x = (16√5/5 + 24√5/5)/2 → x = 4√5",
+     "porque": "Lei dos cossenos, usada porque conhecemos dois lados e o ângulo A entre AB e AC: BC² = AB² + AC² − 2 × AB × AC × cos A, com BC² = 6² = 36, AB² = (2√5)² = 20, AC = x e cos A = 4/5. Bhaskara: x = (−b ± √Δ)/2, com Δ = b² − 4 × 1 × (−16) = 256/5 + 64 = 576/5 e √Δ = 24√5/5. A raiz negativa não serve como comprimento.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste B no caso agudo",
-     "conta": "x² = 80 > AB² + BC² = 20 + 36 = 56 → B obtuso",
-     "porque": "Se o lado oposto a B ao quadrado passa da soma dos outros dois ao quadrado, B é obtuso; o enunciado diz que é agudo.",
+     "conta": "x² = 80 | AB² + BC² = 20 + 36 = 56 | 80 > 56",
+     "porque": "AC = x é o lado oposto a B. Se o quadrado dele passa da soma dos quadrados dos outros dois, B é obtuso; o enunciado diz que é agudo, então este caso sai.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Caso A obtuso: lei dos cossenos",
-     "conta": "36 = 20 + x² + 2 · 2√5 · x · (4/5) → x² + (16√5/5)x − 16 = 0 → x = (−16√5/5 + 24√5/5)/2 = 4√5/5",
-     "porque": "Δ = 256/5 + 64 = 576/5, e √Δ = 24√5/5. A raiz positiva é 4√5/5.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Confirme B agudo e conclua",
-     "conta": "x² = 16/5 < 56 → B agudo → AC = 4√5/5 → alternativa C",
-     "porque": "Agora a condição do enunciado vale, e esse é o único triângulo possível.",
+     "faz": "Caso A obtuso e conclusão",
+     "conta": "36 = 20 + x² + 2 × 2√5 × x × 4/5 → x² + (16√5/5)x − 16 = 0 → x = (−16√5/5 + 24√5/5)/2 → x = 4√5/5",
+     "porque": "Agora cos A = −4/5, e o sinal do último termo troca. Δ = 256/5 + 64 = 576/5 e √Δ = 24√5/5; a raiz positiva é 4√5/5. Teste de B: x² = 16/5 é menor que AB² + BC² = 56, então B é agudo, como o enunciado pede. AC = 4√5/5, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -528,44 +522,44 @@
    "checagem": "Volte pela lei dos senos: com AC = 4√5/5, a lei dos cossenos dá cos B = (20 + 36 − 16/5)/(24√5) = 11√5/25, então sen B = 2√5/25 e AC/sen B = (4√5/5)/(2√5/25) = 10 = 2R. Fecha com R = 5.",
    "erradas": {
     "A": "√5/5 não confere: em x² + (16√5/5)x = 16, dá 1/5 + 16/5 = 17/5 = 3,4, e não 16.",
-    "B": "2√5/5 sai de esquecer o 2 de 2R: AC = R · sen B = 5 · 2√5/25. Na equação dá 4/5 + 32/5 = 7,2, e não 16.",
-    "D": "8√5/5 não confere: em x² + (16√5/5)x = 16, dá 64/5 + 128/5 = 38,4, e não 16.",
+    "B": "2√5/5 não confere: na equação do caso A obtuso, x² + (16√5/5)x = 16, dá 4/5 + 32/5 = 36/5 = 7,2, e não 16.",
+    "D": "8√5/5 sai de esquecer de dividir por 2 na fórmula de Bhaskara do caso A obtuso: −16√5/5 + 24√5/5 = 8√5/5. A fórmula é x = (−b + √Δ)/(2a), com a = 1, e dá (8√5/5)/2 = 4√5/5.",
     "E": "14√5/5 não confere: em x² + (16√5/5)x = 16, dá 196/5 + 224/5 = 84, e não 16."
    },
-   "armadilha": "sen A = 3/5 vale para A agudo e para A obtuso; o caso agudo dá AC = 4√5, que não está nas alternativas, e só o dado de B agudo decide.",
+   "armadilha": "Ficar só com cos A = 4/5 dá AC = 4√5, que deixa B obtuso e nem está nas alternativas; no caso certo, A obtuso, esquecer de dividir por 2 na fórmula de Bhaskara leva a 8√5/5, alternativa D. Dividindo, AC = 4√5/5.",
    "alerta": "",
    "essencial": {
     "pede": "A medida de AC num triângulo com AB = 2√5, BC = 6, R = 5 e B agudo.",
-    "chave": "BC = 2R · sen A dá sen A = 3/5; o caso A agudo deixa B obtuso, e com cos A = −4/5 a lei dos cossenos dá AC = 4√5/5.",
+    "chave": "BC = 2R × sen A dá sen A = 3/5. O caso A agudo deixa B obtuso, e com cos A = −4/5 a lei dos cossenos dá AC = 4√5/5.",
     "cuidado": "Teste os dois sinais do cosseno e descarte o que contraria B agudo."
    }
   },
   "caminhos": [
    {
     "nome": "seno da soma",
-    "ideia": "sen C = 2√5/10 = √5/5 e sen A = 3/5; com A obtuso, sen B = sen(A + C) = (3/5)(2√5/5) − (4/5)(√5/5) = 2√5/25 e AC = 2R · sen B = 10 · 2√5/25 = 4√5/5."
+    "ideia": "sen C = 2√5/10 = √5/5 e sen A = 3/5. Com A obtuso, sen B = sen(A + C) = (3/5) × (2√5/5) − (4/5) × (√5/5) = 2√5/25 e AC = 2R × sen B = 10 × 2√5/25 = 4√5/5."
    }
   ],
   "quadro": [
    {
-    "linha": "6/sen A = 10 → sen A = 3/5",
+    "linha": "6/sen A = 2 × 5 → sen A = 6/10 → sen A = 3/5",
     "nota": "lei dos senos com 2R = 10"
    },
    {
-    "linha": "cos A = ±4/5",
+    "linha": "cos A = ±√(1 − 9/25) = ±4/5",
     "nota": "dois casos possíveis"
    },
    {
-    "linha": "A agudo: x = 4√5 → x² = 80 > 56",
-    "nota": "B obtuso: descartado"
+    "linha": "36 = 20 + x² − 2 × 2√5 × x × 4/5 → x² − (16√5/5)x − 16 = 0 → x = (16√5/5 + 24√5/5)/2 → x = 4√5",
+    "nota": "caso do ângulo A agudo"
    },
    {
-    "linha": "A obtuso: x² + (16√5/5)x − 16 = 0",
-    "nota": "lei dos cossenos com cos A = −4/5"
+    "linha": "80 > 56",
+    "nota": "ângulo B obtuso: caso descartado"
    },
    {
-    "linha": "x = (−16√5/5 + 24√5/5)/2 = 4√5/5",
-    "nota": "raiz positiva"
+    "linha": "36 = 20 + x² + 2 × 2√5 × x × 4/5 → x² + (16√5/5)x − 16 = 0 → x = (−16√5/5 + 24√5/5)/2 → x = 4√5/5",
+    "nota": "caso do ângulo A obtuso, cos A = −4/5"
    }
   ],
   "visual": null,
@@ -578,7 +572,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb3ca7386": {
   "n": "47",

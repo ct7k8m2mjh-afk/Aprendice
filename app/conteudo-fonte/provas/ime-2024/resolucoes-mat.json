@@ -411,9 +411,9 @@
    "antes": {
     "texto": "O observador vê a barra sob o ângulo AOB, que é a diferença entre o ângulo até o topo da barra e o ângulo até a base dela (que está no alto do muro). Perto do muro o ângulo fica pequeno; longe, também. O máximo acontece quando a distância d até o muro é a média geométrica das duas alturas: d² = a × b. Esse fato vem da tangente da diferença de ângulos.",
     "formulas": [
-     "tg(x − y) = (tg x − tg y)/(1 + tg x · tg y)",
-     "ângulo máximo quando d = √(a · b), com a e b as alturas das pontas",
-     "tg 60° = √3 ; tg 30° = √3/3"
+     "tg(x − y) = (tg x − tg y)/(1 + tg x × tg y)",
+     "ângulo máximo quando d = √(a × b), com a e b as alturas das pontas",
+     "tg 60° = √3 | tg 30° = √3/3"
     ],
     "simbolos": [
      [
@@ -439,31 +439,31 @@
     {
      "faz": "Ache as alturas das pontas",
      "conta": "ponta de baixo: a = L/2 | ponta de cima: b = L/2 + L = 3L/2",
-     "porque": "A barra vertical de comprimento L fica apoiada no alto do muro de altura L/2.",
+     "porque": "A barra AB, de comprimento L, fica em pé sobre o muro de altura L/2: a ponta de baixo está a L/2 do chão e a de cima, L acima dela.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a tangente do ângulo AOB",
      "conta": "tg AOB = (b/d − a/d)/(1 + ab/d²) → tg AOB = (b − a)d/(d² + ab)",
-     "porque": "O ângulo AOB é a diferença entre os ângulos de elevação das duas pontas, cujas tangentes são b/d e a/d.",
+     "porque": "Chame de d a distância do observador ao pé do muro. Visto de O, cada ponta tem um ângulo de elevação (ângulo com o chão) de tangente altura/d (cateto oposto/cateto adjacente): b/d para a de cima e a/d para a de baixo. O ângulo AOB é a diferença entre eles, e a tangente da diferença é tg(x − y) = (tg x − tg y)/(1 + tg x × tg y). Multiplicando em cima e embaixo por d², sai a segunda forma.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a distância do máximo",
-     "conta": "d² = ab → d² = (L/2)(3L/2) = 3L²/4 → d = (L√3)/2",
-     "porque": "A fração d/(d² + ab) é máxima quando d² = ab (desigualdade entre médias: d² + ab ≥ 2d√(ab)); maior tangente, maior ângulo, pois o ângulo é agudo.",
+     "conta": "d² = ab → d² = (L/2) × (3L/2) = 3L²/4 → d = (L√3)/2",
+     "porque": "O ângulo é agudo, então quanto maior a tangente, maior o ângulo. Dividindo em cima e embaixo por d, tg AOB = (b − a)/(d + ab/d): é máxima quando d + ab/d é mínima. Dois positivos de produto fixo (d × ab/d = ab) têm a menor soma quando são iguais (de (√x − √y)² ≥ 0 vem x + y ≥ 2√(xy), com igualdade só se x = y): d = ab/d, ou seja, d² = ab.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule os dois ângulos nessa distância",
-     "conta": "tg(topo) = (3L/2)/((L√3)/2) = √3 → 60° ; tg(base) = (L/2)/((L√3)/2) = √3/3 → 30°",
-     "porque": "Com d achado, cada ponta tem um ângulo de elevação notável.",
+     "conta": "tg(topo) = (3L/2)/((L√3)/2) = 3/√3 = √3 | tg(base) = (L/2)/((L√3)/2) = 1/√3 = √3/3",
+     "porque": "Com esse d, cada tangente é altura/distância, e as duas são de ângulos notáveis. No triângulo 30°-60°-90°, de lados 1, √3 e 2, tg 60° = √3/1 = √3 e tg 30° = 1/√3 = √3/3. A ponta de cima é vista a 60° e a de baixo, a 30°.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia e marque",
-     "conta": "AOB = 60° − 30° = 30° → alternativa A",
-     "porque": "O ângulo sob o qual se vê a barra é a diferença entre o ângulo do topo e o da base.",
+     "conta": "AOB = 60° − 30° = 30°",
+     "porque": "O ângulo sob o qual se vê a barra é a diferença entre o ângulo da ponta de cima e o da ponta de baixo. O máximo é 30°, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -471,12 +471,12 @@
    "checagem": "Pela circunferência: o ângulo máximo ocorre quando a circunferência que passa por A e B tangencia o chão. A potência do ponto no pé do muro dá d² = (L/2)(3L/2), o mesmo d.",
    "erradas": {
     "B": "60° sai de parar no ângulo de elevação do topo: tg = √3, 60°. Falta subtrair os 30° da base da barra.",
-    "C": "75° não confere: tg AOB = (b − a)d/(d² + ab) vale no máximo (L)/(2√(3L²/4)) = √3/3, que é tg 30°, e tg 75° ≈ 3,73.",
+    "C": "75° não confere: a tangente de AOB é no máximo L/(2d) = L/(L√3) = √3/3 (em d = (L√3)/2), a de 30°; tg 75° ≈ 3,73 nunca é alcançada.",
     "D": "15° não confere: é menor que o ângulo de 30° que o observador já obtém em d = (L√3)/2, então não é o máximo.",
     "E": "45° não confere: tg 45° = 1, maior que o valor máximo √3/3 da tangente de AOB."
    },
-   "armadilha": "Esquecer que a barra começa no alto do muro (altura L/2) e não no chão: o ângulo AOB é uma diferença de dois ângulos.",
-   "alerta": "",
+   "armadilha": "Parar no ângulo de elevação da ponta de cima da barra: 60°, alternativa B. O ângulo AOB é a diferença entre o ângulo da ponta de cima e o da ponta de baixo, que está no alto do muro: 60° − 30° = 30°.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa A, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O maior ângulo sob o qual o observador no chão vê a barra.",
     "chave": "Pontas em L/2 e 3L/2; máximo em d² = (L/2)(3L/2), onde os ângulos de elevação são 60° e 30°.",
@@ -491,7 +491,11 @@
   ],
   "quadro": [
    {
-    "linha": "a = L/2 ; b = 3L/2",
+    "linha": "ponta de baixo: a = L/2",
+    "nota": "alturas das pontas"
+   },
+   {
+    "linha": "ponta de cima: b = L/2 + L = 3L/2",
     "nota": "alturas das pontas"
    },
    {
@@ -499,12 +503,16 @@
     "nota": "tangente da diferença"
    },
    {
-    "linha": "d² = ab = 3L²/4 → d = (L√3)/2",
+    "linha": "d = (L√3)/2",
     "nota": "distância do máximo"
    },
    {
-    "linha": "tg topo = √3 → 60° ; tg base = √3/3 → 30°",
-    "nota": "ângulos notáveis"
+    "linha": "tg(topo) = (3L/2)/((L√3)/2) = 3/√3 = √3",
+    "nota": "ângulo de 60°"
+   },
+   {
+    "linha": "tg(base) = (L/2)/((L√3)/2) = 1/√3 = √3/3",
+    "nota": "ângulo de 30°"
    },
    {
     "linha": "AOB = 60° − 30° = 30°",
@@ -529,7 +537,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4c6abf15": {
   "n": "12",

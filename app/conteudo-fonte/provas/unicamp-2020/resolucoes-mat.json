@@ -686,8 +686,8 @@
    "antes": {
     "texto": "Os três segmentos iguais permitem tomar AB = AM = MC = 1, e então AC = 2. O ângulo θ é a diferença entre o ângulo ABC, do triângulo grande, e o ângulo ABM, do triângulo isósceles ABM. As duas tangentes saem da figura, e a fórmula da tangente da diferença junta tudo.",
     "formulas": [
-     "tg = cateto oposto ÷ cateto adjacente",
-     "tg(x − y) = (tg x − tg y)/(1 + tg x · tg y)"
+     "tg = cateto oposto/cateto adjacente",
+     "tg(x − y) = (tg x − tg y)/(1 + tg x × tg y)"
     ],
     "simbolos": [
      [
@@ -715,59 +715,57 @@
     {
      "faz": "Calcule as tangentes em B",
      "conta": "tg ABC = AC/AB = 2/1 = 2 | tg ABM = AM/AB = 1/1 = 1",
-     "porque": "Os dois triângulos são retângulos em A; para o ângulo em B, o cateto oposto está sobre AC e o adjacente é AB.",
+     "porque": "Os dois triângulos são retângulos em A; para o ângulo em B, o cateto oposto está sobre AC e o adjacente é AB (tangente = cateto oposto/cateto adjacente).",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a tangente da diferença",
-     "conta": "tg θ = (2 − 1)/(1 + 2 · 1) = 1/3",
-     "porque": "θ = ABC − ABM, porque BM fica entre BA e BC.",
+     "conta": "tg θ = (tg ABC − tg ABM)/(1 + tg ABC × tg ABM) → tg θ = (2 − 1)/(1 + 2 × 1) → tg θ = 1/3",
+     "porque": "θ = ABC − ABM, porque BM fica entre BA e BC. A tangente de uma diferença de ângulos é (tg x − tg y)/(1 + tg x × tg y): tg θ = 1/3, alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "tg θ = 1/3 → alternativa B",
-     "porque": "É o valor encontrado.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1/3",
-   "checagem": "Pela área do triângulo BMC: com base MC = 1 e altura AB = 1, a área é 1/2. Pelos lados BM = √2 e BC = √5, (1/2) · √2 · √5 · sen θ = 1/2 dá sen θ = 1/√10; então cos θ = 3/√10 e tg θ = 1/3. Fecha.",
+   "checagem": "Pela área do triângulo BMC: com base MC = 1 e altura AB = 1, a área é 1/2. Pelos lados BM = √2 e BC = √5, (1/2) × √2 × √5 × sen θ = 1/2 dá sen θ = 1/√10, então cos θ = 3/√10 e tg θ = 1/3. Fecha.",
    "erradas": {
     "A": "1/2 sai de calcular a tangente do ângulo C, e não de θ: tg C = AB/AC = 1/2.",
-    "C": "1/4 não confere: pela tangente da diferença, tg θ = (2 − 1)/(1 + 2 · 1) = 1/3; e 1/4 não é a tangente de nenhum ângulo da figura.",
-    "D": "1/5 não confere: pela tangente da diferença, tg θ = (2 − 1)/(1 + 2 · 1) = 1/3; e 1/5 não é a tangente de nenhum ângulo da figura."
+    "C": "1/4 não confere: somando θ ao ângulo ABM (tangente 1), o ângulo ABC teria tangente (1 + 1/4)/(1 − 1 × 1/4) = (5/4)/(3/4) = 5/3, mas tg ABC = AC/AB = 2/1 = 2.",
+    "D": "1/5 não confere: somando θ ao ângulo ABM (tangente 1), o ângulo ABC teria tangente (1 + 1/5)/(1 − 1 × 1/5) = (6/5)/(4/5) = 3/2, mas tg ABC = AC/AB = 2/1 = 2."
    },
-   "armadilha": "θ não é ângulo de nenhum triângulo retângulo da figura: é a diferença entre o ângulo ABC e o ângulo ABM.",
+   "armadilha": "Calcular a tangente do ângulo C, AB/AC = 1/2, alternativa A, em vez da de θ, que fica em B, entre BM e BC: tg θ = 1/3.",
    "alerta": "",
    "essencial": {
     "pede": "A tangente do ângulo θ entre BM e BC.",
-    "chave": "θ = ABC − ABM, com tg ABC = 2 e tg ABM = 1; tg θ = (2 − 1)/(1 + 2).",
+    "chave": "θ = ABC − ABM, com tg ABC = 2 e tg ABM = 1, então tg θ = (2 − 1)/(1 + 2 × 1) = 1/3.",
     "cuidado": "Não use a tangente de C nem trate θ como ângulo de um triângulo retângulo."
    }
   },
   "caminhos": [
    {
     "nome": "pela área de BMC",
-    "ideia": "Área = MC · AB ÷ 2 = 1/2 = (1/2) · √2 · √5 · sen θ, logo sen θ = 1/√10, cos θ = 3/√10 e tg θ = 1/3."
+    "ideia": "Área = MC × AB/2 = 1/2 = (1/2) × √2 × √5 × sen θ, logo sen θ = 1/√10, cos θ = 3/√10 e tg θ = 1/3."
    }
   ],
   "quadro": [
    {
-    "linha": "AB = AM = MC = 1, AC = 2",
-    "nota": "medidas"
+    "linha": "AC = 2",
+    "nota": "AM + MC"
    },
    {
-    "linha": "tg ABC = 2/1 = 2",
+    "linha": "tg ABC = AC/AB = 2/1 = 2",
     "nota": "triângulo ABC"
    },
    {
-    "linha": "tg ABM = 1/1 = 1",
+    "linha": "tg ABM = AM/AB = 1/1 = 1",
     "nota": "triângulo ABM: 45°"
    },
    {
-    "linha": "tg θ = (2 − 1)/(1 + 2 · 1)",
+    "linha": "tg θ = (tg ABC − tg ABM)/(1 + tg ABC × tg ABM)",
     "nota": "tangente da diferença"
+   },
+   {
+    "linha": "tg θ = (2 − 1)/(1 + 2 × 1)",
+    "nota": "substitui"
    },
    {
     "linha": "tg θ = 1/3",
@@ -784,7 +782,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb48b518e": {
   "n": "43",

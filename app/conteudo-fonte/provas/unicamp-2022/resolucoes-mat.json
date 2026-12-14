@@ -965,42 +965,36 @@
     {
      "faz": "Monte L",
      "conta": "L = 30 × sen 67,5° + 400 × cos 67,5°",
-     "porque": "Meio lado de trás mais o eixo.",
+     "porque": "O caminho do canto de trás (na margem esquerda, onde está α) até a ponta da frente (na margem direita) passa por 30 m do lado de trás e pelos 400 m do eixo tracejado, e os dois trechos avançam para a direita. Cada trecho avança na horizontal o cateto oposto ao seu ângulo com a margem (vertical), isto é, comprimento × seno: o lado de trás faz α = 67,5° e avança 30 × sen 67,5°; o eixo, perpendicular ao lado de trás, faz 90° − 67,5° = 22,5° e avança 400 × sen 22,5°, que é igual a 400 × cos 67,5°, porque 22,5° e 67,5° somam 90°.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache cos 67,5°",
-     "conta": "cos 135° = 2 × cos² 67,5° − 1 → cos² 67,5° = (2 − √2)/4 → cos 67,5° = √(2 − √2)/2",
-     "porque": "cos 135° = −√2/2.",
+     "conta": "cos 135° = 2 × cos² 67,5° − 1 → −√2/2 = 2 × cos² 67,5° − 1 → cos² 67,5° = (2 − √2)/4 → cos 67,5° = √(2 − √2)/2",
+     "porque": "135° é o dobro de 67,5°, então a fórmula dada cos(2θ) = 2 cos²(θ) − 1 serve com θ = 67,5°. cos 135° = −√2/2. A raiz é positiva porque 67,5° é agudo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache sen 67,5°",
      "conta": "sen² 67,5° = 1 − (2 − √2)/4 = (2 + √2)/4 → sen 67,5° = √(2 + √2)/2",
-     "porque": "Relação fundamental.",
+     "porque": "Relação fundamental: sen² θ + cos² θ = 1. A raiz é positiva porque 67,5° é agudo.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua",
-     "conta": "L = 15 × √(2 + √2) + 200 × √(2 − √2) ≈ 27,7 + 153,1 = 180,8",
-     "porque": "30/2 = 15 e 400/2 = 200.",
+     "conta": "L = 30 × √(2 + √2)/2 + 400 × √(2 − √2)/2 → L = 15√(2 + √2) + 200√(2 − √2) → L ≈ 27,7 + 153,1 → L ≈ 180,8",
+     "porque": "Troque sen 67,5° e cos 67,5° pelos valores achados: 30/2 = 15 e 400/2 = 200. A largura, ≈ 180,8 m, é a alternativa C, a que soma as duas parcelas.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "200√(2 − √2) + 15√(2 + √2) ≈ 180,8 → alternativa C",
-     "porque": "Largura do canal.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 200√(2 − √2) + 15√(2 + √2) ≈ 180,8",
    "checagem": "Com valores decimais: sen 67,5° ≈ 0,924 e cos 67,5° ≈ 0,383. L ≈ 30 × 0,924 + 400 × 0,383 = 27,7 + 153,1 = 180,8 m, abaixo dos 200 m que o enunciado dá como limite da largura do canal.",
    "erradas": {
-    "A": "Usa 400 e 60 sem as divisões por 2 que vêm do seno e do cosseno (e de meio lado de trás), e subtrai as parcelas.",
-    "B": "Os coeficientes estão certos, mas a parcela 15√(2 + √2) é somada, não subtraída: o meio lado de trás também avança na horizontal.",
+    "A": "400√(2 − √2) − 60√(2 + √2) ≈ 195,3 não confere: L é a soma de 30 × sen 67,5° ≈ 27,7 com 400 × cos 67,5° ≈ 153,1, que dá ≈ 180,8. Os coeficientes certos são 30/2 = 15 e 400/2 = 200, e as parcelas se somam.",
+    "B": "200√(2 − √2) − 15√(2 + √2) ≈ 125,4 sai de subtrair a projeção do meio lado de trás, como se ela voltasse para a esquerda: 153,1 − 27,7 ≈ 125,4. Do canto até o eixo o caminho também avança para a direita, então as duas projeções se somam.",
     "D": "O arco duplo de 67,5° é 135°, cujo cosseno é −√2/2: só aparece √2, nunca √3; e a segunda parcela é somada, não subtraída."
    },
-   "armadilha": "O ângulo α está na borda do navio, não no meio: é preciso somar os 30 m do meio lado de trás até o eixo.",
+   "armadilha": "Subtrair a projeção do meio lado de trás, como se ela voltasse para a esquerda: 153,1 − 27,7 ≈ 125,4, alternativa B. Do canto ao eixo e do eixo à ponta o caminho só avança para a direita: as duas projeções se somam.",
    "alerta": "A leitura da figura (qual margem toca qual ponto do navio e onde está α) foi feita no print; a foto de satélite só ilustra.",
    "essencial": {
     "pede": "A largura L do canal.",
@@ -1011,29 +1005,33 @@
   "caminhos": [
    {
     "nome": "sinal das parcelas",
-    "ideia": "L é a soma de duas projeções positivas, então nenhuma parcela é subtraída: só a alternativa c soma as duas raízes; a, b e d têm sinal de menos. Conferindo: 15√(2 + √2) + 200√(2 − √2) ≈ 27,7 + 153,1 ≈ 180,8."
+    "ideia": "L é a soma de duas projeções positivas, então nenhuma parcela é subtraída: só a alternativa C soma as duas raízes, e as alternativas A, B e D têm sinal de menos. Conferindo: 15√(2 + √2) + 200√(2 − √2) ≈ 27,7 + 153,1 ≈ 180,8."
    }
   ],
   "quadro": [
    {
     "linha": "L = 30 × sen 67,5° + 400 × cos 67,5°",
-    "nota": "Monte L"
+    "nota": "projeções do lado de trás e do eixo"
    },
    {
-    "linha": "cos 135° = 2 × cos² 67,5° − 1 → cos² 67,5° = (2 − √2)/4 → cos 67,5° = √(2 − √2)/2",
-    "nota": "Ache cos 67,5°"
+    "linha": "−√2/2 = 2 × cos² 67,5° − 1",
+    "nota": "cos 135° = −√2/2"
    },
    {
-    "linha": "sen² 67,5° = 1 − (2 − √2)/4 = (2 + √2)/4 → sen 67,5° = √(2 + √2)/2",
-    "nota": "Ache sen 67,5°"
+    "linha": "cos 67,5° = √(2 − √2)/2",
+    "nota": "raiz positiva: ângulo agudo"
    },
    {
-    "linha": "L = 15 × √(2 + √2) + 200 × √(2 − √2) ≈ 27,7 + 153,1 = 180,8",
-    "nota": "Substitua"
+    "linha": "sen 67,5° = √(2 + √2)/2",
+    "nota": "relação fundamental"
    },
    {
-    "linha": "200√(2 − √2) + 15√(2 + √2) ≈ 180,8",
-    "nota": "Conclua"
+    "linha": "L = 15√(2 + √2) + 200√(2 − √2)",
+    "nota": "30/2 = 15 e 400/2 = 200"
+   },
+   {
+    "linha": "L ≈ 180,8",
+    "nota": "largura do canal"
    }
   ],
   "visual": null,
@@ -1046,7 +1044,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc55df42c": {
   "n": "21",

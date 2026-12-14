@@ -570,7 +570,7 @@
     "texto": "A diagonal BD divide o terreno em dois triângulos retângulos. BCD tem ângulo reto em C e 45° em D: é isósceles, com catetos iguais, e a hipotenusa é cateto × √2. BAD tem ângulo reto em A e 30° em D: o cateto oposto a 30° (AB) é metade da hipotenusa, e o adjacente (AD) é a hipotenusa × √3/2. A hipotenusa dos dois é BD.",
     "formulas": [
      "triângulo 45°-45°-90°: hipotenusa = cateto × √2",
-     "triângulo 30°-60°-90°: cateto oposto a 30° = hipotenusa/2; cateto adjacente = hipotenusa × √3/2"
+     "triângulo 30°-60°-90°: cateto oposto a 30° = hipotenusa/2 | cateto adjacente = hipotenusa × √3/2"
     ],
     "simbolos": [
      [
@@ -583,42 +583,36 @@
    "passos": [
     {
      "faz": "Resolva o triângulo BCD",
-     "conta": "BC = CD = 2 | BD = 2√2",
-     "porque": "Ângulos de 45°, 45° e 90°.",
+     "conta": "BC = CD = 2 | BD² = 2² + 2² = 8 → BD = √8 = 2√2",
+     "porque": "No triângulo BCD, reto em C, o ângulo em D é 45°, então o ângulo em B também é 180° − 90° − 45° = 45°: os catetos são iguais, BC = CD = 2. BD é a hipotenusa (lado oposto ao ângulo reto); por Pitágoras, hipotenusa² = soma dos quadrados dos catetos.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o triângulo BAD",
-     "conta": "AB = 2√2/2 = √2 ≈ 1,4 | AD = 2√2 × √3/2 = √2 × √3 ≈ 1,4 × 1,7 = 2,38",
-     "porque": "Ângulo de 30° em D, hipotenusa BD.",
+     "conta": "AB = BD × sen 30° = 2√2 × 1/2 = √2 ≈ 1,4 | AD = BD × cos 30° = 2√2 × √3/2 = √2 × √3 ≈ 1,4 × 1,7 = 2,38",
+     "porque": "No triângulo BAD, reto em A, BD é a hipotenusa. AB é oposto ao ângulo de 30° em D: AB/BD = sen 30° = 1/2 (seno = oposto/hipotenusa). AD é adjacente: AD/BD = cos 30° = √3/2 (cosseno = adjacente/hipotenusa). A prova manda usar √2 ≈ 1,4 e √3 ≈ 1,7.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os quatro lados",
      "conta": "AB + BC + CD + DA = 1,4 + 2 + 2 + 2,38 = 7,78",
-     "porque": "A diagonal BD não entra no perímetro.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "7,78 km → alternativa A",
-     "porque": "Comprimento da cerca.",
+     "porque": "A cerca contorna o terreno pelos quatro lados; a diagonal BD fica dentro e não entra. São 7,78 km, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 7,78",
    "checagem": "Com valores exatos: AB = √2 e AD = √6, e AB² + AD² = 2 + 6 = 8 = (2√2)² = BD². E, por outro caminho, AD = AB × √3 ≈ 1,4 × 1,7 = 2,38.",
    "erradas": {
-    "B": "7,20 não confere: BC + CD = 4 é fixo, e 7,20 exigiria AB + AD = 3,20; mas AB + AD = 1,4 + 2,38 = 3,78.",
+    "B": "7,20 não confere: BC + CD = 2 + 2 = 4, e 7,20 exigiria AB + AD = 3,20, mas AB + AD = 1,4 + 2,38 = 3,78.",
     "C": "6,23 não confere: só BC + CD + DA já somam 6,38.",
-    "D": "8,42 não confere: BC + CD = 4 é fixo, e 8,42 exigiria AB + AD = 4,42; mas AB + AD = 1,4 + 2,38 = 3,78.",
-    "E": "Quem marca E usa a diagonal BD no lugar do lado AB: 2,8 + 2 + 2 + 2,38 = 9,18. AB é o cateto oposto ao ângulo de 30°, metade de BD: 1,4."
+    "D": "8,42 não confere: BC + CD = 2 + 2 = 4, e 8,42 exigiria AB + AD = 4,42, mas AB + AD = 1,4 + 2,38 = 3,78.",
+    "E": "9,18 sai de usar a diagonal BD (2√2 ≈ 2,8) no lugar do lado AB: 2,8 + 2 + 2 + 2,38 = 9,18. AB é o cateto oposto ao ângulo de 30°, metade de BD: 1,4."
    },
-   "armadilha": "Somar a diagonal BD ao perímetro: a cerca passa só pelos quatro lados.",
+   "armadilha": "Usar a diagonal BD (2√2 ≈ 2,8) no lugar do lado AB: 2,8 + 2 + 2 + 2,38 = 9,18, alternativa E. A cerca passa pelos quatro lados, e AB, oposto ao ângulo de 30°, é metade de BD: 1,4.",
    "alerta": "",
    "essencial": {
     "pede": "O comprimento da cerca ao longo do perímetro.",
-    "chave": "BC = CD = 2; BD = 2√2; AB = √2; AD = √6 ≈ 2,38; soma 7,78.",
+    "chave": "BC = CD = 2 | BD = 2√2 | AB = √2 ≈ 1,4 | AD = √6 ≈ 2,38 | soma 7,78.",
     "cuidado": "Use as aproximações dadas para √2 e √3."
    }
   },
@@ -634,36 +628,24 @@
     "nota": "triângulo 45°, 45°, 90°"
    },
    {
-    "linha": "BD = 2√2",
-    "nota": "hipotenusa = cateto × √2"
+    "linha": "BD² = 2² + 2² = 8",
+    "nota": "Pitágoras"
    },
    {
-    "linha": "AB = 2√2/2",
+    "linha": "BD = √8 = 2√2",
+    "nota": "hipotenusa"
+   },
+   {
+    "linha": "AB = BD × sen 30° = 2√2 × 1/2 = √2 ≈ 1,4",
     "nota": "oposto a 30°"
    },
    {
-    "linha": "AB = √2 ≈ 1,4",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "AD = 2√2 · √3/2",
+    "linha": "AD = BD × cos 30° = 2√2 × √3/2 = √2 × √3 ≈ 1,4 × 1,7 = 2,38",
     "nota": "adjacente a 30°"
    },
    {
-    "linha": "AD = √2 · √3 ≈ 1,4 · 1,7",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "AD ≈ 2,38",
-    "nota": "multiplica"
-   },
-   {
-    "linha": "P = 1,4 + 2 + 2 + 2,38",
-    "nota": "soma os lados"
-   },
-   {
-    "linha": "P = 7,78 km",
-    "nota": "perímetro"
+    "linha": "AB + BC + CD + DA = 1,4 + 2 + 2 + 2,38 = 7,78",
+    "nota": "perímetro em km"
    }
   ],
   "visual": null,
@@ -676,7 +658,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0020"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paa6934d4": {
   "n": "11",

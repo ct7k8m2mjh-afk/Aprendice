@@ -226,7 +226,7 @@
    "antes": {
     "texto": "A distância do navio à praia é a perpendicular h de E até a reta AB. Como os ângulos em A (60°) e em B (45°) são agudos, o pé H dessa perpendicular cai entre A e B e divide os 1.200 m em AH e HB. Escreva cada pedaço em função de h com a tangente e some.",
     "formulas": [
-     "tg = cateto oposto ÷ cateto adjacente, logo adjacente = oposto ÷ tg",
+     "tg = cateto oposto/cateto adjacente, logo adjacente = oposto/tg",
      "tg 60° = √3 | tg 45° = 1"
     ],
     "simbolos": [
@@ -248,8 +248,8 @@
    "passos": [
     {
      "faz": "Escreva os dois pedaços em função de h",
-     "conta": "AH = h/√3 | HB = h/1 = h",
-     "porque": "Em cada triângulo retângulo, h é o cateto oposto ao ângulo e o pedaço da praia é o adjacente: adjacente = oposto ÷ tangente.",
+     "conta": "AH = h/tg 60° → AH = h/√3 | HB = h/tg 45° → HB = h/1 = h",
+     "porque": "A distância do navio à praia é a perpendicular h de E até a reta AB; o pé dela é H. Como os ângulos em A e em B são agudos, H cai entre A e B. Em cada triângulo retângulo, h é o cateto oposto ao ângulo e o pedaço da praia é o adjacente: de tg = oposto/adjacente sai adjacente = oposto/tg. tg 60° = √3 e tg 45° = 1 (valores de tabela).",
      "tipo": "calcular"
     },
     {
@@ -261,41 +261,39 @@
     {
      "faz": "Racionalize o denominador",
      "conta": "h = 1200√3(√3 − 1)/((√3 + 1)(√3 − 1)) → h = 1200(3 − √3)/2 → h = 600(3 − √3)",
-     "porque": "Multiplicar em cima e embaixo por √3 − 1 tira a raiz do denominador: (√3 + 1)(√3 − 1) = 3 − 1 = 2.",
+     "porque": "Multiplicar em cima e embaixo por √3 − 1 tira a raiz do denominador (racionalizar): (√3 + 1)(√3 − 1) = 3 − 1 = 2, e em cima √3 × (√3 − 1) = 3 − √3. As alternativas vêm nessa forma: 600(3 − √3) m, cerca de 761 m, alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "h = 600(3 − √3) ≈ 761 m → alternativa B",
-     "porque": "As alternativas vêm na forma racionalizada.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 600(3 − √3) metros",
-   "checagem": "Com h ≈ 760,77 m: AH = 760,77 ÷ 1,732 ≈ 439,23 m e HB = 760,77 m; somados dão 1.200 m.",
+   "checagem": "Com h ≈ 760,77 m: AH = 760,77/1,732 ≈ 439,23 m e HB = 760,77 m, que somados dão 1.200 m.",
    "erradas": {
     "A": "600(2 − √3) ≈ 160,8 m não confere: AH + HB = 160,8/√3 + 160,8 ≈ 253,6 m, e não 1.200 m.",
     "C": "600(2 − √2) ≈ 351,5 m não confere: AH + HB = 351,5/√3 + 351,5 ≈ 554,4 m, e não 1.200 m.",
     "D": "600(√3 − 1) ≈ 439,2 m sai de inverter a tangente em A, escrevendo AH = h√3: h√3 + h = 1200 dá h = 1200/(√3 + 1) = 600(√3 − 1). Esse valor é AH, não a distância."
    },
-   "armadilha": "Em A o pedaço de praia é h ÷ tg 60°, não h × tg 60°; inverter dá 600(√3 − 1), que é o trecho AH.",
+   "armadilha": "Em A o pedaço de praia é h/tg 60°, não h × tg 60°. Inverter dá h√3 + h = 1200 e h = 600(√3 − 1), alternativa D, que na verdade é o trecho AH.",
    "alerta": "",
    "essencial": {
     "pede": "A distância do navio à praia, vista de A sob 60° e de B sob 45°, com AB = 1.200 m.",
     "chave": "h/√3 + h = 1.200, que dá h = 600(3 − √3).",
-    "cuidado": "Adjacente = oposto ÷ tangente; racionalize no fim para comparar com as alternativas."
+    "cuidado": "Adjacente = oposto/tangente. Racionalize no fim para comparar com as alternativas."
    }
   },
   "caminhos": [
    {
     "nome": "lei dos senos",
-    "ideia": "O ângulo em E é 75°; BE = 1200 · sen 60°/sen 75° e h = BE · sen 45°, que dá o mesmo 600(3 − √3)."
+    "ideia": "O ângulo em E é 180° − 60° − 45° = 75°. Pela lei dos senos, BE = 1200 × sen 60°/sen 75°, e h = BE × sen 45°, que dá o mesmo 600(3 − √3)."
    }
   ],
   "quadro": [
    {
-    "linha": "AH = h/√3 | HB = h",
-    "nota": "adjacente = oposto ÷ tangente"
+    "linha": "AH = h/√3",
+    "nota": "tg 60° = √3"
+   },
+   {
+    "linha": "HB = h/1 = h",
+    "nota": "tg 45° = 1"
    },
    {
     "linha": "h/√3 + h = 1200",
@@ -306,12 +304,12 @@
     "nota": "h isolado"
    },
    {
-    "linha": "h = 1200√3(√3 − 1)/2",
+    "linha": "h = 1200(3 − √3)/2",
     "nota": "racionaliza: (√3 + 1)(√3 − 1) = 2"
    },
    {
     "linha": "h = 600(3 − √3)",
-    "nota": "√3 · √3 = 3 e 1200 ÷ 2 = 600"
+    "nota": "1200/2 = 600"
    }
   ],
   "visual": null,
@@ -324,7 +322,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P55269b72": {
   "n": "41",
