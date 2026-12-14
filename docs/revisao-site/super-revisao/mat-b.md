@@ -31,6 +31,8 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 
 ## Para a SR-1 (pedidos de mudança em ferramentas ou papéis)
 
+- `sr.py leigo` (M12.4, 2º leigo): em Geometria Analítica os pontos se chamam A, B, C, D, E; a máscara troca por [◆n] também o nome do ponto quando vem depois de "é o", "o ponto" ou entre parênteses ("(C)", "é o A"), e o leigo perde a referência (P52470dab, P46477e4f, P5d2762a2). O leigo acertou a letra mesmo assim. Sugestão: só mascarar quando a letra vier com "alternativa"/"letra" ou quando a questão não tiver pontos com esse nome.
+
 - 13/12: o `git pull --rebase` deu conflito em arquivos de resolução que as duas sessões gravam (`correcoes-res/mat.json` e `provas/*/resolucoes-mat.json`, questões diferentes no mesmo arquivo). A SR-1B usa, só na configuração local do git (`.git/info/attributes` + `git config merge.jsonres.driver`, nada no repositório), um junta-arquivos que mescla esses JSON questão por questão (cada lado mantém as suas; só falha se as duas mudarem a mesma questão). Se a SR-1 também tiver conflito, dá para fazer o mesmo; o script está descrito aqui: carrega base, nosso e deles, leva para o nosso toda questão que só o outro lado mudou, grava com `indent=1`.
 - Gabarito: P4279710d (M12.2, UFRR) está com o gabarito do Aprendice (E), conferido pelo professor com certeza alta, e o aviso do princípio 2 já está no `alerta`.
 
