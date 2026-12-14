@@ -823,33 +823,33 @@
    "pista": "Quais somas pares maiores que 4 são possíveis?",
    "passos": [
     {
-     "faz": "Possíveis",
-     "conta": "4 × 4 = 16",
-     "porque": "Pares ordenados.",
-     "tipo": "calcular"
+     "faz": "Conte os pares possíveis",
+     "porque": "Cada dado tem 4 faces (1 a 4) com a mesma chance, e cada face do 1.º combina com cada face do 2.º. Os dados são dois, então (2, 4) e (4, 2) são resultados diferentes: 16 pares em ordem, todos com a mesma chance.",
+     "tipo": "calcular",
+     "conta": "4 × 4 = 16"
     },
     {
-     "faz": "Favoráveis",
-     "conta": "soma 6: (2, 4), (3, 3), (4, 2) → 3 | soma 8: (4, 4) → 1 → 4",
-     "porque": "Somas 6 e 8.",
-     "tipo": "calcular"
+     "faz": "Conte os pares favoráveis",
+     "porque": "A maior soma é 4 + 4 = 8, então as somas pares maiores que 4 são só 6 e 8.",
+     "tipo": "calcular",
+     "conta": "soma 6: (2, 4), (3, 3), (4, 2) | soma 8: (4, 4) | 3 + 1 = 4"
     },
     {
-     "faz": "Probabilidade",
-     "conta": "4/16 = 25% → alternativa D",
-     "porque": "Simplifique.",
-     "tipo": "concluir"
+     "faz": "Calcule a probabilidade",
+     "porque": "Probabilidade = pares favoráveis/pares possíveis. Dividindo 4 e 16 por 4: 1/4, que é 25 em 100, ou 25%, alternativa D.",
+     "tipo": "concluir",
+     "conta": "4/16 = 1/4 = 25/100 = 25%"
     }
    ],
    "resposta": "Alternativa D — 25%",
    "checagem": "Pelo complementar entre as pares: somas pares são 8 de 16 pares; as pares até 4 são soma 2 (1) e soma 4 (3): 8 − 4 = 4.",
    "erradas": {
-    "A": "55% não confere: são 4 pares em 16.",
+    "A": "55% não sai da contagem. O engano que chega perto é esquecer de exigir soma par e contar todas as somas maiores que 4 (5, 6, 7 e 8): 4 + 3 + 2 + 1 = 10 pares, e 10/16 = 62,5%. Só as somas 6 e 8 servem: 4 pares em 16.",
     "B": "Quem marca B conta os 4 casos favoráveis em ordem, mas divide pelos 10 resultados sem ordem ({1,1}, {1,2}, …): 4/10 = 40%. Favoráveis e total precisam ser contados do mesmo jeito: 4 de 16 pares em ordem.",
-    "C": "35% não confere: são 4 pares em 16.",
-    "E": "20% não confere: são 4 pares em 16."
+    "C": "35% não sai da contagem. O engano que chega perto é contar as somas 6 ou mais sem exigir par: 3 + 2 + 1 = 6 pares, e 6/16 = 37,5%. A soma 7 é ímpar e sai: 4/16 = 25%.",
+    "E": "20% não sai da contagem. O engano que chega perto é contar (2, 4) e (4, 2) como um só: 3/16 ≈ 19%. Os dois dados são diferentes e os pares em ordem são 4: 4/16 = 25%."
    },
-   "armadilha": "Contar (2, 4) e (4, 2) como um só: os dois dados são lançados e os pares ordenados é que são igualmente prováveis.",
+   "armadilha": "Contar os resultados sem ordem ({1, 1}, {1, 2}, …: 10) e dividir os 4 favoráveis por 10: 40%, alternativa B. Favoráveis e total têm de ser contados do mesmo jeito: em ordem, 4 de 16.",
    "alerta": "",
    "essencial": {
     "pede": "P(soma par maior que 4).",
@@ -865,15 +865,15 @@
   ],
   "quadro": [
    {
-    "linha": "16",
-    "nota": "pares"
+    "linha": "4 × 4 = 16",
+    "nota": "pares possíveis"
    },
    {
     "linha": "3 + 1 = 4",
     "nota": "somas 6 e 8"
    },
    {
-    "linha": "25%",
+    "linha": "4/16 = 1/4 = 25/100 = 25%",
     "nota": "probabilidade"
    }
   ],
@@ -887,7 +887,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P52a0eb3b": {
   "n": "22",

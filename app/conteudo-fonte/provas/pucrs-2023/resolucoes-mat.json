@@ -585,33 +585,27 @@
    "passos": [
     {
      "faz": "Conte as mãos possíveis",
-     "conta": "C(16, 8) = 12.870",
-     "porque": "Cada jogador recebe 8 das 16 cartas e todas as escolhas de 8 cartas são igualmente prováveis.",
-     "tipo": "calcular"
+     "porque": "Cada jogador recebe 8 das 16 cartas, e toda escolha de 8 cartas tem a mesma chance. C(16, 8) é o número de grupos de 8 cartas tiradas de 16 sem importar a ordem: 16 × 15 × … (8 fatores) conta as escolhas em ordem, e a divisão por 8 × 7 × … × 1 tira as ordens de um mesmo grupo.",
+     "tipo": "calcular",
+     "conta": "C(16, 8) = (16 × 15 × 14 × 13 × 12 × 11 × 10 × 9)/(8 × 7 × 6 × 5 × 4 × 3 × 2 × 1) = 12.870"
     },
     {
      "faz": "Conte as mãos de 28 pontos",
-     "conta": "4 espadas + 4 escudos = 4·4 + 4·3 = 28 → C(4, 4)·C(4, 4) = 1 mão",
-     "porque": "28 é o máximo: as 8 cartas de maior valor. Só existe uma mão assim.",
-     "tipo": "calcular"
+     "porque": "28 é o máximo: as 4 espadas (4 pontos cada) e os 4 escudos (3 pontos cada), as 8 cartas de maior valor. Só existe uma mão assim.",
+     "tipo": "calcular",
+     "conta": "4 × 4 + 4 × 3 = 28 | C(4, 4) × C(4, 4) = 1"
     },
     {
      "faz": "Conte as mãos de 27 pontos",
-     "conta": "4 espadas + 3 escudos + 1 capacete = 16 + 9 + 2 = 27 → C(4, 3)·C(4, 1) = 4·4 = 16 mãos",
-     "porque": "Para perder só 1 ponto, troque um escudo (3) por um capacete (2). Qualquer outra troca perde 2 pontos ou mais.",
-     "tipo": "calcular"
+     "porque": "Para perder só 1 ponto, troque um escudo (3) por um capacete (2): escolha quais 3 dos 4 escudos ficam (4 modos) e qual dos 4 capacetes entra (4 modos). Trocar uma espada, ou pôr uma coroa, perde 2 pontos ou mais.",
+     "tipo": "calcular",
+     "conta": "4 × 4 + 3 × 3 + 1 × 2 = 27 | C(4, 3) × C(4, 1) = 4 × 4 = 16"
     },
     {
      "faz": "Tire do total as mãos acima de 26",
-     "conta": "1 − (1 + 16)/12.870 = 1 − 17/12.870 = 12.853/12.870",
-     "porque": "Somar 26 ou menos é o contrário de somar 27 ou 28.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "12.853/12.870 → alternativa C",
-     "porque": "É a probabilidade de o jogador somar 26 pontos ou menos.",
-     "tipo": "concluir"
+     "porque": "Probabilidade = mãos favoráveis/mãos possíveis. Somar 26 ou menos é o contrário de somar 27 ou 28, então é 1 menos a chance de 27 ou 28. Como 1 = 12.870/12.870, sobra 12.870 − 17 = 12.853 em cima. 12.853/12.870 é a alternativa C.",
+     "tipo": "concluir",
+     "conta": "1 − (1 + 16)/12.870 = 1 − 17/12.870 = 12.853/12.870"
     }
    ],
    "resposta": "Alternativa C — 12.853/12.870",
@@ -621,7 +615,7 @@
     "B": "17/12.870 sai de parar no evento contrário: é a chance de somar 27 ou 28. A pergunta é 26 ou menos, que é 1 menos isso.",
     "D": "12.869/12.870 sai de excluir só a mão de 28 pontos: 1 − 1/12.870. Esquece as 16 mãos de 27 pontos, que também passam de 26."
    },
-   "armadilha": "Contar direto as mãos de 26 ou menos é inviável; a saída é o complementar, sem esquecer nenhuma das 16 mãos de 27 pontos.",
+   "armadilha": "Excluir só a mão de 28 pontos e esquecer as 16 mãos de 27: 1 − 1/12.870 = 12.869/12.870, alternativa D. Quem soma 27 também passa de 26.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de uma mão de 8 cartas somar 26 pontos ou menos.",
@@ -637,19 +631,19 @@
   ],
   "quadro": [
    {
-    "linha": "C(16, 8) = 12.870",
+    "linha": "C(16, 8) = (16 × 15 × 14 × 13 × 12 × 11 × 10 × 9)/(8 × 7 × 6 × 5 × 4 × 3 × 2 × 1) = 12.870",
     "nota": "total de mãos de 8 cartas"
    },
    {
-    "linha": "28 pontos: C(4, 4)·C(4, 4) = 1",
-    "nota": "4 espadas e 4 escudos"
+    "linha": "C(4, 4) × C(4, 4) = 1",
+    "nota": "28 pontos: 4 espadas e 4 escudos"
    },
    {
-    "linha": "27 pontos: C(4, 3)·C(4, 1) = 16",
-    "nota": "um escudo trocado por um capacete"
+    "linha": "C(4, 3) × C(4, 1) = 4 × 4 = 16",
+    "nota": "27 pontos: um escudo trocado por um capacete"
    },
    {
-    "linha": "1 − 17/12.870 = 12.853/12.870",
+    "linha": "1 − (1 + 16)/12.870 = 1 − 17/12.870 = 12.853/12.870",
     "nota": "complementar"
    }
   ],
@@ -663,7 +657,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P414f6e58": {
   "n": "16",

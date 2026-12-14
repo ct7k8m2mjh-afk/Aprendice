@@ -694,33 +694,33 @@
    "pista": "Liste os casos em que João acerta mais.",
    "passos": [
     {
-     "faz": "João",
-     "conta": "P(1) = 2 × (1/5)(4/5) = 8/25 | P(2) = 1/25",
-     "porque": "Binomial n = 2.",
-     "tipo": "calcular"
+     "faz": "Chances de João (2 lances: acerta 1/5, erra 4/5)",
+     "porque": "As chances 1/5 (João) e 1/4 (Tiago) vêm do enunciado. Errar é 1 − 1/5 = 4/5. Um lance não muda o outro (são independentes), então as chances se multiplicam. Um acerto em 2 lances pode ser acerta-erra ou erra-acerta: 2 ordens, por isso o fator 2.",
+     "tipo": "calcular",
+     "conta": "P(1) = 2 × 1/5 × 4/5 = 8/25 | P(2) = 1/5 × 1/5 = 1/25"
     },
     {
-     "faz": "Tiago",
-     "conta": "P(0) = (3/4)³ = 27/64 | P(1) = 3 × (1/4)(9/16) = 27/64",
-     "porque": "Binomial n = 3.",
-     "tipo": "calcular"
+     "faz": "Chances de Tiago (3 lances: acerta 1/4, erra 3/4)",
+     "porque": "Errar é 1 − 1/4 = 3/4. Um acerto em 3 lances pode cair no 1.º, no 2.º ou no 3.º lance: 3 ordens, por isso o fator 3.",
+     "tipo": "calcular",
+     "conta": "P(0) = 3/4 × 3/4 × 3/4 = 27/64 | P(1) = 3 × 1/4 × 3/4 × 3/4 = 27/64 | P(0 ou 1) = 27/64 + 27/64 = 54/64"
     },
     {
-     "faz": "Some os casos",
-     "conta": "(8/25)(27/64) + (1/25)(54/64) = (216 + 54)/1600 = 270/1600 = 27/160 → alternativa A",
-     "porque": "Casos disjuntos.",
-     "tipo": "concluir"
+     "faz": "Some os casos em que João acerta mais",
+     "porque": "João acerta mais em dois casos: João 1 e Tiago 0; João 2 e Tiago 0 ou 1. Em cada caso as chances dos dois se multiplicam; os casos não acontecem juntos, então se somam. Dividindo 270 e 1600 por 10: 27/160, alternativa A.",
+     "tipo": "concluir",
+     "conta": "8/25 × 27/64 + 1/25 × 54/64 = (216 + 54)/1600 = 270/1600 = 27/160"
     }
    ],
    "resposta": "Alternativa A — 27/160",
    "checagem": "Pelo Tiago: Tiago 0 (27/64) e João ao menos 1 (9/25); Tiago 1 (27/64) e João 2 (1/25); (27/64)(10/25) = 270/1600 = 27/160.",
    "erradas": {
-    "B": "3/160 não confere: os casos somam 270/1 600 = 27/160.",
-    "C": "9/160 não confere: os casos somam 270/1 600.",
-    "D": "15/160 não confere: os casos somam 270/1 600.",
-    "E": "21/160 não confere: os casos somam 270/1 600."
+    "B": "3/160 = 30/1600 não sai de nenhuma soma de casos. O engano que chega perto é ficar só com João 2 e Tiago 0: 1/25 × 27/64 = 27/1600. Teste: só o caso João 1 e Tiago 0 já dá 216/1600, bem mais que 30/1600.",
+    "C": "9/160 = 90/1600 não sai de nenhuma soma de casos. O engano que chega perto é contar só os casos de João com 2 acertos: 1/25 × 54/64 = 54/1600. Teste: só o caso João 1 e Tiago 0 já dá 216/1600, mais que 90/1600.",
+    "D": "15/160 = 150/1600 não sai dos casos certos. O engano que chega perto é esquecer o fator 2 de João (só a ordem acerta-erra): 4/25 × 27/64 + 1/25 × 54/64 = 162/1600. Com as 2 ordens, o caso João 1 e Tiago 0 vale 216/1600, e a soma, 270/1600 = 27/160.",
+    "E": "21/160 = 210/1600 é quase o valor de um caso só: João 1 e Tiago 0 dá 8/25 × 27/64 = 216/1600. Falta somar o caso João 2 e Tiago 0 ou 1, 54/1600: 270/1600 = 27/160."
    },
-   "armadilha": "Esquecer o caso João 2 e Tiago 1.",
+   "armadilha": "Contar só o caso João 1 e Tiago 0: 8/25 × 27/64 = 216/1600, quase os 210/1600 = 21/160 da alternativa E. Falta somar o caso João 2 e Tiago 0 ou 1.",
    "alerta": "",
    "essencial": {
     "pede": "P(João acerta mais).",
@@ -736,16 +736,20 @@
   ],
   "quadro": [
    {
-    "linha": "8/25 | 1/25",
-    "nota": "João"
+    "linha": "P(1) = 2 × 1/5 × 4/5 = 8/25",
+    "nota": "João: 1 acerto"
    },
    {
-    "linha": "27/64 | 27/64",
-    "nota": "Tiago"
+    "linha": "P(2) = 1/5 × 1/5 = 1/25",
+    "nota": "João: 2 acertos"
    },
    {
-    "linha": "270/1600 = 27/160",
-    "nota": "soma"
+    "linha": "P(0 ou 1) = 27/64 + 27/64 = 54/64",
+    "nota": "Tiago: 0 ou 1 acerto"
+   },
+   {
+    "linha": "8/25 × 27/64 + 1/25 × 54/64 = (216 + 54)/1600 = 270/1600 = 27/160",
+    "nota": "soma dos casos"
    }
   ],
   "visual": null,
@@ -758,7 +762,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7bcd3e57": {
   "n": "80",
