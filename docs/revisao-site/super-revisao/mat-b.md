@@ -17,6 +17,7 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 | M12.5 | 308 | 280 | 43 | 13 |
 | M12.6 | 131 | 122 | 18 | 1 |
 | M13.1 | 380 | 371 | 64 | 6 |
+| M13.2 | 447 | 422 | 72 | 2 |
 
 ## Aluno leigo
 
@@ -29,8 +30,11 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 | M12.5 | 43 (1 texto-base-d12) | 1 | 42 | 2ª tentativa: 31 de 42 passaram; 3ª: 5 de 6; leigo-limite: Ebda433a P01b3d647 P12f2c58e P3ca782f1 P568fa424 P7bf0c14d Pc06f8f94 Pe12aee9b |
 | M12.6 | 18 | 3 | 15 | 2ª tentativa: 9 de 15 passaram; 3ª: 3 de 5; leigo-limite: P18a8dc68 P469d78ba P984fdc3e Peccab88e |
 | M13.1 | 64 | 37 | 27 | 2ª tentativa: 22 de 27 passaram; 3ª: 1 de 4; leigo-limite: Pb1080e42 |
+| M13.2 | 71 (6 texto-base-d12) | 26 | 45 | 2ª tentativa: 35 de 45 passaram; 3ª: 1 de 5; leigo-limite: P221addbf Pa541926c Pbb7326e2 Pde1d331e Pdec11a5b Pe02178b3 Pf66a7188 Pfb273300 |
 
 ## Dado da questão para a coordenação
+
+- **texto-base-d12 (M13.2)**: P0a22fe81 (texto do site saiu do OCR incompleto/embaralhado; o aluno depende do print (enunciado não se muda)); Pd85895ec (texto do site saiu do OCR incompleto/embaralhado; o aluno depende do print (enunciado não se muda)); Pe626c783 (texto do site saiu do OCR incompleto/embaralhado; o aluno depende do print (enunciado não se muda)); Pe02178b3 (alternativas só no print (OCR quebrado)); 73d93f58 (grupos de 44 e 8 cartas só se veem na figura); Pf66a7188 (alternativas com fórmula só no print). A resolução foi corrigida sem depender disso.
 
 - **texto-base-d12 (M12.5)**: P2614d3fa (enunciado incompleto na camada de texto (questão depende do print)). A resolução foi corrigida sem depender disso.
 
@@ -54,4 +58,4 @@ A SR-1 segue com M06.2 a M11.8 e registra em `mat.md`.
 
 Mesmo fluxo da SR-1 (professor + aluno leigo em sonnet → corretor → professor novo → `junta-revisao.py` → aplica → `quadro-sobra.ts` → commit; 2º e 3º leigo nas que falharam). Gabarito checado = o professor resolveu sozinho e bateu com o oficial (todos confirmados até aqui).
 
-## CONTINUAR DE: M13.2 (rodada 1, 5 lotes), M13.3 (rodada 1, 6 lotes); depois M13.4 ... M14.5
+## CONTINUAR DE: M13.3 (rodada 1, 6 lotes), M13.4 (rodada 1, 9 lotes); depois M13.5 ... M14.5
