@@ -326,6 +326,13 @@ Nenhum problema de conteúdo; todos são do motor ou da tela e ficam para a coor
 - **baixa:** mistura de letra à mão e digitada no mesmo quadro; título do cabeçalho quebrando em 1280; destaque do resultado quase invisível no tema escuro.
 - Sem erro de console, rolagem lateral ou animação travada.
 
+## Tela M14 (P98772a9d, P9bee9d68, Pf5400384, 89d39359, P42d7c7f3, P2e3fd58f, P7f949635, P37bafd0, P66d1f7b, Pb4d9b463; só computador, 1280 e 1440, claro e escuro)
+
+- **alta, regra do aviso (para a coordenação):** P7f949635 (gabarito só preliminar) tem o alerta do princípio 2 no campo `alerta`, mas o aviso "Gabarito do Aprendice" não aparece na tela: o `converte.py` só marca `gabFonte = 'aprendice'` quando a prova não tem gabarito nenhum (`gabarito_aprendice` sem `gab`). Vale para todas as questões de gabarito preliminar das duas sessões (ex.: P7b9b3e8f, Pe9220ef7, Pe9cd1f75, Pe3c7103d, P5ba993c0). Decidir se o aviso também aparece para gabarito preliminar.
+- **média, para a coordenação:** 7 e 9 da letra à mão parecem "?" (89d39359, resultado 9 da mediana); print de P42d7c7f3 com texto de cerca de 7 px; recorte do print de P98772a9d pega o título da página seguinte.
+- **baixa:** fórmula da média no resumo de M14.1 minúscula; fonte do print cortada com reticências (P2e3fd58f); numerador da fração encostado no título do passo; número e unidade quebrando de linha em 1440 (89d39359).
+- Sem erro de console, rolagem lateral, animação travada, fração na linha, "÷" ou "·".
+
 ## Testes no fim (14/12)
 
 - `src/testes/fracaoPassada10.test.ts` conferia o motor com o texto de verdade de algumas resoluções. Os casos de Matemática que a super revisão reescreveu (P146f445c, P466ce997, P84c242f6, P38be2c42, P1aee808c, P5be7ca9e, P12681577, Pc9132e4a) foram atualizados pela SR-1 depois de conferir que a regra de cada teste continua valendo (sem linha repetida, nada depois da conclusão, um jogador por linha).
@@ -344,6 +351,20 @@ Nenhum problema de conteúdo; todos são do motor ou da tela e ficam para a coor
 - Para decidir (14/12): "·" como sinal de vezes ainda aparece cerca de 9 000 vezes em 1 128 questões de Matemática, quase tudo em campos de apoio (antes, checagem, caminhos, essencial, resposta) que o corretor não toca; os professores novos acham e trocam por "×" lote a lote. Troca em massa "·" → "×" pela coordenação, quando nenhuma sessão estiver gravando.
 - Para decidir: troca em massa de "→ alternativa X" na conta (2 646 passos no banco todo); "não confere" nas erradas dos conteúdos revisados antes de 02/12; diferença entre motor em node e tela em P0b926498 (tela M04.3–M04.5); dados de questão (alternativas com sobra de PDF, texto-base-d12) listados acima.
 
+## Resumo final da Matemática (14/12/2026)
+
+- **Tudo revisado:** as 3 914 questões de Matemática, nos 84 conteúdos de M01.1 a M17.2. SR-1: M01–M11, M14, M15, M16 e M17 (3 130 questões); SR-1B (sessão aberta pela SR-1 a pedido do dono, 13/12): M12.1–M13.9 (784 questões, registro em `mat-b.md`).
+- **Achados:** SR-1, 21 904 achados em `mat-achados.jsonl` (21 175 corrigidos, o resto leigo-limite, texto-base-d12 ou descartado com motivo); SR-1B, 5 249 em `mat-b-achados.jsonl` (4 914 corrigidos). Nenhuma letra de gabarito mudou. Gabaritos preliminares levaram o alerta do princípio 2 (ver "Tela M14" sobre o aviso na tela).
+- **Fluxo de cada lote (até 15 questões):** professor e aluno leigo (sonnet) → corretor (patch, quadro alinhado, motor) → professor novo (confere só as mudanças; `junta-revisao.py`) → `sr.py aplica` → `quadro-sobra.ts` (só sobrou P7b775975, conhecida) → commit → 2ª e, se preciso, 3ª tentativa do aluno leigo (com o enunciado a partir de M07) → crítico de tela por tema, só no computador (1280 e 1440, claro e escuro).
+- **Aluno leigo:** a contagem por conteúdo está na tabela "Aluno leigo". O que sobrou trava só em pré-requisito de outro conteúdo (valores de ângulos notáveis, Pitágoras, conta básica), no valor que o teste esconde, ou em figura que está só no print: leigo-limite, listado questão por questão.
+- **Erros de conteúdo achados pelos professores novos** (pegadinhas que levavam à letra certa ou a valor fora das alternativas, origens inventadas nas erradas, contas e leituras de figura erradas): corrigidos e listados por conteúdo na tabela "Aluno leigo".
+- **Para a coordenação (detalhes nas seções acima):** troca em massa de "·" por "×" (cerca de 9 000 ocorrências em campos de apoio) e de "Quem marca X" por "Quem marca a alternativa X" (cerca de 880); "→ alternativa X" no fim da conta em todo o banco (2 646 passos); aviso do gabarito do Aprendice para gabarito preliminar; motor (matriz e determinante, raiz seguida de parêntese, fração com parênteses ou módulo, riscos de cancelamento, log de base decimal); letra à mão (L, J, l, 7 e 9); prints recortados ou ilegíveis em 1440; figura ausente de Ed396d93; pegadinhas sem letra onde nenhum engano chega às erradas.
+- **Fechamento:**
+  - `npx tsc --noEmit`: sem erro.
+  - `npx vitest run`: 1 369 passam e 5 falham, todos de Química e Física (ver "Testes no fim"); os testes de Matemática que fixavam texto antigo foram atualizados depois de conferir as regras.
+  - `python3 app/scripts/converte.py`: rodou sem erro; Mat com 3 915 questões no índice.
+- Ferramentas novas da SR-1: `junta-revisao.py` (junta as correções do professor novo no patch, com checagem de tipo), `junta-conflito.py` (resolve conflito de git entre sessões questão por questão), `quadro-sobra.ts` (acha linha de quadro que o motor acrescentaria).
+
 ## Divisão do trabalho (13/12, pedido do dono)
 
 Matemática foi dividida em duas sessões, sem sobreposição:
@@ -356,7 +377,7 @@ Matemática foi dividida em duas sessões, sem sobreposição:
 - **Redivisão (14/12):** a SR-1 terminou a faixa dela (M06.2–M11.8) enquanto a SR-1B fechou M12.1 e M12.3. A SR-1 assumiu, do fim para o começo, M17.2, M17.1, M16.2, M16.1, M15.3, M15.2 e M15.1 (registro aqui e em mat-achados.jsonl). A SR-1B fica com M12.2 até M14.5 e foi avisada por mensagem.
 - **Redivisão 2 (14/12):** a SR-1 assumiu também o tema M14 inteiro (M14.1–M14.5), confirmado pela SR-1B, que não tinha tocado nele. A SR-1B fica com M12.1–M13.9.
 
-## CONTINUAR DE: crítico de tela do tema M14; fechamento da Matemática (resumo da SR-1B neste arquivo, tsc, vitest, converte)
+## CONTINUAR DE: nada (Matemática concluída pela SR-1 e pela SR-1B; pendências da coordenação listadas no resumo final)
 Arquivos de trabalho em `trabalho/` (fora do git). Se sumirem, refaça desde o `sr.py lote`.
 
 Coordenação (03/12, pedido do dono): a SR-1 fica só com Matemática até o fim; Física passou para a SR-4 e Filosofia e
