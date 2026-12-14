@@ -1370,38 +1370,32 @@
    "passos": [
     {
      "faz": "Escreva o termo geral com o sinal",
-     "conta": "(−1)^n·a_n → C(2026, n)·(−1)^n/2^n → C(2026, n)·(−1/2)^n",
-     "porque": "O sinal alterna começando com + em a_0, ou seja, (−1)^n; junto com o 2^n de baixo forma a potência (−1/2)^n.",
+     "conta": "(−1)^n × a_n → C(2026, n) × (−1)^n/2^n → C(2026, n) × (−1/2)^n",
+     "porque": "O sinal alterna começando com + em a_0: o termo n entra multiplicado por (−1)^n, que vale +1 para n par e −1 para n ímpar. C(2026, n) é o coeficiente binomial do enunciado; junto com o 2^n de baixo, (−1)^n/2^n = (−1/2)^n.",
      "tipo": "calcular"
     },
     {
      "faz": "Reconheça o binômio de Newton",
-     "conta": "S = soma de C(2026, n)·1^(2026 − n)·(−1/2)^n → (1 − 1/2)^2026",
-     "porque": "É a expansão de (a + b)^2026 com a = 1 e b = −1/2, para n de 0 a 2026.",
+     "conta": "S = soma de C(2026, n) × 1^(2026 − n) × (−1/2)^n → (1 − 1/2)^2026",
+     "porque": "O binômio de Newton diz que (a + b)^N é a soma de C(N, n) × a^(N − n) × b^n, para n de 0 a N. Aqui N = 2026, a = 1 (1 elevado a qualquer número é 1) e b = −1/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a potência",
      "conta": "(1 − 1/2)^2026 → (1/2)^2026 → 2^(−2026)",
-     "porque": "1 − 1/2 = 1/2, e um meio elevado a 2026 é 2 elevado a −2026.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "S = 2^(−2026) → alternativa D",
-     "porque": "O valor positivo 2^(−2026) é o da alternativa D.",
+     "porque": "1 − 1/2 = 1/2, e um meio elevado a 2026 é 2 elevado a −2026: S = 2^(−2026), positivo, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — S = 2^(−2026)",
    "checagem": "Teste a regra trocando 2026 por 2: S = C(2, 0) − C(2, 1)/2 + C(2, 2)/4 = 1 − 1 + 1/4 = 1/4 = 2^(−2), o expoente igual ao de cima. Com 1: 1 − 1/2 = 1/2 = 2^(−1). Fecha.",
    "erradas": {
-    "A": "−2^(−2026) não confere: S = (1/2)^2026 é potência de base positiva, logo positiva; o sinal de menos não aparece.",
-    "B": "−2^(−2022) não confere: S é positivo, pois é (1/2)^2026, potência de base positiva.",
-    "C": "2^(−2022) não confere: o padrão 2^(−(N − 4)) daria 2^2 = 4 para N = 2, mas a soma com N = 2 vale 1/4.",
-    "E": "2^(−2024) não confere: o padrão 2^(−(N − 2)) daria 2^0 = 1 para N = 2, mas a soma com N = 2 vale 1/4."
+    "A": "−2^(−2026) sai de achar que a soma alternada termina negativa. Mas S = (1/2)^2026 é potência de base positiva, logo positiva, e o último termo, a_2026, entra com +.",
+    "B": "−2^(−2022) não confere: junta dois enganos, o sinal de menos e o expoente errado. S = (1/2)^2026 é positivo, e o expoente é o 2026 de cima.",
+    "C": "2^(−2022) não confere: nenhum raciocínio leva a ele; o engano mais perto é errar o expoente, que é o 2026 de cima. Teste com 2 no lugar de 2026: a soma vale 1 − 1 + 1/4 = 1/4 = 2^(−2), expoente igual ao de cima.",
+    "E": "2^(−2024) não confere: nenhum raciocínio leva a ele; o engano mais perto é errar o expoente, que é o 2026 de cima. Teste com 2 no lugar de 2026: a soma vale 1 − 1 + 1/4 = 1/4 = 2^(−2), expoente igual ao de cima."
    },
-   "armadilha": "Tentar somar termo a termo é impossível: o sinal alternado e o 2^n de baixo são o próprio (−1/2)^n do binômio de Newton.",
+   "armadilha": "Ver a soma alternada e achar que o resultado é negativo leva a −2^(−2026), alternativa A. A soma é (1 − 1/2)^2026, potência de base positiva, logo positiva (e o último termo, a_2026, entra com +).",
    "alerta": "",
    "essencial": {
     "pede": "O valor da soma alternada dos termos C(2026, n)/2^n.",
@@ -1417,16 +1411,16 @@
   ],
   "quadro": [
    {
-    "linha": "(−1)^n·C(2026, n)/2^n = C(2026, n)·(−1/2)^n",
+    "linha": "(−1)^n × a_n → C(2026, n) × (−1)^n/2^n → C(2026, n) × (−1/2)^n",
     "nota": "sinal e 2^n numa potência"
    },
    {
-    "linha": "S = (1 + (−1/2))^2026",
+    "linha": "S = soma de C(2026, n) × 1^(2026 − n) × (−1/2)^n → (1 − 1/2)^2026",
     "nota": "binômio de Newton"
    },
    {
-    "linha": "S = (1/2)^2026 = 2^(−2026)",
-    "nota": "alternativa D"
+    "linha": "(1 − 1/2)^2026 → (1/2)^2026 → 2^(−2026)",
+    "nota": "potência positiva"
    }
   ],
   "visual": null,
@@ -1439,6 +1433,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

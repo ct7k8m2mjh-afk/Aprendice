@@ -1114,14 +1114,14 @@
    "passos": [
     {
      "faz": "Ache o termo do meio da PG",
-     "conta": "189 = 21·(a − b + c) → a − b + c = 9 | (a + b + c) − (a − b + c) = 21 − 9 → 2b = 12 → b = 6",
-     "porque": "Com b² = a·c, a² + b² + c² vira (a + c)² − b², que é (a + b + c)(a − b + c). Subtraindo as duas somas, sobra 2b.",
+     "conta": "189 = 21 × (a − b + c) → a − b + c = 9 | (a + b + c) − (a − b + c) = 21 − 9 → 2b = 12 → b = 6",
+     "porque": "Chame as leituras de a, b, c (b é a do meio, o n pedido). Numa PG cada termo é o anterior vezes a razão q: a, aq, aq²; então b² = a²q² = a × c. Assim a² + b² + c² = (a + c)² − 2ac + ac = (a + c)² − b² = (a + c + b)(a + c − b), ou seja, 189 = 21 × (a − b + c). Subtraindo as duas somas, sobra 2b.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os fatores de E aos pares",
      "conta": "(√6 + √7 + √5)(√6 + √7 − √5) → (√6 + √7)² − 5 → 8 + 2√42 | (√5 + √6 − √7)(√5 − √6 + √7) → 5 − (√6 − √7)² → −8 + 2√42",
-     "porque": "Cada par é soma vezes diferença do mesmo jeito: (x + y)(x − y) = x² − y². Os quadrados (√6 ± √7)² valem 13 ± 2√42.",
+     "porque": "Os quatro fatores de E estão no enunciado. Cada par é soma vezes diferença: (x + y)(x − y) = x² − y² (no primeiro, x = √6 + √7 e y = √5; no segundo, x = √5 e y = √6 − √7). Os quadrados (√6 ± √7)² valem 6 + 7 ± 2√42 = 13 ± 2√42.",
      "tipo": "calcular"
     },
     {
@@ -1138,20 +1138,20 @@
     },
     {
      "faz": "Conte as equipes de 6 entre 30",
-     "conta": "C(30, 6) = (30·29·28·27·26·25)/720 → 427518000/720 = 593775 → alternativa C",
-     "porque": "A ordem dos engenheiros na equipe não importa, então é combinação de 30 tomados 6 a 6, com n = 6 do primeiro passo.",
+     "conta": "C(30, 6) = (30 × 29 × 28 × 27 × 26 × 25)/720 → 427518000/720 = 593775",
+     "porque": "A ordem dos engenheiros na equipe não importa: é a combinação de 30 tomados 6 a 6, o número de modos de escolher 6 entre 30, com n = 6 do primeiro passo. Em cima, 6 fatores descendo de 30; embaixo, 6 × 5 × 4 × 3 × 2 × 1 = 720. São 593775 equipes, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 593775 equipes",
    "checagem": "As leituras 3, 6 e 12 formam PG de razão 2 com 3 + 6 + 12 = 21 e 9 + 36 + 144 = 189, confirmando n = 6. E C(30, 6) tem de ser múltiplo de 29 (o primo 29 está no numerador e não no 6! = 720): 593775 ÷ 29 = 20475, exato. Fecha.",
    "erradas": {
-    "A": "587775 não confere: C(30, 6) é múltiplo de 29 (o 29 do numerador não cancela com 720), mas 587775 ÷ 29 deixa resto 3.",
-    "B": "591775 não confere: C(30, 6) é múltiplo de 29, mas 591775 ÷ 29 deixa resto 1.",
-    "D": "597775 não confere: C(30, 6) é múltiplo de 29, mas 597775 ÷ 29 deixa resto 27.",
-    "E": "603775 não confere: C(30, 6) é múltiplo de 29, mas 603775 ÷ 29 deixa resto 24."
+    "A": "587775 não confere: nenhum raciocínio leva a ele; difere de 593775 só por um deslize de conta. Teste: C(30, 6) é múltiplo de 29 (o 29 do numerador não se cancela com 720), mas 587775 dividido por 29 deixa resto 3.",
+    "B": "591775 não confere: nenhum raciocínio leva a ele; difere de 593775 só por um deslize de conta. Teste: C(30, 6) é múltiplo de 29, mas 591775 dividido por 29 deixa resto 1.",
+    "D": "597775 não confere: nenhum raciocínio leva a ele; difere de 593775 só por um deslize de conta. Teste: C(30, 6) é múltiplo de 29, mas 597775 dividido por 29 deixa resto 27.",
+    "E": "603775 não confere: nenhum raciocínio leva a ele; difere de 593775 só por um deslize de conta. Teste: C(30, 6) é múltiplo de 29, mas 603775 dividido por 29 deixa resto 24."
    },
-   "armadilha": "Tentar achar a razão da PG resolvendo um sistema de grau alto: a fatoração a² + b² + c² = (a + b + c)(a − b + c) dá o termo do meio direto.",
+   "armadilha": "Um deslize no produto grande (30 × 29 × 28 × 27 × 26 × 25)/720 cai numa vizinha, como 591775, alternativa B, ou 597775, alternativa D. Confira: C(30, 6) tem de ser múltiplo de 29, e das alternativas só 593775 é.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas equipes de n engenheiros saem de (E + 16)/4 disponíveis, com n o termo do meio da PG.",
@@ -1167,24 +1167,20 @@
   ],
   "quadro": [
    {
-    "linha": "189 = 21·(a − b + c) → a − b + c = 9",
-    "nota": "fatoração da soma dos quadrados"
-   },
-   {
-    "linha": "21 − 9 = 2b → b = 6",
+    "linha": "189 = 21 × (a − b + c) → a − b + c = 9 | (a + b + c) − (a − b + c) = 21 − 9 → 2b = 12 → b = 6",
     "nota": "termo do meio: n = 6"
    },
    {
-    "linha": "E = (8 + 2√42)(−8 + 2√42) = 168 − 64 = 104",
+    "linha": "E = (2√42 + 8)(2√42 − 8) → (2√42)² − 8² → 168 − 64 = 104",
     "nota": "soma vezes diferença"
    },
    {
-    "linha": "(104 + 16)/4 = 30",
+    "linha": "(E + 16)/4 → (104 + 16)/4 → 120/4 = 30",
     "nota": "engenheiros disponíveis"
    },
    {
-    "linha": "C(30, 6) = 593775",
-    "nota": "alternativa C"
+    "linha": "C(30, 6) = (30 × 29 × 28 × 27 × 26 × 25)/720 → 427518000/720 = 593775",
+    "nota": "equipes"
    }
   ],
   "visual": null,
@@ -1197,7 +1193,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P183bec3d": {
   "n": "5",

@@ -1129,26 +1129,26 @@
    "passos": [
     {
      "faz": "Conte os deslocamentos na malha",
-     "conta": "A → B: 4 → e 3 ↑ | A → C: 2 → e 2 ↑ | C → B: 2 → e 1 ↑",
+     "conta": "A até B: 4 para a direita e 3 para cima | A até C: 2 para a direita e 2 para cima | C até B: 2 para a direita e 1 para cima",
      "porque": "Na figura, C está 2 quarteirões à direita e 2 acima de A, e B está 2 à direita e 1 acima de C.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte todos os caminhos de A até B",
-     "conta": "C(7, 3) = (7 · 6 · 5)/(3 · 2 · 1) = 35",
-     "porque": "São 7 passos no total; basta escolher quais 3 deles são para cima.",
+     "conta": "C(7, 3) = (7 × 6 × 5)/(3 × 2 × 1) = 35",
+     "porque": "São 7 passos no total; basta escolher quais 3 deles são para cima. C(7, 3) é o número de modos de escolher 3 entre 7, sem ordem (não tem a ver com a casa C): 3 fatores descendo de 7, divididos por 3 × 2 × 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os que passam por C",
      "conta": "C(4, 2) × C(3, 1) = 6 × 3 = 18",
-     "porque": "Para passar por C, faz um caminho de A até C (6 jeitos) e depois um de C até B (3 jeitos): 'e' multiplica.",
+     "porque": "De A até C há C(4, 2) = 6 caminhos e de C até B, C(3, 1) = 3. Cada um dos 6 primeiros trechos continua por qualquer um dos 3 segundos, então as contagens se multiplicam.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire os proibidos do total",
-     "conta": "35 − 18 = 17 → alternativa C",
-     "porque": "O pedido é sem passar pela casa de Carlos.",
+     "conta": "35 − 18 = 17",
+     "porque": "O pedido é sem passar pela casa de Carlos: 17 caminhos, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1156,7 +1156,7 @@
    "checagem": "Some os caminhos esquina por esquina (cada esquina recebe a soma da de baixo e da da esquerda), pondo 0 na esquina de C: na esquina de B o número que aparece é 17.",
    "erradas": {
     "A": "4 não confere: os caminhos que começam com 3 passos para a direita nunca passam por C e já são C(4, 1) = 4; com o caminho que sobe 3 e depois vai 4 para a direita, já são mais de 4.",
-    "B": "14 não confere: 35 − 14 = 21 caminhos por C exigiria 21, mas por C passam 6 × 3 = 18.",
+    "B": "14 não confere: daria 35 − 14 = 21 caminhos por C, mas por C passam 6 × 3 = 18. O engano mais perto é errar essa contagem dos caminhos por C; conferindo os dois trechos, 35 − 18 = 17.",
     "D": "35 sai de ignorar a restrição: é o total de caminhos de A até B, C(7, 3) = 35, incluindo os 18 que passam pela casa de Carlos.",
     "E": "48 não confere: é mais que o total de caminhos possíveis de A até B, que é 35."
    },
@@ -1176,11 +1176,11 @@
   ],
   "quadro": [
    {
-    "linha": "A → B: 4 → e 3 ↑",
+    "linha": "A até B: 4 para a direita e 3 para cima",
     "nota": "ler a malha"
    },
    {
-    "linha": "C(7, 3) = (7 · 6 · 5)/(3 · 2 · 1) = 35",
+    "linha": "C(7, 3) = (7 × 6 × 5)/(3 × 2 × 1) = 35",
     "nota": "todos os caminhos"
    },
    {
@@ -1206,7 +1206,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P684f3285": {
   "n": "165",

@@ -1320,32 +1320,26 @@
    "passos": [
     {
      "faz": "Calcule C(8, 4)",
-     "conta": "C(8, 4) = (8·7·6·5)/(4·3·2·1) → 1680/24 = 70",
-     "porque": "Quatro fatores descendo a partir de 8, divididos por 4!.",
+     "conta": "C(8, 4) = (8 × 7 × 6 × 5)/(4 × 3 × 2 × 1) → 1680/24 = 70",
+     "porque": "Cada parcela é um número binomial: C(n, p) é o número de modos de escolher p entre n. Calcula-se com p fatores descendo a partir de n, divididos por p × ... × 2 × 1. Aqui, 4 fatores a partir de 8, divididos por 4 × 3 × 2 × 1 = 24.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule C(7, 3)",
-     "conta": "C(7, 3) = (7·6·5)/(3·2·1) → 210/6 = 35",
-     "porque": "Três fatores descendo a partir de 7, divididos por 3!.",
+     "conta": "C(7, 3) = (7 × 6 × 5)/(3 × 2 × 1) → 210/6 = 35",
+     "porque": "Três fatores descendo a partir de 7, divididos por 3 × 2 × 1 = 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule C(6, 4) e C(6, 5)",
-     "conta": "C(6, 4) = C(6, 2) = (6·5)/2 → 15 | C(6, 5) = C(6, 1) → 6",
+     "conta": "C(6, 4) = C(6, 2) = (6 × 5)/2 = 15 | C(6, 5) = C(6, 1) = 6",
      "porque": "Escolher 4 de 6 é o mesmo que escolher os 2 que ficam de fora; o mesmo vale para 5 de 6, que equivale a 1 de fora.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a soma",
      "conta": "70 − 35 + 15 + 6 → 35 + 21 = 56",
-     "porque": "Faça as operações na ordem: 70 − 35 = 35; depois 15 + 6 = 21 se soma a ele.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "56 → alternativa E",
-     "porque": "O valor da expressão é o da alternativa E.",
+     "porque": "Faça as operações na ordem: 70 − 35 = 35; depois 15 + 6 = 21 se soma a ele: 56, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1353,11 +1347,11 @@
    "checagem": "Leia os valores no triângulo de Pascal: linha 6 é 1, 6, 15, 20, 15, 6, 1 (C(6, 4) = 15, C(6, 5) = 6); linha 7 é 1, 7, 21, 35, 35, 21, 7, 1 (C(7, 3) = 35); linha 8 tem 70 no meio. A soma 70 − 35 + 15 + 6 = 56. Fecha.",
    "erradas": {
     "A": "21 sai de parar na soma das duas últimas parcelas: C(6, 4) + C(6, 5) = 15 + 6 = 21, sem somar 70 − 35 = 35.",
-    "B": "7 não confere: 70 − 35 = 35 e as outras duas parcelas são positivas (15 e 6), então a soma passa de 35.",
-    "C": "8 não confere: só 70 − 35 já dá 35, e somar 15 e 6 aumenta o valor; a expressão não pode ser 8.",
-    "D": "756 não confere: mesmo somando as quatro parcelas sem subtrair nada, 70 + 35 + 15 + 6 = 126, bem menos que 756."
+    "B": "7 não confere: nenhuma conta com esses números binomiais chega a 7; o engano mais perto é tomar C(7, 3) pelo número de cima, 7, sem calcular. Teste: 70 − 35 = 35, e somar 15 e 6 só aumenta o valor.",
+    "C": "8 não confere: nenhuma conta com esses números binomiais chega a 8; o engano mais perto é tomar C(8, 4) pelo número de cima, 8, sem calcular. Teste: 70 − 35 = 35, e somar 15 e 6 só aumenta o valor.",
+    "D": "756 não confere: nenhuma conta com esses números binomiais chega a 756; o engano mais perto é somar as quatro parcelas sem o sinal de menos, 70 + 35 + 15 + 6 = 126, ainda bem abaixo de 756."
    },
-   "armadilha": "Errar um número binomial: C(6, 5) é 6, e não 6 · 5; use a simetria C(n, p) = C(n, n − p) para não se perder.",
+   "armadilha": "Achar que C(8, 4) − C(7, 3) se anula e ficar só com C(6, 4) + C(6, 5) = 15 + 6 = 21 leva à alternativa A: 70 − 35 = 35 ainda entra na soma, e o total é 56.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de C(8, 4) − C(7, 3) + C(6, 4) + C(6, 5).",
@@ -1373,20 +1367,20 @@
   ],
   "quadro": [
    {
-    "linha": "C(8, 4) = (8·7·6·5)/24 = 70",
+    "linha": "C(8, 4) = (8 × 7 × 6 × 5)/(4 × 3 × 2 × 1) → 1680/24 = 70",
     "nota": "primeira parcela"
    },
    {
-    "linha": "C(7, 3) = (7·6·5)/6 = 35",
+    "linha": "C(7, 3) = (7 × 6 × 5)/(3 × 2 × 1) → 210/6 = 35",
     "nota": "segunda parcela"
    },
    {
-    "linha": "C(6, 4) = 15 e C(6, 5) = 6",
+    "linha": "C(6, 4) = C(6, 2) = (6 × 5)/2 = 15 | C(6, 5) = C(6, 1) = 6",
     "nota": "pela simetria"
    },
    {
-    "linha": "70 − 35 + 15 + 6 = 56",
-    "nota": "alternativa E"
+    "linha": "70 − 35 + 15 + 6 → 35 + 21 = 56",
+    "nota": "soma"
    }
   ],
   "visual": null,
@@ -1399,7 +1393,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P96e8b62d": {
   "n": "20",

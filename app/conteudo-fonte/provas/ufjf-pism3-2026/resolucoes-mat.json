@@ -479,44 +479,38 @@
    "passos": [
     {
      "faz": "Diga quantos amigos são sorteados",
-     "conta": "6 lugares − Laura → 5 sorteados entre 12",
-     "porque": "Laura é a aniversariante e já ocupa uma das seis cadeiras; o sorteio é só para as outras cinco.",
+     "conta": "6 − 1 = 5",
+     "porque": "A mesa é para 6 pessoas e uma cadeira já é da Laura, a aniversariante: o sorteio escolhe só 5 dos 12 amigos.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os grupos possíveis",
-     "conta": "C(12, 5) = (12·11·10·9·8)/(5·4·3·2·1) → 792",
-     "porque": "Cada resultado do sorteio é um grupo de 5 amigos, sem ordem.",
+     "conta": "C(12, 5) = (12 × 11 × 10 × 9 × 8)/(5 × 4 × 3 × 2 × 1) = 792",
+     "porque": "Cada resultado do sorteio é um grupo de 5 amigos, e a ordem do sorteio não importa. C(12, 5) é o número de modos de escolher 5 entre 12: em cima, 5 fatores descendo de 12; embaixo, 5 × 4 × 3 × 2 × 1, que apaga as ordens diferentes do mesmo grupo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os grupos com o casal",
-     "conta": "Joana e Pedro fixos → C(10, 3) = (10·9·8)/(3·2·1) → 120",
-     "porque": "Com o casal garantido, faltam 3 vagas, preenchidas pelos 10 amigos que sobram.",
+     "conta": "C(10, 3) = (10 × 9 × 8)/(3 × 2 × 1) = 120",
+     "porque": "Com Joana e Pedro já garantidos, sobram 3 vagas e 10 amigos para preenchê-las.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
-     "conta": "P = 120/792 → (120 ÷ 24)/(792 ÷ 24) → 5/33",
-     "porque": "Favoráveis sobre possíveis; 24 divide os dois números.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "5/33 → alternativa E",
-     "porque": "A fração simplificada é a da alternativa E.",
+     "conta": "P = 120/792 = 5/33",
+     "porque": "Todos os grupos têm a mesma chance, então a probabilidade P é favoráveis sobre possíveis; dividindo 120 e 792 por 24, fica 5/33, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — probabilidade de 5/33",
    "checagem": "Pense no sorteio em sequência de vagas: a chance de Joana estar entre os 5 é 5/12; dado que ela está, sobram 4 vagas para os outros 11, e Pedro entra com chance 4/11. Então 5/12 × 4/11 = 20/132 = 5/33. Fecha.",
    "erradas": {
-    "A": "1/2 não confere: só a chance de Joana ser sorteada já é 5/12, menor que 1/2, e o casal inteiro tem chance ainda menor.",
-    "B": "1/11 não confere: sobre 792 grupos, seriam 792/11 = 72 grupos com o casal, mas eles são C(10, 3) = 120.",
-    "C": "2/5 não confere: 792 × 2/5 = 316,8 não é um número inteiro de grupos, então não pode ser favoráveis sobre 792.",
+    "A": "1/2 sai de calcular a chance de só Joana ser sorteada, e ainda com 6 vagas: 6/12 = 1/2. Faltam duas coisas: as vagas são 5, e Pedro também tem de ser sorteado; o certo é 120/792 = 5/33.",
+    "B": "1/11 sai de contar uma vaga a menos (4 em vez de 5): C(10, 2)/C(12, 4) = 45/495 = 1/11. Laura ocupa só uma das 6 cadeiras, então as vagas do sorteio são 5.",
+    "C": "2/5 sai de dividir as 2 pessoas do casal pelas 5 vagas, o que não é probabilidade: ignora que são 12 amigos disputando as vagas. O certo é favoráveis sobre possíveis, 120/792 = 5/33.",
     "D": "5/22 sai de sortear 6 vagas, esquecendo que Laura ocupa uma: C(10, 4)/C(12, 6) = 210/924 = 5/22."
    },
-   "armadilha": "A mesa é para seis, mas o sorteio é de cinco: contar 6 vagas leva a 5/22.",
+   "armadilha": "A mesa é para seis, mas uma cadeira é da Laura: sortear 6 vagas dá C(10, 4)/C(12, 6) = 210/924 = 5/22, alternativa D. O sorteio é de 5 vagas.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de Joana e Pedro estarem entre os 5 amigos sorteados entre 12.",
@@ -532,15 +526,15 @@
   ],
   "quadro": [
    {
-    "linha": "6 − 1 = 5 vagas no sorteio",
+    "linha": "6 − 1 = 5",
     "nota": "Laura já está na mesa"
    },
    {
-    "linha": "C(12, 5) = 792",
+    "linha": "C(12, 5) = (12 × 11 × 10 × 9 × 8)/(5 × 4 × 3 × 2 × 1) = 792",
     "nota": "grupos possíveis"
    },
    {
-    "linha": "C(10, 3) = 120",
+    "linha": "C(10, 3) = (10 × 9 × 8)/(3 × 2 × 1) = 120",
     "nota": "grupos com o casal"
    },
    {
@@ -558,6 +552,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -33637,5 +33637,142 @@
    "chave": "Separar em dois casos pela loja L: dela, C(8,5) = 56; não dela, C(8,4) = 70. Somar.",
    "cuidado": "No caso 1 uma das 6 lojas já está decidida: são 5 escolhas entre 8. Não some nem desconte 9 ao final."
   }
+ },
+ "5395cc99": {
+  "antes": {
+   "texto": "As folhas de um mesmo bloco são iguais entre si: duas folhas azuis não se distinguem uma da outra. Por isso a escolha não é de folhas, é de cores — o que define o resultado é a lista das três cores usadas, sem ordem nenhuma. Como as cores podem repetir, existem listas como azul-azul-verde, que não aparecem na contagem comum de combinações. E a frase pelo menos 2 de uma mesma cor cobre duas situações diferentes: exatamente duas iguais mais uma diferente, ou as três iguais.",
+   "formulas": [
+    "C(n,p) = n! ÷ (p! × (n − p)!)",
+    "escolhas com repetição de p itens entre n tipos: C(n + p − 1, p)",
+    "total = casos com pelo menos duas iguais + casos com as três diferentes"
+   ],
+   "simbolos": [
+    [
+     "C(5,3)",
+     "combinação: de quantos jeitos escolher 3 cores entre 5 quando a ordem não importa"
+    ],
+    [
+     "n!",
+     "fatorial de n — o produto de n por todos os inteiros abaixo dele até 1; por exemplo 3! = 3 × 2 × 1 = 6"
+    ],
+    [
+     "C(7,3)",
+     "de quantos jeitos escolher 3 entre 7 sem ordem; aparece na contagem com repetição"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Troque folhas por cores",
+    "conta": "",
+    "porque": "As folhas de um mesmo bloco são idênticas, então não existe azul número 1 e azul número 2. Duas escolhas diferentes são, de fato, duas listas de cores diferentes. E a ordem em que ele pega as folhas não muda nada no resultado.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte o caso de exatamente duas folhas da mesma cor",
+    "conta": "5 × 4 = 20",
+    "porque": "Primeiro decida qual cor aparece duas vezes: 5 opções. Depois decida a cor da folha que fica sozinha: sobram 4 cores. As duas decisões têm papéis diferentes (azul-azul-verde não é o mesmo que verde-verde-azul), e por isso aqui não se divide por 2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte o caso das três folhas da mesma cor",
+    "conta": "5",
+    "porque": "Nesse caso a única coisa a decidir é qual é a cor, e são 5 cores. Depois disso não resta nenhuma escolha a fazer.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some os dois casos",
+    "conta": "20 + 5 = 25",
+    "porque": "'Pelo menos 2 da mesma cor' quer dizer exatamente 2 iguais ou as 3 iguais. Uma escolha não pode estar nos dois casos ao mesmo tempo, então os casos se somam: 25, alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 25 maneiras",
+  "checagem": "Conte pelo caminho oposto. O total de listas de 3 cores entre 5 permitindo repetição é C(7,3) = (7 × 6 × 5) ÷ (3 × 2 × 1) = 35. As listas com as três cores diferentes são C(5,3) = (5 × 4 × 3) ÷ (3 × 2 × 1) = 10. Logo as que têm alguma cor repetida são 35 − 10 = 25. Dois caminhos independentes dando 25 é um sinal forte de que está certo.",
+  "erradas": {
+   "A": "22 não confere: nenhuma contagem natural chega a 22. O engano mais perto é esquecer as 5 escolhas de três folhas iguais e ficar só com 5 × 4 = 20. O certo soma os dois casos: 20 + 5 = 25.",
+   "B": "12 não confere: nenhuma contagem natural chega a 12. O engano mais perto é dividir o caso das duas iguais por 2 (10) e somar as três iguais, 10 + 5 = 15. O certo: 5 × 4 = 20 com par repetido, mais 5 com as três iguais, 25.",
+   "C": "15 sai de tratar o caso duas iguais e uma diferente como escolha de duas cores sem papel: C(5, 2) = (5 × 4)/2 = 10, como se a cor do par e a cor da folha solta fossem intercambiáveis. Somando os 5 casos de três iguais, 10 + 5 = 15. O erro é dividir por 2: azul-azul-verde e verde-verde-azul são escolhas diferentes.",
+   "D": "18 não confere: nenhuma contagem natural chega a 18. O engano mais perto é esquecer o caso das três iguais e ficar com as 20 escolhas de par repetido. O certo: 20 + 5 = 25."
+  },
+  "armadilha": "No caso duas iguais e uma diferente, a cor que repete e a cor da folha solta têm papéis diferentes: 5 × 4 = 20. Dividir por 2 dá 10 + 5 = 15, alternativa C.",
+  "essencial": {
+   "pede": "Quantas escolhas de 3 folhas, entre 5 cores, têm pelo menos duas folhas da mesma cor.",
+   "chave": "Folhas da mesma cor são idênticas: contar exatamente duas iguais (5 × 4) mais três iguais (5).",
+   "cuidado": "Cor do par e cor da folha solta têm papéis diferentes: 5 × 4 = 20 não se divide por 2."
+  }
+ },
+ "7046d25d": {
+  "antes": {
+   "texto": "A questão tem duas etapas em sequência, sábado e domingo, e o domingo depende de quem trabalhou no sábado. O jeito de não se perder é escolher o sábado primeiro e, antes de contar o domingo, perguntar quantas pessoas sobraram de fora. São 3 médicas e 7 enfermeiras no total. A palavra combinação aqui quer dizer escolher um conjunto de pessoas sem se importar com a ordem em que elas são citadas.",
+   "formulas": [
+    "C(n,p) = n! ÷ (p! × (n − p)!)",
+    "princípio multiplicativo: etapas em sequência se multiplicam"
+   ],
+   "simbolos": [
+    [
+     "C(3,2)",
+     "combinação: de quantos jeitos escolher 2 médicas entre 3 sem ordem"
+    ],
+    [
+     "C(7,4)",
+     "de quantos jeitos escolher 4 enfermeiras entre 7 sem ordem"
+    ],
+    [
+     "n!",
+     "fatorial de n — o produto de n por todos os inteiros abaixo dele até 1; 4! = 4 × 3 × 2 × 1 = 24"
+    ],
+    [
+     "UTI",
+     "unidade de terapia intensiva; aqui é só o nome do setor e não entra na conta"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escolha as 2 médicas do sábado",
+    "conta": "C(3, 2) = (3 × 2)/(2 × 1) = 3",
+    "porque": "São 3 médicas e o plantão de sábado leva 2. Não importa qual delas é citada primeiro, porque as duas trabalham juntas no mesmo plantão: por isso é combinação. C(3, 2) é o número de modos de escolher 2 entre 3: 2 fatores descendo de 3, divididos por 2 × 1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escolha as 4 enfermeiras do sábado",
+    "conta": "C(7, 4) = (7 × 6 × 5 × 4)/(4 × 3 × 2 × 1) = 840/24 = 35",
+    "porque": "São 7 enfermeiras e o sábado leva 4, também sem ordem. Dividir por 4 × 3 × 2 × 1 = 24 apaga as 24 ordens diferentes de um mesmo grupo de quatro.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva o domingo das médicas",
+    "conta": "1",
+    "porque": "O enunciado diz que o domingo é da médica que não fez plantão no sábado. Escolhidas as duas do sábado, a terceira está determinada: não há escolha, logo 1 maneira.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte quem sobrou e monte o domingo das enfermeiras",
+    "conta": "7 − 4 = 3 | C(3, 3) = 1 | C(4, 2) = (4 × 3)/(2 × 1) = 6",
+    "porque": "Das 7 enfermeiras, 4 trabalharam no sábado e exatamente 3 ficaram de fora. O enunciado exige que 3 das 5 do domingo sejam dessas que folgaram: como elas são exatamente 3, todas entram obrigatoriamente. As 2 vagas restantes vêm das 4 que já plantonaram.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique as etapas",
+    "conta": "3 × 35 × 1 × 1 × 6 = 630",
+    "porque": "Cada escolha de sábado pode ser combinada com cada escolha de domingo; etapas em sequência, sem uma proibir a outra, multiplicam-se: 630, alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — 630 cronogramas diferentes",
+  "checagem": "Conte pelas enfermeiras que trabalham nos dois dias. Elas são 2, escolhidas entre as 7: C(7,2) = (7 × 6) ÷ 2 = 21. As outras 2 vagas do sábado saem das 5 enfermeiras ainda não usadas: C(5,2) = (5 × 4) ÷ 2 = 10. Isso dá 21 × 10 = 210 escalas de enfermagem, e 210 × 3 escolhas de médicas = 630. Mesmo resultado por um caminho diferente.",
+  "erradas": {
+   "A": "840 sai de contar as enfermeiras do sábado como se a ordem importasse, 7 × 6 × 5 × 4 = 840, e parar aí, achando que o domingo está todo determinado. São dois erros: faltou dividir por 4 × 3 × 2 × 1 = 24 e faltou contar as 3 escolhas das médicas e as 6 do domingo.",
+   "B": "245 não confere: nenhuma contagem do cronograma chega a 245 (é 35 × 7). O engano mais perto é esquecer as 3 escolhas das médicas: 35 × 6 = 210. O certo é 3 × 35 × 6 = 630.",
+   "C": "Troca C(4,2) = 6 por C(4,3) = 4, confundindo as três que não fizeram plantão com as que fizeram: 3 × 35 × 4 = 420. As três que folgaram não são escolhidas, elas entram obrigatoriamente; o que se escolhe são as 2 que repetem.",
+   "D": "490 não confere: é 35 × 14, e nenhuma etapa do cronograma tem 14 opções. O engano mais perto é trocar C(4, 2) = 6 por C(4, 3) = 4, que dá 420. O certo é 3 × 35 × 6 = 630."
+  },
+  "armadilha": "As 3 enfermeiras que folgaram no sábado não são escolhidas: entram obrigatoriamente no domingo. Escolher 3 entre as 4 do sábado, C(4, 3) = 4, dá 3 × 35 × 4 = 420, alternativa C; o que se escolhe são as 2 que repetem, C(4, 2) = 6.",
+  "essencial": {
+   "pede": "De quantas formas o plantão de sábado e o de domingo, de médicas e enfermeiras, pode ser montado.",
+   "chave": "Sábado: C(3,2) × C(7,4). Domingo: as 3 enfermeiras que folgaram entram; escolhem-se 2 das 4: 3 × 35 × 6.",
+   "cuidado": "As 3 enfermeiras que folgaram não são escolhidas: entram no domingo. Só se escolhem as 2 que repetem, entre as 4."
+  }
  }
 }

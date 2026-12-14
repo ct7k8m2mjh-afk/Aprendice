@@ -1272,44 +1272,38 @@
    "passos": [
     {
      "faz": "Escolha o presente especial do mais velho",
-     "conta": "bicicleta ou celular → 2 modos",
+     "conta": "bicicleta ou celular: 2 modos",
      "porque": "Ele leva um dos dois, mas não ambos: são 2 escolhas possíveis.",
-     "tipo": "calcular"
+     "tipo": "localizar"
     },
     {
      "faz": "Complete o mais velho com presentes comuns",
-     "conta": "8 − 2 = 6 comuns → C(6, 2) = 6!/(2! × 4!) = 15",
-     "porque": "Faltam 2 presentes para chegar a 3. Eles saem dos 6 comuns; se viesse o outro especial, ele teria os dois.",
+     "conta": "8 − 2 = 6 | C(6, 2) = 6!/(2! × 4!) = 15",
+     "porque": "O mais velho recebe 3: 1 especial e mais 2, que saem dos 6 comuns (se viesse o outro especial, ele teria os dois). C(6, 2) é o número de modos de escolher 2 entre 6 sem ordem; 6! (fatorial) é 6 × 5 × 4 × 3 × 2 × 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Distribua os 5 que sobraram",
-     "conta": "8 − 3 = 5 → mais novo: C(5, 3) = 5!/(3! × 2!) = 10 → do meio: C(2, 2) = 1",
-     "porque": "O outro presente especial está entre esses 5 e pode ir para qualquer um dos dois filhos. Escolhidos os 3 do mais novo, os 2 restantes são do filho do meio.",
+     "conta": "8 − 3 = 5 | C(5, 3) = 5!/(3! × 2!) = 10 | C(2, 2) = 1",
+     "porque": "Sobram 5 presentes, entre eles o outro especial, que pode ir para qualquer um dos dois filhos sem regra extra. O mais novo escolhe 3 dos 5: C(5, 3) = 10; os 2 restantes são do filho do meio: C(2, 2) = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as etapas",
      "conta": "2 × 15 × 10 × 1 = 300",
-     "porque": "Cada escolha de uma etapa combina com todas as escolhas das outras: princípio multiplicativo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o total à alternativa",
-     "conta": "300 distribuições → alternativa C",
-     "porque": "A pergunta é o número de distribuições completas, e foi isso que o produto contou.",
+     "porque": "Cada escolha de uma etapa combina com todas as escolhas das outras (princípio multiplicativo): 300 distribuições, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 300",
    "checagem": "Conte pelo complemento: sem restrição seriam C(8, 3) × C(5, 3) = 56 × 10 = 560. Tire os casos proibidos do mais velho: com os dois especiais, 6 × 10 = 60; com nenhum, C(6, 3) × 10 = 200. 560 − 60 − 200 = 300.",
    "erradas": {
-    "A": "36 não confere: toda escolha do mais velho é seguida de C(5, 3) = 10 modos de repartir o resto, então o total tem de ser múltiplo de 10, e 36 não é.",
-    "B": "53 não confere: cada escolha do mais velho se abre em 10 distribuições para os outros dois filhos, então o total é múltiplo de 10, e 53 não é.",
+    "A": "36 sai de contar só os presentes do mais velho e ainda aceitar os dois especiais juntos: grupos de 3 com pelo menos um especial, C(8, 3) − C(6, 3) = 56 − 20 = 36. Faltam duas coisas: 'mas não ambos' tira os 6 grupos com bicicleta e celular juntos (ficam 2 × 15 = 30), e ainda é preciso repartir o resto entre os outros dois filhos: 30 × 10 × 1 = 300.",
+    "B": "53 não confere: nenhuma contagem da distribuição chega a 53. O engano mais perto é parar em C(8, 3) = 56, sem a restrição do mais velho e sem repartir o resto. Teste: o total é múltiplo de 10, e 53 não é.",
     "D": "360 sai de ler \"ou\" como \"pelo menos um\": soma aos 300 os 60 casos em que o mais velho leva os dois, 300 + 60 = 360. O enunciado exclui \"ambos\".",
     "E": "560 sai de ignorar a restrição do mais velho: C(8, 3) × C(5, 3) = 56 × 10 = 560."
    },
-   "armadilha": "“ou uma bicicleta ou um celular, mas não ambos” obriga exatamente um dos dois: o mais velho não pode levar os dois nem nenhum.",
+   "armadilha": "'Ou uma bicicleta ou um celular, mas não ambos' obriga exatamente um dos dois. Aceitar também o mais velho com os dois especiais soma 60 casos: 300 + 60 = 360, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "O número de modos de dar 3, 2 e 3 presentes aos filhos, com o mais velho levando exatamente um entre bicicleta e celular.",
@@ -1325,19 +1319,19 @@
   ],
   "quadro": [
    {
-    "linha": "mais velho: 2 × C(6, 2) = 2 × 15 = 30",
-    "nota": "um especial e dois comuns"
+    "linha": "C(6, 2) = 6!/(2! × 4!) = 15",
+    "nota": "mais velho: dois comuns"
    },
    {
-    "linha": "mais novo: C(5, 3) = 10",
-    "nota": "3 dos 5 que sobraram"
+    "linha": "C(5, 3) = 5!/(3! × 2!) = 10",
+    "nota": "mais novo: 3 dos 5"
    },
    {
-    "linha": "do meio: C(2, 2) = 1",
-    "nota": "fica com o resto"
+    "linha": "C(2, 2) = 1",
+    "nota": "do meio fica com o resto"
    },
    {
-    "linha": "30 × 10 × 1 = 300",
+    "linha": "2 × 15 × 10 × 1 = 300",
     "nota": "princípio multiplicativo"
    }
   ],
@@ -1351,7 +1345,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P37637b6a": {
   "n": "178",

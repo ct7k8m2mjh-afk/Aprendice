@@ -637,32 +637,32 @@
    "passos": [
     {
      "faz": "Conte as escolhas de duas patas",
-     "conta": "C(8, 2) = (8 · 7)/2 = 28",
-     "porque": "A bolinha não tem ordem: escolher a pata 1 e a 3 é o mesmo que 3 e 1.",
+     "conta": "C(8, 2) = (8 × 7)/2 = 28",
+     "porque": "C(8, 2) é o número de modos de escolher 2 das 8 patas, sem ordem: patas 1 e 3 é o mesmo que 3 e 1, por isso divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire os pares opostos",
-     "conta": "pares opostos = 4 diâmetros → 28 − 4 = 24",
-     "porque": "Cada diâmetro dá um par de patas opostas, e só esses deixam a aranha parada.",
+     "conta": "28 − 4 = 24",
+     "porque": "Com as 8 patas igualmente distribuídas, cada pata tem exatamente uma oposta: são 8/2 = 4 pares opostos (4 diâmetros), e só esses deixam a aranha parada.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as escolhas de quatro patas",
-     "conta": "C(8, 4) = (8 · 7 · 6 · 5)/(4 · 3 · 2 · 1) = 70",
-     "porque": "Mesmo raciocínio, agora com quatro bolinhas.",
+     "conta": "C(8, 4) = (8 × 7 × 6 × 5)/(4 × 3 × 2 × 1) = 70",
+     "porque": "Mesmo raciocínio, agora com quatro bolinhas: 4 fatores descendo de 8, divididos por 4 × 3 × 2 × 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire os dois pares opostos",
-     "conta": "C(4, 2) = 6 escolhas de 2 diâmetros → 70 − 6 = 64",
-     "porque": "A aranha só fica parada quando as quatro formam dois pares opostos, ou seja, quando se escolhem 2 dos 4 diâmetros inteiros.",
+     "conta": "C(4, 2) = 6 | 70 − 6 = 64",
+     "porque": "A aranha só fica parada quando as quatro formam dois pares opostos, ou seja, quando se escolhem 2 dos 4 diâmetros inteiros: C(4, 2) = 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os dois casos",
-     "conta": "24 + 64 = 88 → alternativa A",
-     "porque": "O enunciado pede a situação com duas ou com quatro bolinhas: os casos se excluem e se somam.",
+     "conta": "24 + 64 = 88",
+     "porque": "O enunciado pede a situação com duas ou com quatro bolinhas: os casos se excluem e se somam, 88, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -670,11 +670,11 @@
    "checagem": "Conte as duplas que se movem diretamente: cada uma das 8 patas forma dupla com 6 outras (ela mesma e a oposta não servem), e cada dupla aparece duas vezes: 8 · 6/2 = 24, o mesmo do passo 2.",
    "erradas": {
     "B": "85 não confere: das 28 + 70 = 98 escolhas, sobrariam 13 paradas, mas só param 4 (pares opostos) + 6 (dois diâmetros inteiros) = 10.",
-    "C": "Quem marca C escolhe os dois diâmetros parados contando a ordem: 4 · 3 = 12. Mas trocar a ordem dá o mesmo par: são 4 · 3/2 = 6. Com 12, sai 24 + (70 − 12) = 82; o certo é 24 + 64 = 88.",
-    "D": "58 não confere: é menos que os 64 casos de quatro bolinhas em que a aranha anda, sem somar ainda os 24 de duas bolinhas.",
+    "C": "82 sai de escolher os dois diâmetros parados contando a ordem: 4 × 3 = 12, quando trocar a ordem dá o mesmo par, (4 × 3)/2 = 6. Com 12, sai 24 + (70 − 12) = 82; o certo é 24 + 64 = 88.",
+    "D": "58 sai de 70 − 12: contar com ordem os pares de diâmetros (4 × 3 = 12) nas quatro bolinhas e esquecer de somar os 24 casos de duas bolinhas. O certo é 24 + (70 − 6) = 88.",
     "E": "63 não confere: fica abaixo de 64, que é só o número de escolhas de quatro patas em que a aranha se move (70 − 6)."
    },
-   "armadilha": "Com quatro bolinhas, a aranha só fica parada com dois pares opostos inteiros; ter um par oposto só não basta (figura 5).",
+   "armadilha": "Contar com ordem os dois diâmetros que deixam a aranha parada: 4 × 3 = 12 em vez de (4 × 3)/2 = 6. Sai 24 + (70 − 12) = 82, alternativa C; trocar a ordem dá o mesmo par de diâmetros.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas escolhas de duas ou de quatro bolinhas fazem a aranha se mover.",
@@ -690,15 +690,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(8, 2) = 28 → 28 − 4 = 24",
+    "linha": "28 − 4 = 24",
     "nota": "duas bolinhas, sem os pares opostos"
    },
    {
-    "linha": "C(8, 4) = 70",
+    "linha": "C(8, 4) = (8 × 7 × 6 × 5)/(4 × 3 × 2 × 1) = 70",
     "nota": "quatro bolinhas"
    },
    {
-    "linha": "C(4, 2) = 6 → 70 − 6 = 64",
+    "linha": "C(4, 2) = 6 | 70 − 6 = 64",
     "nota": "sem os dois pares opostos"
    },
    {
@@ -716,7 +716,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pef7bf37f": {
   "n": "67",
