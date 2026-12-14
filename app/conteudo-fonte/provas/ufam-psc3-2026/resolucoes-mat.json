@@ -539,8 +539,8 @@
    "antes": {
     "texto": "Todo hexágono regular é feito de 6 triângulos equiláteros com o lado do hexágono. Os pontos médios de dois lados vizinhos de H1, junto com o vértice comum, formam um triângulo com dois lados de 10 cm e ângulo de 120° entre eles. O terceiro lado desse triângulo é o lado de H2. Figuras semelhantes têm razão de áreas igual ao quadrado da razão dos lados.",
     "formulas": [
-     "área do hexágono regular = 6 · (ℓ² · √3)/4",
-     "lado de H2 = ℓ · √3/2",
+     "área do hexágono regular = 6 × (ℓ² × √3)/4",
+     "lado de H2 = (ℓ × √3)/2",
      "razão das áreas = (razão dos lados)²"
     ],
     "simbolos": [
@@ -562,42 +562,42 @@
    "passos": [
     {
      "faz": "Ache o lado de H2",
-     "conta": "x² = 10² + 10² − 2 · 10 · 10 · cos 120° → x² = 100 + 100 + 100 = 300 → x = 10√3 cm",
-     "porque": "Cada vértice de H1 tem ângulo de 120°, e os pontos médios ficam a 10 cm dele. A lei dos cossenos dá o lado que liga os dois pontos médios.",
+     "conta": "x² = 10² + 10² − 2 × 10 × 10 × cos 120° → x² = 100 + 100 + 100 → x² = 300 → x = 10√3 cm",
+     "porque": "Chame de x o lado de H2. Cada ângulo interno do hexágono regular mede 180° × 4/6 = 120°, e os pontos médios ficam a 20/2 = 10 cm do vértice (20 cm é a aresta de H1, dada no enunciado). A lei dos cossenos dá o lado oposto a esse ângulo: x² = a² + b² − 2 × a × b × cos(ângulo). Como cos 120° = −1/2, o termo −2 × 10 × 10 × cos 120° vale +100. E √300 = √(100 × 3) = 10√3.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a razão dos lados",
      "conta": "20/(10√3) = 2/√3",
-     "porque": "Os dois hexágonos são regulares, logo semelhantes. Basta comparar os lados.",
+     "porque": "Os dois hexágonos são regulares, logo semelhantes (mesma forma, um é ampliação do outro). Basta dividir o lado de H1, 20 cm, pelo lado de H2.",
      "tipo": "calcular"
     },
     {
      "faz": "Eleve ao quadrado para as áreas",
      "conta": "(2/√3)² = 4/3",
-     "porque": "Área é medida de duas dimensões: a razão das áreas é o quadrado da razão dos lados.",
+     "porque": "Área é medida de duas dimensões: a razão das áreas é o quadrado da razão dos lados. Eleve em cima e embaixo: 2² = 4 e (√3)² = 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "área de H1 : área de H2 = 4/3 → alternativa C",
-     "porque": "A ordem pedida é H1 e depois H2, o maior sobre o menor, e o resultado é maior que 1 como deve ser.",
+     "conta": "",
+     "porque": "A ordem pedida é H1 e depois H2, o maior sobre o menor, e 4/3 é maior que 1 como deve ser: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 4/3",
-   "checagem": "Calcule as áreas: H1 tem 6 · (400√3)/4 = 600√3 cm²; H2 tem 6 · (300√3)/4 = 450√3 cm². Então 600√3 ÷ 450√3 = 4/3. Fecha.",
+   "checagem": "Calcule as áreas: H1 tem 6 × (400 × √3)/4 = 600√3 cm² e H2 tem 6 × (300 × √3)/4 = 450√3 cm². Então (600√3)/(450√3) = 4/3. Fecha.",
    "erradas": {
     "A": "5/4 não confere: com H1 = 600√3 cm², ela exigiria H2 = 480√3 cm², mas o lado 10√3 dá 450√3 cm².",
     "B": "3/4 sai de inverter a ordem, a razão entre a área de H2 e a de H1: 450√3/600√3 = 3/4. A questão pede H1 e depois H2.",
-    "D": "1/4 não confere: H2 está dentro de H1, então a razão entre a área de H1 e a de H2 tem de ser maior que 1, e 1/4 é menor.",
-    "E": "3/2 não confere: exigiria H2 = 600√3 ÷ 3/2 = 400√3 cm², mas H2 mede 450√3 cm²."
+    "D": "1/4 sai de dois enganos juntos: tomar o lado de H2 como metade do lado de H1, 10 cm, e pôr H2 sobre H1: (10/20)² = 1/4. O lado de H2 é 10√3 cm, e H1 sobre H2 dá (20/(10√3))² = 4/3.",
+    "E": "3/2 pediria H2 = 600√3 × 2/3 = 400√3 cm², mas H2, de lado 10√3 cm, tem 6 × (300 × √3)/4 = 450√3 cm²."
    },
-   "armadilha": "Unir pontos médios não divide o lado ao meio: o lado de H2 é 10√3 cm, e não 10 cm.",
+   "armadilha": "Inverter a ordem: a área de H2 sobre a de H1 dá 3/4, a alternativa B. A questão pede H1 e depois H2, o maior sobre o menor: 4/3.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre a área de H1 e a de H2.",
-    "chave": "Lado de H2 = 20 · √3/2 = 10√3; razão das áreas = (2/√3)² = 4/3.",
+    "chave": "Lado de H2 = (20 × √3)/2 = 10√3. Razão das áreas = (2/√3)² = 4/3.",
     "cuidado": "Eleve a razão dos lados ao quadrado e respeite a ordem H1 sobre H2."
    }
   },
@@ -609,12 +609,8 @@
   ],
   "quadro": [
    {
-    "linha": "x² = 10² + 10² − 2 · 10 · 10 · cos 120°",
-    "nota": "lei dos cossenos no canto de 120°"
-   },
-   {
-    "linha": "x² = 300 → x = 10√3",
-    "nota": "lado de H2"
+    "linha": "x² = 10² + 10² − 2 × 10 × 10 × cos 120° → x² = 100 + 100 + 100 → x² = 300 → x = 10√3 cm",
+    "nota": "lei dos cossenos no canto de 120°: lado de H2"
    },
    {
     "linha": "20/(10√3) = 2/√3",
@@ -635,6 +631,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -927,7 +927,7 @@
    "antes": {
     "texto": "Dois círculos de raio r tangentes por fora têm centros a 2r de distância. Como cada círculo toca os dois vizinhos, o lado do polígono P mede 2r. A ponte com o raio circunscrito R é o triângulo formado pelo centro do polígono e um lado.",
     "formulas": [
-     "lado do polígono regular = 2R · sen(180°/n)",
+     "lado do polígono regular = 2R × sen(180°/n)",
      "tangentes externos: distância entre centros = r + r = 2r"
     ],
     "simbolos": [
@@ -958,47 +958,41 @@
     {
      "faz": "Ache o lado do polígono",
      "conta": "ℓ = r + r = 2r",
-     "porque": "Os centros de dois círculos tangentes por fora ficam a uma distância igual à soma dos raios.",
+     "porque": "Os centros de dois círculos tangentes por fora (que se encostam num ponto só, um fora do outro) ficam a uma distância igual à soma dos raios.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva o lado pelo raio circunscrito",
-     "conta": "ℓ = 2R · sen(180°/n)",
-     "porque": "O centro do polígono e um lado formam um triângulo isósceles de lados R e ângulo 360°/n; a metade do lado é R · sen(180°/n).",
+     "conta": "ℓ = 2R × sen(180°/n)",
+     "porque": "O círculo circunscrito passa pelos vértices, então o centro do polígono e um lado formam um triângulo isósceles de lados R e ângulo 360°/n (a volta dividida em n partes). A altura desse triângulo o divide em dois triângulos retângulos com ângulo 180°/n no centro e hipotenusa R. A metade do lado é o cateto oposto a esse ângulo, e seno = cateto oposto/hipotenusa, então ℓ/2 = R × sen(180°/n).",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua R = 2r e ℓ = 2r",
-     "conta": "2r = 2 · 2r · sen(180°/n) → sen(180°/n) = (2r)/(4r) = 1/2",
-     "porque": "O 2 · 2r que multiplica o seno passa dividindo, e o r se cancela.",
+     "conta": "2r = 2 × 2r × sen(180°/n) → sen(180°/n) = (2r)/(4r) → sen(180°/n) = 1/2",
+     "porque": "O 2 × 2r = 4r que multiplica o seno passa dividindo, e o r se cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o ângulo e o número de lados",
-     "conta": "sen(180°/n) = 1/2 → 180°/n = 30° → n = 6",
-     "porque": "Entre 0° e 90°, o único ângulo com seno 1/2 é 30°.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "n = 6 → alternativa D",
-     "porque": "O polígono é o hexágono regular.",
+     "conta": "180°/n = 30° → n = 180°/30° → n = 6",
+     "porque": "Entre 0° e 90°, o único ângulo com seno 1/2 é 30° (ângulo notável). 180°/30° = 6 lados, o hexágono regular. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — n = 6 (hexágono regular).",
    "checagem": "No hexágono regular, o lado é igual ao raio circunscrito: ℓ = R. Com ℓ = 2r, fica R = 2r, exatamente a condição dada.",
    "erradas": {
-    "A": "3 não confere: no triângulo equilátero de lado 2r, R = 2r/√3 ≈ 1,15r, menor que 2r.",
+    "A": "3 sai de usar cosseno no lugar de seno: cos(180°/n) = 1/2 dá 180°/n = 60° e n = 3. A metade do lado é oposta ao ângulo do centro, então entra o seno; no triângulo equilátero de lado 2r, R = 2r/√3 ≈ 1,15r, não 2r.",
     "B": "4 não confere: no quadrado de lado 2r, R = metade da diagonal = r√2 ≈ 1,41r, menor que 2r.",
     "C": "5 não confere: no pentágono, R = r/sen 36° ≈ 1,70r, ainda menor que 2r.",
     "E": "8 não confere: no octógono, R = r/sen 22,5° ≈ 2,61r, maior que 2r."
    },
-   "armadilha": "O lado do polígono é 2r (soma dos raios), não r: com lado r o resultado mudaria.",
-   "alerta": "",
+   "armadilha": "Trocar seno por cosseno no triângulo do centro: cos(180°/n) = 1/2 dá 180°/n = 60° e n = 3, a alternativa A. A metade do lado é o cateto oposto ao ângulo 180°/n, por isso entra o seno.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa D, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O número n de círculos para que R = 2r.",
-    "chave": "ℓ = 2r e ℓ = 2R · sen(180°/n) dão sen(180°/n) = 1/2, então n = 6.",
+    "chave": "ℓ = 2r e ℓ = 2R × sen(180°/n) dão sen(180°/n) = 1/2, então n = 6.",
     "cuidado": "Tangência externa: distância entre centros é a soma dos raios."
    }
   },
@@ -1014,19 +1008,15 @@
     "nota": "tangentes por fora"
    },
    {
-    "linha": "ℓ = 2R · sen(180°/n)",
+    "linha": "ℓ = 2R × sen(180°/n)",
     "nota": "lado do polígono pelo raio circunscrito"
    },
    {
-    "linha": "2r = 2 · 2r · sen(180°/n)",
-    "nota": "substituir R = 2r"
+    "linha": "2r = 2 × 2r × sen(180°/n) → sen(180°/n) = (2r)/(4r) → sen(180°/n) = 1/2",
+    "nota": "R = 2r; o 4r passa dividindo e o r se cancela"
    },
    {
-    "linha": "sen(180°/n) = (2r)/(4r) = 1/2",
-    "nota": "o 4r passa dividindo; r se cancela"
-   },
-   {
-    "linha": "180°/n = 30° → n = 6",
+    "linha": "180°/n = 30° → n = 180°/30° → n = 6",
     "nota": "seno de 30° é 1/2"
    }
   ],
@@ -1048,7 +1038,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P697ff0a6": {
   "n": "13",

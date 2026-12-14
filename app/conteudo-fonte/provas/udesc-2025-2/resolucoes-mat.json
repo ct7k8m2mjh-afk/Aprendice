@@ -867,7 +867,7 @@
     "formulas": [
      "ângulo central = 2 × ângulo inscrito",
      "área do setor = (ângulo/360°) × π × raio²",
-     "sen 45° = altura/AD"
+     "AD² = 6² + 6² (triângulo de 45° com catetos iguais)"
     ],
     "simbolos": [
      [
@@ -883,45 +883,39 @@
    "pista": "Quanto mede o ângulo do paralelogramo em A, que é ângulo central da circunferência de centro A?",
    "passos": [
     {
-     "faz": "Ache o ângulo central",
+     "faz": "Ache o ângulo de cada setor",
      "conta": "2 × 22°30' = 45°",
-     "porque": "Ângulo do paralelogramo em A e em C.",
+     "porque": "O ângulo θ tem o vértice na circunferência (ângulo inscrito) e enxerga o mesmo arco que o ângulo do paralelogramo em A, que tem o vértice no centro (ângulo central); o mesmo vale em C. O ângulo central mede o dobro do inscrito que enxerga o mesmo arco.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o raio",
-     "conta": "sen 45° = 6/AD → AD = 6/(√2/2) = 6√2 → raio² = 72",
-     "porque": "A altura de 6 cm é oposta ao ângulo de 45°.",
+     "faz": "Ache o raio ao quadrado",
+     "conta": "AD² = 6² + 6² = 72",
+     "porque": "Baixe a altura de D até AB: forma-se um triângulo retângulo de hipotenusa AD, com ângulo de 45° em A. O outro ângulo agudo também mede 45°, então os catetos são iguais: os dois medem 6, a altura. Pelo teorema de Pitágoras (hipotenusa² = soma dos quadrados dos catetos), AD² = 72. O raio é AD (e CB = AD).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área de um setor",
      "conta": "(45/360) × π × 72 = 72π/8 = 9π",
-     "porque": "45° é um oitavo do círculo.",
+     "porque": "Área do setor = (ângulo/360°) × π × raio²: o setor é a fração do círculo que o ângulo abre, e 45° é um oitavo da volta.",
      "tipo": "calcular"
     },
     {
-     "faz": "Subtraia do paralelogramo",
+     "faz": "Tire os dois setores do paralelogramo",
      "conta": "20 × 6 − 2 × 9π = 120 − 18π",
-     "porque": "Base × altura menos os dois setores.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "(120 − 18π) cm² → alternativa E",
-     "porque": "Área hachurada.",
+     "porque": "Área do paralelogramo = base × altura = 20 × 6. A região hachurada é o paralelogramo sem os dois setores, um em A e outro em C, de mesmo raio e mesmo ângulo. A área é (120 − 18π) cm²: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — (120 − 18π) cm²",
    "checagem": "Em decimal: 120 − 18 × 3,14 ≈ 63,5 cm². Os dois setores juntos (≈ 56,5 cm²) ocupam quase metade do paralelogramo.",
    "erradas": {
-    "A": "54 cm² não confere: 120 − 18π ≈ 63,5 cm²; 54 exigiria setores somando 66 cm², e eles somam 18π ≈ 56,5 cm².",
-    "B": "(20 − 3π) cm² ≈ 10,6 cm² é a resposta correta dividida por 6, a altura: (120 − 18π)/6.",
-    "C": "(120 − 9π) cm² desconta um setor só; há dois, um em A e outro em C.",
-    "D": "6(20 − √2) cm² ≈ 111,5 cm² não confere: não desconta a área dos setores, que têm π."
+    "A": "54 cm² não confere: os dois setores somam 18π ≈ 56,5 cm², e a área hachurada é 120 − 18π ≈ 63,5 cm²; 54 exigiria setores somando 120 − 54 = 66 cm².",
+    "B": "(20 − 3π) cm² ≈ 10,6 cm² não confere: o paralelogramo tem 20 × 6 = 120 cm², os dois setores tiram 18π ≈ 56,5 cm², e sobra 120 − 18π ≈ 63,5 cm².",
+    "C": "(120 − 9π) cm² sai de descontar só 9π: ou um setor só (há dois, um em A e outro em C), ou os dois setores com 22°30' em vez de 45°, que dão 4,5π cada. Com 45°, cada setor tem 9π e a área é 120 − 18π.",
+    "D": "6(20 − √2) = 120 − 6√2 ≈ 111,5 cm² não confere: os dois setores tiram 2 × 9π = 18π ≈ 56,5 cm² do paralelogramo de 120 cm², e sobra 120 − 18π ≈ 63,5 cm²."
    },
-   "armadilha": "Usar 22°30' como ângulo do setor: esse é o ângulo inscrito; o ângulo central é o dobro.",
+   "armadilha": "Usar 22°30' como ângulo do setor: cada setor ficaria com (22,5/360) × π × 72 = 4,5π, os dois com 9π, e a conta daria 120 − 9π, alternativa C. O ângulo do setor é o central, o dobro: 45°.",
    "alerta": "",
    "essencial": {
     "pede": "A área hachurada do paralelogramo.",
@@ -937,44 +931,20 @@
   ],
   "quadro": [
    {
-    "linha": "2 · 22°30' = 45°",
+    "linha": "2 × 22°30' = 45°",
     "nota": "ângulo central"
    },
    {
-    "linha": "sen 45° = 6/AD",
-    "nota": "seno no paralelogramo"
+    "linha": "AD² = 6² + 6² = 72",
+    "nota": "raio ao quadrado"
    },
    {
-    "linha": "AD = 6/(√2/2)",
-    "nota": "isola AD"
+    "linha": "(45/360) × π × 72 = 72π/8 = 9π",
+    "nota": "área de um setor"
    },
    {
-    "linha": "AD = 6√2",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "r² = 72",
-    "nota": "eleva ao quadrado"
-   },
-   {
-    "linha": "A_setor = (45/360) · π · 72",
-    "nota": "área do setor"
-   },
-   {
-    "linha": "A_setor = 72π/8",
-    "nota": "45° é 1/8"
-   },
-   {
-    "linha": "A_setor = 9π",
-    "nota": "divide por 8"
-   },
-   {
-    "linha": "A = 20 · 6 − 2 · 9π",
+    "linha": "20 × 6 − 2 × 9π = 120 − 18π",
     "nota": "paralelogramo menos setores"
-   },
-   {
-    "linha": "A = (120 − 18π) cm²",
-    "nota": "multiplica"
    }
   ],
   "visual": null,
@@ -987,7 +957,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0020"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P66a41837": {
   "n": "3",

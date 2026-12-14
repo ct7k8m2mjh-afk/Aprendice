@@ -609,33 +609,33 @@
    "pista": "Meça cada figura em quadradinhos: lados e diagonais.",
    "passos": [
     {
-     "faz": "Calcule os semicírculos",
-     "conta": "(1): raio 40 → (π × 1600)/2 = 800π | (5): raio 30√2 → (π × 1800)/2 = 900π",
-     "porque": "Diâmetros de 80 m e de 60√2 m.",
+     "faz": "Meça os lados do retângulo inclinado",
+     "conta": "d = √(40² + 40²) = 40√2 | 1,5 × 40√2 = 60√2 | 2 × 40√2 = 80√2",
+     "porque": "Cada quadradinho da malha tem 40 m de lado. A diagonal d de um quadradinho é a hipotenusa de um triângulo retângulo de catetos 40 e 40, e pelo teorema de Pitágoras (hipotenusa² = soma dos quadrados dos catetos) mede 40√2. O retângulo 3 está inclinado a 45°: o lado menor atravessa uma diagonal e meia de quadradinho (60√2 m) e o maior, duas diagonais (80√2 m).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule os triângulos",
-     "conta": "(2): (80 × 80)/2 = 3200 | (4): 40²/4 = 400",
-     "porque": "Catetos de 80 m; hipotenusa de 40 m.",
+     "faz": "Calcule os dois semicírculos",
+     "conta": "(π × 40²)/2 = 800π | (π × (30√2)²)/2 = 1800π/2 = 900π",
+     "porque": "Área do círculo = π × raio²; o semicírculo é a metade. O semicírculo 1 tem diâmetro de 2 quadradinhos, 80 m, e raio 40. O semicírculo 5 tem como diâmetro o lado menor do retângulo, 60√2 m, e raio 30√2, com (30√2)² = 900 × 2 = 1800.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule os dois triângulos",
+     "conta": "(80 × 80)/2 = 3200 | 40²/4 = 1600/4 = 400",
+     "porque": "O triângulo 2 tem catetos de 2 quadradinhos, 80 m, e área cateto × cateto/2. O triângulo 4 tem como hipotenusa um lado vertical de quadradinho, 40 m; num triângulo retângulo isósceles de hipotenusa c, cada cateto mede c/√2 (Pitágoras: cateto² + cateto² = c²), e a área fica (c/√2 × c/√2)/2 = c²/4.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o retângulo",
      "conta": "60√2 × 80√2 = 4800 × 2 = 9600",
-     "porque": "Lados medidos em diagonais de quadradinho.",
+     "porque": "Área do retângulo = lado × lado; 60 × 80 = 4800 e √2 × √2 = 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some",
-     "conta": "3200 + 400 + 9600 + 800π + 900π = 13 200 + 1700π",
-     "porque": "As cinco figuras.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "13 200 + 1700π → alternativa E",
-     "porque": "Área total do lago.",
+     "faz": "Some as cinco áreas",
+     "conta": "3200 + 400 + 9600 + 800π + 900π = 13200 + 1700π",
+     "porque": "As cinco figuras juntas formam o lago, sem sobreposição. A área é 13 200 + 1700π m²: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -643,11 +643,11 @@
    "checagem": "Pelos vértices na malha (em quadradinhos de 40 m): o retângulo tem vértices (0, 0), (1,5; 1,5), (3,5; −0,5) e (2, −2), e a fórmula dos vértices dá área 6 quadradinhos = 6 × 1600 = 9600 m², igual ao produto dos lados. O diâmetro do semicírculo 5 sai por Pitágoras: √(60² + 60²) = 60√2, raio 30√2.",
    "erradas": {
     "A": "9300√2 + 1600π não confere: as áreas das figuras retas somam 13 200, sem √2 (60√2 × 80√2 = 9600), e os semicírculos somam 1700π.",
-    "B": "13 200 + 1600π trata os dois semicírculos como iguais (2 × 800π); o segundo tem raio 30√2 e área 900π.",
+    "B": "Trata os dois semicírculos como iguais, de raio 40 m: 2 × 800π = 1600π, e o total fica 13 200 + 1600π. O semicírculo 5 tem diâmetro 60√2 m, raio 30√2 e área (π × 1800)/2 = 900π, e os dois somam 1700π.",
     "C": "9300√2 + 1700π acerta os semicírculos, mas a parte reta soma 13 200, sem √2.",
     "D": "13 200 + 2200π não confere: os semicírculos somam 800π + 900π = 1700π."
    },
-   "armadilha": "Supor que os dois semicírculos têm o mesmo raio: um tem diâmetro de 80 m; o outro, de 60√2 m.",
+   "armadilha": "Supor que os dois semicírculos são iguais, de raio 40 m: 800π + 800π = 1600π, e o total fica 13 200 + 1600π, alternativa B. O semicírculo 5 tem diâmetro 60√2 m e área 900π.",
    "alerta": "",
    "essencial": {
     "pede": "A área total do lago.",
@@ -663,11 +663,23 @@
   ],
   "quadro": [
    {
+    "linha": "d = √(40² + 40²) = 40√2",
+    "nota": "diagonal do quadradinho"
+   },
+   {
+    "linha": "1,5 × 40√2 = 60√2",
+    "nota": "lado menor do retângulo"
+   },
+   {
+    "linha": "2 × 40√2 = 80√2",
+    "nota": "lado maior do retângulo"
+   },
+   {
     "linha": "(π × 40²)/2 = 800π",
     "nota": "semicírculo 1"
    },
    {
-    "linha": "(π × (30√2)²)/2 = 900π",
+    "linha": "(π × (30√2)²)/2 = 1800π/2 = 900π",
     "nota": "semicírculo 5"
    },
    {
@@ -675,20 +687,16 @@
     "nota": "triângulo 2"
    },
    {
-    "linha": "40²/4 = 400",
+    "linha": "40²/4 = 1600/4 = 400",
     "nota": "triângulo 4"
    },
    {
-    "linha": "60√2 × 80√2 = 9600",
+    "linha": "60√2 × 80√2 = 4800 × 2 = 9600",
     "nota": "retângulo 3"
    },
    {
-    "linha": "3200 + 400 + 9600 + 800π + 900π",
+    "linha": "3200 + 400 + 9600 + 800π + 900π = 13200 + 1700π",
     "nota": "soma as cinco"
-   },
-   {
-    "linha": "13200 + 1700π",
-    "nota": "junta os termos"
    }
   ],
   "visual": null,
@@ -701,6 +709,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -484,66 +484,65 @@
       "centro da circunferência"
      ],
      [
-      "A",
+      "P",
       "ponta esquerda do diâmetro horizontal, vértice do quadrado"
      ],
      [
-      "B",
+      "Q",
       "canto superior esquerdo do retângulo, vértice do quadrado na circunferência"
      ],
      [
-      "C",
-      "vértice do quadrado vizinho de B, dentro do retângulo"
+      "R",
+      "vértice do quadrado vizinho de Q, dentro do retângulo"
      ]
     ]
    },
-   "pista": "O centro está sobre o lado oposto à corda AB: a distância de O até AB é exatamente L.",
+   "pista": "O centro está sobre o lado do quadrado oposto à corda PQ: a distância de O até PQ é exatamente L.",
    "passos": [
     {
      "faz": "Ache L em função de r",
      "conta": "L² + (L/2)² = r² → 5L²/4 = r² → L² = 4r²/5",
-     "porque": "A perpendicular de O até a corda AB mede L (o lado oposto do quadrado passa por O) e cai no meio da corda, formando um triângulo retângulo com hipotenusa r.",
+     "porque": "Chame de P a ponta esquerda do diâmetro horizontal, Q o canto de cima à esquerda do retângulo e R o vértice do quadrado vizinho de Q. PQ é um lado do quadrado e também uma corda (segmento que liga dois pontos da circunferência). O lado oposto a PQ passa pelo centro O, então a distância de O até PQ é L. A perpendicular do centro a uma corda cai no meio dela (meia corda L/2), e o raio OQ = r fecha um triângulo retângulo. Pitágoras: cateto² + cateto² = hipotenusa² (a hipotenusa, aqui r, é o lado oposto ao ângulo reto).",
      "tipo": "calcular"
     },
     {
-     "faz": "Localize o canto B do retângulo",
-     "conta": "O = (0, 0), A = (−r, 0): AB² = 2r² + 2r·x = 4r²/5 → x = −3r/5 → B = (−3r/5, 4r/5)",
-     "porque": "B está na circunferência, então x² + y² = r², e AB² = (x + r)² + y² = 2r² + 2rx. Como o retângulo tem a base no diâmetro, ele vai de x = −3r/5 a 3r/5 e de y = 0 a 4r/5.",
+     "faz": "Ache as coordenadas de Q",
+     "conta": "(x + r)² + y² = 4r²/5 → 2r² + 2rx = 4r²/5 → x = −3r/5 | y² = r² − 9r²/25 → y = 4r/5",
+     "porque": "Ponha O = (0, 0) e P = (−r, 0). A distância ao quadrado entre dois pontos é (diferença dos x)² + (diferença dos y)², então PQ² = (x + r)² + y², e PQ² = L² = 4r²/5 (passo 1). Q = (x, y) está na circunferência, então x² + y² = r²; trocando isso, sobra 2r² + 2rx. O retângulo tem a base no diâmetro e é simétrico, então vai de x = −3r/5 a 3r/5 e de y = 0 a 4r/5.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida a interseção em dois triângulos",
-     "conta": "triângulo (−3r/5, 0), O, B: (3r/5 × 4r/5)/2 = 6r²/25 | triângulo O, B, C: L × (L/2)/2 = r²/5",
-     "porque": "A parte do quadrado dentro do retângulo é o quadrilátero B, C, O e o pé de B no diâmetro. No triângulo OBC, o ângulo em C é reto, BC = L e CO = L/2 (O é o meio do lado do quadrado que passa por ele).",
+     "conta": "(3r/5 × 4r/5)/2 = 6r²/25 | (L × L/2)/2 = L²/4 = r²/5",
+     "porque": "A parte do quadrado dentro do retângulo é o quadrilátero Q, R, O e o ponto (−3r/5, 0), pé de Q no diâmetro (onde cai a vertical que sai de Q). Corte-o em dois triângulos: o de catetos 3r/5 e 4r/5 (de (−3r/5, 0) até O e até Q) e o triângulo OQR, com ângulo reto em R (canto do quadrado), QR = L e RO = L/2 (O é o meio do lado oposto a PQ). Área do triângulo retângulo = (cateto × cateto)/2, com L² = 4r²/5.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a 11 e ache r",
      "conta": "6r²/25 + 5r²/25 = 11r²/25 = 11 → r² = 25 → r = 5",
-     "porque": "A área da interseção é dada no enunciado: 11 u².",
+     "porque": "A área da interseção é dada no enunciado: 11 u². Escreva r²/5 como 5r²/25 para somar com o mesmo denominador.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "r = 5 → alternativa C",
-     "porque": "É o raio da circunferência, em unidades u.",
+     "faz": "Marque a alternativa",
+     "porque": "O raio é r = 5 u: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 5.",
-   "checagem": "Com r = 5: L² = 4 × 25/5 = 20, B = (−3, 4), que está na circunferência (9 + 16 = 25), e C = (1, 2). Pela fórmula do cadarço no quadrilátero (−3, 4), (1, 2), (0, 0), (−3, 0): área = 11. Fecha.",
+   "checagem": "Com r = 5: L² = 4 × 25/5 = 20, Q = (−3, 4), que está na circunferência (9 + 16 = 25), e R = (1, 2). Pela fórmula do cadarço no quadrilátero (−3, 4), (1, 2), (0, 0), (−3, 0): área = 11. Fecha.",
    "erradas": {
     "A": "7 não confere: com r = 7, a interseção valeria 11 × 49/25 = 21,56 u², não 11.",
     "B": "11 não confere: com r = 11, a interseção valeria 11 × 121/25 = 53,24 u².",
-    "D": "√11 não confere: com r² = 11, a interseção valeria 11 × 11/25 = 4,84 u².",
+    "D": "√11 sai de igualar a área dada, 11, direto a r². Mas a interseção não é r²: vale 11r²/25, e com r² = 11 daria 11 × 11/25 = 4,84 u², não 11.",
     "E": "2√11 não confere: com r² = 44, a interseção valeria 11 × 44/25 = 19,36 u²."
    },
-   "armadilha": "Não perceber que o centro está sobre o lado do quadrado oposto à corda, que é o que liga L ao raio r.",
+   "armadilha": "Igualar o 11 do enunciado direto a r², sem montar a área da interseção em função de r, dá r = √11, alternativa D. A interseção vale 11r²/25, e só r = 5 faz ela valer 11.",
    "alerta": "",
    "essencial": {
     "pede": "O raio r, sabendo que a interseção do quadrado com o retângulo mede 11 u².",
-    "chave": "Distância do centro à corda = L dá L² = 4r²/5; a interseção vale 11r²/25.",
-    "cuidado": "Leia na figura onde está cada vértice do quadrado: A no diâmetro, B no canto do retângulo e o lado oposto passando por O."
+    "chave": "Distância do centro à corda = L dá L² = 4r²/5, e a interseção vale 11r²/25.",
+    "cuidado": "Leia na figura onde está cada vértice do quadrado: P no diâmetro, Q no canto do retângulo e o lado oposto passando por O."
    }
   },
   "caminhos": [
@@ -554,24 +553,28 @@
   ],
   "quadro": [
    {
-    "linha": "L² + (L/2)² = r² → L² = 4r²/5",
-    "nota": "distância do centro à corda AB é L"
+    "linha": "L² + (L/2)² = r² → 5L²/4 = r² → L² = 4r²/5",
+    "nota": "distância do centro à corda PQ é L"
    },
    {
-    "linha": "2r² + 2rx = 4r²/5 → x = −3r/5",
-    "nota": "B na circunferência"
+    "linha": "(x + r)² + y² = 4r²/5 → 2r² + 2rx = 4r²/5 → x = −3r/5",
+    "nota": "Q na circunferência"
    },
    {
-    "linha": "B = (−3r/5, 4r/5)",
-    "nota": "canto do retângulo"
+    "linha": "y² = r² − 9r²/25 → y = 4r/5",
+    "nota": "altura do retângulo"
    },
    {
-    "linha": "6r²/25 + r²/5 = 11r²/25",
-    "nota": "dois triângulos"
+    "linha": "(3r/5 × 4r/5)/2 = 6r²/25",
+    "nota": "triângulo sob Q"
    },
    {
-    "linha": "11r²/25 = 11 → r = 5",
-    "nota": "letra C"
+    "linha": "(L × L/2)/2 = L²/4 = r²/5",
+    "nota": "triângulo OQR"
+   },
+   {
+    "linha": "6r²/25 + 5r²/25 = 11r²/25 = 11 → r² = 25 → r = 5",
+    "nota": "interseção igual a 11"
    }
   ],
   "visual": null,
@@ -584,7 +587,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6e673bb6": {
   "n": "9",

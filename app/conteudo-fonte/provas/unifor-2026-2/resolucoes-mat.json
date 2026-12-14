@@ -740,8 +740,8 @@
     "texto": "O terreno não tem fórmula pronta: corte-o com uma reta horizontal na altura de D. Embaixo fica um paralelogramo (AB paralelo a DC, AE paralelo a BC) e em cima um triângulo com ângulos de 60°, que é equilátero. A área é a soma das duas.",
     "formulas": [
      "área do paralelogramo = base × altura",
-     "altura relativa a um lado inclinado de 60° = lado · sen 60° = lado · √3/2",
-     "área do triângulo equilátero de lado ℓ = (ℓ² · √3)/4"
+     "altura relativa a um lado inclinado de 60° = lado × sen 60° = lado × √3/2",
+     "área do triângulo equilátero de lado ℓ = (ℓ² × √3)/4"
     ],
     "simbolos": [
      [
@@ -761,49 +761,49 @@
    "pista": "Prolongue DC para a esquerda até cortar AE: que figura fica acima dessa linha?",
    "passos": [
     {
-     "faz": "Corte o terreno na altura de D",
-     "conta": "DC prolongado corta AE em F → paralelogramo ABCF + triângulo FDE",
-     "porque": "O corte horizontal separa uma figura de lados paralelos e um triângulo no topo.",
+     "faz": "Prolongue DC até cortar AE no ponto F",
+     "conta": "terreno = paralelogramo ABCF + triângulo FDE",
+     "porque": "O corte horizontal separa um paralelogramo (quadrilátero com dois pares de lados paralelos: AB e FC, AF e BC) e um triângulo no topo.",
      "tipo": "localizar"
     },
     {
      "faz": "Mostre que o triângulo FDE é equilátero",
-     "conta": "ângulo em F = 60° (paralela a AB) | ângulo em E = 60° → triângulo equilátero de lado ED = 400 m",
-     "porque": "Dois ângulos de 60° forçam o terceiro também a 60°; então FE = FD = ED = 400 m.",
+     "conta": "ângulo F = 60° | ângulo E = 60° | ângulo D = 180° − 60° − 60° = 60° | FE = FD = ED = 400 m",
+     "porque": "FD é paralela a AB, então o ângulo DFE é igual ao ângulo em A, 60° (ângulos correspondentes). Com dois ângulos de 60°, o terceiro também é 60°: o triângulo é equilátero (três lados iguais), todos iguais a ED = 400 m.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule a altura e a área do paralelogramo",
-     "conta": "AF = 800 − 400 = 400 m → altura = 400 · √3/2 = 200√3 m → 1200 · 200√3 = 240.000√3 m²",
-     "porque": "O lado AF sobe a 60°, então a altura é AF vezes sen 60°; a base é AB = 1200 m.",
+     "conta": "AF = 800 − 400 = 400 m | altura = 400 × √3/2 = 200√3 m | área = 1200 × 200√3 = 240.000√3 m²",
+     "porque": "AF é o que sobra de AE depois de FE = 400. A altura do paralelogramo é a distância de F até AB: no triângulo retângulo de hipotenusa AF e ângulo de 60° em A, ela é AF × sen 60° (seno = cateto oposto/hipotenusa), com sen 60° = √3/2. Área do paralelogramo = base AB = 1200 m vezes a altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do triângulo e some",
-     "conta": "(400² · √3)/4 = 40.000√3 → 240.000√3 + 40.000√3 = 280.000√3 m²",
-     "porque": "O terreno é exatamente o paralelogramo mais o triângulo, sem sobreposição.",
+     "conta": "(400² × √3)/4 = 40.000√3 | 240.000√3 + 40.000√3 = 280.000√3 m²",
+     "porque": "Área do triângulo equilátero de lado ℓ = (ℓ² × √3)/4, com ℓ = 400. O terreno é exatamente o paralelogramo mais o triângulo, sem sobreposição.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "280.000√3 m² → alternativa D",
-     "porque": "É a área total do terreno.",
+     "conta": "",
+     "porque": "A área total, 280.000√3 m², é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 280.000√3 m².",
    "checagem": "Pelas coordenadas, com A = (0, 0): B = (1200, 0), C = (1400, 200√3), D = (600, 200√3), E = (400, 400√3). A fórmula do polígono (produtos cruzados) dá 280.000√3 m², o mesmo valor.",
    "erradas": {
-    "A": "A não confere: 28.000√3 é a décima parte do certo, e só o paralelogramo de baixo já tem 1200 · 200√3 = 240.000√3 m².",
-    "B": "B não confere: 96.000√3 é menor que o paralelogramo de baixo, 240.000√3 m², que fica inteiro dentro do terreno.",
-    "C": "C sai de subtrair o triângulo em vez de somá-lo: 240.000√3 − 40.000√3 = 200.000√3. O triângulo FDE faz parte do terreno.",
-    "E": "E sai de esquecer a divisão por 2 na área do triângulo: base 400 · altura 200√3 = 80.000√3, e 240.000√3 + 80.000√3 = 320.000√3."
+    "A": "28.000√3 m² é menor que só o paralelogramo de baixo, 1200 × 200√3 = 240.000√3 m², que fica inteiro dentro do terreno; a área total não pode ser menor que uma parte dela.",
+    "B": "96.000√3 m² também é menor que o paralelogramo de baixo, 240.000√3 m², que é só uma parte do terreno.",
+    "C": "Subtraiu o triângulo do topo em vez de somar: 240.000√3 − 40.000√3 = 200.000√3. O triângulo FDE faz parte do terreno, então a área dele se soma.",
+    "E": "Esqueceu a divisão por 2 na área do triângulo do topo: base 400 × altura 200√3 = 80.000√3, e 240.000√3 + 80.000√3 = 320.000√3. A área do triângulo é a metade, (400 × 200√3)/2 = 40.000√3."
    },
-   "armadilha": "Com os dois ângulos de 60° no topo, o triângulo é equilátero de lado 400 m: não use 800 m como lado do paralelogramo, use 800 − 400 = 400 m.",
+   "armadilha": "Na área do triângulo do topo, esquecer a divisão por 2: 400 × 200√3 = 80.000√3, e o total vira 240.000√3 + 80.000√3 = 320.000√3, alternativa E. A área do triângulo é a metade, 40.000√3, e o total é 280.000√3 m².",
    "alerta": "",
    "essencial": {
     "pede": "A área do terreno ABCDE.",
-    "chave": "Paralelogramo 1200 · 200√3 = 240.000√3 mais triângulo equilátero de lado 400, 40.000√3: total 280.000√3 m².",
+    "chave": "Paralelogramo 1200 × 200√3 = 240.000√3 mais triângulo equilátero de lado 400, 40.000√3: total 280.000√3 m².",
     "cuidado": "A altura vem do lado inclinado vezes sen 60°, e o triângulo tem área com divisão por 2 (ou por 4 na fórmula do equilátero)."
    }
   },
@@ -819,15 +819,15 @@
     "nota": "o triângulo do topo é equilátero de lado 400"
    },
    {
-    "linha": "h = 400 · √3/2 = 200√3 m",
+    "linha": "altura = 400 × √3/2 = 200√3 m",
     "nota": "altura pelo seno de 60°"
    },
    {
-    "linha": "1200 · 200√3 = 240.000√3",
+    "linha": "área = 1200 × 200√3 = 240.000√3 m²",
     "nota": "paralelogramo"
    },
    {
-    "linha": "(400² · √3)/4 = 40.000√3",
+    "linha": "(400² × √3)/4 = 40.000√3",
     "nota": "triângulo equilátero"
    },
    {
@@ -845,7 +845,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Ped804008": {
   "n": "13",

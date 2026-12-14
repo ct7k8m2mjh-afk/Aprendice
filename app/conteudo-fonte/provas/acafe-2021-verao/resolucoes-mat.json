@@ -436,8 +436,9 @@
    "antes": {
     "texto": "Cada afirmação é uma conta independente; faça uma de cada vez e marque V ou F. Em I, a linha pontilhada divide o terreno num triângulo retângulo e num trapézio. Em III, comece pela interseção dos três grupos. Em IV, o total de R$ 5.600 dividido por menos sócios fica R$ 70 mais caro por sócio.",
     "formulas": [
-     "área do trapézio = (base maior + base menor) × altura ÷ 2",
-     "volume do paralelepípedo = a · b · c ; volume do cubo = aresta³",
+     "área do trapézio = ((base maior + base menor) × altura)/2",
+     "volume do paralelepípedo = a × b × c",
+     "volume do cubo = aresta³",
      "só boi e frango = (boi e frango) − (os três)"
     ],
     "simbolos": [
@@ -455,67 +456,67 @@
    "passos": [
     {
      "faz": "Julgue a I: área do terreno",
-     "conta": "hipotenusa: √(20² + 15²) = √625 = 25 → triângulo: 20 × 15/2 = 150 → trapézio: (25 + 18) × 20/2 = 430 → 150 + 430 = 580",
-     "porque": "O pontilhado é a hipotenusa do triângulo retângulo de catetos 20 e 15 e é a base maior do trapézio, que tem base menor 18 e altura 20. I é verdadeira.",
+     "conta": "hipotenusa = √(20² + 15²) = √625 = 25 | triângulo = (20 × 15)/2 = 150 | trapézio = ((25 + 18) × 20)/2 = 430 | 150 + 430 = 580",
+     "porque": "O pontilhado divide o terreno em um triângulo retângulo (90° no alto) e um trapézio (quadrilátero com dois lados paralelos, as bases). No triângulo, Pitágoras (hipotenusa² = soma dos quadrados dos catetos) dá o pontilhado, 25, e a área é (cateto × cateto)/2. No trapézio, as bases são 25 e 18 e a altura é o lado vertical de 20: área = ((base maior + base menor) × altura)/2. I é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue a II: os dois cubos",
-     "conta": "9 × 8 × 6 = 432 → 432/2 = 216 → aresta³ = 216 → aresta = 6",
-     "porque": "Derreter não perde material: cada cubo fica com metade do volume. II é verdadeira.",
+     "conta": "9 × 8 × 6 = 432 | aresta³ = 432/2 = 216 → aresta = 6",
+     "porque": "Derreter não perde material: cada cubo fica com metade do volume da barra (volume do paralelepípedo = comprimento × largura × altura; do cubo = aresta³). Como 6 × 6 × 6 = 216, II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue a III: boi e frango sem porco",
-     "conta": "boi e frango: 16 → menos os três: 16 − 5 = 11",
+     "conta": "16 − 5 = 11",
      "porque": "Os 16 de boi e frango incluem os 5 que também gostam de porco. O certo é 11, não 12: III é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue a IV: número de sócios",
-     "conta": "5600/(n − 4) − 5600/n = 70 → 5600 · 4 = 70 n(n − 4) → n(n − 4) = 320 → n² − 4n − 320 = 0 → n = 20",
-     "porque": "A taxa nova menos a antiga é 70. Tirando os denominadores, sai uma equação do 2.º grau com raízes 20 e −16; só 20 serve. IV é falsa.",
+     "conta": "5600/(n − 4) − 5600/n = 70 → 5600 × 4 = 70 × n(n − 4) → n(n − 4) = 320 → n² − 4n − 320 = 0 → (n − 20)(n + 16) = 0 → n = 20",
+     "porque": "Com n sócios a taxa é 5600/n; com os n − 4 que pagaram, 5600/(n − 4); a nova menos a antiga é 70. Multiplicando tudo por n(n − 4), os denominadores somem: 5600n − 5600(n − 4) = 5600 × 4. Para fatorar n² − 4n − 320, procure dois números de produto −320 e soma −4: −20 e 16. Só n = 20 serve, porque número de sócios é positivo. IV é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte as verdadeiras",
-     "conta": "I: V | II: V | III: F | IV: F → I e II → alternativa C",
-     "porque": "A alternativa certa traz exatamente as afirmações verdadeiras.",
+     "conta": "",
+     "porque": "As verdadeiras são exatamente I e II: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — I e II",
-   "checagem": "Confira a IV substituindo: com 20 sócios, a taxa é 5600 ÷ 20 = 280; com 16 pagantes, 5600 ÷ 16 = 350, e 350 − 280 = 70. Com 21, a taxa nem dá valor exato em reais (5600 ÷ 21 ≈ 266,67).",
+   "checagem": "Confira a IV substituindo: com 20 sócios, a taxa é 5600/20 = 280; com 16 pagantes, 5600/16 = 350, e 350 − 280 = 70. Com 21, a taxa nem dá valor exato em reais (5600/21 ≈ 266,67).",
    "erradas": {
-    "A": "A inclui a IV, falsa: com 20 sócios a taxa sobe de 280 para 350, os R$ 70 do enunciado; o número é 20, não 21.",
-    "B": "B inclui a III, falsa: quem gosta de boi e frango sem porco é 16 − 5 = 11, não 12. E deixa de fora a II, verdadeira.",
-    "D": "D inclui a III (são 11, não 12) e a IV (são 20 sócios), e deixa de fora a I, que dá 580 m²."
+    "A": "Aceita a IV, que é falsa: com 21 sócios, 5600/17 − 5600/21 ≈ 62,75, não 70; quem dá 70 é 20 sócios (5600/16 − 5600/20 = 350 − 280 = 70). E deixa de fora a I, verdadeira: 150 + 430 = 580 m².",
+    "B": "Aceita a III, que é falsa: os 16 que gostam de boi e de frango incluem os 5 que gostam dos três, então só boi e frango são 16 − 5 = 11, não 12. E deixa de fora a II, verdadeira: 432/2 = 216 = 6³.",
+    "D": "Aceita a III e a IV, as duas falsas: a III dá 16 − 5 = 11, não 12, e a IV dá 20 sócios, não 21. E deixa de fora a I, verdadeira: 150 + 430 = 580 m²."
    },
-   "armadilha": "Em III, os 16 que gostam de boi e de frango já incluem os 5 que gostam dos três: quem não desconta erra a conta.",
+   "armadilha": "Aceitar o 21 da afirmação IV sem testar puxa para as alternativas A e D, as únicas com a IV: com 21 sócios, a taxa passaria de 5600/21 ≈ 266,67 para 5600/17 ≈ 329,41, aumento de só R$ 62,75. O número de sócios que dá R$ 70 de aumento é 20.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das quatro afirmações são verdadeiras.",
-    "chave": "I: 150 + 430 = 580 m² (V); II: 432 ÷ 2 = 216 = 6³ (V); III: 16 − 5 = 11 (F); IV: n(n − 4) = 320 dá n = 20 (F).",
+    "chave": "I: 150 + 430 = 580 m² (V) | II: 432/2 = 216 = 6³ (V) | III: 16 − 5 = 11 (F) | IV: n(n − 4) = 320 dá n = 20 (F).",
     "cuidado": "Desconte a interseção dos três grupos e confira a raiz substituindo no rateio."
    }
   },
   "caminhos": [
    {
     "nome": "teste direto na IV",
-    "ideia": "Em vez de resolver a equação, teste n = 21: 5600 ÷ 17 − 5600 ÷ 21 ≈ 62,75, não 70, então IV é falsa; isso já elimina A e D."
+    "ideia": "Em vez de resolver a equação, teste n = 21: 5600/17 − 5600/21 ≈ 62,75, não 70, então IV é falsa; isso já elimina as alternativas A e D."
    }
   ],
   "quadro": [
    {
-    "linha": "√(20² + 15²) = 25",
-    "nota": "hipotenusa = base maior do trapézio"
+    "linha": "hipotenusa = √(20² + 15²) = √625 = 25",
+    "nota": "o pontilhado, base maior do trapézio"
    },
    {
-    "linha": "150 + (25 + 18) × 20/2 = 150 + 430 = 580",
+    "linha": "150 + 430 = 580",
     "nota": "I verdadeira"
    },
    {
-    "linha": "432/2 = 216 = 6³",
+    "linha": "aresta = 6",
     "nota": "II verdadeira"
    },
    {
@@ -523,7 +524,7 @@
     "nota": "III falsa"
    },
    {
-    "linha": "5600/(n − 4) − 5600/n = 70 → n² − 4n − 320 = 0 → n = 20",
+    "linha": "n = 20",
     "nota": "IV falsa"
    }
   ],
@@ -537,7 +538,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdcd08974": {
   "n": "27",

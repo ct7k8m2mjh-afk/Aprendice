@@ -745,9 +745,9 @@
    "antes": {
     "texto": "As três figuras têm o mesmo perímetro k, então o lado de cada uma é k dividido pelo número de lados. Calcule a área de cada uma em função de k e compare os coeficientes. O hexágono regular é formado por seis triângulos equiláteros iguais.",
     "formulas": [
-     "triângulo equilátero de lado ℓ: área = (ℓ² · √3)/4",
+     "triângulo equilátero de lado ℓ: área = (ℓ² × √3)/4",
      "quadrado de lado ℓ: área = ℓ²",
-     "hexágono regular de lado ℓ: área = 6 · (ℓ² · √3)/4"
+     "hexágono regular de lado ℓ: área = 6 × (ℓ² × √3)/4"
     ],
     "simbolos": [
      [
@@ -769,77 +769,73 @@
     {
      "faz": "Ache o lado de cada figura",
      "conta": "triângulo: ℓ = k/3 | quadrado: ℓ = k/4 | hexágono: ℓ = k/6",
-     "porque": "A cerca inteira forma o contorno, então o perímetro é k e cada lado é k dividido pelo número de lados.",
+     "porque": "A cerca inteira forma o contorno, então o perímetro (soma dos lados) é k. Nas três figuras os lados são iguais, e cada lado ℓ é k dividido pelo número de lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do triângulo",
-     "conta": "((k/3)² · √3)/4 → (k² · √3)/36",
-     "porque": "(k/3)² = k²/9, e dividir por 4 dá denominador 36.",
+     "conta": "((k/3)² × √3)/4 → (k² × √3)/36",
+     "porque": "O triângulo equilátero tem os três lados iguais, e sua área com lado ℓ é (ℓ² × √3)/4. Com ℓ = k/3, (k/3)² = k²/9, e dividir por 4 dá denominador 9 × 4 = 36.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do quadrado",
      "conta": "(k/4)² → k²/16",
-     "porque": "O lado ao quadrado.",
+     "porque": "A área do quadrado é o lado ao quadrado, e 4² = 16.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do hexágono",
-     "conta": "6 · ((k/6)² · √3)/4 → (6 · k² · √3)/144 → (k² · √3)/24",
-     "porque": "São seis triângulos equiláteros de lado k/6; 6/144 simplifica para 1/24.",
+     "conta": "6 × ((k/6)² × √3)/4 → (6 × k² × √3)/144 → (k² × √3)/24",
+     "porque": "Ligando o centro do hexágono regular aos seis vértices, saem seis triângulos equiláteros com o lado dele, k/6, cada um com a área (ℓ² × √3)/4 do passo anterior. (k/6)² = k²/36 e 36 × 4 = 144, e 6/144 simplifica para 1/24.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare os coeficientes",
+     "faz": "Compare as três áreas",
      "conta": "√3/24 ≈ 0,072 > 1/16 = 0,0625 > √3/36 ≈ 0,048",
-     "porque": "O hexágono tem a maior área. Com o mesmo contorno, quanto mais lados o polígono regular tem, maior a área.",
+     "porque": "As três áreas são um número vezes k², então basta comparar esses números. O hexágono tem a maior área: com o mesmo contorno, quanto mais lados o polígono regular tem, maior a área.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "hexágono, área (k² · √3)/24 → alternativa A",
-     "porque": "A alternativa A traz a figura certa e a área certa.",
+     "conta": "",
+     "porque": "O hexágono, com área (k² × √3)/24, é a alternativa A, que traz a figura certa e a área certa.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — hexágono regular, com área de (k² · √3)/24 metros quadrados",
-   "checagem": "Teste com k = 12 m: triângulo de lado 4 tem área 4 · √3 ≈ 6,93 m²; quadrado de lado 3 tem 9 m²; hexágono de lado 2 tem 6 · √3 ≈ 10,39 m², e (144 · √3)/24 = 6 · √3. Fecha.",
+   "resposta": "Alternativa A — hexágono regular, com área de (k² × √3)/24 metros quadrados",
+   "checagem": "Teste com k = 12 m. Triângulo de lado 4: área (16 × √3)/4 = 4√3 ≈ 6,93 m². Quadrado de lado 3: 9 m². Hexágono de lado 2: 6 × (4 × √3)/4 = 6√3 ≈ 10,39 m², e a fórmula dá (144 × √3)/24 = 6√3. Fecha.",
    "erradas": {
-    "B": "B sai de usar o lado k no hexágono: 6 · (k² · √3)/4 = (3 · k² · √3)/2. O lado é k/6, porque k é o perímetro.",
-    "C": "C traz a área certa do quadrado, k²/16 = 0,0625 · k², mas ela é menor que a do hexágono, cerca de 0,072 · k².",
-    "D": "D traz a área certa do triângulo, (k² · √3)/36 ≈ 0,048 · k², mas é a menor das três.",
-    "E": "E sai de usar o lado k no triângulo: (k² · √3)/4. O lado é k/3, e com a área certa, (k² · √3)/36, o triângulo é a menor das três."
+    "B": "Usar k como lado do hexágono, e não k/6: 6 × (k² × √3)/4 = (3 × k² × √3)/2. Mas k é o comprimento da cerca inteira (o perímetro), então cada um dos 6 lados mede k/6 e a área é (k² × √3)/24.",
+    "C": "A área do quadrado está certa: lado k/4, área (k/4)² = k²/16 ≈ 0,0625 × k². Mas o hexágono, com o mesmo contorno, tem (k² × √3)/24 ≈ 0,072 × k², que é maior, e a escolha é pela maior área.",
+    "D": "A área do triângulo está certa: lado k/3, área ((k/3)² × √3)/4 = (k² × √3)/36 ≈ 0,048 × k². Mas é a menor das três, e a escolha é pela maior.",
+    "E": "Usar k como lado do triângulo, e não k/3: (k² × √3)/4. Como k é o perímetro, o lado é k/3 e a área é (k² × √3)/36 ≈ 0,048 × k², a menor das três."
    },
-   "armadilha": "O k é o perímetro, não o lado: cada figura tem lado k dividido pelo número de lados.",
+   "armadilha": "Usar k como lado, e não como perímetro: no hexágono isso dá 6 × (k² × √3)/4 = (3 × k² × √3)/2, a alternativa B. Cada lado mede k/6, e a área certa do hexágono é (k² × √3)/24.",
    "alerta": "",
    "essencial": {
     "pede": "Qual das três figuras de perímetro k tem a maior área, e qual é essa área.",
-    "chave": "Lados k/3, k/4 e k/6; áreas (k² · √3)/36, k²/16 e (k² · √3)/24; a maior é a do hexágono.",
+    "chave": "Lados k/3, k/4 e k/6. Áreas (k² × √3)/36, k²/16 e (k² × √3)/24. A maior é a do hexágono.",
     "cuidado": "Divida o perímetro pelo número de lados antes de usar a fórmula da área."
    }
   },
   "caminhos": [
    {
     "nome": "regra do perímetro fixo",
-    "ideia": "Com o mesmo perímetro, o polígono regular com mais lados tem mais área: o hexágono vence, e só resta conferir a fórmula entre A e B."
+    "ideia": "Com o mesmo perímetro, o polígono regular com mais lados tem mais área: o hexágono vence, e só resta conferir a fórmula entre as alternativas A e B."
    }
   ],
   "quadro": [
    {
-    "linha": "ℓ = k/6",
+    "linha": "hexágono: ℓ = k/6",
     "nota": "lado do hexágono"
    },
    {
-    "linha": "6 · ((k/6)² · √3)/4 = (6 · k² · √3)/144",
-    "nota": "seis triângulos equiláteros"
+    "linha": "6 × ((k/6)² × √3)/4 → (6 × k² × √3)/144 → (k² × √3)/24",
+    "nota": "seis triângulos equiláteros, e 6/144 simplifica para 1/24"
    },
    {
-    "linha": "(6 · k² · √3)/144 = (k² · √3)/24",
-    "nota": "simplifica 6/144 para 1/24"
-   },
-   {
-    "linha": "√3/24 ≈ 0,072 > 1/16 > √3/36",
+    "linha": "√3/24 ≈ 0,072 > 1/16 = 0,0625 > √3/36 ≈ 0,048",
     "nota": "hexágono maior que quadrado e triângulo"
    }
   ],
@@ -858,7 +854,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3936ad62": {
   "n": "180",

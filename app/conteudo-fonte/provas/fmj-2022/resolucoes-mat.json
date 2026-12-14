@@ -322,7 +322,7 @@
    "antes": {
     "texto": "Os dois triângulos têm base no lado menor (do vértice até P e de Q até o outro vértice) e o terceiro vértice no lado oposto, então a altura de cada um é o comprimento inteiro do retângulo. Somando as áreas, as duas bases juntas valem a largura menos PQ. Fica fácil com largura 1 e comprimento 3.",
     "formulas": [
-     "área do triângulo = base × altura ÷ 2",
+     "área do triângulo = (base × altura)/2",
      "soma das bases = largura − PQ"
     ],
     "simbolos": [
@@ -347,53 +347,52 @@
     {
      "faz": "Some as áreas dos triângulos",
      "conta": "(a × 3)/2 + (b × 3)/2 → (3(a + b))/2",
-     "porque": "As bases a e b ficam no lado menor, e a altura de cada um é o comprimento 3.",
+     "porque": "Chame de a e b as bases dos dois triângulos: os pedaços do lado menor entre cada canto e os pontos P e Q. A altura de cada triângulo é o comprimento 3. Área do triângulo = (base × altura)/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a um décimo do retângulo",
-     "conta": "(3(a + b))/2 = 3/10 → a + b = 1/5 → PQ = 1 − 1/5 = 4/5",
-     "porque": "As bases e PQ completam a largura 1.",
+     "conta": "(3(a + b))/2 = 3/10 → 3(a + b) = 6/10 → a + b = 1/5 | PQ = 1 − 1/5 = 4/5",
+     "porque": "Um décimo da área do retângulo, 3, é 3/10. Multiplique os dois lados por 2 e depois divida por 3. As bases a e b e o segmento PQ juntos completam a largura 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a razão pedida",
-     "conta": "3/(4/5) → 15/4 → 3,75",
-     "porque": "Lado maior 3 dividido por PQ = 4/5.",
+     "conta": "3/(4/5) → 3 × 5/4 → 15/4 → 3,75",
+     "porque": "Lado maior 3 dividido por PQ = 4/5. Dividir por uma fração é multiplicar pela fração invertida.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque a alternativa",
-     "conta": "3,75 → alternativa D",
-     "porque": "É a razão entre o lado maior e PQ.",
+     "porque": "A razão entre o lado maior e PQ é 3,75: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 3,75",
-   "checagem": "Com largura 4 e comprimento 12 (área 48): PQ = 12 ÷ 3,75 = 3,2, e as bases somam 4 − 3,2 = 0,8; os triângulos somam 12 × 0,8 ÷ 2 = 4,8, que é um décimo de 48.",
+   "checagem": "Com largura 4 e comprimento 12 (área 48): PQ = 12/3,75 = 3,2, e as bases somam 4 − 3,2 = 0,8. Os triângulos somam (12 × 0,8)/2 = 4,8, que é um décimo de 48.",
    "erradas": {
-    "A": "3,25 não confere: com largura 1, PQ = 3 ÷ 3,25 ≈ 0,92, as bases somam ≈ 0,08 e os triângulos ficam com 1/26 do retângulo, não 1/10.",
-    "B": "3,5 não confere: PQ = 3 ÷ 3,5 ≈ 0,86, as bases somam ≈ 0,14 e os triângulos ficam com 1/14 do retângulo, não 1/10.",
-    "C": "4 não confere: PQ = 3 ÷ 4 = 0,75, as bases somam 0,25 e os triângulos ficam com 1/8 do retângulo, não 1/10.",
+    "A": "3,25 não confere: com largura 1, PQ = 3/3,25 ≈ 0,92, as bases somam ≈ 0,08 e os triângulos ficam com 1/26 do retângulo, não 1/10.",
+    "B": "3,5 não confere: PQ = 3/3,5 ≈ 0,86, as bases somam ≈ 0,14 e os triângulos ficam com 1/14 do retângulo, não 1/10.",
+    "C": "4 não confere: PQ = 3/4 = 0,75, as bases somam 0,25 e os triângulos ficam com 1/8 do retângulo, não 1/10.",
     "E": "3 não confere: PQ seria a largura inteira, as bases seriam zero e não haveria triângulos."
    },
-   "armadilha": "A altura de cada triângulo é o comprimento inteiro do retângulo, e as bases somam a largura menos PQ, não PQ.",
+   "armadilha": "Confundir PQ com o lado menor inteiro e responder a razão comprimento/largura, 3 (alternativa E): P e Q ficam dentro do lado menor, e PQ é só o pedaço entre eles.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre o lado maior do retângulo e PQ para os triângulos somarem 1/10 da área.",
-    "chave": "Com largura 1 e comprimento 3: 3(a + b) ÷ 2 = 0,3, logo a + b = 0,2 e PQ = 0,8; a razão é 3 ÷ 0,8 = 3,75.",
+    "chave": "Com largura 1 e comprimento 3: (3(a + b))/2 = 3/10, logo a + b = 1/5 e PQ = 4/5, e a razão é 3/(4/5) = 15/4 = 3,75.",
     "cuidado": "Use o comprimento como altura dos triângulos e lembre que PQ é o que sobra da largura."
    }
   },
   "caminhos": [
    {
     "nome": "proporção",
-    "ideia": "Os triângulos somam (largura − PQ) ÷ (2 × largura) da área; igualando a 1/10, PQ = 4/5 da largura e a razão é 3 ÷ 4/5."
+    "ideia": "Os triângulos somam (largura − PQ)/(2 × largura) da área. Igualando a 1/10, PQ = 4/5 da largura, e a razão é 3/(4/5) = 3,75."
    }
   ],
   "quadro": [
    {
-    "linha": "largura 1 ; comprimento 3",
+    "linha": "largura 1",
     "nota": "medidas convenientes"
    },
    {
@@ -401,11 +400,15 @@
     "nota": "soma das áreas = 1/10"
    },
    {
-    "linha": "a + b = 1/5 → PQ = 4/5",
+    "linha": "a + b = 1/5",
+    "nota": "bases dos triângulos"
+   },
+   {
+    "linha": "PQ = 1 − 1/5 = 4/5",
     "nota": "o que sobra da largura"
    },
    {
-    "linha": "3/(4/5) = 15/4 = 3,75",
+    "linha": "3,75",
     "nota": "razão pedida"
    }
   ],
@@ -419,7 +422,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P729bfec5": {
   "n": "17",
