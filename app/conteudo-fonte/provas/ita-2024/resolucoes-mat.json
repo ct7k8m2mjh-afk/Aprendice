@@ -356,7 +356,7 @@
     "formulas": [
      "elipse: (x − x₀)²/a² + (y − y₀)²/b² = 1",
      "c² = a² − b² e e = c/a",
-     "círculo: (x − a)² + (y − b)² = R²"
+     "círculo: (x − x₀)² + (y − y₀)² = R²"
     ],
     "simbolos": [
      [
@@ -381,31 +381,31 @@
    "passos": [
     {
      "faz": "Ponha a elipse na forma canônica",
-     "conta": "λ(x − 2)² + (λ + 4)(y − 5)² = λ(λ + 4) → (x − 2)²/(λ + 4) + (y − 5)²/λ = 1",
-     "porque": "Completando quadrados, os 25(λ + 4) se cancelam e sobra λ² + 4λ do lado direito. Para ser elipse real, λ > 0. Centro (2, 5), a² = λ + 4 (horizontal) e b² = λ (vertical).",
+     "conta": "λ(x² − 4x) + (λ + 4)(y² − 10y) + 25(λ + 4) − λ² = 0 → λ(x − 2)² − 4λ + (λ + 4)(y − 5)² − 25(λ + 4) + 25(λ + 4) − λ² = 0 → λ(x − 2)² + (λ + 4)(y − 5)² = λ(λ + 4) → (x − 2)²/(λ + 4) + (y − 5)²/λ = 1",
+     "porque": "Agrupe x com λ e y com (λ + 4) e complete quadrados (metade do coeficiente, ao quadrado): x² − 4x = (x − 2)² − 4 e y² − 10y = (y − 5)² − 25; os 25(λ + 4) se cancelam. Dividindo por λ(λ + 4) sai a forma da elipse, que só tem pontos se os dois denominadores forem positivos: λ > 0. Centro (2, 5); semieixos (do centro até a borda): a = √(λ + 4) na horizontal, o maior, e b = √λ na vertical.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a excentricidade",
      "conta": "c² = (λ + 4) − λ = 4 → e² = 4/(λ + 4)",
-     "porque": "Como c = 2 fixo, a excentricidade é maior quanto menor for λ.",
+     "porque": "Na elipse, c é a distância do centro a cada foco: na ponta do eixo menor a distância a cada foco é a, e o triângulo retângulo de catetos b e c dá c² = a² − b². A excentricidade é e = c/a (mede o achatamento), logo e² = c²/a² = 4/(λ + 4). Como c = 2 fixo, e é maior quanto menor for λ.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache centro e raio do círculo",
-     "conta": "(x − 2)² + (y − 6)² = 4 + 36 − 36 = 4",
-     "porque": "Centro (2, 6) e raio 2: o círculo vai de y = 4 a y = 8 na vertical x = 2.",
+     "conta": "x² − 4x + y² − 12y + 36 = 0 → (x − 2)² − 4 + (y − 6)² − 36 + 36 = 0 → (x − 2)² + (y − 6)² = 4",
+     "porque": "Completando quadrados como no passo 1: x² − 4x = (x − 2)² − 4 e y² − 12y = (y − 6)² − 36. Centro (2, 6) e raio 2: o círculo vai de y = 4 a y = 8 na vertical x = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Imponha o topo do círculo dentro da elipse",
      "conta": "5 + √λ ≥ 8 → √λ ≥ 3 → λ ≥ 9",
-     "porque": "O topo do círculo, (2, 8), está a 3 do centro da elipse; o semieixo vertical √λ precisa alcançar isso. Com λ = 9, a elipse (x − 2)²/13 + (y − 5)²/9 = 1 toca o círculo só em (2, 8) e o contém.",
+     "porque": "O topo da elipse fica em y = 5 + √λ (centro mais o semieixo vertical). O centro do círculo está 1 acima do da elipse, então o ponto que chega mais perto da borda é o topo do círculo, (2, 8), a 3 do centro da elipse: √λ precisa alcançar 3. Com λ = 9, a elipse (x − 2)²/13 + (y − 5)²/9 = 1 toca o círculo só em (2, 8) e contém todo o resto.",
      "tipo": "comparar"
     },
     {
      "faz": "Escolha o menor λ",
-     "conta": "λ = 9 → e² = 4/13 (o maior possível)",
+     "conta": "e² = 4/(9 + 4) = 4/13",
      "porque": "λ = 9 é o menor valor permitido, logo dá a excentricidade máxima: alternativa C.",
      "tipo": "concluir"
     }
@@ -413,12 +413,12 @@
    "resposta": "Alternativa C — 9.",
    "checagem": "Ponto a ponto com λ = 9: no círculo, x − 2 = 2cos t e y − 5 = 1 + 2sen t. Substituindo, 4cos²t/13 + (1 + 2sen t)²/9 cresce com sen t em todo o intervalo e vale 1 só em sen t = 1, o ponto (2, 8). Todo o resto do círculo fica dentro da elipse.",
    "erradas": {
-    "A": "λ = 3 não serve: o topo da elipse fica em y = 5 + √3 ≈ 6,73, abaixo do topo do círculo, y = 8; o círculo sai da elipse.",
-    "B": "λ = 5 não serve: o topo da elipse fica em y = 5 + √5 ≈ 7,24 < 8; o círculo não cabe.",
-    "D": "λ = 13 cabe, mas dá e² = 4/17, menor que 4/13; não é a excentricidade máxima.",
-    "E": "λ = 15 cabe, mas dá e² = 4/19, menor que 4/13; quanto maior λ, menor a excentricidade."
+    "A": "Sai de pôr a distância 3 direto em λ, esquecendo que o semieixo vertical é √λ: λ ≥ 3. Com λ = 3 o topo da elipse fica em y = 5 + √3 ≈ 6,73, abaixo do topo do círculo, y = 8; o certo é √λ ≥ 3, λ ≥ 9.",
+    "B": "Sai de exigir a distância 3 no semieixo horizontal: λ + 4 ≥ 9, λ ≥ 5. Mas o topo do círculo está na vertical do centro, e o semieixo vertical é √λ: com λ = 5 o topo da elipse fica em y = 5 + √5 ≈ 7,24 < 8; o círculo não cabe.",
+    "D": "Sai de responder a² = λ + 4 = 9 + 4 = 13 em vez do próprio λ. Com λ = 13 o círculo cabe, mas e² = 4/17, menor que 4/13: não é a excentricidade máxima.",
+    "E": "Sai de achar que λ maior deixa a elipse mais achatada e escolher o maior valor. É o contrário: e² = 4/(λ + 4) diminui quando λ cresce; λ = 15 dá e² = 4/19, menor que 4/13."
    },
-   "armadilha": "Excentricidade máxima pede o MENOR λ permitido, e o limite vem do topo do círculo, que fica a 3 do centro da elipse, não a 2.",
+   "armadilha": "Excentricidade máxima pede o MENOR λ que ainda contém o círculo: quem acha que λ grande dá a elipse mais achatada marca a alternativa E (15). E a condição é no semieixo vertical, √λ ≥ 3; escrever λ ≥ 3 leva à alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "O λ que dá excentricidade máxima com o círculo dentro da elipse.",
@@ -438,7 +438,7 @@
     "nota": "completar quadrados"
    },
    {
-    "linha": "c² = 4 → e² = 4/(λ + 4)",
+    "linha": "e² = 4/(λ + 4)",
     "nota": "e cresce quando λ diminui"
    },
    {
@@ -446,11 +446,11 @@
     "nota": "círculo: centro (2, 6), raio 2"
    },
    {
-    "linha": "5 + √λ ≥ 8 → λ ≥ 9",
+    "linha": "λ ≥ 9",
     "nota": "topo do círculo dentro da elipse"
    },
    {
-    "linha": "λ = 9 → e² = 4/13",
+    "linha": "e² = 4/(9 + 4) = 4/13",
     "nota": "menor λ, maior excentricidade"
    }
   ],
@@ -464,7 +464,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa121f096": {
   "n": "47",
