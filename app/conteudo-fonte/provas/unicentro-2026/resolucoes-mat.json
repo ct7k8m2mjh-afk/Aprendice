@@ -886,8 +886,8 @@
    "antes": {
     "texto": "No binômio, o 1º termo corresponde a k = 0, então o 5º termo é k = 4: a posição é sempre k + 1. Como o segundo termo é −y, o sinal de cada termo é (−1)ᵏ: k par dá sinal positivo.",
     "formulas": [
-     "T(k + 1) = C(8, k) · x⁸⁻ᵏ · (−y)ᵏ",
-     "C(n, k) = n!/(k!(n − k)!)"
+     "T(k + 1) = C(8, k) × x⁸⁻ᵏ × (−y)ᵏ",
+     "C(n, k) = n!/(k! × (n − k)!)"
     ],
     "simbolos": [
      [
@@ -905,25 +905,25 @@
     {
      "faz": "Ache o k do 5º termo",
      "conta": "k + 1 = 5 → k = 4",
-     "porque": "A contagem dos termos começa em k = 0.",
+     "porque": "T5 é o 5º termo. Chamando de k quantas vezes o −y entra no termo, o 1º termo tem k = 0 (nenhum −y), o 2º tem k = 1, e assim por diante: o termo de posição k + 1 tem k, e o 5º tem k = 4.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva o termo",
-     "conta": "T5 = C(8, 4) · x⁴ · (−y)⁴",
-     "porque": "O −y entra 4 vezes e o x as outras 4.",
+     "conta": "T5 = C(8, 4) × x⁴ × (−y)⁴",
+     "porque": "(x − y)⁸ é o produto de 8 fatores (x − y). O termo sai de pegar o −y em 4 deles e o x nos outros 4. C(8, 4) é a combinação: quantos jeitos há de escolher esses 4 fatores entre 8, sem ordem.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o número binomial e o sinal",
-     "conta": "C(8, 4) = (8 · 7 · 6 · 5)/(4 · 3 · 2 · 1) = 1680/24 = 70 | (−1)⁴ = 1",
-     "porque": "Expoente par apaga o sinal negativo.",
+     "conta": "C(8, 4) = (8 × 7 × 6 × 5)/(4 × 3 × 2 × 1) = 1680/24 = 70 | (−1)⁴ = 1",
+     "porque": "8 × 7 × 6 × 5 conta as escolhas em ordem; cada grupo de 4 aparece 4 × 3 × 2 × 1 = 24 vezes, por isso divide. Expoente par apaga o sinal negativo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "T5 = 70x⁴y⁴ → alternativa E",
-     "porque": "O coeficiente do 5º termo é 70.",
+     "conta": "T5 = 70x⁴y⁴",
+     "porque": "O coeficiente do 5º termo é 70: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -931,7 +931,7 @@
    "checagem": "Pelo triângulo de Pascal, a linha 8 é 1, 8, 28, 56, 70, 56, 28, 8, 1; o 5º número é 70, e os sinais alternam +, −, +, −, +: o 5º é positivo.",
    "erradas": {
     "A": "−70 sai de acertar C(8, 4) = 70 mas errar o sinal: (−y)⁴ é positivo, porque o expoente é par.",
-    "B": "−56 sai de tomar k = 5 como o 5º termo: C(8, 5) · (−1)⁵ = −56. Esse é o 6º termo.",
+    "B": "−56 sai de tomar k = 5 como o 5º termo: C(8, 5) × (−1)⁵ = −56. Esse é o 6º termo.",
     "C": "35 sai de usar a linha 7 em vez da 8: C(7, 4) = 35.",
     "D": "56 sai de tomar k = 5 e esquecer o sinal: C(8, 5) = 56, que é o 6º termo, e (−1)⁵ é negativo."
    },
@@ -955,16 +955,16 @@
     "nota": "posição do termo"
    },
    {
-    "linha": "T5 = C(8, 4) · x⁴ · (−y)⁴",
+    "linha": "T5 = C(8, 4) × x⁴ × (−y)⁴",
     "nota": "termo geral"
    },
    {
-    "linha": "C(8, 4) = 1680/24 = 70",
-    "nota": "número binomial"
+    "linha": "C(8, 4) = (8 × 7 × 6 × 5)/(4 × 3 × 2 × 1) = 1680/24 = 70 | (−1)⁴ = 1",
+    "nota": "número binomial e sinal"
    },
    {
-    "linha": "(−1)⁴ = 1 → coeficiente 70",
-    "nota": "sinal do termo"
+    "linha": "T5 = 70x⁴y⁴",
+    "nota": "coeficiente 70"
    }
   ],
   "visual": null,
@@ -977,6 +977,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

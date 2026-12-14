@@ -864,21 +864,27 @@
    "pista": "Quais termos de (1 + x)² podem gerar x^(2n)?",
    "passos": [
     {
+     "faz": "Desenvolva (1 + x)² e escreva o termo de (x² + 2)ⁿ",
+     "conta": "(1 + x)² = 1 + 2x + x² | C(n, k) × (x²)ᵏ × 2ⁿ⁻ᵏ",
+     "porque": "(x² + 2)ⁿ é o produto de n fatores (x² + 2). Um termo sai de pegar o x² em k deles e o 2 nos outros n − k; C(n, k) (combinação) é o número de jeitos de escolher esses k fatores. Esse termo tem x elevado a 2k, sempre par.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "1 × x^(2n)",
      "conta": "k = n: C(n, n) × 2⁰ = 1",
-     "porque": "Maior potência de (x² + 2)ⁿ.",
+     "porque": "O 1 de (1 + x)² pede x^(2n), a maior potência de (x² + 2)ⁿ: x² em todos os n fatores, k = n. Há 1 jeito só, e 2⁰ = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "x² × x^(2n − 2)",
      "conta": "k = n − 1: C(n, n − 1) × 2¹ = 2n",
-     "porque": "O 2x não serve: potência ímpar.",
+     "porque": "O x² de (1 + x)² pede x^(2n − 2): x² em n − 1 fatores e o 2 em um só, que pode ser qualquer um dos n, então C(n, n − 1) = n, vezes 2. O 2x não serve: daria x com expoente ímpar, e 2n é par.",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "1 + 2n → alternativa D",
-     "porque": "Coeficiente de x^(2n).",
+     "conta": "1 + 2n",
+     "porque": "Somando as duas partes, o coeficiente de x^(2n) é 1 + 2n: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -886,10 +892,10 @@
    "checagem": "Teste com n = 1: (1 + 2x + x²)(x² + 2) = x⁴ + 2x³ + 3x² + 4x + 2; o coeficiente de x² é 3 = 1 + 2 × 1.",
    "erradas": {
     "A": "Quem marca A conta só os n modos de pôr o 2 em um fator (x² + 2) para gerar x elevado a 2n − 2. Esqueceu de multiplicar por esse 2: o termo vale 2n.",
-    "B": "2 + 2n não confere: para n = 1 daria 4, e o coeficiente é 3.",
-    "C": "3 + 3n não confere: para n = 1 daria 6, e o coeficiente é 3."
+    "B": "2 + 2n não confere: para n = 1 daria 4, e o coeficiente de x² em (1 + 2x + x²)(x² + 2) é 3. O engano mais perto é esquecer o fator 2 no termo k = n − 1, que dá 1 + n (alternativa A).",
+    "C": "3 + 3n não confere: para n = 1 daria 6, e o coeficiente de x² em (1 + 2x + x²)(x² + 2) é 3. O engano mais perto é esquecer o fator 2 no termo k = n − 1, que dá 1 + n (alternativa A)."
    },
-   "armadilha": "Esquecer o fator 2 de 2^(n − k) no termo k = n − 1 (daria 1 + n).",
+   "armadilha": "Esquecer o fator 2 de 2ⁿ⁻ᵏ no termo k = n − 1 dá 1 + n, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "O coeficiente de x^(2n).",
@@ -909,11 +915,11 @@
     "nota": "expansão"
    },
    {
-    "linha": "1 · 1",
+    "linha": "k = n: C(n, n) × 2⁰ = 1",
     "nota": "k = n"
    },
    {
-    "linha": "1 · 2n",
+    "linha": "k = n − 1: C(n, n − 1) × 2¹ = 2n",
     "nota": "k = n − 1"
    },
    {
@@ -931,7 +937,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P46274896": {
   "n": "18",

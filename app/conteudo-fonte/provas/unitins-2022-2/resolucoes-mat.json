@@ -347,7 +347,7 @@
    "antes": {
     "texto": "O número de itens da cesta não está no texto: está no gráfico, que lista os itens um por um. Escolher itens para o carrinho não depende da ordem, então é combinação. Antes, transforme 70% em um número inteiro de itens.",
     "formulas": [
-     "itens escolhidos ≈ 70% · total de itens",
+     "itens escolhidos ≈ 70% × total de itens",
      "formas = C(total, escolhidos)"
     ],
     "simbolos": [
@@ -367,20 +367,20 @@
     },
     {
      "faz": "Calcule 70% dos itens",
-     "conta": "0,7 · 13 = 9,1 ≈ 9 itens",
-     "porque": "O enunciado diz \"aproximadamente 70%\", e o número de itens tem de ser inteiro.",
+     "conta": "0,7 × 13 = 9,1 ≈ 9",
+     "porque": "O enunciado diz \"aproximadamente 70%\", e o número de itens tem de ser inteiro: o inteiro mais perto de 9,1 é 9.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os carrinhos possíveis",
-     "conta": "C(13, 9) = C(13, 4) = (13 · 12 · 11 · 10)/(4 · 3 · 2 · 1) = 17160/24 = 715",
-     "porque": "Escolher os 9 que entram é o mesmo que escolher os 4 que ficam de fora.",
+     "conta": "C(13, 9) = C(13, 4) = (13 × 12 × 11 × 10)/(4 × 3 × 2 × 1) = 17160/24 = 715",
+     "porque": "A ordem em que os itens vão para o carrinho não muda o carrinho: é combinação, C(13, 9), o número de grupos de 9 itens entre 13. Escolher os 9 que entram é o mesmo que escolher os 4 que ficam de fora. 13 × 12 × 11 × 10 conta em ordem; cada grupo de 4 aparece 4 × 3 × 2 × 1 = 24 vezes, por isso divide.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "715 → alternativa D",
-     "porque": "A pergunta é o número de formas de compor o carrinho.",
+     "conta": "",
+     "porque": "A pergunta é o número de formas de compor o carrinho: 715, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -392,7 +392,7 @@
     "C": "1.716 sai de ler 70% como 7 itens: C(13, 7) = 1716. Os 70% são de 13 itens, o que dá cerca de 9.",
     "E": "78 sai de C(13, 2) = 78, que equivale a escolher 11 itens; 70% de 13 não chega a 11."
    },
-   "armadilha": "Errar o número de itens (13, lido no gráfico) ou o arredondamento de 70% de 13 (9,1 ≈ 9).",
+   "armadilha": "Arredondar 70% de 13 = 9,1 para 10 itens dá C(13, 10) = 286, alternativa A; o inteiro mais perto de 9,1 é 9.",
    "alerta": "",
    "essencial": {
     "pede": "O número de formas de escolher cerca de 70% dos 13 itens da cesta.",
@@ -408,16 +408,12 @@
   ],
   "quadro": [
    {
-    "linha": "0,7 · 13 = 9,1 ≈ 9",
+    "linha": "0,7 × 13 = 9,1 ≈ 9",
     "nota": "70% dos 13 itens"
    },
    {
-    "linha": "C(13, 9) = C(13, 4)",
-    "nota": "escolher os que entram = escolher os 4 que saem"
-   },
-   {
-    "linha": "17160/24 = 715",
-    "nota": "conta da combinação"
+    "linha": "C(13, 9) = C(13, 4) = (13 × 12 × 11 × 10)/(4 × 3 × 2 × 1) = 17160/24 = 715",
+    "nota": "carrinhos possíveis"
    }
   ],
   "visual": null,
@@ -430,7 +426,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2ed68628": {
   "n": "15",

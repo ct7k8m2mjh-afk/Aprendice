@@ -369,37 +369,37 @@
    "passos": [
     {
      "faz": "Teste A",
-     "conta": "C(5, 3) + C(5, 4) + C(5, 5) = 10 + 5 + 1 = 16 → verdadeira",
-     "porque": "Pelo menos 3 caras.",
+     "conta": "C(5, 3) + C(5, 4) + C(5, 5) = 10 + 5 + 1 = 16",
+     "porque": "Pelo menos 3 caras = exatamente 3, 4 ou 5 caras. C(5, k) (combinação) é o número de jeitos de escolher em quais dos 5 lançamentos saem as k caras; nos outros sai coroa. Dá 16: A é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste B e C",
-     "conta": "B: g(x) = 3 − 2 sen x, g(−x) = 3 + 2 sen x ≠ g(x) → falsa | C: f(t) = 2t + 6 (f(4x + 8) = 8x + 22) → 6 não é primo → falsa",
-     "porque": "Paridade e composição.",
+     "conta": "g(x) = 3 − 2 sen x | g(−x) = 3 + 2 sen x | 8x + 22 = 2 × (4x + 8) + 6 → f(t) = 2t + 6",
+     "porque": "B: cos(x − π/2) = sen x (o cosseno deslocado de π/2 vira seno) e sen(−x) = −sen x. Par quer dizer g(−x) = g(x) para todo x; aqui g(π/2) = 1 e g(−π/2) = 5, então B é falsa. C: f(g(x)) = 8x + 22 com g(x) = 4x + 8; escrevendo 8x + 22 com 4x + 8 dentro, f(t) = 2t + 6, e 6 não é primo: C falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste D",
-     "conta": "BC = 2R e AC = R → AB² = 4R² − R² = 3R² = 16 → R = 4/√3 → BC = 8/√3, irracional → falsa",
-     "porque": "Pitágoras.",
+     "conta": "AB² = BC² − AC² = 4R² − R² = 3R² = 16 → R = 4/√3 → BC = 8/√3",
+     "porque": "Num triângulo retângulo inscrito, a hipotenusa BC é o diâmetro: BC = 2R, e AC = R (enunciado). Pitágoras com AB = 4 dá 3R² = 16. BC = 8/√3 = (8√3)/3, e √3 não é fração de inteiros (é irracional), então BC é irracional: D falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ligue ao gabarito",
-     "conta": "só A → alternativa A",
-     "porque": "Única correta.",
+     "faz": "Conclua",
+     "conta": "",
+     "porque": "Só A é verdadeira: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — Um experimento consiste em lançar 5 vezes uma moeda sobre uma mesa e considerar resultado a sequência formada pelas faces voltadas para cima no 1º, 2º, 3º, 4º e 5º lançamentos. Então a quantidade de sequências diferentes com pelo menos 3 caras obtidas é 16.",
    "checagem": "Em A, por simetria: das 2⁵ = 32 sequências, cada uma tem mais caras ou mais coroas (5 é ímpar); metade tem pelo menos 3 caras: 16.",
    "erradas": {
-    "B": "g(x) = 3 − 2 sen x: g(π/2) = 1 e g(−π/2) = 5; não é par.",
+    "B": "cos(x − π/2) = sen x, então g(x) = 3 − 2 sen x: g(π/2) = 1 e g(−π/2) = 5; não é par.",
     "C": "f(t) = 2t + 6: o coeficiente 6 não é primo.",
     "D": "Com AC = R e BC = 2R, AB² = 3R² = 16; BC = 8/√3 = (8√3)/3, irracional."
    },
-   "armadilha": "Em C, usar f = 8x + 22 direto, sem desfazer a composição.",
+   "armadilha": "Em D, BC = 8/√3 parece uma fração, mas √3 é irracional, então BC é irracional: quem vê a fração e julga D verdadeira marca a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "A sentença correta.",
@@ -415,19 +415,11 @@
   ],
   "quadro": [
    {
-    "linha": "10 + 5 + 1 = 16",
+    "linha": "C(5, 3) + C(5, 4) + C(5, 5) = 10 + 5 + 1 = 16",
     "nota": "A"
    },
    {
-    "linha": "g(−x) ≠ g(x)",
-    "nota": "B"
-   },
-   {
-    "linha": "f(t) = 2t + 6",
-    "nota": "C"
-   },
-   {
-    "linha": "BC = 8/√3",
+    "linha": "AB² = BC² − AC² = 4R² − R² = 3R² = 16 → R = 4/√3 → BC = 8/√3",
     "nota": "D"
    }
   ],
@@ -441,7 +433,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4edfcbca": {
   "n": "27",

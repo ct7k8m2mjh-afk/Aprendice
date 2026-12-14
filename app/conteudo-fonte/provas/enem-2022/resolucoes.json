@@ -2346,12 +2346,12 @@
    "antes": {
     "texto": "Em cada andar, servem os apartamentos em que pelo menos um quarto recebe sol de manhã: os que terminam em 1, 2, 3, 4, 5 ou 6. São 6 por andar. A pessoa escolhe 2 deles, e a ordem da escolha não importa: combinação. Como o andar pode ser qualquer um dos 9, multiplica-se por 9.",
     "formulas": [
-     "C(n, k) = n! ÷ ((n − k)! · k!)"
+     "C(n, k) = n!/((n − k)! × k!)"
     ],
     "simbolos": [
      [
       "combinação",
-      "escolha em que a ordem não importa: C(n, k) = n! ÷ ((n − k)! · k!)"
+      "escolha em que a ordem não importa: C(n, k) = n!/((n − k)! × k!)"
      ]
     ]
    },
@@ -2359,26 +2359,20 @@
    "passos": [
     {
      "faz": "Conte os apartamentos que servem por andar",
-     "conta": "finais 1, 2 (dois quartos) e 3, 4, 5, 6 (um quarto) → 6",
-     "porque": "Os de final 7 e 8 só recebem sol à tarde.",
+     "conta": "finais 1, 2, 3, 4, 5 e 6: 6 apartamentos por andar",
+     "porque": "Pelo menos um quarto com sol de manhã: servem os de final 1 e 2 (os dois quartos) e os de final 3 a 6 (um quarto). Os de final 7 e 8 só recebem sol à tarde.",
      "tipo": "localizar"
     },
     {
      "faz": "Escolha 2 entre 6, sem ordem",
-     "conta": "6! ÷ ((6 − 2)! × 2!)",
-     "porque": "Combinação de 6 tomados 2 a 2.",
+     "conta": "C(6, 2) = 6!/((6 − 2)! × 2!) = (6 × 5)/(2 × 1) = 15",
+     "porque": "Comprar o 31 e o 32 é o mesmo que comprar o 32 e o 31: a ordem não importa, é combinação de 6 tomados 2 a 2. n! (fatorial) é o produto de n até 1; em 6!/4! sobra 6 × 5, e dividir por 2! = 2 tira a contagem dupla de cada par.",
      "tipo": "calcular"
     },
     {
      "faz": "Considere os andares",
-     "conta": "9 × 6! ÷ ((6 − 2)! × 2!)",
-     "porque": "Os dois apartamentos ficam no mesmo andar, que pode ser qualquer um dos 9.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "expressão da alternativa B",
-     "porque": "Em número: 9 × 15 = 135.",
+     "conta": "9 × 6!/((6 − 2)! × 2!) = 9 × 15 = 135",
+     "porque": "Os dois apartamentos ficam no mesmo andar, que pode ser qualquer um dos 9: 15 pares em cada andar. A expressão 9 × 6!/((6 − 2)! × 2!) é a da alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -2406,15 +2400,15 @@
   ],
   "quadro": [
    {
-    "linha": "finais 1 a 6: 6 apartamentos por andar",
+    "linha": "finais 1, 2, 3, 4, 5 e 6: 6 apartamentos por andar",
     "nota": "pelo menos um quarto com sol de manhã"
    },
    {
-    "linha": "C(6, 2) = 6!/((6 − 2)! × 2!) = 15",
+    "linha": "C(6, 2) = 6!/((6 − 2)! × 2!) = (6 × 5)/(2 × 1) = 15",
     "nota": "pares em um andar"
    },
    {
-    "linha": "9 × 15 = 135",
+    "linha": "9 × 6!/((6 − 2)! × 2!) = 9 × 15 = 135",
     "nota": "pares no prédio"
    }
   ],
@@ -2433,7 +2427,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P610b4304": {
   "n": "138",

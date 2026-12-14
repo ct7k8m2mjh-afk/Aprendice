@@ -1564,24 +1564,24 @@
     {
      "faz": "Tamanho mínimo",
      "conta": "4 sintomas",
-     "porque": "Quatro ou mais garantem; o mínimo é 4.",
+     "porque": "Com 4 ou mais sintomas o diagnóstico é seguro. Uma combinação mínima deixa de servir se tirar um sintoma: tem exatamente 4. Um grupo de 5 já contém um de 4, então não é mínimo.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte",
-     "conta": "C(7, 4) = (7 × 6 × 5 × 4)/(4 × 3 × 2 × 1) = 35 → alternativa C",
-     "porque": "Sem ordem.",
+     "conta": "C(7, 4) = (7 × 6 × 5 × 4)/(4 × 3 × 2 × 1) = 35",
+     "porque": "A ordem em que os sintomas aparecem não importa: é combinação, C(7, 4), o número de grupos de 4 sintomas entre 7. 7 × 6 × 5 × 4 conta em ordem; cada grupo aparece 4 × 3 × 2 × 1 = 24 vezes, por isso divide. Dá 35, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 35.",
    "checagem": "Pelo complementar: escolher os 4 detectados é escolher os 3 ausentes, C(7, 3) = (7 × 6 × 5)/6 = 35.",
    "erradas": {
-    "A": "21 é C(7, 2) ou C(7, 5): grupos de 2 ou 5 sintomas.",
-    "B": "56 não confere: C(7, 4) = 35.",
-    "D": "48 não confere: C(7, 4) = 35."
+    "A": "21 sai de contar os grupos de 5 sintomas, C(7, 5) = 21 (ou de 2, C(7, 2) = 21). A combinação mínima tem 4 sintomas: C(7, 4) = 35.",
+    "B": "56 sai de somar os grupos de 4 e de 5 sintomas: C(7, 4) + C(7, 5) = 35 + 21 = 56. Um grupo de 5 já contém um de 4, então não é combinação mínima.",
+    "D": "48 não confere: nenhuma contagem de grupos de sintomas dá 48. O engano mais perto é somar os grupos de 4 e de 5 (35 + 21 = 56, alternativa B); a combinação mínima tem exatamente 4 sintomas, C(7, 4) = 35."
    },
-   "armadilha": "Somar todos os grupos de 4 ou mais (35 + 21 + 7 + 1 = 64): o enunciado pede os mínimos.",
+   "armadilha": "Contar também os grupos de 5 sintomas: 35 + 21 = 56, alternativa B. Um grupo de 5 já contém um de 4, então não é mínimo.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de k.",
@@ -1597,12 +1597,12 @@
   ],
   "quadro": [
    {
-    "linha": "C(7, 4)",
-    "nota": "mínimos"
+    "linha": "4 sintomas",
+    "nota": "mínimo"
    },
    {
-    "linha": "(7 · 6 · 5 · 4)/24 = 35",
-    "nota": "conta"
+    "linha": "C(7, 4) = (7 × 6 × 5 × 4)/(4 × 3 × 2 × 1) = 35",
+    "nota": "combinações mínimas"
    }
   ],
   "visual": null,
@@ -1615,7 +1615,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcdfae2ba": {
   "n": "53",

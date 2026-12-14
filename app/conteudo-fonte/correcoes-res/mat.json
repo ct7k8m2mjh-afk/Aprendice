@@ -33453,5 +33453,64 @@
    "chave": "Separar A e B das cinco livres: 5 escolhas de uma, mais o par AB, mais C(5,2) = 10 pares.",
    "cuidado": "Juntas não tira A e B do jogo: o par AB vale. O proibido é A ou B aparecer sem a outra."
   }
+ },
+ "ce1ca060": {
+  "antes": {
+   "texto": "Quando se divide gente em grupos, a primeira pergunta é: os grupos têm nome ou não? Se os grupos são iguais entre si, cada divisão aparece várias vezes na contagem e é preciso dividir pelo número de trocas possíveis entre eles. Aqui há 3 meninos e cada grupo tem exatamente 1 menino: isso dá nome a cada grupo, que passa a ser o grupo do Menino 1, o do Menino 2 e o do Menino 3. Com os grupos nomeados, não se divide por nada — resta apenas distribuir as 6 meninas, duas para cada.",
+   "formulas": [
+    "C(n, p) = n!/(p! × (n − p)!)",
+    "princípio multiplicativo: etapas em sequência se multiplicam"
+   ],
+   "simbolos": [
+    [
+     "C(6,2)",
+     "combinação: de quantos jeitos escolher 2 meninas entre 6 quando a ordem não importa"
+    ],
+    [
+     "n!",
+     "fatorial de n — o produto de n por todos os inteiros abaixo dele até 1; 3! = 3 × 2 × 1 = 6"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Nomeie os grupos pelos meninos",
+    "conta": "",
+    "porque": "São 3 meninos e 3 grupos, com 1 menino em cada. Então cada menino ocupa um grupo diferente e não existe escolha a fazer com eles: eles são o rótulo do grupo. É isso que vai impedir, no fim, a divisão por 3!.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Escolha as 2 meninas do grupo do primeiro menino",
+    "conta": "C(6, 2) = (6 × 5)/(2 × 1) = 15",
+    "porque": "As 6 meninas estão todas disponíveis e a ordem em que as duas entram no grupo não muda o grupo, por isso é combinação e não arranjo. Dividir por 2 × 1 é o que tira a contagem dupla de Ana-Bia e Bia-Ana.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escolha as 2 meninas do segundo e do terceiro grupo",
+    "conta": "C(4, 2) = (4 × 3)/(2 × 1) = 6 | C(2, 2) = 1",
+    "porque": "Depois do primeiro grupo sobram 4 meninas, e depois do segundo sobram 2. As duas últimas não têm escolha: elas formam o terceiro grupo, e é por isso que C(2,2) vale 1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique as três etapas",
+    "conta": "15 × 6 × 1 = 90",
+    "porque": "Para cada escolha do primeiro grupo existem 6 escolhas no segundo, e para cada uma delas 1 no terceiro. Etapas que acontecem em sequência se multiplicam: 90 maneiras, alternativa D.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — 90 maneiras",
+  "checagem": "Faça pelo caminho das filas. Coloque as 6 meninas numa fila: 6! = 720 ordens. Leia a fila de duas em duas — as duas primeiras vão para o grupo do Menino 1, as duas seguintes para o do Menino 2, as duas últimas para o do Menino 3. Cada divisão foi contada 2! × 2! × 2! = 8 vezes, porque dentro de cada dupla a ordem não importa: 720 ÷ 8 = 90. Mesmo número por outro caminho.",
+  "erradas": {
+   "A": "30 sai de dividir os 90 por 3, o número de grupos, achando que há grupos repetidos: 90/3 = 30. Nada foi contado 3 vezes: cada grupo já tem o seu menino.",
+   "B": "60 sai de errar C(4, 2), tomando-o como 4 (as 4 meninas que sobram): 15 × 4 × 1 = 60. O certo é (4 × 3)/(2 × 1) = 6.",
+   "C": "120 sai de pôr as 6 meninas em fila (6! = 720) e dividir pelas trocas dentro de cada dupla, mas somando em vez de multiplicar: 720/(2! + 2! + 2!) = 720/6 = 120. As trocas se multiplicam: 720/(2! × 2! × 2!) = 720/8 = 90.",
+   "E": "O aluno divide 90 por 3! = 3 × 2 × 1 = 6 e chega a 15, achando que os grupos são indistinguíveis. Mas eles já estão distinguidos: um tem o Menino 1, outro o Menino 2, outro o Menino 3. Dividir por 3! seria correto só se os três grupos fossem anônimos."
+  },
+  "armadilha": "Dividir por 3! no fim (90/6 = 15, alternativa E): os grupos já vêm identificados por um menino diferente cada um, e nesse caso a divisão não se aplica.",
+  "essencial": {
+   "pede": "De quantas maneiras 9 alunos formam 3 grupos de 3, cada um com um menino.",
+   "chave": "Cada menino rotula um grupo; escolha as meninas: C(6,2) × C(4,2) × C(2,2) = 15 × 6 × 1.",
+   "cuidado": "Não divida por 3! no fim: os grupos já são distintos, cada um com um menino diferente."
+  }
  }
 }

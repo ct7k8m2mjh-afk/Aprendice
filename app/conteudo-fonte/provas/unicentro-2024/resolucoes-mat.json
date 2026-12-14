@@ -441,8 +441,8 @@
    "antes": {
     "texto": "A frase \"independentemente da função de cada membro\" diz que a ordem não importa: a comissão {A, B, C} é a mesma que {C, A, B}. Então a contagem é por combinação de 23 vereadores tomados 3 a 3.",
     "formulas": [
-     "C(n, p) = n!/(p! · (n − p)!)",
-     "C(23, 3) = (23 · 22 · 21)/(3 · 2 · 1)"
+     "C(n, p) = n!/(p! × (n − p)!)",
+     "C(23, 3) = (23 × 22 × 21)/(3 × 2 × 1)"
     ],
     "simbolos": [
      [
@@ -451,7 +451,7 @@
      ],
      [
       "n!",
-      "fatorial: n · (n − 1) · ... · 2 · 1"
+      "fatorial: n × (n − 1) × ... × 2 × 1"
      ]
     ]
    },
@@ -459,26 +459,20 @@
    "passos": [
     {
      "faz": "Decida se a ordem importa",
-     "conta": "sem funções → ordem não importa → combinação",
-     "porque": "Os membros não têm cargos distintos na contagem, então só interessa quem está no grupo.",
+     "conta": "",
+     "porque": "Sem funções, os membros não têm cargos distintos: só interessa quem está no grupo. A ordem não importa, é combinação.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte as sequências de 3 vereadores",
-     "conta": "23 · 22 · 21 = 10626",
+     "conta": "23 × 22 × 21 = 10626",
      "porque": "Primeiro escolhido: 23 opções; segundo: 22; terceiro: 21. Essa conta ainda distingue a ordem.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelas ordens de um mesmo grupo",
-     "conta": "10626/(3 · 2 · 1) = 10626/6 = 1771",
-     "porque": "Cada comissão apareceu 3! = 6 vezes, uma para cada ordem dos mesmos três vereadores.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "1771 → alternativa A",
-     "porque": "A pergunta é o número de comissões diferentes, sem considerar funções.",
+     "conta": "10626/(3 × 2 × 1) = 10626/6 = 1771",
+     "porque": "Cada comissão apareceu 3! = 3 × 2 × 1 = 6 vezes, uma para cada ordem dos mesmos três vereadores: 1771 comissões, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -486,11 +480,11 @@
    "checagem": "Simplifique antes de multiplicar: (23 · 22 · 21)/6 = 23 · (22/2) · (21/3) = 23 · 11 · 7 = 1771, o mesmo valor.",
    "erradas": {
     "B": "5313 sai de dividir o arranjo por 2 em vez de 3! = 6: 10626/2 = 5313. Três pessoas podem ser ordenadas de 6 jeitos, não de 2.",
-    "C": "7026 não confere: se fosse o número de comissões, 7026 · 6 = 42156 seriam as sequências ordenadas, mas elas são 23 · 22 · 21 = 10626.",
+    "C": "7026 não confere: se fosse o número de comissões, 7026 × 6 = 42156 seriam as sequências ordenadas, mas elas são 23 × 22 × 21 = 10626. O engano mais perto é dividir o arranjo por 2 em vez de 6, que dá 5313 (alternativa B).",
     "D": "8855 sai de C(23, 4) = 8855: é o número de comissões de 4 membros, mas a comissão tem 3.",
-    "E": "10626 sai de usar arranjo: 23 · 22 · 21 = 10626 conta cada comissão 6 vezes, como se a função de cada membro importasse."
+    "E": "10626 sai de usar arranjo: 23 × 22 × 21 = 10626 conta cada comissão 6 vezes, como se a função de cada membro importasse."
    },
-   "armadilha": "Usar arranjo (10626) quando o enunciado diz que a função de cada membro não importa.",
+   "armadilha": "Usar arranjo, 23 × 22 × 21 = 10626 (alternativa E), quando o enunciado diz que a função de cada membro não importa.",
    "alerta": "",
    "essencial": {
     "pede": "O número de comissões de 3 vereadores entre 23, sem funções.",
@@ -506,11 +500,11 @@
   ],
   "quadro": [
    {
-    "linha": "23 · 22 · 21 = 10626",
+    "linha": "23 × 22 × 21 = 10626",
     "nota": "sequências ordenadas de 3 vereadores"
    },
    {
-    "linha": "10626/6 = 1771",
+    "linha": "10626/(3 × 2 × 1) = 10626/6 = 1771",
     "nota": "divide pelas 3! = 6 ordens do mesmo grupo"
    }
   ],
@@ -524,7 +518,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P40dbc256": {
   "n": "73",

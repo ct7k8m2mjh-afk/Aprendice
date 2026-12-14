@@ -575,7 +575,7 @@
    "antes": {
     "texto": "As peças da mesma cor são iguais entre si: importa só quais casas recebem peças pretas e quais recebem brancas. Escolha 12 das 32 casas pretas para as peças pretas; depois 12 das 20 que sobram para as brancas.",
     "formulas": [
-     "C(n, p) = n!/(p!(n − p)!)"
+     "C(n, p) = n!/(p! × (n − p)!)"
     ],
     "simbolos": []
    },
@@ -583,32 +583,32 @@
    "passos": [
     {
      "faz": "Peças pretas",
-     "conta": "C(32, 12) = 32!/(12! 20!)",
-     "porque": "Peças iguais: combinação.",
+     "conta": "C(32, 12) = 32!/(12! × 20!)",
+     "porque": "São 32 casas pretas e 12 peças pretas, todas iguais: trocar duas pretas de lugar não muda nada, então só importa quais 12 casas ficam com elas. C(32, 12) é a combinação, o número de grupos de 12 casas entre 32, sem ordem: n!/(p! × (n − p)!), com n! (fatorial) o produto de n até 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Peças brancas",
-     "conta": "C(20, 12) = 20!/(12! 8!)",
-     "porque": "Das casas que sobraram.",
+     "conta": "C(20, 12) = 20!/(12! × 8!)",
+     "porque": "Sobram 32 − 12 = 20 casas pretas livres; nelas vão as 12 brancas, também iguais: mesma conta, com 20 e 12.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique e simplifique",
-     "conta": "32!/(12! 20!) × 20!/(12! 8!) = 32!/(8! (12!)²) → alternativa B",
-     "porque": "O 20! cancela.",
+     "conta": "32!/(12! × 20!) × 20!/(12! × 8!) = 32!/(8! × (12!)²)",
+     "porque": "Para cada escolha das casas das pretas há C(20, 12) escolhas para as brancas: multiplica-se. O 20! de cima cancela com o de baixo, e 12! × 12! = (12!)²: alternativa B.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — 32!/(8! · (12!)²)",
+   "resposta": "Alternativa B — 32!/(8! × (12!)²)",
    "checagem": "Pela permutação com repetição: as 32 casas pretas recebem 12 P, 12 B e 8 vazias, ou seja, anagramas de uma palavra com 12 P, 12 B e 8 V: 32!/(12! 12! 8!), o mesmo valor.",
    "erradas": {
     "A": "Quem marca A dá 12 opções a cada uma das 32 casas, como se as peças nunca acabassem. Mas há só 12 peças de cada cor, todas iguais. Basta escolher 12 casas para as pretas e 12 das 20 restantes para as brancas.",
     "C": "24!/(8!)³ divide as 24 peças em três grupos de 8; não há grupos de 8 peças.",
-    "D": "20!/8! não considera a escolha das casas das peças pretas.",
+    "D": "20!/8! é o arranjo de 20 casas tomadas 12 a 12: põe as brancas como se fossem diferentes nas 20 casas que sobram e esquece a escolha das 12 casas das pretas, C(32, 12).",
     "E": "32!/24! = A(32, 8) ≈ 4,2 × 10¹¹ não confere: C(32, 12) × C(20, 12) ≈ 2,8 × 10¹³; falta escolher as casas de cada cor."
    },
-   "armadilha": "Tratar as peças como diferentes (arranjo): peças da mesma cor são iguais.",
+   "armadilha": "Dar 12 opções a cada uma das 32 casas, como se as peças não acabassem, leva a 12³², alternativa A; há só 12 peças de cada cor, e elas são iguais.",
    "alerta": "",
    "essencial": {
     "pede": "A conta do número de distribuições.",
@@ -624,15 +624,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(32, 12)",
+    "linha": "C(32, 12) = 32!/(12! × 20!)",
     "nota": "pretas"
    },
    {
-    "linha": "C(20, 12)",
+    "linha": "C(20, 12) = 20!/(12! × 8!)",
     "nota": "brancas"
    },
    {
-    "linha": "32!/(8! (12!)²)",
+    "linha": "32!/(12! × 20!) × 20!/(12! × 8!) = 32!/(8! × (12!)²)",
     "nota": "total"
    }
   ],
@@ -646,7 +646,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P166e6405": {
   "n": "90",

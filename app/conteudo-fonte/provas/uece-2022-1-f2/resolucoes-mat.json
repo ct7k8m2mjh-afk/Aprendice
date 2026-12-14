@@ -1402,31 +1402,31 @@
    "passos": [
     {
      "faz": "Total",
-     "conta": "C(9, 5) = 126",
-     "porque": "Sem restrição.",
+     "conta": "C(9, 5) = C(9, 4) = (9 × 8 × 7 × 6)/(4 × 3 × 2 × 1) = 3024/24 = 126",
+     "porque": "São 5 rapazes + 4 moças = 9 sócios, e a diretoria tem 5. C(9, 5) é a combinação: quantos grupos de 5 se formam com 9, sem ordem. Escolher os 5 que entram é o mesmo que escolher os 4 que ficam fora; 9 × 8 × 7 × 6 conta em ordem, e cada grupo de 4 aparece 4 × 3 × 2 × 1 = 24 vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Não servem",
      "conta": "0 mulher: C(5, 5) = 1 | 1 mulher: 4 × C(5, 4) = 20",
-     "porque": "Menos de duas mulheres.",
+     "porque": "Menos de duas mulheres não serve. Com 0 mulher, os 5 são os 5 rapazes: 1 jeito. Com 1 mulher, há 4 escolhas para ela e C(5, 4) = 5 para os 4 rapazes (escolher o rapaz que fica fora): 4 × 5 = 20.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
-     "conta": "126 − 1 − 20 = 105 → alternativa C",
-     "porque": "Pelo menos 2 mulheres.",
+     "conta": "126 − 1 − 20 = 105",
+     "porque": "Do total tiram-se as diretorias com menos de 2 mulheres: 105, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 105.",
    "checagem": "Direto: 2 mulheres C(4, 2) × C(5, 3) = 60; 3 mulheres 4 × 10 = 40; 4 mulheres 1 × 5 = 5; 60 + 40 + 5 = 105.",
    "erradas": {
-    "A": "110 não confere: 126 − 21 = 105.",
-    "B": "95 não confere: 126 − 21 = 105.",
+    "A": "110 não confere: nenhum caso esquecido ou a mais leva a 110. O engano mais perto é esquecer a diretoria com 4 mulheres (60 + 40 = 100, alternativa D); o certo é 126 − 1 − 20 = 105.",
+    "B": "95 não confere: nenhum caso esquecido ou a mais leva a 95. O engano mais perto é esquecer a diretoria com 4 mulheres (60 + 40 = 100, alternativa D); o certo é 126 − 1 − 20 = 105.",
     "D": "Quem marca D conta só 2 mulheres (6 × 10 = 60) e 3 mulheres (4 × 10 = 40). Esquece a diretoria com as 4 mulheres e 1 rapaz: mais 5 maneiras, total 105."
    },
-   "armadilha": "Tirar só o caso de nenhuma mulher (126 − 1 = 125).",
+   "armadilha": "Contar só as diretorias com 2 e 3 mulheres e esquecer a de 4 mulheres e 1 rapaz: 60 + 40 = 100, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas diretorias.",
@@ -1442,15 +1442,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(9, 5) = 126",
+    "linha": "C(9, 5) = C(9, 4) = (9 × 8 × 7 × 6)/(4 × 3 × 2 × 1) = 3024/24 = 126",
     "nota": "total"
    },
    {
-    "linha": "1 + 20 = 21",
+    "linha": "0 mulher: C(5, 5) = 1 | 1 mulher: 4 × C(5, 4) = 20",
     "nota": "não servem"
    },
    {
-    "linha": "105",
+    "linha": "126 − 1 − 20 = 105",
     "nota": "resultado"
    }
   ],
@@ -1464,7 +1464,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3f52a9f1": {
   "n": "49",

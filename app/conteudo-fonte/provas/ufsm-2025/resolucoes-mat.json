@@ -908,26 +908,20 @@
    "passos": [
     {
      "faz": "Decida se a ordem importa",
-     "conta": "oferta = conjunto de 6 produtos → combinação",
-     "porque": "A mesma lista em outra ordem é a mesma oferta ao mercado.",
+     "conta": "",
+     "porque": "A mesma lista em outra ordem é a mesma oferta ao mercado: a ordem não importa, é combinação.",
      "tipo": "localizar"
     },
     {
      "faz": "Troque por escolher os 4 que ficam de fora",
      "conta": "C(10, 6) = C(10, 4)",
-     "porque": "Cada escolha de 6 culturas deixa exatamente 4 de fora, e vice-versa; a conta com 4 é mais curta.",
+     "porque": "C(10, 6) é a combinação: o número de grupos de 6 culturas escolhidas entre 10, sem ordem. Cada escolha de 6 deixa exatamente 4 de fora, e vice-versa; a conta com 4 é mais curta.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a combinação",
-     "conta": "C(10, 4) = (10 × 9 × 8 × 7)/(4 × 3 × 2 × 1) → 5040/24 → 210",
-     "porque": "O produto de cima conta as escolhas em ordem; dividir por 4! = 24 tira as ordens repetidas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "210 → alternativa B",
-     "porque": "São 210 ofertas diferentes.",
+     "conta": "C(10, 4) = (10 × 9 × 8 × 7)/(4 × 3 × 2 × 1) = 5040/24 = 210",
+     "porque": "10 × 9 × 8 × 7 conta as escolhas em ordem (10 opções para a 1ª, 9 para a 2ª...). Cada grupo de 4 aparece em 4 × 3 × 2 × 1 = 24 ordens (4!, fatorial de 4), por isso divide por 24: 210 ofertas, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -939,7 +933,7 @@
     "D": "5 040 sai de esquecer o 4! do denominador: 10 × 9 × 8 × 7 = 5040, contando as escolhas com ordem.",
     "E": "1 000 000 sai de 10⁶: dez opções para cada uma das 6 posições, com ordem e permitindo repetir a mesma cultura."
    },
-   "armadilha": "A oferta não tem ordem: esquecer a divisão pelo fatorial transforma 210 em 5 040.",
+   "armadilha": "A oferta não tem ordem: esquecer a divisão por 4! deixa 10 × 9 × 8 × 7 = 5040, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos conjuntos de 6 culturas podem ser escolhidos entre 10.",
@@ -959,11 +953,7 @@
     "nota": "escolher 6 = deixar 4 de fora"
    },
    {
-    "linha": "(10 × 9 × 8 × 7)/(4 × 3 × 2 × 1) = 5040/24",
-    "nota": "produto de cima dividido por 4!"
-   },
-   {
-    "linha": "5040/24 = 210",
+    "linha": "C(10, 4) = (10 × 9 × 8 × 7)/(4 × 3 × 2 × 1) = 5040/24 = 210",
     "nota": "ofertas diferentes"
    }
   ],
@@ -977,7 +967,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3945e067": {
   "n": "113",
