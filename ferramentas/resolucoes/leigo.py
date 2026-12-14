@@ -149,6 +149,8 @@ def esconde_letras(r, e):
         return v
     if r.get('quadro'):
         r['quadro'] = no_quadro(r['quadro'])
+    if isinstance(r.get('armadilha'), str):
+        r['armadilha'] = troca_rotulos(r['armadilha'], troca, rotulo_no_texto(e))
     return r
 
 
@@ -199,8 +201,11 @@ def _verbos_de_eliminacao(t, troca):
     t = _sub_fora_gene(r'\b([Cc]ai|[Cc]aem|[Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Ss]obra[m]?|[Rr]esta[m]?|[Jj]ulgue|[Cc]onfira|[Cc]onfirma[m]?|[Vv]alida[m]?|[Mm]ant[ée]m|[Ss]alva[m]?|[Ll]eva[m]? (?:à|a)|[Aa]ponta[m]? para|[Ff]ica[m]? com)\s+(' + lista + ')',
                        lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: troca(k.group(0)), m.group(2)), t)
     t = _sub_fora_gene(r'(' + lista + r')(?=\s+(?:dizem|descrevem|afirmam|trazem|falam|citam|apresentam|diz|descreve|afirma|traz|fala|cita|propõe|sugere|apresenta|associa|relaciona|atribui|confunde|inverte)\b)', lambda m: troca(m.group(1)), t)
-    t = _sub_fora_gene(r'\b(é a|é|fica a|resposta|resposta é a|[Mm]arque a|[Mm]arque|[Mm]arca a|[Mm]arca)\s+(' + _LET + r')(?=\s*[.,;:)]|\s*$)',
+    t = _sub_fora_gene(r'\b(é a|é|fica a|resposta|resposta é a|[Mm]arque a|[Mm]arque|[Mm]arca a|[Mm]arca|[Mm]arcar a|[Mm]arcar)\s+(' + _LET + r')(?=\s*[.,;:)]|\s*$)',
                        lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    # "em D, as duas...", "D tem ramificações", "C é um polieno": letra como sujeito ou lugar (SR-5, 14/12)
+    t = _sub_fora_gene(r'\b([Ee]m|[Nn]a|[Nn]o)\s+(' + _LET + r')(?=\s*[,:;.)])', lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    t = _sub_fora_gene(r'(' + lista + r')(?=\s+(?:tem|têm|é|são|fica|ficam|vem|vêm|usa|usam|põe|coloca|mostra|mostram|indica|indicam|tem\b))', lambda m: re.sub(_LET, lambda k: troca(k.group(0)), m.group(1)), t)
     # "certa: A", "gabarito: D |": letra sozinha depois de ":" no fim do trecho (SR-5, 14/12)
     t = _sub_fora_gene(r'(:\s*)(' + _LET + r')(?=\s*(?:$|[|;.,)\n]))', lambda m: m.group(1) + troca(m.group(2)), t)
     # "(na coluna errada, C)", "(ânodo, A)": letra no fim de um parêntese, depois de vírgula (SR-5, 13/12)
