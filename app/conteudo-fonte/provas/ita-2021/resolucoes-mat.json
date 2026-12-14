@@ -916,44 +916,44 @@
    "passos": [
     {
      "faz": "Compare 30° com o ângulo mínimo",
-     "conta": "ângulo(r, α) = 45° → ângulo(r, s) ≥ 45° → 30° < 45°: impossível",
-     "porque": "45° já é o menor ângulo entre r e as retas de α; nenhuma reta do plano faz 30° com r. I é falsa.",
+     "conta": "ângulo(r, α) = 45° | ângulo(r, s) ≥ 45° para toda s em α | 30° < 45°",
+     "porque": "O ângulo entre uma reta e um plano é, por definição, o ângulo entre r e a sua projeção (sombra) em α, e é o menor ângulo que r faz com as retas de α; com as outras, o ângulo fica entre 45° e 90°. Nenhuma reta de α faz 30° com r: a I é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Derrube a II com retas paralelas",
-     "conta": "s ∥ t em α e r ⊥ s → r pode estar contida em α",
-     "porque": "Se s e t são paralelas, uma reta de α perpendicular às duas não é perpendicular a α. A regra exige s e t concorrentes. II é falsa.",
+     "conta": "s ∥ t em α | r em α, r ⊥ s e r ⊥ t | r não é ⊥ α",
+     "porque": "∥ quer dizer paralela e ⊥ perpendicular; r ⊥ α exige r perpendicular a todas as retas de α que passam pelo pé de r. Se s e t são paralelas, uma reta de α perpendicular às duas está dentro de α e não é perpendicular a α. A regra exige s e t concorrentes (que se cortam). A II é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conte os pontos equidistantes na III",
-     "conta": "incentro I → reta por I perpendicular ao plano: infinitos pontos",
-     "porque": "Todo ponto da perpendicular ao plano pelo incentro está à mesma distância das três retas; no próprio plano ainda há os três ex-incentros. Não é único. III é falsa.",
+     "conta": "incentro O: distância ρ às 3 retas | ponto a altura h sobre O: distância √(h² + ρ²) às 3 retas",
+     "porque": "O incentro O (centro da circunferência que toca os três lados por dentro) fica à mesma distância ρ das três retas. Um ponto a uma altura h acima de O forma com O e cada reta um triângulo retângulo de catetos h e ρ: pelo teorema de Pitágoras, fica a √(h² + ρ²) das três. São infinitos pontos, não um único: a III é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ponha P e Q do mesmo lado na IV",
-     "conta": "P e Q a 3 do plano, mesmo lado → ponto médio a 3 do plano → fora de α",
-     "porque": "A afirmação só vale se P e Q estiverem em lados opostos. IV é falsa.",
+     "conta": "P e Q do mesmo lado, a 3 do plano | distância do ponto médio = (3 + 3)/2 = 3 | 3 ≠ 0: ponto médio fora de α",
+     "porque": "Com P e Q do mesmo lado, a distância do ponto médio ao plano é a média das distâncias de P e Q. A afirmação só vale com P e Q em lados opostos. A IV é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue o resultado à letra",
-     "conta": "I, II, III e IV falsas → nenhuma",
-     "porque": "Cada afirmação tem um contraexemplo.",
+     "conta": "I falsa | II falsa | III falsa | IV falsa",
+     "porque": "Cada afirmação tem um contraexemplo: alternativa A, nenhuma.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — nenhuma das afirmações é verdadeira.",
    "checagem": "Confira a I com vetores: r com direção (1, 0, 1) faz 45° com o plano z = 0; uma reta do plano com direção (cos θ, sen θ, 0) forma com r ângulo de cosseno |cos θ|/√2 ≤ 1/√2, isto é, ângulo de 45° a 90°. Nunca 30°.",
    "erradas": {
-    "B": "B aceita a I e a II; a I pede 30°, menor que o ângulo mínimo de 45°, e a II falha com s e t paralelas.",
-    "C": "C aceita a I e a III; a III falha porque toda a perpendicular ao plano pelo incentro é equidistante das três retas.",
-    "D": "D aceita a III e a IV; a IV falha com P e Q do mesmo lado do plano, que dá ponto médio fora de α.",
-    "E": "E aceita II, III e IV, as três com contraexemplo: retas paralelas, a perpendicular pelo incentro e pontos do mesmo lado."
+    "B": "Quem marca esta acha que r pode fazer qualquer ângulo com as retas de α e lembra a regra da perpendicular sem a condição de as retas se cortarem. Mas 45° já é o menor ângulo entre r e as retas de α, então 30° é impossível (a I é falsa), e a II falha com s e t paralelas.",
+    "C": "Quem marca esta pensa, na III, só no incentro do triângulo, equidistante dos três lados. No espaço, todo ponto da perpendicular ao plano pelo incentro também é equidistante das três retas: são infinitos pontos. E a I é falsa porque 30° é menor que o ângulo mínimo de 45°.",
+    "D": "Quem marca esta pensa no incentro na III e em P e Q de lados opostos de α na IV. Mas, com P e Q do mesmo lado, a 3 do plano, o ponto médio também fica a 3 do plano, fora de α; e na III há infinitos pontos equidistantes, na perpendicular ao plano pelo incentro.",
+    "E": "Quem marca esta aceita três regras de livro sem a condição que as faz valer: a II exige s e t concorrentes, a III esquece os pontos fora do plano do triângulo e a IV só vale com P e Q em lados opostos. Contraexemplos: s e t paralelas, a perpendicular pelo incentro e P e Q do mesmo lado."
    },
-   "armadilha": "A II e a III parecem regras de livro, mas a II esquece que s e t precisam ser concorrentes e a III esquece que o espaço tem pontos fora do plano do triângulo.",
+   "armadilha": "Aceitar a II, a III e a IV como regras de livro e marcar a alternativa E: a II esquece que s e t precisam ser concorrentes, a III esquece os pontos fora do plano do triângulo e a IV esquece P e Q do mesmo lado.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das quatro afirmações de geometria de posição são verdadeiras.",
@@ -969,24 +969,24 @@
   ],
   "quadro": [
    {
-    "linha": "I: ângulo mínimo 45° → 30° impossível",
-    "nota": "falsa"
+    "linha": "ângulo(r, α) = 45° | ângulo(r, s) ≥ 45° para toda s em α | 30° < 45°",
+    "nota": "a I é falsa"
    },
    {
-    "linha": "II: s ∥ t → r pode estar em α",
-    "nota": "falsa: falta serem concorrentes"
+    "linha": "s ∥ t em α | r em α, r ⊥ s e r ⊥ t | r não é ⊥ α",
+    "nota": "a II é falsa: falta serem concorrentes"
    },
    {
-    "linha": "III: perpendicular pelo incentro → infinitos pontos",
-    "nota": "falsa: não é único"
+    "linha": "incentro O: distância ρ às 3 retas | ponto a altura h sobre O: distância √(h² + ρ²) às 3 retas",
+    "nota": "a III é falsa: não é único"
    },
    {
-    "linha": "IV: P, Q do mesmo lado → médio fora de α",
-    "nota": "falsa"
+    "linha": "P e Q do mesmo lado, a 3 do plano | distância do ponto médio = (3 + 3)/2 = 3 | 3 ≠ 0: ponto médio fora de α",
+    "nota": "a IV é falsa"
    },
    {
-    "linha": "nenhuma",
-    "nota": "alternativa A"
+    "linha": "I falsa | II falsa | III falsa | IV falsa",
+    "nota": "nenhuma verdadeira"
    }
   ],
   "visual": null,
@@ -999,7 +999,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfecae415": {
   "n": "43",

@@ -985,9 +985,9 @@
    "antes": {
     "texto": "O volume do equipamento é o volume de água que ele empurra para cima: área da base do reservatório vezes 0,20 m. A área da base sai do volume total do reservatório dividido pela altura de 4 m. E o volume total é o do tronco de pirâmide, calculado pela fórmula das duas bases. O nível inicial de 2 m não entra na conta.",
     "formulas": [
-     "V tronco = (h/3) · (A1 + A2 + √(A1 · A2))",
-     "V paralelepípedo = área da base · altura",
-     "V deslocado = área da base · elevação do nível"
+     "V tronco = (h/3) × (A1 + A2 + √(A1 × A2))",
+     "V paralelepípedo = área da base × altura",
+     "V deslocado = área da base × elevação do nível"
     ],
     "simbolos": [
      [
@@ -1008,32 +1008,26 @@
    "passos": [
     {
      "faz": "Calcule a raiz do produto das bases",
-     "conta": "√(540√3 · 60√3) → √(32 400 · 3) = 180√3",
-     "porque": "O termo do meio da fórmula do tronco é a média geométrica das bases.",
+     "conta": "√(540√3 × 60√3) → √(32 400 × 3) → 180√3",
+     "porque": "Volume do tronco de pirâmide: V = (h/3) × (A1 + A2 + √(A1 × A2)), com A1 = 540√3 m² e A2 = 60√3 m² do enunciado. No termo da raiz, 540 × 60 = 32 400 e √3 × √3 = 3. Como 180² = 32 400, √32 400 = 180.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume do tronco",
-     "conta": "V = (4/3) · (540√3 + 60√3 + 180√3) → V = (4/3) · 780√3 = 1 040√3 m³",
+     "conta": "V = (4/3) × (540√3 + 60√3 + 180√3) → V = (4/3) × 780√3 → V = 1 040√3 m³",
      "porque": "Altura de 4 m na fórmula das duas bases.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a área da base do reservatório",
      "conta": "A base = 1 040√3/4 → A base = 260√3 m²",
-     "porque": "O reservatório tem o mesmo volume do tronco e altura total de 4 m.",
+     "porque": "Volume do paralelepípedo = área da base × altura. O reservatório tem o mesmo volume do tronco e altura de 4 m, então a área da base é o volume dividido por 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume deslocado",
-     "conta": "V equip. = 260√3 · 0,20 → V equip. = 52√3 m³",
-     "porque": "Submerso, o equipamento ocupa exatamente o volume da camada de água que subiu.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à letra",
-     "conta": "52√3 m³ → alternativa E",
-     "porque": "É o volume do equipamento.",
+     "conta": "V equip. = 260√3 × 0,20 → V equip. = 52√3 m³",
+     "porque": "Submerso, o equipamento ocupa o volume da camada de água que subiu: um paralelepípedo de base 260√3 m² e altura 0,20 m. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1041,16 +1035,16 @@
    "checagem": "Por proporção: 0,20 m é 1/20 da altura de 4 m, então o equipamento tem 1/20 do volume total: 1 040√3/20 = 52√3 m³.",
    "erradas": {
     "A": "35√3 não confere: daria área de base 35√3/0,20 = 175√3 m² e volume total 700√3 m³, longe dos 1 040√3 m³ do tronco.",
-    "B": "38√3 não confere: daria volume total 4 · 190√3 = 760√3 m³, e o tronco tem 1 040√3 m³.",
-    "C": "41√3 não confere: daria volume total 4 · 205√3 = 820√3 m³, e o tronco tem 1 040√3 m³.",
-    "D": "47√3 não confere: daria volume total 4 · 235√3 = 940√3 m³, e o tronco tem 1 040√3 m³."
+    "B": "38√3 daria área de base 38√3/0,20 = 190√3 m² e volume total 4 × 190√3 = 760√3 m³, e o tronco tem 1 040√3 m³.",
+    "C": "41√3 daria área de base 41√3/0,20 = 205√3 m² e volume total 4 × 205√3 = 820√3 m³, e o tronco tem 1 040√3 m³. Esquecer o termo √(A1 × A2) dá 40√3, perto de 41√3, mas não igual.",
+    "D": "47√3 daria área de base 47√3/0,20 = 235√3 m² e volume total 4 × 235√3 = 940√3 m³, e o tronco tem 1 040√3 m³."
    },
-   "armadilha": "O nível inicial de 2 m é dado de distração: o volume deslocado depende só da área da base e da elevação de 0,20 m.",
+   "armadilha": "Esquecer o termo √(A1 × A2) da fórmula do tronco dá volume (4/3) × 600√3 = 800√3 m³ e equipamento de 40√3 m³, perto de 41√3, a alternativa C. Com o termo, o tronco tem 1 040√3 m³ e o equipamento, 52√3 m³.",
    "alerta": "",
    "essencial": {
     "pede": "O volume do equipamento submerso.",
     "chave": "Volume deslocado = área da base × elevação; a área vem do volume do tronco dividido por 4 m.",
-    "cuidado": "Não esqueça o termo √(A1 · A2) na fórmula do tronco."
+    "cuidado": "Não esqueça o termo √(A1 × A2) na fórmula do tronco."
    }
   },
   "caminhos": [
@@ -1059,24 +1053,7 @@
     "ideia": "0,20 m é 1/20 de 4 m, então o equipamento tem 1/20 de 1 040√3 = 52√3 m³."
    }
   ],
-  "quadro": [
-   {
-    "linha": "√(A1 · A2) = 180√3",
-    "nota": "média geométrica das bases"
-   },
-   {
-    "linha": "V = (4/3) · 780√3 = 1 040√3",
-    "nota": "volume do tronco"
-   },
-   {
-    "linha": "A base = 1 040√3/4 = 260√3",
-    "nota": "área do fundo do reservatório"
-   },
-   {
-    "linha": "V equip. = 260√3 · 0,2 = 52√3 m³",
-    "nota": "alternativa E"
-   }
-  ],
+  "quadro": [],
   "visual": null,
   "fontes": [],
   "aprovada": true,
@@ -1087,7 +1064,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P980876b8": {
   "n": "2",

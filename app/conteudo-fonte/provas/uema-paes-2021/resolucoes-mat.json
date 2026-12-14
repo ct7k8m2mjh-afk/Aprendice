@@ -344,7 +344,7 @@
     "texto": "As 8 bolas ficam em 2 camadas de 2 × 2, e cada uma encosta nas paredes e nas vizinhas. Em cada direção cabem dois diâmetros, então a aresta da caixa é 2 × 2r = 4r. O espaço vazio é a caixa menos as oito bolas.",
     "formulas": [
      "volume do cubo = a³",
-     "volume da esfera = (4/3)·π·r³",
+     "volume da esfera = (4/3) × π × r³",
      "vazio = cubo − 8 esferas"
     ],
     "simbolos": [
@@ -362,75 +362,57 @@
    "passos": [
     {
      "faz": "Ache a aresta da caixa",
-     "conta": "a = 2·(2r) → a = 4r",
-     "porque": "Ao longo de cada aresta cabem duas bolas, ou seja, dois diâmetros de 2r.",
+     "conta": "a = 2 × 2r → a = 4r",
+     "porque": "Na figura, ao longo de cada aresta cabem duas bolas encostadas; como tangenciam (encostam em) as faces, cada uma ocupa um diâmetro, 2r.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule o volume da caixa",
-     "conta": "a³ = (4r)³ → a³ = 64r³",
-     "porque": "O 4 também fica ao cubo: 4³ = 64.",
+     "faz": "Calcule o volume da caixa (volume do cubo = a³)",
+     "conta": "V = (4r)³ → V = 64r³",
+     "porque": "O 4 também fica ao cubo: 4³ = 4 × 4 × 4 = 64.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o volume das 8 bolas",
-     "conta": "8·(4/3)·π·r³ → (32/3)·π·r³",
-     "porque": "Cada bola tem (4/3)·π·r³; oito bolas dão 32/3 de π·r³.",
+     "faz": "Calcule o volume das 8 bolas (volume da esfera = (4/3) × π × r³)",
+     "conta": "8 × (4/3) × π × r³ → (32/3) × π × r³",
+     "porque": "São 8 bolas iguais de raio r: 8 × 4/3 = 32/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia e fatore",
-     "conta": "64r³ − (32/3)·π·r³ → (192r³ − 32π·r³)/3 → (32r³(6 − π))/3",
-     "porque": "Põe tudo sobre 3 (64 = 192/3) e coloca 32r³ em evidência: 192 = 32 × 6.",
+     "conta": "64r³ − (32/3) × π × r³ → (192r³ − 32π × r³)/3 → 32r³ × (6 − π)/3",
+     "porque": "O vazio é a caixa menos as bolas. Põe tudo sobre 3 (64 = 192/3) e coloca 32r³ em evidência: 192 = 32 × 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com as alternativas",
-     "conta": "(32r³(6 − π))/3 → alternativa A",
-     "porque": "É exatamente a expressão da alternativa A.",
+     "porque": "A expressão 32r³(6 − π)/3 é a da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 32r³(6 − π)/3 cm³",
-   "checagem": "Ordem de grandeza: com π ≈ 3,14, o vazio dá cerca de 32 × 2,86 ÷ 3 ≈ 30,5r³, perto de metade dos 64r³ da caixa. É o esperado: bolas ocupam pouco mais da metade (π/6 ≈ 52 %) do cubo que as envolve.",
+   "checagem": "Ordem de grandeza: com π ≈ 3,14, o vazio dá cerca de 32 × 2,86/3 ≈ 30,5r³, perto de metade dos 64r³ da caixa. É o esperado: bolas ocupam pouco mais da metade (π/6 ≈ 52 %) do cubo que as envolve.",
    "erradas": {
-    "B": "Sai de tirar só uma bola: 64r³ − (4/3)·π·r³ = 4r³(48 − π)/3. São oito bolas.",
-    "C": "Sai de usar aresta 2r com as 8 bolas: 8r³ − (32/3)·π·r³ = 8r³(3 − 4π)/3, valor negativo. A aresta 2r só serve para uma bola.",
-    "D": "Sai de olhar uma bola só no cubinho de aresta 2r: 8r³ − (4/3)·π·r³ = 4r³(6 − π)/3. É um oitavo do vazio total.",
-    "E": "Não confere: 32r³(3 − π)/3 = 32r³ − (32/3)·π·r³ exigiria uma caixa de 32r³, mas a caixa tem (4r)³ = 64r³."
+    "B": "Sai de tirar só uma bola da caixa: 64r³ − (4/3) × π × r³ = 4r³(48 − π)/3. São oito bolas.",
+    "C": "Sai de usar aresta 2r com as 8 bolas: 8r³ − (32/3) × π × r³ = 8r³(3 − 4π)/3, valor negativo. A aresta 2r só serve para uma bola.",
+    "D": "Sai de olhar uma bola só no cubinho de aresta 2r: 8r³ − (4/3) × π × r³ = 4r³(6 − π)/3. É um oitavo do vazio total.",
+    "E": "32r³(3 − π)/3 = 32r³ − (32/3) × π × r³ tira as oito bolas de uma caixa de 32r³, mas a caixa tem (4r)³ = 64r³."
    },
-   "armadilha": "Errar a aresta da caixa: ela mede 4r (dois diâmetros), não 2r.",
+   "armadilha": "Calcular o vazio em volta de uma bola só, no cubinho de aresta 2r: 8r³ − (4/3) × π × r³ = 4r³(6 − π)/3, alternativa D. Isso é um oitavo do vazio: são oito bolas numa caixa de aresta 4r.",
    "alerta": "",
    "essencial": {
     "pede": "O volume da caixa cúbica não ocupado pelas 8 bolas de raio r.",
-    "chave": "Aresta 4r: 64r³ − 8·(4/3)·π·r³ = 32r³(6 − π)/3.",
+    "chave": "Aresta 4r: 64r³ − 8 × (4/3) × π × r³ = 32r³(6 − π)/3.",
     "cuidado": "Cada aresta tem dois diâmetros (4r), e são oito bolas, não uma."
    }
   },
   "caminhos": [
    {
     "nome": "um cubinho e multiplica",
-    "ideia": "Cada bola ocupa um cubinho de aresta 2r: vazio de um é 8r³ − (4/3)·π·r³ = 4r³(6 − π)/3; vezes 8 dá 32r³(6 − π)/3."
+    "ideia": "Cada bola ocupa um cubinho de aresta 2r: o vazio de um é 8r³ − (4/3) × π × r³ = 4r³(6 − π)/3. Vezes 8 dá 32r³(6 − π)/3."
    }
   ],
-  "quadro": [
-   {
-    "linha": "a = 4r",
-    "nota": "dois diâmetros por aresta"
-   },
-   {
-    "linha": "V_caixa = (4r)³ = 64r³",
-    "nota": "cubo"
-   },
-   {
-    "linha": "V_bolas = 8·(4/3)·π·r³ = (32/3)·π·r³",
-    "nota": "oito esferas"
-   },
-   {
-    "linha": "vazio = 64r³ − (32/3)·π·r³ = (32r³(6 − π))/3",
-    "nota": "subtrai e fatora"
-   }
-  ],
+  "quadro": [],
   "visual": null,
   "fontes": [],
   "aprovada": true,
@@ -441,7 +423,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc8ce1b54": {
   "n": "33",
@@ -671,9 +656,9 @@
    "antes": {
     "texto": "O carrinho é um tronco de pirâmide de bases quadradas: a boca tem 600 mm × 600 mm, o fundo 400 mm × 400 mm e a altura é 300 mm. Converta tudo para metro antes, porque a resposta compara com 1,90 m³. O volume do tronco não é a média das bases vezes a altura: use a fórmula com a raiz do produto das áreas.",
     "formulas": [
-     "volume do tronco = (h/3) · (B + b + √(B · b))",
+     "volume do tronco = (h/3) × (B + b + √(B × b))",
      "1 m = 1 000 mm",
-     "número de cargas = volume total ÷ volume do carrinho"
+     "número de cargas = volume total/volume do carrinho"
     ],
     "simbolos": [
      [
@@ -698,49 +683,43 @@
    "passos": [
     {
      "faz": "Converta as medidas e ache as bases",
-     "conta": "600 mm = 0,6 m → B = 0,6 · 0,6 = 0,36 m² | 400 mm = 0,4 m → b = 0,4 · 0,4 = 0,16 m² | h = 300 mm = 0,3 m",
-     "porque": "A pergunta está em m³, então trabalhe em metro desde o começo.",
+     "conta": "600 mm = 0,6 m | B = 0,6 × 0,6 = 0,36 m² | 400 mm = 0,4 m | b = 0,4 × 0,4 = 0,16 m² | h = 300 mm = 0,3 m",
+     "porque": "1 m = 1 000 mm, então divide-se por 1 000. Pela figura, a boca é um quadrado de 600 mm e o fundo um quadrado de 400 mm: área = lado × lado. A pergunta está em m³, então trabalhe em metro desde o começo.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a raiz do produto das bases",
-     "conta": "√(0,36 · 0,16) = √0,0576 = 0,24 m²",
-     "porque": "É o termo do meio da fórmula do tronco; aqui sai exato, 0,6 × 0,4.",
+     "conta": "√(0,36 × 0,16) → √0,0576 → 0,24 m²",
+     "porque": "Volume do tronco de pirâmide: V = (h/3) × (B + b + √(B × b)), com B e b as áreas das bases e h a altura. Calcule antes o termo da raiz; aqui sai exato, 0,6 × 0,4.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume do tronco",
-     "conta": "V = (0,3/3) · (0,36 + 0,16 + 0,24) → V = 0,1 · 0,76 → V = 0,076 m³",
+     "conta": "V = (0,3/3) × (0,36 + 0,16 + 0,24) → V = 0,1 × 0,76 → V = 0,076 m³",
      "porque": "O tronco é a pirâmide grande menos a pequena do topo; a fórmula já faz essa subtração.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida o total pelo volume do carrinho",
-     "conta": "1,90/0,076 = 25",
-     "porque": "Cada carrinho cheio leva 0,076 m³; a pergunta é quantas cargas somam 1,90 m³.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "25 carrinhos → alternativa D",
-     "porque": "A divisão deu exata, sem sobra para arredondar.",
+     "conta": "n = 1,90/0,076 → n = 25",
+     "porque": "Cada carrinho cheio leva 0,076 m³; a pergunta é quantas cargas somam 1,90 m³. A divisão dá exata, 25 cargas, sem sobra: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 25",
    "checagem": "Pelo caminho de volta: 25 × 0,076 = 1,90 m³. E por estimativa, o volume do tronco tem de ficar entre o prisma do fundo (0,16 × 0,3 = 0,048) e o da boca (0,36 × 0,3 = 0,108); 0,076 está entre eles.",
    "erradas": {
-    "A": "17 não confere: 17 × 0,076 = 1,292 m³, longe de 1,90. Mesmo tomando o carrinho como prisma com a boca (0,36 × 0,3 = 0,108 m³), seriam 17,6 cargas, ou seja, 18.",
-    "B": "40 sai de tratar o carrinho como prisma com o fundo de 0,4 m × 0,4 m: 0,16 × 0,3 = 0,048 m³ e 1,90 ÷ 0,048 = 39,6, cerca de 40. A boca é maior que o fundo.",
-    "C": "9 não confere: 9 × 0,076 = 0,684 m³, pouco mais de um terço de 1,90 m³.",
-    "E": "13 não confere: 13 × 0,076 = 0,988 m³, cerca de metade de 1,90 m³."
+    "A": "17 cargas levariam 17 × 0,076 = 1,292 m³, menos que os 1,90 m³ pedidos.",
+    "B": "40 sai de tratar o carrinho como prisma com o fundo de 0,4 m × 0,4 m: 0,16 × 0,3 = 0,048 m³ por carga, e 1,90/0,048 ≈ 39,6, que pede 40 cargas. A boca é maior que o fundo.",
+    "C": "9 sai de esquecer o divisor 3 da fórmula do tronco: 0,3 × 0,76 = 0,228 m³ por carga, e 1,90/0,228 ≈ 8,3, que pede 9 cargas. Com o divisor 3, cada carga leva 0,076 m³.",
+    "E": "13 cargas levariam 13 × 0,076 = 0,988 m³, cerca de metade dos 1,90 m³ pedidos."
    },
-   "armadilha": "O carrinho é tronco, não prisma: o volume não é base vezes altura, e as medidas em mm precisam virar metro.",
+   "armadilha": "Tratar o carrinho como prisma com o fundo de 0,4 m × 0,4 m dá 0,048 m³ por carga e cerca de 40 cargas, a alternativa B. O carrinho é tronco: a boca é maior que o fundo, e cada carga leva 0,076 m³.",
    "alerta": "O enunciado fala em carrinhos \"completamente cheios de terra\" para transportar \"1,90 m³ de areia\". A troca de palavra não muda nada: o que conta é o volume.",
    "essencial": {
     "pede": "Quantas cargas de um carrinho em forma de tronco de pirâmide somam 1,90 m³.",
-    "chave": "V = 0,1 × (0,36 + 0,16 + 0,24) = 0,076 m³; 1,90 ÷ 0,076 = 25.",
-    "cuidado": "Use a fórmula do tronco, com √(B·b), e converta mm para m antes."
+    "chave": "V = 0,1 × (0,36 + 0,16 + 0,24) = 0,076 m³ | 1,90/0,076 = 25",
+    "cuidado": "Use a fórmula do tronco, com √(B × b), e converta mm para m antes."
    }
   },
   "caminhos": [
@@ -749,24 +728,7 @@
     "ideia": "Prolongue as faces: a pirâmide completa tem altura 0,9 m (semelhança 0,6/0,4) e a cortada 0,6 m; (0,36 × 0,9 − 0,16 × 0,6)/3 = 0,076 m³."
    }
   ],
-  "quadro": [
-   {
-    "linha": "B = 0,6 · 0,6 = 0,36 ; b = 0,4 · 0,4 = 0,16 ; h = 0,3",
-    "nota": "medidas em metro"
-   },
-   {
-    "linha": "√(0,36 · 0,16) = 0,24",
-    "nota": "termo do meio do tronco"
-   },
-   {
-    "linha": "V = (0,3/3) · (0,36 + 0,16 + 0,24) = 0,076 m³",
-    "nota": "volume do tronco"
-   },
-   {
-    "linha": "1,90/0,076 = 25",
-    "nota": "número de cargas"
-   }
-  ],
+  "quadro": [],
   "visual": null,
   "fontes": [],
   "aprovada": true,
@@ -777,7 +739,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb56e4242": {
   "n": "34",

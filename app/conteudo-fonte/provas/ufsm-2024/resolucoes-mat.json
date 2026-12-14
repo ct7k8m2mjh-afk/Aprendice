@@ -1295,8 +1295,8 @@
    "antes": {
     "texto": "A cesta é um tronco de cone: as medidas 40 e 30 embaixo e em cima da figura são diâmetros, então os raios são 20 cm e 15 cm. O volume do tronco usa os dois raios e a altura de 30 cm numa fórmula só.",
     "formulas": [
-     "V = (π · h)/3 · (R² + R · r + r²)",
-     "raio = diâmetro ÷ 2"
+     "V = (π × h)/3 × (R² + R × r + r²)",
+     "raio = diâmetro/2"
     ],
     "simbolos": [
      [
@@ -1325,73 +1325,71 @@
    "passos": [
     {
      "faz": "Tire os raios dos diâmetros",
-     "conta": "R = 40 ÷ 2 = 20 cm | r = 30 ÷ 2 = 15 cm | h = 30 cm",
-     "porque": "As cotas de 40 e 30 atravessam as bases de ponta a ponta: são diâmetros.",
+     "conta": "R = 40/2 = 20 cm | r = 30/2 = 15 cm | h = 30 cm",
+     "porque": "Na figura, as cotas 40 e 30 atravessam as bases de ponta a ponta: são diâmetros, e o raio é a metade. A altura da cesta é 30 cm.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a soma dos quadrados e do produto",
-     "conta": "R² + R · r + r² = 400 + 300 + 225 = 925",
-     "porque": "É a parte da fórmula que mistura as duas bases.",
+     "conta": "R² + R × r + r² = 20² + 20 × 15 + 15² = 400 + 300 + 225 = 925",
+     "porque": "Tronco de cone é o cone sem a ponta, cortado paralelo à base. Seu volume é V = (π × h)/3 × (R² + R × r + r²), que vem do cone inteiro menos a ponta. Comece pelo parêntese, que junta as duas bases.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a fórmula do tronco",
-     "conta": "V = (3,14 · 30)/3 · 925 = 3,14 · 10 · 925",
-     "porque": "O 3 do denominador cancela com a altura: 30 ÷ 3 = 10.",
+     "conta": "V = (3,14 × 30)/3 × 925 = 3,14 × 10 × 925",
+     "porque": "O enunciado manda usar π = 3,14. O 3 do denominador cancela com a altura: 30/3 = 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a multiplicação final",
-     "conta": "3,14 · 9 250 = 29 045 cm³",
-     "porque": "Multiplique 10 · 925 primeiro e só depois por 3,14.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "V = 29 045 cm³ → alternativa B",
-     "porque": "O valor bate com a alternativa B.",
+     "conta": "V = 3,14 × 9 250 = 29 045 cm³",
+     "porque": "Multiplique 10 × 925 = 9 250 primeiro e só depois por 3,14. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 29 045 cm³",
-   "checagem": "Ordem de grandeza: o tronco fica entre o cilindro de raio 15 (3,14 · 225 · 30 = 21 195 cm³) e o de raio 20 (3,14 · 400 · 30 = 37 680 cm³). 29 045 cm³ está entre os dois. Fecha.",
+   "checagem": "Ordem de grandeza: o tronco fica entre o cilindro de raio 15 (3,14 × 225 × 30 = 21 195 cm³) e o de raio 20 (3,14 × 400 × 30 = 37 680 cm³), e 29 045 cm³ está entre os dois.",
    "erradas": {
-    "A": "21 195 sai do cilindro com o raio menor: 3,14 · 15² · 30 = 21 195. O tronco é mais largo em cima, então tem mais volume.",
-    "C": "50 240 sai de usar 40 como raio num cone: (3,14 · 30)/3 · 40² = 3,14 · 10 · 1 600 = 50 240.",
-    "D": "87 135 sai de esquecer o 3 do denominador: 3,14 · 30 · 925 = 87 135, o triplo do volume certo.",
-    "E": "116 180 sai de usar os diâmetros como raios: 3,14 · 10 · (1 600 + 1 200 + 900) = 116 180."
+    "A": "21 195 sai do cilindro com o raio menor: 3,14 × 15² × 30 = 21 195. O tronco é mais largo em cima, então tem mais volume que esse cilindro.",
+    "C": "50 240 sai de usar 40 como raio num cone de altura 30: (3,14 × 30)/3 × 40² = 3,14 × 10 × 1 600 = 50 240. A peça é um tronco, e 40 é diâmetro.",
+    "D": "87 135 sai de esquecer o 3 do denominador: 3,14 × 30 × 925 = 87 135, o triplo do volume certo.",
+    "E": "116 180 sai de usar os diâmetros como raios: 3,14 × 10 × (40² + 40 × 30 + 30²) = 3,14 × 10 × 3 700 = 116 180."
    },
    "armadilha": "As cotas 40 e 30 da figura são diâmetros: os raios são 20 e 15.",
    "alerta": "",
    "essencial": {
     "pede": "O volume da cesta em forma de tronco de cone.",
-    "chave": "Raios 20 e 15, altura 30: V = 3,14 · 10 · (400 + 300 + 225).",
+    "chave": "Raios 20 e 15, altura 30: V = 3,14 × 10 × (400 + 300 + 225) = 29 045 cm³.",
     "cuidado": "Divida os diâmetros por 2 e não esqueça o 3 do denominador."
    }
   },
   "caminhos": [
    {
     "nome": "cone grande menos cone pequeno",
-    "ideia": "Prolongando o tronco, a semelhança dá cone de raio 20 e altura 120 e cone de raio 15 e altura 90: 3,14 · (400 · 120 − 225 · 90) ÷ 3 = 29 045."
+    "ideia": "Prolongando o tronco, a semelhança dá um cone de raio 20 e altura 120 e outro de raio 15 e altura 90: (3,14 × (400 × 120 − 225 × 90))/3 = 29 045 cm³."
    }
   ],
   "quadro": [
    {
-    "linha": "R = 40 ÷ 2 = 20 | r = 30 ÷ 2 = 15",
-    "nota": "raios a partir dos diâmetros"
+    "linha": "R = 40/2 = 20",
+    "nota": "raio maior"
    },
    {
-    "linha": "V = (3,14 · 30)/3 · (400 + 300 + 225)",
-    "nota": "fórmula do tronco"
+    "linha": "r = 30/2 = 15",
+    "nota": "raio menor"
    },
    {
-    "linha": "V = 3,14 · 10 · 925",
-    "nota": "30 ÷ 3 = 10"
+    "linha": "R² + R × r + r² = 925",
+    "nota": "parêntese da fórmula"
    },
    {
-    "linha": "V = 29 045 cm³",
-    "nota": "resultado"
+    "linha": "V = (3,14 × 30)/3 × 925 = 3,14 × 10 × 925",
+    "nota": "30/3 = 10"
+   },
+   {
+    "linha": "V = 3,14 × 9 250 = 29 045",
+    "nota": "volume da cesta"
    }
   ],
   "visual": null,
@@ -1404,7 +1402,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa6656c66": {
   "n": "4",

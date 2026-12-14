@@ -955,7 +955,7 @@
     "texto": "Três ferramentas resolvem tudo: contar arestas pelos lados das faces (cada aresta é lado de duas faces), somar os ângulos face por face e lembrar que V − A + F = 2 é garantido só no poliedro convexo. A palavra \"todo\" na afirmação I pede que valha para qualquer poliedro, inclusive os não convexos. Na III, a relação de Euler fecha, mas isso não basta: falta testar se as faces cabem nas arestas.",
     "formulas": [
      "2A = soma dos números de lados de todas as faces",
-     "soma dos ângulos das faces = 360 · (A − F)",
+     "soma dos ângulos das faces = 360 × (A − F)",
      "V − A + F = 2 (poliedro convexo)",
      "toda face tem 3 lados ou mais, logo 2A ≥ 3F"
     ],
@@ -978,48 +978,48 @@
    "passos": [
     {
      "faz": "Conte as arestas da afirmação I",
-     "conta": "2A = 16 · 4 → 2A = 64 → A = 32",
-     "porque": "Cada face tem 4 lados e cada aresta é lado de exatamente duas faces. Até aqui a afirmação acerta.",
+     "conta": "2A = 16 × 4 = 64 → A = 64/2 = 32",
+     "porque": "Cada face tem 4 lados e cada aresta é lado de exatamente duas faces, então a soma dos lados das faces é 2A. Até aqui a afirmação I acerta.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste o \"todo\" com uma moldura",
-     "conta": "moldura quadrada: F = 16 | A = 32 | V = 16 → V − A + F = 0",
-     "porque": "A moldura (quadrado com furo quadrado, de espessura) tem 4 trapézios em cima, 4 embaixo, 4 faces externas e 4 internas: 16 faces quadrangulares, mas 16 vértices, não 18. Euler só daria 18 num convexo. I é falsa.",
+     "conta": "V − A + F = 16 − 32 + 16 = 0",
+     "porque": "A moldura é um quadrado com um furo quadrado no meio, com espessura: 4 trapézios em cima, 4 embaixo, 4 faces por fora e 4 por dentro, 16 faces quadrangulares. Tem 8 vértices em cima e 8 embaixo, 16, não 18; arestas, 12 em cima, 12 embaixo e 8 em pé, 32. A relação de Euler, V − A + F = 2, só é garantida no poliedro convexo (sem reentrâncias nem furos). A afirmação I é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Some os ângulos das faces na II",
-     "conta": "soma = 180 · (2A − 2F) → soma = 360 · (A − F) = 360 · (16 − 10) = 2160°",
-     "porque": "Uma face de n lados soma 180 · (n − 2); somando todas, os n juntam 2A e os 2 juntam 2F. II é verdadeira.",
+     "conta": "soma = 180 × (2A − 2F) → soma = 360 × (A − F) = 360 × (16 − 10) = 360 × 6 = 2160°",
+     "porque": "Os ângulos internos de um polígono de n lados somam 180 × (n − 2), pois ele se divide em n − 2 triângulos. Somando todas as faces, os n juntam 2A e os 2 juntam 2F. A afirmação II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste se as faces da III cabem",
-     "conta": "2A ≥ 3F → 2 · 22 = 44 e 3 · 15 = 45 → 44 < 45",
-     "porque": "Cada face precisa de 3 lados no mínimo, ou seja, 45 lados; mas 22 arestas fornecem só 44. Não existe esse poliedro, mesmo com V − A + F = 9 − 22 + 15 = 2. III é falsa.",
+     "conta": "2 × 22 = 44 | 3 × 15 = 45 | 44 < 45",
+     "porque": "Toda face tem 3 lados no mínimo, então 15 faces pedem pelo menos 45 lados; mas 22 arestas fornecem só 44, pois cada aresta é lado de duas faces. Não existe esse poliedro, mesmo com V − A + F = 9 − 22 + 15 = 2. A afirmação III é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue o resultado à letra",
-     "conta": "I falsa | II verdadeira | III falsa → apenas II",
-     "porque": "Só a II vale para todo poliedro convexo com 10 faces e 16 arestas.",
+     "conta": "",
+     "porque": "As afirmações I e III são falsas e só a II vale: apenas II, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — apenas a afirmação II é verdadeira.",
-   "checagem": "Na II, use Euler (o poliedro é convexo): V = 2 + 16 − 10 = 8, e a soma dos ângulos das faces de um convexo é 360 · (V − 2) = 360 · 6 = 2160°. Mesmo valor por outro caminho.",
+   "checagem": "Na II, use Euler (o poliedro é convexo): V = 2 + 16 − 10 = 8, e a soma dos ângulos das faces de um convexo é 360 × (V − 2) = 360 × 6 = 2160°. Mesmo valor por outro caminho.",
    "erradas": {
-    "A": "A aceita a I, que usa Euler para \"todo\" poliedro: a moldura quadrada tem 16 faces quadrangulares, 32 arestas e só 16 vértices.",
-    "C": "C aceita a III porque V − A + F = 9 − 22 + 15 = 2 fecha; mas 15 faces exigem pelo menos 45 lados e 22 arestas dão só 44.",
-    "D": "D junta a II, verdadeira, com a I, que falha na moldura quadrada (16 vértices em vez de 18).",
-    "E": "E junta a II com a III; a III falha no teste 2A ≥ 3F: 44 < 45."
+    "A": "Apenas I sai de usar Euler em qualquer poliedro: A = 64/2 = 32 e V = 2 + 32 − 16 = 18. Mas a moldura quadrada tem 16 faces quadrangulares, 32 arestas e só 16 vértices; e a II, verdadeira, ficou de fora.",
+    "C": "Apenas III sai de ver que 9 − 22 + 15 = 2 fecha e achar que isso garante o poliedro. Mas 15 faces de pelo menos 3 lados pedem 15 × 3 = 45 lados, e 22 arestas dão só 2 × 22 = 44; e a II, verdadeira, ficou de fora.",
+    "D": "Apenas I e II acerta a II, mas aceita a I por Euler (V = 2 + 32 − 16 = 18). A moldura quadrada tem 16 faces quadrangulares, 32 arestas e 16 vértices: a I é falsa.",
+    "E": "Apenas II e III acerta a II, mas aceita a III porque 9 − 22 + 15 = 2 fecha. As 15 faces pedem pelo menos 15 × 3 = 45 lados, e 22 arestas dão 2 × 22 = 44: a III é falsa."
    },
-   "armadilha": "Euler fechar não prova que o poliedro existe, e Euler não vale para todo poliedro: a I e a III caem exatamente aí.",
+   "armadilha": "Ver que 9 − 22 + 15 = 2 fecha e aceitar a III junto com a II, alternativa E. Euler fechar não prova que o poliedro existe: 15 faces pedem pelo menos 45 lados, e 22 arestas dão só 44.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre poliedros são verdadeiras.",
-    "chave": "2A = soma dos lados das faces, soma dos ângulos = 360 · (A − F) e 2A ≥ 3F; Euler só é garantido no convexo.",
+    "chave": "2A = soma dos lados das faces, soma dos ângulos = 360 × (A − F) e 2A ≥ 3F; Euler só é garantido no convexo.",
     "cuidado": "\"Todo poliedro\" inclui os não convexos, como a moldura com furo."
    }
   },
@@ -1031,24 +1031,20 @@
   ],
   "quadro": [
    {
-    "linha": "I: 2A = 16 · 4 = 64 → A = 32",
+    "linha": "A = 64/2 = 32",
     "nota": "arestas pelas faces"
    },
    {
-    "linha": "moldura: V − A + F = 16 − 32 + 16 = 0",
-    "nota": "não convexo: V = 16, não 18"
+    "linha": "V − A + F = 16 − 32 + 16 = 0",
+    "nota": "moldura: V = 16, não 18"
    },
    {
-    "linha": "II: soma = 360 · (16 − 10) = 2160°",
+    "linha": "soma = 360 × (A − F) = 360 × (16 − 10) = 360 × 6 = 2160°",
     "nota": "soma dos ângulos das faces"
    },
    {
-    "linha": "III: 2 · 22 = 44 < 45 = 3 · 15",
+    "linha": "44 < 45",
     "nota": "faltam lados: não existe"
-   },
-   {
-    "linha": "apenas II",
-    "nota": "alternativa B"
    }
   ],
   "visual": null,
@@ -1061,7 +1057,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa853deaa": {
   "n": "54",
@@ -1110,44 +1109,44 @@
    "passos": [
     {
      "faz": "Prove a afirmação I",
-     "conta": "P ∈ r e P ∈ s → P está nos três planos → P ∈ t",
-     "porque": "r é a interseção de dois dos planos e s a de outro par; juntas, as duas cobrem os três planos. O ponto P comum a r e s está nos três, logo também na interseção do par que forma t. I é verdadeira.",
+     "conta": "r = π1 ∩ π2 | s = π1 ∩ π3 | t = π2 ∩ π3 | P ∈ r e P ∈ s: P ∈ π1, π2 e π3 | P ∈ π2 e P ∈ π3: P ∈ t",
+     "porque": "∈ quer dizer \"pertence a\" e ∩ é a interseção. r está em π1 e π2; s está em π1 e π3. O ponto P comum a r e s está, então, nos três planos; estando em π2 e π3, está na reta onde eles se cortam, que é t. A I é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Derrube a II com retas em pé",
-     "conta": "r ∥ s, ambas ⊥ π → projeções: dois pontos",
-     "porque": "Retas perpendiculares ao plano se projetam em pontos, não em retas. E, se r e s estiverem num mesmo plano perpendicular a π, as projeções coincidem numa reta só. II é falsa.",
+     "conta": "r ∥ s, ambas ⊥ π: projeções = 2 pontos",
+     "porque": "∥ quer dizer paralela e ⊥ perpendicular; a projeção ortogonal é a sombra com a luz caindo perpendicular a π. Retas perpendiculares a π se projetam em pontos, não em retas. E, se r e s estiverem num mesmo plano perpendicular a π, as projeções coincidem numa reta só. A II é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Monte um contraexemplo para a III",
      "conta": "r: z = 0, direção (1, 0, 0) | s: z = 1, direção (0, 1, 0) | t: z = 2, direção (1, 1, 0)",
-     "porque": "As três estão em alturas diferentes e têm direções diferentes duas a duas: são reversas duas a duas.",
+     "porque": "z é a altura. Direção (1, 0, 0) quer dizer que a reta corre no sentido do eixo x; (0, 1, 0), no do eixo y; (1, 1, 0), na diagonal entre eles. As três são horizontais, em alturas diferentes e com direções diferentes: são reversas duas a duas (não se cortam e não são paralelas).",
      "tipo": "localizar"
     },
     {
      "faz": "Mostre que u não existe",
-     "conta": "u ∥ r e u corta s → u fica no plano z = 1 → u não alcança t (z = 2)",
+     "conta": "u ∥ r e u corta s: u no plano z = 1 | t no plano z = 2: u não encontra t",
      "porque": "Uma reta paralela a r (horizontal) que passa por um ponto de s fica toda na altura z = 1, e t está toda na altura z = 2. III é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue o resultado à letra",
-     "conta": "I verdadeira | II falsa | III falsa → apenas I",
-     "porque": "Só a I resiste a todos os casos.",
+     "conta": "I verdadeira | II falsa | III falsa",
+     "porque": "Só a I resiste a todos os casos: alternativa A, apenas I.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — apenas a afirmação I é verdadeira.",
    "checagem": "Teste a I num exemplo: os planos x = 0, y = 0 e z = 0 se cortam dois a dois nos três eixos; dois eixos se encontram na origem, e a origem está também no terceiro eixo. Confere.",
    "erradas": {
-    "B": "B aceita a II, que esquece o caso de retas perpendiculares a π: elas se projetam em dois pontos, não em retas.",
-    "C": "C junta a I, verdadeira, com a II, que falha para retas perpendiculares ao plano de projeção.",
-    "D": "D junta a I com a III; a III falha com s em z = 1 e t em z = 2: a paralela a r por s fica presa em z = 1.",
-    "E": "E descarta a I, mas o ponto comum a r e s está nos três planos e, portanto, também em t."
+    "B": "Quem marca esta pensa em duas retas paralelas deitadas ou inclinadas: as sombras no plano são duas retas paralelas. Mas retas paralelas perpendiculares a π se projetam em dois pontos, não em retas: a II é falsa. E a I, que é verdadeira, ficou de fora.",
+    "C": "Quem marca esta acerta a I, mas aceita a II pensando só em retas inclinadas em relação a π. Retas paralelas perpendiculares a π se projetam em dois pontos, e retas paralelas num mesmo plano perpendicular a π se projetam numa reta só: a II é falsa.",
+    "D": "Quem marca esta acerta a I e aceita a III porque, em geral, o plano por s paralelo a r e o plano por t paralelo a r se cortam numa reta u que serve. Quando esses dois planos são paralelos, u não existe: com s em z = 1, t em z = 2 e r horizontal, toda paralela a r que corta s fica em z = 1 e não alcança t.",
+    "E": "Quem marca esta lembra que três planos secantes dois a dois podem não ter ponto comum, como as faces laterais de um prisma, e descarta a I. Mas na I já se sabe que r e s se cortam num ponto P; ele está nos três planos e, portanto, também em t: a I é verdadeira."
    },
-   "armadilha": "A II parece óbvia, mas \"duas retas paralelas\" não cobre o caso em que as projeções viram pontos ou uma única reta.",
+   "armadilha": "Aceitar a II porque parece óbvia e marcar a alternativa C (I e II): retas paralelas perpendiculares a π se projetam em dois pontos, não em retas.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações de geometria de posição são verdadeiras.",
@@ -1163,20 +1162,20 @@
   ],
   "quadro": [
    {
-    "linha": "I: P ∈ r ∩ s → P ∈ π1, π2, π3 → P ∈ t",
-    "nota": "ponto comum nos três planos"
+    "linha": "r = π1 ∩ π2 | s = π1 ∩ π3 | t = π2 ∩ π3 | P ∈ r e P ∈ s: P ∈ π1, π2 e π3 | P ∈ π2 e P ∈ π3: P ∈ t",
+    "nota": "a I é verdadeira"
    },
    {
-    "linha": "II: r ∥ s ⊥ π → projeções são pontos",
-    "nota": "contraexemplo"
+    "linha": "r ∥ s, ambas ⊥ π: projeções = 2 pontos",
+    "nota": "a II é falsa"
    },
    {
-    "linha": "III: s em z = 1, t em z = 2 → u ∥ r por s fica em z = 1",
-    "nota": "não alcança t"
+    "linha": "u ∥ r e u corta s: u no plano z = 1 | t no plano z = 2: u não encontra t",
+    "nota": "a III é falsa: u não alcança t"
    },
    {
-    "linha": "apenas I",
-    "nota": "alternativa A"
+    "linha": "I verdadeira | II falsa | III falsa",
+    "nota": "apenas I"
    }
   ],
   "visual": null,
@@ -1189,7 +1188,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P22eb9553": {
   "n": "44",

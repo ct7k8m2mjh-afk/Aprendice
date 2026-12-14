@@ -995,47 +995,47 @@
     {
      "faz": "Ache o número de faces por Euler",
      "conta": "V − A + F = 2 → 24 − 36 + F = 2 → F = 14",
-     "porque": "A relação de Euler vale para todo poliedro convexo.",
+     "porque": "A relação de Euler, V − A + F = 2 (V vértices, A arestas, F faces), vale para todo poliedro convexo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as arestas pelas faces",
-     "conta": "a + b = 14 | m·a + n·b = 2 · 36 = 72",
-     "porque": "Cada aresta é lado de duas faces, então somar os lados de todas as faces conta cada aresta duas vezes.",
+     "conta": "a + b = 14 | m × a + n × b = 2 × 36 = 72",
+     "porque": "Chame de a o número de faces com m lados e de b o de faces com n lados: juntas são as 14 faces. Cada aresta é lado de duas faces, então somar os lados de todas as faces conta cada aresta duas vezes: 2A = 72.",
      "tipo": "calcular"
     },
     {
      "faz": "Fixe m = 3 e isole b",
-     "conta": "3·(14 − b) + n·b = 72 → 42 + (n − 3)·b = 72 → (n − 3)·b = 30",
+     "conta": "3 × (14 − b) + n × b = 72 → 42 + (n − 3) × b = 72 → (n − 3) × b = 30",
      "porque": "As alternativas A a D têm m = 3; com a = 14 − b, tudo depende de n.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste cada valor de n",
-     "conta": "n = 4 → b = 30 > 14 | n = 5 → b = 15 > 14 | n = 7 → b = 30/4 = 7,5 | n = 8 → b = 30/5 = 6, a = 8",
-     "porque": "b tem de ser inteiro e caber nas 14 faces. Só n = 8 serve: 8 triângulos e 6 octógonos.",
+     "faz": "Teste cada alternativa",
+     "conta": "n = 4: b = 30/1 = 30 > 14 | n = 5: b = 30/2 = 15 > 14 | n = 7: b = 30/4 = 7,5 | n = 8: b = 30/5 = 6 | m = 4, n = 5: 4 × (14 − b) + 5 × b = 72 → 56 + b = 72 → b = 16 > 14",
+     "porque": "b tem de ser inteiro e caber nas 14 faces; na alternativa E, m = 4 e a = 14 − b. Só n = 8 serve, com a = 14 − 6 = 8: 8 triângulos e 6 octógonos.",
      "tipo": "eliminar"
     },
     {
      "faz": "Confirme que esse poliedro existe",
-     "conta": "cubo truncado: 8 triângulos + 6 octógonos | V = 24, A = 36, 3 faces por vértice → alternativa D",
-     "porque": "Cortar os oito cantos de um cubo dá exatamente esse poliedro convexo, com três faces em cada vértice.",
+     "conta": "",
+     "porque": "Cortar os oito cantos de um cubo (cubo truncado) troca cada canto por um triângulo e transforma cada face quadrada em octógono: 8 triângulos e 6 octógonos, 24 vértices, 36 arestas e três faces em cada vértice (um triângulo e dois octógonos), como pede o enunciado. O poliedro existe: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — é possível que m = 3 e n = 8",
    "checagem": "Conte pelos vértices: cada vértice tem 3 arestas e cada aresta tem 2 vértices, então 3 × 24 = 2A dá A = 36, coerente. No cubo truncado, 8 × 3 + 6 × 8 = 72 = 2 × 36 e 8 + 6 = 14 faces. Fecha.",
    "erradas": {
-    "A": "m = 3 e n = 4 não confere: (4 − 3)·b = 30 dá b = 30 faces quadradas, mais que as 14 faces do poliedro.",
-    "B": "m = 3 e n = 5 não confere: (5 − 3)·b = 30 dá b = 15 faces pentagonais, mais que as 14 faces.",
-    "C": "m = 3 e n = 7 não confere: (7 − 3)·b = 30 dá b = 7,5, e número de faces tem de ser inteiro.",
-    "E": "m = 4 e n = 5 não confere: 4·(14 − b) + 5b = 72 dá b = 16, mais que as 14 faces."
+    "A": "m = 3 e n = 4 não confere: (4 − 3) × b = 30 dá b = 30 faces quadradas, mais que as 14 faces do poliedro.",
+    "B": "m = 3 e n = 5 não confere: (5 − 3) × b = 30 dá b = 15 faces pentagonais, mais que as 14 faces.",
+    "C": "m = 3 e n = 7 não confere: (7 − 3) × b = 30 dá b = 7,5, e número de faces tem de ser inteiro.",
+    "E": "m = 4 e n = 5 não confere: 4 × (14 − b) + 5 × b = 72 dá b = 16, mais que as 14 faces."
    },
-   "armadilha": "Euler sozinho não basta: é a soma dos lados das faces, igual a 2A, que decide quais pares (m, n) são possíveis.",
+   "armadilha": "Ficar só em Euler (F = 14), que vale para qualquer par, e aceitar m = 3 e n = 4, alternativa A. Pela soma dos lados, (4 − 3) × b = 30 exige 30 faces quadradas, mais que as 14 do poliedro.",
    "alerta": "",
    "essencial": {
     "pede": "Qual par de tipos de face é compatível com um poliedro convexo de 24 vértices e 36 arestas.",
-    "chave": "F = 14 por Euler; com m = 3, (n − 3)·b = 30 só tem solução válida em n = 8 (b = 6), o cubo truncado.",
+    "chave": "F = 14 por Euler; com m = 3, (n − 3) × b = 30 só tem solução válida em n = 8 (b = 6), o cubo truncado.",
     "cuidado": "O número de faces de cada tipo tem de ser inteiro e caber no total de faces."
    }
   },
@@ -1047,19 +1047,19 @@
   ],
   "quadro": [
    {
-    "linha": "24 − 36 + F = 2 → F = 14",
+    "linha": "F = 14",
     "nota": "relação de Euler"
    },
    {
-    "linha": "a + b = 14 ; m·a + n·b = 72",
+    "linha": "m × a + n × b = 2 × 36 = 72",
     "nota": "soma dos lados = 2A"
    },
    {
-    "linha": "3·(14 − b) + n·b = 72 → (n − 3)·b = 30",
+    "linha": "(n − 3) × b = 30",
     "nota": "m = 3, a = 14 − b"
    },
    {
-    "linha": "n = 8 → b = 30/5 = 6 ; a = 8",
+    "linha": "n = 8: b = 30/5 = 6",
     "nota": "único caso inteiro e até 14 faces"
    }
   ],
@@ -1073,7 +1073,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P48cddac5": {
   "n": "40",

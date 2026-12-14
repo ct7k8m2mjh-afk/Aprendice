@@ -945,8 +945,8 @@
     "texto": "Raio, altura e geratriz de um cone formam um triângulo retângulo, com a geratriz como hipotenusa. Se os três estão em PA, Pitágoras obriga a proporção 3 : 4 : 5. A área lateral fixa o tamanho. A esfera inscrita, cortada pelo eixo, vira o círculo inscrito no triângulo isósceles da secção meridiana, e o raio desse círculo é a área dividida pelo semiperímetro.",
     "formulas": [
      "g² = r² + h²",
-     "área lateral = π · r · g",
-     "raio inscrito = área do triângulo ÷ semiperímetro"
+     "área lateral = π × r × g",
+     "raio inscrito = área do triângulo/semiperímetro"
     ],
     "simbolos": [
      [
@@ -983,49 +983,48 @@
    "passos": [
     {
      "faz": "Escreva a PA e aplique Pitágoras",
-     "conta": "r = x − k | h = x | g = x + k → (x + k)² = (x − k)² + x² → 4xk = x² → x = 4k",
-     "porque": "A geratriz é a hipotenusa. Ao expandir, os quadrados x² e k² de um lado cancelam com os do outro.",
+     "conta": "r = x − k | h = x | g = x + k | (x + k)² = (x − k)² + x² → x² + 2xk + k² = x² − 2xk + k² + x² → 4xk = x² → x = 4k",
+     "porque": "Em PA cada termo é o anterior mais a razão k, então o do meio (altura) é x. Raio, altura e geratriz (segmento do vértice do cone até a borda da base) formam um triângulo retângulo com a geratriz como hipotenusa: g² = r² + h². Ao expandir, x² e k² cancelam dos dois lados; dividindo 4xk = x² por x (que não é zero), x = 4k.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a área lateral para achar k",
-     "conta": "r = 3k, g = 5k → π · 3k · 5k = 240π → 15k² = 240 → k² = 16 → k = 4",
-     "porque": "Com tudo em função de k, a área lateral dada vira uma equação de uma incógnita só.",
+     "conta": "r = 4k − k = 3k | g = 4k + k = 5k | π × 3k × 5k = 240π → 15k² = 240 → k² = 16 → k = 4",
+     "porque": "A área lateral do cone é π × r × g (raio vezes geratriz vezes π). Com tudo em função de k, a área dada, 240π cm², vira uma equação de uma incógnita; k = 4 porque medida é positiva.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o triângulo da secção meridiana",
-     "conta": "r = 12, h = 16, g = 20 → base 24, lados 20 e 20, altura 16 → área = (24 · 16)/2 = 192 cm²",
-     "porque": "Cortando pelo eixo, o cone vira um triângulo isósceles e a esfera vira o círculo inscrito nele.",
+     "conta": "r = 3 × 4 = 12 | h = 4 × 4 = 16 | g = 5 × 4 = 20 | base = 2 × 12 = 24 | área = (24 × 16)/2 = 192 cm²",
+     "porque": "Cortando pelo eixo (secção meridiana), o cone vira um triângulo isósceles de base 2r = 24, lados iguais à geratriz, 20 e 20, e altura 16; a esfera vira o círculo inscrito nele. Área do triângulo = base × altura/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o raio inscrito",
-     "conta": "semiperímetro = (24 + 20 + 20)/2 = 32 → ρ = 192/32 = 6 cm",
+     "conta": "semiperímetro = (24 + 20 + 20)/2 = 32 | ρ = 192/32 = 6 cm",
      "porque": "A área do triângulo é a soma de três triângulos com vértice no centro do círculo e altura ρ: área = ρ × semiperímetro.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "ρ = 6 cm → alternativa D",
-     "porque": "A pergunta é o raio da esfera inscrita, exatamente o raio do círculo inscrito no triângulo.",
+     "porque": "O raio da esfera inscrita é o raio do círculo inscrito no triângulo: 6 cm, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 6 cm",
    "checagem": "Por semelhança no meio do triângulo: do vértice ao centro da esfera são 16 − ρ, e a distância do centro à geratriz é ρ, então ρ/(16 − ρ) = 12/20 (cateto oposto sobre hipotenusa no triângulo de altura 16). Isso dá 20ρ = 192 − 12ρ, ρ = 192/32 = 6 cm. Fecha.",
    "erradas": {
-    "A": "48/7 cm sai de dividir r·h por r + h em vez de r + g: 12 × 16/(12 + 16) = 192/28 = 48/7. O semiperímetro da secção é r + g = 32.",
+    "A": "48/7 cm ≈ 6,86 cm não confere: o raio inscrito é a área dividida pelo semiperímetro do triângulo da secção, 192/32 = 6 cm.",
     "B": "12 cm é o raio da base do cone, não o da esfera inscrita.",
     "C": "16/3 cm sai de tomar o raio inscrito como 1/3 da altura (16/3), o que só vale no triângulo equilátero; o triângulo 24, 20, 20 não é equilátero.",
-    "E": "4 cm é a razão da PA (k = 4), não o raio da esfera."
+    "E": "4 cm sai de usar só metade do corte, o triângulo retângulo 12, 16, 20: área 96, semiperímetro 24 e 96/24 = 4. A esfera toca o cone dos dois lados: o círculo é o do triângulo inteiro, 192/32 = 6 cm."
    },
-   "armadilha": "A PA com Pitágoras já fixa a forma 3 : 4 : 5; quem para em k = 4 ou em r = 12 responde uma medida do cone, não da esfera.",
+   "armadilha": "Usar só metade do corte, o triângulo retângulo de lados 12, 16 e 20: área 96 e semiperímetro 24 dão 96/24 = 4 cm, a alternativa E. A esfera toca o cone dos dois lados, então o círculo é o do triângulo isósceles inteiro: 192/32 = 6 cm.",
    "alerta": "",
    "essencial": {
     "pede": "O raio da esfera inscrita num cone de área lateral 240π cm² cujos raio, altura e geratriz estão em PA.",
-    "chave": "PA + Pitágoras dá 3k, 4k, 5k; 15k² = 240 dá k = 4; triângulo 24-20-20 de área 192 e semiperímetro 32, raio 6.",
-    "cuidado": "O raio inscrito é área ÷ semiperímetro da secção meridiana, não uma fração fixa da altura."
+    "chave": "PA + Pitágoras dá 3k, 4k e 5k | 15k² = 240 dá k = 4 | triângulo 24, 20, 20 de área 192 e semiperímetro 32: raio 192/32 = 6 cm.",
+    "cuidado": "O raio inscrito é a área dividida pelo semiperímetro da secção meridiana inteira, não de metade dela."
    }
   },
   "caminhos": [
@@ -1036,24 +1035,20 @@
   ],
   "quadro": [
    {
-    "linha": "(x + k)² = (x − k)² + x² → x = 4k",
+    "linha": "(x + k)² = (x − k)² + x² → x² + 2xk + k² = x² − 2xk + k² + x² → 4xk = x² → x = 4k",
     "nota": "PA com Pitágoras"
    },
    {
-    "linha": "π · 3k · 5k = 240π → k = 4",
-    "nota": "área lateral π·r·g"
+    "linha": "π × 3k × 5k = 240π → 15k² = 240 → k² = 16 → k = 4",
+    "nota": "área lateral π × r × g"
    },
    {
-    "linha": "r = 12 ; h = 16 ; g = 20",
-    "nota": "medidas do cone"
-   },
-   {
-    "linha": "área = (24 · 16)/2 = 192",
+    "linha": "área = (24 × 16)/2 = 192 cm²",
     "nota": "triângulo da secção meridiana"
    },
    {
     "linha": "ρ = 192/32 = 6 cm",
-    "nota": "área ÷ semiperímetro"
+    "nota": "área dividida pelo semiperímetro"
    }
   ],
   "visual": null,
@@ -1066,6 +1061,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

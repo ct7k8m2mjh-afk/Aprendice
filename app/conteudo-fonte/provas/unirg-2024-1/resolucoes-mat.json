@@ -213,7 +213,7 @@
    "antes": {
     "texto": "O enunciado dá o diâmetro da base maior (20 cm), não o raio: o raio maior é 10 cm e o menor, metade dele, 5 cm. O volume do tronco usa os dois raios. Com π = 3, o fator π/3 vira 1 e a conta fica limpa.",
     "formulas": [
-     "V = (π · h · (R² + R · r + r²))/3",
+     "V = (π × h × (R² + R × r + r²))/3",
      "raio = diâmetro/2"
     ],
     "simbolos": [
@@ -245,37 +245,31 @@
     },
     {
      "faz": "Calcule o fator dos raios",
-     "conta": "R² + R · r + r² = 100 + 50 + 25 = 175",
-     "porque": "É a parte da fórmula do tronco que depende só dos raios.",
+     "conta": "R² + R × r + r² = 100 + 50 + 25 = 175",
+     "porque": "O volume do tronco de cone é V = (π × h × (R² + R × r + r²))/3. Comece pela parte que depende só dos raios: 10² + 10 × 5 + 5².",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a equação do volume",
-     "conta": "(3 · h · 175)/3 = 2975 → 175h = 2975",
-     "porque": "Com π = 3, o 3 de cima cancela com o 3 de baixo.",
+     "conta": "(3 × h × 175)/3 = 2975 → 175h = 2975",
+     "porque": "Substitua π = 3 e V = 2975 na fórmula; o 3 de cima cancela com o 3 de baixo.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a altura",
-     "conta": "175h = 2975 → h = 2975/175 → h = 17",
-     "porque": "O 175 que multiplica h passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "h = 17 cm → alternativa C",
-     "porque": "É a altura pedida.",
+     "conta": "h = 2975/175 → h = 17",
+     "porque": "O 175 que multiplica h passa dividindo: h = 17 cm, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 17,0 cm",
-   "checagem": "Pela diferença de cones: o tronco é um cone de raio 10 e altura 34 menos um cone de raio 5 e altura 17 (as alturas acompanham os raios). 3 · 100 · 34 ÷ 3 − 3 · 25 · 17 ÷ 3 = 3 400 − 425 = 2 975 cm³.",
+   "checagem": "Pela diferença de cones: o tronco é um cone de raio 10 e altura 34 menos um cone de raio 5 e altura 17 (as alturas acompanham os raios): (3 × 100 × 34)/3 − (3 × 25 × 17)/3 = 3 400 − 425 = 2 975 cm³.",
    "erradas": {
-    "A": "14,875 cm não confere: 175 · 14,875 ≈ 2 603,1 cm³, abaixo dos 2 975 cm³ pedidos.",
-    "B": "29,75 cm sai de usar um cone inteiro de raio 10 no lugar do tronco: 100h = 2975 dá h = 29,75.",
-    "D": "4,25 cm sai de usar o diâmetro como raio: R = 20 e r = 10 dão 400 + 200 + 100 = 700, e 2975/700 = 4,25."
+    "A": "14,875 cm sai de pensar o tronco como cone grande menos cone pequeno e calcular só o cone grande: como o raio menor é metade do maior, o cone grande tem altura 2h, e (3 × 10² × 2h)/3 = 200h = 2975 dá h = 14,875. Falta tirar o cone pequeno, de volume 25h: 200h − 25h = 175h.",
+    "B": "29,75 cm sai de usar um cone inteiro de raio 10 no lugar do tronco: (3 × 10² × h)/3 = 100h = 2975 dá h = 29,75.",
+    "D": "4,25 cm sai de usar o diâmetro como raio: com R = 20 e r = 10, R² + R × r + r² = 400 + 200 + 100 = 700, e 2975/700 = 4,25."
    },
-   "armadilha": "O 20 cm é o diâmetro da base maior; usá-lo como raio quadruplica o fator dos raios.",
+   "armadilha": "Usar o 20 cm, que é diâmetro, como raio: com R = 20 e r = 10, o fator dos raios vira 700, 700h = 2975 e h = 4,25 cm, alternativa D. O raio maior é 10 cm e a altura, 17 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A altura do tronco de cone que tem 2 975 cm³.",
@@ -291,15 +285,19 @@
   ],
   "quadro": [
    {
-    "linha": "R = 20/2 = 10 → r = 10/2 = 5",
+    "linha": "R = 20/2 = 10 cm | r = 10/2 = 5 cm",
     "nota": "raios"
    },
    {
-    "linha": "100 + 50 + 25 = 175",
-    "nota": "R² + Rr + r²"
+    "linha": "R² + R × r + r² = 100 + 50 + 25 = 175",
+    "nota": "R² + R × r + r²"
    },
    {
-    "linha": "175h = 2975 → h = 2975/175 = 17",
+    "linha": "(3 × h × 175)/3 = 2975 → 175h = 2975",
+    "nota": "fórmula do tronco com π = 3"
+   },
+   {
+    "linha": "h = 2975/175 → h = 17",
     "nota": "isola a altura"
    }
   ],
@@ -313,7 +311,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P38f5f97c": {
   "n": "38",

@@ -895,34 +895,34 @@
    "antes": {
     "texto": "Girando o trapézio em torno do eixo y: a parte abaixo do eixo x (retângulo 3 × 1) vira um cilindro de raio 3 e altura 1. A parte acima (triângulo de (0, 0), (3, 3), (3, 0)) gira formando um cilindro de raio 3 e altura 3 com um cone de vértice na origem retirado (gerado pela linha y = x).",
     "formulas": [
-     "cilindro = πr²h",
-     "cone = πr²h/3"
+     "cilindro: V = π × r² × h",
+     "cone: V = (π × r² × h)/3"
     ],
     "simbolos": []
    },
    "pista": "Separe o trapézio na parte abaixo e na parte acima do eixo x.",
    "passos": [
     {
-     "faz": "Parte de baixo",
-     "conta": "cilindro r = 3, h = 1: π × 9 × 1 = 9π",
-     "porque": "Retângulo de y = −1 a 0.",
+     "faz": "Calcule o volume da parte de baixo",
+     "conta": "V = π × 3² × 1 = 9π",
+     "porque": "Girar em torno do eixo y é dar uma volta completa com o eixo parado. O retângulo de x = 0 a x = 3 e de y = −1 a y = 0 (pontos A, B e C) gera um cilindro de raio 3 e altura 1. Cilindro: V = π × r² × h.",
      "tipo": "calcular"
     },
     {
-     "faz": "Parte de cima",
-     "conta": "cilindro r = 3, h = 3 menos cone r = 3, h = 3: 27π − 9π = 18π",
-     "porque": "O triângulo fica entre a reta y = x e x = 3.",
+     "faz": "Calcule o volume da parte de cima",
+     "conta": "π × 3² × 3 − (π × 3² × 3)/3 = 27π − 9π = 18π",
+     "porque": "O triângulo de vértices A(0, 0), (3, 0) e D(3, 3) fica entre a reta y = x (lado AD) e a reta x = 3. Girando, o lado em x = 3 desenha um cilindro de raio 3 e altura 3, e o lado AD desenha um cone de vértice na origem, que fica vazio. Cone: V = (π × r² × h)/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "9π + 18π = 27π → alternativa D",
-     "porque": "Volume total.",
+     "conta": "9π + 18π = 27π",
+     "porque": "Volume total: parte de baixo mais parte de cima. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 27π",
-   "checagem": "Pelo todo: o cilindro de raio 3 de y = −1 a y = 3 tem π × 9 × 4 = 36π; o vazio é só o cone de vértice na origem, π × 9 × 3/3 = 9π; 36π − 9π = 27π.",
+   "checagem": "Pelo todo: o cilindro de raio 3 de y = −1 a y = 3 tem π × 9 × 4 = 36π. O vazio é só o cone de vértice na origem, (π × 9 × 3)/3 = 9π. Então 36π − 9π = 27π.",
    "erradas": {
     "A": "15π não confere: só a parte de cima já tem 18π.",
     "B": "12π não confere: só a parte de cima já tem 18π.",
@@ -945,15 +945,15 @@
   ],
   "quadro": [
    {
-    "linha": "π × 9 × 1 = 9π",
-    "nota": "baixo"
+    "linha": "V = π × 3² × 1 = 9π",
+    "nota": "parte de baixo"
    },
    {
-    "linha": "27π − 9π = 18π",
-    "nota": "cima"
+    "linha": "π × 3² × 3 − (π × 3² × 3)/3 = 27π − 9π = 18π",
+    "nota": "cilindro menos cone"
    },
    {
-    "linha": "27π",
+    "linha": "9π + 18π = 27π",
     "nota": "total"
    }
   ],
@@ -967,7 +967,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P859e6a9a": {
   "n": "10",
