@@ -136,6 +136,19 @@ def esconde_letras(r, e):
             for k in ('conta', 'porque'):
                 if isinstance(p.get(k), str):
                     p[k] = troca_rotulos(p[k], troca, rotulo_no_texto(e))
+    # o quadro também entrega a letra ("certa: A", linha só com a letra) (SR-5, 14/12)
+    def no_quadro(v):
+        if isinstance(v, str):
+            if re.fullmatch(r'\s*[A-E](\s*(,|e|ou)\s*[A-E])*\s*[.]?\s*', v):
+                return troca(v)
+            return troca_rotulos(v, troca, rotulo_no_texto(e))
+        if isinstance(v, list):
+            return [no_quadro(x) for x in v]
+        if isinstance(v, dict):
+            return {k: no_quadro(x) for k, x in v.items()}
+        return v
+    if r.get('quadro'):
+        r['quadro'] = no_quadro(r['quadro'])
     return r
 
 
@@ -188,6 +201,8 @@ def _verbos_de_eliminacao(t, troca):
     t = _sub_fora_gene(r'(' + lista + r')(?=\s+(?:dizem|descrevem|afirmam|trazem|falam|citam|apresentam|diz|descreve|afirma|traz|fala|cita|propõe|sugere|apresenta|associa|relaciona|atribui|confunde|inverte)\b)', lambda m: troca(m.group(1)), t)
     t = _sub_fora_gene(r'\b(é a|é|fica a|resposta|resposta é a|[Mm]arque a|[Mm]arque|[Mm]arca a|[Mm]arca)\s+(' + _LET + r')(?=\s*[.,;:)]|\s*$)',
                        lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    # "certa: A", "gabarito: D |": letra sozinha depois de ":" no fim do trecho (SR-5, 14/12)
+    t = _sub_fora_gene(r'(:\s*)(' + _LET + r')(?=\s*(?:$|[|;.,)\n]))', lambda m: m.group(1) + troca(m.group(2)), t)
     # "(na coluna errada, C)", "(ânodo, A)": letra no fim de um parêntese, depois de vírgula (SR-5, 13/12)
     t = _sub_fora_gene(r',\s*(' + _LET + r')(?=\))', lambda m: ', ' + troca(m.group(1)), t)
     # "A errada", "C correta", "B e D falsas", "D: certa" (SR-2, 03/12)
