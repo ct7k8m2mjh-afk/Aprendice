@@ -42,7 +42,10 @@ describe.skipIf(!tem)('C1: linha do quadro que repete a conta não entra de novo
     expect(ps[1]).toEqual(['B: centro para cima → NB − P = m v²/R → NB > P «base; resultante para cima»']);
   });
   it('mat P7c100bf7: "840/7 = 120 «média»" é o "média 120" da conta', () => {
-    expect(porPasso('mat', 'P7c100bf7')[0]).toEqual(['120, 100, 110, 140, 170, 100, 100 → soma 840 → média 120 «média»']);
+    // a super revisão de Mat (SR-1, M14.3) separou a soma e a média em duas contas; a média aparece uma vez só, com a nota
+    const l = porPasso('mat', 'P7c100bf7')[0];
+    expect(l).toEqual(['120 + 100 + 110 + 140 + 170 + 100 + 100 = 840', '840/7 = 120 «média»']);
+    expect(new Set(l).size).toBe(l.length);
   });
   it('bio Pba6766ee: "homem: ii Rr" e "mulher: ii rr" são o fim da seta da conta', () => {
     const ps = porPasso('bio', 'Pba6766ee');
@@ -52,11 +55,13 @@ describe.skipIf(!tem)('C1: linha do quadro que repete a conta não entra de novo
   it('mat P13525e2d: "centrais: 24,50 e 24,80" é o passo 2', () => {
     const ps = porPasso('mat', 'P13525e2d');
     expect(ps[0]).toHaveLength(1);
-    expect(ps[1]).toEqual(['8 valores → 4.º = 24,50 e 5.º = 24,80 «4.º e 5.º de 8 valores»']);
+    // a super revisão de Mat (SR-1, M14.1) escreveu os dois centrais em duas contas; continuam no passo 2
+    expect(ps[1]).toEqual(['4.º valor = 24,50', '5.º valor = 24,80 «os dois centrais»']);
   });
   it('mat Pb28d85a4: "mulheres: 2020 = 47,3 | 2021 = 52,3" são as linhas de 2020 e 2021', () => {
     const ps = porPasso('mat', 'Pb28d85a4');
-    expect(ps[0]).toEqual(['2019: 54,6', '2020: 47,3', '2021: 52,3 «ler os dois pontos da linha tracejada»', '2022: 53,4', '2023: 52,3', '2024: 52,8']);
+    // a super revisão de Mat (SR-1, M14.2) tirou a nota da linha de 2021; continua um ano por linha
+    expect(ps[0]).toEqual(['2019: 54,6', '2020: 47,3', '2021: 52,3', '2022: 53,4', '2023: 52,3', '2024: 52,8']);
   });
   it('linhas que dizem outra coisa continuam', () => {
     expect(tudo('mat', 'P4133018e')).toContain('y = z − 4 → y = 3 − 4 = −1 «y = z − 4»');
@@ -92,8 +97,10 @@ describe.skipIf(!tem)('C2: linha do quadro no passo certo, nunca depois da concl
   });
   it('mat Pb28d85a4: "maior alta = 5,0 → C" é a conclusão do passo 5, não entra no meio das letras', () => {
     const ps = porPasso('mat', 'Pb28d85a4');
-    expect(ps[3].some((l) => l.startsWith('maior alta'))).toBe(false);
-    expect(ps[4]).toEqual(['maior alta anual: 47,3 → 52,3 (+5,0) → alternativa C «conclusão»']);
+    // a super revisão de Mat (SR-1, M14.2) pôs a alta de 2020 para 2021 no passo 2; nada dela no meio das letras nem depois
+    expect(ps[3].some((l) => l.includes('5,0 «alta'))).toBe(false);
+    expect(ps[1]).toEqual(['52,3 − 47,3 = 5,0 «alta de 2020 para 2021, a maior»']);
+    expect(ps[4]).toEqual([]);
   });
   it('nenhuma linha do quadro depois da conclusão do passo, mat (resolução de exemplo)', () => {
     // a conta não termina mais em "→ alternativa X" (super revisão de Mat, regra de 03/12); a letra vai para o porque
@@ -118,7 +125,9 @@ describe.skipIf(!tem)('passadas anteriores continuam (Z, A1–A5, B1–B3)', () 
     expect(new Set(l).size).toBe(l.length);
   });
   it('A2: mat Pf7605a63 ("mediana" no passo 3) e fís Pce134e95 ("atrito = µ × N" antes da tabela)', () => {
-    expect(porPasso('mat', 'Pf7605a63')[2]).toEqual(['a do meio: 5,2 → alternativa C «mediana»']);
+    // a super revisão de Mat (SR-1, M14.1): a mediana é a nota do meio, no passo 2; o passo final não tem conta
+    expect(porPasso('mat', 'Pf7605a63')[1]).toEqual(['2 × 2,6 = 5,2 «nota do meio: a mediana»', '3 × 2,6 = 7,8 «terceira nota»']);
+    expect(porPasso('mat', 'Pf7605a63')[2]).toEqual([]);
     expect(porPasso('fis', 'Pce134e95')[0][0]).toBe('atrito = µ × N «normal constante»');
   });
   it('A3 e B2: quí Pf90acda4 (pH numa linha; Mg no passo 2)', () => {
