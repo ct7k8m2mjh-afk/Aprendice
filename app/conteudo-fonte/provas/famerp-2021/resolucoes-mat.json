@@ -878,21 +878,21 @@
    "pista": "Quantos pares podem ser sorteados?",
    "passos": [
     {
-     "faz": "Possíveis",
+     "faz": "Conte os pares possíveis",
      "conta": "C(n, 2) = n(n − 1)/2",
-     "porque": "Pares sem ordem.",
+     "porque": "C(n, 2) é o número de pares sem ordem que se formam com n números. O 1º sorteado pode ser qualquer um dos n e o 2º, um dos n − 1 que sobram: n(n − 1). Como a ordem do sorteio não importa, cada par foi contado duas vezes; divida por 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Favoráveis",
-     "conta": "C(5, 2) = 10",
-     "porque": "Pares dentro dos 5 de João.",
+     "faz": "Conte os pares favoráveis",
+     "conta": "C(5, 2) = (5 × 4)/2 = 10",
+     "porque": "Os dois sorteados têm de estar entre os 5 de João; é a mesma conta com 5 no lugar de n.",
      "tipo": "calcular"
     },
     {
-     "faz": "Probabilidade",
-     "conta": "10/[n(n − 1)/2] = 20/(n² − n) → alternativa C",
-     "porque": "Divida por C(n, 2).",
+     "faz": "Calcule a probabilidade",
+     "conta": "10/(n(n − 1)/2) → (10 × 2)/(n(n − 1)) → 20/(n² − n)",
+     "porque": "Chance = favoráveis/possíveis. Dividir por uma fração é multiplicar pelo inverso, e n(n − 1) = n² − n (distributiva): alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -904,7 +904,7 @@
     "D": "Quem marca D simplifica errado o total de pares. Troca n!/(n − 2)! por (n − 2)! e esquece de dividir por 2. O certo é n(n − 1)/2. Com n = 5, D dá 10/6, maior que 1: impossível.",
     "E": "Quem marca E simplifica errado o total de pares. Troca n!/(n − 2)! por (n − 2)! e fica com (n − 2)!/2. O certo é n(n − 1)/2. Com n = 5, E dá 20/6, maior que 1: impossível."
    },
-   "armadilha": "Usar n(n − 1) como total de pares: sem ordem, é n(n − 1)/2.",
+   "armadilha": "Usar n(n − 1) como total de pares, contando a ordem, e os 10 pares de João sem ordem: dá 10/(n² − n), a alternativa A. Sem ordem, o total é n(n − 1)/2.",
    "alerta": "",
    "essencial": {
     "pede": "P(os dois sorteados são de João).",
@@ -920,15 +920,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(5, 2) = 10",
-    "nota": "favoráveis"
-   },
-   {
-    "linha": "n(n − 1)/2",
+    "linha": "C(n, 2) = n(n − 1)/2",
     "nota": "possíveis"
    },
    {
-    "linha": "20/(n² − n)",
+    "linha": "C(5, 2) = (5 × 4)/2 = 10",
+    "nota": "favoráveis"
+   },
+   {
+    "linha": "10/(n(n − 1)/2) → (10 × 2)/(n(n − 1)) → 20/(n² − n)",
     "nota": "probabilidade"
    }
   ],
@@ -942,7 +942,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0c07f8d5": {
   "n": "80",

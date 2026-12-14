@@ -1049,44 +1049,38 @@
    "passos": [
     {
      "faz": "Conte os anagramas possíveis",
-     "conta": "8 letras distintas → 8! = 40320",
-     "porque": "C, A, J, U, E, I, R, O não se repetem, então cada ordem é um anagrama diferente.",
+     "conta": "8! = 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 = 40320",
+     "porque": "Anagrama é cada ordem das letras de CAJUEIRO. As 8 letras são distintas: a 1ª posição tem 8 opções, a 2ª, 7, e assim por diante; esse produto se escreve 8! (fatorial de 8).",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os blocos fraca + forte + fraca",
-     "conta": "pontas: 2 · 1 = 2 | meio: 3 → 2 · 3 = 6 blocos",
-     "porque": "As pontas são I e U, em duas ordens (IAU... ou UAI...); o meio é uma das 3 fortes, A, E ou O.",
+     "conta": "2 × 3 = 6 blocos",
+     "porque": "As pontas são I e U, em 2 ordens (I...U ou U...I); o meio é uma das 3 fortes, A, E ou O.",
      "tipo": "calcular"
     },
     {
      "faz": "Trate o bloco como uma letra",
-     "conta": "bloco + 5 letras = 6 objetos → 6 · 6! = 6 · 720 = 4320",
-     "porque": "Sobram C, J, R e as duas fortes fora do bloco: 5 letras. Com o bloco, são 6 objetos para ordenar, e cada um dos 6 blocos gera 6! anagramas.",
+     "conta": "6 × 6! → 6 × 720 → 4320",
+     "porque": "Fora do bloco sobram C, J, R e as duas fortes que não estão no meio: 5 letras. Bloco + 5 letras = 6 objetos, que se ordenam de 6! = 6 × 5 × 4 × 3 × 2 × 1 = 720 jeitos, para cada um dos 6 blocos.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida favoráveis por possíveis",
-     "conta": "4320/40320 → (6 · 720)/(8 · 7 · 720) → 6/56 = 3/28",
-     "porque": "O 720 = 6! aparece em cima e embaixo e se cancela; sobra 6/56, que simplifica por 2.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "3/28 → alternativa B",
-     "porque": "A pergunta é a probabilidade de o anagrama conter a sequência especial, e foi o que a conta deu.",
+     "conta": "4320/40320 → (6 × 720)/(8 × 7 × 720) → 6/56 → 3/28",
+     "porque": "Chance = favoráveis/possíveis. Como 8! = 8 × 7 × 6!, o 720 aparece em cima e embaixo e se cancela; 6/56 simplifica por 2. É a chance da sequência especial: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3/28",
    "checagem": "Olhe só as posições: o bloco pode começar em 6 lugares (1 a 6). Para um início fixo, a chance de as três casas terem fraca, forte, fraca é (2/8) · (3/7) · (1/6) = 6/336 = 1/56. Como os 6 inícios são incompatíveis entre si (só há duas fracas), soma-se: 6 · 1/56 = 6/56 = 3/28.",
    "erradas": {
-    "A": "1/14 não confere: 1/14 = 2880/40320 exigiria 2880 = 4 · 6! anagramas favoráveis, ou seja, só 4 blocos; são 6 (2 ordens de I e U · 3 fortes).",
-    "C": "1/7 não confere: daria 40320/7 = 5760 anagramas favoráveis, e o máximo possível é 6 blocos · 6! = 4320.",
-    "D": "5/28 não confere: exigiria 40320 · 5/28 = 7200 favoráveis, mais que os 4320 que existem.",
-    "E": "3/14 sai de aceitar qualquer letra no meio do bloco: 2 · 6 = 12 blocos e 12 · 6! = 8640; 8640/40320 = 3/14. O meio tem de ser forte."
+    "A": "1/14 não confere: exigiria 4 × 6! = 2880 favoráveis, ou seja, 4 blocos; são 6 (2 ordens de I e U × 3 fortes). O engano que chega perto é contar I e U numa ordem só: 3 blocos, 3 × 720/40320 = 3/56, um pouco menos que 1/14 = 4/56.",
+    "C": "1/7 sai de achar que o bloco pode começar em qualquer das 8 posições: 6 blocos × 8 posições × 5! = 5760, e 5760/40320 = 1/7. Mas um bloco de 3 letras numa fila de 8 só cabe começando nas posições 1 a 6: 6 × 6 × 5! = 4320.",
+    "D": "5/28 sai de pôr no meio qualquer uma das 5 vogais (A, E, I, O, U): 2 × 5 = 10 blocos, 10 × 6! = 7200 e 7200/40320 = 5/28. Mas I e U já estão nas pontas, e o meio tem de ser forte: só A, E ou O, 6 blocos.",
+    "E": "3/14 sai de aceitar qualquer letra no meio do bloco: 2 × 6 = 12 blocos e 12 × 6! = 8640; 8640/40320 = 3/14. O meio tem de ser forte."
    },
-   "armadilha": "Esquecer que as duas fracas podem vir em qualquer ordem nas pontas (UAI e IAU são blocos diferentes) e contar só 3 blocos.",
+   "armadilha": "Aceitar qualquer letra no meio do bloco: com 6 letras possíveis no meio, são 2 × 6 = 12 blocos e a conta dá 3/14, a alternativa E. O meio tem de ser vogal forte (A, E ou O).",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de um anagrama de CAJUEIRO ter, juntas, fraca + forte + fraca.",
@@ -1102,19 +1096,19 @@
   ],
   "quadro": [
    {
-    "linha": "total = 8! = 40320",
+    "linha": "8! = 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 = 40320",
     "nota": "8 letras distintas"
    },
    {
-    "linha": "blocos = 2 · 3 = 6",
-    "nota": "ordem de I e U · forte do meio"
+    "linha": "2 × 3 = 6 blocos",
+    "nota": "ordem de I e U × forte do meio"
    },
    {
-    "linha": "favoráveis = 6 · 6! = 4320",
+    "linha": "6 × 6! → 6 × 720 → 4320",
     "nota": "bloco + 5 letras = 6 objetos"
    },
    {
-    "linha": "4320/40320 = 6/56 = 3/28",
+    "linha": "4320/40320 → (6 × 720)/(8 × 7 × 720) → 6/56 → 3/28",
     "nota": "cancela 6! e simplifica por 2"
    }
   ],
@@ -1128,7 +1122,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1d0c81e2": {
   "n": "29",

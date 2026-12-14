@@ -530,21 +530,21 @@
    "pista": "Se a etiqueta de A está no envelope de B, onde está a etiqueta de B?",
    "passos": [
     {
-     "faz": "Suponha uma só errada",
+     "faz": "Suponha que só uma etiqueta está errada",
      "conta": "etiqueta de A no envelope de B",
-     "porque": "Tentativa.",
+     "porque": "Chame de A e B dois clientes quaisquer. Para testar se isso é possível, imagine a etiqueta do cliente A no envelope do cliente B.",
      "tipo": "localizar"
     },
     {
-     "faz": "Consequência",
-     "conta": "o envelope de B não tem a etiqueta de B → pelo menos duas erradas",
-     "porque": "Cada envelope tem uma etiqueta.",
-     "tipo": "calcular"
+     "faz": "Veja a consequência",
+     "conta": "envelope de B sem a etiqueta de B",
+     "porque": "Cada envelope recebe uma etiqueta só. Se o de B ficou com a de A, ele também está errado: já são duas erradas, nunca uma.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Probabilidade",
-     "conta": "evento impossível → 0 → alternativa D",
-     "porque": "Não existe tal caso.",
+     "faz": "Conclua a probabilidade",
+     "conta": "P = 0",
+     "porque": "Não existe nenhum caso com exatamente uma etiqueta trocada, e um evento impossível tem probabilidade 0: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -553,9 +553,9 @@
    "erradas": {
     "A": "Você calculou a chance de uma etiqueta ir para um envelope errado: 4/5. Faltou notar que ela ocupa o envelope de outro cliente, e a etiqueta desse cliente também fica errada. Só uma trocada é impossível.",
     "B": "1/5 trata \"uma etiqueta trocada\" como escolher qual das 5 está errada, mas uma etiqueta não pode estar errada sozinha.",
-    "C": "1/24 não confere: o evento é impossível."
+    "C": "1/24 não confere: o evento é impossível. O engano que chega perto é usar 1/4! = 1/24, como se, com uma etiqueta fora, bastasse as outras quatro acertarem. Mas a etiqueta fora ocupa o lugar de outra, que também fica errada."
    },
-   "armadilha": "Achar que dá para errar uma etiqueta só: errar uma obriga errar outra.",
+   "armadilha": "Achar que dá para errar uma etiqueta só e calcular a chance de ela ir para um envelope errado, 4/5, a alternativa A. Errar uma obriga errar outra.",
    "alerta": "",
    "essencial": {
     "pede": "P(exatamente uma etiqueta trocada).",
@@ -571,12 +571,8 @@
   ],
   "quadro": [
    {
-    "linha": "1 errada → outra errada",
-    "nota": "contradição"
-   },
-   {
     "linha": "P = 0",
-    "nota": "resultado"
+    "nota": "evento impossível"
    }
   ],
   "visual": null,
@@ -589,7 +585,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdcd1c31c": {
   "n": "1",
