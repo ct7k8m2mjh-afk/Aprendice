@@ -164,7 +164,11 @@ def rotulo_no_texto(e):
     if not re.search(r'(?<![A-Za-zÀ-ú0-9])[BCD](?![A-Za-zÀ-ú0-9])', txt):
         return set()
     # SR-2 (03/12): as letras que o enunciado usa como rótulo (paciente A, figura B...) não se escondem
-    return set(re.findall(r'(?<![A-Za-zÀ-ú0-9])([A-E])(?![A-Za-zÀ-ú0-9])', re.sub(r'(?m)^\s*[A-E][).]\s', '', txt))) or {'B'}
+    txt = re.sub(r'(?m)^\s*[A-E][).]\s', '', txt)
+    # SR-5 (14/12): "A" artigo e "E" conjunção no começo da frase não são rótulo; nem "C"/"B" de elemento ("C e H", "C2")
+    txt = re.sub(r'(^|[.!?:;]\s+|\n\s*)([AE])(?=\s+[a-zà-ú])', r'\1', txt)
+    txt = re.sub(r'(?<![A-Za-zÀ-ú0-9])[BC](?=\s*(?:,|e)\s*[HNOSPF](?![a-zà-ú])|[0-9₀-₉=≡−–])', '', txt)
+    return set(re.findall(r'(?<![A-Za-zÀ-ú0-9])([A-E])(?![A-Za-zÀ-ú0-9])', txt)) or {'B'}
 
 
 def troca_rotulos(t, troca, rotulo):
