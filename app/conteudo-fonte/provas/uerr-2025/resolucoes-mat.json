@@ -617,7 +617,7 @@
    "antes": {
     "texto": "z = √2/2 + (√2/2)i tem módulo 1 e ângulo 45°. Elevar ao cubo, na forma trigonométrica, é multiplicar o ângulo por 3, sem mexer no módulo.",
     "formulas": [
-     "z = cos θ + i·sen θ → z³ = cos 3θ + i·sen 3θ"
+     "z = cos θ + i sen θ → z³ = cos 3θ + i sen 3θ"
     ],
     "simbolos": [
      [
@@ -634,32 +634,32 @@
    "passos": [
     {
      "faz": "Ache módulo e ângulo",
-     "conta": "|z| = √(1/2 + 1/2) = 1 | cos θ = sen θ = √2/2 → θ = 45°",
-     "porque": "Partes real e imaginária iguais e positivas: ângulo de 45°.",
+     "conta": "|z| = √((√2/2)² + (√2/2)²) = √(1/2 + 1/2) = 1 | cos θ = √2/2 | sen θ = √2/2 | θ = 45°",
+     "porque": "z = √2/2 + (√2/2)i. O módulo √(a² + b²) é a distância até a origem; o ângulo θ com o eixo real tem cos θ = a/|z| e sen θ = b/|z|. Seno e cosseno iguais a √2/2 são os de 45°.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique o ângulo por 3",
-     "conta": "w = z³ → 3 · 45° = 135° → w = cos 135° + i·sen 135°",
-     "porque": "Na forma trigonométrica, a potência multiplica o ângulo.",
+     "conta": "3 × 45° = 135° | w = cos 135° + i sen 135°",
+     "porque": "Com módulo 1, z = cos 45° + i sen 45° (forma trigonométrica). Pela fórmula de De Moivre, elevar ao cubo multiplica o ângulo por 3, e o módulo 1³ continua 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Volte para a forma a + bi",
-     "conta": "cos 135° = −√2/2 | sen 135° = √2/2 → w = −√2/2 + (√2/2)i",
-     "porque": "135° está no 2º quadrante: cosseno negativo, seno positivo. Alternativa E.",
+     "conta": "cos 135° = −√2/2 | sen 135° = √2/2 | w = −√2/2 + (√2/2)i",
+     "porque": "135° = 180° − 45° está no 2º quadrante: o cosseno de 45° troca de sinal e o seno continua positivo. Alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — w = −√2/2 + (√2/2)i",
-   "checagem": "Pela forma algébrica: z² = (√2/2)²(1 + i)² = (1/2)(2i) = i; z³ = i·z = i(√2/2 + (√2/2)i) = −√2/2 + (√2/2)i.",
+   "checagem": "Pela forma algébrica: z² = (√2/2)²(1 + i)² = (1/2)(2i) = i | z³ = i × z = i(√2/2 + (√2/2)i) = −√2/2 + (√2/2)i.",
    "erradas": {
-    "A": "−√2/2 − (√2/2)i sai de errar o quadrante: é o ângulo 225° (z⁵), com seno negativo.",
-    "B": "√2/2 − (√2/2)i sai de trocar o sinal da parte imaginária de z: é o conjugado, ângulo −45°.",
+    "A": "Sai de pôr negativo também o seno de 135°: −√2/2 − (√2/2)i. Esse é o ponto de 225°; em 135°, no 2º quadrante, só o cosseno é negativo.",
+    "B": "√2/2 − (√2/2)i não confere: cosseno positivo e seno negativo é o ângulo de −45° (315°), e z³ tem ângulo 3 × 45° = 135°.",
     "C": "1/2 + (√2/2)i não confere: módulo √(1/4 + 1/2) = √3/2, mas w tem módulo 1.",
     "D": "1/2 − (√2/2)i não confere: módulo √3/2, e w precisa ter módulo 1."
    },
-   "armadilha": "Errar o sinal do cosseno ou do seno de 135°.",
+   "armadilha": "Pôr seno negativo em 135°: sai −√2/2 − (√2/2)i, a alternativa A. Em 135° (2º quadrante) o cosseno é negativo e o seno é positivo.",
    "alerta": "",
    "essencial": {
     "pede": "z³ na forma a + bi.",
@@ -670,20 +670,20 @@
   "caminhos": [
    {
     "nome": "forma algébrica",
-    "ideia": "z² = i, e z³ = i·z = −√2/2 + (√2/2)i."
+    "ideia": "z² = i, e z³ = i × z = −√2/2 + (√2/2)i."
    }
   ],
   "quadro": [
    {
-    "linha": "z = cos 45° + i·sen 45°",
-    "nota": "forma trigonométrica"
+    "linha": "|z| = √((√2/2)² + (√2/2)²) = √(1/2 + 1/2) = 1 | cos θ = √2/2 | sen θ = √2/2 | θ = 45°",
+    "nota": "módulo e ângulo de z"
    },
    {
-    "linha": "z³ = cos 135° + i·sen 135°",
+    "linha": "3 × 45° = 135° | w = cos 135° + i sen 135°",
     "nota": "ângulo × 3"
    },
    {
-    "linha": "w = −√2/2 + (√2/2)i",
+    "linha": "cos 135° = −√2/2 | sen 135° = √2/2 | w = −√2/2 + (√2/2)i",
     "nota": "valores de 135°"
    }
   ],
@@ -697,7 +697,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd8a34964": {
   "n": "19",

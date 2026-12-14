@@ -335,7 +335,7 @@
     "texto": "Com 4 jogadores, cada par se enfrenta uma vez: são 6 jogos. Cada jogo com vencedor põe 3 pontos no total; cada empate põe 1 + 1 = 2.",
     "formulas": [
      "jogos = 6",
-     "3 · (vitórias) + 2 · (empates) = total de pontos"
+     "3 × (jogos com vencedor) + 2 × (empates) = total de pontos"
     ],
     "simbolos": [
      [
@@ -351,39 +351,39 @@
    "pista": "Some todos os pontos da tabela e pense em quanto cada tipo de jogo acrescenta a essa soma.",
    "passos": [
     {
-     "faz": "Total de pontos",
+     "faz": "Some os pontos da tabela",
      "conta": "7 + 5 + 4 + 0 = 16",
-     "porque": "Soma da tabela.",
+     "porque": "É o total de pontos distribuídos no torneio.",
      "tipo": "calcular"
     },
     {
-     "faz": "Número de jogos",
-     "conta": "v + e = 6",
-     "porque": "4 jogadores, cada um com 3 jogos: 4 · 3 = 12 participações, 6 jogos.",
+     "faz": "Conte os jogos",
+     "conta": "jogos = 4 × 3/2 → jogos = 12/2 → jogos = 6 | v + e = 6",
+     "porque": "Cada um dos 4 jogadores fez 3 jogos, mas cada jogo tem 2 jogadores e foi contado duas vezes: por isso divide por 2. Cada jogo ou tem vencedor (v) ou é empate (e).",
      "tipo": "calcular"
     },
     {
-     "faz": "Pontos",
+     "faz": "Escreva a equação dos pontos",
      "conta": "3v + 2e = 16",
-     "porque": "Vitória gera 3 pontos no total; empate gera 2.",
+     "porque": "Jogo com vencedor põe 3 pontos no total (3 para quem vence, 0 para quem perde); empate põe 1 + 1 = 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolver",
-     "conta": "3v + 2e = 16 e 2v + 2e = 12 → v = 4, e = 2 → alternativa E",
-     "porque": "Subtraindo as equações.",
+     "faz": "Resolva o sistema",
+     "conta": "2 × (v + e) = 2 × 6 → 2v + 2e = 12 | (3v + 2e) − (2v + 2e) = 16 − 12 → v = 4 | e = 6 − 4 → e = 2",
+     "porque": "Multiplicando v + e = 6 por 2 dá 2v + 2e = 12; subtraindo essa equação da dos pontos, o 2e some e sobra v = 4. Então e = 6 − 4 = 2: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 2",
    "checagem": "Monte um torneio com 2 empates que dê a tabela: Ana empata com Bruno e vence Carla e Daniel (1 + 3 + 3 = 7); Bruno empata com Ana e com Carla e vence Daniel (1 + 1 + 3 = 5); Carla empata com Bruno, perde de Ana e vence Daniel (1 + 0 + 3 = 4); Daniel perde os três (0). A tabela existe com exatamente 2 empates. Confere.",
    "erradas": {
-    "A": "Com 4 empates, os pontos seriam 3 · 2 + 2 · 4 = 14, não 16.",
-    "B": "Com 1 empate, 3 · 5 + 2 · 1 = 17, não 16.",
-    "C": "Sem empates, 3 · 6 = 18, não 16.",
-    "D": "Com 3 empates, 3 · 3 + 2 · 3 = 15, não 16."
+    "A": "4 sai de contar os empates de cada jogador: Ana 7 = 3 + 3 + 1 (1 empate), Bruno 5 = 3 + 1 + 1 (2 empates), Carla 4 = 3 + 1 + 0 (1 empate), 1 + 2 + 1 = 4. Mas cada empate envolve dois jogadores e foi contado duas vezes: 4/2 = 2 empates.",
+    "B": "1 sai de achar que o empate põe só 1 ponto no total: 3v + e = 16 com v + e = 6 dá 2v = 10, v = 5 e e = 1. Mas no empate cada jogador ganha 1 ponto, então o jogo põe 2 pontos no total.",
+    "C": "Sem empates, os 6 jogos teriam vencedor e dariam 3 × 6 = 18 pontos, mas a tabela soma 16.",
+    "D": "3 sai de contar quantos jogadores empataram (Ana, Bruno e Carla), e não quantos jogos terminaram empatados. Com 3 empates, os pontos seriam 3 × 3 + 2 × 3 = 15, e não 16."
    },
-   "armadilha": "Achar que cada jogo distribui sempre 3 pontos; o empate distribui só 2.",
+   "armadilha": "Somar os empates de cada jogador (Ana 1, Bruno 2, Carla 1) e marcar 4, alternativa A, esquecendo que cada empate aparece na pontuação dos dois jogadores.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos empates.",
@@ -400,19 +400,19 @@
   "quadro": [
    {
     "linha": "7 + 5 + 4 + 0 = 16",
-    "nota": "Total de pontos"
+    "nota": "total de pontos"
    },
    {
     "linha": "v + e = 6",
-    "nota": "Número de jogos"
+    "nota": "número de jogos"
    },
    {
     "linha": "3v + 2e = 16",
-    "nota": "Pontos"
+    "nota": "pontos"
    },
    {
-    "linha": "3v + 2e = 16 e 2v + 2e = 12 → v = 4, e = 2",
-    "nota": "Resolver"
+    "linha": "e = 2",
+    "nota": "empates"
    }
   ],
   "visual": null,
@@ -425,6 +425,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0043"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

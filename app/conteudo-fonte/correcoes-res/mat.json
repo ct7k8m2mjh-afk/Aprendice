@@ -31188,5 +31188,1881 @@
    "chave": "Possíveis: 52!. Favoráveis: 44! × 8!, pois as 44 cartas sem faixa e as 8 marcadas se permutam em dois grupos.",
    "cuidado": "As duas faixas têm o mesmo risco: as 8 cartas formam um grupo só (8!, não 4! × 4!). Não se pede a ordem original."
   }
+ },
+ "5b1a7ee1": {
+  "antes": {
+   "texto": "Nas quatro figuras da prova, a mão do mágico está sempre apoiada sobre o cartão e pode estar escondendo pontos. Por isso o número de pontos que o público VÊ pode ser menor que o número de pontos DESENHADOS naquela face. O cartão tem só duas faces, frente e verso, e cada uma aparece duas vezes na sequência. O que está desenhado numa face não muda entre uma aparição e outra; o que muda é quanto a mão deixa aparecer. Mínimo, aqui, quer dizer: a menor quantidade de pontos desenhados que ainda consegue produzir tudo o que o público viu.",
+   "formulas": [
+    "pontos desenhados numa face ≥ maior contagem que essa face exibiu",
+    "total = pontos da frente + pontos do verso"
+   ],
+   "simbolos": [
+    [
+     "frente e verso",
+     "os dois lados do mesmo cartão; cada lado tem os seus próprios pontos desenhados"
+    ],
+    [
+     "≥",
+     "maior ou igual a"
+    ],
+    [
+     "mínimo",
+     "o menor valor que ainda atende a todas as condições do enunciado"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Anote a sequência das quatro exibições",
+    "conta": "frente: 1 ponto | verso: 2 pontos | frente: 2 pontos | verso: 3 pontos",
+    "porque": "É o que o enunciado descreve e o que as quatro figuras mostram, nessa ordem. O cartão é virado três vezes, então as faces se alternam: frente, verso, frente, verso.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Agrupe as contagens por face",
+    "conta": "frente: exibiu 1 e depois 2 | verso: exibiu 2 e depois 3",
+    "porque": "Só existem duas faces, e cada uma apareceu duas vezes com números diferentes. Como os pontos desenhados não mudam no meio do truque, a diferença entre as duas contagens da mesma face só pode vir da mão cobrindo pontos.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Descubra o mínimo de cada face",
+    "conta": "frente: pelo menos 2 pontos desenhados | verso: pelo menos 3 pontos desenhados",
+    "porque": "Uma face nunca mostra mais pontos do que tem. Para chegar a exibir 2, a frente precisa ter no mínimo 2 desenhados; para exibir 3, o verso precisa de no mínimo 3. A contagem menor de cada face se explica pela mão escondendo um ponto.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some as duas faces",
+    "conta": "2 + 3 = 5 pontos no cartão inteiro",
+    "porque": "A pergunta é pelo total desenhado no cartão, frente e verso juntos. Como as duas faces são independentes, o mínimo do total é a soma dos mínimos de cada uma.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confira que 5 pontos realmente produzem o truque",
+    "conta": "frente: 2 − 1 (mão) = 1, depois 2 − 0 = 2 | verso: 3 − 1 (mão) = 2, depois 3 − 0 = 3",
+    "porque": "Com 2 pontos na frente e 3 no verso, basta a mão cobrir um ponto na primeira vez que cada face aparece e sair de cima na segunda. A sequência 1, 2, 2, 3 que o público viu fica toda explicada, então 5 é o mínimo: alternativa B.",
+    "tipo": "calcular"
+   }
+  ],
+  "resposta": "Alternativa B — 5 pontos no total (2 na frente e 3 no verso).",
+  "checagem": "Teste se 4 pontos dariam conta, que é a alternativa logo abaixo. Com 4 no total, as divisões possíveis são 1 e 3, 2 e 2, ou 3 e 1. O verso precisa chegar a exibir 3 pontos, então ele tem de ter 3 ou mais desenhados; isso só sobra 1 ponto para a frente. Mas a frente precisa exibir 2 pontos em algum momento, e uma face com 1 ponto desenhado nunca mostra 2. Toda divisão de 4 trava em algum ponto, e como o truque funciona com 5, esse é mesmo o menor valor possível.",
+  "erradas": {
+   "A": "Sai de somar 1 + 3, a primeira e a última contagem que o público viu. Mas a frente chegou a exibir 2 pontos, e uma face com 1 ponto desenhado nunca mostra 2.",
+   "C": "Vem de supor que as duas faces precisam da mesma quantidade e somar 3 + 3, levando o número do verso para a frente também. A frente nunca precisou exibir mais do que 2 pontos, então o terceiro ponto dela não serve para nada e deixa de ser mínimo.",
+   "D": "7 não é o mínimo: basta desenhar 2 pontos na frente e 3 no verso, que exibem 1, 2, 2 e 3. Total 5.",
+   "E": "É a soma crua de tudo o que o público viu: 1 + 2 + 2 + 3 = 8. Trata cada exibição como se fosse um cartão novo e esquece que são só duas faces, cada uma aparecendo duas vezes."
+  },
+  "armadilha": "Somar tudo o que o público viu, 1 + 2 + 2 + 3 = 8 (alternativa E), como se cada exibição fosse uma face nova: o cartão tem só duas faces, e cada uma precisa só dos pontos da maior contagem que exibiu (2 na frente, 3 no verso).",
+  "essencial": {
+   "pede": "Qual é o número mínimo de pontos desenhados no cartão, somando frente e verso.",
+   "chave": "Cada face precisa de pontos para a maior contagem que exibe: frente no mínimo 2, verso no mínimo 3.",
+   "cuidado": "O público conta quatro vezes, mas o cartão tem só duas faces; a contagem menor vem da mão cobrindo um ponto."
+  }
+ },
+ "E774f0c7": {
+  "enun": "Dados dois inteiros positivos n e B, a representação de n na base B é denotada por (a_k : a_k−1 : ... : a_1 : a_0) na base B, em que cada a_i pertence a {0, 1, ..., B − 1}, se: n = a_k × (B elevado a k) + a_k−1 × (B elevado a k − 1) + ... + a_1 × B¹ + a_0 × B⁰. Por exemplo, a representação de 139 na base 8 é (2 : 1 : 3) na base 8, pois 139 = 2 × 8² + 1 × 8¹ + 3 × 8⁰. A representação na base 6 do inteiro positivo que tem representação (1 : 0 : 2 : 6) na base 7 é",
+  "alts": {
+   "A": "(1 : 2 : 3 : 2) na base 6",
+   "B": "(1 : 4 : 0 : 3) na base 6",
+   "C": "(1 : 1 : 4 : 0) na base 6",
+   "D": "(1 : 0 : 5 : 4) na base 6",
+   "E": "(1 : 3 : 1 : 2) na base 6"
+  },
+  "figura": false,
+  "antes": {
+   "texto": "Na escrita de todo dia, cada casa de um número vale uma potência de 10: em 363, o 3 da frente vale 3 × 100, o 6 vale 6 × 10 e o último 3 vale 3 × 1. Mudar de base é trocar o 10 por outro número: na base 7 as casas valem 7⁰ = 1, 7¹ = 7, 7² = 49 e 7³ = 343; na base 6 valem 1, 6, 36 e 216. Numa base B os algarismos só podem ir de 0 até B − 1, então na base 6 não existe o algarismo 6 — é por isso que não dá para traduzir algarismo por algarismo. O caminho seguro tem duas etapas: descobrir quanto o número vale na escrita comum e depois reescrever esse valor em potências da nova base.",
+   "formulas": [
+    "na base 7: (a : b : c : d) vale a × 7³ + b × 7² + c × 7¹ + d × 7⁰",
+    "7³ = 343, 7² = 49, 7¹ = 7, 7⁰ = 1",
+    "6³ = 216, 6² = 36, 6¹ = 6, 6⁰ = 1"
+   ],
+   "simbolos": [
+    [
+     "(1 : 0 : 2 : 6) na base 7",
+     "quatro algarismos: 1 na casa dos 343, 0 na casa dos 49, 2 na casa dos 7 e 6 na casa das unidades"
+    ],
+    [
+     "B⁰ (B elevado a zero)",
+     "vale 1 para qualquer base; é a casa das unidades"
+    ],
+    [
+     "base",
+     "quantas unidades de uma casa são necessárias para formar uma unidade da casa seguinte"
+    ]
+   ]
+  },
+  "pista": "Não traduza algarismo por algarismo: o 6 que existe na base 7 nem sequer existe na base 6. Use o número comum, de base 10, como ponte: primeiro descubra quanto vale esse número, depois pergunte quantos 216, quantos 36, quantos 6 e quantas unidades cabem nele.",
+  "passos": [
+   {
+    "faz": "Abra o número da base 7 em potências de 7",
+    "conta": "1 × 7³ + 0 × 7² + 2 × 7¹ + 6 × 7⁰",
+    "porque": "É a própria definição dada no enunciado, aplicada aos algarismos 1, 0, 2 e 6. Da direita para a esquerda, as casas valem 7⁰, 7¹, 7² e 7³.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule o valor na escrita comum",
+    "conta": "343 + 0 + 14 + 6 = 363",
+    "porque": "7³ = 7 × 7 × 7 = 343, e 2 × 7 = 14; o 0 × 49 não acrescenta nada. Esse 363 é o número de verdade, e a base é só a roupa com que ele se escreve.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Veja quantos 216 cabem em 363",
+    "conta": "6³ = 6 × 6 × 6 = 216 | 363 − 216 = 147",
+    "porque": "Cabe um 216 dentro de 363 e não cabem dois, porque 2 × 216 = 432 já passa. Sobram 147 para as casas menores. Como 6⁴ = 1 296 é maior que 363, a maior casa usada é mesmo a de 216 e o número terá quatro algarismos, como nas alternativas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Desça para a casa de 36 e depois para a de 6",
+    "conta": "4 × 36 = 144 | 147 − 144 = 3 | 0 × 6 = 0 | 3 − 0 = 3",
+    "porque": "As casas seguintes valem 6² = 36 e 6. Em cada uma pergunta-se quantas vezes ela cabe no que sobrou, com algarismo de 0 a 5, porque na base 6 não existe algarismo 6. Cabem quatro 36 em 147 (5 × 36 = 180 já passa) e sobram 3; nos 3 restantes não cabe nenhum 6, e é daí que vem o algarismo 0.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte a resposta na ordem das casas",
+    "conta": "363 = 1 × 216 + 4 × 36 + 0 × 6 + 3 × 1 = (1 : 4 : 0 : 3) na base 6",
+    "porque": "Os algarismos entram da maior casa para a menor: 1 nos 216, 4 nos 36, 0 nos 6 e 3 nas unidades.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — (1 : 4 : 0 : 3) na base 6",
+  "checagem": "Volte pela definição do próprio enunciado: 1 × 216 + 4 × 36 + 0 × 6 + 3 × 1 = 216 + 144 + 0 + 3 = 363. É o mesmo 363 que saiu da base 7, então as duas escritas representam o mesmo número.",
+  "erradas": {
+   "A": "(1 : 2 : 3 : 2) na base 6 vale 216 + 72 + 18 + 2 = 308. O número é 343 + 14 + 6 = 363, que dá (1 : 4 : 0 : 3).",
+   "C": "(1 : 1 : 4 : 0) na base 6 vale 216 + 36 + 24 + 0 = 276. O número é 343 + 14 + 6 = 363, que dá (1 : 4 : 0 : 3).",
+   "D": "(1 : 0 : 5 : 4) na base 6 vale 216 + 0 + 30 + 4 = 250. O número é 343 + 14 + 6 = 363, que dá (1 : 4 : 0 : 3).",
+   "E": "(1 : 3 : 1 : 2) na base 6 vale 216 + 108 + 6 + 2 = 332. O número é 343 + 14 + 6 = 363, que dá (1 : 4 : 0 : 3)."
+  },
+  "armadilha": "Achar que o começo da escrita não muda de uma base para a outra e ficar com a alternativa D, (1 : 0 : 5 : 4), que repete o 1 : 0 da base 7. Na base 6 as casas valem 216, 36, 6 e 1: ela vale 216 + 30 + 4 = 250, e o número é 363 = (1 : 4 : 0 : 3).",
+  "alerta": "",
+  "essencial": {
+   "pede": "A escrita na base 6 do número dado na base 7.",
+   "chave": "Passar pelo valor 363 e redividir pelas potências de 6: 216, 36, 6 e 1.",
+   "cuidado": "Não traduza algarismo por algarismo: o 6 não existe na base 6."
+  }
+ },
+ "P08b8a5c": {
+  "antes": {
+   "texto": "A questão não pede para resolver o problema que foi dado ao ChatGPT: ela pede para descobrir qual condição do texto a resposta 13246 desrespeitou. Algarismos consecutivos são algarismos que se seguem na contagem, como 2 e 3, ou 5 e 6. O texto proíbe que dois algarismos vizinhos sejam consecutivos lidos nos dois sentidos: da esquerda para a direita (o exemplo dado é 12) e da direita para a esquerda (o exemplo dado é 65, que de trás para a frente é 5 e depois 6). O caminho é testar o número 13246 contra cada condição, uma de cada vez, e ver qual delas cai.",
+   "formulas": [],
+   "simbolos": [
+    [
+     "algarismos consecutivos",
+     "dois algarismos que se seguem na contagem, como 3 e 4"
+    ],
+    [
+     "algarismos distintos",
+     "todos diferentes entre si, sem repetir nenhum"
+    ],
+    [
+     "13246",
+     "o número que a ferramenta respondeu, formado pelos algarismos 1, 3, 2, 4 e 6"
+    ]
+   ]
+  },
+  "pista": "Escreva 13246 duas vezes: uma na ordem normal e outra de trás para a frente. Depois passe o dedo de par em par de vizinhos e marque onde aparece um sobe um, isto é, onde o segundo algarismo é o seguinte do primeiro.",
+  "passos": [
+   {
+    "faz": "Escreva as condições do problema dado",
+    "conta": "menor número natural | cinco algarismos diferentes | sem o zero | vizinhos não consecutivos da esquerda para a direita (não pode 12) | nem da direita para a esquerda (não pode 65)",
+    "porque": "Estão no quadro da prova, e é contra elas que se testa a resposta 13246, uma de cada vez. Consecutivos são algarismos que se seguem na contagem, como 1 e 2. O verbo Escreva só dá a ordem: não é condição sobre o número.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Teste a condição de os algarismos serem distintos",
+    "conta": "1, 3, 2, 4, 6 — nenhum se repete",
+    "porque": "É isso que a alternativa A acusa. Como os cinco algarismos são diferentes entre si, essa condição foi respeitada e a alternativa A não pode ser a resposta.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Teste a condição de não usar o zero",
+    "conta": "em 13246 não aparece nenhum 0",
+    "porque": "É isso que a alternativa C acusa. Essa condição também foi respeitada, então C cai pelo mesmo motivo.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Leia os pares de vizinhos da esquerda para a direita",
+    "conta": "pares da esquerda para a direita: 13, 32, 24, 46",
+    "porque": "Da esquerda para a direita, o proibido é o segundo algarismo ser o seguinte do primeiro, como no 12 do texto. Em 13, 32, 24 e 46 nenhum par faz isso: essa condição foi obedecida, e é justamente a que a ferramenta aplicou.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Leia os pares de vizinhos da direita para a esquerda",
+    "conta": "13246 de trás para a frente: 64231 | pares: 64, 42, 23, 31",
+    "porque": "Nesse sentido o proibido é subir um, como 5 e depois 6 no exemplo 65 do texto. O par 23 sobe um: é o 32 do número lido ao contrário, e quebra a condição.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conclua qual trecho foi ignorado",
+    "conta": "o par proibido é o 32, e ele só aparece lendo da direita para a esquerda",
+    "porque": "A única condição desrespeitada é a de que a proibição vale também da direita para a esquerda. A ferramenta conferiu um sentido só de leitura e parou por aí.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — a ferramenta ignorou o trecho “da direita para a esquerda”.",
+  "checagem": "Resolva o problema de verdade e veja que a resposta certa é outra. O menor número começa com 1; o segundo algarismo não pode ser 2 (vizinho do 1), então é 3; o terceiro não pode ser 2 nem 4 (vizinhos do 3), então é 5; o quarto não pode ser 4 nem 6 (vizinhos do 5) e o 2 ainda está livre, então é 2; o quinto não pode ser 1 nem 3 (vizinhos do 2) e o 4 está livre, então é 4. Dá 13524. Repare que 13524 é maior que 13246 — e tinha de ser mesmo, porque a ferramenta, ao ignorar uma das restrições, conseguiu chegar a um número menor do que o permitido.",
+  "erradas": {
+   "A": "Os algarismos 1, 3, 2, 4 e 6 são todos diferentes entre si, então a condição de serem distintos foi cumprida. Não pode ser essa a condição ignorada.",
+   "B": "A forma imperativa do verbo escrever é só o jeito de dar a ordem, não uma condição matemática sobre o número; e a ferramenta de fato escreveu um número, obedecendo ao comando.",
+   "C": "Não existe nenhum zero em 13246, então o trecho sem usar o zero foi respeitado.",
+   "E": "Lendo da esquerda para a direita (1, 3, 2, 4, 6), nenhum vizinho é o seguinte do outro na contagem. Esse foi exatamente o único sentido que a ferramenta conferiu, então não é esse o trecho que ela ignorou."
+  },
+  "armadilha": "Ver o par 32 escrito da esquerda para a direita e marcar o trecho “da esquerda para a direita”, alternativa E: nesse sentido a proibição é subir um (como 12); 32 desce, e só vira 23, subindo um, lido da direita para a esquerda (como 65).",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Qual trecho do enunciado a ferramenta ignorou ao responder 13246.",
+   "chave": "Ler os pares de vizinhos nos dois sentidos: lendo de trás para a frente, aparece o 2 seguido do 3.",
+   "cuidado": "Conferir um sentido só faz 13246 parecer válido; o par 32 só é consecutivo lido da direita para a esquerda."
+  }
+ },
+ "30709d40": {
+  "antes": {
+   "texto": "Número complexo é um número escrito na forma a + bi, em que i é um número especial cujo quadrado vale −1. Quando um polinômio tem todos os coeficientes reais (números comuns, sem i) e uma raiz complexa aparece, a companheira dela vem junto obrigatoriamente: é o conjugado, o mesmo número com o sinal do meio trocado. Além disso existe um atalho: somando as três raízes de um polinômio de grau 3 da forma x³ + px² + qx + r, o resultado é sempre −p.",
+   "formulas": [
+    "se a + bi é raiz e os coeficientes são reais, então a − bi também é raiz",
+    "soma das três raízes de x³ + px² + qx + r = −p",
+    "produto das três raízes de x³ + px² + qx + r = −r"
+   ],
+   "simbolos": [
+    [
+     "i",
+     "unidade imaginária: o número cujo quadrado vale −1, ou seja i² = −1"
+    ],
+    [
+     "conjugado de a + bi",
+     "é a − bi, o mesmo número com o sinal do meio invertido"
+    ],
+    [
+     "x1, x2, x3",
+     "nomes dados às três raízes; a questão entregou x2 = 1 + 2i e pede o produto x1 × x3"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escreva a terceira raiz",
+    "conta": "x2 = 1 + 2i → x3 = 1 − 2i",
+    "porque": "Os coeficientes do polinômio (1, −5, 11 e −15) são todos reais. Nesse caso raiz complexa nunca vem sozinha: vem sempre acompanhada da conjugada.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule a soma das três raízes",
+    "conta": "soma = −(−5)/1 = 5",
+    "porque": "No polinômio x³ − 5x² + 11x − 15, o coeficiente de x² é −5 e o de x³ é 1. A soma das raízes é esse coeficiente de x² com o sinal trocado, dividido pelo coeficiente de x³.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache a raiz real x1",
+    "conta": "x1 + (1 + 2i) + (1 − 2i) = 5 → x1 + 2 = 5 → x1 = 3",
+    "porque": "Ao somar as duas complexas, +2i e −2i se cancelam e sobra 1 + 1 = 2. A parte imaginária sempre some quando se soma um complexo com o conjugado dele.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confirme que 3 é mesmo raiz",
+    "conta": "3³ − 5 × 3² + 11 × 3 − 15 = 27 − 45 + 33 − 15 = 0",
+    "porque": "Raiz é o número que zera o polinômio. Deu zero, então x1 = 3 está certo e o resto da conta pode seguir com segurança.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique x1 por x3",
+    "conta": "x1 × x3 = 3 × (1 − 2i) = 3 × 1 − 3 × 2i = 3 − 6i",
+    "porque": "A questão pede x1 × x3, e x3 é a conjugada 1 − 2i. Multiplicar um número real por um complexo é distribuir esse real nas duas partes.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — x1 × x3 = 3 − 6i.",
+  "checagem": "Use o produto das três raízes, que é um caminho diferente da soma. Ele vale −(−15)/1 = 15. Com as raízes achadas: 3 × (1 + 2i) × (1 − 2i) = 3 × (1 + 4) = 3 × 5 = 15. Bateu, então as três raízes estão corretas.",
+  "erradas": {
+   "A": "Erra as duas coisas ao mesmo tempo: toma x1 = 5, lendo a soma das raízes como se fosse a raiz real, e ainda multiplica pela raiz dada em vez da conjugada: 5 × (1 + 2i) = 5 + 10i.",
+   "B": "Troca conjugado por oposto. Em vez de x3 = 1 − 2i usa −1 − 2i, invertendo os dois sinais e não só o do meio, e calcula 3 × (−1 − 2i) = −3 − 6i. Conjugar muda apenas o sinal da parte que tem i.",
+   "C": "Acha x1 = 3 corretamente e multiplica pela raiz que a questão deu (1 + 2i), em vez da terceira raiz: 3 × (1 + 2i) = 3 + 6i. O enunciado chama de x2 a raiz dada e pede x1 × x3, que envolve a conjugada.",
+   "E": "Confunde a soma das raízes com a raiz real: vê que a soma vale 5 e toma x1 = 5, sem descontar o 1 + 1 que vem das duas complexas. Depois multiplica certo pela conjugada: 5 × (1 − 2i) = 5 − 10i."
+  },
+  "armadilha": "A questão pede x1 × x3, e x3 é a conjugada 1 − 2i, não a raiz 1 + 2i que está escrita no enunciado.",
+  "essencial": {
+   "pede": "Qual é o produto x1 × x3, sendo x1 a raiz real e x2 = 1 + 2i.",
+   "chave": "A terceira raiz é a conjugada 1 − 2i; a soma das raízes, 5, dá x1 = 3.",
+   "cuidado": "x3 é a conjugada 1 − 2i, e não a raiz 1 + 2i escrita no enunciado, que é x2."
+  }
+ },
+ "73c10c74": {
+  "antes": {
+   "texto": "Um bit é um único algarismo que só pode ser 0 ou 1. No fio, o tempo é dividido em pedacinhos iguais, e cada pedacinho carrega um bit: se existe corrente naquele pedacinho, o bit vale 1; se a corrente é zero, o bit vale 0. Juntando os bits de todos os pedacinhos, na ordem em que o tempo anda, você forma a sequência que a tabela traduz em letra. O gráfico aqui é uma tabela disfarçada: ele só conta, pedacinho por pedacinho, se a corrente estava ligada ou desligada.",
+   "formulas": [
+    "corrente igual a zero durante o intervalo → bit 0",
+    "corrente ligada durante o intervalo → bit 1",
+    "a sequência é lida da esquerda para a direita, na ordem do tempo"
+   ],
+   "simbolos": [
+    [
+     "µA (microampère)",
+     "unidade de corrente elétrica; micro quer dizer um milionésimo, então 1 µA é um milionésimo de ampère. Aqui o valor não importa: só importa se a corrente é zero ou não"
+    ],
+    [
+     "ns (nanossegundo)",
+     "unidade de tempo; um nanossegundo é um bilionésimo de segundo"
+    ],
+    [
+     "i",
+     "a letra que o gráfico usa para a altura da corrente quando ela está ligada"
+    ],
+    [
+     "t1, t2, ... t8",
+     "os instantes marcados no eixo do tempo; quem carrega bit é o intervalo ENTRE dois instantes vizinhos, e não o instante em si"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte quantos bits o gráfico carrega",
+    "conta": "9 instantes − 1 = 8 intervalos",
+    "porque": "Todo caractere da tabela tem 8 algarismos. Como o bit é um pulso que dura um tempo, ele mora no intervalo entre dois instantes, e 9 marcas no eixo criam 8 intervalos.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Traduza cada intervalo em 0 ou 1",
+    "conta": "0 a t1: 0 | t1 a t2: 1 | t2 a t3: 0 | t3 a t4: 0 | t4 a t5: 0 | t5 a t6: 1 | t6 a t7: 0 | t7 a t8: 1",
+    "porque": "O próprio enunciado dá a regra: pulso de corrente elétrica vale um, ausência dela vale zero. No gráfico, o degrau levantado até a altura i é o pulso; a linha rente ao eixo é a ausência.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Monte a sequência na ordem do tempo",
+    "conta": "0 1 0 0 0 1 0 1 → 01000101",
+    "porque": "O tempo cresce da esquerda para a direita, então o primeiro intervalo é o primeiro algarismo da sequência. A ordem não pode ser invertida: 01000101 e 10100010 são caracteres diferentes.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Compare com a tabela de caracteres",
+    "conta": "caractere A = 01000001 | caractere B = 01000010 | caractere C = 01000011 | caractere D = 01000100 | caractere E = 01000101",
+    "porque": "Os cinco caracteres da tabela começam iguais, com 01000. Quem decide são os três últimos algarismos, e os três últimos do gráfico são 1, 0, 1.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Leia a resposta na tabela",
+    "conta": "01000101 = caractere E",
+    "porque": "A sequência lida no gráfico bate exatamente com a linha do caractere E: alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — o caractere E, cuja equivalência binária é 01000101.",
+  "checagem": "Converta para número comum. Em binário, os lugares valem, da direita para a esquerda, 1, 2, 4, 8, 16, 32, 64, 128. Em 01000101 os algarismos 1 estão nos lugares de 64, 4 e 1: 64 + 4 + 1 = 69. Na tabela, A = 01000001 = 64 + 1 = 65. Como E é a quinta letra do alfabeto, ela deve valer 65 + 4 = 69. Bateu.",
+  "erradas": {
+   "A": "Deixa passar o pulso de t5 a t6 e só conta os outros dois. Os três pulsos do gráfico têm a mesma altura i e a mesma largura, e cada um vale 1; sem o do meio, a leitura vira 0 1 0 0 0 0 0 1 = 01000001, que é o A da tabela.",
+   "B": "O caractere B, 01000010, termina em 010: pediria corrente no chão de t5 a t6 e de t7 a t8 e pulso de t6 a t7. No gráfico é o contrário: pulso de t5 a t6, chão de t6 a t7 e pulso de t7 a t8, o que dá final 101.",
+   "C": "O caractere C, 01000011, termina em 011: pediria chão de t5 a t6 e pulso de t6 a t7. No gráfico há pulso de t5 a t6 e a corrente está no chão de t6 a t7: o final é 101.",
+   "D": "Para a leitura em t7, por contar só 7 intervalos e completar o oitavo com zero. Fica com o bloco alto de t5 a t6 e perde o pulso de t7 a t8: sai 01000100, o D."
+  },
+  "armadilha": "Parar a leitura em t7 e completar o oitavo algarismo com zero: sai 01000100, o caractere D, alternativa D. O eixo vai até t8, e de t7 a t8 há um pulso, que vale 1: a sequência é 01000101.",
+  "essencial": {
+   "pede": "Qual caractere da tabela o gráfico de corrente representa.",
+   "chave": "Cada bit é um intervalo entre marcas do eixo: 8 intervalos, alto = 1, chão = 0.",
+   "cuidado": "O bit está no intervalo, não no instante marcado; contar as marcas dá 9 bits."
+  }
+ },
+ "d1d87aac": {
+  "antes": {
+   "texto": "A questão inventa uma regra e manda você obedecer. A regra não é trocar duas letras de lugar: é montar uma palavra nova do zero. A primeira letra da palavra nova é a que estava na posição p; a segunda é a que estava na posição q; depois vêm todas as letras que sobraram, na mesma ordem em que já estavam. Quando uma função aparece dentro dos parênteses de outra, a de dentro é executada primeiro, e o resultado dela é a palavra que a de fora recebe.",
+   "formulas": [
+    "TROCALETRAS(PALAVRA, p, q) = letra da posição p + letra da posição q + letras que sobraram, na ordem original"
+   ],
+   "simbolos": [
+    [
+     "p e q",
+     "dois números que indicam POSIÇÕES de letras dentro da palavra, contadas da esquerda para a direita começando em 1"
+    ],
+    [
+     "função dentro de parênteses",
+     "o que está dentro é feito primeiro; o resultado vira a palavra que a função de fora vai usar"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Confira a regra no exemplo da prova",
+    "conta": "AMOR, p = 1, q = 3: A + O + MR = AOMR",
+    "porque": "Bate com o AOMR que o enunciado deu. Repare que M e R ficaram na ordem em que já estavam. Se fosse uma simples troca entre as posições 1 e 3, sairia OMAR, que não é o que a prova mostrou.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Numere as letras de SORTE",
+    "conta": "S = 1, O = 2, R = 3, T = 4, E = 5",
+    "porque": "Toda a regra fala em posições. Sem a numeração escrita no papel, o erro aparece na hora de pegar a letra.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Execute a função de dentro: TROCALETRAS(SORTE, 2, 5)",
+    "conta": "posição 2 = O | posição 5 = E | O + E + SRT = OESRT",
+    "porque": "O enunciado manda executar primeiro o que está dentro dos parênteses. As letras que sobraram (S, R, T) entram na ordem original, sem reembaralhar.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Numere a palavra nova de novo",
+    "conta": "OESRT: O = 1, E = 2, S = 3, R = 4, T = 5",
+    "porque": "A função de fora conta posições dentro da palavra que ela recebeu, que agora é OESRT. Usar as posições de SORTE aqui é o erro mais comum da questão.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Execute a função de fora: TROCALETRAS(OESRT, 5, 2)",
+    "conta": "posição 5 = T | posição 2 = E | T + E + OSR = TEOSR",
+    "porque": "É a mesma regra de novo, aplicada na palavra gerada. As letras restantes O, S, R saem na ordem em que estavam dentro de OESRT. É a alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — a palavra final é TEOSR.",
+  "checagem": "Duas conferências rápidas. Primeira: a função nunca cria nem perde letra, só reordena, e TEOSR tem exatamente as mesmas cinco letras de SORTE, uma de cada. Segunda: a letra da posição 5 de OESRT é T e a da posição 2 é E, então a resposta tem de começar com TE. Entre as cinco alternativas, só uma começa com TE.",
+  "erradas": {
+   "A": "Trata a função como troca de lugar entre as posições p e q: SORTE vira SERTO e, trocando de novo a 5.ª com a 2.ª, volta a SORTE. Mas a função põe a letra da posição p e a da posição q na frente e mantém as outras na ordem: o exemplo AMOR com 1 e 3 dá AOMR, e não OMAR.",
+   "B": "RESTO começa com R, mas a palavra final começa com a letra da posição 5 da palavra recebida, OESRT, que é T: a resposta é TEOSR.",
+   "C": "RETOS começa com R, mas a palavra final começa com a letra da posição 5 de OESRT, que é T: a 1.ª função dá O + E + SRT = OESRT, e a 2.ª dá T + E + OSR = TEOSR.",
+   "D": "ERTOS começa com E, mas a palavra final começa com a letra da posição 5 de OESRT, que é T: a 1.ª função dá O + E + SRT = OESRT, e a 2.ª dá T + E + OSR = TEOSR."
+  },
+  "armadilha": "Tratar a função como troca de lugar entre as posições p e q: SORTE vira SERTO e, trocando de volta, SORTE de novo, alternativa A. A função põe as letras das posições p e q na frente e mantém as outras na ordem: a resposta é TEOSR.",
+  "essencial": {
+   "pede": "A palavra final depois de aplicar TROCALETRAS duas vezes, de dentro para fora.",
+   "chave": "As letras das posições p e q vão à frente; as restantes seguem na ordem original.",
+   "cuidado": "A segunda execução usa as posições da palavra nova OESRT, não de SORTE."
+  }
+ },
+ "a3814d09": {
+  "antes": {
+   "texto": "O enunciado já dá a definição e ela é o único critério: proposição é uma oração declarativa à qual se pode dar um, e só um, rótulo — verdadeiro ou falso. Frases que exclamam, que perguntam, que mandam fazer algo ou que são só um nome com adjetivo não declaram nada, então não há o que julgar como verdadeiro ou falso.",
+   "formulas": [
+    "proposição = oração declarativa + pode receber o rótulo verdadeiro OU falso, nunca os dois",
+    "teste prático: ponha 'É verdade que…' na frente da frase e veja se dá para responder sim ou não"
+   ],
+   "simbolos": [
+    [
+     "proposição",
+     "frase que afirma algo e que pode ser classificada como verdadeira ou falsa"
+    ],
+    [
+     "oração declarativa",
+     "frase que declara um fato; termina em ponto final, não em interrogação nem em exclamação"
+    ],
+    [
+     "valor de verdade",
+     "o rótulo V (verdadeiro) ou F (falso) que se atribui a uma proposição"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escreva o teste em uma frase só",
+    "conta": "dá para perguntar 'é verdade que…?' e responder sim ou não?",
+    "porque": "É proposição se der para colocar 'É verdade que…' na frente e a pergunta fizer sentido, com resposta sim ou não. Esse teste é a definição do enunciado em forma de ferramenta.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Elimine as frases que não declaram nada",
+    "conta": "Que bela prova de raciocínio lógico! é exclamativa | Quem não gosta de uma prova de raciocínio lógico? é interrogativa | Leia atenciosamente as questões da prova é imperativa, uma ordem",
+    "porque": "'Que bela prova de raciocínio lógico!' é exclamativa e expressa emoção; 'Quem não gosta de uma prova de raciocínio lógico?' é interrogativa; 'Leia atenciosamente as questões' é imperativa, ou seja, uma ordem. Nenhuma afirma um fato, então nenhuma pode receber o rótulo V ou F.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Elimine a frase sem verbo de declaração",
+    "conta": "Uma primorosa prova de raciocínio lógico. — nome mais adjetivo, sem verbo afirmando nada",
+    "porque": "'Uma primorosa prova de raciocínio lógico' é apenas um nome com adjetivo, como 'um carro bonito'. Não há verbo afirmando coisa alguma, então não existe conteúdo para julgar verdadeiro ou falso.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Teste a frase que sobrou",
+    "conta": "Toda prova de raciocínio lógico é fabulosa. — declarativa | basta uma prova que não seja fabulosa para ela ser falsa: admite V ou F",
+    "porque": "'Toda prova de raciocínio lógico é fabulosa' declara algo sobre todas as provas. Uma única prova que não seja fabulosa já torna a frase falsa — e poder ser falsa é sinal de que ela pode receber um valor de verdade.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Conclua",
+    "conta": "das cinco frases, só Toda prova de raciocínio lógico é fabulosa passa nos dois filtros",
+    "porque": "A única das cinco frases que é declarativa e que admite o rótulo verdadeiro ou falso é a da alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — 'Toda prova de raciocínio lógico é fabulosa' é a única proposição lógica.",
+  "checagem": "Aplique o teste nas cinco: 'É verdade que toda prova de raciocínio lógico é fabulosa?' faz sentido e admite sim ou não. 'É verdade que leia atenciosamente as questões?' não faz sentido nenhum, e o mesmo acontece com a exclamação e com a pergunta. Só uma frase passa.",
+  "erradas": {
+   "A": "É uma exclamação: expressa admiração de quem fala, não um fato sobre o mundo. Ninguém pode dizer 'isso é falso' para 'Que bela prova!', porque não há afirmação para contestar, apenas uma reação.",
+   "B": "Não tem verbo declarando nada: é uma expressão nominal, um substantivo com adjetivo. Parece uma afirmação porque elogia, mas falta o que julgar — do mesmo jeito que 'um dia bonito' não é verdadeiro nem falso.",
+   "D": "É uma pergunta. Uma interrogação não afirma nem nega: ela pede uma resposta. Quem responde é que produz uma afirmação passível de ser verdadeira ou falsa; a pergunta em si fica de fora da lógica clássica.",
+   "E": "É uma ordem (frase imperativa). Uma ordem pode ser obedecida ou desobedecida, e isso não é a mesma coisa que ser verdadeira ou falsa. O verbo está mandando fazer, não declarando que algo acontece."
+  },
+  "armadilha": "Marcar Uma primorosa prova de raciocínio lógico, alternativa B, porque parece afirmar algo: sem verbo declarando um fato, não há o que julgar verdadeiro ou falso.",
+  "essencial": {
+   "pede": "Qual frase pode ser classificada como proposição lógica, verdadeira ou falsa.",
+   "chave": "Aplicar o teste 'é verdade que…?': só a frase declarativa admite sim ou não como resposta.",
+   "cuidado": "Frase elogiosa ou bem escrita não é proposição; é preciso um verbo declarando um fato que se possa julgar."
+  }
+ },
+ "Ed396d93": {
+  "enun": "Suponha que cada uma das letras do nome do físico ALBERT EINSTEIN esteja associada a um algarismo. Letras iguais estão associadas a um mesmo algarismo e letras diferentes, duas a duas, estão associadas a algarismos diferentes. Nesse contexto, analise a conta de adição a seguir, e seu resultado: ALBERT + EINSTEIN = 90697875 (armada em pé, com ALBERT em cima, EINSTEIN embaixo com o sinal de mais, e o resultado 90697875 sob o traço, tudo alinhado pela direita). Sabendo-se que as letras B e T correspondem, respectivamente, aos algarismos 5 e 1, dos dez algarismos do nosso sistema de numeração, o único que não está associado às letras de ALBERT e de EINSTEIN é o",
+  "alts": {
+   "A": "4.",
+   "B": "7.",
+   "C": "8.",
+   "D": "6.",
+   "E": "3."
+  },
+  "figura": true,
+  "antes": {
+   "texto": "Numa conta de adição armada, os números são alinhados pela direita: unidade embaixo de unidade, dezena embaixo de dezena. É isso que você precisa enxergar no desenho da questão: ALBERT tem 6 letras e EINSTEIN tem 8, então as letras de ALBERT ficam encostadas na direita, em cima das seis últimas letras de EINSTEIN. Em cada coluna somam-se os dígitos daquela posição; se a soma passa de 9, escreve-se só o algarismo das unidades e 1 segue para a coluna da esquerda — é o 'vai um'. Conte as letras diferentes que aparecem: A, L, B, E, R, T, I, N, S, que são nove. Como existem dez algarismos (de 0 a 9), exatamente um algarismo sobra sem letra, e é ele que a questão pede.",
+   "formulas": [],
+   "simbolos": [
+    [
+     "vai um",
+     "quando a soma de uma coluna passa de 9, o 1 das dezenas é somado na coluna seguinte, à esquerda"
+    ],
+    [
+     "algarismo",
+     "cada um dos dez símbolos 0, 1, 2, 3, 4, 5, 6, 7, 8 e 9 com que se escrevem os números"
+    ],
+    [
+     "coluna",
+     "na conta armada, a pilha de dígitos de mesma ordem: unidades com unidades, dezenas com dezenas"
+    ],
+    [
+     "termina em",
+     "diz respeito só ao último algarismo de uma soma, ignorando o vai um"
+    ]
+   ]
+  },
+  "pista": "Comece pela coluna da direita, a das unidades: é a única que não recebe vai um de ninguém. Depois caminhe para a esquerda uma coluna por vez, anotando sempre se aquela coluna gerou vai um. No fim, faça a lista dos algarismos que você já usou e veja qual ficou de fora.",
+  "passos": [
+   {
+    "faz": "Monte o armado e veja o que cai em cada coluna",
+    "conta": "ALBERT + EINSTEIN = 90697875 | N + T: 5 | I + R: 7 | E + E: 8 | T + B: 7 | S + L: 9 | N + A: 6 | I: 0 | E: 9",
+    "porque": "A conta está no desenho da prova. Alinhando pela direita, a última letra de ALBERT (T) fica sobre a última de EINSTEIN (N), e assim por diante, da direita para a esquerda; depois dos dois-pontos vem o algarismo do resultado naquela coluna. Como ALBERT acaba, as duas colunas mais à esquerda recebem só as letras de EINSTEIN: I e E.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Resolva a coluna das unidades",
+    "conta": "N + 1 = 5 → N = 5 − 1 → N = 4",
+    "porque": "O enunciado deu T = 1 e o resultado dessa coluna é 5. Vai um é o 1 que passa para a coluna da esquerda quando a soma de uma coluna passa de 9 (fica só o algarismo das unidades). Se N + 1 passasse de 9 e terminasse em 5, N teria de ser 14, impossível para um algarismo; então N = 4 e essa coluna não manda vai um.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use a 4ª coluna para descobrir o vai um e a 3ª para achar o E",
+    "conta": "1 + 5 = 6 | vai um = 7 − 6 = 1 | E + E = 18 → E = 18/2 → E = 9",
+    "porque": "Na 4ª coluna, T + B = 1 + 5 dá 6, mas o resultado mostra 7: o que falta é o vai um vindo da coluna de E + E. Para mandar vai um e deixar 8, essa coluna somou 18. Como 2 × E é par, ela só dá 18 se a coluna de I + R não mandou vai um.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Vá às duas colunas da ponta esquerda e volte para achar R",
+    "conta": "9 + vai um = 9 → vai um = 0 | I + 0 = 0 → I = 0 | 0 + R = 7 → R = 7",
+    "porque": "A coluna mais à esquerda tem só o E = 9 e o resultado 9: nada chegou ali, ou seja, a coluna do I não gerou vai um. Então, nessa coluna, I + vai um dá exatamente 0, e dois números que não são negativos só somam 0 se os dois forem 0: I = 0 e a coluna N + A não manda vai um. Voltando à 2ª coluna, I + R dá 7 sem vai um, então R = 7.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva a 6ª coluna para achar A",
+    "conta": "4 + A + 0 = 6 → A = 6 − 4 → A = 2",
+    "porque": "Nessa coluna entram o N de EINSTEIN e o A de ALBERT, e ela não manda vai um, porque a coluna do I não recebeu nada. Então 4 + A + (vai um da coluna S + L) = 6, ou seja, A + vai um = 2: ou A = 2 sem vai um, ou A = 1 com vai um. Como o 1 já é do T, A = 2 e a coluna S + L não manda vai um.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Feche na coluna S + L e veja quem sobrou",
+    "conta": "S + L = 9 | livres: 3, 6 e 8 | 3 + 6 = 9",
+    "porque": "Já estão usados T = 1, B = 5, N = 4, E = 9, I = 0, R = 7 e A = 2. Restam 3, 6 e 8 para S e L, e a coluna exige soma 9 sem vai um (a coluna T + B, à direita dela, deu 7 e não mandou nada). O único par com soma 9 é 3 e 6, em qualquer ordem, então o algarismo que fica sem letra é o 8: alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — o algarismo 8",
+  "checagem": "Monte a conta com os valores achados. Tomando S = 3 e L = 6: ALBERT = 265 971 e EINSTEIN = 90 431 904, e 90 431 904 + 265 971 = 90 697 875, exatamente o resultado do enunciado. Com S = 6 e L = 3 também fecha: 90 461 904 + 235 971 = 90 697 875. Nos dois casos a lista de usados é A=2, L e S valendo 3 e 6, B=5, E=9, R=7, T=1, I=0, N=4 — e o 8 nunca aparece.",
+  "erradas": {
+   "A": "4 está associado a uma letra: na coluna das unidades, N + 1 termina em 5, logo N = 4. O algarismo que sobra é o 8.",
+   "B": "O 7 é o R: a coluna mais à esquerda (E = 9, resultado 9) mostra que não chega vai um à coluna do I; sozinho e resultando em 0, I = 0, e na coluna I + R, 0 + R = 7, logo R = 7. O algarismo que sobra é o 8.",
+   "D": "Se o 6 sobrasse, S e L seriam 3 e 8, e 3 + 8 = 11 termina em 1, não no 9 que a coluna S + L exige (ela não recebe nem manda vai um). O par que dá 9 é 3 e 6, e sobra o 8.",
+   "E": "Se o 3 sobrasse, S e L seriam 6 e 8, e 6 + 8 = 14 termina em 4, não em 9. Só 3 + 6 = 9 fecha a coluna, e sobra o 8."
+  },
+  "armadilha": "Achar que o 6 pode sobrar (alternativa D) porque S e L não ficam determinados: S e L valem 3 e 6, em qualquer ordem (3 + 6 = 9), e o algarismo de fora é sempre o 8.",
+  "alerta": "",
+  "essencial": {
+   "pede": "Qual algarismo não é usado por nenhuma letra de ALBERT nem de EINSTEIN.",
+   "chave": "Na coluna T + B, 1 + 5 = 6 mas o resultado é 7: veio vai um, então E + E = 18 e E = 9; daí saem I, R, N, A.",
+   "cuidado": "S + L tem de dar exatamente 9 (sem vai um ali); 3 e 6 servem em qualquer ordem, e o 8 sobra sempre."
+  }
+ },
+ "81462194": {
+  "antes": {
+   "texto": "A tabela tem quatro linhas (I, II, III e IV) e três colunas de palavras. A lacuna está na segunda coluna da linha III. Em questões assim, o padrão quase nunca está no significado das palavras: está na forma delas, isto é, na letra inicial, na terminação ou no tamanho. A estratégia é olhar uma coluna de cada vez, de cima para baixo, e separar o que se repete do que muda. O que se repete é a moldura; o que muda é a pista.",
+   "formulas": [
+    "vogais em ordem: A, E, I, O, U"
+   ],
+   "simbolos": [
+    [
+     "coluna",
+     "cada faixa vertical da tabela; a primeira coluna tem Corte, Forte, Norte e Sorte"
+    ],
+    [
+     "linha I, II, III, IV",
+     "cada faixa horizontal, com um grupo de três palavras"
+    ],
+    [
+     "vogal",
+     "as letras A, E, I, O e U"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Olhe a primeira coluna para descobrir o tipo de padrão",
+    "conta": "Corte, Forte, Norte, Sorte: todas terminam em orte | iniciais: C, F, N, S",
+    "porque": "Essa coluna mostra que a tabela foi montada por LETRAS, e não por sentido: as quatro palavras têm significados sem nenhuma ligação entre si, mas a terminação é idêntica.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Confirme o mesmo tipo de padrão na terceira coluna",
+    "conta": "Bestialidade, Multiplicidade, Relatividade, Trivialidade: todas terminam em idade",
+    "porque": "De novo a terminação é a moldura e os significados não conversam entre si. Duas colunas montadas por letras confirmam que a coluna da lacuna segue a mesma lógica.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Olhe a segunda coluna, que é a da lacuna",
+    "conta": "Afiador, Educador, ?, Observador: todas terminam em dor | iniciais: A, E, ?, O",
+    "porque": "A terminação -dor é a moldura dessa coluna e vale para a palavra que falta também. As iniciais são a parte que muda, então é nelas que está a informação.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Reconheça a sequência das iniciais",
+    "conta": "vogais em ordem: A, E, I, O",
+    "porque": "A, E, I, O e U é a ordem das vogais. As três iniciais conhecidas estão nessa ordem e sem saltos, a não ser pelo lugar vazio — que só pode ser o I.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Escolha a alternativa que começa com I",
+    "conta": "só Inspirador começa com I | as outras opções começam com E, Q, U e T",
+    "porque": "A palavra precisa terminar em -dor, o que todas as cinco cumprem, e começar com I, o que só uma cumpre.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — Inspirador.",
+  "checagem": "Confira por eliminação estrutural. As cinco alternativas terminam em -dor, então a terminação não distingue nenhuma delas: o que decide é só a inicial. Agora conte as linhas: são quatro, e as iniciais da segunda coluna usam quatro vogais em ordem, A, E, I e O. Fecha certinho, sem sobrar nem faltar vogal. A quinta vogal, U, serviria para uma linha V que a tabela não tem — e é exatamente a inicial de uma das alternativas, posta ali para atrair quem contou as vogais mas errou a posição.",
+  "erradas": {
+   "A": "Empreendedor começa com E, que já é a inicial da linha II (Educador). A sequência de vogais não repete letra: cada linha usa a vogal seguinte, então o E já foi gasto uma linha antes.",
+   "B": "Questionador começa com Q, uma consoante, e por isso nem entra na fila das vogais. É a escolha de quem procura casar a palavra com Relatividade pelo sentido, já que relatividade lembra questionar certezas.",
+   "D": "Unificador começa com U, que é a vogal seguinte ao O. Ela entraria numa linha V, depois de Observador, e não na linha III, que vem antes. É a resposta de quem acerta o padrão das vogais mas erra a posição na fila.",
+   "E": "Transformador começa com T, consoante, ficando de fora da sequência. De novo é escolha pelo sentido: transformar combina com a ideia de relatividade, mas o significado não manda nada nesta tabela."
+  },
+  "armadilha": "Achar a fila das vogais mas errar o lugar: U vem depois de O, então Unificador, alternativa D, caberia numa linha depois da IV; entre E e O, a vogal que falta é I.",
+  "essencial": {
+   "pede": "Qual palavra completa a lacuna da linha III da segunda coluna.",
+   "chave": "A tabela é montada por letras: na segunda coluna, terminação -dor e iniciais nas vogais A, E, ?, O.",
+   "cuidado": "Todas as opções terminam em -dor; quem decide é a inicial, na fila de vogais, e o sentido não pesa."
+  }
+ },
+ "df2f297a": {
+  "antes": {
+   "texto": "O enunciado diz que cada fruta é grande ou pequena e doce ou azeda. São dois pares de opostos: não ser doce é ser azeda, e não ser grande é ser pequena. Essa tradução é a chave da questão. A segunda ideia é a contrapositiva: de toda fruta grande é doce você pode concluir com segurança que uma fruta que não é doce não é grande. O que NÃO se pode fazer é ler a frase ao contrário, do tipo toda fruta doce é grande. A terceira ideia é que só as frases com algum garantem que alguma fruta de fato existe.",
+   "formulas": [
+    "Todo A é B quer dizer: se é A, então é B",
+    "Contrapositiva, que vale sempre: se não é B, então não é A",
+    "Recíproca, que NÃO vale: se é B, então é A"
+   ],
+   "simbolos": [
+    [
+     "todo / toda",
+     "quantificador universal: vale para todos os casos, sem nenhuma exceção"
+    ],
+    [
+     "algum / alguns / alguma",
+     "quantificador existencial: existe pelo menos um caso, podendo ser um só"
+    ],
+    [
+     "nenhum / nenhuma",
+     "zero casos; é a negação de existe pelo menos um"
+    ],
+    [
+     "contrapositiva",
+     "a mesma regra virada do avesso: trocam-se as duas partes de lugar E negam-se as duas"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Separe as duas premissas que vão trabalhar juntas",
+    "conta": "alguns morangos são azedos | toda fruta grande é doce",
+    "porque": "Premissa é cada uma das seis informações do enunciado. Só as que têm alguns garantem que uma fruta existe, e esta é a que fala de morango: há pelo menos um morango azedo. A segunda é a regra que vai dizer o tamanho dele.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Traduza os pares de opostos",
+    "conta": "azeda = não doce | pequena = não grande",
+    "porque": "O enunciado diz que as frutas podem ser grandes ou pequenas, doces ou azedas. Sendo só duas opções em cada par, negar uma é afirmar a outra.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Vire a premissa do avesso (contrapositiva)",
+    "conta": "se é grande, é doce → se não é doce, não é grande",
+    "porque": "Contrapositiva é a mesma regra virada do avesso: trocam-se as duas partes de lugar e negam-se as duas. Se toda fruta grande é doce, uma fruta grande e azeda quebraria a premissa; como ela vale sem exceção, nenhuma fruta azeda pode ser grande.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Aplique ao morango azedo",
+    "conta": "morango azedo = não doce | não doce: não grande | não grande = pequeno",
+    "porque": "O morango azedo do primeiro passo encaixa na contrapositiva: por ser azedo, ele não é doce; por não ser doce, não é grande; e não sendo grande, só pode ser pequeno.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva a conclusão no formato das alternativas",
+    "porque": "Existe pelo menos um morango pequeno, e é exatamente isso que a palavra algum exige: Algum morango é pequeno, alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — Algum morango é pequeno.",
+  "checagem": "Tente montar uma barraca que obedeça a todas as premissas e que NÃO tenha morango pequeno. Você precisa de um morango azedo, porque o enunciado garante. Esse morango azedo teria de ser grande (já que você não quer nenhum pequeno). Mas aí existiria uma fruta grande e azeda, e isso quebra a premissa toda fruta grande é doce. Ou seja, não há barraca legal sem morango pequeno — o que confirma a alternativa B por um caminho diferente, o de tentar o contrário e ver travar.",
+  "erradas": {
+   "A": "Choca de frente com toda manga é doce. Se a fruta é manga, ela é doce; e doce e azeda não andam juntas, porque o enunciado só dá essas duas opções de sabor. Essa frase não é apenas não garantida: ela é impossível.",
+   "C": "É a premissa toda jaca é grande lida de trás para frente. Trocar os lados de um todo é a recíproca, e ela não vale: nada no enunciado impede que exista uma manga grande ou um morango grande, que seriam frutas grandes sem ser jaca.",
+   "D": "Contraria diretamente a premissa nenhuma fruta azeda é uma jabuticaba: se alguma jabuticaba fosse azeda, existiria uma fruta azeda que é jabuticaba.",
+   "E": "Junta toda manga é doce com toda fruta grande é doce e conclui que manga é grande. Isso é ler a segunda premissa ao contrário (doce leva a grande), o que é a recíproca e não vale. Uma manga doce e pequena não quebra nenhuma das seis premissas."
+  },
+  "armadilha": "Juntar toda manga é doce com toda fruta grande é doce e concluir que toda manga é grande (alternativa E): isso é ler a segunda frase ao contrário, toda fruta doce é grande, a recíproca, que não vale.",
+  "essencial": {
+   "pede": "Qual afirmação sobre as frutas da barraca é garantida pelas seis informações.",
+   "chave": "Partir do 'alguns morangos são azedos' e aplicar a contrapositiva de 'toda fruta grande é doce'.",
+   "cuidado": "Só o 'alguns' garante que a fruta existe; frases com 'toda' não podem ser lidas de trás para a frente."
+  }
+ },
+ "74a9f71e": {
+  "antes": {
+   "texto": "Quantificador é a palavrinha que diz PARA QUANTOS a frase vale: todo, algum, nenhum. Negar uma frase com quantificador não é trocar a frase pelo seu extremo oposto; é dizer exatamente o que faz ela ser mentira. O enunciado já entrega as três regras de que você precisa, então não é preciso saber nada de lógica de fora. E não tente entender as palavras estranhas: nefelibata e pragmático podem ser qualquer coisa, porque o que decide é a forma da frase.",
+   "formulas": [
+    "Nenhum A é B equivale a Todo A é não B (regra dada no enunciado)",
+    "negação de Todo A é B = Algum A é não B",
+    "negação de Algum A é B = Todo A é não B"
+   ],
+   "simbolos": [
+    [
+     "A e B",
+     "letras que guardam o lugar de qualquer palavra; aqui A = nefelibata e B = pragmático"
+    ],
+    [
+     "não B",
+     "o contrário de B; se B é pragmático, não B é não pragmático"
+    ],
+    [
+     "não (não B)",
+     "negar duas vezes a mesma coisa devolve a coisa original: não (não pragmático) é pragmático"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Troque as palavras por letras",
+    "conta": "A = nefelibata | B = pragmático",
+    "porque": "As palavras do enunciado não têm papel nenhum na conta. Trocando por letras, a frase vira um molde que encaixa direto nas regras dadas.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Reescreva a frase com a primeira regra",
+    "conta": "Nenhum A é B → Todo A é não B",
+    "porque": "O enunciado afirma que essas duas frases dizem a mesma coisa. Reescrever assim coloca a frase no formato Todo A é (alguma coisa), que é o único formato para o qual existe regra de negação no enunciado.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Negue a frase no formato Todo",
+    "conta": "negação de Todo A é não B → Algum A é não (não B)",
+    "porque": "A regra diz: a negação de Todo A é B é Algum A é não B. Aqui o papel de B está sendo feito por não B, então o resultado traz um não em cima de não B.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Desfaça a dupla negação",
+    "conta": "não (não B) = B",
+    "porque": "Dizer que algo não é não pragmático é dizer que ele é pragmático: dois nãos em cima da mesma palavra se cancelam, e a frase fica Algum A é B.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Volte às palavras do enunciado",
+    "conta": "Algum A é B → Algum nefelibata é pragmático",
+    "porque": "A = nefelibata e B = pragmático: é só devolver as palavras ao molde que ficou pronto. É a alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — Algum nefelibata é pragmático.",
+  "checagem": "Pense no que derruba um nenhum. A frase nenhum nefelibata é pragmático promete que o número de nefelibatas pragmáticos é zero. Para ela virar mentira, basta aparecer um único nefelibata pragmático. Ou seja: a negação de nenhum é existe pelo menos um, que em lógica se escreve algum. Repare também que a frase e sua negação nunca podem ser verdadeiras juntas: se existe um nefelibata pragmático, o nenhum cai na hora.",
+  "erradas": {
+   "A": "É a própria frase do enunciado, só reescrita pela primeira regra. Quem marca a alternativa A confunde equivalente (diz a mesma coisa) com negação (diz o contrário) e para no meio do caminho, no passo 2.",
+   "B": "Põe o não no sujeito, falando de quem NÃO é nefelibata, e ainda mantém o todo. O enunciado não diz nada sobre quem está fora do grupo dos nefelibatas, então essa frase não tem como ser a negação.",
+   "D": "Acerta o quantificador algum, mas joga o não no sujeito em vez de no predicado. Resultado: fala de não nefelibatas pragmáticos, um grupo que a frase original nem menciona.",
+   "E": "Nega tudo o que vê pela frente, sujeito e predicado, e ainda troca o quantificador. São dois nãos a mais do que a regra pede, e o resultado nem fala dos nefelibatas."
+  },
+  "armadilha": "A alternativa A é a mesma frase do enunciado disfarçada: equivalência reescreve, negação contradiz.",
+  "essencial": {
+   "pede": "Qual é a negação da sentença 'Nenhum nefelibata é pragmático'.",
+   "chave": "Reescrever como 'Todo A é não B', negar pela regra do 'Todo' e desfazer a dupla negação.",
+   "cuidado": "Reescrever é equivalência, não negação: a primeira regra só troca a frase por outra que diz o mesmo."
+  }
+ },
+ "19f9155e": {
+  "antes": {
+   "texto": "Uma frase do tipo todos os A são B é a mesma coisa que a promessa se é A, então é B. De uma promessa dessas só existe UMA reescrita garantida: a contrapositiva, que troca as duas partes de lugar e nega as duas. As outras duas reescritas possíveis têm nome e são armadilhas conhecidas. A recíproca troca de lugar sem negar. A inversa nega sem trocar de lugar. Nenhuma das duas é consequência da frase original.",
+   "formulas": [
+    "Todos os A são B = se é A, então é B",
+    "Contrapositiva (vale sempre): se NÃO é B, então NÃO é A",
+    "Recíproca (não vale): se é B, então é A"
+   ],
+   "simbolos": [
+    [
+     "se… então…",
+     "condicional: é uma promessa de que, sempre que a primeira parte acontecer, a segunda também acontece"
+    ],
+    [
+     "contrapositiva",
+     "a condicional virada do avesso: trocam-se as duas partes de lugar E negam-se as duas"
+    ],
+    [
+     "recíproca",
+     "a condicional só com as partes trocadas de lugar, sem negar nada; não é consequência"
+    ],
+    [
+     "inversa",
+     "a condicional só com as duas partes negadas, sem trocar de lugar; também não é consequência"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Traduza a frase para o formato condicional",
+    "conta": "Todos os irmãos de Pedro estudam na Fatec = se alguém é irmão de Pedro, então estuda na Fatec",
+    "porque": "Dizer que todos os membros de um grupo têm certa propriedade é dizer que pertencer ao grupo obriga a ter a propriedade. É essa obrigação que o se… então… expressa.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Monte a contrapositiva",
+    "conta": "se NÃO estuda na Fatec, então NÃO é irmão de Pedro",
+    "porque": "Se a pessoa fosse irmã de Pedro, a frase do enunciado garantiria que ela estuda na Fatec. Como ela não estuda lá, ser irmã de Pedro está descartado. A troca de lugar junto com as duas negações é o que torna essa reescrita segura.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Procure a alternativa que diz exatamente isso",
+    "conta": "se Roberto não estuda na Fatec, então ele não é irmão de Pedro",
+    "porque": "É a contrapositiva palavra por palavra, só trocando alguém por um nome próprio. Trocar o nome não muda nada, porque a frase do enunciado vale para qualquer pessoa.",
+    "tipo": "concluir"
+   },
+   {
+    "faz": "Teste um cenário permitido para derrubar as outras",
+    "conta": "Pedro tem 2 irmãos, os dois na Fatec; Marcelo e Sérgio estudam na Fatec sem ser irmãos de Pedro",
+    "porque": "Esse cenário respeita a frase do enunciado por inteiro, já que todos os irmãos de Pedro estão mesmo na Fatec. Mas nele Marcelo estuda na Fatec sem ser irmão, o que basta para mostrar que estudar na Fatec não obriga ninguém a ser irmão de Pedro.",
+    "tipo": "eliminar"
+   }
+  ],
+  "resposta": "Alternativa E — se Roberto não estuda na Fatec, então ele não é irmão de Pedro.",
+  "checagem": "Monte um mundo concreto que respeite o enunciado e teste as cinco alternativas dentro dele. Mundo: Pedro tem dois irmãos, Társio e Ana, ambos na Fatec; Marcelo e Sérgio estudam na Fatec e não são irmãos de Pedro; Júlio não estuda na Fatec e não é irmão de ninguém. A frase do enunciado continua verdadeira aqui. Agora: a alternativa A é falsa (Marcelo estuda e não é irmão), a B é falsa (Társio é irmão e estuda), a C é falsa (Júlio não estuda e não é irmão), a D é falsa (Sérgio não é irmão e estuda) e a E é verdadeira para todo mundo desse mundo. Uma alternativa que já falha num cenário permitido não pode ser conclusão garantida.",
+  "erradas": {
+   "A": "É a recíproca: troca as duas partes de lugar e esquece de negá-las. Estudar na Fatec não obriga ninguém a ser irmão de Pedro — a escola tem milhares de alunos que nada têm a ver com ele.",
+   "B": "Contraria o enunciado em vez de concluir dele. Se Társio É irmão de Pedro, a frase garante justamente que ele ESTUDA na Fatec. Quem marca nega só a segunda parte e deixa a primeira como estava.",
+   "C": "Troca as partes de lugar e nega apenas uma delas, concluindo que quem está fora da Fatec é irmão de Pedro. É o oposto exato da contrapositiva: a frase original só proíbe irmãos fora da Fatec, não transforma estranhos em irmãos.",
+   "D": "É a inversa: nega as duas partes mas não troca a ordem delas. Não ser irmão de Pedro não impede ninguém de estudar na Fatec, porque a frase original nada diz sobre quem está fora da família."
+  },
+  "armadilha": "Trocar as partes de lugar sem negar (a recíproca) e marcar a alternativa A: estudar na Fatec não faz de ninguém irmão de Pedro. Só trocar de lugar e negar as duas partes, como na alternativa E, é garantido.",
+  "essencial": {
+   "pede": "Qual alternativa é conclusão garantida de 'todos os irmãos de Pedro estudam na Fatec'.",
+   "chave": "Reescrever como condicional e usar a contrapositiva: trocar de lugar as duas partes e negar as duas.",
+   "cuidado": "Recíproca (trocar sem negar) e inversa (negar sem trocar) não são garantidas; estão escondidas nas alternativas."
+  }
+ },
+ "8af89e28": {
+  "antes": {
+   "texto": "Negar uma frase que começa com todos não é dizer nenhum. Pense no que seria preciso para provar que a frase é mentira: uma única exceção já derruba o todos. Por isso a negação de todo X é Y é existe pelo menos um X que não é Y. Repare que duas coisas mudam juntas: o quantificador todo vira existe pelo menos um, e o predicado ganha um não. O enunciado já entrega esse modelo pronto com o exemplo do homem que ama lógica, então é só encaixar as palavras novas.",
+   "formulas": [
+    "negação de todo X é Y = existe pelo menos um X que não é Y"
+   ],
+   "simbolos": [
+    [
+     "todo / todas",
+     "quantificador universal: vale para todos os casos, sem nenhuma exceção"
+    ],
+    [
+     "existe / pelo menos um / algum",
+     "quantificador existencial: vale para no mínimo um caso, podendo ser um só"
+    ],
+    [
+     "predicado",
+     "o que a frase afirma sobre o sujeito; aqui, ser de ensino superior"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Encaixe a frase no molde do enunciado",
+    "conta": "X = vaga deste vestibular | Y = ser de ensino superior | todas as vagas são de ensino superior: todo X é Y",
+    "porque": "O exemplo do enunciado é sobre homens e lógica, mas a forma é a mesma. Reconhecer a forma é o que permite copiar o modelo de negação já pronto.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Copie o modelo de negação dado",
+    "conta": "negação de todo homem ama lógica = existe um homem que NÃO ama lógica",
+    "porque": "O enunciado lista três maneiras equivalentes de escrever essa negação: pelo menos um, algum e existe. Todas fazem as mesmas duas mudanças: o todo vira existe e o predicado ganha um não.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Troque as palavras do modelo pelas da questão",
+    "conta": "existem vagas deste vestibular que NÃO são de ensino superior",
+    "porque": "No lugar de homem entra vaga deste vestibular, e no lugar de ama lógica entra é de ensino superior, agora negado.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confira as duas mudanças na alternativa escolhida",
+    "conta": "todas → existem (quantificador trocado) | são → não são (predicado negado)",
+    "porque": "Se faltar qualquer uma das duas mudanças, a frase deixa de ser a negação. Checar as duas separadamente evita cair nas alternativas que fazem só metade.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — existem vagas deste vestibular que não são de ensino superior.",
+  "checagem": "Invente um cenário concreto e teste. Suponha 10 vagas no vestibular: 9 de ensino superior e 1 de ensino técnico. Nesse cenário a frase original é falsa, porque o todas foi quebrado. Então a negação tem de ser verdadeira ali. Olhe a alternativa B: existem vagas que não são de ensino superior — verdadeira, há uma. Agora olhe a alternativa C: nenhuma das vagas é de ensino superior — falsa, porque 9 são. Uma frase que fica falsa junto com a original não pode ser a negação dela.",
+  "erradas": {
+   "A": "Algumas vagas são de ensino superior não nega nada: se todas são, então algumas também são. As duas frases podem ser verdadeiras ao mesmo tempo, e uma negação nunca convive com a frase original.",
+   "C": "Troca o todas por nenhuma, que é o extremo oposto, e não a negação. Imagine 9 vagas de ensino superior e 1 técnica: a frase original é falsa e essa também é falsa — duas falsas ao mesmo tempo, coisa que negação não faz.",
+   "D": "Acerta o quantificador pelo menos uma, mas esquece de negar o predicado: continua afirmando que a vaga É de ensino superior. O resultado é uma versão mais fraca da frase original, não o contrário dela.",
+   "E": "Mantém o todas e nega só o predicado. Isso afirma que absolutamente nenhuma vaga é de ensino superior, exatamente o mesmo exagero da alternativa C, escrito com outras palavras."
+  },
+  "armadilha": "Negar todas com nenhuma e marcar a alternativa C: uma única exceção já derruba um todas, por isso a negação começa com existe, e não com nenhuma.",
+  "essencial": {
+   "pede": "Qual é a forma correta de negar 'todas as vagas deste vestibular são de ensino superior'.",
+   "chave": "Seguir o modelo do enunciado: o 'todas' vira 'existem' e o predicado ganha um 'não'.",
+   "cuidado": "Negar 'todas' não é dizer 'nenhuma': uma única exceção já derruba um 'todas'."
+  }
+ },
+ "c1a7a6af": {
+  "antes": {
+   "texto": "Aqui não há fórmula: a questão é um programa e você é o computador. Múltiplos de 3 são os números que cabem certinho na tabuada do 3, incluindo o zero e os negativos: ... −12, −9, −6, −3, 0, 3, 6, 9, 12 ... Múltiplo mais próximo quer dizer o que está a menor distância na reta numérica, e isso vale também para número negativo. O programa repete três vezes um bloco de quatro instruções, e cada instrução reescreve a caixa onde ela guarda o resultado.",
+   "formulas": [
+    "múltiplos de 3: ... −12, −9, −6, −3, 0, 3, 6, 9, 12 ...",
+    "distância entre dois números = quanto se anda na reta para ir de um até o outro",
+    "ordem de cada volta: arredondar, somar n, x = menor, n = x − 7"
+   ],
+   "simbolos": [
+    [
+     "varlista",
+     "o nome da caixa que guarda a lista de números; cada comando reescreve essa mesma caixa"
+    ],
+    [
+     "n",
+     "a caixa que guarda um único número, somado a todos os termos da lista"
+    ],
+    [
+     "x",
+     "a caixa que guarda o menor número da lista naquele momento"
+    ],
+    [
+     "map [? * m3]",
+     "o comando que troca cada número da lista pelo múltiplo de 3 mais próximo; o sinal ? é o lugar onde cada número da lista entra, um de cada vez"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Anote o estado inicial e a ordem das instruções",
+    "conta": "varlista = [8 3 0 −2 1] | n = 5",
+    "porque": "Em cada volta, nesta ordem: arredondar cada número para o múltiplo de 3 mais próximo, somar n a todos, guardar em x o menor, e fazer n = x − 7. Cada comando usa o resultado do anterior; o menor é tirado depois da soma, e não antes.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "1.ª volta, arredondamento",
+    "conta": "[8 3 0 −2 1] → [9 3 0 −3 0]",
+    "porque": "3 e 0 já são múltiplos de 3 e não mudam. 8 fica a 1 de 9 e a 2 de 6, então vira 9; −2 fica a 1 de −3 e a 2 de 0, então vira −3; 1 fica a 1 de 0 e a 2 de 3, então vira 0. Vence sempre o múltiplo mais perto.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "1.ª volta, soma, menor e novo n",
+    "conta": "[9 3 0 −3 0] → [14 8 5 2 5] | x = 2 | n = 2 − 7 = −5",
+    "porque": "O comando map [? + n] soma o n atual, que é 5, em cada termo. Depois x recebe o menor da lista, e a última instrução manda subtrair 7 de x e guardar o resultado em n.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "2.ª volta inteira",
+    "conta": "[15 9 6 3 6] → [10 4 1 −2 1] | x = −2 | n = −2 − 7 = −9",
+    "porque": "Entra a lista que saiu da 1.ª volta, [14 8 5 2 5]. Arredondada: 14 vira 15, 8 vira 9, 5 vira 6, 2 vira 3. Somar n = −5 é subtrair 5 de cada termo: [10 4 1 −2 1]. O menor é −2.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "3.ª volta inteira",
+    "conta": "[9 3 0 −3 0] → [0 −6 −9 −12 −9] | x = −12 | n = −12 − 7 = −19",
+    "porque": "Arredondando [10 4 1 −2 1]: 10 vira 9, 4 vira 3, 1 vira 0 e −2 vira −3. Somando n = −9: [0 −6 −9 −12 −9]. O menor é −12, porque quanto mais negativo, menor o número.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Pare depois das três repetições",
+    "conta": "",
+    "porque": "O enunciado manda repetir o bloco exatamente 3 vezes. Depois da terceira, n guarda −19, alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — a variável n guarda o valor −19.",
+  "checagem": "Há um atalho que dispensa escrever a lista toda. Somar o mesmo n em todos os termos não muda quem é o menor, então o menor depois da soma é sempre o menor da lista arredondada mais n. Na 3.ª volta, o menor de [9 3 0 −3 0] é −3, e −3 + (−9) = −12; daí n = −12 − 7 = −19. Mesmo resultado por um caminho mais curto.",
+  "erradas": {
+   "A": "Esquece de atualizar o n no fim da 2.ª volta e entra na 3.ª ainda com n = −5, em vez do −9 que acabou de calcular. A 3.ª volta fica assim: [10 4 1 −2 1] arredondada dá [9 3 0 −3 0], somando −5 vira [4 −2 −5 −8 −5], o menor é −8 e n = −8 − 7 = −15. A última instrução de cada volta reescreve o n, e é esse n novo que a volta seguinte tem de usar.",
+   "B": "Na última volta, pega o menor logo depois de arredondar, antes de somar o n: a lista arredondada ali é [9 3 0 −3 0], cujo menor é −3, e daí sai n = −3 − 7 = −10. A ordem escrita entre as chaves põe map [? + n] varlista antes de x = menor varlista: o menor tem de ser tirado da lista já somada, que é [0 −6 −9 −12 −9], de menor −12.",
+   "D": "Arredonda o −2 para 0 em vez de −3, achando que número negativo sempre sobe em direção ao zero. Refazendo o programa inteiro com esse critério, as voltas dão n = −2, depois −3 e por fim −7. O −2 está a distância 1 de −3 e a distância 2 de 0, então o mais próximo é −3.",
+   "E": "Inverte a subtração final e calcula n = 7 − x, em vez de x − 7. Com isso a 1.ª volta devolve n = 7 − 2 = 5, a lista nunca anda para o lado negativo e o programa trava em n = −1 da 2.ª volta em diante. O comando pede a diferença entre x e 7, nessa ordem."
+  },
+  "armadilha": "Arredondar −2 para 0. Com número negativo vale a mesma regra de distância na reta: −2 está mais perto de −3 do que de 0. Arredondando para 0, o programa termina com n = −7 (alternativa D).",
+  "essencial": {
+   "pede": "O valor final de n depois de três voltas do código.",
+   "chave": "Em cada volta: arredondar, somar n, tomar o menor e refazer n = x − 7.",
+   "cuidado": "−2 fica mais perto de −3 do que de 0; arredondar para 0 muda toda a cadeia."
+  }
+ },
+ "6e5a1f26": {
+  "antes": {
+   "texto": "Segue-se necessariamente é uma exigência forte: a alternativa certa tem de ser verdadeira em TODO cenário que respeite as três premissas, sem uma única exceção. Para derrubar uma alternativa, portanto, basta encontrar um cenário permitido em que ela fica falsa. Duas das premissas são do tipo se… então…, que só obrigam alguma coisa quando a primeira parte acontece. A terceira é um ou, e ela é a única que garante que algo de fato acontece — só não diz qual dos dois.",
+   "formulas": [
+    "se p então q: quando p acontece, q é obrigatório",
+    "p ou q: pelo menos um dos dois acontece, podendo ser os dois",
+    "de p ou q, mais se p então r, mais se q então s, segue r ou s"
+   ],
+   "simbolos": [
+    [
+     "se… então…",
+     "condicional: a segunda parte é obrigatória sempre que a primeira acontecer"
+    ],
+    [
+     "ou",
+     "disjunção: pelo menos um dos dois acontece, sem dizer qual"
+    ],
+    [
+     "segue-se necessariamente",
+     "tem de ser verdade em todo cenário que respeite as premissas, sem exceção"
+    ],
+    [
+     "contraexemplo",
+     "um único cenário permitido em que a alternativa fica falsa; serve para derrubá-la"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Apelide cada inscrição com uma letra",
+    "conta": "p = Ana em Soldagem | q = Denise em Polímeros | r = Beto em Eventos | s = Caio em Cosméticos",
+    "porque": "Os nomes dos cursos não entram na conta; só a estrutura das frases importa. Com letras curtas, as três premissas cabem numa linha e as repetições ficam visíveis.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Reescreva as três premissas",
+    "conta": "(I) se p, então r | (II) se q, então s | (III) p ou q",
+    "porque": "As duas primeiras são condicionais: elas ficam de braços cruzados enquanto a primeira parte não acontecer. A terceira é a única que afirma algo de verdade sobre o mundo.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Abra o primeiro caso",
+    "conta": "caso 1: p verdadeira | por (I), r verdadeira",
+    "porque": "Se foi a Ana quem se inscreveu em Soldagem, a premissa I dispara e obriga Beto a se inscrever em Eventos. Nesse caso, r está garantido.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Abra o segundo caso",
+    "conta": "caso 2: q verdadeira | por (II), s verdadeira",
+    "porque": "Se foi a Denise quem se inscreveu em Polímeros, a premissa II dispara e obriga Caio a se inscrever em Cosméticos. Nesse caso, s está garantido.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte os dois casos",
+    "conta": "caso 1 dá r | caso 2 dá s | sempre r ou s",
+    "porque": "A premissa III assegura que ao menos um dos dois casos acontece. Como o primeiro entrega r e o segundo entrega s, não existe cenário permitido sem nenhum dos dois. Isso é a frase Caio em Cosméticos ou Beto em Eventos: alternativa C.",
+    "tipo": "concluir"
+   },
+   {
+    "faz": "Derrube as demais com um único contraexemplo",
+    "conta": "cenário permitido: Ana fora de Soldagem, Denise em Polímeros, Caio em Cosméticos, Beto fora de Eventos",
+    "porque": "Esse cenário respeita as três premissas: a I não dispara porque Ana ficou fora; a II dispara e Caio está em Cosméticos, como exigido; a III vale porque Denise entrou em Polímeros. E nele as alternativas A, B, D e E ficam todas falsas de uma vez.",
+    "tipo": "eliminar"
+   }
+  ],
+  "resposta": "Alternativa C — Caio se inscreverá em Cosméticos ou Beto se inscreverá em Eventos.",
+  "checagem": "Teste a alternativa C em dois cenários permitidos bem diferentes, para ver se ela aguenta os dois. Cenário 1: Ana em Soldagem, Beto em Eventos, Denise fora de Polímeros e Caio fora de Cosméticos. As três premissas são respeitadas (a II não dispara, já que Denise ficou fora) e a frase da alternativa C é verdadeira pelo lado do Beto. Cenário 2: Ana fora de Soldagem, Denise em Polímeros, Caio em Cosméticos, Beto fora de Eventos. Também respeita tudo, e a alternativa C é verdadeira pelo lado do Caio. Nos dois extremos ela se mantém, cada vez por um lado diferente do ou.",
+  "erradas": {
+   "A": "Pela III, se Ana não entra em Soldagem, Denise entra em Polímeros e, pela II, Caio entra em Cosméticos: o contrário do que a frase diz. No cenário permitido com Ana fora de Soldagem, Denise em Polímeros e Caio em Cosméticos, a frase fica falsa.",
+   "B": "Troca o ou pelo e, exigindo as duas conclusões ao mesmo tempo. As premissas garantem pelo menos uma das duas, nunca as duas juntas: no cenário em que só a Denise se inscreve em Polímeros, nada obriga Beto a entrar em Eventos.",
+   "D": "Quem marca chega a uma conclusão certa e erra ao passá-la para ou: pela III, se Denise não entra em Polímeros, Ana entra em Soldagem e, pela I, Beto entra em Eventos. Essa frase equivale a \"Denise em Polímeros ou Beto em Eventos\", sem o não. Com o não, a frase cai no cenário permitido com Denise em Polímeros e Beto fora de Eventos.",
+   "E": "Nenhuma premissa garante a Denise em Polímeros (a III não escolhe lado), e nenhuma liga a Denise ao Beto. No cenário permitido com Denise em Polímeros, Caio em Cosméticos e Beto fora de Eventos, a frase fica falsa."
+  },
+  "armadilha": "Ler o ou da premissa III como se as duas inscrições acontecessem e concluir que Beto entra em Eventos e Caio em Cosméticos, alternativa B; a III garante pelo menos uma das duas, não as duas.",
+  "essencial": {
+   "pede": "Qual alternativa segue necessariamente das três proposições sobre as inscrições dos amigos.",
+   "chave": "Abrir os casos do ou da III: Ana em Soldagem leva a Beto em Eventos; Denise em Polímeros leva a Caio em Cosméticos.",
+   "cuidado": "A premissa III é um ou e não diz qual lado vale; só fica garantido o ou entre as duas consequências."
+  }
+ },
+ "d6c37770": {
+  "antes": {
+   "texto": "Cada alternativa é formada por dois pedaços ligados por e ou por ou. Primeiro você substitui x, y e z pelos números dados em cada pedaço e decide se aquele pedaço é verdadeiro (V) ou falso (F). Só depois é que o conectivo entra: uma frase com e só é verdadeira quando os DOIS pedaços são verdadeiros; uma frase com ou já é verdadeira quando PELO MENOS UM pedaço é verdadeiro. O trabalho é mecânico, mas exige testar os dois lados de todas as alternativas.",
+   "formulas": [
+    "p e q é verdadeira só quando as DUAS partes são verdadeiras",
+    "p ou q é verdadeira quando PELO MENOS UMA parte é verdadeira"
+   ],
+   "simbolos": [
+    [
+     "≠",
+     "diferente de; a ≠ b é verdadeiro quando a e b não são o mesmo número"
+    ],
+    [
+     "≥",
+     "maior ou igual a; vale tanto se for maior quanto se for igual"
+    ],
+    [
+     "xy",
+     "x multiplicado por y, a multiplicação escrita sem o sinal ×"
+    ],
+    [
+     "V e F",
+     "Verdadeiro e Falso, o valor lógico de cada pedaço"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Teste a alternativa A, que é um ou",
+    "conta": "4y + 2z = 48 + 30 = 78 | 8x = 72 | 78 < 72 é F | 3z − 2y = 45 − 24 = 21 | 3x + 5 = 27 + 5 = 32 | 21 = 32 é F | F ou F = F",
+    "porque": "Com x = 9, y = 12 e z = 15, cada pedaço vira uma comparação entre dois números, verdadeira (V) ou falsa (F). Num ou, basta um pedaço verdadeiro; aqui os dois são falsos, então a alternativa é falsa.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Teste a alternativa B, também um ou",
+    "conta": "2z = 30 | x − y = 9 − 12 = −3 | 30 = −3 é F | x + y − z = 9 + 12 − 15 = 6 | 6 < 5 é F | F ou F = F",
+    "porque": "O primeiro pedaço compara um número positivo com um negativo, o que já descarta a igualdade. O segundo dá 6, e 6 não é menor que 5. Dois pedaços falsos derrubam o ou.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Teste a alternativa C, que é um e",
+    "conta": "3x − y = 27 − 12 = 15 | 15 = 15 é V | x − y + z = 9 − 12 + 15 = 12 | 12 ≠ 12 é F | V e F = F",
+    "porque": "O primeiro pedaço é verdadeiro, já que z = 15. Mas ≠ quer dizer \"diferente de\", e o segundo pedaço afirma que 12 é diferente de 12, o que é falso. Num e, os dois pedaços precisam ser verdadeiros: um falso derruba a alternativa.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Teste a alternativa D, também um e",
+    "conta": "x + z = 9 + 15 = 24 | 24 ≥ 12 é V | y − z = 12 − 15 = −3 | −3 = 3 é F | V e F = F",
+    "porque": "≥ quer dizer \"maior ou igual a\", então 24 ≥ 12 é verdadeiro. O segundo pedaço pede y − z nessa ordem, e y é menor que z: o resultado é negativo e não pode ser igual a 3.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Teste a alternativa E, que é um e",
+    "conta": "x + y = 9 + 12 = 21 | 21 > 15 é V | xy = 9 × 12 = 108 | xz = 9 × 15 = 135 | 108 < 135 é V | V e V = V",
+    "porque": "xy quer dizer x × y. Os dois pedaços são verdadeiros, que é o que um e exige: é a única alternativa em que as duas comparações valem, a alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — a expressão (x + y > z) e (xy < xz), cujos dois pedaços são verdadeiros.",
+  "checagem": "Confira a alternativa E sem fazer as multiplicações. O segundo pedaço compara 9 × 12 com 9 × 15. Como o 9 é o mesmo nos dois lados e é positivo, quem decide é a comparação entre 12 e 15: sendo 12 menor que 15, o produto com 9 também fica menor. No primeiro pedaço, x + y passa de z porque só o y já vale 12 e ainda sobram 9 para somar, enquanto z é 15. As duas partes continuam verdadeiras por um caminho de raciocínio, sem repetir as contas.",
+  "erradas": {
+   "A": "Os dois pedaços dão 78 < 72 e 21 = 32, ambos falsos. Quem marca costuma ler o sinal < de trás para frente e entender 78 < 72 como se a frase dissesse que 78 é maior que 72. Aí dá a disjunção por fechada no primeiro pedaço e nem chega a testar o segundo.",
+   "B": "No primeiro pedaço, 2z = 2 × 15 = 30 e x − y = 9 − 12 = −3, e 30 não é igual a −3. No segundo, x + y − z = 9 + 12 − 15 = 6, e 6 não é menor que 5. Num ou com os dois pedaços falsos, a alternativa é falsa.",
+   "C": "Resposta de quem confere só o primeiro pedaço, que de fato é verdadeiro (3x − y dá 15, igual a z), e marca antes de testar o segundo. Outro caminho para o mesmo erro é ler o ≠ como se fosse =, achando que 12 = 12 confirma a alternativa, quando o que está escrito é 12 ≠ 12, que é falso.",
+   "D": "O primeiro pedaço é verdadeiro (24 ≥ 12) e o erro mora no segundo: quem calcula a subtração na ordem invertida obtém z − y = 15 − 12 = 3 e dá o pedaço por verdadeiro. O enunciado pede y − z, que vale −3."
+  },
+  "armadilha": "Conferir só o primeiro pedaço da alternativa C, 3x − y = 15 = z, que é verdadeiro, e marcá-la: num e, o segundo pedaço, 12 ≠ 12, é falso e derruba a alternativa.",
+  "essencial": {
+   "pede": "Com x = 9, y = 12 e z = 15, qual expressão composta tem valor lógico verdadeiro.",
+   "chave": "Calcular cada pedaço com os valores dados; no 'e' os dois precisam ser V, no 'ou' basta um.",
+   "cuidado": "C e D abrem com um pedaço verdadeiro e escondem o falso no segundo; um pedaço falso derruba o 'e'."
+  },
+  "alerta": "Nas alternativas D e E da prova falta o parêntese de abertura do segundo pedaço: leia y − z = 3 e xy < xz como o segundo pedaço de cada uma."
+ },
+ "961b8ec1": {
+  "antes": {
+   "texto": "Sequência lógica nem sempre é de números. Numa questão assim, o padrão pode estar na forma da palavra: a letra com que ela começa, a terminação, o número de sílabas. A dica de que o padrão não é de significado está no enunciado: banana, coco, especiarias e flores não formam nenhuma categoria comum de feira. Quando os produtos não se parecem entre si, olhe para as letras.",
+   "formulas": [
+    "ordem alfabética: A, B, C, D, E, F, G..."
+   ],
+   "simbolos": [
+    [
+     "?",
+     "o lugar vazio que a questão pede para preencher: a terceira barraca"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Liste os produtos na ordem das barracas",
+    "conta": "1 banana, 2 coco, 3 ?, 4 especiarias, 5 flores",
+    "porque": "A ordem das barracas é o que o enunciado chama de sequência, então o primeiro passo é respeitar essa numeração.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Escreva apenas a inicial de cada produto",
+    "conta": "B, C, ?, E, F",
+    "porque": "Os quatro produtos conhecidos não formam categoria nenhuma (uma fruta, um fruto, temperos e flores). Quando o significado não liga as palavras, o padrão costuma estar na forma delas, e a forma mais simples de olhar é a primeira letra.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Reconheça a fila e ache o buraco",
+    "conta": "fila sem buraco: B, C, D, E, F",
+    "porque": "B, C, E e F estão em ordem alfabética e sem saltos, a não ser por um único lugar vazio. A letra que completa a fila sem furos é o D.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Procure a alternativa que começa com D",
+    "conta": "só doces começa com D | abacaxis, hortaliças, legumes e tubérculos começam com outras letras",
+    "porque": "A terceira barraca tem de vender algo cujo nome comece com D, e entre as cinco opções só uma começa com essa letra.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — doces (a palavra que começa com D).",
+  "checagem": "Confira por uma regra de posição, em vez de procurar o buraco. Se a inicial da barraca n é sempre a letra seguinte à n-ésima do alfabeto, então: barraca 1 → B (depois do A), barraca 2 → C, barraca 4 → E, barraca 5 → F. As quatro barracas conhecidas obedecem. Aplicando a mesma regra na barraca 3, sai o D. Duas rotas diferentes chegando no mesmo D é sinal forte de que o padrão é esse.",
+  "erradas": {
+   "A": "Escolha de quem segue a categoria e não a letra: depois de banana e coco, espera outra fruta. Mas abacaxis começa com A, letra que vem ANTES de B — a fila andaria para trás justamente no meio.",
+   "C": "Hortaliças começa com H. Encaixando na terceira barraca, a fila viraria B, C, H, E, F: o H fura a ordem alfabética e ainda passa na frente do E e do F, que estão nas barracas seguintes.",
+   "D": "Legumes começa com L, letra bem depois do F. Quem marca está escolhendo pela cara de feira livre do produto, e não pela letra que a sequência pede.",
+   "E": "Tubérculos começa com T, a inicial mais distante de todas. É a resposta de quem agrupa por tipo de alimento (raízes, verduras) e nem chega a olhar as iniciais dos outros quatro produtos."
+  },
+  "armadilha": "Seguir o tipo de alimento: depois de banana e coco, esperar outra fruta e marcar abacaxis, alternativa A; o padrão está na primeira letra do nome: B, C, ?, E, F.",
+  "essencial": {
+   "pede": "Qual produto pode ser vendido na terceira barraca, mantendo a sequência lógica.",
+   "chave": "Olhar só a inicial de cada produto: B, C, ?, E, F pedem a letra que falta entre C e E.",
+   "cuidado": "A sequência está na primeira letra do nome do produto, e não no tipo de alimento da barraca."
+  }
+ },
+ "7982b007": {
+  "antes": {
+   "texto": "Quando duas afirmações são ligadas por ou, negar o conjunto não é só trocar uma palavrinha. O enunciado mostra o modelo com o exemplo do cachorro, e duas coisas acontecem ao mesmo tempo nele: o ou vira e, e CADA uma das duas partes é negada. Essa regra tem nome, leis de De Morgan, mas você não precisa do nome: precisa fazer as duas mudanças juntas. E há um detalhe que complica aqui: uma das partes já vem com um não dentro. Negar uma parte que já é negativa apaga o não que estava lá.",
+   "formulas": [
+    "negação de p ou q = não p e não q",
+    "negação de não p = p"
+   ],
+   "simbolos": [
+    [
+     "p e q",
+     "nomes curtos para as duas partes da frase, para não ter de reescrever tudo a cada linha"
+    ],
+    [
+     "disjunção",
+     "nome técnico da ligação ou"
+    ],
+    [
+     "conjunção",
+     "nome técnico da ligação e"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Separe a frase em duas partes",
+    "conta": "p = Maria não faz o curso de Polímeros | q = Júlia faz o curso de Silvicultura | frase: p ou q",
+    "porque": "A palavra ou é o que liga as duas partes. Dando um nome curto a cada uma, fica possível aplicar o modelo do enunciado sem se perder nas palavras.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Aplique o modelo dado no exemplo",
+    "conta": "negação de p ou q = não p e não q",
+    "porque": "No exemplo do cachorro, a negação trocou o ou por e e pôs um não em cada uma das duas partes. É esse mesmo molde que vale aqui.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Negue a primeira parte, que já vinha negativa",
+    "conta": "não p = o contrário de Maria NÃO faz Polímeros = Maria FAZ o curso de Polímeros",
+    "porque": "O contrário de não fazer é fazer. Dois nãos em cima da mesma afirmação se cancelam, então o não desaparece em vez de se acumular.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Negue a segunda parte",
+    "conta": "não q = Júlia NÃO faz o curso de Silvicultura",
+    "porque": "Essa parte vinha afirmativa, então negar é acrescentar o não, como no exemplo do cachorro e da alface.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte as duas negações com o conectivo e",
+    "conta": "Maria faz o curso de Polímeros e Júlia não faz o curso de Silvicultura",
+    "porque": "O modelo pede as duas partes negadas ligadas por e. Mudar só uma parte, ou manter o ou, deixaria a frase longe de ser a negação.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — Maria faz o curso de Polímeros e Júlia não faz o curso de Silvicultura.",
+  "checagem": "Uma negação tem de ser verdadeira exatamente quando a frase original é falsa. Teste dois cenários. Cenário 1: Maria não faz Polímeros. A frase original já fica verdadeira só por isso (é um ou). Olhe a alternativa B nesse cenário: ela começa dizendo que Maria FAZ Polímeros, então é falsa. Verdadeira contra falsa, como tem de ser. Cenário 2: Maria faz Polímeros e Júlia não faz Silvicultura. Aí as duas partes da original são falsas, e um ou com as duas partes falsas é falso. A alternativa B, nesse mesmo cenário, afirma exatamente isso e é verdadeira. Os dois cenários se opõem nos dois casos, que é a marca da negação.",
+  "erradas": {
+   "A": "Troca o ou pelo e e nega só a primeira parte. A segunda fica como veio do enunciado, Júlia faz Silvicultura, quando deveria ter virado Júlia não faz. É metade do trabalho feito.",
+   "C": "Nega as duas partes certinho, mas esquece de trocar o conectivo e deixa o ou. O resultado não é a negação: existem cenários em que essa frase e a original são verdadeiras ao mesmo tempo, por exemplo Maria fazendo Polímeros e Júlia fazendo Silvicultura.",
+   "D": "Troca o ou pelo e e nega só a segunda parte. Mantém o Maria não faz que já vinha escrito, sem perceber que ele também precisava ser negado, virando Maria faz.",
+   "E": "Mexe de leve só na segunda parte e deixa o conectivo ou de pé. É praticamente a frase original com um retoque, e não o contrário dela."
+  },
+  "armadilha": "Manter o não de Maria não faz e marcar a alternativa D: a primeira parte já chega negada, e negá-la apaga o não: Maria faz.",
+  "essencial": {
+   "pede": "Qual alternativa é a negação de 'Maria não faz Polímeros ou Júlia faz Silvicultura'.",
+   "chave": "Negar um 'ou': trocar por 'e' e negar cada parte, como no exemplo do cachorro e da alface.",
+   "cuidado": "A primeira parte já vem com 'não'; negá-la apaga o 'não' e vira 'Maria faz'."
+  }
+ },
+ "2771d2fc": {
+  "antes": {
+   "texto": "O enunciado dá a definição inteira, e ela tem duas exigências. A frase precisa ser declarativa, ou seja, precisa AFIRMAR alguma coisa (pergunta e exclamação estão fora). E precisa ter um único valor lógico: ou é verdadeira, ou é falsa, e isso tem de estar decidido, sem depender de mais nada. Repare no que a definição não exige: ela não exige que a frase seja verdadeira. Uma afirmação falsa é proposição do mesmo jeito, porque falso também é um valor lógico.",
+   "formulas": [
+    "proposição = frase declarativa + valor lógico único (V ou F)"
+   ],
+   "simbolos": [
+    [
+     "V e F",
+     "Verdadeiro e Falso, os dois únicos valores lógicos que uma proposição pode ter"
+    ],
+    [
+     "sentença aberta",
+     "frase com letra solta (x, y) cujo valor de verdade muda conforme o número que se põe no lugar da letra"
+    ],
+    [
+     "1/3",
+     "um terço, ou seja, o número 1 dividido por 3"
+    ],
+    [
+     "x²",
+     "x elevado ao quadrado, isto é, x multiplicado por ele mesmo"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escreva os dois filtros da definição",
+    "conta": "1) ser frase declarativa | 2) ter um único valor lógico, V ou F",
+    "porque": "A definição do enunciado pede duas coisas ao mesmo tempo: ser frase declarativa e ter um valor lógico único. Quem falhar em qualquer uma das duas está fora.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Corte as frases que não afirmam nada",
+    "conta": "Vamos estudar? é pergunta | Parabéns! é exclamação",
+    "porque": "Pergunta não afirma, pede informação. Exclamação exprime emoção. Não dá para dizer que uma pergunta é verdadeira nem que é falsa, então nenhuma das duas tem valor lógico.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Corte a sentença aberta",
+    "conta": "x = 1 e y = 1: 1 + 1 = 2 > 3 é falso | x = 5 e y = 0: 5 + 0 = 5 > 3 é verdadeiro",
+    "porque": "O valor de verdade dessa frase muda conforme os números que você escolhe para x e y. A definição exige um valor ÚNICO, e aqui ele é indefinido enquanto as letras estiverem soltas.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Corte a expressão que não é frase",
+    "conta": "x² + 5x + 6 — não tem sinal de igual nem de desigualdade",
+    "porque": "Isso é apenas uma expressão algébrica, um cálculo a ser feito. Sem um sinal de comparação ela não afirma nada sobre nada, então não há o que julgar como verdadeiro ou falso.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Teste a alternativa que sobrou",
+    "conta": "1/3 + 1/2 = 2/6 + 3/6 = 5/6 | 5/6 ≠ 2/5",
+    "porque": "Para somar frações com denominadores 3 e 2, iguala-se o de baixo em 6: um terço vira 2/6 e um meio vira 3/6, somando 5/6. Como o resultado não é 2/5, a frase é falsa — e ter valor F é ter valor lógico, o que a definição aceita.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conclua pela definição, não pelo resultado da conta",
+    "conta": "frase declarativa com valor lógico F: é proposição",
+    "porque": "A alternativa cumpre as duas exigências: afirma algo e esse algo está decidido como falso. Nenhuma outra alternativa cumpre as duas.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — a igualdade 1/3 + 1/2 = 2/5, que é uma afirmação falsa e, por isso mesmo, uma proposição.",
+  "checagem": "Teste a definição pelo avesso. Reescreva a alternativa D com a soma certa: 1/3 + 1/2 = 5/6. Ela continua sendo proposição, só que agora com valor V. Se trocar V por F não muda nada na classificação, então o que decide é a FORMA da frase, não o resultado da conta. Agora faça o contrário com a alternativa C: escolha x = 1 e y = 1 e depois x = 5 e y = 0; a mesma frase muda de F para V. Esse é exatamente o comportamento que a definição proíbe.",
+  "erradas": {
+   "A": "Vamos estudar? é frase interrogativa. Ela pede uma resposta, não afirma um fato, e não existe sentido em chamá-la de verdadeira ou falsa. Quem marca costuma se prender ao trecho sentido completo da definição e deixar passar a palavra declarativa.",
+   "B": "Parabéns! exprime um sentimento, não um fato verificável. Como não afirma nada sobre o mundo, não há nada para julgar como V ou F. É o mesmo descuido da alternativa A, agora numa exclamação.",
+   "C": "Parece a candidata mais natural por estar escrita em linguagem matemática e trazer um sinal de desigualdade. Só que x e y continuam soltos: o valor lógico depende dos números escolhidos, e a definição exige um valor único e já decidido.",
+   "E": "É só uma expressão algébrica, sem sinal de igual nem de desigualdade, então não afirma coisa alguma. Quem marca confunde estar escrito com símbolos matemáticos com estar afirmando algo."
+  },
+  "armadilha": "Descartar a igualdade 1/3 + 1/2 = 2/5 por ser falsa e marcar x + y > 3, alternativa C: proposição não precisa ser verdadeira, só ter um único valor lógico, e a frase falsa tem valor F.",
+  "essencial": {
+   "pede": "Qual alternativa é uma proposição: frase declarativa com um único valor lógico.",
+   "chave": "Cortar pergunta, exclamação, sentença aberta e expressão sem igualdade; sobra a frase que afirma algo decidido.",
+   "cuidado": "A proposição pode ser falsa: uma conta errada tem valor lógico F, e F é um valor válido."
+  }
+ },
+ "86d8ea24": {
+  "antes": {
+   "texto": "Esta questão dá regras de ordem: quem tem de vir antes de quem. O primeiro cuidado é na tradução. Não é possível realizar A antes de B quer dizer que B vem antes de A, e nada mais. Depois disso, o jogo é encaixar cinco trabalhos em cinco posições numeradas de 1 a 5, um em cada, respeitando todas as regras ao mesmo tempo. Quando a posição de alguém já está fixada, comece por ela: posição fixa é o dado mais forte da questão.",
+   "formulas": [
+    "B antes de A, D antes de A, C antes de E, E na posição 3"
+   ],
+   "simbolos": [
+    [
+     "posição 1, 2, 3, 4, 5",
+     "a ordem em que os cinco trabalhos são feitos; cada posição recebe um único trabalho"
+    ],
+    [
+     "antes de",
+     "ocupa uma posição de número menor"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Traduza as quatro condições",
+    "conta": "B antes de A | D antes de A | C antes de E | E na posição 3",
+    "porque": "Não é possível fazer A antes de B é a mesma coisa que B vem antes de A. E o trabalho E só pode ser feito depois do C quer dizer que C vem antes de E. Traduzidas assim, todas as regras falam a mesma língua.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Encaixe o C usando a posição fixa do E",
+    "conta": "E = posição 3 | C = posição 1 ou 2",
+    "porque": "Se C tem de vir antes de E, e E está no terceiro lugar, sobram para o C apenas os lugares 1 e 2. Com isso, uma das duas primeiras posições já está comprometida.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Mostre que A não cabe na quarta posição",
+    "conta": "A na posição 4: B, D e C nas posições 1 e 2 | três trabalhos para dois lugares",
+    "porque": "A precisa ter B e D antes dele. Se A ficasse em 4, B e D teriam de estar em 1 ou 2, porque a posição 3 já é do E. Só que o C também precisa de 1 ou 2. São três trabalhos disputando dois lugares, o que é impossível.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Conclua a posição do A e liste as ordens possíveis",
+    "conta": "A = posição 5 | B C E D A | C B E D A | C D E B A | D C E B A",
+    "porque": "Descartadas as posições 1 e 2 (A teria de vir depois de dois trabalhos) e a 4, sobra só a 5 para o A. Com A em 5, C em 1 ou 2 e E em 3, os outros dois trabalhos preenchem os lugares que restam, e dá para escrever todas as possibilidades.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Olhe quem ocupa a quarta posição em cada ordem",
+    "conta": "quarta posição nas quatro ordens: D, D, B, B",
+    "porque": "A pergunta é só sobre o quarto trabalho. Nas quatro ordens válidas, o quarto lugar fica com o trabalho D em duas e com o trabalho B nas outras duas, e nunca com outro: alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — o quarto trabalho só pode ser o B ou o D.",
+  "checagem": "Faça o teste nos dois sentidos. Primeiro, pegue a ordem C D E B A e confira as quatro regras uma a uma: B (4.º) vem antes de A (5.º), vale; D (2.º) vem antes de A (5.º), vale; C (1.º) vem antes de E (3.º), vale; E está no terceiro lugar, vale. Logo o B realmente pode ser o quarto. Agora a ordem B C E D A mostra o D no quarto lugar, também respeitando tudo. Como as duas letras aparecem em ordens legítimas, nenhuma alternativa que diga só pode ser uma delas se sustenta.",
+  "erradas": {
+   "A": "Quem descobre que o trabalho A tem de vir depois do B e do D conclui, com razão, que ele é o último dos três. O tropeço vem na contagem: contando só os quatro trabalhos que sobram (A, B, C e D), esse último vira o quarto. Mas o trabalho E ocupa o terceiro lugar e empurra tudo: o último lugar é o quinto, não o quarto.",
+   "B": "Resposta de quem monta uma única ordem válida, por exemplo C D E B A, vê o B no quarto lugar e marca. Faltou procurar outra montagem: trocando B e D de papel, sai B C E D A, que também respeita as quatro condições e põe o D no quarto lugar.",
+   "C": "O mesmo erro de parar na primeira tentativa, só que começando por outra ordem: quem monta B C E D A vê o D na quarta posição e conclui que é o único possível. A ordem C D E B A mostra que o B também cabe ali.",
+   "D": "O trabalho A não pode ser o quarto: com B e D antes dele e o C também nas posições 1 ou 2, seriam três trabalhos para dois lugares. E o trabalho D também cabe no 4º lugar, como na ordem B C E D A."
+  },
+  "armadilha": "Esquecer que o trabalho E ocupa o 3º lugar e pôr o trabalho A, que vem depois do B e do D, logo no 4º lugar, marcando a alternativa A; com o E no meio da fila, o último lugar é o 5º.",
+  "essencial": {
+   "pede": "Quem pode ocupar a quarta posição na ordem dos trabalhos.",
+   "chave": "Com E fixo no 3.º lugar, o A não cabe no 4.º; listar as ordens válidas e ver quem fica em 4.º.",
+   "cuidado": "Montar uma só ordem válida engana: há ordens com B e ordens com D na quarta posição."
+  }
+ },
+ "P3841cbe": {
+  "antes": {
+   "texto": "A figura é uma malha de ruas, e todos os quadradinhos têm o mesmo tamanho. Como a questão só compara os três caminhos entre si, você pode chamar o lado de cada quadradinho de 1 e contar quadradinhos em vez de metros. A distância percorrida é a soma de todos os trechos retos do caminho, e ninguém corta na diagonal, porque as ruas são perpendiculares.",
+   "formulas": [
+    "distância percorrida = soma dos comprimentos de todos os trechos do caminho",
+    "adotando lado 1 para cada quadradinho, cada trecho vale o número de quadradinhos que ele atravessa"
+   ],
+   "simbolos": [
+    [
+     "X",
+     "o condomínio, ponto de partida dos três moradores"
+    ],
+    [
+     "Y",
+     "a entrada do parque, ponto de chegada"
+    ],
+    [
+     "a, b e c",
+     "os comprimentos dos caminhos vermelho, laranja e azul, nessa ordem"
+    ],
+    [
+     "ortogonais",
+     "que se cruzam formando ângulo de 90°"
+    ]
+   ]
+  },
+  "pista": "Adote 1 para o lado do quadradinho. Percorra cada cor com o dedo, anotando quantos quadradinhos cada trecho reto atravessa, e só some no final. Não compare no olho: na malha, dois caminhos com desenhos bem diferentes podem ter o mesmo comprimento.",
+  "passos": [
+   {
+    "faz": "Fixe a unidade de medida",
+    "conta": "1 quadradinho = 1 unidade de distância, e todo trecho anda por cima das linhas da malha",
+    "porque": "A figura não traz medidas em metros, e a questão só pede comparação. Chamando o lado do quadradinho de 1, uma resposta em ‘quadradinhos’ já serve para comparar os três.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Meça o caminho vermelho",
+    "conta": "a = 2 + 10 + 8 = 20",
+    "porque": "Saindo de X ele sobe 2 quadradinhos, atravessa 10 para a direita pela rua de cima e depois desce 8 até chegar em Y.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Meça o caminho laranja",
+    "conta": "b = 4 + 4 + 4 + 2 + 2 = 16",
+    "porque": "Saindo de X ele anda 4 para a direita, desce 4, anda 4 para a direita, desce 2 e anda mais 2 para a direita até Y. São cinco trechos retos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Meça o caminho azul",
+    "conta": "c = 6 + 10 = 16",
+    "porque": "Saindo de X ele desce 6 quadradinhos de uma vez e depois anda 10 para a direita até Y. São só dois trechos retos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Compare os três números",
+    "conta": "b = c = 16 < 20 = a",
+    "porque": "Laranja e azul empatam em 16 quadradinhos, e os dois são mais curtos que o vermelho, que gasta 20.",
+    "tipo": "comparar"
+   }
+  ],
+  "resposta": "Alternativa B — b = c < a: os caminhos laranja e azul têm o mesmo comprimento (16 quadradinhos) e os dois são menores que o vermelho (20 quadradinhos)",
+  "checagem": "Confira sem somar trecho por trecho. De X até Y há 10 quadradinhos de diferença na horizontal e 6 na vertical. Qualquer caminho que só ande para a direita e para baixo gasta exatamente 10 + 6 = 16, nem mais nem menos. O laranja e o azul só andam nesses dois sentidos, então os dois têm de medir 16. O vermelho sobe 2 antes de começar e depois precisa descer esses 2 de volta: 16 + 2 + 2 = 20. Bate com a contagem.",
+  "erradas": {
+   "A": "Supõe que, por usarem as mesmas ruas da malha, os três caminhos têm de ter o mesmo comprimento. Isso vale só para caminhos que nunca voltam atrás; o vermelho sobe 2 quadradinhos e depois tem de descer esses mesmos 2, gastando 4 a mais.",
+   "C": "O azul e o laranja têm o mesmo comprimento: c = 6 + 10 = 16 e b = 4 + 4 + 4 + 2 + 2 = 16. Então c < b é falso.",
+   "D": "Laranja e azul empatam: b = 16 e c = 16, então b < c é falso. E o vermelho mede a = 2 + 10 + 8 = 20, diferente de c.",
+   "E": "O azul e o laranja empatam, c = 16 e b = 16, e o vermelho mede a = 2 + 10 + 8 = 20, diferente de b. Então a = b é falso."
+  },
+  "armadilha": "Achar que todo caminho pela malha de X até Y mede o mesmo e marcar a = b = c, alternativa A: o vermelho sobe 2 quadradinhos antes de descer e por isso mede 20, e não 16.",
+  "alerta": "",
+  "nota_dif": "Eu daria 3. Depois que a malha é lida, a conta é soma de inteiros pequenos e a comparação é direta; a única exigência real é paciência para contar os quadradinhos sem pular nenhum.",
+  "essencial": {
+   "pede": "Como se comparam as distâncias a, b e c percorridas pelos três moradores de X até Y.",
+   "chave": "Adotar o quadradinho como unidade, somar os trechos de cada cor e só então comparar os totais.",
+   "cuidado": "Zigue-zague sem voltar atrás não aumenta a distância; o vermelho sobe 2 e depois precisa descer esses 2."
+  }
+ },
+ "Ea192016": {
+  "antes": {
+   "texto": "Esta questão não pede fórmula: pede que você execute um conjunto de instruções do mesmo jeito que um computador faria, sem pular linha. Cada volta do loop retira um número da lista original e o põe no fim da lista embaralhada. A posição do número retirado depende de duas coisas que mudam a cada volta: quantos números ainda restam e qual é o maior deles. Como a lista encolhe de um em um, o loop roda exatamente 7 vezes.",
+   "formulas": [
+    "d = quantidade de números que ainda estão na lista original",
+    "D = 50 − maior número ainda na lista",
+    "r = (resto da divisão de D por d) + 1"
+   ],
+   "simbolos": [
+    [
+     "resto",
+     "o que sobra numa divisão entre inteiros: na divisão de 24 por 7, cabem 3 setes (21) e sobram 3, então o resto é 3"
+    ],
+    [
+     "pop(r)",
+     "o comando que retira o r-ésimo elemento da lista original e o manda para o fim da lista embaralhada"
+    ],
+    [
+     "d",
+     "quantos números a lista original ainda tem naquela rodada"
+    ],
+    [
+     "D",
+     "a diferença entre 50 e o maior número que ainda está na lista"
+    ],
+    [
+     "r-ésimo",
+     "o que está na posição de número r, contando da esquerda para a direita"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Entenda a ordem exata das instruções dentro do loop",
+    "conta": "",
+    "porque": "Em cada volta, nesta ordem: conta-se quantos números restam (d); calcula-se D = 50 − o maior número que ainda está na lista; acha-se o resto da divisão de D por d; soma-se 1 a esse resto, e só esse valor final é o r; então pop(r) retira o número que está nessa posição. Pular o +1 muda a resposta inteira, e é a armadilha da questão.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Rodada 1, com a lista (1, 9, 15, 16, 24, 25, 26)",
+    "conta": "d = 7 | D = 50 − 26 = 24 | 24 = 7 × 3 + 3 | r = 3 + 1 = 4",
+    "porque": "d = 7 porque a lista tem 7 números; o maior é 26, então D = 50 − 26. Como 7 × 3 = 21 e 24 − 21 = 3, o resto é 3; somando 1, r = 4, e pop(4) retira o 4º número: 1 (1º), 9 (2º), 15 (3º), 16 (4º). A lista embaralhada estava vazia, então o 16 vai para o início dela.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Rodadas 2 e 3",
+    "conta": "d = 6 | 24 = 6 × 4 + 0 | r = 0 + 1 = 1 | d = 5 | 24 = 5 × 4 + 4 | r = 4 + 1 = 5",
+    "porque": "Rodada 2, lista (1, 9, 15, 24, 25, 26): o maior ainda é 26, então D = 24; a divisão de 24 por 6 é exata (resto 0) e r = 1 retira o 1º número, o 1. Rodada 3, lista (9, 15, 24, 25, 26): D = 24, 5 × 4 = 20 e 24 − 20 = 4, logo r = 5 retira o 5º, o próprio 26.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Rodadas 4 e 5",
+    "conta": "d = 4 | D = 50 − 25 = 25 | 25 = 4 × 6 + 1 | r = 1 + 1 = 2 | d = 3 | 25 = 3 × 8 + 1 | r = 1 + 1 = 2",
+    "porque": "Rodada 4, lista (9, 15, 24, 25): sem o 26, o maior passa a ser 25 e D = 25; resto 1, r = 2 retira o 2º, o 15. Rodada 5, lista (9, 24, 25): o maior ainda é 25; resto 1, r = 2 retira o 2º, o 24.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Rodadas 6 e 7",
+    "conta": "d = 2 | 25 = 2 × 12 + 1 | r = 1 + 1 = 2 | d = 1 | D = 50 − 9 = 41 | 41 = 1 × 41 + 0 | r = 0 + 1 = 1",
+    "porque": "Rodada 6, lista (9, 25): D = 25, resto 1, r = 2 retira o 2º, o 25. Rodada 7, lista (9): o maior agora é o 9, D = 41, e todo número dividido por 1 tem resto 0, então r = 1 retira o 9 e a lista fica vazia, encerrando o loop.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Leia a lista embaralhada na ordem em que os números saíram",
+    "conta": "(16, 1, 26, 15, 24, 25, 9)",
+    "porque": "Cada número retirado foi para o fim da lista embaralhada, então a ordem de saída é a lista impressa: alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — a lista embaralhada impressa é (16, 1, 26, 15, 24, 25, 9)",
+  "checagem": "Confira cada resto pela prova real da divisão, que troca a divisão por uma multiplicação: o resto está certo quando d × quociente + resto devolve o D daquela rodada, e o resto é menor que d. Rodada 1: 7 × 3 + 3 = 24. Rodada 2: 6 × 4 + 0 = 24. Rodada 3: 5 × 4 + 4 = 24. Rodada 4: 4 × 6 + 1 = 25. Rodada 5: 3 × 8 + 1 = 25. Rodada 6: 2 × 12 + 1 = 25. Rodada 7: 1 × 41 + 0 = 41. Todos devolvem o D certo, então nenhum resto foi anotado errado — e é o resto da rodada 5 que decide se o 24 sai antes do 25, que é onde a alternativa C se separa da correta. Some a isso uma conferência de estrutura: os sete números originais aparecem uma vez cada na lista impressa, sem repetição e sem sumiço.",
+  "erradas": {
+   "B": "Diverge na rodada 4. Com a lista (9, 15, 24, 25), o resto da divisão de 25 por 4 é 1, e quem esquece de somar 1 usa r = 1 e retira o 9. Com o +1, r = 2 e quem sai é o 15. Por isso nesta alternativa o 9 aparece em 4º lugar e o 15 vai parar no fim.",
+   "C": "Diverge na rodada 5. Com a lista (9, 24, 25), D = 25 e o resto da divisão de 25 por 3 é 1, logo r = 2 e sai o 24, não o 25.",
+   "D": "Na rodada 4, com a lista (9, 15, 24, 25), D = 25 e 25 = 4 × 6 + 1: resto 1, r = 2, e sai o 15, não o 24.",
+   "E": "Começa com o mesmo erro da alternativa B: na rodada 4 retira o 9 sem somar 1 ao resto. Depois, com a lista (15, 24, 25) que sobraria, D = 25 e o resto da divisão de 25 por 3 é 1, dando r = 2 e a saída do 24, mas a alternativa tira o 25."
+  },
+  "armadilha": "Pular o \"aumente o valor de r em 1\" na rodada 4: com a lista (9, 15, 24, 25), o resto 1 fica r = 1, sai o 9 em vez do 15, e a lista termina como a da alternativa B.",
+  "essencial": {
+   "pede": "A lista embaralhada depois de executar o loop até esvaziar a lista original.",
+   "chave": "A cada volta, recalcular d e o maior da lista: r = resto da divisão de (50 − maior) por d, mais 1.",
+   "cuidado": "Não pule o 'aumente r em 1': sem ele sai sempre o elemento anterior ao correto."
+  }
+ },
+ "7c7b8cac": {
+  "antes": {
+   "texto": "O polinômio x³ + ax² + bx − 5 tem a e b reais, ou seja, todos os coeficientes são números comuns. Nessa situação, se um número complexo é raiz, o conjugado dele também é raiz obrigatoriamente. Isso já entrega duas das três raízes. A terceira sai de um atalho: multiplicando as três raízes de um polinômio de grau 3 da forma x³ + px² + qx + r, o resultado é sempre −r.",
+   "formulas": [
+    "se m + ni é raiz e os coeficientes são reais, então m − ni também é raiz",
+    "produto das três raízes de x³ + px² + qx + r = −r",
+    "(m + ni) × (m − ni) = m² + n²"
+   ],
+   "simbolos": [
+    [
+     "i",
+     "unidade imaginária: o número cujo quadrado vale −1"
+    ],
+    [
+     "conjugado",
+     "o mesmo número complexo com o sinal da parte que tem i invertido: o conjugado de 2 + i é 2 − i"
+    ],
+    [
+     "a + b",
+     "a soma dos dois coeficientes desconhecidos, que é o que a questão pede no fim"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escreva a raiz conjugada",
+    "conta": "conjugado de 2 + i = 2 − i",
+    "porque": "O conjugado troca o sinal da parte com i. Como a e b são reais (o enunciado diz isso), raiz complexa aparece sempre em dupla com a conjugada: 2 − i também é raiz.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Multiplique as duas raízes complexas",
+    "conta": "(2 + i) × (2 − i) = 2² − i² = 4 − (−1) = 4 + 1 = 5",
+    "porque": "É o produto da soma pela diferença, que dá o quadrado do primeiro menos o quadrado do segundo. Como i² = −1, o menos vira mais e o resultado sai real.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use o produto das três raízes para achar a terceira",
+    "conta": "(2 + i)(2 − i) × r = −(−5)/1 → 5 × r = 5 → r = 5/5 → r = 1",
+    "porque": "Pelas relações de Girard, em x³ + ax² + bx − 5 (coeficiente de x³ igual a 1) o produto das três raízes é o termo independente com o sinal trocado, −(−5)/1 = 5. O produto das duas complexas já é 5 (passo anterior), e r é a terceira raiz.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Substitua a terceira raiz no polinômio",
+    "conta": "1³ + a × 1² + b × 1 − 5 = 0 → 1 + a + b − 5 = 0 → a + b = 5 − 1 = 4",
+    "porque": "Se 1 é raiz, trocar x por 1 tem de dar zero. Nessa conta a e b aparecem somados, que é o que a questão pede: a + b = 4, alternativa E.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confira achando a e b separados",
+    "conta": "(2 + i) + (2 − i) + 1 = 5 = −a → a = −5 | (2 + i)(2 − i) + (2 + i) × 1 + (2 − i) × 1 = 5 + 4 = 9 = b | a + b = −5 + 9 = 4",
+    "porque": "É o mesmo resultado por outro caminho (relações de Girard): a soma das raízes é o coeficiente de x² com o sinal trocado (−a), e a soma dos produtos dois a dois, os três pares possíveis, é o coeficiente de x (b).",
+    "tipo": "calcular"
+   }
+  ],
+  "resposta": "Alternativa E — a + b = 4.",
+  "checagem": "Com a = −5 e b = 9 o polinômio fica x³ − 5x² + 9x − 5. Teste x = 1: 1 − 5 + 9 − 5 = 0, confirmado. E a fatoração fecha: (x − 1) × (x² − 4x + 5) = x³ − 5x² + 9x − 5, sendo que x² − 4x + 5 = 0 tem exatamente as raízes 2 + i e 2 − i.",
+  "erradas": {
+   "A": "7 não confere: as raízes são 2 + i, 2 − i e 1, o que dá a = −5 e b = 5 + 4 = 9. Então a + b = 4.",
+   "B": "5 sai de parar na conta do produto das raízes, que dá 5, e marcar esse valor. O 5 é o produto das três raízes, não a soma a + b.",
+   "C": "8 sai de acertar b = 9, mas usar só a raiz real na soma das raízes: −a = 1, a = −1 e −1 + 9 = 8. As duas complexas também entram: (2 + i) + (2 − i) + 1 = 5, então a = −5.",
+   "D": "6 não confere: trocando x pela terceira raiz, 1, sai 1 + a + b − 5 = 0, ou seja, a + b = 4, e não 6."
+  },
+  "armadilha": "Na soma das raízes, usar só a raiz real: −a = 1 dá a = −1 e a + b = −1 + 9 = 8 (alternativa C). As duas raízes complexas também entram: (2 + i) + (2 − i) + 1 = 5, então a = −5 e a + b = 4.",
+  "essencial": {
+   "pede": "Qual é o valor de a + b, sabendo que 2 + i é raiz do polinômio com a e b reais.",
+   "chave": "A conjugada 2 − i também é raiz; o produto das raízes dá a terceira, 1, e P(1) = 0 mostra a + b.",
+   "cuidado": "Substituir 2 + i direto leva a contas com i à toa; com a raiz 1, a e b aparecem já somados."
+  }
+ },
+ "d6793422": {
+  "antes": {
+   "texto": "Uma equação de grau 5 tem sempre 5 raízes, contando as repetidas. Dizer que 1 é raiz de multiplicidade 3 quer dizer que o 1 ocupa três dessas cinco vagas. Sobram duas raízes para descobrir, e há dois atalhos que dispensam a divisão de polinômios: a soma de todas as raízes e o produto de todas as raízes podem ser lidos direto nos coeficientes. Com a soma e o produto das duas raízes que faltam, monta-se uma equação do 2.º grau que entrega as duas.",
+   "formulas": [
+    "soma das raízes = −(coeficiente de x⁴)/(coeficiente de x⁵)",
+    "produto das raízes, em grau 5 = −(termo independente)/(coeficiente de x⁵)",
+    "dois números de soma S e produto P são as raízes de t² − S t + P = 0"
+   ],
+   "simbolos": [
+    [
+     "raiz de multiplicidade 3",
+     "a mesma raiz contada três vezes; aqui o 1 ocupa três das cinco vagas"
+    ],
+    [
+     "i",
+     "unidade imaginária: i² = −1, e também (−i)² = −1"
+    ],
+    [
+     "t",
+     "letra auxiliar usada só para montar a equação do 2.º grau das duas raízes que faltam"
+    ],
+    [
+     "termo independente",
+     "o número solto do polinômio, aquele que não tem x junto; aqui é −1"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Liste as cinco raízes",
+    "conta": "raízes: 1, 1, 1, x1, x2",
+    "porque": "Grau 5 significa 5 raízes contando repetições. A multiplicidade 3 do número 1 ocupa três vagas, então faltam exatamente duas.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Use a soma das raízes",
+    "conta": "soma = −(−3)/1 = 3 → 1 + 1 + 1 + x1 + x2 = 3 → x1 + x2 = 3 − 3 = 0",
+    "porque": "O coeficiente de x⁴ é −3 e o de x⁵ é 1. A soma das raízes é esse −3 com o sinal trocado. Como os três uns já somam 3, as duas que faltam precisam somar 0.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use o produto das raízes",
+    "conta": "produto = −(−1)/1 = 1 → 1 × 1 × 1 × x1 × x2 = 1 → x1 × x2 = 1",
+    "porque": "Em grau ímpar, o produto das raízes é o termo independente com o sinal trocado, dividido pelo coeficiente do maior grau. Aqui: −(−1)/1 = 1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte a equação do 2.º grau com essa soma e esse produto",
+    "conta": "t² − 0 × t + 1 = 0 → t² + 1 = 0",
+    "porque": "Dois números de soma S e produto P são exatamente as raízes de t² − S t + P = 0. Com S = 0 o termo do meio some, e com P = 1 sobra o +1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva t² + 1 = 0",
+    "conta": "t² = −1 → t = ±i",
+    "porque": "Nenhum número real ao quadrado dá negativo; nos complexos, i² = −1 e (−i)² = (−1)² × i² = −1. As raízes que faltam são −i e +i. Alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — as outras raízes são −i e +i.",
+  "checagem": "Jogue i dentro da equação e veja se zera. Lembrando que i² = −1, i³ = −i e i⁴ = 1: i⁵ − 3i⁴ + 4i³ − 4i² + 3i − 1 = i − 3 − 4i + 4 + 3i − 1. Parte sem i: −3 + 4 − 1 = 0. Parte com i: 1 − 4 + 3 = 0. Deu zero inteiro, então i é raiz mesmo.",
+  "erradas": {
+   "A": "Testa só a soma e para por aí. O par (−1 − i) e (1 + i) realmente soma 0, o que parece confirmar. Mas o produto fica (−1 − i) × (1 + i) = −2i, e a questão exige produto igual a 1. Soma certa com produto errado não serve.",
+   "B": "(1 − i)² = −2i é um número só. E duas raízes iguais a 1 − i somariam 2 − 2i, mas as que faltam somam 3 − 3 = 0.",
+   "D": "Faz a divisão do polinômio por (x − 1)³ e troca o sinal do número solto, chegando a x² − 1 = 0 em vez de x² + 1 = 0, o que daria x = −1 e x = +1. O par passa no teste da soma (−1 + 1 = 0) e reprova no do produto: (−1) × (+1) = −1, e não 1. Além disso, se +1 fosse raiz de novo, o 1 teria multiplicidade 4, contrariando o enunciado.",
+   "E": "1 − i e 1 + i somam 2 e multiplicam 2. As duas raízes que faltam somam 3 − 3 = 0 e têm produto 1: são −i e +i."
+  },
+  "armadilha": "Conferir só a soma e marcar a alternativa A: (−1 − i) + (1 + i) = 0 parece servir, mas o produto dá (−1 − i) × (1 + i) = −2i, e as duas raízes que faltam precisam de produto 1.",
+  "essencial": {
+   "pede": "Quais são as duas raízes que faltam, além da raiz 1 de multiplicidade 3.",
+   "chave": "As duas raízes restantes têm soma 0 e produto 1, logo são as raízes de t² + 1 = 0.",
+   "cuidado": "Conferir só a soma não basta: mais de um par soma 0; o produto igual a 1 separa o par certo."
+  }
+ },
+ "94e59d9f": {
+  "antes": {
+   "texto": "Premissa é uma afirmação aceita como ponto de partida. Conclusão é a afirmação tirada das premissas, normalmente anunciada por portanto, logo ou então. Silogismo é o modelo clássico do raciocínio dedutivo descrito por Aristóteles: duas premissas e uma conclusão que se apoia nas duas juntas. O cartum da prova traz um exemplo pronto: o pinguim pensa três frases e a última começa com portanto. A questão pergunta pela ESTRUTURA, não pela qualidade do raciocínio.",
+   "formulas": [
+    "premissa maior + premissa menor → conclusão"
+   ],
+   "simbolos": [
+    [
+     "premissa",
+     "afirmação aceita como ponto de partida, antes de concluir qualquer coisa"
+    ],
+    [
+     "conclusão",
+     "a afirmação que se tira das premissas, anunciada por portanto, logo ou então"
+    ],
+    [
+     "dedutivo",
+     "raciocínio em que, aceitas as premissas, a conclusão vem por obrigação"
+    ],
+    [
+     "→",
+     "leva a, resulta em"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Separe as frases do balão do pinguim",
+    "conta": "1) O pinguim é branco e preto. 2) Alguns filmes antigos são branco e preto. 3) Portanto, alguns pinguins são filmes antigos.",
+    "porque": "O enunciado diz que o cartum exemplifica um silogismo. Então a estrutura pedida está desenhada ali, e o primeiro passo é quebrar o pensamento em frases separadas.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Marque a palavra que anuncia a chegada",
+    "conta": "portanto — é ela que separa as premissas da conclusão",
+    "porque": "A palavra portanto é a placa que separa o que foi dado do que foi concluído. Tudo o que vem antes dela é ponto de partida; o que vem depois é o resultado do raciocínio.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte os dois lados",
+    "conta": "2 frases antes do portanto + 1 frase depois = 2 premissas e 1 conclusão",
+    "porque": "Essa contagem é exatamente a descrição da estrutura que a questão pede: as frases de partida são as premissas e a frase de chegada é a conclusão.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Compare com as alternativas",
+    "conta": "uma premissa: não | três premissas: não | nenhuma conclusão: não | duas premissas e uma conclusão: sim",
+    "porque": "Só uma alternativa tem o número de premissas e de conclusões que o cartum mostra: a alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — duas premissas e uma conclusão que se segue delas.",
+  "checagem": "Teste a contagem em outro silogismo, o mais conhecido de todos: Todo homem é mortal (primeira premissa) e Sócrates é homem (segunda premissa), portanto Sócrates é mortal (conclusão). São duas frases de partida e uma de chegada, a mesma contagem do cartum. E repare por que duas premissas são necessárias: uma sozinha não liga Sócrates à mortalidade. É a segunda frase que faz a ponte entre as duas pontas.",
+  "erradas": {
+   "A": "Conta uma só frase de partida. No cartum há duas antes do portanto, e as duas são necessárias: a 1ª liga pinguim a branco e preto, a 2ª liga branco e preto a filme antigo; sem uma delas, nada ligaria pinguim a filme antigo.",
+   "B": "Troca os papéis: toma uma frase como ponto de partida e as outras duas como resultados. No cartum, só a terceira frase vem depois do portanto; as duas primeiras são dadas, não tiradas de outra frase.",
+   "D": "Acerta o número de premissas e para antes do portanto, ignorando a terceira frase do balão. Sem conclusão não existe raciocínio nenhum, apenas duas afirmações soltas lado a lado.",
+   "E": "Conta as três frases do balão como se todas fossem ponto de partida. O detalhe que desmente isso está escrito no próprio cartum: a terceira frase começa com portanto, palavra que só aparece para anunciar conclusão."
+  },
+  "armadilha": "Achar que a frase absurda (alguns pinguins são filmes antigos) não conta como conclusão e marcar duas premissas e nenhuma conclusão, alternativa D: a pergunta é sobre a estrutura, e a frase depois do portanto é a conclusão, mesmo errada.",
+  "essencial": {
+   "pede": "Qual é a estrutura tradicional do silogismo, exemplificada no cartum.",
+   "chave": "Separar as frases do balão pelo 'portanto': antes dele são premissas, depois é a conclusão.",
+   "cuidado": "A conclusão do cartum é absurda de propósito; a questão é sobre a estrutura, não sobre o raciocínio estar certo."
+  }
+ },
+ "b5e37061": {
+  "antes": {
+   "texto": "A tabela tem 2 linhas e 13 colunas e guarda as 26 letras do alfabeto, uma em cada célula. Cada coluna forma um casal: a letra de cima e a letra de baixo trocam de lugar entre si. Isso vale nos dois sentidos, então codificar e decodificar são exatamente a mesma operação — aplicar a troca duas vezes devolve a letra original. O trabalho da questão está quase todo em montar a tabela certa; depois disso é só substituir letra por letra.",
+   "formulas": [
+    "letra da 1.ª linha ↔ letra da 2.ª linha da mesma coluna",
+    "aplicar a troca duas vezes devolve a letra de partida"
+   ],
+   "simbolos": [
+    [
+     "↔",
+     "seta de mão dupla: as duas letras trocam entre si, tanto de cima para baixo quanto de baixo para cima"
+    ],
+    [
+     "1.ª linha e 2.ª linha",
+     "a linha de cima e a linha de baixo da tabela; a coluna é o que liga as duas"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Preencha as seis primeiras células da 1.ª linha",
+    "conta": "células 1 a 6: F, A, T, E, C, B",
+    "porque": "F, A, T, E, C vêm escritos no enunciado. A 6.ª célula recebe a primeira letra do alfabeto ainda não usada: o A já está na tabela, então a vez é do B.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Complete da 7.ª até a 13.ª célula da 1.ª linha",
+    "conta": "células 7 a 13: D, G, H, I, J, K, L",
+    "porque": "Segue o alfabeto a partir do C, pulando as letras já usadas. C, E e F já estão na tabela, então entram D, depois G, H, I, J, K, L.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Preencha a 2.ª linha com as 13 letras restantes",
+    "conta": "2.ª linha: M, N, O, P, Q, R, S, U, V, W, X, Y, Z",
+    "porque": "Sobram exatamente 13 letras, colocadas em ordem alfabética. Repare no salto de S para U: o T já tinha sido usado na 3.ª célula da 1.ª linha.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva os casais, coluna por coluna",
+    "conta": "F↔M, A↔N, T↔O, E↔P, C↔Q, B↔R, D↔S, G↔U, H↔V, I↔W, J↔X, K↔Y, L↔Z",
+    "porque": "Essa lista de 13 casais é a tabela toda. Com ela na mão, cada letra da mensagem tem um único substituto.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Teste a tabela no exemplo da prova",
+    "conta": "B O A P R O V A → R T N E B T H N",
+    "porque": "Bateu com o RTNEBTHN do enunciado, letra por letra. A tabela está correta e pode ser usada com segurança.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Decodifique a mensagem de João, letra por letra",
+    "conta": "A G A Q N E N B P S P N E B P A S P B → N U N C A P A R E D E A P R E N D E R",
+    "porque": "Como a troca é a mesma nos dois sentidos, basta aplicar os mesmos casais. Separando as palavras: NUNCA PARE DE APRENDER.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escolha a alternativa",
+    "conta": "NUNCAPAREDEAPRENDER = Nunca pare de aprender",
+    "porque": "Acentos, pontuação e espaços foram desconsiderados na hora de cifrar, então basta reinserir os espaços na leitura: alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — a mensagem é Nunca pare de aprender.",
+  "checagem": "Faça o caminho de volta: cifre a alternativa A e veja se dá a mensagem da prova. NUNCAPAREDEAPRENDER, trocado pelos casais, vira A G A Q N E N B P S P N E B P A S P B, igualzinho ao que Maria escreveu. Confira também a contagem: a mensagem cifrada tem 19 letras e Nunca pare de aprender tem 19 letras sem os espaços.",
+  "erradas": {
+   "B": "Decodificar só o começo (A G A Q N vira NUNCA) deixa três alternativas; a 6.ª letra cifrada decide: é E, que faz par com P, começo de pare. Para dizer deixe, ela teria de ser S, já que D↔S.",
+   "C": "Na 6.ª posição, a letra cifrada é E, que faz par com P, começo de pare. Para o recado continuar com faça, ela teria de ser M, já que F↔M.",
+   "D": "Na 1ª posição, a letra cifrada é A, que faz par com N: o recado começa com N. Para começar com Sempre, ela teria de ser D, já que S↔D.",
+   "E": "Na 1ª posição, a letra cifrada é A, que vira N, e não D, que viraria S: o recado começa com Nunca. E na 6.ª é E, que vira P; para ter faça, teria de ser M."
+  },
+  "armadilha": "Decodificar só o começo, NUNCA, e escolher pelo sentido entre as três alternativas que começam assim, como a alternativa B (Nunca deixe de estudar). A 6.ª letra cifrada, E, faz par com P e decide por pare.",
+  "essencial": {
+   "pede": "Qual é a mensagem que João obtém ao decodificar o texto cifrado de Maria.",
+   "chave": "Montar a tabela de 13 casais de letras, testá-la em BOA PROVA e trocar cada letra pela do par.",
+   "cuidado": "A 6.ª célula é B, a primeira letra ainda não usada, e não D; errar isso desloca a tabela inteira."
+  }
  }
 }

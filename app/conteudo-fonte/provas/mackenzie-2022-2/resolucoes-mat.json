@@ -821,33 +821,39 @@
    "pista": "Comece pela relação de Henrique com Sandro e veja até onde Cláudio ainda cabe acima de Henrique.",
    "passos": [
     {
-     "faz": "Possíveis valores de S",
-     "conta": "S ≠ 1; S = 3 daria H = 5 e C > 5",
-     "porque": "Não há sexto andar, então S = 2.",
+     "faz": "Traduza as frases com o andar de cada um",
+     "conta": "E < H < C | H = S + 2 | P = E + 2 | S ≠ 1",
+     "porque": "E, S, P, H e C são os andares de Elias, Sandro, Paulo, Henrique e Cláudio. \"Chega após\" quer dizer andar mais alto (<: menor que). \"Henrique ainda sobe 2 andares depois que Sandro chegou\" põe Henrique 2 acima de Sandro; \"assim também ocorre a Paulo quando Elias chega\" põe Paulo 2 acima de Elias. S ≠ 1: Sandro não está no 1º.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Teste Sandro no 3º andar",
+     "conta": "H = 3 + 2 = 5",
+     "porque": "Com Sandro no 3º, Henrique iria ao 5º, o último, e Cláudio, que fica acima de Henrique, não teria andar. Sandro no 4º ou no 5º poria Henrique acima do 5º, que não existe.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Ponha Sandro no 2º andar",
+     "conta": "H = 2 + 2 = 4",
+     "porque": "Sobra Sandro no 2º (o 1º está proibido). Henrique fica 2 andares acima, no 4º, e Cláudio, acima dele, no 5º.",
      "tipo": "calcular"
     },
     {
-     "faz": "Henrique e Cláudio",
-     "conta": "H = 4 → C = 5",
-     "porque": "Cláudio fica acima de Henrique.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Elias e Paulo",
-     "conta": "andares livres: 1 e 3; P = E + 2 → E = 1, P = 3 → alternativa A",
-     "porque": "É a única forma de os dois caberem.",
+     "faz": "Ache Elias e Paulo",
+     "conta": "P = 1 + 2 = 3",
+     "porque": "Sobram os andares 1 e 3; como Paulo fica 2 andares acima de Elias, Elias está no 1º e Paulo no 3º: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 3º andar",
    "checagem": "Leia de baixo para cima: 1º Elias, 2º Sandro, 3º Paulo, 4º Henrique, 5º Cláudio. Henrique (4) está depois de Elias (1) e antes de Cláudio (5); Henrique está 2 acima de Sandro (2); Paulo está 2 acima de Elias (1); Sandro não está no 1º. Todas as frases valem. Confere.",
    "erradas": {
-    "B": "1º andar é o de Elias, não o de Paulo.",
-    "C": "2º andar é o de Sandro.",
-    "D": "5º andar é o de Cláudio, que fica acima de Henrique.",
+    "B": "Inverte a frase de Paulo e põe Elias 2 andares acima dele: com os andares 1 e 3 livres, Paulo ficaria no 1º. O texto diz que Paulo sobe 2 andares depois que Elias chega.",
+    "C": "Com Paulo no 2º, Elias estaria 2 andares abaixo, no 0º, que não existe.",
+    "D": "Com Paulo no 5º, Elias ficaria no 3º; Henrique, acima de Elias, iria ao 4º, e Cláudio, acima de Henrique, não teria andar livre.",
     "E": "4º andar sairia se Sandro pudesse estar no 1º (S = 1, H = 3, E = 2, P = 4); o enunciado proíbe isso."
    },
-   "armadilha": "Esquecer a restrição \"Sandro não tem aulas no 1º andar\", que leva a Paulo no 4º.",
+   "armadilha": "Esquecer que Sandro não está no 1º: com Sandro no 1º, Henrique vai ao 3º, Elias ao 2º, Paulo ao 4º e Cláudio ao 5º, e quem esquece marca o 4º andar, alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "Andar de Paulo.",
@@ -863,12 +869,12 @@
   ],
   "quadro": [
    {
-    "linha": "S = 2, H = 4, C = 5",
-    "nota": "pelas restrições de Henrique"
+    "linha": "H = 2 + 2 = 4",
+    "nota": "Henrique 2 acima de Sandro"
    },
    {
-    "linha": "E = 1, P = 3",
-    "nota": "andares que sobram"
+    "linha": "P = 1 + 2 = 3",
+    "nota": "Paulo 2 acima de Elias"
    }
   ],
   "visual": null,
@@ -881,6 +887,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0043"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

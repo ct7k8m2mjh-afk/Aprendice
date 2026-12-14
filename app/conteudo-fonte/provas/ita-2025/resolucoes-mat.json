@@ -117,7 +117,7 @@
    "antes": {
     "texto": "Cada número complexo é um ponto: 1 = (1, 0), z = (a, 2) e z² = (a² − 4, 4a). Com os três pontos, a área sai do determinante das coordenadas, dividido por 2. Isso dá uma equação do 2º grau em a.",
     "formulas": [
-     "z² = (a + 2i)² = a² − 4 + 4a·i",
+     "z² = (a + 2i)² = a² − 4 + 4ai",
      "área = |D|/2, D = determinante das coordenadas com coluna de 1"
     ],
     "simbolos": [
@@ -135,38 +135,38 @@
    "passos": [
     {
      "faz": "Calcule z²",
-     "conta": "(a + 2i)² = a² + 4a·i + 4i² → a² − 4 + 4a·i",
-     "porque": "i² = −1 faz o 4i² virar −4, que vai para a parte real.",
+     "conta": "(a + 2i)² = a² + 4ai + 4i² → a² − 4 + 4ai",
+     "porque": "No plano de Argand-Gauss, x + yi é o ponto (x, y). Os vértices são 1 = (1, 0), z = (a, 2) e z² = (a² − 4, 4a), porque i² = −1 faz 4i² virar −4, que vai para a parte real.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o determinante",
-     "conta": "D = 1·(2 − 4a) − 0 + 1·(4a² − 2(a² − 4)) → D = 2a² − 4a + 10",
-     "porque": "Linhas (1, 0, 1), (a, 2, 1) e (a² − 4, 4a, 1); desenvolvendo pela primeira linha.",
+     "conta": "D = 1 × (2 − 4a) + 1 × (4a² − 2(a² − 4)) → D = 2 − 4a + 4a² − 2a² + 8 → D = 2a² − 4a + 10",
+     "porque": "A área do triângulo de vértices dados é |D|/2, em que D é o determinante com uma linha (x, y, 1) por vértice: (1, 0, 1), (a, 2, 1) e (a² − 4, 4a, 1). Desenvolvendo pela 1ª linha, cada número dela multiplica o determinante 2 × 2 que sobra ao riscar sua linha e sua coluna, com sinais +, −, +; o termo do meio tem 0 e some.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a área a 200",
      "conta": "(2a² − 4a + 10)/2 = 200 → a² − 2a + 5 = 200 → a² − 2a − 195 = 0",
-     "porque": "Dividir por 2 é a fórmula da área; o 200 passa subtraindo.",
+     "porque": "D = 2a² − 4a + 10 é sempre positivo, então a área é D/2. Dividindo por 2 e passando o 200 subtraindo, sai uma equação do 2º grau.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva e escolha a positiva",
-     "conta": "(a − 15)(a + 13) = 0 → a = 15 ou a = −13 → a = 15",
-     "porque": "O enunciado diz que a é positivo. Alternativa B.",
+     "conta": "Δ = (−2)² − 4 × 1 × (−195) = 784 | a = (2 ± √784)/2 = (2 ± 28)/2 | a = (2 + 28)/2 = 15",
+     "porque": "Fórmula de Bhaskara para x² + bx + c = 0 (coeficiente 1 no x²): x = (−b ± √Δ)/2, com Δ = b² − 4 × 1 × c. Aqui a incógnita é a, com b = −2 e c = −195. O sinal de menos daria (2 − 28)/2 = −13, mas o enunciado diz que a é positivo. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 15",
-   "checagem": "Com a = 15: os pontos são (1, 0), (15, 2) e (221, 60). Vetores (14, 2) e (220, 60): 14·60 − 2·220 = 840 − 440 = 400, e 400/2 = 200.",
+   "checagem": "Com a = 15: os pontos são (1, 0), (15, 2) e (221, 60). Vetores (14, 2) e (220, 60): 14 × 60 − 2 × 220 = 840 − 440 = 400, e 400/2 = 200.",
    "erradas": {
-    "A": "14 não confere: a² − 2a + 5 com a = 14 dá 196 − 28 + 5 = 173, não 200.",
+    "A": "Sai de trocar o vértice 1 = (1, 0) pela origem (0, 0): a área fica (2a² + 8)/2 = a² + 4 = 200, a² = 196, a = 14. Com o vértice certo, 14 dá a² − 2a + 5 = 196 − 28 + 5 = 173, não 200.",
     "C": "16 não confere: 256 − 32 + 5 = 229, não 200.",
     "D": "17 não confere: 289 − 34 + 5 = 260, não 200.",
     "E": "18 não confere: 324 − 36 + 5 = 293, não 200."
    },
-   "armadilha": "Esquecer que i² = −1 em z² e usar (a², 4a) como ponto, ou esquecer de dividir o determinante por 2.",
+   "armadilha": "Usar a origem (0, 0) como vértice no lugar do ponto 1 = (1, 0): a área vira (2a² + 8)/2 = a² + 4 = 200, e a = 14, alternativa A. O vértice é 1 = (1, 0), e a conta certa dá a² − 2a + 5 = 200.",
    "alerta": "",
    "essencial": {
     "pede": "O a positivo que faz o triângulo de vértices 1, z, z² ter área 200.",
@@ -182,23 +182,19 @@
   ],
   "quadro": [
    {
-    "linha": "z² = a² − 4 + 4a·i",
+    "linha": "(a + 2i)² = a² + 4ai + 4i² → a² − 4 + 4ai",
     "nota": "quadrado do complexo"
    },
    {
-    "linha": "D = 2 − 4a + 4a² − 2a² + 8 = 2a² − 4a + 10",
+    "linha": "D = 1 × (2 − 4a) + 1 × (4a² − 2(a² − 4)) → D = 2 − 4a + 4a² − 2a² + 8 → D = 2a² − 4a + 10",
     "nota": "determinante"
    },
    {
-    "linha": "(2a² − 4a + 10)/2 = 200",
+    "linha": "(2a² − 4a + 10)/2 = 200 → a² − 2a + 5 = 200 → a² − 2a − 195 = 0",
     "nota": "área = D/2"
    },
    {
-    "linha": "a² − 2a + 5 = 200 → a² − 2a − 195 = 0",
-    "nota": "200 passa subtraindo"
-   },
-   {
-    "linha": "(a − 15)(a + 13) = 0 → a = 15",
+    "linha": "Δ = (−2)² − 4 × 1 × (−195) = 784 | a = (2 ± √784)/2 = (2 ± 28)/2 | a = (2 + 28)/2 = 15",
     "nota": "raiz positiva"
    }
   ],
@@ -212,7 +208,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P67d9c31b": {
   "n": "7",

@@ -252,7 +252,7 @@
    "antes": {
     "texto": "f aplicada 2023 vezes não se calcula de uma vez: calcule as primeiras iteradas e procure o momento em que os valores começam a se repetir. Depois disso, basta saber se 2023 é par ou ímpar.",
     "formulas": [
-     "f^(1)(0) = f(0); f^(n)(0) = f(f^(n−1)(0))",
+     "f^(1)(0) = f(0) | f^(n)(0) = f(f^(n−1)(0))",
      "i² = −1"
     ],
     "simbolos": [
@@ -270,8 +270,8 @@
    "passos": [
     {
      "faz": "Calcule f^(1)(0) e f^(2)(0)",
-     "conta": "f(0) = 0² + i = i → f(i) = i² + i = −1 + i",
-     "porque": "Cada iterada usa o resultado anterior como entrada de f.",
+     "conta": "f(0) = 0² + i = i | f(i) = i² + i = −1 + i",
+     "porque": "f^(n) é f aplicada n vezes seguidas, não potência: cada iterada usa o resultado anterior como entrada de f. Como i² = −1, f(i) = −1 + i.",
      "tipo": "calcular"
     },
     {
@@ -282,14 +282,14 @@
     },
     {
      "faz": "Calcule f^(4)(0) e veja o ciclo",
-     "conta": "f(−i) = (−i)² + i = −1 + i → repete f^(2)",
-     "porque": "Voltou ao valor de f^(2): a partir daí alterna −1 + i (n par) e −i (n ímpar).",
+     "conta": "f(−i) = (−i)² + i = −1 + i",
+     "porque": "Voltou ao valor de f^(2): daí em diante os valores alternam, −1 + i nas iteradas pares e −i nas ímpares.",
      "tipo": "comparar"
     },
     {
      "faz": "Use a paridade de 2023",
-     "conta": "2023 é ímpar → f^(2023)(0) = −i",
-     "porque": "Para n ≥ 3 ímpar o valor é sempre −i. Alternativa E.",
+     "conta": "f^2023(0) = −i",
+     "porque": "2023 é ímpar, e para n ≥ 3 ímpar o valor é sempre −i. Alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -301,7 +301,7 @@
     "A": "1 − i não confere: os únicos valores que aparecem são i, −1 + i e −i.",
     "C": "−1 − i não confere: os únicos valores do ciclo são i, −1 + i e −i; −1 − i nunca aparece."
    },
-   "armadilha": "Confundir f^(n) com potência de f e tentar elevar algo a 2023, em vez de iterar.",
+   "armadilha": "Errar a paridade: −1 + i é o valor das iteradas pares (n = 2, 4, 6...); quem troca par por ímpar marca i − 1, alternativa B. 2023 é ímpar: −i.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de f aplicada 2023 vezes, começando em 0.",
@@ -317,24 +317,20 @@
   ],
   "quadro": [
    {
-    "linha": "f(0) = i",
-    "nota": "n = 1"
+    "linha": "f(0) = 0² + i = i | f(i) = i² + i = −1 + i",
+    "nota": "n = 1 e n = 2"
    },
    {
-    "linha": "f(i) = i² + i = −1 + i",
-    "nota": "n = 2"
-   },
-   {
-    "linha": "(−1 + i)² + i = −2i + i = −i",
+    "linha": "(−1 + i)² + i = (1 − 2i + i²) + i = (1 − 2i − 1) + i = −i",
     "nota": "n = 3"
    },
    {
-    "linha": "(−i)² + i = −1 + i",
+    "linha": "f(−i) = (−i)² + i = −1 + i",
     "nota": "n = 4: repete"
    },
    {
-    "linha": "2023 ímpar → −i",
-    "nota": "paridade"
+    "linha": "f^2023(0) = −i",
+    "nota": "2023 é ímpar"
    }
   ],
   "visual": null,
@@ -347,7 +343,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P96c925c3": {
   "n": "41",
@@ -1351,50 +1350,49 @@
    "passos": [
     {
      "faz": "Passe z para a forma trigonométrica",
-     "conta": "z = 5 − 5i → |z| = √(25 + 25) = 5√2 | θ = −π/4",
-     "porque": "O ponto (5, −5) está no 4º quadrante, a 45° abaixo do eixo real.",
+     "conta": "|z| = √(5² + (−5)²) = √50 = 5√2 | tg θ = (−5)/5 = −1 → θ = −π/4",
+     "porque": "Na forma trigonométrica, z = |z| × (cos θ + i sen θ). O módulo |z| é a distância do ponto (5, −5) à origem (Pitágoras); o argumento θ é o ângulo desse ponto com o eixo real, com tg θ = parte imaginária/parte real. O ponto está no 4º quadrante, 45° abaixo do eixo: θ = −π/4 (π/4 = 45°).",
      "tipo": "calcular"
     },
     {
      "faz": "Some a potência com a do conjugado",
-     "conta": "z^(2n+1) + z̄^(2n+1) → 2 · (5√2)^(2n+1) · cos((2n + 1)π/4)",
-     "porque": "O conjugado tem o ângulo oposto, então as partes imaginárias se cancelam e sobra o dobro da parte real.",
+     "conta": "z^(2n+1) + z̄^(2n+1) → 2 × (5√2)^(2n+1) × cos((2n + 1)π/4)",
+     "porque": "Pela fórmula de De Moivre, z^k = |z|^k × (cos kθ + i sen kθ): a potência k multiplica o ângulo por k. O conjugado z̄ = 5 + 5i (troca o sinal da parte imaginária) tem o ângulo oposto, então as partes imaginárias se cancelam e sobra o dobro da parte real.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o módulo do cosseno",
-     "conta": "|cos((2n + 1)π/4)| = √2/2 → f(n) = 2 · (5√2)^(2n+1) · √2/2 = √2 · (5√2)^(2n+1)",
-     "porque": "(2n + 1)π/4 é sempre um múltiplo ímpar de π/4, e nesses ângulos o cosseno vale √2/2 ou −√2/2.",
+     "conta": "|cos((2n + 1)π/4)| = √2/2 → f(n) = 2 × (5√2)^(2n+1) × √2/2 = √2 × (5√2)^(2n+1)",
+     "porque": "(2n + 1)π/4 é sempre um múltiplo ímpar de π/4 (45°, 135°, 225°, 315°...), e nesses ângulos o cosseno vale √2/2 ou −√2/2; sem o sinal, √2/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique f(n)",
-     "conta": "√2 · (5√2)^(2n+1) → √2 · 5√2 · ((5√2)²)^n → 10 · 50^n",
-     "porque": "Separe uma potência e junte as outras em pares: (5√2)² = 50 e √2 · 5√2 = 10.",
+     "conta": "(5√2)^(2n+1) = 5√2 × ((5√2)²)^n = 5√2 × 50^n → f(n) = √2 × 5√2 × 50^n = 10 × 50^n",
+     "porque": "Separe uma potência e junte as outras em pares: (5√2)² = 25 × 2 = 50 e √2 × 5√2 = 5 × 2 = 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a PG de n = 1 a 20",
-     "conta": "500 + 25 000 + ... → 500 · (50^20 − 1)/(50 − 1) → 500(50^20 − 1)/49",
-     "porque": "f(1) = 500 e cada termo é 50 vezes o anterior; são 20 termos.",
+     "conta": "500 + 25 000 + ... → 500 × (50^20 − 1)/(50 − 1) → 500(50^20 − 1)/49",
+     "porque": "f(1) = 10 × 50 = 500 e cada termo é 50 vezes o anterior: é uma PG (progressão geométrica) de razão q = 50 com k = 20 termos. Soma da PG: S = a1 × (q^k − 1)/(q − 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "500(50^20 − 1)/49 → alternativa D",
-     "porque": "A expressão é exatamente a da alternativa D, então a E (nenhuma) não serve.",
+     "porque": "A expressão 500(50^20 − 1)/49 é exatamente a da alternativa D; por isso a alternativa E não serve.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a soma vale 500(50^20 − 1)/49",
    "checagem": "Calcule f(1) sem fórmula: z³ = (5 − 5i)³ = −250 − 250i e z̄³ = −250 + 250i; a soma é −500 e o módulo é 500 = 10 · 50. Pelo mesmo molde com um termo só, 500(50¹ − 1)/49 = 500. Fecha.",
    "erradas": {
-    "A": "250(50^21 − 1)/49 não confere: dividida pela soma certa dá (50^21 − 1)/(2(50^20 − 1)), cerca de 25; a soma certa é 500(50^20 − 1)/49.",
-    "B": "500√2(50^20 − 1)/49 sai de esquecer o cosseno: tomar f(n) = 2 · (5√2)^(2n+1) = 10√2 · 50^n e somar de 1 a 20.",
-    "C": "1000(50^21 − 1)/49 não confere: é cerca de 100 vezes a soma certa; já o primeiro termo, f(1), vale só 500.",
-    "E": "nenhuma das anteriores não confere: a soma calculada, 500(50^20 − 1)/49, é exatamente a alternativa D."
+    "A": "250(50^21 − 1)/49 dividido pela soma certa, 500(50^20 − 1)/49, dá (50^21 − 1)/(2 × (50^20 − 1)): cerca de 25 vezes a soma certa.",
+    "B": "500√2(50^20 − 1)/49 sai de esquecer o cosseno: tomar f(n) = 2 × (5√2)^(2n+1) = 10√2 × 50^n e somar de 1 a 20.",
+    "C": "1000(50^21 − 1)/49 dividido pela soma certa, 500(50^20 − 1)/49, dá 2 × (50^21 − 1)/(50^20 − 1): cerca de 100 vezes a soma certa.",
+    "E": "O valor calculado, 500(50^20 − 1)/49, aparece exatamente na alternativa D, então não vale dizer que nenhuma das anteriores serve."
    },
-   "armadilha": "O módulo da soma não é 2 · |z|^(2n+1): as partes imaginárias se cancelam e a parte real carrega o fator √2/2 do cosseno.",
+   "armadilha": "Esquecer o fator do cosseno e tomar f(n) = 2 × (5√2)^(2n+1) leva a 500√2(50^20 − 1)/49, a alternativa B. Com o fator √2/2, f(n) = 10 × 50^n e a soma é 500(50^20 − 1)/49.",
    "alerta": "",
    "essencial": {
     "pede": "A soma de f(n) = |z^(2n+1) + z̄^(2n+1)| para n de 1 a 20, com z = 5 − 5i.",
@@ -1410,24 +1408,24 @@
   ],
   "quadro": [
    {
-    "linha": "z = 5√2 · (cos(−π/4) + i sen(−π/4))",
-    "nota": "forma trigonométrica"
+    "linha": "θ = −π/4",
+    "nota": "módulo 5√2, ângulo −π/4"
    },
    {
-    "linha": "z^(2n+1) + z̄^(2n+1) = 2 · (5√2)^(2n+1) · cos((2n + 1)π/4)",
+    "linha": "2 × (5√2)^(2n+1) × cos((2n + 1)π/4)",
     "nota": "dobro da parte real"
    },
    {
-    "linha": "f(n) = 2 · (5√2)^(2n+1) · √2/2",
-    "nota": "|cos| = √2/2 em ângulo ímpar de π/4"
+    "linha": "f(n) = 2 × (5√2)^(2n+1) × √2/2 = √2 × (5√2)^(2n+1)",
+    "nota": "|cos| = √2/2 em múltiplo ímpar de π/4"
    },
    {
-    "linha": "f(n) = 10 · 50^n",
+    "linha": "f(n) = √2 × 5√2 × 50^n = 10 × 50^n",
     "nota": "(5√2)² = 50"
    },
    {
-    "linha": "S = 500 · (50^20 − 1)/49",
-    "nota": "PG de razão 50, 20 termos: alternativa D"
+    "linha": "500(50^20 − 1)/49",
+    "nota": "PG de razão 50, 20 termos"
    }
   ],
   "visual": null,
@@ -1440,6 +1438,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0081"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

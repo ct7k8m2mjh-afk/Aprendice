@@ -26,38 +26,38 @@
    "passos": [
     {
      "faz": "Liste as potências",
-     "conta": "1, 3, 9, 27, 81, 243, 729 (a seguinte, 2187, passa de 820)",
-     "porque": "Pontuações possíveis.",
+     "conta": "1, 3, 9, 27, 81, 243, 729",
+     "porque": "Cada rodada vale o triplo da anterior, a partir de 1: as pontuações são potências de 3. A seguinte, 3 × 729 = 2187, já passa de 820.",
      "tipo": "localizar"
     },
     {
      "faz": "Tire a maior",
      "conta": "820 − 729 = 91",
-     "porque": "Sem a de 729, o máximo seria 1 + 3 + 9 + 27 + 81 + 243 = 364.",
+     "porque": "Sem a de 729, mesmo vencendo todas as outras rodadas, o máximo seria 1 + 3 + 9 + 27 + 81 + 243 = 364, menos que 820: a rodada de 729 entra.",
      "tipo": "calcular"
     },
     {
      "faz": "Continue com o resto",
-     "conta": "91 − 81 = 10 → 10 − 9 = 1 → 1 − 1 = 0",
-     "porque": "Sempre a maior potência que cabe.",
+     "conta": "91 − 81 = 10 | 10 − 9 = 1 | 1 − 1 = 0",
+     "porque": "Em cada resto entra a maior pontuação que cabe: 81 em 91, 9 em 10 e 1 em 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte e conclua",
-     "conta": "820 = 729 + 81 + 9 + 1 → 4 rodadas → alternativa C",
-     "porque": "Rodadas 7, 5, 3 e 1.",
+     "conta": "820 = 729 + 81 + 9 + 1 | rodadas ganhas = 4",
+     "porque": "Cada parcela é uma rodada vencida (rodadas 7, 5, 3 e 1). É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 4",
-   "checagem": "Somando: 729 + 81 = 810; 810 + 9 = 819; 819 + 1 = 820.",
+   "checagem": "Somando: 729 + 81 = 810, 810 + 9 = 819 e 819 + 1 = 820.",
    "erradas": {
-    "A": "Quem marca A tira 729 e trata os 91 que sobram como uma só pontuação: 729 + 91, duas rodadas. Mas 91 não é potência de 3; ele se decompõe em 81 + 9 + 1.",
-    "B": "Quem marca B tira 729 e 81 e trata os 10 que sobram como uma só pontuação: 729 + 81 + 10, três rodadas. Mas 10 não é potência de 3; é 9 + 1.",
-    "D": "5 não confere: a decomposição em potências de 3 distintas é única, e tem 4 parcelas.",
-    "E": "Quem marca E conta o expoente de 729 = 3 elevado a 6 como número de rodadas. Esse 6 só indica o maior prêmio (729, o da 7ª rodada). O que se conta são as parcelas: 729 + 81 + 9 + 1, quatro rodadas."
+    "A": "2 sai de tirar 729 e tratar os 91 que sobram como uma pontuação só: 729 + 91, duas rodadas. Mas 91 não é potência de 3: é 81 + 9 + 1.",
+    "B": "3 sai de tirar 729 e 81 e tratar os 10 que sobram como uma pontuação só: 729 + 81 + 10, três rodadas. Mas 10 não é potência de 3: é 9 + 1.",
+    "D": "Cada parcela é forçada: sem a de 729 o máximo seria 364, então ela entra; dos 91 que sobram, sem a de 81 o máximo seria 1 + 3 + 9 + 27 = 40, então ela entra; sobram 10 = 9 + 1. São 4 rodadas, e não sobra lugar para uma quinta.",
+    "E": "6 sai de contar o expoente de 729 = 3 elevado a 6 como número de rodadas. Esse 6 só indica o maior prêmio (o da 7ª rodada); o que se conta são as parcelas de 729 + 81 + 9 + 1: quatro rodadas."
    },
-   "armadilha": "Somar as pontuações em sequência (1 + 3 + 9 + ...) como se o jogador tivesse vencido as primeiras rodadas seguidas: 820 não é uma dessas somas.",
+   "armadilha": "Achar o maior prêmio, 729 = 3 elevado a 6, e responder 6, alternativa E. O 6 é só o expoente; o que se conta são as parcelas de 820 = 729 + 81 + 9 + 1: 4 rodadas.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas rodadas o jogador ganhou.",
@@ -68,7 +68,7 @@
   "caminhos": [
    {
     "nome": "base 3",
-    "ideia": "Escreva 820 na base 3: 820 = 1·3⁶ + 0·3⁵ + 1·3⁴ + 0·3³ + 1·3² + 0·3 + 1, isto é, 1010101. Cada algarismo 1 é uma rodada pontuada: são 4."
+    "ideia": "Escreva 820 na base 3: 820 = 1 × 3⁶ + 0 × 3⁵ + 1 × 3⁴ + 0 × 3³ + 1 × 3² + 0 × 3 + 1, isto é, 1010101. Cada algarismo 1 é uma rodada pontuada: são 4."
    }
   ],
   "quadro": [
@@ -107,7 +107,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa9904cb8": {
   "n": "31",

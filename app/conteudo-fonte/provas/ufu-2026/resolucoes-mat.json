@@ -930,7 +930,7 @@
     "texto": "z₁ é real quando a parte imaginária zera; não nulo quando a parte real não zera. As duas condições juntas escolhem um único m. Com ele, z₁ e z₂ viram pontos do plano, e o triângulo com a origem tem lados calculados por distância.",
     "formulas": [
      "z = x + yi ↔ ponto (x, y)",
-     "real: parte imaginária = 0 ; não nulo: parte real ≠ 0",
+     "real: parte imaginária = 0 | não nulo: parte real ≠ 0",
      "distância de (x, y) à origem = √(x² + y²)"
     ],
     "simbolos": [
@@ -962,26 +962,26 @@
     },
     {
      "faz": "Descarte o m que anula z₁",
-     "conta": "m = −3 → m + 3 = 0 → z₁ = 0",
+     "conta": "m + 3 = −3 + 3 = 0 | z₁ = 0 + 0i = 0",
      "porque": "Com m = −3, z₁ seria o próprio zero, que o enunciado proíbe. Fica m = 3.",
      "tipo": "eliminar"
     },
     {
      "faz": "Marque os pontos com m = 3",
-     "conta": "z₁ = (3 + 3) + 0i = 6 → (6, 0) ; z₂ = (3 − 3) + (11 − 3)i = 8i → (0, 8)",
-     "porque": "z₁ cai no eixo real e z₂ no eixo imaginário: o ângulo em O é reto.",
+     "conta": "z₁ = (3 + 3) + (3² − 9)i = 6 + 0i = 6 | z₂ = (3 − 3) + (11 − 3)i = 0 + 8i = 8i",
+     "porque": "No plano de Argand-Gauss, o eixo x é a parte real e o eixo y é a parte imaginária: z₁ = 6 é o ponto (6, 0) e z₂ = 8i é o ponto (0, 8). Um está no eixo real e o outro no eixo imaginário, então o ângulo em O é reto e os catetos medem 6 e 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a hipotenusa",
      "conta": "√(6² + 8²) = √(36 + 64) → √100 = 10",
-     "porque": "O lado de (6, 0) a (0, 8) é a hipotenusa do triângulo retângulo com catetos 6 e 8.",
+     "porque": "O lado de (6, 0) a (0, 8) é a hipotenusa do triângulo retângulo de catetos 6 e 8; pelo teorema de Pitágoras, hipotenusa² = 6² + 8².",
      "tipo": "calcular"
     },
     {
      "faz": "Some os lados",
-     "conta": "6 + 8 + 10 = 24 → alternativa A",
-     "porque": "O perímetro é a soma dos três lados.",
+     "conta": "6 + 8 + 10 = 24",
+     "porque": "O perímetro é a soma dos três lados: 24, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -989,10 +989,10 @@
    "checagem": "Pela distância entre z₁ e z₂ direto: |z₁ − z₂| = |6 − 8i| = √(36 + 64) = 10, a mesma hipotenusa. Perímetro = |z₁| + |z₂| + |z₁ − z₂| = 6 + 8 + 10 = 24.",
    "erradas": {
     "B": "11 + √73 sai de usar 3 (o valor de m) como parte real de z₁ no lugar de m + 3 = 6: lados 3, 8 e √(9 + 64) = √73, perímetro 11 + √73.",
-    "C": "Quem marca C calcula a hipotenusa como √(6 + 8), somando os catetos sem elevá-los ao quadrado: √14. Daí 6 + 8 + √14 = 14 + √14. O certo é √(6² + 8²) = √100 = 10.",
+    "C": "14 + √14 sai de calcular a hipotenusa como √(6 + 8), somando os catetos sem elevá-los ao quadrado: 6 + 8 + √14 = 14 + √14. O certo é √(6² + 8²) = √100 = 10.",
     "D": "12 não confere: os catetos já somam 6 + 8 = 14, mais que 12, e ainda falta a hipotenusa 10."
    },
-   "armadilha": "Esquecer o \"não nulo\": com m = −3, z₁ vira 0 e coincide com a origem, sem triângulo.",
+   "armadilha": "Usar o valor de m, 3, como parte real de z₁ no lugar de m + 3 = 6: os lados ficam 3, 8 e √73, e o perímetro 11 + √73 (alternativa B). Com m = 3, z₁ = 6, e os lados são 6, 8 e 10.",
    "alerta": "",
    "essencial": {
     "pede": "O perímetro do triângulo de vértices O, z₁ e z₂ quando z₁ é real não nulo.",
@@ -1008,19 +1008,23 @@
   ],
   "quadro": [
    {
-    "linha": "m² − 9 = 0 → m = ±3",
+    "linha": "m² − 9 = 0",
     "nota": "z₁ real"
    },
    {
-    "linha": "m + 3 ≠ 0 → m = 3",
-    "nota": "z₁ não nulo"
+    "linha": "z₁ = 0 + 0i = 0",
+    "nota": "m = −3 anula z₁"
    },
    {
-    "linha": "z₁ = 6 → (6, 0) ; z₂ = 8i → (0, 8)",
-    "nota": "pontos nos eixos"
+    "linha": "z₁ = (3 + 3) + (3² − 9)i = 6 + 0i = 6",
+    "nota": "ponto (6, 0)"
    },
    {
-    "linha": "√(6² + 8²) = √100 = 10",
+    "linha": "z₂ = (3 − 3) + (11 − 3)i = 0 + 8i = 8i",
+    "nota": "ponto (0, 8)"
+   },
+   {
+    "linha": "√100 = 10",
     "nota": "hipotenusa"
    },
    {
@@ -1038,6 +1042,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

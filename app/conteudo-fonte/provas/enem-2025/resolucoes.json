@@ -808,7 +808,7 @@
    "passos": [
     {
      "faz": "Localize a chegada",
-     "conta": "casa A: canto de cima à esquerda do quarteirão da 4ª linha, 3ª coluna",
+     "conta": "casa A: canto de cima à esquerda do quarteirão da 4ª linha (contando de cima) e 3ª coluna (contando da esquerda)",
      "porque": "É o quadradinho preto da figura.",
      "tipo": "localizar"
     },
@@ -816,13 +816,13 @@
      "faz": "Desfaça “segundo quarteirão a oeste”",
      "conta": "ande dois quarteirões para leste: da 3ª para a 5ª coluna, na 4ª linha",
      "porque": "João dobrou à esquerda na esquina do quarteirão que está dois à direita do quarteirão de A.",
-     "tipo": "aplicar"
+     "tipo": "localizar"
     },
     {
      "faz": "Desfaça “três quarteirões na direção norte”",
      "conta": "desça três quarteirões: da 4ª para a 7ª linha, na 5ª coluna",
      "porque": "Ele subiu passando por três quarteirões; voltando, chega-se à última linha.",
-     "tipo": "aplicar"
+     "tipo": "localizar"
     },
     {
      "faz": "Leia a letra desse quarteirão",
@@ -831,7 +831,7 @@
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A: voltando de A dois quarteirões para leste e três para sul, chega-se ao quarteirão P.",
+   "resposta": "Alternativa A: voltando da casa A dois quarteirões para leste e três para sul, chega-se ao quarteirão P.",
    "checagem": "Refaça na ordem direta, saindo de P: anda para oeste ao longo de P, dobra à direita, sobe passando por três quarteirões e chega à esquina de S; dobra à esquerda e, no segundo quarteirão a oeste, está a casa A.",
    "erradas": {
     "B": "Q fica na primeira linha: não há três quarteirões ao norte dele para João percorrer.",
@@ -839,7 +839,7 @@
     "D": "S está na mesma linha de A. É na esquina dele que João dobra à esquerda, depois de subir três quarteirões; o caminho começa mais ao sul.",
     "E": "Saindo de T, três quarteirões ao norte e dois a oeste levam ao quarteirão da 4ª coluna, vizinho de A, e não ao da casa do amigo."
    },
-   "armadilha": "Marcar S, o quarteirão onde João dobra à esquerda, como se fosse o ponto de partida.",
+   "armadilha": "Marcar S, alternativa D, o quarteirão em cuja esquina João dobra à esquerda, como se fosse o ponto de partida.",
    "alerta": "",
    "essencial": {
     "pede": "o quarteirão onde João mora",
@@ -876,7 +876,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote02"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4a86ac3f": {
   "n": 179,
@@ -1190,32 +1193,32 @@
    "passos": [
     {
      "faz": "Andar (1 dígito)",
-     "conta": "2º andar → 2",
-     "porque": "Primeiro campo.",
+     "conta": "andar = 2",
+     "porque": "O primeiro dígito é o andar, e o visitante vai ao 2º andar.",
      "tipo": "localizar"
     },
     {
      "faz": "Setor (2 dígitos)",
-     "conta": "setor 08 → 08",
-     "porque": "O zero faz parte do campo.",
+     "conta": "setor = 08",
+     "porque": "O setor ocupa dois dígitos (vai de 01 a 20), então o 8 se escreve 08.",
      "tipo": "localizar"
     },
     {
      "faz": "Funcionário (3 dígitos)",
-     "conta": "funcionário 109 → 109",
-     "porque": "Terceiro campo.",
+     "conta": "funcionário = 109",
+     "porque": "Os três dígitos seguintes são o funcionário (001 a 135): 109.",
      "tipo": "localizar"
     },
     {
      "faz": "Turno (1 dígito)",
-     "conta": "10 horas da manhã → 0",
-     "porque": "Manhã é 0; tarde é 1.",
+     "conta": "turno = 0",
+     "porque": "O último dígito é o turno: o visitante chegou às 10 horas da manhã, e manhã é 0 (tarde é 1).",
      "tipo": "localizar"
     },
     {
      "faz": "Junte na ordem",
-     "conta": "2 · 08 · 109 · 0 → 2081090",
-     "porque": "É a alternativa D.",
+     "conta": "2, 08, 109, 0 → 2081090",
+     "porque": "Os campos entram na ordem da regra, da esquerda para a direita: andar, setor, funcionário e turno. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1225,9 +1228,9 @@
     "A": "0109082 está na ordem inversa: turno, funcionário, setor e andar. A regra manda escrever da esquerda para a direita, começando pelo andar.",
     "B": "0281090 começa por 0, e o primeiro dígito é o andar, de 1 a 4. O andar foi escrito com dois dígitos (02) e o setor com um só (8).",
     "C": "1010982 começa por 1, mas o visitante vai ao 2º andar: o primeiro dígito tem de ser 2.",
-    "E": "2810910 escreve o setor com um dígito só (8). O campo do setor tem dois dígitos: 08. Com isso, tudo depois dele fica fora de lugar."
+    "E": "2810910 escreve o setor com um dígito só (8) e, no lugar do turno, põe 10, a hora da chegada: 2, 8, 109 e 10. O setor ocupa dois dígitos (08), e o último dígito é o turno: 0, porque o visitante chegou pela manhã."
    },
-   "armadilha": "Escrever o setor como 8 em vez de 08; cada campo tem número fixo de dígitos.",
+   "armadilha": "Escrever o setor como 8, sem o zero, e fechar o código com a hora, 10, como na alternativa E (2810910). O setor tem dois dígitos, 08, e o último dígito é o turno, 0: o código é 2081090.",
    "alerta": "",
    "essencial": {
     "pede": "o código de sete dígitos do visitante",
@@ -1249,23 +1252,23 @@
   ],
   "quadro": [
    {
-    "linha": "andar: 2",
+    "linha": "andar = 2",
     "nota": "1 dígito"
    },
    {
-    "linha": "setor: 08",
+    "linha": "setor = 08",
     "nota": "2 dígitos"
    },
    {
-    "linha": "funcionário: 109",
+    "linha": "funcionário = 109",
     "nota": "3 dígitos"
    },
    {
-    "linha": "turno: 0",
+    "linha": "turno = 0",
     "nota": "manhã"
    },
    {
-    "linha": "2081090",
+    "linha": "2, 08, 109, 0 → 2081090",
     "nota": "código completo"
    }
   ],
@@ -1285,7 +1288,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote03"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7cee02a7": {
   "n": 154,

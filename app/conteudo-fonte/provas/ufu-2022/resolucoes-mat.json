@@ -791,7 +791,7 @@
    "antes": {
     "texto": "As potências de i repetem a cada 4: i, −1, −i, 1. Cada iⁿ tem módulo 1, então a única forma de somar −2i é as duas parcelas valerem −i. Isso acontece quando o expoente deixa resto 3 na divisão por 4. Depois é só contar.",
     "formulas": [
-     "iⁿ depende do resto de n por 4: resto 1 → i ; 2 → −1 ; 3 → −i ; 0 → 1",
+     "iⁿ depende do resto de n por 4: resto 1 dá i | resto 2 dá −1 | resto 3 dá −i | resto 0 dá 1",
      "pares (n, m) independentes: total = (opções de n) × (opções de m)"
     ],
     "simbolos": [
@@ -809,37 +809,37 @@
    "passos": [
     {
      "faz": "Descubra o que cada parcela vale",
-     "conta": "iⁿ + iᵐ = −2i → iⁿ = −i e iᵐ = −i",
-     "porque": "Os valores possíveis são i, −1, −i e 1; a única soma de dois deles que dá −2i é (−i) + (−i).",
+     "conta": "(−i) + (−i) = −2i",
+     "porque": "Cada potência de i é a anterior vezes i: i¹ = i, i² = −1, i³ = i² × i = −i, i⁴ = i³ × i = 1, e daí o ciclo recomeça de 4 em 4. Cada parcela só pode ser i, −1, −i ou 1, e a única soma de duas delas que dá −2i é (−i) + (−i). Então iⁿ = −i e iᵐ = −i.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os n",
-     "conta": "n = 3, 7, 11, …, 47 → (47 − 3)/4 + 1 = 12",
-     "porque": "iⁿ = −i quando n deixa resto 3 por 4. Entre 1 e 50, o primeiro é 3 e o último é 47, de 4 em 4.",
+     "conta": "(47 − 3)/4 + 1 = 11 + 1 = 12",
+     "porque": "Como o ciclo recomeça a cada 4 expoentes, iⁿ = −i quando n deixa resto 3 na divisão por 4. Entre 1 e 50 esses n são 3, 7, 11, …, 47: dividindo a distância 47 − 3 pelo passo 4 contam-se os saltos, e soma-se 1 para incluir o primeiro.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os m",
-     "conta": "m = 83, 87, 91, 95, 99 → 5",
-     "porque": "Entre 80 e 100, os números com resto 3 por 4 são esses cinco.",
+     "conta": "(99 − 83)/4 + 1 = 4 + 1 = 5",
+     "porque": "Entre 80 e 100, os números com resto 3 na divisão por 4 são 83, 87, 91, 95 e 99.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as escolhas",
-     "conta": "12 × 5 = 60 → alternativa D",
-     "porque": "Cada n pode formar par com cada m: as escolhas se multiplicam.",
+     "conta": "12 × 5 = 60",
+     "porque": "Cada n pode formar par com cada m: as escolhas se multiplicam. São 60 pares, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 60",
    "checagem": "Teste um par: n = 3 e m = 83. i³ = −i e i⁸³ = i⁸⁰·i³ = 1·(−i) = −i; soma −2i. E n = 1 não serve: i¹ + i⁸³ = i − i = 0.",
    "erradas": {
-    "A": "A não confere: 25 = 5 × 5 exigiria só 5 valores de n, mas são 12 (3, 7, …, 47); com 5 valores de m, o total é 12 × 5 = 60.",
-    "B": "B não confere: 78 = 13 × 6 exigiria 13 valores de n e 6 de m, mas entre 1 e 50 há 12 com resto 3 e entre 80 e 100 há 5.",
-    "C": "C sai de somar as escolhas em vez de multiplicar: 12 + 5 = 17. Cada par usa um n e um m, então são 12 × 5."
+    "A": "25 não confere: entre 1 e 50 há 12 valores de n com resto 3 na divisão por 4 (3, 7, …, 47) e entre 80 e 100 há 5 valores de m (83, 87, 91, 95, 99); o total é 12 × 5 = 60.",
+    "B": "78 não confere: são 12 valores de n (3, 7, …, 47) e 5 valores de m (83, 87, 91, 95, 99); o total é 12 × 5 = 60.",
+    "C": "17 sai de somar as escolhas em vez de multiplicar: 12 + 5 = 17. Cada par usa um n e um m, e cada n combina com cada m: 12 × 5 = 60."
    },
-   "armadilha": "Somar 12 + 5: para formar pares ordenados, cada n combina com cada m, e as escolhas se multiplicam.",
+   "armadilha": "Somar as escolhas, 12 + 5 = 17 (alternativa C): para formar pares ordenados, cada n combina com cada m, e as escolhas se multiplicam: 12 × 5 = 60.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos pares (n, m) com 1 ≤ n ≤ 50 e 80 ≤ m ≤ 100 dão iⁿ + iᵐ = −2i.",
@@ -855,16 +855,16 @@
   ],
   "quadro": [
    {
-    "linha": "iⁿ = −i e iᵐ = −i",
+    "linha": "(−i) + (−i) = −2i",
     "nota": "única soma possível"
    },
    {
-    "linha": "n: (47 − 3)/4 + 1 = 12",
-    "nota": "resto 3, de 1 a 50"
+    "linha": "(47 − 3)/4 + 1 = 11 + 1 = 12",
+    "nota": "n com resto 3, de 1 a 50"
    },
    {
-    "linha": "m: 83, 87, 91, 95, 99 → 5",
-    "nota": "resto 3, de 80 a 100"
+    "linha": "(99 − 83)/4 + 1 = 4 + 1 = 5",
+    "nota": "m com resto 3, de 80 a 100"
    },
    {
     "linha": "12 × 5 = 60",
@@ -881,6 +881,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

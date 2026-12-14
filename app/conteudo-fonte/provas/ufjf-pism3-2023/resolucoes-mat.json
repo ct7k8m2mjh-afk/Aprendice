@@ -129,8 +129,8 @@
    "passos": [
     {
      "faz": "Perceba o que a questão pede",
-     "conta": "x, y, z na diagonal → x + y + z = S",
-     "porque": "x está no canto de cima à esquerda, y no centro e z no canto de baixo à direita: é a diagonal principal, cuja soma é o número mágico.",
+     "conta": "x + y + z = S",
+     "porque": "No quadrado (II), a 1ª linha é x, 66, 25; a 2ª é (vazio), y, 24; a 3ª é (vazio), 4, z. Então x, y e z formam a diagonal principal, e a soma de uma diagonal é o número mágico S.",
      "tipo": "localizar"
     },
     {
@@ -141,32 +141,32 @@
     },
     {
      "faz": "Use a coluna do meio e a diagonal",
-     "conta": "66 + y + 4 = S → y = S − 70 | (S − 91) + (S − 70) + (S − 49) = S → 3S − 210 = S",
+     "conta": "66 + y + 4 = S → y = S − 70 | (S − 91) + (S − 70) + (S − 49) = S → 3S − (91 + 70 + 49) = S → 3S − 210 = S",
      "porque": "Com as três letras escritas em função de S, a diagonal vira uma equação com uma incógnita só.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva a equação",
-     "conta": "3S − 210 = S → 2S = 210 → S = 210/2 = 105",
-     "porque": "O S da direita passa subtraindo e o 210 passa somando; depois o 2 que multiplica passa dividindo.",
+     "conta": "3S − S = 210 → 2S = 210 → S = 210/2 → S = 105",
+     "porque": "O S da direita passa para a esquerda subtraindo e o 210 passa para a direita somando; depois o 2 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "x + y + z = S = 105 → alternativa C",
-     "porque": "A soma pedida é a da diagonal, que é o número mágico.",
+     "conta": "x + y + z = 105",
+     "porque": "A soma pedida é a da diagonal, que é o número mágico: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 105",
    "checagem": "Monte o quadrado inteiro: x = 14, y = 35, z = 56; a 1ª coluna fica 14, 46, 45. Linhas: 14 + 66 + 25 = 105, 46 + 35 + 24 = 105, 45 + 4 + 56 = 105; a outra diagonal 25 + 35 + 45 = 105. Fecha.",
    "erradas": {
-    "A": "A sai de somar só os números conhecidos da coluna do meio, 66 + 4 = 70, esquecendo o y do centro. Com y = 35 a coluna dá 105.",
-    "B": "B não confere: com S = 94, as linhas e colunas dão x = 3, y = 24 e z = 45, e a diagonal soma 72, não 94.",
-    "D": "D não confere: com S = 135, x = 44, y = 65 e z = 86, e a diagonal soma 195, não 135. Só S = 105 fecha a diagonal.",
-    "E": "E não confere: com S = 198, x = 107, y = 128 e z = 149, e a diagonal soma 384, não 198."
+    "A": "70 sai de somar só os números conhecidos da coluna do meio, 66 + 4 = 70, esquecendo o y do centro. Com y = 35 a coluna dá 105.",
+    "B": "Com S = 94, a 1ª linha daria x = 94 − 91 = 3, o centro y = 94 − 70 = 24 e a 3ª coluna z = 94 − 49 = 45; a diagonal x + y + z daria 3 + 24 + 45 = 72, e não 94.",
+    "D": "Com S = 135, x = 135 − 91 = 44, y = 135 − 70 = 65 e z = 135 − 49 = 86; a diagonal daria 44 + 65 + 86 = 195, e não 135. Só S = 105 fecha a diagonal.",
+    "E": "198 sai de usar a regra de que o número mágico é o triplo do centro, mas com o 66, que está no meio da 1ª linha: 3 × 66 = 198. O centro do quadrado é o y, e 66 + y + 4 = 3y dá y = 35, então o número mágico é 3 × 35 = 105."
    },
-   "armadilha": "Não é preciso achar x, y e z um por um: os três formam a diagonal, e a soma deles é o próprio número mágico.",
+   "armadilha": "Somar só os números conhecidos da coluna do meio, 66 + 4 = 70, e marcar a alternativa A, esquecendo o y do centro.",
    "alerta": "",
    "essencial": {
     "pede": "A soma x + y + z no quadrado mágico (II).",
@@ -186,23 +186,19 @@
     "nota": "1ª linha: x + 66 + 25 = S"
    },
    {
-    "linha": "y = S − 70",
-    "nota": "coluna do meio: 66 + y + 4 = S"
-   },
-   {
     "linha": "z = S − 49",
     "nota": "3ª coluna: 25 + 24 + z = S"
    },
    {
-    "linha": "(S − 91) + (S − 70) + (S − 49) = S",
+    "linha": "y = S − 70",
+    "nota": "coluna do meio: 66 + y + 4 = S"
+   },
+   {
+    "linha": "3S − 210 = S",
     "nota": "diagonal principal"
    },
    {
-    "linha": "3S − 210 = S → 2S = 210",
-    "nota": "S passa subtraindo; 210 passa somando"
-   },
-   {
-    "linha": "S = 210/2 = 105",
+    "linha": "S = 105",
     "nota": "o 2 passa dividindo"
    }
   ],
@@ -216,7 +212,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P657a1229": {
   "n": "18",

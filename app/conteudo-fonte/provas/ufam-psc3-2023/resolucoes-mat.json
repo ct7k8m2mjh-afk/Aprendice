@@ -581,26 +581,26 @@
     },
     {
      "faz": "Divida o expoente por 4",
-     "conta": "2024 = 4 · 506 + 0 → z^2024 = ((−i)⁴)^506 = 1^506 = 1",
-     "porque": "Resto 0: a potência cai na mesma posição de (−i)⁴, que vale 1.",
+     "conta": "2024 = 4 × 506 + 0 | z^2024 = ((−i)⁴)^506 → 1^506 → 1",
+     "porque": "Resto 0: como 4 × 506 = 2024, a potência é (−i)⁴ elevado a 506, e (−i)⁴ = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque a alternativa",
-     "conta": "z^2024 = 1 → alternativa B",
-     "porque": "É o valor da alternativa B.",
+     "conta": "",
+     "porque": "1 é o valor da alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1.",
-   "checagem": "Pelo módulo e argumento: z = −i tem módulo 1 e argumento −π/2; 2024 · (−π/2) = −1012π, múltiplo de 2π, então z^2024 = cos 0 + i sen 0 = 1.",
+   "checagem": "Pelo módulo e argumento: z = −i tem módulo 1 e argumento −π/2. Então 2024 × (−π/2) = −1012π, múltiplo de 2π, e z^2024 = cos 0 + i sen 0 = 1.",
    "erradas": {
-    "A": "A seria o valor de z² = −1: vale para expoente com resto 2 na divisão por 4, e 2024 deixa resto 0.",
-    "C": "C é o próprio z = −i: vale para expoente com resto 1 na divisão por 4, e 2024 deixa resto 0.",
-    "D": "D seria z³ = i: vale para expoente com resto 3 na divisão por 4, e 2024 deixa resto 0.",
-    "E": "E não confere: |z| = 1, então |z^2024| = 1, e 4 tem módulo 4."
+    "A": "−1 sai de olhar só se o expoente é par: (−i)² = −1 e 2024 é par. Mas o ciclo é de 4 em 4, (−i)⁴ = 1, e 2024 deixa resto 0 na divisão por 4.",
+    "C": "−i é o próprio z, o valor das potências com resto 1 na divisão por 4; 2024 deixa resto 0.",
+    "D": "i é (−i)³, o valor das potências com resto 3 na divisão por 4; 2024 deixa resto 0.",
+    "E": "4 não confere: |z| = 1, então |z^2024| = 1, e 4 tem módulo 4."
    },
-   "armadilha": "Calcular a potência sem simplificar z antes; com z = −i a conta vira só o resto de 2024 por 4.",
+   "armadilha": "Achar que toda potência par de −i vale −1, como (−i)² = −1: dá a alternativa A. As potências repetem de 4 em 4, e 2024 deixa resto 0 na divisão por 4, então z^2024 = 1.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de z^2024 com z = (1 − i)/(1 + i).",
@@ -616,19 +616,19 @@
   ],
   "quadro": [
    {
-    "linha": "z = ((1 − i)(1 − i))/((1 + i)(1 − i))",
+    "linha": "z = (1 − i)/(1 + i) → ((1 − i)(1 − i))/((1 + i)(1 − i)) → (1 − 2i + i²)/2 → (−2i)/2 = −i",
     "nota": "multiplicar pelo conjugado"
    },
    {
-    "linha": "z = (−2i)/2 = −i",
-    "nota": "simplificar"
+    "linha": "(−i)⁴ = 1",
+    "nota": "o ciclo fecha de 4 em 4"
    },
    {
-    "linha": "2024 = 4 · 506",
+    "linha": "2024 = 4 × 506 + 0",
     "nota": "resto 0 na divisão por 4"
    },
    {
-    "linha": "z^2024 = ((−i)⁴)^506 = 1",
+    "linha": "z^2024 = ((−i)⁴)^506 → 1^506 → 1",
     "nota": "o ciclo fecha em 1"
    }
   ],
@@ -642,6 +642,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

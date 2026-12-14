@@ -1740,77 +1740,77 @@
    "passos": [
     {
      "faz": "Identifique a razão e o primeiro termo",
-     "conta": "aₙ = ((cos 1 + i · sen 1)/2)ⁿ → q = a₁ = (cos 1 + i · sen 1)/2",
-     "porque": "De Moivre junta cos n + i · sen n numa potência n-ésima; com 2ⁿ embaixo, a base é a mesma em todo termo.",
+     "conta": "aₙ = (cos n + i sen n)/2ⁿ → ((cos 1 + i sen 1)ⁿ)/2ⁿ → ((cos 1 + i sen 1)/2)ⁿ | q = (cos 1 + i sen 1)/2",
+     "porque": "Pela fórmula de De Moivre, (cos 1 + i sen 1)ⁿ = cos n + i sen n. Com 2ⁿ embaixo, cada termo é a potência n de q = (cos 1 + i sen 1)/2, e o primeiro termo (n = 1) é a₁ = q.",
      "tipo": "localizar"
     },
     {
      "faz": "Some a PG infinita",
-     "conta": "S = q/(1 − q) → ((cos 1 + i · sen 1)/2)/(1 − (cos 1 + i · sen 1)/2) → (cos 1 + i · sen 1)/(2 − cos 1 − i · sen 1)",
-     "porque": "|q| = 1/2 < 1, então vale a fórmula; multiplicar em cima e embaixo por 2 limpa as frações.",
+     "conta": "S = q/(1 − q) → ((cos 1 + i sen 1)/2)/(1 − (cos 1 + i sen 1)/2) → (cos 1 + i sen 1)/(2 − cos 1 − i sen 1)",
+     "porque": "A soma infinita de uma PG (progressão geométrica: cada termo é o anterior vezes a razão q) é a₁/(1 − q) quando |q| < 1; aqui a₁ = q e |q| = 1/2. Multiplicar em cima e embaixo por 2 limpa as frações.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pelo conjugado do denominador",
-     "conta": "denominador: (2 − cos 1)² + sen² 1 → 4 − 4cos 1 + 1 → 5 − 4cos 1",
-     "porque": "Multiplicar por (2 − cos 1 + i · sen 1) deixa o denominador real; sen² 1 + cos² 1 = 1.",
+     "conta": "(2 − cos 1)² + sen² 1 → 4 − 4cos 1 + cos² 1 + sen² 1 → 4 − 4cos 1 + 1 → 5 − 4cos 1",
+     "porque": "Para separar a parte real, multiplique em cima e embaixo pelo conjugado do denominador, 2 − cos 1 + i sen 1: o denominador vira (2 − cos 1)² + sen² 1, um número real. E sen² 1 + cos² 1 = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a parte real do numerador",
-     "conta": "(cos 1 + i · sen 1)(2 − cos 1 + i · sen 1) → parte real: 2cos 1 − cos² 1 − sen² 1 → 2cos 1 − 1",
-     "porque": "A parte real do produto é (cos 1)(2 − cos 1) − (sen 1)(sen 1); de novo sen² 1 + cos² 1 = 1.",
+     "conta": "cos 1 × (2 − cos 1) − sen 1 × sen 1 → 2cos 1 − cos² 1 − sen² 1 → 2cos 1 − 1",
+     "porque": "A parte real do produto (cos 1 + i sen 1)(2 − cos 1 + i sen 1) é (cos 1)(2 − cos 1) − (sen 1)(sen 1), porque i × i = −1. De novo sen² 1 + cos² 1 = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a parte real da soma",
-     "conta": "Re(S) = (−1 + 2cos 1)/(5 − 4cos 1) → alternativa A",
-     "porque": "Parte real do numerador sobre o denominador real.",
+     "conta": "Re(S) = (−1 + 2cos 1)/(5 − 4cos 1)",
+     "porque": "Parte real do numerador sobre o denominador real: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — a parte real da soma é (−1 + 2cos 1)/(5 − 4cos 1).",
-   "checagem": "Pela soma numérica: cos 1/2 + cos 2/4 + cos 3/8 + … somada no computador dá cerca de 0,0284, e (−1 + 2cos 1)/(5 − 4cos 1) com cos 1 ≈ 0,5403 também dá 0,0284. Fecha.",
+   "checagem": "Pela soma numérica: (cos 1)/2 + (cos 2)/4 + (cos 3)/8 + … somada no computador dá cerca de 0,0284, e (−1 + 2cos 1)/(5 − 4cos 1) com cos 1 ≈ 0,5403 também dá 0,0284. Fecha.",
    "erradas": {
-    "B": "(−2 + 4cos 1)/(5 − 4cos 1) sai de usar cos 1 + i · sen 1 como primeiro termo, sem dividir por 2: (cos 1 + i · sen 1)/(1 − q) tem parte real o dobro da certa.",
-    "C": "(4 − 2cos 1)/(5 − 4cos 1) sai de começar a soma em n = 0: 1/(1 − q) inclui o termo a₀ = 1, e sua parte real é (4 − 2cos 1)/(5 − 4cos 1).",
-    "D": "(1 + 2cos 1)/(5 − 4cos 1) não confere: vale cerca de 0,733, e a soma numérica cos 1/2 + cos 2/4 + … dá cerca de 0,0284.",
+    "B": "(−2 + 4cos 1)/(5 − 4cos 1) sai de usar cos 1 + i sen 1 como primeiro termo, sem dividir por 2: (cos 1 + i sen 1)/(1 − q) é o dobro da soma certa, e a parte real dobra.",
+    "C": "(4 − 2cos 1)/(5 − 4cos 1) sai de começar a soma em n = 0: 1/(1 − q) inclui o termo a₀ = 1, e a parte real dele é (4 − 2cos 1)/(5 − 4cos 1).",
+    "D": "(1 + 2cos 1)/(5 − 4cos 1) não confere: vale cerca de 0,733, e a soma numérica (cos 1)/2 + (cos 2)/4 + … dá cerca de 0,0284.",
     "E": "(2 + 4cos 1)/(5 − 4cos 1) não confere: vale cerca de 1,47, mas o módulo da soma não passa de 1/2 + 1/4 + 1/8 + … = 1."
    },
    "armadilha": "A soma começa em n = 1: o primeiro termo é q, não 1; usar 1/(1 − q) leva à alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "A parte real da soma infinita de (cos n + i · sen n)/2ⁿ, n ≥ 1.",
-    "chave": "PG de razão q = (cos 1 + i · sen 1)/2; S = q/(1 − q), e o conjugado dá denominador 5 − 4cos 1.",
+    "chave": "PG de razão q = (cos 1 + i sen 1)/2, com S = q/(1 − q); o conjugado dá denominador 5 − 4cos 1.",
     "cuidado": "Primeiro termo é q (n começa em 1), e o denominador real vem de (2 − cos 1)² + sen² 1."
    }
   },
   "caminhos": [
    {
     "nome": "eliminação",
-    "ideia": "O módulo da soma é no máximo 1, o que derruba E; a soma numérica ≈ 0,028 só bate com A."
+    "ideia": "O módulo da soma é no máximo 1, o que derruba a alternativa E, e a soma numérica ≈ 0,028 só bate com a alternativa A."
    }
   ],
   "quadro": [
    {
-    "linha": "aₙ = qⁿ, q = (cos 1 + i · sen 1)/2",
+    "linha": "q = (cos 1 + i sen 1)/2",
     "nota": "De Moivre"
    },
    {
-    "linha": "S = q/(1 − q) = (cos 1 + i · sen 1)/(2 − cos 1 − i · sen 1)",
+    "linha": "S = q/(1 − q) → ((cos 1 + i sen 1)/2)/(1 − (cos 1 + i sen 1)/2) → (cos 1 + i sen 1)/(2 − cos 1 − i sen 1)",
     "nota": "soma da PG, vezes 2/2"
    },
    {
-    "linha": "(2 − cos 1)² + sen² 1 = 5 − 4cos 1",
+    "linha": "(2 − cos 1)² + sen² 1 → 4 − 4cos 1 + cos² 1 + sen² 1 → 4 − 4cos 1 + 1 → 5 − 4cos 1",
     "nota": "denominador real"
    },
    {
-    "linha": "Re do numerador = 2cos 1 − 1",
-    "nota": "multiplicar pelo conjugado"
+    "linha": "cos 1 × (2 − cos 1) − sen 1 × sen 1 → 2cos 1 − cos² 1 − sen² 1 → 2cos 1 − 1",
+    "nota": "parte real do numerador"
    },
    {
     "linha": "Re(S) = (−1 + 2cos 1)/(5 − 4cos 1)",
-    "nota": "alternativa A"
+    "nota": "parte real da soma"
    }
   ],
   "visual": null,
@@ -1823,6 +1823,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

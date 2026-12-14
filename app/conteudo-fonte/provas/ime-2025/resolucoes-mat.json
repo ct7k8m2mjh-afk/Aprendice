@@ -543,20 +543,20 @@
    "passos": [
     {
      "faz": "Converta o limite para a base 2",
-     "conta": "(377)8 → 3 | 7 | 7 → 011 | 111 | 111 → (11111111)2 = 255",
-     "porque": "Cada algarismo da base 8 corresponde a exatamente três da base 2. O resultado tem 8 algarismos iguais a 1: é o maior número binário de 8 algarismos.",
+     "conta": "(377)8 → (011 111 111)2 → (11111111)2",
+     "porque": "(377)8 é 377 escrito na base 8. Cada algarismo da base 8 vira exatamente três da base 2 (casas de 4, 2 e 1), porque 8 = 2^3: 3 = 2 + 1 = 011 e 7 = 4 + 2 + 1 = 111. O zero da frente some, e sobram 8 algarismos iguais a 1: é o maior número binário de 8 algarismos (em decimal, 3 × 64 + 7 × 8 + 7 = 255).",
      "tipo": "calcular"
     },
     {
      "faz": "Traduza o que se conta",
-     "conta": "todos os palíndromos binários com 1 a 8 algarismos",
-     "porque": "Como o limite é 11111111, todo número binário com até 8 algarismos é menor ou igual a ele; nenhum de 9 algarismos entra.",
+     "conta": "",
+     "porque": "Como o limite é 11111111, todo número binário com até 8 algarismos é menor ou igual a ele, e nenhum de 9 algarismos entra. O zero não conta: a questão pede naturais positivos.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte por quantidade de algarismos",
-     "conta": "L = 1, 2 → 2^0 = 1 cada | L = 3, 4 → 2^1 = 2 cada | L = 5, 6 → 2^2 = 4 cada | L = 7, 8 → 2^3 = 8 cada",
-     "porque": "O 1º algarismo é 1; os outros da primeira metade são livres (0 ou 1) e a segunda metade é o espelho. Com 8 algarismos há 4 na metade, 3 livres: 2^3 = 8.",
+     "conta": "L = 1 ou 2: 2^0 = 1 | L = 3 ou 4: 2^1 = 2 | L = 5 ou 6: 2^2 = 4 | L = 7 ou 8: 2^3 = 8",
+     "porque": "L é a quantidade de algarismos. O 1º algarismo é sempre 1 (observação do enunciado); os outros da primeira metade são livres (0 ou 1) e a segunda metade é o espelho. Com 8 algarismos decidem os 4 primeiros: 3 livres, 2^3 = 8. Com 7, a metade inclui o do meio: também 4, com 3 livres. Com 1 ou 2 não há casa livre: só 1 e 11.",
      "tipo": "calcular"
     },
     {
@@ -567,21 +567,21 @@
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "30 palíndromos → alternativa C",
-     "porque": "A contagem já exclui o zero, porque a questão pede naturais positivos.",
+     "conta": "",
+     "porque": "São 30 naturais positivos, alternativa C; o zero não entra, porque a questão pede naturais positivos.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 30",
    "checagem": "Liste os menores: 1, 11, 101, 111, 1001, 1111 — são 1 + 1 + 2 + 2 = 6 com até 4 algarismos, como na contagem. E o próprio limite 11111111 é palíndromo e já está entre os 8 de oito algarismos.",
    "erradas": {
-    "A": "A não confere: 16 não é nenhum dos totais acumulados por comprimento (1, 2, 4, 6, 10, 14, 22, 30); falta quase metade dos palíndromos.",
-    "B": "B não confere: nenhuma contagem por comprimento dá 26; os totais acumulados são 1, 2, 4, 6, 10, 14, 22 e 30.",
-    "D": "D sai de incluir o zero: 30 + 1 = 31. A questão pede naturais positivos, e o zero fica de fora.",
-    "E": "E não confere: mesmo incluindo o zero, o total é 31; as contagens 1, 1, 2, 2, 4, 4, 8, 8 por comprimento já estão completas e não sobra palíndromo para chegar a 32."
+    "A": "16 sai de contar só os palíndromos de 8 algarismos, decididos pelos 4 primeiros, como se fossem todos livres: 2^4 = 16. O 1º algarismo é sempre 1, e faltam os palíndromos com 1 a 7 algarismos.",
+    "B": "Por quantidade de algarismos, de 1 a 8, há 1, 1, 2, 2, 4, 4, 8 e 8 palíndromos; os totais acumulados são 1, 2, 4, 6, 10, 14, 22 e 30, e nenhum dá 26.",
+    "D": "31 sai de contar também o zero, que é palíndromo: 30 + 1 = 31. A questão pede naturais positivos, e o zero fica de fora.",
+    "E": "Por quantidade de algarismos há 1, 1, 2, 2, 4, 4, 8 e 8 palíndromos: 30 ao todo, ou 31 se o zero entrasse. Não sobra palíndromo para chegar a 32."
    },
-   "armadilha": "O 1º algarismo de um número binário é sempre 1 e não é escolha livre: contar 2 opções para ele dobra o resultado.",
-   "alerta": "",
+   "armadilha": "Contar o zero como palíndromo: 30 + 1 = 31 (alternativa D). A questão pede naturais positivos, e o zero fica de fora.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa C, a mesma letra do gabarito preliminar do IME.",
    "essencial": {
     "pede": "Quantos naturais positivos até (377)8 são palíndromos na base 2.",
     "chave": "(377)8 = (11111111)2, então valem todos os palíndromos com 1 a 8 algarismos: 2 × (1 + 2 + 4 + 8) = 30.",
@@ -596,20 +596,12 @@
   ],
   "quadro": [
    {
-    "linha": "(377)8 = (011 111 111)2",
-    "nota": "cada algarismo octal vira 3 binários"
+    "linha": "(377)8 → (011 111 111)2 → (11111111)2",
+    "nota": "cada algarismo da base 8 vira 3 da base 2"
    },
    {
-    "linha": "(11111111)2 = 255",
-    "nota": "limite: todos os números de até 8 algarismos"
-   },
-   {
-    "linha": "1 + 1 + 2 + 2 + 4 + 4 + 8 + 8",
-    "nota": "palíndromos com 1, 2, ..., 8 algarismos"
-   },
-   {
-    "linha": "2 × (1 + 2 + 4 + 8) = 2 × 15 = 30",
-    "nota": "agrupa as potências repetidas"
+    "linha": "2 × (1 + 2 + 4 + 8) → 2 × 15 = 30",
+    "nota": "cada potência vale para dois comprimentos"
    }
   ],
   "visual": null,
@@ -630,7 +622,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9a25175b": {
   "n": "10",
@@ -1857,32 +1852,32 @@
    "passos": [
     {
      "faz": "Ponha zₙ em evidência",
-     "conta": "zₙ, zₙ₊₁, zₙ₊₂ → zₙ · 1, zₙ · (1 + i), zₙ · (1 + i)²",
-     "porque": "Cada termo é o anterior vezes 1 + i.",
+     "conta": "zₙ, zₙ₊₁, zₙ₊₂ → zₙ × 1, zₙ × (1 + i), zₙ × (1 + i)²",
+     "porque": "Cada termo é o anterior vezes 1 + i: zₙ₊₁ = zₙ × (1 + i) e zₙ₊₂ = zₙ × (1 + i)².",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a área do triângulo base",
-     "conta": "1 → (1, 0) | 1 + i → (1, 1) | (1 + i)² = 2i → (0, 2) | área = |0 · 2 − 1 · (−1)|/2 → 1/2",
-     "porque": "Com vetores (0, 1) e (−1, 2) a partir de (1, 0), a área é metade do módulo do determinante.",
+     "conta": "(1 + i)² = 1 + 2i + i² = 2i | área = |0 × 2 − 1 × (−1)|/2 = 1/2",
+     "porque": "Os afixos (pontos do plano que representam os complexos: a + bi vira (a, b)) são 1 = (1, 0), 1 + i = (1, 1) e 2i = (0, 2). Saindo de (1, 0), os lados são os vetores (0, 1) e (−1, 2). Para lados (u₁, u₂) e (v₁, v₂), a área do triângulo é |u₁ × v₂ − u₂ × v₁|/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o fator de ampliação",
-     "conta": "área = |zₙ|² · 1/2 → 2ⁿ · 1/2 → 2^(n − 1)",
-     "porque": "Multiplicar por zₙ gira (não muda área) e amplia as medidas por |zₙ| = (√2)ⁿ; a área cresce com o quadrado.",
+     "conta": "área = |zₙ|² × 1/2 → área = 2ⁿ × 1/2 → área = 2^(n − 1)",
+     "porque": "Multiplicar os pontos por zₙ gira a figura (não muda a área) e amplia as medidas pelo fator |zₙ|; ampliar as medidas por um fator multiplica a área pelo quadrado dele. Como |1 + i| = √(1² + 1²) = √2 e o módulo de uma potência é a potência do módulo, |zₙ| = (√2)ⁿ e |zₙ|² = 2ⁿ.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o maior n possível",
-     "conta": "último trio: z₁₈, z₁₉, z₂₀ → n = 18 → 2^17",
-     "porque": "A área cresce com n, e o trio só pode começar até n = 18, porque a sequência para em z₂₀.",
+     "conta": "n + 2 ≤ 20 → n ≤ 18 | área = 2^(18 − 1) = 2^17",
+     "porque": "A área cresce com n, e o trio zₙ, zₙ₊₁, zₙ₊₂ só existe se n + 2 ≤ 20, porque a sequência para em z₂₀: o último trio é z₁₈, z₁₉, z₂₀.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "área máxima = 2^17 → alternativa B",
-     "porque": "É o valor da alternativa B.",
+     "conta": "",
+     "porque": "A maior área é 2^17: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1891,11 +1886,11 @@
    "erradas": {
     "A": "2^16 sai de tomar o trio z₁₇, z₁₈, z₁₉: área 2^(17 − 1) = 2^16. Mas o trio z₁₈, z₁₉, z₂₀ também existe e é maior.",
     "C": "2^18 sai de esquecer a metade na área: |z₁₈|² = 2^18. A área do triângulo base é 1/2, então fica 2^17.",
-    "D": "2^19 sai de usar |z₂₀|² com a metade: 2^20 · 1/2 = 2^19. O fator de ampliação é o módulo do primeiro ponto do trio, z₁₈.",
-    "E": "2^20 sai de tomar |z₂₀|² = 2^20 como área, sem a metade e com o ponto errado do trio."
+    "D": "2^19 sai de usar |z₂₀|² com a metade: 2^20 × 1/2 = 2^19. O fator de ampliação é o módulo do primeiro ponto do trio, z₁₈.",
+    "E": "2^20 não confere: é |z₂₀|², e o trio z₁₈, z₁₉, z₂₀ tem área |z₁₈|² × 1/2 = 2^18 × 1/2 = 2^17."
    },
-   "armadilha": "O fator de ampliação é |z₁₈|², do primeiro ponto do trio, e a área do triângulo base é 1/2, não 1.",
-   "alerta": "",
+   "armadilha": "Esquecer a metade na área do triângulo: tomar |z₁₈|² = 2^18 como área (alternativa C). A área do triângulo 1, 1 + i, 2i é 1/2, então a maior área é 2^18 × 1/2 = 2^17.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa B, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "A maior área do triângulo formado por três termos consecutivos de (1 + i)ⁿ, n até 20.",
     "chave": "Área = |zₙ|² · 1/2 = 2^(n − 1); o maior n é 18, então 2^17.",
@@ -1910,24 +1905,24 @@
   ],
   "quadro": [
    {
-    "linha": "zₙ, zₙ₊₁, zₙ₊₂ → zₙ · {1, 1 + i, 2i}",
+    "linha": "zₙ × 1, zₙ × (1 + i), zₙ × (1 + i)²",
     "nota": "zₙ em evidência"
    },
    {
-    "linha": "área(1, 1 + i, 2i) = 1/2",
-    "nota": "triângulo base"
+    "linha": "(1 + i)² = 1 + 2i + i² = 2i",
+    "nota": "terceiro ponto do triângulo base"
    },
    {
-    "linha": "área = |zₙ|² · 1/2 = 2ⁿ · 1/2",
-    "nota": "|zₙ|² = 2ⁿ"
+    "linha": "área = |0 × 2 − 1 × (−1)|/2 = 1/2",
+    "nota": "área do triângulo base"
    },
    {
     "linha": "área = 2^(n − 1)",
     "nota": "cresce com n"
    },
    {
-    "linha": "n = 18 → 2^17",
-    "nota": "alternativa B"
+    "linha": "área = 2^(18 − 1) = 2^17",
+    "nota": "último trio: n = 18"
    }
   ],
   "visual": null,
@@ -1953,6 +1948,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

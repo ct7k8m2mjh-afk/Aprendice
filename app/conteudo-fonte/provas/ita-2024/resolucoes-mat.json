@@ -1349,76 +1349,76 @@
     {
      "faz": "Calcule os dois módulos",
      "conta": "|a|² = 1² + (3√3)² = 1 + 27 = 28 | |b|² = (2√3)² + 4² = 12 + 16 = 28",
-     "porque": "Módulos iguais tornam possível a igualdade a^m = b^m; sem isso, os módulos das potências nunca bateriam.",
+     "porque": "O módulo |x + yi| = √(x² + y²) é a distância do ponto à origem. Módulos iguais tornam possível a igualdade a^m = b^m; sem isso, os módulos das potências nunca bateriam.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o quociente a/b",
      "conta": "a/b = ((1 + 3√3i)(2√3 − 4i))/28 → (2√3 − 4i + 18i + 12√3)/28 → (14√3 + 14i)/28 = √3/2 + i/2",
-     "porque": "Multiplicar em cima e embaixo pelo conjugado de b deixa o denominador real, igual a |b|² = 28. Note que 3√3i · (−4i) = +12√3, porque i² = −1.",
+     "porque": "a^m = b^m é o mesmo que (a/b)^m = 1 (divida os dois lados por b^m). Para dividir, multiplique em cima e embaixo pelo conjugado de b, 2√3 − 4i (sinal da parte imaginária trocado): o denominador vira |b|² = 28. E 3√3i × (−4i) = +12√3, porque i² = −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia o argumento de a/b",
      "conta": "√3/2 + i/2 = cos(π/6) + i sen(π/6)",
-     "porque": "Cosseno √3/2 e seno 1/2 correspondem a 30°, ou π/6.",
+     "porque": "Um complexo de módulo 1 é cos θ + i sen θ, com θ o seu ângulo (argumento). Cosseno √3/2 e seno 1/2 dão 30°, ou π/6.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache o menor m",
-     "conta": "(a/b)^m = 1 → m · π/6 = 2kπ → m = 12k → menor m = 12",
-     "porque": "Pela fórmula de De Moivre, o argumento é multiplicado por m; volta a 1 só quando m · π/6 é múltiplo de 2π.",
+     "conta": "(a/b)^m = 1 → m × π/6 = 2kπ → m = 12k → menor m = 12",
+     "porque": "Pela fórmula de De Moivre, (cos θ + i sen θ)^m = cos(mθ) + i sen(mθ): o ângulo é multiplicado por m. Volta a 1 só quando m × π/6 é um número inteiro de voltas, 2kπ.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque a alternativa",
-     "conta": "m = 12 → alternativa D",
-     "porque": "12 é o menor natural positivo com (a/b)^m = 1.",
+     "conta": "",
+     "porque": "12 é o menor natural positivo com (a/b)^m = 1: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 12.",
    "checagem": "Por outro caminho, eleve ao cubo: a^3 = −80 − 72√3i e b^3 = −72√3 + 80i, e i · b^3 = −80 − 72√3i = a^3, então (a/b)^3 = i (é cis(π/2)). Logo (a/b)^12 = i^4 = 1, e (a/b)^6 = i^2 = −1, o que derruba o 6.",
    "erradas": {
-    "A": "A sai de parar em meia volta: 6 · π/6 = π, e (a/b)^6 = −1, ou seja, a^6 = −b^6, não b^6.",
-    "B": "B não confere: 8 · π/6 = 4π/3, e (a/b)^8 = −1/2 − (√3/2)i, diferente de 1.",
-    "C": "C não confere: 10 · π/6 = 5π/3, e (a/b)^10 = 1/2 − (√3/2)i, diferente de 1.",
-    "E": "E é falsa: os módulos são iguais (√28) e m = 12 satisfaz a igualdade."
+    "A": "6 sai de parar na meia volta: 6 × π/6 = π, e (a/b)⁶ = −1, ou seja, a⁶ = −b⁶, não b⁶.",
+    "B": "8 não confere: 8 × π/6 = 4π/3, e (a/b)⁸ = −1/2 − (√3/2)i, diferente de 1.",
+    "C": "10 não confere: 10 × π/6 = 5π/3, e (a/b)¹⁰ = 1/2 − (√3/2)i, diferente de 1.",
+    "E": "Dizer que não existe m é falso: os módulos são iguais (√28) e m = 12 satisfaz a igualdade."
    },
-   "armadilha": "Tentar elevar a e b às potências separadamente; dividir um pelo outro transforma tudo numa raiz da unidade.",
+   "armadilha": "Parar em m = 6, quando (a/b)⁶ = −1: aí a⁶ = −b⁶, não b⁶, e a marca cai na alternativa A. Só com m = 12 o quociente volta a 1.",
    "alerta": "",
    "essencial": {
     "pede": "O menor natural m com a^m = b^m.",
-    "chave": "|a| = |b| = √28 e a/b = cis(π/6); (a/b)^m = 1 pede m · π/6 múltiplo de 2π: m = 12.",
+    "chave": "|a| = |b| = √28 e a/b = cis(π/6), e (a/b)^m = 1 pede m × π/6 múltiplo de 2π: m = 12.",
     "cuidado": "Em 3√3i · (−4i), i² = −1 deixa o termo positivo: +12√3."
    }
   },
   "caminhos": [
    {
     "nome": "argumentos separados",
-    "ideia": "a = √28 · cis(α) e b = √28 · cis(β); a^m = b^m pede m(α − β) múltiplo de 2π, e α − β = π/6 (tan α = 3√3 e tan β = 2/√3), logo m = 12."
+    "ideia": "a = √28 × cis(α) e b = √28 × cis(β). Então a^m = b^m pede m(α − β) múltiplo de 2π, e α − β = π/6 (tan α = 3√3 e tan β = 2/√3), logo m = 12."
    }
   ],
   "quadro": [
    {
-    "linha": "|a|² = 1 + 27 = 28  e  |b|² = 12 + 16 = 28",
+    "linha": "|a|² = 1² + (3√3)² = 1 + 27 = 28",
+    "nota": "módulo de a"
+   },
+   {
+    "linha": "|b|² = (2√3)² + 4² = 12 + 16 = 28",
     "nota": "módulos iguais"
    },
    {
-    "linha": "a/b = ((1 + 3√3i)(2√3 − 4i))/28",
+    "linha": "a/b = ((1 + 3√3i)(2√3 − 4i))/28 → (2√3 − 4i + 18i + 12√3)/28 → (14√3 + 14i)/28 = √3/2 + i/2",
     "nota": "multiplicar pelo conjugado"
    },
    {
-    "linha": "a/b = (14√3 + 14i)/28 = √3/2 + i/2",
-    "nota": "simplificar por 14"
+    "linha": "√3/2 + i/2 = cos(π/6) + i sen(π/6)",
+    "nota": "ângulo de 30°"
    },
    {
-    "linha": "a/b = cis(π/6) → m · π/6 = 2kπ",
+    "linha": "(a/b)^m = 1 → m × π/6 = 2kπ → m = 12k → menor m = 12",
     "nota": "De Moivre"
-   },
-   {
-    "linha": "m = 12k → m = 12",
-    "nota": "menor natural"
    }
   ],
   "visual": null,
@@ -1431,6 +1431,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

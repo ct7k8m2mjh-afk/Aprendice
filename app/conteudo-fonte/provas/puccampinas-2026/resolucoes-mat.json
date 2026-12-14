@@ -658,10 +658,6 @@
     ],
     "simbolos": [
      [
-      "V, A, B, G",
-      "vermelho, azul, branco, verde"
-     ],
-     [
       "carro k",
       "posição k na fila, de 1 (Antônio) a 6 (Flávia)"
      ]
@@ -671,32 +667,32 @@
    "passos": [
     {
      "faz": "Posicione os motoristas",
-     "conta": "6: Flávia → 5: Élio → 4: Clara → 3: Bruna → 2: David",
+     "conta": "carro 2: David | carro 3: Bruna | carro 4: Clara | carro 5: Élio | carro 6: Flávia",
      "porque": "Élio bate em Flávia (6), então é o 5, e o outro vizinho dele, Clara, é o 4. Bruna bate em Clara e em David: é o 3, e David fica no 2.",
      "tipo": "localizar"
     },
     {
      "faz": "Limite as cores",
-     "conta": "1: A | 3: B | 2, 4, 5, 6 ← {V, V, A, G}; 2 ≠ A, 5 ≠ A",
-     "porque": "O carro 2 encosta no 1, que é azul; Élio (5) não é azul. O segundo azul fica no 4 ou no 6.",
+     "conta": "carro 1: azul | carro 3: branco | carro 2: não azul | carro 5: não azul",
+     "porque": "Antônio (1) dirige o azul e Bruna (3) o branco. O carro 2 encosta no 1, que é azul, e Élio (5) não é azul. Para os carros 2, 4, 5 e 6 sobram vermelho, vermelho, azul e verde, e o segundo azul fica no 4 ou no 6.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste o azul no carro 4",
-     "conta": "4: A → (2, 5, 6) = (V, V, G) ou (V, G, V) → nenhum carro entre dois de mesma cor",
+     "conta": "carro 4 azul: (2, 5, 6) = (vermelho, vermelho, verde) ou (vermelho, verde, vermelho)",
      "porque": "Os dois vermelhos não podem ser 5 e 6 (vizinhos). Nos dois casos que sobram, nenhum carro tem os dois vizinhos da mesma cor, e a última condição falha.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste o azul no carro 6",
-     "conta": "6: A → (2, 4, 5) = (V, V, G) (vale) ou (V, G, V) (falha)",
-     "porque": "Com 2 e 4 vermelhos, o carro 3 (Bruna) bate em dois vermelhos: a condição se cumpre. No outro caso nenhum carro fica entre duas cores iguais.",
+     "conta": "carro 6 azul: (2, 4, 5) = (vermelho, vermelho, verde) | carro 3 entre vermelho e vermelho",
+     "porque": "Os vermelhos não podem ser 4 e 5 (vizinhos). Com 2 e 4 vermelhos, o carro 3 (Bruna) bate em dois vermelhos e a condição se cumpre; com (vermelho, verde, vermelho) nenhum carro fica entre duas cores iguais.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua a fila",
-     "conta": "A, V, B, V, G, A → carro 5 verde → alternativa C",
-     "porque": "Só uma distribuição cumpre tudo, e nela o carro 5, de Élio, é verde.",
+     "conta": "carros 1 a 6: azul, vermelho, branco, vermelho, verde, azul",
+     "porque": "Só uma distribuição cumpre tudo, e nela o carro 5, de Élio, é verde: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -708,11 +704,11 @@
     "D": "Flávia (carro 6) dirige um carro azul; o verde é o de Élio, no carro 5.",
     "E": "Clara (carro 4) dirige um carro vermelho; com o azul no 4, nenhum carro fica entre dois de mesma cor."
    },
-   "armadilha": "A frase \"um dos carros colidiu com dois carros de mesma cor\" é a que decide: sem ela, o azul poderia estar no carro 4 e o verde em outro lugar.",
+   "armadilha": "Ignorar a frase \"um dos carros colidiu com dois carros de mesma cor\": sem ela, o azul poderia estar no carro 4 e Clara dirigiria um carro azul (alternativa E). É essa frase que descarta o azul no 4.",
    "alerta": "",
    "essencial": {
     "pede": "O que é necessariamente verdade sobre os carros e as cores.",
-    "chave": "Motoristas pela vizinhança (David, Bruna, Clara, Élio, Flávia do 2 ao 6) e cores por casos: só A, V, B, V, G, A cumpre tudo.",
+    "chave": "Motoristas pela vizinhança (David, Bruna, Clara, Élio, Flávia do 2 ao 6) e cores por casos: só azul, vermelho, branco, vermelho, verde, azul cumpre tudo.",
     "cuidado": "Teste cada caso contra todas as condições, inclusive a última."
    }
   },
@@ -724,24 +720,20 @@
   ],
   "quadro": [
    {
-    "linha": "1 Antônio | 2 David | 3 Bruna | 4 Clara | 5 Élio | 6 Flávia",
+    "linha": "carro 2: David | carro 3: Bruna | carro 4: Clara | carro 5: Élio | carro 6: Flávia",
     "nota": "posições pela vizinhança"
    },
    {
-    "linha": "1: A | 3: B | 2 ≠ A | 5 ≠ A",
+    "linha": "carro 1: azul | carro 3: branco | carro 2: não azul | carro 5: não azul",
     "nota": "cores já fixadas"
    },
    {
-    "linha": "4: A → nenhum carro entre duas cores iguais (falha)",
-    "nota": "primeiro caso cai"
-   },
-   {
-    "linha": "6: A, 2: V, 4: V, 5: G → carro 3 entre V e V (vale)",
+    "linha": "carro 6 azul: (2, 4, 5) = (vermelho, vermelho, verde) | carro 3 entre vermelho e vermelho",
     "nota": "único caso que vale"
    },
    {
-    "linha": "carro 5 = G → C",
-    "nota": "conclusão"
+    "linha": "carros 1 a 6: azul, vermelho, branco, vermelho, verde, azul",
+    "nota": "carro 5 verde"
    }
   ],
   "visual": null,
@@ -754,6 +746,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -1062,8 +1062,8 @@
    "antes": {
     "texto": "Os dois números entre parênteses são conjugados: (−√3 + i)/2 e (−√3 − i)/2. Os dois têm módulo 1, então a forma trigonométrica transforma a potência em multiplicar o ângulo por n. Passando o conjugado para o outro lado, sobra w^n − w̄^n, que é sempre 2i vezes o seno do ângulo.",
     "formulas": [
-     "w = cos θ + i·sen θ → w^n = cos(nθ) + i·sen(nθ)",
-     "w^n − w̄^n = 2i·sen(nθ)"
+     "w = cos θ + i sen θ → w^n = cos(nθ) + i sen(nθ)",
+     "w^n − w̄^n = 2i sen(nθ)"
     ],
     "simbolos": [
      [
@@ -1084,43 +1084,43 @@
    "passos": [
     {
      "faz": "Escreva w na forma trigonométrica",
-     "conta": "w = (−√3 + i)/2 → |w| = √(3/4 + 1/4) = 1 → θ = 150° = 5π/6",
-     "porque": "Parte real −√3/2 e imaginária 1/2: é o ponto do círculo unitário no 2º quadrante, a 150°. O outro número é o conjugado, a −150°.",
+     "conta": "|w| = √((−√3/2)² + (1/2)²) = √(3/4 + 1/4) = 1 | cos θ = −√3/2 | sen θ = 1/2 | θ = 150°",
+     "porque": "Chame w = (−√3 + i)/2 = −√3/2 + (1/2)i; o outro parêntese, (−√3 − i)/2, é o conjugado w̄ (mesmo número com o sinal de i trocado). O módulo √(a² + b²) é a distância à origem; cos θ = a/|w| e sen θ = b/|w|. Como cos 30° = √3/2 e sen 30° = 1/2, cosseno negativo e seno positivo dão 180° − 30° = 150°.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe o conjugado para o outro lado",
-     "conta": "w^n = w̄^n + 2i → w^n − w̄^n = 2i → 2i·sen(5πn/6) = 2i",
-     "porque": "w^n e w̄^n têm a mesma parte real e partes imaginárias opostas; a diferença fica só com o dobro da parte imaginária.",
+     "conta": "w^n = w̄^n + 2i → w^n − w̄^n = 2i → 2i × sen(150° × n) = 2i",
+     "porque": "Pela fórmula de De Moivre, com módulo 1, w^n = cos(150° × n) + i sen(150° × n); w̄^n, de ângulo −150° × n, tem a mesma parte real e a parte imaginária oposta. Na diferença sobra 2i sen(150° × n).",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva sen = 1",
-     "conta": "sen(5πn/6) = 1 → 5πn/6 = π/2 + 2kπ → n = (3 + 12k)/5",
-     "porque": "O seno vale 1 só nos ângulos π/2 + 2kπ. Divida tudo por π e isole n.",
+     "conta": "sen(150° × n) = 1 → 150° × n = 90° + 360° × k → n = (90 + 360k)/150 → n = (3 + 12k)/5",
+     "porque": "Dividindo os dois lados por 2i, o seno tem de valer 1, o que só acontece em 90° mais um número inteiro k de voltas de 360°. Divida por 150° e simplifique por 30.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o menor n inteiro positivo",
-     "conta": "k = 0 → n = 3/5 | k = 1 → n = 15/5 = 3",
+     "conta": "n = (3 + 12 × 0)/5 = 3/5 | n = (3 + 12 × 1)/5 = 15/5 = 3",
      "porque": "Com k = 0 o n não é inteiro; com k = 1 sai n = 3, o primeiro inteiro positivo. Alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 3",
-   "checagem": "Substitua n = 3: w³ = cos(450°) + i·sen(450°) = i e w̄³ = −i. Então −i + 2i = i, que é w³: a igualdade fecha.",
+   "checagem": "Substitua n = 3: w³ = cos 450° + i sen 450° = i e w̄³ = −i. Então −i + 2i = i, que é w³: a igualdade fecha.",
    "erradas": {
-    "A": "1 não confere: n = 1 dá w − w̄ = i, não 2i (sen 150° = 1/2).",
-    "B": "2 não confere: n = 2 dá ângulo 300°, sen 300° = −√3/2, e a diferença fica −√3·i.",
+    "A": "Sai de testar n = 1 esquecendo o denominador 2: (−√3 + i) − (−√3 − i) = 2i, e a igualdade parece fechar. Com o denominador, w − w̄ = 2i/2 = i, não 2i.",
+    "B": "2 não confere: n = 2 dá ângulo 300°, sen 300° = −√3/2, e a diferença fica −i√3, não 2i.",
     "D": "5 não confere: ângulo 750° = 30° + 720°, sen 30° = 1/2, diferença i. Não é 2i.",
     "E": "7 não confere: ângulo 1050° = 330° + 720°, sen 330° = −1/2, diferença −i."
    },
-   "armadilha": "Tratar os dois lados como números sem relação e expandir as potências, em vez de ver que são conjugados.",
+   "armadilha": "Testar n = 1 esquecendo o denominador 2: (−√3 + i) − (−√3 − i) = 2i parece fechar e leva à alternativa A. Com o 2 embaixo, w − w̄ = 2i/2 = i, não 2i.",
    "alerta": "",
    "essencial": {
     "pede": "O menor n inteiro positivo que cumpre a igualdade.",
-    "chave": "w^n − w̄^n = 2i·sen(nθ), com θ = 150°: precisa sen(150°·n) = 1.",
-    "cuidado": "O seno precisa valer exatamente 1: o ângulo 150°·n tem de cair em 90° + voltas."
+    "chave": "w^n − w̄^n = 2i sen(nθ), com θ = 150°: precisa sen(150° × n) = 1.",
+    "cuidado": "O seno precisa valer exatamente 1: o ângulo 150° × n tem de cair em 90° mais voltas inteiras."
    }
   },
   "caminhos": [
@@ -1131,23 +1131,19 @@
   ],
   "quadro": [
    {
-    "linha": "w = (−√3 + i)/2 = cos 150° + i·sen 150°",
+    "linha": "|w| = √((−√3/2)² + (1/2)²) = √(3/4 + 1/4) = 1 | cos θ = −√3/2 | sen θ = 1/2 | θ = 150°",
     "nota": "forma trigonométrica"
    },
    {
-    "linha": "w^n − w̄^n = 2i",
-    "nota": "conjugado passa subtraindo"
-   },
-   {
-    "linha": "2i·sen(150°·n) = 2i → sen(150°·n) = 1",
+    "linha": "w^n = w̄^n + 2i → w^n − w̄^n = 2i → 2i × sen(150° × n) = 2i",
     "nota": "diferença de conjugados"
    },
    {
-    "linha": "150°·n = 90° + 360°·k → n = (3 + 12k)/5",
+    "linha": "sen(150° × n) = 1 → 150° × n = 90° + 360° × k → n = (90 + 360k)/150 → n = (3 + 12k)/5",
     "nota": "isolar n"
    },
    {
-    "linha": "k = 1 → n = 3",
+    "linha": "n = (3 + 12 × 0)/5 = 3/5 | n = (3 + 12 × 1)/5 = 15/5 = 3",
     "nota": "menor inteiro positivo"
    }
   ],
@@ -1161,7 +1157,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P62a58056": {
   "n": "12",
@@ -1715,13 +1714,13 @@
     {
      "faz": "Calcule o módulo de z₁",
      "conta": "|z₁| = √(3² + 4²) → √25 → 5",
-     "porque": "Como |z₃ − z₂| = 5 = |z₁|, o quociente (z₃ − z₂)/z₁ tem módulo 1.",
+     "porque": "|z| é o módulo, a distância do ponto à origem: √(a² + b²). Como |z₃ − z₂| = 5 = |z₁| e dividir complexos divide os módulos, o quociente (z₃ − z₂)/z₁ tem módulo 5/5 = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva os dois candidatos",
      "conta": "(z₃ − z₂)/z₁ = ±i → z₃ − z₂ = ±i(3 + 4i) → ±(−4 + 3i)",
-     "porque": "Módulo 1 com argumento ±π/2 é i ou −i; multiplicar por i gira 90°.",
+     "porque": "arg é o ângulo do ponto com o eixo real; |arg| = π/2 quer dizer ângulo de +90° ou −90°. Módulo 1 com esse ângulo só pode ser i ou −i, e multiplicar por i gira 90°.",
      "tipo": "calcular"
     },
     {
@@ -1733,13 +1732,13 @@
     {
      "faz": "Calcule z₃ · conj(z₃) e compare",
      "conta": "|8 + 8i|² = 64 + 64 → 128 | |16 + 2i|² = 256 + 4 → 260",
-     "porque": "Produto pelo conjugado é a soma dos quadrados das partes real e imaginária.",
+     "porque": "conj(z₃) é o conjugado: troca o sinal da parte imaginária. (a + bi)(a − bi) = a² + b², que é |z₃|².",
      "tipo": "comparar"
     },
     {
      "faz": "Escolha o maior valor",
-     "conta": "260 > 128 → alternativa C",
-     "porque": "A pergunta é o maior valor possível.",
+     "conta": "260 > 128 | maior valor = 260",
+     "porque": "A pergunta é o maior valor possível: 260, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1747,15 +1746,15 @@
    "checagem": "Pelo produto escalar: |z₃|² = |z₂|² + |w|² + 2(12 · a + 5 · b), com w = a + bi. Para w = 4 − 3i: 169 + 25 + 2 · 33 = 260. Para w = −4 + 3i: 169 + 25 − 66 = 128. Fecha.",
    "erradas": {
     "A": "82 sai de tomar z₃ − z₂ = −z₁ (argumento π, não π/2): z₃ = 9 + i, e 81 + 1 = 82.",
-    "B": "128 é o outro valor possível, com z₃ = 8 + 8i; é o menor dos dois, e a pergunta pede o maior.",
+    "B": "128 sai de usar só o giro de +90°: z₃ − z₂ = i(3 + 4i) = −4 + 3i, z₃ = 8 + 8i e 64 + 64 = 128. É o menor dos dois valores possíveis; a pergunta pede o maior.",
     "D": "306 sai de tomar z₃ − z₂ = z₁ (argumento 0, não π/2): z₃ = 15 + 9i, e 225 + 81 = 306.",
-    "E": "320 não confere: só há dois z₃ possíveis, com |z₃|² = 128 ou 260; 320 = 16² + 8² exigiria z₃ − z₂ = 4 + 3i, cujo quociente por z₁ é (24 − 7i)/25, sem argumento ±π/2."
+    "E": "320 não confere: só há dois z₃ possíveis, 8 + 8i e 16 + 2i, e z₃ × conj(z₃) vale 128 ou 260."
    },
-   "armadilha": "Ficar só com um sentido de giro: |arg| = π/2 admite +90° e −90°, e o maior valor vem do giro para −90°.",
+   "armadilha": "Ficar só com o giro de +90° (multiplicar z₁ por i): dá z₃ = 8 + 8i e 128, a alternativa B. O giro de −90° dá z₃ = 16 + 2i e o maior valor, 260.",
    "alerta": "",
    "essencial": {
     "pede": "O maior valor de z₃ · conj(z₃).",
-    "chave": "|z₁| = 5 = |z₃ − z₂| e arg ±π/2 dão z₃ − z₂ = ±i · z₁; z₃ = 8 + 8i ou 16 + 2i.",
+    "chave": "|z₁| = 5 = |z₃ − z₂| e arg ±π/2 dão z₃ − z₂ = ±i × z₁, logo z₃ = 8 + 8i ou z₃ = 16 + 2i.",
     "cuidado": "Teste os dois sentidos de giro e use z · conj(z) = |z|²."
    }
   },
@@ -1767,24 +1766,32 @@
   ],
   "quadro": [
    {
-    "linha": "|z₁| = √(9 + 16) = 5",
+    "linha": "|z₁| = √(3² + 4²) → √25 → 5",
     "nota": "módulo igual ao 5 dado"
    },
    {
-    "linha": "z₃ − z₂ = ±i(3 + 4i) = ±(−4 + 3i)",
+    "linha": "(z₃ − z₂)/z₁ = ±i → z₃ − z₂ = ±i(3 + 4i) → ±(−4 + 3i)",
     "nota": "giro de ±90°"
    },
    {
-    "linha": "z₃ = 8 + 8i ou z₃ = 16 + 2i",
-    "nota": "somar z₂"
+    "linha": "z₃ = 12 + 5i + (−4 + 3i) → 8 + 8i",
+    "nota": "giro de +90°"
    },
    {
-    "linha": "|z₃|² = 128 ou 260",
-    "nota": "z₃ · conj(z₃)"
+    "linha": "z₃ = 12 + 5i + (4 − 3i) → 16 + 2i",
+    "nota": "giro de −90°"
    },
    {
-    "linha": "máximo = 260",
-    "nota": "alternativa C"
+    "linha": "|8 + 8i|² = 64 + 64 → 128",
+    "nota": "z₃ × conj(z₃)"
+   },
+   {
+    "linha": "|16 + 2i|² = 256 + 4 → 260",
+    "nota": "z₃ × conj(z₃)"
+   },
+   {
+    "linha": "maior valor = 260",
+    "nota": "o maior dos dois"
    }
   ],
   "visual": null,
@@ -1797,6 +1804,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

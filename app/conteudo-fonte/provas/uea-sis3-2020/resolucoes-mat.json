@@ -637,37 +637,43 @@
    "pista": "Multiplique (3i − α) por (5 − 2i).",
    "passos": [
     {
-     "faz": "Numerador",
-     "conta": "(−α + 3i)(5 − 2i) = −5α + 2αi + 15i + 6 = (6 − 5α) + (15 + 2α)i",
-     "porque": "i² = −1.",
+     "faz": "Tire o i do denominador",
+     "conta": "(5 + 2i)(5 − 2i) = 25 − 4i² = 25 + 4 = 29",
+     "porque": "z = (3i − α)/(2i + 5). Para separar a parte real da imaginária, o denominador não pode ter i: multiplique em cima e embaixo pelo conjugado de 5 + 2i, que é 5 − 2i (o mesmo número com o sinal de i trocado). Como i² = −1, o denominador vira 29.",
      "tipo": "calcular"
     },
     {
-     "faz": "Parte real",
-     "conta": "(6 − 5α)/29 = −1 → 6 − 5α = −29 → α = 7",
-     "porque": "Iguale a −1.",
+     "faz": "Multiplique o numerador por 5 − 2i",
+     "conta": "(−α + 3i)(5 − 2i) = −5α + 2αi + 15i − 6i² → (6 − 5α) + (15 + 2α)i",
+     "porque": "Distributiva; −6i² vira +6 porque i² = −1. Sem i fica a parte real, 6 − 5α; o que multiplica i é a parte imaginária, 15 + 2α. As duas ficam divididas por 29.",
      "tipo": "calcular"
     },
     {
-     "faz": "Parte imaginária",
-     "conta": "(15 + 14)/29 = 1 → alternativa A",
-     "porque": "Com α = 7.",
+     "faz": "Use a parte real igual a −1",
+     "conta": "(6 − 5α)/29 = −1 → 6 − 5α = −29 → −5α = −35 → α = 7",
+     "porque": "O enunciado diz que a parte real de z é −1. O 29 passa multiplicando, o 6 passa subtraindo e o −5 passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a parte imaginária",
+     "conta": "(15 + 2 × 7)/29 = 29/29 = 1",
+     "porque": "Com α = 7 na parte imaginária. Alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1.",
    "checagem": "Pelo módulo: |3i − 7|² = 58 e |5 + 2i|² = 29, então |z|² = 2 = (−1)² + 1². Confere.",
    "erradas": {
-    "B": "11 não confere: com α = 7, a parte imaginária é 29/29 = 1.",
-    "C": "21 não confere: a parte imaginária é 1.",
-    "D": "31 não confere: a parte imaginária é 1.",
-    "E": "41 não confere: a parte imaginária é 1."
+    "B": "11 não confere: z = −1 + 11i daria z × (5 + 2i) = −27 + 53i, mas z × (5 + 2i) tem de ser 3i − α, com parte imaginária 3. Com 1: (−1 + i)(5 + 2i) = −7 + 3i.",
+    "C": "21 não confere: (−1 + 21i)(5 + 2i) = −47 + 103i, e a parte imaginária tinha de ser 3.",
+    "D": "31 não confere: (−1 + 31i)(5 + 2i) = −67 + 153i, e a parte imaginária tinha de ser 3. Perto dele só chega quem esquece de dividir por 29 e fica com 15 + 14 = 29.",
+    "E": "41 não confere: (−1 + 41i)(5 + 2i) = −87 + 203i, e a parte imaginária tinha de ser 3."
    },
-   "armadilha": "Esquecer de dividir pelo 29 (a parte imaginária seria 29).",
+   "armadilha": "Esquecer de dividir pelo 29 do denominador: a parte imaginária ficaria 15 + 2 × 7 = 29, que não é alternativa; a mais próxima é 31, alternativa D. Com a divisão, 29/29 = 1.",
    "alerta": "",
    "essencial": {
     "pede": "A parte imaginária de z.",
-    "chave": "α = 7; (15 + 14)/29 = 1.",
+    "chave": "α = 7 | (15 + 14)/29 = 1.",
     "cuidado": "Multiplique pelo conjugado."
    }
   },
@@ -679,16 +685,20 @@
   ],
   "quadro": [
    {
-    "linha": "(−α + 3i)(5 − 2i) = −5α + 2αi + 15i + 6 = (6 − 5α) + (15 + 2α)i",
-    "nota": "Numerador"
+    "linha": "(5 + 2i)(5 − 2i) = 25 − 4i² = 25 + 4 = 29",
+    "nota": "denominador sem i"
    },
    {
-    "linha": "(6 − 5α)/29 = −1 → 6 − 5α = −29 → α = 7",
-    "nota": "Parte real"
+    "linha": "(−α + 3i)(5 − 2i) = −5α + 2αi + 15i − 6i² → (6 − 5α) + (15 + 2α)i",
+    "nota": "numerador"
    },
    {
-    "linha": "(15 + 14)/29 = 1",
-    "nota": "Parte imaginária"
+    "linha": "(6 − 5α)/29 = −1 → 6 − 5α = −29 → −5α = −35 → α = 7",
+    "nota": "parte real = −1"
+   },
+   {
+    "linha": "(15 + 2 × 7)/29 = 29/29 = 1",
+    "nota": "parte imaginária"
    }
   ],
   "visual": null,
@@ -701,6 +711,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

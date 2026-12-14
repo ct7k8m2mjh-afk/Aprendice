@@ -771,39 +771,39 @@
    "pista": "Qual é a maior potência de 2 que cabe em 2021? Vá tirando as próximas enquanto couberem.",
    "passos": [
     {
-     "faz": "Tirar potências",
-     "conta": "2021 − 1024 = 997; − 512 = 485; − 256 = 229; − 128 = 101; − 64 = 37; − 32 = 5",
-     "porque": "16 e 8 não cabem em 5.",
+     "faz": "Tire as potências de 2 que cabem",
+     "conta": "2021 − 1024 = 997 | 997 − 512 = 485 | 485 − 256 = 229 | 229 − 128 = 101 | 101 − 64 = 37 | 37 − 32 = 5",
+     "porque": "Escrever em binário é escrever 2021 como soma de potências de 2 diferentes (1, 2, 4, 8, …, cada uma o dobro da anterior), como o enunciado faz com 9 = 8 + 1: cada potência usada vira 1 e cada uma não usada vira 0. Começa-se pela maior que cabe, 1024 (a seguinte, 2048, passa de 2021), e tira-se do resto sempre a próxima que couber. 16 e 8 não cabem em 5.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resto",
+     "faz": "Decomponha o resto",
      "conta": "5 = 4 + 1",
-     "porque": "Usa 4 e 1; não usa 2.",
+     "porque": "O resto 5 usa as potências 4 e 1; o 2 fica de fora, porque 4 + 2 = 6 já passa de 5.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escrever",
-     "conta": "11111100101",
-     "porque": "1 nas potências 1024 a 32, 0 em 16 e 8, 1 em 4, 0 em 2, 1 em 1.",
-     "tipo": "concluir"
+     "faz": "Escreva os algarismos",
+     "conta": "2021 = 11111100101",
+     "porque": "Da maior casa para a menor (1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1): 1 nas potências usadas e 0 nas não usadas, que são 16, 8 e 2.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Contar",
-     "conta": "8 uns e 3 zeros: 8 − 3 = 5 → alternativa C",
-     "porque": "Diferença pedida.",
+     "faz": "Conte uns e zeros",
+     "conta": "8 − 3 = 5",
+     "porque": "11111100101 tem 8 algarismos 1 e 3 algarismos 0; os uns superam os zeros em 8 − 3 = 5, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — cinco.",
-   "checagem": "Divisões sucessivas por 2: 2021 → resto 1; 1010 → 0; 505 → 1; 252 → 0; 126 → 0; 63 → 1; 31 → 1; 15 → 1; 7 → 1; 3 → 1; 1 → 1. Lidos de baixo para cima: 11111100101, com 8 uns e 3 zeros. Confere.",
+   "checagem": "Divisões sucessivas por 2: 2021 = 2 × 1010 + 1 | 1010 = 2 × 505 + 0 | 505 = 2 × 252 + 1 | 252 = 2 × 126 + 0 | 126 = 2 × 63 + 0 | 63 = 2 × 31 + 1 | 31 = 2 × 15 + 1 | 15 = 2 × 7 + 1 | 7 = 2 × 3 + 1 | 3 = 2 × 1 + 1 | 1 = 2 × 0 + 1. Restos lidos de baixo para cima: 11111100101, com 8 uns e 3 zeros. Confere.",
    "erradas": {
-    "A": "Quem marca A começa pela potência 2048, que não cabe em 2021, e conta esse 0 à esquerda: fica 011111100101, com 8 uns e 4 zeros, diferença 4. Zero à esquerda não faz parte do número.",
-    "B": "Três é a quantidade de zeros, não a diferença.",
+    "A": "Começa pela potência 2048, que não cabe em 2021, e conta esse 0 à esquerda: 011111100101 tem 8 uns e 4 zeros, diferença 4. Zero à esquerda não faz parte do número.",
+    "B": "Três é a quantidade de zeros de 11111100101. A questão pede quanto os uns (8) superam os zeros (3): 8 − 3 = 5.",
     "D": "Com 11 algarismos, diferença 2 daria 6,5 uns, impossível.",
-    "E": "Quem marca E acerta os 8 uns, mas conta só 2 zeros. Esquece um dos dois zeros vizinhos, nas casas do 16 e do 8, e faz 8 − 2 = 6. O número 11111100101 tem 3 zeros: a diferença é 5."
+    "E": "Acerta os 8 uns, mas conta só 2 zeros: esquece um dos dois zeros vizinhos, nas casas do 16 e do 8, e faz 8 − 2 = 6. O número 11111100101 tem 3 zeros: a diferença é 5."
    },
-   "armadilha": "Responder o número de zeros em vez da diferença entre uns e zeros.",
+   "armadilha": "Responder a quantidade de zeros, 3 (alternativa B), em vez de quanto os uns superam os zeros: 8 − 3 = 5.",
    "alerta": "",
    "essencial": {
     "pede": "Uns menos zeros em binário de 2021.",
@@ -823,12 +823,8 @@
     "nota": "binário"
    },
    {
-    "linha": "8 uns, 3 zeros",
-    "nota": "contagem"
-   },
-   {
     "linha": "8 − 3 = 5",
-    "nota": "resposta"
+    "nota": "uns menos zeros"
    }
   ],
   "visual": null,
@@ -841,7 +837,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0043"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe9a00b31": {
   "n": "89",

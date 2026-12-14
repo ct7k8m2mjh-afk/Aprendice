@@ -465,44 +465,44 @@
    "passos": [
     {
      "faz": "Rode as linhas antes do laço",
-     "conta": "x = 1 → 1 · 2 = 2 → 2 · 3 = 6 → 6 + 4 = 10",
-     "porque": "Cada comando usa o valor que x acabou de ganhar.",
+     "conta": "1 × 2 = 2 | 2 × 3 = 6 | 6 + 4 = 10",
+     "porque": "x começa em 1; x *= 2 multiplica x por 2, x *= 3 multiplica por 3 e x += 4 soma 4, cada comando sobre o valor que x acabou de ganhar.",
      "tipo": "calcular"
     },
     {
      "faz": "Rode a 1.ª volta",
-     "conta": "10 mod 3 = 1 → 1 + 7 = 8",
-     "porque": "10 = 3 · 3 + 1: o resto é 1, e x passa a ser 1 antes de somar 7.",
+     "conta": "10 mod 3 = 1 | 1 + 7 = 8",
+     "porque": "Pelo exemplo do enunciado, x mod 3 troca x pelo resto da divisão de x por 3. Como 10 = 3 × 3 + 1, o resto é 1, e x passa a ser 1 antes de somar 7.",
      "tipo": "calcular"
     },
     {
      "faz": "Rode a 2.ª volta",
-     "conta": "8 mod 3 = 2 → 2 + 7 = 9",
-     "porque": "8 = 3 · 2 + 2: resto 2.",
+     "conta": "8 mod 3 = 2 | 2 + 7 = 9",
+     "porque": "8 = 3 × 2 + 2: resto 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Rode a 3.ª volta",
-     "conta": "9 mod 3 = 0 → 0 + 7 = 7",
-     "porque": "9 é múltiplo de 3: resto 0.",
+     "conta": "9 mod 3 = 0 | 0 + 7 = 7",
+     "porque": "9 = 3 × 3 + 0: resto 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Rode a última linha",
-     "conta": "7 + 5 = 12 → alternativa E",
-     "porque": "Depois das 3 voltas, soma-se 5 uma vez só.",
+     "conta": "7 + 5 = 12",
+     "porque": "Depois das 3 voltas, a linha x += 5 roda uma vez só. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 12.",
    "checagem": "Confira pelo padrão do laço: em cada volta x vira resto + 7, e o resto por 3 só pode ser 0, 1 ou 2; logo, depois do laço, x está entre 7 e 9 e o final entre 12 e 14. A entrada da 3.ª volta é 9, múltiplo de 3, por isso sai o menor valor, 7, e o final é 12.",
    "erradas": {
-    "A": "18 não confere: depois do laço x vale no máximo 9 (resto até 2, mais 7), então o resultado final não passa de 9 + 5 = 14.",
+    "A": "Depois de cada volta, x é um resto da divisão por 3 (0, 1 ou 2) mais 7, ou seja, no máximo 9; com o + 5 do fim, x não passa de 14, e 18 passa.",
     "B": "10 sai de parar antes do laço: é o valor de x depois de x += 4, sem rodar o bloco nem somar 5.",
     "C": "14 sai de rodar o laço só 2 vezes: 10 → 8 → 9, e 9 + 5 = 14.",
-    "D": "16 não confere: depois do laço x vale no máximo 9, então o final não passa de 14."
+    "D": "Depois de cada volta, x é um resto da divisão por 3 (0, 1 ou 2) mais 7, ou seja, no máximo 9; com o + 5 do fim, x não passa de 14, e 16 passa."
    },
-   "armadilha": "Errar a contagem das voltas do laço ou esquecer que mod substitui x pelo resto.",
+   "armadilha": "Parar depois de 2 voltas: x fica 9 e o final dá 9 + 5 = 14, alternativa C. O bloco roda 3 vezes; na 3.ª, 9 mod 3 = 0 e x vira 7.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x ao fim do código.",
@@ -518,35 +518,31 @@
   ],
   "quadro": [
    {
-    "linha": "x = 1",
-    "nota": "valor inicial"
-   },
-   {
-    "linha": "x = 1 · 2 = 2",
+    "linha": "1 × 2 = 2",
     "nota": "multiplica por 2"
    },
    {
-    "linha": "x = 2 · 3 = 6",
+    "linha": "2 × 3 = 6",
     "nota": "multiplica por 3"
    },
    {
-    "linha": "x = 6 + 4 = 10",
+    "linha": "6 + 4 = 10",
     "nota": "soma 4"
    },
    {
-    "linha": "10 mod 3 = 1 → x = 1 + 7 = 8",
+    "linha": "1 + 7 = 8",
     "nota": "1.ª volta"
    },
    {
-    "linha": "8 mod 3 = 2 → x = 2 + 7 = 9",
+    "linha": "2 + 7 = 9",
     "nota": "2.ª volta"
    },
    {
-    "linha": "9 mod 3 = 0 → x = 0 + 7 = 7",
+    "linha": "0 + 7 = 7",
     "nota": "3.ª volta"
    },
    {
-    "linha": "x = 7 + 5 = 12",
+    "linha": "7 + 5 = 12",
     "nota": "soma 5 no fim"
    }
   ],
@@ -560,6 +556,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

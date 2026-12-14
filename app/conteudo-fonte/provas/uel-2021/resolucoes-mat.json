@@ -437,7 +437,7 @@
    "antes": {
     "texto": "A regra de Simão é a escrita em base 2: cada algarismo m vale 0 ou 1 e multiplica uma potência de 2, de 2^5 = 32 até 2^0 = 1. Para achar a sequência, decomponha 42 em potências de 2 distintas, começando pela maior que cabe.",
     "formulas": [
-     "N = m5 · 2^5 + m4 · 2^4 + m3 · 2^3 + m2 · 2^2 + m1 · 2^1 + m0 · 2^0",
+     "N = m5 × 2^5 + m4 × 2^4 + m3 × 2^3 + m2 × 2^2 + m1 × 2^1 + m0 × 2^0",
      "potências: 32, 16, 8, 4, 2, 1"
     ],
     "simbolos": [
@@ -459,26 +459,26 @@
    "passos": [
     {
      "faz": "Tire a maior potência que cabe",
-     "conta": "42 − 32 = 10 → m5 = 1",
-     "porque": "32 cabe em 42 e 64 já passa; o 16 não cabe no resto 10, então m4 = 0.",
+     "conta": "42 − 32 = 10",
+     "porque": "Pela regra, N = m5 × 2^5 + m4 × 2^4 + m3 × 2^3 + m2 × 2^2 + m1 × 2^1 + m0 × 2^0: cada m (0 ou 1) liga ou desliga uma potência de 2, de 32 até 1. Tira-se a maior que cabe: 32 cabe em 42 (64 já passa), então m5 = 1; o resto 10 é menor que 16, então m4 = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Continue com o resto",
-     "conta": "10 − 8 = 2 → m3 = 1; 4 não cabe → m2 = 0",
-     "porque": "8 cabe em 10, sobra 2; o 4 é maior que 2.",
+     "conta": "10 − 8 = 2",
+     "porque": "8 cabe em 10, então m3 = 1; o resto 2 é menor que 4, então m2 = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Feche as últimas casas",
-     "conta": "2 − 2 = 0 → m1 = 1, m0 = 0",
-     "porque": "O 2 cabe exatamente e não sobra nada para a casa do 1.",
+     "conta": "2 − 2 = 0",
+     "porque": "O 2 cabe exatamente, então m1 = 1, e não sobra nada para a casa do 1: m0 = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a sequência",
-     "conta": "42 = 32 + 8 + 2 → 1, 0, 1, 0, 1, 0 → alternativa C",
-     "porque": "Os 1 ficam nas casas de 32, 8 e 2, na ordem m5 até m0.",
+     "conta": "32 + 8 + 2 = 42",
+     "porque": "Os 1 ficam nas casas de 32 (m5), 8 (m3) e 2 (m1); na ordem m5, m4, m3, m2, m1, m0, a sequência é 1, 0, 1, 0, 1, 0, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -488,9 +488,9 @@
     "A": "0, 0, 1, 1, 1, 1 não confere: 8 + 4 + 2 + 1 = 15.",
     "B": "0, 1, 0, 1, 0, 1 sai de escrever a sequência certa de trás para a frente, de m0 para m5: lida na ordem pedida, vale 16 + 4 + 1 = 21.",
     "D": "Depois de 32 + 8, sobra 2. Você põe o 1 em m2 porque o índice é 2. Mas m2 vale 2² = 4. Quem vale 2 é m1 (2¹). A soma vira 32 + 8 + 4 = 44.",
-    "E": "Quem marca E põe 1 em m4 (16) sem conferir com o resto. Mas 42 − 32 = 10, e 16 não cabe em 10. Com 1 nas casas de 32, 16 e 2, a soma vira 32 + 16 + 2 = 50, e não 42."
+    "E": "1, 1, 0, 0, 1, 0 vale 32 + 16 + 2 = 50, e não 42: depois de tirar 32 sobram 10, e o 16 (m4) não cabe em 10."
    },
-   "armadilha": "A ordem é de m5 (casa de 32) para m0 (casa de 1); ler ao contrário troca o número.",
+   "armadilha": "Escrever a sequência de trás para a frente, de m0 para m5: 0, 1, 0, 1, 0, 1 (alternativa B), que na ordem pedida vale 16 + 4 + 1 = 21, e não 42.",
    "alerta": "",
    "essencial": {
     "pede": "A sequência m5, ..., m0 de 0 e 1 que representa N = 42.",
@@ -518,8 +518,8 @@
     "nota": "m1 = 1, m0 = 0"
    },
    {
-    "linha": "101010 → C",
-    "nota": "sequência de m5 a m0"
+    "linha": "32 + 8 + 2 = 42",
+    "nota": "sequência 1, 0, 1, 0, 1, 0"
    }
   ],
   "visual": null,
@@ -532,6 +532,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -1324,13 +1324,13 @@
    "passos": [
     {
      "faz": "Descubra o valor das palavras",
-     "conta": "1 = urapum · 2 = okosa · 3 = okosa urapum (2 + 1)",
+     "conta": "urapum = 1 | okosa = 2 | okosa urapum = 2 + 1 = 3",
      "porque": "Okosa vale 2; urapum vale 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Confira o padrão",
-     "conta": "4 = okosa okosa (2 + 2) · 6 = okosa okosa okosa (2 + 2 + 2)",
+     "conta": "okosa okosa = 2 + 2 = 4 | okosa okosa okosa = 2 + 2 + 2 = 6",
      "porque": "Usa-se o máximo de okosas; nunca dois urapuns seguidos.",
      "tipo": "localizar"
     },
@@ -1338,7 +1338,7 @@
      "faz": "Escreva o 5",
      "conta": "5 = 2 + 2 + 1 = okosa okosa urapum",
      "porque": "Dois pares e sobra um.",
-     "tipo": "aplicar"
+     "tipo": "calcular"
     },
     {
      "faz": "Escreva o 7",
@@ -1355,7 +1355,7 @@
     "D": "“Okosa urapum urapum” vale 2 + 1 + 1 = 4, e não 5.",
     "E": "O 5 está certo, mas “okosa okosa okosa okosa” vale 8, e não 7. Número ímpar termina em urapum."
    },
-   "armadilha": "Aceitar qualquer combinação que some o valor certo; o padrão agrupa sempre de dois em dois.",
+   "armadilha": "Aceitar qualquer combinação que some o valor certo, como na alternativa A: as somas dão 5 e 7, mas usam três urapuns seguidos. No padrão da figura, dois urapuns viram um okosa, e o 5 é okosa okosa urapum.",
    "alerta": "",
    "essencial": {
     "pede": "como esse povo diz 5 e 7",
@@ -1385,12 +1385,12 @@
     "nota": "fala do 2"
    },
    {
-    "linha": "5 = 2 + 2 + 1",
-    "nota": "okosa okosa urapum"
+    "linha": "5 = 2 + 2 + 1 = okosa okosa urapum",
+    "nota": "dois pares e um"
    },
    {
-    "linha": "7 = 2 + 2 + 2 + 1",
-    "nota": "okosa okosa okosa urapum"
+    "linha": "7 = 2 + 2 + 2 + 1 = okosa okosa okosa urapum",
+    "nota": "três pares e um"
    }
   ],
   "visual": {
@@ -1409,7 +1409,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote03"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P36cf1408": {
   "n": 180,
@@ -1853,32 +1856,32 @@
     },
     {
      "faz": "Suba quatro fileiras",
-     "conta": "F, G, H, I → fileira I",
-     "porque": "“Mais quatro fileiras”: a contagem começa na fileira seguinte à E.",
+     "conta": "4 fileiras depois da E: F, G, H, I",
+     "porque": "“Mais quatro fileiras”: a contagem começa na fileira seguinte à E, e a quarta é a fileira I.",
      "tipo": "calcular"
     },
     {
      "faz": "Olhe para a direita",
      "conta": "voltada para o norte, a direita é o leste: posições 4, 5, 6…",
      "porque": "À direita da escada ficam as poltronas a partir da posição 4.",
-     "tipo": "aplicar"
+     "tipo": "localizar"
     },
     {
      "faz": "Conte a terceira poltrona",
-     "conta": "4, 5, 6 → posição 6",
+     "conta": "a terceira à direita: 4, 5, 6 | poltrona I6",
      "porque": "Fileira I, posição 6: poltrona I6. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa E: quatro fileiras acima de E é a fileira I; a terceira poltrona à direita da escada é a de posição 6: I6.",
+   "resposta": "Alternativa E: quatro fileiras acima da fileira E fica a fileira I; a terceira poltrona à direita da escada é a de posição 6: I6.",
    "checagem": "Confira no mapa: a escada da estrela fica entre as posições 3 e 4. À esquerda dela estão as posições 3, 2, 1; à direita, 4, 5, 6.",
    "erradas": {
-    "A": "A6 tem a posição certa, mas a fileira errada: A é a fileira junto à tela, ao sul. A pessoa sobe para o norte, de E até I.",
+    "A": "A6 tem a posição certa, mas conta as quatro fileiras para o lado da tela, ao sul: de E, descendo D, C, B, A. A pessoa continua subindo para o norte, então vai de E até I.",
     "B": "H1 erra duas vezes: conta a fileira E como a primeira das quatro (parando em H) e olha para a esquerda, onde a terceira poltrona é a 1.",
     "C": "H6 tem a posição certa, mas conta a fileira E, onde a pessoa já está, como a primeira das quatro. São MAIS quatro: F, G, H, I.",
     "D": "I1 tem a fileira certa, mas olha para a esquerda (oeste): 3, 2, 1. Voltada para o norte, a direita da pessoa é o leste."
    },
-   "armadilha": "Contar a fileira E como a primeira das “mais quatro” e parar em H.",
+   "armadilha": "Contar a fileira E, onde a pessoa já está, como a primeira das “mais quatro”, parar na fileira H e marcar H6, a alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "a poltrona indicada no bilhete",
@@ -1895,7 +1898,7 @@
   "caminhos": [
    {
     "nome": "eliminação",
-    "ideia": "Subindo quatro fileiras a partir de E chega-se a I: sobram D e E. À direita de quem olha para o norte estão as posições 4, 5 e 6: E."
+    "ideia": "Subindo quatro fileiras a partir da fileira E chega-se à fileira I: sobram as alternativas D e E. À direita de quem olha para o norte estão as posições 4, 5 e 6: alternativa E."
    }
   ],
   "quadro": null,
@@ -1915,7 +1918,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote04"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb55ccd61": {
   "n": 178,
@@ -2148,37 +2154,37 @@
     {
      "faz": "Liste os vértices possíveis",
      "conta": "1, 3, 5 ou 2, 4, 6",
-     "porque": "São os únicos trios de 1 a 6 em PA de razão 2.",
-     "tipo": "aplicar"
+     "porque": "Os vértices (cantos do triângulo) estão em PA de razão 2: cada número é o anterior mais 2. Com números de 1 a 6, os únicos trios assim são 1, 3, 5 e 2, 4, 6.",
+     "tipo": "localizar"
     },
     {
      "faz": "Monte a relação",
-     "conta": "3S = 21 + (soma dos vértices)",
-     "porque": "Os seis números somam 21, e os vértices contam duas vezes.",
-     "tipo": "aplicar"
+     "conta": "1 + 2 + 3 + 4 + 5 + 6 = 21 | 3S = 21 + (soma dos vértices)",
+     "porque": "S é a soma de um lado. Somando os três lados, cada número do meio entra uma vez e cada vértice entra duas, porque está em dois lados: 3S = 21 + (soma dos vértices).",
+     "tipo": "calcular"
     },
     {
      "faz": "Calcule S nos dois casos",
-     "conta": "vértices 1, 3, 5: 3S = 21 + 9 = 30 → S = 10 · vértices 2, 4, 6: 3S = 21 + 12 = 33 → S = 11",
-     "porque": "Um valor de soma para cada trio.",
+     "conta": "3S = 21 + 9 = 30 → S = 10 | 3S = 21 + 12 = 33 → S = 11",
+     "porque": "Vértices 1, 3, 5 somam 9 e dão S = 10; vértices 2, 4, 6 somam 12 e dão S = 11.",
      "tipo": "calcular"
     },
     {
      "faz": "Confira que os dois casos fecham",
-     "conta": "S = 10: lados 1-6-3, 3-2-5, 5-4-1 · S = 11: lados 2-5-4, 4-1-6, 6-3-2",
-     "porque": "Os números do meio são os três que sobram, sem repetição. É a alternativa E.",
+     "conta": "1 + 6 + 3 = 10 | 3 + 2 + 5 = 10 | 5 + 4 + 1 = 10 | 2 + 5 + 4 = 11 | 4 + 1 + 6 = 11 | 6 + 3 + 2 = 11",
+     "porque": "Em cada lado, o número do meio é o que falta para chegar a S, e os três do meio são os três números que sobram, sem repetição. Os dois casos fecham: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E: com vértices 1, 3, 5 a soma de cada lado é 10; com vértices 2, 4, 6 é 11. São só essas duas soluções.",
    "checagem": "Confira um lado de cada: 1 + 6 + 3 = 10 e 2 + 5 + 4 = 11.",
    "erradas": {
-    "A": "Soma 7 exigiria 3 × 7 = 21 = 21 + soma dos vértices, isto é, vértices somando 0. Impossível com números de 1 a 6.",
-    "B": "9 é a soma dos vértices 1, 3, 5, não a de um lado. Soma 9 nos lados exigiria vértices somando 3 × 9 − 21 = 6.",
+    "A": "Soma 7 nos lados exigiria vértices somando 3 × 7 − 21 = 0, impossível com números de 1 a 6.",
+    "B": "9 é a soma dos vértices 1, 3, 5, não a de um lado. Soma 9 nos lados exigiria vértices somando 3 × 9 − 21 = 6, e o menor trio em PA de razão 2, 1, 3, 5, já soma 9.",
     "C": "Somas 7 e 9 exigiriam vértices somando 0 e 6. Com vértices 1, 3, 5 (soma 9) e 2, 4, 6 (soma 12), os lados somam 10 e 11.",
     "D": "9 e 12 são as somas dos VÉRTICES (1 + 3 + 5 e 2 + 4 + 6), não as somas dos lados. Os lados somam 10 e 11."
    },
-   "armadilha": "Parar na soma dos vértices (9 e 12) e tomá-la pela soma dos lados.",
+   "armadilha": "Parar na soma dos vértices (9 e 12) e tomá-la pela soma dos lados, alternativa D: cada lado soma 10 ou 11.",
    "alerta": "",
    "essencial": {
     "pede": "as somas possíveis dos lados",
@@ -2208,12 +2214,12 @@
     "nota": "vértices contam duas vezes"
    },
    {
-    "linha": "vértices 1, 3, 5: 3S = 21 + 9 = 30 → S = 10",
-    "nota": ""
+    "linha": "3S = 21 + 9 = 30 → S = 10",
+    "nota": "vértices 1, 3, 5"
    },
    {
-    "linha": "vértices 2, 4, 6: 3S = 21 + 12 = 33 → S = 11",
-    "nota": ""
+    "linha": "3S = 21 + 12 = 33 → S = 11",
+    "nota": "vértices 2, 4, 6"
    }
   ],
   "visual": {
@@ -2232,7 +2238,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote05"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0c99a76e": {
   "n": 167,

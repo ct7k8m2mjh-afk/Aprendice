@@ -903,7 +903,7 @@
     "texto": "A soma dos quadrados das raízes da quadrática sai de Girard, sem achar as raízes: x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂. A biquadrada se resolve com y = x²; os valores de y já são os quadrados das raízes, e cada um vem de duas raízes (±).",
     "formulas": [
      "x₁² + x₂² = (x₁ + x₂)² − 2 · x₁x₂",
-     "soma = −b/a ; produto = c/a",
+     "soma = −b/a | produto = c/a",
      "biquadrada: y = x² → y² + 13y + 36 = 0"
     ],
     "simbolos": [
@@ -929,26 +929,26 @@
    "passos": [
     {
      "faz": "Aplique Girard em W",
-     "conta": "soma = 2 ; produto = −1 → 2² − 2 · (−1) = 6",
-     "porque": "Os quadrados das raízes de W somam o quadrado da soma menos duas vezes o produto: 4 + 2 = 6.",
+     "conta": "x₁ + x₂ = 2 | x₁x₂ = −1 | x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = 2² − 2 × (−1) = 4 + 2 = 6",
+     "porque": "Pelas relações de Girard, em x² − 2x − 1 = 0 a soma das raízes é o coeficiente de x com o sinal trocado, dividido pelo de x²: −(−2)/1 = 2; o produto é o termo independente dividido pelo coeficiente de x²: −1/1 = −1. Como (x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², a soma dos quadrados é (x₁ + x₂)² − 2x₁x₂.",
      "tipo": "calcular"
     },
     {
      "faz": "Troque x² por y em V",
-     "conta": "x⁴ + 13x² + 36 = 0 → y² + 13y + 36 = 0 → y = −4 ou y = −9",
-     "porque": "Soma −13 e produto 36: os números são −4 e −9.",
+     "conta": "x⁴ + 13x² + 36 = 0 → y² + 13y + 36 = 0 → (y + 4)(y + 9) = 0 → y = −4 ou y = −9",
+     "porque": "Com y = x², a equação vira do 2.º grau em y. Dois números com soma −13 e produto 36 são −4 e −9, então ela se fatora em (y + 4)(y + 9).",
      "tipo": "calcular"
     },
     {
      "faz": "Some os quadrados das raízes de V",
-     "conta": "x = ±2i → x² = −4 (duas vezes) ; x = ±3i → x² = −9 (duas vezes) → 2 · (−4) + 2 · (−9) = −26",
-     "porque": "Cada valor de y vem de duas raízes, uma com + e outra com −, e as duas têm o mesmo quadrado.",
+     "conta": "x² = −4 → x = ±2i | x² = −9 → x = ±3i | 2 × (−4) + 2 × (−9) = −8 − 18 = −26",
+     "porque": "Cada valor de y = x² vem de duas raízes, uma com + e outra com −, que têm o mesmo quadrado: (2i)² = 4i² = −4.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte W e V",
-     "conta": "6 + (−26) = −20 → alternativa B",
-     "porque": "As raízes de W são reais (1 ± √2) e as de V são imaginárias puras: não há elemento repetido na união.",
+     "conta": "6 + (−26) = −20",
+     "porque": "As raízes de W são reais (1 ± √2) e as de V são imaginárias puras: não há elemento repetido na união. A soma é −20, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -959,7 +959,7 @@
     "C": "4i não confere: as raízes de W são reais e as de V são ±2i e ±3i, cujos quadrados (−4 e −9) são reais; uma soma de números reais não pode dar 4i.",
     "D": "−4i não confere pelo mesmo motivo: todos os quadrados são reais (6 de W e −26 de V), e a soma é o real −20."
    },
-   "armadilha": "Contar cada valor de y uma vez só: y = −4 vem de 2i e de −2i, e y = −9 vem de 3i e de −3i.",
+   "armadilha": "Achar que soma de quadrados nunca é negativa e marcar 20 (alternativa A): os quadrados de ±2i e ±3i valem −4 e −9, e a soma em X é 6 − 26 = −20.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos quadrados de todas as raízes complexas das duas equações.",
@@ -975,19 +975,19 @@
   ],
   "quadro": [
    {
-    "linha": "2² − 2 · (−1) = 6",
+    "linha": "x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = 2² − 2 × (−1) = 4 + 2 = 6",
     "nota": "quadrados das raízes de W"
    },
    {
-    "linha": "y² + 13y + 36 = 0 → y = −4 ou y = −9",
+    "linha": "y = −4 ou y = −9",
     "nota": "biquadrada com y = x²"
    },
    {
-    "linha": "2 · (−4) + 2 · (−9) = −26",
+    "linha": "2 × (−4) + 2 × (−9) = −8 − 18 = −26",
     "nota": "quadrados das raízes de V"
    },
    {
-    "linha": "6 − 26 = −20",
+    "linha": "6 + (−26) = −20",
     "nota": "soma em X"
    }
   ],
@@ -1001,6 +1001,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

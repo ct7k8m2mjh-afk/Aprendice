@@ -967,25 +967,25 @@
    "passos": [
     {
      "faz": "Saia de P",
-     "conta": "o carro sobe; no 1º cruzamento vira para a direita da folha → D",
+     "conta": "o carro sobe e, no 1º cruzamento, vira para a direita da folha: D",
      "porque": "Indo para cima, a direita do motorista coincide com a da folha.",
      "tipo": "localizar"
     },
     {
      "faz": "Trecho horizontal de baixo",
-     "conta": "passa um cruzamento → F; no seguinte, sobe → E",
+     "conta": "passa um cruzamento: F | no seguinte, sobe: E",
      "porque": "Indo para a direita da folha, “subir” é virar à esquerda do motorista.",
      "tipo": "localizar"
     },
     {
      "faz": "Subida do meio e desvio",
-     "conta": "passa um cruzamento → F; vira para a direita da folha → D; desce → D; segue para a direita da folha → E",
+     "conta": "passa um cruzamento: F | vira para a direita da folha: D | desce: D | segue para a direita da folha: E",
      "porque": "Indo para a direita, descer é virar à direita; indo para baixo, seguir para a direita da folha é virar à esquerda.",
      "tipo": "localizar"
     },
     {
      "faz": "Trecho final",
-     "conta": "sobe → E; passa dois cruzamentos → F, F; vira para Q → D",
+     "conta": "sobe: E | passa dois cruzamentos: F, F | vira para Q: D",
      "porque": "Indo para cima, virar para a direita da folha é D.",
      "tipo": "localizar"
     },
@@ -1001,10 +1001,10 @@
    "erradas": {
     "A": "Começa com DD: viraria à direita de novo logo no segundo cruzamento. O caminho segue em frente por um cruzamento antes de virar.",
     "B": "Tem três D seguidos no meio (DDD). Depois de descer um quarteirão, o caminho segue para a direita da folha, e para quem desce isso é virar à esquerda.",
-    "D": "Começa com E. O carro sai de P subindo e vira para a direita. Esta sequência tem todas as viradas invertidas.",
-    "E": "Começa com E, mas a primeira virada, com o carro subindo, é para a direita."
+    "D": "É a sequência certa com direita e esquerda trocadas em todas as viradas: o carro sai de P subindo e vira à direita, mas esta sequência começa virando à esquerda.",
+    "E": "É a sequência da alternativa B com direita e esquerda trocadas em todas as viradas: além de começar virando à esquerda (o carro sai de P e vira à direita), repete o engano da alternativa B na descida."
    },
-   "armadilha": "Usar a direita e a esquerda da folha quando o carro está descendo ou andando de lado.",
+   "armadilha": "Na descida, usar a direita da folha: o carro desce e segue para a direita da folha, o que para ele é virar à esquerda; quem escreve D ali chega a DFEFDDDEFFD, a alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "a sequência de comandos do caminho de P a Q",
@@ -1021,7 +1021,7 @@
   "caminhos": [
    {
     "nome": "eliminação",
-    "ideia": "A primeira virada é à direita: saem D e E. O segundo cruzamento é em frente: sai A. Entre B e C, o sétimo comando é virar à esquerda: C."
+    "ideia": "A primeira virada é à direita: saem as alternativas D e E. O segundo cruzamento é em frente: sai a alternativa A. Entre as alternativas B e C, o sétimo comando é virar à esquerda: alternativa C."
    }
   ],
   "quadro": null,
@@ -1041,7 +1041,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote03"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbf88deff": {
   "n": 170,
@@ -1711,38 +1714,38 @@
    "passos": [
     {
      "faz": "Identifique os dígitos",
-     "conta": "N1 = 0 · N2 = 1 · N3 = 0 · N4 = 0",
-     "porque": "O 1 está na segunda posição.",
+     "conta": "N1 = 0 | N2 = 1 | N3 = 0 | N4 = 0",
+     "porque": "Os quatro primeiros dígitos são 0100, na ordem N1, N2, N3, N4: o 1 está na segunda posição.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule S",
      "conta": "S = 5 × 0 + 4 × 1 + 3 × 0 + 2 × 0 = 4",
-     "porque": "O peso da segunda posição é 4.",
+     "porque": "O enunciado dá S = 5 N1 + 4 N2 + 3 N3 + 2 N4; o 1 está em N2, de peso 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o resto",
-     "conta": "4 ÷ 11 = 0, resto 4 → R = 4",
-     "porque": "4 é menor que 11: o quociente é 0 e o resto é o próprio 4.",
+     "conta": "4 = 11 × 0 + 4",
+     "porque": "Dividir 4 por 11 dá quociente 0 e resto 4, porque 4 é menor que 11: R = 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule N5",
-     "conta": "11 − 4 = 7",
-     "porque": "É a alternativa C.",
+     "conta": "N5 = 11 − R = 11 − 4 = 7",
+     "porque": "O enunciado define o dígito verificador como a diferença N5 = 11 − R. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C: S = 4, R = 4 e N5 = 11 − 4 = 7.",
    "checagem": "Releia os pesos na ordem dos dígitos: 5 para N1, 4 para N2, 3 para N3 e 2 para N4. O 1 de 0100 é N2.",
    "erradas": {
-    "A": "0 não confere: para N5 = 0 seria preciso R = 11, e o resto de uma divisão por 11 vai de 0 a 10.",
+    "A": "Para N5 = 0 seria preciso R = 11, mas o resto de uma divisão por 11 vai de 0 a 10.",
     "B": "6 sai de multiplicar o 1 por 5, peso de N1: S = 5, R = 5, N5 = 6. O 1 está na segunda posição, de peso 4.",
     "D": "8 sai de multiplicar o 1 por 3, peso de N3: S = 3, R = 3, N5 = 8. O 1 está na segunda posição, de peso 4.",
     "E": "9 sai de multiplicar o 1 por 2, peso de N4: S = 2, R = 2, N5 = 9. O 1 está na segunda posição, de peso 4."
    },
-   "armadilha": "Associar o dígito 1 ao peso errado; em 0100 ele é N2, de peso 4.",
+   "armadilha": "Multiplicar o 1 pelo peso de N1, que é 5: S = 5, R = 5 e N5 = 6, alternativa B. Em 0100 o 1 é N2, de peso 4: S = 4 e N5 = 7.",
    "alerta": "",
    "essencial": {
     "pede": "o dígito verificador da agência 0100",
@@ -1764,19 +1767,15 @@
   ],
   "quadro": [
    {
-    "linha": "S = 5 × 0 + 4 × 1 + 3 × 0 + 2 × 0",
+    "linha": "S = 5 × 0 + 4 × 1 + 3 × 0 + 2 × 0 = 4",
     "nota": "pesos 5, 4, 3 e 2"
-   },
-   {
-    "linha": "S = 4",
-    "nota": ""
    },
    {
     "linha": "4 = 11 × 0 + 4",
     "nota": "resto R = 4"
    },
    {
-    "linha": "N5 = 11 − 4 = 7",
+    "linha": "N5 = 11 − R = 11 − 4 = 7",
     "nota": "dígito verificador"
    }
   ],
@@ -1796,7 +1795,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote05"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd65649ce": {
   "n": 169,

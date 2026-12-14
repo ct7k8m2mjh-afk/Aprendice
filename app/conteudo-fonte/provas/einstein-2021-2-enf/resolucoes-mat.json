@@ -902,8 +902,8 @@
    "passos": [
     {
      "faz": "Volta 1",
-     "conta": "(100, 50, 0) → Ana dá 5 e põe 1: (94, 55, 1) → avô: (99, 65, 3)",
-     "porque": "Ana > Ivo; depois nem Ivo > Ana nem iguais.",
+     "conta": "(100, 50, 0) → (94, 55, 1) → (99, 65, 3)",
+     "porque": "Anote cada momento como (Ana, Ivo, pote), em reais; uma volta vai do topo do fluxograma até a seta que volta a ele. Ana tem mais (100 > 50): dá 5 a Ivo e põe 1 no pote, e as duas quantias saem dela (100 − 6 = 94). Ivo não passa Ana (55 < 94) e as quantias não são iguais: o avô dá 5 a Ana, 10 a Ivo e põe 2 no pote.",
      "tipo": "calcular"
     },
     {
@@ -920,26 +920,26 @@
     },
     {
      "faz": "Volta 4",
-     "conta": "(97, 95, 9) → (91, 100, 10) → Ivo põe 20: (91, 80, 30)",
-     "porque": "Agora Ivo > Ana; volta ao início.",
+     "conta": "(97, 95, 9) → (91, 100, 10) → (91, 80, 30)",
+     "porque": "Depois da caixa de Ana, Ivo tem mais (100 > 91): Ivo põe 20 no pote e o fluxo volta ao início, sem passar pelo avô.",
      "tipo": "calcular"
     },
     {
      "faz": "Volta 5",
-     "conta": "(91, 80, 30) → (85, 85, 31) → iguais: Fim → alternativa A",
-     "porque": "Ivo não tem mais que Ana e as quantias são iguais.",
+     "conta": "(91, 80, 30) → (85, 85, 31)",
+     "porque": "Ana tem mais: dá 5 e põe 1. Agora 85 = 85: Ivo não tem mais e as quantias são iguais, então o processo chega ao Fim com R$ 31,00 no pote, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — R$ 31,00.",
-   "checagem": "Conte o dinheiro total. No início os netos têm 100 + 50 = 150. O avô deu 5 + 10 = 15 em cada uma das 3 passagens pela caixa da direita: 45. No fim, Ana e Ivo têm 85 + 85 = 170, e as moedas que eles puseram no pote são 5 (Ana) + 20 (Ivo) = 25. 150 + 45 = 195 = 170 + 25: as contas fecham. O pote tem 5 + 20 + 3 · 2 (do avô) = 31. Confere.",
+   "checagem": "Conte o dinheiro total. No início os netos têm 100 + 50 = 150. O avô deu 5 + 10 = 15 em cada uma das 3 passagens pela caixa da direita: 45. No fim, Ana e Ivo têm 85 + 85 = 170, e as moedas que eles puseram no pote são 5 (Ana) + 20 (Ivo) = 25. 150 + 45 = 195 = 170 + 25: as contas fecham. O pote tem 5 + 20 + 3 × 2 (do avô) = 31. Confere.",
    "erradas": {
-    "B": "32 não confere: o pote recebe 5 · 1 (Ana) + 3 · 2 (avô) + 20 (Ivo) = 31.",
+    "B": "O pote recebe 5 moedas de Ana (uma em cada passagem pela caixa dela), 3 × 2 = 6 do avô e 20 de Ivo: 5 + 6 + 20 = 31, e não 32.",
     "C": "33 é o que sai se a moeda que Ana põe no pote não sair do dinheiro dela: as quantias só se igualam uma volta depois, com mais R$ 2,00 do avô.",
-    "D": "34 sairia de uma volta a mais de \"Ana põe 1 + avô põe 2\" (31 + 3); mas depois da 5ª volta as quantias já são iguais (85 e 85) e o processo termina.",
-    "E": "35 corresponderia a contar a contribuição do avô em todas as 5 voltas (5 + 10 + 20)."
+    "D": "O pote recebe 5 moedas de Ana, 3 × 2 = 6 do avô e 20 de Ivo: 5 + 6 + 20 = 31, e não 34. Em (85, 85, 31) as quantias são iguais e o fluxograma vai direto para o Fim.",
+    "E": "35 sai de contar R$ 2,00 do avô em todas as 5 voltas: 5 + 5 × 2 + 20 = 35. O avô só age quando Ivo não tem mais que Ana e as quantias são diferentes, o que acontece 3 vezes: 5 + 6 + 20 = 31."
    },
-   "armadilha": "Esquecer que a moeda que Ana põe no pote sai do dinheiro dela; isso atrasa o fim e muda o total.",
+   "armadilha": "Esquecer que a moeda que Ana põe no pote sai do dinheiro dela: as quantias só se igualam uma volta depois e o pote chega a R$ 33,00, alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "Valor final no pote.",
@@ -955,16 +955,16 @@
   ],
   "quadro": [
    {
-    "linha": "(94, 55, 1)",
-    "nota": "volta 1"
+    "linha": "(100, 50, 0) → (94, 55, 1) → (99, 65, 3)",
+    "nota": "volta 1: (Ana, Ivo, pote)"
    },
    {
-    "linha": "(91, 80, 30)",
+    "linha": "(97, 95, 9) → (91, 100, 10) → (91, 80, 30)",
     "nota": "Ivo põe 20"
    },
    {
-    "linha": "(85, 85, 31)",
-    "nota": "Fim"
+    "linha": "(91, 80, 30) → (85, 85, 31)",
+    "nota": "iguais: Fim"
    }
   ],
   "visual": null,
@@ -977,6 +977,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0043"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

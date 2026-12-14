@@ -949,7 +949,7 @@
    "antes": {
     "texto": "Execute o programa linha por linha, anotando x e y depois de cada repetição; só importa o algarismo das unidades. Repare que o x de dentro do laço é recalculado do zero a partir de y (x = 5 + y), então o valor antigo de x não conta.",
     "formulas": [
-     "a cada volta: x = 5 + y → x = 3 · x → y = unidade de x"
+     "a cada volta: x = 5 + y, depois x = x × 3, depois y = unidade de x"
     ],
     "simbolos": [
      [
@@ -958,7 +958,7 @@
      ],
      [
       "x *= 3",
-      "x passa a valer 3 · x"
+      "x passa a valer x × 3"
      ],
      [
       "laço",
@@ -970,26 +970,26 @@
    "passos": [
     {
      "faz": "Calcule o valor inicial de y",
-     "conta": "x = 22 → y = 2",
+     "conta": "y = Unidade(22) = 2",
      "porque": "Antes do laço, y recebe o algarismo das unidades de 22.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a 1ª e a 2ª voltas",
-     "conta": "x = 5 + 2 = 7 → 7 · 3 = 21 → y = 1; x = 5 + 1 = 6 → 6 · 3 = 18 → y = 8",
-     "porque": "Em cada volta o novo x nasce do y anterior, é triplicado, e y vira a unidade do resultado.",
+     "conta": "x = 5 + 2 = 7 | x = 7 × 3 = 21 | y = Unidade(21) = 1 | x = 5 + 1 = 6 | x = 6 × 3 = 18 | y = Unidade(18) = 8",
+     "porque": "Em cada volta, x = 5 + y usa o y anterior; x *= 3 multiplica esse x por 3 e guarda o resultado em x; y = Unidade(x) guarda o algarismo das unidades do resultado.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a 3ª e a 4ª voltas",
-     "conta": "x = 5 + 8 = 13 → 13 · 3 = 39 → y = 9; x = 5 + 9 = 14 → 14 · 3 = 42 → y = 2",
+     "conta": "x = 5 + 8 = 13 | x = 13 × 3 = 39 | y = Unidade(39) = 9 | x = 5 + 9 = 14 | x = 14 × 3 = 42 | y = Unidade(42) = 2",
      "porque": "São 4 repetições ao todo; pare depois da quarta.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia o que é impresso",
-     "conta": "y = 2 → alternativa D",
-     "porque": "O programa imprime y ao sair do laço, depois da 4ª volta.",
+     "conta": "",
+     "porque": "O programa imprime y ao sair do laço, depois da 4ª volta: y = 2, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -998,10 +998,10 @@
    "erradas": {
     "A": "9 sai de parar uma volta antes: depois da 3ª repetição, y = 9.",
     "B": "0 não confere: os valores de y no programa são 2, 1, 8, 9 e 2; nenhum é 0.",
-    "C": "8 sai de parar na 2ª repetição: 6 · 3 = 18, y = 8.",
+    "C": "8 sai de parar na 2ª repetição: x = 6 × 3 = 18, y = 8.",
     "E": "5 não confere: os valores de y no programa são 2, 1, 8, 9 e 2; o 5 é a parcela somada, não um valor de y."
    },
-   "armadilha": "Contar as voltas errado: são 4 repetições, e o y impresso é o da 4ª, não o da 3ª.",
+   "armadilha": "Contar as voltas errado e parar na 3ª, com y = 9 (alternativa A): são 4 repetições, e o y impresso é o da 4ª, 2.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de y impresso depois de 4 repetições do laço.",
@@ -1017,23 +1017,23 @@
   ],
   "quadro": [
    {
-    "linha": "x = 22 → y = 2",
+    "linha": "y = Unidade(22) = 2",
     "nota": "antes do laço"
    },
    {
-    "linha": "(5 + 2) · 3 = 21 → y = 1",
+    "linha": "y = Unidade(21) = 1",
     "nota": "1ª volta"
    },
    {
-    "linha": "(5 + 1) · 3 = 18 → y = 8",
+    "linha": "y = Unidade(18) = 8",
     "nota": "2ª volta"
    },
    {
-    "linha": "(5 + 8) · 3 = 39 → y = 9",
+    "linha": "y = Unidade(39) = 9",
     "nota": "3ª volta"
    },
    {
-    "linha": "(5 + 9) · 3 = 42 → y = 2",
+    "linha": "y = Unidade(42) = 2",
     "nota": "4ª volta: imprime 2"
    }
   ],
@@ -1047,6 +1047,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
