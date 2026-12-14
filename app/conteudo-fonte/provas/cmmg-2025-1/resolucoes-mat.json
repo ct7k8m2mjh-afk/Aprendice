@@ -11,7 +11,7 @@
    "antes": {
     "texto": "O custo dos componentes em 1 kg de fármaco é a soma de (porcentagem do componente × preço por kg) em cada fornecedor. São 3 fármacos × 3 fornecedores = 9 contas; a melhor opção é a menor.",
     "formulas": [
-     "custo = 0,α · preço Alfa + 0,β · preço Beta + 0,γ · preço Gama"
+     "custo = (fração de Alfa) × preço Alfa + (fração de Beta) × preço Beta + (fração de Gama) × preço Gama"
     ],
     "simbolos": [
      [
@@ -28,32 +28,30 @@
    "passos": [
     {
      "faz": "Leia as tabelas",
-     "conta": "SP: 9, 11, 10 | RJ: 10, 9, 11 | MG: 11, 10, 9 | A: 40%, 30%, 20% | B: 40%, 20%, 30% | C: 30%, 40%, 30%",
-     "porque": "Preços na ordem Alfa, Beta, Gama; porcentagens na mesma ordem.",
+     "porque": "Tabela I, preço por kg de Alfa, Beta e Gama: SP 9, 11 e 10 reais; RJ 10, 9 e 11; MG 11, 10 e 9. Tabela II, quanto cada fármaco leva de Alfa, Beta e Gama: fármaco A 40 %, 30 % e 20 %; fármaco B 40 %, 20 % e 30 %; fármaco C 30 %, 40 % e 30 %.",
      "tipo": "localizar"
     },
     {
-     "faz": "Fármaco A",
-     "conta": "SP: 0,4 · 9 + 0,3 · 11 + 0,2 · 10 = 8,90 | RJ: 8,90 | MG: 9,20",
-     "porque": "RJ: 4 + 2,7 + 2,2; MG: 4,4 + 3 + 1,8.",
+     "faz": "Calcule o custo do fármaco A",
+     "conta": "0,4 × 9 + 0,3 × 11 + 0,2 × 10 = 8,90 | 0,4 × 10 + 0,3 × 9 + 0,2 × 11 = 8,90 | 0,4 × 11 + 0,3 × 10 + 0,2 × 9 = 9,20",
+     "porque": "Custo do fármaco A em SP, RJ e MG, nessa ordem: 1 kg do fármaco leva 0,4 kg de Alfa, 0,3 kg de Beta e 0,2 kg de Gama, e cada quantidade multiplica o preço por kg do componente naquele fornecedor.",
      "tipo": "calcular"
     },
     {
-     "faz": "Fármaco B",
-     "conta": "SP: 0,4 · 9 + 0,2 · 11 + 0,3 · 10 = 8,80 | RJ: 9,10 | MG: 9,10",
-     "porque": "RJ: 4 + 1,8 + 3,3; MG: 4,4 + 2 + 2,7.",
+     "faz": "Calcule o custo do fármaco B",
+     "conta": "0,4 × 9 + 0,2 × 11 + 0,3 × 10 = 8,80 | 0,4 × 10 + 0,2 × 9 + 0,3 × 11 = 9,10 | 0,4 × 11 + 0,2 × 10 + 0,3 × 9 = 9,10",
+     "porque": "Custo do fármaco B em SP, RJ e MG, nessa ordem, com 40 % de Alfa, 20 % de Beta e 30 % de Gama.",
      "tipo": "calcular"
     },
     {
-     "faz": "Fármaco C",
-     "conta": "SP: 2,7 + 4,4 + 3 = 10,10 | RJ: 3 + 3,6 + 3,3 = 9,90 | MG: 3,3 + 4 + 2,7 = 10,00",
-     "porque": "O C é o mais caro em todos.",
+     "faz": "Calcule o custo do fármaco C",
+     "conta": "0,3 × 9 + 0,4 × 11 + 0,3 × 10 = 10,10 | 0,3 × 10 + 0,4 × 9 + 0,3 × 11 = 9,90 | 0,3 × 11 + 0,4 × 10 + 0,3 × 9 = 10,00",
+     "porque": "Custo do fármaco C em SP, RJ e MG, nessa ordem; ele leva 100 % dos três componentes (A e B levam 90 %) e fica o mais caro em todos.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o menor",
-     "conta": "menor: B com SP, R$ 8,80 → alternativa C",
-     "porque": "Todos os outros pares passam de 8,80.",
+     "porque": "O menor custo é o do fármaco B com o Fornecedor SP, R$ 8,80; todos os outros pares passam disso. Alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -64,7 +62,7 @@
     "B": "O fármaco B com MG não confere: custa R$ 9,10, mais que os R$ 8,80 do mesmo fármaco com SP.",
     "D": "O fármaco C com RJ não confere: custa R$ 9,90, o mais barato do C, mas acima de R$ 8,80."
    },
-   "armadilha": "Escolher o fornecedor pelo preço de um componente só, sem ponderar pelas porcentagens.",
+   "armadilha": "Casar o componente que o fármaco mais usa com o fornecedor que o vende mais barato: o fármaco C leva 40 % de Beta, e o RJ vende Beta a R$ 9,00, o que leva à alternativa D. Feita a conta, C com RJ custa R$ 9,90, mais que os R$ 8,80 do fármaco B com SP.",
    "alerta": "Na Tabela II, os fármacos A e B somam 90% dos três componentes (o C soma 100%); o restante vem dos \"muitos outros\" componentes citados no texto, sem preço na questão. A banca compara só o custo de Alfa, Beta e Gama, e é esse o critério usado aqui.",
    "essencial": {
     "pede": "O par fármaco-fornecedor de menor custo.",
@@ -80,24 +78,24 @@
   ],
   "quadro": [
    {
-    "linha": "0,4 · 9 + 0,3 · 11 + 0,2 · 10 = 8,9",
-    "nota": "A com SP"
+    "linha": "0,4 × 9 + 0,3 × 11 + 0,2 × 10 = 8,90",
+    "nota": "fármaco A com SP"
    },
    {
-    "linha": "0,4 · 10 + 0,3 · 9 + 0,2 · 11 = 8,9",
-    "nota": "A com RJ"
+    "linha": "0,4 × 10 + 0,3 × 9 + 0,2 × 11 = 8,90",
+    "nota": "fármaco A com RJ"
    },
    {
-    "linha": "0,4 · 9 + 0,2 · 11 + 0,3 · 10 = 8,8",
-    "nota": "B com SP"
+    "linha": "0,4 × 9 + 0,2 × 11 + 0,3 × 10 = 8,80",
+    "nota": "fármaco B com SP"
    },
    {
-    "linha": "0,4 · 11 + 0,2 · 10 + 0,3 · 9 = 9,1",
-    "nota": "B com MG"
+    "linha": "0,4 × 11 + 0,2 × 10 + 0,3 × 9 = 9,10",
+    "nota": "fármaco B com MG"
    },
    {
-    "linha": "0,3 · 10 + 0,4 · 9 + 0,3 · 11 = 9,9",
-    "nota": "C com RJ"
+    "linha": "0,3 × 10 + 0,4 × 9 + 0,3 × 11 = 9,90",
+    "nota": "fármaco C com RJ"
    }
   ],
   "visual": null,
@@ -110,7 +108,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0052"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P23248550": {
   "n": "53",

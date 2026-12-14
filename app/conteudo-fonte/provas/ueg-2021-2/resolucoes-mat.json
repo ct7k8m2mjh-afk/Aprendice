@@ -1064,8 +1064,8 @@
    "antes": {
     "texto": "Cada alternativa compara dois números da tabela: em porcentagem ('corresponde a x%') ou em múltiplo ('três vezes', 'o dobro'). Em todas, a conta é uma divisão: a parte (o estado citado primeiro) dividida pela referência. Use o total acumulado (o número grande), não o acréscimo do dia (o número com +).",
     "formulas": [
-     "porcentagem = (parte ÷ referência) · 100",
-     "quantas vezes = maior ÷ menor"
+     "porcentagem = parte/referência × 100",
+     "quantas vezes = maior/menor"
     ],
     "simbolos": [
      [
@@ -1087,37 +1087,37 @@
     {
      "faz": "Leia os totais de mortes",
      "conta": "Goiás: 21.591 | Minas Gerais: 51.614 | São Paulo: 142 mil | Paraná: 36.164 | Brasil: 567 mil",
-     "porque": "B, C, D e E falam de mortes; A fala de casos (Goiás: 772 mil; Rio Grande do Sul: 1,39 mi).",
+     "porque": "As alternativas B, C, D e E falam de mortes; a alternativa A fala de casos (Goiás: 772 mil; Rio Grande do Sul: 1,39 milhão). Use o total, não o número com +, que é só o acréscimo do dia.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste a alternativa B",
-     "conta": "21.591/51.614 ≈ 0,418 → 0,418 · 100 ≈ 42%",
-     "porque": "A parte é Goiás e a referência é Minas Gerais: as mortes de Goiás são cerca de 42% das de Minas.",
+     "conta": "21.591/51.614 ≈ 0,418 → 0,418 × 100 ≈ 41,8%",
+     "porque": "A parte é Goiás (21.591 mortes) e a referência é Minas Gerais (51.614); multiplicar por 100 passa a fração para porcentagem: cerca de 42%.",
      "tipo": "calcular"
     },
     {
-     "faz": "Elimine as outras",
-     "conta": "A: 772/1.390 ≈ 55,5% | C: 142.000/21.591 ≈ 6,6 vezes | D: 51.614/567.000 ≈ 9,1% | E: 36.164/21.591 ≈ 1,67 vez",
-     "porque": "Nenhuma bate com o número que a alternativa afirma: 15%, três vezes, 22% e o dobro.",
+     "faz": "Elimine as outras alternativas",
+     "conta": "772/1.390 ≈ 0,555 | 142.000/21.591 ≈ 6,6 | 51.614/567.000 ≈ 0,091 | 36.164/21.591 ≈ 1,67",
+     "porque": "Na ordem: os casos de Goiás são cerca de 55,5% dos do Rio Grande do Sul, não 15% (alternativa A); São Paulo tem cerca de 6,6 vezes as mortes de Goiás, não três (alternativa C); Minas tem cerca de 9,1% das mortes do Brasil, não 22% (alternativa D); o Paraná tem cerca de 1,67 vez as mortes de Goiás, não o dobro (alternativa E).",
      "tipo": "eliminar"
     },
     {
-     "faz": "Marque",
-     "conta": "mortes de Goiás ≈ 42% das de Minas Gerais → alternativa B",
-     "porque": "Só B confere com a tabela.",
+     "faz": "Conclua",
+     "conta": "",
+     "porque": "Só a alternativa B confere com a tabela: as mortes de Goiás são cerca de 42% das de Minas Gerais.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — o total de mortes em Goiás corresponde a aproximadamente 42% do total de mortes em Minas Gerais.",
-   "checagem": "Faça o caminho de volta: 42% de 51.614 é 0,42 · 51.614 ≈ 21.678, bem perto das 21.591 mortes de Goiás.",
+   "checagem": "Faça o caminho de volta: 42% de 51.614 é 0,42 × 51.614 ≈ 21.678, bem perto das 21.591 mortes de Goiás.",
    "erradas": {
-    "A": "A não confere: 772 mil casos em Goiás sobre 1,39 milhão no Rio Grande do Sul dá 772/1.390 ≈ 55,5%, não 15%.",
-    "C": "C não confere: 142.000/21.591 ≈ 6,6; São Paulo tem mais de seis vezes as mortes de Goiás, não três.",
-    "D": "D não confere: 51.614/567.000 ≈ 9,1% das mortes do Brasil, não 22%.",
-    "E": "E não confere: o dobro de 21.591 é 43.182, e o Paraná tem 36.164 mortes, cerca de 1,67 vez as de Goiás."
+    "A": "Os casos de Goiás sobre os do Rio Grande do Sul, os dois em milhares, dão 772/1.390 ≈ 0,555, cerca de 55,5%, não 15%.",
+    "C": "As mortes de São Paulo sobre as de Goiás dão 142.000/21.591 ≈ 6,6: São Paulo tem mais de seis vezes as mortes de Goiás, não três.",
+    "D": "As mortes de Minas Gerais sobre as do Brasil dão 51.614/567.000 ≈ 0,091, cerca de 9,1%, não 22%.",
+    "E": "O dobro das mortes de Goiás é 2 × 21.591 = 43.182, e o Paraná tem 36.164 mortes: 36.164/21.591 ≈ 1,67 vez, não 2."
    },
-   "armadilha": "Usar o acréscimo do dia (+199, +112) no lugar do total, ou trocar parte e referência na divisão.",
+   "armadilha": "Aceitar 'o dobro' na alternativa E porque 36.164 parece perto de duas vezes 21.591; o dobro exato é 43.182, cerca de 7 mil mortes a mais que as do Paraná.",
    "alerta": "",
    "essencial": {
     "pede": "Qual comparação entre casos ou mortes dos estados confere com a tabela.",
@@ -1128,29 +1128,29 @@
   "caminhos": [
    {
     "nome": "estimativa",
-    "ideia": "Arredonde: 21,6 mil sobre 51,6 mil é um pouco mais de 2/5 = 40%, e só B fala em cerca de 42%."
+    "ideia": "Arredonde: 21,6 mil sobre 51,6 mil é um pouco mais de 2/5 = 40%, e só a alternativa B fala em cerca de 42%."
    }
   ],
   "quadro": [
    {
-    "linha": "21.591/51.614 ≈ 0,418 ≈ 42%",
-    "nota": "B: Goiás sobre Minas"
+    "linha": "21.591/51.614 ≈ 0,418 → 0,418 × 100 ≈ 41,8%",
+    "nota": "mortes de Goiás sobre as de Minas"
    },
    {
-    "linha": "772/1.390 ≈ 55,5% ≠ 15%",
-    "nota": "A falsa"
+    "linha": "772/1.390 ≈ 0,555",
+    "nota": "casos: Goiás sobre RS, cerca de 55,5%"
    },
    {
-    "linha": "142.000/21.591 ≈ 6,6 ≠ 3",
-    "nota": "C falsa"
+    "linha": "142.000/21.591 ≈ 6,6",
+    "nota": "São Paulo sobre Goiás"
    },
    {
-    "linha": "51.614/567.000 ≈ 9,1% ≠ 22%",
-    "nota": "D falsa"
+    "linha": "51.614/567.000 ≈ 0,091",
+    "nota": "Minas sobre o Brasil, cerca de 9,1%"
    },
    {
-    "linha": "36.164/21.591 ≈ 1,67 ≠ 2",
-    "nota": "E falsa"
+    "linha": "36.164/21.591 ≈ 1,67",
+    "nota": "Paraná sobre Goiás"
    }
   ],
   "visual": null,
@@ -1163,6 +1163,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

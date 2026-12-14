@@ -732,7 +732,7 @@
     "texto": "Cada alternativa é uma afirmação para testar com os números escritos sobre as colunas. \"Mais que duplicou\" quer dizer que o valor final passou do dobro do inicial. Taxa de crescimento compara quanto o valor aumentou em relação ao que havia; duas taxas só são iguais se a razão entre os meses for a mesma.",
     "formulas": [
      "mais que duplicou: final > 2 × inicial",
-     "média = soma ÷ quantidade de meses"
+     "média = soma/quantidade de meses"
     ],
     "simbolos": [
      [
@@ -751,32 +751,32 @@
     },
     {
      "faz": "Compare dezembro com o dobro de outubro",
-     "conta": "2 × 116,9 = 233,8 → 275,3 > 233,8",
+     "conta": "2 × 116,9 = 233,8 | 275,3 > 233,8",
      "porque": "Para mais que duplicar, dezembro tem de passar de duas vezes o valor de outubro. Passa: a razão é 275,3/116,9 ≈ 2,36.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a média de maio a agosto",
-     "conta": "(35,3 + 15,0 + 4,6 + 13,1)/4 → 68/4 = 17 mm < 48,3 mm",
+     "conta": "(35,3 + 15,0 + 4,6 + 13,1)/4 → 68/4 = 17 | 17 < 48,3",
      "porque": "A média dos quatro meses secos fica bem abaixo dos 48,3 mm de setembro, então a alternativa A cai.",
      "tipo": "eliminar"
     },
     {
      "faz": "Marque a alternativa que se confirmou",
-     "conta": "275,3 > 2 × 116,9 → alternativa E",
-     "porque": "Só a afirmação de que a precipitação mais que duplicou de outubro para dezembro resiste ao teste com os números do gráfico.",
+     "conta": "",
+     "porque": "Só a afirmação de que a precipitação mais que duplicou de outubro para dezembro resiste ao teste com os números do gráfico: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — a precipitação mais que duplicou de outubro para dezembro",
    "checagem": "Pelo aumento: de outubro para dezembro a chuva subiu 275,3 − 116,9 = 158,4 mm, mais que os 116,9 mm de outubro. Aumentar mais que o próprio valor inicial é o mesmo que passar do dobro.",
    "erradas": {
-    "A": "A não confere: a média de maio a agosto é (35,3 + 15,0 + 4,6 + 13,1)/4 = 17 mm, menor que os 48,3 mm de setembro.",
-    "B": "B não confere: de outubro para novembro a chuva multiplica por 209,2/116,9 ≈ 1,79 (+79%); de novembro para dezembro, por 275,3/209,2 ≈ 1,32 (+32%). As taxas são diferentes.",
-    "C": "C não confere: de janeiro a março a chuva cai 254,4 − 210,8 = 43,6 mm; de outubro a dezembro sobe 158,4 mm. Uma é queda e a outra é alta.",
-    "D": "D não confere: a metade de março é 210,8/2 = 105,4 mm, e abril tem 98,6 mm. Abril fica abaixo da metade."
+    "A": "Quem soma os quatro meses (35,3 + 15,0 + 4,6 + 13,1 = 68 mm) e compara com setembro acha que supera os 48,3 mm. Mas a média é a soma dividida pelos 4 meses: 68/4 = 17 mm, menor que os 48,3 mm de setembro.",
+    "B": "De outubro para novembro a chuva é multiplicada por 209,2/116,9 ≈ 1,79, um aumento de 79%; de novembro para dezembro, por 275,3/209,2 ≈ 1,32, um aumento de 32%. As taxas são diferentes.",
+    "C": "De janeiro a março a chuva cai 254,4 − 210,8 = 43,6 mm; de outubro a dezembro ela sobe 275,3 − 116,9 = 158,4 mm. Uma é queda e a outra é alta, de tamanhos diferentes.",
+    "D": "No gráfico a coluna de abril parece ter metade da altura da de março, mas a metade de 210,8 é 210,8/2 = 105,4 mm, e abril tem 98,6 mm: fica abaixo da metade."
    },
-   "armadilha": "Olhar só a altura das colunas e não fazer a conta: B e D parecem plausíveis no olho, mas os números as derrubam.",
+   "armadilha": "Confiar na altura das colunas: abril parece metade de março e leva à alternativa D, mas a metade de 210,8 é 105,4 mm e abril tem 98,6 mm.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação verdadeira sobre a chuva mensal do gráfico.",
@@ -797,15 +797,15 @@
    },
    {
     "linha": "275,3 > 233,8",
-    "nota": "dezembro passa do dobro: E é verdadeira"
+    "nota": "dezembro passa do dobro"
    },
    {
-    "linha": "(35,3 + 15,0 + 4,6 + 13,1)/4 = 68/4 = 17",
+    "linha": "(35,3 + 15,0 + 4,6 + 13,1)/4 → 68/4 = 17",
     "nota": "média de maio a agosto"
    },
    {
     "linha": "17 < 48,3",
-    "nota": "A é falsa"
+    "nota": "abaixo de setembro"
    }
   ],
   "visual": null,
@@ -818,7 +818,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd5d353bc": {
   "n": "14",
@@ -850,8 +853,8 @@
    "passos": [
     {
      "faz": "Monte a média com os pesos",
-     "conta": "(2·4 + 3·4 + 3·4 + 2·N4)/10 ≥ 5",
-     "porque": "Os três primeiros bimestres tiveram nota 4,0, e a soma dos pesos 2 + 3 + 3 + 2 é 10.",
+     "conta": "(2 × 4 + 3 × 4 + 3 × 4 + 2 × N4)/10 ≥ 5",
+     "porque": "Na média ponderada, cada nota é multiplicada pelo peso do seu bimestre (quadro da questão: 2, 3, 3 e 2) e a soma é dividida pela soma dos pesos, 2 + 3 + 3 + 2 = 10. Os três primeiros bimestres tiveram nota 4,0; N4 é a nota do 4º, e aprovar exige média de pelo menos 5,0.",
      "tipo": "calcular"
     },
     {
@@ -868,20 +871,19 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "nota mínima 9,0 → alternativa B",
-     "porque": "9,0 é o menor valor que leva a média a 5,0.",
+     "porque": "A menor nota que aprova é 9,0: com ela a média fica exatamente 5,0. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 9,0",
-   "checagem": "Substitua: (8 + 12 + 12 + 2·9)/10 = 50/10 = 5,0. Com 8,0 a média seria 48/10 = 4,8, reprovado. Fecha.",
+   "checagem": "Substitua: (8 + 12 + 12 + 2 × 9)/10 = 50/10 = 5,0. Com 8,0 a média seria 48/10 = 4,8, reprovado. Fecha.",
    "erradas": {
     "A": "10,0 aprova, mas não é o mínimo: (32 + 20)/10 = 5,2, acima de 5,0.",
     "C": "8,0 sai de ignorar os pesos: (4 + 4 + 4 + N4)/4 = 5 dá N4 = 8. Com os pesos, a média fica (32 + 16)/10 = 4,8.",
     "D": "7,0 não confere: (32 + 14)/10 = 4,6, abaixo de 5,0.",
     "E": "6,0 não confere: (32 + 12)/10 = 4,4, abaixo de 5,0."
    },
-   "armadilha": "Fazer média simples das quatro notas: os bimestres do meio pesam 3, e o 4º só pesa 2, por isso a nota exigida sobe para 9.",
+   "armadilha": "Fazer a média simples das quatro notas: (4 + 4 + 4 + N4)/4 = 5 dá 8,0, alternativa C. Com os pesos, o 4º bimestre pesa só 2 e a nota exigida sobe para 9,0.",
    "alerta": "",
    "essencial": {
     "pede": "A menor nota no 4º bimestre que leva a média ponderada a 5,0.",
@@ -897,19 +899,19 @@
   ],
   "quadro": [
    {
-    "linha": "(2·4 + 3·4 + 3·4 + 2·N4)/10 = 5",
-    "nota": "média ponderada igual a 5"
+    "linha": "(2 × 4 + 3 × 4 + 3 × 4 + 2 × N4)/10 ≥ 5",
+    "nota": "média ponderada de pelo menos 5"
    },
    {
-    "linha": "32 + 2N4 = 50",
+    "linha": "32 + 2N4 ≥ 50",
     "nota": "o 10 passa multiplicando"
    },
    {
-    "linha": "2N4 = 18",
+    "linha": "2N4 ≥ 18",
     "nota": "o 32 passa subtraindo"
    },
    {
-    "linha": "N4 = 18/2 = 9",
+    "linha": "N4 ≥ 18/2 = 9",
     "nota": "o 2 passa dividindo"
    }
   ],
@@ -923,7 +925,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7f997dda": {
   "n": "25",
@@ -936,9 +941,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Leia no gráfico os quatro preços de cada produto e calcule duas medidas: a média (soma ÷ 4) e a mediana (ordene e tire a média dos dois do meio, porque são 4 valores). As alternativas não têm escala: o que decide é onde média e mediana coincidem e qual fica acima da outra em cada produto.",
+    "texto": "Leia no gráfico os quatro preços de cada produto e calcule duas medidas: a média (soma/4) e a mediana (ordene e tire a média dos dois do meio, porque são 4 valores). As alternativas não têm escala: o que decide é onde média e mediana coincidem e qual fica acima da outra em cada produto.",
     "formulas": [
-     "média = soma dos 4 preços ÷ 4",
+     "média = soma dos 4 preços/4",
      "mediana de 4 valores = média dos dois centrais, depois de ordenar"
     ],
     "simbolos": [
@@ -962,38 +967,38 @@
     },
     {
      "faz": "Calcule a média de cada produto",
-     "conta": "I: (10 + 8 + 10 + 4)/4 = 32/4 = 8 | II: 28/4 = 7 | III: 38/4 = 9,5",
+     "conta": "I: (10 + 8 + 10 + 4)/4 = 32/4 = 8 | II: (8 + 6 + 4 + 10)/4 = 28/4 = 7 | III: (12 + 10 + 8 + 8)/4 = 38/4 = 9,5",
      "porque": "A média soma os quatro preços e divide por 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a mediana de cada produto",
-     "conta": "I: 4, 8, 10, 10 → (8 + 10)/2 = 9 | II: 4, 6, 8, 10 → 7 | III: 8, 8, 10, 12 → 9",
-     "porque": "Com 4 valores, ordene e faça a média dos dois do meio.",
+     "conta": "I: 4, 8, 10, 10 → (8 + 10)/2 = 9 | II: 4, 6, 8, 10 → (6 + 8)/2 = 7 | III: 8, 8, 10, 12 → (8 + 10)/2 = 9",
+     "porque": "Mediana é o valor do meio da lista em ordem. Com 4 valores, ordene e faça a média dos dois do meio.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare média e mediana",
-     "conta": "I: mediana 9 > média 8 | II: iguais (7) | III: média 9,5 > mediana 9",
-     "porque": "No gráfico certo, a mediana fica acima em I, as duas se encontram em II, e a média fica acima em III.",
+     "conta": "I: 9 > 8 | II: 7 = 7 | III: 9,5 > 9",
+     "porque": "Em I a mediana (9) passa a média (8); em II as duas valem 7; em III a média (9,5) passa a mediana (9). No gráfico certo, a mediana fica acima em I, as duas se encontram em II e a média fica acima em III.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "só a B tem esse desenho → alternativa B",
-     "porque": "Na B as linhas se tocam em II, o triângulo (mediana) fica acima em I e o círculo (média) acima em III, e II é o ponto mais baixo das duas.",
+     "conta": "",
+     "porque": "Na alternativa B as linhas se tocam em II, o triângulo (mediana) fica acima em I e o círculo (média) acima em III, e II é o ponto mais baixo das duas.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — o gráfico em que média e mediana se encontram no produto II, com a mediana acima no I e a média acima no III",
    "checagem": "Confira a altura relativa: os dois valores do produto II (7) são os menores de todos, e na B o encontro em II é mesmo o ponto mais baixo; o maior valor é a média do III (9,5), o ponto mais alto da B.",
    "erradas": {
-    "A": "A não confere: nela a mediana fica acima da média nos três produtos e as linhas nunca se tocam, mas no II as duas valem 7 e no III a média (9,5) supera a mediana (9).",
-    "C": "C não confere: em II a mediana aparece abaixo da média, mas as duas valem 7.",
-    "D": "D não confere: o encontro em II aparece como ponto mais alto, mas 7 é o menor valor de todos.",
-    "E": "E não confere: em III a mediana aparece acima da média, mas a média (9,5) é maior que a mediana (9)."
+    "A": "No gráfico da alternativa A, a mediana fica acima da média nos três produtos e as linhas não se tocam. Mas no produto II as duas valem 7 (média 28/4 = 7 e mediana (6 + 8)/2 = 7), e no III a média, 38/4 = 9,5, passa a mediana, 9.",
+    "C": "Vem de tirar a mediana sem ordenar os preços. No produto II, na ordem A, B, C, D (8, 6, 4, 10), os do meio são 6 e 4 e dão 5, abaixo da média 7: é o desenho da alternativa C. Ordenados (4, 6, 8, 10), os do meio são 6 e 8, e a mediana é 7, igual à média.",
+    "D": "No gráfico da alternativa D, média e mediana se encontram em II no ponto mais alto. Mas em II as duas valem 7, o menor valor de todos: em I são 8 e 9, e em III, 9,5 e 9.",
+    "E": "No gráfico da alternativa E, no produto III a mediana aparece acima da média. Mas a média do III é 38/4 = 9,5 e a mediana é (8 + 10)/2 = 9: a média fica acima."
    },
-   "armadilha": "Calcular a mediana de 4 valores sem ordenar, ou pegar só um valor do meio: com 4 preços, é a média dos dois centrais.",
+   "armadilha": "Tirar a mediana sem ordenar os preços: no produto II, os do meio na ordem A, B, C, D são 6 e 4, mediana 5 abaixo da média 7, que é o gráfico da alternativa C. Ordenados (4, 6, 8, 10), a mediana é (6 + 8)/2 = 7, igual à média.",
    "alerta": "",
    "essencial": {
     "pede": "O gráfico que mostra a média e a mediana dos preços de cada produto.",
@@ -1009,20 +1014,12 @@
   ],
   "quadro": [
    {
-    "linha": "I: 32/4 = 8 | II: 28/4 = 7 | III: 38/4 = 9,5",
+    "linha": "I: (10 + 8 + 10 + 4)/4 = 32/4 = 8 | II: (8 + 6 + 4 + 10)/4 = 28/4 = 7 | III: (12 + 10 + 8 + 8)/4 = 38/4 = 9,5",
     "nota": "médias"
    },
    {
-    "linha": "I: (8 + 10)/2 = 9",
-    "nota": "mediana do I, valores ordenados"
-   },
-   {
-    "linha": "II: (6 + 8)/2 = 7",
-    "nota": "mediana do II"
-   },
-   {
-    "linha": "III: (8 + 10)/2 = 9",
-    "nota": "mediana do III"
+    "linha": "I: 4, 8, 10, 10 → (8 + 10)/2 = 9 | II: 4, 6, 8, 10 → (6 + 8)/2 = 7 | III: 8, 8, 10, 12 → (8 + 10)/2 = 9",
+    "nota": "medianas, valores ordenados"
    },
    {
     "linha": "I: 9 > 8 | II: 7 = 7 | III: 9,5 > 9",
@@ -1039,7 +1036,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf2a5ac88": {
   "n": "24",

@@ -226,7 +226,7 @@
    "antes": {
     "texto": "A tabela não lista uma funcionária por linha: cada tempo de afastamento aparece com o número de pacientes que precisaram dele. A média é ponderada pela frequência: multiplique cada tempo pelo número de pacientes, some e divida pelo total de pacientes, não pelo número de linhas.",
     "formulas": [
-     "média = soma de (tempo × pacientes) ÷ total de pacientes"
+     "média = soma de (tempo × pacientes)/total de pacientes"
     ],
     "simbolos": [
      [
@@ -249,31 +249,25 @@
     },
     {
      "faz": "Multiplique cada tempo pela frequência",
-     "conta": "15·2 + 20·2 + 25·1 + 30·2 + 35·1 + 40·1 + 45·0 + 50·1 → 30 + 40 + 25 + 60 + 35 + 40 + 0 + 50 = 280 dias",
+     "conta": "15 × 2 + 20 × 2 + 25 × 1 + 30 × 2 + 35 × 1 + 40 × 1 + 45 × 0 + 50 × 1 → 30 + 40 + 25 + 60 + 35 + 40 + 0 + 50 = 280",
      "porque": "Somar tempo × pacientes dá o total de dias de afastamento do grupo inteiro. A linha de 45 dias tem 0 pacientes e não soma nada.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo total de pacientes",
-     "conta": "280/10 = 28 dias",
-     "porque": "Distribuir os 280 dias igualmente entre as 10 pacientes dá o afastamento médio de cada uma.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "28 dias → alternativa C",
-     "porque": "É o tempo médio por funcionária que a assistente social apresentou.",
+     "conta": "280/10 = 28",
+     "porque": "Distribuir os 280 dias igualmente entre as 10 pacientes dá o afastamento médio: 28 dias, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 28 dias",
-   "checagem": "Pelo desvio em torno de 30 dias: (−15)·2 + (−10)·2 + (−5)·1 + 0·2 + 5·1 + 10·1 + 20·1 = −30 − 20 − 5 + 5 + 10 + 20 = −20; dividido por 10 dá −2, e 30 − 2 = 28. Fecha.",
+   "checagem": "Pelo desvio em torno de 30 dias: (−15) × 2 + (−10) × 2 + (−5) × 1 + 0 × 2 + 5 × 1 + 10 × 1 + 20 × 1 = −30 − 20 − 5 + 5 + 10 + 20 = −20 | −20/10 = −2 | 30 − 2 = 28.",
    "erradas": {
     "A": "25 dias não confere: 25 × 10 pacientes = 250 dias, e a tabela soma 280 dias de afastamento.",
     "B": "27 dias não confere: 27 × 10 = 270 dias, 10 a menos que os 280 da tabela.",
     "D": "30 dias não confere: é um dos tempos mais frequentes (2 pacientes), mas 30 × 10 = 300 dias, mais que os 280 da tabela."
    },
-   "armadilha": "Fazer a média dos tempos da coluna sem pesar pelo número de pacientes, ou dividir pelo número de linhas em vez do número de pacientes.",
+   "armadilha": "Escolher 30 dias, um dos tempos que mais se repetem (2 pacientes), como se fosse a média (alternativa D). A média pesa cada tempo pelo número de pacientes: 280/10 = 28.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo médio de afastamento por funcionária.",
@@ -311,7 +305,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf05e8355": {
   "n": "60",

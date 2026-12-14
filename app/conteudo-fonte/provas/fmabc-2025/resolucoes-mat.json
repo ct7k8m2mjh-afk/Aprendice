@@ -761,21 +761,21 @@
    "pista": "Ordene os 6 valores conhecidos.",
    "passos": [
     {
-     "faz": "Conhecidos",
-     "conta": "1, 2, 2, 3, 4, 4 | soma 16",
-     "porque": "Sem a 2.ª partida.",
+     "faz": "Some os gols conhecidos",
+     "conta": "4 + 1 + 2 + 3 + 2 + 4 = 16",
+     "porque": "São os 6 jogos com número na tabela; em ordem, 1, 2, 2, 3, 4, 4. Chame de g os gols da 2ª partida.",
      "tipo": "calcular"
     },
     {
-     "faz": "Mediana",
-     "conta": "g ≤ 2 → mediana 2 | g ≥ 3 → mediana 3",
-     "porque": "4.º valor.",
-     "tipo": "calcular"
+     "faz": "Ache a mediana",
+     "conta": "",
+     "porque": "Mediana é o valor do meio da lista em ordem. Com 7 jogos, é o 4º valor (3 abaixo e 3 acima). Na lista 1, 2, 2, 3, 4, 4 entra o g: se g ≤ 2, o 4º valor é 2; se g ≥ 3, o 4º valor é 3.",
+     "tipo": "localizar"
     },
     {
-     "faz": "Média = mediana",
-     "conta": "(16 + g)/7 = 3 → g = 5 (≥ 3, coerente) | (16 + g)/7 = 2 → g = −2 (impossível) → g = 5 → alternativa A",
-     "porque": "Iguale.",
+     "faz": "Iguale média e mediana",
+     "conta": "(16 + g)/7 = 3 → 16 + g = 21 → g = 5",
+     "porque": "A média é a soma dos 7 jogos dividida por 7, e o enunciado diz que ela é igual à mediana. Com mediana 2, (16 + g)/7 = 2 daria g = −2, impossível; com mediana 3, g = 5, que é ≥ 3 e confirma a mediana 3. Alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -787,11 +787,11 @@
     "D": "3 não confere: mediana 3 e média 19/7 ≈ 2,71.",
     "E": "4 não confere: mediana 3 e média 20/7 ≈ 2,86."
    },
-   "armadilha": "Achar a mediana sem incluir o g na lista ordenada.",
+   "armadilha": "Dividir a soma por 6, como se só contassem os jogos com número na tabela: (16 + g)/6 = 3 dá g = 2, alternativa B. A média é dos 7 jogos, inclusive a 2ª partida.",
    "alerta": "",
    "essencial": {
     "pede": "Gols na 2.ª partida.",
-    "chave": "(16 + g)/7 = 3; g = 5.",
+    "chave": "(16 + g)/7 = 3 | g = 5",
     "cuidado": "Ordene com o g dentro."
    }
   },
@@ -803,16 +803,12 @@
   ],
   "quadro": [
    {
-    "linha": "1, 2, 2, 3, 4, 4",
-    "nota": "conhecidos"
+    "linha": "4 + 1 + 2 + 3 + 2 + 4 = 16",
+    "nota": "gols conhecidos"
    },
    {
-    "linha": "(16 + g)/7 = 3",
+    "linha": "(16 + g)/7 = 3 → 16 + g = 21 → g = 5",
     "nota": "média = mediana"
-   },
-   {
-    "linha": "g = 5",
-    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -825,7 +821,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5905688f": {
   "n": "72",

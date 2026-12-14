@@ -1003,18 +1003,18 @@
      "faz": "Ordene os 10 valores",
      "conta": "320, 340, 350, 360, 380, 380, 390, 390, 390, 400",
      "porque": "Mediana só se lê nos dados em ordem.",
-     "tipo": "aplicar"
+     "tipo": "localizar"
     },
     {
      "faz": "Ache os dois centrais",
-     "conta": "5º valor: 380 · 6º valor: 380",
+     "conta": "5º valor: 380 | 6º valor: 380",
      "porque": "Com 10 dados, quatro ficam antes e quatro depois do par central.",
      "tipo": "localizar"
     },
     {
      "faz": "Faça a média",
-     "conta": "(380 + 380) ÷ 2 = 380",
-     "porque": "Os dois centrais são iguais; a mediana é esse valor.",
+     "conta": "(380 + 380)/2 = 380",
+     "porque": "Com quantidade par, a mediana é a média dos dois centrais; como são iguais, ela é 380 MB/s. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1022,11 +1022,11 @@
    "checagem": "Quatro valores ficam abaixo de 380 (320, 340, 350, 360) e quatro acima (390, 390, 390, 400).",
    "erradas": {
     "A": "360 sai de pegar o 5º e o 6º valores na ordem do quadro (C5 = 340 e C6 = 380) e fazer a média, sem ordenar.",
-    "B": "370 é a média aritmética dos dez valores: 3 700 ÷ 10. A empresa decidiu usar a mediana.",
+    "B": "370 é a média aritmética dos dez valores: 3 700/10. A empresa decidiu usar a mediana.",
     "D": "390 é a moda: o valor que mais aparece (três vezes). A mediana é o valor central.",
     "E": "400 é o maior valor do quadro, não o central."
    },
-   "armadilha": "Fazer a média (370) ou pegar o valor mais repetido (390); a pergunta é a mediana.",
+   "armadilha": "Pegar o valor que mais aparece (390, três vezes), que é a moda: leva à alternativa D. A mediana é o valor central da lista ordenada, 380.",
    "alerta": "",
    "essencial": {
     "pede": "a mediana das dez velocidades",
@@ -1052,8 +1052,12 @@
     "nota": "dados em ordem crescente"
    },
    {
-    "linha": "centrais: 380 e 380",
-    "nota": "5º e 6º valores"
+    "linha": "5º valor: 380",
+    "nota": ""
+   },
+   {
+    "linha": "6º valor: 380",
+    "nota": "os dois centrais"
    },
    {
     "linha": "(380 + 380)/2 = 380",
@@ -1076,7 +1080,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote03"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P35d8d0b0": {
   "n": 145,
@@ -1315,26 +1322,26 @@
    "passos": [
     {
      "faz": "Some as colunas de cada gênero",
-     "conta": "ficção: 80 + 120 = 200 · autoajuda: 50 + 80 = 130 · romance: 40 + 105 = 145 · biografia: cerca de 45 + 50 = 95",
-     "porque": "Estoque total = brasileiros + estrangeiros.",
+     "conta": "ficção: 80 + 120 = 200 | autoajuda: 50 + 80 = 130 | romance: 40 + 105 = 145 | biografia: 45 + 50 = 95",
+     "porque": "O gerente compara a demanda com o estoque do gênero inteiro: estoque = autores brasileiros (coluna laranja) + autores estrangeiros (coluna verde). Em biografia, a coluna laranja fica perto de 45.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia a demanda",
-     "conta": "ficção: 160 · autoajuda: cerca de 135 · romance: 140 · biografia: 80",
-     "porque": "São os pontos da linha.",
+     "conta": "ficção: 160 | autoajuda: 135 | romance: 140 | biografia: 80",
+     "porque": "São os pontos da linha azul (demanda). O de autoajuda fica entre 130 e 140, perto de 135.",
      "tipo": "localizar"
     },
     {
      "faz": "Compare estoque e demanda",
-     "conta": "ficção: 200 > 160 · autoajuda: 130 < 135 · romance: 145 > 140 · biografia: 95 > 80",
+     "conta": "ficção: 200 > 160 | autoajuda: 130 < 135 | romance: 145 > 140 | biografia: 95 > 80",
      "porque": "Só em autoajuda o estoque fica abaixo da demanda.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "autoajuda",
-     "porque": "É a alternativa C.",
+     "conta": "",
+     "porque": "Só a autoajuda tem estoque menor que a demanda: é a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1346,7 +1353,7 @@
     "D": "Biografia tem o menor estoque (cerca de 95), mas a demanda é só 80: o estoque é suficiente.",
     "E": "O critério é o estoque total do gênero, não o de autores brasileiros. Em romance, 40 + 105 = 145, acima da demanda de 140."
    },
-   "armadilha": "Comparar a demanda com uma coluna só; o estoque do gênero é a soma das duas.",
+   "armadilha": "Escolher o gênero de maior demanda (ficção, 160) leva à alternativa A. Mas o estoque de ficção é 80 + 120 = 200, maior que 160: sobra livro.",
    "alerta": "",
    "essencial": {
     "pede": "o gênero com estoque menor que a demanda",
@@ -1368,19 +1375,19 @@
   ],
   "quadro": [
    {
-    "linha": "ficção: 80 + 120 = 200 > 160",
+    "linha": "ficção: 200 > 160",
     "nota": "sobra"
    },
    {
-    "linha": "autoajuda: 50 + 80 = 130 < 135",
+    "linha": "autoajuda: 130 < 135",
     "nota": "falta"
    },
    {
-    "linha": "romance: 40 + 105 = 145 > 140",
+    "linha": "romance: 145 > 140",
     "nota": "sobra"
    },
    {
-    "linha": "biografia: 45 + 50 = 95 > 80",
+    "linha": "biografia: 95 > 80",
     "nota": "sobra"
    }
   ],
@@ -1400,7 +1407,10 @@
    ],
    "data": "2026-11-11",
    "lote": "lote03"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P84150f39": {
   "n": 157,
@@ -3419,13 +3429,13 @@
     },
     {
      "faz": "Avalie o grupo 4",
-     "conta": "média 25 e desvio padrão 1",
-     "porque": "As idades se afastam muito pouco de 25: estão, na maioria, entre 20 e 30.",
+     "conta": "(6 × 5²)/11 = 150/11 ≈ 13,6 | 13,6 > 1",
+     "porque": "Grupo 4: média 25 e desvio padrão 1 (o desvio padrão mede quanto as idades se afastam da média). Se 6 das 11 idades ficassem fora de 20 a 30, cada uma estaria a 5 anos ou mais da média 25; só elas já dariam variância (média dos quadrados das distâncias até a média, o quadrado do desvio padrão) de pelo menos 150/11 ≈ 13,6. Mas a variância é 1² = 1: impossível. Logo a maioria está entre 20 e 30.",
      "tipo": "comparar"
     },
     {
      "faz": "Descarte os outros",
-     "conta": "grupos 1 e 2: desvios 10 e 9, idades espalhadas · grupo 3: só a moda · grupo 5: só os extremos",
+     "conta": "grupos 1 e 2: desvios 10 e 9, idades espalhadas | grupo 3: só a moda | grupo 5: só os extremos",
      "porque": "Nenhum desses dados garante onde está a maioria.",
      "tipo": "eliminar"
     },
@@ -3437,7 +3447,7 @@
     }
    ],
    "resposta": "Alternativa D: no grupo 4, a média é 25 e o desvio padrão é 1; as idades ficam concentradas perto de 25, dentro da faixa de 20 a 30.",
-   "checagem": "Prova por absurdo: se 6 das 11 idades do grupo 4 estivessem fora de 20 a 30, cada uma ficaria a pelo menos 5 anos da média. Só isso já daria variância de 6 × 25 ÷ 11 ≈ 13,6, muito acima de 1² = 1.",
+   "checagem": "Prova por absurdo: se 6 das 11 idades do grupo 4 estivessem fora de 20 a 30, cada uma ficaria a pelo menos 5 anos da média. Só isso já daria variância de 6 × 25/11 ≈ 13,6, muito acima de 1² = 1.",
    "erradas": {
     "A": "No grupo 1 a média é 25, mas o desvio padrão é 10: as idades podem estar muito espalhadas, com a maioria fora da faixa.",
     "B": "No grupo 2 a mediana 25 garante só 6 idades até 25 e 6 a partir de 25. Com desvio padrão 9, não se sabe se a maioria está entre 20 e 30.",
@@ -3460,16 +3470,12 @@
   ],
   "quadro": [
    {
-    "linha": "grupo 4: média 25, desvio padrão 1",
-    "nota": "idades muito perto de 25"
-   },
-   {
-    "linha": "6 idades fora de 20 a 30 → variância ≥ 6 × 25/11 ≈ 13,6",
-    "nota": "cada uma a 5 anos ou mais da média"
+    "linha": "(6 × 5²)/11 = 150/11 ≈ 13,6",
+    "nota": "6 idades a 5 anos ou mais de 25"
    },
    {
     "linha": "13,6 > 1",
-    "nota": "impossível: a maioria está na faixa"
+    "nota": "impossível: a maioria está entre 20 e 30"
    }
   ],
   "visual": {
@@ -3487,7 +3493,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7bff5c0e": {
   "n": "163",
@@ -3514,19 +3523,19 @@
     {
      "faz": "Conte as barras de basquete",
      "conta": "1 + 3 + 4 = 8 divisões",
-     "porque": "1ª, 2ª e 3ª séries.",
+     "porque": "O gráfico de barras não tem números, mas as linhas de grade dividem a altura em partes iguais (divisões). As barras roxas do basquete têm 1, 3 e 4 divisões nas três séries.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache o valor da divisão",
-     "conta": "80 ÷ 8 = 10 estudantes",
-     "porque": "O basquete tem 80 estudantes no gráfico de setores.",
+     "conta": "80/8 = 10 estudantes",
+     "porque": "As 8 divisões do basquete valem os 80 estudantes do gráfico de setores; dividindo, cada divisão vale 80/8 estudantes.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte todas as barras",
-     "conta": "futebol 7 + 6 + 5 = 18 · vôlei 3 + 3 + 4 = 10 · basquete 8 → 36 divisões",
-     "porque": "Todos os estudantes praticam uma das três modalidades.",
+     "conta": "7 + 6 + 5 = 18 | 3 + 3 + 4 = 10 | 18 + 10 + 8 = 36 divisões",
+     "porque": "Futebol (7 + 6 + 5), vôlei (3 + 3 + 4) e basquete (8): todos os estudantes praticam uma das três modalidades.",
      "tipo": "calcular"
     },
     {
@@ -3539,16 +3548,16 @@
    "resposta": "Alternativa B: cada divisão vale 10 estudantes; as barras somam 36 divisões: 360 estudantes.",
    "checagem": "O futebol tem 18 das 36 divisões: metade, como mostra o gráfico de setores, em que o futebol ocupa meio círculo.",
    "erradas": {
-    "A": "720 sai de 80 ÷ 4 = 20 por divisão, usando só a barra de basquete da 3ª série. Os 80 são das três séries: 8 divisões, 10 por divisão.",
+    "A": "720 sai de dividir os 80 estudantes só pelas 4 divisões da barra de basquete da 3ª série: 80/4 = 20 por divisão e 36 × 20 = 720. Os 80 são o basquete das três séries juntas: 1 + 3 + 4 = 8 divisões, 10 estudantes por divisão.",
     "C": "320 é 80 × 4: trata o basquete como um quarto do total. Ele ocupa 8 das 36 divisões, menos de um quarto.",
-    "D": "288 é 8 × 36: multiplicou as divisões do basquete pelas divisões totais. Cada divisão vale 80 ÷ 8 = 10 estudantes.",
+    "D": "288 sai de tomar o 8 (número de divisões do basquete) como o valor de cada divisão: 36 × 8 = 288. Cada divisão vale 80/8 = 10 estudantes.",
     "E": "240 é 3 × 80: supõe 80 estudantes em cada modalidade. As barras mostram que não: futebol 18 divisões, vôlei 10, basquete 8."
    },
-   "armadilha": "Estimar “no olho” a fatia do basquete no gráfico de setores em vez de usar as barras.",
+   "armadilha": "Estimar no olho que o basquete é um quarto do gráfico de setores: 4 × 80 = 320 (alternativa C). Pelas barras, ele tem 8 das 36 divisões, menos de um quarto.",
    "alerta": "",
    "essencial": {
     "pede": "o total de estudantes do ensino médio",
-    "chave": "basquete: 8 divisões = 80 → 10 por divisão; total 36 divisões",
+    "chave": "basquete: 8 divisões = 80 estudantes, logo 10 por divisão; total 36 divisões",
     "cuidado": "usar os dois gráficos juntos"
    }
   },
@@ -3560,16 +3569,16 @@
   ],
   "quadro": [
    {
-    "linha": "1 + 3 + 4 = 8",
-    "nota": "divisões do basquete"
+    "linha": "1 + 3 + 4 = 8 divisões",
+    "nota": "basquete"
    },
    {
-    "linha": "80/8 = 10",
-    "nota": "estudantes por divisão"
+    "linha": "80/8 = 10 estudantes",
+    "nota": "valor de cada divisão"
    },
    {
-    "linha": "18 + 10 + 8 = 36",
-    "nota": "divisões de todas as barras"
+    "linha": "18 + 10 + 8 = 36 divisões",
+    "nota": "todas as barras"
    },
    {
     "linha": "36 × 10 = 360",
@@ -3591,7 +3600,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4c3df23b": {
   "n": "169",
@@ -3606,7 +3618,7 @@
    "antes": {
     "texto": "A produção de cada safra é a área (em hectares) vezes a produtividade (sacas por hectare): isso dá o número de sacas. Cada saca tem 50 kg, e 1 tonelada tem 1 000 kg. Então cada 20 sacas fazem 1 tonelada.",
     "formulas": [
-     "produção (t) = área × produtividade × 50 ÷ 1 000"
+     "produção (t) = área × produtividade × 50/1 000"
     ],
     "simbolos": [
      [
@@ -3623,36 +3635,36 @@
    "passos": [
     {
      "faz": "Calcule as sacas de cada safra",
-     "conta": "200 × 40 = 8 000 · 220 × 30 = 6 600 · 250 × 45 = 11 250 · 250 × 45 = 11 250 · 200 × 50 = 10 000",
-     "porque": "Área vezes produtividade.",
+     "conta": "200 × 40 = 8 000 | 220 × 30 = 6 600 | 250 × 45 = 11 250 | 250 × 45 = 11 250 | 200 × 50 = 10 000",
+     "porque": "Produtividade é sacas por hectare: multiplicando pelos hectares do quadro, sai o número de sacas de cada safra.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta para toneladas",
-     "conta": "× 50 kg ÷ 1 000 → 400 · 330 · 562,5 · 562,5 · 500",
-     "porque": "Cada saca tem 50 kg; divida por 1 000.",
+     "conta": "8 000 × 50/1 000 = 400 | 6 600 × 50/1 000 = 330 | 11 250 × 50/1 000 = 562,5 | 10 000 × 50/1 000 = 500",
+     "porque": "Cada saca tem 50 kg (enunciado): sacas × 50 dá quilos. Como 1 tonelada = 1 000 kg, divide-se por 1 000.",
      "tipo": "calcular"
     },
     {
      "faz": "Procure o gráfico",
-     "conta": "valores 400, 330, 562,5, 562,5 e 500",
-     "porque": "É o gráfico A.",
+     "conta": "",
+     "porque": "Só o gráfico da alternativa A passa por 400, 330, 562,5, 562,5 e 500 toneladas.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A: as produções são 400, 330, 562,5, 562,5 e 500 toneladas.",
-   "checagem": "Atalho: 20 sacas de 50 kg fazem 1 tonelada. 8 000 ÷ 20 = 400; 6 600 ÷ 20 = 330; 11 250 ÷ 20 = 562,5; 10 000 ÷ 20 = 500.",
+   "checagem": "Atalho: 20 sacas de 50 kg fazem 1 tonelada. 8 000/20 = 400, 6 600/20 = 330, 11 250/20 = 562,5 e 10 000/20 = 500.",
    "erradas": {
-    "B": "O gráfico B repete a produtividade (40, 30, 45, 45, 50), em sacas por hectare. Falta multiplicar pela área e converter para toneladas.",
-    "C": "O gráfico C repete a área cultivada (200, 220, 250, 250, 200), em hectares. A produção é área × produtividade.",
-    "D": "O gráfico D soma área e produtividade (240, 250, 295, 295, 250). A produção é o produto das duas, não a soma.",
-    "E": "O gráfico E mostra 8; 6,6; 11,25; 11,25; 10: a produção em milhares de sacas. Falta converter para toneladas: cada saca tem 50 kg."
+    "B": "Quem marca esta alternativa desenha a própria produtividade (40, 30, 45, 45, 50 sacas por hectare). Falta multiplicar pela área e converter sacas em toneladas.",
+    "C": "Quem marca esta alternativa desenha a área cultivada (200, 220, 250, 250, 200 hectares). A produção é área × produtividade, convertida em toneladas.",
+    "D": "Quem marca esta alternativa soma área e produtividade (240, 250, 295, 295, 250). A produção é o produto das duas, convertido em toneladas, não a soma.",
+    "E": "Quem marca esta alternativa para na produção em milhares de sacas (8; 6,6; 11,25; 11,25; 10). Falta converter para toneladas: cada saca tem 50 kg, e 8 000 sacas são 400 t."
    },
-   "armadilha": "Parar no número de sacas (ou em milhares de sacas) e não converter para toneladas.",
+   "armadilha": "Parar no número de sacas em milhares (8; 6,6; 11,25; 11,25; 10), sem converter para toneladas, leva à alternativa E; cada saca tem 50 kg, e 8 000 sacas são 400 toneladas.",
    "alerta": "",
    "essencial": {
     "pede": "o gráfico da produção em toneladas",
-    "chave": "área × produtividade × 50 kg ÷ 1 000",
+    "chave": "área × produtividade × 50/1 000",
     "cuidado": "saca não é tonelada: 20 sacas = 1 t"
    }
   },
@@ -3664,19 +3676,19 @@
   ],
   "quadro": [
    {
-    "linha": "200 × 40 × 50/1 000 = 400",
+    "linha": "8 000 × 50/1 000 = 400",
     "nota": "safra 11-12, em tonelada"
    },
    {
-    "linha": "220 × 30 × 50/1 000 = 330",
+    "linha": "6 600 × 50/1 000 = 330",
     "nota": "safra 12-13"
    },
    {
-    "linha": "250 × 45 × 50/1 000 = 562,5",
+    "linha": "11 250 × 50/1 000 = 562,5",
     "nota": "safras 13-14 e 14-15"
    },
    {
-    "linha": "200 × 50 × 50/1 000 = 500",
+    "linha": "10 000 × 50/1 000 = 500",
     "nota": "safra 15-16"
    }
   ],
@@ -3695,7 +3707,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5291672b": {
   "n": "103",

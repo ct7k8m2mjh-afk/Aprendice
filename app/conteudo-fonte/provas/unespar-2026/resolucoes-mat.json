@@ -214,9 +214,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Cada empresa tem duas notas, e elas não contam igual: a técnica pesa 7 e o preço pesa 3. Multiplique cada nota pelo seu peso, some e divida pela soma dos pesos, 7 + 3 = 10. Vence quem tiver a maior média ponderada, e a alternativa tem de acertar o vencedor E a nota.",
+    "texto": "Cada empresa tem duas notas, e elas não contam igual: a técnica pesa 7 e o preço pesa 3. Multiplique cada nota pelo seu peso, some e divida pela soma dos pesos, 7 + 3 = 10. Vence quem tiver a maior média ponderada, e a alternativa tem de acertar o vencedor e também a nota.",
     "formulas": [
-     "média = (7 · técnica + 3 · preço)/10"
+     "média = (7 × técnica + 3 × preço)/10"
     ],
     "simbolos": [
      [
@@ -229,42 +229,36 @@
    "passos": [
     {
      "faz": "Calcule a nota da Empresa A",
-     "conta": "(7 · 90 + 3 · 80)/10 = (630 + 240)/10 = 870/10 = 87",
+     "conta": "(7 × 90 + 3 × 80)/10 = (630 + 240)/10 = 870/10 = 87",
      "porque": "A técnica de A (90) pesa 7 e o preço (80) pesa 3; a soma dos pesos é 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a nota da Empresa B",
-     "conta": "(7 · 80 + 3 · 100)/10 = (560 + 300)/10 = 860/10 = 86",
+     "conta": "(7 × 80 + 3 × 100)/10 = (560 + 300)/10 = 860/10 = 86",
      "porque": "B tem o melhor preço, mas o preço pesa pouco; a técnica, onde B é mais fraca, pesa 7.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare as duas",
-     "conta": "87 > 86 → Empresa A vence",
-     "porque": "A média ponderada maior define a vencedora.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "A vence com 87 → alternativa C",
-     "porque": "A alternativa C traz o vencedor certo e a nota certa.",
+     "conta": "87 > 86",
+     "porque": "Vence a maior média ponderada: a Empresa A, com 87, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a Empresa A vence com nota final 87",
    "checagem": "Compare só as diferenças: na técnica A ganha por 10 pontos com peso 7 (70), no preço B ganha por 20 com peso 3 (60). Saldo de 10 pontos ponderados para A, ou 1 ponto na média: 87 contra 86. Fecha.",
    "erradas": {
-    "A": "A não confere: não há empate, as médias ponderadas são 87 (A) e 86 (B). 85 é só a média simples de A, (90 + 80)/2.",
-    "B": "B tem a nota certa de B, 86, mas B perde: A tem 87.",
-    "D": "D sai da média simples de B: (80 + 100)/2 = 90, ignorando os pesos 7 e 3.",
-    "E": "E sai da média simples de A: (90 + 80)/2 = 85. Com os pesos, A tem 87."
+    "A": "Não há empate: com os pesos 7 e 3, a Empresa A fica com 87 e a Empresa B com 86. O 85 é a média simples da Empresa A, (90 + 80)/2, que ignora os pesos.",
+    "B": "A Empresa B tem mesmo 86, mas não vence: a Empresa A tem 87.",
+    "D": "Média simples da Empresa B, (80 + 100)/2 = 90, sem os pesos 7 e 3. Com os pesos, a Empresa B fica com 86 e perde.",
+    "E": "Média simples da Empresa A, (90 + 80)/2 = 85, sem os pesos. A Empresa A vence, mas com 87."
    },
-   "armadilha": "Fazer média simples: ela daria B com 90, e a técnica, que pesa 7, inverte o resultado.",
+   "armadilha": "Fazer a média simples, sem os pesos: a Empresa B ficaria com (80 + 100)/2 = 90 e pareceria vencer (alternativa D). Com a técnica pesando 7, vence a Empresa A, com 87.",
    "alerta": "",
    "essencial": {
     "pede": "Qual empresa vence e com que nota final ponderada.",
-    "chave": "A: (630 + 240)/10 = 87; B: (560 + 300)/10 = 86; vence A.",
+    "chave": "Empresa A: (630 + 240)/10 = 87 | Empresa B: (560 + 300)/10 = 86 | vence a Empresa A.",
     "cuidado": "Use os pesos 7 e 3; a média simples inverte a vencedora."
    }
   },
@@ -276,24 +270,16 @@
   ],
   "quadro": [
    {
-    "linha": "A: (7 · 90 + 3 · 80)/10",
-    "nota": "média ponderada de A"
+    "linha": "(7 × 90 + 3 × 80)/10 = (630 + 240)/10 = 870/10 = 87",
+    "nota": "média ponderada da Empresa A"
    },
    {
-    "linha": "(630 + 240)/10 = 87",
-    "nota": "nota final de A"
+    "linha": "(7 × 80 + 3 × 100)/10 = (560 + 300)/10 = 860/10 = 86",
+    "nota": "média ponderada da Empresa B"
    },
    {
-    "linha": "B: (7 · 80 + 3 · 100)/10",
-    "nota": "média ponderada de B"
-   },
-   {
-    "linha": "(560 + 300)/10 = 86",
-    "nota": "nota final de B"
-   },
-   {
-    "linha": "87 > 86 → A vence",
-    "nota": "comparação"
+    "linha": "87 > 86",
+    "nota": "vence a Empresa A"
    }
   ],
   "visual": null,
@@ -306,7 +292,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P71b348ec": {
   "n": "55",

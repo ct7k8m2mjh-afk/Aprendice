@@ -778,7 +778,7 @@
    "antes": {
     "texto": "A nota final é uma média ponderada: cada prova é multiplicada pelo seu peso e a soma é dividida por 11, a soma dos pesos. Para passar, N tem de ser pelo menos 5,0. Troque as três notas conhecidas e isole a terceira.",
     "formulas": [
-     "N = (2 · P1 + 2,5 · P2 + 3 · P3 + 3,5 · P4)/11",
+     "N = (2P1 + 2,5P2 + 3P3 + 3,5P4)/11",
      "aprovação: N ≥ 5,0"
     ],
     "simbolos": [
@@ -800,20 +800,20 @@
    "passos": [
     {
      "faz": "Monte a condição",
-     "conta": "(2 · 3 + 2,5 · 4 + 3 · P3 + 3,5 · 7,5)/11 ≥ 5",
-     "porque": "Aprovação exige nota final de pelo menos 5,0.",
+     "conta": "(2 × 3 + 2,5 × 4 + 3P3 + 3,5 × 7,5)/11 ≥ 5",
+     "porque": "A fórmula do enunciado é N = (2P1 + 2,5P2 + 3P3 + 3,5P4)/11: cada nota vezes o seu peso, dividido pela soma dos pesos, 2 + 2,5 + 3 + 3,5 = 11. As notas conhecidas são P1 = 3, P2 = 4 e P4 = 7,5, e aprovar exige N ≥ 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as parcelas conhecidas",
      "conta": "6 + 10 + 26,25 = 42,25 → (42,25 + 3P3)/11 ≥ 5",
-     "porque": "2 · 3 = 6; 2,5 · 4 = 10; 3,5 · 7,5 = 26,25.",
+     "porque": "2 × 3 = 6, 2,5 × 4 = 10 e 3,5 × 7,5 = 26,25: são os pontos ponderados das três provas conhecidas.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o 11 do denominador",
      "conta": "42,25 + 3P3 ≥ 55",
-     "porque": "O 11 que divide passa multiplicando: 5 · 11 = 55.",
+     "porque": "O 11 que divide passa multiplicando: 5 × 11 = 55.",
      "tipo": "calcular"
     },
     {
@@ -824,20 +824,19 @@
     },
     {
      "faz": "Conclua",
-     "conta": "nota mínima 4,25 → alternativa A",
-     "porque": "Com 4,25 a nota final é exatamente 5,0.",
+     "porque": "Com 4,25 a nota final é exatamente 5,0; é a nota mínima. Alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 4,25.",
-   "checagem": "Substitua: 2 · 3 + 2,5 · 4 + 3 · 4,25 + 3,5 · 7,5 = 6 + 10 + 12,75 + 26,25 = 55, e 55/11 = 5,0. Exatamente o limite.",
+   "checagem": "Substitua: 2 × 3 + 2,5 × 4 + 3 × 4,25 + 3,5 × 7,5 = 6 + 10 + 12,75 + 26,25 = 55, e 55/11 = 5,0. Exatamente o limite.",
    "erradas": {
-    "B": "33/7 ≈ 4,71 não confere como mínimo: dá N ≈ 5,13, aprovação, mas 4,25 já basta, então não é a menor nota.",
+    "B": "33/7 sai de trocar os pesos da 3ª e da 4ª prova: 2 × 3 + 2,5 × 4 + 3,5P3 + 3 × 7,5 ≥ 55 dá 38,5 + 3,5P3 ≥ 55 e P3 ≥ 16,5/3,5 = 33/7. Na fórmula, P3 pesa 3 e P4 pesa 3,5, e o mínimo é 4,25.",
     "C": "5,5 dá N ≈ 5,34: aprova, mas não é o mínimo, já que 4,25 basta.",
     "D": "5 sai de pensar que a terceira prova precisa da nota de aprovação; com 5, N ≈ 5,20, e 4,25 já basta.",
     "E": "55/3 sai de 3P3 ≥ 55, esquecendo as outras três provas; além disso, passa de 10, a nota máxima."
    },
-   "armadilha": "A nota mínima é a que faz N valer exatamente 5,0: notas maiores também aprovam, mas não são o mínimo.",
+   "armadilha": "Achar que a 3ª prova precisa da própria nota de aprovação, 5, alternativa D: as outras provas, com os pesos, já somam 42,25 pontos, e basta 3P3 = 12,75, ou seja, P3 = 4,25.",
    "alerta": "",
    "essencial": {
     "pede": "A menor nota na 3.ª prova que leva a média ponderada a 5,0.",
@@ -853,7 +852,7 @@
   ],
   "quadro": [
    {
-    "linha": "(6 + 10 + 3P3 + 26,25)/11 ≥ 5",
+    "linha": "(2 × 3 + 2,5 × 4 + 3P3 + 3,5 × 7,5)/11 ≥ 5",
     "nota": "notas vezes pesos"
    },
    {
@@ -861,11 +860,11 @@
     "nota": "o 11 passa multiplicando"
    },
    {
-    "linha": "3P3 ≥ 12,75",
+    "linha": "3P3 ≥ 55 − 42,25 = 12,75",
     "nota": "o 42,25 passa subtraindo"
    },
    {
-    "linha": "P3 ≥ 4,25",
+    "linha": "P3 ≥ 12,75/3 = 4,25",
     "nota": "o 3 passa dividindo"
    }
   ],
@@ -884,7 +883,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0084"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2c10cc44": {
   "n": "23",

@@ -1597,27 +1597,21 @@
    "pista": "Em que intervalo estão o 60.º e o 61.º alunos?",
    "passos": [
     {
-     "faz": "Teste A",
-     "conta": "acumuladas: 10, 28, 68 → 60.º e 61.º estão em 4–6 → verdadeira",
-     "porque": "Mediana.",
+     "faz": "Ache onde cai a mediana",
+     "conta": "10 + 18 = 28 | 28 + 40 = 68",
+     "porque": "Mediana é a nota do meio: com 120 alunos em ordem de nota, são o 60º e o 61º. Até nota 4 há 10 + 18 = 28 alunos; somando o intervalo de 4 a 6, chega a 68. Como 28 < 60 e 61 ≤ 68, a mediana está em 4 ≤ nota < 6: a alternativa A é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste B e C",
-     "conta": "B: média pelos pontos médios (1 × 10 + 3 × 18 + 5 × 40 + 7 × 32 + 9 × 20)/120 = 668/120 ≈ 5,6 < 7 → falsa | C: maior frequência é 4–6 (40) → falsa",
-     "porque": "Pontos médios.",
+     "faz": "Teste a média (alternativa B)",
+     "conta": "1 × 10 + 3 × 18 + 5 × 40 + 7 × 32 + 9 × 20 = 668 | 668/120 ≈ 5,6",
+     "porque": "Sem as notas exatas, cada aluno é representado pelo ponto médio do seu intervalo, o número do meio dele (1, 3, 5, 7 e 9). A média estimada, cerca de 5,6, fica abaixo de 7: a alternativa B é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste D e E",
-     "conta": "D: abaixo de 6: 68 de 120, mais da metade → falsa | E: lados 28 e 52 diferentes → não simétrica → falsa",
-     "porque": "Contagens.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Ligue ao gabarito",
-     "conta": "A → alternativa A",
-     "porque": "Única correta.",
+     "faz": "Teste as alternativas C, D e E",
+     "conta": "10 + 18 + 40 = 68 | 32 + 20 = 52",
+     "porque": "Alternativa C: o intervalo mais frequente é o de 4 a 6 (40 alunos), não o de 8 a 10 (20). Alternativa D: abaixo de 6 há 68 alunos, mais da metade de 120. Alternativa E: antes do intervalo de 4 a 6 há 28 alunos e depois 52, então não é simétrica. Só a alternativa A é verdadeira.",
      "tipo": "concluir"
     }
    ],
@@ -1626,7 +1620,7 @@
    "erradas": {
     "B": "A média estimada pelos pontos médios é cerca de 5,6, abaixo de 7.",
     "C": "O intervalo mais frequente é 4–6, com 40 alunos; 8–10 tem 20.",
-    "D": "Abaixo de 6 há 68 alunos, mais da metade de 120.",
+    "D": "Nota inferior a 6 reúne as barras de 0 a 2, de 2 a 4 e de 4 a 6: 10 + 18 + 40 = 68 alunos, mais da metade de 120, que é 60.",
     "E": "Antes de 4–6 há 28 alunos e depois 52: não é simétrica."
    },
    "armadilha": "Achar que o intervalo mais alto da escala (8–10) é o mais frequente.",
@@ -1645,16 +1639,16 @@
   ],
   "quadro": [
    {
-    "linha": "10 | 28 | 68",
-    "nota": "acumuladas"
+    "linha": "10 + 18 = 28 | 28 + 40 = 68",
+    "nota": "acumulados até 4 e até 6"
    },
    {
-    "linha": "60.º e 61.º em 4–6",
-    "nota": "mediana"
+    "linha": "1 × 10 + 3 × 18 + 5 × 40 + 7 × 32 + 9 × 20 = 668 | 668/120 ≈ 5,6",
+    "nota": "média pelos pontos médios"
    },
    {
-    "linha": "668/120 ≈ 5,6",
-    "nota": "média"
+    "linha": "10 + 18 + 40 = 68 | 32 + 20 = 52",
+    "nota": "abaixo de 6 e acima de 6"
    }
   ],
   "visual": null,
@@ -1667,7 +1661,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb4d9b463": {
   "n": "51",
@@ -1690,33 +1687,33 @@
    "pista": "Qual turma tem a caixa e os bigodes mais longos?",
    "passos": [
     {
-     "faz": "Medidas de B",
-     "conta": "Q1 ≈ 54, Q3 ≈ 78 → IQR ≈ 24 | mín ≈ 46, máx ≈ 103 → amplitude ≈ 57",
-     "porque": "Pelo gráfico.",
+     "faz": "Leia a Turma B no box plot",
+     "conta": "78 − 54 = 24 | 103 − 46 = 57",
+     "porque": "No box plot, a caixa vai do 1º quartil (Q1, nota abaixo da qual fica um quarto da turma) ao 3º quartil (Q3, abaixo do qual ficam três quartos), e a linha dentro dela é a mediana. Q3 − Q1 é o intervalo interquartil; os bigodes (as hastes) vão da menor à maior nota, e máximo − mínimo é a amplitude. Turma B: caixa de ≈ 54 a ≈ 78, bigodes de ≈ 46 a ≈ 103. No eixo, acima de 60 cada divisão vale 20; abaixo, 10.",
      "tipo": "localizar"
     },
     {
-     "faz": "A e C",
-     "conta": "A: IQR ≈ 10, amplitude ≈ 28 (65 − 37) | C: IQR ≈ 10, amplitude ≈ 29 (69 − 40)",
-     "porque": "Menores.",
+     "faz": "Leia as Turmas A e C",
+     "conta": "55 − 45 = 10 | 65 − 37 = 28 | 57 − 47 = 10 | 69 − 40 = 29",
+     "porque": "Mesma leitura. Turma A: caixa de ≈ 45 a ≈ 55, bigodes de ≈ 37 a ≈ 65. Turma C: caixa de ≈ 47 a ≈ 57, bigodes de ≈ 40 a ≈ 69.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue ao gabarito",
-     "conta": "B tem maior dispersão nas duas medidas → alternativa A",
-     "porque": "IQR e amplitude.",
+     "faz": "Compare e ligue à alternativa",
+     "conta": "24 > 10 | 57 > 29 > 28",
+     "porque": "Dispersão é o quanto as notas se espalham: caixa e bigodes mais longos, notas mais espalhadas. A Turma B tem o maior intervalo interquartil e a maior amplitude: é o que afirma a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — a Turma B tem maior dispersão de notas, considerando o intervalo interquartil e a amplitude total.",
    "checagem": "Cuidado com a escala: acima de 60 cada divisão vale 20, abaixo vale 10. Por isso, em pontos, a caixa de B (≈ 54 a 78) tem 24 contra ≈ 10 das outras, e a amplitude de B (≈ 46 a 103) passa de 55 contra ≈ 28–29.",
    "erradas": {
-    "B": "A mediana de B (≈ 64) é maior que as de A (≈ 50) e C (≈ 52).",
-    "C": "C tem caixa e bigodes curtos: é a mais homogênea, junto com A.",
-    "D": "O mínimo de A (≈ 37) é o menor, mas isso não diz que a turma toda foi pior; a frase tira uma conclusão de um único valor.",
-    "E": "O box plot não mostra a moda."
+    "B": "A mediana da Turma B (≈ 64) é maior que as das Turmas A (≈ 50) e C (≈ 52), e mediana maior indicaria melhor desempenho, não pior.",
+    "C": "A Turma C tem caixa e bigodes curtos (intervalo interquartil ≈ 10, amplitude ≈ 29): é das mais homogêneas.",
+    "D": "O mínimo da Turma A (≈ 37) é o menor, mas um único valor não diz que a turma teve os piores desempenhos.",
+    "E": "O box plot mostra mínimo, quartis, mediana e máximo, mas não a moda."
    },
-   "armadilha": "Ler a mediana como a borda da caixa.",
+   "armadilha": "Marcar a alternativa D porque o mínimo da Turma A (≈ 37) é mesmo o menor: um único valor extremo não mostra o desempenho da turma; o que o gráfico garante é a maior dispersão da Turma B.",
    "alerta": "O eixo da figura não é uniforme: de 60 para cima cada divisão vale 20; de 60 para baixo, 10. O último rótulo (40, abaixo do 30) parece erro de impressão. Leia cada valor dentro da sua divisão.",
    "essencial": {
     "pede": "A afirmação correta.",
@@ -1732,12 +1729,16 @@
   ],
   "quadro": [
    {
-    "linha": "IQR ≈ 24 | amplitude ≈ 57",
-    "nota": "Turma B"
+    "linha": "78 − 54 = 24 | 103 − 46 = 57",
+    "nota": "Turma B: intervalo interquartil e amplitude"
    },
    {
-    "linha": "≈ 10 | ≈ 28 e 29",
-    "nota": "A e C"
+    "linha": "55 − 45 = 10 | 65 − 37 = 28",
+    "nota": "Turma A"
+   },
+   {
+    "linha": "57 − 47 = 10 | 69 − 40 = 29",
+    "nota": "Turma C"
    }
   ],
   "visual": null,
@@ -1750,7 +1751,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P77b15bbe": {
   "n": "47",

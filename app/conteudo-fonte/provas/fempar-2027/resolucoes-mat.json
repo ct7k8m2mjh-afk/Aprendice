@@ -1020,7 +1020,7 @@
     "formulas": [
      "C(t) = 5t + 10",
      "erro absoluto = |observado − estimado|",
-     "erro médio absoluto = soma dos erros absolutos ÷ número de medições"
+     "erro médio absoluto = (soma dos erros absolutos)/(número de medições)"
     ],
     "simbolos": [
      [
@@ -1042,13 +1042,13 @@
     {
      "faz": "Calcule o modelo em cada tempo",
      "conta": "C(0) = 10 | C(1) = 15 | C(2) = 20 | C(3) = 25 | C(4) = 30",
-     "porque": "Basta trocar t por 0, 1, 2, 3 e 4 em 5t + 10.",
+     "porque": "O modelo dá a concentração estimada: troque t por 0, 1, 2, 3 e 4 em C(t) = 5t + 10 (por exemplo, C(1) = 5 × 1 + 10 = 15).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule cada erro absoluto",
      "conta": "|9 − 10| = 1 | |17 − 15| = 2 | |18 − 20| = 2 | |27 − 25| = 2 | |29 − 30| = 1",
-     "porque": "O módulo tira o sinal: errar para cima ou para baixo conta como distância.",
+     "porque": "As barras | | indicam valor absoluto, o número sem o sinal (|9 − 10| = |−1| = 1). O erro absoluto é |observado − estimado|: errar para cima ou para baixo conta como distância.",
      "tipo": "calcular"
     },
     {
@@ -1059,30 +1059,24 @@
     },
     {
      "faz": "Divida pelo número de medições",
-     "conta": "8/5 → 1,6 mg/L",
-     "porque": "A média divide a soma pelas 5 medições.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1,6 mg/L → alternativa C",
-     "porque": "O pedido é o erro médio absoluto, e foi ele que a conta deu.",
+     "conta": "8/5 = 1,6",
+     "porque": "O erro médio absoluto é a média dos cinco erros: a soma dividida pelas 5 medições, 1,6 mg/L, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1,6 mg/L.",
    "checagem": "Sem o módulo, as diferenças observado − estimado são −1, 2, −2, 2, −1, que somam 0: é por isso que a definição usa o valor absoluto. Os tamanhos 1, 2, 2, 2, 1 têm média 8/5 = 1,6.",
    "erradas": {
-    "A": "A sai de elevar os erros ao quadrado: (1 + 4 + 4 + 4 + 1)/5 = 14/5 = 2,8, que é o erro quadrático médio, não o absoluto.",
-    "B": "B sai de dividir a soma por 4 em vez de 5: 8/4 = 2,0. São cinco medições.",
-    "D": "Não confere: para média 1,2 a soma dos erros teria de ser 6, mas três erros valem 2 e dois valem 1, somando 8.",
-    "E": "E sai de somar as diferenças com sinal: −1 + 2 − 2 + 2 − 1 = 0. O erro absoluto tira o sinal antes de somar."
+    "A": "2,8 sai de elevar os erros ao quadrado: (1 + 4 + 4 + 4 + 1)/5 = 14/5 = 2,8, que é o erro quadrático médio, não o absoluto.",
+    "B": "2,0 sai de dividir a soma por 4 em vez de 5: 8/4 = 2,0. São cinco medições (t = 0, 1, 2, 3 e 4).",
+    "D": "Erro médio 1,2 exigiria soma 1,2 × 5 = 6 nos cinco erros, mas eles são 1, 2, 2, 2 e 1, que somam 8.",
+    "E": "0 sai de somar as diferenças com sinal: −1 + 2 − 2 + 2 − 1 = 0. O erro absoluto tira o sinal antes de somar: 1 + 2 + 2 + 2 + 1 = 8."
    },
-   "armadilha": "Sem o valor absoluto, os erros para cima e para baixo se cancelam e a média dá 0.",
+   "armadilha": "Somar as diferenças com sinal, −1 + 2 − 2 + 2 − 1 = 0, e marcar a alternativa E: o erro absoluto tira o sinal de cada diferença antes de somar, e a soma é 8.",
    "alerta": "",
    "essencial": {
     "pede": "O erro médio absoluto do modelo C(t) = 5t + 10 nas cinco medições.",
-    "chave": "Erros |obs − C(t)| = 1, 2, 2, 2, 1; média = 8/5 = 1,6 mg/L.",
+    "chave": "Erros |obs − C(t)| = 1, 2, 2, 2, 1, e a média é 8/5 = 1,6 mg/L.",
     "cuidado": "Tire o sinal antes de somar e divida por 5."
    }
   },
@@ -1094,11 +1088,11 @@
   ],
   "quadro": [
    {
-    "linha": "C(t) = 5t + 10 → 10, 15, 20, 25, 30",
+    "linha": "C(0) = 10 | C(1) = 15 | C(2) = 20 | C(3) = 25 | C(4) = 30",
     "nota": "valores do modelo em t = 0 a 4"
    },
    {
-    "linha": "|9 − 10|, |17 − 15|, |18 − 20|, |27 − 25|, |29 − 30| = 1, 2, 2, 2, 1",
+    "linha": "|9 − 10| = 1 | |17 − 15| = 2 | |18 − 20| = 2 | |27 − 25| = 2 | |29 − 30| = 1",
     "nota": "erros absolutos"
    },
    {
@@ -1106,7 +1100,7 @@
     "nota": "somar"
    },
    {
-    "linha": "8/5 = 1,6 mg/L → C",
+    "linha": "8/5 = 1,6",
     "nota": "dividir pelas 5 medições"
    }
   ],
@@ -1120,6 +1114,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

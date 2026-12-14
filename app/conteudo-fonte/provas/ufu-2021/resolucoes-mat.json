@@ -593,30 +593,30 @@
     {
      "faz": "Média em 07/05",
      "conta": "(5 + 7 + 3 + 2 + 5 + 4 + 2)/7 = 28/7 = 4",
-     "porque": "Dias 01 a 07.",
+     "porque": "A média móvel de 07/05 é a média do próprio dia e dos seis anteriores: dias 01 a 07, soma dividida por 7.",
      "tipo": "calcular"
     },
     {
      "faz": "Condição em 09/05",
-     "conta": "(3 + 2 + 5 + 4 + 2 + x + y)/7 < 4 → 16 + x + y < 28 → x + y < 12",
-     "porque": "Dias 03 a 09.",
+     "conta": "(3 + 2 + 5 + 4 + 2 + x + y)/7 < 4 → (16 + x + y)/7 < 4 → 16 + x + y < 28 → x + y < 12",
+     "porque": "A média de 09/05 usa o dia 09 e os seis anteriores (03 a 09). \"Inferior\" quer dizer estritamente menor que 4. O 7 que divide passa para o outro lado multiplicando (4 × 7 = 28), e o 16 passa subtraindo (28 − 16 = 12).",
      "tipo": "calcular"
     },
     {
      "faz": "Maximize x",
-     "conta": "y ≥ 3 → x < 12 − 3 = 9 → x ≤ 8 | x ≥ y + 4 = 7: ok → x = 8 → alternativa B",
-     "porque": "Menor y possível.",
+     "conta": "3 + 4 = 7 | x + 3 < 12 → x < 12 − 3 → x < 9 → x ≤ 8",
+     "porque": "O enunciado diz que em 09/05 se venderam pelo menos 3 (y ≥ 3) e em 08/05 pelo menos 4 a mais (x ≥ y + 4). Para x ser o maior possível, y tem de ser o menor permitido, 3; então x vai de 7 para cima. Como x é uma quantidade inteira menor que 9, o maior valor é 8. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 8.",
    "checagem": "Teste x = 8, y = 3: 8 ≥ 3 + 4, y ≥ 3 e média em 09/05 = 27/7 ≈ 3,86 < 4. Com x = 9 e y = 3: 28/7 = 4, não é menor.",
    "erradas": {
-    "A": "7 cumpre as condições, mas não é o maior: x = 8 também cumpre.",
+    "A": "Sai de usar só a condição \"pelo menos quatro a mais\" com y = 3: 3 + 4 = 7. Esse é o menor x possível com y = 3, não o maior; x = 8 também cumpre x + y < 12 (8 + 3 = 11).",
     "C": "Você aceitou média igual, mas 'inferior' exige média menor. Com x = 9 e y = 3, a soma de 03/05 a 09/05 é 28 e a média é 28/7 = 4, igual à de 07/05. Precisa ter x + y < 12; com y ≥ 3, sobra x ≤ 8.",
-    "D": "10 não confere: com y ≥ 3, a média em 09/05 passaria de 4."
+    "D": "Com x = 10 e o menor y possível, 3, a soma de 03/05 a 09/05 é 16 + 10 + 3 = 29, e 29/7 ≈ 4,14 passa de 4, a média de 07/05."
    },
-   "armadilha": "Usar ≤ em vez de < (\"inferior\" é estritamente menor): daria x = 9.",
+   "armadilha": "Usar ≤ em vez de < (\"inferior\" é estritamente menor): com média igual a 4, sai x + y ≤ 12 e x = 9, alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "O maior x possível.",
@@ -632,16 +632,16 @@
   ],
   "quadro": [
    {
-    "linha": "28/7 = 4",
-    "nota": "07/05"
+    "linha": "(5 + 7 + 3 + 2 + 5 + 4 + 2)/7 = 28/7 = 4",
+    "nota": "média móvel de 07/05"
    },
    {
-    "linha": "x + y < 12",
-    "nota": "09/05"
+    "linha": "(3 + 2 + 5 + 4 + 2 + x + y)/7 < 4 → (16 + x + y)/7 < 4 → 16 + x + y < 28 → x + y < 12",
+    "nota": "média móvel de 09/05 menor que 4"
    },
    {
-    "linha": "x = 8",
-    "nota": "máximo"
+    "linha": "x + 3 < 12 → x < 12 − 3 → x < 9 → x ≤ 8",
+    "nota": "maior x, com y = 3"
    }
   ],
   "visual": null,
@@ -654,7 +654,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd41d41f3": {
   "n": "71",

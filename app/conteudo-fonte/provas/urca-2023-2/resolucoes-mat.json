@@ -1076,7 +1076,7 @@
     "texto": "Em dados agrupados, cada classe é representada pelo seu ponto médio. A média é a soma de ponto médio × frequência dividida pelo total de frequências. A moda (moda bruta) é o ponto médio da classe com a maior frequência.",
     "formulas": [
      "ponto médio = (limite inferior + limite superior)/2",
-     "média = Σ(xi · fi)/Σfi",
+     "média = Σ(xi × fi)/Σfi",
      "moda bruta = ponto médio da classe de maior fi"
     ],
     "simbolos": [
@@ -1102,45 +1102,45 @@
    "passos": [
     {
      "faz": "Ache os pontos médios",
-     "conta": "2 ⊢ 6 → 4 | 6 ⊢ 10 → 8 | 10 ⊢ 14 → 12 | 14 ⊢ 18 → 16",
-     "porque": "Sem os dados individuais, o ponto médio representa todos os valores da classe.",
+     "conta": "(2 + 6)/2 = 4 | (6 + 10)/2 = 8 | (10 + 14)/2 = 12 | (14 + 18)/2 = 16",
+     "porque": "A tabela não dá os dados um a um, só as classes: 2 ⊢ 6 reúne os valores de 2 até antes de 6. Cada classe é representada pelo ponto médio, a média entre o limite de baixo e o de cima.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique e some",
-     "conta": "4 · 10 + 8 · 5 + 12 · 8 + 16 · 3 = 40 + 40 + 96 + 48 = 224 | Σfi = 10 + 5 + 8 + 3 = 26",
-     "porque": "Cada ponto médio vale tantas vezes quanto a frequência da classe.",
+     "conta": "4 × 10 + 8 × 5 + 12 × 8 + 16 × 3 = 40 + 40 + 96 + 48 = 224 | 10 + 5 + 8 + 3 = 26",
+     "porque": "As frequências da tabela, 10, 5, 8 e 3, dizem quantos dados há em cada classe: cada ponto médio entra tantas vezes quanto a sua frequência. A soma das frequências, 26, é o total de dados.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
      "conta": "224/26 = 112/13 ≈ 8,6",
-     "porque": "A média é o total ponderado dividido pelo número de dados; dividindo 224 e 26 por 2 chega-se à fração da alternativa.",
+     "porque": "A média é a soma de todos os dados dividida pelo total de dados, 26. Dividindo 224 e 26 por 2 chega-se à fração da alternativa.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a moda",
-     "conta": "maior fi = 10 → classe 2 ⊢ 6 → moda = 4",
-     "porque": "A classe mais frequente é a primeira, e a moda bruta é o seu ponto médio.",
-     "tipo": "calcular"
+     "conta": "moda = 4",
+     "porque": "Moda é o valor que mais aparece. Em classes, é o ponto médio da classe de maior frequência: 2 ⊢ 6, com 10 dos 26 dados, de ponto médio 4.",
+     "tipo": "localizar"
     },
     {
      "faz": "Junte os dois resultados",
-     "conta": "112/13 e 4 → alternativa A",
-     "porque": "A ordem pedida é média e depois moda.",
+     "conta": "",
+     "porque": "Na ordem pedida, média e depois moda: 112/13 e 4, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — média 112/13 e moda 4",
-   "checagem": "Pelos desvios em relação ao ponto médio 8: (−4 · 10 + 0 · 5 + 4 · 8 + 8 · 3)/26 = 16/26 ≈ 0,62, então a média é 8 + 0,62 ≈ 8,62 = 112/13. A moda 4 está na classe que concentra 10 dos 26 dados.",
+   "checagem": "Pelos desvios em relação ao ponto médio 8: (−4 × 10 + 0 × 5 + 4 × 8 + 8 × 3)/26 = 16/26 ≈ 0,62, então a média é 8 + 0,62 ≈ 8,62 = 112/13. A moda 4 está na classe que concentra 10 dos 26 dados.",
    "erradas": {
     "B": "26/4 = 6,5 é o total de frequências dividido pelo número de classes (frequência média por classe), não a média dos dados; e 8 é o ponto médio de 6 ⊢ 10, que tem frequência 5, não a maior.",
-    "C": "C não confere: 25/4 = 6,25 é diferente de 224/26 ≈ 8,6, e 12 é o ponto médio de 10 ⊢ 14, classe de frequência 8, não a maior.",
-    "D": "D não confere: 120/11 ≈ 10,9 é diferente de 224/26 ≈ 8,6, e 18 é o limite superior da última classe, que tem a menor frequência.",
-    "E": "E não confere: 121/3 ≈ 40,3 passa do maior valor possível, 18, e 16 é o ponto médio da classe de frequência 3."
+    "C": "25/4 = 6,25 não é a média: 224/26 = 112/13 ≈ 8,6. E 12 é o ponto médio de 10 ⊢ 14, classe de frequência 8; a de maior frequência, 10, é 2 ⊢ 6, de ponto médio 4.",
+    "D": "120/11 ≈ 10,9 não é a média: 224/26 = 112/13 ≈ 8,6. E 18 é o limite superior da última classe, que tem a menor frequência, 3; a moda é o ponto médio da classe de frequência 10, 4.",
+    "E": "121/3 ≈ 40,3 passa do maior valor possível dos dados, 18: a média tem de ficar entre 2 e 18. E 16 é o ponto médio da classe de frequência 3, a menor; a moda é 4."
    },
-   "armadilha": "Usar os limites das classes (ou a própria frequência) no lugar do ponto médio da classe.",
-   "alerta": "A banca usa a moda bruta (ponto médio da classe modal). Pela fórmula de Czuber a moda daria 2 + 10/15 · 4 ≈ 4,7; nenhuma alternativa traz esse valor, então vale a moda bruta.",
+   "armadilha": "Dividir o total de frequências pelo número de classes, 26/4, como se fosse a média: é a média da alternativa B. A média pesa cada ponto médio pela frequência: 224/26 = 112/13.",
+   "alerta": "A banca usa a moda bruta (ponto médio da classe modal). Pela fórmula de Czuber a moda daria 2 + 10/15 × 4 ≈ 4,7; nenhuma alternativa traz esse valor, então vale a moda bruta.",
    "essencial": {
     "pede": "Média e moda de uma tabela de classes.",
     "chave": "Pontos médios 4, 8, 12, 16: média 224/26 = 112/13 e moda 4 (classe 2 ⊢ 6, a mais frequente).",
@@ -1155,20 +1155,16 @@
   ],
   "quadro": [
    {
-    "linha": "xi: 4, 8, 12, 16 | fi: 10, 5, 8, 3",
-    "nota": "pontos médios e frequências"
-   },
-   {
-    "linha": "4 · 10 + 8 · 5 + 12 · 8 + 16 · 3 = 224",
+    "linha": "4 × 10 + 8 × 5 + 12 × 8 + 16 × 3 = 40 + 40 + 96 + 48 = 224",
     "nota": "soma ponderada"
    },
    {
-    "linha": "224/26 = 112/13",
+    "linha": "224/26 = 112/13 ≈ 8,6",
     "nota": "média simplificada por 2"
    },
    {
-    "linha": "fi máx = 10 → Mo = 4",
-    "nota": "moda bruta"
+    "linha": "moda = 4",
+    "nota": "ponto médio da classe mais frequente"
    }
   ],
   "visual": null,
@@ -1181,7 +1177,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8aa29ead": {
   "n": "16",

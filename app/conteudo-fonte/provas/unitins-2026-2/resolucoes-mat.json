@@ -214,57 +214,62 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "O preço médio é a soma de (preço · fração vendida). As frações já estão em porcentagem: 30%, 45%, 20% e 5%. O total de 200 itens não muda a média.",
+    "texto": "O preço médio é a média dos preços ponderada pelas quantidades: soma de preço × fração vendida. As frações vêm em porcentagem: 30 %, 45 %, 20 % e 5 %. O total de 200 itens não muda a média.",
     "formulas": [
-     "média = Σ preço · fração"
+     "preço médio = soma de preço × fração vendida"
     ],
     "simbolos": []
    },
    "pista": "Que produto pesa mais na média?",
    "passos": [
     {
-     "faz": "Produtos",
-     "conta": "0,30 · 5 + 0,45 · 8 + 0,20 · 10 + 0,05 · 12",
-     "porque": "Pesos.",
+     "faz": "Monte a média ponderada pelas quantidades",
+     "conta": "0,30 × 5 + 0,45 × 8 + 0,20 × 10 + 0,05 × 12",
+     "porque": "O preço médio é o total arrecadado dividido pelo número de itens. Como as quantidades vêm em porcentagem do total (quadro), cada preço pesa a fração dos itens vendida: R$ 5,00 com 30 % = 0,30, R$ 8,00 com 45 %, R$ 10,00 com 20 % e R$ 12,00 com 5 %. Os 200 itens não mudam a média: as frações são as mesmas para qualquer total.",
      "tipo": "calcular"
     },
     {
-     "faz": "Somar",
-     "conta": "1,50 + 3,60 + 2,00 + 0,60 = 7,70 → alternativa A",
-     "porque": "Preço médio.",
+     "faz": "Multiplique e some",
+     "conta": "1,50 + 3,60 + 2,00 + 0,60 = 7,70",
+     "porque": "0,30 × 5 = 1,50, 0,45 × 8 = 3,60, 0,20 × 10 = 2,00 e 0,05 × 12 = 0,60; a soma é o preço médio.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ligue à alternativa",
+     "porque": "O preço médio é R$ 7,70. Alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 7,70",
-   "checagem": "Com os 200 itens: 60 · 5 + 90 · 8 + 40 · 10 + 10 · 12 = 300 + 720 + 400 + 120 = 1 540; 1 540 ÷ 200 = 7,70. Confere.",
+   "checagem": "Com os 200 itens: 60 × 5 + 90 × 8 + 40 × 10 + 10 × 12 = 300 + 720 + 400 + 120 = 1 540 | 1 540/200 = 7,70. Confere.",
    "erradas": {
-    "B": "8,20 · 200 = 1 640, mas a receita é 1 540.",
-    "C": "8,75 é a média simples dos quatro preços (35/4), sem os pesos.",
-    "D": "9,20 · 200 = 1 840, mas a receita é 1 540.",
-    "E": "15,40 = 1 540 ÷ 100: dividiu a receita por 100 em vez de 200."
+    "B": "8,20 não confere: 8,20 × 200 = 1 640 reais, mas a receita dos 200 itens é 60 × 5 + 90 × 8 + 40 × 10 + 10 × 12 = 1 540 reais, e 1 540/200 = 7,70.",
+    "C": "8,75 é a média simples dos quatro preços, (5 + 8 + 10 + 12)/4, sem pesar pelas quantidades vendidas.",
+    "D": "9,20 não confere: 9,20 × 200 = 1 840 reais, mas a receita dos 200 itens é 1 540 reais, e 1 540/200 = 7,70.",
+    "E": "15,40 = 1 540/100: sai de dividir a receita dos 200 itens por 100 em vez de 200."
    },
-   "armadilha": "Fazer a média simples dos preços (8,75), sem considerar as quantidades.",
+   "armadilha": "Fazer a média simples dos quatro preços, (5 + 8 + 10 + 12)/4 = 8,75, alternativa C: ela ignora que o produto de R$ 5,00 vendeu 30 % e o de R$ 12,00 só 5 %.",
    "alerta": "",
    "essencial": {
-    "pede": "Preço médio.",
-    "chave": "Σ preço · fração = 7,70.",
-    "cuidado": "Média ponderada."
+    "pede": "O preço médio dos itens vendidos.",
+    "chave": "Média ponderada pelas porcentagens: 0,30 × 5 + 0,45 × 8 + 0,20 × 10 + 0,05 × 12 = 7,70.",
+    "cuidado": "A média simples dos preços dá 8,75 e ignora as quantidades."
    }
   },
   "caminhos": [
    {
     "nome": "desvios a partir de 8",
-    "ideia": "Partindo de 8 (o mais vendido): desvios −3 · 0,30 + 0 + 2 · 0,20 + 4 · 0,05 = −0,3; 8 − 0,3 = 7,70."
+    "ideia": "Partindo de 8: (−3) × 0,30 + 0 × 0,45 + 2 × 0,20 + 4 × 0,05 = −0,3 | 8 − 0,3 = 7,70"
    }
   ],
   "quadro": [
    {
-    "linha": "1,50 + 3,60 + 2,00 + 0,60",
-    "nota": "parcelas"
+    "linha": "0,30 × 5 + 0,45 × 8 + 0,20 × 10 + 0,05 × 12",
+    "nota": "preço × fração vendida"
    },
    {
-    "linha": "7,70",
-    "nota": "resposta"
+    "linha": "1,50 + 3,60 + 2,00 + 0,60 = 7,70",
+    "nota": "preço médio"
    }
   ],
   "visual": null,
@@ -277,7 +282,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0049"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P249e2de7": {
   "n": "15",

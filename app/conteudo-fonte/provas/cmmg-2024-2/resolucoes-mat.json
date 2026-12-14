@@ -139,32 +139,32 @@
    "passos": [
     {
      "faz": "Localize a moda",
-     "conta": "maior barra: 30 a 39 anos (130,0 mil) → MO entre 30 e 39",
-     "porque": "A moda é a idade com mais casos, a faixa de barra mais longa.",
+     "conta": "maior barra: 130,0 mil, de 30 a 39 anos",
+     "porque": "Cada barra dá o número de casos (em mil) de uma faixa de idade. A moda é a idade com mais casos: a faixa de barra mais longa.",
      "tipo": "localizar"
     },
     {
      "faz": "Some o total de casos",
-     "conta": "5,6 + 16,3 + 28,6 + 34,3 + 50,4 + 130,0 + 113,0 + 108,4 + 86,0 + 58,0 + 28,7 = 659,3 → 659,3/2 ≈ 329,7",
-     "porque": "A mediana é a idade de quem ocupa o meio da fila ordenada, cerca de 329,7 mil casos.",
+     "conta": "5,6 + 16,3 + 28,6 + 34,3 + 50,4 + 130,0 + 113,0 + 108,4 + 86,0 + 58,0 + 28,7 = 659,3 | 659,3/2 = 329,65",
+     "porque": "A mediana é a idade de quem ocupa o meio da fila das mulheres em ordem de idade: a metade do total, cerca de 329,65 mil casos.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a faixa da mediana pelo acumulado",
-     "conta": "até 29 anos: 135,2 | até 39: 265,2 | até 49: 378,2 → MD entre 40 e 49",
-     "porque": "O acumulado passa de 329,7 dentro da faixa de 40 a 49 anos, então a mediana está ali, acima da moda.",
+     "conta": "5,6 + 16,3 + 28,6 + 34,3 + 50,4 = 135,2 | 135,2 + 130,0 = 265,2 | 265,2 + 113,0 = 378,2 | 265,2 < 329,65 < 378,2",
+     "porque": "Somando as faixas desde a mais nova, o acumulado passa de 329,65 mil dentro da faixa de 40 a 49 anos: a mediana está ali, acima da moda.",
      "tipo": "calcular"
     },
     {
      "faz": "Elimine as relações impossíveis",
-     "conta": "MO < MD → A e C caem | D pediria ME ≈ 2·MD − MO, mais de 50 anos",
-     "porque": "A e C exigem moda maior ou igual à mediana. Em D, com MD perto de 45 e MO perto de 35, a média teria de passar de 50 anos, mais do que daria até pondo cada mulher no limite de cima da sua faixa.",
+     "conta": "40 + ((329,65 − 265,2)/113) × 10 ≈ 45,7 | MD = (ME + MO)/2 → ME + MO = 2 × MD → ME = 2 × MD − MO | 2 × 45,7 − 40 = 51,4",
+     "porque": "Nas alternativas A e C a moda seria maior ou igual à mediana, mas a moda (30 a 39) é menor que a mediana (40 a 49). Para a alternativa D, estime a mediana supondo os 113 mil casos de 40 a 49 espalhados por igual nos 10 anos: ≈ 45,7 anos. Com a moda abaixo de 40, a média teria de passar de 51,4 anos; mesmo pondo cada mulher no topo da faixa (80 ou mais como 100), ela fica em cerca de 50,7.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua pela cauda à direita",
-     "conta": "MO < MD < ME → alternativa B",
-     "porque": "Com a moda à esquerda da mediana e as faixas de idade alta puxando a média, a relação possível é a da assimetria à direita.",
+     "conta": "MO < MD < ME",
+     "porque": "Sobra a única relação que os dados não descartam: alternativa B. A média (soma das idades dividida pelo número de mulheres) não sai exata com faixas: pelos pontos médios ela fica perto de 45 anos, junto da mediana; por isso a banca pede uma relação \"possível\".",
      "tipo": "concluir"
     }
    ],
@@ -175,7 +175,7 @@
     "C": "MD = ME = MO não confere: vale só para distribuição simétrica, e aqui a moda (30 a 39) e a mediana (40 a 49) estão em faixas diferentes.",
     "D": "MD = (ME + MO)/2 não confere: daria ME ≈ 91,4 − MO, mais de 51,4 anos com MO abaixo de 40; nem com cada mulher no topo da faixa (80 ou mais como 100) a média chega a 51 (dá cerca de 50,7)."
    },
-   "armadilha": "A barra mais longa (30 a 39) não é a mediana: o acumulado só passa da metade na faixa de 40 a 49 anos.",
+   "armadilha": "Tomar a barra mais longa (30 a 39 anos) também como faixa da mediana, achando que moda e mediana coincidem, e marcar a alternativa C (MD = ME = MO). O acumulado só passa da metade (329,65 mil) na faixa de 40 a 49 anos.",
    "alerta": "Com as faixas largas e a última aberta (80 ou mais), a média não pode ser calculada com exatidão: pelos pontos médios das faixas ela fica muito perto da mediana (cerca de 45 a 46 anos). Por isso a banca pede uma relação \"possível\": A, C e D são impossíveis com os dados, e B é a única compatível, coerente com a cauda que se estende até as idades altas. Gabarito oficial B.",
    "essencial": {
     "pede": "A relação possível entre média, mediana e moda das idades.",
@@ -191,20 +191,28 @@
   ],
   "quadro": [
    {
-    "linha": "total = 659,3 → 659,3/2 ≈ 329,7",
-    "nota": "posição da mediana"
+    "linha": "659,3/2 = 329,65",
+    "nota": "metade dos casos, em mil"
    },
    {
-    "linha": "até 39 anos: 265,2 < 329,7",
-    "nota": "ainda não chegou à metade"
+    "linha": "135,2 + 130,0 = 265,2",
+    "nota": "até 39 anos: ainda não chegou à metade"
    },
    {
-    "linha": "até 49 anos: 378,2 > 329,7",
-    "nota": "mediana entre 40 e 49"
+    "linha": "265,2 + 113,0 = 378,2",
+    "nota": "até 49 anos: passou da metade"
    },
    {
-    "linha": "MO (30 a 39) < MD (40 a 49) < ME",
-    "nota": "cauda à direita: B"
+    "linha": "265,2 < 329,65 < 378,2",
+    "nota": "mediana entre 40 e 49 anos"
+   },
+   {
+    "linha": "40 + ((329,65 − 265,2)/113) × 10 ≈ 45,7",
+    "nota": "mediana estimada"
+   },
+   {
+    "linha": "MO < MD < ME",
+    "nota": "a relação que sobra"
    }
   ],
   "visual": null,
@@ -217,7 +225,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4d95bff5": {
   "n": "60",

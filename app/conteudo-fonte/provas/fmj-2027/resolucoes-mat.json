@@ -789,8 +789,8 @@
    "antes": {
     "texto": "O gráfico empilha as duas categorias: o número dentro de cada pedaço já é a quantidade daquela categoria, não a altura acumulada. A média diária é o total da semana dividido por 5 dias, e a diferença das médias é a diferença dos totais dividida por 5.",
     "formulas": [
-     "média = soma ÷ número de dias",
-     "diferença das médias = (soma de ficção − soma de não ficção) ÷ 5"
+     "média = soma/número de dias",
+     "diferença das médias = (soma de ficção − soma de não ficção)/5"
     ],
     "simbolos": [
      [
@@ -808,7 +808,7 @@
     {
      "faz": "Some a ficção",
      "conta": "21 + 12 + 28 + 25 + 8 = 94",
-     "porque": "Números laranja, de segunda a sexta.",
+     "porque": "Ficção é a parte laranja de cada coluna, com o número escrito dentro, de segunda a sexta.",
      "tipo": "localizar"
     },
     {
@@ -819,26 +819,20 @@
     },
     {
      "faz": "Calcule a diferença das médias",
-     "conta": "94/5 − 93/5 = (94 − 93)/5 = 1/5",
-     "porque": "As duas médias têm o mesmo denominador 5: basta dividir a diferença dos totais.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Converta e conclua",
-     "conta": "1/5 = 0,2 → alternativa E",
-     "porque": "A média de ficção é 18,8 e a de não ficção, 18,6.",
+     "conta": "94/5 − 93/5 = (94 − 93)/5 = 1/5 = 0,2",
+     "porque": "A média diária é o total da semana dividido pelos 5 dias úteis. As duas médias têm o mesmo denominador 5, então basta dividir a diferença dos totais por 5: 0,2, alternativa E (média de ficção 18,8 e de não ficção 18,6).",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 0,2",
-   "checagem": "Calcule as médias separadas: 94 ÷ 5 = 18,8 e 93 ÷ 5 = 18,6; 18,8 − 18,6 = 0,2. Fecha.",
+   "checagem": "Calcule as médias separadas: 94/5 = 18,8 e 93/5 = 18,6, e 18,8 − 18,6 = 0,2. Fecha.",
    "erradas": {
-    "A": "0,6 não confere: exigiria diferença de 0,6 · 5 = 3 empréstimos entre os totais, mas a diferença é 94 − 93 = 1.",
-    "B": "0,5 não confere: exigiria diferença de 0,5 · 5 = 2,5 empréstimos entre os totais, número que nem é inteiro; a diferença é 1.",
-    "C": "0,4 não confere: exigiria diferença de 0,4 · 5 = 2 empréstimos entre os totais, mas a diferença é 94 − 93 = 1.",
-    "D": "0,3 não confere: exigiria diferença de 0,3 · 5 = 1,5 empréstimo entre os totais, número que nem é inteiro; a diferença é 1."
+    "A": "Diferença de médias 0,6 exigiria diferença de 0,6 × 5 = 3 empréstimos entre os totais da semana, mas os totais são 94 e 93: diferença 94 − 93 = 1.",
+    "B": "Diferença de médias 0,5 exigiria diferença de 0,5 × 5 = 2,5 empréstimos entre os totais da semana, número que nem é inteiro. Os totais são 94 e 93: diferença 1.",
+    "C": "Diferença de médias 0,4 exigiria diferença de 0,4 × 5 = 2 empréstimos entre os totais da semana, mas os totais são 94 e 93: diferença 94 − 93 = 1.",
+    "D": "Diferença de médias 0,3 exigiria diferença de 0,3 × 5 = 1,5 empréstimo entre os totais da semana, número que nem é inteiro. Os totais são 94 e 93: diferença 1."
    },
-   "armadilha": "A parte azul vale o número escrito nela, não a altura do topo da coluna.",
+   "armadilha": "Ler a não ficção pela altura do topo da coluna (51, 34, 44, 37 e 21) em vez do número azul escrito dentro dela (30, 22, 16, 12 e 13): pelo topo a soma seria 187, e nenhuma alternativa fecharia. Com os números escritos, a diferença das médias é 1/5 = 0,2.",
    "alerta": "",
    "essencial": {
     "pede": "A diferença entre as médias diárias de ficção e de não ficção.",
@@ -849,7 +843,7 @@
   "caminhos": [
    {
     "nome": "diferença dia a dia",
-    "ideia": "Diferenças diárias −9, −10, +12, +13, −5 somam 1; 1 ÷ 5 = 0,2."
+    "ideia": "Diferenças diárias −9, −10, +12, +13, −5 somam 1, e 1/5 = 0,2."
    }
   ],
   "quadro": [
@@ -862,12 +856,8 @@
     "nota": "total de não ficção"
    },
    {
-    "linha": "(94 − 93)/5 = 1/5",
+    "linha": "94/5 − 93/5 = (94 − 93)/5 = 1/5 = 0,2",
     "nota": "diferença das médias"
-   },
-   {
-    "linha": "1/5 = 0,2",
-    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -880,7 +870,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa4493410": {
   "n": "17",

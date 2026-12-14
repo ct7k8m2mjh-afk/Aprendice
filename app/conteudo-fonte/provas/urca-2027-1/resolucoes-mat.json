@@ -1685,42 +1685,42 @@
    "passos": [
     {
      "faz": "Use a condição da moda",
-     "conta": "x = 2, 3 ou 4 → empate com o 5 (duas aparições cada) → proibidos",
-     "porque": "Com x = 2, por exemplo, 2 e 5 aparecem duas vezes e o conjunto fica bimodal. Sobram x = 1 ou x ≥ 5.",
+     "conta": "x ≠ 2 | x ≠ 3 | x ≠ 4",
+     "porque": "Moda é o valor que mais se repete. Se x fosse 2, 3 ou 4, esse valor apareceria duas vezes, empatando com o 5, e a moda deixaria de ser única. Sobram x = 1 ou x ≥ 5.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ache a mediana para x ≥ 5",
      "conta": "2, 3, 4, 5, 5, x → Md = (4 + 5)/2 = 4,5",
-     "porque": "Se x é 5 ou mais, ele vai para o fim do rol e o 3º e o 4º termos são 4 e 5.",
+     "porque": "Mediana de 6 valores em ordem é a média do 3º e do 4º. Se x é 5 ou mais, ele vai para o fim do rol, e o 3º e o 4º termos são 4 e 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a média à mediana",
      "conta": "(19 + x)/6 = 4,5 → 19 + x = 27 → x = 8",
-     "porque": "A soma dos cinco primeiros é 19; o 6 que divide passa multiplicando o 4,5, e o 19 passa subtraindo.",
+     "porque": "A média é a soma dividida pela quantidade, 6: os cinco primeiros somam 2 + 3 + 4 + 5 + 5 = 19, mais x. O 6 que divide passa multiplicando o 4,5 (4,5 × 6 = 27), e o 19 passa subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Confira e ligue à alternativa",
-     "conta": "x = 8 ≥ 5 (vale) | moda 5 única (vale) → alternativa E",
-     "porque": "O valor achado cumpre a hipótese x ≥ 5 usada na mediana e não cria outra moda. (Com x = 1 a mediana seria 3,5 e a média 20/6 ≈ 3,3: não serve.)",
+     "conta": "",
+     "porque": "x = 8 cumpre a hipótese x ≥ 5 usada na mediana e não cria outra moda: só o 5 se repete. Com x = 1 a mediana seria (3 + 4)/2 = 3,5 e a média 20/6 ≈ 3,33, então não serve. Alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — x = 8",
-   "checagem": "Substitua: 2, 3, 4, 5, 5, 8 tem soma 27 e média 27/6 = 4,5; mediana (4 + 5)/2 = 4,5; e só o 5 se repete. As duas condições valem.",
+   "checagem": "Substitua: 2, 3, 4, 5, 5, 8 tem soma 27 e média 27/6 = 4,5, a mediana é (4 + 5)/2 = 4,5, e só o 5 se repete. As duas condições valem.",
    "erradas": {
-    "A": "A sai de olhar só a primeira condição: com x = 2 a média (21/6 = 3,5) é igual à mediana (3,5), mas 2 e 5 empatam com duas aparições e o 5 deixa de ser moda única.",
-    "B": "B não confere: com x = 3 a média é 22/6 ≈ 3,67 e a mediana 3,5; além disso 3 e 5 empatam como moda.",
-    "C": "C não confere: com x = 4 a média é 23/6 ≈ 3,83 e a mediana 4; e 4 e 5 empatam como moda.",
-    "D": "D não confere: com x = 5 a moda continua única, mas a média é 24/6 = 4 e a mediana 4,5."
+    "A": "x = 2 passa só na primeira condição: média 21/6 = 3,5 e mediana (3 + 4)/2 = 3,5. Mas o 2 passa a aparecer duas vezes, empatando com o 5, e o 5 deixa de ser a moda única.",
+    "B": "Com x = 3, a média é 22/6 ≈ 3,67 e a mediana (3 + 4)/2 = 3,5, diferentes. E o 3 empata com o 5 como moda.",
+    "C": "Com x = 4, a média é 23/6 ≈ 3,83 e a mediana (4 + 4)/2 = 4, diferentes. E o 4 empata com o 5 como moda.",
+    "D": "Com x = 5 a moda continua única, mas a média é 24/6 = 4 e a mediana (4 + 5)/2 = 4,5, diferentes."
    },
-   "armadilha": "x = 2 iguala média e mediana, mas cria uma segunda moda: as duas condições têm de valer ao mesmo tempo.",
-   "alerta": "",
+   "armadilha": "Marcar x = 2, alternativa A: ele iguala média e mediana (3,5), mas o 2 passa a aparecer duas vezes e empata com o 5 como moda. As duas condições têm de valer juntas.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. A alternativa E é a mesma do gabarito preliminar da CEV-URCA; se a banca publicar o definitivo, vale o oficial.",
    "essencial": {
     "pede": "O número de livros do sexto estudante que iguala média e mediana sem tirar do 5 a moda única.",
-    "chave": "Para x ≥ 5 a mediana é 4,5; (19 + x)/6 = 4,5 dá x = 8.",
+    "chave": "Para x ≥ 5 a mediana é 4,5, e (19 + x)/6 = 4,5 dá x = 8.",
     "cuidado": "Teste as duas condições; x = 2 passa na primeira e falha na moda."
    }
   },
@@ -1732,20 +1732,16 @@
   ],
   "quadro": [
    {
-    "linha": "x ∉ {2, 3, 4}",
+    "linha": "x ≠ 2 | x ≠ 3 | x ≠ 4",
     "nota": "moda 5 tem de ser única"
    },
    {
-    "linha": "x ≥ 5 → Md = (4 + 5)/2 = 4,5",
-    "nota": "mediana com seis dados"
+    "linha": "2, 3, 4, 5, 5, x → Md = (4 + 5)/2 = 4,5",
+    "nota": "mediana com seis dados, para x ≥ 5"
    },
    {
-    "linha": "(19 + x)/6 = 4,5 → 19 + x = 27",
-    "nota": "o 6 passa multiplicando"
-   },
-   {
-    "linha": "x = 27 − 19 = 8",
-    "nota": "o 19 passa subtraindo"
+    "linha": "(19 + x)/6 = 4,5 → 19 + x = 27 → x = 8",
+    "nota": "média igual à mediana"
    }
   ],
   "visual": null,
@@ -1766,7 +1762,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1bf589e2": {
   "n": "24",

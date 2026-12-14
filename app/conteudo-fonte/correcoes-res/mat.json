@@ -37128,5 +37128,2454 @@
    "chave": "Ver pelos pontos de A que B venceu o 2.º jogo (+2) e igualar [[z, w], [−x, −y]] a [[0, 1], [2, 0]].",
    "cuidado": "A matriz de B não é a de A: o −1 de A vira +2 para B, e é o menos da matriz que multiplica que dá −x = 2."
   }
+ },
+ "Pc0a5d0a": {
+  "antes": {
+   "texto": "Índice pluviométrico em milímetros não é quantidade de água: é altura da camada de água que se formaria no chão. Um mesmo índice sobre uma área maior significa mais água caída. Por isso, para juntar dois setores de tamanhos diferentes em um só número, cada setor tem de pesar de acordo com a própria área. Isso se chama média ponderada: uma média em que cada valor entra com o peso do pedaço que ele representa.",
+   "formulas": [
+    "média ponderada = (valor do Sul × área do Sul + valor do Norte × área do Norte)/(área total)",
+    "total do final de semana em cada setor = chuva de sábado + chuva de domingo"
+   ],
+   "simbolos": [
+    [
+     "mm (milímetro)",
+     "altura da camada de água acumulada; 1 mm equivale a 1 litro de água por metro quadrado"
+    ],
+    [
+     "km² (quilômetro quadrado)",
+     "unidade de área, o tamanho de um quadrado de 1 km de lado"
+    ],
+    [
+     "média ponderada",
+     "média em que cada valor pesa conforme o tamanho da parte que representa"
+    ]
+   ]
+  },
+  "pista": "Some primeiro os dois dias dentro de cada setor, separadamente, e só depois junte os setores. Na hora de juntar, não use média simples: o Norte tem 30 km² contra 10 km² do Sul, ou seja, é três vezes maior, e a chuva dele tem de pesar três vezes mais.",
+  "passos": [
+   {
+    "faz": "Some os dois dias em cada setor",
+    "conta": "Sul: 7 + 9 = 16 mm | Norte: 11 + 17 = 28 mm",
+    "porque": "O enunciado pede o total do final de semana, e o total de cada setor é a soma dos índices de sábado e domingo daquele setor. Índices do mesmo lugar em dias diferentes podem ser somados direto, porque medem a mesma altura no mesmo chão.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Transforme altura em quantidade de água",
+    "conta": "Sul: 16 × 10 = 160 | Norte: 28 × 30 = 840",
+    "porque": "Multiplicar o índice pela área dá uma medida proporcional ao volume de água que caiu naquele setor. É esse passo que faz o setor maior pesar mais.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte a cidade inteira e divida pela área total",
+    "conta": "(160 + 840)/(10 + 30) = 1 000/40 = 25",
+    "porque": "Somando as duas quantidades tem-se a água do final de semana na cidade toda; dividindo pela área total descobre-se qual altura essa mesma água formaria se tivesse caído por igual nos 40 km².",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confira se o resultado faz sentido como média",
+    "conta": "16 < 25 < 28",
+    "porque": "Uma média ponderada sempre fica entre os dois valores que mistura, e mais perto do que tem maior peso. Três quartos da cidade são o Setor Norte (28 mm): 25 mm, alternativa D.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — 25 mm no final de semana, considerando a cidade inteira.",
+  "checagem": "Refaça pelas frações de área. O Sul é 10 de 40 km², ou seja, 0,25 da cidade; o Norte é 30 de 40, ou 0,75. Então 16 × 0,25 + 28 × 0,75 = 4 + 21 = 25 mm, o mesmo resultado por outro caminho.",
+  "erradas": {
+   "A": "15 mm é o total ponderado só de domingo: (9 × 10 + 17 × 30)/40 = (90 + 510)/40 = 15 mm. Quem monta a ponderação certa mas esquece de somar o sábado (que, pela mesma conta, dá 10 mm) para em 15.",
+   "B": "17 mm não confere: ponderando pela área, sábado dá (7 × 10 + 11 × 30)/40 = 10 e domingo dá 15. Total: 25 mm.",
+   "C": "22 mm é a média simples dos dois setores: (16 + 28)/2 = 22. Essa conta trata Sul e Norte como se tivessem o mesmo tamanho, mas o Norte tem 30 km² contra 10 km² do Sul.",
+   "E": "28 mm é o total do Setor Norte sozinho (11 + 17). Quem percebe que a maior parte da cidade é o Norte e adota o índice dele esquece que os 10 km² do Sul, com apenas 16 mm, puxam a média para baixo."
+  },
+  "armadilha": "Fazer a média simples dos dois setores, (16 + 28)/2 = 22 mm (alternativa C). O Norte tem 30 km² contra 10 km² do Sul: cada setor pesa pela área, e o total é 25 mm.",
+  "alerta": "",
+  "nota_dif": "4 — a questão tem uma única ideia (média ponderada por área) e números pequenos: somar quatro valores e fazer uma divisão exata. A única dificuldade é perceber que a média não é simples, o que me parece abaixo de 5.",
+  "essencial": {
+   "pede": "O total pluviométrico do final de semana na cidade inteira, com setores de áreas diferentes.",
+   "chave": "Ponderar pelas áreas: (soma de índice × área)/área total, em vez de média simples.",
+   "cuidado": "Índice é altura, não volume; a média simples dos dois setores dá 22 mm e está errada."
+  }
+ },
+ "P66d1f7b": {
+  "antes": {
+   "texto": "O centro de massa de um conjunto de placas é uma média ponderada: o lugar onde o conjunto se equilibraria, puxado mais para o lado das placas pesadas. Para cada eixo, multiplica-se a massa de cada placa pela coordenada do centro dela, soma-se tudo e divide-se pela massa total. A boa notícia é que o enunciado já fez essa conta com duas placas e deixou os números à vista: nos produtos 2 × 2 + 3 × 10, os primeiros fatores são as massas e os segundos são os x dos centros. Como as placas são homogêneas, o centro de cada uma é o centro geométrico dela — no caso do círculo, o próprio centro do círculo.",
+   "formulas": [
+    "x do centro de massa = (m₁x₁ + m₂x₂ + m₃x₃)/(m₁ + m₂ + m₃)",
+    "y do centro de massa = (m₁y₁ + m₂y₂ + m₃y₃)/(m₁ + m₂ + m₃)"
+   ],
+   "simbolos": [
+    [
+     "m₁, m₂, m₃",
+     "as massas das placas, em quilogramas"
+    ],
+    [
+     "x₁, x₂, x₃",
+     "as coordenadas x dos centros de cada placa"
+    ],
+    [
+     "(2; 1)",
+     "o ponto em que x vale 2 e y vale 1"
+    ],
+    [
+     "xc",
+     "a coordenada x do centro de massa do conjunto"
+    ]
+   ]
+  },
+  "pista": "Decifre as duas contas que o enunciado já entregou: em 2 × 2 + 3 × 10, quem é massa e quem é posição? Depois você só precisa acrescentar um terceiro produto, com a massa e o centro da placa circular — e lembrar que esse acréscimo aparece em cima e embaixo da fração.",
+  "passos": [
+   {
+    "faz": "Leia nas contas dadas quem é massa e quem é posição",
+    "conta": "xc = (2 × 2 + 3 × 10)/(2 + 3) = 6,8",
+    "porque": "O centro de massa é a média das posições dos centros das placas, pesada pelas massas. O denominador 2 + 3 é a soma das massas (2 kg e 3 kg); então, em cada produto, o 1º número é a massa e o 2º é o x do centro: x = 2 (placa quadrada) e x = 10 (placa retangular).",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Faça a mesma leitura na conta do y",
+    "conta": "yc = (2 × 3 + 3 × 5)/(2 + 3) = 4,2",
+    "porque": "As massas são as mesmas (2 kg e 3 kg), então os outros fatores são os y dos centros: a placa quadrada tem centro (2; 3) e a retangular, centro (10; 5).",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Anote os dados da placa nova",
+    "conta": "massa 3 kg | centro (2; 1)",
+    "porque": "O enunciado dá o centro do círculo diretamente. Por ser homogênea, a massa dela se comporta como se estivesse toda concentrada nesse ponto. O raio 1 não entra em nenhuma conta.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Refaça a conta do x com os três termos",
+    "conta": "x = (2 × 2 + 3 × 10 + 3 × 2)/(2 + 3 + 3) = (4 + 30 + 6)/8 = 40/8 = 5",
+    "porque": "Acrescentar uma placa significa acrescentar um produto massa × posição no numerador e a massa dela no denominador. A massa total passou de 5 kg para 8 kg.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Refaça a conta do y do mesmo jeito",
+    "conta": "y = (2 × 3 + 3 × 5 + 3 × 1)/8 = (6 + 15 + 3)/8 = 24/8 = 3",
+    "porque": "Mesmo procedimento, agora com os y dos centros: 3, 5 e 1. O denominador é o mesmo 8 kg. O novo centro é (5; 3), alternativa D.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — o novo centro de massa fica em (5; 3)",
+  "checagem": "Troque as duas primeiras placas por uma única de 5 kg colocada no centro de massa que o enunciado já calculou, (6,8; 4,2), e junte só a placa nova: x = (5 × 6,8 + 3 × 2)/8 = (34 + 6)/8 = 40/8 = 5 e y = (5 × 4,2 + 3 × 1)/8 = (21 + 3)/8 = 24/8 = 3. Mesmo ponto, por outro caminho. Faz sentido também pelo desenho: a placa nova está embaixo e à esquerda, então o centro tinha mesmo de andar de (6,8; 4,2) para a esquerda e para baixo.",
+  "erradas": {
+   "A": "x = 4,75 não confere: x = (2 × 2 + 3 × 10 + 3 × 2)/8 = 40/8 = 5. Só o y = 3 está certo.",
+   "B": "(3,5; 2,25) não confere: com as massas, x = (4 + 30 + 6)/8 = 5 e y = (6 + 15 + 3)/8 = 3.",
+   "C": "(6; 3,5) não confere: com a placa circular de 3 kg, x = (4 + 30 + 6)/8 = 5 e y = (6 + 15 + 3)/8 = 3.",
+   "E": "(6; 4) não confere: com a placa circular, x = (4 + 30 + 6)/8 = 5 e y = (6 + 15 + 3)/8 = 3."
+  },
+  "armadilha": "Calcular só o y, achar 3 e marcar a primeira alternativa com y = 3, a alternativa A, (4,75; 3). O x também muda com a placa nova: (4 + 30 + 6)/8 = 5, e o centro é (5; 3), alternativa D.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "O novo centro de massa depois de acrescentar uma placa circular ao conjunto.",
+   "chave": "Incluir a placa nova no numerador (massa × posição) e a massa dela no denominador, que passa de 5 para 8 kg.",
+   "cuidado": "O denominador também muda e o raio 1 não entra na conta; usar o raio como massa dá 6 em vez de 5."
+  }
+ },
+ "316bee65": {
+  "antes": {
+   "texto": "PIB per capita quer dizer PIB dividido pelo número de habitantes. Para juntar quatro estados numa região só, não se pode tirar a média simples dos quatro valores: é preciso somar todos os PIB e somar todas as populações, e só então dividir. Isso é uma média ponderada, em que o peso de cada estado é a sua população.",
+   "formulas": [
+    "PIB per capita = PIB/número de habitantes",
+    "PIB do estado = população × PIB per capita",
+    "PIB per capita da região = (soma dos PIB)/(soma das populações)"
+   ],
+   "simbolos": [
+    [
+     "PIB",
+     "Produto Interno Bruto: o valor de tudo o que foi produzido ali em um ano, em reais"
+    ],
+    [
+     "per capita",
+     "por cabeça, isto é, por habitante"
+    ],
+    [
+     "média ponderada",
+     "média em que cada valor entra com um peso; aqui o peso de cada estado é quanta gente ele tem"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Reconstrua o PIB de cada estado",
+    "conta": "1 × 15 000 = 15 000 | 8 × 15 000 = 120 000 | 3 × 30 000 = 90 000 | 15 × 30 000 = 450 000",
+    "porque": "Estados A, B, C e D da tabela, nessa ordem. Se per capita = PIB/população, então PIB = população × per capita. Como a população está em milhões, cada resultado fica em milhões de reais.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some os quatro PIB",
+    "conta": "15 000 + 120 000 + 90 000 + 450 000 = 675 000 milhões de reais",
+    "porque": "O PIB da região é tudo o que os quatro estados produziram juntos, então os valores simplesmente se somam.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some as quatro populações",
+    "conta": "1 + 8 + 3 + 15 = 27 milhões de habitantes",
+    "porque": "A região tem todos os habitantes dos quatro estados; é esse o número pelo qual o PIB total será dividido.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida o PIB total pela população total",
+    "conta": "675 000/27 = 25 000",
+    "porque": "É a definição aplicada à região inteira. O \"milhões\" de cima e o de baixo se cancelam, então o resultado sai em reais por habitante: R$ 25.000,00, alternativa D.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — R$ 25.000,00 por habitante.",
+  "checagem": "Veja pelos pesos, sem repetir a divisão: 1 + 8 = 9 milhões de pessoas vivem onde o per capita é 15 000 e 3 + 15 = 18 milhões onde ele é 30 000. Como 18 é o dobro de 9, dois terços da região estão no grupo dos 30 000: (1/3) × 15 000 + (2/3) × 30 000 = 5 000 + 20 000 = 25 000.",
+  "erradas": {
+   "A": "R$ 28.000,00 não confere: somando população × per capita, o PIB é 675 000 milhões para 27 milhões de habitantes, e 675 000/27 = 25 000.",
+   "B": "Vem da média simples dos quatro valores da última coluna: (15 000 + 15 000 + 30 000 + 30 000)/4 = 22 500. Essa conta trata os quatro estados como se tivessem o mesmo tamanho, mas o estado D sozinho tem 15 dos 27 milhões de habitantes.",
+   "C": "R$ 27.500,00 não confere: somando população × per capita, o PIB é 675 000 milhões para 27 milhões de habitantes, e 675 000/27 = 25 000.",
+   "E": "R$ 29.500,00 não confere: ponderando pela população, 675 000/27 = 25 000."
+  },
+  "armadilha": "Fazer a média simples dos quatro per capita: (15 000 + 15 000 + 30 000 + 30 000)/4 = 22 500, alternativa B. Ela ignora a população: o estado D sozinho tem 15 dos 27 milhões de habitantes.",
+  "essencial": {
+   "pede": "O PIB per capita da região formada pelos quatro estados.",
+   "chave": "Voltar do per capita ao PIB de cada estado (população × per capita) e dividir o PIB total pela população total.",
+   "cuidado": "A média simples dos per capita ignora o tamanho dos estados e dá R$ 22.500; é preciso ponderar pela população."
+  }
+ },
+ "Pa1aab41": {
+  "antes": {
+   "texto": "Primeiro acha-se quantos alunos há de cada idade entre os 360: 25% têm 15 anos (90 alunos), 40% têm 16 (144) e o restante, 360 − 90 − 144 = 126, tem 17. Depois, o enunciado diz que foi uma fração de cada grupo ao passeio: 1/5 dos de 15, 1/8 dos de 16 e 1/7 dos de 17, o que dá 18 de cada, 54 ao todo. A média das idades é (18 × 15 + 18 × 16 + 18 × 17)/54 = 16 anos.",
+   "formulas": [
+    "0,25 × 360 = 90 | 0,40 × 360 = 144 | 360 − 234 = 126",
+    "(1/5) × 90 + (1/8) × 144 + (1/7) × 126 = 18 + 18 + 18 = 54",
+    "média = (18 × 15 + 18 × 16 + 18 × 17)/54 = 864/54 = 16"
+   ],
+   "simbolos": [
+    [
+     "média aritmética",
+     "soma dos valores dividida pela quantidade de valores"
+    ],
+    [
+     "média ponderada",
+     "média em que cada valor pesa conforme quantas vezes aparece"
+    ]
+   ]
+  },
+  "pista": "São três etapas: quantos alunos de cada idade (porcentagem de 360), quantos de cada foram ao passeio (as frações), e só então a média das idades dos participantes.",
+  "passos": [
+   {
+    "faz": "Conte os alunos de cada idade",
+    "tipo": "calcular",
+    "conta": "0,25 × 360 = 90 | 0,40 × 360 = 144 | 360 − 90 − 144 = 126",
+    "porque": "25 % = 0,25 dos 360 alunos têm 15 anos e 40 % = 0,40 têm 16; os demais, que têm 17, são o que sobra."
+   },
+   {
+    "faz": "Conte os participantes de cada idade",
+    "tipo": "calcular",
+    "conta": "(1/5) × 90 = 18 | (1/8) × 144 = 18 | (1/7) × 126 = 18 | 18 + 18 + 18 = 54",
+    "porque": "O enunciado dá a fração de cada grupo que foi ao passeio."
+   },
+   {
+    "faz": "Calcule a média das idades",
+    "tipo": "concluir",
+    "conta": "(18 × 15 + 18 × 16 + 18 × 17)/54 = 864/54 = 16",
+    "porque": "A média aritmética soma a idade de cada participante e divide pelo número de participantes, 54; cada idade aparece 18 vezes, por isso entra multiplicada por 18. Dá 16,0 anos, alternativa D."
+   }
+  ],
+  "resposta": "Alternativa D: a média das idades dos participantes foi 16,0 anos.",
+  "checagem": "Como os três grupos têm 18 participantes cada (pesos iguais), a média é simplesmente (15 + 16 + 17)/3 = 16, o que confirma o cálculo ponderado.",
+  "erradas": {
+   "A": "15,5 sai de esquecer os alunos de 17 anos (os \"demais\"): só com 18 de 15 anos e 18 de 16 anos, (18 × 15 + 18 × 16)/36 = 15,5. Os 126 de 17 anos também mandam 1/7, 18 participantes, e a média dos 54 é 16.",
+   "B": "16,2 não confere: vão 18 alunos de cada idade, e (18 × 15 + 18 × 16 + 18 × 17)/54 = 864/54 = 16.",
+   "C": "15,2 não confere: vão 18 alunos de cada idade (1/5 de 90, 1/8 de 144, 1/7 de 126), e 864/54 = 16.",
+   "E": "15,8 não confere: vão 18 alunos de cada idade (1/5 de 90, 1/8 de 144, 1/7 de 126), e 864/54 = 16."
+  },
+  "armadilha": "Esquecer os \"demais\" alunos, que têm 17 anos: só com os grupos de 15 e 16 anos, (18 × 15 + 18 × 16)/36 = 15,5, alternativa A. Os 126 alunos de 17 anos também mandam 1/7, ou seja, 18 participantes.",
+  "alerta": "",
+  "essencial": {
+   "pede": "Achar a média das idades dos alunos que foram ao passeio.",
+   "chave": "Participantes: 18 de 15, 18 de 16 e 18 de 17 anos; média = 864/54 = 16.",
+   "cuidado": "Pese pela quantidade de participantes de cada idade; como dá 18 de cada, a média é 16."
+  }
+ },
+ "P327a043": {
+  "antes": {
+   "texto": "Média é soma dividida pela quantidade. Vire isso do avesso e você tem a ferramenta desta questão: soma é média multiplicada pela quantidade. Cada cliente deu duas notas, uma para o atendimento e outra para o produto, então existem duas médias (A e P) e duas somas, cada uma com 100 notas. O enunciado dá a soma das duas somas. Com isso você monta duas equações e resolve um sistema.",
+   "formulas": [
+    "média = (soma das notas)/(quantidade de notas)",
+    "soma das notas = média × quantidade de notas",
+    "NG = (A + 2 × P)/3"
+   ],
+   "simbolos": [
+    [
+     "A",
+     "a média das notas de atendimento (um número, não a soma delas)"
+    ],
+    [
+     "P",
+     "a média das notas de produto"
+    ],
+    [
+     "NG",
+     "nota geral: a média ponderada em que o produto pesa 2 e o atendimento pesa 1"
+    ],
+    [
+     "sistema de equações",
+     "duas igualdades verdadeiras ao mesmo tempo, que juntas descobrem dois valores desconhecidos"
+    ]
+   ]
+  },
+  "pista": "Você tem dois números a descobrir, A e P, então precisa de duas informações. Uma vem da fórmula da nota geral. A outra está escondida no 760: transforme essa soma de notas em soma de médias, lembrando que cada categoria tem exatamente 100 notas.",
+  "passos": [
+   {
+    "faz": "Tire a primeira equação da fórmula da nota geral",
+    "conta": "(A + 2 × P)/3 = 4,0 → A + 2 × P = 3 × 4,0 → A + 2 × P = 12",
+    "porque": "A fórmula da nota geral vem do enunciado, com A e P as médias de atendimento e de produto, e a nota geral obtida foi 4,0. O 3 que divide passa para o outro lado multiplicando, e a equação fica sem fração.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Traduza o 760 em somas de notas",
+    "conta": "soma do atendimento = 100 × A | soma do produto = 100 × P",
+    "porque": "São 100 clientes, e cada um deu uma nota para cada quesito: 100 notas de atendimento e 100 notas de produto. Como média é soma dividida pela quantidade, a soma de cada categoria é 100 vezes a sua média (A ou P). O enunciado diz que as duas somas juntas dão 760.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Simplifique essa segunda equação",
+    "conta": "100 × A + 100 × P = 760 → A + P = 760/100 → A + P = 7,6",
+    "porque": "Os dois termos da esquerda têm o fator 100, então dividir a equação inteira por 100 não muda a igualdade e deixa a conta em cima das médias, que é o que a questão pergunta.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva o sistema subtraindo uma equação da outra",
+    "conta": "(A + 2 × P) − (A + P) = 12 − 7,6 → P = 12 − 7,6 → P = 4,4",
+    "porque": "As duas equações valem ao mesmo tempo (um sistema) e têm o mesmo A. Subtraindo uma da outra, o A desaparece e sobra 2 × P − P, que é o próprio P.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confira na escala e conclua",
+    "porque": "A média do produto é P = 4,4, alternativa A. Ela cabe na escala de 1 a 5 do enunciado, e o atendimento fica com A = 7,6 − 4,4 = 3,2, também dentro da escala.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — a média das notas de qualidade do produto é 4,4.",
+  "checagem": "Substitua de volta nas duas informações do enunciado. Na fórmula: (3,2 + 2 × 4,4)/3 = (3,2 + 8,8)/3 = 12/3 = 4,0, que é a nota geral dada. Nas somas: 100 × 3,2 + 100 × 4,4 = 320 + 440 = 760, exatamente a soma informada. As duas conferem, então P = 4,4.",
+  "erradas": {
+   "B": "Divide 760 pelo número total de notas (100 clientes × 2 quesitos = 200 notas): 760/200 = 3,8, e entrega essa média geral como se fosse P. Esse 3,8 mistura as duas categorias e não usa o peso 2 do produto.",
+   "C": "Testando P = 4,8: a soma das médias dá A + P = 760/100 = 7,6, então A = 7,6 − 4,8 = 2,8. Na fórmula, (2,8 + 2 × 4,8)/3 = 12,4/3 ≈ 4,13, e não 4,0 como a nota geral dada.",
+   "D": "Supõe que as duas médias são iguais (A = P). Com isso a fórmula vira (P + 2 × P)/3 = (3 × P)/3 = P, e a nota geral 4,0 passaria a ser a média do produto. Nada no enunciado garante isso, e de fato A = 3,2 e P = 4,4.",
+   "E": "Divide a nota geral pelo peso: 4,0/2 = 2,0, como se o \"2 × P\" da fórmula quisesse dizer que P vale metade da nota geral. O 2 é peso dentro de uma média ponderada, não um fator que se desfaz dividindo o resultado."
+  },
+  "armadilha": "Com só a fórmula da nota geral, a saída tentadora é supor que atendimento e produto tiveram a mesma média (A = P): a nota geral vira a própria média do produto e leva aos 4,0 da alternativa D. O 760 dá a segunda equação, A + P = 7,6, e com ela P = 4,4.",
+  "alerta": "",
+  "nota_dif": "Eu daria 6. A questão tem apenas duas equações lineares e a eliminação é direta; o único obstáculo real é perceber que a soma 760 vira A + P = 7,6. Comparada com as de nota 7 deste mesmo lote, que exigem trigonometria ou contagem, esta pede menos conteúdo.",
+  "essencial": {
+   "pede": "A média P das notas de qualidade do produto, dadas a nota geral e a soma das notas.",
+   "chave": "Montar duas equações em A e P (A + 2P = 12 e A + P = 7,6) e subtrair para eliminar o A.",
+   "cuidado": "O 760 é soma de notas e precisa virar soma de médias (A + P = 7,6); uma equação só não resolve."
+  }
+ },
+ "75b9d5aa": {
+  "antes": {
+   "texto": "A tabela traz quatro fontes de energia e duas colunas, uma para cada ano. 'Oferta total' é a soma de todas as fontes de um mesmo ano. 'Variação de 2011 a 2012' é a diferença entre esses dois totais. A sigla MTEP é só o nome da unidade em que a energia está medida; a conta em si é soma e subtração de números com uma casa decimal.",
+   "formulas": [
+    "total do ano = soma de todas as fontes daquele ano",
+    "variação = total de 2012 − total de 2011"
+   ],
+   "simbolos": [
+    [
+     "MTEP",
+     "milhões de toneladas equivalentes de petróleo: um jeito de medir energia comparando tudo com o petróleo"
+    ],
+    [
+     "variação",
+     "a diferença entre dois valores, isto é, o quanto mudou de um para o outro"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Some a coluna de 2012",
+    "conta": "39,2 + 43,6 = 82,8 | 82,8 + 25,7 = 108,5 | 108,5 + 11,8 = 120,3 MTEP",
+    "porque": "A oferta total de energia renovável em 2012 é a soma das quatro fontes daquele ano. Somar em etapas, duas parcelas por vez, reduz o risco de erro com as casas decimais.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some a coluna de 2011",
+    "conta": "39,9 + 42,8 = 82,7 | 82,7 + 26,0 = 108,7 | 108,7 + 11,1 = 119,8 MTEP",
+    "porque": "Mesmo procedimento no outro ano, para ter os dois totais na mesma unidade e comparáveis.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Subtraia um total do outro",
+    "conta": "120,3 − 119,8 = 0,5 MTEP",
+    "porque": "A variação de um ano para o outro é a diferença entre os totais. O resultado positivo mostra que a oferta total de renováveis cresceu.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — variação de 0,5 MTEP.",
+  "checagem": "Chegue ao mesmo número por outro caminho, somando a variação de cada fonte: −0,7 da hidráulica, +0,8 da biomassa, −0,3 da lenha e +0,7 das outras, o que dá −0,7 + 0,8 − 0,3 + 0,7 = 0,5 MTEP. Dois caminhos diferentes com o mesmo resultado confirmam as somas das colunas.",
+  "erradas": {
+   "A": "0,3 vem da linha da lenha e do carvão vegetal sozinha: 26,0 − 25,7 = 0,3. É a variação de uma única fonte, não a da oferta total.",
+   "C": "0,6 não confere: os totais são 39,2 + 43,6 + 25,7 + 11,8 = 120,3 em 2012 e 39,9 + 42,8 + 26,0 + 11,1 = 119,8 em 2011. A diferença é 0,5.",
+   "D": "Vem da linha da biomassa da cana: 43,6 − 42,8 = 0,8. É a maior variação individual da tabela, por isso a mais tentadora, mas a pergunta é sobre a soma de todas as fontes.",
+   "E": "0,9 não confere: o total vai de 119,8 em 2011 para 120,3 em 2012, uma variação de 0,5 MTEP."
+  },
+  "armadilha": "Comparar uma linha de cada vez: a biomassa da cana, a maior variação da tabela, dá 43,6 − 42,8 = 0,8 (alternativa D). A pergunta é sobre a soma de todas as fontes, e só os dois totais respondem.",
+  "essencial": {
+   "pede": "A variação do total de energia renovável entre 2011 e 2012.",
+   "chave": "Somar cada coluna do ano e subtrair os dois totais.",
+   "cuidado": "A tabela convida a olhar uma linha por vez, mas a pergunta é sobre o total de todas as fontes."
+  }
+ },
+ "2761e41f": {
+  "antes": {
+   "texto": "A tabela separa a população por faixas de idade. O gráfico de setores que vem logo abaixo dela informa outra coisa: a divisão por sexo entre as pessoas de 18 anos ou mais, sendo 52 % mulheres e 48 % homens. A questão tem então dois movimentos. Primeiro descobrir quantas pessoas têm 18 anos ou mais; depois tomar 52 % desse grupo. Calcular uma porcentagem é multiplicar pelo decimal correspondente.",
+   "formulas": [
+    "pessoas de 18 anos ou mais = total − faixa de 0 a 17",
+    "52 % de N = 0,52 × N"
+   ],
+   "simbolos": [
+    [
+     "%",
+     "por cento: quantos de cada 100"
+    ],
+    [
+     "0,52",
+     "a forma decimal de 52 %, que vem de 52/100"
+    ],
+    [
+     "milhão",
+     "1 000 000, ou seja, mil vezes mil"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Separe quem tem 18 anos ou mais",
+    "conta": "190 800 000 − 56 300 000 = 134 500 000",
+    "porque": "A tabela traz o total da população e a faixa de 0 a 17 anos. Tirando crianças e adolescentes do total, sobra exatamente quem tem 18 anos ou mais.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confirme pelo outro caminho",
+    "conta": "23 900 000 + 90 000 000 + 20 600 000 = 134 500 000",
+    "porque": "Somar as três faixas de 18 anos em diante tem de dar o mesmo número. As duas contas baterem mostra que a leitura da tabela está correta.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Pegue no gráfico a porcentagem de mulheres",
+    "conta": "52 % → 0,52",
+    "porque": "O gráfico de setores diz que, entre as pessoas de 18 anos ou mais, 52 % são mulheres. Para entrar numa multiplicação, a porcentagem vira decimal: 52/100 = 0,52.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Calcule 52 % do grupo",
+    "conta": "0,52 × 134 500 000 = 69 940 000",
+    "porque": "Tomar 52 % de uma quantidade é multiplicá-la por 0,52. O resultado é o número de mulheres com 18 anos ou mais.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Converta para milhões",
+    "conta": "69 940 000 = 69,94 milhões ≈ 70 milhões",
+    "porque": "A pergunta pede o valor em milhões. Dividir por 1 000 000 desloca a vírgula, e 69,94 arredonda para 70.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — cerca de 70 milhões de mulheres.",
+  "checagem": "Calcule também os homens e some: 0,48 × 134,5 = 64,56 milhões, e 69,94 + 64,56 = 134,5 milhões, que é o grupo inteiro de 18 anos ou mais. Por ordem de grandeza: como 52 % é pouco mais da metade, a resposta tinha de ficar um pouco acima de 134,5/2 = 67,25 milhões.",
+  "erradas": {
+   "B": "Devolve o próprio dado do gráfico. O 52 é a porcentagem de mulheres, não uma quantidade de pessoas: ele é o número que entra na multiplicação, não o resultado dela.",
+   "C": "Vem de juntar dois enganos: deixar de fora quem tem 60 anos ou mais (23,9 + 90 = 113,9 milhões) e usar a fatia dos homens: 0,48 × 113,9 ≈ 54,7 milhões, que arredonda para 55. O grupo certo tem 134,5 milhões, e as mulheres são 52 % dele.",
+   "D": "Vem de montar o grupo sem a faixa de 60 anos ou mais: 23,9 + 90 = 113,9 milhões e 0,52 × 113,9 = 59,2 milhões. Quem tem 60 anos ou mais também tem 18 anos ou mais e precisa entrar na soma.",
+   "E": "Vem de aplicar a fatia errada do gráfico: 0,48 × 134,5 = 64,56 milhões, que arredonda para 65. Esses 48 % são os homens, e a pergunta é sobre as mulheres."
+  },
+  "armadilha": "Montar o grupo de 18 anos ou mais só com as faixas de 18 a 24 e de 25 a 59, esquecendo quem tem 60 anos ou mais: 0,52 × 113,9 ≈ 59 milhões, a alternativa D. Quem tem 60 anos ou mais também tem 18 anos ou mais.",
+  "essencial": {
+   "pede": "O número aproximado de mulheres com 18 anos ou mais, em milhões.",
+   "chave": "Achar o grupo de 18 anos ou mais pela tabela (134,5 milhões) e aplicar 52 % a ele.",
+   "cuidado": "O gráfico de setores trata só de quem tem 18 anos ou mais; o 52 é porcentagem, não quantidade de pessoas."
+  }
+ },
+ "0b9716e8": {
+  "antes": {
+   "texto": "A tabela tem três colunas de números e cada uma responde a uma lacuna do texto. O trabalho aqui não é calcular, é ler o sentido de cada coluna ao longo dos anos: os valores sobem ou descem? Um detalhe de interpretação decide tudo: inflação é o quanto os preços sobem. Se a inflação cai de um ano para o outro, os preços sobem menos, e o salário fica menos corroído.",
+   "formulas": [],
+   "simbolos": [
+    [
+     "inflação",
+     "a alta geral dos preços, medida em porcentagem ao ano; quanto maior, mais o dinheiro perde valor"
+    ],
+    [
+     "PIB",
+     "produto interno bruto: o valor de tudo o que o país produz num ano"
+    ],
+    [
+     "trilhão",
+     "mil bilhões, ou 1 000 000 000 000"
+    ],
+    [
+     "arrecadação de tributos",
+     "o total de impostos recolhidos pelo governo"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Leia a coluna da inflação",
+    "conta": "6,46 % > 6,10 % > 4,60 %",
+    "porque": "Os valores caem ano a ano. Como a inflação é a alta dos preços e os salários são corrigidos por ela, uma inflação menor significa preços subindo menos, ou seja, salário cada vez MENOS corroído. Primeira lacuna: menos.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Leia a coluna da arrecadação de tributos",
+    "conta": "1,70 < 1,78 < 1,86",
+    "porque": "A arrecadação sobe de ano para ano. Se o governo recolhe mais impostos, o cidadão paga cada vez MAIS tributos. Segunda lacuna: mais.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Leia a coluna do PIB",
+    "conta": "4,92 < 5,02 < 5,25",
+    "porque": "O PIB mede o que o país produz. Os valores sobem, então cada ano se produz MAIS para o crescimento do país. Terceira lacuna: mais.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Monte a sequência na ordem das lacunas",
+    "conta": "",
+    "porque": "Na ordem das lacunas (salário corroído, tributos pagos, produção): menos, mais, mais. É a alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — menos – mais – mais.",
+  "checagem": "Confira o tamanho de cada movimento para garantir que nenhuma coluna foi lida de trás para frente: a inflação cai 6,46 − 4,60 = 1,86 ponto percentual, os tributos sobem 1,86 − 1,70 = 0,16 trilhão e o PIB sobe 5,25 − 4,92 = 0,33 trilhão. Uma queda e duas altas, na ordem menos – mais – mais.",
+  "erradas": {
+   "A": "A segunda lacuna está errada: a arrecadação sobe de 1,70 para 1,78 e 1,86 trilhão, então se paga mais tributo.",
+   "C": "Marca 'mais' na primeira lacuna por inércia, já que as outras duas colunas sobem. A coluna da inflação é a única que desce, de 6,46 % para 4,60 %.",
+   "D": "A terceira lacuna está errada: o PIB sobe de 4,92 para 5,02 e 5,25 trilhões, então se produz mais.",
+   "E": "Repete 'menos' nas três lacunas depois de ver apenas a coluna da inflação caindo. As colunas de tributos e de PIB sobem, e cada lacuna tem de ser lida na sua própria coluna."
+  },
+  "armadilha": "Marcar “mais corroído” pelo embalo das outras duas colunas, que sobem, leva à alternativa C (mais – mais – mais). A inflação cai de 6,46 % para 4,60 %, então o salário é cada vez menos corroído.",
+  "essencial": {
+   "pede": "Preencher três lacunas lendo a tendência de cada coluna da tabela.",
+   "chave": "Ler cada coluna na sua própria tendência: inflação cai, tributos sobem, PIB sobe.",
+   "cuidado": "Inflação menor significa salário menos corroído; é a única lacuna que exige traduzir a leitura."
+  }
+ },
+ "d6a93e83": {
+  "antes": {
+   "texto": "O gráfico de setores divide o trabalho informal em cinco categorias, cada uma com o seu número em milhões de trabalhadores. Para saber o peso de uma categoria dentro do conjunto são necessárias duas coisas: o valor dela e o total de todas elas. Porcentagem é a parte dividida pelo todo, multiplicada por 100.",
+   "formulas": [
+    "total = soma de todas as categorias do gráfico",
+    "porcentagem = (parte/total) × 100"
+   ],
+   "simbolos": [
+    [
+     "%",
+     "por cento: quantos de cada 100"
+    ],
+    [
+     "sem carteira assinada",
+     "trabalhando sem registro formal, que é o que caracteriza o trabalho informal aqui"
+    ],
+    [
+     "≈",
+     "aproximadamente igual a"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Liste as cinco categorias do gráfico",
+    "conta": "11,66 | 4,53 | 19,42 | 0,85 | 2,23",
+    "porque": "São os empregados no setor privado sem carteira, os trabalhadores domésticos sem carteira, os por conta própria sem carteira, os empregadores sem CNPJ e os trabalhadores familiares auxiliares. Nenhuma pode ficar de fora, porque o total pedido é o de todos os informais.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Some tudo para achar o total",
+    "conta": "11,66 + 4,53 + 19,42 + 0,85 + 2,23 = 38,69",
+    "porque": "O total de trabalhadores informais é a soma das cinco fatias do gráfico, em milhões.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Separe a parte que a pergunta pede",
+    "conta": "11,66 milhões",
+    "porque": "A pergunta é sobre os empregados no setor privado sem carteira assinada, que é a fatia de 11,66 milhões de trabalhadores.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Divida a parte pelo total",
+    "conta": "11,66/38,69 ≈ 0,301",
+    "porque": "Dividir a parte pelo todo dá, em forma decimal, a fração que essa categoria representa dentro do conjunto.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Transforme o decimal em porcentagem",
+    "conta": "0,301 × 100 = 30,1 % ≈ 30 %",
+    "porque": "Multiplicar por 100 passa de decimal para porcentagem. O enunciado pede o valor aproximado, e 30,1 % arredonda para 30 %.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — aproximadamente 30 %.",
+  "checagem": "Estime sem fazer a divisão: 30 % de 38,69 é quase 30 % de 40, ou seja, cerca de 12 milhões, bem perto dos 11,66 milhões da fatia. Outro sinal: a maior fatia, de 19,42 milhões, sozinha já vale cerca de metade do total, e 11,66 é pouco mais da metade dela, o que coloca a resposta em torno de 30 %.",
+  "erradas": {
+   "A": "Vem de ler a fatia errada, a do trabalhador doméstico sem carteira: 4,53/38,69 ≈ 11,7 %, resultado próximo de 10 %.",
+   "B": "20 % não confere: o setor privado sem carteira tem 11,66 dos 38,69 milhões de informais, e 11,66/38,69 ≈ 30 %.",
+   "D": "Vem de dividir pelas outras quatro fatias, sem incluir a própria: 38,69 − 11,66 = 27,03 e 11,66/27,03 ≈ 43 %, perto de 40 %. O total de informais inclui a fatia pedida: 38,69 milhões.",
+   "E": "Vem de usar a maior fatia em vez da pedida: 19,42/38,69 ≈ 50,2 %, que é a participação dos trabalhadores por conta própria sem carteira assinada."
+  },
+  "armadilha": "Dividir 11,66 só pelas outras quatro fatias (27,03 milhões) dá cerca de 43 %, perto de 40 %: a alternativa D. O total de informais inclui a fatia pedida: 38,69 milhões.",
+  "essencial": {
+   "pede": "A porcentagem de empregados do setor privado sem carteira dentro do total de informais.",
+   "chave": "Somar as cinco fatias para obter o total e dividir 11,66 por esse total.",
+   "cuidado": "O total de informais não está escrito no gráfico; dividir por um total parcial infla a porcentagem."
+  }
+ },
+ "Pd3a7f34": {
+  "antes": {
+   "texto": "O gráfico é do tipo radar: cinco eixos saem de um centro comum, um para cada propriedade, e cada metal vira um ponto em cada eixo. Quanto mais longe do centro está o ponto, maior é o valor daquela propriedade para aquele metal. O alumínio aparece com círculos vazados e os outros quatro metais com bolinhas vermelhas cheias. E atenção ao critério: aqui mais vantajoso nem sempre é o maior — o enunciado quer o menor valor nas propriedades 1 e 4 e o maior valor nas propriedades 2, 3 e 5.",
+   "formulas": [],
+   "simbolos": [
+    [
+     "propriedade 1",
+     "temperatura de fusão: a temperatura em que o metal passa para o estado líquido"
+    ],
+    [
+     "propriedade 2",
+     "condutividade elétrica: facilidade do metal de conduzir eletricidade"
+    ],
+    [
+     "propriedade 3",
+     "condutividade térmica: facilidade do metal de conduzir calor"
+    ],
+    [
+     "propriedade 4",
+     "densidade: massa por unidade de volume do metal"
+    ],
+    [
+     "propriedade 5",
+     "resistência tênsil: capacidade do material de resistir a forças quando esticado"
+    ]
+   ]
+  },
+  "pista": "Vá eixo por eixo, cinco vezes, e em cada um pergunte só uma coisa: o círculo vazado do alumínio é o mais próximo do centro (o menor de todos) ou o mais afastado (o maior de todos)? Depois compare essa resposta com o que o enunciado pede naquele eixo.",
+  "passos": [
+   {
+    "faz": "Anote o que o enunciado quer em cada eixo",
+    "conta": "quer o MENOR nas propriedades 1 e 4 | quer o MAIOR nas propriedades 2, 3 e 5",
+    "porque": "O texto diz, com essas palavras, que são desejáveis os menores valores possíveis das propriedades 1 e 4 e os maiores valores possíveis das propriedades 2, 3 e 5. Ser vantajoso num eixo é ser o melhor dos cinco metais naquele critério, não só estar bem colocado.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Olhe o eixo 4, da densidade",
+    "conta": "o círculo do alumínio é o mais perto do centro; as quatro bolinhas vermelhas estão todas mais afastadas",
+    "porque": "No eixo da densidade o ponto do alumínio é o mais interno de todos, ou seja, é o de menor valor. Como nesse eixo o enunciado quer o menor, o alumínio é o mais vantajoso na propriedade 4.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Olhe o eixo 1, da temperatura de fusão",
+    "conta": "existe uma bolinha vermelha mais perto do centro do que o círculo do alumínio",
+    "porque": "Nesse eixo também se quer o menor valor, mas há outro metal que funde a uma temperatura mais baixa que a do alumínio: o ponto dele fica entre o centro e o do alumínio. Então o alumínio não é o mais vantajoso na propriedade 1.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Olhe os eixos 2, 3 e 5",
+    "conta": "nos três o alumínio está em posição intermediária ou baixa, nunca é o ponto mais afastado do centro",
+    "porque": "Nesses três eixos se quer o maior valor. Nos eixos 2 e 3 o ponto mais externo é o do cobre, e no eixo 5 o alumínio aparece bem perto do centro. Em nenhum dos três o alumínio ganha.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Junte o resultado dos cinco eixos",
+    "conta": "vence em 1 eixo só, o da propriedade 4",
+    "porque": "Dos cinco critérios, o alumínio é o melhor apenas no da densidade: alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — o alumínio é o mais vantajoso na propriedade 4, apenas.",
+  "checagem": "Conte pelo avesso. Se o alumínio vencesse em dois eixos, a resposta teria duas propriedades (alternativas A ou B). Procure no desenho um segundo eixo em que o círculo vazado seja o extremo, para dentro ou para fora: não existe. Com um eixo vencedor só, sobram as alternativas C, D e E, e entre essas o eixo vencedor é o 4.",
+  "erradas": {
+   "A": "Tomar a frase de abertura da questão (o alumínio é valorizado por ter baixa densidade e baixa temperatura de fusão) como se dissesse que ele tem o menor valor dos cinco metais nas duas propriedades. Baixa não quer dizer a mais baixa de todas: no eixo 1 há um metal cujo ponto está mais perto do centro que o do alumínio.",
+   "B": "Quem marca B vê no eixo 3 o bico mais comprido da figura azul do alumínio e acha que ele é o maior ali. Na condutividade térmica, porém, a bolinha vermelha do cobre fica mais longe do centro que o círculo do alumínio: o alumínio é o segundo, não o melhor. Só o eixo 4 é dele.",
+   "D": "Trocar os eixos 1 e 4 de lugar na hora de ler o radar. O eixo da temperatura de fusão é o de cima à esquerda e o da densidade é o de baixo; o alumínio ganha no de baixo, não no de cima.",
+   "E": "Quem marca E toma o eixo 3, onde a figura azul do alumínio tem o bico mais comprido, como vitória dele e esquece o eixo 4. Na condutividade térmica o cobre está mais longe do centro; o único eixo em que o alumínio é o melhor dos cinco é o 4, o da densidade."
+  },
+  "armadilha": "Ler a frase de abertura (baixa densidade e baixa temperatura de fusão) como se o alumínio fosse o menor dos cinco nas duas e marcar a alternativa A: no eixo 1 uma bolinha vermelha fica mais perto do centro que o alumínio.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Em quais propriedades o alumínio é o melhor dos cinco metais, segundo o critério do projeto.",
+   "chave": "Aplicar o critério de cada eixo (menor em 1 e 4, maior em 2, 3 e 5) e ver em quais o alumínio vence.",
+   "cuidado": "O critério muda no meio: menor valor vence nas propriedades 1 e 4, maior nas 2, 3 e 5. Baixa não é a mais baixa."
+  }
+ },
+ "1253193c": {
+  "antes": {
+   "texto": "No gráfico de setores, a roda inteira representa o total e vale 360°. Cada categoria recebe um pedaço proporcional ao tamanho dela: se uma categoria é um nono do total, o ângulo dela é um nono de 360°. Então a conta tem dois tempos: descobrir que fração do estoque é do tipo A e aplicar essa fração aos 360°.",
+   "formulas": [
+    "total = soma de todas as categorias",
+    "ângulo do setor = (quantidade da categoria/total) × 360°"
+   ],
+   "simbolos": [
+    [
+     "°",
+     "grau, a unidade de medida de ângulo; a volta completa tem 360°"
+    ],
+    [
+     "setor",
+     "o pedaço da pizza, limitado por dois raios e por um pedaço da circunferência"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Some o estoque todo",
+    "conta": "16 + 64 + 40 + 24 = 144 peças",
+    "porque": "A pizza inteira representa o estoque completo. Sem saber quantas peças existem ao todo não há como saber o quanto o tipo A representa.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache a fração do tipo A",
+    "conta": "16/144 → 1/9",
+    "porque": "Dividir a quantidade do tipo A pelo total dá a fração do círculo que cabe a ele. Simplificando: 16 e 144 são divisíveis por 16, e 144/16 = 9.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Aplique a fração à volta completa",
+    "conta": "1/9 × 360° → 360°/9 → 40°",
+    "porque": "A volta inteira vale 360° e representa o estoque total. Se o tipo A é um nono do total, o setor dele é um nono da volta.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confira pela regra de três",
+    "conta": "x/360° = 16/144 → x = 360° × 16/144 → x = 40°",
+    "porque": "Peças e graus são diretamente proporcionais: o dobro de peças ocupa o dobro de ângulo. Chamando de x o ângulo do tipo A, a regra de três é o mesmo cálculo escrito de outro jeito e confirma 40°, alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 40°.",
+  "checagem": "Calcule os outros três setores e veja se a pizza fecha: tipo B = 64/144 × 360° = 160°, tipo C = 40/144 × 360° = 100° e tipo D = 24/144 × 360° = 60°. Somando tudo: 40 + 160 + 100 + 60 = 360°.",
+  "erradas": {
+   "B": "Um setor de 46° seria 46/360 × 144 = 18,4 peças; o tipo A tem 16.",
+   "C": "Um setor de 38° seria 38/360 × 144 = 15,2 peças; o tipo A tem 16.",
+   "D": "Um setor de 42° seria 42/360 × 144 = 16,8 peças; o tipo A tem 16.",
+   "E": "Um setor de 44° seria 44/360 × 144 = 17,6 peças; o tipo A tem 16."
+  },
+  "armadilha": "Estimar o setor no desenho: as alternativas ficam a 2° umas das outras, e a olho 40° e 42° (alternativa D) não se distinguem. Só a conta decide: 16/144 de 360° = 40°.",
+  "essencial": {
+   "pede": "O ângulo do setor das peças do tipo A em um gráfico de setores.",
+   "chave": "Ângulo = fração do total vezes 360°: 16/144 = 1/9, e 1/9 de 360° = 40°.",
+   "cuidado": "As alternativas variam de 2° em 2°; um erro na soma do total (144 peças) já troca a resposta."
+  }
+ },
+ "8cc4b715": {
+  "antes": {
+   "texto": "São dois gráficos diferentes e cada alternativa fala de um deles. O de cima traz a taxa de desocupação, que é a porcentagem de gente sem trabalho, medida em %. O de baixo traz o número de trabalhadores com carteira assinada, medido em milhões de pessoas. Misturar os dois é o erro central da questão. Vale separar duas ideias: diferença absoluta é subtrair dois valores; variação percentual é comparar essa diferença com o valor de partida.",
+   "formulas": [
+    "diferença absoluta = valor final − valor inicial",
+    "média de 3 valores = soma/3"
+   ],
+   "simbolos": [
+    [
+     "taxa de desocupação",
+     "a porcentagem das pessoas que procuram trabalho e não encontram"
+    ],
+    [
+     "%",
+     "por cento: quantos de cada 100"
+    ],
+    [
+     "ponto percentual",
+     "a diferença entre duas porcentagens; de 11,3 % para 12 % são 0,7 ponto percentual"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Separe o que cada gráfico mede",
+    "conta": "2012: 7,4% e 34,3 | 2013: 7,1% e 35,4 | 2014: 6,8% e 36,6 | 2015: 8,5% e 35,7 | 2016: 11,3% e 34,3 | 2017: 12% e 33,2",
+    "porque": "Em cada ano, o primeiro número é a taxa de desocupação do gráfico de cima (em %) e o segundo é o número de trabalhadores com carteira assinada do gráfico de baixo (em milhões). As alternativas trocam de gráfico de propósito; com a unidade ao lado, não se aplica porcentagem onde se fala de pessoas.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Teste a alternativa B, que fala de empregos formais",
+    "conta": "36,6 − 33,2 = 3,4 milhões",
+    "porque": "Carteira assinada no setor privado é o gráfico de baixo. De 2014, com 36,6 milhões, para 2017, com 33,2 milhões, o número caiu, e a diferença é de 3,4 milhões de trabalhadores, exatamente o que a alternativa afirma.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Teste a alternativa A",
+    "conta": "35,4 − 34,3 = 1,1 | 36,6 − 35,4 = 1,2",
+    "porque": "De 2012 para 2013 o aumento foi de 1,1 milhão e de 2013 para 2014 foi de 1,2 milhão. Como 1,1 e 1,2 são diferentes, 'idêntico de um ano a outro' não se sustenta.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Teste as alternativas C e D, que falam em porcentagem",
+    "conta": "12 − 7,4 = 4,6 | 12 − 11,3 = 0,7",
+    "porque": "Esses dois números existem no gráfico de cima, mas são diferenças da taxa de DESOCUPAÇÃO, em pontos percentuais. A alternativa C os apresenta como aumento de emprego e a alternativa D inverte o sentido: de 2016 para 2017 a desocupação subiu.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Teste a alternativa E",
+    "conta": "(7,4 + 7,1 + 6,8)/3 → 21,3/3 → 7,1%",
+    "porque": "A média de três anos é a soma dos três dividida por 3, e dá 7,1%; o 6,8% é só o valor de 2014. Sobra a alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — queda de 3,4 milhões de trabalhadores com emprego formal entre 2014 e 2017.",
+  "checagem": "Compare com o título do gráfico de baixo, que fala em perder 1 milhão de empregos formais por ano. De 2014 a 2017 são três anos, o que daria cerca de 3 milhões, e a conta exata deu 3,4 milhões: mesma ordem de grandeza.",
+  "erradas": {
+   "A": "Supõe, sem conferir barra por barra, que os degraus de 2012 a 2014 foram iguais. Eles foram de 1,1 milhão e depois de 1,2 milhão, e um único degrau diferente já derruba a afirmação.",
+   "C": "Pega o 4,6 que aparece ao subtrair as taxas de desocupação de 2012 e 2017 (12 − 7,4) e o apresenta como aumento no número de empregados. Esse 4,6 é um aumento do DESEMPREGO, em pontos percentuais, e no gráfico de baixo o emprego formal caiu no período.",
+   "D": "Usa o 0,7 da diferença entre as taxas de 2016 e 2017 (12 − 11,3) com o sentido trocado. A desocupação subiu 0,7 ponto percentual nesse intervalo, então o número de pessoas sem emprego aumentou, não diminuiu.",
+   "E": "Confunde média com valor isolado, tomando o 6,8% de 2014 como se fosse a média de 2012 a 2014. A média dos três anos é (7,4 + 7,1 + 6,8)/3 = 7,1%."
+  },
+  "armadilha": "Tomar o 4,6 do gráfico de cima (12 − 7,4) como aumento de pessoas empregadas e marcar a alternativa C: é aumento da desocupação, em pontos percentuais, e no gráfico de baixo o emprego formal caiu.",
+  "essencial": {
+   "pede": "A afirmação correta sobre os dados dos gráficos de desocupação e de emprego formal.",
+   "chave": "Separar o que cada gráfico mede e testar cada letra com o gráfico e a unidade certos.",
+   "cuidado": "Os números em pontos percentuais do gráfico de cima aparecem nas letras como se fossem aumento de pessoas empregadas."
+  }
+ },
+ "P37bafd0": {
+  "antes": {
+   "texto": "O gráfico dá a emissão de cada ano, não o acumulado: em 1950 a altura da curva diz quantos bilhões de toneladas saíram naquele ano sozinho. Para achar o total de um período, é preciso somar os valores de todos os anos. Somar ano a ano é a mesma coisa que calcular a área da região embaixo da curva, entre as duas datas. Como entre 1950 e 1990 a curva sobe quase em linha reta, essa região é praticamente um trapézio.",
+   "formulas": [
+    "área do trapézio = (base maior + base menor)/2 × altura",
+    "total acumulado ≈ (valor em 1950 + valor em 1990)/2 × número de anos"
+   ],
+   "simbolos": [
+    [
+     "CO₂",
+     "gás carbônico. Aqui só interessa a quantidade emitida, medida em bilhões de toneladas por ano"
+    ],
+    [
+     "≈",
+     "aproximadamente igual a"
+    ]
+   ]
+  },
+  "pista": "Antes de qualquer conta, pergunte-se o que significa o total entre 1950 e 1990 num gráfico que mostra a emissão de cada ano. Depois leia no eixo vertical a altura da curva em 1950 e em 1990, as duas datas marcadas pelas linhas tracejadas verticais.",
+  "passos": [
+   {
+    "faz": "Leia a altura da curva nas duas datas",
+    "conta": "1950: ≈ 5 | 1990: ≈ 23",
+    "porque": "São os valores onde as duas linhas tracejadas verticais cruzam a curva, em bilhões de toneladas por ano. Em 1950 a curva está na marca de 5 do eixo vertical; em 1990, pouco acima de 20.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Conte quantos anos tem o intervalo",
+    "conta": "1990 − 1950 = 40 anos",
+    "porque": "É a largura da faixa destacada no gráfico e também quantas parcelas anuais serão somadas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use a média das duas pontas como emissão média",
+    "conta": "(5 + 23)/2 = 14",
+    "porque": "O total dos 40 anos é a soma das emissões de cada ano, que é a área embaixo da curva entre 1950 e 1990. Como a curva sobe quase em linha reta, essa área é um trapézio, e a média das duas pontas vale como emissão média do período.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Multiplique pela quantidade de anos",
+    "conta": "14 × 40 = 560",
+    "porque": "Emissão média por ano vezes o número de anos dá o total emitido no período, em bilhões de toneladas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escolha o intervalo pedido",
+    "conta": "300 < 560 < 800",
+    "porque": "A questão pede entre que valores está o total: 560 fica entre 300 e 800, a alternativa D.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — o total está entre 300 e 800 bilhões de toneladas (a estimativa dá cerca de 560)",
+  "checagem": "Monte dois limites grosseiros, sem usar trapézio. Se a emissão tivesse ficado os 40 anos inteiros no valor baixo de 1950, o total seria 40 × 5 = 200. Se tivesse ficado os 40 anos no valor alto de 1990, seria 40 × 23 = 920. O total verdadeiro está obrigatoriamente entre 200 e 920, e o único intervalo das alternativas que acomoda um valor no meio dessa faixa é 300 a 800.",
+  "erradas": {
+   "A": "Quem leu apenas a altura da curva em 1950 (cerca de 5) e entregou esse número como se fosse o total do período. Esse valor é a emissão de um único ano, e o período tem 40 anos a somar.",
+   "B": "Quem somou as duas leituras das pontas, 5 + 23 = 28, e parou. Faltou multiplicar pelos 40 anos: somar duas pontas não soma os anos do meio.",
+   "C": "Quem supôs que a emissão ficou parada no valor de 1950 durante os 40 anos: 40 × 5 = 200, que cai entre 100 e 300. Isso ignora que a curva sobe de 5 para 23 ao longo do período.",
+   "E": "Quem supôs que a emissão ficou o tempo todo no valor de 1990: 40 × 23 = 920, que cai entre 800 e 1 000. Esse é o limite máximo possível, não o total: nos primeiros anos do período a emissão era bem menor."
+  },
+  "armadilha": "Tomar a emissão de um ano pelo total, como os cerca de 23 bilhões de toneladas de 1990, leva à alternativa B (entre 5 e 100); o total dos 40 anos é a área embaixo da curva, cerca de 560.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Entre quais valores está o total de CO2 emitido entre 1950 e 1990.",
+   "chave": "Total é área sob a curva: média das duas pontas (14) vezes 40 anos, o que dá cerca de 560.",
+   "cuidado": "A curva dá emissão por ano; ler o valor de um ano ou só somar as pontas não dá o total do período."
+  }
+ },
+ "P7686090": {
+  "antes": {
+   "texto": "São dois gráficos e nenhuma alternativa se resolve com apenas um deles. O primeiro dá o total de bois abatidos em cada trimestre, em milhões de cabeças. O segundo dá só a divisão entre machos e fêmeas, em porcentagem, e porcentagem não é quantidade. Para saber quantas fêmeas foram abatidas, multiplique o total daquele trimestre pela porcentagem de fêmeas daquele mesmo trimestre.",
+   "formulas": [
+    "quantidade de fêmeas = total do trimestre × porcentagem de fêmeas/100",
+    "diferença entre machos e fêmeas = total × (porcentagem de machos − porcentagem de fêmeas)/100"
+   ],
+   "simbolos": [
+    [
+     "I, II, III, IV",
+     "algarismos romanos indicando os trimestres: I é o primeiro trimestre do ano"
+    ],
+    [
+     "%",
+     "por cento: 46,2 % de um total é esse total multiplicado por 0,462"
+    ],
+    [
+     "milhões de cabeças",
+     "a unidade do primeiro gráfico; 9,30 quer dizer 9 300 000 animais abatidos"
+    ]
+   ]
+  },
+  "pista": "Para cada alternativa, faça o mesmo par de leituras: o total daquele trimestre no primeiro gráfico e a porcentagem no segundo. Só depois multiplique. Comece pela alternativa que cita um número fácil de testar, a de 2024.",
+  "passos": [
+   {
+    "faz": "Leia os dois gráficos no primeiro trimestre de 2024",
+    "conta": "total = 9,30 milhões | fêmeas = 46,2% | machos = 53,8%",
+    "porque": "O primeiro gráfico marca 9,30 no último ponto, que é o trimestre I de 2024. O segundo marca 46,2 para a curva das fêmeas no mesmo trimestre. Os dois gráficos estão alinhados pelo mesmo eixo de trimestres.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Teste a alternativa D",
+    "conta": "0,462 × 9,30 = 4,2966 milhões ≈ 4,3 milhões",
+    "porque": "Aplicar a porcentagem de fêmeas ao total daquele trimestre dá a quantidade de fêmeas. O resultado coincide com o que a alternativa afirma.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Derrube a alternativa B",
+    "conta": "0,448 × 7,44 = 3,33",
+    "porque": "No trimestre I de 2023 o total foi 7,44 milhões e as fêmeas foram 44,8%: cerca de 3,33 milhões, não 2. Dois milhões seriam só 26,9% do total.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Derrube a alternativa A",
+    "conta": "2023: (55,2 − 44,8)% de 7,44 = 0,104 × 7,44 = 0,77 milhão | 2019: (53,4 − 46,6)% de 7,93 = 0,068 × 7,93 = 0,54 milhão",
+    "porque": "A diferença entre machos e fêmeas se calcula com a diferença das porcentagens aplicada ao total. Em 2023 a diferença é maior que em 2019, e a alternativa afirma o contrário.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Derrube as alternativas C e E",
+    "conta": "2021: 0,264 × 6,60 = 1,74 milhão | 2022: 0,210 × 7,01 = 1,47 milhão | fêmeas 2019: 0,466 × 7,93 = 3,70 milhões | fêmeas 2024: 4,30 milhões",
+    "porque": "Na alternativa C, nem as porcentagens (26,4 contra 21,0 pontos) nem as quantidades coincidem. Na alternativa E, as porcentagens de fêmeas são quase iguais (46,6% e 46,2%), mas os totais são bem diferentes (7,93 e 9,30), então as quantidades também são.",
+    "tipo": "eliminar"
+   }
+  ],
+  "resposta": "Alternativa D — no primeiro trimestre de 2024 foram abatidas aproximadamente 4,3 milhões de fêmeas (0,462 × 9,30 = 4,2966)",
+  "checagem": "Faça por estimativa grosseira: 46,2 % é quase a metade, e metade de 9,30 seria 4,65. A quantidade de fêmeas tem de ficar um pouco abaixo disso, e 4,30 fica. Já os 2 milhões da alternativa B corresponderiam a só 26,9 % do total de 2023, enquanto o gráfico mostra 44,8 %.",
+  "erradas": {
+   "A": "Sai de olhar só o primeiro gráfico: em 2023 o total (7,44 milhões) é menor que em 2019 (7,93), e parece que a diferença também diminui. Mas a distância entre as curvas cresceu: 55,2 − 44,8 = 10,4 pontos em 2023 contra 53,4 − 46,6 = 6,8 em 2019; em cabeças, 0,104 × 7,44 ≈ 0,77 milhão contra 0,068 × 7,93 ≈ 0,54 milhão.",
+   "B": "Em 2023 o total foi 7,44 milhões e as fêmeas, 44,8%: 0,448 × 7,44 ≈ 3,33 milhões, não 2.",
+   "C": "Confundir curvas próximas com diferenças iguais: em 2021 e 2022 as duas curvas ficam na mesma região do gráfico, mas 63,2 − 36,8 = 26,4 pontos e 60,5 − 39,5 = 21,0 pontos não são iguais. Em cabeças a distância é ainda mais diferente: 1,74 milhão contra 1,47 milhão.",
+   "E": "Olhar só o segundo gráfico, onde a porcentagem de fêmeas é realmente quase a mesma nos dois trimestres (46,6 % em 2019 e 46,2 % em 2024), e esquecer que o total subiu de 7,93 para 9,30 milhões. As quantidades são 3,70 milhões contra 4,30 milhões."
+  },
+  "armadilha": "O segundo gráfico é de porcentagem, não de quantidade. Porcentagem quase igual com totais diferentes dá quantidades bem diferentes, e é exatamente isso que separa a alternativa D da alternativa E.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Qual afirmação é correta, combinando o total de abates e a participação de fêmeas nos dois gráficos.",
+   "chave": "Quantidade de fêmeas = porcentagem de fêmeas × total do trimestre; testar cada afirmação.",
+   "cuidado": "O segundo gráfico é de porcentagem: porcentagem parecida com totais diferentes dá quantidades diferentes."
+  }
+ },
+ "132d6e89": {
+  "antes": {
+   "texto": "Moda é o que mais se repete numa lista. Quando os dados estão separados em faixas, a moda é a FAIXA que guarda mais elementos. Aqui cada linha do gráfico é um estado (são 26 estados mais o Distrito Federal, 27 linhas). Em cada linha, o começo da seta marca o valor de 2005 e a bolinha verde marca o valor de 2015.",
+   "formulas": [
+    "moda = a faixa que contém o maior número de estados",
+    "faixa 1: de 0 a 5 | faixa 2: de 5 a 10 | faixa 3: de 10 a 15",
+    "faixa 4: de 15 a 20 | faixa 5: de 20 a 25 | faixa 6: de 25 a 30"
+   ],
+   "simbolos": [
+    [
+     "moda",
+     "o valor que aparece mais vezes; com os dados agrupados, é a faixa com mais elementos"
+    ],
+    [
+     "a cada mil nascidos vivos",
+     "taxa: quantos bebês nasceram com a doença em cada grupo de 1 000 bebês nascidos"
+    ],
+    [
+     "intervalo 1",
+     "a primeira faixa da classificação, de 0 até 5 casos por mil nascidos vivos"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Monte as seis faixas",
+    "conta": "faixa 1: 0 a 5 | faixa 2: 5 a 10 | faixa 3: 10 a 15 | faixa 4: 15 a 20 | faixa 5: 20 a 25 | faixa 6: 25 a 30",
+    "porque": "O enunciado diz 6 intervalos de 5 unidades começando em zero. Cada faixa termina onde a seguinte começa, e juntas cobrem de 0 a 30, que é todo o eixo do gráfico.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Decida o que você vai contar",
+    "conta": "",
+    "porque": "A moda não é o maior número de casos: é a faixa mais cheia. O que entra na contagem é cada estado, uma vez por ano. São 27 linhas no gráfico, então as contagens de cada ano têm de somar 27.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Leia 2005 pelos começos das setas",
+    "conta": "26 estados começam entre 0 e 5 | só o MS começa perto de 7",
+    "porque": "A seta sai do valor de 2005 e chega no de 2015. Quem manda em 2005 é a ponta de trás da seta, encostada à esquerda do gráfico em quase todas as linhas.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Escolha a moda de 2005",
+    "conta": "26 > 1",
+    "porque": "26 é maior que 1, e nenhuma outra faixa tem estado nenhum em 2005.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Leia 2015 pelas bolinhas verdes",
+    "conta": "faixa 1: 3 bolinhas (PI, RN e MA) | faixa 2: 14 bolinhas (do BA até o MT, mais o AL) | faixa 3: 5 | faixa 4: 4 | faixa 5: 1",
+    "porque": "A seta chega no valor de 2015, então o que conta aqui é a bolinha verde. O bloco mais numeroso parou entre 5 e 10 casos por mil, a faixa 2. A bolinha do PI cai em cima do traço do 5, e as de PA e SE em cima do traço do 10: mesmo mudando essas três de faixa, a faixa 2 fica com pelo menos 12 estados e continua a mais cheia.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Escolha a moda de 2015 e junte as duas",
+    "conta": "14 > 5 > 4 > 3 > 1",
+    "porque": "A faixa 2 tem mais estados: é a moda de 2015. A pergunta pede primeiro a moda de 2005 e depois a de 2015: 1 e 2, alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — intervalo 1 em 2005 e intervalo 2 em 2015.",
+  "checagem": "Some as contagens de 2015 e veja se fecham o total de linhas: 3 na faixa 1, 14 na faixa 2, 5 na faixa 3, 4 na faixa 4 e 1 na faixa 5, o que dá 3 + 14 + 5 + 4 + 1 = 27, que são os 26 estados mais o Distrito Federal. E repare que 14 já é mais da metade de 27, ou seja, nenhuma outra faixa tem como superá-la.",
+  "erradas": {
+   "B": "Vem de trocar moda por valor máximo nos dois anos: em 2005 olha o estado que começa mais à direita (MS, perto de 7, faixa 2) e em 2015 olha a bolinha que foi mais longe (MS, acima de 20, faixa 5). Os dois números são recordes de um único estado, não as faixas mais cheias.",
+   "C": "Em 2005, a moda não é a faixa 3: nenhum estado começa entre 10 e 15, e 26 começam na faixa 1. Em 2015, a faixa 4 tem só 4 bolinhas (RS, ES, RJ e AC), contra 14 na faixa 2.",
+   "D": "Acerta 2005 (faixa 1) e erra 2015 escolhendo o grupo visualmente mais chamativo: as quatro setas compridas do topo (RS, ES, RJ e AC) terminam entre 17 e 20 casos por mil, na faixa 4. São só 4 estados contra os 14 da faixa 2.",
+   "E": "Em 2005 só o MS começa na faixa 2; os outros 26 estados começam na faixa 1, que é a moda. Em 2015 a faixa 4 tem só 4 bolinhas (RS, ES, RJ e AC), contra 14 na faixa 2."
+  },
+  "armadilha": "Tomar a moda como o maior valor: o MS começa na faixa 2 em 2005 e vai acima de 20 em 2015 (faixa 5), o que leva à alternativa B (2 e 5); moda é a faixa com mais estados: faixa 1 em 2005 e faixa 2 em 2015.",
+  "essencial": {
+   "pede": "Os intervalos da moda dos casos de sífilis congênita nos estados em 2005 e em 2015.",
+   "chave": "Moda é a faixa com mais estados: contar estados por faixa, com o começo das setas em 2005 e as bolinhas em 2015.",
+   "cuidado": "O olho vai para as setas compridas e para a bolinha mais à direita, que são exceções, não a faixa mais cheia."
+  }
+ },
+ "E0200cd3": {
+  "antes": {
+   "texto": "Num gráfico de linhas, cada ponto marcado tem uma altura, e essa altura é o valor daquele ano. Aqui são 3 linhas de cores diferentes, uma por país, e a pergunta é sobre o total dos 3 juntos. Acréscimo percentual não é a razão entre os dois totais: é o quanto o total cresceu, comparado com o valor de onde ele partiu. Um total que vai de 100 para 177 virou 177 % do que era, mas o acréscimo foi de 77 %.",
+   "formulas": [
+    "acréscimo = valor novo − valor antigo",
+    "acréscimo percentual = (acréscimo/valor antigo) × 100%"
+   ],
+   "simbolos": [
+    [
+     "%",
+     "por cento: quantas partes de cada 100 partes"
+    ],
+    [
+     "≈",
+     "aproximadamente igual a — usado porque os valores são lidos de olho no gráfico"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Leia os três valores na coluna de 1625",
+    "conta": "62 + 30 + 41 ≈ 133 milhões",
+    "porque": "Na vertical de 1625, a linha laranja (França) está um pouco acima da marca de 60 milhões; a linha azul (Reino Unido) está entre 20 e 40 milhões, mais perto de 30; a linha rosa (Alemanha) está praticamente sobre a linha tracejada de 40 milhões, por volta de 41. Como os valores são lidos de olho, cada um pode variar uns 2 milhões, e isso não muda a conclusão.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Leia os três valores na coluna de 1675",
+    "conta": "88 + 84 + 56 ≈ 228 milhões",
+    "porque": "Em 1675 a linha azul já passou da marca de 80 milhões e está por volta de 88, sem chegar à de 100; a laranja fica logo abaixo dela, pouco acima de 80; a rosa está entre 40 e 60, mais perto de 56. É o ano em que a azul cruza a laranja, então essas duas quase se encostam — a rosa continua bem mais embaixo.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Descubra de quanto foi o crescimento, em milhões",
+    "conta": "228 − 133 = 95 milhões",
+    "porque": "Acréscimo é a diferença entre o total novo e o total antigo. Ainda não é a resposta, porque a pergunta pede em porcentagem.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Compare esse crescimento com o total de 1625",
+    "conta": "95/133 ≈ 0,71 → 0,71 × 100% = 71%",
+    "porque": "A porcentagem de acréscimo sempre se mede em cima do valor de partida, que aqui é o total de 1625. Dividir por 133 responde: os 95 milhões representam que fatia dos 133 milhões iniciais.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Veja em qual faixa das alternativas esse valor cai",
+    "conta": "25% < 71% < 120%",
+    "porque": "As alternativas são faixas, não números exatos, justamente porque a leitura do gráfico é aproximada. Mesmo variando um pouco cada leitura, o resultado continua folgadamente dentro dessa faixa.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — acréscimo entre 25 % e 120 % (perto de 70 %)",
+  "checagem": "Arredonde bem grosso e veja se a faixa aguenta: de cerca de 130 milhões para cerca de 230 milhões. O total cresceu 100 em cima de 130, ou seja, quase 80 %, e não chegou a dobrar (dobrar seria 260 milhões, um acréscimo de 100 %). Qualquer leitura razoável das três linhas cai entre 50 % e 90 %, e só a faixa de 25 % a 120 % aceita isso.",
+  "erradas": {
+   "A": "Acréscimo acima de 200% significa mais que triplicar: o total de 1675 teria de passar de 133 × 3 = 399 milhões. No gráfico, nenhum dos três países chega a 90 milhões em 1675, então a soma fica abaixo de 3 × 90 = 270 milhões (a leitura dá cerca de 228).",
+   "B": "228/133 ≈ 1,71 quer dizer que o total virou 171% do que era, e 171% cai dentro da faixa de 120% a 200%. Mas crescer até 171% do valor antigo é um acréscimo de 171% − 100% = 71%. A razão e o acréscimo são coisas diferentes.",
+   "C": "12 % a 25 % exigiria um total de 1675 entre 133 × 1,12 ≈ 149 e 133 × 1,25 ≈ 166 milhões. O gráfico dá cerca de 228 milhões.",
+   "D": "Abaixo de 12%, o total de 1675 ficaria abaixo de 133 × 1,12 ≈ 149 milhões. O gráfico dá cerca de 228, um acréscimo de 228/133 − 1 ≈ 0,71, ou 71%."
+  },
+  "armadilha": "Dividir 228 por 133 dá 1,71, ou 171%, que cai na faixa da alternativa B; mas 171% é o total novo comparado com o antigo, e o acréscimo é 171% − 100% = 71%.",
+  "essencial": {
+   "pede": "O acréscimo percentual do total de livros dos três países de 1625 a 1675.",
+   "chave": "Ler os três países nos dois anos, somar, e medir o acréscimo sobre o total de 1625 (95/133).",
+   "cuidado": "A razão 228/133 ≈ 1,71 (171%) não é o acréscimo: é preciso descontar os 100% iniciais, o que dá cerca de 71%."
+  },
+  "quadro": []
+ },
+ "Pc66b793": {
+  "antes": {
+   "texto": "Este gráfico tem dois eixos verticais diferentes, um de cada lado, e isso é a alma da questão. A linha vermelha se lê no eixo da esquerda (custo, de 0 a 1 000) e a linha verde se lê no eixo da direita (densidade energética, de 0 a 500). A mesma altura no desenho significa números diferentes em cada eixo. Além disso, as duas grandezas são \"por unidade\": custo por kWh e Wh por litro. Para achar o total, você multiplica em um caso e divide no outro — quem decide é a unidade.",
+   "formulas": [
+    "custo total = custo por kWh × quantidade de kWh",
+    "volume = energia total/densidade energética",
+    "1 kWh = 1 000 Wh"
+   ],
+   "simbolos": [
+    [
+     "kWh (quilowatt-hora)",
+     "unidade de energia; uma bateria \"de 30 kWh\" armazena 30 kWh de energia"
+    ],
+    [
+     "Wh (watt-hora)",
+     "unidade de energia mil vezes menor que o kWh: 1 kWh = 1 000 Wh"
+    ],
+    [
+     "Wh/L (watt-hora por litro)",
+     "densidade energética: quanta energia cabe em cada litro de bateria"
+    ],
+    [
+     "dólares por kWh",
+     "quanto custa cada kWh de capacidade da bateria"
+    ]
+   ]
+  },
+  "pista": "Procure no gráfico só o ano de 2022, nas duas linhas, e anote os dois números com a escala certa: a vermelha na régua da esquerda, a verde na régua da direita. Os valores de 2009 que o enunciado oferece não entram em conta nenhuma. Depois escreva as unidades ao lado de cada número e deixe que elas digam se é para multiplicar ou dividir.",
+  "passos": [
+   {
+    "faz": "Leia o custo projetado para 2022 na escala da esquerda",
+    "conta": "custo ≈ 140 dólares por kWh",
+    "porque": "A ponta tracejada da linha vermelha em 2022 está entre as marcas de 100 e 200 do eixo vermelho, um pouco abaixo do meio, perto de 140. Essa é a régua certa, porque o eixo da esquerda é justamente o do custo.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Leia a densidade energética projetada para 2022 na escala da direita",
+    "conta": "densidade = 400 Wh por litro",
+    "porque": "A ponta tracejada da linha verde em 2022 está exatamente na marca de 400 do eixo verde, o da direita. Usar o eixo da esquerda aqui leria 800, que é o mesmo ponto no desenho e o número errado.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Calcule o custo da bateria de 30 kWh",
+    "conta": "140 dólares/kWh × 30 kWh = 4 200 dólares",
+    "porque": "Se cada kWh custa 140 dólares e a bateria tem 30 kWh, o custo total é o preço de um kWh repetido 30 vezes. As unidades confirmam: dólares por kWh vezes kWh deixa dólares.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Passe a energia da bateria de kWh para Wh",
+    "conta": "30 kWh = 30 × 1 000 Wh = 30 000 Wh",
+    "porque": "A densidade está em Wh por litro, então a energia precisa estar em Wh para as unidades se encaixarem. Essa conversão é o motivo de o enunciado avisar que 1 kWh = 1 000 Wh.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule o volume da bateria",
+    "conta": "30 000/400 = 75 L",
+    "porque": "Se cada litro de bateria guarda 400 Wh, o número de litros é a energia total dividida pela energia de um litro. De novo as unidades conferem: Wh dividido por Wh por litro deixa litros.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 4 200 dólares e 75 litros.",
+  "checagem": "Compare com 2009, que o enunciado deu de presente. Em 2009 o custo era cerca de 950 dólares por kWh e os mesmos 30 kWh custavam 28 000 dólares; em 2022 o custo por kWh cai para cerca de um sétimo disso, e de fato 28 000/7 = 4 000 dólares, bem perto dos 4 200 achados. Para o volume: em 2009 eram 500 L para 30 kWh, e a densidade sobe de cerca de 60 Wh/L para 400 Wh/L, quase sete vezes mais; 500/6,7 ≈ 75 L. Os dois resultados batem.",
+  "erradas": {
+   "B": "Acerta o custo, mas lê a linha verde na escala da esquerda: naquele ponto o eixo vermelho marca 800, e 30 000/800 = 37,5 L. É o mesmo lugar no desenho lido na régua errada.",
+   "C": "Lê a ponta da linha vermelha um pouco baixo demais, em 120 em vez de 140 dólares por kWh: 120 × 30 = 3 600 dólares. O volume vai certo, o custo não.",
+   "D": "Lê a linha vermelha na escala da direita: ali o eixo verde marca 70, e 70 × 30 = 2 100 dólares. É a troca de régua, agora no custo.",
+   "E": "Troca a régua nas duas linhas de uma vez: custo lido na escala da direita (70 × 30 = 2 100 dólares) e densidade lida na escala da esquerda (30 000/800 = 37,5 L)."
+  },
+  "armadilha": "Ler a ponta da linha verde na escala da esquerda (800 em vez de 400 Wh/L) dá 30 000/800 = 37,5 L, a alternativa B; a linha verde se lê na escala da direita.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "O custo e o volume de uma bateria de 30 kWh em 2022, pela projeção do gráfico.",
+   "chave": "Ler cada linha na sua escala (custo à esquerda, densidade à direita) e converter 30 kWh em 30 000 Wh.",
+   "cuidado": "O gráfico tem duas escalas verticais; ler a linha na escala errada troca a resposta, e os dados de 2009 não entram."
+  },
+  "quadro": []
+ },
+ "c2d95026": {
+  "antes": {
+   "texto": "O gráfico é de barras empilhadas: cada barra é uma faixa etária e está dividida em três pedaços coloridos, um para cada forma de locomoção. A altura total da barra é a soma dos três pedaços. Só dois pedaços vêm com número escrito (o azul, de pedestre, e o verde, de motociclista); o vermelho, de ciclista, tem de ser descoberto por subtração.",
+   "formulas": [
+    "altura total da barra = pedestres + ciclistas + motociclistas",
+    "ciclistas = altura total − pedestres − motociclistas",
+    "porcentagem = (parte/total) × 100%"
+   ],
+   "simbolos": [
+    [
+     "barra empilhada",
+     "barra dividida em pedaços coloridos; a altura total é a soma dos pedaços"
+    ],
+    [
+     "menos de 30 anos",
+     "aqui são só as faixas 20-24 e 25-29; a faixa 30-34 já tem 30 anos"
+    ],
+    [
+     "%",
+     "por cento: quantos em cada 100"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Leia a altura total das quatro barras e some",
+    "conta": "70 + 60 + 70 + 50 = 250",
+    "porque": "O enunciado manda comparar com o total das quatro faixas e das três categorias. Como cada barra já empilha as três categorias, somar as quatro alturas dá todas as vítimas do ano.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache os ciclistas da faixa 20-24",
+    "conta": "70 − 25 − 26 = 19",
+    "porque": "Nessa barra estão escritos o pedaço azul (25 pedestres) e o verde (26 motociclistas). O que falta para chegar aos 70 do topo é o pedaço vermelho, que são os ciclistas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache os ciclistas da faixa 25-29",
+    "conta": "60 − 18 − 22 = 20",
+    "porque": "Mesma ideia na segunda barra: altura total 60, com 18 pedestres e 22 motociclistas escritos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte os ciclistas com menos de 30 anos",
+    "conta": "19 + 20 = 39",
+    "porque": "Quem tem menos de 30 anos está nas faixas 20-24 e 25-29. A faixa 30-34 já começa nos 30 e fica de fora.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida pelo total e passe para porcentagem",
+    "conta": "39/250 = 0,156 | 0,156 × 100 = 15,6%",
+    "porque": "A conta parte/total dá um número entre 0 e 1. Multiplicar por 100 transforma esse número em \"quantos em cada 100\".",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 15,6 %, ou seja, 39 das 250 vítimas.",
+  "checagem": "Cerque a resposta por estimativa: 10 % de 250 é 25 e 20 % de 250 é 50. Como 39 está entre 25 e 50, a resposta tem de ficar entre 10 % e 20 %. Isso já derruba 21,6 %, 27,2 % e 30 %; e 12,5 % de 250 é 31,25, que não é o 39 contado.",
+  "erradas": {
+   "B": "Vem de incluir a faixa 30-34 em \"menos de 30 anos\". Os ciclistas dessa faixa são 70 − 10 − 45 = 15, e 19 + 20 + 15 = 54; daí 54/250 = 0,216, que é 21,6%. A faixa 30-34 começa exatamente nos 30 anos e está fora do pedido.",
+   "C": "Vem de trocar o denominador: divide os 39 ciclistas pelo total só das duas faixas jovens, 70 + 60 = 130, e obtém 39/130 = 0,3, isto é, 30%. O enunciado pede a porcentagem em relação ao total das quatro faixas e das três categorias, que é 250.",
+   "D": "Os ciclistas com menos de 30 anos são 19 + 20 = 39, e 39/250 = 0,156 = 15,6%. Para dar 12,5%, seriam 0,125 × 250 = 31,25 vítimas, que nem é número inteiro.",
+   "E": "Vem de esquecer o filtro de idade e somar todos os ciclistas das quatro faixas: 19 + 20 + 15 + 14 = 68, e 68/250 = 0,272, isto é, 27,2%. O total 250 está certo; o que sobrou foram os ciclistas de 30 anos ou mais."
+  },
+  "armadilha": "Dividir os 39 ciclistas jovens só pelo total das duas faixas jovens (70 + 60 = 130) dá 30% e leva à alternativa C; o denominador é o total das quatro faixas, 250.",
+  "essencial": {
+   "pede": "A porcentagem de ciclistas com menos de 30 anos em relação ao total de vítimas do gráfico.",
+   "chave": "Achar os ciclistas por diferença em cada barra (total menos os dois outros) e dividir por 250.",
+   "cuidado": "Os ciclistas não estão escritos no gráfico; a faixa 30-34 fica fora e o denominador é o total das quatro faixas."
+  }
+ },
+ "5cc56053": {
+  "antes": {
+   "texto": "São duas faixas etárias de tamanhos diferentes, cada uma com a sua porcentagem. Quando isso acontece, as porcentagens não podem ser somadas nem ter média simples. O caminho é voltar para o número de pessoas de cada faixa, somar essas pessoas e só então calcular que porcentagem esse total representa no grupo inteiro. É o que se chama de média ponderada: o peso de cada faixa é o tamanho dela.",
+   "formulas": [
+    "p% de N = (p/100) × N",
+    "porcentagem do total = (parte/total) × 100"
+   ],
+   "simbolos": [
+    [
+     "%",
+     "por cento: quantos de cada 100"
+    ],
+    [
+     "1,5 %",
+     "em decimal, 1,5/100 = 0,015"
+    ],
+    [
+     "média ponderada",
+     "média em que cada valor pesa conforme o tamanho do grupo a que pertence"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Leia as duas porcentagens no gráfico de barras",
+    "conta": "18 a 44 anos: 1,5% | 45 anos ou mais: 0,5%",
+    "porque": "As barras dão, dentro de cada faixa etária, a porcentagem de pessoas que não estão trabalhando exclusivamente por causa do coronavírus. Cada porcentagem se refere ao tamanho da sua própria faixa.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Transforme a faixa mais nova em número de pessoas",
+    "conta": "0,015 × 60 milhões = 0,9 milhão de pessoas",
+    "porque": "1,5 % vira 0,015 em decimal. Multiplicando pelo tamanho da faixa, que é de 60 milhões, sai a quantidade de pessoas dessa faixa que pararam.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Faça o mesmo com a faixa mais velha",
+    "conta": "0,005 × 100 milhões = 0,5 milhão de pessoas",
+    "porque": "0,5 % vira 0,005. Essa faixa é bem maior, com 100 milhões de pessoas, e é por isso que uma porcentagem menor ainda produz meio milhão de pessoas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Some as pessoas das duas faixas",
+    "conta": "0,9 + 0,5 = 1,4 milhão de pessoas",
+    "porque": "A pergunta trata de todas as pessoas com 18 anos ou mais, que são a união das duas faixas. Aqui se somam pessoas, e não porcentagens.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Volte para porcentagem, agora sobre o total",
+    "conta": "1,4/160 = 0,00875 | 0,00875 × 100 = 0,875%",
+    "porque": "Porcentagem é a parte dividida pelo todo. O todo aqui são os 160 milhões de pessoas aptas a trabalhar, e multiplicar o decimal por 100 devolve o resultado em porcentagem.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — 0,875 %.",
+  "checagem": "Veja se o resultado cai onde deveria: ele tem de ficar entre 0,5 % e 1,5 %, e mais perto do 0,5 % porque a faixa de 45 anos ou mais é maior, com 100 contra 60 milhões. O valor 0,875 % cumpre as duas coisas. Conferindo por cima: 0,875 % de 160 milhões = 1,4 milhão, o mesmo número de pessoas da soma.",
+  "erradas": {
+   "A": "As pessoas paradas são 0,015 × 60 + 0,005 × 100 = 1,4 milhão, e 1,4/160 = 0,00875 = 0,875%. O valor 1,750% é o dobro disso e daria 0,0175 × 160 = 2,8 milhões de pessoas.",
+   "B": "Vem de somar direto as porcentagens do gráfico: 1,5% + 0,5% = 2%. Isso só valeria se as duas faixas tivessem o mesmo tamanho, e elas têm 60 e 100 milhões. Além disso, a porcentagem do conjunto nunca pode superar a maior das duas parcelas, que é 1,5%.",
+   "D": "0,975% exigiria 0,00975 × 160 = 1,56 milhão de pessoas paradas. São 0,9 + 0,5 = 1,4 milhão, e 1,4/160 = 0,875%.",
+   "E": "0,775% exigiria 0,00775 × 160 = 1,24 milhão de pessoas paradas. São 0,9 + 0,5 = 1,4 milhão, e 1,4/160 = 0,875%."
+  },
+  "armadilha": "Somar as porcentagens do gráfico, 1,5% + 0,5% = 2%, leva à alternativa B; as faixas têm tamanhos diferentes (60 e 100 milhões), e é preciso somar pessoas: 1,4 milhão de 160 milhões dá 0,875%.",
+  "essencial": {
+   "pede": "A porcentagem do total de aptos a trabalhar que não trabalha exclusivamente por causa do coronavírus.",
+   "chave": "Transformar cada porcentagem em pessoas da sua faixa, somar e dividir por 160 milhões.",
+   "cuidado": "Porcentagens de faixas de tamanhos diferentes não se somam: 1,5 % + 0,5 % = 2 % está errado."
+  }
+ },
+ "f4f9c01e": {
+  "antes": {
+   "texto": "Cada linha do gráfico é um estado e traz duas bolinhas: a laranja é a expectativa de vida dos homens e a azul, a das mulheres. O traço que liga as duas é a diferença entre elas — traço comprido significa diferença grande. As duas linhas verticais verdes marcam as médias do Brasil: cerca de 72,5 anos para os homens e cerca de 79,6 anos para as mulheres.",
+   "formulas": [
+    "diferença = expectativa das mulheres − expectativa dos homens",
+    "no gráfico, essa diferença é o comprimento do traço entre as duas bolinhas",
+    "uma afirmação com 'todos' cai com um único contraexemplo"
+   ],
+   "simbolos": [
+    [
+     "expectativa de vida ao nascer",
+     "quantos anos, em média, se espera que viva quem nasce naquele estado naquele ano"
+    ],
+    [
+     "UF",
+     "unidade da federação: cada um dos 26 estados e o Distrito Federal"
+    ],
+    [
+     "linha verde vertical",
+     "a média do Brasil; quem está à esquerda dela está abaixo da média e quem está à direita, acima"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Traduza o desenho antes de testar qualquer letra",
+    "conta": "",
+    "porque": "Bolinha laranja = homens, bolinha azul = mulheres, traço = diferença entre as duas. As duas linhas verdes são as médias do Brasil, uma para cada sexo, e servem de régua para as alternativas C e D.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Procure os dois traços mais compridos",
+    "conta": "76,8 − 67,2 = 9,6 | 78,5 − 69,2 = 9,3",
+    "porque": "Os valores são lidos na escala de anos do topo do gráfico, em que cada casa vale 1 ano: Alagoas vai de cerca de 67,2 a 76,8 e a Bahia de cerca de 69,2 a 78,5. São os dois traços mais compridos; depois deles vêm SE e PI, com cerca de 8,5 anos cada.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Confira a região dos dois campeões",
+    "conta": "",
+    "porque": "AL é Alagoas e BA é a Bahia, os dois no Nordeste: é exatamente o que afirma a alternativa B.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Derrube as outras quatro com um estado cada",
+    "conta": "76,5 − 68,6 = 7,9 | 7,9 < 9",
+    "porque": "Cada alternativa cai com um único estado. SC tem a bolinha laranja (cerca de 76) e a azul (cerca de 82,7) mais à direita, o que derruba a alternativa A. Quem fica colado nas duas linhas verdes é o MS, não o TO (alternativa C). O RN tem homens abaixo e mulheres acima da média (alternativa D). E o traço mais comprido do Norte, o do PA, tem cerca de 7,9 anos, menos de 9 (alternativa E).",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Escolha a única que resiste",
+    "conta": "",
+    "porque": "A alternativa B é a única afirmação que nenhum estado do gráfico contraria.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — as duas maiores diferenças entre mulheres e homens estão em Alagoas e na Bahia, ambos do Nordeste.",
+  "checagem": "Use as casas do eixo como régua, sem fazer contas: cada casa vale 1 ano. O traço de AL atravessa quase 10 casas e o da BA, pouco mais de 9. Nenhum traço dos estados do Norte (AC, AM, AP, PA, RO, RR, TO) chega a 9 casas: a mesma medição que confirma a alternativa B derruba a alternativa E.",
+  "erradas": {
+   "A": "Quem marca A confunde as duas bolinhas azuis mais à direita, de SC e do ES, que estão quase na mesma posição. A mais à direita é a de SC (cerca de 82,7 anos), e SC também tem a bolinha laranja mais à direita (cerca de 76 anos): os dois recordes são do mesmo estado.",
+   "C": "Troca o estado. Quem tem as duas bolinhas praticamente em cima das duas linhas verdes é o Mato Grosso do Sul, com cerca de 72,4 anos nos homens e 79,5 nas mulheres. O Tocantins está bem à esquerda das duas linhas, com cerca de 70,7 e 77,1 anos.",
+   "D": "É uma afirmação do tipo 'sempre que..., então...', e um único estado a derruba: o Rio Grande do Norte tem a bolinha laranja à esquerda da linha verde dos homens (abaixo do Brasil) e a azul à direita da linha verde das mulheres (acima do Brasil). Estar abaixo da média em um sexo não obriga a estar abaixo no outro.",
+   "E": "Nenhum estado do Norte passa de 9 anos: o traço mais comprido da região é o do Pará, de cerca de 68,6 a 76,5 anos, 76,5 − 68,6 = 7,9; AM e AC ficam perto de 7 anos, e RR e AP pouco acima de 5."
+  },
+  "armadilha": "Na alternativa D, quase todos os estados com homens abaixo da média do Brasil também têm mulheres abaixo; só o Rio Grande do Norte foge (homens cerca de 72,0, abaixo de 72,5, e mulheres cerca de 80,0, acima de 79,6), e um único estado basta para derrubar a afirmação.",
+  "essencial": {
+   "pede": "A afirmação correta sobre expectativa de vida de homens e mulheres por estado.",
+   "chave": "Ler a diferença como o comprimento do traço e achar os dois mais compridos; depois derrubar as outras letras.",
+   "cuidado": "A pergunta trata da diferença (comprimento do traço), não de quem vive mais (posição da bolinha)."
+  }
+ },
+ "7c919648": {
+  "antes": {
+   "texto": "O gráfico é de áreas empilhadas: em cada ano as faixas coloridas são colocadas umas sobre as outras e juntas completam 100 % da população. O que mede cada regime não é a altura em que a faixa termina, e sim a ESPESSURA dela naquele ano, isto é, a distância entre a linha de baixo e a linha de cima da faixa. Ler esse gráfico é medir espessuras.",
+   "formulas": [
+    "espessura da faixa = valor de cima − valor de baixo",
+    "dois terços do total = 66,7 %"
+   ],
+   "simbolos": [
+    [
+     "%",
+     "por cento: quantos de cada 100 habitantes"
+    ],
+    [
+     "dois terços",
+     "dividir o todo em 3 partes iguais e tomar 2 delas, ou seja, cerca de 66,7 %"
+    ],
+    [
+     "século XXI",
+     "começa em 2001; o século XX vai de 1901 a 2000"
+    ],
+    [
+     "autocracia",
+     "regime em que o poder fica concentrado numa pessoa ou num grupo pequeno, sem eleições livres"
+    ],
+    [
+     "anocracia",
+     "regime no meio do caminho entre democracia e autocracia; a legenda separa a anocracia fechada, mais autoritária, da aberta, mais próxima da democracia"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Fixe o que deve ser medido",
+    "conta": "",
+    "porque": "Num gráfico empilhado, a porcentagem de um regime em certo ano é a espessura da sua faixa, e não a altura em que ela termina. Confundir as duas coisas é o que faz várias alternativas parecerem corretas.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Siga a faixa roxa, dos regimes coloniais",
+    "conta": "",
+    "porque": "A faixa roxa é larga no século XIX, encolhe ao longo do século XX com as independências e some antes do ano 2000. No início do século XXI não há mais faixa roxa nos países com registro, que é exatamente o que a alternativa B afirma.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Meça a faixa vermelha, da autocracia, para testar a alternativa A",
+    "conta": "2/3 × 100% ≈ 66,7% | 48% < 66,7%",
+    "porque": "A faixa vermelha é mais grossa em dois momentos: no começo do gráfico, por volta de 1830, com cerca de 47 % da altura, e de novo por volta de 1975, com cerca de 48 %. Nos anos 1940 ela está fina, porque quem ocupa quase todo aquele trecho é a faixa salmão. Em nenhum ano ela chega aos 66,7 % que dois terços exigem.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Meça a faixa verde, da democracia, em 2015, para testar a alternativa C",
+    "conta": "55% < 66,7%",
+    "porque": "Em 2015 a faixa verde vai do 0 % até pouco mais da metade da altura do gráfico, algo em torno de 55 %. Dois terços seriam 66,7 %, bem acima disso.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Meça as faixas anocráticas para testar as alternativas D e E",
+    "conta": "15% < 40% | 38% < 60%",
+    "porque": "No início do século XX as duas faixas anocráticas, a salmão e a laranja, ocupam juntas cerca de 15% da altura, longe dos 40% da alternativa D. E a faixa salmão, de anocracia fechada, nunca passa de cerca de 38% de espessura e logo depois de 1950 fica fina: não chega aos 60% da alternativa E.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Escolha a afirmação que sobrevive ao teste",
+    "conta": "",
+    "porque": "A alternativa B é a única que não depende de estimar porcentagem: ela só pergunta se a faixa colonial existe ou não no ano citado, e isso o gráfico mostra sem margem para dúvida.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — no início do século XXI já não havia população sob regime político colonial nos países com registro.",
+  "checagem": "Olhe apenas para a cor roxa e percorra o eixo do tempo da direita para a esquerda: em 2015 não há roxo, em 2000 não há roxo, e é preciso voltar até por volta de 1990 para encontrar de novo uma tira roxa, já bem fina. Isso confirma a alternativa B sem medir espessura nenhuma.",
+  "erradas": {
+   "A": "A faixa vermelha, da autocracia, é mais grossa no começo do gráfico (cerca de 47% da altura) e por volta de 1975 (cerca de 48%). Em nenhum ano ela chega aos 66,7% de dois terços.",
+   "C": "Quem marca C lê, em 2015, a altura do topo da faixa laranja, perto de dois terços do gráfico, como se fosse a democracia. A democracia é só a faixa verde, que começa no 0% e vai até cerca de 55%, pouco mais da metade.",
+   "D": "Quem marca D lê as faixas anocráticas logo depois do salto de cerca de 1912, quando a salmão e a laranja juntas chegam perto de 40%. No início do século XX, por volta de 1901, as duas somam só cerca de 15% da altura.",
+   "E": "Quem marca E lê a altura em que a faixa salmão termina, perto de 60% nos anos 1920 e por volta de 1950, como se fosse a espessura dela. A espessura da faixa salmão nunca passa de cerca de 38%, e logo depois de 1950 ela despenca para uma tira fina."
+  },
+  "armadilha": "Em 2015, o topo da faixa laranja fica perto de dois terços da altura; quem lê essa altura como se fosse a democracia marca a alternativa C. A democracia é só a faixa verde, de 0% até cerca de 55%.",
+  "essencial": {
+   "pede": "A afirmação correta sobre os regimes políticos no gráfico de áreas empilhadas.",
+   "chave": "Medir a espessura das faixas (não a altura onde terminam) e testar cada alternativa.",
+   "cuidado": "Num gráfico empilhado vale a espessura da faixa; ler a altura soma sem querer os regimes que estão por baixo."
+  }
+ },
+ "E4068eb4": {
+  "antes": {
+   "texto": "A pressão arterial tem dois números: o de cima (PAS) e o de baixo (PAD). O protocolo do enunciado tem dois caminhos independentes para indicar tratamento, e basta um deles fechar. O primeiro caminho precisa de duas consultas: PAS ≥ 140 nos dois dias, ou PAD ≥ 90 nos dois dias. O segundo caminho fecha numa consulta só, se a pressão estiver bem alta: PAS ≥ 160 ou PAD ≥ 100.",
+   "formulas": [
+    "porcentagem = parte/total × 100%"
+   ],
+   "simbolos": [
+    [
+     "PAS",
+     "pressão arterial sistólica, o número de cima da pressão — no gráfico é a altura do ponto"
+    ],
+    [
+     "PAD",
+     "pressão arterial diastólica, o número de baixo — no gráfico é a posição do ponto da esquerda para a direita"
+    ],
+    [
+     "mmHg",
+     "milímetro de mercúrio, a unidade em que se mede pressão arterial"
+    ],
+    [
+     "≥",
+     "maior ou igual a: o próprio valor já conta, então 140 satisfaz PAS ≥ 140"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Separe os dois caminhos do protocolo antes de olhar os pontos",
+    "conta": "",
+    "porque": "Caminho rápido, de uma consulta só: PAS ≥ 160 ou PAD ≥ 100 em qualquer um dos dias. Caminho das duas consultas: PAS ≥ 140 nos dois dias, ou PAD ≥ 90 nos dois dias. O intervalo entre 1 e 31 de agosto é de cerca de 4 semanas, então ele cabe no intervalo de 1 a 4 semanas que o protocolo exige.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "No gráfico de 1 de agosto, veja quem fecha o caminho rápido",
+    "conta": "PAS ≥ 160: paciente 6 | PAD ≥ 100: pacientes 2 e 3",
+    "porque": "No gráfico de cima, só o ponto 6 fica acima da linha vermelha pontilhada de 160. Os pontos 2 e 3 são os únicos à direita da linha azul pontilhada de 100. Esses três já tinham indicação de tratamento na primeira consulta, sem precisar esperar.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "No gráfico de 31 de agosto, veja quem fecha o caminho rápido",
+    "conta": "PAS ≥ 160: nenhum | PAD ≥ 100: paciente 8",
+    "porque": "No gráfico de baixo, nenhum ponto passa da linha de 160. À direita da linha de 100 só está o ponto 8, que no dia 1 estava bem à esquerda da linha de 90. Ele é o primeiro nome da lista dos que só foram indicados depois da segunda consulta.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Cruze os dois gráficos pela regra PAS ≥ 140 nos dois dias",
+    "conta": "1 de agosto: 1, 2, 5, 6, 7, 9 | 31 de agosto: 2, 4, 7 | nos dois dias: 2 e 7",
+    "porque": "São os pontos que estão na linha de 140 ou acima dela em cada gráfico. Quem aparece nas duas listas fecha o critério das duas consultas. O paciente 2 já tinha indicação desde o dia 1, então o nome novo aqui é o 7.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Cruze os dois gráficos pela regra PAD ≥ 90 nos dois dias",
+    "conta": "1 de agosto: 2, 3, 9, 10 | 31 de agosto: 4, 5, 8, 10 | nos dois dias: 10",
+    "porque": "Agora são os pontos que estão na linha vertical de 90 ou à direita dela. O 9 estava entre 90 e 100 no dia 1, mas voltou para a esquerda da linha de 90 no dia 31, então ele não fecha. O 10 ficou entre 90 e 100 nos dois dias: é o terceiro nome novo.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Conte os indicados e calcule a fração pedida",
+    "conta": "3/6 = 0,5 = 50%",
+    "porque": "Indicados ao todo: 2, 3, 6, 7, 8 e 10, ou seja, 6 pacientes; desses, só 7, 8 e 10 foram indicados depois da consulta do dia 31, ou seja, 3. A pergunta diz 'entre todos os pacientes que receberam indicação de tratamento', então o total embaixo da fração é 6, e não os 10 pacientes medidos. Porcentagem é a fração vezes 100: 0,5 × 100 = 50%.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 50 % (3 dos 6 pacientes com indicação)",
+  "checagem": "Conte por eliminação, que é o caminho contrário. Ficaram sem nenhuma indicação os pacientes 1, 4, 5 e 9: nenhum deles passa de 160 ou de 100 em algum dia, nem repete PAS ≥ 140 ou PAD ≥ 90 nos dois dias. São 4 de fora, logo 10 − 4 = 6 com indicação. Desses 6, os que já tinham indicação no dia 1 são 3 (os pacientes 2, 3 e 6), então os outros 3 são novos. Metade de 6 é 3, ou seja, 50 %.",
+  "erradas": {
+   "B": "Dos 6 pacientes com indicação de tratamento (2, 3, 6, 7, 8 e 10), só 3 (7, 8 e 10) a receberam depois da consulta do dia 31: 3/6 = 50%, não 80%.",
+   "C": "Dos 6 pacientes com indicação de tratamento, só 3 (7, 8 e 10) a receberam depois da consulta do dia 31: 3/6 = 50%, não 70%.",
+   "D": "60% é 6/10: a fração dos 10 pacientes medidos que receberam indicação. É um número verdadeiro, mas responde a outra pergunta: o enunciado pede, dentro dos 6 indicados, os que só foram indicados depois do dia 31: 3/6 = 50%.",
+   "E": "Dos 6 pacientes com indicação de tratamento, só 3 (7, 8 e 10) a receberam depois da consulta do dia 31: 3/6 = 50%, não 40%."
+  },
+  "armadilha": "Dividir os 6 pacientes indicados pelos 10 medidos dá 6/10 = 60% e leva à alternativa D; a pergunta quer, dentro dos 6 indicados, os que só foram indicados depois do dia 31: 3/6 = 50%.",
+  "essencial": {
+   "pede": "A porcentagem, entre os pacientes indicados ao tratamento, dos indicados só depois do dia 31.",
+   "chave": "Separar os dois caminhos do protocolo e cruzar os dois gráficos; dividir os 3 novos pelos 6 indicados.",
+   "cuidado": "O denominador é o grupo dos indicados (6), não os 10 pacientes medidos; o paciente 9 não fecha o critério."
+  }
+ },
+ "4f5d47b0": {
+  "antes": {
+   "texto": "Esta questão tem duas partes: uma de leitura e uma de conta, e a de leitura é a que derruba. Primeiro você precisa decidir quais linhas da tabela entram na média, porque o enunciado só quer os países da América Latina, sem o Brasil. Depois é média aritmética comum: some os valores escolhidos e divida pela quantidade deles. No fim, 'diferença' quer dizer subtração: o valor do Brasil menos essa média.",
+   "formulas": [
+    "média aritmética = soma dos valores/quantidade de valores",
+    "diferença = valor maior − valor menor"
+   ],
+   "simbolos": [
+    [
+     "média aritmética",
+     "o valor que cada um teria se o total fosse repartido em partes iguais"
+    ],
+    [
+     "demais países da América Latina",
+     "os latino-americanos da tabela sem contar o Brasil: Chile, México, Peru e Costa Rica"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Escolha as linhas que entram na média",
+    "conta": "Chile 21,9 | México 20,9 | Peru 19,8 | Costa Rica 18,6",
+    "porque": "São os únicos países da América Latina na tabela além do Brasil; Índia, África do Sul, Estados Unidos, Grécia e Espanha ficam fora dela. O Brasil fica fora da média porque é o termo de comparação, não um dos \"demais países\".",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Some os quatro valores",
+    "conta": "21,9 + 20,9 + 19,8 + 18,6 = 81,2",
+    "porque": "A média começa pela soma dos valores dos quatro países escolhidos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida pela quantidade de países",
+    "conta": "81,2/4 = 20,3",
+    "porque": "São quatro países somados, então o divisor é 4. Esse 20,3 é a média de ligações spam por usuário nos demais países latino-americanos da tabela.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Faça a diferença pedida",
+    "conta": "37,5 − 20,3 = 17,2",
+    "porque": "O enunciado pede a diferença entre o número do Brasil e essa média: 37,5 − 20,3 = 17,2. É a alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 17,2 ligações spam por usuário a mais, por mês",
+  "checagem": "Veja se o 20,3 é uma média plausível: os quatro valores vão de 18,6 a 21,9, então a média tem de cair dentro desse intervalo — e cai. Depois confira pelo avesso: 4 × 20,3 = 81,2, que é exatamente a soma dos quatro países, e 20,3 + 17,2 = 37,5, o valor do Brasil.",
+  "erradas": {
+   "B": "Sai de esquecer o México: (21,9 + 19,8 + 18,6)/3 = 60,3/3 = 20,1 e 37,5 − 20,1 = 17,4. Os países latino-americanos da tabela, fora o Brasil, são quatro: o México está em 5.º lugar.",
+   "C": "16,7 não confere: a média de Chile, México, Peru e Costa Rica é 81,2/4 = 20,3, e 37,5 − 20,3 = 17,2.",
+   "D": "Sai de esquecer a Costa Rica, a última latino-americana da lista (7.º lugar): (21,9 + 20,9 + 19,8)/3 = 62,6/3 ≈ 20,87 e 37,5 − 20,87 ≈ 16,6.",
+   "E": "Sai de contar os Estados Unidos como América Latina: (21,9 + 20,9 + 19,8 + 18,6 + 16,9)/5 = 98,1/5 = 19,62 e 37,5 − 19,62 = 17,88, perto de 17,9. América não é a mesma coisa que América Latina."
+  },
+  "armadilha": "Esquecer a Costa Rica, a última latino-americana da lista (7.º lugar): a média vira 62,6/3 ≈ 20,87 e a diferença ≈ 16,6, alternativa D. Entram Chile, México, Peru e Costa Rica: divisor 4.",
+  "essencial": {
+   "pede": "Diferença entre o Brasil e a média dos demais países latino-americanos da tabela.",
+   "chave": "81,2/4 = 20,3 | 37,5 − 20,3 = 17,2",
+   "cuidado": "A seleção das linhas é o difícil: entram só quatro países, e o divisor é 4."
+  }
+ },
+ "P569563b": {
+  "antes": {
+   "texto": "Média aritmética é a soma de todos os valores dividida pela quantidade de valores. Em questão de média com gente entrando ou saindo do grupo, o caminho seguro é voltar para a soma: se a média é 42 anos em 20 pessoas, a soma das idades é 42 × 20. Quando duas pessoas saem, sobram 18, e a nova média permite achar a nova soma. A diferença entre as duas somas é exatamente a soma das idades de quem saiu.",
+   "formulas": [
+    "média = soma/quantidade",
+    "soma = média × quantidade"
+   ],
+   "simbolos": [
+    [
+     "S₂₀",
+     "a soma das idades das 20 pessoas do grupo"
+    ],
+    [
+     "S₁₈",
+     "a soma das idades das 18 pessoas que ficaram"
+    ]
+   ]
+  },
+  "pista": "Transforme cada média em soma antes de qualquer outra coisa, e preste atenção em quantas pessoas sobram depois que as duas saem. No fim, lembre que a pergunta é sobre a média de duas pessoas, não sobre a soma delas.",
+  "passos": [
+   {
+    "faz": "Ache a soma das 20 idades",
+    "conta": "S₂₀ = 42 × 20 = 840 anos",
+    "porque": "Média 42 em 20 pessoas quer dizer que S₂₀/20 = 42, com S₂₀ a soma das 20 idades. Multiplicando os dois lados por 20, a soma é 840 anos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Descubra a nova média",
+    "conta": "42 − 2 = 40 anos",
+    "porque": "A média se reduzir em 2 anos significa que a média do grupo que ficou é 2 anos menor que 42.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Conte quantos ficaram e ache a nova soma",
+    "conta": "20 − 2 = 18 pessoas | S₁₈ = 40 × 18 = 720 anos",
+    "porque": "Saíram duas pessoas, Enzo e Noel, então sobram 18. A soma das idades das 18 que ficaram, S₁₈, é a nova média vezes a nova quantidade de pessoas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache a soma das idades dos dois que saíram",
+    "conta": "840 − 720 = 120 anos",
+    "porque": "Tudo o que sumiu da soma total foi justamente a idade de Enzo mais a de Noel: nenhuma outra idade mudou.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Transforme essa soma em média",
+    "conta": "120/2 = 60 anos",
+    "porque": "A média de dois valores é a soma deles dividida por 2. É a alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 60 anos.",
+  "checagem": "Monte um exemplo que obedeça ao enunciado: 18 pessoas com 40 anos cada (soma 720) mais Enzo e Noel com 60 anos cada (soma 120). O total dá 840 anos em 20 pessoas, e 840/20 = 42, a média do enunciado. Tirando os dois, a média vira 720/18 = 40, 2 a menos, como pedido.",
+  "erradas": {
+   "A": "70 anos não confere: se os dois somassem 2 × 70 = 140, os 18 que ficam somariam 840 − 140 = 700, e 700/18 ≈ 38,9, não 40.",
+   "C": "40 é a nova média do grupo depois que Enzo e Noel saem (42 − 2), não a média dos dois. Os dois somam 840 − 720 = 120 anos, e 120/2 = 60.",
+   "D": "50 anos não confere: se os dois somassem 2 × 50 = 100, os 18 que ficam somariam 840 − 100 = 740, e 740/18 ≈ 41,1, não 40.",
+   "E": "80 sai de achar que só uma pessoa saiu: 840 − 19 × 40 = 80. Saíram dois, ficam 18, e (840 − 720)/2 = 60."
+  },
+  "armadilha": "Responder 40, a nova média do grupo depois que os dois saem (42 − 2): leva à alternativa C. A pergunta é a média de Enzo e Noel, (840 − 720)/2 = 60.",
+  "alerta": "",
+  "nota_dif": "Eu daria 3. São duas conversões diretas de média para soma, com números inteiros e sem armadilha de montagem; o único cuidado é usar 18 pessoas. O 4 me parece um degrau acima do esforço real. (dif registrada: 4.)",
+  "essencial": {
+   "pede": "Média das idades de Enzo e Noel, sabendo como a média do grupo muda quando eles saem.",
+   "chave": "840 − 720 = 120 | 120/2 = 60",
+   "cuidado": "Ficam 18 pessoas, não 19 nem 20; e a pergunta é a média dos dois, não a soma."
+  }
+ },
+ "d4f7b880": {
+  "antes": {
+   "texto": "Média aritmética é o valor que cada um teria se o total fosse repartido em partes iguais: some tudo e divida pela quantidade de parcelas. O divisor é sempre quantos valores você somou — aqui, 6 plataformas. Depois de achar a média, ela vira uma linha de corte: você compara cada valor com ela e conta quantos ficam acima. O cuidado maior é escolher a coluna certa da tabela, porque a pergunta fala do valor que fica com o MOTORISTA, e não do que o passageiro paga.",
+   "formulas": [
+    "média aritmética = soma dos valores/quantidade de valores",
+    "valor que o motorista recebe = valor da viagem × taxa escrita em decimal (75 % = 0,75)"
+   ],
+   "simbolos": [
+    [
+     "média aritmética",
+     "o valor que todos teriam se o total fosse repartido em partes iguais"
+    ],
+    [
+     "I a VI",
+     "os nomes das seis plataformas na primeira coluna; são algarismos romanos de 1 a 6"
+    ],
+    [
+     "R$",
+     "reais, a unidade de dinheiro dos valores da tabela"
+    ],
+    [
+     "< e >",
+     "sinais de menor que e maior que; o bico aponta sempre para o número menor, então 9,66 < 12,73 se lê '9,66 é menor que 12,73'"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Isole a coluna que a pergunta usa",
+    "conta": "9,66 | 10,12 | 11,64 | 11,24 | 15,63 | 18,10",
+    "porque": "Carlos decide pelo que ele próprio recebe. A coluna do valor pago pelo passageiro e a da taxa já foram usadas para gerar esses números e não entram na média.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Some os seis valores",
+    "conta": "9,66 + 10,12 + 11,64 + 11,24 + 15,63 + 18,10 = 76,39",
+    "porque": "A média é a soma dos valores dividida pela quantidade: primeiro some o que cada plataforma paga ao motorista.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Divida pela quantidade de plataformas",
+    "conta": "76,39/6 ≈ 12,73",
+    "porque": "São 6 plataformas na tabela, então o divisor é 6. Esse 12,73 é a linha de corte que Carlos usa.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Compare cada plataforma com a linha de corte",
+    "conta": "9,66 < 12,73 | 10,12 < 12,73 | 11,64 < 12,73 | 11,24 < 12,73 | 15,63 > 12,73 | 18,10 > 12,73",
+    "porque": "A exigência de Carlos é 'acima da média', então a comparação é uma a uma, e não só com os extremos.",
+    "tipo": "comparar"
+   },
+   {
+    "faz": "Conte quantas passaram no corte",
+    "conta": "2 plataformas (V e VI)",
+    "porque": "Apenas 15,63 e 18,10 ficam acima de 12,73: 2 plataformas, a V e a VI, alternativa B.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 2 plataformas (a V, com R$ 15,63, e a VI, com R$ 18,10)",
+  "checagem": "Olhe a distribuição dos valores: quatro dos seis estão entre 9 e 12, então a média tem de ficar perto de 12 e não de 15. Outro teste: as duas maiores somam 15,63 + 18,10 = 33,73, sobrando 42,66 para as outras quatro, cuja média é 42,66/4 ≈ 10,67, bem abaixo de 12,73. Só as duas grandes passam.",
+  "erradas": {
+   "A": "1 não confere: a média é 76,39/6 ≈ 12,73, e ficam acima dela duas plataformas, a V (15,63) e a VI (18,10).",
+   "C": "Sai de comparar com a mediana em vez da média. Em ordem crescente, os dois valores centrais são 11,24 e 11,64, cuja média é 11,44; acima disso ficam 11,64, 15,63 e 18,10, ou seja, 3 plataformas. O enunciado pede média aritmética, que é 12,73 e deixa o 11,64 de fora.",
+   "D": "4 não confere: a média é 76,39/6 ≈ 12,73; a III (11,64) e a IV (11,24) ficam abaixo dela, e só a V (15,63) e a VI (18,10) passam.",
+   "E": "5 não confere: a média é 76,39/6 ≈ 12,73, e só a V (15,63) e a VI (18,10) ficam acima dela."
+  },
+  "armadilha": "Usar a mediana como corte: os centrais em ordem são 11,24 e 11,64, e (11,24 + 11,64)/2 = 11,44 deixa passar também a III (11,64), dando 3 plataformas, alternativa C. O corte é a média, 76,39/6 ≈ 12,73.",
+  "essencial": {
+   "pede": "Quantas plataformas pagam ao motorista acima da média dos valores recebidos.",
+   "chave": "Usar só a coluna do valor recebido: média 76,39/6 ≈ 12,73, e só 15,63 e 18,10 passam.",
+   "cuidado": "11,64 e 11,24 parecem altos, mas ficam abaixo da média de 12,73."
+  },
+  "pista": "Qual coluna da tabela mostra o que fica com o motorista?"
+ },
+ "58d325ba": {
+  "antes": {
+   "texto": "Média aritmética é a soma dos números dividida por quantos números são. A conta funciona nos dois sentidos: se você já conhece a média e a quantidade, a soma volta por multiplicação. É esse caminho de volta que a questão pede. Aqui existem dois grupos encaixados: os 7 jogadores do time e os 5 que apareceram no treino; quem faltou é a diferença entre eles.",
+   "formulas": [
+    "média = soma/quantidade",
+    "soma = média × quantidade",
+    "soma dos ausentes = soma de todos − soma dos presentes"
+   ],
+   "simbolos": [
+    [
+     "média aritmética",
+     "o valor que cada um teria se a soma fosse repartida em partes iguais"
+    ],
+    [
+     "cm",
+     "centímetro, a unidade usada para as alturas"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Some as alturas dos 7 jogadores",
+    "conta": "174 + 183 + 185 + 191 + 195 + 198 + 199 = 1 325 cm",
+    "porque": "Esse é o total de centímetros do time inteiro. Ele é fixo e não depende de quem foi ao treino, por isso serve de ponto de partida.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Transforme a média dos presentes em soma",
+    "conta": "5 × 188,4 = 942 cm",
+    "porque": "A média 188,4 cm veio de dividir a soma dos 5 presentes por 5. Multiplicar de volta por 5 desfaz essa divisão e devolve a soma deles.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Descubra quanto somam os dois que faltaram",
+    "conta": "1 325 − 942 = 383 cm",
+    "porque": "Os 7 jogadores são os 5 presentes mais os 2 ausentes. Tirando do total a parte dos presentes, sobra exatamente a parte dos ausentes.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Procure na lista o par que soma 383",
+    "conta": "185 + 198 = 383",
+    "porque": "Os ausentes são dois dos sete valores da lista, então é questão de testar os pares: 191 + 198 = 389, 191 + 195 = 386, 185 + 199 = 384 e 183 + 199 = 382. Só 185 + 198 fecha em 383: alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — 185 cm e 198 cm.",
+  "checagem": "Tire 185 e 198 da lista e calcule a média dos cinco que sobram: 174 + 183 + 191 + 195 + 199 = 942 e 942/5 = 188,4 cm. É exatamente a média do treino descrita no enunciado.",
+  "erradas": {
+   "A": "Se 191 cm e 198 cm faltassem, os cinco presentes seriam 174, 183, 185, 195 e 199: soma 936 e média 936/5 = 187,2 cm, não 188,4 cm. Os ausentes têm de somar 1 325 − 942 = 383, e 191 + 198 = 389.",
+   "B": "Se 191 cm e 195 cm faltassem, os cinco presentes seriam 174, 183, 185, 198 e 199: soma 939 e média 939/5 = 187,8 cm, não 188,4 cm. Os ausentes têm de somar 383, e 191 + 195 = 386.",
+   "D": "Se 185 cm e 199 cm faltassem, os cinco presentes seriam 174, 183, 191, 195 e 198: soma 941 e média 941/5 = 188,2 cm, não 188,4 cm. Os ausentes têm de somar 383, e 185 + 199 = 384.",
+   "E": "Se 183 cm e 199 cm faltassem, os cinco presentes seriam 174, 185, 191, 195 e 198: soma 943 e média 943/5 = 188,6 cm, não 188,4 cm. Os ausentes têm de somar 383, e 183 + 199 = 382."
+  },
+  "armadilha": "Aceitar um par que quase fecha: 185 + 199 = 384 (alternativa D) e 183 + 199 = 382 (alternativa E) erram por 1 cm. Os ausentes têm de somar exatamente 1 325 − 942 = 383, e só 185 + 198 dá isso.",
+  "essencial": {
+   "pede": "As alturas dos dois jogadores ausentes, dada a média dos cinco presentes.",
+   "chave": "Soma dos sete menos soma dos cinco presentes dá 383; depois achar o par da lista que soma 383.",
+   "cuidado": "Um erro de 1 cm na soma das sete alturas já troca a resposta: o alvo exato é 383 cm."
+  }
+ },
+ "P17de0d9": {
+  "antes": {
+   "texto": "Média aritmética simples de dois números é a soma deles dividida por 2. Aqui está a chave da questão: se você conhece a média e um dos dois números, dá para descobrir o outro, porque a soma dos dois tem de ser o dobro da média. A questão tem quatro valores em jogo (homens e mulheres, aos 19 e aos 20 anos), então vale a pena dar nome a cada um antes de calcular. E há uma informação que serve de ponte entre as duas idades: a diferença entre a expectativa das mulheres e a dos homens é a mesma aos 19 e aos 20 anos.",
+   "formulas": [
+    "média de dois números = (primeiro + segundo)/2",
+    "soma dos dois = 2 × média",
+    "o que falta = 2 × média − o que você já tem"
+   ],
+   "simbolos": [
+    [
+     "EVH19",
+     "expectativa de vida estimada dos homens à idade de 19 anos"
+    ],
+    [
+     "EVM19",
+     "expectativa de vida estimada das mulheres à idade de 19 anos"
+    ],
+    [
+     "EVB19",
+     "expectativa de vida estimada no Brasil à idade de 19 anos, que é a média entre homens e mulheres"
+    ],
+    [
+     "EVH20 e EVM20",
+     "os mesmos valores, agora à idade de 20 anos"
+    ],
+    [
+     "EVB20",
+     "expectativa de vida no Brasil aos 20 anos, a média entre EVH20 e EVM20"
+    ]
+   ]
+  },
+  "pista": "Escreva os quatro nomes numa tabelinha de duas linhas (homens e mulheres) e duas colunas (19 anos e 20 anos) e preencha o que o enunciado já deu. Depois use a média dos 19 anos para completar a casa que falta, e a frase 'a diferença se manteve' para atravessar da coluna dos 19 para a dos 20.",
+  "passos": [
+   {
+    "faz": "Monte a média aos 19 anos",
+    "conta": "58 = (54,7 + EVM19)/2",
+    "porque": "O enunciado diz que a expectativa no Brasil é a média aritmética simples entre homens e mulheres. Aos 19 anos, essa média vale 58 e o valor dos homens vale 54,7, então o único número desconhecido na equação é o das mulheres.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Descubra a expectativa das mulheres aos 19 anos",
+    "conta": "54,7 + EVM19 = 2 × 58 = 116 → EVM19 = 116 − 54,7 = 61,3",
+    "porque": "Multiplicando os dois lados por 2, a divisão some e fica a soma dos dois valores, que tem de ser 116. Tirando os 54,7 dos homens, sobra 61,3 para as mulheres. É o primeiro número da alternativa.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Calcule a diferença entre mulheres e homens",
+    "conta": "61,3 − 54,7 = 6,6",
+    "porque": "O enunciado afirma que a diferença entre as expectativas dos homens e das mulheres se manteve à idade de 20 anos. Então é essa diferença, 6,6, que vai servir de ponte para a outra idade.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Leve a diferença para os 20 anos",
+    "conta": "EVM20 = 53,8 + 6,6 = 60,4",
+    "porque": "Aos 20 anos a expectativa dos homens é 53,8, dada no enunciado. Como a diferença continua 6,6 e as mulheres estão acima, soma-se 6,6 ao valor dos homens para achar o das mulheres.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Tire a média aos 20 anos",
+    "conta": "EVB20 = (53,8 + 60,4)/2 = 114,2/2 = 57,1",
+    "porque": "A mesma regra do começo vale aos 20 anos: a expectativa no Brasil é a média entre a dos homens e a das mulheres daquela idade. Somando 53,8 e 60,4 dá 114,2, e a metade disso é 57,1.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Monte o par pedido",
+    "conta": "",
+    "porque": "Na ordem pedida, primeiro a expectativa das mulheres aos 19 anos, depois a do Brasil aos 20: 61,3 e 57,1, alternativa E.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa E — EVM19 = 61,3 anos e EVB20 = 57,1 anos",
+  "checagem": "Pense em quanto a média deveria cair. Dos 19 para os 20 anos, os homens caíram de 54,7 para 53,8, ou seja, 0,9. Como a diferença entre mulheres e homens não mudou, as mulheres caíram os mesmos 0,9. Se os dois valores caem 0,9, a média cai 0,9 também: 58 − 0,9 = 57,1. Chega no mesmo número por um caminho que nem precisa calcular EVM20.",
+  "erradas": {
+   "A": "Supôs que homens e mulheres teriam a mesma expectativa e repetiu o 54,7 nas duas colunas. Isso é impossível aqui: se os dois valessem 54,7, a média aos 19 anos seria 54,7, e o enunciado diz que ela é 58.",
+   "B": "Cometeu o mesmo erro na primeira coluna, copiando o valor dos homens para as mulheres, e na segunda repetiu o 58 dos 19 anos, como se a expectativa no Brasil não mudasse de uma idade para a outra. Mas aos 20 anos os homens já caíram para 53,8, então a média também cai.",
+   "C": "Com mulheres a 60 aos 19 anos, a média seria (54,7 + 60)/2 = 57,35, e não 58: o valor delas é 2 × 58 − 54,7 = 61,3. E 54 não é a média aos 20 anos, que é (53,8 + 60,4)/2 = 57,1.",
+   "D": "Acertou o 61,3, mas fez a média aos 20 anos com o valor dos homens aos 20 e o do Brasil aos 19: (53,8 + 58)/2 = 55,9, perto de 56. A média dos 20 anos usa só valores de 20 anos: a diferença de 6,6 se mantém, então EVM20 = 53,8 + 6,6 = 60,4 e EVB20 = (53,8 + 60,4)/2 = 57,1."
+  },
+  "armadilha": "Fazer a média aos 20 anos com o valor dos homens aos 20 e o do Brasil aos 19, (53,8 + 58)/2 = 55,9, e marcar a mais próxima, a alternativa D: a média dos 20 anos usa só valores de 20 anos, (53,8 + 60,4)/2 = 57,1.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "A expectativa de vida das mulheres aos 19 anos e a do Brasil aos 20 anos.",
+   "chave": "Isolar o valor das mulheres na média de dois valores e levar a diferença homem-mulher para os 20 anos.",
+   "cuidado": "A diferença que se mantém é entre homens e mulheres; a média dos 20 anos só usa valores de 20 anos."
+  }
+ },
+ "P4188717": {
+  "antes": {
+   "texto": "Média de vários números é a soma deles dividida por quantos são. Dessa fórmula sai outra, que é a que salva aqui: soma = média × quantidade. Quando entra mais um dia na conta, mudam as duas coisas ao mesmo tempo, a soma e a quantidade de dias. O jeito de lidar com o dia que não se conhece é chamá-lo de n e escrever a média dos 7 dias com ele dentro.",
+   "formulas": [
+    "média = soma/quantidade",
+    "soma = média × quantidade"
+   ],
+   "simbolos": [
+    [
+     "n",
+     "o número de banhistas no sábado, que é o valor desconhecido"
+    ],
+    [
+     "média diária",
+     "o total de banhistas dividido pelo número de dias considerados"
+    ]
+   ]
+  },
+  "pista": "Comece achando a média dos seis dias que a tabela já dá — o total 2 460 está pronto ali. Depois chame o sábado de n e escreva a média dos sete dias: em cima o total antigo mais n, embaixo 7. Só no fim releia a pergunta: ela não é sobre a semana, é sobre dois dias.",
+  "passos": [
+   {
+    "faz": "Ache a média dos seis primeiros dias",
+    "conta": "2 460/6 = 410",
+    "porque": "A tabela traz o total dos seis dias, 2 460 banhistas. Média é esse total dividido pelos 6 dias.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva a média dos sete dias com o sábado desconhecido",
+    "conta": "(2 460 + n)/7 = 410 + 90 = 500",
+    "porque": "Com o sábado, a soma passa a ser 2 460 + n e os dias passam a ser 7. O enunciado diz que essa nova média é 90 a mais que a anterior, ou seja, 500.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva a equação para achar o sábado",
+    "conta": "2 460 + n = 500 × 7 = 3 500 → n = 3 500 − 2 460 = 1 040",
+    "porque": "Multiplicar os dois lados por 7 elimina o denominador e deixa uma subtração simples. O sábado teve 1 040 banhistas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Faça a média só dos dois dias pedidos",
+    "conta": "(820 + 1 040)/2 = 1 860/2 = 930",
+    "porque": "A pergunta é a média diária de domingo e sábado: a soma desses dois dias dividida por 2. O domingo (820) está na tabela e o sábado acabou de ser calculado.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — 930 banhistas por dia, em média, considerando domingo e sábado",
+  "checagem": "Confira a média da semana já com o sábado: 2 460 + 1 040 = 3 500 e 3 500/7 = 500, que é mesmo 410 + 90 (confere). Além disso, a média de dois números precisa ficar entre eles: 930 está entre 820 e 1 040 (confere).",
+  "erradas": {
+   "A": "955 exigiria sábado de 2 × 955 − 820 = 1 090. Com média de 410 + 90 = 500 em 7 dias, o sábado é 3 500 − 2 460 = 1 040.",
+   "B": "Quem soma os 90 do aumento direto no domingo, 820 + 90 = 910, tratando o aumento da média da semana como se fosse a resposta. O 90 é o salto da média de 6 dias para a de 7 dias, não o número de banhistas.",
+   "D": "935 exigiria sábado de 2 × 935 − 820 = 1 050. Com média de 410 + 90 = 500 em 7 dias, o sábado é 3 500 − 2 460 = 1 040.",
+   "E": "Quem acha o sábado certo (1 040) e desconta dele os 90 do aumento, respondendo 1 040 − 90 = 950 em vez de fazer a média com o domingo."
+  },
+  "armadilha": "Achar o sábado, 1 040, e descontar dele os 90 do aumento: 1 040 − 90 = 950, alternativa E. A pergunta é a média de domingo e sábado: (820 + 1 040)/2 = 930.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Média diária de banhistas somando apenas domingo e sábado.",
+   "chave": "Achar o sábado pela nova média de 500: 2 460 + n = 3 500, n = 1 040; depois a média com o domingo.",
+   "cuidado": "A pergunta é a média de dois dias; parar em 1 040 ou na média da semana é outra resposta."
+  }
+ },
+ "89d39359": {
+  "antes": {
+   "texto": "Numa tabela de frequências, cada linha vale por várias mudas: 18 mudas de 10 cm é o mesmo que escrever 10 dezoito vezes. Por isso a média aqui é ponderada: multiplique cada altura pela quantidade de mudas que têm essa altura, some tudo e divida pelo total de mudas. Moda é a altura que mais se repete — a altura, e não o número de repetições. E mediana é o valor que fica no meio quando todas as mudas são enfileiradas em ordem de altura; com 50 mudas, o meio cai entre duas posições, a 25.ª e a 26.ª.",
+   "formulas": [
+    "média ponderada = soma de (frequência × altura)/total de mudas",
+    "moda = a altura com a maior frequência",
+    "mediana com quantidade par = média dos dois valores centrais"
+   ],
+   "simbolos": [
+    [
+     "frequência",
+     "quantas vezes aquele valor aparece; aqui, quantas mudas têm aquela altura"
+    ],
+    [
+     "frequência acumulada",
+     "a soma das frequências até ali, usada para descobrir em que altura cai a posição do meio"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Reorganize a tabela em ordem crescente de altura",
+    "conta": "4,5 cm: 16 mudas | 8 cm: 9 mudas | 10 cm: 18 mudas | 13 cm: 7 mudas | 16 + 9 + 18 + 7 = 50",
+    "porque": "Moda e mediana dependem da ordem, e a conferência da soma garante que nenhuma linha foi lida errado: o total tem de ser as 50 mudas do enunciado.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Calcule a média ponderada",
+    "conta": "16 × 4,5 + 9 × 8 + 18 × 10 + 7 × 13 = 72 + 72 + 180 + 91 = 415 | 415/50 = 8,3",
+    "porque": "Multiplicar cada altura pela sua frequência é o mesmo que somar aquela altura repetidas vezes. O divisor é 50 porque são 50 mudas, e não 4 porque são 4 linhas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache a moda",
+    "conta": "moda = 10 cm",
+    "porque": "A moda é o valor que mais aparece. A frequência 18 serve para localizar a linha; o que se responde é a altura dessa linha, 10 cm.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Monte a frequência acumulada",
+    "conta": "16 + 9 = 25 | 25 + 18 = 43 | 43 + 7 = 50",
+    "porque": "Ela diz até que posição da fila cada altura chega: as mudas de 1 a 16 têm 4,5 cm, as de 17 a 25 têm 8 cm, as de 26 a 43 têm 10 cm e as de 44 a 50 têm 13 cm.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Ache a mediana",
+    "conta": "50/2 = 25 | 25.ª muda = 8 cm | 26.ª muda = 10 cm | (8 + 10)/2 = 9",
+    "porque": "Com quantidade par de elementos não existe uma única muda no meio, e sim duas. A mediana é a média dessas duas, mesmo que o resultado não seja nenhuma altura da tabela.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte as três respostas na ordem pedida",
+    "conta": "",
+    "porque": "O enunciado pede média, moda e mediana nessa ordem: 8,3 cm, 10 cm e 9 cm, alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — média 8,3 cm, moda 10 cm e mediana 9 cm",
+  "checagem": "Confira se a média faz sentido: ela tem de cair entre 4,5 cm e 13 cm e ser puxada para onde há mais mudas. Como 16 mudas estão em 4,5 cm, a média desce bastante — 8,3 cm fica abaixo da mediana de 9 cm, o que é coerente com uma distribuição puxada para baixo. A média simples das quatro alturas daria 8,875, maior, o que confirma que a ponderação fez efeito.",
+  "erradas": {
+   "A": "Moda e mediana estão certas, a média não: 8,8 exigiria soma 50 × 8,8 = 440, mas a soma das alturas das 50 mudas é 16 × 4,5 + 9 × 8 + 18 × 10 + 7 × 13 = 415, e 415/50 = 8,3.",
+   "B": "A média está certa, mas a moda virou 18, que é a frequência máxima, e não a altura de 10 cm à qual ela corresponde. E a mediana 8 vem de olhar só a 25.ª muda, esquecendo que com 50 mudas a mediana é a média das posições 25 e 26.",
+   "D": "Média 8,8 exigiria soma 50 × 8,8 = 440; a soma das alturas das 50 mudas é 415, e 415/50 = 8,3. E a moda virou 18, que é a frequência máxima, e não a altura de 10 cm que ela marca. A mediana 9 está certa.",
+   "E": "Média 8,5 exigiria soma 50 × 8,5 = 425; a soma das alturas é 415, e 415/50 = 8,3. A moda 18 é a frequência máxima, não a altura de 10 cm. E a mediana 8 é só a 25.ª muda: com 50 mudas, a mediana é a média da 25.ª e da 26.ª, (8 + 10)/2 = 9."
+  },
+  "armadilha": "Responder como moda a frequência 18, em vez da altura de 10 cm que ela marca, e parar a mediana na 25.ª muda, 8 cm: com a média certa, 8,3, dá a alternativa B. A moda é a altura, 10 cm, e a mediana é (8 + 10)/2 = 9.",
+  "essencial": {
+   "pede": "Média, moda e mediana das alturas de 50 mudas dadas em tabela de frequência.",
+   "chave": "Usar a frequência como peso: média ponderada, moda como altura e mediana pelas posições 25 e 26.",
+   "cuidado": "Moda é a altura de 10 cm, não a frequência 18; e a média simples das quatro alturas não vale."
+  }
+ },
+ "0e7d408a": {
+  "antes": {
+   "texto": "Média é a soma dividida pela quantidade. Aqui há dois grupos encaixados: as 20 pessoas mais novas e essas mesmas 20 acrescidas da Fernanda, de 60 anos. Como ela é mais velha que todo mundo, a entrada dela puxa a média para cima, e o enunciado diz exatamente quanto: 1,5 ano. Dar um nome à soma das idades das 20 mais novas transforma essa frase em uma equação.",
+   "formulas": [
+    "média = soma/quantidade",
+    "média das 20 mais novas = x/20",
+    "média das 21 pessoas = (x + 60)/21"
+   ],
+   "simbolos": [
+    [
+     "x",
+     "o nome que damos à soma das idades das 20 pessoas mais novas, que é o que não se conhece"
+    ],
+    [
+     "1,5 ano a mais",
+     "a média das 21 pessoas menos a média das 20 pessoas dá 1,5"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Nomeie a soma das 20 mais novas",
+    "conta": "soma das 20 = x | média das 20 = x/20",
+    "porque": "Média é a soma dividida pela quantidade. Chame de x a soma das idades das 20 mais novas: a média delas é x dividido por 20. Trabalhar com a soma evita carregar frações desde o começo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva o grupo completo, com a Fernanda",
+    "conta": "soma das 21 = x + 60 | média das 21 = (x + 60)/21",
+    "porque": "O grupo inteiro são as 20 mais a Fernanda, de 60 anos. A soma ganha 60 e a quantidade passa de 20 para 21.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Traduza 'a média das 21 é 1,5 ano a mais'",
+    "conta": "(x + 60)/21 = x/20 + 1,5",
+    "porque": "'A mais' significa acrescentar 1,5 do lado da média menor para igualar à maior. A média das 21 é a maior, então ela fica sozinha de um lado.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Tire as frações multiplicando tudo por 420",
+    "conta": "20(x + 60) = 21x + 630",
+    "porque": "420 é o menor número divisível por 21 e por 20. Multiplicando os dois lados por 420: (x + 60)/21 vira 20(x + 60), porque 420/21 = 20; x/20 vira 21x, porque 420/20 = 21; e 1,5 vira 1,5 × 420 = 630. A igualdade não muda.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva a equação",
+    "conta": "20x + 1 200 = 21x + 630 → 1 200 − 630 = 21x − 20x → x = 570",
+    "porque": "São passagens de termos: tudo que tem x para um lado, os números puros para o outro. Sobra um único x, que é a soma das idades das 20 mais novas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Volte para o que foi perguntado",
+    "conta": "570 + 60 = 630 anos",
+    "porque": "A pergunta é a soma das idades das 21 pessoas: a das 20 mais novas (570) mais os 60 anos da Fernanda. O x sozinho ainda não é a resposta. É a alternativa C.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa C — 630 anos.",
+  "checagem": "Calcule as duas médias e compare: 630/21 = 30 anos e 570/20 = 28,5 anos, com diferença de 1,5 ano, como o enunciado exige. Atalho para conferir qualquer alternativa: a diferença entre as médias sempre vale (60 − média das 21)/20; com média 30 dá (60 − 30)/20 = 1,5.",
+  "erradas": {
+   "A": "Equivale a supor 27 anos de média para o grupo, pois 21 × 27 = 567. Testando: a soma das 20 mais novas seria 567 − 60 = 507, a média delas 507/20 = 25,35, e a diferença 27 − 25,35 = 1,65 ano, acima do 1,5 pedido.",
+   "B": "Equivale à média 29 anos, pois 21 × 29 = 609. Testando: 609 − 60 = 549 e 549/20 = 27,45; a diferença dá 29 − 27,45 = 1,55 ano. Passa perto de 1,5 e por isso engana, mas não fecha.",
+   "D": "Equivale à média 26 anos, pois 21 × 26 = 546. Testando: 546 − 60 = 486 e 486/20 = 24,3; a diferença 26 − 24,3 = 1,7 ano. Quanto mais baixa a média do grupo, mais os 60 anos da Fernanda puxam, e mais a diferença se afasta de 1,5.",
+   "E": "Com soma 588, as 20 mais novas somariam 528, com média 26,4, e o grupo teria média 28. A diferença seria 1,6 ano, e não 1,5."
+  },
+  "armadilha": "Testar as alternativas de cabeça e aceitar 609 (alternativa B), porque a diferença das médias dá 1,55 ano, perto de 1,5: só 630 dá exatamente 1,5 (630/21 = 30 e 570/20 = 28,5).",
+  "essencial": {
+   "pede": "Soma das idades das 21 pessoas, dado que a média sobe 1,5 ano com a Fernanda.",
+   "chave": "Escrever (x + 60)/21 = x/20 + 1,5 e resolver; a soma das 21 é x + 60.",
+   "cuidado": "Parar em x = 570 é parar na soma das 20 mais novas; falta somar os 60 da Fernanda."
+  }
+ },
+ "526f9fe7": {
+  "antes": {
+   "texto": "A média de um time é o total de lances convertidos dividido pelo número de jogadores. Uma propriedade resolve a questão inteira: quando TODOS os integrantes do grupo ganham a mesma quantidade, a média sobe exatamente essa quantidade; quando todos perdem a mesma quantidade, a média cai exatamente ela. O número de jogadores não interfere, porque ele aparece em cima e embaixo da divisão e se cancela.",
+   "formulas": [
+    "média = total de lances/número de jogadores",
+    "cada um converte n a menos: nova média = média antiga − n",
+    "cada um converte 2n a mais: nova média = média antiga + 2n"
+   ],
+   "simbolos": [
+    [
+     "n",
+     "o número de lances que cada jogador da equipe A deixou de converter no segundo dia"
+    ],
+    [
+     "2n",
+     "o dobro de n, ou seja, quanto cada jogador da equipe B converteu a mais"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Veja o que acontece com a média da equipe A",
+    "conta": "nova média de A = 57 − n",
+    "porque": "Se cada jogador de A converte n lances a menos, o total do time cai n vezes o número de jogadores. Ao dividir de novo pelo mesmo número de jogadores, essa queda vira exatamente n na média: o tamanho da equipe se cancela.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Faça o mesmo com a equipe B",
+    "conta": "nova média de B = 36 + 2n",
+    "porque": "Mesma propriedade, agora no sentido de subir: cada jogador converte 2n a mais, então a média sobe 2n. De novo o número de jogadores de B não entra na conta.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva que as duas médias ficaram iguais",
+    "conta": "57 − n = 36 + 2n",
+    "porque": "O enunciado afirma que, no segundo dia, a média de A e a média de B foram iguais. Igualar as duas expressões é apenas traduzir essa frase para a linguagem da álgebra.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Junte os n de um lado e os números do outro",
+    "conta": "57 − 36 = 2n + n → 21 = 3n",
+    "porque": "Somar n nos dois lados elimina o −n da esquerda e deixa 2n + n = 3n na direita; subtrair 36 nos dois lados deixa 57 − 36 = 21 na esquerda. A igualdade continua verdadeira a cada passagem.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole o n",
+    "conta": "n = 21/3 = 7",
+    "porque": "3n significa 3 vezes n, então dividir os dois lados por 3 devolve o n sozinho: alternativa A.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — n = 7 lances.",
+  "checagem": "Substitua n = 7 nas duas expressões: a média de A vira 57 − 7 = 50 e a de B vira 36 + 2 × 7 = 50. As duas dão 50, que é a igualdade exigida pelo enunciado.",
+  "erradas": {
+   "B": "Com n = 6, as médias ficam 57 − 6 = 51 e 36 + 12 = 48, ainda 3 lances distantes. Igualar exige 3n = 21, isto é, n = 7.",
+   "C": "Com n = 5, as médias do segundo dia ficam 57 − 5 = 52 e 36 + 2 × 5 = 46, ainda 6 lances distantes. Igualar exige 3n = 21, isto é, n = 7.",
+   "D": "Com n = 4, as médias ficam 57 − 4 = 53 e 36 + 8 = 44, ainda 9 lances distantes. Igualar exige 3n = 21, isto é, n = 7.",
+   "E": "Sai de parar em 3n = 21 e tomar o 3, que multiplica n, como resposta. Falta dividir: n = 21/3 = 7. Com n = 3, as médias seriam 54 e 42, 12 lances distantes."
+  },
+  "armadilha": "Parar em 3n = 21 e marcar 3 (alternativa E), o número que multiplica n: falta dividir 21 por 3, e n = 7.",
+  "essencial": {
+   "pede": "O valor de n que torna iguais as médias de A e de B no segundo dia.",
+   "chave": "Somar ou tirar o mesmo valor de todos desloca a média nesse valor; igualar 57 − n e 36 + 2n.",
+   "cuidado": "O número de jogadores não é dado e não precisa ser: ele se cancela na média."
+  }
+ },
+ "P0e279d9": {
+  "antes": {
+   "texto": "Média aritmética é a soma de todos os valores dividida pela quantidade de valores. Isso quer dizer que, se você conhece a média e sabe quantos valores existem, consegue recuperar a soma total: basta multiplicar a média pela quantidade. Essa soma total é o que amarra a questão. O plano é montar a soma da segunda semana em dois blocos: o dos 13 atletas que você consegue calcular e o dos 2 que são incógnitas. A diferença entre o total exigido e o bloco conhecido é justamente a soma dos dois tempos que faltam.",
+   "formulas": [
+    "média = (soma dos valores)/(quantidade de valores)",
+    "soma dos valores = média × quantidade de valores"
+   ],
+   "simbolos": [
+    [
+     "média aritmética",
+     "a soma de todos os valores dividida pela quantidade deles"
+    ],
+    [
+     "s",
+     "segundo, a unidade de tempo usada na tabela"
+    ],
+    [
+     "E",
+     "o tempo de Etiene na segunda semana, em segundos"
+    ],
+    [
+     "P",
+     "o tempo de Poliana na segunda semana, em segundos"
+    ]
+   ]
+  },
+  "pista": "Não tente achar o tempo de Etiene direto. Comece calculando qual soma os 15 tempos da segunda semana precisam ter para que a média dê 52 s. Depois separe os 13 atletas que baixaram 3 s cada: os tempos deles na segunda semana você consegue escrever um por um a partir da tabela. O que sobra da soma total é E + P, e o enunciado dá a relação entre E e P.",
+  "passos": [
+   {
+    "faz": "Descubra a soma que os 15 tempos precisam ter na segunda semana",
+    "conta": "soma = 52 × 15 = 780 s",
+    "porque": "Média é soma dividida pela quantidade. Se a média dos 15 tempos foi 52 s, então a soma deles dividida por 15 dá 52. Invertendo a operação, a soma é 52 multiplicado por 15. Essa é a conta que transforma um dado sobre média num dado sobre soma, que é com o que se trabalha.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Liste os 13 tempos da primeira semana que não são de Etiene nem de Poliana",
+    "conta": "49, 58, 51, 48, 58, 64, 56, 57, 63, 62, 62, 50, 57",
+    "porque": "A tabela traz 15 tempos. Dois deles estão destacados e são de Etiene (41 s) e Poliana (40 s), conforme o próprio enunciado informa. Tirando esses dois, sobram os 13 tempos dos demais atletas, que são os que baixaram 3 s cada um.",
+    "tipo": "localizar"
+   },
+   {
+    "faz": "Some esses 13 tempos e desconte os 3 s de cada um",
+    "conta": "49 + 58 + 51 + 48 + 58 + 64 + 56 + 57 + 63 + 62 + 62 + 50 + 57 = 735 | 735 − 13 × 3 = 735 − 39 = 696 s",
+    "porque": "Em vez de tirar 3 s de cada tempo e só depois somar, é mais rápido somar tudo primeiro e descontar os 3 s treze vezes de uma vez só. O resultado é o mesmo, porque subtrair 3 de cada uma das 13 parcelas equivale a subtrair 39 da soma. Então os 13 atletas somam 696 s na segunda semana.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Isole a soma dos dois tempos desconhecidos",
+    "conta": "E + P = 780 − 696 = 84 s",
+    "porque": "A soma dos 15 tempos da segunda semana é 780 s, e já se sabe que 13 deles somam 696 s. O que falta para completar 780 é exatamente a soma dos tempos de Etiene e de Poliana nessa semana.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use a relação entre os dois tempos e resolva",
+    "conta": "P = E + 2 | E + (E + 2) = 84 → 2E + 2 = 84 → 2E = 82 → E = 41 s",
+    "porque": "Etiene fez 2 s a menos que Poliana, então o tempo de Poliana é o de Etiene mais 2: P = E + 2. Trocando P por E + 2 na soma, sobra uma equação só com E. Tirando 2 dos dois lados fica 2E = 82, e dividindo por 2 vem E = 41 s (Poliana fez 43 s).",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa B — 41 s (e Poliana fez 43 s na mesma semana)",
+  "checagem": "Refaça a média com os números encontrados. Os 13 demais atletas somam 696 s, Etiene fez 41 s e Poliana 43 s: 696 + 41 + 43 = 780 s, e 780/15 = 52 s, exatamente a média informada. Também confere que Etiene e Poliana fizeram os menores tempos: 41 s e 43 s ficam abaixo do menor tempo dos demais, 48 − 3 = 45 s.",
+  "erradas": {
+   "A": "Com Etiene em 40 s, Poliana teria 42 s, e os 15 tempos somariam 696 + 40 + 42 = 778 s. A média seria 778/15 ≈ 51,87 s, e não os 52 s do enunciado.",
+   "C": "O 38 s é o que se obtém aplicando também a Etiene a redução de 3 s dos demais atletas: 41 − 3 = 38. Mas o enunciado trata Etiene e Poliana à parte, e sobre elas diz apenas que o tempo de Etiene ficou 2 s abaixo do de Poliana; a queda de 3 s vale somente para os outros 13.",
+   "D": "O 39 s sai de tratar a diferença de 2 s como uma queda no próprio tempo de Etiene: 41 − 2 = 39. Mas os 2 s comparam Etiene com Poliana na mesma semana, não com o tempo de Etiene na semana anterior.",
+   "E": "O 42 s sai de esquecer a diferença de 2 s e repartir a soma E + P = 84 s igualmente entre as duas: 84/2 = 42. Esse 42 é a média dos tempos das duas; como Etiene fez 2 s a menos que Poliana, ela fica 1 s abaixo dessa média: 41 s."
+  },
+  "armadilha": "A redução de 3 s vale só para os 13 demais atletas. Quem desconta 3 s também do tempo de Etiene faz 41 − 3 = 38 e marca a alternativa C; para Etiene e Poliana, o único dado da segunda semana é que Etiene fez 2 s a menos que Poliana.",
+  "alerta": "",
+  "nota_dif": "Eu daria 5, e não 7. A conta em si é só soma, multiplicação e uma equação do 1.º grau com uma incógnita, sem nenhuma fórmula que o aluno precise conhecer além da média aritmética. A dificuldade está quase toda na leitura: perceber que a redução de 3 segundos não se aplica a Etiene e a Poliana. Quem monta a soma certa resolve em três linhas.",
+  "essencial": {
+   "pede": "O menor tempo de Etiene na segunda semana, dada a média dos 15 atletas.",
+   "chave": "Soma total (52 × 15) menos a soma dos 13 outros dá E + P; com P = E + 2 resolve-se E.",
+   "cuidado": "O desconto de 3 segundos vale só para os 13 demais atletas, não para Etiene e Poliana."
+  }
+ },
+ "6ffb8e1e": {
+  "antes": {
+   "texto": "Duas medidas diferentes aparecem juntas nesta questão. Média é a soma das notas dividida pelo número de alunos. Moda é a nota que aparece mais vezes na lista. O enunciado diz que as duas são iguais, e é essa frase que vira equação. Como 3 alunos tiraram 10 e 3 tiraram 5, para existir uma nota mais frequente que todas as outras os alunos restantes precisam ter todos a mesma nota.",
+   "formulas": [
+    "média = (soma das notas)/(número de alunos)",
+    "moda = a nota que mais se repete na lista",
+    "(3 × 10 + 3 × 5 + 0,5 + 4M)/11 = M"
+   ],
+   "simbolos": [
+    [
+     "moda",
+     "o valor que aparece o maior número de vezes numa lista de dados"
+    ],
+    [
+     "M",
+     "o nome dado à nota dos 4 alunos ainda não descritos, que é ao mesmo tempo a moda e a média"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Conte quantos alunos já foram descritos",
+    "conta": "3 + 3 + 1 = 7 | 11 − 7 = 4",
+    "porque": "Três tiraram 10, três tiraram 5 e um tirou 0,5, o que dá 7 alunos descritos. Como a turma tem 11, restam 4 alunos sem nota conhecida.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Descubra qual tem de ser a nota desses 4",
+    "conta": "",
+    "porque": "Moda é a nota que aparece mais vezes, e aqui ela é uma nota só, porque a média é igual a ela. O 10 e o 5 já aparecem 3 vezes cada; uma nota só passa deles aparecendo 4 vezes, então os 4 restantes têm todos a mesma nota, que chamaremos de M. E M não é 10 nem 5, porque o enunciado diz 'apenas 3' alunos com 10 e 'exatamente 3' com 5.",
+    "tipo": "eliminar"
+   },
+   {
+    "faz": "Some as notas já conhecidas",
+    "conta": "3 × 10 + 3 × 5 + 0,5 = 30 + 15 + 0,5 = 45,5",
+    "porque": "Três notas 10 somam 30, três notas 5 somam 15, e ainda há o 0,5 de um aluno. Essa é a parte da soma total que já está fechada.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Escreva que a média é igual à moda",
+    "conta": "(45,5 + 4M)/11 = M",
+    "porque": "A soma total é a parte conhecida mais as quatro notas iguais a M; dividida pelos 11 alunos, dá a média da prova. O enunciado afirma que essa média vale o mesmo que a moda, que é M.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva a equação",
+    "conta": "45,5 + 4M = 11M → 45,5 = 11M − 4M → 45,5 = 7M → M = 45,5/7 → M = 6,5",
+    "porque": "Multiplicar os dois lados por 11 elimina a fração. Passando 4M para o outro lado sobram 7M, e dividir por 7 isola M.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Confira se a lista obtida respeita o enunciado",
+    "conta": "6,5 aparece 4 vezes | 10 aparece 3 vezes | 5 aparece 3 vezes | 0,5 aparece 1 vez",
+    "porque": "A nota 6,5 aparece 4 vezes, mais que o 10 e o 5, que aparecem 3 vezes cada, então ela é mesmo a moda. E 6,5 não é 10 nem 5, como o enunciado exigia.",
+    "tipo": "comparar"
+   }
+  ],
+  "resposta": "Alternativa C — média (e moda) igual a 6,5.",
+  "checagem": "Some a lista inteira e divida por 11: 30 + 15 + 4 × 6,5 + 0,5 = 30 + 15 + 26 + 0,5 = 71,5, e 71,5/11 = 6,5. A média caiu exatamente sobre a moda 6,5.",
+  "erradas": {
+   "A": "Testando 6,75: (45,5 + 4 × 6,75)/11 = 72,5/11 ≈ 6,59, diferente de 6,75: a média não fica igual à moda.",
+   "B": "Testando 7,25: (45,5 + 4 × 7,25)/11 = 74,5/11 ≈ 6,77, diferente de 7,25: a média não fica igual à moda.",
+   "D": "Vem de achar M = 45,5/7 = 6,5 e arredondar para 7, como se nota precisasse ser inteira. Testando 7: (45,5 + 4 × 7)/11 = 73,5/11 ≈ 6,68, que não é 7.",
+   "E": "Testando 6,25: (45,5 + 4 × 6,25)/11 = 70,5/11 ≈ 6,41, diferente de 6,25: a média não fica igual à moda."
+  },
+  "armadilha": "A conta dá M = 45,5/7 = 6,5, um número quebrado. Quem acha que nota precisa ser inteira arredonda para 7 e marca a alternativa D; a média e a moda valem exatamente 6,5.",
+  "essencial": {
+   "pede": "Média das 11 notas, sendo ela igual à moda.",
+   "chave": "Os 4 alunos restantes têm a mesma nota M: (45,5 + 4M)/11 = M, logo M = 6,5.",
+   "cuidado": "A igualdade média = moda é a equação da questão; antes é preciso saber que os 4 restantes têm a mesma nota."
+  }
+ },
+ "P0fb72b0": {
+  "antes": {
+   "texto": "Quatro palavras, quatro exigências. Mediana é o valor do meio com a lista em ordem — em cinco números, é o terceiro. Média é a soma dividida por 5. Amplitude é o maior menos o menor. Moda é o valor que mais se repete. As três primeiras viram equações; a moda não: ela só obriga o 23 a aparecer pelo menos duas vezes, e é daí que nascem dois casos para abrir.",
+   "formulas": [
+    "média = (soma dos 5 números)/5",
+    "amplitude = maior − menor",
+    "mediana de 5 números em ordem = o 3º deles"
+   ],
+   "simbolos": [
+    [
+     "a ≤ b ≤ c ≤ d ≤ e",
+     "os cinco números já escritos em ordem crescente; o sinal ≤ significa “menor ou igual a”"
+    ],
+    [
+     "moda",
+     "o valor que mais se repete na lista"
+    ],
+    [
+     "mediana",
+     "o valor do meio, com a lista em ordem"
+    ],
+    [
+     "amplitude",
+     "a distância entre o maior e o menor valor da lista"
+    ]
+   ]
+  },
+  "pista": "Chame os cinco números, já em ordem, de a ≤ b ≤ c ≤ d ≤ e e traduza cada exigência numa equação. A moda é a única que não vira equação direto: ela só diz que o 23 aparece mais de uma vez. Como o do meio já é 23, pergunte-se em que posições o segundo 23 pode cair — são só duas.",
+  "passos": [
+   {
+    "faz": "Use a mediana para fixar o número do meio",
+    "conta": "a ≤ b ≤ c ≤ d ≤ e, com c = 23",
+    "porque": "A mediana é o número do meio da lista em ordem crescente (do menor para o maior). Com cinco números, o do meio é o terceiro, então a mediana igual a 23 obriga c = 23.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use a média para fixar a soma",
+    "conta": "(a + b + c + d + e)/5 = 23 → a + b + c + d + e = 115 → a + b + d + e = 115 − 23 = 92",
+    "porque": "Média é a soma dividida por 5; média 23 significa soma 5 × 23 = 115. Tirando o c, que já vale 23, sobra uma equação com os quatro números que ainda são incógnitas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use a amplitude para ligar o maior ao menor",
+    "conta": "e − a = 23 → a = e − 23",
+    "porque": "Amplitude é o maior menos o menor. Como a lista está em ordem, o maior é e e o menor é a. Essa equação escreve a em função de e e diminui o número de incógnitas.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Use a moda para abrir os dois casos possíveis",
+    "conta": "caso 1: b = 23 | caso 2: d = 23",
+    "porque": "A moda é o valor que mais se repete, então o 23 precisa de companhia. Pela ordem, um número igual a 23 só pode estar grudado no c: ou logo antes (b = 23) ou logo depois (d = 23). O caso a = 23 não existe, porque aí b e c também seriam 23 e o maior seria e = 23 + 23 = 46; só esses quatro já somam 115 e sobraria d = 0, que não é inteiro positivo.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva o caso b = 23",
+    "conta": "a + d + e = 92 − 23 = 69 | (e − 23) + d + e = 69 → 2e + d − 23 = 69 → 2e + d = 92 → e = (92 − d)/2 | d ≤ (92 − d)/2 → 2d ≤ 92 − d → 3d ≤ 92 → d ≤ 92/3 ≈ 30,7",
+    "porque": "O d tem de ser par para que (92 − d)/2 dê número inteiro, maior que 23 (é o 4.º da lista e não pode ser 23, senão e = 34,5) e não pode passar de e, senão a lista sai da ordem: d = 24, 26, 28 ou 30. Isso dá 4 listas: (11, 23, 23, 24, 34), (10, 23, 23, 26, 33), (9, 23, 23, 28, 32) e (8, 23, 23, 30, 31).",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Resolva o caso d = 23 e some os dois casos",
+    "conta": "a + b + e = 92 − 23 = 69 | a + b + (a + 23) = 69 → 2a + b + 23 = 69 → 2a + b = 46 → a = (46 − b)/2 | (46 − b)/2 ≤ b → 46 − b ≤ 2b → 46 ≤ 3b → b ≥ 46/3 ≈ 15,3 | 4 + 4 = 8",
+    "porque": "Mesmo raciocínio do passo anterior, agora com o par de 23 à direita do meio (e = a + 23 pela amplitude): b par para a dar inteiro, b menor que 23 e a ≤ b para a lista ficar em ordem, o que dá b = 16, 18, 20 ou 22. As listas são (15, 16, 23, 23, 38), (14, 18, 23, 23, 37), (13, 20, 23, 23, 36) e (12, 22, 23, 23, 35). Somando com as quatro do caso anterior, são 8 listas.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa A — 8 listas.",
+  "checagem": "Teste duas listas por inteiro, uma de cada caso. Em (8, 23, 23, 30, 31): soma 8 + 23 + 23 + 30 + 31 = 115 e 115/5 = 23 (média certa), o do meio é 23 (mediana certa), o 23 é o único repetido (moda certa) e 31 − 8 = 23 (amplitude certa). Em (15, 16, 23, 23, 38): 15 + 16 + 23 + 23 + 38 = 115, do meio 23, repetido 23, e 38 − 15 = 23. Nas oito listas o menor número vai de 8 a 15, um valor para cada lista.",
+  "erradas": {
+   "B": "9 sai de contar também um terceiro caso, com o 23 três vezes (b = c = d = 23): aí a + e = 115 − 69 = 46 e e − a = 23 dão a = 11,5 e e = 34,5. Essa lista cumpre as quatro medidas, mas 11,5 e 34,5 não são inteiros, e o enunciado pede inteiros positivos.",
+   "C": "11 sai de esquecer que o d precisa ser par. No caso b = 23, a condição d ≤ 92/3 ≈ 30,7 sozinha deixa passar d = 24, 25, 26, 27, 28, 29 e 30, ou seja, 7 valores, que somados aos 4 do outro caso dão 11. Os valores ímpares têm de cair porque e = (92 − d)/2 só é inteiro com d par.",
+   "D": "22 é o que sai de resolver um só dos dois casos e ainda largar a condição de a lista estar em ordem: sem exigir d ≤ e (nem d ≥ 23), os valores pares de d que mantêm todos os números positivos vão de 2 a 44, o que dá exatamente 22 possibilidades. Quase todas repetem listas já contadas ou quebram a ordem crescente.",
+   "E": "44 é o mesmo erro da alternativa D feito nos dois casos ao mesmo tempo: 22 valores pares de um lado e 22 do outro, 22 + 22 = 44. É o número que se obtém quando nenhuma das desigualdades a ≤ b ≤ c ≤ d ≤ e é verificada no fim."
+  },
+  "armadilha": "A moda não vira equação: ela só obriga um segundo 23, que pode estar antes ou depois do número do meio. Quem esquece que d precisa ser par para (92 − d)/2 dar inteiro conta 7 listas em vez de 4 nesse caso e marca 11, alternativa C; quem larga a ordem crescente chega a 22 ou 44, alternativas D e E.",
+  "alerta": "",
+  "nota_dif": "",
+  "essencial": {
+   "pede": "Quantas listas de 5 inteiros positivos têm moda, mediana, média e amplitude todas iguais a 23.",
+   "chave": "Ordenar a lista, fixar c = 23 e abrir os dois casos para o segundo 23: b = 23 ou d = 23.",
+   "cuidado": "Abrir só um caso para o segundo 23 dá 4 listas; esquecer a ordem crescente leva a dezenas."
+  }
+ },
+ "9f20bb8d": {
+  "antes": {
+   "texto": "A questão trabalha com duas listas de 30 números: a idade de cada pessoa e há quanto tempo cada uma parou de lutar. De uma média se tira a soma, porque soma = média × quantidade. O passo que destrava tudo é perceber que, para cada pessoa, idade atual menos tempo sem lutar dá a idade em que ela parou de lutar. Somando isso nas 30 pessoas, as idades individuais, que ninguém conhece, desaparecem.",
+   "formulas": [
+    "soma = média × quantidade",
+    "idade de parada = idade atual − tempo sem lutar",
+    "idade de parada = idade de início + anos de prática"
+   ],
+   "simbolos": [
+    [
+     "idade de parada",
+     "a idade que a pessoa tinha quando largou o boxe; é a idade de hoje menos o tempo que ela já está sem lutar"
+    ],
+    [
+     "tempo sem lutar",
+     "há quantos anos a pessoa parou de praticar boxe; a média desses tempos é 24 anos"
+    ],
+    [
+     "dos 20 aos 28 anos",
+     "começaram a lutar aos 20 e pararam aos 28, ou seja, a idade de parada das outras 29 pessoas é 28"
+    ]
+   ]
+  },
+  "passos": [
+   {
+    "faz": "Transforme as duas médias em somas",
+    "conta": "30 × 53 = 1 590 | 30 × 24 = 720",
+    "porque": "Cada média saiu de uma soma dividida por 30, então soma = média × 30: as idades somam 30 × 53 = 1 590 anos, e os tempos sem lutar somam 30 × 24 = 720 anos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Subtraia as duas somas",
+    "conta": "1 590 − 720 = 870",
+    "porque": "Tempo sem lutar é há quantos anos a pessoa parou; então, para cada pessoa, idade atual − tempo sem lutar = idade em que parou de lutar. Fazendo isso nas 30 pessoas e somando, as idades individuais somem da conta: 870 é a soma das 30 idades de parada.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Separe as 29 pessoas que pararam aos 28",
+    "conta": "29 × 28 = 812",
+    "porque": "O enunciado diz que as demais pessoas praticaram dos 20 aos 28 anos, ou seja, todas pararam aos 28. São 29 pessoas, que é o grupo todo menos a mais velha, e cada uma entra com 28 nessa soma.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Descubra com que idade a pessoa mais velha parou",
+    "conta": "870 − 812 = 58 anos",
+    "porque": "Dos 870 anos somados, 812 pertencem às 29 pessoas. O que sobra é da única pessoa restante: a mais velha parou de lutar aos 58 anos.",
+    "tipo": "calcular"
+   },
+   {
+    "faz": "Volte da parada para o início",
+    "conta": "58 − 14 = 44 anos",
+    "porque": "Ela praticou boxe por 14 anos. Se parou aos 58, começou 14 anos antes disso.",
+    "tipo": "concluir"
+   }
+  ],
+  "resposta": "Alternativa D — começou a praticar boxe aos 44 anos.",
+  "checagem": "Refaça no sentido contrário. Se a mais velha parou aos 58, a soma das idades de parada é 29 × 28 + 58 = 870. Então a soma dos tempos sem lutar é 1 590 − 870 = 720, e 720/30 = 24 anos de média, exatamente o dado do enunciado.",
+  "erradas": {
+   "A": "Começando aos 36, ela teria parado aos 50, e as idades de parada somariam 812 + 50 = 862. Elas somam 1 590 − 720 = 870.",
+   "B": "Vem de parar no meio do caminho. Se todas as 30 tivessem parado aos 28, a soma das idades de parada seria 30 × 28 = 840; como ela é 870, sobram 870 − 840 = 30 anos de excesso da pessoa mais velha. Esse 30 é o excesso, não a idade de início: ele ainda vira idade de parada (28 + 30 = 58) e só depois perde os 14 anos de luta.",
+   "C": "Vem de somar os 14 anos de prática aos 28 em que as outras pessoas pararam: 28 + 14 = 42. Isso trata o 28 como a idade em que a mais velha começou, mas 28 é a idade em que as outras 29 pararam. Testando 42: ela teria parado aos 56, os tempos sem lutar somariam 1 590 − (812 + 56) = 722, e a média seria 722/30 ≈ 24,07 anos, não 24.",
+   "E": "Começando aos 32, ela teria parado aos 46, e as idades de parada somariam 812 + 46 = 858. Elas somam 1 590 − 720 = 870."
+  },
+  "armadilha": "\"As demais praticaram dos 20 aos 28 anos\" diz a idade em que as outras 29 pararam (28), não a idade em que a mais velha começou. Quem soma 28 + 14 = 42 marca a alternativa C; o 28 entra só na soma das idades de parada.",
+  "essencial": {
+   "pede": "A idade em que a pessoa mais velha do grupo começou a praticar boxe.",
+   "chave": "Idade menos tempo sem lutar dá a idade em que cada um parou; separar as 29 que pararam aos 28.",
+   "cuidado": "O 28 é a idade em que as outras 29 pararam, não a idade em que a mais velha começou."
+  }
  }
 }
