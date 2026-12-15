@@ -47,7 +47,7 @@ export function montaTreino(mc: MateriaCarregada): SessaoTreino {
 
 /** Uma questão real dentro de um treino (o da matéria e o de todas as matérias, comando 32): responder, confirmar e a
  *  correção em 4 blocos. A resposta conta na matéria da questão; ctx diz de onde veio ('treino' ou 'misto'). */
-export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino' }: { mc: MateriaCarregada; q: Questao; aoTerminar: (ok: boolean) => void; ctx?: string }) {
+export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino', sessao }: { mc: MateriaCarregada; q: Questao; aoTerminar: (ok: boolean) => void; ctx?: string; sessao?: number }) {
   const m = mc.id;
   // questão de prova só de texto: a transcrição chega à parte (como na tela da questão); enquanto isso, o print
   const q = useQuestaoComTexto(m, q0) || q0;
@@ -55,7 +55,8 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino' }: { mc: M
   const res = useResolucoes(m, q.sub);
   // resposta já dada e ainda não seguida (F5 antes do Continuar): a questão reabre corrigida, sem outra tentativa
   // (revisão funcional de 15/12/2026; mesma regra da tela da questão, logica/historico.ts)
-  const chave = `${ctx}:${q.id}`;
+  // a chave leva o início da sessão (t0): numa sessão nova, a mesma questão abre em branco
+  const chave = `${ctx}:${sessao ?? ''}:${q.id}`;
   const dada = () => respostaDaVisita(chave)?.letra as Letra | undefined;
   const [escolha, setEscolha] = useState<Letra | null>(() => dada() || null);
   const [revelado, setRevelado] = useState(() => !!dada());
@@ -212,7 +213,7 @@ export function Treino() {
       </div>
       {ses.i === 0 && <div className="q-regiao"><FiltroRegiaoChips compacto aoMudar={recomecar} /></div>}
       <div className="q-corpo">
-        {it.k === 'q' && mc.porId.get(it.id) && <QuestaoInline mc={mc} q={mc.porId.get(it.id)!} aoTerminar={(ok) => avanca(it.id, ok ? 'a' : 'e')} />}
+        {it.k === 'q' && mc.porId.get(it.id) && <QuestaoInline mc={mc} q={mc.porId.get(it.id)!} sessao={ses.t0} aoTerminar={(ok) => avanca(it.id, ok ? 'a' : 'e')} />}
         {it.k === 'f' && (() => { const c = todos.find((x) => x.id === it.id); const md = c && mc.conteudo.modulos.find((x) => x.id === c.mod); return c ? <FlashcardView m={m} c={c} todos={todos} tema={md?.nome} conteudo={cap(md?.subs.find((x) => x.id === c.sub)?.nome || '') || undefined} aoNotar={(n, o) => { notaFlash(m, c.id, n, o); avanca(c.id, n); }} /> : null; })()}
         {it.k === 'c' && (() => { const c = mc.conteudo.essencial.completar.find((x) => x.id === it.id); return c ? <CompletarView m={m} c={c} aoNotar={(n, o) => { notaFlash(m, c.id, n, o); avanca(c.id, n); }} /> : null; })()}
         {((it.k === 'q' && !mc.porId.get(it.id))) && <div className="vazio"><p>Este item não está disponível.</p><button className="btn sec" onClick={() => avanca(it.id, 'q')}>Pular</button></div>}

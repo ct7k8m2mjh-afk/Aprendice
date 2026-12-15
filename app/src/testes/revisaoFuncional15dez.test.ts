@@ -54,6 +54,13 @@ describe('simulados', () => {
     ] } as unknown as ProvaCompleta;
     expect(planoDaProva(p).itens.map((x) => x.id)).toEqual(['Q1']);
   });
+  it('a prova com anulada continua com o tempo oficial', () => {
+    const p = { id: 'x-2024', titulo: 'X 2024', duracao_horas: 1, total_oficial: 2, questoes: [
+      { id: 'Q1', n: 1, area: 'Biologia', materia: 'bio', gab: 'A' },
+      { id: 'Q2', n: 2, area: 'Biologia', materia: 'bio', gab: null },
+    ] } as unknown as ProvaCompleta;
+    expect(planoDaProva(p).limiteSeg).toBe(3600);
+  });
   it('outra quantidade dos mesmos conteúdos é outro simulado; o sid antigo (sem quantidade) é reconhecido', () => {
     const banco = Array.from({ length: 30 }, (_, i) => ({ id: 'a' + i, sub: 'B01.1', dif: 3, escola: 'ENEM', modulo: 'B01' }) as Questao);
     const p10 = planoDoConteudo('bio', banco, ['B01.1'], 10, {}, { rnd: () => 0.5 });

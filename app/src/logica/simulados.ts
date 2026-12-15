@@ -77,11 +77,12 @@ export function diaDaQuestao(q: Pick<QuestaoProva, 'area' | 'materia' | 'caderno
 export function planoDaProva(p: ProvaCompleta, parte: ParteEnem = 'inteira'): PlanoSimulado {
   const partes = temPartes(p);
   const pt = partes ? parte : 'inteira';
-  // questão sem gabarito (anulada) não entra: não tem como ser corrigida (revisão funcional de 15/12/2026)
-  const comGab = p.questoes.filter((q) => !!q.gab);
-  const qs = pt === 'inteira' ? comGab : comGab.filter((q) => diaDaQuestao(q) === pt);
+  const daParte = pt === 'inteira' ? p.questoes : p.questoes.filter((q) => diaDaQuestao(q) === pt);
+  // questão sem gabarito (anulada) não entra: não tem como ser corrigida (revisão funcional de 15/12/2026); o tempo
+  // continua o da prova inteira, com ela
+  const qs = daParte.filter((q) => !!q.gab);
   const info = PARTES_ENEM[pt];
-  const total = tempoTotalDaProva(p, qs.length);
+  const total = tempoTotalDaProva(p, daParte.length);
   return {
     sid: 'prova:' + p.id + (pt === 'inteira' ? '' : ':' + pt),
     titulo: pt === 'inteira' ? p.titulo : `${p.titulo} · ${info.dia}`,

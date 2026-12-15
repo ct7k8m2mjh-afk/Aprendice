@@ -78,7 +78,8 @@ export function QuestaoTela() {
   const faltam = seguir != null ? Math.max(0, Math.floor(Number(qs.get('n')) || 0)) : 0;
   const nSeg = faltam > 1 ? `&n=${faltam - 1}` : '';
   const nav = useNavigate();
-  const indiceRev = useIndiceRevisao();
+  // só na revisão do dia: decide se a última questão da fila diz "Continuar a revisão" ou "Concluir"
+  const indiceRev = useIndiceRevisao(seguir != null);
   const mc = useMateria(m);
   const s = useMateriaEstado(m);
   // questão indisponível (dono, 19/11/2026): fora do banco, aberta só para consulta (print e selo, sem responder)
@@ -139,12 +140,12 @@ export function QuestaoTela() {
   const prox = pos >= 0 && faltam !== 1 ? fila[pos + 1] : undefined;
   // "Continuar a revisão" só quando outra matéria ainda tem questão vencida; senão a revisão acaba aqui ("Concluir")
   // (revisão funcional de 15/12/2026: antes, a última questão da fila dizia "Continuar" e voltava ao Início)
-  const continuaRevisao = seguir != null && faltam !== 1 && !prox && (() => {
+  const continuaRevisao = useMemo(() => seguir != null && faltam !== 1 && !prox && (() => {
     if (!indiceRev) return true;
     const est = pegaEstado(), agora = Date.now(), ag = agendaDe(est, agora), conj = regiaoDoEstado(est).conj;
     const feitas = new Set([...seguir.split(','), m].filter(Boolean));
     return indiceRev.some((mc) => !feitas.has(mc.id) && soDaRegiao(questoesVencidas(mc, est.materias[mc.id] || estadoMateriaVazio(), agora, ag), conj).length > 0);
-  })();
+  })(), [indiceRev, seguir, faltam, prox, m]);
   const ant = pos > 0 ? fila[pos - 1] : undefined;
   const voltarPara = ctx === 'revisao' ? '/' : q ? `/m/${m}/escada/${q.sub}` : `/m/${m}`;
 

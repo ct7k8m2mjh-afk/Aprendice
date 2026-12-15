@@ -116,7 +116,7 @@ export function primeiraFrase(t: string): string {
   for (let m = fim.exec(t); m; m = fim.exec(t)) {
     const antes = m[1].replace(/^[(“"']+/, '');
     const depois = t.slice(m.index + m[0].length).trimStart();
-    const abreviacao = /^(séc|sécs|D|Dr|Dra|Sr|Sra|Pe|Sto|Sta|pág|cf|aprox|c)$/.test(antes) || /^([IVXL]+\b|\d)/.test(depois);
+    const abreviacao = /^(séc|sécs|D|Dr|Dra|Sr|Sra|Pe|Sto|Sta|pág|cf|aprox|c)$/.test(antes) || /^[IVXL]+(?![\p{L}\p{N}])/u.test(depois);
     if (!abreviacao || !depois) return t.slice(0, m.index + m[0].length).trim();
   }
   return t.trim();
