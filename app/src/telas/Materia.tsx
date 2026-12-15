@@ -249,11 +249,13 @@ export function Materia() {
 /** dias da semana, como no gráfico do Meu progresso */
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 
-/** Bloco "Revise seus erros" da matéria (PROPOSTA de 13/12/2026, terceira versão: "a folha corrigida"). Pedido do dono:
- *  trazer os erros da própria pessoa e uma referência de erro que mostre de cara para que serve o botão. No centro, uma
- *  folha de prova com um erro real do aluno (fonte, conteúdo, começo do enunciado) e a fileira de letras com a letra que
- *  ele marcou riscada em vermelho e "Sua" embaixo, como na tela da questão; a letra certa nunca aparece. Embaixo, a fila
- *  com as letras marcadas nos outros erros. Com questão para hoje o bloco fica na cor da matéria e abre a questão da
+/** Bloco "Revise seus erros" da matéria (PROPOSTA de 15/12/2026, quarta versão: "a folha com diagnóstico"). Pedido do
+ *  dono: trazer os erros da própria pessoa e uma referência de erro que mostre de cara para que serve o botão; depois,
+ *  aprimorar a folha e a fila. No centro, uma folha de prova com um erro real do aluno: o conteúdo e quantas vezes ele já
+ *  errou a questão, a prova e o nível, quando errou ou volta, o começo do enunciado e a fileira de letras com a letra que
+ *  ele marcou riscada em vermelho e "Sua" embaixo, como na tela da questão, e os acertos que faltam para sair da revisão;
+ *  a letra certa nunca aparece. Embaixo, a fila: os próximos erros, uma linha cada, com a letra marcada, o conteúdo e
+ *  quando volta. Com questão para hoje o bloco fica na cor da matéria e abre a questão da
  *  folha; sem nenhuma, fica calmo e só informa (as erradas não se abrem fora da data: dono, 07/12). */
 function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag: Agenda }) {
   const agora = Date.now();
@@ -290,11 +292,11 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
   const subDe = (x: ErroAluno) => { const q = mc.porId.get(x.id); return q ? nomeSub.get(q.sub) || q.sub : ''; };
   // o que a folha e a fila mostram, dito ao leitor de tela (elas ficam aria-hidden); o nome do bloco sai do texto visível
   const faltaSair = acertos === null ? '' : `; ${SAIDA - acertos === 1 ? 'falta 1 acerto' : `faltam ${SAIDA - acertos} acertos`} para sair da revisão`;
-  const depois = fila.map((x) => `${subDe(x)}${x.nErros >= 2 ? `, errou ${x.nErros} vezes` : ''}, volta ${x.hoje ? 'hoje' : voltaPorExtenso(diasEntre(agora, x.vence), x.vence)}`);
+  const depois = fila.map((x) => `${subDe(x)}, ${marcou(x)}${x.nErros >= 2 ? `, errou ${x.nErros} vezes` : ''}, volta ${x.hoje ? 'hoje' : voltaPorExtenso(diasEntre(agora, x.vence), x.vence)}`);
   if (resto) depois.push(fila.length ? `e mais ${resto} na fila` : `${plural(resto, 'questão', 'questões')} na fila`);
   const descricao = vazio
     ? `A questão que você errar volta aqui na data certa, até você acertar ${SAIDA} vezes em dias diferentes.`
-    : (cheio ? `Abre a primeira: ${fonte}, ${sub}, nível ${nivel}` : `A próxima, ${fonte}, ${sub}, nível ${nivel}, volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`)
+    : (cheio ? `Abre a primeira: ${fonte}, ${sub}, nível ${nivel}${erroFolha && quando ? `, ${quando}` : ''}` : `A próxima, ${fonte}, ${sub}, nível ${nivel}, volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`)
       + `; ${marcou(erroFolha)}` + (nErros >= 2 ? `; errou ${nErros} vezes` : '') + faltaSair + '.'
       + (depois.length ? ` Depois: ${depois.join('; ')}.` : '');
   const idTit = useId();
@@ -312,7 +314,7 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
         </span>
         {/* linha 2, a origem: de que prova, o nível, e quando errou ou volta */}
         {!vazio && (
-          <span className="er-l2"><span className="er-origem">{fonte} · {nivel}</span>{quando && <span className="er-quando">{quando}</span>}</span>
+          <span className="er-l2"><span className="er-origem">{fonte}{'\u00a0· '}<span className="er-nivel">{nivel}</span></span>{quando && <span className="er-quando">{quando}</span>}</span>
         )}
         {!vazio && (trecho === null
           ? <span className="er-enun er-semtexto">Enunciado completo na questão</span>

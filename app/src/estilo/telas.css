@@ -920,11 +920,12 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 }
 @media (max-width: 380px) { .fp-palco { min-height: 178px; } .fp-cartao { height: 132px; } .fp-frente { -webkit-line-clamp: 4; } }
 
-/* ===== PROPOSTA (13/12/2026, terceira versão: "a folha corrigida"): "Revise seus erros" ao lado do Flashcards (posição
-   aprovada pelo dono). Pedido dele: trazer os erros da própria pessoa e uma referência de erro que diga de cara para que
-   serve o botão. No centro, uma folha de prova (papel do caderno, --cad-papel, diferente dos cartões --folha do
-   Flashcards) com um erro real do aluno e a letra que ele marcou riscada em vermelho, com "Sua" embaixo, como na tela da
-   questão. O vermelho (--errado) só aparece dentro da folha. Com questão para hoje o bloco fica na cor da matéria (o par
+/* ===== PROPOSTA (15/12/2026, quarta versão: "a folha com diagnóstico"): "Revise seus erros" ao lado do Flashcards
+   (posição aprovada pelo dono). Pedido dele: trazer os erros da própria pessoa e uma referência de erro que diga de cara
+   para que serve o botão; depois, aprimorar a folha e a fila. No centro, uma folha de prova (papel do caderno,
+   --cad-papel, diferente dos cartões --folha do Flashcards) com um erro real do aluno: o conteúdo e quantas vezes ele
+   errou, a prova e o nível, o começo do enunciado, a letra que ele marcou riscada em vermelho, com "Sua" embaixo, como na
+   tela da questão, e os acertos que faltam para sair. Embaixo, a fila em linhas. O vermelho (--errado) só aparece dentro da folha. Com questão para hoje o bloco fica na cor da matéria (o par
    do botão do sistema, --c/--ink); sem nenhuma, calmo, no véu da matéria. Só computador (regra de 13/12). ===== */
 .mat-grandes.em-par { grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 22px; }
 .mat-grandes.em-par > :only-child { grid-column: 1 / -1; }
@@ -942,7 +943,6 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
   .er-cheio:hover .er-folha { transform: translateY(-2px); }
 }
 .er-cab { display: flex; flex-direction: column; min-width: 0; }
-.er-rot { font-size: var(--fs-info); line-height: 1.3; font-weight: 600; color: var(--er-apoio); margin-right: 2px; }
 
 /* a folha de prova */
 .er-folha { position: relative; display: flex; flex-direction: column; padding: 12px 14px; border-radius: 8px; background: var(--cad-papel); border: 1px solid var(--cad-borda); color: var(--tinta);
@@ -951,9 +951,14 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 [data-theme='dark'] .er-folha { background: color-mix(in srgb, var(--p) 12%, var(--cad-papel)); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .6); }
 [data-theme='dark'] .er-l { background: transparent; }
 /* linha 1, o assunto (o conteúdo e quantas vezes errou); linha 2, a origem (prova, nível) e quando */
-.er-l1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
-.er-l1-t { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 14.5px; line-height: 1.25; font-weight: 600; color: var(--tinta); }
-.er-l1-t > span, .er-origem { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.er-l1 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
+/* o conteúdo é o assunto da folha: quebra em até 2 linhas em vez de cortar (o ponto fica na altura da 1ª) */
+.er-l1-t { display: flex; align-items: baseline; gap: 7px; min-width: 0; font-size: 14.5px; line-height: 1.25; font-weight: 600; color: var(--tinta); }
+.er-l1-t > span { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.er-l1-t .ponto-sub { align-self: flex-start; margin-top: calc((1.25em - 8px) / 2); }
+/* nada cortado: com prova de nome longo, o nível desce para a linha de baixo (inteiro) e o quando fica na 1ª */
+.er-origem { min-width: 0; }
+.er-nivel { white-space: nowrap; }
 .er-selo { flex: none; font-size: 11.5px; line-height: 1; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--errado); }
 .er-l2 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; margin-top: 2px; font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); }
 .er-folha .ponto-sub, [data-theme] .er-bloco.er-cheio .er-folha .ponto-sub { background: var(--p); flex: none; }
@@ -994,6 +999,7 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
   border-top: 1px dotted color-mix(in srgb, var(--er-fio) 50%, transparent); }
 .er-it-sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; line-height: 1.25; font-weight: 600; color: var(--ink); }
 .er-calmo .er-it-sub { color: var(--tinta); }
+.er-it-q { grid-column: 4; } /* o quando sempre na última coluna, alinhado entre as linhas e com o "e mais N" */
 .er-it-n, .er-it-q { font-size: var(--fs-info); line-height: 1.3; color: var(--er-apoio); white-space: nowrap; }
 .er-it.hoje .er-it-q { font-weight: 600; }
 .er-fi { position: relative; width: 22px; height: 22px; display: grid; place-items: center; flex: none; border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 1;
