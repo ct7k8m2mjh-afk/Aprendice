@@ -85,3 +85,9 @@ Mesmo formato de entrada de `para-design.md`. Entrada nova sempre no fim, hora d
 - Descrição: O Aaron não conseguia entender a contagem dos lotes nas mensagens das sessões de correção. Foi posto em `docs/revisao-site/super-revisao/PROTOCOLO.md` um formato único: matéria inteira (X de Y questões, %), onde está agora ("Porcentagem (M06.3), lote 2 de 6"), uma linha por lote (estavam certas, corrigidas, com problema) e o que falta, sem códigos internos. As 4 sessões que estavam rodando (SR-1, SR-5, revisão Matemática 2, revisão Química 2) foram avisadas. Só muda a forma de contar nas mensagens; nada no trabalho nem no site. Pedido ao Josué: confirmar.
 - Estado: aberto
 
+### 2026-12-15 17:15 (Brasília) — Pedido do Aaron: tutorial do site com o camaleão andando
+- Gravidade: baixa
+- Tela: geral (primeira visita do aluno)
+- Descrição: O Aaron pediu um tutorial em que o mascote camaleão anda pela tela e ensina a usar o site parte por parte, com opção de pular o tutorial inteiro e de pular só a etapa atual. Ficou pronto como proposta, só no artefato: https://claude.ai/artifact/4B8f3CdiaVm1rL1HPpirRz (16 etapas, réplica do site para a demonstração, computador, claro e escuro). Usa as imagens do mascote do ramo `claude/compassionate-galileo-r6foxn` (`docs/mascote/`); o README de lá diz que o mascote ainda é só proposta e que a animação depende do Sim expresso do Josué. Pedido ao Josué: dizer Sim/Não ao mascote animado e ao tutorial na primeira visita. Nada foi aplicado no site.
+- Estado: aberto
+
