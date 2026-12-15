@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { folhaErros, MAX_FILA } from '../logica/folhaErros';
 import type { ErroAluno, ResumoErros } from '../logica/resumoErros';
 
-const e = (id: string, hoje: boolean, extra: Partial<ErroAluno> = {}): ErroAluno => ({ id, letra: 'B', dica: false, ts: 0, hoje, vence: 0, ...extra });
+const e = (id: string, hoje: boolean, extra: Partial<ErroAluno> = {}): ErroAluno => ({ id, letra: 'B', dica: false, ts: 0, hoje, vence: 0, nErros: 1, acertos: 0, ...extra });
 const res = (primeira: string | null, erros: ErroAluno[]): ResumoErros =>
   ({ emRevisao: erros.length, hoje: erros.filter((x) => x.hoje).length, dias: [], proxima: null, conteudos: [], superadas: 0, primeira, erros });
 
@@ -43,7 +43,7 @@ describe('folha e fila do bloco Revise seus erros', () => {
   it('sem erro nenhum, não há folha', () => {
     expect(folhaErros(res(null, []))).toMatchObject({ folhaId: null, erro: null, fila: [], resto: 0 });
   });
-  it(`a fila mostra até ${MAX_FILA} e conta o resto ("+N")`, () => {
+  it(`a fila mostra até ${MAX_FILA} linhas e conta o resto ("e mais N")`, () => {
     const erros = Array.from({ length: 10 }, (_, i) => e('q' + i, true));
     const f = folhaErros(res('q0', erros));
     expect(f.fila).toHaveLength(MAX_FILA);

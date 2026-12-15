@@ -1,7 +1,7 @@
 import type { ErroAluno, ResumoErros } from './resumoErros';
 
-/** letras dos outros erros na fila do bloco "Revise seus erros"; o que passar disso vira "+N" */
-export const MAX_FILA = 5;
+/** linhas dos outros erros na fila do bloco "Revise seus erros"; o que passar disso vira "e mais N" */
+export const MAX_FILA = 2;
 
 export interface FolhaErros {
   /** o erro do aluno mostrado na folha; null quando não há (sem erros, ou só substitutas de retiradas para hoje) */
@@ -12,7 +12,7 @@ export interface FolhaErros {
   substituta: boolean;
   /** os outros erros da fila que têm letra marcada a mostrar, na ordem do resumo, até MAX_FILA */
   fila: ErroAluno[];
-  /** quantos outros erros ficaram fora das fichas ("+N"): os que passam de MAX_FILA e os sem letra a mostrar */
+  /** quantos outros erros ficaram fora das linhas ("e mais N"): os que passam de MAX_FILA e os sem letra a mostrar */
   resto: number;
 }
 

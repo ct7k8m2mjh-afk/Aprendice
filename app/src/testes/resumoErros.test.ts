@@ -55,7 +55,7 @@ describe('resumo dos erros da matéria (botão Revise seus erros)', () => {
       e: { tent: [errou(1, null)] }, // em branco no simulado; venceu hoje
       f: { tent: [t(2, true)] }, // acertou: fora
     }), AGORA);
-    expect(r.erros.map(({ vence: _v, dica: _d, ...x }) => x)).toEqual([
+    expect(r.erros.map(({ vence: _v, dica: _d, nErros: _n, acertos: _a, ...x }) => x)).toEqual([
       { id: 'c', letra: 'D', ts: AGORA - 3 * DIA, hoje: true },
       { id: 'e', letra: null, ts: AGORA - DIA, hoje: true },
       { id: 'a', letra: 'B', ts: AGORA, hoje: false },
@@ -78,5 +78,14 @@ describe('resumo dos erros da matéria (botão Revise seus erros)', () => {
   it('o motivo é a última tentativa fraca: erro antigo superado e acerto com dica agora mostra a dica, não a letra antiga', () => {
     const r = resumoErros(mc, estado({ a: { tent: [{ letra: 'B', ok: false, ts: AGORA - 40 * DIA, seg: 9 }, t(39, true), t(36, true), t(29, true), { letra: 'E', ok: true, dica: 1, ts: AGORA - DIA, seg: 9 }] } }), AGORA);
     expect(r.erros).toMatchObject([{ id: 'a', letra: undefined, dica: true, ts: AGORA - DIA }]);
+  });
+  it('cada erro diz quantas vezes o aluno errou a questão e os acertos espaçados desde o último erro', () => {
+    // a: errou há 5 dias, acertou na data (há 4), errou de novo há 3 e acertou na data (há 2): 2 erros, 1 acerto
+    // c: deixada em branco ontem (conta como erro), nenhum acerto depois
+    const branco = { letra: null, ok: false, ts: AGORA - DIA, seg: 30 };
+    const r = resumoErros(mc, estado({ a: { tent: [t(5, false), t(4, true), t(3, false), t(2, true)] }, c: { tent: [branco] } }), AGORA);
+    const a = r.erros.find((x) => x.id === 'a')!, c = r.erros.find((x) => x.id === 'c')!;
+    expect(a).toMatchObject({ nErros: 2, acertos: 1 });
+    expect(c).toMatchObject({ nErros: 1, acertos: 0, letra: null });
   });
 });

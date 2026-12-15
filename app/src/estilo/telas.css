@@ -929,7 +929,7 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 .mat-grandes.em-par { grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 22px; }
 .mat-grandes.em-par > :only-child { grid-column: 1 / -1; }
 .mat-grandes.em-par .fp-cartao { top: calc((100% - 180px) / 2); } /* a pilha fica no meio quando o bloco ao lado é mais alto */
-.er-bloco { flex-direction: column; gap: 14px; padding: 26px 22px; } /* 26 em cima e embaixo, como o Flashcards: títulos e setas na mesma linha */
+.er-bloco { flex-direction: column; gap: 12px; padding: 26px 22px; } /* 26 em cima e embaixo, como o Flashcards: títulos e setas na mesma linha */
 .er-cheio { background: var(--c); border-color: transparent; color: var(--ink);
   --er-apoio: var(--ink); --er-fio: color-mix(in srgb, var(--ink) 72%, var(--c)); }
 .er-calmo { background: var(--sv); border-color: color-mix(in srgb, var(--tinta) 10%, var(--sv)); box-shadow: none; cursor: default;
@@ -950,18 +950,19 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 /* no escuro o papel ganha o véu da matéria (princípio 8) sobre o papel do caderno */
 [data-theme='dark'] .er-folha { background: color-mix(in srgb, var(--p) 12%, var(--cad-papel)); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .6); }
 [data-theme='dark'] .er-l { background: transparent; }
-.er-fonte { display: flex; align-items: center; min-width: 0; font-size: var(--fs-info); line-height: 1.3; white-space: nowrap; overflow: hidden; }
-.er-fonte b { font-weight: 600; flex: none; }
-.er-sub { display: inline-flex; align-items: center; gap: 6px; min-width: 0; margin-left: 6px; color: var(--lapis); }
-.er-sub::before { content: '·'; margin-right: 0; }
-.er-sub > span, .er-enun.er-fig b > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* linha 1, o assunto (o conteúdo e quantas vezes errou); linha 2, a origem (prova, nível) e quando */
+.er-l1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.er-l1-t { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 14.5px; line-height: 1.25; font-weight: 600; color: var(--tinta); }
+.er-l1-t > span, .er-origem { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.er-selo { flex: none; font-size: 11.5px; line-height: 1; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--errado); }
+.er-l2 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; margin-top: 2px; font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); }
 .er-folha .ponto-sub, [data-theme] .er-bloco.er-cheio .er-folha .ponto-sub { background: var(--p); flex: none; }
 [data-theme='dark'] .er-bloco .er-folha .ponto-sub, [data-theme='dark'] .er-bloco.er-cheio .er-folha .ponto-sub { background: var(--t-texto); }
 .er-enun { margin-top: 8px; height: 40px; font: 400 14.5px/1.38 var(--fonte); color: var(--tinta); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .er-enun .frac { font-size: .78em; line-height: 1.02; margin-block: -.15em; }
-.er-enun.er-fig { display: flex; flex-direction: column; justify-content: center; gap: 1px; -webkit-line-clamp: unset; }
-.er-enun.er-fig b { display: flex; align-items: center; gap: 7px; font-size: 15px; line-height: 1.3; font-weight: 600; white-space: nowrap; }
-.er-enun.er-fig small { font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); }
+/* sem trecho que sirva (questão só com figura): o lugar do enunciado, com a mesma altura, sem transcrever nada */
+.er-enun.er-semtexto { display: flex; align-items: center; justify-content: center; -webkit-line-clamp: unset; border: 1px dashed var(--cad-borda); border-radius: 6px;
+  font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); }
 .er-linha-l { position: relative; margin-top: 10px; padding-bottom: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .er-letras { display: flex; gap: 8px; }
 .er-l { position: relative; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; flex: none; font-size: 14px; font-weight: 700; line-height: 1;
@@ -971,24 +972,36 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 .er-risco { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); overflow: visible; pointer-events: none; }
 .er-risco path { fill: none; stroke: var(--errado); stroke-width: 1.75px; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .8; }
 .er-branco { position: absolute; left: 0; top: calc(100% - 13px); font-size: 11.5px; line-height: 1; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--errado); }
-.er-quando { font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); white-space: nowrap; }
+.er-quando { flex: none; white-space: nowrap; }
+/* quantos acertos espaçados a questão já tem para sair da revisão (SAIDA bolinhas); nada aqui é a resposta */
+.er-saida { position: relative; flex: none; display: flex; align-items: center; align-self: stretch; }
+.er-bolas { display: flex; gap: 4px; }
+.er-bolas i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--tinta) 55%, transparent); }
+.er-bolas i.cheia { background: var(--tinta); border-color: var(--tinta); }
+.er-saida-rot { position: absolute; right: 0; top: calc(100% + 4px); font-size: 11.5px; line-height: 1; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--lapis); white-space: nowrap; }
 .er-nova { margin-top: 2px; font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); }
 /* sem erro ainda: uma folha de exemplo, a única girada */
 .er-exemplo { border: 1px dashed var(--borda2); transform: rotate(-1.5deg); box-shadow: none; margin: 4px 4px 2px; }
 [data-theme='dark'] .er-exemplo { box-shadow: none; }
-.er-etq { position: absolute; top: 8px; right: 10px; font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); }
-.er-exemplo .er-enun.er-fig b { white-space: normal; }
-.er-exemplo .er-quando { white-space: normal; text-align: right; min-width: 0; }
+.er-etq { flex: none; font-size: var(--fs-info); line-height: 1.3; font-weight: 400; color: var(--lapis); }
+.er-exemplo .er-linha-l { margin-top: 14px; }
 
-/* as letras marcadas nos outros erros da fila */
-.er-fila { display: flex; align-items: center; gap: 6px; height: 28px; min-width: 0; }
-.er-fi { position: relative; width: 28px; height: 28px; display: grid; place-items: center; flex: none; border-radius: 7px; font-size: 13px; font-weight: 700; line-height: 1;
+/* a fila: os próximos erros, uma linha cada (a letra marcada, o conteúdo, quantas vezes errou, quando volta) */
+.er-fila { display: flex; flex-direction: column; min-width: 0; }
+.er-fila-rot { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 2px; font-size: var(--fs-info); line-height: 16px; color: var(--er-apoio); }
+.er-fila-rot > span:first-child { font-weight: 600; }
+.er-it { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; height: 30px;
+  border-top: 1px dotted color-mix(in srgb, var(--er-fio) 50%, transparent); }
+.er-it-sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; line-height: 1.25; font-weight: 600; color: var(--ink); }
+.er-calmo .er-it-sub { color: var(--tinta); }
+.er-it-n, .er-it-q { font-size: var(--fs-info); line-height: 1.3; color: var(--er-apoio); white-space: nowrap; }
+.er-it.hoje .er-it-q { font-weight: 600; }
+.er-fi { position: relative; width: 22px; height: 22px; display: grid; place-items: center; flex: none; border-radius: 6px; font-size: 12px; font-weight: 700; line-height: 1;
   border: 1.5px solid var(--er-fio); color: var(--ink); }
 .er-calmo .er-fi { color: var(--tinta); }
-.er-fi.hoje { background: var(--ink); border-color: var(--ink); color: var(--c); }
-.er-fi .er-risco { inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); }
+.er-it.hoje .er-fi { background: var(--ink); border-color: var(--ink); color: var(--c); }
+.er-fi .er-risco { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); }
 .er-fi .er-risco path { stroke: currentColor; stroke-width: 1.25px; opacity: 1; } /* cor cheia (contraste da letra), mais fino que a haste da letra */
-.er-mais { font-size: var(--fs-info); font-weight: 600; color: var(--er-apoio); }
 
 .er-bloco .grande-pe { padding-top: 0; min-height: 46px; }
 .er-cheio .grande-seta, [data-theme='light'] .m-fs .er-cheio .grande-seta { background: var(--ink); color: var(--c); box-shadow: none; }
@@ -997,17 +1010,17 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 @media (max-width: 1439px) {
   .er-letras { gap: 7px; }
   .er-l { width: 26px; height: 26px; font-size: 13px; }
-  .er-fila { height: 26px; }
-  .er-fi { width: 26px; height: 26px; }
 }
 
 /* a letra se risca uma vez por sessão (o estado final já está no HTML; com "reduzir movimento" nada roda) */
 .er-anima .er-l.er-sua .er-risco path { stroke-dasharray: 1; animation: er-risca 320ms var(--curva) 300ms backwards; }
 .er-anima .er-l.er-sua::after { animation: er-sua 180ms ease-out 660ms backwards; }
+.er-anima .er-saida { animation: er-aparece 150ms ease-out 760ms backwards; }
 .er-fila.er-anima .er-fi .er-risco path { stroke-dasharray: 1; animation: er-risca 200ms var(--curva) calc(820ms + var(--i, 0) * 40ms) backwards; }
 @keyframes er-risca { from { stroke-dashoffset: 1; stroke-opacity: 0; } 10% { stroke-opacity: 1; } to { stroke-dashoffset: 0; } } /* sem o pontinho da ponta redonda antes de o traço começar */
+@keyframes er-aparece { from { opacity: 0; } }
 @keyframes er-sua { from { opacity: 0; transform: translate(-50%, -3px); } to { opacity: 1; transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
-  .er-anima .er-risco path, .er-anima .er-l.er-sua::after { animation: none !important; }
+  .er-anima .er-risco path, .er-anima .er-l.er-sua::after, .er-anima .er-saida { animation: none !important; }
   .er-cheio:hover .er-folha { transform: none; }
 }

@@ -10,6 +10,7 @@ import { progressoEscada, resumoMateria } from '../logica/estatisticas';
 import { agendaDe, diasEntre, SAIDA, type Agenda } from '../logica/revisao';
 import { resumoErros, type ErroAluno } from '../logica/resumoErros';
 import { folhaErros } from '../logica/folhaErros';
+import { nivelDe, nomeNivel } from '../logica/nivel';
 import { Anel, Barra, Carregando, plural, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
 import { ArteTreinoMateria, CirculoMateria } from '../ui/IconeMateria';
@@ -271,22 +272,31 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
   const letras = qf ? LETRAS_ALT.filter((l) => l in qf.alts) : [];
   const fileira = letras.length ? letras : LETRAS_ALT;
   const letra = erroFolha?.letra; // null: em branco no simulado; undefined: nenhuma letra a mostrar
-  const quando = vazio ? 'volta na data certa' : !erroFolha ? ''
+  const quando = !erroFolha ? ''
     : erroFolha.dica ? 'acertou com dica' : !erroFolha.hoje ? voltaEm(diasEntre(agora, erroFolha.vence), erroFolha.vence)
       : erroFolha.letra === undefined ? 'na revisão' : errouHa(diasEntre(erroFolha.ts, agora)); // sem letra a mostrar (gabarito trocado): não diz que errou
   const marcou = (x: ErroAluno | null) => (!x ? 'no lugar de uma questão retirada' : x.letra === null ? 'deixada em branco' : x.letra ? `você marcou ${x.letra}` : x.dica ? 'acertou com dica' : 'na revisão');
   const fonte = qf ? fonteDaQuestao(qf) : '';
+  const nivel = qf ? nomeNivel(nivelDe(qf.dif)).toLowerCase() : '';
+  const nErros = erroFolha?.nErros ?? 0;
+  // acertos espaçados que a questão da folha já tem para sair (a substituta ainda não foi respondida: não mostra)
+  const acertos = vazio ? 0 : erroFolha ? erroFolha.acertos : null;
   const faltam = er.proxima !== null ? diasEntre(agora, er.proxima) : 0;
   const principal = vazio ? 'Nenhum erro na revisão'
     : cheio ? (er.hoje === 1 ? '1 questão volta hoje' : `${er.hoje} questões voltam hoje`)
       : `Em dia: a próxima volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`;
   const apoio = vazio ? `Com ${SAIDA} acertos em dias diferentes, a questão sai`
     : `${er.emRevisao} em revisão` + (er.superadas > 0 ? ` · ${er.superadas} ${er.superadas === 1 ? 'já superada' : 'já superadas'}` : '');
+  const subDe = (x: ErroAluno) => { const q = mc.porId.get(x.id); return q ? nomeSub.get(q.sub) || q.sub : ''; };
   // o que a folha e a fila mostram, dito ao leitor de tela (elas ficam aria-hidden); o nome do bloco sai do texto visível
+  const faltaSair = acertos === null ? '' : `; ${SAIDA - acertos === 1 ? 'falta 1 acerto' : `faltam ${SAIDA - acertos} acertos`} para sair da revisão`;
+  const depois = fila.map((x) => `${subDe(x)}${x.nErros >= 2 ? `, errou ${x.nErros} vezes` : ''}, volta ${x.hoje ? 'hoje' : voltaPorExtenso(diasEntre(agora, x.vence), x.vence)}`);
+  if (resto) depois.push(fila.length ? `e mais ${resto} na fila` : `${plural(resto, 'questão', 'questões')} na fila`);
   const descricao = vazio
     ? `A questão que você errar volta aqui na data certa, até você acertar ${SAIDA} vezes em dias diferentes.`
-    : (cheio ? `Abre a primeira: ${fonte}, ${sub}; ${marcou(erroFolha)}.` : `A próxima, ${fonte}, ${sub}, volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}; ${marcou(erroFolha)}.`)
-      + (fila.length + resto ? ` Na fila também: ${plural(fila.length + resto, 'questão', 'questões')}.` : '');
+    : (cheio ? `Abre a primeira: ${fonte}, ${sub}, nível ${nivel}` : `A próxima, ${fonte}, ${sub}, nível ${nivel}, volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`)
+      + `; ${marcou(erroFolha)}` + (nErros >= 2 ? `; errou ${nErros} vezes` : '') + faltaSair + '.'
+      + (depois.length ? ` Depois: ${depois.join('; ')}.` : '');
   const idTit = useId();
   const classe = 'grande-item er-bloco' + (cheio ? ' er-cheio' : ' er-calmo') + (vazio ? ' er-vazio' : '');
 
@@ -294,13 +304,19 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
     <>
       <span className="er-cab"><b className="grande-tit" id={idTit}>Revise seus erros</b></span>
       <span className={'er-folha' + (vazio ? ' er-exemplo' : '') + (anima ? ' er-anima' : '')} aria-hidden>
-        {vazio && <span className="er-etq">exemplo</span>}
+        {/* linha 1, o assunto: o conteúdo e, se o aluno já errou a questão mais de uma vez, quantas */}
+        <span className="er-l1">
+          {vazio ? <b className="er-l1-t">A questão que você errar aparece aqui</b>
+            : <b className="er-l1-t"><i className="ponto-sub" /><span>{sub}</span></b>}
+          {vazio ? <span className="er-etq">exemplo</span> : nErros >= 2 && <span className="er-selo">{nErros} erros</span>}
+        </span>
+        {/* linha 2, a origem: de que prova, o nível, e quando errou ou volta */}
         {!vazio && (
-          <span className="er-fonte"><b>{fonte}</b>{trecho !== null && <span className="er-sub"><i className="ponto-sub" /><span>{sub}</span></span>}</span>
+          <span className="er-l2"><span className="er-origem">{fonte} · {nivel}</span>{quando && <span className="er-quando">{quando}</span>}</span>
         )}
-        {vazio ? <span className="er-enun er-fig"><b>A questão que você errar aparece aqui</b></span>
-          : trecho === null ? <span className="er-enun er-fig"><b><i className="ponto-sub" /><span>{sub}</span></b><small>Enunciado completo na questão</small></span>
-            : <span className="er-enun">{trecho ? comFracoes(trecho) : null}</span>}
+        {!vazio && (trecho === null
+          ? <span className="er-enun er-semtexto">Enunciado completo na questão</span>
+          : <span className="er-enun">{trecho ? comFracoes(trecho) : null}</span>)}
         <span className="er-linha-l">
           <span className="er-letras">
             {fileira.map((l) => {
@@ -309,19 +325,28 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
             })}
           </span>
           {letra === null && <span className="er-branco">Em branco</span>}
-          {quando && <span className="er-quando">{quando}</span>}
+          {acertos !== null && (
+            <span className="er-saida">
+              <span className="er-bolas">{Array.from({ length: SAIDA }, (_, i) => <i key={i} className={i < acertos ? 'cheia' : undefined} />)}</span>
+              <span className="er-saida-rot">Para sair</span>
+            </span>
+          )}
         </span>
         {substituta && <span className="er-nova">No lugar de uma questão retirada</span>}
       </span>
       {fila.length + resto > 0 && (
         <span className={'er-fila' + (anima ? ' er-anima' : '')} aria-hidden>
-          {fila.length > 0 ? <span className="er-rot">Na fila:</span> : <span className="er-rot">Mais {resto} na fila</span>}
-          {fila.map((x, i) => {
-            const q = mc.porId.get(x.id);
-            const dica = q ? `${fonteDaQuestao(q)} · ${nomeSub.get(q.sub) || q.sub} · ${marcou(x)} · ${x.hoje ? 'volta hoje' : voltaEm(diasEntre(agora, x.vence), x.vence)}` : undefined;
-            return <span key={x.id} className={'er-fi' + (x.hoje ? ' hoje' : '')} title={dica} style={{ ['--i' as string]: i } as CSSProperties}>{x.letra ?? '–'}<Risco ficha /></span>;
-          })}
-          {fila.length > 0 && resto > 0 && <span className="er-mais">+{resto}</span>}
+          {fila.length > 0
+            ? <span className="er-fila-rot"><span>Na fila</span>{resto > 0 && <span>e mais {resto}</span>}</span>
+            : <span className="er-fila-rot"><span>Mais {resto} na fila</span></span>}
+          {fila.map((x, i) => (
+            <span key={x.id} className={'er-it' + (x.hoje ? ' hoje' : '')} style={{ ['--i' as string]: i } as CSSProperties}>
+              <span className="er-fi">{x.letra ?? '–'}<Risco ficha /></span>
+              <span className="er-it-sub">{subDe(x)}</span>
+              {x.nErros >= 2 && <span className="er-it-n">{x.nErros} erros</span>}
+              <span className="er-it-q">{x.hoje ? 'hoje' : voltaEm(diasEntre(agora, x.vence), x.vence).replace(/^volta /, '')}</span>
+            </span>
+          ))}
         </span>
       )}
       <span className="grande-pe">
@@ -338,6 +363,8 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
 
 const LETRAS_ALT: Letra[] = ['A', 'B', 'C', 'D', 'E'];
 const errouHa = (d: number) => (d <= 0 ? 'errou hoje' : d === 1 ? 'errou ontem' : `errou há ${d} dias`);
+const SEMANA_EXT = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const voltaPorExtenso = (k: number, d: number) => (k <= 1 ? 'amanhã' : k < 7 ? SEMANA_EXT[new Date(d).getDay()] : `em ${new Date(d).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}`);
 const voltaEm = (k: number, d: number) => (k <= 1 ? 'volta amanhã' : k < 7 ? `volta ${SEMANA[new Date(d).getDay()]}` : `volta ${new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}`);
 
 /** traço de caneta sobre a letra marcada. Na folha (letra grande) é mais deitado, para não correr junto da perna do A

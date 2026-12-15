@@ -38,6 +38,10 @@ export interface ErroAluno {
   ts: number;
   hoje: boolean;
   vence: number;
+  /** quantas vezes o aluno errou esta questão (a deixada em branco conta como erro) */
+  nErros: number;
+  /** acertos espaçados desde o último erro (0 a SAIDA - 1): com SAIDA, a questão sai da revisão */
+  acertos: number;
 }
 
 export function resumoErros(mc: MateriaRevisao, s: EstadoMateria, agora = Date.now(), ag: Agenda = SEM_AGENDA): ResumoErros {
@@ -58,7 +62,7 @@ export function resumoErros(mc: MateriaRevisao, s: EstadoMateria, agora = Date.n
     const errou = !motivo.ok;
     // a letra marcada só aparece se ainda for errada pelo gabarito de hoje (o oficial pode ter substituído o do Aprendice)
     const letra = errou ? (motivo.letra !== null && motivo.letra === q.gab ? undefined : motivo.letra) : undefined;
-    erros.push({ id: q.id, letra, dica: !errou, ts: motivo.ts, hoje: m.vence <= agora, vence: m.vence });
+    erros.push({ id: q.id, letra, dica: !errou, ts: motivo.ts, hoje: m.vence <= agora, vence: m.vence, nErros: tent.filter((t) => !t.ok).length, acertos: m.acertos });
     if (m.vence <= agora) continue; // as de hoje vêm de questoesVencidas (conta também as que entram no lugar de retiradas)
     const dia = dias.find((x) => x.d === iniDia(m.vence));
     if (dia) dia.n++;
