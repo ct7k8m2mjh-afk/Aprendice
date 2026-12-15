@@ -91,3 +91,8 @@ Mesmo formato de entrada de `para-design.md`. Entrada nova sempre no fim, hora d
 - Descrição: O Aaron pediu um tutorial em que o mascote camaleão anda pela tela e ensina a usar o site parte por parte, com opção de pular o tutorial inteiro e de pular só a etapa atual. Ficou pronto como proposta, só no artefato: https://claude.ai/artifact/4B8f3CdiaVm1rL1HPpirRz (16 etapas, réplica do site para a demonstração, computador, claro e escuro). Usa as imagens do mascote do ramo `claude/compassionate-galileo-r6foxn` (`docs/mascote/`); o README de lá diz que o mascote ainda é só proposta e que a animação depende do Sim expresso do Josué. Pedido ao Josué: dizer Sim/Não ao mascote animado e ao tutorial na primeira visita. Nada foi aplicado no site.
 - Estado: aberto
 
+### 2026-12-15 17:55 (Brasília) — Pedido do Aaron: camaleão do tutorial em 3D
+- Gravidade: baixa
+- Tela: geral (primeira visita do aluno)
+- Descrição: O Aaron pediu que o camaleão do tutorial fosse 3D, com o rosto virando de verdade ao trocar de lado, como no artefato do Josué. Foi refeito como modelo 3D no mesmo artefato (https://claude.ai/artifact/4B8f3CdiaVm1rL1HPpirRz): ele anda, sobe pela borda do menu, fica pendurado na barra do topo e gira o corpo passando de frente para a tela. O artefato do Josué continua sem aparecer para esta conta; o modelo foi construído a partir das imagens do mascote no repositório, então pode diferir do 3D do Josué. Pedido ao Josué: dizer Sim/Não e, se o modelo 3D dele for outro, indicar onde está para usar o oficial. Nada foi aplicado no site.
+- Estado: aberto

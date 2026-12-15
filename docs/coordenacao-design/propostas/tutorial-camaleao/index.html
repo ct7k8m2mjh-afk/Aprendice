@@ -58,7 +58,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--lima); outline-offset: 2px; }
 
 /* palco: o site é montado em 1280 px ou mais e encolhe para caber na janela (só computador) */
-#palco { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+#palco { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; overflow: clip; }
 .app { display: grid; grid-template-columns: 244px 1fr; height: 100%; background: var(--papel); transition: background .4s; }
 
 /* ---------- menu lateral ---------- */
@@ -281,7 +281,7 @@ h1, h2, h3 { font-family: 'Inter Tight', sans-serif; letter-spacing: -.02em; mar
 .sp-linha span { padding: 6px 12px; border-radius: 8px; background: var(--s); font-weight: 650; font-size: 13.5px; }
 
 /* ---------- tutorial ---------- */
-#tut { position: absolute; inset: 0; pointer-events: none; z-index: 50; }
+#tut { position: absolute; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; overflow: clip; }
 #veu { position: absolute; left: 0; top: 0; overflow: visible; transition: opacity .45s; }
 #veu path { fill: var(--veu); fill-rule: evenodd; transition: fill .4s; }
 #tut.fora #veu { opacity: 0; }
@@ -295,6 +295,9 @@ h1, h2, h3 { font-family: 'Inter Tight', sans-serif; letter-spacing: -.02em; mar
 #tut.fora #bloqueio { pointer-events: none; }
 #cam { position: absolute; left: 0; top: 0; overflow: visible; transition: --pele .8s ease, --faixa .8s ease, opacity .9s ease; }
 #cam.some { opacity: 0; }
+#cam3d { position: absolute; left: 0; top: 0; width: 440px; height: 440px; pointer-events: none; transition: opacity .9s ease; will-change: transform; }
+#cam3d.some { opacity: 0; }
+#cam3d.sem { display: none; }
 
 #balao { position: absolute; width: 380px; background: var(--folha); color: var(--tinta); border-radius: 22px; box-shadow: var(--sombra-alta), 0 0 0 1px var(--linha); padding: 18px 20px 16px; pointer-events: auto; opacity: 0; transform: translateY(8px) scale(.98); transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1); }
 #balao.ve { opacity: 1; transform: none; }
@@ -492,6 +495,7 @@ h1, h2, h3 { font-family: 'Inter Tight', sans-serif; letter-spacing: -.02em; mar
     <div id="foco" class="sem"></div>
     <div id="bloqueio"></div>
     <svg id="cam" width="1" height="1" aria-hidden="true"></svg>
+    <canvas id="cam3d" aria-hidden="true"></canvas>
     <div id="balao" role="dialog" aria-label="Tutorial" aria-live="polite">
       <div class="b-topo"><img id="b-rosto" src="img/rosto-retrato.webp" alt="">
         <div class="b-info"><div class="b-etapa" id="b-etapa">Etapa 1 de 16</div><div class="b-barra"><i id="b-barra"></i></div></div>
@@ -505,6 +509,7 @@ h1, h2, h3 { font-family: 'Inter Tight', sans-serif; letter-spacing: -.02em; mar
   </div>
 </div>
 
+<script src="cam3d.js"></script>
 <script>
 (() => {
 'use strict';
@@ -732,7 +737,7 @@ const PERNAS = [
   { nome: 'frentePerto', hx: 23, hy: -27, fase: 0, frente: true, longe: false },
   { nome: 'trasPerto', hx: -29, hy: -27, fase: .54, frente: false, longe: false },
 ];
-const L1 = 22, L2 = 22, APOIO = .6, K = 1.12;
+const L1 = 22, L2 = 22, APOIO = .6, K = 1.18;
 let PASSO = 48, CICLO = PASSO / APOIO;   // a passada cresce um pouco quando ele anda mais rápido
 function montaPernas() {
   ['#pernasLonge', '#pernasPerto'].forEach(s => $(s).innerHTML = '');
@@ -760,7 +765,7 @@ function ik(hx, hy, fx, fy, dobra) {
 /* ================= movimento ================= */
 const C = {
   s: 0, dir: -1, sx: 1, v: 0, fase: 0, amp: 0, fora: 0,
-  fila: [], virar: null, olhar: null, olhoX: 0, olhoY: 0,
+  fila: [], virar: null, olhar: null, olhoX: 0, olhoY: 0, encara: 0, encaraAlvo: 0, dt: .016,
   pisca: 0, proxPisca: 2.5, fala: 0, falando: false, pata: 0, pataAlvo: 0, pulo: 0, chegou: null, t: 0,
   cor: '', visivel: true,
 };
@@ -791,7 +796,7 @@ function quadro(dt) {
     if (C.fora <= 0) { C.v = 0; const f = C.entrou; C.entrou = null; f && f(); }
   }
   if (C.virar) {
-    C.virar.u = Math.min(1, C.virar.u + dt / .6);
+    C.virar.u = Math.min(1, C.virar.u + dt / .95);
     const u = C.virar.u, e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
     C.sx = C.virar.de * Math.cos(Math.PI * e);
     if (Math.abs(C.sx) < .12) C.sx = C.sx < 0 ? -.12 : .12;
@@ -810,6 +815,8 @@ function quadro(dt) {
   // pata da frente apontando
   C.pata += (C.pataAlvo - C.pata) * Math.min(1, dt * 5);
   if (C.pulo > 0) C.pulo = Math.max(0, C.pulo - dt);
+  C.encara += ((C.encaraAlvo || 0) - C.encara) * Math.min(1, dt * 2.6);
+  C.dt = dt;
   desenha();
 }
 
@@ -819,6 +826,19 @@ function desenha() {
   if (C.fora > 0) x += C.fora; // ainda entrando pela direita (no chão)
   const a = pt.ang + 180;
   const ar = a * Math.PI / 180;
+  if (api3d) {
+    // 3D: ele gira o corpo de verdade. Para trocar de lado, passa de frente para quem olha.
+    let giro = C.sx > 0 ? 0 : -Math.PI;
+    if (C.virar) { const u = C.virar.u, e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; giro = C.virar.de > 0 ? -Math.PI * e : -Math.PI * (1 - e); }
+    giro += (-Math.PI / 2 - giro) * C.encara * .62;
+    tela3d.style.transform = `translate3d(${(x - TAM3D / 2).toFixed(2)}px, ${(y - TAM3D / 2).toFixed(2)}px, 0)`;
+    const fecha3 = C.pisca > 0 ? Math.sin(Math.PI * (1 - C.pisca / .24)) : 0;
+    api3d.desenha({ rotZ: -ar, giro, fase: C.fase, amp: C.amp, passo: PASSO, t: C.t, pata: C.pata, k: K,
+      pulo: C.pulo > 0 ? 1 - C.pulo / .45 : 0, fala: C.fala, falando: C.falando || C.encara > .4, pisca: fecha3,
+      alvo: C.olhar ? { x: C.olhar.x - x, y: C.olhar.y - y } : null, escala: esc }, C.dt);
+    if (C.t - (C.ultCor || 0) > .08) { C.ultCor = C.t; pinta(x, y, pt.nome); }
+    return;
+  }
   // balanço: sobe e desce a cada passada; parado, ele balança devagar para a frente e para trás, como folha ao vento
   const bob = C.amp * 1.3 * Math.cos(4 * Math.PI * C.fase);
   const balanco = (1 - C.amp) * 1.6 * Math.sin(C.t * 1.15);
@@ -884,8 +904,17 @@ function pinta(x, y, nome) {
     C.cor = pele;
     cam.style.setProperty('--pele', pele);
     cam.style.setProperty('--faixa', mistura('#0e1a06', pele, .45));
+    if (api3d) api3d.cor(pele);
   }
 }
+
+/* o camaleão em 3D (three.js): se o navegador não tiver 3D, fica o desenho em vetor */
+const TAM3D = 440, tela3d = $('#cam3d');
+let api3d = null;
+const tem3d = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+try { api3d = tem3d && window.Camaleao3D ? window.Camaleao3D.cria(tela3d, TAM3D) : null; } catch (e) { api3d = null; }
+if (api3d) cam.style.display = 'none'; else tela3d.classList.add('sem');
+const some = (sim) => { cam.classList.toggle('some', sim); tela3d.classList.toggle('some', sim); };
 
 let ultimo = performance.now();
 const veuP = document.querySelector('#veu path');
@@ -900,7 +929,7 @@ function laco(t) { const dt = Math.min(.05, (t - ultimo) / 1000); ultimo = t; qu
 
 /* ================= as etapas ================= */
 const ETAPAS = [
-  { id: 'oi', tela: 'inicio', rosto: 'retrato', onde: 'chao-meio',
+  { id: 'oi', tela: 'inicio', rosto: 'retrato', onde: 'chao-meio', encara: true,
     texto: 'Oi! Eu sou o camaleão do Aprendice. Vou te mostrar o site, uma parte de cada vez. Ando devagar, mas não pulo nada importante.' },
   { id: 'menu', tela: 'inicio', alvo: '#lado-nav', rosto: 'exp-1',
     texto: 'Este é o menu. Ele fica sempre aqui do lado: o Início em cima, depois as matérias e, embaixo, os Simulados e a Revisão.' },
@@ -934,7 +963,7 @@ const ETAPAS = [
     texto: () => document.documentElement.dataset.theme === 'dark' ? 'O site também tem o modo Dia, para estudar com luz. Experimente.' : 'Estuda à noite? O site tem o modo Noite, mais escuro. Experimente.' },
   { id: 'perfil', tela: 'simulados', alvo: '#perfil', rosto: 'exp-1',
     texto: 'Aqui ficam a sua conta e as provas que você vai prestar. Pode trocar as provas quando quiser.' },
-  { id: 'fim', tela: 'inicio', rosto: 'exp-4', onde: 'chao-meio', fim: true,
+  { id: 'fim', tela: 'inicio', rosto: 'exp-4', onde: 'chao-meio', fim: true, encara: true,
     texto: 'Pronto! Agora é com você. Se quiser me ver de novo, é só clicar em "Rever o tutorial".' },
 ];
 const ROSTOS = { 'retrato': 'img/rosto-retrato.webp', 'exp-1': 'img/rosto-exp-1.webp', 'exp-2': 'img/rosto-exp-2.webp', 'exp-3': 'img/rosto-exp-3.webp', 'exp-4': 'img/rosto-exp-4.webp' };
@@ -950,11 +979,11 @@ function vaiEtapa(i) {
   const e = ETAPAS[i];
   if (e.tela && tela !== e.tela) { if (e.tela === 'questao' && !respondeu) zeraQuestao(); irPara(e.tela, true); }
   e.antes && e.antes();
-  C.pataAlvo = 0; C.mudaCor = !!e.cores; if (!e.cores) corMenu = null;
+  C.pataAlvo = 0; C.encaraAlvo = 0; C.mudaCor = !!e.cores; if (!e.cores) corMenu = null;
   balao.classList.remove('ve'); C.falando = false; clearInterval(digita);
   requestAnimationFrame(() => {
     const el = e.alvo && $(e.alvo);
-    if (el && principal.contains(el)) { const b = caixa(el); if (b.y < TOPO + 20 || b.b > H - 20) el.scrollIntoView({ block: 'center' }); }
+    if (el && principal.contains(el)) { const b = caixa(el); if (b.y < TOPO + 20 || b.b > H - 20) principal.scrollTop += b.cy - (TOPO + (H - TOPO) / 2); }   // só a área do site rola, nunca o palco
     const b = el ? caixa(el) : null;
     mostraFoco(b, !!e.tarefa);
     C.olhar = b ? { x: b.cx, y: b.cy } : null;
@@ -972,6 +1001,7 @@ function vaiEtapa(i) {
 function chegou() {
   const e = ETAPAS[atual];
   if (e.alvo) { C.pataAlvo = 1; setTimeout(() => { if (ETAPAS[atual] === e) C.pataAlvo = 0; }, 1100); }
+  if (e.encara) C.encaraAlvo = 1;   // vira de frente para quem está vendo
   mostraBalao();
 }
 function mostraBalao() {
@@ -1046,11 +1076,12 @@ function encerra(festa) {
   bloqueio.style.clipPath = 'none';
   // despedida: ele acena e se camufla até sumir
   C.pataAlvo = festa ? 1 : 0;
-  setTimeout(() => { C.pataAlvo = 0; cam.classList.add('some'); }, festa ? 900 : 250);
+  C.encaraAlvo = 1;
+  setTimeout(() => { C.pataAlvo = 0; some(true); }, festa ? 1100 : 600);
   setTimeout(() => $('#rever').classList.add('ve'), festa ? 1700 : 1100);
 }
 function comeca() {
-  ativo = true; $('#rever').classList.remove('ve'); tut.classList.remove('fora'); cam.classList.remove('some');
+  ativo = true; $('#rever').classList.remove('ve'); tut.classList.remove('fora'); some(false);
   if (tela !== 'inicio') irPara('inicio', true);
   zeraQuestao();
   C.fila = []; C.virar = null; C.v = 0; C.dir = 1; C.sx = -1;
