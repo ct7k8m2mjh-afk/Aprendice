@@ -20,7 +20,7 @@ export function Vespera({ n: nSpread, existe }: { n: number; existe: (id: string
         <span className="lv-vp-n" aria-hidden="true">{i + 1}</span>
         <div>
           <div className="lv-vp-tit">
-            <button type="button" onClick={() => L.ir('s' + (i + 1))} aria-label={`Parada ${i + 1}, ${b.titulo}: abrir`}>{b.titulo}</button>
+            <button type="button" onClick={() => L.ir('s' + (i + 1))} aria-label={`${b.titulo}: abrir a parada ${i + 1}`}>{b.titulo}</button>
             {d && <span className="lv-dep"><span className="lv-band"><Bandeira /></span>voltar depois</span>}
           </div>
           <p className="lv-vp-g"><span><TextoLicao t={b.guarde} fortes={b.guarde_forte} /></span></p>
