@@ -117,7 +117,7 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
 
   return (
     <div className={'casca' + (fechado ? ' menu-fechado' : '') + (oculto ? ' trilho-oculto' : '') + (foco ? ' foco' : '') + (corMateria ? ` em-materia m-${corMateria}` : '')}>
-      <a href="#principal" className="sr">Pular para o conteúdo</a>
+      <a href="#principal" className="sr" onClick={pulaParaConteudo}>Pular para o conteúdo</a>
       <aside className="lado" aria-label="Menu principal">
         <div className="marca">
           <Link to="/" aria-label="Aprendice, ir ao início" data-logo-alvo><Logo risco /></Link>
@@ -177,4 +177,16 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
       {busca && <Busca aoFechar={() => setBusca(false)} />}
     </div>
   );
+}
+
+/** "Pular para o conteúdo": com o HashRouter, o #principal seria lido como rota (e caía em "Página não encontrada");
+ *  o foco vai para o conteúdo sem mudar de tela (revisão funcional de 15/12/2026). */
+function pulaParaConteudo(ev: { preventDefault(): void }) {
+  ev.preventDefault();
+  const m = document.getElementById('principal');
+  if (!m) return;
+  m.setAttribute('tabindex', '-1');
+  m.style.outline = 'none';
+  m.focus();
+  m.addEventListener('blur', () => { m.removeAttribute('tabindex'); m.style.outline = ''; }, { once: true });
 }
