@@ -12,7 +12,7 @@
    "antes": {
     "texto": "\"Dado que já teve chikungunya\" troca o universo: só contam as 50 pessoas que tiveram chikungunya. Dentro delas, as favoráveis são as que tiveram dengue também, isto é, a interseção.",
     "formulas": [
-     "P(D | C) = (pessoas com D e C) ÷ (pessoas com C)"
+     "P(D | C) = (pessoas com D e C)/(pessoas com C)"
     ],
     "simbolos": [
      [
@@ -29,26 +29,20 @@
    "passos": [
     {
      "faz": "Ache o novo universo",
-     "conta": "condição: teve chikungunya → 50 pessoas",
-     "porque": "O \"dado que\" fixa o grupo de onde se escolhe: os 50 que tiveram chikungunya.",
+     "conta": "teve chikungunya: 50",
+     "porque": "O \"dado que\" fixa o grupo de onde se escolhe: os 50 que tiveram chikungunya (enunciado).",
      "tipo": "localizar"
     },
     {
      "faz": "Ache os favoráveis dentro dele",
-     "conta": "dengue e chikungunya → 10 pessoas",
-     "porque": "Dentro desse grupo, teve dengue quem está na interseção.",
+     "conta": "dengue e chikungunya: 10",
+     "porque": "Dentro desse grupo, teve dengue quem teve as duas doenças (a interseção): 10, dado no enunciado.",
      "tipo": "localizar"
     },
     {
      "faz": "Divida e simplifique",
      "conta": "10/50 = 1/5",
-     "porque": "Favoráveis sobre o novo universo; 10 e 50 dividem por 10.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1/5 → alternativa C",
-     "porque": "É a chance pedida: dengue, sabendo que teve chikungunya.",
+     "porque": "Favoráveis sobre o novo universo; 10 e 50 dividem por 10. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -60,7 +54,7 @@
     "D": "3/8 sai de 150/400, os que tiveram só dengue sobre o total. A condição pede o grupo da chikungunya.",
     "E": "16/35 sai de 160/(400 − 50): dividiu todos os casos de dengue pelos que NÃO tiveram chikungunya; a condição pede os 50 com chikungunya: 10/50 = 1/5."
    },
-   "armadilha": "Dividir pelo total de 400, ou pelos 40 de \"só chikungunya\", em vez dos 50 que tiveram chikungunya.",
+   "armadilha": "Dividir pelos 40 que tiveram só chikungunya: 10/40 = 1/4, alternativa A. O grupo da condição inclui os 10 que tiveram as duas: 50.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de ter tido dengue entre os que tiveram chikungunya.",
@@ -71,16 +65,16 @@
   "caminhos": [
    {
     "nome": "fórmula",
-    "ideia": "P(D | C) = P(D e C) ÷ P(C) = (10/400) ÷ (50/400) = 1/5."
+    "ideia": "P(D | C) = P(D e C)/P(C) = (10/400)/(50/400) = 1/5."
    }
   ],
   "quadro": [
    {
-    "linha": "universo: 50 (chikungunya)",
+    "linha": "teve chikungunya: 50",
     "nota": "o grupo da condição"
    },
    {
-    "linha": "favoráveis: 10 (as duas)",
+    "linha": "dengue e chikungunya: 10",
     "nota": "a interseção"
    },
    {
@@ -98,7 +92,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf6a5e09d": {
   "n": "11",
@@ -130,26 +127,26 @@
    "passos": [
     {
      "faz": "Monte a conta de cada empresa",
-     "conta": "custo = 10·A + 20·B + 20·C",
+     "conta": "custo = 10 × (preço de A) + 20 × (preço de B) + 20 × (preço de C)",
      "porque": "As quantidades não mudam de empresa para empresa; só os preços mudam. Por isso a mesma fórmula serve para as quatro linhas do quadro 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule E1 e E2",
-     "conta": "E1: 6·10 + 8·20 + 4·20 = 60 + 160 + 80 = 300 | E2: 8·10 + 4·20 + 5·20 = 80 + 80 + 100 = 260",
+     "conta": "E1: 6 × 10 + 8 × 20 + 4 × 20 = 60 + 160 + 80 = 300 | E2: 8 × 10 + 4 × 20 + 5 × 20 = 80 + 80 + 100 = 260",
      "porque": "Cada preço do quadro 1 vai com a quantidade da mesma letra no quadro 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule E3 e E4",
-     "conta": "E3: 10·10 + 3·20 + 4·20 = 100 + 60 + 80 = 240 | E4: 9·10 + 4·20 + 2·20 = 90 + 80 + 40 = 210",
+     "conta": "E3: 10 × 10 + 3 × 20 + 4 × 20 = 100 + 60 + 80 = 240 | E4: 9 × 10 + 4 × 20 + 2 × 20 = 90 + 80 + 40 = 210",
      "porque": "Mesma conta, agora com as duas últimas linhas de preços.",
      "tipo": "calcular"
     },
     {
      "faz": "Ordene e responda",
-     "conta": "210 < 240 < 260 < 300 → mínimo 210, máximo 300",
-     "porque": "A pergunta pede o menor e o maior custo, nessa ordem: 210 (E4) e 300 (E1).",
+     "conta": "mínimo = 210 (E4) | máximo = 300 (E1)",
+     "porque": "A pergunta pede o menor e o maior custo, nessa ordem: R$ 210 e R$ 300, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -161,43 +158,35 @@
     "D": "220 e 340 não confere: nenhum dos quatro custos (300, 260, 240, 210) é 220 ou 340.",
     "E": "250 e 400 não confere: o maior custo é 300 (E1); 400 passaria do custo de qualquer empresa."
    },
-   "armadilha": "Multiplicar o preço pela quantidade de outra matéria-prima, misturando as colunas dos dois quadros.",
+   "armadilha": "Calcular só parte das empresas: com E2 e E3, os custos são 260 e 240, e a resposta parece 240 e 260, alternativa C. As quatro entram na comparação: o menor é 210 (E4) e o maior, 300 (E1).",
    "alerta": "",
    "essencial": {
     "pede": "O menor e o maior custo total entre as quatro empresas.",
-    "chave": "Custo = 10·A + 20·B + 20·C em cada linha: 300, 260, 240 e 210.",
+    "chave": "Custo = 10 × A + 20 × B + 20 × C em cada linha: 300, 260, 240 e 210.",
     "cuidado": "Cada preço vai com a quantidade da mesma matéria-prima."
    }
   },
   "caminhos": [
    {
     "nome": "diferença para E4",
-    "ideia": "Como B e C têm o mesmo peso 20, compare 10·A + 20·(B + C): E1 = 60 + 240, E2 = 80 + 180, E3 = 100 + 140, E4 = 90 + 120."
+    "ideia": "Como B e C têm o mesmo peso 20, compare 10 × A + 20 × (B + C): E1 = 60 + 240, E2 = 80 + 180, E3 = 100 + 140, E4 = 90 + 120."
    }
   ],
   "quadro": [
    {
-    "linha": "[6 8 4; 8 4 5; 10 3 4; 9 4 2] · [10; 20; 20]",
-    "nota": "preços × quantidades"
+    "linha": "custo = 10 × (preço de A) + 20 × (preço de B) + 20 × (preço de C)",
+    "nota": "mesma conta nas quatro empresas"
    },
    {
-    "linha": "E1 = 60 + 160 + 80 = 300",
-    "nota": "linha 1"
+    "linha": "E1: 6 × 10 + 8 × 20 + 4 × 20 = 60 + 160 + 80 = 300 | E2: 8 × 10 + 4 × 20 + 5 × 20 = 80 + 80 + 100 = 260",
+    "nota": "empresas 1 e 2"
    },
    {
-    "linha": "E2 = 80 + 80 + 100 = 260",
-    "nota": "linha 2"
+    "linha": "E3: 10 × 10 + 3 × 20 + 4 × 20 = 100 + 60 + 80 = 240 | E4: 9 × 10 + 4 × 20 + 2 × 20 = 90 + 80 + 40 = 210",
+    "nota": "empresas 3 e 4"
    },
    {
-    "linha": "E3 = 100 + 60 + 80 = 240",
-    "nota": "linha 3"
-   },
-   {
-    "linha": "E4 = 90 + 80 + 40 = 210",
-    "nota": "linha 4"
-   },
-   {
-    "linha": "mín = 210 | máx = 300",
+    "linha": "mínimo = 210 (E4) | máximo = 300 (E1)",
     "nota": "comparar"
    }
   ],
@@ -211,6 +200,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

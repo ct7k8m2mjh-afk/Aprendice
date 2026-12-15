@@ -455,14 +455,14 @@
    "passos": [
     {
      "faz": "Some os lados horizontais",
-     "conta": "CD + EF + GH = AB = 4 → horizontais = 4 + 4 = 8",
+     "conta": "CD + EF + GH = AB = 4 | horizontais = 4 + 4 = 8",
      "porque": "Indo de A para B você anda 4 para a direita; os outros três lados horizontais (CD, EF e GH) levam você de volta para a esquerda, então juntos medem 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os lados verticais",
-     "conta": "BC + FG = DE + HA = 7 + 2 = 9 → verticais = 9 + 9 = 18",
-     "porque": "Os lados que sobem (BC e FG) cobrem a mesma altura que os que descem (DE e HA). Não importa quanto mede cada um sozinho.",
+     "conta": "BC + FG = DE + HA = 7 + 2 = 9 | verticais = 9 + 9 = 18",
+     "porque": "Os lados que sobem (BC e FG) cobrem a mesma altura que os que descem (DE e HA); DE = 7 e AH = 2 vêm do enunciado. Não importa quanto mede cada um sozinho.",
      "tipo": "calcular"
     },
     {
@@ -473,8 +473,8 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "perímetro = 26 → alternativa A",
-     "porque": "A questão pede o perímetro da figura inteira, e foi isso que a soma deu.",
+     "conta": "",
+     "porque": "O perímetro da figura inteira é 26: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -486,7 +486,7 @@
     "D": "28 não confere: daria 20 para os verticais, mas eles somam 2 × (7 + 2) = 18.",
     "E": "18 sai de somar só os lados verticais: 2 × (7 + 2) = 18. Os horizontais, que somam 2 × 4 = 8, ficaram de fora."
    },
-   "armadilha": "Faltam medidas de vários lados, e quem tenta achar cada um trava; o atalho é que os lados de ida e de volta em cada direção somam o mesmo.",
+   "armadilha": "Tratar a figura como um retângulo de 4 por 7 dá 2 × (4 + 7) = 22, a alternativa C. Os lados que descem somam DE + AH = 7 + 2 = 9, não 7, e o perímetro é 2 × 4 + 2 × 9 = 26.",
    "alerta": "",
    "essencial": {
     "pede": "O perímetro da figura de ângulos retos com AB = 4, DE = 7 e AH = 2.",
@@ -532,7 +532,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe726d2d7": {
   "n": "22",
@@ -547,8 +550,8 @@
    "antes": {
     "texto": "Do lado esquerdo há uma soma de cossenos: a fórmula de prostaférese a transforma em produto, e aparece cos 2x, o mesmo do lado direito. Aí dá para colocar cos 2x em evidência: a equação vira um produto igual a zero, e cada fator dá suas soluções. A pergunta é quantas são em [0, 2π].",
     "formulas": [
-     "cos p + cos q = 2·cos((p + q)/2)·cos((p − q)/2)",
-     "A·B = 0 ⇔ A = 0 ou B = 0"
+     "cos p + cos q = 2 × cos((p + q)/2) × cos((p − q)/2)",
+     "A × B = 0 ⇔ A = 0 ou B = 0"
     ],
     "simbolos": [
      [
@@ -565,48 +568,48 @@
    "passos": [
     {
      "faz": "Transforme a soma em produto",
-     "conta": "cos 3x + cos x → 2·cos((3x + x)/2)·cos((3x − x)/2) → 2cos 2x·cos x",
-     "porque": "(3x + x)/2 = 2x e (3x − x)/2 = x.",
+     "conta": "cos 3x + cos x → 2 × cos((3x + x)/2) × cos((3x − x)/2) → 2 × cos 2x × cos x",
+     "porque": "Soma de cossenos vira produto pela fórmula cos p + cos q = 2 × cos((p + q)/2) × cos((p − q)/2), com p = 3x e q = x; assim aparece cos 2x, o mesmo do lado direito. (3x + x)/2 = 2x e (3x − x)/2 = x.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe tudo para um lado e fatore",
-     "conta": "2cos 2x·cos x = −cos 2x → 2cos 2x·cos x + cos 2x = 0 → cos 2x·(2cos x + 1) = 0",
+     "conta": "2 × cos 2x × cos x = −cos 2x → 2 × cos 2x × cos x + cos 2x = 0 → cos 2x × (2cos x + 1) = 0",
      "porque": "O −cos 2x passa para a esquerda como +cos 2x; cos 2x é fator comum. Não divida por cos 2x, senão perde soluções.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva cos 2x = 0",
      "conta": "2x = π/2 + kπ → x = π/4 + kπ/2 → x = π/4, 3π/4, 5π/4, 7π/4",
-     "porque": "Com x em [0, 2π], 2x percorre [0, 4π] e passa por quatro zeros do cosseno: 4 soluções.",
+     "porque": "O cosseno é a coordenada horizontal do ponto no ciclo e zera nos pontos de cima e de baixo, π/2, 3π/2, 5π/2, 7π/2, ou seja, em π/2 + kπ (k inteiro). Com x em [0, 2π], 2x vai de 0 a 4π e passa por esses quatro zeros; dividindo por 2, x = π/4 + kπ/2: 4 soluções.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva 2cos x + 1 = 0",
      "conta": "2cos x + 1 = 0 → cos x = −1/2 → x = 2π/3, 4π/3",
-     "porque": "O +1 passa como −1 e o 2 passa dividindo; cos x = −1/2 no 2º e no 3º quadrantes: 2 soluções.",
+     "porque": "O +1 passa como −1 e o 2 passa dividindo. cos (π/3) = 1/2, e o cosseno é negativo no 2º e no 3º quadrantes (lado esquerdo do ciclo), então cos x = −1/2 em π − π/3 = 2π/3 e em π + π/3 = 4π/3: 2 soluções.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte e ligue à alternativa",
-     "conta": "4 + 2 → 6 → alternativa D",
-     "porque": "As duas listas não têm valor em comum, então o total é 6.",
+     "conta": "4 + 2 → 6",
+     "porque": "As duas listas não têm valor em comum, então o total é 6, a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 6",
    "checagem": "Por polinômio em cos x: cos 3x = 4c³ − 3c e cos 2x = 2c² − 1 dão 4c³ + 2c² − 2c − 1 = 0, que fatora como (2c + 1)(2c² − 1) = 0. Então c = −1/2 (2 arcos) ou c = ±√2/2 (4 arcos): 6 soluções. Fecha.",
    "erradas": {
-    "A": "A sai de dividir os dois lados por cos 2x: fica 2cos x = −1, com só 2 soluções, e somem as 4 de cos 2x = 0.",
-    "B": "B sai de contar só o fator cos 2x = 0, com as 4 soluções π/4, 3π/4, 5π/4 e 7π/4, esquecendo cos x = −1/2.",
-    "C": "C não confere: os dois fatores dão 4 e 2 soluções, todas diferentes, e nenhuma cai nos extremos 0 ou 2π; o total é 6.",
-    "E": "E não confere: a equação equivale a cos 2x·(2cos x + 1) = 0, e esses dois fatores só têm 6 zeros em [0, 2π]."
+    "A": "2 sai de dividir os dois lados por cos 2x: fica 2cos x = −1, com só as 2 soluções 2π/3 e 4π/3, e somem as 4 de cos 2x = 0.",
+    "B": "4 sai de contar só o fator cos 2x = 0, com as soluções π/4, 3π/4, 5π/4 e 7π/4, esquecendo as 2 de cos x = −1/2.",
+    "C": "5 não confere: os dois fatores dão 4 e 2 soluções, todas diferentes, e nenhuma cai nos extremos 0 ou 2π; o total é 6.",
+    "E": "8 não confere: a equação equivale a cos 2x × (2cos x + 1) = 0, e esses dois fatores têm só 6 zeros em [0, 2π], 4 de cos 2x = 0 e 2 de cos x = −1/2."
    },
-   "armadilha": "Cancelar cos 2x dos dois lados: dividir por um fator que pode ser zero apaga as soluções em que ele zera.",
+   "armadilha": "Cancelar cos 2x dos dois lados: dividir por um fator que pode ser zero apaga as 4 soluções de cos 2x = 0 e deixa só as 2 de cos x = −1/2, a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas soluções a equação tem em [0, 2π].",
-    "chave": "cos x + cos 3x = 2cos 2x·cos x; a equação vira cos 2x·(2cos x + 1) = 0, com 4 + 2 = 6 soluções.",
+    "chave": "cos x + cos 3x = 2 × cos 2x × cos x. A equação vira cos 2x × (2cos x + 1) = 0, com 4 + 2 = 6 soluções.",
     "cuidado": "Coloque o fator em evidência em vez de dividir por ele, e conte cos 2x = 0 numa volta de 2x que vai até 4π."
    }
   },
@@ -618,23 +621,23 @@
   ],
   "quadro": [
    {
-    "linha": "cos 3x + cos x = 2cos 2x·cos x",
+    "linha": "2 × cos 2x × cos x",
     "nota": "soma em produto"
    },
    {
-    "linha": "2cos 2x·cos x + cos 2x = 0 → cos 2x·(2cos x + 1) = 0",
+    "linha": "cos 2x × (2cos x + 1) = 0",
     "nota": "fator comum"
    },
    {
-    "linha": "cos 2x = 0 → x = π/4, 3π/4, 5π/4, 7π/4",
+    "linha": "x = π/4, 3π/4, 5π/4, 7π/4",
     "nota": "4 soluções"
    },
    {
-    "linha": "cos x = −1/2 → x = 2π/3, 4π/3",
+    "linha": "x = 2π/3, 4π/3",
     "nota": "2 soluções"
    },
    {
-    "linha": "4 + 2 = 6",
+    "linha": "6",
     "nota": "total"
    }
   ],
@@ -648,7 +651,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P99fc98b4": {
   "n": "27",
@@ -686,31 +692,25 @@
     {
      "faz": "Ache a altura do cone menor",
      "conta": "h − 2h/5 = 5h/5 − 2h/5 = 3h/5",
-     "porque": "O corte está a 2h/5 da base; o cone de cima vai do corte até o vértice.",
+     "porque": "h é a altura do cone inteiro. O corte está a 2h/5 da base, e o cone de cima vai do corte até o vértice.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a razão de semelhança",
      "conta": "k = (3h/5)/h = 3/5",
-     "porque": "O cone menor é uma miniatura do inteiro; a razão entre alturas vale para raios também.",
+     "porque": "O cone menor é semelhante ao inteiro (mesma forma, tamanho menor). A razão entre as alturas, chamada razão de semelhança, vale também para os raios.",
      "tipo": "calcular"
     },
     {
      "faz": "Eleve ao cubo para o volume",
-     "conta": "(3/5)³ = 27/125 → volume menor = 27V/125",
-     "porque": "Volume tem três dimensões, e cada uma encolhe pelo fator 3/5.",
+     "conta": "volume menor = (3/5)³ × V = 27V/125",
+     "porque": "V é o volume do cone inteiro. Volume tem três dimensões, e cada uma encolhe pelo fator 3/5, então o volume fica multiplicado por (3/5)³.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia para achar o tronco",
      "conta": "V − 27V/125 = 125V/125 − 27V/125 = 98V/125",
-     "porque": "O tronco é o cone inteiro menos o cone de cima.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "27V/125 e 98V/125 → alternativa D",
-     "porque": "A ordem pedida é cone menor e depois tronco.",
+     "porque": "O tronco é o cone inteiro menos o cone de cima. Na ordem pedida, cone menor e depois tronco: 27V/125 e 98V/125, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -726,7 +726,7 @@
    "alerta": "",
    "essencial": {
     "pede": "Os volumes do cone menor e do tronco, em função de V.",
-    "chave": "Cone de cima com altura 3h/5: volume (3/5)³ · V = 27V/125; tronco 98V/125.",
+    "chave": "Cone de cima com altura 3h/5: volume (3/5)³ × V = 27V/125, e o tronco fica com 98V/125.",
     "cuidado": "Volume vai com o cubo da razão, e a razão usa a altura medida a partir do vértice."
    }
   },
@@ -742,7 +742,11 @@
     "nota": "altura do cone de cima"
    },
    {
-    "linha": "(3/5)³ = 27/125",
+    "linha": "k = (3h/5)/h = 3/5",
+    "nota": "razão de semelhança"
+   },
+   {
+    "linha": "volume menor = (3/5)³ × V = 27V/125",
     "nota": "razão dos volumes"
    },
    {
@@ -760,7 +764,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P36f7c3ff": {
   "n": "30",
@@ -798,25 +805,25 @@
     {
      "faz": "Complete o quadrado em Q",
      "conta": "x² + y² − 2y ≤ r² − 1 → x² + (y − 1)² − 1 ≤ r² − 1 → x² + (y − 1)² ≤ r²",
-     "porque": "y² − 2y é (y − 1)² − 1; o −1 cancela com o −1 da direita.",
+     "porque": "Completar o quadrado: (y − 1)² = y² − 2y + 1, então y² − 2y é (y − 1)² − 1. O −1 cancela com o −1 da direita.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia centro e raio dos dois discos",
      "conta": "P: centro (0, 0), raio 1 | Q: centro (0, 1), raio |r|",
-     "porque": "A forma (x − a)² + (y − b)² ≤ R² mostra centro (a, b) e raio R; como r² = |r|², o raio é |r|.",
+     "porque": "Disco é o círculo com a borda: os pontos que estão a uma distância de no máximo R do centro. A forma (x − a)² + (y − b)² ≤ R² dá centro (a, b) e raio R. Como r² = |r|², o raio é |r| (o módulo: r sem o sinal, porque r pode ser negativo).",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva quando P cabe em Q",
      "conta": "|r| ≥ 1 + 1 → |r| ≥ 2",
-     "porque": "O ponto de P mais longe do centro de Q é (0, −1), a distância 1 + 1 = 2 de (0, 1). P cabe em Q só se o raio de Q alcança esse ponto.",
+     "porque": "P ⊂ Q quer dizer P contido em Q: todo ponto de P está em Q. Os centros (0, 0) e (0, 1) estão no eixo y, e o ponto de P mais longe de (0, 1) é o do lado oposto, (0, −1), a distância 1 + 1 = 2. P cabe em Q só se o raio de Q alcança esse ponto.",
      "tipo": "calcular"
     },
     {
      "faz": "Negue a condição",
      "conta": "P ⊂ Q ⇔ |r| ≥ 2 → P ⊄ Q ⇔ |r| < 2",
-     "porque": "A pergunta é quando P NÃO está contido em Q: é o contrário de |r| ≥ 2.",
+     "porque": "⇔ quer dizer \"exatamente quando\" e ⊄, \"não está contido\". A pergunta é quando P não está contido em Q: o contrário de |r| ≥ 2 é |r| < 2, a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -824,11 +831,11 @@
    "checagem": "Teste r = 2: Q é x² + (y − 1)² ≤ 4 e o ponto (0, −1) de P dá 0 + 4 = 4 ≤ 4, então P cabe. Com r = 1,9: 4 ≤ 3,61 é falso, e (0, −1) fica fora de Q. A fronteira é mesmo |r| = 2.",
    "erradas": {
     "A": "r ≥ 2 sai de esquecer o módulo e responder a condição de P estar DENTRO: é o oposto do pedido e ainda deixa de fora r ≤ −2.",
-    "C": "|r| > 2 não confere: com r = 3, x² + (y − 1)² ≤ 9 contém o ponto mais distante (0, −1), pois 4 ≤ 9; então P está contido em Q.",
+    "C": "|r| > 2 sai de negar só o sinal (trocar ≥ por >) em vez de negar a condição; mas com r = 3, x² + (y − 1)² ≤ 9 contém o ponto mais distante (0, −1), pois 4 ≤ 9: P está contido em Q.",
     "D": "|r| ≥ 2 sai de responder a condição de P estar contido em Q, e não a negação que o comando pede.",
     "E": "Não confere: r = 0 dá Q = {(0, 1)}, um ponto só, e P certamente não está contido nele."
    },
-   "armadilha": "O comando pede que P NÃO esteja contido em Q: a conta natural dá |r| ≥ 2, e a resposta é a negação.",
+   "armadilha": "O comando pede que P NÃO esteja contido em Q: a conta natural dá |r| ≥ 2, que é a alternativa D; a resposta é a negação, |r| < 2.",
    "alerta": "",
    "essencial": {
     "pede": "Os valores de r para os quais o disco P não fica dentro de Q.",
@@ -874,7 +881,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0cece36f": {
   "n": "24",
@@ -908,62 +918,62 @@
    "passos": [
     {
      "faz": "Conte as retas",
-     "conta": "C(9, 2) = (9 · 8)/2 = 36",
-     "porque": "Cada reta é determinada por um par de pontos; no caso máximo, nenhum três pontos estão alinhados.",
+     "conta": "C(9, 2) = (9 × 8)/2 = 36",
+     "porque": "Cada reta é determinada por um par de pontos; no caso máximo, não há três pontos alinhados, então cada par dá uma reta diferente.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte todos os pares de retas",
-     "conta": "C(36, 2) = (36 · 35)/2 = 630",
+     "conta": "C(36, 2) = (36 × 35)/2 = 630",
      "porque": "Sem paralelas, cada par de retas se cruza em um ponto; no caso máximo, cruzamentos diferentes não coincidem.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os cruzamentos em pontos de A",
-     "conta": "9 · C(8, 2) = 9 · 28 = 252",
+     "conta": "9 × C(8, 2) = 9 × 28 = 252",
      "porque": "Por cada ponto de A passam 8 retas (uma para cada um dos outros 8 pontos), e os 28 pares dessas retas se cruzam exatamente nesse ponto.",
      "tipo": "calcular"
     },
     {
      "faz": "Desconte e conclua",
-     "conta": "630 − 252 = 378 → alternativa C",
-     "porque": "Sobram os cruzamentos que não coincidem com nenhum ponto de A, que é o que a questão pede.",
+     "conta": "630 − 252 = 378",
+     "porque": "Sobram os cruzamentos que não coincidem com nenhum ponto de A, o que a questão pede: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 378 pontos.",
-   "checagem": "Conte por quartetos: 4 pontos de A formam 3 maneiras de separar em dois pares, e cada separação dá um cruzamento fora de A (a reta de um par com a reta do outro). Então 3 · C(9, 4) = 3 · 126 = 378.",
+   "checagem": "Conte por quartetos: 4 pontos de A formam 3 maneiras de separar em dois pares, e cada separação dá um cruzamento fora de A (a reta de um par com a reta do outro). Então 3 × C(9, 4) = 3 × 126 = 378.",
    "erradas": {
     "A": "630 sai de contar todos os pares de retas, C(36, 2) = 630, sem descontar os 252 cruzamentos que caem nos próprios pontos de A.",
-    "B": "452 não confere: o desconto é o mesmo nos 9 pontos, então tem de ser múltiplo de 9; 630 − 452 = 178 não é.",
-    "D": "352 não confere: 630 − 352 = 278, que não é múltiplo de 9, e o desconto (28 por ponto, em 9 pontos) tem de ser.",
+    "B": "452 não confere: o desconto é o mesmo em cada um dos 9 pontos (28 cruzamentos), então é múltiplo de 9, e 630 − 452 = 178 não é. O engano comum aqui é não descontar nada (630, alternativa A).",
+    "D": "352 não confere: 630 − 352 = 278 não é múltiplo de 9, e o desconto (28 em cada um dos 9 pontos) tem de ser. O engano comum aqui é não descontar nada (630, alternativa A).",
     "E": "28 sai de C(8, 2) = 28: é o número de cruzamentos que caem em um único ponto de A, não o número pedido."
    },
-   "armadilha": "Esquecer que as retas que saem do mesmo ponto de A se cruzam nele, e marcar os 630 pares de retas.",
+   "armadilha": "Esquecer que as retas que saem do mesmo ponto de A se cruzam nele e marcar os 630 pares de retas, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "O número máximo de cruzamentos das retas fora dos 9 pontos de A.",
-    "chave": "630 pares de retas menos 9 · 28 = 252 cruzamentos sobre A: 378.",
+    "chave": "630 pares de retas menos 9 × 28 = 252 cruzamentos sobre A: 378.",
     "cuidado": "Todo par de retas que compartilha um ponto de A se cruza nesse ponto: desconte."
    }
   },
   "caminhos": [
    {
     "nome": "quartetos",
-    "ideia": "cada 4 pontos geram 3 cruzamentos fora de A: 3 · C(9, 4) = 378"
+    "ideia": "cada 4 pontos geram 3 cruzamentos fora de A: 3 × C(9, 4) = 378"
    }
   ],
   "quadro": [
    {
-    "linha": "C(9, 2) = (9 · 8)/2 = 36",
+    "linha": "C(9, 2) = (9 × 8)/2 = 36",
     "nota": "retas determinadas pelos 9 pontos"
    },
    {
-    "linha": "C(36, 2) = (36 · 35)/2 = 630",
+    "linha": "C(36, 2) = (36 × 35)/2 = 630",
     "nota": "pares de retas, todos se cruzam"
    },
    {
-    "linha": "9 · C(8, 2) = 9 · 28 = 252",
+    "linha": "9 × C(8, 2) = 9 × 28 = 252",
     "nota": "cruzamentos que caem em pontos de A"
    },
    {
@@ -981,7 +991,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P66164f0f": {
   "n": "26",
@@ -1022,8 +1035,8 @@
    "passos": [
     {
      "faz": "Ache a chance de soma 5 num turno",
-     "conta": "(1, 4), (2, 3), (3, 2), (4, 1) → 4/16 → 1/4",
-     "porque": "Cada dado tem 4 faces, então há 4 × 4 = 16 pares igualmente prováveis; 4 deles somam 5. A chance de não sair 5 é 1 − 1/4 = 3/4.",
+     "conta": "4/16 → 1/4",
+     "porque": "Cada dado tem 4 faces: 4 × 4 = 16 pares igualmente prováveis, e 4 somam 5: (1, 4), (2, 3), (3, 2), (4, 1). A chance de não sair 5 é 1 − 1/4 = 3/4.",
      "tipo": "calcular"
     },
     {
@@ -1035,25 +1048,25 @@
     {
      "faz": "Some a PG infinita",
      "conta": "S = (1/4)/(1 − 9/16) → (1/4)/(7/16) → 1/4 × 16/7 → 4/7",
-     "porque": "O primeiro termo é 1/4 e a razão é (3/4)² = 9/16, menor que 1, então a soma infinita é a₁ ÷ (1 − q); dividir por 7/16 é multiplicar por 16/7.",
+     "porque": "É uma PG (progressão geométrica: cada termo é o anterior vezes a mesma razão). O primeiro termo é a₁ = 1/4 e a razão é q = (3/4)² = 9/16, menor que 1, então a soma infinita é a₁/(1 − q); dividir por 7/16 é multiplicar por 16/7.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "P(X vence) = 4/7 → alternativa A",
-     "porque": "A soma de todas as chances de X é 4/7, a fração da alternativa A.",
+     "conta": "P(X vence) = 4/7",
+     "porque": "A soma de todas as chances de X é 4/7: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 4/7",
    "checagem": "Por equação, sem a série: seja P a chance de quem joga primeiro vencer. Ou X vence no 1.º turno (1/4), ou falha (3/4) e Y passa a ser o primeiro, ficando X com 1 − P. Então P = 1/4 + 3/4 × (1 − P), donde 7P/4 = 1 e P = 4/7. A chance de Y fica 3/7, e 4/7 + 3/7 = 1.",
    "erradas": {
-    "B": "3/7 sai de calcular a chance de Y vencer: (3/4 × 1/4) ÷ (1 − 9/16) = (3/16)/(7/16) = 3/7; Y só joga depois de X falhar.",
-    "C": "2/7 não confere: X joga primeiro, então tem vantagem e a chance dele passa de 1/2; 2/7 deixaria Y com 5/7, mais do que X.",
-    "D": "1/7 não confere: só a primeira jogada já dá a X a chance de 1/4, que é maior que 1/7.",
-    "E": "Nenhuma das anteriores não confere: a soma da PG dá 4/7, que é exatamente a alternativa A."
+    "B": "3/7 sai de calcular a chance de Y vencer: (3/4 × 1/4)/(1 − 9/16) = (3/16)/(7/16) = 3/7. Y só joga depois de X falhar.",
+    "C": "2/7 não confere. O engano que chega perto é trocar X por Y (3/7, alternativa B). Teste: X joga primeiro, então a chance dele passa de 1/2; 2/7 deixaria Y com 5/7.",
+    "D": "1/7 não confere. O engano que chega perto é trocar X por Y (3/7, alternativa B). Teste: só a primeira jogada já dá a X a chance de 1/4, maior que 1/7.",
+    "E": "Nenhuma das anteriores sai de usar a razão 3/4 (a falha de um jogador só): (1/4)/(1 − 3/4) = 1, que não está nas alternativas. A razão é a rodada inteira sem vencedor, (3/4)², e a soma dá 4/7."
    },
-   "armadilha": "X não vence só na primeira jogada: as chances de todas as jogadas dele, depois de rodadas sem vencedor, se somam numa PG infinita.",
+   "armadilha": "A razão da PG é uma rodada inteira sem vencedor, (3/4)² = 9/16. Quem usa só 3/4 chega a (1/4)/(1 − 3/4) = 1, que não é nenhuma fração das alternativas, e marca a alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de X, que começa, ser o primeiro a tirar soma 5 com dois dados de 4 faces.",
@@ -1069,19 +1082,11 @@
   ],
   "quadro": [
    {
-    "linha": "p = 4/16 = 1/4",
+    "linha": "4/16 → 1/4",
     "nota": "soma 5 em um turno"
    },
    {
-    "linha": "1 − 1/4 = 3/4",
-    "nota": "turno sem vencedor"
-   },
-   {
-    "linha": "q = (3/4)² = 9/16",
-    "nota": "rodada X e Y sem vencedor"
-   },
-   {
-    "linha": "S = (1/4)/(7/16) = 4/7",
+    "linha": "S = (1/4)/(1 − 9/16) → (1/4)/(7/16) → 1/4 × 16/7 → 4/7",
     "nota": "soma da PG infinita"
    }
   ],
@@ -1095,7 +1100,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P67fa8c4b": {
   "n": "19",
@@ -1248,14 +1256,14 @@
    "passos": [
     {
      "faz": "Ache P cruzando CD com OB",
-     "conta": "x/d + x/2 = 1 → x(2 + d)/(2d) = 1 → x = (2d)/(2 + d)",
-     "porque": "P está em OB, então y = x; basta trocar y por x na equação de CD. Como y = x, o y de P também é (2d)/(2 + d).",
+     "conta": "x/d + y/2 = 1 → x/d + x/2 = 1 → x(2 + d)/(2d) = 1 → x = (2d)/(2 + d)",
+     "porque": "CD corta o eixo x em D(d, 0) e o eixo y em C(0, 2); a reta que corta os eixos em p e q é x/p + y/q = 1 (em (p, 0) dá 1 + 0 = 1, em (0, q) dá 0 + 1 = 1). OB liga (0, 0) a (2, 2): cada ponto dele tem y = x; troque y por x. O 2d passa multiplicando e o 2 + d passa dividindo. O y de P também é (2d)/(2 + d).",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a área de ODP",
-     "conta": "(d · (2d)/(2 + d))/2 → d²/(2 + d)",
-     "porque": "A base OD mede d e a altura é o y de P. O 2 do numerador cancela com o 2 da metade.",
+     "conta": "(d × (2d)/(2 + d))/2 → d²/(2 + d)",
+     "porque": "Área do triângulo = base × altura/2. A base OD, no eixo x, mede d; a altura é a distância de P ao eixo x, o y de P. O 2 de cima cancela com o 2 da metade.",
      "tipo": "calcular"
     },
     {
@@ -1266,14 +1274,8 @@
     },
     {
      "faz": "Resolva e escolha a raiz que serve",
-     "conta": "Δ = 1 + 16 = 17 → d = (1 ± √17)/4 → d = (1 + √17)/4 ≈ 1,28",
-     "porque": "A raiz com o sinal de menos é negativa, e aí CD nem encontraria o segmento OB. A positiva, cerca de 1,28, é menor que 2, como o enunciado exige.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "d = (1 + √17)/4 → alternativa A",
-     "porque": "A questão pede o próprio d.",
+     "conta": "Δ = (−1)² − 4 × 2 × (−2) = 1 + 16 = 17 | d = (1 ± √17)/4 → d = (1 + √17)/4 ≈ 1,28",
+     "porque": "Fórmula de Bhaskara para ad² + bd + c = 0: d = (−b ± √Δ)/(2a), com Δ = b² − 4ac; aqui a = 2, b = −1, c = −2, então −b = 1 e 2a = 4. Com o sinal de menos a raiz é negativa (√17 ≈ 4,12), e CD nem encontraria o segmento OB. A positiva, cerca de 1,28, é menor que 2, como o enunciado exige. A questão pede d: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1285,7 +1287,7 @@
     "D": "(−1 + √17)/2 não confere: com d ≈ 1,56, a área d²/(2 + d) dá cerca de 0,68, não 1/2.",
     "E": "√17/4 sai de esquecer o −b na fórmula: (0 + √17)/4. Com d ≈ 1,03 a área seria cerca de 0,35."
    },
-   "armadilha": "A altura do triângulo é o y de P, que depende de d: sem achar P antes, não dá para montar a área.",
+   "armadilha": "Trocar o sinal de b em Bhaskara: em 2d² − d − 2 = 0, b = −1 e −b = +1; quem usa −1 chega a (−1 + √17)/4, alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de d para o qual o triângulo ODP tem área 1/2.",
@@ -1301,23 +1303,15 @@
   ],
   "quadro": [
    {
-    "linha": "x/d + x/2 = 1",
+    "linha": "x/d + y/2 = 1 → x/d + x/2 = 1 → x(2 + d)/(2d) = 1 → x = (2d)/(2 + d)",
     "nota": "P na reta CD com y = x"
    },
    {
-    "linha": "x = (2d)/(2 + d)",
-    "nota": "altura do triângulo"
-   },
-   {
-    "linha": "d²/(2 + d) = 1/2",
+    "linha": "d²/(2 + d) = 1/2 → 2d² = 2 + d → 2d² − d − 2 = 0",
     "nota": "área igual a meio"
    },
    {
-    "linha": "2d² − d − 2 = 0",
-    "nota": "multiplicação cruzada"
-   },
-   {
-    "linha": "d = (1 + √17)/4",
+    "linha": "d = (1 ± √17)/4 → d = (1 + √17)/4 ≈ 1,28",
     "nota": "raiz positiva, menor que 2"
    }
   ],
@@ -1331,7 +1325,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paa2c58f8": {
   "n": "21",
@@ -1368,38 +1365,32 @@
    "passos": [
     {
      "faz": "Escreva o termo geral com o sinal",
-     "conta": "(−1)^n·a_n → C(2026, n)·(−1)^n/2^n → C(2026, n)·(−1/2)^n",
-     "porque": "O sinal alterna começando com + em a_0, ou seja, (−1)^n; junto com o 2^n de baixo forma a potência (−1/2)^n.",
+     "conta": "(−1)^n × a_n → C(2026, n) × (−1)^n/2^n → C(2026, n) × (−1/2)^n",
+     "porque": "O sinal alterna começando com + em a_0: o termo n entra multiplicado por (−1)^n, que vale +1 para n par e −1 para n ímpar. C(2026, n) é o coeficiente binomial do enunciado; junto com o 2^n de baixo, (−1)^n/2^n = (−1/2)^n.",
      "tipo": "calcular"
     },
     {
      "faz": "Reconheça o binômio de Newton",
-     "conta": "S = soma de C(2026, n)·1^(2026 − n)·(−1/2)^n → (1 − 1/2)^2026",
-     "porque": "É a expansão de (a + b)^2026 com a = 1 e b = −1/2, para n de 0 a 2026.",
+     "conta": "S = soma de C(2026, n) × 1^(2026 − n) × (−1/2)^n → (1 − 1/2)^2026",
+     "porque": "O binômio de Newton diz que (a + b)^N é a soma de C(N, n) × a^(N − n) × b^n, para n de 0 a N. Aqui N = 2026, a = 1 (1 elevado a qualquer número é 1) e b = −1/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a potência",
      "conta": "(1 − 1/2)^2026 → (1/2)^2026 → 2^(−2026)",
-     "porque": "1 − 1/2 = 1/2, e um meio elevado a 2026 é 2 elevado a −2026.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "S = 2^(−2026) → alternativa D",
-     "porque": "O valor positivo 2^(−2026) é o da alternativa D.",
+     "porque": "1 − 1/2 = 1/2, e um meio elevado a 2026 é 2 elevado a −2026: S = 2^(−2026), positivo, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — S = 2^(−2026)",
    "checagem": "Teste a regra trocando 2026 por 2: S = C(2, 0) − C(2, 1)/2 + C(2, 2)/4 = 1 − 1 + 1/4 = 1/4 = 2^(−2), o expoente igual ao de cima. Com 1: 1 − 1/2 = 1/2 = 2^(−1). Fecha.",
    "erradas": {
-    "A": "−2^(−2026) não confere: S = (1/2)^2026 é potência de base positiva, logo positiva; o sinal de menos não aparece.",
-    "B": "−2^(−2022) não confere: S é positivo, pois é (1/2)^2026, potência de base positiva.",
-    "C": "2^(−2022) não confere: o padrão 2^(−(N − 4)) daria 2^2 = 4 para N = 2, mas a soma com N = 2 vale 1/4.",
-    "E": "2^(−2024) não confere: o padrão 2^(−(N − 2)) daria 2^0 = 1 para N = 2, mas a soma com N = 2 vale 1/4."
+    "A": "−2^(−2026) sai de achar que a soma alternada termina negativa. Mas S = (1/2)^2026 é potência de base positiva, logo positiva, e o último termo, a_2026, entra com +.",
+    "B": "−2^(−2022) não confere: junta dois enganos, o sinal de menos e o expoente errado. S = (1/2)^2026 é positivo, e o expoente é o 2026 de cima.",
+    "C": "2^(−2022) não confere: nenhum raciocínio leva a ele; o engano mais perto é errar o expoente, que é o 2026 de cima. Teste com 2 no lugar de 2026: a soma vale 1 − 1 + 1/4 = 1/4 = 2^(−2), expoente igual ao de cima.",
+    "E": "2^(−2024) não confere: nenhum raciocínio leva a ele; o engano mais perto é errar o expoente, que é o 2026 de cima. Teste com 2 no lugar de 2026: a soma vale 1 − 1 + 1/4 = 1/4 = 2^(−2), expoente igual ao de cima."
    },
-   "armadilha": "Tentar somar termo a termo é impossível: o sinal alternado e o 2^n de baixo são o próprio (−1/2)^n do binômio de Newton.",
+   "armadilha": "Ver a soma alternada e achar que o resultado é negativo leva a −2^(−2026), alternativa A. A soma é (1 − 1/2)^2026, potência de base positiva, logo positiva (e o último termo, a_2026, entra com +).",
    "alerta": "",
    "essencial": {
     "pede": "O valor da soma alternada dos termos C(2026, n)/2^n.",
@@ -1415,16 +1406,16 @@
   ],
   "quadro": [
    {
-    "linha": "(−1)^n·C(2026, n)/2^n = C(2026, n)·(−1/2)^n",
+    "linha": "(−1)^n × a_n → C(2026, n) × (−1)^n/2^n → C(2026, n) × (−1/2)^n",
     "nota": "sinal e 2^n numa potência"
    },
    {
-    "linha": "S = (1 + (−1/2))^2026",
+    "linha": "S = soma de C(2026, n) × 1^(2026 − n) × (−1/2)^n → (1 − 1/2)^2026",
     "nota": "binômio de Newton"
    },
    {
-    "linha": "S = (1/2)^2026 = 2^(−2026)",
-    "nota": "alternativa D"
+    "linha": "(1 − 1/2)^2026 → (1/2)^2026 → 2^(−2026)",
+    "nota": "potência positiva"
    }
   ],
   "visual": null,
@@ -1437,6 +1428,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

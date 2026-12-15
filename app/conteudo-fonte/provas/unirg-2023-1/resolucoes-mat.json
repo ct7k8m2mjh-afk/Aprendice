@@ -249,26 +249,19 @@
     },
     {
      "faz": "Escreva a regra do termo n",
-     "conta": "total = 4 + 3(n − 1) = 3n + 1 | cinzas = n",
-     "porque": "Começa com 4 e soma 3 a cada termo; o número de cinzas é a própria posição.",
+     "conta": "total = 4 + 3 × (n − 1) = 4 + 3n − 3 = 3n + 1 | cinzas = n",
+     "porque": "O 1º termo tem 4 círculos (figura) e cada termo ganha uma linha de 3 círculos (enunciado): é uma PA, progressão aritmética, em que se soma sempre 3. Pelo termo geral an = a1 + (n − 1) × r, com a1 = 4 e r = 3. Cada linha nova tem 1 cinza, então o termo n tem n cinzas.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o termo com 110 cinzas",
-     "conta": "cinzas = n = 110 → n = 110",
-     "porque": "Cada termo tem tantos cinzas quanto a sua posição.",
-     "tipo": "calcular"
+     "porque": "O termo n tem n cinzas, então o termo com 110 cinzas é o de posição n = 110.",
+     "tipo": "localizar"
     },
     {
      "faz": "Calcule o total desse termo",
-     "conta": "3 × 110 + 1 = 331",
-     "porque": "A regra do total aplicada em n = 110.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "331 → alternativa B",
-     "porque": "O termo com 110 cinzas tem 331 círculos.",
+     "conta": "3 × 110 + 1 = 330 + 1 = 331",
+     "porque": "A regra do total com n = 110: o termo com 110 cinzas tem 331 círculos, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -276,11 +269,11 @@
    "checagem": "Separando por cor: o termo n tem n cinzas e 2n + 1 brancos (3, 5, 7 nos desenhados). Com n = 110: 110 + 221 = 331.",
    "erradas": {
     "A": "221 sai de responder só os brancos: o termo 110 tem 2 × 110 + 1 = 221 brancos; somando os 110 cinzas, o total é 331.",
-    "C": "441 não confere: na forma 4n + 1, o 1º termo teria 5 círculos, mas tem 4.",
-    "D": "551 não confere: na forma 5n + 1, o 1º termo teria 6 círculos, mas tem 4."
+    "C": "O termo n tem 3n + 1 círculos; com n = 110, são 3 × 110 + 1 = 331, não 441.",
+    "D": "O termo n tem 3n + 1 círculos; com n = 110, são 3 × 110 + 1 = 331, não 551."
    },
-   "armadilha": "A pergunta é o total de círculos, não só os brancos.",
-   "alerta": "",
+   "armadilha": "Contar só os brancos: o termo com 110 cinzas tem 2 × 110 + 1 = 221 brancos (alternativa A), mas o total soma os cinzas: 221 + 110 = 331.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa B, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O total de círculos do termo que tem 110 cinzas.",
     "chave": "Termo n: n cinzas e 3n + 1 círculos; n = 110 dá 331.",
@@ -295,24 +288,12 @@
   ],
   "quadro": [
    {
-    "linha": "1º: 4 | 2º: 7 | 3º: 10",
-    "nota": "totais desenhados"
+    "linha": "total = 4 + 3 × (n − 1) = 4 + 3n − 3 = 3n + 1",
+    "nota": "começa em 4 e soma 3"
    },
    {
-    "linha": "total = 3n + 1 | cinzas = n",
-    "nota": "regra"
-   },
-   {
-    "linha": "n = 110",
-    "nota": "110 cinzas"
-   },
-   {
-    "linha": "3 × 110 + 1 = 331",
-    "nota": "total"
-   },
-   {
-    "linha": "resposta: 331 (B)",
-    "nota": "conclusão"
+    "linha": "3 × 110 + 1 = 330 + 1 = 331",
+    "nota": "total com 110 cinzas"
    }
   ],
   "visual": null,
@@ -333,7 +314,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd9781c72": {
   "n": "42",
@@ -345,11 +329,11 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "O recipiente atual é um cilindro com uma semiesfera em cima, de mesmo raio. O novo prisma tem o mesmo volume e a mesma altura do recipiente atual, e essa altura inclui a semiesfera: 7,6 dm do cilindro mais 2,4 dm do raio. Volume do prisma = aresta² · altura.",
+    "texto": "O recipiente atual é um cilindro com uma semiesfera em cima, de mesmo raio. O novo prisma tem o mesmo volume e a mesma altura do recipiente atual, e essa altura inclui a semiesfera: 7,6 dm do cilindro mais 2,4 dm do raio. Volume do prisma = aresta² × altura.",
     "formulas": [
-     "V cilindro = π · r² · h",
-     "V semiesfera = (2 · π · r³)/3",
-     "V prisma = a² · H"
+     "V cilindro = π × r² × h",
+     "V semiesfera = (2 × π × r³)/3",
+     "V prisma = a² × H"
     ],
     "simbolos": [
      [
@@ -378,14 +362,14 @@
    "passos": [
     {
      "faz": "Calcule o volume do cilindro",
-     "conta": "3 · 2,4² · 7,6 → 3 · 5,76 · 7,6 → 131,328 dm³",
-     "porque": "Área da base vezes a altura, com π = 3.",
+     "conta": "3 × 2,4² × 7,6 → 3 × 5,76 × 7,6 → 131,328 dm³",
+     "porque": "Cilindro: V = π × r² × h (área da base × altura), com π = 3, r = 2,4 dm e h = 7,6 dm, dados do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume da semiesfera",
-     "conta": "(2 · 3 · 2,4³)/3 → 2 · 13,824 → 27,648 dm³",
-     "porque": "Meia esfera: metade de (4π r³)/3, ou seja, (2π r³)/3; com π = 3 vira 2r³.",
+     "conta": "(2 × 3 × 2,4³)/3 → 2 × 13,824 → 27,648 dm³",
+     "porque": "A esfera tem volume (4π r³)/3, e a semiesfera é a metade: (2π r³)/3. Com π = 3, vira 2r³.",
      "tipo": "calcular"
     },
     {
@@ -396,26 +380,20 @@
     },
     {
      "faz": "Iguale ao prisma e ache a aresta",
-     "conta": "a² · 10 = 158,976 → a² = 15,8976 → a ≈ 3,99",
-     "porque": "O 10 passa dividindo; √15,8976 ≈ 3,99, quase 4.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "a ≈ 4 dm → alternativa B",
-     "porque": "O valor aproximado mais próximo entre as alternativas é 4.",
+     "conta": "a² × 10 = 158,976 → a² = 15,8976 → a ≈ 3,99 dm",
+     "porque": "Prisma de base quadrada: V = a² × H, com o mesmo volume e a mesma altura H = 10 dm do recipiente atual. O 10 passa dividindo, e √15,8976 ≈ 3,99, quase 4 dm: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — aproximadamente 4 dm",
    "checagem": "Faça o caminho de volta: um prisma 4 × 4 × 10 tem 160 dm³, praticamente os 158,976 dm³ do recipiente atual.",
    "erradas": {
-    "A": "2 dm não confere: 2² · 10 = 40 dm³, cerca de um quarto dos 158,976 dm³ do recipiente atual.",
-    "C": "6 dm não confere: 6² · 10 = 360 dm³, mais que o dobro do volume atual.",
-    "D": "8 dm não confere: 8² · 10 = 640 dm³, cerca de quatro vezes o volume atual."
+    "A": "2 dm sai de tomar 2,4 dm como diâmetro: com raio 1,2 dm, o volume fica 3 × 1,2² × 7,6 + 2 × 1,2³ ≈ 36,3 dm³ e a altura, 7,6 + 1,2 = 8,8 dm. Daí a² ≈ 36,3/8,8 ≈ 4,1 e a ≈ 2. O enunciado dá 2,4 dm como raio.",
+    "C": "6 dm daria um prisma de 6² × 10 = 360 dm³, mais que o dobro dos 158,976 dm³ do recipiente atual.",
+    "D": "8 dm daria um prisma de 8² × 10 = 640 dm³, cerca de quatro vezes o volume atual."
    },
-   "armadilha": "A altura do novo recipiente é a do contentor inteiro, 7,6 + 2,4 = 10 dm, e não só os 7,6 dm do cilindro.",
-   "alerta": "",
+   "armadilha": "Tomar 2,4 dm como diâmetro: com raio 1,2 dm, a aresta sai perto de 2 dm, da alternativa A. O enunciado diz que 2,4 dm é o raio, e a aresta certa fica perto de 4 dm.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa B, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "A aresta da base quadrada do prisma de mesmo volume e mesma altura.",
     "chave": "V = 131,328 + 27,648 = 158,976 dm³ e H = 10 dm; a² = 15,8976, a ≈ 4 dm.",
@@ -425,20 +403,20 @@
   "caminhos": [
    {
     "nome": "teste das alternativas",
-    "ideia": "Calcule a² · 10 para cada aresta: 40, 160, 360 e 640 dm³; só 160 fica perto de 158,976."
+    "ideia": "Calcule a² × 10 para cada aresta: 40, 160, 360 e 640 dm³. Só 160 fica perto de 158,976."
    }
   ],
   "quadro": [
    {
-    "linha": "3 · 2,4² · 7,6 = 131,328",
+    "linha": "3 × 2,4² × 7,6 → 3 × 5,76 × 7,6 → 131,328",
     "nota": "cilindro"
    },
    {
-    "linha": "(2 · 3 · 2,4³)/3 = 27,648",
+    "linha": "(2 × 3 × 2,4³)/3 → 2 × 13,824 → 27,648",
     "nota": "semiesfera"
    },
    {
-    "linha": "131,328 + 27,648 = 158,976",
+    "linha": "V = 131,328 + 27,648 → 158,976",
     "nota": "volume total"
    },
    {
@@ -446,12 +424,8 @@
     "nota": "altura total"
    },
    {
-    "linha": "a² · 10 = 158,976 → a² = 15,8976",
-    "nota": "iguala ao prisma"
-   },
-   {
-    "linha": "a ≈ 3,99 ≈ 4",
-    "nota": "raiz quadrada"
+    "linha": "a² × 10 = 158,976 → a² = 15,8976 → a ≈ 3,99",
+    "nota": "aresta do prisma"
    }
   ],
   "visual": null,
@@ -472,7 +446,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P91294d43": {
   "n": "38",
@@ -504,33 +481,27 @@
    "passos": [
     {
      "faz": "Conte letras e repetições",
-     "conta": "G, U, R, U, P, I → 6 letras | U: 2",
-     "porque": "As outras quatro letras são distintas.",
+     "conta": "GURUPI: 6 letras | U: 2",
+     "porque": "As outras quatro (G, R, P, I) são distintas. n! (fatorial de n) = n × (n − 1) × ... × 1: o número de ordens de n peças diferentes.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte todos os anagramas",
      "conta": "6!/2! → 720/2 → 360",
-     "porque": "Trocar os dois U de lugar não cria anagrama novo.",
+     "porque": "6! = 6 × 5 × 4 × 3 × 2 × 1 = 720 ordens, se as letras fossem todas diferentes; trocar os dois U de lugar dá a mesma palavra, então cada anagrama foi contado 2! = 2 vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os anagramas com UU juntos",
-     "conta": "[UU] + G, R, P, I → 5 peças → 5! = 120",
-     "porque": "Grudados, os dois U viram uma peça; e por dentro dela não há troca, porque são letras iguais.",
+     "conta": "[UU] + G, R, P, I = 5 peças | 5! = 120",
+     "porque": "Grudados, os dois U viram uma peça, diferente das outras 4 letras: 5 peças diferentes, 5! = 5 × 4 × 3 × 2 × 1 = 120 ordens. Por dentro da peça não há troca, porque as letras são iguais.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire os juntos do total",
-     "conta": "360 − 120 → 240",
-     "porque": "O que sobra são os anagramas em que os U estão separados.",
+     "conta": "360 − 120 = 240",
+     "porque": "Todo anagrama tem os U juntos ou separados; tirando os juntos do total, sobram 240 sem letras U juntas, alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "240 anagramas → alternativa B",
-     "porque": "A pergunta é o total sem letras U juntas.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 240",
@@ -541,7 +512,7 @@
     "D": "720 sai de 6!, como se as 6 letras fossem distintas e sem tirar os casos com U juntos."
    },
    "armadilha": "Parar no total ou responder o número de anagramas com U juntos: a pergunta pede os que NÃO têm U juntos.",
-   "alerta": "",
+   "alerta": "Gabarito do Aprendice: a banca não publicou o gabarito oficial definitivo (só o preliminar, que também dá a alternativa B).",
    "essencial": {
     "pede": "O número de anagramas de GURUPI sem os dois U lado a lado.",
     "chave": "Total 6!/2! = 360 menos os com UU juntos, 5! = 120: 240.",
@@ -556,11 +527,11 @@
   ],
   "quadro": [
    {
-    "linha": "6!/2! = 720/2 = 360",
+    "linha": "6!/2!",
     "nota": "total de anagramas"
    },
    {
-    "linha": "[UU] + 4 letras: 5! = 120",
+    "linha": "5! = 120",
     "nota": "U juntos"
    },
    {
@@ -596,6 +567,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

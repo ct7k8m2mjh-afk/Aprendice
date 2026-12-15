@@ -35,13 +35,13 @@
     {
      "faz": "Calcule as razões",
      "conta": "256/64 = 4 | 128/4 = 32 | 1024/128 = 8 | 2048/128 = 16 | 4096/2048 = 2",
-     "porque": "A razão diz quantas vezes o carbono 14 caiu pela metade.",
+     "porque": "Da função q(t) = q₀ × 2^(−t/5730), q₀/q(t) = 2^(t/5730): a razão é uma potência de 2, e o expoente dela é o número de meias-vidas que passaram.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva como potência de 2",
      "conta": "4 = 2² | 32 = 2⁵ | 8 = 2³ | 16 = 2⁴ | 2 = 2¹",
-     "porque": "O expoente é o número de meias-vidas n.",
+     "porque": "O expoente n é o número de meias-vidas: n = t/5730, logo a idade é t = n × 5730.",
      "tipo": "calcular"
     },
     {
@@ -62,10 +62,10 @@
    "erradas": {
     "A": "28 650 sai de dar a idade do fóssil mais antigo (5 × 5730), sem subtrair a do mais novo.",
     "C": "17 190 sai de usar 3 meias-vidas (fóssil 3) como se fosse a diferença: 3 × 5730.",
-    "D": "11 400 não confere: não é múltiplo de 5730 (2 × 5730 = 11 460).",
+    "D": "11 400 fica perto de 2 meias-vidas, mas 2 × 5730 = 11 460, não 11 400; e a diferença pedida é de 4 meias-vidas (n = 5 do fóssil 2 menos n = 1 do fóssil 5): 4 × 5730 = 22 920.",
     "E": "5730 sai de dar a idade do fóssil mais novo, uma meia-vida."
    },
-   "armadilha": "Responder a idade do mais antigo (28 650) em vez da diferença entre o mais antigo e o mais novo.",
+   "armadilha": "Responder a idade do mais antigo, 5 × 5730 = 28 650 anos (alternativa A), em vez da diferença entre o mais antigo e o mais novo.",
    "alerta": "",
    "essencial": {
     "pede": "A diferença de idade entre o fóssil mais antigo e o mais novo.",
@@ -81,24 +81,24 @@
   ],
   "quadro": [
    {
-    "linha": "q₀/q = 2^(t/5730)",
-    "nota": "da função"
+    "linha": "128/4 = 32",
+    "nota": "fóssil 2"
    },
    {
-    "linha": "fóssil 2: 128/4 = 32 = 2⁵",
-    "nota": "mais antigo"
+    "linha": "4096/2048 = 2",
+    "nota": "fóssil 5"
    },
    {
-    "linha": "fóssil 5: 4096/2048 = 2 = 2¹",
-    "nota": "mais novo"
+    "linha": "32 = 2⁵",
+    "nota": "5 meias-vidas"
    },
    {
-    "linha": "Δt = (5 − 1) × 5730",
-    "nota": "diferença de meias-vidas"
+    "linha": "2 = 2¹",
+    "nota": "1 meia-vida"
    },
    {
-    "linha": "Δt = 22 920",
-    "nota": "anos"
+    "linha": "(5 − 1) × 5730 = 4 × 5730 = 22 920 anos",
+    "nota": "diferença de idade"
    }
   ],
   "visual": null,
@@ -111,7 +111,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P11300aec": {
   "n": "11",
@@ -124,9 +127,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Os dois volumes são iguais, então πR²·h₁ = πr²·h₂. A altura do tipo 2 é 6,25% da do tipo 1, ou seja, 1/16 dela. Para compensar uma altura 16 vezes menor, a área da base tem de ser 16 vezes maior, e o raio 4 vezes maior. A questão pede o diâmetro.",
+    "texto": "Os dois volumes são iguais, então π × R² × h₁ = π × r² × h₂. A altura do tipo 2 é 6,25% da do tipo 1, ou seja, 1/16 dela. Para compensar uma altura 16 vezes menor, a área da base tem de ser 16 vezes maior, e o raio 4 vezes maior. A questão pede o diâmetro.",
     "formulas": [
-     "V = π · r² · h",
+     "V = π × r² × h",
      "6,25% = 0,0625 = 1/16"
     ],
     "simbolos": [
@@ -148,32 +151,32 @@
    "passos": [
     {
      "faz": "Iguale os volumes",
-     "conta": "π · R² · h₁ = π · r² · 0,0625 · h₁ → R² = 0,0625 · r²",
-     "porque": "Mesma capacidade; π e h₁ aparecem dos dois lados e se cancelam.",
+     "conta": "π × R² × h₁ = π × r² × 0,0625 × h₁ → R² = 0,0625 × r²",
+     "porque": "Volume do cilindro: V = π × raio² × altura. R é o raio do tipo 1 e r, o do tipo 2; a altura do tipo 2 é 6,25% = 0,0625 da altura h₁ do tipo 1. As capacidades são iguais, e π e h₁ aparecem dos dois lados e se cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o raio do tipo 2",
-     "conta": "r² = R²/0,0625 → r² = 16 · R² → r = 4R",
-     "porque": "O 0,0625 passa dividindo, e 1 ÷ 0,0625 = 16; a raiz de 16R² é 4R.",
+     "conta": "r² = R²/0,0625 → r² = 16 × R² → r = 4R",
+     "porque": "O 0,0625 passa dividindo, e 1/0,0625 = 16; a raiz de 16 × R² é 4R.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe para o diâmetro",
-     "conta": "d = 2 · r → d = 2 · 4R = 8R → alternativa B",
-     "porque": "A pergunta é o diâmetro, o dobro do raio.",
+     "conta": "d = 2 × r → d = 2 × 4R → d = 8R",
+     "porque": "A pergunta é o diâmetro, o dobro do raio: 8R, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 8R",
-   "checagem": "Com R = 1 e h₁ = 16: V = π · 1 · 16 = 16π. Tipo 2: r = 4 e h₂ = 1, V = π · 16 · 1 = 16π. Mesmo volume, e o diâmetro é 8. Fecha.",
+   "checagem": "Com R = 1 e h₁ = 16: V = π × 1 × 16 = 16π. Tipo 2: r = 4 e h₂ = 1, V = π × 16 × 1 = 16π. Mesmo volume, e o diâmetro é 8. Fecha.",
    "erradas": {
-    "A": "16R sai de esquecer a raiz (r = 16R) e responder com o raio no lugar do diâmetro. Com diâmetro 16R, o raio é 8R e o volume do tipo 2 fica π · 64R² · h₁/16, 4 vezes o do tipo 1.",
-    "C": "4R é o raio da caixa do tipo 2, não o diâmetro. A pergunta pede o diâmetro: 2 · 4R = 8R.",
+    "A": "16R não confere: com diâmetro 16R o raio seria 8R, e o volume do tipo 2 ficaria π × 64 × R² × h₁/16 = 4 × π × R² × h₁, 4 vezes o do tipo 1.",
+    "C": "4R é o raio da caixa do tipo 2, não o diâmetro. A pergunta pede o diâmetro: 2 × 4R = 8R.",
     "D": "0,5R sai de inverter a relação: r = R/4 e diâmetro R/2. Uma caixa mais baixa precisa ser mais larga, não mais estreita.",
-    "E": "R não confere: com diâmetro R o raio seria R/2 e o volume do tipo 2 ficaria π · R²/4 · h₁/16, muito menor que o do tipo 1."
+    "E": "R não confere: com diâmetro R o raio seria R/2, e o volume do tipo 2 ficaria π × R²/4 × h₁/16, 64 vezes menor que o do tipo 1."
    },
-   "armadilha": "Parar no raio 4R: a questão pede o diâmetro, 8R.",
+   "armadilha": "Parar no raio 4R leva à alternativa C. A questão pede o diâmetro, 2 × 4R = 8R.",
    "alerta": "",
    "essencial": {
     "pede": "O diâmetro da caixa do tipo 2, em função do raio R da do tipo 1.",
@@ -189,23 +192,15 @@
   ],
   "quadro": [
    {
-    "linha": "π · R² · h₁ = π · r² · 0,0625 · h₁",
-    "nota": "volumes iguais"
+    "linha": "π × R² × h₁ = π × r² × 0,0625 × h₁ → R² = 0,0625 × r²",
+    "nota": "volumes iguais; π e h₁ cancelam"
    },
    {
-    "linha": "R² = 0,0625 · r²",
-    "nota": "π e h₁ cancelam"
+    "linha": "r² = R²/0,0625 → r² = 16 × R² → r = 4R",
+    "nota": "o 0,0625 passa dividindo; raiz"
    },
    {
-    "linha": "r² = R²/0,0625 = 16R²",
-    "nota": "o 0,0625 passa dividindo"
-   },
-   {
-    "linha": "r = 4R",
-    "nota": "raiz quadrada"
-   },
-   {
-    "linha": "d = 2 · 4R = 8R",
+    "linha": "d = 2 × r → d = 2 × 4R → d = 8R",
     "nota": "diâmetro é o dobro do raio"
    }
   ],
@@ -219,7 +214,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe626c783": {
   "n": "12",
@@ -234,7 +232,7 @@
    "antes": {
     "texto": "TARIFAR tem 7 letras, e duas delas aparecem duas vezes: o A e o R. Trocar os dois A entre si não muda a palavra, nem trocar os dois R. Por isso se parte de 7! e se divide por 2! para cada letra repetida.",
     "formulas": [
-     "permutação com repetição: n!/(a! · b!), com a e b as repetições"
+     "permutação com repetição: n!/(a! × b!), com a e b as repetições"
     ],
     "simbolos": [
      [
@@ -251,57 +249,47 @@
    "passos": [
     {
      "faz": "Conte as letras repetidas",
-     "conta": "T A R I F A R → 7 letras | A: 2 | R: 2 | T, I, F: 1",
+     "conta": "T A R I F A R: 7 letras | A: 2 vezes | R: 2 vezes | T, I, F: 1 vez",
      "porque": "Duas letras se repetem, cada uma duas vezes.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a expressão",
-     "conta": "7! → 7!/(2! · 2!)",
-     "porque": "Um 2! no denominador desconta as trocas entre os A, e outro 2! desconta as trocas entre os R.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "7!/(2! · 2!) → alternativa A",
-     "porque": "É a única expressão que divide 7! pelas duas repetições.",
+     "conta": "7! → 7!/(2! × 2!) = 5040/4 = 1260",
+     "porque": "Se as 7 letras fossem diferentes, seriam 7! (fatorial de 7: 7 × 6 × ... × 1) ordens. Trocar os dois A entre si (2! = 2 trocas) ou os dois R (2! trocas) não muda a palavra, por isso se divide por 2! uma vez para cada letra repetida. É a alternativa A, 7!/(2! × 2!).",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — 7!/(2! · 2!)",
-   "checagem": "Calcule o valor: 5040/4 = 1260. Por escolha de casas: os 2 A em C(7, 2) = 21 modos, os 2 R nas 5 casas restantes em C(5, 2) = 10 modos e T, I, F nas 3 finais em 3! = 6 modos: 21 · 10 · 6 = 1260.",
+   "resposta": "Alternativa A — 7!/(2! × 2!)",
+   "checagem": "Calcule o valor: 5040/4 = 1260. Por escolha de casas: os 2 A em C(7, 2) = 21 modos, os 2 R nas 5 casas restantes em C(5, 2) = 10 modos e T, I, F nas 3 finais em 3! = 6 modos: 21 × 10 × 6 = 1260.",
    "erradas": {
     "B": "7!/2! sai de enxergar só uma letra repetida (o A ou o R): falta dividir pelo outro 2!.",
-    "C": "7!/(5! · 2!) não confere: vale 5040/240 = 21, que é o número de modos de escolher 2 casas entre 7, e não de ordenar as 7 letras; nenhuma letra de TARIFAR aparece 5 vezes.",
-    "D": "2! · 7! sai de multiplicar pela repetição em vez de dividir: as trocas entre letras iguais criam palavras repetidas, que se descontam.",
-    "E": "2! · 2! · 7! sai de multiplicar pelas duas repetições em vez de dividir por elas."
+    "C": "7!/(5! × 2!) não confere: vale 5040/240 = 21, que é o número de modos de escolher 2 casas entre 7, e não de ordenar as 7 letras; nenhuma letra de TARIFAR aparece 5 vezes.",
+    "D": "2! × 7! sai de multiplicar pela repetição em vez de dividir: as trocas entre letras iguais criam palavras repetidas, que se descontam.",
+    "E": "2! × 2! × 7! sai de multiplicar pelas duas repetições em vez de dividir por elas."
    },
-   "armadilha": "Letra repetida divide, não multiplica: as trocas entre letras iguais produzem a mesma palavra.",
+   "armadilha": "Multiplicar pelas repetições em vez de dividir: 2! × 2! × 7!, alternativa E. Trocas entre letras iguais repetem a mesma palavra e se descontam.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão que conta os anagramas de TARIFAR.",
-    "chave": "7 letras com A e R duas vezes cada: 7!/(2! · 2!).",
+    "chave": "7 letras com A e R duas vezes cada: 7!/(2! × 2!).",
     "cuidado": "São duas letras repetidas, cada uma com seu 2! no denominador."
    }
   },
   "caminhos": [
    {
     "nome": "escolher as casas",
-    "ideia": "C(7, 2) para os A, C(5, 2) para os R e 3! para T, I, F: 21 · 10 · 6 = 1260 = 7!/(2! · 2!)"
+    "ideia": "C(7, 2) para os A, C(5, 2) para os R e 3! para T, I, F: 21 × 10 × 6 = 1260 = 7!/(2! × 2!)"
    }
   ],
   "quadro": [
    {
-    "linha": "TARIFAR: 7 letras, A 2 vezes, R 2 vezes",
+    "linha": "T A R I F A R: 7 letras | A: 2 vezes | R: 2 vezes | T, I, F: 1 vez",
     "nota": "contar repetições"
    },
    {
-    "linha": "7! → 7!/(2! · 2!)",
+    "linha": "7! → 7!/(2! × 2!) = 5040/4 = 1260",
     "nota": "um 2! para cada letra repetida"
-   },
-   {
-    "linha": "7!/(2! · 2!) = 5040/4 = 1260",
-    "nota": "valor da expressão"
    }
   ],
   "visual": null,
@@ -314,7 +302,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P13525e2d": {
   "n": "14",
@@ -346,38 +337,32 @@
    "passos": [
     {
      "faz": "Ordene os oito tempos",
-     "conta": "23,50 | 24,50 | 25,60 | 23,60 | 26,50 | 26,50 | 23,80 | 24,80 → 23,50 | 23,60 | 23,80 | 24,50 | 24,80 | 25,60 | 26,50 | 26,50",
+     "conta": "23,50 < 23,60 < 23,80 < 24,50 < 24,80 < 25,60 < 26,50 = 26,50",
      "porque": "A ordem das raias não tem nada a ver com a ordem dos tempos; a mediana só vale na lista ordenada.",
-     "tipo": "calcular"
+     "tipo": "localizar"
     },
     {
      "faz": "Ache os dois centrais",
-     "conta": "8 valores → 4.º = 24,50 e 5.º = 24,80",
+     "conta": "4.º valor = 24,50 | 5.º valor = 24,80",
      "porque": "Com quantidade par, o meio fica entre dois valores: três tempos antes do 4.º e três depois do 5.º.",
      "tipo": "localizar"
     },
     {
      "faz": "Faça a média dos dois centrais",
-     "conta": "(24,50 + 24,80)/2 → 49,30/2 → 24,65 s",
-     "porque": "A mediana de uma lista par é a média dos dois valores do meio.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "24,65 s → alternativa D",
-     "porque": "A pergunta é o tempo mediano, e foi ele que a conta deu.",
+     "conta": "(24,50 + 24,80)/2 → 49,30/2 → 24,65",
+     "porque": "A mediana de uma lista par é a média dos dois valores do meio: 24,65 s. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 24,65 s",
    "checagem": "Quatro tempos ficam abaixo de 24,65 s (23,50; 23,60; 23,80; 24,50) e quatro acima (24,80; 25,60; 26,50; 26,50): 24,65 divide o grupo ao meio.",
    "erradas": {
-    "A": "Não confere: acima de 25,75 s só há dois tempos (26,50 e 26,50), e abaixo há seis; a mediana deixa quatro de cada lado.",
-    "B": "B sai de não ordenar: na tabela original, o 4.º e o 5.º tempos são 23,60 e 26,50, e (23,60 + 26,50)/2 = 25,05.",
-    "C": "C é a média, não a mediana: a soma dos oito tempos é 198,80, e 198,80/8 = 24,85.",
-    "E": "Não confere: na lista ordenada os centrais são 24,50 e 24,80, cuja média é 24,65; 24,55 não é a média desses dois."
+    "A": "25,75 não confere: acima de 25,75 s só há dois tempos (26,50 e 26,50), e abaixo há seis; a mediana deixa quatro de cada lado.",
+    "B": "25,05 sai de não ordenar: na tabela original, o 4.º e o 5.º tempos são 23,60 e 26,50, e (23,60 + 26,50)/2 = 25,05.",
+    "C": "24,85 é a média, não a mediana: a soma dos oito tempos é 198,80, e 198,80/8 = 24,85.",
+    "E": "24,55 não confere: na lista ordenada os centrais são 24,50 e 24,80, e (24,50 + 24,80)/2 = 24,65."
    },
-   "armadilha": "A tabela vem na ordem das raias: tirar a mediana sem ordenar os tempos leva a 25,05.",
+   "armadilha": "A tabela vem na ordem das raias: tirar a mediana sem ordenar os tempos leva a (23,60 + 26,50)/2 = 25,05, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo mediano dos oito competidores.",
@@ -393,20 +378,20 @@
   ],
   "quadro": [
    {
-    "linha": "23,50 | 23,60 | 23,80 | 24,50 | 24,80 | 25,60 | 26,50 | 26,50",
+    "linha": "23,50 < 23,60 < 23,80 < 24,50 < 24,80 < 25,60 < 26,50 = 26,50",
     "nota": "tempos em ordem crescente"
    },
    {
-    "linha": "centrais: 24,50 e 24,80",
-    "nota": "4.º e 5.º de 8 valores"
+    "linha": "4.º valor = 24,50",
+    "nota": ""
    },
    {
-    "linha": "(24,50 + 24,80)/2 = 49,30/2",
-    "nota": "média dos dois centrais"
+    "linha": "5.º valor = 24,80",
+    "nota": "os dois centrais"
    },
    {
-    "linha": "mediana = 24,65 s → D",
-    "nota": "resultado"
+    "linha": "24,65",
+    "nota": "tempo mediano, em s"
    }
   ],
   "visual": null,
@@ -419,6 +404,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -337,7 +337,7 @@
     {
      "faz": "Fatore",
      "conta": "(x − 1)(x^2 − 4) = (x − 1)(x − 2)(x + 2) = 0",
-     "porque": "x − 1 é fator comum; x^2 − 4 é diferença de quadrados.",
+     "porque": "x − 1 é fator comum dos dois pedaços. x² − 4 é diferença de quadrados, x² − 2², que se fatora em (x − 2)(x + 2).",
      "tipo": "calcular"
     },
     {
@@ -348,24 +348,24 @@
     },
     {
      "faz": "Some as raízes",
-     "conta": "1 + 2 + (−2) = 1 → alternativa B",
-     "porque": "A pergunta é a soma das três raízes.",
+     "conta": "1 + 2 + (−2) → 1",
+     "porque": "A pergunta é a soma das três raízes: 1, a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1",
    "checagem": "Pela relação de Girard: a = 1 e b = −1, então a soma é −b/a = −(−1)/1 = 1. Fecha com a fatoração.",
    "erradas": {
-    "A": "−1 sai de esquecer o sinal na relação de Girard: tomar b/a = −1 em vez de −b/a.",
+    "A": "−1 sai do atalho de Girard (soma das raízes = −b/a, com a = 1 e b = −1, os coeficientes de x³ e x²) usado sem o sinal de menos: b/a = −1.",
     "C": "0 sai de somar só as raízes da diferença de quadrados: 2 + (−2) = 0, esquecendo a raiz 1.",
     "D": "2 é uma das raízes, não a soma das três.",
     "E": "3 sai de somar só as raízes positivas: 1 + 2 = 3, esquecendo a raiz −2."
    },
-   "armadilha": "Na relação de Girard a soma é −b/a: o sinal de menos é o que mais derruba.",
+   "armadilha": "Somar só as raízes de x² − 4, 2 + (−2) = 0, esquecendo a raiz 1 do fator x − 1, leva à alternativa C: a soma das três é 1.",
    "alerta": "",
    "essencial": {
     "pede": "A soma das raízes de x^3 − x^2 − 4x + 4 = 0.",
-    "chave": "(x − 1)(x − 2)(x + 2) = 0: raízes 1, 2 e −2; soma 1.",
+    "chave": "(x − 1)(x − 2)(x + 2) = 0: raízes 1, 2 e −2 | soma 1.",
     "cuidado": "Some todas as raízes, com os sinais; em Girard, use −b/a."
    }
   },
@@ -377,19 +377,15 @@
   ],
   "quadro": [
    {
-    "linha": "x^2(x − 1) − 4(x − 1) = 0",
+    "linha": "x^2(x − 1) − 4(x − 1)",
     "nota": "agrupamento"
    },
    {
-    "linha": "(x − 1)(x^2 − 4) = 0",
-    "nota": "fator comum"
-   },
-   {
     "linha": "(x − 1)(x − 2)(x + 2) = 0",
-    "nota": "diferença de quadrados"
+    "nota": "fator comum e diferença de quadrados"
    },
    {
-    "linha": "1 + 2 − 2 = 1",
+    "linha": "1 + 2 + (−2)",
     "nota": "soma das raízes"
    }
   ],
@@ -403,7 +399,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P39a376e7": {
   "n": "23",
@@ -437,32 +436,26 @@
    "passos": [
     {
      "faz": "Ache a inclinação da reta que sobe",
-     "conta": "(2, 0) e (3, 1) → a = (1 − 0)/(3 − 2) = 1",
-     "porque": "São os dois pontos marcados nessa reta: o 2 no eixo x e o encontro (3, 1) nas tracejadas.",
+     "conta": "a = (1 − 0)/(3 − 2) = 1",
+     "porque": "Na figura, a reta que sobe corta o eixo x em (2, 0) e passa por (3, 1), onde encontra a outra (nas tracejadas). A inclinação a é quanto y varia dividido por quanto x varia.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a reta que desce",
-     "conta": "a = −1 por (3, 1) → y = −x + 4 → corta os eixos em (0, 4) e (4, 0)",
-     "porque": "Perpendicular a uma reta de inclinação 1 tem inclinação −1. Passando por (3, 1): 1 = −3 + b, b = 4.",
+     "conta": "1 = −1 × 3 + b → b = 4 | y = −x + 4",
+     "porque": "A reta que sobe anda 1 e sobe 1; girada 90° (perpendicular, em ângulo reto), passa a andar 1 e descer 1: inclinação −1. Na forma y = ax + b, com a = −1 e o ponto (3, 1), sai b = 4. A reta y = −x + 4 corta o eixo y em (0, 4) (x = 0) e o eixo x em (4, 0) (y = 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o triângulo grande",
-     "conta": "vértices (0, 0), (4, 0), (0, 4) → (4 × 4)/2 = 8",
-     "porque": "A reta que desce e os dois eixos formam um triângulo retângulo de catetos 4 e 4.",
+     "conta": "(4 × 4)/2 = 8",
+     "porque": "A reta que desce e os dois eixos formam um triângulo retângulo de vértices (0, 0), (4, 0) e (0, 4), de catetos 4 e 4. Área = cateto × cateto/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o triângulo que fica de fora",
-     "conta": "vértices (2, 0), (4, 0), (3, 1) → (2 × 1)/2 = 1 → 8 − 1 = 7",
-     "porque": "Entre o eixo x e as duas retas sobra um triângulo branco de base 2 (de 2 a 4) e altura 1 (o ponto (3, 1)).",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a área",
-     "conta": "7 → alternativa C",
-     "porque": "A região destacada mede 7 unidades de área.",
+     "conta": "(2 × 1)/2 = 1 | 8 − 1 = 7",
+     "porque": "Na figura, a região destacada é o triângulo grande sem o pedaço branco entre o eixo x e as duas retas: o triângulo (2, 0), (4, 0), (3, 1), de base 2 (de x = 2 a 4) e altura 1 (o y de (3, 1)). A região mede 7, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -470,11 +463,11 @@
    "checagem": "Pela fórmula do polígono (shoelace) com os vértices (0, 0), (2, 0), (3, 1), (0, 4): (0 + 2 + 12 + 0)/2 = 7. Mesmo valor.",
    "erradas": {
     "A": "5 não confere: o triângulo grande tem área 8 e a parte branca tem área 1, então a região mede 8 − 1 = 7.",
-    "B": "6 não confere: para dar 6, a parte branca teria área 2, mas ela tem base 2 e altura 1, área 1.",
+    "B": "Sai de esquecer o /2 no triângulo branco: 8 − 2 × 1 = 6. Ele é triângulo, de área (2 × 1)/2 = 1, e a região mede 7.",
     "D": "8 sai de parar no triângulo grande: (4 × 4)/2 = 8, sem tirar o triângulo branco de área 1 entre as retas e o eixo x.",
-    "E": "9 não confere: é mais que o triângulo grande de área 8, que contém toda a região destacada."
+    "E": "Sai de somar o triângulo branco em vez de tirá-lo: 8 + 1 = 9. Ele fica fora da região destacada, que mede 8 − 1 = 7."
    },
-   "armadilha": "A região não é o triângulo grande inteiro: o pedaço entre o eixo x e as duas retas, de 2 a 4, fica de fora.",
+   "armadilha": "Parar no triângulo grande, (4 × 4)/2 = 8, alternativa D, sem tirar o triângulo branco de área 1 entre as retas e o eixo x.",
    "alerta": "",
    "essencial": {
     "pede": "A área do quadrilátero limitado pelos eixos e pelas duas retas perpendiculares.",
@@ -490,24 +483,20 @@
   ],
   "quadro": [
    {
-    "linha": "reta que sobe: a = (1 − 0)/(3 − 2) = 1",
+    "linha": "a = (1 − 0)/(3 − 2) = 1",
     "nota": "pontos (2, 0) e (3, 1)"
    },
    {
-    "linha": "reta que desce: a = −1 → y = −x + 4",
+    "linha": "1 = −1 × 3 + b → b = 4 | y = −x + 4",
     "nota": "perpendicular, por (3, 1)"
    },
    {
-    "linha": "triângulo grande: (4 × 4)/2 = 8",
+    "linha": "(4 × 4)/2 = 8",
     "nota": "eixos e reta que desce"
    },
    {
-    "linha": "triângulo branco: (2 × 1)/2 = 1",
+    "linha": "(2 × 1)/2 = 1 | 8 − 1 = 7",
     "nota": "base de 2 a 4, altura 1"
-   },
-   {
-    "linha": "8 − 1 = 7",
-    "nota": "alternativa C"
    }
   ],
   "visual": null,
@@ -520,7 +509,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf4623ee7": {
   "n": "22",
@@ -535,7 +527,7 @@
    "antes": {
     "texto": "O eixo da lâmpada é vertical e divide a abertura de 120° ao meio: cada raio de borda faz 60° com a vertical. O raio que atinge o topo da rampa forma um triângulo retângulo com a vertical: o cateto vertical é o desnível h − 5 e o horizontal é a distância até o topo, 2 + 4 = 6 m. A altura dos 5 m entra só no fim.",
     "formulas": [
-     "tg 60° = cateto horizontal ÷ cateto vertical",
+     "tg 60° = cateto horizontal/cateto vertical",
      "tg 60° = √3"
     ],
     "simbolos": [
@@ -554,13 +546,13 @@
     {
      "faz": "Leia a figura",
      "conta": "metade da abertura: 120°/2 = 60° | horizontal: 2 + 4 = 6 m | desnível: h − 5",
-     "porque": "O topo da rampa fica a 6 m da vertical da lâmpada e a 5 m do chão.",
+     "porque": "O eixo da luz é a vertical que passa por L e divide a abertura de 120° ao meio: o raio que chega ao topo da rampa faz 60° com a vertical. Pela figura, o topo fica a 2 + 4 = 6 m dessa vertical e a 5 m do chão, então a lâmpada está h − 5 acima dele.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a tangente de 60°",
      "conta": "tg 60° = 6/(h − 5) → √3 = 6/(h − 5)",
-     "porque": "Em relação ao ângulo de 60° com a vertical, os 6 m são o cateto oposto e o desnível é o adjacente.",
+     "porque": "Em relação ao ângulo de 60° com a vertical, os 6 m são o cateto oposto e o desnível h − 5 é o adjacente. A razão entre catetos é a tangente (oposto/adjacente), com tg 60° = √3.",
      "tipo": "calcular"
     },
     {
@@ -571,20 +563,20 @@
     },
     {
      "faz": "Some os 5 m e marque",
-     "conta": "h − 5 = 2√3 → h = 5 + 2√3 → alternativa D",
-     "porque": "O −5 passa para o outro lado somando: a lâmpada está 2√3 m acima do topo da rampa.",
+     "conta": "h = 5 + 2√3 m",
+     "porque": "O −5 passa para o outro lado somando: a lâmpada está 2√3 m acima do topo da rampa, e h = 5 + 2√3 m, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 5 + 2√3 m",
    "checagem": "Pelo ângulo com a horizontal: o raio faz 90° − 60° = 30° com a horizontal, e tg 30° = 2√3/6 = √3/3. Fecha.",
    "erradas": {
-    "A": "4 + 3√3 m não confere: o desnível 3√3 daria tg = 6/(3√3) = (2√3)/3 ≈ 1,15, e não √3; e a altura do topo é 5 m, não 4 m.",
+    "A": "4 + 3√3 m não confere: o desnível 3√3 daria tg 60° = 6/(3√3) = (2√3)/3 ≈ 1,15, mas tg 60° = √3 ≈ 1,73. Além disso, o topo da rampa está a 5 m do chão, e não a 4 m.",
     "B": "4 + 2√3 m sai de somar os 4 m da base da rampa no lugar dos 5 m de altura do topo: o desnível está certo, a altura de partida não.",
     "C": "5 + √3 m não confere: desnível √3 daria tg = 6/√3 = 2√3 ≈ 3,46, e não √3.",
     "E": "5 + 3√3 m sai de usar o seno no lugar da tangente: 6 × sen 60° = 6 × √3/2 = 3√3."
    },
-   "armadilha": "A distância horizontal até o topo é 2 + 4 = 6 m, e o triângulo vai até o topo da rampa (5 m), não até o chão.",
+   "armadilha": "Usar o seno no lugar da tangente: 6 × sen 60° = 6 × √3/2 = 3√3 leva a 5 + 3√3 m, alternativa E. Os 6 m e o desnível h − 5 são os dois catetos, e a razão entre catetos é a tangente: h − 5 = 6/tg 60° = 2√3.",
    "alerta": "",
    "essencial": {
     "pede": "A altura h da lâmpada.",
@@ -600,19 +592,19 @@
   ],
   "quadro": [
    {
-    "linha": "120°/2 = 60°",
+    "linha": "metade da abertura: 120°/2 = 60°",
     "nota": "metade da abertura"
    },
    {
-    "linha": "tg 60° = 6/(h − 5) → √3 = 6/(h − 5)",
+    "linha": "tg 60° = 6/(h − 5)",
     "nota": "oposto sobre adjacente"
    },
    {
-    "linha": "h − 5 = 6/√3 = (6√3)/3 = 2√3",
+    "linha": "h − 5 = 2√3",
     "nota": "isolou e racionalizou"
    },
    {
-    "linha": "h = 5 + 2√3",
+    "linha": "h = 5 + 2√3 m",
     "nota": "o −5 passou somando"
    }
   ],
@@ -626,7 +618,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5a184cc5": {
   "n": "15",
@@ -655,38 +650,32 @@
    "passos": [
     {
      "faz": "Ache a chance de sair cara",
-     "conta": "P(cara) = 1/2",
-     "porque": "A moeda tem duas faces igualmente prováveis.",
-     "tipo": "localizar"
+     "porque": "A moeda tem duas faces com a mesma chance, e cara é 1 delas: 1 favorável em 2 possíveis.",
+     "tipo": "localizar",
+     "conta": "P(cara) = 1/2"
     },
     {
      "faz": "Ache a chance de sortear chocolate",
-     "conta": "P(chocolate) = 1/5",
-     "porque": "São 5 sabores: chocolate, limão, avelã, creme e banana.",
-     "tipo": "localizar"
+     "porque": "São 5 sabores com a mesma chance (chocolate, limão, avelã, creme e banana), e chocolate é 1 deles.",
+     "tipo": "localizar",
+     "conta": "P(chocolate) = 1/5"
     },
     {
      "faz": "Multiplique as duas",
-     "conta": "1/2 · 1/5 = 1/10 = 10 %",
-     "porque": "O sorteio do sabor só acontece se sair cara; as duas coisas precisam ocorrer.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "10 % → alternativa E",
-     "porque": "É a chance de um cliente ganhar a sobremesa de chocolate.",
-     "tipo": "concluir"
+     "porque": "O sorteio do sabor só acontece se sair cara; as duas coisas precisam ocorrer, uma depois da outra, e então as chances se multiplicam. 1/10 = 10/100, e por cento quer dizer por 100: 10 %, alternativa E.",
+     "tipo": "concluir",
+     "conta": "1/2 × 1/5 = 1/10 = 10/100 = 10 %"
     }
    ],
    "resposta": "Alternativa E — 10 %",
    "checagem": "Imagine 100 clientes: cerca de 50 tiram cara, e desses 50 cerca de 1/5, isto é 10, ganham chocolate. 10 em 100 = 10 %.",
    "erradas": {
     "A": "70 % sai de somar as probabilidades: 1/2 + 1/5 = 0,5 + 0,2 = 0,7. Para eventos em sequência que precisam ocorrer juntos, multiplica-se.",
-    "B": "55 % não confere: passa dos 50 % de sair cara, e sem cara não há sobremesa; a chance de chocolate não pode ser maior que 50 %.",
-    "C": "37 % não confere: passa dos 20 % de sortear chocolate mesmo para quem já tirou cara; a chance total tem de ser menor que isso.",
+    "B": "55 % não sai de conta com os dados. O engano que chega perto é somar as etapas (1/2 + 1/5 = 70 %). Teste: sem cara não há sobremesa, então a chance de chocolate não passa de 50 %.",
+    "C": "37 % não sai de conta com os dados. Os enganos que chegam perto são somar as etapas (70 %) ou esquecer a moeda (20 %). Teste: mesmo quem já tirou cara tem só 20 % de ganhar chocolate; a chance total tem de ser menor que 20 %.",
     "D": "20 % sai de considerar só o sorteio do sabor, 1/5. Esquece que antes é preciso sair cara."
    },
-   "armadilha": "\"E\" em sequência multiplica: somar 1/2 com 1/5 dá uma chance maior que a de cada etapa, o que é impossível.",
+   "armadilha": "Somar as chances das duas etapas: 1/2 + 1/5 = 0,7 = 70 %, alternativa A. Etapas que precisam acontecer juntas se multiplicam.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de tirar cara e depois ganhar o sabor chocolate.",
@@ -702,16 +691,16 @@
   ],
   "quadro": [
    {
-    "linha": "P(cara) = 1/2 | P(chocolate) = 1/5",
-    "nota": "chance de cada etapa"
+    "linha": "P(cara) = 1/2",
+    "nota": "moeda"
    },
    {
-    "linha": "1/2 · 1/5 = 1/10",
+    "linha": "P(chocolate) = 1/5",
+    "nota": "sabor"
+   },
+   {
+    "linha": "1/2 × 1/5 = 1/10 = 10/100 = 10 %",
     "nota": "multiplicar as etapas"
-   },
-   {
-    "linha": "1/10 = 10 %",
-    "nota": "em porcentagem"
    }
   ],
   "visual": null,
@@ -724,7 +713,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdc90d2d6": {
   "n": "20",
@@ -740,7 +732,7 @@
     "texto": "Cada alternativa é uma afirmação para testar com os números escritos sobre as colunas. \"Mais que duplicou\" quer dizer que o valor final passou do dobro do inicial. Taxa de crescimento compara quanto o valor aumentou em relação ao que havia; duas taxas só são iguais se a razão entre os meses for a mesma.",
     "formulas": [
      "mais que duplicou: final > 2 × inicial",
-     "média = soma ÷ quantidade de meses"
+     "média = soma/quantidade de meses"
     ],
     "simbolos": [
      [
@@ -759,32 +751,32 @@
     },
     {
      "faz": "Compare dezembro com o dobro de outubro",
-     "conta": "2 × 116,9 = 233,8 → 275,3 > 233,8",
+     "conta": "2 × 116,9 = 233,8 | 275,3 > 233,8",
      "porque": "Para mais que duplicar, dezembro tem de passar de duas vezes o valor de outubro. Passa: a razão é 275,3/116,9 ≈ 2,36.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a média de maio a agosto",
-     "conta": "(35,3 + 15,0 + 4,6 + 13,1)/4 → 68/4 = 17 mm < 48,3 mm",
+     "conta": "(35,3 + 15,0 + 4,6 + 13,1)/4 → 68/4 = 17 | 17 < 48,3",
      "porque": "A média dos quatro meses secos fica bem abaixo dos 48,3 mm de setembro, então a alternativa A cai.",
      "tipo": "eliminar"
     },
     {
      "faz": "Marque a alternativa que se confirmou",
-     "conta": "275,3 > 2 × 116,9 → alternativa E",
-     "porque": "Só a afirmação de que a precipitação mais que duplicou de outubro para dezembro resiste ao teste com os números do gráfico.",
+     "conta": "",
+     "porque": "Só a afirmação de que a precipitação mais que duplicou de outubro para dezembro resiste ao teste com os números do gráfico: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — a precipitação mais que duplicou de outubro para dezembro",
    "checagem": "Pelo aumento: de outubro para dezembro a chuva subiu 275,3 − 116,9 = 158,4 mm, mais que os 116,9 mm de outubro. Aumentar mais que o próprio valor inicial é o mesmo que passar do dobro.",
    "erradas": {
-    "A": "A não confere: a média de maio a agosto é (35,3 + 15,0 + 4,6 + 13,1)/4 = 17 mm, menor que os 48,3 mm de setembro.",
-    "B": "B não confere: de outubro para novembro a chuva multiplica por 209,2/116,9 ≈ 1,79 (+79%); de novembro para dezembro, por 275,3/209,2 ≈ 1,32 (+32%). As taxas são diferentes.",
-    "C": "C não confere: de janeiro a março a chuva cai 254,4 − 210,8 = 43,6 mm; de outubro a dezembro sobe 158,4 mm. Uma é queda e a outra é alta.",
-    "D": "D não confere: a metade de março é 210,8/2 = 105,4 mm, e abril tem 98,6 mm. Abril fica abaixo da metade."
+    "A": "Quem soma os quatro meses (35,3 + 15,0 + 4,6 + 13,1 = 68 mm) e compara com setembro acha que supera os 48,3 mm. Mas a média é a soma dividida pelos 4 meses: 68/4 = 17 mm, menor que os 48,3 mm de setembro.",
+    "B": "De outubro para novembro a chuva é multiplicada por 209,2/116,9 ≈ 1,79, um aumento de 79%; de novembro para dezembro, por 275,3/209,2 ≈ 1,32, um aumento de 32%. As taxas são diferentes.",
+    "C": "De janeiro a março a chuva cai 254,4 − 210,8 = 43,6 mm; de outubro a dezembro ela sobe 275,3 − 116,9 = 158,4 mm. Uma é queda e a outra é alta, de tamanhos diferentes.",
+    "D": "No gráfico a coluna de abril parece ter metade da altura da de março, mas a metade de 210,8 é 210,8/2 = 105,4 mm, e abril tem 98,6 mm: fica abaixo da metade."
    },
-   "armadilha": "Olhar só a altura das colunas e não fazer a conta: B e D parecem plausíveis no olho, mas os números as derrubam.",
+   "armadilha": "Confiar na altura das colunas: abril parece metade de março e leva à alternativa D, mas a metade de 210,8 é 105,4 mm e abril tem 98,6 mm.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação verdadeira sobre a chuva mensal do gráfico.",
@@ -805,15 +797,15 @@
    },
    {
     "linha": "275,3 > 233,8",
-    "nota": "dezembro passa do dobro: E é verdadeira"
+    "nota": "dezembro passa do dobro"
    },
    {
-    "linha": "(35,3 + 15,0 + 4,6 + 13,1)/4 = 68/4 = 17",
+    "linha": "(35,3 + 15,0 + 4,6 + 13,1)/4 → 68/4 = 17",
     "nota": "média de maio a agosto"
    },
    {
     "linha": "17 < 48,3",
-    "nota": "A é falsa"
+    "nota": "abaixo de setembro"
    }
   ],
   "visual": null,
@@ -826,7 +818,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd5d353bc": {
   "n": "14",
@@ -858,8 +853,8 @@
    "passos": [
     {
      "faz": "Monte a média com os pesos",
-     "conta": "(2·4 + 3·4 + 3·4 + 2·N4)/10 ≥ 5",
-     "porque": "Os três primeiros bimestres tiveram nota 4,0, e a soma dos pesos 2 + 3 + 3 + 2 é 10.",
+     "conta": "(2 × 4 + 3 × 4 + 3 × 4 + 2 × N4)/10 ≥ 5",
+     "porque": "Na média ponderada, cada nota é multiplicada pelo peso do seu bimestre (quadro da questão: 2, 3, 3 e 2) e a soma é dividida pela soma dos pesos, 2 + 3 + 3 + 2 = 10. Os três primeiros bimestres tiveram nota 4,0; N4 é a nota do 4º, e aprovar exige média de pelo menos 5,0.",
      "tipo": "calcular"
     },
     {
@@ -876,20 +871,19 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "nota mínima 9,0 → alternativa B",
-     "porque": "9,0 é o menor valor que leva a média a 5,0.",
+     "porque": "A menor nota que aprova é 9,0: com ela a média fica exatamente 5,0. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 9,0",
-   "checagem": "Substitua: (8 + 12 + 12 + 2·9)/10 = 50/10 = 5,0. Com 8,0 a média seria 48/10 = 4,8, reprovado. Fecha.",
+   "checagem": "Substitua: (8 + 12 + 12 + 2 × 9)/10 = 50/10 = 5,0. Com 8,0 a média seria 48/10 = 4,8, reprovado. Fecha.",
    "erradas": {
     "A": "10,0 aprova, mas não é o mínimo: (32 + 20)/10 = 5,2, acima de 5,0.",
     "C": "8,0 sai de ignorar os pesos: (4 + 4 + 4 + N4)/4 = 5 dá N4 = 8. Com os pesos, a média fica (32 + 16)/10 = 4,8.",
     "D": "7,0 não confere: (32 + 14)/10 = 4,6, abaixo de 5,0.",
     "E": "6,0 não confere: (32 + 12)/10 = 4,4, abaixo de 5,0."
    },
-   "armadilha": "Fazer média simples das quatro notas: os bimestres do meio pesam 3, e o 4º só pesa 2, por isso a nota exigida sobe para 9.",
+   "armadilha": "Fazer a média simples das quatro notas: (4 + 4 + 4 + N4)/4 = 5 dá 8,0, alternativa C. Com os pesos, o 4º bimestre pesa só 2 e a nota exigida sobe para 9,0.",
    "alerta": "",
    "essencial": {
     "pede": "A menor nota no 4º bimestre que leva a média ponderada a 5,0.",
@@ -905,19 +899,19 @@
   ],
   "quadro": [
    {
-    "linha": "(2·4 + 3·4 + 3·4 + 2·N4)/10 = 5",
-    "nota": "média ponderada igual a 5"
+    "linha": "(2 × 4 + 3 × 4 + 3 × 4 + 2 × N4)/10 ≥ 5",
+    "nota": "média ponderada de pelo menos 5"
    },
    {
-    "linha": "32 + 2N4 = 50",
+    "linha": "32 + 2N4 ≥ 50",
     "nota": "o 10 passa multiplicando"
    },
    {
-    "linha": "2N4 = 18",
+    "linha": "2N4 ≥ 18",
     "nota": "o 32 passa subtraindo"
    },
    {
-    "linha": "N4 = 18/2 = 9",
+    "linha": "N4 ≥ 18/2 = 9",
     "nota": "o 2 passa dividindo"
    }
   ],
@@ -931,7 +925,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7f997dda": {
   "n": "25",
@@ -944,9 +941,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Leia no gráfico os quatro preços de cada produto e calcule duas medidas: a média (soma ÷ 4) e a mediana (ordene e tire a média dos dois do meio, porque são 4 valores). As alternativas não têm escala: o que decide é onde média e mediana coincidem e qual fica acima da outra em cada produto.",
+    "texto": "Leia no gráfico os quatro preços de cada produto e calcule duas medidas: a média (soma/4) e a mediana (ordene e tire a média dos dois do meio, porque são 4 valores). As alternativas não têm escala: o que decide é onde média e mediana coincidem e qual fica acima da outra em cada produto.",
     "formulas": [
-     "média = soma dos 4 preços ÷ 4",
+     "média = soma dos 4 preços/4",
      "mediana de 4 valores = média dos dois centrais, depois de ordenar"
     ],
     "simbolos": [
@@ -970,38 +967,38 @@
     },
     {
      "faz": "Calcule a média de cada produto",
-     "conta": "I: (10 + 8 + 10 + 4)/4 = 32/4 = 8 | II: 28/4 = 7 | III: 38/4 = 9,5",
+     "conta": "I: (10 + 8 + 10 + 4)/4 = 32/4 = 8 | II: (8 + 6 + 4 + 10)/4 = 28/4 = 7 | III: (12 + 10 + 8 + 8)/4 = 38/4 = 9,5",
      "porque": "A média soma os quatro preços e divide por 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a mediana de cada produto",
-     "conta": "I: 4, 8, 10, 10 → (8 + 10)/2 = 9 | II: 4, 6, 8, 10 → 7 | III: 8, 8, 10, 12 → 9",
-     "porque": "Com 4 valores, ordene e faça a média dos dois do meio.",
+     "conta": "I: 4, 8, 10, 10 → (8 + 10)/2 = 9 | II: 4, 6, 8, 10 → (6 + 8)/2 = 7 | III: 8, 8, 10, 12 → (8 + 10)/2 = 9",
+     "porque": "Mediana é o valor do meio da lista em ordem. Com 4 valores, ordene e faça a média dos dois do meio.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare média e mediana",
-     "conta": "I: mediana 9 > média 8 | II: iguais (7) | III: média 9,5 > mediana 9",
-     "porque": "No gráfico certo, a mediana fica acima em I, as duas se encontram em II, e a média fica acima em III.",
+     "conta": "I: 9 > 8 | II: 7 = 7 | III: 9,5 > 9",
+     "porque": "Em I a mediana (9) passa a média (8); em II as duas valem 7; em III a média (9,5) passa a mediana (9). No gráfico certo, a mediana fica acima em I, as duas se encontram em II e a média fica acima em III.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "só a B tem esse desenho → alternativa B",
-     "porque": "Na B as linhas se tocam em II, o triângulo (mediana) fica acima em I e o círculo (média) acima em III, e II é o ponto mais baixo das duas.",
+     "conta": "",
+     "porque": "Na alternativa B as linhas se tocam em II, o triângulo (mediana) fica acima em I e o círculo (média) acima em III, e II é o ponto mais baixo das duas.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — o gráfico em que média e mediana se encontram no produto II, com a mediana acima no I e a média acima no III",
    "checagem": "Confira a altura relativa: os dois valores do produto II (7) são os menores de todos, e na B o encontro em II é mesmo o ponto mais baixo; o maior valor é a média do III (9,5), o ponto mais alto da B.",
    "erradas": {
-    "A": "A não confere: nela a mediana fica acima da média nos três produtos e as linhas nunca se tocam, mas no II as duas valem 7 e no III a média (9,5) supera a mediana (9).",
-    "C": "C não confere: em II a mediana aparece abaixo da média, mas as duas valem 7.",
-    "D": "D não confere: o encontro em II aparece como ponto mais alto, mas 7 é o menor valor de todos.",
-    "E": "E não confere: em III a mediana aparece acima da média, mas a média (9,5) é maior que a mediana (9)."
+    "A": "No gráfico da alternativa A, a mediana fica acima da média nos três produtos e as linhas não se tocam. Mas no produto II as duas valem 7 (média 28/4 = 7 e mediana (6 + 8)/2 = 7), e no III a média, 38/4 = 9,5, passa a mediana, 9.",
+    "C": "Vem de tirar a mediana sem ordenar os preços. No produto II, na ordem A, B, C, D (8, 6, 4, 10), os do meio são 6 e 4 e dão 5, abaixo da média 7: é o desenho da alternativa C. Ordenados (4, 6, 8, 10), os do meio são 6 e 8, e a mediana é 7, igual à média.",
+    "D": "No gráfico da alternativa D, média e mediana se encontram em II no ponto mais alto. Mas em II as duas valem 7, o menor valor de todos: em I são 8 e 9, e em III, 9,5 e 9.",
+    "E": "No gráfico da alternativa E, no produto III a mediana aparece acima da média. Mas a média do III é 38/4 = 9,5 e a mediana é (8 + 10)/2 = 9: a média fica acima."
    },
-   "armadilha": "Calcular a mediana de 4 valores sem ordenar, ou pegar só um valor do meio: com 4 preços, é a média dos dois centrais.",
+   "armadilha": "Tirar a mediana sem ordenar os preços: no produto II, os do meio na ordem A, B, C, D são 6 e 4, mediana 5 abaixo da média 7, que é o gráfico da alternativa C. Ordenados (4, 6, 8, 10), a mediana é (6 + 8)/2 = 7, igual à média.",
    "alerta": "",
    "essencial": {
     "pede": "O gráfico que mostra a média e a mediana dos preços de cada produto.",
@@ -1017,20 +1014,12 @@
   ],
   "quadro": [
    {
-    "linha": "I: 32/4 = 8 | II: 28/4 = 7 | III: 38/4 = 9,5",
+    "linha": "I: (10 + 8 + 10 + 4)/4 = 32/4 = 8 | II: (8 + 6 + 4 + 10)/4 = 28/4 = 7 | III: (12 + 10 + 8 + 8)/4 = 38/4 = 9,5",
     "nota": "médias"
    },
    {
-    "linha": "I: (8 + 10)/2 = 9",
-    "nota": "mediana do I, valores ordenados"
-   },
-   {
-    "linha": "II: (6 + 8)/2 = 7",
-    "nota": "mediana do II"
-   },
-   {
-    "linha": "III: (8 + 10)/2 = 9",
-    "nota": "mediana do III"
+    "linha": "I: 4, 8, 10, 10 → (8 + 10)/2 = 9 | II: 4, 6, 8, 10 → (6 + 8)/2 = 7 | III: 8, 8, 10, 12 → (8 + 10)/2 = 9",
+    "nota": "medianas, valores ordenados"
    },
    {
     "linha": "I: 9 > 8 | II: 7 = 7 | III: 9,5 > 9",
@@ -1047,7 +1036,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf2a5ac88": {
   "n": "24",
@@ -1192,26 +1184,20 @@
    "passos": [
     {
      "faz": "Leia o quadro e os pesos",
-     "conta": "Anápolis: 7, 2, 2 | Atlético-GO: 5, 4, 2 | Vila Nova: 6, 4, 1 | pesos: 3, 1, 0",
-     "porque": "Cada linha traz V, E e D; a matriz dá os pontos de cada resultado na mesma ordem.",
+     "conta": "Anápolis: 7, 2, 2 | Atlético GO: 5, 4, 2 | Vila Nova: 6, 4, 1 | pesos: 3, 1, 0",
+     "porque": "Cada linha do quadro traz V, E e D; a matriz (3 1 0) dá os pontos de cada resultado na mesma ordem.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a pontuação de cada clube",
-     "conta": "Anápolis: 3·7 + 1·2 + 0·2 = 21 + 2 = 23 ; Atlético-GO: 3·5 + 1·4 + 0·2 = 15 + 4 = 19 ; Vila Nova: 3·6 + 1·4 + 0·1 = 18 + 4 = 22",
+     "conta": "Anápolis: 3 × 7 + 1 × 2 + 0 × 2 = 23 | Atlético GO: 3 × 5 + 1 × 4 + 0 × 2 = 19 | Vila Nova: 3 × 6 + 1 × 4 + 0 × 1 = 22",
      "porque": "É o produto de cada linha pela matriz de pesos: posição com posição, e depois soma. Derrota não dá ponto.",
      "tipo": "calcular"
     },
     {
      "faz": "Ordene em ordem decrescente",
-     "conta": "23, 19, 22 → 23 > 22 > 19 → 23, 22, 19",
-     "porque": "O comando pede as pontuações da maior para a menor, não na ordem do quadro.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "23, 22, 19 → alternativa D",
-     "porque": "É a única lista com as três pontuações em ordem decrescente.",
+     "conta": "23 > 22 > 19",
+     "porque": "O comando pede as pontuações da maior para a menor, não na ordem do quadro. A lista 23, 22, 19 é a da alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1221,9 +1207,9 @@
     "A": "18, 10, 5 sai de somar as colunas do quadro sem usar a matriz: vitórias 7 + 5 + 6 = 18, empates 2 + 4 + 4 = 10, derrotas 2 + 2 + 1 = 5.",
     "B": "27, 10, 7 não confere: com 3 por vitória e 1 por empate, o maior total possível é o de Anápolis, 23, e todo clube tem ao menos 5 vitórias, ou seja, 15 pontos ou mais.",
     "C": "29, 29, 25 não confere: todas passam de 23, o máximo do quadro com os pesos 3, 1 e 0.",
-    "E": "30, 27, 27 sai de dar 3 pontos também ao empate: Vila Nova 3·6 + 3·4 = 30, Anápolis 3·7 + 3·2 = 27, Atlético-GO 3·5 + 3·4 = 27."
+    "E": "30, 27, 27 sai de dar 3 pontos também ao empate: Vila Nova 3 × 6 + 3 × 4 = 30, Anápolis 3 × 7 + 3 × 2 = 27, Atlético GO 3 × 5 + 3 × 4 = 27."
    },
-   "armadilha": "A matriz dá o peso de cada resultado: empate vale 1, não 3, e a resposta vem em ordem decrescente, não na ordem do quadro.",
+   "armadilha": "Dar 3 pontos também ao empate: Vila Nova 3 × 6 + 3 × 4 = 30 e Anápolis e Atlético GO 27, a alternativa E. Pela matriz (3 1 0), empate vale 1.",
    "alerta": "",
    "essencial": {
     "pede": "As pontuações dos três clubes, da maior para a menor, com 3 pontos por vitória, 1 por empate e 0 por derrota.",
@@ -1239,15 +1225,15 @@
   ],
   "quadro": [
    {
-    "linha": "Anápolis: 3·7 + 1·2 + 0·2 = 23",
+    "linha": "Anápolis: 3 × 7 + 1 × 2 + 0 × 2 = 23",
     "nota": "linha vezes os pesos 3, 1, 0"
    },
    {
-    "linha": "Atlético-GO: 3·5 + 1·4 + 0·2 = 19",
+    "linha": "Atlético GO: 3 × 5 + 1 × 4 + 0 × 2 = 19",
     "nota": "mesma conta"
    },
    {
-    "linha": "Vila Nova: 3·6 + 1·4 + 0·1 = 22",
+    "linha": "Vila Nova: 3 × 6 + 1 × 4 + 0 × 1 = 22",
     "nota": "mesma conta"
    },
    {
@@ -1265,7 +1251,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbbc2921b": {
   "n": "26",
@@ -1281,7 +1270,7 @@
     "texto": "Quatro paralelas cortadas por duas transversais: os segmentos de uma transversal são proporcionais aos segmentos correspondentes da outra (Tales). Na figura, x, 6 e 12 estão na transversal da esquerda; y, z e 24 na da direita, entre as mesmas paralelas. Tales sozinho deixa x e y presos um ao outro; a progressão geométrica dá a equação que falta.",
     "formulas": [
      "Tales: x/y = 6/z = 12/24",
-     "PG de três termos: z² = y · 24"
+     "PG de três termos: z² = y × 24"
     ],
     "simbolos": [
      [
@@ -1302,44 +1291,44 @@
    "passos": [
     {
      "faz": "Emparelhe os segmentos correspondentes",
-     "conta": "r–s: x ↔ y | s–v: 6 ↔ z | v–w: 12 ↔ 24",
-     "porque": "Segmentos entre as mesmas duas paralelas são correspondentes; é entre eles que se monta a proporção de Tales.",
+     "conta": "entre r e s: x e y | entre s e v: 6 e z | entre v e w: 12 e 24",
+     "porque": "Teorema de Tales: retas paralelas (r, s, v, w) cortadas por duas transversais (as retas que as atravessam) dividem essas transversais em segmentos proporcionais. Correspondentes são os segmentos entre as mesmas duas paralelas: cada segmento da esquerda dividido pelo seu correspondente da direita dá sempre a mesma razão.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache z por Tales",
-     "conta": "6/z = 12/24 → 12z = 6 · 24 → z = 144/12 = 12",
-     "porque": "Nessa proporção z é a única incógnita.",
+     "conta": "6/z = 12/24 → 12z = 6 × 24 → 12z = 144 → z = 144/12 = 12",
+     "porque": "12/24 usa as duas medidas conhecidas, entre v e w; igualada a 6/z, a razão entre s e v, deixa z como única incógnita. Multiplique cruzado: numerador de uma fração vezes o denominador da outra.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache y pela PG",
-     "conta": "z² = y · 24 → 144 = 24y → y = 144/24 = 6",
-     "porque": "Em PG de três termos, o termo do meio ao quadrado é o produto dos extremos.",
+     "conta": "z² = y × 24 → 12² = 24y → 144 = 24y → y = 144/24 = 6",
+     "porque": "PG (progressão geométrica) é a sequência em que cada termo é o anterior vezes o mesmo número, a razão. Em y, z, 24, nessa ordem, z/y = 24/z; multiplicando cruzado, z² = y × 24 (o termo do meio ao quadrado é o produto dos extremos).",
      "tipo": "calcular"
     },
     {
      "faz": "Ache x por Tales",
-     "conta": "x/y = 12/24 → x/6 = 1/2 → x = 6/2 = 3",
-     "porque": "Com y conhecido, a razão do feixe dá x.",
+     "conta": "x/6 = 12/24 → x/6 = 1/2 → x = 6/2 = 3",
+     "porque": "x e y = 6 estão entre r e s, então são correspondentes e têm a mesma razão de Tales, 12/24 = 1/2. Multiplicando os dois lados por 6, x = 6/2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some e marque",
-     "conta": "x + y + z = 3 + 6 + 12 = 21 → alternativa C",
-     "porque": "A pergunta é a soma das três medidas.",
+     "faz": "Some as três medidas",
+     "conta": "x + y + z = 3 + 6 + 12 = 21",
+     "porque": "A pergunta é o valor de x + y + z: 21, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 21",
    "checagem": "Confira as duas condições juntas: 6, 12, 24 é PG de razão 2, e as razões 3/6, 6/12 e 12/24 valem todas 1/2. Os segmentos da direita são o dobro dos da esquerda, como exige Tales.",
    "erradas": {
-    "A": "19 não confere: com y = 6 e z = 12 exigiria x = 1, e 1/6 não é igual a 6/12.",
-    "B": "20 não confere: com y = 6 e z = 12 exigiria x = 2, e 2/6 não é igual a 6/12.",
-    "D": "22 não confere: com y = 6 e z = 12 exigiria x = 4, e 4/6 não é igual a 6/12.",
-    "E": "23 não confere: com y = 6 e z = 12 exigiria x = 5, e 5/6 não é igual a 6/12."
+    "A": "A soma 19 pede x = 19 − 6 − 12 = 1, com z = 12 (Tales) e y = 6 (PG). Mas Tales exige x/6 = 12/24 = 1/2, ou seja x = 3, e a soma é 21.",
+    "B": "A soma 20 pede x = 20 − 6 − 12 = 2, com z = 12 (Tales) e y = 6 (PG). Mas Tales exige x/6 = 12/24 = 1/2, ou seja x = 3, e a soma é 21.",
+    "D": "A soma 22 pede x = 22 − 6 − 12 = 4, com z = 12 (Tales) e y = 6 (PG). Mas Tales exige x/6 = 12/24 = 1/2, ou seja x = 3, e a soma é 21.",
+    "E": "A soma 23 pede x = 23 − 6 − 12 = 5, com z = 12 (Tales) e y = 6 (PG). Mas Tales exige x/6 = 12/24 = 1/2, ou seja x = 3, e a soma é 21."
    },
-   "armadilha": "Tales sozinho não fecha: x e y são ambos desconhecidos, e só a PG dá y para depois achar x.",
+   "armadilha": "Tales sozinho não fecha: dá z = 12, mas deixa x e y presos um ao outro (x = y/2), e a soma poderia ter vários valores. É a PG y, z, 24 que dá 12² = 24y, ou seja y = 6; daí x = 3 e a soma 21.",
    "alerta": "",
    "essencial": {
     "pede": "A soma x + y + z num feixe de paralelas em que y, z e 24 formam PG.",
@@ -1350,20 +1339,20 @@
   "caminhos": [
    {
     "nome": "razão do feixe",
-    "ideia": "24 ÷ 12 = 2: cada segmento da direita é o dobro do da esquerda, então z = 12; a PG de razão 2 que termina em 24 começa em 6, e x = 6 ÷ 2 = 3."
+    "ideia": "24/12 = 2: cada segmento da direita é o dobro do da esquerda, então z = 12; a PG de razão 2 que termina em 24 começa em 6, e x = 6/2 = 3."
    }
   ],
   "quadro": [
    {
-    "linha": "6/z = 12/24 → z = 12",
-    "nota": "Tales no par sem outra incógnita"
+    "linha": "6/z = 12/24 → 12z = 6 × 24 → 12z = 144 → z = 144/12 = 12",
+    "nota": "Tales no par com uma incógnita só"
    },
    {
-    "linha": "12² = y · 24 → y = 6",
-    "nota": "termo médio da PG"
+    "linha": "z² = y × 24 → 12² = 24y → 144 = 24y → y = 144/24 = 6",
+    "nota": "termo do meio da PG"
    },
    {
-    "linha": "x/6 = 12/24 → x = 3",
+    "linha": "x/6 = 12/24 → x/6 = 1/2 → x = 6/2 = 3",
     "nota": "Tales de novo"
    },
    {
@@ -1381,6 +1370,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

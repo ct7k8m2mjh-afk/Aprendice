@@ -331,8 +331,8 @@
     "texto": "Diminuir 20% é multiplicar por 0,8 a cada 4 horas. A meia-vida é o tempo T em que o fator total chega a 1/2: 0,8^(T/4) = 1/2. Com log 2 = 0,30, log 0,8 = log 8 − log 10 = 0,90 − 1 = −0,10.",
     "formulas": [
      "redução de 20% = fator 0,8",
-     "C(t) = C₀ · 0,8^(t/4)",
-     "log 0,8 = 3 log 2 − 1"
+     "C(t) = C₀ × 0,8^(t/4)",
+     "log 0,8 = 3 × log 2 − 1"
     ],
     "simbolos": [
      [
@@ -349,38 +349,38 @@
    "passos": [
     {
      "faz": "Escreva o modelo",
-     "conta": "C(t) = C₀ · 0,8^(t/4)",
-     "porque": "A cada 4 horas a concentração é multiplicada por 1 − 0,20 = 0,8.",
+     "conta": "C(t) = C₀ × 0,8^(t/4)",
+     "porque": "C₀ é a concentração inicial e t/4 é o número de intervalos de 4 horas. A cada intervalo a concentração é multiplicada por 1 − 0,20 = 0,8.",
      "tipo": "localizar"
     },
     {
-     "faz": "Iguale a metade",
-     "conta": "0,8^(T/4) = 1/2 → (T/4) · log 0,8 = −log 2",
-     "porque": "Na meia-vida, C/C₀ = 1/2; aplicando log, o expoente desce.",
+     "faz": "Iguale à metade",
+     "conta": "0,8^(T/4) = 1/2 → (T/4) × log 0,8 = −log 2",
+     "porque": "Meia-vida T é o tempo em que C/C₀ = 1/2. log é o logaritmo na base 10; aplicando log nos dois lados, log aⁿ = n × log a desce o expoente, e log (1/2) = log 1 − log 2 = −log 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule log 0,8",
      "conta": "log 0,8 = log 8 − log 10 = 3 × 0,30 − 1 = −0,10",
-     "porque": "0,8 = 8/10 e log 8 = 3 log 2.",
+     "porque": "0,8 = 8/10 e log (a/b) = log a − log b; log 8 = log 2³ = 3 × log 2, log 10 = 1, e o enunciado dá log 2 = 0,30.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva para T",
-     "conta": "(T/4) × (−0,10) = −0,30 → T/4 = 3 → T = 3 × 4 = 12 h",
-     "porque": "O −0,10 que multiplica vai dividindo; o 4 que divide vai multiplicando.",
+     "conta": "(T/4) × (−0,10) = −0,30 → T/4 = 3 → T = 3 × 4 = 12",
+     "porque": "O −0,10 que multiplica passa dividindo; o 4 que divide passa multiplicando. Meia-vida de 12 horas: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — aproximadamente 12 horas",
    "checagem": "Faça a conta direto: 0,8³ = 0,512 ≈ 0,5. São 3 períodos de 4 horas, ou 12 horas, para cair à metade. Fecha.",
    "erradas": {
-    "A": "4 horas não confere: em 4 horas a concentração cai só 20%, e sobram 80%, não 50%.",
-    "B": "6 horas não confere: 0,8^(6/4) ≈ 0,72, ainda longe da metade.",
-    "C": "8 horas não confere: em 8 horas sobram 0,8² = 64%, não 50%.",
-    "D": "10 horas sai de somar 20% por período como se fosse linear: 50% ÷ 20% = 2,5 períodos × 4 h = 10 h."
+    "A": "4 horas sai de tomar o intervalo de 4 horas do enunciado como meia-vida. Mas em 4 horas a concentração cai só 20%: sobram 80%, não 50%.",
+    "B": "6 horas sai de usar −0,20 (a queda de 20%) no lugar de log 0,8: (T/4) × (−0,20) = −0,30 dá T = 6. Mas log 0,8 = 3 × 0,30 − 1 = −0,10, e com t = 6 sobram 0,8^(6/4) ≈ 0,72, longe da metade.",
+    "C": "8 horas sai de parar depois de 2 intervalos de 4 horas, achando que duas quedas de 20% já chegam perto da metade. Mas sobram 0,8² = 0,64 = 64%, não 50%; só com 3 intervalos, 0,8³ = 0,512 ≈ 0,5.",
+    "D": "10 horas sai de tratar a queda como linear, somando 20% por intervalo: 50/20 = 2,5 intervalos e 2,5 × 4 = 10 h. Mas a queda é sobre o que sobrou: cada intervalo multiplica por 0,8."
    },
-   "armadilha": "Tratar a queda de 20% como subtração fixa (20% + 20% + 10%), quando ela é multiplicação por 0,8 a cada período.",
+   "armadilha": "Tratar a queda de 20% como subtração fixa: 20% + 20% + 10% = 50% em 2,5 intervalos, ou 10 horas (alternativa D). A queda multiplica por 0,8 a cada 4 horas: 0,8³ = 0,512 ≈ 0,5, ou 12 horas.",
    "alerta": "",
    "essencial": {
     "pede": "A meia-vida do medicamento.",
@@ -400,27 +400,7 @@
     "nota": "meia-vida"
    },
    {
-    "linha": "(T/4) · log 0,8 = −log 2",
-    "nota": "log dos dois lados"
-   },
-   {
-    "linha": "(T/4) × (−0,10) = −0,30",
-    "nota": "log 0,8 = 0,90 − 1"
-   },
-   {
-    "linha": "T/4 = −0,30/(−0,10)",
-    "nota": "o −0,10 vai dividindo"
-   },
-   {
-    "linha": "T/4 = 3",
-    "nota": "divide"
-   },
-   {
-    "linha": "T = 3 × 4",
-    "nota": "o 4 que divide vai multiplicando"
-   },
-   {
-    "linha": "T = 12",
+    "linha": "T = 3 × 4 = 12",
     "nota": "horas"
    }
   ],
@@ -434,7 +414,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3ad7b81e": {
   "n": "72",
@@ -478,31 +461,31 @@
     {
      "faz": "Imponha o equilíbrio",
      "conta": "L = 0,75L + 12 → L − 0,75L = 12 → 0,25L = 12",
-     "porque": "No limite, a concentração não muda de uma dose para a outra; o 0,75L passa subtraindo.",
+     "porque": "L é o valor de que a concentração se aproxima. Perto de L, aplicar a regra quase não muda nada: o valor logo após uma dose e o da dose seguinte são ambos L. Por isso L entra dos dois lados da regra; o 0,75L passa subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole L",
-     "conta": "0,25L = 12 → L = 12/0,25 → L = 48",
-     "porque": "O 0,25 passa dividindo.",
+     "conta": "L = 12/0,25 → L = 48",
+     "porque": "O 0,25 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "logo após cada dose → 48 mg/L",
-     "porque": "A pergunta é a concentração logo após a dose, que é o L da regra.",
+     "conta": "",
+     "porque": "A pergunta é a concentração logo após a dose, que é o L da regra: 48 mg/L, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 48 mg/L",
    "checagem": "Pela soma de PG: logo após a n-ésima dose há 12 + 12 × 0,75 + 12 × 0,75² + ...; a soma infinita é 12/(1 − 0,75) = 12/0,25 = 48. Os primeiros valores, 12; 21; 27,75; 32,8..., sobem em direção a 48.",
    "erradas": {
-    "A": "A não confere: com 60, a dose seguinte daria 0,75 × 60 + 12 = 57, e não 60; o valor não se mantém.",
-    "C": "C sai de calcular o valor logo ANTES da dose: 0,75 × 48 = 36, que é o que sobra até a próxima dose.",
-    "D": "D não confere: com 32, a dose seguinte daria 0,75 × 32 + 12 = 36; ainda está subindo.",
-    "E": "E não confere: com 28, a dose seguinte daria 0,75 × 28 + 12 = 33; ainda está subindo."
+    "A": "60 não confere: com 60 logo após uma dose, a seguinte daria 0,75 × 60 + 12 = 57, e não 60; o valor não se mantém.",
+    "C": "36 é o valor logo antes da dose: 0,75 × 48 = 36, o que sobra até a próxima dose. O comando pede o valor logo após a dose: 36 + 12 = 48.",
+    "D": "32 não confere: com 32 logo após uma dose, a seguinte daria 0,75 × 32 + 12 = 36; a concentração ainda está subindo.",
+    "E": "28 não confere: com 28 logo após uma dose, a seguinte daria 0,75 × 28 + 12 = 33; a concentração ainda está subindo."
    },
-   "armadilha": "O comando pede o valor logo APÓS a dose (48), não logo antes dela (36).",
+   "armadilha": "Responder o valor logo antes da dose, 0,75 × 48 = 36, e marcar a alternativa C: o comando pede o valor logo após a dose, 48.",
    "alerta": "",
    "essencial": {
     "pede": "O valor limite da concentração logo após cada dose.",
@@ -548,7 +531,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8a332ad7": {
   "n": "76",
@@ -563,7 +549,7 @@
    "antes": {
     "texto": "A profundidade é a altura h de P em relação à reta AB. Como os dois segmentos estão do mesmo lado e os ângulos em A e B são internos do triângulo, o pé H da altura cai entre A e B e divide AB = 10 cm em duas partes. Em cada triângulo retângulo, a tangente liga h à parte da base: com tg 45° = 1 e tg 60° = √3, as duas partes ficam em função de h e somam 10.",
     "formulas": [
-     "tg = cateto oposto ÷ cateto adjacente",
+     "tg = cateto oposto/cateto adjacente",
      "AH + HB = AB = 10 cm"
     ],
     "simbolos": [
@@ -586,13 +572,13 @@
     {
      "faz": "Escreva AH em função de h",
      "conta": "tg 45° = h/AH → 1 = h/AH → AH = h",
-     "porque": "No triângulo retângulo AHP, o ângulo em A é 45°, a altura é o cateto oposto e AH o adjacente.",
+     "porque": "Baixe a perpendicular de P até a reta AB; o pé dela é H, e a profundidade é h = PH. No triângulo retângulo AHP, o ângulo em A é 45°, h é o cateto oposto e AH o adjacente (tangente = oposto/adjacente); tg 45° = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva HB em função de h",
      "conta": "tg 60° = h/HB → √3 = h/HB → HB = h/√3",
-     "porque": "No triângulo BHP, o ângulo em B é 60°; o HB que divide h passa multiplicando, e o √3 passa dividindo.",
+     "porque": "No triângulo BHP, o ângulo em B é 60°, h é o oposto e HB o adjacente, com tg 60° = √3. O HB que divide h passa multiplicando, e o √3 passa dividindo.",
      "tipo": "calcular"
     },
     {
@@ -603,26 +589,20 @@
     },
     {
      "faz": "Racionalize",
-     "conta": "h = 10√3(√3 − 1)/((√3 + 1)(√3 − 1)) → h = 10(3 − √3)/2 → h = 5(3 − √3)",
-     "porque": "Multiplicar em cima e embaixo por √3 − 1 deixa o denominador 3 − 1 = 2.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao pedido",
-     "conta": "h = 5(3 − √3) ≈ 6,34 cm → alternativa B",
-     "porque": "A profundidade é a própria altura h.",
+     "conta": "h = 10√3(√3 − 1)/((√3 + 1)(√3 − 1)) → h = 10(3 − √3)/2 → h = 5(3 − √3) ≈ 6,34 cm",
+     "porque": "Multiplicar em cima e embaixo por √3 − 1 deixa o denominador (√3)² − 1² = 3 − 1 = 2; em cima, 10√3 × √3 = 30 e 10√3 × (−1) = −10√3. A profundidade é h = 5(3 − √3) cm, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 5(3 − √3) cm",
-   "checagem": "Confira pela lei dos senos: o ângulo em P é 180° − 45° − 60° = 75°, então AP = 10 · sen 60°/sen 75° ≈ 8,97 cm, e h = AP · sen 45° ≈ 6,34 cm, o mesmo valor de 5(3 − √3).",
+   "checagem": "Confira pela lei dos senos: o ângulo em P é 180° − 45° − 60° = 75°, então AP = (10 × sen 60°)/sen 75° ≈ 8,97 cm, e h = AP × sen 45° ≈ 6,34 cm, o mesmo valor de 5(3 − √3).",
    "erradas": {
-    "A": "5(√3 − 1) sai de inverter a tangente em B: HB = h · √3, e h + h√3 = 10 dá h = 10/(√3 + 1) = 5(√3 − 1) ≈ 3,66 cm.",
+    "A": "5(√3 − 1) sai de inverter a tangente em B: HB = h × √3, e h + h√3 = 10 dá h = 10/(√3 + 1) = 5(√3 − 1) ≈ 3,66 cm.",
     "C": "5√3 não confere: com h ≈ 8,66 cm, AH = 8,66 e HB = 8,66/√3 = 5, somando cerca de 13,66 cm, e não 10 cm.",
     "D": "5(√3 + 1) não confere: com h ≈ 13,66 cm, AH = h já passaria dos 10 cm de AB, e o pé da altura fica entre A e B.",
     "E": "10(√3 − 1) não confere: com h ≈ 7,32 cm, AH + HB = 7,32 + 7,32/√3 ≈ 11,55 cm, e não 10 cm."
    },
-   "armadilha": "Em B a tangente é h/HB = √3, então HB = h/√3: inverter a razão leva a 5(√3 − 1).",
+   "armadilha": "Em B a tangente é h/HB = √3, então HB = h/√3: inverter a razão (HB = h × √3) leva a 5(√3 − 1), alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A distância de P à reta AB, com ângulos de 45° em A e 60° em B e AB = 10 cm.",
@@ -633,25 +613,37 @@
   "caminhos": [
    {
     "nome": "lei dos senos",
-    "ideia": "Ângulo em P = 75°; AP = 10 · sen 60°/sen 75° e h = AP · sen 45° = 5(3 − √3)."
+    "ideia": "Ângulo em P = 75°. AP = (10 × sen 60°)/sen 75° e h = AP × sen 45° = 5(3 − √3)."
    }
   ],
   "quadro": [
    {
-    "linha": "tg 45° = h/AH → AH = h",
+    "linha": "tg 45° = h/AH",
     "nota": "triângulo AHP"
    },
    {
-    "linha": "tg 60° = h/HB → HB = h/√3",
+    "linha": "AH = h",
+    "nota": "tg 45° = 1"
+   },
+   {
+    "linha": "tg 60° = h/HB",
     "nota": "triângulo BHP"
    },
    {
-    "linha": "h + h/√3 = 10 → h = 10√3/(√3 + 1)",
-    "nota": "AH + HB = AB; h em evidência"
+    "linha": "HB = h/√3",
+    "nota": "tg 60° = √3"
    },
    {
-    "linha": "h = 10√3(√3 − 1)/2 = 5(3 − √3)",
-    "nota": "racionaliza: (√3 + 1)(√3 − 1) = 2"
+    "linha": "h + h/√3 = 10",
+    "nota": "AH + HB = AB"
+   },
+   {
+    "linha": "h = 10√3/(√3 + 1)",
+    "nota": "h em evidência"
+   },
+   {
+    "linha": "h = 5(3 − √3) ≈ 6,34 cm",
+    "nota": "racionalizou: (√3 + 1)(√3 − 1) = 2"
    }
   ],
   "visual": null,
@@ -664,7 +656,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5596b367": {
   "n": "73",
@@ -679,8 +674,8 @@
    "antes": {
     "texto": "Toda seção plana de uma esfera é um círculo. O raio da esfera, o raio do círculo e a distância do centro ao plano formam um triângulo retângulo, com o raio da esfera na hipotenusa. A frase \"O centro da esfera está situado entre os dois planos\" decide a conta final: os planos ficam um de cada lado do centro, então as duas distâncias se somam.",
     "formulas": [
-     "área da seção = π·r² → r = √(área ÷ π)",
-     "R² = r² + d² → d = √(R² − r²)"
+     "área da seção = π × r², então r = √(área/π)",
+     "R² = r² + d², então d = √(R² − r²)"
     ],
     "simbolos": [
      [
@@ -701,20 +696,20 @@
    "passos": [
     {
      "faz": "Ache o raio de cada seção",
-     "conta": "π·r₁² = 2704π → r₁² = 2704 → r₁ = 52\nπ·r₂² = 625π → r₂² = 625 → r₂ = 25",
-     "porque": "O π aparece dos dois lados e se cancela; sobra o quadrado do raio de cada círculo.",
+     "conta": "π × r₁² = 2 704π → r₁² = 2 704 → r₁ = 52 | π × r₂² = 625π → r₂² = 625 → r₂ = 25",
+     "porque": "Cada seção plana da esfera é um círculo, e a área do círculo é π × r². O π aparece dos dois lados e se cancela; sobra o quadrado do raio. Como 52 × 52 = 2 704 e 25 × 25 = 625, os raios são 52 cm e 25 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Distância do centro à primeira seção",
-     "conta": "d₁² = 65² − 52² → d₁² = 1521 → d₁ = 39",
-     "porque": "O raio da esfera vai do centro até a borda da seção: é a hipotenusa do triângulo cujos catetos são r₁ e d₁.",
+     "conta": "R² = r₁² + d₁² → d₁² = 65² − 52² → d₁² = 4 225 − 2 704 → d₁² = 1 521 → d₁ = 39",
+     "porque": "O centro da esfera, o centro da seção e um ponto da borda da seção formam um triângulo retângulo: a hipotenusa é o raio da esfera, R = 65, e os catetos são r₁ e a distância d₁ do centro ao plano. Pelo teorema de Pitágoras, hipotenusa² = soma dos quadrados dos catetos. Como 39 × 39 = 1 521, d₁ = 39 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Distância do centro à segunda seção",
-     "conta": "d₂² = 65² − 25² → d₂² = 3600 → d₂ = 60",
-     "porque": "Mesmo triângulo, agora com o raio da segunda seção. A seção menor fica mais longe do centro.",
+     "conta": "d₂² = 65² − 25² → d₂² = 4 225 − 625 → d₂² = 3 600 → d₂ = 60",
+     "porque": "Mesmo triângulo, agora com o raio da segunda seção. Como 60 × 60 = 3 600, d₂ = 60 cm: a seção menor fica mais longe do centro.",
      "tipo": "calcular"
     },
     {
@@ -732,7 +727,7 @@
     "D": "39 cm é só a distância do centro à seção maior, d₁. Falta somar os 60 cm do outro lado do centro.",
     "E": "21 cm sai de subtrair, 60 − 39 = 21: valeria se os dois planos estivessem do mesmo lado do centro, o que o enunciado descarta."
    },
-   "armadilha": "Subtrair as distâncias (21 cm) como se os planos estivessem do mesmo lado do centro.",
+   "armadilha": "Subtrair as distâncias, 60 − 39 = 21 cm, como se os planos estivessem do mesmo lado do centro, leva à alternativa E; com o centro entre os planos, elas se somam: 99 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A distância entre dois planos paralelos que cortam uma esfera de raio 65 cm.",
@@ -748,23 +743,23 @@
   ],
   "quadro": [
    {
-    "linha": "r₁² = 2704 → r₁ = 52",
+    "linha": "π × r₁² = 2 704π → r₁² = 2 704 → r₁ = 52",
     "nota": "raio da 1ª seção"
    },
    {
-    "linha": "r₂² = 625 → r₂ = 25",
+    "linha": "π × r₂² = 625π → r₂² = 625 → r₂ = 25",
     "nota": "raio da 2ª seção"
    },
    {
-    "linha": "d₁² = 65² − 52² = 1521 → d₁ = 39",
+    "linha": "R² = r₁² + d₁² → d₁² = 65² − 52² → d₁² = 4 225 − 2 704 → d₁² = 1 521 → d₁ = 39",
     "nota": "Pitágoras na 1ª seção"
    },
    {
-    "linha": "d₂² = 65² − 25² = 3600 → d₂ = 60",
+    "linha": "d₂² = 65² − 25² → d₂² = 4 225 − 625 → d₂² = 3 600 → d₂ = 60",
     "nota": "Pitágoras na 2ª seção"
    },
    {
-    "linha": "d = 39 + 60 = 99",
+    "linha": "d = d₁ + d₂ → d = 39 + 60 → d = 99",
     "nota": "centro entre os planos: soma"
    }
   ],
@@ -778,7 +773,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1824a4f9": {
   "n": "75",
@@ -816,19 +814,19 @@
     {
      "faz": "Aplique a reflexão em x = 1",
      "conta": "(a, b) → (2 − a, b)",
-     "porque": "A distância até a reta x = 1 se mantém, do outro lado: a abscissa nova é 1 + (1 − a) = 2 − a.",
+     "porque": "A distância até a reta x = 1 se mantém, do outro lado: a abscissa nova (a coordenada x) é 1 + (1 − a) = 2 − a; o y não muda.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a rotação horária",
      "conta": "(2 − a, b) → (b, −(2 − a)) = (b, a − 2)",
-     "porque": "Girar 90° no sentido horário leva (x, y) em (y, −x): por exemplo, (0, 1) vai para (1, 0).",
+     "porque": "Girar 90° no sentido horário leva o norte ao leste, (0, 1) → (1, 0), e o leste ao sul, (1, 0) → (0, −1): o x novo é y e o y novo é −x.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale ao ponto final",
-     "conta": "(b, a − 2) = (−5, 1) → b = −5 e a = 3",
-     "porque": "Coordenada por coordenada: b = −5; a − 2 = 1, então a = 3.",
+     "conta": "(b, a − 2) = (−5, 1) → b = −5 | a − 2 = 1 → a = 1 + 2 → a = 3",
+     "porque": "Pontos iguais têm as coordenadas iguais, uma a uma: b = −5 e a − 2 = 1; o 2 passa para o outro lado somando.",
      "tipo": "calcular"
     },
     {
@@ -839,11 +837,11 @@
     }
    ],
    "resposta": "Alternativa E — antes do processamento, o ponto era (3, −5).",
-   "checagem": "Faça o caminho de ida com (3, −5): a reflexão em x = 1 dá (2 − 3, −5) = (−1, −5); a rotação horária dá (−5, −(−1)) = (−5, 1). É o ponto final dado.",
+   "checagem": "Faça o caminho de ida com (3, −5): a reflexão em x = 1 dá (2 − 3, −5) = (−1, −5). A rotação horária dá (−5, −(−1)) = (−5, 1), o ponto final dado.",
    "erradas": {
     "A": "(−3, 5) não confere: a reflexão dá (5, 5) e a rotação horária dá (5, −5), e não (−5, 1).",
     "B": "(−1, −5) sai de desfazer só a rotação: (−5, 1) girado 90° no anti-horário volta a (−1, −5). Falta desfazer a reflexão em x = 1, que leva a (3, −5).",
-    "C": "(1, 5) sai de girar no sentido anti-horário: com (x, y) → (−y, x), o ponto (1, 5) vai a (1, 5) e depois a (−5, 1). O enunciado pede rotação horária.",
+    "C": "Sai de girar no sentido anti-horário, com (x, y) → (−y, x): a reflexão em x = 1 deixa (1, 5) no lugar, porque o ponto está sobre essa reta, e o giro anti-horário leva (1, 5) a (−5, 1). Mas o enunciado pede rotação horária.",
     "D": "(5, −3) não confere: a reflexão dá (−3, −3) e a rotação horária dá (−3, 3), e não (−5, 1)."
    },
    "armadilha": "O sentido da rotação: com giro anti-horário a conta leva a (1, 5), alternativa C.",
@@ -857,7 +855,7 @@
   "caminhos": [
    {
     "nome": "desfazer de trás para frente",
-    "ideia": "Desfaça a rotação girando 90° no anti-horário: (−5, 1) → (−1, −5); desfaça a reflexão em x = 1: (2 − (−1), −5) = (3, −5)."
+    "ideia": "Desfaça a rotação girando 90° no anti-horário: (−5, 1) → (−1, −5). Desfaça a reflexão em x = 1: (2 − (−1), −5) = (3, −5)."
    }
   ],
   "quadro": [
@@ -866,11 +864,11 @@
     "nota": "reflexão em x = 1"
    },
    {
-    "linha": "(2 − a, b) → (b, a − 2)",
+    "linha": "(2 − a, b) → (b, −(2 − a)) = (b, a − 2)",
     "nota": "rotação horária de 90°"
    },
    {
-    "linha": "(b, a − 2) = (−5, 1) → b = −5, a = 3",
+    "linha": "(b, a − 2) = (−5, 1) → b = −5",
     "nota": "iguala ao ponto final"
    },
    {
@@ -893,7 +891,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P89960998": {
   "n": "80",
@@ -926,26 +927,26 @@
    "passos": [
     {
      "faz": "Conte os trios possíveis",
-     "conta": "C(9, 3) = (9 · 8 · 7)/(3 · 2 · 1) → 504/6 → 84",
-     "porque": "São 9 lâminas e o trio não tem ordem, então é combinação de 9 tomadas 3 a 3.",
+     "conta": "C(9, 3) = (9 × 8 × 7)/(3 × 2 × 1) = 504/6 = 84",
+     "porque": "São 9 lâminas e o trio não tem ordem: C(9, 3) conta os grupos de 3; 9 × 8 × 7 conta as escolhas em ordem, e dividir por 3 × 2 × 1 tira as 6 ordens de cada trio.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os pares do mesmo tipo",
-     "conta": "tipo A: C(3, 2) = 3 | tipo B: C(2, 2) = 1 → 3 + 1 = 4 pares",
+     "conta": "C(3, 2) = 3 | C(2, 2) = 1 | 3 + 1 = 4",
      "porque": "Mesmo tipo quer dizer duas do tipo A ou duas do tipo B; os dois casos não se misturam, então se somam.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte com a lâmina sem alteração",
-     "conta": "4 lâminas sem alteração × 4 pares → 16 trios favoráveis",
-     "porque": "Cada uma das 4 lâminas normais pode ir com cada um dos 4 pares: escolhas independentes se multiplicam.",
+     "conta": "4 × 4 = 16",
+     "porque": "Cada uma das 4 lâminas sem alteração pode ir com cada um dos 4 pares: escolhas independentes se multiplicam.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
-     "conta": "16/84 → (16 ÷ 4)/(84 ÷ 4) → 4/21",
-     "porque": "Probabilidade é favoráveis sobre possíveis; dividindo os dois por 4, a fração fica irredutível.",
+     "conta": "16/84 = 4/21",
+     "porque": "Probabilidade é favoráveis sobre possíveis; dividindo em cima e embaixo por 4: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -957,7 +958,7 @@
     "C": "2/7 sai de pegar o par de tipos diferentes: 4 × 3 × 2 = 24, e 24/84 = 2/7. A questão pede as duas do mesmo tipo.",
     "E": "10/21 sai de ignorar o \"mesmo tipo\": 4 × C(5, 2) = 40, e 40/84 = 10/21. Isso aceita também o par A com B."
    },
-   "armadilha": "\"Duas do mesmo tipo\" são dois casos (AA ou BB), e quem conta só um deles ou junta as cinco alteradas erra.",
+   "armadilha": "Contar só o par do tipo A, 4 × 3 = 12 e 12/84 = 1/7, leva à alternativa B: o par do tipo B também conta.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de o trio ter uma lâmina normal e duas alteradas do mesmo tipo.",
@@ -973,15 +974,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(9, 3) = 84",
+    "linha": "C(9, 3) = (9 × 8 × 7)/(3 × 2 × 1) = 504/6 = 84",
     "nota": "trios possíveis"
    },
    {
-    "linha": "C(3, 2) + C(2, 2) = 3 + 1 = 4",
+    "linha": "3 + 1 = 4",
     "nota": "pares do mesmo tipo"
    },
    {
-    "linha": "4 · 4 = 16",
+    "linha": "4 × 4 = 16",
     "nota": "com uma lâmina normal"
    },
    {
@@ -999,7 +1000,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc3456eed": {
   "n": "74",
@@ -1016,7 +1020,7 @@
     "formulas": [
      "C(t) = 5t + 10",
      "erro absoluto = |observado − estimado|",
-     "erro médio absoluto = soma dos erros absolutos ÷ número de medições"
+     "erro médio absoluto = (soma dos erros absolutos)/(número de medições)"
     ],
     "simbolos": [
      [
@@ -1038,13 +1042,13 @@
     {
      "faz": "Calcule o modelo em cada tempo",
      "conta": "C(0) = 10 | C(1) = 15 | C(2) = 20 | C(3) = 25 | C(4) = 30",
-     "porque": "Basta trocar t por 0, 1, 2, 3 e 4 em 5t + 10.",
+     "porque": "O modelo dá a concentração estimada: troque t por 0, 1, 2, 3 e 4 em C(t) = 5t + 10 (por exemplo, C(1) = 5 × 1 + 10 = 15).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule cada erro absoluto",
      "conta": "|9 − 10| = 1 | |17 − 15| = 2 | |18 − 20| = 2 | |27 − 25| = 2 | |29 − 30| = 1",
-     "porque": "O módulo tira o sinal: errar para cima ou para baixo conta como distância.",
+     "porque": "As barras | | indicam valor absoluto, o número sem o sinal (|9 − 10| = |−1| = 1). O erro absoluto é |observado − estimado|: errar para cima ou para baixo conta como distância.",
      "tipo": "calcular"
     },
     {
@@ -1055,30 +1059,24 @@
     },
     {
      "faz": "Divida pelo número de medições",
-     "conta": "8/5 → 1,6 mg/L",
-     "porque": "A média divide a soma pelas 5 medições.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1,6 mg/L → alternativa C",
-     "porque": "O pedido é o erro médio absoluto, e foi ele que a conta deu.",
+     "conta": "8/5 = 1,6",
+     "porque": "O erro médio absoluto é a média dos cinco erros: a soma dividida pelas 5 medições, 1,6 mg/L, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1,6 mg/L.",
    "checagem": "Sem o módulo, as diferenças observado − estimado são −1, 2, −2, 2, −1, que somam 0: é por isso que a definição usa o valor absoluto. Os tamanhos 1, 2, 2, 2, 1 têm média 8/5 = 1,6.",
    "erradas": {
-    "A": "A sai de elevar os erros ao quadrado: (1 + 4 + 4 + 4 + 1)/5 = 14/5 = 2,8, que é o erro quadrático médio, não o absoluto.",
-    "B": "B sai de dividir a soma por 4 em vez de 5: 8/4 = 2,0. São cinco medições.",
-    "D": "Não confere: para média 1,2 a soma dos erros teria de ser 6, mas três erros valem 2 e dois valem 1, somando 8.",
-    "E": "E sai de somar as diferenças com sinal: −1 + 2 − 2 + 2 − 1 = 0. O erro absoluto tira o sinal antes de somar."
+    "A": "2,8 sai de elevar os erros ao quadrado: (1 + 4 + 4 + 4 + 1)/5 = 14/5 = 2,8, que é o erro quadrático médio, não o absoluto.",
+    "B": "2,0 sai de dividir a soma por 4 em vez de 5: 8/4 = 2,0. São cinco medições (t = 0, 1, 2, 3 e 4).",
+    "D": "Erro médio 1,2 exigiria soma 1,2 × 5 = 6 nos cinco erros, mas eles são 1, 2, 2, 2 e 1, que somam 8.",
+    "E": "0 sai de somar as diferenças com sinal: −1 + 2 − 2 + 2 − 1 = 0. O erro absoluto tira o sinal antes de somar: 1 + 2 + 2 + 2 + 1 = 8."
    },
-   "armadilha": "Sem o valor absoluto, os erros para cima e para baixo se cancelam e a média dá 0.",
+   "armadilha": "Somar as diferenças com sinal, −1 + 2 − 2 + 2 − 1 = 0, e marcar a alternativa E: o erro absoluto tira o sinal de cada diferença antes de somar, e a soma é 8.",
    "alerta": "",
    "essencial": {
     "pede": "O erro médio absoluto do modelo C(t) = 5t + 10 nas cinco medições.",
-    "chave": "Erros |obs − C(t)| = 1, 2, 2, 2, 1; média = 8/5 = 1,6 mg/L.",
+    "chave": "Erros |obs − C(t)| = 1, 2, 2, 2, 1, e a média é 8/5 = 1,6 mg/L.",
     "cuidado": "Tire o sinal antes de somar e divida por 5."
    }
   },
@@ -1090,11 +1088,11 @@
   ],
   "quadro": [
    {
-    "linha": "C(t) = 5t + 10 → 10, 15, 20, 25, 30",
+    "linha": "C(0) = 10 | C(1) = 15 | C(2) = 20 | C(3) = 25 | C(4) = 30",
     "nota": "valores do modelo em t = 0 a 4"
    },
    {
-    "linha": "|9 − 10|, |17 − 15|, |18 − 20|, |27 − 25|, |29 − 30| = 1, 2, 2, 2, 1",
+    "linha": "|9 − 10| = 1 | |17 − 15| = 2 | |18 − 20| = 2 | |27 − 25| = 2 | |29 − 30| = 1",
     "nota": "erros absolutos"
    },
    {
@@ -1102,7 +1100,7 @@
     "nota": "somar"
    },
    {
-    "linha": "8/5 = 1,6 mg/L → C",
+    "linha": "8/5 = 1,6",
     "nota": "dividir pelas 5 medições"
    }
   ],
@@ -1116,6 +1114,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

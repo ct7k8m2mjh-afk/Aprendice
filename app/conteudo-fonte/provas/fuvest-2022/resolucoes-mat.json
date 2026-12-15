@@ -345,13 +345,13 @@
     {
      "faz": "Escreva o custo do n-ésimo metro",
      "conta": "aₙ = 1000 + (n − 1) × 200 = 800 + 200n",
-     "porque": "PA de primeiro termo 1000 e razão 200.",
+     "porque": "Os custos 1000, 1200, 1400, … formam uma PA (progressão aritmética: cada metro, 200 a mais) de primeiro termo 1000 e razão 200. Termo geral: aₙ = a₁ + (n − 1) × r, com n a profundidade em metros.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a soma",
      "conta": "(1000 + 800 + 200n) × n/2 = 48 600 → (900 + 100n) × n = 48 600",
-     "porque": "Soma dos n termos.",
+     "porque": "Soma da PA: (primeiro + último) × número de termos/2, porque o 1º com o último, o 2º com o penúltimo e assim por diante têm a mesma soma; o custo total dos n metros é 48 600.",
      "tipo": "calcular"
     },
     {
@@ -362,14 +362,14 @@
     },
     {
      "faz": "Resolva",
-     "conta": "n = (−9 + √(81 + 1944))/2 = (−9 + 45)/2 = 18",
-     "porque": "√2025 = 45; a raiz negativa não serve.",
+     "conta": "n = (−9 + √(81 + 1944))/2 = (−9 + √2025)/2 = (−9 + 45)/2 = 18",
+     "porque": "Fórmula de Bhaskara para n² + 9n − 486 = 0: n = (−b ± √(b² − 4ac))/(2a), com a = 1, b = 9 e c = −486; b² − 4ac = 81 + 1944 = 2025 e √2025 = 45. Com o sinal −, n = −27, profundidade negativa, que não serve.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "18 m → alternativa B",
-     "porque": "É a profundidade do poço.",
+     "conta": "",
+     "porque": "O poço tem 18 m de profundidade, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -381,7 +381,7 @@
     "D": "24 m não confere: o custo seria (900 + 2400) × 24 = R$ 79.200,00.",
     "E": "Você chega a n² + 9n − 486 = 0, mas troca o sinal de b na fórmula de Bhaskara: faz (9 + 45)/2 = 27. O certo é (−9 + 45)/2 = 18. O 27 é a raiz −27 sem o sinal. Profundidade negativa não serve."
    },
-   "armadilha": "Dividir o custo total pelo custo do primeiro metro, como se todos os metros custassem o mesmo.",
+   "armadilha": "Trocar o sinal de b na fórmula de Bhaskara: (9 + 45)/2 = 27, alternativa E. O certo é (−9 + 45)/2 = 18; a outra raiz, −27, é negativa e não serve.",
    "alerta": "",
    "essencial": {
     "pede": "A profundidade do poço.",
@@ -397,44 +397,20 @@
   ],
   "quadro": [
    {
-    "linha": "aₙ = 1000 + (n − 1) × 200",
+    "linha": "aₙ = 1000 + (n − 1) × 200 = 800 + 200n",
     "nota": "termo geral"
    },
    {
-    "linha": "aₙ = 800 + 200n",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "(1000 + 800 + 200n) × n/2 = 48600",
+    "linha": "(1000 + 800 + 200n) × n/2 = 48 600 → (900 + 100n) × n = 48 600",
     "nota": "soma da PA"
    },
    {
-    "linha": "(900 + 100n) × n = 48600",
-    "nota": "divide por 2"
-   },
-   {
-    "linha": "100n² + 900n − 48600 = 0",
-    "nota": "distribui"
-   },
-   {
-    "linha": "n² + 9n − 486 = 0",
+    "linha": "100n² + 900n − 48 600 = 0 → n² + 9n − 486 = 0",
     "nota": "divide por 100"
    },
    {
-    "linha": "n = (−9 + √(81 + 1944))/2",
-    "nota": "Bhaskara"
-   },
-   {
-    "linha": "n = (−9 + √2025)/2",
-    "nota": "soma"
-   },
-   {
-    "linha": "n = (−9 + 45)/2",
-    "nota": "√2025 = 45"
-   },
-   {
-    "linha": "n = 18",
-    "nota": "profundidade em m"
+    "linha": "n = (−9 + √(81 + 1944))/2 = (−9 + √2025)/2 = (−9 + 45)/2 = 18",
+    "nota": "Bhaskara, raiz positiva"
    }
   ],
   "visual": null,
@@ -447,7 +423,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P49424ade": {
   "n": "30",
@@ -471,19 +450,19 @@
     {
      "faz": "Sistema anterior",
      "conta": "3 letras e 4 números: 26³ × 10⁴",
-     "porque": "LLL-NNNN.",
+     "porque": "3 posições de letra (26 letras do alfabeto em cada) e 4 de algarismo (0 a 9: 10 em cada). Cada escolha combina com todas as outras, então se multiplicam; 26³ é 26 × 26 × 26 e 10⁴ é 10 × 10 × 10 × 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Mercosul",
      "conta": "4 letras e 3 números: 26⁴ × 10³",
-     "porque": "LLLNLNN.",
+     "porque": "4 posições de letra e 3 de algarismo; letras e números podem repetir, então cada posição mantém 26 ou 10 opções.",
      "tipo": "calcular"
     },
     {
      "faz": "Razão",
-     "conta": "(26⁴ × 10³)/(26³ × 10⁴) = 26/10 = 2,6 → alternativa C",
-     "porque": "Sobra uma letra a mais e um número a menos.",
+     "conta": "(26⁴ × 10³)/(26³ × 10⁴) = 26/10 = 2,6",
+     "porque": "\"Maior em quantas vezes\" é o novo dividido pelo antigo. 26⁴/26³ = 26 (sobra uma letra) e 10³/10⁴ = 1/10 (falta um algarismo): a razão é 26/10 = 2,6, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -495,11 +474,11 @@
     "D": "2,8 vezes não confere: a razão é 26/10 = 2,6.",
     "E": "Quem marca E vê que uma posição troca algarismo (10 opções) por letra (26 opções). Mas arredonda 26 para 30 e faz 30/10 = 3. A razão exata é 26/10 = 2,6. Não arredonde: as alternativas são próximas."
    },
-   "armadilha": "Somar opções em vez de multiplicar.",
+   "armadilha": "Arredondar a troca de um algarismo (10 opções) por uma letra (26 opções) para \"umas 3 vezes\" leva à alternativa E; a razão exata é 26/10 = 2,6.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas vezes o Mercosul supera o anterior.",
-    "chave": "26⁴ × 10³ ÷ (26³ × 10⁴) = 2,6.",
+    "chave": "(26⁴ × 10³)/(26³ × 10⁴) = 2,6.",
     "cuidado": "Cancele os fatores comuns."
    }
   },
@@ -533,7 +512,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P48325019": {
   "n": "5",
@@ -555,39 +537,39 @@
    "pista": "Para um mesmo F, qual das três retas fica mais à direita?",
    "passos": [
     {
-     "faz": "Teste D",
-     "conta": "na mesma altura F, a reta dos dias úteis (preta) está à direita das outras → mais energia → verdadeira",
-     "porque": "Retas pela origem com inclinações diferentes.",
-     "tipo": "calcular"
+     "faz": "Teste a alternativa D",
+     "conta": "",
+     "porque": "No gráfico, o eixo horizontal é a energia sísmica e o vertical é F, a fração de pessoas que saiu de casa. Triângulos e reta vermelha são domingos e feriados; quadrados e reta azul, sábados; círculos e reta preta, dias úteis. Para o mesmo F, trace uma linha horizontal: ela encontra primeiro a reta vermelha, depois a azul e por último a preta, a mais à direita, isto é, com mais energia. Com o mesmo número de pessoas saindo, os dias úteis têm energia maior ou igual: a alternativa D é verdadeira.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Teste A, B e C",
-     "conta": "A: há sábados perto de 470 (nm/s)² → falsa | B: há dias úteis com F ≈ 0,85, só 15% em casa → falsa | C: triângulos não passam de cerca de 360 (nm/s)², bem abaixo de 600 → falsa",
-     "porque": "Leitura dos pontos.",
+     "faz": "Teste as alternativas A, B e C",
+     "conta": "440 > 380 | 1 − 0,85 = 0,15 | 340 < 600",
+     "porque": "Alternativa A: há quadrados (sábados) perto de 440 (nm/s)², à direita da marca 379,6 do eixo, acima de 380. Alternativa B: há círculos (dias úteis) com F ≈ 0,85; os que ficaram em casa são 1 − 0,85 = 0,15, só 15%, menos de 20%. Alternativa C: o triângulo mais à direita fica perto de 340 (nm/s)², longe de 600. As três são falsas.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste E",
-     "conta": "reta dos sábados em 190: F ≈ 0,33, menos de 60% → falsa",
-     "porque": "Reta azul.",
+     "faz": "Teste a alternativa E",
+     "conta": "0,33 < 0,6",
+     "porque": "Sobre a marca 189,8 do eixo de energia (quase 190), a reta azul dos sábados está na altura F ≈ 0,33: cerca de 33% saíram, menos de 60%. A alternativa E é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue ao gabarito",
-     "conta": "D → alternativa D",
-     "porque": "Única que se infere.",
+     "conta": "",
+     "porque": "Só a alternativa D se infere do gráfico.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — Em dias úteis da semana, a energia sísmica média foi maior ou igual do que em sábados, domingos e feriados, para o mesmo número de pessoas que saiu de casa em um dia.",
    "checagem": "Pelas inclinações: a reta vermelha chega a F = 1 em cerca de 455, a azul em cerca de 600 e a preta passa de 759 com F < 1; quanto menor a inclinação, mais energia para o mesmo F.",
    "erradas": {
-    "A": "Há quadrados (sábados) com energia perto de 470 (nm/s)², acima de 380.",
-    "B": "Há dias úteis com F ≈ 0,85: só cerca de 15% ficaram em casa.",
-    "C": "Os triângulos (domingos e feriados) ficam abaixo de cerca de 360 (nm/s)², bem abaixo de 600.",
-    "E": "Na reta dos sábados, 190 (nm/s)² corresponde a F ≈ 0,33, não mais que 0,6."
+    "A": "Há quadrados (sábados) com energia perto de 440 (nm/s)², à direita da marca 379,6 do eixo: acima de 380.",
+    "B": "Quem marca esta alternativa lê F como a fração que ficou em casa: todos os círculos têm F acima de 0,4, e pareceria que mais de 20% ficaram em casa. Mas F é a fração que saiu: há dias úteis com F ≈ 0,85, em que só cerca de 15% ficaram em casa.",
+    "C": "Os triângulos (domingos e feriados) não passam de cerca de 340 (nm/s)², à esquerda da marca 379,6: bem abaixo de 600.",
+    "E": "Na reta dos sábados, sobre a marca 189,8 (quase 190) do eixo de energia, F ≈ 0,33: cerca de 33% saíram, não mais de 60%."
    },
-   "armadilha": "Ler F como a fração que ficou em casa: F é a fração que saiu.",
+   "armadilha": "Ler F como a fração que ficou em casa faz a alternativa B parecer certa (todos os dias úteis têm F acima de 0,4); F é a fração que saiu, e há dias úteis com F ≈ 0,85, só 15% em casa.",
    "alerta": "",
    "essencial": {
     "pede": "A inferência correta.",
@@ -603,16 +585,20 @@
   ],
   "quadro": [
    {
-    "linha": "F fixo",
-    "nota": "mesma altura"
+    "linha": "440 > 380",
+    "nota": "sábado acima de 380"
    },
    {
-    "linha": "preta à direita",
-    "nota": "dias úteis"
+    "linha": "1 − 0,85 = 0,15",
+    "nota": "dia útil com só 15% em casa"
    },
    {
-    "linha": "D",
-    "nota": "conclusão"
+    "linha": "340 < 600",
+    "nota": "domingos e feriados abaixo de 600"
+   },
+   {
+    "linha": "0,33 < 0,6",
+    "nota": "sábado com energia 190: só 33% saíram"
    }
   ],
   "visual": null,
@@ -625,7 +611,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc5100905": {
   "n": "33",
@@ -747,8 +736,8 @@
     },
     {
      "faz": "Escolher símbolos",
-     "conta": "9 e 6 e 5: linha de cima; 1 e 2: linha de baixo → alternativa A",
-     "porque": "9 = traço deitado com quatro em pé; 1 = um traço deitado; 6 = traço deitado com um em pé; 2 = dois traços deitados; 5 = cinco traços em pé.",
+     "conta": "9, 6 e 5: linha de cima | 1 e 2: linha de baixo",
+     "porque": "9 = traço deitado com quatro em pé; 1 = um traço deitado; 6 = traço deitado com um em pé; 2 = dois traços deitados; 5 = cinco traços em pé. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -760,7 +749,7 @@
     "D": "Usa a forma de baixo para o 9 e para o 6 e a de cima para o 1: trocou as linhas de cima e de baixo nessas posições.",
     "E": "Usa só a linha de baixo, inclusive no 5 das unidades."
    },
-   "armadilha": "Trocar as linhas: a de cima vale para as posições ímpares contadas a partir das unidades, à direita.",
+   "armadilha": "Usar a linha de cima da figura para todos os algarismos, sem olhar a posição: sai a alternativa C. O 1 (milhar) e o 2 (dezena) estão em posições pares, contadas a partir da unidade, e usam a linha de baixo, de traços deitados.",
    "alerta": "",
    "essencial": {
     "pede": "Símbolos de 91625.",
@@ -780,12 +769,12 @@
     "nota": "algarismos"
    },
    {
-    "linha": "ímpar, par, ímpar, par, ímpar",
-    "nota": "posições a partir da direita"
+    "linha": "9, 6 e 5: linha de cima",
+    "nota": "posições ímpares"
    },
    {
-    "linha": "cima, baixo, cima, baixo, cima",
-    "nota": "linhas"
+    "linha": "1 e 2: linha de baixo",
+    "nota": "posições pares"
    }
   ],
   "visual": null,
@@ -798,7 +787,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0043"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9d952b71": {
   "n": "41",
@@ -848,25 +840,19 @@
     {
      "faz": "Desfaça o logaritmo",
      "conta": "log10 (x1/x0) = 1 → x1/x0 = 10^1 = 10",
-     "porque": "Se o logaritmo na base 10 do quociente é 1, o quociente é 10 elevado a 1.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Passe da turbidez para as bactérias",
-     "conta": "bactérias ∝ x → aumento de 10 vezes → alternativa D",
-     "porque": "Quantidade diretamente proporcional à turbidez cresce pelo mesmo fator que ela.",
+     "porque": "Pela definição de logaritmo, se o log na base 10 do quociente é 1, o quociente é 10¹. Como a quantidade de bactérias é diretamente proporcional à turbidez, ela também fica 10 vezes maior: é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a população de bactérias ficou 10 vezes maior",
    "checagem": "Pelo valor de x em cada ponto: x0 = 10^(−1,3) ≈ 0,05 e x1 = 10^(−0,3) ≈ 0,5; 0,5 é dez vezes 0,05. Fecha.",
    "erradas": {
-    "A": "Quem marca A compara os tempos: t1 (perto de 220 min) é o dobro de t0 (perto de 110 min). Mas as bactérias seguem x. O eixo vertical mostra log de x: subir 1 ali é multiplicar x por 10.",
-    "B": "4 não confere: quadruplicar x faria log10 x subir log10 4 ≈ 0,60; o gráfico sobe 1 unidade inteira entre t0 e t1.",
-    "C": "5 não confere: multiplicar x por 5 faria log10 x subir log10 5 ≈ 0,70; a subida lida no gráfico é 1.",
-    "E": "100 não confere: multiplicar por 100 exigiria subir 2 unidades no eixo, de −1,3 até +0,7, acima do ponto mais alto da curva."
+    "A": "Quem marca a alternativa A compara os tempos: t1 (perto de 220 min) é o dobro de t0 (perto de 110 min). Mas as bactérias seguem x, e o eixo vertical mostra log10 x: subir 1 ali é multiplicar x por 10.",
+    "B": "4 sai de dividir os logaritmos em vez de subtrair: (−1,3)/(−0,3) ≈ 4,3. A diferença de logs é o log do quociente: −0,3 − (−1,3) = 1 = log10 (x1/x0), e x1/x0 = 10¹ = 10.",
+    "C": "5 não sai do gráfico: multiplicar x por 5 faria log10 x subir só log10 5 ≈ 0,7, e a curva sobe 1, de −1,3 a −0,3. O engano mais perto é ler mal o ponto de t1 na grade; com a subida de 1, o fator é 10¹ = 10.",
+    "E": "100 = 10² exigiria subir 2 unidades no eixo: sai de contar as duas marcas numeradas que a curva cruza entre t0 e t1 (−1,0 e −0,5) como se cada uma valesse 1. Cada marca vale 0,5; a subida é −0,3 − (−1,3) = 1, e 10¹ = 10."
    },
-   "armadilha": "O eixo é de log10 x: a subida de 1 unidade não é aumento de 1, e sim multiplicação por 10.",
+   "armadilha": "Olhar para os tempos e não para o eixo: t1 (cerca de 220 min) é o dobro de t0 (cerca de 110 min), e quem compara os tempos marca 2, a alternativa A. A população segue x, e no eixo de log10 x subir 1 unidade é multiplicar x por 10.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas vezes a população aumentou de t0 para t1.",
@@ -882,11 +868,11 @@
   ],
   "quadro": [
    {
-    "linha": "log10 x0 = −1,3 ; log10 x1 = −0,3",
+    "linha": "t0: log10 x0 = −1,3 | t1: log10 x1 = −0,3",
     "nota": "leitura do gráfico"
    },
    {
-    "linha": "log10 x1 − log10 x0 = −0,3 + 1,3 = 1",
+    "linha": "log10 x1 − log10 x0 = −0,3 − (−1,3) = 1",
     "nota": "diferença dos logaritmos"
    },
    {
@@ -912,7 +898,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0697c323": {
   "n": "37",
@@ -927,7 +916,7 @@
    "antes": {
     "texto": "O triângulo OAB tem dois lados fixos: OB = 2 (raio) e AB = 2. Só OA muda, conforme A anda pelo contorno do quadrado. A lei dos cossenos liga θ a OA, e o ângulo é máximo quando o cosseno é mínimo. A distância de O ao contorno de um quadrado de lado 1 vai de 1/2 (meio do lado) a √2/2 (vértice).",
     "formulas": [
-     "lei dos cossenos: AB² = OA² + OB² − 2 · OA · OB · cos θ",
+     "lei dos cossenos: AB² = OA² + OB² − 2 × OA × OB × cos θ",
      "θ maior ⇔ cos θ menor (θ entre 0° e 180°)"
     ],
     "simbolos": [
@@ -948,27 +937,27 @@
    "pista": "Escreva a lei dos cossenos no triângulo OAB com o lado oposto a θ: a única medida que varia é OA.",
    "passos": [
     {
-     "faz": "Monte a lei dos cossenos",
-     "conta": "AB² = d² + OB² − 2 · d · OB · cos θ → 4 = d² + 4 − 4d · cos θ",
-     "porque": "AB é o lado oposto ao ângulo θ; OB = 2 e AB = 2 são fixos, d = OA varia.",
+     "faz": "Monte a lei dos cossenos em OAB",
+     "conta": "AB² = d² + OB² − 2 × d × OB × cos θ → 4 = d² + 4 − 4d × cos θ",
+     "porque": "Chame OA de d, a única medida que muda quando A anda pelo contorno do quadrado. No triângulo OAB, AB = 2 é o lado de frente para θ, e θ fica entre OA = d e OB = 2 (raio). Com dois lados e o ângulo entre eles, a lei dos cossenos dá o terceiro lado.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o cosseno",
-     "conta": "4d · cos θ = d² → cos θ = d/4",
-     "porque": "Os 4 dos dois lados se cancelam, e divide-se tudo por 4d (d > 0).",
+     "conta": "4d × cos θ = d² → cos θ = d/4",
+     "porque": "Os 4 dos dois lados se cancelam; divide-se tudo por 4d (d > 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o menor OA possível",
-     "conta": "1/2 ≤ d ≤ √2/2 → d mínimo = 1/2",
-     "porque": "Como cos θ = d/4 cresce com d, o maior θ vem do menor d. O ponto do contorno mais perto do centro é o meio de um lado, a 1/2 de O.",
+     "conta": "d mínimo = 1/2",
+     "porque": "Entre 0° e 180°, quanto maior o ângulo, menor o cosseno; como cos θ = d/4, o θ máximo vem do menor d. O quadrado tem lado 1 e centro O: o meio de um lado fica a meio lado de O, 1/2, e o vértice fica a meia diagonal, √2/2 (a diagonal é √(1² + 1²) = √2). O ponto do contorno mais perto de O é o meio de um lado.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule o cosseno do θ máximo",
-     "conta": "cos θ = (1/2)/4 = 1/8 → alternativa A",
-     "porque": "Com A no ponto médio de um lado, θ é o maior possível.",
+     "conta": "cos θ = (1/2)/4 = 1/8",
+     "porque": "Com A no ponto médio de um lado, θ é o maior possível: cos θ = 1/8, a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -976,15 +965,15 @@
    "checagem": "OAB é isósceles com AB = OB = 2; a altura relativa a OA cai no meio de OA, então cos θ = (d/2)/2 = d/4. Com d = 1/2, cos θ = 1/8, igual à lei dos cossenos.",
    "erradas": {
     "B": "1/4 sai de tomar OA = 1, o lado inteiro do quadrado: cos θ = 1/4. A menor distância de O ao contorno é meio lado, 1/2.",
-    "C": "Quem marca C acha o menor OA, 1/2, e entrega esse valor como cosseno. Faltou a lei dos cossenos no triângulo OAB: ela dá cos θ = OA/4. Então cos θ = (1/2)/4 = 1/8.",
-    "D": "Quem marca D põe A no vértice (OA = √2/2) e usa OA como cosseno. São dois erros: a lei dos cossenos dá cos θ = OA/4, e o ângulo máximo pede o menor OA, que é 1/2.",
+    "C": "Vem de achar o menor OA, 1/2, e entregar esse valor como cosseno, sem passar pela lei dos cossenos. No triângulo OAB ela dá cos θ = OA/4, então cos θ = (1/2)/4 = 1/8.",
+    "D": "Vem de pôr A no vértice do quadrado (OA = √2/2, metade da diagonal) e usar OA como cosseno. São dois erros: a lei dos cossenos dá cos θ = OA/4, e o ângulo máximo pede o menor OA, que é 1/2.",
     "E": "√3/2 não confere: exigiria d = 2√3 ≈ 3,46, muito maior que a maior distância possível, √2/2 ≈ 0,71."
    },
-   "armadilha": "Pensar que o ângulo é máximo com A no vértice do quadrado (mais longe): como cos θ = d/4, o ângulo é máximo com A mais perto de O.",
+   "armadilha": "Achar que a menor distância de O ao contorno do quadrado é o lado inteiro, 1: aí cos θ = 1/4, a alternativa B. O ponto do contorno mais perto de O é o meio de um lado, a 1/2 de O, e cos θ = (1/2)/4 = 1/8.",
    "alerta": "",
    "essencial": {
     "pede": "O cosseno de θ quando θ é máximo.",
-    "chave": "Lei dos cossenos dá cos θ = OA/4; θ máximo ⇔ OA mínimo = 1/2 ⇒ cos θ = 1/8.",
+    "chave": "Lei dos cossenos dá cos θ = OA/4 | θ máximo com OA mínimo = 1/2 | cos θ = (1/2)/4 = 1/8",
     "cuidado": "Ângulo maior é cosseno menor; e a menor distância ao contorno é meio lado, não o lado."
    }
   },
@@ -996,11 +985,11 @@
   ],
   "quadro": [
    {
-    "linha": "4 = d² + 4 − 4d · cos θ",
+    "linha": "4 = d² + 4 − 4d × cos θ",
     "nota": "lei dos cossenos em OAB"
    },
    {
-    "linha": "4d · cos θ = d² → cos θ = d/4",
+    "linha": "cos θ = d/4",
     "nota": "cancelar os 4 e dividir por 4d"
    },
    {
@@ -1026,7 +1015,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb39d9452": {
   "n": "39",
@@ -1042,7 +1034,7 @@
     "texto": "Com todos os tanques de mesmo raio, cada trecho reto da fita é paralelo ao segmento que liga os dois centros e tem o mesmo comprimento dele. Nas curvas, a fita abraça cada tanque por um arco, e os arcos de todos os tanques somam exatamente uma volta inteira de um tanque. Então: fita = perímetro do polígono dos centros + uma circunferência.",
     "formulas": [
      "fita = perímetro do contorno dos centros + 2πr",
-     "diagonal do quadrado = lado · √2"
+     "diagonal do quadrado = lado × √2"
     ],
     "simbolos": [
      [
@@ -1060,43 +1052,43 @@
     {
      "faz": "Leia o contorno dos centros na figura",
      "conta": "embaixo: 30 | direita: 30 | inclinado: diagonal de um quadrado | esquerda: 30 + 30 = 60",
-     "porque": "Os centros estão em vértices dos quadrados: o tanque de cima à esquerda e o do meio à direita são vértices opostos do quadrado de cima.",
+     "porque": "O contorno dos centros é o caminho que liga os centros dos 4 tanques pela borda de fora. Os centros estão em vértices dos quadrados de 30 m (enunciado): a esquerda junta dois lados de quadrado alinhados, e o trecho inclinado liga o tanque de cima à esquerda ao do meio à direita, cantos opostos do quadrado de cima.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o trecho inclinado",
-     "conta": "30 · √2 = 30√2",
-     "porque": "É a diagonal de um quadrado de lado 30 m.",
+     "conta": "√(30² + 30²) → √(2 × 30²) → 30√2",
+     "porque": "A diagonal fecha um triângulo retângulo com dois lados do quadrado; pelo teorema de Pitágoras (hipotenusa² = soma dos quadrados dos outros dois lados), diagonal = √(30² + 30²), e a raiz de 30² sai como 30.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os trechos retos",
-     "conta": "30 + 30 + 30√2 + 60 = 120 + 30√2 = 30(4 + √2)",
-     "porque": "Com raios iguais, cada trecho reto da fita é a translação de um lado do contorno dos centros.",
+     "conta": "30 + 30 + 30√2 + 60 → 120 + 30√2 → 30(4 + √2)",
+     "porque": "A fita toca cada tanque num ponto a 10 m do centro, com o raio perpendicular a ela; como os raios são iguais, cada trecho reto é um lado do contorno dos centros empurrado 10 m para fora: paralelo e do mesmo tamanho.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os arcos",
-     "conta": "360° no total → 2π · 10 = 20π",
-     "porque": "Ao dar uma volta completa, a fita gira 360° no total, e esse giro acontece só nos arcos: juntos eles formam uma circunferência de raio 10.",
+     "conta": "90° + 90° + 45° + 135° → 360° | 2π × 10 → 20π",
+     "porque": "Em cada tanque a fita faz um arco do tamanho do quanto ela muda de direção ali. Nos dois tanques de baixo ela vira um canto reto: 90° em cada. No tanque do meio à direita ela vinha subindo na vertical e passa a seguir a diagonal do quadrado, que faz 45° com o lado: muda 45°. No de cima à esquerda muda o que falta para fechar a volta: 360° − 90° − 90° − 45° = 135°. Quem dá uma volta completa e volta à direção do começo mudou 360° no total, então os arcos formam uma circunferência inteira de raio 10 m, cujo comprimento é 2π × raio.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte e marque",
-     "conta": "20π + 30(4 + √2) → alternativa B",
-     "porque": "Comprimento da fita = trechos retos + arcos.",
+     "conta": "20π + 30(4 + √2)",
+     "porque": "Comprimento da fita = trechos retos + arcos; é a expressão da alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 20π + 30(4 + √2) metros",
-   "checagem": "Ordem de grandeza: 20π ≈ 62,8 e 30(4 + √2) ≈ 162,4, total ≈ 225,2 m. O retângulo 30 × 60 dos centros, com folga de 10 m em volta, teria contorno 2 · (50 + 80) = 260 m; a fita corta um canto pela diagonal, então fica menor. Faz sentido.",
+   "checagem": "Ordem de grandeza: 20π ≈ 62,8 e 30(4 + √2) ≈ 162,4, total ≈ 225,2 m. O retângulo 30 × 60 dos centros, com folga de 10 m em volta, teria contorno 2 × (50 + 80) = 260 m; a fita corta um canto pela diagonal, então fica menor. Faz sentido.",
    "erradas": {
     "A": "20π + 30(3 + √2) sai de contar o lado esquerdo como um só lado de quadrado, 30 m, quando ele vai do tanque de baixo ao de cima: 60 m.",
-    "C": "C não confere: 25π exigiria arcos de 450° (o certo é 360°, 20π), e 15(4 + √2) ≈ 81,2 é só metade dos trechos retos, 30(4 + √2) ≈ 162,4.",
-    "D": "25π + 30(4 + √2) acerta os retos, mas os arcos não somam 25π: isso pediria um giro de 450°, e a fita gira só 360° numa volta, 20π.",
-    "E": "25π + 30(4 + 2√2) não confere: o trecho inclinado é a diagonal de um quadrado de 30 m, 30√2 ≈ 42,4 m; 60√2 ≈ 84,9 m passaria até da diagonal do retângulo todo, 30√5 ≈ 67,1 m."
+    "C": "25π + 15(4 + √2) não confere: os arcos somam 360°, uma circunferência de raio 10 m, 2π × 10 = 20π, e não 25π; e 15(4 + √2) ≈ 81,2 m é só metade dos trechos retos, 30 + 30 + 60 + 30√2 = 30(4 + √2) ≈ 162,4 m.",
+    "D": "25π + 30(4 + √2) acerta os trechos retos, mas no tanque do meio à direita usa o ângulo interno do contorno, 135°, em vez do desvio da fita, 45°: 90° + 90° + 135° + 135° = 450° e 2π × 10 × 450/360 = 25π. Com o desvio certo, 90° + 90° + 45° + 135° = 360°, que dão 20π.",
+    "E": "25π + 30(4 + 2√2) não confere: os arcos somam uma volta só, 20π (25π pede arcos de 450°), e o trecho inclinado é a diagonal de um quadrado de 30 m, 30√2 ≈ 42,4 m; 60√2 ≈ 84,9 m passaria até da diagonal do retângulo todo, 30√5 ≈ 67,1 m."
    },
-   "armadilha": "Somar arcos diferentes para cada tanque (mais de uma volta): os arcos juntos dão sempre 360°, ou seja, uma circunferência só.",
+   "armadilha": "Usar no tanque do meio à direita o ângulo interno do contorno, 135°, como se fosse o arco da fita: os arcos somariam 450°, 25π, e levariam à alternativa D. Ali a fita só desvia 45°; os quatro arcos somam 360°, 20π.",
    "alerta": "",
    "essencial": {
     "pede": "O comprimento da fita que envolve os 4 tanques.",
@@ -1112,15 +1104,15 @@
   ],
   "quadro": [
    {
-    "linha": "30 + 30 + 30√2 + 60",
-    "nota": "contorno dos centros"
+    "linha": "√(30² + 30²) → √(2 × 30²) → 30√2",
+    "nota": "trecho inclinado"
    },
    {
-    "linha": "120 + 30√2 = 30(4 + √2)",
+    "linha": "30 + 30 + 30√2 + 60 → 120 + 30√2 → 30(4 + √2)",
     "nota": "trechos retos"
    },
    {
-    "linha": "2π · 10 = 20π",
+    "linha": "2π × 10 → 20π",
     "nota": "arcos somam uma volta"
    },
    {
@@ -1142,7 +1134,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P63a9f2f0": {
   "n": "36",
@@ -1184,25 +1180,25 @@
     {
      "faz": "Relacione faces e arestas",
      "conta": "3F = 2A → A = 3F/2",
-     "porque": "Cada triângulo tem 3 lados e cada aresta é lado de 2 faces.",
+     "porque": "F é o número de faces e A o de arestas (cada aresta é o segmento onde duas faces se encontram). Cada triângulo tem 3 lados e cada aresta é lado de 2 faces, então contar os lados de todas as faces dá 3F e conta cada aresta duas vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua na relação de Euler",
      "conta": "F − 3F/2 + 8 = 2",
-     "porque": "V = 8 é dado; A foi escrita em função de F.",
+     "porque": "Relação de Euler, dada no Note e adote: F − A + V = 2. V = 8 é dado, e A foi escrita em função de F.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva para F",
      "conta": "−F/2 = 2 − 8 → −F/2 = −6 → F = 12",
-     "porque": "O 8 passa subtraindo; depois o −1/2 que multiplica F passa dividindo.",
+     "porque": "F − 3F/2 = 2F/2 − 3F/2 = −F/2. O 8 passa subtraindo; depois o −1/2 que multiplica F passa dividindo: F = (−6)/(−1/2) = 12.",
      "tipo": "calcular"
     },
     {
      "faz": "Confira e conclua",
-     "conta": "F = 12 → A = 18 → 12 − 18 + 8 = 2 → alternativa E",
-     "porque": "Os três números satisfazem Euler.",
+     "conta": "A = (3 × 12)/2 = 18 | 12 − 18 + 8 = 2",
+     "porque": "Os três números satisfazem a relação de Euler: o deltaedro tem 12 faces, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1210,11 +1206,11 @@
    "checagem": "Um exemplo real: o snub disfenoide (um dos deltaedros convexos) tem 8 vértices e 12 faces triangulares. Também por graus: 18 arestas dão soma de graus 36 = 8 vértices com grau médio 4,5, coerente com vértices de grau 4 e 5.",
    "erradas": {
     "A": "4 é o tetraedro, que tem 4 vértices, não 8: com F = 4, A = 6 e 4 − 6 + 8 = 6 ≠ 2.",
-    "B": "Quem marca B monta certo, F − 3F/2 + 8 = 2, e chega a −F/2 = −6. Aí ignora o 1/2 e lê F = 6. O correto é multiplicar os dois lados por −2: F = 12.",
-    "C": "8 sai de lembrar do octaedro, que tem 8 faces mas 6 vértices: com V = 8, A = 12 e 8 − 12 + 8 = 4 ≠ 2.",
-    "D": "Quem marca D pensa em duas pirâmides de base com 5 lados, coladas pela base. Esse sólido tem 10 faces, mas só 7 vértices. Com os 8 vértices do enunciado, F − 3F/2 + 8 = 2 dá F = 12."
+    "B": "6 sai de montar certo, F − 3F/2 + 8 = 2, chegar a −F/2 = −6 e ignorar o 1/2, lendo F = 6. O correto é multiplicar os dois lados por −2: F = 12.",
+    "C": "8 sai de lembrar do octaedro, que tem 8 faces mas 6 vértices: com F = 8 e os 8 vértices do enunciado, A = (3 × 8)/2 = 12 e 8 − 12 + 8 = 4 ≠ 2.",
+    "D": "10 sai de pensar em duas pirâmides de base com 5 lados, coladas pela base: esse sólido tem 10 faces, mas só 7 vértices. Com os 8 vértices do enunciado, F − 3F/2 + 8 = 2 dá F = 12."
    },
-   "armadilha": "Tentar usar só Euler, com duas incógnitas: a equação que falta é 3F = 2A, vinda das faces triangulares.",
+   "armadilha": "Ficar só com a relação de Euler, que tem duas incógnitas, e apelar para um poliedro conhecido de faces triangulares, o octaedro, marcando 8 faces, alternativa C. O octaedro tem 6 vértices, não 8; a equação que falta é 3F = 2A, e com ela F = 12.",
    "alerta": "",
    "essencial": {
     "pede": "O número de faces de um deltaedro convexo de 8 vértices.",
@@ -1238,12 +1234,12 @@
     "nota": "substitui em Euler"
    },
    {
-    "linha": "−F/2 = −6",
-    "nota": "o 8 passa subtraindo"
+    "linha": "−F/2 = 2 − 8 → −F/2 = −6 → F = 12",
+    "nota": "isola F"
    },
    {
-    "linha": "F = 12",
-    "nota": "o −1/2 passa dividindo"
+    "linha": "A = (3 × 12)/2 = 18 | 12 − 18 + 8 = 2",
+    "nota": "confere em Euler"
    }
   ],
   "visual": {
@@ -1260,7 +1256,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P120c9d33": {
   "n": "38",
@@ -1295,35 +1294,35 @@
     {
      "faz": "Use a soma das raízes",
      "conta": "a + a + b = 0 → b = −2a",
-     "porque": "O coeficiente de x² é 0, então a soma das três raízes é 0.",
+     "porque": "As raízes são a, a (a raiz dupla aparece duas vezes) e b. Em p(x) = x³ + mx − 2 o coeficiente de x² é 0, e por Girard a soma das raízes é o oposto dele: 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Use o produto das raízes",
-     "conta": "a·a·b = −(−2) = 2 → a²·(−2a) = 2 → −2a³ = 2 → a³ = −1 → a = −1",
-     "porque": "O produto das raízes de x³ + … + r é −r. Substituindo b = −2a, sobra uma equação só em a.",
+     "conta": "a × a × b = 2 → a² × (−2a) = 2 → −2a³ = 2 → a³ = −1 → a = −1",
+     "porque": "O produto das raízes de x³ + … + r é −r; aqui r = −2, então o produto é −(−2) = 2. Substituindo b = −2a, sobra uma equação só em a.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache b e m",
-     "conta": "b = −2·(−1) = 2 ; m = a·a + a·b + a·b = 1 + (−2) + (−2) = −3",
-     "porque": "m é a soma dos produtos dois a dois das raízes a, a, b.",
+     "conta": "b = −2 × (−1) = 2 | m = a × a + a × b + a × b = 1 + (−2) + (−2) = −3",
+     "porque": "m, o coeficiente de x, é a soma dos produtos dois a dois das raízes a, a, b: os pares são a × a, a × b e a × b (o b faz par com cada um dos dois a).",
      "tipo": "calcular"
     },
     {
      "faz": "Some m com a",
-     "conta": "m + a = −3 + (−1) = −4 → alternativa E",
-     "porque": "A pergunta é a soma de m com a raiz dupla, não m sozinho.",
+     "conta": "m + a = −3 + (−1) = −4",
+     "porque": "A pergunta é a soma de m com a raiz dupla, não m sozinho: −4, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — −4",
-   "checagem": "Substitua: com m = −3, p(x) = x³ − 3x − 2 = (x + 1)²·(x − 2). De fato −1 é raiz dupla e 2 é raiz simples; m + a = −3 − 1 = −4.",
+   "checagem": "Substitua: com m = −3, p(x) = x³ − 3x − 2 = (x + 1)² × (x − 2). De fato −1 é raiz dupla e 2 é raiz simples, e m + a = −3 − 1 = −4.",
    "erradas": {
-    "A": "A sai de responder a soma das raízes: a + a + b = −1 − 1 + 2 = 0. A pergunta é m + a.",
-    "B": "B sai de somar m com a raiz simples: m + b = −3 + 2 = −1. A raiz dupla é a = −1.",
-    "C": "Quem marca C soma os produtos das raízes dois a dois só como a·a + a·b. Acha m = 1 − 2 = −1 e m + a = −2. Com raízes a, a e b, o par a·b conta duas vezes: m = 1 − 2 − 2 = −3.",
-    "D": "D sai de parar em m = −3, sem somar a raiz dupla a = −1."
+    "A": "0 sai de responder a soma das três raízes: a + a + b = −1 − 1 + 2 = 0. O pedido é m + a = −3 + (−1) = −4.",
+    "B": "−1 sai de somar m com a raiz simples: m + b = −3 + 2 = −1. A raiz dupla é a = −1, e m + a = −4.",
+    "C": "−2 sai de contar o produto a × b uma vez só na soma dos produtos dois a dois: m = a × a + a × b = 1 − 2 = −1 e m + a = −1 − 1 = −2. Com raízes a, a e b, o par a × b aparece duas vezes: m = 1 − 2 − 2 = −3.",
+    "D": "−3 é o valor de m: falta somar a raiz dupla, m + a = −3 + (−1) = −4."
    },
    "armadilha": "Parar em m = −3: a pergunta é a soma de m com a raiz dupla.",
    "alerta": "",
@@ -1341,19 +1340,19 @@
   ],
   "quadro": [
    {
-    "linha": "2a + b = 0 → b = −2a",
+    "linha": "a + a + b = 0 → b = −2a",
     "nota": "soma das raízes"
    },
    {
-    "linha": "a²·b = 2 → −2a³ = 2 → a = −1",
+    "linha": "a × a × b = 2 → a² × (−2a) = 2 → −2a³ = 2 → a³ = −1 → a = −1",
     "nota": "produto das raízes"
    },
    {
-    "linha": "m = a² + 2ab = 1 − 4 = −3",
+    "linha": "b = −2 × (−1) = 2 | m = a × a + a × b + a × b = 1 + (−2) + (−2) = −3",
     "nota": "soma dos produtos 2 a 2"
    },
    {
-    "linha": "m + a = −3 − 1 = −4",
+    "linha": "m + a = −3 + (−1) = −4",
     "nota": "o que se pede"
    }
   ],
@@ -1367,6 +1366,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

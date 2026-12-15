@@ -135,44 +135,38 @@
    "passos": [
     {
      "faz": "Calcule o módulo da base",
-     "conta": "|1 − 2√2 i| = √(1 + 8) = √9 = 3",
-     "porque": "(2√2)^2 = 4 × 2 = 8.",
+     "conta": "|1 − 2√2 i| = √(1² + (2√2)²) = √(1 + 8) = √9 = 3",
+     "porque": "O módulo de a + bi é a distância do ponto (a, b) à origem, √(a² + b²), por Pitágoras. Aqui a = 1 e b = −2√2, e (2√2)² = 4 × 2 = 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache m",
-     "conta": "m = |z| = 3^12",
-     "porque": "O módulo da potência é a potência do módulo.",
+     "conta": "m = |(1 − 2√2 i)^12| = 3^12",
+     "porque": "O módulo de um produto é o produto dos módulos; elevar a 12 é multiplicar 12 vezes, então o módulo 3 vira 3^12.",
      "tipo": "calcular"
     },
     {
      "faz": "Abra o logaritmo",
      "conta": "log_m (27m) = log_m 27 + log_m m = log_(3^12) 3^3 + 1 = 3/12 + 1 = 5/4",
-     "porque": "Log do produto é soma; log_m m = 1; e log de 3^3 na base 3^12 é 3/12.",
+     "porque": "Log do produto é a soma dos logs, e log_m m = 1 porque m¹ = m. Como 27 = 3³ e m = 3^12, log_m 27 é o expoente k com (3^12)^k = 3³: 12k = 3 e k = 3/12. Somando, 3/12 + 12/12 = 15/12 = 5/4.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole x",
-     "conta": "2x = 5/4 → x = 5/4 ÷ 2 → x = 5/8",
-     "porque": "O 2 que multiplica vai dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Escolha a alternativa",
-     "conta": "x = 5/8 → alternativa C",
-     "porque": "É o valor de x.",
+     "conta": "2x = 5/4 → x = 5/(4 × 2) → x = 5/8",
+     "porque": "O 2 que multiplica x vai para o outro lado dividindo. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 5/8",
    "checagem": "Volte pela definição: 2x = 5/4 quer dizer m^(5/4) = 27m. Com m = 3^12: m^(5/4) = 3^15, e 27m = 3^3 × 3^12 = 3^15. Fecha.",
    "erradas": {
-    "A": "15/14 não confere: daria 2x = 15/7 e m^(15/7) = 27m exigiria m^(8/7) = 27, mas m^(8/7) = 3^(96/7), não 3^3.",
-    "B": "5/14 não confere: daria 2x = 5/7 < 1, mas log_m(27m) = 1 + log_m 27 > 1 porque m > 1 e 27 > 1.",
-    "D": "15/4 não confere: daria 2x = 15/2 e m^(15/2) = 27m exigiria m^(13/2) = 27, mas m^(13/2) = 3^78.",
-    "E": "3/8 não confere: daria 2x = 3/4 < 1, mas log_m(27m) = 1 + log_m 27 > 1."
+    "A": "15/14 não confere: daria 2x = 15/7, e m^(15/7) = 27m exigiria m^(8/7) = 27, mas m^(8/7) = 3^(96/7), não 3³. O certo é 2x = 1 + 3/12 = 5/4 e x = 5/8.",
+    "B": "5/14 não confere: daria 2x = 5/7, menor que 1, mas log_m (27m) = log_m m + log_m 27 = 1 + log_m 27 é maior que 1, porque m > 1 e 27 > 1. O certo é 2x = 1 + 3/12 = 5/4 e x = 5/8.",
+    "D": "15/4 não confere: daria 2x = 15/2, e m^(15/2) = 27m exigiria m^(13/2) = 27, mas m^(13/2) = 3^78, não 3³. O certo é 2x = 5/4 e x = 5/8.",
+    "E": "3/8 não confere: daria 2x = 3/4, menor que 1, mas log_m (27m) = 1 + log_m 27 é maior que 1. O certo é 2x = 1 + 3/12 = 5/4 e x = 5/8."
    },
-   "armadilha": "Depois de achar log_m(27m) = 5/4, ainda falta dividir por 2: a expressão é 2x.",
+   "armadilha": "Achar que log_m (27m) pode ficar abaixo de 1, como nas alternativas B (5/14) e E (3/8), que dão 2x = 5/7 e 2x = 3/4. Como log_m m = 1, log_m (27m) = 1 + log_m 27 passa de 1: 2x = 5/4 e x = 5/8.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x em 2x = log_m(27m), com m = |(1 − 2√2 i)^12|.",
@@ -188,32 +182,20 @@
   ],
   "quadro": [
    {
-    "linha": "|1 − 2√2 i| = √(1 + 8) = √9 = 3",
+    "linha": "|1 − 2√2 i| = √(1² + (2√2)²) = √(1 + 8) = √9 = 3",
     "nota": "módulo"
    },
    {
-    "linha": "m = 3^12",
+    "linha": "m = |(1 − 2√2 i)^12| = 3^12",
     "nota": "|w^12| = |w|^12"
    },
    {
-    "linha": "log_m (27m) = log_m 27 + 1",
-    "nota": "log do produto"
-   },
-   {
-    "linha": "log_m (27m) = 3/12 + 1 = 5/4",
-    "nota": "27 = 3^3"
-   },
-   {
-    "linha": "2x = 5/4",
-    "nota": "equação"
-   },
-   {
-    "linha": "x = 5/4 ÷ 2",
-    "nota": "o 2 vai dividindo"
+    "linha": "log_m (27m) = log_m 27 + log_m m = log_(3^12) 3^3 + 1 = 3/12 + 1 = 5/4",
+    "nota": "log do produto; 27 = 3^3"
    },
    {
     "linha": "x = 5/8",
-    "nota": "resultado"
+    "nota": "o 2 vai dividindo"
    }
   ],
   "visual": null,
@@ -226,7 +208,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P422434d8": {
   "n": "9",
@@ -282,19 +267,19 @@
     {
      "faz": "Vá até 10 operações",
      "conta": "após 10: (5/9)¹⁰ × L² = 5¹⁰L²/9¹⁰",
-     "porque": "Cada operação é mais um fator 5/9.",
+     "porque": "Cada operação é mais um fator 5/9: ao final de 10 operações, (5/9)¹⁰ × L², alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 5¹⁰L²/9¹⁰",
    "checagem": "Conte peças: após 10 operações há 5¹⁰ quadradinhos, cada um de lado L/3¹⁰ e área L²/9¹⁰. Área total 5¹⁰ × L²/9¹⁰.",
    "erradas": {
-    "A": "A sai de contar 9 operações: (5/9)⁹ × L².",
-    "C": "C sai de contar 11 operações: (5/9)¹¹ × L².",
-    "D": "D é a área retirada, não a que sobra: L² − (5/9)¹⁰L² = (9¹⁰ − 5¹⁰)L²/9¹⁰.",
-    "E": "E não confere: como 5¹⁰ < 9¹⁰, a expressão é negativa, e área não pode ser negativa."
+    "A": "Usar o termo geral aₙ = a₁ × qⁿ⁻¹ com n = 10 e a₁ = L² dá (5/9)⁹ × L². Mas L² é a área antes de qualquer corte, e cada uma das 10 operações multiplica por 5/9: (5/9)¹⁰ × L².",
+    "C": "Partir da Figura B, (5/9) × L², e aplicar mais 10 operações dá (5/9)¹¹ × L². A Figura B já é o resultado da 1ª operação: ao final de 10 operações a área é (5/9)¹⁰ × L².",
+    "D": "(9¹⁰ − 5¹⁰)/9¹⁰ × L² é a área retirada, não a que sobra: L² − (5/9)¹⁰ × L².",
+    "E": "(5¹⁰ − 9¹⁰)/9¹⁰ × L² é negativo, porque 5¹⁰ < 9¹⁰; área não pode ser negativa."
    },
-   "armadilha": "A pergunta é a área que SOBRA; a área retirada (9¹⁰ − 5¹⁰)L²/9¹⁰ está ao lado para pegar quem lê rápido.",
+   "armadilha": "A pergunta é a área que sobra; a área retirada, (9¹⁰ − 5¹⁰)/9¹⁰ × L² (alternativa D), está ao lado para pegar quem lê rápido.",
    "alerta": "",
    "essencial": {
     "pede": "A área restante após 10 operações de corte.",
@@ -336,7 +321,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P73bdf6af": {
   "n": "12",
@@ -349,11 +337,11 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Troque tangente e secante por seno e cosseno: o cosseno à potência n se cancela e fn(x) vira (senⁿx + cosⁿx)/n. Depois, sen⁴ + cos⁴ e sen⁶ + cos⁶ se escrevem com o produto sen²x·cos²x, e esse produto se cancela na diferença.",
+    "texto": "Troque tangente e secante por seno e cosseno: o cosseno à potência n se cancela e fn(x) vira (senⁿx + cosⁿx)/n. Depois, sen⁴ + cos⁴ e sen⁶ + cos⁶ se escrevem com o produto sen²x × cos²x, e esse produto se cancela na diferença.",
     "formulas": [
-     "tg x = sen x/cos x ; sec x = 1/cos x",
-     "sen⁴x + cos⁴x = 1 − 2sen²x·cos²x",
-     "sen⁶x + cos⁶x = 1 − 3sen²x·cos²x"
+     "tg x = sen x/cos x | sec x = 1/cos x",
+     "sen⁴x + cos⁴x = 1 − 2 × sen²x × cos²x",
+     "sen⁶x + cos⁶x = 1 − 3 × sen²x × cos²x"
     ],
     "simbolos": [
      [
@@ -370,7 +358,7 @@
      ],
      [
       "p",
-      "abreviação de sen²x·cos²x"
+      "abreviação de sen²x × cos²x"
      ]
     ]
    },
@@ -379,11 +367,11 @@
     {
      "faz": "Simplifique fn(x)",
      "conta": "fn = (senⁿx/cosⁿx + 1)/(n/cosⁿx) → fn = (senⁿx + cosⁿx)/n",
-     "porque": "Multiplicar em cima e embaixo por cosⁿx cancela o cosseno do denominador da tangente e da secante.",
+     "porque": "Tangente é sen x/cos x e secante é 1/cos x, então tgⁿx = senⁿx/cosⁿx e secⁿx = 1/cosⁿx. Multiplicar em cima e embaixo por cosⁿx cancela esses denominadores.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva f4 com p = sen²x·cos²x",
+     "faz": "Escreva f4 com p = sen²x × cos²x",
      "conta": "sen⁴x + cos⁴x = (sen²x + cos²x)² − 2p → f4 = (1 − 2p)/4",
      "porque": "O quadrado de sen²x + cos²x = 1 tem o termo cruzado 2p, que se subtrai.",
      "tipo": "calcular"
@@ -402,8 +390,8 @@
     },
     {
      "faz": "Some 1/3 e conclua",
-     "conta": "g = −1/12 + 1/3 → g = −1/12 + 4/12 → g = 3/12 = 1/4 → alternativa B",
-     "porque": "g é constante e vale 1/4 para todo x permitido.",
+     "conta": "g = −1/12 + 1/3 → g = −1/12 + 4/12 → g = 3/12 → g = 1/4",
+     "porque": "g é constante e vale 1/4 para todo x permitido: é a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -412,21 +400,21 @@
    "erradas": {
     "A": "cos(x) + 3 não confere: em x = π/4 (permitido), f6 = 1/24 e f4 = 1/8, logo g(π/4) = 1/24 − 1/8 + 1/3 = 1/4, mas cos(π/4) + 3 ≈ 3,71.",
     "C": "sen(x) − 2 não confere: em x = π/4 ela vale ≈ −1,29, e g(π/4) = 1/4.",
-    "D": "1/12 não confere: em x = π/4, g(π/4) = 1/24 − 1/8 + 1/3 = 1/4. O 1/12 é f4 − f6, a diferença com a ordem trocada e sem o 1/3 do enunciado.",
+    "D": "1/12 sai de fazer a diferença na ordem trocada e esquecer o + 1/3: f4 − f6 = 1/12. O pedido é f6 − f4 + 1/3 = −1/12 + 4/12 = 1/4.",
     "E": "tg(x) − 1/3 não confere: em x = π/4 ela vale 1 − 1/3 = 2/3, e g(π/4) = 1/4."
    },
-   "armadilha": "Ficar preso a tg e sec: escritas com seno e cosseno, as potências do cosseno se cancelam e o produto sen²x·cos²x some na diferença.",
+   "armadilha": "Esquecer o + 1/3 do fim e fazer a diferença na ordem trocada dá f4 − f6 = 1/12, alternativa D. O certo é f6 − f4 + 1/3 = −1/12 + 4/12 = 1/4.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão de g(x) = f6(x) − f4(x) + 1/3.",
-    "chave": "fn = (senⁿx + cosⁿx)/n; com p = sen²x·cos²x, f6 − f4 = (1 − 3p)/6 − (1 − 2p)/4 = −1/12.",
+    "chave": "fn = (senⁿx + cosⁿx)/n. Com p = sen²x × cos²x, f6 − f4 = (1 − 3p)/6 − (1 − 2p)/4 = −1/12.",
     "cuidado": "Não esqueça de somar o 1/3 no fim: −1/12 + 1/3 = 1/4."
    }
   },
   "caminhos": [
    {
     "nome": "caso particular",
-    "ideia": "Como todas as alternativas são funções diferentes, teste x = π/4 (x = 0 está fora do domínio, pois k = −1 dá (k + 1)π/2 = 0): f6 = 1/24, f4 = 1/8, g = 1/24 − 1/8 + 1/3 = 1/4, e só B serve."
+    "ideia": "Como todas as alternativas são funções diferentes, teste x = π/4 (x = 0 está fora do domínio, pois k = −1 dá (k + 1)π/2 = 0): f6 = 1/24, f4 = 1/8, g = 1/24 − 1/8 + 1/3 = 1/4, e só a alternativa B serve."
    }
   ],
   "quadro": [
@@ -435,15 +423,19 @@
     "nota": "multiplica em cima e embaixo por cosⁿx"
    },
    {
-    "linha": "f4 = (1 − 2p)/4 ; f6 = (1 − 3p)/6",
-    "nota": "p = sen²x·cos²x"
+    "linha": "f4 = (1 − 2p)/4",
+    "nota": "p = sen²x × cos²x"
    },
    {
-    "linha": "f6 − f4 = 1/6 − p/2 − 1/4 + p/2 = −1/12",
+    "linha": "f6 = (1 − 3p)/6",
+    "nota": "soma de cubos"
+   },
+   {
+    "linha": "f6 − f4 = −1/12",
     "nota": "o p se cancela"
    },
    {
-    "linha": "g = −1/12 + 4/12 = 3/12 = 1/4",
+    "linha": "g = −1/12 + 1/3",
     "nota": "soma o 1/3"
    }
   ],
@@ -457,7 +449,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5f3139b2": {
   "n": "7",
@@ -470,15 +465,15 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Por Girard, a soma das raízes é −p1 e o produto é −p3, então a razão soma/produto vale p1/p3. Para essa fração ser a maior possível, p1 deve ficar o mais perto possível de p3: os três primos precisam ser consecutivos e próximos. Falta comparar as razões dos trios de primos consecutivos abaixo de 100.",
+    "texto": "Por Girard, a soma das raízes é −p₁ e o produto é −p₃, então a razão soma/produto vale p₁/p₃. Para essa fração ser a maior possível, p₁ deve ficar o mais perto possível de p₃: os três primos precisam ser consecutivos e próximos. Falta comparar as razões dos trios de primos consecutivos abaixo de 100.",
     "formulas": [
-     "x³ + p1x² + p2x + p3: soma = −p1, produto = −p3",
-     "razão = (−p1)/(−p3) = p1/p3"
+     "x³ + p₁x² + p₂x + p₃: soma = −p₁, produto = −p₃",
+     "razão = (−p₁)/(−p₃) = p₁/p₃"
     ],
     "simbolos": [
      [
-      "p1, p2, p3",
-      "primos com p1 < p2 < p3 < 100"
+      "p₁, p₂, p₃",
+      "primos com p₁ < p₂ < p₃ < 100"
      ],
      [
       "Girard",
@@ -490,58 +485,54 @@
    "passos": [
     {
      "faz": "Aplique Girard",
-     "conta": "soma = −p1/1 | produto = −p3/1 → razão = p1/p3",
-     "porque": "Os sinais negativos se cancelam; p2 nem aparece na razão.",
+     "conta": "soma = −p₁ | produto = −p₃ | razão = (−p₁)/(−p₃) → razão = p₁/p₃",
+     "porque": "Relações de Girard em x³ + p₁x² + p₂x + p₃ = 0 (coeficiente de x³ igual a 1): soma das raízes = −p₁ e produto = −p₃. Na razão os dois sinais de menos se cancelam, e p₂ nem aparece.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escolha primos consecutivos",
-     "conta": "p1 < p2 < p3 consecutivos → p1/p3 maior",
-     "porque": "Entre p1 e p3 tem de caber um primo p2; o mais perto possível é um trio consecutivo.",
+     "faz": "Veja o que deixa p₁/p₃ grande",
+     "conta": "1 − p₁/p₃ = (p₃ − p₁)/p₃",
+     "porque": "p₁/p₃ é maior quando (p₃ − p₁)/p₃ é menor: p₁ perto de p₃, com p₃ grande. Como p₂ fica entre eles, o melhor é um trio de primos consecutivos (sem outro primo entre eles).",
      "tipo": "localizar"
     },
     {
      "faz": "Compare os melhores trios",
-     "conta": "67/73 ≈ 0,918 | 71/79 ≈ 0,899 | 79/89 ≈ 0,888 | 73/83 ≈ 0,880",
-     "porque": "O trio 67, 71, 73 tem p3 − p1 = 6 com primos grandes, o que dá a maior razão.",
+     "conta": "67/73 ≈ 0,918 | 71/79 ≈ 0,899 | 79/89 ≈ 0,888 | 73/83 ≈ 0,880 | 83/97 ≈ 0,856",
+     "porque": "Trios perto de 100: 67, 71, 73; 71, 73, 79; 79, 83, 89; 73, 79, 83; 83, 89, 97. Só trios de primos pequenos (2, 3, 5; 2, 3, 7; 2, 5, 7; 3, 5, 7) têm p₃ − p₁ menor que 6, e a razão deles não passa de 3/7. Com distância 6, 67, 71, 73 é o trio de maior p₃.",
      "tipo": "comparar"
     },
     {
-     "faz": "Some p2 + p3",
+     "faz": "Some p₂ + p₃",
      "conta": "71 + 73 = 144",
      "porque": "É o que o enunciado pede.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — p2 + p3 = 144 (primos 67, 71 e 73).",
-   "checagem": "Conferido por busca em todos os trios de primos menores que 100: o máximo de p1/p3 é 67/73 ≈ 0,918. Note que 1 − p1/p3 = (p3 − p1)/p3; entre os trios com p3 − p1 = 6 (a menor distância além de 3, 5, 7), 67, 71, 73 é o de maior p3 abaixo de 100.",
+   "resposta": "Alternativa A — p₂ + p₃ = 144 (primos 67, 71 e 73).",
+   "checagem": "Conferido por busca em todos os trios de primos menores que 100: o máximo de p₁/p₃ é 67/73 ≈ 0,918. Note que 1 − p₁/p₃ = (p₃ − p₁)/p₃; entre os trios com p₃ − p₁ = 6 (a menor distância além de 3, 5, 7), 67, 71, 73 é o de maior p₃ abaixo de 100.",
    "erradas": {
-    "B": "B sai do trio 71, 73, 79: 73 + 79 = 152, mas 71/79 ≈ 0,899 < 67/73 ≈ 0,918.",
-    "C": "C sai do trio 73, 79, 83: 79 + 83 = 162, mas 73/83 ≈ 0,880 < 0,918.",
-    "D": "D sai do trio 79, 83, 89: 83 + 89 = 172, mas 79/89 ≈ 0,888 < 0,918.",
-    "E": "E não confere: com p3 < 100, o maior p2 + p3 possível é 89 + 97 = 186, menor que 196."
+    "B": "152 sai de escolher primos consecutivos grandes, 71, 73 e 79: 73 + 79 = 152. Mas a razão desse trio é 71/79 ≈ 0,899, menor que 67/73 ≈ 0,918.",
+    "C": "162 sai do trio de primos grandes 73, 79, 83: 79 + 83 = 162. A razão é 73/83 ≈ 0,880, menor que 67/73 ≈ 0,918.",
+    "D": "172 sai do trio 79, 83, 89, perto do limite 100: 83 + 89 = 172. A razão é 79/89 ≈ 0,888, menor que 67/73 ≈ 0,918.",
+    "E": "Com primos menores que 100, a maior soma possível de p₂ + p₃ é 89 + 97 = 186, menor que 196."
    },
-   "armadilha": "Escolher os primos maiores não basta: o que importa é a distância entre p1 e p3 relativa a p3.",
+   "armadilha": "Escolher um trio de primos consecutivos grandes, como 79, 83, 89, e marcar 172, alternativa D: a razão 79/89 ≈ 0,888 perde para 67/73 ≈ 0,918, porque o que conta é a distância entre p₁ e p₃ relativa a p₃.",
    "alerta": "",
    "essencial": {
-    "pede": "p2 + p3 que torna máxima a razão soma/produto das raízes.",
-    "chave": "A razão é p1/p3; o máximo é 67/73, com p2 = 71.",
+    "pede": "p₂ + p₃ que torna máxima a razão soma/produto das raízes.",
+    "chave": "A razão é p₁/p₃; o máximo é 67/73, com p₂ = 71.",
     "cuidado": "Compare as razões dos trios consecutivos; não escolha só os maiores primos."
    }
   },
   "caminhos": [
    {
     "nome": "pela diferença",
-    "ideia": "1 − p1/p3 = (p3 − p1)/p3: queira a menor diferença (6, num trio com primo no meio) com o maior p3 — 67, 71, 73."
+    "ideia": "1 − p₁/p₃ = (p₃ − p₁)/p₃: queira a menor diferença (6, num trio com primo no meio) com o maior p₃ — 67, 71, 73."
    }
   ],
   "quadro": [
    {
-    "linha": "soma = −p1 ; produto = −p3",
-    "nota": "Girard"
-   },
-   {
-    "linha": "razão = p1/p3",
+    "linha": "razão = p₁/p₃",
     "nota": "sinais se cancelam"
    },
    {
@@ -549,12 +540,8 @@
     "nota": "melhor trio: 67, 71, 73"
    },
    {
-    "linha": "71/79 ≈ 0,899 ; 79/89 ≈ 0,888",
-    "nota": "trios concorrentes"
-   },
-   {
     "linha": "71 + 73 = 144",
-    "nota": "p2 + p3"
+    "nota": "p₂ + p₃"
    }
   ],
   "visual": null,
@@ -567,7 +554,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pdeec308a": {
   "n": "3",
@@ -609,32 +600,32 @@
    "passos": [
     {
      "faz": "Calcule o ponto fixo",
-     "conta": "x = 1/3 → 3x − 1 = 0 → |−13/36|⁰ = 1 → f(1/3) = ln 1 = 0",
-     "porque": "−7/12 + 1/3 − 1/9 = −13/36, que não é zero; e qualquer número não nulo elevado a 0 dá 1. O ponto é (1/3, 0).",
+     "conta": "f(x) = ln(|−7/12 + x − x²|^(3x − 1)) | f(1/3) = ln(|−7/12 + 1/3 − 1/9|⁰) → f(1/3) = ln(|−13/36|⁰) → f(1/3) = ln 1 = 0",
+     "porque": "A primeira linha é a função do enunciado; |…| é o módulo, o valor sem sinal. Com x = 1/3, o expoente 3x − 1 vale 0, e todo número diferente de zero elevado a 0 dá 1. ln 1 = 0 porque e⁰ = 1. O ponto fixo é (1/3, 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o módulo e o expoente do ln",
-     "conta": "−x² + x − 7/12 < 0 → |−7/12 + x − x²| = x² − x + 7/12 → f(x) = (3x − 1) · ln(x² − x + 7/12)",
-     "porque": "O discriminante de x² − x + 7/12 é 1 − 7/3 < 0, então ela é sempre positiva e o módulo vira essa expressão. O expoente desce multiplicando.",
+     "conta": "Δ = (−1)² − 4 × 1 × 7/12 = 1 − 7/3 = −4/3 | |−7/12 + x − x²| = x² − x + 7/12 | f(x) = (3x − 1) × ln(x² − x + 7/12)",
+     "porque": "Δ = b² − 4ac é o discriminante de x² − x + 7/12. Negativo, a parábola não corta o eixo x; como ela abre para cima, fica sempre acima de zero. Então o que está no módulo é sempre negativo, e o módulo só troca o sinal. Pela propriedade do log da potência, o expoente 3x − 1 desce multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o coeficiente da secante",
-     "conta": "m = (f(x) − 0)/(x − 1/3) → m = (3(x − 1/3) · ln(x² − x + 7/12))/(x − 1/3) → m = 3 ln(x² − x + 7/12)",
-     "porque": "3x − 1 = 3(x − 1/3), e o (x − 1/3) se cancela. Cada x ≠ 1/3 dá o segundo ponto de uma secante.",
+     "conta": "m = (f(x) − 0)/(x − 1/3) → m = (3 × (x − 1/3) × ln(x² − x + 7/12))/(x − 1/3) → m = 3 ln(x² − x + 7/12)",
+     "porque": "O coeficiente angular da reta por (1/3, 0) e (x, f(x)) é a variação de y dividida pela variação de x. 3x − 1 = 3 × (x − 1/3), e o (x − 1/3) se cancela. Cada x ≠ 1/3 dá uma secante.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o menor valor da quadrática",
-     "conta": "x = 1/2 → (1/2)² − 1/2 + 7/12 → 1/4 − 1/2 + 7/12 = 1/3",
-     "porque": "ln é crescente: m é mínimo onde x² − x + 7/12 é mínima, no vértice x = 1/2, que é diferente de 1/3.",
+     "conta": "xv = −(−1)/(2 × 1) = 1/2 | (1/2)² − 1/2 + 7/12 = 1/4 − 1/2 + 7/12 = 1/3",
+     "porque": "ln é crescente (número maior, ln maior): m é mínimo onde x² − x + 7/12 é mínima, no vértice da parábola. O x do vértice é xv = −b/(2a), aqui 1/2, diferente de 1/3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o menor coeficiente e marque",
-     "conta": "m = 3 ln(1/3) → m = −3 ln 3 → alternativa A",
-     "porque": "ln(1/3) = −ln 3. A reta por (1/3, 0) e (1/2, f(1/2)) existe e é secante, então o mínimo é atingido.",
+     "faz": "Calcule o menor coeficiente",
+     "conta": "m = 3 × ln(1/3) → m = −3 ln 3",
+     "porque": "ln(1/3) = ln 1 − ln 3 = −ln 3. A reta por (1/3, 0) e (1/2, f(1/2)) existe e é secante, então esse mínimo é atingido. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -643,10 +634,10 @@
    "erradas": {
     "B": "(1/2) ln(1/3) é o valor de f(1/2), a altura do ponto, e não a inclinação: falta dividir por x − 1/3 = 1/6. Vale ≈ −0,55, maior que −3,30.",
     "C": "3 ln(13/36) sai de calcular 3 ln(x² − x + 7/12) no próprio ponto x = 1/3: 1/9 − 1/3 + 7/12 = 13/36. Dá ≈ −3,06, maior que o mínimo −3,30.",
-    "D": "0 não confere como mínimo: é atingido quando x² − x + 7/12 = 1 (x = 1/2 ± √6/3), mas a secante por x = 1/2 tem inclinação −3,30, menor.",
-    "E": "1/2 não confere: é positivo, e a secante por x = 1/2 tem inclinação −3 ln 3 ≈ −3,30, bem menor."
+    "D": "0 é f(1/3), a altura do ponto fixo (1/3, 0), e não um coeficiente angular. A secante que passa também por x = 1/2 tem inclinação −3 ln 3 ≈ −3,30, menor que 0.",
+    "E": "1/2 é a abscissa do vértice, o x onde o mínimo acontece, e não o valor do coeficiente. Nesse x, m = 3 ln(1/3) = −3 ln 3 ≈ −3,30."
    },
-   "armadilha": "Calcular o coeficiente no próprio ponto x = 1/3: o mínimo da inclinação está no vértice da parábola, x = 1/2.",
+   "armadilha": "Calcular o coeficiente no próprio ponto x = 1/3, chegando a 3 ln(13/36), a alternativa C. O mínimo da inclinação está no vértice da parábola, x = 1/2.",
    "alerta": "",
    "essencial": {
     "pede": "O menor coeficiente angular das secantes ao gráfico de f que passam por (1/3, f(1/3)).",
@@ -662,23 +653,23 @@
   ],
   "quadro": [
    {
-    "linha": "f(1/3) = ln(|−13/36|⁰) = ln 1 = 0",
+    "linha": "f(1/3) = ln 1 = 0",
     "nota": "expoente zera em x = 1/3"
    },
    {
-    "linha": "f(x) = (3x − 1) · ln(x² − x + 7/12)",
+    "linha": "f(x) = (3x − 1) × ln(x² − x + 7/12)",
     "nota": "expoente desce; módulo some"
    },
    {
-    "linha": "m = f(x)/(x − 1/3) = 3 ln(x² − x + 7/12)",
-    "nota": "3x − 1 = 3(x − 1/3) se cancela"
+    "linha": "m = 3 ln(x² − x + 7/12)",
+    "nota": "3x − 1 = 3 × (x − 1/3) se cancela"
    },
    {
-    "linha": "mín de x² − x + 7/12 = 1/3, em x = 1/2",
-    "nota": "vértice"
+    "linha": "(1/2)² − 1/2 + 7/12 = 1/4 − 1/2 + 7/12 = 1/3",
+    "nota": "vértice: valor mínimo"
    },
    {
-    "linha": "m mín = 3 ln(1/3) = −3 ln 3",
+    "linha": "m = −3 ln 3",
     "nota": "ln crescente"
    }
   ],
@@ -692,7 +683,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8db9d6fe": {
   "n": "13",
@@ -731,13 +725,13 @@
     {
      "faz": "Calcule a inclinação de AB",
      "conta": "m_AB = (b − 2)/(0 − (−4)) = (b − 2)/4",
-     "porque": "A = (−4, 2) e B = (0, b).",
+     "porque": "A = (−4, 2) e B = (0, b): b é a altura de B, que varia. O lugar geométrico é o caminho que o ponto pedido faz quando b varia.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a perpendicular por B",
      "conta": "m = −4/(b − 2) → y = b − (4x)/(b − 2)",
-     "porque": "Perpendicular tem coeficiente angular inverso e com sinal trocado; ela passa por B, que tem x = 0 e y = b.",
+     "porque": "Perpendicular tem coeficiente angular inverso e com sinal trocado (com b ≠ 2); ela passa por B, que tem x = 0 e y = b.",
      "tipo": "calcular"
     },
     {
@@ -749,14 +743,8 @@
     {
      "faz": "Monte o ponto pedido e elimine b",
      "conta": "x = (y² − 2y)/4 → 4x = y² − 2y → 4x + 1 = y² − 2y + 1 → (y − 1)² = 4x + 1",
-     "porque": "A vertical por C tem x = x_C e a horizontal por B tem y = b; então y = b, e soma-se 1 dos dois lados para completar o quadrado.",
+     "porque": "A vertical por C tem x = x_C e a horizontal por B tem y = b; então no ponto pedido y = b: troque b por y em x_C. Some 1 dos dois lados para completar o quadrado, porque y² − 2y + 1 = (y − 1)². É uma parábola de eixo horizontal: alternativa E.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Compare com as alternativas",
-     "conta": "(y − 1)² = 4x + 1 → alternativa E",
-     "porque": "É uma parábola de eixo horizontal, exatamente a equação de E.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — (y − 1)² = 4x + 1.",
@@ -767,7 +755,7 @@
     "C": "C não confere: o ponto (2, 4) dá −x + 2 = 0, e não 4. O lugar é uma curva, não uma reta.",
     "D": "D não confere: o ponto (2, 4) dá x² + (y − 2)² = 4 + 4 = 8, e não 4."
    },
-   "armadilha": "O ponto pedido tem a abscissa de C e a ordenada de B; trocar essas coordenadas leva a uma equação de outra curva.",
+   "armadilha": "Esquecer o 2 da ordenada de A, como se A fosse (−4, 0): a inclinação de AB vira b/4, C fica em (b²/4, 0) e sai y² = 4x, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "A equação do lugar geométrico do ponto (x_C, y_B) quando B percorre o eixo y.",
@@ -791,8 +779,8 @@
     "nota": "perpendicular por B"
    },
    {
-    "linha": "y = 0 → x_C = (b² − 2b)/4",
-    "nota": "ponto C no eixo x"
+    "linha": "x_C = (b² − 2b)/4",
+    "nota": "C no eixo x (y = 0)"
    },
    {
     "linha": "4x = y² − 2y",
@@ -813,7 +801,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6331e5f1": {
   "n": "14",
@@ -848,19 +839,19 @@
     {
      "faz": "Escreva a condição em coordenadas",
      "conta": "x² + y² = 9[(x − 32)² + y²]",
-     "porque": "Com BC no eixo x, a altura de A é |y|. Elevar AB = 3·AC ao quadrado tira as raízes.",
+     "porque": "Ponha B = (0, 0), C = (32, 0) e A = (x, y): a altura relativa a BC é |y|. Distância entre pontos: AB² = x² + y² e AC² = (x − 32)² + y². Elevar AB = 3 × AC ao quadrado tira as raízes.",
      "tipo": "calcular"
     },
     {
      "faz": "Desenvolva e simplifique",
      "conta": "8x² + 8y² − 576x + 9216 = 0 → x² + y² − 72x + 1152 = 0",
-     "porque": "Passando tudo para um lado e dividindo por 8.",
+     "porque": "9(x − 32)² = 9x² − 576x + 9216. Passando tudo para um lado (9x² − x² = 8x²) e dividindo por 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Complete o quadrado",
      "conta": "(x − 36)² + y² = 1296 − 1152 = 144",
-     "porque": "Centro (36, 0), sobre a reta BC, e raio √144 = 12.",
+     "porque": "(x − 36)² = x² − 72x + 1296: soma-se 1296 dos dois lados. É a circunferência de centro (36, 0), sobre a reta BC, e raio √144 = 12.",
      "tipo": "calcular"
     },
     {
@@ -873,12 +864,12 @@
    "resposta": "Alternativa E — 12.",
    "checagem": "Os pontos da circunferência sobre a reta BC dividem BC na razão 3: interno em x = 24 (24 e 8) e externo em x = 48 (48 e 16). O diâmetro vai de 24 a 48, mede 24, e o raio é 12. Bate.",
    "erradas": {
-    "A": "8 é uma altura possível (pontos da circunferência com |y| = 8), mas não a maior: o ponto (36, 12) cumpre AB = 3·AC com altura 12.",
+    "A": "8 é uma altura possível (pontos da circunferência com |y| = 8), mas não a maior: o ponto (36, 12) cumpre AB = 3 × AC com altura 12.",
     "B": "9 é possível, mas não máximo: o raio da circunferência de Apolônio é 12, e a altura chega a 12.",
     "C": "10 é possível, mas não máximo: em A = (36, 12) a razão AB/AC vale 12√10 / 4√10 = 3 e a altura é 12.",
     "D": "11 é possível, mas não máximo: a altura só é limitada pelo raio 12 da circunferência."
    },
-   "armadilha": "Sem perceber que os vértices A formam uma circunferência, fica difícil ver que a altura máxima é exatamente o raio.",
+   "armadilha": "Tomar como altura máxima um dos pedaços em que o ponto de razão 3 divide BC (24 e 8) dá 8, alternativa A. Esse ponto está sobre BC; o ponto mais alto da circunferência dos vértices A fica bem acima do centro, a um raio dele: 12.",
    "alerta": "",
    "essencial": {
     "pede": "A maior altura relativa a BC entre os triângulos com BC = 32 e AB = 3·AC.",
@@ -895,18 +886,18 @@
   "quadro": [
    {
     "linha": "x² + y² = 9[(x − 32)² + y²]",
-    "nota": "AB² = 9·AC²"
+    "nota": "AB² = 9 × AC²"
    },
    {
-    "linha": "x² + y² − 72x + 1152 = 0",
+    "linha": "8x² + 8y² − 576x + 9216 = 0 → x² + y² − 72x + 1152 = 0",
     "nota": "desenvolver e dividir por 8"
    },
    {
-    "linha": "(x − 36)² + y² = 144",
+    "linha": "(x − 36)² + y² = 1296 − 1152 = 144",
     "nota": "centro (36, 0), raio 12"
    },
    {
-    "linha": "altura máxima = 12",
+    "linha": "|y| máximo = raio = 12, em A = (36, 12)",
     "nota": "ponto mais alto da circunferência"
    }
   ],
@@ -920,7 +911,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf5fdb224": {
   "n": "10",
@@ -960,31 +954,25 @@
     {
      "faz": "Confira B pela relação de Pascal",
      "conta": "C(100, 39) + C(100, 40) = C(101, 40)",
-     "porque": "Dois vizinhos da linha 100 do triângulo de Pascal somam o número logo abaixo, na linha 101 e na posição do maior índice. B está correta.",
+     "porque": "C(n, k) (coeficiente binomial) é o número de grupos de k escolhidos entre n. Relação de Pascal: C(n, k − 1) + C(n, k) = C(n + 1, k), porque, entre n + 1 pessoas, os grupos de k com uma pessoa fixa são C(n, k − 1) e os sem ela são C(n, k). Com n = 100 e k = 40, B está correta.",
      "tipo": "eliminar"
     },
     {
      "faz": "Confira D e C derivando (1 + x)¹⁰⁰",
-     "conta": "Σ k · C(100, k) xᵏ⁻¹ = 100(1 + x)⁹⁹ → x = 1: 100 · 2⁹⁹ ; Σ k(k − 1) · C(100, k) xᵏ⁻² = 100 · 99 (1 + x)⁹⁸ → x = 1: 9 900 · 2⁹⁸",
-     "porque": "Derivar uma vez traz o fator k; derivar duas traz k(k − 1). Com x = 1 saem exatamente D e C. As duas estão corretas.",
+     "conta": "Σ k × C(100, k) xᵏ⁻¹ = 100(1 + x)⁹⁹ → Σ k × C(100, k) = 100 × 2⁹⁹ | Σ k(k − 1) × C(100, k) xᵏ⁻² = 100 × 99 (1 + x)⁹⁸ → Σ k(k − 1) × C(100, k) = 9900 × 2⁹⁸",
+     "porque": "Pelo binômio de Newton, (1 + x)¹⁰⁰ = Σ C(100, k) xᵏ, em que Σ quer dizer a soma dos termos para k de 0 a 100. Derivar xᵏ dá k xᵏ⁻¹ (o expoente desce multiplicando) e derivar (1 + x)¹⁰⁰ dá 100(1 + x)⁹⁹; derivando de novo saem k(k − 1) e 100 × 99 (1 + x)⁹⁸. Com x = 1 saem exatamente D e C: as duas estão corretas.",
      "tipo": "eliminar"
     },
     {
      "faz": "Confira E com x = −1",
      "conta": "(1 − 1)¹⁰⁰ = 1 − C(100, 1) + C(100, 2) − ... + C(100, 100) = 0",
-     "porque": "Pondo x = −1 em (1 + x)¹⁰⁰, os sinais alternam e o total é 0¹⁰⁰ = 0. E está correta.",
+     "porque": "Pondo x = −1 em (1 + x)¹⁰⁰ = Σ C(100, k) xᵏ, os sinais alternam e o total é 0¹⁰⁰ = 0. E está correta.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste A pela contagem de comissões",
-     "conta": "Σ C(100, k) · C(100, 100 − k) = C(200, 100) ≠ C(200, 100)²",
-     "porque": "Como C(100, k) = C(100, 100 − k), a soma dos quadrados conta as comissões de 100 tiradas de 200 (k de um time e 100 − k do outro): dá C(200, 100), sem o quadrado.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a incorreta",
-     "conta": "A é a única falsa → alternativa A",
-     "porque": "O comando pede a identidade INCORRETA.",
+     "faz": "Teste A pela contagem de grupos",
+     "conta": "Σ C(100, k) × C(100, 100 − k) = C(200, 100) ≠ C(200, 100)²",
+     "porque": "Um grupo de 100 entre 200 pessoas (dois times de 100) tira k do 1º time e 100 − k do 2º, de C(100, k) × C(100, 100 − k) modos; somando todos os k dá C(200, 100). Como C(100, 100 − k) = C(100, k) (escolher quem entra é o mesmo que escolher quem fica fora), essa é a soma dos quadrados, e vale C(200, 100), sem o quadrado. A é a incorreta, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -992,11 +980,11 @@
    "checagem": "Caso pequeno com n = 2: 1² + 2² + 1² = 6 = C(4, 2), enquanto C(4, 2)² = 36. O padrão de A falha já em n = 2.",
    "erradas": {
     "B": "B é verdadeira: é a relação de Pascal, C(n, k − 1) + C(n, k) = C(n + 1, k), com n = 100 e k = 40.",
-    "C": "C é verdadeira: derivando (1 + x)¹⁰⁰ duas vezes e fazendo x = 1, Σ k(k − 1) · C(100, k) = 100 · 99 · 2⁹⁸ = 9 900 · 2⁹⁸.",
-    "D": "D é verdadeira: derivando (1 + x)¹⁰⁰ uma vez e fazendo x = 1, Σ k · C(100, k) = 100 · 2⁹⁹.",
+    "C": "C é verdadeira: derivando (1 + x)¹⁰⁰ duas vezes e fazendo x = 1, Σ k(k − 1) × C(100, k) = 100 × 99 × 2⁹⁸ = 9900 × 2⁹⁸.",
+    "D": "D é verdadeira: derivando (1 + x)¹⁰⁰ uma vez e fazendo x = 1, Σ k × C(100, k) = 100 × 2⁹⁹.",
     "E": "E é verdadeira: é (1 − 1)¹⁰⁰ = 0 desenvolvido pelo binômio."
    },
-   "armadilha": "A soma dos QUADRADOS dos coeficientes dá C(200, 100), não o quadrado dele; o quadrado no lado direito é a falha.",
+   "armadilha": "Estranhar o 2⁹⁸ e marcar a alternativa C (ou o 2⁹⁹ e marcar a alternativa D): esses expoentes vêm de derivar (1 + x)¹⁰⁰ e fazer x = 1, e estão certos. A falha está no quadrado do lado direito de A.",
    "alerta": "",
    "essencial": {
     "pede": "A identidade binomial falsa.",
@@ -1012,23 +1000,23 @@
   ],
   "quadro": [
    {
-    "linha": "(1 + x)¹⁰⁰ = Σ C(100, k) xᵏ",
-    "nota": "binômio de Newton"
+    "linha": "C(100, 39) + C(100, 40) = C(101, 40)",
+    "nota": "B correta (Pascal)"
    },
    {
-    "linha": "x = −1 → Σ (−1)ᵏ C(100, k) = 0",
-    "nota": "E correta"
-   },
-   {
-    "linha": "derivada, x = 1 → Σ k C(100, k) = 100 · 2⁹⁹",
+    "linha": "Σ k × C(100, k) xᵏ⁻¹ = 100(1 + x)⁹⁹ → Σ k × C(100, k) = 100 × 2⁹⁹",
     "nota": "D correta"
    },
    {
-    "linha": "2.ª derivada, x = 1 → Σ k(k − 1) C(100, k) = 9 900 · 2⁹⁸",
+    "linha": "Σ k(k − 1) × C(100, k) xᵏ⁻² = 100 × 99 (1 + x)⁹⁸ → Σ k(k − 1) × C(100, k) = 9900 × 2⁹⁸",
     "nota": "C correta"
    },
    {
-    "linha": "Σ C(100, k)² = C(200, 100) ≠ C(200, 100)²",
+    "linha": "(1 − 1)¹⁰⁰ = 1 − C(100, 1) + C(100, 2) − ... + C(100, 100) = 0",
+    "nota": "E correta"
+   },
+   {
+    "linha": "Σ C(100, k) × C(100, 100 − k) = C(200, 100) ≠ C(200, 100)²",
     "nota": "A falsa"
    }
   ],
@@ -1042,7 +1030,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3368e49e": {
   "n": "2",
@@ -1083,14 +1074,14 @@
    "passos": [
     {
      "faz": "Ache a razão e o domínio",
-     "conta": "q = (16/(9x²))/(−4/(3x)) = −4/(3x) → |4/(3x)| < 1 → |x| > 4/3",
-     "porque": "Soma infinita só converge com |q| < 1; esse é o conjunto B.",
+     "conta": "q = (16/(9x²))/(−4/(3x)) = −4/(3x) | 4/(3|x|) < 1 → |x| > 4/3",
+     "porque": "A razão da PG (progressão geométrica) é um termo dividido pelo anterior. A soma infinita só dá um valor finito quando |q| < 1 (o módulo, valor sem sinal, menor que 1); isso define o conjunto B.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a PG infinita",
      "conta": "f(x) = (−4/(3x))/(1 + 4/(3x)) → f(x) = −4/(3x + 4)",
-     "porque": "Multiplique em cima e embaixo por 3x para tirar as frações internas.",
+     "porque": "Soma da PG infinita: S = a₁/(1 − q), com a₁ = −4/(3x) e q = −4/(3x), então 1 − q = 1 + 4/(3x). Multiplique em cima e embaixo por 3x para tirar as frações internas.",
      "tipo": "calcular"
     },
     {
@@ -1101,20 +1092,20 @@
     },
     {
      "faz": "Resolva",
-     "conta": "x = (−4 ± √64)/6 → x = 2/3 ou x = −2",
-     "porque": "Discriminante 16 + 48 = 64, raiz 8.",
+     "conta": "Δ = 4² − 4 × 3 × (−4) = 64 | x = (−4 ± 8)/6 → x = 2/3 ou x = −2",
+     "porque": "Fórmula de Bhaskara para ax² + bx + c = 0: Δ = b² − 4ac e x = (−b ± √Δ)/(2a), aqui com a = 3, b = 4 e c = −4; √64 = 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Descarte a raiz fora de B",
-     "conta": "|2/3| < 4/3 → sai | |−2| > 4/3 → fica",
-     "porque": "Em x = 2/3 a razão vale −2: a soma não existe ali, então 2/3 não é raiz de f(x) = −x.",
+     "conta": "q(2/3) = −4/2 = −2 | q(−2) = −4/(−6) = 2/3",
+     "porque": "Em x = 2/3 a razão vale −2, de módulo maior que 1: a soma infinita não existe, e 2/3 está fora do conjunto B. Em x = −2 a razão vale 2/3: −2 está no conjunto B.",
      "tipo": "eliminar"
     },
     {
      "faz": "Some as raízes válidas",
-     "conta": "soma = −2 → alternativa B",
-     "porque": "Só sobrou uma raiz em B, e a soma é ela mesma.",
+     "conta": "",
+     "porque": "Só a raiz −2 está no conjunto B; a soma das raízes válidas é ela mesma, −2: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1122,11 +1113,11 @@
    "checagem": "Substitua x = −2: a razão é −4/(−6) = 2/3, que tem módulo menor que 1; a soma é (2/3)/(1 − 2/3) = 2, e −x = 2. Fecha.",
    "erradas": {
     "A": "0 não confere: daria raízes simétricas, mas as raízes de 3x² + 4x − 4 = 0 são 2/3 e −2.",
-    "C": "−4/3 sai de somar as duas raízes da equação de 2º grau (−b/a = −4/3) sem tirar a que está fora de B.",
+    "C": "−4/3 sai de somar as duas raízes da equação de 2º grau (−b/a = −4/3) sem tirar a que está fora do conjunto B.",
     "D": "2/3 sai de ficar com a raiz errada: em x = 2/3 a razão é −2 e a soma infinita nem existe.",
     "E": "4/3 sai de trocar o sinal na soma das raízes: b/a = 4/3 em vez de −b/a = −4/3, e ainda sem descartar 2/3."
    },
-   "armadilha": "A raiz 2/3 da equação de 2º grau não pertence a B: lá a razão vale −2 e a soma infinita não existe.",
+   "armadilha": "Somar as duas raízes de 3x² + 4x − 4 = 0 pela fórmula −b/a dá −4/3, a alternativa C; a raiz 2/3 está fora do conjunto B (ali a razão vale −2), e só −2 conta.",
    "alerta": "",
    "essencial": {
     "pede": "A soma das raízes de f(x) = −x, sendo f a soma infinita da PG, apenas para x em que essa soma é finita.",
@@ -1143,23 +1134,27 @@
   "quadro": [
    {
     "linha": "q = −4/(3x)",
-    "nota": "razão: segundo termo ÷ primeiro"
+    "nota": "razão: termo dividido pelo anterior"
    },
    {
     "linha": "|x| > 4/3",
-    "nota": "condição |q| < 1"
+    "nota": "módulo da razão menor que 1"
    },
    {
     "linha": "f(x) = −4/(3x + 4)",
-    "nota": "soma a1/(1 − q)"
+    "nota": "soma a₁/(1 − q)"
    },
    {
     "linha": "3x² + 4x − 4 = 0",
     "nota": "igualar a −x"
    },
    {
-    "linha": "x = 2/3 (sai) ou x = −2",
-    "nota": "Bhaskara e domínio B"
+    "linha": "x = 2/3 ou x = −2",
+    "nota": "Bhaskara, Δ = 64"
+   },
+   {
+    "linha": "q(2/3) = −4/2 = −2",
+    "nota": "2/3 sai do conjunto B"
    }
   ],
   "visual": null,
@@ -1172,7 +1167,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdc929384": {
   "n": "15",
@@ -1214,44 +1212,43 @@
    "passos": [
     {
      "faz": "Ache a sombra do vértice no chão",
-     "conta": "luz: altura 3R | vértice: altura 3R/2 → o raio desce 3R/2 e anda 2R → desce mais 3R/2 e anda mais 2R → V' a 2R do centro, do lado oposto à luz",
-     "porque": "O vértice está na metade da altura da luz. O raio de luz que passa pelo vértice percorre na horizontal, até o chão, a mesma distância que percorreu até o vértice.",
+     "conta": "3R/(2R + x) = (3R/2)/x → 3Rx = (3R/2) × (2R + x) → 3Rx = 3R² + (3R/2)x → (3R/2)x = 3R² → x = 2R",
+     "porque": "Luz, vértice do cone e V' (a sombra do vértice no chão) estão na mesma reta. Chame de x a distância do centro da base até V'. Os triângulos retângulos de alturas 3R (luz) e 3R/2 (vértice), com bases 2R + x e x, têm os mesmos ângulos (são semelhantes), então a altura dividida pela base dá o mesmo valor nos dois. V' fica a 2R do centro, do lado oposto à luz.",
      "tipo": "calcular"
     },
     {
      "faz": "Trace as tangentes de V' ao círculo",
-     "conta": "cos α = R/(2R) = 1/2 → α = 60° → arco de sombra = 2 · 60° = 120° → arco iluminado = 360° − 120° = 240°",
-     "porque": "No triângulo centro, ponto de tangência e V', o raio é perpendicular à tangente. As geratrizes com o pé no arco voltado para V' ficam na sombra.",
+     "conta": "cos α = R/(2R) → cos α = 1/2 → α = 60° | sombra = 2 × 60° → sombra = 120° | luz = 360° − 120° → luz = 240°",
+     "porque": "De V' saem duas tangentes à borda da base (retas que tocam o círculo num ponto só, perpendiculares ao raio ali). No triângulo centro O, ponto de tangência e V', o ângulo reto fica na tangência e a hipotenusa é OV' = 2R; cosseno = cateto adjacente/hipotenusa, e cos 60° = 1/2. Há uma tangente de cada lado de OV': o arco entre elas, voltado para V', mede 2 × 60° e fica na sombra.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área lateral inteira",
-     "conta": "g = √(R² + (3R/2)²) = √(13R²/4) = (R√13)/2 → A lateral = π · R · (R√13)/2 = (πR²√13)/2",
-     "porque": "A geratriz é a hipotenusa do triângulo com o raio e a altura do cone.",
+     "conta": "g = √(R² + (3R/2)²) → g = √(13R²/4) → g = (R√13)/2 | A lateral = π × R × g → A lateral = π × R × (R√13)/2 → A lateral = (πR²√13)/2",
+     "porque": "A geratriz g (segmento do vértice até a borda da base) é a hipotenusa do triângulo de catetos R e 3R/2 (Pitágoras). Área lateral do cone = π × R × g.",
      "tipo": "calcular"
     },
     {
      "faz": "Tome a fração iluminada",
-     "conta": "S = (240/360) · (πR²√13)/2 → S = (2/3) · (πR²√13)/2 → S = (πR²√13)/3",
-     "porque": "Na planificação, a lateral é um setor circular; cada fatia de ângulo da base corresponde à mesma fração da área.",
+     "conta": "S = (240/360) × (πR²√13)/2 → S = (2/3) × (πR²√13)/2 → S = (πR²√13)/3",
+     "porque": "Cada geratriz fica toda na luz ou toda na sombra, e elas se distribuem igualmente em volta do eixo: cada fatia de ângulo da base leva a mesma fração da área lateral. 240° de 360° são 2/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "S = (πR²√13)/3 → alternativa D",
-     "porque": "A base está apoiada no solo e não recebe luz; a área iluminada é só essa parte da lateral.",
+     "porque": "A base está apoiada no solo e não recebe luz; a área iluminada é só essa parte da lateral, (πR²√13)/3: alternativa D.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa D — S = πR²·√13/3",
+   "resposta": "Alternativa D — S = (πR²√13)/3",
    "checagem": "Pelo plano tangente: a geratriz que sai do ponto de ângulo θ da base fica no plano x·cos θ + y·sen θ + (2/3)·z = R. A luz (2R, 0, 3R) fica do lado de fora quando 2R·cos θ + 2R > R, ou seja, cos θ > −1/2: θ entre −120° e 120°, os mesmos 240°.",
    "erradas": {
-    "A": "πR²√13 não confere: é o dobro da área lateral inteira, (πR²√13)/2, e a região iluminada não pode passar da lateral.",
-    "B": "2πR²√13/3 não confere: vale 4/3 da área lateral inteira, mais do que toda a lateral do cone.",
-    "C": "πR²√13/2 sai de supor que, com a luz acima do vértice, toda a lateral fica iluminada: é a área lateral inteira, π·R·(R√13)/2. O lado oposto à luz, num arco de 120°, fica na sombra.",
-    "E": "13πR²/4 não confere: 13/4 = 3,25, maior que √13/2 ≈ 1,80, então a área passaria da lateral inteira."
+    "A": "πR²√13 sai de usar 2 × π × R × g, a fórmula da lateral do cilindro: 2 × π × R × (R√13)/2 = πR²√13. A lateral do cone é π × R × g = (πR²√13)/2, e só 2/3 dela recebe luz.",
+    "B": "(2πR²√13)/3 sai de acertar a fração iluminada, 2/3, mas aplicá-la a 2 × π × R × g, a fórmula da lateral do cilindro: (2/3) × πR²√13. A lateral do cone é π × R × g = (πR²√13)/2, e (2/3) × (πR²√13)/2 = (πR²√13)/3.",
+    "C": "(πR²√13)/2 sai de supor que, com a luz acima do vértice, toda a lateral fica iluminada: é a área lateral inteira, π × R × (R√13)/2. O lado oposto à luz, num arco de 120°, fica na sombra.",
+    "E": "(13πR²)/4 sai de calcular π × g², com g² = 13R²/4: é a área do círculo inteiro de raio g da planificação, não do setor que forma a lateral, π × R × g = (πR²√13)/2."
    },
-   "armadilha": "A luz estar acima do vértice não ilumina a lateral toda: um arco de 120° da base, do lado oposto à luz, fica na sombra.",
+   "armadilha": "Achar que a luz, por estar acima do vértice, ilumina a lateral inteira leva a (πR²√13)/2, alternativa C; um arco de 120° da base, do lado oposto à luz, fica na sombra.",
    "alerta": "",
    "essencial": {
     "pede": "A área da parte do cone iluminada por um ponto de luz a 3R de altura e 2R do eixo.",
@@ -1267,23 +1264,23 @@
   ],
   "quadro": [
    {
-    "linha": "V' a 2R do centro, oposto à luz",
-    "nota": "sombra do vértice: o vértice está na metade da altura da luz"
+    "linha": "x = 2R",
+    "nota": "sombra do vértice, do lado oposto à luz"
    },
    {
-    "linha": "cos α = R/(2R) = 1/2 → α = 60°",
+    "linha": "α = 60°",
     "nota": "tangentes de V' ao círculo da base"
    },
    {
-    "linha": "sombra: 120° ; luz: 240°",
-    "nota": "arco voltado para V' fica escuro"
+    "linha": "luz = 240°",
+    "nota": "arco de 120° voltado para V' fica escuro"
    },
    {
-    "linha": "g = (R√13)/2 ; A lateral = (πR²√13)/2",
-    "nota": "Pitágoras e π·R·g"
+    "linha": "A lateral = (πR²√13)/2",
+    "nota": "Pitágoras e π × R × g"
    },
    {
-    "linha": "S = (2/3) · (πR²√13)/2 = (πR²√13)/3",
+    "linha": "S = (πR²√13)/3",
     "nota": "240° de 360° são 2/3"
    }
   ],
@@ -1297,7 +1294,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pb411bc22": {
   "n": "8",
@@ -1335,26 +1336,26 @@
    "passos": [
     {
      "faz": "Desenhe a região possível",
-     "conta": "s > 0, t > 0, s + t < r → área = (r · r)/2 = r²/2",
-     "porque": "São os pontos abaixo da reta s + t = r no primeiro quadrante: um triângulo retângulo com catetos r.",
+     "conta": "s > 0, t > 0, s + t < r | área = (r × r)/2 = r²/2",
+     "porque": "Cada escolha (s, t) é um ponto do plano. Os pontos com s > 0, t > 0 e abaixo da reta s + t = r formam um triângulo retângulo de catetos r. Como a escolha é ao acaso, a probabilidade é a área favorável dividida pela área possível.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva as três condições",
      "conta": "s < r/2 | t < r/2 | r − s − t < r/2 → s + t > r/2",
-     "porque": "Se a + b + c = r, então a < b + c é o mesmo que a < r − a, isto é, a < r/2. Vale para os três lados.",
+     "porque": "Três segmentos formam triângulo quando cada um é menor que a soma dos outros dois (senão os dois menores não se alcançam). Como os três somam r, a < b + c é o mesmo que a < r − a, isto é, a < r/2. Vale para os três lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área favorável",
-     "conta": "vértices (r/2, 0), (0, r/2), (r/2, r/2) → área = ((r/2) · (r/2))/2 = r²/8",
-     "porque": "As três retas s = r/2, t = r/2 e s + t = r/2 cortam um triângulo retângulo de catetos r/2.",
+     "conta": "área = ((r/2) × (r/2))/2 = r²/8",
+     "porque": "As retas s = r/2, t = r/2 e s + t = r/2 se cortam nos pontos (r/2, 0), (0, r/2) e (r/2, r/2): um triângulo retângulo de catetos r/2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida e marque",
-     "conta": "P = (r²/8)/(r²/2) → P = 2/8 = 1/4 → alternativa D",
-     "porque": "A probabilidade é a razão das áreas; o r² cancela, então o resultado vale para qualquer r.",
+     "faz": "Divida as áreas",
+     "conta": "P = (r²/8)/(r²/2) → P = 2/8 = 1/4",
+     "porque": "O r² cancela, então o resultado vale para qualquer r: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1366,7 +1367,7 @@
     "C": "1/3 não confere: exigiria região favorável de área r²/6, e as três condições do triângulo deixam só r²/8.",
     "E": "3/4 sai do complementar: é a chance de os segmentos NÃO formarem triângulo, 1 − 1/4 = 3/4."
    },
-   "armadilha": "Os três segmentos têm de ser menores que r/2; esquecer a condição do terceiro, r − s − t < r/2, dobra a resposta.",
+   "armadilha": "Esquecer a condição do terceiro segmento, r − s − t < r/2, deixa só s < r/2 e t < r/2 e dá 1/2, a alternativa B. Os três segmentos têm de ser menores que r/2.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de s, t e r − s − t formarem um triângulo, com s e t sorteados e s + t < r.",
@@ -1382,19 +1383,19 @@
   ],
   "quadro": [
    {
-    "linha": "região possível: (r · r)/2 = r²/2",
-    "nota": "s > 0, t > 0, s + t < r"
+    "linha": "área = (r × r)/2 = r²/2",
+    "nota": "região possível"
    },
    {
-    "linha": "s < r/2 | t < r/2 | s + t > r/2",
+    "linha": "s < r/2 | t < r/2 | r − s − t < r/2 → s + t > r/2",
     "nota": "cada lado menor que r/2"
    },
    {
-    "linha": "área favorável: ((r/2) · (r/2))/2 = r²/8",
+    "linha": "área = ((r/2) × (r/2))/2 = r²/8",
     "nota": "triângulo do meio"
    },
    {
-    "linha": "P = (r²/8)/(r²/2) = 1/4",
+    "linha": "P = (r²/8)/(r²/2) → P = 2/8 = 1/4",
     "nota": "razão das áreas"
    }
   ],
@@ -1408,7 +1409,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P94b3aa41": {
   "n": "11",
@@ -1445,38 +1449,37 @@
    "passos": [
     {
      "faz": "Descreva as linhas da matriz",
-     "conta": "L_1 = (1, 1, 1, …, 1) | L_i (i ≥ 2) = (1, …, 1, 0, 1, …, 1), com 0 na coluna i",
-     "porque": "Na linha 1 tudo vale 1 (inclusive a11). Nas outras, só o elemento da diagonal é 0.",
+     "conta": "L_1 = (1, 1, 1, …, 1) | L_i = (1, …, 1, 0, 1, …, 1)",
+     "porque": "Na linha 1 tudo vale 1 (inclusive a11). Nas outras linhas (i ≥ 2), só o elemento da diagonal, na coluna i, é 0.",
      "tipo": "localizar"
     },
     {
      "faz": "Subtraia a 1.ª linha de cada outra",
-     "conta": "L_i − L_1 = (0, …, 0, −1, 0, …, 0), com −1 na coluna i",
-     "porque": "Onde as duas linhas têm 1, a diferença é 0; na diagonal fica 0 − 1 = −1. Essa operação não muda o determinante.",
+     "conta": "L_i − L_1 = (0, …, 0, −1, 0, …, 0)",
+     "porque": "Onde as duas linhas têm 1, a diferença é 0; na diagonal (coluna i) fica 0 − 1 = −1. Trocar uma linha por ela menos outra linha não muda o determinante.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique a diagonal da matriz triangular",
-     "conta": "diagonal: 1, −1, −1, …, −1 (2020 vezes) → det A = 1 · (−1)^2020 → det A = 1",
-     "porque": "Abaixo da diagonal só há zeros. São 2020 linhas com −1 (da 2 à 2021), e expoente par dá +1.",
+     "conta": "det A = 1 × (−1)^2020 → det A = 1",
+     "porque": "Agora abaixo da diagonal só há zeros (matriz triangular), e o determinante de matriz triangular é o produto da diagonal: 1 e 2020 vezes −1 (linhas 2 a 2021). Expoente par dá +1.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "det A = 1 → alternativa D",
-     "porque": "É o determinante pedido.",
+     "porque": "O determinante pedido é 1, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 1",
    "checagem": "Teste ordens pequenas: n = 2 dá det [1  1 ; 1  0] = −1; n = 3 dá det [1  1  1 ; 1  0  1 ; 1  1  0] = 1. O sinal alterna como (−1)^(n − 1); para n = 2021, (−1)^2020 = 1.",
    "erradas": {
-    "A": "A não confere: depois das subtrações a diagonal só tem 1 e −1, e o determinante, produto deles, tem módulo 1.",
-    "B": "B não confere: pelo mesmo motivo, o determinante só pode ser 1 ou −1, nunca 2021.",
-    "C": "C não confere: a matriz triangular obtida tem diagonal sem zeros, então o determinante é diferente de zero.",
-    "E": "E sai de contar 2021 fatores −1, incluindo a 1.ª linha: (−1)^2021 = −1. Mas a11 = 1, e só 2020 fatores valem −1."
+    "A": "−2021 não sai: depois de subtrair a 1ª linha das outras, a diagonal só tem 1 e −1, e o determinante, produto deles, só pode ser 1 ou −1.",
+    "B": "2021 não sai: a diagonal da matriz triangular só tem 1 e −1, então o determinante só pode ser 1 ou −1.",
+    "C": "0 não sai: a matriz triangular obtida não tem zero na diagonal (1 e 2020 vezes −1), então o produto da diagonal não é zero.",
+    "E": "Vem de contar 2021 fatores −1, incluindo a 1ª linha: (−1)^2021 = −1. Mas a11 = 1, e só 2020 fatores valem −1."
    },
-   "armadilha": "Errar a contagem dos −1 na diagonal: a 1.ª entrada é 1, então são 2020 fatores −1, expoente par.",
+   "armadilha": "Contar 2021 fatores −1 na diagonal e marcar a alternativa E (−1): a 1ª entrada é 1, então são 2020 fatores −1, expoente par, e det A = 1.",
    "alerta": "",
    "essencial": {
     "pede": "O determinante da matriz 2021×2021 dada.",
@@ -1492,19 +1495,15 @@
   ],
   "quadro": [
    {
-    "linha": "L_1 = (1, 1, …, 1); L_i = (1, …, 0, …, 1)",
+    "linha": "L_1 = (1, 1, 1, …, 1) | L_i = (1, …, 1, 0, 1, …, 1)",
     "nota": "0 só na diagonal das linhas i ≥ 2"
    },
    {
-    "linha": "L_i − L_1 = (0, …, −1, …, 0)",
+    "linha": "L_i − L_1 = (0, …, 0, −1, 0, …, 0)",
     "nota": "subtrair linha não muda o det"
    },
    {
-    "linha": "diagonal: 1, −1, …, −1",
-    "nota": "matriz triangular"
-   },
-   {
-    "linha": "det A = 1 · (−1)^2020 = 1",
+    "linha": "det A = 1 × (−1)^2020 → det A = 1",
     "nota": "2020 fatores −1, expoente par"
    }
   ],
@@ -1518,7 +1517,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0625b7a8": {
   "n": "5",
@@ -1565,43 +1567,43 @@
     {
      "faz": "Reagrupe os termos com α",
      "conta": "αz1 − (α − 1)z2 − z3 → z2 + α(z1 − z2) − z3",
-     "porque": "Abrindo −(α − 1)z2 = −αz2 + z2, sobra z2 + α(z1 − z2). Como z1 ≠ z2, esse ponto varre a reta que passa por z1 e z2.",
+     "porque": "Abrindo −(α − 1)z2 = −αz2 + z2, sobra z2 + α(z1 − z2): parte de z2 e anda α vezes o vetor de z2 até z1. Como α é qualquer real e z1 ≠ z2, esse ponto P percorre toda a reta que passa por z1 e z2.",
      "tipo": "calcular"
     },
     {
      "faz": "Traduza o mínimo como distância",
-     "conta": "|P − z3|, com P na reta z1z2 → mínimo = h (distância de z3 à reta)",
-     "porque": "O módulo da diferença é a distância entre dois pontos. O ponto da reta mais próximo de z3 é o pé da perpendicular, então o mínimo é a altura h.",
+     "conta": "",
+     "porque": "|P − z3| é a distância entre P e z3. Dos pontos de uma reta, o mais próximo de z3 é o pé da perpendicular baixada de z3; então o menor valor é essa distância h, a altura do triângulo z1z2z3.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a área do triângulo de dois jeitos",
-     "conta": "(|z1 − z2| · h)/2 = (|z1 − z2| · |z3 − z1| · |z3 − z2|)/(4 · 4)",
-     "porque": "Os três pontos estão na circunferência |z| = 4, que é a circunscrita do triângulo; logo R = 4. Do lado esquerdo, base z1z2 e altura h.",
+     "conta": "(|z1 − z2| × h)/2 = (|z1 − z2| × |z3 − z1| × |z3 − z2|)/(4 × 4)",
+     "porque": "A área de um triângulo também é (a × b × c)/(4R), com a, b, c os lados e R o raio da circunferência que passa pelos três vértices (a circunscrita). Os três pontos estão na circunferência |z| = 4, então R = 4. Do lado esquerdo, a mesma área com base z1z2 e altura h.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole h",
-     "conta": "h = (2 · |z3 − z1| · |z3 − z2|)/16 → h = (|z3 − z1| · |z3 − z2|)/8",
+     "conta": "h = (2 × |z3 − z1| × |z3 − z2|)/16 → h = (|z3 − z1| × |z3 − z2|)/8",
      "porque": "O fator |z1 − z2|, que não é zero porque z1 ≠ z2, aparece dos dois lados e se cancela; o 2 que dividia passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com as alternativas",
-     "conta": "menor valor = (1/8) · |z3 − z1| · |z3 − z2| → alternativa C",
-     "porque": "É exatamente a expressão da alternativa C.",
+     "conta": "",
+     "porque": "h = (1/8)|z3 − z1||z3 − z2| é exatamente a expressão da alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — (1/8)|z3 − z1||z3 − z2|.",
    "checagem": "Caso concreto: z1 = 4, z2 = 4i, z3 = −4. A reta x + y = 4 fica a |−4 − 4|/√2 = 4√2 de z3, e (1/8) · |−8| · |−4 − 4i| = (1/8) · 8 · 4√2 = 4√2. Bate. E com z3 = z1, α = 1 zera a expressão, e C também dá 0.",
    "erradas": {
-    "A": "A não confere: com z3 = z1, α = 1 zera a expressão, mas (1/8)|z1 + z2| só é 0 se z2 = −z1; com z1 = 4 e z2 = 4i, A vale √2/2.",
-    "B": "B não confere: (1/4)|z1 − z2| nem depende de z3, e com z3 = z1 o mínimo é 0, enquanto B é positivo porque z1 ≠ z2.",
-    "D": "D não confere: com z3 = z1 o mínimo é 0, mas (1/4)|z1 − z2 − z3| = (1/4)|−z2| = 1.",
-    "E": "E não confere: |z3| = 4 é constante, e o mínimo muda com a posição de z3; com z3 = z1 ele é 0."
+    "A": "(1/8)|z1 + z2| não confere: com z3 = z1, α = 1 zera a expressão, mas (1/8)|z1 + z2| só é 0 se z2 = −z1; com z1 = 4 e z2 = 4i, vale √2/2.",
+    "B": "(1/4)|z1 − z2| não confere: nem depende de z3, e com z3 = z1 o mínimo é 0, enquanto (1/4)|z1 − z2| é positivo porque z1 ≠ z2.",
+    "D": "(1/4)|z1 − z2 − z3| não confere: com z3 = z1 o mínimo é 0, mas a expressão vale (1/4)|−z2| = 1.",
+    "E": "|z3| sai de escolher α que zere αz1 − (α − 1)z2, sobrando |−z3| = |z3| = 4. Mas esse ponto corre na reta de z1 e z2, que só passa pela origem se z2 = −z1; e com z3 = z1 o mínimo é 0."
    },
-   "armadilha": "Tentar derivar ou abrir o módulo em partes real e imaginária em vez de enxergar αz1 − (α − 1)z2 como ponto que corre na reta de z1 e z2.",
+   "armadilha": "Achar que dá para escolher α que zere αz1 − (α − 1)z2: sobraria |−z3| = |z3| = 4, a alternativa E. Esse ponto corre na reta de z1 e z2, que só passa pela origem se z2 = −z1; o mínimo é a distância de z3 a essa reta.",
    "alerta": "",
    "essencial": {
     "pede": "O menor valor de |αz1 − (α − 1)z2 − z3| com α real e os três pontos na circunferência de raio 4.",
@@ -1617,19 +1619,15 @@
   ],
   "quadro": [
    {
-    "linha": "αz1 − (α − 1)z2 − z3 = z2 + α(z1 − z2) − z3",
+    "linha": "αz1 − (α − 1)z2 − z3 → z2 + α(z1 − z2) − z3",
     "nota": "juntar os termos com α"
    },
    {
-    "linha": "mínimo = h = distância de z3 à reta z1z2",
-    "nota": "o ponto corre na reta"
-   },
-   {
-    "linha": "(|z1 − z2| · h)/2 = (|z1 − z2| · |z3 − z1| · |z3 − z2|)/16",
+    "linha": "(|z1 − z2| × h)/2 = (|z1 − z2| × |z3 − z1| × |z3 − z2|)/(4 × 4)",
     "nota": "área de dois jeitos, R = 4"
    },
    {
-    "linha": "h = (|z3 − z1| · |z3 − z2|)/8",
+    "linha": "h = (2 × |z3 − z1| × |z3 − z2|)/16 → h = (|z3 − z1| × |z3 − z2|)/8",
     "nota": "cancelar |z1 − z2| e isolar h"
    }
   ],
@@ -1643,6 +1641,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

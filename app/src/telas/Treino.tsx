@@ -12,6 +12,7 @@ import { CartaoTeoriaView } from './Tema';
 import { ResolucaoView } from '../ui/Resolucao';
 import { CompletarView, FlashcardView, type Nota } from '../ui/Cartoes';
 import { registraTentativa } from './Questao';
+import { esqueceRespostas, marcaRespondida, respostaDaVisita } from '../logica/historico';
 import { notaFlash } from './Flashcards';
 import type { Letra, MateriaId, Questao } from '../dados/tipos';
 import { estadoMateriaVazio, type SessaoTreino } from '../estado/tipos';
@@ -46,20 +47,34 @@ export function montaTreino(mc: MateriaCarregada): SessaoTreino {
 
 /** Uma questão real dentro de um treino (o da matéria e o de todas as matérias, comando 32): responder, confirmar e a
  *  correção em 4 blocos. A resposta conta na matéria da questão; ctx diz de onde veio ('treino' ou 'misto'). */
-export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino' }: { mc: MateriaCarregada; q: Questao; aoTerminar: (ok: boolean) => void; ctx?: string }) {
+export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino', sessao }: { mc: MateriaCarregada; q: Questao; aoTerminar: (ok: boolean) => void; ctx?: string; sessao?: number }) {
   const m = mc.id;
   // questão de prova só de texto: a transcrição chega à parte (como na tela da questão); enquanto isso, o print
   const q = useQuestaoComTexto(m, q0) || q0;
   const [aba, setAba] = useState<AbaPainel>('res');
   const res = useResolucoes(m, q.sub);
-  const [escolha, setEscolha] = useState<Letra | null>(null);
-  const [revelado, setRevelado] = useState(false);
+  // resposta já dada e ainda não seguida (F5 antes do Continuar): a questão reabre corrigida, sem outra tentativa
+  // (revisão funcional de 15/12/2026; mesma regra da tela da questão, logica/historico.ts)
+  // a chave leva o início da sessão (t0): numa sessão nova, a mesma questão abre em branco
+  const chave = `${ctx}:${sessao ?? ''}:${q.id}`;
+  const dada = () => respostaDaVisita(chave)?.letra as Letra | undefined;
+  const [escolha, setEscolha] = useState<Letra | null>(() => dada() || null);
+  const [revelado, setRevelado] = useState(() => !!dada());
   const [riscadas, setRiscadas] = useState<Set<Letra>>(new Set());
   const crono = useCronometro(!revelado, q.id);
-  useEffect(() => { setEscolha(null); setRevelado(false); setRiscadas(new Set()); setAba('res'); }, [q.id]);
+  const reveladoEm = useRef(0);
+  const primeira = useRef(true);
+  useEffect(() => {
+    if (primeira.current) { primeira.current = false; return; }
+    const d = dada();
+    setEscolha(d || null); setRevelado(!!d); setRiscadas(new Set()); setAba('res');
+  }, [q.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const termina = () => { esqueceRespostas([chave]); aoTerminar(escolha === q.gab); };
   const confirma = () => {
     if (!escolha || revelado) return;
     registraTentativa(m, q.id, { letra: escolha, ok: escolha === q.gab, ts: Date.now(), seg: crono.total(), ctx });
+    marcaRespondida(chave, escolha);
+    reveladoEm.current = Date.now();
     setRevelado(true);
     setAba('res');
     requestAnimationFrame(() => mostraPainel(true));
@@ -68,8 +83,11 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino' }: { mc: M
     const f = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.tagName === 'INPUT' || (e.target as HTMLElement)?.tagName === 'TEXTAREA') return;
       const k = e.key.toUpperCase();
-      if (!revelado && 'ABCDE'.includes(k) && k.length === 1) setEscolha(k as Letra);
-      else if (e.key === 'Enter') { e.preventDefault(); revelado ? aoTerminar(escolha === q.gab) : confirma(); }
+      // Enter num botão ou link aciona esse botão (não confirma); só vale letra que a questão tem (sem E nas de 4)
+      if (e.key === 'Enter' && (e.target as HTMLElement)?.closest?.('button:not([role="radio"]), a, summary, [role="button"]')) return;
+      if (!revelado && 'ABCDE'.includes(k) && k.length === 1) { if (q.alts[k as Letra] !== undefined || !Object.keys(q.alts).length) setEscolha(k as Letra); }
+      // um Enter logo depois de confirmar não pula a correção (mesma espera de 900 ms da tela da questão)
+      else if (e.key === 'Enter') { e.preventDefault(); if (!revelado) confirma(); else if (Date.now() - reveladoEm.current > 900) termina(); }
     };
     addEventListener('keydown', f);
     return () => removeEventListener('keydown', f);
@@ -86,7 +104,7 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino' }: { mc: M
           {!revelado ? (
             <button className="btn btn-conf" disabled={!escolha} onClick={confirma}>Confirmar resposta</button>
           ) : (
-            <button className="btn btn-conf" onClick={() => aoTerminar(escolha === q.gab)}>Continuar <Icone nome="direita" /></button>
+            <button className="btn btn-conf" onClick={termina}>Continuar <Icone nome="direita" /></button>
           )}
         </RespostaCartao>
         {!urlPrint(m, q.id) && <LinhaFonte q={q} />}
@@ -94,7 +112,7 @@ export function QuestaoInline({ mc, q: q0, aoTerminar, ctx = 'treino' }: { mc: M
       <aside className="folha q-lado" id="q-lado" aria-label="Resolução, teoria e fonte">
         <AbasPainel aba={aba} aoMudar={setAba} />
         <div className="q-lado-corpo" id="q-lado-corpo">
-          {aba === 'res' && (revelado ? <><ResolucaoView q={q} r={res ? res[q.id] : undefined} marcada={escolha} /><div className="q-lado-fim"><span /><button className="btn" onClick={() => aoTerminar(escolha === q.gab)}>Continuar <Icone nome="direita" /></button></div></> : (
+          {aba === 'res' && (revelado ? <><ResolucaoView q={q} r={res ? res[q.id] : undefined} marcada={escolha} /><div className="q-lado-fim"><span /><button className="btn" onClick={termina}>Continuar <Icone nome="direita" /></button></div></> : (
             <div className="q-trava"><Icone nome="lampada" /><div><b>A resolução aparece depois da sua resposta</b><p>Marque uma alternativa e confirme. A correção começa pela alternativa que você marcou.</p></div></div>
           ))}
           {aba === 'teo' && (
@@ -195,7 +213,7 @@ export function Treino() {
       </div>
       {ses.i === 0 && <div className="q-regiao"><FiltroRegiaoChips compacto aoMudar={recomecar} /></div>}
       <div className="q-corpo">
-        {it.k === 'q' && mc.porId.get(it.id) && <QuestaoInline mc={mc} q={mc.porId.get(it.id)!} aoTerminar={(ok) => avanca(it.id, ok ? 'a' : 'e')} />}
+        {it.k === 'q' && mc.porId.get(it.id) && <QuestaoInline mc={mc} q={mc.porId.get(it.id)!} sessao={ses.t0} aoTerminar={(ok) => avanca(it.id, ok ? 'a' : 'e')} />}
         {it.k === 'f' && (() => { const c = todos.find((x) => x.id === it.id); const md = c && mc.conteudo.modulos.find((x) => x.id === c.mod); return c ? <FlashcardView m={m} c={c} todos={todos} tema={md?.nome} conteudo={cap(md?.subs.find((x) => x.id === c.sub)?.nome || '') || undefined} aoNotar={(n, o) => { notaFlash(m, c.id, n, o); avanca(c.id, n); }} /> : null; })()}
         {it.k === 'c' && (() => { const c = mc.conteudo.essencial.completar.find((x) => x.id === it.id); return c ? <CompletarView m={m} c={c} aoNotar={(n, o) => { notaFlash(m, c.id, n, o); avanca(c.id, n); }} /> : null; })()}
         {((it.k === 'q' && !mc.porId.get(it.id))) && <div className="vazio"><p>Este item não está disponível.</p><button className="btn sec" onClick={() => avanca(it.id, 'q')}>Pular</button></div>}

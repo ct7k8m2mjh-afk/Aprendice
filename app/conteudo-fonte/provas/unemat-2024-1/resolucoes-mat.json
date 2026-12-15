@@ -205,7 +205,7 @@
    "antes": {
     "texto": "Calcule as diferenças entre termos vizinhos: elas se alternam, +25 e −3. Então, de dois em dois termos, a sequência anda 25 − 3 = 22. Os termos de posição ímpar (1º, 3º, 5º, ...) formam uma PA de razão 22, e o 11º termo está nela.",
     "formulas": [
-     "a_n = a_1 + (n − 1)·r (termo geral da PA)"
+     "an = a1 + (n − 1) × r (termo geral da PA)"
     ],
     "simbolos": [
      [
@@ -228,20 +228,19 @@
     },
     {
      "faz": "Separe os termos de posição ímpar",
-     "conta": "1º: 23 | 3º: 45 | 5º: 67 → razão 45 − 23 = 22",
-     "porque": "De dois em dois termos a sequência anda 25 − 3 = 22, então os de posição ímpar formam uma PA.",
+     "conta": "45 − 23 = 22 | 67 − 45 = 22",
+     "porque": "De dois em dois termos a sequência anda 25 − 3 = 22. Então os termos de posição ímpar (1º: 23, 3º: 45, 5º: 67) formam uma PA, progressão aritmética: sequência em que se soma sempre o mesmo número, aqui 22, chamado razão.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache o 11º termo nessa PA",
-     "conta": "11º = 6º termo da PA ímpar = 23 + (6 − 1) × 22 = 23 + 110 = 133",
-     "porque": "As posições 1, 3, 5, 7, 9, 11 são os termos 1 a 6 dessa PA.",
+     "conta": "a11 = 23 + (6 − 1) × 22 = 23 + 5 × 22 = 23 + 110 = 133",
+     "porque": "Termo geral da PA: an = a1 + (n − 1) × r. Parte do 1º termo e soma a razão uma vez para cada termo depois dele, por isso n − 1. As posições 1, 3, 5, 7, 9 e 11 são os termos 1 a 6 dessa PA, então n = 6, com a1 = 23 e r = 22.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "133 → alternativa E",
-     "porque": "A senha é o 11º termo: 133.",
+     "porque": "A senha é o 11º termo, 133: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -250,10 +249,10 @@
    "erradas": {
     "A": "136 sai de parar uma posição antes: é o 10º termo (111 + 25 = 136).",
     "B": "161 sai de errar a vez da alternância: 136 + 25 = 161. Do 10º para o 11º a vez é do −3, porque o +25 vale das posições ímpares para as pares.",
-    "C": "139 não confere: não está na sequência; os termos de posição ímpar são 23 + 22m (139 − 23 = 116 não é múltiplo de 22) e os de posição par são 48 + 22m (139 − 48 = 91 também não).",
+    "C": "139 sai de trocar o sinal na última passagem: o 10º termo é 136, e 136 + 3 = 139. Do 10º para o 11º termo a regra é tirar 3: 136 − 3 = 133.",
     "D": "158 sai de ir uma posição além: é o 12º termo (133 + 25 = 158)."
    },
-   "armadilha": "Contar uma posição a mais ou a menos, ou aplicar o +25 onde a vez é do −3.",
+   "armadilha": "Parar uma posição antes e marcar o 10º termo, 136 (alternativa A). O 11º termo é 136 − 3 = 133.",
    "alerta": "",
    "essencial": {
     "pede": "O 11º termo de 23, 48, 45, 70, 67, 92, ...",
@@ -269,20 +268,12 @@
   ],
   "quadro": [
    {
-    "linha": "diferenças: +25, −3, +25, −3, +25",
-    "nota": "padrão"
+    "linha": "45 − 23 = 22",
+    "nota": "razão da PA dos ímpares"
    },
    {
-    "linha": "ímpares: 23, 45, 67, ... razão 22",
-    "nota": "PA escondida"
-   },
-   {
-    "linha": "23 + 5 × 22 = 133",
-    "nota": "11º termo"
-   },
-   {
-    "linha": "resposta: 133 (E)",
-    "nota": "conclusão"
+    "linha": "a11 = 23 + (6 − 1) × 22 = 23 + 5 × 22 = 23 + 110 = 133",
+    "nota": "11º termo = 6º termo da PA"
    }
   ],
   "visual": null,
@@ -295,7 +286,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7698a3a9": {
   "n": "11",
@@ -335,7 +329,7 @@
     {
      "faz": "Calcule a área",
      "conta": "((60 + 30) × 40)/2 → (90 × 40)/2 → 1800 m²",
-     "porque": "Média das bases vezes a altura.",
+     "porque": "Área do trapézio = ((base maior + base menor) × altura)/2, com bases 60 m e 30 m e altura 40 m.",
      "tipo": "calcular"
     },
     {
@@ -346,8 +340,7 @@
     },
     {
      "faz": "Marque",
-     "conta": "R$ 21.294,00 → alternativa A",
-     "porque": "Custo total da grama.",
+     "porque": "O custo total da grama é R$ 21.294,00: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -357,9 +350,9 @@
     "B": "R$ 7.098,00 sai de calcular só o triângulo da direita: (30 × 40)/2 = 600 m², e 600 × 11,83 = 7 098.",
     "C": "R$ 28.392,00 sai de tratar a praça como retângulo 60 × 40 = 2400 m²: 2400 × 11,83 = 28 392.",
     "D": "R$ 14.196,00 sai de calcular só o retângulo da esquerda: 30 × 40 = 1200 m², e 1200 × 11,83 = 14 196.",
-    "E": "R$ 21.295,00 não confere: 21 295 ÷ 11,83 ≈ 1800,08 m², que não é a área de 1800 m²; o custo exato é 21 294."
+    "E": "R$ 21.295,00 não confere: 21 295/11,83 ≈ 1800,08 m², que não é a área de 1800 m²; o custo exato é 1800 × 11,83 = 21 294."
    },
-   "armadilha": "Os 50 m são o lado inclinado; a altura do trapézio é 40 m.",
+   "armadilha": "Tratar a praça como retângulo de 60 m por 40 m: 2400 m² e R$ 28.392,00 (alternativa C). O lado inclinado corta um triângulo de 30 m por 40 m, e a área é 1800 m².",
    "alerta": "",
    "essencial": {
     "pede": "O custo da grama para toda a praça em forma de trapézio.",
@@ -375,20 +368,16 @@
   ],
   "quadro": [
    {
-    "linha": "bases 30 e 60 ; altura 40",
+    "linha": "altura: 40 m",
     "nota": "50 m é o lado inclinado"
    },
    {
-    "linha": "((60 + 30) × 40)/2 = 1800",
-    "nota": "área em m²"
+    "linha": "1800 m²",
+    "nota": "área da praça"
    },
    {
     "linha": "1800 × 11,83 = 21294",
     "nota": "custo em reais"
-   },
-   {
-    "linha": "R$ 21.294,00",
-    "nota": "alternativa A"
    }
   ],
   "visual": null,
@@ -401,7 +390,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pae0a6a00": {
   "n": "16",
@@ -432,13 +424,13 @@
     {
      "faz": "Posicione o ponteiro dos minutos",
      "conta": "30 min × 6° = 180°",
-     "porque": "Em 30 minutos o ponteiro grande anda meia volta e aponta para o 6.",
+     "porque": "O ponteiro dos minutos dá uma volta (360°) em 60 minutos: 360°/60 = 6° por minuto, medindo a partir do 12. Em 30 minutos ele anda meia volta e aponta para o 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Posicione o ponteiro das horas",
      "conta": "10 × 30° + 30 × 0,5° = 300° + 15° = 315°",
-     "porque": "Às 10h em ponto ele estaria no 10 (300°); em 30 minutos anda mais 15°.",
+     "porque": "O ponteiro das horas dá uma volta em 12 horas: 360°/12 = 30° por hora, e 30°/60 = 0,5° por minuto. Às 10h em ponto ele estaria no 10 (10 × 30° = 300°); nos 30 minutos anda mais 30 × 0,5° = 15°.",
      "tipo": "calcular"
     },
     {
@@ -449,8 +441,8 @@
     },
     {
      "faz": "Marque a alternativa",
-     "conta": "menor ângulo = 135° → alternativa B",
-     "porque": "O comando pede o menor dos dois ângulos formados, e 135° é menor que 360° − 135° = 225°.",
+     "conta": "",
+     "porque": "O comando pede o menor dos dois ângulos formados, e 135° é menor que o outro, 360° − 135° = 225°. O menor ângulo é 135°: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -462,7 +454,7 @@
     "D": "138° não confere: com 0,5° por minuto o ponteiro das horas está em 315°, e 315° − 180° = 135°, não 138°.",
     "E": "120° sai de deixar o ponteiro das horas parado no 10: 300° − 180° = 120°. Em 30 minutos ele anda mais 15°."
    },
-   "armadilha": "Às 10h30 o ponteiro das horas não está no 10: ele avançou 15° em direção ao 11.",
+   "armadilha": "Deixar o ponteiro das horas parado no 10 (300°) dá 300° − 180° = 120°, a alternativa E. Às 10h30 ele já avançou 15° em direção ao 11, e o ângulo é 135°.",
    "alerta": "",
    "essencial": {
     "pede": "O menor ângulo entre os ponteiros às 10h30.",
@@ -478,20 +470,16 @@
   ],
   "quadro": [
    {
-    "linha": "minutos: 30 × 6° = 180°",
+    "linha": "30 min × 6° = 180°",
     "nota": "posição do ponteiro grande"
    },
    {
-    "linha": "horas: 10 × 30° + 30 × 0,5° = 300° + 15° = 315°",
+    "linha": "10 × 30° + 30 × 0,5° = 300° + 15° = 315°",
     "nota": "posição do ponteiro pequeno, com o avanço"
    },
    {
     "linha": "315° − 180° = 135°",
     "nota": "diferença entre as posições"
-   },
-   {
-    "linha": "135° < 180° → menor ângulo = 135°",
-    "nota": "já é o menor"
    }
   ],
   "visual": null,
@@ -504,7 +492,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P970d37c0": {
   "n": "10",
@@ -546,7 +537,7 @@
     {
      "faz": "Calcule o lado AB",
      "conta": "AB = √((5 − 2)² + (1 − 4)²) → AB = √(9 + 9) = √18 → AB = 3√2",
-     "porque": "√18 = √(9 · 2) = 3√2.",
+     "porque": "A distância vem de Pitágoras: a diferença dos x (Δx) e a dos y (Δy) são os catetos de um triângulo retângulo, e a distância é a hipotenusa: d² = (Δx)² + (Δy)². Aqui Δx = 3 e Δy = −3. √18 = √(9 × 2) = 3√2.",
      "tipo": "calcular"
     },
     {
@@ -557,26 +548,26 @@
     },
     {
      "faz": "Classifique e some",
-     "conta": "AC = BC = √17 → isósceles | 3√2 + √17 + √17 = 3√2 + 2√17",
-     "porque": "Dois lados iguais fazem o triângulo isósceles; o perímetro junta os dois √17.",
+     "conta": "3√2 + √17 + √17 = 3√2 + 2√17",
+     "porque": "Isósceles é o triângulo com dois lados iguais, e AC = BC = √17. O perímetro é a soma dos três lados e junta os dois √17.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha a alternativa",
-     "conta": "Isósceles, 3√2 + 2√17 → alternativa A",
-     "porque": "A tem a classificação e o perímetro certos; C repete a palavra isósceles com outro perímetro.",
+     "conta": "isósceles, perímetro 3√2 + 2√17",
+     "porque": "A tem a classificação e o perímetro certos: alternativa A. C também diz isósceles, mas com perímetro 3√2 + 2√5.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — Isósceles, 3√2 + 2√17",
-   "checagem": "Em decimal: 3√2 ≈ 4,243 e √17 ≈ 4,123, então o perímetro é ≈ 4,243 + 4,123 + 4,123 ≈ 12,49. E AC = BC confere por outro caminho: o ponto médio de AB é (3,5; 2,5), e de lá até C o deslocamento é (2,5; 2,5), perpendicular a AB, de deslocamento (3; −3), porque 2,5 · 3 + 2,5 · (−3) = 0. C está na mediatriz de AB, logo a mesma distância de A e de B.",
+   "checagem": "Em decimal: 3√2 ≈ 4,243 e √17 ≈ 4,123, então o perímetro é ≈ 4,243 + 4,123 + 4,123 ≈ 12,49. E AC = BC confere por outro caminho: o ponto médio de AB é (3,5; 2,5), e de lá até C o deslocamento é (2,5; 2,5), perpendicular a AB, de deslocamento (3; −3), porque 2,5 × 3 + 2,5 × (−3) = 0. C está na mediatriz de AB, logo a mesma distância de A e de B.",
    "erradas": {
     "B": "B (Escaleno, 3√2 + 2√17) não confere: o perímetro está certo, mas AC e BC valem √17 os dois, então o triângulo tem dois lados iguais.",
     "C": "C (Isósceles, 3√2 + 2√5) não confere: nenhum lado vale √5; os lados iguais valem √17, de 4² + 1² = 17.",
     "D": "D (Equilátero, 2√3 + 2√5) não confere: AB = 3√2 ≈ 4,24 é diferente de √17 ≈ 4,12; e o perímetro 2√3 + 2√5 não tem nenhum dos lados.",
     "E": "E (Equilátero, 4(√2 + √5)) não confere: os lados não são todos iguais, e 4(√2 + √5) ≈ 14,60 não é o perímetro, que dá ≈ 12,49."
    },
-   "armadilha": "Conferir só o perímetro e marcar escaleno: √18 e √17 parecem próximos, mas o que define isósceles são os dois √17.",
+   "armadilha": "Conferir só o perímetro: a alternativa B tem o mesmo perímetro, 3√2 + 2√17, mas diz escaleno. Como AC = BC = √17, o triângulo é isósceles.",
    "alerta": "No texto da prova as alternativas aparecem só com a classificação, e A e C ficam iguais (\"Isósceles\"); o perímetro de cada alternativa está só no print: (A) Isósceles 3√2 + 2√17; (B) Escaleno 3√2 + 2√17; (C) Isósceles 3√2 + 2√5; (D) Equilátero 2√3 + 2√5; (E) Equilátero 4(√2 + √5).",
    "essencial": {
     "pede": "A classificação pelos lados e o perímetro do triângulo A(2, 4), B(5, 1), C(6, 5).",
@@ -592,20 +583,16 @@
   ],
   "quadro": [
    {
-    "linha": "AB² = 3² + (−3)² = 18 → AB = 3√2",
+    "linha": "AB = √((5 − 2)² + (1 − 4)²) → AB = √(9 + 9) = √18 → AB = 3√2",
     "nota": "lado AB"
    },
    {
-    "linha": "AC² = 4² + 1² = 17 → AC = √17",
-    "nota": "lado AC"
+    "linha": "AC = √(4² + 1²) = √17 | BC = √(1² + 4²) = √17",
+    "nota": "AC e BC iguais"
    },
    {
-    "linha": "BC² = 1² + 4² = 17 → BC = √17",
-    "nota": "lado BC, igual a AC"
-   },
-   {
-    "linha": "P = 3√2 + 2√17",
-    "nota": "perímetro do isósceles"
+    "linha": "3√2 + √17 + √17 = 3√2 + 2√17",
+    "nota": "perímetro"
    }
   ],
   "visual": null,
@@ -618,7 +605,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd8a4b496": {
   "n": "17",
@@ -659,15 +649,15 @@
    "pista": "Escreva o raio e o centro do n-ésimo círculo antes de mexer nas áreas.",
    "passos": [
     {
-     "faz": "Leia o padrão da figura",
-     "conta": "1º: r = 1, centro (0, 0) | 2º: r = 3, centro (2, 0) | 3º: r = 5, centro (4, 0)",
-     "porque": "Raio e abscissa crescem 2 a cada círculo, e todos encostam em x = −1.",
-     "tipo": "localizar"
+     "faz": "Escreva raio e centro do círculo n",
+     "conta": "r_n = 1 + (n − 1) × 2 → r_n = 2n − 1 | x_n = 0 + (n − 1) × 2 → x_n = 2n − 2",
+     "porque": "O raio começa em 1 e a abscissa do centro (a coordenada x) começa em 0; os dois crescem 2 a cada círculo (termo geral da PA: primeiro termo + (n − 1) × razão). Na figura, todos os círculos encostam em (−1, 0) e cada novo envolve os anteriores, então a área coberta é a do maior círculo.",
+     "tipo": "calcular"
     },
     {
      "faz": "Escreva o aumento de área",
-     "conta": "π(2n − 1)² − π(2n − 3)² → π(8n − 8) = 8π(n − 1)",
-     "porque": "O círculo novo contém o anterior; o ganho é a coroa entre os dois. Os ganhos 8π, 16π, 24π, ... formam a PA de razão 8π do enunciado.",
+     "conta": "π(2n − 1)² − π(2n − 3)² → π(4n² − 4n + 1) − π(4n² − 12n + 9) → 8πn − 8π → 8π(n − 1)",
+     "porque": "Área do círculo: π × raio². O círculo novo (raio 2n − 1) contém o anterior (raio 2(n − 1) − 1 = 2n − 3), então o ganho é a coroa, o anel entre os dois. Os ganhos 8π, 16π, 24π, ... formam a PA de razão 8π do enunciado.",
      "tipo": "calcular"
     },
     {
@@ -678,26 +668,26 @@
     },
     {
      "faz": "Ache o centro do 8º círculo",
-     "conta": "x_8 = 2 · (8 − 1) = 14 → centro (14, 0) ; r_8 = 15",
-     "porque": "A abscissa do centro cresce 2 a cada círculo, a partir de 0.",
+     "conta": "x_8 = 2 × 8 − 2 → x_8 = 14",
+     "porque": "A abscissa do centro do círculo n é 2n − 2 (passo 1), e a ordenada é sempre 0, porque os centros ficam no eixo x: o centro é (14, 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Volte ao comando",
-     "conta": "centro (14, 0) → alternativa A",
-     "porque": "A pergunta pede as coordenadas do centro do círculo criado.",
+     "conta": "",
+     "porque": "A pergunta pede as coordenadas do centro do círculo criado, o 8º: (14, 0), alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — (14, 0)",
    "checagem": "Confira pelas áreas: o 8º círculo tem raio 15 e o 7º, raio 13; 225π − 169π = 56π. E o 8º vai de x = 14 − 15 = −1 a x = 29, ainda encostando em (−1, 0) como os outros.",
    "erradas": {
-    "B": "(15π, 0) mistura o raio do 8º círculo, 15, com π. A abscissa do centro não leva π: os centros são 0, 2, 4, ..., e o do 8º é 14.",
-    "C": "(8, 0) sai de usar o número do círculo, n = 8, como abscissa. O centro do n-ésimo círculo fica em 2(n − 1) = 14.",
+    "B": "(15π, 0) sai de trocar o centro pelo raio do 8º círculo, 2 × 8 − 1 = 15, e juntar o π da área. A abscissa do centro não leva π: é 2 × 8 − 2 = 14.",
+    "C": "(8, 0) sai de usar o número do círculo, n = 8, como abscissa. O centro do círculo n fica em 2n − 2 = 14.",
     "D": "(11π, 0) não confere: as abscissas dos centros são sempre pares e sem π (0, 2, 4, ...); 11π ≈ 34,6 não é nenhuma delas.",
-    "E": "(12, 0) sai de tomar 56π/8π = 7 como o número do círculo: o 7º tem centro 2 · 6 = 12. Mas 7 é o número de aumentos; o círculo criado é o 8º."
+    "E": "(12, 0) sai de tomar 56π/8π = 7 como o número do círculo: o 7º tem centro 2 × 7 − 2 = 12. Mas 7 é o número de aumentos; o círculo criado é o 8º."
    },
-   "armadilha": "56π ÷ 8π = 7 conta aumentos, não círculos: o 7º aumento acontece ao criar o 8º círculo.",
+   "armadilha": "Tomar 56π/8π = 7 como o número do círculo leva ao 7º círculo, de centro (12, 0), alternativa E; 7 é o número de aumentos, e o 7º aumento acontece ao criar o 8º círculo, de centro (14, 0).",
    "alerta": "",
    "essencial": {
     "pede": "O centro do círculo cuja criação aumentou a área coberta em 56π.",
@@ -713,19 +703,23 @@
   ],
   "quadro": [
    {
-    "linha": "r_n = 2n − 1 ; x_n = 2(n − 1)",
-    "nota": "padrão da figura"
+    "linha": "r_n = 2n − 1",
+    "nota": "raio cresce 2 a cada círculo"
    },
    {
-    "linha": "π(2n − 1)² − π(2n − 3)² = 8π(n − 1)",
+    "linha": "x_n = 2n − 2",
+    "nota": "centro anda 2 a cada círculo"
+   },
+   {
+    "linha": "8π(n − 1)",
     "nota": "aumento de área"
    },
    {
-    "linha": "8π(n − 1) = 56π → n − 1 = 7",
+    "linha": "8π(n − 1) = 56π → n − 1 = 56/8 = 7 → n = 8",
     "nota": "o 8π passa dividindo"
    },
    {
-    "linha": "n = 8 → x_8 = 2 · 7 = 14",
+    "linha": "x_8 = 14",
     "nota": "centro (14, 0)"
    }
   ],
@@ -744,7 +738,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcf7e05dd": {
   "n": "12",
@@ -790,25 +787,19 @@
     {
      "faz": "Calcule a área de DEF",
      "conta": "A = 27,7100/4 → A = 6,9275 m²",
-     "porque": "A divisão é exata: 4 × 6,9275 = 27,71.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "6,9275 m² → alternativa B",
-     "porque": "Confira as quatro casas: a D difere só na última.",
+     "porque": "A divisão é exata: 4 × 6,9275 = 27,71. Confira as quatro casas, porque a alternativa D difere só na última: a resposta é a alternativa B.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — 6,9275m2 (6,9275 m²)",
+   "resposta": "Alternativa B — 6,9275 m²",
    "checagem": "Faça o caminho de volta: 4 × 6,9275 = 27,7100 m², a área de ABC. Na figura, os 3 triângulos dos cantos e DEF são iguais e somam o todo.",
    "erradas": {
     "A": "6,7592 m² não confere: 4 × 6,7592 = 27,0368, diferente de 27,7100.",
     "C": "9,9275 m² não confere: 4 × 9,9275 = 39,71, bem acima da área de ABC.",
-    "D": "6,9276 m² sai de arredondar para cima uma divisão que é exata: 27,7100/4 = 6,9275 sem resto.",
+    "D": "6,9276 m² não confere: 4 × 6,9276 = 27,7104, diferente de 27,7100.",
     "E": "9,2366 m² sai de dividir por 3 em vez de 4: 27,7100/3 = 9,23666..., cortado na 4ª casa."
    },
-   "armadilha": "São 4 triângulos iguais, não 3: o de dentro tem um quarto da área, e a divisão é exata.",
+   "armadilha": "Dividir por 3, como se os pontos médios partissem ABC em 3 triângulos: 27,7100/3 = 9,23666…, que cortado na 4ª casa dá 9,2366 (alternativa E). São 4 triângulos iguais (3 nos cantos e DEF no meio): 27,7100/4 = 6,9275 m².",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo DEF, formado pelos pontos médios dos lados de ABC, cuja área é 27,7100 m².",
@@ -824,15 +815,15 @@
   ],
   "quadro": [
    {
-    "linha": "razão dos lados = 1/2",
+    "linha": "lado de DEF = (lado de ABC)/2",
     "nota": "pontos médios"
    },
    {
-    "linha": "razão das áreas = (1/2)² = 1/4",
+    "linha": "razão das áreas = (1/2)² → 1/4",
     "nota": "área segue o quadrado"
    },
    {
-    "linha": "A = 27,7100/4 = 6,9275",
+    "linha": "A = 27,7100/4 → A = 6,9275 m²",
     "nota": "um quarto de ABC"
    }
   ],
@@ -846,6 +837,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

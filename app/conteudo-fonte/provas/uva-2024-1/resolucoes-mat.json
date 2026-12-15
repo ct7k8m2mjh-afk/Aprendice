@@ -220,7 +220,7 @@
     "texto": "C(x) é o custo total de x metros. Para A e B, calcule C(10), C(1) e C(5). Para C e D, \"custo relativamente menor\" é o custo por metro, C(x)/x. Como C tem termo em x³, o custo por metro cresce como 0,1x² quando x aumenta.",
     "formulas": [
      "C(x) = 0,1x³ − 0,3x² + 0,2x + 0,5",
-     "custo por metro = C(x) ÷ x"
+     "custo por metro = C(x)/x"
     ],
     "simbolos": [
      [
@@ -233,42 +233,47 @@
    "passos": [
     {
      "faz": "Calcule C(10)",
-     "conta": "C(10) = 100 − 30 + 2 + 0,5 = 72,5",
-     "porque": "Custo real de 10 m.",
+     "conta": "C(10) = 0,1 × 1 000 − 0,3 × 100 + 0,2 × 10 + 0,5 → 100 − 30 + 2 + 0,5 → 72,5",
+     "porque": "Troque x por 10 no polinômio: 10³ = 1 000 e 10² = 100. É o custo real de 10 m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste A e B",
-     "conta": "10 · C(1) = 10 · 0,5 = 5 | C(5) + C(5) = 6,5 + 6,5 = 13",
-     "porque": "Nenhum dá 72,5: polinômio não é proporcional.",
+     "faz": "Calcule C(1), C(2) e C(5)",
+     "conta": "C(1) = 0,1 − 0,3 + 0,2 + 0,5 → 0,5 | C(2) = 0,8 − 1,2 + 0,4 + 0,5 → 0,5 | C(5) = 12,5 − 7,5 + 1 + 0,5 → 6,5",
+     "porque": "Do mesmo jeito, troque x por 1, 2 e 5 (2³ = 8, 2² = 4, 5³ = 125, 5² = 25).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste as alternativas A e B",
+     "conta": "10 × C(1) = 10 × 0,5 → 5 | C(5) + C(5) = 6,5 + 6,5 → 13",
+     "porque": "Nenhum dá 72,5: o custo não é proporcional ao comprimento, porque o x³ cresce muito mais rápido. As alternativas A e B são falsas.",
      "tipo": "eliminar"
     },
     {
      "faz": "Calcule o custo por metro",
-     "conta": "C(2)/2 = 0,25 | C(5)/5 = 1,3 | C(10)/10 = 7,25",
-     "porque": "Medida de custo relativo.",
+     "conta": "C(1)/1 → 0,5 | C(2)/2 → 0,25 | C(5)/5 → 1,3 | C(10)/10 → 7,25",
+     "porque": "Custo relativo é o custo de cada metro, C(x)/x. Ele cai de 1 m para 2 m, mas depois só sobe.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "custo por metro cresce com x → comprar mais não barateia → alternativa D",
-     "porque": "O termo 0,1x³ faz o custo por metro subir.",
+     "porque": "A alternativa C diz que comprar mais barateia o metro, mas a partir de cerca de 2 m o custo por metro sobe (1,3 em 5 m, 7,25 em 10 m). Então a alternativa C é falsa como regra, e vale a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — adquirir mais metros não torna o custo relativamente menor",
    "checagem": "Para x grande, C(x)/x = 0,1x² − 0,3x + 0,2 + 0,5/x, dominado por 0,1x², que só cresce. Em 20 m: C(20)/20 = 40 − 6 + 0,2 + 0,025 = 34,225 por metro.",
    "erradas": {
-    "A": "Falsa: 10 · C(1) = 5, mas C(10) = 72,5. Polinômio com x³ e termo fixo não é proporcional.",
+    "A": "Falsa: 10 × C(1) = 5, mas C(10) = 72,5. Polinômio com x³ e termo fixo não é proporcional.",
     "B": "Falsa: C(5) + C(5) = 13, mas C(10) = 72,5.",
     "C": "Falsa como regra: o custo por metro vai de 0,25 (2 m) para 1,3 (5 m) e 7,25 (10 m); cresce."
    },
-   "armadilha": "Custo relativo é por metro, C(x)/x, e não o custo total.",
+   "armadilha": "Ver que de 1 m para 2 m o custo por metro cai (0,5 para 0,25) e marcar a alternativa C. A partir de cerca de 2,1 m ele só sobe: 1,3 em 5 m, 7,25 em 10 m.",
    "alerta": "Até cerca de 2,1 m o custo por metro cai (0,5 em 1 m, 0,25 em 2 m); a partir daí só sobe (1,3 em 5 m, 7,25 em 10 m). A banca toma C como regra geral (\"comprar mais barateia\"), que é falsa, e D como a sua negação, que é a correta. Vale o gabarito oficial.",
    "essencial": {
     "pede": "Qual afirmação sobre o custo do rodapé é correta.",
     "chave": "C(10) = 72,5 derruba A e B; C(x)/x cresce (0,25; 1,3; 7,25), então D.",
-    "cuidado": "Polinômio não é proporcional: C(10) ≠ 10 · C(1)."
+    "cuidado": "Polinômio não é proporcional: C(10) ≠ 10 × C(1)."
    }
   },
   "caminhos": [
@@ -279,20 +284,20 @@
   ],
   "quadro": [
    {
-    "linha": "C(10) = 100 − 30 + 2 + 0,5 = 72,5",
-    "nota": "custo de 10 m"
+    "linha": "C(10) = 0,1 × 1 000 − 0,3 × 100 + 0,2 × 10 + 0,5 → 100 − 30 + 2 + 0,5 → 72,5",
+    "nota": "Calcule C(10)"
    },
    {
-    "linha": "10 · C(1) = 10 · 0,5 = 5",
-    "nota": "alternativa A"
+    "linha": "C(1) = 0,1 − 0,3 + 0,2 + 0,5 → 0,5 | C(2) = 0,8 − 1,2 + 0,4 + 0,5 → 0,5 | C(5) = 12,5 − 7,5 + 1 + 0,5 → 6,5",
+    "nota": "Calcule C(1), C(2) e C(5)"
    },
    {
-    "linha": "C(5) + C(5) = 6,5 + 6,5 = 13",
-    "nota": "alternativa B"
+    "linha": "10 × C(1) = 10 × 0,5 → 5 | C(5) + C(5) = 6,5 + 6,5 → 13",
+    "nota": "Teste as alternativas A e B"
    },
    {
-    "linha": "C(10)/10 = 72,5/10 = 7,25",
-    "nota": "custo por metro"
+    "linha": "C(1)/1 → 0,5 | C(2)/2 → 0,25 | C(5)/5 → 1,3 | C(10)/10 → 7,25",
+    "nota": "Calcule o custo por metro"
    }
   ],
   "visual": null,
@@ -305,7 +310,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0053"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe0fd6868": {
   "n": "31",
@@ -434,8 +442,8 @@
    "antes": {
     "texto": "O ângulo a, formado pela base x e um lado y, é um ângulo da base. Trace a altura relativa à base: no isósceles ela cai no ponto médio, e aparecem dois triângulos retângulos com hipotenusa y e cateto adjacente a a igual a x/2. Tangente é oposto sobre adjacente; o oposto (a altura) sai do seno.",
     "formulas": [
-     "sen a = cateto oposto ÷ hipotenusa",
-     "tg a = cateto oposto ÷ cateto adjacente"
+     "sen a = cateto oposto/hipotenusa",
+     "tg a = cateto oposto/cateto adjacente"
     ],
     "simbolos": [
      [
@@ -456,53 +464,47 @@
    "passos": [
     {
      "faz": "Trace a altura e nomeie os lados",
-     "conta": "base: x → metades: x/2 | hipotenusa: y | oposto a a: h",
+     "conta": "base: x → metades: x/2 | hipotenusa: y | oposto ao ângulo a: h",
      "porque": "No isósceles, a altura relativa à base cai no ponto médio. O triângulo retângulo formado tem hipotenusa y, cateto adjacente a a igual a x/2 e cateto oposto h.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a altura pelo seno",
-     "conta": "sen a = h/y → h = y · sen a",
+     "conta": "sen a = h/y → h = y × sen a",
      "porque": "Seno é oposto sobre hipotenusa. O y que divide h passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a tangente",
-     "conta": "tg a = h/(x/2) → tg a = (y · sen a)/(x/2) → tg a = 2y · sen a/x",
-     "porque": "Tangente é oposto sobre adjacente. Dividir por x/2 é multiplicar por 2/x.",
+     "conta": "tg a = h/(x/2) → tg a = (y × sen a)/(x/2) → tg a = (2y × sen a)/x",
+     "porque": "Tangente é oposto sobre adjacente. Dividir por x/2 é multiplicar por 2/x. É a expressão da alternativa B, escrita na prova como 2y. (sen a)/x.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Compare com as alternativas",
-     "conta": "tg a = 2y · (sen a)/x → alternativa B",
-     "porque": "É exatamente a expressão da alternativa B.",
-     "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — 2y · (sen a)/x",
-   "checagem": "Teste o triângulo equilátero, que também é isósceles: x = y e a = 60°, então tg 60° = √3 ≈ 1,73. A alternativa B dá 2 · sen 60° = √3. Fecha.",
+   "resposta": "Alternativa B — 2y × (sen a)/x",
+   "checagem": "Teste o triângulo equilátero, que também é isósceles: x = y e a = 60°, então tg 60° = √3 ≈ 1,73. A alternativa B dá 2 × sen 60° = √3. Fecha.",
    "erradas": {
     "A": "x/y não confere: no equilátero (x = y, a = 60°) daria 1, mas tg 60° = √3 ≈ 1,73.",
-    "C": "y · (sen a)/x sai de usar a base inteira x como cateto adjacente; a altura divide a base ao meio, e o adjacente é x/2.",
+    "C": "y × (sen a)/x sai de usar a base inteira x como cateto adjacente; a altura divide a base ao meio, e o adjacente é x/2.",
     "D": "2x/y não confere: no equilátero (x = y, a = 60°) daria 2, mas tg 60° = √3 ≈ 1,73."
    },
-   "armadilha": "O cateto adjacente ao ângulo da base é a metade da base, x/2, e não a base inteira.",
+   "armadilha": "Usar a base inteira x como cateto adjacente: tg a = (y × sen a)/x, alternativa C. A altura cai no meio da base, e o adjacente é x/2.",
    "alerta": "",
    "essencial": {
     "pede": "A tangente do ângulo da base de um isósceles de base x e lados y.",
-    "chave": "A altura relativa à base vale y · sen a e cai no meio da base: tg a = (y · sen a)/(x/2).",
+    "chave": "A altura relativa à base vale y × sen a e cai no meio da base: tg a = (y × sen a)/(x/2).",
     "cuidado": "Use x/2, e não x, como cateto adjacente."
    }
   },
   "caminhos": [
    {
     "nome": "seno sobre cosseno",
-    "ideia": "cos a = (x/2)/y = x/(2y), então tg a = sen a/cos a = sen a · 2y/x."
+    "ideia": "cos a = (x/2)/y = x/(2y), então tg a = sen a/cos a = sen a × 2y/x."
    }
   ],
   "quadro": [
    {
-    "linha": "h = y · sen a",
+    "linha": "h = y × sen a",
     "nota": "altura pelo seno no triângulo retângulo"
    },
    {
@@ -510,7 +512,11 @@
     "nota": "oposto sobre adjacente; adjacente é metade da base"
    },
    {
-    "linha": "tg a = (y · sen a)/(x/2) = 2y · sen a/x",
+    "linha": "tg a = (y × sen a)/(x/2)",
+    "nota": "troca h"
+   },
+   {
+    "linha": "tg a = (2y × sen a)/x",
     "nota": "dividir por x/2 é multiplicar por 2/x"
    }
   ],
@@ -524,7 +530,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P878dae2d": {
   "n": "34",
@@ -556,66 +565,56 @@
    "passos": [
     {
      "faz": "Calcule o ângulo no barco",
-     "conta": "180° − 75° − 60° → 45°",
-     "porque": "A soma dos ângulos internos é 180°. É o ângulo que fica de frente para AB = 250 m.",
+     "conta": "ângulo no barco = 180° − 75° − 60° = 45°",
+     "porque": "A soma dos ângulos internos de um triângulo é 180°. É o ângulo que fica de frente para AB = 250 m.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a lei dos senos",
-     "conta": "d/sen 60° = 250/sen 45° → d = 250 · sen 60°/sen 45°",
-     "porque": "A distância d de A ao barco fica de frente para B (60°); AB fica de frente para o barco (45°). O sen 60° que divide d passa multiplicando.",
+     "conta": "d/sen 60° = 250/sen 45° → d = 250 × sen 60°/sen 45°",
+     "porque": "A lei dos senos diz que, em qualquer triângulo, cada lado dividido pelo seno do ângulo oposto dá o mesmo número; serve aqui porque temos um lado (AB = 250 m) e todos os ângulos. A distância d de A ao barco fica de frente para B (60°); AB fica de frente para o barco (45°). O sen 60° que divide d passa multiplicando.",
      "tipo": "calcular"
     },
     {
-     "faz": "Substitua os valores notáveis",
-     "conta": "d = 250 · (√3/2)/(√2/2) → d = 250√3/√2 → d = 250√6/2 = 125√6",
-     "porque": "Os dois 2 se cancelam. Racionalizando, √3/√2 = √6/2.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao pedido",
-     "conta": "d = 125√6 m → alternativa C",
-     "porque": "A pergunta é a distância de A ao barco, que é este lado.",
+     "faz": "Substitua os senos e conclua",
+     "conta": "d = 250 × (√3/2)/(√2/2) → d = 250√3/√2 → d = 250√6/2 → d = 125√6 m",
+     "porque": "sen 60° = √3/2 e sen 45° = √2/2 (valores dos ângulos notáveis). Os dois 2 se cancelam. Para tirar a raiz do denominador, multiplique em cima e embaixo por √2: √3/√2 = √6/2. Essa é a distância de A ao barco, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 125√6 m",
    "checagem": "Confira a ordem de grandeza: o lado A-barco fica de frente para 60°, e AB = 250 m fica de frente para 45°, um ângulo menor; então d tem de ser um pouco maior que 250 m. 125√6 ≈ 306 m. Fecha.",
    "erradas": {
-    "A": "250√6 sai de usar sen 60° = √3 em vez de √3/2: 250 · √3/(√2/2) = 250√6, o dobro do certo.",
+    "A": "250√6 sai de usar sen 60° = √3 em vez de √3/2: 250 × √3/(√2/2) = 250√6, o dobro do certo.",
     "B": "250√3 não confere: 250√3 ≈ 433 m exigiria sen do ângulo no barco igual a 1/2 (30°), mas o ângulo no barco é 180° − 75° − 60° = 45°.",
-    "D": "125√3 sai de multiplicar AB por sen 60° sem dividir por sen 45°: 250 · √3/2 = 125√3 ≈ 216,5 m."
+    "D": "125√3 sai de multiplicar AB por sen 60° e esquecer de dividir por sen 45°: 250 × √3/2 = 125√3 ≈ 216,5 m. A lei dos senos dá d = 250 × sen 60°/sen 45° = 125√6 ≈ 306 m."
    },
-   "armadilha": "A distância de A ao barco fica de frente para o ângulo em B (60°), não para o ângulo em A.",
+   "armadilha": "Multiplicar 250 por sen 60° e esquecer de dividir por sen 45°: 250 × √3/2 = 125√3 ≈ 216,5 m, alternativa D. A lei dos senos dá d = 250 × sen 60°/sen 45° = 125√6 ≈ 306 m.",
    "alerta": "",
    "essencial": {
     "pede": "A distância do ponto A ao barco.",
-    "chave": "Ângulo no barco 45°; lei dos senos d = 250 · sen 60°/sen 45° = 125√6 m.",
+    "chave": "Ângulo no barco 45°. Lei dos senos: d = 250 × sen 60°/sen 45° = 125√6 m.",
     "cuidado": "Ligue cada lado ao ângulo oposto e use sen 60° = √3/2 e sen 45° = √2/2."
    }
   },
   "caminhos": [
    {
     "nome": "altura auxiliar",
-    "ideia": "Trace a altura de A até a reta B-barco: h = 250 · sen 60° = 125√3, e no triângulo com ângulo de 45° no barco, d = h/sen 45° = 125√3 · √2 = 125√6."
+    "ideia": "Trace a altura de A até a reta B-barco: h = 250 × sen 60° = 125√3, e no triângulo com ângulo de 45° no barco, d = h/sen 45° = 125√3 × √2 = 125√6."
    }
   ],
   "quadro": [
    {
-    "linha": "180° − 75° − 60° = 45°",
-    "nota": "ângulo no barco"
+    "linha": "ângulo no barco = 180° − 75° − 60° = 45°",
+    "nota": "soma dos ângulos"
    },
    {
-    "linha": "d/sen 60° = 250/sen 45° → d = 250 · sen 60°/sen 45°",
+    "linha": "d/sen 60° = 250/sen 45° → d = 250 × sen 60°/sen 45°",
     "nota": "lei dos senos"
    },
    {
-    "linha": "d = 250 · (√3/2)/(√2/2) = 250√3/√2",
-    "nota": "os dois 2 se cancelam"
-   },
-   {
-    "linha": "250√3/√2 = 250√6/2 = 125√6",
-    "nota": "racionaliza o denominador"
+    "linha": "d = 250 × (√3/2)/(√2/2) → d = 250√3/√2 → d = 250√6/2 → d = 125√6 m",
+    "nota": "os dois 2 se cancelam e racionaliza o denominador"
    }
   ],
   "visual": null,
@@ -628,7 +627,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P50c17ab5": {
   "n": "36",
@@ -664,7 +666,7 @@
     {
      "faz": "Calcule a abscissa do ponto médio",
      "conta": "x = (3 + 5)/2 → x = 8/2 = 4",
-     "porque": "A média das abscissas de A e B dá o x do meio.",
+     "porque": "O ponto médio fica no meio do caminho de A até B, na horizontal e na vertical, e o número que fica no meio de dois outros é a média deles (soma dividida por 2). Então o x do meio é a média das abscissas (os x) de A e B.",
      "tipo": "calcular"
     },
     {
@@ -683,9 +685,9 @@
    "resposta": "Alternativa B — o terceiro prego fica em (4, 11/2).",
    "checagem": "Ande de A até o ponto achado e dele até B: de (3, 4) a (4, 11/2) o passo é (1, 3/2); de (4, 11/2) a (5, 7) é de novo (1, 3/2). Passos iguais: é o meio.",
    "erradas": {
-    "A": "(4, 6) não confere: a ordenada do meio é (4 + 7)/2 = 5,5, e não 6. Com y = 6, a distância vertical até A (2) seria maior que até B (1).",
+    "A": "(4, 6) sai de arredondar a ordenada do meio: (4 + 7)/2 = 11/2 = 5,5, e quem arredonda para 6 marca A. O ponto médio não se arredonda: com y = 6, a distância vertical até A (2) seria maior que até B (1).",
     "C": "(7, 10) sai de prolongar o segmento além de B: B + (B − A) = (5 + 2, 7 + 3). Esse ponto tem B como ponto médio, não fica entre A e B.",
-    "D": "(1, 1) não confere: a abscissa do meio tem de estar entre 3 e 5, e 1 está fora. A diferença B − A é (2, 3), também diferente de (1, 1)."
+    "D": "(1, 1) não confere: a abscissa do meio tem de estar entre 3 e 5. O engano que chega perto é calcular a metade da diferença, ((5 − 3)/2, (7 − 4)/2) = (1, 3/2), em vez da média das coordenadas."
    },
    "armadilha": "A soma 4 + 7 é ímpar: a ordenada do meio é 11/2, e arredondar para 6 leva à alternativa A.",
    "alerta": "",
@@ -730,6 +732,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

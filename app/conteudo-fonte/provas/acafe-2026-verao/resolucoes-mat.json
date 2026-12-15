@@ -166,20 +166,20 @@
    "passos": [
     {
      "faz": "Julgue a I",
-     "conta": "x ≥ −2: 5x + 4 = 14 → x = 2 · x < −2: x − 4 = 14 → x = 18, que não é menor que −2",
-     "porque": "Só x = 2: a soma é 2, não 20. Falsa.",
+     "conta": "x ≥ −2: 2x + 4 + 3x = 14 → 5x = 10 → x = 2 | x < −2: −2x − 4 + 3x = 14 → x − 4 = 14 → x = 18",
+     "porque": "O módulo |2x + 4| é a distância de 2x + 4 até o zero, sempre positiva: vale 2x + 4 se x ≥ −2 e −(2x + 4) se x < −2. O 18 não é menor que −2, então sai: só x = 2, e a soma é 2, não 20. A I é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue a II",
-     "conta": "f(2) = −4 × 2⁻² = −1; para x maior, f diminui sem limite",
-     "porque": "Imagem ]−∞, −1]: sobrejetora. Correta.",
+     "conta": "f(2) = −4 × 2^(2 − 4) = −4 × 1/4 = −1",
+     "porque": "2^(x − 4) cresce com x, e multiplicado por −4 decresce sem limite: os valores de f (a imagem) vão de −1 para baixo, ]−∞, −1], o mesmo conjunto escrito depois da seta (o contradomínio). Sobrejetora quer dizer isso: a imagem é todo o contradomínio. A II é correta.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue a III",
-     "conta": "0 < 3x + 1 < (1/2)⁻⁴ = 16 → −1/3 < x < 5",
-     "porque": "Inteiros: 0, 1, 2, 3, 4. São 5, número primo. Correta.",
+     "conta": "0 < 3x + 1 < (1/2)⁻⁴ = 16 → −1 < 3x < 15 → −1/3 < x < 5",
+     "porque": "O número de dentro do log tem de ser positivo (3x + 1 > 0). A base 1/2 está entre 0 e 1, então o log é decrescente (número maior dá log menor): log maior que −4 pede 3x + 1 menor que (1/2)⁻⁴ = 2⁴ = 16. Inteiros entre −1/3 e 5: 0, 1, 2, 3, 4, cinco números; 5 é primo (só tem os divisores 1 e 5). A III é correta.",
      "tipo": "calcular"
     },
     {
@@ -192,11 +192,11 @@
    "resposta": "Alternativa C: são 2 as afirmações corretas (II e III).",
    "checagem": "Confira a III nos extremos: x = 4 dá log de 13 na base 1/2, cerca de −3,7, maior que −4 (serve); x = 5 dá log de 16 = −4 (não serve); x = 0 dá log de 1 = 0 (serve).",
    "erradas": {
-    "A": "Quem marca A descarta a II e a III. Na II, 2^(−2) vale 1/4, e f(2) = −1. Na III, esquecer que 3x + 1 > 0 deixa infinitos inteiros; com essa condição, são 5.",
+    "A": "0 sai de julgar as três falsas: a II por achar que f não chega a −1, mas f(2) = −4 × 1/4 = −1; a III por esquecer que 3x + 1 > 0, o que deixa infinitos inteiros. Com essa condição, são 5 inteiros, e 5 é primo.",
     "B": "1 sai de não inverter a desigualdade na III (3x + 1 > 16), o que daria infinitos inteiros; II e III são corretas.",
     "D": "3 conta a I como correta; a soma 20 sai de aceitar x = 18, que não satisfaz a equação."
    },
-   "armadilha": "Somar 2 + 18 = 20 na afirmação I sem testar o 18, que veio do caso x < −2 e não pertence a ele.",
+   "armadilha": "Somar 2 + 18 = 20 na afirmação I sem testar o 18, que veio do caso x < −2 e não pertence a ele: com a I correta, seriam 3 afirmações, a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "quantas afirmações são corretas",
@@ -212,24 +212,16 @@
   ],
   "quadro": [
    {
-    "linha": "x ≥ −2: 5x + 4 = 14 → x = 2 · x < −2: x − 4 = 14 → x = 18, que não é menor que −2",
-    "nota": "Julgue a I"
+    "linha": "x = 2",
+    "nota": "I: só x = 2 serve; falsa"
    },
    {
-    "linha": "f(2) = −4 × 2⁻² = −1; para x maior, f diminui sem limite",
-    "nota": "Julgue a II"
+    "linha": "f(2) = −4 × 2^(2 − 4) = −4 × 1/4 = −1",
+    "nota": "II: correta"
    },
    {
-    "linha": "0 < 3x + 1 < (1/2)⁻⁴ = 16 → −1/3 < x < 5",
-    "nota": "Julgue a III"
-   },
-   {
-    "linha": "III: −1/3 < x < 5 → 0, 1, 2, 3, 4",
-    "nota": "correta: 5 é primo"
-   },
-   {
-    "linha": "2 corretas",
-    "nota": "Conclua"
+    "linha": "−1/3 < x < 5",
+    "nota": "III: inteiros 0, 1, 2, 3, 4; correta"
    }
   ],
   "visual": {
@@ -247,7 +239,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0011"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf56e6223": {
   "n": "22",
@@ -276,26 +271,26 @@
    "passos": [
     {
      "faz": "Ache o ângulo do segmento vazio",
-     "conta": "distância do centro à superfície: 0,75 − 0,5 = 0,25 = r/2 → cos(θ/2) = 1/2 → θ = 120°",
-     "porque": "No triângulo do centro até a borda do líquido, o cateto é metade do raio.",
+     "conta": "d = 0,75 − 0,5 = 0,25 | cos(θ/2) = 0,25/0,5 → cos(θ/2) = 1/2 → θ/2 = 60° → θ = 120°",
+     "porque": "O raio é metade do diâmetro de 1 m, 0,5 m: o centro fica a 0,5 m do fundo, e o líquido sobe 0,75 m (75 cm). A diferença d é a distância do centro até a superfície do líquido. No triângulo retângulo formado pelo centro, o meio da superfície e a borda da superfície na parede, a hipotenusa é o raio e o cateto junto ao centro é d. Cosseno = cateto adjacente/hipotenusa. O ângulo de cosseno 1/2 é 60°, e o ângulo central θ da parte vazia é o dobro.",
      "tipo": "calcular"
     },
     {
      "faz": "Área do segmento vazio",
-     "conta": "setor: 120/360 × 3 × 0,25 = 0,25 | triângulo: 0,25/2 × 1,7/2 = 0,10625 | segmento: 0,14375 m²",
-     "porque": "sen 120° = √3/2 ≈ 0,85.",
+     "conta": "setor = 120/360 × 3 × 0,5² = 0,25 | triângulo = 0,5²/2 × 1,7/2 = 0,10625 | vazio = 0,25 − 0,10625 = 0,14375 m²",
+     "porque": "Setor é a fatia do círculo entre dois raios: área = (ângulo/360) × π × r². O triângulo tem dois lados iguais ao raio e 120° entre eles: área = r²/2 × sen 120°, com sen 120° = √3/2 = 1,7/2. A parte vazia (segmento circular, a parte do círculo acima da superfície) é o setor menos o triângulo.",
      "tipo": "calcular"
     },
     {
      "faz": "Área do líquido",
-     "conta": "3 × 0,25 − 0,14375 = 0,75 − 0,14375 = 0,60625 m²",
-     "porque": "Círculo inteiro menos a parte vazia.",
+     "conta": "3 × 0,5² − 0,14375 = 0,75 − 0,14375 = 0,60625 m²",
+     "porque": "Círculo inteiro (π × r², com π = 3 e r = 0,5 m) menos a parte vazia.",
      "tipo": "calcular"
     },
     {
      "faz": "Volume em litros",
-     "conta": "0,60625 × 2 = 1,2125 m³ = 1212,5 L → alternativa B",
-     "porque": "Comprimento 2 m; 1 m³ = 1 000 L.",
+     "conta": "V = 0,60625 × 2 = 1,2125 m³ = 1 212,5 L",
+     "porque": "Volume = área da seção com líquido vezes o comprimento de 2 m, e 1 m³ = 1 000 L. Resultado da alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -306,7 +301,7 @@
     "C": "1 500 L é o cilindro inteiro cheio (3 × 0,5² × 2 = 1,5 m³), mas o líquido vai só até 75 cm.",
     "D": "2 550 L não confere: passa até do cilindro cheio, 1 500 L."
    },
-   "armadilha": "Fazer 75% do volume (1 125 L) como se a seção fosse retangular: num círculo a área não cresce na mesma proporção da altura.",
+   "armadilha": "Esquecer que o líquido vai só até 75 cm e calcular o cilindro inteiro: 3 × 0,5² × 2 = 1,5 m³ = 1 500 L (alternativa C). Só parte do círculo fica com líquido: 0,60625 m² × 2 m = 1 212,5 L.",
    "alerta": "",
    "essencial": {
     "pede": "O volume de líquido em litros.",
@@ -322,19 +317,19 @@
   ],
   "quadro": [
    {
-    "linha": "cos(θ/2) = 0,25/0,5 → θ = 120°",
+    "linha": "θ = 120°",
     "nota": "ângulo"
    },
    {
-    "linha": "0,25 − 0,10625 = 0,14375",
+    "linha": "vazio = 0,25 − 0,10625 = 0,14375 m²",
     "nota": "segmento vazio"
    },
    {
-    "linha": "0,75 − 0,14375 = 0,60625",
+    "linha": "3 × 0,5² − 0,14375 = 0,75 − 0,14375 = 0,60625 m²",
     "nota": "área do líquido"
    },
    {
-    "linha": "0,60625 × 2 = 1,2125 m³",
+    "linha": "V = 0,60625 × 2 = 1,2125 m³ = 1 212,5 L",
     "nota": "volume"
    }
   ],
@@ -348,7 +343,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P23f6b9a9": {
   "n": "26",
@@ -371,37 +369,37 @@
    "passos": [
     {
      "faz": "Teste A",
-     "conta": "C(5, 3) + C(5, 4) + C(5, 5) = 10 + 5 + 1 = 16 → verdadeira",
-     "porque": "Pelo menos 3 caras.",
+     "conta": "C(5, 3) + C(5, 4) + C(5, 5) = 10 + 5 + 1 = 16",
+     "porque": "Pelo menos 3 caras = exatamente 3, 4 ou 5 caras. C(5, k) (combinação) é o número de jeitos de escolher em quais dos 5 lançamentos saem as k caras; nos outros sai coroa. Dá 16: A é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste B e C",
-     "conta": "B: g(x) = 3 − 2 sen x, g(−x) = 3 + 2 sen x ≠ g(x) → falsa | C: f(t) = 2t + 6 (f(4x + 8) = 8x + 22) → 6 não é primo → falsa",
-     "porque": "Paridade e composição.",
+     "conta": "g(x) = 3 − 2 sen x | g(−x) = 3 + 2 sen x | 8x + 22 = 2 × (4x + 8) + 6 → f(t) = 2t + 6",
+     "porque": "B: cos(x − π/2) = sen x (o cosseno deslocado de π/2 vira seno) e sen(−x) = −sen x. Par quer dizer g(−x) = g(x) para todo x; aqui g(π/2) = 1 e g(−π/2) = 5, então B é falsa. C: f(g(x)) = 8x + 22 com g(x) = 4x + 8; escrevendo 8x + 22 com 4x + 8 dentro, f(t) = 2t + 6, e 6 não é primo: C falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste D",
-     "conta": "BC = 2R e AC = R → AB² = 4R² − R² = 3R² = 16 → R = 4/√3 → BC = 8/√3, irracional → falsa",
-     "porque": "Pitágoras.",
+     "conta": "AB² = BC² − AC² = 4R² − R² = 3R² = 16 → R = 4/√3 → BC = 8/√3",
+     "porque": "Num triângulo retângulo inscrito, a hipotenusa BC é o diâmetro: BC = 2R, e AC = R (enunciado). Pitágoras com AB = 4 dá 3R² = 16. BC = 8/√3 = (8√3)/3, e √3 não é fração de inteiros (é irracional), então BC é irracional: D falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ligue ao gabarito",
-     "conta": "só A → alternativa A",
-     "porque": "Única correta.",
+     "faz": "Conclua",
+     "conta": "",
+     "porque": "Só A é verdadeira: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — Um experimento consiste em lançar 5 vezes uma moeda sobre uma mesa e considerar resultado a sequência formada pelas faces voltadas para cima no 1º, 2º, 3º, 4º e 5º lançamentos. Então a quantidade de sequências diferentes com pelo menos 3 caras obtidas é 16.",
    "checagem": "Em A, por simetria: das 2⁵ = 32 sequências, cada uma tem mais caras ou mais coroas (5 é ímpar); metade tem pelo menos 3 caras: 16.",
    "erradas": {
-    "B": "g(x) = 3 − 2 sen x: g(π/2) = 1 e g(−π/2) = 5; não é par.",
+    "B": "cos(x − π/2) = sen x, então g(x) = 3 − 2 sen x: g(π/2) = 1 e g(−π/2) = 5; não é par.",
     "C": "f(t) = 2t + 6: o coeficiente 6 não é primo.",
     "D": "Com AC = R e BC = 2R, AB² = 3R² = 16; BC = 8/√3 = (8√3)/3, irracional."
    },
-   "armadilha": "Em C, usar f = 8x + 22 direto, sem desfazer a composição.",
+   "armadilha": "Em D, BC = 8/√3 parece uma fração, mas √3 é irracional, então BC é irracional: quem vê a fração e julga D verdadeira marca a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "A sentença correta.",
@@ -417,19 +415,11 @@
   ],
   "quadro": [
    {
-    "linha": "10 + 5 + 1 = 16",
+    "linha": "C(5, 3) + C(5, 4) + C(5, 5) = 10 + 5 + 1 = 16",
     "nota": "A"
    },
    {
-    "linha": "g(−x) ≠ g(x)",
-    "nota": "B"
-   },
-   {
-    "linha": "f(t) = 2t + 6",
-    "nota": "C"
-   },
-   {
-    "linha": "BC = 8/√3",
+    "linha": "AB² = BC² − AC² = 4R² − R² = 3R² = 16 → R = 4/√3 → BC = 8/√3",
     "nota": "D"
    }
   ],
@@ -443,7 +433,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4edfcbca": {
   "n": "27",
@@ -481,32 +474,26 @@
     {
      "faz": "Ache O, ponto médio de AC",
      "conta": "O = ((4 + 6)/2, (1 + 9)/2) → O = (5, 5)",
-     "porque": "As diagonais do paralelogramo se dividem ao meio.",
+     "porque": "Em ABCD, as diagonais ligam vértices não vizinhos: AC e BD. Elas se cortam no meio de cada uma (propriedade do paralelogramo): O é o ponto médio de AC, a média das coordenadas.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache D pelo meio de BD",
      "conta": "D = (2 × 5 − 7, 2 × 5 − 3) → D = (3, 7)",
-     "porque": "O também é o meio de BD, então D fica do outro lado de O, à mesma distância de B.",
+     "porque": "O também é o meio de BD: (7 + x)/2 = 5 dá x = 2 × 5 − 7, e o mesmo para y. D fica do outro lado de O, à mesma distância de B.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule R² e r²",
-     "conta": "R² = OA² = 1² + 4² = 17 ; r² = OD² = 2² + 2² = 8",
-     "porque": "OA: Δx = 5 − 4 = 1 e Δy = 5 − 1 = 4. OD: Δx = 5 − 3 = 2 e Δy = 7 − 5 = 2.",
+     "conta": "R² = OA² = 1² + 4² = 17 | r² = OD² = 2² + 2² = 8",
+     "porque": "A distância entre dois pontos é a hipotenusa de catetos Δx e Δy (Pitágoras). OA: Δx = 5 − 4 = 1 e Δy = 5 − 1 = 4. OD: Δx = 5 − 3 = 2 e Δy = 7 − 5 = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área da coroa",
      "conta": "π(R² − r²) → π(17 − 8) → 9π",
-     "porque": "Círculo de raio R menos círculo de raio r.",
+     "porque": "A coroa é o anel entre dois círculos de mesmo centro. A área de um círculo é π × raio²; a coroa é o círculo de raio R menos o de raio r: 9π u.a., alternativa C.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "9π u.a. → alternativa C",
-     "porque": "A área da coroa é 9π unidades de área.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 9π u.a.",
@@ -514,9 +501,9 @@
    "erradas": {
     "A": "5π não confere: exigiria R² − r² = 5, mas OA² = 17 e OD² = 8, diferença 9.",
     "B": "7π não confere: exigiria R² − r² = 7; com O = (5, 5) e D = (3, 7), a diferença é 17 − 8 = 9.",
-    "D": "√17π não confere: √17 é a medida de OA; a área da coroa usa os quadrados dos raios, π(17 − 8) = 9π."
+    "D": "√17π sai de usar o raio maior OA = √17 sem elevar ao quadrado e sem tirar o círculo menor. A coroa é π(R² − r²) = π(17 − 8) = 9π."
    },
-   "armadilha": "D não foi dado: ele sai de O ser o meio da diagonal BD, não de um desenho a olho.",
+   "armadilha": "Usar o raio sem elevar ao quadrado: √17π (alternativa D) é π × OA. A área de cada círculo usa o raio ao quadrado: π(R² − r²) = π(17 − 8) = 9π.",
    "alerta": "",
    "essencial": {
     "pede": "A área da coroa de centro O com raios OD e OA.",
@@ -532,23 +519,23 @@
   ],
   "quadro": [
    {
-    "linha": "O = ((4 + 6)/2, (1 + 9)/2) = (5, 5)",
+    "linha": "O = ((4 + 6)/2, (1 + 9)/2) → O = (5, 5)",
     "nota": "meio da diagonal AC"
    },
    {
-    "linha": "D = (10 − 7, 10 − 3) = (3, 7)",
+    "linha": "D = (2 × 5 − 7, 2 × 5 − 3) → D = (3, 7)",
     "nota": "O é o meio de BD"
    },
    {
-    "linha": "OA² = 1 + 16 = 17",
+    "linha": "R² = OA² = 1² + 4² = 17",
     "nota": "raio maior ao quadrado"
    },
    {
-    "linha": "OD² = 4 + 4 = 8",
+    "linha": "r² = OD² = 2² + 2² = 8",
     "nota": "raio menor ao quadrado"
    },
    {
-    "linha": "π(17 − 8) = 9π",
+    "linha": "π(R² − r²) → π(17 − 8) → 9π",
     "nota": "área da coroa"
    }
   ],
@@ -562,7 +549,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P91ff5b07": {
   "n": "23",
@@ -589,9 +580,9 @@
    "passos": [
     {
      "faz": "Separe a população",
-     "conta": "1000 pessoas → 50 infectadas | 950 não infectadas",
-     "porque": "5% de 1000 = 50. O resto, 950, não tem a doença.",
-     "tipo": "localizar"
+     "conta": "5% × 1000 = 50 | 1000 − 50 = 950",
+     "porque": "Imagine 1000 pessoas: 5% estão infectadas (50); as outras 950 não têm a doença.",
+     "tipo": "calcular"
     },
     {
      "faz": "Conte a febre nos infectados",
@@ -608,13 +599,7 @@
     {
      "faz": "Divida pelo total com febre",
      "conta": "30/(30 + 95) = 30/125 = 0,24 = 24%",
-     "porque": "Escolhida uma pessoa com febre, só os 125 com febre contam, e 30 deles estão infectados.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "24% → alternativa D",
-     "porque": "A probabilidade é 24%.",
+     "porque": "A pessoa escolhida tem febre: só os 125 com febre contam, e 30 deles estão infectados. 24%, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -625,7 +610,7 @@
     "B": "Quem marca B multiplica as taxas de febre: 60% × 10% = 6%. Cada taxa vale para um grupo: 60% dos 5% infectados e 10% dos 95% não infectados. Faltou dividir os infectados com febre pelo total com febre.",
     "C": "12,5% sai de responder a chance de ter febre: (30 + 95)/1000 = 12,5%. Esse é o denominador da conta, não a resposta."
    },
-   "armadilha": "A febre por outras causas é rara (10%), mas atinge um grupo 19 vezes maior: por isso só 24% dos febris estão infectados, e não 60%.",
+   "armadilha": "Parar em 5% × 60% = 3%, alternativa A: é a chance de estar infectado e com febre entre todos; falta dividir pelos 12,5% que têm febre.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de uma pessoa com febre estar infectada com chikungunya.",
@@ -641,15 +626,15 @@
   ],
   "quadro": [
    {
-    "linha": "50 infectadas | 950 não",
+    "linha": "5% × 1000 = 50 | 1000 − 50 = 950",
     "nota": "5% de 1000"
    },
    {
-    "linha": "0,6 × 50 = 30",
+    "linha": "60% × 50 = 30",
     "nota": "febre nos infectados"
    },
    {
-    "linha": "0,1 × 950 = 95",
+    "linha": "10% × 950 = 95",
     "nota": "febre nos não infectados"
    },
    {
@@ -667,7 +652,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa153d593": {
   "n": "25",
@@ -709,42 +697,48 @@
     {
      "faz": "Teste x = 1",
      "conta": "P(1) = 1 − 5 + 9 − 7 + 2 → P(1) = 0",
-     "porque": "Em x = 1 cada termo vira o próprio coeficiente; soma zero quer dizer que 1 é raiz.",
+     "porque": "Raiz é o valor de x que zera P. Em x = 1 cada termo vira o próprio coeficiente; a soma dá zero, então 1 é raiz.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida por (x − 1) pela 1ª vez",
-     "conta": "1 −5 9 −7 2 → 1 −4 5 −2 | resto 0",
-     "porque": "Resto zero: P(x) = (x − 1)(x³ − 4x² + 5x − 2). O quociente também tem coeficientes de soma 0, então 1 é raiz de novo.",
+     "faz": "Divida por x − 1 (Briot-Ruffini)",
+     "conta": "−5 + 1 × 1 = −4 | 9 + 1 × (−4) = 5 | −7 + 1 × 5 = −2 | 2 + 1 × (−2) = 0",
+     "porque": "Briot-Ruffini é um atalho para dividir por x − r, aqui r = 1: baixe o 1º coeficiente, 1; cada número seguinte é o próximo coeficiente mais r vezes o número anterior. O último é o resto, 0; os outros, 1, −4, 5, −2, formam o quociente: P(x) = (x − 1)(x³ − 4x² + 5x − 2).",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida por (x − 1) de novo",
-     "conta": "1 −4 5 −2 → 1 −3 2 | resto 0 ; 1 −3 2 → 1 −2 | resto 0",
-     "porque": "Mais duas divisões exatas: P(x) = (x − 1)³(x − 2).",
+     "faz": "Divida o quociente por x − 1 de novo",
+     "conta": "−4 + 1 × 1 = −3 | 5 + 1 × (−3) = 2 | −2 + 1 × 2 = 0",
+     "porque": "Os coeficientes agora são 1, −4, 5, −2. Resto zero de novo: x³ − 4x² + 5x − 2 = (x − 1)(x² − 3x + 2).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Divida mais uma vez",
+     "conta": "−3 + 1 × 1 = −2 | 2 + 1 × (−2) = 0",
+     "porque": "Com 1, −3, 2, o resto também é zero: x² − 3x + 2 = (x − 1)(x − 2). Então P(x) = (x − 1)³(x − 2).",
      "tipo": "calcular"
     },
     {
      "faz": "Confira se o 1 aparece uma 4ª vez",
-     "conta": "1 −2 → 1 −1 | resto −1 ≠ 0",
-     "porque": "O que sobrou é x − 2, que não zera em x = 1. A raiz 1 tem multiplicidade 3 e a raiz 2, multiplicidade 1.",
+     "conta": "1 − 2 = −1",
+     "porque": "O que sobrou é x − 2, que em x = 1 vale −1, e não zero: o fator x − 1 não aparece uma 4ª vez. A raiz 1 tem multiplicidade 3 e a raiz 2, multiplicidade 1.",
      "tipo": "eliminar"
     },
     {
      "faz": "Escolha a maior multiplicidade",
-     "conta": "m(1) = 3 ; m(2) = 1 → máx = 3",
+     "conta": "máx(3, 1) = 3",
      "porque": "O valor máximo de mᵢ é 3: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 3",
-   "checagem": "Pelas relações de Girard: com raízes 1, 1, 1 e 2, a soma é 1 + 1 + 1 + 2 = 5 (igual a −(−5)/1) e o produto é 1 · 1 · 1 · 2 = 2 (igual ao termo independente). Fecha.",
+   "checagem": "Pelas relações de Girard: com raízes 1, 1, 1 e 2, a soma é 1 + 1 + 1 + 2 = 5 (igual a −(−5)/1) e o produto é 1 × 1 × 1 × 2 = 2 (igual ao termo independente). Fecha.",
    "erradas": {
-    "A": "1 sai de parar na raiz 2, que aparece uma vez só: m(2) = 1. A raiz 1 aparece três vezes, e o pedido é a maior multiplicidade.",
+    "A": "1 é a multiplicidade da raiz 2, que aparece uma vez só. O pedido é a maior multiplicidade, e a raiz 1 aparece três vezes: P(x) = (x − 1)³(x − 2).",
     "B": "2 sai de parar na segunda divisão: depois de (x − 1)² sobra x² − 3x + 2, cujos coeficientes somam 1 − 3 + 2 = 0, então ainda há mais um (x − 1).",
     "D": "4 sai de usar o grau: 4 é a soma das multiplicidades, 3 + 1. Multiplicidade 4 exigiria P(x) = (x − 1)⁴ = x⁴ − 4x³ + ..., e o coeficiente de x³ é −5."
    },
-   "armadilha": "Parar de dividir cedo: o quociente continua tendo 1 como raiz, e só a divisão com resto diferente de zero encerra a contagem.",
+   "armadilha": "Parar na segunda divisão por x − 1 dá multiplicidade 2, alternativa B. O quociente x² − 3x + 2 ainda tem 1 como raiz (1 − 3 + 2 = 0), e a terceira divisão também dá resto zero: multiplicidade 3.",
    "alerta": "",
    "essencial": {
     "pede": "A maior multiplicidade entre as raízes de x⁴ − 5x³ + 9x² − 7x + 2.",
@@ -760,23 +754,23 @@
   ],
   "quadro": [
    {
-    "linha": "P(1) = 1 − 5 + 9 − 7 + 2 = 0",
+    "linha": "P(1) = 1 − 5 + 9 − 7 + 2 → P(1) = 0",
     "nota": "1 é raiz"
    },
    {
-    "linha": "P(x) = (x − 1)(x³ − 4x² + 5x − 2)",
+    "linha": "−7 + 1 × 5 = −2 | 2 + 1 × (−2) = 0",
     "nota": "1ª divisão, resto 0"
    },
    {
-    "linha": "x³ − 4x² + 5x − 2 = (x − 1)(x² − 3x + 2)",
+    "linha": "−2 + 1 × 2 = 0",
     "nota": "2ª divisão, resto 0"
    },
    {
-    "linha": "x² − 3x + 2 = (x − 1)(x − 2)",
+    "linha": "−3 + 1 × 1 = −2 | 2 + 1 × (−2) = 0",
     "nota": "3ª divisão, resto 0"
    },
    {
-    "linha": "P(x) = (x − 1)³(x − 2)",
+    "linha": "máx(3, 1) = 3",
     "nota": "raiz 1 com multiplicidade 3"
    }
   ],
@@ -790,6 +784,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

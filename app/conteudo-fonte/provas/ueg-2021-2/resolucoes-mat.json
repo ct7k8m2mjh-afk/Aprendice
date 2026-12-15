@@ -255,7 +255,7 @@
    "antes": {
     "texto": "Taxa 1,2 por dia quer dizer que cada dia multiplica a quantidade por 1,2: 100 viram 120 em 24 horas. Em 5 dias, o fator é aplicado 5 vezes, não somado 5 vezes.",
     "formulas": [
-     "N(t) = 100 · 1,2ᵗ",
+     "N(t) = 100 × 1,2ᵗ",
      "1,2⁵ ≈ 2,49"
     ],
     "simbolos": [
@@ -273,8 +273,8 @@
    "passos": [
     {
      "faz": "Monte o modelo",
-     "conta": "N(1) = 100 × 1,2 = 120 → N(t) = 100 · 1,2ᵗ",
-     "porque": "Segundo o enunciado, 100 pessoas contaminam outras 120 em 24 horas: 120 = 100 × 1,2, então cada dia multiplica a quantidade por 1,2.",
+     "conta": "100 × 1,2 = 120 | N(t) = 100 × 1,2ᵗ",
+     "porque": "Segundo o enunciado, a taxa é 1,2 por dia: 100 pessoas contaminam 120 em 24 horas, e 120 = 100 × 1,2. Então cada dia multiplica a quantidade por 1,2; em t dias, o fator 1,2 aparece t vezes.",
      "tipo": "localizar"
     },
     {
@@ -285,30 +285,24 @@
     },
     {
      "faz": "Aplique aos 100",
-     "conta": "100 × 2,48832 ≈ 248,8",
-     "porque": "Cinco dias de crescimento.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Arredonde e ligue à alternativa",
-     "conta": "248,8 ≈ 250 → alternativa E",
-     "porque": "A questão pede o valor aproximado.",
+     "conta": "N(5) = 100 × 2,48832 → N(5) ≈ 248,8 ≈ 250",
+     "porque": "Substitua t = 5 no modelo. A questão pede o valor aproximado: cerca de 250 pessoas, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — aproximadamente 250 pessoas",
    "checagem": "Por dobras: 1,2⁴ ≈ 2,07, ou seja, em 4 dias a quantidade praticamente dobra (≈ 207); mais um dia, × 1,2, dá ≈ 249. Fecha.",
    "erradas": {
-    "A": "1200 não confere: seria 12 vezes os 100 iniciais, e 1,2⁵ ≈ 2,49.",
+    "A": "1200 sai de ler a taxa 1,2 como 12 (vírgula fora do lugar) e multiplicar os 100 por 12: 100 × 12 = 1 200. O fator de 5 dias é 1,2⁵ ≈ 2,49, e 100 × 2,49 ≈ 249.",
     "B": "600 sai de somar 120 por dia durante 5 dias: 5 × 120 = 600, como se o crescimento fosse linear.",
-    "C": "360 não confere: 360/100 = 3,6, e 1,2⁵ ≈ 2,49; 3,6 só seria atingido perto de 7 dias.",
+    "C": "360 não confere: seria o fator 360/100 = 3,6, e em 5 dias o fator é 1,2⁵ ≈ 2,49: 100 × 2,49 ≈ 249.",
     "D": "500 sai de multiplicar 100 por 5 dias, ignorando a taxa de 1,2."
    },
-   "armadilha": "Somar 120 por dia em vez de multiplicar por 1,2 a cada dia.",
+   "armadilha": "Somar 120 por dia em vez de multiplicar por 1,2 a cada dia: 5 × 120 = 600 (alternativa B). O fator de 5 dias é 1,2⁵ ≈ 2,49: 100 × 2,49 ≈ 250.",
    "alerta": "",
    "essencial": {
     "pede": "A quantidade aproximada após 5 dias.",
-    "chave": "N(5) = 100 · 1,2⁵ ≈ 248,8 ≈ 250.",
+    "chave": "N(5) = 100 × 1,2⁵ ≈ 248,8 ≈ 250.",
     "cuidado": "Crescimento exponencial multiplica a cada dia."
    }
   },
@@ -320,24 +314,12 @@
   ],
   "quadro": [
    {
-    "linha": "N(t) = 100 · 1,2ᵗ",
+    "linha": "N(t) = 100 × 1,2ᵗ",
     "nota": "modelo"
    },
    {
-    "linha": "1,2⁵ = 1,44 × 1,44 × 1,2",
-    "nota": "potência em pares"
-   },
-   {
     "linha": "1,2⁵ = 2,48832",
-    "nota": "multiplica"
-   },
-   {
-    "linha": "N(5) = 100 × 2,48832 ≈ 248,8",
     "nota": "5 dias"
-   },
-   {
-    "linha": "N(5) ≈ 250",
-    "nota": "alternativa E"
    }
   ],
   "visual": null,
@@ -350,7 +332,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd418a026": {
   "n": "15",
@@ -366,7 +351,7 @@
     "texto": "Uma volta inteira tem 360° e também 2π radianos, então π radianos valem 180°. Um radiano é 180° dividido por π. Como π é pouco mais que 3, o resultado fica um pouco abaixo de 60°.",
     "formulas": [
      "π rad = 180°",
-     "1 rad = 180° ÷ π"
+     "1 rad = 180°/π"
     ],
     "simbolos": [
      [
@@ -389,43 +374,43 @@
     },
     {
      "faz": "Divida os dois lados por π",
-     "conta": "π rad = 180° → 1 rad = 180°/π",
-     "porque": "Para ter 1 radiano de um lado, o π passa dividindo para o outro.",
+     "conta": "1 rad = 180°/π",
+     "porque": "Dividindo os dois lados de π rad = 180° por π, fica 1 radiano de um lado e 180°/π do outro.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o valor",
-     "conta": "180°/3,14 ≈ 57,3°",
+     "conta": "1 rad ≈ 180°/3,14 → 1 rad ≈ 57,3°",
      "porque": "Com π ≈ 3,14 a divisão dá cerca de 57,3°.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue ao intervalo",
-     "conta": "50° < 57,3° < 60° → alternativa D",
-     "porque": "57,3° está entre 50° e 60°.",
+     "conta": "50° < 57,3° < 60°",
+     "porque": "57,3° está entre 50° e 60°: é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 50° < α < 60°",
    "checagem": "Pelo hexágono: o arco de 60° mede π/3 ≈ 1,047 rad, um pouco mais que 1 rad; o de 50° mede 50π/180 ≈ 0,873 rad, menos que 1 rad. Logo 1 rad fica entre 50° e 60°.",
    "erradas": {
-    "A": "Não confere: para 1 rad ficar entre 10° e 20°, π teria de estar entre 180 ÷ 20 = 9 e 180 ÷ 10 = 18.",
-    "B": "Não confere: para ficar entre 30° e 40°, π teria de estar entre 180 ÷ 40 = 4,5 e 180 ÷ 30 = 6.",
-    "C": "Não confere: para ficar entre 20° e 30°, π teria de estar entre 180 ÷ 30 = 6 e 180 ÷ 20 = 9.",
-    "E": "Não confere: para ficar entre 40° e 50°, π teria de estar entre 180 ÷ 50 = 3,6 e 180 ÷ 40 = 4,5, e π ≈ 3,14."
+    "A": "1 rad = 180°/π ≈ 180°/3,14 ≈ 57,3°, bem acima de 20°; para ficar entre 10° e 20°, π teria de estar entre 180/20 = 9 e 180/10 = 18.",
+    "B": "1 rad = 180°/π ≈ 57,3°, acima de 40°; para ficar entre 30° e 40°, π teria de estar entre 180/40 = 4,5 e 180/30 = 6.",
+    "C": "Entre 20° e 30° fica 180°/(2π) ≈ 28,6°: é o que sai de tomar 180° como 2π rad. Mas 180° é meia volta, π rad, então 1 rad = 180°/π ≈ 57,3°.",
+    "E": "1 rad = 180°/π ≈ 57,3°, acima de 50°; para ficar entre 40° e 50°, π teria de estar entre 180/50 = 3,6 e 180/40 = 4,5, e π ≈ 3,14."
    },
-   "armadilha": "Lembrar que π rad é 180°, não 360°: com 360° o radiano sairia o dobro, cerca de 114,6°.",
+   "armadilha": "Tomar 180° como 2π rad (a volta inteira em vez da meia) dá 1 rad = 180°/(2π) ≈ 28,6°, alternativa C; meia volta é π rad, e 1 rad = 180°/π ≈ 57,3°.",
    "alerta": "",
    "essencial": {
     "pede": "Entre que valores, em graus, fica um ângulo de 1 radiano.",
-    "chave": "π rad = 180°, então 1 rad = 180° ÷ π ≈ 57,3°.",
+    "chave": "π rad = 180°, então 1 rad = 180°/π ≈ 57,3°.",
     "cuidado": "Use 180°, a meia volta, para π radianos."
    }
   },
   "caminhos": [
    {
     "nome": "limites para π",
-    "ideia": "Como 3 < π < 3,6, 180 ÷ 3,6 = 50 < 180 ÷ π < 180 ÷ 3 = 60."
+    "ideia": "Como 3 < π < 3,6: 180/3,6 = 50 < 180/π < 180/3 = 60."
    }
   ],
   "quadro": [
@@ -438,7 +423,7 @@
     "nota": "π passou dividindo"
    },
    {
-    "linha": "1 rad ≈ 180°/3,14 ≈ 57,3°",
+    "linha": "1 rad ≈ 180°/3,14 → 1 rad ≈ 57,3°",
     "nota": "valor aproximado"
    }
   ],
@@ -452,7 +437,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P36ba0881": {
   "n": "23",
@@ -467,7 +455,7 @@
    "antes": {
     "texto": "Volume de pirâmide é um terço do volume do prisma de mesma base e mesma altura. A base é um quadrado de lado 4 cm. As alternativas trazem duas casas decimais: 320/3 é uma dízima, e a alternativa certa mostra o número cortado na segunda casa.",
     "formulas": [
-     "pirâmide: V = (área da base × altura) ÷ 3",
+     "pirâmide: V = (área da base × altura)/3",
      "quadrado: área = lado²"
     ],
     "simbolos": [
@@ -486,13 +474,13 @@
     {
      "faz": "Calcule a área da base",
      "conta": "Ab = 4² = 16 cm²",
-     "porque": "A base é um quadrado de lado 4 cm.",
+     "porque": "Ab é a área da base. A base é um quadrado de lado 4 cm, e área de quadrado = lado².",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a fórmula da pirâmide",
      "conta": "V = (16 × 20)/3 = 320/3 cm³",
-     "porque": "Área da base vezes altura dá o prisma; a pirâmide é um terço dele.",
+     "porque": "Volume de pirâmide = (área da base × altura)/3: área da base vezes altura dá o prisma, e a pirâmide é um terço dele. Entram Ab = 16 cm² e a altura de 20 cm do enunciado.",
      "tipo": "calcular"
     },
     {
@@ -510,11 +498,11 @@
     "D": "88,20 não confere: 88,20 × 3 = 264,6 cm³, e não 320 cm³.",
     "E": "92,66 não confere: 92,66 × 3 = 277,98 cm³, e não 320 cm³."
    },
-   "armadilha": "Esquecer o 1/3 dá 320 cm³, que nem está nas alternativas; o cuidado é dividir 320 por 3.",
+   "armadilha": "Esquecer o 1/3 dá 16 × 20 = 320 cm³, valor que nem está nas alternativas. A pirâmide é um terço do prisma: 320/3 = 106,666…, que a alternativa B traz cortado na segunda casa, 106,66.",
    "alerta": "320/3 = 106,666…; a alternativa traz 106,66, o valor truncado na segunda casa (arredondado seria 106,67).",
    "essencial": {
     "pede": "O volume de uma pirâmide de base quadrada de lado 4 cm e altura 20 cm.",
-    "chave": "V = 16 × 20 ÷ 3 = 320/3 ≈ 106,66 cm³.",
+    "chave": "V = (16 × 20)/3 = 320/3 ≈ 106,66 cm³.",
     "cuidado": "Não esqueça de dividir por 3."
    }
   },
@@ -548,7 +536,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5d23eded": {
   "n": "20",
@@ -577,27 +568,21 @@
    "passos": [
     {
      "faz": "Conte todas as combinações",
-     "conta": "5 saias × 4 blusas = 20",
+     "conta": "5 × 4 = 20",
      "porque": "Cada uma das 5 saias pode ir com qualquer uma das 4 blusas, então as escolhas se multiplicam.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache as cores repetidas",
-     "conta": "saias: azul, vermelha, branca, preta, lilás | blusas: azul, rosa, marfim, preta → repetem: azul e preta",
+     "conta": "saias: azul, vermelha, branca, preta, lilás | blusas: azul, rosa, marfim, preta | nas duas: azul e preta",
      "porque": "Só existe par proibido quando a mesma cor está nas duas listas. Vermelha, branca e lilás não têm blusa igual; rosa e marfim não têm saia igual.",
      "tipo": "localizar"
     },
     {
      "faz": "Tire os pares proibidos",
      "conta": "20 − 2 = 18",
-     "porque": "Cada cor repetida gera um único par proibido: azul com azul e preta com preta.",
+     "porque": "Cada cor repetida gera um único par proibido: azul com azul e preta com preta. Sobram 18 formas, alternativa C.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "18 formas → alternativa C",
-     "porque": "A pergunta é quantas formas restam sem saia e blusa da mesma cor, que é exatamente o que sobrou.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 18 formas",
@@ -606,9 +591,9 @@
     "A": "10 não confere: são 20 pares no total e só 2 são proibidos; para sobrar 10 seria preciso proibir 10 pares, e só há duas cores comuns às listas.",
     "B": "09 sai de somar em vez de multiplicar: 5 + 4 = 9. Escolher saia e blusa é escolha em sequência, que se multiplica: 5 × 4 = 20.",
     "D": "12 sai de jogar fora as saias azul e preta inteiras: (5 − 2) × 4 = 12. A saia azul ainda combina com rosa, marfim e preta; só o par azul-azul é proibido.",
-    "E": "16 não confere: 20 − 16 = 4 pares proibidos, mas só existem dois pares da mesma cor (azul-azul e preta-preta)."
+    "E": "16 sai de contar cada par proibido duas vezes (saia azul com blusa azul e blusa azul com saia azul): 20 − 4 = 16. É o mesmo par; são só 2 proibidos: 20 − 2 = 18."
    },
-   "armadilha": "A cor repetida proíbe só um par (saia e blusa daquela cor), não a saia inteira.",
+   "armadilha": "Jogar fora as saias azul e preta inteiras dá (5 − 2) × 4 = 12, a alternativa D; a cor repetida proíbe só um par (azul com azul, preta com preta).",
    "alerta": "",
    "essencial": {
     "pede": "Quantos pares saia-blusa existem sem as duas peças da mesma cor.",
@@ -628,7 +613,7 @@
     "nota": "todas as combinações de saia e blusa"
    },
    {
-    "linha": "cores nas duas listas: azul, preta",
+    "linha": "nas duas: azul e preta",
     "nota": "cada uma gera um par proibido"
    },
    {
@@ -646,7 +631,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P266263b8": {
   "n": "24",
@@ -697,8 +685,8 @@
     },
     {
      "faz": "Arredonde e ligue à alternativa",
-     "conta": "0,1225 ≈ 0,12 → alternativa E",
-     "porque": "O valor mais próximo entre as alternativas é 0,12.",
+     "conta": "0,1225 ≈ 0,12",
+     "porque": "O valor mais próximo entre as alternativas é 0,12: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -708,9 +696,9 @@
     "A": "0,42 não confere: a chance das duas coisas juntas não passa da chance da primeira, P(1ª copas) = 0,25.",
     "B": "0,37 não confere: é maior que 0,25, a chance só da 1ª ser de copas, e o evento pedido exige ainda a 2ª vermelha.",
     "C": "0,28 não confere: também passa de 0,25 = P(1ª copas), que é teto para o evento pedido.",
-    "D": "0,20 não confere: exigiria 0,20 ÷ 0,25 = 0,8 de chance para a 2ª vermelha, mas ela é 25/51 ≈ 0,49."
+    "D": "0,20 não confere: exigiria 0,20/0,25 = 0,8 de chance para a 2ª vermelha, mas ela é 25/51 ≈ 0,49."
    },
-   "armadilha": "Esquecer que copas é vermelha: a 1ª carta já tira uma vermelha do baralho.",
+   "armadilha": "A chance das duas coisas juntas não passa da chance da 1ª, 1/4 = 0,25: as alternativas A, B e C (0,42, 0,37 e 0,28) passam desse teto. Só 0,12 (alternativa E) cabe com a 2ª vermelha em 25/51.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de a 1ª carta ser de copas e a 2ª ser vermelha, sem reposição.",
@@ -730,15 +718,11 @@
     "nota": "13 copas em 52"
    },
    {
-    "linha": "P(2ª verm. | 1ª copas) = 25/51",
-    "nota": "saiu uma vermelha e uma carta"
-   },
-   {
-    "linha": "1/4 × 25/51 = 25/204",
+    "linha": "1/4 × 25/51 = 25/204 ≈ 0,1225",
     "nota": "multiplicar as chances"
    },
    {
-    "linha": "25/204 ≈ 0,12",
+    "linha": "0,1225 ≈ 0,12",
     "nota": "arredondar"
    }
   ],
@@ -752,7 +736,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P09c7941d": {
   "n": "26",
@@ -784,8 +771,8 @@
    "passos": [
     {
      "faz": "Substitua x = −4",
-     "conta": "p(−4) = (−4)² + m·(−4) − 3 = 16 − 4m − 3 = 13 − 4m",
-     "porque": "(−4)² = 16, positivo; m·(−4) = −4m.",
+     "conta": "p(−4) = (−4)² + m × (−4) − 3 → 16 − 4m − 3 → 13 − 4m",
+     "porque": "O polinômio é p(x) = x² + mx − 3 e x = −4 é raiz. Ser raiz quer dizer p(−4) = 0. (−4)² = 16, positivo, e m × (−4) = −4m.",
      "tipo": "calcular"
     },
     {
@@ -795,46 +782,45 @@
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "m = 13/4 → alternativa B",
-     "porque": "É o valor da B.",
+     "faz": "Conclua",
+     "porque": "Com m = 13/4, x = −4 zera o polinômio: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — m = 13/4",
    "checagem": "Com m = 13/4: (−4)² + (13/4)(−4) − 3 = 16 − 13 − 3 = 0. Confere.",
    "erradas": {
-    "A": "zero não confere: com m = 0, p(−4) = 16 − 3 = 13 ≠ 0.",
-    "C": "−1 não confere: p(−4) = 16 + 4 − 3 = 17 ≠ 0.",
-    "D": "12/5 não confere: p(−4) = 13 − 4·12/5 = 17/5 ≠ 0.",
-    "E": "15/7 não confere: p(−4) = 13 − 4·15/7 = 31/7 ≠ 0."
+    "A": "Com m = 0, p(−4) = 16 − 3 = 13, e não 0.",
+    "C": "Com m = −1, p(−4) = 16 + 4 − 3 = 17, e não 0.",
+    "D": "Com m = 12/5, p(−4) = 13 − 4 × 12/5 = 17/5, e não 0.",
+    "E": "Com m = 15/7, p(−4) = 13 − 4 × 15/7 = 31/7, e não 0."
    },
-   "armadilha": "Errar o sinal de (−4)² ou de m·(−4): o quadrado de −4 é +16.",
+   "armadilha": "Errar o sinal de (−4)² ou de m × (−4): (−4)² = +16 e m × (−4) = −4m, e só assim sai 13 − 4m = 0, m = 13/4.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de m para que −4 seja raiz de x² + mx − 3.",
     "chave": "p(−4) = 0 dá 13 − 4m = 0, m = 13/4.",
-    "cuidado": "(−4)² = 16 e m·(−4) = −4m."
+    "cuidado": "(−4)² = 16 e m × (−4) = −4m."
    }
   },
   "caminhos": [
    {
     "nome": "produto das raízes",
-    "ideia": "produto = −3, então a outra raiz é −3 ÷ (−4) = 3/4; soma = −4 + 3/4 = −13/4 = −m, logo m = 13/4"
+    "ideia": "produto das raízes = −3, então a outra raiz é (−3)/(−4) = 3/4 | soma = −4 + 3/4 = −13/4 = −m, logo m = 13/4"
    }
   ],
   "quadro": [
    {
-    "linha": "p(−4) = 16 − 4m − 3 = 0",
-    "nota": "substitui x = −4"
+    "linha": "13 − 4m",
+    "nota": "p(−4)"
    },
    {
-    "linha": "13 − 4m = 0 → 4m = 13",
-    "nota": "o −4m passa somando"
+    "linha": "13 − 4m = 0",
+    "nota": "raiz: p(−4) = 0"
    },
    {
     "linha": "m = 13/4",
-    "nota": "o 4 passa dividindo: alternativa B"
+    "nota": "o 4 passa dividindo"
    }
   ],
   "visual": null,
@@ -847,7 +833,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P96d06546": {
   "n": "22",
@@ -890,25 +879,25 @@
     {
      "faz": "Ache centro e c",
      "conta": "centro = (0, 0) | c = 3",
-     "porque": "O ponto médio de (0, −3) e (0, 3) é a origem, e cada foco está a 3 dela, no eixo y.",
+     "porque": "Os focos são os dois pontos fixos da elipse; o centro é o meio deles: o ponto médio de (0, −3) e (0, 3) é a origem. c é a distância do centro a cada foco: 3, no eixo y.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache b pelo eixo menor",
      "conta": "2b = 2 → b = 1",
-     "porque": "O eixo menor mede 2b.",
+     "porque": "O eixo menor é o menor diâmetro da elipse, perpendicular ao que passa pelos focos; ele mede 2b (b é o semieixo menor).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a²",
      "conta": "a² = b² + c² = 1 + 9 = 10",
-     "porque": "Relação fundamental da elipse.",
+     "porque": "a é o semieixo maior. A ponta do eixo menor fica à distância a de cada foco (a soma das duas é 2a): triângulo retângulo de catetos b e c e hipotenusa a, então a² = b² + c².",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a equação",
      "conta": "x²/1 + y²/10 = 1 → x² + y²/10 = 1",
-     "porque": "Com eixo maior vertical, o 10 fica sob o y². É a alternativa A.",
+     "porque": "Com os focos no eixo y, o eixo maior é vertical e a elipse é x²/b² + y²/a² = 1: o b² = 1 fica sob o x² e o a² = 10 sob o y². É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -920,7 +909,7 @@
     "D": "D é elipse, mas errada: −x² − y²/10 = −3 vira x²/3 + y²/30 = 1, com c² = 30 − 3 = 27, focos (0, ±3√3) e eixo menor 2√3.",
     "E": "E é elipse, mas errada: x² + y²/5 = 3 vira x²/3 + y²/15 = 1, com c² = 15 − 3 = 12, focos (0, ±2√3) e eixo menor 2√3."
    },
-   "armadilha": "Com os focos no eixo y, o denominador maior vai sob o y², e a² não é 9: soma-se b², a² = 1 + 9 = 10.",
+   "armadilha": "A alternativa D também traz y²/10, mas, dividindo por −3, vira x²/3 + y²/30 = 1, outra elipse (focos (0, ±3√3)). Compare sempre na forma com 1 do lado direito: só a alternativa A é x²/1 + y²/10 = 1.",
    "alerta": "",
    "essencial": {
     "pede": "A equação da elipse com focos (0, ±3) e eixo menor 2.",
@@ -936,15 +925,19 @@
   ],
   "quadro": [
    {
-    "linha": "c = 3 | 2b = 2 → b = 1",
-    "nota": "dados do enunciado"
+    "linha": "centro = (0, 0) | c = 3",
+    "nota": "meio dos focos"
    },
    {
-    "linha": "a² = 1 + 9 = 10",
+    "linha": "2b = 2 → b = 1",
+    "nota": "eixo menor"
+   },
+   {
+    "linha": "a² = b² + c² = 1 + 9 = 10",
     "nota": "a² = b² + c²"
    },
    {
-    "linha": "x²/1 + y²/10 = 1",
+    "linha": "x²/1 + y²/10 = 1 → x² + y²/10 = 1",
     "nota": "eixo maior vertical"
    }
   ],
@@ -958,7 +951,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7915613c": {
   "n": "14",
@@ -992,31 +988,31 @@
     {
      "faz": "Meça a distância entre dois centros",
      "conta": "lado = 4 + 4 = 8 cm",
-     "porque": "O segmento entre os centros passa pelo ponto de tangência: é um raio de um círculo mais um raio do outro.",
+     "porque": "Cada círculo tem raio 4 cm (enunciado). O segmento entre dois centros passa pelo ponto de tangência: é um raio de um círculo mais um raio do outro.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o perímetro",
-     "conta": "P = 8 + 8 + 8 → P = 3 · 8 = 24 cm",
+     "conta": "P = 8 + 8 + 8 = 3 × 8 = 24 cm",
      "porque": "Os três pares de círculos se tocam, então os três lados valem 8 cm (triângulo equilátero).",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "24 cm → alternativa D",
-     "porque": "É o perímetro do triângulo dos centros.",
+     "conta": "",
+     "porque": "O perímetro do triângulo dos centros é 24 cm, a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 24 cm",
    "checagem": "Conte raios: cada lado tem 2 raios e há 3 lados, total de 6 raios; 6 · 4 = 24 cm. Fecha.",
    "erradas": {
-    "A": "12 cm sai de usar o raio como lado: 3 · 4 = 12. Cada lado tem dois raios, 8 cm.",
+    "A": "12 cm sai de usar o raio como lado: 3 × 4 = 12. Cada lado tem dois raios, 8 cm.",
     "B": "16 cm não confere: daria lado de 16/3 ≈ 5,3 cm, e dois raios somam 8 cm.",
     "C": "18 cm não confere: daria lado de 6 cm, e dois raios somam 8 cm.",
     "E": "32 cm não confere: daria lado de 32/3 ≈ 10,7 cm, e dois raios somam 8 cm."
    },
-   "armadilha": "Tomar o raio como distância entre os centros: entre dois centros cabem dois raios.",
+   "armadilha": "Tomar o raio como distância entre os centros dá 3 × 4 = 12 cm, a alternativa A; entre dois centros cabem dois raios, 8 cm.",
    "alerta": "",
    "essencial": {
     "pede": "O perímetro do triângulo cujos vértices são os centros de três círculos de raio 4 cm tangentes dois a dois.",
@@ -1032,11 +1028,11 @@
   ],
   "quadro": [
    {
-    "linha": "lado = r + r = 4 + 4 = 8",
+    "linha": "lado = 4 + 4 = 8 cm",
     "nota": "distância entre centros tangentes"
    },
    {
-    "linha": "P = 3 · 8 = 24",
+    "linha": "P = 8 + 8 + 8 = 3 × 8 = 24 cm",
     "nota": "três lados iguais"
    }
   ],
@@ -1050,7 +1046,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe439477e": {
   "n": "25",
@@ -1065,8 +1064,8 @@
    "antes": {
     "texto": "Cada alternativa compara dois números da tabela: em porcentagem ('corresponde a x%') ou em múltiplo ('três vezes', 'o dobro'). Em todas, a conta é uma divisão: a parte (o estado citado primeiro) dividida pela referência. Use o total acumulado (o número grande), não o acréscimo do dia (o número com +).",
     "formulas": [
-     "porcentagem = (parte ÷ referência) · 100",
-     "quantas vezes = maior ÷ menor"
+     "porcentagem = parte/referência × 100",
+     "quantas vezes = maior/menor"
     ],
     "simbolos": [
      [
@@ -1088,37 +1087,37 @@
     {
      "faz": "Leia os totais de mortes",
      "conta": "Goiás: 21.591 | Minas Gerais: 51.614 | São Paulo: 142 mil | Paraná: 36.164 | Brasil: 567 mil",
-     "porque": "B, C, D e E falam de mortes; A fala de casos (Goiás: 772 mil; Rio Grande do Sul: 1,39 mi).",
+     "porque": "As alternativas B, C, D e E falam de mortes; a alternativa A fala de casos (Goiás: 772 mil; Rio Grande do Sul: 1,39 milhão). Use o total, não o número com +, que é só o acréscimo do dia.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste a alternativa B",
-     "conta": "21.591/51.614 ≈ 0,418 → 0,418 · 100 ≈ 42%",
-     "porque": "A parte é Goiás e a referência é Minas Gerais: as mortes de Goiás são cerca de 42% das de Minas.",
+     "conta": "21.591/51.614 ≈ 0,418 → 0,418 × 100 ≈ 41,8%",
+     "porque": "A parte é Goiás (21.591 mortes) e a referência é Minas Gerais (51.614); multiplicar por 100 passa a fração para porcentagem: cerca de 42%.",
      "tipo": "calcular"
     },
     {
-     "faz": "Elimine as outras",
-     "conta": "A: 772/1.390 ≈ 55,5% | C: 142.000/21.591 ≈ 6,6 vezes | D: 51.614/567.000 ≈ 9,1% | E: 36.164/21.591 ≈ 1,67 vez",
-     "porque": "Nenhuma bate com o número que a alternativa afirma: 15%, três vezes, 22% e o dobro.",
+     "faz": "Elimine as outras alternativas",
+     "conta": "772/1.390 ≈ 0,555 | 142.000/21.591 ≈ 6,6 | 51.614/567.000 ≈ 0,091 | 36.164/21.591 ≈ 1,67",
+     "porque": "Na ordem: os casos de Goiás são cerca de 55,5% dos do Rio Grande do Sul, não 15% (alternativa A); São Paulo tem cerca de 6,6 vezes as mortes de Goiás, não três (alternativa C); Minas tem cerca de 9,1% das mortes do Brasil, não 22% (alternativa D); o Paraná tem cerca de 1,67 vez as mortes de Goiás, não o dobro (alternativa E).",
      "tipo": "eliminar"
     },
     {
-     "faz": "Marque",
-     "conta": "mortes de Goiás ≈ 42% das de Minas Gerais → alternativa B",
-     "porque": "Só B confere com a tabela.",
+     "faz": "Conclua",
+     "conta": "",
+     "porque": "Só a alternativa B confere com a tabela: as mortes de Goiás são cerca de 42% das de Minas Gerais.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — o total de mortes em Goiás corresponde a aproximadamente 42% do total de mortes em Minas Gerais.",
-   "checagem": "Faça o caminho de volta: 42% de 51.614 é 0,42 · 51.614 ≈ 21.678, bem perto das 21.591 mortes de Goiás.",
+   "checagem": "Faça o caminho de volta: 42% de 51.614 é 0,42 × 51.614 ≈ 21.678, bem perto das 21.591 mortes de Goiás.",
    "erradas": {
-    "A": "A não confere: 772 mil casos em Goiás sobre 1,39 milhão no Rio Grande do Sul dá 772/1.390 ≈ 55,5%, não 15%.",
-    "C": "C não confere: 142.000/21.591 ≈ 6,6; São Paulo tem mais de seis vezes as mortes de Goiás, não três.",
-    "D": "D não confere: 51.614/567.000 ≈ 9,1% das mortes do Brasil, não 22%.",
-    "E": "E não confere: o dobro de 21.591 é 43.182, e o Paraná tem 36.164 mortes, cerca de 1,67 vez as de Goiás."
+    "A": "Os casos de Goiás sobre os do Rio Grande do Sul, os dois em milhares, dão 772/1.390 ≈ 0,555, cerca de 55,5%, não 15%.",
+    "C": "As mortes de São Paulo sobre as de Goiás dão 142.000/21.591 ≈ 6,6: São Paulo tem mais de seis vezes as mortes de Goiás, não três.",
+    "D": "As mortes de Minas Gerais sobre as do Brasil dão 51.614/567.000 ≈ 0,091, cerca de 9,1%, não 22%.",
+    "E": "O dobro das mortes de Goiás é 2 × 21.591 = 43.182, e o Paraná tem 36.164 mortes: 36.164/21.591 ≈ 1,67 vez, não 2."
    },
-   "armadilha": "Usar o acréscimo do dia (+199, +112) no lugar do total, ou trocar parte e referência na divisão.",
+   "armadilha": "Aceitar 'o dobro' na alternativa E porque 36.164 parece perto de duas vezes 21.591; o dobro exato é 43.182, cerca de 7 mil mortes a mais que as do Paraná.",
    "alerta": "",
    "essencial": {
     "pede": "Qual comparação entre casos ou mortes dos estados confere com a tabela.",
@@ -1129,29 +1128,29 @@
   "caminhos": [
    {
     "nome": "estimativa",
-    "ideia": "Arredonde: 21,6 mil sobre 51,6 mil é um pouco mais de 2/5 = 40%, e só B fala em cerca de 42%."
+    "ideia": "Arredonde: 21,6 mil sobre 51,6 mil é um pouco mais de 2/5 = 40%, e só a alternativa B fala em cerca de 42%."
    }
   ],
   "quadro": [
    {
-    "linha": "21.591/51.614 ≈ 0,418 ≈ 42%",
-    "nota": "B: Goiás sobre Minas"
+    "linha": "21.591/51.614 ≈ 0,418 → 0,418 × 100 ≈ 41,8%",
+    "nota": "mortes de Goiás sobre as de Minas"
    },
    {
-    "linha": "772/1.390 ≈ 55,5% ≠ 15%",
-    "nota": "A falsa"
+    "linha": "772/1.390 ≈ 0,555",
+    "nota": "casos: Goiás sobre RS, cerca de 55,5%"
    },
    {
-    "linha": "142.000/21.591 ≈ 6,6 ≠ 3",
-    "nota": "C falsa"
+    "linha": "142.000/21.591 ≈ 6,6",
+    "nota": "São Paulo sobre Goiás"
    },
    {
-    "linha": "51.614/567.000 ≈ 9,1% ≠ 22%",
-    "nota": "D falsa"
+    "linha": "51.614/567.000 ≈ 0,091",
+    "nota": "Minas sobre o Brasil, cerca de 9,1%"
    },
    {
-    "linha": "36.164/21.591 ≈ 1,67 ≠ 2",
-    "nota": "E falsa"
+    "linha": "36.164/21.591 ≈ 1,67",
+    "nota": "Paraná sobre Goiás"
    }
   ],
   "visual": null,
@@ -1164,6 +1163,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

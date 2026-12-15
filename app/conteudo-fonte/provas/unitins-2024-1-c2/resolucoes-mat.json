@@ -212,7 +212,7 @@
    "antes": {
     "texto": "UNITINS tem 7 letras com repetições: o N aparece duas vezes e o I também. Trocar dois N de lugar não cria anagrama novo, por isso se divide 7! por 2! para cada letra repetida. Ao fixar letras nas pontas, conte só as letras do meio, olhando quais repetições sobraram nelas.",
     "formulas": [
-     "permutação com repetição: n!/(a! · b!), com a e b as repetições",
+     "permutação com repetição: n!/(a! × b!), com a e b as repetições",
      "letras fixas nas pontas: permute só as do meio"
     ],
     "simbolos": [
@@ -230,73 +230,63 @@
    "passos": [
     {
      "faz": "Conte as letras e as repetições",
-     "conta": "U N I T I N S → 7 letras | N: 2 | I: 2 | U, T, S: 1",
-     "porque": "As repetições decidem por quanto dividir.",
+     "conta": "7 letras | N: 2 | I: 2 | U, T, S: 1",
+     "porque": "Só a palavra UNITINS importa (a logomarca não muda a conta): U, N, I, T, I, N, S. Anagrama é qualquer reordenação dessas letras; as repetições decidem por quanto dividir.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste a afirmativa I",
-     "conta": "7!/(2! · 2!) → 5040/4 → 1260",
-     "porque": "Divide-se por 2! pelos dois N e por 2! pelos dois I. Dá 1260: I é verdadeira.",
+     "conta": "7!/(2! × 2!) → 5040/4 → 1260",
+     "porque": "7! (fatorial de 7) = 7 × 6 × … × 1 = 5040 conta as ordens como se as letras fossem diferentes. Trocar os dois N entre si (2! = 2) não muda a palavra, nem trocar os dois I: cada anagrama foi contado 2 × 2 = 4 vezes. Dá 1260: I é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmativa II",
-     "conta": "N _ _ _ _ _ N → meio: U, I, T, I, S → 5!/2! → 120/2 → 60",
-     "porque": "Com os dois N nas pontas, no meio ainda há dois I. São 60, não 120: II é falsa.",
+     "conta": "meio: U, I, T, I, S | 5!/2! → 120/2 → 60",
+     "porque": "Com os dois N nas pontas (N _ _ _ _ _ N), só as 5 letras do meio se reordenam, e nelas ainda há dois I: 5!/2!. São 60, não 120: II é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmativa III",
-     "conta": "I _ _ _ _ _ I → meio: U, N, T, N, S → 5!/2! → 120/2 → 60",
-     "porque": "Com os dois I nas pontas, no meio sobram os dois N. São 60: III é verdadeira.",
+     "conta": "meio: U, N, T, N, S | 5!/2! → 120/2 → 60",
+     "porque": "Com os dois I nas pontas, sobram os dois N no meio. São 60: III é verdadeira. Só I e III estão corretas: alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Junte os resultados",
-     "conta": "I: V | II: F | III: V → I e III → alternativa B",
-     "porque": "Só I e III estão corretas.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — I e III",
-   "checagem": "Confira II e III pela fração do total: a chance de um anagrama começar e terminar com N é 2/7 · 1/6 = 1/21, e 1260/21 = 60. O mesmo vale para I nas pontas: também 60.",
+   "checagem": "Confira II e III pela fração do total: a chance de um anagrama começar e terminar com N é 2/7 × 1/6 = 1/21, e 1260/21 = 60. O mesmo vale para I nas pontas: também 60.",
    "erradas": {
     "A": "I e II não confere: II é falsa. Com N nas pontas, o meio U, I, T, I, S tem dois I: 5!/2! = 60, não 120.",
-    "C": "Só III não confere: I também é verdadeira, 7!/(2! · 2!) = 5040/4 = 1260.",
+    "C": "Só III não confere: I também é verdadeira, 7!/(2! × 2!) = 5040/4 = 1260.",
     "D": "Só I não confere: III também é verdadeira, com I nas pontas o meio U, N, T, N, S dá 5!/2! = 60.",
     "E": "Só II não confere: II é falsa (são 60, não 120) e I e III são verdadeiras."
    },
-   "armadilha": "Em II, os 120 saem de 5! esquecendo que os dois I continuam no meio e repetem: o certo é 5!/2! = 60.",
+   "armadilha": "Em II, contar o meio como 5! = 120, esquecendo que os dois I continuam lá, faz aceitar II e marcar I e II, alternativa A; o certo é 5!/2! = 60.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre os anagramas de UNITINS estão corretas.",
-    "chave": "Total 7!/(2! · 2!) = 1260; com N ou com I nas pontas, o meio tem uma letra repetida: 5!/2! = 60.",
+    "chave": "Total 7!/(2! × 2!) = 1260; com N ou com I nas pontas, o meio tem uma letra repetida: 5!/2! = 60.",
     "cuidado": "Depois de fixar as pontas, veja que repetição sobrou no meio."
    }
   },
   "caminhos": [
    {
     "nome": "fração do total",
-    "ideia": "começar e terminar com N tem chance 2/7 · 1/6 = 1/21 dos 1260 anagramas: 1260/21 = 60, o mesmo para I"
+    "ideia": "começar e terminar com N tem chance 2/7 × 1/6 = 1/21 dos 1260 anagramas: 1260/21 = 60, o mesmo para I"
    }
   ],
   "quadro": [
    {
-    "linha": "7!/(2! · 2!) = 5040/4 = 1260",
+    "linha": "7!/(2! × 2!) → 5040/4 → 1260",
     "nota": "I: dois N e dois I"
    },
    {
-    "linha": "N _ _ _ _ _ N: 5!/2! = 120/2 = 60",
+    "linha": "meio: U, I, T, I, S | 5!/2! → 120/2 → 60",
     "nota": "II: sobram dois I no meio"
    },
    {
-    "linha": "I _ _ _ _ _ I: 5!/2! = 120/2 = 60",
+    "linha": "meio: U, N, T, N, S | 5!/2! → 120/2 → 60",
     "nota": "III: sobram dois N no meio"
-   },
-   {
-    "linha": "I V, II F, III V",
-    "nota": "corretas: I e III"
    }
   ],
   "visual": null,
@@ -309,7 +299,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd7ef2066": {
   "n": "13",
@@ -341,39 +334,38 @@
    "pista": "Confira as ordens das matrizes antes de multiplicar: elas dizem o tamanho de X.",
    "passos": [
     {
-     "faz": "Calcule C = A·B",
-     "conta": "linha 1: (1, −2, −1)·(1, −2, 2) = 3 e (1, −2, −1)·(−2, −1, 1) = −1 → C = [[3, −1], [1, −2], [10, 0], [−7, −1]]",
-     "porque": "Cada elemento é linha de A vezes coluna de B; C é 4×2.",
+     "faz": "Calcule C = A × B",
+     "conta": "C11 = 1 × 1 + (−2) × (−2) + (−1) × 2 = 3 | C12 = 1 × (−2) + (−2) × (−1) + (−1) × 1 = −1 | C21 = 1 − 2 + 2 = 1 | C22 = −2 − 1 + 1 = −2 | C31 = 2 + 6 + 2 = 10 | C32 = −4 + 3 + 1 = 0 | C41 = −1 − 4 − 2 = −7 | C42 = 2 − 2 − 1 = −1",
+     "porque": "A matriz A tem linhas (1, −2, −1), (1, 1, 1), (2, −3, 1) e (−1, 2, −1); a matriz B tem linhas (1, −2), (−2, −1) e (2, 1). Cij (linha i, coluna j de C) é a linha i de A vezes a coluna j de B, termo a termo, somando. A é 4 × 3 e B é 3 × 2, então C é 4 × 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte X = Cᵗ·C",
-     "conta": "X11 = 9 + 1 + 100 + 49 = 159 | X12 = −3 + (−2) + 0 + 7 = 2 | X22 = 1 + 4 + 0 + 1 = 6 → X = [[159, 2], [2, 6]]",
-     "porque": "Cada elemento de X é o produto de duas colunas de C; X é simétrica, X21 = X12.",
+     "faz": "Monte X = Cᵗ × C",
+     "conta": "X11 = 3 × 3 + 1 × 1 + 10 × 10 + (−7) × (−7) = 159 | X12 = 3 × (−1) + 1 × (−2) + 10 × 0 + (−7) × (−1) = 2 | X22 = (−1) × (−1) + (−2) × (−2) + 0 × 0 + (−1) × (−1) = 6",
+     "porque": "A transposta Cᵗ tem as colunas de C como linhas; por isso cada elemento de X = Cᵗ × C é uma coluna de C vezes outra coluna de C. Cᵗ é 2 × 4 e C é 4 × 2, então X é 2 × 2, com X21 = X12 = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule det X",
-     "conta": "159·6 − 2·2 → 954 − 4 = 950",
-     "porque": "Diagonal principal menos secundária.",
+     "conta": "det X = 159 × 6 − 2 × 2 = 954 − 4 = 950",
+     "porque": "Determinante 2 × 2: produto da diagonal principal menos o da secundária.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "det X = 950 → alternativa A",
-     "porque": "Valor entre as alternativas.",
+     "porque": "det X = 950: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 950.",
    "checagem": "Pelo teorema de Binet-Cauchy, det(Cᵗ·C) é a soma dos quadrados dos seis determinantes 2×2 formados por pares de linhas de C: (−5)² + 10² + (−10)² + 20² + (−15)² + (−10)² = 25 + 100 + 100 + 400 + 225 + 100 = 950.",
    "erradas": {
-    "B": "920 não confere: det X = 159·6 − 2·2 = 950; 920 exigiria subtrair 34 de 954.",
-    "C": "480 não confere: é cerca da metade de 950; a diagonal de X dá 159·6 = 954 e só se subtrai 2·2 = 4.",
-    "D": "460 não confere: det X = 954 − 4 = 950, e nenhum dos produtos da conta dá 460.",
-    "E": "350 não confere: det X = 954 − 4 = 950; o elemento X11 = 159 sozinho já leva o produto da diagonal a 954."
+    "B": "920 não confere: det X = 159 × 6 − 2 × 2 = 954 − 4 = 950.",
+    "C": "480 não confere: det X = 159 × 6 − 2 × 2 = 954 − 4 = 950.",
+    "D": "460 não confere: det X = 159 × 6 − 2 × 2 = 954 − 4 = 950.",
+    "E": "350 não confere: det X = 159 × 6 − 2 × 2 = 954 − 4 = 950."
    },
-   "armadilha": "Fazer C·Cᵗ (uma 4×4, cujo determinante é 0) em vez de Cᵗ·C, ou errar um sinal nos produtos de C.",
+   "armadilha": "Fazer C × Cᵗ em vez de Cᵗ × C: sai uma matriz 4 × 4 de determinante 0, que nem está nas alternativas. A ordem certa, Cᵗ × C, dá uma 2 × 2 com determinante 950.",
    "alerta": "",
    "essencial": {
     "pede": "O det de X = Cᵗ·C, com C = A·B.",
@@ -389,20 +381,16 @@
   ],
   "quadro": [
    {
-    "linha": "C = A·B = [[3, −1], [1, −2], [10, 0], [−7, −1]]",
+    "linha": "C11 = 1 × 1 + (−2) × (−2) + (−1) × 2 = 3",
     "nota": "linha de A × coluna de B"
    },
    {
-    "linha": "X = Cᵗ·C = [[159, 2], [2, 6]]",
+    "linha": "X11 = 3 × 3 + 1 × 1 + 10 × 10 + (−7) × (−7) = 159",
     "nota": "coluna de C × coluna de C"
    },
    {
-    "linha": "det X = 159·6 − 2·2",
-    "nota": "det 2×2"
-   },
-   {
-    "linha": "det X = 954 − 4 = 950",
-    "nota": "resultado"
+    "linha": "det X = 159 × 6 − 2 × 2 = 954 − 4 = 950",
+    "nota": "det 2 × 2"
    }
   ],
   "visual": null,
@@ -415,6 +403,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

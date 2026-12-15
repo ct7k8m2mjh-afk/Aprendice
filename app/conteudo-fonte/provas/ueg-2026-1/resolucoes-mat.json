@@ -20,14 +20,14 @@
    "passos": [
     {
      "faz": "Pares ordenados",
-     "conta": "50 · 49 = 2 450",
-     "porque": "Primeira e segunda ação.",
+     "conta": "50 × 49 = 2 450",
+     "porque": "A 1ª ação do par sai entre as 50 e a 2ª entre as 49 restantes (são distintas); cada escolha da 1ª combina com cada uma da 2ª: multiplica.",
      "tipo": "calcular"
     },
     {
      "faz": "Sem ordem",
-     "conta": "2 450 ÷ 2 = 1 225 → alternativa C",
-     "porque": "Cada par contado duas vezes.",
+     "conta": "2 450/2 = 1 225",
+     "porque": "O par (A, B) é o mesmo que (B, A) e foi contado duas vezes: divide por 2. 1 225 é a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -35,11 +35,11 @@
    "checagem": "Teste num caso pequeno: com 4 ações (A, B, C, D) os pares são AB, AC, AD, BC, BD, CD = 6 = 4 · 3/2. A mesma regra com 50 ações dá 50 · 49/2 = 1 225. Confere.",
    "erradas": {
     "A": "50 é só o número de ações.",
-    "B": "625 = 25 · 25: separou as ações em dois grupos fixos de 25 (compra e venda) e contou só os pares entre os grupos.",
-    "D": "Cada ação forma par com as outras 49. Para dar 1 750 pares, cada ação teria de estar em 1 750 · 2/50 = 70 pares, mais que as 49 possíveis.",
-    "E": "2 500 = 50 · 50: permitiu a mesma ação duas vezes e contou a ordem."
+    "B": "625 = 25 × 25: separou as ações em dois grupos fixos de 25 (compra e venda) e contou só os pares entre os grupos.",
+    "D": "Cada ação forma par com as outras 49. Para dar 1 750 pares, cada ação teria de estar em 1 750 × 2/50 = 70 pares, mais que as 49 possíveis.",
+    "E": "2 500 = 50 × 50: permitiu a mesma ação duas vezes e contou a ordem."
    },
-   "armadilha": "Fazer 50 · 50 ou 50 · 49 sem dividir por 2.",
+   "armadilha": "Contar a mesma ação duas vezes e a ordem: 50 × 50 = 2 500, alternativa E. O par tem duas ações diferentes e sem ordem: (50 × 49)/2 = 1 225.",
    "alerta": "",
    "essencial": {
     "pede": "Número de pares.",
@@ -55,7 +55,7 @@
   ],
   "quadro": [
    {
-    "linha": "50 · 49 = 2 450",
+    "linha": "50 × 49 = 2 450",
     "nota": "ordenados"
    },
    {
@@ -73,7 +73,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0048"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa505efb7": {
   "n": "16",
@@ -318,33 +321,25 @@
    "pista": "Calcule f(0) e o maior valor possível; depois procure o esboço que bate.",
    "passos": [
     {
-     "faz": "Calcule um ponto",
-     "conta": "f(0) = |1 + 0| = 1",
-     "porque": "O gráfico passa por (0, 1).",
+     "faz": "Calcule f(0)",
+     "conta": "f(0) = |cos 0 + sen 0| → |1 + 0| = 1",
+     "porque": "No ciclo (círculo de raio 1), o cosseno é a coordenada horizontal do ponto e o seno, a vertical; no ângulo 0 o ponto é (1, 0). O módulo |…| deixa positivo o que é negativo e não mexe no resto. O gráfico passa por (0, 1).",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o máximo",
-     "conta": "x = π/4: |√2/2 + √2/2| = √2 ≈ 1,41",
-     "porque": "Esse é o maior valor de f.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ache os zeros",
-     "conta": "cos x = −sen x → x = −π/4, 3π/4, −5π/4, 7π/4",
-     "porque": "Entre zeros vizinhos a distância é π.",
+     "faz": "Calcule f(π/4)",
+     "conta": "f(π/4) = |cos(π/4) + sen(π/4)| → |√2/2 + √2/2| = √2 ≈ 1,41",
+     "porque": "Em π/4 = 45° o ponto do ciclo fica na diagonal, com as duas coordenadas iguais a √2/2. Então f passa de 1: chega a cerca de 1,41.",
      "tipo": "calcular"
     },
     {
      "faz": "Elimine os esboços",
-     "conta": "B, C e D têm valores negativos | E tem máximo 1",
-     "porque": "O módulo não deixa nada abaixo do eixo, e o máximo é 1,41.",
+     "porque": "O módulo não deixa nada abaixo do eixo x: saem as alternativas B, C e D, que têm valores negativos. A alternativa E nunca passa de 1, mas f(π/4) ≈ 1,41.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "esboço A",
-     "porque": "Não negativo, máximo perto de 1,41 e f(0) = 1.",
+     "porque": "Nunca negativo, passa por (0, 1) e sobe até cerca de 1,41: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -356,7 +351,7 @@
     "D": "É o gráfico de sen x: f(0) seria 0, mas f(0) = 1, e há valores negativos.",
     "E": "Tem máximo 1 e f(0) = 0, mas f(π/4) = √2 ≈ 1,41 e f(0) = 1."
    },
-   "armadilha": "Esquecer que cos x + sen x passa de 1: o máximo é √2, não 1.",
+   "armadilha": "Esquecer que cos x + sen x passa de 1 e marcar a alternativa E, toda acima do eixo mas com máximo 1: em π/4, f vale √2 ≈ 1,41.",
    "alerta": "",
    "essencial": {
     "pede": "O esboço de f(x) = |cos x + sen x| em [−2π, 2π].",
@@ -372,16 +367,12 @@
   ],
   "quadro": [
    {
-    "linha": "f(0) = |1 + 0| = 1",
-    "nota": "ponto"
+    "linha": "|1 + 0| = 1",
+    "nota": "ponto (0, 1)"
    },
    {
-    "linha": "f(π/4) = |√2/2 + √2/2| = √2",
-    "nota": "máximo"
-   },
-   {
-    "linha": "zeros: x = −π/4 + kπ",
-    "nota": "cos x = −sen x"
+    "linha": "|√2/2 + √2/2| = √2 ≈ 1,41",
+    "nota": "passa de 1"
    }
   ],
   "visual": null,
@@ -394,7 +385,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3d21b94a": {
   "n": "24",
@@ -432,44 +426,38 @@
    "passos": [
     {
      "faz": "Calcule as áreas básicas",
-     "conta": "ABCD: 40 · 20 = 800 | ABC: 40 · 20/2 = 400 | ECDF: 10 · 20 = 200",
-     "porque": "Leia na figura: B(0, 20), C(40, 20), E(30, 20), F(30, 0), D(40, 0).",
+     "conta": "40 × 20 = 800 | 40 × 20/2 = 400 | 10 × 20 = 200",
+     "porque": "Na figura: A(0, 0), B(0, 20), C(40, 20), D(40, 0), E(30, 20) e F(30, 0). O retângulo ABCD mede 40 por 20; o triângulo ABC é metade dele, porque a diagonal AC corta o retângulo ao meio; ECDF mede 10 (de x = 30 a 40) por 20.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a sobreposição",
-     "conta": "reta AC: y = x/2 → em x = 30, y = 15 | triângulo E(30, 20), C(40, 20), (30, 15) → 10 · 5/2 → 25",
-     "porque": "Entre x = 30 e x = 40, o triângulo ABC é o pedaço acima da diagonal AC; dentro de ECDF ele forma um triângulo de base EC = 10 e altura 20 − 15 = 5.",
+     "conta": "y = x/2 → y = 30/2 = 15 | 10 × 5/2 = 25",
+     "porque": "A diagonal AC vai de A(0, 0) a C(40, 20): sobe 20 em 40, inclinação 20/40 = 1/2, então y = x/2. O triângulo ABC, com B no alto à esquerda, fica acima de AC. Dentro de ECDF (x de 30 a 40), a parte acima de AC é o triângulo E(30, 20), C(40, 20), (30, 15): base EC = 10 e altura 20 − 15 = 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Some sem contar duas vezes",
-     "conta": "400 + 200 − 25 → 575",
+     "conta": "400 + 200 − 25 = 575",
      "porque": "A parte comum entrou no triângulo e no retângulo; tira-se uma vez.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pela área total",
-     "conta": "575/800 → 0,71875 → ≈ 72%",
-     "porque": "Probabilidade é a fração da área favorável.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "≈ 72% → alternativa B",
-     "porque": "A questão pede o valor aproximado.",
+     "conta": "575/800 = 0,71875 ≈ 72%",
+     "porque": "Probabilidade geométrica: a chance de o ponto cair numa região é a área dela dividida pela área total. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — aproximadamente 72%",
-   "checagem": "Pelo complemento: a região desfavorável é o triângulo ACD (400) menos a parte dele dentro de ECDF, um trapézio de bases 15 e 20 e largura 10, (15 + 20)/2 · 10 = 175. Sobra 225, e 1 − 225/800 = 0,71875.",
+   "checagem": "Pelo complemento: a região desfavorável é o triângulo ACD (400) menos a parte dele dentro de ECDF, um trapézio de bases 15 e 20 e largura 10, (15 + 20)/2 × 10 = 175. Sobra 225, e 1 − 225/800 = 0,71875.",
    "erradas": {
-    "A": "65% não confere: exigiria região favorável de 0,65 · 800 = 520, mas a união mede 400 + 200 − 25 = 575.",
-    "C": "77% não confere: exigiria 0,77 · 800 = 616, mais que 575; nem somando sem tirar a sobreposição (600 = 75%) se chega lá.",
-    "D": "80% não confere: exigiria 0,8 · 800 = 640, mais que 575 e até mais que a soma bruta 600.",
-    "E": "63% não confere: exigiria 0,63 · 800 = 504, bem menos que 575, a área da união."
+    "A": "65% não confere: exigiria região favorável de 0,65 × 800 = 520, mas a união mede 400 + 200 − 25 = 575.",
+    "C": "Sai de não tirar a sobreposição: 600/800 = 75%, e 77% é a opção mais próxima. A parte comum (25) entra duas vezes; a união é 575, e 575/800 ≈ 72%.",
+    "D": "80% não confere: exigiria 0,8 × 800 = 640, mais que 575 e até mais que a soma bruta 600.",
+    "E": "63% não confere: exigiria 0,63 × 800 = 504, bem menos que 575, a área da união."
    },
-   "armadilha": "A sobreposição: o triângulo ABC entra um pouco no retângulo ECDF, e essa parte (25) só pode ser contada uma vez.",
+   "armadilha": "Somar 400 + 200 = 600 sem tirar a parte comum: 600/800 = 75%, que não está nas opções; quem arredonda para a mais próxima marca 77%, alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de um ponto do retângulo cair no triângulo ABC ou no retângulo ECDF.",
@@ -485,15 +473,11 @@
   ],
   "quadro": [
    {
-    "linha": "800, 400, 200",
+    "linha": "40 × 20 = 800 | 40 × 20/2 = 400 | 10 × 20 = 200",
     "nota": "retângulo, triângulo ABC e ECDF"
    },
    {
-    "linha": "x = 30 → y = 30/2 = 15",
-    "nota": "onde AC cruza EF"
-   },
-   {
-    "linha": "10 · 5/2 = 25",
+    "linha": "y = x/2 → y = 30/2 = 15 | 10 × 5/2 = 25",
     "nota": "triângulo comum"
    },
    {
@@ -501,7 +485,7 @@
     "nota": "união"
    },
    {
-    "linha": "575/800 ≈ 0,72",
+    "linha": "575/800 = 0,71875 ≈ 72%",
     "nota": "probabilidade"
    }
   ],
@@ -515,7 +499,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P83d1a291": {
   "n": "21",
@@ -576,20 +563,20 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "340 → alternativa E",
-     "porque": "É o número pedido.",
+     "conta": "",
+     "porque": "340 pessoas não gostam de nenhum candidato: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 340",
    "checagem": "Feche o diagrama a partir do centro: só A e B 200 − 100 = 100, só B e C 60, só A e C 80; só A 460 − 100 − 80 − 100 = 180, só B 360 − 100 − 60 − 100 = 100, só C 280 − 60 − 80 − 100 = 40. As sete regiões somam 660, e 1000 − 660 = 340.",
    "erradas": {
-    "A": "420 não confere: daria 1000 − 420 = 580 pessoas gostando de algum candidato, mas as sete regiões do diagrama somam 660.",
-    "B": "480 não confere: daria 1000 − 480 = 520 pessoas gostando de algum candidato, mas as sete regiões do diagrama somam 660.",
+    "A": "420 não confere: daria 1000 − 420 = 580 pessoas gostando de algum candidato, mas as sete regiões somam 660. O engano comum de não devolver os 100 dos três dá 1000 − 560 = 440, perto de 420.",
+    "B": "480 não confere: daria 520 pessoas gostando de algum candidato, mas as sete regiões somam 660. O engano comum de não devolver os 100 dos três dá 440, perto de 480.",
     "C": "240 é quem gosta de exatamente dois candidatos: (200 − 100) + (160 − 100) + (180 − 100) = 100 + 60 + 80. Não é quem não gosta de nenhum.",
     "D": "100 é quem gosta dos três candidatos, dado do enunciado; a pergunta é a região de fora."
    },
-   "armadilha": "Ao tirar as três duplas, quem gosta dos três some da conta e precisa ser somado de volta.",
+   "armadilha": "A pergunta é a região de fora do diagrama: os 100 que gostam dos três (alternativa D) e os 240 que gostam de exatamente dois (alternativa C) estão dentro da união, não fora dela.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas pessoas não gostam de nenhum dos três candidatos.",
@@ -631,7 +618,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P08162844": {
   "n": "23",
@@ -986,8 +976,8 @@
    "passos": [
     {
      "faz": "Escreva os termos gerais das sequências dadas",
-     "conta": "aₙ + bₙ = 0 + (n − 1) · 7 = 7n − 7 | aₙ − bₙ = −4 + (n − 1) · (−3) = −3n − 1",
-     "porque": "A primeira tem razão 7 e começa em 0; a segunda tem razão −3 e começa em −4.",
+     "conta": "aₙ + bₙ = 0 + (n − 1) × 7 → aₙ + bₙ = 7n − 7 | aₙ − bₙ = −4 + (n − 1) × (−3) → aₙ − bₙ = −3n − 1",
+     "porque": "Termo geral da PA: primeiro termo + (n − 1) × razão. Pelo enunciado, as somas aₙ + bₙ são 0, 7, 14, 21, … (começam em 0 e sobem 7) e as diferenças aₙ − bₙ são −4, −7, −10, … (começam em −4 e caem 3, razão −3).",
      "tipo": "calcular"
     },
     {
@@ -1004,26 +994,26 @@
     },
     {
      "faz": "Calcule a₃ e b₈ e some",
-     "conta": "a₃ = 2 · 3 − 4 = 2 | b₈ = 5 · 8 − 3 = 37 → 2 + 37 = 39",
+     "conta": "a₃ = 2 × 3 − 4 = 2 | b₈ = 5 × 8 − 3 = 37 | a₃ + b₈ = 2 + 37 = 39",
      "porque": "Cada termo usa o próprio índice: 3 em a, 8 em b.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "a₃ + b₈ = 39 → alternativa D",
-     "porque": "É o valor pedido.",
+     "conta": "",
+     "porque": "É o valor pedido: 39, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a₃ + b₈ = 39.",
    "checagem": "Confira nos primeiros termos: a = (−2, 0, 2, 4, …) e b = (2, 7, 12, 17, …). Somas: 0, 7, 14, 21; diferenças: −4, −7, −10, −13. Batem com o enunciado.",
    "erradas": {
-    "A": "11 não confere: com aₙ = 2n − 4 e bₙ = 5n − 3, nenhuma troca de índices dá 11 (a₈ + b₃ = 12 + 12 = 24).",
-    "B": "21 não confere: 21 é a₄ + b₄, o quarto termo da sequência das somas, e não a₃ + b₈.",
-    "C": "37 sai de esquecer a₃: b₈ = 5 · 8 − 3 = 37 sozinho. Falta somar a₃ = 2.",
-    "E": "55 não confere: nem a₈ + b₈ = 49 chega a 55."
+    "A": "11 não confere: com aₙ = 2n − 4 e bₙ = 5n − 3, a₃ + b₈ = 2 + 37 = 39.",
+    "B": "21 não confere: com aₙ = 2n − 4 e bₙ = 5n − 3, a₃ + b₈ = 2 + 37 = 39.",
+    "C": "37 sai de esquecer a₃: b₈ = 5 × 8 − 3 = 37 sozinho. Falta somar a₃ = 2.",
+    "E": "55 não confere: com aₙ = 2n − 4 e bₙ = 5n − 3, a₃ + b₈ = 2 + 37 = 39."
    },
-   "armadilha": "Sinal na subtração: (7n − 7) − (−3n − 1) = 10n − 6, não 10n − 8.",
+   "armadilha": "Parar em b₈ = 5 × 8 − 3 = 37 dá a alternativa C, mas a soma pedida inclui a₃ = 2 × 3 − 4 = 2: a₃ + b₈ = 39.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de a₃ + b₈, sabendo as sequências das somas e das diferenças.",
@@ -1074,7 +1064,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9e33892e": {
   "n": "20",
@@ -1124,13 +1117,13 @@
     {
      "faz": "Aplique Pitágoras",
      "conta": "d = √(4² + 3²) → d = √(16 + 9) = √25 = 5",
-     "porque": "O segmento AB é a hipotenusa do triângulo com catetos horizontal e vertical.",
+     "porque": "O segmento AB é a hipotenusa do triângulo retângulo de catetos horizontal (Δx) e vertical (Δy); por Pitágoras, hipotenusa² = soma dos quadrados dos catetos.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta pela escala",
-     "conta": "5 unidades × 200 km = 1000 km → alternativa C",
-     "porque": "Cada unidade do plano corresponde a 200 km no mapa.",
+     "conta": "5 × 200 = 1000 km",
+     "porque": "Cada unidade do plano corresponde a 200 km: 5 unidades dão 1000 km, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1138,11 +1131,11 @@
    "checagem": "Pela régua da escala: o traço de 200 km na figura ocupa uma unidade do eixo. O triângulo 3-4-5 é a terna pitagórica clássica, e 5 × 200 = 1000 km.",
    "erradas": {
     "A": "800 km sai de usar só a distância horizontal: Δx = 4 unidades × 200 = 800 km. Faltou a subida de 3 unidades.",
-    "B": "900 km não confere: daria 900/200 = 4,5 unidades, e 4,5² = 20,25 ≠ 4² + 3² = 25.",
-    "D": "1100 km não confere: daria 5,5 unidades, e 5,5² = 30,25 ≠ 25.",
-    "E": "1200 km não confere: daria 6 unidades, e 6² = 36 ≠ 25."
+    "B": "900 km não confere: daria 900/200 = 4,5 unidades, e 4,5² = 20,25 ≠ 4² + 3² = 25. O engano comum Δx = 3 − 1 = 2 dá √13 ≈ 3,6 unidades ≈ 721 km, que também não está nas alternativas.",
+    "D": "1100 km não confere: daria 5,5 unidades, e 5,5² = 30,25 ≠ 25. O engano comum Δx = 3 − 1 = 2 dá √13 ≈ 3,6 unidades ≈ 721 km, que também não está nas alternativas.",
+    "E": "1200 km não confere: daria 6 unidades, e 6² = 36 ≠ 25. O engano comum Δx = 3 − 1 = 2 dá √13 ≈ 3,6 unidades ≈ 721 km, que também não está nas alternativas."
    },
-   "armadilha": "A abscissa de A é negativa: Δx = 3 − (−1) = 4, e não 3 − 1 = 2.",
+   "armadilha": "Contar só o deslocamento horizontal, 4 unidades × 200 = 800 km, que é a alternativa A: a distância em linha reta é a diagonal, que também sobe 3 unidades. E cuidado com o sinal: Δx = 3 − (−1) = 4, não 2.",
    "alerta": "",
    "essencial": {
     "pede": "A distância real, em km, entre A(−1, 1) e B(3, 4).",
@@ -1184,7 +1177,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2cf20ea8": {
   "n": "22",
@@ -1225,14 +1221,14 @@
    "passos": [
     {
      "faz": "Ache o diâmetro do meio",
-     "conta": "d1 + d2 + d3 = 18 → 3 · d2 = 18 → d2 = 18/3 = 6 cm",
-     "porque": "Numa PA, d1 = d2 − razão e d3 = d2 + razão; a razão some na soma e sobra 3 · d2.",
+     "conta": "d1 + d2 + d3 = 18 → 3 × d2 = 18 → d2 = 18/3 → d2 = 6 cm",
+     "porque": "Numa PA (progressão aritmética: soma-se sempre a mesma razão), d1 = d2 − razão e d3 = d2 + razão; a razão some na soma e sobra 3 × d2. O 3 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe o diâmetro para raio",
      "conta": "r = 6/2 → r = 3 cm",
-     "porque": "A fórmula do volume usa o raio.",
+     "porque": "O raio é a metade do diâmetro, e a fórmula do volume usa o raio.",
      "tipo": "calcular"
     },
     {
@@ -1243,14 +1239,14 @@
     },
     {
      "faz": "Calcule o volume",
-     "conta": "V = π · 3² · 20 → V = π · 9 · 20 = 180π cm³",
-     "porque": "Área da base circular vezes o comprimento.",
+     "conta": "V = π × r² × h → V = π × 3² × 20 → V = π × 9 × 20 → V = 180π cm³",
+     "porque": "Volume do cilindro: área da base (círculo, π × r²) vezes a altura, que aqui é o comprimento h = 20 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o resultado à letra",
-     "conta": "V = 180π cm³ → alternativa C",
-     "porque": "É o volume do cilindro de diâmetro d2.",
+     "conta": "",
+     "porque": "É o volume do cilindro de diâmetro d2: 180π cm³, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1258,11 +1254,11 @@
    "checagem": "Os 18 cm da altura da caixa são exatamente d1 + d2 + d3 empilhados na figura, o que confirma que a soma dada é a da altura. Qualquer PA serve, por exemplo 2, 6 e 10: o termo do meio é sempre 6.",
    "erradas": {
     "A": "10π cm³ não confere: com h = 20 cm, daria r² = 10/20 = 0,5, raio de cerca de 0,7 cm, incompatível com d2 = 6 cm.",
-    "B": "90π cm³ não confere com π · r² · h: daria r² = 90/20 = 4,5, mas o raio é 3 e r² = 9. É a metade do volume correto.",
+    "B": "90π cm³ não confere: π × 3² × 20 = 180π cm³; 90π daria r² = 90/20 = 4,5, e o raio de d2 = 6 cm é 3, com r² = 9.",
     "D": "540π cm³ não confere: daria r² = 540/20 = 27, raio de cerca de 5,2 cm, maior que a metade dos 6 cm do diâmetro.",
-    "E": "720π cm³ sai de usar o diâmetro no lugar do raio: π · 6² · 20 = 720π."
+    "E": "720π cm³ sai de usar o diâmetro no lugar do raio: π × 6² × 20 = 720π."
    },
-   "armadilha": "A fórmula pede o raio; usar o diâmetro de 6 cm quadruplica o volume.",
+   "armadilha": "Usar o diâmetro, 6 cm, no lugar do raio dá π × 6² × 20 = 720π cm³, alternativa E; a fórmula usa o raio, 3 cm, e o volume é 180π cm³.",
    "alerta": "",
    "essencial": {
     "pede": "O volume do cilindro de diâmetro d2.",
@@ -1278,20 +1274,20 @@
   ],
   "quadro": [
    {
-    "linha": "3 · d2 = 18 → d2 = 6 cm",
-    "nota": "termo médio da PA"
+    "linha": "d2 = 6 cm",
+    "nota": "termo do meio da PA"
    },
    {
-    "linha": "r = 6/2 = 3 cm",
-    "nota": "raio"
+    "linha": "r = 6/2 → r = 3 cm",
+    "nota": "raio, metade do diâmetro"
    },
    {
-    "linha": "V = π · 3² · 20",
+    "linha": "V = π × 3² × 20",
     "nota": "base vezes comprimento"
    },
    {
     "linha": "V = 180π cm³",
-    "nota": "alternativa C"
+    "nota": "volume do cilindro do meio"
    }
   ],
   "visual": null,
@@ -1304,7 +1300,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa73d472d": {
   "n": "31",
@@ -1336,38 +1335,38 @@
    "passos": [
     {
      "faz": "Leia a barra do grupo LLM",
-     "conta": "LLM: entre 80 % e 90 % → cerca de 83 %",
-     "porque": "A barra preta passa da linha de 80 e fica abaixo da de 90.",
+     "conta": "LLM ≈ 83%",
+     "porque": "A barra preta (grupo LLM, que usou o ChatGPT) passa da linha de 80 e fica abaixo da de 90, pouco acima de 80: cerca de 83%.",
      "tipo": "localizar"
     },
     {
      "faz": "Leia as barras de busca e de cérebro",
-     "conta": "busca ≈ 11 % e cérebro ≈ 11 %",
-     "porque": "As duas barras cinzentas têm a mesma altura, pouco acima da linha de 10.",
+     "conta": "busca ≈ 11% | cérebro ≈ 11%",
+     "porque": "As duas barras cinzentas, a do grupo que usou o Google (ferramenta de busca) e a do que usou só o cérebro, têm a mesma altura, pouco acima da linha de 10.",
      "tipo": "localizar"
     },
     {
      "faz": "Compare ChatGPT e Google",
-     "conta": "83 − 11 = 72 pontos percentuais",
-     "porque": "O grupo do ChatGPT falhou muito mais: a diferença é de cerca de 72 pontos.",
+     "conta": "83 − 11 = 72",
+     "porque": "O grupo do ChatGPT falhou muito mais: a diferença é de cerca de 72 pontos percentuais.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "LLM acima de 80 % e busca perto de 10 % → alternativa E",
-     "porque": "É exatamente o que a E diz.",
+     "conta": "",
+     "porque": "Mais de 80% no grupo do ChatGPT e cerca de 10% no do Google é exatamente o que diz a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — mais de 80 % do grupo do ChatGPT não conseguiu citar uma frase do próprio texto, contra cerca de 10 % do grupo do Google",
    "checagem": "Os grupos têm 18 pessoas cada. 15 de 18 dá 15/18 ≈ 83,3 % e 2 de 18 dá 2/18 ≈ 11,1 %: as alturas lidas no gráfico correspondem a números inteiros de pessoas.",
    "erradas": {
-    "A": "Não confere: busca e cérebro de fato se parecem (≈ 11 % cada), mas ficam muito abaixo de 80 %. Quem passa de 80 % é o grupo LLM.",
+    "A": "Quem marca esta alternativa atribui a barra alta aos grupos de busca e de cérebro. Os dois de fato se parecem, mas com cerca de 11% cada, muito abaixo de 80%; só o grupo LLM (ChatGPT) passa de 80%.",
     "B": "Inverte o gráfico: o grupo que usou só o cérebro falhou ≈ 11 %, contra ≈ 83 % do grupo do ChatGPT.",
     "C": "Acerta os mais de 80 % do ChatGPT, mas o grupo do Google ficou em ≈ 11 %, nada semelhante.",
-    "D": "Não confere: as barras de busca e de cérebro têm a mesma altura (≈ 11 %); o grupo do Google não teve dificuldade maior."
+    "D": "As barras de busca e de cérebro têm a mesma altura (cerca de 11%): o grupo do Google não teve dificuldade maior que o grupo que usou só o cérebro."
    },
-   "armadilha": "Trocar os grupos: os mais de 80 % são só do grupo que usou o ChatGPT.",
+   "armadilha": "Atribuir os mais de 80% aos grupos de busca e de cérebro leva à alternativa A; essa barra alta é só do grupo LLM, que usou o ChatGPT.",
    "alerta": "",
    "essencial": {
     "pede": "O que o gráfico mostra sobre a falha em citar a própria redação em cada grupo.",
@@ -1383,20 +1382,16 @@
   ],
   "quadro": [
    {
-    "linha": "LLM ≈ 83 %",
+    "linha": "LLM ≈ 83%",
     "nota": "barra preta, entre 80 e 90"
    },
    {
-    "linha": "busca ≈ 11 %",
-    "nota": "barra cinza, pouco acima de 10"
+    "linha": "busca ≈ 11%",
+    "nota": "barra do Google, pouco acima de 10"
    },
    {
-    "linha": "83 − 11 = 72 pontos",
-    "nota": "diferença entre ChatGPT e Google"
-   },
-   {
-    "linha": "LLM > 80 % e busca ≈ 10 % → E",
-    "nota": "alternativa E"
+    "linha": "83 − 11 = 72",
+    "nota": "pontos percentuais entre ChatGPT e Google"
    }
   ],
   "visual": null,
@@ -1409,6 +1404,9 @@
    ],
    "data": "2026-11-20",
    "lote": "mat-pend-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

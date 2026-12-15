@@ -125,43 +125,43 @@
     {
      "faz": "Cubo",
      "conta": "(5 − x)³ = 125 − 75x + 15x² − x³",
-     "porque": "p = 5, q = x.",
+     "porque": "Cubo da diferença: (p − q)³ = p³ − 3p²q + 3pq² − q³, com p = 5 e q = x. Daí 3 × 25 × x = 75x e 3 × 5 × x² = 15x².",
      "tipo": "calcular"
     },
     {
      "faz": "Quadrado",
      "conta": "(x − 4)² = x² − 8x + 16",
-     "porque": "Produto notável.",
+     "porque": "Quadrado da diferença: (p − q)² = p² − 2pq + q², com p = x e q = 4.",
      "tipo": "calcular"
     },
     {
-     "faz": "Subtrair",
-     "conta": "−x³ + 14x² − 67x + 109",
-     "porque": "15x² − x² = 14x²; −75x + 8x = −67x; 125 − 16 = 109.",
+     "faz": "Subtraia o quadrado do cubo",
+     "conta": "(125 − 75x + 15x² − x³) − (x² − 8x + 16) → −x³ + 14x² − 67x + 109",
+     "porque": "O sinal de menos na frente troca todos os sinais do quadrado: −x² + 8x − 16. Junte os termos de mesmo grau: 15x² − x² = 14x², −75x + 8x = −67x e 125 − 16 = 109.",
      "tipo": "calcular"
     },
     {
-     "faz": "Coeficientes",
-     "conta": "a = −1, b = 14, c = 109",
-     "porque": "O −67x confere com o enunciado.",
-     "tipo": "concluir"
+     "faz": "Compare os coeficientes",
+     "conta": "a = −1 | b = 14 | c = 109",
+     "porque": "Dois polinômios iguais têm o mesmo coeficiente em cada potência de x: compare com ax³ + bx² − 67x + c. O −67x confere com o enunciado.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Pedido",
-     "conta": "a − b + c = −1 − 14 + 109 = 94 → alternativa E",
-     "porque": "Soma pedida.",
+     "faz": "Calcule o pedido",
+     "conta": "a − b + c = −1 − 14 + 109 → 94",
+     "porque": "Substitua os coeficientes achados: 94, a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 94",
-   "checagem": "Teste a identidade em x = 2: esquerda (5 − 2)³ − (2 − 4)² = 27 − 4 = 23; direita −8 + 14 · 4 − 67 · 2 + 109 = −8 + 56 − 134 + 109 = 23. Os coeficientes −1, 14 e 109 funcionam. Confere.",
+   "checagem": "Teste a identidade em x = 2: esquerda (5 − 2)³ − (2 − 4)² = 27 − 4 = 23 | direita −8 + 14 × 4 − 67 × 2 + 109 = −8 + 56 − 134 + 109 = 23. Os coeficientes −1, 14 e 109 funcionam. Confere.",
    "erradas": {
-    "A": "126 não confere: com a = −1, b = 14 e c = 109, a − b + c = 94.",
-    "B": "124 é −a + b + c, o valor do lado direito em x = −1 sem o 67: troca os sinais de a e de b.",
+    "A": "126 sai de errar o sinal do 16 ao tirar os parênteses: −(x² − 8x + 16) vira −x² + 8x + 16, o c fica 125 + 16 = 141, e a − b + c = −1 − 14 + 141 = 126.",
+    "B": "124 sai de trocar x por −1 achando que dá a − b + c: à esquerda, (5 + 1)³ − (−1 − 4)² = 216 − 25 = 191. À direita, −a + b + 67 + c. Então −a + b + c = 191 − 67 = 124: em x = −1, ax³ vira −a.",
     "C": "109 é só c, o termo independente.",
-    "D": "95 não sai dos coeficientes −1, 14 e 109."
+    "D": "Com a = −1, b = 14 e c = 109, a − b + c = −1 − 14 + 109 = 94, e não 95."
    },
-   "armadilha": "Errar o sinal de x³: em (5 − x)³ o termo é −x³, então a = −1.",
+   "armadilha": "Trocar x por −1 achando que sai a − b + c leva a 124, a alternativa B: em x = −1, ax³ vira −a, e a conta dá −a + b + c. Com os coeficientes, a − b + c = 94.",
    "alerta": "",
    "essencial": {
     "pede": "a − b + c.",
@@ -190,7 +190,7 @@
    },
    {
     "linha": "94",
-    "nota": "resposta"
+    "nota": "a − b + c"
    }
   ],
   "visual": null,
@@ -203,7 +203,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0043"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5b100fd8": {
   "n": "22",
@@ -430,7 +433,7 @@
    "antes": {
     "texto": "Os quatro cantos do quadrado ficam na borda da praça e o centro dele coincide com o centro dela. Então a diagonal do quadrado passa pelo centro e liga dois pontos da borda: é um diâmetro, 40 m. A área do quadrado sai direto da diagonal.",
     "formulas": [
-     "área do quadrado = diagonal² ÷ 2",
+     "área do quadrado = diagonal²/2",
      "diagonal = lado × √2"
     ],
     "simbolos": [
@@ -449,61 +452,55 @@
     {
      "faz": "Identifique a diagonal",
      "conta": "d = 40 m",
-     "porque": "A diagonal liga dois cantos opostos, ambos na borda, passando pelo centro: é um diâmetro da praça.",
+     "porque": "A diagonal liga dois cantos opostos do quadrado, ambos na borda, passando pelo centro da praça: é um diâmetro (a corda que passa pelo centro), 40 m pelo enunciado.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache o lado ao quadrado",
-     "conta": "L√2 = 40 → L² = 40²/2",
-     "porque": "Elevando ao quadrado: 2L² = 1 600. A área do quadrado é L².",
+     "faz": "Ache o lado ao quadrado pela diagonal",
+     "conta": "L² + L² = 40² → 2L² = 1600",
+     "porque": "Dois lados do quadrado e a diagonal formam um triângulo retângulo. Pelo teorema de Pitágoras (quadrado da hipotenusa = soma dos quadrados dos catetos), L² + L² = d². Não é preciso achar L: a área do quadrado já é L².",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área",
-     "conta": "40²/2 = 1600/2 = 800",
-     "porque": "Área = L² = 800 m².",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "800 m² → alternativa D",
-     "porque": "É a área do parquinho.",
+     "conta": "L² = 1600/2 → L² = 800",
+     "porque": "O 2 que multiplica L² passa dividindo. A área do quadrado é lado × lado = L²: o parquinho tem 800 m², a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 800 m²",
-   "checagem": "Veja o quadrado como um losango de diagonais iguais: área = (40 × 40) ÷ 2 = 800 m². Outro jeito: as diagonais o cortam em 4 triângulos retângulos de catetos 20 e 20, e 4 × (20 × 20 ÷ 2) = 800.",
+   "checagem": "Veja o quadrado como um losango de diagonais iguais: área = (40 × 40)/2 = 800 m². Outro jeito: as diagonais o cortam em 4 triângulos retângulos de catetos 20 e 20, e 4 × (20 × 20)/2 = 800.",
    "erradas": {
     "A": "300 m² não confere: lado √300 ≈ 17,3 m e diagonal 17,3 × √2 ≈ 24,5 m, bem menor que os 40 m do diâmetro.",
     "B": "400 m² sai de usar o raio como lado: 20² = 400. O raio é metade da diagonal, não o lado.",
     "C": "600 m² não confere: lado √600 ≈ 24,5 m e diagonal ≈ 34,6 m, menor que 40 m; os cantos não chegariam à borda.",
     "E": "1 600 m² sai de usar o diâmetro como lado: 40² = 1 600. Esse quadrado envolveria a praça, em vez de caber nela."
    },
-   "armadilha": "Tomar o diâmetro como lado do quadrado: o diâmetro é a diagonal.",
+   "armadilha": "Tomar o diâmetro, 40 m, como lado do quadrado: sai 40² = 1 600 m², a alternativa E. O diâmetro é a diagonal do quadrado, não o lado.",
    "alerta": "",
    "essencial": {
     "pede": "A área do quadrado com os cantos na borda de uma praça circular de 40 m de diâmetro.",
-    "chave": "A diagonal do quadrado é o diâmetro: área = 40² ÷ 2 = 800 m².",
+    "chave": "A diagonal do quadrado é o diâmetro: área = 40²/2 = 800 m².",
     "cuidado": "40 m é diagonal, não lado."
    }
   },
   "caminhos": [
    {
     "nome": "losango",
-    "ideia": "Todo quadrado é losango: área = diagonal × diagonal ÷ 2 = 40 × 40 ÷ 2 = 800 m²."
+    "ideia": "Todo quadrado é losango: área = (diagonal × diagonal)/2 = (40 × 40)/2 = 800 m²."
    }
   ],
   "quadro": [
    {
-    "linha": "d = 40",
+    "linha": "d = 40 m",
     "nota": "diagonal = diâmetro"
    },
    {
-    "linha": "L√2 = 40 → L² = 1600/2",
-    "nota": "lado ao quadrado"
+    "linha": "L² + L² = 40² → 2L² = 1600",
+    "nota": "Pitágoras"
    },
    {
-    "linha": "L² = 800",
+    "linha": "L² = 1600/2 → L² = 800",
     "nota": "área em m²"
    }
   ],
@@ -517,7 +514,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P269da96b": {
   "n": "20",
@@ -551,37 +551,37 @@
     {
      "faz": "Ache CB",
      "conta": "CB = 50 − 45 → CB = 5 cm",
-     "porque": "E, C e B estão na mesma reta, então EB é EC mais CB.",
+     "porque": "EB = 50 cm (enunciado) e EC = 45 cm (figura). E, C e B estão na mesma reta, então CB = EB − EC.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a semelhança",
      "conta": "AB/ED = CB/EC → AB/36 = 5/45",
-     "porque": "Os ângulos em C são opostos pelo vértice e ambos os triângulos têm ângulo reto; AB e ED são os catetos opostos a C, e CB e EC são as hipotenusas.",
+     "porque": "A figura corta a parte de baixo: A é o vértice do ângulo reto logo abaixo de C, e B fica à direita de A, na reta que vem de E passando por C. Os ângulos em C são opostos pelo vértice e os dois triângulos têm ângulo reto, então são semelhantes; AB e ED são os catetos opostos a C, e CB e EC são as hipotenusas.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva a proporção",
-     "conta": "AB = 36 · 5/45 → AB = 180/45 → AB = 4 cm",
+     "conta": "AB = 36 × 5/45 → AB = 180/45 → AB = 4 cm",
      "porque": "O 36 que divide AB passa para o outro lado multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "AB = 4 cm → alternativa B",
-     "porque": "A questão pede a medida de AB.",
+     "conta": "",
+     "porque": "AB mede 4 cm: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 4 cm",
    "checagem": "Por Pitágoras no triângulo de cima, DC = √(45² − 36²) = 27 cm. No de baixo, AC = 27 · 5/45 = 3 cm, e AB² + AC² = 16 + 9 = 25 = 5² = CB². Fecha.",
    "erradas": {
-    "A": "3 cm sai de usar o lado errado: 27 · 5/45 = 3 é o cateto AC, que corresponde a DC, e não AB.",
+    "A": "3 cm sai de usar o lado errado: 27 × 5/45 = 3 é o cateto AC, que se emparelha com DC, e não AB.",
     "C": "5 cm é CB = 50 − 45, a hipotenusa do triângulo de baixo, não o cateto AB.",
     "D": "9 é a razão de semelhança 45/5 = 9 (quantas vezes o triângulo de cima é maior), não um comprimento.",
     "E": "27 cm é DC = √(45² − 36²), o cateto do triângulo de cima."
    },
-   "armadilha": "Lado se compara com o lado correspondente: AB, oposto ao ângulo em C, corresponde a ED (36 cm), não a DC.",
+   "armadilha": "Emparelhar AB com DC (27 cm) dá AB = 27 × 5/45 = 3 cm, alternativa A. AB fica oposto ao ângulo em C, como ED (36 cm): AB = 36 × 5/45 = 4 cm.",
    "alerta": "O recorte da figura corta a parte de baixo: A é o vértice do ângulo reto embaixo de C, e B fica à direita de A, na reta que sai de E e passa por C.",
    "essencial": {
     "pede": "A medida de AB.",
@@ -597,20 +597,32 @@
   ],
   "quadro": [
    {
-    "linha": "CB = 50 − 45 = 5",
+    "linha": "CB = 50 − 45",
     "nota": "EB = EC + CB"
    },
    {
-    "linha": "AB/36 = 5/45",
+    "linha": "CB = 5 cm",
+    "nota": "subtrai"
+   },
+   {
+    "linha": "AB/ED = CB/EC",
     "nota": "catetos opostos a C e hipotenusas"
    },
    {
-    "linha": "AB = 36 · 5/45 = 180/45",
+    "linha": "AB/36 = 5/45",
+    "nota": "substitui"
+   },
+   {
+    "linha": "AB = 36 × 5/45",
     "nota": "o 36 passa multiplicando"
    },
    {
-    "linha": "AB = 4",
-    "nota": "resultado"
+    "linha": "AB = 180/45",
+    "nota": "multiplica"
+   },
+   {
+    "linha": "AB = 4 cm",
+    "nota": "divide"
    }
   ],
   "visual": null,
@@ -623,7 +635,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5586d5f8": {
   "n": "19",
@@ -660,31 +675,25 @@
     {
      "faz": "Leia as coordenadas na figura",
      "conta": "A: (−3, 4, 3) | B: (0, 0, 8)",
-     "porque": "A fica no topo da caixa (altura 3), afastado 3 m do eixo z no sentido negativo de x e 4 m ao longo de y; B está sobre o eixo z, a 8 m.",
+     "porque": "Na figura, cada cota (medida escrita junto a um lado da caixa) dá uma coordenada. A cota 3 de cima corre na direção do eixo x, mas do lado oposto à seta x (por isso −3); a cota 4 corre ao longo do eixo y; a cota 3 vertical, junto ao eixo z, é a altura da caixa. A é o canto de cima na ponta da caixa: x = −3, y = 4, z = 3. B está sobre o eixo z, a 8 m.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule as diferenças",
-     "conta": "Δx = 3 | Δy = 4 | Δz = 8 − 3 = 5",
-     "porque": "O desnível vertical é só o que falta de 3 até 8 m, porque A já está a 3 m de altura.",
+     "conta": "Δx = 0 − (−3) = 3 | Δy = 0 − 4 = −4 | Δz = 8 − 3 = 5",
+     "porque": "Subtraia coordenada por coordenada (B menos A). O desnível é só o que falta de 3 até 8 m, porque A já está a 3 m de altura; o sinal de −4 some ao elevar ao quadrado.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a distância no espaço",
      "conta": "d = √(3² + 4² + 5²) = √(9 + 16 + 25) = √50",
-     "porque": "É Pitágoras em três dimensões: soma dos quadrados das três diferenças.",
+     "porque": "É Pitágoras duas vezes: no chão, a diagonal (o segmento que liga cantos opostos) ao quadrado é 3² + 4²; com a altura, soma-se 5². Por isso, no espaço, d² = Δx² + Δy² + Δz².",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique a raiz",
      "conta": "√50 = √(25 × 2) = 5√2",
-     "porque": "25 é quadrado perfeito e sai da raiz como 5.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "d = 5√2 m → alternativa E",
-     "porque": "A pergunta é a distância de A até B, em metros.",
+     "porque": "25 é quadrado perfeito e sai da raiz como 5. A distância de A até B é 5√2 m: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -694,9 +703,9 @@
     "A": "2√3 m não confere: (2√3)² = 12, mas 3² + 4² + 5² = 50.",
     "B": "2√5 m não confere: (2√5)² = 20, mas a soma dos quadrados das diferenças é 50.",
     "C": "3√2 m não confere: (3√2)² = 18, menos que só o desnível ao quadrado, 5² = 25.",
-    "D": "4√5 m não confere: (4√5)² = 80, mas 3² + 4² + 5² = 50."
+    "D": "4√5 = √80 sai de √(4² + 8²): usa o desnível inteiro de 8 m e esquece o deslocamento de 3 m em x. A está a 3 m de altura, e os três deslocamentos entram: √(3² + 4² + 5²) = √50."
    },
-   "armadilha": "A não está no chão: está no topo da caixa, a 3 m de altura, então o desnível até B é 8 − 3 = 5 m.",
+   "armadilha": "Usar o desnível inteiro de 8 m, como se A estivesse no chão, e ainda esquecer o deslocamento em x: √(4² + 8²) = √80 = 4√5, a alternativa D. A está no topo da caixa, a 3 m: o desnível é 8 − 3 = 5.",
    "alerta": "",
    "essencial": {
     "pede": "A distância do vértice A da caixa ao ponto B do eixo z.",
@@ -712,12 +721,8 @@
   ],
   "quadro": [
    {
-    "linha": "A = (−3, 4, 3) ; B = (0, 0, 8)",
-    "nota": "coordenadas lidas na figura"
-   },
-   {
-    "linha": "Δx = 3 ; Δy = 4 ; Δz = 8 − 3 = 5",
-    "nota": "diferenças"
+    "linha": "Δz = 8 − 3 = 5",
+    "nota": "desnível"
    },
    {
     "linha": "d = √(3² + 4² + 5²) = √(9 + 16 + 25) = √50",
@@ -738,7 +743,12 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P82ac5384": {
   "n": "24",
@@ -771,26 +781,20 @@
    "passos": [
     {
      "faz": "Ache C fazendo y = 0 em s",
-     "conta": "0 = −x + 3 → x = 3 → C = (3, 0)",
-     "porque": "C está no eixo x, onde a ordenada é zero.",
+     "conta": "0 = −x + 3 → x = 3 | C = (3, 0)",
+     "porque": "C está no eixo x (o eixo das abscissas), onde y = 0: troca-se y por 0 na equação de s.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a inclinação de r",
-     "conta": "m_s = −1 → m_r · (−1) = −1 → m_r = 1",
-     "porque": "Perpendicular: o produto das inclinações é −1.",
+     "conta": "m_s = −1 | m_r × (−1) = −1 → m_r = (−1)/(−1) → m_r = 1",
+     "porque": "Na forma y = m × x + n, m é a inclinação (o coeficiente angular): em y = −x + 3, m_s = −1. Duas retas perpendiculares (que se cruzam em ângulo reto) têm inclinações com produto −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva r passando por C",
-     "conta": "y − 0 = 1 · (x − 3) → y = x − 3",
-     "porque": "Reta de inclinação 1 que passa por (3, 0).",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "y = x − 3 → alternativa C",
-     "porque": "Inclinação 1 e passa por C = (3, 0), como na figura.",
+     "conta": "y − 0 = 1 × (x − 3) → y = x − 3",
+     "porque": "y − y₀ = m × (x − x₀) é a reta de inclinação m que passa pelo ponto (x₀, y₀); aqui m = 1 e (x₀, y₀) = C = (3, 0). É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -799,10 +803,10 @@
    "erradas": {
     "A": "y = x + 3 tem a inclinação certa, mas em x = 3 dá y = 6: não passa por C = (3, 0).",
     "B": "y = −x − 3 tem inclinação −1, a mesma de s: seria paralela a s, não perpendicular.",
-    "D": "y = 3x − 3 não confere: inclinação 3 vezes −1 dá −3, não −1; e em x = 3 dá y = 6.",
-    "E": "y = −(1/3)x + 3 não confere: inclinação −1/3 vezes −1 dá 1/3, não −1; e em x = 3 dá y = 2."
+    "D": "y = 3x − 3 sai de usar o número 3 da reta s (onde ela corta o eixo y) como inclinação. A inclinação de s é −1, e 3 × (−1) = −3, não −1: não é perpendicular. Além disso, em x = 3 dá y = 6, não passa por C.",
+    "E": "y = −(1/3)x + 3 sai de tomar o 3 de s (onde ela corta o eixo y) como se fosse a inclinação, invertê-lo e trocar o sinal, e ainda copiar o +3. A inclinação de s é −1: (−1/3) × (−1) = 1/3, não −1. E em x = 3 dá y = 2, não passa por C."
    },
-   "armadilha": "Acertar a inclinação 1 e copiar o +3 da reta s: o termo independente tem de fazer r passar por C = (3, 0).",
+   "armadilha": "Acertar a inclinação 1 e copiar o +3 da reta s dá y = x + 3, a alternativa A; mas em x = 3 ela dá y = 6: não passa por C = (3, 0).",
    "alerta": "",
    "essencial": {
     "pede": "A equação da reta r, perpendicular a s em C.",
@@ -822,16 +826,12 @@
     "nota": "C no eixo x: y = 0"
    },
    {
-    "linha": "m_r · (−1) = −1 → m_r = 1",
+    "linha": "m_r × (−1) = −1 → m_r = 1",
     "nota": "perpendicular a s"
    },
    {
-    "linha": "y − 0 = 1 · (x − 3)",
+    "linha": "y − 0 = 1 × (x − 3) → y = x − 3",
     "nota": "reta por C = (3, 0)"
-   },
-   {
-    "linha": "y = x − 3",
-    "nota": "equação de r"
    }
   ],
   "visual": null,
@@ -844,7 +844,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa5731620": {
   "n": "16",
@@ -874,25 +877,19 @@
     {
      "faz": "Conte 2 frutas e 1 bebida",
      "conta": "C(4, 2) × C(2, 1) = 6 × 2 = 12",
-     "porque": "Escolhe-se o par de frutas E a bebida: multiplica.",
+     "porque": "C(n, p) é a combinação: quantos grupos de p itens se tiram de n, sem ordem. Pares de frutas: (4 × 3)/2 = 6 (4 × 3 conta cada par duas vezes); a bebida sai entre 2. Escolhe-se o par de frutas E a bebida: multiplica.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte 1 fruta e 2 bebidas",
      "conta": "C(4, 1) × C(2, 2) = 4 × 1 = 4",
-     "porque": "Só há duas bebidas, então as duas entram juntas; a fruta sai entre 4.",
+     "porque": "Só há duas bebidas, então as duas entram juntas (um jeito); a fruta sai entre 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os dois formatos",
      "conta": "12 + 4 = 16",
-     "porque": "O lanche é de um formato OU do outro: os casos se somam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "16 lanches → alternativa A",
-     "porque": "É o número de lanches diferentes.",
+     "porque": "O lanche é de um formato OU do outro: os casos se somam. 16 é a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -904,7 +901,7 @@
     "D": "32 sai de contar a ordem dos itens: 4 × 3 × 2 = 24 e 4 × 2 × 1 = 8, total 32. No lanche a ordem não importa.",
     "E": "48 sai de multiplicar os formatos em vez de somar: 12 × 4 = 48. O lanche é de um formato ou do outro."
    },
-   "armadilha": "Os dois formatos são alternativos (\"ou\"): somam, não multiplicam.",
+   "armadilha": "Multiplicar os dois formatos em vez de somar: 12 × 4 = 48, alternativa E. O lanche é de um formato ou do outro (\"ou\" soma).",
    "alerta": "",
    "essencial": {
     "pede": "Quantos lanches de 3 itens, com 2 frutas e 1 bebida ou 1 fruta e 2 bebidas.",
@@ -942,7 +939,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb576f3e5": {
   "n": "25",
@@ -957,7 +957,7 @@
    "antes": {
     "texto": "Do 3.º trimestre de 2020 ao 4.º de 2021 são seis valores, e dois são negativos: o sinal tem de entrar na soma. Para a mediana, ordene os seis do menor ao maior; com seis valores, ela é a média dos dois do meio.",
     "formulas": [
-     "média = soma ÷ quantidade",
+     "média = soma/quantidade",
      "mediana (quantidade par) = média dos dois valores centrais, depois de ordenar"
     ],
     "simbolos": [
@@ -982,35 +982,29 @@
     {
      "faz": "Calcule a média",
      "conta": "(−3,70 − 0,90 + 1,30 + 12,30 + 4,00 + 1,60)/6 = 14,60/6 ≈ 2,43",
-     "porque": "Os negativos diminuem a soma; dividindo por 6 sai 2,43%.",
+     "porque": "Média é a soma dividida pela quantidade, 6 valores. Os negativos entram com o sinal e diminuem a soma.",
      "tipo": "calcular"
     },
     {
      "faz": "Ordene e ache a mediana",
-     "conta": "−3,70 < −0,90 < 1,30 < 1,60 < 4,00 < 12,30 → (1,30 + 1,60)/2 = 1,45",
-     "porque": "Os dois do meio da lista ordenada são 1,30 e 1,60.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "média 2,43% e mediana 1,45% → alternativa E",
-     "porque": "É o par da alternativa E, na ordem pedida.",
+     "conta": "−3,70 < −0,90 < 1,30 < 1,60 < 4,00 < 12,30 | (1,30 + 1,60)/2 = 2,90/2 = 1,45",
+     "porque": "Mediana é o valor do meio da lista ordenada; com seis valores (quantidade par), é a média dos dois do meio, 1,30 e 1,60. Média 2,43% e mediana 1,45%, nessa ordem: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 2,43% e 1,45%",
    "checagem": "A média fica puxada para cima pelo 12,30, por isso é maior que a mediana: 2,43 > 1,45 faz sentido. E metade dos valores (−3,70; −0,90; 1,30) fica abaixo de 1,45 e metade acima.",
    "erradas": {
-    "A": "A sai de dois erros: 3,97% é a média sem os sinais negativos (23,80/6) e 6,80% é a mediana sem ordenar ((1,30 + 12,30)/2, os dois do meio na ordem do tempo).",
-    "B": "3,97% sai de ignorar os sinais negativos (23,80/6); a mediana não é 2,73%, pois os dois centrais ordenados são 1,30 e 1,60.",
-    "C": "C acerta a mediana, mas 2,73% sai de ler −0,90 como +0,90: 16,40/6 ≈ 2,73.",
-    "D": "D acerta a média, mas 6,80% sai de tomar a mediana sem ordenar: (1,30 + 12,30)/2."
+    "A": "3,97% sai de ignorar os sinais negativos: (3,70 + 0,90 + 1,30 + 12,30 + 4,00 + 1,60)/6 = 23,80/6 ≈ 3,97. E 6,80% sai de tomar a mediana sem ordenar: os dois do meio na ordem do tempo, (1,30 + 12,30)/2 = 6,80.",
+    "B": "3,97% sai de ignorar os sinais negativos: 23,80/6 ≈ 3,97. E a mediana não é 2,73%: ordenados, os dois centrais são 1,30 e 1,60, e (1,30 + 1,60)/2 = 1,45.",
+    "C": "A mediana 1,45% está certa, mas 2,73% sai de ler o −0,90 como +0,90: (−3,70 + 0,90 + 1,30 + 12,30 + 4,00 + 1,60)/6 = 16,40/6 ≈ 2,73.",
+    "D": "A média 2,43% está certa, mas 6,80% sai de tomar a mediana sem ordenar: os dois do meio na ordem do tempo, (1,30 + 12,30)/2 = 6,80. Ordenados, os centrais são 1,30 e 1,60."
    },
-   "armadilha": "Mediana exige ordenar os valores; os dois do meio na ordem do tempo (1,30 e 12,30) dão 6,80%, que é falso.",
+   "armadilha": "Tomar a mediana sem ordenar, com os dois do meio na ordem do tempo (1,30 e 12,30), dá 6,80% e leva à alternativa D. Ordenados, os centrais são 1,30 e 1,60, e a mediana é 1,45%.",
    "alerta": "",
    "essencial": {
     "pede": "A média e a mediana das seis variações do PIB.",
-    "chave": "Soma 14,60 em 6 valores dá 2,43; ordenados, os centrais 1,30 e 1,60 dão 1,45.",
+    "chave": "Soma 14,60 em 6 valores dá 2,43, e os centrais ordenados 1,30 e 1,60 dão 1,45.",
     "cuidado": "Mantenha os sinais negativos e ordene antes da mediana."
    }
   },
@@ -1022,20 +1016,16 @@
   ],
   "quadro": [
    {
-    "linha": "−3,70 − 0,90 + 1,30 + 12,30 + 4,00 + 1,60 = 14,60",
-    "nota": "soma com sinais"
+    "linha": "−3,70 | −0,90 | 1,30 | 12,30 | 4,00 | 1,60",
+    "nota": "valores na ordem do tempo"
    },
    {
-    "linha": "14,60/6 ≈ 2,43",
+    "linha": "(−3,70 − 0,90 + 1,30 + 12,30 + 4,00 + 1,60)/6 = 14,60/6 ≈ 2,43",
     "nota": "média"
    },
    {
-    "linha": "−3,70; −0,90; 1,30; 1,60; 4,00; 12,30",
-    "nota": "valores ordenados"
-   },
-   {
-    "linha": "(1,30 + 1,60)/2 = 1,45",
-    "nota": "mediana"
+    "linha": "−3,70 < −0,90 < 1,30 < 1,60 < 4,00 < 12,30 | (1,30 + 1,60)/2 = 2,90/2 = 1,45",
+    "nota": "mediana: média dos dois do meio"
    }
   ],
   "visual": null,
@@ -1048,7 +1038,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa4b85181": {
   "n": "17",
@@ -1301,8 +1294,8 @@
    "antes": {
     "texto": "A matriz dada gira o ponto no sentido anti-horário de um ângulo θ. A questão pede o giro no sentido horário, então o ângulo entra com sinal negativo: θ = −7π/4. Antes de calcular seno e cosseno, reduza esse arco: somar uma volta inteira (2π) não muda a posição. O arco que sobra é um ângulo notável.",
     "formulas": [
-     "x' = x·cos θ − y·sen θ",
-     "y' = x·sen θ + y·cos θ",
+     "x' = x × cos θ − y × sen θ",
+     "y' = x × sen θ + y × cos θ",
      "giro horário de α = giro anti-horário de −α",
      "arcos que diferem de 2π têm o mesmo seno e o mesmo cosseno"
     ],
@@ -1329,7 +1322,7 @@
    "passos": [
     {
      "faz": "Troque o giro horário por ângulo negativo",
-     "conta": "7π/4 horário → θ = −7π/4",
+     "conta": "θ = −7π/4",
      "porque": "A matriz gira no sentido anti-horário. Girar no sentido contrário é usar o mesmo ângulo com sinal trocado.",
      "tipo": "localizar"
     },
@@ -1341,32 +1334,32 @@
     },
     {
      "faz": "Calcule x' com cos e sen de 45°",
-     "conta": "x' = 1·(√2/2) − 3·(√2/2) → x' = (−2√2)/2 → x' = −√2",
-     "porque": "Em π/4 o seno e o cosseno valem √2/2, então o fator √2/2 multiplica a diferença 1 − 3 = −2.",
+     "conta": "x' = x × cos θ − y × sen θ → x' = 1 × cos(π/4) − 3 × sen(π/4) → x' = 1 × √2/2 − 3 × √2/2 → x' = (−2√2)/2 → x' = −√2",
+     "porque": "A primeira linha da matriz dá x' = x × cos θ − y × sen θ, com x = 1 e y = 3 de P(1, 3). Em π/4 (45°), cos(π/4) = sen(π/4) = √2/2 (valor notável), então √2/2 multiplica a diferença 1 − 3 = −2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule y' do mesmo jeito",
-     "conta": "y' = 1·(√2/2) + 3·(√2/2) → y' = (4√2)/2 → y' = 2√2",
-     "porque": "Agora os dois termos se somam: 1 + 3 = 4, e 4 vezes √2/2 dá 2√2.",
+     "conta": "y' = x × sen θ + y × cos θ → y' = 1 × sen(π/4) + 3 × cos(π/4) → y' = 1 × √2/2 + 3 × √2/2 → y' = (4√2)/2 → y' = 2√2",
+     "porque": "A segunda linha da matriz dá y' = x × sen θ + y × cos θ. Os dois termos se somam: 1 + 3 = 4, e 4 × √2/2 = 2√2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o ponto à alternativa",
-     "conta": "P' = (−√2, 2√2) → alternativa D",
+     "conta": "P' = (−√2, 2√2)",
      "porque": "As coordenadas obtidas são exatamente as da alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — P' = (−√2, 2√2)",
-   "checagem": "Rotação não muda a distância à origem: |OP| = √(1² + 3²) = √10 e |OP'| = √(2 + 8) = √10. E o produto escalar OP·OP' = 1·(−√2) + 3·2√2 = 5√2 = √10·√10·cos θ dá cos θ = √2/2, ou seja, 45°. Fecha.",
+   "checagem": "Rotação não muda a distância à origem: |OP| = √(1² + 3²) = √10 e |OP'| = √(2 + 8) = √10. E o produto escalar de OP e OP' é 1 × (−√2) + 3 × 2√2 = 5√2 = √10 × √10 × cos θ, que dá cos θ = √2/2, ou seja, 45°. Fecha.",
    "erradas": {
     "A": "(−3, 1) não confere: é P girado de π/2 (90°), pois (x, y) vira (−y, x). O giro pedido equivale a 45°, e cos 45° = √2/2, não 0.",
-    "B": "(2√2, √2) sai de ignorar a palavra horário e usar θ = 7π/4 (equivale a −45°): x' = (1 + 3)·√2/2 = 2√2 e y' = (−1 + 3)·√2/2 = √2.",
+    "B": "(2√2, √2) sai de ignorar a palavra horário e usar θ = 7π/4, com cos(7π/4) = √2/2 e sen(7π/4) = −√2/2: x' = 1 × √2/2 − 3 × (−√2/2) = 2√2 e y' = 1 × (−√2/2) + 3 × √2/2 = √2.",
     "C": "(√3, 3√2) não confere: a distância à origem seria √(3 + 18) = √21, mas a rotação preserva a distância √10.",
     "E": "((√3 − 3)/2, (1 + 3√3)/2) não confere: é P girado de π/6 (30°). Com 45°, seno e cosseno valem √2/2 e não aparece √3."
    },
-   "armadilha": "A matriz é de giro anti-horário: usar 7π/4 sem trocar o sinal leva ao ponto (2√2, √2), girado para o lado errado.",
+   "armadilha": "A matriz é de giro anti-horário: usar θ = 7π/4 sem trocar o sinal leva ao ponto (2√2, √2), alternativa B, girado para o lado errado.",
    "alerta": "",
    "essencial": {
     "pede": "As coordenadas de P(1, 3) depois de girar 7π/4 rad no sentido horário em torno da origem.",
@@ -1386,20 +1379,20 @@
     "nota": "giro horário vira ângulo negativo"
    },
    {
-    "linha": "θ = −7π/4 + 2π = π/4",
+    "linha": "θ = π/4",
     "nota": "somar uma volta não muda a posição"
    },
    {
-    "linha": "x' = 1·(√2/2) − 3·(√2/2) = −√2",
+    "linha": "x' = −√2",
     "nota": "primeira linha da matriz"
    },
    {
-    "linha": "y' = 1·(√2/2) + 3·(√2/2) = 2√2",
+    "linha": "y' = x × sen θ + y × cos θ → y' = 1 × sen(π/4) + 3 × cos(π/4) → y' = 1 × √2/2 + 3 × √2/2 → y' = (4√2)/2 → y' = 2√2",
     "nota": "segunda linha da matriz"
    },
    {
     "linha": "P' = (−√2, 2√2)",
-    "nota": "alternativa D"
+    "nota": "coordenadas do ponto girado"
    }
   ],
   "visual": null,
@@ -1412,6 +1405,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

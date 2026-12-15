@@ -235,43 +235,43 @@
     {
      "faz": "Escreva a ordenada do ponto médio",
      "conta": "(2^a + 4 × 2^a)/2 = 5/2",
-     "porque": "O ponto médio tem a média das ordenadas; e 2^(a+2) = 2^a × 4.",
+     "porque": "A ordenada é o y do ponto. O ponto médio fica no meio de AB, e o seu y é a média dos y de A e B: A tem y = 2^a e B tem y = 2^(a + 2) = 2^a × 2² = 4 × 2^a (no produto de potências de mesma base, os expoentes se somam).",
      "tipo": "localizar"
     },
     {
      "faz": "Isole 2^a",
-     "conta": "5 × 2^a/2 = 5/2 → 5 × 2^a = 5 → 2^a = 5/5 → 2^a = 1",
-     "porque": "Somando 2^a + 4 × 2^a = 5 × 2^a, sobra uma equação simples.",
+     "conta": "(5 × 2^a)/2 = 5/2 → 5 × 2^a = 5 → 2^a = 5/5 → 2^a = 1",
+     "porque": "2^a + 4 × 2^a = 5 × 2^a; multiplicam-se os dois lados por 2, e o 5 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a e os dois pontos",
      "conta": "2^a = 1 → a = 0 | A = (0, 1) | B = (2, 4)",
-     "porque": "Só 2^0 vale 1. Com a = 0, A = (0, 2^0) e B = (2, 2^2).",
+     "porque": "Todo número diferente de zero elevado a 0 dá 1, e 2^a só vale 1 com a = 0. Então A = (0, 2^0) = (0, 1) e B = (0 + 2, 2^2) = (2, 4).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a inclinação e o corte",
-     "conta": "m = (4 − 1)/(2 − 0) = 3/2 | em x = 0, y = 1",
-     "porque": "A reta passa por A = (0, 1), que já está no eixo y, então o termo independente é 1.",
+     "faz": "Calcule a inclinação",
+     "conta": "m = (4 − 1)/(2 − 0) → m = 3/2",
+     "porque": "A inclinação m (o coeficiente angular) é quanto y varia dividido por quanto x varia entre dois pontos da reta: de A a B, y vai de 1 a 4 e x vai de 0 a 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a reta",
-     "conta": "y = (3/2)x + 1 → alternativa B",
-     "porque": "Inclinação 3/2 e corte em 1.",
+     "conta": "y = (3/2)x + 1",
+     "porque": "Na forma y = m × x + n, n é onde a reta corta o eixo y; A = (0, 1) já está no eixo y, então n = 1. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — y = (3/2)x + 1",
    "checagem": "Teste B no ponto B: (3/2) × 2 + 1 = 3 + 1 = 4 = 2^2. E o ponto médio (1, 5/2) também está na reta: (3/2) × 1 + 1 = 5/2.",
    "erradas": {
-    "A": "y = x + 1 não confere: passa por A = (0, 1), mas em x = 2 dá 3, e B tem y = 4.",
-    "C": "y = 2x + 1 não confere: em x = 2 dá 5, e B tem y = 4.",
+    "A": "y = x + 1 sai de calcular a ordenada de B como 2^0 + 2 = 3 em vez de 2^(0 + 2) = 2^2 = 4: a reta por (0, 1) e (2, 3) tem inclinação 1. Mas B = (2, 4), e em x = 2 essa reta dá 3.",
+    "C": "y = 2x + 1 sai de usar a base 2 da função 2^x como inclinação. Passa por A = (0, 1), mas em x = 2 dá 5, e B tem y = 4: a inclinação é (4 − 1)/(2 − 0) = 3/2.",
     "D": "y = (1/2)x + 2 não confere: em x = 0 dá 2, mas A = (0, 1).",
     "E": "y = 3x − 1 não confere: em x = 0 dá −1, mas A = (0, 1); a inclinação 3 é a variação de y sem dividir pela variação de x, que é 2."
    },
-   "armadilha": "A variação de y entre A e B é 3, mas a de x é 2: a inclinação é 3/2, não 3.",
+   "armadilha": "A variação de y entre A e B é 3, mas a de x é 2: a inclinação é 3/2. Usar só a variação de y dá inclinação 3, a da alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "A equação da reta que passa por A e B no gráfico de 2^x.",
@@ -303,7 +303,7 @@
     "nota": "logo a = 0"
    },
    {
-    "linha": "m = (4 − 1)/(2 − 0) = 3/2",
+    "linha": "m = (4 − 1)/(2 − 0) → m = 3/2",
     "nota": "inclinação entre (0, 1) e (2, 4)"
    },
    {
@@ -321,7 +321,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P045b696e": {
   "n": "17",
@@ -357,15 +360,15 @@
    "pista": "Junte 1/aₖ − 1/aₖ₊₁ numa fração só e compare com 1/(aₖaₖ₊₁).",
    "passos": [
     {
-     "faz": "Ache A",
-     "conta": "1/aₖ − 1/aₖ₊₁ = 3/(aₖ × aₖ₊₁) → A = 1/3",
-     "porque": "O numerador é aₖ₊₁ − aₖ = r = 3; para sobrar 1 em cima, multiplica-se por 1/3.",
+     "faz": "Ache a constante",
+     "conta": "1/aₖ − 1/aₖ₊₁ = (aₖ₊₁ − aₖ)/(aₖ × aₖ₊₁) = 3/(aₖ × aₖ₊₁) | 1/(aₖ × aₖ₊₁) = 1/3 × (1/aₖ − 1/aₖ₊₁)",
+     "porque": "Com denominador comum aₖ × aₖ₊₁, o numerador é aₖ₊₁ − aₖ, que numa PA (cada termo é o anterior mais a razão) é a razão r = 3. A diferença das frações é 3 vezes a parcela; para dar a parcela, multiplica-se por 1/3: a constante vale 1/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o 10.º termo",
      "conta": "a₁₀ = 2 + 9 × 3 = 29",
-     "porque": "Nove razões depois do 2.",
+     "porque": "Termo geral da PA: aₙ = a₁ + (n − 1) × r, com a₁ = 2, n = 10 e r = 3.",
      "tipo": "calcular"
     },
     {
@@ -383,19 +386,19 @@
     {
      "faz": "Multiplique por A",
      "conta": "S = 1/3 × 27/58 = 9/58",
-     "porque": "Não esqueça o fator A = 1/3.",
+     "porque": "Não esqueça a constante 1/3. Constante 1/3 e S = 9/58: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — A = 1/3 e S = 9/58",
    "checagem": "Teste A na primeira parcela: 1/(2 × 5) = 1/10 e 1/3 × (1/2 − 1/5) = 1/3 × 3/10 = 1/10. Some as 9 frações direto e também dá 9/58.",
    "erradas": {
-    "A": "A troca A por r (3 no lugar de 1/3) e dá S sem o fator A: 27/58 é só 1/2 − 1/29.",
-    "C": "C não confere: com A = 3, a primeira parcela daria 3 × (1/2 − 1/5) = 9/10, e não 1/10.",
-    "D": "D sai de esquecer de multiplicar por A no fim: 1/2 − 1/29 = 27/58, sem o 1/3.",
-    "E": "E não confere: com A = 1, a primeira parcela daria 1/2 − 1/5 = 3/10, e não 1/10."
+    "A": "Com constante 3, a primeira parcela daria 3 × (1/2 − 1/5) = 9/10, mas ela vale 1/(2 × 5) = 1/10: a constante é 1/3. E 27/58 é só a sobra do cancelamento, 1/2 − 1/29, sem multiplicar por 1/3.",
+    "C": "A soma 9/58 está certa, mas a constante não: com 3, a primeira parcela daria 3 × (1/2 − 1/5) = 3 × 3/10 = 9/10, e ela vale 1/(2 × 5) = 1/10. A constante é 1/3.",
+    "D": "27/58 é o que sobra do cancelamento, 1/2 − 1/29 = (29 − 2)/58, sem multiplicar pela constante 1/3. O certo é S = 1/3 × 27/58 = 9/58.",
+    "E": "Com constante 1, a primeira parcela daria 1/2 − 1/5 = 3/10, mas ela vale 1/(2 × 5) = 1/10. A constante é 1/3, e S = 9/58."
    },
-   "armadilha": "Depois do cancelamento ainda falta multiplicar por A = 1/3.",
+   "armadilha": "Parar no cancelamento: 1/2 − 1/29 = 27/58 com a constante 1/3 é a alternativa D. Falta multiplicar pela constante: S = 1/3 × 27/58 = 9/58.",
    "alerta": "",
    "essencial": {
     "pede": "A constante A e a soma S.",
@@ -411,24 +414,24 @@
   ],
   "quadro": [
    {
-    "linha": "1/aₖ − 1/aₖ₊₁ = 3/(aₖ × aₖ₊₁)",
+    "linha": "1/aₖ − 1/aₖ₊₁ = (aₖ₊₁ − aₖ)/(aₖ × aₖ₊₁) = 3/(aₖ × aₖ₊₁)",
     "nota": "junta as frações"
    },
    {
-    "linha": "A = 1/3",
-    "nota": "constante"
+    "linha": "1/(aₖ × aₖ₊₁) = 1/3 × (1/aₖ − 1/aₖ₊₁)",
+    "nota": "constante 1/3"
    },
    {
     "linha": "a₁₀ = 2 + 9 × 3 = 29",
     "nota": "último termo"
    },
    {
-    "linha": "1/2 − 1/29 = 27/58",
-    "nota": "sobra da telescópica"
+    "linha": "1/2 − 1/29 = (29 − 2)/58 = 27/58",
+    "nota": "sobra do cancelamento"
    },
    {
     "linha": "S = 1/3 × 27/58 = 9/58",
-    "nota": "multiplica por A"
+    "nota": "multiplica pela constante"
    }
   ],
   "visual": null,
@@ -441,7 +444,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pba0336a8": {
   "n": "27",
@@ -470,20 +476,20 @@
    "passos": [
     {
      "faz": "Tire o denominador comum",
-     "conta": "sen x/(1 + cos x) + sen x/(1 − cos x) → (sen x·(1 − cos x) + sen x·(1 + cos x))/((1 + cos x)(1 − cos x))",
+     "conta": "sen x/(1 + cos x) + sen x/(1 − cos x) → (sen x × (1 − cos x) + sen x × (1 + cos x))/((1 + cos x)(1 − cos x))",
      "porque": "Cada numerador é multiplicado pelo denominador da outra fração.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique o numerador",
-     "conta": "sen x − sen x·cos x + sen x + sen x·cos x → 2sen x",
-     "porque": "Os termos sen x·cos x têm sinais opostos e se cancelam.",
+     "conta": "sen x × (1 − cos x) + sen x × (1 + cos x) → sen x − sen x × cos x + sen x + sen x × cos x → 2sen x",
+     "porque": "Distribui o sen x em cada parênteses; as parcelas sen x × cos x têm sinais opostos e se cancelam, e sobram dois sen x.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique o denominador",
      "conta": "(1 + cos x)(1 − cos x) → 1 − cos²x → sen²x",
-     "porque": "Produto da soma pela diferença e depois a relação fundamental.",
+     "porque": "Produto da soma pela diferença: (a + b)(a − b) = a² − b², com a = 1 e b = cos x. Pela relação fundamental sen²x + cos²x = 1, 1 − cos²x = sen²x.",
      "tipo": "calcular"
     },
     {
@@ -494,20 +500,20 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "2/sen x → alternativa B",
-     "porque": "É a expressão da letra B.",
+     "conta": "",
+     "porque": "2/sen x é a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 2/sen x",
    "checagem": "Teste com x = π/6 (sen = 1/2, cos = √3/2): a expressão dá ≈ 0,268 + 3,732 = 4, e 2/sen x = 2/(1/2) = 4. Fecha.",
    "erradas": {
-    "A": "A não confere: em x = π/6, 2sen x = 1, mas a expressão vale 4.",
-    "C": "C sai de perder o 2 do numerador, contando sen x·(1 − cos x) + sen x·(1 + cos x) como sen x; em x = π/6 dá 2, não 4.",
-    "D": "D não confere: em x = π/6, 2cos x = √3 ≈ 1,73, mas a expressão vale 4.",
-    "E": "E não confere: em x = π/6, 2cos x/sen x = 2√3 ≈ 3,46, mas a expressão vale 4."
+    "A": "2sen x é o numerador sozinho: sai de tratar o denominador (1 + cos x)(1 − cos x) como 1, esquecendo o −cos²x. O denominador é 1 − cos²x = sen²x, e 2sen x/sen²x = 2/sen x.",
+    "C": "1/sen x sai de perder o 2 do numerador: sen x × (1 − cos x) + sen x × (1 + cos x) tem dois sen x, que somam 2sen x, e não sen x. Em x = π/6, 1/sen x = 2, mas a expressão vale 4.",
+    "D": "2cos x não confere: em x = π/6, com sen x = 1/2 e cos x = √3/2, 2cos x = √3 ≈ 1,73, mas a expressão vale 4.",
+    "E": "2cos x/sen x não confere: em x = π/6, com sen x = 1/2 e cos x = √3/2, 2cos x/sen x = 2√3 ≈ 3,46, mas a expressão vale 4."
    },
-   "armadilha": "Não reconhecer que (1 + cos x)(1 − cos x) = 1 − cos²x = sen²x, que é o que permite simplificar.",
+   "armadilha": "Parar em 2sen x/(1 − cos²x) e trocar 1 − cos²x por 1, como se fosse a relação fundamental inteira, dá 2sen x, a alternativa A. Pela relação fundamental, 1 − cos²x = sen²x, e o resultado é 2/sen x.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão mais simples equivalente à soma das duas frações.",
@@ -523,19 +529,19 @@
   ],
   "quadro": [
    {
-    "linha": "(sen x(1 − cos x) + sen x(1 + cos x))/((1 + cos x)(1 − cos x))",
+    "linha": "(sen x × (1 − cos x) + sen x × (1 + cos x))/((1 + cos x)(1 − cos x))",
     "nota": "denominador comum"
    },
    {
-    "linha": "= 2sen x/(1 − cos²x)",
-    "nota": "os sen x·cos x se cancelam"
+    "linha": "2sen x",
+    "nota": "os sen x × cos x se cancelam"
    },
    {
-    "linha": "= 2sen x/sen²x",
+    "linha": "sen²x",
     "nota": "relação fundamental"
    },
    {
-    "linha": "= 2/sen x",
+    "linha": "2/sen x",
     "nota": "cancela um sen x"
    }
   ],
@@ -549,7 +555,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7dfc2e37": {
   "n": "21",
@@ -588,26 +597,25 @@
     },
     {
      "faz": "Descubra o intervalo de s",
-     "conta": "s = √2·sen(x + π/4) → −√2 ≤ s ≤ √2",
-     "porque": "O seno varia de −1 a 1, então √2 vezes ele varia de −√2 a √2. O valor √2 ocorre em x = π/4, que está em [0, 2π].",
+     "conta": "s = √2 × sen(x + π/4) | −1 ≤ sen(x + π/4) ≤ 1 → −√2 ≤ s ≤ √2",
+     "porque": "Pela soma de arcos, sen(x + π/4) = sen x × cos(π/4) + cos x × sen(π/4) = √2/2 × (sen x + cos x), pois sen(π/4) = cos(π/4) = √2/2; multiplicando por √2 (√2 × √2/2 = 1) sai s. O seno vai de −1 a 1, e o valor √2 ocorre em x = π/4, que está em [0, 2π].",
      "tipo": "calcular"
     },
     {
      "faz": "Ache onde a parábola é máxima",
-     "conta": "s² + s − 1: vértice em s = −1/2 → máx na ponta s = √2",
-     "porque": "A parábola abre para cima e tem mínimo em s = −1/2; no intervalo, o máximo fica na ponta mais distante do vértice, s = √2.",
+     "conta": "s = −1/(2 × 1) = −1/2",
+     "porque": "Em s² + s − 1 (a mesma f, reordenada) o vértice fica em s = −(número que multiplica s)/(2 × número que multiplica s²). Esse 1 de s² é positivo: a parábola abre para cima, com mínimo no vértice; no intervalo, o máximo fica na ponta mais distante dele, s = √2.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule o valor máximo",
-     "conta": "s = √2 → √2 + (√2)² − 1 → √2 + 2 − 1 = 1 + √2",
+     "conta": "f = √2 + (√2)² − 1 → √2 + 2 − 1 = 1 + √2",
      "porque": "(√2)² = 2, e 2 − 1 = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "f máx = 1 + √2 → alternativa C",
-     "porque": "O valor máximo pedido é 1 + √2 ≈ 2,41.",
+     "porque": "O valor máximo pedido é 1 + √2 ≈ 2,41: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -619,7 +627,7 @@
     "D": "2 não confere: em x = π/4 a função já vale 1 + √2 ≈ 2,41, que é maior que 2.",
     "E": "2 + √2 sai de esquecer o −1 do fim da fórmula: √2 + (√2)² = 2 + √2."
    },
-   "armadilha": "Achar que sen x + cos x vai até 1 ou 2; o máximo dessa soma é √2.",
+   "armadilha": "Achar que sen x + cos x vai no máximo até 1, como um seno sozinho, e chegar a 1 + 1² − 1 = 1, a alternativa B: o máximo dessa soma é √2.",
    "alerta": "",
    "essencial": {
     "pede": "O maior valor de f(x) em [0, 2π].",
@@ -635,24 +643,20 @@
   ],
   "quadro": [
    {
-    "linha": "s = sen x + cos x",
-    "nota": "nome para o que se repete"
+    "linha": "f = s + s² − 1",
+    "nota": "s = sen x + cos x"
    },
    {
-    "linha": "f = s² + s − 1",
-    "nota": "função em s"
-   },
-   {
-    "linha": "s = √2·sen(x + π/4) → −√2 ≤ s ≤ √2",
+    "linha": "−√2 ≤ s ≤ √2",
     "nota": "intervalo de s"
    },
    {
-    "linha": "vértice s = −1/2 → máx em s = √2",
-    "nota": "ponta mais distante"
+    "linha": "s = −1/(2 × 1) = −1/2",
+    "nota": "vértice"
    },
    {
-    "linha": "f = 2 + √2 − 1 = 1 + √2",
-    "nota": "(√2)² = 2"
+    "linha": "√2 + 2 − 1 = 1 + √2",
+    "nota": "máximo em s = √2"
    }
   ],
   "visual": null,
@@ -665,7 +669,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9fecbd9b": {
   "n": "26",
@@ -681,7 +688,7 @@
     "texto": "Com OA = OB = OC = 1 e ângulos de 60° entre elas, cada triângulo com vértice O é equilátero de lado 1, e AB = BC = CA = 1: o sólido OABC é um tetraedro regular. A distância de O ao plano é a altura dele. Como O está à mesma distância de A, B e C, o pé da altura é o centro G do triângulo ABC.",
     "formulas": [
      "altura do triângulo equilátero de lado ℓ = (ℓ√3)/2",
-     "AG = (2/3) · (altura do triângulo ABC)",
+     "AG = 2/3 × (altura do triângulo ABC)",
      "OG² + AG² = OA² (Pitágoras)"
     ],
     "simbolos": [
@@ -707,44 +714,37 @@
    "passos": [
     {
      "faz": "Reconheça o tetraedro regular",
-     "conta": "OA = OB = 1 e 60° → OAB equilátero → AB = BC = CA = 1",
-     "porque": "Triângulo isósceles com ângulo de 60° no vértice tem os três ângulos de 60°: é equilátero. Vale para as três faces com vértice O.",
+     "porque": "Triedro são três semirretas com a mesma origem O. OAB tem OA = OB = 1 e 60° em O; os outros dois ângulos são iguais e somam 180° − 60° = 120°, então cada um tem 60° e o triângulo é equilátero: AB = 1. O mesmo vale para OBC e OCA, então AB = BC = CA = 1 e OABC é um tetraedro regular (quatro faces equiláteras iguais).",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a distância do centro G até A",
-     "conta": "AG = (2/3) · (√3/2) = (2√3)/6 = √3/3",
-     "porque": "O centro do triângulo equilátero fica a 2/3 da altura, contado a partir do vértice.",
+     "conta": "AG = 2/3 × √3/2 → AG = 2√3/6 → AG = √3/3",
+     "porque": "G é o centro do triângulo ABC: como O está à mesma distância (1) de A, B e C, a perpendicular que sai de O cai nesse centro. A altura do triângulo equilátero de lado 1 é √3/2 (Pitágoras: 1² − (1/2)² = 3/4), e o centro fica a 2/3 dela, contado a partir do vértice.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique Pitágoras no triângulo OGA",
-     "conta": "OG² = 1² − (√3/3)² = 1 − 1/3 = 2/3",
-     "porque": "OG é perpendicular ao plano, então OGA é retângulo em G, com hipotenusa OA = 1.",
+     "conta": "OG² = 1² − (√3/3)² → OG² = 1 − 1/3 → OG² = 2/3",
+     "porque": "OG é perpendicular ao plano, então OGA é retângulo em G, com hipotenusa OA = 1. (√3/3)² = 3/9 = 1/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz",
-     "conta": "OG = √(2/3) = √6/3",
-     "porque": "Multiplique em cima e embaixo por √3: √2/√3 = √6/3.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "distância = √6/3 → alternativa C",
-     "porque": "É a altura do tetraedro, a distância de O ao plano π.",
+     "conta": "OG = √(2/3) → OG = √2/√3 → OG = √6/3",
+     "porque": "Multiplique em cima e embaixo por √3: √2 × √3 = √6 e √3 × √3 = 3. OG é a distância de O ao plano π: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — √6/3",
-   "checagem": "Pelo volume: o tetraedro regular de aresta 1 tem volume √2/12. Com base de área √3/4, a altura sai de (√3/4) · h ÷ 3 = √2/12, ou h = √2/√3 = √6/3 ≈ 0,816.",
+   "checagem": "Pelo volume: o tetraedro regular de aresta 1 tem volume √2/12. Com base de área √3/4, a altura sai de (√3/4 × h)/3 = √2/12, ou h = √2/√3 = √6/3 ≈ 0,816.",
    "erradas": {
     "A": "√3/3 sai de parar em AG, a distância do centro do triângulo até um vértice, que fica no plano, não fora dele.",
     "B": "√2/2 não confere: (√2/2)² + (√3/3)² = 1/2 + 1/3 = 5/6, e o triângulo OGA tem de fechar com OA² = 1.",
     "D": "√3/2 sai de usar a altura do triângulo equilátero de lado 1, que é a altura de uma face, não do sólido.",
     "E": "1/2 não confere: (1/2)² + (√3/3)² = 1/4 + 1/3 = 7/12, diferente de OA² = 1."
    },
-   "armadilha": "Confundir a altura do tetraedro com a altura de uma face (√3/2) ou com a distância AG (√3/3).",
+   "armadilha": "Responder com a altura de uma face, √3/2 (alternativa D), ou parar na distância AG, √3/3 (alternativa A). A distância de O ao plano é a altura do tetraedro, √6/3.",
    "alerta": "",
    "essencial": {
     "pede": "A distância do vértice O ao plano ABC.",
@@ -755,20 +755,20 @@
   "caminhos": [
    {
     "nome": "volume",
-    "ideia": "Volume do tetraedro regular de aresta 1 é √2/12; dividindo 3 · √2/12 pela área da base √3/4 sai h = √6/3."
+    "ideia": "Volume do tetraedro regular de aresta 1 é √2/12; dividindo 3 × √2/12 pela área da base √3/4 sai h = √6/3."
    }
   ],
   "quadro": [
    {
-    "linha": "AG = (2/3) · (√3/2) = √3/3",
+    "linha": "AG = 2/3 × √3/2 → AG = 2√3/6 → AG = √3/3",
     "nota": "centro da face"
    },
    {
-    "linha": "OG² = 1 − 1/3 = 2/3",
+    "linha": "OG² = 1² − (√3/3)² → OG² = 1 − 1/3 → OG² = 2/3",
     "nota": "Pitágoras em OGA"
    },
    {
-    "linha": "OG = √(2/3) = √6/3",
+    "linha": "OG = √(2/3) → OG = √2/√3 → OG = √6/3",
     "nota": "raiz racionalizada"
    }
   ],
@@ -782,7 +782,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3f96dcac": {
   "n": "30",
@@ -820,26 +823,26 @@
    "passos": [
     {
      "faz": "Julgue as duas primeiras",
-     "conta": "2 pontos da reta no plano → reta no plano: V | 3 pontos não colineares → plano único: V",
-     "porque": "São dois postulados da geometria de posição, sem condição faltando.",
+     "conta": "2 pontos da reta no plano: reta contida no plano (V) | 3 pontos não colineares: 1 plano único (V)",
+     "porque": "São dois postulados (regras básicas aceitas sem prova) da geometria de posição, sem condição faltando. Não colineares quer dizer fora de uma mesma reta.",
      "tipo": "comparar"
     },
     {
      "faz": "Julgue a terceira e a quarta",
-     "conta": "2 planos distintos secantes → 1 reta: V | retas concorrentes → 1 plano: V",
-     "porque": "Duas paredes se encontram numa reta. Duas retas que se cruzam determinam o plano que as contém, e ele é único.",
+     "conta": "2 planos distintos secantes: 1 reta em comum (V) | 2 retas concorrentes: 1 plano único (V)",
+     "porque": "Dois planos secantes (que se cortam), como duas paredes, se encontram numa reta. Duas retas concorrentes (que se cruzam num ponto) determinam o plano que as contém, e ele é único.",
      "tipo": "comparar"
     },
     {
      "faz": "Julgue a quinta",
-     "conta": "reta fora do plano → paralela (0 pontos) ou secante (1 ponto): F",
+     "conta": "reta fora do plano: paralela (0 pontos em comum) ou secante (1 ponto em comum) | quinta: F",
      "porque": "O lápis atravessando a folha não está contido nela e tem um ponto em comum com ela.",
      "tipo": "eliminar"
     },
     {
      "faz": "Monte a sequência",
-     "conta": "V – V – V – V – F → alternativa A",
-     "porque": "Na ordem das afirmações.",
+     "conta": "V, V, V, V, F",
+     "porque": "Na ordem das afirmações, a sequência V, V, V, V, F é a da alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -851,7 +854,7 @@
     "D": "Marca a terceira como falsa e a quinta como verdadeira: dois planos secantes têm uma reta em comum, e uma reta secante tem um ponto em comum com o plano.",
     "E": "Marca a quarta como falsa, mas duas retas concorrentes estão sempre num único plano."
    },
-   "armadilha": "Achar que reta fora do plano não toca o plano: ela pode ser secante e ter um ponto em comum.",
+   "armadilha": "Achar que reta fora do plano não toca o plano e marcar a alternativa D: a reta pode ser secante e ter um ponto em comum com o plano.",
    "alerta": "",
    "essencial": {
     "pede": "A sequência de V e F para cinco afirmações de geometria de posição.",
@@ -867,12 +870,20 @@
   ],
   "quadro": [
    {
-    "linha": "reta secante ao plano → 1 ponto em comum",
-    "nota": "a quinta é F"
+    "linha": "2 pontos da reta no plano: reta contida no plano (V) | 3 pontos não colineares: 1 plano único (V)",
+    "nota": "primeira e segunda"
    },
    {
-    "linha": "V – V – V – V – F → A",
-    "nota": "sequência"
+    "linha": "2 planos distintos secantes: 1 reta em comum (V) | 2 retas concorrentes: 1 plano único (V)",
+    "nota": "terceira e quarta"
+   },
+   {
+    "linha": "reta fora do plano: paralela (0 pontos em comum) ou secante (1 ponto em comum) | quinta: F",
+    "nota": "lápis atravessando a folha"
+   },
+   {
+    "linha": "V, V, V, V, F",
+    "nota": "sequência da alternativa A"
    }
   ],
   "visual": null,
@@ -885,7 +896,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P29567768": {
   "n": "28",
@@ -923,13 +937,13 @@
     {
      "faz": "Ache o x do centro",
      "conta": "x = (0 + 6)/2 → x = 3",
-     "porque": "A(0, 5) e B(6, 5) estão na horizontal y = 5; a mediatriz de AB é a vertical pelo ponto médio.",
+     "porque": "O centro está à mesma distância (o raio) de A, B e C. Os pontos à mesma distância de A e de B formam a mediatriz de AB: a reta perpendicular a AB pelo ponto médio. A(0, 5) e B(6, 5) estão na horizontal y = 5, então a mediatriz é a vertical x = 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale as distâncias a A e a C",
      "conta": "(3 − 0)² + (k − 5)² = (3 − 3)² + (k − 6)² → 9 − 10k + 25 = −12k + 36 → 2k = 2 → k = 1",
-     "porque": "Com O = (3, k), OA = OC. O k² aparece dos dois lados e cancela.",
+     "porque": "Com o centro O = (3, k), a distância a A tem de ser igual à distância a C (as duas são o raio). Distância² entre dois pontos = (diferença dos x)² + (diferença dos y)², por Pitágoras. Abrindo os quadrados, o k² aparece dos dois lados e cancela.",
      "tipo": "calcular"
     },
     {
@@ -939,9 +953,9 @@
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a equação e ligue à alternativa",
-     "conta": "centro (3, 1), R² = 25 → (x − 3)² + (y − 1)² = 25 → alternativa A",
-     "porque": "É a forma reduzida com o centro e o raio achados.",
+     "faz": "Monte a equação",
+     "conta": "centro (3, 1), R² = 25 → (x − 3)² + (y − 1)² = 25",
+     "porque": "Os pontos à distância R do centro (a, b) obedecem a (x − a)² + (y − b)² = R². Com o centro e o raio achados, é a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -953,7 +967,7 @@
     "D": "(x − 2)² + (y − 1)² = 25 não confere: A(0, 5) dá 4 + 16 = 20 ≠ 25.",
     "E": "(x − 3)² + (y − 2)² = 25 não confere: A(0, 5) dá 9 + 9 = 18 ≠ 25."
    },
-   "armadilha": "O centro não é o ponto médio de AB: ele fica na mediatriz x = 3, mas abaixo, em (3, 1).",
+   "armadilha": "O centro não é o ponto médio de AB, (3, 5): com ele e raio 3 sai a alternativa B, que passa por A e B mas não por C. O centro fica na mediatriz x = 3, mais abaixo, em (3, 1).",
    "alerta": "",
    "essencial": {
     "pede": "A equação da circunferência que passa por A, B e C.",
@@ -995,7 +1009,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8f2919e1": {
   "n": "23",
@@ -1032,44 +1049,38 @@
    "passos": [
     {
      "faz": "Conte os anagramas possíveis",
-     "conta": "8 letras distintas → 8! = 40320",
-     "porque": "C, A, J, U, E, I, R, O não se repetem, então cada ordem é um anagrama diferente.",
+     "conta": "8! = 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 = 40320",
+     "porque": "Anagrama é cada ordem das letras de CAJUEIRO. As 8 letras são distintas: a 1ª posição tem 8 opções, a 2ª, 7, e assim por diante; esse produto se escreve 8! (fatorial de 8).",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os blocos fraca + forte + fraca",
-     "conta": "pontas: 2 · 1 = 2 | meio: 3 → 2 · 3 = 6 blocos",
-     "porque": "As pontas são I e U, em duas ordens (IAU... ou UAI...); o meio é uma das 3 fortes, A, E ou O.",
+     "conta": "2 × 3 = 6 blocos",
+     "porque": "As pontas são I e U, em 2 ordens (I...U ou U...I); o meio é uma das 3 fortes, A, E ou O.",
      "tipo": "calcular"
     },
     {
      "faz": "Trate o bloco como uma letra",
-     "conta": "bloco + 5 letras = 6 objetos → 6 · 6! = 6 · 720 = 4320",
-     "porque": "Sobram C, J, R e as duas fortes fora do bloco: 5 letras. Com o bloco, são 6 objetos para ordenar, e cada um dos 6 blocos gera 6! anagramas.",
+     "conta": "6 × 6! → 6 × 720 → 4320",
+     "porque": "Fora do bloco sobram C, J, R e as duas fortes que não estão no meio: 5 letras. Bloco + 5 letras = 6 objetos, que se ordenam de 6! = 6 × 5 × 4 × 3 × 2 × 1 = 720 jeitos, para cada um dos 6 blocos.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida favoráveis por possíveis",
-     "conta": "4320/40320 → (6 · 720)/(8 · 7 · 720) → 6/56 = 3/28",
-     "porque": "O 720 = 6! aparece em cima e embaixo e se cancela; sobra 6/56, que simplifica por 2.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "3/28 → alternativa B",
-     "porque": "A pergunta é a probabilidade de o anagrama conter a sequência especial, e foi o que a conta deu.",
+     "conta": "4320/40320 → (6 × 720)/(8 × 7 × 720) → 6/56 → 3/28",
+     "porque": "Chance = favoráveis/possíveis. Como 8! = 8 × 7 × 6!, o 720 aparece em cima e embaixo e se cancela; 6/56 simplifica por 2. É a chance da sequência especial: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3/28",
    "checagem": "Olhe só as posições: o bloco pode começar em 6 lugares (1 a 6). Para um início fixo, a chance de as três casas terem fraca, forte, fraca é (2/8) · (3/7) · (1/6) = 6/336 = 1/56. Como os 6 inícios são incompatíveis entre si (só há duas fracas), soma-se: 6 · 1/56 = 6/56 = 3/28.",
    "erradas": {
-    "A": "1/14 não confere: 1/14 = 2880/40320 exigiria 2880 = 4 · 6! anagramas favoráveis, ou seja, só 4 blocos; são 6 (2 ordens de I e U · 3 fortes).",
-    "C": "1/7 não confere: daria 40320/7 = 5760 anagramas favoráveis, e o máximo possível é 6 blocos · 6! = 4320.",
-    "D": "5/28 não confere: exigiria 40320 · 5/28 = 7200 favoráveis, mais que os 4320 que existem.",
-    "E": "3/14 sai de aceitar qualquer letra no meio do bloco: 2 · 6 = 12 blocos e 12 · 6! = 8640; 8640/40320 = 3/14. O meio tem de ser forte."
+    "A": "1/14 não confere: exigiria 4 × 6! = 2880 favoráveis, ou seja, 4 blocos; são 6 (2 ordens de I e U × 3 fortes). O engano que chega perto é contar I e U numa ordem só: 3 blocos, 3 × 720/40320 = 3/56, um pouco menos que 1/14 = 4/56.",
+    "C": "1/7 sai de achar que o bloco pode começar em qualquer das 8 posições: 6 blocos × 8 posições × 5! = 5760, e 5760/40320 = 1/7. Mas um bloco de 3 letras numa fila de 8 só cabe começando nas posições 1 a 6: 6 × 6 × 5! = 4320.",
+    "D": "5/28 sai de pôr no meio qualquer uma das 5 vogais (A, E, I, O, U): 2 × 5 = 10 blocos, 10 × 6! = 7200 e 7200/40320 = 5/28. Mas I e U já estão nas pontas, e o meio tem de ser forte: só A, E ou O, 6 blocos.",
+    "E": "3/14 sai de aceitar qualquer letra no meio do bloco: 2 × 6 = 12 blocos e 12 × 6! = 8640; 8640/40320 = 3/14. O meio tem de ser forte."
    },
-   "armadilha": "Esquecer que as duas fracas podem vir em qualquer ordem nas pontas (UAI e IAU são blocos diferentes) e contar só 3 blocos.",
+   "armadilha": "Aceitar qualquer letra no meio do bloco: com 6 letras possíveis no meio, são 2 × 6 = 12 blocos e a conta dá 3/14, a alternativa E. O meio tem de ser vogal forte (A, E ou O).",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de um anagrama de CAJUEIRO ter, juntas, fraca + forte + fraca.",
@@ -1085,19 +1096,19 @@
   ],
   "quadro": [
    {
-    "linha": "total = 8! = 40320",
+    "linha": "8! = 8 × 7 × 6 × 5 × 4 × 3 × 2 × 1 = 40320",
     "nota": "8 letras distintas"
    },
    {
-    "linha": "blocos = 2 · 3 = 6",
-    "nota": "ordem de I e U · forte do meio"
+    "linha": "2 × 3 = 6 blocos",
+    "nota": "ordem de I e U × forte do meio"
    },
    {
-    "linha": "favoráveis = 6 · 6! = 4320",
+    "linha": "6 × 6! → 6 × 720 → 4320",
     "nota": "bloco + 5 letras = 6 objetos"
    },
    {
-    "linha": "4320/40320 = 6/56 = 3/28",
+    "linha": "4320/40320 → (6 × 720)/(8 × 7 × 720) → 6/56 → 3/28",
     "nota": "cancela 6! e simplifica por 2"
    }
   ],
@@ -1111,7 +1122,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1d0c81e2": {
   "n": "29",
@@ -1126,8 +1140,8 @@
    "antes": {
     "texto": "Calcule det(A − xI) em letras: sai um polinômio de 2.º grau em x. A soma e o produto das raízes vêm direto dos coeficientes (relações de Girard), sem achar as raízes. O enunciado já dá os dois números de que você precisa: a + d e ad − bc.",
     "formulas": [
-     "det (p  q / r  s) = ps − qr",
-     "em x² + Bx + C: soma das raízes = −B e produto = C"
+     "det [[p, q], [r, s]] = ps − qr",
+     "em x² + mx + n: soma das raízes = −m e produto = n"
     ],
     "simbolos": [
      [
@@ -1148,44 +1162,32 @@
    "passos": [
     {
      "faz": "Monte A − xI",
-     "conta": "A − xI = (a − x   b / c   d − x)",
-     "porque": "Subtrair xI tira x apenas dos elementos da diagonal principal.",
+     "conta": "A − xI = [[a − x, b], [c, d − x]]",
+     "porque": "A tem linhas (a, b) e (c, d). A matriz identidade I tem 1 na diagonal principal e 0 fora dela; xI tem x na diagonal, então subtrair xI tira x só dos elementos da diagonal.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o determinante",
-     "conta": "(a − x)(d − x) − bc → x² − (a + d)x + (ad − bc)",
-     "porque": "Multiplique a diagonal principal e tire o produto da secundária; reorganize por potências de x.",
+     "faz": "Calcule o determinante e troque os dados",
+     "conta": "(a − x)(d − x) − bc → ad − ax − dx + x² − bc → x² − (a + d)x + (ad − bc) → x² − 5x + 6",
+     "porque": "Determinante 2 × 2: produto da diagonal principal menos o da secundária. Agrupe por potências de x e troque a + d por 5 e ad − bc por 6, valores dados no enunciado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Substitua os dados",
-     "conta": "x² − (a + d)x + (ad − bc) → x² − 5x + 6",
-     "porque": "O enunciado dá a + d = 5 e ad − bc = 6.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Leia soma e produto",
-     "conta": "S = −(−5) = 5 | P = 6 → S + P = 11",
-     "porque": "Em x² + Bx + C, a soma das raízes é −B e o produto é C.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "S + P = 11 → alternativa D",
-     "porque": "O pedido é a soma S + P.",
+     "faz": "Some S e P",
+     "conta": "S = −(−5) → S = 5 | P = 6 | S + P = 5 + 6 → S + P = 11",
+     "porque": "Em um polinômio x² + mx + n, a soma das raízes é −m e o produto é n (relações de Girard); aqui m = −5 e n = 6. 11 é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 11",
    "checagem": "Resolva x² − 5x + 6 = 0: as raízes são 2 e 3, porque 2 + 3 = 5 e 2·3 = 6. Então S + P = 5 + 6 = 11.",
    "erradas": {
-    "A": "A sai de parar na soma das raízes, S = 5, sem somar o produto.",
-    "B": "B sai de parar no produto das raízes, P = 6, sem somar a soma.",
-    "C": "C não confere: as raízes são 2 e 3, com S = 5 e P = 6; nenhuma combinação delas dá 10 (S·P = 30, S + P = 11).",
-    "E": "E não confere: S e P são positivos (5 e 6), então S + P não pode ser 0."
+    "A": "5 é só a soma das raízes, S = 5; falta somar o produto P = 6.",
+    "B": "6 é só o produto das raízes, P = 6; falta somar a soma S = 5.",
+    "C": "As raízes de x² − 5x + 6 = 0 são 2 e 3: S = 5, P = 6 e S + P = 11, não 10.",
+    "E": "S = 5 e P = 6 são positivos; a soma deles não pode dar 0."
    },
-   "armadilha": "Responder só a soma (5) ou só o produto (6): o pedido é S + P.",
+   "armadilha": "Parar na soma das raízes, S = 5, e marcar a alternativa A; o pedido é S + P = 5 + 6 = 11.",
    "alerta": "",
    "essencial": {
     "pede": "S + P, a soma e o produto das raízes de det(A − xI).",
@@ -1201,24 +1203,16 @@
   ],
   "quadro": [
    {
-    "linha": "det(A − xI) = (a − x)(d − x) − bc",
-    "nota": "determinante 2×2"
+    "linha": "A − xI = [[a − x, b], [c, d − x]]",
+    "nota": "x só na diagonal"
    },
    {
-    "linha": "= x² − (a + d)x + (ad − bc)",
-    "nota": "distributiva e organização por x"
+    "linha": "(a − x)(d − x) − bc → ad − ax − dx + x² − bc → x² − (a + d)x + (ad − bc) → x² − 5x + 6",
+    "nota": "principal menos secundária"
    },
    {
-    "linha": "= x² − 5x + 6",
-    "nota": "a + d = 5 e ad − bc = 6"
-   },
-   {
-    "linha": "S = 5 | P = 6",
-    "nota": "soma = −B e produto = C"
-   },
-   {
-    "linha": "S + P = 11",
-    "nota": "o que a questão pede"
+    "linha": "S = −(−5) → S = 5 | P = 6 | S + P = 5 + 6 → S + P = 11",
+    "nota": "soma = −m e produto = n"
    }
   ],
   "visual": null,
@@ -1231,7 +1225,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbc284255": {
   "n": "24",
@@ -1265,26 +1262,26 @@
    "passos": [
     {
      "faz": "Calcule P(1)",
-     "conta": "P(1) = (1 + 1)²⁵ · (2 − 1)¹⁵ → 2²⁵ · 1 → 2²⁵",
-     "porque": "Com x = 1 todas as potências de x valem 1: sobra a soma de todos os coeficientes.",
+     "conta": "P(1) = (1 + 1)²⁵ × (2 − 1)¹⁵ → 2²⁵ × 1 → 2²⁵",
+     "porque": "Em P(x) = a₀ + a₁x + a₂x² + …, cada aₖ é o coeficiente (o número que multiplica) de xᵏ. Com x = 1 todas as potências de x valem 1: sobra a soma de todos os coeficientes.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule P(−1)",
-     "conta": "P(−1) = (1 − 1)²⁵ · (2 + 1)¹⁵ → 0 · 3¹⁵ → 0",
+     "conta": "P(−1) = (1 − 1)²⁵ × (2 + 1)¹⁵ → 0 × 3¹⁵ → 0",
      "porque": "O fator (1 + x)²⁵ zera em x = −1, e isso zera o produto inteiro.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a soma dos ímpares",
-     "conta": "P(1) − P(−1) = 2(a₁ + a₃ + …) → (2²⁵ − 0)/2 → 2²⁴",
-     "porque": "Na subtração os coeficientes pares se cancelam e os ímpares aparecem duas vezes; o 2 passa dividindo.",
+     "conta": "a₁ + a₃ + a₅ + … = (P(1) − P(−1))/2 → (2²⁵ − 0)/2 → 2²⁵/2 → 2²⁴",
+     "porque": "P(1) = a₀ + a₁ + a₂ + a₃ + … e P(−1) = a₀ − a₁ + a₂ − a₃ + …, porque −1 elevado a expoente ímpar dá −1. Subtraindo, os pares se cancelam e os ímpares aparecem duas vezes; o 2 passa dividindo, e 2²⁵/2 = 2²⁴ (na divisão de potências de mesma base, subtraem-se os expoentes: 25 − 1 = 24).",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "a₁ + a₃ + a₅ + … = 2²⁴ → alternativa A",
-     "porque": "É a soma pedida.",
+     "conta": "",
+     "porque": "É a soma pedida: 2²⁴, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1292,11 +1289,11 @@
    "checagem": "Como P(−1) = 0, a soma dos pares é igual à dos ímpares; as duas juntas dão P(1) = 2²⁵, então cada uma é 2²⁵/2 = 2²⁴.",
    "erradas": {
     "B": "2²⁵ sai de parar em P(1): essa é a soma de todos os coeficientes, pares e ímpares, e falta dividir por 2.",
-    "C": "2³⁹ sai de tratar (2 − x)¹⁵ como 2¹⁵ em x = 1: P(1) viraria 2²⁵ · 2¹⁵ = 2⁴⁰, e a metade, 2³⁹. Mas 2 − 1 = 1.",
+    "C": "A soma dos ímpares é (P(1) − P(−1))/2 = (2²⁵ − 0)/2 = 2²⁴, e não 2³⁹.",
     "D": "3¹⁵ sai de olhar só o fator (2 + 1)¹⁵ de P(−1), esquecendo que o outro fator, (1 − 1)²⁵, vale 0.",
     "E": "0 sai de responder P(−1), que é a diferença entre pares e ímpares, e não a soma dos ímpares."
    },
-   "armadilha": "P(1) dá a soma de todos os coeficientes; a dos ímpares é (P(1) − P(−1))/2.",
+   "armadilha": "Parar em P(1) = 2²⁵, que é a soma de todos os coeficientes, pares e ímpares, e marcar a alternativa B; a soma só dos ímpares é a metade, 2²⁴.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos coeficientes de grau ímpar de (1 + x)²⁵(2 − x)¹⁵.",
@@ -1312,15 +1309,15 @@
   ],
   "quadro": [
    {
-    "linha": "P(1) = 2²⁵ · 1¹⁵ = 2²⁵",
+    "linha": "P(1) = (1 + 1)²⁵ × (2 − 1)¹⁵ → 2²⁵ × 1 → 2²⁵",
     "nota": "soma de todos os coeficientes"
    },
    {
-    "linha": "P(−1) = 0²⁵ · 3¹⁵ = 0",
+    "linha": "P(−1) = (1 − 1)²⁵ × (2 + 1)¹⁵ → 0 × 3¹⁵ → 0",
     "nota": "pares menos ímpares"
    },
    {
-    "linha": "(2²⁵ − 0)/2 = 2²⁴",
+    "linha": "a₁ + a₃ + a₅ + … = (P(1) − P(−1))/2 → (2²⁵ − 0)/2 → 2²⁵/2 → 2²⁴",
     "nota": "isolar os ímpares"
    }
   ],
@@ -1334,7 +1331,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P601053c2": {
   "n": "16",
@@ -1500,44 +1500,44 @@
    "passos": [
     {
      "faz": "Calcule o primeiro volume",
-     "conta": "V1 = π·2²·4 → V1 = 16π cm³",
-     "porque": "Raio 2 cm e altura 4 cm na fórmula do cilindro.",
+     "conta": "V1 = π × 2² × 4 → V1 = 16π cm³",
+     "porque": "Volume do cilindro = π × r² × h (área da base vezes a altura), com r = 2 cm e h = 4 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a razão dos volumes",
-     "conta": "q = (1/2)²·(3/4) → q = (1/4)·(3/4) = 3/16",
-     "porque": "O raio entra ao quadrado na fórmula; a altura entra uma vez.",
+     "conta": "q = (1/2)² × 3/4 → q = 1/4 × 3/4 = 3/16",
+     "porque": "Cada raio é a metade do anterior (× 1/2) e cada altura é 75% = 3/4 da anterior. O raio entra ao quadrado na fórmula; a altura entra uma vez.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a PG infinita",
      "conta": "S = 16π/(1 − 3/16) → S = 16π/(13/16)",
-     "porque": "A razão 3/16 está entre −1 e 1, então a soma existe.",
+     "porque": "Cada volume é o anterior vezes 3/16: os volumes formam uma PG (progressão geométrica). Uma PG infinita com −1 < q < 1 tem soma S = V1/(1 − q).",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pela fração",
-     "conta": "S = 16π·(16/13) → S = 256π/13 cm³",
+     "conta": "S = 16π × 16/13 → S = 256π/13 cm³",
      "porque": "Dividir por 13/16 é multiplicar por 16/13.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "S = 256π/13 cm³ → alternativa D",
-     "porque": "É o valor da D.",
+     "conta": "",
+     "porque": "A soma é 256π/13 cm³: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 256π/13 cm³",
    "checagem": "Confira pelos primeiros termos: V2 = π·1²·3 = 3π, e 3π/16π = 3/16, a razão usada. Somando 16π + 3π + 0,5625π ≈ 19,56π, já perto de 256π/13 ≈ 19,69π, sem passar dele.",
    "erradas": {
-    "A": "32π/13 não confere: como S = V1·16/13, precisaria de V1 = 2π, e o volume do primeiro cilindro é 16π.",
-    "B": "64π/13 sai de tratar 2 cm como diâmetro: raio 1 cm, V1 = π·1²·4 = 4π e S = 4π/(13/16) = 64π/13.",
+    "A": "32π/13 não confere: como S = V1 × 16/13, precisaria de V1 = 2π, e o volume do primeiro cilindro é 16π.",
+    "B": "64π/13 sai de tratar 2 cm como diâmetro: raio 1 cm, V1 = π × 1² × 4 = 4π e S = 4π/(13/16) = 64π/13.",
     "C": "128π/13 não confere: precisaria de V1 = 8π com a mesma razão 3/16; o volume do primeiro cilindro é 16π.",
     "E": "512π/13 não confere: precisaria de V1 = 32π, o dobro do volume do primeiro cilindro."
    },
-   "armadilha": "Raio pela metade reduz o volume a 1/4, não a 1/2, porque o raio entra ao quadrado: a razão é 3/16.",
+   "armadilha": "Ler 2 cm como diâmetro: raio 1 cm, V1 = 4π e S = 4π/(13/16) = 64π/13, alternativa B. O enunciado dá o raio, 2 cm, e V1 = 16π.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos volumes de infinitos cilindros, cada um com metade do raio e 75 % da altura do anterior.",
@@ -1553,19 +1553,19 @@
   ],
   "quadro": [
    {
-    "linha": "V1 = π·2²·4 = 16π",
+    "linha": "V1 = π × 2² × 4 → V1 = 16π cm³",
     "nota": "volume do 1º cilindro"
    },
    {
-    "linha": "q = (1/4)·(3/4) = 3/16",
+    "linha": "q = (1/2)² × 3/4 → q = 1/4 × 3/4 = 3/16",
     "nota": "raio ao quadrado vezes altura"
    },
    {
-    "linha": "S = 16π/(1 − 3/16) = 16π/(13/16)",
+    "linha": "S = 16π/(1 − 3/16) → S = 16π/(13/16)",
     "nota": "soma infinita"
    },
    {
-    "linha": "S = 256π/13",
+    "linha": "S = 16π × 16/13 → S = 256π/13 cm³",
     "nota": "multiplicar pelo inverso"
    }
   ],
@@ -1579,7 +1579,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb2f49d3e": {
   "n": "25",
@@ -1594,7 +1597,7 @@
    "antes": {
     "texto": "Os três ângulos em P somam uma volta inteira, 360°, então cada um mede 120°, como mostra a figura. O centro do triângulo equilátero vê cada lado sob 120° e só existe um ponto interno com essa propriedade, logo P é o centro e fica à mesma distância x dos três vértices. Com dois lados iguais a x e o ângulo de 120° entre eles, a lei dos cossenos dá o lado a.",
     "formulas": [
-     "lei dos cossenos: a² = x² + x² − 2·x·x·cos 120°",
+     "lei dos cossenos: a² = x² + x² − 2 × x × x × cos 120°",
      "cos 120° = −1/2"
     ],
     "simbolos": [
@@ -1620,7 +1623,7 @@
    "passos": [
     {
      "faz": "Descubra a medida de cada ângulo em P",
-     "conta": "3 · ângulo = 360° → ângulo = 360°/3 = 120°",
+     "conta": "3 × ângulo = 360° → ângulo = 360°/3 → ângulo = 120°",
      "porque": "Os três ângulos em volta de P completam uma volta e são iguais pelo enunciado.",
      "tipo": "calcular"
     },
@@ -1632,32 +1635,32 @@
     },
     {
      "faz": "Aplique a lei dos cossenos em APB",
-     "conta": "a² = x² + x² − 2·x·x·cos 120° → a² = 2x² − 2x²·(−1/2) → a² = 3x²",
-     "porque": "AB = a é oposto ao ângulo de 120°. Como cos 120° é negativo, o termo − 2x²·cos 120° vira + x².",
+     "conta": "a² = x² + x² − 2 × x × x × cos 120° → a² = 2x² − 2x² × (−1/2) → a² = 2x² + x² → a² = 3x²",
+     "porque": "Lei dos cossenos: num triângulo, o quadrado de um lado é a soma dos quadrados dos outros dois menos 2 vezes o produto deles vezes o cosseno do ângulo entre eles. Em APB, AB = a fica oposto ao ângulo de 120° em P, e PA = PB = x. Como 120° = 180° − 60°, cos 120° = −cos 60° = −1/2, e o termo − 2x² × cos 120° vira + x².",
      "tipo": "calcular"
     },
     {
      "faz": "Isole x e racionalize",
-     "conta": "x² = a²/3 → x = a/√3 → x = (a√3)/3",
-     "porque": "O 3 que multiplica x² passa dividindo; tirando a raiz e multiplicando em cima e embaixo por √3, some a raiz do denominador.",
+     "conta": "x² = a²/3 → x = a/√3 → x = (a × √3)/(√3 × √3) → x = (a√3)/3",
+     "porque": "O 3 que multiplica x² passa dividindo; tirando a raiz e multiplicando em cima e embaixo por √3 (√3 × √3 = 3), some a raiz do denominador.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "x = (a√3)/3 → alternativa C",
-     "porque": "É a distância de P a cada vértice, exatamente o que a questão pede.",
+     "conta": "",
+     "porque": "x = (a√3)/3 é a distância de P a cada vértice, exatamente o que a questão pede: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — (a√3)/3",
-   "checagem": "Pela altura: no equilátero, o centro fica a 2/3 da altura a partir do vértice. A altura é (a√3)/2, e 2/3 · (a√3)/2 = (a√3)/3. Fecha.",
+   "checagem": "Pela altura: no equilátero, o centro fica a 2/3 da altura a partir do vértice. A altura é (a√3)/2, e 2/3 × (a√3)/2 = (a√3)/3. Fecha.",
    "erradas": {
-    "A": "(a√3)/6 sai de tomar 1/3 da altura: 1/3 · (a√3)/2 = (a√3)/6. Essa é a distância de P a cada LADO (o apótema), não a cada vértice.",
-    "B": "a/2 não confere: com x = a/2, a lei dos cossenos daria a² = 3 · a²/4 = 0,75a², e não a². Metade do lado é a distância do pé da altura a um vértice.",
-    "D": "(√3/2)·a sai de usar a altura inteira do triângulo, (a√3)/2. O centro fica a 2/3 dela a partir do vértice, não na base.",
-    "E": "(a√2)/2 não confere: com x = (a√2)/2, a² = 3 · a²/2 = 1,5a², e não a². Esse valor corresponderia a um ângulo reto em P, não de 120°."
+    "A": "(a√3)/6 sai de tomar 1/3 da altura do triângulo, (a√3)/2: 1/3 × (a√3)/2 = (a√3)/6. Essa é a distância de P a cada lado, não a cada vértice.",
+    "B": "a/2 não confere: com x = a/2, a lei dos cossenos em APB daria a² = 3 × (a/2)² = 3a²/4, e não a².",
+    "D": "(√3/2) × a sai de tomar a altura inteira do triângulo, (a√3)/2, como distância ao vértice. P fica a 2/3 dela a partir do vértice: 2/3 × (a√3)/2 = (a√3)/3.",
+    "E": "(a√2)/2 sai de usar 90° em P em vez de 120°: com ângulo reto, a² = x² + x² = 2x² e x = a/√2 = (a√2)/2. Os três ângulos em P são iguais e somam 360°, então cada um mede 120°."
    },
-   "armadilha": "Confundir as duas distâncias do centro: até o vértice são 2/3 da altura, (a√3)/3; até o lado é 1/3, (a√3)/6.",
+   "armadilha": "Confundir as duas distâncias do centro: até o lado é 1/3 da altura, (a√3)/6, e leva à alternativa A; até o vértice são 2/3 da altura, (a√3)/3.",
    "alerta": "",
    "essencial": {
     "pede": "A distância de P, que vê os lados sob 120°, a cada vértice do equilátero de lado a.",
@@ -1668,20 +1671,20 @@
   "caminhos": [
    {
     "nome": "altura do equilátero",
-    "ideia": "P é o centro, que fica a 2/3 da altura (a√3)/2 a partir do vértice: 2/3 · (a√3)/2 = (a√3)/3."
+    "ideia": "P é o centro, que fica a 2/3 da altura (a√3)/2 a partir do vértice: 2/3 × (a√3)/2 = (a√3)/3."
    }
   ],
   "quadro": [
    {
-    "linha": "ângulo em P = 360°/3 = 120°",
+    "linha": "ângulo = 360°/3",
     "nota": "os três ângulos iguais fecham a volta"
    },
    {
-    "linha": "a² = x² + x² − 2·x·x·cos 120°",
+    "linha": "a² = x² + x² − 2 × x × x × cos 120°",
     "nota": "lei dos cossenos em APB"
    },
    {
-    "linha": "a² = 2x² + x² = 3x²",
+    "linha": "a² = 2x² + x²",
     "nota": "cos 120° = −1/2 troca o sinal"
    },
    {
@@ -1689,8 +1692,8 @@
     "nota": "o 3 passa dividindo"
    },
    {
-    "linha": "x = a/√3 = (a√3)/3",
-    "nota": "raiz e racionalização"
+    "linha": "x = (a√3)/3",
+    "nota": "racionalização: √3 × √3 = 3"
    }
   ],
   "visual": null,
@@ -1703,6 +1706,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

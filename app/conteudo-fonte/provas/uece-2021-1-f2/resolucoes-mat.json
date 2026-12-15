@@ -484,37 +484,37 @@
    "passos": [
     {
      "faz": "Ache a razão da PA",
-     "conta": "7 = 3 + 4 × r → r = 1",
-     "porque": "Do 1º ao 5º termo são 4 razões.",
+     "conta": "7 = 3 + 4 × r → 4 × r = 4 → r = 1",
+     "porque": "Termo geral da PA (progressão aritmética, que soma sempre a mesma razão r): yₙ = y₁ + (n − 1) × r. Do 1º ao 5º termo são 4 razões: y₅ = y₁ + 4 × r, com y₁ = 3 e y₅ = 7.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache x₁",
      "conta": "x₁ = 2³ = 8",
-     "porque": "y₁ = log₂ (x₁) = 3.",
+     "porque": "Definição de logaritmo: log₂(x₁) = 3 quer dizer que 2 elevado a 3 dá x₁. Como y₁ = log₂(x₁) = 3, x₁ = 2³.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a razão da PG",
-     "conta": "y₂ = 4 → x₂ = 2⁴ = 16 → q = 16/8 = 2",
-     "porque": "Somar 1 ao expoente multiplica por 2.",
+     "conta": "y₂ = 3 + 1 = 4 | x₂ = 2⁴ = 16 | q = 16/8 = 2",
+     "porque": "y₂ = y₁ + r. Pela definição de logaritmo, x₂ = 2 elevado a y₂. Na PG (progressão geométrica), a razão q é um termo dividido pelo anterior: q = x₂/x₁.",
      "tipo": "calcular"
     },
     {
      "faz": "Some e conclua",
-     "conta": "x₁ + q + r = 8 + 2 + 1 = 11 → alternativa A",
-     "porque": "É a soma pedida.",
+     "conta": "x₁ + q + r = 8 + 2 + 1 = 11",
+     "porque": "É a soma pedida: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 11.",
    "checagem": "Conferindo o 5º termo: x₅ = 8 × 2⁴ = 128, e log₂ 128 = 7 = y₅.",
    "erradas": {
-    "B": "13 exigiria q + r = 5; com r = 1 seria q = 4, mas q = 16/8 = 2.",
+    "B": "13 sai de calcular x₅ = 2⁷ = 128, fazer q⁴ = 128/8 = 16 e dividir 16 por 4 em vez de tirar a raiz quarta: q = 4 e 8 + 4 + 1 = 13. A raiz quarta de 16 é 2, porque 2⁴ = 16.",
     "C": "12 exigiria q + r = 4, e q + r = 2 + 1 = 3.",
-    "D": "Quem marca D acerta q = 2 (q⁴ = 128/8), mas usa r = 7 − 3 = 4 e chega a 14. De y1 a y5 são 4 passos: r = 4/4 = 1."
+    "D": "14 sai de fazer r = 7 − 3 = 4, esquecendo que de y₁ a y₅ há 4 razões, e somar com x₁ = 8 e q = 2: 8 + 2 + 4 = 14. O certo é 4 × r = 7 − 3 = 4, ou seja, r = 1."
    },
-   "armadilha": "Dividir 7 − 3 por 5 em vez de 4 ao achar a razão da PA.",
+   "armadilha": "Fazer r = 7 − 3 = 4 e chegar a 8 + 2 + 4 = 14, a alternativa D: de y₁ a y₅ há 4 razões, então 4 × r = 4 e r = 1; a soma certa é 8 + 2 + 1 = 11.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x₁ + q + r.",
@@ -530,11 +530,11 @@
   ],
   "quadro": [
    {
-    "linha": "7 = 3 + 4r",
+    "linha": "7 = 3 + 4 × r",
     "nota": "y₅ = y₁ + 4r"
    },
    {
-    "linha": "4r = 4",
+    "linha": "4 × r = 4",
     "nota": "passa o 3"
    },
    {
@@ -546,6 +546,10 @@
     "nota": "y₁ = 3"
    },
    {
+    "linha": "y₂ = 3 + 1 = 4",
+    "nota": "y₂ = y₁ + r"
+   },
+   {
     "linha": "x₂ = 2⁴ = 16",
     "nota": "y₂ = 4"
    },
@@ -554,12 +558,8 @@
     "nota": "razão da PG"
    },
    {
-    "linha": "x₁ + q + r = 8 + 2 + 1",
-    "nota": "substitui"
-   },
-   {
-    "linha": "x₁ + q + r = 11",
-    "nota": "soma"
+    "linha": "x₁ + q + r = 8 + 2 + 1 = 11",
+    "nota": "soma pedida"
    }
   ],
   "visual": null,
@@ -572,7 +572,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4636f3d2": {
   "n": "46",
@@ -599,37 +602,37 @@
    "passos": [
     {
      "faz": "Descubra a regra",
-     "conta": "2², 3², 5², 7², 11²",
-     "porque": "As bases são os primos em ordem crescente.",
+     "conta": "4 = 2² | 9 = 3² | 25 = 5² | 49 = 7² | 121 = 11²",
+     "porque": "As bases 2, 3, 5, 7, 11 são os números primos (maiores que 1 e divisíveis só por 1 e por eles mesmos) em ordem crescente: a lista é a dos quadrados dos primos.",
      "tipo": "localizar"
     },
     {
      "faz": "Liste os primos até o nono",
      "conta": "2, 3, 5, 7, 11, 13, 17, 19, 23",
-     "porque": "O oitavo é 19 e o nono é 23.",
+     "porque": "Depois do 11, 12, 14, 15 = 3 × 5, 16, 18, 20, 21 = 3 × 7 e 22 não são primos. O oitavo primo é 19 e o nono é 23.",
      "tipo": "localizar"
     },
     {
      "faz": "Eleve ao quadrado",
      "conta": "19² = 361 | 23² = 529",
-     "porque": "Oitavo e nono números da lista.",
+     "porque": "19² e 23² são o oitavo e o nono números da lista.",
      "tipo": "calcular"
     },
     {
      "faz": "Some e conclua",
-     "conta": "361 + 529 = 890 → alternativa C",
-     "porque": "É a soma pedida.",
+     "conta": "361 + 529 = 890",
+     "porque": "É a soma do oitavo com o nono número: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 890.",
    "checagem": "A lista completa até o nono: 4, 9, 25, 49, 121, 169, 289, 361, 529.",
    "erradas": {
-    "A": "790 não confere: 790 − 361 = 429, que não é quadrado perfeito, e o nono número tem de ser o quadrado de um primo.",
-    "B": "970 troca a ordem dos algarismos de 890.",
-    "D": "980 não confere: 980 − 361 = 619, que não é quadrado perfeito, e o nono número tem de ser o quadrado de um primo."
+    "A": "O oitavo e o nono primos são 19 e 23: 19² + 23² = 361 + 529 = 890, não 790.",
+    "B": "O oitavo e o nono primos são 19 e 23: 19² + 23² = 361 + 529 = 890, não 970.",
+    "D": "O oitavo e o nono primos são 19 e 23: 19² + 23² = 361 + 529 = 890, não 980."
    },
-   "armadilha": "Incluir um número que não é primo (como 9, 15 ou 21) na lista das bases.",
+   "armadilha": "Trocar o 19 pelo 21 na lista dos primos: 21² + 23² = 441 + 529 = 970 (alternativa B). Mas 21 = 3 × 7 não é primo; o oitavo primo é 19, o nono é 23, e a soma é 361 + 529 = 890.",
    "alerta": "",
    "essencial": {
     "pede": "A soma do oitavo com o nono número da lista.",
@@ -644,14 +647,6 @@
    }
   ],
   "quadro": [
-   {
-    "linha": "4, 9, 25, 49, 121 = 2², 3², 5², 7², 11²",
-    "nota": "quadrados dos primos"
-   },
-   {
-    "linha": "primos: 2, 3, 5, 7, 11, 13, 17, 19, 23",
-    "nota": "até o nono"
-   },
    {
     "linha": "19² = 361",
     "nota": "oitavo número"
@@ -675,7 +670,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P372f7983": {
   "n": "54",
@@ -689,7 +687,7 @@
    "antes": {
     "texto": "No triângulo equilátero, o centro da circunferência circunscrita fica a dois terços da altura, a partir do vértice. A altura é lado × √3/2. O raio da circunferência circunscrita é, então, (2/3) × lado × √3/2 = lado × √3/3.",
     "formulas": [
-     "altura = L × √3/2",
+     "altura = (L × √3)/2",
      "raio circunscrito = (2/3) × altura",
      "área do círculo = π × R²"
     ],
@@ -708,26 +706,26 @@
    "passos": [
     {
      "faz": "Calcule a altura",
-     "conta": "12 × √3/2 = 6√3 m",
-     "porque": "Altura do equilátero.",
+     "conta": "(12 × √3)/2 = 6√3 m",
+     "porque": "Equilátero tem os três lados iguais, aqui 12 m (enunciado). A altura corta o triângulo em dois triângulos retângulos de hipotenusa 12 e cateto 6; por Pitágoras, h² = 12² − 6² = 108, e h = 6√3, o mesmo que (L × √3)/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o raio",
      "conta": "(2/3) × 6√3 = 4√3 m",
-     "porque": "Distância do centro a cada vértice.",
+     "porque": "A circunferência que circunscreve o triângulo passa pelos três vértices; no equilátero, o centro dela é o encontro das alturas e fica a 2/3 da altura a partir de cada vértice. O raio R vai do centro até um vértice.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área",
      "conta": "π × (4√3)² = π × 16 × 3 = 48π m²",
-     "porque": "(4√3)² = 48.",
+     "porque": "A área do círculo é π × R². (4√3)² = 4² × (√3)² = 16 × 3 = 48.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "48π → alternativa D",
-     "porque": "Área do círculo circunscrito.",
+     "conta": "",
+     "porque": "A área do círculo circunscrito é 48π m²: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -735,10 +733,10 @@
    "checagem": "Pela lei dos senos: lado/sen 60° = 2R → 12/(√3/2) = 24/√3 = 8√3 = 2R → R = 4√3.",
    "erradas": {
     "A": "12π é a área do círculo inscrito (raio 2√3, um terço da altura), não do circunscrito.",
-    "B": "Quem marca B faz Pitágoras no triângulo centro, ponto médio e vértice, mas subtrai: R² = 6² − (2√3)² = 24. R é a hipotenusa: R² = 6² + (2√3)² = 48.",
-    "C": "Quem marca C usa como raio a metade do lado, 6 m: π · 6² = 36π. O raio da circunscrita vai do centro ao vértice e mede 4√3 m, mais que 6 m."
+    "B": "24π sai de errar o Pitágoras no triângulo formado pelo centro, o ponto médio de um lado e um vértice: subtraindo, R² = 6² − (2√3)² = 36 − 12 = 24. O raio R é a hipotenusa desse triângulo, então se soma: R² = 6² + (2√3)² = 48.",
+    "C": "36π sai de usar como raio a metade do lado, 6 m: π × 6² = 36π. O raio da circunferência circunscrita vai do centro até um vértice e mede 4√3 ≈ 6,9 m, mais que 6 m."
    },
-   "armadilha": "Usar um terço da altura (raio da circunferência inscrita) em vez de dois terços.",
+   "armadilha": "Usar um terço da altura, raio 2√3 (o da circunferência inscrita), e chegar a π × (2√3)² = 12π (alternativa A): a circunscrita passa pelos vértices, e o raio é dois terços da altura, 4√3.",
    "alerta": "",
    "essencial": {
     "pede": "A área do círculo circunscrito ao triângulo equilátero.",
@@ -754,32 +752,16 @@
   ],
   "quadro": [
    {
-    "linha": "h = (12√3)/2",
+    "linha": "(12 × √3)/2 = 6√3 m",
     "nota": "altura do equilátero"
    },
    {
-    "linha": "h = 6√3 m",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "R = (2/3) × 6√3",
+    "linha": "(2/3) × 6√3 = 4√3 m",
     "nota": "dois terços da altura"
    },
    {
-    "linha": "R = 4√3 m",
-    "nota": "multiplica"
-   },
-   {
-    "linha": "A = π × (4√3)²",
+    "linha": "π × (4√3)² = π × 16 × 3 = 48π m²",
     "nota": "área do círculo"
-   },
-   {
-    "linha": "A = π × 16 × 3",
-    "nota": "eleva ao quadrado"
-   },
-   {
-    "linha": "A = 48π m²",
-    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -792,7 +774,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0021"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pee6b74cf": {
   "n": "47",
@@ -806,8 +791,8 @@
    "antes": {
     "texto": "No hexágono regular, os 6 ângulos centrais dividem a volta completa: n = 360°/6 = 60°. Cada ângulo interno mede m = (6 − 2) × 180°/6 = 120°. Então m + n = 180° e m − n = 60°. A expressão é cos² (180°) + sen² (60°): os ângulos são diferentes, e por isso não vale a identidade sen² x + cos² x = 1.",
     "formulas": [
-     "ângulo central = 360°/n",
-     "ângulo interno = (n − 2) × 180°/n",
+     "ângulo central do polígono regular de L lados = 360°/L",
+     "ângulo interno = (L − 2) × 180°/L",
      "cos 180° = −1",
      "sen 60° = √3/2"
     ],
@@ -826,26 +811,26 @@
    "passos": [
     {
      "faz": "Ache n e m",
-     "conta": "n = 360/6 = 60° | m = 4 × 180/6 = 120°",
-     "porque": "Hexágono regular.",
+     "conta": "n = 360°/6 = 60° | m = (6 − 2) × 180°/6 = 120°",
+     "porque": "Ângulo central: os 6 ângulos centrais do hexágono regular são iguais e completam a volta, 360°. Ângulo interno: a soma dos ângulos internos de um polígono de 6 lados é (6 − 2) × 180° = 720°, dividida igualmente entre os 6 ângulos.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache os ângulos da expressão",
      "conta": "m + n = 180° | m − n = 60°",
-     "porque": "Soma e diferença.",
+     "porque": "A expressão pede cos² (m + n) e sen² (m − n): some e subtraia os dois ângulos.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule os quadrados",
      "conta": "cos² 180° = (−1)² = 1 | sen² 60° = (√3/2)² = 3/4",
-     "porque": "Valores conhecidos.",
+     "porque": "cos² x quer dizer (cos x)². Valores de tabela: cos 180° = −1 e sen 60° = √3/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Some e conclua",
-     "conta": "1 + 0,75 = 1,75 → alternativa C",
-     "porque": "Valor da expressão.",
+     "conta": "1 + 3/4 = 1,75",
+     "porque": "Somando os dois termos sai 1,75: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -856,7 +841,7 @@
     "B": "2,00 exigiria sen² (m − n) = 1, isto é, m − n = 90°, e m − n = 60°.",
     "D": "1,00 sai de aplicar sen² x + cos² x = 1, que só vale quando o ângulo é o mesmo nos dois termos; aqui são 180° e 60°."
    },
-   "armadilha": "A expressão tem cara de sen² + cos² = 1, mas os ângulos são diferentes.",
+   "armadilha": "A expressão tem cara de sen² x + cos² x = 1, e quem aplica a identidade marca a alternativa D (1,00). Os ângulos são diferentes, 180° e 60°: a soma é 1 + 3/4 = 1,75.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de cos² (m + n) + sen² (m − n).",
@@ -876,7 +861,7 @@
     "nota": "ângulo central"
    },
    {
-    "linha": "m = (4 × 180°)/6 = 120°",
+    "linha": "m = (6 − 2) × 180°/6 = 120°",
     "nota": "ângulo interno"
    },
    {
@@ -896,11 +881,7 @@
     "nota": "sen 60° = √3/2"
    },
    {
-    "linha": "1 + 3/4 = 1 + 0,75",
-    "nota": "em decimal"
-   },
-   {
-    "linha": "1 + 0,75 = 1,75",
+    "linha": "1 + 3/4 = 1,75",
     "nota": "soma"
    }
   ],
@@ -914,7 +895,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3f580d08": {
   "n": "57",
@@ -941,27 +925,21 @@
    "pista": "Quanto medem os dois ângulos entre as diagonais? Que ângulo a diagonal faz com o lado maior?",
    "passos": [
     {
-     "faz": "Ache os ângulos",
-     "conta": "θ + 2θ = 180° → θ = 60° e 120°",
-     "porque": "São suplementares, na razão 1 para 2.",
+     "faz": "Ache os ângulos entre as diagonais",
+     "conta": "θ + 2θ = 180° → 3θ = 180° → θ = 60° | 2θ = 120°",
+     "porque": "As diagonais se cruzam e formam ângulos vizinhos que somam 180° (suplementares: juntos fazem meia-volta). Razão 1/2 entre eles: o maior é o dobro do menor.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o ângulo da diagonal com o lado maior",
      "conta": "(180° − 120°)/2 = 30°",
-     "porque": "Triângulo isósceles com ângulo de 120° no centro.",
+     "porque": "As diagonais de um retângulo são iguais e se cortam ao meio, então o triângulo formado pelo centro e pelas pontas do lado maior tem dois lados iguais (isósceles) e dois ângulos iguais. De frente para o lado maior fica o ângulo maior, 120°; os dois ângulos iguais somam 180° − 120°.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a razão",
+     "faz": "Calcule a razão entre os lados",
      "conta": "lado menor/lado maior = tg 30° = √3/3",
-     "porque": "Triângulo retângulo de catetos iguais aos lados.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "√3/3 → alternativa D",
-     "porque": "Razão entre os lados.",
+     "porque": "O lado menor, o lado maior e uma diagonal formam um triângulo retângulo (canto do retângulo). Nele o lado menor é o cateto oposto ao ângulo de 30° e o lado maior é o adjacente (catetos são os dois lados que formam o ângulo reto). Tangente = cateto oposto/cateto adjacente, e tg 30° = √3/3 (ângulo notável): alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -972,7 +950,7 @@
     "B": "1/3 ≈ 0,33 corresponderia a um ângulo de cerca de 18° entre a diagonal e o lado maior, e ele mede 30°.",
     "C": "√2/2 ≈ 0,71 corresponderia a um ângulo de cerca de 35°, e ele mede 30°."
    },
-   "armadilha": "A razão 1/2 é dos ângulos; a dos lados passa pela tangente.",
+   "armadilha": "Repetir a razão 1/2 dos ângulos como razão dos lados leva à alternativa A. A razão dos lados passa pela tangente: lado menor/lado maior = tg 30° = √3/3.",
    "alerta": "As alternativas foram lidas no print: A) 1/2; B) 1/3; C) √2/2; D) √3/3.",
    "essencial": {
     "pede": "A razão entre o menor e o maior lado do retângulo.",
@@ -992,10 +970,6 @@
     "nota": "suplementares"
    },
    {
-    "linha": "3θ = 180°",
-    "nota": "junta os termos"
-   },
-   {
     "linha": "θ = 60°",
     "nota": "divide por 3"
    },
@@ -1008,12 +982,8 @@
     "nota": "isósceles"
    },
    {
-    "linha": "menor/maior = tg 30°",
-    "nota": "triângulo retângulo"
-   },
-   {
-    "linha": "tg 30° = √3/3",
-    "nota": "valor conhecido"
+    "linha": "lado menor/lado maior = tg 30° = √3/3",
+    "nota": "tangente"
    }
   ],
   "visual": null,
@@ -1026,7 +996,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0025"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4555c985": {
   "n": "45",
@@ -1052,21 +1025,27 @@
    "pista": "Onde fica o centro, olhando P e Q?",
    "passos": [
     {
+     "faz": "Ache onde fica o centro",
+     "conta": "centro = (0, k)",
+     "porque": "P(−1, 0) e Q(1, 0) ficam à mesma distância do centro (as duas distâncias são o raio). Os pontos à mesma distância de P e de Q formam o eixo y (a mediatriz de PQ), então o centro tem x = 0.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Ache k",
-     "conta": "1 + k² = (2 − k)² → 1 + k² = 4 − 4k + k² → k = 3/4",
-     "porque": "Distância a P igual à distância a M.",
+     "conta": "1 + k² = (2 − k)² → 1 + k² = 4 − 4k + k² → 4k = 3 → k = 3/4",
+     "porque": "Distância² = (diferença dos x)² + (diferença dos y)², por Pitágoras. Do centro a P(−1, 0): (0 + 1)² + (k − 0)² = 1 + k²; a M(0, 2): (2 − k)². As duas são o raio²; o k² cancela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Raio²",
-     "conta": "R² = 1 + 9/16 = 25/16",
-     "porque": "Distância do centro a P.",
+     "faz": "Ache o raio²",
+     "conta": "R² = 1 + (3/4)² = 1 + 9/16 = 25/16",
+     "porque": "Distância² do centro (0, 3/4) a P: 1 + k² com k = 3/4.",
      "tipo": "calcular"
     },
     {
-     "faz": "Equação",
-     "conta": "x² + (y − 3/4)² = 25/16 → x² + y² − 3y/2 − 1 = 0 → 2x² + 2y² − 3y − 2 = 0 → alternativa D",
-     "porque": "Expanda e multiplique por 2.",
+     "faz": "Escreva e expanda a equação",
+     "conta": "x² + (y − 3/4)² = 25/16 → x² + y² − 3y/2 − 1 = 0 → 2x² + 2y² − 3y − 2 = 0",
+     "porque": "Circunferência de centro (a, b) e raio R: (x − a)² + (y − b)² = R², aqui com a = 0 e b = 3/4. (y − 3/4)² = y² − 3y/2 + 9/16 e 9/16 − 25/16 = −1; multiplicando por 2, sai a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1093,11 +1072,11 @@
   ],
   "quadro": [
    {
-    "linha": "1 + k² = (2 − k)² → 1 + k² = 4 − 4k + k² → k = 3/4",
+    "linha": "1 + k² = (2 − k)² → 1 + k² = 4 − 4k + k² → 4k = 3 → k = 3/4",
     "nota": "Ache k"
    },
    {
-    "linha": "R² = 1 + 9/16 = 25/16",
+    "linha": "R² = 1 + (3/4)² = 1 + 9/16 = 25/16",
     "nota": "Raio²"
    },
    {
@@ -1115,7 +1094,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0032"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P14e1ed32": {
   "n": "59",
@@ -1136,38 +1118,38 @@
    "pista": "Quantos números de 4 dígitos distintos existem no total?",
    "passos": [
     {
-     "faz": "Total",
+     "faz": "Conte todos os números de 4 algarismos distintos",
      "conta": "9 × 9 × 8 × 7 = 4 536",
-     "porque": "Milhar de 1 a 9; os outros sem repetir.",
+     "porque": "Milhar: 9 opções (1 a 9; o 0 não pode começar o número). Centena: 9 (de 0 a 9, menos o algarismo do milhar). Dezena: 8. Unidade: 7. Cada escolha combina com todas as outras (princípio multiplicativo), então as opções se multiplicam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Começam com 1",
+     "faz": "Tire os que começam com 1",
      "conta": "9 × 8 × 7 = 504",
-     "porque": "Todos menores que 2 500.",
+     "porque": "Todos ficam abaixo de 2 000. Com o 1 fixo no milhar: centena 9 opções (0 a 9 menos o 1), dezena 8, unidade 7.",
      "tipo": "calcular"
     },
     {
-     "faz": "Começam com 2 e centena 0, 1, 3 ou 4",
+     "faz": "Tire os que começam com 2 e centena 0, 1, 3 ou 4",
      "conta": "4 × 8 × 7 = 224",
-     "porque": "Abaixo de 2 500 (o 2 já está usado).",
+     "porque": "Com milhar 2, fica abaixo de 2 500 quem tem centena menor que 5: 0, 1, 3 ou 4 (o 2 já foi usado), 4 opções; dezena 8, unidade 7. Com centena 5 a 9 o número passa de 2 500 (o menor é 2 501); o próprio 2 500 repete o 0 e não entra.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
-     "conta": "4 536 − 504 − 224 = 3 808 → alternativa B",
-     "porque": "Maiores que 2 500.",
+     "conta": "4 536 − 504 − 224 = 3 808",
+     "porque": "Sobram os maiores que 2 500: 3 808, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3808.",
    "checagem": "Contando direto: milhar de 3 a 9: 7 × 9 × 8 × 7 = 3 528; milhar 2 com centena 5 a 9: 5 × 8 × 7 = 280; 3 528 + 280 = 3 808.",
    "erradas": {
-    "A": "3917 não confere: o total 4 536 menos os 728 que não passam de 2 500 dá 3 808.",
+    "A": "3 917 não confere: fixados milhar e centena, dezena e unidade têm sempre 8 × 7 = 56 escolhas, então a resposta é múltiplo de 56 (3 808 = 56 × 68), e 3 917 nem é par. O engano mais comum, tirar todos os que começam com 2, dá 3 528.",
     "C": "3528 são só os que começam com 3 a 9; faltam os que começam com 25 a 29 (280).",
-    "D": "3712 não confere: 4 536 − 504 − 224 = 3 808."
+    "D": "3 712 não confere: a resposta é múltiplo de 56 (8 × 7 escolhas de dezena e unidade para cada milhar e centena), e 3 712/56 não dá inteiro. O engano mais comum, tirar todos os que começam com 2, dá 3 528."
    },
-   "armadilha": "Tirar todos os que começam com 2: os de 2 503 em diante passam de 2 500.",
+   "armadilha": "Tirar todos os que começam com 2: 4 536 − 504 − 504 = 3 528, alternativa C. Os de milhar 2 e centena 5 a 9 (de 2 501 em diante) passam de 2 500 e contam.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos números maiores que 2500 com 4 dígitos distintos.",
@@ -1187,16 +1169,16 @@
     "nota": "total"
    },
    {
-    "linha": "504",
-    "nota": "início 1"
+    "linha": "9 × 8 × 7 = 504",
+    "nota": "começam com 1"
    },
    {
-    "linha": "224",
-    "nota": "início 20 a 24"
+    "linha": "4 × 8 × 7 = 224",
+    "nota": "começam com 20 a 24"
    },
    {
-    "linha": "3 808",
-    "nota": "resultado"
+    "linha": "4 536 − 504 − 224 = 3 808",
+    "nota": "maiores que 2 500"
    }
   ],
   "visual": null,
@@ -1209,7 +1191,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfd932bf8": {
   "n": "56",
@@ -1231,20 +1216,20 @@
    "passos": [
     {
      "faz": "Cofatores",
-     "conta": "1 × det[[−cos x, 1], [sen x, 0]] + 1 × det[[sen x, −cos x], [cos x, sen x]] = (0 − sen x) + (sen² x + cos² x)",
-     "porque": "Sinais + − +.",
+     "conta": "det M = 1 × [(−cos x) × 0 − 1 × sen x] + 1 × [sen x × sen x − (−cos x) × cos x] = −sen x + sen² x + cos² x",
+     "porque": "M tem linhas (sen x, −cos x, 1), (cos x, sen x, 0) e (1, 0, 1). Laplace na 3ª linha: cada elemento vezes o 2 × 2 que sobra ao riscar sua linha e sua coluna; o 0 apaga um termo, e as posições (3, 1) e (3, 3) têm sinal + porque 3 + 1 e 3 + 3 são pares.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique",
-     "conta": "det M = 1 − sen x = 0 → sen x = 1",
-     "porque": "Identidade fundamental.",
+     "conta": "det M = −sen x + 1 | 1 − sen x = 0 → sen x = 1",
+     "porque": "Identidade fundamental: sen² x + cos² x = 1 para todo x. Igualando o determinante a zero, sen x passa para o outro lado.",
      "tipo": "calcular"
     },
     {
      "faz": "Soluções",
-     "conta": "x = π/2 + 2kπ → alternativa A",
-     "porque": "Seno 1 só em π/2 a cada volta.",
+     "conta": "x = π/2 + 2kπ",
+     "porque": "No ciclo trigonométrico o seno vale 1 só no ponto π/2 (90°). Uma volta completa mede 2π (360°), e a cada volta o seno se repete: somando 2kπ, com k inteiro, saem todas as soluções. Alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1271,16 +1256,16 @@
   ],
   "quadro": [
    {
-    "linha": "−sen x + sen² x + cos² x",
-    "nota": "expansão"
+    "linha": "det M = 1 × [(−cos x) × 0 − 1 × sen x] + 1 × [sen x × sen x − (−cos x) × cos x] = −sen x + sen² x + cos² x",
+    "nota": "Laplace na 3ª linha"
    },
    {
-    "linha": "1 − sen x = 0",
-    "nota": "equação"
+    "linha": "1 − sen x = 0 → sen x = 1",
+    "nota": "det M = 0"
    },
    {
-    "linha": "π/2 + 2kπ",
-    "nota": "soluções"
+    "linha": "x = π/2 + 2kπ",
+    "nota": "uma volta = 2π"
    }
   ],
   "visual": null,
@@ -1293,7 +1278,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P19239604": {
   "n": "42",
@@ -1315,35 +1303,35 @@
    "passos": [
     {
      "faz": "Ache k",
-     "conta": "P(1) = 1 + 1 + 1 + 1 + 1 + k = 0 → k = −5",
-     "porque": "Teorema do resto.",
+     "conta": "P(1) = 1 + 1 + 1 + 1 + 1 + k → 5 + k = 0 → k = −5",
+     "porque": "Divisível por x − 1 quer dizer resto zero. Pelo teorema do resto, esse resto é P(1), o valor de P no número que zera x − 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "P(2) e P(−2)",
+     "faz": "Calcule P(2) e P(−2)",
      "conta": "P(2) = 32 + 16 + 8 + 4 + 2 − 5 = 57 | P(−2) = −32 + 16 − 8 + 4 − 2 − 5 = −27",
-     "porque": "Substitua.",
+     "porque": "Com k = −5, troque x por 2 e por −2. Potência par de −2 fica positiva (16 e 4); ímpar fica negativa (−32 e −8).",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "57 − 27 = 30 → alternativa B",
-     "porque": "Soma.",
+     "conta": "P(2) + P(−2) = 57 + (−27) → 30",
+     "porque": "A questão pede a soma dos dois valores: 30, a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 30.",
    "checagem": "Por Ruffini, P(x) = (x − 1)(x⁴ + 2x³ + 3x² + 4x + 5). P(2) = 1 × 57 = 57 e P(−2) = (−3) × 9 = −27. Soma 30.",
    "erradas": {
-    "A": "10 não confere: P(2) + P(−2) = 2(16 + 4) + 2(−5) = 30.",
-    "C": "20 não confere: P(2) + P(−2) = 30.",
-    "D": "40 esquece o 2k = −10 na soma."
+    "A": "Com k = −5, P(2) + P(−2) = 57 + (−27) = 30, e não 10.",
+    "C": "Com k = −5, P(2) + P(−2) = 57 + (−27) = 30, e não 20.",
+    "D": "40 sai de calcular P(2) e P(−2) sem o k: 62 + (−22) = 40. Com k = −5 em cada um, a soma perde 10 e dá 30."
    },
-   "armadilha": "Usar k = 5 (sinal trocado).",
+   "armadilha": "Calcular P(2) e P(−2) sem o k = −5 dá 62 + (−22) = 40, a alternativa D: com o k, 57 + (−27) = 30.",
    "alerta": "",
    "essencial": {
     "pede": "P(2) + P(−2).",
-    "chave": "k = −5; 57 − 27 = 30.",
+    "chave": "k = −5 | 57 − 27 = 30.",
     "cuidado": "P(1) = 0 dá k."
    }
   },
@@ -1355,16 +1343,20 @@
   ],
   "quadro": [
    {
-    "linha": "P(1) = 1 + 1 + 1 + 1 + 1 + k = 0 → k = −5",
-    "nota": "Ache k"
+    "linha": "k = −5",
+    "nota": "P(1) = 0"
    },
    {
-    "linha": "P(2) = 32 + 16 + 8 + 4 + 2 − 5 = 57 | P(−2) = −32 + 16 − 8 + 4 − 2 − 5 = −27",
-    "nota": "P(2) e P(−2)"
+    "linha": "P(2) = 32 + 16 + 8 + 4 + 2 − 5 = 57",
+    "nota": "P(2)"
    },
    {
-    "linha": "57 − 27 = 30",
-    "nota": "Some"
+    "linha": "P(−2) = −32 + 16 − 8 + 4 − 2 − 5 = −27",
+    "nota": "P(−2)"
+   },
+   {
+    "linha": "30",
+    "nota": "soma"
    }
   ],
   "visual": null,
@@ -1377,7 +1369,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9a461e6b": {
   "n": "50",
@@ -1398,32 +1393,44 @@
    "pista": "Quanto valem P(1) e P(−1)?",
    "passos": [
     {
-     "faz": "Valores",
-     "conta": "P(1) = (−2)³ + (−1)² = −7 | P(−1) = (−4)³ + (−3)² = −55",
-     "porque": "Substitua.",
+     "faz": "Escreva a divisão com o resto ax + b",
+     "conta": "P(x) = (x + 1)(x − 1) × Q(x) + ax + b",
+     "porque": "Dividendo = divisor × quociente + resto; Q(x) é o quociente. O divisor tem grau 2, então o resto tem grau menor que 2: ax + b. Em x = 1 e x = −1 o divisor vale 0, e P fica igual ao resto.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Calcule P(1) e P(−1)",
+     "conta": "P(1) = (1 − 3)³ + (1 − 2)² → −8 + 1 → −7 | P(−1) = (−1 − 3)³ + (−1 − 2)² → −64 + 9 → −55",
+     "porque": "Troque x por 1 e por −1. Expoente ímpar mantém o sinal: (−4)³ = −64; expoente par deixa positivo: (−3)² = 9.",
      "tipo": "calcular"
     },
     {
-     "faz": "Sistema",
-     "conta": "a + b = −7 e −a + b = −55 → b = −31, a = 24",
-     "porque": "Some e subtraia.",
+     "faz": "Monte o sistema",
+     "conta": "a + b = −7 | −a + b = −55",
+     "porque": "Em x = 1 o resto vale a + b; em x = −1 vale −a + b. Cada um é igual ao valor de P ali.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Resolva o sistema",
+     "conta": "2b = −62 → b = −31 | a = −7 − (−31) → a = 24",
+     "porque": "Somando as duas equações o a some: 2b = −7 + (−55). Depois volte em a + b = −7.",
      "tipo": "calcular"
     },
     {
-     "faz": "a² − b²",
-     "conta": "576 − 961 = −385 → alternativa A",
-     "porque": "Diferença de quadrados.",
+     "faz": "Calcule a² − b²",
+     "conta": "24² − (−31)² → 576 − 961 → −385",
+     "porque": "Troque a por 24 e b por −31; o quadrado de −31 é positivo, 961.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — –385.",
    "checagem": "Teste R(x) = 24x − 31: R(1) = −7 = P(1) e R(−1) = −55 = P(−1). Confere.",
    "erradas": {
-    "B": "−399 não confere: (a + b)(a − b) = (−7)(55) = −385.",
-    "C": "−388 não confere: a² − b² = −385.",
-    "D": "−397 não confere: a² − b² = −385."
+    "B": "Com a = 24 e b = −31, que saem de P(1) = −7 e P(−1) = −55, a² − b² = 576 − 961 = −385, e não −399.",
+    "C": "Com a = 24 e b = −31, que saem de P(1) = −7 e P(−1) = −55, a² − b² = 576 − 961 = −385, e não −388.",
+    "D": "Com a = 24 e b = −31, que saem de P(1) = −7 e P(−1) = −55, a² − b² = 576 − 961 = −385, e não −397."
    },
-   "armadilha": "Errar o sinal de (−4)³ = −64.",
+   "armadilha": "Errar o sinal de (−4)³ e usar +64: P(−1) vira 73 e a² − b² dá 511, que nem está nas alternativas. Expoente ímpar mantém o sinal: (−4)³ = −64, e a² − b² = −385.",
    "alerta": "",
    "essencial": {
     "pede": "a² − b².",
@@ -1439,16 +1446,12 @@
   ],
   "quadro": [
    {
-    "linha": "P(1) = (−2)³ + (−1)² = −7 | P(−1) = (−4)³ + (−3)² = −55",
-    "nota": "Valores"
+    "linha": "a + b = −7",
+    "nota": "em x = 1"
    },
    {
-    "linha": "a + b = −7 e −a + b = −55 → b = −31, a = 24",
-    "nota": "Sistema"
-   },
-   {
-    "linha": "576 − 961 = −385",
-    "nota": "a² − b²"
+    "linha": "−a + b = −55",
+    "nota": "em x = −1"
    }
   ],
   "visual": null,
@@ -1461,7 +1464,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pae16f57e": {
   "n": "49",
@@ -1476,13 +1482,13 @@
     "texto": "Com fatorial e potência, o jeito mais limpo de comparar dois termos seguidos é dividir um pelo outro: quase tudo se cancela. A desigualdade b(n+1) > b(n) vira razão maior que 1, que vira uma inequação do 2º grau em n. A pergunta é o maior n que ainda satisfaz essa inequação.",
     "formulas": [
      "b(n+1) > b(n) ⇔ b(n+1)/b(n) > 1 (termos positivos)",
-     "(n + 1)! = (n + 1) · n!",
-     "5^(n+1) = 5 · 5^n"
+     "(n + 1)! = (n + 1) × n!",
+     "5^(n+1) = 5 × 5^n"
     ],
     "simbolos": [
      [
       "n!",
-      "fatorial: 1 · 2 · 3 · ... · n"
+      "fatorial: 1 × 2 × 3 × ... × n"
      ],
      [
       "bn",
@@ -1498,8 +1504,8 @@
    "passos": [
     {
      "faz": "Monte a razão entre termos seguidos",
-     "conta": "b(n+1)/b(n) = [(2n + 3) · 5^(n+1) / (n + 1)!] · [n! / ((2n + 1) · 5^n)] → b(n+1)/b(n) = (5(2n + 3))/((n + 1)(2n + 1))",
-     "porque": "5^(n+1) dividido por 5^n sobra 5, e n! dividido por (n + 1)! sobra 1/(n + 1). Como os termos são positivos, comparar com 1 equivale a comparar os termos.",
+     "conta": "b(n+1)/b(n) = [((2n + 3) × 5^(n+1))/(n + 1)!] × [n!/((2n + 1) × 5^n)] → b(n+1)/b(n) = (5(2n + 3))/((n + 1)(2n + 1))",
+     "porque": "A fórmula dada é bn = ((2n + 1) × 5^n)/n!, em que n! (fatorial) é o produto 1 × 2 × ... × n. Para b(n+1), troque n por n + 1: 2(n + 1) + 1 = 2n + 3, 5^(n+1) e (n + 1)!. Como 5^(n+1) = 5 × 5^n e (n + 1)! = (n + 1) × n!, sobra 5 em cima e (n + 1) embaixo. Os termos são positivos, então b(n+1) > b(n) é o mesmo que a razão ser maior que 1.",
      "tipo": "calcular"
     },
     {
@@ -1510,31 +1516,30 @@
     },
     {
      "faz": "Ache a raiz positiva",
-     "conta": "n = (7 + √161)/4 ≈ (7 + 12,69)/4 ≈ 4,92",
-     "porque": "A parábola 2n² − 7n − 14 é negativa entre as raízes; a raiz negativa não interessa, então vale n < 4,92.",
+     "conta": "Δ = (−7)² − 4 × 2 × (−14) = 49 + 112 = 161 | n = (7 + √161)/4 ≈ (7 + 12,69)/4 ≈ 4,92",
+     "porque": "Pela fórmula de Bhaskara, as raízes de 2n² − 7n − 14 = 0 são n = (7 ± √Δ)/(2 × 2), com Δ = b² − 4ac (a = 2, b = −7, c = −14). Como o número que multiplica n² é positivo, a expressão é negativa entre as raízes; a outra raiz é negativa, então vale n < 4,92.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste os naturais na fronteira",
-     "conta": "n = 4: 2 · 16 − 28 − 14 = −10 < 0 (vale) ; n = 5: 2 · 25 − 35 − 14 = 1 > 0 (não vale)",
+     "conta": "n = 4: 2 × 16 − 28 − 14 = −10 < 0 | n = 5: 2 × 25 − 35 − 14 = 1 > 0",
      "porque": "Conferir os dois naturais em volta da raiz evita erro de arredondamento.",
      "tipo": "comparar"
     },
     {
      "faz": "Responda o maior n",
-     "conta": "maior n com b(n+1) > b(n): n = 4 → alternativa C",
-     "porque": "Para n = 4 ainda há crescimento (b5 > b4); a partir de n = 5 a sequência passa a cair.",
+     "porque": "Para n = 4 ainda há crescimento (b5 > b4); a partir de n = 5 a sequência cai. O maior n é 4, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 4",
-   "checagem": "Calcule os termos: b4 = (9 · 625)/24 = 234,375, b5 = (11 · 3125)/120 ≈ 286,46 e b6 = (13 · 15625)/720 ≈ 282,12. Sobe de b4 para b5 e desce de b5 para b6.",
+   "checagem": "Calcule os termos: b4 = (9 × 625)/24 = 234,375, b5 = (11 × 3125)/120 ≈ 286,46 e b6 = (13 × 15625)/720 ≈ 282,12. Sobe de b4 para b5 e desce de b5 para b6.",
    "erradas": {
-    "A": "Quem marca A cancela (2n + 3) com (2n + 1) na razão, como se fossem iguais: sobra 5/(n + 1) > 1, ou seja, n < 4, e o maior natural vira 3.",
+    "A": "3 sai de cancelar (2n + 3) com (2n + 1) na razão, como se fossem iguais: sobra 5/(n + 1) > 1, ou seja, n < 4, e o maior natural vira 3. Mas 2n + 3 e 2n + 1 são diferentes e não se cancelam.",
     "B": "5 sai de responder a posição do maior termo, b5. A pergunta é o maior n com b(n+1) > b(n); para n = 5, b6 ≈ 282,12 < b5 ≈ 286,46.",
-    "D": "Quem marca D calcula termos até a sequência cair e responde 6, a posição do primeiro termo menor: b6 ≈ 282,12 < b5 ≈ 286,46. O pedido é o maior n com b(n+1) > b(n)."
+    "D": "6 sai de calcular os termos até a sequência cair e responder a posição do primeiro termo menor: b6 ≈ 282,12 < b5 ≈ 286,46. O pedido é o maior n com b(n+1) > b(n), e para n = 6 já vale b7 < b6."
    },
-   "armadilha": "O maior termo é b5, mas a pergunta é o maior n com b(n+1) > b(n), que é n = 4 (b5 > b4).",
+   "armadilha": "O maior termo é b5, e responder 5 leva à alternativa B; mas a pergunta é o maior n com b(n+1) > b(n), que é n = 4 (b5 > b4).",
    "alerta": "",
    "essencial": {
     "pede": "O maior natural n com b(n+1) > b(n).",
@@ -1554,20 +1559,20 @@
     "nota": "cancela 5^n e n!"
    },
    {
-    "linha": "10n + 15 > 2n² + 3n + 1",
-    "nota": "razão maior que 1"
-   },
-   {
     "linha": "2n² − 7n − 14 < 0",
     "nota": "tudo para um lado"
    },
    {
-    "linha": "n < (7 + √161)/4 ≈ 4,92",
+    "linha": "n = (7 + √161)/4 ≈ (7 + 12,69)/4 ≈ 4,92",
     "nota": "raiz positiva"
    },
    {
-    "linha": "n = 4: −10 < 0 ; n = 5: 1 > 0",
-    "nota": "maior natural: 4"
+    "linha": "n = 4: 2 × 16 − 28 − 14 = −10 < 0",
+    "nota": "ainda cresce"
+   },
+   {
+    "linha": "n = 5: 2 × 25 − 35 − 14 = 1 > 0",
+    "nota": "já cai: maior n é 4"
    }
   ],
   "visual": null,
@@ -1580,7 +1585,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd24a7c2a": {
   "n": "53",
@@ -1620,49 +1628,49 @@
    "passos": [
     {
      "faz": "Ache YM no triângulo XMY",
-     "conta": "YM² = 3² − 2² → YM² = 5 → YM = √5 → YZ = 2√5",
-     "porque": "XY = XZ = 3 cm, e a mediana XM = 2 cm é perpendicular a YZ. No triângulo XMY, retângulo em M, XY é a hipotenusa.",
+     "conta": "YM² = 3² − 2² → YM² = 5 → YM = √5 | YZ = 2 × √5 = 2√5",
+     "porque": "A mediatriz de YZ é a reta perpendicular a YZ pelo ponto médio M; a mediana de X é o segmento de X até M. Como a mediatriz contém a mediana, XM é perpendicular a YZ. Pitágoras no triângulo XMY, retângulo em M, com hipotenusa XY = 3: YM² = XY² − XM². YZ = 2 × YM porque M é o ponto médio.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área de XYZ pela base YZ",
-     "conta": "(2√5 · 2)/2 = 2√5",
-     "porque": "Base YZ = 2√5 cm e altura XM = 2 cm.",
+     "conta": "(2√5 × 2)/2 = 2√5",
+     "porque": "A área do triângulo é base × altura/2, com base YZ = 2√5 cm e altura XM = 2 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale à área pela base XY",
-     "conta": "(3 · ZP)/2 = 2√5 → ZP = (4√5)/3",
+     "conta": "(3 × ZP)/2 = 2√5 → 3 × ZP = 4√5 → ZP = (4√5)/3",
      "porque": "ZP é perpendicular à reta XY, então é a altura relativa ao lado XY. O 2 passa multiplicando e o 3 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache YP no triângulo PYZ",
-     "conta": "YP² = (2√5)² − ((4√5)/3)² → YP² = 20 − 80/9 = 100/9 → YP = 10/3",
-     "porque": "PYZ é retângulo em P e YZ é a hipotenusa. YP = 10/3 cm passa de XY = 3 cm: P fica além de X, por isso a questão fala da reta que contém XY.",
+     "conta": "YP² = (2√5)² − ((4√5)/3)² → YP² = 20 − 80/9 → YP² = 100/9 → YP = 10/3",
+     "porque": "PYZ é retângulo em P e YZ é a hipotenusa. (2√5)² = 4 × 5 = 20, ((4√5)/3)² = (16 × 5)/9 = 80/9, e 20 = 180/9. YP = 10/3 cm passa de XY = 3 cm: P fica além de X, por isso a questão fala da reta que contém XY.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área de PYZ",
-     "conta": "(1/2) · (10/3) · ((4√5)/3) = (20√5)/9",
+     "conta": "(1/2) × (10/3) × (4√5)/3 → (20√5)/9",
      "porque": "Os catetos YP e ZP formam o ângulo reto, então um é base e o outro é altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "(20√5)/9 cm² → alternativa B",
-     "porque": "É a área pedida, do triângulo PYZ, e não a de XYZ.",
+     "conta": "",
+     "porque": "A área do triângulo PYZ é (20√5)/9 cm²: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — a área do triângulo PYZ é (20√5)/9 cm²",
    "checagem": "Some as partes: PYZ = XYZ + XPZ. XP = YP − XY = 10/3 − 3 = 1/3 e a área de XPZ é (1/2) · (1/3) · ((4√5)/3) = (2√5)/9. Então 2√5 + (2√5)/9 = (20√5)/9. Fecha.",
    "erradas": {
-    "A": "Quem marca A tira a raiz de YP² = 100/9 só no numerador e usa YP = 10: (1/2) · 10 · (4√5)/3 = (20√5)/3. A raiz de 100/9 é 10/3.",
+    "A": "(20√5)/3 sai de tirar a raiz de YP² = 100/9 só no numerador e usar YP = 10: (1/2) × 10 × (4√5)/3 = (20√5)/3. A raiz de 100/9 é 10/3.",
     "C": "(20√3)/9 não confere: dá cerca de 3,85 cm², menos que a área de XYZ (2√5 ≈ 4,47 cm²), mas PYZ contém XYZ porque P fica além de X.",
     "D": "(20√3)/3 não confere: dá cerca de 11,5 cm², acima do máximo de 5 cm² para um triângulo retângulo de hipotenusa 2√5."
    },
-   "armadilha": "P não fica sobre o lado XY: YP = 10/3 cm é maior que XY = 3 cm, então P está no prolongamento, além de X.",
+   "armadilha": "Tirar a raiz de YP² = 100/9 só em cima e usar YP = 10: a área vira (20√5)/3, alternativa A. A raiz de 100/9 é 10/3, e a área é (20√5)/9.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo PYZ, retângulo em P.",
@@ -1678,15 +1686,15 @@
   ],
   "quadro": [
    {
-    "linha": "YM² = 3² − 2² = 5",
+    "linha": "YM² = 5",
     "nota": "Pitágoras no XMY"
    },
    {
-    "linha": "YZ = 2√5",
-    "nota": "YZ = 2 · YM"
+    "linha": "YZ = 2 × √5 = 2√5",
+    "nota": "M é o ponto médio"
    },
    {
-    "linha": "(3 · ZP)/2 = 2√5",
+    "linha": "(3 × ZP)/2 = 2√5",
     "nota": "área pela base XY"
    },
    {
@@ -1694,11 +1702,11 @@
     "nota": "isolar ZP"
    },
    {
-    "linha": "YP² = 20 − 80/9 = 100/9",
+    "linha": "YP² = 20 − 80/9",
     "nota": "Pitágoras no PYZ"
    },
    {
-    "linha": "área = (1/2) · (10/3) · ((4√5)/3) = (20√5)/9",
+    "linha": "(20√5)/9",
     "nota": "catetos como base e altura"
    }
   ],
@@ -1712,7 +1720,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P759edea3": {
   "n": "60",
@@ -1750,25 +1761,19 @@
     {
      "faz": "Calcule o volume do cubo",
      "conta": "V = 2³ → V = 8 cm³",
-     "porque": "P está dentro do cubo de aresta 2.",
+     "porque": "P está dentro do cubo de aresta 2. Volume do cubo = aresta³.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule um canto cortado",
      "conta": "((1 × 1)/2 × 1)/3 → (1/2)/3 = 1/6 cm³",
-     "porque": "A base é um triângulo retângulo de catetos 1 e 1, e a altura é a terceira aresta, 1 cm.",
+     "porque": "Os vértices de P são pontos médios, então cada canto cortado tem três arestas de 1 cm (metade de 2), perpendiculares entre si. É uma pirâmide: a base é o triângulo retângulo de catetos 1 e 1 e a altura é a terceira aresta, 1 cm. Volume da pirâmide = (área da base × altura)/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire os oito cantos",
-     "conta": "8 − 8 × 1/6 → 8 − 4/3 = 24/3 − 4/3 = 20/3 cm³",
-     "porque": "O cubo tem 8 vértices, e cada um perde um canto igual.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "20/3 cm³ → alternativa A",
-     "porque": "É o volume de P.",
+     "conta": "V = 8 − 8 × 1/6 → V = 8 − 4/3 → V = 24/3 − 4/3 → V = 20/3 cm³",
+     "porque": "O cubo tem 8 vértices, e cada um perde um canto igual: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1779,7 +1784,7 @@
     "C": "16/3 sai de usar como base do canto o quadrado 1 × 1 no lugar do triângulo: 8 − 8 × 1/3 = 16/3.",
     "D": "19/3 não confere: 8 − 19/3 = 5/3 cortados, ou 5/24 por canto, e cada canto mede 1/6 = 4/24 cm³."
    },
-   "armadilha": "A base do canto cortado é um triângulo (metade do quadrado 1 × 1): o canto vale 1/6, e não 1/3.",
+   "armadilha": "Tomar o quadrado 1 × 1 como base de cada canto dá 1/3 por canto e 8 − 8/3 = 16/3, a alternativa C. A base é o triângulo, metade do quadrado: o canto vale 1/6.",
    "alerta": "",
    "essencial": {
     "pede": "O volume do poliedro formado pelos pontos médios das arestas do cubo de aresta 2.",
@@ -1793,24 +1798,7 @@
     "ideia": "Pelo plano do meio, P fica dividido em duas metades iguais; cada metade é a metade do cubo (4) menos 4 cantos de 1/6, ou 4 − 2/3 = 10/3, e o dobro dá 20/3."
    }
   ],
-  "quadro": [
-   {
-    "linha": "V cubo = 2³ = 8",
-    "nota": "cubo inteiro"
-   },
-   {
-    "linha": "canto = ((1 × 1)/2 × 1)/3 = 1/6",
-    "nota": "pirâmide de cada vértice"
-   },
-   {
-    "linha": "8 − 8 × 1/6 = 8 − 4/3",
-    "nota": "tirar os oito cantos"
-   },
-   {
-    "linha": "= 20/3",
-    "nota": "volume de P"
-   }
-  ],
+  "quadro": [],
   "visual": null,
   "fontes": [],
   "aprovada": true,
@@ -1821,7 +1809,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3f1b7f43": {
   "n": "51",
@@ -1858,40 +1849,34 @@
     {
      "faz": "Escreva o ponto da reta y = x",
      "conta": "P = (t, t)",
-     "porque": "Na reta y = x, abscissa e ordenada são iguais.",
+     "porque": "Na reta y = x, a abscissa (x, a 1ª coordenada) e a ordenada (y, a 2ª) são iguais.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique a distância à reta x + 2y + 2 = 0",
      "conta": "|t + 2t + 2|/√5 = 3 → |3t + 2| = 3√5",
-     "porque": "Na fórmula, a = 1 e b = 2, então o denominador é √(1 + 4) = √5, que passa multiplicando.",
+     "porque": "A distância do ponto (x₀, y₀) à reta ax + by + c = 0 é |a × x₀ + b × y₀ + c|/√(a² + b²); o módulo |…| tira o sinal, porque distância não é negativa. A reta 2y + x + 2 = 0 tem a = 1, b = 2, c = 2; com o ponto (t, t), o denominador √(1 + 4) = √5 passa multiplicando o 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Abra o módulo nos dois casos",
      "conta": "3t + 2 = 3√5 → t1 = (−2 + 3√5)/3 | 3t + 2 = −3√5 → t2 = (−2 − 3√5)/3",
-     "porque": "Há um ponto de cada lado da reta, a 3 unidades dela.",
+     "porque": "|u| = 3√5 vale para u = 3√5 ou u = −3√5: há um ponto de cada lado da reta, a 3 unidades dela.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as coordenadas dos dois pontos",
      "conta": "2t1 + 2t2 → 2 × ((−2 + 3√5)/3 + (−2 − 3√5)/3) = 2 × (−4/3) = −8/3",
-     "porque": "Cada ponto tem soma de coordenadas 2t; as partes com √5 se cancelam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "−8/3 → alternativa D",
-     "porque": "É a soma das quatro coordenadas.",
+     "porque": "Cada ponto (t, t) tem soma de coordenadas t + t = 2t. Somando t1 e t2, +3√5 e −3√5 se cancelam e sobra (−2 − 2)/3 = −4/3. A soma das quatro coordenadas, −8/3, é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — −8/3",
    "checagem": "Pela simetria: os dois pontos ficam à mesma distância da reta, um de cada lado, então o ponto médio deles está na própria reta. Ele é o cruzamento de y = x com x + 2y + 2 = 0: 3t + 2 = 0, t = −2/3. As quatro coordenadas somam 4 × (−2/3) = −8/3.",
    "erradas": {
-    "A": "−7/3 não confere: o ponto médio dos dois pontos seria (−7/12, −7/12), e ele teria de estar na reta; mas 3 × (−7/12) + 2 = 1/4, e não 0.",
-    "B": "−5/3 não confere: o ponto médio seria (−5/12, −5/12), e 3 × (−5/12) + 2 = 3/4, e não 0; ele não está na reta.",
-    "C": "−10/3 não confere: o ponto médio seria (−5/6, −5/6), e 3 × (−5/6) + 2 = −1/2, e não 0; ele não está na reta."
+    "A": "−7/3 não sai de nenhuma conta da questão: a soma é 2 × (t1 + t2), e t1 + t2 = −4/3 exato, porque os √5 se cancelam. O engano que chega perto é errar essa soma; −7/3 pediria t1 + t2 = −7/6.",
+    "B": "−5/3 não sai de nenhuma conta da questão: a soma é 2 × (t1 + t2), e t1 + t2 = −4/3 exato. O engano que chega perto é errar essa soma; −5/3 pediria t1 + t2 = −5/6.",
+    "C": "−10/3 não sai de nenhuma conta da questão: a soma é 2 × (t1 + t2), e t1 + t2 = −4/3 exato. O engano que chega perto é errar essa soma; −10/3 pediria t1 + t2 = −5/3."
    },
    "armadilha": "O módulo dá dois pontos, e a soma pedida junta as coordenadas dos dois, não só as de um.",
    "alerta": "",
@@ -1917,10 +1902,6 @@
     "nota": "o √5 passa multiplicando"
    },
    {
-    "linha": "3t + 2 = ±3√5 → t = (−2 ± 3√5)/3",
-    "nota": "dois casos do módulo"
-   },
-   {
     "linha": "2t1 + 2t2 = 2 × (−4/3) = −8/3",
     "nota": "as raízes de √5 se cancelam"
    }
@@ -1935,7 +1916,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf5e5ff07": {
   "n": "55",
@@ -1982,37 +1966,37 @@
     },
     {
      "faz": "Some a PG infinita",
-     "conta": "a₁ = 2^x e q = 1/2 → soma = 2^x/(1 − 1/2) = 2^x/(1/2) = 2 · 2^x = 2^(x+1)",
-     "porque": "Cada termo é a metade do anterior; como |q| < 1, a soma infinita existe.",
+     "conta": "q = 2^(x−1)/2^x = 1/2 | S = 2^x/(1 − 1/2) → 2^x/(1/2) → 2 × 2^x → 2^(x+1)",
+     "porque": "Cada termo é a metade do anterior: PG (progressão geométrica, cada termo é o anterior vezes a mesma razão q) de primeiro termo a₁ = 2^x e razão q = 1/2. Uma PG infinita com −1 < q < 1 tem soma S = a₁/(1 − q); dividir por 1/2 é multiplicar por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o logaritmo",
      "conta": "2^(x+1) = 9 → x + 1 = log₂ 9 → x + 1 = 2 log₂ 3",
-     "porque": "O expoente é o logaritmo de 9 na base 2, e 9 = 3².",
+     "porque": "Pela definição de logaritmo, 2^k = 9 quer dizer k = log₂ 9 (o expoente que se dá ao 2 para obter 9). Como 9 = 3², log₂ 3² = 2 log₂ 3: o expoente sai multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole x",
-     "conta": "x + 1 = 2 log₂ 3 → x = −1 + 2 log₂ 3",
+     "conta": "x = −1 + 2 log₂ 3",
      "porque": "O 1 passa para o outro lado subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "x = −1 + 2 log₂ 3 → alternativa B",
-     "porque": "É a forma exata da alternativa B.",
+     "conta": "",
+     "porque": "x = −1 + 2 log₂ 3 é a forma exata da alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — x = −1 + 2log2(3), isto é, x = −1 + 2 log₂ 3.",
    "checagem": "Valor numérico: log₂ 3 ≈ 1,585, então x ≈ 2,17. Então 2^(x+1) ≈ 2^(3,17) ≈ 9, e 9 − 9 = 0: a soma infinita cancela o 9.",
    "erradas": {
-    "A": "A não confere: com x = −1 − 2log₂ 3, a soma vale 2^(x+1) = 1/9, e 9 − 1/9 ≠ 0. O sinal do logaritmo está trocado.",
-    "C": "C não confere: com x = −2 − log₂ 3, a soma vale 2^(x+1) = 1/6, e 9 − 1/6 ≠ 0.",
-    "D": "D não confere: com x = −2 + log₂ 3, a soma vale 2^(x+1) = 3/2, e 9 − 3/2 ≠ 0."
+    "A": "Com x = −1 − 2 log₂ 3, x + 1 = −2 log₂ 3 e a soma vale 2^(x+1) = 1/9, e não 9: o sinal do logaritmo está trocado.",
+    "C": "Com x = −2 − log₂ 3, a soma vale 2^(x+1) = 2^(−1 − log₂ 3) = 1/6, e não 9.",
+    "D": "Com x = −2 + log₂ 3, a soma vale 2^(x+1) = 2^(−1 + log₂ 3) = 3/2, e não 9."
    },
-   "armadilha": "Parar a soma no termo 2^(x−n), como se a PG fosse finita: as reticências finais indicam infinitos termos, e a soma fecha em 2^(x+1).",
+   "armadilha": "Trocar o sinal do logaritmo e marcar −1 − 2 log₂ 3, alternativa A: de 2^(x+1) = 9 sai x + 1 = log₂ 9 = 2 log₂ 3, positivo, porque 9 é maior que 1.",
    "alerta": "",
    "essencial": {
     "pede": "A solução da equação com uma soma infinita de potências de 2.",
@@ -2028,19 +2012,15 @@
   ],
   "quadro": [
    {
-    "linha": "2^x + 2^(x−1) + 2^(x−2) + ... = 9",
+    "linha": "9 − 2^x − 2^(x−1) − 2^(x−2) − ... = 0 → 2^x + 2^(x−1) + 2^(x−2) + ... = 9",
     "nota": "isolar a soma"
    },
    {
-    "linha": "2^x/(1 − 1/2) = 9",
+    "linha": "q = 2^(x−1)/2^x = 1/2 | S = 2^x/(1 − 1/2) → 2^x/(1/2) → 2 × 2^x → 2^(x+1)",
     "nota": "PG infinita de razão 1/2"
    },
    {
-    "linha": "2^(x+1) = 9",
-    "nota": "dividir por 1/2 dobra"
-   },
-   {
-    "linha": "x + 1 = 2 log₂ 3",
+    "linha": "2^(x+1) = 9 → x + 1 = log₂ 9 → x + 1 = 2 log₂ 3",
     "nota": "log₂ 9 = 2 log₂ 3"
    },
    {
@@ -2058,7 +2038,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P913c42a6": {
   "n": "52",
@@ -2070,11 +2053,11 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Polinômio com coeficientes reais que tem 1 + i como raiz tem também o conjugado 1 − i. Com duas raízes conhecidas, a terceira sai do produto das raízes, e depois p e q saem das outras relações de Girard. Na equação nova, a soma dos quadrados se escreve com soma e produto: x₁² + x₂² = S² − 2P.",
+    "texto": "Polinômio com coeficientes reais que tem 1 + i como raiz tem também o conjugado 1 − i. Com duas raízes conhecidas, a terceira sai do produto das raízes, e depois p e q saem das outras relações de Girard. Na equação nova, a soma dos quadrados se escreve com soma e produto: x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂.",
     "formulas": [
-     "x³ + px² + qx + d: soma das raízes = −p; soma dos produtos dois a dois = q; produto = −d",
-     "x² + Bx + C: S = −B e P = C",
-     "x₁² + x₂² = S² − 2P"
+     "x³ + px² + qx + d: soma das raízes = −p | soma dos produtos dois a dois = q | produto = −d",
+     "x² + bx + c = 0: x₁ + x₂ = −b | x₁ × x₂ = c",
+     "x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂"
     ],
     "simbolos": [
      [
@@ -2086,8 +2069,8 @@
       "conjugado de 1 + i"
      ],
      [
-      "S, P",
-      "soma e produto das raízes x₁ e x₂"
+      "x₁, x₂",
+      "raízes da equação x² + qx − p = 0"
      ],
      [
       "Girard",
@@ -2098,81 +2081,75 @@
    "pista": "Lembre que raiz complexa de polinômio com coeficientes reais nunca vem sozinha.",
    "passos": [
     {
-     "faz": "Identifique as raízes conhecidas",
-     "conta": "P(1 + i) = 0, coeficientes reais → raízes 1 + i, 1 − i e r",
-     "porque": "Com p e q reais, a raiz conjugada também zera P. Falta descobrir a terceira raiz, r.",
+     "faz": "Ache as raízes conhecidas",
+     "conta": "raízes de P(x): 1 + i, 1 − i e r",
+     "porque": "Como p e q são reais, a raiz 1 + i vem junto com a conjugada 1 − i (o mesmo número com o sinal da parte imaginária trocado). Falta a terceira raiz, r.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache r pelo produto das raízes",
-     "conta": "(1 + i)(1 − i)·r = −(−2) → 2r = 2 → r = 1",
-     "porque": "(1 + i)(1 − i) = 1 − i² = 2. Em x³ + px² + qx − 2, o produto das raízes é o oposto do termo independente.",
+     "conta": "(1 + i) × (1 − i) × r = −(−2) → 2r = 2 → r = 1",
+     "porque": "Pelas relações de Girard (ligam os coeficientes às raízes), em x³ + px² + qx − 2 o produto das três raízes é o oposto do termo independente: −(−2) = 2. E (1 + i) × (1 − i) = 1 − i² = 1 + 1 = 2, porque i² = −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache p e q por Girard",
-     "conta": "(1 + i) + (1 − i) + 1 = 3 = −p → p = −3 | (1 + i)(1 − i) + 1·(1 + i) + 1·(1 − i) = 2 + 2 = 4 = q",
-     "porque": "A soma das raízes é −p; a soma dos produtos dois a dois é q. As partes imaginárias se cancelam.",
+     "conta": "(1 + i) + (1 − i) + 1 = −p → 3 = −p → p = −3 | (1 + i) × (1 − i) + 1 × (1 + i) + 1 × (1 − i) = q → 2 + 2 = q → q = 4",
+     "porque": "Ainda por Girard, a soma das raízes é −p e a soma dos produtos dois a dois é q. As partes com i se cancelam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use soma e produto na nova equação",
-     "conta": "x² + 4x − (−3) = 0 → x² + 4x + 3 = 0 → S = −4, P = 3 → x₁² + x₂² = (−4)² − 2·3 = 16 − 6 = 10",
-     "porque": "(x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², então x₁² + x₂² = S² − 2P. Atenção: −p com p = −3 vira +3.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "x₁² + x₂² = 10 → alternativa A",
-     "porque": "A pergunta é a soma dos quadrados das raízes da equação nova.",
+     "faz": "Use soma e produto na equação nova",
+     "conta": "x² + 4x − (−3) = 0 → x² + 4x + 3 = 0 | x₁ + x₂ = −4 | x₁ × x₂ = 3 | x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ → (−4)² − 2 × 3 → 16 − 6 → 10",
+     "porque": "Troque q = 4 e p = −3 em x² + qx − p = 0 (−p com p = −3 vira +3). Na equação do 2.º grau com x² sozinho, as raízes somam o oposto do coeficiente de x e têm produto igual ao termo independente. Como (x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², a soma dos quadrados é (x₁ + x₂)² − 2x₁x₂: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — x₁² + x₂² = 10",
    "checagem": "Fatore a equação: x² + 4x + 3 = (x + 1)(x + 3), raízes −1 e −3; os quadrados são 1 e 9, que somam 10.",
    "erradas": {
-    "B": "5 não confere: com S = −4, x₁² + x₂² = 16 − 2P; para dar 5, o produto seria P = 11/2, mas a equação x² + 4x + 3 = 0 tem P = 3.",
-    "C": "26 não confere: 16 − 2P = 26 exigiria P = −5, e o termo independente da equação é +3.",
-    "D": "Quem marca D troca p e q de lugar: usa x² − 3x − 4 = 0 e chega a 9 + 8 = 17. A equação certa é x² + 4x + 3 = 0."
+    "B": "As raízes de x² + 4x + 3 = 0 são −1 e −3, e (−1)² + (−3)² = 1 + 9 = 10, e não 5.",
+    "C": "As raízes de x² + 4x + 3 = 0 são −1 e −3, e (−1)² + (−3)² = 1 + 9 = 10, e não 26.",
+    "D": "17 sai de trocar p e q de lugar na equação nova: x² + px − q = x² − 3x − 4 = 0, com soma 3 e produto −4, dá 3² − 2 × (−4) = 9 + 8 = 17. A equação certa é x² + qx − p = x² + 4x + 3 = 0."
    },
-   "armadilha": "Esquecer que 1 − i também é raiz: sem ela não há como achar a terceira raiz nem p e q.",
+   "armadilha": "Trocar p e q na equação nova: x² + px − q = x² − 3x − 4 dá 3² − 2 × (−4) = 9 + 8 = 17, a alternativa D. A equação do enunciado é x² + qx − p = x² + 4x + 3, que dá 10.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos quadrados das raízes de x² + qx − p = 0.",
-    "chave": "Raízes de P: 1 + i, 1 − i e 1; daí p = −3, q = 4 e x² + 4x + 3 = 0, com S² − 2P = 10.",
+    "chave": "Raízes de P(x): 1 + i, 1 − i e 1 | p = −3 e q = 4 | x² + 4x + 3 = 0 | x₁² + x₂² = 16 − 6 = 10.",
     "cuidado": "Com p = −3, o termo −p da equação vira +3."
    }
   },
   "caminhos": [
    {
     "nome": "substituir 1 + i",
-    "ideia": "(1 + i)² = 2i e (1 + i)³ = −2 + 2i; P(1 + i) = (q − 4) + (2 + 2p + q)i = 0 dá q = 4 e p = −3."
+    "ideia": "(1 + i)² = 2i | (1 + i)³ = −2 + 2i | P(1 + i) = (q − 4) + (2 + 2p + q)i = 0 dá q = 4 e p = −3."
    }
   ],
   "quadro": [
    {
-    "linha": "raízes: 1 + i, 1 − i, r",
-    "nota": "conjugada também é raiz"
+    "linha": "raízes de P(x): 1 + i, 1 − i e r",
+    "nota": "a conjugada também é raiz"
    },
    {
-    "linha": "(1 + i)(1 − i)·r = 2 → 2r = 2 → r = 1",
+    "linha": "(1 + i) × (1 − i) × r = −(−2) → 2r = 2 → r = 1",
     "nota": "produto das raízes"
    },
    {
-    "linha": "1 + i + 1 − i + 1 = 3 = −p → p = −3",
+    "linha": "p = −3",
     "nota": "soma das raízes"
    },
    {
-    "linha": "2 + (1 + i) + (1 − i) = 4 = q",
-    "nota": "produtos dois a dois"
+    "linha": "q = 4",
+    "nota": "soma dos produtos dois a dois"
    },
    {
-    "linha": "x² + 4x + 3 = 0 → S = −4, P = 3",
+    "linha": "x² + 4x + 3 = 0",
     "nota": "equação nova"
    },
    {
-    "linha": "x₁² + x₂² = 16 − 6 = 10",
-    "nota": "S² − 2P"
+    "linha": "10",
+    "nota": "soma dos quadrados"
    }
   ],
   "visual": null,
@@ -2185,6 +2162,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

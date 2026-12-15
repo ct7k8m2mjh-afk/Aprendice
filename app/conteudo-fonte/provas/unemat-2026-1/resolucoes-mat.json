@@ -140,14 +140,14 @@
    "passos": [
     {
      "faz": "Separe os vértices da figura",
-     "conta": "base: A, B, C, D, E → 5 | topo: F → 1 | total: 6",
+     "conta": "base: A, B, C, D, E = 5 vértices | topo: F = 1 vértice | total: 5 + 1 = 6",
      "porque": "A figura e o enunciado mostram base pentagonal e um único vértice fora dela.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte todos os trios possíveis",
      "conta": "C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) → 120/6 → 20",
-     "porque": "Três vértices escolhidos formam um grupo; o produto 6 × 5 × 4 conta cada trio 3! = 6 vezes, por isso se divide por 6.",
+     "porque": "C(6, 3) (combinação) é o número de trios escolhidos entre 6, sem ordem: o produto 6 × 5 × 4 conta cada trio nas suas 3 × 2 × 1 = 6 ordens, por isso se divide por 6.",
      "tipo": "calcular"
     },
     {
@@ -157,20 +157,20 @@
      "tipo": "calcular"
     },
     {
-     "faz": "Divida e ligue à alternativa",
-     "conta": "10/20 → 1/2 → alternativa D",
-     "porque": "Metade dos trios fica toda na base; 10 de 20 simplifica para 1/2.",
+     "faz": "Divida favoráveis por possíveis",
+     "conta": "10/20 → 1/2",
+     "porque": "Probabilidade = casos favoráveis (os trios que servem) / casos possíveis (todos os trios). 10/20 simplifica para 1/2, dividindo em cima e embaixo por 10: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 1/2",
    "checagem": "Pelo complemento: um trio fica fora da base só se contiver o F, e os trios com F são C(5, 2) = 10 (F mais 2 dos 5 da base). 20 − 10 = 10 trios sem F, metade do total. Escolhendo um vértice de cada vez também dá 5/6 × 4/5 × 3/4 = 1/2.",
    "erradas": {
-    "A": "3/5 não confere: seriam 3/5 × 20 = 12 trios na base, mas os 5 vértices da base formam só C(5, 3) = 10 trios.",
+    "A": "3/5 sai de dividir os 3 vértices escolhidos pelos 5 da base; a probabilidade compara trios: 10 trios na base entre 20 possíveis.",
     "B": "5/6 sai de olhar só o primeiro vértice escolhido: a chance de ele ser da base é 5/6; o segundo e o terceiro também precisam ser, e a chance cai para 1/2.",
-    "C": "1/6 não confere: 1/6 de 20 trios daria 20 ÷ 6 ≈ 3,33 trios, que não é um número inteiro de casos."
+    "C": "1/6 sai de olhar o vértice F, que é 1 dos 6: é a chance de um vértice sorteado ser o topo, não a de o trio inteiro ficar na base."
    },
-   "armadilha": "Não basta o primeiro vértice ser da base: os três têm de ser, e a conta é sobre trios, não sobre vértices soltos.",
+   "armadilha": "Olhar só o primeiro vértice dá 5/6, a alternativa B: os três vértices têm de ser da base, e a conta é sobre trios, não sobre vértices soltos.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de 3 vértices sorteados entre 6 serem todos da base pentagonal.",
@@ -186,16 +186,16 @@
   ],
   "quadro": [
    {
-    "linha": "C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) = 20",
+    "linha": "C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) → 120/6 → 20",
     "nota": "trios possíveis"
    },
    {
-    "linha": "C(5, 3) = (5 × 4 × 3)/(3 × 2 × 1) = 10",
+    "linha": "C(5, 3) = (5 × 4 × 3)/(3 × 2 × 1) → 60/6 → 10",
     "nota": "trios só da base"
    },
    {
-    "linha": "10/20 = 1/2",
-    "nota": "favoráveis sobre possíveis"
+    "linha": "10/20 → 1/2",
+    "nota": "favoráveis divididos pelos possíveis"
    }
   ],
   "visual": null,
@@ -208,7 +208,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdc96e236": {
   "n": "10",
@@ -253,13 +256,13 @@
     {
      "faz": "Compare outubro com a média",
      "conta": "(83 − 62,75)/62,75 = 20,25/62,75 ≈ 0,3227 → 32,27 %",
-     "porque": "O excesso de outubro, 20,25 carros, vira porcentagem dividindo pela média, que é a base.",
+     "porque": "O excesso de outubro, 83 − 62,75 = 20,25 carros, vira porcentagem dividindo pela média, que é a base; 0,3227 = 32,27/100 = 32,27 %.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque",
-     "conta": "32,27 % acima da média → alternativa C",
-     "porque": "Com duas casas decimais, 32,2709... fica 32,27.",
+     "conta": "",
+     "porque": "Com duas casas decimais, 32,2709... fica 32,27 %: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -274,7 +277,7 @@
    "alerta": "No caderno, a última alternativa saiu impressa também como (C); aqui ela é a D. O gabarito oficial C corresponde a 32,27 %.",
    "essencial": {
     "pede": "Quanto por cento as vendas de outubro ficaram acima da média anual.",
-    "chave": "Média 753/12 = 62,75; (83 − 62,75)/62,75 ≈ 32,27 %.",
+    "chave": "753/12 = 62,75 | (83 − 62,75)/62,75 ≈ 32,27 %",
     "cuidado": "Use a média como base e desconte os 100 % da própria média."
    }
   },
@@ -286,20 +289,16 @@
   ],
   "quadro": [
    {
-    "linha": "soma = 753",
-    "nota": "somar os 12 meses"
+    "linha": "42 + 45 + 52 + 56 + 57 + 63 + 68 + 71 + 75 + 83 + 72 + 69 = 753",
+    "nota": "soma dos 12 meses"
    },
    {
     "linha": "753/12 = 62,75",
     "nota": "média anual"
    },
    {
-    "linha": "83 − 62,75 = 20,25",
-    "nota": "excesso de outubro"
-   },
-   {
-    "linha": "20,25/62,75 ≈ 0,3227 → 32,27 %",
-    "nota": "dividir pela média"
+    "linha": "(83 − 62,75)/62,75 = 20,25/62,75 ≈ 0,3227 → 32,27 %",
+    "nota": "excesso dividido pela média"
    }
   ],
   "visual": null,
@@ -312,7 +311,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd02871f9": {
   "n": "11",

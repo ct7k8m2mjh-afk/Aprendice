@@ -114,12 +114,12 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "BC = 13 é a hipotenusa e AC = 12 um cateto; o outro cateto sai de Pitágoras. AD é a altura relativa à hipotenusa, e as projeções BD e CD saem de 'cateto² = hipotenusa × projeção'. Para a área de BDA, falta a altura AD = (produto dos catetos) ÷ hipotenusa, e a área de triângulo leva o ÷ 2.",
+    "texto": "BC = 13 é a hipotenusa e AC = 12 um cateto; o outro cateto sai de Pitágoras. AD é a altura relativa à hipotenusa, e as projeções BD e CD saem de 'cateto² = hipotenusa × projeção'. Para a área de BDA, falta a altura AD = (produto dos catetos)/hipotenusa, e a área de triângulo divide por 2.",
     "formulas": [
      "AB² + AC² = BC²",
-     "AB² = BC·BD e AC² = BC·CD",
-     "AD = AB·AC ÷ BC",
-     "área = base × altura ÷ 2"
+     "AB² = BC × BD | AC² = BC × CD",
+     "AD = (AB × AC)/BC",
+     "área = (base × altura)/2"
     ],
     "simbolos": [
      [
@@ -141,48 +141,48 @@
     {
      "faz": "Ache o cateto AB",
      "conta": "AB² = 13² − 12² → AB² = 25 → AB = 5",
-     "porque": "Pitágoras no triângulo BAC, retângulo em A. Logo III (AB = 25) é falsa: 25 é AB², não AB.",
+     "porque": "Pitágoras no triângulo BAC, retângulo em A: hipotenusa² = cateto² + cateto², com BC = 13 de hipotenusa (de frente para o reto) e AC = 12 de cateto. Logo III (AB = 25) é falsa: 25 é AB², não AB.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule as projeções",
      "conta": "BD = 5²/13 = 25/13 | CD = 12²/13 = 144/13",
-     "porque": "Cada cateto ao quadrado é a hipotenusa vezes a sua projeção. I e II são verdadeiras; e 25/13 + 144/13 = 13 confere com BC.",
+     "porque": "AD é a altura relativa à hipotenusa (ADC é retângulo em D). Cada cateto ao quadrado é a hipotenusa vezes a sua projeção, o pedaço de BC entre o vértice desse cateto e o pé D (sai da semelhança dos triângulos menores com o grande). I e II são verdadeiras; e 25/13 + 144/13 = 13 confere com BC.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a altura AD",
-     "conta": "AD = (5 · 12)/13 → AD = 60/13",
-     "porque": "Duas vezes a área de ABC é AB·AC = BC·AD, então AD = AB·AC ÷ BC.",
+     "conta": "AD = (5 × 12)/13 → AD = 60/13",
+     "porque": "Duas vezes a área de ABC é AB × AC (pelos catetos) e também BC × AD (pela hipotenusa e sua altura), então AD = (AB × AC)/BC.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área de BDA",
-     "conta": "(25/13 · 60/13)/2 → 1500/169 ÷ 2 = 750/169",
+     "conta": "área = (25/13 × 60/13)/2 → área = (1500/169)/2 → área = 750/169",
      "porque": "BDA é retângulo em D, com catetos BD e AD; a área é metade do produto deles. Logo IV (1500/169) é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte o julgamento",
-     "conta": "I V, II V, III F, IV F → alternativa A",
-     "porque": "Só I e II são verdadeiras.",
+     "conta": "",
+     "porque": "I e II verdadeiras, III e IV falsas: só I e II, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — somente I e II são verdadeiras",
-   "checagem": "Confira BDA por Pitágoras: BD² + AD² = (25/13)² + (60/13)² = (625 + 3600)/169 = 4225/169 = 25 = AB². E a soma das áreas de BDA e ADC, 750/169 + (144/13 · 60/13)/2 = 750/169 + 4320/169 = 5070/169 = 30, é a área de ABC (5 · 12 ÷ 2 = 30).",
+   "checagem": "Confira BDA por Pitágoras: BD² + AD² = (25/13)² + (60/13)² = (625 + 3600)/169 = 4225/169 = 25 = AB². E a soma das áreas de BDA e ADC, 750/169 + (144/13 × 60/13)/2 = 750/169 + 4320/169 = 5070/169 = 30, é a área de ABC, (5 × 12)/2 = 30.",
    "erradas": {
     "B": "Inclui III, mas AB = √(169 − 144) = 5; 25 é AB², não AB.",
-    "C": "Inclui IV, mas 1500/169 sai de esquecer o ÷ 2: 25/13 × 60/13 = 1500/169 é o dobro da área, que é 750/169.",
-    "D": "Deixa de fora I, que é verdadeira: BD = AB² ÷ BC = 25/13; e inclui III, que é falsa.",
+    "C": "Inclui IV, mas 1500/169 sai de esquecer de dividir por 2: 25/13 × 60/13 = 1500/169 é o dobro da área, que é 750/169.",
+    "D": "Deixa de fora I, que é verdadeira: BD = AB²/BC = 25/13; e inclui III, que é falsa.",
     "E": "III e IV são falsas: AB = 5 e a área de BDA é 750/169."
    },
-   "armadilha": "Na afirmação IV, o valor 1500/169 é o produto dos catetos de BDA sem o ÷ 2 da área do triângulo.",
+   "armadilha": "Na afirmação IV, 1500/169 é o produto dos catetos de BDA sem dividir por 2; quem aceita IV marca a alternativa C. A área é 750/169.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar quatro medidas do triângulo retângulo com altura relativa à hipotenusa.",
     "chave": "AB = 5, BD = 25/13, CD = 144/13, AD = 60/13 e área de BDA = 750/169.",
-    "cuidado": "Não confunda AB com AB², e não esqueça o ÷ 2 na área."
+    "cuidado": "Não confunda AB com AB², e não esqueça de dividir por 2 na área."
    }
   },
   "caminhos": [
@@ -193,7 +193,7 @@
   ],
   "quadro": [
    {
-    "linha": "AB² = 13² − 12² = 25 → AB = 5",
+    "linha": "AB = 5",
     "nota": "Pitágoras: III é falsa"
    },
    {
@@ -205,11 +205,11 @@
     "nota": "projeção de AC: II é verdadeira"
    },
    {
-    "linha": "AD = (5 · 12)/13 = 60/13",
+    "linha": "AD = 60/13",
     "nota": "altura relativa à hipotenusa"
    },
    {
-    "linha": "(25/13 · 60/13)/2 = 750/169",
+    "linha": "área = 750/169",
     "nota": "área de BDA: IV é falsa"
    }
   ],
@@ -223,7 +223,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa902ec20": {
   "n": "15",
@@ -238,8 +241,8 @@
    "antes": {
     "texto": "O corte paralelo à base forma uma pirâmide pequena semelhante à grande. A razão entre as áreas é o quadrado da razão entre as distâncias ao vértice. O corte está a 6 cm da BASE, então a distância dele até o vértice é h − 6. Com h, calcule o volume e multiplique pelo preço do cm³.",
     "formulas": [
-     "semelhança: (área da secção ÷ área da base) = (distância ao vértice ÷ h)²",
-     "pirâmide: V = (área da base × h) ÷ 3"
+     "semelhança: área da secção/área da base = (distância ao vértice/h)²",
+     "pirâmide: V = (área da base × h)/3"
     ],
     "simbolos": [
      [
@@ -257,19 +260,19 @@
     {
      "faz": "Ache a razão de semelhança",
      "conta": "√(36/64) = 6/8 = 3/4",
-     "porque": "Áreas estão na razão do quadrado; tire a raiz para ter a razão das medidas lineares.",
+     "porque": "O corte paralelo à base forma uma pirâmide menor, semelhante à original e com o mesmo vértice. Em figuras semelhantes, a razão das áreas é o quadrado da razão das medidas lineares; tirando a raiz, a razão das alturas é 3/4.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a altura",
-     "conta": "h − 6 = (3/4)h → h/4 = 6 → h = 24 cm",
-     "porque": "A secção está a h − 6 do vértice, e essa distância é 3/4 da altura toda.",
+     "conta": "h − 6 = (3/4) × h → h − (3/4) × h = 6 → h/4 = 6 → h = 24",
+     "porque": "A altura da pirâmide pequena é a distância do corte ao vértice, h − 6 (o corte está a 6 cm da base), e ela é 3/4 da altura h. O (3/4) × h passa para a esquerda subtraindo, e o 4 que divide passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume",
-     "conta": "V = (64 × 24)/3 = 512 cm³",
-     "porque": "Área da base 64 cm² e altura 24 cm.",
+     "conta": "V = (64 × 24)/3 = 512",
+     "porque": "Volume da pirâmide = (área da base × altura)/3, com área da base 64 cm² e altura 24 cm: 512 cm³.",
      "tipo": "calcular"
     },
     {
@@ -282,16 +285,16 @@
    "resposta": "Alternativa E — R$ 1.024,00",
    "checagem": "Substitua: com h = 24, o corte a 6 cm da base fica a 18 cm do vértice; 18/24 = 3/4 e (3/4)² × 64 = 36 cm², a área dada.",
    "erradas": {
-    "A": "R$ 1.536,00 sai de 64 × 24 = 1 536: esqueceu o 1/3 do volume e ainda não multiplicou pelo preço.",
+    "A": "R$ 1.536,00 sai de dividir por 2 em vez de 3 no volume, como na área do triângulo: (64 × 24)/2 = 768 cm³, e 768 × 2 = 1 536.",
     "B": "R$ 512,00 é o volume em cm³: faltou multiplicar por R$ 2,00.",
-    "C": "R$ 256,00 sai de dividir pelo preço em vez de multiplicar: 512 ÷ 2 = 256.",
+    "C": "R$ 256,00 sai de dividir pelo preço em vez de multiplicar: 512/2 = 256.",
     "D": "R$ 3.072,00 sai de esquecer o 1/3: 64 × 24 × 2 = 3 072."
    },
-   "armadilha": "O corte está a 6 cm da base, não do vértice: a distância ao vértice é h − 6.",
+   "armadilha": "Esquecer o 1/3 da pirâmide: 64 × 24 × 2 = 3 072, alternativa D. E o corte está a 6 cm da base, não do vértice: a distância ao vértice é h − 6.",
    "alerta": "",
    "essencial": {
     "pede": "O custo da pirâmide maciça, a R$ 2,00 por cm³.",
-    "chave": "√(36/64) = 3/4 = (h − 6)/h dá h = 24; V = 512 cm³; custo R$ 1.024,00.",
+    "chave": "√(36/64) = 3/4 = (h − 6)/h dá h = 24 | V = 512 cm³ | custo = 512 × 2 = R$ 1.024,00",
     "cuidado": "Meça a semelhança a partir do vértice e não esqueça o 1/3."
    }
   },
@@ -303,20 +306,20 @@
   ],
   "quadro": [
    {
-    "linha": "√(36/64) = 3/4",
+    "linha": "√(36/64) = 6/8 = 3/4",
     "nota": "razão de semelhança"
    },
    {
-    "linha": "h − 6 = (3/4)h → h = 24",
+    "linha": "h − 6 = (3/4) × h → h − (3/4) × h = 6 → h/4 = 6 → h = 24",
     "nota": "altura"
    },
    {
-    "linha": "(64 × 24)/3 = 512",
-    "nota": "volume"
+    "linha": "V = (64 × 24)/3 = 512",
+    "nota": "volume em cm³"
    },
    {
-    "linha": "512 × 2 = 1 024",
-    "nota": "custo em reais"
+    "linha": "512 × R$ 2,00 = R$ 1 024,00",
+    "nota": "custo"
    }
   ],
   "visual": null,
@@ -329,7 +332,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5db7db40": {
   "n": "14",
@@ -344,8 +350,8 @@
    "antes": {
     "texto": "Sensibilidade olha só os doentes: que fração deles o exame dá positivo. Especificidade olha só os sadios: que fração deles o exame dá negativo. Separe as 360 pessoas em doentes e sadios e faça cada conta dentro do seu grupo.",
     "formulas": [
-     "sensibilidade = doentes com positivo ÷ doentes",
-     "especificidade = sadios com negativo ÷ sadios"
+     "sensibilidade = doentes com positivo/doentes",
+     "especificidade = sadios com negativo/sadios"
     ],
     "simbolos": [
      [
@@ -368,20 +374,20 @@
     },
     {
      "faz": "Calcule a sensibilidade",
-     "conta": "15% × 120 = 18 negativos → 120 − 18 = 102 positivos → 102/120 = 85%",
-     "porque": "Dos doentes, 15% deram negativo; o resto foi identificado pelo exame.",
+     "conta": "15% × 120 = 18 | 120 − 18 = 102 | 102/120 = 85%",
+     "porque": "Sensibilidade é a fração dos doentes em que o exame dá positivo (enunciado). Dos 120 doentes, 15% deram negativo; os outros 102 deram positivo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a especificidade",
-     "conta": "240 − 48 = 192 negativos → 192/240 = 80%",
-     "porque": "Dos sadios, 48 deram positivo; os outros deram negativo, como deveriam.",
+     "conta": "240 − 48 = 192 | 192/240 = 80%",
+     "porque": "Especificidade é a fração dos sadios em que o exame dá negativo (enunciado). Dos 240 sadios, 48 deram positivo; os outros 192 deram negativo, como deveriam.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com as alternativas",
-     "conta": "sensibilidade 85% | especificidade 80% → alternativa C",
-     "porque": "Só a C traz um valor certo: especificidade de 80%.",
+     "conta": "sensibilidade 85% | especificidade 80%",
+     "porque": "Só a alternativa C traz um valor certo: especificidade de 80%.",
      "tipo": "concluir"
     }
    ],
@@ -391,9 +397,9 @@
     "A": "Sensibilidade de 50% não confere: dos 120 doentes, 102 deram positivo, 102/120 = 85%.",
     "B": "66% sai de 240/360 ≈ 66,7%, a fração de sadios na amostra. A especificidade é 192/240 = 80%.",
     "D": "33% sai de 1/3 ≈ 33%, a fração de doentes (prevalência). A sensibilidade é 102/120 = 85%.",
-    "E": "Não confere: a sensibilidade é 85% e a especificidade é 80%; nenhuma das duas é 50%."
+    "E": "50% para as duas não confere: a sensibilidade é 102/120 = 85% e a especificidade é 192/240 = 80%."
    },
-   "armadilha": "Usar a fração de doentes ou de sadios na amostra (1/3 e 2/3) como se fosse sensibilidade ou especificidade.",
+   "armadilha": "Usar a fração de sadios na amostra como especificidade: 240/360 ≈ 66,7%, alternativa B (ou a de doentes, 1/3 ≈ 33,3%, como sensibilidade, alternativa D).",
    "alerta": "",
    "essencial": {
     "pede": "Qual afirmação sobre sensibilidade ou especificidade é verdadeira.",
@@ -409,15 +415,15 @@
   ],
   "quadro": [
    {
-    "linha": "360 × 1/3 = 120 | 240",
+    "linha": "360 × 1/3 = 120 doentes | 360 − 120 = 240 sadios",
     "nota": "doentes e sadios"
    },
    {
-    "linha": "120 − 18 = 102 → 102/120 = 85%",
+    "linha": "15% × 120 = 18 | 120 − 18 = 102 | 102/120 = 85%",
     "nota": "sensibilidade"
    },
    {
-    "linha": "240 − 48 = 192 → 192/240 = 80%",
+    "linha": "240 − 48 = 192 | 192/240 = 80%",
     "nota": "especificidade"
    }
   ],
@@ -431,7 +437,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcb1b4e01": {
   "n": "13",
@@ -446,8 +455,8 @@
    "antes": {
     "texto": "Se C = A·B, multiplicar os dois lados pela inversa de A, à esquerda, isola a mensagem: B = A⁻¹·C. A inversa de uma 2×2 sai da regra prática: troque os elementos da diagonal principal, mude o sinal dos da secundária e divida pelo determinante. Depois cada número de B vira letra pelo código (A = 1, B = 2, …, Z = 26).",
     "formulas": [
-     "B = A⁻¹·C",
-     "A = (p  q / r  s) → A⁻¹ = (1/(ps − qr))·(s  −q / −r  p)"
+     "B = A⁻¹ × C",
+     "A = [[p, q], [r, s]] → A⁻¹ = 1/(ps − qr) × [[s, −q], [−r, p]]"
     ],
     "simbolos": [
      [
@@ -468,48 +477,48 @@
    "passos": [
     {
      "faz": "Calcule a inversa de A",
-     "conta": "det A = 1·4 − 2·3 = −2 → A⁻¹ = (1/(−2))·(4  −2 / −3  1) = (−2  1 / 3/2  −1/2)",
-     "porque": "Troque 1 e 4, mude o sinal de 2 e 3 e divida tudo pelo determinante −2.",
+     "conta": "det A = 1 × 4 − 2 × 3 → det A = −2 | A⁻¹ = 1/(−2) × [[4, −2], [−3, 1]] → A⁻¹ = [[−2, 1], [3/2, −1/2]]",
+     "porque": "A chave é a inversa de A = [[1, 2], [3, 4]]: como C = A × B, multiplicar os dois lados por A⁻¹ pela esquerda isola B = A⁻¹ × C, com C = [[38, 45, 45, 18], [78, 105, 91, 52]]. Para a inversa, troque 1 e 4, mude o sinal de 2 e 3 e divida tudo pelo determinante −2.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique a 1.ª linha da chave por C",
-     "conta": "(−2, 1)·colunas de C → −76 + 78 = 2 | −90 + 105 = 15 | −90 + 91 = 1 | −36 + 52 = 16",
+     "conta": "−2 × 38 + 78 = 2 | −2 × 45 + 105 = 15 | −2 × 45 + 91 = 1 | −2 × 18 + 52 = 16",
      "porque": "Cada elemento da linha 1 de B é −2 vezes o de cima de C mais 1 vez o de baixo.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique a 2.ª linha da chave por C",
-     "conta": "(3/2, −1/2)·colunas de C → 57 − 39 = 18 | 67,5 − 52,5 = 15 | 67,5 − 45,5 = 22 | 27 − 26 = 1",
+     "conta": "3/2 × 38 − 1/2 × 78 = 18 | 3/2 × 45 − 1/2 × 105 = 15 | 3/2 × 45 − 1/2 × 91 = 22 | 3/2 × 18 − 1/2 × 52 = 1",
      "porque": "Agora é 3/2 do de cima menos 1/2 do de baixo.",
      "tipo": "calcular"
     },
     {
      "faz": "Traduza pelo código",
-     "conta": "B = (2  15  1  16 / 18  15  22  1) → B O A P / R O V A",
-     "porque": "2 = B, 15 = O, 1 = A, 16 = P, 18 = R, 22 = V: a mensagem é BOA PROVA.",
+     "conta": "B = [[2, 15, 1, 16], [18, 15, 22, 1]]",
+     "porque": "Pelo código do enunciado (A = 1, B = 2, …, Z = 26): 2 = B, 15 = O, 1 = A, 16 = P, 18 = R, 22 = V. A mensagem é BOA PROVA.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste as alternativas",
-     "conta": "b13 = 1 = A → alternativa A",
-     "porque": "O elemento da linha 1, coluna 3, vale 1, que é a letra A.",
+     "conta": "b13 = 1",
+     "porque": "b13 é o elemento da linha 1, coluna 3, de B. Ele vale 1, e 1 é a letra A do código: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — o elemento b13 corresponde à letra A",
    "checagem": "Faça o caminho de ida: A·B deve voltar a C. Na 1.ª coluna, 1·2 + 2·18 = 38 e 3·2 + 4·18 = 78; na 3.ª, 1·1 + 2·22 = 45 e 3·1 + 4·22 = 91. Bate com C. E a mensagem faz sentido: BOA PROVA.",
    "erradas": {
-    "B": "B não confere: b22 = 15, que é a letra O; o R (18) está em b21.",
-    "C": "C não confere: b21 = 18, que é a letra R; o P (16) está em b14.",
-    "D": "D não confere: b24 = 1, que é a letra A; o V (22) está em b23.",
-    "E": "E não confere: b14 = 16, que é a letra P; o A (1) está em b13 e em b24."
+    "B": "b22 = 15, que é a letra O, e não R; o 18 do R está em b21, na linha 2, coluna 1.",
+    "C": "b21 = 18, que é a letra R, e não P; o 16 do P está em b14.",
+    "D": "b24 = 1, que é a letra A, e não V; o 22 do V está em b23.",
+    "E": "b14 = 16, que é a letra P, e não A; o 1 do A está em b13 e em b24."
    },
-   "armadilha": "Errar a posição: b_ij é linha i e coluna j, e as letras certas aparecem em posições vizinhas às das alternativas erradas.",
+   "armadilha": "Ler a coluna vizinha: o V (22) está em b23, e b24 vale 1, que é A; quem lê b24 como V marca a alternativa D. Em b_ij, i é a linha e j é a coluna.",
    "alerta": "",
    "essencial": {
     "pede": "Qual afirmação sobre a matriz mensagem B é verdadeira.",
-    "chave": "B = A⁻¹·C = (2 15 1 16 / 18 15 22 1), ou seja, BOAP / ROVA; b13 = 1 = A.",
+    "chave": "B = A⁻¹ × C = [[2, 15, 1, 16], [18, 15, 22, 1]]: BOAP e ROVA; b13 = 1, a letra A.",
     "cuidado": "Multiplique A⁻¹ à esquerda de C e leia b_ij como linha i, coluna j."
    }
   },
@@ -521,24 +530,20 @@
   ],
   "quadro": [
    {
-    "linha": "det A = 1·4 − 2·3 = −2",
+    "linha": "det A = 1 × 4 − 2 × 3 → det A = −2",
     "nota": "determinante da chave"
    },
    {
-    "linha": "A⁻¹ = (−2  1 / 3/2  −1/2)",
+    "linha": "A⁻¹ = 1/(−2) × [[4, −2], [−3, 1]] → A⁻¹ = [[−2, 1], [3/2, −1/2]]",
     "nota": "troca a diagonal, muda o sinal da secundária, divide por −2"
    },
    {
-    "linha": "linha 1: 2, 15, 1, 16",
-    "nota": "(−2, 1) vezes cada coluna de C"
+    "linha": "B = [[2, 15, 1, 16], [18, 15, 22, 1]]",
+    "nota": "linha de A⁻¹ vezes coluna de C"
    },
    {
-    "linha": "linha 2: 18, 15, 22, 1",
-    "nota": "(3/2, −1/2) vezes cada coluna de C"
-   },
-   {
-    "linha": "B O A P / R O V A",
-    "nota": "código: b13 = 1 = A"
+    "linha": "b13 = 1",
+    "nota": "linha 1, coluna 3"
    }
   ],
   "visual": null,
@@ -551,6 +556,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

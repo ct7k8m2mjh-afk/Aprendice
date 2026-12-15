@@ -147,38 +147,32 @@
    "passos": [
     {
      "faz": "Coloque o enfeite restrito",
-     "conta": "6 nichos grandes → 6 opções",
-     "porque": "Ele só cabe nos grandes; os pequenos não servem para ele.",
+     "conta": "6 opções",
+     "porque": "Os dois enfeites são diferentes (um deles só cabe nos nichos grandes), então trocá-los de lugar dá outra arrumação. Comece pelo restrito: ele só tem os 6 nichos grandes.",
      "tipo": "calcular"
     },
     {
      "faz": "Coloque o outro enfeite",
-     "conta": "12 − 1 = 11 nichos livres → 11 opções",
-     "porque": "Ele cabe em qualquer nicho, menos no que já foi ocupado (1 enfeite por nicho).",
+     "conta": "12 − 1 = 11",
+     "porque": "Ele cabe em qualquer um dos 12 nichos, menos no que já foi ocupado (1 enfeite por nicho).",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as etapas",
      "conta": "6 × 11 = 66",
-     "porque": "Para cada lugar do primeiro há 11 lugares para o segundo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "66 → alternativa D",
-     "porque": "É o número de maneiras distintas.",
+     "porque": "Cada um dos 6 lugares do primeiro combina com cada um dos 11 do segundo: escolhas feitas uma depois da outra se multiplicam (princípio multiplicativo). São 66 maneiras: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 66.",
    "checagem": "Conte por complemento: sem restrição seriam 12 × 11 = 132 arrumações. Tire aquelas em que o enfeite restrito ficaria num pequeno: 6 × 11 = 66. Sobra 132 − 66 = 66.",
    "erradas": {
-    "A": "84 não confere: o enfeite restrito tem no máximo 6 lugares e o outro no máximo 11, então o total não passa de 6 × 11 = 66.",
+    "A": "84 não confere: o enfeite restrito tem 6 lugares e o outro 11, então o total é no máximo 6 × 11 = 66. Os enganos comuns dão 72 (sem tirar o nicho ocupado) ou 132 (sem a restrição), nunca 84.",
     "B": "72 sai de esquecer que o nicho ocupado não recebe o segundo enfeite: 6 × 12 = 72.",
-    "C": "120 não confere: passa do máximo possível, 6 × 11 = 66.",
+    "C": "120 não confere: passa do máximo possível, 6 × 11 = 66. O engano comum mais perto é ignorar a restrição, que dá 12 × 11 = 132, e não 120.",
     "E": "132 sai de ignorar a restrição: 12 × 11 = 132, como se o enfeite grande coubesse em qualquer nicho."
    },
-   "armadilha": "Ignorar a restrição (132) ou deixar o segundo enfeite cair no nicho já ocupado (72).",
+   "armadilha": "Ignorar a restrição e pôr o enfeite grande em qualquer nicho dá 12 × 11 = 132, alternativa E; esquecer que o nicho ocupado não recebe o segundo enfeite dá 6 × 12 = 72, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "O número de maneiras de pôr 2 enfeites distintos, um por nicho, com um deles só nos grandes.",
@@ -212,7 +206,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P16623790": {
   "n": "38",
@@ -250,13 +247,13 @@
    "passos": [
     {
      "faz": "Monte V1 com os maiores de T1 e T3",
-     "conta": "linha 1: máx(0,4; 0,7) = 0,7 | máx(1; 0,5) = 1\nlinha 2: 0,7 | 0,9\nlinha 3: 0,9 | 0,8",
+     "conta": "linha 1: máx(0,4; 0,7) = 0,7 | máx(1; 0,5) = 1\nlinha 2: máx(0,6; 0,7) = 0,7 | máx(0,8; 0,9) = 0,9\nlinha 3: máx(0,9; 0,4) = 0,9 | máx(0,8; 0,6) = 0,8",
      "porque": "Em cada posição fica o maior dos dois números.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte V2 com os maiores de T2 e T4",
-     "conta": "linha 1: 0,3 | 0,3\nlinha 2: 0,4 | 1\nlinha 3: 0,2 | 0,8",
+     "conta": "linha 1: máx(0,3; 0,2) = 0,3 | máx(0,1; 0,3) = 0,3\nlinha 2: máx(0,2; 0,4) = 0,4 | máx(1; 0,8) = 1\nlinha 3: máx(0,2; 0,1) = 0,2 | máx(0,8; 0,5) = 0,8",
      "porque": "Mesmo critério, agora com T2 e T4.",
      "tipo": "calcular"
     },
@@ -268,26 +265,26 @@
     },
     {
      "faz": "Escolha a maior coluna de cada linha",
-     "conta": "Ana: 0,7 > 0,4 → úlcera\nBianca: 0,3 > −0,1 → hipertensão\nCarlos: 0,7 > 0 → hipertensão",
-     "porque": "O diagnóstico é o da coluna com maior valor na linha do paciente.",
+     "conta": "Ana: 0,7 > 0,4\nBianca: 0,3 > −0,1\nCarlos: 0,7 > 0",
+     "porque": "Coluna 1 é hipertensão e coluna 2 é úlcera; vence a coluna de maior valor: Ana com úlcera (0,7 na coluna 2), Bianca e Carlos com hipertensão.",
      "tipo": "comparar"
     },
     {
      "faz": "Ache a alternativa compatível",
-     "conta": "Ana úlcera e Carlos hipertensão → alternativa B",
-     "porque": "As duas afirmações da B batem com a tabela de diagnósticos.",
+     "conta": "",
+     "porque": "Ana com úlcera e Carlos com hipertensão: é a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — Ana com úlcera e Carlos com hipertensão.",
    "checagem": "Confira só as posições que decidem: para Ana, a úlcera tem 1 em V1 (o maior valor possível) contra 0,3 em V2, folga de 0,7, maior que qualquer folga de hipertensão (0,7 − 0,3 = 0,4). Para Carlos, a úlcera empata em 0,8 nas duas matrizes e zera, enquanto a hipertensão fica positiva.",
    "erradas": {
-    "A": "A erra Carlos: Bianca tem mesmo hipertensão, mas Carlos tem 0,7 em hipertensão e 0 em úlcera, então é hipertensão.",
-    "C": "C erra Carlos: a linha dele em M é 0,7 e 0, e o maior está na coluna da hipertensão.",
-    "D": "D erra Ana: a linha dela em M é 0,4 e 0,7, e o maior está na coluna da úlcera.",
-    "E": "E sai de comparar T1 com T2 e T3 com T4, em vez de T1 com T3: a subtração dá Ana (−0,3; 0,5), Bianca (−0,1; 0,1) e Carlos (0,5; 0,2), ou seja, Ana úlcera, Bianca úlcera e Carlos hipertensão."
+    "A": "Bianca com hipertensão está certo (0,3 > −0,1), mas Carlos não: a linha dele em M é 0,9 − 0,2 = 0,7 na hipertensão e 0,8 − 0,8 = 0 na úlcera, e o maior valor está na hipertensão.",
+    "C": "Ana com úlcera está certo (0,7 > 0,4), mas Carlos não: na linha dele em M, a hipertensão vale 0,7 e a úlcera vale 0, e o maior valor está na hipertensão.",
+    "D": "Bianca com hipertensão está certo, mas Ana não: na linha dela em M, a hipertensão vale 0,7 − 0,3 = 0,4 e a úlcera vale 1 − 0,3 = 0,7; o maior valor está na úlcera.",
+    "E": "Sai de comparar T1 com T2 e T3 com T4, em vez de T1 com T3: a subtração dá Ana (−0,3 e 0,5), Bianca (−0,1 e 0,1) e Carlos (0,5 e 0,2), ou seja, Ana e Bianca com úlcera."
    },
-   "armadilha": "Trocar a ordem da subtração (V2 − V1) ou comparar T1 com T2 em vez de T1 com T3.",
+   "armadilha": "Comparar T1 com T2 (e T3 com T4) em vez de T1 com T3: Ana e Bianca saem com úlcera, e quem faz isso marca a alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "Qual diagnóstico sai da matriz M = V1 − V2.",
@@ -303,24 +300,16 @@
   ],
   "quadro": [
    {
-    "linha": "V1 = (0,7 | 1; 0,7 | 0,9; 0,9 | 0,8)",
-    "nota": "maiores de T1 e T3"
-   },
-   {
-    "linha": "V2 = (0,3 | 0,3; 0,4 | 1; 0,2 | 0,8)",
-    "nota": "maiores de T2 e T4"
-   },
-   {
     "linha": "Ana: 0,7 − 0,3 = 0,4 | 1 − 0,3 = 0,7",
-    "nota": "úlcera (0,7 > 0,4)"
+    "nota": "linha de Ana em M"
    },
    {
     "linha": "Bianca: 0,7 − 0,4 = 0,3 | 0,9 − 1 = −0,1",
-    "nota": "hipertensão (0,3 > −0,1)"
+    "nota": "linha de Bianca em M"
    },
    {
     "linha": "Carlos: 0,9 − 0,2 = 0,7 | 0,8 − 0,8 = 0",
-    "nota": "hipertensão (0,7 > 0)"
+    "nota": "linha de Carlos em M"
    }
   ],
   "visual": null,
@@ -333,7 +322,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1e1ea71a": {
   "n": "39",
@@ -457,7 +449,7 @@
     "formulas": [
      "área do triângulo equilátero = l²√3/4",
      "altura do triângulo equilátero = l√3/2",
-     "volume da pirâmide = área da base × altura ÷ 3"
+     "volume da pirâmide = (área da base × altura)/3"
     ],
     "simbolos": [
      [
@@ -479,47 +471,41 @@
     {
      "faz": "Ache o lado da face ABC",
      "conta": "l²√3/4 = 4√3 → l² = 16 → l = 4 cm",
-     "porque": "O √3 aparece dos dois lados e se cancela.",
+     "porque": "Área do triângulo equilátero = (l² × √3)/4, e o enunciado dá 4√3 cm² para a face ABC. O √3 aparece dos dois lados e se cancela; o 4 que divide passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a altura da pirâmide",
-     "conta": "h = l√3/2 = 4√3/2 = 2√3 cm",
-     "porque": "Como a face é perpendicular à base, a altura do triângulo, de C até AB, cai na vertical e é a altura da pirâmide.",
+     "conta": "h = l√3/2 → h = 4√3/2 → h = 2√3 cm",
+     "porque": "Como a face é perpendicular à base, a altura do triângulo, de C até AB, cai na vertical e é a altura da pirâmide. A altura do equilátero de lado l é l√3/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o volume",
      "conta": "(Ab × 2√3)/3 = 16√3",
-     "porque": "Volume de pirâmide é base vezes altura dividido por 3.",
+     "porque": "Volume de pirâmide = (área da base × altura)/3, e o enunciado dá volume 16√3 cm³. Ab é a área da base.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a área da base",
-     "conta": "Ab × 2√3 = 48√3 → Ab = 24 cm²",
-     "porque": "O 3 passa multiplicando e o 2√3 passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "24 cm² → alternativa C",
-     "porque": "É a área da base pedida.",
+     "conta": "Ab × 2√3 = 48√3 → Ab = 48√3/(2√3) → Ab = 24 cm²",
+     "porque": "O 3 passa multiplicando e o 2√3 passa dividindo. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 24 cm².",
-   "checagem": "Volte ao enunciado: base de 24 cm² e altura de 2√3 cm dão volume de 24 × 2√3 ÷ 3 = 16√3 cm³, o valor dado. Ordem de grandeza: 2√3 é cerca de 3,46 cm, e 24 × 3,46 ÷ 3 é cerca de 27,7, que é 16 × 1,73.",
+   "checagem": "Volte ao enunciado: base de 24 cm² e altura de 2√3 cm dão volume (24 × 2√3)/3 = 16√3 cm³, o valor dado. Ordem de grandeza: 2√3 é cerca de 3,46 cm, e (24 × 3,46)/3 é cerca de 27,7, que é 16 × 1,73.",
    "erradas": {
-    "A": "12 sai de usar a área da face, 4√3, como altura: Ab = 48√3 ÷ 4√3 = 12.",
-    "B": "Quem marca B usa como altura da pirâmide só 2/3 da altura do triângulo (4√3/3): troca a altura do equilátero, l√3/2, por l√3/3, que é a distância do vértice ao centro do triângulo. Com isso, Ab = 48√3 ÷ (4√3/3) = 36. Mas a face ABC fica em pé sobre a base, então a altura da pirâmide é a altura inteira do triângulo: 2√3.",
-    "D": "6 cm² não confere: daria volume de 6 × 2√3 ÷ 3 = 4√3 cm³, e não 16√3.",
-    "E": "48 sai de esquecer o ÷ 4 na área do equilátero: l²√3 = 4√3 → l = 2 → h = √3 → Ab = (3 · 16√3) ÷ √3 = 48."
+    "A": "12 sai de usar a área da face, 4√3, como altura: Ab = 48√3/(4√3) = 12.",
+    "B": "36 sai de usar como altura da pirâmide a distância do vértice C ao centro do triângulo, l√3/3 = 4√3/3, em vez da altura inteira do equilátero, l√3/2: Ab = 48√3/(4√3/3) = 36. A face ABC fica em pé sobre a base, então a altura da pirâmide é 2√3.",
+    "D": "6 cm² não confere: daria volume (6 × 2√3)/3 = 4√3 cm³, e não 16√3.",
+    "E": "48 sai de esquecer o /4 na área do equilátero: l²√3 = 4√3 → l = 2 → h = √3 → Ab = (3 × 16√3)/√3 = 48."
    },
-   "armadilha": "Não perceber que a altura da face perpendicular é a própria altura da pirâmide.",
+   "armadilha": "Usar como altura da pirâmide a distância do vértice C ao centro do triângulo, 4√3/3, em vez da altura inteira do triângulo, 2√3, dá Ab = 36 cm², alternativa B. A face ABC está em pé sobre a base, e a altura dela, de C até AB, é a altura da pirâmide.",
    "alerta": "",
    "essencial": {
     "pede": "A área da base retangular da pirâmide.",
-    "chave": "Lado 4 pela área da face, altura 2√3 e Ab = 3 × 16√3 ÷ 2√3 = 24.",
+    "chave": "Lado 4 pela área da face, altura 2√3 e Ab = (3 × 16√3)/(2√3) = 24.",
     "cuidado": "Use a altura do triângulo, não a área da face nem o lado, e não esqueça de dividir por 3."
    }
   },
@@ -531,40 +517,20 @@
   ],
   "quadro": [
    {
-    "linha": "(l²√3)/4 = 4√3",
+    "linha": "l²√3/4 = 4√3 → l² = 16 → l = 4 cm",
     "nota": "área da face"
    },
    {
-    "linha": "l² = 16",
-    "nota": "cancela √3"
-   },
-   {
-    "linha": "l = 4 cm",
-    "nota": "tira a raiz"
-   },
-   {
-    "linha": "h = (4√3)/2",
+    "linha": "h = l√3/2 → h = 4√3/2 → h = 2√3 cm",
     "nota": "altura do equilátero"
-   },
-   {
-    "linha": "h = 2√3 cm",
-    "nota": "simplifica"
    },
    {
     "linha": "(Ab × 2√3)/3 = 16√3",
     "nota": "volume dado"
    },
    {
-    "linha": "Ab × 2√3 = 48√3",
-    "nota": "multiplica por 3"
-   },
-   {
-    "linha": "Ab = (48√3)/(2√3)",
+    "linha": "Ab × 2√3 = 48√3 → Ab = 48√3/(2√3) → Ab = 24 cm²",
     "nota": "isola Ab"
-   },
-   {
-    "linha": "Ab = 24 cm²",
-    "nota": "divide"
    }
   ],
   "visual": null,
@@ -577,6 +543,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -335,26 +335,26 @@
    "passos": [
     {
      "faz": "Conte as linhas dentro do alcance",
-     "conta": "raios 1, 2, 3, …, 10 m → n = 10",
+     "conta": "raios 1, 2, 3, …, 10 m | n = 10 linhas",
      "porque": "A linha k tem k metros de raio e o alcance é 10 m, então cabem as linhas de 1 a 10.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule os pés da última linha",
      "conta": "a10 = 4 + (10 − 1) × 4 = 40",
-     "porque": "A PA começa em 4 e sobe 4 por linha; a 10.ª linha tem 40 pés.",
+     "porque": "Os pés crescem de 4 em 4: PA (progressão aritmética: cada termo é o anterior mais um valor fixo) com a1 = 4 (pés da 1.ª linha) e razão r = 4. Pelo termo geral an = a1 + (n − 1) × r (an = pés da linha n), da 1.ª à 10.ª linha são 9 aumentos de 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as 10 linhas",
      "conta": "S = (4 + 40) × 10/2 = 44 × 5 = 220",
-     "porque": "Soma de PA é a média do primeiro com o último, 22, vezes o número de termos, 10.",
+     "porque": "Soma de PA: (primeiro + último) × número de termos/2. Vale porque os pares das pontas (1.ª com 10.ª, 2.ª com 9.ª, …) somam todos 4 + 40 = 44, e são 10/2 = 5 pares.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o total à alternativa",
-     "conta": "220 pés → D",
-     "porque": "O comando pede todos os pés dentro do alcance, a soma das 10 linhas.",
+     "conta": "",
+     "porque": "O comando pede todos os pés dentro do alcance, a soma das 10 linhas: 220, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -363,9 +363,9 @@
    "erradas": {
     "A": "40 sai de responder só a última linha: a10 = 4 + 9 × 4 = 40 pés. O comando pede todas as linhas dentro do alcance.",
     "B": "80 não confere: as 6 primeiras linhas já somam 4 + 8 + 12 + 16 + 20 + 24 = 84, mais que 80.",
-    "C": "110 sai de dividir a soma por 2 de novo: 220/2 = 110."
+    "C": "110 sai de usar a média do primeiro com o último, (4 + 40)/2 = 22, e ainda multiplicar pela metade das linhas, 5: 22 × 5 = 110. Com a média, multiplica-se pelas 10 linhas: 22 × 10 = 220."
    },
-   "armadilha": "A pergunta é o total de pés dentro do alcance, não os pés da 10.ª linha.",
+   "armadilha": "Calcular só a 10.ª linha, a10 = 40 pés, e marcar a alternativa A: a pergunta é o total das 10 linhas, 220.",
    "alerta": "",
    "essencial": {
     "pede": "O total de pés plantados nas linhas de raio 1 m a 10 m.",
@@ -385,16 +385,12 @@
     "nota": "raios de 1 a 10 m"
    },
    {
-    "linha": "a10 = 4 + 9 × 4 = 40",
+    "linha": "a10 = 4 + (10 − 1) × 4 = 40",
     "nota": "termo geral"
    },
    {
-    "linha": "S = (4 + 40) × 10/2",
+    "linha": "S = (4 + 40) × 10/2 = 44 × 5 = 220",
     "nota": "soma da PA"
-   },
-   {
-    "linha": "S = 44 × 5 = 220",
-    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -407,7 +403,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P74b9892e": {
   "n": "29",
@@ -434,19 +433,19 @@
    "passos": [
     {
      "faz": "Leia a altura de cada coluna",
-     "conta": "alturas: 1 | 2 | 4 | 1 | 3 → 1 + 2 + 4 + 1 + 3 = 11",
+     "conta": "alturas: 1, 2, 4, 1, 3 | 1 + 2 + 4 + 1 + 3 = 11",
      "porque": "Da esquerda para a direita, contando quadrados empilhados. A soma confere com os 11 quadrados do enunciado.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os lados horizontais",
-     "conta": "embaixo: 5 | em cima: 5 → 10 lados",
+     "conta": "embaixo: 5 | em cima: 5 | total: 5 + 5 = 10 lados",
      "porque": "Cada uma das 5 colunas tem um lado na base e um no topo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os lados verticais",
-     "conta": "laterais: 1 + 3 = 4 | degraus: 1 + 2 + 3 + 2 = 8 → 12 lados",
+     "conta": "laterais: 1 + 3 = 4 | degraus: 1 + 2 + 3 + 2 = 8 | total: 4 + 8 = 12 lados",
      "porque": "Laterais: a coluna da ponta esquerda tem 1 e a da direita 3. Entre colunas vizinhas, o degrau é a diferença de altura: 2 − 1, 4 − 2, 4 − 1 e 3 − 1.",
      "tipo": "calcular"
     },
@@ -458,19 +457,18 @@
     },
     {
      "faz": "Marque",
-     "conta": "66 cm → alternativa C",
-     "porque": "Perímetro total da figura.",
+     "porque": "O perímetro total é 66 cm: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — o perímetro da figura é 66 cm",
    "checagem": "Pelo total de lados: 11 quadrados têm 44 lados; cada encosto entre dois quadrados apaga 2 lados. Há 11 encostos (6 dentro das colunas e 5 entre colunas vizinhas), e 44 − 22 = 22 lados, 22 × 3 = 66 cm.",
    "erradas": {
-    "A": "44 cm não confere: todo lado do contorno mede 3 cm, então o perímetro tem de ser múltiplo de 3, e 44 não é.",
+    "A": "44 sai de contar os 4 lados de cada um dos 11 quadrados, 11 × 4 = 44, e tomar esse número como o perímetro. Mas os lados encostados em outro quadrado não são contorno, e cada lado mede 3 cm: 22 lados de contorno, 22 × 3 = 66 cm.",
     "B": "53 cm não confere: 53 não é múltiplo de 3, e o contorno é feito só de lados de 3 cm.",
-    "D": "69 cm não confere: daria 69 ÷ 3 = 23 lados no contorno, mas a contagem dá 22 (10 horizontais e 12 verticais)."
+    "D": "69 cm não confere: daria 69/3 = 23 lados no contorno, mas a contagem dá 22 (10 horizontais e 12 verticais)."
    },
-   "armadilha": "Os lados de dentro, encostados em outro quadrado, não fazem parte do contorno.",
+   "armadilha": "Contar os 4 lados de cada quadrado, 11 × 4 = 44, e marcar 44 cm (alternativa A): os lados encostados em outro quadrado não são contorno, e cada lado mede 3 cm.",
    "alerta": "",
    "essencial": {
     "pede": "O perímetro total da figura formada pelos 11 quadrados de 3 cm.",
@@ -486,20 +484,20 @@
   ],
   "quadro": [
    {
-    "linha": "alturas: 1, 2, 4, 1, 3",
+    "linha": "1 + 2 + 4 + 1 + 3 = 11",
     "nota": "soma 11 quadrados"
    },
    {
-    "linha": "horizontais: 5 + 5 = 10",
-    "nota": "base e topo das colunas"
+    "linha": "total: 5 + 5 = 10 lados",
+    "nota": "horizontais"
    },
    {
-    "linha": "verticais: 1 + 3 + (1 + 2 + 3 + 2) = 12",
-    "nota": "laterais e degraus"
+    "linha": "total: 4 + 8 = 12 lados",
+    "nota": "verticais"
    },
    {
-    "linha": "(10 + 12) × 3 = 66",
-    "nota": "alternativa C"
+    "linha": "(10 + 12) × 3 = 22 × 3 = 66 cm",
+    "nota": "perímetro"
    }
   ],
   "visual": null,
@@ -512,7 +510,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5d4c9aca": {
   "n": "25",
@@ -549,7 +550,7 @@
     },
     {
      "faz": "Resolva para x",
-     "conta": "x + 1 = −3x + 2 → x + 3x = 2 − 1 → 4x = 1 → x = 1/4",
+     "conta": "x + 3x = 2 − 1 → 4x = 1 → x = 1/4",
      "porque": "O −3x passa somando e o 1 passa subtraindo; o 4 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
@@ -561,8 +562,8 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "B = (1/4, 5/4) → alternativa A",
-     "porque": "Abscissa primeiro, ordenada depois.",
+     "conta": "B = (1/4, 5/4)",
+     "porque": "Abscissa (x) primeiro, ordenada (y) depois: é a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -570,10 +571,10 @@
    "checagem": "Confira em s: −3 · 1/4 + 2 = −3/4 + 8/4 = 5/4. O ponto está nas duas retas. E na figura B fica pouco à direita do eixo y e acima de 1, compatível com (0,25; 1,25).",
    "erradas": {
     "B": "(5/4, 1/4) sai de trocar a ordem das coordenadas: o par escreve primeiro x = 1/4 e depois y = 5/4.",
-    "C": "(1/2, 3/2) não confere: está em r (1/2 + 1 = 3/2), mas em s dá −3 · 1/2 + 2 = 1/2, não 3/2.",
+    "C": "(1/2, 3/2) não confere: está em r (1/2 + 1 = 3/2), mas em s dá −3 × 1/2 + 2 = 1/2, não 3/2.",
     "D": "(3/2, 1/2) não confere: em r dá 3/2 + 1 = 5/2 e em s dá −9/2 + 2 = −5/2; não está em nenhuma das retas."
    },
-   "armadilha": "Inverter o par: (x, y) começa pela abscissa 1/4, não pela ordenada 5/4.",
+   "armadilha": "Inverter o par: (x, y) começa pela abscissa 1/4; escrever (5/4, 1/4) é a alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "As coordenadas do ponto B, interseção de r e s.",
@@ -601,7 +602,7 @@
     "nota": "o 4 passa dividindo"
    },
    {
-    "linha": "y = 1/4 + 1 = 5/4",
+    "linha": "y = 1/4 + 1 → y = 5/4",
     "nota": "substituir em r"
    }
   ],
@@ -615,7 +616,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5a7a9b5d": {
   "n": "26",
@@ -652,43 +656,37 @@
    "passos": [
     {
      "faz": "Ache B igualando as retas",
-     "conta": "x + 1 = −3x + 2 → 4x = 1 → x = 1/4\ny = 1/4 + 1 → y = 5/4",
-     "porque": "No ponto de encontro as duas retas têm o mesmo y. O −3x passa para a esquerda somando, e o 1 passa para a direita subtraindo.",
+     "conta": "x + 1 = −3x + 2 → x + 3x = 2 − 1 → 4x = 1 → x = 1/4 | y = 1/4 + 1 = 1/4 + 4/4 = 5/4",
+     "porque": "No ponto de encontro as duas retas têm o mesmo y. O −3x passa para a esquerda somando, o 1 passa para a direita subtraindo, e o 4 que multiplica x passa dividindo. O y sai de y = x + 1, com 1 = 4/4.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache os cortes no eixo x",
-     "conta": "r: 0 = x + 1 → x = −1\ns: 0 = −3x + 2 → 3x = 2 → x = 2/3",
-     "porque": "No eixo x, y vale 0. São os outros dois vértices do triângulo: (−1, 0) e (2/3, 0).",
+     "conta": "r: 0 = x + 1 → x = −1 | s: 0 = −3x + 2 → 3x = 2 → x = 2/3",
+     "porque": "No eixo x, y vale 0. Pela figura, o triângulo tem vértices B e esses dois cortes: (−1, 0) e (2/3, 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a base",
-     "conta": "2/3 − (−1) = 2/3 + 3/3 → base = 5/3",
-     "porque": "A base é a distância horizontal entre os dois cortes.",
+     "conta": "2/3 − (−1) = 2/3 + 3/3 = 5/3",
+     "porque": "A base fica no eixo x, entre os dois cortes: é a diferença dos x. Menos com menos vira mais, e 1 = 3/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área",
-     "conta": "(5/3 × 5/4) ÷ 2 = (25/12) ÷ 2 → área = 25/24",
-     "porque": "A altura é a distância de B ao eixo x, isto é, y de B = 5/4.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "área = 25/24 → alternativa C",
-     "porque": "O valor bate com a alternativa C.",
+     "conta": "5/3 × 5/4 = 25/12 | 25/12 × 1/2 = 25/24",
+     "porque": "A altura é a distância de B ao eixo x, isto é, o y de B, 5/4. Área do triângulo = base × altura/2 (metade do retângulo de mesma base e altura); dividir por 2 é multiplicar por 1/2. Alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 25/24.",
    "checagem": "Regra dos produtos cruzados com (−1, 0), (2/3, 0) e (1/4, 5/4): (−1)·0 − (2/3)·0 + (2/3)·(5/4) − (1/4)·0 + (1/4)·0 − (−1)·(5/4) = 10/12 + 5/4 = 25/12; metade: 25/24. Fecha.",
    "erradas": {
-    "A": "25/6 não confere: é o quádruplo da área certa (25/24 × 4 = 25/6). Com base 5/3 e altura 5/4, a área é (5/3 × 5/4) ÷ 2 = 25/24.",
-    "B": "25/12 sai de esquecer o ÷ 2: base × altura = 5/3 × 5/4 = 25/12. Isso é o retângulo, o dobro do triângulo.",
+    "A": "25/6 sai de multiplicar por 2 em vez de dividir: 5/3 × 5/4 = 25/12, e 25/12 × 2 = 25/6. A área do triângulo é a metade de 25/12: 25/24.",
+    "B": "25/12 sai de esquecer a metade: 5/3 × 5/4 = 25/12, a área do retângulo de mesma base e altura. O triângulo é metade dele: 25/24.",
     "D": "24/25 sai de inverter a fração: o certo é 25/24 (um pouco maior que 1), não 24/25."
    },
-   "armadilha": "Esquecer a divisão por 2: base × altura dá 25/12, a área de um retângulo.",
+   "armadilha": "Esquecer a metade: base × altura = 5/3 × 5/4 = 25/12, alternativa B, é a área do retângulo, o dobro do triângulo.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo de vértices B e os cortes de r e s no eixo x.",
@@ -704,27 +702,19 @@
   ],
   "quadro": [
    {
-    "linha": "x + 1 = −3x + 2 → 4x = 1 → x = 1/4",
-    "nota": "intersecção"
+    "linha": "x + 1 = −3x + 2 → x + 3x = 2 − 1 → 4x = 1 → x = 1/4 | y = 1/4 + 1 = 1/4 + 4/4 = 5/4",
+    "nota": "B = (1/4, 5/4)"
    },
    {
-    "linha": "y = 1/4 + 1 = 5/4",
-    "nota": "altura"
+    "linha": "r: 0 = x + 1 → x = −1 | s: 0 = −3x + 2 → 3x = 2 → x = 2/3",
+    "nota": "cortes no eixo x"
    },
    {
-    "linha": "0 = x + 1 → x = −1",
-    "nota": "corte de r"
-   },
-   {
-    "linha": "0 = −3x + 2 → x = 2/3",
-    "nota": "corte de s"
-   },
-   {
-    "linha": "2/3 + 1 = 5/3",
+    "linha": "2/3 − (−1) = 2/3 + 3/3 = 5/3",
     "nota": "base"
    },
    {
-    "linha": "(5/3 × 5/4) ÷ 2 = 25/24",
+    "linha": "5/3 × 5/4 = 25/12 | 25/12 × 1/2 = 25/24",
     "nota": "área"
    }
   ],
@@ -743,7 +733,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdc16cbf7": {
   "n": "30",
@@ -775,32 +768,32 @@
    "passos": [
     {
      "faz": "Distribua as viagens pelas linhas",
-     "conta": "3 viagens em 3 linhas → 3! = 6",
-     "porque": "Qualquer viagem pode ir para qualquer linha, uma por linha.",
+     "conta": "3! = 3 × 2 × 1 = 6",
+     "porque": "Qualquer viagem pode ir para qualquer das 3 linhas, uma por linha: 3 opções para a 1.ª linha, 2 para a 2.ª, 1 para a 3.ª. Esse produto se escreve 3! (fatorial de 3).",
      "tipo": "calcular"
     },
     {
      "faz": "Arranje as fotos de Salvador",
-     "conta": "A(4, 3) = 4!/1! → 24 = 4!",
-     "porque": "Escolhem-se 3 das 4 fotos e a ordem nas três posições importa.",
+     "conta": "A(4, 3) = 4 × 3 × 2 = 24 = 4!",
+     "porque": "Escolhem-se 3 das 4 fotos e a ordem nas três posições importa (arranjo, A(n, p) = n!/(n − p)!): 4 opções para a 1.ª posição, 3 para a 2.ª, 2 para a 3.ª.",
      "tipo": "calcular"
     },
     {
      "faz": "Arranje Jalapão e Rio",
-     "conta": "A(5, 3) = 5!/2! → 60 | Rio: 60",
-     "porque": "Cada uma tem 5 fotos para 3 posições ordenadas.",
+     "conta": "Jalapão: A(5, 3) = 5 × 4 × 3 = 60 | Rio: A(5, 3) = 60",
+     "porque": "Cada uma tem 5 fotos para 3 posições ordenadas: 5, depois 4, depois 3 opções. Em fatoriais, A(5, 3) = 5!/2!.",
      "tipo": "calcular"
     },
     {
-     "faz": "Multiplique e reescreva",
+     "faz": "Multiplique",
+     "conta": "6 × 24 × 60 × 60 = 518 400",
+     "porque": "Cada escolha de linhas combina com cada arrumação das fotos (princípio multiplicativo).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Reescreva na forma das alternativas",
      "conta": "3! × 4! × (5!/2!) × (5!/2!) → 3! × 4! × (5!)²/4 → (5!)² × 3! × 6 → (5!)² × (3!)²",
-     "porque": "4!/4 = 6 = 3!, então o fator 4! junto com o 4 do denominador vira mais um 3!. Valor: 6 × 24 × 60 × 60 = 518 400.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "(5!)² × (3!)² → alternativa B",
-     "porque": "É a forma da alternativa B.",
+     "porque": "2! × 2! = 4 vai para baixo de (5!)², e 4!/4 = 24/4 = 6 = 3!. Confere: (5!)² × (3!)² = 14 400 × 36 = 518 400. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -811,7 +804,7 @@
     "C": "(5!)² × (4!)² não confere: vale 8 294 400, 16 vezes o total certo de 518 400.",
     "D": "5! × 4! não confere: vale 2 880, menos que só as fotos do Jalapão e do Rio combinadas (60 × 60 = 3 600)."
    },
-   "armadilha": "Esquecer que a escolha de qual viagem fica em cada linha também conta: são 3! modos.",
+   "armadilha": "Esquecer que a escolha de qual viagem fica em cada linha também conta (3! modos): sai 4! × 60 × 60 = (5!)² × 3!, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "O número total de modos de Carol organizar as 9 fotos na grade.",
@@ -827,20 +820,20 @@
   ],
   "quadro": [
    {
-    "linha": "3! = 6",
+    "linha": "3! = 3 × 2 × 1 = 6",
     "nota": "viagens nas linhas"
    },
    {
-    "linha": "A(4,3) = 24 ; A(5,3) = 60 ; A(5,3) = 60",
-    "nota": "fotos em cada linha"
+    "linha": "A(4, 3) = 4 × 3 × 2 = 24 = 4!",
+    "nota": "Salvador"
+   },
+   {
+    "linha": "Jalapão: A(5, 3) = 5 × 4 × 3 = 60 | Rio: A(5, 3) = 60",
+    "nota": "Jalapão e Rio"
    },
    {
     "linha": "6 × 24 × 60 × 60 = 518 400",
     "nota": "princípio multiplicativo"
-   },
-   {
-    "linha": "(5!)² × (3!)² = 14 400 × 36 = 518 400",
-    "nota": "mesma conta na forma da alternativa"
    }
   ],
   "visual": null,
@@ -853,6 +846,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

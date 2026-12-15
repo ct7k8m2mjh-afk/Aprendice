@@ -547,7 +547,7 @@
     },
     {
      "faz": "Ache o passo da linha de baixo",
-     "conta": "20 − 56 = 4r → r = −36/4 = −9 → 56, 47, 38, 29, 20",
+     "conta": "20 − 56 = 4r → −36 = 4r → r = −36/4 → r = −9 | 56, 47, 38, 29, 20",
      "porque": "De 56 a 20 são quatro passos; o passo é negativo porque os números descem. A casa do meio vale 38.",
      "tipo": "calcular"
     },
@@ -565,7 +565,7 @@
     "B": "32 não confere: com 30 em cima, 32 no meio daria passo 1 na coluna, e a última casa seria 34, não 38.",
     "D": "36 não confere: com 30 em cima, 36 no meio daria passo 3, e a última casa seria 42, não 38."
    },
-   "armadilha": "O N não está na linha de cima: é preciso descer pela coluna até a linha de baixo, que também tem de ser completada.",
+   "armadilha": "Parar na linha de cima e marcar 30, alternativa A: 30 é a casa do meio da 1.ª linha; o N está no centro da tabela, entre o 30 de cima e o 38 de baixo.",
    "alerta": "",
    "essencial": {
     "pede": "O número do centro de uma tabela 5 × 5 em que linhas e colunas são PA.",
@@ -589,23 +589,23 @@
     "nota": "passo da linha 1"
    },
    {
-    "linha": "a₁₃ = 15 + 15 = 30",
-    "nota": "casa do meio de cima"
+    "linha": "0, 15, 30, 45, 60",
+    "nota": "casa do meio de cima: 30"
    },
    {
     "linha": "20 − 56 = 4r",
     "nota": "quatro passos na linha de baixo"
    },
    {
-    "linha": "r = −36/4 = −9",
+    "linha": "r = −9",
     "nota": "passo da linha 5"
    },
    {
-    "linha": "a₅₃ = 56 − 18 = 38",
-    "nota": "casa do meio de baixo"
+    "linha": "56, 47, 38, 29, 20",
+    "nota": "casa do meio de baixo: 38"
    },
    {
-    "linha": "N = (30 + 38)/2 = 34",
+    "linha": "N = (30 + 38)/2 = 68/2 = 34",
     "nota": "N está no meio da coluna"
    }
   ],
@@ -619,7 +619,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6990b787": {
   "n": "53",
@@ -633,11 +636,11 @@
    "antes": {
     "texto": "O preço acompanha o volume, então basta calcular os cinco volumes e ficar com os três menores. Os valores saem todos perto de 27 000 cm³; a diferença está nos detalhes, por isso faça cada conta inteira, com π = 3 como a prova manda.",
     "formulas": [
-     "cilindro: π·R²·H",
-     "cone: (π·R²·H)/3",
+     "cilindro: π × R² × H",
+     "cone: (π × R² × H)/3",
      "cubo: L³",
-     "esfera: (4/3)·π·R³ (com π = 3, vira 4·R³)",
-     "prisma de base quadrada: L²·H"
+     "esfera: (4/3) × π × R³ (com π = 3, vira 4 × R³)",
+     "prisma de base quadrada: L² × H"
     ],
     "simbolos": [
      [
@@ -654,32 +657,26 @@
    "passos": [
     {
      "faz": "Calcule cilindro e cone",
-     "conta": "V₁ = 3·20²·23 → V₁ = 27600\nV₂ = (3·28²·35)/3 → V₂ = 784·35 → V₂ = 27440",
-     "porque": "No cone, o π = 3 cancela com o 1/3 da fórmula, e sobra R²·H.",
+     "conta": "V₁ = 3 × 20² × 23 → V₁ = 27 600 | V₂ = (3 × 28² × 35)/3 → V₂ = 784 × 35 → V₂ = 27 440",
+     "porque": "Cilindro (V₁, R₁ = 20 cm e H₁ = 23 cm): π × R² × H, área da base vezes a altura. Cone (V₂, R₂ = 28 cm e H₂ = 35 cm): (π × R² × H)/3; com π = 3, o 3 cancela e sobra R² × H.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule cubo e esfera",
-     "conta": "V₃ = 30³ → V₃ = 27000\nV₄ = (4/3)·3·19³ → V₄ = 4·6859 → V₄ = 27436",
-     "porque": "Na esfera, o 3 de π cancela com o 3 do 4/3, e sobra 4·R³.",
+     "conta": "V₃ = 30³ → V₃ = 27 000 | V₄ = (4/3) × 3 × 19³ → V₄ = 4 × 6 859 → V₄ = 27 436",
+     "porque": "Cubo (V₃, aresta L₃ = 30 cm): L³. Esfera (V₄, raio R₄ = 19 cm): (4/3) × π × R³; com π = 3, o 3 de π cancela com o 3 do 4/3, e sobra 4 × R³.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o prisma",
-     "conta": "V₅ = 31²·29 → V₅ = 961·29 → V₅ = 27869",
-     "porque": "Base quadrada de lado 31 cm vezes a altura de 29 cm.",
+     "conta": "V₅ = 31² × 29 → V₅ = 961 × 29 → V₅ = 27 869",
+     "porque": "Prisma de base quadrada (V₅): L² × H, a área da base (quadrado de lado L₅ = 31 cm) vezes a altura H₅ = 29 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Ordene os volumes",
-     "conta": "27000 < 27436 < 27440 < 27600 < 27869",
-     "porque": "Cubo, esfera e cone são os três menores; cilindro e prisma ficam de fora.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "três mais baratos: cubo, esfera e cone",
-     "porque": "É a alternativa A, que lista cone, cubo e esfera.",
+     "conta": "27 000 < 27 436 < 27 440 < 27 600 < 27 869",
+     "porque": "Preço proporcional ao volume: cubo, esfera e cone são os três menores; cilindro e prisma ficam de fora. É a alternativa A, que lista cone, cubo e esfera.",
      "tipo": "concluir"
     }
    ],
@@ -687,10 +684,10 @@
    "checagem": "O corte está entre o cone (27 440) e o cilindro (27 600): diferença de 160 cm³. Esfera e cone diferem só 4 cm³ (27 436 e 27 440), mas os dois ficam abaixo do cilindro, então a escolha não muda.",
    "erradas": {
     "B": "Inclui o cilindro, de 27 600 cm³, que é o 4º menor volume; a esfera, de 27 436 cm³, é mais barata.",
-    "C": "Inclui o prisma, de 27 869 cm³, que é o maior volume de todos; deixa de fora o cone, de 27 440 cm³.",
+    "C": "Vem de usar π = 3,14 em vez do π = 3 que a prova manda: a esfera vira (4/3) × 3,14 × 6 859 ≈ 28 716 cm³, o cone 3,14 × 784 × 35/3 ≈ 28 721 cm³ e o cilindro 3,14 × 400 × 23 = 28 888 cm³, e o prisma (27 869) passa a ser o 2º menor. Com π = 3, o prisma é o maior.",
     "D": "Inclui o cilindro (27 600 cm³) e o prisma (27 869 cm³), os dois maiores volumes."
    },
-   "armadilha": "Os volumes são quase iguais: estimar pelo desenho (que a prova avisa estar fora de escala) ou esquecer o 1/3 do cone muda a ordem.",
+   "armadilha": "Usar π = 3,14 em vez do π = 3 que a prova manda: esfera, cone e cilindro passam de 28 700 cm³, e os três menores viram cubo, prisma e esfera, alternativa C. Com π = 3, a esfera (27 436) e o cone (27 440) ficam abaixo do prisma (27 869).",
    "alerta": "",
    "essencial": {
     "pede": "Os três sólidos de menor volume entre cilindro, cone, cubo, esfera e prisma.",
@@ -706,27 +703,19 @@
   ],
   "quadro": [
    {
-    "linha": "V₁ = 3·20²·23 = 27600",
-    "nota": "cilindro"
+    "linha": "V₁ = 3 × 20² × 23 → V₁ = 27 600 | V₂ = (3 × 28² × 35)/3 → V₂ = 784 × 35 → V₂ = 27 440",
+    "nota": "cilindro e cone"
    },
    {
-    "linha": "V₂ = (3·28²·35)/3 = 27440",
-    "nota": "cone"
+    "linha": "V₃ = 30³ → V₃ = 27 000 | V₄ = (4/3) × 3 × 19³ → V₄ = 4 × 6 859 → V₄ = 27 436",
+    "nota": "cubo e esfera"
    },
    {
-    "linha": "V₃ = 30³ = 27000",
-    "nota": "cubo"
-   },
-   {
-    "linha": "V₄ = (4/3)·3·19³ = 27436",
-    "nota": "esfera"
-   },
-   {
-    "linha": "V₅ = 31²·29 = 27869",
+    "linha": "V₅ = 31² × 29 → V₅ = 961 × 29 → V₅ = 27 869",
     "nota": "prisma"
    },
    {
-    "linha": "27000 < 27436 < 27440 < 27600 < 27869",
+    "linha": "27 000 < 27 436 < 27 440 < 27 600 < 27 869",
     "nota": "cubo, esfera, cone"
    }
   ],
@@ -740,7 +729,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa6655beb": {
   "n": "56",
@@ -771,14 +763,14 @@
    "passos": [
     {
      "faz": "Separe doentes e saudáveis",
-     "conta": "10000 · 0,05 = 500 doentes | 10000 − 500 = 9500 saudáveis",
-     "porque": "5 % da população tem a doença; o restante é saudável.",
+     "conta": "10000 × 0,05 = 500 | 10000 − 500 = 9500",
+     "porque": "Imagine 10 000 pessoas: 5% da população tem a doença (500); o restante é saudável (9 500).",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os positivos de cada grupo",
-     "conta": "500 · 0,9 = 450 | 9500 · 0,01 = 95",
-     "porque": "O teste detecta 90 % dos doentes e dá falso positivo em 1 % dos saudáveis.",
+     "conta": "500 × 0,9 = 450 | 9500 × 0,01 = 95",
+     "porque": "O teste detecta 90% dos doentes e dá falso positivo em 1% dos saudáveis.",
      "tipo": "calcular"
     },
     {
@@ -789,19 +781,19 @@
     },
     {
      "faz": "Ligue à alternativa mais próxima",
-     "conta": "82,6 % ≈ 80 % → alternativa B",
-     "porque": "A questão pede o valor aproximado; 82,6 % fica mais perto de 80 % do que de 75 % ou 90 %.",
+     "conta": "0,826 = 82,6% ≈ 80%",
+     "porque": "A questão pede o valor aproximado; 82,6% fica mais perto de 80% do que de 75% ou 90%: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — aproximadamente 80 %",
    "checagem": "Pelos falsos: dos 545 positivos, 95 são saudáveis, 95/545 ≈ 0,174 = 17,4%. Então os doentes são 100% − 17,4% = 82,6% dos positivos.",
    "erradas": {
-    "A": "75% não confere: só sairia com 150 falsos positivos (450/(450 + 150) = 0,75), cerca de 1,6% dos saudáveis; com 1%, são 95 e o resultado é 82,6%.",
+    "A": "75% sai de montar o denominador com as taxas soltas, 5% de doentes + 1% de falso positivo: (0,05 × 0,9)/(0,05 + 0,01) = 0,045/0,06 = 0,75. O denominador certo são os positivos, 450 + 95 = 545, e 450/545 ≈ 82,6%.",
     "C": "90 % sai de responder a eficiência do teste, P(positivo | doente) = 0,9, e não P(doente | positivo).",
     "D": "95 % sai de tomar a fração de saudáveis da população, 100 % − 5 % = 95 %, que não é a chance pedida."
    },
-   "armadilha": "Confundir P(doente | positivo) com a eficiência do teste, 90 %, e esquecer os 95 falsos positivos.",
+   "armadilha": "Confundir a chance pedida com a eficiência do teste, 90% (alternativa C): o teste acerta 90% dos doentes, mas entre os 545 positivos há 95 saudáveis.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de ter a doença sabendo que o teste deu positivo.",
@@ -817,15 +809,15 @@
   ],
   "quadro": [
    {
-    "linha": "500 doentes | 9500 saudáveis",
-    "nota": "5 % de 10 000"
+    "linha": "10000 × 0,05 = 500 | 10000 − 500 = 9500",
+    "nota": "5% de 10 000 são doentes"
    },
    {
-    "linha": "500 · 0,9 = 450 | 9500 · 0,01 = 95",
+    "linha": "500 × 0,9 = 450 | 9500 × 0,01 = 95",
     "nota": "positivos de cada grupo"
    },
    {
-    "linha": "450/545 ≈ 0,826",
+    "linha": "450/(450 + 95) = 450/545 ≈ 0,826",
     "nota": "doentes entre os positivos"
    }
   ],
@@ -839,7 +831,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9b414097": {
   "n": "57",
@@ -884,32 +879,32 @@
    "passos": [
     {
      "faz": "Monte a equação do decaimento",
-     "conta": "200 · (1/2)^(t/6) = 30 → (1/2)^(t/6) = 30/200 = 3/20",
-     "porque": "O 200 que multiplica passa dividindo. A potência fica sozinha de um lado, pronta para o logaritmo.",
+     "conta": "200 × (1/2)^(t/6) = 30 → (1/2)^(t/6) = 30/200 = 3/20",
+     "porque": "Meia-vida é o tempo para a quantidade cair à metade, aqui 6 h. Em t horas passam t/6 meias-vidas, e cada uma multiplica a quantidade por 1/2: Q(t) = 200 × (1/2)^(t/6). O 200 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Inverta os dois lados",
-     "conta": "(1/2)^(t/6) = 3/20 → 2^(t/6) = 20/3",
-     "porque": "Inverter troca 1/2 por 2 e 3/20 por 20/3. Assim os logaritmos ficam positivos e não há sinal para perder.",
+     "conta": "2^(t/6) = 20/3",
+     "porque": "O inverso de (1/2)^(t/6) é 2^(t/6), e o de 3/20 é 20/3. Assim os logaritmos ficam positivos e não há sinal para perder.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique log dos dois lados",
-     "conta": "log 2^(t/6) = log(20/3) → (t/6) · log 2 = log 2 + log 10 − log 3",
-     "porque": "O expoente desce multiplicando o log. E log 20 = log 2 + log 10, com log 10 = 1.",
+     "conta": "log 2^(t/6) = log(20/3) → (t/6) × log 2 = log 2 + log 10 − log 3",
+     "porque": "log é o logaritmo na base 10: o expoente a que se eleva o 10 para dar o número (log 10 = 1, porque 10¹ = 10). Pela propriedade log(aⁿ) = n × log a, o expoente desce multiplicando. E log(20/3) = log 20 − log 3 (log da divisão é a diferença dos logs), com log 20 = log(2 × 10) = log 2 + log 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os dados e isole t",
-     "conta": "(t/6) · 0,301 = 0,301 + 1 − 0,477 → (t/6) · 0,301 = 0,824 → t = 6 · 0,824/0,301 ≈ 16,4",
-     "porque": "O 0,301 que multiplica passa dividindo e o 6 que divide passa multiplicando. São cerca de 2,74 meias-vidas.",
+     "conta": "(t/6) × 0,301 = 0,301 + 1 − 0,477 → (t/6) × 0,301 = 0,824 → t = 6 × 0,824/0,301 ≈ 16,4",
+     "porque": "log 2 ≈ 0,301 e log 3 ≈ 0,477 são dados da prova. O 0,301 que multiplica passa dividindo e o 6 que divide passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Volte ao comando",
-     "conta": "t ≈ 16,4 h → aproximadamente 16 horas → alternativa A",
-     "porque": "A pergunta pede o tempo aproximado; 16,4 h fica mais perto de 16 h do que de 18 h.",
+     "conta": "",
+     "porque": "A pergunta pede o tempo aproximado; 16,4 h fica mais perto de 16 h do que de 18 h: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -917,10 +912,10 @@
    "checagem": "Conte as meias-vidas inteiras: 200 → 100 mg (6 h) → 50 mg (12 h) → 25 mg (18 h). Os 30 mg ficam entre 50 e 25 mg, então o tempo fica entre 12 h e 18 h; das alternativas, só 16 h está nesse intervalo.",
    "erradas": {
     "B": "18 horas sai de contar meias-vidas inteiras: 200 → 100 → 50 → 25 são 3 × 6 = 18 h. Mas em 18 h restam 25 mg, abaixo dos 30 mg; os 30 mg chegam antes.",
-    "C": "20 horas não confere: 200 · (1/2)^(20/6) ≈ 19,8 mg, bem abaixo dos 30 mg pedidos.",
-    "D": "22 horas não confere: 200 · (1/2)^(22/6) ≈ 15,7 mg, cerca de metade dos 30 mg pedidos."
+    "C": "20 horas não confere: são 20/6 ≈ 3,3 meias-vidas, e restam 200 × (1/2)^(20/6) ≈ 19,8 mg, menos até que os 25 mg de 18 h.",
+    "D": "22 horas não confere: restam 200 × (1/2)^(22/6) ≈ 15,7 mg, cerca de metade dos 30 mg pedidos."
    },
-   "armadilha": "Contar meias-vidas inteiras até passar de 30 mg dá 18 h, mas aí restam 25 mg: o tempo certo cai no meio da 3ª meia-vida.",
+   "armadilha": "Contar meias-vidas inteiras: 200 → 100 → 50 → 25 mg em 18 h, alternativa B. Em 18 h restam 25 mg, abaixo de 30 mg; os 30 mg chegam antes, em cerca de 16 h.",
    "alerta": "",
    "essencial": {
     "pede": "Em quanto tempo 200 mg de um remédio com meia-vida de 6 h caem para 30 mg.",
@@ -936,11 +931,11 @@
   ],
   "quadro": [
    {
-    "linha": "200 · (1/2)^(t/6) = 30",
+    "linha": "200 × (1/2)^(t/6) = 30",
     "nota": "metade a cada 6 horas"
    },
    {
-    "linha": "(1/2)^(t/6) = 3/20",
+    "linha": "(1/2)^(t/6) = 30/200 = 3/20",
     "nota": "o 200 passa dividindo"
    },
    {
@@ -948,11 +943,11 @@
     "nota": "inverte os dois lados"
    },
    {
-    "linha": "(t/6) · 0,301 = 0,301 + 1 − 0,477",
-    "nota": "log dos dois lados; log 20 = log 2 + 1"
+    "linha": "(t/6) × log 2 = log 2 + log 10 − log 3",
+    "nota": "log dos dois lados"
    },
    {
-    "linha": "t = 6 · 0,824/0,301 ≈ 16,4",
+    "linha": "t = 6 × 0,824/0,301 ≈ 16,4",
     "nota": "isola t"
    }
   ],
@@ -971,7 +966,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P46bce23a": {
   "n": "60",
@@ -1015,43 +1013,43 @@
    "passos": [
     {
      "faz": "Traduza o limite de validade",
-     "conta": "C(t) ≥ 0,7 · C0 → limite: C0 · e^(−0,2t) = 0,7 · C0",
-     "porque": "A concentração só cai com o tempo; o prazo máximo é o instante em que ela chega exatamente a 70%.",
+     "conta": "C0 × e^(−0,2t) = 0,7 × C0",
+     "porque": "O modelo é C(t) = C0 × e^(−kt), com k = 0,2 dado e e ≈ 2,718 uma constante (o número de Euler). A concentração só cai com o tempo; o prazo máximo é o instante em que ela chega exatamente a 70% de C0.",
      "tipo": "localizar"
     },
     {
      "faz": "Cancele C0",
-     "conta": "C0 · e^(−0,2t) = 0,7 · C0 → e^(−0,2t) = 0,7",
+     "conta": "e^(−0,2t) = 0,7",
      "porque": "C0 multiplica os dois lados e passa dividindo: o prazo não depende da concentração inicial.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique ln dos dois lados",
      "conta": "ln e^(−0,2t) = ln 0,7 → −0,2t = −0,36",
-     "porque": "O ln desfaz a potência de e e deixa só o expoente.",
+     "porque": "ln é o logaritmo na base e: ln x é o expoente a que se eleva o e para dar x. Por isso ln(eˣ) = x: o ln desfaz a potência de e e deixa só o expoente. O enunciado dá ln 0,7 ≈ −0,36.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole t",
-     "conta": "−0,2t = −0,36 → t = (−0,36)/(−0,2) = 1,8",
+     "conta": "t = (−0,36)/(−0,2) = 1,8",
      "porque": "O −0,2 que multiplica t passa dividindo; negativo dividido por negativo dá positivo.",
      "tipo": "calcular"
     },
     {
      "faz": "Volte ao comando",
-     "conta": "t = 1,8 mês → alternativa B",
-     "porque": "Depois de 1,8 mês a concentração fica abaixo de 70%; esse é o prazo máximo de validade.",
+     "conta": "",
+     "porque": "O prazo máximo de validade é cerca de 1,8 mês: alternativa B. Depois disso a concentração fica abaixo de 70%.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — cerca de 1,8 mês",
    "checagem": "Volte ao modelo com t = 1,8: −0,2 · 1,8 = −0,36, e e^(−0,36) ≈ 0,698, ou seja, cerca de 70% de C0, exatamente o limite.",
    "erradas": {
-    "A": "1,2 mês não confere: −0,2 · 1,2 = −0,24, e e^(−0,24) ≈ 0,79. Ainda restam 79% do princípio ativo, então o prazo pode ir além.",
-    "C": "2,0 meses não confere: −0,2 · 2 = −0,4, e e^(−0,4) ≈ 0,67. Aí já há menos de 70%, abaixo do limite.",
-    "D": "2,5 meses não confere: −0,2 · 2,5 = −0,5, e e^(−0,5) ≈ 0,61, bem abaixo dos 70%."
+    "A": "1,2 mês não confere: −0,2 × 1,2 = −0,24, e e^(−0,24) ≈ 0,79. Ainda restam 79% do princípio ativo, então o prazo pode ir além.",
+    "C": "2,0 meses sai de arredondar 1,8 para cima. Mas com 2 meses, e^(−0,4) ≈ 0,67: já há menos de 70%, abaixo do limite. Num prazo máximo não se arredonda para cima.",
+    "D": "2,5 meses não confere: −0,2 × 2,5 = −0,5, e e^(−0,5) ≈ 0,61, bem abaixo dos 70%."
    },
-   "armadilha": "Os 70% são o que resta, não o que se perde: a equação é e^(−kt) = 0,7, e o C0 cancela.",
+   "armadilha": "Arredondar o prazo para cima, 2,0 meses (alternativa C): com 2 meses, e^(−0,2 × 2) = e^(−0,4) ≈ 0,67, a concentração já ficou abaixo de 70%. O prazo máximo é o instante em que sobra exatamente 70%: 1,8 mês.",
    "alerta": "",
    "essencial": {
     "pede": "O prazo máximo, em meses, até a concentração cair a 70% da inicial com k = 0,2.",
@@ -1067,7 +1065,7 @@
   ],
   "quadro": [
    {
-    "linha": "C0 · e^(−0,2t) = 0,7 · C0",
+    "linha": "C0 × e^(−0,2t) = 0,7 × C0",
     "nota": "limite de 70%"
    },
    {
@@ -1098,6 +1096,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -265,7 +265,7 @@
    "passos": [
     {
      "faz": "Ache a razão com o 1º e o 4º termos",
-     "conta": "37 + 3r = 109 → 3r = 72 → r = 24",
+     "conta": "37 + 3r = 109 → 3r = 109 − 37 → 3r = 72 → r = 72/3 → r = 24",
      "porque": "Do 1º ao 4º termo são 3 saltos de r; o 37 passa subtraindo e o 3 passa dividindo.",
      "tipo": "calcular"
     },
@@ -277,26 +277,26 @@
     },
     {
      "faz": "Confira o 5º termo e ache c",
-     "conta": "2a + 11 = 2 · 61 + 11 = 133 = 109 + 24 → c = 133 + 24 = 157",
-     "porque": "O 5º termo dado por 2a + 11 bate com 109 + 24, sinal de que a razão está certa.",
+     "conta": "2 × 61 + 11 = 133 | 109 + 24 = 133 | c = 133 + 24 = 157",
+     "porque": "O 5º termo, 2a + 11, tem de ser 109 + 24 = 133: bate, sinal de que a razão está certa. O 6º termo, c, vem uma razão depois.",
      "tipo": "calcular"
     },
     {
      "faz": "Some b e c",
-     "conta": "b + c = 85 + 157 = 242 → alternativa E",
-     "porque": "A pergunta é a soma b + c.",
+     "conta": "b + c = 85 + 157 = 242",
+     "porque": "A pergunta é a soma b + c: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 242",
    "checagem": "Use a propriedade da PA: termos equidistantes somam igual. b é o 3º termo e c o 6º; 3 + 6 = 9 = 4 + 5, então b + c = 109 + 133 = 242.",
    "erradas": {
-    "A": "A não confere: com b = 85, a soma 218 exigiria c = 133, que é o 5º termo; o 6º vem 24 depois, 157.",
-    "B": "B não confere: com b = 85, a soma 224 exigiria c = 139, que não é termo da PA (133 + 24 = 157).",
-    "C": "C não confere: com b = 85, a soma 230 exigiria c = 145, que não é termo da PA (133 + 24 = 157).",
-    "D": "D não confere: com b = 85, a soma 236 exigiria c = 151, que não é termo da PA (133 + 24 = 157)."
+    "A": "218 sai de contar 4 razões do 1º ao 4º termo: r = 72/4 = 18, b = 37 + 2 × 18 = 73 e c = 109 + 2 × 18 = 145, e 73 + 145 = 218. Do 1º ao 4º termo são 3 razões: r = 72/3 = 24, b = 85 e c = 157.",
+    "B": "Com b = 85, a soma 224 exigiria c = 139, mas c = 109 + 2 × 24 = 157.",
+    "C": "Com b = 85, a soma 230 exigiria c = 145, mas c = 109 + 2 × 24 = 157.",
+    "D": "236 sai de usar aₙ = a₁ + n × r, sem o −1: 109 = 37 + 4r dá r = 18, b = a₃ = 37 + 3 × 18 = 91 e c = a₆ = 37 + 6 × 18 = 145, e 91 + 145 = 236. O certo é aₙ = a₁ + (n − 1) × r: 109 = 37 + 3r, r = 24, b = 85 e c = 157."
    },
-   "armadilha": "Do 37 ao 109 são 3 razões, não 4: o 109 é o 4º termo, então a conta é 72 ÷ 3.",
+   "armadilha": "Do 37 ao 109 são 3 razões, não 4: o 109 é o 4º termo, então r = 72/3 = 24. Com 72/4 = 18 sai b = 73, c = 145 e b + c = 218, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A soma b + c na PA (37, a, b, 109, 2a + 11, c).",
@@ -320,12 +320,12 @@
     "nota": "o 37 passa subtraindo"
    },
    {
-    "linha": "r = 72/3 = 24",
+    "linha": "r = 24",
     "nota": "o 3 passa dividindo"
    },
    {
-    "linha": "b = 37 + 2 · 24 = 85 | c = 37 + 5 · 24 = 157",
-    "nota": "3º e 6º termos"
+    "linha": "c = 133 + 24 = 157",
+    "nota": "6º termo"
    },
    {
     "linha": "b + c = 85 + 157 = 242",
@@ -342,7 +342,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P19e574d3": {
   "n": "22",
@@ -357,7 +360,7 @@
    "antes": {
     "texto": "Primeiro descubra quanto vale cada quadradinho: o quadrado ABCD ocupa 3 × 3 quadradinhos e tem 81 cm², então cada quadradinho tem 9 cm² (lado 3 cm). Depois calcule tudo em quadradinhos: a figura grande (quadrilátero com vértices A, D e os dois cantos de cima) menos o quadrado branco. Só no fim converta para cm².",
     "formulas": [
-     "área de quadradinho = área de ABCD ÷ número de quadradinhos",
+     "área de quadradinho = área de ABCD/número de quadradinhos",
      "área do triângulo retângulo = (cateto × cateto)/2"
     ],
     "simbolos": [
@@ -375,44 +378,38 @@
    "passos": [
     {
      "faz": "Ache a área de cada quadradinho",
-     "conta": "81 ÷ (3 × 3) = 81 ÷ 9 = 9 cm²",
+     "conta": "81/(3 × 3) = 81/9 = 9",
      "porque": "AD e AB atravessam 3 quadradinhos cada, então ABCD tem 9 quadradinhos.",
      "tipo": "calcular"
     },
     {
      "faz": "Enquadre a figura num retângulo",
-     "conta": "7 × 6 = 42 quadradinhos",
+     "conta": "7 × 6 = 42",
      "porque": "O vértice de cima fica 2 quadradinhos à esquerda de A; o da direita, 2 à direita de D: largura 2 + 3 + 2 = 7. A altura vai de A ao vértice de cima: 6.",
-     "tipo": "localizar"
+     "tipo": "calcular"
     },
     {
      "faz": "Tire os três triângulos de fora",
      "conta": "42 − (2 × 6)/2 − (7 × 2)/2 − (2 × 4)/2 = 42 − 6 − 7 − 4 = 25",
-     "porque": "Os cantos do retângulo que ficam fora do quadrilátero são três triângulos retângulos: à esquerda, em cima e à direita.",
+     "porque": "Os cantos do retângulo que ficam fora do quadrilátero são três triângulos retângulos, e cada um vale cateto × cateto/2: à esquerda, catetos 2 e 6; em cima, 7 e 2; à direita, 2 e 4 (em quadradinhos).",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o quadrado branco e converta",
-     "conta": "25 − 9 = 16 quadradinhos → 16 × 9 = 144 cm²",
-     "porque": "O quadrado ABCD é branco, não sombreado; cada quadradinho vale 9 cm².",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a área sombreada",
-     "conta": "144 cm² → alternativa B",
-     "porque": "A pergunta é só a parte sombreada.",
+     "conta": "25 − 9 = 16 | 16 × 9 = 144",
+     "porque": "O quadrado ABCD é branco, não sombreado: sobram 16 quadradinhos, e cada um vale 9 cm². A área sombreada é 144 cm²: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 144 cm²",
    "checagem": "Corte o quadrilátero pela diagonal que sai de A até o vértice da direita: com A na origem e o quadradinho como unidade, o triângulo de cima, com vértices (0, 0), (−2, 6) e (5, 4), tem 19 quadradinhos, e o de baixo, com (0, 0), (5, 4) e (3, 0), tem 6. Total 25; menos 9 do quadrado, 16 quadradinhos de 9 cm² = 144 cm².",
    "erradas": {
-    "A": "A não confere: 100 ÷ 9 ≈ 11,1 quadradinhos, e a figura sombreada tem 16 quadradinhos inteiros (144 cm²).",
-    "C": "C não confere: 180 cm² são 20 quadradinhos, 4 a mais que os 16 da figura sombreada.",
-    "D": "D sai de misturar unidades: 225 cm² do quadrilátero menos 9 (o número de quadradinhos de ABCD, e não os 81 cm²) = 216.",
-    "E": "E não confere: 256 ÷ 9 ≈ 28,4 quadradinhos, e a figura sombreada tem 16 quadradinhos."
+    "A": "100 cm² não confere: a figura sombreada tem 25 − 9 = 16 quadradinhos de 9 cm², e 16 × 9 = 144 cm².",
+    "C": "180 cm² sai de esquecer o triângulo da direita (catetos 2 e 4, 4 quadradinhos): 42 − 6 − 7 = 29, 29 − 9 = 20 quadradinhos e 20 × 9 = 180 cm². Com ele, o quadrilátero tem 25 quadradinhos e a área sombreada é 16 × 9 = 144 cm².",
+    "D": "216 cm² sai de misturar unidades: 225 cm² do quadrilátero (25 × 9) menos 9, que é o número de quadradinhos de ABCD, e não os 81 cm². Na mesma unidade, 225 − 81 = 144.",
+    "E": "256 cm² não confere: a figura sombreada tem 16 quadradinhos de 9 cm², e 16 × 9 = 144 cm²."
    },
-   "armadilha": "O quadrado ABCD é branco: a figura sombreada é o quadrilátero grande MENOS os 81 cm² do quadrado.",
+   "armadilha": "Descontar o quadrado branco na unidade errada: tirar 9 (os quadradinhos de ABCD) dos 225 cm² do quadrilátero dá 216 cm², alternativa D. Em cm², o quadrado vale 81, e 225 − 81 = 144.",
    "alerta": "",
    "essencial": {
     "pede": "A área sombreada, em cm², na malha onde ABCD tem 81 cm².",
@@ -428,7 +425,7 @@
   ],
   "quadro": [
    {
-    "linha": "81 ÷ 9 = 9 cm²",
+    "linha": "81/(3 × 3) = 81/9 = 9",
     "nota": "área de cada quadradinho"
    },
    {
@@ -436,7 +433,7 @@
     "nota": "retângulo em volta"
    },
    {
-    "linha": "42 − 6 − 7 − 4 = 25",
+    "linha": "42 − (2 × 6)/2 − (7 × 2)/2 − (2 × 4)/2 = 42 − 6 − 7 − 4 = 25",
     "nota": "tira os três triângulos"
    },
    {
@@ -444,7 +441,7 @@
     "nota": "tira o quadrado ABCD"
    },
    {
-    "linha": "16 × 9 = 144 cm²",
+    "linha": "16 × 9 = 144",
     "nota": "converte para cm²"
    }
   ],
@@ -458,7 +455,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf0ccebe8": {
   "n": "23",
@@ -473,8 +473,8 @@
    "antes": {
     "texto": "Um prisma de base com 4 lados tem 12 arestas: 4 na base de baixo, 4 na de cima e 4 laterais, que medem a altura. No losango os 4 lados são iguais, então só há uma incógnita, o lado. A área lateral são 4 retângulos iguais, lado × altura.",
     "formulas": [
-     "soma das arestas = 8 · lado + 4 · altura",
-     "área lateral = 4 · lado · altura"
+     "soma das arestas = 8 × lado + 4 × altura",
+     "área lateral = 4 × lado × altura"
     ],
     "simbolos": [
      [
@@ -505,66 +505,56 @@
     },
     {
      "faz": "Monte a equação da soma",
-     "conta": "8ℓ + 4 · 8 = 88 → 8ℓ + 32 = 88",
-     "porque": "A soma de todas as arestas dada é 88 cm.",
+     "conta": "8ℓ + 4 × 8 = 88 → 8ℓ + 32 = 88",
+     "porque": "A soma de todas as arestas, dada no enunciado, é 88 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o lado do losango",
-     "conta": "8ℓ = 88 − 32 = 56 → ℓ = 56 ÷ 8 = 7 cm",
+     "conta": "8ℓ = 88 − 32 → 8ℓ = 56 → ℓ = 56/8 → ℓ = 7 cm",
      "porque": "O 32 passa subtraindo e o 8 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área lateral",
-     "conta": "4 · 7 · 8 = 224 cm²",
-     "porque": "Cada face lateral é um retângulo de 7 cm por 8 cm; são 4 faces iguais.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "área lateral = 224 cm² → alternativa C",
-     "porque": "O valor bate com a alternativa C.",
+     "conta": "4 × 7 × 8 = 224 cm²",
+     "porque": "Área lateral = soma das 4 faces laterais, sem as bases; cada uma é um retângulo de lado do losango (7 cm) por altura (8 cm). É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 224 cm²",
-   "checagem": "Refaça a soma com ℓ = 7: 8 · 7 + 4 · 8 = 56 + 32 = 88 cm, exatamente o dado. E a área lateral também é perímetro da base × altura: 28 · 8 = 224 cm².",
+   "checagem": "Refaça a soma com ℓ = 7: 8 × 7 + 4 × 8 = 56 + 32 = 88 cm, exatamente o dado. E a área lateral também é perímetro da base × altura: 28 × 8 = 224 cm².",
    "erradas": {
-    "A": "128 cm² não confere: daria ℓ = 128 ÷ 32 = 4 cm, e a soma das arestas seria 8 · 4 + 32 = 64 cm, não 88 cm.",
-    "B": "176 cm² não confere: daria ℓ = 176 ÷ 32 = 5,5 cm, e a soma das arestas seria 8 · 5,5 + 32 = 76 cm, não 88 cm.",
-    "D": "272 cm² não confere: daria ℓ = 272 ÷ 32 = 8,5 cm, e a soma das arestas seria 8 · 8,5 + 32 = 100 cm, não 88 cm.",
-    "E": "320 cm² sai de descontar a altura uma vez só: 8ℓ + 8 = 88 dá ℓ = 10 e 4 · 10 · 8 = 320. São 4 arestas laterais, que somam 32 cm."
+    "A": "128 cm² não confere: daria ℓ = 128/32 = 4 cm, e a soma das arestas seria 8 × 4 + 32 = 64 cm, não 88 cm.",
+    "B": "176 cm² não confere: daria ℓ = 176/32 = 5,5 cm, e a soma das arestas seria 8 × 5,5 + 32 = 76 cm, não 88 cm.",
+    "D": "272 cm² não confere: daria ℓ = 272/32 = 8,5 cm, e a soma das arestas seria 8 × 8,5 + 32 = 100 cm, não 88 cm.",
+    "E": "320 cm² sai de contar a altura uma vez só: 8ℓ + 8 = 88 dá ℓ = 10 e 4 × 10 × 8 = 320. São 4 arestas laterais, que somam 32 cm."
    },
-   "armadilha": "As arestas de altura são 4, não 1: a soma das laterais é 4 · 8 = 32 cm.",
+   "armadilha": "Contar a altura uma vez só (8ℓ + 8 = 88) dá ℓ = 10 e área lateral 4 × 10 × 8 = 320 cm², alternativa E. São 4 arestas laterais, que somam 4 × 8 = 32 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A área lateral do prisma de base losango.",
-    "chave": "Soma das 12 arestas: 8ℓ + 32 = 88, logo ℓ = 7 cm; área lateral 4 · 7 · 8.",
+    "chave": "Soma das 12 arestas: 8ℓ + 32 = 88, então ℓ = 7 cm | área lateral 4 × 7 × 8 = 224 cm².",
     "cuidado": "Conte as duas bases (8 lados) e as 4 arestas laterais."
    }
   },
   "caminhos": [
    {
     "nome": "teste das alternativas",
-    "ideia": "Divida cada área por 32 para achar ℓ e confira 8ℓ + 32 = 88: só 224 ÷ 32 = 7 fecha."
+    "ideia": "Divida cada área por 32 para achar ℓ e confira 8ℓ + 32 = 88: só 224/32 = 7 fecha."
    }
   ],
   "quadro": [
    {
-    "linha": "8ℓ + 4 · 8 = 88",
+    "linha": "8ℓ + 4 × 8 = 88 → 8ℓ + 32 = 88",
     "nota": "soma das 12 arestas"
    },
    {
-    "linha": "8ℓ = 88 − 32 = 56",
-    "nota": "o 32 passa subtraindo"
+    "linha": "8ℓ = 88 − 32 → 8ℓ = 56 → ℓ = 56/8 → ℓ = 7 cm",
+    "nota": "o 32 passa subtraindo e o 8 dividindo"
    },
    {
-    "linha": "ℓ = 56 ÷ 8 = 7",
-    "nota": "o 8 passa dividindo"
-   },
-   {
-    "linha": "4 · 7 · 8 = 224 cm²",
+    "linha": "4 × 7 × 8 = 224 cm²",
     "nota": "4 faces laterais de 7 por 8"
    }
   ],
@@ -578,7 +568,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc8f33b37": {
   "n": "24",
@@ -616,13 +609,13 @@
     {
      "faz": "Leia D e E",
      "conta": "D(4, 2) é ponto médio de AC | DE = 5 − 2 = 3",
-     "porque": "A mediatriz passa pelo ponto médio de AC; D e E estão na mesma vertical x = 4.",
+     "porque": "A mediatriz de AC é a reta perpendicular a AC que passa pelo meio dele; por isso D(4, 2) é o ponto médio de AC. D e E têm x = 4: a mediatriz é a vertical x = 4, então AC é horizontal (y = 2). Pela figura, E fica no lado AB.",
      "tipo": "localizar"
     },
     {
      "faz": "Use o ângulo de 45° em A",
      "conta": "AD = DE = 3 → A = (4 − 3, 2) = (1, 2)",
-     "porque": "ADE é retângulo em D com ângulo de 45° em A, então também é isósceles.",
+     "porque": "O triângulo é retângulo em C e isósceles, então os outros dois ângulos são iguais: (180° − 90°)/2 = 45°. No triângulo ADE, reto em D, o ângulo em A é 45° e o de E também; com dois ângulos iguais, os catetos são iguais: AD = DE. A fica 3 unidades à esquerda de D.",
      "tipo": "calcular"
     },
     {
@@ -639,7 +632,7 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "A(1, 2), B(7, 8), C(7, 2) → alternativa B",
+     "conta": "A(1, 2), B(7, 8), C(7, 2)",
      "porque": "As três coordenadas batem com a alternativa B.",
      "tipo": "concluir"
     }
@@ -663,7 +656,7 @@
   "caminhos": [
    {
     "nome": "semelhança",
-    "ideia": "ADE é semelhante a ACB com razão 1/2 (AD é metade de AC): BC = 2 · DE = 6."
+    "ideia": "ADE é semelhante a ACB com razão 1/2 (AD é metade de AC): BC = 2 × DE = 6."
    }
   ],
   "quadro": [
@@ -694,7 +687,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6e34730e": {
   "n": "26",
@@ -709,8 +705,8 @@
    "antes": {
     "texto": "A média de 146,1 cm para 10 alunos dá a soma das alturas: 1 461 cm. Escreva todas as alturas em função da de Ana e resolva uma equação. Depois ordene as alturas: os quatro mais baixos podem incluir meninos.",
     "formulas": [
-     "soma = média · quantidade",
-     "média = soma ÷ quantidade"
+     "soma = média × quantidade",
+     "média = soma/quantidade"
     ],
     "simbolos": [
      [
@@ -727,44 +723,44 @@
    "passos": [
     {
      "faz": "Escreva as alturas em função de Ana",
-     "conta": "Ana: a | Bel: a − 3 | Cris: a − 5 | meninos: 2a, 2(a − 3), 3 · 151",
-     "porque": "Bel é 3 cm mais baixa que Ana; Cris, 5 cm mais baixa.",
+     "conta": "Ana: a | Bel: a − 3 | Cris: a − 5 | meninos: a, a, a − 3, a − 3, 151, 151, 151",
+     "porque": "Bel é 3 cm mais baixa que Ana; Cris, 5 cm mais baixa. Dois meninos têm a altura de Ana, dois a de Bel e três têm 151 cm.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a soma pela média",
-     "conta": "a + (a − 3) + (a − 5) + 2a + 2(a − 3) + 453 = 146,1 · 10 → 7a + 439 = 1 461",
-     "porque": "A média vezes 10 dá a soma das alturas.",
+     "conta": "a + (a − 3) + (a − 5) + 2a + 2(a − 3) + 3 × 151 = 146,1 × 10 → 7a + 439 = 1 461",
+     "porque": "Média é a soma dividida pela quantidade; então a soma das 10 alturas é 146,1 × 10. Os dois meninos com a altura de Ana somam 2a, e os dois com a de Bel, 2(a − 3).",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a altura de Ana",
-     "conta": "7a = 1 461 − 439 = 1 022 → a = 1 022 ÷ 7 = 146",
+     "conta": "7a = 1 461 − 439 = 1 022 → a = 1 022/7 = 146",
      "porque": "O 439 passa subtraindo e o 7 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ordene e pegue os 4 mais baixos",
-     "conta": "Cris 141 | Bel 143 | 2 meninos 143 → 141, 143, 143, 143",
-     "porque": "Bel tem 146 − 3 = 143 e Cris, 146 − 5 = 141; dois meninos têm a altura de Bel.",
+     "conta": "146 − 5 = 141 | 146 − 3 = 143",
+     "porque": "Cris tem a − 5 e Bel a − 3. Em ordem, as dez alturas são 141 (Cris), 143 (Bel e dois meninos), 146 (Ana e dois meninos) e 151 (três meninos): os quatro mais baixos são 141, 143, 143 e 143.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule a média dos quatro",
      "conta": "(141 + 143 + 143 + 143)/4 = 570/4 = 142,5 cm",
-     "porque": "Soma dos quatro dividida por 4.",
+     "porque": "Soma dos quatro dividida por 4: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 142,5 cm",
-   "checagem": "Confira a média geral: 3 · 146 + 3 · 143 + 141 + 3 · 151 = 438 + 429 + 141 + 453 = 1 461, e 1 461 ÷ 10 = 146,1 cm. Fecha.",
+   "checagem": "Confira a média geral: 3 × 146 + 3 × 143 + 141 + 3 × 151 = 438 + 429 + 141 + 453 = 1 461, e 1 461/10 = 146,1 cm. Fecha.",
    "erradas": {
-    "A": "140,5 cm não confere: é menor que 141 cm, a altura de quem é o mais baixo da turma, e uma média nunca fica abaixo do menor valor.",
+    "A": "Uma média nunca fica abaixo do menor valor, e a mais baixa da turma, Cris, tem 146 − 5 = 141 cm: 140,5 cm é impossível.",
     "B": "141 cm sai de ficar só com Cris, a mais baixa (146 − 5 = 141). A média pedida é de quatro alunos, e os outros três têm 143 cm.",
-    "C": "141,5 cm não confere: com Cris (141) e três alunos de 143 cm, a soma é 570, e 570 ÷ 4 = 142,5.",
+    "C": "Com Cris (141) e três alunos de 143 cm, a soma é 570 e a média 570/4 = 142,5, e não 141,5.",
     "D": "142 cm sai da média só de Cris e Bel: (141 + 143)/2 = 142. Faltam os dois meninos com a altura de Bel."
    },
-   "armadilha": "Os quatro mais baixos não são só meninas: dois meninos têm a altura de Bel e entram na conta.",
+   "armadilha": "Ficar só com as meninas mais baixas, Cris e Bel, e fazer (141 + 143)/2 = 142, a alternativa D: os dois meninos com a altura de Bel também estão entre os quatro mais baixos.",
    "alerta": "",
    "essencial": {
     "pede": "A média das alturas dos 4 alunos mais baixos.",
@@ -788,7 +784,7 @@
     "nota": "o 439 passa subtraindo"
    },
    {
-    "linha": "a = 1 022 ÷ 7 = 146",
+    "linha": "a = 1 022/7 = 146",
     "nota": "o 7 passa dividindo"
    },
    {
@@ -806,7 +802,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2583e0a8": {
   "n": "20",
@@ -845,32 +844,32 @@
     },
     {
      "faz": "Calcule a 1ª linha de A·Bt",
-     "conta": "(−6)·4 + 3·(−1) + 0·5 = −27 | (−6)·2 + 3·0 + 0·0 = −12",
+     "conta": "(−6) × 4 + 3 × (−1) + 0 × 5 = −27 | (−6) × 2 + 3 × 0 + 0 × 0 = −12",
      "porque": "Linha 1 de A = (−6, 3, 0) contra cada coluna de Bt.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a 2ª linha de A·Bt",
-     "conta": "2·4 + 1·(−1) + 1·5 = 12 | 2·2 + 1·0 + 1·0 = 4",
+     "conta": "2 × 4 + 1 × (−1) + 1 × 5 = 12 | 2 × 2 + 1 × 0 + 1 × 0 = 4",
      "porque": "Linha 2 de A = (2, 1, 1) contra cada coluna de Bt.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o maior elemento",
-     "conta": "A·Bt = [[−27, −12], [12, 4]] → maior = 12 → alternativa D",
-     "porque": "Entre −27, −12, 12 e 4, o maior é 12. Negativo grande em módulo é pequeno.",
+     "conta": "−27 < −12 < 4 < 12",
+     "porque": "A × Bt tem os elementos −27, −12, 12 e 4. Comparando com o sinal, o maior é 12: alternativa D. Um negativo como −27 fica abaixo de todos, mesmo sendo o maior número sem o sinal.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 12",
    "checagem": "Sem montar Bt: cada elemento de A·Bt é uma linha de A vezes uma LINHA de B. Linha 2 de A com linha 1 de B: 2·4 + 1·(−1) + 1·5 = 12. Mesmo resultado.",
    "erradas": {
-    "A": "−9 não confere: os quatro elementos de A·Bt são −27, −12, 12 e 4; nenhum vale −9.",
-    "B": "−4 não confere: o elemento da linha 2, coluna 2 é 2·2 + 1·0 + 1·0 = +4, positivo; nenhum elemento vale −4.",
+    "A": "Os quatro elementos de A × Bt são −27, −12, 12 e 4; nenhum vale −9.",
+    "B": "O elemento da linha 2, coluna 2 é 2 × 2 + 1 × 0 + 1 × 0 = +4, positivo; nenhum elemento vale −4.",
     "C": "0 não confere: nenhum dos quatro elementos (−27, −12, 12, 4) é zero.",
-    "E": "27 sai de tomar o módulo: o elemento −27 é o MENOR da matriz, não o maior. O sinal conta."
+    "E": "27 sai de tomar o módulo (o número sem o sinal) de −27: mas −27 é o MENOR elemento da matriz, não o maior. O sinal conta."
    },
-   "armadilha": "O maior elemento é o maior com sinal: −27 tem o maior módulo, mas é o menor número da matriz.",
+   "armadilha": "Tomar o módulo (o número sem o sinal): −27 tem o maior módulo, mas é o menor número da matriz; quem o toma como 27 marca a alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "O maior elemento de A·Bt.",
@@ -886,28 +885,20 @@
   ],
   "quadro": [
    {
-    "linha": "Bt = [[4, 2], [−1, 0], [5, 0]]",
+    "linha": "B = [[4, −1, 5], [2, 0, 0]] → Bt = [[4, 2], [−1, 0], [5, 0]]",
     "nota": "linhas de B viram colunas"
    },
    {
-    "linha": "(−6)·4 + 3·(−1) + 0·5 = −27",
-    "nota": "linha 1 × coluna 1"
+    "linha": "(−6) × 4 + 3 × (−1) + 0 × 5 = −27 | (−6) × 2 + 3 × 0 + 0 × 0 = −12",
+    "nota": "linha 1 de A × colunas de Bt"
    },
    {
-    "linha": "(−6)·2 + 3·0 + 0·0 = −12",
-    "nota": "linha 1 × coluna 2"
+    "linha": "2 × 4 + 1 × (−1) + 1 × 5 = 12 | 2 × 2 + 1 × 0 + 1 × 0 = 4",
+    "nota": "linha 2 de A × colunas de Bt"
    },
    {
-    "linha": "2·4 + 1·(−1) + 1·5 = 12",
-    "nota": "linha 2 × coluna 1"
-   },
-   {
-    "linha": "2·2 + 1·0 + 1·0 = 4",
-    "nota": "linha 2 × coluna 2"
-   },
-   {
-    "linha": "maior entre −27, −12, 12, 4 = 12",
-    "nota": "resposta"
+    "linha": "−27 < −12 < 4 < 12",
+    "nota": "o maior é 12"
    }
   ],
   "visual": null,
@@ -920,7 +911,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P37914d34": {
   "n": "25",
@@ -954,38 +948,32 @@
     },
     {
      "faz": "Pinte A e D",
-     "conta": "A: 6 cores → D: 1 (a mesma de A)",
-     "porque": "Escolhida a cor de A, a de D está decidida.",
+     "conta": "A: 6 | D: 1",
+     "porque": "Escolhida a cor de A (6 opções), a de D está decidida: é a mesma.",
      "tipo": "calcular"
     },
     {
      "faz": "Pinte B, C e E",
-     "conta": "B ≠ A: 5 | C ≠ B e C ≠ D: 4 | E ≠ D = A: 5",
-     "porque": "C foge de duas cores diferentes (B e D). E é vizinho de D e de A, que têm a mesma cor, então perde só 1 cor.",
+     "conta": "B: 6 − 1 = 5 | C: 6 − 2 = 4 | E: 6 − 1 = 5",
+     "porque": "B foge da cor de A. C foge de duas cores diferentes (B e D). E é vizinho de D e de A, que têm a mesma cor, então perde só 1 cor.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique",
-     "conta": "6 · 5 · 4 · 5 = 600",
-     "porque": "Princípio multiplicativo: as escolhas são feitas em sequência.",
+     "conta": "6 × 5 × 4 × 5 = 600",
+     "porque": "Princípio multiplicativo: as escolhas são feitas em sequência. São 600 maneiras, alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "600 maneiras → alternativa D",
-     "porque": "Todas as restrições já foram usadas na contagem.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 600 maneiras",
-   "checagem": "Conte em outra ordem: A (6, e D junto), E (5), B (5: foge só de A, e pode repetir a cor de E, que não é vizinho dele) e C (4: foge de B e de D). 6 · 5 · 5 · 4 = 600. Fecha.",
+   "checagem": "Conte em outra ordem: A (6, e D junto), E (5), B (5: foge só de A, e pode repetir a cor de E, que não é vizinho dele) e C (4: foge de B e de D). 6 × 5 × 5 × 4 = 600. Fecha.",
    "erradas": {
-    "A": "360 = 6 · 5 · 4 · 3 sai de tirar de E três cores, como se ele fosse vizinho também de B e de C (fugindo de 3 cores); E só encosta em D e A, que têm a mesma cor.",
-    "B": "480 = 6 · 5 · 4 · 4 sai de tirar de E duas cores, como se A e D tivessem cores diferentes; como A = D, E perde só uma.",
-    "C": "540 não confere: 540 ÷ (6 · 5) = 18, e C e E juntos têm 4 · 5 = 20 combinações.",
-    "E": "720 = 6 · 5 · 4 · 3 · 2 sai de pintar os 5 setores com cores todas diferentes, o que contraria A e D com a mesma cor."
+    "A": "360 = 6 × 5 × 4 × 3 sai de tirar de E três cores, como se ele fosse vizinho também de B e de C (fugindo de 3 cores); E só encosta em D e A, que têm a mesma cor.",
+    "B": "480 = 6 × 5 × 4 × 4 sai de tirar de E duas cores, como se A e D tivessem cores diferentes; como A = D, E perde só uma.",
+    "C": "540 não confere: 540/(6 × 5) = 18, e C e E juntos têm 4 × 5 = 20 combinações. O engano que chega perto é tirar de E duas cores (480, alternativa B); o teste: E só foge da cor de A = D, 5 opções.",
+    "E": "720 = 6 × 5 × 4 × 3 × 2 sai de pintar os 5 setores com cores todas diferentes, o que contraria A e D com a mesma cor."
    },
-   "armadilha": "E é vizinho de D e de A, mas como os dois têm a mesma cor, E perde só uma opção: são 5, não 4.",
+   "armadilha": "Tirar de E duas cores, uma por vizinho, dá 6 × 5 × 4 × 4 = 480, a alternativa B; como A e D têm a mesma cor, E perde só uma: 5 opções.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas pinturas com A e D da mesma cor e vizinhos de cores diferentes.",
@@ -996,13 +984,13 @@
   "caminhos": [
    {
     "nome": "pelos pares",
-    "ideia": "A=D (6) e B (5); depois C e E são independentes: C tem 4 e E tem 5, total 6 · 5 · 20 = 600."
+    "ideia": "A=D (6) e B (5); depois C e E são independentes: C tem 4 e E tem 5, total 6 × 5 × 20 = 600."
    }
   ],
   "quadro": [
    {
-    "linha": "A: 6 | D = A",
-    "nota": "D não tem escolha"
+    "linha": "A: 6 | D: 1",
+    "nota": "D repete a cor de A"
    },
    {
     "linha": "B: 6 − 1 = 5",
@@ -1017,7 +1005,7 @@
     "nota": "foge de D = A"
    },
    {
-    "linha": "6 · 5 · 4 · 5 = 600",
+    "linha": "6 × 5 × 4 × 5 = 600",
     "nota": "princípio multiplicativo"
    }
   ],
@@ -1031,6 +1019,9 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-p2-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

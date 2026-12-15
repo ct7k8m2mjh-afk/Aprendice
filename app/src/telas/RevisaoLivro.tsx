@@ -12,22 +12,26 @@ import {
 import { defineTema, usaTema } from '../ui/Casca';
 import { Carregando, useTitulo } from '../ui/comum';
 import { Confira } from '../ui/revisao-livro/Confira';
-import { IcoSep, k, Livro, PapelCtx, reduz, Seta, SetaE, type Ganchos, type LivroCtx, type OpcAbre, type Papel, type PopMarca } from '../ui/revisao-livro/comum';
+import { IcoSep, k, Livro, PapelCtx, reduz, Seta, SetaE, useCobreCasca, type Ganchos, type LivroCtx, type OpcAbre, type Papel, type PopMarca } from '../ui/revisao-livro/comum';
 import { Mapa } from '../ui/revisao-livro/Mapa';
 import { Parada } from '../ui/revisao-livro/Parada';
 import { Resumo } from '../ui/revisao-livro/Resumo';
 import { Vespera } from '../ui/revisao-livro/Vespera';
 import { RevisaoGeralTela } from './RevisaoGeral';
+import { MateriaInteiraTela } from './MateriaInteira';
+import { areasDe, rotaMateria } from '../logica/materiaInteira';
 import '../estilo/livro.css';
 
 /** A revisão geral de cada matéria: Matemática abre no livro; as outras continuam na tela de tópicos, sem mudança. */
 export function RevisaoGeralRota() {
-  const { m } = useParams() as { m: string };
-  return temLivro(m) ? <RevisaoLivroTela /> : <RevisaoGeralTela />;
+  const { m, parte } = useParams() as { m: string; parte?: string };
+  if (!temLivro(m)) return <RevisaoGeralTela />;
+  return parte === 'materia' && areasDe(m) ? <MateriaInteiraTela /> : <RevisaoLivroTela />;
 }
 
 const Marcado = ({ t, toks }: { t: string; toks: string[] }) => <>{realca(t, toks).map((x, i) => (x.marca ? <mark key={i}>{x.t}</mark> : <Fragment key={i}>{x.t}</Fragment>))}</>;
 const VIRADA_MS = 620;
+const LIMITE_BAIXA = 720;
 
 interface Aviso { texto: string; botao?: string; acao?: () => void; n: number }
 
@@ -57,21 +61,15 @@ export function RevisaoLivroTela() {
   const existe = useCallback((id: string) => porId.has(id), [porId]);
   const comLicao = useMemo(() => new Set(ind?.licoes || []), [ind]);
 
-  // modo alternativo em avaliação pelo dono: ?menu=1 mostra o livro DENTRO da casca do site (menu lateral e barra do site
-  // visíveis); sem o parâmetro, a tela inteira de sempre. O parâmetro acompanha todos os endereços de dentro do livro.
-  const comMenu = qs.get('menu') === '1';
-  const rl = useCallback((t: string, o: Parameters<typeof rotaLivro>[2] = {}) => rotaLivro(m, t, { ...o, menu: comMenu }), [m, comMenu]);
-  const rs = rotaSumario(m, comMenu);
-  const [buscaAberta, setBuscaAberta] = useState(false);
-  // janela baixa: cabeçalhos compactos (classe lv-baixa). Até 720 px na tela inteira (como o protótipo); com o menu do
-  // site, a barra dele fica por cima do livro, então a regra começa em 810 px
-  const limiteBaixa = comMenu ? 810 : 720;
-  const [janelaBaixa, setJanelaBaixa] = useState(() => typeof innerHeight === 'number' && innerHeight <= limiteBaixa);
+  const rl = useCallback((t: string, o: Parameters<typeof rotaLivro>[2] = {}) => rotaLivro(m, t, o), [m]);
+  const rs = rotaSumario(m);
+  // janela baixa (até 720 px de altura, como o protótipo): cabeçalhos compactos (classe lv-baixa)
+  const [janelaBaixa, setJanelaBaixa] = useState(() => typeof innerHeight === 'number' && innerHeight <= LIMITE_BAIXA);
   useEffect(() => {
-    const f = () => setJanelaBaixa(innerHeight <= limiteBaixa);
+    const f = () => setJanelaBaixa(innerHeight <= LIMITE_BAIXA);
     f(); addEventListener('resize', f);
     return () => removeEventListener('resize', f);
-  }, [limiteBaixa]);
+  }, []);
 
   const noSumario = parte === 'sumario';
   const topico = parte && !noSumario ? porId.get(parte) || null : null;
@@ -89,7 +87,7 @@ export function RevisaoLivroTela() {
   const [pop, setPop] = useState<PopMarca | null>(null);
   const [rotas, setRotas] = useState<{ id: string; rota: number | null; reler: string | null }>({ id: '', rota: null, reler: null });
   const rota = rotas.id === idAberto ? rotas.rota : null, reler = rotas.id === idAberto ? rotas.reler : null;
-  const buscaRef = useRef<HTMLInputElement>(null), resRef = useRef<HTMLDivElement>(null), livroRef = useRef<HTMLDivElement>(null), mainRef = useRef<HTMLElement>(null);
+  const buscaRef = useRef<HTMLInputElement>(null), resRef = useRef<HTMLDivElement>(null), livroRef = useRef<HTMLDivElement>(null), mainRef = useRef<HTMLDivElement>(null);
   const ganchos = useRef<Ganchos | null>(null);
   const focoAntes = useRef<HTMLElement | null>(null), modalRef = useRef<HTMLDivElement>(null);
 
@@ -185,7 +183,7 @@ export function RevisaoLivroTela() {
     if (!licao || !idAberto) return null;
     const id = idAberto;
     return {
-      m, menu: comMenu, licao, spreads: spreadsDaLicao(licao), vista, rota, reler,
+      m, licao, spreads: spreadsDaLicao(licao), vista, rota, reler,
       defineRota: (r) => setRotas((a) => ({ id, rota: r, reler: a.id === id ? a.reler : null })),
       defineReler: (b) => setRotas((a) => ({ id, rota: a.id === id ? a.rota : null, reler: b })),
       ir, abreDuvida,
@@ -204,7 +202,7 @@ export function RevisaoLivroTela() {
       mostraPop: setPop,
       fala: setVoz, ganchos,
     };
-  }, [m, comMenu, licao, idAberto, vista, rota, reler, ir, abreDuvida]);
+  }, [m, licao, idAberto, vista, rota, reler, ir, abreDuvida]);
   // a página que está saindo fica como estava quando a folha começou a virar (o progresso gravado na virada não a redesenha)
   const ctxParado = useRef<LivroCtx | null>(null);
   if (!virada.saindo) ctxParado.current = ctx;
@@ -244,18 +242,16 @@ export function RevisaoLivroTela() {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     const al = e.target as HTMLElement, emCampo = !!al.matches?.('input,textarea,select,[role=slider]');
     if (e.key === '/' && !emCampo) {
-      // o campo já está na tela (tela inteira): o foco vai na hora, para nenhuma letra digitada em seguida se perder
-      e.preventDefault(); setBuscaAberta(true);
-      const foca = () => { buscaRef.current?.focus(); buscaRef.current?.select(); };
-      if (buscaRef.current) foca(); else setTimeout(foca, 0);
+      // o campo já está na tela: o foco vai na hora, para nenhuma letra digitada em seguida se perder
+      e.preventDefault(); buscaRef.current?.focus(); buscaRef.current?.select();
       return;
     }
     if (e.key === 'Escape') {
-      // Esc fecha primeiro o que estiver por cima (aviso, balão); no mapa do capítulo (ou no resumo de um tópico), na
-      // tela inteira, sai do livro e volta para a aba Revisão
+      // Esc fecha primeiro o que estiver por cima (aviso, balão); no mapa do capítulo (ou no resumo de um tópico),
+      // sai do livro e volta para a aba Revisão
       const tinha = !!aviso || !!pop;
       setAviso(null); setPop(null); ganchos.current?.sairFoco?.();
-      if (!tinha && !comMenu && !emCampo && !duvida && !virando && !noSumario && topico && (!spreads.length || sp?.id === 'mapa')) nav('/revisao');
+      if (!tinha && !emCampo && !duvida && !virando && !noSumario && topico && (!spreads.length || sp?.id === 'mapa')) nav('/revisao');
       return;
     }
     if (noSumario || !topico || emCampo || duvida || virando) return;
@@ -294,19 +290,10 @@ export function RevisaoLivroTela() {
   }, [chave, virando]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (noSumario) mainRef.current?.scrollTo(0, 0); }, [noSumario]);
   // a classe de janela baixa mudou as medidas das páginas: a página aberta refaz as suas
-  useEffect(() => { ganchos.current?.mede?.(); }, [janelaBaixa, comMenu]);
+  useEffect(() => { ganchos.current?.mede?.(); }, [janelaBaixa]);
   // o livro cobre a casca do site: enquanto ele está aberto, o menu e a barra de trás não recebem foco nem são lidos
   const pronto = !!info && dados !== undefined && !!ind && !!dados && topicos.length > 0 && !!parte;
-  useEffect(() => {
-    if (!pronto || comMenu) return;
-    const els = [...document.querySelectorAll<HTMLElement>('.casca > .lado, .casca > a.sr, .casca > .principal > .topo, .casca > .tabs')].filter((e) => !e.hasAttribute('inert'));
-    els.forEach((e) => e.setAttribute('inert', ''));
-    // o logo do menu está coberto pelo livro: escondido, a abertura do site (ao recarregar) some em fade em vez de
-    // voar até ele por cima da migalha
-    const logo = document.querySelector<HTMLElement>('.casca > .lado [data-logo-alvo]'), antes = logo?.style.display;
-    if (logo) logo.style.display = 'none';
-    return () => { els.forEach((e) => e.removeAttribute('inert')); if (logo) logo.style.display = antes || ''; };
-  }, [pronto, comMenu]);
+  useCobreCasca(pronto);
 
   /* ---------- rotas que só redirecionam ---------- */
   if (!info) return <div className="conteudo vazio"><h3>Matéria não encontrada</h3><Link to="/materias" className="btn sec">Ver matérias</Link></div>;
@@ -336,31 +323,26 @@ export function RevisaoLivroTela() {
   const temResultados = resAberto && toks.length > 0 && !noSumario;
   const sumAchados = toks.length ? achTop : null;
   const voltaAoCapitulo = aberto ? rl(aberto.id) : rs;
+  const temMateria = !!areasDe(m);
 
   return (
-    <div className={['lv', k(comMenu && 'com-menu', janelaBaixa && 'baixa')].filter(Boolean).join(' ')} onClick={(e) => { const al = e.target as HTMLElement; if (!al.closest('.lv-busca')) fechaRes(); if (pop && pop.modo === 'apagar' && !al.closest('.lv-pop,.lv-mt')) setPop(null); }}>
+    // key: a raiz nasce nova na tela inteira, em vez de reaproveitar o <div className="conteudo"> do "Carregando", que
+    // fica na coluna do site (o salto da coluna para a janela inteira dava CLS de 0,18 no Lighthouse)
+    <div key="lv" className={['lv', k(janelaBaixa && 'baixa')].filter(Boolean).join(' ')} onClick={(e) => { const al = e.target as HTMLElement; if (!al.closest('.lv-busca')) fechaRes(); if (pop && pop.modo === 'apagar' && !al.closest('.lv-pop,.lv-mt')) setPop(null); }}>
       <a className="sr" href="#lv-conteudo" onClick={(e) => { e.preventDefault(); mainRef.current?.focus(); }}>Ir para o conteúdo</a>
       <header className="lv-topo">
         <nav className="lv-trilha" aria-label="Você está em">
-          {comMenu
-            ? <Link to="/revisao" title="Voltar à aba Revisão">Revisão</Link>
-            : <Link to="/revisao" className="lv-volta" title="Voltar à aba Revisão (Esc, no mapa)"><SetaE />Revisão</Link>}
+          <Link to="/revisao" className="lv-volta" title="Voltar à aba Revisão (Esc, no mapa)"><SetaE />Revisão</Link>
           <IcoSep />
           <Link to={rs} className="lv-nome" title="Sumário do livro de Matemática">{info.nome}</Link>
           {aberto && <><IcoSep /><Link to={rl(aberto.id)} className="lv-fim" title={comLicao.has(aberto.id) ? 'Mapa do capítulo' : 'Abrir o tópico'}>{aberto.titulo}</Link></>}
         </nav>
-        {/* com o menu do site à vista, a busca do livro fica recolhida num botão (a barra do site já tem a busca dela) */}
-        {comMenu && !buscaAberta && !q.trim() ? (
-          <button type="button" className="lv-bt lv-bt-busca" aria-keyshortcuts="/" onClick={() => { setBuscaAberta(true); setTimeout(() => buscaRef.current?.focus(), 0); }}>
-            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg>Buscar no livro<kbd aria-hidden="true">/</kbd>
-          </button>
-        ) : (
         <div className="lv-busca" role="search">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4.5 4.5" /></svg>
           <input ref={buscaRef} type="search" autoComplete="off" spellCheck={false} placeholder="Buscar: radiano, logaritmo, sen 150°" aria-label="Buscar na revisão de Matemática"
             role="combobox" aria-expanded={temResultados} aria-controls="lv-res" aria-autocomplete="list" value={q}
             onChange={(e) => { setQ(e.target.value); setResSel(-1); setResAberto(!noSumario && !!e.target.value.trim()); }}
-            onFocus={() => { if (q.trim() && !noSumario) setResAberto(true); }} onBlur={() => { if (!q.trim()) setBuscaAberta(false); }} onKeyDown={teclaBusca} />
+            onFocus={() => { if (q.trim() && !noSumario) setResAberto(true); }} onKeyDown={teclaBusca} />
           <kbd aria-hidden="true">/</kbd>
           {temResultados && (
             <div id="lv-res" className="lv-res" role="listbox" aria-label="Resultados da busca" ref={resRef}>
@@ -391,16 +373,18 @@ export function RevisaoLivroTela() {
             </div>
           )}
         </div>
-        )}
         <div className="lv-ferr">
+          {/* acesso discreto à matéria inteira (tabuleiro): só na entrada de cada capítulo (mapa ou resumo) e no sumário */}
+          {temMateria && (noSumario || !spreads.length || sp?.id === 'mapa') && <Link className="lv-bt" to={rotaMateria(m)}>A matéria inteira</Link>}
           {noSumario
             ? <Link className="lv-bt" to={voltaAoCapitulo}>Voltar ao capítulo</Link>
             : <Link className="lv-bt" to={rs}>Sumário do livro</Link>}
-          {!comMenu && <button type="button" className="lv-bt lv-bt-tema" aria-label="Trocar entre tema de dia e de noite" onClick={() => defineTema(escuro ? 'claro' : 'escuro')}>{escuro ? 'Dia' : 'Noite'}</button>}
+          <button type="button" className="lv-bt lv-bt-tema" aria-label="Trocar entre tema de dia e de noite" onClick={() => defineTema(escuro ? 'claro' : 'escuro')}>{escuro ? 'Dia' : 'Noite'}</button>
         </div>
       </header>
 
-      <main id="lv-conteudo" className={k('main', noSumario && 'rola')} tabIndex={-1} ref={mainRef}>
+      {/* div, não <main>: a tela já fica dentro do <main id="principal"> da casca (uma região principal só para o leitor de tela) */}
+      <div id="lv-conteudo" className={k('main', noSumario && 'rola')} tabIndex={-1} ref={mainRef}>
         {!noSumario && topico && (
           <section className="lv-vLivro" aria-label={`Livro aberto no capítulo ${topico.titulo}`}>
             <div className="lv-mesa">
@@ -423,7 +407,7 @@ export function RevisaoLivroTela() {
                   <Resumo key={topico.id} m={m} t={topico} ant={topicos[iTop - 1] || null} prox={topicos[iTop + 1] || null}
                     lido={!!est.geral?.[topico.id]?.lido} marc={!!est.geral?.[topico.id]?.marc}
                     onLido={() => atualizaMateria(m, (x) => ({ ...x, geral: alternaLido(x.geral, topico.id) }))}
-                    onMarc={() => atualizaMateria(m, (x) => ({ ...x, geral: alternaMarcado(x.geral, topico.id) }))} menu={comMenu} />
+                    onMarc={() => atualizaMateria(m, (x) => ({ ...x, geral: alternaMarcado(x.geral, topico.id) }))} />
                 )}
                 <button type="button" className="lv-borda lv-borda-e" tabIndex={-1} aria-hidden="true" disabled={temLicao ? iSpread === 0 : iTop <= 0} onClick={() => passoPag(-1)}><SetaE /></button>
                 <button type="button" className="lv-borda lv-borda-d" tabIndex={-1} aria-hidden="true" disabled={temLicao ? iSpread >= spreads.length - 1 : iTop >= nTop - 1} onClick={() => passoPag(1)}><Seta /></button>
@@ -495,7 +479,7 @@ export function RevisaoLivroTela() {
             </div>
           </section>
         )}
-      </main>
+      </div>
 
       {duvida && licao && (
         <div className="lv-modal" onClick={(e) => { if (e.target === e.currentTarget) fechaDuvida(); }}

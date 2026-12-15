@@ -151,8 +151,8 @@
    "passos": [
     {
      "faz": "Conte os períodos",
-     "conta": "2h30min = 150 min → 150/15 = 10",
-     "porque": "A população dobrou 10 vezes.",
+     "conta": "2 × 60 + 30 = 150 min | 150/15 = 10",
+     "porque": "2 h são 120 min, mais 30 min. A população dobra a cada 15 minutos: em 150 minutos ela dobrou 150/15 = 10 vezes.",
      "tipo": "calcular"
     },
     {
@@ -169,19 +169,19 @@
     },
     {
      "faz": "Conclua",
-     "conta": "42 bactérias → alternativa C",
-     "porque": "É a quantidade no momento da infecção.",
+     "conta": "",
+     "porque": "42 bactérias é a quantidade no momento da infecção: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 42 bactérias",
    "checagem": "De volta: 42 × 1024 = 42 × 1000 + 42 × 24 = 42 000 + 1008 = 43 008.",
    "erradas": {
-    "A": "84 é a população depois de apenas 9 divisões por 2 (43 008/512 = 84); são 10 períodos de 15 minutos.",
-    "B": "Quem marca B conta os 11 instantes 0, 15, 30, ..., 150 min em vez dos 10 intervalos entre eles: 43 008/2^11 = 21. A população dobra a cada intervalo, e são 10.",
-    "D": "31 não confere: 31 × 1024 = 31 744, e não 43 008."
+    "A": "84 sai de dividir 43 008 por 2 só 9 vezes, contando um período a menos: 43 008/2⁹ = 43 008/512 = 84. Em 150 minutos cabem 150/15 = 10 períodos de 15 minutos.",
+    "B": "Conta os 11 instantes 0, 15, 30, ..., 150 min em vez dos 10 intervalos entre eles: 43 008/2¹¹ = 21. A população dobra a cada intervalo, e são 10.",
+    "D": "31 não sai de nenhuma conta com os dados: 31 × 1024 = 31 744, não 43 008, enquanto 42 × 1024 = 43 008."
    },
-   "armadilha": "Errar a contagem dos períodos: 2h30min são 150 minutos, 10 períodos de 15 minutos.",
+   "armadilha": "Contar os 11 instantes 0, 15, ..., 150 min em vez dos 10 intervalos leva a 21, a alternativa B: em 150 minutos a população dobra 150/15 = 10 vezes.",
    "alerta": "",
    "essencial": {
     "pede": "A quantidade inicial de bactérias.",
@@ -205,16 +205,8 @@
     "nota": "dez dobras"
    },
    {
-    "linha": "P₀ × 1024 = 43008",
-    "nota": "população final"
-   },
-   {
-    "linha": "P₀ = 43008/1024",
-    "nota": "isola P₀"
-   },
-   {
-    "linha": "P₀ = 42",
-    "nota": "divide"
+    "linha": "43 008/1024 = 42",
+    "nota": "população inicial"
    }
   ],
   "visual": null,
@@ -227,7 +219,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcee5f5e3": {
   "n": "23",
@@ -259,43 +254,43 @@
    "passos": [
     {
      "faz": "Reescreva f",
-     "conta": "f(x) = 85 − 15 sen(πx/12 + π/2) = 85 − 15cos(πx/12)",
-     "porque": "Somar π/2 ao argumento do seno dá o cosseno.",
+     "conta": "f(x) = 85 − 15 sen(πx/12 + π/2) → f(x) = 85 − 15cos(πx/12)",
+     "porque": "Somar π/2 (90°) ao ângulo adianta o seno um quarto de volta, e ele vira o cosseno: sen(θ + π/2) = cos θ.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste I",
-     "conta": "cos(πx/12) = −1 → x = 12 | f(12) = 100 → 12 − 10 = 2 s → verdadeira",
-     "porque": "O máximo de 100% vem em 12 s, 2 s depois da chegada em 10 s.",
+     "conta": "πx/12 = π → x = 12 | f(12) = 85 − 15 × (−1) = 100 | 12 − 10 = 2 s",
+     "porque": "Com o menos na frente, a FC é máxima quando o cosseno é o menor possível, −1, no ângulo π (meia volta): 100%, em 12 s, 2 s depois da chegada (10 s). I é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste II e III",
-     "conta": "f(0) = 85 − 15 = 70 | f(10) = 85 + 15 × √3/2 ≈ 98,0 → variação ≈ 28 → II falsa | largada 70% → III falsa",
-     "porque": "cos(10π/12) = cos 150° = −√3/2.",
+     "conta": "f(0) = 85 − 15 × cos 0 = 85 − 15 = 70 | f(10) = 85 − 15 × (−√3/2) = 85 + 12,99 ≈ 98,0 | 98,0 − 70 = 28",
+     "porque": "cos 0 = 1. 10π/12 = 150°, no 2.º quadrante, onde o cosseno é negativo: cos 150° = −cos 30° = −√3/2 ≈ −0,866. Da largada à chegada a FC varia cerca de 28 pontos, não 30: II é falsa. Na largada a FC é 70%, não 85%: III é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste IV",
-     "conta": "f(−x) = 85 − 15cos(−πx/12) = 85 − 15cos(πx/12) = f(x) → verdadeira",
-     "porque": "O cosseno é par, então a expressão de f também é.",
+     "conta": "f(−x) = 85 − 15cos(−πx/12) = 85 − 15cos(πx/12) = f(x)",
+     "porque": "Função par é a que dá o mesmo valor em x e em −x. O cosseno é par, cos(−θ) = cos θ, então a expressão de f também é: IV é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue ao gabarito",
-     "conta": "I e IV → alternativa D",
-     "porque": "Só essas duas são verdadeiras.",
+     "conta": "",
+     "porque": "Só I e IV são verdadeiras: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — somente as afirmativas I e IV são verdadeiras",
    "checagem": "Simetria do gráfico: f(10) = f(14) ≈ 98 e f(0) = f(24) = 70; os valores são simétricos em torno de x = 12, onde fica o máximo, o que confirma I.",
    "erradas": {
-    "A": "Inclui II e III, que são falsas: a variação é cerca de 98 − 70 = 28 pontos, não 30, e na largada a FC é 70%, não 85%.",
-    "B": "Inclui III, falsa: f(0) = 85 − 15cos 0 = 70%, não 85%; e deixa de fora IV, verdadeira.",
-    "C": "Inclui II, falsa: de 70% na largada a cerca de 98% na chegada, a variação é cerca de 28 pontos, não 30; e deixa de fora I."
+    "A": "Quem marca A toma o 85 como FC na largada e 2 × 15 = 30 (de 70 a 100) como variação na corrida. Mas f(0) = 85 − 15 × cos 0 = 70%, e a corrida termina em 10 s, com f(10) ≈ 98: a variação é cerca de 28. E IV, verdadeira, fica de fora.",
+    "B": "Quem marca B toma o 85 como FC na largada, mas f(0) = 85 − 15 × cos 0 = 85 − 15 = 70%. E IV, verdadeira, fica de fora: cos(−θ) = cos θ.",
+    "C": "Quem marca C toma 2 × 15 = 30 (de 70 a 100) como variação na corrida, mas a corrida termina em 10 s, antes do máximo: f(10) ≈ 98 e a variação é cerca de 98 − 70 = 28. E I, verdadeira, fica de fora."
    },
-   "armadilha": "Ler o 85 como valor inicial: em x = 0 o seno vale sen(π/2) = 1, então a FC na largada é 85 − 15 = 70%.",
+   "armadilha": "Ler o 85 como FC na largada e marcar a alternativa B (I e III): em x = 0, sen(π/2) = 1, e a FC é 85 − 15 = 70%.",
    "alerta": "Na afirmação IV, a banca considerou par a expressão de f (85 − 15cos(πx/12) é igual em x e −x). Em rigor, o domínio dado é [0, 24], que não é simétrico; o gabarito oficial vale considerando a paridade da expressão.",
    "essencial": {
     "pede": "Quais afirmações sobre a FC são verdadeiras.",
@@ -306,7 +301,7 @@
   "caminhos": [
    {
     "nome": "sem reescrever",
-    "ideia": "Direto no seno: f(0) = 85 − 15 sen(π/2) = 70, f(12) = 85 − 15 sen(3π/2) = 100, f(10) = 85 − 15 sen(4π/3) ≈ 98; II e III caem, I fica."
+    "ideia": "Direto no seno: f(0) = 85 − 15 sen(π/2) = 70, f(12) = 85 − 15 sen(3π/2) = 100, f(10) = 85 − 15 sen(4π/3) ≈ 98. II e III caem, I fica."
    }
   ],
   "quadro": [
@@ -315,15 +310,15 @@
     "nota": "reescreve"
    },
    {
-    "linha": "f(12) = 85 + 15 = 100",
+    "linha": "f(12) = 85 − 15 × (−1) = 100",
     "nota": "máximo em 12 s"
    },
    {
-    "linha": "f(0) = 70 | f(10) ≈ 97,99",
-    "nota": "largada e chegada"
+    "linha": "f(0) = 85 − 15 × cos 0 = 85 − 15 = 70",
+    "nota": "largada"
    },
    {
-    "linha": "cos(−θ) = cos θ → f par",
+    "linha": "f(−x) = 85 − 15cos(−πx/12) = 85 − 15cos(πx/12) = f(x)",
     "nota": "paridade"
    }
   ],
@@ -337,7 +332,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd09b8ade": {
   "n": "24",
@@ -365,35 +363,35 @@
    "passos": [
     {
      "faz": "Volume do balão",
-     "conta": "0,6 × 1440 = 864 cm³",
-     "porque": "Sobram 40%; o balão ocupa 60%.",
+     "conta": "1,44 × 1000 = 1440 cm³ | 0,6 × 1440 = 864 cm³",
+     "porque": "1 L = 1000 cm³. Se o que sobra no estômago é 40% da capacidade, o balão ocupa 100% − 40% = 60%, isto é, 0,6 da capacidade.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale à esfera",
-     "conta": "4/3 × 3 × r³ = 4r³ = 864 → r³ = 216",
-     "porque": "π = 3.",
+     "conta": "4/3 × 3 × r³ = 864 → 4r³ = 864 → r³ = 216",
+     "porque": "Volume da esfera: V = 4/3 × π × r³. Com π = 3 (dado na prova), 4/3 × 3 = 4; iguale ao volume do balão e passe o 4 dividindo: 864/4 = 216.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache r",
-     "conta": "r = 6 cm → alternativa A",
-     "porque": "6³ = 216.",
+     "conta": "r = ∛216 → r = 6 cm",
+     "porque": "A raiz cúbica desfaz o cubo: 6 × 6 × 6 = 216. O raio do balão é 6 cm, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 6 cm",
-   "checagem": "Teste a C: r = 2∛18 dá r³ = 144 e 4r³ = 576 cm³, que é 40% de 1440 (o que sobra), não o balão; com r = 6, o balão tem 864 = 60% e sobram 576 = 40%.",
+   "checagem": "Teste a alternativa C: r = 2∛18 dá r³ = 144 e 4r³ = 576 cm³, que é 40% de 1440 (o que sobra), não o balão. Com r = 6, o balão tem 864 = 60% e sobram 576 = 40%.",
    "erradas": {
-    "B": "Quem marca B faz a conta certa, r³ = 216 e r = 6 cm, mas responde o dobro, 12 cm, que é o diâmetro do balão. A pergunta é o raio.",
-    "C": "2∛18 cm sai de usar 40% como volume do balão: 4r³ = 576, r³ = 144 = 8 × 18.",
+    "B": "12 cm é o dobro do raio: a conta dá r³ = 216 e r = 6 cm, e 2 × 6 = 12 cm é o diâmetro do balão. A pergunta é o raio.",
+    "C": "2∛18 cm sai de usar os 40% como volume do balão: 0,4 × 1440 = 576 = 4r³, r³ = 144 = 8 × 18 e r = ∛8 × ∛18 = 2∛18 cm. Mas 40% é o que sobra no estômago; o balão ocupa 60%.",
     "D": "8 cm não confere: o balão teria 4 × 512 = 2048 cm³, mais que a capacidade de 1440 cm³."
    },
-   "armadilha": "Usar os 40% (o que sobra) como volume do balão.",
+   "armadilha": "Usar os 40% (o que sobra) como volume do balão: 0,4 × 1440 = 576 = 4r³ dá r³ = 144 e r = 2∛18 cm, a alternativa C. O balão ocupa os outros 60%, 864 cm³, e r = 6 cm.",
    "alerta": "",
    "essencial": {
     "pede": "O raio do balão.",
-    "chave": "Balão = 60% de 1 440 = 864 = 4r³; r = 6.",
+    "chave": "Balão = 60% de 1440 = 864 = 4r³ | r³ = 216 e r = 6 cm.",
     "cuidado": "40% é o que sobra; o balão é o resto."
    }
   },
@@ -405,15 +403,19 @@
   ],
   "quadro": [
    {
-    "linha": "0,6 × 1440 = 864",
-    "nota": "balão"
+    "linha": "1,44 × 1000 = 1440 cm³",
+    "nota": "litro em cm³"
    },
    {
-    "linha": "4r³ = 864 → r³ = 216",
-    "nota": "esfera"
+    "linha": "0,6 × 1440 = 864 cm³",
+    "nota": "balão: 60%"
    },
    {
-    "linha": "r = 6",
+    "linha": "4/3 × 3 × r³ = 864 → 4r³ = 864 → r³ = 216",
+    "nota": "volume da esfera com π = 3"
+   },
+   {
+    "linha": "r = ∛216 → r = 6 cm",
     "nota": "raio"
    }
   ],
@@ -427,7 +429,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0030"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P19f0cc4a": {
   "n": "27",
@@ -441,9 +446,9 @@
    "antes": {
     "texto": "Cada alternativa é um teste separado. Na D, o teorema do resto resolve tudo sem dividir: o resto da divisão de P(x) por (x − a) é P(a). Os dois restos iguais dão uma equação em k, e o resto pedido sai de P(−3).",
     "formulas": [
-     "resto de P(x) ÷ (x − a) = P(a)",
+     "resto da divisão de P(x) por (x − a) = P(a)",
      "múltiplos de 6 de a até b: (último − primeiro)/6 + 1",
-     "funções de P em Q: 4⁴; bijetoras: 4!"
+     "funções de P em Q: 4⁴ | bijetoras: 4!"
     ],
     "simbolos": [
      [
@@ -464,47 +469,47 @@
      ]
     ]
    },
-   "pista": "Na D, troque o x por −3 e por 2: o que o teorema do resto diz sobre esses dois valores?",
+   "pista": "Na alternativa D, troque o x por −3 e por 2: o que o teorema do resto diz sobre esses dois valores?",
    "passos": [
     {
-     "faz": "Teste o sinal da tangente na A",
-     "conta": "π < x < 3π/2: cos x = −12/13 → tg x = (−5/13)/(−12/13) = 5/12",
-     "porque": "No 3.º quadrante seno e cosseno são negativos, então a tangente é positiva. A alternativa dá −5/12.",
+     "faz": "Teste a tangente da alternativa A",
+     "conta": "cos² x = 1 − 25/169 → cos² x = 144/169 → cos x = −12/13 | tg x = (−5/13)/(−12/13) → 5/12",
+     "porque": "sen² x + cos² x = 1 dá o cosseno; entre π e 3π/2 (3.º quadrante) ele é negativo. tg x = sen x/cos x, e negativo dividido por negativo dá positivo: 5/12, e não −5/12.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conte os múltiplos de 6 na B",
-     "conta": "108 a 936 → (936 − 108)/6 + 1 = 138 + 1 = 139",
-     "porque": "108 é o primeiro múltiplo de 6 depois de 107 e 936 o último antes de 937. São 139, não 138.",
+     "faz": "Conte os múltiplos de 6 da alternativa B",
+     "conta": "(936 − 108)/6 + 1 → 828/6 + 1 → 138 + 1 → 139",
+     "porque": "108 = 6 × 18 é o primeiro múltiplo de 6 depois de 107, e 936 = 6 × 156 é o último antes de 937. A diferença dividida por 6 conta os saltos; os múltiplos são um a mais: 139, e não 138.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conte as funções não inversíveis na C",
-     "conta": "4⁴ − 4! = 256 − 24 = 232",
-     "porque": "De P em Q há 4⁴ = 256 funções ao todo; as 24 bijetoras admitem inversa. 256 é o total, não as que não têm inversa.",
+     "faz": "Conte as funções sem inversa da alternativa C",
+     "conta": "4⁴ − 4! → 256 − 24 → 232",
+     "porque": "Cada um dos 4 elementos de P tem 4 escolhas em Q: 4⁴ = 256 funções. Só as bijetoras (cada elemento de Q recebe exatamente um de P) têm inversa, e são 4! = 24. Sem inversa: 232, e não 256.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Iguale os restos na D",
-     "conta": "P(−3) = 3k − 11 | P(2) = 14 − 2k → 3k − 11 = 14 − 2k → k = 5",
-     "porque": "Pelo teorema do resto, o resto por (x + 3) é P(−3) e o resto por (x − 2) é P(2). Igualar os dois dá 5k = 25.",
+     "faz": "Iguale os restos da alternativa D",
+     "conta": "P(−3) = −27 + 18 + 3k − 2 → 3k − 11 | P(2) = 8 + 8 − 2k − 2 → 14 − 2k | 3k − 11 = 14 − 2k → 5k = 25 → k = 5",
+     "porque": "Teorema do resto: o resto da divisão de P(x) por x − a é P(a). O resto por x + 3 é P(−3) e o resto por x − 2 é P(2), trocando x em P(x) = x³ + 2x² − kx − 2; a alternativa D diz que são iguais.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o resto e conclua",
-     "conta": "P(−3) = 3 · 5 − 11 = 4 → alternativa D",
-     "porque": "Com k = 5, o resto da divisão por (x + 3) é 4, exatamente o que a D afirma.",
+     "faz": "Calcule o resto por x + 3",
+     "conta": "P(−3) = 3 × 5 − 11 → 15 − 11 → 4",
+     "porque": "Com k = 5, o resto da divisão por x + 3 é 4, exatamente o que a alternativa D afirma.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — com k = 5, o resto da divisão de P(x) por (x + 3) é 4",
    "checagem": "Calcule também P(2) com k = 5: 8 + 8 − 10 − 2 = 4. Os dois restos dão 4, como o enunciado exige.",
    "erradas": {
-    "A": "A erra o sinal: no 3.º quadrante, seno e cosseno são negativos, e tg x = (−5/13)/(−12/13) = 5/12, positiva.",
+    "A": "−5/12 sai de usar o cosseno positivo, 12/13, como no 4.º quadrante: (−5/13)/(12/13) = −5/12. Entre π e 3π/2 o cosseno é negativo, −12/13, e tg x = (−5/13)/(−12/13) = 5/12.",
     "B": "138 sai de esquecer o +1 da contagem: (936 − 108)/6 = 138 conta os intervalos entre os múltiplos; os múltiplos são 139.",
     "C": "256 sai de contar todas as funções de P em Q, 4⁴ = 256, sem tirar as 4! = 24 bijetoras, que admitem inversa; as não inversíveis são 232."
    },
-   "armadilha": "Na B, a diferença dividida por 6 conta os saltos entre os múltiplos; o número de múltiplos é um a mais.",
+   "armadilha": "Dividir a diferença por 6 e parar aí: (936 − 108)/6 = 138 conta os saltos entre os múltiplos e faz a alternativa B parecer certa. Os múltiplos são um a mais, 139.",
    "alerta": "",
    "essencial": {
     "pede": "Qual das quatro afirmações é verdadeira.",
@@ -520,24 +525,24 @@
   ],
   "quadro": [
    {
-    "linha": "tg x = (−5/13)/(−12/13) = 5/12",
-    "nota": "A: tangente positiva"
+    "linha": "5/12",
+    "nota": "tangente positiva no 3.º quadrante"
    },
    {
-    "linha": "(936 − 108)/6 + 1 = 139",
-    "nota": "B: 139 múltiplos"
+    "linha": "139",
+    "nota": "múltiplos de 6"
    },
    {
-    "linha": "4⁴ − 4! = 256 − 24 = 232",
-    "nota": "C: 232 sem inversa"
+    "linha": "232",
+    "nota": "funções sem inversa"
    },
    {
-    "linha": "3k − 11 = 14 − 2k → k = 5",
-    "nota": "D: restos iguais"
+    "linha": "k = 5",
+    "nota": "restos iguais"
    },
    {
-    "linha": "P(−3) = 15 − 11 = 4",
-    "nota": "D: resto 4"
+    "linha": "4",
+    "nota": "resto por x + 3"
    }
   ],
   "visual": null,
@@ -550,7 +555,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P46477e4f": {
   "n": "22",
@@ -594,19 +602,19 @@
     {
      "faz": "Calcule a distância entre centros",
      "conta": "C₁C₂ = √((1 + 7)² + (9 − 3)²) → √(64 + 36) = √100 = 10",
-     "porque": "Fórmula da distância entre dois pontos.",
+     "porque": "Distância entre dois pontos pelo teorema de Pitágoras: √((diferença dos x)² + (diferença dos y)²).",
      "tipo": "calcular"
     },
     {
      "faz": "Use o ângulo reto em P e Q",
-     "conta": "C₁P ⟂ C₂P → 8² + 6² = 64 + 36 = 100 = 10²",
-     "porque": "Cada raio é perpendicular à sua tangente; tangentes perpendiculares dão raios perpendiculares. O triângulo C₁PC₂ é retângulo em P, e Pitágoras confirma.",
+     "conta": "8² + 6² = 64 + 36 = 100 = 10²",
+     "porque": "Em P, o raio de cada circunferência é perpendicular à tangente dela; como as tangentes são perpendiculares, os raios C₁P e C₂P também são. O triângulo C₁PC₂, de lados 8, 6 e 10, é retângulo em P, e Pitágoras confirma. O mesmo vale em Q.",
      "tipo": "comparar"
     },
     {
      "faz": "Ache o raio da circunscrita",
-     "conta": "C₁C₂ é diâmetro → R = 10/2 = 5 → alternativa B",
-     "porque": "P e Q veem C₁C₂ sob ângulo reto, então os quatro pontos estão na circunferência de diâmetro C₁C₂.",
+     "conta": "R = 10/2 = 5",
+     "porque": "Todo triângulo retângulo cabe na circunferência que tem a hipotenusa como diâmetro. C₁PC₂ e C₁QC₂ têm a mesma hipotenusa C₁C₂, então os quatro pontos estão na circunferência de diâmetro 10: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -617,7 +625,7 @@
     "C": "6 sai de responder o raio de α₂, que é lado do quadrilátero e não raio da circunscrita.",
     "D": "8 sai de responder o raio de α₁, que é lado do quadrilátero e não raio da circunscrita."
    },
-   "armadilha": "O raio pedido não é o de nenhuma das duas circunferências: é metade de C₁C₂, porque os ângulos em P e Q são retos.",
+   "armadilha": "O raio pedido não é o de nenhuma das duas circunferências (6 na alternativa C, 8 na D): é metade de C₁C₂, porque os ângulos em P e Q são retos.",
    "alerta": "",
    "essencial": {
     "pede": "O raio da circunferência que passa por P, C₁, Q e C₂.",
@@ -655,7 +663,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa6002a91": {
   "n": "26",
@@ -691,33 +702,27 @@
    "pista": "Em I, use a tangência para achar BP e coloque Z na reta horizontal que passa por O. Em II, quantos pares e quantos ímpares há de 1 a 15?",
    "passos": [
     {
-     "faz": "Ache o comprimento da tangente BP",
-     "conta": "OB² = 8² + 4² = 80 → BP² = 80 − 4² = 64 → BP = 8",
-     "porque": "Com A na origem, O = (0, 4) e B = (8, 0). OPB é retângulo em P, com OP = 4 de raio.",
+     "faz": "Na I, ache onde fica Z",
+     "conta": "z² = (8 − z)² + 4² → z² = 64 − 16z + z² + 16 → 16z = 80 → z = 5",
+     "porque": "Tangente é perpendicular ao raio no ponto de contato (ângulos retos em P e Q). Pela simetria da figura, Z fica na altura de O; seja M o meio de BC e z = OZ. Os triângulos OPZ e BMZ têm ângulo reto (em P e em M), o mesmo ângulo em Z (opostos pelo vértice) e OP = BM = 4: são iguais. Então ZB = OZ = z e MZ = 8 − z, e no triângulo retângulo BMZ vale Pitágoras: ZB² = MZ² + BM².",
      "tipo": "calcular"
     },
     {
-     "faz": "Localize Z e calcule a área de OPZQ",
-     "conta": "Z = (z, 4): √(z² − 16) + √((8 − z)² + 16) = 8 → z = 5 → PZ = 3 → área = 2 × (4 × 3)/2 = 12",
-     "porque": "Z está em BP e, por simetria, na altura de O. Com z = 5: PZ = 3 e ZB = 5 somam 8. A I é correta.",
+     "faz": "Calcule a área de OPZQ",
+     "conta": "PZ = 8 − 5 = 3 | área = 2 × (4 × 3)/2 = 12",
+     "porque": "PZ = MZ = 8 − z. OPZQ são dois triângulos retângulos iguais (OPZ e OQZ), de catetos OP = 4 e PZ = 3; área do triângulo retângulo = cateto × cateto/2. Dá 12 cm²: a I é correta.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conte os subconjuntos ambidestros",
-     "conta": "pares: 7 → 2^7 − 1 = 127 | ímpares: 8 → 2^8 − 1 = 255 → 127 + 255 = 382",
-     "porque": "De 1 a 15 há 7 pares e 8 ímpares; tira-se o vazio de cada contagem. A II é correta.",
+     "faz": "Na II, conte os subconjuntos ambidestros",
+     "conta": "2^7 − 1 = 127 | 2^8 − 1 = 255 | 127 + 255 = 382",
+     "porque": "Ambidestro = não vazio e só com pares ou só com ímpares. De 1 a 15 há 7 pares e 8 ímpares. Com n elementos, cada um entra ou não: 2^n subconjuntos; tira-se o vazio (− 1). A II é correta.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a condicional da III",
-     "conta": "0,45 × 0,12 = 0,054 | 0,55 × 0,47 = 0,2585 → 0,054/0,3125 = 0,1728",
-     "porque": "O denominador é o total de doentes, 0,054 + 0,2585 = 0,3125. Dá 17,28%, entre 17% e 18%: a III é correta.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conte as afirmações corretas",
-     "conta": "I, II e III corretas → 3 → alternativa A",
-     "porque": "As três afirmações se confirmaram nas contas.",
+     "faz": "Na III, calcule a chance de ser adulto entre os doentes",
+     "conta": "0,45 × 0,12 = 0,054 | 0,55 × 0,47 = 0,2585 | 0,054 + 0,2585 = 0,3125 | 0,054/0,3125 = 0,1728",
+     "porque": "Adulto com cólera: 45% são adultos e 12% deles têm cólera, \"e\" multiplica; o mesmo com as crianças. A pessoa já está com cólera: a conta é só entre os doentes (0,3125), dos quais 0,054 são adultos. 0,1728 = 17,28%, entre 17% e 18%: a III é correta. As três são corretas: 3, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -725,10 +730,10 @@
    "checagem": "Em I, confira por semelhança: ZB = 5 e a distância de Z até AB é 4, então o triângulo de Z até B tem catetos 3 e 4, o mesmo formato de OPZ (4, 3, 5). Em III, com 10000 pessoas: 540 adultos e 2585 crianças doentes; 540 ÷ 3125 = 17,28%.",
    "erradas": {
     "B": "2 sai de contar o vazio em II: 2^7 + 2^8 = 128 + 256 = 384, e a II pareceria falsa; o enunciado exige conjunto não vazio.",
-    "C": "Quem marca C conta o conjunto vazio na II (2^7 + 2^8 = 384) e, na III, para em 0,45 · 0,12 = 0,054. Faltou dividir pelo total de doentes: 0,054/0,3125 = 17,28%.",
-    "D": "0 não confere: as três afirmações se verificam (12 cm², 382 subconjuntos e 17,28%)."
+    "C": "1 sai de contar o conjunto vazio na II (2^7 + 2^8 = 384) e, na III, parar em 0,45 × 0,12 = 0,054 = 5,4%. Faltou dividir pelo total com cólera: 0,054/0,3125 = 17,28%.",
+    "D": "0 não confere: exigiria as três afirmações falsas, e as contas confirmam as três (12 cm², 382 e 17,28%). O engano mais perto, contar o vazio na II e parar em 0,054 na III, ainda deixa a I correta: alternativa C."
    },
-   "armadilha": "Na II, esquecer de tirar o conjunto vazio de cada contagem; na III, dividir por todas as pessoas em vez de só pelas que estão com cólera.",
+   "armadilha": "Na II, contar o conjunto vazio: 2^7 + 2^8 = 384, a II parece falsa e sobram 2 corretas, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas das três afirmações são corretas.",
@@ -744,23 +749,19 @@
   ],
   "quadro": [
    {
-    "linha": "BP² = OB² − OP² = 80 − 16 = 64 → BP = 8",
-    "nota": "tangente perpendicular ao raio"
+    "linha": "16z = 80 → z = 5",
+    "nota": "triângulos OPZ e BMZ iguais"
    },
    {
-    "linha": "PZ + ZB = 3 + 5 = 8 → z = 5",
-    "nota": "Z na altura de O"
+    "linha": "área = 2 × (4 × 3)/2 = 12",
+    "nota": "I correta: 12 cm²"
    },
    {
-    "linha": "área = 2 × (4 × 3)/2 = 12 cm²",
-    "nota": "I correta"
-   },
-   {
-    "linha": "(2^7 − 1) + (2^8 − 1) = 127 + 255 = 382",
+    "linha": "127 + 255 = 382",
     "nota": "II correta"
    },
    {
-    "linha": "0,054/(0,054 + 0,2585) = 0,054/0,3125 = 0,1728",
+    "linha": "0,054/0,3125 = 0,1728",
     "nota": "III correta: 17,28%"
    }
   ],
@@ -779,6 +780,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

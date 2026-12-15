@@ -117,38 +117,38 @@
    "pista": "Agrupe x³ com x e ax² com b e veja o que é múltiplo de x² + 1.",
    "passos": [
     {
-     "faz": "Ache o resto",
-     "conta": "p(x) = (x + a)(x² + 1) + (b − a)",
-     "porque": "x³ + x e a(x² + 1) somem na divisão; sobra b − a.",
+     "faz": "Separe os múltiplos de x² + 1",
+     "conta": "x³ + ax² + x + b → x(x² + 1) + a(x² + 1) − a + b → (x + a)(x² + 1) + (b − a)",
+     "porque": "Na divisão por x² + 1 (grau 2), o resto tem grau menor que 2. Agrupe x³ + x = x(x² + 1) e escreva ax² = a(x² + 1) − a: o que multiplica x² + 1 é o quociente, x + a, e o que fica de fora, b − a, é o resto.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o sistema",
      "conta": "b − a = 1 | 1 + a + 1 + b = 4 → a + b = 2",
-     "porque": "Resto dado é 1; p(1) = 4.",
+     "porque": "O resto dado é 1. E p(1) = 4: troque x por 1 em p(x), 1³ + a × 1² + 1 + b = 4; o 2 passa subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "2b = 3 → b = 3/2 e a = 1/2",
-     "porque": "Somando as equações, a se cancela.",
+     "conta": "(b − a) + (a + b) = 1 + 2 → 2b = 3 → b = 3/2 | a = 2 − 3/2 → 1/2",
+     "porque": "Somando as equações, a se cancela; depois volte em a + b = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare a e b",
-     "conta": "b/a = (3/2)/(1/2) = 3 → b é o triplo de a → alternativa B",
-     "porque": "A razão entre eles dá a relação.",
+     "conta": "b/a = (3/2)/(1/2) → 3",
+     "porque": "Os denominadores 2 se cancelam e fica 3/1 = 3. Então b = 3a: b é o triplo de a, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — b é o triplo de a",
-   "checagem": "Com a = 1/2 e b = 3/2: p(1) = 1 + 0,5 + 1 + 1,5 = 4; e em x² = −1, p vale −x + a·(−1) + x + b = b − a = 1. Fecha.",
+   "checagem": "Com a = 1/2 e b = 3/2: p(1) = 1 + 0,5 + 1 + 1,5 = 4; e trocando x² por −1, p vale −x + a × (−1) + x + b = b − a = 1. Fecha.",
    "erradas": {
     "A": "\"a é o triplo de b\" sai de trocar o resto por a − b = 1: com a + b = 2 viria a = 3/2 e b = 1/2.",
     "C": "\"a é a metade de b\" não confere: a = 1/2 e b = 3/2, então a é um terço de b.",
     "D": "\"b é a metade de a\" não confere: b = 3/2 é maior que a = 1/2."
    },
-   "armadilha": "O resto é b − a, não a − b: ax² = a(x² + 1) − a.",
+   "armadilha": "Escrever o resto como a − b em vez de b − a: com a − b = 1 e a + b = 2 sai a = 3/2 e b = 1/2, \"a é o triplo de b\", alternativa A. Ao tirar a(x² + 1) de ax², sobra −a.",
    "alerta": "",
    "essencial": {
     "pede": "A relação entre a e b.",
@@ -164,24 +164,20 @@
   ],
   "quadro": [
    {
-    "linha": "b − a = 1",
-    "nota": "resto"
+    "linha": "x³ + ax² + x + b → x(x² + 1) + a(x² + 1) − a + b → (x + a)(x² + 1) + (b − a)",
+    "nota": "Separe os múltiplos de x² + 1"
    },
    {
-    "linha": "a + b = 2",
-    "nota": "de p(1) = 4"
+    "linha": "b − a = 1 | 1 + a + 1 + b = 4 → a + b = 2",
+    "nota": "Monte o sistema"
    },
    {
-    "linha": "2b = 3",
-    "nota": "soma das equações"
+    "linha": "(b − a) + (a + b) = 1 + 2 → 2b = 3 → b = 3/2 | a = 2 − 3/2 → 1/2",
+    "nota": "Resolva"
    },
    {
-    "linha": "b = 3/2",
-    "nota": "divide por 2"
-   },
-   {
-    "linha": "a = 2 − 3/2 = 1/2",
-    "nota": "volta na soma"
+    "linha": "b/a = (3/2)/(1/2) → 3",
+    "nota": "Compare a e b"
    }
   ],
   "visual": null,
@@ -194,7 +190,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0053"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc66b08b0": {
   "n": "36",
@@ -208,9 +207,9 @@
    "antes": {
     "texto": "Leve tudo para a base 2. Em f, o expoente 3 sai multiplicando e log₈ = (log₂)/3, então os dois se cancelam. Em g, ponha 8 em evidência: log₂(8 · (2 + x²)) = 3 + log₂(2 + x²).",
     "formulas": [
-     "log_b(Aⁿ) = n · log_b A",
-     "log₈ A = log₂ A/3",
-     "log(A · B) = log A + log B"
+     "log_b(Aⁿ) = n × log_b A",
+     "log₈ A = (log₂ A)/3",
+     "log(A × B) = log A + log B"
     ],
     "simbolos": [
      [
@@ -223,41 +222,35 @@
      ]
     ]
    },
-   "pista": "Escreva 16 + 8x² como 8 · (2 + x²).",
+   "pista": "Escreva 16 + 8x² como 8 × (2 + x²).",
    "passos": [
     {
      "faz": "Simplifique f",
-     "conta": "f(x) = 3 · log₈(2 + x²) = 3 · log₂(2 + x²)/3 = log₂(2 + x²)",
-     "porque": "O expoente 3 e o divisor 3 da troca de base se cancelam.",
+     "conta": "f(x) = log₈ (2 + x²)³ = 3 × log₈ (2 + x²) = 3 × (log₂ (2 + x²))/3 = log₂ (2 + x²)",
+     "porque": "Propriedade da potência: o expoente 3 desce multiplicando. Mudança de base: log₈ A = (log₂ A)/(log₂ 8) = (log₂ A)/3, porque 2³ = 8. O 3 de fora e o 3 de baixo se cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique g",
-     "conta": "g(x) = log₂(8 · (2 + x²)) = log₂ 8 + log₂(2 + x²) = 3 + log₂(2 + x²)",
-     "porque": "Log do produto é a soma dos logs; log₂ 8 = 3.",
+     "conta": "g(x) = log₂ (16 + 8x²) = log₂ (8 × (2 + x²)) = log₂ 8 + log₂ (2 + x²) = 3 + log₂ (2 + x²)",
+     "porque": "Põe 8 em evidência: 16 + 8x² = 8 × (2 + x²). Propriedade do produto: log₂ (a × b) = log₂ a + log₂ b. E log₂ 8 = 3 porque 2³ = 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
-     "conta": "f − g = log₂(2 + x²) − 3 − log₂(2 + x²) = −3",
-     "porque": "Os logs iguais se cancelam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "(f − g)(x) = −3",
-     "porque": "É a alternativa D.",
+     "conta": "f − g = log₂ (2 + x²) − (3 + log₂ (2 + x²)) = −3",
+     "porque": "Os logs iguais se cancelam e sobra a constante −3: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — (f − g)(x) = −3",
    "checagem": "Teste x = 0: f(0) = log₈ 8 = 1 e g(0) = log₂ 16 = 4; f(0) − g(0) = 1 − 4 = −3.",
    "erradas": {
-    "A": "Não confere: em x = 0, f(0) − g(0) = 1 − 4 = −3, não −1/3.",
-    "B": "Não confere: em x = 0, a diferença é −3, não 1/3.",
+    "A": "−1/3 sai de trocar log₂ 8 por log₈ 2 = 1/3 ao abrir g: g = 1/3 + log₂ (2 + x²) e f − g = −1/3. Mas log₂ 8 é o expoente que leva 2 até 8: 2³ = 8, então log₂ 8 = 3.",
+    "B": "1/3 junta dois enganos: trocar log₂ 8 por log₈ 2 = 1/3 e fazer g − f em vez de f − g. Como 2³ = 8, log₂ 8 = 3, e f − g = −3.",
     "C": "Sai de fazer g − f em vez de f − g: 4 − 1 = 3."
    },
-   "armadilha": "Calcular g − f no lugar de f − g e trocar o sinal da resposta.",
+   "armadilha": "Fazer g − f em vez de f − g: dá 3, a alternativa C. A ordem pedida é f menos g, que dá −3.",
    "alerta": "",
    "essencial": {
     "pede": "A constante f − g.",
@@ -273,15 +266,15 @@
   ],
   "quadro": [
    {
-    "linha": "f(x) = 3 · log₈(2 + x²) = log₂(2 + x²)",
-    "nota": "troca de base"
+    "linha": "f(x) = log₈ (2 + x²)³ = 3 × log₈ (2 + x²) = 3 × (log₂ (2 + x²))/3 = log₂ (2 + x²)",
+    "nota": "potência e troca de base"
    },
    {
-    "linha": "g(x) = log₂ 8 + log₂(2 + x²) = 3 + log₂(2 + x²)",
-    "nota": "produto"
+    "linha": "g(x) = log₂ (16 + 8x²) = log₂ (8 × (2 + x²)) = log₂ 8 + log₂ (2 + x²) = 3 + log₂ (2 + x²)",
+    "nota": "produto; log₂ 8 = 3"
    },
    {
-    "linha": "f − g = −3",
+    "linha": "f − g = log₂ (2 + x²) − (3 + log₂ (2 + x²)) = −3",
     "nota": "cancela"
    }
   ],
@@ -295,7 +288,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4a70eda9": {
   "n": "32",
@@ -333,7 +329,7 @@
     {
      "faz": "Escreva o perímetro com L e b",
      "conta": "2L + 2b = 36 → L + b = 18",
-     "porque": "A base inteira vale 2b, porque a altura a divide ao meio. Dividir tudo por 2 deixa a equação mais simples.",
+     "porque": "Chame de L cada lado igual e de b a metade da base: a altura cai no meio da base, que vale 2b. Dividir tudo por 2 deixa a equação mais simples.",
      "tipo": "calcular"
     },
     {
@@ -350,25 +346,25 @@
     },
     {
      "faz": "Ache L e b",
-     "conta": "L + b = 18 e L − b = 8 → 2L = 26 → L = 13 e b = 5",
-     "porque": "Somando as duas equações, b some; depois b = 18 − 13. A base inteira mede 2 × 5 = 10 cm.",
+     "conta": "(L + b) + (L − b) = 18 + 8 → 2L = 26 → L = 13 | b = 18 − 13 → b = 5",
+     "porque": "Somando as duas equações, b some; depois b sai de L + b = 18. A base inteira mede 2 × 5 = 10 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área e marque",
-     "conta": "A = (10 × 12)/2 → A = 60 cm² → alternativa A",
-     "porque": "Área de triângulo é base vezes altura dividido por 2, com a altura relativa àquela base.",
+     "conta": "base = 2 × 5 = 10 | A = (10 × 12)/2 → A = 60 cm²",
+     "porque": "Área de triângulo é base vezes altura dividido por 2, com a altura relativa àquela base: 60 cm², alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 60 cm²",
    "checagem": "Monte o triângulo e confira: lados 13, 13 e 10 dão perímetro 36 cm, e na metade dele 5² + 12² = 25 + 144 = 169 = 13². Os dois dados do enunciado fecham.",
    "erradas": {
-    "B": "80 cm² não confere: com altura 12, a base seria 2 × 80 ÷ 12 ≈ 13,3 cm e os lados (36 − 13,3) ÷ 2 ≈ 11,3 cm; a altura desse triângulo daria cerca de 9,2 cm, não 12.",
-    "C": "100 cm² não confere: a base seria 2 × 100 ÷ 12 ≈ 16,7 cm e os lados ≈ 9,7 cm; a altura sairia cerca de 4,9 cm, não 12.",
-    "D": "120 cm² sai de esquecer o ÷ 2 da área: 10 × 12 = 120. Isso é a área do retângulo de base 10 e altura 12, o dobro da do triângulo."
+    "B": "80 cm² não confere: com altura 12, a base seria (2 × 80)/12 ≈ 13,3 cm e os lados (36 − 13,3)/2 ≈ 11,3 cm; a altura desse triângulo daria cerca de 9,2 cm, não 12.",
+    "C": "100 cm² não confere: a base seria (2 × 100)/12 ≈ 16,7 cm e os lados ≈ 9,7 cm; a altura sairia cerca de 4,9 cm, não 12.",
+    "D": "120 cm² sai de esquecer a divisão por 2 da área: 10 × 12 = 120. Isso é a área do retângulo de base 10 e altura 12, o dobro da do triângulo."
    },
-   "armadilha": "A fórmula da área tem o ÷ 2: base 10 vezes altura 12 dá 120, que é o retângulo, não o triângulo.",
+   "armadilha": "Esquecer a divisão por 2 da área: base 10 vezes altura 12 dá 120 cm² (alternativa D), que é a área do retângulo, não a do triângulo.",
    "alerta": "",
    "essencial": {
     "pede": "A área de um triângulo isósceles de perímetro 36 cm e altura 12 cm relativa à base.",
@@ -384,23 +380,27 @@
   ],
   "quadro": [
    {
-    "linha": "2L + 2b = 36 → L + b = 18",
+    "linha": "L + b = 18",
     "nota": "perímetro, com a base = 2b"
    },
    {
-    "linha": "L² = b² + 12² → L² − b² = 144",
+    "linha": "L² − b² = 144",
     "nota": "Pitágoras na metade"
    },
    {
-    "linha": "18(L − b) = 144 → L − b = 8",
+    "linha": "L − b = 8",
     "nota": "diferença de quadrados"
    },
    {
-    "linha": "L = 13 ; b = 5 ; base = 10",
-    "nota": "soma e subtração das equações"
+    "linha": "L = 13",
+    "nota": "soma das equações"
    },
    {
-    "linha": "A = (10 × 12)/2 = 60 cm²",
+    "linha": "b = 5",
+    "nota": "metade da base"
+   },
+   {
+    "linha": "A = 60 cm²",
     "nota": "área do triângulo"
    }
   ],
@@ -414,7 +414,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa6cac7ba": {
   "n": "34",
@@ -430,7 +433,7 @@
     "formulas": [
      "n(M ∪ V) = n(M) + n(V) − n(M ∩ V)",
      "fora dos dois = total − n(M ∪ V)",
-     "probabilidade = casos favoráveis ÷ total"
+     "probabilidade = casos favoráveis/total"
     ],
     "simbolos": [
      [
@@ -468,13 +471,7 @@
     {
      "faz": "Divida pelo total",
      "conta": "88/200 → 44/100 → 44%",
-     "porque": "Dividindo numerador e denominador por 2, a fração fica sobre 100 e vira porcentagem.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "44% → alternativa B",
-     "porque": "É a chance pedida.",
+     "porque": "Dividindo numerador e denominador por 2, a fração fica sobre 100 e vira porcentagem: 44%, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -482,10 +479,10 @@
    "checagem": "Pelo caminho das mulheres: não são do sexo masculino 200 − 80 = 120; dessas, vegetarianas são 40 − 8 = 32; as não vegetarianas, 120 − 32 = 88. São 88 de 200, os mesmos 44%.",
    "erradas": {
     "A": "32% sai de tomar a contagem das mulheres vegetarianas (40 − 8 = 32) como se fosse porcentagem; a região pedida tem 88 pessoas, 88/200 = 44%.",
-    "C": "64% não confere: 64% de 200 = 128 pessoas, mais que as 120 que não são do sexo masculino; a região pedida fica dentro dessas 120.",
+    "C": "64% sai de tirar do grupo só os 72 homens não vegetarianos (80 − 8): 200 − 72 = 128, e 128/200 = 64%. Faltou tirar também os 40 vegetarianos: 128 − 40 = 88, e 88/200 = 44%.",
     "D": "88% sai de achar a contagem certa, 88 pessoas, e esquecer de dividir pelo grupo de 200: 88 de 200 é 44%."
    },
-   "armadilha": "Os 8 homens vegetarianos estão nos dois conjuntos: sem descontá-los, a união e a região de fora saem erradas.",
+   "armadilha": "Achar as 88 pessoas e marcar 88%, alternativa D: a chance é 88 em 200, ou seja, 44%.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de a pessoa sorteada não ser do sexo masculino e não ser vegetariana.",
@@ -501,15 +498,15 @@
   ],
   "quadro": [
    {
-    "linha": "80 + 40 − 8 = 112",
+    "linha": "80 + 40 − 8 → 112",
     "nota": "masculino ou vegetariano"
    },
    {
-    "linha": "200 − 112 = 88",
+    "linha": "200 − 112 → 88",
     "nota": "fora dos dois"
    },
    {
-    "linha": "88/200 = 44/100 = 44%",
+    "linha": "88/200 → 44/100 → 44%",
     "nota": "probabilidade"
    }
   ],
@@ -523,7 +520,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P92f0a32c": {
   "n": "35",
@@ -573,20 +573,20 @@
      "tipo": "localizar"
     },
     {
-     "faz": "Some e marque",
-     "conta": "−(2√5)/5 − (√5)/5 = −(3√5)/5 → alternativa D",
-     "porque": "Mesmo denominador: soma os numeradores.",
+     "faz": "Some",
+     "conta": "cos x + sen x = −(2√5)/5 − (√5)/5 → cos x + sen x = −(3√5)/5",
+     "porque": "Mesmo denominador: soma os numeradores. −(3√5)/5 é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — cos(x) + sen(x) = −(3√5)/5",
-   "checagem": "Eleve ao quadrado: (cos x + sen x)² = 1 + 2·sen x·cos x = 1 + 2·(1/5)·2 = 9/5, então |cos x + sen x| = 3/√5 = (3√5)/5; como os dois são negativos, a soma é −(3√5)/5.",
+   "checagem": "Eleve ao quadrado: (cos x + sen x)² = 1 + 2 × sen x × cos x = 1 + 2 × 2/5 = 9/5, então |cos x + sen x| = 3/√5 = (3√5)/5; como os dois são negativos, a soma é −(3√5)/5.",
    "erradas": {
-    "A": "A, (2√5)/5, é só o módulo do cosseno: parou no |cos x| sem somar o seno e sem pôr o sinal negativo do 3º quadrante.",
-    "B": "B sai de cosseno positivo e seno negativo (4º quadrante): (2√5)/5 − (√5)/5 = (√5)/5. Mas nesse quadrante a tangente seria negativa.",
-    "C": "C sai de cosseno negativo e seno positivo (2º quadrante): −(2√5)/5 + (√5)/5 = −(√5)/5. Ali a tangente também seria negativa."
+    "A": "(2√5)/5 é só o módulo do cosseno: parou no |cos x| sem somar o seno e sem pôr o sinal negativo do 3º quadrante.",
+    "B": "Sai de cosseno positivo e seno negativo (4º quadrante): (2√5)/5 − (√5)/5 = (√5)/5. Mas nesse quadrante a tangente seria negativa.",
+    "C": "Sai de cosseno negativo e seno positivo (2º quadrante): −(2√5)/5 + (√5)/5 = −(√5)/5. Ali a tangente também seria negativa."
    },
-   "armadilha": "Os módulos saem do triângulo, mas o sinal vem do quadrante: entre π e 3π/2, seno e cosseno são ambos negativos.",
+   "armadilha": "Acertar os módulos e pôr o sinal de outro quadrante: cosseno positivo e seno negativo dá (2√5)/5 − (√5)/5 = (√5)/5, a alternativa B. Entre π e 3π/2, seno e cosseno são ambos negativos.",
    "alerta": "",
    "essencial": {
     "pede": "cos x + sen x sabendo tg x = 1/2 no 3º quadrante.",
@@ -597,21 +597,29 @@
   "caminhos": [
    {
     "nome": "elevar ao quadrado",
-    "ideia": "(cos x + sen x)² = 1 + sen 2x, com sen 2x = 2tg x ÷ (1 + tg² x) = 4/5, dá 9/5; o sinal negativo vem do 3º quadrante."
+    "ideia": "(cos x + sen x)² = 1 + sen 2x, com sen 2x = 2tg x/(1 + tg² x) = 4/5, dá 9/5; o sinal negativo vem do 3º quadrante."
    }
   ],
   "quadro": [
    {
-    "linha": "h = √(1² + 2²) = √5",
-    "nota": "triângulo de catetos 1 e 2"
+    "linha": "h = √5",
+    "nota": "Pitágoras, catetos 1 e 2"
    },
    {
-    "linha": "sen x = −1/√5 = −(√5)/5",
-    "nota": "oposto sobre hipotenusa, negativo no 3º quadrante"
+    "linha": "|sen x| = 1/√5 = (√5)/5",
+    "nota": "oposto sobre hipotenusa"
    },
    {
-    "linha": "cos x = −2/√5 = −(2√5)/5",
-    "nota": "adjacente sobre hipotenusa, negativo"
+    "linha": "|cos x| = 2/√5 = (2√5)/5",
+    "nota": "adjacente sobre hipotenusa"
+   },
+   {
+    "linha": "sen x = −(√5)/5",
+    "nota": "3º quadrante: negativo"
+   },
+   {
+    "linha": "cos x = −(2√5)/5",
+    "nota": "3º quadrante: negativo"
    },
    {
     "linha": "cos x + sen x = −(3√5)/5",
@@ -628,6 +636,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -196,7 +196,7 @@
     "formulas": [
      "a₁ ≠ a₂ → um único ponto comum",
      "a₁ = a₂ e b₁ ≠ b₂ → paralelas, nenhum ponto comum",
-     "perpendiculares: a₁ · a₂ = −1"
+     "perpendiculares: a₁ × a₂ = −1"
     ],
     "simbolos": [
      [
@@ -217,26 +217,20 @@
    "passos": [
     {
      "faz": "Teste a C",
-     "conta": "b₁ = b₂ = b e a₁ ≠ a₂ → (0, b) comum e direções diferentes → um só ponto",
-     "porque": "As duas cortam o eixo y no mesmo ponto; como têm direções diferentes, só se encontram ali.",
+     "conta": "a₁x + b = a₂x + b → (a₁ − a₂)x = 0 → x = 0",
+     "porque": "Em y = ax + b, a é a inclinação (coeficiente angular) e b é onde a reta corta o eixo y. A C diz: se b₁ = b₂ e a₁ ≠ a₂, as retas têm exatamente um ponto comum. O ponto comum é onde as retas têm o mesmo y: com b₁ = b₂ = b, iguale as duas. Como a₁ − a₂ não é zero, só x = 0 serve: um único ponto comum, (0, b). A C é verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Derrube a A e a B",
-     "conta": "A: a₁ = a₂, b₁ ≠ b₂ → paralelas, 0 ponto | B: 2a₂x + 2b₂ = a₂x + b₂ → x = −b₂/a₂, um ponto só",
-     "porque": "Em A as retas nunca se encontram; em B os coeficientes angulares são diferentes, logo um único ponto.",
+     "conta": "A: a₁x + b₁ = a₁x + b₂ → b₁ = b₂ | B: 2a₂x + 2b₂ = a₂x + b₂ → a₂x = −b₂ → x = −b₂/a₂",
+     "porque": "Iguale as retas de novo. Em A (a₁ = a₂ e b₁ ≠ b₂) o x some e sobra b₁ = b₂, que é falso: retas paralelas, nenhum ponto comum. Em B (a₁ = 2a₂ e b₁ = 2b₂) sai um único x (o enunciado diz que a₂ não é zero, então dá para dividir por a₂): um ponto só, não mais de um.",
      "tipo": "eliminar"
     },
     {
      "faz": "Derrube a D e a E",
-     "conta": "D: a₁ = a₂ = 1 → produto 1, retas paralelas | E: a₁ = 1, a₂ = −2 → produto −2 ≠ −1",
-     "porque": "Perpendicular exige produto −1; os contraexemplos satisfazem a hipótese e não são perpendiculares.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "só a C vale → alternativa C",
-     "porque": "É a única afirmação correta.",
+     "conta": "D: 1 × 1 = 1 | E: 1 + (−2) = −1 | 1 × (−2) = −2",
+     "porque": "Retas perpendiculares têm inclinações com produto −1 (uma é o inverso da outra com o sinal trocado). Em D, a₁ = a₂ = 1 cumpre a condição do \"se\" (produto 1), mas as retas são paralelas. Em E, a₁ = 1 e a₂ = −2 cumprem a condição do \"se\" (soma −1), mas o produto é −2. Só a C é sempre verdadeira: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -253,7 +247,7 @@
    "essencial": {
     "pede": "Qual afirmação sobre a posição de r₁ e r₂ é correta.",
     "chave": "Coeficientes angulares diferentes: um único ponto comum.",
-    "cuidado": "Para perpendicular, cobre o produto a₁ · a₂ = −1."
+    "cuidado": "Para perpendicular, cobre o produto a₁ × a₂ = −1."
    }
   },
   "caminhos": [
@@ -264,19 +258,15 @@
   ],
   "quadro": [
    {
-    "linha": "b₁ = b₂, a₁ ≠ a₂ → (0, b) comum",
-    "nota": "C: um ponto só"
+    "linha": "a₁x + b = a₂x + b → (a₁ − a₂)x = 0 → x = 0",
+    "nota": "C: um ponto só, (0, b)"
    },
    {
-    "linha": "a₁ = a₂, b₁ ≠ b₂ → paralelas",
-    "nota": "A falsa"
+    "linha": "A: a₁x + b₁ = a₁x + b₂ → b₁ = b₂ | B: 2a₂x + 2b₂ = a₂x + b₂ → a₂x = −b₂ → x = −b₂/a₂",
+    "nota": "A e B falsas"
    },
    {
-    "linha": "2a₂x + 2b₂ = a₂x + b₂ → x = −b₂/a₂",
-    "nota": "B: um ponto só"
-   },
-   {
-    "linha": "1 · 1 = 1; 1 · (−2) = −2",
+    "linha": "D: 1 × 1 = 1 | E: 1 + (−2) = −1 | 1 × (−2) = −2",
     "nota": "D e E: não perpendiculares"
    }
   ],
@@ -295,7 +285,12 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P44f0ffd7": {
   "n": "16",
@@ -329,37 +324,37 @@
     {
      "faz": "Escreva a forma reduzida",
      "conta": "x² − 6x + 9 + y² − 4 = 0 → (x − 3)² + y² = 4",
-     "porque": "x² − 6x + 9 = (x − 3)²; o −4 passa somando.",
+     "porque": "(x − 3)² = x² − 6x + 9, então x² − 6x + 9 vira (x − 3)²; o −4 passa somando.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia centro e raio",
-     "conta": "centro (3, 0) | r² = 4 → r = 2",
-     "porque": "O raio é a raiz de 4, não 4 nem 9; isso derruba B e C.",
+     "conta": "centro (3, 0) | r = √4 = 2",
+     "porque": "Na forma (x − a)² + (y − b)² = r², (x − 3)² dá a = 3 e y² = (y − 0)² dá b = 0; o número da direita é r². O raio é 2, não 4 nem 9: isso derruba B e C.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste o eixo das abscissas",
      "conta": "y = 0: (x − 3)² = 4 → x − 3 = ±2 → x = 1 ou x = 5",
-     "porque": "Dois pontos: (1, 0) e (5, 0).",
+     "porque": "O eixo das abscissas é o eixo x, onde y = 0. Dois pontos: (1, 0) e (5, 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Teste o eixo das ordenadas e conclua",
-     "conta": "x = 0: 9 + y² = 4 → y² = −5 → sem ponto | alternativa E",
-     "porque": "Nenhum ponto no eixo y (D cai). Como o centro está no eixo x, metade da circunferência fica abaixo dele (A cai).",
+     "conta": "x = 0: (0 − 3)² + y² = 4 → 9 + y² = 4 → y² = −5",
+     "porque": "O eixo das ordenadas é o eixo y, onde x = 0. Nenhum número ao quadrado é negativo: nenhum ponto no eixo y (D cai). Como o centro está no eixo x, metade da circunferência fica abaixo dele, no 4º quadrante (A cai). Alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — possui dois pontos em comum com o eixo das abscissas",
    "checagem": "Pela distância: o centro (3, 0) está a 0 do eixo x (menor que o raio 2: corta em dois pontos) e a 3 do eixo y (maior que 2: não toca).",
    "erradas": {
-    "A": "A não confere: o centro (3, 0) está no eixo x; pontos como (3, −2) ficam no 4º quadrante.",
+    "A": "Quem marca isso olha só a metade de cima. O centro (3, 0) está no eixo x, então metade da circunferência fica abaixo dele: (3, −2) está no 4º quadrante.",
     "B": "Raio 4 sai de ler o 4 de (x − 3)² + y² = 4 como raio; 4 é o raio ao quadrado, r = 2.",
     "C": "Raio 9 sai de tomar o 9 de x² − 6x + 9 como raio; ele é só parte do quadrado (x − 3)².",
-    "D": "D não confere: com x = 0, y² = 4 − 9 = −5, sem solução real; o centro está a 3 do eixo y e o raio é 2."
+    "D": "Com x = 0, y² = 4 − 9 = −5, sem solução real: o centro está a 3 do eixo y e o raio é só 2, então a circunferência não toca o eixo das ordenadas."
    },
-   "armadilha": "O número do lado direito da forma reduzida é r², não r.",
+   "armadilha": "Ler o 4 de (x − 3)² + y² = 4 como raio e marcar a alternativa B: o número da direita é r², então r = 2.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta sobre a circunferência x² − 6x + 9 + y² − 4 = 0.",
@@ -379,11 +374,11 @@
     "nota": "centro (3, 0), raio 2"
    },
    {
-    "linha": "y = 0: (x − 3)² = 4 → x = 1 ou x = 5",
+    "linha": "x = 1 ou x = 5",
     "nota": "dois pontos no eixo x"
    },
    {
-    "linha": "x = 0: y² = 4 − 9 = −5",
+    "linha": "y² = −5",
     "nota": "nenhum ponto no eixo y"
    }
   ],
@@ -397,7 +392,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa4e8c66b": {
   "n": "18",
@@ -429,36 +427,36 @@
    "passos": [
     {
      "faz": "Conte as letras e as repetições",
-     "conta": "C, O, M, B, I, N, A, T, O, R, I, A → 12 letras | O: 2, I: 2, A: 2",
-     "porque": "As outras letras (C, M, B, N, T, R) aparecem uma vez cada.",
+     "conta": "COMBINATORIA: 12 letras | O: 2, I: 2, A: 2",
+     "porque": "Letra por letra: C, O, M, B, I, N, A, T, O, R, I, A. O, I e A aparecem duas vezes; C, M, B, N, T e R, uma vez cada.",
      "tipo": "localizar"
     },
     {
-     "faz": "Monte a permutação com repetição",
-     "conta": "12! → 12!/(2! · 2! · 2!)",
-     "porque": "Cada par de letras iguais pode trocar de lugar sem mudar a palavra: divide-se por 2! para o O, para o I e para o A.",
+     "faz": "Conte as ordens como se as letras fossem todas diferentes",
+     "conta": "12! = 12 × 11 × 10 × ... × 1",
+     "porque": "12! (fatorial de 12) é o produto de 12 por todos os inteiros menores até 1: 12 escolhas para a 1ª posição, 11 para a 2ª, e assim por diante.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "12!/(2! · 2! · 2!) → alternativa B",
-     "porque": "É exatamente a expressão de B.",
-     "tipo": "concluir"
+     "faz": "Desconte as trocas de letras iguais",
+     "conta": "12! → 12!/(2! × 2! × 2!)",
+     "porque": "Trocar os dois O de lugar dá a mesma palavra, então em 12! cada anagrama aparece 2! = 2 vezes por causa do O; o mesmo vale para o I e para o A. Divide-se por 2! uma vez para cada letra repetida: é a alternativa B.",
+     "tipo": "calcular"
     }
    ],
-   "resposta": "Alternativa B — 12!/(2! · 2! · 2!)",
+   "resposta": "Alternativa B — 12!/(2! × 2! × 2!)",
    "checagem": "Confira a soma: 2 + 2 + 2 + 6 letras únicas = 12, todas contadas. Teste a regra numa palavra curta: ASA tem 3!/2! = 3 anagramas (ASA, AAS, SAA), que se listam à mão.",
    "erradas": {
     "A": "12!/2! sai de descontar só uma letra repetida (por exemplo, o O) e esquecer que I e A também aparecem duas vezes.",
     "C": "12! sai de tratar as 12 letras como distintas, sem descontar as trocas entre letras iguais.",
     "D": "12!/6! sai de dividir pelas seis letras repetidas como se fossem todas iguais; são três pares diferentes, e cada par vale 2!.",
-    "E": "12!/4! não confere: 4! = 24, mas o desconto certo é 2! · 2! · 2! = 8."
+    "E": "12!/4! não confere: 4! = 24, mas o desconto certo é 2! × 2! × 2! = 8."
    },
-   "armadilha": "São três letras repetidas (O, I e A), e cada uma pede o seu 2! no denominador.",
+   "armadilha": "Descontar só uma letra repetida (por exemplo, o O) dá 12!/2!, a alternativa A; O, I e A aparecem duas vezes cada, e cada uma pede o seu 2!.",
    "alerta": "",
    "essencial": {
     "pede": "O número de anagramas de COMBINATORIA.",
-    "chave": "12 letras com O, I e A duas vezes cada: 12!/(2! · 2! · 2!).",
+    "chave": "12 letras com O, I e A duas vezes cada: 12!/(2! × 2! × 2!).",
     "cuidado": "Conte todas as repetições; não junte pares diferentes num só fatorial."
    }
   },
@@ -474,11 +472,11 @@
     "nota": "contar as letras"
    },
    {
-    "linha": "O ×2, I ×2, A ×2",
+    "linha": "O: 2, I: 2, A: 2",
     "nota": "repetições"
    },
    {
-    "linha": "12!/(2! · 2! · 2!)",
+    "linha": "12!/(2! × 2! × 2!)",
     "nota": "permutação com repetição"
    }
   ],
@@ -492,7 +490,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1f48fc17": {
   "n": "19",
@@ -524,32 +525,26 @@
    "passos": [
     {
      "faz": "Identifique a reta do lado AB",
-     "conta": "A = (3, 4), B = (3, −5) → AB: x = 3",
-     "porque": "As duas abscissas são 3, então AB é vertical.",
+     "conta": "A = (3, 4) | B = (3, −5) | AB: x = 3",
+     "porque": "A e B têm o mesmo x, 3: AB é vertical, a reta x = 3.",
      "tipo": "localizar"
     },
     {
      "faz": "Meça a distância de C à reta",
-     "conta": "C = (4, 1) → |4 − 3| = 1",
-     "porque": "A perpendicular a uma reta vertical é horizontal; a altura é a diferença das abscissas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "altura = 1 cm → alternativa D",
-     "porque": "A pergunta é a altura, e ela mede 1 cm.",
+     "conta": "h = |4 − 3| = 1",
+     "porque": "A altura relativa a AB é a distância de C até a reta de AB, medida na perpendicular (em ângulo reto). A perpendicular a uma reta vertical é horizontal: a altura é a diferença entre o x de C(4, 1), 4, e o x da reta, 3. A altura mede 1 cm, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 1",
    "checagem": "Pela área: o determinante de A, B e C dá área 9/2; com base AB = 9, altura = 2 · (9/2)/9 = 1. Fecha.",
    "erradas": {
-    "A": "A sai de confundir a altura com o lado: 9 é o comprimento de AB, de 4 até −5.",
-    "B": "B sai de parar na área: 9/2 é a área do triângulo (9 · 1/2), não a altura.",
-    "C": "C sai de dividir a área pela base sem dobrar: (9/2)/9 = 1/2. A altura é 2 · área ÷ base = 1.",
-    "E": "E não confere: com altura 2 e base 9, a área seria 9, o dobro dos 9/2 que o determinante dá."
+    "A": "9 sai de confundir a altura com o lado: 9 é o comprimento de AB, de y = 4 até y = −5.",
+    "B": "9/2 sai de parar na área: 9/2 é a área do triângulo, (9 × 1)/2, não a altura.",
+    "C": "1/2 sai de dividir a área pela base sem dobrar: (9/2)/9 = 1/2. Pela área, a altura é (2 × área)/base = (2 × 9/2)/9 = 1.",
+    "E": "2 não confere: com base AB = 9, altura 2 daria área 9, o dobro da área do triângulo, 9/2."
    },
-   "armadilha": "Com A e B na mesma vertical, a altura é só 4 − 3 = 1; quem passa pela área costuma esquecer o fator 2.",
+   "armadilha": "Calcular pela área e esquecer o 2: (9/2)/9 = 1/2, alternativa C. Como AB está na vertical x = 3, a altura é só a distância horizontal de C(4, 1) até ela: 4 − 3 = 1.",
    "alerta": "",
    "essencial": {
     "pede": "A altura do triângulo relativa ao lado AB.",
@@ -565,16 +560,12 @@
   ],
   "quadro": [
    {
-    "linha": "A(3, 4), B(3, −5) → x = 3",
+    "linha": "A = (3, 4) | B = (3, −5) | AB: x = 3",
     "nota": "lado AB vertical"
    },
    {
-    "linha": "h = |4 − 3|",
+    "linha": "h = |4 − 3| = 1",
     "nota": "distância horizontal de C à reta"
-   },
-   {
-    "linha": "h = 1",
-    "nota": "altura relativa a AB"
    }
   ],
   "visual": null,
@@ -587,6 +578,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

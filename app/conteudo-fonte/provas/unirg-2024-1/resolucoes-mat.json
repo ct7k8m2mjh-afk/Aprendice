@@ -129,8 +129,8 @@
     {
      "faz": "Calcule a base",
      "conta": "C₀/2 = 20/2 = 10",
-     "porque": "C₀ = 20 mg/mL.",
-     "tipo": "localizar"
+     "porque": "A equação do enunciado é C(t) = (C₀/2)^(−t/8), com t em horas. A base é C₀/2, e C₀ = 20 mg/mL é a concentração inicial dada.",
+     "tipo": "calcular"
     },
     {
      "faz": "Calcule o expoente",
@@ -140,22 +140,22 @@
     },
     {
      "faz": "Calcule a potência",
-     "conta": "10⁻³ = 1/10³ = 0,001",
+     "conta": "10⁻³ = 1/10³ = 1/1000 = 0,001",
      "porque": "Expoente negativo é o inverso da potência positiva.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "C(24) = 0,001 mg/mL → alternativa D",
-     "porque": "O volume de 1 mL não muda a concentração.",
+     "conta": "",
+     "porque": "A concentração após 24 horas é 0,001 mg/mL, alternativa D. O volume de 1 mL não muda a concentração.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 0,001 mg/mL",
    "checagem": "Coerência: o expoente −t/8 é negativo para t > 0 e a base 10 é maior que 1, então C(t) tem de ser menor que 1 e diminuir com o tempo; só D é menor que 1.",
    "erradas": {
-    "A": "2 · 10²⁴ mg/mL não confere: o expoente é −3, não 24; o resultado tem de ser menor que 1.",
-    "B": "2 mg/mL não confere: 10^(−3) não vale 2; valores maiores que 1 exigiriam expoente positivo.",
+    "A": "2 × 10²⁴ mg/mL não confere: o expoente é −24/8 = −3, e base 10 com expoente negativo dá um número menor que 1.",
+    "B": "2 mg/mL não confere: (20/2)^(−3) = 10⁻³ = 0,001, e base 10 com expoente negativo dá um número menor que 1, nunca 2.",
     "C": "1000 mg/mL sai de esquecer o sinal negativo do expoente: 10³ = 1000."
    },
    "armadilha": "Ignorar o sinal de menos no expoente e responder 10³ = 1000.",
@@ -174,19 +174,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(24) = (20/2)^(−24/8)",
-    "nota": "substitui"
+    "linha": "C₀/2 = 20/2 = 10",
+    "nota": "base"
    },
    {
-    "linha": "C(24) = 10^(−3)",
-    "nota": "base 10, expoente −3"
+    "linha": "−t/8 = −24/8 = −3",
+    "nota": "expoente"
    },
    {
-    "linha": "C(24) = 1/1000",
-    "nota": "expoente negativo inverte"
-   },
-   {
-    "linha": "C(24) = 0,001",
+    "linha": "10⁻³ = 1/10³ = 1/1000 = 0,001",
     "nota": "mg/mL"
    }
   ],
@@ -200,7 +196,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P87f62d68": {
   "n": "40",
@@ -214,7 +213,7 @@
    "antes": {
     "texto": "O enunciado dá o diâmetro da base maior (20 cm), não o raio: o raio maior é 10 cm e o menor, metade dele, 5 cm. O volume do tronco usa os dois raios. Com π = 3, o fator π/3 vira 1 e a conta fica limpa.",
     "formulas": [
-     "V = (π · h · (R² + R · r + r²))/3",
+     "V = (π × h × (R² + R × r + r²))/3",
      "raio = diâmetro/2"
     ],
     "simbolos": [
@@ -246,37 +245,31 @@
     },
     {
      "faz": "Calcule o fator dos raios",
-     "conta": "R² + R · r + r² = 100 + 50 + 25 = 175",
-     "porque": "É a parte da fórmula do tronco que depende só dos raios.",
+     "conta": "R² + R × r + r² = 100 + 50 + 25 = 175",
+     "porque": "O volume do tronco de cone é V = (π × h × (R² + R × r + r²))/3. Comece pela parte que depende só dos raios: 10² + 10 × 5 + 5².",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a equação do volume",
-     "conta": "(3 · h · 175)/3 = 2975 → 175h = 2975",
-     "porque": "Com π = 3, o 3 de cima cancela com o 3 de baixo.",
+     "conta": "(3 × h × 175)/3 = 2975 → 175h = 2975",
+     "porque": "Substitua π = 3 e V = 2975 na fórmula; o 3 de cima cancela com o 3 de baixo.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a altura",
-     "conta": "175h = 2975 → h = 2975/175 → h = 17",
-     "porque": "O 175 que multiplica h passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "h = 17 cm → alternativa C",
-     "porque": "É a altura pedida.",
+     "conta": "h = 2975/175 → h = 17",
+     "porque": "O 175 que multiplica h passa dividindo: h = 17 cm, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 17,0 cm",
-   "checagem": "Pela diferença de cones: o tronco é um cone de raio 10 e altura 34 menos um cone de raio 5 e altura 17 (as alturas acompanham os raios). 3 · 100 · 34 ÷ 3 − 3 · 25 · 17 ÷ 3 = 3 400 − 425 = 2 975 cm³.",
+   "checagem": "Pela diferença de cones: o tronco é um cone de raio 10 e altura 34 menos um cone de raio 5 e altura 17 (as alturas acompanham os raios): (3 × 100 × 34)/3 − (3 × 25 × 17)/3 = 3 400 − 425 = 2 975 cm³.",
    "erradas": {
-    "A": "14,875 cm não confere: 175 · 14,875 ≈ 2 603,1 cm³, abaixo dos 2 975 cm³ pedidos.",
-    "B": "29,75 cm sai de usar um cone inteiro de raio 10 no lugar do tronco: 100h = 2975 dá h = 29,75.",
-    "D": "4,25 cm sai de usar o diâmetro como raio: R = 20 e r = 10 dão 400 + 200 + 100 = 700, e 2975/700 = 4,25."
+    "A": "14,875 cm sai de pensar o tronco como cone grande menos cone pequeno e calcular só o cone grande: como o raio menor é metade do maior, o cone grande tem altura 2h, e (3 × 10² × 2h)/3 = 200h = 2975 dá h = 14,875. Falta tirar o cone pequeno, de volume 25h: 200h − 25h = 175h.",
+    "B": "29,75 cm sai de usar um cone inteiro de raio 10 no lugar do tronco: (3 × 10² × h)/3 = 100h = 2975 dá h = 29,75.",
+    "D": "4,25 cm sai de usar o diâmetro como raio: com R = 20 e r = 10, R² + R × r + r² = 400 + 200 + 100 = 700, e 2975/700 = 4,25."
    },
-   "armadilha": "O 20 cm é o diâmetro da base maior; usá-lo como raio quadruplica o fator dos raios.",
+   "armadilha": "Usar o 20 cm, que é diâmetro, como raio: com R = 20 e r = 10, o fator dos raios vira 700, 700h = 2975 e h = 4,25 cm, alternativa D. O raio maior é 10 cm e a altura, 17 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A altura do tronco de cone que tem 2 975 cm³.",
@@ -292,15 +285,19 @@
   ],
   "quadro": [
    {
-    "linha": "R = 20/2 = 10 → r = 10/2 = 5",
+    "linha": "R = 20/2 = 10 cm | r = 10/2 = 5 cm",
     "nota": "raios"
    },
    {
-    "linha": "100 + 50 + 25 = 175",
-    "nota": "R² + Rr + r²"
+    "linha": "R² + R × r + r² = 100 + 50 + 25 = 175",
+    "nota": "R² + R × r + r²"
    },
    {
-    "linha": "175h = 2975 → h = 2975/175 = 17",
+    "linha": "(3 × h × 175)/3 = 2975 → 175h = 2975",
+    "nota": "fórmula do tronco com π = 3"
+   },
+   {
+    "linha": "h = 2975/175 → h = 17",
     "nota": "isola a altura"
    }
   ],
@@ -314,7 +311,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P38f5f97c": {
   "n": "38",
@@ -354,7 +354,7 @@
     {
      "faz": "Aplique a distância",
      "conta": "d = √(5² + 5²) → d = √50 → d = 5√2 ≈ 7,07 unidades",
-     "porque": "É a hipotenusa do triângulo de catetos 5 e 5.",
+     "porque": "A distância vem de Pitágoras: a diferença dos x (Δx) e a dos y (Δy) são os catetos de um triângulo retângulo, e a distância é a hipotenusa: d² = (Δx)² + (Δy)². Aqui os catetos são 5 e 5. √50 = √(25 × 2) = 5√2, e com √2 ≈ 1,414 fica 5 × 1,414 ≈ 7,07.",
      "tipo": "calcular"
     },
     {
@@ -365,7 +365,7 @@
     },
     {
      "faz": "Compare com as alternativas",
-     "conta": "≈ 1,41 km → alternativa C",
+     "conta": "d ≈ 1,41 km",
      "porque": "O valor coincide com a alternativa C.",
      "tipo": "concluir"
     }
@@ -373,7 +373,7 @@
    "resposta": "Alternativa C — aproximadamente 1,41 km",
    "checagem": "Converta antes: 5 unidades = 1 000 m = 1 km em cada direção. Catetos de 1 km dão hipotenusa √2 km ≈ 1,41 km.",
    "erradas": {
-    "A": "2,5 km não confere: corresponderia a 2 500 ÷ 200 = 12,5 unidades, quase o dobro das 7,07 da distância.",
+    "A": "2,5 km não confere: seriam 2500/200 = 12,5 unidades, quase o dobro das 7,07 da distância. O engano que chega perto é somar os catetos, 5 + 5 = 10 unidades = 2 km, em vez de usar a hipotenusa.",
     "B": "1,72 km sai de errar o sinal em y: 6 + 1 = 7 em vez de 6 − 1 = 5. √(5² + 7²) = √74 ≈ 8,60 unidades, × 200 = 1 720 m.",
     "D": "1,02 km sai de errar o sinal em x: 3 + (−2) = 1 em vez de 3 − (−2) = 5. √(1² + 5²) = √26 ≈ 5,10 unidades, × 200 ≈ 1 020 m."
    },
@@ -381,7 +381,7 @@
    "alerta": "",
    "essencial": {
     "pede": "A distância em km entre A(3, 6) e B(−2, 1), com 1 unidade = 200 m.",
-    "chave": "d = √(5² + 5²) = 5√2 ≈ 7,07 unidades; × 200 m ≈ 1,41 km.",
+    "chave": "d = √(5² + 5²) = 5√2 ≈ 7,07 unidades | 7,07 × 200 m ≈ 1,41 km",
     "cuidado": "3 − (−2) = 5, e converta metros para km no fim."
    }
   },
@@ -415,7 +415,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P25279bc3": {
   "n": "41",
@@ -446,8 +449,7 @@
    "passos": [
     {
      "faz": "Decida se a ordem importa",
-     "conta": "equipe sem função → combinação",
-     "porque": "As três vagas da equipe são iguais; só importa quem está nela.",
+     "porque": "As três vagas da equipe são iguais; só importa quem está nela. É combinação: C(6, 3), o número de grupos de 3 escolhidos entre 6, sem importar a ordem.",
      "tipo": "localizar"
     },
     {
@@ -458,14 +460,8 @@
     },
     {
      "faz": "Tire as ordens repetidas",
-     "conta": "C(6, 3) = 120/(3 × 2 × 1) → 120/6 → 20",
-     "porque": "Cada equipe apareceu 3! = 6 vezes na contagem ordenada.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "20 → alternativa A",
-     "porque": "Podem ser formadas 20 equipes diferentes.",
+     "conta": "3! = 3 × 2 × 1 = 6 | C(6, 3) = 120/6 = 20",
+     "porque": "3! (fatorial de 3) = 3 × 2 × 1 = 6 é o número de ordens de 3 pessoas: cada equipe apareceu 6 vezes na contagem em ordem. São 20 equipes, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -476,7 +472,7 @@
     "C": "60 sai de dividir 120 por 2 em vez de 3! = 6: a contagem ordenada de 3 pessoas repete cada equipe 6 vezes, não 2.",
     "D": "120 sai de não dividir por 3!: 6 × 5 × 4 = 120 conta a mesma equipe em suas 6 ordens."
    },
-   "armadilha": "A equipe não tem cargos: sem dividir por 3!, a conta conta cada equipe seis vezes.",
+   "armadilha": "A equipe não tem cargos: parar em 6 × 5 × 4 = 120, sem dividir por 3! = 6, conta cada equipe seis vezes e leva a 120, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas equipes de 3 podem sair de 6 médicos.",
@@ -496,8 +492,8 @@
     "nota": "escolhas em ordem"
    },
    {
-    "linha": "120/6 = 20",
-    "nota": "divide pelas 3! ordens de cada equipe"
+    "linha": "C(6, 3) = 120/6 = 20",
+    "nota": "divide pelas 3! = 6 ordens de cada equipe"
    }
   ],
   "visual": null,
@@ -510,7 +506,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb658e2ae": {
   "n": "39",
@@ -551,13 +550,7 @@
     {
      "faz": "Compare com as faixas",
      "conta": "25% < 50% < 56,25% < 75%",
-     "porque": "56,25% passa de 50%, mas fica abaixo de 75%: só a faixa \"maior do que 50%\" contém o valor.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "56,25% > 50% → alternativa B",
-     "porque": "O produto cai na faixa da alternativa B.",
+     "porque": "56,25% passa de 50%, mas fica abaixo de 75%: só a faixa \"maior do que 50%\" contém o valor, a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -568,7 +561,7 @@
     "C": "Exatamente 75% sai de responder a chance de um só paciente; o segundo também precisa ter melhorado, e 0,75 × 0,75 = 0,5625 é menor que 0,75.",
     "D": "Maior do que 75% não confere: exigir que os dois tenham melhorado é mais restrito que exigir de um só, então a chance não pode passar dos 75% de um paciente."
    },
-   "armadilha": "\"Ambos\" multiplica as chances e as reduz: 75% de cada um vira 56,25% para os dois juntos.",
+   "armadilha": "Responder a chance de um paciente só, 75%, a alternativa C. \"Ambos\" multiplica as chances: 0,75 × 0,75 = 0,5625, menos que 75%.",
    "alerta": "A questão não diz se o grupo é grande nem se o sorteio é com reposição. Ela espera os sorteios tratados como independentes (0,75 × 0,75). Sem reposição, num grupo finito, a chance muda pouco: com 100 pacientes, por exemplo, daria 75/100 × 74/99 ≈ 56%, ainda na faixa da alternativa B.",
    "essencial": {
     "pede": "A chance de dois pacientes sorteados terem melhorado.",
@@ -584,15 +577,15 @@
   ],
   "quadro": [
    {
-    "linha": "75% = 0,75",
+    "linha": "75% → 75/100 → 0,75",
     "nota": "decimal"
    },
    {
-    "linha": "0,75 × 0,75 = 0,5625",
+    "linha": "0,75 × 0,75 → 0,5625 → 56,25%",
     "nota": "os dois pacientes"
    },
    {
-    "linha": "0,5625 = 56,25% > 50%",
+    "linha": "25% < 50% < 56,25% < 75%",
     "nota": "compara com as faixas"
    }
   ],
@@ -606,6 +599,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

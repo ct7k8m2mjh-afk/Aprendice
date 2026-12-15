@@ -91,7 +91,7 @@
    "antes": {
     "texto": "A questão quer saber de quantos modos os tripulantes podem se acomodar no avião. São 6 tripulantes, mas o piloto não troca de lugar: ele ocupa o assento de comando. Sobram 5 pessoas para 5 lugares, e cada ordem delas é uma acomodação diferente. É uma permutação de 5 elementos.",
     "formulas": [
-     "permutação simples: P(n) = n! = n · (n − 1) · ... · 1"
+     "permutação simples: P(n) = n! = n × (n − 1) × ... × 1"
     ],
     "simbolos": [
      [
@@ -108,32 +108,26 @@
    "passos": [
     {
      "faz": "Separe quem fica fixo",
-     "conta": "6 tripulantes → 1 piloto (fixo) + 5 que se acomodam",
-     "porque": "O piloto está no comando durante o voo; quem escolhe lugar são os outros 5.",
+     "conta": "6 tripulantes = 1 piloto + 5",
+     "porque": "O enunciado fala em 6 tripulantes, incluindo o piloto; lê-se um assento por tripulante: 6 lugares. O piloto fica no comando durante o voo, então os outros 5 se acomodam nos 5 lugares restantes.",
      "tipo": "localizar"
     },
     {
      "faz": "Ordene os 5 nos 5 lugares",
-     "conta": "5 · 4 · 3 · 2 · 1 → 5! = 120",
-     "porque": "O primeiro lugar livre tem 5 opções de pessoa, o seguinte 4, e assim por diante.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "120 maneiras → alternativa B",
-     "porque": "Cada ordem dos 5 tripulantes nos lugares livres é uma acomodação diferente.",
+     "conta": "5! = 5 × 4 × 3 × 2 × 1 = 120",
+     "porque": "O primeiro lugar livre tem 5 opções de pessoa, o seguinte 4, e assim até 1; esse produto é 5! (fatorial de 5). São 120 maneiras, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 120 maneiras",
-   "checagem": "Compare com o caso sem restrição: os 6 em 6 lugares dariam 6! = 720; como o piloto só pode ocupar 1 dos 6 lugares, fica 720 ÷ 6 = 120.",
+   "checagem": "Compare com o caso sem restrição: os 6 em 6 lugares dariam 6! = 720. Como o piloto só pode ocupar 1 dos 6 lugares, fica 720/6 = 120.",
    "erradas": {
     "A": "720 sai de permutar os 6 tripulantes: 6! = 720, como se o piloto também pudesse trocar de lugar com os brigadistas.",
     "C": "600 não confere: com o piloto fixo sobram 5 pessoas para 5 lugares, 5! = 120; 600 é 5 vezes isso, sem nenhuma escolha a mais no enunciado.",
-    "D": "300 não confere: com o piloto fixo, os 5 outros se ordenam em 5! = 120 modos, e 300 nem é múltiplo de 120 (300 ÷ 120 = 2,5).",
-    "E": "240 não confere: é 2 · 5!, mas o enunciado não traz nenhuma escolha dupla além da ordem dos 5 lugares livres."
+    "D": "300 não confere: com o piloto fixo, os 5 outros se ordenam em 5! = 120 modos, e 300 nem é múltiplo de 120 (300/120 = 2,5).",
+    "E": "240 não confere: é 2 × 5!, mas o enunciado não traz nenhuma escolha dupla além da ordem dos 5 lugares livres."
    },
-   "armadilha": "O piloto conta entre os 6 tripulantes, mas não se acomoda livremente: só os outros 5 trocam de lugar.",
+   "armadilha": "Permutar o piloto junto com os outros: 6! = 720, alternativa A. O piloto fica no comando; só os outros 5 trocam de lugar.",
    "alerta": "O enunciado é impreciso: não diz quantos assentos o avião tem nem explica \"um brigadista pode acomodar-se\". A leitura que leva ao gabarito oficial é a de 6 lugares, com o piloto fixo no comando e os outros 5 tripulantes ocupando os 5 lugares restantes em qualquer ordem: 5! = 120.",
    "essencial": {
     "pede": "Quantas acomodações dos tripulantes são possíveis durante o voo.",
@@ -144,7 +138,7 @@
   "caminhos": [
    {
     "nome": "dividir pelo lugar do piloto",
-    "ideia": "6! = 720 ordens sem restrição; só 1 em cada 6 põe o piloto no comando: 720 ÷ 6 = 120"
+    "ideia": "6! = 720 ordens sem restrição, e só 1 em cada 6 põe o piloto no comando: 720/6 = 120"
    }
   ],
   "quadro": [
@@ -153,12 +147,8 @@
     "nota": "o piloto fica no comando"
    },
    {
-    "linha": "5 · 4 · 3 · 2 · 1",
+    "linha": "5! = 5 × 4 × 3 × 2 × 1 = 120",
     "nota": "os 5 nos 5 lugares livres"
-   },
-   {
-    "linha": "5! = 120",
-    "nota": "total de acomodações"
    }
   ],
   "visual": null,
@@ -171,7 +161,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9bee9d68": {
   "n": "13",
@@ -186,7 +179,7 @@
    "antes": {
     "texto": "O gráfico tem as linhas de grade igualmente espaçadas, de 20 mil em 20 mil focos: as de 60k e 80k estão certas, e as duas de baixo valem 20k e 40k (os rótulos impressos \"40k\" e \"100k\" estão trocados; ver alerta). Lidos assim, os pontos de 2014 a 2017 ficam todos perto da linha de 40k. Cada alternativa pede uma estimativa; basta testar uma por uma.",
     "formulas": [
-     "média = soma ÷ quantidade",
+     "média = soma/quantidade",
      "mediana (n = 11) = 6º termo do rol"
     ],
     "simbolos": [
@@ -212,8 +205,8 @@
    "passos": [
     {
      "faz": "Calibre a escala pelo espaçamento",
-     "conta": "60k → 80k = 20k por linha → linhas de baixo: 40k e 20k",
-     "porque": "As linhas são igualmente espaçadas; descendo uma linha a partir de 60k chega-se a 40k, e outra, a 20k.",
+     "conta": "80k − 60k = 20k | 60k − 20k = 40k | 40k − 20k = 20k",
+     "porque": "Entre as linhas de 60k e 80k, que têm rótulo coerente, há 20k. Descendo a partir de 60k com o mesmo espaçamento, as duas linhas de baixo valem 40k e 20k (os rótulos impressos nelas, \"100k\" e \"40k\", estão errados). k quer dizer mil.",
      "tipo": "localizar"
     },
     {
@@ -224,32 +217,38 @@
     },
     {
      "faz": "Estime a média desses quatro anos",
-     "conta": "(40,5 + 37 + 39 + 37)/4 = 153,5/4 ≈ 38,4k",
-     "porque": "A média de valores que oscilam entre 37k e 40,5k fica no meio dessa faixa.",
+     "conta": "(40,5 + 37 + 39 + 37)/4 = 153,5/4 ≈ 38,4",
+     "porque": "Média é a soma dividida pela quantidade, 4 anos: ≈ 38,4k, entre 37k e 40k, como diz a alternativa C.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste as outras afirmações",
-     "conta": "mediana de 11 anos ≈ 37k (não 20k a 25k) | média 2009–2011 ≈ (21 + 87 + 22,7)/3 ≈ 43,6k (não 90k) | perto de 20k: 2009 ≈ 21k, 2011 ≈ 23k, 2013 ≈ 20k, todos diferentes; só ≈ 37k se repete (2015 e 2017)",
-     "porque": "Cada estimativa errada é derrubada pela leitura do próprio gráfico.",
+     "faz": "Teste a média de 2009 a 2011",
+     "conta": "(21 + 87 + 23)/3 = 131/3 ≈ 43,7",
+     "porque": "Pela mesma escala, 2009 ≈ 21k, 2010 ≈ 87k e 2011 ≈ 23k: a média dos três anos é ≈ 44k, não 90k (alternativa B). E de 2009 a 2011 o número quase não muda, então esse período não tem o maior crescimento (alternativa D).",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "média 2014–2017 ≈ 38,4k ∈ [37k ; 40k] → alternativa C",
-     "porque": "É a única afirmação que a leitura do gráfico sustenta.",
+     "faz": "Ordene os 11 anos",
+     "conta": "20 < 21 < 23 < 28 < 37 = 37 < 39 < 40,5 < 49 < 51 < 87",
+     "porque": "Lidos pela mesma escala, 2012 ≈ 49k, 2013 ≈ 20k, 2018 ≈ 28k e 2019 ≈ 51k. Mediana é o valor do meio da lista em ordem: com 11 anos, o 6º, ≈ 37k, fora de 20k a 25k (alternativa A). Moda é o valor que mais se repete: só ≈ 37k aparece duas vezes; 20k não é moda (alternativa E).",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Conclua",
+     "conta": "",
+     "porque": "A média de 2014 a 2017, ≈ 38,4k, fica entre 37k e 40k: alternativa C, a única que a leitura do gráfico sustenta.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — um valor entre 37k e 40k pode servir como média de 2014 a 2017",
    "checagem": "Dado real do Inpe: o boletim Infoqueima registra 50 541 focos no Brasil em agosto de 2019, e o ponto de 2019 fica pouco acima do meio entre as linhas de 40k e 60k (≈ 51k) pela escala calibrada. A calibração da escala está certa.",
    "erradas": {
-    "A": "A não confere: no rol dos 11 anos o 6º valor (a mediana) fica perto de 37k; só 2009, 2011 e 2013 estão entre 20k e 25k.",
-    "B": "B não confere: 90k é o valor aproximado só de 2010; com 2009 (≈ 21k) e 2011 (≈ 23k), a média dos três anos fica perto de 44k.",
-    "D": "D não confere para o período pedido: de 2009 (≈ 21k) a 2011 (≈ 23k) o crescimento é pequeno, menos de 10%; o salto de 2010 é desfeito no ano seguinte, enquanto de 2018 a 2019 a alta é de cerca de 80%.",
-    "E": "E não confere: os pontos perto de 20k (2009 ≈ 21k, 2011 ≈ 23k, 2013 ≈ 20k) são diferentes entre si; o único valor que se repete, aproximadamente, é ≈ 37k (2015 e 2017), não 20k."
+    "A": "Entre 20k e 25k ficam só 2009, 2011 e 2013. No rol dos 11 anos, o 6º valor (a mediana) fica perto de 37k, não entre 20k e 25k.",
+    "B": "90k sai de tomar o pico de 2010 (≈ 87k) como a média: com 2009 (≈ 21k) e 2011 (≈ 23k), a média dos três anos é (21 + 87 + 23)/3 ≈ 44k.",
+    "D": "O salto de 2009 para 2010 é desfeito no ano seguinte: de 2009 (≈ 21k) a 2011 (≈ 23k) o crescimento é menor que 10%. De 2018 (≈ 28k) a 2019 (≈ 51k) a alta é de cerca de 80%.",
+    "E": "Os pontos perto de 20k (2009 ≈ 21k, 2011 ≈ 23k, 2013 ≈ 20k) são diferentes entre si, então 20k não é moda. O único valor que se repete, aproximadamente, é ≈ 37k (2015 e 2017)."
    },
-   "armadilha": "Confiar nos rótulos trocados do eixo: lidos ao pé da letra, os pontos de 2014 a 2017 estariam numa linha de \"100k\" abaixo da de 60k, o que é impossível.",
+   "armadilha": "Tomar o pico de 2010 (≈ 87k) como a média de 2009 a 2011 e marcar a alternativa B: a média dos três anos inclui 2009 (≈ 21k) e 2011 (≈ 23k) e fica perto de 44k.",
    "alerta": "O eixo vertical da prova tem dois rótulos errados: a linha logo acima do zero aparece como \"40k\" e a seguinte como \"100k\", entre 40k e 60k. Pelo espaçamento igual das linhas (60k e 80k corretos), elas valem 20k e 40k, leitura confirmada pelo dado real de 2019 (50 541 focos, Inpe). A alternativa D gera polêmica: o maior salto anual (2009 para 2010) está dentro do intervalo 2009–2011, mas a banca considerou a variação do período inteiro, de 2009 a 2011, que é pequena. O gabarito definitivo é C, defensável por essa leitura.",
    "essencial": {
     "pede": "Qual estimativa de média, mediana ou moda o gráfico sustenta.",
@@ -265,20 +264,24 @@
   ],
   "quadro": [
    {
-    "linha": "60k − 80k = 20k por linha → 40k, 20k abaixo",
-    "nota": "calibrar a escala"
+    "linha": "80k − 60k = 20k | 60k − 20k = 40k | 40k − 20k = 20k",
+    "nota": "cada linha vale 20k"
    },
    {
-    "linha": "2014 ≈ 40,5 ; 2015 ≈ 37 ; 2016 ≈ 39 ; 2017 ≈ 37",
+    "linha": "2014 ≈ 40,5k | 2015 ≈ 37k | 2016 ≈ 39k | 2017 ≈ 37k",
     "nota": "leitura em mil focos"
    },
    {
     "linha": "(40,5 + 37 + 39 + 37)/4 = 153,5/4 ≈ 38,4",
-    "nota": "média estimada"
+    "nota": "média de 2014 a 2017"
    },
    {
-    "linha": "37 ≤ 38,4 ≤ 40 → C",
-    "nota": "cai na faixa da alternativa"
+    "linha": "(21 + 87 + 23)/3 = 131/3 ≈ 43,7",
+    "nota": "média de 2009 a 2011"
+   },
+   {
+    "linha": "20 < 21 < 23 < 28 < 37 = 37 < 39 < 40,5 < 49 < 51 < 87",
+    "nota": "o 6º é a mediana"
    }
   ],
   "visual": null,
@@ -296,6 +299,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

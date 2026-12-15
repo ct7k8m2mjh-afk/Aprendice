@@ -124,21 +124,21 @@
    "pista": "Escreva os dois lados como potências de 10.",
    "passos": [
     {
-     "faz": "Reescreva a raiz",
+     "faz": "Reescreva a raiz como expoente",
      "conta": "10^((3x + 5)/2021) = 20",
-     "porque": "Raiz de índice 2021 é expoente dividido por 2021.",
+     "porque": "Raiz de índice 2021 é o expoente 1/2021: ela divide o expoente de dentro por 2021, porque (10^((3x + 5)/2021))^2021 = 10^(3x + 5).",
      "tipo": "calcular"
     },
     {
-     "faz": "Limite o 20",
-     "conta": "10 × 10^0,3 < 20 < 10 × 10^0,31 → 10^1,3 < 20 < 10^1,31",
-     "porque": "Multiplique a desigualdade dada por 10.",
+     "faz": "Limite o 20 entre potências de 10",
+     "conta": "10^0,3 < 2 < 10^0,31 → 10 × 10^0,3 < 20 < 10 × 10^0,31 → 10^1,3 < 20 < 10^1,31",
+     "porque": "20 = 10 × 2. Multiplicar a desigualdade dada por 10, que é positivo, não muda os sinais. E 10 × 10^0,3 = 10¹ × 10^0,3 = 10^(1 + 0,3): no produto de potências de mesma base, somam-se os expoentes.",
      "tipo": "calcular"
     },
     {
      "faz": "Limite o expoente",
      "conta": "1,3 < (3x + 5)/2021 < 1,31 → 2627,3 < 3x + 5 < 2647,51",
-     "porque": "2021 × 1,3 = 2627,3 e 2021 × 1,31 = 2647,51.",
+     "porque": "10^((3x + 5)/2021) = 20 fica entre 10^1,3 e 10^1,31; como 10ᵗ cresce com t, o expoente fica entre 1,3 e 1,31. Multiplicando tudo por 2021: 2021 × 1,3 = 2627,3 e 2021 × 1,31 = 2647,51.",
      "tipo": "calcular"
     },
     {
@@ -149,19 +149,18 @@
     },
     {
      "faz": "Conclua",
-     "conta": "x entre 874,1 e 880,84 → 870 ≤ x < 885 → alternativa B",
-     "porque": "É a única faixa que contém esse intervalo.",
+     "porque": "O intervalo de 874,1 a 880,84 cabe inteiro na faixa 870 ≤ x < 885, a alternativa B; nenhuma outra faixa o contém.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 870 ≤ x < 885.",
    "checagem": "Com log 2 ≈ 0,301: (3x + 5)/2021 ≈ 1,301, então 3x + 5 ≈ 2629,3 e x ≈ 874,8, dentro da faixa encontrada.",
    "erradas": {
-    "A": "855 ≤ x < 870 não confere: x é maior que 874,1.",
-    "C": "885 ≤ x < 900 não confere: x é menor que 880,84.",
-    "D": "900 ≤ x < 1005 não confere: x é menor que 880,84."
+    "A": "855 ≤ x < 870 pede um expoente (3x + 5)/2021 menor que 2615/2021 ≈ 1,294, mas o expoente passa de 1,3 porque 20 > 10^1,3. O engano mais perto é usar só a ponta de cima (x < 880,84) e não conferir a de baixo, x > 874,1, que tira essa faixa.",
+    "C": "885 ≤ x < 900 pede um expoente de pelo menos 2660/2021 ≈ 1,316, mas o expoente fica abaixo de 1,31 porque 20 < 10^1,31. O engano mais perto é usar só a ponta de baixo (x > 874,1) e não conferir a de cima, x < 880,84, que tira essa faixa.",
+    "D": "900 ≤ x < 1005 pede um expoente de pelo menos 2705/2021 ≈ 1,338, e o expoente fica abaixo de 1,31. O engano mais perto é usar só a ponta de baixo (x > 874,1); a ponta de cima, x < 880,84, tira essa faixa."
    },
-   "armadilha": "Esquecer o fator 10 de 20 = 10 × 2 e usar expoente entre 0,3 e 0,31.",
+   "armadilha": "Achar só a ponta de baixo: com o expoente 1,3, x > 874,1, e isso sozinho não descarta as alternativas C e D. É a ponta de cima, com 1,31, que dá x < 880,84 e as elimina.",
    "alerta": "",
    "essencial": {
     "pede": "A faixa em que está x.",
@@ -199,10 +198,6 @@
    {
     "linha": "874,1 < x < 880,84",
     "nota": "divide por 3"
-   },
-   {
-    "linha": "870 ≤ x < 885",
-    "nota": "faixa que contém"
    }
   ],
   "visual": null,
@@ -215,7 +210,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0516d29c": {
   "n": "43",
@@ -244,36 +242,30 @@
     {
      "faz": "Monte a equação",
      "conta": "2^(t/3) = 4000",
-     "porque": "Um infectado que dobra a cada 3 dias.",
+     "porque": "Parte-se de 1 infectado (o primeiro contágio). Dobrando a cada 3 dias, em t dias há t/3 duplicações, e o número de infectados é 1 × 2^(t/3).",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule log 4000",
      "conta": "log (2² × 10³) = 2 × 0,3 + 3 = 3,6",
-     "porque": "Com log 2 ≈ 0,3.",
+     "porque": "log é o logaritmo na base 10: o expoente que o 10 precisa ter para dar o número (log 10³ = 3). 4000 = 4 × 1 000 = 2² × 10³; log (a × b) = log a + log b e log aⁿ = n × log a; o enunciado dá log 2 ≈ 0,3.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o log",
      "conta": "(t/3) × 0,3 = 3,6 → t/3 = 12 → t = 36",
-     "porque": "O expoente desce multiplicando.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "36º dia: entre o 32º e o 38º → alternativa C",
-     "porque": "É a faixa que contém 36.",
+     "porque": "Aplicando log nos dois lados, log 2^(t/3) = (t/3) × log 2 = (t/3) × 0,3. O 0,3 que multiplica passa dividindo e o 3 que divide passa multiplicando. O 36º dia está entre o 32º e o 38º: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — o 32º dia e o 38º dia.",
    "checagem": "Sem logaritmo: 2¹² = 4096, pouco acima de 4000. Doze duplicações de 3 dias são 36 dias.",
    "erradas": {
-    "A": "Quem marca A troca \"dobrar\" por \"quadruplicar\" e monta 4^(t/3) = 4000. Com log 4 = 0,6, fica (t/3) × 0,6 = 3,6, logo t = 18. Dobrar pede base 2: t = 36.",
-    "B": "Quem marca B esquece o fator 4 de 4000 e usa log 4000 = 3. Então (t/3) × 0,3 = 3, logo t = 30. Mas 4000 = 2² × 10³, e log 4000 = 3,6, que dá t = 36.",
-    "D": "Quem marca D arredonda 4000 para 10^4 e usa log 4000 = 4. Então (t/3) × 0,3 = 4 dá t = 40. Mas 4000 = 2² × 10³, então log 4000 = 3,6, que dá t = 36."
+    "A": "18 dias sai de trocar \"dobrar\" por \"quadruplicar\" e montar 4^(t/3) = 4000. Com log 4 = 0,6, fica (t/3) × 0,6 = 3,6, logo t = 18. Dobrar pede base 2: t = 36.",
+    "B": "30 dias sai de esquecer o fator 4 de 4000 e usar log 4000 = 3: (t/3) × 0,3 = 3, logo t = 30. Mas 4000 = 2² × 10³, e log 4000 = 3,6, que dá t = 36.",
+    "D": "40 dias sai de arredondar 4000 para 10⁴ e usar log 4000 = 4: (t/3) × 0,3 = 4 dá t = 40. Mas 4000 = 2² × 10³, então log 4000 = 3,6, que dá t = 36."
    },
-   "armadilha": "Esquecer de multiplicar por 3: 12 é o número de duplicações, não de dias.",
+   "armadilha": "Usar log 4000 = 3, esquecendo o fator 4 (4000 = 2² × 10³): sai t = 30 e a alternativa B. O certo é log 4000 = 2 × 0,3 + 3 = 3,6, que dá t = 36.",
    "alerta": "",
    "essencial": {
     "pede": "Em que faixa de dias os infectados chegam a 4 mil.",
@@ -291,18 +283,6 @@
    {
     "linha": "2^(t/3) = 4000",
     "nota": "dobra a cada 3 dias"
-   },
-   {
-    "linha": "log 2^(t/3) = log (2² × 10³)",
-    "nota": "aplica log"
-   },
-   {
-    "linha": "(t/3) × 0,3 = 2 × 0,3 + 3",
-    "nota": "log 2 = 0,3"
-   },
-   {
-    "linha": "(t/3) × 0,3 = 3,6",
-    "nota": "soma"
    },
    {
     "linha": "t/3 = 12",
@@ -323,7 +303,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd9688826": {
   "n": "42",
@@ -356,25 +339,19 @@
     {
      "faz": "Monte o triângulo retângulo",
      "conta": "hipotenusa: R + r | cateto horizontal: R | cateto vertical: R − r",
-     "porque": "Diferença de alturas dos centros: R − r.",
+     "porque": "Ligue o centro de um círculo grande ao centro do pequeno. Cada centro fica acima da reta à altura do próprio raio, então a diferença vertical é R − r. Os dois grandes se tocam, seus centros distam 2R, e o pequeno, no meio, fica a R de cada um na horizontal. Círculos que se tocam (tangentes): a distância entre os centros é a soma dos raios, R + r, a hipotenusa.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique Pitágoras",
      "conta": "(R + r)² = R² + (R − r)² → R² + 2Rr + r² = R² + R² − 2Rr + r²",
-     "porque": "Desenvolvendo os quadrados.",
+     "porque": "Pitágoras: hipotenusa² = soma dos quadrados dos catetos. Depois desenvolva cada quadrado: (R + r)² = R² + 2Rr + r² e (R − r)² = R² − 2Rr + r².",
      "tipo": "calcular"
     },
     {
-     "faz": "Simplifique",
-     "conta": "4Rr = R² → R = 4r",
-     "porque": "Cancelando R² e r² e dividindo por R.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "R/r = 4 → alternativa C",
-     "porque": "É a razão pedida.",
+     "faz": "Simplifique até a razão",
+     "conta": "2Rr = R² − 2Rr → 4Rr = R² → 4r = R → R/r = 4",
+     "porque": "R² e r² aparecem dos dois lados e se cancelam, sobrando 2Rr = R² − 2Rr. O −2Rr passa para a esquerda somando: 4Rr = R². Divida os dois lados por R e depois por r. A razão é 4, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -385,7 +362,7 @@
     "B": "√10 não confere: com r = 1 e R = √10 ≈ 3,16, (R + r)² ≈ 17,3, e R² + (R − r)² ≈ 14,7.",
     "D": "2√5 não confere: com r = 1 e R = 2√5 ≈ 4,47, (R + r)² ≈ 29,9, e R² + (R − r)² ≈ 32,1."
    },
-   "armadilha": "Usar R + r como cateto vertical: os centros estão às alturas R e r acima da reta, e a diferença é R − r.",
+   "armadilha": "Tomar como cateto vertical a altura do centro grande, R, esquecendo que o centro pequeno também está acima da reta: (R + r)² = R² + R² dá R/r ≈ 2,4, valor que não está nas alternativas. O cateto vertical é a diferença das alturas, R − r, e a razão é 4.",
    "alerta": "",
    "essencial": {
     "pede": "A razão R/r.",
@@ -402,7 +379,7 @@
   "quadro": [
    {
     "linha": "(R + r)² = R² + (R − r)²",
-    "nota": "pitágoras"
+    "nota": "Pitágoras"
    },
    {
     "linha": "R² + 2Rr + r² = R² + R² − 2Rr + r²",
@@ -414,7 +391,7 @@
    },
    {
     "linha": "4Rr = R²",
-    "nota": "2Rr passa somando"
+    "nota": "−2Rr passa somando"
    },
    {
     "linha": "4r = R",
@@ -422,7 +399,7 @@
    },
    {
     "linha": "R/r = 4",
-    "nota": "razão pedida"
+    "nota": "divide por r"
    }
   ],
   "visual": null,
@@ -435,7 +412,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0020"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P35d84317": {
   "n": "46",
@@ -467,47 +447,47 @@
    "passos": [
     {
      "faz": "Aplique Pitágoras",
-     "conta": "a²q⁴ = a² + a²q² → q⁴ − q² − 1 = 0",
-     "porque": "Dividindo por a².",
+     "conta": "(aq²)² = a² + (aq)² → a²q⁴ = a² + a²q² → q⁴ − q² − 1 = 0",
+     "porque": "Em uma progressão geométrica (PG), cada termo é o anterior vezes a razão q. Como a é o menor lado, q > 1 e os lados são a, aq e aq². O maior, aq², é a hipotenusa, e Pitágoras diz que o quadrado dela é a soma dos quadrados dos catetos. Dividindo tudo por a² e passando os termos para a esquerda, sobra uma equação só em q.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva em q²",
-     "conta": "q² = (1 + √5)/2",
-     "porque": "Raiz positiva da equação do 2º grau em q².",
+     "conta": "q² = (1 ± √(1 + 4))/2 → q² = (1 + √5)/2",
+     "porque": "Chamando q² de t, a equação fica t² − t − 1 = 0, do 2º grau. A fórmula de Bhaskara com os coeficientes 1, −1 e −1 dá t = (1 ± √(1 + 4))/2. Com o sinal de menos o resultado é negativo, e q² não pode ser negativo.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a área",
      "conta": "A = a² × q/2 = a² × √((1 + √5)/2)/2",
-     "porque": "Catetos a e aq.",
+     "porque": "A área do triângulo retângulo é a metade do produto dos catetos, a e aq. O q é a raiz quadrada do q² do passo anterior.",
      "tipo": "calcular"
     },
     {
      "faz": "Ajuste a forma",
-     "conta": "√((1 + √5)/2)/2 = √((1 + √5)/8) = √((2 + 2√5)/16) = √(2√5 + 2)/4",
-     "porque": "Levando o 2 para dentro da raiz e multiplicando por 2/2.",
+     "conta": "A = a² × √((1 + √5)/8) → A = a² × √((2 + 2√5)/16) → A = a² × √(2√5 + 2)/4",
+     "porque": "O 2 de fora entra na raiz como 4, porque 2 = √4: (1 + √5)/2 dividido por 4 dá (1 + √5)/8. Multiplicando em cima e embaixo por 2, o denominador vira 16, e √16 = 4 sai da raiz.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "A = a² × √(2√5 + 2)/4 → alternativa A",
-     "porque": "Expressão da área.",
+     "conta": "",
+     "porque": "A área é a² × √(2√5 + 2)/4: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — A = a² × √(2√5 + 2)/4",
    "checagem": "Em decimal, com a = 1: q² ≈ 1,618, q ≈ 1,272; área ≈ 0,636. Pela alternativa A: √(4,472 + 2)/4 = √6,472/4 ≈ 2,544/4 ≈ 0,636.",
    "erradas": {
-    "B": "Com a = 1 daria ≈ 0,393, e a área é ≈ 0,636. Sai de montar Pitágoras com a como hipotenusa (q⁴ + q² − 1 = 0, q² = (√5 − 1)/2) e manter a área a² × q/2.",
-    "C": "Quem marca C calcula a área como produto dos catetos, a × aq = a²q, e esquece de dividir por 2. Com a = 1, sai 1,272 em vez de 0,636.",
-    "D": "Quem marca D toma a como hipotenusa: q⁴ + q² − 1 = 0 dá q² = (√5 − 1)/2. Depois mantém a e aq como catetos, esquece de dividir por 2 e chega a a²q ≈ 0,786. Mas a é o menor lado; a hipotenusa é aq²."
+    "B": "Vem de errar o sinal ao passar o q² para o outro lado: q⁴ + q² − 1 = 0, que dá q² = (√5 − 1)/2 ≈ 0,618 e q ≈ 0,786. Com a área a² × q/2 sai a² × √(2√5 − 2)/4. Mas esse q é menor que 1, e a razão tem de ser maior que 1, porque a é o menor lado.",
+    "C": "Vem de calcular a área como o produto dos catetos, a × aq = a²q, sem dividir por 2: com a = 1, sai cerca de 1,272 em vez de 0,636. A área do triângulo retângulo é a metade do produto dos catetos.",
+    "D": "Vem de dois enganos juntos: errar o sinal ao passar o q² (q⁴ + q² − 1 = 0, q² = (√5 − 1)/2) e esquecer de dividir o produto dos catetos por 2, chegando a a²q = a² × √(2√5 − 2)/2. A razão q tem de ser maior que 1, porque a é o menor lado, e a área é a metade do produto dos catetos."
    },
-   "armadilha": "Esquecer a divisão por 2 da área do triângulo (alternativa C dá o valor de q).",
+   "armadilha": "Esquecer de dividir por 2 o produto dos catetos: a área sairia a²q = a² × √(2√5 + 2)/2, alternativa C. A área do triângulo retângulo é a metade desse produto: a² × √(2√5 + 2)/4.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo em função do menor lado.",
-    "chave": "q² = (1 + √5)/2; A = a²q/2 = a²√(2√5 + 2)/4.",
+    "chave": "q² = (1 + √5)/2 e A = a²q/2 = a²√(2√5 + 2)/4.",
     "cuidado": "A hipotenusa é o maior termo, aq²."
    }
   },
@@ -520,11 +500,7 @@
   "quadro": [
    {
     "linha": "(aq²)² = a² + (aq)²",
-    "nota": "pitágoras"
-   },
-   {
-    "linha": "a²q⁴ = a² + a²q²",
-    "nota": "desenvolve"
+    "nota": "Pitágoras: a hipotenusa é aq²"
    },
    {
     "linha": "q⁴ − q² − 1 = 0",
@@ -532,26 +508,22 @@
    },
    {
     "linha": "q² = (1 + √5)/2",
-    "nota": "bhaskara em q²"
+    "nota": "Bhaskara, raiz positiva"
    },
    {
-    "linha": "A = (a² × q)/2",
+    "linha": "A = a² × q/2 = a² × √((1 + √5)/2)/2",
     "nota": "metade do produto dos catetos"
    },
    {
-    "linha": "A = (a² × √((1 + √5)/2))/2",
-    "nota": "substitui q"
-   },
-   {
     "linha": "A = a² × √((1 + √5)/8)",
-    "nota": "2 entra na raiz"
+    "nota": "o 2 entra na raiz como 4"
    },
    {
     "linha": "A = a² × √((2 + 2√5)/16)",
     "nota": "multiplica por 2/2"
    },
    {
-    "linha": "A = (a² × √(2√5 + 2))/4",
+    "linha": "A = a² × √(2√5 + 2)/4",
     "nota": "√16 = 4"
    }
   ],
@@ -565,7 +537,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa5c8fdea": {
   "n": "41",
@@ -580,7 +555,7 @@
     "texto": "A equação, lida no print, é 2 cos (2θ) + 5 cos (θ) = 4, com 0° < θ ≤ 90°. Para ficar com uma só função, troca-se cos 2θ por 2 cos² θ − 1. Fica uma equação do segundo grau em cos θ. Depois, compara-se o valor achado com os cossenos conhecidos; no primeiro quadrante, o cosseno diminui quando o ângulo aumenta.",
     "formulas": [
      "cos 2θ = 2 × cos² θ − 1",
-     "cos 30° ≈ 0,866 | cos 45° ≈ 0,707 | cos 60° = 0,5"
+     "cos 30° = √3/2 ≈ 0,866 | cos 45° = √2/2 ≈ 0,707 | cos 60° = 1/2"
     ],
     "simbolos": [
      [
@@ -593,14 +568,14 @@
    "passos": [
     {
      "faz": "Troque o arco duplo",
-     "conta": "2 × (2c² − 1) + 5c = 4 → 4c² + 5c − 6 = 0",
-     "porque": "c = cos θ.",
+     "conta": "2 cos 2θ + 5 cos θ = 4 → 2 × (2c² − 1) + 5c = 4 → 4c² − 2 + 5c = 4 → 4c² + 5c − 6 = 0",
+     "porque": "A equação do print é 2 cos 2θ + 5 cos θ = 4. Para ficar só com cos θ, troca-se cos 2θ por 2 cos² θ − 1 (arco duplo) e chama-se c = cos θ. Distribuindo o 2, 4c² − 2 + 5c = 4, e o 4 passa para a esquerda: 4c² + 5c − 6 = 0.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva",
-     "conta": "c = (−5 ± √(25 + 96))/8 = (−5 ± 11)/8 → c = 3/4 ou c = −2",
-     "porque": "√121 = 11.",
+     "faz": "Resolva a equação do 2º grau",
+     "conta": "Δ = 5² − 4 × 4 × (−6) → Δ = 25 + 96 → Δ = 121 | c = (−5 ± 11)/8 → c = 3/4 ou c = −2",
+     "porque": "Fórmula de Bhaskara para 4c² + 5c − 6 = 0, com coeficientes 4, 5 e −6: Δ = b² − 4ac e c = (−b ± √Δ)/(2a). √121 = 11 e o denominador é 2 × 4 = 8.",
      "tipo": "calcular"
     },
     {
@@ -612,13 +587,13 @@
     {
      "faz": "Localize o ângulo",
      "conta": "0,707 < 0,75 < 0,866 → 30° < θ < 45°",
-     "porque": "Cosseno decrescente no 1º quadrante.",
+     "porque": "cos 45° = √2/2 ≈ 0,707 e cos 30° = √3/2 ≈ 0,866. No 1º quadrante o cosseno diminui quando o ângulo cresce, então cos θ entre 0,707 e 0,866 põe θ entre 30° e 45°.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "30° < θ ≤ 45° → alternativa B",
-     "porque": "Intervalo de θ.",
+     "conta": "",
+     "porque": "θ ≈ 41,4° fica em 30° < θ ≤ 45°, a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -629,7 +604,7 @@
     "C": "Entre 45° e 60° o cosseno fica entre 0,5 e 0,707, e cos θ = 0,75.",
     "D": "Entre 60° e 90° o cosseno fica abaixo de 0,5, e cos θ = 0,75."
    },
-   "armadilha": "Cosseno maior é ângulo menor: 0,75 está entre os cossenos de 45° e de 30°, com o ângulo entre 30° e 45°.",
+   "armadilha": "Comparar 0,75 com os senos em vez dos cossenos: sen 45° ≈ 0,707 < 0,75 < sen 60° ≈ 0,866 levaria a 45° < θ < 60°, a alternativa C. O 0,75 é cos θ: cos 45° ≈ 0,707 < 0,75 < cos 30° ≈ 0,866, e θ fica entre 30° e 45°.",
    "alerta": "A equação e os intervalos das alternativas foram lidos no print.",
    "essencial": {
     "pede": "O intervalo em que está θ.",
@@ -649,20 +624,12 @@
     "nota": "equação do print"
    },
    {
-    "linha": "2(2c² − 1) + 5c = 4",
+    "linha": "4c² + 5c − 6 = 0",
     "nota": "cos 2θ = 2c² − 1"
    },
    {
-    "linha": "4c² + 5c − 6 = 0",
-    "nota": "organiza"
-   },
-   {
-    "linha": "c = (−5 ± √(25 + 96))/8",
-    "nota": "bhaskara"
-   },
-   {
-    "linha": "c = (−5 ± 11)/8",
-    "nota": "√121 = 11"
+    "linha": "Δ = 121",
+    "nota": "Bhaskara"
    },
    {
     "linha": "c = 3/4 ou c = −2",
@@ -671,10 +638,6 @@
    {
     "linha": "cos θ = 3/4 = 0,75",
     "nota": "descarta −2"
-   },
-   {
-    "linha": "0,707 < 0,75 < 0,866",
-    "nota": "cos 45° e cos 30°"
    },
    {
     "linha": "30° < θ < 45°",
@@ -691,7 +654,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0025"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2cbb1056": {
   "n": "40",
@@ -721,36 +687,36 @@
     {
      "faz": "Some o numerador",
      "conta": "[cos θ(cos θ + sen θ) + sen θ(cos θ − sen θ)]/(sen θ cos θ) = (cos²θ + 2 sen θ cos θ − sen²θ)/(sen θ cos θ)",
-     "porque": "Denominador comum sen θ cos θ; as parcelas sen θ cos θ se somam.",
+     "porque": "O numerador da expressão é (cos θ + sen θ)/sen θ + (cos θ − sen θ)/cos θ. Com denominador comum sen θ cos θ, cada numerador é multiplicado pelo denominador da outra fração; as parcelas sen θ cos θ se somam.",
      "tipo": "calcular"
     },
     {
      "faz": "Some o denominador",
      "conta": "[sen θ(cos θ + sen θ) + cos θ(cos θ − sen θ)]/(sen θ cos θ) = (sen²θ + cos²θ)/(sen θ cos θ) = 1/(sen θ cos θ)",
-     "porque": "Aqui as parcelas sen θ cos θ se cancelam e sobra sen² + cos² = 1.",
+     "porque": "O denominador da expressão é (cos θ + sen θ)/cos θ + (cos θ − sen θ)/sen θ. Aqui as parcelas sen θ cos θ se cancelam e sobra sen²θ + cos²θ, que vale 1 pela relação fundamental.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida",
-     "conta": "cos²θ − sen²θ + 2 sen θ cos θ",
-     "porque": "Os dois têm o mesmo denominador sen θ cos θ, que se cancela na divisão.",
+     "conta": "(cos²θ + 2 sen θ cos θ − sen²θ)/(sen θ cos θ) × sen θ cos θ → cos²θ + 2 sen θ cos θ − sen²θ",
+     "porque": "Dividir pelo denominador 1/(sen θ cos θ) é multiplicar pelo inverso, sen θ cos θ, que cancela o sen θ cos θ de baixo do numerador.",
      "tipo": "calcular"
     },
     {
      "faz": "Reconheça os arcos duplos",
-     "conta": "cos 2θ + sen 2θ → alternativa B",
-     "porque": "cos² − sen² = cos 2θ e 2 sen cos = sen 2θ.",
+     "conta": "(cos²θ − sen²θ) + 2 sen θ cos θ → cos 2θ + sen 2θ",
+     "porque": "Fórmulas do arco duplo (ângulo dobrado): cos 2θ = cos²θ − sen²θ e sen 2θ = 2 sen θ cos θ. O resultado é a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — cos(2θ) + sen(2θ)",
    "checagem": "Teste θ = π/6: a expressão original dá cerca de 1,366, e cos(π/3) + sen(π/3) = 0,5 + 0,866 = 1,366.",
    "erradas": {
-    "A": "Quem marca A reconhece cos²θ − sen²θ = cos 2θ, mas esquece a parcela 2 sen θ cos θ que também sobra no numerador. Ela vale sen 2θ, e o resultado é cos 2θ + sen 2θ.",
-    "C": "Quem marca C erra o sinal das parcelas sen θ cos θ no numerador e chega a cos²θ − sen²θ − 2 sen θ cos θ. Elas se somam: +2 sen θ cos θ = sen 2θ, e o resultado é cos 2θ + sen 2θ.",
-    "D": "Quem marca D vê sen²θ + cos²θ = 1 no denominador e supõe que o numerador também vira 1. Mas no numerador as parcelas sen θ cos θ se somam em vez de se cancelar. Sobra cos²θ − sen²θ + 2 sen θ cos θ = cos 2θ + sen 2θ, que não é igual a 1 para todo θ: com θ = π/6, vale cerca de 1,366."
+    "A": "cos²θ − sen²θ sai de cancelar também no numerador as parcelas sen θ cos θ, como no denominador. No numerador elas se somam: sobra + 2 sen θ cos θ = sen 2θ, e o resultado é cos 2θ + sen 2θ.",
+    "C": "cos 2θ − sen 2θ sai de errar o sinal das parcelas sen θ cos θ no numerador e chegar a cos²θ − sen²θ − 2 sen θ cos θ. Elas se somam: +2 sen θ cos θ = sen 2θ, e o resultado é cos 2θ + sen 2θ.",
+    "D": "1 sai de ver sen²θ + cos²θ = 1 no denominador e supor que o numerador também vira 1. O numerador dá cos²θ − sen²θ + 2 sen θ cos θ = cos 2θ + sen 2θ, que em θ = π/6 vale cerca de 1,366, e não 1."
    },
-   "armadilha": "No denominador, as parcelas sen θ cos θ se cancelam; no numerador, elas se somam. Trocar isso muda o resultado.",
+   "armadilha": "Achar que no numerador as parcelas sen θ cos θ também se cancelam, como no denominador: sobra cos²θ − sen²θ, a alternativa A. No numerador elas se somam e dão 2 sen θ cos θ = sen 2θ.",
    "alerta": "",
    "essencial": {
     "pede": "Uma expressão equivalente à fração dada.",
@@ -766,19 +732,19 @@
   ],
   "quadro": [
    {
-    "linha": "num = (cos² + 2 sen cos − sen²)/(sen cos)",
+    "linha": "(cos²θ + 2 sen θ cos θ − sen²θ)/(sen θ cos θ)",
     "nota": "numerador"
    },
    {
-    "linha": "den = (sen² + cos²)/(sen cos) = 1/(sen cos)",
+    "linha": "1/(sen θ cos θ)",
     "nota": "denominador"
    },
    {
-    "linha": "num ÷ den = cos² − sen² + 2 sen cos",
-    "nota": "cancela"
+    "linha": "cos²θ + 2 sen θ cos θ − sen²θ",
+    "nota": "cancela sen θ cos θ"
    },
    {
-    "linha": "= cos 2θ + sen 2θ",
+    "linha": "cos 2θ + sen 2θ",
     "nota": "arcos duplos"
    }
   ],
@@ -792,7 +758,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcc687d8b": {
   "n": "39",
@@ -813,32 +782,32 @@
    "pista": "Qual é o maior número até 100 com resto 1?",
    "passos": [
     {
-     "faz": "Liste",
-     "conta": "1, 4, 7, …, 100 (100 = 3 × 33 + 1)",
-     "porque": "Resto 1.",
+     "faz": "Liste os números com resto 1",
+     "conta": "1, 4, 7, …, 100 | 100 = 3 × 33 + 1",
+     "porque": "Resto 1 na divisão por 3 é ser um múltiplo de 3 mais 1 (7 = 3 × 2 + 1). A lista começa no 1 e vai de 3 em 3 até o 100, que também serve.",
      "tipo": "localizar"
     },
     {
-     "faz": "Conte",
-     "conta": "(100 − 1)/3 + 1 = 34",
-     "porque": "Termos da PA.",
+     "faz": "Conte quantos são",
+     "conta": "(100 − 1)/3 = 33 | 33 + 1 = 34",
+     "porque": "Do 1 ao 100, de 3 em 3, são (100 − 1)/3 = 33 saltos; somando o primeiro número, que não é salto, ficam 34 números.",
      "tipo": "calcular"
     },
     {
-     "faz": "Probabilidade",
-     "conta": "34/100 = 17/50 → alternativa C",
-     "porque": "Simplifique.",
+     "faz": "Calcule a probabilidade",
+     "conta": "34/100 = 17/50",
+     "porque": "Os 100 números têm a mesma chance: probabilidade = casos favoráveis/casos possíveis = 34/100; dividindo em cima e embaixo por 2, 17/50. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 17/50.",
    "checagem": "Divida 1 a 99 em 33 trincas (1, 2, 3), (4, 5, 6), …: cada uma tem um número de resto 1 (33); o 100 tem resto 1 também: 34.",
    "erradas": {
-    "A": "31/100 não confere: são 34 números com resto 1.",
+    "A": "31/100 não confere: os números com resto 1 de 1 a 100 são 34. O engano que chega perto é parar no 99 e achar 33 (alternativa B); nenhuma contagem leva a 31.",
     "B": "33/100 esquece o 100, que também deixa resto 1.",
-    "D": "19/50 = 38/100 não confere: são 34 números."
+    "D": "19/50 = 38/100 não confere: são 34 números com resto 1. O engano que chega perto, esquecer o 100, dá 33; nenhuma contagem leva a 38."
    },
-   "armadilha": "Esquecer o 100 (100 = 99 + 1).",
+   "armadilha": "Esquecer o 100, que também deixa resto 1 (100 = 3 × 33 + 1): fica 33/100, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "P(resto 1).",
@@ -854,15 +823,15 @@
   ],
   "quadro": [
    {
-    "linha": "1, 4, …, 100",
+    "linha": "1, 4, 7, …, 100",
     "nota": "lista"
    },
    {
-    "linha": "(100 − 1)/3 + 1 = 34",
+    "linha": "33 + 1 = 34",
     "nota": "contagem"
    },
    {
-    "linha": "17/50",
+    "linha": "34/100 = 17/50",
     "nota": "probabilidade"
    }
   ],
@@ -876,7 +845,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe7b612a2": {
   "n": "44",
@@ -897,28 +869,28 @@
    "pista": "Para quais valores de a o determinante é zero?",
    "passos": [
     {
-     "faz": "Determinante",
-     "conta": "a · a − (−1)(a − 2) = a² + a − 2 = 0 → a = 1 ou a = −2",
-     "porque": "Raízes.",
+     "faz": "Iguale o determinante a zero",
+     "conta": "a × a − (−1) × (a − 2) = 0 → a² + a − 2 = 0 → (a − 1)(a + 2) = 0 → a = 1 ou a = −2",
+     "porque": "A equação matricial é um sistema de duas equações (linha × coluna). Se o determinante da matriz dos coeficientes não é zero, o sistema tem uma solução só; por isso só os valores que zeram o determinante podem deixá-lo sem solução. Determinante 2 × 2: produto da diagonal principal menos o da outra diagonal. Para fatorar a² + a − 2, procure dois números de soma 1 e produto −2: 2 e −1.",
      "tipo": "calcular"
     },
     {
-     "faz": "a = 1",
-     "conta": "x − y = 3 e −x + y = −3: mesma equação → infinitas soluções",
-     "porque": "Compatível.",
+     "faz": "Teste a = 1",
+     "conta": "x − y = 3 | −x + y = −3 → x − y = 3",
+     "porque": "Com a = 1 a matriz vira [[1, −1], [−1, 1]] e o lado direito (3, −3). Multiplicando a 2.ª equação por −1 ela fica igual à 1.ª: é a mesma equação, com infinitas soluções. Não serve.",
      "tipo": "eliminar"
     },
     {
-     "faz": "a = −2",
-     "conta": "−2x − y = 3 e −4x − 2y = −6 → a 2.ª dá −2x − y = −3: contradição → sem solução → alternativa D",
-     "porque": "Incompatível.",
+     "faz": "Teste a = −2",
+     "conta": "−2x − y = 3 | −4x − 2y = −6 → −2x − y = −3",
+     "porque": "Com a = −2 a matriz vira [[−2, −1], [−4, −2]] e o lado direito (3, −6). Dividindo a 2.ª por 2, o lado esquerdo fica igual ao da 1.ª, mas o direito dá −3 e não 3: as equações se contradizem e não há solução. Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — −2.",
-   "checagem": "Teste a = 0 (B): −y = 3 e −2x = −4 dão x = 2, y = −3, então tem solução; com a = −1 (C), det = 1 − 1 − 2 = −2 ≠ 0, solução única. Só a = −2 fica sem solução.",
+   "checagem": "Teste a = 0 (alternativa B): −y = 3 e −2x = −4 dão x = 2, y = −3, então tem solução; com a = −1 (alternativa C), det = 1 − 1 − 2 = −2 ≠ 0, solução única. Só a = −2 fica sem solução.",
    "erradas": {
-    "A": "Com a = 1 o sistema tem infinitas soluções, não nenhuma.",
+    "A": "Parar no determinante zero e ficar com a raiz a = 1. Determinante zero não garante falta de solução: com a = 1, x − y = 3 e −x + y = −3 são a mesma equação, com infinitas soluções.",
     "B": "Com a = 0 o determinante é −2: solução única.",
     "C": "Com a = −1 o determinante é −2: solução única."
    },
@@ -938,16 +910,16 @@
   ],
   "quadro": [
    {
-    "linha": "a² + a − 2 = 0",
-    "nota": "det"
+    "linha": "a × a − (−1) × (a − 2) = 0 → a² + a − 2 = 0 → (a − 1)(a + 2) = 0 → a = 1 ou a = −2",
+    "nota": "det = 0"
    },
    {
-    "linha": "a = 1: infinitas",
-    "nota": "teste"
+    "linha": "x − y = 3 | −x + y = −3 → x − y = 3",
+    "nota": "a = 1: mesma equação"
    },
    {
-    "linha": "a = −2: impossível",
-    "nota": "resposta"
+    "linha": "−2x − y = 3 | −4x − 2y = −6 → −2x − y = −3",
+    "nota": "a = −2: contradição"
    }
   ],
   "visual": null,
@@ -960,7 +932,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdaecbe3e": {
   "n": "38",
@@ -1081,7 +1056,7 @@
    "antes": {
     "texto": "p é divisível por q quando o resto da divisão é o polinômio nulo. Faça a divisão de x³ − x² + a por x² + x + 2 pelo método da chave, carregando a como letra; o resto vai depender de a. Depois iguale esse resto a zero.",
     "formulas": [
-     "p = q · quociente + resto",
+     "p = q × quociente + resto",
      "divisível: resto = 0"
     ],
     "simbolos": [
@@ -1103,13 +1078,13 @@
    "passos": [
     {
      "faz": "Primeiro termo do quociente",
-     "conta": "x³ ÷ x² = x → x·(x² + x + 2) = x³ + x² + 2x → (x³ − x² + a) − (x³ + x² + 2x) = −2x² − 2x + a",
-     "porque": "O termo de maior grau de p dividido pelo de q dá x. Multiplica-se q por x e subtrai-se de p.",
+     "conta": "x³/x² = x | x × (x² + x + 2) = x³ + x² + 2x | (x³ − x² + a) − (x³ + x² + 2x) = −2x² − 2x + a",
+     "porque": "Divida p(x) = x³ − x² + a por q(x) = x² + x + 2 pelo método da chave: o termo de maior grau de p dividido pelo de q dá x; multiplique q por x e subtraia de p.",
      "tipo": "calcular"
     },
     {
      "faz": "Segundo termo do quociente",
-     "conta": "−2x² ÷ x² = −2 → −2·(x² + x + 2) = −2x² − 2x − 4 → (−2x² − 2x + a) − (−2x² − 2x − 4) = a + 4",
+     "conta": "−2x²/x² = −2 | (−2) × (x² + x + 2) = −2x² − 2x − 4 | (−2x² − 2x + a) − (−2x² − 2x − 4) = a + 4",
      "porque": "Repete-se o processo com o que sobrou. O −4 subtraído vira +4.",
      "tipo": "calcular"
     },
@@ -1121,19 +1096,19 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "a = −4 → alternativa D",
-     "porque": "O quociente é x − 2 e o resto só some com a = −4.",
+     "conta": "",
+     "porque": "O quociente é x − 2 e o resto só some com a = −4, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a = −4",
-   "checagem": "Substitua x = 1 com a = −4: p(1) = 1 − 1 − 4 = −4, q(1) = 4 e o quociente x − 2 vale −1; 4 · (−1) = −4, igual a p(1), sem resto.",
+   "checagem": "Substitua x = 1 com a = −4: p(1) = 1 − 1 − 4 = −4, q(1) = 4 e o quociente x − 2 vale −1, e 4 × (−1) = −4, igual a p(1), sem resto.",
    "erradas": {
     "A": "a = 3 não confere: o resto da divisão é a + 4, que daria 7, e p não seria divisível por q.",
     "B": "a = 2 não confere: o resto a + 4 daria 6, diferente de zero.",
-    "C": "a = −1 não confere: o resto a + 4 daria 3; em x = 0, p(0) = −1, mas q(0) · (0 − 2) = 2 · (−2) = −4."
+    "C": "Com a = −1, o resto a + 4 vale −1 + 4 = 3, diferente de zero: p não seria divisível por q."
    },
-   "armadilha": "Na segunda subtração, −(−4) vira +4: errar esse sinal muda o valor de a.",
+   "armadilha": "Na 2ª subtração, −(−4) vira +4: com o sinal errado o resto sairia a − 4 e a = 4, que nem está nas alternativas. O resto certo é a + 4, e a + 4 = 0 dá a = −4, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de a que torna p divisível por q.",
@@ -1149,16 +1124,12 @@
   ],
   "quadro": [
    {
-    "linha": "x³ − x² + a ÷ x² + x + 2",
-    "nota": "divisão pela chave"
-   },
-   {
-    "linha": "− (x³ + x² + 2x) → −2x² − 2x + a",
+    "linha": "x³/x² = x | x × (x² + x + 2) = x³ + x² + 2x | (x³ − x² + a) − (x³ + x² + 2x) = −2x² − 2x + a",
     "nota": "quociente x"
    },
    {
-    "linha": "− (−2x² − 2x − 4) → a + 4",
-    "nota": "quociente −2"
+    "linha": "−2x²/x² = −2 | (−2) × (x² + x + 2) = −2x² − 2x − 4 | (−2x² − 2x + a) − (−2x² − 2x − 4) = a + 4",
+    "nota": "quociente −2: resto a + 4"
    },
    {
     "linha": "a + 4 = 0 → a = −4",
@@ -1175,7 +1146,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd4ed1f8a": {
   "n": "32",
@@ -1450,13 +1424,13 @@
     {
      "faz": "Recorte a faixa do coronavírus",
      "conta": "faixa: 20 nm a 250 nm",
-     "porque": "O enunciado define a faixa do novo coronavírus; fora dela nada interessa para C e D.",
+     "porque": "O enunciado define a faixa do novo coronavírus; fora dela nada interessa para as alternativas C e D.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a camada dupla de tecidos diferentes",
-     "conta": "Algodão/Flanela (estrelas) × Seda/Seda (triângulos)",
-     "porque": "Só Algodão/Flanela junta dois tecidos diferentes; Seda/Seda repete o mesmo tecido.",
+     "conta": "Algodão e Flanela: tecidos diferentes | Seda e Seda: o mesmo tecido",
+     "porque": "Só Algodão/Flanela (estrelas) junta dois tecidos diferentes; Seda/Seda (triângulos) repete o mesmo tecido.",
      "tipo": "localizar"
     },
     {
@@ -1473,19 +1447,18 @@
     },
     {
      "faz": "Conclua",
-     "conta": "C é verdadeira",
-     "porque": "\"Sempre maior que a N95\" vale para a camada dupla de tecidos diferentes em toda a faixa.",
+     "porque": "A camada Algodão/Flanela fica acima da N95 em toda a faixa de 20 a 250 nm: é sempre maior, como diz a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — maior que a da N95 para a faixa do novo coronavírus, desde que se use uma camada dupla de diferentes tecidos.",
    "checagem": "Pela condição de C: a Seda/Seda, que é dupla mas de um tecido só, cai para cerca de 0,64 perto de 200 a 300 nm, abaixo da N95 (cerca de 0,8); por isso a banca exige tecidos diferentes.",
    "erradas": {
-    "A": "Quem marca A olha só a seda: abaixo de 300 nm filtra até cerca de 0,64; acima, de 0,35 a 0,53. Mas A vale para qualquer tecido, e o algodão chega a 0,95 acima de 300 nm.",
-    "B": "Quem marca B olha só o algodão: abaixo de 300 nm filtra de cerca de 0,61 a 0,88; acima, de 0,83 a 0,95. Mas B vale para qualquer tecido, e a seda filtra mais partículas pequenas.",
-    "D": "D inverte o gráfico de baixo: na faixa de 20 a 250 nm as estrelas (Algodão/Flanela) ficam acima de 0,9, e a N95 entre cerca de 0,6 e 0,88."
+    "A": "Sai de olhar só a seda: abaixo de 300 nm ela filtra até cerca de 0,64 e, acima, de 0,35 a 0,53. Mas a afirmação vale para qualquer tecido, e o algodão chega a 0,95 acima de 300 nm.",
+    "B": "Sai de olhar só o algodão: abaixo de 300 nm ele filtra de cerca de 0,61 a 0,88 e, acima, de 0,83 a 0,95. Mas a afirmação vale para qualquer tecido, e a seda filtra mais as partículas pequenas.",
+    "D": "Sai de olhar a curva Seda/Seda (triângulos), que fica abaixo da N95 perto de 50 a 100 nm; mas ela é de um tecido só. A dupla de tecidos diferentes, Algodão/Flanela (estrelas), fica acima de 0,9 em toda a faixa de 20 a 250 nm, e a N95 fica entre cerca de 0,61 e 0,88."
    },
-   "armadilha": "Ler a curva da Seda/Seda como se fosse \"camada dupla de diferentes tecidos\".",
+   "armadilha": "Ler a curva Seda/Seda (triângulos), que fica abaixo da N95 perto de 50 a 100 nm, como se fosse \"camada dupla de diferentes tecidos\" leva à alternativa D; Seda/Seda é um tecido só.",
    "alerta": "",
    "essencial": {
     "pede": "Qual comparação entre as curvas vale em toda a faixa de 20 a 250 nm.",
@@ -1496,28 +1469,20 @@
   "caminhos": [
    {
     "nome": "eliminação",
-    "ideia": "Seda simples derruba A e B pela palavra \"sempre\"; D e C são opostas, e as estrelas acima da N95 decidem por C."
+    "ideia": "O algodão simples derruba a alternativa A (filtra mais acima de 300 nm) e a seda simples derruba a alternativa B (filtra mais abaixo de 300 nm); as alternativas C e D são opostas, e as estrelas acima da N95 decidem pela alternativa C."
    }
   ],
   "quadro": [
    {
-    "linha": "faixa: 20 a 250 nm",
+    "linha": "faixa: 20 nm a 250 nm",
     "nota": "recorte do eixo"
    },
    {
-    "linha": "N95 máx. na faixa ≈ 0,88",
-    "nota": "perto de 50 nm"
-   },
-   {
-    "linha": "Algodão/Flanela ≈ 0,98",
-    "nota": "no mesmo ponto"
-   },
-   {
     "linha": "d = 0,98 − 0,88",
-    "nota": "diferença no ponto mais apertado"
+    "nota": "estrelas menos N95, perto de 50 nm"
    },
    {
-    "linha": "d = 0,10 > 0",
+    "linha": "d = 0,10",
     "nota": "estrelas sempre acima"
    }
   ],
@@ -1531,6 +1496,9 @@
    ],
    "data": "2026-11-20",
    "lote": "mat-pend-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

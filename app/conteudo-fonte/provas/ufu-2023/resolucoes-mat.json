@@ -27,40 +27,40 @@
     {
      "faz": "Conte o sistema anterior",
      "conta": "10 × 9 × 8 × 7 = 5 040",
-     "porque": "Quatro algarismos distintos.",
+     "porque": "Senha pode começar com 0, então o 1º algarismo tem 10 opções (0 a 9). Distintos quer dizer sem repetir: cada algarismo usado sai da lista, sobrando 9 para o 2º, 8 para o 3º e 7 para o 4º. Cada opção combina com todas as das outras posições, por isso se multiplica (princípio multiplicativo).",
      "tipo": "calcular"
     },
     {
      "faz": "Conte o sistema novo",
      "conta": "10 × 10 × 10 × 10 × 10 = 100 000",
-     "porque": "Cinco algarismos quaisquer.",
+     "porque": "Cinco algarismos quaisquer: repetir é permitido, então cada uma das 5 posições tem as 10 opções de 0 a 9.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida",
      "conta": "100 000/5 040 ≈ 19,8",
-     "porque": "Novo dividido pelo anterior.",
+     "porque": "A razão pedida é o novo dividido pelo anterior: diz quantas vezes o sistema novo é maior.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "aproximadamente 20",
-     "porque": "É a alternativa B.",
+     "conta": "19,8 ≈ 20",
+     "porque": "19,8 fica perto de 20: a razão é aproximadamente 20, alternativa B.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B: 100 000 ÷ 5 040 ≈ 19,8, aproximadamente 20.",
+   "resposta": "Alternativa B: 100 000/5 040 ≈ 19,8, aproximadamente 20.",
    "checagem": "5 040 × 20 = 100 800, bem perto de 100 000.",
    "erradas": {
-    "A": "10 sai de 100 000 ÷ 10 000: contou as senhas antigas como 10⁴, sem a condição de algarismos distintos.",
-    "C": "6 sai de contar as senhas novas também com algarismos distintos: 10 × 9 × 8 × 7 × 6 = 30 240, e 30 240 ÷ 5 040 = 6.",
-    "D": "5 não confere: 5 040 × 5 = 25 200, longe das 100 000 senhas novas."
+    "A": "10 sai de 100 000/10 000 = 10: contou as senhas antigas como 10⁴, sem a condição de algarismos distintos.",
+    "C": "6 sai de contar as senhas novas também com algarismos distintos: 10 × 9 × 8 × 7 × 6 = 30 240, e 30 240/5 040 = 6.",
+    "D": "5 não confere: nenhuma contagem das senhas leva a 5; quem chega nele confunde a razão com o número de algarismos da senha nova. Teste: 5 040 × 5 = 25 200, longe das 100 000 senhas novas."
    },
-   "armadilha": "Passar pela palavra “distintos”: sem ela, o sistema antigo teria 10 000 senhas e a razão seria 10.",
+   "armadilha": "Passar pela palavra “distintos”: sem ela, o sistema antigo teria 10 000 senhas e a razão seria 10, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "a razão entre as quantidades de senhas",
-    "chave": "10⁵ ÷ (10 × 9 × 8 × 7) ≈ 20",
+    "chave": "10⁵/(10 × 9 × 8 × 7) ≈ 20",
     "cuidado": "distintos: 10 × 9 × 8 × 7; quaisquer: 10 em cada posição"
    }
   },
@@ -99,7 +99,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0008"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf7ed942f": {
   "n": "66",
@@ -239,7 +242,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Cada retângulo da planificação tem base igual ao comprimento da circunferência: área ÷ altura. Com π = 3, o de 8 cm tem comprimento 24 e raio 4; o de 6 cm tem comprimento 30 e raio 5. O mais alto (8 cm) é o de dentro. A água enche o de dentro e o que sobra transborda para o espaço entre os dois, uma coroa circular.",
+    "texto": "Cada retângulo da planificação tem base igual ao comprimento da circunferência: área/altura. Com π = 3, o de 8 cm tem comprimento 24 e raio 4; o de 6 cm tem comprimento 30 e raio 5. O mais alto (8 cm) é o de dentro. A água enche o de dentro e o que sobra transborda para o espaço entre os dois, uma coroa circular.",
     "formulas": [
      "comprimento da circunferência = 2πr",
      "volume do cilindro = πr²h",
@@ -256,37 +259,37 @@
    "passos": [
     {
      "faz": "Ache os raios",
-     "conta": "192/8 = 24 = 2 × 3 × r → r = 4 | 180/6 = 30 = 2 × 3 × R → R = 5",
-     "porque": "A base do retângulo é a volta do cilindro.",
+     "conta": "2 × 3 × r = 192/8 → 6r = 24 → r = 4 | 2 × 3 × R = 180/6 → 6R = 30 → R = 5",
+     "porque": "Pelo print: um retângulo tem altura 8 cm e área 192 cm², o outro altura 6 cm e área 180 cm². A base de cada retângulo é área/altura, e ela é a volta inteira da base do cilindro, o comprimento da circunferência 2πr, com π = 3. O cilindro de 8 cm, de raio 4, é o de dentro.",
      "tipo": "calcular"
     },
     {
      "faz": "Encha o cilindro de dentro",
-     "conta": "3 × 4² × 8 = 384 cm³ → sobram 465 − 384 = 81 cm³",
-     "porque": "A água despejada no cilindro alto transborda depois de enchê-lo.",
+     "conta": "V = 3 × 4² × 8 = 384 cm³ | 465 − 384 = 81 cm³",
+     "porque": "Volume do cilindro = π × r² × h. A água é despejada no cilindro alto (o de dentro), enche os 384 cm³ dele e os 81 cm³ que sobram transbordam.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a área da coroa",
      "conta": "3 × (5² − 4²) = 3 × 9 = 27 cm²",
-     "porque": "A água que sobra fica entre os dois cilindros.",
+     "porque": "A água que transborda fica entre os dois cilindros, numa coroa (faixa entre os dois círculos): área = π × (R² − r²) = 3 × (5² − 4²).",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a altura",
-     "conta": "81/27 = 3 cm → alternativa A",
-     "porque": "A altura é o volume dividido pela área da base.",
+     "conta": "h = 81/27 = 3 cm",
+     "porque": "A altura é o volume dividido pela área da base, aqui a coroa. Os 3 cm ficam abaixo dos 6 cm do cilindro de fora, então a água cabe ali. Resultado da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 3,00",
    "checagem": "A altura 3 cm é menor que os 6 cm do cilindro de fora, então a água não transborda dele. E o total fecha: 384 + 27 × 3 = 465.",
    "erradas": {
-    "B": "Quem marca B multiplica por π de novo a área do anel entre os cilindros, que já é 27 cm². Faz 3 × 27 = 81 e divide os 81 cm³ que transbordam por 81: dá 1,00. O certo é 81 ÷ 27 = 3 cm.",
+    "B": "Sai de multiplicar por π de novo a área da coroa, que já vale 27 cm²: 3 × 27 = 81, e 81/81 = 1,00. A coroa já leva o π: 81/27 = 3 cm.",
     "C": "1,08 sai de dividir os 81 cm³ pela base inteira do cilindro de fora (3 × 25 = 75), sem descontar o de dentro.",
     "D": "1,69 sai de dividir os 81 cm³ pela base do cilindro de dentro (3 × 16 = 48)."
    },
-   "armadilha": "Usar a base inteira do cilindro de fora: o cilindro de dentro ocupa o meio, e a água só tem a coroa.",
+   "armadilha": "Dividir os 81 cm³ pela base inteira do cilindro de fora, 3 × 5² = 75 cm², dá 1,08 cm (alternativa C). O cilindro de dentro ocupa o meio, e a água só tem a coroa de 27 cm²: 81/27 = 3 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A altura da água no cilindro menor (o de fora).",
@@ -297,24 +300,28 @@
   "caminhos": [
    {
     "nome": "razão das bases",
-    "ideia": "A coroa tem 27/48 = 9/16 da base do cilindro de dentro; os 81 cm³ subiriam 81/48 = 27/16 cm sobre ela; na coroa sobem (27/16) ÷ (9/16) = 3 cm."
+    "ideia": "A coroa tem 27/48 = 9/16 da base do cilindro de dentro. Os 81 cm³ subiriam 81/48 = 27/16 cm sobre essa base, e na coroa sobem (27/16)/(9/16) = 3 cm."
    }
   ],
   "quadro": [
    {
-    "linha": "192/8 = 24 → r = 4 | 180/6 = 30 → R = 5",
-    "nota": "raios"
+    "linha": "r = 4",
+    "nota": "raio de dentro"
    },
    {
-    "linha": "465 − 3 × 16 × 8 = 81",
+    "linha": "R = 5",
+    "nota": "raio de fora"
+   },
+   {
+    "linha": "465 − 384 = 81 cm³",
     "nota": "sobra"
    },
    {
-    "linha": "3 × (25 − 16) = 27",
+    "linha": "3 × (5² − 4²) = 3 × 9 = 27 cm²",
     "nota": "coroa"
    },
    {
-    "linha": "81/27 = 3",
+    "linha": "h = 81/27 = 3 cm",
     "nota": "altura"
    }
   ],
@@ -328,7 +335,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6886a0fa": {
   "n": "72",
@@ -355,31 +365,31 @@
    "passos": [
     {
      "faz": "Ache p(x)",
-     "conta": "a = (2 − 0)/(0 + 2/3) = 3 | b = 2 → p(x) = 3x + 2",
-     "porque": "Coeficiente angular pelos dois pontos.",
+     "conta": "a = (2 − 0)/(0 − (−2/3)) = 2/(2/3) = 3 | b = 2 | p(x) = 3x + 2",
+     "porque": "No gráfico, a reta passa por (−2/3, 0) e (0, 2). O coeficiente angular a é a variação de y dividida pela variação de x entre dois pontos; o coeficiente linear b é onde a reta corta o eixo y, aqui 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Primeiro e último",
-     "conta": "p(0) = 2 | p(32) = 98",
-     "porque": "De A₀ a A₃₂ são 33 pontos.",
+     "conta": "p(0) = 2 | p(32) = 3 × 32 + 2 = 98",
+     "porque": "A ordenada (2.ª coordenada) de Aₙ = (n, p(n)) é p(n). As ordenadas p(0), p(1), …, p(32) sobem 3 de um ponto para o seguinte (o coeficiente a): formam uma PA (progressão aritmética) de razão 3. De n = 0 a n = 32 são 33 pontos.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a PA",
-     "conta": "(2 + 98) × 33/2 = 1650 → alternativa B",
-     "porque": "Média dos extremos vezes o número de termos.",
+     "conta": "(2 + 98) × 33/2 = 50 × 33 = 1650",
+     "porque": "Soma de PA: (primeiro + último) × número de termos/2, com os 33 termos: 1650, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1650",
    "checagem": "Separando: 3 × (0 + 1 + … + 32) + 2 × 33 = 3 × 528 + 66 = 1584 + 66 = 1650.",
    "erradas": {
-    "A": "Quem marca A usa (2 + 98) × 32/2 = 1600: toma o último índice, n = 32, como número de termos. Mas n vai de 0 a 32, então são 33 pontos, e a soma certa é (2 + 98) × 33/2 = 1650.",
-    "C": "825 é metade do certo: corresponderia a média 25, mas a média dos extremos é 50.",
-    "D": "1155 sai de trocar a e b, p(x) = 2x + 3: 2 × 528 + 3 × 33 = 1155."
+    "A": "1600 sai de usar 32 termos: (2 + 98) × 32/2 = 1600. Como n vai de 0 a 32, são 33 pontos, e a soma é (2 + 98) × 33/2 = 1650.",
+    "C": "825 não confere: as 33 ordenadas vão de 2 a 98, de média (2 + 98)/2 = 50, e 33 × 50 = 1650.",
+    "D": "1155 sai de trocar a e b, p(x) = 2x + 3: as ordenadas iriam de 3 a 67, e (3 + 67) × 33/2 = 1155. O gráfico corta o eixo y em 2, então b = 2 e a = 3."
    },
-   "armadilha": "Contar 32 termos: de A₀ a A₃₂ são 33 pontos.",
+   "armadilha": "Usar 32 termos e chegar a (2 + 98) × 32/2 = 1600, a alternativa A: de A₀ a A₃₂ são 33 pontos.",
    "alerta": "",
    "essencial": {
     "pede": "A soma das ordenadas de A₀ a A₃₂.",
@@ -399,11 +409,11 @@
     "nota": "reta"
    },
    {
-    "linha": "p(0) = 2 | p(32) = 98",
+    "linha": "p(0) = 2 | p(32) = 3 × 32 + 2 = 98",
     "nota": "extremos"
    },
    {
-    "linha": "(2 + 98) × 33/2 = 1650",
+    "linha": "(2 + 98) × 33/2 = 50 × 33 = 1650",
     "nota": "soma"
    }
   ],
@@ -417,7 +427,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paf52f45b": {
   "n": "71",
@@ -445,19 +458,19 @@
     {
      "faz": "Soma dos sintomas",
      "conta": "50 + 59 + 40 = 149",
-     "porque": "Contagem com repetição.",
+     "porque": "Os 50, 59 e 40 vêm do enunciado. Nessa soma, cada paciente entra uma vez para cada sintoma que tem: com um sintoma, 1 vez; com dois, 2 vezes; com três, 3 vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Exatamente dois",
      "conta": "0,25 × 100 = 25",
-     "porque": "Probabilidade dada.",
+     "porque": "Probabilidade = casos favoráveis/total. Chance de 0,25 entre os 100 pacientes dá 0,25 × 100 = 25 pacientes com exatamente dois sintomas.",
      "tipo": "calcular"
     },
     {
      "faz": "Três sintomas",
-     "conta": "149 = 63 + 2 × 25 + 3t → 3t = 36 → t = 12 → alternativa C",
-     "porque": "Cada um contado 3 vezes.",
+     "conta": "149 = 63 + 2 × 25 + 3t → 149 = 113 + 3t → 3t = 36 → t = 12",
+     "porque": "Chame de t os pacientes com os três sintomas. Na soma 149 entram os 63 com um sintoma (enunciado) 1 vez, os 25 com dois 2 vezes e os t com três 3 vezes. O 113 passa subtraindo e o 3 passa dividindo: 12 pacientes, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -466,9 +479,9 @@
    "erradas": {
     "A": "25 é o número de pacientes com exatamente dois sintomas.",
     "B": "36 = 3t: esqueceu de dividir por 3.",
-    "D": "10 não confere: 149 − 63 − 50 = 36, e 36/3 = 12."
+    "D": "10 não confere: com t = 10 a soma daria 63 + 2 × 25 + 3 × 10 = 143, e não 149. O engano mais perto é errar a subtração 149 − 113; refeita, dá 3t = 36 e t = 12."
    },
-   "armadilha": "Usar a fórmula de dois conjuntos ou contar os de dois sintomas uma vez só.",
+   "armadilha": "Parar no 0,25 × 100 = 25 e marcar a alternativa A: 25 são os pacientes com exatamente dois sintomas, não com os três.",
    "alerta": "",
    "essencial": {
     "pede": "Pacientes com os três sintomas.",
@@ -492,7 +505,7 @@
     "nota": "Exatamente dois"
    },
    {
-    "linha": "149 = 63 + 2 × 25 + 3t → 3t = 36 → t = 12",
+    "linha": "149 = 63 + 2 × 25 + 3t → 149 = 113 + 3t → 3t = 36 → t = 12",
     "nota": "Três sintomas"
    }
   ],
@@ -506,7 +519,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3916852b": {
   "n": "67",
@@ -668,13 +684,13 @@
     {
      "faz": "Ache as coordenadas de P",
      "conta": "x/4 = −π/2 → x = −2π → P = (−2π, 0)",
-     "porque": "P é o zero logo à esquerda do máximo em x = 0, onde o cosseno ainda sobe até 1; esse zero é o de ângulo −π/2.",
+     "porque": "Aqui o ângulo do cosseno é x/4. P é o zero logo à esquerda do máximo em x = 0, onde o cosseno ainda sobe até 1; esse zero é o de ângulo −π/2, porque cos(−π/2) = 0.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache as coordenadas de Q",
      "conta": "x/4 = π → x = 4π → Q = (4π, −1)",
-     "porque": "Q é o primeiro ponto mais baixo à direita da origem, onde o cosseno vale −1.",
+     "porque": "Q é o primeiro ponto mais baixo à direita da origem, onde o cosseno vale −1: cos π = −1.",
      "tipo": "localizar"
     },
     {
@@ -686,12 +702,12 @@
     {
      "faz": "Escreva a equação da reta",
      "conta": "y = −(x + 2π)/(6π) → 6πy = −x − 2π → x + 6πy = −2π",
-     "porque": "Pela forma y − y₀ = m(x − x₀) com o ponto P; depois o 6π que divide vai multiplicar o y e o x passa para o primeiro membro.",
+     "porque": "A reta pelo ponto P = (−2π, 0) com inclinação m é y − 0 = m(x − (−2π)), a forma y − y₀ = m(x − x₀). Depois o 6π que divide vai multiplicar o y, e o x passa para o primeiro membro trocando de sinal.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue a equação à alternativa",
-     "conta": "x + 6πy = −2π → alternativa D",
+     "conta": "",
      "porque": "É exatamente a forma da alternativa D.",
      "tipo": "concluir"
     }
@@ -700,10 +716,10 @@
    "checagem": "Substitua os dois pontos: P(−2π, 0) dá −2π + 0 = −2π e Q(4π, −1) dá 4π − 6π = −2π. Os dois satisfazem a equação.",
    "erradas": {
     "A": "Você leu o gráfico como se fosse seno: pôs P em x = −4π e Q em x = 6π. Daí sai x + 10πy = −4π. Mas a função é cosseno de x/4: P = (−2π, 0) e Q = (4π, −1).",
-    "B": "B sai de usar Δx = 4π, esquecendo a abscissa negativa de P: m = −1/(4π) e x + 4πy = −2π. Ela passa por P, mas em Q dá 4π − 4π = 0, não −2π.",
+    "B": "x + 4πy = −2π sai de usar Δx = 4π, esquecendo a abscissa negativa de P: m = −1/(4π) e a reta por P fica x + 4πy = −2π. Ela passa por P, mas em Q dá 4π − 4π = 0, não −2π.",
     "C": "Você leu o gráfico como seno (P em x = −4π, Q em x = 6π) e ainda pôs Q com y = +1. Mas Q é o ponto mais baixo, com y = −1. A reta de P até Q desce; a sua sobe."
    },
-   "armadilha": "A distância horizontal entre P e Q é 6π, porque P fica em x negativo; usar só o 4π de Q dá a inclinação errada.",
+   "armadilha": "Medir a distância horizontal só até o 4π de Q, esquecendo que P está em x = −2π, e marcar a alternativa B (x + 4πy = −2π): a distância é 4π − (−2π) = 6π.",
    "alerta": "",
    "essencial": {
     "pede": "A equação da reta que passa por P e Q no gráfico de cos(x/4).",
@@ -714,24 +730,24 @@
   "caminhos": [
    {
     "nome": "teste das alternativas",
-    "ideia": "Substitua P(−2π, 0) e Q(4π, −1) em cada equação: só a D é satisfeita pelos dois."
+    "ideia": "Substitua P(−2π, 0) e Q(4π, −1) em cada equação: só a da alternativa D é satisfeita pelos dois."
    }
   ],
   "quadro": [
    {
-    "linha": "x/4 = −π/2 → x = −2π",
-    "nota": "P = (−2π, 0)"
+    "linha": "x/4 = −π/2 → x = −2π → P = (−2π, 0)",
+    "nota": "zero à esquerda da origem"
    },
    {
-    "linha": "x/4 = π → x = 4π",
-    "nota": "Q = (4π, −1)"
+    "linha": "x/4 = π → x = 4π → Q = (4π, −1)",
+    "nota": "primeiro vale à direita"
    },
    {
-    "linha": "m = (−1 − 0)/(4π + 2π) = −1/(6π)",
+    "linha": "m = (−1 − 0)/(4π − (−2π)) = −1/(6π)",
     "nota": "inclinação"
    },
    {
-    "linha": "6πy = −x − 2π → x + 6πy = −2π",
+    "linha": "y = −(x + 2π)/(6π) → 6πy = −x − 2π → x + 6πy = −2π",
     "nota": "forma da alternativa"
    }
   ],
@@ -745,7 +761,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P78a66ef3": {
   "n": "68",

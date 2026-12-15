@@ -151,30 +151,30 @@
     {
      "faz": "Ache a área da base",
      "conta": "3√3 × 3²/2 = 27√3/2 cm²",
-     "porque": "Seis triângulos equiláteros de lado 3.",
+     "porque": "Área do hexágono regular = 3√3a²/2, porque ele são seis triângulos equiláteros de lado a, cada um com √3a²/4; aqui a = 3 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o volume",
      "conta": "27√3/2 × 10√3 = 27 × 30/2 = 405 cm³",
-     "porque": "√3 × √3 = 3.",
+     "porque": "Volume do prisma = área da base × altura, com altura 10√3 cm; e √3 × √3 = 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a massa",
-     "conta": "0,9 × 405 = 364,5 g → alternativa C",
-     "porque": "Massa = densidade × volume.",
+     "conta": "0,9 × 405 = 364,5 g",
+     "porque": "Densidade 0,9 g/cm³ quer dizer que cada cm³ de parafina tem 0,9 g, então massa = densidade × volume. São 364,5 g, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 364,5 gramas",
    "checagem": "De trás para frente: 364,5/0,9 = 405 cm³; dividido pela altura 10√3, a base teria 405/(10√3) = 27√3/2, que é mesmo a área do hexágono de lado 3.",
    "erradas": {
-    "A": "60,75 g sai de usar só um dos seis triângulos da base: 0,9 × 67,5 = 60,75.",
+    "A": "Sai de usar só um dos seis triângulos da base: 9√3/4 × 10√3 = 67,5 cm³ e 0,9 × 67,5 = 60,75 g. A base tem seis triângulos: 6 × 67,5 = 405 cm³.",
     "B": "450 g sai de dividir pela densidade em vez de multiplicar: 405/0,9 = 450.",
     "D": "75 g sai de juntar os dois erros: um triângulo só e divisão pela densidade, 67,5/0,9 = 75."
    },
-   "armadilha": "Dividir o volume pela densidade: massa é densidade vezes volume.",
+   "armadilha": "Dividir o volume pela densidade: 405/0,9 = 450 g, alternativa B. Massa é densidade vezes volume: 0,9 × 405 = 364,5 g.",
    "alerta": "",
    "essencial": {
     "pede": "A massa mínima de parafina para a vela.",
@@ -190,15 +190,15 @@
   ],
   "quadro": [
    {
-    "linha": "3√3 × 9/2 = 27√3/2",
-    "nota": "base"
+    "linha": "3√3 × 3²/2 = 27√3/2 cm²",
+    "nota": "área da base"
    },
    {
-    "linha": "27√3/2 × 10√3 = 405",
+    "linha": "27√3/2 × 10√3 = 27 × 30/2 = 405 cm³",
     "nota": "volume"
    },
    {
-    "linha": "0,9 × 405 = 364,5",
+    "linha": "0,9 × 405 = 364,5 g",
     "nota": "massa"
    }
   ],
@@ -212,7 +212,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfe4c03f6": {
   "n": "27",
@@ -235,26 +238,32 @@
    "passos": [
     {
      "faz": "Teste I",
-     "conta": "(x − 3)² + (y − 2)² = 9 + 4 − 9 = 4 → R = 2, não 3 → falsa",
-     "porque": "O centro (3, 2) está certo, o raio não.",
+     "conta": "x² − 6x + y² − 4y = −9 → (x − 3)² + (y − 2)² = −9 + 9 + 4 → (x − 3)² + (y − 2)² = 4 → R = 2",
+     "porque": "Completar quadrados: x² − 6x = (x − 3)² − 9 e y² − 4y = (y − 2)² − 4; o 9 e o 4 passam somando. Na forma (x − a)² + (y − b)² = R², o centro é (3, 2) e R² = 4: o raio é 2, não 3. I é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste II",
-     "conta": "d = |9 + 8 − 27|/5 = 2 = R | P = (3, 2) + 2 × (3, 4)/5 = (21/5, 18/5) | r no eixo x: (9, 0) | PE = √(4,8² + 3,6²) = 6 → verdadeira",
-     "porque": "Tangente; o ponto de contato fica na direção normal (3, 4).",
+     "faz": "Teste II: r é tangente?",
+     "conta": "d = |3 × 3 + 4 × 2 − 27|/√(3² + 4²) → d = 10/5 = 2",
+     "porque": "Distância do ponto (x₀, y₀) à reta ax + by + c = 0: |ax₀ + by₀ + c|/√(a² + b²), o comprimento da perpendicular. Do centro (3, 2) até r dá 2 = R: r toca α num ponto só, P.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache P e E",
+     "conta": "P = (3 + 2 × 3/5, 2 + 2 × 4/5) → P = (21/5, 18/5) | 3x + 4 × 0 = 27 → x = 9",
+     "porque": "O raio até P é perpendicular a r, e a direção perpendicular a r é (3, 4), os números de x e y na equação. (3, 4) mede √(3² + 4²) = 5, então andar 1 nessa direção é andar (3/5, 4/5); andando 2 (o raio) a partir do centro, chega-se a P, que está em r: 3 × 21/5 + 4 × 18/5 = 27. E é onde r corta o eixo x (y = 0): E = (9, 0).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule PE",
+     "conta": "PE = √((9 − 21/5)² + (0 − 18/5)²) → PE = √((24/5)² + (18/5)²) → PE = √36 = 6",
+     "porque": "Distância entre dois pontos, por Pitágoras. Dá 6: II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste III e IV",
-     "conta": "III: diagonal 4 → área 4²/2 = 8 ≠ 16 → falsa | IV: 16 + 1 − 24 − 4 + 9 = −2 < 0 → interno → verdadeira",
-     "porque": "Valor negativo da expressão: ponto dentro.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao gabarito",
-     "conta": "II e IV → alternativa D",
-     "porque": "Só essas são corretas.",
+     "conta": "área = 4²/2 = 8 | 4² + 1² − 6 × 4 − 4 × 1 + 9 = −2",
+     "porque": "III: a diagonal do quadrado inscrito é o diâmetro, 4, e a área do quadrado é diagonal²/2 (dois triângulos de base 4 e altura 2); 8 ≠ 16, III falsa. IV: pondo Q(4, 1) no lado esquerdo da equação, sai (distância ao centro)² − R²; negativo quer dizer ponto dentro, IV verdadeira. Só II e IV: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -265,7 +274,7 @@
     "B": "Inclui I e III, falsas: o raio é 2 (não 3) e a área do quadrado é 8.",
     "C": "Inclui I, falsa: completando quadrados, R² = 4, raio 2."
    },
-   "armadilha": "Ler o raio como 3 olhando o termo +9: o raio sai de 9 + 4 − 9 = 4, raio 2.",
+   "armadilha": "Achar o raio 3 olhando o termo +9, como afirma I: completando quadrados, R² = 9 + 4 − 9 = 4 e o raio é 2. Quem aceita a I cai na alternativa C (I e IV) ou na alternativa B (I e III).",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações são corretas.",
@@ -281,20 +290,24 @@
   ],
   "quadro": [
    {
-    "linha": "R² = 4 → R = 2",
+    "linha": "x² − 6x + y² − 4y = −9 → (x − 3)² + (y − 2)² = −9 + 9 + 4 → (x − 3)² + (y − 2)² = 4 → R = 2",
     "nota": "I falsa"
    },
    {
-    "linha": "PE = √(23,04 + 12,96) = 6",
+    "linha": "d = |3 × 3 + 4 × 2 − 27|/√(3² + 4²) → d = 10/5 = 2",
+    "nota": "r tangente"
+   },
+   {
+    "linha": "P = (3 + 2 × 3/5, 2 + 2 × 4/5) → P = (21/5, 18/5) | 3x + 4 × 0 = 27 → x = 9",
+    "nota": "P e E"
+   },
+   {
+    "linha": "PE = √((9 − 21/5)² + (0 − 18/5)²) → PE = √((24/5)² + (18/5)²) → PE = √36 = 6",
     "nota": "II verdadeira"
    },
    {
-    "linha": "4²/2 = 8",
-    "nota": "III falsa"
-   },
-   {
-    "linha": "−2 < 0",
-    "nota": "IV verdadeira"
+    "linha": "área = 4²/2 = 8 | 4² + 1² − 6 × 4 − 4 × 1 + 9 = −2",
+    "nota": "III falsa | IV verdadeira"
    }
   ],
   "visual": null,
@@ -307,7 +320,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5e621c84": {
   "n": "23",
@@ -441,7 +457,7 @@
      "log_b a existe se a > 0, b > 0 e b ≠ 1",
      "sen² x + cos² x = 1",
      "n(P(X)) = 2^n(X)",
-     "1/x1 + 1/x2 = (x1 + x2)/(x1 · x2)"
+     "1/x1 + 1/x2 = (x1 + x2)/(x1 × x2)"
     ],
     "simbolos": [
      [
@@ -465,44 +481,43 @@
    "pista": "Em C, pergunte que subconjunto está ao mesmo tempo em P(A) e em P(B).",
    "passos": [
     {
-     "faz": "Teste o domínio em A",
-     "conta": "2x − 4 > 0 → x > 2 | 2x − 4 ≠ 1 → x ≠ 5/2 | −x² + 2x + 3 > 0 → −1 < x < 3 → D = ]2, 3[ − {5/2}",
-     "porque": "A base não pode valer 1, e 2x − 4 = 1 em x = 5/2, que está dentro de ]2, 3[. A é falsa.",
+     "faz": "Teste o domínio da alternativa A",
+     "conta": "2x − 4 > 0 → x > 2 | 2x − 4 ≠ 1 → x ≠ 5/2 | −x² + 2x + 3 > 0 → −1 < x < 3 | D = ]2, 3[ − {5/2}",
+     "porque": "Condição de existência do logaritmo: o logaritmando (o número de dentro) é positivo e a base é positiva e diferente de 1. As raízes de −x² + 2x + 3 são −1 e 3, e a parábola fica positiva entre elas. Como 2x − 4 = 1 em x = 5/2, dentro de ]2, 3[, a afirmação da alternativa A é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Simplifique f em B",
-     "conta": "3cos² x + 5sen² x + 2 = 3(cos² x + sen² x) + 2sen² x + 2 = 5 + 2sen² x → mínimo 5",
-     "porque": "O menor valor de sen² x é 0, então o mínimo de f é 5, não 3. B é falsa.",
+     "faz": "Simplifique f na alternativa B",
+     "conta": "f(x) = 3cos² x + 5sen² x + 2 = 3(cos² x + sen² x) + 2sen² x + 2 = 5 + 2sen² x | mínimo: 5 + 2 × 0 = 5",
+     "porque": "cos² x + sen² x = 1 para todo x (relação fundamental da trigonometria), então 3 × 1 + 2 = 5. O menor valor de sen² x é 0, e o mínimo de f é 5, não 3: a afirmação da alternativa B é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conte P(A) ∪ P(B) em C",
+     "faz": "Conte P(A) ∪ P(B) na alternativa C",
      "conta": "n(P(A)) + n(P(B)) − n(P(A) ∩ P(B)) = 2^6 + 2^8 − 1 = 64 + 256 − 1 = 319",
-     "porque": "Como A e B são disjuntos, o único subconjunto comum é o vazio, contado uma vez só. C é verdadeira.",
+     "porque": "Um conjunto com n elementos tem 2ⁿ subconjuntos (cada elemento entra ou não). Como os conjuntos A e B são disjuntos, o único subconjunto comum é o vazio, contado uma vez só. A afirmação da alternativa C é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste a soma dos inversos em D",
-     "conta": "1/x1 + 1/x2 = (x1 + x2)/(x1 · x2) = 8/4 = 2",
-     "porque": "Por soma e produto, x1 + x2 = 8 e x1 · x2 = 4. Dá 2, não 4. D é falsa.",
+     "faz": "Teste a soma dos inversos na alternativa D",
+     "conta": "1/x1 + 1/x2 = (x1 + x2)/(x1 × x2) = 8/4 = 2",
+     "porque": "Em x² − 8x + 4 = 0, a soma das raízes é −b/a = 8 e o produto é c/a = 4. Dá 2, não 4: a afirmação da alternativa D é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Marque a verdadeira",
-     "conta": "A, B e D falsas | C verdadeira → alternativa C",
-     "porque": "A questão pede a afirmação correta.",
+     "porque": "Só a afirmação da alternativa C é verdadeira, e a questão pede a correta.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — com A e B disjuntos, n(A) = 6 e n(B) = 8, n[P(A) ∪ P(B)] = 319",
    "checagem": "Em C, conte por complemento: P(A) tem 63 subconjuntos não vazios e P(B) tem 255; nenhum não vazio é comum (A e B são disjuntos). Junte o vazio uma vez: 63 + 255 + 1 = 319.",
    "erradas": {
-    "A": "A é falsa porque esquece a base diferente de 1: em x = 5/2 a base 2x − 4 vale 1, e o domínio é ]2, 3[ sem o 5/2.",
-    "B": "B é falsa: f = 5 + 2sen² x, com mínimo 5 (em sen x = 0). O 3 é só o coeficiente do cos² x.",
-    "D": "D é falsa: (x1 + x2)/(x1 · x2) = 8/4 = 2; o 4 sai de usar só o produto das raízes, x1 · x2 = 4."
+    "A": "Quem marca a alternativa A esquece que a base do log tem de ser diferente de 1: em x = 5/2 a base 2x − 4 vale 1, e o domínio é ]2, 3[ sem o 5/2.",
+    "B": "O 3 sai de achar o mínimo de 3cos² x + 5sen² x, que é 3 (em sen x = 0), e esquecer o + 2 do fim. Com o + 2, f = 5 + 2sen² x e o mínimo é 5.",
+    "D": "O 4 sai de usar só o produto das raízes, x1 × x2 = 4. A soma dos inversos é (x1 + x2)/(x1 × x2) = 8/4 = 2."
    },
-   "armadilha": "Em A, o domínio parece ]2, 3[, mas a base do logaritmo não pode valer 1, o que tira o x = 5/2.",
+   "armadilha": "O domínio da alternativa A parece ]2, 3[, e quem esquece que a base do logaritmo não pode valer 1 marca a alternativa A. Em x = 5/2 a base 2x − 4 vale 1, e esse ponto sai do domínio.",
    "alerta": "",
    "essencial": {
     "pede": "A única afirmação correta.",
@@ -518,20 +533,20 @@
   ],
   "quadro": [
    {
-    "linha": "2x − 4 = 1 → x = 5/2 ∈ ]2, 3[",
-    "nota": "A: falta tirar o 5/2"
+    "linha": "D = ]2, 3[ − {5/2}",
+    "nota": "o 5/2 sai do domínio"
    },
    {
-    "linha": "f = 5 + 2sen² x → mín = 5",
-    "nota": "B: falsa"
+    "linha": "mínimo: 5 + 2 × 0 = 5",
+    "nota": "não 3"
    },
    {
-    "linha": "2^6 + 2^8 − 1 = 64 + 256 − 1 = 319",
-    "nota": "C: verdadeira"
+    "linha": "n(P(A)) + n(P(B)) − n(P(A) ∩ P(B)) = 2^6 + 2^8 − 1 = 64 + 256 − 1 = 319",
+    "nota": "verdadeira"
    },
    {
-    "linha": "(x1 + x2)/(x1 · x2) = 8/4 = 2",
-    "nota": "D: falsa"
+    "linha": "1/x1 + 1/x2 = (x1 + x2)/(x1 × x2) = 8/4 = 2",
+    "nota": "não 4"
    }
   ],
   "visual": null,
@@ -544,7 +559,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfa3731af": {
   "n": "25",
@@ -556,9 +574,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Só uma afirmação é correta; a mais rápida de testar é a B. O resto da divisão por x² − 4 tem grau menor que 2: R(x) = ax + b. Como x² − 4 se anula em 2 e em −2, P e R têm o mesmo valor nesses pontos, e os restos dados viram duas equações.",
+    "texto": "Só uma afirmação é correta; a mais rápida de testar é a da alternativa B. O resto da divisão por x² − 4 tem grau menor que 2: R(x) = mx + n. Como x² − 4 se anula em 2 e em −2, P e R têm o mesmo valor nesses pontos, e os restos dados viram duas equações.",
     "formulas": [
-     "P(x) = (x² − 4)·Q(x) + R(x), com R(x) = ax + b",
+     "P(x) = (x² − 4) × Q(x) + R(x), com R(x) = mx + n",
      "P(2) = R(2) e P(−2) = R(−2)",
      "período de sen(kx + c) = 2π/|k|"
     ],
@@ -570,79 +588,95 @@
      [
       "Q(x)",
       "quociente da divisão"
+     ],
+     [
+      "m, n",
+      "coeficientes do resto R(x)"
      ]
     ]
    },
-   "pista": "Na B, escreva o resto de uma divisão por polinômio de grau 2 com duas incógnitas e use as raízes do divisor.",
+   "pista": "Na alternativa B, escreva o resto de uma divisão por polinômio de grau 2 com duas incógnitas e use as raízes do divisor.",
    "passos": [
     {
+     "faz": "Derrube as afirmações das alternativas A, C e D",
+     "conta": "a² = 4² + 2² − 2 × 4 × 2 × cos(BÂC) → cos(BÂC) = (20 − a²)/16 | 5! × 3! → 120 × 6 → 720 | 2π/(2π) → 1",
+     "porque": "Na alternativa A, a lei dos cossenos (a é o lado BC) não dá a² − 4. Na C, as três caixas juntas formam um bloco: 5 objetos em 5! ordens, vezes 3! ordens dentro do bloco, e não 360. Na D, o período de sen(kx + c) é 2π/|k|, com k = 2π: 1, e não π.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Escreva o resto da divisão por x² − 4",
+     "conta": "P(x) = (x² − 4) × Q(x) + R(x) | R(x) = mx + n",
+     "porque": "Na alternativa B, o resto tem grau menor que o do divisor x² − 4, que é 2: R(x) é do 1.º grau, com dois coeficientes m e n a descobrir.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Monte as equações do resto",
-     "conta": "P(2) = 3 → 2a + b = 3 ; P(−2) = 5 → −2a + b = 5",
-     "porque": "Em x = 2 e x = −2 o termo (x² − 4)·Q(x) zera, então P(x) = R(x) ali; os restos por x − 2 e x + 2 são P(2) e P(−2).",
+     "conta": "R(2) = 3 → 2m + n = 3 | R(−2) = 5 → −2m + n = 5",
+     "porque": "Em x = 2 e x = −2, x² − 4 zera, então P(x) = R(x) nesses pontos. Pelo teorema do resto, P(2) é o resto por x − 2, que é 3, e P(−2) é o resto por x + 2, que é 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o sistema",
-     "conta": "2a + b + (−2a + b) = 3 + 5 → 2b = 8 → b = 4 ; 2a = 3 − 4 → a = −1/2",
-     "porque": "Somar as equações cancela a; depois o 4 passa subtraindo e o 2 vai dividindo.",
+     "conta": "2m + n + (−2m + n) = 3 + 5 → 2n = 8 → n = 4 | 2m + 4 = 3 → 2m = −1 → m = −1/2",
+     "porque": "Somar as equações cancela m; depois o 4 passa subtraindo e o 2 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule R(8)",
-     "conta": "R(x) = −x/2 + 4 → R(8) = −8/2 + 4 = −4 + 4 = 0",
-     "porque": "A afirmação B diz R(8) = 0, e é isso que a conta dá: B é verdadeira.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Descarte A, C e D",
-     "conta": "A: cos = (20 − a²)/16 ; C: 5!·3! = 720 ; D: 2π/(2π) = 1",
-     "porque": "A lei dos cossenos, o bloco de caixas e o período derrubam as outras três (detalhe em erradas).",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "R(8) = 0 → alternativa B",
-     "porque": "B é a única correta.",
+     "conta": "R(8) = (−1/2) × 8 + 4 → −4 + 4 → 0",
+     "porque": "Com m = −1/2 e n = 4, R(x) = −x/2 + 4. A afirmação R(8) = 0 é verdadeira: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — se P(x) deixa resto 3 por (x − 2) e 5 por (x + 2), o resto R(x) da divisão por (x² − 4) satisfaz R(8) = 0",
    "checagem": "Confira R(x) = −x/2 + 4 nos dados: R(2) = −1 + 4 = 3 e R(−2) = 1 + 4 = 5, os restos do enunciado. A raiz de R é x = 8, então R(8) = 0.",
    "erradas": {
-    "A": "A é falsa: pela lei dos cossenos, a² = 4² + 2² − 2·4·2·cos(BÂC) → cos(BÂC) = (20 − a²)/16, e não a² − 4. Teste: com a² = 20 o ângulo é reto (cos = 0), mas a² − 4 dá 16.",
-    "C": "C é falsa: o bloco azul-verde-rosa e as outras 4 caixas formam 5 objetos, 5! = 120 ordens, vezes 3! = 6 ordens dentro do bloco: 720. O 360 sai de multiplicar por 3 em vez de 3!.",
-    "D": "D é falsa: o período de sen(kx + c) é 2π/|k|; com k = 2π, o período é 2π/(2π) = 1, e não π."
+    "A": "Pela lei dos cossenos, a² = 4² + 2² − 2 × 4 × 2 × cos(BÂC), então cos(BÂC) = (20 − a²)/16, e não a² − 4. Teste: com a² = 20 o ângulo é reto (cos = 0), mas a² − 4 dá 16.",
+    "C": "360 sai de multiplicar por 3 em vez de 3!: 5! × 3 = 360. O bloco azul, verde e rosa e as outras 4 caixas são 5 objetos, 5! = 120 ordens, e o bloco tem 3! = 6 ordens por dentro: 120 × 6 = 720.",
+    "D": "π sai de dividir 2π só pelo 2 de 2πx: 2π/2 = π. O coeficiente de x é 2π, e o período de sen(kx + c) é 2π/|k| = 2π/(2π) = 1."
    },
-   "armadilha": "Na D, o π já está dentro do coeficiente de x (2πx): o período é 2π dividido por 2π, que dá 1.",
+   "armadilha": "Dividir 2π só pelo 2 de 2πx dá período π e faz a alternativa D parecer verdadeira. O coeficiente de x é 2π, e o período é 2π/(2π) = 1.",
    "alerta": "",
    "essencial": {
     "pede": "Qual das quatro afirmações é a correta.",
-    "chave": "Resto por x² − 4 é ax + b; R(2) = 3 e R(−2) = 5 dão R(x) = −x/2 + 4 e R(8) = 0.",
-    "cuidado": "O resto de divisão por polinômio de grau 2 tem duas incógnitas: ax + b."
+    "chave": "Resto por x² − 4: R(x) = mx + n | R(2) = 3 e R(−2) = 5 dão R(x) = −x/2 + 4 | R(8) = 0.",
+    "cuidado": "O resto de divisão por polinômio de grau 2 tem duas incógnitas: mx + n."
    }
   },
   "caminhos": [
    {
     "nome": "fatoração do resto",
-    "ideia": "R(8) = 0 diz que R(x) = c·(x − 8); com R(2) = −6c = 3, c = −1/2, e R(−2) = −1/2·(−10) = 5 confere"
+    "ideia": "R(8) = 0 diz que R(x) = c(x − 8). R(2) = −6c = 3 dá c = −1/2, e R(−2) = (−1/2) × (−10) = 5 confere."
    }
   ],
   "quadro": [
    {
-    "linha": "2a + b = 3 ; −2a + b = 5",
-    "nota": "restos em x = 2 e x = −2"
+    "linha": "cos(BÂC) = (20 − a²)/16",
+    "nota": "lei dos cossenos"
    },
    {
-    "linha": "2b = 8 → b = 4 ; a = −1/2",
+    "linha": "720",
+    "nota": "bloco de 3 caixas"
+   },
+   {
+    "linha": "1",
+    "nota": "período de f"
+   },
+   {
+    "linha": "R(x) = mx + n",
+    "nota": "resto de grau menor que 2"
+   },
+   {
+    "linha": "n = 4",
     "nota": "somar as equações"
    },
    {
-    "linha": "R(x) = −x/2 + 4",
-    "nota": "resto montado"
+    "linha": "m = −1/2",
+    "nota": "o 4 passa subtraindo"
    },
    {
-    "linha": "R(8) = −4 + 4 = 0",
-    "nota": "B verdadeira"
+    "linha": "0",
+    "nota": "R(8)"
    }
   ],
   "visual": null,
@@ -655,6 +689,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

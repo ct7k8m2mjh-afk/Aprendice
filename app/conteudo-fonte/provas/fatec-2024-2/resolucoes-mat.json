@@ -371,7 +371,7 @@
    "antes": {
     "texto": "Há dois filtros. Primeiro o texto: só valem países que ele põe na América Latina; Guiana e Jamaica ele exclui, e o Canadá nem aparece na lista. Depois a conta: anagramas de uma palavra com letras repetidas são n! dividido pelo fatorial de cada repetição (o acento não conta como letra diferente).",
     "formulas": [
-     "anagramas = n! ÷ (k₁! × k₂! × …), em que k é quantas vezes cada letra se repete"
+     "anagramas = n!/(k₁! × k₂! × …), em que k é quantas vezes cada letra se repete"
     ],
     "simbolos": [
      [
@@ -389,25 +389,25 @@
     {
      "faz": "Filtre os países pelo texto",
      "conta": "Canadá: fora da lista | Guiana: fora | Jamaica: fora | México: dentro | Panamá: dentro",
-     "porque": "O texto diz que 'Guiana, Suriname, Jamaica e Belize não a integram', e o Canadá não está entre os países listados. Sobram México e Panamá.",
+     "porque": "O texto lista os 20 países da América Latina e diz que 'Guiana, Suriname, Jamaica e Belize não a integram'; o Canadá não está na lista. Sobram México e Panamá. Anagrama é qualquer reordenação de todas as letras da palavra.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conte os anagramas de MÉXICO",
-     "conta": "6 letras distintas → 6! = 720",
-     "porque": "M, E, X, I, C, O são todas diferentes, então nada se divide.",
+     "conta": "MEXICO: 6! = 720",
+     "porque": "M, E, X, I, C, O são 6 letras diferentes: 6 escolhas para a 1ª casa, 5 para a 2ª, e assim por diante. 6! (fatorial de 6) = 6 × 5 × 4 × 3 × 2 × 1 = 720.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os anagramas de PANAMÁ",
-     "conta": "6 letras, A três vezes → 6!/3! = 720/6 = 120",
-     "porque": "Trocar os três A entre si não cria anagrama novo; divide-se por 3!.",
+     "conta": "PANAMA: 6!/3! → 720/6 → 120",
+     "porque": "O acento não conta como letra diferente, então há três A. Trocar os três A entre si (3! = 6 trocas) não cria anagrama novo: cada anagrama foi contado 6 vezes nos 720, e divide-se por 3!.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare e conclua",
-     "conta": "720 > 120 → México → alternativa D",
-     "porque": "Entre os países latino-americanos das alternativas, México tem mais anagramas.",
+     "conta": "720 > 120",
+     "porque": "Entre os países latino-americanos das alternativas, México tem mais anagramas: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -419,7 +419,7 @@
     "C": "Jamaica tem de fato o maior número de anagramas, 7!/3! = 840, mas o texto diz que ela não integra a América Latina.",
     "E": "Panamá é latino-americano, mas PANAMA tem três A: 6!/3! = 120, menos que os 720 de México."
    },
-   "armadilha": "Jamaica tem mais anagramas (840), mas não é país da América Latina segundo o texto.",
+   "armadilha": "A conta sozinha leva a Jamaica (alternativa C): JAMAICA, com 7 letras e três A, dá 7!/3! = 5040/6 = 840, mais que México, mas o texto diz que ela não integra a América Latina.",
    "alerta": "",
    "essencial": {
     "pede": "Qual país latino-americano das alternativas tem mais anagramas.",
@@ -439,12 +439,12 @@
     "nota": "seis letras distintas"
    },
    {
-    "linha": "PANAMA: 6!/3! = 720/6 = 120",
+    "linha": "PANAMA: 6!/3! → 720/6 → 120",
     "nota": "três A: divide por 3!"
    },
    {
-    "linha": "720 > 120 → México",
-    "nota": "compara os dois que o texto aceita"
+    "linha": "720 > 120",
+    "nota": "México vence"
    }
   ],
   "visual": null,
@@ -457,7 +457,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9e89b181": {
   "n": "44",
@@ -487,13 +490,13 @@
     {
      "faz": "Conte os pares possíveis",
      "conta": "C(32, 2) = (32 × 31)/2 = 496",
-     "porque": "O amistoso é entre dois países diferentes, e a ordem do sorteio não importa.",
+     "porque": "C(32, 2) é o número de pares sem ordem de países diferentes, porque o amistoso é entre dois países e a ordem do sorteio não importa: 32 × 31 pares em ordem, divididos por 2 porque cada par aparece duas vezes (Brasil com Uruguai e Uruguai com Brasil).",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os pares favoráveis",
      "conta": "C(6, 2) = (6 × 5)/2 = 15",
-     "porque": "Os dois sorteados precisam estar entre os 6 latino-americanos.",
+     "porque": "Os dois sorteados precisam estar entre os 6 latino-americanos: pares sem ordem formados com 6 países.",
      "tipo": "calcular"
     },
     {
@@ -504,7 +507,7 @@
     },
     {
      "faz": "Encaixe na faixa",
-     "conta": "2,2 % < 3,02 % < 3,3 % → alternativa C",
+     "conta": "2,2 % < 3,02 % < 3,3 %",
      "porque": "Só a faixa da alternativa C contém 3,02 %.",
      "tipo": "concluir"
     }
@@ -512,12 +515,12 @@
    "resposta": "Alternativa C — maior que 2,2 % e menor que 3,3 % (cerca de 3,02 %)",
    "checagem": "Por retiradas sucessivas: 6/32 × 5/31 = 30/992 = 15/496 ≈ 3,02 %. Mesmo valor.",
    "erradas": {
-    "A": "Menor que 1 % não confere: 1 % de 496 pares é 4,96 pares, e os pares só de latino-americanos são 15, mais que isso.",
-    "B": "Entre 1,0 % e 2,2 % não confere: essa faixa vai de 4,96 a cerca de 10,9 pares favoráveis em 496, e são 15.",
+    "A": "Menor que 1 % não confere. O engano que chega perto é misturar contagens com e sem ordem (dá cerca de 1,5 %, alternativa B). Teste: 1 % de 496 pares é 4,96 pares, e os pares só de latino-americanos são 15.",
+    "B": "Entre 1,0 % e 2,2 % sai de contar os favoráveis sem ordem (15 pares) e os possíveis com ordem (32 × 31 = 992): 15/992 ≈ 1,5 %. As duas contagens têm de ser do mesmo tipo: 15/496 ou 30/992.",
     "D": "Entre 3,3 % e 4,9 % sai de sortear com reposição: 6/32 × 6/32 ≈ 3,52 %. Mas o segundo país não pode ser o mesmo; restam 5 de 31.",
     "E": "Maior que 4,9 % sai de calcular só a chance do primeiro sorteado: 6/32 = 18,75 %, esquecendo que o segundo também tem de ser latino-americano."
    },
-   "armadilha": "Sortear com reposição: o segundo país sai dos 31 restantes, entre os quais só 5 são latino-americanos.",
+   "armadilha": "Sortear com reposição: 6/32 × 6/32 ≈ 3,52 % cai na faixa da alternativa D. O segundo país sai dos 31 restantes, e só 5 deles são latino-americanos.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de os dois países sorteados entre os 32 serem latino-americanos.",
@@ -533,15 +536,15 @@
   ],
   "quadro": [
    {
-    "linha": "possíveis: C(32, 2) = (32 × 31)/2 = 496",
+    "linha": "C(32, 2) = (32 × 31)/2 = 496",
     "nota": "pares de países"
    },
    {
-    "linha": "favoráveis: C(6, 2) = (6 × 5)/2 = 15",
+    "linha": "C(6, 2) = (6 × 5)/2 = 15",
     "nota": "pares latino-americanos"
    },
    {
-    "linha": "P = 15/496 ≈ 3,02 %",
+    "linha": "15/496 ≈ 0,0302 → 3,02 %",
     "nota": "favoráveis sobre possíveis"
    }
   ],
@@ -555,7 +558,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfe098717": {
   "n": "9",
@@ -593,25 +599,19 @@
     {
      "faz": "Separe os países sul-americanos",
      "conta": "Argentina: −1,0 | Brasil: 1,6 | Peru: 2,4 | Suriname: 3,0 | Uruguai: 3,2 | Venezuela: 4,0",
-     "porque": "Só eles entram na média, e o valor é o da coluna de 2024.",
+     "porque": "Da lista, só Argentina, Brasil, Peru, Suriname, Uruguai e Venezuela ficam na América do Sul; Costa Rica, El Salvador, México e Panamá são da América do Norte e Central, e Haiti e Jamaica, do Caribe. O valor é o da coluna de 2024.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a média",
      "conta": "M = (−1,0 + 1,6 + 2,4 + 3,0 + 3,2 + 4,0)/6 = 13,2/6 = 2,2",
-     "porque": "O −1,0 da Argentina entra com o sinal: é queda do PIB.",
+     "porque": "M é a média aritmética: a soma dos seis crescimentos de 2024 dividida pelos 6 países sul-americanos. O −1,0 da Argentina entra com o sinal: é queda do PIB.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare os sul-americanos das alternativas",
      "conta": "Peru: |2,4 − 2,2| = 0,2 | Uruguai: |3,2 − 2,2| = 1,0",
-     "porque": "Entre as alternativas, só Peru e Uruguai são da América do Sul; o Peru fica mais perto de M.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "Peru → alternativa D",
-     "porque": "O comando pede um país da América do Sul com crescimento mais próximo de M.",
+     "porque": "A distância até M é a diferença sem sinal, |valor − M|. Entre as alternativas, só Peru e Uruguai são da América do Sul, e o Peru fica mais perto de M: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -623,31 +623,27 @@
     "C": "Jamaica não é da América do Sul (fica no Caribe); o crescimento de 1,9 está a 0,3 de M = 2,2.",
     "E": "Uruguai é sul-americano, mas 3,2 está a 1,0 de M = 2,2, mais longe que o Peru (0,2)."
    },
-   "armadilha": "El Salvador (2,0) fica tão perto de M quanto o Peru, mas não é da América do Sul.",
+   "armadilha": "Marcar El Salvador, alternativa B: o 2,0 dele fica a 0,2 de M, tão perto quanto o Peru, mas El Salvador fica na América Central, e o comando pede um país da América do Sul.",
    "alerta": "",
    "essencial": {
     "pede": "O país sul-americano das alternativas com crescimento em 2024 mais próximo da média M dos sul-americanos.",
-    "chave": "M = 13,2/6 = 2,2; Peru (2,4) está a 0,2 de M.",
+    "chave": "M = 13,2/6 = 2,2, e o Peru (2,4) está a 0,2 de M.",
     "cuidado": "Use só os países da América do Sul, na coluna de 2024, com o sinal do −1,0 da Argentina."
    }
   },
   "caminhos": [
    {
     "nome": "eliminação geográfica",
-    "ideia": "Costa Rica, El Salvador e Jamaica não são da América do Sul; entre Peru (2,4) e Uruguai (3,2), basta ver que M fica perto de 2"
+    "ideia": "Costa Rica, El Salvador e Jamaica não são da América do Sul. Entre Peru (2,4) e Uruguai (3,2), basta ver que M = 2,2 fica muito mais perto de 2,4."
    }
   ],
   "quadro": [
    {
-    "linha": "−1,0 + 1,6 + 2,4 + 3,0 + 3,2 + 4,0 = 13,2",
-    "nota": "soma dos sul-americanos em 2024"
+    "linha": "M = (−1,0 + 1,6 + 2,4 + 3,0 + 3,2 + 4,0)/6 = 13,2/6 = 2,2",
+    "nota": "média dos sul-americanos em 2024"
    },
    {
-    "linha": "M = 13,2/6 = 2,2",
-    "nota": "média"
-   },
-   {
-    "linha": "|2,4 − 2,2| = 0,2 < |3,2 − 2,2| = 1,0",
+    "linha": "Peru: |2,4 − 2,2| = 0,2 | Uruguai: |3,2 − 2,2| = 1,0",
     "nota": "Peru mais perto que Uruguai"
    }
   ],
@@ -661,7 +657,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf06449b2": {
   "n": "11",
@@ -694,7 +693,7 @@
    "passos": [
     {
      "faz": "Calcule a variação de cada país das alternativas",
-     "conta": "Panamá: 4,2 − 6,1 = −1,9 | Argentina: −1,0 − (−2,5) = 1,5 | México: 2,5 − 3,6 = −1,1 | Brasil: 1,6 − 3,0 = −1,4 | Haiti: 1,0 − (−1,8) = 2,8",
+     "conta": "Panamá: 4,2 − 6,1 = −1,9 | Argentina: −1,0 − (−2,5) = 1,5 | México: 2,5 − 3,6 = −1,1 | Brasil: 1,6 − 3,0 = −1,4",
      "porque": "A variação é sempre o ano final menos o inicial; o sinal diz se o crescimento subiu ou caiu.",
      "tipo": "calcular"
     },
@@ -712,24 +711,24 @@
     },
     {
      "faz": "Conclua",
-     "conta": "Haiti: +2,8 p.p. → alternativa E",
-     "porque": "Entre os países das alternativas, e também na tabela toda, a maior diferença de 2023 para 2024 é a do Haiti.",
+     "conta": "",
+     "porque": "Entre os países das alternativas, e também na tabela toda, a maior variação de 2023 para 2024 é a do Haiti, 2,8 pontos percentuais: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — Haiti, localizado na América Central.",
    "checagem": "Confira na tabela inteira: as outras maiores subidas são Uruguai (3,2 − 1,0 = 2,2) e Peru (2,4 − 0,3 = 2,1), ambas menores que 2,8; a maior queda é a do Panamá (−1,9).",
    "erradas": {
-    "A": "A sai de olhar só os números grandes: o Panamá tem os maiores valores, mas a variação dele é 4,2 − 6,1 = −1,9, menor em tamanho que os 2,8 do Haiti.",
-    "B": "B sai de tratar mal o negativo: −1,0 − (−2,5) = 1,5, menor que os 2,8 do Haiti.",
+    "A": "Quem marca A olha só os números grandes: o Panamá tem os maiores valores, mas a variação dele é 4,2 − 6,1 = −1,9, menor em tamanho que os 2,8 do Haiti.",
+    "B": "Quem marca B erra o sinal do valor de 2023: faz −1,0 − 2,5 = −3,5 e vê uma mudança de 3,5, a maior. Com o sinal certo, −1,0 − (−2,5) = −1,0 + 2,5 = 1,5, menor que os 2,8 do Haiti.",
     "C": "Não confere: o México variou 2,5 − 3,6 = −1,1, uma das menores mudanças entre as alternativas.",
     "D": "Não confere: o Brasil variou 1,6 − 3,0 = −1,4, menor em tamanho que os 2,8 do Haiti."
    },
-   "armadilha": "No Haiti, o valor de 2023 é negativo: 1,0 − (−1,8) é 2,8, e não 0,8.",
-   "alerta": "A banca chama de \"variação percentual\" a diferença entre as duas taxas (em pontos percentuais). Se a variação fosse a relativa (diferença ÷ valor de 2023), o maior valor da tabela seria o do Peru (2,1 ÷ 0,3 = 7, isto é, 700 %), que não está nas alternativas; entre os países das alternativas, o Haiti continuaria o maior (2,8 ÷ 1,8 ≈ 156 %). Pelas duas leituras, a resposta entre as opções é E.",
+   "armadilha": "Errar o sinal dos valores negativos de 2023: Haiti 1,0 − 1,8 = −0,8 e Argentina −1,0 − 2,5 = −3,5; a Argentina parece a maior variação (alternativa B). Com o sinal certo, Haiti 1,0 − (−1,8) = 2,8 e Argentina 1,5.",
+   "alerta": "A banca chama de \"variação percentual\" a diferença entre as duas taxas (em pontos percentuais). Se a variação fosse a relativa (diferença/valor de 2023), o maior valor da tabela seria o do Peru (2,1/0,3 = 7, isto é, 700 %), que não está nas alternativas; entre os países das alternativas, o Haiti continuaria o maior (2,8/1,8 ≈ 156 %). Pelas duas leituras, a resposta entre as opções é a alternativa E.",
    "essencial": {
     "pede": "O país com a maior variação do crescimento do PIB de 2023 para 2024.",
-    "chave": "Variação = 2024 − 2023; Haiti: 1,0 − (−1,8) = 2,8, a maior.",
+    "chave": "Variação = 2024 − 2023, e no Haiti 1,0 − (−1,8) = 2,8, a maior.",
     "cuidado": "Subtrair um número negativo é somar."
    }
   },
@@ -741,20 +740,16 @@
   ],
   "quadro": [
    {
-    "linha": "Haiti: 1,0 − (−1,8)",
-    "nota": "2024 menos 2023"
+    "linha": "Panamá: 4,2 − 6,1 = −1,9 | Argentina: −1,0 − (−2,5) = 1,5 | México: 2,5 − 3,6 = −1,1 | Brasil: 1,6 − 3,0 = −1,4",
+    "nota": "outros países das alternativas"
    },
    {
-    "linha": "1,0 + 1,8 = 2,8",
-    "nota": "menos com menos vira mais"
+    "linha": "1,0 − (−1,8) → 1,0 + 1,8 → 2,8",
+    "nota": "Haiti: menos com menos vira mais"
    },
    {
-    "linha": "Argentina: −1,0 + 2,5 = 1,5 | Panamá: −1,9 | Brasil: −1,4 | México: −1,1",
-    "nota": "variação dos outros países das alternativas"
-   },
-   {
-    "linha": "2,8 é a maior → E",
-    "nota": "comparar"
+    "linha": "2,8 > 1,9 > 1,5 > 1,4 > 1,1",
+    "nota": "o Haiti variou mais"
    }
   ],
   "visual": null,
@@ -767,7 +762,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P462fe028": {
   "n": "38",
@@ -804,26 +802,20 @@
    "passos": [
     {
      "faz": "Traduza as duas premissas",
-     "conta": "I: Ceci só vai se Iracema for → C → I | II: se Peri for, Ceci irá → P → C",
-     "porque": "O \"só ... se\" coloca a condição necessária depois da seta: Ceci ir garante que Iracema foi.",
+     "conta": "I: se Ceci vai, então Iracema vai | II: se Peri vai, então Ceci vai",
+     "porque": "Na I, \"Ceci só vai se Iracema for\" quer dizer que Ceci não vai sem Iracema: se Ceci foi, Iracema foi. A II já está na forma se..., então.",
      "tipo": "localizar"
     },
     {
-     "faz": "Faça a contrapositiva de I",
-     "conta": "C → I → não I → não C",
-     "porque": "Se Iracema não for, Ceci não pode ter ido, porque Ceci ir obrigaria Iracema a ir.",
+     "faz": "Troque a ordem e negue a premissa I",
+     "conta": "se Iracema não vai, então Ceci não vai",
+     "porque": "É a contrapositiva de I (trocar a ordem e negar as duas partes dá uma frase equivalente): se Ceci fosse, Iracema teria de ir.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste as outras alternativas",
-     "conta": "todos vão: I e II valem → derruba A e B | ninguém vai: I e II valem → derruba E | P → C → I → derruba C",
-     "porque": "Uma conclusão verdadeira tem de valer em todo cenário que cumpre as premissas; basta um cenário contrário para derrubá-la.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "não I → não C → alternativa D",
-     "porque": "É exatamente a contrapositiva da premissa I.",
+     "conta": "todos vão: I e II valem | ninguém vai: I e II valem | se Peri vai, Ceci vai e Iracema vai",
+     "porque": "Uma conclusão verdadeira tem de valer em todo cenário que cumpre as premissas. Com todos indo, as alternativas A e B ficam falsas; com ninguém indo, a E fica falsa; e a cadeia mostra que, se Peri vai, Iracema vai, o contrário da alternativa C. Sobra a alternativa D, a contrapositiva da premissa I.",
      "tipo": "concluir"
     }
    ],
@@ -832,10 +824,10 @@
    "erradas": {
     "A": "As premissas não proíbem ninguém de ir: os três irem cumpre I e II e derruba \"Ceci e Peri não irão\".",
     "B": "Com os três indo, I e II valem e Ceci e Peri vão juntos; então \"se Ceci for, Peri não irá\" não se conclui.",
-    "C": "É o contrário do que vale: P → C e C → I dão P → I. Se Peri for, Iracema vai.",
+    "C": "Pela II, se Peri vai, Ceci vai; pela I, se Ceci vai, Iracema vai. Então, se Peri vai, Iracema vai: o contrário do que a frase afirma.",
     "E": "Com ninguém indo, I e II valem; nada obriga Peri e Iracema a irem."
    },
-   "armadilha": "Ler \"Ceci só vai se Iracema for\" como \"se Iracema for, Ceci vai\": a seta fica invertida.",
+   "armadilha": "Juntar as premissas numa cadeia (se Peri vai, Ceci vai; se Ceci vai, Iracema vai) e marcar a alternativa E, achando que Peri e Iracema vão; as premissas só dizem o que acontece se alguém for, não garantem que alguém vá.",
    "alerta": "",
    "essencial": {
     "pede": "A conclusão que decorre sempre das premissas I e II.",
@@ -851,15 +843,15 @@
   ],
   "quadro": [
    {
-    "linha": "Ceci só vai se Iracema for → C → I",
+    "linha": "I: se Ceci vai, então Iracema vai",
     "nota": "premissa I"
    },
    {
-    "linha": "Peri for → Ceci irá → P → C",
+    "linha": "II: se Peri vai, então Ceci vai",
     "nota": "premissa II"
    },
    {
-    "linha": "C → I ≡ não I → não C",
+    "linha": "se Iracema não vai, então Ceci não vai",
     "nota": "contrapositiva de I"
    }
   ],
@@ -873,7 +865,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pee798f47": {
   "n": "52",
@@ -916,32 +911,32 @@
     },
     {
      "faz": "Traduza os algarismos pelo quadro",
-     "conta": "3 → quimsa | 10 → chunca | 9 → iscun",
-     "porque": "O quadro do enunciado dá o nome de cada numeral de um a dez.",
+     "conta": "",
+     "porque": "Pelo quadro do enunciado: três é quimsa, dez é chunca e nove é iscun.",
      "tipo": "localizar"
     },
     {
      "faz": "Posicione cada parte em volta do chunca",
-     "conta": "3 × 10 → quimsa chunca | + 9 → chunca ... iscun → quimsa chunca iscun",
-     "porque": "O 3 vai antes do chunca porque multiplica; o 9 vai depois porque soma.",
+     "conta": "",
+     "porque": "O quimsa (3) vai antes do chunca porque multiplica o 10: quimsa chunca = 3 × 10. O iscun (9) vai depois do chunca porque soma: quimsa chunca iscun = 3 × 10 + 9.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "quimsa chunca iscun → alternativa A",
-     "porque": "É a única alternativa com o 3 antes do 10 e o 9 depois dele.",
+     "faz": "Confira lendo de volta",
+     "conta": "",
+     "porque": "Lida pelas regras, quimsa chunca iscun vale 3 × 10 + 9 = 39: é a alternativa A, a única com o 3 antes do chunca e o 9 depois.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — quimsa chunca iscun",
    "checagem": "Leia a resposta de volta pelas regras: quimsa chunca = 3 × 10 = 30; depois do chunca vem iscun, que soma 9: 30 + 9 = 39.",
    "erradas": {
-    "B": "B não confere: em quimsa iscun chunca os dois algarismos estão antes do 10, então os dois indicam multiplicação; não há nada somado depois do chunca para formar as 9 unidades.",
-    "C": "C não confere: em chunca quimsa iscun nada vem antes do 10, então não há multiplicação; a leitura é 10 + 3 + 9, longe de 39.",
-    "D": "D sai de inverter as regras: iscun chunca quimsa é 9 × 10 + 3 = 93, e não 39.",
-    "E": "E não confere: iscun e quinsa estão os dois antes do chunca, ou seja, os dois multiplicariam o 10, e ainda trazem o 9 no lugar das dezenas; além disso, a palavra do quadro para três é quimsa."
+    "B": "Em quimsa iscun chunca os dois algarismos vêm antes do chunca, e pela regra o que vem antes do 10 multiplica: não sobra nada depois do chunca para somar as 9 unidades. Em 39 = 3 × 10 + 9, o iscun (9) tem de vir depois do chunca.",
+    "C": "Em chunca quimsa iscun nada vem antes do chunca, então nada multiplica o 10: pelas regras, a leitura é 10 + 3 + 9 = 22, e não 39. Para ter 3 dezenas, o quimsa precisa vir antes do chunca.",
+    "D": "Troca os papéis dos algarismos: põe o 9 antes do chunca e o 3 depois. Pela regra, iscun chunca quimsa é 9 × 10 + 3 = 93, e não 39.",
+    "E": "Em iscun quinsa chunca os dois algarismos vêm antes do chunca, então nada é somado depois do 10, e o 9 aparece na frente, no lugar das dezenas. Além disso, no quadro três é quimsa, não quinsa."
    },
-   "armadilha": "A ordem importa: o algarismo das dezenas vem antes do chunca (multiplica) e o das unidades vem depois (soma).",
+   "armadilha": "Pôr o 9 antes do chunca e o 3 depois: iscun chunca quimsa vale 9 × 10 + 3 = 93 (alternativa D), e não 39.",
    "alerta": "",
    "essencial": {
     "pede": "O nome de 39 em quéchua.",
@@ -952,21 +947,13 @@
   "caminhos": [
    {
     "nome": "eliminação",
-    "ideia": "Só pode haver um algarismo antes de chunca (o 3) e um depois (o 9); isso derruba B, C, D e E de cara."
+    "ideia": "Só pode haver um algarismo antes de chunca (o 3) e um depois (o 9); isso derruba as alternativas B, C, D e E de cara."
    }
   ],
   "quadro": [
    {
     "linha": "39 = 3 × 10 + 9",
     "nota": "dezenas e unidades"
-   },
-   {
-    "linha": "3 × 10 = quimsa chunca",
-    "nota": "antes do 10: multiplica"
-   },
-   {
-    "linha": "quimsa chunca + 9 = quimsa chunca iscun",
-    "nota": "depois do 10: soma"
    }
   ],
   "visual": null,
@@ -979,7 +966,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P983d0cab": {
   "n": "28",
@@ -1020,32 +1010,26 @@
    "passos": [
     {
      "faz": "Separe raio e altura",
-     "conta": "d = 1,0 mm → r = 1,0/2 = 0,5 mm | h = 1,0 mm",
-     "porque": "A fórmula do volume usa o raio, e o texto dá o diâmetro. O raio é a metade dele.",
+     "conta": "r = 1,0/2 → r = 0,5 mm | h = 1,0 mm",
+     "porque": "A fórmula do volume usa o raio, e o texto dá o diâmetro, 1,0 mm. O raio é a metade dele; a altura também mede 1,0 mm.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o volume de um grânulo",
-     "conta": "V = π · r² · h → V = 3 · 0,5² · 1 → V = 3 · 0,25 · 1 = 0,75 mm³",
-     "porque": "Volume do cilindro é área da base (π·r²) vezes altura, com π = 3 como manda a prova.",
+     "conta": "V = π × r² × h → V = 3 × 0,5² × 1 → V = 3 × 0,25 × 1 → V = 0,75 mm³",
+     "porque": "Volume do cilindro é área da base (π × r²) vezes altura, com π = 3 como manda a prova.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pelos 6 mil grânulos",
-     "conta": "6 000 · 0,75 mm³ = 4 500 mm³",
+     "conta": "6 000 × 0,75 = 4 500 mm³",
      "porque": "Todos os grânulos são iguais, então o volume total é o de um vezes a quantidade.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta mm³ para m³",
-     "conta": "4 500 mm³ → 4500/10⁹ m³ → 4,5 × 10³ × 10⁻⁹ = 4,5 × 10⁻⁶ m³",
-     "porque": "Cada metro tem 1 000 mm, e o volume tem três dimensões: o fator é 1 000³ = 10⁹. Dividir por 10⁹ é subtrair 9 do expoente.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "4,5 × 10⁻⁶ m³ → alternativa D",
-     "porque": "A pergunta é o volume total em metros cúbicos, exatamente o que a conta deu.",
+     "conta": "V = 4500/10⁹ m³ → V = 4,5 × 10³ × 10⁻⁹ m³ → V = 4,5 × 10⁻⁶ m³",
+     "porque": "Cada metro tem 1 000 mm e o volume tem três dimensões: 1 m³ = 1 000³ mm³ = 10⁹ mm³, por isso divide-se por 10⁹. Escreva 4 500 = 4,5 × 1 000 = 4,5 × 10³; dividir por 10⁹ é subtrair 9 do expoente: 3 − 9 = −6. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1053,11 +1037,11 @@
    "checagem": "Converta antes de calcular: r = 0,5 × 10⁻³ m e h = 10⁻³ m. Um grânulo tem 3 × 0,25 × 10⁻⁶ × 10⁻³ = 0,75 × 10⁻⁹ m³; vezes 6 × 10³ dá 4,5 × 10⁻⁶ m³. Fecha.",
    "erradas": {
     "A": "1,0 × 10⁻⁶ m³ não confere: seriam 1 000 mm³ no total, ou 1/6 mm³ por grânulo, e um cilindro de raio 0,5 mm e altura 1 mm tem 0,75 mm³.",
-    "B": "1,5 × 10⁻⁶ m³ sai de usar a fórmula do cone, com o 1/3: 6 000 × 0,75 ÷ 3 = 1 500 mm³. O grânulo é cilindro, sem o 1/3.",
+    "B": "1,5 × 10⁻⁶ m³ sai de esquecer o π: 0,5² × 1 = 0,25 mm³ por grânulo, e 6 000 × 0,25 = 1 500 mm³. A base é um círculo, de área π × r².",
     "C": "3,0 × 10⁻⁶ m³ sai de tratar o grânulo como esfera de diâmetro 1 mm: 4/3 × 3 × 0,5³ = 0,5 mm³, e 6 000 × 0,5 = 3 000 mm³. O texto diz cilindro.",
-    "E": "6,0 × 10⁻⁶ m³ sai de trocar π·r² por d²: 1 × 1 × 1 = 1 mm³ por grânulo, 6 000 mm³ no total. Esse é o volume de um cubo de aresta 1 mm, maior que o cilindro."
+    "E": "6,0 × 10⁻⁶ m³ sai de trocar a base circular (π × r²) por um quadrado de lado 1 mm: 1 × 1 × 1 = 1 mm³ por grânulo, 6 000 mm³ no total. Esse é o volume de um cubo, maior que o cilindro."
    },
-   "armadilha": "O 1,0 mm é o diâmetro, não o raio, e de mm³ para m³ o fator é 10⁹, não 10³.",
+   "armadilha": "Tratar o grânulo como cubo de aresta 1 mm (1 mm³ cada) leva à alternativa E, 6,0 × 10⁻⁶ m³; a base é um círculo de raio 0,5 mm, então cada grânulo tem 3 × 0,5² × 1 = 0,75 mm³.",
    "alerta": "",
    "essencial": {
     "pede": "O volume total dos 6 mil grânulos cilíndricos, em m³.",
@@ -1073,19 +1057,19 @@
   ],
   "quadro": [
    {
-    "linha": "r = 1,0/2 = 0,5 mm ; h = 1,0 mm",
+    "linha": "r = 1,0/2 → r = 0,5 mm | h = 1,0 mm",
     "nota": "raio é a metade do diâmetro"
    },
    {
-    "linha": "V = 3 · 0,5² · 1 = 0,75 mm³",
+    "linha": "V = π × r² × h → V = 3 × 0,5² × 1 → V = 3 × 0,25 × 1 → V = 0,75 mm³",
     "nota": "volume de um grânulo"
    },
    {
-    "linha": "6 000 · 0,75 = 4 500 mm³",
+    "linha": "6 000 × 0,75 = 4 500 mm³",
     "nota": "vezes os 6 mil grânulos"
    },
    {
-    "linha": "4500/10⁹ = 4,5 × 10⁻⁶ m³",
+    "linha": "V = 4500/10⁹ m³ → V = 4,5 × 10³ × 10⁻⁹ m³ → V = 4,5 × 10⁻⁶ m³",
     "nota": "1 m³ = 10⁹ mm³"
    }
   ],
@@ -1099,6 +1083,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

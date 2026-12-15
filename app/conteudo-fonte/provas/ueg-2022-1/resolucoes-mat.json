@@ -307,31 +307,31 @@
     {
      "faz": "Traduza a igualdade em logaritmo",
      "conta": "2^(−1/2) = √2/2 → log₂ (√2/2) = −1/2",
-     "porque": "O expoente da potência de 2 é exatamente o logaritmo na base 2 do resultado.",
+     "porque": "Logaritmo é o expoente: log₂ x = y quer dizer 2^y = x. Então o expoente da potência de 2 dada é o log na base 2 do resultado.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte o ponto",
      "conta": "x = √2/2 | y = log₂ (√2/2) = −1/2",
-     "porque": "O resultado da potência é o x do gráfico; o expoente é o y.",
+     "porque": "Num ponto (x, y) do gráfico de y = log₂ x, o x é o número de dentro do log (o resultado da potência) e o y é o log (o expoente).",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "(√2/2, −1/2) → alternativa C",
-     "porque": "É o par com x = √2/2 e y = −1/2.",
+     "conta": "(√2/2, −1/2)",
+     "porque": "É o par com x = √2/2 e y = −1/2: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — o ponto (√2/2, −1/2)",
    "checagem": "Ordem de grandeza: √2/2 ≈ 0,71 está entre 1/2 e 1, então log₂ dele está entre −1 e 0; −1/2 está nesse intervalo. Fecha.",
    "erradas": {
-    "A": "(1/2, −1/2) não confere: log₂ (1/2) = −1, não −1/2.",
-    "B": "(−1/2, √2/2) sai de trocar as coordenadas; além disso x negativo não está no domínio de log₂ x.",
-    "D": "(−√2/2, 1/2) não confere: x negativo não está no domínio de log₂ x.",
-    "E": "(√2/2, −√2/2) não confere: o y é o expoente −1/2, e −√2/2 ≈ −0,71 é outro número."
+    "A": "(1/2, −1/2) sai de achar que 2^(−1/2) vale 1/2, como se o expoente fosse −1. Mas 1/2 = 2^(−1), então log₂ (1/2) = −1; o x do ponto com y = −1/2 é 2^(−1/2) = √2/2.",
+    "B": "(−1/2, √2/2) sai de trocar as coordenadas: pôr o expoente no x e o resultado no y. Além disso, só existe logaritmo de número maior que 0 (condição de existência), e aqui x seria negativo.",
+    "D": "(−√2/2, 1/2) é o ponto certo com os dois sinais trocados. Mas só existe logaritmo de número maior que 0 (condição de existência), então o x de log₂ x não pode ser negativo; e o y é o expoente −1/2.",
+    "E": "(√2/2, −√2/2) acerta o x, mas põe no y o próprio √2/2 com sinal de menos. O y é o logaritmo, isto é, o expoente: 2^(−1/2) = √2/2 dá y = −1/2, e −√2/2 ≈ −0,71 é outro número."
    },
-   "armadilha": "Trocar x e y: o expoente da potência é o y (o log), e o resultado da potência é o x.",
+   "armadilha": "Trocar x e y: o expoente da potência é o y (o log), e o resultado da potência é o x. Quem troca chega a (−1/2, √2/2), alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "Um ponto do gráfico de y = log₂ x.",
@@ -347,20 +347,12 @@
   ],
   "quadro": [
    {
-    "linha": "2^(−1/2) = √2/2",
-    "nota": "dado da questão"
-   },
-   {
-    "linha": "log₂ (√2/2) = −1/2",
+    "linha": "2^(−1/2) = √2/2 → log₂ (√2/2) = −1/2",
     "nota": "logaritmo é o expoente"
    },
    {
-    "linha": "x = √2/2 | y = −1/2",
-    "nota": "resultado vira x; expoente vira y"
-   },
-   {
-    "linha": "ponto (√2/2, −1/2)",
-    "nota": "alternativa C"
+    "linha": "(√2/2, −1/2)",
+    "nota": "ponto do gráfico"
    }
   ],
   "visual": null,
@@ -373,7 +365,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb966a729": {
   "n": "24",
@@ -388,7 +383,7 @@
    "antes": {
     "texto": "O volume do cilindro é a área da base vezes a altura. O enunciado dá o diâmetro, e a fórmula pede o raio: esse é o primeiro cuidado. Depois converta m³ em litros e lembre que, se 1/6 vazou, sobraram 5/6.",
     "formulas": [
-     "V = π · r² · h",
+     "V = π × r² × h",
      "1 m³ = 1 000 L",
      "sobra = (1 − 1/6) do tanque = 5/6 do tanque"
     ],
@@ -415,48 +410,48 @@
    "passos": [
     {
      "faz": "Tire o raio do diâmetro",
-     "conta": "d = 1 m → r = 1/2 = 0,5 m",
-     "porque": "A fórmula do volume usa o raio, que é a metade do diâmetro.",
+     "conta": "r = 1/2 → r = 0,5 m",
+     "porque": "O enunciado dá 1 m de diâmetro e 3 m de altura. A fórmula do volume usa o raio, que é a metade do diâmetro.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume do tanque cheio",
-     "conta": "V = 3,14 · 0,5² · 3 → V = 3,14 · 0,25 · 3 → V = 2,355 m³",
-     "porque": "Área da base (π r²) vezes a altura de 3 m. As alternativas só fecham com π ≈ 3,14.",
+     "conta": "V = π × r² × h → V = 3,14 × 0,5² × 3 → V = 3,14 × 0,25 × 3 → V = 2,355 m³",
+     "porque": "Volume do cilindro: área da base (π × r²) vezes a altura de 3 m. A prova não dá π; as alternativas só fecham com π ≈ 3,14.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta para litros",
-     "conta": "2,355 m³ × 1 000 → 2 355 L",
+     "conta": "2,355 × 1000 = 2355 L",
      "porque": "Cada metro cúbico tem 1 000 litros, e a pergunta é em litros.",
      "tipo": "calcular"
     },
     {
      "faz": "Tome os 5/6 que sobraram",
-     "conta": "2 355 · 5/6 → 11775/6 → 1 962,5 L",
-     "porque": "Vazou 1/6, então restaram 1 − 1/6 = 5/6 do tanque.",
+     "conta": "2355 × 5/6 → 11775/6 → 1962,5 L",
+     "porque": "O enunciado diz que vazou 1/6 do tanque, então restaram 1 − 1/6 = 5/6.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "1 962,5 L → alternativa B",
-     "porque": "A pergunta é a água que restou, não a que vazou nem o tanque cheio.",
+     "conta": "",
+     "porque": "A pergunta é a água que restou, não a que vazou nem o tanque cheio: 1 962,5 L, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — aproximadamente 1 962,5 litros",
-   "checagem": "Calcule o que vazou e subtraia: 2 355 ÷ 6 = 392,5 L vazaram, e 2 355 − 392,5 = 1 962,5 L. Fecha.",
+   "checagem": "Calcule o que vazou e subtraia: 2 355/6 = 392,5 L vazaram, e 2 355 − 392,5 = 1 962,5 L. Fecha.",
    "erradas": {
-    "A": "1 826 não confere: 1 826 ÷ 2 355 ≈ 0,775 do tanque, e o que sobrou é 5/6 ≈ 0,833.",
-    "C": "2 034 não confere: 2 034 ÷ 2 355 ≈ 0,864 do tanque, mais que os 5/6 que sobraram.",
-    "D": "2 355 sai de parar no volume do tanque cheio: 3,14 · 0,25 · 3 = 2,355 m³ = 2 355 L, sem tirar o 1/6 que vazou.",
-    "E": "2 186,5 não confere: 2 186,5 ÷ 2 355 ≈ 0,928 do tanque, longe dos 5/6 ≈ 0,833."
+    "A": "1 826 não confere: 1 826/2 355 ≈ 0,775 do tanque, e o que sobrou é 5/6 ≈ 0,833.",
+    "C": "2 034 não confere: 2 034/2 355 ≈ 0,864 do tanque, mais que os 5/6 ≈ 0,833 que sobraram.",
+    "D": "2 355 sai de parar no volume do tanque cheio: 3,14 × 0,25 × 3 = 2,355 m³ = 2 355 L, sem tirar o 1/6 que vazou.",
+    "E": "2 186,5 não confere: 2 186,5/2 355 ≈ 0,928 do tanque, longe dos 5/6 ≈ 0,833."
    },
-   "armadilha": "O enunciado dá o diâmetro de 1 m; usar 1 m como raio quadruplica o volume.",
+   "armadilha": "Parar no volume do tanque cheio: 2 355 L, a alternativa D. Vazou 1/6, e a pergunta é o que restou: 5/6 de 2 355 = 1 962,5 L.",
    "alerta": "A prova não informa o valor de π; as alternativas foram calculadas com π ≈ 3,14. Com o π exato o resultado é cerca de 1 963,5 L, por isso o comando diz \"aproximadamente\".",
    "essencial": {
     "pede": "Quantos litros sobraram no tanque depois de vazar 1/6 da água.",
-    "chave": "V = 3,14 · 0,5² · 3 = 2,355 m³ = 2 355 L, e 5/6 disso dá 1 962,5 L.",
+    "chave": "V = 3,14 × 0,5² × 3 = 2,355 m³ = 2 355 L, e 5/6 disso dá 1 962,5 L.",
     "cuidado": "Use o raio (metade do diâmetro) e responda o que restou, não o volume cheio."
    }
   },
@@ -468,23 +463,19 @@
   ],
   "quadro": [
    {
-    "linha": "r = 1/2 = 0,5 m",
+    "linha": "r = 1/2 → r = 0,5 m",
     "nota": "diâmetro dividido por 2"
    },
    {
-    "linha": "V = 3,14 · 0,5² · 3",
-    "nota": "fórmula do cilindro"
+    "linha": "V = π × r² × h → V = 3,14 × 0,5² × 3 → V = 3,14 × 0,25 × 3 → V = 2,355 m³",
+    "nota": "volume do cilindro"
    },
    {
-    "linha": "V = 3,14 · 0,25 · 3 = 2,355 m³",
-    "nota": "eleva o raio ao quadrado e multiplica"
+    "linha": "2,355 × 1000 = 2355 L",
+    "nota": "1 m³ = 1 000 L"
    },
    {
-    "linha": "2,355 m³ = 2 355 L",
-    "nota": "multiplica por 1 000"
-   },
-   {
-    "linha": "2 355 · 5/6 = 1 962,5 L",
+    "linha": "2355 × 5/6 → 11775/6 → 1962,5 L",
     "nota": "sobram 5/6 do tanque"
    }
   ],
@@ -498,7 +489,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5033289f": {
   "n": "20",
@@ -537,19 +531,13 @@
     {
      "faz": "Escolha os três em sequência",
      "conta": "10 × 9 × 8 = 720",
-     "porque": "O 1º sai entre 10, o 2º entre 9 e o 3º entre 8.",
+     "porque": "O 1º sai entre 10, o 2º entre os 9 que sobram e o 3º entre os 8 restantes.",
      "tipo": "calcular"
     },
     {
      "faz": "Desconte as ordens dos três",
      "conta": "720/6 = 120",
-     "porque": "Cada equipe aparece em 3! = 6 ordens na conta anterior.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "120 composições → alternativa B",
-     "porque": "É o número de equipes diferentes.",
+     "porque": "Cada equipe aparece em 3! = 3 × 2 × 1 = 6 ordens na conta anterior (3 jeitos para o primeiro, 2 para o segundo, 1 para o último): 120 equipes, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -561,7 +549,7 @@
     "D": "100 não confere: 100 × 6 = 600 sequências, menos que as 720 que existem.",
     "E": "90 sai de contar só os dois primeiros escolhidos em ordem: 10 × 9 = 90, esquecendo o terceiro paramédico."
    },
-   "armadilha": "A ordem dos três paramédicos não muda a equipe: é preciso dividir as 720 sequências por 3! = 6.",
+   "armadilha": "Parar a escolha em sequência no segundo paramédico: 10 × 9 = 90, alternativa E. Saem 3 paramédicos, e a ordem não importa: (10 × 9 × 8)/6 = 120.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas equipes diferentes de 3 paramédicos saem de 10.",
@@ -595,7 +583,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P3b8cfc68": {
   "n": "26",
@@ -628,26 +620,20 @@
    "passos": [
     {
      "faz": "Conte os números possíveis",
-     "conta": "3! = 3 · 2 · 1 = 6",
-     "porque": "Cada ordem de retirada das fichas 5, 7 e 8 forma um número diferente.",
+     "conta": "3! = 3 × 2 × 1 = 6",
+     "porque": "A 1ª ficha pode ser qualquer uma das 3; a 2ª, uma das 2 que sobram; a 3ª, a última. Esse produto se escreve 3! (fatorial de 3), e cada ordem forma um número diferente.",
      "tipo": "calcular"
     },
     {
-     "faz": "Liste os que terminam em 5",
-     "conta": "785 | 875 → 2 números",
-     "porque": "Com o 5 fixo nas unidades, as fichas 7 e 8 trocam de lugar: 2 ordens.",
+     "faz": "Liste os múltiplos de 5",
+     "conta": "785 | 875",
+     "porque": "Múltiplo de 5 é número que termina em 0 ou 5; aqui só a ficha 5 serve, nas unidades. Com o 5 fixo no fim, 7 e 8 trocam de lugar: 2 números.",
      "tipo": "localizar"
     },
     {
      "faz": "Divida e arredonde",
      "conta": "2/6 = 1/3 ≈ 0,333 = 33,3 % ≈ 33 %",
-     "porque": "Dois casos favoráveis em seis; o enunciado pede o valor aproximado.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "≈ 33 % → alternativa B",
-     "porque": "É a chance aproximada de o número ser múltiplo de 5.",
+     "porque": "Chance = favoráveis/possíveis: 2 números em 6. O enunciado pede o valor aproximado: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -655,11 +641,11 @@
    "checagem": "Olhe só a última ficha: ela é qualquer uma das três com a mesma chance, e só a ficha 5 serve; 1/3 ≈ 33 %.",
    "erradas": {
     "A": "16,7 % sai de contar um número só entre os seis: 1/6 ≈ 16,7 %. São dois números terminados em 5 (785 e 875).",
-    "C": "50 % não confere: seriam 3 dos 6 números terminados em 5, mas só 785 e 875 terminam em 5.",
+    "C": "50 % não confere: seriam 3 dos 6 números terminados em 5. O engano que chega perto é achar que \"termina em 5 ou não\" são dois casos com a mesma chance; mas a ficha do fim é uma de 3, e só a 5 serve: 1/3.",
     "D": "66,7 % sai do evento contrário: 4/6, a chance de o número NÃO ser múltiplo de 5.",
     "E": "83,3 % sai de 1 − 1/6 = 5/6, o complementar de um único número; ele não responde à pergunta."
    },
-   "armadilha": "Múltiplo de 5 depende só da última ficha, e há duas ordens com o 5 no fim, não uma.",
+   "armadilha": "Múltiplo de 5 depende só da última ficha, e há dois números com o 5 no fim (785 e 875). Quem conta um só chega a 1/6 ≈ 16,7 %, a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de o número formado pelas fichas 5, 7 e 8 ser múltiplo de 5.",
@@ -675,15 +661,15 @@
   ],
   "quadro": [
    {
-    "linha": "3! = 6",
+    "linha": "3! = 3 × 2 × 1 = 6",
     "nota": "números possíveis"
    },
    {
-    "linha": "_ _ 5: 2! = 2",
+    "linha": "785 | 875",
     "nota": "5 fixo nas unidades"
    },
    {
-    "linha": "2/6 = 1/3 ≈ 33 %",
+    "linha": "2/6 = 1/3 ≈ 0,333 = 33,3 % ≈ 33 %",
     "nota": "probabilidade aproximada"
    }
   ],
@@ -697,7 +683,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1d4807bb": {
   "n": "22",
@@ -713,7 +702,7 @@
     "texto": "Os números pretos no topo de cada barra são a produção total de cada estado, em milhões de toneladas; os percentuais verdes são outra coisa (vendas já feitas) e não entram. Leia o valor de Mato Grosso, 34,9, e teste cada alternativa com uma conta.",
     "formulas": [
      "\"k vezes maior que x\" (como a banca usa) = k × x",
-     "média = soma ÷ quantidade"
+     "média = soma/quantidade"
     ],
     "simbolos": [
      [
@@ -742,26 +731,26 @@
     },
     {
      "faz": "Compare MT com 11 vezes a média",
-     "conta": "11 × 3,025 ≈ 33,3 | 34,9 ÷ 3,025 ≈ 11,5",
+     "conta": "11 × 3,025 ≈ 33,3 | 34,9/3,025 ≈ 11,5",
      "porque": "34,9 está perto de 33,3: MT produz cerca de 11 vezes a média dos quatro.",
      "tipo": "comparar"
     },
     {
      "faz": "Descarte as outras e conclua",
-     "conta": "BA: 34,9 ÷ 5,6 ≈ 6,2 | PR: 34,9 ÷ 20,7 ≈ 1,7 | RS + MG = 26 → alternativa E",
-     "porque": "Nenhuma outra comparação chega perto do valor de MT.",
+     "conta": "BA: 34,9/5,6 ≈ 6,2 | PR: 34,9/20,7 ≈ 1,7 | RS + MG: 19,7 + 6,3 = 26 | média de GO, RS e SP: (13,4 + 19,7 + 3,8)/3 ≈ 12,3",
+     "porque": "Valores do topo das barras: BA 5,6, PR 20,7, RS 19,7, MG 6,3, GO 13,4 e SP 3,8. Nenhuma conta dá 5 vezes, 3 vezes nem 34,9: só a comparação da alternativa E chega perto.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — cerca de onze vezes a média da produção de SC, MA, PI e TO",
-   "checagem": "De trás para a frente: 34,9 ÷ 11 ≈ 3,2, e os quatro estados pequenos ficam entre 2,6 e 3,5; a média deles (3,03) está perto. Já 34,9 ÷ 5 ≈ 7 e 34,9 ÷ 3 ≈ 11,6 não lembram BA (5,6) nem PR (20,7).",
+   "checagem": "De trás para a frente: 34,9/11 ≈ 3,2, e os quatro estados pequenos ficam entre 2,6 e 3,5; a média deles (3,03) está perto. Já 34,9/5 ≈ 7 e 34,9/3 ≈ 11,6 não lembram BA (5,6) nem PR (20,7).",
    "erradas": {
-    "A": "A não confere: 5 × 5,6 = 28 para a Bahia, bem abaixo de 34,9; MT produz cerca de 6,2 vezes a Bahia.",
-    "B": "B não confere: 3 × 20,7 = 62,1, quase o dobro de 34,9; MT produz cerca de 1,7 vez o Paraná.",
-    "C": "C não confere: RS + MG = 19,7 + 6,3 = 26, não 34,9.",
-    "D": "D não confere: a média de GO, RS e SP é (13,4 + 19,7 + 3,8)/3 ≈ 12,3; somados dão 36,9, que também não é 34,9."
+    "A": "Mato Grosso produz 34,9 e a Bahia, 5,6: 34,9/5,6 ≈ 6,2 vezes, não 5. Cinco vezes a Bahia daria 5 × 5,6 = 28.",
+    "B": "34,9/20,7 ≈ 1,7 vez o Paraná; três vezes daria 3 × 20,7 = 62,1, quase o dobro de 34,9.",
+    "C": "Rio Grande do Sul e Minas Gerais juntos dão 19,7 + 6,3 = 26, bem abaixo dos 34,9 de Mato Grosso.",
+    "D": "A média de Goiás, Rio Grande do Sul e São Paulo é (13,4 + 19,7 + 3,8)/3 = 36,9/3 = 12,3, cerca de um terço dos 34,9 de Mato Grosso; só a soma dos três, 36,9, fica perto."
    },
-   "armadilha": "Os percentuais dentro das barras não são produção: use só os números pretos do topo.",
+   "armadilha": "Na alternativa D, o \"juntos\" convida a somar Goiás, Rio Grande do Sul e São Paulo: 13,4 + 19,7 + 3,8 = 36,9, perto de 34,9. Mas ela fala da média, 36,9/3 = 12,3.",
    "alerta": "A banca usa \"onze vezes maior que\" no sentido de \"onze vezes o valor de\", e o \"aproximadamente\" cobre a razão real de cerca de 11,5.",
    "essencial": {
     "pede": "Qual comparação descreve a produção de MT.",
@@ -777,19 +766,15 @@
   ],
   "quadro": [
    {
-    "linha": "2,7 + 3,3 + 2,6 + 3,5 = 12,1",
-    "nota": "soma dos quatro estados"
-   },
-   {
-    "linha": "12,1/4 = 3,025",
-    "nota": "média"
+    "linha": "(2,7 + 3,3 + 2,6 + 3,5)/4 = 12,1/4 = 3,025",
+    "nota": "média dos quatro estados"
    },
    {
     "linha": "11 × 3,025 ≈ 33,3",
     "nota": "onze vezes a média"
    },
    {
-    "linha": "34,9 ÷ 3,025 ≈ 11,5",
+    "linha": "34,9/3,025 ≈ 11,5",
     "nota": "razão real, perto de 11"
    }
   ],
@@ -803,7 +788,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa41be14d": {
   "n": "19",
@@ -818,7 +806,7 @@
    "antes": {
     "texto": "O divisor h(x) tem grau 2, então o resto tem grau no máximo 1: é da forma mx + n. O método da chave resolve em três rodadas: em cada uma, divida o termo de maior grau do que sobrou por 2x², multiplique h(x) pelo resultado e subtraia. O cuidado é com os sinais na subtração.",
     "formulas": [
-     "p(x) = h(x) · q(x) + r(x), com grau de r menor que o grau de h"
+     "p(x) = h(x) × q(x) + r(x), com grau de r menor que o grau de h"
     ],
     "simbolos": [
      [
@@ -843,38 +831,38 @@
    "passos": [
     {
      "faz": "Tire o primeiro termo do quociente",
-     "conta": "2x⁴ ÷ 2x² = x² → p(x) − x² · h(x) → −6x³ − 10x² + 10x − 1",
-     "porque": "x² · h(x) = 2x⁴ + 4x³ − 3x². Subtraindo: −2x³ − 4x³ = −6x³ e −13x² + 3x² = −10x².",
+     "conta": "2x⁴/2x² = x² | x² × (2x² + 4x − 3) = 2x⁴ + 4x³ − 3x² | (2x⁴ − 2x³ − 13x² + 10x − 1) − (2x⁴ + 4x³ − 3x²) = −6x³ − 10x² + 10x − 1",
+     "porque": "Divida p(x) = 2x⁴ − 2x³ − 13x² + 10x − 1 por h(x) = 2x² + 4x − 3 pelo método da chave: o termo de maior grau do que sobrou (2x⁴) dividido pelo de maior grau de h(x) (2x²) dá o termo do quociente; multiplique h(x) por ele e subtraia, trocando todos os sinais: −2x³ − 4x³ = −6x³ e −13x² + 3x² = −10x².",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o segundo termo do quociente",
-     "conta": "−6x³ ÷ 2x² = −3x → (−6x³ − 10x² + 10x − 1) − (−3x) · h(x) → 2x² + x − 1",
-     "porque": "(−3x) · h(x) = −6x³ − 12x² + 9x. Subtraindo: −10x² + 12x² = 2x² e 10x − 9x = x.",
+     "conta": "−6x³/2x² = −3x | (−3x) × (2x² + 4x − 3) = −6x³ − 12x² + 9x | (−6x³ − 10x² + 10x − 1) − (−6x³ − 12x² + 9x) = 2x² + x − 1",
+     "porque": "Repita com o que sobrou. Subtraindo, os sinais trocam: −10x² + 12x² = 2x² e 10x − 9x = x.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o terceiro termo e chegue ao resto",
-     "conta": "2x² ÷ 2x² = 1 → (2x² + x − 1) − (2x² + 4x − 3) → −3x + 2",
-     "porque": "O que sobrou tem grau 1, menor que o de h(x): a divisão acabou. x − 4x = −3x e −1 − (−3) = 2.",
+     "conta": "2x²/2x² = 1 | 1 × (2x² + 4x − 3) = 2x² + 4x − 3 | (2x² + x − 1) − (2x² + 4x − 3) = −3x + 2",
+     "porque": "O que sobrou tem grau 1, menor que o de h(x): a divisão acabou. x − 4x = −3x e −1 − (−3) = −1 + 3 = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o resto à alternativa",
-     "conta": "q(x) = x² − 3x + 1 | r(x) = −3x + 2 → alternativa E",
-     "porque": "A pergunta é só o resto, não o quociente.",
+     "conta": "",
+     "porque": "A pergunta é só o resto, r(x) = −3x + 2, alternativa E; o quociente x² − 3x + 1 não entra.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — r(x) = −3x + 2",
-   "checagem": "Faça a prova real: (2x² + 4x − 3)(x² − 3x + 1) = 2x⁴ − 2x³ − 13x² + 13x − 3; somando −3x + 2, sai 2x⁴ − 2x³ − 13x² + 10x − 1, que é p(x).",
+   "checagem": "Faça a prova real: (2x² + 4x − 3)(x² − 3x + 1) = 2x⁴ − 2x³ − 13x² + 13x − 3, e somando −3x + 2 sai 2x⁴ − 2x³ − 13x² + 10x − 1, que é p(x).",
    "erradas": {
-    "A": "−3x + 4 não confere: h(x) · q(x) tem termo constante −3, e −3 + 4 = 1, não o −1 de p(x).",
-    "B": "−3x + 3 não confere: o termo constante ficaria −3 + 3 = 0, e p(x) termina em −1.",
-    "C": "−4x + 2 não confere: h(x) · q(x) tem 13x; 13x − 4x = 9x, e p(x) tem 10x.",
-    "D": "4x + 2 não confere: 13x + 4x = 17x, e não os 10x de p(x)."
+    "A": "Pela prova real, h(x) × q(x) = 2x⁴ − 2x³ − 13x² + 13x − 3. Com o resto −3x + 4, o termo constante ficaria −3 + 4 = 1, e p(x) termina em −1.",
+    "B": "−3x + 3 sai de esquecer o −1 de p(x) na última rodada: 0 − (−3) = 3. Com ele, −1 − (−3) = −1 + 3 = 2.",
+    "C": "Pela prova real, h(x) × q(x) tem 13x; com o resto −4x + 2, ficaria 13x − 4x = 9x, e p(x) tem 10x.",
+    "D": "Pela prova real, h(x) × q(x) tem 13x; com o resto 4x + 2, ficaria 13x + 4x = 17x, e p(x) tem 10x."
    },
-   "armadilha": "Na subtração de cada rodada, todos os sinais do produto se invertem: −1 − (−3) dá +2, não −4.",
+   "armadilha": "Esquecer de descer o −1 de p(x) para a última rodada: a conta vira 0 − (−3) = 3 e o resto sai −3x + 3, alternativa B. Com o −1, fica −1 − (−3) = 2 e o resto é −3x + 2.",
    "alerta": "",
    "essencial": {
     "pede": "O resto da divisão de p(x) por h(x) = 2x² + 4x − 3.",
@@ -890,16 +878,16 @@
   ],
   "quadro": [
    {
-    "linha": "2x⁴ − 2x³ − 13x² + 10x − 1 − (2x⁴ + 4x³ − 3x²) = −6x³ − 10x² + 10x − 1",
+    "linha": "2x⁴/2x² = x² | x² × (2x² + 4x − 3) = 2x⁴ + 4x³ − 3x² | (2x⁴ − 2x³ − 13x² + 10x − 1) − (2x⁴ + 4x³ − 3x²) = −6x³ − 10x² + 10x − 1",
     "nota": "1ª rodada: quociente x²"
    },
    {
-    "linha": "−6x³ − 10x² + 10x − 1 − (−6x³ − 12x² + 9x) = 2x² + x − 1",
+    "linha": "−6x³/2x² = −3x | (−3x) × (2x² + 4x − 3) = −6x³ − 12x² + 9x | (−6x³ − 10x² + 10x − 1) − (−6x³ − 12x² + 9x) = 2x² + x − 1",
     "nota": "2ª rodada: quociente −3x"
    },
    {
-    "linha": "2x² + x − 1 − (2x² + 4x − 3) = −3x + 2",
-    "nota": "3ª rodada: quociente 1; sobra o resto"
+    "linha": "2x²/2x² = 1 | 1 × (2x² + 4x − 3) = 2x² + 4x − 3 | (2x² + x − 1) − (2x² + 4x − 3) = −3x + 2",
+    "nota": "3ª rodada: sobra o resto"
    }
   ],
   "visual": null,
@@ -912,7 +900,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8a37c896": {
   "n": "21",
@@ -927,7 +918,7 @@
    "antes": {
     "texto": "Na circunferência de raio 1, um arco de θ rad tem comprimento θ, então a posição de cada ponto é um arco. Tire as voltas inteiras (múltiplos de 2π) para saber onde cada ponto parou. O sentido horário é o negativo: andar 7π/6 no sentido horário leva ao mesmo lugar que andar 2π − 7π/6 no anti-horário.",
     "formulas": [
-     "arco reduzido = arco − k · 2π",
+     "arco reduzido = arco − k × 2π",
      "sentido horário: posição = −arco",
      "−θ e 2π − θ marcam o mesmo ponto"
     ],
@@ -947,37 +938,37 @@
     {
      "faz": "Reduza o percurso anti-horário",
      "conta": "14π/3 − 4π → 14π/3 − 12π/3 → 2π/3",
-     "porque": "4π são duas voltas completas; o primeiro ponto para no arco 2π/3 = 4π/6.",
+     "porque": "Na circunferência de raio 1, o comprimento do arco é igual ao ângulo em rad, então andar 14π/3 é girar 14π/3. 4π são duas voltas completas (2π cada); o primeiro ponto para no arco 2π/3 = 4π/6.",
      "tipo": "calcular"
     },
     {
      "faz": "Reduza o percurso horário",
-     "conta": "43π/6 − 6π → 43π/6 − 36π/6 → 7π/6 (horário)",
+     "conta": "43π/6 − 6π → 43π/6 − 36π/6 → 7π/6",
      "porque": "6π são três voltas; sobram 7π/6 andados no sentido horário.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta para o sentido anti-horário",
-     "conta": "−7π/6 → 2π − 7π/6 → 5π/6",
-     "porque": "Andar 7π/6 no horário é parar no mesmo ponto do arco 5π/6 medido no sentido anti-horário.",
+     "conta": "−7π/6 + 2π → −7π/6 + 12π/6 → 5π/6",
+     "porque": "O horário é o sentido negativo: parar a 7π/6 no horário é estar no arco −7π/6. Somar uma volta inteira (2π) leva ao mesmo ponto, que é o arco 5π/6 no sentido anti-horário.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare as posições finais",
-     "conta": "5π/6 − 4π/6 → π/6",
+     "conta": "5π/6 − 4π/6 = π/6",
      "porque": "Os pontos param em 4π/6 e 5π/6, vizinhos no ciclo, separados por π/6. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — π/6 rad",
-   "checagem": "Em graus: 14π/3 = 840° = 2 · 360° + 120°, e 43π/6 = 1290° = 3 · 360° + 210° no sentido horário, que é o ponto de 150°. Entre 120° e 150° há 30° = π/6.",
+   "checagem": "Em graus: 14π/3 = 840° = 2 × 360° + 120°, e 43π/6 = 1290° = 3 × 360° + 210° no sentido horário, que é o ponto de 150°. Entre 120° e 150° há 30° = π/6.",
    "erradas": {
-    "B": "B não confere: os pontos param em 4π/6 e 5π/6; a distância entre eles é π/6, metade de π/3.",
-    "C": "C não confere: todos os percursos são múltiplos de π/6 (14π/3 = 28π/6 e 43π/6), então a distância também é; π/4 não é múltiplo de π/6.",
-    "D": "D sai de ignorar o sentido horário e marcar o segundo ponto em 7π/6 no anti-horário: 7π/6 − 2π/3 = 7π/6 − 4π/6 = π/2.",
-    "E": "E sai de olhar só o primeiro ponto: 2π/3 é a distância dele até o ponto de partida, não até o outro ponto."
+    "B": "π/3 não confere: os pontos param em 4π/6 e 5π/6, e 5π/6 − 4π/6 = π/6.",
+    "C": "π/4 não confere: os pontos param em 4π/6 e 5π/6, e 5π/6 − 4π/6 = π/6.",
+    "D": "π/2 sai de ignorar o sentido horário e marcar o segundo ponto em 7π/6 no anti-horário: 7π/6 − 4π/6 = 3π/6 = π/2.",
+    "E": "2π/3 sai de olhar só o primeiro ponto: 2π/3 é a distância dele até o ponto de partida, não até o outro ponto."
    },
-   "armadilha": "O segundo ponto anda no sentido horário: 7π/6 horário é o ponto 5π/6, não o ponto 7π/6.",
+   "armadilha": "O segundo ponto anda no sentido horário: 7π/6 horário é o ponto 5π/6. Marcá-lo em 7π/6 dá 7π/6 − 4π/6 = π/2, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "A distância, em rad, entre os dois pontos depois dos percursos.",
@@ -993,15 +984,15 @@
   ],
   "quadro": [
    {
-    "linha": "14π/3 − 4π = 2π/3",
+    "linha": "2π/3",
     "nota": "duas voltas a menos (anti-horário)"
    },
    {
-    "linha": "43π/6 − 6π = 7π/6",
+    "linha": "7π/6",
     "nota": "três voltas a menos (horário)"
    },
    {
-    "linha": "2π − 7π/6 = 5π/6",
+    "linha": "5π/6",
     "nota": "horário convertido para anti-horário"
    },
    {
@@ -1019,7 +1010,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7bf0c14d": {
   "n": "25",
@@ -1063,19 +1057,19 @@
     {
      "faz": "Calcule as diferenças de y",
      "conta": "yB − yC = 2 − (−1) = 3 | yC − yA = −1 − 1 = −2 | yA − yB = 1 − 2 = −1",
-     "porque": "Cada x é multiplicado pela diferença dos y dos outros dois vértices, em ordem circular.",
+     "porque": "Fórmula da área pelas coordenadas: cada x é multiplicado pela diferença dos y dos outros dois vértices, em ordem circular (A, B, C e de volta a A); a soma, chamada determinante, vale o dobro da área, com sinal (vem de somar e subtrair os trapézios entre cada lado e o eixo x).",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o determinante",
-     "conta": "D = (−3) · 3 + 1 · (−2) + 0 · (−1) → D = −9 − 2 + 0 = −11",
-     "porque": "O termo de C some porque xC = 0.",
+     "conta": "D = (−3) × 3 + 1 × (−2) + 0 × (−1) → D = −9 − 2 + 0 = −11",
+     "porque": "xA = −3 vai com a diferença 3, xB = 1 com −2 e xC = 0 com −1; o termo de C some porque xC = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o módulo e divida por 2",
-     "conta": "área = |−11|/2 = 11/2 = 5,5 km² → alternativa E",
-     "porque": "O sinal negativo só diz que os vértices foram percorridos no sentido horário; a área é 5,5 km².",
+     "conta": "área = |−11|/2 = 11/2 = 5,5",
+     "porque": "O sinal negativo só diz que os vértices foram percorridos no sentido horário (o dos ponteiros do relógio); a área é 5,5 km², alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1084,10 +1078,10 @@
    "erradas": {
     "A": "15,2 km² não confere: o triângulo cabe num retângulo de 4 km × 3 km = 12 km², então a área tem de ser menor que 12.",
     "B": "12,5 km² não confere: também passa dos 12 km² do retângulo que contém o triângulo.",
-    "C": "10,3 km² não confere: o determinante vale −11, e |−11|/2 = 5,5; nem esquecendo a divisão por 2 (dá 11) chega a 10,3.",
+    "C": "10,3 km² fica perto de 11, o valor de |−11| sem dividir por 2; mas o determinante vale o dobro da área, e a área é 11/2 = 5,5 km².",
     "D": "8,6 km² não confere: o retângulo de 12 km² menos os três cantos (2 + 1,5 + 3 = 6,5) dá 5,5, não 8,6."
    },
-   "armadilha": "O determinante dá −11: é preciso tirar o sinal e dividir por 2.",
+   "armadilha": "Parar no determinante: |−11| = 11 é o dobro da área; sem dividir por 2, o valor mais próximo é 10,3 km² (alternativa C). A área é 11/2 = 5,5 km².",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo de vértices A(−3, 1), B(1, 2) e C(0, −1), em km².",
@@ -1103,20 +1097,16 @@
   ],
   "quadro": [
    {
-    "linha": "D = (−3)(2 + 1) + 1(−1 − 1) + 0(1 − 2)",
-    "nota": "monta o determinante"
+    "linha": "yB − yC = 2 − (−1) = 3 | yC − yA = −1 − 1 = −2 | yA − yB = 1 − 2 = −1",
+    "nota": "diferenças de y"
    },
    {
-    "linha": "D = −9 − 2 + 0 = −11",
-    "nota": "efetua"
+    "linha": "D = (−3) × 3 + 1 × (−2) + 0 × (−1) → D = −9 − 2 + 0 = −11",
+    "nota": "determinante"
    },
    {
-    "linha": "área = |−11|/2 = 11/2",
+    "linha": "área = |−11|/2 = 11/2 = 5,5",
     "nota": "módulo e metade"
-   },
-   {
-    "linha": "área = 5,5 km²",
-    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -1129,6 +1119,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

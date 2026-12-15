@@ -19,33 +19,39 @@
    "pista": "Preencha o diagrama de dentro para fora, começando pelos 3 que gostam dos três.",
    "passos": [
     {
-     "faz": "Centro",
+     "faz": "Comece pelo centro do diagrama",
      "conta": "F ∩ V ∩ B = 3",
-     "porque": "Dado.",
+     "porque": "Desenhe três círculos que se cruzam: F (futebol), V (vôlei) e B (basquete); cada região é um grupo sem repetição. Os 3 que gostam dos três esportes (enunciado) ficam no centro, a parte comum aos três círculos.",
      "tipo": "calcular"
     },
     {
-     "faz": "F e V sem B",
+     "faz": "Separe futebol e vôlei sem basquete",
      "conta": "13 − 3 = 10",
-     "porque": "Tira o centro.",
+     "porque": "Os 13 que gostam de futebol e vôlei (enunciado) incluem os 3 que gostam também de basquete.",
      "tipo": "calcular"
     },
     {
-     "faz": "Só vôlei",
+     "faz": "Ache só vôlei",
      "conta": "27 − 10 − 3 = 14",
-     "porque": "Sem outras interseções com B.",
+     "porque": "Dos 27 de vôlei, tire os que também gostam de futebol (10 + 3). O enunciado não dá ninguém com vôlei e basquete fora do centro: a leitura oficial considera essa região vazia.",
      "tipo": "calcular"
     },
     {
-     "faz": "Total",
-     "conta": "só F: 19 − 13 = 6; só B: 12 − 3 = 9; total 6 + 14 + 9 + 10 + 3 = 42",
-     "porque": "Soma das regiões.",
+     "faz": "Ache só futebol e só basquete",
+     "conta": "19 − 13 = 6 | 12 − 3 = 9",
+     "porque": "Só futebol: tire dos 19 os 13 que também gostam de vôlei. Só basquete: tire dos 12 os 3 do centro (mesma leitura).",
      "tipo": "calcular"
     },
     {
-     "faz": "Probabilidade",
-     "conta": "14/42 = 1/3 ≈ 33% → alternativa A",
-     "porque": "Só vôlei sobre o total.",
+     "faz": "Some as regiões",
+     "conta": "6 + 14 + 9 + 10 + 3 = 42",
+     "porque": "As cinco regiões não se sobrepõem e cobrem o grupo todo: são 42 jovens.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a probabilidade",
+     "conta": "14/42 = 1/3 ≈ 33%",
+     "porque": "Todo jovem tem a mesma chance: casos favoráveis (só vôlei) sobre o total. 1/3 = 0,333..., cerca de 33 em cada 100: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -53,11 +59,11 @@
    "checagem": "Pela inclusão e exclusão: n(F ∪ V ∪ B) = 19 + 27 + 12 − 13 − 3 − 3 + 3 = 42 (as interseções F ∩ B e V ∩ B valem 3). Só vôlei = 27 − 13 = 14. 14/42 = 33,3%. Confere.",
    "erradas": {
     "B": "35% ≈ 14/40 exigiria 40 jovens no grupo; o diagrama dá 42.",
-    "C": "37% de 42 seria cerca de 15,5 jovens; só vôlei são 14.",
-    "D": "43% de 42 seria cerca de 18 jovens; só vôlei são 27 − 13 = 14.",
+    "C": "37% não confere: 14 jovens de só vôlei dariam 37% com cerca de 38 no grupo, e o grupo tem 42. O engano que chega perto é esquecer de devolver os 3 do centro ao juntar os grupos (19 + 27 + 12 − 13 − 3 − 3 = 39) e fazer 14/39 ≈ 36%.",
+    "D": "43% não confere: daria 18 jovens de só vôlei em 42, e só vôlei são 27 − 10 − 3 = 14. O engano que chega perto é deixar os 3 do centro dentro de só vôlei (27 − 10 = 17) e fazer 17/42 ≈ 40%.",
     "E": "45% ≈ 19/42: dividiu os 19 que gostam de futebol pelo total, em vez dos 14 de só vôlei."
    },
-   "armadilha": "Fazer só vôlei = 27 − 13 + 3 ou dividir por 58 (19 + 27 + 12), somando pessoas repetidas.",
+   "armadilha": "Dividir os 19 de futebol pelo total dá 19/42 ≈ 45%, alternativa E; a pergunta é só vôlei, 14 de 42.",
    "alerta": "O enunciado não informa quantos gostam de futebol e basquete, nem de vôlei e basquete. O gabarito oficial (33%) supõe que essas interseções têm só os 3 que gostam dos três esportes.",
    "essencial": {
     "pede": "P(só vôlei).",
@@ -74,23 +80,27 @@
   "quadro": [
    {
     "linha": "F ∩ V ∩ B = 3",
-    "nota": "Centro"
+    "nota": "centro"
    },
    {
     "linha": "13 − 3 = 10",
-    "nota": "F e V sem B"
+    "nota": "futebol e vôlei sem basquete"
    },
    {
     "linha": "27 − 10 − 3 = 14",
-    "nota": "Só vôlei"
+    "nota": "só vôlei"
    },
    {
-    "linha": "só F: 19 − 13 = 6; só B: 12 − 3 = 9; total 6 + 14 + 9 + 10 + 3 = 42",
-    "nota": "Total"
+    "linha": "19 − 13 = 6 | 12 − 3 = 9",
+    "nota": "só futebol | só basquete"
+   },
+   {
+    "linha": "6 + 14 + 9 + 10 + 3 = 42",
+    "nota": "total"
    },
    {
     "linha": "14/42 = 1/3 ≈ 33%",
-    "nota": "Probabilidade"
+    "nota": "probabilidade"
    }
   ],
   "visual": null,
@@ -103,7 +113,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0045"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5480d6be": {
   "n": "21",
@@ -461,20 +474,20 @@
     },
     {
      "faz": "Compare com as alternativas",
-     "conta": "p: y = −x/3 + 6 ; r: y = −5x/3 + 10 ; s: y = −x + 2 → alternativa E",
-     "porque": "Só a alternativa E traz as três equações.",
+     "conta": "p: y = −x/3 + 6 | r: y = −5x/3 + 10 | s: y = −x + 2",
+     "porque": "Só a alternativa E traz as três equações: é a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — p: y = −x/3 + 6; r: y = −5x/3 + 10; s: y = −x + 2",
    "checagem": "Substitua os pontos de encontro: em x = 3, p dá −1 + 6 = 5 e r dá −5 + 10 = 5 (as duas passam por (3, 5)); em x = 6, r dá −10 + 10 = 0; em x = 2, s dá −2 + 2 = 0. Tudo bate com o gráfico.",
    "erradas": {
-    "A": "A não confere: em p: y = x/3 + 6 a reta subiria, e no gráfico p desce de 6 para 5; r: y = −5x/3 passaria pela origem, e s: y = x − 2 cortaria o eixo y em −2.",
-    "B": "B não confere: p: y = −x + 3 corta o eixo y em 3, mas p começa em 6; r: y = −4x + 1 em x = 3 dá −11, e não 5.",
-    "C": "C não confere: p: y = −x/3 − 6 corta o eixo y em −6, e não em 6; s: y = x − 2 sobe e corta o eixo y em −2.",
-    "D": "D não confere: p: y = −x/6 + 3 corta o eixo y em 3, e não em 6; r: y = −4x + 1 em x = 3 dá −11, longe de 5."
+    "A": "Sai de trocar o sinal das inclinações de p e de s e esquecer o + 10 de r. Mas p: y = x/3 + 6 subiria, e no gráfico p desce de 6 para 5; r: y = −5x/3 passaria pela origem; s: y = x − 2 cortaria o eixo y em −2, e não em 2.",
+    "B": "Não confere: p: y = −x + 3 corta o eixo y em 3, mas p começa em 6; r: y = −4x + 1 em x = 3 dá −11, e não 5.",
+    "C": "Sai de errar sinais: r está certa, mas p: y = −x/3 − 6 corta o eixo y em −6, e não em 6; e s: y = x − 2 sobe e corta o eixo y em −2, quando s desce de 2 no eixo y até 2 no eixo x.",
+    "D": "Não confere: p: y = −x/6 + 3 corta o eixo y em 3, e não em 6; r: y = −4x + 1 em x = 3 dá −11, longe de 5."
    },
-   "armadilha": "Todas as retas descem da esquerda para a direita: as inclinações são negativas, e é o sinal que derruba as alternativas com y = x/3 ou y = x − 2.",
+   "armadilha": "As três retas descem da esquerda para a direita: inclinações negativas. Trocar o sinal da inclinação de p dá y = x/3 + 6 (alternativa A); trocar o de s dá y = x − 2 (alternativas A e C).",
    "alerta": "",
    "essencial": {
     "pede": "As equações das retas p, r e s que limitam a região do gráfico.",
@@ -499,16 +512,12 @@
     "nota": "corta o eixo y em 6"
    },
    {
-    "linha": "r: (3, 5) e (6, 0) → a = −5/3 ; b = 10",
+    "linha": "r: (3, 5) e (6, 0) → a = −5/3 | b = 10",
     "nota": "desce 5, anda 3"
    },
    {
     "linha": "s: (0, 2) e (2, 0) → y = −x + 2",
     "nota": "desce 2, anda 2"
-   },
-   {
-    "linha": "alternativa E",
-    "nota": "as três batem"
    }
   ],
   "visual": null,
@@ -521,7 +530,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdaad2678": {
   "n": "14",
@@ -565,41 +577,40 @@
     {
      "faz": "Ache o ângulo entre as vigas",
      "conta": "AÔB = 180° − 15° − 45° = 120°",
-     "porque": "α, AÔB e 45° estão lado a lado sobre a linha horizontal, que é um ângulo raso.",
+     "porque": "α, AÔB e 45° estão lado a lado sobre a linha horizontal, que forma um ângulo raso (meia-volta, 180°).",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a lei dos cossenos",
-     "conta": "AB² = 5² + 10² − 2 · 5 · 10 · cos 120° = 25 + 100 + 50 = 175",
-     "porque": "Com cos 120° = −1/2, o termo −2 · 5 · 10 · cos 120° vira +50.",
+     "conta": "AB² = 5² + 10² − 2 × 5 × 10 × cos 120° → AB² = 25 + 100 + 50 → AB² = 175",
+     "porque": "No triângulo AOB conhecemos OA = 5 m e OB = 10 m (enunciado) e o ângulo entre eles, 120°: a lei dos cossenos dá o lado oposto, AB. Com cos 120° = −1/2, o termo − 2 × 5 × 10 × cos 120° vira + 50.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique a raiz",
-     "conta": "AB = √175 = √(25 · 7) = 5√7",
+     "conta": "AB = √175 = √(25 × 7) = 5√7",
      "porque": "175 = 25 × 7 e √25 = 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "5√7 m → alternativa D",
-     "porque": "É a forma da alternativa D.",
+     "porque": "A viga mede 5√7 m, a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 5√7 m",
    "checagem": "Ordem de grandeza: 5√7 ≈ 13,2 m, maior que √(25 + 100) ≈ 11,2 m (o que daria com ângulo reto) e menor que 5 + 10 = 15 m. Com ângulo obtuso, o lado oposto tem de passar do valor do ângulo reto. Fecha.",
    "erradas": {
-    "A": "5√3 sai de usar cos 120° como +1/2 (ou o ângulo de 60°): 25 + 100 − 50 = 75 = 25 · 3.",
-    "B": "5√5 sai de tratar AÔB como reto e usar Pitágoras: 25 + 100 = 125 = 25 · 5.",
-    "C": "5√6 não confere: daria AB² = 150, e 150 = 125 − 100 · cos AÔB exige cos AÔB = −1/4, que não é cos 120°.",
+    "A": "5√3 sai de usar cos 120° como +1/2 (ou o ângulo de 60°): 25 + 100 − 50 = 75 = 25 × 3.",
+    "B": "5√5 sai de tratar AÔB como reto e usar Pitágoras: 25 + 100 = 125 = 25 × 5.",
+    "C": "5√6 não confere: daria AB² = 150, e 150 = 125 − 100 × cos AÔB exige cos AÔB = −1/4, que não é cos 120° = −1/2.",
     "E": "5√10 ≈ 15,8 não confere: passa de OA + OB = 15, e num triângulo um lado é sempre menor que a soma dos outros dois."
    },
-   "armadilha": "O ângulo entre as vigas não aparece na figura; é 120°, obtuso, e o cosseno negativo soma no lugar de subtrair.",
-   "alerta": "A questão está no conteúdo de Pitágoras, mas o que resolve é a lei dos cossenos (Pitágoras é o caso do ângulo reto).",
+   "armadilha": "Usar cos 120° como +1/2 (ou tomar o ângulo como 60°) e subtrair 50: AB² = 75, AB = 5√3, alternativa A. O ângulo entre as vigas é 120°, e cos 120° = −1/2 faz o termo somar: AB² = 175.",
+   "alerta": "",
    "essencial": {
     "pede": "O comprimento da viga AB.",
-    "chave": "AÔB = 180° − 15° − 45° = 120°; AB² = 25 + 100 + 50 = 175, AB = 5√7.",
+    "chave": "AÔB = 180° − 15° − 45° = 120° | AB² = 25 + 100 + 50 = 175 | AB = 5√7.",
     "cuidado": "cos 120° é negativo: o termo vira soma."
    }
   },
@@ -619,12 +630,12 @@
     "nota": "ângulo raso"
    },
    {
-    "linha": "AB² = 25 + 100 − 100 · (−1/2) = 175",
+    "linha": "AB² = 175",
     "nota": "lei dos cossenos"
    },
    {
-    "linha": "AB = √175 = 5√7",
-    "nota": "simplificação da raiz"
+    "linha": "AB = √175 = √(25 × 7) = 5√7",
+    "nota": "175 = 25 × 7"
    }
   ],
   "visual": null,
@@ -637,7 +648,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P61a0a3b5": {
   "n": "24",
@@ -668,7 +682,7 @@
     {
      "faz": "Localize os ponteiros às 8h20",
      "conta": "minutos: 20 × 6 = 120° | horas: 8 × 30 + 20 × 0,5 = 250°",
-     "porque": "O das horas está 10° além do 8, porque já correu 20 minutos a 0,5° por minuto.",
+     "porque": "O ponteiro dos minutos dá a volta (360°) em 60 minutos: 6° por minuto. O das horas anda 30° por hora (360°/12) e 0,5° por minuto (30°/60). Medindo a partir do 12, às 8h20 o das horas está 10° além do 8, porque já correu 20 minutos.",
      "tipo": "calcular"
     },
     {
@@ -685,8 +699,8 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "t = 10 min → alternativa B",
-     "porque": "O ângulo cai sem parar a partir de 130°, então 75° é atingido pela primeira vez em 10 minutos, às 8h30.",
+     "conta": "",
+     "porque": "O ângulo cai sem parar a partir de 130°, então 75° é atingido pela primeira vez em 10 minutos, às 8h30: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -748,7 +762,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5bcb5426": {
   "n": "25",
@@ -782,14 +799,14 @@
    "passos": [
     {
      "faz": "Traduza a frase",
-     "conta": "sen² x = sen x + (1/4) · cos 180° → sen² x = sen x − 1/4",
-     "porque": "Um quarto do cosseno de 180° é 1/4 de −1.",
+     "conta": "sen² x = sen x + (1/4) × cos 180° → sen² x = sen x + (1/4) × (−1) → sen² x = sen x − 1/4",
+     "porque": "A frase do enunciado vira equação: o quadrado do seno é igual ao seno mais um quarto do cosseno de 180°. Meia volta no ciclo leva o ponto a (−1, 0), então cos 180° = −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe tudo para um lado",
      "conta": "sen² x − sen x + 1/4 = 0 → (sen x − 1/2)² = 0",
-     "porque": "O sen x e o −1/4 trocam de lado com sinal trocado; o trinômio é o quadrado de sen x − 1/2, pois 2 · 1/2 = 1 e (1/2)² = 1/4.",
+     "porque": "O sen x e o −1/4 trocam de lado com sinal trocado. O trinômio é o quadrado de sen x − 1/2, pela regra (a − b)² = a² − 2ab + b², pois 2 × 1/2 = 1 e (1/2)² = 1/4.",
      "tipo": "calcular"
     },
     {
@@ -801,13 +818,13 @@
     {
      "faz": "Calcule o cosseno",
      "conta": "cos² x = 1 − 1/4 = 3/4 → cos x = √3/2",
-     "porque": "No 1.º quadrante o cosseno é positivo, então fica a raiz positiva.",
+     "porque": "Pela relação fundamental sen² x + cos² x = 1, cos² x = 1 − (1/2)² = 1 − 1/4. No 1.º quadrante o cosseno é positivo, então fica a raiz positiva: √(3/4) = √3/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "cos x = √3/2 → alternativa B",
-     "porque": "A pergunta é o cosseno, não o seno.",
+     "conta": "",
+     "porque": "cos x = √3/2 é a alternativa B; a pergunta é o cosseno, não o seno.",
      "tipo": "concluir"
     }
    ],
@@ -819,7 +836,7 @@
     "D": "−1/2 não confere: no 1.º quadrante o cosseno é positivo; e o ângulo de 120°, com cosseno −1/2, tem sen = √3/2: sen² = 0,75, enquanto sen − 1/4 ≈ 0,616.",
     "E": "−√3/2 sai de tomar o cosseno negativo, que é o do ângulo de 150°, do 2.º quadrante; o enunciado fixa o 1.º quadrante."
    },
-   "armadilha": "Parar no seno: a equação dá sen x = 1/2, mas a pergunta é o cosseno.",
+   "armadilha": "Parar no seno: a equação dá sen x = 1/2, que é a alternativa C, mas a pergunta é o cosseno, cos x = √3/2.",
    "alerta": "",
    "essencial": {
     "pede": "O cosseno do ângulo do 1.º quadrante cujo sen² é igual a sen + (1/4)cos 180°.",
@@ -835,16 +852,16 @@
   ],
   "quadro": [
    {
-    "linha": "sen² x = sen x + (1/4)(−1)",
+    "linha": "sen² x = sen x − 1/4",
     "nota": "cos 180° = −1"
    },
    {
-    "linha": "sen² x − sen x + 1/4 = 0",
-    "nota": "tudo para um lado"
+    "linha": "(sen x − 1/2)² = 0",
+    "nota": "quadrado perfeito"
    },
    {
-    "linha": "(sen x − 1/2)² = 0 → sen x = 1/2",
-    "nota": "quadrado perfeito"
+    "linha": "sen x − 1/2 = 0 → sen x = 1/2",
+    "nota": "a base vale zero"
    },
    {
     "linha": "cos² x = 1 − 1/4 = 3/4",
@@ -865,7 +882,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4557b07f": {
   "n": "26",
@@ -888,26 +908,26 @@
    "passos": [
     {
      "faz": "Some quem ganha mais de 5 mil",
-     "conta": "28 + 10 + 5 → 43",
-     "porque": "São as barras de R$ 6.000,00, R$ 8.550,00 e R$ 10.000,00; a de R$ 4.500,00 fica abaixo de 5 mil.",
+     "conta": "28 + 10 + 5 = 43",
+     "porque": "São as alturas das barras de R$ 6.000,00 (28), R$ 8.550,00 (10) e R$ 10.000,00 (5); a de R$ 4.500,00 fica abaixo de 5 mil.",
      "tipo": "calcular"
     },
     {
      "faz": "Some o total de funcionários",
-     "conta": "42 + 80 + 28 + 10 + 5 → 165",
+     "conta": "42 + 80 + 28 + 10 + 5 = 165",
      "porque": "A porcentagem é sobre a empresa inteira, então entram todas as barras.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a porcentagem",
-     "conta": "43/165 → 0,2606 → 26,1%",
+     "conta": "43/165 ≈ 0,261 → 26,1 %",
      "porque": "Parte dividida pelo total, em porcentagem.",
      "tipo": "calcular"
     },
     {
      "faz": "Encaixe na faixa",
-     "conta": "25% < 26,1% < 35% → alternativa D",
-     "porque": "26,1% é maior que 25% e menor que 35%.",
+     "conta": "25 % < 26,1 % < 35 %",
+     "porque": "26,1 % é maior que 25 % e menor que 35 %: é a faixa da alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -919,7 +939,7 @@
     "C": "Entre 10% e 25% não confere: 25% de 165 é 41,25 pessoas, e são 43 acima de 5 mil, um pouco mais que um quarto (26,1%).",
     "E": "Entre 35% e 50% sai de dividir pelos que ganham menos de 5 mil, em vez do total: 43/122 ≈ 35,2%. O denominador é o total de 165."
    },
-   "armadilha": "Errar o denominador ou esquecer a barra de R$ 6.000,00: a fatia é 43 de 165, pouco acima de 25%.",
+   "armadilha": "Esquecer a barra de R$ 6.000,00 deixa só 10 + 5 = 15 pessoas: 15/165 ≈ 9,1 %, a alternativa A. A barra de R$ 6.000,00 (28 pessoas) também passa de 5 mil.",
    "alerta": "",
    "essencial": {
     "pede": "A porcentagem de funcionários que ganham mais de R$ 5.000,00.",
@@ -943,8 +963,8 @@
     "nota": "total de funcionários"
    },
    {
-    "linha": "43/165 ≈ 0,261 = 26,1%",
-    "nota": "entre 25% e 35%"
+    "linha": "43/165 ≈ 0,261 → 26,1 %",
+    "nota": "entre 25 % e 35 %"
    }
   ],
   "visual": null,
@@ -957,7 +977,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3f22ce41": {
   "n": "16",
@@ -1113,47 +1136,41 @@
     {
      "faz": "Ache o raio do quarto de círculo",
      "conta": "5 + r = 5√2 → r = 5√2 − 5 → r = 5 × 1,4 − 5 = 2 cm",
-     "porque": "O centro do círculo inscrito está a 5√2 cm do canto (metade da diagonal de 10√2). Como os círculos são tangentes, essa distância é o raio 5 mais o raio r.",
+     "porque": "A diagonal de um quadrado é lado × √2: 10√2 cm. O centro do círculo inscrito fica no meio dela, a 5√2 cm do canto. Como os círculos são tangentes, a linha entre os centros passa pelo ponto de contato: essa distância é o raio 5 mais o raio r. Use √2 = 1,4, dado no enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área da vista superior",
      "conta": "A = 10² − 3,1 × 5² − (3,1 × 2²)/4 → A = 100 − 77,5 − 3,1 = 19,4 cm²",
-     "porque": "Do quadrado tira-se o círculo inteiro de raio 5 e um quarto do círculo de raio 2.",
+     "porque": "Área do círculo = π × r², com π = 3,1 (dado). Do quadrado de lado 10 tira-se o círculo inteiro de raio 5 e um quarto do círculo de raio 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume de bronze",
      "conta": "V = 19,4 × 4 → V = 77,6 cm³",
-     "porque": "A peça é um prisma: a mesma vista superior repetida ao longo dos 4 cm de altura.",
+     "porque": "A peça é um prisma: a mesma vista superior repetida ao longo dos 4 cm de altura. Volume do prisma = área da base × altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire 33% para o estanho",
      "conta": "0,33 × 77,6 → 25,608 ≈ 25,6 cm³",
-     "porque": "O bronze tem 33% de estanho e não há desperdício, então o estanho é 33% do volume da peça.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "25,6 cm³ → alternativa A",
-     "porque": "A pergunta é só o estanho, não o volume total nem o cobre.",
+     "porque": "O bronze tem 33% de estanho e não há desperdício, então o estanho é 33% do volume da peça. A pergunta é só o estanho, não o cobre: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 25,6 cm³ de estanho.",
    "checagem": "Some as duas partes da liga: o cobre é 0,67 × 77,6 = 51,992 cm³, e 51,992 + 25,608 = 77,6 cm³, o volume inteiro da peça. As porcentagens fecham 100%.",
    "erradas": {
-    "B": "B não confere: 26,1 ÷ 0,33 ≈ 79,1 cm³ de bronze exigiria vista superior de 79,1 ÷ 4 ≈ 19,8 cm²; a vista tem 19,4 cm².",
-    "C": "C não confere: 27,8 ÷ 0,33 ≈ 84,2 cm³ exigiria vista de cerca de 21,1 cm², mais que os 19,4 cm² calculados.",
-    "D": "D não confere: 28,3 ÷ 0,33 ≈ 85,8 cm³ exigiria vista de cerca de 21,4 cm², mais que os 19,4 cm² calculados.",
-    "E": "E não confere: 29,4 ÷ 0,33 ≈ 89,1 cm³ exigiria vista de cerca de 22,3 cm²; nem sem tirar o quarto de círculo (22,5 cm², 29,7 cm³ de estanho) se chega a 29,4."
+    "B": "26,1 cm³ seria 33% de uma peça de 26,1/0,33 ≈ 79,1 cm³, mas a peça tem 19,4 × 4 = 77,6 cm³, e 0,33 × 77,6 ≈ 25,6 cm³.",
+    "C": "27,8 cm³ seria 33% de uma peça de 27,8/0,33 ≈ 84,2 cm³, mas a peça tem 19,4 × 4 = 77,6 cm³, e 0,33 × 77,6 ≈ 25,6 cm³.",
+    "D": "28,3 cm³ seria 33% de uma peça de 28,3/0,33 ≈ 85,8 cm³, mas a peça tem 19,4 × 4 = 77,6 cm³, e 0,33 × 77,6 ≈ 25,6 cm³.",
+    "E": "29,4 cm³ seria 33% de uma peça de 29,4/0,33 ≈ 89,1 cm³, mais que os 77,6 cm³ da peça. Esquecer o quarto de círculo dá 0,33 × 22,5 × 4 ≈ 29,7 cm³, perto de 29,4, mas a vista também perde esse quarto."
    },
-   "armadilha": "O raio do quarto de círculo não é dado: sai de 5√2 − 5, e não da metade do lado nem do raio do círculo grande.",
+   "armadilha": "Esquecer o quarto de círculo do canto dá vista de 22,5 cm² e 0,33 × 22,5 × 4 ≈ 29,7 cm³ de estanho, e quem faz isso marca a mais próxima, 29,4 cm³, a alternativa E. O quarto de círculo tem raio 2 cm (de 5 + r = 5√2) e também sai da vista.",
    "alerta": "",
    "essencial": {
     "pede": "O volume de estanho da peça de 4 cm de altura.",
-    "chave": "r = 5√2 − 5 = 2; vista = 100 − 77,5 − 3,1 = 19,4 cm²; volume 77,6 cm³; estanho 33%.",
+    "chave": "r = 5√2 − 5 = 2 | vista = 100 − 77,5 − 3,1 = 19,4 cm² | volume = 19,4 × 4 = 77,6 cm³ | estanho = 0,33 × 77,6 ≈ 25,6 cm³",
     "cuidado": "Use 5 + r = 5√2 para o raio e tire só um quarto do círculo pequeno."
    }
   },
@@ -1163,24 +1180,7 @@
     "ideia": "33% do bloco cheio menos 33% do que foi retirado: 0,33 × 400 − 0,33 × 310 − 0,33 × 12,4 = 132 − 102,3 − 4,092 = 25,608 cm³."
    }
   ],
-  "quadro": [
-   {
-    "linha": "5 + r = 5√2 → r = 2",
-    "nota": "raio pela diagonal"
-   },
-   {
-    "linha": "A = 100 − 77,5 − 3,1 = 19,4",
-    "nota": "área da vista"
-   },
-   {
-    "linha": "V = 19,4 × 4 = 77,6",
-    "nota": "volume do prisma"
-   },
-   {
-    "linha": "0,33 × 77,6 ≈ 25,6",
-    "nota": "parte de estanho"
-   }
-  ],
+  "quadro": [],
   "visual": null,
   "fontes": [],
   "aprovada": true,
@@ -1191,7 +1191,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pda9d0ff5": {
   "n": "22",
@@ -1355,31 +1358,31 @@
     {
      "faz": "Ache a razão da PA",
      "conta": "a4 = a2 + 2r → 11 = 5 + 2r → 2r = 6 → r = 3",
-     "porque": "De a2 até a4 são dois saltos de r. O 5 passa subtraindo e o 2 passa dividindo.",
+     "porque": "Pelo enunciado, A = (a1, 5, a3, 11, a5, ...): a2 = 5 e a4 = 11. Numa PA (progressão aritmética) soma-se sempre a mesma razão r; de a2 até a4 são dois saltos de r. O 5 passa subtraindo e o 2 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a3 e a5",
-     "conta": "a3 = 5 + 3 = 8 ; a5 = 11 + 3 = 14",
+     "conta": "a3 = 5 + 3 = 8 | a5 = 11 + 3 = 14",
      "porque": "Cada termo da PA é o anterior mais 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache q² na PG",
-     "conta": "b3 = a3 = 8 ; b5 = b3 · q² → 32 = 8 · q² → q² = 32/8 = 4 → q = 2 ou q = −2",
-     "porque": "De b3 até b5 são duas multiplicações por q. O 8 que multiplica passa dividindo.",
+     "conta": "b5 = b3 × q² → 32 = 8 × q² → q² = 32/8 → q² = 4 → q = 2 ou q = −2",
+     "porque": "Pelo enunciado, B = (b1, b2, b3, b4, 32, ...): b5 = 32, e a3 = b3 dá b3 = 8. Numa PG (progressão geométrica) multiplica-se sempre pela mesma razão q; de b3 até b5 são duas multiplicações por q. O 8 que multiplica passa dividindo; q² = 4 vale para 2 e para −2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escolha o sinal de q",
-     "conta": "q = 2 → b4 = 16 → b4 + a5 = 30 | q = −2 → b4 = −16 → b4 + a5 = −2 (não é alternativa)",
-     "porque": "Com números reais, q = −2 também é possível; mas −2 não está nas alternativas, então a banca considerou q = 2.",
+     "faz": "Descarte q = −2",
+     "conta": "b4 = 8 × (−2) = −16 | b4 + a5 = −16 + 14 = −2",
+     "porque": "b4 é b3 vezes q. Com números reais, q = −2 também é possível; mas −2 não está nas alternativas, então a banca considerou q = 2.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Volte ao comando",
-     "conta": "b4 + a5 = 16 + 14 = 30 → alternativa C",
-     "porque": "A pergunta pede a soma de b4 com a5.",
+     "faz": "Volte ao comando com q = 2",
+     "conta": "b4 = 8 × 2 = 16 | b4 + a5 = 16 + 14 = 30",
+     "porque": "Com q = 2, b4 é uma multiplicação por 2 depois de b3. A pergunta pede b4 + a5: 30, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1391,7 +1394,7 @@
     "D": "32 não confere: exigiria b4 = 32 − 14 = 18, mas 18/8 = 2,25 e 32/18 ≈ 1,78; as razões não batem.",
     "E": "41 não confere: exigiria b4 = 41 − 14 = 27, mas 27/8 ≈ 3,38 e 32/27 ≈ 1,19; as razões não batem."
    },
-   "armadilha": "q² = 4 tem duas raízes; o sinal de q decide b4, e só q = 2 leva a uma alternativa.",
+   "armadilha": "Parar em b3: 8 + 14 = 22 dá a alternativa A, mas o pedido é b4, uma multiplicação por q = 2 depois de b3: b4 = 16 e b4 + a5 = 30.",
    "alerta": "Com sequências de números reais, a razão q = −2 também serve (B = (2, −4, 8, −16, 32, ...)), e então b4 + a5 = −16 + 14 = −2, que não está nas alternativas. A banca considerou q = 2; o enunciado poderia ter dito que B tem termos positivos.",
    "essencial": {
     "pede": "O valor de b4 + a5, com A uma PA, B uma PG e a3 = b3.",
@@ -1407,19 +1410,19 @@
   ],
   "quadro": [
    {
-    "linha": "11 = 5 + 2r → r = 3",
+    "linha": "r = 3",
     "nota": "dois saltos de r entre a2 e a4"
    },
    {
-    "linha": "a3 = 8 ; a5 = 14",
-    "nota": "soma 3 a cada termo"
+    "linha": "a5 = 11 + 3 = 14",
+    "nota": "soma 3"
    },
    {
-    "linha": "32 = 8 · q² → q² = 4",
+    "linha": "q² = 4",
     "nota": "b3 = a3 = 8; o 8 passa dividindo"
    },
    {
-    "linha": "q = 2 → b4 = 8 · 2 = 16",
+    "linha": "b4 = 8 × 2 = 16",
     "nota": "q = −2 daria −2, fora das alternativas"
    },
    {
@@ -1442,6 +1445,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

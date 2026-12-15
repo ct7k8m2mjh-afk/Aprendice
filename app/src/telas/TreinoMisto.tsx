@@ -111,7 +111,7 @@ export function RodadaQuestoes({ ses, rotulo, dica, ctx, voltar, aoAvancar, topo
       {topo}
       <div className="q-corpo">
         {mc && q
-          ? <QuestaoInline key={k} mc={mc} q={q} ctx={ctx} aoTerminar={(ok) => aoAvancar(k, ok)} />
+          ? <QuestaoInline key={k} mc={mc} q={q} ctx={ctx} sessao={ses.t0} aoTerminar={(ok) => aoAvancar(k, ok)} />
           : <div className="vazio"><p>Questão indisponível.</p><button className="btn sec" onClick={() => aoAvancar(k, null)}>Pular</button></div>}
       </div>
     </div>

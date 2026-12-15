@@ -231,7 +231,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "A soma dos ângulos internos de um polígono de n lados é (n − 2) × 180°. Em uma PA, a soma dos termos é (primeiro + último) × número de termos/2, e o último é o primeiro mais (n − 1) razões. Com soma e diferença do menor e do maior ângulo, acham-se os dois.",
+    "texto": "A soma dos ângulos internos de um polígono de n lados é (n − 2) × 180°. Em uma PA, a soma dos termos é (primeiro + último) × metade do número de termos, e o último é o primeiro mais (n − 1) razões. Com soma e diferença do menor e do maior ângulo, acham-se os dois.",
     "formulas": [
      "soma dos ângulos internos = (n − 2) × 180°",
      "soma da PA = (a₁ + aₙ) × n/2",
@@ -253,13 +253,13 @@
     {
      "faz": "Calcule a soma dos ângulos",
      "conta": "(20 − 2) × 180 = 3240°",
-     "porque": "Polígono de 20 lados.",
+     "porque": "A soma dos ângulos internos de um polígono de n lados é (n − 2) × 180°: traçando as diagonais de um vértice, ele se divide em n − 2 triângulos de 180° cada. Aqui n = 20.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a soma do menor com o maior",
-     "conta": "(a₁ + a₂₀) × 20/2 = 3240 → a₁ + a₂₀ = 324",
-     "porque": "Soma dos 20 termos da PA.",
+     "conta": "(a₁ + a₂₀) × 20/2 = 3240 → (a₁ + a₂₀) × 10 = 3240 → a₁ + a₂₀ = 324",
+     "porque": "Os ângulos formam uma PA (progressão aritmética: cada termo é o anterior mais a razão, aqui 4°); a₁ é o menor e a₂₀ o maior. Soma da PA: (primeiro + último) × metade do número de termos, porque o 1º com o 20º, o 2º com o 19º e assim por diante têm a mesma soma.",
      "tipo": "calcular"
     },
     {
@@ -271,13 +271,13 @@
     {
      "faz": "Ache os dois ângulos",
      "conta": "a₂₀ = (324 + 76)/2 = 200 | a₁ = (324 − 76)/2 = 124",
-     "porque": "Soma e diferença conhecidas.",
+     "porque": "Somando a₁ + a₂₀ = 324 e a₂₀ − a₁ = 76, o a₁ some: 2 × a₂₀ = 400. Subtraindo, 2 × a₁ = 248.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "200 × 124 = 24 800 → alternativa C",
-     "porque": "É o produto pedido.",
+     "conta": "200 × 124 = 24 800",
+     "porque": "O produto do maior pelo menor ângulo é 24 800, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -289,7 +289,7 @@
     "D": "26600 não confere: dois números de soma 324 têm produto no máximo 162 × 162 = 26 244.",
     "E": "26800 não confere: dois números de soma 324 têm produto no máximo 162 × 162 = 26 244."
    },
-   "armadilha": "Contar 20 razões entre o primeiro e o vigésimo termo: são 19.",
+   "armadilha": "Achar o ângulo médio, 3240/20 = 162°, e fazer 162 × 162 = 26 244, como se o maior e o menor fossem iguais: o valor mais próximo é 26 600, alternativa D. Com razão 4°, o maior e o menor ficam 38° acima e abaixo da média, 200° e 124°, e o produto é 24 800.",
    "alerta": "Com esses dados, o maior ângulo dá 200°, maior que 180°, o que não ocorre em polígono convexo. O enunciado fala em polígono convexo mesmo assim; a conta acima é a que leva ao gabarito oficial.",
    "essencial": {
     "pede": "O produto entre o maior e o menor ângulo interno.",
@@ -305,24 +305,12 @@
   ],
   "quadro": [
    {
-    "linha": "S = (20 − 2) × 180",
-    "nota": "soma dos ângulos"
+    "linha": "(20 − 2) × 180 = 3240°",
+    "nota": "soma dos ângulos internos"
    },
    {
-    "linha": "S = 3240°",
-    "nota": "multiplica"
-   },
-   {
-    "linha": "((a₁ + a₂₀) × 20)/2 = 3240",
+    "linha": "(a₁ + a₂₀) × 20/2 = 3240 → (a₁ + a₂₀) × 10 = 3240 → a₁ + a₂₀ = 324",
     "nota": "soma da PA"
-   },
-   {
-    "linha": "(a₁ + a₂₀) × 10 = 3240",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "a₁ + a₂₀ = 324",
-    "nota": "divide por 10"
    },
    {
     "linha": "a₂₀ − a₁ = 19 × 4 = 76",
@@ -330,14 +318,14 @@
    },
    {
     "linha": "a₂₀ = (324 + 76)/2 = 200",
-    "nota": "soma e divide"
+    "nota": "maior ângulo"
    },
    {
     "linha": "a₁ = (324 − 76)/2 = 124",
-    "nota": "subtrai e divide"
+    "nota": "menor ângulo"
    },
    {
-    "linha": "200 × 124 = 24800",
+    "linha": "200 × 124 = 24 800",
     "nota": "produto pedido"
    }
   ],
@@ -351,7 +339,11 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P8ce848ef": {
   "n": "12",
@@ -381,13 +373,13 @@
     {
      "faz": "Calcule a área do quadrado dos centros",
      "conta": "2 × 2 = 4 cm²",
-     "porque": "Lado = 2 raios.",
+     "porque": "Ligue os centros das quatro circunferências: forma-se um quadrado. Cada lado une os centros de duas circunferências tangentes e passa pelo ponto de tangência, então mede r + r = 1 + 1 = 2 cm; área = lado².",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule os quatro quartos de círculo",
      "conta": "4 × (π × 1²)/4 = π cm²",
-     "porque": "Um quarto de círculo em cada vértice.",
+     "porque": "Em cada vértice do quadrado há um centro, e o ângulo do quadrado ali é 90°: dentro do quadrado fica 1/4 de cada círculo de raio 1. Quatro quartos formam um círculo inteiro, π × 1².",
      "tipo": "calcular"
     },
     {
@@ -398,20 +390,19 @@
     },
     {
      "faz": "Conclua",
-     "conta": "4 − π → alternativa D",
-     "porque": "Área hachurada.",
+     "porque": "A área hachurada é 4 − π cm², alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 4 − π.",
    "checagem": "Por outro caminho: o quadrado ABCD dos pontos de tangência tem lado √2 e área 2. Fora da região cinza ficam, dentro dele, 4 segmentos circulares de área π/4 − 1/2 cada (total π − 2). Sobra 2 − (π − 2) = 4 − π ≈ 0,86 cm².",
    "erradas": {
-    "A": "π − 1 ≈ 2,14 não confere: é maior que a metade do quadrado dos centros (2 cm²), e a região cinza é só 4 − π ≈ 0,86.",
-    "B": "Quem marca B calcula a parte branca, não a cinza. π − 2 é a soma dos quatro pedaços de círculo dentro do quadrado ABCD, que tem área 2. A cinza é o que sobra: 2 − (π − 2) = 4 − π.",
-    "C": "2 − π/2 ≈ 0,43 é metade do valor correto.",
+    "A": "π − 1 ≈ 2,14 não confere: a região cinza é o quadrado dos centros (2 × 2 = 4 cm²) menos um círculo inteiro de raio 1 (π ≈ 3,14), e sobra 4 − π ≈ 0,86 cm².",
+    "B": "π − 2 é a parte branca, não a cinza: os quatro pedaços de círculo dentro do quadrado ABCD dos pontos de tangência, que tem área 2. A cinza é o que sobra: 2 − (π − 2) = 4 − π.",
+    "C": "2 − π/2 ≈ 0,43 não confere: o quadrado dos centros tem 4 cm² e os quatro quartos de círculo dentro dele somam π; sobra 4 − π ≈ 0,86 cm².",
     "E": "4 − π/2 ≈ 2,43 desconta só dois quartos de círculo; são quatro."
    },
-   "armadilha": "Descontar só metade de um círculo: dentro do quadrado há quatro quartos, um círculo inteiro.",
+   "armadilha": "Descontar só dois quartos de círculo, 4 − π/2, e marcar a alternativa E: dentro do quadrado dos centros há quatro quartos, um círculo inteiro, e a área é 4 − π.",
    "alerta": "",
    "essencial": {
     "pede": "A área da região entre as quatro circunferências.",
@@ -427,24 +418,16 @@
   ],
   "quadro": [
    {
-    "linha": "Aq = 2 × 2",
+    "linha": "2 × 2 = 4 cm²",
     "nota": "quadrado dos centros"
    },
    {
-    "linha": "Aq = 4 cm²",
-    "nota": "multiplica"
-   },
-   {
-    "linha": "Ac = 4 × (π × 1²)/4",
+    "linha": "4 × (π × 1²)/4 = π cm²",
     "nota": "quatro quartos de círculo"
    },
    {
-    "linha": "Ac = π cm²",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "A = 4 − π",
-    "nota": "subtrai"
+    "linha": "4 − π",
+    "nota": "área cinza"
    }
   ],
   "visual": null,
@@ -457,7 +440,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa640a64a": {
   "n": "18",
@@ -491,7 +477,7 @@
     {
      "faz": "Ache a capacidade",
      "conta": "12 × h/3 = 4h",
-     "porque": "Área do topo 12 m².",
+     "porque": "A capacidade é o volume do cone cheio: área da base × altura/3. Aqui a base é o topo, de área 12 m² (dado do enunciado), e a altura é h.",
      "tipo": "calcular"
     },
     {
@@ -503,25 +489,25 @@
     {
      "faz": "Iguale e desfaça o log",
      "conta": "log₂(t² + 1) = 2h → t² + 1 = 2^(2h) = 4^h",
-     "porque": "2^(2h) = (2²)^h = 4^h.",
+     "porque": "Na metade da capacidade, V(t) = log₂(t² + 1) vale 2h. log₂ A = B quer dizer A = 2^B (o log é o expoente da base 2); e 2^(2h) = (2²)^h = 4^h.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole t",
-     "conta": "t = √(4^h − 1) → alternativa A",
-     "porque": "t ≥ 0, então fica a raiz positiva.",
+     "conta": "t² = 4^h − 1 → t = √(4^h − 1)",
+     "porque": "O 1 passa para o outro lado subtraindo. Como t ≥ 0, fica só a raiz positiva. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — t = √(4^h − 1)",
    "checagem": "Teste h = 1: capacidade 4, metade 2; com t = √3, V = log₂(3 + 1) = log₂ 4 = 2. Confere.",
    "erradas": {
-    "B": "Quem marca B iguala V a h. Mas a capacidade é 12·h/3 = 4h, e a metade é 2h. Depois ainda esquece a raiz: t² = 2^h − 1 vira t = 2^h − 1. Com h = 1, t = 1 dá V = 1, não 2.",
-    "C": "Quem marca C iguala V(t) a h. Mas a capacidade é 12·h/3 = 4h, e a metade é 2h. Usando h, sai t² + 1 = 2^h, que enche só 1/4 do tanque. Com h = 1, V = 1, não 2.",
-    "D": "Quem marca D acerta t²+1 = 4^h e passa o 1 corretamente, t² = 4^h − 1, mas esquece de tirar a raiz e escreve t = 4^h − 1. Com h = 1: t = 3 e V = log₂ 10 ≈ 3,3, não 2.",
-    "E": "Quem marca E acerta t²+1 = 4^h, mas passa o 1 para o outro lado sem trocar o sinal: escreve t² = 4^h + 1. Com h = 1: t² + 1 = 6 e V = log₂ 6 ≈ 2,6, não 2."
+    "B": "Iguala V(t) à altura h em vez da metade da capacidade (12 × h/3 = 4h, metade 2h) e ainda esquece a raiz: t² = 2^h − 1 vira t = 2^h − 1. Com h = 1, t = 1 dá V = log₂ 2 = 1, não 2.",
+    "C": "Iguala V(t) à altura h. Mas a capacidade é 12 × h/3 = 4h, e a metade é 2h. Usando h, sai t² + 1 = 2^h, que enche só 1/4 do tanque. Com h = 1, V = 1, não 2.",
+    "D": "Acerta t² + 1 = 4^h e passa o 1 corretamente, t² = 4^h − 1, mas esquece de tirar a raiz e escreve t = 4^h − 1. Com h = 1: t = 3 e V = log₂ 10 ≈ 3,3, não 2.",
+    "E": "Acerta t² + 1 = 4^h, mas passa o 1 para o outro lado sem trocar o sinal: escreve t² = 4^h + 1. Com h = 1: t² + 1 = 6 e V = log₂ 6 ≈ 2,6, não 2."
    },
-   "armadilha": "Esquecer o 1/3 do cone, ou usar a capacidade toda em vez da metade.",
+   "armadilha": "Igualar V(t) à altura h em vez da metade da capacidade: sai t² + 1 = 2^h e t = √(2^h − 1), a alternativa C. A capacidade é 12 × h/3 = 4h, e a metade é 2h.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo para o líquido chegar à metade da capacidade.",
@@ -537,20 +523,20 @@
   ],
   "quadro": [
    {
-    "linha": "12h/3 = 4h",
+    "linha": "12 × h/3 = 4h",
     "nota": "capacidade"
    },
    {
-    "linha": "log₂(t² + 1) = 2h",
+    "linha": "4h/2 = 2h",
     "nota": "metade"
    },
    {
-    "linha": "t² + 1 = 4^h",
-    "nota": "potência"
+    "linha": "t² + 1 = 2^(2h) = 4^h",
+    "nota": "desfaz o log"
    },
    {
     "linha": "t = √(4^h − 1)",
-    "nota": "isola"
+    "nota": "isola t"
    }
   ],
   "visual": null,
@@ -563,7 +549,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0030"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P39abe806": {
   "n": "14",
@@ -587,20 +576,26 @@
    "passos": [
     {
      "faz": "Inclinação de r",
-     "conta": "(3 − 0)/(3 − 2) = 3",
-     "porque": "Pelos dois pontos.",
+     "conta": "m_r = (3 − 0)/(3 − 2) → m_r = 3",
+     "porque": "A inclinação m (o coeficiente angular) é quanto y varia dividido por quanto x varia entre dois pontos da reta. r passa por (2, 0) e (3, 3), os dois pontos do enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Inclinação de s",
+     "conta": "3 × m_s = −1 → m_s = −1/3",
+     "porque": "s é perpendicular a r (cruzam-se em ângulo reto): o produto das inclinações é −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Corte de s com o eixo x",
-     "conta": "m = −1/3: 0 − 3 = −(x − 3)/3 → x − 3 = 9 → x = 12",
-     "porque": "s passa por (3, 3).",
+     "conta": "0 − 3 = −1/3 × (x − 3) → −9 = −(x − 3) → x − 3 = 9 → x = 12",
+     "porque": "y − y₀ = m × (x − x₀) é a reta de inclinação m que passa pelo ponto (x₀, y₀): s passa por (3, 3) com m = −1/3. No eixo x, y = 0; multiplicam-se os dois lados por 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Área",
-     "conta": "base 12 − 2 = 10 | altura 3 → 10 × 3/2 = 15 → alternativa B",
-     "porque": "Vértice em (3, 3).",
+     "conta": "12 − 2 = 10 | (10 × 3)/2 = 15",
+     "porque": "Os vértices são (2, 0) e (12, 0), onde r e s cortam o eixo x, e (3, 3), onde r e s se cruzam. A base fica no eixo x, de 2 a 12; a altura é o y do vértice (3, 3): 3. Área do triângulo = (base × altura)/2. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -610,9 +605,9 @@
     "A": "Quem marca A para cedo: 12 é onde s corta o eixo x, não a área. Falta achar a base, 12 − 2 = 10, e calcular a área: 10 × 3/2 = 15.",
     "C": "Quem marca C soma os pontos de corte no eixo x: 12 + 2 = 14, e 14 × 3/2 = 21. Os dois cortes ficam do mesmo lado da origem. A base é a distância entre eles, 12 − 2 = 10, e a área é 15.",
     "D": "24 não confere: exigiria base 16 com altura 3.",
-    "E": "30 sai de esquecer o ÷ 2: 10 × 3 = 30."
+    "E": "30 sai de esquecer de dividir por 2: 10 × 3 = 30."
    },
-   "armadilha": "Usar a inclinação −3 para s (só trocar o sinal): a perpendicular a 3 é −1/3.",
+   "armadilha": "Somar os dois cortes no eixo x (12 + 2 = 14) dá área (14 × 3)/2 = 21, a alternativa C. A base é a distância entre os cortes, 12 − 2 = 10.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo formado por r, s e o eixo x.",
@@ -628,15 +623,19 @@
   ],
   "quadro": [
    {
-    "linha": "m(r) = 3",
+    "linha": "m_r = (3 − 0)/(3 − 2) → m_r = 3",
     "nota": "r"
    },
    {
-    "linha": "m(s) = −1/3 → x = 12",
+    "linha": "3 × m_s = −1 → m_s = −1/3",
+    "nota": "s perpendicular a r"
+   },
+   {
+    "linha": "x − 3 = 9 → x = 12",
     "nota": "s no eixo x"
    },
    {
-    "linha": "10 × 3/2 = 15",
+    "linha": "(10 × 3)/2 = 15",
     "nota": "área"
    }
   ],
@@ -650,7 +649,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P35ca4204": {
   "n": "13",
@@ -689,13 +691,13 @@
     {
      "faz": "Dê nome às distâncias até os centros",
      "conta": "PO₁ = d | PO₂ = d + R₁ + R₂",
-     "porque": "Os centros e Q estão alinhados com P, e de O₁ a O₂ são os dois raios.",
+     "porque": "O₁ e O₂ são os centros das circunferências de raios R₁ e R₂. P, O₁, Q e O₂ estão alinhados (o eixo de simetria da figura), e de O₁ a O₂ são os dois raios.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a semelhança",
      "conta": "(d)/(d + R₁ + R₂) = (R₁)/(R₂) → d R₂ = d R₁ + R₁(R₁ + R₂)",
-     "porque": "Os triângulos P-centro-ponto de tangência têm ângulo reto e o mesmo ângulo em P; a razão dos raios é a razão das hipotenusas.",
+     "porque": "Ligue cada centro ao ponto em que r toca a circunferência: o raio no ponto de tangência é perpendicular à reta tangente, então os dois triângulos (P, centro, ponto de tangência) são retângulos e têm o mesmo ângulo em P. São semelhantes: raio sobre distância de P ao centro é igual nos dois.",
      "tipo": "calcular"
     },
     {
@@ -707,25 +709,19 @@
     {
      "faz": "Some o raio menor",
      "conta": "PQ = d + R₁ → (R₁(R₁ + R₂) + R₁(R₂ − R₁))/(R₂ − R₁) → (2R₁R₂)/(R₂ − R₁)",
-     "porque": "De P até Q passa-se pelo centro O₁ e anda-se mais um raio R₁.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "PQ = 2 (R₁R₂)/(R₂ − R₁) → alternativa E",
-     "porque": "É a expressão da alternativa E.",
+     "porque": "De P até Q passa-se pelo centro O₁ e anda-se mais um raio R₁. É a expressão da alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 2 (R₁R₂)/(R₂ − R₁)",
-   "checagem": "Análise de unidade: PQ é um comprimento. R₁R₂ ÷ (R₂ − R₁) dá comprimento² ÷ comprimento = comprimento. Teste numérico: R₁ = 1 e R₂ = 3 dão d = (1 × 4)/2 = 2, PQ = 3, e a fórmula dá 2 × 3/2 = 3.",
+   "checagem": "Análise de unidade: PQ é um comprimento, e R₁R₂/(R₂ − R₁) é comprimento ao quadrado dividido por comprimento, ou seja, comprimento. Teste numérico: R₁ = 1 e R₂ = 3 dão d = (1 × 4)/2 = 2, PQ = 3, e a fórmula dá 2 × 3/2 = 3.",
    "erradas": {
-    "A": "2 (R₁ + R₂)/(R₂ − R₁) não confere: é um número sem unidade (comprimento ÷ comprimento) e não pode ser a distância PQ. Com R₁ = 1 e R₂ = 3, daria 4 em vez de 3.",
-    "B": "2 (R₂ − R₁)/(R₁R₂) não confere: tem unidade de 1 ÷ comprimento. Com R₁ = 1 e R₂ = 3, daria 4/3 em vez de 3.",
-    "C": "2 (R₁ + R₂)/(R₂R₁) não confere: também é 1 ÷ comprimento. Com R₁ = 1 e R₂ = 3, daria 8/3 em vez de 3.",
+    "A": "2(R₁ + R₂)/(R₂ − R₁) não confere: é comprimento dividido por comprimento, um número sem unidade, e PQ é uma distância. Com R₁ = 1 e R₂ = 3, daria 4, mas PQ = 3.",
+    "B": "2(R₂ − R₁)/(R₁R₂) não confere: tem comprimento em cima e comprimento ao quadrado embaixo, o inverso de um comprimento. Com R₁ = 1 e R₂ = 3, daria 4/3, mas PQ = 3.",
+    "C": "2(R₁ + R₂)/(R₂R₁) não confere: também é o inverso de um comprimento. Com R₁ = 1 e R₂ = 3, daria 8/3, mas PQ = 3.",
     "D": "2 (R₂ − R₁)/(R₁ + R₂) não confere: é um número sem unidade e sempre menor que 2. Com R₁ = 1 e R₂ = 3, daria 1 em vez de 3."
    },
-   "armadilha": "A semelhança compara P com os centros; PQ só aparece depois, somando o raio R₁ à distância até O₁.",
+   "armadilha": "Parar em d = R₁(R₁ + R₂)/(R₂ − R₁), a distância de P ao centro O₁, que não está nas alternativas. De O₁ até Q falta um raio R₁: PQ = d + R₁ = 2R₁R₂/(R₂ − R₁), alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "A distância de P ao ponto de tangência Q.",
@@ -736,24 +732,20 @@
   "caminhos": [
    {
     "nome": "análise dimensional",
-    "ideia": "PQ é comprimento; só a E tem unidade de comprimento (R₁R₂ ÷ (R₂ − R₁)): as outras são número puro ou 1 ÷ comprimento."
+    "ideia": "PQ é comprimento; só a alternativa E tem unidade de comprimento (R₁R₂ dividido por R₂ − R₁): as outras são número puro ou o inverso de um comprimento."
    }
   ],
   "quadro": [
    {
-    "linha": "(d)/(d + R₁ + R₂) = (R₁)/(R₂)",
-    "nota": "semelhança pelos raios"
+    "linha": "(d)/(d + R₁ + R₂) = (R₁)/(R₂) → d R₂ = d R₁ + R₁(R₁ + R₂)",
+    "nota": "semelhança pelos raios; multiplicação cruzada"
    },
    {
-    "linha": "d R₂ = d R₁ + R₁(R₁ + R₂)",
-    "nota": "multiplicação cruzada"
-   },
-   {
-    "linha": "d = (R₁(R₁ + R₂))/(R₂ − R₁)",
+    "linha": "d(R₂ − R₁) = R₁(R₁ + R₂) → d = (R₁(R₁ + R₂))/(R₂ − R₁)",
     "nota": "d em evidência"
    },
    {
-    "linha": "PQ = d + R₁ = (2R₁R₂)/(R₂ − R₁)",
+    "linha": "PQ = d + R₁ → (R₁(R₁ + R₂) + R₁(R₂ − R₁))/(R₂ − R₁) → (2R₁R₂)/(R₂ − R₁)",
     "nota": "soma o raio menor"
    }
   ],
@@ -767,7 +759,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P728605ff": {
   "n": "15",
@@ -791,7 +786,7 @@
      ],
      [
       "3!",
-      "3 · 2 · 1 = 6, jeitos de ordenar três pessoas"
+      "3 × 2 × 1 = 6, jeitos de ordenar três pessoas"
      ]
     ]
    },
@@ -805,49 +800,43 @@
     },
     {
      "faz": "Escolha o lugar de Beatriz",
-     "conta": "6 − 1 (o de Ana) − 1 (o oposto) → 4 lugares",
-     "porque": "Beatriz não pode sentar onde está Ana nem no lado oposto ao dela.",
+     "conta": "6 − 1 − 1 = 4",
+     "porque": "Beatriz não pode sentar no lugar de Ana (1) nem no lado oposto a ele (1).",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o lugar de Carlos",
-     "conta": "4 − 1 (o de Beatriz) − 1 (o oposto) → 2 lugares",
-     "porque": "Sobram só os dois lados do par que ninguém usou, e nenhum deles fica em frente a Ana ou a Beatriz.",
+     "conta": "4 − 1 − 1 = 2",
+     "porque": "Tira o lugar de Beatriz (1) e o oposto ao dela (1): sobram os dois lados do par que ninguém usou, e nenhum deles fica em frente a Ana ou a Beatriz.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as etapas",
-     "conta": "6 · 4 · 2 = 48",
-     "porque": "As escolhas são feitas em sequência e cada uma tem sempre o mesmo número de opções.",
+     "conta": "6 × 4 × 2 = 48",
+     "porque": "As escolhas são feitas em sequência e cada uma tem sempre o mesmo número de opções. São 48 formas, alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "48 → alternativa A",
-     "porque": "A pergunta é o número de formas, com as pessoas distintas.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 48",
-   "checagem": "Pelo complemento: sem restrição são 6 · 5 · 4 = 120. Com alguém em frente: escolha a dupla oposta (3 duplas de pessoas), o lugar do primeiro dela (6), o do segundo fica fixo (1) e o terceiro tem 4: 3 · 6 · 4 = 72. 120 − 72 = 48.",
+   "checagem": "Pelo complemento: sem restrição são 6 × 5 × 4 = 120. Com alguém em frente: escolha a dupla oposta (3 duplas de pessoas), o lugar do primeiro dela (6), o do segundo fica fixo (1) e o terceiro tem 4: 3 × 6 × 4 = 72. 120 − 72 = 48.",
    "erradas": {
-    "B": "36 não confere: para cada um dos 6 lugares de Ana, Beatriz tem sempre 4 opções, então o total é múltiplo de 6 · 4 = 24; 36 não é.",
-    "C": "Quem marca C faz 6 · 4 · 1 = 24 e dá só um lugar a Carlos. Mas sobra um par de lados opostos inteiro, e Carlos pode sentar em qualquer um dos dois: 6 · 4 · 2 = 48.",
-    "D": "12 não confere: é menos que as 6 · 4 = 24 formas de acomodar só Ana e Beatriz, e cada uma delas ainda deixa 2 lugares para Carlos.",
-    "E": "8 sai de contar só os conjuntos de lugares, um lado de cada par: 2 · 2 · 2 = 8, sem distribuir as três pessoas neles (falta × 3! = 6)."
+    "B": "36 não confere: para cada um dos 6 lugares de Ana, Beatriz tem sempre 4 opções, então o total é múltiplo de 6 × 4 = 24; 36 não é.",
+    "C": "24 sai de dar um lugar só a Carlos: 6 × 4 × 1 = 24. Mas sobra um par de lados opostos inteiro, e Carlos pode sentar em qualquer um dos dois: 6 × 4 × 2 = 48.",
+    "D": "12 não confere: é menos que as 6 × 4 = 24 formas de acomodar só Ana e Beatriz, e cada uma delas ainda deixa 2 lugares para Carlos.",
+    "E": "8 sai de contar só os conjuntos de lugares, um lado de cada par: 2 × 2 × 2 = 8, sem distribuir as três pessoas neles (falta × 3! = 6)."
    },
-   "armadilha": "Esquecer que Ana, Beatriz e Carlos são pessoas diferentes: escolher os lugares não basta, é preciso dizer quem senta em cada um.",
+   "armadilha": "Escolher só os lugares, um lado de cada par (2 × 2 × 2 = 8, a alternativa E), sem dizer quem senta em cada um. Ana, Beatriz e Carlos são pessoas diferentes: cada escolha de lugares se distribui de 3! = 6 jeitos, 8 × 6 = 48.",
    "alerta": "",
    "essencial": {
     "pede": "De quantas formas três pessoas sentam numa mesa de seis lados sem ninguém em frente a outro.",
-    "chave": "Cada uma em um par diferente de lados opostos: 6 · 4 · 2 = 48.",
+    "chave": "Cada uma em um par diferente de lados opostos: 6 × 4 × 2 = 48.",
     "cuidado": "Cada pessoa sentada tira dois lugares: o dela e o oposto."
    }
   },
   "caminhos": [
    {
     "nome": "lugares, depois pessoas",
-    "ideia": "Escolha um lado de cada par oposto (2 · 2 · 2 = 8 conjuntos de lugares) e distribua as três pessoas neles (3! = 6): 8 · 6 = 48."
+    "ideia": "Escolha um lado de cada par oposto (2 × 2 × 2 = 8 conjuntos de lugares) e distribua as três pessoas neles (3! = 6): 8 × 6 = 48."
    }
   ],
   "quadro": [
@@ -856,15 +845,15 @@
     "nota": "sem restrição"
    },
    {
-    "linha": "Beatriz: 6 − 2 = 4",
-    "nota": "tira o lugar de Ana e o oposto"
+    "linha": "6 − 1 − 1 = 4",
+    "nota": "Beatriz: tira o lugar de Ana e o oposto"
    },
    {
-    "linha": "Carlos: 4 − 2 = 2",
-    "nota": "tira o de Beatriz e o oposto"
+    "linha": "4 − 1 − 1 = 2",
+    "nota": "Carlos: tira o de Beatriz e o oposto"
    },
    {
-    "linha": "6 · 4 · 2 = 48",
+    "linha": "6 × 4 × 2 = 48",
     "nota": "princípio multiplicativo"
    }
   ],
@@ -878,7 +867,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P520ce2ed": {
   "n": "17",
@@ -920,50 +912,49 @@
    "passos": [
     {
      "faz": "Expanda pela primeira linha",
-     "conta": "p = q·(0·1 − 1·1) − (x + 2)·[(x² + x) − (x + 1)] + (x² + 2x)·(x² + x) → p = −q − (x + 2)(x² − 1) + (x² + 2x)(x² + x)",
-     "porque": "Cada elemento da primeira linha multiplica o determinante 2 × 2 que sobra; o do meio entra com sinal de menos.",
+     "conta": "p = q × (0 × 1 − 1 × 1) − (x + 2) × [(x² + x) × 1 − 1 × (x + 1)] + (x² + 2x) × [(x² + x) × 1 − 0 × (x + 1)] → p = −q − (x + 2)(x² − 1) + (x² + 2x)(x² + x)",
+     "porque": "As linhas são (q, x + 2, x² + 2x), (x² + x, 0, 1) e (x + 1, 1, 1). Cada elemento da primeira linha multiplica o determinante 2 × 2 que sobra ao riscar a linha e a coluna dele (diagonal principal menos secundária); o do meio entra com sinal de menos.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique e fatore o resto",
-     "conta": "−(x³ + 2x² − x − 2) + (x⁴ + 3x³ + 2x²) = x⁴ + 2x³ + x + 2 → x³(x + 2) + (x + 2) = (x + 2)(x + 1)(x² − x + 1)",
-     "porque": "Agrupando, x + 2 aparece duas vezes e sai em evidência; x³ + 1 é soma de cubos e fatora em (x + 1)(x² − x + 1).",
+     "conta": "−(x³ + 2x² − x − 2) + (x⁴ + 3x³ + 2x²) → x⁴ + 2x³ + x + 2 → x³(x + 2) + (x + 2) → (x + 2)(x³ + 1) → (x + 2)(x + 1)(x² − x + 1)",
+     "porque": "Abra os dois produtos e junte os termos. Agrupando, x + 2 aparece duas vezes e sai em evidência; x³ + 1 é soma de cubos e fatora em (x + 1)(x² − x + 1).",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva q pelas raízes",
-     "conta": "q = a(x + 1)(x + 2) → p = (x + 1)(x + 2)(x² − x + 1 − a)",
-     "porque": "q tem as raízes −2 e −1, então tem esses dois fatores. Colocando (x + 1)(x + 2) em evidência no p, sobra x² − x + 1 − a.",
+     "faz": "Troque q pela forma com as raízes",
+     "conta": "p = −a(x + 1)(x + 2) + (x + 2)(x + 1)(x² − x + 1) → p = (x + 1)(x + 2)(x² − x + 1 − a)",
+     "porque": "Um polinômio de 2º grau com raízes −2 e −1 é a(x + 1)(x + 2). Trocando q por isso no p, o fator (x + 1)(x + 2) sai em evidência e sobra x² − x + 1 − a.",
      "tipo": "calcular"
     },
     {
      "faz": "Proíba raízes reais no fator que sobra",
-     "conta": "Δ = (−1)² − 4·1·(1 − a) = 4a − 3 → 4a − 3 < 0 → a < 3/4",
-     "porque": "Se x² − x + 1 − a tivesse raiz real, p teria uma raiz além de −2 e −1. Ela só não tem com Δ negativo.",
+     "conta": "Δ = (−1)² − 4 × 1 × (1 − a) → Δ = 1 − 4 + 4a → Δ = 4a − 3 | 4a − 3 < 0 → 4a < 3 → a < 3/4",
+     "porque": "Se x² − x + 1 − a tivesse raiz real, p teria uma raiz além de −2 e −1. Nesse fator, o número que multiplica x² é 1, o que multiplica x é −1 e o termo sem x é 1 − a, daí a conta do Δ. O Δ decide: Δ < 0, nenhuma raiz real; Δ = 0, uma; Δ > 0, duas.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule o discriminante de q",
-     "conta": "q = ax² + 3ax + 2a → b² − 4ac = 9a² − 8a² = a² > 0",
-     "porque": "Expandindo a(x + 1)(x + 2), b = 3a e c = 2a. Como a ≠ 0 (q é de 2º grau), a² é positivo: q tem duas raízes reais distintas, como deve.",
+     "conta": "q = ax² + 3ax + 2a | b² − 4ac = (3a)² − 4 × a × 2a → 9a² − 8a² → a²",
+     "porque": "Expandindo a(x + 1)(x + 2), b = 3a e c = 2a. Como a ≠ 0 (q é de 2º grau), a² é positivo: b² − 4ac > 0, e q tem duas raízes reais distintas, como deve.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte as duas conclusões",
-     "conta": "b² − 4ac > 0 e a < 3/4 → alternativa C",
-     "porque": "O discriminante de q é positivo e a fica abaixo de 3/4: é a combinação da letra C.",
+     "porque": "O discriminante de q é positivo e a fica abaixo de 3/4: é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — b² − 4ac > 0 e a < 3/4",
    "checagem": "Teste dois valores de a: com a = 1/2, x² − x + 1/2 tem Δ = 1 − 2 = −1 e p fica só com −2 e −1; com a = 1, x² − x = x(x − 1) traz as raízes 0 e 1, que o enunciado proíbe.",
    "erradas": {
-    "A": "Quem marca A usa b² − 4ac < 0 no próprio q. Mas q tem raízes −2 e −1, então b² − 4ac = a² > 0. O \"< 0\" vale só para o outro fator de p, x² − x + 1 − a, e dá a < 3/4, não a > 3/4.",
-    "B": "Quem marca B acerta a < 3/4, mas leva o \"b² − 4ac < 0\" do outro fator de p para o q. Como q = a(x + 1)(x + 2) tem duas raízes reais, b² − 4ac = 9a² − 8a² = a² > 0.",
-    "D": "Quem marca D acerta b² − 4ac > 0 em q, mas inverte o sinal no outro fator de p, x² − x + 1 − a. Com 4a − 3 > 0, ele ganha raízes reais extras. Com a = 1, surgem 0 e 1. Precisa 4a − 3 < 0.",
-    "E": "Quem marca E acha que discriminante igual a zero significa \"sem raiz real\". Com a = 3/4, o outro fator vira x² − x + 1/4 = (x − 1/2)². Ele tem a raiz dupla 1/2, que é real. O discriminante desse fator precisa ser negativo: 4a − 3 < 0, logo a < 3/4."
+    "A": "Usa b² − 4ac < 0 no próprio q e ainda inverte a desigualdade de a. Mas q tem raízes −2 e −1, então b² − 4ac = a² > 0. O \"< 0\" vale só para o outro fator de p, x² − x + 1 − a, e dá a < 3/4, não a > 3/4.",
+    "B": "Acerta a < 3/4, mas leva o \"b² − 4ac < 0\" do outro fator de p para o q. Como q = a(x + 1)(x + 2) tem duas raízes reais, b² − 4ac = 9a² − 8a² = a² > 0.",
+    "D": "Acerta b² − 4ac > 0 em q, mas inverte o sinal no outro fator de p, x² − x + 1 − a. Com 4a − 3 > 0, ele ganha raízes reais extras: com a = 1, surgem 0 e 1. Precisa 4a − 3 < 0.",
+    "E": "Vem de achar que discriminante igual a zero significa \"sem raiz real\". Com a = 3/4, o outro fator vira x² − x + 1/4 = (x − 1/2)², que tem a raiz dupla 1/2, real. O discriminante desse fator precisa ser negativo: 4a − 3 < 0, logo a < 3/4."
    },
-   "armadilha": "Exigir Δ > 0 no fator que sobra: o enunciado quer que ele NÃO tenha raiz real, então o Δ dele tem de ser negativo.",
+   "armadilha": "Exigir Δ > 0 no fator que sobra, x² − x + 1 − a, e chegar a a > 3/4 (alternativa D): o enunciado quer que esse fator não tenha raiz real, então o Δ dele tem de ser negativo, e a < 3/4.",
    "alerta": "",
    "essencial": {
     "pede": "O sinal do discriminante de q e a posição de a em relação a 3/4.",
@@ -979,27 +970,23 @@
   ],
   "quadro": [
    {
-    "linha": "p = −q − (x + 2)(x² − 1) + (x² + 2x)(x² + x)",
+    "linha": "p = q × (0 × 1 − 1 × 1) − (x + 2) × [(x² + x) × 1 − 1 × (x + 1)] + (x² + 2x) × [(x² + x) × 1 − 0 × (x + 1)] → p = −q − (x + 2)(x² − 1) + (x² + 2x)(x² + x)",
     "nota": "expansão pela 1ª linha"
    },
    {
-    "linha": "p = −q + x⁴ + 2x³ + x + 2",
-    "nota": "junta os termos"
-   },
-   {
-    "linha": "x⁴ + 2x³ + x + 2 = (x + 2)(x + 1)(x² − x + 1)",
+    "linha": "−(x³ + 2x² − x − 2) + (x⁴ + 3x³ + 2x²) → x⁴ + 2x³ + x + 2 → x³(x + 2) + (x + 2) → (x + 2)(x³ + 1) → (x + 2)(x + 1)(x² − x + 1)",
     "nota": "evidência e soma de cubos"
    },
    {
-    "linha": "p = (x + 1)(x + 2)(x² − x + 1 − a)",
+    "linha": "p = −a(x + 1)(x + 2) + (x + 2)(x + 1)(x² − x + 1) → p = (x + 1)(x + 2)(x² − x + 1 − a)",
     "nota": "q = a(x + 1)(x + 2)"
    },
    {
-    "linha": "Δ = 4a − 3 < 0 → a < 3/4",
+    "linha": "Δ = (−1)² − 4 × 1 × (1 − a) → Δ = 1 − 4 + 4a → Δ = 4a − 3 | 4a − 3 < 0 → 4a < 3 → a < 3/4",
     "nota": "fator sem raiz real"
    },
    {
-    "linha": "b² − 4ac = 9a² − 8a² = a² > 0",
+    "linha": "q = ax² + 3ax + 2a | b² − 4ac = (3a)² − 4 × a × 2a → 9a² − 8a² → a²",
     "nota": "discriminante de q"
    }
   ],
@@ -1013,6 +1000,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

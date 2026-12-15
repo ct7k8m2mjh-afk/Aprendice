@@ -466,20 +466,20 @@
    "passos": [
     {
      "faz": "Monte o modelo em mL",
-     "conta": "a(0) = 1 ℓ = 1000 mL → a(n) = 1000 · (3/5)ⁿ",
-     "porque": "Sobra 1 − 2/5 = 3/5 a cada dia; a pergunta compara com 1 mL.",
+     "conta": "a(0) = 1 ℓ = 1000 mL | a(n) = 1000 × (3/5)ⁿ",
+     "porque": "Se 2/5 do poluente são purificados a cada 24 horas, sobra 1 − 2/5 = 3/5. Cada dia multiplica a quantidade por 3/5, então em n dias ela fica multiplicada por (3/5)ⁿ. O 1 ℓ vira 1000 mL porque a pergunta compara com 1 mL.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a inequação",
-     "conta": "1000 · (3/5)ⁿ < 1 → (3/5)ⁿ < 1/1000 = 10⁻³",
+     "conta": "1000 × (3/5)ⁿ < 1 → (3/5)ⁿ < 1/1000 = 10⁻³",
      "porque": "O 1000 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Aplique log",
-     "conta": "n · log(3/5) < −3 → −0,2n < −3",
-     "porque": "log 10⁻³ = −3; log(3/5) = −0,2 é o valor dado.",
+     "faz": "Aplique log dos dois lados",
+     "conta": "log (3/5)ⁿ < log 10⁻³ → n × log(3/5) < −3 → −0,2n < −3",
+     "porque": "Aplica-se o log (base 10) dos dois lados; como ele é crescente, o sinal < se mantém. O expoente desce multiplicando: log (3/5)ⁿ = n × log(3/5). log 10⁻³ = −3, porque é o expoente do 10; e log(3/5) = −0,2 é o valor dado.",
      "tipo": "calcular"
     },
     {
@@ -489,21 +489,21 @@
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "n > 15 → mínimo inteiro: 16 dias",
-     "porque": "Com n = 15 o modelo dá exatamente 1 mL, que não é menor que 1. É a alternativa E.",
+     "faz": "Teste o limite e conclua",
+     "conta": "a(15) = 1000 × (3/5)¹⁵ = 1000 × 10⁻³ = 1 | n = 16",
+     "porque": "Com o valor dado, (3/5)¹⁵ = 10^(15 × (−0,2)) = 10⁻³: em 15 dias sobra exatamente 1 mL, que não é menor que 1. O menor inteiro maior que 15 é 16: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 16 dias",
    "checagem": "Substitua com o valor dado: (3/5)¹⁵ = 10^(15 × (−0,2)) = 10⁻³, e 1000 · 10⁻³ = 1 mL, que ainda não é menor que 1; com 16 dias, 1000 · 10^(−3,2) ≈ 0,63 mL < 1.",
    "erradas": {
-    "A": "A não confere: com o valor dado, a(10) = 1000 · 10⁻² = 10 mL, bem acima de 1 mL.",
-    "B": "B sai de converter 1 ℓ em 100 mL: −0,2n < −2 → n > 10 → 11.",
-    "C": "C sai de usar o valor exato log 0,6 ≈ −0,222 (n > 13,5 → 14) em vez do −0,2 que a questão manda usar.",
-    "D": "D sai de tomar n = 15, o limite: nesse dia o modelo dá exatamente 1 mL, não menos que 1."
+    "A": "Quem converte 1 ℓ em 100 mL chega a (3/5)ⁿ < 1/100, ou seja, −0,2n < −2 e n > 10, e ainda marca o próprio limite, 10. Mas 1 ℓ = 1000 mL, o que dá n > 15; e o limite não serve, porque a pergunta pede menos que 1 mL.",
+    "B": "Quem converte 1 ℓ em 100 mL (em vez de 1000 mL) chega a (3/5)ⁿ < 1/100: −0,2n < −2, ou seja, n > 10, e o primeiro inteiro é 11. Com 1 ℓ = 1000 mL a conta certa é −0,2n < −3, que dá n > 15.",
+    "C": "Quem não usa o valor dado e calcula log(3/5) = log 3 − log 5 ≈ 0,48 − 0,70 = −0,22 chega a n > 3/0,22 ≈ 13,6 e marca 14. A questão manda usar log(3/5) = −0,2, e aí n > 3/0,2 = 15.",
+    "D": "Quem para em n = 15 resolve a igualdade: com o valor dado, (3/5)¹⁵ = 10^(15 × (−0,2)) = 10⁻³ e o poluente vale 1000 × 10⁻³ = 1 mL, exatamente 1. A pergunta pede menos que 1 mL, então 15 dias ainda não bastam: o mínimo é 16."
    },
-   "armadilha": "Parar em n = 15: a desigualdade é estrita, e em 15 dias o poluente vale exatamente 1 mL.",
+   "armadilha": "Parar em n = 15 e marcar a alternativa D: a desigualdade é estrita (menos que 1 mL), e em 15 dias o poluente vale exatamente 1 mL. O mínimo é 16 dias.",
    "alerta": "Com o valor exato, log(3/5) ≈ −0,222, o resultado mudaria para 14 dias; por isso use sempre o valor que o enunciado dá, que é o que a banca considerou.",
    "essencial": {
     "pede": "o número mínimo de dias para o poluente ficar abaixo de 1 mL",
@@ -519,19 +519,19 @@
   ],
   "quadro": [
    {
-    "linha": "1000 · (3/5)ⁿ < 1",
+    "linha": "a(n) = 1000 × (3/5)ⁿ",
     "nota": "modelo em mL"
    },
    {
-    "linha": "(3/5)ⁿ < 10⁻³",
+    "linha": "(3/5)ⁿ < 1/1000 = 10⁻³",
     "nota": "o 1000 passa dividindo"
    },
    {
     "linha": "−0,2n < −3",
-    "nota": "aplica log com o valor dado"
+    "nota": "log dos dois lados, com o valor dado"
    },
    {
-    "linha": "n > 15",
+    "linha": "n > (−3)/(−0,2) = 15",
     "nota": "dividir por −0,2 inverte o sinal"
    },
    {
@@ -554,7 +554,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0083"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P43e7bcaa": {
   "n": "51",
@@ -624,20 +627,20 @@
     },
     {
      "faz": "Monte a sequência",
-     "conta": "F – V – F – F → alternativa A",
-     "porque": "Só a 2ª afirmativa é verdadeira.",
+     "conta": "",
+     "porque": "Só a 2ª afirmativa é verdadeira: F – V – F – F, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — F – V – F – F",
    "checagem": "Faça dia a dia, tirando 2/5 de cada vez: 1000 − 400 = 600; 600 − 240 = 360; 360 − 144 = 216 mℓ. Bate com a fórmula.",
    "erradas": {
-    "B": "F – F – V – F não confere: com razão 2/5, o 3º dia daria 1000 × (2/5)³ = 64 mℓ e a 1ª seria V; B aceita a razão 2/5 e nega a 1ª. A razão certa é 3/5.",
+    "B": "F – F – V – F nega os 216 mℓ, mas sobram 3/5 por dia: 1000 × (3/5)³ = 216 mℓ, então a 2ª é V. E 2/5 é a fração purificada, não a razão: a 3ª é F.",
     "C": "F – V – F – V acerta os 216 mℓ, mas aceita a PA de razão 3/5. As diferenças entre termos mudam (400, 240, 144), então não é PA.",
-    "D": "V – F – F – V sai de usar 2/5 como o que sobra (64 mℓ) e ainda aceitar uma PA. Os dois juízos falham: sobram 3/5, e a sequência é PG.",
+    "D": "V – F – F – V aceita os 64 mℓ e a PA. Sobram 3/5 por dia: 1000 × (3/5)³ = 216 mℓ, não 64; e as diferenças 400, 240, 144 mudam, então não é PA.",
     "E": "V – F – V – F sai de trocar o que é purificado pelo que sobra: com razão 2/5, 1000 × (2/5)³ = 64 mℓ. Mas 2/5 é o que sai do lago; o que fica é 3/5."
    },
-   "armadilha": "A razão da PG é a fração que sobra (3/5), não a fração purificada (2/5).",
+   "armadilha": "Usar como razão a fração purificada, 2/5: o 3º dia daria 1000 × (2/5)³ = 64 mℓ e a sequência viraria V – F – V – F, alternativa E. A razão é o que sobra, 3/5.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar quatro afirmativas sobre a quantidade de poluente dia após dia.",
@@ -653,19 +656,15 @@
   ],
   "quadro": [
    {
-    "linha": "sobra = 1 − 2/5 = 3/5",
+    "linha": "1 − 2/5 = 3/5",
     "nota": "fração que fica por dia"
    },
    {
-    "linha": "a(n) = 1000 × (3/5)^n",
+    "linha": "a(n) = a(0) × (3/5)^n",
     "nota": "PG de razão 3/5"
    },
    {
-    "linha": "a(3) = 1000 × 27/125",
-    "nota": "elevar ao cubo"
-   },
-   {
-    "linha": "a(3) = 216 mℓ",
+    "linha": "a(3) = 1000 × (3/5)³ = 1000 × 27/125 = 216 mℓ",
     "nota": "2ª afirmativa verdadeira"
    }
   ],
@@ -679,7 +678,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0083"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5b40138e": {
   "n": "47",
@@ -694,7 +696,7 @@
    "antes": {
     "texto": "Cada ano tem duas barras: a escura é de homens, a clara de mulheres; ano sem barra clara tem zero mulheres. Leia as 10 alturas de cada grupo antes de testar as afirmativas. Na moda, conte quantas vezes aparece cada valor, inclusive o zero.",
     "formulas": [
-     "porcentagem = parte ÷ total",
+     "porcentagem = parte/total",
      "moda = valor que mais se repete"
     ],
     "simbolos": [
@@ -713,43 +715,43 @@
     {
      "faz": "Leia as barras",
      "conta": "homens: 2, 1, 5, 5, 5, 2, 1, 2, 7, 5 | mulheres: 3, 0, 4, 2, 1, 2, 1, 0, 0, 1",
-     "porque": "De 2013 a 2022; em 2014, 2020 e 2021 não há barra clara.",
+     "porque": "Barra escura = homens, barra clara = mulheres, de 2013 a 2022. Em 2014, 2020 e 2021 não há barra clara: nesses anos o número de mulheres é 0.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste a I",
-     "conta": "35 + 14 = 49 → I verdadeira",
-     "porque": "Homens somam 35 e mulheres 14.",
+     "conta": "2 + 1 + 5 + 5 + 5 + 2 + 1 + 2 + 7 + 5 = 35 | 3 + 0 + 4 + 2 + 1 + 2 + 1 + 0 + 0 + 1 = 14 | 35 + 14 = 49",
+     "porque": "Somando as barras escuras (homens) e as claras (mulheres), o total de titulados é 49, exatamente o da I: verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a II",
-     "conta": "14/49 ≈ 0,286 = 28,6% < 30% → II verdadeira",
-     "porque": "A parte é o número de mulheres e o total são os 49 titulados.",
+     "conta": "14/49 ≈ 0,286 = 28,6%",
+     "porque": "Percentual = parte/total: a parte são as 14 mulheres e o total os 49 titulados. 28,6% é menor que 30%: a II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a III",
-     "conta": "valor 0: 3 vezes | valor 1: 3 vezes → moda 0 e 1 → III falsa",
-     "porque": "O zero empata com o 1; a série é bimodal, então dizer que a moda é 1 está incompleto.",
+     "conta": "0, 0, 0, 1, 1, 1, 2, 2, 3, 4",
+     "porque": "Moda é o valor que mais se repete. Na lista das mulheres em ordem, o 0 aparece 3 vezes e o 1 também: a série tem duas modas, 0 e 1. Dizer que a moda é 1 deixa o 0 de fora, então a III é falsa.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "I e II corretas → alternativa C",
-     "porque": "Só a III cai.",
+     "conta": "",
+     "porque": "Só a I e a II estão corretas: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — apenas I e II.",
    "checagem": "Para a II, sem dividir: 30% de 49 é 14,7, e as mulheres são 14, menos que isso. Para a III, a lista ordenada 0, 0, 0, 1, 1, 1, 2, 2, 3, 4 mostra o empate.",
    "erradas": {
-    "A": "Apenas I esquece que a II também vale: 14/49 ≈ 28,6%, abaixo de 30%.",
-    "B": "Apenas III erra duas vezes: a I e a II são verdadeiras, e a III é falsa porque o 0 aparece tantas vezes quanto o 1.",
-    "D": "II e III marca a III, que é falsa (o 0 empata com o 1), e deixa de fora a I, que vale (49 titulados).",
-    "E": "I, II e III inclui a III, que é falsa: os anos sem mulheres tituladas (valor 0) são três, como os anos com uma."
+    "A": "Quem marca apenas I divide as mulheres pelos homens em vez do total: 14/35 = 40%, acima de 30%, e acha a II falsa. O total são os 49 titulados, e 14/49 ≈ 28,6%, abaixo de 30%.",
+    "B": "Quem marca apenas III ignora os anos sem barra clara: sem os zeros, o 1 aparece 3 vezes e parece a única moda. Mas o 0 também aparece 3 vezes (2014, 2020 e 2021), então a III é falsa; e a I (35 + 14 = 49) e a II (14/49 ≈ 28,6%) são verdadeiras.",
+    "D": "Quem marca II e III conta a moda sem os anos sem barra clara, e o 1 parece a única moda; mas o 0 aparece 3 vezes (2014, 2020 e 2021), tantas quanto o 1: a III é falsa. E a I, que vale (35 + 14 = 49), fica de fora.",
+    "E": "Quem marca I, II e III acerta a I e a II, mas conta a moda sem os anos sem barra clara, e o 1 parece a única moda. O 0 aparece 3 vezes (2014, 2020 e 2021), tantas quanto o 1: a III é falsa."
    },
-   "armadilha": "Ano sem barra clara é o valor 0, e ele entra na moda: aparece 3 vezes, empatado com o 1.",
+   "armadilha": "Esquecer os anos sem barra clara (valor 0) faz o 1 parecer a única moda e leva a aceitar a III, na alternativa E; o 0 também aparece 3 vezes, empatado com o 1.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre total, porcentagem de mulheres e moda estão corretas.",
@@ -760,7 +762,7 @@
   "caminhos": [
    {
     "nome": "régua dos 30%",
-    "ideia": "0,3 · 49 = 14,7 > 14 confirma a II sem dividir; a lista ordenada das mulheres mostra o empate na moda."
+    "ideia": "0,3 × 49 = 14,7 > 14 confirma a II sem dividir. A lista ordenada das mulheres mostra o empate na moda."
    }
   ],
   "quadro": [
@@ -769,12 +771,12 @@
     "nota": "I: total de titulados"
    },
    {
-    "linha": "14/49 ≈ 28,6%",
+    "linha": "14/49 ≈ 0,286 = 28,6%",
     "nota": "II: abaixo de 30%"
    },
    {
-    "linha": "0 → 3 vezes | 1 → 3 vezes",
-    "nota": "III: moda dupla, não só 1"
+    "linha": "0, 0, 0, 1, 1, 1, 2, 2, 3, 4",
+    "nota": "III: duas modas, 0 e 1"
    }
   ],
   "visual": {
@@ -792,7 +794,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0084"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P874c9db6": {
   "n": "55",
@@ -808,7 +813,7 @@
     "texto": "Use só a linha \"Feminino\" da tabela. A mediana exige ordenar os valores; com 5 valores, é o 3.º. A média é a soma dividida por 5. A ordem pedida é mediana primeiro, média depois.",
     "formulas": [
      "mediana: valor central dos dados ordenados",
-     "média = soma dos valores ÷ quantidade"
+     "média = soma dos valores/quantidade"
     ],
     "simbolos": [
      [
@@ -825,32 +830,26 @@
    "passos": [
     {
      "faz": "Separe os dados",
-     "conta": "Feminino: 4 870 | 4 995 | 4 807 | 4 823 | 4 419",
-     "porque": "São os cinco anos, de 2018 a 2022.",
+     "conta": "4 870 | 4 995 | 4 807 | 4 823 | 4 419",
+     "porque": "São os cinco anos, de 2018 a 2022, só da linha Feminino.",
      "tipo": "localizar"
     },
     {
      "faz": "Ordene e ache a mediana",
-     "conta": "4 419 < 4 807 < 4 823 < 4 870 < 4 995 → mediana = 4 823",
-     "porque": "Com 5 valores, o do meio é o 3.º da lista ordenada.",
+     "conta": "4 419 < 4 807 < 4 823 < 4 870 < 4 995 | 3º = 4 823",
+     "porque": "Mediana é o valor do meio da lista ordenada; com 5 valores, é o 3.º: 4 823.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os valores",
      "conta": "4 870 + 4 995 + 4 807 + 4 823 + 4 419 = 23 914",
-     "porque": "A soma entra na média.",
+     "porque": "A média começa pela soma dos cinco anos.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a média",
      "conta": "23914/5 = 4 782,8",
-     "porque": "Divide-se pelo número de anos.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "mediana 4 823 e média 4 782,8 → alternativa E",
-     "porque": "Na ordem pedida: mediana, depois média.",
+     "porque": "A média é a soma dividida pelos 5 anos. Mediana 4 823 e média 4 782,8, nessa ordem: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -858,11 +857,11 @@
    "checagem": "A média tem de ficar abaixo da mediana, porque o 4 419 é bem menor que os outros e puxa a média para baixo: 4 782,8 < 4 823 confere.",
    "erradas": {
     "A": "4 782,8 e 4 807 inverte a ordem (média primeiro) e usa como mediana o 4 807, que é o 3.º valor da tabela sem ordenar.",
-    "B": "4 807 e 4 872,8 não confere: 4 807 é o 3.º valor sem ordenar, e 4 872,8 · 5 = 24 364, que não é a soma 23 914.",
-    "C": "4 792,8 e 4 823 não confere: além da ordem trocada, 4 792,8 · 5 = 23 964, 50 a mais que a soma 23 914.",
-    "D": "4 823 e 4 792,8 acerta a mediana, mas a média não confere: 4 792,8 · 5 = 23 964, e a soma é 23 914."
+    "B": "4 807 é o 3.º valor da tabela sem ordenar, não a mediana, e 4 872,8 × 5 = 24 364, que não é a soma 23 914.",
+    "C": "4 792,8 e 4 823 não confere: a ordem pedida é mediana e depois média, e 4 792,8 × 5 = 23 964, 50 a mais que a soma 23 914.",
+    "D": "4 823 e 4 792,8 acerta a mediana, mas a média não confere: 4 792,8 × 5 = 23 964, e a soma é 23 914."
    },
-   "armadilha": "A mediana só se lê depois de ordenar: o 3.º valor da tabela (4 807) não é o do meio.",
+   "armadilha": "Tomar como mediana o 3.º valor da tabela sem ordenar, 4 807, e marcar a alternativa B: ordenados, o do meio é 4 823.",
    "alerta": "",
    "essencial": {
     "pede": "A mediana e a média, nessa ordem, dos ingressantes do sexo feminino em cinco anos.",
@@ -873,16 +872,16 @@
   "caminhos": [
    {
     "nome": "desvios",
-    "ideia": "Tome 4 800 como base: desvios +70, +195, +7, +23, −381 somam −86; −86/5 = −17,2, e a média é 4 800 − 17,2 = 4 782,8."
+    "ideia": "Tome 4 800 como base: desvios +70, +195, +7, +23, −381 somam −86, −86/5 = −17,2, e a média é 4 800 − 17,2 = 4 782,8."
    }
   ],
   "quadro": [
    {
-    "linha": "4 419, 4 807, 4 823, 4 870, 4 995",
+    "linha": "4 419 < 4 807 < 4 823 < 4 870 < 4 995 | 3º = 4 823",
     "nota": "ordena; o 3.º é a mediana"
    },
    {
-    "linha": "soma = 23 914",
+    "linha": "4 870 + 4 995 + 4 807 + 4 823 + 4 419 = 23 914",
     "nota": "cinco anos"
    },
    {
@@ -905,7 +904,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0084"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd0eeda35": {
   "n": "56",
@@ -920,7 +922,7 @@
    "antes": {
     "texto": "Cada afirmativa usa um gráfico diferente; leia com cuidado qual grupo é o espaço amostral. Na terceira, o sorteio é entre todas as ingressantes de graduação do sexo feminino em 2021, que o segundo gráfico dá: 3 064. Na quarta, o sorteio é entre os ingressantes de CCS ou CCSH, dos dois sexos.",
     "formulas": [
-     "probabilidade = casos favoráveis ÷ casos possíveis"
+     "probabilidade = casos favoráveis/casos possíveis"
     ],
     "simbolos": [
      [
@@ -937,44 +939,44 @@
    "passos": [
     {
      "faz": "Teste a 1.ª",
-     "conta": "Brasil: 51,1% > 48,9% | CCNE: 212 < 222 | CT: 184 < 389 → F",
-     "porque": "Na população as mulheres são maioria, mas em CCNE e CT os homens são maioria: o \"mesmo ocorre\" é falso.",
+     "conta": "51,1% > 48,9% | 212 < 222 | 184 < 389",
+     "porque": "Pela PNAD 2021 (texto da questão 55), a população tem 51,1% de mulheres e 48,9% de homens: as mulheres são maioria. No 1º gráfico, no CCNE há 212 mulheres e 222 homens, e no CT, 184 contra 389: lá os homens são maioria. O \"mesmo ocorre\" é falso: F.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste a 2.ª",
-     "conta": "tabela: feminino > masculino em 2018 a 2022 | pós 2021: 824 > 537 → V",
-     "porque": "As duas partes se confirmam nos dados.",
+     "conta": "4 870 > 3 952 | 4 995 > 4 253 | 4 807 > 4 015 | 4 823 > 3 542 | 4 419 > 3 386 | 824 > 537",
+     "porque": "Na tabela da questão 55 (2018 a 2022), o feminino supera o masculino em todos os anos; no 2º gráfico, a pós de 2021 tem 824 mulheres e 537 homens. As duas partes se confirmam: V.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste a 3.ª",
-     "conta": "(212 + 184)/3064 = 396/3064 ≈ 0,129 < 0,15 → V",
-     "porque": "O sorteio é entre todas as 3 064 ingressantes de graduação; as de CCNE ou CT são 396.",
+     "conta": "(212 + 184)/3 064 = 396/3 064 ≈ 0,129",
+     "porque": "Probabilidade = casos favoráveis/casos possíveis. Os possíveis são todas as ingressantes de graduação, 3 064 (barra clara de Graduação no 2º gráfico); os favoráveis são as mulheres de CCNE (212) ou CT (184). 0,129 é menor que 0,15: V.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a 4.ª",
-     "conta": "(318 + 474)/(318 + 132 + 474 + 370) = 792/1294 ≈ 0,612 → não é menor que 0,6 → F",
-     "porque": "O grupo são todos os ingressantes de CCS ou CCSH; as mulheres são 792 deles.",
+     "conta": "(318 + 474)/(318 + 132 + 474 + 370) = 792/1 294 ≈ 0,612",
+     "porque": "Os possíveis são todos os ingressantes de CCS ou CCSH, homens e mulheres (318 + 132 + 474 + 370); os favoráveis são as mulheres, 318 + 474. 0,612 não é menor que 0,6: F.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "F – V – V – F → alternativa D",
-     "porque": "É a sequência obtida.",
+     "conta": "",
+     "porque": "A sequência F – V – V – F é a da alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — F – V – V – F.",
-   "checagem": "Na 4.ª, sem dividir: 0,6 · 1 294 = 776,4, e as mulheres são 792, mais que isso; logo a probabilidade passa de 0,6. Na 3.ª, 0,15 · 3 064 = 459,6, e 396 fica abaixo.",
+   "checagem": "Na 4.ª, sem dividir: 0,6 × 1 294 = 776,4, e as mulheres são 792, mais que isso; logo a probabilidade passa de 0,6. Na 3.ª, 0,15 × 3 064 = 459,6, e 396 fica abaixo.",
    "erradas": {
-    "A": "V – V – F – F erra a 1.ª (em CCNE e CT os homens são maioria) e a 3.ª (396/3064 ≈ 0,129, abaixo de 0,15).",
+    "A": "Quem marca V – V – F – F estende aos centros a maioria feminina da população e, na 3.ª, divide só pelas mulheres dos quatro centros: 396/1 188 ≈ 0,33, acima de 0,15. Mas em CCNE (222 > 212) e CT (389 > 184) os homens são maioria, e a 3.ª fala de toda ingressante de graduação: 396/3 064 ≈ 0,129, abaixo de 0,15.",
     "B": "V – F – V – F erra a 1.ª (homens são maioria em CCNE e CT) e a 2.ª (na pós de 2021, 824 mulheres contra 537 homens).",
-    "C": "F – V – V – V erra a 4.ª: 792/1294 ≈ 0,612, que não é menor que 0,6.",
+    "C": "Esta sequência erra a 4.ª: entre os 318 + 132 + 474 + 370 = 1 294 ingressantes de CCS ou CCSH, as mulheres são 318 + 474 = 792, e 792/1 294 ≈ 0,612, que não é menor que 0,6.",
     "E": "F – V – F – F erra a 3.ª. A 3.ª dá F se o sorteio for só entre as mulheres dos quatro centros do gráfico: 396/1188 ≈ 0,33; mas a afirmativa fala de toda ingressante de graduação, as 3 064."
    },
-   "armadilha": "Na 3.ª, o denominador são as 3 064 ingressantes de graduação, e não só as 1 188 dos quatro centros do primeiro gráfico.",
+   "armadilha": "Dividir as 396 mulheres de CCNE ou CT só pelas 1 188 mulheres dos quatro centros do primeiro gráfico dá 396/1 188 ≈ 0,33, acima de 0,15, torna a 3.ª falsa e leva à alternativa E; o sorteio é entre todas as 3 064 ingressantes de graduação, e 396/3 064 ≈ 0,129.",
    "alerta": "O texto da 3.ª afirmativa diz \"ingressante de graduação do sexo feminino\", e o gabarito oficial usa como total as 3 064 do segundo gráfico; com o total só dos quatro centros (1 188), a afirmativa ficaria falsa.",
    "essencial": {
     "pede": "A sequência de V e F das quatro afirmativas.",
@@ -985,25 +987,29 @@
   "caminhos": [
    {
     "nome": "régua do limite",
-    "ideia": "Multiplique o limite pelo total e compare com os favoráveis: 0,15 · 3 064 = 459,6 > 396 (V); 0,6 · 1 294 = 776,4 < 792 (F)."
+    "ideia": "Multiplique o limite pelo total e compare com os favoráveis: 0,15 × 3 064 = 459,6 > 396, então a 3.ª é V. E 0,6 × 1 294 = 776,4 < 792, então a 4.ª é F."
    }
   ],
   "quadro": [
    {
-    "linha": "212 < 222 | 184 < 389",
-    "nota": "1.ª: F"
+    "linha": "212 < 222",
+    "nota": "CCNE: mais homens"
+   },
+   {
+    "linha": "184 < 389",
+    "nota": "CT: mais homens, 1.ª falsa"
    },
    {
     "linha": "824 > 537",
-    "nota": "2.ª: V"
+    "nota": "pós de 2021: 2.ª verdadeira"
    },
    {
-    "linha": "396/3064 ≈ 0,129 < 0,15",
-    "nota": "3.ª: V"
+    "linha": "(212 + 184)/3 064 = 396/3 064 ≈ 0,129",
+    "nota": "3.ª: abaixo de 0,15, verdadeira"
    },
    {
-    "linha": "792/1294 ≈ 0,612 > 0,6",
-    "nota": "4.ª: F"
+    "linha": "(318 + 474)/(318 + 132 + 474 + 370) = 792/1 294 ≈ 0,612",
+    "nota": "4.ª: não é menor que 0,6, falsa"
    }
   ],
   "visual": {
@@ -1021,7 +1027,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0084"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1e2cb189": {
   "n": "48",
@@ -1055,19 +1064,19 @@
     {
      "faz": "Leia os dados",
      "conta": "mulheres: 3, 0, 4, 2, 1, 2, 1, 0, 0, 1",
-     "porque": "De 2013 a 2022; 2014, 2020 e 2021 têm zero.",
+     "porque": "Altura de cada barra clara (mulheres) no eixo vertical, de 2013 a 2022. Em 2014, 2020 e 2021 não há barra clara: zero mulheres, e esses anos também contam.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a média",
      "conta": "14/10 = 1,4",
-     "porque": "A soma das barras é 14.",
+     "porque": "A soma das barras claras é 14; a média divide pelos 10 anos, contando os anos com zero.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os quadrados dos desvios",
-     "conta": "(1,6)² + 3 · (−1,4)² + (2,6)² + 2 · (0,6)² + 3 · (−0,4)² = 2,56 + 5,88 + 6,76 + 0,72 + 0,48 = 16,4",
-     "porque": "Valores 3, 0, 4, 2 e 1 ficam a 1,6; −1,4; 2,6; 0,6 e −0,4 da média; o quadrado tira o sinal.",
+     "conta": "(1,6)² + 3 × (−1,4)² + (2,6)² + 2 × (0,6)² + 3 × (−0,4)² = 2,56 + 5,88 + 6,76 + 0,72 + 0,48 = 16,4",
+     "porque": "Desvio = valor − 1,4: o 3 fica a 1,6; os três zeros a −1,4; o 4 a 2,6; os dois 2 a 0,6; os três 1 a −0,4. O quadrado tira o sinal.",
      "tipo": "calcular"
     },
     {
@@ -1078,18 +1087,17 @@
     },
     {
      "faz": "Conclua",
-     "conta": "1,64 → alternativa B",
-     "porque": "É a variância pedida.",
+     "porque": "A variância é 1,64: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1,640.",
    "checagem": "Pelo atalho \"média dos quadrados menos quadrado da média\": quadrados 9 + 0 + 16 + 4 + 1 + 4 + 1 + 0 + 0 + 1 = 36; 36/10 − 1,4² = 3,6 − 1,96 = 1,64. Fecha.",
    "erradas": {
-    "A": "1,052 não confere: a soma dos quadrados dos desvios é 16,4, e 16,4/10 = 1,64; nem dividindo por 9 se chega a ele (1,82).",
-    "C": "1,700 não confere: daria uma soma de quadrados de 17,0, e a soma correta é 16,4.",
-    "D": "2,072 não confere: passa da variância correta, 1,64, e também da que se obtém dividindo por 9, cerca de 1,82.",
-    "E": "2,288 não confere: passa da variância correta, 1,64, e também da que se obtém dividindo por 9, cerca de 1,82."
+    "A": "1,052 não confere: a soma dos quadrados dos desvios é 16,4, e 16,4/10 = 1,64.",
+    "C": "1,700 não confere: a soma dos quadrados dos desvios é 16,4, e 16,4/10 = 1,64.",
+    "D": "2,072 não confere: a soma dos quadrados dos desvios é 16,4, e 16,4/10 = 1,64.",
+    "E": "2,288 não confere: a soma dos quadrados dos desvios é 16,4, e 16,4/10 = 1,64."
    },
    "armadilha": "Os três anos sem barra clara valem zero e entram na conta; sem eles, a média e a variância mudam.",
    "alerta": "",
@@ -1107,11 +1115,11 @@
   ],
   "quadro": [
    {
-    "linha": "média = 14/10 = 1,4",
+    "linha": "14/10 = 1,4",
     "nota": "dez anos, zeros incluídos"
    },
    {
-    "linha": "soma dos (x − 1,4)² = 16,4",
+    "linha": "(1,6)² + 3 × (−1,4)² + (2,6)² + 2 × (0,6)² + 3 × (−0,4)² = 2,56 + 5,88 + 6,76 + 0,72 + 0,48 = 16,4",
     "nota": "quadrados dos desvios"
    },
    {
@@ -1134,6 +1142,9 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0084"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

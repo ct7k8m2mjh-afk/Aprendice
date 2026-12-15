@@ -39,8 +39,6 @@ export interface OpcAbre { passo?: number; tudo?: boolean; onde?: PassoParada; m
 
 export interface LivroCtx {
   m: MateriaId;
-  /** modo com o menu do site (?menu=1): os endereços de dentro do livro levam o parâmetro junto */
-  menu: boolean;
   licao: Licao;
   spreads: Spread[];
   vista: VistaLicao;
@@ -85,6 +83,22 @@ export function useLivro(): LivroCtx {
 export interface Papel { estado: 'fixo' | 'entra' | 'sai'; dir: 1 | -1 }
 export const PapelCtx = createContext<Papel>({ estado: 'fixo', dir: 1 });
 export const usePapel = () => useContext(PapelCtx);
+
+/**
+ * O livro (e a matéria inteira) cobre a casca do site: enquanto está aberto, o menu e a barra de trás não recebem foco
+ * nem são lidos. O logo do menu, coberto, fica escondido: a abertura do site (ao recarregar) some em fade em vez de voar
+ * até ele por cima da migalha.
+ */
+export function useCobreCasca(pronto: boolean) {
+  useEffect(() => {
+    if (!pronto) return;
+    const els = [...document.querySelectorAll<HTMLElement>('.casca > .lado, .casca > a.sr, .casca > .principal > .topo, .casca > .tabs')].filter((e) => !e.hasAttribute('inert'));
+    els.forEach((e) => e.setAttribute('inert', ''));
+    const logo = document.querySelector<HTMLElement>('.casca > .lado [data-logo-alvo]'), antes = logo?.style.display;
+    if (logo) logo.style.display = 'none';
+    return () => { els.forEach((e) => e.removeAttribute('inert')); if (logo) logo.style.display = antes || ''; };
+  }, [pronto]);
+}
 
 /** A página dupla aberta registra o que sabe fazer com o teclado; a que está saindo não. */
 export function useGanchos(g: Ganchos, ref: MutableRefObject<Ganchos | null>) {

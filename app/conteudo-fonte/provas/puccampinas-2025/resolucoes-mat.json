@@ -141,37 +141,31 @@
     {
      "faz": "Condição do 1º logaritmo",
      "conta": "x² + 3 > 0",
-     "porque": "x² nunca é negativo, então x² + 3 é sempre pelo menos 3: vale para todo x.",
+     "porque": "Condição de existência: só existe logaritmo de número positivo, então o logaritmando (o número dentro do log) tem de ser maior que 0. Como x² nunca é negativo, x² + 3 é sempre pelo menos 3: vale para todo x.",
      "tipo": "comparar"
     },
     {
      "faz": "Condição do 2º logaritmo",
      "conta": "1 − x > 0 → x < 1",
-     "porque": "O número dentro do log tem de ser positivo.",
+     "porque": "O logaritmando 1 − x também tem de ser positivo. Somando x aos dois lados de 1 − x > 0, fica 1 > x, isto é, x < 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte as condições",
      "conta": "todo x real e x < 1 → x < 1",
-     "porque": "A primeira não restringe nada.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "{x ∈ R / x < 1} → alternativa E",
-     "porque": "É o domínio da função.",
+     "porque": "A primeira condição não restringe nada; sobra x < 1, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — {x ∈ R / x < 1}",
    "checagem": "Teste: x = −5 (menor que 1) dá log 28 − 2 log 6, que existe. x = 1 dá log de 0 e x = 1,5 dá log de −0,5: não existem.",
    "erradas": {
-    "A": "0 < x < 1 exclui os negativos sem motivo: em x = −5 a função existe (log 28 − 2 log 6).",
-    "B": "−1 < x < 1 exclui x ≤ −1 sem motivo: em x = −5 a função existe.",
-    "C": "Quem marca C erra o sinal ao isolar o x: transforma 1 − x > 0 em x > 1. Também acha que x² + 3 exige x < √3. Mas 1 − x > 0 dá x < 1, e x² + 3 é sempre positivo.",
-    "D": "x < √3 inclui valores entre 1 e √3, em que 1 − x é negativo e o logaritmo não existe."
+    "A": "0 < x < 1 vem de exigir também x > 0, como se o x tivesse de ser positivo. O que precisa ser positivo é o número dentro de cada log, não o x: em x = −5 a função existe (log 28 − 2 log 6).",
+    "B": "−1 < x < 1 vem de resolver a condição do 2º log como se fosse 1 − x² > 0. A condição é 1 − x > 0, que dá x < 1 sem limite à esquerda: em x = −5 a função existe (log 28 − 2 log 6).",
+    "C": "1 < x < √3 junta dois enganos: errar o sinal ao isolar o x em 1 − x > 0 (achando x > 1) e achar que x² + 3 exige x < √3. Mas 1 − x > 0 dá x < 1, e x² + 3 é sempre positivo.",
+    "D": "x < √3 não confere: inclui valores entre 1 e √3, como x = 1,5, em que 1 − x = −0,5 é negativo e o log (1 − x) não existe."
    },
-   "armadilha": "Resolver x² + 3 > 0 como se tivesse raízes em ±√3: essa soma é sempre positiva.",
+   "armadilha": "Exigir que o próprio x seja positivo, como se o log pedisse x > 0, leva a 0 < x < 1, a alternativa A. O que tem de ser positivo é o número dentro de cada log: x² + 3 sempre é, e 1 − x > 0 dá x < 1, sem limite à esquerda.",
    "alerta": "",
    "essencial": {
     "pede": "O conjunto em que a função existe.",
@@ -209,7 +203,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc784cb63": {
   "n": "23",
@@ -245,7 +242,7 @@
     {
      "faz": "Ache o arco",
      "conta": "arco AB = 2π × 12/6 = 4π ≈ 12,566 m",
-     "porque": "O arco menor AB corresponde a 360°/6 = 60°, 1/6 da volta.",
+     "porque": "O arco menor AB corresponde a 360°/6 = 60°, 1/6 da volta inteira 2π × raio; com π ≈ 3,1416, 4π ≈ 12,566.",
      "tipo": "calcular"
     },
     {
@@ -256,8 +253,8 @@
     },
     {
      "faz": "Ache o intervalo",
-     "conta": "56 < 56,6 < 57 → alternativa C",
-     "porque": "A diferença está entre 56 cm e 57 cm.",
+     "conta": "56 < 56,6 < 57",
+     "porque": "A diferença está entre 56 cm e 57 cm: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -266,10 +263,10 @@
    "erradas": {
     "A": "54 cm a 55 cm não confere: exigiria π entre 3,135 e 3,1375 (12 + 0,55 = 12,55 dividido por 4), abaixo de 3,1416.",
     "B": "58 cm a 59 cm não confere: exigiria um arco de 12,58 m a 12,59 m, mas 4π ≈ 12,566 m.",
-    "D": "Quem marca D arredonda π para cima, para 3,15 (com duas casas, o certo seria 3,14). O arco vira 4 × 3,15 = 12,60 m e, menos o lado de 12 m, sobram 60 cm. Como a diferença é pequena, qualquer erro em π pesa no resultado: 4 × 3,1416 ≈ 12,566 m, e sobram cerca de 56,6 cm.",
+    "D": "60 cm a 61 cm não confere: exigiria um arco de 12,60 m a 12,61 m, mas 4π ≈ 12,566 m, e a diferença é cerca de 56,6 cm.",
     "E": "62 cm a 63 cm não confere: exigiria um arco de 12,62 m a 12,63 m, mas 4π ≈ 12,566 m."
    },
-   "armadilha": "Esquecer de converter a diferença de metros para centímetros, ou arredondar π demais e cair fora do intervalo.",
+   "armadilha": "Arredondar π demais: com π = 3 o arco e a corda ficam iguais (12 m) e a diferença some; com π = 3,14 dá 56 cm, bem na borda do intervalo. Com π ≈ 3,1416, 4π − 12 ≈ 0,566 m = 56,6 cm, a alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "Quanto o arco AB supera a corda AB, em centímetros.",
@@ -285,15 +282,15 @@
   ],
   "quadro": [
    {
-    "linha": "AB = 12",
+    "linha": "AB = 12 m",
     "nota": "lado = raio"
    },
    {
-    "linha": "arco = 2π × 12/6 = 4π ≈ 12,566",
+    "linha": "arco AB = 2π × 12/6 = 4π ≈ 12,566 m",
     "nota": "1/6 da volta"
    },
    {
-    "linha": "12,566 − 12 = 0,566 m = 56,6 cm",
+    "linha": "4π − 12 ≈ 0,566 m = 56,6 cm",
     "nota": "diferença"
    }
   ],
@@ -307,7 +304,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0027"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb28ad2b0": {
   "n": "28",
@@ -335,37 +335,37 @@
    "pista": "Olhe o triângulo MCD: ele é isósceles, com MC = MD.",
    "passos": [
     {
-     "faz": "Ache CM",
-     "conta": "CM = 6√3/2 = 3√3",
-     "porque": "Altura da face equilátera ABC, relativa a AB.",
+     "faz": "Ache CM, a altura da face ABC",
+     "conta": "CM = (6 × √3)/2 = 3√3",
+     "porque": "A face ABC é um triângulo equilátero de lado 6. Como M é o meio de AB, CM é a altura dessa face; num triângulo equilátero de lado ℓ a altura é (ℓ × √3)/2 (Pitágoras na metade do triângulo).",
      "tipo": "calcular"
     },
     {
-     "faz": "Use o triângulo MCD",
-     "conta": "MC = MD = 3√3 → MN ⟂ CD, CN = 3",
-     "porque": "Num isósceles, a mediana da base é altura.",
+     "faz": "Olhe o triângulo MCD",
+     "conta": "MD = MC = 3√3 | CN = 6/2 = 3",
+     "porque": "MD é a altura da face ABD, também equilátera de lado 6, então MD = MC e o triângulo MCD é isósceles de base CD. Num isósceles, o segmento do vértice ao meio da base (MN) é perpendicular à base: o triângulo MNC é retângulo em N, com CN = metade de CD.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule MN",
-     "conta": "MN² = (3√3)² − 3² = 27 − 9 = 18 → MN = 3√2 → alternativa D",
-     "porque": "Pitágoras no triângulo MNC.",
+     "faz": "Calcule MN por Pitágoras",
+     "conta": "MN² = (3√3)² − 3² = 27 − 9 = 18 → MN = √18 → MN = √(9 × 2) → MN = 3√2",
+     "porque": "No triângulo MNC, retângulo em N, a hipotenusa é CM (Pitágoras: cateto² = hipotenusa² − outro cateto²). Para simplificar a raiz, escreva 18 = 9 × 2 e tire o 9 de dentro: √9 = 3.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 3√2",
-   "checagem": "Por coordenadas: A(0, 0, 0), B(6, 0, 0), C(3, 3√3, 0), D(3, √3, 2√6); M = (3, 0, 0) e N = (3, 2√3, √6); MN² = 0 + 12 + 6 = 18, MN = 3√2.",
+   "checagem": "Por coordenadas: A(0, 0, 0), B(6, 0, 0), C(3, 3√3, 0), D(3, √3, 2√6), M = (3, 0, 0) e N = (3, 2√3, √6), então MN² = 0 + 12 + 6 = 18 e MN = 3√2.",
    "erradas": {
     "A": "4√3 não confere: MN é cateto de um triângulo com hipotenusa CM = 3√3 ≈ 5,2, e 4√3 ≈ 6,9 é maior.",
     "B": "4√2 não confere: 4√2 ≈ 5,66 é maior que a hipotenusa CM = 3√3 ≈ 5,2.",
     "C": "3√3 é CM, a altura da face, não MN.",
     "E": "2√2 não confere: (2√2)² = 8, e MN² = 27 − 9 = 18."
    },
-   "armadilha": "Parar em CM = 3√3 (altura da face) sem descer até o meio de CD.",
+   "armadilha": "Parar em CM = 3√3, a altura da face ABC, e marcar a alternativa C: MN vai do meio de AB ao meio de CD e é menor que CM, porque é cateto do triângulo retângulo MNC, cuja hipotenusa é CM.",
    "alerta": "",
    "essencial": {
     "pede": "A medida de MN.",
-    "chave": "CM = 3√3, CN = 3; MN = √(27 − 9) = 3√2.",
+    "chave": "CM = 3√3 | CN = 3 | MN = √(27 − 9) = 3√2",
     "cuidado": "MN é perpendicular a CD porque MCD é isósceles."
    }
   },
@@ -377,16 +377,12 @@
   ],
   "quadro": [
    {
-    "linha": "CM = 6√3/2 = 3√3",
-    "nota": "Ache CM"
+    "linha": "CM = (6 × √3)/2 = 3√3",
+    "nota": "altura da face ABC"
    },
    {
-    "linha": "MC = MD = 3√3 → MN ⟂ CD, CN = 3",
-    "nota": "Use o triângulo MCD"
-   },
-   {
-    "linha": "MN² = (3√3)² − 3² = 27 − 9 = 18 → MN = 3√2",
-    "nota": "Calcule MN"
+    "linha": "MN² = (3√3)² − 3² = 27 − 9 = 18",
+    "nota": "Pitágoras no triângulo MNC"
    }
   ],
   "visual": null,
@@ -399,7 +395,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0030"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paefee94b": {
   "n": "27",
@@ -422,33 +421,33 @@
    "pista": "Qual dos dois, x ou y, pode valer 12?",
    "passos": [
     {
-     "faz": "Soma",
-     "conta": "8,555… = 77/9 → soma 616/9 | conhecidos 44 → x + y = 616/9 − 396/9 = 220/9",
-     "porque": "Dízima em fração.",
+     "faz": "Ache x + y pela média",
+     "conta": "8 + 5/9 = 77/9 | 8 × 77/9 = 616/9 | 2 + 5 + 3 + 12 + 8 + 14 = 44 = 396/9 | 616/9 − 396/9 = 220/9",
+     "porque": "Na dízima 8,555…, a parte que se repete, 0,555…, vale 5/9 (o algarismo que se repete sobre 9); com o 8 = 72/9, a média é 77/9. Média é soma dividida pela quantidade, então os 8 elementos somam 8 × 77/9. Os seis conhecidos somam 44, que em nonos é 44 × 9 = 396 nonos; o que sobra é x + y.",
      "tipo": "calcular"
     },
     {
-     "faz": "Quem é 12",
-     "conta": "se x = 12: y = 112/9 ≈ 12,4 > x (contradiz x > y) → y = 12 e x = 112/9",
-     "porque": "Moda 12 exige outro 12.",
+     "faz": "Decida quem vale 12",
+     "conta": "220/9 − 12 = 220/9 − 108/9 = 112/9",
+     "porque": "Moda é o valor que mais se repete; unimodal quer dizer uma moda só. O 12 já aparece uma vez, então x ou y tem de ser 12 (12 = 108/9). Se fosse x = 12, o outro valeria 112/9 ≈ 12,4, maior que x, contra x > y. Logo y = 12 e x = 112/9.",
      "tipo": "calcular"
     },
     {
-     "faz": "Diferença",
-     "conta": "112/9 − 108/9 = 4/9 → alternativa C",
-     "porque": "x − y.",
+     "faz": "Calcule x − y",
+     "conta": "112/9 − 108/9 = 4/9",
+     "porque": "x − y, com y = 12 = 108/9: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 4/9",
    "checagem": "Confira: 2 + 5 + 112/9 + 3 + 12 + 8 + 12 + 14 = 56 + 112/9 = 616/9; dividido por 8 dá 77/9 = 8,555…; o 12 aparece duas vezes e os demais uma: moda única 12.",
    "erradas": {
-    "A": "2/3 = 6/9 não confere: x − y = 112/9 − 12 = 4/9.",
-    "B": "5/9 não confere: x − y = 4/9.",
-    "D": "7/9 não confere: x − y = 4/9.",
-    "E": "8/9 não confere: x − y = 4/9."
+    "A": "Com y = 12 e x − y = 2/3, x seria 12 + 2/3 e os oito elementos somariam 68 + 2/3; a média daria (68 + 2/3)/8 ≈ 8,583, e não 8,555…",
+    "B": "5/9 é a parte que se repete da média (0,555… = 5/9), não x − y. Com y = 12 e x − y = 5/9, os oito somariam 617/9 e a média daria 617/72 ≈ 8,569, e não 8,555… = 616/72.",
+    "D": "Com y = 12 e x − y = 7/9, os oito elementos somariam 68 + 7/9 = 619/9; a média daria 619/72 ≈ 8,597, e não 8,555… = 616/72.",
+    "E": "Com y = 12 e x − y = 8/9, os oito elementos somariam 68 + 8/9 = 620/9; a média daria 620/72 ≈ 8,611, e não 8,555… = 616/72."
    },
-   "armadilha": "Escolher x = 12 sem testar a condição x > y.",
+   "armadilha": "Converter a dízima, achar 0,555… = 5/9 e marcar a alternativa B só por reconhecer a fração: 5/9 é a parte que se repete da média, não x − y, que dá 4/9.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x − y.",
@@ -464,16 +463,20 @@
   ],
   "quadro": [
    {
-    "linha": "8,555… = 77/9 → soma 616/9 | conhecidos 44 → x + y = 616/9 − 396/9 = 220/9",
-    "nota": "Soma"
+    "linha": "8 × 77/9 = 616/9",
+    "nota": "soma dos oito"
    },
    {
-    "linha": "se x = 12: y = 112/9 ≈ 12,4 > x (contradiz x > y) → y = 12 e x = 112/9",
-    "nota": "Quem é 12"
+    "linha": "616/9 − 396/9 = 220/9",
+    "nota": "x + y"
+   },
+   {
+    "linha": "220/9 − 12 = 220/9 − 108/9 = 112/9",
+    "nota": "x, com y = 12"
    },
    {
     "linha": "112/9 − 108/9 = 4/9",
-    "nota": "Diferença"
+    "nota": "x − y"
    }
   ],
   "visual": null,
@@ -486,7 +489,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pba9549df": {
   "n": "25",
@@ -518,27 +524,32 @@
    "pista": "Conte quantos termos há em cada colchete antes de usar a fórmula da soma.",
    "passos": [
     {
+     "faz": "Escreva a expressão do print",
+     "conta": "(2x × [1 + 2 + ... + (2x − 1)])/(4x × [(2x + 1) + ... + (4x − 1)])",
+     "porque": "Em cima, 2x multiplica a soma de 1 até 2x − 1; embaixo, 4x multiplica a soma de 2x + 1 até 4x − 1.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Some o colchete do numerador",
-     "conta": "1 + 2 + ... + (2x − 1): n = 2x − 1 → (1 + 2x − 1)·(2x − 1)/2 = x·(2x − 1)",
-     "porque": "De 1 até 2x − 1, de 1 em 1, há 2x − 1 termos.",
+     "conta": "n = 2x − 1 | (1 + 2x − 1) × (2x − 1)/2 → x × (2x − 1)",
+     "porque": "Os números 1, 2, ..., 2x − 1 formam uma PA (progressão aritmética: sobem sempre o mesmo valor, aqui 1). Soma da PA = (primeiro + último) × n/2, com n = número de termos; de 1 até 2x − 1 há 2x − 1 termos.",
      "tipo": "calcular"
     },
     {
      "faz": "Some o colchete do denominador",
-     "conta": "(2x + 1) + ... + (4x − 1): n = (4x − 1) − (2x + 1) + 1 = 2x − 1 → (6x)·(2x − 1)/2 = 3x·(2x − 1)",
-     "porque": "Também são 2x − 1 termos, e primeiro + último = 2x + 1 + 4x − 1 = 6x.",
+     "conta": "n = (4x − 1) − (2x + 1) + 1 = 2x − 1 | (2x + 1 + 4x − 1) × (2x − 1)/2 → 3x × (2x − 1)",
+     "porque": "De 1 em 1, a quantidade de termos é último − primeiro + 1; primeiro + último = 2x + 1 + 4x − 1 = 6x, e 6x/2 = 3x.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o quociente e cancele",
-     "conta": "(2x·x·(2x − 1))/(4x·3x·(2x − 1)) = (2x²)/(12x²) = 1/6",
-     "porque": "O fator (2x − 1) e o x² aparecem em cima e embaixo e se cancelam.",
+     "conta": "(2x × x × (2x − 1))/(4x × 3x × (2x − 1)) → (2x²)/(12x²) → 1/6",
+     "porque": "O fator (2x − 1) e o x² aparecem em cima e embaixo e se cancelam; 2/12 = 1/6.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "1/6 → alternativa E",
-     "porque": "O resultado não depende de x.",
+     "porque": "O resultado não depende de x: 1/6, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -547,10 +558,10 @@
    "erradas": {
     "A": "1/2 sai de ficar só com os fatores de fora: 2x/4x = 1/2, esquecendo a razão entre os colchetes, que é 1/3.",
     "B": "1/3 sai de dividir só os colchetes: x(2x − 1)/(3x(2x − 1)) = 1/3, esquecendo os fatores 2x e 4x de fora.",
-    "C": "1/4 não confere: com x = 1 a expressão vale 2·[1]/(4·[3]) = 2/12 = 1/6.",
+    "C": "1/4 não confere: com x = 1 a expressão vale (2 × 1)/(4 × 3) = 2/12 = 1/6.",
     "D": "1/5 não confere: com x = 1 a expressão vale 2/12 = 1/6, e com x = 2 vale 24/144 = 1/6."
    },
-   "armadilha": "Os dois colchetes têm 2x − 1 termos; quem conta errado não consegue cancelar o (2x − 1).",
+   "armadilha": "Dividir só os colchetes e esquecer os fatores 2x e 4x de fora dá 1/3, alternativa B; com eles, o resultado é (2x/4x) × (1/3) = 1/6.",
    "alerta": "",
    "essencial": {
     "pede": "O valor do quociente das duas expressões com PA.",
@@ -566,19 +577,19 @@
   ],
   "quadro": [
    {
-    "linha": "1 + ... + (2x − 1) = (2x)·(2x − 1)/2 = x(2x − 1)",
+    "linha": "(2x × [1 + 2 + ... + (2x − 1)])/(4x × [(2x + 1) + ... + (4x − 1)])",
+    "nota": "a expressão do print"
+   },
+   {
+    "linha": "n = 2x − 1 | (1 + 2x − 1) × (2x − 1)/2 → x × (2x − 1)",
     "nota": "soma do numerador, 2x − 1 termos"
    },
    {
-    "linha": "(2x + 1) + ... + (4x − 1) = (6x)·(2x − 1)/2 = 3x(2x − 1)",
+    "linha": "n = (4x − 1) − (2x + 1) + 1 = 2x − 1 | (2x + 1 + 4x − 1) × (2x − 1)/2 → 3x × (2x − 1)",
     "nota": "soma do denominador, 2x − 1 termos"
    },
    {
-    "linha": "(2x·x(2x − 1))/(4x·3x(2x − 1))",
-    "nota": "monta o quociente"
-   },
-   {
-    "linha": "(2x²)/(12x²) = 1/6",
+    "linha": "(2x × x × (2x − 1))/(4x × 3x × (2x − 1)) → (2x²)/(12x²) → 1/6",
     "nota": "cancela (2x − 1) e x²"
    }
   ],
@@ -592,7 +603,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcb96eb9d": {
   "n": "26",
@@ -625,38 +639,32 @@
    "passos": [
     {
      "faz": "Conte as enfermeiras",
-     "conta": "C(34, 15)·C(19, 15) = 34!/(15!·19!) · 19!/(15!·4!) → 34!/(15!·15!·4!)",
-     "porque": "Sábado: 15 entre 34. Domingo: 15 entre as 19 restantes. O 19! cancela.",
+     "conta": "C(34, 15) × C(19, 15) = 34!/(15! × 19!) × 19!/(15! × 4!) → 34!/(15! × 15! × 4!)",
+     "porque": "C(34, 15) (combinação) é o número de grupos de 15 escolhidos entre 34, sem ordem, e vale 34!/(15! × 19!), com n! (fatorial) = n × (n − 1) × ... × 1 e 19 = 34 − 15. Sábado: 15 entre 34. Domingo: 15 entre as 34 − 15 = 19 restantes, porque quem trabalha no sábado não pode trabalhar no domingo; C(19, 15) = 19!/(15! × 4!), com 4 = 19 − 15 de folga. Para cada equipe de sábado há C(19, 15) equipes de domingo, por isso multiplica. O 19! está em cima e embaixo e cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as médicas",
-     "conta": "C(12, 5)·C(7, 5) = 12!/(5!·7!) · 7!/(5!·2!) → 12!/(5!·5!·2!)",
-     "porque": "Sábado: 5 entre 12. Domingo: 5 entre as 7 restantes. O 7! cancela.",
+     "conta": "C(12, 5) × C(7, 5) = 12!/(5! × 7!) × 7!/(5! × 2!) → 12!/(5! × 5! × 2!)",
+     "porque": "Sábado: 5 entre 12. Domingo: 5 entre as 12 − 5 = 7 restantes, e sobram 7 − 5 = 2 de folga. O 7! está em cima e embaixo e cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as duas contagens",
-     "conta": "(34!·12!)/((15!·15!·4!)·(5!·5!·2!)) → (34!·12!)/((15!·5!)²·4!·2!)",
-     "porque": "Enfermeiras e médicas são escolhas independentes; junte os fatoriais iguais no quadrado.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "(34!·12!)/((15!·5!)²·4!·2!) → alternativa B",
-     "porque": "A expressão bate com B.",
+     "conta": "(34! × 12!)/((15! × 15! × 4!) × (5! × 5! × 2!)) → (34! × 12!)/((15! × 5!)² × 4! × 2!)",
+     "porque": "Enfermeiras e médicas são escolhas independentes, então multiplicam. 15! × 15! × 5! × 5! = (15! × 5!)², porque o quadrado é o número vezes ele mesmo. É a expressão da alternativa B.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — (34!·12!)/((15!·5!)²·4!·2!)",
+   "resposta": "Alternativa B — (34! × 12!)/((15! × 5!)² × 4! × 2!)",
    "checagem": "Confira pela divisão de todos de uma vez: separar as 34 enfermeiras em três grupos com rótulo (15 no sábado, 15 no domingo, 4 de folga) dá 34!/(15!·15!·4!), e as 12 médicas em 5, 5 e 2 dão 12!/(5!·5!·2!): o mesmo produto.",
    "erradas": {
-    "A": "A sai de pôr o 2 das médicas que sobram no numerador em vez de dividir por 2!: (2·34!·12!)/((15!·5!)²·4!) é 4 vezes B.",
-    "C": "Quem marca C põe as pessoas em fila: 34!/4! e 12!/2! contam a ordem delas dentro de cada equipe. Ainda multiplica por 2 nas enfermeiras e por 2 nas médicas (2·2 = 4) para trocar sábado e domingo. Mas equipe não tem ordem (falta dividir por (15!·5!)²), e a troca dos dias já está contada, porque sábado e domingo são dias distintos.",
-    "D": "D sai de contar a ordem dentro das equipes (arranjo, sem o (15!·5!)²) e ainda multiplicar por 2 trocando sábado e domingo, que já são dias distintos.",
-    "E": "E sai de usar arranjo em vez de combinação: 34!/4! e 12!/2! contam a ordem das pessoas, que não importa numa equipe de plantão."
+    "A": "A sai de pôr o 2 das médicas que sobram no numerador em vez de dividir por 2!: (2 × 34! × 12!)/((15! × 5!)² × 4!) é 4 vezes B.",
+    "C": "Quem marca C põe as pessoas em fila: 34!/4! e 12!/2! contam a ordem delas dentro de cada equipe. Ainda multiplica por 2 nas enfermeiras e por 2 nas médicas (2 × 2 = 4) para trocar sábado e domingo. Mas equipe não tem ordem (falta dividir por (15! × 5!)²), e a troca dos dias já está contada, porque sábado e domingo são dias distintos.",
+    "D": "D sai de contar a ordem dentro das equipes (sem o (15! × 5!)² no denominador) e ainda multiplicar por 2 trocando sábado e domingo, que já são dias distintos.",
+    "E": "E sai de contar a ordem das pessoas: 34!/4! e 12!/2! põem cada equipe em fila, e a ordem não importa numa equipe de plantão."
    },
-   "armadilha": "Equipe é grupo sem ordem: falta dividir por 15! e por 5! de cada dia, o que tira o (15!·5!)² do denominador.",
+   "armadilha": "Equipe é grupo sem ordem: sem dividir por 15! e por 5! de cada dia, some o (15! × 5!)² do denominador e sobra (34! × 12!)/(4! × 2!), a alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "O número de escalas diferentes de sábado e domingo.",
@@ -672,15 +680,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(34,15)·C(19,15) = 34!/(15!·15!·4!)",
+    "linha": "C(34, 15) × C(19, 15) = 34!/(15! × 19!) × 19!/(15! × 4!) → 34!/(15! × 15! × 4!)",
     "nota": "enfermeiras de sábado e de domingo"
    },
    {
-    "linha": "C(12,5)·C(7,5) = 12!/(5!·5!·2!)",
+    "linha": "C(12, 5) × C(7, 5) = 12!/(5! × 7!) × 7!/(5! × 2!) → 12!/(5! × 5! × 2!)",
     "nota": "médicas de sábado e de domingo"
    },
    {
-    "linha": "(34!·12!)/((15!·5!)²·4!·2!)",
+    "linha": "(34! × 12!)/((15! × 5!)² × 4! × 2!)",
     "nota": "multiplica e agrupa os fatoriais"
    }
   ],
@@ -694,6 +702,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

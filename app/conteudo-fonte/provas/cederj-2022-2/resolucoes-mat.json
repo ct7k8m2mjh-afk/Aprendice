@@ -139,8 +139,8 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "a100 = 200 → alternativa D",
-     "porque": "É o centésimo termo pedido.",
+     "conta": "",
+     "porque": "O centésimo termo da PA é 200: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -148,10 +148,10 @@
    "checagem": "Ache a PA inteira: a1 = S1 = 2 e a1 + a2 = S2 = 6, logo a2 = 4 e r = 2. Então a100 = 2 + 99 × 2 = 200.",
    "erradas": {
     "A": "100 não confere: a PA é 2, 4, 6, ... (an = 2n), e 100 é o 50º termo, não o 100º.",
-    "B": "101 sai de dividir a soma pelo número de termos: 10100 ÷ 100 = 101. Isso é a média dos 100 primeiros termos, não o último.",
+    "B": "101 sai de dividir a soma pelo número de termos: S100/100 = 10100/100 = 101. Isso é a média dos 100 primeiros termos, não o último.",
     "C": "199 sai de usar só o n² da fórmula: 100² − 99² = 199, esquecendo a parcela + n (que acrescenta 100 − 99 = 1)."
    },
-   "armadilha": "Sn é a soma até n, não o termo n; o termo sai da diferença de duas somas consecutivas.",
+   "armadilha": "Dividir a soma dos 100 primeiros por 100 (10100/100 = 101, alternativa B) dá a média dos termos, não o 100º termo. O 100º termo é S100 − S99 = 200.",
    "alerta": "",
    "essencial": {
     "pede": "O 100º termo de uma PA cuja soma é Sn = n² + n.",
@@ -167,20 +167,16 @@
   ],
   "quadro": [
    {
-    "linha": "S100 = 100² + 100 = 10100",
+    "linha": "S100 = 10100",
     "nota": "soma até 100"
    },
    {
-    "linha": "S99 = 99² + 99 = 9900",
+    "linha": "S99 = 9900",
     "nota": "soma até 99"
    },
    {
-    "linha": "a100 = 10100 − 9900 = 200",
-    "nota": "diferença deixa só o 100º"
-   },
-   {
-    "linha": "200 → D",
-    "nota": "resposta"
+    "linha": "a100 = 200",
+    "nota": "a diferença deixa só o 100º"
    }
   ],
   "visual": null,
@@ -193,7 +189,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5b794017": {
   "n": "32",
@@ -207,9 +206,10 @@
    "antes": {
     "texto": "Não há termo independente, então x = 0 é raiz e x sai em evidência. Sobra um fator de 2º grau, e o sinal do seu Δ diz se ele tem raízes reais. O trabalho real é calcular (√2 − 3)² sem esquecer o termo do meio.",
     "formulas": [
-     "p(x) = x·(x² + (√2 − 3)x + 2)",
-     "Δ = b² − 4ac ; Δ < 0 → nenhuma raiz real",
-     "(a − b)² = a² − 2ab + b²"
+     "p(x) = x(x² + (√2 − 3)x + 2)",
+     "Δ = b² − 4ac",
+     "Δ < 0: nenhuma raiz real",
+     "(m − n)² = m² − 2mn + n²"
     ],
     "simbolos": [
      [
@@ -226,35 +226,35 @@
    "passos": [
     {
      "faz": "Coloque x em evidência",
-     "conta": "p(x) = x³ + (√2 − 3)x² + 2x → x·(x² + (√2 − 3)x + 2)",
-     "porque": "Todo termo tem x, então x = 0 é uma raiz.",
+     "conta": "p(x) = x³ + (√2 − 3)x² + 2x → p(x) = x(x² + (√2 − 3)x + 2)",
+     "porque": "Todo termo tem x, então x = 0 é uma raiz (raiz: valor de x que zera p). As outras raízes são as do fator de 2º grau.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule Δ do fator de 2º grau",
-     "conta": "Δ = (√2 − 3)² − 4·1·2 → (2 − 6√2 + 9) − 8 → 3 − 6√2",
-     "porque": "O quadrado da diferença tem o termo −2·√2·3 = −6√2.",
+     "faz": "Calcule o Δ do fator de 2º grau",
+     "conta": "Δ = (√2 − 3)² − 4 × 1 × 2 → (2 − 6√2 + 9) − 8 → 3 − 6√2",
+     "porque": "O fator x² + (√2 − 3)x + 2 só tem raiz real se o discriminante Δ = b² − 4ac for maior ou igual a 0; aqui a = 1, b = √2 − 3 (o número que multiplica x) e c = 2. O quadrado da diferença tem o termo do meio: −2 × √2 × 3 = −6√2.",
      "tipo": "calcular"
     },
     {
      "faz": "Decida o sinal de Δ",
-     "conta": "6√2 ≈ 8,49 → Δ ≈ 3 − 8,49 ≈ −5,49 < 0",
-     "porque": "Δ negativo: o fator de 2º grau não tem raiz real.",
+     "conta": "Δ ≈ 3 − 8,49 → Δ ≈ −5,49",
+     "porque": "√2 ≈ 1,414, então 6√2 ≈ 8,49. Δ negativo: o fator de 2º grau não tem raiz real.",
      "tipo": "comparar"
     },
     {
-     "faz": "Conte as raízes",
-     "conta": "só x = 0 → 1 raiz real",
-     "porque": "As outras duas raízes são complexas não reais.",
+     "faz": "Conte as raízes reais",
+     "conta": "x = 0 | raízes reais distintas = 1",
+     "porque": "As outras duas raízes são complexas, não reais: a fórmula delas teria a raiz quadrada de Δ, que é negativo.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — o polinômio tem 1 raiz real.",
    "checagem": "Sem raiz quadrada: 6√2 > 3 equivale a 2√2 > 1, e 2√2 = √8 > 1. Logo Δ = 3 − 6√2 é negativo. Outra conferência: o fator q(x) = x² + (√2 − 3)x + 2 tem mínimo positivo, pois −Δ/4 ≈ 1,37 > 0.",
    "erradas": {
-    "A": "A não confere: p(0) = 0, então x = 0 é raiz; e todo polinômio real de grau ímpar tem pelo menos uma raiz real.",
-    "C": "C não confere: 2 raízes distintas exigiriam Δ = 0 ou o fator de 2º grau zerar em x = 0; mas Δ = 3 − 6√2 ≠ 0 e q(0) = 2.",
-    "D": "D sai de esquecer o termo do meio: (√2 − 3)² = 2 + 9 = 11, Δ = 11 − 8 = 3 > 0, e aí seriam 3 raízes."
+    "A": "0 sai de olhar só o fator de 2º grau: Δ < 0, e ele não tem raiz real. Mas o x posto em evidência dá a raiz x = 0, pois p(0) = 0.",
+    "C": "2 raízes reais distintas exigiriam que o fator x² + (√2 − 3)x + 2 tivesse raiz dupla (Δ = 0) ou zerasse em x = 0. Mas Δ = 3 − 6√2 ≠ 0, e o fator vale 2 em x = 0.",
+    "D": "3 sai de esquecer o termo do meio no quadrado: (√2 − 3)² = 2 + 9 = 11, Δ = 11 − 8 = 3 > 0, e o fator teria 2 raízes reais. O certo é (√2 − 3)² = 11 − 6√2, e Δ = 3 − 6√2 < 0."
    },
    "armadilha": "(√2 − 3)² não é 2 + 9: falta o −6√2, e é ele que deixa Δ negativo.",
    "alerta": "",
@@ -272,24 +272,16 @@
   ],
   "quadro": [
    {
-    "linha": "p(x) = x·(x² + (√2 − 3)x + 2)",
-    "nota": "x em evidência: x = 0 é raiz"
+    "linha": "p(x) = x(x² + (√2 − 3)x + 2)",
+    "nota": "x = 0 é raiz"
    },
    {
-    "linha": "Δ = (√2 − 3)² − 8",
-    "nota": "discriminante do fator"
+    "linha": "3 − 6√2",
+    "nota": "Δ do fator"
    },
    {
-    "linha": "Δ = 2 − 6√2 + 9 − 8 = 3 − 6√2",
-    "nota": "quadrado da diferença"
-   },
-   {
-    "linha": "Δ ≈ −5,49 < 0",
+    "linha": "Δ ≈ −5,49",
     "nota": "sem raiz real no fator"
-   },
-   {
-    "linha": "1 raiz real",
-    "nota": "só x = 0"
    }
   ],
   "visual": null,
@@ -302,7 +294,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P28ed538d": {
   "n": "33",
@@ -346,31 +341,30 @@
     },
     {
      "faz": "Aplique o ln",
-     "conta": "e^x = 2 → x = ln 2",
-     "porque": "ln é o expoente a que se eleva e para chegar ao número.",
+     "conta": "x = ln 2",
+     "porque": "ln é o logaritmo na base e (e ≈ 2,72): ln 2 é o expoente a que se eleva e para dar 2. Então e^x = 2 quer dizer x = ln 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Localize ln 2 nos intervalos",
      "conta": "1 < 2 < 3 → ln 1 < ln 2 < ln 3 → 0 < ln 2 < ln 3",
-     "porque": "Como ln cresce e ln 1 = 0, ln 2 fica entre 0 e ln 3.",
+     "porque": "ln cresce: número maior tem ln maior. E ln 1 = 0, porque e⁰ = 1. Então ln 2 fica entre 0 e ln 3.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "x = ln 2 ∈ [0, ln 3] → alternativa A",
-     "porque": "O único intervalo que contém ln 2 é o de 0 a ln 3.",
+     "porque": "O único intervalo que contém ln 2 é [0, ln 3], a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — [0, ln(3)]",
    "checagem": "Substitua na função: com e^x = 2, f(x) = (2 · 2)/(3 · 2 − 10) = 4/(−4) = −1. Bate com o pedido.",
    "erradas": {
-    "B": "B sai de confundir e^x = 2 com x = 2: o número 2 cai em (ln 3, 2]. Mas 2 é o valor de e^x; x = ln 2 ≈ 0,69.",
-    "C": "C sai de resolver f(x) = 1: 2e^x = 3e^x − 10 dá e^x = 10 e x = ln 10 ≈ 2,30, que cai em (2, e]. O pedido é f(x) = −1.",
-    "D": "D não confere: para x > ln(10/3) ≈ 1,2 o denominador é positivo e f(x) > 0; em (e, 3], f fica perto de 0,8, nunca −1."
+    "B": "Quem para em e^x = 2 e lê como x = 2 marca o intervalo (ln 3, 2], que contém o 2. Mas 2 é o valor de e^x; x = ln 2 ≈ 0,69, menor que ln 3 ≈ 1,10.",
+    "C": "Quem resolve f(x) = 1 em vez de f(x) = −1 faz 2e^x = 3e^x − 10, chega a e^x = 10 e x = ln 10 ≈ 2,30, que está em (2, e]. O pedido é f(x) = −1, com o sinal de menos.",
+    "D": "Nenhuma conta da equação leva a um x entre e ≈ 2,72 e 3. O engano mais perto é resolver f(x) = 1, que dá x = ln 10 ≈ 2,30, ainda abaixo de e. Além disso, para x maior que ln(10/3) ≈ 1,20 o denominador 3e^x − 10 é positivo e f(x) é positivo, nunca −1."
    },
-   "armadilha": "e^x = 2 não é x = 2: falta aplicar o ln, e quem esquece marca o intervalo que termina em 2.",
+   "armadilha": "e^x = 2 não é x = 2: falta aplicar o ln, e quem esquece marca o intervalo (ln 3, 2], alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "Em que intervalo está o x com f(x) = −1.",
@@ -390,7 +384,7 @@
     "nota": "denominador passou multiplicando o −1"
    },
    {
-    "linha": "5e^x = 10 → e^x = 2",
+    "linha": "e^x = 10/5 = 2",
     "nota": "o 5 passa dividindo"
    },
    {
@@ -417,7 +411,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P59c88581": {
   "n": "34",
@@ -450,13 +447,13 @@
     {
      "faz": "Complete quadrados no lado esquerdo",
      "conta": "x² − 2√2x + y² + 2√3y = (x − √2)² + (y + √3)² − 2 − 3",
-     "porque": "O centro comum é (√2, −√3), e o −5 vai para o outro lado como +5.",
+     "porque": "(x − √2)² = x² − 2√2x + 2 e (y + √3)² = y² + 2√3y + 3: os quadrados trazem 2 e 3 a mais, que se tiram (−2 − 3). O centro comum é (√2, −√3), e o −5 vai para o outro lado como +5.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache r² da primeira",
      "conta": "(x − √2)² + (y + √3)² = 0 + 5 → r² = 5",
-     "porque": "Na primeira equação o lado direito é 0.",
+     "porque": "Em (x − a)² + (y − b)² = r², o lado direito é o raio ao quadrado. Na primeira equação o lado direito era 0.",
      "tipo": "calcular"
     },
     {
@@ -468,7 +465,7 @@
     {
      "faz": "Calcule a área da coroa",
      "conta": "π(R² − r²) = π(7 − 5) = 2π",
-     "porque": "A área do anel é a do círculo maior menos a do menor.",
+     "porque": "A área do círculo é π × raio². A coroa (o anel) é o círculo maior menos o menor: πR² − πr².",
      "tipo": "concluir"
     }
    ],
@@ -476,10 +473,10 @@
    "checagem": "Atalho: os dois lados esquerdos são iguais, então R² − r² é só a diferença dos lados direitos depois de passar o mesmo +5: (2 + 5) − (0 + 5) = 2. Área 2π.",
    "erradas": {
     "A": "π não confere: exigiria R² − r² = 1, mas os quadrados dos raios são 7 e 5, diferença 2.",
-    "C": "3π não confere: exigiria R² − r² = 3; com r² = 5 e R² = 7 a diferença é 2.",
+    "C": "3π sai de tomar o 2 do lado direito da segunda equação como R² e fazer 5 − 2 = 3. Ao completar quadrados, o 2 também ganha +5: R² = 7, e a diferença é 7 − 5 = 2.",
     "D": "4π não confere: exigiria R² − r² = 4, o dobro da diferença real 7 − 5 = 2."
    },
-   "armadilha": "Calcular os raios (√5 e √7) e subtraí-los antes de elevar ao quadrado complica e erra; a área usa R² − r² direto.",
+   "armadilha": "Tomar o 2 do lado direito da segunda equação como R² e compará-lo com r² = 5 dá 5 − 2 = 3 e área 3π, alternativa C. Ao completar quadrados, os dois lados ganham o mesmo +5: R² = 2 + 5 = 7.",
    "alerta": "",
    "essencial": {
     "pede": "A área do anel entre as duas circunferências.",
@@ -495,19 +492,19 @@
   ],
   "quadro": [
    {
-    "linha": "(x − √2)² + (y + √3)² − 5",
+    "linha": "x² − 2√2x + y² + 2√3y = (x − √2)² + (y + √3)² − 2 − 3",
     "nota": "completar quadrados"
    },
    {
-    "linha": "r² = 0 + 5 = 5",
+    "linha": "(x − √2)² + (y + √3)² = 0 + 5 → r² = 5",
     "nota": "primeira circunferência"
    },
    {
-    "linha": "R² = 2 + 5 = 7",
+    "linha": "(x − √2)² + (y + √3)² = 2 + 5 → R² = 7",
     "nota": "segunda circunferência"
    },
    {
-    "linha": "π(7 − 5) = 2π",
+    "linha": "π(R² − r²) = π(7 − 5) = 2π",
     "nota": "área da coroa"
    }
   ],
@@ -521,7 +518,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1bb4be8a": {
   "n": "36",
@@ -563,20 +563,20 @@
     },
     {
      "faz": "Calcule uma sequência específica",
-     "conta": "D D B B B B B B B B → (0,3%)² · (99,7%)⁸",
-     "porque": "As placas são independentes, então a probabilidade de uma sequência fixa é o produto: duas vezes 0,3% e oito vezes 99,7%.",
+     "conta": "P(D D B B B B B B B B) = (0,3%)² × (99,7%)⁸",
+     "porque": "D é defeituosa e B é boa. As placas são independentes (o defeito de uma não muda a chance da outra), então a chance de uma ordem fixa é o produto: duas vezes 0,3% e oito vezes 99,7%.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as posições das defeituosas",
-     "conta": "C(10, 2) = (10 · 9)/2 → C(10, 2) = 90/2 = 45",
-     "porque": "Escolher quais 2 placas são defeituosas não depende da ordem: trocar as duas entre si dá o mesmo grupo, por isso divide-se por 2.",
+     "conta": "C(10, 2) = (10 × 9)/2 = 90/2 = 45",
+     "porque": "C(10, 2) é a combinação: quantos grupos de 2 placas se formam com 10, sem ordem. 10 × 9 conta cada dupla duas vezes (trocar as duas dá o mesmo grupo), por isso divide por 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Junte e marque",
-     "conta": "P = 45 · (0,3%)² · (99,7%)⁸ → alternativa B",
-     "porque": "As 45 sequências são resultados diferentes, cada uma com a mesma probabilidade, então somam: 45 vezes o valor de uma.",
+     "faz": "Junte as posições",
+     "conta": "P = 45 × (0,3%)² × (99,7%)⁸",
+     "porque": "As 45 ordens são resultados diferentes, cada uma com a mesma chance, então somam: 45 vezes o valor de uma. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -584,10 +584,10 @@
    "checagem": "Confira o fator 45 contando as posições à mão: se a 1ª defeituosa é a placa 1, a outra pode ser 2, 3, ..., 10 (9 casos); se é a placa 2, sobram 8 casos depois dela; e assim por diante: 9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 45.",
    "erradas": {
     "A": "(0,3%)² (99,7%)⁸ sai de esquecer as posições: é a chance de UMA sequência fixa (por exemplo, as duas primeiras defeituosas); faltou multiplicar por C(10, 2) = 45.",
-    "C": "C não confere: 0,3% vale 0,003, não 0,03; e a placa boa tem 99,7%, não 9,97%. Além disso, o fator 10 conta 1 defeituosa, não 2.",
-    "D": "D usa 90 = 10 · 9, que conta a ordem das duas defeituosas (cada par contado duas vezes), e ainda troca 0,3% por 0,03 e 99,7% por 9,97%."
+    "C": "10 × (0,03)² × (9,97%)⁸ sai de correr a vírgula ao passar de porcentagem (0,3% é 0,003, não 0,03; a boa é 99,7%, não 9,97%) e de usar 10 no lugar de C(10, 2) = 45, que escolhe as 2 defeituosas.",
+    "D": "90 = 10 × 9 conta a ordem das duas defeituosas (cada par contado duas vezes); o certo é dividir por 2: 45. E ainda troca 0,3% por 0,03 e 99,7% por 9,97%."
    },
-   "armadilha": "Calcular só (0,3%)² · (99,7%)⁸ é a chance de uma ordem específica; as duas defeituosas podem estar em 45 posições diferentes.",
+   "armadilha": "Calcular só (0,3%)² × (99,7%)⁸, a chance de uma ordem fixa, leva à alternativa A; as duas defeituosas podem ser quaisquer 2 das 10 placas, C(10, 2) = 45 escolhas.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de exatamente 2 das 10 placas serem defeituosas, com defeito de 0,3% por placa.",
@@ -603,20 +603,20 @@
   ],
   "quadro": [
    {
-    "linha": "defeituosa: 0,3% | boa: 99,7%",
+    "linha": "defeituosa: 0,3% | boa: 100% − 0,3% = 99,7%",
     "nota": "probabilidades de cada placa"
    },
    {
-    "linha": "uma sequência: (0,3%)² · (99,7%)⁸",
+    "linha": "P(D D B B B B B B B B) = (0,3%)² × (99,7%)⁸",
     "nota": "2 defeituosas e 8 boas numa ordem fixa"
    },
    {
-    "linha": "C(10, 2) = (10 · 9)/2 = 45",
+    "linha": "C(10, 2) = (10 × 9)/2 = 90/2 = 45",
     "nota": "quais 2 das 10 são as defeituosas"
    },
    {
-    "linha": "P = 45 · (0,3%)² · (99,7%)⁸",
-    "nota": "45 sequências com a mesma chance"
+    "linha": "P = 45 × (0,3%)² × (99,7%)⁸",
+    "nota": "45 ordens com a mesma chance"
    }
   ],
   "visual": null,
@@ -629,7 +629,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P88ac1a22": {
   "n": "18",
@@ -666,19 +669,19 @@
     },
     {
      "faz": "Simplifique a razão do estudante",
-     "conta": "h/15 = 1,5/0,5 → h/15 = 3",
+     "conta": "h/15 = 3",
      "porque": "1,5 m de altura para 0,5 m de sombra: a altura é 3 vezes a sombra. Vale o mesmo para o poste.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe o 15 multiplicando",
-     "conta": "h/15 = 3 → h = 3 × 15",
+     "conta": "h = 3 × 15",
      "porque": "O 15 que divide o h vai para o outro lado multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule e ligue à alternativa",
-     "conta": "h = 3 × 15 → h = 45",
+     "conta": "h = 45 m",
      "porque": "A altura do poste é 45 m, a alternativa A.",
      "tipo": "concluir"
     }
@@ -690,7 +693,7 @@
     "C": "10 m sai de dividir a sombra do poste pela altura do estudante, 15/1,5 = 10, sem usar a sombra de 0,50 m.",
     "D": "5,0 m sai de inverter a razão do estudante (sombra sobre altura): h/15 = 0,5/1,5, que dá h = 5. A sombra de 15 m pede um poste mais alto que ela, não menor."
    },
-   "armadilha": "Parar em 30, a razão entre as sombras, sem multiplicar pela altura do estudante.",
+   "armadilha": "Parar em 30, a razão entre as sombras (15/0,5 = 30), sem multiplicar pela altura do estudante, leva à alternativa B. A altura do poste é 30 × 1,5 = 45 m.",
    "alerta": "",
    "essencial": {
     "pede": "A altura do poste a partir das sombras do poste e do estudante.",
@@ -732,6 +735,9 @@
    ],
    "data": "2026-11-20",
    "lote": "mat-pend-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

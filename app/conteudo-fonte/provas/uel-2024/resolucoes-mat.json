@@ -21,31 +21,31 @@
     {
      "faz": "Média",
      "conta": "(5,00 + 3,50 + 3,20 + 3,10 + 2,70)/5 = 17,50/5 = 3,50",
-     "porque": "As cinco primeiras.",
+     "porque": "O critério II compara cada palavra com a média aritmética das 5 mais frequentes da tabela: aprender 5,00%, predizer 3,50%, criar 3,20%, fazer 3,10% e entender 2,70%. Média é a soma dividida por 5.",
      "tipo": "calcular"
     },
     {
-     "faz": "90% da média",
-     "conta": "0,9 × 3,50 = 3,15 → abaixo: fazer (3,10) e entender (2,70)",
-     "porque": "Critério II.",
+     "faz": "Ache 90% da média",
+     "conta": "0,9 × 3,50 = 3,15 | 3,10 < 3,15 | 2,70 < 3,15",
+     "porque": "90% = 0,9. Pelo critério II, a frequência tem de ser menor que 3,15%: só fazer (3,10%) e entender (2,70%) passam; criar (3,20%), predizer e aprender ficam acima.",
      "tipo": "calcular"
     },
     {
-     "faz": "A mais frequente",
-     "conta": "fazer → alternativa E",
-     "porque": "Critério III.",
+     "faz": "Escolha a mais frequente",
+     "conta": "3,10 > 2,70",
+     "porque": "Critério III: entre as duas que passam, a IA escolhe a mais frequente, fazer, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — A melhor habilidade de uma inteligência artificial é fazer.",
    "checagem": "Teste criar: 3,20 > 3,15, não passa no critério II por 0,05; fazer: 3,10 < 3,15, passa.",
    "erradas": {
-    "A": "Criar (3,20%) não fica abaixo de 3,15%.",
+    "A": "Criar sai de usar a própria média, 3,50%, como limite: abaixo dela ficam criar, fazer e entender, e a mais frequente é criar (3,20%). O critério II pede menos que 90% da média, 0,9 × 3,50 = 3,15%, e criar fica acima.",
     "B": "Entender (2,70%) passa nos critérios, mas fazer (3,10%) também passa e é mais frequente.",
-    "C": "Aprender (5,00%) está muito acima de 3,15%.",
-    "D": "Predizer (3,50%) é igual à média, acima de 90% dela."
+    "C": "Aprender é a mais frequente das cinco, e quem aplica só os critérios I e III a escolhe. Mas o critério II exige menos que 3,15% (90% da média 3,50%), e aprender tem 5,00%.",
+    "D": "Predizer sai de aceitar como limite a própria média, 3,50%, contando o valor igual a ela. O limite do critério II é menor: 0,9 × 3,50 = 3,15%, e predizer tem 3,50%."
    },
-   "armadilha": "Usar a média como limite (3,50) em vez de 90% dela: daria criar.",
+   "armadilha": "Usar a média como limite (3,50%) em vez de 90% dela (3,15%): daria criar, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A palavra escolhida.",
@@ -61,16 +61,16 @@
   ],
   "quadro": [
    {
-    "linha": "17,50/5 = 3,50",
-    "nota": "média"
+    "linha": "(5,00 + 3,50 + 3,20 + 3,10 + 2,70)/5 = 17,50/5 = 3,50",
+    "nota": "média das cinco"
    },
    {
     "linha": "0,9 × 3,50 = 3,15",
-    "nota": "limite"
+    "nota": "limite do critério II"
    },
    {
-    "linha": "fazer",
-    "nota": "escolha"
+    "linha": "3,10 > 2,70",
+    "nota": "fazer é a mais frequente"
    }
   ],
   "visual": null,
@@ -83,7 +83,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3c5f7d68": {
   "n": "44",
@@ -121,31 +124,31 @@
     {
      "faz": "Anote a geração t",
      "conta": "a1 = 1 | a2 = 0 | a3 = 0 | a4 = 0 | ...",
-     "porque": "Só a primeira posição tem vida; todas as outras valem 0.",
+     "porque": "Só a primeira posição tem vida. A regra da prova: a'1 = 1 se a2 = 1; para n > 1, a'n = 1 se a(n+1) + a(n−1) = 1; nos demais casos, 0.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique a regra da posição 1",
-     "conta": "a2 = 0 → a'1 = 0",
+     "conta": "a2 = 0 ≠ 1 | a'1 = 0",
      "porque": "A posição 1 só ganha vida se a2 = 1. Como a2 = 0, ela fica sem vida, mesmo tendo a1 = 1 agora.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a regra da posição 2",
-     "conta": "a3 + a1 = 0 + 1 = 1 → a'2 = 1",
+     "conta": "a3 + a1 = 0 + 1 = 1 | a'2 = 1",
      "porque": "Para n = 2, os vizinhos são a1 e a3. A soma dá exatamente 1, então nasce vida ali.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a regra às posições 3 em diante",
-     "conta": "n = 3: a4 + a2 = 0 + 0 = 0 → a'3 = 0 ; n ≥ 4: 0 + 0 = 0 → a'n = 0",
+     "conta": "n = 3: a4 + a2 = 0 + 0 = 0 ≠ 1 | a'3 = 0 | n ≥ 4: a(n+1) + a(n−1) = 0 + 0 = 0 | a'n = 0",
      "porque": "Daí em diante os dois vizinhos valem 0, a soma é 0 e não é 1. Todas ficam sem vida.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a geração t + 1",
-     "conta": "0, 1, 0, 0, 0, ... → alternativa B",
-     "porque": "Só a posição 2 tem vida na geração seguinte.",
+     "conta": "t + 1: 0, 1, 0, 0, 0, ...",
+     "porque": "Só a posição 2 tem vida na geração seguinte: 0, 1, 0, 0, 0, ..., a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -155,9 +158,9 @@
     "A": "0, 0, 0, ... sai de olhar só o vizinho da direita, a(n+1), em todas as posições. Para n = 2 a regra soma também a1 = 1, e a soma 1 dá vida.",
     "C": "1, 1, 0, ... sai de manter a'1 = 1 porque a1 = 1. A regra da posição 1 olha a2, que vale 0, então a'1 = 0.",
     "D": "1, 1, 0, 1, 0, ... não confere: a'4 depende de a5 + a3 = 0 + 0 = 0, logo a'4 = 0; e a'1 = 0 porque a2 = 0.",
-    "E": "Quem marca E lê 'nos demais casos' como 1, mas a regra manda 0. Só a posição 2 tem vizinhos somando 1. A posição 1 tem a2 = 0, e a posição 3 tem 0 + 0 = 0: as duas dão 0."
+    "E": "1, 1, 1, 1, 1, ... sai de ler 'nos demais casos' como 1, mas a regra manda 0. Só a posição 2 tem vizinhos somando 1; a posição 1 tem a2 = 0 e a posição 3 tem a4 + a2 = 0 + 0 = 0: as duas dão 0."
    },
-   "armadilha": "O valor da própria posição não conta: a posição 1 tem vida em t, mas morre em t + 1 porque a2 = 0.",
+   "armadilha": "Achar que a posição 1 continua viva porque a1 = 1 leva à alternativa C. O valor da própria posição não conta: a posição 1 olha só a2, que vale 0, então a'1 = 0.",
    "alerta": "",
    "essencial": {
     "pede": "A geração seguinte a 1, 0, 0, 0, ... pela regra dada.",
@@ -173,19 +176,15 @@
   ],
   "quadro": [
    {
-    "linha": "t: 1, 0, 0, 0, 0, ...",
-    "nota": "geração dada"
-   },
-   {
-    "linha": "a'1: a2 = 0 → a'1 = 0",
+    "linha": "a'1 = 0",
     "nota": "regra da 1ª posição"
    },
    {
-    "linha": "a'2: a3 + a1 = 0 + 1 = 1 → a'2 = 1",
+    "linha": "a'2 = 1",
     "nota": "soma dos vizinhos é 1"
    },
    {
-    "linha": "a'3: a4 + a2 = 0 + 0 = 0 → a'3 = 0",
+    "linha": "a'3 = 0",
     "nota": "soma 0, sem vida"
    },
    {
@@ -203,7 +202,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7aec9c1b": {
   "n": "13",
@@ -219,7 +221,7 @@
     "texto": "Com lados em PG de razão q > 1 e o menor igual a 1, os lados são 1, q e q²; o maior, q², é a hipotenusa. Pitágoras dá uma equação em q que, trocando q² por uma letra, é exatamente x² = 1 + x. Assim q² = φ, e a área usa os dois catetos.",
     "formulas": [
      "Pitágoras: cateto² + cateto² = hipotenusa²",
-     "área do triângulo retângulo = (cateto · cateto)/2"
+     "área do triângulo retângulo = (cateto × cateto)/2"
     ],
     "simbolos": [
      [
@@ -244,8 +246,8 @@
    "passos": [
     {
      "faz": "Escreva os lados em PG",
-     "conta": "lados: 1 | q | q² (q > 1) → hipotenusa = q²",
-     "porque": "O menor lado é 1 e cada lado seguinte é o anterior vezes q. Como q > 1, q² é o maior, oposto ao ângulo reto.",
+     "conta": "menor = 1 | meio = 1 × q = q | maior = q × q = q²",
+     "porque": "Em PG (progressão geométrica) cada lado é o anterior vezes a razão q; o menor é 1, então os lados são 1, q e q². Como q > 1, q² é o maior, oposto ao ângulo reto: é a hipotenusa.",
      "tipo": "localizar"
     },
     {
@@ -256,32 +258,32 @@
     },
     {
      "faz": "Reconheça a equação de φ",
-     "conta": "x = q² → x² = 1 + x → q² = φ → q = √φ",
-     "porque": "A equação em q² é a mesma de φ, cuja única solução positiva é φ. Como q > 0, q = √φ.",
+     "conta": "x = q² | x² = 1 + x → x = φ | q² = φ → q = √φ",
+     "porque": "Trocando q² por x, a equação do passo anterior vira x² = 1 + x, a do enunciado, cuja única solução positiva é φ. Como q > 0, q = √φ.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área com os catetos",
-     "conta": "área = (1 · q)/2 → área = (1/2)√φ",
+     "conta": "área = (1 × q)/2 → área = (1/2)√φ",
      "porque": "Os catetos são 1 e q; a hipotenusa não entra na fórmula da área.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "área = (1/2)√φ → alternativa E",
-     "porque": "É a área de T escrita em função de φ.",
+     "conta": "",
+     "porque": "É a área de T escrita em função de φ, (1/2)√φ, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — (1/2)√φ",
    "checagem": "Em números: φ ≈ 1,618, q ≈ 1,272 e q² ≈ 1,618. Pitágoras: 1 + 1,618 = 2,618 e 1,618² ≈ 2,618. Fecha, e a área vale 1,272/2 ≈ 0,636.",
    "erradas": {
-    "A": "(1/2)φ sai de usar a hipotenusa como cateto: (1 · q²)/2 = φ/2. A área usa os dois catetos, 1 e q.",
+    "A": "(1/2)φ sai de usar a hipotenusa como cateto: (1 × q²)/2 = φ/2. A área usa os dois catetos, 1 e q.",
     "B": "φ² sai do quadrado da hipotenusa: (q²)² = φ² ≈ 2,618. Isso é um lado ao quadrado, não a área (≈ 0,636).",
     "C": "Quem marca C faz q^4 = φ e tira q = ⁴√φ. Mas Pitágoras dá 1 + q² = q^4, e a equação x² = 1 + x vale para x = q². Então q² = φ e q = √φ.",
-    "D": "Quem marca D toma a medida do menor lado, 1, como se fosse a área. Os catetos medem 1 e q = √φ, então a área é (1 · √φ)/2 ≈ 0,636."
+    "D": "Quem marca D toma a medida do menor lado, 1, como se fosse a área. Os catetos medem 1 e q = √φ, então a área é (1 × √φ)/2 ≈ 0,636."
    },
-   "armadilha": "A hipotenusa é q², não q: quem a usa como cateto na área chega a φ/2.",
+   "armadilha": "Usar a hipotenusa q² como cateto na área: (1 × q²)/2 = φ/2, alternativa A. A área usa os dois catetos, 1 e q: (1 × q)/2 = (1/2)√φ.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo retângulo de lados 1, q, q² em função de φ.",
@@ -297,23 +299,23 @@
   ],
   "quadro": [
    {
-    "linha": "lados: 1, q, q²",
-    "nota": "PG com menor lado 1"
+    "linha": "maior = q × q = q²",
+    "nota": "hipotenusa (q > 1)"
    },
    {
-    "linha": "1 + q² = (q²)²",
-    "nota": "Pitágoras, hipotenusa q²"
+    "linha": "1² + q² = (q²)²",
+    "nota": "Pitágoras"
    },
    {
-    "linha": "x² = 1 + x com x = q² → q² = φ",
-    "nota": "mesma equação de φ"
+    "linha": "x² = 1 + x → x = φ",
+    "nota": "a equação de φ, com x = q²"
    },
    {
-    "linha": "q = √φ",
+    "linha": "q² = φ → q = √φ",
     "nota": "q é positivo"
    },
    {
-    "linha": "área = (1 · q)/2 = (1/2)√φ",
+    "linha": "área = (1 × q)/2 → área = (1/2)√φ",
     "nota": "catetos 1 e q"
    }
   ],
@@ -327,7 +329,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P59e186dc": {
   "n": "18",
@@ -369,44 +374,44 @@
    "passos": [
     {
      "faz": "Teste a I com n = 1",
-     "conta": "f(2π) = sen(2π) = 0 ; g(2π) = 2π ≈ 6,28 → 0 ≠ 6,28",
-     "porque": "Basta um contraexemplo para derrubar um \"para todo\". A igualdade só vale com n = 0: I é falsa.",
+     "conta": "f(2π) = sen(2π) = 0 | g(2π) = 2π ≈ 6,28 | 0 ≠ 6,28",
+     "porque": "Basta um contraexemplo para derrubar um \"para todo\". No ciclo trigonométrico o seno é a altura do ponto: em 2π (uma volta inteira) o ponto volta ao eixo horizontal e o seno vale 0. A igualdade só vale com n = 0: I é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a II",
-     "conta": "f(π/2) = sen(π/2) = 1 ; g(π/2) = π/2 ≈ 1,57 → 1 ≠ 1,57",
-     "porque": "Nesses pontos o seno vale 1 ou −1, mas (2n + 1)π/2 tem módulo pelo menos π/2 ≈ 1,57. Nunca coincidem: II é falsa.",
+     "conta": "f(π/2) = sen(π/2) = 1 | g(π/2) = π/2 ≈ 1,57 | 1 ≠ 1,57",
+     "porque": "Em π/2 (90°) o ponto do ciclo está no topo, e o seno vale 1, o seu maior valor. Nos pontos (2n + 1)π/2 o seno vale 1 ou −1, mas (2n + 1)π/2 tem módulo pelo menos π/2 ≈ 1,57. Nunca coincidem: II é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a III com x = 0",
-     "conta": "f(0) = sen 0 = 0 ; g(0) = 0 → 0 = 0",
+     "conta": "f(0) = sen 0 = 0 | g(0) = 0",
      "porque": "O ponto (0, 0) está nos dois gráficos, então a intersecção não é vazia: III é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue a IV pelo período",
      "conta": "sen(x + 2nπ) = sen x → f(x + 2nπ) = f(x)",
-     "porque": "Somar voltas inteiras de 2π leva ao mesmo ponto do ciclo trigonométrico: IV é verdadeira.",
+     "porque": "O seno é periódico de período 2π: somar voltas inteiras de 2π leva ao mesmo ponto do ciclo trigonométrico. IV é verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Junte os julgamentos",
-     "conta": "I F ; II F ; III V ; IV V → alternativa C",
-     "porque": "A resposta do chatbot erra os pontos, mas acerta a conclusão de que há intersecção.",
+     "conta": "I F | II F | III V | IV V",
+     "porque": "A resposta do chatbot erra os pontos, mas acerta a conclusão de que há intersecção: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — Somente as afirmativas III e IV são corretas.",
    "checagem": "Pela imagem do seno: como −1 ≤ sen x ≤ 1, só pode haver intersecção com |x| ≤ 1. Os pontos 2nπ com n ≠ 0 e todos os (2n + 1)π/2 ficam fora desse intervalo; dentro dele, x = 0 serve.",
    "erradas": {
-    "A": "Aceita I e II, as duas falsas: sen(2π) = 0 ≠ 2π e sen(π/2) = 1 ≠ π/2. Ficam de fora as duas corretas.",
+    "A": "Quem marca a alternativa A aceita sem testar os dois tipos de ponto que o chatbot deu, repetidos nas afirmativas I e II. Mas sen(2π) = 0 ≠ 2π e sen(π/2) = 1 ≠ π/2. E deixa de fora a III, que vale com x = 0 (sen 0 = 0), e a IV, que é o período do seno.",
     "B": "Aceita a I, falsa: com n = 1, f(2π) = 0 e g(2π) = 2π. E deixa de fora a III, que vale com x = 0.",
-    "D": "Aceita I e II, falsas (sen(2π) = 0 ≠ 2π; sen(π/2) = 1 ≠ π/2), e deixa de fora a IV, que é o período do seno.",
+    "D": "Quem marca a alternativa D aceita tudo o que o chatbot disse: os dois tipos de ponto (I e II) e a conclusão (III). Mas sen(2π) = 0 ≠ 2π e sen(π/2) = 1 ≠ π/2. E deixa de fora a IV, que vale porque o seno se repete a cada 2π.",
     "E": "Aceita a II, falsa: nos pontos (2n + 1)π/2 o seno vale ±1, e |(2n + 1)π/2| ≥ π/2 ≈ 1,57."
    },
-   "armadilha": "Confiar no \"para todo n\" do chatbot sem testar um n diferente de zero.",
+   "armadilha": "Confiar no chatbot sem testar: aceitar os pontos que ele deu (I e II) e a conclusão (III) leva à alternativa D. Com n = 1, sen(2π) = 0 e g(2π) = 2π ≈ 6,28: a afirmativa I já cai.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre a intersecção de sen x e x são corretas.",
@@ -422,19 +427,19 @@
   ],
   "quadro": [
    {
-    "linha": "sen(2π) = 0 ; 2π ≈ 6,28 → 0 ≠ 6,28",
+    "linha": "0 ≠ 6,28",
     "nota": "I falsa com n = 1"
    },
    {
-    "linha": "sen(π/2) = 1 ; π/2 ≈ 1,57 → 1 ≠ 1,57",
+    "linha": "1 ≠ 1,57",
     "nota": "II falsa"
    },
    {
-    "linha": "sen 0 = 0 = g(0)",
+    "linha": "g(0) = 0",
     "nota": "III verdadeira: ponto (0, 0)"
    },
    {
-    "linha": "sen(x + 2nπ) = sen x",
+    "linha": "sen(x + 2nπ) = sen x → f(x + 2nπ) = f(x)",
     "nota": "IV verdadeira: período 2π"
    }
   ],
@@ -453,7 +458,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P74d40ae9": {
   "n": "60",
@@ -499,32 +507,31 @@
    "passos": [
     {
      "faz": "Ache os pontos da curva no eixo x",
-     "conta": "(5x/13)² = 1 → 5x/13 = ±1 → x = ±13/5 ; T1 = (−13/5, 0) e M2 = (13/5, 0)",
-     "porque": "Com y = 0, sobra só o termo em x; T1 está no lado x ≤ 0 e M2 no lado x ≥ 0. Item 1: V.",
+     "conta": "(5x/13)² = 1 → 5x/13 = ±1 → x = ±13/5 | T1 = (−13/5, 0), M2 = (13/5, 0)",
+     "porque": "Pontos no eixo x têm y = 0: na equação sobra só o termo em x. Um número ao quadrado dá 1 quando ele é 1 ou −1. T1 está no lado x ≤ 0 e M2 no lado x ≥ 0. Item 1: V.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue os itens de gravitação",
-     "conta": "g = GM/(R + h)² > 0 → peso = m × g ≠ 0",
-     "porque": "A distância ao centro da Terra é R + h, então o item 2 é V; o peso diminui com a altura, mas não se anula: item 4 é F.",
+     "conta": "g = GM/(R + h)² > 0 | peso = m × g ≠ 0",
+     "porque": "Pela lei da gravitação, a aceleração da gravidade a uma distância d do centro da Terra é g = GM/d² (G é uma constante, M a massa da Terra); a uma altura h da superfície, d = R + h, então o item 2 é V. Peso é massa × g: diminui com a altura, mas não se anula, pois g não chega a zero. Item 4: F.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste o triângulo T1M1M2",
-     "conta": "T1 = (−13/5, 0) e M1 = (−13/5, −13/10): mesmo x → T1M1 vertical | T1 e M2: mesmo y → T1M2 horizontal",
-     "porque": "Um lado vertical e um horizontal com o vértice comum T1 formam ângulo reto em T1. Item 3: V.",
+     "conta": "T1 = (−13/5, 0), M1 = (−13/5, −13/10) | T1 = (−13/5, 0), M2 = (13/5, 0)",
+     "porque": "M1 vem do item 3. T1 e M1 têm o mesmo x, então o lado T1M1 é vertical; T1 e M2 têm o mesmo y, então T1M2 é horizontal. Vertical e horizontal se cruzam em ângulo reto, em T1: o triângulo é retângulo. Item 3: V.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste a distância à origem",
-     "conta": "(13/5, 0): distância 13/5 = 2,6 | (0, −17/10): distância 17/10 = 1,7",
-     "porque": "Dois pontos da curva estão a distâncias diferentes de O: a curva não é circunferência. Item 5: F.",
+     "conta": "(10y/17)² = 1 → 10y/17 = −1 → y = −17/10 | (13/5, 0): distância 13/5 = 2,6 | (0, −17/10): distância 17/10 = 1,7",
+     "porque": "Com x = 0 sobra o termo em y; como a curva só tem y ≤ 0, fica 10y/17 = −1 e o ponto (0, −17/10) está na curva. Distância constante exigiria a mesma distância para todos os pontos, e 2,6 ≠ 1,7. Item 5: F.",
      "tipo": "comparar"
     },
     {
      "faz": "Monte a sequência",
-     "conta": "V, V, V, F, F → alternativa A",
-     "porque": "De cima para baixo, na ordem dos itens.",
+     "porque": "De cima para baixo: V, V, V, F, F, a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -536,7 +543,7 @@
     "D": "Ao fazer y = 0, quem marca D inverte a fração: acha x = 5/13 em vez de 13/5. Isso derruba os itens 1 e 3, pois T1M1 deixa de ser vertical. Também julga a gravidade nula acima da atmosfera (itens 2 e 4) e vê a curva como circunferência (item 5).",
     "E": "Quem marca E erra três itens. No 1, y = 0 dá x = ±13/5: é V. No 2, usa a gravidade da superfície, mas a uma altura h ela é GM/(R + h)². No 5, a curva é meia elipse: as distâncias a O vão de 1,7 a 2,6."
    },
-   "armadilha": "A curva parece um arco de circunferência no desenho, mas é meia elipse: 13/5 no eixo x e 17/10 no eixo y.",
+   "armadilha": "A curva parece um arco de circunferência no desenho, e quem confia nele marca o item 5 como V; com o item 1 V, a única opção que sobra é a alternativa B. Mas é meia elipse: corta o eixo x em ±13/5 = ±2,6 e o eixo y em −17/10 = −1,7.",
    "alerta": "A questão mistura Matemática e Física: os itens 2 e 4 são de gravitação (g = GM/(R + h)²), e a curva é uma elipse, não uma circunferência.",
    "essencial": {
     "pede": "A sequência de V e F dos cinco itens sobre a trajetória da sonda.",
@@ -552,24 +559,16 @@
   ],
   "quadro": [
    {
-    "linha": "(5x/13)² = 1 → x = ±13/5",
-    "nota": "y = 0 na curva"
+    "linha": "(5x/13)² = 1 → 5x/13 = ±1 → x = ±13/5",
+    "nota": "y = 0 na curva: item 1 V"
    },
    {
-    "linha": "T1 = (−13/5, 0) ; M2 = (13/5, 0)",
-    "nota": "item 1: V"
-   },
-   {
-    "linha": "g = GM/(R + h)² ≠ 0",
+    "linha": "g = GM/(R + h)² > 0",
     "nota": "itens 2 V e 4 F"
    },
    {
-    "linha": "T1M1 vertical, T1M2 horizontal → ângulo reto",
-    "nota": "item 3: V"
-   },
-   {
-    "linha": "13/5 = 2,6 ≠ 17/10 = 1,7",
-    "nota": "item 5: F"
+    "linha": "(10y/17)² = 1 → 10y/17 = −1 → y = −17/10",
+    "nota": "x = 0 na curva; distâncias 2,6 e 1,7: item 5 F"
    }
   ],
   "visual": null,
@@ -582,7 +581,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4d4298e1": {
   "n": "8",
@@ -706,9 +708,9 @@
    "antes": {
     "texto": "A questão entrega a regra pronta: o ponto girado sai do produto da matriz M pelo vetor coluna (a, b). Multiplicar é linha da matriz vezes coluna do vetor. Depois troque cos θ e sen θ pelos valores de π/6, que é 30°.",
     "formulas": [
-     "a' = cos θ · a − sen θ · b",
-     "b' = sen θ · a + cos θ · b",
-     "cos(π/6) = (√3)/2 ; sen(π/6) = 1/2"
+     "a' = cos θ × a − sen θ × b",
+     "b' = sen θ × a + cos θ × b",
+     "cos(π/6) = (√3)/2 | sen(π/6) = 1/2"
     ],
     "simbolos": [
      [
@@ -729,38 +731,32 @@
    "passos": [
     {
      "faz": "Multiplique a primeira linha",
-     "conta": "a' = cos θ · a + (−sen θ) · b → a' = cos θ · a − sen θ · b",
+     "conta": "a' = cos θ × a + (−sen θ) × b → a' = cos θ × a − sen θ × b",
      "porque": "Linha 1 de M (cos θ, −sen θ) vezes a coluna (a, b): termo a termo, depois soma.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique a segunda linha",
-     "conta": "b' = sen θ · a + cos θ · b",
+     "conta": "b' = sen θ × a + cos θ × b",
      "porque": "Linha 2 de M (sen θ, cos θ) vezes a mesma coluna.",
      "tipo": "calcular"
     },
     {
      "faz": "Troque pelos valores de π/6",
-     "conta": "a' = (√3)/2 · a − 1/2 · b ; b' = 1/2 · a + (√3)/2 · b",
-     "porque": "π/6 é 30°: cos 30° = (√3)/2 e sen 30° = 1/2.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "P' = ((√3)/2 a − 1/2 b, 1/2 a + (√3)/2 b) → alternativa E",
-     "porque": "É exatamente o par da alternativa E, com o sinal de menos só na primeira coordenada.",
+     "conta": "a' = (√3)/2 × a − 1/2 × b | b' = 1/2 × a + (√3)/2 × b",
+     "porque": "π/6 é 30°: cos 30° = (√3)/2 e sen 30° = 1/2. O par, com o menos só na 1.ª coordenada, é o da alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — P' = ((√3)/2 a − 1/2 b, 1/2 a + (√3)/2 b)",
    "checagem": "Teste com P = (1, 0), sobre o eixo x: a fórmula dá P' = ((√3)/2, 1/2), que tem distância 1 até a origem e faz 30° com o eixo x, no sentido anti-horário. É o giro pedido.",
    "erradas": {
-    "A": "Quem marca A passa o sinal de menos de −sen θ para o cos θ da 2ª linha. Assim (0, 1) vai para (1/2, −(√3)/2), e não para (−1/2, (√3)/2): vira um espelhamento, não um giro.",
-    "B": "Quem marca B usa cos 30° = 1/2 no lugar de (√3)/2; 1/2 é o valor de sen 30°. Os sinais estão certos, mas (1, 0) vai para (1/2, 1/2), mais perto da origem. Um giro mantém a distância até a origem.",
-    "C": "Quem marca C junta dois erros: usa cos 30° = 1/2 em vez de (√3)/2 e põe o menos no cos θ da 2ª linha, não no sen θ da 1ª. Com (1, 0), dá (1/2, 1/2), perto demais de O.",
-    "D": "Quem marca D troca os valores: usa cos = 1/2 e sen = (√3)/2, que são de 60°, e ainda perde o menos de −sen θ. Com (1, 0), dá (1/2, (√3)/2), a 60° do eixo x."
+    "A": "Passar o sinal de menos de −sen θ para o cos θ da 2.ª linha dá este par. Assim (0, 1) vai para (1/2, −(√3)/2), e não para (−1/2, (√3)/2): vira um espelhamento, não um giro.",
+    "B": "Usar cos 30° = 1/2 no lugar de (√3)/2 dá este par; 1/2 é o valor de sen 30°. Os sinais estão certos, mas (1, 0) vai para (1/2, 1/2), mais perto da origem, e um giro mantém a distância até a origem.",
+    "C": "Este par junta dois erros: cos 30° = 1/2 em vez de (√3)/2, e o menos no cos θ da 2.ª linha, não no sen θ da 1.ª. Com (1, 0), dá (1/2, 1/2), perto demais de O.",
+    "D": "Este par troca os valores: usa cos = 1/2 e sen = (√3)/2, que são de 60°, e ainda perde o menos de −sen θ. Com (1, 0), dá (1/2, (√3)/2), a 60° do eixo x."
    },
-   "armadilha": "Cada linha de M multiplica a coluna (a, b) termo a termo; o sinal de menos de −sen θ fica só na primeira coordenada.",
+   "armadilha": "Passar o sinal de menos de −sen θ para o cos θ da 2.ª linha dá ((√3)/2 a + 1/2 b, 1/2 a − (√3)/2 b), a alternativa A; o menos fica só na 1.ª coordenada.",
    "alerta": "",
    "essencial": {
     "pede": "As coordenadas de P' depois do giro de π/6 no sentido anti-horário.",
@@ -776,20 +772,16 @@
   ],
   "quadro": [
    {
-    "linha": "a' = cos θ · a − sen θ · b",
+    "linha": "a' = cos θ × a + (−sen θ) × b → a' = cos θ × a − sen θ × b",
     "nota": "linha 1 × coluna"
    },
    {
-    "linha": "b' = sen θ · a + cos θ · b",
+    "linha": "b' = sen θ × a + cos θ × b",
     "nota": "linha 2 × coluna"
    },
    {
-    "linha": "cos(π/6) = (√3)/2 ; sen(π/6) = 1/2",
+    "linha": "a' = (√3)/2 × a − 1/2 × b | b' = 1/2 × a + (√3)/2 × b",
     "nota": "valores de 30°"
-   },
-   {
-    "linha": "P' = ((√3)/2 a − 1/2 b, 1/2 a + (√3)/2 b)",
-    "nota": "substitui"
    }
   ],
   "visual": null,
@@ -802,6 +794,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

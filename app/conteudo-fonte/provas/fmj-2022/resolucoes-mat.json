@@ -234,26 +234,26 @@
    "passos": [
     {
      "faz": "Conte os termos",
-     "conta": "N = 1 + 2 + ... + 30 → N = 30 × 31/2 → N = 465",
-     "porque": "Há um 1, dois 2, ..., trinta 30: a quantidade é a soma de 1 a 30.",
+     "conta": "N = 1 + 2 + ... + 30 = 30 × 31/2 = 465",
+     "porque": "Há um 1, dois 2, ..., trinta 30: a quantidade é a soma de 1 a 30. Somando o primeiro com o último, 1 + 30 = 31, o segundo com o penúltimo, 2 + 29 = 31, e assim por diante, formam-se 15 pares de 31: 30 × 31/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a posição central",
      "conta": "(465 + 1)/2 = 233",
-     "porque": "Com 465 termos, número ímpar, a mediana é o 233º termo.",
+     "porque": "A mediana é o termo do meio da lista em ordem crescente, e a sequência já vem em ordem. Com 465 termos, número ímpar, o do meio é o 233º: 232 antes e 232 depois.",
      "tipo": "calcular"
     },
     {
      "faz": "Localize o bloco da posição 233",
      "conta": "21 × 22/2 = 231 | 22 × 23/2 = 253",
-     "porque": "Até o último 21 há 231 termos; os 22 ocupam as posições 232 a 253. A posição 233 está entre elas.",
+     "porque": "Pela mesma soma, até o último 21 há 1 + 2 + ... + 21 = 231 termos, e até o último 22, 253. Os 22 ocupam as posições 232 a 253, e a 233 está entre elas.",
      "tipo": "localizar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "233º termo = 22 → alternativa A",
-     "porque": "A mediana é o valor que ocupa a posição central.",
+     "conta": "",
+     "porque": "A posição 233 está no bloco dos 22: a mediana é 22, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -261,9 +261,9 @@
    "checagem": "Conte os lados: abaixo da posição 233 ficam 232 termos e acima ficam 465 − 233 = 232 termos. Do número 22 em diante há 465 − 231 = 234 termos, mais da metade; até o 21 há só 231, menos da metade. Fecha com 22.",
    "erradas": {
     "B": "15,5 sai de ignorar as repetições e tomar a mediana de 1, 2, ..., 30: (15 + 16)/2 = 15,5. Os números maiores aparecem mais vezes e puxam a mediana para cima.",
-    "C": "18 não confere: os 18 ocupam as posições 154 a 171, bem antes da posição central 233.",
-    "D": "21,5 não confere: com 465 termos, número ímpar, a mediana é um termo só, o 233º, e não a média de dois. Os 21 terminam na posição 231.",
-    "E": "15 não confere: os 15 ocupam as posições 106 a 120, longe da posição central 233."
+    "C": "Os 18 ocupam as posições 154 a 171 (até o último 17 há 17 × 18/2 = 153 termos), bem antes da posição central 233.",
+    "D": "Com 465 termos, número ímpar, a mediana é um termo só, o 233º, e não a média de dois. Os 21 terminam na posição 231, e o 233º já é 22.",
+    "E": "15 sai de tomar a metade do maior número, 30/2 = 15, como se a mediana fosse o meio de 1 a 30 sem repetições. Mas os números maiores aparecem mais vezes: os 15 ocupam só as posições 106 a 120, longe da posição central 233."
    },
    "armadilha": "Os números maiores se repetem mais: a mediana não é o meio de 1 a 30, e sim o termo da posição 233.",
    "alerta": "",
@@ -281,7 +281,7 @@
   ],
   "quadro": [
    {
-    "linha": "N = 30 × 31/2 = 465",
+    "linha": "N = 1 + 2 + ... + 30 = 30 × 31/2 = 465",
     "nota": "total de termos"
    },
    {
@@ -289,12 +289,12 @@
     "nota": "posição da mediana"
    },
    {
-    "linha": "21 × 22/2 = 231 ; 22 × 23/2 = 253",
-    "nota": "o 22 ocupa 232 a 253"
+    "linha": "21 × 22/2 = 231",
+    "nota": "último 21"
    },
    {
-    "linha": "233º termo = 22 → A",
-    "nota": "mediana"
+    "linha": "22 × 23/2 = 253",
+    "nota": "o 22 ocupa 232 a 253"
    }
   ],
   "visual": null,
@@ -307,7 +307,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb9a75311": {
   "n": "18",
@@ -322,7 +325,7 @@
    "antes": {
     "texto": "Os dois triângulos têm base no lado menor (do vértice até P e de Q até o outro vértice) e o terceiro vértice no lado oposto, então a altura de cada um é o comprimento inteiro do retângulo. Somando as áreas, as duas bases juntas valem a largura menos PQ. Fica fácil com largura 1 e comprimento 3.",
     "formulas": [
-     "área do triângulo = base × altura ÷ 2",
+     "área do triângulo = (base × altura)/2",
      "soma das bases = largura − PQ"
     ],
     "simbolos": [
@@ -347,53 +350,52 @@
     {
      "faz": "Some as áreas dos triângulos",
      "conta": "(a × 3)/2 + (b × 3)/2 → (3(a + b))/2",
-     "porque": "As bases a e b ficam no lado menor, e a altura de cada um é o comprimento 3.",
+     "porque": "Chame de a e b as bases dos dois triângulos: os pedaços do lado menor entre cada canto e os pontos P e Q. A altura de cada triângulo é o comprimento 3. Área do triângulo = (base × altura)/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a um décimo do retângulo",
-     "conta": "(3(a + b))/2 = 3/10 → a + b = 1/5 → PQ = 1 − 1/5 = 4/5",
-     "porque": "As bases e PQ completam a largura 1.",
+     "conta": "(3(a + b))/2 = 3/10 → 3(a + b) = 6/10 → a + b = 1/5 | PQ = 1 − 1/5 = 4/5",
+     "porque": "Um décimo da área do retângulo, 3, é 3/10. Multiplique os dois lados por 2 e depois divida por 3. As bases a e b e o segmento PQ juntos completam a largura 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a razão pedida",
-     "conta": "3/(4/5) → 15/4 → 3,75",
-     "porque": "Lado maior 3 dividido por PQ = 4/5.",
+     "conta": "3/(4/5) → 3 × 5/4 → 15/4 → 3,75",
+     "porque": "Lado maior 3 dividido por PQ = 4/5. Dividir por uma fração é multiplicar pela fração invertida.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque a alternativa",
-     "conta": "3,75 → alternativa D",
-     "porque": "É a razão entre o lado maior e PQ.",
+     "porque": "A razão entre o lado maior e PQ é 3,75: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 3,75",
-   "checagem": "Com largura 4 e comprimento 12 (área 48): PQ = 12 ÷ 3,75 = 3,2, e as bases somam 4 − 3,2 = 0,8; os triângulos somam 12 × 0,8 ÷ 2 = 4,8, que é um décimo de 48.",
+   "checagem": "Com largura 4 e comprimento 12 (área 48): PQ = 12/3,75 = 3,2, e as bases somam 4 − 3,2 = 0,8. Os triângulos somam (12 × 0,8)/2 = 4,8, que é um décimo de 48.",
    "erradas": {
-    "A": "3,25 não confere: com largura 1, PQ = 3 ÷ 3,25 ≈ 0,92, as bases somam ≈ 0,08 e os triângulos ficam com 1/26 do retângulo, não 1/10.",
-    "B": "3,5 não confere: PQ = 3 ÷ 3,5 ≈ 0,86, as bases somam ≈ 0,14 e os triângulos ficam com 1/14 do retângulo, não 1/10.",
-    "C": "4 não confere: PQ = 3 ÷ 4 = 0,75, as bases somam 0,25 e os triângulos ficam com 1/8 do retângulo, não 1/10.",
+    "A": "3,25 não confere: com largura 1, PQ = 3/3,25 ≈ 0,92, as bases somam ≈ 0,08 e os triângulos ficam com 1/26 do retângulo, não 1/10.",
+    "B": "3,5 não confere: PQ = 3/3,5 ≈ 0,86, as bases somam ≈ 0,14 e os triângulos ficam com 1/14 do retângulo, não 1/10.",
+    "C": "4 não confere: PQ = 3/4 = 0,75, as bases somam 0,25 e os triângulos ficam com 1/8 do retângulo, não 1/10.",
     "E": "3 não confere: PQ seria a largura inteira, as bases seriam zero e não haveria triângulos."
    },
-   "armadilha": "A altura de cada triângulo é o comprimento inteiro do retângulo, e as bases somam a largura menos PQ, não PQ.",
+   "armadilha": "Confundir PQ com o lado menor inteiro e responder a razão comprimento/largura, 3 (alternativa E): P e Q ficam dentro do lado menor, e PQ é só o pedaço entre eles.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre o lado maior do retângulo e PQ para os triângulos somarem 1/10 da área.",
-    "chave": "Com largura 1 e comprimento 3: 3(a + b) ÷ 2 = 0,3, logo a + b = 0,2 e PQ = 0,8; a razão é 3 ÷ 0,8 = 3,75.",
+    "chave": "Com largura 1 e comprimento 3: (3(a + b))/2 = 3/10, logo a + b = 1/5 e PQ = 4/5, e a razão é 3/(4/5) = 15/4 = 3,75.",
     "cuidado": "Use o comprimento como altura dos triângulos e lembre que PQ é o que sobra da largura."
    }
   },
   "caminhos": [
    {
     "nome": "proporção",
-    "ideia": "Os triângulos somam (largura − PQ) ÷ (2 × largura) da área; igualando a 1/10, PQ = 4/5 da largura e a razão é 3 ÷ 4/5."
+    "ideia": "Os triângulos somam (largura − PQ)/(2 × largura) da área. Igualando a 1/10, PQ = 4/5 da largura, e a razão é 3/(4/5) = 3,75."
    }
   ],
   "quadro": [
    {
-    "linha": "largura 1 ; comprimento 3",
+    "linha": "largura 1",
     "nota": "medidas convenientes"
    },
    {
@@ -401,11 +403,15 @@
     "nota": "soma das áreas = 1/10"
    },
    {
-    "linha": "a + b = 1/5 → PQ = 4/5",
+    "linha": "a + b = 1/5",
+    "nota": "bases dos triângulos"
+   },
+   {
+    "linha": "PQ = 1 − 1/5 = 4/5",
     "nota": "o que sobra da largura"
    },
    {
-    "linha": "3/(4/5) = 15/4 = 3,75",
+    "linha": "3,75",
     "nota": "razão pedida"
    }
   ],
@@ -419,7 +425,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P729bfec5": {
   "n": "17",
@@ -434,8 +443,8 @@
    "antes": {
     "texto": "Trace a vertical que sobe de V pelo lado esquerdo de Q2: ela divide β em dois ângulos, um até VA e outro até VB, cujas tangentes saem das medidas dos quadrados. Esses dois ângulos e 180° − β somam 180°, então a relação dada no enunciado se aplica a eles. Como tg(180° − β) = −tg β, sobra uma equação de 1.º grau em tg β.",
     "formulas": [
-     "tg α + tg β + tg γ = tg α · tg β · tg γ, se α + β + γ = 180°",
-     "tg do ângulo com a vertical = deslocamento horizontal ÷ deslocamento vertical",
+     "tg α + tg β + tg γ = tg α × tg β × tg γ, se α + β + γ = 180°",
+     "tg do ângulo com a vertical = deslocamento horizontal/deslocamento vertical",
      "tg(180° − β) = −tg β"
     ],
     "simbolos": [
@@ -462,43 +471,37 @@
     {
      "faz": "Localize A e B a partir de V",
      "conta": "A: 2 + 5 = 7 à direita, 3 + 5 = 8 acima | B: 4 − 2 = 2 à esquerda, 2 + 4 = 6 acima",
-     "porque": "Q5 fica sobre Q3 e começa no lado direito de Q2; Q4 fica sobre Q2 com o lado direito alinhado ao de Q2, então passa 2 cm para a esquerda de V.",
+     "porque": "Pela figura, Q5 fica sobre Q3 e começa no lado direito de Q2; Q4 fica sobre Q2 com o lado direito alinhado ao de Q2, então passa 2 cm para a esquerda de V.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache as tangentes com a vertical",
      "conta": "tg θ₁ = 7/8 | tg θ₂ = 2/6 = 1/3",
-     "porque": "Em cada triângulo retângulo com a vertical, o cateto oposto ao ângulo é o deslocamento horizontal e o adjacente é o vertical.",
+     "porque": "θ₁ é o ângulo entre a vertical que sobe de V e o segmento VA; θ₂, entre essa vertical e VB. Em cada triângulo retângulo com a vertical, o cateto oposto ao ângulo é o deslocamento horizontal e o adjacente é o vertical: tangente = oposto/adjacente.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a relação a θ₁, θ₂ e 180° − β",
-     "conta": "7/8 + 1/3 − t = (7/8)·(1/3)·(−t) → 29/24 − t = −7t/24",
-     "porque": "β = θ₁ + θ₂, então θ₁ + θ₂ + (180° − β) = 180°; e a tangente de 180° − β é −t.",
+     "conta": "7/8 + 1/3 − t = (7/8) × (1/3) × (−t) → 29/24 − t = −7t/24",
+     "porque": "Chame tg β de t. Como β = θ₁ + θ₂, os ângulos θ₁, θ₂ e 180° − β somam 180°, e a relação do enunciado vale para eles. A tangente de 180° − β é −t (ângulos suplementares têm tangentes opostas). 7/8 + 1/3 = 21/24 + 8/24 = 29/24.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole t",
      "conta": "29/24 = t − 7t/24 → 29/24 = 17t/24 → t = 29/17",
-     "porque": "O −t passa para a esquerda e o −7t/24 para a direita; com o mesmo denominador 24, ele se cancela.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "tg β = 29/17 → alternativa A",
-     "porque": "A questão pede tg β, e é esse o valor de t.",
+     "porque": "O −t passa para a esquerda e o −7t/24 para a direita; com o mesmo denominador 24, ele se cancela. A questão pede tg β = t = 29/17, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 29/17",
-   "checagem": "Pela calculadora: arctg(7/8) ≈ 41,2° e arctg(1/3) ≈ 18,4°, então β ≈ 59,6°, e tg 59,6° ≈ 1,706, que é 29 ÷ 17 ≈ 1,706.",
+   "checagem": "Pela calculadora: arctg(7/8) ≈ 41,19° e arctg(1/3) ≈ 18,43°, então β ≈ 59,62°, e tg 59,62° ≈ 1,706, que é 29/17 ≈ 1,706.",
    "erradas": {
     "B": "23/11 não confere: 23/11 ≈ 2,09 é a tangente de cerca de 64,4°, mas β ≈ 41,2° + 18,4° = 59,6°.",
     "C": "19/7 não confere: 19/7 ≈ 2,71 é a tangente de cerca de 69,8°, longe dos 59,6° de β.",
     "D": "11/7 não confere: 11/7 ≈ 1,57 é a tangente de cerca de 57,5°, e β ≈ 59,6°.",
     "E": "7/5 não confere: 7/5 = 1,4 é a tangente de cerca de 54,5°, e β ≈ 59,6°."
    },
-   "armadilha": "A relação do enunciado precisa de três ângulos que somem 180°: o terceiro é 180° − β, cuja tangente é −tg β.",
+   "armadilha": "Usar +tg β para o terceiro ângulo: a equação vira 29/24 + t = 7t/24 e dá t = −29/17, negativo, que não está entre as alternativas. O terceiro ângulo é 180° − β, e tg(180° − β) = −tg β.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de tg β, com β = AV̂B, a partir das medidas dos quatro quadrados.",
@@ -509,21 +512,17 @@
   "caminhos": [
    {
     "nome": "tangente da soma",
-    "ideia": "tg(θ₁ + θ₂) = (tg θ₁ + tg θ₂)/(1 − tg θ₁ · tg θ₂) = (29/24)/(17/24) = 29/17."
+    "ideia": "tg(θ₁ + θ₂) = (tg θ₁ + tg θ₂)/(1 − tg θ₁ × tg θ₂) = (29/24)/(17/24) = 29/17."
    }
   ],
   "quadro": [
    {
-    "linha": "A: (7, 8) | B: (−2, 6)",
-    "nota": "posições a partir de V, em cm"
-   },
-   {
-    "linha": "tg θ₁ = 7/8 | tg θ₂ = 2/6 = 1/3",
+    "linha": "tg θ₁ = 7/8",
     "nota": "horizontal sobre vertical"
    },
    {
-    "linha": "7/8 + 1/3 − t = −(7/24)t",
-    "nota": "relação com θ₁, θ₂ e 180° − β"
+    "linha": "tg θ₂ = 2/6 = 1/3",
+    "nota": "horizontal sobre vertical"
    },
    {
     "linha": "29/24 − t = −7t/24",
@@ -548,7 +547,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1612d932": {
   "n": "19",
@@ -585,26 +587,20 @@
    "passos": [
     {
      "faz": "Some as faces dos 8 cubos soltos",
-     "conta": "8 × 6 = 48 faces → 48 cm²",
-     "porque": "Cada cubo solto tem 6 faces de 1 cm². Esse é o total antes de colar.",
+     "conta": "8 × 6 = 48 cm²",
+     "porque": "Cada cubo solto tem 6 faces, cada uma de 1 × 1 = 1 cm². Esse é o total antes de encostar os cubos.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os contatos do anel",
-     "conta": "8 cubos em anel → 8 contatos",
-     "porque": "Num anel fechado, cada cubo encosta no da frente; o último encosta no primeiro. Por isso há tantos contatos quanto cubos.",
+     "conta": "contatos = 8",
+     "porque": "Num anel fechado, cada cubo encosta no da frente, e o último encosta no primeiro. Por isso há tantos contatos quanto cubos.",
      "tipo": "localizar"
     },
     {
      "faz": "Desconte as faces escondidas",
-     "conta": "48 − 2 × 8 = 48 − 16 = 32",
-     "porque": "Cada contato esconde uma face de cada um dos dois cubos, ou seja, 2 cm² por contato.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "área total = 32 cm² → alternativa B",
-     "porque": "A área total é a das faces que continuam visíveis, por fora e por dentro do buraco.",
+     "conta": "48 − 2 × 8 → 48 − 16 → 32 cm²",
+     "porque": "Cada contato esconde uma face de cada um dos dois cubos, 2 cm² por contato. Sobram as faces visíveis, por fora e por dentro do buraco: 32 cm², alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -614,9 +610,9 @@
     "A": "36 cm² não confere: contando face por face (8 em cima, 8 embaixo, 12 nas laterais de fora e 4 no buraco) a soma é 32, e não 36.",
     "C": "28 cm² sai de esquecer as 4 faces do buraco do meio: 8 + 8 + 12 = 28. Elas também fazem parte da superfície do sólido vazado.",
     "D": "40 cm² sai de descontar só uma face por contato: 48 − 8 = 40. Em cada contato somem duas faces, uma de cada cubo.",
-    "E": "44 cm² não confere: nenhuma contagem do anel chega a 44; 48 − 44 = 4 cm² escondidos corresponderia a só 2 contatos, mas o anel tem 8."
+    "E": "Para dar 44 cm², os contatos teriam de esconder só 48 − 44 = 4 cm², ou seja, 2 contatos. O anel tem 8 contatos, que escondem 2 × 8 = 16 cm², e a área é 48 − 16 = 32 cm²."
    },
-   "armadilha": "Cada contato entre dois cubos esconde duas faces, não uma, e o buraco do meio também tem faces que contam.",
+   "armadilha": "Descontar só uma face por contato dá 48 − 8 = 40 cm², alternativa D. Cada contato esconde duas faces, uma de cada cubo, e a área é 48 − 2 × 8 = 32 cm².",
    "alerta": "",
    "essencial": {
     "pede": "A área total do anel de 8 cubos de aresta 1 cm.",
@@ -632,20 +628,16 @@
   ],
   "quadro": [
    {
-    "linha": "8 × 6 = 48",
-    "nota": "faces dos 8 cubos soltos, em cm²"
+    "linha": "8 × 6 = 48 cm²",
+    "nota": "faces dos 8 cubos soltos"
    },
    {
     "linha": "contatos = 8",
     "nota": "anel fechado: um contato por cubo"
    },
    {
-    "linha": "48 − 2 × 8 = 48 − 16",
+    "linha": "48 − 2 × 8 → 48 − 16 → 32 cm²",
     "nota": "cada contato esconde 2 faces"
-   },
-   {
-    "linha": "48 − 16 = 32 cm²",
-    "nota": "área total do sólido vazado"
    }
   ],
   "visual": null,
@@ -658,7 +650,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdfa11966": {
   "n": "15",
@@ -692,32 +687,26 @@
     {
      "faz": "Leia o centro",
      "conta": "(x − 4)² + (y − 2)² = 13 → A = (4, 2)",
-     "porque": "O centro aparece com o sinal trocado dentro dos parênteses.",
+     "porque": "Na equação (x − a)² + (y − b)² = r², o centro é (a, b): aparece com o sinal trocado dentro dos parênteses.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache G pelas diagonais",
      "conta": "G = A + F − E → G = (4 + 3 − 1, 2 + 7 − 4) → G = (6, 5)",
-     "porque": "As diagonais AF e EG têm o mesmo ponto médio, então A + F = E + G.",
+     "porque": "G é o vértice do quadrado AEFG que falta. Em todo quadrado as diagonais (aqui AF e EG) se cortam no meio, então têm o mesmo ponto médio: (A + F)/2 = (E + G)/2, ou seja, A + F = E + G.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a inclinação de FG",
      "conta": "m = (5 − 7)/(6 − 3) → m = −2/3",
-     "porque": "Variação de y sobre variação de x entre F(3, 7) e G(6, 5).",
+     "porque": "Inclinação = variação de y dividida pela variação de x, entre F(3, 7) e G(6, 5).",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a reta",
-     "conta": "y − 7 = −2/3 · (x − 3) → 3y − 21 = −2x + 6 → 2x + 3y = 27",
-     "porque": "Multiplica tudo por 3 para tirar a fração e passa o −2x para a esquerda somando.",
+     "conta": "y − 7 = −2/3 × (x − 3) → 3y − 21 = −2x + 6 → 2x + 3y = 27",
+     "porque": "Reta por F(3, 7) com inclinação m: y − 7 = m(x − 3). Multiplica tudo por 3 para tirar a fração e passa o −2x para a esquerda somando. É a alternativa E.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "2x + 3y = 27 → alternativa E",
-     "porque": "É a equação da reta FG.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 2x + 3y = 27",
@@ -728,7 +717,7 @@
     "C": "C não confere: passa por F (9 + 28 = 37), mas em G dá 18 + 20 = 38, e não 37.",
     "D": "D não confere: passa por F (12 + 35 = 47), mas em G dá 24 + 25 = 49, e não 47."
    },
-   "armadilha": "Todas as alternativas passam por F: só o teste com G separa a certa.",
+   "armadilha": "Testar só o ponto F não decide nada: as cinco retas passam por F(3, 7) (na alternativa A, 3 + 2 × 7 = 17). Só o ponto G(6, 5) separa: 2 × 6 + 3 × 5 = 27, alternativa E, enquanto a alternativa A dá 6 + 10 = 16.",
    "alerta": "",
    "essencial": {
     "pede": "A equação da reta FG, tangente em G.",
@@ -757,7 +746,7 @@
    },
    {
     "linha": "3y − 21 = −2x + 6",
-    "nota": "y − 7 = −2/3 (x − 3), vezes 3"
+    "nota": "y − 7 = −2/3 × (x − 3), vezes 3"
    },
    {
     "linha": "2x + 3y = 27",
@@ -774,7 +763,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9d9cdfe8": {
   "n": "12",
@@ -790,7 +782,7 @@
     "texto": "Cada uma das 6 cores recebe um número diferente de 1 a 6. A restrição é sobre as camisas azul e verde: elas não podem ter número par, então só podem ter 1, 3 ou 5. Comece por elas; depois as outras 4 cores ficam livres.",
     "formulas": [
      "etapas sucessivas multiplicam",
-     "n! = n·(n − 1)·…·1"
+     "n! = n × (n − 1) × … × 1"
     ],
     "simbolos": [
      [
@@ -803,38 +795,32 @@
    "passos": [
     {
      "faz": "Numere a azul e a verde com ímpares",
-     "conta": "azul: 3 opções (1, 3, 5) → verde: 2 opções → 3 × 2 = 6",
-     "porque": "Número par não pode ir para azul nem verde, então as duas ficam com dois dos três ímpares, sem repetir.",
+     "conta": "3 × 2 = 6",
+     "porque": "Os números vão de 1 a 6 e os ímpares são 1, 3, 5. Número par não pode ir para azul nem verde, então a azul tem 3 ímpares para escolher e a verde, os 2 que sobraram. Escolhas em sequência se multiplicam.",
      "tipo": "calcular"
     },
     {
      "faz": "Distribua os 4 números restantes",
-     "conta": "4 cores e 4 números → 4! = 4 × 3 × 2 × 1 = 24",
-     "porque": "Vermelha, amarela, preta e branca não têm restrição: recebem os 4 números que sobraram em qualquer ordem.",
+     "conta": "4! = 4 × 3 × 2 × 1 = 24",
+     "porque": "Vermelha, amarela, preta e branca não têm restrição: recebem os 4 números que sobraram em qualquer ordem. 4! (fatorial de 4) é esse produto: 4 escolhas para a 1ª cor, 3 para a 2ª, e assim por diante.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as etapas",
      "conta": "6 × 24 = 144",
-     "porque": "Cada numeração de azul e verde combina com cada distribuição das outras.",
+     "porque": "Cada numeração de azul e verde combina com cada distribuição das outras: são 144 jogos, alternativa E.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "144 jogos → alternativa E",
-     "porque": "O valor bate com a alternativa E.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 144.",
    "checagem": "Pelos pares: os números 2, 4 e 6 vão para 3 das 4 cores permitidas, 4 × 3 × 2 = 24 maneiras; os 3 ímpares vão para as 3 cores restantes, 3! = 6. Total 24 × 6 = 144.",
    "erradas": {
-    "A": "196 não confere: toda contagem certa é (maneiras de numerar azul e verde) × 24, e 196 ÷ 24 não é inteiro.",
+    "A": "196 não confere: toda contagem certa é (maneiras de numerar azul e verde) × 24, e 196/24 não é inteiro. O engano mais perto, deixar a verde escolher entre os mesmos 3 ímpares da azul, dá 3 × 3 × 24 = 216.",
     "B": "96 = 4 × 24 exigiria 4 maneiras de numerar azul e verde, mas são 3 × 2 = 6.",
     "C": "120 = 5 × 24 exigiria 5 maneiras de numerar azul e verde, mas são 3 × 2 = 6.",
-    "D": "204 não confere: 204 ÷ 24 = 8,5 não é inteiro, e toda contagem certa é um múltiplo de 24."
+    "D": "204 não confere: 204/24 = 8,5 não é inteiro, e toda contagem certa é um múltiplo de 24. O engano mais perto, deixar a verde escolher entre os mesmos 3 ímpares da azul, dá 3 × 3 × 24 = 216."
    },
-   "armadilha": "Começar pelas cores livres e tratar a restrição no fim, o que embaralha a contagem.",
+   "armadilha": "Dar à verde os mesmos 3 ímpares da azul (3 × 3 em vez de 3 × 2) leva a 216, perto de 196 (alternativa A) e de 204 (alternativa D); a verde só fica com os 2 ímpares que a azul deixou: 3 × 2 × 24 = 144.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos jogos de camisas numeradas de 1 a 6 sem número par na azul nem na verde.",
@@ -850,7 +836,7 @@
   ],
   "quadro": [
    {
-    "linha": "azul: 3 → verde: 2 → 3 × 2 = 6",
+    "linha": "3 × 2 = 6",
     "nota": "ímpares para azul e verde"
    },
    {
@@ -877,7 +863,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcab1745a": {
   "n": "13",
@@ -919,25 +908,19 @@
     {
      "faz": "Converta para porcentagem",
      "conta": "1/4 × 100 % → 25 %",
-     "porque": "As alternativas estão em porcentagem.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "25 % → alternativa C",
-     "porque": "É a chance de Adriana ser uma das três sorteadas.",
+     "porque": "As alternativas estão em porcentagem. 25% é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 25 %",
    "checagem": "Pelo complementar: a chance de Adriana NÃO sair nos três sorteios é 11/12 × 10/11 × 9/10 = 9/12 = 3/4; logo, a de sair é 1 − 3/4 = 1/4 = 25 %.",
    "erradas": {
-    "A": "10 % não confere: com chance de 10 % por aluna, as 12 alunas somariam em média 12 × 0,10 = 1,2 sorteadas, mas saem 3.",
+    "A": "10% vem de olhar um sorteio só: 1/12 dá cerca de 8%, o mais perto de 10%. Mas são 3 sorteadas: 3/12 = 25%.",
     "B": "20 % não confere: 12 × 0,20 = 2,4 sorteadas em média, e são sorteadas exatamente 3.",
     "D": "15 % não confere: 12 × 0,15 = 1,8 sorteadas em média, e não 3.",
     "E": "30 % não confere: 12 × 0,30 = 3,6 sorteadas em média, mais que os 3 livros."
    },
-   "armadilha": "Tratar o sorteio como se fosse de um livro só (1/12) ou complicar com combinações: por simetria, são 3 vagas para 12 alunas.",
+   "armadilha": "Pensar num sorteio só, 1/12 (cerca de 8%), e marcar o valor mais próximo leva à alternativa A (10%): são 3 livros, então Adriana tem 3 vagas entre 12.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de Adriana estar entre as 3 alunas sorteadas de 12.",
@@ -953,16 +936,12 @@
   ],
   "quadro": [
    {
-    "linha": "P = 3/12",
-    "nota": "vagas sobre alunas"
+    "linha": "P = 3/12 → 1/4",
+    "nota": "vagas sobre alunas, simplifica por 3"
    },
    {
-    "linha": "3/12 = 1/4",
-    "nota": "simplificar por 3"
-   },
-   {
-    "linha": "1/4 × 100 % = 25 %",
-    "nota": "virar porcentagem"
+    "linha": "1/4 × 100 % → 25 %",
+    "nota": "em porcentagem"
    }
   ],
   "visual": null,
@@ -975,7 +954,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2daf5ace": {
   "n": "14",
@@ -1007,32 +989,31 @@
    "passos": [
     {
      "faz": "Monte Q7",
-     "conta": "2n² = 2·49 = 98 | −n = −7 | n + 1 = 8 | 1",
-     "porque": "Cada elemento é uma fórmula em n; com n = 7 a matriz vira [98 −7; 8 1].",
+     "conta": "a11 = 2 × 7² = 2 × 49 = 98 | a12 = −7 | a21 = 7 + 1 = 8 | a22 = 1",
+     "porque": "Qn tem 1ª linha (2n², −n) e 2ª linha (n + 1, 1); aij é o elemento da linha i, coluna j. Com n = 7, Q7 tem linhas (98, −7) e (8, 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a regra do 2 × 2",
-     "conta": "det = 98·1 − (−7)·8 = 98 + 56 = 154",
-     "porque": "O produto da secundária é negativo, e menos um número negativo vira soma.",
+     "conta": "det Q7 = 98 × 1 − (−7) × 8 = 98 + 56 = 154",
+     "porque": "Determinante 2 × 2: produto da diagonal principal menos o da secundária. O produto da secundária é negativo, e menos um número negativo vira soma.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "det Q7 = 154 → alternativa A",
-     "porque": "O valor bate com a primeira alternativa.",
+     "porque": "det Q7 = 154: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 154",
    "checagem": "Pela fórmula geral: det Qn = 2n²·1 − (−n)(n + 1) = 3n² + n; com n = 7, 3·49 + 7 = 147 + 7 = 154.",
    "erradas": {
-    "B": "172 não confere: o determinante é 3n² + n, e 3n² + n = 172 não tem solução inteira (n = 7 dá 154 e n = 8 dá 200).",
-    "C": "178 não confere: 3n² + n vale 154 em n = 7 e 200 em n = 8; 178 fica entre os dois e não é valor de n inteiro.",
-    "D": "160 não confere: com n = 7 os produtos são 98 e −56; 98 + 56 = 154, não 160.",
-    "E": "166 não confere: 3n² + n = 166 não tem n inteiro; para n = 7 o valor é 154."
+    "B": "172 não confere: det Q7 = 98 × 1 − (−7) × 8 = 98 + 56 = 154.",
+    "C": "178 não confere: det Q7 = 98 × 1 − (−7) × 8 = 98 + 56 = 154.",
+    "D": "160 não confere: det Q7 = 98 × 1 − (−7) × 8 = 98 + 56 = 154.",
+    "E": "166 não confere: det Q7 = 98 × 1 − (−7) × 8 = 98 + 56 = 154."
    },
-   "armadilha": "Errar o sinal da secundária: (−7)·8 = −56, e subtrair −56 é somar 56; quem subtrai acha 42, que não está nas alternativas.",
+   "armadilha": "Errar o sinal da secundária: (−7) × 8 = −56, e subtrair −56 é somar 56. Quem subtrai 56 chega a 42, que não está nas alternativas; o certo é 98 + 56 = 154.",
    "alerta": "",
    "essencial": {
     "pede": "O determinante de Q7.",
@@ -1048,20 +1029,12 @@
   ],
   "quadro": [
    {
-    "linha": "Q7 = [2·7² −7; 7 + 1 1]",
+    "linha": "a11 = 2 × 7² = 2 × 49 = 98",
     "nota": "n = 7"
    },
    {
-    "linha": "Q7 = [98 −7; 8 1]",
-    "nota": "calcular os elementos"
-   },
-   {
-    "linha": "det = 98·1 − (−7)·8",
+    "linha": "det Q7 = 98 × 1 − (−7) × 8 = 98 + 56 = 154",
     "nota": "principal menos secundária"
-   },
-   {
-    "linha": "det = 98 + 56 = 154",
-    "nota": "sinal"
    }
   ],
   "visual": null,
@@ -1074,6 +1047,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

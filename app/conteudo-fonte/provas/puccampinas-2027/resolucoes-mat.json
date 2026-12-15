@@ -13,8 +13,8 @@
     "texto": "Primeiro ache o vértice: n é o x do vértice e m é o valor máximo f(n). Depois calcule log_n m mudando para a base 10, onde valem os logs dados. Fatore 48 e 12 em 2 e 3.",
     "formulas": [
      "xv = −b/(2a)",
-     "log_n m = log m ÷ log n",
-     "log(a · b) = log a + log b; log a^k = k · log a"
+     "logₙ m = (log m)/(log n)",
+     "log (a × b) = log a + log b | log aᵏ = k × log a"
     ],
     "simbolos": [
      [
@@ -39,45 +39,44 @@
    "passos": [
     {
      "faz": "Calcule o x do vértice",
-     "conta": "xv = −18/(2 · (−3/4)) = −18/(−3/2) = 12 → n = 12",
-     "porque": "Com a = −3/4 < 0, a parábola tem concavidade para baixo e o vértice é o máximo.",
+     "conta": "xv = −18/(2 × (−3/4)) = −18/(−3/2) = 12",
+     "porque": "O x do vértice da parábola ax² + bx + c é −b/(2a), com a = −3/4 e b = 18 da função. Como a < 0, a parábola tem concavidade para baixo e o vértice é o ponto de máximo: n = 12.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o valor máximo",
-     "conta": "f(12) = −(3/4) · 144 + 18 · 12 − 60 = −108 + 216 − 60 = 48 → m = 48",
-     "porque": "O valor máximo é a função calculada no x do vértice.",
+     "conta": "f(12) = −(3/4) × 144 + 18 × 12 − 60 = −108 + 216 − 60 = 48",
+     "porque": "O valor máximo é a função calculada no x do vértice: m = 48.",
      "tipo": "calcular"
     },
     {
      "faz": "Mude para a base 10",
-     "conta": "log_12 48 = log 48/log 12 = log (2⁴ · 3)/log (2² · 3)",
-     "porque": "Os logs dados são de base 10; 48 = 16 · 3 e 12 = 4 · 3.",
+     "conta": "log₁₂ 48 = (log 48)/(log 12) = (log (2⁴ × 3))/(log (2² × 3))",
+     "porque": "Mudança de base: logₙ m = (log m)/(log n), com log na base 10, onde valem os logs dados. E 48 = 16 × 3 = 2⁴ × 3, 12 = 4 × 3 = 2² × 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os logs dados",
-     "conta": "(4 · 0,30 + 0,48)/(2 · 0,30 + 0,48) = 1,68/1,08 = 168/108 = 14/9",
-     "porque": "Dividindo 168 e 108 por 12, sobra 14/9.",
+     "conta": "(4 × 0,30 + 0,48)/(2 × 0,30 + 0,48) = 1,68/1,08 = 14/9",
+     "porque": "Log do produto é a soma dos logs e log da potência desce o expoente: log (2⁴ × 3) = 4 × log 2 + log 3. Dividindo 168 e 108 por 12, sobra 14/9.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "log_12 48 = 14/9 → alternativa D",
-     "porque": "É o logaritmo do máximo (48) na base do ponto de máximo (12).",
+     "porque": "É o logaritmo do máximo (48) na base do ponto de máximo (12): 14/9, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 14/9",
    "checagem": "Ordem de grandeza: 12¹ = 12 e 12² = 144; como 48 está entre eles, o log fica entre 1 e 2. E 14/9 ≈ 1,56, porque 48 = 12 · 4 e log_12 4 = 0,60/1,08 ≈ 0,56: 1 + 0,56 = 1,56.",
    "erradas": {
-    "A": "9/5 não confere: com os logs dados, 1,08 · 9/5 = 1,944, e log 48 = 1,68; 12^(9/5) daria cerca de 88, não 48.",
-    "B": "16/9 não confere: 1,08 · 16/9 = 1,92 ≠ 1,68; 12^(16/9) daria cerca de 83, não 48.",
-    "C": "5/3 não confere: 1,08 · 5/3 = 1,80 ≠ 1,68; 12^(5/3) daria cerca de 63, não 48.",
-    "E": "Quem marca E fatora 12 como 2 · 3 · 3, mas isso dá 18. Assim, log 12 vira 0,30 + 2 · 0,48 = 1,26, e 1,68/1,26 = 4/3. O certo é 12 = 2 · 2 · 3, com log 12 = 1,08."
+    "A": "9/5 não confere: exigiria log 48 = 1,08 × 9/5 ≈ 1,94, mas com os logs dados log 48 = 4 × 0,30 + 0,48 = 1,68. A razão é 1,68/1,08 = 14/9.",
+    "B": "16/9 não confere: exigiria log 48 = 1,08 × 16/9 = 1,92, mas log 48 = 4 × 0,30 + 0,48 = 1,68. A razão é 1,68/1,08 = 14/9.",
+    "C": "5/3 não confere: exigiria log m = 1,08 × 5/3 = 1,80 = 6 × 0,30, isto é, um valor máximo 64. Mas f(12) = −108 + 216 − 60 = 48, e log₁₂ 48 = 14/9.",
+    "E": "Quem marca a alternativa E fatora 12 como 2 × 3 × 3, mas isso dá 18. Assim, log 12 vira 0,30 + 2 × 0,48 = 1,26, e 1,68/1,26 = 4/3. O certo é 12 = 2 × 2 × 3, com log 12 = 1,08."
    },
-   "armadilha": "A base do log é o x do vértice (12) e o logaritmando é o valor máximo (48); trocar dá log_48 12 = 9/14.",
-   "alerta": "",
+   "armadilha": "Fatorar 12 errado, como 2 × 3 × 3: log 12 vira 0,30 + 2 × 0,48 = 1,26 e a razão 1,68/1,26 = 4/3, a alternativa E. Como 12 = 2² × 3, log 12 = 1,08 e a resposta é 14/9.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa D, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O logaritmo do valor máximo de f na base do ponto de máximo.",
     "chave": "Vértice (12, 48) e log 48/log 12 = 1,68/1,08 = 14/9.",
@@ -92,19 +91,19 @@
   ],
   "quadro": [
    {
-    "linha": "xv = −18/(−3/2) = 12",
+    "linha": "xv = −18/(2 × (−3/4)) = −18/(−3/2) = 12",
     "nota": "n: x do vértice"
    },
    {
-    "linha": "f(12) = −108 + 216 − 60 = 48",
+    "linha": "f(12) = −(3/4) × 144 + 18 × 12 − 60 = −108 + 216 − 60 = 48",
     "nota": "m: valor máximo"
    },
    {
-    "linha": "log 48/log 12 = (4 · 0,30 + 0,48)/(2 · 0,30 + 0,48)",
+    "linha": "log₁₂ 48 = (log 48)/(log 12) = (log (2⁴ × 3))/(log (2² × 3))",
     "nota": "mudança de base"
    },
    {
-    "linha": "1,68/1,08 = 14/9",
+    "linha": "(4 × 0,30 + 0,48)/(2 × 0,30 + 0,48) = 1,68/1,08 = 14/9",
     "nota": "simplifica por 12"
    }
   ],
@@ -118,7 +117,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7b9b3e8f": {
   "n": "22",
@@ -152,81 +154,77 @@
    "passos": [
     {
      "faz": "Ache os lados de cada polígono",
-     "conta": "PU = UC = PC = 2 | PT = 2 · 2 = 4 | PA = 4",
+     "conta": "PU = UC = PC = 2 | PT = 2 × 2 = 4 | PA = 4",
      "porque": "C é ponto médio de PT, então o lado do hexágono é o dobro do lado do triângulo. PA é lado do hexágono e do octógono, logo o octógono também tem lado 4.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o ângulo OPU",
-     "conta": "360° − 135° − 120° = 105° → 105° − 60° = 45°",
-     "porque": "Em P se encontram o ângulo do octógono (OPA) e o do hexágono (APT); o que sobra é OPT = 105°. Dentro dele está o ângulo do triângulo, UPC = 60°, então sobra 45° entre PO e PU.",
+     "conta": "360° − 135° − 120° = 105° | 105° − 60° = 45°",
+     "porque": "O ângulo interno do polígono regular de n lados é 180° × (n − 2)/n: no octógono, 180° × 6/8 = 135° (OPA), e no hexágono, 180° × 4/6 = 120° (APT). Em torno de P os ângulos somam 360°, e o que sobra é OPT = 105°. Dentro dele está o ângulo do triângulo equilátero, UPC = 60° (180°/3), então sobram 45° entre PO e PU.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache OU por Pitágoras",
-     "conta": "PK = UK = 2 · √2/2 = √2 → OK = 4 − √2 → OU² = (4 − √2)² + (√2)² = 20 − 8√2",
-     "porque": "A perpendicular de U até PO forma um triângulo retângulo isósceles (ângulo de 45°). O triângulo OKU é retângulo com catetos 4 − √2 e √2.",
+     "conta": "PK = UK = 2 × √2/2 = √2 | OK = 4 − √2 | OU² = (4 − √2)² + (√2)² → OU² = 16 − 8√2 + 2 + 2 → OU² = 20 − 8√2",
+     "porque": "Trace a perpendicular de U até PO e chame de K o pé dela. O triângulo PKU é retângulo com 45° em P, então é isósceles: PK e UK medem PU × cos 45° = 2 × √2/2. Como PO = 4, OK = 4 − √2. No triângulo retângulo OKU, pelo teorema de Pitágoras (hipotenusa² = soma dos quadrados dos catetos), OU² = OK² + UK², e (4 − √2)² = 16 − 2 × 4 × √2 + 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale os dois caminhos",
-     "conta": "4 + OU + 2 + 2 + 4 + 4 + 4 + x = 5 · 4 + (4 − x) → 20 + OU + x = 24 − x → 2x = 4 − OU",
+     "conta": "4 + OU + 2 + 2 + 4 + 4 + 4 + x = 5 × 4 + (4 − x) → 20 + OU + x = 24 − x → 2x = 4 − OU",
      "porque": "Setas simples: HO, OU, UC, CT, TS, SE, EL e LJ = x. Setas duplas: cinco lados do octógono (HN, NI, IR, RD, DA) e AJ = AL − x = 4 − x.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole x e ligue à alternativa",
-     "conta": "OU = √(20 − 8√2) = 2√(5 − 2√2) → x = (4 − 2√(5 − 2√2))/2 = 2 − √(5 − 2√2) → alternativa A",
-     "porque": "Tirar o fator 4 de dentro da raiz (√4 = 2) deixa a expressão no formato das alternativas.",
+     "faz": "Isole x",
+     "conta": "OU = √(20 − 8√2) → OU = √(4 × (5 − 2√2)) → OU = 2√(5 − 2√2) | x = (4 − 2√(5 − 2√2))/2 → x = 2 − √(5 − 2√2)",
+     "porque": "Como 20 − 8√2 = 4 × (5 − 2√2) e √4 = 2, o 2 sai da raiz. Depois, em 2x = 4 − OU o 2 que multiplica o x passa dividindo, e cada parcela é dividida por 2. A expressão fica igual à da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 2 − √(5 − 2√2) km",
-   "checagem": "Em decimal: OU ≈ 2,947 e x ≈ 0,526. Caminho simples: 20 + 2,947 + 0,526 ≈ 23,474; caminho duplo: 24 − 0,526 ≈ 23,474. Os dois fecham, e x fica entre 0 e 4, como deve ser dentro do lado AL.",
+   "checagem": "Em decimal: OU ≈ 2,947 e x ≈ 0,526. Caminho simples: 20 + 2,947 + 0,526 ≈ 23,474. Caminho duplo: 24 − 0,526 ≈ 23,474. Os dois fecham, e x fica entre 0 e 4, como deve ser dentro do lado AL.",
    "erradas": {
     "B": "1 − √(3 − 2√2) não confere: vale 2 − √2 ≈ 0,586, e com esse x o caminho simples dá 20 + 2,947 + 0,586 ≈ 23,53, contra 24 − 0,586 ≈ 23,41 no duplo.",
     "C": "2 − √(3 − √2) não confere: dá ≈ 0,741, e os caminhos ficam ≈ 23,69 e ≈ 23,26, diferentes.",
-    "D": "2 − √(4 − 2√2) sai de esquecer o PU² na conta de OU: OU² = 16 − 8√2 em vez de 16 + 4 − 8√2 = 20 − 8√2.",
+    "D": "2 − √(4 − 2√2) sai de esquecer o PU² = 2² = 4 na lei dos cossenos do triângulo OPU: OU² = 4² − 2 × 4 × 2 × cos 45° = 16 − 8√2, então OU = 2√(4 − 2√2) e x = (4 − OU)/2 = 2 − √(4 − 2√2). Com o PU², OU² = 16 + 4 − 8√2 = 20 − 8√2.",
     "E": "4 − √(10 − 2√2) não confere: dá ≈ 1,322, e os caminhos ficam ≈ 24,27 e ≈ 22,68, diferentes."
    },
-   "armadilha": "Achar o ângulo entre PO e PU: é preciso somar os ângulos internos em torno de P (135° + 120° + 60°) e ver que sobram 45°.",
-   "alerta": "",
+   "armadilha": "Esquecer o PU² = 2² = 4 ao calcular OU pela lei dos cossenos no triângulo OPU: OU² = 16 − 8√2 leva a x = 2 − √(4 − 2√2), a alternativa D. Com os dois lados, OU² = 4² + 2² − 2 × 4 × 2 × cos 45° = 20 − 8√2.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial definitivo (só o preliminar, do dia da prova). Dois especialistas resolveram a questão de forma independente e chegaram à alternativa A, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O comprimento de JL que faz os dois caminhos de H a J terem a mesma medida.",
-    "chave": "Lados 2 e 4; ângulo OPU = 45°; OU² = 20 − 8√2; 20 + OU + x = 24 − x.",
+    "chave": "Lados 2 e 4. Ângulo OPU = 45°. OU² = 20 − 8√2. 20 + OU + x = 24 − x.",
     "cuidado": "AJ é AL − x, não x; e OU não é lado de nenhum polígono."
    }
   },
   "caminhos": [
    {
     "nome": "lei dos cossenos",
-    "ideia": "No triângulo OPU: OU² = 4² + 2² − 2 · 4 · 2 · cos 45° = 20 − 8√2, o mesmo valor."
+    "ideia": "No triângulo OPU: OU² = 4² + 2² − 2 × 4 × 2 × cos 45° = 20 − 8√2, o mesmo valor."
    }
   ],
   "quadro": [
    {
-    "linha": "PT = 2 · 2 = 4",
+    "linha": "PT = 2 × 2 = 4",
     "nota": "C é ponto médio: lado do hexágono"
    },
    {
-    "linha": "360° − 135° − 120° − 60° = 45°",
+    "linha": "360° − 135° − 120° = 105° | 105° − 60° = 45°",
     "nota": "ângulo OPU"
    },
    {
-    "linha": "OU² = (4 − √2)² + (√2)²",
+    "linha": "OU² = (4 − √2)² + (√2)² → OU² = 16 − 8√2 + 2 + 2 → OU² = 20 − 8√2",
     "nota": "Pitágoras no triângulo OKU"
    },
    {
-    "linha": "OU² = 20 − 8√2 → OU = 2√(5 − 2√2)",
-    "nota": "desenvolve e tira o 4 da raiz"
-   },
-   {
-    "linha": "20 + OU + x = 24 − x",
+    "linha": "4 + OU + 2 + 2 + 4 + 4 + 4 + x = 5 × 4 + (4 − x) → 20 + OU + x = 24 − x → 2x = 4 − OU",
     "nota": "caminhos iguais"
    },
    {
-    "linha": "2x = 4 − OU → x = 2 − √(5 − 2√2)",
-    "nota": "o x passa somando e o 2 divide"
+    "linha": "x = (4 − 2√(5 − 2√2))/2 → x = 2 − √(5 − 2√2)",
+    "nota": "o 2 que multiplica o x passa dividindo"
    }
   ],
   "visual": {
@@ -243,7 +241,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe143550d": {
   "n": "28",
@@ -256,9 +257,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Ponto de intersecção é onde as duas funções dão o mesmo y: iguale as duas expressões. A segunda função esconde um seno do arco duplo: 2·sen(x)·cos(x) é exatamente sen(2x). Com isso as duas ficam escritas em sen(2x) e a equação vira de 1.º grau nessa incógnita. Depois, o gráfico diz qual das soluções é a do ponto P.",
+    "texto": "Ponto de intersecção é onde as duas funções dão o mesmo y: iguale as duas expressões. A segunda função esconde um seno do arco duplo: 2sen(x)cos(x) é exatamente sen(2x). Com isso as duas ficam escritas em sen(2x) e a equação vira de 1.º grau nessa incógnita. Depois, o gráfico diz qual das soluções é a do ponto P.",
     "formulas": [
-     "sen(2x) = 2·sen(x)·cos(x)",
+     "sen(2x) = 2sen(x)cos(x)",
      "sen θ = 1/2 → θ = π/6 ou θ = 5π/6 (na 1.ª volta)"
     ],
     "simbolos": [
@@ -281,7 +282,7 @@
     {
      "faz": "Reescreva a segunda função",
      "conta": "1 − 2sen(x)cos(x) = 1 − sen(2x)",
-     "porque": "A identidade do arco duplo troca o produto 2·sen(x)·cos(x) por sen(2x), a mesma expressão que aparece na primeira função.",
+     "porque": "Pela fórmula do seno do arco duplo, sen(2x) = 2sen(x)cos(x): o produto vira sen(2x), a mesma expressão que aparece na primeira função.",
      "tipo": "calcular"
     },
     {
@@ -292,33 +293,33 @@
     },
     {
      "faz": "Resolva para o arco 2x",
-     "conta": "2x = π/6 → x = π/12 ; 2x = 5π/6 → x = 5π/12",
-     "porque": "Os arcos da 1.ª volta com seno 1/2 são π/6 e 5π/6. Dividindo cada um por 2 saem as duas primeiras intersecções com x positivo.",
+     "conta": "2x = π/6 → x = π/12 | 2x = 5π/6 → x = 5π/12",
+     "porque": "Na 1.ª volta, sen(π/6) = sen 30° = 1/2 e sen(5π/6) = sen(π − π/6) = 1/2 (ângulos que somam π têm o mesmo seno). Dividindo cada arco por 2 saem as duas primeiras intersecções com x positivo.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha a do ponto P no gráfico",
-     "conta": "π/12 ≈ 0,26 ; 5π/12 ≈ 1,31 → P entre 1 e 2",
+     "conta": "π/12 ≈ 0,26 | 5π/12 ≈ 1,31",
      "porque": "No gráfico, P está entre x = 1 e x = 2; a intersecção perto de 0,26 é a anterior, logo à direita do eixo y.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "x = 5π/12 → alternativa C",
-     "porque": "A abscissa de P é 5π/12.",
+     "conta": "",
+     "porque": "A abscissa de P é 5π/12: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 5π/12",
-   "checagem": "Substitua x = 5π/12: sen(2x) = sen(5π/6) = 1/2, então a primeira dá 2 − 3 · 1/2 = 1/2 e a segunda dá 1 − 1/2 = 1/2. O mesmo y = 0,5, e o gráfico mostra P pouco acima de 0, entre 0 e 1 na altura.",
+   "checagem": "Substitua x = 5π/12: sen(2x) = sen(5π/6) = 1/2, então a primeira dá 2 − 3 × 1/2 = 1/2 e a segunda dá 1 − 1/2 = 1/2. O mesmo y = 0,5, e o gráfico mostra P pouco acima de 0, entre 0 e 1 na altura.",
    "erradas": {
-    "A": "Quem marca A chega a sen(2x) = 1/2 e 2x = π/6, mas multiplica por 2: x = π/3. O 2 passa dividindo. E P está em 2x = 5π/6, então x = 5π/12.",
+    "A": "Quem marca a alternativa A chega a sen(2x) = 1/2 e 2x = π/6, mas multiplica por 2: x = π/3. O 2 passa dividindo. E P está em 2x = 5π/6, então x = 5π/12.",
     "B": "2π/5 não confere: sen(4π/5) ≈ 0,59, e as funções dão ≈ 0,24 e ≈ 0,41, valores diferentes.",
     "D": "4π/9 não confere: sen(8π/9) ≈ 0,34, e as funções dão ≈ 0,97 e ≈ 0,66, valores diferentes.",
     "E": "π/2 não confere: sen(π) = 0, e as funções dão 2 e 1. Em x = π/2 os gráficos estão separados."
    },
-   "armadilha": "Sem trocar 2sen(x)cos(x) por sen(2x), a equação fica com dois tipos de seno e parece sem saída.",
-   "alerta": "",
+   "armadilha": "Chegar a 2x = π/6 e multiplicar por 2 em vez de dividir dá x = π/3, a alternativa A. O 2 que multiplica o x passa dividindo, e P é a segunda intersecção: 2x = 5π/6, x = 5π/12.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa C, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "A abscissa do ponto P, intersecção dos gráficos de y = 2 − 3sen(2x) e y = 1 − 2sen(x)cos(x).",
     "chave": "2sen(x)cos(x) = sen(2x); igualando, sen(2x) = 1/2, e P (entre 1 e 2) é x = 5π/12.",
@@ -337,15 +338,15 @@
     "nota": "arco duplo"
    },
    {
-    "linha": "2 − 3sen(2x) = 1 − sen(2x)",
+    "linha": "2 − 3sen(2x) = 1 − sen(2x) → 2 − 1 = 3sen(2x) − sen(2x) → 1 = 2sen(2x) → sen(2x) = 1/2",
     "nota": "igualar as funções"
    },
    {
-    "linha": "1 = 2sen(2x) → sen(2x) = 1/2",
-    "nota": "isolar sen(2x)"
+    "linha": "2x = 5π/6 → x = 5π/12",
+    "nota": "segunda intersecção"
    },
    {
-    "linha": "2x = 5π/6 → x = 5π/12",
+    "linha": "5π/12 ≈ 1,31",
     "nota": "P está entre 1 e 2"
    }
   ],
@@ -359,7 +360,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7ef6346c": {
   "n": "24",
@@ -401,25 +405,25 @@
     {
      "faz": "Some os ângulos em P",
      "conta": "θ = ∠OPU + ∠UPC = 90° + 60° = 150°",
-     "porque": "PA está sobre o lado PO do quadrado e PB sobre o lado PC do triângulo; entre eles ficam o ângulo reto do quadrado e o de 60° do triângulo equilátero.",
+     "porque": "A base é o setor circular PAB (a fatia do círculo entre os raios PA e PB), e θ é o ângulo dele em P. Na figura, PA está sobre o lado PO do quadrado e PB sobre o lado PC do triângulo; entre eles ficam o ângulo reto do quadrado, ∠OPU (o ângulo de vértice P entre PO e PU), e o ângulo de 60° do triângulo equilátero, ∠UPC.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os segmentos da poligonal",
      "conta": "h = DU + UL + LO + OA = 2 + 4 + 4 + 2 = 12",
-     "porque": "O lado do quadrado é PU = 4 (lado do triângulo). D está em PU e A em PO, a 2 cm de P (raio de λ), então DU = OA = 4 − 2 = 2.",
+     "porque": "A poligonal DULOA é o caminho D → U → L → O → A, trecho a trecho. O lado do quadrado é PU = 4 (lado do triângulo). λ é a circunferência de centro P e raio 2 cm; D e A estão nela, sobre PU e PO, a 2 cm de P, então DU = OA = 4 − 2 = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do setor",
-     "conta": "(150/360) × π × 2² = (5/12) × 4π = 5π/3",
-     "porque": "Fração do círculo que o setor ocupa vezes a área do círculo de raio 2.",
+     "conta": "A = (150/360) × π × 2² → A = (5/12) × 4π → A = 5π/3 cm²",
+     "porque": "Área do setor = (θ/360°) × π × r²: a fração do círculo que o setor ocupa vezes a área do círculo de raio 2 (o raio de λ).",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pela altura",
-     "conta": "V = 5π/3 × 12 = 20π → alternativa C",
-     "porque": "Sólido reto: volume é a base vezes a altura.",
+     "conta": "V = 5π/3 × 12 → V = 20π cm³",
+     "porque": "Sólido reto: volume é a área da base vezes a altura. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -431,8 +435,8 @@
     "D": "24π sai de tomar a base como meio círculo (180°): (1/2) × π × 2² × 12 = 24π, sem somar os ângulos do quadrado e do triângulo.",
     "E": "25π não confere: com a base certa 5π/3, a altura teria de ser 15; a poligonal mede 2 + 4 + 4 + 2 = 12."
    },
-   "armadilha": "Os segmentos DU e OA não medem 4: só a parte fora da circunferência conta, 4 − 2 = 2 cada.",
-   "alerta": "",
+   "armadilha": "O sólido parece meio cilindro, mas tomar a base como meio círculo (180°) dá (1/2) × π × 2² × 12 = 24π, a alternativa D; o ângulo do setor é 90° + 60° = 150°.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa C, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O volume do pedaço de cilindro de base PAB e altura h.",
     "chave": "θ = 90° + 60° = 150° e h = 2 + 4 + 4 + 2 = 12, logo V = (5/12) × 4π × 12 = 20π.",
@@ -447,19 +451,19 @@
   ],
   "quadro": [
    {
-    "linha": "θ = 90° + 60° = 150°",
+    "linha": "θ = ∠OPU + ∠UPC = 90° + 60° = 150°",
     "nota": "ângulo do setor"
    },
    {
-    "linha": "h = 2 + 4 + 4 + 2 = 12",
+    "linha": "h = DU + UL + LO + OA = 2 + 4 + 4 + 2 = 12",
     "nota": "poligonal DULOA"
    },
    {
-    "linha": "A = (150/360) × π × 4 = 5π/3",
+    "linha": "A = (150/360) × π × 2² → A = (5/12) × 4π → A = 5π/3 cm²",
     "nota": "área do setor"
    },
    {
-    "linha": "V = 5π/3 × 12 = 20π",
+    "linha": "V = 5π/3 × 12 → V = 20π cm³",
     "nota": "base vezes altura"
    }
   ],
@@ -477,7 +481,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbb638e3c": {
   "n": "26",
@@ -510,14 +517,14 @@
    "passos": [
     {
      "faz": "Ache a mediatriz de RS",
-     "conta": "R = (8, 10), S = (10, 8) → médio (9, 9), mRS = −1 → mediatriz: y = x",
-     "porque": "Trocar x e y é refletir na reta y = x, então R e S são simétricos em relação a ela.",
-     "tipo": "localizar"
+     "conta": "médio de RS = ((8 + 10)/2, (10 + 8)/2) = (9, 9) | mRS = (8 − 10)/(10 − 8) = −1 → m = 1 | y − 9 = 1 × (x − 9) → y = x",
+     "porque": "Os pontos à mesma distância de dois pontos formam a mediatriz do segmento: a reta perpendicular a ele que passa pelo ponto médio. Perpendicular tem inclinação invertida e de sinal trocado: −1 vira 1. Na figura, R = (8, 10) e S = (10, 8).",
+     "tipo": "calcular"
     },
     {
      "faz": "Ache a mediatriz de PQ",
-     "conta": "médio (1/2, 2) | mPQ = (0 − 4)/(1 − 0) = −4 → m = 1/4 → y − 2 = (x − 1/2)/4",
-     "porque": "A mediatriz é perpendicular a PQ: coeficiente angular inverso e de sinal trocado.",
+     "conta": "médio de PQ = ((0 + 1)/2, (4 + 0)/2) = (1/2, 2) | mPQ = (0 − 4)/(1 − 0) = −4 → m = 1/4 | y − 2 = (x − 1/2)/4",
+     "porque": "Na figura, P = (0, 4) e Q = (1, 0). A mediatriz é perpendicular a PQ: −4 invertido e com sinal trocado dá 1/4. Reta pelo ponto médio: y − 2 = m(x − 1/2).",
      "tipo": "calcular"
     },
     {
@@ -528,8 +535,8 @@
     },
     {
      "faz": "Some as coordenadas",
-     "conta": "y = x = 5/2 → x + y = 5/2 + 5/2 = 5 → alternativa B",
-     "porque": "O ponto está sobre y = x.",
+     "conta": "x + y = 5/2 + 5/2 → x + y = 5",
+     "porque": "O ponto está sobre y = x, então y = 5/2. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -538,10 +545,10 @@
    "erradas": {
     "A": "11/2 não confere: o ponto seria (11/4, 11/4), e as distâncias ao quadrado até P e Q dão 9,125 e 10,625, diferentes.",
     "C": "9/2 não confere: o ponto (9/4, 9/4) fica a distâncias ao quadrado 8,125 de P e 6,625 de Q.",
-    "D": "4 não confere: o ponto (2, 2) fica a distâncias ao quadrado 8 de P e 5 de Q.",
+    "D": "Sai de traçar a mediatriz de PQ horizontal, y = 2, pelo ponto médio (1/2, 2), sem fazê-la perpendicular a PQ: com y = x dá (2, 2). Mas esse ponto fica a distâncias ao quadrado 8 de P e 5 de Q.",
     "E": "7/2 não confere: o ponto (7/4, 7/4) fica a distâncias ao quadrado 8,125 de P e 3,625 de Q."
    },
-   "armadilha": "Usar na mediatriz o coeficiente angular do próprio segmento PQ (−4) em vez do perpendicular (1/4).",
+   "armadilha": "Traçar a mediatriz de PQ horizontal, y = 2, só porque passa pelo ponto médio (1/2, 2): cruzando com y = x sai (2, 2) e x + y = 4, alternativa D. A mediatriz tem de ser perpendicular a PQ: inclinação 1/4.",
    "alerta": "",
    "essencial": {
     "pede": "A soma x + y do ponto equidistante de P e Q e de R e S.",
@@ -557,19 +564,19 @@
   ],
   "quadro": [
    {
-    "linha": "mediatriz de RS: y = x",
-    "nota": "R e S simétricos em y = x"
+    "linha": "y − 9 = 1 × (x − 9) → y = x",
+    "nota": "mediatriz de RS"
    },
    {
-    "linha": "mediatriz de PQ: y − 2 = (x − 1/2)/4",
-    "nota": "médio (1/2, 2), m = 1/4"
+    "linha": "y − 2 = (x − 1/2)/4",
+    "nota": "mediatriz de PQ: médio (1/2, 2), m = 1/4"
    },
    {
     "linha": "4x − 8 = x − 1/2 → 3x = 15/2 → x = 5/2",
     "nota": "substitui y = x"
    },
    {
-    "linha": "x + y = 5/2 + 5/2 = 5",
+    "linha": "x + y = 5/2 + 5/2 → x + y = 5",
     "nota": "soma pedida"
    }
   ],
@@ -587,7 +594,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb215b155": {
   "n": "25",
@@ -638,8 +648,8 @@
     },
     {
      "faz": "Divida e ligue à alternativa",
-     "conta": "0,24/0,31 = 24/31 → alternativa A",
-     "porque": "A pergunta quer a parte de baterias baixas dentro das bicicletas com alerta.",
+     "conta": "0,24/0,31 = 24/31",
+     "porque": "A bicicleta escolhida é uma das que deram alerta, então a chance é a parte das baixas dentro desse total. Multiplicando em cima e embaixo por 100, 0,24/0,31 vira 24/31: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -647,11 +657,11 @@
    "checagem": "Com 1000 devoluções: 300 baixas, das quais 240 dão alerta; 700 boas, das quais 70 dão alerta. São 310 alertas e 240 deles verdadeiros: 240/310 = 24/31 ≈ 77%.",
    "erradas": {
     "B": "4/5 é a chance de o alerta tocar dado que a bateria está baixa (80%); a pergunta é o contrário: bateria baixa dado que o alerta tocou.",
-    "C": "24/29 não confere: exigiria 0,29 de alertas, mas o total é 0,24 + 0,07 = 0,31.",
-    "D": "6/7 não confere: daria 0,24 sobre 0,28, e o total de alertas é 0,31.",
+    "C": "24/29 não confere: nenhum caminho com os dados dá 0,29 de alertas. O engano que chega perto é errar a parte dos alertas indevidos; o teste que derruba: as boas são 1 − 0,3 = 0,7, e 0,7 × 0,1 = 0,07, então o total de alertas é 0,24 + 0,07 = 0,31, e a resposta é 24/31.",
+    "D": "6/7 não confere: seria 0,24/0,28, e nenhum caminho com os dados dá 0,28 de alertas. O engano que chega perto é errar os alertas indevidos; o teste que derruba: 0,7 × 0,1 = 0,07, total 0,24 + 0,07 = 0,31, e a resposta é 24/31.",
     "E": "8/9 sai de ignorar que só 30% das bicicletas têm bateria baixa: 0,8/(0,8 + 0,1) = 8/9, como se os dois grupos fossem do mesmo tamanho."
    },
-   "armadilha": "Confundir P(alerta | baixa) = 80% com P(baixa | alerta), que é o que se pede.",
+   "armadilha": "Confundir a chance de o alerta tocar sabendo que a bateria está baixa (80%) com a chance de a bateria estar baixa sabendo que o alerta tocou, que é o que se pede: quem usa os 80% direto marca a alternativa B (4/5).",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de a bateria estar baixa sabendo que o sensor deu alerta.",
@@ -667,16 +677,16 @@
   ],
   "quadro": [
    {
-    "linha": "baixa e alerta: 0,3 × 0,8 = 0,24",
+    "linha": "0,3 × 0,8 = 0,24",
     "nota": "alerta verdadeiro"
    },
    {
-    "linha": "boa e alerta: 0,7 × 0,1 = 0,07",
+    "linha": "(1 − 0,3) × 0,1 = 0,7 × 0,1 = 0,07",
     "nota": "alerta indevido"
    },
    {
-    "linha": "alertas: 0,24 + 0,07 = 0,31",
-    "nota": "novo espaço amostral"
+    "linha": "0,24 + 0,07 = 0,31",
+    "nota": "novo total: só os alertas"
    },
    {
     "linha": "0,24/0,31 = 24/31",
@@ -698,7 +708,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb9eee94f": {
   "n": "27",
@@ -732,25 +745,25 @@
     {
      "faz": "Transforme a média em soma",
      "conta": "3 + x + 16 + y + 20 = 5 × (8 + π) → 39 + x + y = 40 + 5π → x + y = 1 + 5π",
-     "porque": "Média é soma dividida por 5, então a soma é 5 vezes a média.",
+     "porque": "Média aritmética simples é a soma dos 5 números dividida por 5; então a soma é 5 vezes a média, 5 × (8 + π) = 40 + 5π. Juntando os conhecidos, 3 + 16 + 20 = 39, e passando o 39 para o outro lado subtraindo, sobra x + y.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua y = 4x + 1",
-     "conta": "x + 4x + 1 = 1 + 5π → 5x = 5π → x = π",
-     "porque": "Da relação y − 4x = 1, o 4x passa somando: y = 4x + 1.",
+     "conta": "y = 4x + 1 | x + (4x + 1) = 1 + 5π → 5x + 1 = 1 + 5π → 5x = 5π → x = π",
+     "porque": "Da relação y − 4x = 1, o 4x passa para o outro lado somando: y = 4x + 1. Trocando y por 4x + 1 na soma, fica uma equação só com x.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule y",
-     "conta": "y = 4π + 1",
+     "conta": "y = 4x + 1 → y = 4π + 1",
      "porque": "Volte em y = 4x + 1 com x = π.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida y por x e compare com 4",
-     "conta": "y/x = (4π + 1)/π = 4 + 1/π → supera 4 em 1/π = π^−1 → alternativa D",
-     "porque": "Separando a fração, o 4π/π vira 4 e sobra 1/π, que é π elevado a −1.",
+     "conta": "y/x = (4π + 1)/π = 4π/π + 1/π = 4 + 1/π | y/x − 4 = 1/π = π^−1",
+     "porque": "\"Quanto y/x supera 4\" é a diferença y/x − 4. Separando a fração, 4π/π vira 4 e sobra 1/π; e 1/π é o mesmo que π^−1 (expoente −1 indica o inverso do número): alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -762,8 +775,8 @@
     "C": "1 sai de confundir y/x com y − 4x: a diferença y − 4x é 1, mas a pergunta é sobre a razão y/x.",
     "E": "π^−2 não confere: π^−2 = 1/π² ≈ 0,10, e y/x − 4 = 1/π ≈ 0,32."
    },
-   "armadilha": "Responder um valor intermediário (x = π) ou a relação dada (y − 4x = 1) em vez de y/x − 4.",
-   "alerta": "O enunciado diz que os números estão em ordem crescente, mas os dados levam a y = 4π + 1 ≈ 13,57, menor que 16. A ordem não entra na conta: a média e a relação y − 4x = 1 determinam x e y sozinhas, e a resposta da banca (1/π) sai delas. Sem errata nem anulação da banca, vale o gabarito oficial.",
+   "armadilha": "Quem para no valor de x, x = π, marca a alternativa B; a pergunta é quanto y/x passa de 4, isto é, y/x − 4 = 1/π = π^−1.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial definitivo, só o preliminar do dia da prova. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa D, a mesma do preliminar. Atenção: o enunciado diz que os números estão em ordem crescente, mas os dados levam a y = 4π + 1 ≈ 13,57, menor que 16; a ordem não entra na conta, porque a média e a relação y − 4x = 1 determinam x e y sozinhas.",
    "essencial": {
     "pede": "Quanto a razão y/x passa de 4.",
     "chave": "Soma 40 + 5π dá x + y = 1 + 5π; com y = 4x + 1, x = π e y/x = 4 + 1/π.",
@@ -778,24 +791,24 @@
   ],
   "quadro": [
    {
-    "linha": "39 + x + y = 5 × (8 + π) = 40 + 5π",
+    "linha": "3 + x + 16 + y + 20 = 5 × (8 + π) → 39 + x + y = 40 + 5π → x + y = 1 + 5π",
     "nota": "soma = média × 5"
    },
    {
-    "linha": "x + y = 1 + 5π",
-    "nota": "o 39 passa subtraindo"
-   },
-   {
-    "linha": "x + (4x + 1) = 1 + 5π → 5x = 5π → x = π",
+    "linha": "x + (4x + 1) = 1 + 5π → 5x + 1 = 1 + 5π → 5x = 5π → x = π",
     "nota": "substituir y = 4x + 1"
    },
    {
-    "linha": "y = 4π + 1",
+    "linha": "y = 4x + 1 → y = 4π + 1",
     "nota": "voltar na relação"
    },
    {
-    "linha": "y/x = (4π + 1)/π = 4 + 1/π",
+    "linha": "y/x = (4π + 1)/π = 4π/π + 1/π = 4 + 1/π",
     "nota": "separar a fração"
+   },
+   {
+    "linha": "y/x − 4 = 1/π = π^−1",
+    "nota": "o que passa de 4"
    }
   ],
   "visual": null,
@@ -813,7 +826,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7f949635": {
   "n": "50",
@@ -851,7 +867,7 @@
      "tipo": "calcular"
     },
     {
-     "faz": "Compare as taxas RJ × Brasil de 2014 a 2016 (II)",
+     "faz": "Compare as taxas do RJ e do Brasil de 2014 a 2016 (II)",
      "conta": "2014: 5,3 > 4,7 | 2015: 4,3 < 4,5 | 2016: 4,9 > 4,5",
      "porque": "Em 2015 a taxa do Rio ficou abaixo da do Brasil; a proposição exige todos os anos do intervalo. II é falsa.",
      "tipo": "comparar"
@@ -864,33 +880,33 @@
     },
     {
      "faz": "Some o ES no período (IV)",
-     "conta": "ES: 140 + 141 + … + 110 → 1270",
-     "porque": "Soma dos 11 anos de homicídios no Espírito Santo (parcelas no quadro).",
+     "conta": "140 + 141 + 104 + 151 + 100 + 97 + 101 + 125 + 102 + 99 + 110 = 1270",
+     "porque": "Soma dos 11 anos de homicídios de mulheres no Espírito Santo: o número de cima de cada célula da linha dele na tabela.",
      "tipo": "calcular"
     },
     {
      "faz": "Some o RJ no período e compare (IV)",
-     "conta": "RJ: 464 + 387 + … + 264 → 3697",
+     "conta": "464 + 387 + 428 + 401 + 380 + 217 + 285 + 284 + 253 + 334 + 264 = 3697 | 1270 < 3697",
      "porque": "1270 < 3697: o Rio teve quase o triplo de mortes. IV é falsa (a taxa do ES é maior em todos os anos, mas a proposição fala em quantidade).",
      "tipo": "calcular"
     },
     {
      "faz": "Compare as taxas de 2017 (V) e conclua",
-     "conta": "MG 3,7 > SP 2,1 → I e V",
-     "porque": "\"Proporcionalmente\" é a taxa: 3,7 por 100 mil em MG contra 2,1 em SP, embora SP tenha mais mortes (495 > 388). V é verdadeira; ficam I e V.",
+     "conta": "3,7 > 2,1",
+     "porque": "\"Proporcionalmente\" é a taxa: 3,7 por 100 mil em MG contra 2,1 em SP, embora SP tenha mais mortes (495 > 388). V é verdadeira; ficam I e V, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — I e V.",
    "checagem": "Em V, o número absoluto aponta o contrário (SP 495 > MG 388), o que confirma que \"proporcionalmente\" só se responde pela taxa. Em I, a ordem de grandeza bate: 11 anos com média perto de 4200 dão cerca de 46 mil.",
    "erradas": {
-    "A": "Inclui II e IV. II falha em 2015 (4,3 < 4,5) e IV falha pela soma (ES 1270 < RJ 3697).",
-    "B": "Inclui II, III e IV, todas falsas: RJ abaixo do Brasil em 2015, ES subiu de 99 para 110 e ES somou 1270 contra 3697 do RJ.",
-    "D": "III e IV são falsas: o Espírito Santo subiu de 99 para 110 entre 2023 e 2024 e somou 1270 mortes contra 3697 do Rio.",
-    "E": "Acerta I e V, mas inclui II e III: o Rio ficou abaixo do Brasil em 2015 e o Espírito Santo teve aumento em 2024."
+    "A": "Quem marca A confere a II só em 2014 e 2016 (5,3 > 4,7 e 4,9 > 4,5) e julga a IV pela taxa, maior no Espírito Santo, e a V pelo número de mortes (SP 495 > MG 388). Mas em 2015 o Rio fica abaixo do Brasil (4,3 < 4,5), a IV fala em mortes (ES 1270 contra RJ 3697) e \"proporcionalmente\" pede a taxa (MG 3,7 > SP 2,1).",
+    "B": "Quem marca B julga a IV pela taxa e a V pelo número de mortes (SP 495 > MG 388), confere a II só em 2014 e 2016 e a III só em MG, SP e RJ. Mas a IV fala em mortes (ES 1270 contra RJ 3697), a V pede a taxa (MG 3,7 > SP 2,1), o Rio fica abaixo do Brasil em 2015 (4,3 < 4,5) e o ES sobe de 99 para 110. E a I fecha: a linha Brasil soma 46336.",
+    "D": "Quem marca D confere a III só em Minas, São Paulo e Rio, que caíram de 2023 para 2024, e julga a IV pela taxa. Mas o Espírito Santo subiu de 99 para 110, e a IV fala em número de mortes: ES 1270 contra RJ 3697.",
+    "E": "Quem marca E confere a III só em Minas, São Paulo e Rio, que caíram de 2023 para 2024, e a II só em 2014 e 2016. Mas o Espírito Santo subiu de 99 para 110, e em 2015 a taxa do Rio (4,3) ficou abaixo da do Brasil (4,5)."
    },
-   "armadilha": "Usar a taxa onde a proposição fala em número de mortes (IV) ou o número onde ela fala \"proporcionalmente\" (V), e esquecer de testar todos os anos do intervalo em II.",
-   "alerta": "",
+   "armadilha": "Julgar a IV pela taxa (maior no Espírito Santo em todos os anos), a V pelo número de mortes (SP 495 > MG 388) e conferir a II só em 2014 e 2016 leva à alternativa A. A IV fala em número de mortes, ES 1270 contra RJ 3697, a V pede a taxa (MG 3,7 > SP 2,1) e em 2015 o Rio fica abaixo do Brasil (4,3 < 4,5).",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. A alternativa C, conferida pela banca do Aprendice, é a mesma do gabarito preliminar divulgado pela PUC-Campinas no dia da prova; se sair o gabarito oficial, vale o oficial.",
    "essencial": {
     "pede": "Quais proposições sobre a tabela de homicídios de mulheres estão corretas.",
     "chave": "Número absoluto para quantidades, taxa por 100 mil para comparações proporcionais.",
@@ -905,15 +921,11 @@
   ],
   "quadro": [
    {
-    "linha": "4836 + 4621 + 4645 + 4936 + 4519 = 23557",
-    "nota": "Brasil, 2014 a 2018"
-   },
-   {
-    "linha": "23557 + 3737 + 3833 + 3858 + 3806 + 3903 + 3642 = 46336",
+    "linha": "4836 + 4621 + 4645 + 4936 + 4519 + 3737 + 3833 + 3858 + 3806 + 3903 + 3642 = 46336",
     "nota": "I verdadeira"
    },
    {
-    "linha": "RJ 2015: 4,3 < 4,5",
+    "linha": "2015: 4,3 < 4,5",
     "nota": "II falsa"
    },
    {
@@ -921,11 +933,11 @@
     "nota": "III falsa"
    },
    {
-    "linha": "ES: 140 + 141 + 104 + 151 + 100 + 97 + 101 + 125 + 102 + 99 + 110 = 1270",
+    "linha": "140 + 141 + 104 + 151 + 100 + 97 + 101 + 125 + 102 + 99 + 110 = 1270",
     "nota": "Espírito Santo, 2014 a 2024"
    },
    {
-    "linha": "RJ: 464 + 387 + 428 + 401 + 380 + 217 + 285 + 284 + 253 + 334 + 264 = 3697",
+    "linha": "464 + 387 + 428 + 401 + 380 + 217 + 285 + 284 + 253 + 334 + 264 = 3697",
     "nota": "Rio de Janeiro, 2014 a 2024"
    },
    {
@@ -933,8 +945,8 @@
     "nota": "IV falsa"
    },
    {
-    "linha": "2017: MG 3,7 > SP 2,1",
-    "nota": "V verdadeira"
+    "linha": "3,7 > 2,1",
+    "nota": "2017, MG contra SP: V verdadeira"
    }
   ],
   "visual": null,
@@ -947,6 +959,9 @@
    ],
    "data": "2026-11-20",
    "lote": "mat-pend-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

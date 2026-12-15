@@ -449,8 +449,8 @@
    "antes": {
     "texto": "Chame o menor lado de x: os outros são x + 2 e x + 4. O ângulo de 120° fica em A, entre AB e AC, então o lado oposto a ele é BC, o maior. A lei dos cossenos com cos 120° = −1/2 liga os três lados numa equação em x.",
     "formulas": [
-     "lei dos cossenos: BC² = AB² + AC² − 2·AB·AC·cos Â",
-     "cos 120° = −1/2, então BC² = AB² + AC² + AB·AC"
+     "lei dos cossenos: BC² = AB² + AC² − 2 × AB × AC × cos Â",
+     "cos 120° = −1/2, então BC² = AB² + AC² + AB × AC"
     ],
     "simbolos": [
      [
@@ -473,8 +473,8 @@
     },
     {
      "faz": "Monte a lei dos cossenos",
-     "conta": "BC² = AB² + AC² − 2·AB·AC·cos 120° → (x + 4)² = x² + (x + 2)² + x(x + 2)",
-     "porque": "BC é oposto ao ângulo de 120°. Como cos 120° = −1/2, o termo −2·AB·AC·cos vira +AB·AC.",
+     "conta": "BC² = AB² + AC² − 2 × AB × AC × cos 120° → (x + 4)² = x² + (x + 2)² − 2 × x × (x + 2) × (−1/2) → (x + 4)² = x² + (x + 2)² + x(x + 2)",
+     "porque": "Com dois lados e o ângulo entre eles, a lei dos cossenos dá o terceiro: o ângulo de 120° fica em A, entre AB e AC, e o lado de frente para ele é BC. cos 120° = −cos 60° = −1/2 (120° = 180° − 60°, e o cosseno do suplemento troca de sinal); menos com menos dá mais.",
      "tipo": "calcular"
     },
     {
@@ -485,26 +485,26 @@
     },
     {
      "faz": "Resolva e descarte a raiz negativa",
-     "conta": "x² − x − 6 = 0 → (x − 3)(x + 2) = 0 → x = 3",
-     "porque": "Lado não pode ser negativo, então x = −2 não serve.",
+     "conta": "(x − 3)(x + 2) = 0 → x = 3",
+     "porque": "Fatorar é achar dois números de produto −6 e soma −1: −3 e 2. Um produto é zero quando um dos fatores é zero: x = 3 ou x = −2. Lado não pode ser negativo, então x = 3.",
      "tipo": "eliminar"
     },
     {
      "faz": "Some os lados",
-     "conta": "3 + 5 + 7 = 15 → alternativa E",
-     "porque": "Com x = 3, os lados são 3, 5 e 7; o perímetro é a soma deles.",
+     "conta": "3 + 5 + 7 = 15",
+     "porque": "Com x = 3, os lados são 3, 5 e 7; o perímetro é a soma deles: 15 cm, a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 15 cm",
-   "checagem": "Confira o ângulo: 3² + 5² + 3·5 = 9 + 25 + 15 = 49 = 7². Além disso, três ímpares consecutivos somam 3x + 6, sempre múltiplo de 3: entre as alternativas, só 21 e 15 servem, e 21 (lados 5, 7, 9) falha no teste.",
+   "checagem": "Confira o ângulo: 3² + 5² + 3 × 5 = 9 + 25 + 15 = 49 = 7². Além disso, três ímpares consecutivos somam 3x + 6, sempre múltiplo de 3: entre as alternativas, só 21 e 15 servem, e 21 (lados 5, 7, 9) falha no teste.",
    "erradas": {
     "A": "23 não confere: o perímetro é x + (x + 2) + (x + 4) = 3x + 6, múltiplo de 3, e 23 não é.",
-    "B": "21 não confere: seriam os lados 5, 7 e 9, mas 5² + 7² + 5·7 = 109, e não 9² = 81; o ângulo não seria 120°.",
+    "B": "21 não confere: seriam os lados 5, 7 e 9, mas 5² + 7² + 5 × 7 = 109, e não 9² = 81; o ângulo não seria 120°.",
     "C": "19 não confere: 3x + 6 = 19 dá x não inteiro, e os lados têm de ser ímpares inteiros.",
     "D": "17 não confere: 3x + 6 = 17 dá x não inteiro; 17 não é múltiplo de 3."
    },
-   "armadilha": "Errar o sinal: com ângulo obtuso, cos 120° = −1/2 e o termo da lei dos cossenos passa a somar AB·AC.",
+   "armadilha": "Ver que o perímetro x + (x + 2) + (x + 4) = 3x + 6 é múltiplo de 3 elimina 23, 19 e 17, mas sobram 21 e 15. Quem fica com o primeiro múltiplo de 3 da lista marca a alternativa B (21); é a lei dos cossenos, com cos 120° = −1/2, que dá os lados 3, 5 e 7 e o perímetro 15.",
    "alerta": "",
    "essencial": {
     "pede": "O perímetro de um triângulo com lados ímpares consecutivos e ângulo de 120° entre AB e AC.",
@@ -515,7 +515,7 @@
   "caminhos": [
    {
     "nome": "testar alternativas",
-    "ideia": "Perímetro 3x + 6 só pode ser 21 ou 15; teste 5, 7, 9 e 3, 5, 7 em BC² = AB² + AC² + AB·AC: só 3, 5, 7 passa."
+    "ideia": "Perímetro 3x + 6 só pode ser 21 ou 15; teste 5, 7, 9 e 3, 5, 7 em BC² = AB² + AC² + AB × AC: só 3, 5, 7 passa."
    }
   ],
   "quadro": [
@@ -528,12 +528,16 @@
     "nota": "desenvolveu os quadrados"
    },
    {
-    "linha": "2x² − 2x − 12 = 0 → x² − x − 6 = 0",
+    "linha": "x² − x − 6 = 0",
     "nota": "passou tudo para um lado e dividiu por 2"
    },
    {
-    "linha": "(x − 3)(x + 2) = 0 → x = 3",
-    "nota": "fatorou; x = −2 não serve"
+    "linha": "(x − 3)(x + 2) = 0",
+    "nota": "fatorou"
+   },
+   {
+    "linha": "x = 3",
+    "nota": "x = −2 não serve"
    },
    {
     "linha": "3 + 5 + 7 = 15",
@@ -550,7 +554,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7f8a0dad": {
   "n": "80",
@@ -599,37 +606,37 @@
     {
      "faz": "Calcule o cilindro até 12 cm",
      "conta": "V = π × 10² × 12 = 1200π cm³",
-     "porque": "É o volume que o líquido teria se não houvesse o cone.",
+     "porque": "Volume do cilindro = π × R² × altura, com R = 10 cm e a altura do líquido, 12 cm. É o volume que o líquido teria se não houvesse o cone.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o raio do cone na altura 12",
      "conta": "r/12 = 10/20 → r = (10 × 12)/20 = 6 cm",
-     "porque": "A ponta mergulhada é um cone semelhante ao inteiro: o raio cresce na mesma proporção da altura a partir do vértice.",
+     "porque": "O vértice do cone fica no centro do fundo, então a parte do cone abaixo de 12 cm é um cone menor, semelhante ao inteiro: o raio cresce na mesma proporção da altura, 10 cm de raio para 20 cm de altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o cone mergulhado",
      "conta": "V = (1/3) × π × 6² × 12 = 144π cm³",
-     "porque": "É o espaço de dentro do cone, onde o líquido não entra.",
+     "porque": "Volume do cone = (1/3) × π × r² × altura, com r = 6 cm (passo anterior) e altura 12 cm. É a parte de dentro do cone, onde o líquido não entra.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia e conclua",
-     "conta": "1200π − 144π = 1056π cm³ → alternativa C",
-     "porque": "O líquido está dentro do cilindro e fora do cone.",
+     "conta": "1200π − 144π = 1056π cm³",
+     "porque": "O líquido está dentro do cilindro e fora do cone: 1056π cm³, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1056π cm³",
-   "checagem": "Por razão de semelhança: o cone inteiro tem (1/3)π × 100 × 20 = (2000/3)π; a ponta de altura 12 é (12/20)³ = 0,216 dele, ou seja, 0,216 × (2000/3)π = 144π. Mesmo valor.",
+   "checagem": "Por razão de semelhança: o cone inteiro tem (1/3)π × 100 × 20 = (2000/3)π, e a ponta de altura 12 é (12/20)³ = 0,216 dele: 0,216 × (2000/3)π = 144π. Mesmo valor.",
    "erradas": {
-    "A": "766π não confere: o cone mergulhado teria de valer 1200π − 766π = 434π, que não é (1/3)π × 6² × 12 = 144π nem π × 6² × 12 = 432π.",
+    "A": "766π não confere: com ele, o cone mergulhado teria de valer 1200π − 766π = 434π, mas ele vale (1/3) × π × 6² × 12 = 144π.",
     "B": "768π sai de esquecer o 1/3 do cone: 1200π − π × 6² × 12 = 1200π − 432π = 768π.",
-    "D": "1065π não confere: a conta dá 1200π − 144π = 1056π; 1065π deixaria para o cone mergulhado 1200π − 1065π = 135π, e (1/3)π · 6² · 12 = 144π.",
+    "D": "1065π não confere: o líquido ocupa 1200π − 144π = 1056π. Com 1065π, o cone mergulhado teria de valer 1200π − 1065π = 135π, mas (1/3) × π × 6² × 12 = 144π.",
     "E": "1440π não confere: é mais do que os 1200π do cilindro inteiro até 12 cm, e o líquido não pode ocupar mais que isso."
    },
-   "armadilha": "Esquecer o 1/3 no volume do cone, ou usar o raio do cone inteiro (10 cm) em vez do raio na altura de 12 cm (6 cm).",
+   "armadilha": "Esquecer o 1/3 no volume do cone: 1200π − 432π = 768π, alternativa B. O cone mergulhado vale (1/3) × π × 6² × 12 = 144π, e o líquido ocupa 1056π cm³.",
    "alerta": "",
    "essencial": {
     "pede": "O volume de líquido dentro do cilindro e fora do cone, até 12 cm de altura.",
@@ -640,24 +647,24 @@
   "caminhos": [
    {
     "nome": "razão de semelhança",
-    "ideia": "A ponta mergulhada é (12/20)³ = 0,216 do cone inteiro de (2000/3)π: 144π; 1200π − 144π = 1056π."
+    "ideia": "A ponta mergulhada é (12/20)³ = 0,216 do cone inteiro de (2000/3)π, ou seja, 144π, e 1200π − 144π = 1056π."
    }
   ],
   "quadro": [
    {
-    "linha": "2R = 20 → R = 10 cm",
+    "linha": "cilindro equilátero: 2R = 20 → R = 10 cm",
     "nota": "cilindro equilátero"
    },
    {
-    "linha": "V = π × 10² × 12 = 1200π",
+    "linha": "V = π × 10² × 12 = 1200π cm³",
     "nota": "cilindro até 12 cm"
    },
    {
-    "linha": "r/12 = 10/20 → r = 6 cm",
+    "linha": "r/12 = 10/20 → r = (10 × 12)/20 = 6 cm",
     "nota": "semelhança no cone"
    },
    {
-    "linha": "V = (1/3) × π × 6² × 12 = 144π",
+    "linha": "V = (1/3) × π × 6² × 12 = 144π cm³",
     "nota": "cone mergulhado"
    },
    {
@@ -675,7 +682,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pec424329": {
   "n": "79",
@@ -709,38 +719,38 @@
    "passos": [
     {
      "faz": "Escreva a distância entre os centros",
-     "conta": "(r, r) e (21, 4) → d² = (r − 21)² + (r − 4)²",
-     "porque": "Centro de C é (r, r) porque C toca os dois eixos.",
+     "conta": "d² = (r − 21)² + (r − 4)²",
+     "porque": "C toca os dois eixos no 1º quadrante: a distância do centro a cada eixo é o raio, então o centro é (r, r). A outra tem centro (21, 4) e raio 4 (4² = 16). Distância² = (diferença dos x)² + (diferença dos y)².",
      "tipo": "calcular"
     },
     {
      "faz": "Caso externo: d = r + 4",
-     "conta": "(r − 21)² + (r − 4)² = (r + 4)² → r² − 58r + 441 = 0 → r = 9 ou r = 49",
-     "porque": "Desenvolvendo: 2r² − 50r + 457 = r² + 8r + 16. Raízes (58 ± 40)/2.",
+     "conta": "(r − 21)² + (r − 4)² = (r + 4)² → 2r² − 50r + 457 = r² + 8r + 16 → r² − 58r + 441 = 0 → r = 9 ou r = 49",
+     "porque": "Tangentes por fora (uma ao lado da outra): a distância entre os centros é a soma dos raios. Pela fórmula de Bhaskara: Δ = 58² − 4 × 441 = 1600, √1600 = 40, r = (58 ± 40)/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Caso interno: d = |r − 4|",
      "conta": "(r − 21)² + (r − 4)² = (r − 4)² → (r − 21)² = 0 → r = 21",
-     "porque": "O (r − 4)² cancela dos dois lados; sobra r = 21, com a circunferência pequena dentro de C.",
+     "porque": "Tangentes por dentro (uma dentro da outra): a distância entre os centros é a diferença dos raios. O (r − 4)² cancela dos dois lados; sobra r = 21, com a pequena dentro de C.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os valores",
-     "conta": "r ∈ {9, 21, 49} → 3 valores",
-     "porque": "Os três são positivos e dão centros no 1º quadrante.",
+     "conta": "9, 21 e 49: 3 valores",
+     "porque": "Os três são positivos e dão centros no 1º quadrante: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 3",
    "checagem": "r = 9: d = √(144 + 25) = 13 = 9 + 4. r = 49: d = √(784 + 2025) = 53 = 49 + 4. r = 21: d = √(0 + 289) = 17 = 21 − 4. Os três fecham.",
    "erradas": {
-    "A": "A não confere: r = 9 já dá d = 13 = 9 + 4, então existe ao menos uma.",
-    "B": "B não confere: há pelo menos as duas tangências externas, r = 9 e r = 49.",
+    "A": "0 não confere: r = 9 já dá d = 13 = 9 + 4, então existe ao menos uma.",
+    "B": "1 sai de imaginar só a circunferência grande que envolve a pequena (r = 21) e esquecer as duas tangências por fora, r = 9 e r = 49.",
     "C": "C sai de testar só a tangência externa (r = 9 e r = 49) e esquecer a interna, r = 21.",
-    "E": "E não confere: a externa dá uma equação do 2º grau (2 raízes) e a interna dá só r = 21; não há quarto valor."
+    "E": "4 não confere: a tangência por fora dá uma equação do 2º grau (2 raízes) e a por dentro só r = 21; não há quarto valor."
    },
-   "armadilha": "Esquecer a tangência interna: C de raio 21 envolve a circunferência pequena e a toca por dentro.",
+   "armadilha": "Testar só a tangência por fora (r = 9 e r = 49) e marcar 2, alternativa C: C de raio 21 envolve a pequena e a toca por dentro, em (21, 0).",
    "alerta": "",
    "essencial": {
     "pede": "Quantos raios possíveis tem C.",
@@ -760,20 +770,16 @@
     "nota": "centros (r, r) e (21, 4)"
    },
    {
-    "linha": "(r − 21)² + (r − 4)² = (r + 4)²",
-    "nota": "tangente por fora"
-   },
-   {
-    "linha": "r² − 58r + 441 = 0 → r = 9 ou 49",
+    "linha": "r² − 58r + 441 = 0 → r = 9 ou r = 49",
     "nota": "(58 ± 40)/2"
    },
    {
     "linha": "(r − 21)² = 0 → r = 21",
-    "nota": "tangente por dentro: (r − 4)² cancela"
+    "nota": "tangente por dentro"
    },
    {
-    "linha": "3 valores",
-    "nota": "9, 21 e 49"
+    "linha": "9, 21 e 49: 3 valores",
+    "nota": "três raios"
    }
   ],
   "visual": null,
@@ -786,7 +792,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc99125c8": {
   "n": "75",
@@ -801,7 +810,7 @@
    "antes": {
     "texto": "\"Dado que não tomou a vacina\" troca o grupo de onde se sorteia: o espaço amostral passa a ser só a coluna dos que não tomaram, 450 jovens. Dentro dela, conte as moças. Não use os 1.000 jovens nem a linha das moças como denominador.",
     "formulas": [
-     "P(A | B) = casos de A dentro de B ÷ total de B"
+     "P(A | B) = casos de A dentro de B/total de B"
     ],
     "simbolos": [
      [
@@ -830,14 +839,8 @@
     },
     {
      "faz": "Calcule a probabilidade",
-     "conta": "150/450 → 1/3",
-     "porque": "Favoráveis dentro do grupo restrito; simplifique por 150.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "1/3 → alternativa E",
-     "porque": "É a chance de o jovem ser do gênero feminino, sabendo que não se vacinou.",
+     "conta": "150/450 = 1/3",
+     "porque": "Favoráveis dentro do grupo restrito; simplifique por 150. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -849,7 +852,7 @@
     "C": "2/5 não confere: 2/5 de 450 seriam 180 moças entre os não vacinados, e não 150.",
     "D": "2/3 sai de contar os rapazes em vez das moças dentro da coluna: 300/450 = 2/3. A pergunta é sobre o gênero feminino."
    },
-   "armadilha": "O \"dado que\" fixa a coluna dos que não tomaram a vacina (450), e é dentro dela que se contam as moças.",
+   "armadilha": "Contar os rapazes em vez das moças dentro da coluna dos não vacinados: 300/450 = 2/3, alternativa D.",
    "alerta": "A tabela impressa traz 100 como total geral, mas o enunciado fala em 1.000 jovens e 550 + 450 = 1.000: é erro de digitação da prova, que não afeta a conta.",
    "essencial": {
     "pede": "A chance de um jovem ser do gênero feminino, sabendo que ele não tomou a vacina.",
@@ -865,15 +868,15 @@
   ],
   "quadro": [
    {
-    "linha": "grupo: não tomaram = 450",
+    "linha": "não tomaram a vacina: 450 jovens",
     "nota": "o \"dado que\" fixa a coluna"
    },
    {
-    "linha": "favoráveis: feminino e não tomou = 150",
+    "linha": "feminino e não tomou: 150",
     "nota": "célula da tabela"
    },
    {
-    "linha": "P = 150/450 = 1/3",
+    "linha": "150/450 = 1/3",
     "nota": "simplificar por 150"
    }
   ],
@@ -887,7 +890,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P924e3527": {
   "n": "72",
@@ -921,7 +927,7 @@
     {
      "faz": "Escreva os de mais de 20 min",
      "conta": "T − 11T/20 → 9T/20",
-     "porque": "Até 20 minutos há 11T/20 registros; o resto do total passou de 20 minutos.",
+     "porque": "A barra \"até 20\" do gráfico marca 11T/20: são os atendimentos de até 20 minutos. O resto do total, T − 11T/20, passou de 20 minutos.",
      "tipo": "calcular"
     },
     {
@@ -933,7 +939,7 @@
     {
      "faz": "Recorte a faixa pedida",
      "conta": "17T/20 − 3T/20 → 14T/20 → 7T/10",
-     "porque": "\"Maior que 15 e no máximo 25\" é tudo o que está até 25 menos o que está até 15.",
+     "porque": "\"Maior que 15 e no máximo 25\" é tudo o que está até 25 menos o que está até 15: as barras \"até 25\" (17T/20) e \"até 15\" (3T/20) do gráfico.",
      "tipo": "calcular"
     },
     {
@@ -944,8 +950,8 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "84 atendimentos → alternativa B",
-     "porque": "É a quantidade de atendimentos entre 15 (exclusive) e 25 minutos (inclusive).",
+     "conta": "",
+     "porque": "84 atendimentos duraram mais de 15 e no máximo 25 minutos: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -957,7 +963,7 @@
     "D": "76 sai de descontar também a barra \"até 10\", como se a barra \"até 15\" não a incluísse: 102 − 18 − 8 = 76. A barra \"até 15\" já contém os 8 de até 10.",
     "E": "70 sai de subtrair as porcentagens e parar aí: 85% − 15% = 70 pontos percentuais. Falta aplicar a T: 70% de 120 = 84."
    },
-   "armadilha": "Esquecer que as barras são acumuladas: \"até 15\" já inclui \"até 10\", então a faixa sai de uma única subtração.",
+   "armadilha": "Esquecer que as barras são acumuladas e descontar também a barra \"até 10\" dá 102 − 18 − 8 = 76, a alternativa D; a barra \"até 15\" já inclui os de até 10.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos atendimentos duraram mais de 15 e no máximo 25 minutos.",
@@ -987,10 +993,6 @@
    {
     "linha": "17T/20 − 3T/20 = 14T/20",
     "nota": "até 25 menos até 15"
-   },
-   {
-    "linha": "(14 × 120)/20 = 84",
-    "nota": "atendimentos na faixa pedida"
    }
   ],
   "visual": null,
@@ -1003,7 +1005,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa27671d5": {
   "n": "73",
@@ -1044,13 +1049,13 @@
    "passos": [
     {
      "faz": "Traduza o que se pede",
-     "conta": "frase garantida para todo jeito de distribuir N pacientes",
+     "conta": "",
      "porque": "\"Suficiente\" quer dizer: com aquele N, não existe distribuição que deixe a frase falsa.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte o pior caso",
-     "conta": "3 pacientes × 6 sintomas → 18 pacientes sem 4 iguais",
+     "conta": "3 × 6 = 18",
      "porque": "Com 3 por sintoma ninguém chega a 4; então 18 pacientes ainda não garantem a frase.",
      "tipo": "calcular"
     },
@@ -1068,8 +1073,8 @@
     },
     {
      "faz": "Conclua",
-     "conta": "19 > 3 × 6 → alternativa C",
-     "porque": "19 pacientes bastam para garantir 4 com o mesmo sintoma.",
+     "conta": "19 > 18",
+     "porque": "19 pacientes bastam para garantir 4 com o mesmo sintoma. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1081,7 +1086,7 @@
     "D": "9 não basta: 2, 2, 2, 1, 1 e 1 pacientes nos seis sintomas somam 9 e nenhum sintoma tem 4.",
     "E": "4 não basta: os 4 pacientes podem ter sintomas diferentes (1, 1, 1, 1, 0, 0), e então ninguém repete sintoma."
    },
-   "armadilha": "Multiplicar 4 × 6 = 24 em vez de pensar no pior caso, que é 3 por sintoma mais 1.",
+   "armadilha": "Multiplicar 4 × 6 = 24 leva às alternativas A e B; o pior caso é 3 por sintoma (18), e 18 + 1 = 19 já garante.",
    "alerta": "",
    "essencial": {
     "pede": "Um valor de N que garanta 4 pacientes com o mesmo sintoma entre 6 sintomas.",
@@ -1097,19 +1102,15 @@
   ],
   "quadro": [
    {
-    "linha": "6 sintomas, queremos 4 iguais",
-    "nota": "dados"
+    "linha": "3 × 6 = 18",
+    "nota": "pior caso: 3 por sintoma"
    },
    {
-    "linha": "pior caso: 3 + 3 + 3 + 3 + 3 + 3 = 18",
-    "nota": "3 por sintoma, ninguém chega a 4"
+    "linha": "N = 3 × 6 + 1 → 18 + 1 → 19",
+    "nota": "mais um paciente força o 4.º"
    },
    {
-    "linha": "18 + 1 = 19",
-    "nota": "mais um paciente força o 4º"
-   },
-   {
-    "linha": "N = 19 → garantido",
+    "linha": "19 > 18",
     "nota": "alternativa C"
    }
   ],
@@ -1123,6 +1124,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

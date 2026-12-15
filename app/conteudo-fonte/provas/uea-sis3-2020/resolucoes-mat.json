@@ -20,21 +20,27 @@
    "pista": "Percorra o contorno a partir de A anotando as coordenadas.",
    "passos": [
     {
-     "faz": "Monte D, E, K",
-     "conta": "A(0, 0) → (0, 2) → (2, 2) → D(2, 4) → E(4, 4) → … → K(10, 2) → L(10, 0)",
-     "porque": "Cada lado tem 2, menos AL = 10.",
+     "faz": "Monte D, E, K e L",
+     "conta": "D(2, 4) | E(4, 4) | K(10, 2) | L(10, 0)",
+     "porque": "Saindo de A(0, 0), cada lado mede 2 e vira em ângulo reto: sobe 2 até (0, 2), anda 2 até (2, 2), sobe 2 até D(2, 4) e anda 2 até E(4, 4). O lado de medida 10 é AL, sobre o eixo x: L = (10, 0); KL mede 2 e sobe em ângulo reto, então K = (10, 2).",
      "tipo": "localizar"
     },
     {
      "faz": "Pontos médios",
-     "conta": "DE: (3, 4) | KL: (10, 1)",
-     "porque": "Média das coordenadas.",
+     "conta": "DE: ((2 + 4)/2, (4 + 4)/2) = (3, 4) | KL: ((10 + 10)/2, (2 + 0)/2) = (10, 1)",
+     "porque": "O ponto médio fica no meio do lado: suas coordenadas são a média das coordenadas das pontas.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Diferenças",
+     "conta": "Δx = 10 − 3 = 7 | Δy = 1 − 4 = −3",
+     "porque": "Subtraia coordenada por coordenada.",
      "tipo": "calcular"
     },
     {
      "faz": "Distância",
-     "conta": "√(7² + 3²) = √(49 + 9) = √58 → alternativa E",
-     "porque": "Δx = 7, Δy = −3.",
+     "conta": "d = √(7² + (−3)²) → d = √(49 + 9) → d = √58",
+     "porque": "Pela fórmula da distância (Pitágoras: Δx e Δy são os catetos): alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -46,7 +52,7 @@
     "C": "√54 não confere: d² = 7² + 3² = 58.",
     "D": "√56 não confere: d² = 7² + 3² = 58."
    },
-   "armadilha": "Errar a altura dos pontos: D e E estão em y = 4 (duas subidas de 2), e K em y = 2.",
+   "armadilha": "Usar os vértices E(4, 4) e L(10, 0) no lugar dos pontos médios: 6² + 4² = 52, √52, a alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "A distância entre os pontos médios de DE e KL.",
@@ -62,15 +68,15 @@
   ],
   "quadro": [
    {
-    "linha": "D(2, 4) | E(4, 4) | K(10, 2)",
-    "nota": "vértices"
+    "linha": "Δx = 10 − 3 = 7",
+    "nota": "diferença em x"
    },
    {
-    "linha": "(3, 4) | (10, 1)",
-    "nota": "médios"
+    "linha": "Δy = 1 − 4 = −3",
+    "nota": "diferença em y"
    },
    {
-    "linha": "√(49 + 9) = √58",
+    "linha": "d = √58",
     "nota": "distância"
    }
   ],
@@ -84,7 +90,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0772f165": {
   "n": "38",
@@ -108,19 +117,19 @@
     {
      "faz": "Inclinação de BC",
      "conta": "(−5 + 3)/(11 − 9) = −2/2 = −1",
-     "porque": "B(9, −3), C(11, −5).",
+     "porque": "A altura relativa ao vértice A sai de A e é perpendicular ao lado oposto, BC. Inclinação de BC = (y_C − y_B)/(x_C − x_B), com B(9, −3) e C(11, −5).",
      "tipo": "calcular"
     },
     {
-     "faz": "Perpendicular",
-     "conta": "m = 1",
-     "porque": "Inverso com sinal trocado.",
+     "faz": "Inclinação da altura",
+     "conta": "m⟂ = −1/(−1) = 1",
+     "porque": "Perpendiculares têm inclinações de produto −1: a da altura é o inverso de −1 com o sinal trocado.",
      "tipo": "calcular"
     },
     {
      "faz": "Reta por A",
-     "conta": "y + 7 = x − 4 → x − y − 11 = 0 → alternativa C",
-     "porque": "A(4, −7).",
+     "conta": "y − (−7) = 1 × (x − 4) → y + 7 = x − 4 → x − y − 11 = 0",
+     "porque": "Reta de inclinação m por (x₀, y₀): y − y₀ = m(x − x₀), com A(4, −7). Passando tudo para um lado fica a forma das alternativas: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -128,11 +137,11 @@
    "checagem": "Pitágoras: o pé H(8,5; −2,5) dá AH² = 4,5² + 4,5² = 40,5 e HB² = 0,5² + 0,5² = 0,5; soma 41 = AB² = 5² + 4², então o ângulo em H é reto.",
    "erradas": {
     "A": "x + y + 3 = 0 passa por A (4 − 7 + 3 = 0), mas tem inclinação −1: é paralela a BC, não perpendicular.",
-    "B": "x + y − 5 = 0 não passa por A: 4 − 7 − 5 = −8.",
-    "D": "2x + y + 7 = 0 não passa por A: 8 − 7 + 7 = 8.",
-    "E": "2x − y − 9 = 0 não passa por A: 8 + 7 − 9 = 6."
+    "B": "x + y − 5 = 0 não passa por A: 4 − 7 − 5 = −8. O engano comum é usar a inclinação de BC (−1), que dá x + y + 3 = 0, alternativa A.",
+    "D": "2x + y + 7 = 0 não passa por A: 8 − 7 + 7 = 8. O engano comum é usar a inclinação de BC (−1), que dá x + y + 3 = 0, alternativa A.",
+    "E": "2x − y − 9 = 0 não passa por A: 8 + 7 − 9 = 6. O engano comum é usar a inclinação de BC (−1), que dá x + y + 3 = 0, alternativa A."
    },
-   "armadilha": "Usar a mesma inclinação de BC: a altura é perpendicular, não paralela.",
+   "armadilha": "Usar a mesma inclinação de BC (−1) dá x + y + 3 = 0, alternativa A: a altura é perpendicular a BC, não paralela.",
    "alerta": "",
    "essencial": {
     "pede": "A reta suporte da altura por A.",
@@ -149,15 +158,15 @@
   "quadro": [
    {
     "linha": "(−5 + 3)/(11 − 9) = −2/2 = −1",
-    "nota": "Inclinação de BC"
+    "nota": "inclinação de BC"
    },
    {
-    "linha": "m = 1",
-    "nota": "Perpendicular"
+    "linha": "m⟂ = −1/(−1) = 1",
+    "nota": "altura perpendicular a BC"
    },
    {
-    "linha": "y + 7 = x − 4 → x − y − 11 = 0",
-    "nota": "Reta por A"
+    "linha": "y − (−7) = 1 × (x − 4) → y + 7 = x − 4 → x − y − 11 = 0",
+    "nota": "reta por A"
    }
   ],
   "visual": null,
@@ -170,7 +179,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0032"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P54e521f4": {
   "n": "39",
@@ -193,32 +205,32 @@
    "passos": [
     {
      "faz": "Ache P",
-     "conta": "7x − 14 = 0 → x = 2 → P(2, 0)",
-     "porque": "y = 0.",
+     "conta": "7x − 3 × 0 − 14 = 0 → 7x = 14 → x = 2",
+     "porque": "P está no eixo x, onde y = 0: P = (2, 0).",
      "tipo": "calcular"
     },
     {
-     "faz": "Raio²",
-     "conta": "(5 − 2)² + (3 − 0)² = 9 + 9 = 18",
-     "porque": "Distância de C a P.",
+     "faz": "Ache o raio²",
+     "conta": "R² = (5 − 2)² + (3 − 0)² = 9 + 9 = 18",
+     "porque": "P está na circunferência (figura), então a distância de C a P é o raio; distância² = (diferença dos x)² + (diferença dos y)².",
      "tipo": "calcular"
     },
     {
-     "faz": "Equação",
-     "conta": "(x − 5)² + (y − 3)² = 18 → alternativa B",
-     "porque": "Centro (5, 3).",
+     "faz": "Escreva a equação",
+     "conta": "(x − 5)² + (y − 3)² = 18",
+     "porque": "Circunferência de centro (a, b) e raio R: (x − a)² + (y − b)² = R². Com centro (5, 3) e R² = 18: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — (x − 5)² + (y − 3)² = 18",
    "checagem": "Pela figura: o outro corte com o eixo x é simétrico a P em relação a x = 5, (8, 0); (8 − 5)² + 3² = 18, e a figura mostra o círculo cortando o eixo perto de x = 8.",
    "erradas": {
-    "A": "(x − 5)² + (y − 3)² = 14 não passa por P: 9 + 9 = 18 ≠ 14.",
+    "A": "O 14 vem do −14 da equação da reta, copiado como raio². O raio² é a distância² de C a P: 9 + 9 = 18.",
     "C": "(x − 5)² + (y − 3)² = 22 não passa por P: 18 ≠ 22.",
-    "D": "Troca o centro para (3, 5); o centro é C(5, 3).",
+    "D": "Troca o centro para (3, 5) e ainda usa 14, o número da equação da reta, como raio². O centro é (5, 3) e o raio² é 18.",
     "E": "Quem marca E acerta o raio ao quadrado, 18, mas troca as coordenadas do centro. Em C(5, 3), x = 5 e y = 3: a equação é (x − 5)² + (y − 3)² = 18."
    },
-   "armadilha": "Trocar as coordenadas do centro: C = (5, 3), não (3, 5).",
+   "armadilha": "Trocar as coordenadas do centro e escrever (x − 3)² + (y − 5)² = 18, alternativa E: o centro é C(5, 3), então x vem com 5 e y com 3.",
    "alerta": "",
    "essencial": {
     "pede": "A equação da circunferência.",
@@ -234,11 +246,11 @@
   ],
   "quadro": [
    {
-    "linha": "P(2, 0)",
-    "nota": "corte"
+    "linha": "x = 2",
+    "nota": "P = (2, 0)"
    },
    {
-    "linha": "R² = 9 + 9 = 18",
+    "linha": "R² = (5 − 2)² + (3 − 0)² = 9 + 9 = 18",
     "nota": "raio"
    },
    {
@@ -256,7 +268,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0032"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa6a8dec8": {
   "n": "41",
@@ -280,19 +295,19 @@
     {
      "faz": "Total",
      "conta": "18 + 13 + 25 + 10 + 11 + 13 + 29 + 12 + 17 + 25 = 173",
-     "porque": "Ímpar.",
+     "porque": "Cada barra é o número de pessoas de uma idade, de 21 a 30 anos; somando as dez barras sai o total de entrevistados, 173, um número ímpar.",
      "tipo": "calcular"
     },
     {
      "faz": "Posição central",
-     "conta": "(173 + 1)/2 = 87.ª pessoa",
-     "porque": "Mediana.",
+     "conta": "(173 + 1)/2 = 87",
+     "porque": "A mediana é a idade de quem fica exatamente no meio da fila em ordem de idade. Com 173 pessoas (número ímpar), é a posição (173 + 1)/2 = 87, com 86 pessoas antes e 86 depois.",
      "tipo": "calcular"
     },
     {
      "faz": "Acumuladas",
-     "conta": "21: 18 | 22: 31 | 23: 56 | 24: 66 | 25: 77 | 26: 90 → a 87.ª tem 26 anos → alternativa C",
-     "porque": "Passa de 87 em 26.",
+     "conta": "18 + 13 = 31 | 31 + 25 = 56 | 56 + 10 = 66 | 66 + 11 = 77 | 77 + 13 = 90 | 77 < 87 ≤ 90",
+     "porque": "Somando as barras desde 21 anos: até 25 anos há 77 pessoas, e as de 26 anos ocupam da 78.ª à 90.ª posição. A 87.ª tem 26 anos: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -304,7 +319,7 @@
     "D": "27 é a moda (29 pessoas), não a mediana.",
     "E": "28 não confere: até 26 anos já há 90 pessoas, passando de 87."
    },
-   "armadilha": "Responder a moda (27, a barra mais alta) ou a idade do meio do eixo (25) sem contar quantas pessoas há em cada idade.",
+   "armadilha": "Responder a idade da barra mais alta, 27 anos (29 pessoas), alternativa D: essa é a moda. A mediana sai da contagem acumulada: a 87.ª pessoa tem 26 anos.",
    "alerta": "",
    "essencial": {
     "pede": "A mediana das idades.",
@@ -321,15 +336,23 @@
   "quadro": [
    {
     "linha": "18 + 13 + 25 + 10 + 11 + 13 + 29 + 12 + 17 + 25 = 173",
-    "nota": "Total"
+    "nota": "total de pessoas"
    },
    {
-    "linha": "(173 + 1)/2 = 87.ª pessoa",
-    "nota": "Posição central"
+    "linha": "(173 + 1)/2 = 87",
+    "nota": "posição central"
    },
    {
-    "linha": "21: 18 | 22: 31 | 23: 56 | 24: 66 | 25: 77 | 26: 90 → a 87.ª tem 26 anos",
-    "nota": "Acumuladas"
+    "linha": "66 + 11 = 77",
+    "nota": "até 25 anos"
+   },
+   {
+    "linha": "77 + 13 = 90",
+    "nota": "até 26 anos"
+   },
+   {
+    "linha": "77 < 87 ≤ 90",
+    "nota": "a 87.ª pessoa tem 26 anos"
    }
   ],
   "visual": null,
@@ -342,7 +365,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P80292b83": {
   "n": "42",
@@ -366,35 +392,35 @@
     {
      "faz": "Somas",
      "conta": "5 × 86 = 430 | 3 × 81 = 243",
-     "porque": "Todos e os 3 mais leves.",
+     "porque": "Média = soma/quantidade, então soma = média × quantidade: os 5 jogadores têm média 86 kg e os 3 mais leves, 81 kg.",
      "tipo": "calcular"
     },
     {
      "faz": "Dois mais pesados",
      "conta": "430 − 243 = 187",
-     "porque": "O que sobra.",
+     "porque": "Tirando da soma dos 5 a soma dos 3 mais leves, sobra a soma dos 2 mais pesados.",
      "tipo": "calcular"
     },
     {
      "faz": "Separe",
-     "conta": "x + (x − 1) = 187 → 2x = 188 → x = 94 → alternativa B",
-     "porque": "Diferença de 1 kg.",
+     "conta": "x + (x − 1) = 187 → 2x − 1 = 187 → 2x = 188 → x = 188/2 → x = 94",
+     "porque": "Chame de x a massa do mais pesado; o outro tem 1 kg a menos, x − 1. O −1 passa para o outro lado somando e o 2 passa dividindo: 94 kg, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 94 kg.",
-   "checagem": "Com 94 e 93: média dos dois 93,5; (3 × 81 + 2 × 93,5)/5 = (243 + 187)/5 = 430/5 = 86.",
+   "checagem": "Com 94 e 93: (3 × 81 + 94 + 93)/5 = (243 + 187)/5 = 430/5 = 86.",
    "erradas": {
-    "A": "Quem marca A copia os três leves, 5 kg abaixo da média, e põe o segundo mais pesado 5 kg acima: 91 kg; o mais pesado, 92. Mas os dois somam 430 − 243 = 187 kg.",
+    "A": "Sai de espelhar a média: os três leves estão 5 kg abaixo de 86, e você pôs o segundo mais pesado 5 kg acima (91) e o mais pesado em 92. Mas 92 + 91 = 183, e os dois precisam somar 430 − 243 = 187 kg.",
     "C": "96 kg não confere: com 96 e 95, a soma seria 191.",
     "D": "98 kg não confere: com 98 e 97, a soma seria 195.",
     "E": "100 kg não confere: com 100 e 99, a soma seria 199."
    },
-   "armadilha": "Dividir 187 por 2 e responder 93,5, esquecendo a diferença de 1 kg.",
+   "armadilha": "Espelhar a média: como os três leves estão 5 kg abaixo de 86, pôr os dois pesados 5 kg acima (91) e somar 1 kg para o mais pesado: 92 kg, alternativa A. Mas são 3 de um lado e 2 do outro: os dois pesados precisam somar 430 − 243 = 187 kg.",
    "alerta": "",
    "essencial": {
     "pede": "A massa do mais pesado.",
-    "chave": "430 − 243 = 187; 94 e 93.",
+    "chave": "430 − 243 = 187 | 94 + 93 = 187",
     "cuidado": "Média × quantidade = soma."
    }
   },
@@ -406,16 +432,20 @@
   ],
   "quadro": [
    {
-    "linha": "5 × 86 = 430 | 3 × 81 = 243",
-    "nota": "Somas"
+    "linha": "5 × 86 = 430",
+    "nota": "soma dos 5"
+   },
+   {
+    "linha": "3 × 81 = 243",
+    "nota": "soma dos 3 mais leves"
    },
    {
     "linha": "430 − 243 = 187",
-    "nota": "Dois mais pesados"
+    "nota": "soma dos 2 mais pesados"
    },
    {
-    "linha": "x + (x − 1) = 187 → 2x = 188 → x = 94",
-    "nota": "Separe"
+    "linha": "x + (x − 1) = 187 → 2x − 1 = 187 → 2x = 188 → x = 188/2 → x = 94",
+    "nota": "o mais pesado"
    }
   ],
   "visual": null,
@@ -428,7 +458,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P68c02983": {
   "n": "43",
@@ -450,33 +483,39 @@
    "pista": "Teste x = 5 em P.",
    "passos": [
     {
-     "faz": "Raiz 5",
-     "conta": "P(5) = 125 − 200 − 195 + 270 = 0",
-     "porque": "Divisor de 270.",
+     "faz": "Teste divisores de 270 até achar uma raiz",
+     "conta": "P(5) = 5³ − 8 × 5² − 39 × 5 + 270 → 125 − 200 − 195 + 270 → 0",
+     "porque": "Raiz é o valor de x que zera P. Com coeficiente de x³ igual a 1 e coeficientes inteiros, toda raiz inteira divide o termo sem x, 270 (pela relação de Girard, o produto das raízes é −270). Testando 1, 2, 3, −1, −2, −3, nenhum zera P; x = 5 zera.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida",
-     "conta": "P(x) = (x − 5)(x² − 3x − 54) = (x − 5)(x − 9)(x + 6)",
-     "porque": "Ruffini.",
+     "faz": "Divida P(x) por x − 5",
+     "conta": "1 × 5 − 8 = −3 | −3 × 5 − 39 = −54 | −54 × 5 + 270 = 0 | P(x) = (x − 5)(x² − 3x − 54)",
+     "porque": "Dispositivo de Briot-Ruffini (divisão rápida por x − 5): desça o 1 e repita “multiplica por 5 e soma o próximo coeficiente”. Saem 1, −3 e −54, os coeficientes do quociente, e o último número, 0, é o resto.",
      "tipo": "calcular"
     },
     {
-     "faz": "Maior − menor",
-     "conta": "raízes −6, 5, 9 (9 − 5 = 4) → 9 − (−6) = 15 → alternativa E",
-     "porque": "Diferença 4 confirmada.",
+     "faz": "Resolva a equação de 2º grau que sobrou",
+     "conta": "x² − 3x − 54 = 0 → (x − 9)(x + 6) = 0 → x = 9 | x = −6",
+     "porque": "Dois números com soma 3 e produto −54: 9 e −6. As raízes são −6, 5 e 9, e 9 − 5 = 4 confere com o enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Subtraia a menor raiz da maior",
+     "conta": "9 − (−6) → 9 + 6 → 15",
+     "porque": "Maior raiz 9, menor raiz −6. Subtrair um número negativo é somar o oposto.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 15.",
    "checagem": "Girard: soma 5 + 9 − 6 = 8 (coeficiente −8) e produto 5 × 9 × (−6) = −270 (termo +270 com sinal trocado).",
    "erradas": {
-    "A": "Quem marca A esquece o sinal da menor raiz e faz 9 − 6 = 3. A menor raiz é −6, e subtrair um negativo soma: 9 − (−6) = 15.",
-    "B": "6 é o módulo da menor raiz.",
-    "C": "9 é a maior raiz.",
-    "D": "12 não confere: 9 − (−6) = 15."
+    "A": "3 sai de esquecer o sinal da menor raiz: 9 − 6 = 3. A menor raiz é −6, e subtrair um negativo soma: 9 − (−6) = 15.",
+    "B": "6 é o tamanho da menor raiz, −6, sem o sinal; não é diferença entre duas raízes. Com raízes −6, 5 e 9, a maior menos a menor é 9 − (−6) = 15.",
+    "C": "9 é a maior raiz sozinha: falta subtrair a menor, −6. 9 − (−6) = 15.",
+    "D": "Com raízes −6, 5 e 9, as diferenças entre duas delas são 4, 11 e 15: nenhuma dá 12. A maior menos a menor é 9 − (−6) = 15."
    },
-   "armadilha": "Usar a diferença dada (4) como resposta, ou o módulo das raízes.",
+   "armadilha": "Esquecer o sinal da menor raiz e fazer 9 − 6 = 3, alternativa A. A menor raiz é −6, e 9 − (−6) = 15.",
    "alerta": "",
    "essencial": {
     "pede": "Maior raiz − menor raiz.",
@@ -492,16 +531,8 @@
   ],
   "quadro": [
    {
-    "linha": "P(5) = 0",
-    "nota": "raiz"
-   },
-   {
-    "linha": "x² − 3x − 54",
+    "linha": "P(x) = (x − 5)(x² − 3x − 54)",
     "nota": "quociente"
-   },
-   {
-    "linha": "9 − (−6) = 15",
-    "nota": "diferença"
    }
   ],
   "visual": null,
@@ -514,7 +545,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb220170f": {
   "n": "44",
@@ -536,21 +570,27 @@
    "pista": "Escreva P(1) em função de m e n.",
    "passos": [
     {
-     "faz": "P(1) = 40",
+     "faz": "Use o teorema do resto em x = 1",
      "conta": "−5 + 1 + m + n + 1 = 40 → m + n = 43",
-     "porque": "x = 1.",
+     "porque": "Teorema do resto: o resto da divisão de P(x) por (x − a) é P(a), o valor de P quando x vale a (o número que zera x − a). Aqui a = 1 e o resto é 40; com x = 1 toda potência de x vale 1, e −5 + 1 + 1 = −3 passa somando: 40 + 3 = 43.",
      "tipo": "calcular"
     },
     {
-     "faz": "P(2) = 21",
-     "conta": "−80 + 8 + 4m + 2n + 1 = 21 → 4m + 2n = 92 → 2m + n = 46",
-     "porque": "x = 2.",
+     "faz": "Use o teorema do resto em x = 2",
+     "conta": "−5 × 16 + 8 + 4m + 2n + 1 = 21 → 4m + 2n = 92 → 2m + n = 46",
+     "porque": "O resto da divisão por (x − 2) é P(2) = 21. Com 2⁴ = 16, 2³ = 8 e 2² = 4, os números somam −80 + 8 + 1 = −71, que passa somando: 21 + 71 = 92. No fim, divida tudo por 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolva",
-     "conta": "m = 3, n = 40 → m − n = −37 → alternativa D",
-     "porque": "Subtraia as equações.",
+     "faz": "Subtraia as equações",
+     "conta": "(2m + n) − (m + n) = 46 − 43 → m = 3 | 3 + n = 43 → n = 40",
+     "porque": "Tirando a primeira equação da segunda, o n se cancela e sobra m. Depois troque m por 3 em m + n = 43.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule m − n",
+     "conta": "m − n = 3 − 40 → −37",
+     "porque": "É o que se pede: −37, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -562,7 +602,7 @@
     "C": "−23 não confere: m − n = −37.",
     "E": "−42 não confere: m − n = −37."
    },
-   "armadilha": "Errar o sinal de −5 × 2⁴ = −80.",
+   "armadilha": "Errar o sinal de −5 × 2⁴ e usar +80 dá m − n = −197, que nem está entre as alternativas: o termo vale −5 × 16 = −80, e o certo é −37, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "m − n.",
@@ -579,15 +619,19 @@
   "quadro": [
    {
     "linha": "−5 + 1 + m + n + 1 = 40 → m + n = 43",
-    "nota": "P(1) = 40"
+    "nota": "Use o teorema do resto em x = 1"
    },
    {
-    "linha": "−80 + 8 + 4m + 2n + 1 = 21 → 4m + 2n = 92 → 2m + n = 46",
-    "nota": "P(2) = 21"
+    "linha": "−5 × 16 + 8 + 4m + 2n + 1 = 21 → 4m + 2n = 92 → 2m + n = 46",
+    "nota": "Use o teorema do resto em x = 2"
    },
    {
-    "linha": "m = 3, n = 40 → m − n = −37",
-    "nota": "Resolva"
+    "linha": "(2m + n) − (m + n) = 46 − 43 → m = 3 | 3 + n = 43 → n = 40",
+    "nota": "Subtraia as equações"
+   },
+   {
+    "linha": "m − n = 3 − 40 → −37",
+    "nota": "Calcule m − n"
    }
   ],
   "visual": null,
@@ -600,7 +644,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2130d6a0": {
   "n": "40",
@@ -622,37 +669,43 @@
    "pista": "Multiplique (3i − α) por (5 − 2i).",
    "passos": [
     {
-     "faz": "Numerador",
-     "conta": "(−α + 3i)(5 − 2i) = −5α + 2αi + 15i + 6 = (6 − 5α) + (15 + 2α)i",
-     "porque": "i² = −1.",
+     "faz": "Tire o i do denominador",
+     "conta": "(5 + 2i)(5 − 2i) = 25 − 4i² = 25 + 4 = 29",
+     "porque": "z = (3i − α)/(2i + 5). Para separar a parte real da imaginária, o denominador não pode ter i: multiplique em cima e embaixo pelo conjugado de 5 + 2i, que é 5 − 2i (o mesmo número com o sinal de i trocado). Como i² = −1, o denominador vira 29.",
      "tipo": "calcular"
     },
     {
-     "faz": "Parte real",
-     "conta": "(6 − 5α)/29 = −1 → 6 − 5α = −29 → α = 7",
-     "porque": "Iguale a −1.",
+     "faz": "Multiplique o numerador por 5 − 2i",
+     "conta": "(−α + 3i)(5 − 2i) = −5α + 2αi + 15i − 6i² → (6 − 5α) + (15 + 2α)i",
+     "porque": "Distributiva; −6i² vira +6 porque i² = −1. Sem i fica a parte real, 6 − 5α; o que multiplica i é a parte imaginária, 15 + 2α. As duas ficam divididas por 29.",
      "tipo": "calcular"
     },
     {
-     "faz": "Parte imaginária",
-     "conta": "(15 + 14)/29 = 1 → alternativa A",
-     "porque": "Com α = 7.",
+     "faz": "Use a parte real igual a −1",
+     "conta": "(6 − 5α)/29 = −1 → 6 − 5α = −29 → −5α = −35 → α = 7",
+     "porque": "O enunciado diz que a parte real de z é −1. O 29 passa multiplicando, o 6 passa subtraindo e o −5 passa dividindo.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule a parte imaginária",
+     "conta": "(15 + 2 × 7)/29 = 29/29 = 1",
+     "porque": "Com α = 7 na parte imaginária. Alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1.",
    "checagem": "Pelo módulo: |3i − 7|² = 58 e |5 + 2i|² = 29, então |z|² = 2 = (−1)² + 1². Confere.",
    "erradas": {
-    "B": "11 não confere: com α = 7, a parte imaginária é 29/29 = 1.",
-    "C": "21 não confere: a parte imaginária é 1.",
-    "D": "31 não confere: a parte imaginária é 1.",
-    "E": "41 não confere: a parte imaginária é 1."
+    "B": "11 não confere: z = −1 + 11i daria z × (5 + 2i) = −27 + 53i, mas z × (5 + 2i) tem de ser 3i − α, com parte imaginária 3. Com 1: (−1 + i)(5 + 2i) = −7 + 3i.",
+    "C": "21 não confere: (−1 + 21i)(5 + 2i) = −47 + 103i, e a parte imaginária tinha de ser 3.",
+    "D": "31 não confere: (−1 + 31i)(5 + 2i) = −67 + 153i, e a parte imaginária tinha de ser 3. Perto dele só chega quem esquece de dividir por 29 e fica com 15 + 14 = 29.",
+    "E": "41 não confere: (−1 + 41i)(5 + 2i) = −87 + 203i, e a parte imaginária tinha de ser 3."
    },
-   "armadilha": "Esquecer de dividir pelo 29 (a parte imaginária seria 29).",
+   "armadilha": "Esquecer de dividir pelo 29 do denominador: a parte imaginária ficaria 15 + 2 × 7 = 29, que não é alternativa; a mais próxima é 31, alternativa D. Com a divisão, 29/29 = 1.",
    "alerta": "",
    "essencial": {
     "pede": "A parte imaginária de z.",
-    "chave": "α = 7; (15 + 14)/29 = 1.",
+    "chave": "α = 7 | (15 + 14)/29 = 1.",
     "cuidado": "Multiplique pelo conjugado."
    }
   },
@@ -664,16 +717,20 @@
   ],
   "quadro": [
    {
-    "linha": "(−α + 3i)(5 − 2i) = −5α + 2αi + 15i + 6 = (6 − 5α) + (15 + 2α)i",
-    "nota": "Numerador"
+    "linha": "(5 + 2i)(5 − 2i) = 25 − 4i² = 25 + 4 = 29",
+    "nota": "denominador sem i"
    },
    {
-    "linha": "(6 − 5α)/29 = −1 → 6 − 5α = −29 → α = 7",
-    "nota": "Parte real"
+    "linha": "(−α + 3i)(5 − 2i) = −5α + 2αi + 15i − 6i² → (6 − 5α) + (15 + 2α)i",
+    "nota": "numerador"
    },
    {
-    "linha": "(15 + 14)/29 = 1",
-    "nota": "Parte imaginária"
+    "linha": "(6 − 5α)/29 = −1 → 6 − 5α = −29 → −5α = −35 → α = 7",
+    "nota": "parte real = −1"
+   },
+   {
+    "linha": "(15 + 2 × 7)/29 = 29/29 = 1",
+    "nota": "parte imaginária"
    }
   ],
   "visual": null,
@@ -686,6 +743,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

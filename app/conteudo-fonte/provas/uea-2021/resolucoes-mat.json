@@ -249,8 +249,8 @@
    "passos": [
     {
      "faz": "Substitua na soma",
-     "conta": "(24 + 48) × n/2 = 180 → 36 × n = 180",
-     "porque": "Menor mais maior, vezes metade do número de termos.",
+     "conta": "(24 + 48) × n/2 = 180 → 72 × n/2 = 180 → 36 × n = 180",
+     "porque": "Os valores pagos formam uma PA (progressão aritmética: cada termo é o anterior mais o mesmo valor). Soma da PA: (menor + maior) × número de termos/2, porque os valores se juntam em pares de mesma soma, 24 + 48 = 72. Aqui n é o número de amigos.",
      "tipo": "calcular"
     },
     {
@@ -261,8 +261,8 @@
     },
     {
      "faz": "Conclua",
-     "conta": "5 amigos → alternativa C",
-     "porque": "É o número de amigos.",
+     "conta": "",
+     "porque": "O grupo tinha 5 amigos, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -270,11 +270,11 @@
    "checagem": "A PA é 24, 30, 36, 42, 48 (razão 6): soma 180.",
    "erradas": {
     "A": "7 não confere: 7 amigos pagando em média 36 dariam 252, e não 180.",
-    "B": "Quem marca B conta só os amigos do meio: tira os extremos (180 − 24 − 48 = 108) e divide pela média 36, achando 3. Faltou somar os dois que pagaram 24 e 48.",
-    "D": "Quem marca D monta a PA 24, 30, 36, 42, 48 e conta os saltos de 6: (48 − 24)/6 = 4. Isso conta os saltos; os termos são um a mais, 5.",
-    "E": "Quem marca E acha a PA 24, 30, 36, 42, 48 e responde a razão, 6, em vez do número de termos, que é 5."
+    "B": "3 sai de contar só os amigos do meio: tirando os extremos, 180 − 24 − 48 = 108, e dividindo pela média 36, 108/36 = 3. Faltou somar os dois que pagaram 24 e 48: são 5 amigos.",
+    "D": "4 sai de montar a PA 24, 30, 36, 42, 48 e contar os saltos de 6: (48 − 24)/6 = 4. Isso conta os saltos; os valores pagos são um a mais, 5.",
+    "E": "6 é a razão da PA 24, 30, 36, 42, 48, e não o número de termos, que é 5."
    },
-   "armadilha": "Procurar a razão antes do número de termos: a fórmula da soma só precisa dos extremos.",
+   "armadilha": "Contar os saltos de 6 entre 24 e 48: (48 − 24)/6 = 4, alternativa D. Os valores pagos são um a mais que os saltos: 24, 30, 36, 42, 48, 5 amigos.",
    "alerta": "",
    "essencial": {
     "pede": "O número de amigos do grupo.",
@@ -290,19 +290,11 @@
   ],
   "quadro": [
    {
-    "linha": "(24 + 48) · n/2 = 180",
+    "linha": "(24 + 48) × n/2 = 180 → 72 × n/2 = 180 → 36 × n = 180",
     "nota": "soma da PA"
    },
    {
-    "linha": "36 · n = 180",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "n = 180/36",
-    "nota": "divide por 36"
-   },
-   {
-    "linha": "n = 5",
+    "linha": "n = 180/36 = 5",
     "nota": "número de amigos"
    }
   ],
@@ -316,7 +308,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P423d0b11": {
   "n": "58",
@@ -345,13 +340,13 @@
    "passos": [
     {
      "faz": "Escreva os termos",
-     "conta": "a, 4a, 16a",
-     "porque": "Cada frasco tem 4 vezes o anterior.",
+     "conta": "a | 4 × a = 4a | 4 × 4a = 16a",
+     "porque": "Numa PG (progressão geométrica), cada termo é o anterior vezes o mesmo número, a razão, aqui 4. Chamando de a a menor quantidade, a do 1º frasco, o 2º tem 4 × a e o 3º tem 4 vezes o 2º.",
      "tipo": "localizar"
     },
     {
      "faz": "Some",
-     "conta": "a + 4a + 16a = 21a = 315",
+     "conta": "a + 4a + 16a = 315 → 21a = 315",
      "porque": "As três quantidades somam 315 mL.",
      "tipo": "calcular"
     },
@@ -363,8 +358,8 @@
     },
     {
      "faz": "Conclua",
-     "conta": "15 mL → alternativa D",
-     "porque": "É a menor quantidade.",
+     "conta": "",
+     "porque": "A menor quantidade é a, a do primeiro frasco: 15 mL, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -376,7 +371,7 @@
     "C": "30 mL não confere: os frascos somariam 21 × 30 = 630 mL.",
     "E": "10 mL não confere: os frascos somariam 21 × 10 = 210 mL."
    },
-   "armadilha": "Somar 4 a cada termo, como em uma PA: em PG, multiplica-se por 4.",
+   "armadilha": "Escrever o 3º frasco como 4a + 4a = 8a, somando 4a em vez de multiplicar por 4: a + 4a + 8a = 13a = 315 dá a = 315/13, pouco mais de 24, e leva a marcar a mais próxima, 25 mL (alternativa A). Em PG o 3º frasco é 4 × 4a = 16a, e a = 15 mL.",
    "alerta": "",
    "essencial": {
     "pede": "A menor quantidade de produto em um frasco.",
@@ -392,19 +387,11 @@
   ],
   "quadro": [
    {
-    "linha": "a + 4a + 16a = 315",
+    "linha": "a + 4a + 16a = 315 → 21a = 315",
     "nota": "soma dos frascos"
    },
    {
-    "linha": "21a = 315",
-    "nota": "junta os termos"
-   },
-   {
-    "linha": "a = 315/21",
-    "nota": "divide por 21"
-   },
-   {
-    "linha": "a = 15",
+    "linha": "a = 315/21 = 15",
     "nota": "menor quantidade"
    }
   ],
@@ -418,7 +405,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcde8c63e": {
   "n": "53",
@@ -448,32 +438,32 @@
    "passos": [
     {
      "faz": "Ache AC",
-     "conta": "0,8 = 12/AC → AC = 15 cm",
-     "porque": "Seno no triângulo ABC.",
+     "conta": "sen α = AB/AC → 0,8 = 12/AC → AC = 12/0,8 → AC = 15 cm",
+     "porque": "No triângulo ABC, retângulo em B, AB = 12 cm é o cateto oposto a α (em C) e AC é a hipotenusa; seno = cateto oposto/hipotenusa.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache BC",
-     "conta": "BC = √(15² − 12²) = √81 = 9 cm",
-     "porque": "Pitágoras.",
+     "conta": "BC = √(15² − 12²) → BC = √(225 − 144) → BC = √81 → BC = 9 cm",
+     "porque": "Pitágoras em ABC (hipotenusa² = cateto² + cateto²): AC é a hipotenusa, então BC² = AC² − AB².",
      "tipo": "calcular"
     },
     {
      "faz": "Ache cos α",
      "conta": "cos α = 9/15 = 0,6",
-     "porque": "Adjacente sobre hipotenusa.",
+     "porque": "Cosseno = cateto adjacente/hipotenusa: em ABC, BC é o cateto adjacente a α e AC a hipotenusa.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache DC",
      "conta": "DC = 9 × 0,6 = 5,4 cm",
-     "porque": "Triângulo BCD, hipotenusa BC.",
+     "porque": "O triângulo BCD é retângulo em D e tem o mesmo ângulo α em C; BC é a hipotenusa e DC é o cateto adjacente a α: cos α = DC/BC, então DC = BC × cos α.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "5,4 cm → alternativa A",
-     "porque": "Medida de DC.",
+     "conta": "",
+     "porque": "DC = 5,4 cm é a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -485,7 +475,7 @@
     "D": "6,3 cm pediria cos α = 0,7, e cos α = 0,6.",
     "E": "7,2 cm é 9 × 0,8: a medida de BD (cateto oposto a α), não de DC."
    },
-   "armadilha": "No triângulo menor, multiplicar BC pelo seno dá BD; DC pede o cosseno.",
+   "armadilha": "Multiplicar BC pelo seno: 9 × 0,8 = 7,2 cm (alternativa E) é BD, o cateto oposto a α; DC é o adjacente e pede o cosseno.",
    "alerta": "",
    "essencial": {
     "pede": "A medida do segmento DC.",
@@ -501,40 +491,20 @@
   ],
   "quadro": [
    {
-    "linha": "0,8 = 12/AC",
+    "linha": "sen α = AB/AC → 0,8 = 12/AC → AC = 12/0,8 → AC = 15 cm",
     "nota": "seno no triângulo ABC"
    },
    {
-    "linha": "AC = 12/0,8",
-    "nota": "isola AC"
-   },
-   {
-    "linha": "AC = 15 cm",
-    "nota": "divide"
-   },
-   {
-    "linha": "BC = √(15² − 12²)",
+    "linha": "BC = √(15² − 12²) → BC = √(225 − 144) → BC = √81 → BC = 9 cm",
     "nota": "Pitágoras"
    },
    {
-    "linha": "BC = √81",
-    "nota": "subtrai"
-   },
-   {
-    "linha": "BC = 9 cm",
-    "nota": "raiz"
-   },
-   {
     "linha": "cos α = 9/15 = 0,6",
-    "nota": "adjacente sobre hipotenusa"
+    "nota": "cateto adjacente/hipotenusa"
    },
    {
-    "linha": "DC = 9 · 0,6",
+    "linha": "DC = 9 × 0,6 = 5,4 cm",
     "nota": "cosseno no triângulo BCD"
-   },
-   {
-    "linha": "DC = 5,4 cm",
-    "nota": "multiplica"
    }
   ],
   "visual": null,
@@ -547,7 +517,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0025"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2e546915": {
   "n": "59",
@@ -587,8 +560,8 @@
     },
     {
      "faz": "Calcule f(π)",
-     "conta": "f(π) = 1 − 2 × (−1) = 3 → alternativa A",
-     "porque": "cos π = −1, e menos com menos dá mais.",
+     "conta": "f(π) = 1 − 2 × cos π = 1 − 2 × (−1) = 3",
+     "porque": "cos π = −1, e menos com menos dá mais: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -600,7 +573,7 @@
     "D": "1,5 não confere: com a = 1 e b = 2, f(π) = 1 + 2 = 3.",
     "E": "2,0 é o valor de b, não o de f(π) = a + b = 3."
    },
-   "armadilha": "Errar o sinal em −b × cos π: com cos π = −1, a parcela vira +b.",
+   "armadilha": "Parar em b = 2 e marcar 2,0, a alternativa E: b é só a constante; f(π) = 1 − 2 × (−1) = 3.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de f(π).",
@@ -616,16 +589,16 @@
   ],
   "quadro": [
    {
-    "linha": "f(π/2) = a = 1",
-    "nota": "cos = 0"
+    "linha": "a = 1",
+    "nota": "cos(π/2) = 0"
    },
    {
-    "linha": "1 − b = −1 → b = 2",
-    "nota": "x = 0"
+    "linha": "1 − b = −1",
+    "nota": "cos 0 = 1"
    },
    {
-    "linha": "f(π) = 1 − 2 × (−1) = 3",
-    "nota": "x = π"
+    "linha": "f(π) = 1 − 2 × cos π = 1 − 2 × (−1) = 3",
+    "nota": "cos π = −1"
    }
   ],
   "visual": null,
@@ -638,7 +611,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc42e3c94": {
   "n": "54",
@@ -662,19 +638,19 @@
     {
      "faz": "Projete os pontos",
      "conta": "A → A' | B → B' | C → C'",
-     "porque": "Cada ponto desce na perpendicular ao plano β.",
+     "porque": "Projetar ortogonalmente é levar cada ponto até β por uma reta perpendicular a β, como a sombra com a luz caindo de cima.",
      "tipo": "localizar"
     },
     {
      "faz": "Projete os segmentos",
      "conta": "AB → A'B' | BC → B'C'",
-     "porque": "Segmentos viram segmentos de mesmo comprimento, porque os planos são paralelos.",
+     "porque": "Como α e β são paralelos, todos os pontos descem a mesma distância: a figura só é deslocada, e cada segmento vira um segmento de mesmo comprimento.",
      "tipo": "localizar"
     },
     {
      "faz": "Escolha a figura",
-     "conta": "dois segmentos iguais aos originais, com B' no mesmo lugar relativo → alternativa D",
-     "porque": "A forma de A'B'C' é a de ABC.",
+     "conta": "A'B' = AB | B'C' = BC | ângulo em B' = ângulo em B",
+     "porque": "A projeção é uma cópia de ABC: dois segmentos ligados em B', sem alinhar os pontos e sem fechar um triângulo, com B' acima da linha A'C' como B estava. É a figura da alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -686,7 +662,7 @@
     "C": "Acrescenta o segmento A'C', que não existe na figura original.",
     "E": "Muda a posição de B' (abaixo da linha A'C') e usa linhas tracejadas; a projeção mantém B' do mesmo lado em que B estava."
    },
-   "armadilha": "Achar que a projeção achata a figura numa reta: só acontece quando o plano da figura é perpendicular ao de projeção.",
+   "armadilha": "Achar que a projeção achata a figura numa reta e marcar a alternativa B: isso só acontece quando o plano da figura é perpendicular ao plano de projeção; aqui α e β são paralelos.",
    "alerta": "",
    "essencial": {
     "pede": "A projeção de AB e BC sobre β.",
@@ -706,8 +682,12 @@
     "nota": "pontos"
    },
    {
-    "linha": "A'B' = AB | B'C' = BC",
+    "linha": "AB → A'B' | BC → B'C'",
     "nota": "segmentos"
+   },
+   {
+    "linha": "A'B' = AB | B'C' = BC | ângulo em B' = ângulo em B",
+    "nota": "mesma forma"
    }
   ],
   "visual": null,
@@ -720,7 +700,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0030"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe6fe8ef2": {
   "n": "51",
@@ -748,32 +731,32 @@
    "passos": [
     {
      "faz": "Ache k",
-     "conta": "1 = 3k + k = 4k → k = 1/4",
-     "porque": "P está em r.",
+     "conta": "1 = 3 × k + k → 1 = 4k → k = 1/4",
+     "porque": "Um ponto está na reta quando as suas coordenadas obedecem à equação: P(k, 1) está em r, então troca-se x por k e y por 1 em y = 3x + k.",
      "tipo": "calcular"
     },
     {
      "faz": "Pontos",
      "conta": "P(1/4, 1) | Q(5/4, 0)",
-     "porque": "5k = 5/4.",
+     "porque": "Com k = 1/4: P = (k, 1) = (1/4, 1) e Q = (5k, 0) = (5 × 1/4, 0) = (5/4, 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Reta PQ",
-     "conta": "m = (0 − 1)/(5/4 − 1/4) = −1 → y = −x + 5/4 → alternativa B",
-     "porque": "Por Q: y = −(x − 5/4).",
+     "conta": "m = (0 − 1)/(5/4 − 1/4) → m = −1/1 → m = −1 | y − 0 = −1 × (x − 5/4) → y = −x + 5/4",
+     "porque": "A inclinação m (o coeficiente angular) é quanto y varia dividido por quanto x varia entre dois pontos da reta: de P a Q; 5/4 − 1/4 = 4/4 = 1. Depois, y − y₀ = m × (x − x₀) é a reta de inclinação m que passa pelo ponto (x₀, y₀), com (x₀, y₀) = Q(5/4, 0). É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — y = −x + 5/4",
    "checagem": "Confira k em r: P(1/4, 1) dá 3 × 1/4 + 1/4 = 1; e de P a Q a abscissa anda 1 (de 1/4 a 5/4) enquanto a ordenada cai 1: inclinação −1, como na B.",
    "erradas": {
-    "A": "y = −(x + 5)/4 não passa por P: em x = 1/4 dá −21/16, não 1.",
+    "A": "y = −(x + 5)/4 tem inclinação −1/4, que sai de calcular m = −1/(4k) e esquecer o k; com k = 1/4, m = −1. Além disso, em x = 1/4 dá −21/16, não 1: não passa por P.",
     "C": "y = 5x/4 + 1 não passa por P: em x = 1/4 dá 21/16, não 1.",
     "D": "y = 4x/5 não passa por P: em x = 1/4 dá 1/5, não 1.",
-    "E": "y = −x/4 + 5 não passa por Q: em x = 5/4 dá 75/16, não 0."
+    "E": "y = −x/4 + 5 também usa a inclinação −1/4, de esquecer o k em m = −1/(4k). Em x = 5/4 dá 75/16, não 0: não passa por Q."
    },
-   "armadilha": "Esquecer que k aparece também nas coordenadas de P e Q: depois de achar k, recalcule os pontos.",
+   "armadilha": "Calcular a inclinação com k ainda na conta, m = (0 − 1)/(5k − k) = −1/(4k), e esquecer o k: sai −1/4, a inclinação das alternativas A e E. Com k = 1/4, m = −1/(4 × 1/4) = −1.",
    "alerta": "",
    "essencial": {
     "pede": "A reta por P e Q.",
@@ -789,7 +772,7 @@
   ],
   "quadro": [
    {
-    "linha": "4k = 1 → k = 1/4",
+    "linha": "1 = 4k → k = 1/4",
     "nota": "k"
    },
    {
@@ -811,7 +794,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0032"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd6b540a5": {
   "n": "57",
@@ -836,26 +822,26 @@
    "passos": [
     {
      "faz": "Equação I",
-     "conta": "x + y + 3 = 0 → reta",
-     "porque": "Só grau 1.",
+     "conta": "x + y + 3 = 0 → y = −x − 3",
+     "porque": "x e y só aparecem no 1º grau (sem expoente 2): isolando y, fica y = ax + b, cujo gráfico é uma reta.",
      "tipo": "localizar"
     },
     {
      "faz": "Equação II",
-     "conta": "x² + 2y + 2 = 0 → y = −(x² + 2)/2 → parábola",
-     "porque": "Só x ao quadrado.",
+     "conta": "x² + 2y + 2 = 0 → 2y = −x² − 2 → y = (−x² − 2)/2",
+     "porque": "Só o x está ao quadrado, e o y é do 1º grau: isolando y, ele vira uma função do 2º grau de x, e o gráfico de função do 2º grau é uma parábola (curva em U, aqui de boca para baixo).",
      "tipo": "localizar"
     },
     {
      "faz": "Equação III",
-     "conta": "x² + y² = 5 → circunferência de raio √5",
-     "porque": "Centro na origem.",
+     "conta": "x² + y² − 5 = 0 → x² + y² = 5",
+     "porque": "x² e y² aparecem juntos, com o mesmo coeficiente 1: é a forma (x − a)² + (y − b)² = r² com centro (0, 0) e r² = 5, os pontos à distância √5 da origem, uma circunferência.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ligue ao gabarito",
-     "conta": "reta, parábola e circunferência → alternativa E",
-     "porque": "Na ordem I, II, III.",
+     "faz": "Junte na ordem",
+     "conta": "",
+     "porque": "Na ordem I, II, III: reta, parábola e circunferência. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -867,7 +853,7 @@
     "C": "Chama II de circunferência, mas II não tem y².",
     "D": "Chama I de circunferência, mas I é do 1.º grau."
    },
-   "armadilha": "Confundir II com circunferência por ter x².",
+   "armadilha": "Ver x² em II e achar que é circunferência leva à alternativa C (reta, circunferência e parábola). Circunferência precisa de x² e y² juntos, com o mesmo coeficiente; II só tem x².",
    "alerta": "",
    "essencial": {
     "pede": "O tipo de cada curva.",
@@ -883,16 +869,16 @@
   ],
   "quadro": [
    {
-    "linha": "I: reta",
-    "nota": "grau 1"
+    "linha": "x + y + 3 = 0 → y = −x − 3",
+    "nota": "reta"
    },
    {
-    "linha": "II: parábola",
-    "nota": "só x²"
+    "linha": "x² + 2y + 2 = 0 → 2y = −x² − 2 → y = (−x² − 2)/2",
+    "nota": "parábola"
    },
    {
-    "linha": "III: circunferência",
-    "nota": "x² + y²"
+    "linha": "x² + y² − 5 = 0 → x² + y² = 5",
+    "nota": "circunferência"
    }
   ],
   "visual": null,
@@ -905,7 +891,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0032"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pca965052": {
   "n": "50",
@@ -927,33 +916,33 @@
    "pista": "Quais somas de algarismos aparecem de 21 a 36?",
    "passos": [
     {
-     "faz": "Somas",
-     "conta": "21 a 29: 3 a 11 | 30 a 36: 3 a 9",
-     "porque": "Dezena + unidade.",
-     "tipo": "calcular"
+     "faz": "Some os algarismos de cada bola",
+     "porque": "Soma dos algarismos é somar os dígitos do número: 23 dá 2 + 3 = 5. De 21 a 29 a dezena é 2 e a unidade vai de 1 a 9: somas de 3 a 11; de 30 a 36, de 3 a 9.",
+     "tipo": "calcular",
+     "conta": "21 a 29: 3 a 11 | 30 a 36: 3 a 9"
     },
     {
-     "faz": "Múltiplos de 4",
-     "conta": "22 (4), 26 (8), 31 (4), 35 (8) → 4",
-     "porque": "Somas 4 e 8; 12 não aparece.",
-     "tipo": "localizar"
+     "faz": "Ache as somas divisíveis por 4",
+     "porque": "Divisível por 4 é o que a divisão por 4 não deixa resto: 4, 8, 12… Como as somas vão só até 11, servem 4 e 8: bolas 22, 26, 31 e 35, 4 bolas.",
+     "tipo": "localizar",
+     "conta": "2 + 2 = 4 | 2 + 6 = 8 | 3 + 1 = 4 | 3 + 5 = 8"
     },
     {
-     "faz": "Probabilidade",
-     "conta": "4/16 = 1/4 → alternativa D",
-     "porque": "Simplifique.",
-     "tipo": "concluir"
+     "faz": "Calcule a probabilidade",
+     "porque": "Probabilidade = bolas favoráveis/total de bolas, pois cada bola tem a mesma chance. Dividindo 4 e 16 por 4: 1/4, alternativa D.",
+     "tipo": "concluir",
+     "conta": "4/16 = 1/4"
     }
    ],
    "resposta": "Alternativa D — 1/4",
    "checagem": "Liste as somas de 21 a 36: 3, 4, 5, 6, 7, 8, 9, 10, 11, 3, 4, 5, 6, 7, 8, 9; divisíveis por 4: os dois 4 e os dois 8.",
    "erradas": {
-    "A": "1/2 não confere: só 4 das 16 bolas servem.",
-    "B": "3/8 = 6/16 não confere: são 4 bolas.",
+    "A": "1/2 = 8/16 não sai da soma dos algarismos. O engano que chega perto é contar as somas pares (4, 6, 8 e 10: 7 bolas), confundindo divisível por 4 com par. Só 4 e 8 são múltiplos de 4: 4 bolas.",
+    "B": "3/8 = 6/16 sai de contar as somas múltiplas de 3 (3, 6 e 9: bolas 21, 24, 27, 30, 33 e 36). O pedido é soma divisível por 4: só 4 bolas.",
     "C": "Quem marca C acha 22, 26 e 31, mas deixa passar o 35 (3 + 5 = 8). São 4 bolas favoráveis: 4/16 = 1/4.",
-    "E": "5/16 não confere: são 4 bolas."
+    "E": "5/16 sai de pôr uma bola a mais junto das 4 certas, testando o próprio número em vez da soma, como o 36 (36 é múltiplo de 4, mas 3 + 6 = 9 não é). Conta-se a soma dos algarismos: só 4 bolas."
    },
-   "armadilha": "Testar o próprio número (24, 28, 32, 36) em vez da soma dos algarismos.",
+   "armadilha": "Esquecer uma bola de soma 8, como o 35 (3 + 5 = 8), e ficar com 3/16, alternativa C. Confira a soma de cada uma das 16 bolas.",
    "alerta": "",
    "essencial": {
     "pede": "P(soma dos algarismos divisível por 4).",
@@ -969,12 +958,8 @@
   ],
   "quadro": [
    {
-    "linha": "somas 3 a 11",
-    "nota": "lista"
-   },
-   {
-    "linha": "22, 26, 31, 35",
-    "nota": "favoráveis"
+    "linha": "2 + 2 = 4 | 2 + 6 = 8 | 3 + 1 = 4 | 3 + 5 = 8",
+    "nota": "bolas 22, 26, 31 e 35"
    },
    {
     "linha": "4/16 = 1/4",
@@ -991,7 +976,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pab8bec62": {
   "n": "52",
@@ -1014,20 +1002,19 @@
    "passos": [
     {
      "faz": "Ache k",
-     "conta": "p(1) = 1 + 1 − 4 + k = 2 → k = 4",
-     "porque": "Resto 2.",
+     "conta": "p(1) = 1 + 1 − 4 + k = 2 → −2 + k = 2 → k = 4",
+     "porque": "Pelo teorema do resto, o resto da divisão por x − 1 é p(1), o valor de p no número que zera x − 1, e o enunciado diz que ele vale 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "p(−3)",
-     "conta": "−27 + 9 + 12 + 4 = −2",
-     "porque": "x = −3.",
+     "faz": "Calcule p(−3)",
+     "conta": "p(−3) = (−3)³ + (−3)² − 4 × (−3) + 4 → −27 + 9 + 12 + 4 → −2",
+     "porque": "O resto da divisão por x + 3 é p(−3), porque −3 zera x + 3. Expoente ímpar mantém o sinal: (−3)³ = −27. Expoente par deixa positivo: (−3)² = 9.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resto",
-     "conta": "−2 → alternativa E",
-     "porque": "Resto por x + 3.",
+     "faz": "Conclua",
+     "porque": "O resto da divisão de p(x) por x + 3 é p(−3) = −2, a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1039,11 +1026,11 @@
     "C": "0 não confere: p(−3) = −2.",
     "D": "2 é o resto por x − 1, não por x + 3."
    },
-   "armadilha": "Calcular p(3) em vez de p(−3): o divisor x + 3 tem raiz −3.",
+   "armadilha": "Responder 2, o resto da divisão por x − 1 que o enunciado dá, leva à alternativa D: o pedido é o resto por x + 3, p(−3) = −2.",
    "alerta": "",
    "essencial": {
     "pede": "O resto por x + 3.",
-    "chave": "k = 4; p(−3) = −2.",
+    "chave": "k = 4 | p(−3) = −2.",
     "cuidado": "Raiz de x + 3 é −3."
    }
   },
@@ -1059,8 +1046,8 @@
     "nota": "p(1) = 2"
    },
    {
-    "linha": "p(−3) = −2",
-    "nota": "resto"
+    "linha": "−27 + 9 + 12 + 4",
+    "nota": "resto por x + 3"
    }
   ],
   "visual": null,
@@ -1073,7 +1060,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P57416738": {
   "n": "56",
@@ -1095,33 +1085,33 @@
    "pista": "Divida o polinômio por x² − 2x + 1.",
    "passos": [
     {
-     "faz": "Divida",
-     "conta": "x⁴ − 3x³ + x² + 3x − 2 = (x² − 2x + 1)(x² − x − 2)",
-     "porque": "Quociente de grau 2.",
+     "faz": "Divida por (x − 1) duas vezes",
+     "conta": "x⁴ − 3x³ + x² + 3x − 2 = (x − 1)²(x² − x − 2)",
+     "porque": "Raiz dupla é a que aparece duas vezes: (x − 1) divide o polinômio duas vezes seguidas. Briot-Ruffini (divisão rápida por x − 1: baixe o 1º coeficiente; cada seguinte é o anterior × 1 mais o coeficiente) em 1, −3, 1, 3, −2 dá 1, −2, −1, 2 e resto 0; de novo, dá 1, −1, −2 e resto 0: sobra x² − x − 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Outras raízes",
-     "conta": "x² − x − 2 = 0 → x = 2 ou x = −1",
-     "porque": "Bhaskara ou soma e produto.",
+     "faz": "Ache as outras duas raízes",
+     "conta": "x² − x − 2 = 0 → (x − 2)(x + 1) = 0 → x = 2 ou x = −1",
+     "porque": "Em x² − Sx + P, S é a soma e P o produto das raízes: procure dois números de soma 1 e produto −2. São 2 e −1.",
      "tipo": "calcular"
     },
     {
-     "faz": "Três menores",
-     "conta": "−1 + 1 + 1 = 1 → alternativa C",
-     "porque": "Raízes −1, 1, 1, 2.",
+     "faz": "Some as três menores",
+     "conta": "−1 + 1 + 1 → 1",
+     "porque": "As quatro raízes em ordem: −1, 1, 1, 2 (o 1 conta duas vezes). As três menores somam 1: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1.",
    "checagem": "Teste x = 2: 16 − 24 + 4 + 6 − 2 = 0. Teste x = −1: 1 + 3 + 1 − 3 − 2 = 0.",
    "erradas": {
-    "A": "Quem marca A erra um sinal na divisão: acha x² + x − 2, de raízes 1 e −2, e soma −2 + 1 + 1 = 0. O quociente certo é x² − x − 2.",
+    "A": "0 não confere: as raízes são −1, 1, 1 e 2, e as três menores somam −1 + 1 + 1 = 1.",
     "B": "2 sai de contar a raiz dupla 1 uma vez só: −1 + 1 + 2 = 2.",
     "D": "4 = 1 + 1 + 2: soma as três maiores.",
     "E": "3 é a soma das quatro raízes."
    },
-   "armadilha": "Contar a raiz dupla 1 só uma vez.",
+   "armadilha": "Contar a raiz dupla 1 uma vez só: as três menores viram −1, 1 e 2, soma 2, alternativa B. O 1 aparece duas vezes na lista de raízes.",
    "alerta": "",
    "essencial": {
     "pede": "A soma das três menores raízes.",
@@ -1137,16 +1127,16 @@
   ],
   "quadro": [
    {
-    "linha": "(x − 1)²(x² − x − 2)",
-    "nota": "fatoração"
+    "linha": "x⁴ − 3x³ + x² + 3x − 2 = (x − 1)²(x² − x − 2)",
+    "nota": "Divida por (x − 1) duas vezes"
    },
    {
-    "linha": "−1, 1, 1, 2",
-    "nota": "raízes"
+    "linha": "x² − x − 2 = 0 → (x − 2)(x + 1) = 0 → x = 2 ou x = −1",
+    "nota": "Ache as outras duas raízes"
    },
    {
-    "linha": "1",
-    "nota": "soma"
+    "linha": "−1 + 1 + 1 → 1",
+    "nota": "Some as três menores"
    }
   ],
   "visual": null,
@@ -1159,6 +1149,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

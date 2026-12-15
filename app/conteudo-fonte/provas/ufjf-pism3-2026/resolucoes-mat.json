@@ -154,44 +154,38 @@
    "passos": [
     {
      "faz": "Calcule x",
-     "conta": "x = 2^(3 + log₂5) = 2³·2^(log₂5) = 8·5 = 40",
-     "porque": "Soma no expoente vira produto de potências, e 2^(log₂5) = 5.",
+     "conta": "x = 2^(3 + log₂ 5) → x = 2³ × 2^(log₂ 5) = 8 × 5 = 40",
+     "porque": "Soma no expoente vira produto de potências de mesma base. 2^(log₂ 5) = 5 pela definição: log₂ 5 é o expoente que leva 2 até 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule y",
-     "conta": "y = 3^(2 − log₃5) = 3²/3^(log₃5) = 9/5",
-     "porque": "Diferença no expoente vira divisão de potências, e 3^(log₃5) = 5.",
+     "conta": "y = 3^(2 − log₃ 5) → y = 3²/3^(log₃ 5) = 9/5",
+     "porque": "Diferença no expoente vira divisão de potências, e 3^(log₃ 5) = 5 pela mesma definição.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os logs de z num só",
-     "conta": "log₉4 = log_(3²)(2²) = log₃2 → log₃2·log₆3 = log₆2 → z = 6^(log₆2) = 2",
-     "porque": "Elevar base e logaritmando ao quadrado não muda o log. E log₃2·log₆3 é a mudança de base encadeada: o 3 se cancela e sobra log₆2.",
+     "conta": "log₉ 4 = (log 4)/(log 9) = (2 × log 2)/(2 × log 3) = log₃ 2 | z = 6^(log₃ 2 × log₆ 3) → z = 6^(log₆ 2) = 2",
+     "porque": "Pela mudança de base, log₉ 4 vira a divisão de logs, e o 2 de 4 = 2² e de 9 = 3² se cancela. Num produto log₆ 3 × log₃ 2, o 3 se cancela e sobra log₆ 2; e 6^(log₆ 2) = 2 pela definição.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique",
-     "conta": "x·y·z = 40·(9/5)·2 = 72·2 = 144",
-     "porque": "40·9/5 = 72, e vezes 2 dá 144.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "x·y·z = 144 → alternativa C",
-     "porque": "O resultado é um inteiro, sem nenhuma potência de 6 sobrando.",
+     "conta": "x × y × z = 40 × 9/5 × 2 = 72 × 2 = 144",
+     "porque": "O resultado é um inteiro, sem nenhuma potência de 6 sobrando: é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 144",
    "checagem": "Confira com valores aproximados: log₂5 ≈ 2,322 dá 2^5,322 ≈ 40; log₃5 ≈ 1,465 dá 3^0,535 ≈ 1,8; log₉4 ≈ 0,631 e log₆3 ≈ 0,613 dão 6^0,387 ≈ 2. E 40·1,8·2 = 144.",
    "erradas": {
-    "A": "52 não confere: como z = 2, daria x·y = 26, mas x·y = 40·9/5 = 72.",
-    "B": "72 sai de parar em x·y = 40·9/5 = 72, sem multiplicar por z = 2.",
-    "D": "156·6^(log₉4) não confere: vale cerca de 156·3,10 ≈ 483; z se simplifica até 2, sem sobrar potência de 6.",
-    "E": "216·6^(log₉4) não confere: vale cerca de 216·3,10 ≈ 669, longe de 144; z = 2 não deixa potência de 6."
+    "A": "52 sai de transformar soma e diferença no expoente em soma e diferença de potências: x = 2³ + 5 = 13 e y = 3² − 5 = 4, e 13 × 4 = 52, sem multiplicar por z. Soma no expoente vira produto (x = 8 × 5 = 40) e diferença vira divisão (y = 9/5).",
+    "B": "72 sai de parar em x × y = 40 × 9/5 = 72, sem multiplicar por z = 2.",
+    "D": "156 × 6^(log₉ 4) junta dois enganos: soma e diferença no expoente viram soma e diferença de potências (x = 8 + 5 = 13 e y = 9 − 5 = 4), e z vira 3 × 6^(log₉ 4), separando o produto do expoente: 13 × 4 × 3 = 156. O certo é x = 40, y = 9/5 e z = 2.",
+    "E": "216 × 6^(log₉ 4) sai de separar o produto no expoente: 6^(log₉ 4 × log₆ 3) virar 6^(log₉ 4) × 6^(log₆ 3) = 3 × 6^(log₉ 4), e 72 × 3 = 216. Só soma no expoente vira produto de potências; o certo é z = 6^(log₆ 2) = 2."
    },
-   "armadilha": "Travar em z: sem trocar log₉4 por log₃2, o produto de logs não vira um log só na base 6.",
+   "armadilha": "Separar o produto no expoente de z como se fosse soma: 6^(log₉ 4) × 6^(log₆ 3) = 3 × 6^(log₉ 4), o que leva a 216 × 6^(log₉ 4), a alternativa E. Produto no expoente não se separa; trocando log₉ 4 por log₃ 2, o expoente vira log₆ 2 e z = 2.",
    "alerta": "",
    "essencial": {
     "pede": "O produto x·y·z de três potências com logaritmos no expoente.",
@@ -207,19 +201,19 @@
   ],
   "quadro": [
    {
-    "linha": "x = 2³·2^(log₂5) = 8·5 = 40",
+    "linha": "x = 2³ × 2^(log₂ 5) = 8 × 5 = 40",
     "nota": "soma no expoente vira produto"
    },
    {
-    "linha": "y = 3²/3^(log₃5) = 9/5",
+    "linha": "y = 3²/3^(log₃ 5) = 9/5",
     "nota": "diferença vira divisão"
    },
    {
-    "linha": "log₃2·log₆3 = log₆2 → z = 2",
+    "linha": "z = 6^(log₆ 2) = 2",
     "nota": "mudança de base"
    },
    {
-    "linha": "40·(9/5)·2 = 144",
+    "linha": "x × y × z = 40 × 9/5 × 2 = 72 × 2 = 144",
     "nota": "produto final"
    }
   ],
@@ -233,7 +227,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb7a2742e": {
   "n": "16",
@@ -270,44 +267,38 @@
    "passos": [
     {
      "faz": "Escreva r e s na forma reduzida",
-     "conta": "r: −x + y = 2 → y = x + 2 ; s: x + 2y = 16 → 2y = 16 − x → y = 8 − x/2",
-     "porque": "Na forma reduzida se leem a inclinação (1 em r, −1/2 em s) e o corte no eixo y (2 em r, 8 em s). Em s é preciso dividir tudo por 2.",
+     "conta": "r: −x + y = 2 → y = x + 2 | s: x + 2y = 16 → 2y = 16 − x → y = 8 − x/2",
+     "porque": "As equações de r e s estão na figura. Na forma reduzida y = ax + b se leem a inclinação (o número que multiplica x: 1 em r, −1/2 em s) e o corte no eixo y (2 em r, 8 em s). Em s é preciso dividir tudo por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o ponto comum",
-     "conta": "x + 2 = 8 − x/2 → (3x)/2 = 6 → x = 4 ; y = 4 + 2 = 6 → (4, 6)",
-     "porque": "Iguale os dois y. O ponto (4, 6) está no 1º quadrante, como diz o enunciado.",
+     "conta": "x + 2 = 8 − x/2 → 3x/2 = 6 → x = 4 | y = 4 + 2 → y = 6",
+     "porque": "As três retas passam pelo mesmo ponto, que é o encontro de r e s: iguale os dois y. O ponto (4, 6) está no 1º quadrante, como diz o enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia o intervalo de a na figura",
-     "conta": "s em baixo, t no meio, r em cima → −1/2 < a < 1",
-     "porque": "À direita do ponto comum, a reta mais inclinada fica mais alta. Como t está entre s e r, a inclinação de t está entre −1/2 e 1.",
+     "conta": "−1/2 < a < 1",
+     "porque": "À direita do ponto comum, quanto maior a inclinação, mais a reta sobe, então mais alta ela fica. Na figura, desse lado, r (inclinação 1) está em cima, s (inclinação −1/2) embaixo e t no meio: a inclinação de t fica entre −1/2 e 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Leve o intervalo de a para b",
-     "conta": "6 = 4a + b → b = 6 − 4a ; a = −1/2 → b = 8 ; a = 1 → b = 2 → 2 < b < 8",
-     "porque": "t passa por (4, 6). Como b = 6 − 4a diminui quando a aumenta, os extremos de a dão os extremos de b, trocados de lugar.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "−1/2 < a < 1 e 2 < b < 8 → alternativa A",
-     "porque": "A alternativa traz a primeiro e b depois, com os dois intervalos certos.",
+     "conta": "6 = 4a + b → b = 6 − 4a | b = 6 − 4 × (−1/2) → b = 8 | b = 6 − 4 × 1 → b = 2",
+     "porque": "t passa por (4, 6): 6 = a × 4 + b. Como b = 6 − 4a diminui quando a aumenta, os extremos de a dão os extremos de b, trocados: 2 < b < 8, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — −1/2 < a < 1 e 2 < b < 8",
    "checagem": "Teste uma reta do meio, a = 0: b = 6, e t: y = 6 é horizontal, entre r (subindo) e s (descendo) à direita de (4, 6), e corta o eixo y em 6, entre os cortes 2 de r e 8 de s. Fecha.",
    "erradas": {
-    "B": "B sai de ler a inclinação de s como −1, sem dividir x + 2y = 16 por 2. Com a = −1, b = 6 − 4 · (−1) = 10, fora do 2 < b < 8 que a própria B traz.",
+    "B": "−1 < a < 1 e 2 < b < 8 sai de ler a inclinação de s como −1, sem dividir x + 2y = 16 por 2. Com a = −1, b = 6 − 4 × (−1) = 10, fora do 2 < b < 8 que a própria alternativa traz.",
     "C": "C sai de trocar os papéis de a e b: 2 < … < 8 é o intervalo de b (os cortes no eixo y) e −1/2 < … < 1 é o de a.",
     "D": "D sai de trocar a e b e ainda usar −1 como inclinação de s, sem dividir a equação de s por 2.",
     "E": "E sai de tomar s como y = −x + 16, sem dividir por 2: inclinação −1 e corte 16. A reta s certa é y = 8 − x/2, corte 8."
    },
-   "armadilha": "x + 2y = 16 só mostra a inclinação e o corte depois de dividir por 2: y = 8 − x/2.",
+   "armadilha": "x + 2y = 16 só mostra inclinação e corte depois de dividir por 2: y = 8 − x/2. Sem dividir, lê-se inclinação −1 e corte 16, alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "Os intervalos de a e de b para que t passe pelo ponto comum entre r e s, como na figura.",
@@ -323,19 +314,23 @@
   ],
   "quadro": [
    {
-    "linha": "y = x + 2 ; y = 8 − x/2",
-    "nota": "r e s na forma reduzida"
+    "linha": "y = x + 2",
+    "nota": "r na forma reduzida"
    },
    {
-    "linha": "x + 2 = 8 − x/2 → x = 4, y = 6",
-    "nota": "ponto comum"
+    "linha": "y = 8 − x/2",
+    "nota": "s na forma reduzida"
+   },
+   {
+    "linha": "x + 2 = 8 − x/2 → 3x/2 = 6 → x = 4",
+    "nota": "ponto comum, x"
    },
    {
     "linha": "−1/2 < a < 1",
     "nota": "t entre s e r"
    },
    {
-    "linha": "b = 6 − 4a → 2 < b < 8",
+    "linha": "6 = 4a + b → b = 6 − 4a",
     "nota": "t passa por (4, 6)"
    }
   ],
@@ -349,7 +344,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P26fe1502": {
   "n": "19",
@@ -370,7 +368,7 @@
     "simbolos": [
      [
       "n!",
-      "fatorial: n · (n − 1) · ... · 2 · 1"
+      "fatorial: n × (n − 1) × ... × 2 × 1"
      ],
      [
       "bloco",
@@ -382,26 +380,20 @@
    "passos": [
     {
      "faz": "Ordene os três blocos",
-     "conta": "sertanejo, clássica, rock em qualquer ordem → 3! = 6",
-     "porque": "Os blocos podem tocar em qualquer ordem entre si, e são 3 blocos diferentes.",
+     "conta": "3! = 3 × 2 × 1 = 6",
+     "porque": "Os 3 blocos (sertanejo, clássica, rock) podem tocar em qualquer ordem entre si: 3 escolhas para o 1º bloco, 2 para o 2º e 1 para o último. Esse produto é 3! (fatorial de 3).",
      "tipo": "calcular"
     },
     {
      "faz": "Ordene as músicas dentro de cada bloco",
      "conta": "sertanejo: 2! | clássica: 4! | rock: 6!",
-     "porque": "Dentro de um bloco as músicas são diferentes e tocam em ordem aleatória, então cada bloco tem tantas ordens quanto o fatorial do seu tamanho.",
+     "porque": "Dentro de um bloco as músicas são diferentes e tocam em ordem aleatória, então cada bloco tem tantas ordens quanto o fatorial do seu tamanho: 2! = 2, 4! = 4 × 3 × 2 × 1 = 24 e 6! = 6 × 5 × 4 × 3 × 2 × 1 = 720.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique tudo",
-     "conta": "3! × 2! × 4! × 6! → 6 × 2 × 24 × 720 = 207360",
-     "porque": "Para cada ordem dos blocos, cada bloco escolhe a sua ordem interna: as escolhas se combinam, então multiplica.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "3! × 2! × 4! × 6! → alternativa B",
-     "porque": "A expressão obtida é a da alternativa B.",
+     "conta": "3! × 2! × 4! × 6! → 6 × 2 × 24 × 720 → 207360",
+     "porque": "Para cada ordem dos blocos, cada bloco escolhe a sua ordem interna: as escolhas se combinam, então multiplica. A expressão 3! × 2! × 4! × 6! é a da alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -411,9 +403,9 @@
     "A": "12! sai de ignorar os blocos e ordenar as 12 músicas livremente, o que inclui ordens com gêneros misturados.",
     "C": "3! + 2! + 4! + 6! sai de somar as etapas em vez de multiplicar: 6 + 2 + 24 + 720 = 752. As etapas acontecem juntas, então multiplica.",
     "D": "3 × 2! × 4! × 6! sai de contar 3 ordens para os blocos, em vez de 3! = 6; isso dá metade do total certo.",
-    "E": "12 × 2! × 4! × 6! não confere: as ordens possíveis dos 3 blocos são 3! = 6, e não 12; essa expressão dá 414720, o dobro do total certo."
+    "E": "12 × 2! × 4! × 6! sai de usar o total de músicas, 12, no lugar das ordens dos 3 blocos. As ordens dos blocos são 3! = 6, então essa expressão dá 414720, o dobro do total certo."
    },
-   "armadilha": "Os blocos também trocam de lugar entre si: esquecer o 3! (ou contar só 3 ordens) dá um total menor que o certo.",
+   "armadilha": "Os blocos também trocam de lugar entre si: contar só 3 ordens para eles dá 3 × 2! × 4! × 6!, a alternativa D, metade do total certo.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas ordens de reprodução há com cada gênero tocando num bloco só.",
@@ -424,25 +416,21 @@
   "caminhos": [
    {
     "nome": "etapas na ordem da playlist",
-    "ideia": "Escolha o 1º gênero (3), o 2º (2) e o 3º (1), e em cada bloco ordene as músicas: 3 · 2 · 1 · 2! · 4! · 6!, a mesma conta."
+    "ideia": "Escolha o 1º gênero (3), o 2º (2) e o 3º (1), e em cada bloco ordene as músicas: 3 × 2 × 1 × 2! × 4! × 6!, a mesma conta."
    }
   ],
   "quadro": [
    {
-    "linha": "blocos: 3! = 6",
+    "linha": "3! = 3 × 2 × 1 = 6",
     "nota": "ordem dos três gêneros"
    },
    {
-    "linha": "dentro: 2! · 4! · 6!",
+    "linha": "sertanejo: 2! | clássica: 4! | rock: 6!",
     "nota": "ordem das músicas em cada bloco"
    },
    {
-    "linha": "3! × 2! × 4! × 6! = 6 × 2 × 24 × 720",
+    "linha": "3! × 2! × 4! × 6! → 6 × 2 × 24 × 720 → 207360",
     "nota": "multiplica as etapas"
-   },
-   {
-    "linha": "= 207360",
-    "nota": "alternativa B"
    }
   ],
   "visual": null,
@@ -455,7 +443,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf292215c": {
   "n": "20",
@@ -488,44 +479,38 @@
    "passos": [
     {
      "faz": "Diga quantos amigos são sorteados",
-     "conta": "6 lugares − Laura → 5 sorteados entre 12",
-     "porque": "Laura é a aniversariante e já ocupa uma das seis cadeiras; o sorteio é só para as outras cinco.",
+     "conta": "6 − 1 = 5",
+     "porque": "A mesa é para 6 pessoas e uma cadeira já é da Laura, a aniversariante: o sorteio escolhe só 5 dos 12 amigos.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os grupos possíveis",
-     "conta": "C(12, 5) = (12·11·10·9·8)/(5·4·3·2·1) → 792",
-     "porque": "Cada resultado do sorteio é um grupo de 5 amigos, sem ordem.",
+     "conta": "C(12, 5) = (12 × 11 × 10 × 9 × 8)/(5 × 4 × 3 × 2 × 1) = 792",
+     "porque": "Cada resultado do sorteio é um grupo de 5 amigos, e a ordem do sorteio não importa. C(12, 5) é o número de modos de escolher 5 entre 12: em cima, 5 fatores descendo de 12; embaixo, 5 × 4 × 3 × 2 × 1, que apaga as ordens diferentes do mesmo grupo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os grupos com o casal",
-     "conta": "Joana e Pedro fixos → C(10, 3) = (10·9·8)/(3·2·1) → 120",
-     "porque": "Com o casal garantido, faltam 3 vagas, preenchidas pelos 10 amigos que sobram.",
+     "conta": "C(10, 3) = (10 × 9 × 8)/(3 × 2 × 1) = 120",
+     "porque": "Com Joana e Pedro já garantidos, sobram 3 vagas e 10 amigos para preenchê-las.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
-     "conta": "P = 120/792 → (120 ÷ 24)/(792 ÷ 24) → 5/33",
-     "porque": "Favoráveis sobre possíveis; 24 divide os dois números.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "5/33 → alternativa E",
-     "porque": "A fração simplificada é a da alternativa E.",
+     "conta": "P = 120/792 = 5/33",
+     "porque": "Todos os grupos têm a mesma chance, então a probabilidade P é favoráveis sobre possíveis; dividindo 120 e 792 por 24, fica 5/33, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — probabilidade de 5/33",
    "checagem": "Pense no sorteio em sequência de vagas: a chance de Joana estar entre os 5 é 5/12; dado que ela está, sobram 4 vagas para os outros 11, e Pedro entra com chance 4/11. Então 5/12 × 4/11 = 20/132 = 5/33. Fecha.",
    "erradas": {
-    "A": "1/2 não confere: só a chance de Joana ser sorteada já é 5/12, menor que 1/2, e o casal inteiro tem chance ainda menor.",
-    "B": "1/11 não confere: sobre 792 grupos, seriam 792/11 = 72 grupos com o casal, mas eles são C(10, 3) = 120.",
-    "C": "2/5 não confere: 792 × 2/5 = 316,8 não é um número inteiro de grupos, então não pode ser favoráveis sobre 792.",
+    "A": "1/2 sai de calcular a chance de só Joana ser sorteada, e ainda com 6 vagas: 6/12 = 1/2. Faltam duas coisas: as vagas são 5, e Pedro também tem de ser sorteado; o certo é 120/792 = 5/33.",
+    "B": "1/11 sai de contar uma vaga a menos (4 em vez de 5): C(10, 2)/C(12, 4) = 45/495 = 1/11. Laura ocupa só uma das 6 cadeiras, então as vagas do sorteio são 5.",
+    "C": "2/5 sai de dividir as 2 pessoas do casal pelas 5 vagas, o que não é probabilidade: ignora que são 12 amigos disputando as vagas. O certo é favoráveis sobre possíveis, 120/792 = 5/33.",
     "D": "5/22 sai de sortear 6 vagas, esquecendo que Laura ocupa uma: C(10, 4)/C(12, 6) = 210/924 = 5/22."
    },
-   "armadilha": "A mesa é para seis, mas o sorteio é de cinco: contar 6 vagas leva a 5/22.",
+   "armadilha": "A mesa é para seis, mas uma cadeira é da Laura: sortear 6 vagas dá C(10, 4)/C(12, 6) = 210/924 = 5/22, alternativa D. O sorteio é de 5 vagas.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de Joana e Pedro estarem entre os 5 amigos sorteados entre 12.",
@@ -541,15 +526,15 @@
   ],
   "quadro": [
    {
-    "linha": "6 − 1 = 5 vagas no sorteio",
+    "linha": "6 − 1 = 5",
     "nota": "Laura já está na mesa"
    },
    {
-    "linha": "C(12, 5) = 792",
+    "linha": "C(12, 5) = (12 × 11 × 10 × 9 × 8)/(5 × 4 × 3 × 2 × 1) = 792",
     "nota": "grupos possíveis"
    },
    {
-    "linha": "C(10, 3) = 120",
+    "linha": "C(10, 3) = (10 × 9 × 8)/(3 × 2 × 1) = 120",
     "nota": "grupos com o casal"
    },
    {
@@ -567,6 +552,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

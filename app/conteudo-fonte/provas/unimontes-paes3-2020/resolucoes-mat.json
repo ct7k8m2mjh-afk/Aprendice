@@ -224,35 +224,35 @@
    "passos": [
     {
      "faz": "Desenvolva z²",
-     "conta": "z = a + i → z² = a² + 2a·i + i² → z² = (a² − 1) + 2a·i",
-     "porque": "Com i² = −1, o −1 se junta à parte real.",
+     "conta": "z² = (a + i)² → z² = a² + 2ai + i² → z² = (a² − 1) + 2ai",
+     "porque": "Chame a = (2 + 3k)/6, a parte real de z; a parte imaginária é 1. Pelo quadrado da soma, (a + i)² = a² + 2ai + i², e com i² = −1 o −1 se junta à parte real.",
      "tipo": "calcular"
     },
     {
      "faz": "Zere a parte real",
      "conta": "a² − 1 = 0 → a² = 1 → a = 1 ou a = −1",
-     "porque": "Imaginário puro pede parte real nula; nos dois casos a parte imaginária 2a não é zero.",
+     "porque": "Imaginário puro é o número só com a parte com i: parte real zero e parte imaginária diferente de zero. Então a² − 1 = 0; nos dois casos a parte imaginária 2a não é zero.",
      "tipo": "calcular"
     },
     {
-     "faz": "Volte para k com a = −1",
+     "faz": "Descarte a = 1",
+     "conta": "(2 + 3k)/6 = 1 → 2 + 3k = 6 → 3k = 4 → k = 4/3",
+     "porque": "Com a = 1 sai k = 4/3, positivo; o enunciado pede k negativo, então fica a = −1.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Calcule k com a = −1",
      "conta": "(2 + 3k)/6 = −1 → 2 + 3k = −6 → 3k = −8 → k = −8/3",
-     "porque": "O 6 que divide passa multiplicando e o 2 passa subtraindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Descarte a outra raiz e conclua",
-     "conta": "a = 1 → 2 + 3k = 6 → k = 4/3 > 0 (não serve) → k = −8/3, alternativa A",
-     "porque": "O enunciado exige k negativo; só k = −8/3 atende.",
+     "porque": "O 6 que divide passa multiplicando, o 2 passa subtraindo e o 3 passa dividindo. k = −8/3 é negativo, como o enunciado pede: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — k = −8/3",
    "checagem": "Substitua: com k = −8/3, 2 + 3k = 2 − 8 = −6 e z = −1 + i. Então z² = 1 − 2i + i² = −2i, que é imaginário puro.",
    "erradas": {
-    "B": "B sai de exigir que o próprio z, e não z², seja imaginário puro: 2 + 3k = 0 dá k = −2/3. Aí z = i e z² = −1, que é real.",
-    "C": "C sai de passar o 2 com o sinal errado: 3k = −6 + 2 = −4, k = −4/3. Aí z = −1/3 + i e z² = −8/9 − (2/3)i, que tem parte real.",
-    "D": "D não confere: com k = −10/3, a = (2 − 10)/6 = −4/3 e z² = 7/9 − (8/3)i, que tem parte real diferente de zero."
+    "B": "−2/3 sai de exigir que o próprio z, e não z², seja imaginário puro: 2 + 3k = 0 dá k = −2/3. Aí z = i e z² = i² = −1, que é real.",
+    "C": "−4/3 sai de passar o 2 com o sinal errado: de 2 + 3k = −6, escreve 3k = −6 + 2 = −4 e k = −4/3. Aí z = −1/3 + i e z² = −8/9 − (2/3)i, que tem parte real.",
+    "D": "−10/3 não confere: com k = −10/3, a parte real de z é (2 − 10)/6 = −4/3 e z² = 7/9 − (8/3)i, que tem parte real diferente de zero."
    },
    "armadilha": "A condição vale para z², não para z: zerar a parte real de z leva a k = −2/3, e z² vira real.",
    "alerta": "",
@@ -270,24 +270,16 @@
   ],
   "quadro": [
    {
-    "linha": "z² = (a² − 1) + 2a·i",
+    "linha": "z² = (a² − 1) + 2ai",
     "nota": "a = (2 + 3k)/6 e i² = −1"
    },
    {
-    "linha": "a² − 1 = 0 → a = ±1",
-    "nota": "parte real nula"
+    "linha": "k = 4/3",
+    "nota": "positivo: não serve"
    },
    {
-    "linha": "(2 + 3k)/6 = −1",
-    "nota": "k negativo pede a = −1"
-   },
-   {
-    "linha": "2 + 3k = −6",
-    "nota": "o 6 passa multiplicando"
-   },
-   {
-    "linha": "3k = −8 → k = −8/3",
-    "nota": "o 2 passa subtraindo; o 3 passa dividindo"
+    "linha": "k = −8/3",
+    "nota": "negativo, como pede o enunciado"
    }
   ],
   "visual": null,
@@ -300,7 +292,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P35ef5a54": {
   "n": "37",
@@ -343,8 +338,8 @@
     },
     {
      "faz": "Escreva z1 com raio 2 e ângulo 30°",
-     "conta": "z1 = 2 · (√3/2 + i · 1/2) → z1 = √3 + i",
-     "porque": "z1 está no 1º quadrante, a 30° do eixo real: as duas partes são positivas.",
+     "conta": "z1 = 2 × (√3/2 + (1/2)i) → z1 = √3 + i",
+     "porque": "Um ponto a distância r da origem, com ângulo θ medido a partir do eixo real positivo, é r(cos θ + i sen θ); aqui r = 2 (o raio) e θ = 30°, com cos 30° = √3/2 e sen 30° = 1/2. As duas partes são positivas porque z1 está no 1º quadrante.",
      "tipo": "calcular"
     },
     {
@@ -361,23 +356,23 @@
     },
     {
      "faz": "Junte e ligue à letra",
-     "conta": "z1 + z2 + z3 = (−2 + √3) − i → alternativa C",
-     "porque": "Parte real −2 + √3 e parte imaginária −1 é exatamente a alternativa C.",
+     "conta": "z1 + z2 + z3 = (−2 + √3) − i",
+     "porque": "Parte real −2 + √3 e parte imaginária −1: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a soma vale (−2 + √3) − i.",
    "checagem": "Pela figura: como √3 ≈ 1,73, a soma ≈ −0,27 − i fica no 3º quadrante, um pouco à esquerda do eixo imaginário. Faz sentido: z2 e z3 puxam para a esquerda e para baixo com força 2, e z1 devolve só 1,73 para a direita e 1 para cima.",
    "erradas": {
-    "A": "A sai de pôr z1 no 2º quadrante: z1 = −√3 + i; então −√3 − 2 + (1 − 2)i = (−2 − √3) − i. Mas z1 está à direita do eixo imaginário.",
-    "B": "B sai de esquecer z3: z1 + z2 = √3 + i − 2 = (−2 + √3) + i. Faltou somar −2i.",
-    "D": "D sai de dois deslizes juntos: z1 = −√3 + i e z3 esquecido, −√3 + i − 2 = (−2 − √3) + i."
+    "A": "(−2 − √3) − i sai de pôr z1 no 2º quadrante: z1 = −√3 + i; então −√3 − 2 + (1 − 2)i = (−2 − √3) − i. Mas z1 está à direita do eixo imaginário.",
+    "B": "(−2 + √3) + i sai de esquecer z3: z1 + z2 = √3 + i − 2 = (−2 + √3) + i. Faltou somar −2i.",
+    "D": "(−2 − √3) + i sai de dois deslizes juntos: z1 = −√3 + i e z3 esquecido, −√3 + i − 2 = (−2 − √3) + i."
    },
-   "armadilha": "Esquecer um dos três números: z3 é o que muda o sinal da parte imaginária.",
+   "armadilha": "Esquecer de somar z3 = −2i: sobra (−2 + √3) + i, a alternativa B. É o z3 que deixa a parte imaginária negativa.",
    "alerta": "",
    "essencial": {
     "pede": "A soma z1 + z2 + z3 na forma algébrica.",
-    "chave": "z = 2 · (cos θ + i · sen θ); pontos nos eixos saem direto.",
+    "chave": "z = 2(cos θ + i sen θ), e os pontos nos eixos saem direto.",
     "cuidado": "Some parte real com parte real e imaginária com imaginária, sem esquecer nenhum dos três."
    }
   },
@@ -389,24 +384,24 @@
   ],
   "quadro": [
    {
-    "linha": "z1 = 2 · (√3/2 + i · 1/2) = √3 + i",
-    "nota": "raio 2, ângulo 30°"
-   },
-   {
-    "linha": "z2 = −2 | z3 = −2i",
+    "linha": "z3: −2i",
     "nota": "pontos sobre os eixos"
    },
    {
-    "linha": "real: √3 − 2 + 0 = −2 + √3",
+    "linha": "z1 = 2 × (√3/2 + (1/2)i) → z1 = √3 + i",
+    "nota": "raio 2, ângulo 30°"
+   },
+   {
+    "linha": "√3 + (−2) + 0 → −2 + √3",
     "nota": "soma das partes reais"
    },
    {
-    "linha": "imaginária: 1 + 0 − 2 = −1",
+    "linha": "1 + 0 + (−2) → −1",
     "nota": "soma das partes imaginárias"
    },
    {
-    "linha": "(−2 + √3) − i",
-    "nota": "alternativa C"
+    "linha": "z1 + z2 + z3 = (−2 + √3) − i",
+    "nota": "a soma"
    }
   ],
   "visual": null,
@@ -419,6 +414,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0081"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

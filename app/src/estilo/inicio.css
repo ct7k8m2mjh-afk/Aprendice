@@ -277,27 +277,25 @@
 
 /* ===================== Início novo (redesenho com o dono, 01–02/12/2026) =====================
    Página lisa montada aos poucos: abas de pasta com as provas do aluno unidas ao ingresso da prova em destaque
-   (canhoto lima com o tempo até a prova), a Revisão de hoje e, no fundo, o monograma "A" em relevo seco pela folha
-   toda, com o nome Aprendice em relevo no centro da aba. Sem quadriculado (só nas telas de estudo). */
+   (canhoto lima com o tempo até a prova), a Revisão de hoje e, no fundo, o nome Aprendice em relevo no centro da aba
+   (desde 13/12/2026 sobre o fundo comum a todas as abas, estilo/fundo.css). Sem quadriculado (só nas matérias). */
 .in2 { --in2-tinta: #2B2722; --in2-creme: #FCFAF5; --in2-lima: #B6D312; --in2-aba: #E6DFD2; --in2-aba-txt: #4A443C; --in2-claro: #CFC8BC;
   display: flex; flex-direction: column; gap: 28px; padding-top: 22px; }
 [data-theme='dark'] .in2 { --in2-aba: #26231F; --in2-aba-txt: #B9B1A4; }
-html.grade-texto .principal:has(.in2), .principal:has(.in2) { background-image: none; }
 .in2 > :not(.in2-fundo) { position: relative; z-index: 1; }
 
-/* fundo: monograma em relevo pela área do conteúdo e o nome no centro (fixo, não rola) */
-.in2-fundo { position: fixed; top: 0; bottom: 0; right: 0; left: var(--lado); z-index: 0; pointer-events: none; overflow: hidden;
-  background: url('../assets/inicio/monograma-claro.png') 0 0 / 200px 200px repeat; }
+/* fundo: o nome Aprendice em relevo no centro da área do conteúdo (fixo, não rola). O papel, a aguada lima do canto e o
+   "A" grande em relevo vêm do fundo comum a todas as abas (estilo/fundo.css, aprovado pelo dono em 13/12/2026), que
+   substituiu o monograma repetido em volta do nome. */
+.in2-fundo { position: fixed; top: 0; bottom: 0; right: 0; left: var(--lado); z-index: 0; pointer-events: none; overflow: hidden; }
 .menu-fechado .in2-fundo { left: var(--lado-trilho); }
-.in2-fundo i { position: absolute; left: 50%; top: 50%; width: 620px; height: 220px; transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, var(--papel) 62%, transparent) center / 740px 280px no-repeat; }
+.in2-fundo i { position: absolute; left: 50%; top: 50%; width: 620px; height: 220px; transform: translate(-50%, -50%); }
 .in2-fundo i::after { content: ''; position: absolute; inset: 0; background: url('../assets/inicio/nome-claro.png') 0 0 / 620px 220px no-repeat; }
-[data-theme='dark'] .in2-fundo { background-image: url('../assets/inicio/monograma-escuro.png'); }
 [data-theme='dark'] .in2-fundo i::after { background-image: url('../assets/inicio/nome-escuro.png'); }
 @media (max-width: 1180px) { .in2-fundo, .menu-fechado .in2-fundo { left: var(--lado-trilho); } }
 @media (max-width: 640px) {
-  .in2-fundo, .menu-fechado .in2-fundo { left: 0; background-size: 140px 140px; }
-  .in2-fundo i { width: 340px; height: 121px; background-size: 400px 150px; }
+  .in2-fundo, .menu-fechado .in2-fundo { left: 0; }
+  .in2-fundo i { width: 340px; height: 121px; }
   .in2-fundo i::after { background-size: 340px 121px; }
 }
 

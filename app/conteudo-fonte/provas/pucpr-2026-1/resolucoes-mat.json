@@ -30,19 +30,19 @@
     {
      "faz": "Leitura ou Teatro",
      "conta": "100 + 80 − 25 = 155",
-     "porque": "Inclusão e exclusão.",
+     "porque": "Os 25 que fazem Leitura e Teatro estão nos 100 e também nos 80; tirando 25 uma vez, cada aluno conta uma vez só.",
      "tipo": "calcular"
     },
     {
      "faz": "Somar só Banda",
      "conta": "155 + 35 = 190",
-     "porque": "Os de \"apenas Banda\" não estão em L nem T.",
+     "porque": "Os 35 estão \"apenas\" na Banda, fora de Leitura e Teatro; quem faz Banda e outra atividade já está nos 155.",
      "tipo": "calcular"
     },
     {
      "faz": "Nenhuma",
-     "conta": "220 − 190 = 30 → alternativa B",
-     "porque": "Resto do grupo.",
+     "conta": "220 − 190 = 30",
+     "porque": "O resto do grupo não participa de nenhuma das três: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -52,9 +52,9 @@
     "A": "25 é o número de alunos em Leitura e Teatro.",
     "C": "35 é o número de alunos só na Banda.",
     "D": "40 = 220 − 100 − 80: não descontou os 25 contados duas vezes e esqueceu os 35 da Banda.",
-    "E": "60 não confere: só Leitura 75, só Teatro 55, ambos 25 e só Banda 35 somam 190; sobram 30."
+    "E": "60 não confere: só Leitura 75, só Teatro 55, ambos 25 e só Banda 35 somam 190; sobram 30. O engano comum de esquecer os 35 só da Banda dá 220 − 155 = 65, perto de 60."
    },
-   "armadilha": "Somar 100 + 80 sem descontar os 25 que estão nos dois.",
+   "armadilha": "Tirar de 220 só os 100 da Leitura e os 80 do Teatro dá 40 (alternativa D): os 25 que estão nos dois foram tirados duas vezes e os 35 só da Banda ficaram dentro.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos não participam.",
@@ -92,7 +92,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0045"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbc64f6ec": {
   "n": "31",
@@ -115,38 +118,38 @@
    "passos": [
     {
      "faz": "Componente 1",
-     "conta": "3 · 20 + 1 · 15 = 75 → 75/25 = 3 caixas",
-     "porque": "Linha 1 da matriz.",
+     "conta": "3 × 20 + 1 × 15 = 75 | 75/25 = 3",
+     "porque": "Linha 1 da matriz (componente 1): 3 unidades por kit A e 1 por kit B; vezes a produção do dia, 20 kits A e 15 kits B, dá as unidades do componente 1. Cada caixa tem 25: 3 caixas.",
      "tipo": "calcular"
     },
     {
      "faz": "Componente 2",
-     "conta": "2 · 20 + 4 · 15 = 100 → 100/25 = 4 caixas",
-     "porque": "Linha 2.",
+     "conta": "2 × 20 + 4 × 15 = 100 | 100/25 = 4",
+     "porque": "Linha 2 (componente 2): 2 por kit A e 4 por kit B; 100 unidades enchem 4 caixas.",
      "tipo": "calcular"
     },
     {
      "faz": "Componente 3",
-     "conta": "1 · 20 + 2 · 15 = 50 → 50/25 = 2 caixas",
-     "porque": "Linha 3.",
+     "conta": "1 × 20 + 2 × 15 = 50 | 50/25 = 2",
+     "porque": "Linha 3 (componente 3): 1 por kit A e 2 por kit B; 50 unidades enchem 2 caixas.",
      "tipo": "calcular"
     },
     {
      "faz": "Some e responda",
-     "conta": "3 + 4 + 2 = 9 → alternativa C",
-     "porque": "Todas as divisões são exatas: não sobra peça.",
+     "conta": "3 + 4 + 2 = 9",
+     "porque": "Cada caixa leva um só tipo de componente, então somam-se as caixas dos três. Todas as divisões são exatas, não sobra peça: 9 caixas, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 9",
    "checagem": "Total de peças: 75 + 100 + 50 = 225 = 9 · 25. Como cada componente fecha caixas inteiras, o total é exatamente 9.",
    "erradas": {
-    "A": "6 não confere: só o componente 2 já pede 4 caixas e o 1 pede 3.",
-    "B": "7 não confere: 3 + 4 + 2 = 9 caixas, todas cheias.",
-    "D": "10 não confere: não sobra peça em nenhuma caixa (75, 100 e 50 são múltiplos de 25).",
-    "E": "15 não confere: seriam 375 peças, e o dia usa 225."
+    "A": "6 é o número de peças de um kit A (3 + 2 + 1), não de caixas: falta multiplicar pela produção do dia (20 kits A e 15 kits B) e dividir por 25.",
+    "B": "7 é o número de peças de um kit B (1 + 4 + 2), não de caixas: falta multiplicar pela produção do dia e dividir por 25.",
+    "D": "10 caixas teriam 10 × 25 = 250 peças, mas o dia usa 75 + 100 + 50 = 225 = 9 × 25, sem sobra em nenhum componente.",
+    "E": "15 caixas teriam 15 × 25 = 375 peças, e o dia usa 75 + 100 + 50 = 225."
    },
-   "armadilha": "Trocar linhas por colunas: cada linha é um componente e cada coluna é um kit.",
+   "armadilha": "Somar as peças de um kit só (coluna do kit A: 3 + 2 + 1 = 6) e tomar isso como número de caixas leva à alternativa A; é preciso multiplicar pela produção do dia e dividir por 25.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas caixas comprar por dia.",
@@ -162,15 +165,15 @@
   ],
   "quadro": [
    {
-    "linha": "3 · 20 + 1 · 15 = 75",
+    "linha": "3 × 20 + 1 × 15 = 75 | 75/25 = 3",
     "nota": "componente 1: 3 caixas"
    },
    {
-    "linha": "2 · 20 + 4 · 15 = 100",
+    "linha": "2 × 20 + 4 × 15 = 100 | 100/25 = 4",
     "nota": "componente 2: 4 caixas"
    },
    {
-    "linha": "1 · 20 + 2 · 15 = 50",
+    "linha": "1 × 20 + 2 × 15 = 50 | 50/25 = 2",
     "nota": "componente 3: 2 caixas"
    },
    {
@@ -188,7 +191,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0051"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9d5edabe": {
   "n": "33",
@@ -218,12 +224,12 @@
     {
      "faz": "Descubra a repetição",
      "conta": "a₁ + a₂ + a₃ = a₂ + a₃ + a₄ → a₁ = a₄",
-     "porque": "a₂ e a₃ aparecem dos dois lados e se cancelam; o mesmo vale mais adiante, então os valores se repetem de 3 em 3.",
+     "porque": "aₙ é o termo da posição n. Pelo enunciado, a soma de quaisquer três termos seguidos é a mesma; tirando a₂ e a₃ dos dois lados, sobra a₁ = a₄. O mesmo vale mais adiante (a₂ = a₅, a₃ = a₆, ...), então os valores se repetem de 3 em 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Agrupe as posições",
-     "conta": "posições 1, 4, 7, 10 → a₁ | 2, 5, 8, 11 → a₂ = 5 | 3, 6, 9 → a₃ = a₆ = 10",
+     "conta": "a₁ = a₄ = a₇ = a₁₀ | a₂ = a₅ = a₈ = a₁₁ = 5 | a₃ = a₆ = a₉ = 10",
      "porque": "O 6.º termo cai no grupo do 3.º, então a₃ = 10.",
      "tipo": "localizar"
     },
@@ -242,19 +248,19 @@
     {
      "faz": "Ache o sétimo termo",
      "conta": "a₇ = a₁ = 5",
-     "porque": "A posição 7 está no grupo da posição 1.",
+     "porque": "A posição 7 está no grupo da posição 1. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 5",
    "checagem": "A sequência fica 5, 5, 10, 5, 5, 10, 5, 5, 10, 5, 5. Toda soma de três vizinhos dá 20, a soma total é 70 e o 2.º termo é 5 e o 6.º é 10.",
    "erradas": {
-    "A": "A não confere: com a₇ = a₁ = 3, a soma seria 4 × 3 + 20 + 30 = 62, não 70.",
-    "B": "B não confere: com a₇ = a₁ = 4, a soma seria 4 × 4 + 20 + 30 = 66, não 70.",
-    "D": "D não confere: com a₇ = a₁ = 6, a soma seria 4 × 6 + 20 + 30 = 74, não 70.",
-    "E": "E sai de pôr o 7.º termo no grupo do 6.º; mas 7 deixa resto 1 na divisão por 3, então a₇ = a₁, não a₆."
+    "A": "3 não confere: com a₇ = a₁ = 3, a soma dos 11 termos seria 4 × 3 + 4 × 5 + 3 × 10 = 62, não 70.",
+    "B": "4 não confere: com a₇ = a₁ = 4, a soma dos 11 termos seria 4 × 4 + 4 × 5 + 3 × 10 = 66, não 70.",
+    "D": "6 não confere: com a₇ = a₁ = 6, a soma dos 11 termos seria 4 × 6 + 4 × 5 + 3 × 10 = 74, não 70.",
+    "E": "10 sai de pôr o 7.º termo no grupo do 6.º (a₇ = a₆ = 10). Mas os valores se repetem de 3 em 3: a₇ = a₄ = a₁, não a₆."
    },
-   "armadilha": "Termos vizinhos não são iguais: o que se repete é a cada 3 posições, e o 7.º anda junto com o 1.º, não com o 6.º.",
+   "armadilha": "Achar que o 7.º termo repete o 6.º leva a 10, alternativa E; o que se repete é a cada 3 posições, e a₇ = a₁ = 5.",
    "alerta": "",
    "essencial": {
     "pede": "O 7.º termo de uma sequência de 11 termos com soma de três vizinhos constante.",
@@ -304,7 +310,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P22fbb7d1": {
   "n": "36",
@@ -342,38 +351,38 @@
    "passos": [
     {
      "faz": "Descubra o sinal de k",
-     "conta": "a₁₀ = k/3 × q⁹ = k/3 × 9 = 3k < 0 → k < 0",
-     "porque": "q⁹ = 9; o último termo negativo obriga k negativo.",
-     "tipo": "localizar"
+     "conta": "a₁₀ = k/3 × q⁹ = k/3 × 9 = 3k | 3k < 0 → k < 0",
+     "porque": "A razão é q = ⁹√9 (raiz nona de 9, o número que elevado a 9 dá 9), então q⁹ = 9. O último termo é o 10º: pelo termo geral aₙ = a₁ × qⁿ⁻¹, a₁₀ = a₁ × q⁹. Como ele é negativo, 3k < 0 obriga k a ser negativo.",
+     "tipo": "calcular"
     },
     {
      "faz": "Calcule o produto",
      "conta": "(k/3)¹⁰ × q⁴⁵ = k¹⁰/3¹⁰ × 9⁵ = k¹⁰/3¹⁰ × 3¹⁰ = k¹⁰",
-     "porque": "q⁴⁵ = (q⁹)⁵ = 9⁵ = 3¹⁰, que cancela com o 3¹⁰ de baixo.",
+     "porque": "A média geométrica de 10 números é a raiz décima do produto deles; comece pelo produto. a₁ × a₁q × a₁q² × … × a₁q⁹ = a₁¹⁰ × q^(0 + 1 + … + 9) = a₁¹⁰ × q⁴⁵, porque expoentes de mesma base somam. q⁴⁵ = (q⁹)⁵ = 9⁵ = 3¹⁰, que cancela com o 3¹⁰ de baixo.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz décima",
      "conta": "(k¹⁰)^(1/10) = |k|",
-     "porque": "Raiz de índice par devolve um número positivo.",
+     "porque": "Raiz décima é o mesmo que expoente 1/10. Raiz de índice par devolve um número positivo: o módulo |k|, que é k sem o sinal.",
      "tipo": "calcular"
     },
     {
      "faz": "Use o sinal de k",
-     "conta": "k < 0 → |k| = −k",
-     "porque": "O módulo de um número negativo é o oposto dele.",
+     "conta": "|k| = −k",
+     "porque": "k é negativo, e o módulo de um número negativo é o oposto dele: a média é −k, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — −k",
    "checagem": "Exemplo: k = −3 dá a₁ = −1 e q = 9^(1/9); o produto é (−1)¹⁰ × 9⁵ = 59049 = 3¹⁰, e a raiz décima é 3 = −k.",
    "erradas": {
-    "B": "B não confere: k/3 é o primeiro termo, negativo; a média geométrica de 10 números é raiz de índice par e não pode ser negativa.",
-    "C": "C não confere: (−k/3)¹⁰ = k¹⁰/3¹⁰, e o produto dos termos é k¹⁰; falta o fator q⁴⁵ = 3¹⁰.",
-    "D": "D sai de tirar a raiz sem olhar o sinal: (k¹⁰)^(1/10) = |k|, e como k < 0, isso é −k, não k.",
-    "E": "E não confere: 3k é o último termo, negativo; a média de dez termos não é o último termo."
+    "B": "k/3 é o primeiro termo, que é negativo porque k < 0. A média geométrica de 10 números é uma raiz de índice par e não pode ser negativa: vale |k| = −k.",
+    "C": "−k/3 sai de esquecer o fator q⁴⁵ e multiplicar como se os dez termos fossem k/3: a raiz décima de (k/3)¹⁰ é |k/3| = −k/3. O produto dos dez termos inclui q⁴⁵ = 3¹⁰ e fica k¹⁰, com raiz décima |k| = −k.",
+    "D": "k sai de tirar a raiz décima de k¹⁰ sem olhar o sinal. (k¹⁰)^(1/10) = |k|, e como k < 0, |k| = −k.",
+    "E": "3k é o último termo, que é negativo. A média geométrica dos dez termos é a raiz décima do produto k¹⁰, positiva: |k| = −k."
    },
-   "armadilha": "A raiz décima de k¹⁰ é |k|, e k é negativo: a resposta é −k, não k.",
+   "armadilha": "Tirar a raiz décima de k¹⁰ e responder k, alternativa D. Raiz de índice par dá |k|, e como k é negativo, |k| = −k.",
    "alerta": "",
    "essencial": {
     "pede": "A média geométrica dos dez termos.",
@@ -389,20 +398,24 @@
   ],
   "quadro": [
    {
-    "linha": "a₁₀ = k/3 × 9 = 3k",
+    "linha": "a₁₀ = k/3 × q⁹ = k/3 × 9 = 3k",
     "nota": "último termo"
    },
    {
-    "linha": "3k < 0 → k < 0",
+    "linha": "k < 0",
     "nota": "sinal de k"
    },
    {
-    "linha": "k¹⁰/3¹⁰ × 3¹⁰ = k¹⁰",
+    "linha": "(k/3)¹⁰ × q⁴⁵ = k¹⁰/3¹⁰ × 9⁵ = k¹⁰/3¹⁰ × 3¹⁰ = k¹⁰",
     "nota": "o 3¹⁰ se cancela"
    },
    {
-    "linha": "(k¹⁰)^(1/10) = |k| = −k",
+    "linha": "(k¹⁰)^(1/10) = |k|",
     "nota": "raiz décima"
+   },
+   {
+    "linha": "|k| = −k",
+    "nota": "k negativo"
    }
   ],
   "visual": null,
@@ -415,7 +428,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6e0dc1db": {
   "n": "29",
@@ -451,19 +467,19 @@
     {
      "faz": "Escreva os brancos da figura n",
      "conta": "(n + 1)² − (n + 1) = n(n + 1)",
-     "porque": "Brancos são o total de quadradinhos menos os cinzas. Na figura 1: 4 − 2 = 2 = 1 · 2.",
+     "porque": "Brancos são o total de quadradinhos menos os cinzas; colocando n + 1 em evidência, (n + 1) × (n + 1 − 1) = n(n + 1). Na figura 1: 4 − 2 = 2 = 1 × 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as dez primeiras figuras",
-     "conta": "1·2 + 2·3 + 3·4 + ... + 10·11 = 2 + 6 + 12 + 20 + 30 + 42 + 56 + 72 + 90 + 110 = 440",
+     "conta": "1 × 2 + 2 × 3 + 3 × 4 + ... + 10 × 11 = 2 + 6 + 12 + 20 + 30 + 42 + 56 + 72 + 90 + 110 = 440",
      "porque": "A pergunta é sobre todos os quadradinhos brancos usados nas dez figuras juntas.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "440 → alternativa C",
-     "porque": "O total de brancos nas dez figuras é 440.",
+     "conta": "",
+     "porque": "O total de brancos nas dez figuras é 440: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -475,7 +491,7 @@
     "D": "505 sai de somar todos os quadradinhos, 2² + 3² + ... + 11² = 505, sem tirar os 65 cinzas.",
     "E": "570 sai de somar os cinzas em vez de subtrair: 505 + 65 = 570."
    },
-   "armadilha": "A figura n tem lado n + 1, não n; quem usa lado n desloca toda a contagem.",
+   "armadilha": "Usar lado n em vez de n + 1 (figura n como n × n, com n cinzas) dá 330, alternativa A; a figura 1 já é 2 × 2, com 2 brancos.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos quadradinhos brancos há nas dez primeiras figuras juntas.",
@@ -491,20 +507,24 @@
   ],
   "quadro": [
    {
-    "linha": "figura n: (n + 1) × (n + 1), n + 1 cinzas",
-    "nota": "padrão"
+    "linha": "figura 1: 2 × 2, 2 cinzas",
+    "nota": "lado 2"
    },
    {
-    "linha": "brancos = (n + 1)² − (n + 1) = n(n + 1)",
-    "nota": "regra"
+    "linha": "figura 2: 3 × 3, 3 cinzas",
+    "nota": "lado 3"
    },
    {
-    "linha": "2 + 6 + 12 + 20 + 30 + 42 + 56 + 72 + 90 + 110 = 440",
+    "linha": "figura 5: 6 × 6, 6 cinzas",
+    "nota": "lado n + 1"
+   },
+   {
+    "linha": "(n + 1)² − (n + 1) = n(n + 1)",
+    "nota": "brancos da figura n"
+   },
+   {
+    "linha": "1 × 2 + 2 × 3 + 3 × 4 + ... + 10 × 11 = 2 + 6 + 12 + 20 + 30 + 42 + 56 + 72 + 90 + 110 = 440",
     "nota": "soma das 10 figuras"
-   },
-   {
-    "linha": "resposta: 440 (C)",
-    "nota": "conclusão"
    }
   ],
   "visual": null,
@@ -517,7 +537,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3bc48dd0": {
   "n": "37",
@@ -554,26 +577,26 @@
    "passos": [
     {
      "faz": "Monte a desigualdade",
-     "conta": "1,5 + sen(πt/6) > 2 → sen(πt/6) > 0,5",
+     "conta": "1,5 + sen(πt/6) > 2 → sen(πt/6) > 1/2",
      "porque": "O 1,5 passa para o outro lado subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva na primeira volta",
      "conta": "π/6 < πt/6 < 5π/6 → 1 < t < 5",
-     "porque": "O seno passa de 1/2 entre π/6 e 5π/6; multiplicando tudo por 6/π sobra t.",
+     "porque": "sen(π/6) = 1/2 e sen(5π/6) = 1/2, e entre esses ângulos o seno passa de 1/2. Multiplicando tudo por 6/π, sobra t.",
      "tipo": "calcular"
     },
     {
      "faz": "Repita na segunda volta",
-     "conta": "período = 2π/(π/6) = 12 h → 13 < t < 17",
-     "porque": "O dia de 24 horas tem duas voltas de 12 horas; o mesmo trecho aparece 12 horas depois.",
+     "conta": "2π/(π/6) = 12 | 1 + 12 = 13 | 5 + 12 = 17",
+     "porque": "O seno se repete a cada volta, 2π, do ângulo. O ângulo πt/6 dá uma volta quando t anda 2π/(π/6) = 12 horas: esse é o período (2π dividido pelo número que multiplica t). O dia de 24 horas tem duas voltas, e o trecho acima de 2 m volta 12 horas depois: de t = 13 a t = 17.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os trechos",
-     "conta": "(5 − 1) + (17 − 13) = 4 + 4 = 8 h → alternativa C",
-     "porque": "A pergunta é o tempo total no dia acima de 2 m, somando os dois trechos.",
+     "conta": "(5 − 1) + (17 − 13) = 4 + 4 = 8 h",
+     "porque": "A pergunta é o tempo total no dia acima de 2 m, somando os dois trechos: 8 horas, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -581,11 +604,11 @@
    "checagem": "Nas pontas, H(1) = 1,5 + sen(π/6) = 2 e H(5) = 1,5 + sen(5π/6) = 2, e no meio, H(3) = 1,5 + 1 = 2,5 m, acima de 2. A cada volta de 12 h, o seno fica acima de 1/2 em um terço da volta (de 30° a 150°, 120° de 360°): 1/3 de 24 h = 8 h.",
    "erradas": {
     "A": "4 horas sai de contar só a primeira volta, de t = 1 a t = 5. O dia tem duas voltas de 12 h e o trecho se repete de 13 h a 17 h.",
-    "B": "5 horas não confere: 5 é o instante em que o primeiro trecho termina, não a sua duração; de 1 h a 5 h são 4 horas.",
-    "D": "10 horas não confere: seria preciso 5 horas acima de 2 m em cada volta, mas o seno só passa de 1/2 em 4 das 12 horas (de 1 a 5).",
+    "B": "5 horas sai de tomar o instante em que o primeiro trecho termina (t = 5) como duração: de 1 h a 5 h são 4 horas, e o dia tem dois trechos, 4 + 4 = 8 horas.",
+    "D": "10 horas sai de tomar 5 h, o instante em que o trecho termina, como duração de cada volta: 2 × 5 = 10. Cada trecho dura 5 − 1 = 4 h, e 4 + 4 = 8 h.",
     "E": "16 horas sai do tempo complementar: 24 − 8 = 16 h é o tempo em que a água fica em 2 m ou abaixo."
    },
-   "armadilha": "O período é de 12 horas, e o dia tem duas voltas: contar só a primeira dá 4 horas.",
+   "armadilha": "Contar só a primeira volta, de t = 1 a t = 5, e marcar 4 horas, alternativa A: o período é 12 horas e o dia tem duas voltas, então são 4 + 4 = 8 horas.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas horas do dia a água fica acima de 2 m.",
@@ -601,19 +624,19 @@
   ],
   "quadro": [
    {
-    "linha": "1,5 + sen(πt/6) > 2 → sen(πt/6) > 1/2",
+    "linha": "sen(πt/6) > 1/2",
     "nota": "isola o seno"
    },
    {
-    "linha": "π/6 < πt/6 < 5π/6 → 1 < t < 5",
+    "linha": "1 < t < 5",
     "nota": "multiplica por 6/π"
    },
    {
-    "linha": "2π/(π/6) = 12 → 13 < t < 17",
-    "nota": "repete 12 h depois"
+    "linha": "2π/(π/6) = 12",
+    "nota": "período: repete 12 h depois"
    },
    {
-    "linha": "4 + 4 = 8 h",
+    "linha": "(5 − 1) + (17 − 13) = 4 + 4 = 8 h",
     "nota": "soma os dois trechos"
    }
   ],
@@ -627,7 +650,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0e525d0d": {
   "n": "35",
@@ -669,72 +695,66 @@
    "passos": [
     {
      "faz": "Conte as arestas pelas faces",
-     "conta": "A = (12 · 3 + 8 · 4)/2 = (36 + 32)/2 = 68/2 = 34",
+     "conta": "arestas = (12 × 3 + 8 × 4)/2 = (36 + 32)/2 = 68/2 = 34",
      "porque": "Cada triângulo tem 3 lados e cada quadrilátero 4. Cada aresta é lado de duas faces, por isso a soma é dividida por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache os vértices pela relação de Euler",
      "conta": "V − 34 + 20 = 2 → V = 2 + 34 − 20 → V = 16",
-     "porque": "O poliedro é convexo, então vale V − A + F = 2, com F = 12 + 8 = 20 faces. O 34 passa para o outro lado somando e o 20 subtraindo.",
+     "porque": "O poliedro é convexo, então vale a relação de Euler V − A + F = 2 (V vértices, A arestas, F faces), com A = 34 e F = 12 + 8 = 20. O 34 passa para o outro lado somando e o 20 subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha a base da pirâmide",
-     "conta": "base: quadrado de lado 6 → área = 6 · 6 = 36 cm²",
+     "conta": "área da base = 6 × 6 = 36",
      "porque": "A base é uma face do poliedro: triângulo ou quadrilátero. Base triangular faria da pirâmide um tetraedro, o que o enunciado proíbe; sobra a face de quatro lados, todos de 6 cm. Ter os lados iguais não basta (podia ser um losango): o que garante o quadrado é a pirâmide ser regular, porque pirâmide regular tem base em polígono regular.",
      "tipo": "eliminar"
     },
     {
      "faz": "Calcule o volume com altura 16",
-     "conta": "V = (36 · 16)/3 = 576/3 = 192 cm³",
-     "porque": "A altura vale numericamente o número de vértices, 16 cm. Pirâmide leva o fator 1/3.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "192 cm³ → alternativa C",
-     "porque": "É o volume pedido, em centímetros cúbicos.",
+     "conta": "volume = (36 × 16)/3 = 576/3 = 192",
+     "porque": "Volume da pirâmide = (área da base × altura)/3; a altura vale numericamente o número de vértices, 16 cm. O volume é 192 cm³.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 192 cm³",
-   "checagem": "Confira os vértices pelo outro lado: com V = 16, A = 34 e F = 20, V − A + F = 16 − 34 + 20 = 2. E 192 × 3 ÷ 36 = 16 devolve a altura.",
+   "checagem": "Confira os vértices pelo outro lado: com V = 16, A = 34 e F = 20, V − A + F = 16 − 34 + 20 = 2. E (192 × 3)/36 = 16 devolve a altura.",
    "erradas": {
-    "A": "128 não confere: daria altura 128 × 3 ÷ 36 ≈ 10,67 cm, que não é um número inteiro e não pode ser número de vértices.",
-    "B": "168 sai de esquecer o 2 de Euler: V = A − F = 34 − 20 = 14, e (36 · 14)/3 = 168.",
-    "D": "288 sai de dividir por 2 em vez de 3: (36 · 16)/2 = 288.",
-    "E": "576 sai de esquecer o fator 1/3 da pirâmide: 36 · 16 = 576, que é o volume de um prisma."
+    "A": "128 não confere: daria altura (128 × 3)/36 ≈ 10,67 cm, que não é um número inteiro e não pode ser número de vértices.",
+    "B": "168 sai de esquecer o 2 de Euler: V = A − F = 34 − 20 = 14, e (36 × 14)/3 = 168.",
+    "D": "288 sai de dividir por 2 em vez de 3: (36 × 16)/2 = 288.",
+    "E": "576 sai de esquecer o fator 1/3 da pirâmide: 36 × 16 = 576, que é o volume de um prisma."
    },
-   "armadilha": "Pensar que a altura é dada: ela é o número de vértices, que só sai com a contagem das arestas e a relação de Euler.",
+   "armadilha": "Esquecer o 2 da relação de Euler: V = 34 − 20 = 14 vértices e volume = (36 × 14)/3 = 168, alternativa B. Com o 2, V = 16 e o volume é 192.",
    "alerta": "",
    "essencial": {
     "pede": "O volume da pirâmide cuja base é uma face do poliedro e cuja altura vale o número de vértices.",
-    "chave": "A = (36 + 32)/2 = 34; V = 2 + 34 − 20 = 16; volume = (36 · 16)/3 = 192.",
+    "chave": "arestas = (36 + 32)/2 = 34 | vértices = 2 + 34 − 20 = 16 | volume = (36 × 16)/3 = 192",
     "cuidado": "Divida a soma dos lados por 2 e não esqueça o 2 da relação de Euler nem o 1/3 da pirâmide."
    }
   },
   "caminhos": [
    {
     "nome": "Euler direto",
-    "ideia": "Some as faces e as arestas: V = 2 + A − F = 2 + 34 − 20 = 16, e o volume é 36 · 16 ÷ 3 = 12 · 16 = 192."
+    "ideia": "Some as faces e as arestas: V = 2 + A − F = 2 + 34 − 20 = 16, e o volume é (36 × 16)/3 = 12 × 16 = 192."
    }
   ],
   "quadro": [
    {
-    "linha": "A = (12 · 3 + 8 · 4)/2 = 68/2 = 34",
+    "linha": "arestas = (12 × 3 + 8 × 4)/2 = (36 + 32)/2 = 68/2 = 34",
     "nota": "arestas contadas duas vezes"
    },
    {
-    "linha": "V − 34 + 20 = 2 → V = 16",
+    "linha": "V − 34 + 20 = 2 → V = 2 + 34 − 20 → V = 16",
     "nota": "relação de Euler"
    },
    {
-    "linha": "área da base = 6 · 6 = 36",
+    "linha": "área da base = 6 × 6 = 36",
     "nota": "base quadrada"
    },
    {
-    "linha": "volume = (36 · 16)/3 = 192",
+    "linha": "volume = (36 × 16)/3 = 576/3 = 192",
     "nota": "pirâmide: um terço"
    }
   ],
@@ -748,7 +768,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P95dc47c0": {
   "n": "30",
@@ -780,8 +803,8 @@
    "passos": [
     {
      "faz": "Junte PUC num bloco",
-     "conta": "P, U, C, P, R → [PUC], P, R → 3! = 6 anagramas",
-     "porque": "Com o bloco, há três peças distintas para ordenar.",
+     "conta": "[PUC], P, R: 3! = 6",
+     "porque": "Anagrama é qualquer reordenação das letras. P, U e C têm de vir juntas e nessa ordem: viram uma peça só, o bloco [PUC]. Com o P solto e o R são três peças diferentes: 3! = 3 × 2 × 1 = 6 ordens.",
      "tipo": "calcular"
     },
     {
@@ -792,14 +815,14 @@
     },
     {
      "faz": "Teste o vizinho do R",
-     "conta": "PPUCR: R só ao lado de C → fora | os outros 5: R ao lado de P",
+     "conta": "PPUCR: R só ao lado de C | os outros 5: R ao lado de P",
      "porque": "Em PPUCR, o R fica na ponta, colado ao C. Nos outros, ele toca o P solto ou o P que abre o bloco.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conte e ligue à alternativa",
-     "conta": "6 − 1 = 5 → alternativa D",
-     "porque": "Cinco dos seis anagramas têm R vizinho de um P.",
+     "faz": "Conte",
+     "conta": "6 − 1 = 5",
+     "porque": "Cinco dos seis anagramas têm R vizinho de um P: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -811,7 +834,7 @@
     "C": "4 sai de olhar só o P solto, fora do bloco: PUCPR, PUCRP, PRPUC e RPPUC. Esquece RPUCP, em que o R toca o P de PUC.",
     "E": "6 é o total de anagramas com PUC junto; em PPUCR o R fica ao lado só do C."
    },
-   "armadilha": "Esquecer que o P que abre o bloco PUC também conta como 'uma letra P' vizinha do R.",
+   "armadilha": "Olhar só o P solto e esquecer o P que abre o bloco PUC dá 4 casos, alternativa C: em RPUCP o R fica colado ao P do bloco.",
    "alerta": "",
    "essencial": {
     "pede": "Entre os anagramas de PUCPR com PUC junto, quantos têm R ao lado de um P.",
@@ -827,11 +850,11 @@
   ],
   "quadro": [
    {
-    "linha": "[PUC], P, R → 3! = 6",
+    "linha": "[PUC], P, R: 3! = 6",
     "nota": "bloco e duas peças soltas"
    },
    {
-    "linha": "PPUCR → R ao lado de C",
+    "linha": "PPUCR: R só ao lado de C | os outros 5: R ao lado de P",
     "nota": "o único sem P vizinho"
    },
    {
@@ -849,7 +872,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb3d99098": {
   "n": "34",
@@ -894,25 +920,19 @@
     {
      "faz": "Monte uma equação por especialidade",
      "conta": "x + y = 24 | x + z = 20 | y + z = 16",
-     "porque": "Cada neurologista está numa dupla N–C ou N–I, então x + y conta os 24 neurologistas. O mesmo vale para Cardiologia e Infectologia.",
+     "porque": "Chame de x as duplas Neurologia–Cardiologia (N–C), de y as Neurologia–Infectologia (N–I) e de z as Cardiologia–Infectologia (C–I). Cada neurologista está numa dupla N–C ou N–I, então x + y = 24; o mesmo vale para Cardiologia e Infectologia.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as três e ache cada tipo",
-     "conta": "2(x + y + z) = 60 → x + y + z = 30 → z = 30 − 24 = 6 | y = 30 − 20 = 10 | x = 30 − 16 = 14",
-     "porque": "Somando, cada dupla aparece duas vezes. Tirando de 30 a soma de duas variáveis, sobra a terceira.",
+     "conta": "2(x + y + z) = 60 → x + y + z = 30 | z = 30 − 24 = 6 | y = 30 − 20 = 10 | x = 30 − 16 = 14",
+     "porque": "Somando as três, cada dupla aparece duas vezes (uma por pessoa dela). Tirando de 30 a soma de duas variáveis, sobra a terceira: y = 30 − (x + z).",
      "tipo": "calcular"
     },
     {
      "faz": "Divida as duplas N–I pelo total",
      "conta": "10/30 = 1/3",
-     "porque": "São 10 duplas favoráveis entre as 30 que podem ser sorteadas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1/3 → alternativa A",
-     "porque": "A probabilidade de a dupla sorteada ser de Infectologia e Neurologia é 1/3.",
+     "porque": "São y = 10 duplas N–I entre as 30 que podem ser sorteadas: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -924,7 +944,7 @@
     "D": "1/2 não confere: exigiria 15 duplas N–I; aí sobrariam 24 − 15 = 9 neurologistas e 16 − 15 = 1 infectologista para os cardiologistas, só 10 parceiros para 20 cardiologistas.",
     "E": "7/15 sai de usar as duplas Neurologia–Cardiologia: 14/30 = 7/15. Essas não têm infectologista."
    },
-   "armadilha": "O sorteio é entre as 30 duplas, não entre as 60 pessoas, e é preciso descobrir quantas duplas são de cada tipo antes de dividir.",
+   "armadilha": "Dividir as 10 duplas N–I pelas 60 pessoas, 10/60 = 1/6, leva à alternativa C: o sorteio é entre as 30 duplas.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de a dupla sorteada ser Infectologia–Neurologia.",
@@ -948,11 +968,11 @@
     "nota": "somar as três"
    },
    {
-    "linha": "y = 30 − (x + z) = 30 − 20 = 10",
-    "nota": "tirar a soma da Cardiologia"
+    "linha": "y = 30 − 20 = 10",
+    "nota": "duplas N–I"
    },
    {
-    "linha": "P = 10/30 = 1/3",
+    "linha": "10/30 = 1/3",
     "nota": "duplas N–I sobre o total de duplas"
    }
   ],
@@ -966,6 +986,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

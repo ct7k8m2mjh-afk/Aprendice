@@ -130,38 +130,38 @@
    "passos": [
     {
      "faz": "Teste x = 0",
-     "conta": "f(0) = 4 + log₂ 1 = 4 | g(0) = 28/7 = 4",
-     "porque": "No gráfico, um cruzamento está sobre o eixo y, em x = 0.",
+     "conta": "f(0) = 4 + log₂(0 + 1) = 4 + 0 = 4 | g(0) = (3 × 0 + 28)/7 = 28/7 = 4",
+     "porque": "As funções são f(x) = 4 + log₂(x + 1) e g(x) = (3x + 28)/7. No gráfico, um cruzamento fica sobre o eixo y, em x = 0; log₂ 1 = 0 porque 2⁰ = 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste x = 7",
      "conta": "f(7) = 4 + log₂ 8 = 7 | g(7) = (21 + 28)/7 = 49/7 = 7",
-     "porque": "x + 1 = 8 é potência de 2 e dá o outro cruzamento, à direita.",
+     "porque": "Os cruzamentos têm coordenadas inteiras, e f(x) só é inteiro quando log₂(x + 1) é inteiro, isto é, quando x + 1 é potência de 2 (2, 4, 8...). x = 1 dá f = 5 e g = 31/7; x = 3 dá f = 6 e g = 37/7; em x = 7, f = g = 7.",
      "tipo": "calcular"
     },
     {
-     "faz": "Leia no gráfico onde f está acima",
-     "conta": "entre x = 0 e x = 7, a curva fica acima da reta",
-     "porque": "Antes de 0 a curva despenca rumo à assíntota x = −1; depois de 7 a reta passa por cima.",
-     "tipo": "localizar"
+     "faz": "Confira um ponto entre os cruzamentos",
+     "conta": "f(3) = 4 + log₂ 4 = 6 | g(3) = (9 + 28)/7 = 37/7 ≈ 5,29",
+     "porque": "Num ponto entre os cruzamentos, f é maior: a curva fica acima da reta entre x = 0 e x = 7. Antes de 0 a curva despenca (desce sem limite perto de x = −1), e depois de 7 a reta passa por cima.",
+     "tipo": "comparar"
     },
     {
      "faz": "Escreva o conjunto",
-     "conta": "{x ∈ ℝ | 0 < x < 7} → alternativa B",
-     "porque": "A desigualdade é estrita, então 0 e 7 ficam de fora.",
+     "conta": "0 < x < 7",
+     "porque": "A desigualdade é estrita (>), então 0 e 7, onde f = g, ficam de fora: o conjunto é dos x reais com 0 < x < 7. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — {x ∈ ℝ | 0 < x < 7}",
    "checagem": "Teste um ponto do meio: x = 3 dá f(3) = 4 + log₂ 4 = 6 e g(3) = 37/7 ≈ 5,29; f > g. Um ponto fora: x = 15 dá f = 4 + 4 = 8 e g = 73/7 ≈ 10,43; f < g.",
    "erradas": {
-    "A": "x < 0 e x > 4 não confere: em x = 3 já vale f > g (6 > 37/7), e 3 não está nesse conjunto.",
+    "A": "x < 0 e x > 4 pega o lado de fora da região certa e ainda usa o 4, altura do cruzamento (0, 4), no lugar do x = 7. Em x = 3 já vale f > g (6 > 37/7), e 3 não está nesse conjunto.",
     "C": "x < 0 e x > 7 é a região oposta: ali a reta é que está acima da curva (em x = 15, 8 < 73/7).",
-    "D": "0 < x < 4 não confere: em x = 5, f = 4 + log₂ 6 ≈ 6,58 e g = 43/7 ≈ 6,14, f > g, e 5 fica fora.",
-    "E": "4 < x < 7 não confere: em x = 3, f > g, e 3 fica fora desse intervalo."
+    "D": "0 < x < 4 vem de tomar o 4, a altura do cruzamento (0, 4), como o x do segundo cruzamento. Mas em x = 4, f = 4 + log₂ 5 ≈ 6,32 e g = 40/7 ≈ 5,71: a curva ainda está acima, e o segundo cruzamento só vem em x = 7.",
+    "E": "4 < x < 7 usa o 4, a altura do cruzamento (0, 4), como ponta esquerda; mas esse cruzamento está em x = 0. Em x = 3, f = 6 e g = 37/7 ≈ 5,29: f > g, e 3 fica fora desse intervalo."
    },
-   "armadilha": "O segundo cruzamento é em x = 7, onde x + 1 = 8 é potência de 2, e não em x = 4.",
+   "armadilha": "Usar o 4 do primeiro cruzamento (0, 4) como se fosse o x do segundo e marcar 0 < x < 4, a alternativa D. O segundo cruzamento é (7, 7), onde x + 1 = 8 é potência de 2.",
    "alerta": "",
    "essencial": {
     "pede": "Para que x a curva 4 + log₂(x + 1) fica acima da reta (3x + 28)/7.",
@@ -177,20 +177,16 @@
   ],
   "quadro": [
    {
-    "linha": "f(0) = 4 + log₂ 1 = 4",
-    "nota": "x = 0"
-   },
-   {
-    "linha": "g(0) = 28/7 = 4",
+    "linha": "g(0) = (3 × 0 + 28)/7 = 28/7 = 4",
     "nota": "cruzamento (0, 4)"
    },
    {
-    "linha": "f(7) = 4 + log₂ 8 = 7",
-    "nota": "x = 7"
+    "linha": "g(7) = (21 + 28)/7 = 49/7 = 7",
+    "nota": "cruzamento (7, 7)"
    },
    {
-    "linha": "g(7) = 49/7 = 7",
-    "nota": "cruzamento (7, 7)"
+    "linha": "g(3) = (9 + 28)/7 = 37/7 ≈ 5,29",
+    "nota": "entre eles, f > g"
    },
    {
     "linha": "0 < x < 7",
@@ -207,7 +203,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6a0faed1": {
   "n": "18",
@@ -245,14 +244,14 @@
    "passos": [
     {
      "faz": "Ache o ângulo no vértice da esquerda",
-     "conta": "120° = 60° + 60° → 60° = 30° + 30°",
-     "porque": "A diagonal maior corta o ângulo de 120° do vértice da esquerda em dois de 60°; a diagonal menor fica no meio de um deles, a 30° da maior.",
+     "conta": "120°/2 = 60° | (180° − 120°)/2 = 30° | 60° − 30° = 30°",
+     "porque": "Cada ângulo interno do hexágono regular mede (6 − 2) × 180°/6 = 120°. A diagonal maior (a horizontal) passa pelo centro e é eixo de simetria, então divide o ângulo do vértice da esquerda ao meio: 60°. A diagonal menor fecha, com dois lados do hexágono, um triângulo isósceles com 120° no topo, então faz (180° − 120°)/2 = 30° com o lado; sobram 60° − 30° = 30° entre as duas diagonais.",
      "tipo": "localizar"
     },
     {
      "faz": "Feche o triângulo da esquerda",
      "conta": "x + 110° + 30° = 180° → x = 40°",
-     "porque": "No triângulo com o vértice da esquerda, o ângulo de 110° e o cruzamento, os três ângulos somam 180°.",
+     "porque": "Chame de x o ângulo no cruzamento com a diagonal horizontal, dentro do triângulo formado pelo vértice da esquerda, o ângulo de 110° e o cruzamento. Os três ângulos desse triângulo somam 180°.",
      "tipo": "calcular"
     },
     {
@@ -269,20 +268,20 @@
     },
     {
      "faz": "Some e marque",
-     "conta": "α + β = 80° + 140° = 220° → alternativa B",
-     "porque": "É a soma pedida.",
+     "conta": "α + β = 80° + 140° = 220°",
+     "porque": "É a soma pedida: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 220°",
    "checagem": "Pelo ângulo externo: β é externo ao triângulo da direita no cruzamento, então β = α + 60° = 80° + 60° = 140°, o mesmo valor.",
    "erradas": {
-    "A": "230° não confere: α + β = 300° − 2x, e 230° pediria x = 35°, o que só aconteceria se o ângulo marcado fosse 115°, não 110°.",
-    "C": "235° não confere: pediria x = 32,5° no cruzamento, o que exigiria um ângulo marcado de 117,5°, não 110°.",
-    "D": "225° não confere: pediria x = 37,5°, o que exigiria um ângulo marcado de 112,5°, não 110°.",
-    "E": "215° não confere: pediria x = 42,5°, o que exigiria um ângulo marcado de 107,5°, não 110°."
+    "A": "Toma o segmento como perpendicular ao lado, porque na figura parece: α = 90° e 90° + 140° = 230°. Nada garante o ângulo reto; pelo triângulo da direita, α = 180° − 60° − 40° = 80°.",
+    "C": "235° pediria α = 235° − 140° = 95°, mas no triângulo da direita α = 180° − 60° − 40° = 80°.",
+    "D": "225° pediria α = 225° − 140° = 85°, mas no triângulo da direita α = 180° − 60° − 40° = 80°.",
+    "E": "215° pediria α = 215° − 140° = 75°, mas no triângulo da direita α = 180° − 60° − 40° = 80°."
    },
-   "armadilha": "Usar 60° como ângulo entre as duas diagonais no vértice da esquerda: entre a menor e a maior são só 30°.",
+   "armadilha": "Achar que o segmento é perpendicular ao lado do hexágono, porque parece reto na figura: α = 90° e α + β = 90° + 140° = 230°, alternativa A. Nada garante o ângulo reto; pelo triângulo da direita, α = 180° − 60° − 40° = 80°.",
    "alerta": "",
    "essencial": {
     "pede": "A soma α + β dos ângulos marcados na figura do hexágono regular.",
@@ -298,8 +297,16 @@
   ],
   "quadro": [
    {
-    "linha": "120° = 60° + 60° → 60° = 30° + 30°",
-    "nota": "vértice da esquerda: 30° entre as diagonais"
+    "linha": "120°/2 = 60°",
+    "nota": "a diagonal maior divide o ângulo ao meio"
+   },
+   {
+    "linha": "(180° − 120°)/2 = 30°",
+    "nota": "triângulo isósceles da diagonal menor"
+   },
+   {
+    "linha": "60° − 30° = 30°",
+    "nota": "ângulo entre as diagonais"
    },
    {
     "linha": "x + 110° + 30° = 180° → x = 40°",
@@ -328,7 +335,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdf9159c6": {
   "n": "17",
@@ -344,7 +354,7 @@
     "texto": "No trapézio retângulo da figura, o ângulo em D é reto: o triângulo ACD é retângulo em D, com hipotenusa AC. Ele dá o lado CD, que é a altura do trapézio. Essa mesma altura é o cateto oposto ao ângulo de 60° no triângulo que tem AB como hipotenusa.",
     "formulas": [
      "AC² = AD² + CD²",
-     "sen 60° = altura ÷ AB",
+     "sen 60° = altura/AB",
      "sen 60° = √3/2"
     ],
     "simbolos": [
@@ -363,25 +373,19 @@
     {
      "faz": "Ache a altura pelo triângulo ACD",
      "conta": "(2√13)² = 6² + CD² → 52 = 36 + CD² → CD² = 16 → CD = 4",
-     "porque": "Em D o ângulo é reto, então Pitágoras vale; (2√13)² = 4 × 13 = 52.",
+     "porque": "A figura dá AD = 6 cm e o enunciado, a diagonal AC = 2√13 cm. No trapézio retângulo o ângulo em D é reto, então no triângulo ACD vale Pitágoras: AC² = AD² + CD² (hipotenusa² = soma dos quadrados dos catetos). (2√13)² = 4 × 13 = 52. CD é a altura do trapézio.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a altura no ângulo de 60°",
-     "conta": "sen 60° = 4/AB → √3/2 = 4/AB → √3 · AB = 8",
-     "porque": "Baixando a altura de B até AD, forma-se um triângulo retângulo com hipotenusa AB e cateto oposto ao 60° igual a CD = 4.",
+     "conta": "sen 60° = 4/AB → √3/2 = 4/AB → √3 × AB = 8",
+     "porque": "Baixe a altura de B até AD: forma-se um triângulo retângulo com hipotenusa AB e cateto oposto ao 60° igual à altura CD = 4. Seno = cateto oposto/hipotenusa, com sen 60° = √3/2; na multiplicação cruzada, √3 × AB = 2 × 4 = 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole AB e racionalize",
      "conta": "AB = 8/√3 → AB = (8√3)/3",
-     "porque": "Multiplicando em cima e embaixo por √3, a raiz sai do denominador, como estão as alternativas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "AB = (8√3)/3 cm → alternativa D",
-     "porque": "A pergunta é o lado AB, a hipotenusa do triângulo de 60°.",
+     "porque": "O √3 passa dividindo; multiplicando em cima e embaixo por √3, a raiz sai do denominador, como nas alternativas. AB = (8√3)/3 cm, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -390,14 +394,14 @@
    "erradas": {
     "A": "(9√3)/2 ≈ 7,79 cm não confere: com esse AB a altura seria (9√3)/2 × √3/2 = 6,75 cm, e não 4 cm.",
     "B": "(5√3)/2 ≈ 4,33 cm não confere: daria altura (5√3)/2 × √3/2 = 3,75 cm, e não 4 cm.",
-    "C": "(4√3)/3 ≈ 2,31 cm não confere: daria altura 2 cm, metade dos 4 cm. É a projeção de AB sobre AD, não o lado AB.",
+    "C": "(4√3)/3 sai de usar a tangente no lugar do seno: tg 60° = 4/AB dá AB = 4/√3 = (4√3)/3, que é a projeção de AB sobre AD, e não AB. Com a hipotenusa entra o seno: AB = 4/(√3/2) = (8√3)/3.",
     "E": "(6√3)/3 = 2√3 ≈ 3,46 cm não confere: daria altura 2√3 × √3/2 = 3 cm, e não 4 cm."
    },
-   "armadilha": "Tentar usar o 60° no triângulo ACD: o ângulo de 60° está em A, mas no lado AB, e não na diagonal AC.",
+   "armadilha": "Usar a tangente no lugar do seno: tg 60° = 4/AB daria AB = 4/√3 = (4√3)/3, alternativa C. AB é a hipotenusa do triângulo de 60°, e a razão com a hipotenusa é o seno: AB = 4/sen 60° = (8√3)/3.",
    "alerta": "",
    "essencial": {
     "pede": "A medida do lado AB do trapézio.",
-    "chave": "Pitágoras em ACD dá a altura 4; sen 60° = 4/AB dá AB = (8√3)/3.",
+    "chave": "Pitágoras em ACD dá a altura 4, e sen 60° = 4/AB dá AB = (8√3)/3.",
     "cuidado": "(2√13)² é 52, e a altura é o cateto oposto ao 60°."
    }
   },
@@ -413,15 +417,15 @@
     "nota": "Pitágoras no triângulo ACD"
    },
    {
-    "linha": "52 = 36 + CD² → CD² = 16 → CD = 4",
-    "nota": "36 passou subtraindo"
+    "linha": "CD = 4",
+    "nota": "altura do trapézio"
    },
    {
-    "linha": "sen 60° = 4/AB → √3/2 = 4/AB",
+    "linha": "sen 60° = 4/AB",
     "nota": "altura oposta ao 60°"
    },
    {
-    "linha": "√3 · AB = 8 → AB = 8/√3",
+    "linha": "√3 × AB = 8",
     "nota": "multiplicação cruzada"
    },
    {
@@ -439,7 +443,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc278a793": {
   "n": "19",
@@ -454,7 +461,7 @@
    "antes": {
     "texto": "Volume equivalente a 12 blocos iguais quer dizer que cada bloco pequeno tem 1/12 do volume grande. Com o volume pqr e uma face pq = 20, a terceira dimensão sai de uma divisão. A área total 2(pq + pr + qr) dá então a soma p + q.",
     "formulas": [
-     "volume = p·q·r",
+     "volume = p × q × r",
      "área total = 2(pq + pr + qr)"
     ],
     "simbolos": [
@@ -476,48 +483,42 @@
    "passos": [
     {
      "faz": "Ache o volume de cada bloco menor",
-     "conta": "4 × 6 × 10 = 240 → 240/12 = 20 cm³",
-     "porque": "Os 12 blocos idênticos juntos têm o volume do grande, então cada um tem um doze avos dele.",
+     "conta": "4 × 6 × 10 = 240 cm³ | 240/12 = 20 cm³",
+     "porque": "Volume do paralelepípedo = produto das três dimensões. Os 12 blocos idênticos juntos têm o volume do grande, então cada um tem 1/12 dele.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a face de 20 cm²",
-     "conta": "pqr = 20 e pq = 20 → r = 20/20 = 1",
-     "porque": "Chame de pq a face de 20 cm². O volume é essa face vezes a terceira dimensão, então r = 1 cm.",
+     "conta": "pq × r = 20 → 20r = 20 → r = 1 cm",
+     "porque": "Chame de pq a face de 20 cm². O volume pqr de cada bloco é essa face vezes a terceira dimensão r: troque pq por 20.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a área total",
-     "conta": "2(20 + r(p + q)) = 58 → 20 + (p + q) = 29 → p + q = 9",
-     "porque": "Com r = 1, pr + qr = p + q. O 2 passa dividindo (58/2 = 29) e o 20 passa subtraindo.",
+     "conta": "2 × (pq + pr + qr) = 58 → 2 × (20 + p + q) = 58 → 20 + p + q = 29 → p + q = 9",
+     "porque": "Área total do paralelepípedo = 2 × (pq + pr + qr): três pares de faces iguais. Com pq = 20 e r = 1, pr + qr = p + q. O 2 passa dividindo (58/2 = 29) e o 20 passa subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as três dimensões",
-     "conta": "p + q + r = 9 + 1 = 10",
-     "porque": "Já temos p + q e r; não é preciso achar p e q separados.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "p + q + r = 10 cm → alternativa E",
-     "porque": "A pergunta é a soma das três dimensões de cada bloco menor.",
+     "conta": "p + q + r = 9 + 1 = 10 cm",
+     "porque": "Já temos p + q e r; não é preciso achar p e q separados. A soma é 10 cm, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 10 cm",
    "checagem": "p + q = 9 e pq = 20 dão p = 4 e q = 5 (4 + 5 = 9, 4 × 5 = 20). Bloco 4 × 5 × 1: volume 20 cm³ e área 2(20 + 4 + 5) = 58 cm². Fecha com os dois dados.",
    "erradas": {
-    "A": "12 cm não confere: com r = 1, p + q seria 11, e a área ficaria 2(20 + 11) = 62 cm², não 58.",
+    "A": "12 cm sai de usar o volume do bloco grande, 240 cm³, como o de cada bloco menor: com a face de 20 cm², r = 240/20 = 12, e isso é só r. Cada bloco tem 240/12 = 20 cm³, então r = 1 e p + q + r = 10.",
     "B": "16 cm não confere: p + q seria 15, e a área ficaria 2(20 + 15) = 70 cm², não 58.",
     "C": "14 cm não confere: p + q seria 13, e a área ficaria 2(20 + 13) = 66 cm², não 58.",
     "D": "18 cm não confere: p + q seria 17, e a área ficaria 2(20 + 17) = 74 cm², não 58."
    },
-   "armadilha": "Usar o volume do bloco grande (240 cm³) como se fosse o de cada bloco menor, esquecendo de dividir por 12.",
+   "armadilha": "Usar o volume do bloco grande, 240 cm³, como se fosse o de cada bloco menor: com a face de 20 cm², sai r = 240/20 = 12 cm, e quem para aí marca a alternativa A, 12 cm. Cada bloco tem 240/12 = 20 cm³, então r = 1 cm e a soma é 10 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A soma p + q + r das dimensões de cada bloco menor.",
-    "chave": "pqr = 240/12 = 20 e pq = 20 dão r = 1; 2(20 + p + q) = 58 dá p + q = 9; soma 10 cm.",
+    "chave": "pqr = 240/12 = 20 e pq = 20, então r = 1 | 2 × (20 + p + q) = 58, então p + q = 9 | soma 9 + 1 = 10 cm.",
     "cuidado": "O volume de cada bloco é 1/12 do grande."
    }
   },
@@ -529,27 +530,19 @@
   ],
   "quadro": [
    {
-    "linha": "4 × 6 × 10 = 240 cm³",
-    "nota": "volume do bloco grande"
+    "linha": "4 × 6 × 10 = 240 cm³ | 240/12 = 20 cm³",
+    "nota": "volume de cada bloco menor"
    },
    {
-    "linha": "pqr = 240/12 = 20",
-    "nota": "cada bloco menor"
-   },
-   {
-    "linha": "pq = 20 → r = 20/20 = 1",
+    "linha": "pq × r = 20 → 20r = 20 → r = 1 cm",
     "nota": "face de 20 cm²"
    },
    {
-    "linha": "2(20 + p + q) = 58 → 20 + p + q = 29",
-    "nota": "área total; divide por 2"
+    "linha": "2 × (pq + pr + qr) = 58 → 2 × (20 + p + q) = 58 → 20 + p + q = 29 → p + q = 9",
+    "nota": "área total"
    },
    {
-    "linha": "p + q = 9",
-    "nota": "20 passa subtraindo"
-   },
-   {
-    "linha": "p + q + r = 9 + 1 = 10",
+    "linha": "p + q + r = 9 + 1 = 10 cm",
     "nota": "soma pedida"
    }
   ],
@@ -563,7 +556,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf81f05a9": {
   "n": "15",
@@ -612,7 +608,7 @@
     },
     {
      "faz": "Escreva a reta CD por D",
-     "conta": "y − 6 = −1 · (x − 2) → y = −x + 8",
+     "conta": "y − 6 = −1 × (x − 2) → y = −x + 8",
      "porque": "Ponto D e inclinação −1 determinam a reta.",
      "tipo": "calcular"
     },
@@ -631,7 +627,7 @@
     "D": "11 é a ordenada do vértice C = (−3, 11), não a abscissa do corte. Na reta CD, x = 11 dá y = −3.",
     "E": "12 não confere: na reta CD, y = −x + 8, o ponto de abscissa 12 tem y = −4, e não 0."
    },
-   "armadilha": "A reta CD tem a inclinação de AB (lados opostos são paralelos); sem enxergar isso, é preciso achar C antes, o que dá mais trabalho e mais chance de erro.",
+   "armadilha": "Achar C = (−3, 11) e responder 11, a ordenada de C, alternativa D: a pergunta é a abscissa do ponto em que a reta CD corta o eixo x, onde y = 0.",
    "alerta": "",
    "essencial": {
     "pede": "A abscissa do ponto onde a reta CD corta o eixo x.",
@@ -678,7 +674,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd0e11906": {
   "n": "13",
@@ -711,13 +710,13 @@
    "passos": [
     {
      "faz": "Conte as opções do 1º lance",
-     "conta": "8 peças × 2 avanços = 16",
-     "porque": "Qualquer peça pode ser a primeira a se mexer, e no primeiro movimento ela escolhe avançar uma ou duas casas.",
+     "conta": "8 × 2 = 16",
+     "porque": "Qualquer uma das 8 peças pode ser a primeira a se mexer, e no primeiro movimento ela escolhe avançar uma ou duas casas: 2 opções por peça.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as opções do 2º lance",
-     "conta": "mesma peça: 1 | outra peça: 7 × 2 = 14 → 1 + 14 = 15",
+     "conta": "mesma peça: 1 | outra peça: 7 × 2 = 14\n1 + 14 = 15",
      "porque": "A peça que já se mexeu só anda uma casa; cada uma das outras 7 ainda está no primeiro movimento e tem duas opções. Os dois casos se excluem, então se somam.",
      "tipo": "calcular"
     },
@@ -730,25 +729,19 @@
     {
      "faz": "Junte os dois jogadores",
      "conta": "240 × 240 = 57 600",
-     "porque": "O outro jogador tem as mesmas regras e as mesmas 240 sequências, e cada sequência de um combina com cada sequência do outro.",
+     "porque": "O outro jogador tem as mesmas regras e as mesmas 240 sequências, e cada sequência de um combina com cada sequência do outro. São 57 600 sequências: alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o total à alternativa",
-     "conta": "57 600 sequências → alternativa A",
-     "porque": "É o número de sequências dos dois primeiros lances de cada jogador, que é o pedido.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 57 600 sequências",
    "checagem": "Teste o modelo na figura 2: lá cada jogador mexeu duas peças das pontas, cada uma avançando duas casas de uma vez. A única escolha é a ordem das duas peças: 2 ordens para as brancas × 2 para as pretas = 4 sequências, exatamente as 4 que o enunciado diz.",
    "erradas": {
-    "B": "53 760 não confere: 53 760 não é o quadrado de nenhum número inteiro (231² = 53 361 e 232² = 53 824), mas os dois jogadores têm as mesmas regras, então o total é um número de opções ao quadrado.",
+    "B": "53 760 sai de, no 2º lance de um dos jogadores, contar só as outras peças (7 × 2 = 14) e esquecer que a peça já mexida pode andar mais uma casa: 240 × (16 × 14) = 240 × 224 = 53 760. Nos dois jogadores o 2º lance tem 1 + 14 = 15 opções.",
     "C": "43 680 sai de tratar os 4 lances como escolhas sem repetição entre as 16 opções: 16 × 15 × 14 × 13 = 43 680. Cada jogador tem as suas próprias 16 opções, e o 2º lance segue a regra da peça já mexida.",
-    "D": "60 436 não confere: não é o quadrado de nenhum número inteiro (245² = 60 025 e 246² = 60 516), e o total, com regras iguais para os dois jogadores, tem de ser um quadrado.",
+    "D": "60 436 não confere: nenhuma contagem dos lances chega a esse valor. O engano que chega perto é dar 16 opções a todos os lances (65 536, alternativa E). O teste que derruba: com as mesmas regras para os dois jogadores, o total é um número ao quadrado (240 × 240), e 60 436 não é quadrado (245² = 60 025 e 246² = 60 516).",
     "E": "65 536 sai de dar 16 opções a cada um dos 4 lances: 16 × 16 × 16 × 16 = 65 536. Esquece que a peça que já andou só pode avançar uma casa: no 2º lance são 15 opções, não 16."
    },
-   "armadilha": "No 2º lance a peça que já se moveu tem uma opção só, e não duas: quem dá 16 opções de novo chega a 65 536.",
+   "armadilha": "No 2º lance a peça que já se mexeu só anda uma casa. Quem dá de novo 16 opções a cada lance faz 16 × 16 × 16 × 16 = 65 536, a alternativa E; são 16 × 15 = 240 por jogador.",
    "alerta": "Pela figura 1, as peças começam nas fileiras 1 e 8. Em dois lances, uma peça avança no máximo três casas (até a fileira 4 de um lado e a 5 do outro), então nenhuma peça chega a bloquear outra e a regra de bloqueio não muda a conta.",
    "essencial": {
     "pede": "O número de sequências diferentes nos dois primeiros lances de cada jogador.",
@@ -764,12 +757,12 @@
   ],
   "quadro": [
    {
-    "linha": "1º lance: 8 × 2 = 16",
-    "nota": "8 peças, cada uma anda 1 ou 2 casas"
+    "linha": "8 × 2 = 16",
+    "nota": "1º lance: 8 peças, cada uma anda 1 ou 2 casas"
    },
    {
-    "linha": "2º lance: 1 + 7 × 2 = 15",
-    "nota": "mesma peça anda 1; outra peça anda 1 ou 2"
+    "linha": "1 + 14 = 15",
+    "nota": "2º lance: mesma peça anda 1; outra peça anda 1 ou 2"
    },
    {
     "linha": "16 × 15 = 240",
@@ -790,7 +783,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pab2325ac": {
   "n": "20",
@@ -928,7 +924,7 @@
     {
      "faz": "Monte uma equação por ano",
      "conta": "1.º: x + y = 53 | 2.º: x + z = 37 | 3.º: y + z = 30",
-     "porque": "Cada aluno do 1.º ano está em uma dupla do tipo x ou do tipo y; o mesmo raciocínio vale para o 2.º e o 3.º ano.",
+     "porque": "Chame de x as duplas 1.º–2.º ano, de y as 1.º–3.º e de z as 2.º–3.º. Cada aluno do 1.º ano está numa dupla x ou y, então x + y = 53; o mesmo vale para o 2.º e o 3.º ano.",
      "tipo": "calcular"
     },
     {
@@ -946,25 +942,19 @@
     {
      "faz": "Divida pelo total de duplas",
      "conta": "30/60 = 1/2",
-     "porque": "Uma das 60 duplas é escolhida ao acaso, e 30 delas são do tipo pedido.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "1/2 → alternativa C",
-     "porque": "A pergunta é a chance de a dupla ter um aluno do 1.º e um do 2.º ano.",
+     "porque": "Uma das 60 duplas é escolhida ao acaso, e 30 delas têm um aluno do 1.º e um do 2.º ano: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1/2",
    "checagem": "Resolva o sistema inteiro e substitua: x = 30, y = 60 − 37 = 23, z = 60 − 53 = 7. Então x + y = 53, x + z = 37 e y + z = 30, como no enunciado, e todos os valores são positivos.",
    "erradas": {
-    "A": "2/3 não confere: seriam 2/3 · 60 = 40 duplas do 1.º com o 2.º; aí o 2.º ano teria só 37 − 40 = −3 alunos para o 3.º, impossível.",
+    "A": "2/3 não confere: seriam 2/3 × 60 = 40 duplas do 1.º com o 2.º; aí o 2.º ano teria 37 − 40 = −3 alunos para o 3.º, impossível.",
     "B": "3/4 sai de contar alunos em vez de duplas: (53 + 37)/120 = 90/120 = 3/4 é a fração de alunos do 1.º ou do 2.º ano.",
     "D": "4/5 não confere: seriam 48 duplas do 1.º com o 2.º, mais que os 37 alunos do 2.º ano.",
     "E": "1/3 sai de supor que os três tipos de dupla são igualmente prováveis: 1 tipo em 3. A quantidade de duplas de cada tipo é diferente (30, 23 e 7)."
    },
-   "armadilha": "Achar que os três tipos de dupla têm a mesma chance (1/3): o número de duplas de cada tipo depende do tamanho das turmas.",
+   "armadilha": "Achar que os três tipos de dupla têm a mesma chance, 1/3, leva à alternativa E: são 30, 23 e 7 duplas.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de uma dupla sorteada ter um aluno do 1.º e um do 2.º ano.",
@@ -980,15 +970,15 @@
   ],
   "quadro": [
    {
-    "linha": "x + y = 53 | x + z = 37 | y + z = 30",
+    "linha": "1.º: x + y = 53 | 2.º: x + z = 37 | 3.º: y + z = 30",
     "nota": "uma equação por ano"
    },
    {
-    "linha": "2(x + y + z) = 120 → x + y + z = 60",
+    "linha": "2x + 2y + 2z = 120 → x + y + z = 60",
     "nota": "soma das três, divide por 2"
    },
    {
-    "linha": "x = 60 − 30 = 30",
+    "linha": "x = 60 − (y + z) = 60 − 30 = 30",
     "nota": "tira as duplas com aluno do 3.º ano"
    },
    {
@@ -1006,7 +996,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2f2866f8": {
   "n": "12",
@@ -1019,10 +1012,10 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Com raiz m tripla e n dupla, o produto das cinco raízes é m·m·m·n·n = m³·n². Igualado a 1 372, a fatoração em primos mostra de cara quem é o cubo e quem é o quadrado. O sinal de n vem da condição n < 0.",
+    "texto": "Com raiz m tripla e n dupla, o produto das cinco raízes é m × m × m × n × n = m³ × n². Igualado a 1 372, a fatoração em primos mostra de cara quem é o cubo e quem é o quadrado. O sinal de n vem da condição n < 0.",
     "formulas": [
-     "produto das raízes = m³·n²",
-     "1 372 = 2²·7³"
+     "produto das raízes = m³ × n²",
+     "1 372 = 2² × 7³"
     ],
     "simbolos": [
      [
@@ -1030,76 +1023,76 @@
       "quantas vezes a raiz se repete"
      ],
      [
-      "m³·n²",
+      "m³ × n²",
       "m três vezes e n duas vezes no produto"
      ]
     ]
    },
-   "pista": "Fatore 1 372 em primos e compare com m³·n².",
+   "pista": "Fatore 1 372 em primos e compare com m³ × n².",
    "passos": [
     {
      "faz": "Escreva o produto das raízes",
-     "conta": "m·m·m·n·n = m³·n² = 1 372",
-     "porque": "Raiz de multiplicidade 3 entra três vezes no produto; a de multiplicidade 2, duas vezes.",
+     "conta": "m × m × m × n × n = 1 372 → m³ × n² = 1 372",
+     "porque": "O enunciado dá o produto das cinco raízes. Multiplicidade é quantas vezes a raiz se repete: m entra três vezes no produto, n duas.",
      "tipo": "calcular"
     },
     {
      "faz": "Fatore 1 372",
-     "conta": "1 372 → 2·686 → 2·2·343 → 2²·7³",
-     "porque": "343 = 7·7·7: aparece um cubo perfeito e um quadrado perfeito.",
+     "conta": "1 372 → 2 × 686 → 2 × 2 × 343 → 2² × 7³",
+     "porque": "Fatore em primos: 1 372 dividido por 2 dá 686, de novo por 2 dá 343, e 343 = 7 × 7 × 7. Fica um primo ao cubo (7³) e um ao quadrado (2²).",
      "tipo": "calcular"
     },
     {
      "faz": "Identifique m e n",
      "conta": "m³ = 7³ → m = 7 | n² = 2² → n = −2",
-     "porque": "m > 0 dá m = 7; n² = 4 com n < 0 dá n = −2.",
+     "porque": "Compare m³ × n² com 7³ × 2²: o expoente 3 é de m, o 2 é de n. m > 0 dá m = 7; n² = 4 vale para n = 2 ou n = −2, e n < 0 escolhe −2.",
      "tipo": "localizar"
     },
     {
      "faz": "Some",
-     "conta": "m + n = 7 + (−2) = 5",
-     "porque": "É o que se pede.",
+     "conta": "m + n = 7 + (−2) → 5",
+     "porque": "É o que se pede: 5, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — m + n = 5",
-   "checagem": "Reconstrua o produto: 7³·(−2)² = 343·4 = 1 372. Não há outra opção inteira: com m = 1 ou m = 2, n² seria 1 372 ou 171,5, que não são quadrados perfeitos.",
+   "checagem": "Reconstrua o produto: 7³ × (−2)² = 343 × 4 = 1 372. Não há outra opção inteira: com m = 1 ou m = 2, n² seria 1 372 ou 171,5, que não são quadrados perfeitos.",
    "erradas": {
-    "A": "A sai de responder só m = 7, esquecendo de somar n = −2.",
-    "C": "C sai de trocar os sinais: m = −7 e n = 2, que fere m > 0 e n < 0.",
-    "D": "D não confere: com m = 7 e n = −2 (únicos inteiros com m³·n² = 1 372, m > 0, n < 0), m + n = 5, e não −7.",
-    "E": "E sai de tomar n = −4 a partir do 2² (confundindo n com n²): 7 + (−4) = 3."
+    "A": "7 é só o valor de m: faltou somar n = −2.",
+    "C": "Trocar os sinais, m = −7 e n = 2, dá −7 + 2 = −5. Mas o enunciado exige m > 0 e n < 0, e com m = −7 o produto seria −1 372.",
+    "D": "−7 não confere: m³ × n² = 1 372 com m > 0 e n < 0 só fecha com m = 7 e n = −2, e 7 + (−2) = 5.",
+    "E": "Tomar n = −4, confundindo n com n² = 4: 7 + (−4) = 3. O 4 da fatoração é n², então n = −2."
    },
-   "armadilha": "O 4 da fatoração é n², não n: a raiz dupla é −2.",
+   "armadilha": "O 4 da fatoração é n², não n: tomar n = −4 dá 7 + (−4) = 3, alternativa E. A raiz dupla é −2.",
    "alerta": "",
    "essencial": {
-    "pede": "m + n, sabendo que m³·n² = 1 372, m > 0 e n < 0.",
-    "chave": "1 372 = 7³·2², logo m = 7 e n = −2.",
+    "pede": "m + n, sabendo que m³ × n² = 1 372, m > 0 e n < 0.",
+    "chave": "1 372 = 7³ × 2², logo m = 7 e n = −2.",
     "cuidado": "Use a multiplicidade como expoente e tire o sinal de n da condição n < 0."
    }
   },
   "caminhos": [
    {
     "nome": "teste das alternativas",
-    "ideia": "Para cada m + n possível com m > 0 e n < 0, teste m³·n² = 1 372: só 7 e −2 fecham."
+    "ideia": "Para cada m + n possível com m > 0 e n < 0, teste m³ × n² = 1 372: só 7 e −2 fecham."
    }
   ],
   "quadro": [
    {
-    "linha": "m³·n² = 1 372",
-    "nota": "produto das cinco raízes"
+    "linha": "m × m × m × n × n = 1 372 → m³ × n² = 1 372",
+    "nota": "Escreva o produto das raízes"
    },
    {
-    "linha": "1 372 = 2²·7³",
-    "nota": "fatoração em primos"
+    "linha": "1 372 → 2 × 686 → 2 × 2 × 343 → 2² × 7³",
+    "nota": "Fatore 1 372"
    },
    {
-    "linha": "m = 7 ; n² = 4 → n = −2",
-    "nota": "m > 0 e n < 0"
+    "linha": "m³ = 7³ → m = 7 | n² = 2² → n = −2",
+    "nota": "Identifique m e n"
    },
    {
-    "linha": "m + n = 7 − 2 = 5",
-    "nota": "o pedido"
+    "linha": "m + n = 7 + (−2) → 5",
+    "nota": "Some"
    }
   ],
   "visual": null,
@@ -1112,6 +1105,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

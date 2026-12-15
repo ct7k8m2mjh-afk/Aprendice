@@ -214,57 +214,62 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "O preço médio é a soma de (preço · fração vendida). As frações já estão em porcentagem: 30%, 45%, 20% e 5%. O total de 200 itens não muda a média.",
+    "texto": "O preço médio é a média dos preços ponderada pelas quantidades: soma de preço × fração vendida. As frações vêm em porcentagem: 30 %, 45 %, 20 % e 5 %. O total de 200 itens não muda a média.",
     "formulas": [
-     "média = Σ preço · fração"
+     "preço médio = soma de preço × fração vendida"
     ],
     "simbolos": []
    },
    "pista": "Que produto pesa mais na média?",
    "passos": [
     {
-     "faz": "Produtos",
-     "conta": "0,30 · 5 + 0,45 · 8 + 0,20 · 10 + 0,05 · 12",
-     "porque": "Pesos.",
+     "faz": "Monte a média ponderada pelas quantidades",
+     "conta": "0,30 × 5 + 0,45 × 8 + 0,20 × 10 + 0,05 × 12",
+     "porque": "O preço médio é o total arrecadado dividido pelo número de itens. Como as quantidades vêm em porcentagem do total (quadro), cada preço pesa a fração dos itens vendida: R$ 5,00 com 30 % = 0,30, R$ 8,00 com 45 %, R$ 10,00 com 20 % e R$ 12,00 com 5 %. Os 200 itens não mudam a média: as frações são as mesmas para qualquer total.",
      "tipo": "calcular"
     },
     {
-     "faz": "Somar",
-     "conta": "1,50 + 3,60 + 2,00 + 0,60 = 7,70 → alternativa A",
-     "porque": "Preço médio.",
+     "faz": "Multiplique e some",
+     "conta": "1,50 + 3,60 + 2,00 + 0,60 = 7,70",
+     "porque": "0,30 × 5 = 1,50, 0,45 × 8 = 3,60, 0,20 × 10 = 2,00 e 0,05 × 12 = 0,60; a soma é o preço médio.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ligue à alternativa",
+     "porque": "O preço médio é R$ 7,70. Alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 7,70",
-   "checagem": "Com os 200 itens: 60 · 5 + 90 · 8 + 40 · 10 + 10 · 12 = 300 + 720 + 400 + 120 = 1 540; 1 540 ÷ 200 = 7,70. Confere.",
+   "checagem": "Com os 200 itens: 60 × 5 + 90 × 8 + 40 × 10 + 10 × 12 = 300 + 720 + 400 + 120 = 1 540 | 1 540/200 = 7,70. Confere.",
    "erradas": {
-    "B": "8,20 · 200 = 1 640, mas a receita é 1 540.",
-    "C": "8,75 é a média simples dos quatro preços (35/4), sem os pesos.",
-    "D": "9,20 · 200 = 1 840, mas a receita é 1 540.",
-    "E": "15,40 = 1 540 ÷ 100: dividiu a receita por 100 em vez de 200."
+    "B": "8,20 não confere: 8,20 × 200 = 1 640 reais, mas a receita dos 200 itens é 60 × 5 + 90 × 8 + 40 × 10 + 10 × 12 = 1 540 reais, e 1 540/200 = 7,70.",
+    "C": "8,75 é a média simples dos quatro preços, (5 + 8 + 10 + 12)/4, sem pesar pelas quantidades vendidas.",
+    "D": "9,20 não confere: 9,20 × 200 = 1 840 reais, mas a receita dos 200 itens é 1 540 reais, e 1 540/200 = 7,70.",
+    "E": "15,40 = 1 540/100: sai de dividir a receita dos 200 itens por 100 em vez de 200."
    },
-   "armadilha": "Fazer a média simples dos preços (8,75), sem considerar as quantidades.",
+   "armadilha": "Fazer a média simples dos quatro preços, (5 + 8 + 10 + 12)/4 = 8,75, alternativa C: ela ignora que o produto de R$ 5,00 vendeu 30 % e o de R$ 12,00 só 5 %.",
    "alerta": "",
    "essencial": {
-    "pede": "Preço médio.",
-    "chave": "Σ preço · fração = 7,70.",
-    "cuidado": "Média ponderada."
+    "pede": "O preço médio dos itens vendidos.",
+    "chave": "Média ponderada pelas porcentagens: 0,30 × 5 + 0,45 × 8 + 0,20 × 10 + 0,05 × 12 = 7,70.",
+    "cuidado": "A média simples dos preços dá 8,75 e ignora as quantidades."
    }
   },
   "caminhos": [
    {
     "nome": "desvios a partir de 8",
-    "ideia": "Partindo de 8 (o mais vendido): desvios −3 · 0,30 + 0 + 2 · 0,20 + 4 · 0,05 = −0,3; 8 − 0,3 = 7,70."
+    "ideia": "Partindo de 8: (−3) × 0,30 + 0 × 0,45 + 2 × 0,20 + 4 × 0,05 = −0,3 | 8 − 0,3 = 7,70"
    }
   ],
   "quadro": [
    {
-    "linha": "1,50 + 3,60 + 2,00 + 0,60",
-    "nota": "parcelas"
+    "linha": "0,30 × 5 + 0,45 × 8 + 0,20 × 10 + 0,05 × 12",
+    "nota": "preço × fração vendida"
    },
    {
-    "linha": "7,70",
-    "nota": "resposta"
+    "linha": "1,50 + 3,60 + 2,00 + 0,60 = 7,70",
+    "nota": "preço médio"
    }
   ],
   "visual": null,
@@ -277,7 +282,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0049"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P249e2de7": {
   "n": "15",
@@ -315,38 +323,32 @@
     },
     {
      "faz": "Calcule o galho da chuva",
-     "conta": "7/10 · 6/10 = 42/100",
+     "conta": "7/10 × 6/10 = 42/100",
      "porque": "Chover e ele se atrasar: multiplica-se a chance de chuva pela de atraso na chuva.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o galho sem chuva",
-     "conta": "3/10 · 2/10 = 6/100",
+     "conta": "3/10 × 2/10 = 6/100",
      "porque": "Não chover e ele se atrasar: 30% dos dias com 20% de atraso.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os dois galhos",
      "conta": "42/100 + 6/100 = 48/100 = 12/25",
-     "porque": "Os dois caminhos levam ao atraso e não acontecem juntos; 48/100 simplifica por 4.",
+     "porque": "Os dois caminhos levam ao atraso e não acontecem juntos; 48/100 simplifica por 4. A chance de atraso é 12/25, ou 48%: alternativa C.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "12/25 → alternativa C",
-     "porque": "A probabilidade de ele chegar atrasado é 12/25, ou 48%.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 12/25",
    "checagem": "Num período de 100 dias: 70 chuvosos com 60% de atraso dão 42 atrasos; 30 secos com 20% dão 6 atrasos. São 48 atrasos em 100 dias, 48/100 = 12/25.",
    "erradas": {
-    "A": "51/100 não confere: P = 20% + 40% · P(chuva); para dar 51/100 a chuva teria de ser 31/40 = 77,5%, não 70%.",
-    "B": "1/2 não confere: P = 20% + 40% · P(chuva); para dar 1/2 a chuva teria de ser 75%, não 70%.",
-    "D": "21/50 sai de parar no galho da chuva: 7/10 · 6/10 = 42/100 = 21/50. Faltou somar os 6/100 dos dias sem chuva.",
-    "E": "14/25 sai de usar 70% nos dois galhos: 7/10 · 6/10 + 7/10 · 2/10 = 56/100 = 14/25. O dia sem chuva tem chance de 30%."
+    "A": "51/100 sai de usar no dia sem chuva a chance de não chover (3/10) no lugar da de atraso: 7/10 × 6/10 + 3/10 × 3/10 = 42/100 + 9/100 = 51/100. Sem chuva, o atraso é 20%: 3/10 × 2/10 = 6/100.",
+    "B": "1/2 sai de pesar o dia sem chuva com 4/10 (1 − 6/10, o complemento do atraso na chuva) em vez de 3/10: 7/10 × 6/10 + 4/10 × 2/10 = 42/100 + 8/100 = 1/2. A chance de não chover é 1 − 7/10 = 3/10.",
+    "D": "21/50 sai de parar no galho da chuva: 7/10 × 6/10 = 42/100 = 21/50. Faltou somar os 6/100 dos dias sem chuva.",
+    "E": "14/25 sai de usar 70% nos dois galhos: 7/10 × 6/10 + 7/10 × 2/10 = 56/100 = 14/25. O dia sem chuva tem chance de 30%."
    },
-   "armadilha": "Esquecer o galho dos dias sem chuva (ou pesá-lo com 70% em vez de 30%).",
+   "armadilha": "Parar no galho da chuva (7/10 × 6/10 = 21/50, alternativa D) ou pesar o galho sem chuva com 70% (14/25, alternativa E): os dias sem chuva são 3/10, e os dois galhos se somam.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de o funcionário chegar atrasado num dia qualquer.",
@@ -362,15 +364,15 @@
   ],
   "quadro": [
    {
-    "linha": "P(sem chuva) = 1 − 7/10 = 3/10",
+    "linha": "1 − 7/10 = 3/10",
     "nota": "complementar"
    },
    {
-    "linha": "7/10 · 6/10 = 42/100",
+    "linha": "7/10 × 6/10 = 42/100",
     "nota": "galho chuva e atraso"
    },
    {
-    "linha": "3/10 · 2/10 = 6/100",
+    "linha": "3/10 × 2/10 = 6/100",
     "nota": "galho sem chuva e atraso"
    },
    {
@@ -388,7 +390,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P07ecdb23": {
   "n": "13",
@@ -403,8 +408,8 @@
    "antes": {
     "texto": "Tudo começa pela lei de formação: a_ij usa a linha i e a coluna j. A matriz A é 2x2, então só i e j de 1 a 2; de B você só precisa de dois elementos, b21 e b33, sem montar a matriz inteira. Com o número final em mãos, cada afirmação é um teste de divisibilidade.",
     "formulas": [
-     "a_ij = i + j ; b_ij = 2i + 3j",
-     "det de 2x2 = a11·a22 − a12·a21"
+     "a_ij = i + j | b_ij = 2i + 3j",
+     "det de 2 × 2 = a11 × a22 − a12 × a21"
     ],
     "simbolos": [
      [
@@ -425,36 +430,36 @@
    "passos": [
     {
      "faz": "Monte a matriz A",
-     "conta": "a11 = 2 | a12 = 3 | a21 = 3 | a22 = 4",
-     "porque": "Cada elemento é a soma do número da linha com o da coluna: a12 = 1 + 2 = 3, a22 = 2 + 2 = 4.",
+     "conta": "a11 = 1 + 1 → 2 | a12 = 1 + 2 → 3 | a21 = 2 + 1 → 3 | a22 = 2 + 2 → 4",
+     "porque": "Cada elemento é a soma do número da linha com o da coluna (a_ij = i + j).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o determinante de A",
-     "conta": "det A = 2·4 − 3·3 → 8 − 9 → −1",
-     "porque": "Em 2x2, o determinante é o produto da diagonal principal menos o da secundária.",
+     "conta": "det A = 2 × 4 − 3 × 3 → det A = 8 − 9 → det A = −1",
+     "porque": "Em 2 × 2, o determinante é o produto da diagonal principal menos o da secundária.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule b21 e b33",
-     "conta": "b21 = 2·2 + 3·1 → 7 | b33 = 2·3 + 3·3 → 15",
-     "porque": "Em b21, i = 2 (linha) e j = 1 (coluna); em b33, i = j = 3.",
+     "conta": "b21 = 2 × 2 + 3 × 1 → b21 = 7 | b33 = 2 × 3 + 3 × 3 → b33 = 15",
+     "porque": "b_ij = 2i + 3j. Em b21, i = 2 (linha) e j = 1 (coluna); em b33, i = j = 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Some e teste cada afirmação",
-     "conta": "−1 + 7 + 15 = 21 → 21 = 3·7",
-     "porque": "21 é ímpar (I falsa), é múltiplo de 3 (II verdadeira) e de 7 (III verdadeira).",
+     "conta": "det A + b21 + b33 = −1 + 7 + 15 → det A + b21 + b33 = 21 | 21 = 3 × 7",
+     "porque": "21 é ímpar (I falsa), é múltiplo de 3 (II verdadeira) e de 7 (III verdadeira): alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — apenas II e III: o resultado 21 é divisível por 3 e por 7, mas não é par.",
    "checagem": "Confira só pelos restos: 21 dividido por 2 deixa resto 1, por 3 deixa resto 0 e por 7 deixa resto 0. Só as afirmações II e III passam.",
    "erradas": {
-    "A": "A sai de trocar b21 por b12: b12 = 2·1 + 3·2 = 8, e −1 + 8 + 15 = 22, que é par mas não é múltiplo de 3 nem de 7.",
-    "B": "B sai de somar as diagonais no determinante: 8 + 9 = 17, e 17 + 7 + 15 = 39 = 3·13, múltiplo de 3 só.",
-    "C": "C não confere: 21 também é múltiplo de 3 (21 = 3·7), então II é verdadeira junto com III.",
-    "D": "D não confere: 21 é ímpar, então I é falsa; além disso 21 é múltiplo de 7, o que D deixa de fora."
+    "A": "Vem de trocar b21 por b12 (linha e coluna invertidas): b12 = 2 × 1 + 3 × 2 = 8, e −1 + 8 + 15 = 22, par, mas não múltiplo de 3 nem de 7. Em b21 a linha é i = 2 e a coluna j = 1: b21 = 7.",
+    "B": "Vem de somar os produtos das diagonais no determinante em vez de subtrair: 8 + 9 = 17, e 17 + 7 + 15 = 39 = 3 × 13, ímpar, múltiplo de 3 e não de 7. O determinante é 8 − 9 = −1.",
+    "C": "Só a III não basta: o total 21 = 3 × 7 também é múltiplo de 3, então a II é verdadeira junto com a III.",
+    "D": "Vem de dois enganos juntos: fazer secundária menos principal no determinante (9 − 8 = 1) e trocar b21 por b12 (= 8): 1 + 8 + 15 = 24, par e múltiplo de 3. Com det A = −1 e b21 = 7, o total é 21, ímpar."
    },
    "armadilha": "Em b21 o primeiro índice é a linha: trocar por b12 muda o valor de 7 para 8 e o resultado vira par.",
    "alerta": "",
@@ -472,27 +477,19 @@
   ],
   "quadro": [
    {
-    "linha": "a11 = 2, a12 = 3, a21 = 3, a22 = 4",
+    "linha": "a11 = 1 + 1 → 2 | a12 = 1 + 2 → 3 | a21 = 2 + 1 → 3 | a22 = 2 + 2 → 4",
     "nota": "montar A com i + j"
    },
    {
-    "linha": "det A = 2·4 − 3·3",
+    "linha": "det A = 2 × 4 − 3 × 3 → det A = 8 − 9 → det A = −1",
     "nota": "diagonal principal menos secundária"
    },
    {
-    "linha": "det A = 8 − 9 = −1",
-    "nota": "fazer as contas"
+    "linha": "b21 = 2 × 2 + 3 × 1 → b21 = 7 | b33 = 2 × 3 + 3 × 3 → b33 = 15",
+    "nota": "linha i, coluna j"
    },
    {
-    "linha": "b21 = 2·2 + 3·1 = 7",
-    "nota": "linha 2, coluna 1"
-   },
-   {
-    "linha": "b33 = 2·3 + 3·3 = 15",
-    "nota": "linha 3, coluna 3"
-   },
-   {
-    "linha": "−1 + 7 + 15 = 21 = 3·7",
+    "linha": "det A + b21 + b33 = −1 + 7 + 15 → det A + b21 + b33 = 21 | 21 = 3 × 7",
     "nota": "ímpar, múltiplo de 3 e de 7"
    }
   ],
@@ -506,6 +503,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -39,7 +39,11 @@ export function Login({ aoEntrar, tema, emailInicial = '' }: { aoEntrar: (email:
     if (!naNuvem) {
       // modo de demonstração: a senha passa a valer para a conta deste aparelho (antes qualquer senha entrava; revisão 02/12)
       const k = chaveConta(email), r = await resumoSenha(email, senha);
-      const salva = pegaEstado().senhasLocais?.[k];
+      const est = pegaEstado(), salva = est.senhasLocais?.[k];
+      // "Criar conta" com um e-mail que já tem conta neste aparelho avisa, em vez de entrar nela ou recusar a senha
+      if (modo === 'criar' && (salva || est.perfisSalvos?.[k] || est.progressosSalvos?.[k])) {
+        setModo('entrar'); refSenha.current?.focus(); avisa('Já existe uma conta com este e-mail. Entre com a sua senha.'); return;
+      }
       if (salva && salva !== r) { refSenha.current?.focus(); avisa('E-mail ou senha incorretos.'); return; }
       if (!salva) atualiza((x) => ({ ...x, senhasLocais: { ...(x.senhasLocais || {}), [k]: r } }));
       setSenha(''); aoEntrar(email.trim()); return;
@@ -92,7 +96,7 @@ export function Login({ aoEntrar, tema, emailInicial = '' }: { aoEntrar: (email:
         {tema}
         <main className="l-grade">
           <section className="l-apresenta" aria-label="Conheça o Aprendice">
-            <a href="#login" className="l-logo" aria-label="Aprendice, ir para o login" data-logo-alvo><Logo /></a>
+            <a href="#login" className="l-logo" aria-label="Aprendice, ir para o login" data-logo-alvo onClick={(ev) => { ev.preventDefault(); refEmail.current?.focus(); }}><Logo /></a>
             <div><span className="l-selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z" /><path d="M6 11v5c4 4 8 4 12 0v-5" /><path d="M22 9v6" /></svg> Questões reais de prova, com a fonte</span></div>
             <h1 className="l-titulo">Estude pelas<br />questões reais das provas <em>e entenda cada erro</em></h1>
             <p className="l-lead">Questões do ENEM e dos vestibulares, do nível básico ao avançado. A correção começa pela alternativa que você marcou, e cada erro volta para revisão na data marcada.</p>

@@ -41,7 +41,7 @@
     {
      "faz": "Calcule a chance de cor nova a cada dia",
      "conta": "dia 2: 4/4 | dia 3: 3/4 | dia 4: 2/4 | dia 5: 1/4",
-     "porque": "As já usadas que estão disponíveis são todas menos a de ontem. No 3º dia, das 4 disponíveis, só a do 1º dia é repetida: 3 novas. No 4º, 2 novas; no 5º, 1.",
+     "porque": "Das 4 disponíveis, a de ontem nunca está. No 2º dia nenhuma foi usada: 4 novas. No 3º, só a do 1º dia já foi usada: 3 novas. No 4º, as dos dias 1 e 2: 2 novas. No 5º, as dos dias 1, 2 e 3: 1 nova.",
      "tipo": "calcular"
     },
     {
@@ -52,8 +52,8 @@
     },
     {
      "faz": "Escreva como nas alternativas",
-     "conta": "3/32 = 3/2^5 → alternativa D",
-     "porque": "32 = 2^5.",
+     "conta": "3/32 = 3/2^5",
+     "porque": "32 = 2^5: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -61,11 +61,11 @@
    "checagem": "Por contagem: há 5 × 4^4 = 1280 sequências possíveis, todas igualmente prováveis (5 escolhas no 1º dia e 4 nos demais). As de cores todas diferentes são 5! = 120. Então 120/1280 = 3/32 = 3/2^5. Fecha.",
    "erradas": {
     "A": "1/5^5 sai de achar que todo dia há 5 camisas disponíveis e contar uma única sequência; nem há 5 disponíveis do 2º dia em diante, nem há uma só sequência favorável (são 5! = 120).",
-    "B": "1/(5 · 4^4) é a probabilidade de UMA sequência específica de camisas; as sequências com cores todas diferentes são 5! = 120, então a resposta é 120/(5 · 4^4).",
+    "B": "1/(5 × 4^4) é a probabilidade de UMA sequência específica de camisas; as sequências com cores todas diferentes são 5! = 120, então a resposta é 120/(5 × 4^4).",
     "C": "1/5! é a chance de acertar uma ordem fixa das 5 cores; o pedido é qualquer ordem com cores diferentes.",
     "E": "5/4! não confere: 5/24 ≈ 0,208, mais que o dobro de 3/32 ≈ 0,094 que o produto dia a dia dá."
    },
-   "armadilha": "A camisa de ontem não está disponível: as escolhas são entre 4, e a chance de repetir só vem das usadas antes de ontem.",
+   "armadilha": "Contar uma única sequência de camisas como se fosse a pedida dá 1/(5 × 4^4), a alternativa B; mas qualquer ordem com cores diferentes serve (5! = 120 sequências), e 120/(5 × 4^4) = 3/32.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de 5 dias com cores diferentes.",
@@ -81,19 +81,19 @@
   ],
   "quadro": [
    {
-    "linha": "disponíveis: 5, 4, 4, 4, 4",
+    "linha": "dia 1: 5 | dias 2 a 5: 5 − 1 = 4",
     "nota": "a de ontem está lavando"
    },
    {
-    "linha": "P = 1 × 4/4 × 3/4 × 2/4 × 1/4",
+    "linha": "dia 2: 4/4 | dia 3: 3/4 | dia 4: 2/4 | dia 5: 1/4",
     "nota": "cor nova a cada dia"
    },
    {
-    "linha": "P = 6/64 = 3/32",
+    "linha": "1 × 4/4 × 3/4 × 2/4 × 1/4 = 6/64 = 3/32",
     "nota": "multiplicar e simplificar"
    },
    {
-    "linha": "3/32 = 3/2^5 → D",
+    "linha": "3/32 = 3/2^5",
     "nota": "forma da alternativa"
    }
   ],
@@ -107,7 +107,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5b7a018a": {
   "n": "19",
@@ -151,7 +154,7 @@
     {
      "faz": "Divida em três saltos iguais",
      "conta": "salto = (6/3, 9/3) → salto = (2, 3)",
-     "porque": "Três partes iguais: cada salto é um terço do deslocamento.",
+     "porque": "Três partes iguais: cada salto é um terço do deslocamento; somando sempre o mesmo salto, os pontos seguem em linha reta de A até B.",
      "tipo": "calcular"
     },
     {
@@ -163,25 +166,19 @@
     {
      "faz": "Dê o segundo salto",
      "conta": "D = (3 + 2, 6 + 3) → D = (5, 9)",
-     "porque": "Um terceiro salto leva a (7, 12), que é B: confere.",
+     "porque": "Um terceiro salto leva a (7, 12), que é B: confere. Na ordem pedida, C = (3, 6) e D = (5, 9): alternativa E.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à letra",
-     "conta": "C = (3, 6) e D = (5, 9) → alternativa E",
-     "porque": "Na ordem pedida, C primeiro.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — (3, 6) e (5, 9).",
    "checagem": "C é o ponto médio de A e D: ((1 + 5)/2, (3 + 9)/2) = (3, 6); e D é o ponto médio de C e B: ((3 + 7)/2, (6 + 12)/2) = (5, 9). As três partes são iguais.",
    "erradas": {
-    "A": "(2, 3) não confere: de A(1, 3) até (2, 3) y não muda, mas no segmento y sobe 3/2 para cada 1 de x.",
+    "A": "(2, 3) e (4, 6) são o salto e o dobro do salto, sem somar a A(1, 3). Partindo de A: C = (1 + 2, 3 + 3) = (3, 6) e D = (5, 9).",
     "B": "(4, 6) não confere: de A até (4, 6) x anda 3 e y anda 3, inclinação 1, e o segmento tem inclinação 9/6 = 3/2.",
-    "C": "(2, 3) não confere: está fora do segmento, pois de A até ele y não varia, e (5, 6) também fica fora (de A, x anda 4 e y anda 3).",
+    "C": "(2, 3) é o próprio salto, sem somar a A(1, 3); e (5, 6) fica fora do segmento (de A, x anda 4 e y anda 3, quando deveria subir 3 para cada 2 de x).",
     "D": "(3, 0) não confere: tem y = 0, abaixo de 3, mas todo ponto entre A e B tem y entre 3 e 12."
    },
-   "armadilha": "Os pontos precisam estar sobre o segmento: confira a inclinação 3/2 antes de aceitar coordenadas que parecem \"redondas\".",
+   "armadilha": "Tomar o salto (2, 3) como se fosse o ponto C: (2, 3) e 2 × (2, 3) = (4, 6) é a alternativa A. O salto tem de ser somado a A(1, 3): C = (3, 6).",
    "alerta": "",
    "essencial": {
     "pede": "As coordenadas dos pontos que dividem AB em três partes iguais.",
@@ -223,7 +220,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8b904ae2": {
   "n": "20",
@@ -256,26 +256,20 @@
    "passos": [
     {
      "faz": "Veja quais quantidades são permitidas",
-     "conta": "cada forma: pelo menos 1 e no máximo 2 → quantidade 1 ou 2",
+     "conta": "cada forma: 1 ≤ quantidade ≤ 2",
      "porque": "Pelo menos uma de cada forma impõe o mínimo 1, e o estojo só tem 2 de cada forma.",
      "tipo": "localizar"
     },
     {
-     "faz": "Descubra quantas formas levam 2",
-     "conta": "4 · 1 + x = 6 → x = 6 − 4 → x = 2",
-     "porque": "Pegando uma de cada forma já são 4 peças; cada forma que sobe para 2 acrescenta uma peça, e faltam 2.",
+     "faz": "Descubra quantas formas levam 2 (x)",
+     "conta": "4 + x = 6 → x = 6 − 4 → x = 2",
+     "porque": "x é o número de formas que entram com 2 peças. Pegando uma de cada forma já são 4 peças; cada forma que sobe para 2 acrescenta uma peça, e faltam 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha quais formas levam 2",
-     "conta": "C(4, 2) = (4 · 3)/(2 · 1) → 6",
-     "porque": "Basta decidir quais 2 das 4 formas entram em dobro; a ordem dessas duas não importa.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "6 maneiras → alternativa A",
-     "porque": "Como as peças da mesma forma são idênticas, cada escolha de formas em dobro é uma única maneira.",
+     "conta": "C(4, 2) = (4 × 3)/(2 × 1) → 6",
+     "porque": "C(4, 2) (combinação) é o número de grupos de 2 escolhidos entre 4, sem ordem: 4 × 3 conta cada dupla de formas duas vezes. Como as peças da mesma forma são idênticas, cada escolha das 2 formas em dobro é uma única maneira: 6, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -283,11 +277,11 @@
    "checagem": "Liste: com Q, T, D e E para as formas, os pares em dobro são QT, QD, QE, TD, TE e DE. São 6, e cada um completa 2 + 2 + 1 + 1 = 6 peças.",
    "erradas": {
     "B": "10 sai de esquecer o limite de 2 peças por forma: as soluções de a + b + c + d = 6 com cada termo pelo menos 1 são C(5, 3) = 10, contando casos como 3 + 1 + 1 + 1.",
-    "C": "12 sai de dar ordem às duas formas em dobro: 4 · 3 = 12. Escolher quadrado e triângulo é o mesmo que escolher triângulo e quadrado.",
-    "D": "24 sai de tratar peças da mesma forma como diferentes: C(4, 2) · 2 · 2 = 24, escolhendo qual das duas peças entra nas formas simples.",
+    "C": "12 sai de dar ordem às duas formas em dobro: 4 × 3 = 12. Escolher quadrado e triângulo é o mesmo que escolher triângulo e quadrado.",
+    "D": "24 sai de tratar peças da mesma forma como diferentes: C(4, 2) × 2 × 2 = 24, escolhendo qual das duas peças entra nas formas simples.",
     "E": "30 não confere: mesmo sem exigir uma de cada forma, só há 10 modos de tirar 6 peças com no máximo 2 por forma."
    },
-   "armadilha": "As peças da mesma forma são idênticas: o que muda uma escolha é só quais formas entram com 2 peças.",
+   "armadilha": "Tratar peças da mesma forma como diferentes leva a 24 (alternativa D); esquecer o máximo de 2 por forma leva a 10 (alternativa B). Só muda quais formas entram com 2 peças.",
    "alerta": "",
    "essencial": {
     "pede": "O número de modos de escolher 6 das 8 peças com ao menos uma de cada forma.",
@@ -303,20 +297,16 @@
   ],
   "quadro": [
    {
-    "linha": "quantidade por forma: 1 ou 2",
+    "linha": "cada forma: 1 ≤ quantidade ≤ 2",
     "nota": "mínimo 1, máximo 2"
    },
    {
-    "linha": "4 + x = 6",
+    "linha": "4 + x = 6 → x = 6 − 4 → x = 2",
     "nota": "uma de cada forma já dá 4"
    },
    {
-    "linha": "x = 6 − 4 = 2",
-    "nota": "o 4 passa subtraindo"
-   },
-   {
-    "linha": "C(4, 2) = 6",
-    "nota": "quais formas levam 2: alternativa A"
+    "linha": "C(4, 2) = (4 × 3)/(2 × 1) → 6",
+    "nota": "quais formas levam 2"
    }
   ],
   "visual": null,
@@ -329,7 +319,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6b6b9540": {
   "n": "17",
@@ -457,7 +450,7 @@
     "texto": "Não precisa multiplicar p(x) por q(x) inteiro. A soma dos coeficientes de qualquer polinômio é o valor dele em x = 1, e o valor de um produto é o produto dos valores. O produto das raízes também sai sem expandir: as raízes de r(x) são as de p(x) mais as de q(x).",
     "formulas": [
      "soma dos coeficientes de r = r(1)",
-     "r(1) = p(1) · q(1)",
+     "r(1) = p(1) × q(1)",
      "grau 4: produto das raízes = (termo independente)/(coeficiente líder)"
     ],
     "simbolos": [
@@ -487,8 +480,8 @@
    "passos": [
     {
      "faz": "Calcule C pelo valor em x = 1",
-     "conta": "p(1) = 1 + 1 − 6 → −4 | q(1) = 1 + 1/2 − 1/2 → 1 | C = (−4) · 1 → −4",
-     "porque": "Em x = 1 cada potência vira 1 e sobra só a soma dos coeficientes. Como r = p · q, basta multiplicar os dois valores.",
+     "conta": "p(1) = 1 + 1 − 6 → −4 | q(1) = 1 + 1/2 − 1/2 → 1 | C = (−4) × 1 → −4",
+     "porque": "Em x = 1 cada potência vira 1 e sobra só a soma dos coeficientes. Como r = p × q, basta multiplicar os dois valores.",
      "tipo": "calcular"
     },
     {
@@ -505,59 +498,59 @@
     },
     {
      "faz": "Multiplique as quatro raízes",
-     "conta": "P = 2 · (−3) · 1/2 · (−1) → 3",
+     "conta": "P = 2 × (−3) × 1/2 × (−1) → 3",
      "porque": "r(x) tem grau 4 e exatamente essas quatro raízes. Dois sinais negativos deixam o produto positivo.",
      "tipo": "calcular"
     },
     {
      "faz": "Some C e P",
-     "conta": "C + P = −4 + 3 → −1 → alternativa C",
-     "porque": "O pedido é a soma dos dois números encontrados.",
+     "conta": "C + P = −4 + 3 → −1",
+     "porque": "O pedido é a soma dos dois números encontrados; −1 é o valor da alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — C + P = −1.",
-   "checagem": "Pelo termo independente: r(0) = p(0) · q(0) = (−6) · (−1/2) = 3, e o coeficiente líder de r é 1 · 1 = 1. Em grau par, o produto das raízes é 3/1 = 3. Fecha com P = 3.",
+   "resposta": "Alternativa C — −1",
+   "checagem": "Pelo termo independente: r(0) = p(0) × q(0) = (−6) × (−1/2) = 3, e o coeficiente líder de r é 1 × 1 = 1. Em grau par, o produto das raízes é 3/1 = 3. Fecha com P = 3.",
    "erradas": {
-    "A": "−8 não confere: com C = −4, exigiria P = −4, mas o produto 2 · (−3) · 1/2 · (−1) tem dois fatores negativos e é positivo.",
-    "B": "−6 não confere: com C = −4, exigiria P = −2, mas P = r(0)/1 = (−6)(−1/2) = 3.",
-    "D": "0 sai de somar em vez de multiplicar os valores em x = 1: p(1) + q(1) = −4 + 1 = −3, e −3 + 3 = 0. Mas r = p · q, então r(1) = −4 · 1 = −4.",
-    "E": "7 sai de trocar o sinal de C: 4 + 3 = 7. Mas r(1) = p(1) · q(1) = (−4) · 1 = −4, que é negativo."
+    "A": "Com C = −4, a soma −8 exigiria P = −4, mas P = 2 × (−3) × 1/2 × (−1) = 3, positivo (dois fatores negativos).",
+    "B": "Com C = −4, a soma −6 exigiria P = −2, mas P = 2 × (−3) × 1/2 × (−1) = 3.",
+    "D": "0 sai de somar em vez de multiplicar os valores em x = 1: p(1) + q(1) = −4 + 1 = −3, e −3 + 3 = 0. Mas r = p × q, então r(1) = (−4) × 1 = −4.",
+    "E": "Com C = −4, a soma 7 exigiria P = 11, mas P = 2 × (−3) × 1/2 × (−1) = 3."
    },
-   "armadilha": "r(x) é o produto p · q: o valor em x = 1 também se multiplica (−4 · 1), não se soma.",
+   "armadilha": "Somar p(1) + q(1) = −3 em vez de multiplicar dá −3 + 3 = 0, alternativa D; como r = p × q, a soma dos coeficientes é p(1) × q(1) = −4.",
    "alerta": "",
    "essencial": {
     "pede": "A soma C + P, com C a soma dos coeficientes e P o produto das raízes de r = p · q.",
-    "chave": "C = p(1) · q(1) = −4 e P = 2 · (−3) · 1/2 · (−1) = 3.",
+    "chave": "C = p(1) × q(1) = −4 e P = 2 × (−3) × 1/2 × (−1) = 3.",
     "cuidado": "Soma dos coeficientes é o valor em x = 1, sem precisar expandir o produto."
    }
   },
   "caminhos": [
    {
     "nome": "Girard",
-    "ideia": "P = r(0)/1 = p(0) · q(0) = (−6) · (−1/2) = 3, sem achar raiz nenhuma."
+    "ideia": "P = r(0)/1 = p(0) × q(0) = (−6) × (−1/2) = 3, sem achar raiz nenhuma."
    }
   ],
   "quadro": [
    {
-    "linha": "p(1) = 1 + 1 − 6 = −4",
+    "linha": "p(1) = 1 + 1 − 6 → −4",
     "nota": "x = 1 em p"
    },
    {
-    "linha": "q(1) = 1 + 1/2 − 1/2 = 1",
+    "linha": "q(1) = 1 + 1/2 − 1/2 → 1",
     "nota": "x = 1 em q"
    },
    {
-    "linha": "C = (−4) · 1 = −4",
-    "nota": "r(1) = p(1) · q(1)"
+    "linha": "C = (−4) × 1 → −4",
+    "nota": "r(1) = p(1) × q(1)"
    },
    {
-    "linha": "raízes: 2, −3, 1/2, −1 → P = 2 · (−3) · 1/2 · (−1) = 3",
-    "nota": "as de p e as de q; produto das raízes"
+    "linha": "P = 2 × (−3) × 1/2 × (−1) → 3",
+    "nota": "produto das raízes de p e de q"
    },
    {
-    "linha": "C + P = −4 + 3 = −1",
-    "nota": "alternativa C"
+    "linha": "C + P = −4 + 3 → −1",
+    "nota": "soma pedida"
    }
   ],
   "visual": null,
@@ -570,6 +563,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -545,7 +545,7 @@
     },
     {
      "faz": "Resolva para t",
-     "conta": "5t − 4 = 32 → 5t = 32 + 4 = 36 → t = 36/5 = 7,2 h",
+     "conta": "5t = 32 + 4 = 36 → t = 36/5 = 7,2",
      "porque": "O 4 troca de lado e de sinal; o 5 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
@@ -557,8 +557,8 @@
     },
     {
      "faz": "Junte e ligue à alternativa",
-     "conta": "7,2 h = 7 h 12 min → alternativa D",
-     "porque": "7 horas inteiras mais 12 minutos.",
+     "conta": "7,2 h = 7 h 12 min",
+     "porque": "7 horas inteiras mais 12 minutos. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -566,11 +566,11 @@
    "checagem": "Substitua: 5 × 7,2 − 4 = 32, e log₂ 32 = 5, porque 2⁵ = 32. Em minutos, 7 h 12 min = 432 min = 7,2 × 60. Fecha.",
    "erradas": {
     "A": "12 minutos sai de ficar só com a parte decimal: 0,2 h = 12 min, esquecendo as 7 horas.",
-    "B": "2 horas e 48 minutos não confere: 2,8 h dá 5 × 2,8 − 4 = 10, e log₂ 10 ≈ 3,32, não 5.",
-    "C": "5 horas e 48 minutos não confere: 5,8 h dá 5 × 5,8 − 4 = 25, e log₂ 25 ≈ 4,64, não 5.",
-    "E": "9 horas e 12 minutos não confere: 9,2 h dá 5 × 9,2 − 4 = 42, e log₂ 42 ≈ 5,39, não 5."
+    "B": "2 horas e 48 minutos vem de multiplicar a base pelo expoente: 5t − 4 = 2 × 5 = 10, daí 5t = 14 e t = 2,8 h = 2 h 48 min (0,8 × 60 = 48). Mas o logaritmo 5 é expoente: 5t − 4 = 2⁵ = 32.",
+    "C": "5 horas e 48 minutos vem de trocar a base com o expoente: 5t − 4 = 5² = 25, daí 5t = 29 e t = 5,8 h = 5 h 48 min. Mas a base do log é 2 e o expoente é 5: 5t − 4 = 2⁵ = 32.",
+    "E": "9 horas e 12 minutos não confere: 9,2 h dá 5 × 9,2 − 4 = 42, e 2⁵ = 32, não 42."
    },
-   "armadilha": "Ler 7,2 h como 7 h 20 min: a parte decimal da hora se multiplica por 60.",
+   "armadilha": "Multiplicar a base pelo expoente, 5t − 4 = 2 × 5 = 10, e chegar a t = 2,8 h = 2 h 48 min, a alternativa B. O logaritmo 5 é o expoente: 5t − 4 = 2⁵ = 32 e t = 7,2 h.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo médio em horas e minutos.",
@@ -586,32 +586,24 @@
   ],
   "quadro": [
    {
-    "linha": "log₂ (5t − 4) = 5",
-    "nota": "equação dada"
-   },
-   {
-    "linha": "5t − 4 = 32",
+    "linha": "5t − 4 = 2⁵ = 32",
     "nota": "definição: 2⁵ = 32"
    },
    {
-    "linha": "5t = 32 + 4",
+    "linha": "5t = 32 + 4 = 36",
     "nota": "o 4 troca de lado e de sinal"
-   },
-   {
-    "linha": "5t = 36",
-    "nota": "soma"
    },
    {
     "linha": "t = 36/5 = 7,2",
     "nota": "o 5 vai dividindo"
    },
    {
-    "linha": "0,2 × 60 = 12",
+    "linha": "0,2 h × 60 = 12 min",
     "nota": "parte decimal em minutos"
    },
    {
-    "linha": "t = 7 h 12 min",
-    "nota": "alternativa D"
+    "linha": "7,2 h = 7 h 12 min",
+    "nota": "horas e minutos"
    }
   ],
   "visual": null,
@@ -624,7 +616,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P163897e7": {
   "n": "14",
@@ -657,27 +652,21 @@
    "passos": [
     {
      "faz": "Conte todos os trios possíveis",
-     "conta": "C(20, 3) = (20 · 19 · 18)/(3 · 2 · 1) = 6840/6 = 1140",
-     "porque": "A ordem em que as camisetas vão para a sacola não importa, então é combinação de 20 tomados 3 a 3.",
+     "conta": "C(20, 3) = (20 × 19 × 18)/(3 × 2 × 1) = 6840/6 = 1140",
+     "porque": "C(20, 3) é o número de trios sem ordem escolhidos entre 20: 20 × 19 × 18 trios em ordem, divididos por 3 × 2 × 1 = 6, as ordens de um mesmo trio. A ordem em que as camisetas vão para a sacola não importa.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os trios com as duas defeituosas",
-     "conta": "C(2, 2) · C(18, 1) = 1 · 18 = 18",
-     "porque": "As 2 defeituosas entram obrigatoriamente (1 jeito); a terceira peça é uma das 18 boas.",
+     "conta": "C(2, 2) × C(18, 1) = 1 × 18 = 18",
+     "porque": "C(2, 2) = 1: só há um jeito de levar as 2 defeituosas. C(18, 1) = 18: a terceira peça é uma das 18 boas.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
      "conta": "18/1140 = 3/190",
-     "porque": "Dividindo em cima e embaixo por 6: 18 ÷ 6 = 3 e 1140 ÷ 6 = 190.",
+     "porque": "Favoráveis sobre possíveis; divida em cima e embaixo por 6 (18 = 6 × 3 e 1140 = 6 × 190): alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "3/190 → alternativa A",
-     "porque": "A pergunta é a chance de as duas peças defeituosas estarem na compra.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 3/190",
@@ -685,10 +674,10 @@
    "erradas": {
     "B": "1/10 sai de dar a fração de peças defeituosas no lote: 2/20 = 1/10. Isso não é a chance de levar as duas.",
     "C": "3/20 sai de calcular a chance de uma peça específica entrar no trio: 3 vagas em 20. Para as duas, falta multiplicar por 2/19.",
-    "D": "2/170 não confere: as chances aqui têm a forma k/1140, e 1140 · 2/170 ≈ 13,4 não é número inteiro de trios.",
-    "E": "1/90 não confere: daria 1140/90 ≈ 12,7 trios favoráveis, que não é inteiro; os favoráveis são 18."
+    "D": "2/170 não confere. O engano que chega perto é esquecer as 3 posições da peça boa: 2/20 × 1/19 = 1/190. Teste: 1140 × 2/170 ≈ 13,4 não é número inteiro de trios; os favoráveis são 18.",
+    "E": "1/90 não confere. O engano que chega perto é esquecer as 3 posições da peça boa: 2/20 × 1/19 = 1/190. Teste: 1140/90 ≈ 12,7 trios favoráveis, que não é inteiro; são 18."
    },
-   "armadilha": "Achar que a chance é 2/20 por haver 2 defeituosas em 20: a pergunta exige as DUAS no mesmo trio.",
+   "armadilha": "Achar que a chance é 2/20 = 1/10, a alternativa B, por haver 2 defeituosas em 20: a pergunta exige as DUAS no mesmo trio.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de um trio sorteado de 20 camisetas conter as 2 defeituosas.",
@@ -704,11 +693,11 @@
   ],
   "quadro": [
    {
-    "linha": "C(20, 3) = 6840/6 = 1140",
+    "linha": "C(20, 3) = (20 × 19 × 18)/(3 × 2 × 1) = 6840/6 = 1140",
     "nota": "todos os trios"
    },
    {
-    "linha": "C(2, 2) · C(18, 1) = 18",
+    "linha": "C(2, 2) × C(18, 1) = 1 × 18 = 18",
     "nota": "trios com as duas defeituosas"
    },
    {
@@ -726,7 +715,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pec75a529": {
   "n": "2",
@@ -763,32 +755,26 @@
    "passos": [
     {
      "faz": "Separe spam e legítimos",
-     "conta": "1 000 e-mails → spam: 10% = 100 | legítimos: 900",
-     "porque": "10% dos e-mails são spam de verdade.",
+     "conta": "10% × 1 000 = 100 | 1 000 − 100 = 900",
+     "porque": "Imagine 1 000 e-mails: 10% são spam de verdade (100) e os outros 900 são legítimos. Com 1 000, as contas dão números inteiros.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os spams marcados",
      "conta": "90% × 100 = 90",
-     "porque": "A sensibilidade age só sobre os spams.",
+     "porque": "Sensibilidade de 90% = o sistema marca como spam 90% dos spams; vale só para os 100 spams.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os legítimos marcados por engano",
      "conta": "(100% − 95%) × 900 = 5% × 900 = 45",
-     "porque": "Os legítimos que o sistema não acerta (5%) são marcados como spam.",
+     "porque": "Especificidade de 95% = o sistema acerta 95% dos legítimos; os outros 5% são marcados como spam por engano.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a fração de spam entre os marcados",
      "conta": "90/(90 + 45) = 90/135 = 2/3 ≈ 0,67",
-     "porque": "Dos 135 marcados, 90 são spam de verdade.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "0,67 → alternativa D",
-     "porque": "É exatamente a chance pedida: ser spam dado que foi marcado.",
+     "porque": "O e-mail foi marcado como spam: a conta é só entre os 90 + 45 = 135 marcados, e 90 deles são spam de verdade. 2/3 ≈ 0,67, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -796,11 +782,11 @@
    "checagem": "Pelo complementar: dos 135 marcados, 45 são legítimos, 45 ÷ 135 = 1/3; 1 − 1/3 = 2/3 ≈ 0,67. Faz sentido ficar abaixo de 0,9: os legítimos são 9 vezes mais numerosos, e 5% deles pesa contra os acertos.",
    "erradas": {
     "A": "0,50 sai de usar 10% (1 − sensibilidade) como taxa de engano dos legítimos: 90/(90 + 10% × 900) = 90/180. A taxa de engano é 1 − especificidade = 5%.",
-    "B": "0,54 não confere: 0,54 × 135 marcados = 72,9, e os spams marcados são 90.",
-    "C": "0,60 não confere: 0,60 × 135 = 81, e os spams marcados são 90.",
-    "E": "0,70 não confere: 0,70 × 135 = 94,5, e os spams marcados são 90."
+    "B": "0,54 não confere: 0,54 × 135 marcados = 72,9, e os spams marcados são 90. O engano comum que chega perto é usar 10% de engano nos legítimos em vez de 5%, que dá 0,50 (alternativa A).",
+    "C": "0,60 não confere: 0,60 × 135 = 81, e os spams marcados são 90. O engano comum que chega perto é usar 10% de engano nos legítimos em vez de 5%, que dá 0,50 (alternativa A).",
+    "E": "0,70 não confere: 0,70 × 135 = 94,5, mais que os 90 spams marcados. O valor certo fica logo abaixo: 90/135 = 2/3 ≈ 0,67."
    },
-   "armadilha": "Responder a sensibilidade (0,90) ou misturar as taxas: o engano com legítimos é 1 − especificidade = 5%.",
+   "armadilha": "Usar 10% (1 − sensibilidade) como taxa de engano dos legítimos: 90/(90 + 90) = 0,50, alternativa A. O engano nos legítimos é 1 − especificidade = 5%.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de um e-mail marcado como spam ser spam de verdade.",
@@ -816,20 +802,20 @@
   ],
   "quadro": [
    {
-    "linha": "spam 100 | legítimos 900",
-    "nota": "10% de 1 000"
+    "linha": "10% × 1 000 = 100 | 1 000 − 100 = 900",
+    "nota": "spam e legítimos"
    },
    {
-    "linha": "0,9 × 100 = 90",
+    "linha": "90% × 100 = 90",
     "nota": "spams marcados"
    },
    {
-    "linha": "0,05 × 900 = 45",
+    "linha": "5% × 900 = 45",
     "nota": "legítimos marcados por engano"
    },
    {
     "linha": "90/135 = 2/3 ≈ 0,67",
-    "nota": "fração de spam entre os marcados"
+    "nota": "spam entre os marcados"
    }
   ],
   "visual": null,
@@ -842,7 +828,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2ef436b8": {
   "n": "1",
@@ -879,32 +868,26 @@
    "passos": [
     {
      "faz": "Ache quem atuou nos três setores",
-     "conta": "28 − 21 − 13 + t = 4 → 28 − 34 + t = 4 → t = 10",
-     "porque": "Tirando de i as duas interseções, o centro sai duas vezes; somando t de volta, sobra só quem fez apenas i, que são 4.",
+     "conta": "28 − 21 − 13 + t = 4 → −6 + t = 4 → t = 4 + 6 → t = 10",
+     "porque": "i, ii e iii são os três setores; t é quem atuou nos três (o centro, onde os três círculos do diagrama se cruzam). Dos 28 de i, tire os 21 que também fizeram ii e os 13 que também fizeram iii. Os t estão nos 21 e nos 13, então saíram duas vezes: soma-se t uma vez. Sobra quem atuou apenas em i, que o enunciado diz ser 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Preencha as regiões de duas interseções",
      "conta": "i e ii sem iii: 21 − 10 = 11 | i e iii sem ii: 13 − 10 = 3 | ii e iii sem i: 11 − 10 = 1",
-     "porque": "Cada interseção dada inclui o centro; tirando os 10, sobra a parte só daquelas duas.",
+     "porque": "Cada interseção dada (quem atuou nos dois setores) inclui o centro; tirando os 10, sobra a parte só daquelas duas.",
      "tipo": "calcular"
     },
     {
      "faz": "Use o total para achar só ii",
      "conta": "44 − (4 + 1 + 11 + 3 + 1 + 10) = 44 − 30 = 14",
-     "porque": "Todos os 44 estão em pelo menos um setor, então só ii é o que falta para fechar o total.",
+     "porque": "Todos os 44 estão em pelo menos um setor: só i (4), só iii (1), as três faixas de dois setores (11, 3 e 1) e o centro (10). O que falta para 44 é quem atuou só em ii.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as regiões de ii",
      "conta": "14 + 11 + 1 + 10 = 36",
-     "porque": "Urgência e emergência conta só ii, as duas faixas com ii e o centro.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "n(ii) = 36 → alternativa D",
-     "porque": "O número de candidatos com experiência em urgência e emergência é 36.",
+     "porque": "Urgência e emergência (ii) junta só ii (14, do passo 3), as duas faixas com ii (11 e 1) e o centro (10). São 36 candidatos: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -916,7 +899,7 @@
     "C": "28 é o total da alternativa i (cirurgia geral), dado no enunciado; a pergunta é sobre ii.",
     "E": "38 sai de tomar os 44 − 28 = 16 que não fizeram i como \"só ii\": 16 + 21 + 11 − 10 = 38. Desses 16, 1 fez só iii e 1 fez ii e iii."
    },
-   "armadilha": "\"21 pessoas às alternativas i e ii\" inclui quem fez os três setores; sem achar o centro (10) antes, todas as regiões saem erradas.",
+   "armadilha": "'21 pessoas às alternativas i e ii' inclui os 10 que fizeram os três. Quem toma os 44 − 28 = 16 sem cirurgia como 'só ii' chega a 16 + 21 + 11 − 10 = 38 (alternativa E); desses 16, 1 fez só iii e 1 fez ii e iii.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos dos 44 candidatos atuaram em urgência e emergência.",
@@ -940,15 +923,11 @@
     "nota": "centro do diagrama"
    },
    {
-    "linha": "11 | 3 | 1",
-    "nota": "interseções menos o centro"
+    "linha": "44 − 30 = 14",
+    "nota": "só ii"
    },
    {
-    "linha": "só ii = 44 − 30 = 14",
-    "nota": "fechar o total"
-   },
-   {
-    "linha": "n(ii) = 14 + 11 + 1 + 10 = 36",
+    "linha": "14 + 11 + 1 + 10 = 36",
     "nota": "somar as regiões de ii"
    }
   ],
@@ -962,7 +941,12 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pe77091fe": {
   "n": "4",
@@ -977,7 +961,7 @@
    "antes": {
     "texto": "As duas porcentagens falam do mesmo grupo, os que dominam as duas habilidades, mas cada uma é tomada de um conjunto diferente. Chame esse grupo de b: ele é 20% dos de imagem e 80% dos de procedimentos. Daí cada conjunto sai em função de b, e a união, que é o total de 105 (todos dominam ao menos uma), dá a equação.",
     "formulas": [
-     "n(I ∪ C) = n(I) + n(C) − n(I ∩ C)",
+     "n(I ∪ P) = n(I) + n(P) − n(I ∩ P)",
      "20% de n(I) = b → n(I) = b/0,2 = 5b"
     ],
     "simbolos": [
@@ -986,7 +970,7 @@
       "médicos que interpretam exames de imagem"
      ],
      [
-      "C",
+      "P",
       "médicos que realizam procedimentos cirúrgicos minimamente invasivos"
      ],
      [
@@ -1003,32 +987,26 @@
    "passos": [
     {
      "faz": "Escreva I em função de b",
-     "conta": "0,2 · n(I) = b → n(I) = b/0,2 = 5b",
-     "porque": "Os que dominam as duas são 20% dos de imagem, então os de imagem são 5 vezes esse grupo.",
+     "conta": "0,2 × n(I) = b → n(I) = b/0,2 = 5b",
+     "porque": "Chame de b quem domina as duas habilidades, de I o grupo de imagem e de P o de procedimentos; n(I) é quantos médicos há em I. Os b são 20% = 0,2 dos de imagem; o 0,2 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva C em função de b",
-     "conta": "0,8 · n(C) = b → n(C) = b/0,8 = 5b/4",
-     "porque": "Os mesmos b são 80% dos que fazem procedimentos.",
+     "faz": "Escreva P em função de b",
+     "conta": "0,8 × n(P) = b → n(P) = b/0,8 = 5b/4",
+     "porque": "Os mesmos b são 80% = 0,8 dos que fazem procedimentos.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a união igual a 105",
-     "conta": "5b + 5b/4 − b = 105 → 21b/4 = 105",
-     "porque": "Todo médico domina ao menos uma habilidade, então a união é o grupo inteiro; tira-se b uma vez porque foi contado nos dois conjuntos.",
+     "conta": "5b + 5b/4 − b = 105 → 4b + 5b/4 = 105 → 16b/4 + 5b/4 = 105 → 21b/4 = 105",
+     "porque": "Todo médico domina ao menos uma habilidade, então a união é o grupo inteiro; tira-se b uma vez porque foi contado nos dois grupos. 5b − b = 4b, e 4b = 16b/4 para somar frações de mesmo denominador.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva a equação",
-     "conta": "21b/4 = 105 → b = (105 · 4)/21 → b = 20",
-     "porque": "O 4 que divide passa multiplicando e o 21 passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "b = 20 → alternativa C",
-     "porque": "São 20 médicos com as duas habilidades.",
+     "conta": "21b/4 = 105 → b = (105 × 4)/21 → b = 20",
+     "porque": "O 4 que divide passa multiplicando e o 21 passa dividindo. São 20 médicos com as duas habilidades: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1037,14 +1015,14 @@
    "erradas": {
     "A": "5 sai de calcular quem faz só procedimentos: 25 − 20 = 5. A pergunta é quem domina as duas habilidades.",
     "B": "12 não confere: com b = 12, imagem = 60 e procedimentos = 15, e a união seria 60 + 15 − 12 = 63, não 105.",
-    "D": "28 não confere: com b = 28, os de imagem seriam 5 · 28 = 140, mais que os 105 médicos.",
-    "E": "35 não confere: com b = 35, os de imagem seriam 5 · 35 = 175, mais que os 105 médicos."
+    "D": "28 não confere: com b = 28, os de imagem seriam 5 × 28 = 140, mais que os 105 médicos.",
+    "E": "35 não confere: com b = 35, os de imagem seriam 5 × 35 = 175, mais que os 105 médicos."
    },
-   "armadilha": "As porcentagens são de conjuntos diferentes (20% dos de imagem, 80% dos de procedimentos), não de 105; tomar 20% de 105 não leva a lugar nenhum.",
+   "armadilha": "Achar os grupos e responder outra região: n(P) = 25, e 25 − 20 = 5 é quem só faz procedimentos (alternativa A); a pergunta é quem domina as duas.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos dos 105 médicos dominam as duas habilidades.",
-    "chave": "n(I) = 5b, n(C) = 5b/4 e 5b + 5b/4 − b = 105 dão b = 20.",
+    "chave": "n(I) = 5b, n(P) = 5b/4 e 5b + 5b/4 − b = 105 dão b = 20.",
     "cuidado": "Cada porcentagem é de um conjunto, não do total; e a interseção sai da união uma vez."
    }
   },
@@ -1060,7 +1038,7 @@
     "nota": "20% dos de imagem"
    },
    {
-    "linha": "n(C) = b/0,8 = 5b/4",
+    "linha": "n(P) = b/0,8 = 5b/4",
     "nota": "80% dos de procedimentos"
    },
    {
@@ -1072,8 +1050,12 @@
     "nota": "juntar os termos em b"
    },
    {
-    "linha": "b = (105 · 4)/21 = 20",
+    "linha": "b = (105 × 4)/21",
     "nota": "isolar b"
+   },
+   {
+    "linha": "b = 20",
+    "nota": "as duas habilidades"
    }
   ],
   "visual": null,
@@ -1086,7 +1068,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbf0d48cb": {
   "n": "6",
@@ -1330,8 +1315,8 @@
    "antes": {
     "texto": "Primeiro ache a meta: 80 % de 800 ha estão degradados. A banca trata a área reflorestada como uma quantidade que, a cada ano, fica 30 % maior que no ano anterior: começa em 20 ha no 1º ano e é multiplicada por 1,3 a cada ano. A conta pede quando ela chega à área degradada inteira, e o tempo fica no expoente.",
     "formulas": [
-     "área no ano t = 20 · 1,3^(t − 1)",
-     "log (aⁿ) = n · log a"
+     "área no ano t = 20 × 1,3^(t − 1)",
+     "log (aⁿ) = n × log a"
     ],
     "simbolos": [
      [
@@ -1358,65 +1343,69 @@
     },
     {
      "faz": "Monte a condição",
-     "conta": "20 · 1,3^(t − 1) = 640 → 1,3^(t − 1) = 640/20 = 32",
-     "porque": "No 1º ano são 20 ha; cada ano seguinte multiplica por 1,3. O 20 passa dividindo.",
+     "conta": "20 × 1,3^(t − 1) = 640 → 1,3^(t − 1) = 640/20 = 32",
+     "porque": "Aumentar 30 % é multiplicar por 1 + 30/100 = 1,3. No ano 1 a área reflorestada é 20 ha; no ano t ela já foi multiplicada por 1,3 (t − 1) vezes: 1,3^(t − 1), 1,3 elevado a t − 1. Na leitura da banca, essa é a área total já reflorestada, e ela tem de chegar aos 640 ha. O 20 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique log e isole o expoente",
-     "conta": "(t − 1) · log 1,3 = log 32 → (t − 1) · 0,114 = 1,505 → t − 1 = 1,505/0,114 ≈ 13,2",
-     "porque": "O logaritmo traz o expoente para a frente; o 0,114 passa dividindo.",
+     "conta": "log (1,3^(t − 1)) = log 32 → (t − 1) × log 1,3 = log 32 → (t − 1) × 0,114 = 1,505 → t − 1 = 1,505/0,114 ≈ 13,2",
+     "porque": "O t está no expoente. O logaritmo decimal (log) de um número é o expoente a que se eleva 10 para obtê-lo; tirando o log dos dois lados, a propriedade log (aⁿ) = n × log a traz o expoente para a frente. log 1,3 = 0,114 e log 32 = 1,505 vêm do enunciado; o 0,114 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Some o primeiro ano",
-     "conta": "t ≈ 13,2 + 1 = 14,2 anos → alternativa C",
-     "porque": "O expoente conta os anos depois do 1º; o próprio 1º ano entra somando 1.",
+     "conta": "t ≈ 13,2 + 1 = 14,2 anos",
+     "porque": "O expoente t − 1 conta os anos depois do 1º; o próprio 1º ano entra somando 1. São 14,2 anos: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — aproximadamente 14,2 anos.",
    "checagem": "Volte com o resultado: 1,3^13,2 ≈ 31,9, e 20 × 31,9 ≈ 639 ha, praticamente os 640 ha. Ordem de grandeza: 1,3 dobra a cada 2,6 anos, mais ou menos; 32 = 2⁵ são cerca de 13 anos de crescimento.",
    "erradas": {
-    "A": "8,4 anos não confere: 20 · 1,3^7,4 ≈ 139 ha, longe dos 640 ha.",
-    "B": "12,5 anos não confere: 20 · 1,3^11,5 ≈ 409 ha, ainda abaixo dos 640 ha.",
-    "D": "16,3 anos não confere: 20 · 1,3^15,3 ≈ 1108 ha, mais que a fazenda inteira.",
-    "E": "20,4 anos não confere: 20 · 1,3^19,4 ≈ 3247 ha, quatro vezes a fazenda."
+    "A": "Nenhuma leitura dos dados chega a 8,4. O engano mais perto é somar as parcelas de cada ano (20 + 26 + 33,8 + …): a soma chega a 640 ha em 9 anos. Na leitura da banca, a área total reflorestada é que cresce 30 % ao ano: 20 × 1,3^(t − 1) = 640 dá 14,2 anos.",
+    "B": "Nenhuma conta dos dados dá 12,5. O engano mais perto é parar no expoente: 1,505/0,114 ≈ 13,2 é t − 1, os anos depois do 1º; somando o 1º ano, t ≈ 14,2. Em 12,5 anos a área seria só 20 × 1,3^11,5 ≈ 409 ha.",
+    "D": "Nenhuma conta dos dados dá 16,3. O engano mais perto é usar a fazenda inteira como meta: 800/20 = 40, e 1,3^(t − 1) = 40 dá t ≈ 15,1. Só os 80 % degradados contam: 640/20 = 32 e t ≈ 14,2.",
+    "E": "Nenhuma leitura dos dados chega a 20,4: nem a meta errada de 800 ha passa de 15,1 anos. Em 20,4 anos a área seria 20 × 1,3^19,4 ≈ 3247 ha, quatro vezes a fazenda; a conta certa dá t ≈ 14,2."
    },
-   "armadilha": "Esquecer de somar o 1º ano: o expoente dá 13,2, mas a contagem começa com 20 ha já no ano 1.",
-   "alerta": "Leitura da banca: o gabarito retificado (C) trata a área reflorestada acumulada como 20 · 1,3^(t − 1). Se cada ano reflorestasse uma parcela 30 % maior que a do ano anterior e as parcelas fossem somadas, 20 · (1,3ᵗ − 1)/0,3 = 640 daria t ≈ 9 anos, valor que não está nas alternativas; por isso vale a leitura da banca.",
+   "armadilha": "Parar no expoente: 1,505/0,114 ≈ 13,2 é t − 1, os anos depois do 1º. Quem esquece de somar o 1º ano fica abaixo de 14,2 e vai para a alternativa B (12,5 anos); somando 1, t ≈ 14,2.",
+   "alerta": "Leitura da banca: o gabarito retificado (C) trata a área reflorestada acumulada como 20 × 1,3^(t − 1). Se cada ano reflorestasse uma parcela 30 % maior que a do ano anterior e as parcelas fossem somadas, 20 × (1,3ᵗ − 1)/0,3 = 640 daria t ≈ 9 anos, valor que não está nas alternativas; por isso vale a leitura da banca.",
    "essencial": {
     "pede": "Em quantos anos a área reflorestada, crescendo 30 % ao ano a partir de 20 ha, chega à área degradada.",
-    "chave": "20 · 1,3^(t − 1) = 640 dá 1,3^(t − 1) = 32; com os logs, t − 1 ≈ 13,2 e t ≈ 14,2.",
+    "chave": "20 × 1,3^(t − 1) = 640 dá 1,3^(t − 1) = 32; com os logs, t − 1 ≈ 13,2 e t ≈ 14,2.",
     "cuidado": "A meta é 640 ha (80 % de 800), e o 1º ano entra somando 1 ao expoente."
    }
   },
   "caminhos": [
    {
     "nome": "dobras",
-    "ideia": "1,3 dobra a cada ≈ 2,64 anos (log 2 ÷ log 1,3); 32 = 2⁵ são ≈ 13,2 anos depois do 1º, ano 14,2."
+    "ideia": "1,3 dobra a cada ≈ 2,64 anos (log 2/log 1,3); 32 = 2⁵ são ≈ 13,2 anos depois do 1º, ano 14,2."
    }
   ],
   "quadro": [
    {
-    "linha": "0,8 × 800 = 640",
+    "linha": "0,8 × 800 = 640 ha",
     "nota": "área degradada (ha)"
    },
    {
-    "linha": "20 · 1,3^(t − 1) = 640",
+    "linha": "20 × 1,3^(t − 1) = 640",
     "nota": "área reflorestada no ano t"
    },
    {
-    "linha": "1,3^(t − 1) = 32",
+    "linha": "1,3^(t − 1) = 640/20 = 32",
     "nota": "o 20 passa dividindo"
    },
    {
-    "linha": "(t − 1) · 0,114 = 1,505",
+    "linha": "(t − 1) × 0,114 = 1,505",
     "nota": "logaritmo dos dois lados"
    },
    {
-    "linha": "t − 1 ≈ 13,2 → t ≈ 14,2",
-    "nota": "isola t"
+    "linha": "t − 1 = 1,505/0,114 ≈ 13,2",
+    "nota": "isola t − 1"
+   },
+   {
+    "linha": "t ≈ 13,2 + 1 = 14,2 anos",
+    "nota": "soma o 1º ano"
    }
   ],
   "visual": {
@@ -1434,7 +1423,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P775547ce": {
   "n": "10",
@@ -1450,8 +1442,8 @@
     "texto": "A frente e o fundo são trapézios: base de 7 m, um lado de 6 m e o outro de L m. A tangente do ângulo do teto dá L: o teto desce 2 m a cada 7 m. A lateral é um retângulo de 18 m por L m. Tinta vai na parede, não na porta nem na janela: as aberturas saem da conta.",
     "formulas": [
      "tg θ = (cateto oposto)/(cateto adjacente)",
-     "área do trapézio = ((B + b) · h)/2",
-     "área do retângulo = base · altura"
+     "área do trapézio = ((B + b) × h)/2",
+     "área do retângulo = base × altura"
     ],
     "simbolos": [
      [
@@ -1473,43 +1465,43 @@
     {
      "faz": "Calcule L pela tangente",
      "conta": "(6 − L)/7 = 2/7 → 6 − L = 2 → L = 4",
-     "porque": "O teto desce 6 − L metros ao longo dos 7 m da parede; isso dividido por 7 é a tangente dada.",
+     "porque": "No triângulo retângulo formado pelo teto, o cateto vertical é 6 − L (quanto o teto desce) e o horizontal é 7. Tangente = cateto oposto/cateto adjacente, e ela vale 2/7.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as áreas das paredes",
-     "conta": "frente: ((6 + 4) · 7)/2 = 35 | trás: 35 | lateral: 18 · 4 = 72 → 35 + 35 + 72 = 142",
-     "porque": "Frente e fundo têm as mesmas medidas; a lateral é um retângulo.",
+     "conta": "frente = ((6 + 4) × 7)/2 = 35 | trás = 35 | lateral = 18 × 4 = 72 | 35 + 35 + 72 = 142",
+     "porque": "A frente é um trapézio: os lados verticais 6 e 4 são paralelos e ficam a 7 m um do outro; área = ((base maior + base menor) × altura)/2. O fundo tem as mesmas medidas, e a lateral é um retângulo de 18 m por L = 4 m.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as aberturas",
-     "conta": "2,3 · 2,6 + 1,2 · 2,4 + 4 · (1,8 · 1,5) + 2 · (0,4 · 0,4) = 5,98 + 2,88 + 10,8 + 0,32 = 19,98",
+     "conta": "2,3 × 2,6 + 1,2 × 2,4 + 4 × (1,8 × 1,5) + 2 × (0,4 × 0,4) = 5,98 + 2,88 + 10,8 + 0,32 = 19,98",
      "porque": "Porta de entrada, porta lateral, quatro janelas e duas janelinhas não recebem tinta.",
      "tipo": "calcular"
     },
     {
      "faz": "Desconte e escreva em fração",
-     "conta": "142 − 19,98 = 122,02 → 122,02 = 6101/50",
-     "porque": "As alternativas estão em fração; 122,02 · 50 = 6101.",
+     "conta": "142 − 19,98 = 122,02 = 6101/50",
+     "porque": "As alternativas estão em fração: 122,02 = 12202/100, e dividindo em cima e embaixo por 2 sai 6101/50.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "6101/50 m² → alternativa D",
-     "porque": "Essa é a área de parede a pintar, que é o que João calculou.",
+     "conta": "",
+     "porque": "A área de parede a pintar, 6101/50 m², é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 6101/50 m², isto é, 122,02 m²",
-   "checagem": "Pela frente decomposta: retângulo 7 × 4 = 28 m² mais triângulo (7 · 2)/2 = 7 m² dá 35 m², igual ao trapézio. E 6101/50 + 999/50 (as aberturas, 19,98) = 7100/50 = 142. Fecha.",
+   "checagem": "Pela frente decomposta: retângulo 7 × 4 = 28 m² mais triângulo (7 × 2)/2 = 7 m² dá 35 m², igual ao trapézio. E 6101/50 + 999/50 (as aberturas, 19,98) = 7100/50 = 142. Fecha.",
    "erradas": {
     "A": "142 sai de esquecer as aberturas: 35 + 35 + 72 = 142 m² é a área das paredes inteiras, com portas e janelas.",
     "B": "2168/25 = 86,72 não confere: as aberturas somam só 19,98 m², e 142 − 86,72 = 55,28 m² seria o que teria de ser descontado.",
-    "C": "3118/25 = 124,72 sai de descontar só 3 janelas grandes: 142 − (5,98 + 2,88 + 3 · 2,7 + 0,32) = 142 − 17,28 = 124,72.",
+    "C": "3118/25 = 124,72 sai de descontar só 3 janelas grandes: 142 − (5,98 + 2,88 + 3 × 2,7 + 0,32) = 142 − 17,28 = 124,72.",
     "E": "6307/50 = 126,14 não confere: daria 142 − 126,14 = 15,86 m² de aberturas, e nenhuma combinação das portas e janelas dadas soma 15,86."
    },
-   "armadilha": "As quatro janelas grandes estão espalhadas: uma na frente, uma no fundo e duas na lateral; e tudo isso sai da área a pintar.",
+   "armadilha": "Descontar só três janelas grandes dá 142 − 17,28 = 124,72 = 3118/25, alternativa C. São quatro janelas grandes: uma na frente, uma no fundo e duas na lateral, e todas as aberturas saem da área a pintar.",
    "alerta": "",
    "essencial": {
     "pede": "A área das paredes a pintar, sem portas e janelas.",
@@ -1520,7 +1512,7 @@
   "caminhos": [
    {
     "nome": "frente como retângulo mais triângulo",
-    "ideia": "Cada parede de 7 m é um retângulo 7 × 4 = 28 m² com um triângulo (7 · 2)/2 = 7 m² em cima: 35 m², sem usar a fórmula do trapézio."
+    "ideia": "Cada parede de 7 m é um retângulo 7 × 4 = 28 m² com um triângulo (7 × 2)/2 = 7 m² em cima: 35 m², sem usar a fórmula do trapézio."
    }
   ],
   "quadro": [
@@ -1529,15 +1521,15 @@
     "nota": "tangente do teto"
    },
    {
-    "linha": "6 − L = 2 → L = 4",
+    "linha": "L = 4",
     "nota": "o 7 passa multiplicando"
    },
    {
-    "linha": "2 · ((6 + 4) · 7)/2 + 18 · 4 = 70 + 72 = 142",
+    "linha": "35 + 35 + 72 = 142",
     "nota": "frente, fundo e lateral"
    },
    {
-    "linha": "5,98 + 2,88 + 10,8 + 0,32 = 19,98",
+    "linha": "2,3 × 2,6 + 1,2 × 2,4 + 4 × (1,8 × 1,5) + 2 × (0,4 × 0,4) = 5,98 + 2,88 + 10,8 + 0,32 = 19,98",
     "nota": "aberturas"
    },
    {
@@ -1555,7 +1547,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4b1c8441": {
   "n": "19",
@@ -1593,32 +1588,32 @@
    "passos": [
     {
      "faz": "Calcule a volta inteira da Terra",
-     "conta": "C = 3 · 12740 → C = 38220",
-     "porque": "O comprimento da circunferência é C = π · D; com π = 3, o equador mede 38 220 km.",
+     "conta": "comprimento do equador = 3 × 12740 = 38220 km",
+     "porque": "O comprimento da circunferência é π × diâmetro; com π = 3 e diâmetro 12740 km (enunciado), o equador mede 38220 km.",
      "tipo": "calcular"
     },
     {
      "faz": "Tome a fração de 40°",
-     "conta": "s = 40/360 × 38220 → s = 38220/9",
-     "porque": "40° é 1/9 de 360°: o arco é 1/9 da volta, cerca de 4246,67 km.",
+     "conta": "s = 40/360 × 38220 → s = 38220/9 → s ≈ 4246,67 km",
+     "porque": "40° é 40/360 = 1/9 de 360°: o arco s entre as cidades é 1/9 da volta.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pela velocidade",
-     "conta": "t = 4246,67/800 → t ≈ 5,308",
-     "porque": "Tempo é distância sobre velocidade: cerca de 5,308 horas.",
+     "conta": "t = 4246,67/800 → t ≈ 5,308 h",
+     "porque": "O tempo t é distância/velocidade, com os 800 km/h do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta a parte decimal em minutos",
-     "conta": "0,308 × 60 ≈ 18,5",
+     "conta": "0,308 × 60 ≈ 18,5 min",
      "porque": "0,308 h vezes 60 min dá cerca de 18,5 min.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "5 h 18,5 min → alternativa A",
-     "porque": "A alternativa mais próxima é 5 h 18 min; as outras ficam a mais de 50 minutos.",
+     "conta": "",
+     "porque": "5 h e cerca de 18 min: a alternativa A, 5 h 18 min; as outras ficam a mais de 50 minutos.",
      "tipo": "concluir"
     }
    ],
@@ -1630,7 +1625,7 @@
     "D": "2 h 15 min não confere: 2,25 h × 800 km/h = 1800 km, menos da metade do arco de 4246,67 km.",
     "E": "1 h 28 min não confere: 1,467 h × 800 km/h ≈ 1173 km, cerca de um quarto do arco de 4246,67 km."
    },
-   "armadilha": "Ler 5,308 h como 5 h 30 min: a parte decimal da hora vira minutos multiplicando por 60.",
+   "armadilha": "Ler 5,308 h como 5 h 30 min: esse tempo não está em nenhuma alternativa e faz desconfiar da conta certa. A parte decimal da hora vira minutos multiplicando por 60: 0,308 × 60 ≈ 18,5 min, e o tempo é 5 h 18 min.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo de voo sobre um arco de 40° do equador a 800 km/h.",
@@ -1646,23 +1641,19 @@
   ],
   "quadro": [
    {
-    "linha": "C = 3 · 12740 = 38220 km",
+    "linha": "comprimento do equador = 3 × 12740 = 38220 km",
     "nota": "volta inteira da Terra"
    },
    {
-    "linha": "s = 40/360 × 38220",
+    "linha": "s = 40/360 × 38220 → s = 38220/9 → s ≈ 4246,67 km",
     "nota": "40° é 1/9 da volta"
    },
    {
-    "linha": "s ≈ 4246,67 km",
-    "nota": "comprimento do arco"
-   },
-   {
-    "linha": "t = 4246,67/800 ≈ 5,308 h",
+    "linha": "t = 4246,67/800 → t ≈ 5,308 h",
     "nota": "distância sobre velocidade"
    },
    {
-    "linha": "0,308 × 60 ≈ 18,5 min → 5 h 18 min",
+    "linha": "0,308 × 60 ≈ 18,5 min",
     "nota": "parte decimal em minutos"
    }
   ],
@@ -1676,6 +1667,9 @@
    ],
    "data": "2026-11-20",
    "lote": "mat-pend-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

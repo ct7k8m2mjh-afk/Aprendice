@@ -106,42 +106,42 @@
    "passos": [
     {
      "faz": "Use a propriedade da potência",
-     "conta": "log x + (1/2)log x + (1/4)log x + (1/8)log x + (1/16)log x = 62",
-     "porque": "log ⁿ√x = (1/n)log x.",
+     "conta": "log x + log √x + log ⁴√x + log ⁸√x + log ¹⁶√x = 62 → log x + (1/2) log x + (1/4) log x + (1/8) log x + (1/16) log x = 62",
+     "porque": "A raiz de índice n é a potência de expoente 1/n (ⁿ√x = x^(1/n)), e o log de uma potência é o expoente vezes o log: log xᵏ = k × log x.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os coeficientes",
-     "conta": "(16 + 8 + 4 + 2 + 1)/16 = 31/16",
-     "porque": "Denominador comum 16.",
+     "conta": "1 + 1/2 + 1/4 + 1/8 + 1/16 = (16 + 8 + 4 + 2 + 1)/16 = 31/16",
+     "porque": "Com log x em evidência, os números que o multiplicam se somam; o denominador comum é 16.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "31/16 · log x = 62 → log x = 62 · 16/31 = 32",
-     "porque": "62 ÷ 31 = 2 e 2 · 16 = 32.",
+     "conta": "31/16 × log x = 62 → log x = 62 × 16/31 = 32",
+     "porque": "O 31/16 que multiplica passa para o outro lado dividindo, isto é, multiplicando pelo inverso 16/31: 62/31 = 2 e 2 × 16 = 32.",
      "tipo": "calcular"
     },
     {
      "faz": "Responda",
-     "conta": "x = 10³² → alternativa D",
-     "porque": "Log na base 10 igual a 32 significa x = 10³².",
+     "conta": "x = 10³²",
+     "porque": "Log sem base é na base 10: log x = 32 quer dizer x = 10³². É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 10³²",
    "checagem": "Substitua log x = 32: 32 + 16 + 8 + 4 + 2 = 62. Fecha.",
    "erradas": {
-    "A": "10² sai de multiplicar log x pela soma dos índices (1 + 2 + 4 + 8 + 16 = 31) em vez das frações: 31 · log x = 62, log x = 2.",
-    "B": "10⁵ não confere: com log x = 5, a soma dá 5 · 31/16 ≈ 9,7, não 62.",
-    "C": "10¹⁶ não confere: com log x = 16, a soma dá 16 + 8 + 4 + 2 + 1 = 31, metade de 62.",
-    "E": "10⁶⁴ não confere: com log x = 64, a soma dá 64 + 32 + 16 + 8 + 4 = 124, o dobro de 62."
+    "A": "10² sai de multiplicar log x pelos índices das raízes (1 + 2 + 4 + 8 + 16 = 31) em vez de dividir: 31 × log x = 62 e log x = 2. A raiz de índice n divide o log por n.",
+    "B": "10⁵ não confere: com log x = 5, a soma dá 5 × 31/16 ≈ 9,7, não 62. O 5 é a quantidade de termos da soma, não o valor de log x.",
+    "C": "10¹⁶ não confere: com log x = 16, a soma dá 16 + 8 + 4 + 2 + 1 = 31, metade de 62. O 16 é o índice da última raiz, não o valor de log x.",
+    "E": "10⁶⁴ não confere: com log x = 64, a soma dá 64 + 32 + 16 + 8 + 4 = 124, o dobro de 62. O engano mais perto é escrever a soma dos coeficientes como 31/32 em vez de 31/16, o que dá log x = 62 × 32/31 = 64."
    },
-   "armadilha": "Tratar o índice da raiz como multiplicador: a raiz de índice n DIVIDE o log por n.",
+   "armadilha": "Tratar o índice da raiz como multiplicador: somar 1 + 2 + 4 + 8 + 16 = 31, fazer 31 × log x = 62 e marcar 10², a alternativa A. A raiz de índice n divide o log por n.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x que satisfaz a equação.",
-    "chave": "Soma dos coeficientes: 31/16; log x = 62 · 16/31 = 32.",
+    "chave": "Soma dos coeficientes: 31/16; log x = 62 × 16/31 = 32.",
     "cuidado": "log ⁿ√x = (1/n)log x, nunca n · log x."
    }
   },
@@ -153,15 +153,11 @@
   ],
   "quadro": [
    {
-    "linha": "(1 + 1/2 + 1/4 + 1/8 + 1/16) · log x = 62",
-    "nota": "log x em evidência"
-   },
-   {
-    "linha": "31/16 · log x = 62",
+    "linha": "1 + 1/2 + 1/4 + 1/8 + 1/16 = (16 + 8 + 4 + 2 + 1)/16 = 31/16",
     "nota": "soma das frações"
    },
    {
-    "linha": "log x = 62 · 16/31 = 32",
+    "linha": "log x = 62 × 16/31 = 32",
     "nota": "o 31/16 passa invertido"
    },
    {
@@ -179,7 +175,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0051"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa52ea763": {
   "n": "25",
@@ -510,7 +509,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "A razão é (9/2) ÷ 3 = 3/2. O último termo é o primeiro vezes (3/2) elevado a n − 1. Isole a potência e reconheça 729/64 como (3/2)⁶.",
+    "texto": "A razão é (9/2)/3 = 3/2. O último termo é o primeiro vezes (3/2) elevado a n − 1. Isole a potência e reconheça 729/64 como (3/2)⁶.",
     "formulas": [
      "aₙ = a₁ × qⁿ⁻¹",
      "729 = 3⁶ e 64 = 2⁶"
@@ -534,38 +533,38 @@
    "passos": [
     {
      "faz": "Ache a razão",
-     "conta": "q = 9/2 ÷ 3 = 3/2",
-     "porque": "Segundo termo dividido pelo primeiro.",
+     "conta": "q = 9/2 × 1/3 = 3/2",
+     "porque": "Na PG (3, 9/2, …, 2187/64) do enunciado, a razão q é o 2.º termo dividido pelo 1.º; dividir 9/2 por 3 é multiplicar por 1/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o termo geral",
      "conta": "3 × (3/2)ⁿ⁻¹ = 2187/64",
-     "porque": "Último termo = primeiro × qⁿ⁻¹.",
+     "porque": "Termo geral da PG: aₙ = a₁ × qⁿ⁻¹, com a₁ = 3 e q = 3/2. O último termo, 2187/64, está na posição n, que é o número de termos.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a potência",
      "conta": "(3/2)ⁿ⁻¹ = 2187/(64 × 3) → (3/2)ⁿ⁻¹ = 729/64",
-     "porque": "O 3 que multiplica passa dividindo.",
+     "porque": "O 3 que multiplica passa dividindo: 2187/3 = 729.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale os expoentes",
-     "conta": "729/64 = (3/2)⁶ → n − 1 = 6 → n = 6 + 1 = 7",
-     "porque": "3⁶ = 729 e 2⁶ = 64.",
+     "conta": "(3/2)ⁿ⁻¹ = (3/2)⁶ → n − 1 = 6 → n = 7",
+     "porque": "729/64 = 3⁶/2⁶ = (3/2)⁶. Potências de mesma base iguais têm expoentes iguais; o 1 passa somando. São 7 termos, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 7 termos",
    "checagem": "Liste: 3, 9/2, 27/4, 81/8, 243/16, 729/32, 2187/64. São 7 termos.",
    "erradas": {
-    "A": "A não confere: o 5.º termo é 3 × (3/2)⁴ = 243/16, não 2187/64.",
-    "B": "B sai de tomar o expoente 6 como número de termos, esquecendo de somar 1.",
-    "D": "D não confere: o 8.º termo seria 3 × (3/2)⁷ = 6561/128.",
-    "E": "E não confere: o 9.º termo seria 3 × (3/2)⁸ = 19683/256."
+    "A": "Com 5 termos a PG não chega a 2187/64: o 5.º termo é 3 × (3/2)⁴ = 243/16, e ainda faltam duas multiplicações por 3/2.",
+    "B": "6 sai de tomar o expoente 6 de (3/2)⁶ como número de termos. O expoente é n − 1, então n = 6 + 1 = 7.",
+    "D": "Com 8 termos a PG passa do último: o 8.º termo seria 3 × (3/2)⁷ = 6561/128, maior que 2187/64.",
+    "E": "Com 9 termos a PG passa do último: o 9.º termo seria 3 × (3/2)⁸ = 19683/256, maior que 2187/64."
    },
-   "armadilha": "O expoente 6 conta as multiplicações; os termos são 6 + 1 = 7.",
+   "armadilha": "Tomar o expoente 6 de (3/2)⁶ como número de termos e marcar 6, alternativa B. O expoente conta as multiplicações; os termos são 6 + 1 = 7.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos termos tem a PG de 3 a 2187/64.",
@@ -580,6 +579,10 @@
    }
   ],
   "quadro": [
+   {
+    "linha": "q = 9/2 × 1/3 = 3/2",
+    "nota": "razão"
+   },
    {
     "linha": "3 × (3/2)ⁿ⁻¹ = 2187/64",
     "nota": "termo geral"
@@ -601,7 +604,7 @@
     "nota": "iguala expoentes"
    },
    {
-    "linha": "n = 6 + 1 = 7",
+    "linha": "n = 7",
     "nota": "o 1 passa somando"
    }
   ],
@@ -615,7 +618,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2e0444dd": {
   "n": "18",
@@ -630,8 +636,8 @@
    "antes": {
     "texto": "Escreva tudo em seno e cosseno: tg θ = sen θ/cos θ e sec θ = 1/cos θ. Separando a fração, a primeira parte dá 1, e o restante sec θ − cos θ vira sen² θ/cos θ. Dividido pela tangente, sobra só sen θ, então não é preciso nem calcular o cosseno.",
     "formulas": [
-     "tg θ = sen θ ÷ cos θ",
-     "sec θ = 1 ÷ cos θ",
+     "tg θ = sen θ/cos θ",
+     "sec θ = 1/cos θ",
      "1 − cos² θ = sen² θ"
     ],
     "simbolos": [
@@ -650,43 +656,43 @@
     {
      "faz": "Separe a fração",
      "conta": "(tg θ + sec θ − cos θ)/tg θ → 1 + (sec θ − cos θ)/tg θ",
-     "porque": "tg θ sobre tg θ dá 1; o que sobra fica sobre o mesmo denominador.",
+     "porque": "A expressão (tg θ + sec θ − cos θ)/tg θ está no enunciado. tg θ sobre tg θ dá 1; o que sobra fica sobre o mesmo denominador.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique sec θ − cos θ",
      "conta": "1/cos θ − cos θ → (1 − cos² θ)/cos θ → sen² θ/cos θ",
-     "porque": "Com denominador comum cos θ, o numerador 1 − cos² θ é sen² θ pela relação fundamental.",
+     "porque": "sec θ = 1/cos θ (secante é o inverso do cosseno). Com denominador comum cos θ, o numerador 1 − cos² θ é sen² θ pela relação fundamental sen² θ + cos² θ = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pela tangente",
-     "conta": "(sen² θ/cos θ) · (cos θ/sen θ) → sen θ",
-     "porque": "Dividir por sen θ/cos θ é multiplicar pelo inverso; o cos θ cancela e um sen θ também.",
+     "conta": "(sen² θ/cos θ)/(sen θ/cos θ) → (sen² θ/cos θ) × (cos θ/sen θ) → sen θ",
+     "porque": "tg θ = sen θ/cos θ. Dividir por uma fração é multiplicar pelo inverso; o cos θ cancela e um sen θ também.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua o seno",
      "conta": "1 + sen θ = 1 + 1/5 = 6/5",
-     "porque": "A expressão inteira vale 1 + sen θ.",
+     "porque": "A expressão inteira vale 1 + sen θ, e sen θ = 1/5 vem do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "6/5 → alternativa B",
-     "porque": "É o valor pedido.",
+     "conta": "",
+     "porque": "6/5 é a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 6/5",
-   "checagem": "Conta direta com sen θ = 1/5 e cos θ = √24/5 ≈ 0,9798: tg θ ≈ 0,2041 e sec θ ≈ 1,0206, então (0,2041 + 1,0206 − 0,9798) ÷ 0,2041 ≈ 1,2 = 6/5. Com cos θ negativo o resultado é o mesmo.",
+   "checagem": "Conta direta com sen θ = 1/5 e cos θ = √24/5 ≈ 0,9798: tg θ ≈ 0,2041 e sec θ ≈ 1,0206, então (0,2041 + 1,0206 − 0,9798)/0,2041 ≈ 1,2 = 6/5. Com cos θ negativo o resultado é o mesmo.",
    "erradas": {
     "A": "7/5 não confere: a expressão vale 1 + sen θ, e 7/5 exigiria sen θ = 2/5, não 1/5.",
     "C": "4/5 sai de trocar a ordem na subtração, fazendo cos θ − sec θ: o resto vira −sen θ e a expressão dá 1 − 1/5 = 4/5.",
     "D": "3/5 não confere: como a expressão é 1 + sen θ, daria sen θ = −2/5, e o seno dado é 1/5.",
     "E": "2/5 não confere: exigiria 1 + sen θ = 2/5, isto é, sen θ = −3/5, e o seno dado é 1/5."
    },
-   "armadilha": "Achar que precisa do cosseno (com raiz e sinal): a expressão se reduz a 1 + sen θ.",
+   "armadilha": "Inverter a ordem da subtração (cos θ − sec θ) faz o resto virar −sen θ e dá 1 − 1/5 = 4/5, alternativa C; com sec θ − cos θ o resto é +sen θ e a expressão vale 6/5.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de (tg θ + sec θ − cos θ)/tg θ com sen θ = 1/5.",
@@ -702,19 +708,19 @@
   ],
   "quadro": [
    {
-    "linha": "1 + (sec θ − cos θ)/tg θ",
+    "linha": "(tg θ + sec θ − cos θ)/tg θ → 1 + (sec θ − cos θ)/tg θ",
     "nota": "separou a fração"
    },
    {
-    "linha": "sec θ − cos θ = (1 − cos² θ)/cos θ = sen² θ/cos θ",
+    "linha": "1/cos θ − cos θ → (1 − cos² θ)/cos θ → sen² θ/cos θ",
     "nota": "denominador comum"
    },
    {
-    "linha": "(sen² θ/cos θ) · (cos θ/sen θ) = sen θ",
+    "linha": "(sen² θ/cos θ)/(sen θ/cos θ) → (sen² θ/cos θ) × (cos θ/sen θ) → sen θ",
     "nota": "dividiu pela tangente"
    },
    {
-    "linha": "1 + 1/5 = 6/5",
+    "linha": "1 + sen θ = 1 + 1/5 = 6/5",
     "nota": "substituiu sen θ"
    }
   ],
@@ -728,7 +734,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P71d9f870": {
   "n": "17",
@@ -896,26 +905,20 @@
     },
     {
      "faz": "Teste o ponto (0, 0)",
-     "conta": "A(−2, 0) e (0, 0) → m = (0 − 0)/(0 + 2) → m = 0",
-     "porque": "Essa reta é o próprio eixo x, horizontal: inclinação zero, não positiva. Fica descartada.",
+     "conta": "m = (0 − 0)/(0 − (−2)) → m = 0/2 → m = 0",
+     "porque": "Inclinação entre A(−2, 0) e (0, 0). Essa reta é o próprio eixo x, horizontal: inclinação zero, não positiva. Fica descartada.",
      "tipo": "eliminar"
     },
     {
      "faz": "Use o ponto (0, 6)",
-     "conta": "A(−2, 0) e (0, 6) → m = (6 − 0)/(0 + 2) → m = 6/2 → m = 3",
-     "porque": "Inclinação positiva, como o enunciado exige.",
+     "conta": "m = (6 − 0)/(0 − (−2)) → m = 6/2 → m = 3",
+     "porque": "Inclinação entre A(−2, 0) e (0, 6): positiva, como o enunciado exige.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a equação",
-     "conta": "n = 6 (corta o eixo y em 6) → y = 3x + 6",
-     "porque": "O ponto (0, 6) está no eixo y, então ele já dá o coeficiente linear.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "y = 3x + 6 → alternativa B",
-     "porque": "É a única reta com inclinação positiva por A e por um ponto da circunferência no eixo y.",
+     "conta": "y = 3x + 6",
+     "porque": "Na forma y = m × x + n, n é onde a reta corta o eixo y; ela passa por (0, 6), então n = 6. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -924,10 +927,10 @@
    "erradas": {
     "A": "y = 6x + 3 troca os números: em x = −2 dá −9, não passa por A; e corta o eixo y em 3, fora da circunferência (9 − 18 ≠ 0).",
     "C": "y = 3x + 2 tem a inclinação certa, mas em x = −2 dá −4: não passa por A(−2, 0).",
-    "D": "y = 2x + 3 não confere: em x = −2 dá −1, não passa por A; e (0, 3) não está na circunferência.",
+    "D": "y = 2x + 3 corta o eixo y em 3, a altura do centro (0, 3) da circunferência, que não é ponto dela: 0 + 9 − 18 = −9, não 0. E em x = −2 dá −1, não passa por A.",
     "E": "y = 2x + 6 passa por (0, 6), mas em x = −2 dá 2, não passa por A; a inclinação certa é 6/2 = 3."
    },
-   "armadilha": "Achar só um ponto no eixo y: a circunferência toca o eixo em (0, 0) e em (0, 6), e é a inclinação positiva que escolhe (0, 6).",
+   "armadilha": "Confundir o centro da circunferência, (0, 3), com o ponto em que ela corta o eixo y: a reta cortaria o eixo y em 3, como nas alternativas A e D. Fazendo x = 0, os pontos são (0, 0) e (0, 6).",
    "alerta": "",
    "essencial": {
     "pede": "A reta de inclinação positiva por A(−2, 0) e por um ponto da circunferência no eixo y.",
@@ -943,15 +946,11 @@
   ],
   "quadro": [
    {
-    "linha": "y² − 6y = 0 → y(y − 6) = 0",
-    "nota": "x = 0 na circunferência"
+    "linha": "0² + y² − 6y = 0 → y(y − 6) = 0 → y = 0 ou y = 6",
+    "nota": "x = 0 na circunferência: pontos (0, 0) e (0, 6)"
    },
    {
-    "linha": "y = 0 ou y = 6",
-    "nota": "pontos (0, 0) e (0, 6)"
-   },
-   {
-    "linha": "m = (6 − 0)/(0 − (−2)) = 6/2 = 3",
+    "linha": "m = (6 − 0)/(0 − (−2)) → m = 6/2 → m = 3",
     "nota": "reta por A e (0, 6)"
    },
    {
@@ -969,7 +968,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8238a39e": {
   "n": "23",
@@ -999,37 +1001,31 @@
     {
      "faz": "Conte os pares possíveis",
      "conta": "C(30, 2) = (30 × 29)/2 = 870/2 = 435",
-     "porque": "O par {3, 17} é o mesmo que {17, 3}: divide-se por 2 as escolhas em sequência.",
+     "porque": "C(30, 2) é a combinação: quantos pares sem ordem se tiram de 30 números. O par {3, 17} é o mesmo que {17, 3}: 30 × 29 conta cada par duas vezes, por isso divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os casos favoráveis",
-     "conta": "3 apostas diferentes → 3 pares favoráveis",
-     "porque": "Cada aposta é um par distinto; o apostador ganha se o sorteado for um deles.",
+     "conta": "favoráveis = 3",
+     "porque": "Cada aposta é um par distinto; o apostador ganha se o par sorteado for um dos três.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte e simplifique a probabilidade",
-     "conta": "3/435 → 1/145",
-     "porque": "Favoráveis sobre possíveis; o 3 cancela com o 435 = 3 × 145.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1/145 → alternativa C",
-     "porque": "É a chance de o par sorteado ser uma das três apostas.",
+     "conta": "3/435 = 1/145",
+     "porque": "Probabilidade é casos favoráveis sobre casos possíveis. O 3 cancela com 435 = 3 × 145. 1/145 é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1/145",
    "checagem": "Pense em uma aposta só: a chance é 1/435. Três apostas diferentes não se sobrepõem, então a chance triplica: 3 × 1/435 = 1/145.",
    "erradas": {
-    "A": "1/15 não confere: corresponderia a 29 apostas entre 435 pares (435/15 = 29), não a 3.",
+    "A": "1/15 sai de olhar um número só: a aposta tem 2 números entre 30, 2/30 = 1/15. Mas é preciso acertar o par inteiro: 3 pares favoráveis entre 435 possíveis, 3/435 = 1/145.",
     "B": "1/75 não confere: 435/75 = 5,8 não é inteiro, então 1/75 não é 3 pares sobre 435.",
     "D": "1/300 sai de contar pares com ordem e com repetição: 30 × 30 = 900 e 3/900 = 1/300. Os dois números são diferentes e a ordem não importa.",
     "E": "1/900 sai de contar uma aposta só sobre 30 × 30 = 900 resultados, esquecendo as três apostas e contando ordem e repetição."
    },
-   "armadilha": "O resultado é um par sem ordem: o espaço é C(30, 2) = 435, não 30 × 30.",
+   "armadilha": "Contar os resultados como 30 × 30 = 900 (com ordem e repetição): 3/900 = 1/300, alternativa D. O par sorteado tem dois números diferentes e sem ordem: 435 pares.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de ganhar com 3 apostas de 2 números entre 30.",
@@ -1045,16 +1041,12 @@
   ],
   "quadro": [
    {
-    "linha": "C(30, 2) = 870/2 = 435",
+    "linha": "C(30, 2) = (30 × 29)/2 = 870/2 = 435",
     "nota": "pares possíveis"
    },
    {
-    "linha": "P = 3/435",
-    "nota": "3 apostas favoráveis"
-   },
-   {
     "linha": "3/435 = 1/145",
-    "nota": "simplifica por 3"
+    "nota": "3 apostas favoráveis, simplifica por 3"
    }
   ],
   "visual": null,
@@ -1067,7 +1059,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfbc8c54a": {
   "n": "19",
@@ -1204,8 +1199,8 @@
    "antes": {
     "texto": "O lucro do mês é o que se vende menos o que se gasta. A venda é quantidade × preço de venda; o custo é C_A (fixo) mais quantidade × preço de custo. Dá para juntar: lucro = quantidade × (venda − custo por peça) − C_A. Com os quatro lucros na mão, compare o sobe e desce com cada gráfico.",
     "formulas": [
-     "C = C_A + C_V, com C_V = x · (custo por peça)",
-     "lucro = x · (venda por peça − custo por peça) − C_A"
+     "C = C_A + C_V, com C_V = x × (custo por peça)",
+     "lucro = x × (venda por peça − custo por peça) − C_A"
     ],
     "simbolos": [
      [
@@ -1226,38 +1221,38 @@
    "passos": [
     {
      "faz": "Calcule o lucro de janeiro e fevereiro",
-     "conta": "jan: 100 · (60 − 30) − 2000 = 3000 − 2000 = 1000 ; fev: 180 · (50 − 35) − 1900 = 2700 − 1900 = 800",
-     "porque": "Cada peça dá a diferença entre venda e custo; do total, sai o custo fixo do mês.",
+     "conta": "jan: 100 × (60 − 30) − 2000 → 100 × 30 − 2000 → 3000 − 2000 = 1000 | fev: 180 × (50 − 35) − 1900 → 180 × 15 − 1900 → 2700 − 1900 = 800",
+     "porque": "O lucro é vendas menos custo. Com x peças, vendas = x × preço de venda e custo = C_A + x × preço de custo, em que C_A é o custo fixo do mês (aluguel, telefone), na última linha do quadro. Juntando: lucro = x × (venda − custo) − C_A; a diferença venda − custo é a margem, o que cada peça deixa.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o lucro de março e abril",
-     "conta": "mar: 200 · (60 − 25) − 2100 = 7000 − 2100 = 4900 ; abr: 150 · (55 − 30) − 2000 = 3750 − 2000 = 1750",
+     "conta": "mar: 200 × (60 − 25) − 2100 → 200 × 35 − 2100 → 7000 − 2100 = 4900 | abr: 150 × (55 − 30) − 2000 → 150 × 25 − 2000 → 3750 − 2000 = 1750",
      "porque": "Mesma conta: margem por peça vezes quantidade, menos C_A.",
      "tipo": "calcular"
     },
     {
      "faz": "Descreva o formato do gráfico",
-     "conta": "1000 → 800 → 4900 → 1750 : desce pouco, sobe muito, desce até acima de janeiro",
-     "porque": "O pico é março; fevereiro é o menor valor; abril (1750) fica acima de janeiro (1000).",
+     "conta": "1000 > 800 | 4900 > 800 | 4900 > 1750 | 1750 > 1000",
+     "porque": "Fevereiro é o menor lucro, março é o pico e abril (1750) fica acima de janeiro (1000).",
      "tipo": "comparar"
     },
     {
      "faz": "Teste os gráficos e escolha",
-     "conta": "a, c, e: sobem de jan para fev (errado) ; b: abril maior que março (errado) ; d: tudo bate → alternativa D",
-     "porque": "Só o gráfico d tem a pequena queda até fevereiro, o pico em março e abril acima de janeiro.",
+     "conta": "",
+     "porque": "Os gráficos das alternativas A, C e E sobem de janeiro para fevereiro, e no da alternativa B abril fica acima de março. Só o gráfico da alternativa D tem a pequena queda até fevereiro, o pico em março e abril acima de janeiro.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa D — o gráfico d: queda leve até fevereiro, pico em março e abril acima de janeiro",
-   "checagem": "Calcule pelo caminho longo, venda menos custo total: março vende 200 · 60 = 12000 e gasta 2100 + 200 · 25 = 7100; 12000 − 7100 = 4900. Fevereiro: 180 · 50 = 9000 e 1900 + 180 · 35 = 8200; 9000 − 8200 = 800. Os valores conferem.",
+   "resposta": "Alternativa D — lucro com queda leve até fevereiro, pico em março e abril acima de janeiro",
+   "checagem": "Calcule pelo caminho longo, venda menos custo total: março vende 200 × 60 = 12000 e gasta 2100 + 200 × 25 = 7100; 12000 − 7100 = 4900. Fevereiro: 180 × 50 = 9000 e 1900 + 180 × 35 = 8200; 9000 − 8200 = 800. Os valores conferem.",
    "erradas": {
-    "A": "O gráfico a não confere: sobe de janeiro para fevereiro, mas o lucro cai de 1000 para 800; e o pico de março mal passa fevereiro, quando 4900 é mais de seis vezes 800.",
-    "B": "O gráfico b não confere: abril aparece acima de março, mas o lucro cai de 4900 para 1750.",
-    "C": "O gráfico c não confere: sobe de janeiro para fevereiro (o lucro cai de 1000 para 800) e quase não muda de março para abril (cai de 4900 para 1750).",
-    "E": "O gráfico e não confere: sobe de janeiro para fevereiro, quando o lucro cai, e termina abril abaixo de janeiro, quando 1750 é maior que 1000."
+    "A": "Quem marca A desenha a quantidade de peças (100, 180, 200, 150), que tem exatamente esse formato. Mas o gráfico pede o lucro, 1000, 800, 4900 e 1750, que cai de janeiro para fevereiro porque a margem por peça cai de 30 para 15 reais.",
+    "B": "Nesse gráfico abril aparece acima de março, mas o lucro cai de 4900 em março para 1750 em abril.",
+    "C": "Nesse gráfico o lucro sobe de janeiro para fevereiro e quase não muda de março para abril, mas ele cai de 1000 para 800 e depois de 4900 para 1750.",
+    "E": "Nesse gráfico fevereiro fica acima de janeiro e abril termina abaixo de janeiro, mas o lucro cai de 1000 para 800 e abril (1750) fica acima de janeiro (1000)."
    },
-   "armadilha": "Fevereiro vende mais peças que janeiro, mas lucra menos, porque a margem por peça cai de 30 para 15 reais.",
+   "armadilha": "Fevereiro vende mais peças que janeiro (180 contra 100), mas lucra menos (800 contra 1000), porque a margem por peça cai de 30 para 15 reais; quem desenha a quantidade de peças (100, 180, 200, 150) chega ao gráfico da alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "O gráfico que representa o lucro mensal de janeiro a abril.",
@@ -1273,24 +1268,20 @@
   ],
   "quadro": [
    {
-    "linha": "jan: 100 · 30 − 2000 = 1000",
-    "nota": "margem 60 − 30 = 30 por peça"
+    "linha": "jan: 100 × (60 − 30) − 2000 → 100 × 30 − 2000 → 3000 − 2000 = 1000",
+    "nota": "margem de 30 reais por peça"
    },
    {
-    "linha": "fev: 180 · 15 − 1900 = 800",
-    "nota": "margem 50 − 35 = 15"
+    "linha": "fev: 180 × (50 − 35) − 1900 → 180 × 15 − 1900 → 2700 − 1900 = 800",
+    "nota": "mais peças, margem de 15: lucra menos"
    },
    {
-    "linha": "mar: 200 · 35 − 2100 = 4900",
-    "nota": "margem 60 − 25 = 35"
+    "linha": "mar: 200 × (60 − 25) − 2100 → 200 × 35 − 2100 → 7000 − 2100 = 4900",
+    "nota": "margem de 35: o pico"
    },
    {
-    "linha": "abr: 150 · 25 − 2000 = 1750",
-    "nota": "margem 55 − 30 = 25"
-   },
-   {
-    "linha": "1000 → 800 → 4900 → 1750",
-    "nota": "desce, sobe muito, desce: gráfico d"
+    "linha": "abr: 150 × (55 − 30) − 2000 → 150 × 25 − 2000 → 3750 − 2000 = 1750",
+    "nota": "acima de janeiro"
    }
   ],
   "visual": null,
@@ -1303,7 +1294,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P53fdf69e": {
   "n": "15",
@@ -1341,49 +1335,43 @@
    "passos": [
     {
      "faz": "Separe raio e altura",
-     "conta": "d = 2 m → r = 2/2 = 1 m | h = 4 m",
-     "porque": "A fórmula usa o raio; o enunciado deu o diâmetro.",
+     "conta": "r = 2/2 → r = 1 m | h = 4 m",
+     "porque": "A fórmula usa o raio; o enunciado deu o diâmetro, 2 m, e a altura, 4 m.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o volume total da caixa",
-     "conta": "V = π · r² · h → V = 3,1 · 1² · 4 → V = 12,4 m³",
-     "porque": "Volume do cilindro é a área do círculo da base vezes a altura.",
+     "conta": "V = π × r² × h → V = 3,1 × 1² × 4 → V = 12,4 m³",
+     "porque": "Volume do cilindro é a área do círculo da base (π × r²) vezes a altura, com π = 3,1, como a prova manda.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta para litros",
-     "conta": "12,4 m³ × 1 000 = 12 400 L",
-     "porque": "Cada metro cúbico cabe 1 000 litros, e as alternativas estão em litros.",
+     "conta": "12,4 × 1 000 = 12 400 L",
+     "porque": "Em cada metro cúbico cabem 1 000 litros, e as alternativas estão em litros.",
      "tipo": "calcular"
     },
     {
      "faz": "Tome 98% do volume",
      "conta": "0,98 × 12 400 = 12 152 L",
-     "porque": "A boia ocupa espaço, e o máximo de água é 98% do volume total.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "12 152 L → alternativa A",
-     "porque": "A pergunta é a quantidade máxima de água, já descontada a boia.",
+     "porque": "A boia ocupa espaço, e o máximo de água é 98% do volume total. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 12.152 litros",
    "checagem": "Pelo que falta: a boia ocupa 2% de 12 400 L, que são 248 L; 12 400 − 248 = 12 152 L. Fecha.",
    "erradas": {
-    "B": "18.402 litros não confere: 18 402 ÷ 0,98 = 18 777,6 L, que não é π·r²·h com r = 1 m e h = 4 m (12 400 L) nem com o diâmetro no lugar do raio (49 600 L).",
-    "C": "24.304 litros sai de usar 2·π·r·h, a fórmula da área lateral: 2 × 3,1 × 1 × 4 = 24,8, e 0,98 × 24 800 = 24 304.",
+    "B": "18.402 litros não confere: o volume total teria de ser 18402/0,98 ≈ 18 778 L, mas π × r² × h com r = 1 m e h = 4 m dá 12 400 L (e com o diâmetro no lugar do raio, 49 600 L).",
+    "C": "24.304 litros sai de usar 2 × π × r × h, a fórmula da área lateral: 2 × 3,1 × 1 × 4 = 24,8, e 0,98 × 24 800 = 24 304.",
     "D": "24.800 litros sai da mesma troca de fórmula (2 × 3,1 × 1 × 4 = 24,8 m³) e ainda sem descontar os 2% da boia.",
     "E": "48.608 litros sai de usar o diâmetro como raio: 3,1 × 2² × 4 = 49,6 m³, e 0,98 × 49 600 = 48 608 L."
    },
-   "armadilha": "Os 2 m são o diâmetro: com 2 m de raio o volume sai quatro vezes maior.",
+   "armadilha": "Os 2 m são o diâmetro: usar 2 m como raio dá 3,1 × 2² × 4 = 49,6 m³ e, com os 98%, 48.608 litros, a alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "A quantidade máxima de água, em litros, numa caixa cilíndrica que só pode encher até 98%.",
     "chave": "V = 3,1 × 1² × 4 = 12,4 m³ = 12 400 L; 98% disso são 12 152 L.",
-    "cuidado": "Raio é metade do diâmetro, e o volume do cilindro é π·r²·h, não 2·π·r·h."
+    "cuidado": "Raio é metade do diâmetro, e o volume do cilindro é π × r² × h, não 2 × π × r × h."
    }
   },
   "caminhos": [
@@ -1394,19 +1382,19 @@
   ],
   "quadro": [
    {
-    "linha": "r = 2/2 = 1 m ; h = 4 m",
+    "linha": "r = 2/2 → r = 1 m | h = 4 m",
     "nota": "raio é a metade do diâmetro"
    },
    {
-    "linha": "V = 3,1 · 1² · 4 = 12,4 m³",
+    "linha": "V = π × r² × h → V = 3,1 × 1² × 4 → V = 12,4 m³",
     "nota": "volume do cilindro"
    },
    {
-    "linha": "12,4 m³ = 12 400 L",
+    "linha": "12,4 × 1 000 = 12 400 L",
     "nota": "1 m³ = 1 000 L"
    },
    {
-    "linha": "0,98 · 12 400 = 12 152 L",
+    "linha": "0,98 × 12 400 = 12 152 L",
     "nota": "98% do volume"
    }
   ],
@@ -1420,6 +1408,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

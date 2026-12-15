@@ -124,26 +124,20 @@
    "passos": [
     {
      "faz": "Teste I",
-     "conta": "m(r) = −1, m(s) = 1 → produto −1 | x + (x − 1) = 5 → x = 3, y = 2 → verdadeira",
-     "porque": "Perpendiculares e encontro em (3, 2).",
+     "conta": "x + y − 5 = 0 → y = −x + 5 | (−1) × 1 = −1 | x + (x − 1) = 5 → 2x = 6 → x = 3 | y = 3 − 1 = 2",
+     "porque": "Com y isolado, a inclinação é o número que multiplica x: −1 em r e 1 em s. Produto −1 quer dizer perpendiculares. Trocando y por x − 1 na equação de r sai o encontro (3, 2): I verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste II",
-     "conta": "d((4, 3), r) = |4 + 3 − 5|/√2 = √2 = raio; contato: (4, 3) − (1, 1) = (3, 2) → verdadeira",
-     "porque": "Raio √2; o pé da perpendicular é (3, 2).",
+     "conta": "d = |4 + 3 − 5|/√(1² + 1²) = 2/√2 = √2 | (3 − 4)² + (2 − 3)² = 2 | 3 + 2 − 5 = 0",
+     "porque": "Em (x − 4)² + (y − 3)² = 2 o centro é (4, 3) e o raio é √2 (o 2 é o raio ao quadrado). Distância de (x₀, y₀) à reta ax + by + c = 0: |ax₀ + by₀ + c|/√(a² + b²), aqui a = 1, b = 1, c = −5. Tangente toca a circunferência num ponto só, o que acontece quando a distância do centro à reta é igual ao raio. (3, 2) está na circunferência e em r: é o ponto de contato. II verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste III",
-     "conta": "r no eixo x: (5, 0) | s: (1, 0) | vértice (3, 2) → (5 − 1) × 2/2 = 4 ≠ 8 → falsa",
-     "porque": "Base 4, altura 2.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Conte",
-     "conta": "I e II → 2 corretas → alternativa C",
-     "porque": "Quantidade de afirmações verdadeiras.",
+     "faz": "Teste III e conte",
+     "conta": "0 = −x + 5 → x = 5 | 0 = x − 1 → x = 1 | (5 − 1) × 2/2 = 4",
+     "porque": "No eixo x, y = 0: r corta em (5, 0) e s em (1, 0), base 4; o terceiro vértice é o encontro (3, 2), altura 2. Área do triângulo = base × altura/2 = 4, não 8: III falsa. Só I e II são verdadeiras: 2 afirmações, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -154,12 +148,12 @@
     "B": "Quem marca B aceita a I, mas na II toma o raio como 2, quando 2 é o raio ao quadrado. A distância do centro à reta é 2/√2 = √2, igual ao raio: tangente.",
     "D": "3 sai de aceitar a III, mas a área é (5 − 1) × 2/2 = 4, não 8."
    },
-   "armadilha": "Na III, esquecer o ÷ 2: 4 × 2 = 8 é o valor da afirmação, mas a área é 4.",
+   "armadilha": "Na III, esquecer de dividir por 2 a área do triângulo: base 4 × altura 2 = 8 faz a III parecer certa e leva a 3 corretas, alternativa D. A área é 4 × 2/2 = 4.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas afirmações são corretas.",
     "chave": "I e II verdadeiras; III dá 4, não 8.",
-    "cuidado": "Área de triângulo tem ÷ 2."
+    "cuidado": "Área de triângulo é base × altura/2."
    }
   },
   "caminhos": [
@@ -170,16 +164,16 @@
   ],
   "quadro": [
    {
-    "linha": "I: (−1)(1) = −1; (3, 2)",
-    "nota": "verdadeira"
+    "linha": "x + y − 5 = 0 → y = −x + 5 | (−1) × 1 = −1 | x + (x − 1) = 5 → 2x = 6 → x = 3 | y = 3 − 1 = 2",
+    "nota": "I verdadeira"
    },
    {
-    "linha": "II: |2|/√2 = √2",
-    "nota": "verdadeira"
+    "linha": "d = |4 + 3 − 5|/√(1² + 1²) = 2/√2 = √2 | (3 − 4)² + (2 − 3)² = 2 | 3 + 2 − 5 = 0",
+    "nota": "II verdadeira"
    },
    {
-    "linha": "III: 4 × 2/2 = 4",
-    "nota": "falsa"
+    "linha": "0 = −x + 5 → x = 5 | 0 = x − 1 → x = 1 | (5 − 1) × 2/2 = 4",
+    "nota": "III falsa"
    }
   ],
   "visual": null,
@@ -192,7 +186,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0032"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P359dcef8": {
   "n": "24",
@@ -213,15 +210,15 @@
    "pista": "Quantos homens e quantas mulheres vieram a óbito?",
    "passos": [
     {
-     "faz": "Óbitos",
-     "conta": "homens 0,05 × 80 = 4 | mulheres 0,10 × 120 = 12 | total 16",
-     "porque": "Por grupo.",
+     "faz": "Conte os óbitos",
+     "conta": "0,05 × 80 = 4 | 0,10 × 120 = 12 | 4 + 12 = 16",
+     "porque": "5% dos 80 homens e 10% das 120 mulheres morreram (enunciado); juntos são os 16 óbitos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Condicional",
-     "conta": "4/16 = 0,25 → alternativa B",
-     "porque": "Homens entre os óbitos.",
+     "faz": "Divida pelo grupo da condição",
+     "conta": "4/16 = 0,25",
+     "porque": "Sabe-se que a pessoa sorteada morreu: o sorteio fica entre os 16 óbitos, e 4 são homens. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -232,7 +229,7 @@
     "C": "0,33 ≈ 4/12 divide os óbitos de homens pelos de mulheres, não pelo total de 16 óbitos.",
     "D": "0,50 = 5%/10% compara as taxas sem levar em conta que há 80 homens e 120 mulheres."
    },
-   "armadilha": "Dividir os 4 homens pelos 200 do estudo: a condição é ter vindo a óbito.",
+   "armadilha": "Dividir os 4 homens pelos 200 do estudo: 4/200 = 0,02, alternativa A. A condição é ter vindo a óbito: são 16.",
    "alerta": "",
    "essencial": {
     "pede": "P(homem | óbito).",
@@ -248,12 +245,12 @@
   ],
   "quadro": [
    {
-    "linha": "4 | 12 | 16",
+    "linha": "0,05 × 80 = 4 | 0,10 × 120 = 12 | 4 + 12 = 16",
     "nota": "óbitos"
    },
    {
     "linha": "4/16 = 0,25",
-    "nota": "condicional"
+    "nota": "homens entre os óbitos"
    }
   ],
   "visual": null,
@@ -266,7 +263,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcccde0b4": {
   "n": "26",
@@ -302,32 +302,32 @@
    "passos": [
     {
      "faz": "Identifique O como baricentro",
-     "conta": "AN e BM são medianas → O = baricentro",
-     "porque": "N é ponto médio de BC e M é ponto médio de AC, então AN e BM vão de vértice a ponto médio.",
+     "conta": "",
+     "porque": "N é ponto médio de BC e M é ponto médio de AC, então AN e BM são medianas (segmento de um vértice ao ponto médio do lado oposto); o encontro O delas é o baricentro.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o semiperímetro",
      "conta": "p = (16 + 14 + 10)/2 = 40/2 = 20",
-     "porque": "Heron pede a metade do perímetro.",
+     "porque": "Com os três lados conhecidos, a área sai pela fórmula de Heron: área = √(p × (p − a) × (p − b) × (p − c)), em que a, b e c são os lados e p é o semiperímetro, a metade da soma dos lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique Heron",
-     "conta": "área = √(20 · 4 · 6 · 10) = √4800 → √(1600 · 3) = 40√3 cm²",
-     "porque": "p − a, p − b e p − c são 4, 6 e 10. Fatorar 4800 = 1600 · 3 tira o 40 da raiz.",
+     "conta": "área = √(20 × 4 × 6 × 10) → área = √4800 → área = √(1600 × 3) → área = 40√3",
+     "porque": "p − a, p − b e p − c são 20 − 16 = 4, 20 − 14 = 6 e 20 − 10 = 10. Como 4800 = 1600 × 3 e √1600 = 40, o 40 sai da raiz.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as partes que formam OMCN",
-     "conta": "OMCN = 2 · (40√3)/6 → OMCN = (40√3)/3 cm²",
-     "porque": "A mediana CO (a terceira, que passa por O) divide OMCN em OMC e OCN, dois dos seis triângulos iguais.",
+     "conta": "OMCN = 2 × (40√3)/6 → OMCN = (40√3)/3",
+     "porque": "As três medianas cortam o triângulo em 6 triângulos de mesma área, cada um com 1/6 do total. A terceira mediana, de C, passa por O e divide OMCN em OMC e OCN: dois desses seis.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "(40√3)/3 cm² → alternativa A",
-     "porque": "É a área do quadrilátero pedida.",
+     "conta": "",
+     "porque": "A área do quadrilátero OMCN é (40√3)/3 cm²: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -338,7 +338,7 @@
     "C": "(40√3)/6 sai de contar só um dos seis triângulos iguais, OMC ou OCN. OMCN tem dois.",
     "D": "(20√3)/3 é o mesmo número que (40√3)/6: um só dos seis triângulos iguais. OMCN tem dois deles."
    },
-   "armadilha": "OMCN não é um dos seis triângulos das medianas, mas dois deles juntos: um terço da área total.",
+   "armadilha": "Contar OMCN como um só dos seis triângulos das medianas: (40√3)/6 = (20√3)/3, alternativa C ou alternativa D, que valem o mesmo. OMCN tem dois deles: (40√3)/3.",
    "alerta": "As alternativas C e D têm o mesmo valor, (40√3)/6 = (20√3)/3; isso não muda a resposta.",
    "essencial": {
     "pede": "A área de OMCN, com O no encontro das medianas AN e BM.",
@@ -354,19 +354,19 @@
   ],
   "quadro": [
    {
-    "linha": "p = (16 + 14 + 10)/2 = 20",
+    "linha": "p = (16 + 14 + 10)/2 = 40/2 = 20",
     "nota": "semiperímetro"
    },
    {
-    "linha": "área = √(20 · 4 · 6 · 10) = √4800",
+    "linha": "área = √(20 × 4 × 6 × 10)",
     "nota": "Heron"
    },
    {
-    "linha": "√4800 = √(1600 · 3) = 40√3",
-    "nota": "tira 40 da raiz"
+    "linha": "área = 40√3",
+    "nota": "tira 40 da raiz, em cm²"
    },
    {
-    "linha": "OMCN = 2 · (40√3)/6 = (40√3)/3",
+    "linha": "OMCN = (40√3)/3",
     "nota": "dois dos seis triângulos"
    }
   ],
@@ -380,7 +380,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc84ca4e6": {
   "n": "23",

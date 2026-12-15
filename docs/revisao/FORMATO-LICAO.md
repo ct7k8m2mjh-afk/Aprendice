@@ -114,6 +114,8 @@ A lição pede a figura pelo nome (`figura`) e, em cada parada, a `cena`. Os mot
 
 Fica no estado do aluno, em `materias[<m>].livro` (campo novo e opcional; a versão do estado não mudou): por tópico, o estado de cada parada (`ok` = Entendi, `dep` = voltar depois), a parada onde ele parou (a fita "parei aqui") e o passo onde estava nela (`parei.p`, opcional: é ali que a parada reabre), as respostas do Confira, os trechos que ele marcou com marca-texto (por parágrafo) e o palpite que escreveu em cada pergunta. Cada parte guarda o momento da mudança; ao juntar dois aparelhos fica a mais recente. "Lido" e "marcado para rever" dos tópicos sem lição continuam em `materias[<m>].geral`, como na revisão geral.
 
+No tabuleiro "A matéria inteira" (`/m/mat/geral/materia`), um tópico com lição conta como estudado quando todas as paradas estão em "Entendi" (ou quando foi marcado como lido no resumo); com pelo menos uma parada entendida, o capítulo aparece como começado. Nenhum campo novo no estado.
+
 ## Antes de publicar uma lição
 
 Uma lição é material de estudo: passa pelas lentes do princípio 3 (fatos contra a fonte; utilidade, tamanho e estilo de prova; fatos de novo no que mudou) antes de ir ao ar. Pendências de conteúdo conhecidas do capítulo M10.4: `docs/revisao-site/atelie/revisao-livro/LEIA.md`.

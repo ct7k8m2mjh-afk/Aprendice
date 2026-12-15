@@ -203,13 +203,7 @@ describe('texto da lição e passos da parada', () => {
     expect(rotaLivro('mat', 'M10.4', { p: 's2', passo: 3 })).toBe('/m/mat/geral/M10.4?p=s2&passo=3');
     expect(rotaLivro('mat', 'M10.4', { p: 's3', passo: 'tudo' })).toBe('/m/mat/geral/M10.4?p=s3&passo=tudo');
     expect(rotaLivro('mat')).toBe('/m/mat/geral');
-  });
-  it('modo com o menu do site (?menu=1, alternativa em avaliação): o parâmetro acompanha os endereços do livro', () => {
-    expect(rotaLivro('mat', 'M10.4', { menu: true })).toBe('/m/mat/geral/M10.4?menu=1');
-    expect(rotaLivro('mat', 'M10.4', { p: 's2', passo: 3, menu: true })).toBe('/m/mat/geral/M10.4?menu=1&p=s2&passo=3');
-    expect(rotaLivro('mat', 'M10.4', { menu: false })).toBe('/m/mat/geral/M10.4'); // sem o parâmetro: a tela inteira de sempre
     expect(rotaSumario('mat')).toBe('/m/mat/geral/sumario');
-    expect(rotaSumario('mat', true)).toBe('/m/mat/geral/sumario?menu=1');
   });
 });
 
@@ -509,6 +503,9 @@ describe('as outras matérias continuam na tela de tópicos', () => {
     for (const m of outras) expect(desenha(`/m/${m}/geral`), m).toBe('TELA-DE-TOPICOS');
     expect(desenha('/m/fs/geral/sociologia')).toBe('TELA-DE-TOPICOS');
     expect(desenha('/m/mat/geral')).not.toContain('TELA-DE-TOPICOS');
+    // a matéria inteira (tabuleiro) só existe no livro de Matemática; nas outras, o endereço continua na tela de tópicos
+    expect(desenha('/m/mat/geral/materia')).not.toContain('TELA-DE-TOPICOS');
+    expect(desenha('/m/bio/geral/materia')).toBe('TELA-DE-TOPICOS');
   });
   it('o App usa essa rota nos dois endereços da revisão geral', () => {
     const app = readFileSync(join(RAIZ, 'app/src/App.tsx'), 'utf-8');

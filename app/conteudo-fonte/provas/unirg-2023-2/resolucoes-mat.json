@@ -119,7 +119,7 @@
     {
      "faz": "Monte a equação",
      "conta": "5 + (n − 1) × 4 = 445",
-     "porque": "Primeira figura com 5 ícones e 4 a mais por figura.",
+     "porque": "Cada figura tem 4 ícones a mais que a anterior: é uma PA (progressão aritmética) com primeiro termo a₁ = 5 e razão r = 4. Pelo termo geral aₙ = a₁ + (n − 1) × r, a figura n tem 5 + (n − 1) × 4 ícones; o (n − 1) é porque a 1ª figura não recebeu acréscimo. Iguale a 445.",
      "tipo": "calcular"
     },
     {
@@ -137,18 +137,18 @@
     {
      "faz": "Some 1",
      "conta": "n = 110 + 1 = 111",
-     "porque": "110 saltos depois da 1.ª figura é a 111.ª.",
+     "porque": "110 saltos depois da 1ª figura chega-se à 111ª: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 111.º termo",
    "checagem": "Substitua: 5 + 110 × 4 = 5 + 440 = 445.",
    "erradas": {
-    "A": "A não confere: o 100.º termo tem 5 + 99 × 4 = 401 ícones.",
-    "B": "B não confere: o 101.º termo tem 5 + 100 × 4 = 405 ícones.",
-    "C": "C sai de esquecer o − 1: 5 + 4n = 445 dá n = 110; mas o 110.º termo tem 5 + 109 × 4 = 441 ícones."
+    "A": "100º não confere: a figura 100 tem 5 + 99 × 4 = 401 ícones, não 445.",
+    "B": "101º não confere: a figura 101 tem 5 + 100 × 4 = 405 ícones, não 445.",
+    "C": "110º sai de esquecer o (n − 1): 5 + 4 × n = 445 dá n = 110. Mas a figura 110 tem 5 + 109 × 4 = 441 ícones; 445 é a 111ª."
    },
-   "armadilha": "440/4 = 110 é o número de saltos; a posição é um a mais.",
+   "armadilha": "Parar em 440/4 = 110 e marcar 110º, a alternativa C: 110 é o número de saltos de 4 ícones depois da 1ª figura; a posição é um a mais, 111.",
    "alerta": "",
    "essencial": {
     "pede": "Qual figura tem 445 ícones.",
@@ -198,7 +198,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9309f62e": {
   "n": "38",
@@ -230,36 +233,36 @@
     {
      "faz": "Ache o ponto médio de BC",
      "conta": "M = ((4 + 2)/2, (0 + 2)/2) → M = (6/2, 2/2) → M = (3, 1)",
-     "porque": "O ponto médio é a média das coordenadas de B(4, 0) e C(2, 2).",
+     "porque": "A mediana que sai de A liga A ao ponto médio M do lado oposto, BC. O ponto médio (o meio do segmento) é a média das coordenadas de B(4, 0) e C(2, 2).",
      "tipo": "calcular"
     },
     {
      "faz": "Compare A e M",
-     "conta": "A = (−1, 1) e M = (3, 1) → mesma ordenada y = 1",
-     "porque": "Os dois pontos têm y = 1, então a reta é horizontal.",
+     "conta": "A = (−1, 1) | M = (3, 1)",
+     "porque": "Os dois pontos têm a mesma ordenada (o y), 1.",
      "tipo": "comparar"
     },
     {
-     "faz": "Escreva a reta",
-     "conta": "m = (1 − 1)/(3 − (−1)) → m = 0/4 → m = 0 → y = 1",
-     "porque": "Inclinação zero: a reta é y = constante, e a constante é 1.",
+     "faz": "Ache a inclinação de AM",
+     "conta": "m = (1 − 1)/(3 − (−1)) → m = 0/4 → m = 0",
+     "porque": "Inclinação é a variação de y dividida pela variação de x: y não muda, então a reta é horizontal.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "y = 1 → alternativa B",
-     "porque": "É a reta que contém a mediana AM.",
+     "faz": "Escreva a reta",
+     "conta": "y = 1",
+     "porque": "Reta horizontal tem y constante, e o y de A e de M é 1. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — y = 1",
    "checagem": "Substitua: em A(−1, 1) e em M(3, 1), y vale 1. E M está mesmo no meio de BC: de B(4, 0) até M(3, 1) e de M até C(2, 2) o deslocamento é o mesmo, (−1, +1).",
    "erradas": {
-    "A": "x = 1 não confere: é uma reta vertical, mas A tem x = −1 e M tem x = 3; ela não passa por nenhum dos dois.",
+    "A": "Sai de confundir horizontal com vertical: A e M têm o mesmo y, e a reta por eles é y = 1; x = 1 é uma reta vertical, que não passa por A (x = −1) nem por M (x = 3).",
     "C": "x + y = 1 não confere: em A dá −1 + 1 = 0 e em M dá 3 + 1 = 4, não 1.",
     "D": "x − y = 1 não confere: em A dá −1 − 1 = −2 e em M dá 3 − 1 = 2, não 1."
    },
-   "armadilha": "Tomar o ponto médio do lado errado: a mediana que sai de A vai ao meio de BC, o lado oposto a A.",
+   "armadilha": "A e M têm o mesmo y = 1, então a reta é horizontal, y = 1. Quem confunde reta horizontal com vertical escreve x = 1, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A equação da reta que contém a mediana AM.",
@@ -275,11 +278,11 @@
   ],
   "quadro": [
    {
-    "linha": "M = ((4 + 2)/2, (0 + 2)/2) = (3, 1)",
+    "linha": "M = ((4 + 2)/2, (0 + 2)/2) → M = (3, 1)",
     "nota": "ponto médio de BC"
    },
    {
-    "linha": "m = (1 − 1)/(3 + 1) = 0/4 = 0",
+    "linha": "m = (1 − 1)/(3 − (−1)) → m = 0",
     "nota": "inclinação de A até M"
    },
    {
@@ -297,7 +300,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa4bf8f35": {
   "n": "37",
@@ -311,7 +317,7 @@
    "antes": {
     "texto": "Num dedo, só dá para tirar primeiro o anel de cima (o mais perto da ponta); depois o seguinte, e assim por diante. Então a ordem dentro de cada dedo é fixa, e o que varia é como as retiradas dos dedos se intercalam. Pela figura, os 7 anéis estão em três dedos: um dedo com 3 anéis e dois dedos com 2 anéis cada.",
     "formulas": [
-     "sequências com grupos de ordem fixa: n!/(a! · b! · c!)"
+     "sequências com grupos de ordem fixa: n!/(a! × b! × c!)"
     ],
     "simbolos": [
      [
@@ -324,41 +330,35 @@
    "passos": [
     {
      "faz": "Leia a figura",
-     "conta": "dedo 1: 3 anéis | dedo 2: 2 | dedo 3: 2 → 7 anéis",
-     "porque": "Cada anel é distinto, mas num mesmo dedo eles saem em ordem obrigatória, da ponta para a base.",
+     "conta": "dedo 1: 3 anéis | dedo 2: 2 | dedo 3: 2 | 3 + 2 + 2 = 7",
+     "porque": "Na figura, um dedo tem 3 anéis e dois têm 2. Os anéis são distintos, mas num mesmo dedo só sai o de cima (o mais perto da ponta): a ordem dentro do dedo é fixa, da ponta para a base.",
      "tipo": "localizar"
     },
     {
-     "faz": "Traduza em palavra com letras repetidas",
-     "conta": "retirada = sequência de 7 dedos → 1 1 1 2 2 3 3",
-     "porque": "Cada retirada se identifica pelo dedo; dentro do dedo, o anel que sai é sempre o de cima.",
-     "tipo": "calcular"
+     "faz": "Anote cada retirada pelo dedo",
+     "conta": "1 1 1 2 2 3 3",
+     "porque": "Uma retirada completa é uma ordem desses 7 números (o número do dedo de onde sai cada anel). Sabendo o dedo, sabe-se o anel, que é sempre o de cima: cada ordem é um modo de retirar.",
+     "tipo": "localizar"
     },
     {
      "faz": "Permute com repetição",
-     "conta": "7!/(3! · 2! · 2!) → 5040/(6 · 2 · 2) → 5040/24 → 210",
-     "porque": "As trocas entre retiradas do mesmo dedo não geram ordem nova, porque a ordem no dedo é fixa.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "210 modos → alternativa D",
-     "porque": "É o total de ordens de retirada possíveis.",
+     "conta": "7!/(3! × 2! × 2!) = 5040/(6 × 2 × 2) = 5040/24 = 210",
+     "porque": "Se os 7 números fossem diferentes, seriam 7! = 7 × 6 × 5 × 4 × 3 × 2 × 1 = 5040 ordens. Trocar entre si os três 1 (3! = 6 modos), os dois 2 ou os dois 3 (2! = 2 cada) não muda a sequência: divide-se por 3! × 2! × 2! = 24. São 210, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 210 modos",
    "checagem": "Por escolhas de posições: das 7 retiradas, escolha as 3 do dedo com 3 anéis, C(7, 3) = 35; das 4 restantes, as 2 de outro dedo, C(4, 2) = 6; as do último dedo ficam determinadas. 35 × 6 = 210.",
    "erradas": {
-    "A": "24 sai de contar as ordens dentro dos dedos, 3! · 2! · 2! = 24, que é justamente o que não pode variar.",
-    "B": "96 não confere: o total é 7!/(3! · 2! · 2!) = 210, e 96 × 24 = 2 304 não é 7! = 5 040.",
-    "C": "120 não confere: 120 × 24 = 2 880, diferente de 7! = 5 040; o total certo é 210."
+    "A": "24 sai de contar as ordens dentro dos dedos, 3! × 2! × 2! = 24, que é justamente o que não pode variar.",
+    "B": "96 não confere: o total é 7!/(3! × 2! × 2!) = 210, e 96 × 24 = 2 304 não é 7! = 5 040. O engano mais comum aqui é contar só as ordens dentro dos dedos, 24.",
+    "C": "120 não confere: 120 × 24 = 2 880, diferente de 7! = 5 040; o total certo é 210. O engano mais comum aqui é contar só as ordens dentro dos dedos, 24."
    },
-   "armadilha": "Tratar os 7 anéis como livres (7!) ou esquecer que, num mesmo dedo, o anel de baixo só sai depois do de cima.",
+   "armadilha": "Contar as ordens dentro de cada dedo, 3! × 2! × 2! = 24, alternativa A: justamente essas ordens são fixas (o anel de cima sai primeiro).",
    "alerta": "O enunciado não diz com palavras que os anéis de um dedo saem na ordem da ponta para a base; a resposta 210 vem da figura, com 3, 2 e 2 anéis por dedo.",
    "essencial": {
     "pede": "De quantos modos ela retira os 7 anéis, um de cada vez.",
-    "chave": "Ordem fixa dentro de cada dedo (3, 2 e 2 anéis): 7!/(3! · 2! · 2!) = 210.",
+    "chave": "Ordem fixa dentro de cada dedo (3, 2 e 2 anéis): 7!/(3! × 2! × 2!) = 210.",
     "cuidado": "Leia na figura quantos anéis há em cada dedo antes de contar."
    }
   },
@@ -370,16 +370,12 @@
   ],
   "quadro": [
    {
-    "linha": "dedos com 3, 2 e 2 anéis",
+    "linha": "dedo 1: 3 anéis | dedo 2: 2 | dedo 3: 2 | 3 + 2 + 2 = 7",
     "nota": "ler a figura"
    },
    {
-    "linha": "7!/(3! · 2! · 2!)",
+    "linha": "7!/(3! × 2! × 2!) = 5040/(6 × 2 × 2) = 5040/24 = 210",
     "nota": "ordem fixa em cada dedo"
-   },
-   {
-    "linha": "5040/24 = 210",
-    "nota": "dividir"
    }
   ],
   "visual": null,
@@ -392,7 +388,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P80c5143b": {
   "n": "40",
@@ -424,37 +423,31 @@
    "passos": [
     {
      "faz": "Conte os resultados possíveis",
-     "conta": "6 × 6 → 36",
-     "porque": "Cada dado tem 6 faces igualmente prováveis, e cada face do 1.º combina com cada face do 2.º.",
-     "tipo": "calcular"
+     "porque": "Cada dado tem 6 faces com a mesma chance, e cada face do 1.º combina com cada face do 2.º.",
+     "tipo": "calcular",
+     "conta": "6 × 6 = 36"
     },
     {
      "faz": "Liste os pares de soma 7",
-     "conta": "(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1) → 6",
-     "porque": "Para cada valor do 1.º dado, o 2.º tem de ser 7 menos esse valor, e esse número sempre está entre 1 e 6.",
-     "tipo": "localizar"
+     "porque": "Para cada valor do 1.º dado, o 2.º tem de ser 7 menos esse valor, e esse número sempre está entre 1 e 6. São 6 pares.",
+     "tipo": "localizar",
+     "conta": "(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)"
     },
     {
      "faz": "Divida e simplifique",
-     "conta": "6/36 → 1/6",
-     "porque": "São 6 favoráveis entre 36; dividindo os dois por 6, sobra 1/6.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1/6 → alternativa A",
-     "porque": "A fração simplificada é a da alternativa A.",
-     "tipo": "concluir"
+     "porque": "Probabilidade = pares favoráveis/pares possíveis, porque os 36 pares têm a mesma chance. Dividindo 6 e 36 por 6: 1/6, alternativa A.",
+     "tipo": "concluir",
+     "conta": "6/36 = 1/6"
     }
    ],
    "resposta": "Alternativa A — 1/6",
    "checagem": "Pelo 2.º dado: seja qual for o 1.º resultado, só uma das 6 faces do 2.º dado completa 7, então a chance é 1 em 6, sem precisar listar os 36 casos.",
    "erradas": {
-    "B": "2/6 não confere: corresponderia a 12 pares de 36, e a soma 7 tem só 6, um para cada valor do 1.º dado.",
+    "B": "2/6 = 12/36 sai de contar 12 pares: dobrar os 6 pares por causa das faces de baixo, que também somam 7. Só as faces de cima contam, e os pares em ordem são 6: 6/36 = 1/6.",
     "C": "3/6 não confere: 3/6 = 18/36 é a chance de a soma ser ímpar (qualquer soma ímpar), e a soma 7 é só um desses casos, com 6 pares.",
     "D": "4/6 não confere: seriam 24 pares de 36 com soma 7, quatro vezes os 6 que existem."
    },
-   "armadilha": "A regra das faces opostas somarem 7 é informação de enfeite: o que conta é a soma das faces de cima, com 6 pares em 36.",
+   "armadilha": "Achar que a regra das faces opostas dobra os casos (a face de baixo também soma 7) e contar 12 pares: 12/36 = 2/6, alternativa B. Só as faces de cima contam: 6 pares.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de a soma de dois dados ser 7.",
@@ -474,8 +467,8 @@
     "nota": "resultados possíveis"
    },
    {
-    "linha": "1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2, 6 + 1 → 6 pares",
-    "nota": "soma 7"
+    "linha": "(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)",
+    "nota": "soma 7: 6 pares"
    },
    {
     "linha": "6/36 = 1/6",
@@ -492,6 +485,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
