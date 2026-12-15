@@ -276,13 +276,9 @@ let saindo = false;
 export async function excluirConta(): Promise<string | null> {
   const e = pegaEstado();
   const email = chaveConta(conta.email || e.perfil?.email || '');
-  // o que é das outras contas do aparelho fica (perfil, progresso e senha); as cópias de segurança do aparelho, que
-  // guardam o estado inteiro, só saem quando não há outra conta guardada nele
-  const limpa = (x: Estado) => {
-    const outras = dasOutrasContas(x, email);
-    const temOutras = Object.keys(outras.perfisSalvos || {}).length + Object.keys(outras.progressosSalvos || {}).length > 0;
-    limpaAparelho(!temOutras, outras);
-  };
+  // o que é das outras contas do aparelho fica (perfil, progresso e senha; revisão funcional de 15/12/2026); as cópias
+  // de segurança do aparelho saem, porque guardam também os dados de quem excluiu a conta (LGPD)
+  const limpa = (x: Estado) => limpaAparelho(true, dasOutrasContas(x, email));
   if (conta.fase === 'local' || !nuvem()) {
     limpa(e);
     return null;

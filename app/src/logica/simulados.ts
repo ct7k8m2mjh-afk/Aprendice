@@ -77,7 +77,9 @@ export function diaDaQuestao(q: Pick<QuestaoProva, 'area' | 'materia' | 'caderno
 export function planoDaProva(p: ProvaCompleta, parte: ParteEnem = 'inteira'): PlanoSimulado {
   const partes = temPartes(p);
   const pt = partes ? parte : 'inteira';
-  const qs = pt === 'inteira' ? p.questoes : p.questoes.filter((q) => diaDaQuestao(q) === pt);
+  // questão sem gabarito (anulada) não entra: não tem como ser corrigida (revisão funcional de 15/12/2026)
+  const comGab = p.questoes.filter((q) => !!q.gab);
+  const qs = pt === 'inteira' ? comGab : comGab.filter((q) => diaDaQuestao(q) === pt);
   const info = PARTES_ENEM[pt];
   const total = tempoTotalDaProva(p, qs.length);
   return {
@@ -124,13 +126,20 @@ export function planoDoConteudo(m: MateriaId, banco: Questao[], subs: string[], 
   escolhidas.sort((a, b) => a.dif - b.dif);
   const nome = (s: string) => nomes[s] || s;
   return {
-    sid: `conteudo:${m}:${ordem.join(',')}`,
+    // a quantidade entra no sid: outra quantidade dos mesmos conteúdos é outro simulado (revisão funcional de 15/12/2026;
+    // os começados antes, sem ela, continuam: sidConteudoSemQtd)
+    sid: `conteudo:${m}:${ordem.join(',')}:${n}`,
     titulo: ordem.length === 1 ? `Simulado de ${nome(ordem[0])}` : `Simulado de ${nomeMateria(m)}: ${ordem.length} conteúdos`,
     descricao: `Questões reais de prova ${ordem.length === 1 ? 'deste conteúdo' : 'dos conteúdos escolhidos'}, da mais fácil à mais difícil. Só questões com gabarito publicado (oficial ou de resolução reconhecida).`,
     // a = nome do conteúdo: o resultado separa os acertos por conteúdo
     itens: escolhidas.map((q) => ({ m, id: q.id, a: nome(q.sub) })),
     segPorQuestao: 180,
   };
+}
+
+/** sid de um simulado por conteúdo começado antes de 15/12/2026 (sem a quantidade no fim); null nos outros */
+export function sidConteudoSemQtd(sid: string): string | null {
+  return sid.startsWith('conteudo:') && /:\d+$/.test(sid) ? sid.replace(/:\d+$/, '') : null;
 }
 
 /** Classe de cor do simulado: o por conteúdo leva a cor da matéria (montar e resultado, dono 23/11/2026);

@@ -5,7 +5,7 @@ import { carregaResolucoes, urlPrint, useMateria, useTodasMaterias, type Materia
 import { nomeMateria, ORDEM_MENU } from '../dados/materias';
 import { comoQuestao, urlPrintProva, useProvaCompleta, type ProvaCompleta } from '../dados/provasCompletas';
 import { atualiza, atualizaMateria, useEstado } from '../estado/loja';
-import { planoDaProva, planoDoConteudo, planoRefazer, tempoPorQuestao, classeCorSimulado, tituloDaBarra, ehParteEnem, temPartes, ORDEM_PARTES, type ParteEnem, type PlanoSimulado } from '../logica/simulados';
+import { planoDaProva, planoDoConteudo, planoRefazer, tempoPorQuestao, classeCorSimulado, sidConteudoSemQtd, tituloDaBarra, ehParteEnem, temPartes, ORDEM_PARTES, type ParteEnem, type PlanoSimulado } from '../logica/simulados';
 import { EscolhaParte } from '../ui/EscolhaParte';
 import { abreSimulado, andamentoDaProva, emAndamento } from '../logica/simuladosAndamento';
 import { deFiltro, filtraRegiao } from '../logica/regiao';
@@ -107,15 +107,18 @@ function ConfigSimulado({ plano, nota, migalha, volta, antes }: { plano: PlanoSi
   const tempoTotal = plano.limiteSeg ?? plano.itens.length * plano.segPorQuestao;
   const limite = cronometrado ? tempoTotal : null;
   // vários simulados em andamento (dono, 27/11/2026): este já começado continua; outro aberto fica salvo
-  const jaComecado = andamentoDaProva(e, plano.sid);
-  const outroAberto = e.simulado && e.simulado.sid !== plano.sid ? e.simulado : null;
+  // simulado por conteúdo começado antes de a quantidade entrar no sid: continua se tiver a mesma quantidade
+  const legado = sidConteudoSemQtd(plano.sid);
+  const jaComecado = andamentoDaProva(e, plano.sid) || (legado ? emAndamento(e).find((s) => s.sid === legado && s.itens.length === plano.itens.length) : undefined);
+  const sid = jaComecado?.sid || plano.sid;
+  const outroAberto = e.simulado && e.simulado.sid !== sid ? e.simulado : null;
   // já começado: as opções mostram (travadas) o que foi escolhido no começo
   const modoVisto = jaComecado ? jaComecado.modo : modo;
   const cronVisto = jaComecado ? jaComecado.limiteSeg !== null : cronometrado;
   const porGrupo = plano.itens.reduce<Record<string, number>>((a, x) => { const g = grupoDoItem(x); a[g] = (a[g] || 0) + 1; return a; }, {});
 
   const inicia = () => {
-    const s: SimuladoAndamento = { sid: plano.sid, titulo: plano.titulo, modo, itens: plano.itens, resp: {}, marcadas: [], i: 0, limiteSeg: limite, usadoSeg: 0, iniciadoEm: Date.now(), pausado: false };
+    const s: SimuladoAndamento = { sid, titulo: plano.titulo, modo, itens: plano.itens, resp: {}, marcadas: [], i: 0, limiteSeg: limite, usadoSeg: 0, iniciadoEm: Date.now(), pausado: false };
     // o que estava aberto fica salvo como pendente; se esta prova já estava em andamento, ela continua de onde parou
     atualiza((x) => abreSimulado(x, s));
     nav('/simulado/agora');
@@ -155,13 +158,17 @@ export function SimuladoConteudo() {
   const rg = useRegiao();
   // sorteio feito uma vez ao abrir (recarregar a página sorteia de novo)
   const [plano, setPlano] = useState<PlanoSimulado | null>(null);
+  // outro endereço (matéria, conteúdos ou quantidade) na mesma tela sorteia o plano de novo
+  const pedido = `${m}|${subs.join(',')}|${n}`;
+  const feitoPara = useRef('');
   useEffect(() => {
-    if (!mc || !m || plano) return;
+    if (!mc || !m || feitoPara.current === pedido) return;
+    feitoPara.current = pedido;
     const nomes = Object.fromEntries(mc.conteudo.modulos.flatMap((x) => x.subs).map((x) => [x.id, x.nome.charAt(0).toUpperCase() + x.nome.slice(1)]));
     const pool = filtraRegiao(mc.banco.filter((q) => subs.includes(q.sub)), rg.conj).l;
     const respondidas = new Set(Object.entries(e.materias[m]?.q || {}).filter(([, v]) => v.tent.length).map(([id]) => id));
     setPlano(planoDoConteudo(m, pool, subs, n, nomes, { respondidas }));
-  }, [mc]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mc, pedido]); // eslint-disable-line react-hooks/exhaustive-deps
   useTitulo(plano?.titulo || 'Simulado por conteúdo');
   if (!m || !subs.length) return <div className="conteudo vazio"><h3>Escolha os conteúdos</h3><p>Monte o simulado escolhendo a matéria e os conteúdos.</p><Link className="btn sec" to="/simulados?aba=conteudo">Simulado por conteúdo</Link></div>;
   if (!plano) return <div className="conteudo"><Carregando /></div>;
@@ -219,7 +226,8 @@ export function finaliza(sim: SimuladoAndamento, todas: MateriaCarregada[], prov
   const porArea: NonNullable<SimuladoFeito['porArea']> = {};
   for (const it of sim.itens) {
     const qq = questaoDoItem(it, prova, todas);
-    if (!qq) continue;
+    // sem gabarito (anulada; simulado começado antes da correção de 15/12/2026): fica fora da nota, não vira erro
+    if (!qq || !qq.q.gab) continue;
     const r = sim.resp[it.id];
     const ok = !!r && r.letra === qq.q.gab;
     itens.push({ m: it.m, id: it.id, letra: r?.letra || null, ok, p: it.p, a: it.a });

@@ -1,5 +1,5 @@
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { useMemo, useState } from 'react';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
 import { EH_PREVIA, useMateria } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
@@ -36,14 +36,25 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
   const todos = useMemo(() => (mc ? [...mc.conteudo.flash, ...mc.conteudo.flashImg].filter((c) => !(EH_PREVIA && c.img)) : []), [mc]);
   const ativos = useMemo(() => (mc ? cartoesAtivos(mc, pegaEstado().materias[m] || s).filter((c) => !(EH_PREVIA && c.img)) : []), [mc, m, s]);
 
-  // a sessão é montada uma vez ao abrir: vencidos primeiro, depois novos
-  const [fila] = useState<string[]>(() => []);
-  const [i, setI] = useState(0);
-  const [res, setRes] = useState<Record<string, Nota>>({});
+  // a sessão é montada uma vez ao abrir: vencidos primeiro, depois novos. Ela fica guardada nesta visita (F5 volta ao
+  // mesmo cartão, com as notas já dadas; revisão funcional de 15/12/2026); uma visita nova (Começar) monta outra
+  const loc = useLocation();
+  const chaveSessao = `${m}|${loc.key}|${loc.search}`;
+  const [salva] = useState(() => (sessao ? leSessaoFlash(chaveSessao) : null));
+  const [fila] = useState<string[]>(() => (salva ? [...salva.fila] : []));
+  const [i, setI] = useState(salva?.i || 0);
+  const [res, setRes] = useState<Record<string, Nota>>(salva?.res || {});
+  useEffect(() => { if (sessao && fila.length) gravaSessaoFlash(chaveSessao, { fila, i, res }); }, [i, res, fila.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const montada = useMemo(() => {
     if (!sessao || !mc) return [];
-    if (fila.length) return fila;
-    const um = qs.get('c');
+    if (fila.length) {
+      // cartão que saiu do banco desde que a sessão foi guardada: fica de fora
+      for (let k = fila.length - 1; k >= 0; k--) if (!todos.some((c) => c.id === fila[k])) fila.splice(k, 1);
+      return fila;
+    }
+    // ?c= de um cartão que não existe (link antigo): abre a sessão normal, sem cartão em branco
+    const um0 = qs.get('c');
+    const um = um0 && todos.some((c) => c.id === um0) ? um0 : null;
     const est = pegaEstado().materias[m] || s;
     const daArea = mc.conteudo.areas.find((a) => a.id === qs.get('area'))?.mods;
     const base = ativos.filter((c) => (!qs.get('mod') || c.mod === qs.get('mod')) && (!daArea || daArea.includes(c.mod)));
@@ -191,4 +202,14 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
       </div>
     </div>
   );
+}
+
+/** Sessão de flashcards guardada na visita (sessionStorage; some ao fechar a aba). */
+type SessaoFlash = { fila: string[]; i: number; res: Record<string, Nota> };
+const CHAVE_SESSAO_FLASH = 'ap-flash-sessao';
+function leSessaoFlash(k: string): SessaoFlash | null {
+  try { const x = JSON.parse(sessionStorage.getItem(CHAVE_SESSAO_FLASH) || 'null'); return x && x.k === k && Array.isArray(x.fila) ? x : null; } catch { return null; }
+}
+function gravaSessaoFlash(k: string, s: SessaoFlash) {
+  try { sessionStorage.setItem(CHAVE_SESSAO_FLASH, JSON.stringify({ k, ...s })); } catch { /* sem armazenamento */ }
 }
