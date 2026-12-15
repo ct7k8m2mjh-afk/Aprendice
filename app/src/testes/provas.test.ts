@@ -12,7 +12,11 @@ describe.skipIf(!temProvas)('provas completas (recorte oficial)', () => {
 
   it('há provas completas e cada uma bate com o índice', () => {
     expect(provas.length).toBeGreaterThanOrEqual(19);
-    for (const [i, p] of provas.entries()) expect(p.questoes.length).toBe(indice[i].questoes);
+    // o índice conta as questões que entram no simulado e, à parte, as sem gabarito (anuladas; revisão de 15/12/2026)
+    for (const [i, p] of provas.entries()) {
+      expect(p.questoes.length).toBe(indice[i].questoes + (indice[i].sem_gabarito || 0));
+      expect(p.questoes.filter((q: { gab: string | null }) => !!q.gab).length).toBe(indice[i].questoes);
+    }
   });
 
   it('ids únicos em todas as provas e com prefixo P', () => {

@@ -466,11 +466,17 @@ def provas_fonte():
 
 
 def entrada_indice(p):
+    # só as questões com gabarito entram no simulado (as sem gabarito, anuladas pela banca, ficam de fora: revisão
+    # funcional de 15/12/2026); sem_gabarito guarda quantas são, para o tempo oficial continuar o da prova inteira
+    com_gab = [q for q in p['questoes'] if q.get('gab')]
     areas = {}
-    for q in p['questoes']:
+    for q in com_gab:
         areas[q['area']] = areas.get(q['area'], 0) + 1
-    return {k: p.get(k) for k in ('id', 'catalogoId', 'escola', 'ano', 'fase', 'titulo', 'banca', 'duracao_horas',
-                                  'alternativas', 'total_oficial')} | {'questoes': len(p['questoes']), 'areas': areas}
+    e = {k: p.get(k) for k in ('id', 'catalogoId', 'escola', 'ano', 'fase', 'titulo', 'banca', 'duracao_horas',
+                               'alternativas', 'total_oficial')} | {'questoes': len(com_gab), 'areas': areas}
+    if len(com_gab) < len(p['questoes']):
+        e['sem_gabarito'] = len(p['questoes']) - len(com_gab)
+    return e
 
 
 def anuladas_aprendice():

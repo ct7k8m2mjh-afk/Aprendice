@@ -82,7 +82,8 @@ export function planoDaProva(p: ProvaCompleta, parte: ParteEnem = 'inteira'): Pl
   // continua o da prova inteira, com ela
   const qs = daParte.filter((q) => !!q.gab);
   const info = PARTES_ENEM[pt];
-  const total = tempoTotalDaProva(p, daParte.length);
+  const t = tempoTotalDaProva(p, daParte.length);
+  const total = t.oficial ? t : { seg: qs.length * tempoPorQuestao(p), oficial: false };
   return {
     sid: 'prova:' + p.id + (pt === 'inteira' ? '' : ':' + pt),
     titulo: pt === 'inteira' ? p.titulo : `${p.titulo} · ${info.dia}`,
