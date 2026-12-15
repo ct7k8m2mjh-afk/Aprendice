@@ -1,397 +1,550 @@
-// Camaleão do Aprendice em 3D (three.js). Modelo montado por código a partir das vistas do mascote
-// (docs/mascote: frente, lado e costas): corpo alto e estreito, capacete, olhos de torre, cauda em espiral,
-// três pintas creme, crista de contas. Nada é imagem: tudo é malha 3D com luz de verdade.
+// Camaleão do Aprendice em 3D: modelo com esqueleto (GLB) e animação calculada a cada quadro.
+// O modelo saiu das vistas do mascote adulto (docs/mascote). Aqui ele ganha vida: anda sem escorregar os pés
+// (cada pé fica preso no chão enquanto o corpo passa), vira o corpo pisando no lugar, fala, pisca,
+// muda de expressão, aponta, pula, e a cauda e a cabeça acompanham com atraso, como em desenho animado.
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const lim = (v, a, b) => Math.max(a, Math.min(b, v));
-const mod = (a, n) => ((a % n) + n) % n;
-const EIXO_Y = V(0, 1, 0), EIXO_Z = V(0, 0, 1);
+const S0 = 140;        // pixels da tela por unidade do modelo
+const CHAO = 0.445;    // altura da sola no modelo
+const MEIO = 0.25;     // meio do corpo (é em volta dele que o camaleão gira)
+const NC = 14;         // ossos da cauda
+const QUARTO = 0.34;   // de lado, ele fica um pouco virado para quem olha
+const CAB_ESC = 1.07;   // cabeça um pouco maior, como no mascote
+const OLHO_ESC = 1.24; // olho de torre maior, como no mascote
+const INCL = 0.16;     // a câmera olha um pouco de cima
+const G = Math.PI / 180;
+const lim = (v, a, b) => Math.min(b, Math.max(a, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const suave = (t) => t * t * (3 - 2 * t);
+const volta = (a) => { a = (a + Math.PI) % (2 * Math.PI); if (a < 0) a += 2 * Math.PI; return a - Math.PI; };
 
-/* interpola pares [u, a, b] */
-function chaves(tab) {
-  return (u) => {
-    for (let i = 1; i < tab.length; i++) if (u <= tab[i][0]) {
-      const p = tab[i - 1], q = tab[i]; let t = (u - p[0]) / (q[0] - p[0]); t = t * t * (3 - 2 * t);
-      return [p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
-    }
-    const l = tab[tab.length - 1]; return [l[1], l[2]];
-  };
+// mola amortecida: leva o valor até o alvo sem tranco (z < 1 passa um pouco do ponto e volta)
+function mola(m, alvo, w, dt, z = 1) {
+  const f = 1 + 2 * dt * z * w, hw = dt * w * w, hhw = dt * hw, d = 1 / (f + hhw);
+  const x = (f * m.x + dt * m.v + hhw * alvo) * d;
+  m.v = (m.v + hw * (alvo - m.x)) * d; m.x = x; return x;
 }
+const M = (x = 0) => ({ x, v: 0 });
 
-/* tubo de seção oval ao longo de uma curva no plano x–y: corpo e cauda */
-function tubo(curva, n, raio, seg, crista, fechaFim) {
-  const pos = [], uv = [], idx = [], quadros = [];
-  for (let i = 0; i <= n; i++) {
-    const u = i / n, p = curva.getPointAt(u), t = curva.getTangentAt(u);
-    const nx = t.y, ny = -t.x, [ry, rz] = raio(u);
-    quadros.push({ p, nx, ny, ry, rz, u });
-    for (let j = 0; j <= seg; j++) {
-      const f = j / seg * Math.PI * 2, c = Math.cos(f), s = Math.sin(f);
-      const r = ry * (1 + crista * Math.pow(Math.max(0, c), 10));
-      pos.push(p.x + nx * r * c, p.y + ny * r * c, rz * s); uv.push(u, j / seg);
-    }
-  }
-  const W = seg + 1;
-  for (let i = 0; i < n; i++) for (let j = 0; j < seg; j++) {
-    const a = i * W + j, b = a + W;
-    idx.push(a, b, a + 1, b, b + 1, a + 1);
-  }
-  if (fechaFim) { // ponta fechada
-    const p = curva.getPointAt(1); const c = pos.length / 3; pos.push(p.x, p.y, 0); uv.push(1, .5);
-    for (let j = 0; j < seg; j++) idx.push(n * W + j, c, n * W + j + 1);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  g.setIndex(idx); g.computeVertexNormals();
-  // costura (j = 0 e j = seg são o mesmo ponto): iguala as normais
-  const nor = g.attributes.normal;
-  for (let i = 0; i <= n; i++) {
-    const a = i * W, b = a + seg;
-    const x = nor.getX(a) + nor.getX(b), y = nor.getY(a) + nor.getY(b), z = nor.getZ(a) + nor.getZ(b), l = Math.hypot(x, y, z) || 1;
-    nor.setXYZ(a, x / l, y / l, z / l); nor.setXYZ(b, x / l, y / l, z / l);
-  }
-  return { g, quadros };
+// Expressões. boca em graus (negativo fecha o sorriso, positivo abre); pCam/pFora: pálpebra do olho do lado
+// de quem vê e do outro (0 aberta, 1 fechada); arco: curva do olho fechado (olho de riso);
+// cabX: queixo para cima; cabZ: cabeça inclinada para quem vê; cabY: rosto virado para quem vê;
+// olhoCima/olhoFrente: para onde os olhos vão; corpo: peito erguido; cauda: quanto a cauda enrola.
+const EXPR = {
+  neutro:      { boca: -9,    pCam: 0,   pFora: 0,   arco: .15, cabX: 0,  cabZ: 0,  cabY: 0,  olhoCima: 0,  olhoFrente: 0,  corpo: 0,   cauda: 1 },
+  explicando:  { boca: -1,    pCam: 0,   pFora: 0,   arco: .15, cabX: 5,  cabZ: 5,  cabY: 14, olhoCima: 4,  olhoFrente: 0,  corpo: .35, cauda: 1 },
+  pensando:    { boca: -14,   pCam: .3,  pFora: .3,  arco: .15, cabX: 12, cabZ: 9,  cabY: 4,  olhoCima: 30, olhoFrente: 16, corpo: .1,  cauda: 1.06 },
+  comemorando: { boca: 14,    pCam: 1,   pFora: 1,   arco: 1,   cabX: 24, cabZ: 0,  cabY: 16, olhoCima: 0,  olhoFrente: 0,  corpo: 1,   cauda: .72 },
+  piscando:    { boca: -13.5, pCam: 1,   pFora: 0,   arco: .22, cabX: 3,  cabZ: 9,  cabY: 40, olhoCima: 0,  olhoFrente: 0,  corpo: .2,  cauda: 1 },
+  surpreso:    { boca: 7,     pCam: 0,   pFora: 0,   arco: .15, cabX: 8,  cabZ: 0,  cabY: 8,  olhoCima: 6,  olhoFrente: 0,  corpo: .7,  cauda: .8 },
+  curioso:     { boca: -11,   pCam: 0,   pFora: 0,   arco: .15, cabX: -3, cabZ: 15, cabY: 10, olhoCima: 0,  olhoFrente: 12, corpo: -.2, cauda: 1.03 },
+  feliz:       { boca: 2,     pCam: .42, pFora: .42, arco: .5,  cabX: 6,  cabZ: 4,  cabY: 14, olhoCima: 0,  olhoFrente: 0,  corpo: .4,  cauda: .95 },
+};
+
+const corTmp = new THREE.Color();
+function hsv(hex) {
+  const s = corTmp.set(hex).convertLinearToSRGB();
+  const mx = Math.max(s.r, s.g, s.b), mn = Math.min(s.r, s.g, s.b), d = mx - mn;
+  let h = 0;
+  if (d > 1e-6) { if (mx === s.r) h = ((s.g - s.b) / d) % 6; else if (mx === s.g) h = (s.b - s.r) / d + 2; else h = (s.r - s.g) / d + 4; h /= 6; if (h < 0) h += 1; }
+  return { h, s: mx ? d / mx : 0, v: mx };
+}
+function rgbDeHsv(h, s, v, out) {
+  h = ((h % 1) + 1) % 1; const i = Math.floor(h * 6), f = h * 6 - i, p = v * (1 - s), q = v * (1 - f * s), u = v * (1 - (1 - f) * s);
+  const c = [[v, u, p], [q, v, p], [p, v, u], [p, q, v], [u, p, v], [v, p, q]][i % 6]; return out.set(c[0], c[1], c[2]);
 }
 
-/* a forma da cabeça: uma esfera esticada no focinho e puxada para cima e para trás no capacete */
-function cabecaP(dx, dy, dz) {
-  let x = dx * 24, y = dy * 15, z = dz * 15.5;
-  if (dx > 0) { const k = dx * dx; x *= 1 + .16 * dx; y *= 1 - .30 * k; z *= 1 - .34 * k; }
-  if (dy > 0) {
-    const w = Math.pow(dy, 2.1);
-    y += 37 * w; x -= 13 * w; z *= 1 - .8 * Math.pow(dy, 1.35);
-  } else { y *= 1.12; z *= 1 + .06 * (-dy); }
-  return V(x, y, z);
-}
-const dirEsf = (lon, lat) => { const c = Math.cos(lat); return [Math.cos(lon) * c, Math.sin(lat), Math.sin(lon) * c]; };
-const BOCA = (lon) => Math.asin(-.25 + .085 * (1 - Math.cos(lon)));   // linha da boca: sobe um pouco para trás (sorriso)
-function cabecaLL(lon, lat) { const d = dirEsf(lon, lat); return cabecaP(d[0], d[1], d[2]); }
-function normalLL(lon, lat) {
-  const e = .01, a = cabecaLL(lon + e, lat).sub(cabecaLL(lon - e, lat)), b = cabecaLL(lon, lat + e).sub(cabecaLL(lon, lat - e));
-  const n = a.cross(b).normalize(); const p = cabecaLL(lon, lat);
-  if (n.dot(p) < 0) n.negate(); return n;
-}
-/* metade de cima (parte = 1) ou queixo (parte = -1): o que passa da linha da boca vira o céu/assoalho da boca */
-function geoCabeca(parte) {
-  const NL = 72, NA = 48, pos = [], nor = [], uv = [], idx = [];
-  for (let i = 0; i <= NA; i++) {
-    const lat = Math.PI / 2 - i / NA * Math.PI;
-    for (let j = 0; j <= NL; j++) {
-      const lon = j / NL * Math.PI * 2 - Math.PI, m = BOCA(lon);
-      const fora = parte > 0 ? lat < m : lat > m;
-      let p, n;
-      if (!fora) { p = cabecaLL(lon, lat); n = normalLL(lon, lat); }
-      else {
-        const q = lim(Math.abs(lat - m) / .9, 0, 1), r = cabecaLL(lon, m);
-        p = V(r.x * (1 - q) + 2 * q, r.y, r.z * (1 - q));
-        n = q < .06 ? normalLL(lon, m) : V(0, -parte, 0);
-      }
-      pos.push(p.x, p.y, p.z); nor.push(n.x, n.y, n.z); uv.push(j / NL, i / NA);
-    }
-  }
-  const W = NL + 1;
-  for (let i = 0; i < NA; i++) for (let j = 0; j < NL; j++) { const a = i * W + j, b = a + W; idx.push(a, a + 1, b, b, a + 1, b + 1); }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  g.setIndex(idx); return g;
-}
+const GLSL_COMUM = /* glsl */`
+varying vec3 vRep;
+uniform vec3 uTom;
+uniform vec3 uPele;
+uniform vec4 uOlho;
+uniform float uGrao;
+float gOlho = 0.0;
+float gCel = 0.0;
+float gAlt = 0.0;
+float gVis = 0.0;
+vec3 rgb2hsv(vec3 c){ vec4 K = vec4(0., -1./3., 2./3., -1.); vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g)); vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r)); float d = q.x - min(q.w, q.y); return vec3(abs(q.z + (q.w - q.y) / (6. * d + 1e-10)), d / (q.x + 1e-10), q.x); }
+vec3 hsv2rgb(vec3 c){ vec4 K = vec4(1., 2./3., 1./3., 3.); vec3 p = abs(fract(c.xxx + K.xyz) * 6. - K.www); return c.z * mix(K.xxx, clamp(p - K.xxx, 0., 1.), c.y); }
+vec3 h3(vec3 p){ p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }
+vec2 celulas(vec3 x){ vec3 n = floor(x), f = fract(x); float d1 = 8., d2 = 8.;
+  for (int k = -1; k <= 1; k++) for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec3 g = vec3(float(i), float(j), float(k)); vec3 r = g + h3(n + g) - f; float d = dot(r, r);
+    if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) { d2 = d; } }
+  return vec2(sqrt(d1), sqrt(d2)); }
+`;
 
-/* texturas pintadas em canvas: tons de cinza que multiplicam a cor da pele (assim ele troca de cor na hora) */
-function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
-function texPele(w, h, pinta) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
-  pinta(x, w, h);
-  // escamas: bolinhas em colmeia
-  const r = rnd(7);
-  for (let yy = 0, k = 0; yy < h + 6; yy += 5.2, k++) for (let xx = (k % 2) * 3; xx < w + 6; xx += 6) {
-    const l = r();
-    x.fillStyle = l > .5 ? `rgba(255,255,235,${(.05 + .10 * (l - .5)).toFixed(3)})` : `rgba(20,40,10,${(.05 + .12 * (.5 - l)).toFixed(3)})`;
-    x.beginPath(); x.arc(xx, yy, 2.1, 0, 7); x.fill();
-    x.strokeStyle = 'rgba(15,30,8,.10)'; x.lineWidth = .6; x.stroke();
+// cor da pele (só o verde muda de matiz: faixas limão, pintas creme, boca e íris ficam), grão de escamas,
+// olho desenhado (íris âmbar, pupila, brilho) e pálpebra que fecha em arco
+const GLSL_COR = /* glsl */`
+{
+  vec3 c = pow(max(diffuseColor.rgb, vec3(0.)), vec3(1. / 2.2));
+  vec3 h = rgb2hsv(c);
+  float verde = smoothstep(.166, .196, h.x) * (1. - smoothstep(.37, .43, h.x)) * smoothstep(.12, .28, h.y);
+  float rosa = (1. - smoothstep(.05, .09, h.x)) * smoothstep(.12, .22, h.y);
+  // perto do verde natural as faixas guardam o tom delas; em outra cor, pele e faixas ficam do mesmo tom (as faixas, mais escuras)
+  float fora = clamp(abs(uTom.x - .022) * 7., 0., 1.);            // 0 no verde natural, 1 em outra cor
+  float junta = mix(1., .06, fora);
+  vec3 t = vec3(fract(.217 + uTom.x + (h.x - .217) * junta), clamp(h.y * uTom.y, 0., 1.), clamp(h.z * uTom.z, 0., 1.));
+  t.z = pow(t.z, 1.22) * 1.04;                                  // faixas mais fundas
+  c = mix(c, hsv2rgb(t), verde);
+  // rebordo do capacete, lábio e crista são creme: em outra cor de pele não podem puxar para o limão
+  float creme = smoothstep(.07, .1, h.x) * (1. - smoothstep(.16, .19, h.x)) * (1. - smoothstep(.5, .62, h.y)) * smoothstep(.45, .6, h.z);
+  c = mix(c, mix(vec3(dot(c, vec3(.3, .6, .1))), c, .42) * vec3(1.03, .99, .9), creme * fora);
+  // pintas do flanco: creme (vieram salmão)
+  float pinta = (1. - smoothstep(.09, .14, h.x)) * smoothstep(.05, .1, h.y) * (1. - smoothstep(.3, .4, h.y)) * smoothstep(.68, .8, h.z)
+    * step(.1, abs(vRep.x)) * smoothstep(-.1, -.02, vRep.z) * (1. - smoothstep(.42, .5, vRep.z)) * step(-.18, vRep.y);
+  c = mix(c, vec3(.93, .88, .72), pinta);
+  // pés verdes como o corpo (vieram creme); o fundo da boca escurece para dentro
+  float pes = (1. - smoothstep(-.41, -.33, vRep.y)) * (1. - smoothstep(.3, .46, h.y));
+  c = mix(c, uPele * 1.04, pes * .94);
+  float pernas = (1. - smoothstep(-.2, -.12, vRep.y)) * smoothstep(.07, .11, abs(vRep.x)) * (1. - rosa);
+  float faixaP = smoothstep(.35, .8, sin(vRep.y * 52. + vRep.z * 9. + 1.2));
+  c *= 1. - pernas * (.07 + .2 * faixaP * smoothstep(-.43, -.38, vRep.y));
+  // boca: rosa na frente, vinho no fundo; fechada, a fresta vira a linha escura da boca
+  vec3 fundoB = mix(vec3(.42, .13, .17), vec3(.93, .56, .55), smoothstep(.64, .87, vRep.z));
+  c = mix(c, c * .35 + fundoB * .65, rosa);
+  c = mix(c, uPele * .34, rosa * (1. - uOlho.w));
+  // a sola veio escura do modelo: fica da cor da pele, um pouco mais fechada
+  float sola = (1. - smoothstep(-.415, -.385, vRep.y)) * (1. - smoothstep(.22, .42, h.z));
+  c = mix(c, uPele * .8, sola);
+  float fq = 68.;
+  float vis = 1. - smoothstep(.2, .5, length(fwidth(vRep)) * fq);
+  vec2 ce = celulas(vRep * fq);
+  // cada célula é uma conta: clara no meio, escura na junta
+  float conta = min(1. - ce.x * ce.x * 1.9, smoothstep(.0, .2, ce.y - ce.x) * 1.15);
+  gCel = (conta - .62) * vis * uGrao * (1. - rosa);
+  gAlt = conta * (1. - rosa); gVis = (1. - smoothstep(.07, .2, length(fwidth(vRep)) * fq)) * uGrao;
+  c *= 1. + .2 * gCel;
+  vec2 pe = vec2(vRep.z - .775, vRep.y - .12);
+  float r = length(pe);
+  float aa = max(length(fwidth(pe)), 1e-5);
+  float an = atan(pe.y, pe.x);
+  float torre = step(.085, abs(vRep.x)) * smoothstep(.028, .033, r) * (1. - smoothstep(.07, .09, r));
+  c = mix(c, clamp((c - .4) * 1.3 + .5, 0., 1.), torre * .5);
+  c *= 1. + torre * .13 * (smoothstep(-.2, .2, cos(an * 30.)) * 2. - 1.) * (1. - smoothstep(.25, .5, aa * 300.));
+  c = mix(c, max(c, uPele * .5), torre * .6);
+  if (abs(vRep.x) > .085 && r < .06) {
+    vec3 iris = mix(vec3(1., .86, .3), vec3(.84, .6, .12), smoothstep(.013, .027, r));
+    iris *= .92 + .08 * cos(an * 36.);
+    vec3 olho = mix(vec3(.015, .012, .01), iris, smoothstep(.0154 - aa, .0154 + aa, r));
+    olho = mix(olho, vec3(.24, .16, .04), smoothstep(.0271 - aa, .0271 + aa, r));
+    float mIris = 1. - smoothstep(.0282 - aa, .0282 + aa, r);
+    float b1 = 1. - smoothstep(.0033 - aa, .0033 + aa, length(pe - vec2(-.0042, .0086)));
+    float b2 = 1. - smoothstep(.002 - aa, .002 + aa, length(pe - vec2(.0046, .0098)));
+    olho = mix(olho, vec3(1.), max(b1, b2));
+    c = mix(c, olho, mIris);
+    gOlho = mIris;
+    float f = vRep.x < 0. ? uOlho.x : uOlho.y;
+    float R = .0318;
+    float yc = pe.y - uOlho.z * R * (1. - pe.x * pe.x / (R * R));
+    float abre = (1. - f) * R * 1.04;
+    float pal = smoothstep(abre - aa, abre + aa, abs(yc)) * (1. - smoothstep(R - aa, R + aa, r)) * step(.004, f);
+    // pálpebra: a mesma pele, em anéis de escaminhas
+    vec3 cp = uPele * (.95 + .07 * cos(r * 1150.)) * (1. + .2 * gCel);
+    c = mix(c, cp, pal);
+    gOlho *= 1. - pal;
+    // olho fechado: arco escuro e largo, como no mascote (curvo para cima no riso, quase reto na piscada)
+    float Ra = .041;
+    float xa = pe.x / Ra;
+    float ya = pe.y + .004 - uOlho.z * .019 * (1. - xa * xa);
+    float gros = .0042 * sqrt(max(1. - xa * xa, 0.)) + .0004;
+    float arcoF = (1. - smoothstep(gros, gros + 1.5 * aa, abs(ya))) * smoothstep(.72, .98, f) * step(abs(xa), 1.);
+    c = mix(c, uPele * .13, arcoF);
   }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.flipY = false; return t;
+  diffuseColor.rgb = pow(c, vec3(2.2));
 }
-function texRelevo(w, h) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
-  x.fillStyle = '#555'; x.fillRect(0, 0, w, h);
-  for (let yy = 0, k = 0; yy < h + 6; yy += 5.2, k++) for (let xx = (k % 2) * 3; xx < w + 6; xx += 6) {
-    const g = x.createRadialGradient(xx, yy, 0, xx, yy, 2.8); g.addColorStop(0, '#fff'); g.addColorStop(1, '#555');
-    x.fillStyle = g; x.beginPath(); x.arc(xx, yy, 2.8, 0, 7); x.fill();
-  }
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
-}
+`;
 
-function cria(canvas, tam) {
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' });
-    if (!renderer.getContext()) return null;
-  } catch (e) { return null; }
-  const S = tam / 2;
+function cria(canvas, tam, dados, opc = {}) {
+  const BASE = opc.base || '#74B53C';
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.02;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
+  let pxAtual = 0, tamAtual = tam;
+
   const cena = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-S, S, S, -S, -800, 800); camera.position.set(0, 0, 400); camera.lookAt(0, 0, 0);
-  try { const pm = new THREE.PMREMGenerator(renderer); cena.environment = pm.fromScene(new RoomEnvironment(), .04).texture; cena.environmentIntensity = .55; } catch (e) {}
-  cena.add(new THREE.HemisphereLight(0xffffff, 0x6f7a50, .55));
-  const chave = new THREE.DirectionalLight(0xfff6e2, 2.3); chave.position.set(-160, 300, 330); cena.add(chave);
-  const contra = new THREE.DirectionalLight(0xdfe9ff, 1.1); contra.position.set(120, 160, -320); cena.add(contra);
-  const enche = new THREE.DirectionalLight(0xffffff, .45); enche.position.set(260, -40, 240); cena.add(enche);
+  const pm = new THREE.PMREMGenerator(renderer);
+  cena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; cena.environmentIntensity = .5;
+  pm.dispose();
+  const zoom0 = opc.zoom || 1;
+  let V = tam / 2 / (S0 * zoom0);
+  const camera = new THREE.OrthographicCamera(-V, V, V, -V, -20, 20); camera.position.set(0, 0, 8);
 
-  /* ---------- materiais ---------- */
-  const relevo = texRelevo(512, 256);
-  const mapaCorpo = texPele(1024, 512, (x, w, h) => {
-    // costas mais escuras, barriga clara e amarelada (v = 0 e 1 no alto; .5 embaixo)
-    const g = x.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#b9bfae'); g.addColorStop(.22, '#d4d8c6'); g.addColorStop(.5, '#fffbd8'); g.addColorStop(.78, '#d4d8c6'); g.addColorStop(1, '#b9bfae');
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-    // faixas verticais escuras, mais fortes nas costas, sumindo na barriga
-    const fz = x.createLinearGradient(0, 0, 0, h);
-    fz.addColorStop(0, 'rgba(44,78,30,.62)'); fz.addColorStop(.34, 'rgba(44,78,30,.50)'); fz.addColorStop(.46, 'rgba(44,78,30,0)'); fz.addColorStop(.54, 'rgba(44,78,30,0)'); fz.addColorStop(.66, 'rgba(44,78,30,.50)'); fz.addColorStop(1, 'rgba(44,78,30,.62)');
-    x.fillStyle = fz;
-    [.14, .34, .54, .74, .93].forEach((u, i) => {
-      const cx = u * w, l = (i % 2 ? 52 : 70);
-      x.beginPath(); x.moveTo(cx - l / 2, 0);
-      for (let yy = 0; yy <= h; yy += 16) x.lineTo(cx - l / 2 + 7 * Math.sin(yy * .035 + i), yy);
-      for (let yy = h; yy >= 0; yy -= 16) x.lineTo(cx + l / 2 + 7 * Math.sin(yy * .03 + i * 2), yy);
-      x.closePath(); x.fill();
-    });
-  });
-  const mapaCauda = texPele(1024, 256, (x, w, h) => {
-    const g = x.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#bcc2b0'); g.addColorStop(.5, '#f4f2cf'); g.addColorStop(1, '#bcc2b0');
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-    x.fillStyle = 'rgba(44,78,30,.52)';
-    for (let u = .03; u < 1; u += .066) x.fillRect(u * w, 0, w * .032, h);
-  });
-  const mapaCabeca = texPele(1024, 512, (x, w, h) => {
-    const g = x.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#c2c8b4'); g.addColorStop(.45, '#d6dac8'); g.addColorStop(.62, '#f6f3cf'); g.addColorStop(1, '#fffbd8');
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
-    // duas faixas escuras no capacete (dos dois lados)
-    x.fillStyle = 'rgba(38,66,26,.5)';
-    [.20, .80].forEach(u => { x.beginPath(); x.ellipse(u * w, h * .16, w * .035, h * .17, 0, 0, 7); x.fill(); });
-  });
-  const cor0 = new THREE.Color('#74B53C');
-  const mats = [];
-  const pele = (mapa, rep) => {
-    const m = new THREE.MeshStandardMaterial({ color: cor0.clone(), map: mapa || null, bumpMap: relevo, bumpScale: 1.1, roughness: .58, metalness: 0 });
-    m.userData.f = mapa ? 1 : .84; mats.push(m); return m;
-  };
-  const mCorpo = pele(mapaCorpo), mCauda = pele(mapaCauda), mCabeca = pele(mapaCabeca), mLiso = pele(null), mPerna = mLiso;
-  const mCreme = new THREE.MeshStandardMaterial({ color: '#EADFB2', roughness: .6 });
-  const mLima = new THREE.MeshStandardMaterial({ color: '#DCE04A', roughness: .5, emissive: '#3a3c00', emissiveIntensity: .25 });
-  const mBoca = new THREE.MeshStandardMaterial({ color: '#B5505C', roughness: .5 });
-  const mEscuro = new THREE.MeshStandardMaterial({ color: '#1c3310', roughness: .7 });
-  const mIris = new THREE.MeshStandardMaterial({ color: '#D8922E', roughness: .18, metalness: .05, emissive: '#5a3406', emissiveIntensity: .35 });
-  const mPupila = new THREE.MeshStandardMaterial({ color: '#050505', roughness: .08 });
-  const mBrilho = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+  const g0 = new THREE.Group(), gIncl = new THREE.Group(), gGiro = new THREE.Group(), gFrente = new THREE.Group(), gM = new THREE.Group();
+  cena.add(g0); g0.add(gIncl); gIncl.add(gGiro); gGiro.add(gFrente); gFrente.add(gM);
+  gIncl.rotation.x = INCL; gFrente.rotation.y = Math.PI / 2;
 
-  /* ---------- hierarquia ---------- */
-  const g0 = new THREE.Group(), gIncl = new THREE.Group(), gGiro = new THREE.Group(), gCorpo = new THREE.Group();
-  cena.add(g0); g0.add(gIncl); gIncl.add(gGiro); gGiro.add(gCorpo);
-  gIncl.rotation.x = .2; gGiro.position.y = 4;
+  // luz: principal de cima e da frente (faz a sombra), contraluz que recorta a silhueta, e luz ambiente
+  const luz = new THREE.DirectionalLight(0xfff4e2, 2.5); luz.position.set(-1.0, 5.2, 2.4); luz.castShadow = true;
+  luz.shadow.mapSize.set(1024, 1024); luz.shadow.bias = -0.0006; luz.shadow.normalBias = 0.02; luz.shadow.radius = 7; luz.shadow.blurSamples = 16;
+  const sc = luz.shadow.camera; sc.left = -2; sc.right = 2; sc.top = 2; sc.bottom = -2; sc.near = .5; sc.far = 12; sc.updateProjectionMatrix();
+  const contra = new THREE.DirectionalLight(0xfff0d8, 2.1); contra.position.set(2.2, 2.4, -3.2);
+  const frente = new THREE.DirectionalLight(0xffffff, .5); frente.position.set(.6, .8, 4);
+  const amb = new THREE.HemisphereLight(0xfffaf0, 0x7f8f6a, .75);
+  gIncl.add(luz, luz.target, contra, contra.target, frente, frente.target, amb);
 
-  // sombra no chão
-  { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
-    const g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, 'rgba(0,0,0,.34)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-    x.fillStyle = g; x.fillRect(0, 0, 128, 128);
-    const s = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
-    s.rotation.x = -Math.PI / 2; s.scale.set(170, 46, 1); s.position.set(-6, .4, 0); s.renderOrder = -1; gGiro.add(s); }
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: .3, color: 0x10180a }));
+  chao.rotation.x = -Math.PI / 2; chao.position.y = 0.002; chao.receiveShadow = true; gIncl.add(chao);
+  // mancha escura de contato embaixo da barriga e dos pés (gira com o corpo, some quando ele pula)
+  const mkT = (f) => { const c = document.createElement('canvas'); c.width = c.height = 128; f(c.getContext('2d')); return new THREE.CanvasTexture(c); };
+  const tMancha = mkT((g) => { const r = g.createRadialGradient(64, 64, 2, 64, 64, 62); r.addColorStop(0, 'rgba(0,0,0,1)'); r.addColorStop(.45, 'rgba(0,0,0,.5)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
+  const matMancha = () => new THREE.MeshBasicMaterial({ map: tMancha, transparent: true, opacity: .3, color: 0x0c1206, depthWrite: false, toneMapped: false });
+  const mancha = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), matMancha());
+  mancha.rotation.x = -Math.PI / 2; mancha.position.set(.02, .003, 0); mancha.scale.set(1.15, .62, 1); mancha.renderOrder = -1; gGiro.add(mancha);
+  const manchasPe = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), matMancha()); m.rotation.x = -Math.PI / 2; m.position.y = .004; m.scale.set(.2, .15, 1); m.renderOrder = -1; gFrente.add(m); return m; });
 
-  // corpo
-  const cCorpo = new THREE.CatmullRomCurve3([V(44, 43, 0), V(28, 45, 0), V(8, 46, 0), V(-12, 45, 0), V(-30, 41.5, 0), V(-46, 37.5, 0)]);
-  const rCorpo = chaves([[0, 11, 9.5], [.2, 18.5, 13], [.47, 24.5, 16.5], [.74, 20.5, 14], [1, 9.2, 7.6]]);
-  const corpo = tubo(cCorpo, 56, rCorpo, 40, .10, false);
-  gCorpo.add(new THREE.Mesh(corpo.g, mCorpo));
-  // cauda (grupo próprio, para balançar)
-  const cCauda = new THREE.CatmullRomCurve3([V(-41, 38.6, 0), V(-53, 38, 0), V(-67, 36.5, 0), V(-79, 30.5, 0), V(-85, 19.5, 0), V(-82, 8.5, 0), V(-72, 4, 0), V(-62.5, 8.5, 0), V(-61, 17, 0), V(-66.5, 20.5, 0), V(-71.5, 17, 0), V(-69, 13, 0)]);
-  const rCauda = chaves([[0, 9.6, 7.6], [.22, 6.8, 6.2], [.6, 4.6, 4.4], [1, 1.5, 1.5]]);
-  const cauda = tubo(cCauda, 110, rCauda, 20, .04, true);
-  const PIVO_CAUDA = V(-41, 38.6, 0);
-  cauda.g.translate(-PIVO_CAUDA.x, -PIVO_CAUDA.y, 0);
-  const gCauda = new THREE.Group(); gCauda.position.copy(PIVO_CAUDA); gCauda.add(new THREE.Mesh(cauda.g, mCauda)); gCorpo.add(gCauda);
-
-  // crista de contas nas costas e começo da cauda
-  const conta = new THREE.SphereGeometry(1, 10, 8);
-  function contas(lista, pai, mat) {
-    const im = new THREE.InstancedMesh(conta, mat || mCreme, lista.length), d = new THREE.Object3D();
-    lista.forEach((c, i) => { d.position.set(c[0], c[1], c[2]); d.scale.set(c[3], (c[4] || c[3]), c[3]); d.updateMatrix(); im.setMatrixAt(i, d.matrix); });
-    pai.add(im); return im;
+  // piso com pontinhos (só na página de ver de perto): mostra que os pés não escorregam quando ele anda
+  const gMundo = new THREE.Group(); gIncl.add(gMundo);
+  let piso = null;
+  if (opc.piso) {
+    const mk = (f) => { const c = document.createElement('canvas'); c.width = c.height = 128; f(c.getContext('2d')); const t = new THREE.CanvasTexture(c); return t; };
+    const pontos = mk((g) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 64, 9, 0, 7); g.fill(); });
+    pontos.wrapS = pontos.wrapT = THREE.RepeatWrapping; pontos.repeat.set(26, 26); pontos.colorSpace = THREE.SRGBColorSpace;
+    const borda = mk((g) => { const r = g.createRadialGradient(64, 64, 8, 64, 64, 62); r.addColorStop(0, '#fff'); r.addColorStop(.55, '#888'); r.addColorStop(1, '#000'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
+    piso = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({ map: pontos, alphaMap: borda, transparent: true, opacity: .2, color: 0x566a35, depthWrite: false, toneMapped: false }));
+    piso.rotation.x = -Math.PI / 2; piso.position.y = .001; piso.renderOrder = -1; gMundo.add(piso);
   }
-  { const l = []; for (let i = 3; i < corpo.quadros.length - 1; i += 2) { const q = corpo.quadros[i]; const r = q.ry * 1.10; l.push([q.p.x + q.nx * r, q.p.y + q.ny * r, 0, 1.9, 2.5]); } contas(l, gCorpo);
-    const lc = []; for (let i = 2; i < 34; i += 3) { const q = cauda.quadros[i]; const r = q.ry * 1.04; lc.push([q.p.x + q.nx * r - PIVO_CAUDA.x, q.p.y + q.ny * r - PIVO_CAUDA.y, 0, 1.5, 1.9]); } contas(lc, gCauda);
-    // contas da garganta e da barriga (crista de baixo)
-    const lb = []; for (let i = 2; i < 30; i += 3) { const q = corpo.quadros[i]; lb.push([q.p.x - q.nx * q.ry, q.p.y - q.ny * q.ry, 0, 1.3]); } contas(lb, gCorpo); }
-  // três pintas creme de cada lado
-  [[.34, 62], [.47, 58], [.60, 61]].forEach(([u, graus]) => [1, -1].forEach(lado => {
-    const q = corpo.quadros[Math.round(u * 56)], f = graus * Math.PI / 180;
-    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), mCreme);
-    m.position.set(q.p.x + q.nx * q.ry * Math.cos(f), q.p.y + q.ny * q.ry * Math.cos(f), lado * (q.rz * Math.sin(f) - .2));
-    m.scale.set(4.1, 3.2, 1.1); m.rotation.x = -lado * .42; gCorpo.add(m);
-  }));
 
-  /* ---------- cabeça ---------- */
-  const PESCOCO = V(40, 46, 0), CENTRO = V(11, 6, 0);
-  const gCabeca = new THREE.Group(); gCabeca.position.copy(PESCOCO); gCabeca.scale.setScalar(1.14); gCorpo.add(gCabeca);
-  const gCranio = new THREE.Group(); gCranio.position.copy(CENTRO); gCabeca.add(gCranio);
-  gCranio.add(new THREE.Mesh(geoCabeca(1), mCabeca));
-  const EIXO_BOCA = cabecaLL(Math.PI * .72, BOCA(Math.PI * .72)); EIXO_BOCA.z = 0;
-  const gQueixo = new THREE.Group(); gQueixo.position.copy(EIXO_BOCA); gCranio.add(gQueixo);
-  { const q = geoCabeca(-1); q.translate(-EIXO_BOCA.x, -EIXO_BOCA.y, 0); gQueixo.add(new THREE.Mesh(q, mCabeca)); }
-  // dentro da boca (aparece quando ele fala)
-  { const ceu = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), mBoca); ceu.scale.set(18, 1.6, 9.5); ceu.position.set(6, -3.6, 0); gCranio.add(ceu);
-    const ling = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), new THREE.MeshStandardMaterial({ color: '#E2848C', roughness: .45 })); ling.scale.set(13, 2.2, 6.5); ling.position.set(9 - EIXO_BOCA.x, -1.6 - EIXO_BOCA.y, 0); gQueixo.add(ling); }
-  // linha da boca (lábio) e narinas
-  [1, -1].forEach(lado => { const pts = []; for (let l = 0; l <= 2.15; l += .1) pts.push(cabecaLL(lado * l, BOCA(l)).multiplyScalar(1.006));
-    gCranio.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .55, 6), mEscuro));
-    const n = new THREE.Mesh(conta, mEscuro); n.position.copy(cabecaLL(lado * .2, .13)); n.scale.setScalar(.75); gCranio.add(n); });
-  // contas: aresta da frente do capacete (do focinho ao pico), aresta de trás e a borda sobre os olhos
-  { const l = [];
-    for (let a = .16; a <= 1.5; a += .075) { const p = cabecaLL(0, a); l.push([p.x, p.y, 0, 1.45]); }
-    for (let a = 1.62; a <= 2.75; a += .085) { const d = [Math.cos(a), Math.sin(a), 0], p = cabecaP(d[0], d[1], d[2]); l.push([p.x, p.y, 0, 1.55]); }
-    [1, -1].forEach(lado => { for (let k = 0; k <= 13; k++) { const t = k / 13, lon = lado * (.42 + 1.75 * t), lat = .40 + .5 * Math.sin(t * Math.PI) * .55 + .12 * t; const p = cabecaLL(lon, lat); l.push([p.x, p.y, p.z, 1.05]); } });
-    contas(l, gCranio); }
-  // risco lima no capacete e na bochecha
-  [1, -1].forEach(lado => {
-    const pts = []; for (let k = 0; k <= 8; k++) { const t = k / 8; pts.push(cabecaLL(lado * (2.05 - .25 * t), .50 + .62 * t).multiplyScalar(1.012)); }
-    gCranio.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 1.25, 6), mLima));
-    const p2 = []; for (let k = 0; k <= 6; k++) { const t = k / 6; p2.push(cabecaLL(lado * (1.9 - .9 * t), -.05 - .10 * Math.sin(t * Math.PI)).multiplyScalar(1.01)); }
-    gCranio.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p2), 20, .9, 6), mLima));
-  });
-  // olhos de torre: cada um gira sozinho
-  const olhos = [1, -1].map(lado => {
-    const base = cabecaLL(lado * 1.02, .12), eixo = V(.30, .10, lado).normalize();
-    const g = new THREE.Group(); g.position.copy(base).addScaledVector(eixo, -2.6); gCranio.add(g);
-    const giro = new THREE.Group(); g.add(giro);
-    const torre = new THREE.Mesh(new THREE.SphereGeometry(11.6, 32, 24), mLiso); torre.scale.set(1, 1, .84); giro.add(torre);
-    [[9.6, 4.0], [8.0, 6.4]].forEach(([r, z]) => { const a = new THREE.Mesh(new THREE.TorusGeometry(r, .5, 6, 36), mEscuro); a.position.z = z; a.material = mLiso; a.scale.z = .8; giro.add(a); });
-    const bola = new THREE.Group(); bola.position.z = 5.6; giro.add(bola);
-    bola.add(new THREE.Mesh(new THREE.SphereGeometry(6.3, 28, 20), mIris));
-    const pup = new THREE.Mesh(new THREE.SphereGeometry(3.7, 20, 16), mPupila); pup.position.z = 3.2; pup.scale.z = .85; bola.add(pup);
-    const br = new THREE.Mesh(new THREE.SphereGeometry(1.15, 10, 8), mBrilho); br.position.set(-2.0, 2.3, 5.7); bola.add(br);
-    const aro = new THREE.Mesh(new THREE.TorusGeometry(6.2, .8, 8, 36), mEscuro); aro.position.z = 7.3; giro.add(aro);
-    return { g, giro, bola, repouso: eixo.clone(), q0: new THREE.Quaternion().setFromUnitVectors(EIXO_Z, eixo), lado, atual: eixo.clone() };
-  });
+  const U = { uTom: { value: new THREE.Vector3(0, 1.12, .98) }, uPele: { value: new THREE.Vector3(.5, .68, .3) }, uOlho: { value: new THREE.Vector4(0, 0, .15, 0) }, uGrao: { value: 1 } };
+  function preparaMaterial(m) {
+    m.metalness = 0; m.metalnessMap = null; m.roughness = .82; m.envMapIntensity = .9;
+    if (m.normalScale) m.normalScale.set(1.25, 1.25);
+    m.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, U);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRep;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRep = position;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + GLSL_COMUM)
+        .replace('#include <map_fragment>', '#include <map_fragment>\n' + GLSL_COR)
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(mix(roughnessFactor, .1, gOlho) - .34 * gCel, .06, 1.);')
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{
+  vec2 dH = vec2(dFdx(gAlt), dFdy(gAlt)) * .0052 * gVis * (1. - gOlho);
+  vec3 sX = dFdx(-vViewPosition), sY = dFdy(-vViewPosition);
+  vec3 R1 = cross(sY, normal), R2 = cross(normal, sX);
+  float det = dot(sX, R1);
+  vec3 grad = sign(det) * (dH.x * R1 + dH.y * R2);
+  normal = normalize(abs(det) * normal - grad);
+}`);
+    };
+    m.needsUpdate = true;
+  }
 
-  /* ---------- pernas ---------- */
-  const L1 = 22, L2 = 22;
+  // ---------- esqueleto ----------
+  const O = {}, ordem = [];
+  let pronto = false, falhou = null;
+  const q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), q3 = new THREE.Quaternion(), q4 = new THREE.Quaternion(), QI = new THREE.Quaternion();
+  const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3(), v4 = new THREE.Vector3(), v5 = new THREE.Vector3(), v6 = new THREE.Vector3(), v7 = new THREE.Vector3();
+  const EY = new THREE.Vector3(0, 1, 0), eu = new THREE.Euler(), m4 = new THREE.Matrix4(), inv = new THREE.Matrix4();
+  const Qe = (x, y, z, q) => q.setFromEuler(eu.set(x, y, z, 'YXZ'));
+  const fk = (d) => { const p = d.pai && O[d.pai]; if (p) { d.W.multiplyQuaternions(p.W, d.L); d.X.copy(d.P).applyQuaternion(p.W).add(p.X); } else { d.W.copy(d.L); d.X.copy(d.P); } };
+  // gira o osso a partir do repouso, com o giro escrito nos eixos do modelo (x lado, y cima, z focinho)
+  const gira = (d, Q) => { d.L.copy(d.L0).multiply(d.W0i).multiply(Q).multiply(d.W0); };
+  // põe o osso numa orientação exata, no espaço do modelo
+  const mundo = (d, Wd) => { d.L.copy(O[d.pai].W).invert().multiply(Wd); };
+
   const PERNAS = [
-    { hx: 24, hz: 10, pz: 13, fase: 0, frente: true },
-    { hx: 24, hz: -10, pz: -13, fase: .5, frente: true },
-    { hx: -28, hz: 10.5, pz: 13, fase: .54, frente: false },
-    { hx: -28, hz: -10.5, pz: -13, fase: .04, frente: false },
+    { a: 'bracoE', b: 'antebracoE', c: 'maoE', off: 0.00, frente: true,  lado: -1 },
+    { a: 'coxaD',  b: 'canelaD',    c: 'peD',  off: 0.08, frente: false, lado: 1 },
+    { a: 'bracoD', b: 'antebracoD', c: 'maoD', off: 0.50, frente: true,  lado: 1 },
+    { a: 'coxaE',  b: 'canelaE',    c: 'peE',  off: 0.58, frente: false, lado: -1 },
   ];
-  const gPernas = new THREE.Group(); gGiro.add(gPernas);
-  for (const p of PERNAS) {
-    p.coxa = new THREE.Mesh(new THREE.CapsuleGeometry(4.1, L1, 6, 14), mPerna); p.canela = new THREE.Mesh(new THREE.CapsuleGeometry(3.3, L2, 6, 14), mPerna);
-    p.pe = new THREE.Group();
-    const dedo = new THREE.CapsuleGeometry(2.35, 5.2, 5, 10);
-    const a = new THREE.Mesh(dedo, mLiso), b = new THREE.Mesh(dedo, mLiso);
-    a.rotation.set(0, -.35 * Math.sign(p.pz), Math.PI / 2 - .12); a.position.set(4.2, -.4, 1.6 * Math.sign(p.pz));
-    b.rotation.set(0, -.35 * Math.sign(p.pz), Math.PI / 2 + .12); b.position.set(-4.2, -.4, -1.6 * Math.sign(p.pz));
-    p.pe.add(a, b, new THREE.Mesh(new THREE.SphereGeometry(3.2, 12, 10), mLiso));
-    gPernas.add(p.coxa, p.canela, p.pe);
-  }
-  const tA = V(), tB = V(), tC = V(), tD = V(), qT = new THREE.Quaternion();
-  function osso(m, a, b) { m.position.copy(a).add(b).multiplyScalar(.5); tD.copy(b).sub(a).normalize(); m.quaternion.setFromUnitVectors(EIXO_Y, tD); }
-  function ik(quadril, pe, dica, joelho) {
-    tA.copy(pe).sub(quadril); let d = tA.length(); const max = L1 + L2 - .6;
-    if (d > max) { pe.copy(quadril).addScaledVector(tA, max / d); tA.copy(pe).sub(quadril); d = max; }
-    tA.multiplyScalar(1 / d);
-    const c = lim((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1), s = Math.sqrt(1 - c * c);
-    tB.copy(dica).addScaledVector(tA, -dica.dot(tA)).normalize();
-    joelho.copy(quadril).addScaledVector(tA, L1 * c).addScaledVector(tB, L1 * s);
+  const OLHOS = [{ n: 'olhoE', eixo: new THREE.Vector3(-1, 0, 0) }, { n: 'olhoD', eixo: new THREE.Vector3(1, 0, 0) }];
+
+  function base(u, n, q) { v7.crossVectors(u, n); m4.makeBasis(u, n, v7); return q.setFromRotationMatrix(m4); }
+
+  function monta(gltf) {
+    const raizCena = gltf.scene; raizCena.updateMatrixWorld(true);
+    raizCena.traverse((o) => {
+      if (o.isSkinnedMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; preparaMaterial(o.material); }
+      if (!o.isBone) return;
+      const d = { b: o, pai: o.parent && o.parent.isBone ? o.parent.name : null, L0: o.quaternion.clone(), P0: o.position.clone(),
+        W0: new THREE.Quaternion(), X0: new THREE.Vector3(), L: o.quaternion.clone(), P: o.position.clone(), W: new THREE.Quaternion(), X: new THREE.Vector3() };
+      o.getWorldQuaternion(d.W0); o.getWorldPosition(d.X0); d.W0i = d.W0.clone().invert(); d.W.copy(d.W0); d.X.copy(d.X0);
+      O[o.name] = d; ordem.push(d);
+    });
+    for (const p of PERNAS) {
+      const A = O[p.a], B = O[p.b], Cc = O[p.c];
+      p.la = A.X0.distanceTo(B.X0); p.lb = B.X0.distanceTo(Cc.X0);
+      const d0 = new THREE.Vector3().subVectors(Cc.X0, A.X0).normalize();
+      const k0 = new THREE.Vector3().subVectors(B.X0, A.X0); k0.addScaledVector(d0, -k0.dot(d0)).normalize();
+      p.dobra = k0; const n0 = new THREE.Vector3().crossVectors(d0, k0).normalize();
+      p.qa0i = base(new THREE.Vector3().subVectors(B.X0, A.X0).normalize(), n0, new THREE.Quaternion()).invert();
+      p.qb0i = base(new THREE.Vector3().subVectors(Cc.X0, B.X0).normalize(), n0, new THREE.Quaternion()).invert();
+      p.N = new THREE.Vector3(p.lado * (p.frente ? .2 : .215), Cc.X0.y, p.frente ? .47 : .055);
+      p.pos = p.N.clone(); p.de = p.N.clone(); p.T = p.N.clone(); p.ar = false; p.u = 1; p.ult = -1; p.porFase = false; p.sobe = 0; p.inclina = 0;
+    }
+    for (const o of OLHOS) { o.dir = o.eixo.clone(); o.livre = o.eixo.clone(); o.prox = 0; }
+    gM.add(raizCena); gM.position.set(0, CHAO, -MEIO);
+    pronto = true;
   }
 
-  /* ---------- estado e desenho ---------- */
-  const K = 1.16;
-  const corAlvo = cor0.clone(), corAgora = cor0.clone();
-  const E = { cabY: 0, cabZ: 0, boca: 0, quarto: .25, olhoPisca: 0 };
-  const quadril = V(), pe = V(), joelho = V(), dica = V(), alvoM = V(), alvoL = V(), dirL = V();
-  let largura = 0;
+  const prontoP = new Promise((ok) => {
+    try {
+      let buf = dados;
+      if (typeof dados === 'string') { const b = atob(dados), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); buf = a.buffer; }
+      new GLTFLoader().parse(buf, '', (g) => { try { monta(g); ok(true); } catch (e) { falhou = e; ok(false); } }, (e) => { falhou = e; ok(false); });
+    } catch (e) { falhou = e; ok(false); }
+  });
+
+  // perna com dois ossos: acha o joelho/cotovelo para o pé chegar em T
+  function perna(p, T, qPe) {
+    const A = O[p.a], B = O[p.b], Cc = O[p.c], pai = O[A.pai];
+    const S = v1.copy(A.P0).applyQuaternion(pai.W).add(pai.X);
+    const d = v2.subVectors(T, S); let L = d.length();
+    const mx = (p.la + p.lb) * .998, mn = Math.abs(p.la - p.lb) + .03;
+    if (L > mx) { d.multiplyScalar(mx / L); L = mx; } else if (L < mn) { d.multiplyScalar(mn / Math.max(L, 1e-5)); L = mn; }
+    const dn = v3.copy(d).divideScalar(L);
+    const k = v4.copy(p.dobra); k.addScaledVector(dn, -k.dot(dn));
+    if (k.lengthSq() < 1e-6) { k.set(0, 0, p.frente ? -1 : 1); k.addScaledVector(dn, -k.dot(dn)); }
+    k.normalize();
+    const ca = lim((p.la * p.la + L * L - p.lb * p.lb) / (2 * p.la * L), -1, 1), sa = Math.sqrt(1 - ca * ca);
+    const u = v5.copy(dn).multiplyScalar(ca).addScaledVector(k, sa);            // direção do osso de cima
+    const K = v6.copy(S).addScaledVector(u, p.la);
+    const n = k.crossVectors(dn, k).normalize();                                // normal do plano da dobra
+    A.W.copy(base(u, n, q1)).multiply(p.qa0i).multiply(A.W0); A.L.copy(pai.W).invert().multiply(A.W); A.X.copy(S);
+    const w = dn.copy(S).add(d).sub(K).normalize();                             // direção do osso de baixo
+    B.W.copy(base(w, n, q1)).multiply(p.qb0i).multiply(B.W0); B.L.copy(A.W).invert().multiply(B.W); B.X.copy(K);
+    if (qPe) { Cc.W.copy(qPe).multiply(Cc.W0); Cc.L.copy(B.W).invert().multiply(Cc.W); } else { Cc.L.copy(Cc.L0); }
+  }
+
+  // ---------- estado da animação ----------
+  const E = {
+    ini: false, dist: 0, yaw: 0, psi: 0, vel: M(), vgiro: M(), tr: 0, ro: 0, parado: 0, t: 0, yAnt: 0, vy: 0, zoom: 0,
+    x: { ...EXPR.neutro }, boca: M(-9), fala: M(), pata: M(), encara: M(), anda: M(),
+    cy: M(), cp: M(), cr: M(), enr: M(1), cl: new Float32Array(NC), cv: new Float32Array(NC),
+    piscaAuto: 0, proxPisca: 2, sy: M(1), lean: M(),
+  };
+  const corAlvo = new THREE.Color(BASE), corAgora = new THREE.Color(BASE), hb = hsv(BASE);
+  const camM = new THREE.Vector3(), alvoM = new THREE.Vector3();
+  let lc = -1;
 
   function desenha(s, dt) {
     const px = Math.min(2, (window.devicePixelRatio || 1) * (s.escala || 1) * 1.25);
-    const w = Math.round(tam * px);
-    if (w !== largura) { largura = w; renderer.setPixelRatio(1); renderer.setSize(w, w, false); }
-    // cor da pele: muda devagar
+    if (px !== pxAtual) { pxAtual = px; renderer.setPixelRatio(px); renderer.setSize(tamAtual, tamAtual, false); }
+    if (!pronto) return;
+    dt = lim(dt || .016, .001, .05); E.t += dt; const t = E.t;
+    if (s.zoom && s.zoom !== E.zoom) { E.zoom = s.zoom; V = tamAtual / 2 / (S0 * s.zoom); camera.left = -V; camera.right = V; camera.top = V; camera.bottom = -V; camera.updateProjectionMatrix(); }
+    if (s.incl !== undefined) gIncl.rotation.x = s.incl;
+    if (s.cam) camera.position.set(s.cam.x, s.cam.y, 8);
+
+    // ----- cor da pele -----
     corAgora.lerp(corAlvo, Math.min(1, dt * 3.2));
-    for (const m of mats) m.color.copy(corAgora).multiplyScalar(m.userData.f);
+    const ha = hsv('#' + corAgora.getHexString());
+    U.uTom.value.set(ha.h - hb.h + .022, (ha.s / hb.s) * 1.22, (ha.v / hb.v) * .93);
+    rgbDeHsv(.25 + ha.h - hb.h, lim(.66 * ha.s / hb.s, 0, 1), lim(.66 * ha.v / hb.v, 0, 1), U.uPele.value);
+    U.uGrao.value = s.grao === undefined ? 1 : s.grao;
 
-    g0.rotation.z = s.rotZ; g0.scale.setScalar(s.k || K);
-    // de lado ele fica um pouco virado para quem olha; parado e falando, vira mais
-    const querQuarto = s.amp > .3 ? .24 : (s.falando ? .72 : .5);
-    E.quarto += (querQuarto - E.quarto) * Math.min(1, dt * 3);
-    const giro = s.giro - E.quarto * Math.cos(s.giro);
-    gGiro.rotation.y = giro;
-    const frenteCam = -Math.sin(giro);          // 1 = de frente para quem olha
-    const ladoCam = Math.cos(giro) >= 0 ? 1 : -1; // qual lado do corpo está virado para a câmera (z local)
+    // ----- onde ele está e para onde olha -----
+    const giro = s.giro || 0;
+    const yaw = giro - QUARTO * Math.cos(giro) * (s.quarto === undefined ? 1 : s.quarto);
+    const orb = s.orbita || 0;
+    g0.rotation.z = s.rotZ || 0; gGiro.rotation.y = yaw + orb; gMundo.rotation.y = orb;
+    if (!E.ini) { E.ini = true; E.dist = s.dist || 0; E.yaw = yaw; }
+    const dS = lim(((s.dist || 0) - E.dist) / S0, -.25, .25); E.dist = s.dist || 0;
+    const dY = lim(volta(yaw - E.yaw), -.5, .5); E.yaw = yaw;
+    if (piso) { const tx = piso.material.map, k = 26 / 9; tx.offset.x += dS * Math.cos(yaw) * k; tx.offset.y += dS * Math.sin(yaw) * k; }
+    const vel = mola(E.vel, dS / dt, 14, dt), vgiro = mola(E.vgiro, dY / dt, 14, dt);
+    const w = lim(Math.abs(vel) / 2.3, 0, 1);                 // 0 parado, 1 correndo
+    const anda = mola(E.anda, lim(Math.abs(vel) / .25 + Math.abs(vgiro) / 1.2, 0, 1), 9, dt);
 
-    const bob = s.amp * 1.4 * Math.cos(4 * Math.PI * s.fase);
-    const balanco = (1 - s.amp) * 1.5 * Math.sin(s.t * 1.15);
-    const pulo = s.pulo > 0 ? 11 * Math.sin(Math.PI * s.pulo) : 0;
-    const bx = balanco, by = bob + pulo + (1 - s.amp) * .6 * Math.sin(s.t * 2.1);
-    gCorpo.position.set(bx, by, 0);
-    gCorpo.rotation.z = s.amp * .025 * Math.sin(2 * Math.PI * s.fase) + s.pata * .05;
-    gCorpo.rotation.x = s.amp * .05 * Math.sin(2 * Math.PI * s.fase);
-    gCauda.rotation.y = s.amp * .22 * Math.sin(2 * Math.PI * s.fase + 1) + (1 - s.amp) * .10 * Math.sin(s.t * .8);
-    gCauda.rotation.z = (1 - s.amp) * .05 * Math.sin(s.t * .6) - s.pulo * .2;
+    // ----- expressão -----
+    const xa = EXPR[s.expr] || EXPR.neutro, ke = Math.min(1, dt * 7);
+    for (const k in E.x) E.x[k] += (xa[k] - E.x[k]) * ke;
+    const X = E.x;
+    const fala = mola(E.fala, s.falando ? 1 : 0, 12, dt);
+    const encara = mola(E.encara, s.encara || 0, 6, dt);
+    const pata = mola(E.pata, s.pata || 0, 9, dt, .72);
 
-    // pernas: no apoio o pé fica parado no chão; no passo ele sobe e vai para a frente
-    const PASSO = s.passo, APOIO = .6;
-    for (const p of PERNAS) {
-      const ph = mod(s.fase + p.fase, 1); let fx, fy, inc = 0;
-      if (ph < APOIO) { const u = ph / APOIO; fx = p.hx + PASSO / 2 - PASSO * u; fy = 0; }
-      else { const u = (ph - APOIO) / (1 - APOIO), e = u * u * (3 - 2 * u); fx = p.hx - PASSO / 2 + PASSO * e; fy = 11 * Math.sin(Math.PI * u); inc = .35 * Math.sin(Math.PI * u); }
-      const nx = p.hx + (p.frente ? 4 : -4);
-      fx = nx + s.amp * (fx - nx); fy *= s.amp; inc *= s.amp;
-      let fz = p.pz;
-      if (p.frente && Math.sign(p.pz) === ladoCam && s.pata > .01) { fx += s.pata * 16; fy += s.pata * 30; fz += s.pata * 7 * ladoCam; inc -= s.pata * .7; }
-      quadril.set(p.hx + bx * .8, 31 + by, p.hz); pe.set(fx, fy + 3.1, fz);
-      dica.set(p.frente ? -1 : 1, .35, Math.sign(p.pz) * .42);
-      ik(quadril, pe, dica, joelho);
-      osso(p.coxa, quadril, joelho); osso(p.canela, joelho, pe);
-      p.pe.position.copy(pe); p.pe.rotation.set(0, 0, inc);
+    // ----- pulo: agacha, sobe, cai e amortece -----
+    const pu = lim(s.pulo || 0, 0, 1);
+    let jy = 0, estica = 1, voo = 0, qv = 0;
+    if (pu > 0) {
+      if (pu < .2) { jy = -.11 * Math.sin(Math.PI / 2 * pu / .2); estica = 1 - .12 * Math.sin(Math.PI / 2 * pu / .2); }
+      else if (pu < .8) { qv = (pu - .2) / .6; jy = -.11 * Math.max(0, 1 - qv * 7) + .36 * 4 * qv * (1 - qv); voo = lim(jy / .05, 0, 1); estica = 1 + .09 * Math.sin(Math.PI * qv) - .12 * Math.max(0, 1 - qv * 7); }
+      else { const r = (pu - .8) / .2; jy = -.085 * Math.sin(Math.PI * r); estica = 1 - .11 * Math.sin(Math.PI * r); }
     }
+    const sy = mola(E.sy, estica, 30, dt, .6), sx = 1 / Math.sqrt(sy);
+    gM.scale.set(sx, sy, sx); gM.position.y = CHAO * sy;
 
-    // cabeça: vira para quem olha quando fala; acena de leve
-    const paraCam = Math.atan2(-Math.cos(giro), -Math.sin(giro));  // giro do pescoço que aponta o focinho para a câmera
-    const quanto = s.amp > .3 ? .10 : (s.falando ? .62 : .34);
-    const alvoY = lim(Math.atan2(Math.sin(paraCam), Math.cos(paraCam)), -1.15, 1.15) * quanto * (1 - Math.abs(frenteCam) * .6);
-    E.cabY += (alvoY - E.cabY) * Math.min(1, dt * 4);
-    gCabeca.rotation.y = E.cabY;
-    gCabeca.rotation.z = (1 - s.amp) * .03 * Math.sin(s.t * .9) + s.pata * .10 + s.amp * .03 * Math.sin(4 * Math.PI * s.fase + 1) + (s.falando ? .03 * Math.sin(s.t * 6) : 0);
-    gCabeca.rotation.x = -E.cabY * .12 * ladoCam * 0;
-    E.boca += ((s.fala * (.5 + .5 * Math.abs(Math.sin(s.t * 12)))) - E.boca) * Math.min(1, dt * 18);
-    gQueixo.rotation.z = -E.boca * .30;
-
-    // olhos: um olha para a parte do site que ele mostra, o outro para quem está vendo
     g0.updateMatrixWorld(true);
-    for (const o of olhos) {
-      const perto = o.lado === ladoCam || Math.abs(frenteCam) > .75;
-      if (s.amp >= .5) dirL.set(.78, .02 + .1 * Math.sin(s.t * 1.7 + o.lado), o.lado * .62).normalize();   // andando: olha para a frente
-      else {
-        o.g.getWorldPosition(alvoM);
-        if (s.alvo && !(perto && s.falando)) alvoM.set(s.alvo.x, -s.alvo.y, 80); else alvoM.z += 600;
-        alvoL.copy(alvoM); gCranio.worldToLocal(alvoL);
-        dirL.copy(alvoL).sub(o.g.position).normalize();
+    inv.copy(gM.matrixWorld).invert();
+    camM.set(0, 0, 1).transformDirection(inv);               // de onde a câmera olha, no espaço do modelo
+    if (Math.abs(camM.x) > .12) lc = camM.x < 0 ? -1 : 1;    // lado do corpo que está virado para quem vê
+
+    // ----- passo: fase única, que avança com a distância andada e com o giro do corpo -----
+    const AP = mix(.66, .46, w), ciclo = mix(.42, .88, w);
+    const dpsi = Math.abs(dS) / ciclo + Math.abs(dY) / (2 * Math.PI / 4.4);
+    E.psi += dpsi; const psi = E.psi;
+    if (dpsi > 1e-5) { const k = Math.min(1, dt * 12); E.tr += (dS / dpsi - E.tr) * k; E.ro += (dY / dpsi - E.ro) * k; }
+    else { const k = Math.min(1, dt * 7); E.tr -= E.tr * k; E.ro -= E.ro * k; }
+    const movendo = dpsi / dt > .3;
+    E.parado = movendo ? 0 : E.parado + dt;
+
+    // ----- corpo -----
+    for (const d of ordem) { d.L.copy(d.L0); d.P.copy(d.P0); }
+    const f2 = 2 * Math.PI * psi;
+    const resp = Math.sin(t * 1.75);
+    const R = O.raiz;
+    const baixa = .022 + .022 * anda + .014 * w;
+    const yCorpo = -baixa + anda * (.014 + .012 * w) * Math.cos(2 * f2 + .4) + .005 * resp + jy + .018 * X.corpo * (1 - anda) + .012 * pata;
+    E.vy = (yCorpo - E.yAnt) / dt; E.yAnt = yCorpo;
+    const lean = mola(E.lean, lim(E.vel.v * .02, -.09, .09), 10, dt);          // inclina ao arrancar e ao frear
+    R.P.x += anda * .012 * Math.sin(f2 + .9) + (1 - anda) * .005 * Math.sin(t * .83);
+    R.P.y += yCorpo; R.P.z += lean * .1 + (1 - anda) * .008 * Math.sin(t * .83 + 1.2);
+    const pitchCorpo = lean + .075 * w - .06 * X.corpo * (1 - anda) - .07 * pata + (pu > 0 ? -.16 * Math.sin(Math.PI * lim((pu - .12) / .5, 0, 1)) + .1 * Math.sin(Math.PI * lim((pu - .62) / .38, 0, 1)) : 0);
+    const rolo = anda * .04 * Math.sin(f2 + .3) + lim(vgiro * .035, -.12, .12) + (1 - anda) * .012 * Math.sin(t * .83 + .6);
+    gira(R, Qe(pitchCorpo, 0, rolo, q1)); fk(R);
+    // a coluna ondula: quadril para um lado, ombros para o outro
+    const A0 = (5 + 4 * w) * G * anda;
+    const yq = A0 * Math.sin(f2 - .17 * 2 * Math.PI), yo = A0 * Math.cos(f2);
+    gira(O.quadril, Qe(0, yq, 0, q1)); fk(O.quadril);
+    gira(O.esp2, Qe(-.012 * resp, (yo - yq) * .5, 0, q1)); fk(O.esp2);
+    gira(O.esp3, Qe(-.012 * resp + .05 * X.corpo * (1 - anda), (yo - yq) * .5, 0, q1)); fk(O.esp3);
+
+    // ----- pernas -----
+    const semChao = voo > .02;
+    const iAponta = pata > .02 ? (lc < 0 ? 0 : 2) : -1;
+    let noAr = 0; for (const p of PERNAS) if (p.ar) noAr++;
+    let pior = -1, piorD = .055;
+    for (let i = 0; i < 4; i++) {
+      const p = PERNAS[i];
+      const pf = psi + p.off, ci = Math.floor(pf), fr = pf - ci;
+      // o chão fica parado: no referencial do corpo, o pé apoiado anda para trás e gira ao contrário
+      const o = p.ar ? p.de : p.pos; o.z -= dS + MEIO; o.applyAxisAngle(EY, -dY); o.z += MEIO;
+      const longe = Math.hypot(p.pos.x - p.N.x, p.pos.z - p.N.z);
+      if (semChao) { p.ar = false; p.pos.copy(p.N); p.ult = ci; p.sobe = 0; p.inclina = 0; }
+      else if (!p.ar) {
+        if ((movendo && fr >= AP && p.ult !== ci) || longe > .25) { p.ar = true; p.u = 0; p.de.copy(p.pos); p.ult = ci; p.porFase = movendo; }
+        else if (longe > piorD && i !== iAponta) { piorD = longe; pior = i; }
       }
-      const ang = o.repouso.angleTo(dirL), maxA = 1.22;
-      if (ang > maxA) dirL.copy(o.repouso).lerp(dirL, maxA / ang).normalize();
-      o.atual.lerp(dirL, Math.min(1, dt * 7)).normalize();
-      o.giro.quaternion.setFromUnitVectors(EIXO_Z, o.atual);
-      const f = s.pisca;                       // a pele fecha em volta da íris
-      o.bola.scale.setScalar(1 - .92 * f); o.bola.position.z = 5.6 - 4.6 * f;
+      if (p.ar) {
+        const uf = p.porFase ? (p.ult === ci ? lim((fr - AP) / (1 - AP), 0, 1) : 1) : 0;
+        p.u = Math.min(1, Math.max(p.u + dt / .36, uf));
+        const resta = (1 - (p.porFase && p.ult === ci ? Math.max(fr, AP) : 1)) + AP;
+        const al = v1.copy(p.N); al.z -= MEIO; al.applyAxisAngle(EY, E.ro * resta * .5); al.z += MEIO + E.tr * resta * .5;
+        v2.subVectors(al, p.N); v2.y = 0; const la = v2.length(); if (la > .2) al.copy(p.N).addScaledVector(v2, .2 / la);
+        const e = suave(p.u), passoL = Math.hypot(al.x - p.de.x, al.z - p.de.z);
+        p.pos.lerpVectors(p.de, al, e); p.pos.y = p.N.y;
+        p.sobe = lim(.03 + .3 * passoL, .035, .12) * Math.pow(Math.sin(Math.PI * Math.pow(p.u, .8)), 1.15);
+        p.inclina = Math.sin(2 * Math.PI * p.u) * lim(passoL * 2.2, .1, .55);
+        if (p.u >= 1) { p.ar = false; p.sobe = 0; p.inclina = 0; }
+      }
     }
+    // parado: ajeita um pé de cada vez (ele e o da diagonal) até ficar bem apoiado
+    if (!movendo && E.parado > .28 && noAr === 0 && pior >= 0 && !semChao) {
+      for (const i of [pior, pior ^ 1]) { const p = PERNAS[i]; if (i === iAponta) continue;
+        if (i === pior || Math.hypot(p.pos.x - p.N.x, p.pos.z - p.N.z) > .04) { p.ar = true; p.u = 0; p.de.copy(p.pos); p.porFase = false; } }
+    }
+    for (let i = 0; i < 4; i++) {
+      const p = PERNAS[i]; const T = p.T.copy(p.pos); T.y = p.N.y + p.sobe; let qPe = Qe(p.inclina, 0, 0, q2);
+      if (pu > 0) {
+        // no ar: as pernas acompanham o corpo e encolhem; as da frente sobem, de festa
+        const sobe = Math.max(0, jy - .015) * (p.frente ? 1.12 : mix(.74, 1.08, suave(lim(qv * 2.2, 0, 1)))) + (p.frente ? .1 : .05) * voo * Math.sin(Math.PI * qv);
+        T.y += sobe; T.x += p.lado * voo * (p.frente ? .05 : .02); T.z += voo * (p.frente ? .07 : -.05);
+        qPe = Qe((p.frente ? -.5 : .6) * voo, 0, 0, q2);
+      }
+      if (i === iAponta) {
+        // aponta com a pata do lado de quem vê
+        const A = O[p.a], pai = O[A.pai]; const S = v1.copy(A.P0).applyQuaternion(pai.W).add(pai.X);
+        const dir = v2.set(lc * .8, .22, .62);
+        if (s.alvo) { v3.copy(alvoM).sub(S).normalize(); v3.x = lc * Math.max(lc * v3.x, .45); v3.z = lim(v3.z, .1, .8); v3.y = lim(v3.y, -.1, .5); dir.lerp(v3, .5); }
+        dir.normalize(); const P = v3.copy(S).addScaledVector(dir, (p.la + p.lb) * .96);
+        P.y += .01 * Math.sin(t * 7) * pata;
+        const kp = suave(lim(pata, 0, 1));
+        T.lerp(P, kp); p.pos.copy(p.N); p.ar = false;
+        qPe = q2.setFromUnitVectors(v4.set(0, 0, 1), dir); qPe.slerp(QI, 1 - kp);
+      }
+      perna(p, T, qPe);
+      const alt = T.y - p.N.y; manchasPe[i].position.set(T.x * sx, .004, (T.z + (p.frente ? .06 : .04) - MEIO) * sx); manchasPe[i].material.opacity = .36 * lim(1 - alt / .09, 0, 1);
+    }
+    mancha.material.opacity = .3 * lim(1 - Math.max(0, yCorpo) / .3, .15, 1);
+    chao.material.opacity = .3 * (1 - .4 * voo * Math.sin(Math.PI * qv));
+
+    // ----- cabeça e pescoço -----
+    if (s.alvo) alvoM.set(s.alvo.x / S0, -s.alvo.y / S0, 1.1).applyMatrix4(inv);
+    const olhaAlvo = s.alvo ? (1 - .65 * anda) * (1 - encara) : 0;
+    const dCab = v1.set(lc * .16 * (1 - anda * .5), .02, 1).normalize();     // sem alvo: para a frente, um pouco para quem vê
+    if (olhaAlvo > 0) { v2.copy(alvoM).sub(v3.set(0, .1, .78)).normalize(); dCab.lerp(v2, olhaAlvo).normalize(); }
+    if (encara > .01) dCab.lerp(camM, encara * .9).normalize();
+    const vagaY = (1 - anda) * (1 - encara) * (1 - olhaAlvo) * (.16 * Math.sin(t * .41 + 1.3) + .07 * Math.sin(t * 1.07));
+    const ty = lim(Math.atan2(dCab.x, dCab.z), -1.25, 1.25) * .78 + vagaY + lc * X.cabY * G * (1 - encara * .5) + lim(vgiro * .11, -.45, .45);
+    const tp = lim(Math.atan2(dCab.y, Math.hypot(dCab.x, dCab.z)), -.45, .7) * .72 + X.cabX * G + fala * .035 * Math.sin(t * 6.3) + .02 * resp - pata * .05;
+    const tr = -lc * X.cabZ * G + fala * .03 * Math.sin(t * 3.7 + 1) + (1 - anda) * .02 * Math.sin(t * .6);
+    const cy = mola(E.cy, ty, 11, dt, .78), cp = mola(E.cp, tp, 11, dt, .78), cr = mola(E.cr, tr, 9, dt, .8);
+    const qc = q3.copy(O.esp3.W).multiply(O.esp3.W0i);                       // quanto o peito saiu do repouso
+    const segue = q4.copy(QI).slerp(qc, .45);
+    mundo(O.pescoco, q1.copy(segue).multiply(Qe(-cp * .4, cy * .42, cr * .35, q2)).multiply(O.pescoco.W0)); fk(O.pescoco);
+    mundo(O.cabeca, q1.copy(segue).multiply(Qe(-cp, cy, cr, q2)).multiply(O.cabeca.W0)); fk(O.cabeca);
+
+    // boca: sorriso da expressão; falando, abre e fecha em sílabas
+    const sil = lim(.5 + .5 * Math.sin(t * 15.5 + 2.2 * Math.sin(t * 4.1)), 0, 1) * (.55 + .45 * Math.sin(t * 6.1 + 1.7) ** 2);
+    const boca = mola(E.boca, mix(X.boca, -10.5 + 15 * sil, fala * .92), 38, dt, .8);
+    gira(O.queixo, Qe(boca * G, 0, 0, q1));
+
+    // olhos de torre: cada um se mexe sozinho
+    const qh = q3.copy(O.cabeca.W).multiply(O.cabeca.W0i).invert();
+    for (const o of OLHOS) {
+      const meu = o.eixo.x * lc > 0;                                            // é o olho do lado de quem vê?
+      o.prox -= dt;
+      if (o.prox <= 0) { o.prox = .7 + Math.random() * 2.3; const a = (Math.random() * 2 - .6) * .62, b = (Math.random() * 2 - 1) * .34;
+        o.livre.set(o.eixo.x * Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)); }
+      const d = v1.copy(o.livre);
+      const frenteO = v2.set(o.eixo.x * .82, .1 + Math.sin(X.olhoCima * G), .58 + X.olhoFrente * .02).normalize();
+      d.lerp(frenteO, lim(anda * .8 + Math.abs(X.olhoCima) * .04 + Math.abs(X.olhoFrente) * .04 + fala * .5, 0, 1));
+      if (olhaAlvo > 0) { v3.copy(alvoM).sub(O.cabeca.X).normalize().applyQuaternion(qh); d.lerp(v3, olhaAlvo * (v3.dot(o.eixo) > -.35 ? 1 : .35)); }
+      const oc = Math.max(encara, s.olhaCamera || 0);
+      if (oc > .01) { v3.copy(camM).applyQuaternion(qh); d.lerp(v3, oc * (meu || v3.dot(o.eixo) > -.2 ? 1 : .25)); }
+      d.lerp(o.eixo, Math.max(o.eixo.x < 0 ? X.pCam * (lc < 0 ? 1 : 0) + X.pFora * (lc < 0 ? 0 : 1) : X.pCam * (lc < 0 ? 0 : 1) + X.pFora * (lc < 0 ? 1 : 0), 0) * .9);
+      d.normalize();
+      const an = Math.acos(lim(d.dot(o.eixo), -1, 1)), mxo = 50 * G;
+      if (an > mxo) { v3.copy(d).addScaledVector(o.eixo, -d.dot(o.eixo)).normalize(); d.copy(o.eixo).multiplyScalar(Math.cos(mxo)).addScaledVector(v3, Math.sin(mxo)); }
+      o.dir.lerp(d, Math.min(1, dt * 16)).normalize();
+      gira(O[o.n], q1.setFromUnitVectors(o.eixo, o.dir));
+    }
+    // pálpebras: piscada e expressão
+    let pisca = s.pisca;
+    if (pisca === undefined) { E.proxPisca -= dt; if (E.proxPisca <= 0) { E.piscaAuto = .22; E.proxPisca = 2.4 + Math.random() * 3.6; } if (E.piscaAuto > 0) E.piscaAuto = Math.max(0, E.piscaAuto - dt); pisca = E.piscaAuto > 0 ? Math.sin(Math.PI * (1 - E.piscaAuto / .22)) : 0; }
+    const pE = lc < 0 ? X.pCam : X.pFora, pD = lc < 0 ? X.pFora : X.pCam;
+    U.uOlho.value.set(Math.max(pE, pisca), Math.max(pD, pisca), X.arco, lim((boca + 12.5) / 5, 0, 1));
+
+    // ----- cauda: espiral que afrouxa andando, com atraso de ponta a ponta -----
+    const enr = mola(E.enr, X.cauda * (1 - .26 * w - .06 * anda) * (1 - .4 * voo) + .03 * Math.sin(t * 1.1), 7, dt, .7);
+    const e0 = -vgiro * .05 - rolo * .4, e1 = lim(-E.vy * .28, -.5, .5);
+    E.cl[0] += (e0 - E.cl[0]) * Math.min(1, dt * 16); E.cv[0] += (e1 - E.cv[0]) * Math.min(1, dt * 16);
+    for (let i = 1; i < NC; i++) { const k = Math.min(1, dt * (15 - .55 * i)); E.cl[i] += (E.cl[i - 1] - E.cl[i]) * k; E.cv[i] += (E.cv[i - 1] - E.cv[i]) * k; }
+    let ax0 = 0, ay0 = 0, sobeC = 0;
+    for (let i = 0; i < NC; i++) {
+      const d = O['cauda' + (i + 1)];
+      const onda = anda * (4.4 + 2.6 * w) * G * Math.sin(f2 - i * .5 + 2.6) * (1 - enr * .45) + (1 - anda) * .8 * G * Math.sin(t * .9 - i * .35);
+      const ax = -(6 + 6.6 * i) * G * enr + (i === 0 ? (.16 * anda + .1 * voo) : 0) + E.cv[i] * (.05 + .012 * i);
+      const ay = (i === 0 ? -yq * .7 : 0) + onda + E.cl[i] * (.1 + .02 * i);
+      if (i === 0) { ax0 = ax; ay0 = ay; }
+      gira(d, Qe(ax, ay, 0, q1));
+    }
+    // a espiral não pode afundar no chão: levanta a base da cauda até a ponta mais baixa encostar
+    for (let k = 0; k < 3; k++) {
+      let fundo = 0, dz = .3;
+      for (let i = 0; i < NC; i++) { const d = O['cauda' + (i + 1)]; fk(d); const y = d.X.y - (.05 - .0028 * i) + CHAO; if (i > 0 && y < fundo) { fundo = y; dz = Math.max(.12, O.cauda1.X.z - d.X.z); } }
+      if (fundo > -.002) break;
+      sobeC += Math.atan2(-fundo, dz) * 1.05;
+      gira(O.cauda1, Qe(ax0 + sobeC, ay0, 0, q1));
+    }
+
+    for (const d of ordem) { d.b.quaternion.copy(d.L); d.b.position.copy(d.P); }
+    O.cabeca.b.scale.setScalar(CAB_ESC); O.olhoE.b.scale.setScalar(OLHO_ESC); O.olhoD.b.scale.setScalar(OLHO_ESC);
     renderer.render(cena, camera);
   }
-  return { desenha, cor(hex) { corAlvo.set(hex); }, corJa(hex) { corAlvo.set(hex); corAgora.set(hex); } };
+
+  return {
+    desenha, pronto: prontoP, erro: () => falhou,
+    cor(hex) { corAlvo.set(hex); }, corJa(hex) { corAlvo.set(hex); corAgora.set(hex); },
+    tamanho(n) { tamAtual = n; V = n / 2 / (S0 * (E.zoom || zoom0)); camera.left = -V; camera.right = V; camera.top = V; camera.bottom = -V; camera.updateProjectionMatrix(); pxAtual = 0; },
+    luzes: { luz, contra, frente, amb, chao, piso },
+  };
 }
-window.Camaleao3D = { cria };
+
+window.Camaleao3D = { cria, EXPR, S0 };

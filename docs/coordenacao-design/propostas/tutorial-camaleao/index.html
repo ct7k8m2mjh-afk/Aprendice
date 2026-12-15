@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tutorial do Aprendice com o camaleão</title>
+<meta name="claude:search" content="Tutorial guiado do site de estudos Aprendice: um camaleão em 3D anda pela tela e explica, em 16 etapas, o menu, as matérias, a questão com correção, a revisão e os simulados. Dá para pular o tutorial inteiro ou só a etapa atual e, no fim, ver o camaleão de perto, girar e testar expressões, movimentos e cores. Passeio guiado, onboarding, mascote animado.">
 <style>
 @font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url('fontes/inter-tight-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
 @font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url('fontes/inter-tight-latin-ext-wght-normal.woff2') format('woff2-variations'); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -325,6 +326,11 @@ h1, h2, h3 { font-family: 'Inter Tight', sans-serif; letter-spacing: -.02em; mar
 #rever { position: absolute; left: 268px; bottom: 22px; display: none; align-items: center; gap: 10px; height: 46px; padding: 0 18px 0 8px; border-radius: 99px; border: 1px solid var(--linha); background: var(--folha); box-shadow: var(--sombra-alta); font-weight: 700; font-size: 14.5px; pointer-events: auto; z-index: 60; }
 #rever img { width: 34px; height: 34px; border-radius: 50%; }
 #rever.ve { display: inline-flex; animation: entra .5s; }
+#ver-boneco { position: absolute; left: 478px; bottom: 22px; display: none; align-items: center; height: 46px; padding: 0 20px; border-radius: 99px; border: 1px solid var(--linha); background: var(--folha); color: var(--tinta); box-shadow: var(--sombra-alta); font-weight: 700; font-size: 14.5px; text-decoration: none; pointer-events: auto; z-index: 60; }
+#rever.ve + #ver-boneco { display: inline-flex; animation: entra .5s; }
+#perto { position: fixed; inset: 0; z-index: 900; display: none; background: var(--folha); }
+#perto.ve { display: block; }
+#perto iframe { display: block; width: 100%; height: 100%; border: 0; }
 </style>
 </head>
 <body>
@@ -506,9 +512,11 @@ h1, h2, h3 { font-family: 'Inter Tight', sans-serif; letter-spacing: -.02em; mar
         <button class="bt sec" id="b-pular">Pular esta etapa</button><button class="bt pri" id="b-prox">Próximo</button></div>
     </div>
     <button id="rever"><img src="img/rosto-exp-4.webp" alt="">Rever o tutorial</button>
+    <a id="ver-boneco" href="boneco.html">Ver o camaleão de perto</a>
   </div>
 </div>
 
+<script src="camaleao-modelo.js"></script>
 <script src="cam3d.js"></script>
 <script>
 (() => {
@@ -767,6 +775,7 @@ const C = {
   s: 0, dir: -1, sx: 1, v: 0, fase: 0, amp: 0, fora: 0,
   fila: [], virar: null, olhar: null, olhoX: 0, olhoY: 0, encara: 0, encaraAlvo: 0, dt: .016,
   pisca: 0, proxPisca: 2.5, fala: 0, falando: false, pata: 0, pataAlvo: 0, pulo: 0, chegou: null, t: 0,
+  dist: 0, exprForca: 'neutro', exprAte: 0,
   cor: '', visivel: true,
 };
 function distancia(de, para, dir) { return dir > 0 ? mod(para - de, TR.L) : mod(de - para, TR.L); }
@@ -783,20 +792,21 @@ function quadro(dt) {
     else if (queroDir !== C.dir && C.v < 20) { C.virar = { u: 0, de: C.sx, para: -queroDir }; C.dir = queroDir; }
     else if (queroDir !== C.dir) { C.v = Math.max(0, C.v - 900 * dt); }
     else {
-      const vmax = lim(falta * .6, 160, 350), ac = 460;
+      // em 3D ele anda mais devagar, com passos largos (correr demais deixa as pernas afobadas)
+      const vmax = api3d ? lim(falta * .55, 120, 320) : lim(falta * .6, 160, 350), ac = api3d ? 400 : 460;
       const freio = Math.sqrt(2 * ac * falta);
       C.v = Math.min(vmax, C.v + ac * dt, Math.max(40, freio));
       PASSO = 46 + 14 * lim((C.v - 150) / 200, 0, 1); CICLO = PASSO / APOIO;
       const ds = Math.min(C.v * dt, falta);
-      C.s = mod(C.s + C.dir * ds, TR.L); C.fase += ds / (CICLO * K);
+      C.s = mod(C.s + C.dir * ds, TR.L); C.fase += ds / (CICLO * K); C.dist += ds;
     }
   }
   if (C.fora > 0) { // entrada pela direita, andando pelo chão
-    C.v = 150; const ds = Math.min(C.fora, C.v * dt); C.fora -= ds; C.fase += ds / (CICLO * K);
+    C.v = 150; const ds = Math.min(C.fora, C.v * dt); C.fora -= ds; C.fase += ds / (CICLO * K); C.dist += ds;
     if (C.fora <= 0) { C.v = 0; const f = C.entrou; C.entrou = null; f && f(); }
   }
   if (C.virar) {
-    C.virar.u = Math.min(1, C.virar.u + dt / .95);
+    C.virar.u = Math.min(1, C.virar.u + dt / (api3d ? 1.3 : .95));
     const u = C.virar.u, e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
     C.sx = C.virar.de * Math.cos(Math.PI * e);
     if (Math.abs(C.sx) < .12) C.sx = C.sx < 0 ? -.12 : .12;
@@ -820,6 +830,16 @@ function quadro(dt) {
   desenha();
 }
 
+const PULO_T = .75;
+// a expressão do boneco 3D em cada momento: andando, falando, esperando o clique, comemorando
+function exprAgora() {
+  if (C.t < C.exprAte) return C.exprForca;
+  if (C.amp > .5) return 'neutro';
+  if (C.falando) return 'explicando';
+  const e = ETAPAS[atual]; if (!ativo || !e) return 'feliz';
+  if (val(e.tarefa) && !esperaFeita) return 'curioso';
+  return { 'retrato': 'feliz', 'exp-1': 'neutro', 'exp-2': 'pensando', 'exp-3': 'feliz', 'exp-4': 'feliz' }[e.rosto] || 'neutro';
+}
 function desenha() {
   const pt = ponto(C.s);
   let x = pt.x, y = pt.y;
@@ -833,8 +853,8 @@ function desenha() {
     giro += (-Math.PI / 2 - giro) * C.encara * .62;
     tela3d.style.transform = `translate3d(${(x - TAM3D / 2).toFixed(2)}px, ${(y - TAM3D / 2).toFixed(2)}px, 0)`;
     const fecha3 = C.pisca > 0 ? Math.sin(Math.PI * (1 - C.pisca / .24)) : 0;
-    api3d.desenha({ rotZ: -ar, giro, fase: C.fase, amp: C.amp, passo: PASSO, t: C.t, pata: C.pata, k: K,
-      pulo: C.pulo > 0 ? 1 - C.pulo / .45 : 0, fala: C.fala, falando: C.falando || C.encara > .4, pisca: fecha3,
+    api3d.desenha({ rotZ: -ar, giro, dist: C.dist, pata: C.pata, pulo: C.pulo > 0 ? 1 - C.pulo / PULO_T : 0,
+      falando: C.falando, encara: C.encara, pisca: fecha3, expr: exprAgora(),
       alvo: C.olhar ? { x: C.olhar.x - x, y: C.olhar.y - y } : null, escala: esc }, C.dt);
     if (C.t - (C.ultCor || 0) > .08) { C.ultCor = C.t; pinta(x, y, pt.nome); }
     return;
@@ -842,7 +862,7 @@ function desenha() {
   // balanço: sobe e desce a cada passada; parado, ele balança devagar para a frente e para trás, como folha ao vento
   const bob = C.amp * 1.3 * Math.cos(4 * Math.PI * C.fase);
   const balanco = (1 - C.amp) * 1.6 * Math.sin(C.t * 1.15);
-  const pulo = C.pulo > 0 ? -10 * Math.sin(Math.PI * (1 - C.pulo / .45)) : 0;
+  const pulo = C.pulo > 0 ? -10 * Math.sin(Math.PI * (1 - C.pulo / PULO_T)) : 0;
   const bx = balanco, by = bob + pulo - (1 - C.amp) * .5 * Math.sin(C.t * 2.1);
   camT.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(2)}) scale(${(C.sx * K).toFixed(3)} ${K})`);
   $('#corpoG').setAttribute('transform', `translate(${bx.toFixed(2)} ${by.toFixed(2)})`);
@@ -912,8 +932,11 @@ function pinta(x, y, nome) {
 const TAM3D = 440, tela3d = $('#cam3d');
 let api3d = null;
 const tem3d = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
-try { api3d = tem3d && window.Camaleao3D ? window.Camaleao3D.cria(tela3d, TAM3D) : null; } catch (e) { api3d = null; }
+try { api3d = tem3d && window.Camaleao3D && window.__CAMALEAO_GLB ? window.Camaleao3D.cria(tela3d, TAM3D, window.__CAMALEAO_GLB, { base: BASE }) : null; } catch (e) { api3d = null; }
 if (api3d) cam.style.display = 'none'; else tela3d.classList.add('sem');
+// o modelo 3D leva um instante para abrir; se não abrir, volta o desenho em vetor
+const volta2d = () => { api3d = null; cam.style.display = ''; tela3d.classList.add('sem'); };
+const pronto3d = api3d ? Promise.race([api3d.pronto, new Promise((r) => setTimeout(() => r('demorou'), 9000))]).then((ok) => { if (ok !== true) volta2d(); }) : Promise.resolve();
 const some = (sim) => { cam.classList.toggle('some', sim); tela3d.classList.toggle('some', sim); };
 
 let ultimo = performance.now();
@@ -925,7 +948,7 @@ function atualizaVeu() {
   const buraco = w < 1 || h < 1 ? '' : `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
   veuP.setAttribute('d', `M-10 -10H${W + 10}V${H + 10}H-10Z` + buraco);
 }
-function laco(t) { const dt = Math.min(.05, (t - ultimo) / 1000); ultimo = t; quadro(dt); atualizaVeu(); requestAnimationFrame(laco); }
+function laco(t) { const dt = Math.min(.05, (t - ultimo) / 1000); ultimo = t; if (!window.__pausaTutorial) { quadro(dt); atualizaVeu(); } requestAnimationFrame(laco); }
 
 /* ================= as etapas ================= */
 const ETAPAS = [
@@ -1002,6 +1025,7 @@ function chegou() {
   const e = ETAPAS[atual];
   if (e.alvo) { C.pataAlvo = 1; setTimeout(() => { if (ETAPAS[atual] === e) C.pataAlvo = 0; }, 1100); }
   if (e.encara) C.encaraAlvo = 1;   // vira de frente para quem está vendo
+  if (e.rosto === 'exp-4') { C.exprForca = 'piscando'; C.exprAte = C.t + 2.2; }
   mostraBalao();
 }
 function mostraBalao() {
@@ -1046,11 +1070,14 @@ function calculaBalao(b, sFim, e) {
   const p = ponto(sFim), cx = p.x, cy = p.y;
   // corpo do camaleão: do pé para dentro da área
   const ar = (p.ang + 180) * Math.PI / 180, nx = Math.sin(ar), ny = -Math.cos(ar);
-  const corpo = { x: cx + nx * 50 - 80, y: cy + ny * 50 - 70, w: 160, h: 140 };
+  // em 3D ele é maior: uns 250 px de comprimento e 150 px para fora da borda onde anda
+  const deitado = Math.abs(ny) > Math.abs(nx), f3 = api3d ? 62 : 0;
+  const corpo = api3d ? { x: cx + nx * 78 - (deitado ? 130 : 78), y: cy + ny * 78 - (deitado ? 78 : 130), w: deitado ? 260 : 156, h: deitado ? 156 : 260 }
+    : { x: cx + nx * 50 - 80, y: cy + ny * 50 - 70, w: 160, h: 140 };
   const cands = [];
-  if (p.nome === 'parede') cands.push({ x: LADO + 110, y: cy - bh / 2 });
-  if (p.nome === 'teto') cands.push({ x: cx - bw / 2, y: TOPO + 110 }, { x: cx - bw + 40, y: TOPO + 110 });
-  if (p.nome === 'chao') cands.push({ x: cx - bw / 2, y: H - 120 - bh }, { x: cx + 90, y: H - 30 - bh });
+  if (p.nome === 'parede') cands.push({ x: LADO + 110 + f3, y: cy - bh / 2 });
+  if (p.nome === 'teto') cands.push({ x: cx - bw / 2, y: TOPO + 110 + f3 }, { x: cx - bw + 40, y: TOPO + 110 + f3 });
+  if (p.nome === 'chao') cands.push({ x: cx - bw / 2, y: H - 120 - f3 - bh }, { x: cx + 90 + f3 * 1.6, y: H - 30 - bh });
   if (b) {
     cands.push({ x: b.x, y: b.b + m }, { x: b.r - bw, y: b.b + m }, { x: b.x, y: b.y - m - bh }, { x: b.r + m, y: b.cy - bh / 2 }, { x: b.r + m, y: b.y }, { x: b.x - m - bw, y: b.y });
   }
@@ -1061,7 +1088,7 @@ function calculaBalao(b, sFim, e) {
     const r = { x: lim(c.x, LADO + 16, W - bw - 16), y: lim(c.y, TOPO + 16, H - bh - 16), w: bw, h: bh };
     let n = 0;
     if (b) n += sobre(r, { x: b.x - 8, y: b.y - 8, w: b.w + 16, h: b.h + 16 }) * 20;
-    n += sobre(r, corpo) * 12;
+    n += sobre(r, corpo) * (api3d ? 16 : 12);
     n += Math.hypot(r.x + bw / 2 - (cx + nx * 60), r.y + bh / 2 - (cy + ny * 60)) * .8;
     if (n < nota) { nota = n; melhor = r; }
   }
@@ -1076,7 +1103,7 @@ function encerra(festa) {
   bloqueio.style.clipPath = 'none';
   // despedida: ele acena e se camufla até sumir
   C.pataAlvo = festa ? 1 : 0;
-  C.encaraAlvo = 1;
+  C.encaraAlvo = 1; C.exprForca = festa ? 'piscando' : 'feliz'; C.exprAte = C.t + 2;
   setTimeout(() => { C.pataAlvo = 0; some(true); }, festa ? 1100 : 600);
   setTimeout(() => $('#rever').classList.add('ve'), festa ? 1700 : 1100);
 }
@@ -1096,9 +1123,9 @@ ouvintes.push((ev) => {
   if (e && e.espera === ev && !esperaFeita) {
     esperaFeita = true;
     $('#b-rosto').src = ROSTOS['exp-3'];
-    C.pulo = .45; C.pataAlvo = 0;
+    C.pulo = PULO_T; C.pataAlvo = 0; C.exprForca = 'comemorando'; C.exprAte = C.t + 1.15;
     $('#b-texto').textContent = 'Isso!'; $('#b-tarefa').classList.remove('ve');
-    setTimeout(() => { if (ETAPAS[atual] === e) proxima(); }, 750);
+    setTimeout(() => { if (ETAPAS[atual] === e) proxima(); }, 1000);
   }
 });
 $('#b-prox').addEventListener('click', proxima);
@@ -1120,8 +1147,24 @@ encaixa(); montaTrilho();
 tela = ''; irPara('inicio', true);
 pinta(0, 0, '');
 requestAnimationFrame((t) => { ultimo = t; requestAnimationFrame(laco); });
-document.fonts.ready.then(() => setTimeout(comeca, 350));
+document.fonts.ready.then(() => pronto3d).then(() => setTimeout(comeca, 350));
 window.__tutorial = { C, ETAPAS, vaiEtapa, get atual() { return atual; }, get tela() { return tela; } };
+})();
+</script>
+<div id="perto" role="dialog" aria-label="O camaleão em 3D"></div>
+<script>
+// "Ver o camaleão de perto": abre a página do boneco por cima do tutorial (o tutorial fica parado enquanto isso)
+(() => {
+  const perto = document.getElementById('perto'), link = document.getElementById('ver-boneco');
+  const fecha = () => { if (!perto.classList.contains('ve')) return; perto.classList.remove('ve'); perto.textContent = ''; window.__pausaTutorial = false; link.focus(); };
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const q = document.createElement('iframe'); q.title = 'O camaleão em 3D';
+    q.src = 'boneco.html#' + (document.documentElement.dataset.theme === 'dark' ? 'noite' : 'dia');
+    perto.textContent = ''; perto.append(q); perto.classList.add('ve'); window.__pausaTutorial = true;
+  });
+  addEventListener('message', (e) => { if (e.data === 'fecha-boneco') fecha(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') fecha(); });
 })();
 </script>
 </body>
