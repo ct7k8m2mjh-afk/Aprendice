@@ -23,7 +23,8 @@ const TIPO: Record<string, string> = { conceito: 'Conceito', formula: 'Fórmula'
 
 const HESITA_TXT = 'As ideias essenciais estão aí, mas você escreveu com dúvida. Por isso a sugestão é Quase: confirme se sabia mesmo.';
 const HESITA = /\b(acho|talvez|chutei|chute|esqueci|n[aã]o (lembro|sei|tenho certeza))\b/i;
-function cap1(x: string) { const t = String(x).trim(); return t.charAt(0).toUpperCase() + t.slice(1); }
+/** maiúscula só quando o termo começa por palavra toda em minúscula (não estraga "pH", "mRNA", "x = 2") */
+function cap1(x: string) { const t = String(x).trim(); return /^[a-zà-ÿ]{2,}(\s|$|[,.;:])/.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
 /** fonte do cartão (regra do dono: material de estudo sempre com fonte; protótipo, fonteCartao) */
 function linkFonte(f?: string) {
   const mu = String(f || '').match(/https?:\/\/[^\s·]+/); if (!mu) return null;
@@ -85,7 +86,7 @@ export function BotoesNota({ aoNotar, sugestao, rec, foca }: { aoNotar: (n: Nota
       <span className="fraco">Como foi?</span>
       {([['e', 'Errei', 1], ['q', 'Quase', 2], ['a', 'Acertei', 3]] as [Nota, string, number][]).map(([n, t, k]) => (
         <button key={n} className={'nota n-' + n + (sugestao === n ? ' sugerida' : '')} onClick={() => aoNotar(n)}>
-          {sugestao === n && <i className="nota-sug">sugerido</i>}<b>{t}</b><small>{quandoVolta(rec, n, Date.now(), agendaDe(pegaEstado()))}</small><kbd>{k}</kbd>
+          <b>{t}</b>{sugestao === n && <i className="nota-sug">sugerido</i>}<small>{quandoVolta(rec, n, Date.now(), agendaDe(pegaEstado()))}</small><kbd>{k}</kbd>
         </button>
       ))}
     </div>
@@ -146,7 +147,7 @@ function FlashcardCartao({ m, c, todos, aoNotar, usarIA = true, tema, conteudo }
           <label className="sr" htmlFor={'fc-' + c.id}>Sua resposta, com as suas palavras</label>
           <textarea id={'fc-' + c.id} ref={inp} className="fcl-linha" rows={1} value={resp} readOnly={fase !== 'pergunta'} placeholder="Escreva o que você lembra…"
             aria-describedby={'fcf-' + c.id}
-            onChange={(e) => { setResp(e.target.value); const t = e.target; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 220) + 'px'; }}
+            onChange={(e) => { setResp(e.target.value); const t = e.target; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 220) + 'px'; /* acima de 220px o campo rola por dentro */ }}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (fase === 'pergunta') corrigir(); } }} />
         </>}
         {fase === 'pergunta' && (
@@ -169,7 +170,7 @@ function FlashcardCartao({ m, c, todos, aoNotar, usarIA = true, tema, conteudo }
             <p className="fcl-com">{com}</p>
             {cor && cor.faltou.length > 0 && cor.veredito !== 'certo' && <p className="fcl-falta"><b>O que faltou:</b> {cor.faltou.map((x, k) => <span key={k}>{k ? ' · ' : ''}{comFracoes(cap1(x))}</span>)}</p>}
             <div className={'fcl-duas' + (resp.trim() ? '' : ' so')}>
-              {resp.trim() && <div><span>Sua resposta</span><p>{resp.trim()}</p></div>}
+              {resp.trim() && <div><span>Sua resposta</span><p>{comFracoes(resp.trim())}</p></div>}
               <div className="mod"><span>Resposta-modelo</span><p>{comFracoes(c.verso)}</p></div>
             </div>
             {c.erro_comum && v !== 'certo' && <p className="fcl-cuid"><b>Cuidado:</b> {comFracoes(c.erro_comum)}</p>}

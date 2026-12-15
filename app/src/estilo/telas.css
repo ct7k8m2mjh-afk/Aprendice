@@ -923,7 +923,7 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 /* ---------- Flashcard: Foco total em cartão lima (aprovado pelo dono, 15/12/2026) ----------
    O cartão é igual nos dois temas (lima da marca com letra em tinta, como a faixa "Continuar" dos Simulados).
    Pergunta e correção ficam dentro dele; as notas e o "Curtiu?" ficam fora, na folha. */
-.flashcard.fcl { --fcl-tx: #2B2722; --fcl-fr: rgba(43, 39, 34, .74); --fcl-li: rgba(43, 39, 34, .24); --fcl-cx: rgba(43, 39, 34, .07);
+.flashcard.fcl { --fcl-tx: var(--marca); --fcl-creme: #FCFAF5; --fcl-fr: rgba(43, 39, 34, .74); --fcl-li: rgba(43, 39, 34, .24); --fcl-cx: rgba(43, 39, 34, .07);
   max-width: 900px; margin: 0 auto; padding: 34px 0 40px; background: none; border: 0; box-shadow: none; border-radius: 0;
   display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .flashcard.fcl > * + * { margin-top: 0; }
@@ -939,14 +939,15 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 .fcl-tipo { flex: none; font: 600 13px var(--fonte); letter-spacing: .08em; text-transform: uppercase; color: var(--fcl-fr); }
 .flashcard.fcl .fc-frente { margin: 8px 0 0; color: var(--fcl-tx); font-family: var(--fonte); font-weight: 700; font-size: 38px; line-height: 1.2; letter-spacing: -0.015em; max-width: 24ch; }
 .fcl-card.corr .fc-frente { margin: 0; font-size: 26px; max-width: none; }
+.flashcard.fcl .fcl-card.corr .fc-img { max-height: 150px; }
 .flashcard.fcl .fc-img { max-height: 260px; background: rgba(252, 250, 245, .85); border-color: var(--fcl-li); }
-.fcl-linha { width: 100%; min-height: 54px; resize: none; overflow: hidden; border: 0; border-bottom: 2px solid var(--fcl-tx); border-radius: 0; background: transparent;
+.fcl-linha { width: 100%; min-height: 54px; max-height: 220px; resize: none; overflow-y: auto; border: 0; border-bottom: 2px solid var(--fcl-tx); border-radius: 0; background: transparent;
   padding: 12px 4px; font: 400 21px/1.4 var(--fonte); color: var(--fcl-tx); }
 .fcl-linha::placeholder { color: var(--fcl-fr); }
 .fcl-linha:focus { outline: none; border-bottom-width: 3px; padding-bottom: 11px; }
 .fcl-acoes { display: flex; gap: 12px; }
-.fcl-btn { height: 52px; padding: 0 28px; border-radius: 14px; border: 0; font: 600 16px var(--fonte); background: var(--fcl-tx); color: #FCFAF5; cursor: pointer; }
-.fcl-btn.sec { background: transparent; color: var(--fcl-tx); box-shadow: inset 0 0 0 1.5px var(--fcl-li); }
+.fcl-btn { height: 52px; padding: 0 28px; border-radius: 14px; border: 0; font: 600 16px var(--fonte); background: var(--fcl-tx); color: var(--fcl-creme); cursor: pointer; }
+.fcl-btn.sec { background: transparent; color: var(--fcl-tx); box-shadow: inset 0 0 0 1.5px rgba(43, 39, 34, .5); }
 .fcl-btn:focus-visible { outline: 3px solid var(--fcl-tx); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .fcl-btn:hover { opacity: .9; } .fcl-btn.sec:hover { box-shadow: inset 0 0 0 1.5px var(--fcl-tx); opacity: 1; } }
 .flashcard.fcl .fc-corrigindo { color: var(--fcl-fr); display: flex; align-items: center; gap: 10px; }
@@ -959,7 +960,7 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 .fcl-duas.so { grid-template-columns: minmax(0, 1fr); }
 .fcl-duas > div { padding: 14px 18px; border-radius: 14px; background: var(--fcl-cx); }
 .fcl-duas > .mod { box-shadow: inset 0 0 0 1.5px var(--fcl-tx); }
-.fcl-duas > div > span { display: block; margin-bottom: 6px; font-size: var(--fs-info); font-weight: 600; color: var(--fcl-fr); }
+.fcl-duas > div > span { display: block; margin-bottom: 6px; font-size: var(--fs-info); font-weight: 600; color: var(--fcl-tx); }
 .fcl-duas > .mod > span { color: var(--fcl-tx); }
 .fcl-duas > div > p { margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--fcl-tx); white-space: pre-wrap; overflow-wrap: anywhere; }
 .fcl-cuid { width: 100%; margin: 0; padding: 12px 18px; border-radius: 14px; background: var(--fcl-cx); text-align: left; font-size: var(--fs-texto); line-height: 1.5; color: var(--fcl-tx); }
@@ -973,16 +974,16 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 /* notas fora do cartão: três pílulas, a sugerida com o selo em cima (fora do cartão lima o selo não aparece) */
 .nota-sug { display: none; }
 .flashcard.fcl .nota-sug { display: block; }
-.flashcard.fcl .notas { display: grid; grid-template-columns: repeat(3, 256px); gap: 12px; justify-content: center; }
+.flashcard.fcl .notas { display: grid; grid-template-columns: repeat(3, 276px); gap: 12px; justify-content: center; }
 .flashcard.fcl .notas > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.flashcard.fcl .nota { --k: var(--errado); height: 62px; padding: 0 46px; border-radius: 999px; text-align: center; align-items: center; justify-content: center; gap: 1px; background: var(--folha); cursor: pointer; }
+.flashcard.fcl .nota { --k: var(--errado); height: 62px; padding: 0 48px; border-radius: 999px; text-align: center; align-items: center; justify-content: center; gap: 1px; background: var(--folha); cursor: pointer; }
 .flashcard.fcl .nota.n-q { --k: var(--aviso); } .flashcard.fcl .nota.n-a { --k: var(--certo); }
 .flashcard.fcl .nota b { font-size: 17px; }
 .flashcard.fcl .nota small { white-space: nowrap; }
 .flashcard.fcl .nota kbd { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); }
 .flashcard.fcl .nota.sugerida { border-color: var(--k); box-shadow: none; }
-.flashcard.fcl .nota-sug { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); padding: 0 8px; border-radius: 20px; background: var(--folha);
-  border: 1px solid color-mix(in srgb, var(--k) 40%, transparent); font: 600 10.5px/16px var(--fonte); font-style: normal; color: color-mix(in srgb, var(--k) 85%, #000); }
+.flashcard.fcl .nota-sug { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); padding: 0 8px; border-radius: 20px; background: var(--folha);
+  border: 1px solid color-mix(in srgb, var(--k) 40%, transparent); font: 600 12px/18px var(--fonte); font-style: normal; color: color-mix(in srgb, var(--k) 85%, #000); }
 [data-theme='dark'] .flashcard.fcl .nota-sug { color: var(--k); }
 .flashcard.fcl .nota:focus-visible { outline: 2px solid var(--k); outline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .flashcard.fcl .nota:hover { border-color: var(--k); } }
