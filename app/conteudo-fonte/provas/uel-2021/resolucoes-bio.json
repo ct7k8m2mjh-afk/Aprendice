@@ -529,7 +529,9 @@
    "antes": {
     "texto": "A questão mistura duas coisas. Na parte de matemática, h(t) é o número de infectados até o dia t, e y(t) é um teto: h(t) nunca passa de y(t). Com y(t) = 2K/(2 + (K − 2)e^(−3t)), em t = 0 temos e^0 = 1. Com o tempo, e^(−3t) diminui e o denominador também, então y cresce, aproximando-se de K sem nunca chegar a ele, porque o denominador fica sempre acima de 2. Na parte de biologia, vírus mutam com facilidade, e o novo coronavírus tem genoma de RNA de fita simples.",
     "formulas": [
-     "y(t) = 2K/(2 + (K − 2)e^(−3t)) | h(t) ≤ y(t) | e^0 = 1"
+     "y(t) = 2K/(2 + (K − 2)e^(−3t))",
+     "h(t) ≤ y(t)",
+     "e^0 = 1"
     ],
     "simbolos": [
      [
@@ -553,33 +555,33 @@
    "pista": "Calcule y(0) substituindo t = 0. O teto permite h(0) = 3?",
    "passos": [
     {
-     "faz": "Calcule y(0)",
-     "conta": "y(0) = 2K/(2 + (K − 2)·1) = 2K/K = 2 → h(0) ≤ 2 → 1ª F",
-     "porque": "O teto em t = 0 é 2.",
+     "faz": "Calcule o teto no dia zero",
+     "conta": "e^0 = 1\ny(0) = 2K/(2 + K − 2)\ny(0) = 2K/K\ny(0) = 2",
+     "porque": "No dia zero o expoente é zero, e qualquer número elevado a zero vale 1. Como h(t) ≤ y(t), h(0) não passa de 2 e não pode ser 3: a 1ª é F.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare y(t) com K",
-     "conta": "(K − 2)e^(−3t) > 0 → denominador > 2 → y(t) < 2K/2 = K → h(t) < K → 3ª V",
-     "porque": "O teto nunca chega a K.",
+     "faz": "Compare o teto com K",
+     "conta": "(K − 2)e^(−3t) > 0\n2 + (K − 2)e^(−3t) > 2\ny(t) < 2K/2\ny(t) < K",
+     "porque": "K > 2 e uma potência de e é sempre positiva, então o denominador passa de 2; dividir 2K por algo maior que 2 dá menos que K. Como h(t) ≤ y(t) < K, a 3ª é V.",
      "tipo": "calcular"
     },
     {
-     "faz": "Julgue a biologia",
-     "conta": "mutação origina doenças emergentes → 2ª V | SARS-CoV-2 tem RNA, não DNA de dupla fita → 4ª F",
-     "porque": "Fatos sobre vírus.",
-     "tipo": "localizar"
+     "faz": "Veja se y muda com o tempo",
+     "conta": "t = 0: y = 2\nt grande: e^(−3t) perto de 0\nt grande: y perto de 2K/2 = K",
+     "porque": "y sai de 2 e se aproxima de K, então muda desde os primeiros dias: a 5ª é F.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Veja se y é constante",
-     "conta": "t cresce → e^(−3t) diminui → denominador diminui → y cresce → 5ª F",
-     "porque": "y aumenta desde o início.",
-     "tipo": "calcular"
+     "faz": "Julgue as afirmações de biologia",
+     "conta": "mutação: origina variantes e doenças emergentes\n2ª: V\nSARS-CoV-2: genoma de RNA de fita simples\n4ª: F",
+     "porque": "Doença emergente é doença nova ou que cresceu muito; vírus mutam com facilidade, e uma variante nova pode passar a infectar humanos. O coronavírus não tem DNA.",
+     "tipo": "comparar"
     },
     {
      "faz": "Monte a sequência",
-     "conta": "F, V, V, F, F → alternativa C",
-     "porque": "Única com essa ordem.",
+     "conta": "F, V, V, F, F",
+     "porque": "É a ordem da alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -591,7 +593,7 @@
     "D": "Marca F na 3ª, mas como o denominador fica acima de 2, y(t) < K e então h(t) < K; e V na 5ª, mas y não é constante.",
     "E": "Marca F na 2ª, mas a mutação é um dos processos que geram doenças emergentes; e V na 4ª, mas o coronavírus é de RNA."
    },
-   "armadilha": "Ler y(0) como 3 por confundir a fórmula, e esquecer que o SARS-CoV-2 é vírus de RNA.",
+   "armadilha": "Marcar a alternativa A ou a B, que começam com V, aceitando h(0) = 3 sem calcular o teto: em t = 0, y(0) = 2, e como h(t) ≤ y(t), h(0) não passa de 2.",
    "alerta": "",
    "essencial": {
     "pede": "Julgar afirmações sobre um teto matemático de infectados e sobre vírus.",
