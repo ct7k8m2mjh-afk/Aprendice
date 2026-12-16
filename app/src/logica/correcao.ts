@@ -188,6 +188,12 @@ const ENCHE = new Set(('fica ficam permanece permanecem continua continuam mante
   + 'denominada conhecido conhecida nome resposta seria sera foi era ocorre acontece the an it is are of to in on at for').split(' '));
 /** palavras de conta que não são unidade ("3,6 × 10^6") */
 const CONTA = new Set('vezes elevado sobre mais menos igual raiz x graus pi'.split(' '));
+/** unidades de medida (normalizadas como em toks): na resposta, só valem se estão na forma certa com o mesmo número */
+const UNIDADES = new Set(('g mg kg ug t l ml dl cl mol mmol m cm mm km nm um s ms min h j kj mj cal kcal w kw mw kwh wh n kn pa '
+  + 'kpa mpa atm mmhg bar k c f v mv kv a ma ohm ohms hz khz mhz ev c° °c grama gramas miligrama miligramas quilograma quilogramas '
+  + 'litro litros mililitro mililitros mols metro metros centimetro centimetros quilometro quilometros segundo segundos minuto '
+  + 'minutos hora horas joule joules caloria calorias watt watts newton newtons pascal kelvin celsius volt volts ampere amperes '
+  + 'hertz molar').split(' '));
 const RESPOSTA_CURTA = { certo: 'Você acertou.', quase: 'Foi quase.', errado: 'Você errou.' } as const;
 
 /** Cria o corretor de flashcards de uma matéria (o peso das palavras depende do conjunto de cartões). O vocabulário da
@@ -305,7 +311,9 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
 
   /** as palavras de unidade da resposta (o que não é número nem conta) estão todas numa das formas com o mesmo número */
   function unidadesBatem(resp: string, formas: string[], c: Flashcard): boolean {
-    const permitidas = toks(c.frente).concat([...ENCHE]);
+    // a unidade citada na pergunta não vale de graça: "10 mg/L" para "10 g/L" e "4 mol/L" para pH 4 não são certos,
+    // mesmo com mg, mol e L na pergunta (qui-p15 e qui-p17, 16/12/2026)
+    const permitidas = toks(c.frente).filter((w) => !UNIDADES.has(w)).concat([...ENCHE]);
     const U = toks(resp, true).filter((w) => !/^\d+$/.test(w) && !STOP[w] && !CONTA.has(w) && !permitidas.some((k) => estrito(w, k)));
     return formas.some((f) => { const F = toks(f, true); return U.every((w) => F.some((k) => estrito(w, k))); });
   }
