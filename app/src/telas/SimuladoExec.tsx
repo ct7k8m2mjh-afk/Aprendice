@@ -367,7 +367,7 @@ export function SimuladoExec() {
           <span className="g" aria-hidden><Icone nome="arquivo" /></span>
           <span className="n" title={sim.titulo}>{tituloDaBarra(sim)}</span>
           <span className="t num"><span className="lg">Questão </span><b>{posDoItem(casas, sim.i)}</b> de {casas.length || sim.itens.length} · {respondidas} <span className="lg">respondidas</span><span className="cu">resp.</span></span>
-          <span className="p" aria-hidden><i style={{ width: `${((sim.i + 1) / sim.itens.length) * 100}%` }} /></span>
+          <span className="p" aria-hidden><i style={{ width: `${(posDoItem(casas, sim.i) / (casas.length || sim.itens.length)) * 100}%` }} /></span>
         </div>
         {/* pausado: questões escondidas, e a folha e o Entregar também param (revisão de 19/11/2026, casca 22) */}
         <button className="btn sec peq folha-btn" onClick={() => mostraPainel()} disabled={sim.pausado} aria-label="Folha de respostas"><Icone nome="lista" tam={16} /><span>Folha de respostas</span></button>
@@ -420,7 +420,7 @@ export function SimuladoExec() {
                   <div className="folha-resp">
                     {casas.map((c) => {
                       // anulada: só o lugar dela, com "Anulada" no lugar do número; não abre (dono, 16/12/2026)
-                      if (c.anulada) return <span key={`anul-${c.pos}`} className="fr-q fr-anul" aria-label={`Questão ${c.pos}, anulada`}><span className="fr-anul-t">Anulada</span></span>;
+                      if (c.anulada) return <span key={`anul-${c.pos}`} className="fr-q fr-anul"><span className="sr">Questão {c.pos}, </span><span className="fr-anul-t">Anulada</span><b aria-hidden="true" /></span>;
                       const i = c.i, x = sim.itens[i];
                       const r = sim.resp[x.id];
                       // respondida: verde se acertou, vermelho se errou; nunca a cor da matéria (dono, 27/11/2026)

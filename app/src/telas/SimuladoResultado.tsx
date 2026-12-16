@@ -116,7 +116,7 @@ export function SimuladoResultado() {
         </div>
         <div className="gabarito-grade">
           {lista.map((x) => x.anulada ? (
-            <span key={`anul-${x.n}`} className="gq gq-anul" aria-label={`Questão ${x.n}, anulada`}><span className="fr-anul-t">Anulada</span></span>
+            <span key={`anul-${x.n}`} className="gq gq-anul"><span className="sr">Questão {x.n}, </span><span className="fr-anul-t">Anulada</span></span>
           ) : (
             <button key={x.id} className={'gq ' + (x.ok ? 'ok' : x.letra ? 'err' : 'branco') + (aberta === x.id ? ' sel' : '') + (x.m ? ` m-${x.m}` : '')} onClick={() => setAberta(aberta === x.id ? null : x.id)}
               aria-label={`Questão ${x.n}: ${x.ok ? 'certa' : x.letra ? `errada, marcou ${x.letra}` : 'em branco'}`} aria-expanded={aberta === x.id}>
