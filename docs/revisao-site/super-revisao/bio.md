@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: crítico de tela do B08 e do B09; B10.4 (leigo e corretor), B10.5 (lotes prontos) (B10.3 feito; B10.2 feito; B10.1 feito; tema B09 inteiro feito; B09.5 feito; B09.4 feito; B09.3 feito; B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: crítico de tela do B08 e do B09; B10.5 (professor e leigo); críticos de tela B08 e B09 rodando (B10.4 feito; B10.3 feito; B10.2 feito; B10.1 feito; tema B09 inteiro feito; B09.5 feito; B09.4 feito; B09.3 feito; B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -71,6 +71,7 @@ CONTINUAR DE: crítico de tela do B08 e do B09; B10.4 (leigo e corretor), B10.5 
 | B10.1 | 51 | 4 | 434 (+ ajustes do professor novo) | 1/317 | — | 48 / 3 |
 | B10.2 | 34 | 3 | 284 (+ ajustes do professor novo) | 1/280 | — | 33 / 1 |
 | B10.3 | 37 | 3 | 148 (+ ajustes do professor novo) | 1/85 | — | 36 / 1 |
+| B10.4 | 28 | 3 | 133 | 1/56 | — | 26 / 2 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
