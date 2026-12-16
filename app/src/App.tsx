@@ -12,6 +12,7 @@ import { QuestaoTela } from './telas/Questao';
 import { Treino } from './telas/Treino';
 import { TreinoMisto } from './telas/TreinoMisto';
 import { Flashcards } from './telas/Flashcards';
+import { FlashcardsGeral } from './telas/FlashcardsGeral';
 import { NovaPorVisita } from './ui/novaPorVisita';
 import { Simulados } from './telas/Simulados';
 import { SimuladoExec, SimuladoNovo, SimuladoConteudo, SimuladoRefazer } from './telas/SimuladoExec';
@@ -37,7 +38,7 @@ function Rotas() {
   const loc = useLocation();
   // sistema do protótipo: o menu continua visível no estudo e no simulado em andamento; some só na "Tela cheia" escolhida pelo aluno
   const telaCheia = useTelaCheia();
-  const estudo = /^\/m\/\w+\/(q|treino|revisao|essencial\/)/.test(loc.pathname) || loc.pathname.includes('/flashcards/sessao') || loc.pathname.startsWith('/simulado/agora') || loc.pathname === '/hoje/sessao';
+  const estudo = /^\/m\/\w+\/(q|treino|revisao|essencial\/)/.test(loc.pathname) || loc.pathname.includes('/flashcards/sessao') || loc.pathname === '/flashcards' || loc.pathname.startsWith('/simulado/agora') || loc.pathname === '/hoje/sessao';
   useEffect(() => { if (!estudo) defineTelaCheia(false); }, [estudo]);
   // contas de verdade (20/11/2026): a privacidade abre sem conta; sem sessão (ou sem perfil de estudo), as boas-vindas
   const conta = useConta();
@@ -87,6 +88,8 @@ function Rotas() {
         <Route path="/hoje" element={<Navigate to="/" replace />} />
         <Route path="/hoje/sessao" element={<SessaoHojeTela />} />
         <Route path="/revisao" element={<Revisao />} />
+        {/* aba Flashcards: todas as matérias (ou as escolhidas), direto no cartão (dono, 16/12/2026) */}
+        <Route path="/flashcards" element={<FlashcardsGeral />} />
         {/* a aba Desempenho saiu do site (dono, 02/12/2026): o desempenho fica no Início */}
         <Route path="/desempenho" element={<Navigate to="/" replace />} />
         <Route path="/provas" element={<Provas />} />

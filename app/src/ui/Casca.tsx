@@ -143,6 +143,8 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
           <nav aria-label="Estudo">
             <ItemNav para="/simulados" icone="arquivo">Simulados</ItemNav>
             <ItemNav para="/revisao" icone="camadas">Revisão</ItemNav>
+            {/* aba Flashcards, depois de Revisão (dono, 16/12/2026) */}
+            <ItemNav para="/flashcards" icone="cartas">Flashcards</ItemNav>
           </nav>
         </div>
         <div className="rodape">

@@ -1,38 +1,26 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import type { Completar, Flashcard, MateriaId } from '../dados/tipos';
-import { confereCompletar, criaCorretor, type Correcao, type Veredito } from '../logica/correcao';
-import { corrigeComIA } from '../logica/ia';
+import { confereCompletarDet, criaCorretor, type Correcao, type Veredito } from '../logica/correcao';
+import type { Grafia } from '../logica/grafia';
 import { agendaDe, quandoVolta } from '../logica/revisao';
-import { pegaEstado } from '../estado/loja';
-import { atualizaMateria, useMateriaEstado } from '../estado/loja';
-import { urlFlashImg, EH_PREVIA } from '../dados/conteudo';
+import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
+import { EH_PREVIA, urlArteMateria, urlFlashImg } from '../dados/conteudo';
+import { materia as infoMateria } from '../dados/materias';
+import { ARTE_NO_LUGAR, DESENHOS_FLASH, urlDesenhoFlash, type FundoDesenho as FundoDesenhoTipo } from '../dados/ilustracoesFlash';
 import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
 import { Protecao } from './Protecao';
 
 export type Nota = 'a' | 'q' | 'e';
 
+/** Um corretor por matéria (o peso das palavras depende dos cartões dela), com o dicionário da matéria e o id dela. */
 const corretores = new Map<string, ReturnType<typeof criaCorretor>>();
-export function corretorDe(m: MateriaId, cartoes: Flashcard[]) {
+export function corretorDe(m: MateriaId, cartoes: Flashcard[], dic?: { termo?: string; formas?: string[] }[]) {
   let c = corretores.get(m);
-  if (!c) { c = criaCorretor(cartoes); corretores.set(m, c); }
+  if (!c) { c = criaCorretor(cartoes, dic, m); corretores.set(m, c); }
   return c;
 }
-
-const TIPO: Record<string, string> = { conceito: 'Conceito', formula: 'Fórmula', identificar: 'Como identificar', comparar: 'Comparação', processo: 'Processo', exemplo: 'Exemplo', imagem: 'Com imagem' };
-
-const HESITA_TXT = 'As ideias essenciais estão aí, mas você escreveu com dúvida. Por isso a sugestão é Quase: confirme se sabia mesmo.';
-const HESITA = /\b(acho|talvez|chutei|chute|esqueci|n[aã]o (lembro|sei|tenho certeza))\b/i;
-/** maiúscula só quando o termo começa por palavra toda em minúscula (não estraga "pH", "mRNA", "x = 2") */
-function cap1(x: string) { const t = String(x).trim(); return /^[a-zà-ÿ]{2,}(\s|$|[,.;:])/.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
-/** fonte do cartão (regra do dono: material de estudo sempre com fonte; protótipo, fonteCartao) */
-function linkFonte(f?: string) {
-  const mu = String(f || '').match(/https?:\/\/[^\s·]+/); if (!mu) return null;
-  return { url: mu[0], dom: mu[0].replace(/^https?:\/\/(www\.)?/, '').split('/')[0] };
-}
-
-/** título do veredito do flashcard (protótipo: Certo, Quase, Ainda não; "Parece certo" quando a resposta tem dúvida) */
-function titVer(v: Veredito, hesita: boolean) { return v === 'certo' ? (hesita ? 'Parece certo' : 'Certo') : v === 'quase' ? 'Quase' : 'Ainda não'; }
 
 function rotuloVer(v: Veredito) { return v === 'certo' ? 'Parece certo' : v === 'quase' ? 'Quase' : 'Não bateu'; }
 
@@ -103,105 +91,339 @@ export function CompletarView(p: Parameters<typeof CompletarCartao>[0]) {
   return <MateriaDoTexto.Provider value={p.m}><Protecao chave={p.c.id} texto="Não foi possível abrir esta frase."><CompletarCartao {...p} /></Protecao></MateriaDoTexto.Provider>;
 }
 
-/** Flashcard: pergunta curta no estilo das discursivas; o aluno escreve, o app corrige (local ou IA simulada) e ele confirma. */
-function FlashcardCartao({ m, c, todos, aoNotar, usarIA = true, tema, conteudo }: { m: MateriaId; c: Flashcard; todos: Flashcard[]; aoNotar: (n: Nota, origem: string) => void; usarIA?: boolean;
-  /** nome do tema e do conteúdo do cartão: faixa no topo do cartão (sistema do protótipo) */ tema?: string; conteudo?: string }) {
-  const s = useMateriaEstado(m);
-  const corrige = useMemo(() => corretorDe(m, todos), [m, todos]);
-  const [resp, setResp] = useState('');
-  const [fase, setFase] = useState<'pergunta' | 'corrigindo' | 'verso'>('pergunta');
-  const [cor, setCor] = useState<Correcao | null>(null);
-  const [origem, setOrigem] = useState('local');
-  const inp = useRef<HTMLTextAreaElement>(null);
-  useEffect(() => { setResp(''); setFase('pergunta'); setCor(null); setTimeout(() => inp.current?.focus(), 30); }, [c.id]);
+/* ============================================================================================================
+   O cartão do flashcard (modelo "Camadas", aprovado pelo dono em 16/12/2026). Cartão liso: na frente, o desenho, a
+   pergunta, o campo de uma linha, Corrigir e Não sei; na correção, o resultado com cor (verde, âmbar ou vermelho), a
+   palavra certa grande, "Revise este conteúdo" (quando não acertou) e "Curtiu este cartão?". Fora do cartão: a pilha
+   dos próximos, "Próximo cartão" com quando ele volta e "Discordo da correção". Classes com o prefixo fcard- (flashcard.css).
+   ============================================================================================================ */
 
-  const corrigir = async (naoSei = false) => {
-    if (!naoSei && !resp.trim()) { inp.current?.focus(); return; }
-    if (naoSei) { setCor(null); setOrigem('nao-sei'); setFase('verso'); return; }
-    if (usarIA) {
-      setFase('corrigindo');
-      const r = await corrigeComIA(c, resp, corrige);
-      setCor(r); setOrigem(r.origem);
-    } else { setCor(corrige(c, resp)); setOrigem('local'); }
-    setFase('verso');
-  };
-  // resposta com dúvida ("acho que…") não recebe Acertei sugerido: acerto no chute conta como não sabido (Método, pilar 3; protótipo)
-  const hesita = !!cor && cor.veredito === 'certo' && HESITA.test(resp);
-  const sug: Nota | null = cor ? (cor.veredito === 'certo' ? (hesita ? 'q' : 'a') : cor.veredito === 'quase' ? 'q' : 'e') : origem === 'nao-sei' ? 'e' : null;
-  const img = c.img ? (EH_PREVIA ? null : urlFlashImg(m, c.img)) : null;
+const VEREDITO_TXT: Record<Veredito, string> = { certo: 'Você acertou', quase: 'Foi quase', errado: 'Você errou' };
+const NOTA_DO: Record<Veredito, Nota> = { certo: 'a', quase: 'q', errado: 'e' };
+const NOTAS: [Nota, string, string][] = [['e', 'Errei', '1'], ['q', 'Quase', '2'], ['a', 'Acertei', '3']];
 
-  const tipo = TIPO[c.tipo || (c.img ? 'imagem' : '')] || 'Flashcard';
-  const novo = !s.flash[c.id]?.hist?.length;
-  // Foco total em cartão lima (aprovado pelo dono, 15/12/2026): a pergunta e a correção dentro de um cartão que salta da tela;
-  // as notas (Errei, Quase, Acertei) e o "Curtiu?" ficam fora dele, na folha do site.
+/** O próximo cartão da pilha: a matéria dele dá a cor da borda. */
+export interface ProximoNaPilha { m: MateriaId }
+
+/** A palavra certa, com o trecho de cada marca da grafia [i, i + n) em vermelho (n = 0: o que sobrou entrou ali). */
+export function PalavraCerta({ texto, grafia }: { texto: string; grafia?: Grafia }) {
+  if (!grafia || !grafia.marcas.length) return <>{comFracoes(texto)}</>;
+  const ms = [...grafia.marcas].sort((x, y) => x.i - y.i || x.n - y.n);
+  const out: ReactNode[] = [];
+  let k = 0;
+  ms.forEach((mc, j) => {
+    if (mc.i < k) return;
+    if (mc.i > k) out.push(texto.slice(k, mc.i));
+    if (mc.n > 0) out.push(<span key={j} className="fcard-gm">{texto.slice(mc.i, mc.i + mc.n)}</span>);
+    else out.push(<span key={j} className="fcard-gm0" aria-hidden />);
+    k = mc.i + mc.n;
+  });
+  if (k < texto.length) out.push(texto.slice(k));
+  return <>{out}</>;
+}
+/** tamanho da palavra certa pelo comprimento: sempre o maior texto da correção, numa linha só; resposta longa (cartão
+ *  antigo, de frase) quebra em linhas, menor */
+export function tamanhoPalavra(t: string): 'g' | 'm' | 'p' | 'frase' {
+  const n = [...t].length;
+  return n <= 12 ? 'g' : n <= 18 ? 'm' : n <= 24 ? 'p' : 'frase';
+}
+
+/** padrão fino atrás do desenho (≤ 1,2:1 contra o lima): água, íons, lago, ou os raios da luz */
+function FundoDesenho({ tipo }: { tipo: FundoDesenhoTipo }) {
+  const id = 'fcard-pt-' + useId().replace(/[^a-zA-Z0-9]/g, '');
+  let corpo: ReactNode;
+  if (tipo === 'luz') {
+    let d = '';
+    for (let i = 0; i < 15; i++) {
+      const a = ((150 + i * 9) * Math.PI) / 180;
+      d += `M${(560 + Math.cos(a) * 90).toFixed(1)} ${(64 + Math.sin(a) * 90).toFixed(1)}L${(560 + Math.cos(a) * 640).toFixed(1)} ${(64 + Math.sin(a) * 640).toFixed(1)}`;
+    }
+    corpo = <path d={d} fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" />;
+  } else {
+    const p = tipo === 'agua'
+      ? <pattern id={id} width={56} height={22} patternUnits="userSpaceOnUse"><path d="M0 11c7-6 21-6 28 0s21 6 28 0" fill="none" stroke="currentColor" strokeWidth={1.4} /></pattern>
+      : tipo === 'ions'
+        ? <pattern id={id} width={34} height={34} patternUnits="userSpaceOnUse"><circle cx={8} cy={8} r={2.6} fill="currentColor" /><circle cx={25} cy={25} r={1.6} fill="currentColor" /></pattern>
+        : <pattern id={id} width={64} height={30} patternUnits="userSpaceOnUse"><path d="M6 20q12-9 24 0M38 8q10-7 20 0" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" /></pattern>;
+    corpo = <><defs>{p}</defs><rect width="100%" height="100%" fill={`url(#${id})`} /></>;
+  }
+  return <svg className="fcard-motivo" viewBox="0 0 848 196" preserveAspectRatio="xMidYMid slice" aria-hidden>{corpo}</svg>;
+}
+
+/** O desenho do cartão sobre o fundo discreto: na faixa da frente ou na miniatura da correção. Sem desenho, a arte da
+ *  matéria no mesmo lugar, com o mesmo fundo (nunca uma faixa vazia). */
+function Palco({ m, c, modo }: { m: MateriaId; c: Flashcard; modo: 'faixa' | 'mini' }) {
+  const d = DESENHOS_FLASH[c.id];
+  // cartão "com imagem" (flash_img): a figura faz parte da pergunta e ocupa a faixa inteira, sem recorte
+  const fig = !d && c.img && !EH_PREVIA ? urlFlashImg(m, c.img) : null;
+  if (fig) {
+    return (
+      <figure className={'fcard-palco fcard-' + modo + ' fcard-comfig'} aria-hidden={modo === 'mini' || undefined}>
+        <i className="fcard-brilho" />
+        <img className="fcard-fig" src={fig} alt={modo === 'mini' ? '' : 'Figura da pergunta' + (c.credito ? ` (${c.credito})` : '')} decoding="async" draggable={false} />
+      </figure>
+    );
+  }
+  const q = d || ARTE_NO_LUGAR;
+  const src = d ? urlDesenhoFlash(d.arquivo) : urlArteMateria(m);
+  const [l, t, w] = modo === 'mini' ? q.m : q.f;
+  const k = (v: number) => `calc(${v}px * var(--fk))`;
+  const x = (v: number) => (modo === 'mini' ? k(v) : `calc(50% - ${424 - v}px * var(--fk))`);
+  const s = modo === 'faixa' ? d?.s : undefined;
+  const mudo = modo === 'mini' || !d;
   return (
-    <article className="flashcard fcl" aria-labelledby={'fcf-' + c.id}>
-      <div className={'fcl-card' + (fase === 'verso' ? ' corr' : '')}>
-        <div className="fcl-topo">
-          {tema ? <span className="fcl-tema"><i className="ponto-sub" aria-hidden /><span><b>{tema}</b>{conteudo && <> · {conteudo}</>}</span></span> : <span />}
-          <span className="fcl-tipo">{novo ? 'Novo · ' : ''}{tipo}</span>
-        </div>
-        {img && <img className="fc-img" src={img} alt="" />}
-        <h2 className="fc-frente" id={'fcf-' + c.id}>{comFracoes(c.frente)}</h2>
-        {fase !== 'verso' && <>
-          <label className="sr" htmlFor={'fc-' + c.id}>Sua resposta, com as suas palavras</label>
-          <textarea id={'fc-' + c.id} ref={inp} className="fcl-linha" rows={1} value={resp} readOnly={fase !== 'pergunta'} placeholder="Escreva o que você lembra…"
-            aria-describedby={'fcf-' + c.id}
-            onChange={(e) => { setResp(e.target.value); const t = e.target; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 220) + 'px'; /* acima de 220px o campo rola por dentro */ }}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (fase === 'pergunta') corrigir(); } }} />
-        </>}
-        {fase === 'pergunta' && (
-          <div className="fcl-acoes">
-            <button className="fcl-btn" onClick={() => corrigir()}>Corrigir</button>
-            <button className="fcl-btn sec" onClick={() => corrigir(true)}>Não sei</button>
-          </div>
-        )}
-        <p className="sr" aria-live="polite">{fase === 'verso' ? (cor ? `${titVer(cor.veredito, hesita)}. ${hesita ? HESITA_TXT : cor.comentario}` : 'Resposta-modelo aberta.') : ''}</p>
-        {fase === 'corrigindo' && <p className="fc-corrigindo" role="status"><span className="giro-p" /> Corrigindo…</p>}
-        {fase === 'verso' && (() => {
-          const v: Veredito | 'nao' = cor ? cor.veredito : 'nao';
-          const tit = v === 'nao' ? 'Resposta' : titVer(v, hesita);
-          const ic = v === 'certo' ? 'check' : v === 'quase' ? 'alvo' : v === 'nao' ? 'olho' : 'fechar';
-          const com = v === 'nao' ? 'Sem problema: leia a resposta-modelo com calma. Este cartão volta ainda hoje, para você tentar de novo.'
-            : hesita ? HESITA_TXT : cor!.comentario;
-          const fonte = linkFonte(c.fonte);
-          return (<>
-            <p className={'fcl-ver t-' + v}><Icone nome={ic as never} tam={28} />{tit}</p>
-            <p className="fcl-com">{com}</p>
-            {cor && cor.faltou.length > 0 && cor.veredito !== 'certo' && <p className="fcl-falta"><b>O que faltou:</b> {cor.faltou.map((x, k) => <span key={k}>{k ? ' · ' : ''}{comFracoes(cap1(x))}</span>)}</p>}
-            <div className={'fcl-duas' + (resp.trim() ? '' : ' so')}>
-              {resp.trim() && <div><span>Sua resposta</span><p>{comFracoes(resp.trim())}</p></div>}
-              <div className="mod"><span>Resposta-modelo</span><p>{comFracoes(c.verso)}</p></div>
-            </div>
-            {c.erro_comum && v !== 'certo' && <p className="fcl-cuid"><b>Cuidado:</b> {comFracoes(c.erro_comum)}</p>}
-            {(fonte || c.credito) && (
-              <p className="fcl-fonte"><Icone nome="livro" tam={16} /><span>{fonte ? <>Fonte: <a href={fonte.url} target="_blank" rel="noopener noreferrer">{fonte.dom}<span className="sr"> (abre em outra aba)</span></a></> : null}{fonte && c.credito ? ' · ' : ''}{c.credito ? `Imagem: ${c.credito}` : ''}</span></p>
-            )}
-          </>);
-        })()}
-      </div>
-      {fase === 'pergunta' && <p className="fcl-dicas"><span><kbd>Enter</kbd> corrige</span><span><kbd>Shift</kbd> + <kbd>Enter</kbd> pula linha</span></p>}
-      {fase === 'verso' && <>
-        <BotoesNota aoNotar={(n) => aoNotar(n, origem)} sugestao={sug} rec={s.flash[c.id]} foca />
-        <Gosto m={m} id={c.id} tipo={c.tipo || (c.img ? 'imagem' : 'conceito')} mod={c.mod} />
-      </>}
-    </article>
+    <figure className={'fcard-palco fcard-' + modo + (d ? '' : ' fcard-arte')} aria-hidden={mudo || undefined}>
+      <i className="fcard-brilho" /><i className="fcard-mancha fcard-m1" /><i className="fcard-mancha fcard-m2" />
+      {modo === 'faixa' && d?.fundo && <FundoDesenho tipo={d.fundo} />}
+      {s && <i className="fcard-sombra" style={{ left: x(s[0] - s[2] / 2), top: k(s[1] - 7), width: k(s[2]) }} />}
+      {src && <img className="fcard-des" src={src} alt={mudo ? '' : d!.alt} style={{ left: x(l), top: k(t), width: k(w) }} decoding="async" draggable={false} />}
+    </figure>
   );
 }
 
-/** Frase para completar: uma lacuna, conferida localmente. */
+/** ícone do resultado, no círculo da cor do resultado */
+function IconeResultado({ v }: { v: Veredito }) {
+  const d = v === 'certo' ? 'M5.5 12.5l4 4 9-9.5' : v === 'quase' ? 'M5.5 13.5c2-3 4.2-3 6.5 0s4.5 3 6.5 0' : 'M7 7l10 10M17 7L7 17';
+  return <span className="fcard-ic" aria-hidden><svg viewBox="0 0 24 24"><path d={d} fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" /></svg></span>;
+}
+
+const reduzMovimento = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Flashcard: pergunta curta, resposta de uma palavra; o site corrige na hora (aceita acento ou letra trocada, com aviso)
+ *  e o aluno pode discordar da nota. */
+function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0 }: {
+  m: MateriaId; c: Flashcard; todos: Flashcard[];
+  /** dicionário da matéria (sinônimos e formas): entra no corretor */ dic?: { termo?: string; formas?: string[] }[];
+  aoNotar: (n: Nota, origem: string) => void;
+  /** a pilha embaixo do cartão: as matérias dos próximos cartões (até 3) e quantos vêm depois do próximo */
+  proximos?: ProximoNaPilha[]; resto?: number;
+}) {
+  const s = useMateriaEstado(m);
+  const corrige = useMemo(() => corretorDe(m, todos, dic), [m, todos, dic]);
+  const [visto, setVisto] = useState(c.id);
+  const [resp, setResp] = useState('');
+  const [fase, setFase] = useState<'pergunta' | 'verso'>('pergunta');
+  const [cor, setCor] = useState<Correcao | null>(null);
+  const [naoSei, setNaoSei] = useState(false);
+  const [nota, setNota] = useState<Nota | null>(null);
+  const [disc, setDisc] = useState(false);
+  const [saindo, setSaindo] = useState(false);
+  const [chegada, setChegada] = useState<'entra' | 'sobe'>('entra');
+  // cartão novo (o mesmo componente, outro cartão): tudo volta à frente, e ele sobe da pilha
+  if (visto !== c.id) {
+    setVisto(c.id); setResp(''); setFase('pergunta'); setCor(null); setNaoSei(false); setNota(null); setDisc(false); setSaindo(false); setChegada('sobe');
+  }
+  const inp = useRef<HTMLInputElement>(null);
+  const prox = useRef<HTMLButtonElement>(null);
+  const art = useRef<HTMLElement>(null);
+  const notou = useRef(false);
+  const passagem = useRef<{ h: number; faixa: HTMLElement; r: DOMRect; d: DOMRect | null } | null>(null);
+
+  useEffect(() => {
+    notou.current = false;
+    const t = setTimeout(() => inp.current?.focus({ preventScroll: true }), 30);
+    return () => clearTimeout(t);
+  }, [c.id]);
+
+  const v: Veredito = naoSei || !cor ? 'errado' : cor.veredito;
+  const notaDa = NOTA_DO[v];
+  const notaFinal = nota || notaDa;
+  const origem = nota && nota !== notaDa ? 'discordo' : naoSei ? 'nao-sei' : 'local';
+  const grafia = cor?.grafia && cor.grafia.tipos.length ? cor.grafia : undefined;
+  const certa = grafia ? grafia.certa : c.verso;
+  const rec = s.flash[c.id];
+  const volta = (n: Nota) => quandoVolta(rec, n, Date.now(), agendaDe(pegaEstado()));
+  const g = s.flg[c.id]?.g;
+  const vota = (x: 1 | -1) => atualizaMateria(m, (st) => ({ ...st, flg: { ...st.flg, [c.id]: { g: x, tipo: c.tipo || (c.img ? 'imagem' : 'conceito'), mod: c.mod, ts: Date.now() } } }));
+
+  const corrigir = (ns = false) => {
+    if (fase !== 'pergunta') return;
+    if (!ns && !resp.trim()) { inp.current?.focus(); return; }
+    // guarda onde estavam o cartão e o desenho: a faixa encolhe até a miniatura da correção
+    const el = art.current, faixa = el?.querySelector<HTMLElement>('.fcard-faixa');
+    if (el && faixa && !reduzMovimento()) {
+      const img = faixa.querySelector('img');
+      passagem.current = { h: el.getBoundingClientRect().height, faixa: faixa.cloneNode(true) as HTMLElement, r: faixa.getBoundingClientRect(), d: img ? img.getBoundingClientRect() : null };
+    }
+    if (ns) { setNaoSei(true); setCor(null); } else setCor(corrige(c, resp));
+    setFase('verso');
+  };
+
+  // frente -> correção: a altura do cartão cruza da antiga para a nova e o desenho voa até a miniatura
+  useLayoutEffect(() => {
+    if (fase !== 'verso') return;
+    prox.current?.focus({ preventScroll: true });
+    const p = passagem.current, el = art.current;
+    passagem.current = null;
+    if (!p || !el || typeof el.animate !== 'function') return;
+    const ease = 'cubic-bezier(.2,.7,.2,1)';
+    const h1 = el.getBoundingClientRect().height;
+    const alt = el.animate([{ height: p.h + 'px' }, { height: h1 + 'px' }], { duration: 420, easing: ease });
+    alt.onfinish = () => { el.style.height = ''; };
+    const mini = el.querySelector<HTMLElement>('.fcard-mini');
+    if (!mini) return;
+    const r1 = mini.getBoundingClientRect(), i1 = mini.querySelector('img')?.getBoundingClientRect();
+    const fant = p.faixa;
+    const fk = getComputedStyle(el).getPropertyValue('--fk');
+    Object.assign(fant.style, { position: 'fixed', left: p.r.left + 'px', top: p.r.top + 'px', width: p.r.width + 'px', height: p.r.height + 'px', margin: '0', zIndex: '60', background: 'var(--marca-lima)', pointerEvents: 'none' });
+    fant.style.setProperty('--fk', fk);
+    fant.setAttribute('aria-hidden', 'true');
+    mini.style.visibility = 'hidden';
+    document.body.appendChild(fant);
+    const dur = 480;
+    fant.animate([
+      { left: p.r.left + 'px', top: p.r.top + 'px', width: p.r.width + 'px', height: p.r.height + 'px', opacity: 1 },
+      { left: r1.left + 'px', top: r1.top + 'px', width: r1.width + 'px', height: r1.height + 'px', borderRadius: getComputedStyle(mini).borderRadius, opacity: 0.9 },
+    ], { duration: dur, easing: ease, fill: 'forwards' });
+    const des = fant.querySelector<HTMLElement>('.fcard-des');
+    if (des && p.d && i1) {
+      des.style.animation = 'none';
+      des.animate([
+        { left: p.d.left - p.r.left + 'px', top: p.d.top - p.r.top + 'px', width: p.d.width + 'px' },
+        { left: i1.left - r1.left + 'px', top: i1.top - r1.top + 'px', width: i1.width + 'px' },
+      ], { duration: dur, easing: ease, fill: 'forwards' });
+    }
+    fant.querySelector('.fcard-motivo')?.animate([{ opacity: 0.12 }, { opacity: 0 }], { duration: 260, fill: 'forwards' });
+    fant.querySelector('.fcard-sombra')?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+    const fim = setTimeout(() => { mini.style.visibility = ''; fant.remove(); }, dur + 10);
+    return () => { clearTimeout(fim); mini.style.visibility = ''; fant.remove(); };
+  }, [fase]);
+
+  const nota1 = () => { if (notou.current) return; notou.current = true; aoNotar(notaFinal, origem); };
+  // "Próximo cartão": o respondido sai e só no fim dele o próximo sobe da pilha (nunca dois textos juntos)
+  const proximo = () => {
+    if (fase !== 'verso' || saindo) return;
+    if (reduzMovimento()) { nota1(); return; }
+    setSaindo(true);
+  };
+  useEffect(() => {
+    if (!saindo) return;
+    const t = setTimeout(nota1, 700); // garantia, se o fim da animação não vier
+    return () => clearTimeout(t);
+  }, [saindo]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // teclado na correção: 1, 2 e 3 abrem "Discordo" e escolhem a nota; Esc fecha; Enter fora de botão vai ao próximo
+  useEffect(() => {
+    if (fase !== 'verso') return;
+    const f = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const alvo = e.target as HTMLElement | null;
+      if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA' || alvo.isContentEditable)) return;
+      const n = ({ '1': 'e', '2': 'q', '3': 'a' } as Record<string, Nota>)[e.key];
+      if (n) { e.preventDefault(); setDisc(true); setNota(n); return; }
+      if (e.key === 'Escape' && disc) { setDisc(false); return; }
+      if (e.key === 'Enter' && (!alvo || !alvo.closest('button, a, [role="button"]'))) { e.preventDefault(); proximo(); }
+    };
+    addEventListener('keydown', f);
+    return () => removeEventListener('keydown', f);
+  });
+
+  const lido = fase === 'verso'
+    ? `${VEREDITO_TXT[v]}.${grafia ? ' ' + grafia.aviso : ''} Resposta certa: ${certa}.${resp.trim() ? ` Você escreveu: ${resp.trim()}.` : ''}`
+    : '';
+  const tam = tamanhoPalavra(certa);
+  const fio = infoMateria(m)?.paleta.textoClaro;
+
+  return (
+    <div className={'fcard-area' + (saindo ? ' fcard-saindo' : '')}>
+      <div className="fcard-mesa">
+        <article ref={art} aria-labelledby={'fcard-p-' + c.id}
+          className={'fcard' + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
+          onAnimationEnd={(e) => { if (saindo && e.target === e.currentTarget) nota1(); }}>
+          <i className="fcard-fio" aria-hidden style={fio ? ({ '--mk': fio } as CSSProperties) : undefined} />
+          {fase === 'pergunta' ? (<>
+            <div className="fcard-topo">
+              <Palco m={m} c={c} modo="faixa" />
+              <h2 className="fcard-perg" id={'fcard-p-' + c.id}>{comFracoes(c.frente)}</h2>
+            </div>
+            <div className="fcard-baixo">
+              <label className="sr" htmlFor={'fcard-r-' + c.id}>Sua resposta, em uma palavra</label>
+              <span className="sr" id={'fcard-dk-' + c.id}>Enter corrige</span>
+              <input id={'fcard-r-' + c.id} ref={inp} className="fcard-linha" type="text" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}
+                placeholder="Digite a palavra…" value={resp} aria-describedby={'fcard-dk-' + c.id}
+                onChange={(e) => setResp(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); corrigir(); } }} />
+              <button type="button" className="fcard-btn" aria-keyshortcuts="Enter" onClick={() => corrigir()}>Corrigir<kbd aria-hidden>Enter</kbd></button>
+              <button type="button" className="fcard-btn fcard-sec" onClick={() => corrigir(true)}>Não sei</button>
+            </div>
+          </>) : (<>
+            <section className="fcard-res">
+              <h2 className="sr" id={'fcard-p-' + c.id}>{c.frente}</h2>
+              <div className="fcard-reslin">
+                <p className="fcard-ver"><IconeResultado v={v} /><span>{VEREDITO_TXT[v]}</span></p>
+                <Palco m={m} c={c} modo="mini" />
+              </div>
+              <p className={'fcard-pal fcard-pal-' + tam} lang="pt-BR"><PalavraCerta texto={certa} grafia={grafia} /></p>
+              {(grafia || v !== 'certo') && (
+                <div className="fcard-avisos">
+                  {grafia && <p className="fcard-aviso">{grafia.aviso}</p>}
+                  {v !== 'certo' && <Link className="fcard-revise" to={`/m/${m}/tema/${c.mod}?aba=revisao`}>Revise este conteúdo<Icone nome="seta" tam={16} /></Link>}
+                </div>
+              )}
+            </section>
+            <div className="fcard-curt" role="group" aria-label="Curtiu este cartão?">
+              <span className="fcard-curt-t" aria-hidden>Curtiu este cartão?</span>
+              <button type="button" className={'fcard-sim' + (g === 1 ? ' fcard-on' : '')} aria-pressed={g === 1} onClick={() => vota(1)}>
+                <Icone nome="check" tam={14} className="fcard-ok" />Sim
+              </button>
+              <button type="button" className={'fcard-nao' + (g === -1 ? ' fcard-on' : '')} aria-pressed={g === -1} onClick={() => vota(-1)} title="“Não” tira o cartão das próximas sessões">Não</button>
+              {g === -1 && <span className="sr" role="status">Este cartão sai das próximas sessões.</span>}
+            </div>
+          </>)}
+          <p className="sr" aria-live="polite">{lido}</p>
+        </article>
+        {proximos.length > 0 && (
+          <div className={'fcard-pilha' + (chegada === 'sobe' ? ' fcard-anda' : '')} aria-hidden>
+            {proximos.slice(0, 3).map((pm, i) => (
+              <div key={i} className={'fcard-borda fcard-b' + (i + 1)} style={{ '--k': infoMateria(pm.m)?.paleta.principal } as CSSProperties}>
+                {i === 0 && <p className="fcard-prox"><span><i />Próximo: <b>{infoMateria(pm.m)?.nome}</b></span>{resto > 0 && <span className="num">+{resto} {resto === 1 ? 'cartão' : 'cartões'}</span>}</p>}
+              </div>
+            ))}
+          </div>
+        )}
+        {proximos.length > 0 && <p className="sr">Próximo cartão: {infoMateria(proximos[0].m)?.nome}{resto > 0 ? `, e mais ${resto}` : ''}.</p>}
+      </div>
+      {fase === 'verso' && (<>
+        <div className="fcard-pos">
+          <button type="button" ref={prox} className="fcard-seg" aria-keyshortcuts="Enter" onClick={proximo}>Próximo cartão<kbd aria-hidden>Enter</kbd></button>
+          <span className="fcard-volta"><Icone nome="calendario" tam={16} />{maiuscula(volta(notaFinal))}</span>
+          <button type="button" className="fcard-disc" aria-expanded={disc} aria-controls={'fcard-disco-' + c.id} onClick={() => setDisc((x) => !x)}>Discordo da correção</button>
+        </div>
+        {disc && (
+          <div className="fcard-disco" id={'fcard-disco-' + c.id} role="group" aria-labelledby={'fcard-disco-t-' + c.id}>
+            <p className="fcard-disco-t" id={'fcard-disco-t-' + c.id}><b>Escolha a nota que vale para você</b><span>Teclas 1, 2 e 3</span></p>
+            <div className="fcard-notas">
+              {NOTAS.map(([n, t, k]) => (
+                <button key={n} type="button" className={'fcard-nota fcard-n-' + n + (notaFinal === n ? ' fcard-escolhida' : '')} aria-pressed={notaFinal === n} aria-keyshortcuts={k} onClick={() => setNota(n)}>
+                  <span className="fcard-nota-t"><b>{t}</b>{n === notaDa && <em>da correção</em>}</span><small>{volta(n)}</small><kbd aria-hidden>{k}</kbd>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </>)}
+    </div>
+  );
+}
+
+function maiuscula(t: string) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
+
+/** Frase para completar: uma lacuna, conferida localmente, com a grafia tolerada (acento ou letra trocada contam como
+ *  certo, com o aviso e o trecho em vermelho; logica/correcao.ts, confereCompletarDet). */
 function CompletarCartao({ m, c, aoNotar }: { m: MateriaId; c: Completar; aoNotar: (n: Nota, origem: string) => void }) {
   const s = useMateriaEstado(m);
   const [resp, setResp] = useState('');
   const [ver, setVer] = useState<Veredito | null>(null);
+  const [grafia, setGrafia] = useState<Grafia | undefined>(undefined);
   const [naoSei, setNaoSei] = useState(false);
   const inp = useRef<HTMLInputElement>(null);
-  useEffect(() => { setResp(''); setVer(null); setNaoSei(false); setTimeout(() => inp.current?.focus(), 30); }, [c.id]);
+  useEffect(() => { setResp(''); setVer(null); setGrafia(undefined); setNaoSei(false); setTimeout(() => inp.current?.focus(), 30); }, [c.id]);
   const [a, b] = c.frase.split('___');
   const larg = Math.max(6, Math.min(26, c.resp.length + 3));
   const corrigir = (ns = false) => {
     if (!ns && !resp.trim()) { inp.current?.focus(); return; }
-    setNaoSei(ns); setVer(ns ? 'errado' : confereCompletar(c, resp));
+    const d = ns ? null : confereCompletarDet(c, resp);
+    setNaoSei(ns); setVer(d ? d.veredito : 'errado'); setGrafia(d?.grafia && d.grafia.tipos.length ? d.grafia : undefined);
   };
   return (
     <article className="flashcard folha completar">
@@ -223,7 +445,8 @@ function CompletarCartao({ m, c, aoNotar }: { m: MateriaId; c: Completar; aoNota
         <div className="fc-verso">
           <div className={'fc-veredito v-' + ver}>
             <b>{naoSei ? 'Resposta' : rotuloVer(ver)}</b>
-            <p>A palavra é <b>{c.resp}</b>{(() => { const outras = (c.aceita || []).filter((x) => x.trim().toLowerCase() !== c.resp.trim().toLowerCase()); return outras.length ? ` (também vale: ${outras.join(', ')})` : ''; })()}.</p>
+            {grafia && <p className="cz-aviso">{grafia.aviso}</p>}
+            <p>A palavra é <b>{grafia ? <PalavraCerta texto={grafia.certa} grafia={grafia} /> : c.resp}</b>{(() => { const outras = (c.aceita || []).filter((x) => x.trim().toLowerCase() !== c.resp.trim().toLowerCase()); return outras.length ? ` (também vale: ${outras.join(', ')})` : ''; })()}.</p>
           </div>
           <Gosto m={m} id={c.id} tipo="completar" mod={c.mod} />
           <BotoesNota aoNotar={(n) => aoNotar(n, naoSei ? 'nao-sei' : 'local')} sugestao={ver === 'certo' ? 'a' : ver === 'quase' ? 'q' : 'e'} rec={s.flash[c.id]} />

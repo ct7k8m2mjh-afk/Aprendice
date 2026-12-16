@@ -53,7 +53,8 @@ describe('ícones de tema (comandos 19 e 23)', () => {
     const src = (f: string) => readFileSync(resolve(APP, 'src', f), 'utf8');
     expect(src('telas/Tema.tsx')).not.toMatch(/chave=\{sub\.id\}/);
     expect(src('telas/Escada.tsx')).not.toMatch(/Ic3D|IcTema/);
-    for (const f of ['telas/Tema.tsx', 'telas/Questao.tsx', 'telas/Treino.tsx', 'ui/Cartoes.tsx', 'telas/Busca.tsx']) expect(src(f)).toContain('ponto-sub');
+    // o cartão do flashcard é liso, sem a trilha do conteúdo (dono, 16/12/2026): ui/Cartoes.tsx não mostra subtema
+    for (const f of ['telas/Tema.tsx', 'telas/Questao.tsx', 'telas/Treino.tsx', 'telas/Busca.tsx']) expect(src(f)).toContain('ponto-sub');
     for (const f of ['telas/Questao.tsx', 'telas/Treino.tsx', 'ui/Cartoes.tsx', 'telas/Inicio.tsx']) expect(src(f)).not.toMatch(/Ic3D|IcTema/);
   });
 });

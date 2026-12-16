@@ -149,11 +149,11 @@ export function carregaMateria(id: MateriaId): Promise<MateriaCarregada> {
     p = (async () => {
       if (PREVIA) {
         const pk = (await pacote()).materias[id];
-        return monta(id, pk.banco, pk.materia, pk.amostra);
+        return monta(id, pk.banco, soUmaPalavra(pk.materia), pk.amostra);
       }
       const [banco, conteudo] = await Promise.all([
         fetch(BASE + id + '/banco.json').then((r) => r.json()),
-        fetch(BASE + id + '/materia.json').then((r) => r.json()),
+        carregaConteudoMateria(id),
       ]);
       return monta(id, banco, conteudo);
     })();
@@ -161,6 +161,42 @@ export function carregaMateria(id: MateriaId): Promise<MateriaCarregada> {
     p.catch(() => cache.delete(id));
   }
   return p;
+}
+
+/** Flashcard de uma palavra (dono, 16/12/2026): o cartão aprovado mostra a palavra certa grande e sozinha, sem explicação.
+ *  Matéria cujo materia.json ainda não tem o conjunto de uma palavra (flashUmaPalavra, scripts/converte.py) fica sem
+ *  flashcards no site (aba Flashcards, sessão da matéria, treino geral, revisão) até o conjunto chegar: os cartões antigos,
+ *  de resposta em frase, não cabem nesse cartão. Nada se apaga: os cartões continuam nas fontes e o progresso do aluno no
+ *  estado. Desligar (false) volta a mostrar os cartões antigos. */
+export const SO_FLASH_UMA_PALAVRA = true;
+function soUmaPalavra(c: MateriaConteudo): MateriaConteudo {
+  return !SO_FLASH_UMA_PALAVRA || c.flashUmaPalavra ? c : { ...c, flash: [], flashImg: [] };
+}
+
+const cacheConteudo = new Map<MateriaId, Promise<MateriaConteudo>>();
+/** Só o materia.json (temas, flashcards, dicionário), sem o banco de questões: a aba Flashcards junta os cartões das
+ *  nove matérias sem baixar os nove bancos. A matéria completa (carregaMateria) usa o mesmo arquivo já baixado. */
+export function carregaConteudoMateria(id: MateriaId): Promise<MateriaConteudo> {
+  let p = cacheConteudo.get(id);
+  if (!p) {
+    p = (PREVIA ? pacote().then((pk) => pk.materias[id].materia) : fetch(BASE + id + '/materia.json').then((r) => r.json() as Promise<MateriaConteudo>)).then(soUmaPalavra);
+    cacheConteudo.set(id, p);
+    p.catch(() => cacheConteudo.delete(id));
+  }
+  return p;
+}
+
+/** Os flashcards (e o dicionário) das matérias pedidas; matéria que não abriu fica de fora. */
+export function useConteudoMaterias(ids: MateriaId[] = MATERIAS_COM_CONTEUDO): Partial<Record<MateriaId, MateriaConteudo>> | null {
+  const [d, setD] = useState<Partial<Record<MateriaId, MateriaConteudo>> | null>(null);
+  const chave = ids.join(',');
+  useEffect(() => {
+    let vivo = true;
+    Promise.all(ids.map((id) => carregaConteudoMateria(id).then((x) => [id, x] as const, () => null)))
+      .then((l) => { if (vivo) setD(Object.fromEntries(l.filter((x): x is readonly [MateriaId, MateriaConteudo] => !!x))); });
+    return () => { vivo = false; };
+  }, [chave]); // eslint-disable-line react-hooks/exhaustive-deps
+  return d;
 }
 
 const cacheRes = new Map<string, Promise<Record<string, Resolucao>>>();

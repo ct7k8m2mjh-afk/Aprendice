@@ -5,7 +5,8 @@ import { materia as infoMateria } from '../dados/materias';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { cartoesAtivos } from '../logica/estatisticas';
 import { agendaDe, emDias, flashVencido, marcaFlash } from '../logica/revisao';
-import { Barra, Carregando, cap, plural, useTitulo } from '../ui/comum';
+import { N_SESSAO_FLASH, vencidosENovos } from '../logica/sessaoFlash';
+import { Barra, Carregando, plural, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
 import { IcTema } from '../ui/IconeTema';
 import { BotaoTelaCheia } from '../ui/QuestaoCartao';
@@ -13,7 +14,7 @@ import { FlashcardView, type Nota } from '../ui/Cartoes';
 import { CabMateria, FaixaTemas} from './Materia';
 import type { Flashcard, MateriaId } from '../dados/tipos';
 
-const N_SESSAO = 20;
+const N_SESSAO = N_SESSAO_FLASH;
 
 export function notaFlash(m: MateriaId, id: string, n: Nota, origem: string) {
   atualizaMateria(m, (s) => ({ ...s, flash: { ...s.flash, [id]: marcaFlash(s.flash[id], n, Date.now(), origem, agendaDe(pegaEstado())) } }));
@@ -58,8 +59,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
     const est = pegaEstado().materias[m] || s;
     const daArea = mc.conteudo.areas.find((a) => a.id === qs.get('area'))?.mods;
     const base = ativos.filter((c) => (!qs.get('mod') || c.mod === qs.get('mod')) && (!daArea || daArea.includes(c.mod)));
-    const venc = base.filter((c) => flashVencido(est.flash[c.id])).sort((a, b) => est.flash[a.id].vence - est.flash[b.id].vence);
-    const novos = base.filter((c) => !est.flash[c.id]?.hist?.length).sort((a, b) => (b.peso || 0) - (a.peso || 0));
+    const { venc, novos } = vencidosENovos(base, est.flash);
     // "Revisar agora" (so=venc): só os vencidos; os novos ficam para o "Começar" seguinte (antes vinham juntos até 20)
     const l = (um ? [um] : []).concat([...venc, ...(qs.get('so') === 'venc' ? [] : novos)].map((c) => c.id).filter((x) => x !== um)).slice(0, N_SESSAO);
     fila.push(...l);
@@ -113,7 +113,7 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
           <div className="fl-capa-g">
             <div className="fl-capa-txt">
               <h1 id="fl-tit">Flashcards</h1>
-              <p>Pergunta curta, no estilo das questões discursivas, com resposta em uma frase. Você escreve, o site sugere a correção e você confirma: vale a ideia, não as palavras exatas.</p>
+              <p>Pergunta curta, no estilo das questões discursivas, com resposta de uma palavra. Você escreve e o site corrige na hora: acento ou letra trocada contam como certo, com aviso.</p>
             </div>
             <div className="fl-resumo" aria-label="Seus cartões">
               <div className="ven"><b className="num">{venc}</b><span>para revisar hoje</span></div>
@@ -198,7 +198,8 @@ export function Flashcards({ sessao = false }: { sessao?: boolean }) {
         <BotaoTelaCheia />
       </div>
       <div className="q-corpo">
-        {c && <FlashcardView m={m} c={c} todos={todos} tema={mc.conteudo.modulos.find((x) => x.id === c.mod)?.nome} conteudo={cap(mc.conteudo.modulos.find((x) => x.id === c.mod)?.subs.find((x) => x.id === c.sub)?.nome || '') || undefined} aoNotar={(n, origem) => { notaFlash(m, c.id, n, origem); setRes((r) => ({ ...r, [c.id]: n })); setI((k) => k + 1); }} />}
+        {c && <FlashcardView m={m} c={c} todos={todos} dic={mc.conteudo.dic} proximos={ids.slice(i + 1, i + 4).map(() => ({ m }))} resto={Math.max(0, ids.length - i - 2)}
+          aoNotar={(n, origem) => { notaFlash(m, c.id, n, origem); setRes((r) => ({ ...r, [c.id]: n })); setI((k) => k + 1); }} />}
       </div>
     </div>
   );

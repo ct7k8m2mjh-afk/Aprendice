@@ -214,7 +214,8 @@ export function Treino() {
       {ses.i === 0 && <div className="q-regiao"><FiltroRegiaoChips compacto aoMudar={recomecar} /></div>}
       <div className="q-corpo">
         {it.k === 'q' && mc.porId.get(it.id) && <QuestaoInline mc={mc} q={mc.porId.get(it.id)!} sessao={ses.t0} aoTerminar={(ok) => avanca(it.id, ok ? 'a' : 'e')} />}
-        {it.k === 'f' && (() => { const c = todos.find((x) => x.id === it.id); const md = c && mc.conteudo.modulos.find((x) => x.id === c.mod); return c ? <FlashcardView m={m} c={c} todos={todos} tema={md?.nome} conteudo={cap(md?.subs.find((x) => x.id === c.sub)?.nome || '') || undefined} aoNotar={(n, o) => { notaFlash(m, c.id, n, o); avanca(c.id, n); }} /> : null; })()}
+        {/* sem a pilha dos próximos: no treino geral o item seguinte pode ser questão ou frase, não cartão */}
+        {it.k === 'f' && (() => { const c = todos.find((x) => x.id === it.id); return c ? <FlashcardView m={m} c={c} todos={todos} dic={mc.conteudo.dic} aoNotar={(n, o) => { notaFlash(m, c.id, n, o); avanca(c.id, n); }} /> : null; })()}
         {it.k === 'c' && (() => { const c = mc.conteudo.essencial.completar.find((x) => x.id === it.id); return c ? <CompletarView m={m} c={c} aoNotar={(n, o) => { notaFlash(m, c.id, n, o); avanca(c.id, n); }} /> : null; })()}
         {((it.k === 'q' && !mc.porId.get(it.id))) && <div className="vazio"><p>Este item não está disponível.</p><button className="btn sec" onClick={() => avanca(it.id, 'q')}>Pular</button></div>}
       </div>

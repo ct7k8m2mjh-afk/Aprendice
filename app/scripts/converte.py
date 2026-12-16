@@ -51,6 +51,12 @@ INDISPONIVEIS = os.path.join(APP, 'conteudo-fonte', 'indisponiveis.json')
 # área só. As fontes (app-atual/ e conteudo-fonte/materias/) não mudam; a correção fica em conteudo-fonte/ajustes-temas.json
 # e entra aqui ao montar cada matéria. Só textos e agrupamento mudam; ids nunca (princípio 7).
 AJUSTES_TEMAS = os.path.join(APP, 'conteudo-fonte', 'ajustes-temas.json')
+# Decisão do dono (16/12/2026): flashcard com resposta de UMA palavra (ou palavra composta, ou número com unidade). O
+# conjunto de uma palavra de cada matéria, já conferido nas lentes, fica em conteudo-fonte/flash-uma-palavra/<m>.json e
+# substitui no site os cartões antigos (resposta em frase), que continuam nas fontes (app-atual/, conteudo-fonte/materias/)
+# e cujo progresso continua no estado do aluno. Matéria sem esse arquivo sai com flashUmaPalavra = False: o site não mostra
+# os cartões dela (src/dados/conteudo.ts, SO_FLASH_UMA_PALAVRA) até o conjunto chegar. Ids novos, nunca reaproveitados.
+FLASH_UMA_PALAVRA = os.path.join(APP, 'conteudo-fonte', 'flash-uma-palavra')
 
 
 def ajustes_temas(m):
@@ -95,6 +101,30 @@ def _aplica_figuras(pasta, m, mod, lst):
     if sobra:
         raise SystemExit(f'{m}/{mod}: figura corrigida sem original: {sorted(sobra)}')
     return saida
+
+
+def aplica_flash_uma_palavra(m, materia, ids_ocupados=()):
+    """Põe no materia.json o conjunto de flashcards de uma palavra da matéria (conteudo-fonte/flash-uma-palavra/<m>.json),
+    no lugar dos cartões antigos e dos cartões com imagem (resposta em frase). Sem o arquivo, só marca a matéria como
+    ainda sem o conjunto. Devolve quantos cartões entraram (None = matéria sem o conjunto)."""
+    p = os.path.join(FLASH_UMA_PALAVRA, m + '.json')
+    if not os.path.exists(p):
+        materia['flashUmaPalavra'] = False
+        return None
+    cartoes = ler(p)
+    mods = {x['id']: {s['id'] for s in x.get('subs', [])} for x in materia.get('modulos', [])}
+    vistos = set()
+    for c in cartoes:
+        for k in ('id', 'mod', 'sub', 'frente', 'verso'):
+            assert str(c.get(k) or '').strip(), f'flash de uma palavra {m}: cartão {c.get("id")} sem {k}'
+        assert c['id'] not in vistos, f'flash de uma palavra {m}: id repetido {c["id"]}'
+        assert c['id'] not in ids_ocupados, f'flash de uma palavra {m}: id {c["id"]} já é de outro cartão (princípio 7)'
+        assert c['mod'] in mods and c['sub'] in mods[c['mod']], f'flash de uma palavra {m}: {c["id"]} em tema/conteúdo que não existe ({c["mod"]}/{c["sub"]})'
+        vistos.add(c['id'])
+    materia['flash'] = cartoes
+    materia['flashImg'] = []
+    materia['flashUmaPalavra'] = True
+    return len(cartoes)
 
 
 def aplica_ajustes_temas(m, materia):
@@ -337,6 +367,8 @@ def converte_materia(m, amostra_ids=None):
         'alias': d.get('alias') or {},
     }
     aplica_ajustes_temas(m, materia)  # 20/11/2026: nomes e áreas corrigidos (conteudo-fonte/ajustes-temas.json)
+    antigos = {c['id'] for c in materia['flash'] + flash_img + (materia['essencial'].get('completar') or [])}
+    aplica_flash_uma_palavra(m, materia, antigos)  # 16/12/2026: flashcards de uma palavra (conteudo-fonte/flash-uma-palavra/)
 
     if amostra_ids is not None:
         return banco, materia, res_por_sub, prints, icones, figuras
@@ -366,7 +398,7 @@ def converte_materia(m, amostra_ids=None):
                 shutil.copy(p, os.path.join(saida, 'flash_img', c['img']))
     return {
         'questoes': len(banco), 'resolucoes': sum(len(v) for v in res_por_sub.values()),
-        'prints': len(prints), 'icones': len(icones), 'flash': len(materia['flash']),
+        'prints': len(prints), 'icones': len(icones), 'flash': len(materia['flash']), 'flash_uma_palavra': materia['flashUmaPalavra'],
         'completar': len(materia['essencial'].get('completar', [])),
     }
 
@@ -397,6 +429,8 @@ def converte_nova(m, amostra_ids=None):
     materia = ler(os.path.join(FONTE_NOVAS, m + '.json'))
     materia.pop('_sobre', None)
     aplica_ajustes_temas(m, materia)  # 20/11/2026: nomes e áreas corrigidos (conteudo-fonte/ajustes-temas.json)
+    antigos = {c['id'] for c in (materia.get('flash') or []) + (materia.get('flashImg') or []) + ((materia.get('essencial') or {}).get('completar') or [])}
+    aplica_flash_uma_palavra(m, materia, antigos)  # 16/12/2026: flashcards de uma palavra (conteudo-fonte/flash-uma-palavra/)
     banco = []
     icones = icones_da_materia(m)
     if amostra_ids is not None:
