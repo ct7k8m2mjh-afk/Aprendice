@@ -210,8 +210,8 @@
    "antes": {
     "texto": "Leia o efeito da chegada do interagente em cada gráfico. Se a biomassa da planta passa a crescer mais rápido, o interagente traz benefício: mutualista. Se a biomassa cai, o interagente prejudica a planta: um herbívoro, por exemplo. Comensais não alteram a planta, e competidores e parasitas a prejudicam.",
     "formulas": [
-     "biomassa ↑ mais rápido → benefício → mutualista",
-     "biomassa ↓ → prejuízo → herbívoro, parasita ou competidor"
+     "biomassa passa a subir mais rápido: benefício, mutualista",
+     "biomassa cai: prejuízo, herbívoro, parasita ou competidor"
     ],
     "simbolos": [
      [
@@ -229,6 +229,10 @@
      [
       "comensal",
       "espécie que ganha sem afetar a outra"
+     ],
+     [
+      "herbívoro",
+      "animal que come a planta; tira biomassa dela"
      ]
     ]
    },
@@ -236,42 +240,42 @@
    "passos": [
     {
      "faz": "Leia a população A",
-     "conta": "antes: subida lenta | depois: subida mais íngreme",
+     "conta": "população A antes da chegada: sobe devagar\npopulação A depois da chegada: sobe mais rápido",
      "porque": "O interagente acelerou o crescimento da planta: benefício.",
      "tipo": "localizar"
     },
     {
      "faz": "Leia a população B",
-     "conta": "antes: subida | depois: queda",
+     "conta": "população B antes da chegada: sobe\npopulação B depois da chegada: cai",
      "porque": "O interagente prejudicou a planta.",
      "tipo": "localizar"
     },
     {
-     "faz": "Associe",
-     "conta": "A: mutualista (+) | B: herbívoro (−)",
-     "porque": "Só a D tem benefício para A e prejuízo para B.",
+     "faz": "Associe cada efeito a um interagente",
+     "conta": "população A: benefício (+), mutualista\npopulação B: prejuízo (−), herbívoro",
+     "porque": "Quem acelera o crescimento da planta traz benefício a ela; quem faz a biomassa cair a prejudica, como o animal que come a planta.",
      "tipo": "comparar"
     },
     {
      "faz": "Elimine as outras",
-     "conta": "A e C: competidor prejudicaria A | B: parasita prejudicaria A | E: comensal não acelera A e mutualista não derruba B",
+     "conta": "competidor ou parasita: frearia a população A, não aceleraria\ncomensal: não mudaria a população A\nmutualista: não derrubaria a população B",
      "porque": "Todas dão o efeito errado para pelo menos uma população.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "mutualista e herbívoro → alternativa D",
-     "porque": "É a combinação que explica os dois gráficos.",
+     "conta": "população A: mutualista\npopulação B: herbívoro",
+     "porque": "É a combinação que explica os dois gráficos: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — um mutualista e um herbívoro.",
    "checagem": "Pelos exemplos: um fungo de micorriza que chega a uma planta pioneira aumenta a absorção de nutrientes e acelera o crescimento (como em A); um animal que come a planta reduz a biomassa dela (como em B).",
    "erradas": {
-    "A": "Um competidor reduziria o crescimento de A, mas o gráfico mostra aceleração depois da chegada.",
-    "B": "Um parasita prejudicaria A, que acelera; e um comensal não reduziria a biomassa de B.",
-    "C": "Um competidor não aceleraria o crescimento de A; o parasita em B até poderia reduzir, mas o par falha em A.",
-    "E": "Um comensal não alteraria o crescimento de A, e um mutualista não faria a biomassa de B cair."
+    "A": "Um competidor reduziria o crescimento da população A, mas o gráfico mostra aceleração depois da chegada.",
+    "B": "Um parasita prejudicaria a população A, que acelera depois da chegada; e um comensal não reduziria a biomassa da população B.",
+    "C": "Um competidor não aceleraria o crescimento da população A; o parasita na população B até poderia reduzir a biomassa, mas o par falha na população A.",
+    "E": "Um comensal não alteraria o crescimento da população A, e um mutualista não faria a biomassa da população B cair."
    },
    "armadilha": "Ler só um dos gráficos e escolher uma alternativa que explica apenas metade da questão.",
    "alerta": "",
@@ -316,14 +320,24 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Para achar a causa da degradação maior em I, procure o fator que é pior em I do que em II. Geadas, calor e falta de água são piores em II, que está menos degradada. O CO₂ é igual nas duas. Só o SO₂ é maior em I. O dióxido de enxofre reage na atmosfera e forma ácido sulfúrico, que cai como chuva ácida.",
+    "texto": "Para achar a causa da degradação maior em I, procure o fator que é pior em I do que em II. Geadas, calor e falta de água são piores em II, que está menos degradada. O CO₂ é igual nas duas. Só o SO₂ é maior em I. Na atmosfera, o dióxido de enxofre reage com o oxigênio e depois com a água e forma ácido sulfúrico, que cai como chuva ácida.",
     "formulas": [
-     "SO₂ + água na atmosfera → ácido sulfúrico → chuva ácida"
+     "2 SO₂ + O₂ → 2 SO₃",
+     "SO₃ + H₂O → H₂SO₄ (ácido sulfúrico)",
+     "ácido sulfúrico na chuva: chuva ácida"
     ],
     "simbolos": [
      [
       "SO₂",
       "dióxido de enxofre, gás liberado na queima de combustíveis com enxofre"
+     ],
+     [
+      "SO₃",
+      "trióxido de enxofre: o SO₂ depois de ganhar mais um oxigênio do ar"
+     ],
+     [
+      "H₂SO₄",
+      "ácido sulfúrico, formado quando o SO₃ reage com a água"
      ],
      [
       "chuva ácida",
@@ -335,7 +349,7 @@
    "passos": [
     {
      "faz": "Compare I e II",
-     "conta": "geadas: I baixa < II moderada | temperatura: I moderada < II alta | água: I alta > II moderada | SO₂: I alta > II baixa | CO₂: iguais",
+     "conta": "geadas: I baixa, II moderada\ntemperatura máxima: I moderada, II alta\nágua no solo: I alta, II moderada\nSO₂: I alta, II baixa\nCO₂: moderada nas duas",
      "porque": "A causa tem de ser pior onde a degradação é maior.",
      "tipo": "comparar"
     },
@@ -347,8 +361,8 @@
     },
     {
      "faz": "Ligue ao fenômeno",
-     "conta": "SO₂ → ácido sulfúrico → chuva ácida → dano às florestas",
-     "porque": "A chuva ácida danifica folhas e empobrece o solo.",
+     "conta": "2 SO₂ + O₂ → 2 SO₃\nSO₃ + H₂O → H₂SO₄\nácido sulfúrico na chuva: chuva ácida",
+     "porque": "No ar, o SO₂ ganha um oxigênio e, com a água, vira ácido sulfúrico, que cai com a chuva, danifica folhas e empobrece o solo: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -405,7 +419,8 @@
    "antes": {
     "texto": "O mapa mostra em vermelho as áreas com muitas espécies de aves e em azul as com poucas. As manchas vermelhas ficam na Amazônia e na faixa da Mata Atlântica do Sudeste e Sul; as azuis ficam na Caatinga, no Nordeste, e no Pampa, no extremo Sul. Florestas oferecem mais estratos, alimento e abrigo, o que sustenta mais espécies.",
     "formulas": [
-     "florestas → mais estratos e recursos → mais espécies de aves"
+     "florestas: mais estratos, alimento e abrigo",
+     "mais recursos: mais espécies de aves"
     ],
     "simbolos": [
      [
@@ -422,26 +437,26 @@
    "passos": [
     {
      "faz": "Leia o mapa",
-     "conta": "vermelho: Amazônia e Mata Atlântica do Sudeste e Sul | azul: Caatinga e Pampa",
+     "conta": "vermelho: Amazônia e Mata Atlântica do Sudeste e Sul\nazul: Caatinga e Pampa",
      "porque": "São os extremos da diversidade de aves.",
      "tipo": "localizar"
     },
     {
      "faz": "Ligue à vegetação",
-     "conta": "florestas → mais espécies | vegetação aberta → menos espécies",
+     "conta": "florestas: mais espécies\nvegetação aberta: menos espécies",
      "porque": "As áreas vermelhas são florestais; as azuis, abertas.",
      "tipo": "comparar"
     },
     {
      "faz": "Elimine as outras",
-     "conta": "B: Caatinga é tropical e azul | C: litoral Sudeste é oriental e vermelho | D: Caatinga é quente e azul | E: interior da Amazônia é vermelho",
+     "conta": "tropical: a Caatinga é tropical e azul\noriental: o litoral do Sudeste é vermelho\nquente: a Caatinga é quente e azul\nperto do mar: o interior da Amazônia é vermelho",
      "porque": "Cada critério falha num ponto do mapa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "florestas: alta | vegetação aberta: baixa → alternativa A",
-     "porque": "É o padrão que o mapa mostra.",
+     "conta": "florestas: diversidade alta\nvegetação aberta: diversidade baixa",
+     "porque": "É o padrão que o mapa mostra: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -917,13 +932,13 @@
    "antes": {
     "texto": "A questão pede duas coisas, nesta ordem: um processo biológico e uma atividade socioeconômica sustentável, ambos tirados do texto. O texto destaca o sequestro e o armazenamento de carbono dos manguezais e a segurança alimentar das populações costeiras, que vivem da coleta de caranguejos, mariscos e peixes. Atividade sustentável é a que usa o recurso sem destruir o ecossistema.",
     "formulas": [
-     "1ª parte: processo biológico → sequestro de carbono",
-     "2ª parte: atividade sustentável → extrativismo das comunidades costeiras"
+     "1ª parte, processo biológico: sequestro de carbono",
+     "2ª parte, atividade sustentável: extrativismo das comunidades costeiras"
     ],
     "simbolos": [
      [
       "sequestro de carbono",
-      "retirada de CO2 do ar pela fotossíntese e seu armazenamento na biomassa e no solo"
+      "retirada de CO₂ do ar pela fotossíntese e seu armazenamento na biomassa e no solo"
      ],
      [
       "extrativismo",
@@ -943,32 +958,32 @@
    "passos": [
     {
      "faz": "Localize as duas peças no texto",
-     "conta": "“segurança alimentar às populações costeiras” | “sequestro de carbono” | “vasto potencial natural de armazenamento de carbono”",
+     "conta": "“segurança alimentar às populações costeiras”\n“sequestro de carbono”\n“vasto potencial natural de armazenamento de carbono”",
      "porque": "O texto dá exatamente o processo (carbono) e o benefício social (alimento para quem vive na costa).",
      "tipo": "localizar"
     },
     {
      "faz": "Desenhe o processo biológico",
-     "conta": "CO2 do ar → fotossíntese do mangue → carbono na biomassa e no solo lamoso → carbono guardado",
-     "porque": "As plantas do mangue retiram CO2 e o carbono fica guardado na madeira, nas raízes e no solo encharcado.",
+     "conta": "CO₂ do ar → carbono na biomassa e no solo lamoso",
+     "porque": "Pela fotossíntese, as plantas do mangue retiram CO₂ do ar, e o carbono fica guardado na madeira, nas raízes e no solo encharcado: é o sequestro de carbono.",
      "tipo": "localizar"
     },
     {
-     "faz": "Teste a segunda metade de cada alternativa",
-     "conta": "A: fertilizantes (F) | C: madeireira (F) | D: proteção não é atividade (F) | E: expansão imobiliária (F)",
+     "faz": "Ache a atividade sustentável",
+     "conta": "“segurança alimentar às populações costeiras”\ncoleta de caranguejo, marisco e peixe: extrativismo",
+     "porque": "Extrativismo é tirar da natureza o que ela produz, sem cultivar. As comunidades tradicionais comem do mangue sem derrubá-lo, por isso a atividade é sustentável.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Teste a segunda metade das outras",
+     "conta": "fertilizantes: não sustentável\nmadeireira: não sustentável\nproteção da costa: não é atividade econômica\nexpansão imobiliária: não sustentável",
      "porque": "Exploração de fertilizantes e de madeira destrói o mangue; proteção da costa é serviço do ecossistema, não atividade econômica; e a expansão imobiliária é a ameaça que o texto critica.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Confira a primeira metade da D",
-     "conta": "D: 'estágio intermediário da sucessão' (F)",
-     "porque": "O texto não fala em sucessão, e o manguezal é um ecossistema estabelecido, não um estágio de passagem.",
-     "tipo": "eliminar"
-    },
-    {
      "faz": "Conclua",
-     "conta": "sequestro de carbono + extrativismo das comunidades costeiras → B",
-     "porque": "Só a B acerta as duas metades e na ordem pedida.",
+     "conta": "sequestro de carbono\nextrativismo das comunidades costeiras",
+     "porque": "São as duas metades certas, na ordem pedida: alternativa B.",
      "tipo": "concluir"
     }
    ],

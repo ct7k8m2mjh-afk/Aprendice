@@ -521,26 +521,26 @@
    "passos": [
     {
      "faz": "Classifique as presas",
-     "conta": "veado e capivara: herbívoros → primários | jacaré: carnívoro → secundário ou mais",
+     "conta": "veado e capivara: herbívoros, consumidores primários\njacaré: carnívoro, consumidor secundário ou mais",
      "porque": "A dieta de cada presa define seu nível.",
      "tipo": "localizar"
     },
     {
      "faz": "Dê a ordem da onça para cada presa",
-     "conta": "onça + veado ou capivara → secundária | onça + jacaré → terciária ou mais",
+     "conta": "onça comendo veado ou capivara: secundária\nonça comendo jacaré: terciária ou mais",
      "porque": "O predador fica um nível acima da presa.",
      "tipo": "calcular"
     },
     {
      "faz": "Elimine as erradas",
-     "conta": "A e B: primária | C: secundária com jacaré | E: terciária com capivara",
+     "conta": "alternativas A e B: primária, impossível, a onça não come planta\nalternativa C: secundária com jacaré, errado, sobe para terciária\nalternativa E: terciária com capivara, errado, é secundária",
      "porque": "A onça nunca é primária; com jacaré ela sobe; com capivara é secundária.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "secundária com veado ou capivara → alternativa D",
-     "porque": "É a única ordem correta para as presas citadas.",
+     "conta": "secundária com veado ou capivara",
+     "porque": "É a única ordem correta para as presas citadas: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -597,7 +597,9 @@
    "antes": {
     "texto": "Vacina é preventiva: prepara o sistema imune antes do contato com o agente. A febre amarela é causada por um vírus transmitido por mosquitos. A peste negra (peste bubônica) é causada pela bactéria Yersinia pestis, transmitida pela picada de pulgas de roedores. Logo, as duas vacinas previnem, a primeira uma virose e a segunda uma bacteriose.",
     "formulas": [
-     "vacina → prevenção | febre amarela → vírus | peste → bactéria"
+     "vacina: prevenção",
+     "febre amarela: vírus",
+     "peste negra: bactéria"
     ],
     "simbolos": [
      [
@@ -617,21 +619,21 @@
    "pista": "Vacina serve para prevenir ou para tratar? E qual agente causa cada doença?",
    "passos": [
     {
-     "faz": "Ache a função",
-     "conta": "vacina → prevenção",
-     "porque": "Cai C e E, que falam em tratamento.",
-     "tipo": "comparar"
+     "faz": "Ache a função da vacina",
+     "conta": "vacina: prepara o sistema imune antes da infecção\nserve para prevenir, não para tratar",
+     "porque": "As alternativas que falam em tratamento caem.",
+     "tipo": "eliminar"
     },
     {
-     "faz": "Ache os agentes",
-     "conta": "febre amarela → vírus | peste negra → bactéria",
-     "porque": "Nenhuma é protozoose.",
+     "faz": "Ache o agente de cada doença",
+     "conta": "febre amarela: vírus, transmitido por mosquito\npeste negra: bactéria Yersinia pestis, transmitida por pulga de rato",
+     "porque": "Nenhuma das duas é causada por protozoário.",
      "tipo": "localizar"
     },
     {
-     "faz": "Conclua",
-     "conta": "prevenção de virose e de bacteriose → alternativa A",
-     "porque": "É a ordem pedida.",
+     "faz": "Conclua na ordem pedida",
+     "conta": "febre amarela: prevenção de doença viral\npeste negra: prevenção de doença bacteriana\nAlternativa A",
+     "porque": "A ordem segue o “respectivamente” do comando: primeiro a febre amarela, depois a peste.",
      "tipo": "concluir"
     }
    ],
@@ -643,7 +645,7 @@
     "D": "A primeira parte está certa, mas a peste negra é causada por uma bactéria, não por um protozoário.",
     "E": "Vacinas previnem, não tratam; e a febre amarela é viral, não protozoose."
    },
-   "armadilha": "Achar que vacina é tratamento.",
+   "armadilha": "Marcar a alternativa B, invertendo a ordem do “respectivamente”: ela põe a febre amarela como bacteriana e a peste como viral.",
    "alerta": "",
    "essencial": {
     "pede": "O tipo de doença prevenida por cada vacina.",

@@ -634,9 +634,9 @@
    "antes": {
     "texto": "A tabela dá duas proteções por cidade: saneamento (esgoto e água tratada) e vacinação completa. Cada doença da resposta tem de bater com a proteção que falta. Doença transmitida por água ou alimento contaminado com fezes sobe onde falta saneamento; doença que tem vacina sobe onde a cobertura vacinal é baixa. Monte a ficha de cada cidade antes de olhar as alternativas.",
     "formulas": [
-     "saneamento baixo → sobem as doenças de água e alimento contaminados (fecal-oral)",
-     "vacinação baixa → sobem as doenças que têm vacina",
-     "doença com as duas vias → sobe onde faltam as duas"
+     "saneamento baixo: sobem as doenças de água e alimento contaminados com fezes (fecal-oral)",
+     "vacinação baixa: sobem as doenças que têm vacina",
+     "doença com as duas vias: sobe onde faltam as duas proteções"
     ],
     "simbolos": [
      [
@@ -665,31 +665,31 @@
    "passos": [
     {
      "faz": "Monte a ficha de cada cidade",
-     "conta": "I: saneamento 89% | vacina 19% → falta vacina; II: 12% | 13% → faltam os dois; III: 98% | 15% → falta vacina; IV: 10% | 90% → falta saneamento",
+     "conta": "cidade I: saneamento 89%, vacina 19%: falta vacina\ncidade II: saneamento 12%, vacina 13%: faltam os dois\ncidade III: saneamento 98%, vacina 15%: falta vacina\ncidade IV: saneamento 10%, vacina 90%: falta saneamento",
      "porque": "O risco aumentado aparece onde falta a proteção que corta a via de transmissão da doença.",
      "tipo": "localizar"
     },
     {
-     "faz": "Classifique as doenças da alternativa E",
-     "conta": "tuberculose → vacina BCG | poliomielite → vacina + via fecal-oral | hepatite B → vacina | amebíase → água e alimento, sem vacina",
-     "porque": "Tuberculose e hepatite B são evitadas por vacina e não dependem de esgoto; a poliomielite tem vacina e também passa por água e alimento com fezes; a amebíase não tem vacina e depende só do saneamento.",
+     "faz": "Classifique as doenças pela proteção",
+     "conta": "tuberculose: vacina BCG\nhepatite B: vacina\npoliomielite: vacina e saneamento\namebíase: só saneamento, não tem vacina",
+     "porque": "Tuberculose e hepatite B não dependem de esgoto. A pólio tem vacina e também passa por água com fezes. A amebíase não tem vacina.",
      "tipo": "comparar"
     },
     {
      "faz": "Case cada doença com a cidade",
-     "conta": "I ↔ tuberculose | II ↔ poliomielite | III ↔ hepatite B | IV ↔ amebíase",
-     "porque": "I e III têm bom saneamento e vacina baixa: doenças imunopreveníveis. II não tem nenhuma das proteções: a pólio, que depende das duas. IV tem vacina alta e esgoto ruim: a doença de água contaminada sem vacina.",
+     "conta": "cidade I: tuberculose\ncidade II: poliomielite\ncidade III: hepatite B\ncidade IV: amebíase",
+     "porque": "I e III têm saneamento bom e vacina baixa: doenças que a vacina evita. II não tem nenhuma das proteções: a pólio, que depende das duas. IV tem vacina alta e esgoto ruim: a doença de água contaminada sem vacina.",
      "tipo": "comparar"
     },
     {
      "faz": "Descarte as outras linhas pela cidade que falha",
-     "conta": "A: III amebíase com 98% de saneamento | B: IV tuberculose com 90% vacinados | C: III cólera com 98% de saneamento | D: IV COVID com 90% vacinados",
-     "porque": "Basta uma cidade errada para derrubar a linha inteira.",
+     "conta": "amebíase ou cólera na cidade III: 98% de saneamento\ntuberculose ou COVID na cidade IV: 90% vacinados",
+     "porque": "Basta uma cidade errada para derrubar a linha inteira da tabela.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "tuberculose, poliomielite, hepatite B, amebíase → E",
+     "faz": "Conclua",
+     "conta": "tuberculose, poliomielite, hepatite B, amebíase\nAlternativa E",
      "porque": "É a única linha em que as quatro doenças casam com a proteção que falta em cada cidade.",
      "tipo": "concluir"
     }
@@ -702,11 +702,11 @@
     "C": "Põe cólera na cidade III, que tem 98% de saneamento. A cólera se transmite por água e alimento contaminados e sobe onde falta saneamento.",
     "D": "Põe COVID na cidade IV, onde 90% estão vacinados. A COVID tem vacina, então o risco maior estaria nas cidades de vacina baixa."
    },
-   "armadilha": "Olhar só uma coluna da tabela: a cidade II pede uma doença que dependa das duas proteções, e a IV pede uma que não tenha vacina.",
+   "armadilha": "Marcar a alternativa C, que acerta as cidades I, II e IV, sem conferir a III: a cólera depende de água contaminada, e a cidade III tem 98% de saneamento.",
    "alerta": "",
    "essencial": {
     "pede": "a doença de risco aumentado em cada cidade, conforme o saneamento e a cobertura vacinal",
-    "chave": "vacina baixa → tuberculose e hepatite B; os dois baixos → poliomielite; só saneamento baixo → amebíase",
+    "chave": "vacina baixa: tuberculose e hepatite B; os dois baixos: poliomielite; só saneamento baixo: amebíase",
     "cuidado": "uma cidade errada derruba a linha inteira; confira as quatro"
    }
   },
@@ -746,10 +746,10 @@
    "antes": {
     "texto": "Ecossistema é o conjunto dos seres vivos (componentes bióticos) com o ambiente físico (abióticos: solo, água, luz) interagindo. O jardim de chuva tem plantas, animais, decompositores, solo e água da chuva trocando matéria e energia. As outras alternativas trazem, cada uma, um erro de conceito: nível trófico, tipo de raiz, papel da folha ou quem decompõe.",
     "formulas": [
-     "ecossistema = bióticos + abióticos interagindo",
+     "ecossistema: seres vivos (bióticos) e ambiente físico (abióticos) interagindo",
      "planta → herbívoro (consumidor primário) → predador (consumidor secundário)",
-     "monocotiledônea: raiz fasciculada | dicotiledônea: raiz pivotante",
-     "decompositor: matéria orgânica → nutrientes minerais (moléculas simples)"
+     "monocotiledônea: raiz fasciculada",
+     "dicotiledônea: raiz pivotante"
     ],
     "simbolos": [
      [
@@ -782,36 +782,36 @@
      ]
     ]
    },
-   "pista": "Cada alternativa errada tem uma palavra que trai um conceito. Procure-a em B, C, D e E antes de decidir sobre A.",
+   "pista": "Teste o conceito de cada afirmação: o que define um ecossistema, quantos níveis tem uma teia com herbívoros e predadores, que raiz tem cada grupo de planta, o que a folha grande faz com a água e quem faz a decomposição.",
    "passos": [
     {
      "faz": "Confira se o jardim é um ecossistema",
-     "conta": "plantas + animais + decompositores ⇄ solo + água + luz → ecossistema",
+     "conta": "seres vivos: plantas, animais, decompositores\nambiente físico: solo, água, luz\nos dois trocando matéria e energia: ecossistema",
      "porque": "Há seres vivos interagindo entre si e com o solo poroso, a chuva e a luz, com ciclagem de matéria; é isso que define ecossistema, em qualquer escala.",
      "tipo": "localizar"
     },
     {
-     "faz": "Monte a cadeia da figura e teste B",
-     "conta": "plantas → gafanhoto, borboleta (consumidores primários) → sapo; ave, se comer insetos (consumidores secundários)",
+     "faz": "Teste a alternativa B pela cadeia",
+     "conta": "plantas → gafanhoto ou borboleta → sapo\ngafanhoto e borboleta: consumidores primários\nsapo: consumidor secundário\nteia: pelo menos 3 níveis",
      "porque": "Gafanhoto e borboleta se alimentam de plantas, então são consumidores primários. O sapo come insetos e é secundário; a ave da figura é secundária se comer insetos e primária se comer sementes. Não existe consumidor secundário sem consumidor primário, e a teia tem pelo menos três níveis.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste C e D pela planta",
-     "conta": "C: monocotiledônea → raiz fasciculada, não pivotante | D: folha grande → mais transpiração",
-     "porque": "Raiz pivotante é das dicotiledôneas; as monocotiledôneas têm raiz fasciculada. Folha com grande superfície transpira mais, o que aumenta a evapotranspiração e ajuda o jardim a se livrar da água.",
+     "faz": "Teste as alternativas C e D",
+     "conta": "alternativa C: monocotiledônea tem raiz fasciculada, não pivotante\nalternativa D: folha grande transpira mais",
+     "porque": "Raiz pivotante é das dicotiledôneas; as monocotiledôneas (plantas com um só cotilédone, a folha do embrião, como capins) têm raiz fasciculada. Folha com grande superfície transpira mais, o que aumenta a evapotranspiração e ajuda o jardim a se livrar da água.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste E pela decomposição",
-     "conta": "detritos → decompositores (fungos e bactérias saprófagos) → nutrientes minerais simples",
+     "faz": "Teste a alternativa E",
+     "conta": "decompositores: fungos e bactérias saprófagos\ndetritos → nutrientes minerais simples",
      "porque": "Quem decompõe são os decompositores, que se alimentam de matéria morta, não parasitas, que vivem às custas de um hospedeiro vivo. E o fim da decomposição são moléculas simples, inorgânicas, não orgânicas complexas.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "ecossistema → A",
-     "porque": "Só a A descreve o jardim sem erro de conceito.",
+     "conta": "jardim de chuva: ecossistema",
+     "porque": "Só a alternativa A descreve o jardim sem erro de conceito.",
      "tipo": "concluir"
     }
    ],

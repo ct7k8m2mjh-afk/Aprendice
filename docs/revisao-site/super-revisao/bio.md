@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B08.5 (corretores), B08.6 (lotes 1-2 com o leigo; 3-5 a fazer) e B08.7 em diante (B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: crítico de tela do B08 e do B09; B11.1 (professor), B11.2 (lotes prontos); críticos de tela B08 e B09 rodando; crítico de tela B10 (tema B10 inteiro feito; B10.5 feito; B10.4 feito; B10.3 feito; B10.2 feito; B10.1 feito; tema B09 inteiro feito; B09.5 feito; B09.4 feito; B09.3 feito; B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -57,6 +57,22 @@ CONTINUAR DE: B08.5 (corretores), B08.6 (lotes 1-2 com o leigo; 3-5 a fazer) e B
 | B08.2 | 15 | 1 | 66 (+ ajustes do professor novo) | 4/76 | — | 1 / 14 (P1ae149c6, P03c11021, Pdb3a1e4e, Pb79fc4ec só na prova sonnet: leigo-limite) |
 | B08.3 | 18 | 2 | 117 (+ ajustes do professor novo) | 0/55 | — | 13 / 5 |
 | B08.4 | 23 | 2 | 142 (+ ajustes do professor novo) | 3/113 | — | 2 / 21 (P840795d8 só na prova sonnet: leigo-limite) |
+| B08.5 | 58 | 4 | 139 (+ ajustes do professor novo) | 6/265 | — | 22 / 36 |
+| B08.6 | 69 | 5 | 368 (+ ajustes do professor novo) | 0/340 | Pd884733a (atenuado × inativado; coordenação) | 45 / 23 (+1 sem acerto: Pd884733a, polêmica) |
+| B08.7 | 89 | 6 | 682 (+ ajustes do professor novo) | 0/622 | — | 82 / 7 |
+| B08.8 | 5 | 1 | 16 (+ ajuste do professor novo) | 0/39 | — | 5 / 0 |
+| B09.1 | 47 | 3 | 136 (+ ajustes do professor novo) | 0/273 | — | 43 / 4 |
+| B09.2 | 26 | 2 | 85 (+ ajustes do professor novo) | 2/174 | P184eee96 (afirmação V discutível; coordenação) | 25 / 1 |
+| B09.3 | 83 | 6 | 357 (+ ajustes do professor novo) | 1/627 | — | 76 / 6 (+1 sem acerto: P335d76ba, imprecisão da banca) |
+| B09.4 | 100 | 7 | 322 (+ ajustes do professor novo) | 2/531 | Pe6efc90d (leitura da banca defensável; alerta) | 91 / 9 |
+| B09.5 | 44 | 3 | 297 (+ ajustes do professor novo) | 0/237 | — | 42 / 2 |
+| B09.6 | 121 | 8 | 822 (+ ajustes do professor novo) | 5/735 | — | 115 / 6 |
+| B09.7 | 8 | 1 | 62 | 0/53 | — | 8 / 0 |
+| B10.1 | 51 | 4 | 434 (+ ajustes do professor novo) | 1/317 | — | 48 / 3 |
+| B10.2 | 34 | 3 | 284 (+ ajustes do professor novo) | 1/280 | — | 33 / 1 |
+| B10.3 | 37 | 3 | 148 (+ ajustes do professor novo) | 1/85 | — | 36 / 1 |
+| B10.4 | 28 | 3 | 133 | 1/56 | — | 26 / 2 |
+| B10.5 | 73 | 6 | 370 (+ ajustes do professor novo) | 5/306 | — | 71 / 2 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
@@ -99,6 +115,12 @@ CONTINUAR DE: B08.5 (corretores), B08.6 (lotes 1-2 com o leigo; 3-5 a fazer) e B
 ## Texto da questão para a coordenação (DADO)
 - Máscara do leigo (03/12, SR-2): o leigo.py ainda deixava ver letras de alternativas em listas de eliminação ("A: ...", "B e C: ..." quando o enunciado tinha "figura B"; "Cai C.", "Caem B e E", "Na D,", "D diz:"). Corrigido (commits de 03/12 no leigo.py), sem esconder letras que o enunciado usa como nome (paciente A, figura B). Refação de B01–B07: 65 questões aprovadas tinham alguma letra que agora se esconde; nas 18 em que aparecia a letra certa ou quase todas as erradas, o leigo refez com a máscara nova: 10 passaram direto, 8 falharam e foram corrigidas; depois da correção passaram Pf3bb5f6b, P3d2b84a9, P0baf0426, Pbf45e8a6 e Pa0fef3c0 (estas duas usavam a mesma letra para paciente/figura e alternativa: agora "paciente A", "figura B" e "alternativa X" por extenso); Pc5d409aa, P1c0d2fa2 e P9411e9c4 só na prova sonnet (leigo-limite). As outras 47 mostravam só uma ou duas letras erradas e não foram refeitas. Segunda leva (máscara de "A errada", "D é a correta", "é a C"): 7 questões refeitas; 3 passaram direto (P58a41642, Pccdd42d5, Pddd616b8); Pf820a8e1 continua leigo-limite (prova sonnet); Pd2b12c61 (ler o heredograma) e P3065760a (excreta, CO₂) corrigidas e aprovadas pelo leigo; P7dab3d4c corrigida (pais de F2.A e F2.B) e só na prova sonnet (leigo-limite). Refação encerrada.
 - Crítico de tela do B07 (03/12): 9 questões em 390 e 1280, claro e escuro, sem erro de console nem rolagem lateral; animações completas. Corrigido: Pbf45e8a6 escrevia "VEF1/CVF" com barra na linha (agora "razão entre VEF1 e CVF"). Para a coordenação: o rodapé "Fonte" da questão (.q-pf-t) tem scrollWidth > clientWidth em todas as questões (texto longo cortado com reticências, ex.: "© Vunesp · UEA 2027 · Conhecimentos Espe..."): confirmar se o corte com reticências é o desejado. A tela Revisão tem a arte dos cartões passando da borda sem rolagem lateral (decorativo; sem problema visível).
+- Pe6efc90d (B09.4, URCA 2026 q55, gabarito C): o professor marcou D (o gráfico lembra exclusão competitiva); a leitura da banca é defensável e o alerta explica. Não foi possível conferir o gabarito definitivo (urca.br bloqueado na rede da sessão). Coordenação confere.
+- P335d76ba (B09.3, UECE 2023.1 q61, gabarito C): "as bactérias fixadoras transformam o nitrogênio atmosférico em amônia e nitrato" é impreciso (o nitrato vem da nitrificação). A resolução e o alerta explicam; a C é a única que não troca o nome das etapas. O aluno leigo (tentativa 2) registrou falha porque a C só se sustenta como "melhor resposta": sem acerto limpo por imprecisão da banca (coordenação).
+- P184eee96 (B09.2, Unitins 2025/1 q9, gabarito definitivo C): a afirmação V ("pequena fração perdida como calor na respiração") é discutível para a Floresta Amazônica do enunciado (a respiração das plantas gasta mais da metade). Não achamos errata nem anulação. A resolução chega à C eliminando I e IV (as únicas falsas sem discussão) e o alerta explica a V; gabarito mantido. Coordenação decide se vale aviso de polêmica.
+- Pd884733a (B08.6): o gabarito oficial (alternativa A) chama a vacina da gripe de "vírus atenuado"; a vacina usada no Brasil é de vírus inativado (a atenuada, em spray nasal, existe em outros países). Gabarito mantido; a resolução e o alerta explicam (coordenação decide se vale aviso de polêmica). O aluno leigo (sonnet, tentativa 2) chegou à A, mas registrou falha porque a resolução manda marcar "atenuado" sabendo que a vacina brasileira é inativada: sem acerto limpo por causa da polêmica, como a Pde86fe80.
+- DADO P22ce6376 (B08.6): o comando da questão cita um "gráfico" que não está no print nem na prova; a resolução não inventa o gráfico e o alerta registra a falta (coordenação).
+- P054601b (B10.4, Fatec 2020): os textos I e II estão colados na alternativa E (erro de transcrição apontado pelo professor; ver trabalho/bio-B10.4-*.professor.json). Conferir a camada de texto da prova (dado; coordenação).
 - P9d249c5f (B08.1): o texto das alternativas no site está corrompido ("IL, IIev."); no print: A) I, II e V; B) III, IV e V; C) II, III, IV e V; D) I, III e V; E) I, II e IV. Conferir a camada de texto da prova (dado; coordenação).
 - P410fee23 (B07.2): alternativa D traz um "28" a conferir com a prova (ver trabalho/bio-B07.2-2.rejeitados.json).
 - DADO P40d9ac92 (B06.4): "f" solto no fim da alternativa D ("…genótipo Aa f"); pelo print termina em "Aa".

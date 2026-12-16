@@ -12,7 +12,10 @@
    "antes": {
     "texto": "O esquema separa as doenças por quem mantém o agente. No ciclo 1 ele passa de pessoa a pessoa, sem vetor (gripe, por gotículas). No ciclo 2, passa entre pessoas por um vetor (malária, pelo Anopheles). No ciclo 3, circula entre animais e chega ao ser humano sem vetor (raiva, pela mordida de um animal). No ciclo 4, circula entre animais por um vetor e chega ao ser humano (febre amarela silvestre: macacos e mosquitos da mata).",
     "formulas": [
-     "1: gripe | 2: malária | 3: raiva | 4: febre amarela"
+     "ciclo 1: pessoa a pessoa, sem vetor",
+     "ciclo 2: pessoa a pessoa, por um vetor",
+     "ciclo 3: de animais para humanos, sem vetor",
+     "ciclo 4: entre animais, por um vetor, chegando a humanos"
     ],
     "simbolos": [
      [
@@ -33,38 +36,38 @@
    "passos": [
     {
      "faz": "Ache os ciclos sem vetor",
-     "conta": "1: humano-humano → gripe | 3: animal-animal → humano → raiva",
-     "porque": "Gripe por gotículas; raiva por mordida.",
+     "conta": "ciclo 1, de humano para humano: gripe, por gotículas\nciclo 3, de animal para humano: raiva, pela mordida",
+     "porque": "Nesses dois o agente passa direto, sem inseto no meio.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache os ciclos com vetor",
-     "conta": "2: humano-vetor-humano → malária | 4: animal-vetor-animal → humano → febre amarela",
-     "porque": "Anopheles e mosquitos da mata.",
+     "conta": "ciclo 2, humano, vetor, humano: malária, pelo mosquito Anopheles\nciclo 4, animal, vetor, animal: febre amarela silvestre, entre macacos e mosquitos da mata",
+     "porque": "Nos dois, um inseto leva o agente de um hospedeiro a outro.",
      "tipo": "localizar"
     },
     {
-     "faz": "Elimine as outras",
-     "conta": "A: amebíase não tem vetor | B: ancilostomose não tem vetor | C: AIDS não vem de ciclo animal | D: tuberculose passa entre humanos",
-     "porque": "Cada uma erra um ciclo.",
+     "faz": "Elimine as listas com doença no ciclo errado",
+     "conta": "amebíase e ancilostomose: sem vetor (água e solo)\nAIDS: não é mantida em animais\ntuberculose: passa entre humanos, sem animal",
+     "porque": "Cada uma dessas listas põe pelo menos uma doença num ciclo que ela não segue.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "alternativa E",
-     "porque": "Gripe, malária, raiva e febre amarela.",
+     "conta": "gripe, malária, raiva e febre amarela\nAlternativa E",
+     "porque": "É a única lista em que as quatro doenças seguem os ciclos 1, 2, 3 e 4, nessa ordem.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — gripe, malária, raiva e febre amarela.",
-   "checagem": "Pelo ciclo 3: a raiva é mantida entre morcegos, cães e outros mamíferos e passa ao ser humano pela mordida, sem vetor. Das alternativas, só a E põe no ciclo 3 uma doença mantida em animais e transmitida diretamente.",
+   "checagem": "Pelo ciclo 3: a raiva é mantida entre morcegos, cães e outros mamíferos e passa ao ser humano pela mordida, sem vetor. Das alternativas, só a alternativa E põe no ciclo 3 uma doença mantida em animais e transmitida diretamente.",
    "erradas": {
     "A": "Pneumonia pode passar entre humanos, mas a amebíase não tem vetor (vem de cistos na água) e o zika circula entre humanos pelo Aedes, não só entre animais.",
     "B": "Sífilis cabe no ciclo 1, mas a ancilostomose não tem vetor, e a teníase depende do ser humano, que elimina os ovos.",
     "C": "A esquistossomose não passa diretamente de pessoa a pessoa, a ascaridíase não tem vetor e a AIDS não é mantida em animais.",
     "D": "A peste circula entre roedores e pulgas, e não entre humanos por um vetor (ciclo 2); e a tuberculose passa entre humanos, não é mantida em animais (ciclo 3)."
    },
-   "armadilha": "Pôr num ciclo com vetor uma doença transmitida por água ou solo.",
+   "armadilha": "Marcar a alternativa A, que põe a amebíase no ciclo 2, com vetor: a amebíase passa por cistos na água, sem inseto.",
    "alerta": "A febre amarela tem também um ciclo urbano, entre humanos pelo Aedes; o ciclo 4 representa o ciclo silvestre, entre macacos e mosquitos da mata.",
    "essencial": {
     "pede": "Os exemplos de doenças de cada ciclo.",
