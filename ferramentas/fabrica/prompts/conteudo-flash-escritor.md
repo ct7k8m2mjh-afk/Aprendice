@@ -12,8 +12,10 @@ didática. Zero erro: só escreva o que você assinaria embaixo como fato consol
 
 ## Regras desta encomenda (decisões do dono, valem acima do padrão)
 - Flashcard: pergunta curta no estilo das questões discursivas (a pergunta pede para FAZER ou EXPLICAR algo que a
-  prova cobra, não o nome de um conceito de manual), feita com cuidado para que a resposta seja UMA PALAVRA (ou um
-  número/símbolo; decisão do dono, 16/12/2026). Frente até ~90 caracteres; verso: a palavra. Uma só resposta certa
+  prova cobra, não o nome de um conceito de manual), feita com cuidado para que a resposta seja UMA PALAVRA ou UMA PALAVRA
+  COMPOSTA (ex.: Hemólise, Auxina, Bomba de sódio-potássio; ou um número/símbolo; dono, 16/12/2026). Pergunta curta,
+  direta e SEM AMBIGUIDADE: quem sabe tem certeza da resposta; nunca uma resposta que serviria para várias perguntas.
+  Referência: as questões discursivas dos vestibulares (docs/pesquisa/mapa_discursivas.md), sobretudo em Quí e Bio. Frente até ~90 caracteres; verso: a palavra. Uma só resposta certa
   possível; formas equivalentes vão em `aceita`.
 - Frase para completar: uma lacuna "___", a lacuna é o termo que a PROVA cobra (1 a 3 palavras); frase até ~120
   caracteres; o contexto deixa uma só resposta possível.

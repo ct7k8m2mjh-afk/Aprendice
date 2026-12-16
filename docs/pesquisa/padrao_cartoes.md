@@ -7,7 +7,7 @@
 
 ## Regras de forma
 1. Frente: uma pergunta, uma ideia. Até ~90 caracteres. Em Português, quando a pergunta cita uma frase curta de exemplo, até ~150 caracteres no total.
-2. Verso: a resposta em UMA PALAVRA (ou um número/símbolo; decisão do dono, 16/12/2026). A pergunta é escrita com cuidado para que a resposta caiba numa palavra só.
+2. Verso: a resposta em UMA PALAVRA ou UMA PALAVRA COMPOSTA (ex.: Hemólise, Auxina, Bomba de sódio-potássio; ou um número/símbolo; decisão do dono, 16/12/2026). A pergunta é curta, direta e sem ambiguidade: quem sabe tem certeza da resposta, e a resposta não se encaixa em várias perguntas. Referência: as discursivas dos vestibulares, principalmente em Química e Biologia.
 3. Pergunta aberta (não sim/não), precisa: só uma resposta certa possível.
 4. "Por quê/Como" só quando a resposta é um mecanismo exato (Matuschak: "focused, precise, consistent, tractable, effortful").
 5. Nada de enunciado de prova copiado ou parafraseado de perto. Frases de exemplo em Português são autorais (marcar no campo "exemplo_autoral": true) e corretas pela norma.
