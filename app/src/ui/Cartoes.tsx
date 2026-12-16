@@ -326,7 +326,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0 }
 
   return (
     <div className={'fcard-area' + (saindo ? ' fcard-saindo' : '')}>
-      <div className="fcard-mesa">
+      <div className={'fcard-mesa' + (proximos.length ? '' : ' fcard-sem-pilha')}>
         <article ref={art} aria-labelledby={'fcard-p-' + c.id}
           className={'fcard' + (fase === 'verso' ? ' fcard-corr fcard-v' + v : ' fcard-frente') + (saindo ? ' fcard-sai' : chegada === 'sobe' ? ' fcard-sobe' : '')}
           onAnimationEnd={(e) => { if (saindo && e.target === e.currentTarget) nota1(); }}>

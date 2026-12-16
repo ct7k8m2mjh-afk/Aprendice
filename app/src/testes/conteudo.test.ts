@@ -44,7 +44,20 @@ describe.skipIf(!temConteudo)('conteúdo convertido', () => {
         for (const q of banco) { expect(prints.has(q.id), `print de ${q.id}`).toBe(true); expect(res[q.id], `resolução de ${q.id}`).toBeTruthy(); }
       });
       it('flashcards, frases e teoria preservados com os mesmos ids', () => {
-        expect(materia.flash.map((c: { id: string }) => c.id)).toEqual(orig.flash.map((c: { id: string }) => c.id));
+        // flashcard de uma palavra (dono, 16/12/2026): com o conjunto de uma palavra da matéria, ele entra no lugar dos
+        // cartões antigos (que ficam no protótipo), com ids novos que não reaproveitam nenhum id antigo (princípio 7)
+        const umaPalavra = join(RAIZ, 'conteudo-fonte', 'flash-uma-palavra', m + '.json');
+        if (existsSync(umaPalavra)) {
+          const novos = (ler(umaPalavra) as { id: string }[]).map((c) => c.id);
+          expect(materia.flashUmaPalavra).toBe(true);
+          expect(materia.flash.map((c: { id: string }) => c.id)).toEqual(novos);
+          expect(materia.flashImg).toEqual([]);
+          const antigos = new Set([...orig.flash, ...(orig.flash_img || []), ...orig.essencial.completar].map((c: { id: string }) => c.id));
+          expect(novos.filter((id) => antigos.has(id))).toEqual([]);
+        } else {
+          expect(materia.flashUmaPalavra).toBe(false);
+          expect(materia.flash.map((c: { id: string }) => c.id)).toEqual(orig.flash.map((c: { id: string }) => c.id));
+        }
         expect(materia.essencial.completar.map((c: { id: string }) => c.id)).toEqual(orig.essencial.completar.map((c: { id: string }) => c.id));
         expect(materia.modulos.length).toBe(Object.keys(orig.teoria).length);
       });
