@@ -1079,8 +1079,8 @@
    "antes": {
     "texto": "O esquema é um circuito: o vapor sai pelo caminho dos espaços de ar e estômatos (reia e rest em série) ou pela cutícula (rcut), em paralelo; depois os dois caminhos passam juntos por rcl, em série. Resistência total maior significa menos transpiração. A condutância é 1/R.",
     "formulas": [
-     "série: R = R1 + R2",
-     "paralelo: R = (R1 · R2)/(R1 + R2)",
+     "em série: R = R1 + R2",
+     "em paralelo: 1/R = 1/R1 + 1/R2",
      "condutância: g = 1/R"
     ],
     "simbolos": [
@@ -1101,12 +1101,12 @@
       "resistência da camada de ar junto à folha"
      ],
      [
-      "condutância",
+      "condutância (g)",
       "facilidade de passagem do vapor: o inverso da resistência"
      ],
      [
-      "s/m",
-      "segundos por metro, unidade da resistência; a condutância sai em m/s"
+      "segundos por metro",
+      "unidade da resistência; a condutância sai em metros por segundo"
      ]
     ]
    },
@@ -1114,41 +1114,47 @@
    "passos": [
     {
      "faz": "Some o ramo dos estômatos",
-     "conta": "espécie 1: 10 + 30 = 40 | espécie 2: 30 + 10 = 40",
-     "porque": "reia e rest estão no mesmo caminho, um depois do outro: em série, soma-se.",
+     "conta": "espécie 1: 10 + 30 = 40\nespécie 2: 30 + 10 = 40",
+     "porque": "No esquema, reia e rest estão no mesmo fio, um depois do outro (em série): o vapor passa pelas duas, e as resistências se somam.",
      "tipo": "calcular"
     },
     {
      "faz": "Combine com a cutícula em paralelo",
-     "conta": "espécie 1: (40 · 120)/(40 + 120) = 4800/160 = 30 | espécie 2: (40 · 280)/(40 + 280) = 11200/320 = 35",
-     "porque": "O vapor pode sair pelos estômatos ou pela cutícula: são caminhos alternativos, em paralelo.",
+     "conta": "espécie 1: 1/R = 1/40 + 1/120 = 4/120 = 1/30\nR = 30\nespécie 2: 1/R = 1/40 + 1/280 = 8/280 = 1/35\nR = 35",
+     "porque": "A cutícula (rcut) é um segundo fio ligado nas mesmas pontas: o vapor sai por um caminho ou pelo outro (em paralelo). Com dois caminhos abertos, as facilidades de passagem se somam; a facilidade é a condutância, o inverso da resistência (1/R). Some os inversos e inverta de volta.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a camada de ar",
-     "conta": "espécie 1: 30 + 50 = 80 s/m | espécie 2: 35 + 15 = 50 s/m",
+     "conta": "espécie 1: 30 + 50 = 80 segundos por metro\nespécie 2: 35 + 15 = 50 segundos por metro",
      "porque": "Todo o vapor ainda passa pela camada de ar junto à folha: rcl entra em série.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escolha a espécie e inverta",
-     "conta": "80 > 50 → espécie 1 | g = 1/80 = 0,0125 = 125 · 10⁻⁴ m/s",
-     "porque": "Mais resistência total, menos transpiração: é a espécie 1. A condutância é o inverso da resistência total dela.",
+     "faz": "Escolha a espécie que transpira menos",
+     "conta": "80 é maior que 50: espécie 1",
+     "porque": "Mais resistência total é mais dificuldade para o vapor sair, ou seja, menos transpiração.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Inverta a resistência total",
+     "conta": "g = 1/80 = 0,0125\n0,0125 = 125 × 10⁻⁴ metros por segundo",
+     "porque": "A condutância (g) é o inverso da resistência, como diz o enunciado. Na potência de 10 das alternativas, fica 125 × 10⁻⁴: alternativa B.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — espécie 1; 125 × 10⁻⁴ m/s.",
-   "checagem": "Confira pela condutância do paralelo: 1/40 + 1/120 = 4/120 = 1/30, então o paralelo dá 30 s/m, e 30 + 50 = 80. Na espécie 2, a condutância total 1/50 = 200 × 10⁻⁴ m/s é maior, confirmando que ela transpira mais.",
+   "resposta": "Alternativa B — espécie 1; 125 × 10⁻⁴ metros por segundo.",
+   "checagem": "Confira o paralelo pela regra do produto sobre a soma: (40 × 120)/(40 + 120) = 4800/160 = 30, e 30 + 50 = 80. Na espécie 2, a condutância total 1/50 = 200 × 10⁻⁴ metros por segundo é maior, confirmando que ela transpira mais.",
    "erradas": {
-    "A": "A sai de somar tudo em série: 10 + 30 + 120 + 50 = 210 s/m e 1/210 ≈ 48 × 10⁻⁴ m/s; ignorou o paralelo da cutícula.",
-    "C": "C sai de somar tudo em série na espécie 2: 30 + 10 + 280 + 15 = 335 s/m e 1/335 ≈ 30 × 10⁻⁴ m/s; além do erro do circuito, escolheu a espécie errada.",
-    "D": "D sai da conta certa da espécie 2: 1/50 = 200 × 10⁻⁴ m/s; mas essa é a espécie com menor resistência, ou seja, a que mais transpira."
+    "A": "Sai de somar tudo em série: 10 + 30 + 120 + 50 = 210 segundos por metro, e 1/210 ≈ 48 × 10⁻⁴ metros por segundo; ignorou que a cutícula é um caminho paralelo.",
+    "C": "Sai de somar tudo em série na espécie 2: 30 + 10 + 280 + 15 = 335 segundos por metro, e 1/335 ≈ 30 × 10⁻⁴ metros por segundo; além do erro no circuito, essa é a espécie que transpira mais.",
+    "D": "Sai da conta certa da espécie 2: 1/50 = 200 × 10⁻⁴ metros por segundo; mas é a espécie de menor resistência, a que mais transpira."
    },
-   "armadilha": "Somar as quatro resistências em série: a cutícula é um caminho paralelo ao dos estômatos.",
+   "armadilha": "Somar as quatro resistências em série e marcar a alternativa A; a cutícula é um caminho paralelo ao dos estômatos.",
    "alerta": "",
    "essencial": {
     "pede": "A espécie que transpira menos e a condutância total dela.",
-    "chave": "reia + rest em série, em paralelo com rcut, e tudo em série com rcl; mais resistência, menos transpiração.",
+    "chave": "reia e rest em série, em paralelo com rcut, e tudo em série com rcl; mais resistência, menos transpiração.",
     "cuidado": "Inverter a resistência total só no fim; condutância maior é transpiração maior."
    }
   },
@@ -1161,22 +1167,26 @@
   "quadro": [
    {
     "linha": "Ra = 10 + 30 = 40",
-    "nota": "espécie 1: estômatos em série"
+    "nota": "espécie 1: espaços de ar e estômatos em série"
    },
    {
-    "linha": "Rp = (40 · 120)/(40 + 120) = 30",
-    "nota": "paralelo com a cutícula"
+    "linha": "1/Rp = 1/40 + 1/120 = 1/30",
+    "nota": "paralelo com a cutícula: condutâncias somam"
    },
    {
-    "linha": "R = 30 + 50 = 80 s/m",
+    "linha": "Rp = 30",
+    "nota": "inverte de volta"
+   },
+   {
+    "linha": "R = 30 + 50 = 80 segundos por metro",
     "nota": "soma a camada de ar"
    },
    {
-    "linha": "g = 1/80 = 125 · 10⁻⁴ m/s",
+    "linha": "g = 1/80 = 125 × 10⁻⁴ metros por segundo",
     "nota": "condutância é o inverso"
    },
    {
-    "linha": "espécie 2: R = 35 + 15 = 50 s/m",
+    "linha": "espécie 2: R = 35 + 15 = 50 segundos por metro",
     "nota": "menos resistência: transpira mais"
    }
   ],
