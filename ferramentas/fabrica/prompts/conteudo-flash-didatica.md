@@ -10,6 +10,7 @@ resposta; se achar um erro de fato, NÃO corrija: registre em `alerta_fato` (a l
 {{PADRAO_CARTOES}}
 
 Para cada item, confira e melhore (menor mudança possível):
+- Objetivo: o aluno MEMORIZAR o conteúdo (dono, 16/12/2026). Texto longo atrapalha: corte tudo que não ajuda a lembrar.
 - Frente curta (até ~90 caracteres), uma ideia, pergunta aberta e precisa; pede para FAZER ou EXPLICAR o que a prova
   cobra, não o nome de um conceito de manual. Verso: UMA PALAVRA ou UMA PALAVRA COMPOSTA (ou um número/símbolo; dono, 16/12/2026). Pergunta ambígua (a
   resposta serviria para outra pergunta, ou quem sabe pode hesitar entre duas): reescreva até ficar uma só; se a
