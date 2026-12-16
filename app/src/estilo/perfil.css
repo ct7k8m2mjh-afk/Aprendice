@@ -2,7 +2,10 @@
    A tela Meu perfil saiu. O nome do aluno, com uma seta, abre um painel pequeno logo abaixo, ligado ao nome por uma ponta,
    só com o que é pessoal: nome e e-mail (o nome se edita pelo lápis), onde o progresso fica guardado, a meta da semana,
    Configurações e Sair. Só peças e medidas do sistema: título em Inter Tight, campo de 48 px, .btn-ic, chip, .linha-lista,
-   .etq, folha com borda de 1 px e canto 14, sombra alta (como as outras listas que abrem por cima da página). */
+   .etq, folha com borda de 1 px e canto 14, sombra alta (como as outras listas que abrem por cima da página).
+   Cor "Marca" (dono, 13/12/2026, proposta perfil-cores): como o quadro "Sua prova" do Início, o nome e o e-mail ficam num
+   bloco na tinta da marca, com letra creme, e o único detalhe vivo é a barra da meta em lima (nunca letra lima no creme).
+   Dentro de uma matéria vale a cor dela: o bloco é a tinta tingida pela matéria e a barra fica na cor da matéria. */
 .mpf { position: relative; display: flex; }
 
 /* o nome: botão em pílula; a seta diz que ele abre e vira quando o painel está aberto */
@@ -14,26 +17,62 @@
 .mpf-seta { flex: none; color: var(--lapis); transition: transform .18s var(--curva); }
 .perfil-chip[aria-expanded='true'] .mpf-seta { transform: rotate(180deg); }
 
-/* o invólucro não corta nada (a ponta fica para fora); quem rola é o .mpf-corpo */
+/* cores do bloco do nome e da barra (tokens --marca e --marca-lima, app.css) */
+.mpf-painel {
+  --mpf-bloco: var(--marca);
+  --mpf-letra: #FCFAF5;                                              /* creme da letra em destaque do Início */
+  --mpf-apoio: color-mix(in srgb, var(--mpf-letra) 78%, var(--mpf-bloco));
+  --mpf-vivo: var(--marca-lima);
+}
+[data-theme='dark'] .mpf-painel {
+  --mpf-bloco: color-mix(in srgb, #E9E3D8 12%, var(--folha));        /* a folha escura erguida com o creme da marca */
+  --mpf-letra: #E9E3D8;
+}
+.em-materia .mpf-painel {
+  --mpf-bloco: color-mix(in srgb, var(--p) 16%, var(--tinta));
+  --mpf-letra: var(--folha);
+  --mpf-vivo: var(--p);
+}
+[data-theme='dark'] .em-materia .mpf-painel {
+  --mpf-bloco: color-mix(in srgb, var(--c) 14%, var(--folha));
+  --mpf-letra: var(--tinta);
+  --mpf-apoio: color-mix(in srgb, var(--tinta) 76%, var(--mpf-bloco));
+  --mpf-vivo: var(--c);
+}
+
+/* o invólucro não corta nada (a ponta fica para fora); quem rola é o .mpf-corpo. O fio de 1 px fica no miolo (sombra interna),
+   por baixo do bloco do nome, para o bloco encostar na borda sem beirada clara; o miolo ganha 1 px nos lados e embaixo. */
 .mpf-painel { position: absolute; z-index: 40; top: calc(100% + 21px); right: 0; width: 320px; max-width: calc(100vw - 24px);
-  background: var(--folha); border: 1px solid var(--linha); border-radius: var(--r); box-shadow: var(--sombra-alta);
+  background: var(--folha); border-radius: var(--r); box-shadow: var(--sombra-alta);
   animation: mpf-abre .14s var(--curva); }
-/* a ponta: centro a 18 px da borda direita, sob a seta do botão do nome (padding 10 + metade dos 16 px) */
-.mpf-painel::before { content: ''; position: absolute; top: -7px; right: 11px; width: 12px; height: 12px;
-  background: var(--folha); border-top: 1px solid var(--linha); border-left: 1px solid var(--linha); transform: rotate(45deg); }
+/* a ponta: centro a 18 px da borda direita, sob a seta do botão do nome; sai do bloco do nome, na cor dele;
+   na edição do nome o bloco sai e a ponta volta à folha com o fio */
+.mpf-painel::before { content: ''; position: absolute; z-index: 1; top: -6px; right: 12px; width: 12px; height: 12px;
+  background: var(--mpf-bloco); border-top: 1px solid var(--mpf-bloco); border-left: 1px solid var(--mpf-bloco); transform: rotate(45deg); }
+.mpf-painel:has(.mpf-edicao)::before { background: var(--folha); border-color: var(--linha); }
 @keyframes mpf-abre { from { opacity: 0; transform: translateY(-4px); } }
-.mpf-corpo { position: relative; display: flex; flex-direction: column; border-radius: 13px; overflow-y: auto; overscroll-behavior: contain;
+.mpf-corpo { position: relative; display: flex; flex-direction: column; padding: 0 1px 1px; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--linha);
+  overflow-y: auto; overscroll-behavior: contain;
   max-height: calc(100vh - var(--topo) - 40px); max-height: calc(100dvh - var(--topo) - 40px); }
 
 /* 1. identidade */
 .mpf-id { padding: 16px; }
-.mpf-id-cab { display: grid; grid-template-columns: minmax(0, 1fr) 40px; column-gap: 12px; align-items: start; }
+.mpf-id-cab { display: grid; grid-template-columns: minmax(0, 1fr) 40px; column-gap: 12px; align-items: center;
+  margin: -16px -17px 0; padding: 19px 17px 18px; border-radius: var(--r) var(--r) 0 0; background: var(--mpf-bloco); }
+.mpf-id-cab .mpf-nome { color: var(--mpf-letra); }
+.mpf-id-cab .mpf-email > span:first-child:not(.etq) { color: var(--mpf-apoio); }
+/* o lápis sobre o bloco: sem caixa clara, letra de apoio; hover com 8% da letra, foco na letra */
+.mpf-id-cab .mpf-editar { align-self: start; border-color: color-mix(in srgb, var(--mpf-letra) 22%, transparent); background: transparent; color: var(--mpf-apoio); }
+.mpf-id-cab .mpf-editar:hover { color: var(--mpf-letra); border-color: color-mix(in srgb, var(--mpf-letra) 45%, transparent); background: color-mix(in srgb, var(--mpf-letra) 8%, transparent); }
+.mpf-id-cab .mpf-editar:focus-visible { outline: 2px solid var(--mpf-letra); outline-offset: 2px; }
 .mpf-nome { margin: 0; font-family: var(--titulo); font-weight: 700; font-size: var(--fs-secao); line-height: 1.2; letter-spacing: -0.005em;
   color: var(--tinta); overflow-wrap: anywhere; }
 .mpf-email { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .mpf-email > span:first-child:not(.etq) { min-width: 0; font-size: var(--fs-info); line-height: 1.4; color: var(--lapis); overflow-wrap: anywhere; }
 .mpf-editar .ic { width: 18px; height: 18px; }
 .mpf-ok { color: var(--certo); animation: mpf-surge .12s var(--curva); }
+.mpf-id-cab .mpf-ok { color: var(--mpf-vivo); }
+.em-materia .mpf-id-cab .mpf-ok { color: var(--mpf-letra); }
 
 .mpf-nome-bts { margin-top: 12px; display: flex; justify-content: flex-end; gap: 8px; }
 .mpf-painel .btn.peq { min-height: 40px; }
@@ -42,6 +81,8 @@
 /* onde o progresso fica guardado */
 .mpf-estado { margin-top: 12px; display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 10px; padding: 10px 12px;
   border-radius: var(--r-p); background: var(--folha2); }
+/* abaixo do bloco do nome, o mesmo respiro das laterais (16 px) */
+.mpf-id:has(.mpf-id-cab) .mpf-estado { margin-top: 16px; }
 .mpf-estado[data-aviso] { background: var(--aviso-bg); }
 .mpf-estado-ic { align-self: start; margin-top: 1px; color: var(--lapis); }
 .mpf-estado-ic.salvo { color: var(--certo); }
@@ -65,8 +106,11 @@
 .mpf-batida { display: inline-flex; align-items: center; gap: 4px; align-self: center; font-weight: 600; color: var(--certo); white-space: nowrap; }
 .mpf-falta { white-space: nowrap; }
 .mpf-barra { margin-top: 8px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--tinta) 10%, transparent); overflow: hidden; }
-.mpf-barra i { display: block; height: 100%; border-radius: 3px; background: var(--c); transition: width .24s var(--curva); }
-.mpf-barra.batida i { background: var(--certo); }
+.mpf-barra i { display: block; height: 100%; border-radius: 3px; background: var(--mpf-vivo); transition: width .24s var(--curva); }
+/* o lima sobre o trilho claro leva contorno, como o amarelo de Filosofia e Sociologia (telas.css) */
+[data-theme='light'] .mpf-barra i { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--marca) 40%, var(--marca-lima)); }
+.em-materia .mpf-barra i { box-shadow: none; }
+[data-theme='light'] .m-fs .mpf-barra i { box-shadow: inset 0 0 0 1px var(--t); }
 .mpf-meta-ops { margin-top: 14px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .mpf-meta-ops .chip { min-height: 40px; padding: 0; justify-content: center; cursor: pointer; }
 .mpf-ritmo { margin: 10px 0 0; font-size: var(--fs-info); line-height: 1.4; color: var(--lapis); }
