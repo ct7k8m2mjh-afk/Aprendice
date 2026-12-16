@@ -16,9 +16,18 @@ de maior peso. Resultado: `final.json` (20 cartões refeitos, 1 trocado por outr
 4. **Lente de fatos de novo** em tudo que mudou: além de reler, testou cada resposta no corretor local do site com a
    resposta certa e com os erros típicos, e tirou formas aceitas que deixavam um erro passar.
 
-## Formato (o mesmo de hoje; só o conteúdo muda)
+## Formato
 `id, mod, sub, tipo, peso` iguais · `frente` = pergunta · `verso` = só a resposta · `essencial` = [a palavra] ·
-`aceita` = formas equivalentes certas · `erro_comum` = uma frase curta · `exemplo` só quando ajuda · `fonte`.
+`aceita` = todas as formas equivalentes certas (sinônimo, sigla, plural, nome alternativo) · `quase` = respostas
+aparentadas, erradas para a pergunta, que o site responde com "Foi quase" · `erro_comum` (só nos dados) · `fonte`
+(só nos dados; o cartão não mostra fonte). Sem `explica` nem `exemplo` (dono, 16/12/2026: depois da resposta, só o
+veredito em cima da resposta certa e "Revise este conteúdo").
+
+## Campo `quase` (16/12/2026)
+Mesmas lentes, com agentes separados: escritor propõe `quase` e formas novas de `aceita` (q1) → lente de fatos tira de
+`quase` o que estiver certo ou for erro grosseiro (q2) → lente didática e de ambiguidade confere se o "Foi quase" é
+justo (q3) → lente de fatos de novo no que mudou, e grava `final.json` (q4; cópia anterior em `final-sem-quase.json`).
+Conferido no corretor do site: verso e `aceita` dão "certo", cada `quase` dá "quase".
 
 ## No lote completo
 Mesmas etapas, pela API em Batches (escritor Sonnet, lentes Opus), com teto de US$ 25 e o gasto registrado em
