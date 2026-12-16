@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B11.4 (corretor; leigo t1 feito, falha Pcf59dc1f); depois B11.5, B12, críticos de tela B10 e B11 (B11.3 feito; críticos B08 e B09 feitos; B11.2 feito; B11.1 feito; tema B10 inteiro feito; B10.5 feito; B10.4 feito; B10.3 feito; B10.2 feito; B10.1 feito; tema B09 inteiro feito; B09.5 feito; B09.4 feito; B09.3 feito; B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B11.5 (professor; leigo t1 feito: falhas Pf14ba84c, P796c1411, P2764eda1, P34c64e86), B12.1 (professor e leigo); depois o resto do B12, críticos de tela B10 e B11 (B11.4 feito; B11.3 feito; críticos B08 e B09 feitos; B11.2 feito; B11.1 feito; tema B10 inteiro feito; B10.5 feito; B10.4 feito; B10.3 feito; B10.2 feito; B10.1 feito; tema B09 inteiro feito; B09.5 feito; B09.4 feito; B09.3 feito; B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -76,6 +76,7 @@ CONTINUAR DE: B11.4 (corretor; leigo t1 feito, falha Pcf59dc1f); depois B11.5, B
 | B11.1 | 41 | 4 | 194 (+ ajustes do professor novo) | 2/85 | Pddb3296f e P926a9365 (dados) | 37 / 4 |
 | B11.2 | 101 | 8 | 248 (+ ajustes do professor novo) | 1/161 | Pd4a52feb (alerta de leitura); P1daa8136 (gabarito preliminar) | 95 / 6 |
 | B11.3 | 28 | 3 | 63 (+ ajustes do professor novo) | 0/61 | — | 28 / 0 |
+| B11.4 | 21 | 2 | 83 (+ ajustes do professor novo) | 0/58 | — | 20 / 1 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
