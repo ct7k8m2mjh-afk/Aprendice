@@ -77,6 +77,7 @@ CONTINUAR DE: B11.5 (professor; leigo t1 feito: falhas Pf14ba84c, P796c1411, P27
 | B11.2 | 101 | 8 | 248 (+ ajustes do professor novo) | 1/161 | Pd4a52feb (alerta de leitura); P1daa8136 (gabarito preliminar) | 95 / 6 |
 | B11.3 | 28 | 3 | 63 (+ ajustes do professor novo) | 0/61 | — | 28 / 0 |
 | B11.4 | 21 | 2 | 83 (+ ajustes do professor novo) | 0/58 | — | 20 / 1 |
+| B12.2 | 49 | 4 | 107 (+ ajustes do professor novo) | 0/64 | Pf4bdd064 (dado) | 49 / 0 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
