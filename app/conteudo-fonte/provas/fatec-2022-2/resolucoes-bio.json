@@ -414,7 +414,7 @@
    "antes": {
     "texto": "Na estação de tratamento, a água bruta recebe sulfato de alumínio e cal (coagulação), e as impurezas se juntam em flocos durante a agitação (floculação). Os flocos pesados descem no tanque parado (decantação), e a água passa por camadas de carvão, areia e cascalho (filtração). Depois vêm cloro e flúor. O esquema mostra cada etapa num lugar diferente.",
     "formulas": [
-     "coagulação → floculação → decantação → filtração → desinfecção (cloro) e fluoretação"
+     "ordem: coagulação, floculação, decantação, filtração, desinfecção (cloro) e fluoretação"
     ],
     "simbolos": [
      [
@@ -443,38 +443,38 @@
    "passos": [
     {
      "faz": "Localize os produtos da etapa 2",
-     "conta": "2: \"Sulfato de Alumínio\" | \"Cal\" | \"Cloro\" → coagulação",
+     "conta": "etapa 2: “Sulfato de Alumínio”, “Cal”, “Cloro”\netapa 2: coagulação",
      "porque": "Os produtos que fazem as partículas grudarem entram antes do primeiro tanque; a coagulação já é a etapa 2.",
      "tipo": "localizar"
     },
     {
      "faz": "Siga a água pelos tanques",
-     "conta": "3: flocos se formam (floculação) → 4: tanque de repouso (decantação) → 5: \"Carvão\", \"Areia\", \"Cascalho\" (filtração)",
+     "conta": "etapa 3: os flocos se formam (floculação)\netapa 4: tanque de repouso (decantação)\netapa 5: “Carvão”, “Areia”, “Cascalho” (filtração)",
      "porque": "A ordem física é sempre juntar, assentar e depois filtrar; o tanque 5 tem as camadas do filtro.",
      "tipo": "localizar"
     },
     {
      "faz": "Elimine pelas etapas trocadas",
-     "conta": "A: coagulação em 3 | B: filtração em 3 | D: floculação em 5 | E: desinfecção em 5",
+     "conta": "alternativa A: coagulação em 3\nalternativa B: filtração em 3\nalternativa D: floculação em 5\nalternativa E: desinfecção em 5",
      "porque": "A coagulação está em 2, a filtração é o tanque com carvão e areia, e o cloro final só entra em 6.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "3 floculação | 4 decantação | 5 filtração → C",
+     "conta": "3: floculação\n4: decantação\n5: filtração\nAlternativa C",
      "porque": "É a única sequência na ordem do esquema.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — as etapas 3, 4 e 5 são floculação, decantação e filtração.",
-   "checagem": "Confira pela lógica física: não dá para filtrar antes de os flocos se formarem e assentarem, senão o filtro entope. A ordem juntar → assentar → filtrar só aparece em C.",
+   "checagem": "Confira pela lógica física: não dá para filtrar antes de os flocos se formarem e assentarem, senão o filtro entope. A ordem juntar, assentar e filtrar só aparece na alternativa C.",
    "erradas": {
     "A": "A não confere: a coagulação é a etapa 2 (sulfato de alumínio e cal) e a desinfecção só ocorre depois do filtro, em 6, com cloro.",
     "B": "B não confere: o tanque 3 não tem camadas de filtro, e a coagulação ocorre antes dele, na etapa 2.",
     "D": "D não confere: o tanque 5 tem carvão, areia e cascalho, que é o filtro; a floculação vem antes da decantação.",
     "E": "E não confere: o tanque 5 é a filtração; a desinfecção com cloro entra depois, em 6, junto com o flúor."
    },
-   "armadilha": "Confundir coagulação (adição de produtos) com floculação (formação dos flocos no tanque).",
+   "armadilha": "Marcar a alternativa A, que põe a coagulação na etapa 3: a coagulação é a adição dos produtos na etapa 2; no tanque 3 os flocos se formam (floculação).",
    "alerta": "",
    "essencial": {
     "pede": "O nome das etapas 3, 4 e 5 do tratamento de água.",
