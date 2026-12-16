@@ -329,9 +329,9 @@
    "antes": {
     "texto": "As categorias taxonômicas formam uma escada: reino, filo, classe, ordem, família, gênero, espécie. Cada família está dentro de uma única ordem, que está dentro de uma única classe. Quem é da mesma família é obrigatoriamente da mesma ordem; o contrário não vale: da mesma família não garante o mesmo gênero.",
     "formulas": [
-     "reino > filo > classe > ordem > família > gênero > espécie",
-     "mesma categoria → mesmas categorias acima dela",
-     "mesma categoria → nada garantido abaixo dela"
+     "da maior para a menor: reino, filo, classe, ordem, família, gênero, espécie",
+     "mesma categoria: mesmas categorias acima dela",
+     "mesma categoria: nada garantido abaixo dela"
     ],
     "simbolos": [
      [
@@ -356,26 +356,26 @@
    "passos": [
     {
      "faz": "Escreva a escada das categorias",
-     "conta": "reino → filo → classe → ordem → família → gênero → espécie → subespécie",
-     "porque": "Cada degrau fica inteiro dentro do degrau de cima, como caixas dentro de caixas.",
+     "conta": "reino\nfilo\nclasse\nordem\nfamília\ngênero\nespécie\nsubespécie",
+     "porque": "Cada categoria fica inteira dentro da de cima, como caixas dentro de caixas.",
      "tipo": "localizar"
     },
     {
-     "faz": "Propague para cima",
-     "conta": "mesma família → mesma ordem → mesma classe",
-     "porque": "Uma família pertence a uma só ordem; por isso dois organismos da mesma família estão, com certeza, na mesma ordem.",
-     "tipo": "calcular"
+     "faz": "Veja o que a família garante",
+     "conta": "mesma família: mesma ordem\nmesma ordem: mesma classe",
+     "porque": "Uma família pertence a uma só ordem. Então dois organismos da mesma família estão, com certeza, na mesma ordem.",
+     "tipo": "comparar"
     },
     {
-     "faz": "Elimine os degraus de baixo",
-     "conta": "mesma família ≠ mesmo gênero | ≠ mesma espécie | ≠ mesma subespécie",
-     "porque": "Uma família pode ter vários gêneros, e cada gênero várias espécies; nada abaixo da família fica garantido.",
+     "faz": "Descarte as categorias de baixo",
+     "conta": "mesma família: o gênero pode ser outro\nespécie e subespécie: podem ser outras",
+     "porque": "Uma família tem vários gêneros, e cada gênero várias espécies; nada abaixo da família fica garantido. Caem as alternativas A, B e E.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "categoria nova deduzida entre classe e família: ordem → alternativa D",
-     "porque": "A ordem é a categoria que a questão quer: a que fica entre as duas dadas e que se conclui delas.",
+     "faz": "Conclua",
+     "conta": "categoria deduzida, entre classe e família: ordem",
+     "porque": "A família já foi dada no enunciado; a categoria nova que se conclui é a ordem: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -431,9 +431,10 @@
    "antes": {
     "texto": "A sistemática organiza os seres vivos segundo a sua história evolutiva. Grupo monofilético é o que reúne um ancestral e todos os seus descendentes. Cladogênese é a divisão de uma linhagem em duas, que é a especiação. Classificar é agrupar os seres em categorias; dar nome aos grupos é tarefa da nomenclatura.",
     "formulas": [
-     "monofilético: ancestral + todos os descendentes",
-     "cladogênese: 1 linhagem → 2 linhagens (especiação)",
-     "classificação: agrupar × nomenclatura: dar nome"
+     "monofilético: o ancestral e todos os descendentes",
+     "cladogênese: uma linhagem vira duas (especiação)",
+     "classificação: agrupar",
+     "nomenclatura: dar nome"
     ],
     "simbolos": [
      [
@@ -461,33 +462,33 @@
    "pista": "Comece pela III e pela II, que são definições, e depois compare a IV com o que é a nomenclatura.",
    "passos": [
     {
-     "faz": "Julgue a afirmativa III",
-     "conta": "monofilético = ancestral + todos os descendentes → III verdadeira",
-     "porque": "É a definição de grupo monofilético; se faltar algum descendente, o grupo é parafilético.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Julgue a afirmativa II",
-     "conta": "cladogênese: 1 linhagem → 2 linhagens = especiação → II verdadeira",
-     "porque": "\"Clado\" quer dizer ramo: a cladogênese é o surgimento de um ramo novo na árvore, isto é, de uma espécie nova.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Julgue a afirmativa IV",
-     "conta": "aplicar nomes aos grupos: nomenclatura × classificação: agrupar",
-     "porque": "Classificar é reunir os seres em grupos segundo critérios; pôr nome nesses grupos é a nomenclatura. IV troca um conceito pelo outro e é falsa.",
+     "faz": "Julgue a III",
+     "conta": "grupo monofilético: o ancestral e todos os seus descendentes",
+     "porque": "É a definição. Se faltar algum descendente, o grupo é parafilético. A III é verdadeira.",
      "tipo": "comparar"
     },
     {
-     "faz": "Use as alternativas",
-     "conta": "II e III verdadeiras, IV falsa → B, D e E caem → sobram A (I, II, III) e C (II, III)",
-     "porque": "Com IV falsa, B, D e E saem; a decisão fica na afirmativa I, que a banca considerou verdadeira.",
+     "faz": "Julgue a II",
+     "conta": "cladogênese: uma linhagem vira duas",
+     "porque": "“Clado” quer dizer ramo: cladogênese é o surgimento de um ramo novo, isto é, de uma espécie nova (especiação). A II é verdadeira.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Julgue a IV",
+     "conta": "dar nome aos grupos: nomenclatura\nagrupar os seres: classificação",
+     "porque": "A IV troca um conceito pelo outro e é falsa. Caem as alternativas B, D e E, que a incluem.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "I, II e III verdadeiras → alternativa A",
-     "porque": "A sistemática que considera a evolução reconhece os grupos monofiléticos, e o gabarito oficial é A.",
+     "faz": "Julgue a I",
+     "conta": "classificação pela evolução: agrupa um ancestral com seus descendentes\nesse tipo de grupo: monofilético",
+     "porque": "A banca lê “sistemática evolucionária” como toda classificação baseada na história evolutiva. O grupo monofilético é um ramo inteiro da árvore, e é com ele que essa classificação trabalha: a I é verdadeira. Cai a alternativa C, que deixa a I de fora.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Junte as verdadeiras",
+     "conta": "verdadeiras: I, II e III",
+     "porque": "Só a alternativa A traz exatamente essas três.",
      "tipo": "concluir"
     }
    ],
@@ -500,7 +501,7 @@
     "E": "Não confere porque a IV é falsa: dar nome aos grupos é nomenclatura."
    },
    "armadilha": "Aceitar a IV porque classificação e nomenclatura andam juntas, quando dar nome é nomenclatura e classificar é agrupar.",
-   "alerta": "A afirmativa I é discutível: a escola chamada de sistemática evolucionária (de Mayr e Simpson) aceita também grupos parafiléticos; quem exige só grupos monofiléticos é a cladística (sistemática filogenética). A banca leu \"sistemática evolucionaria\" no sentido amplo de classificação baseada na evolução, que considera os grupos monofiléticos, e o gabarito oficial é A.",
+   "alerta": "A afirmativa I é discutível: a escola chamada sistemática evolucionária (de Mayr e Simpson) aceita também grupos parafiléticos, e só a cladística exige grupos monofiléticos. A banca usou o termo no sentido amplo de classificação pela evolução e deu a alternativa A.",
    "essencial": {
     "pede": "Quais afirmativas sobre sistemática estão corretas.",
     "chave": "Monofilético reúne o ancestral e todos os descendentes; cladogênese é especiação; dar nome é nomenclatura.",
