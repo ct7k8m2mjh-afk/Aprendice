@@ -133,12 +133,20 @@ def esconde_letras(r, e):
                    lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: mapa.get(k.group(0), k.group(0)), m.group(2)), t)
         # lista depois de verbo de eliminação é sempre de alternativas, mesmo com C/B como elemento ("Elimina A, C e E", SR-2 16/12)
         _it = r'(?:' + _LET + r'|\[◆\d\])'
-        t = re.sub(r'\b([Ee]limina[m]?|[Cc]ai|[Cc]aem|[Dd]erruba[m]?|[Dd]escarta[m]?|[Ss]obra[m]?|[Rr]esta[m]?)\s+(' + _it + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _it + r')*)',
+        t = re.sub(r'\b([Ee]limina[m]?|[Cc]ai|[Cc]aem|[Dd]erruba[m]?|[Dd]escarta[m]?|[Ss]obra[m]?|[Rr]esta[m]?|[Mm]arcar|[Mm]arque|[Mm]arca)\s+(' + _it + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _it + r')*)',
                    lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: mapa.get(k.group(0), k.group(0)), m.group(2)), t)
+        _sep = r'(?:\s*,\s*|\s+e\s+|\s+ou\s+)'
+        t = re.sub(r'(?:' + _LET + r'|\[◆\d\])(?:' + _sep + r'(?:' + _LET + r'|\[◆\d\]))+',
+                   lambda m: re.sub(_LET, lambda k: mapa.get(k.group(0), k.group(0)), m.group(0)) if '◆' in m.group(0) else m.group(0), t)
         cab = re.compile(r'(^|\|\s*|;\s*|:\s+|\n)([A-E])(?=\s*:)')
         if len(cab.findall(t)) + len(re.findall(r'\[◆\d\]\s*:', t)) >= 3:
             t = cab.sub(lambda m: m.group(1) + mapa.get(m.group(2), m.group(2)), t)
         return t
+    def mista(t):
+        # lista com item já trocado: os outros itens também são alternativas ("[◆3], C, [◆4] e [◆2] erram", SR-2 16/12)
+        _sep = r'(?:\s*,\s*|\s+e\s+|\s+ou\s+)'
+        return re.sub(r'(?:' + _LET + r'|\[◆\d\])(?:' + _sep + r'(?:' + _LET + r'|\[◆\d\]))+',
+                      lambda m: re.sub(_LET, lambda k: mapa.get(k.group(0), k.group(0)), m.group(0)) if '◆' in m.group(0) else m.group(0), t)
     for p in r.get('passos') or []:
         if isinstance(p, dict):
             if isinstance(p.get('faz'), str):
@@ -148,7 +156,7 @@ def esconde_letras(r, e):
                 p['conta'] = troca(c)
             for k in ('conta', 'porque'):
                 if isinstance(p.get(k), str):
-                    p[k] = troca_rotulos(forte(p[k]), troca, rotulo_no_texto(e))
+                    p[k] = mista(troca_rotulos(forte(p[k]), troca, rotulo_no_texto(e)))
     # o quadro também entrega a letra ("certa: A", linha só com a letra) (SR-5, 14/12)
     def no_quadro(v):
         if isinstance(v, str):
@@ -163,7 +171,7 @@ def esconde_letras(r, e):
     if r.get('quadro'):
         r['quadro'] = no_quadro(r['quadro'])
     if isinstance(r.get('armadilha'), str):
-        r['armadilha'] = troca_rotulos(r['armadilha'], troca, rotulo_no_texto(e))
+        r['armadilha'] = mista(troca_rotulos(forte(r['armadilha']), troca, rotulo_no_texto(e)))
     return r
 
 
@@ -222,7 +230,7 @@ def _verbos_de_eliminacao(t, troca):
     lista = _it2 + par + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _it2 + par + r')*'
     t = _sub_fora_gene(r'\b([Cc]ai|[Cc]aem|[Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Ss]obra[m]?|[Rr]esta[m]?|[Jj]ulgue|[Cc]onfira|[Cc]onfirma[m]?|[Vv]alida[m]?|[Mm]ant[ée]m|[Ss]alva[m]?|[Ll]eva[m]? (?:à|a)|[Aa]ponta[m]? para|[Ff]ica[m]? com)\s+(' + lista + ')',
                        lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: troca(k.group(0)), m.group(2)), t)
-    t = _sub_fora_gene(r'(' + lista + r')(?=\s+(?:dizem|descrevem|afirmam|trazem|falam|citam|apresentam|diz|descreve|afirma|traz|fala|cita|propõe|sugere|apresenta|associa|relaciona|atribui|confunde|inverte|dá|dão|chama|chamam|nomeia|nomeiam|troca|trocam|erra|erram|acerta|acertam)\b)', lambda m: troca(m.group(1)), t)
+    t = _sub_fora_gene(r'(' + lista + r')(?=\s+(?:dizem|descrevem|afirmam|trazem|falam|citam|apresentam|diz|descreve|afirma|traz|fala|cita|propõe|sugere|apresenta|associa|relaciona|atribui|confunde|inverte|dá|dão|chama|chamam|nomeia|nomeiam|erra|erram|acerta|acertam|junta|juntam|mistura|misturam)\b)', lambda m: troca(m.group(1)), t)
     t = _sub_fora_gene(r'\b(é a|é|fica a|resposta|resposta é a|[Mm]arque a|[Mm]arque|[Mm]arca a|[Mm]arca|[Mm]arcar a|[Mm]arcar)\s+(' + _LET + r')(?=\s*[.,;:)]|\s*$)',
                        lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
     # "em D, as duas...", "D tem ramificações", "C é um polieno": letra como sujeito ou lugar (SR-5, 14/12)
@@ -263,7 +271,7 @@ def cmd_prepara(lote, t=1, ids=None):
         # nas erradas, nenhuma letra de alternativa aparece ("A alternativa B sai de...") para o leigo não eliminar pela letra
         erradas = [re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+\(?[A-E]\)?(?![a-zà-ú])', lambda m: m.group(1) + ' ' + ESC,
                           re.sub(r'\b([Aa]|[Nn]a|[Dd]a)\s+' + k + r'(?=\s+(?:não|sai|é|está|traz|diz|erra|inverte|troca|confunde|usa|soma|esquece|falha|fica|seria|vem|aparece|descreve|afirma|cai|dá|chama|junta|mistura|atribui|aponta|cita|fala)\b)', lambda m: m.group(1) + ' ' + ESC,
-                          re.sub(r'^\(?' + k + r'\)?(?=\s+(?:não|sai|é|está|traz|diz|erra|inverte|troca|confunde|usa|soma|esquece|falha|fica|seria|vem|aparece|descreve|afirma|cai)\b)', ESC,
+                          re.sub(r'^\(?' + k + r'\)?(?=\s+(?:não|sai|é|está|traz|diz|erra|inverte|troca|confunde|usa|soma|esquece|falha|fica|seria|vem|aparece|descreve|afirma|cai|junta|mistura|dá|chama|atribui|aponta|cita|fala|põe|coloca|tem|mostra)\b)', ESC,
                                  limpa(v, gab, alt))))
                    for k, v in sorted((r.get('erradas') or {}).items()) if k != gab]
         random.Random(e['id']).shuffle(erradas)
