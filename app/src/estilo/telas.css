@@ -931,11 +931,9 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 .mat-grandes.em-par > :only-child { grid-column: 1 / -1; }
 .mat-grandes.em-par .fp-cartao { top: calc((100% - 180px) / 2); } /* a pilha fica no meio quando o bloco ao lado é mais alto */
 .er-bloco { position: relative; overflow: hidden; isolation: isolate; flex-direction: column; gap: 14px; padding: 26px 22px; } /* 26 em cima e embaixo, como o Flashcards: títulos e setas na mesma linha */
-.er-cheio { background: var(--c); border-color: transparent; color: var(--ink);
-  --er-apoio: var(--ink); --er-num: color-mix(in srgb, var(--errado) 58%, var(--c)); }
+.er-cheio { background: var(--c); border-color: transparent; color: var(--ink); --er-apoio: var(--ink); --er-num-op: .22; }
 .er-calmo { background: var(--sv); border-color: color-mix(in srgb, var(--tinta) 10%, var(--sv)); box-shadow: none; cursor: default;
-  --er-apoio: var(--lapis); --er-num: color-mix(in srgb, var(--errado) 24%, var(--sv)); }
-[data-theme='dark'] .er-calmo { --er-num: color-mix(in srgb, var(--errado) 30%, var(--sv)); }
+  --er-apoio: var(--lapis); --er-num-op: .16; }
 .er-calmo .grande-tit { color: var(--t-texto); }
 @media (hover: hover) {
   .er-cheio:hover { border-color: transparent; filter: brightness(1.04); }
@@ -943,11 +941,12 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
   .er-cheio .er-folha { transition: transform 220ms var(--curva); }
   .er-cheio:hover .er-folha { transform: translateY(-2px); }
 }
-/* o número de erros no fundo: enorme, em vermelho apagado, no canto de cima ao lado do título; o conteúdo passa por cima */
-.er-num { position: absolute; z-index: -1; top: -2px; right: 16px; font: 800 116px/1 var(--titulo); letter-spacing: -0.05em; color: var(--er-num);
-  pointer-events: none; user-select: none; font-variant-numeric: lining-nums; }
-.er-num.er-num-3 { font-size: 84px; top: 8px; }
-.er-cab { display: flex; flex-direction: column; min-width: 0; }
+/* o número de erros: um destaque discreto do cartão, enorme, no vermelho do erro bem transparente, no canto de cima ao
+   lado do título, saindo pela borda; o título ganha altura para o número aparecer, e o conteúdo passa por cima dele */
+.er-num { position: absolute; z-index: -1; top: -40px; right: 10px; font: 800 176px/1 var(--titulo); letter-spacing: -0.05em; color: var(--errado);
+  opacity: var(--er-num-op); pointer-events: none; user-select: none; font-variant-numeric: lining-nums; }
+.er-num.er-num-3 { font-size: 132px; top: -28px; }
+.er-cab { display: flex; flex-direction: column; min-width: 0; min-height: 72px; }
 
 /* a folha de prova */
 .er-folha { position: relative; display: flex; flex-direction: column; padding: 12px 14px; border-radius: 8px; background: var(--cad-papel); border: 1px solid var(--cad-borda); color: var(--tinta);
@@ -990,8 +989,9 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 @media (max-width: 1439px) {
   .er-letras { gap: 7px; }
   .er-l { width: 26px; height: 26px; font-size: 13px; }
-  .er-num { font-size: 100px; top: 2px; }
-  .er-num.er-num-3 { font-size: 72px; top: 10px; }
+  .er-num { font-size: 150px; top: -34px; }
+  .er-num.er-num-3 { font-size: 112px; top: -24px; }
+  .er-cab { min-height: 64px; }
 }
 
 /* a letra se risca uma vez por sessão (o estado final já está no HTML; com "reduzir movimento" nada roda) */
