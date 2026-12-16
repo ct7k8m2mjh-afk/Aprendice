@@ -219,9 +219,7 @@ export function Materia() {
         </div>
         {/* Atalhos da matéria (dono, 12 e 13/12/2026): a barra de quatro atalhos saiu; ficam Flashcards e a revisão dos erros.
             Flashcards é um botão grande, com prévias dos cartões da matéria passando dentro dele (aprovado em 13/12).
-            A revisão dos erros segue como estava na barra até o desenho novo dela ser aprovado. */}
-        {/* PROPOSTA (página de aprovação, 13/12/2026): "Revise seus erros" ao lado do Flashcards (posição aprovada pelo
-            dono), na cor da matéria quando há questão para hoje (pedido dele: usar mais a cor e não parecer o desempenho) */}
+            "Revise seus erros" fica ao lado dele (aprovado em 16/12/2026), na cor da matéria quando há questão para hoje. */}
         <nav className="mat-grandes em-par" aria-label={`Flashcards e revisão dos erros de ${info.nome}`}>
           {nFlash > 0 && (
           <Link to={`/m/${m}/flashcards`} className="grande-item">
@@ -247,7 +245,7 @@ export function Materia() {
 /** dias da semana, como no gráfico do Meu progresso */
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 
-/** Bloco "Revise seus erros" da matéria (PROPOSTA de 16/12/2026, quinta versão: "a folha com o número no fundo").
+/** Bloco "Revise seus erros" da matéria (aprovado pelo dono em 16/12/2026: "a folha com o número no fundo", sumindo para baixo).
  *  Pedido do dono: manter o desenho da folha de prova do estado sem erros e pôr o número de erros, em vermelho, enorme e
  *  apagado, ao lado do título, como parte do fundo do cartão. A folha mostra um erro real do aluno: o conteúdo, quando
  *  errou ou volta, a fileira de letras com a letra que ele marcou riscada em vermelho e "Sua" embaixo, como na tela da

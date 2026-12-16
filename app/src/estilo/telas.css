@@ -920,7 +920,7 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
 }
 @media (max-width: 380px) { .fp-palco { min-height: 178px; } .fp-cartao { height: 132px; } .fp-frente { -webkit-line-clamp: 4; } }
 
-/* ===== PROPOSTA (16/12/2026, quinta versão: "a folha com o número no fundo"): "Revise seus erros" ao lado do Flashcards
+/* ===== "Revise seus erros" (aprovado pelo dono em 16/12/2026, "a folha com o número no fundo", opção "sumindo para baixo") ao lado do Flashcards
    (posição aprovada pelo dono). Pedido dele: manter a folha de prova do estado sem erros e pôr o número de erros em
    vermelho, enorme e apagado, ao lado do título, como parte do fundo do cartão. A folha (papel do caderno, --cad-papel,
    diferente dos cartões --folha do Flashcards) mostra um erro real do aluno: o conteúdo, quando errou ou volta, a letra
@@ -941,10 +941,11 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
   .er-cheio .er-folha { transition: transform 220ms var(--curva); }
   .er-cheio:hover .er-folha { transform: translateY(-2px); }
 }
-/* o número de erros: um destaque discreto do cartão, enorme, no vermelho do erro bem transparente, no canto de cima ao
+/* o número de erros: um destaque discreto do cartão, enorme, no vermelho do erro sumindo para baixo (degradê no texto), no canto de cima ao
    lado do título, saindo pela borda; o título ganha altura para o número aparecer, e o conteúdo passa por cima dele */
-.er-num { position: absolute; z-index: -1; top: -40px; right: 10px; font: 800 176px/1 var(--titulo); letter-spacing: -0.05em; color: var(--errado);
-  opacity: var(--er-num-op); pointer-events: none; user-select: none; font-variant-numeric: lining-nums; }
+.er-num { position: absolute; z-index: -1; top: -40px; right: 10px; font: 800 176px/1 var(--titulo); letter-spacing: -0.05em; color: transparent;
+  background: linear-gradient(180deg, var(--errado) 10%, transparent 85%); -webkit-background-clip: text; background-clip: text;
+  opacity: calc(var(--er-num-op) * 1.8); pointer-events: none; user-select: none; font-variant-numeric: lining-nums; }
 .er-num.er-num-3 { font-size: 132px; top: -28px; }
 .er-cab { display: flex; flex-direction: column; min-width: 0; min-height: 72px; }
 
