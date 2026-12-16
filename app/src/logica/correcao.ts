@@ -45,7 +45,7 @@ export function nums(s: string): Num[] {
   t = t.replace(/(\d+(?:\.\d+)?)?\s*(?:π|(?<![a-z])pi(?![a-z]))\s*\/\s*(\d+(?:\.\d+)?)(?![\d.])/gi, (m, a: string | undefined, d: string) => {
     const dv = parseFloat(d);
     return dv ? ' @' + (CALCPI.push((a ? parseFloat(a) : 1) / dv) - 1) + '@ ' : m;
-  }).replace(/(?<![\d.]\s*)(π|(?<![a-z])pi(?![a-z]))/gi, '1$1');
+  }).replace(/([-+]?)\s*(?<![\d.]\s*)(π|(?<![a-z])pi(?![a-z]))/gi, ' $11$2');
   const CALC: number[] = [];
   const SUPM: Record<string, string> = { '⁻': '-', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
   t = t.replace(/(\d+(?:[.,]\d+)?)\s*[x×·*.]\s*10\s*(?:\^\s*(-?\d+)|([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))/g, (_m, a: string, e1?: string, e2?: string) => {
