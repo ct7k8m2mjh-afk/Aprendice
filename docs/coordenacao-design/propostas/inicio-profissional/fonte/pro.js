@@ -1,4 +1,4 @@
-// Início mais profissional: proposta do Aaron (15/12/2026; rodada 3 em 16/12/2026). Dados de exemplo iguais aos do "antes". Não é o site.
+// Início mais profissional: proposta do Aaron (15/12/2026; rodadas 3 e 4 em 16/12/2026). Dados de exemplo iguais aos do "antes". Não é o site.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -72,10 +72,6 @@
     dbt.textContent = 'Trocar a data';
     editar(false);
   });
-
-  /* continue de onde parou: 18 bolinhas, 6 feitas, a 7ª é a da vez */
-  const cb = $('#pz-cont-bolhas');
-  for (let i = 1; i <= 18; i++) cb.appendChild(el('li', i < 7 ? 'f' : i === 7 ? 'a' : ''));
 
   /* plano de hoje: as tarefas passam sozinhas (pedido do Aaron, 16/12/2026).
      Para: no botão de pausar, com o foco do teclado na tarefa, nas abas ou nas setas, com o mouse em cima de um botão da tarefa e enquanto se arrasta.
@@ -186,84 +182,16 @@
   }));
   pinta();
 
-  /* meta da semana: quatro gráficos para o Aaron escolher (rodada 3). Os mesmos números em todos: 22, 18, 25 e 27 por dia; 92 de 150. */
+  /* meta da semana: barras finas por dia e a linha do ritmo que falta (o gráfico da rodada 2, de volta a pedido do Aaron) */
   const DIAS = [['seg', 22], ['ter', 18], ['qua', 25], ['hoje', 27], ['sex', null], ['sáb', null], ['dom', null]];
-  const META = 150, FEITO = 92, RITMO = 20, FALTA_DIA = (META - FEITO) / 3;
-  const NOME = { seg: 'segunda', ter: 'terça', qua: 'quarta', hoje: 'hoje', sex: 'sexta', 'sáb': 'sábado', dom: 'domingo' };
-
-  /* 1, arco: cada pedaço do arco é um dia; o que falta fica marcado no trilho */
-  {
-    const arco = $('#pz-arco'), dias = $('#pz-dias'), cx = 170, cy = 170, r = 140;
-    const pt = (f, rr = r) => { const a = Math.PI * (1 - f); return (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy - rr * Math.sin(a)).toFixed(2); };
-    const arc = (a, b, rr = r) => 'M' + pt(a, rr) + ' A' + rr + ' ' + rr + ' 0 0 1 ' + pt(b, rr);
-    let soma = 0, segs = '', fios = '', cortes = '';
-    DIAS.forEach(([d, n], i) => {
-      const a = soma / META; soma += n == null ? FALTA_DIA : n; const b = soma / META;
-      if (n != null) { segs += '<path class="pz-arco-seg' + (d === 'hoje' ? ' hoje' : '') + '" data-d="' + i + '" style="--i:' + i + '" pathLength="1" d="' + arc(a, b) + '"/>'; fios += '<path class="pz-arco-seg-f" data-d="' + i + '" style="--i:' + i + '" pathLength="1" d="' + arc(a, b) + '"/>'; }
-      if (i < 6 && d !== 'hoje') cortes += '<path class="pz-arco-corte" d="M' + pt(b, r - 17) + ' L' + pt(b, r + 17) + '"/>';
-    });
-    const [x0, y0] = pt(0).split(' '), [x1, y1] = pt(FEITO / META).split(' ');
-    arco.innerHTML = '<svg viewBox="0 0 340 188" aria-hidden="true"><path class="pz-arco-beira" d="' + arc(0, 1) + '"/><path class="pz-arco-trilho" d="' + arc(0, 1) + '"/>'
-      + '<circle class="pz-arco-ponta-f" cx="' + x0 + '" cy="' + y0 + '" r="16.5"/><circle class="pz-arco-ponta-f hoje" cx="' + x1 + '" cy="' + y1 + '" r="16.5"/>' + fios
-      + '<circle class="pz-arco-ponta" cx="' + x0 + '" cy="' + y0 + '" r="15"/><circle class="pz-arco-ponta hoje" cx="' + x1 + '" cy="' + y1 + '" r="15"/>' + segs + cortes
-      + '<path class="pz-arco-brilho" pathLength="1" d="' + arc(.012, FEITO / META - .006, r + 8) + '"/><circle class="pz-arco-no" cx="' + x1 + '" cy="' + y1 + '" r="5.5"/></svg>'
-      + '<div class="pz-arco-meio"><b>' + FEITO + '</b><span>de ' + META + ' <em class="pz-pc">' + Math.round(FEITO / META * 100) + '%</em></span></div>'
-      + '<span class="pz-arco-p pz-arco-p0">0</span><span class="pz-arco-p pz-arco-p1">' + META + '</span>';
-    DIAS.forEach(([d, n], i) => {
-      const li = el('li', (d === 'hoje' ? 'hoje' : '') + (n == null ? ' falta' : ''), '<b>' + (n == null ? RITMO : n) + '</b><span>' + d + '</span>');
-      const seg = $$('[data-d="' + i + '"]', arco);
-      if (seg.length) {
-        const luz = (on) => { arco.classList.toggle('luz', on); seg.forEach((s) => s.classList.toggle('on', on)); };
-        li.addEventListener('pointerenter', () => luz(true)); li.addEventListener('pointerleave', () => luz(false));
-      }
-      dias.appendChild(li);
-    });
-  }
-
-  /* 2, tubos: um tubo de ensaio por dia; nos dias que faltam, o tracejado marca os 20 */
-  {
-    const tubos = $('#pz-tubos');
-    DIAS.forEach(([d, n]) => {
-      const falta = n == null, v = falta ? RITMO : n;
-      tubos.appendChild(el('div', 'pz-tb' + (d === 'hoje' ? ' hoje' : '') + (falta ? ' falta' : ''), '<div class="pz-tubo" style="--h:' + (v * 5) + 'px">' + (falta ? '<em></em>' : '<i></i>') + '<b>' + v + '</b></div><span>' + d + '</span>'));
-    });
-  }
-
-  /* 3, subida: a soma da semana; a linha cheia é o que foi feito e o tracejado, o caminho até a meta */
-  {
-    const sub = $('#pz-subida'), TOPO = 160;
-    const soma = []; DIAS.reduce((s, [, n]) => { const t = s + (n == null ? FALTA_DIA : n); soma.push(Math.round(t)); return t; }, 0);
-    const X = (i) => (i + .5) / 7 * 100, Y = (v) => 100 - v / TOPO * 100;
-    // curva que nunca desce (as inclinações usam a média harmônica dos trechos vizinhos)
-    const curva = (p) => {
-      const n = p.length, dx = [], m = [], t = [];
-      for (let i = 0; i < n - 1; i++) { dx[i] = p[i + 1][0] - p[i][0]; m[i] = (p[i + 1][1] - p[i][1]) / dx[i]; }
-      t[0] = m[0]; t[n - 1] = m[n - 2];
-      for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : 2 * m[i - 1] * m[i] / (m[i - 1] + m[i]);
-      let d = '';
-      for (let i = 0; i < n - 1; i++) d += ' C' + (p[i][0] + dx[i] / 3).toFixed(2) + ' ' + (p[i][1] + t[i] * dx[i] / 3).toFixed(2) + ' ' + (p[i + 1][0] - dx[i] / 3).toFixed(2) + ' ' + (p[i + 1][1] - t[i + 1] * dx[i] / 3).toFixed(2) + ' ' + p[i + 1][0].toFixed(2) + ' ' + p[i + 1][1].toFixed(2);
-      return d;
-    };
-    const feitos = [[0, Y(0)]].concat(soma.slice(0, 4).map((v, i) => [X(i), Y(v)])), linha = 'M0 ' + Y(0).toFixed(2) + curva(feitos);
-    const resto = 'M' + soma.slice(3).map((v, i) => X(i + 3).toFixed(2) + ' ' + Y(v).toFixed(2)).join(' L');
-    let h = '<i class="pz-sb-g base" style="--v:0"><span>0</span></i><i class="pz-sb-g" style="--v:50"><span>50</span></i><i class="pz-sb-g" style="--v:100"><span>100</span></i><i class="pz-sb-g meta" style="--v:150"><span>150</span></i>'
-      + '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pz-sb-gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--g-hoje);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--g-hoje);stop-opacity:.06"/></linearGradient></defs>'
-      + '<path class="pz-sb-ch" d="' + linha + ' L' + X(3).toFixed(2) + ' 100 L0 100 Z"/><path class="pz-sb-p" d="' + resto + '"/><path class="pz-sb-l" d="' + linha + '"/></svg>';
-    DIAS.forEach(([d, n], i) => {
-      const falta = n == null, cls = 'pz-sb-col' + (d === 'hoje' ? ' hoje' : '') + (falta ? ' falta' : '') + (i === 6 ? ' fim' : '');
-      const dica = falta ? NOME[d] + ': mais ' + (soma[i] - soma[i - 1]) + ', soma ' + soma[i] : NOME[d] + ': ' + n + ' no dia, soma ' + soma[i];
-      h += '<div class="' + cls + '" style="--k:' + i + ';--y:' + (soma[i] / TOPO).toFixed(4) + '"><i class="pz-sb-pt"></i>' + (d === 'hoje' ? '<em class="pz-sb-v">' + soma[i] + '</em>' : '') + (i === 6 ? '<em class="pz-sb-m">meta</em>' : '') + '<span class="pz-sb-d">' + d + '</span><span class="pz-dica">' + dica + '</span></div>';
-    });
-    sub.innerHTML = '<div class="pz-sb-area">' + h + '</div>';
-  }
-
-  /* 4, bolinhas: 150 bolinhas, uma por questão da meta */
-  {
-    const folha = $('#pz-folha150'), ontem = FEITO - DIAS[3][1];
-    let h = '';
-    for (let i = 0; i < META; i++) h += '<i' + (i < ontem ? ' class="o"' : i < FEITO ? ' class="h"' : '') + ' style="--n:' + i + '"></i>';
-    folha.innerHTML = h;
-  }
+  const barras = $('#pz-barras'), ALT = 104, TETO = 30;
+  DIAS.forEach(([dia, n]) => {
+    const d = el('div', 'pz-bd' + (dia === 'hoje' ? ' hoje' : '') + (n == null ? ' falta' : ''));
+    d.innerHTML = (n == null ? '' : '<b>' + n + '</b><i style="--h:' + Math.round(n / TETO * ALT) + 'px"></i>') + '<span>' + dia + '</span>';
+    barras.appendChild(d);
+  });
+  const ritmo = el('div', 'pz-ritmo', '<em>20 por dia</em>'); ritmo.style.setProperty('--r', Math.round(20 / TETO * ALT) + 'px');
+  barras.appendChild(ritmo);
 
   /* seu desempenho: por período */
   const MATS = [['mat', 'Matemática'], ['por', 'Português'], ['qui', 'Química'], ['bio', 'Biologia'], ['fis', 'Física'], ['his', 'História']];
@@ -297,16 +225,15 @@
   }));
   periodo('30');
 
-  /* preparação: cartão-resposta com uma bolinha por tema */
+  /* preparação: uma barra fina por matéria (temas treinados de quantos caem) e as três onde falta mais */
   const PREP = [['mat', 'Matemática', 9, 12], ['por', 'Português', 8, 10], ['qui', 'Química', 5, 9], ['bio', 'Biologia', 7, 10], ['fis', 'Física', 3, 8], ['his', 'História', 4, 7], ['geo', 'Geografia', 4, 7], ['ing', 'Inglês', 3, 4], ['fs', 'Filosofia e Sociologia', 2, 5]];
-  const gab = $('#pz-gabarito'), faltas = $('#pz-faltas'), porId = {};
+  const temas = $('#pz-temas'), faltas = $('#pz-faltas'), porId = {};
   PREP.forEach(([id, nome, ok, total]) => {
-    const l = el('div', `pz-gab-l m-${id}`, `<img src="pro/ic-${id}.webp" alt=""><span class="n">${nome}</span><ol class="pz-bolhas" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<li${i < ok ? ' class="f"' : ''}></li>`).join('')}</ol><b>${ok} <span>de ${total}</span></b>`);
-    l.setAttribute('role', 'listitem'); l.setAttribute('aria-label', `${nome}: ${ok} de ${total} temas treinados`);
-    gab.appendChild(l); porId[id] = l;
+    const l = el('li', `pz-tema m-${id}`, `<span class="n">${nome}</span><span class="pz-barra" aria-hidden="true"><i style="--v:${Math.round(ok / total * 100)}%"></i></span><b>${ok} <span>de ${total}</span></b>`);
+    temas.appendChild(l); porId[id] = l;
   });
-  [...PREP].sort((a, b) => a[2] / a[3] - b[2] / b[3]).slice(0, 3).forEach(([id, nome, ok, total]) => {
-    const li = el('li', `pz-falta m-${id}`, `<img src="pro/ic-${id}.webp" alt=""><div><b class="pz-mat">${nome}</b><span>${ok} de ${total} temas, faltam ${total - ok}</span></div><button type="button" class="pz-tecla pz-tecla-mat pz-tecla-p">Treinar</button>`);
+  [...PREP].sort((a, b) => (b[3] - b[2]) - (a[3] - a[2]) || a[2] / a[3] - b[2] / b[3]).slice(0, 3).forEach(([id, nome, ok, total]) => {
+    const li = el('li', `pz-falta m-${id}`, `<img src="pro/ic-${id}.webp" alt="" width="30" height="32"><div><b class="pz-mat">${nome}</b><span>faltam ${total - ok} temas</span></div><button type="button" class="pz-tecla pz-tecla-mat pz-tecla-p" aria-label="Treinar ${nome}">Treinar</button>`);
     const luz = (on) => porId[id].classList.toggle('luz', on);
     li.addEventListener('pointerenter', () => luz(true)); li.addEventListener('pointerleave', () => luz(false));
     li.addEventListener('focusin', () => luz(true)); li.addEventListener('focusout', () => luz(false));
@@ -314,16 +241,11 @@
   });
 
   /* opções para o Aaron escolher (a página de aprovação troca por fora) */
-  const OPC = { cal: ['b', 'a'], cont: ['mao', 'seta', 'play'], plano: ['abas', 'pilha', 'vitrine'], fis: ['tomada', 'ima', 'pendulo', 'telescopio'], qui: ['balanca', 'tubos', 'molecula', 'cristal'], graf: ['arco', 'tubos', 'subida', 'bolhas'] };
+  const OPC = { cal: ['b', 'a'], cont: ['mao', 'seta', 'play'], plano: ['abas', 'pilha', 'vitrine'], fis: ['tomada', 'ima', 'pendulo', 'telescopio'], qui: ['balanca', 'tubos', 'molecula', 'cristal'], des: ['limpo', 'materias'] };
   const icone = (i, v) => { $('img', tarefas[i]).src = 'pro/' + v + '.webp'; $('img', botoes[i]).src = 'pro/' + v + '.webp'; };
-  // o gráfico da meta enche quando o cartão aparece na tela e de novo a cada troca de gráfico
-  const cartaoMeta = $('.pz-meta'); let metaVista = false;
-  const viva = () => { if (metaVista) return; metaVista = true; cartaoMeta.classList.add('pz-vivo'); };
-  const anima = () => {
-    if (calmo || !metaVista) return;
-    cartaoMeta.classList.add('pz-zera'); cartaoMeta.classList.remove('pz-vivo'); void cartaoMeta.offsetWidth; cartaoMeta.classList.remove('pz-zera');
-    requestAnimationFrame(() => requestAnimationFrame(() => cartaoMeta.classList.add('pz-vivo')));
-  };
+  // as barras e o anel da meta enchem quando o cartão aparece na tela
+  const cartaoMeta = $('.pz-meta');
+  const viva = () => cartaoMeta.classList.add('pz-vivo');
   if (calmo || !('IntersectionObserver' in window)) viva();
   else {
     new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); setTimeout(viva, 160); } }, { threshold: .35 }).observe(cartaoMeta);
@@ -335,11 +257,11 @@
     plano: () => { tarefas.forEach((t) => t.classList.remove('pz-sai', 'pz-entra', 'pz-esq')); prog = 0; pinta(); },
     fis: (v) => icone(1, v),
     qui: (v) => icone(2, v),
-    graf: (v) => { $$('.pz-graf').forEach((g) => { g.hidden = g.dataset.graf !== v; }); anima(); },
+    des: () => {},
   };
   const opcao = (k, v) => { if (!OPC[k] || !OPC[k].includes(v)) return false; pz.dataset[k] = v; poe[k](v); return true; };
   Object.keys(OPC).forEach((k) => opcao(k, OPC[k][0]));
-  const BLOCO = { cal: '.pz-canhoto', cont: '.pz-cont', plano: '.pz-plano', fis: '.pz-plano', qui: '.pz-plano', graf: '.pz-meta' };
+  const BLOCO = { cal: '.pz-canhoto', cont: '.pz-cont', plano: '.pz-plano', fis: '.pz-plano', qui: '.pz-plano', des: '.pz-des' };
   const SLIDE = { fis: 1, qui: 2 };
   // onde fica o bloco de cada opção (para a página de aprovação rolar até ele); nos ícones, o plano vai para a matéria e espera um pouco ali
   const mostra = (k) => {
