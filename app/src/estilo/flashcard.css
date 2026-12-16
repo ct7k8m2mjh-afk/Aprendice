@@ -16,6 +16,8 @@
 .fcard-area { position: relative; width: 100%; }
 .fcard-area *, .fcard-area *::before, .fcard-area *::after, .fcard-tela *, .fcard-tela *::before, .fcard-tela *::after { box-sizing: border-box; }
 .fcard-area kbd, .fcard-tela kbd { font-family: var(--fonte); }
+/* respiro de baixo menor só nesta aba: com a pergunta de 3 linhas, a frente e a pilha cabem nos 900 px sem rolagem */
+.conteudo.fcard-tela { padding-bottom: 24px; }
 
 /* ---------- a aba: título, "Escolha sua matéria", tela cheia e a faixa fina de informação ---------- */
 .fcard-cab { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 44px; animation: fcard-sobe 420ms var(--fcard-ease) both; }
@@ -64,7 +66,11 @@
 .fcard-li.fcard-on .fcard-mn { font-weight: 600; }
 .fcard-li.fcard-on .fcard-cx { background: var(--tinta); box-shadow: none; color: var(--folha); }
 .fcard-li:has(input:focus-visible) { outline: 2px solid var(--tinta); outline-offset: -2px; }
-@media (hover: hover) and (pointer: fine) { .fcard-li:hover { background: color-mix(in srgb, var(--tinta) 5%, var(--folha)); } .fcard-li.fcard-on:hover { background: color-mix(in srgb, var(--p) 13%, var(--folha)); } }
+/* matéria ainda sem cartões: fica na lista (as nove, na ordem do menu), apagada e sem marcar */
+.fcard-li.fcard-off { cursor: default; }
+.fcard-li.fcard-off .fcard-mi, .fcard-li.fcard-off .fcard-mn, .fcard-li.fcard-off .fcard-mq { color: var(--fraco); }
+.fcard-li.fcard-off .fcard-cx { opacity: .55; }
+@media (hover: hover) and (pointer: fine) { .fcard-li:not(.fcard-off):hover { background: color-mix(in srgb, var(--tinta) 5%, var(--folha)); } .fcard-li.fcard-on:hover { background: color-mix(in srgb, var(--p) 13%, var(--folha)); } }
 .fcard-menu-pe { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 10px 6px 4px 12px; border-top: 1px solid var(--linha); }
 .fcard-menu-pe span { font: 400 14px/1.2 var(--fonte); color: var(--lapis); }
 .fcard-menu-pe b { font-weight: 600; color: var(--tinta); }

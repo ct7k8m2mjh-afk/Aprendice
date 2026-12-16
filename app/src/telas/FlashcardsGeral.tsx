@@ -113,7 +113,7 @@ export function FlashcardsGeral() {
               <button type="button" className="fcard-entendi" onClick={entendi}>Entendi</button>
             </div>
           )}
-          {menu && conteudos && <MenuMaterias materias={disponiveis} inicial={escolhidasDisp} contagem={(m) => paraHoje(ativosDe(m), (e.materias[m] || estadoMateriaVazio()).flash)} aoAplicar={aplica} aoFechar={() => setMenu(false)} />}
+          {menu && conteudos && <MenuMaterias habilitadas={disponiveis} inicial={escolhidasDisp} contagem={(m) => paraHoje(ativosDe(m), (e.materias[m] || estadoMateriaVazio()).flash)} aoAplicar={aplica} aoFechar={() => setMenu(false)} />}
         </div>
         <button type="button" className="fcard-tc" onClick={() => defineTelaCheia(!telaCheia)} aria-pressed={telaCheia} aria-label={telaCheia ? 'Sair da tela cheia' : 'Tela cheia'} title={telaCheia ? 'Sair da tela cheia (Esc)' : 'Tela cheia'}>
           <Icone nome={telaCheia ? 'sair' : 'tela'} />
@@ -182,10 +182,15 @@ export function FlashcardsGeral() {
   );
 }
 
-/** Seletor compacto das matérias da rodada: marcar várias, "Todas", e Aplicar. Esc ou clique fora fecham. */
-function MenuMaterias({ materias, inicial, contagem, aoAplicar, aoFechar }: { materias: MateriaId[]; inicial: MateriaId[]; contagem: (m: MateriaId) => number; aoAplicar: (l: MateriaId[]) => void; aoFechar: () => void }) {
-  const lista = MATERIAS_MENU.filter((m) => materias.includes(m.id));
-  // sem escolha, a rodada é de todas: todas aparecem marcadas
+/**
+ * Seletor compacto das matérias da rodada: as nove matérias na ordem do menu (como na maquete aprovada), marcar várias,
+ * "Todas", e Aplicar. As que ainda não têm cartões aparecem com "0 hoje", apagadas e sem caixa para marcar.
+ * Esc ou clique fora fecham.
+ */
+function MenuMaterias({ habilitadas, inicial, contagem, aoAplicar, aoFechar }: { habilitadas: MateriaId[]; inicial: MateriaId[]; contagem: (m: MateriaId) => number; aoAplicar: (l: MateriaId[]) => void; aoFechar: () => void }) {
+  const todas = MATERIAS_MENU.filter((m) => MATERIAS_COM_CONTEUDO.includes(m.id));
+  const lista = todas.filter((m) => habilitadas.includes(m.id));
+  // sem escolha, a rodada é de todas as que têm cartões: essas aparecem marcadas
   const [sel, setSel] = useState<MateriaId[]>(inicial.length ? inicial : lista.map((m) => m.id));
   const caixa = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -204,15 +209,17 @@ function MenuMaterias({ materias, inicial, contagem, aoAplicar, aoFechar }: { ma
     <div className="fcard-menu" role="dialog" aria-label="Matérias desta rodada" ref={caixa}>
       <div className="fcard-menu-cab"><b>Matérias desta rodada</b><button type="button" className="fcard-link" onClick={() => setSel(lista.map((m) => m.id))}>Todas</button></div>
       <ul className="fcard-lista">
-        {lista.map((m) => {
-          const on = sel.includes(m.id);
+        {todas.map((m) => {
+          const tem = habilitadas.includes(m.id);
+          const on = tem && sel.includes(m.id);
           return (
             <li key={m.id}>
-              <label className={`fcard-li m-${m.id}` + (on ? ' fcard-on' : '')}>
-                <input type="checkbox" className="sr" checked={on} onChange={() => troca(m.id)} />
+              <label className={`fcard-li m-${m.id}` + (on ? ' fcard-on' : '') + (tem ? '' : ' fcard-off')} aria-disabled={tem ? undefined : true}
+                title={tem ? undefined : 'Esta matéria ainda não tem flashcards'}>
+                <input type="checkbox" className="sr" checked={on} disabled={!tem} onChange={() => troca(m.id)} />
                 <Icone nome={`m_${m.id}` as NomeIcone} tam={20} className="fcard-mi" />
                 <span className="fcard-mn">{m.nome}</span>
-                <span className="fcard-mq num">{conta[m.id] || 0} hoje</span>
+                <span className="fcard-mq num">{tem ? conta[m.id] || 0 : 0} hoje</span>
                 <i className="fcard-cx" aria-hidden><Icone nome="check" tam={14} /></i>
               </label>
             </li>

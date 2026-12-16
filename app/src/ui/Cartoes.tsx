@@ -191,12 +191,14 @@ const reduzMovimento = () => typeof matchMedia !== 'undefined' && matchMedia('(p
 
 /** Flashcard: pergunta curta, resposta de uma palavra; o site corrige na hora (aceita acento ou letra trocada, com aviso)
  *  e o aluno pode discordar da nota. */
-function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0 }: {
+function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, rotuloProximo = 'Próximo cartão' }: {
   m: MateriaId; c: Flashcard; todos: Flashcard[];
   /** dicionário da matéria (sinônimos e formas): entra no corretor */ dic?: { termo?: string; formas?: string[] }[];
   aoNotar: (n: Nota, origem: string) => void;
   /** a pilha embaixo do cartão: as matérias dos próximos cartões (até 3) e quantos vêm depois do próximo */
   proximos?: ProximoNaPilha[]; resto?: number;
+  /** o botão depois de responder: "Próximo cartão" na aba Flashcards; no Treino geral o que vem pode não ser cartão */
+  rotuloProximo?: string;
 }) {
   const s = useMateriaEstado(m);
   const corrige = useMemo(() => corretorDe(m, todos, dic), [m, todos, dic]);
@@ -356,7 +358,8 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0 }
               <p className={'fcard-pal fcard-pal-' + tam} lang="pt-BR"><PalavraCerta texto={certa} grafia={grafia} /></p>
               {(grafia || v !== 'certo') && (
                 <div className="fcard-avisos">
-                  {grafia && <p className="fcard-aviso">{grafia.aviso}</p>}
+                  {/* um aviso por pílula ("Faltou o acento." e "Erro de digitação." juntos viram duas) */}
+                  {grafia && grafia.aviso.split(/(?<=\.)\s+/).filter(Boolean).map((a, i) => <p key={i} className="fcard-aviso">{a}</p>)}
                   {v !== 'certo' && <Link className="fcard-revise" to={`/m/${m}/tema/${c.mod}?aba=revisao`}>Revise este conteúdo<Icone nome="seta" tam={16} /></Link>}
                 </div>
               )}
@@ -385,7 +388,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0 }
       </div>
       {fase === 'verso' && (<>
         <div className="fcard-pos">
-          <button type="button" ref={prox} className="fcard-seg" aria-keyshortcuts="Enter" onClick={proximo}>Próximo cartão<kbd aria-hidden>Enter</kbd></button>
+          <button type="button" ref={prox} className="fcard-seg" aria-keyshortcuts="Enter" onClick={proximo}>{rotuloProximo}<kbd aria-hidden>Enter</kbd></button>
           <span className="fcard-volta"><Icone nome="calendario" tam={16} />{maiuscula(volta(notaFinal))}</span>
           <button type="button" className="fcard-disc" aria-expanded={disc} aria-controls={'fcard-disco-' + c.id} onClick={() => setDisc((x) => !x)}>Discordo da correção</button>
         </div>
