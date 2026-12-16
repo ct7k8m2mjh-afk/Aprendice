@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aba Início: a versão de ontem e a versão com os ajustes pedidos</title>
-<meta name="claude:search" content="Comparação de duas versões da aba Início de um site de estudos para vestibular: a proposta de ontem ao lado da proposta com os ajustes pedidos, que tem anos lisos, plano de hoje em carrossel e opções de calendário, de seta para continuar, de ícones e de gráfico. Dá para trocar entre claro e escuro, entre 1440 e 1280 de largura, e abrir só a versão nova para clicar nela. É uma prévia de design, não o site.">
+<title>Aba Início: a versão anterior e a versão com o plano de hoje e o gráfico novos</title>
+<meta name="claude:search" content="Comparação de duas versões da aba Início de um site de estudos para vestibular: a proposta anterior ao lado da proposta nova, em que o plano de hoje passa sozinho de tarefa em tarefa, o ícone fica solto no cartão, a meta da semana ganha gráficos novos e o cartão da prova fica sem os ícones de matéria. Dá para trocar entre claro e escuro, entre 1440 e 1280 de largura, e abrir só a versão nova para clicar nela. É uma prévia de design, não o site.">
 <style>
   @font-face { font-family: 'Inter Tight'; font-weight: 100 900; src: url('fontes/inter-tight-latin-wght-normal.woff2') format('woff2-variations'); }
   @font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; src: url('fontes/familjen-grotesk-latin-wght-normal.woff2') format('woff2-variations'); }
@@ -39,10 +39,10 @@
     </div>
   </div>
   <div class="lado" id="lado">
-    <div class="col col-antes"><h3>Antes<small>a versão de ontem</small></h3><div class="palco"><iframe id="antes" src="inicio/pro-v1.html" title="Aba Início na versão de ontem" tabindex="-1"></iframe></div></div>
-    <div class="col"><h3>Depois<small>com os seus ajustes</small></h3><div class="palco"><iframe id="depois" src="inicio/pro.html" title="Aba Início com os ajustes pedidos"></iframe></div></div>
+    <div class="col col-antes"><h3>Antes<small>a versão que você viu por último</small></h3><div class="palco"><iframe id="antes" src="inicio/pro-v2.html" title="Aba Início na versão anterior" tabindex="-1"></iframe></div></div>
+    <div class="col"><h3>Depois<small>plano de hoje e gráfico novos</small></h3><div class="palco"><iframe id="depois" src="inicio/pro.html" title="Aba Início com o plano de hoje e o gráfico novos"></iframe></div></div>
   </div>
-  <p class="nota" id="nota">Em “Só o depois, para clicar”: aperte um ano, informe a data da prova, passe o plano de hoje arrastando ou pelas setas, e marque uma tarefa como feita.</p>
+  <p class="nota" id="nota">O plano de hoje passa sozinho a cada 6 segundos. Em “Só o depois, para clicar”, dá para pausar no botão ao lado das tarefas, arrastar de lado e marcar uma tarefa como feita.</p>
 <script>
   const antes = document.getElementById('antes'), depois = document.getElementById('depois'), lado = document.getElementById('lado');
   const quadros = [antes, depois];
@@ -67,7 +67,10 @@
   depois.tabIndex = -1;
   // opções para escolher: a página de aprovação manda trocar no "depois" e pergunta onde fica o bloco, para rolar até ele
   let opcoes = {};
-  const poeOpcoes = () => { try { Object.entries(opcoes).forEach(([k, v]) => depois.contentWindow.ed.opcao(k, v)); } catch (e) { /* ainda abrindo */ } };
+  const poeOpcoes = () => {
+    try { Object.entries(opcoes).forEach(([k, v]) => depois.contentWindow.ed.opcao(k, v)); } catch (e) { /* ainda abrindo */ }
+    try { ['cal', 'cont'].forEach((k) => { if (opcoes[k]) antes.contentWindow.ed.opcao(k, opcoes[k]); }); } catch (e) { /* ainda abrindo */ }
+  };
   window.proAplica = (o) => { opcoes = Object.assign({}, opcoes, o || {}); poeOpcoes(); };
   window.proOpcao = (k, v) => {
     opcoes[k] = v; poeOpcoes();
@@ -76,7 +79,9 @@
       return { topo: palco.getBoundingClientRect().top + scrollY + onde.topo * Math.min(1, s), altura: onde.altura * Math.min(1, s) };
     } catch (e) { return null; }
   };
-  depois.addEventListener('load', () => { try { if (parent.proOpcoesAtuais) opcoes = Object.assign({}, parent.proOpcoesAtuais()); } catch (e) { /* aberta sozinha */ } poeOpcoes(); });
+  let opcoes0 = { cal: 'b', cont: 'mao' }; opcoes = Object.assign({}, opcoes0);
+  antes.addEventListener('load', poeOpcoes);
+  depois.addEventListener('load', () => { try { if (parent.proOpcoesAtuais) opcoes = Object.assign({}, opcoes, parent.proOpcoesAtuais()); } catch (e) { /* aberta sozinha */ } poeOpcoes(); });
   quadros.forEach((f) => f.addEventListener('load', () => { aplicaTema(); setTimeout(ajusta, 600); }));
   addEventListener('resize', ajusta);
   setInterval(ajusta, 1500);

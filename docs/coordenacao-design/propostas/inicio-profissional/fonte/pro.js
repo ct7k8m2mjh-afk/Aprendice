@@ -1,4 +1,4 @@
-// Início mais profissional: proposta do Aaron (15/12/2026). Dados de exemplo iguais aos do "antes". Não é o site.
+// Início mais profissional: proposta do Aaron (15/12/2026; rodada 3 em 16/12/2026). Dados de exemplo iguais aos do "antes". Não é o site.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -47,22 +47,6 @@
   });
   addEventListener('resize', () => poePilula($('.in2-anos2-ano.on', trilho)));
 
-  /* objetos do cartão acompanham o mouse, cada um na sua profundidade */
-  const ingresso = $('.in2-ingresso'), objetos = $$('.pz-mo');
-  if (ingresso && !calmo) {
-    let quadro = 0;
-    ingresso.addEventListener('pointermove', (e) => {
-      if (quadro) return;
-      quadro = requestAnimationFrame(() => {
-        quadro = 0;
-        const r = ingresso.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        objetos.forEach((o) => { const z = +o.dataset.z; o.style.transition = 'transform .12s linear'; o.style.transform = `translate(${(-x * z * 22).toFixed(1)}px, ${(-y * z * 9).toFixed(1)}px)`; });
-      });
-    });
-    ingresso.addEventListener('pointerleave', () => objetos.forEach((o) => { o.style.transition = ''; o.style.transform = ''; }));
-  }
-
   /* data da prova: informar, ver quantos dias faltam, trocar */
   const canhoto = $('.pz-canhoto'), caln = $('#pz-cal-n'), dv = $('#pz-data-v'), ds = $('#pz-data-s'), dbt = $('#pz-data-bt'), form = $('#pz-data-form'), campo = $('#pz-data-campo');
   const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
@@ -93,98 +77,193 @@
   const cb = $('#pz-cont-bolhas');
   for (let i = 1; i <= 18; i++) cb.appendChild(el('li', i < 7 ? 'f' : i === 7 ? 'a' : ''));
 
+  /* plano de hoje: as tarefas passam sozinhas (pedido do Aaron, 16/12/2026).
+     Para: no botão de pausar, com o foco do teclado na tarefa, nas abas ou nas setas, com o mouse em cima de um botão da tarefa e enquanto se arrasta.
+     A troca automática nunca tira o foco do teclado de onde está. */
+  const plano = $('.pz-plano'), carro = $('#pz-carro'), palco = $('#pz-trilho'), tarefas = $$('.pz-tarefa', palco), abas = $('#pz-pontos');
+  const ant = $('#pz-carro-ant'), prox = $('#pz-carro-prox'), pausa = $('#pz-pausa'), veu = $('#pz-plano-veu'), voz = $('#pz-carro-voz');
+  const N = tarefas.length, DUR = 6000, mod = (i) => ((i % N) + N) % N;
+  let atual = 0, prog = 0;
+  const daMateria = (t) => [...t.classList].find((c) => c === 'pz-da-casa' || c.startsWith('m-')) || '';
+  const botoes = tarefas.map((t, i) => {
+    const c = daMateria(t), nome = t.dataset.nome;
+    t.setAttribute('aria-label', (i + 1) + ' de ' + N + ': ' + nome);
+    veu.appendChild(el('i', c));
+    const b = el('button', 'pz-aba ' + c, '<span class="pz-aba-fio"><i></i></span><img class="pz-aba-ic" src="' + $('img', t).getAttribute('src') + '" alt="" draggable="false"><span class="pz-aba-tx"><b>' + nome + '</b> <small>' + t.dataset.sub + '</small></span><span class="pz-aba-ok"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#pz-i-ok"/></svg></span>');
+    b.type = 'button'; b.setAttribute('aria-label', nome + ' ' + t.dataset.sub + ', tarefa ' + (i + 1) + ' de ' + N);
+    b.addEventListener('click', () => irPara(i, true));
+    abas.appendChild(b); return b;
+  });
+  const pinta = () => {
+    tarefas.forEach((t, k) => { const p = mod(k - atual); t.dataset.pos = p; t.inert = p !== 0; });
+    botoes.forEach((b, k) => { b.setAttribute('aria-current', String(k === atual)); b.classList.toggle('passou', k < atual); b.style.setProperty('--prog', k === atual ? prog.toFixed(4) : '0'); });
+    $$('i', veu).forEach((v, k) => v.classList.toggle('on', k === atual));
+  };
+  const semAnimar = (t, faz) => { t.style.transition = 'none'; faz(); void t.offsetWidth; t.style.transition = ''; };
+  const irPara = (i, porMim) => {
+    const novo = mod(i), velho = atual; prog = 0;
+    if (novo === velho) { pinta(); return; }
+    const foco = document.activeElement, saiu = tarefas[velho].contains(foco), nasAbas = abas.contains(foco);
+    const frente = novo === mod(velho + 1), tras = novo === mod(velho - 1), desenho = pz.dataset.plano;
+    const salto = !calmo && desenho === 'vitrine' && !frente && !tras;
+    tarefas.forEach((t) => t.classList.remove('pz-sai', 'pz-entra'));
+    if (salto) palco.classList.add('pz-seco');
+    if (!calmo && desenho === 'pilha') { if (frente) tarefas[velho].classList.add('pz-sai'); else tarefas[novo].classList.add('pz-entra'); }
+    // na vitrine, a tarefa escondida entra pelo lado certo, sem atravessar o palco
+    if (!calmo && desenho === 'vitrine' && (frente || tras)) { const e = tarefas[mod(velho + 2)]; semAnimar(e, () => e.classList.toggle('pz-esq', tras)); }
+    atual = novo; pinta();
+    if (desenho === 'vitrine') tarefas[mod(novo + 2)].classList.toggle('pz-esq', frente);
+    if (salto) { void palco.offsetWidth; palco.classList.remove('pz-seco', 'pz-surge'); void palco.offsetWidth; palco.classList.add('pz-surge'); }
+    // quem estava com o foco na tarefa que saiu continua na tarefa que entrou
+    if (porMim && saiu) { const alvo = $('.pz-tecla:not(:disabled)', tarefas[novo]) || $('.pz-feito', tarefas[novo]); if (alvo) alvo.focus({ preventScroll: true }); }
+    if (porMim && nasAbas) botoes[novo].focus({ preventScroll: true });
+    if (porMim && voz) voz.textContent = 'Tarefa ' + tarefas[novo].getAttribute('aria-label');
+  };
+  ant.addEventListener('click', () => irPara(atual - 1, true)); prox.addEventListener('click', () => irPara(atual + 1, true));
+  const porTecla = (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault(); irPara(atual + (e.key === 'ArrowRight' ? 1 : -1), true);
+  };
+  carro.addEventListener('keydown', porTecla); abas.addEventListener('keydown', porTecla);
+
+  // o tempo de cada tarefa: enche a barra (ou a pílula) e passa para a próxima
+  let pausado = calmo, noBotao = false, comFoco = false, arrastando = false, seguraAte = 0, ultimoQuadro = 0;
+  const poePausa = (sim) => { pausado = sim; plano.classList.toggle('pausado', sim); pausa.setAttribute('aria-label', sim ? 'Voltar a passar as tarefas sozinhas' : 'Pausar a passagem automática'); };
+  poePausa(pausado);
+  pausa.addEventListener('click', () => poePausa(!pausado));
+  palco.addEventListener('pointerover', (e) => { noBotao = !!e.target.closest('button'); });
+  palco.addEventListener('pointerleave', () => { noBotao = false; });
+  const vejaFoco = () => { const f = document.activeElement; comFoco = !!f && (carro.contains(f) || abas.contains(f)) && f.matches(':focus-visible'); };
+  plano.addEventListener('focusin', vejaFoco); plano.addEventListener('focusout', () => setTimeout(vejaFoco, 0));
+  const quadro = (agora) => {
+    const dt = Math.min(120, agora - ultimoQuadro); ultimoQuadro = agora;
+    if (!(pausado || noBotao || comFoco || arrastando || agora < seguraAte)) {
+      prog += dt / DUR;
+      if (prog >= 1) irPara(atual + 1, false); else botoes[atual].style.setProperty('--prog', prog.toFixed(4));
+    }
+    requestAnimationFrame(quadro);
+  };
+  requestAnimationFrame((t) => { ultimoQuadro = t; requestAnimationFrame(quadro); });
+
+  // arrastar de lado também passa; na vitrine, clicar numa vizinha traz ela para o meio
+  let arrasto = null;
+  palco.addEventListener('dragstart', (e) => e.preventDefault());
+  palco.addEventListener('pointerdown', (e) => {
+    if ((e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('button, a')) return;
+    arrasto = { x: e.clientX, moveu: false };
+  });
+  addEventListener('pointermove', (e) => {
+    if (!arrasto) return;
+    const dx = e.clientX - arrasto.x;
+    if (!arrasto.moveu && Math.abs(dx) > 6) { arrasto.moveu = true; arrastando = true; palco.classList.add('arrastando'); }
+    if (arrasto.moveu) palco.style.setProperty('--dx', Math.round(dx * .6) + 'px');
+  });
+  const solta = (e) => {
+    if (!arrasto) return;
+    const a = arrasto; arrasto = null; arrastando = false;
+    palco.classList.remove('arrastando'); palco.style.removeProperty('--dx');
+    if (e.type === 'pointercancel') return;
+    if (!a.moveu) {
+      if (pz.dataset.plano !== 'vitrine') return;
+      const r = palco.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
+      if (f < .13) irPara(atual - 1, true); else if (f > .87) irPara(atual + 1, true);
+      return;
+    }
+    const dx = e.clientX - a.x;
+    if (dx < -70) irPara(atual + 1, true); else if (dx > 70) irPara(atual - 1, true);
+  };
+  addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
+
   /* plano de hoje: marcar como feito */
   const pinos = $$('.pz-plano-pinos i'), conta = $('#pz-plano-n');
   $$('.pz-feito').forEach((b) => b.addEventListener('click', () => {
     const on = b.getAttribute('aria-pressed') !== 'true';
     const t = b.closest('.pz-tarefa'); b.setAttribute('aria-pressed', String(on)); t.classList.toggle('feita', on); $('.pz-tecla', t).disabled = on;
     $('span', b).textContent = on ? 'Feita' : 'Marcar como feita';
+    botoes[tarefas.indexOf(t)].classList.toggle('feita', on);
     const n = $$('.pz-feito[aria-pressed="true"]').length;
     pinos.forEach((p, i) => p.classList.toggle('f', i < n)); conta.textContent = n + ' de ' + pinos.length;
   }));
+  pinta();
 
-  /* plano de hoje: uma caixa inteira por tarefa; passa arrastando, pelas setas, pelos pontos ou rolando de lado */
-  const carro = $('#pz-trilho'), tarefas = $$('.pz-tarefa', carro), pontos = $('#pz-pontos'), ant = $('#pz-carro-ant'), prox = $('#pz-carro-prox');
-  let atual = -1;
-  const ultimo = tarefas.length - 1;
-  const passo = () => (tarefas.length > 1 ? tarefas[1].offsetLeft - tarefas[0].offsetLeft : 1);
-  const limita = (i) => Math.max(0, Math.min(ultimo, i));
-  // enquanto a rolagem suave não termina, dois toques seguidos contam a partir de onde ela vai parar
-  let destino = null, soltaDestino = 0;
-  const base = () => (destino == null ? atual : destino);
-  const irPara = (i) => {
-    destino = limita(i); clearTimeout(soltaDestino); soltaDestino = setTimeout(() => { destino = null; }, 700);
-    carro.scrollTo({ left: destino * passo(), behavior: calmo ? 'auto' : 'smooth' });
-  };
-  const voz = $('#pz-carro-voz');
-  tarefas.forEach((t, i) => {
-    const nome = ($('.pz-mat', t) || { textContent: 'Revisão' }).textContent;
-    t.setAttribute('aria-label', (i + 1) + ' de ' + tarefas.length + ': ' + nome);
-    const p = el('button'); p.type = 'button'; p.setAttribute('aria-label', 'Ir para a tarefa ' + (i + 1) + ' de ' + tarefas.length + ': ' + nome);
-    p.addEventListener('click', () => irPara(i)); pontos.appendChild(p);
-  });
-  const marcaAtual = () => {
-    const i = limita(Math.round(carro.scrollLeft / passo()));
-    if (i === atual) return; atual = i;
-    // quem estava com o foco numa tarefa que saiu de cena continua na tarefa que entrou
-    const foco = document.activeElement, saiu = tarefas.some((t, k) => k !== i && t.contains(foco));
-    tarefas.forEach((t, k) => { t.inert = k !== i; });
-    if (saiu) { const alvo = $('.pz-tecla:not(:disabled)', tarefas[i]) || $('.pz-feito', tarefas[i]); if (alvo) alvo.focus({ preventScroll: true }); }
-    $$('button', pontos).forEach((p, k) => p.setAttribute('aria-current', String(k === i)));
-    ant.disabled = i === 0; prox.disabled = i === ultimo;
-    if (voz && voz.dataset.pronto) voz.textContent = 'Tarefa ' + tarefas[i].getAttribute('aria-label');
-    if (voz) voz.dataset.pronto = '1';
-  };
-  let rolando = 0;
-  carro.addEventListener('scroll', () => { if (!rolando) rolando = requestAnimationFrame(() => { rolando = 0; marcaAtual(); }); });
-  ant.addEventListener('click', () => irPara(base() - 1)); prox.addEventListener('click', () => irPara(base() + 1));
-  const porTecla = (e) => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault(); irPara(base() + (e.key === 'ArrowRight' ? 1 : -1));
-  };
-  $('.pz-carro').addEventListener('keydown', porTecla); pontos.addEventListener('keydown', porTecla);
-  let arrasto = null;
-  carro.addEventListener('dragstart', (e) => e.preventDefault());
-  carro.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button, a')) return;
-    arrasto = { x: e.clientX, s: carro.scrollLeft, i: atual, moveu: false };
-  });
-  addEventListener('pointermove', (e) => {
-    if (!arrasto) return;
-    const dx = e.clientX - arrasto.x;
-    if (!arrasto.moveu && Math.abs(dx) > 6) { arrasto.moveu = true; carro.classList.add('arrastando'); }
-    if (arrasto.moveu) carro.scrollLeft = arrasto.s - dx;
-  });
-  const solta = (e) => {
-    if (!arrasto) return;
-    const a = arrasto; arrasto = null;
-    if (!a.moveu) return;
-    // gesto cancelado pelo navegador não conta: volta para a tarefa de onde saiu
-    const dx = e.type === 'pointercancel' ? 0 : e.clientX - a.x, alvo = limita(a.i + (dx < -70 ? 1 : dx > 70 ? -1 : 0));
-    carro.scrollTo({ left: alvo * passo(), behavior: calmo ? 'auto' : 'smooth' });
-    setTimeout(() => carro.classList.remove('arrastando'), calmo ? 0 : 420);
-  };
-  addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
-  addEventListener('resize', () => { carro.scrollLeft = Math.max(0, atual) * passo(); });
-  marcaAtual();
-
-  /* meta da semana, opção 1: barras finas por dia e a linha do ritmo que falta */
+  /* meta da semana: quatro gráficos para o Aaron escolher (rodada 3). Os mesmos números em todos: 22, 18, 25 e 27 por dia; 92 de 150. */
   const DIAS = [['seg', 22], ['ter', 18], ['qua', 25], ['hoje', 27], ['sex', null], ['sáb', null], ['dom', null]];
-  const barras = $('#pz-barras'), ALT = 104, TETO = 30;
-  DIAS.forEach(([dia, n]) => {
-    const d = el('div', 'pz-bd' + (dia === 'hoje' ? ' hoje' : '') + (n == null ? ' falta' : ''));
-    d.innerHTML = (n == null ? '' : '<b>' + n + '</b><i style="--h:' + Math.round(n / TETO * ALT) + 'px"></i>') + '<span>' + dia + '</span>';
-    barras.appendChild(d);
-  });
-  const ritmo = el('div', 'pz-ritmo', '<em>20 por dia</em>'); ritmo.style.setProperty('--r', Math.round(20 / TETO * ALT) + 'px');
-  barras.appendChild(ritmo);
-  /* meta da semana, opção 2: uma faixa só, somando os dias até a meta de 150 */
-  const faixa = $('#pz-faixa'), leg = $('#pz-faixa-leg');
-  DIAS.filter((d) => d[1] != null).concat([['faltam', 58]]).forEach(([dia, n]) => {
-    const cls = dia === 'hoje' ? 'hoje' : dia === 'faltam' ? 'resto' : '';
-    const i = el('i', cls); i.style.setProperty('--n', n); faixa.appendChild(i);
-    const s = el('span', cls, '<b>' + n + '</b>' + dia); s.style.setProperty('--n', n); leg.appendChild(s);
-  });
+  const META = 150, FEITO = 92, RITMO = 20, FALTA_DIA = (META - FEITO) / 3;
+  const NOME = { seg: 'segunda', ter: 'terça', qua: 'quarta', hoje: 'hoje', sex: 'sexta', 'sáb': 'sábado', dom: 'domingo' };
+
+  /* 1, arco: cada pedaço do arco é um dia; o que falta fica marcado no trilho */
+  {
+    const arco = $('#pz-arco'), dias = $('#pz-dias'), cx = 170, cy = 170, r = 140;
+    const pt = (f, rr = r) => { const a = Math.PI * (1 - f); return (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy - rr * Math.sin(a)).toFixed(2); };
+    const arc = (a, b, rr = r) => 'M' + pt(a, rr) + ' A' + rr + ' ' + rr + ' 0 0 1 ' + pt(b, rr);
+    let soma = 0, segs = '', fios = '', cortes = '';
+    DIAS.forEach(([d, n], i) => {
+      const a = soma / META; soma += n == null ? FALTA_DIA : n; const b = soma / META;
+      if (n != null) { segs += '<path class="pz-arco-seg' + (d === 'hoje' ? ' hoje' : '') + '" data-d="' + i + '" style="--i:' + i + '" pathLength="1" d="' + arc(a, b) + '"/>'; fios += '<path class="pz-arco-seg-f" data-d="' + i + '" style="--i:' + i + '" pathLength="1" d="' + arc(a, b) + '"/>'; }
+      if (i < 6 && d !== 'hoje') cortes += '<path class="pz-arco-corte" d="M' + pt(b, r - 17) + ' L' + pt(b, r + 17) + '"/>';
+    });
+    const [x0, y0] = pt(0).split(' '), [x1, y1] = pt(FEITO / META).split(' ');
+    arco.innerHTML = '<svg viewBox="0 0 340 188" aria-hidden="true"><path class="pz-arco-beira" d="' + arc(0, 1) + '"/><path class="pz-arco-trilho" d="' + arc(0, 1) + '"/>'
+      + '<circle class="pz-arco-ponta-f" cx="' + x0 + '" cy="' + y0 + '" r="16.5"/><circle class="pz-arco-ponta-f hoje" cx="' + x1 + '" cy="' + y1 + '" r="16.5"/>' + fios
+      + '<circle class="pz-arco-ponta" cx="' + x0 + '" cy="' + y0 + '" r="15"/><circle class="pz-arco-ponta hoje" cx="' + x1 + '" cy="' + y1 + '" r="15"/>' + segs + cortes
+      + '<path class="pz-arco-brilho" pathLength="1" d="' + arc(.012, FEITO / META - .006, r + 8) + '"/><circle class="pz-arco-no" cx="' + x1 + '" cy="' + y1 + '" r="5.5"/></svg>'
+      + '<div class="pz-arco-meio"><b>' + FEITO + '</b><span>de ' + META + ' <em class="pz-pc">' + Math.round(FEITO / META * 100) + '%</em></span></div>'
+      + '<span class="pz-arco-p pz-arco-p0">0</span><span class="pz-arco-p pz-arco-p1">' + META + '</span>';
+    DIAS.forEach(([d, n], i) => {
+      const li = el('li', (d === 'hoje' ? 'hoje' : '') + (n == null ? ' falta' : ''), '<b>' + (n == null ? RITMO : n) + '</b><span>' + d + '</span>');
+      const seg = $$('[data-d="' + i + '"]', arco);
+      if (seg.length) {
+        const luz = (on) => { arco.classList.toggle('luz', on); seg.forEach((s) => s.classList.toggle('on', on)); };
+        li.addEventListener('pointerenter', () => luz(true)); li.addEventListener('pointerleave', () => luz(false));
+      }
+      dias.appendChild(li);
+    });
+  }
+
+  /* 2, tubos: um tubo de ensaio por dia; nos dias que faltam, o tracejado marca os 20 */
+  {
+    const tubos = $('#pz-tubos');
+    DIAS.forEach(([d, n]) => {
+      const falta = n == null, v = falta ? RITMO : n;
+      tubos.appendChild(el('div', 'pz-tb' + (d === 'hoje' ? ' hoje' : '') + (falta ? ' falta' : ''), '<div class="pz-tubo" style="--h:' + (v * 5) + 'px">' + (falta ? '<em></em>' : '<i></i>') + '<b>' + v + '</b></div><span>' + d + '</span>'));
+    });
+  }
+
+  /* 3, subida: a soma da semana; a linha cheia é o que foi feito e o tracejado, o caminho até a meta */
+  {
+    const sub = $('#pz-subida'), TOPO = 160;
+    const soma = []; DIAS.reduce((s, [, n]) => { const t = s + (n == null ? FALTA_DIA : n); soma.push(Math.round(t)); return t; }, 0);
+    const X = (i) => (i + .5) / 7 * 100, Y = (v) => 100 - v / TOPO * 100;
+    // curva que nunca desce (as inclinações usam a média harmônica dos trechos vizinhos)
+    const curva = (p) => {
+      const n = p.length, dx = [], m = [], t = [];
+      for (let i = 0; i < n - 1; i++) { dx[i] = p[i + 1][0] - p[i][0]; m[i] = (p[i + 1][1] - p[i][1]) / dx[i]; }
+      t[0] = m[0]; t[n - 1] = m[n - 2];
+      for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : 2 * m[i - 1] * m[i] / (m[i - 1] + m[i]);
+      let d = '';
+      for (let i = 0; i < n - 1; i++) d += ' C' + (p[i][0] + dx[i] / 3).toFixed(2) + ' ' + (p[i][1] + t[i] * dx[i] / 3).toFixed(2) + ' ' + (p[i + 1][0] - dx[i] / 3).toFixed(2) + ' ' + (p[i + 1][1] - t[i + 1] * dx[i] / 3).toFixed(2) + ' ' + p[i + 1][0].toFixed(2) + ' ' + p[i + 1][1].toFixed(2);
+      return d;
+    };
+    const feitos = [[0, Y(0)]].concat(soma.slice(0, 4).map((v, i) => [X(i), Y(v)])), linha = 'M0 ' + Y(0).toFixed(2) + curva(feitos);
+    const resto = 'M' + soma.slice(3).map((v, i) => X(i + 3).toFixed(2) + ' ' + Y(v).toFixed(2)).join(' L');
+    let h = '<i class="pz-sb-g base" style="--v:0"><span>0</span></i><i class="pz-sb-g" style="--v:50"><span>50</span></i><i class="pz-sb-g" style="--v:100"><span>100</span></i><i class="pz-sb-g meta" style="--v:150"><span>150</span></i>'
+      + '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pz-sb-gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--g-hoje);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--g-hoje);stop-opacity:.06"/></linearGradient></defs>'
+      + '<path class="pz-sb-ch" d="' + linha + ' L' + X(3).toFixed(2) + ' 100 L0 100 Z"/><path class="pz-sb-p" d="' + resto + '"/><path class="pz-sb-l" d="' + linha + '"/></svg>';
+    DIAS.forEach(([d, n], i) => {
+      const falta = n == null, cls = 'pz-sb-col' + (d === 'hoje' ? ' hoje' : '') + (falta ? ' falta' : '') + (i === 6 ? ' fim' : '');
+      const dica = falta ? NOME[d] + ': mais ' + (soma[i] - soma[i - 1]) + ', soma ' + soma[i] : NOME[d] + ': ' + n + ' no dia, soma ' + soma[i];
+      h += '<div class="' + cls + '" style="--k:' + i + ';--y:' + (soma[i] / TOPO).toFixed(4) + '"><i class="pz-sb-pt"></i>' + (d === 'hoje' ? '<em class="pz-sb-v">' + soma[i] + '</em>' : '') + (i === 6 ? '<em class="pz-sb-m">meta</em>' : '') + '<span class="pz-sb-d">' + d + '</span><span class="pz-dica">' + dica + '</span></div>';
+    });
+    sub.innerHTML = '<div class="pz-sb-area">' + h + '</div>';
+  }
+
+  /* 4, bolinhas: 150 bolinhas, uma por questão da meta */
+  {
+    const folha = $('#pz-folha150'), ontem = FEITO - DIAS[3][1];
+    let h = '';
+    for (let i = 0; i < META; i++) h += '<i' + (i < ontem ? ' class="o"' : i < FEITO ? ' class="h"' : '') + ' style="--n:' + i + '"></i>';
+    folha.innerHTML = h;
+  }
 
   /* seu desempenho: por período */
   const MATS = [['mat', 'Matemática'], ['por', 'Português'], ['qui', 'Química'], ['bio', 'Biologia'], ['fis', 'Física'], ['his', 'História']];
@@ -235,28 +314,44 @@
   });
 
   /* opções para o Aaron escolher (a página de aprovação troca por fora) */
-  const OPC = { cal: ['a', 'b'], cont: ['seta', 'play', 'mao'], fis: ['tomada', 'ima', 'pendulo', 'telescopio'], qui: ['balanca', 'tubos', 'molecula', 'cristal'], graf: ['barras', 'trilha'] };
+  const OPC = { cal: ['b', 'a'], cont: ['mao', 'seta', 'play'], plano: ['abas', 'pilha', 'vitrine'], fis: ['tomada', 'ima', 'pendulo', 'telescopio'], qui: ['balanca', 'tubos', 'molecula', 'cristal'], graf: ['arco', 'tubos', 'subida', 'bolhas'] };
+  const icone = (i, v) => { $('img', tarefas[i]).src = 'pro/' + v + '.webp'; $('img', botoes[i]).src = 'pro/' + v + '.webp'; };
+  // o gráfico da meta enche quando o cartão aparece na tela e de novo a cada troca de gráfico
+  const cartaoMeta = $('.pz-meta'); let metaVista = false;
+  const viva = () => { if (metaVista) return; metaVista = true; cartaoMeta.classList.add('pz-vivo'); };
+  const anima = () => {
+    if (calmo || !metaVista) return;
+    cartaoMeta.classList.add('pz-zera'); cartaoMeta.classList.remove('pz-vivo'); void cartaoMeta.offsetWidth; cartaoMeta.classList.remove('pz-zera');
+    requestAnimationFrame(() => requestAnimationFrame(() => cartaoMeta.classList.add('pz-vivo')));
+  };
+  if (calmo || !('IntersectionObserver' in window)) viva();
+  else {
+    new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); setTimeout(viva, 160); } }, { threshold: .35 }).observe(cartaoMeta);
+    cartaoMeta.addEventListener('pointerenter', viva, { once: true });
+  }
   const poe = {
     cal: (v) => { $('#pz-cal-img').src = 'pro/cal-' + v + '.webp'; },
     cont: (v) => $$('.pz-ir').forEach((b) => { b.hidden = b.dataset.cont !== v; }),
-    fis: (v) => { $('#pz-ic-fis').src = 'pro/' + v + '.webp'; },
-    qui: (v) => { $('#pz-ic-qui').src = 'pro/' + v + '.webp'; },
-    graf: (v) => $$('.pz-graf').forEach((g) => { g.hidden = g.dataset.graf !== v; }),
+    plano: () => { tarefas.forEach((t) => t.classList.remove('pz-sai', 'pz-entra', 'pz-esq')); prog = 0; pinta(); },
+    fis: (v) => icone(1, v),
+    qui: (v) => icone(2, v),
+    graf: (v) => { $$('.pz-graf').forEach((g) => { g.hidden = g.dataset.graf !== v; }); anima(); },
   };
   const opcao = (k, v) => { if (!OPC[k] || !OPC[k].includes(v)) return false; pz.dataset[k] = v; poe[k](v); return true; };
   Object.keys(OPC).forEach((k) => opcao(k, OPC[k][0]));
-  const BLOCO = { cal: '.pz-canhoto', cont: '.pz-cont', fis: '.pz-carro', qui: '.pz-carro', graf: '.pz-graf:not([hidden])' };
+  const BLOCO = { cal: '.pz-canhoto', cont: '.pz-cont', plano: '.pz-plano', fis: '.pz-plano', qui: '.pz-plano', graf: '.pz-meta' };
   const SLIDE = { fis: 1, qui: 2 };
-  // onde fica o bloco de cada opção (para a página de aprovação rolar até ele); nos ícones, passa o plano para a matéria
+  // onde fica o bloco de cada opção (para a página de aprovação rolar até ele); nos ícones, o plano vai para a matéria e espera um pouco ali
   const mostra = (k) => {
-    if (k in SLIDE) carro.scrollTo({ left: SLIDE[k] * passo(), behavior: 'auto' });
+    if (k in SLIDE) { irPara(SLIDE[k], false); seguraAte = performance.now() + 12000; }
+    if (k === 'plano') { irPara(0, false); seguraAte = 0; }
     const e = $(BLOCO[k]); if (!e) return null;
-    const r = (k === 'graf' ? e.closest('section, article, .pz-cartao') || e : e).getBoundingClientRect();
+    const r = e.getBoundingClientRect();
     return { topo: r.top + scrollY, altura: r.height };
   };
-  window.ed = { mudarTema, opcao, mostra, lista: OPC, opcoes: () => Object.fromEntries(Object.keys(OPC).map((k) => [k, pz.dataset[k]])) };
+  window.ed = { mudarTema, opcao, mostra, lista: OPC, opcoes: () => Object.fromEntries(Object.keys(OPC).map((k) => [k, pz.dataset[k]])), plano: { irPara, pausar: poePausa, estado: () => ({ atual, prog, pausado }) } };
 
-  /* entrada única: barras, pilares e anel enchem uma vez */
+  /* entrada única: as barras de Meus resultados enchem uma vez (o gráfico da meta tem a entrada dele, acima) */
   const pronto = () => { pz.classList.add('pz-pronto'); moveFundo(); };
   if (calmo) pronto(); else requestAnimationFrame(() => setTimeout(pronto, 120));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveFundo);
