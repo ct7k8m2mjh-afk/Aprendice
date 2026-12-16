@@ -12,8 +12,11 @@
  *   dobrada (rr/r, ss/s, ll/l), l/u em fim de sílaba;
  * - sigla (forma certa toda maiúscula, até 5 letras), número, numeral por extenso e símbolo: só a forma exata (o acento
  *   do numeral, "três", continua livre). O valor do número é conferido em correcao.ts;
- * - erro de letra só em termo (até 4 palavras de conteúdo); numa frase inteira (5 ou mais), só acento, hífen e espaço;
- * - singular e plural da mesma palavra casam sem aviso (não em nome próprio nem em frase).
+ * - erro de letra por palavra como acima; numa frase inteira (5 palavras de conteúdo ou mais), até um por palavra e até
+ *   dois na frase (16/12/2026: antes, na frase, só acento, hífen e espaço);
+ * - letra trocada pela tecla do lado (mesma fileira do teclado) custa 0,75: é o erro de digitação mais provável;
+ * - singular e plural da mesma palavra casam sem aviso de letra (não em nome próprio nem em frase); o acento que faltou
+ *   continua avisado, e a forma no mesmo número da digitada ganha da outra.
  * Travas (dão 'nao' mesmo dentro da tolerância; o resultado traz trava: true, e a correção dá "errado"):
  * (a) a palavra digitada (ou o singular dela) é outra palavra do vocabulário da matéria que não é forma aceita do cartão;
  * (b) a palavra digitada está tão perto ou mais perto de outra palavra do vocabulário do que da palavra certa;
@@ -24,10 +27,12 @@
  * (e) sufixo de nomenclatura trocado: -ato/-ito/-eto, -ano/-eno/-ino, -ol/-al/-il/-ona, -ase/-ose/-ise, -topo/-tono/-baro,
  *     -ico/-oso ("sulfito" não é "sulfato", "lactose" não é "lactase").
  * Por matéria (16/12/2026, revisão): em Português a flexão e o acento são o conteúdo ("haviam" por "havia", "àquele" por
- * "aquele", "por que" por "porque"): só vale faltar acento em palavra de 5 letras ou mais, erro de letra só fora das duas
- * últimas letras, sem juntar/separar palavras e sem pular artigo. Em Inglês, na palavra com cara de inglês, não há as
- * trocas de som do português e a palavra de até 5 letras tem de vir certa (quiet x quite); as respostas em português dos
- * cartões de Inglês ("Margem", "Algo muito fácil") seguem as regras do português.
+ * "aquele", "por que" por "porque"): só vale faltar acento (em palavra de 5 letras ou mais; na menor, só na resposta de duas
+ * palavras ou mais e fora de à, é, têm, pôr...: "Sao vendidas"), erro de letra só fora das duas últimas letras, sem
+ * juntar/separar palavras e sem pular artigo. Em Inglês, na palavra com cara de inglês, não há as trocas de som do
+ * português; a palavra de até 4 letras tem de vir certa e a de 5 só aceita uma consoante trocada por outra ("Conic" por
+ * "Comic"; quiet x quite, throw x threw continuam erradas); as respostas em português dos cartões de Inglês ("Margem",
+ * "Algo muito fácil") seguem as regras do português.
  */
 import { NEGACOES, PARES } from './prefixos';
 import { irmasDe, PALAVRAS_COMUNS } from './palavrasIrmas';
@@ -141,6 +146,10 @@ function orcamento(b: string, ingles = false): number {
   if (ingles) return n <= 5 ? 0 : n <= 9 ? 1 : 2;
   return n <= 3 ? 0 : n <= 9 ? 1 : 2;
 }
+/** erros de letra tolerados numa palavra; na frase (5 palavras de conteúdo ou mais), até um por palavra e até dois na
+ *  frase toda (casaFrase): o nome longo escrito com uma letra trocada ("Declatação dos Direitos do Homem e do Cidadão")
+ *  conta como certo, com aviso (conferência dos cartões de uma palavra, 16/12/2026) */
+function limiteLetra(b: string, ingles: boolean, frase: boolean): number { return frase ? Math.min(1, orcamento(b, ingles)) : orcamento(b, ingles); }
 /** Em Inglês, muitas respostas são em português ("Margem", "Justo", "Algo muito fácil"): as regras do inglês valem só na
  *  palavra com cara de inglês (w, y, k, th, sh, ck, oo, ee, gh, ph, ou terminada em consoante que o português não usa no
  *  fim), sem acento do português. As outras seguem as regras do português. */
@@ -161,20 +170,30 @@ const cSibilante = (W: Le[], k: number) => W[k].o === 'ç' || (W[k].b === 'c' &&
 const cMudo = (W: Le[], k: number) => W[k].b === 'c' && eiDepois(W, k) && (W[k - 1]?.b === 's' || W[k - 1]?.b === 'x') && !W[k - 1]?.sep;
 const apos = (l: Le) => l.b === "'";
 
+/** teclas vizinhas na mesma fileira do teclado (ABNT2): a letra trocada pela do lado é o erro de digitação mais comum */
+const FILEIRAS = ['qwertyuiop', 'asdfghjklç', 'zxcvbnm'];
+function vizinhas(x: string, y: string): boolean {
+  return FILEIRAS.some((f) => { const i = f.indexOf(x), j = f.indexOf(y); return i >= 0 && j >= 0 && Math.abs(i - j) === 1; });
+}
+/** custo da letra trocada pela tecla do lado (conferência dos cartões de uma palavra, 16/12/2026): menos que uma troca
+ *  qualquer, para que a palavra certa ganhe de outra palavra do vocabulário só a uma letra de distância por outro caminho
+ *  ("préfio" é "prédio" com o f ao lado do d, não "prefixo" sem o x; trava b) */
+const VIZINHA = 0.75;
+
 /** custo de trocar a letra A[i] (certa) pela R[j] (digitada); som = valem as trocas de som do português */
 function custoTroca(A: Le[], i: number, R: Le[], j: number, som: boolean): number {
   const a = A[i], r = R[j];
   if (a.sep || r.sep) return a.sep && r.sep ? 0 : Infinity;
   const x = a.b, y = r.b;
   if (x === y) return 0;
-  if (!som) return 1;
+  if (!som) return vizinhas(x, y) ? VIZINHA : 1;
   if ((x === 's' && y === 'z') || (x === 'z' && y === 's')) return 0.5;
   if ((y === 's' && cSibilante(A, i)) || (x === 's' && cSibilante(R, j))) return 0.5;
   if ((x === 'g' && y === 'j' && eiDepois(A, i)) || (x === 'j' && y === 'g' && eiDepois(R, j))) return 0.5;
   if ((x === 'l' && y === 'u' && fimSilaba(A, i)) || (x === 'u' && y === 'l' && fimSilaba(R, j))) return 0.5;
   // sh e ch soam igual em nome estrangeiro ("Marshall", "marchal")
   if (((x === 's' && y === 'c') || (x === 'c' && y === 's')) && A[i + 1]?.b === 'h' && R[j + 1]?.b === 'h') return 0.5;
-  return 1;
+  return vizinhas(x, y) ? VIZINHA : 1;
 }
 /** letra da certa que faltou na digitada */
 function custoFalta(A: Le[], i: number, som: boolean): number {
@@ -375,12 +394,18 @@ function travaVocab(vb: VocabDentro, a: string, r: string, R: Le[], custo: numbe
   return false;
 }
 
-interface Ctx { vocab?: VocabDentro; aceitas: Set<string>; modo: Modo; travou: boolean }
+/** varias: a forma certa tem duas palavras de conteúdo ou mais ("São vendidas", "Nós vamos") */
+interface Ctx { vocab?: VocabDentro; aceitas: Set<string>; modo: Modo; travou: boolean; varias?: boolean }
 
-/** Português: só vale faltar acento (e em palavra de 5 letras ou mais); acento que sobra ou troca é outra palavra ("àquele",
- *  "concluíra", "porquê") */
-function acentoPtOk(a: Tok, c: Comp): boolean {
-  return c.ops.every((op) => op.t !== 'acento' || (!!op.falta && a.b.length >= 5));
+/** Português: palavras curtas em que o acento é a gramática (crase, verbo, a forma tônica): sem ele é outra palavra */
+const ACENTO_GRAMATICAL = new Set('à às á ás é há têm vêm pôr pôde quê dá dás dê dês dó lá sé'.split(' '));
+/** Português: só vale faltar acento; acento que sobra ou troca é outra palavra ("àquele", "concluíra", "porquê"). Em
+ *  palavra de até 4 letras, faltar o acento só vale na resposta de duas palavras ou mais e fora das palavras em que o
+ *  acento é a gramática ("Sao vendidas" e "Nos vamos" contam, com aviso; "tem" por "têm", "a" por "à" não; conferência
+ *  dos cartões de uma palavra, 16/12/2026) */
+function acentoPtOk(a: Tok, c: Comp, ctx: Ctx): boolean {
+  const curtaOk = !!ctx.varias && !ACENTO_GRAMATICAL.has(a.txt.toLowerCase());
+  return c.ops.every((op) => op.t !== 'acento' || (!!op.falta && (a.b.length >= 5 || curtaOk)));
 }
 /** Português: letra errada nas duas últimas letras é flexão (haviam, proibido, fossem, seje), não erro de digitação */
 function mexeNoFim(a: Tok, c: Comp): boolean {
@@ -397,14 +422,17 @@ function pedaco(r: Tok, s: number, e: number): Tok {
 const pareceplural = (b: string) => b.length >= 6 && /[aeo]s$/.test(b);
 
 /** compara uma palavra da certa com uma da digitada; null = não casa (fora da tolerância ou numa trava).
- *  frase: a forma certa é uma frase (5 palavras de conteúdo ou mais): aí só acento, sem erro de letra nem plural. */
+ *  frase: a forma certa é uma frase (5 palavras de conteúdo ou mais): aí até uma letra por palavra, sem plural. */
 function comparaPalavra(a: Tok, r: Tok, ctx: Ctx, frase: boolean): Comp | null {
   const base = comparaUma(a, r, ctx, frase);
   if ((base && base.custo === 0) || frase || ctx.modo === 'pt' || a.propria || a.exata || r.exata) return base;
-  // singular e plural ("Auxina" e "auxinas", "Telômeros" e "telomero", "Íon" e "íons"): casa, e o -s não é erro de grafia
-  if (pluralEspecial(a.b, r.b) || pluralEspecial(r.b, a.b)) return { custo: 0, ops: [] };
+  // singular e plural ("Auxina" e "auxinas", "Telômeros" e "telomero", "Íon" e "íons"): casa, e o -s não é erro de grafia;
+  // o acento que faltou continua avisado ("depressao" por "depressões", "cidadao" por "cidadãos"). Custa um nada a mais
+  // (PLURAL), para que a forma do cartão no mesmo número da digitada ganhe: "Depressao" casa com "Depressão" (Faltou o
+  // acento), não com a forma aceita "depressões" sem aviso (conferência dos cartões de uma palavra, 16/12/2026)
+  if (pluralEspecial(a.b, r.b) || pluralEspecial(r.b, a.b)) return { custo: PLURAL, ops: acentoNoPlural(a, r) };
   let melhor = base;
-  const tenta = (c: Comp | null) => { if (c && (!melhor || c.custo < melhor.custo)) melhor = c; };
+  const tenta = (c: Comp | null) => { if (c && (!melhor || c.custo + PLURAL < melhor.custo)) melhor = { custo: c.custo + PLURAL, ops: c.ops }; };
   if (r.b.endsWith('s') && !a.b.endsWith('s')) {
     tenta(comparaUma(a, pedaco(r, 0, r.txt.length - 1), ctx, frase));
     if (r.b.endsWith('es')) tenta(comparaUma(a, pedaco(r, 0, r.txt.length - 2), ctx, frase));
@@ -416,23 +444,49 @@ function comparaPalavra(a: Tok, r: Tok, ctx: Ctx, frase: boolean): Comp | null {
   return melhor;
 }
 
+/** o que o plural custa a mais que a forma no mesmo número (só desempata) */
+const PLURAL = 0.01;
+/** o acento no singular/plural especial (íon/íons, rim/rins, ião/iões): o da parte comum, letra a letra, e o da
+ *  terminação quando a certa tem acento nela e a digitada não tem nenhum ("depressao" por "depressões") */
+function acentoNoPlural(a: Tok, r: Tok): Op[] {
+  const A = letras(a), R = letras(r), ops: Op[] = [];
+  let k = 0;
+  for (; k < A.length && k < R.length && A[k].b === R[k].b; k++) {
+    if (A[k].o !== R[k].o) ops.push({ t: 'acento', p: A[k].p, n: 1, falta: A[k].o !== A[k].b && R[k].o === R[k].b, sobra: A[k].o === A[k].b && R[k].o !== R[k].b });
+  }
+  const ac = A.slice(k).find((x) => x.o !== x.b);
+  if (ac && R.slice(k).every((x) => x.o === x.b)) ops.push({ t: 'acento', p: ac.p, n: 1, falta: true, sobra: false });
+  return ops;
+}
+
 function comparaUma(a: Tok, r: Tok, ctx: Ctx, frase: boolean): Comp | null {
   const ingles = ctx.modo === 'en' && pareceIngles(a.txt), som = !ingles;
   const A = letras(a), R = letras(r);
   if (a.b === r.b) { // só acento ou maiúscula: as marcas de acento
     const c = alinha(A, R, 0, som);
-    return c && (ctx.modo !== 'pt' || acentoPtOk(a, c)) ? c : null;
+    return c && (ctx.modo !== 'pt' || acentoPtOk(a, c, ctx)) ? c : null;
   }
   if (a.exata || r.exata) return null;
-  const lim = frase ? 0 : orcamento(a.b, ingles);
+  // palavra inglesa de 5 letras: só uma consoante trocada por outra ("Conic" por "Comic"); vogal trocada, letra a mais, a
+  // menos ou fora de lugar é outra palavra (threw x throw, quite x quiet, loose x lose)
+  const ing5 = ingles && a.b.replace(/'/g, '').length === 5 && r.b.length === a.b.length;
+  const lim = ing5 ? 1 : limiteLetra(a.b, ingles, frase);
   if (!lim || Math.abs(a.b.length - r.b.length) > 2 * lim) return null;
   if (!primeiraOk(a.b, r.b, som)) return null; // (d)
   const c = alinha(A, R, lim, som);
   if (!c) return null;
-  if (ctx.modo === 'pt' && (!acentoPtOk(a, c) || mexeNoFim(a, c))) return null;
+  if (ing5 && !consoanteTrocada(a.b, r.b, c)) return null;
+  if (ctx.modo === 'pt' && (!acentoPtOk(a, c, ctx) || mexeNoFim(a, c))) return null;
   if (prefixoOposto(a.b, r.b, c.custo, som) || (!ingles && sufixoTrocado(a.b, r.b))) { ctx.travou = true; return null; } // (c) e (e)
   if (ctx.vocab && travaVocab(ctx.vocab, a.b, r.b, R, c.custo, ctx, som)) { ctx.travou = true; return null; } // (a) e (b)
   return c;
+}
+
+/** uma só letra trocada, consoante por consoante, no mesmo lugar */
+function consoanteTrocada(a: string, r: string, c: Comp): boolean {
+  if (c.ops.length !== 1 || c.ops[0].t !== 'trocou' || c.ops[0].n !== 1) return false;
+  const k = [...a].findIndex((x, i) => x !== r[i]);
+  return k >= 0 && !vogal(a[k]) && !vogal(r[k]) && a[k] !== 'y' && r[k] !== 'y';
 }
 
 /** duas palavras da certa juntadas numa só pelo aluno ("sodiopotassio", "habeascorpus"): procura onde partir a digitada
@@ -456,7 +510,7 @@ const sepLe = (t: Tok, p: number): Le => ({ o: t.sep || ' ', b: t.sep || ' ', p,
 function separou(a: Tok, r1: Tok, r2: Tok, ctx: Ctx, frase: boolean): Comp | null {
   const junto: Tok = { txt: r1.txt + r2.txt, b: r1.b + r2.b, ini: 0, sep: '', sepPos: -1, func: false, exata: false };
   if (!comparaPalavra(a, junto, ctx, frase)) return null;
-  const ingles = ctx.modo === 'en' && pareceIngles(a.txt), lim = a.b === junto.b ? 0 : frase ? 0 : orcamento(a.b, ingles);
+  const ingles = ctx.modo === 'en' && pareceIngles(a.txt), lim = a.b === junto.b ? 0 : limiteLetra(a.b, ingles, frase);
   const som = !ingles;
   return alinha(letras(a), [...letras(r1), sepLe(r2, -1), ...letras(r2)], lim, som);
 }
@@ -469,6 +523,7 @@ function casaFrase(A: Tok[], R: Tok[], ctx: Ctx): Casamento | null {
   const contA = A.filter((t) => !t.func).length, contR = R.filter((t) => !t.func).length;
   if (!contR || Math.abs(contA - contR) > 2) return null;
   const frase = contA >= 5, pt = ctx.modo === 'pt';
+  ctx.varias = contA >= 2;
   const pulaA = !pt && contA > 0;
   interface Passo { custo: number; pulos: number; de: number; via: number; comp?: Comp }
   const T: (Passo | undefined)[] = new Array((n + 1) * (m + 1));
@@ -502,7 +557,7 @@ function casaFrase(A: Tok[], R: Tok[], ctx: Ctx): Casamento | null {
     }
   }
   const fim = T[at(n, m)];
-  if (!fim) return null;
+  if (!fim || (frase && fim.custo > 2)) return null;
   // caminho, do começo ao fim
   const caminho: Passo[] = [];
   for (let k = at(n, m); k > 0;) { const p = T[k]!; caminho.push(p); k = p.de; }
@@ -625,6 +680,13 @@ export function comparaGrafia(resp: string, alvos: string[], vocab?: Vocab, opco
   if (!digitada || !lista.length) return { casa: 'nao' };
   const l = limpa(digitada);
   if (lista.some((a) => limpa(a) === l)) return { casa: 'exata' };
+  // grafia acentuada que o cartão declara como certa ("Édito de Milão" ao lado de "Edito de Milão", "agogé" ao lado de
+  // "Agogê", "lógos" ao lado de "Logos"; coordenação, 16/12/2026): é exata, sem aviso. Continuam com o aviso a variante
+  // sem acento da lista e a grafia antiga, de acento abolido pelo Acordo Ortográfico (éi/ói: "corvéia"; trema)
+  if (alvos.some((a) => {
+    const x = String(a || '').normalize('NFC').trim();
+    return x.normalize('NFD').length !== x.length && !/[éó][iu]|ü/i.test(x) && limpa(x) === l;
+  })) return { casa: 'exata' };
   const aceitas = new Set<string>();
   alvos.forEach((a) => tokens(tipografia(String(a || '').normalize('NFC')), false).forEach((t) => singulares(t.b).forEach((s) => aceitas.add(s))));
   const ctx: Ctx = { vocab: vb, aceitas, modo, travou: false };
