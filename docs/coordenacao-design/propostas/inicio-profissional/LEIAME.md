@@ -4,7 +4,58 @@ Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Al
 https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), na primeira proposta da página, com antes e depois,
 claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
 
-## O que o Aaron pediu
+## Rodada 2: ajustes pedidos pelo Aaron (16/12/2026)
+O Aaron gostou da proposta e pediu mudanças. Estão na mesma página de aprovação, na primeira proposta
+("Aba Início: com os seus ajustes"): à esquerda a versão de ontem, à direita a nova, e embaixo uma barra de
+opções que troca o "depois" na hora. Nada foi ao site.
+
+**O que ele pediu e como ficou**
+- **Cartão da prova:** anos lisos, como no site (a faixa `in2-anos2` com a pílula lima que desliza e o cartão
+  que cresce com a prova do ano), sem a textura de tecla 3D. Saíram o globo, os livros e a ampulheta; ficaram o
+  frasco, a lâmpada e o compasso.
+- **Calendário:** saiu o calendário na diagonal. Duas opções 3D de frente: **Folha** (folha em branco; ao
+  informar a data, o número de semanas ou dias fica escrito na folha) e **Mês** (grade do mês com um dia marcado).
+- **Continue de onde parou:** saiu a etiqueta "nível intermediário". No lugar do botão, três opções: **Seta**
+  3D, **Play** 3D e **À mão** ("continuar" escrito à mão com uma seta). O cartão inteiro é clicável.
+- **Plano de hoje:** virou carrossel, uma caixa inteira por tarefa (revisão, Física, Química e Matemática, esta
+  última acrescentada como no exemplo dele). Passa pelas setas, pelos pontos, arrastando com o mouse e pelas
+  setas do teclado. O ícone 3D fica sempre dentro do quadrado. Opções de ícone, todas artes do dono já
+  existentes (sem custo): Física: tomada (`docs/icones/fisica/F11`), ímã, pêndulo de Newton
+  (`docs/capas/fisica/SEM-NOME-e792b5e0.png`), telescópio; Química: balança (`docs/icones/quimica/Q04`), tubos de
+  ensaio, molécula, cristal. Matemática usa o ábaco.
+- **Meta da semana:** saiu o dardo 3D. Gráfico refeito, duas opções: **Barras** (barras finas por dia, o dia de
+  hoje em lima e a linha pontilhada do ritmo que falta, 20 por dia) e **Faixa** (uma faixa só, somando os dias
+  até a meta, com "23 por dia, o seu ritmo" e "20 por dia, o que falta").
+- **Seus simulados** passou a se chamar **Meus resultados** e perdeu o cronômetro 3D.
+- O resto (Seu desempenho, Sua preparação) ficou igual à rodada 1.
+
+**Opções esperando a escolha do Aaron:** calendário (2), continuar (3), ícone de Física (4), ícone de Química
+(4) e gráfico da meta (2). A escolha fica salva na página junto com o Sim ou Não (documento
+`prototipos/inicio-pro` do artefato, campo `opcoes`).
+
+**Revisão independente (16/12/2026):** os 7 pedidos conferidos como atendidos, em 1440 e 1280, claro e escuro.
+Achou 1 defeito grave (arrastar o carrossel pegando pelo ícone ia sempre para a tarefa seguinte), 5 médios e 12
+leves. Corrigidos: o arraste pelo ícone; o número do calendário "Folha" agora é lido por leitor de tela; "hoje"
+não aparece mais duas vezes; o nome do botão "Marcar como feita" bate com o texto; pontos do carrossel com
+contraste de 3:1 ou mais; dois toques rápidos avançam duas tarefas; "100" centralizado na folha; o cartão da
+prova e os blocos não mudam de altura ao informar a data nem ao trocar de opção; data limitada a 5 anos;
+"0 de 4 feitas"; "1º de março"; a troca de tarefa é anunciada; a barra de opções cabe em telas mais estreitas.
+**Ficou como está, para o dono saber:** os números de exemplo de "Seu desempenho" ("+45 nesta semana") e da
+"Meta da semana" (92 na semana) não batem entre si; já vinham do "antes" e o Aaron pediu para manter o resto.
+O lima do dia de hoje (barra e anel) tem contraste baixo com o creme no tema claro, mas tem rótulo em texto.
+Não foi feito: Lighthouse (só é exigido antes de ir ao site) e teste com leitor de tela real.
+
+**Onde sai do DESIGN.md, além da lista abaixo:** o Plano de hoje em carrossel (no sistema as tarefas ficam
+lado a lado); a seta ou o play 3D no lugar do botão "Continuar"; Caveat em "continuar" e nas notas da meta.
+
+**Arquivos da rodada 2:** `fonte/` tem agora a versão nova (`main.html`, `mesa.html`, `ingresso-fim.html`,
+`pro.css`, `pro.js`) e `comparacao.html` (a página que põe as duas versões lado a lado); a versão de ontem
+ficou em `fonte-rodada-1/`. Em `objetos-novos/` entraram `cal-a`, `cal-b`, `seta-a` e `seta-b` (PNG recortado
+e o texto do pedido).
+
+**Custo da rodada 2:** 4 imagens no Nano Banana 2 (2 calendários e 2 setas). Total da proposta: 11 imagens.
+
+## Rodada 1 (15/12/2026): o que o Aaron pediu
 Manter os blocos que ele escolheu para o Início (cartão da prova, continue de onde parou, plano de hoje,
 meta da semana, seus simulados, seu desempenho, preparação para a prova) e tirar a cara de "feito por IA":
 mais elementos de estudo, mais 3D, mais imagem, mais cor das matérias, bordas e sombras trabalhadas, interativo.

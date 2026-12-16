@@ -16,12 +16,15 @@
     <p class="pz-mat">Biologia</p>
     <h2 id="pz-cont-t">Genética: 1ª lei de Mendel</h2>
     <div class="pz-cont-linha">
-      <span class="pz-nivel" data-n="2"><i></i><i></i><i></i>nível intermediário</span>
       <ol class="pz-bolhas" id="pz-cont-bolhas" aria-label="Questão 7 de 18"></ol>
       <span class="pz-cont-onde">questão <b>7</b> de 18</span>
     </div>
   </div>
-  <button type="button" class="pz-tecla pz-tecla-mat pz-tecla-g">Continuar</button>
+  <div class="pz-cont-ir">
+    <button type="button" class="pz-ir pz-ir-seta" data-cont="seta" aria-label="Continuar de onde parou"><img src="pro/seta-a.webp" alt="" width="360" height="360"></button>
+    <button type="button" class="pz-ir pz-ir-play" data-cont="play" aria-label="Continuar de onde parou" hidden><img src="pro/seta-b.webp" alt="" width="320" height="360"></button>
+    <button type="button" class="pz-ir pz-ir-mao" data-cont="mao" aria-label="Continuar de onde parou" hidden><span class="pz-mao" aria-hidden="true">continuar</span><svg viewBox="0 0 124 34" aria-hidden="true"><path d="M5 20C30 8 66 6 112 17"/><path d="M98 5l16 12-17 11"/></svg></button>
+  </div>
 </section>
 
 <!-- PLANO DE HOJE -->
@@ -31,63 +34,104 @@
       <h2 id="pz-plano-t">Plano de hoje</h2>
       <p class="pz-sub">Primeiro a sua revisão, depois o que mais cai na Unesp.</p>
     </div>
-    <p class="pz-plano-conta" aria-live="polite"><span class="pz-plano-pinos" aria-hidden="true"><i></i><i></i><i></i></span><b id="pz-plano-n">0 de 3</b> feitos</p>
+    <p class="pz-plano-conta" aria-live="polite"><span class="pz-plano-pinos" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b id="pz-plano-n">0 de 4</b> feitas</p>
   </header>
-  <ol class="pz-tarefas">
-    <li class="pz-tarefa pz-da-casa">
-      <div class="pz-tarefa-topo"><span class="pz-ordem" aria-hidden="true">1º</span><img src="pro/fichas.webp" alt="" width="341" height="360"><button type="button" class="pz-feito" aria-pressed="false" aria-label="Marcar a revisão como feita"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#pz-i-ok"/></svg></button></div>
-      <div class="pz-tarefa-corpo">
-        <h3 class="pz-rev"><b>14</b> <span>questões para revisar</span></h3>
-        <p class="pz-porque">O que você errou volta até você acertar.</p>
-        <p class="pz-info">Cerca de 23 min.</p>
-        <button type="button" class="pz-tecla">Revisar</button>
-      </div>
-    </li>
-    <li class="pz-tarefa m-fis">
-      <div class="pz-tarefa-topo"><span class="pz-ordem" aria-hidden="true">2º</span><img src="pro/lampada.webp" alt="" width="406" height="420"><button type="button" class="pz-feito" aria-pressed="false" aria-label="Marcar Eletrodinâmica como feita"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#pz-i-ok"/></svg></button></div>
-      <div class="pz-tarefa-corpo">
-        <p class="pz-mat">Física</p>
-        <h3>Eletrodinâmica</h3>
-        <p class="pz-porque">Seu menor acerto, e cai em 9 de cada 10 provas da Unesp.</p>
-        <p class="pz-info"><span class="pz-chip pz-nivel" data-n="2"><i></i><i></i><i></i>intermediário</span>10 questões, 15 min</p>
-        <button type="button" class="pz-tecla pz-tecla-mat">Começar</button>
-      </div>
-    </li>
-    <li class="pz-tarefa m-qui">
-      <div class="pz-tarefa-topo"><span class="pz-ordem" aria-hidden="true">3º</span><img src="pro/frasco.webp" alt="" width="410" height="420"><button type="button" class="pz-feito" aria-pressed="false" aria-label="Marcar Estequiometria como feita"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#pz-i-ok"/></svg></button></div>
-      <div class="pz-tarefa-corpo">
-        <p class="pz-mat">Química</p>
-        <h3>Estequiometria</h3>
-        <p class="pz-porque">Cai em 8 de cada 10 provas da Unesp e você ainda não treinou.</p>
-        <p class="pz-info"><span class="pz-chip pz-nivel" data-n="1"><i></i><i></i><i></i>básico</span>10 questões, 15 min</p>
-        <button type="button" class="pz-tecla pz-tecla-mat">Começar</button>
-      </div>
-    </li>
-  </ol>
+  <div class="pz-carro" role="group" aria-roledescription="carrossel" aria-label="Tarefas do plano de hoje">
+    <button type="button" class="pz-carro-seta pz-carro-ant" id="pz-carro-ant" aria-label="Tarefa anterior" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+    <ol class="pz-trilho" id="pz-trilho">
+      <li class="pz-tarefa pz-da-casa">
+        <div class="pz-tarefa-arte" aria-hidden="true"><span class="pz-ordem">1º</span><img draggable="false" src="pro/fichas.webp" alt="" width="341" height="360"></div>
+        <div class="pz-tarefa-corpo">
+          <h3 class="pz-rev"><b>14</b> <span>questões para revisar</span></h3>
+          <p class="pz-porque">O que você errou volta até você acertar.</p>
+          <p class="pz-info">Cerca de 23 min.</p>
+        </div>
+        <div class="pz-tarefa-acao">
+          <button type="button" class="pz-feito" aria-pressed="false"><i><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#pz-i-ok"/></svg></i><span>Marcar como feita</span></button>
+          <button type="button" class="pz-tecla pz-tecla-g">Revisar</button>
+        </div>
+      </li>
+      <li class="pz-tarefa m-fis">
+        <div class="pz-tarefa-arte" aria-hidden="true"><span class="pz-ordem">2º</span><img draggable="false" src="pro/tomada.webp" alt="" width="420" height="383" id="pz-ic-fis"></div>
+        <div class="pz-tarefa-corpo">
+          <p class="pz-mat">Física</p>
+          <h3>Eletrodinâmica</h3>
+          <p class="pz-porque">Seu menor acerto, e cai em 9 de cada 10 provas da Unesp.</p>
+          <p class="pz-info"><span class="pz-chip pz-nivel" data-n="2"><i></i><i></i><i></i>intermediário</span>10 questões, 15 min</p>
+        </div>
+        <div class="pz-tarefa-acao">
+          <button type="button" class="pz-feito" aria-pressed="false"><i><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#pz-i-ok"/></svg></i><span>Marcar como feita</span></button>
+          <button type="button" class="pz-tecla pz-tecla-mat pz-tecla-g">Começar</button>
+        </div>
+      </li>
+      <li class="pz-tarefa m-qui">
+        <div class="pz-tarefa-arte" aria-hidden="true"><span class="pz-ordem">3º</span><img draggable="false" src="pro/balanca.webp" alt="" width="420" height="324" id="pz-ic-qui"></div>
+        <div class="pz-tarefa-corpo">
+          <p class="pz-mat">Química</p>
+          <h3>Estequiometria</h3>
+          <p class="pz-porque">Cai em 8 de cada 10 provas da Unesp e você ainda não treinou.</p>
+          <p class="pz-info"><span class="pz-chip pz-nivel" data-n="1"><i></i><i></i><i></i>básico</span>10 questões, 15 min</p>
+        </div>
+        <div class="pz-tarefa-acao">
+          <button type="button" class="pz-feito" aria-pressed="false"><i><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#pz-i-ok"/></svg></i><span>Marcar como feita</span></button>
+          <button type="button" class="pz-tecla pz-tecla-mat pz-tecla-g">Começar</button>
+        </div>
+      </li>
+      <li class="pz-tarefa m-mat">
+        <div class="pz-tarefa-arte" aria-hidden="true"><span class="pz-ordem">4º</span><img draggable="false" src="pro/abaco.webp" alt="" width="420" height="420"></div>
+        <div class="pz-tarefa-corpo">
+          <p class="pz-mat">Matemática</p>
+          <h3>Função do 2º grau</h3>
+          <p class="pz-porque">Cai em 7 de cada 10 provas da Unesp e o seu acerto está em 60%.</p>
+          <p class="pz-info"><span class="pz-chip pz-nivel" data-n="2"><i></i><i></i><i></i>intermediário</span>10 questões, 15 min</p>
+        </div>
+        <div class="pz-tarefa-acao">
+          <button type="button" class="pz-feito" aria-pressed="false"><i><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#pz-i-ok"/></svg></i><span>Marcar como feita</span></button>
+          <button type="button" class="pz-tecla pz-tecla-mat pz-tecla-g">Começar</button>
+        </div>
+      </li>
+    </ol>
+    <button type="button" class="pz-carro-seta pz-carro-prox" id="pz-carro-prox" aria-label="Próxima tarefa"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+  </div>
+  <div class="pz-carro-pontos" id="pz-pontos"></div>
+  <p class="pz-so-leitor" id="pz-carro-voz" aria-live="polite"></p>
 </section>
 
-<!-- META DA SEMANA + SEUS SIMULADOS -->
+<!-- META DA SEMANA + MEUS RESULTADOS -->
 <div class="pz-dupla">
   <section class="pz-cartao pz-meta" aria-labelledby="pz-meta-t" data-bloco="meta">
-    <img class="pz-obj pz-obj-meta" src="pro/alvo.webp" alt="" width="321" height="360">
     <h2 id="pz-meta-t">Meta da semana</h2>
     <p class="pz-sub">Questões respondidas de segunda a domingo.</p>
-    <div class="pz-meta-topo">
-      <div class="pz-anel" role="img" aria-label="61% da meta da semana">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="pz-anel-trilho" cx="60" cy="60" r="48"/><circle class="pz-anel-v" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="61 100"/></svg>
-        <b>61<small>%</small></b>
+    <div class="pz-graf" data-graf="barras">
+      <div class="pz-meta-topo">
+        <div class="pz-anel" role="img" aria-label="61% da meta da semana">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="pz-anel-trilho" cx="60" cy="60" r="48"/><circle class="pz-anel-v" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="61 100"/></svg>
+          <b>61<small>%</small></b>
+        </div>
+        <div class="pz-meta-num">
+          <p><b>92</b> <span>de 150</span></p>
+          <p class="pz-mao pz-meta-nota">faltam 58: uns 20 por dia até domingo</p>
+        </div>
       </div>
-      <div class="pz-meta-num">
-        <p><b>92</b> <span>de 150</span></p>
-        <p class="pz-mao pz-meta-nota">faltam 58: uns 20 por dia até domingo</p>
-      </div>
+      <div class="pz-barras" id="pz-barras" role="img" aria-label="Segunda 22, terça 18, quarta 25, hoje 27 questões; para bater a meta, 20 por dia de sexta a domingo"></div>
     </div>
-    <div class="pz-semana" id="pz-semana" role="img" aria-label="Segunda 22, terça 18, quarta 25, hoje 27 questões; sexta, sábado e domingo ainda por fazer"></div>
+    <div class="pz-graf" data-graf="trilha" hidden>
+      <div class="pz-trilha-topo pz-meta-num">
+        <p><b>92</b> <span>de 150</span></p>
+        <span class="pz-trilha-pc">61%</span>
+      </div>
+      <div class="pz-faixa" id="pz-faixa" role="img" aria-label="Da meta de 150: segunda 22, terça 18, quarta 25, hoje 27; faltam 58"></div>
+      <div class="pz-faixa-leg" id="pz-faixa-leg" aria-hidden="true"></div>
+      <div class="pz-ritmos">
+        <div><b>23</b><span>por dia, o seu ritmo</span></div>
+        <div><b>20</b><span>por dia, o que falta</span></div>
+      </div>
+      <p class="pz-mao pz-meta-nota pz-trilha-nota">nesse ritmo você fecha a meta no domingo</p>
+    </div>
   </section>
 
   <section class="pz-cartao pz-sims" aria-labelledby="pz-sims-t" data-bloco="simulados">
-    <img class="pz-obj pz-obj-sims" src="pro/cronometro.webp" alt="" width="250" height="360">
-    <h2 id="pz-sims-t">Seus simulados</h2>
+    <h2 id="pz-sims-t">Meus resultados</h2>
     <p class="pz-sub">Os últimos 3. A nota subiu 7 pontos desde o primeiro.</p>
     <ol class="pz-sim-lista">
       <li class="pz-sim">
