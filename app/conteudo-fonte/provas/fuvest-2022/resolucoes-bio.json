@@ -412,7 +412,10 @@
    "antes": {
     "texto": "O esquema mostra uma colônia azul (selvagem) em que surgem mutantes pretos (X) e brancos (Y). Cada condição seleciona quem sobrevive: na I só sobram pretos (X); na II só sobram brancos (Y); na III a colônia continua quase toda azul, com um X e um Y; na IV só sobram azuis. As mutações surgiram antes, ao acaso; a condição só seleciona.",
     "formulas": [
-     "I → só X | II → só Y | III → maioria azul com X e Y | IV → só azuis"
+     "condição I: só X",
+     "condição II: só Y",
+     "condição III: maioria azul, com uma X e uma Y",
+     "condição IV: só azuis"
     ],
     "simbolos": [
      [
@@ -437,26 +440,26 @@
    "passos": [
     {
      "faz": "Leia o esquema",
-     "conta": "I: só X | II: só Y | III: azuis com um X e um Y | IV: só azuis",
-     "porque": "Cada condição seleciona um tipo.",
+     "conta": "azul: bactéria sem mutação\nI: sobraram só as X\nII: sobraram só as Y\nIII: quase todas azuis, uma X e uma Y\nIV: só azuis",
+     "porque": "Quem sobra numa condição é quem tem vantagem nela.",
      "tipo": "localizar"
     },
     {
-     "faz": "Teste a C",
-     "conta": "II → só Y sobrevive → Y resiste ao que há no meio II",
-     "porque": "Com penicilina, Y seria resistente.",
+     "faz": "Teste a condição II",
+     "conta": "só Y sobreviveu\nY resiste ao que há no meio II",
+     "porque": "Se o meio II tem penicilina, a mutação Y dá resistência a ela; o antibiótico seleciona, não cria a mutação.",
      "tipo": "comparar"
     },
     {
-     "faz": "Elimine as outras",
-     "conta": "A: X sobreviveu em I, não poderia estar sem glicose | B: em III a maioria é azul | D: em IV X e Y sumiram | E: a condição não muda a taxa de mutação",
-     "porque": "Contradizem o esquema.",
+     "faz": "Teste as outras relações",
+     "conta": "I: X sobreviveu, então não perdeu a fonte de carbono\nIII: X não foi favorecida\nIV: X e Y sumiram\ncondição: seleciona, não cria mutação",
+     "porque": "Cada uma contradiz o que o esquema mostra. Caem A, B, D e E.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conclua",
-     "conta": "alternativa C",
-     "porque": "Y confere resistência ao antibiótico do meio II.",
+     "faz": "Ligue à alternativa",
+     "conta": "Y resistente à penicilina do meio II",
+     "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
    ],
