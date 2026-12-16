@@ -40,6 +40,7 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 | Q03.8 | 6 | 1 | 21 | 2/6/12 | — | 6 / 0 (2 refeitas na 2ª tentativa por vazamento de símbolo no leigo.py, passaram) |
 | Q04.1 | 52 | 5 | 159 | 5/69/109 | — (Pd096fa40: print sem o esquema, para a coordenação) | 42 / 10 |
 | Q04.2 | 30 | 3 | 115 | 5/44/53 | — | 29 / 1 |
+| Q04.4 | 69 | 6 | 229 | 11/92/98 | — | 47 / 22 |
 | Q04.5 | 13 | 2 | 32 | 2/11/19 | — | 11 / 2 |
 | Q05.1 | 31 | 3 | 65 | 2/29/33 | — | 26 / 5 |
 | Q05.2 | 54 | 5 | 169 | 11/69/73 | — | 44 / 10 |
