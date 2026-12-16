@@ -175,7 +175,8 @@ def esconde_letras(r, e):
     return r
 
 
-_LET = r'(?<![A-Za-zÀ-ú0-9\[−═≡°=–])(?<![A-Za-z0-9]\.)[A-E](?![A-Za-zÀ-ú0-9\]−═≡=–])'
+# letra seguida de índice ou expoente é elemento de fórmula ("alternativa A, C₂H₄O"), não rótulo (SR-5, 16/12)
+_LET = r'(?<![A-Za-zÀ-ú0-9\[−═≡°=–])(?<![A-Za-z0-9]\.)[A-E](?![A-Za-zÀ-ú0-9\]−═≡=–₀-₉⁰-⁹])'
 _LISTA = _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')+'
 
 
