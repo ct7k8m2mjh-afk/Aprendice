@@ -72,6 +72,7 @@ Não repita a conta. Confira por um caminho diferente, por exemplo:
 
 ### `erradas`: de onde vem cada distrator (princípio "Errar ensina")
 - Uma entrada para cada letra errada, em até ~30 palavras.
+- Cada entrada é o bloco "Por que eu errei" da correção (dono, 05/11/2026): diga o que faltou no raciocínio de quem marcou aquela letra, com a origem real ("X sai de…") ou o teste objetivo ("X não confere…").
 - Quando um erro típico real chega exatamente ao valor, escreva "X sai de …" e mostre a conta. Por exemplo: "Parou numa etapa: calculou só o gasto do degrau, 1/5 × 50 = 10 kg".
 - Quando nenhuma conta plausível chega ao valor, escreva "X não confere" e mostre o teste objetivo que derruba a alternativa. **Nunca invente uma origem.** Proibido: "provavelmente", "talvez", "chute", "distrator", "não sai de conta nenhuma" sem o teste.
 - Nas questões de leitura, diga o que a alternativa afirma e onde o texto a desmente ou deixa de sustentá-la. Ela pode ser extrapolação, generalização, inversão, verdadeira mas fora do que se pede, ou meia verdade.
@@ -90,11 +91,11 @@ Use quando a dificuldade ou o degrau do banco parecem errados, com a justificati
 
 ## Regras que não se quebram
 
-1. **Resolva antes de ver o gabarito.** Se o seu resultado divergir do gabarito publicado, a questão vai para a fila de exceção. Nunca ajuste a resolução ao gabarito sem explicar. Sem gabarito publicado (ou só o preliminar), vale o gabarito do Aprendice: dois especialistas às cegas na mesma letra (e na do preliminar, se houver) — princípio 2, dono, 11/11/2026. Pode buscar na web gabaritos e resoluções publicadas para conferir; registre a fonte e nunca copie o texto.
+1. **Resolva antes de ver o gabarito.** Se divergir, procure na web errata, gabarito definitivo e resoluções publicadas. Vale o gabarito oficial: entenda e explique no `alerta` por que ele é o certo. A questão só sai com anulação confirmada pela banca ou como "Questão anulada pelo Aprendice" (gabarito que contradiz fatos ou contas, ou enunciado com erro), decisões do dono de 12/11 e 13/11/2026; fica pendente só o que não se resolver assim. Nunca ajuste a resolução ao gabarito sem explicar. Sem gabarito publicado (ou só o preliminar), vale o gabarito do Aprendice: dois especialistas às cegas na mesma letra (e na do preliminar, se houver) — princípio 2, dono, 11/11/2026. Pode buscar na web gabaritos e resoluções publicadas para conferir; registre a fonte e nunca copie o texto.
 2. **Toda conta é conferida por código** (Python) antes de entrar, inclusive as contas das `erradas`.
 3. **Nada de fato sem fonte.** Datas, autores, dados biológicos e constantes têm que ser conferíveis. Na dúvida, não afirme.
 4. **Questão de prova versus Questão Aprendice** (ver `docs/questoes-aprendice.md`). A resolução nunca cita site didático. Na Questão Aprendice, ela nunca chama a questão pelo nome de uma banca.
-5. **Revisão em lentes** (ver `docs/fabrica-de-conteudo-api.md`). Nada entra no app sem passar por elas.
+5. **Revisão em lentes.** Na fábrica pela API: fatos, didática e fatos de novo (ver `docs/fabrica-de-conteudo-api.md`). Nas sessões de resolução com agentes (dono, 11/11/2026): o resolvedor confere a si mesmo e um conferente por lote faz fatos e didática numa passada, reconferindo só o que foi corrigido. Nada entra no site sem uma dessas duas conferências.
 6. **Sem emoji, sem "Ótima pergunta!", sem enrolação.** O tom é de professor bom de cursinho: direto, seguro e gentil.
 
 ## O que os vídeos ensinam (vale para todas as matérias)

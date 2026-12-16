@@ -9,7 +9,7 @@ Antes de cada tarefa visual, a sessão escolhe a ferramenta por esta tabela e di
 | Quando | Ferramenta | Como |
 |---|---|---|
 | Antes de publicar qualquer mudança visual | **Chrome DevTools** (MCP `chrome-devtools`) | `lighthouse_audit` (acessibilidade, boas práticas) e gravação de desempenho (CLS, LCP) na tela alterada, em 1440×900, claro e escuro. Nada piora em relação ao que está no ar. O placar vai junto do aviso de publicação. Se o MCP não carregar, usar o Lighthouse pela linha de comando com o Chromium do ambiente. |
-| Toda ilustração, capa, banner, arte de tela vazia ou imagem de proposta | **Nano Banana 2** (`.claude/skills/nano-banana-2/`) | Prompt com as cores em hexadecimal e "sem texto". Conferir quantidades e o tom do papel (corrigir para #F4EFE6 depois de gerar). Converter o JPEG da API para PNG quando precisar de transparência. Sempre vai à página de aprovação. |
+| Toda ilustração, capa, banner, arte de tela vazia ou imagem de proposta | **Nano Banana 2** (`.claude/skills/nano-banana-2/`) | Prompt com as cores em hexadecimal e "sem texto". Conferir quantidades e o tom do papel (corrigir para o token do lugar depois de gerar: fora das matérias, papel #F5F0E6 ou folha #FCFAF5; dentro, o véu da matéria). Converter o JPEG da API para PNG quando precisar de transparência. Sempre vai à página de aprovação. |
 
 ## Por tipo de tarefa
 

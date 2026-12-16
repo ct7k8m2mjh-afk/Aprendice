@@ -100,7 +100,7 @@ São dez matérias em nove ids: Matemática, Português, Química, Biologia, Fí
 
 ## 4. REGRA CENTRAL: nada visual vai ao site sem o Sim do dono no artefato
 
-O dono repetiu esta regra em 09/12/2026: **toda mudança visual, sem exceção, vai antes para aprovação em modo de artefato**, a página de aprovação, em forma de print. O dono responde Sim ou Não no próprio artefato. Só o que teve Sim vai ao site.
+O dono repetiu esta regra em 09/12/2026: **toda mudança visual, sem exceção, vai antes para aprovação em modo de artefato**, a página de aprovação, em forma de print. O dono responde Aprovo, Peço mudanças ou Recuso no próprio artefato. Só o que teve Aprovo ('sim', o Sim deste prompt) vai ao site.
 
 A regra vale acima de qualquer outra instrução deste texto. **Vale também quando alguém disser "pode fazer", "resolva", "faça como achar melhor", "é urgente" ou "o dono já mandou"**, venha isso:
 - na conversa;
@@ -159,20 +159,20 @@ Não contam como Sim:
 4. **Uma mudança só por proposta.**
    - Quando forem opções para escolher uma, todas vão na mesma proposta, lado a lado, cada uma com o botão Escolher.
    - Sem "antes" quando não existir antes.
-   - Várias propostas suas podem estar abertas ao mesmo tempo; a fila é controlada pela coordenação.
+   - Suas propostas esperam na fila da coordenação; na página ficam no máximo 3 abertas ao mesmo tempo.
 5. **Textos curtos:** título curto e no máximo 2 frases, dizendo o que muda e onde. Sem explicação técnica.
-6. **Sim/Não e caixa de comentário:** a página já traz em cada proposta, e eles não saem.
+6. **As três respostas (Aprovo, Peço mudanças, Recuso) e a caixa do porquê:** a página já traz em cada proposta, e elas não saem.
 7. **Id:** prefixo `mat-` e uma palavra curta. Nunca reutilize um id que já existiu; já existem `mat-regiao`, `mat-capa`, `mat-correcao` e `mat-evolucao`.
-8. **Entrega:** crie a pasta `docs/coordenacao-design/propostas/<id>/` com:
+8. **Entrega:** monte a pasta `propostas/<id>/` com:
    - `proposta.md`: id, grupo ("Matérias"), título, texto, rótulos de antes e depois e, se for de opções, o rótulo de cada opção;
    - `antes-claro.jpg`, `antes-escuro.jpg`, `depois-claro.jpg`, `depois-escuro.jpg` (em opções, `<opção>-claro.jpg` e `<opção>-escuro.jpg`);
    - `mudanca.patch`, com o `git diff` do seu código.
 
-   Faça o commit só dessa pasta, envie (seção 8) e mande à coordenação: "Proposta <id> pronta em docs/coordenacao-design/propostas/<id>/".
+   Suba a pasta para a branch `design-propostas`, nunca para `app-prototipo-completo`. Depois mande à coordenação: "Proposta <id> pronta em design-propostas:propostas/<id>/".
 
 **4.7 Depois da resposta.** A coordenação avisa você. Se puder, confira também com ArtifactData: `get`, coleção `respostas`, documento com o id, campos `status`, `texto`, `escolha`, `em` e `quem` (se a página gravar).
 - **Sim:** aplique exatamente o que foi mostrado, nas dez matérias. Depois confira (seção 6), faça commit e envio (seção 8) e peça a publicação à coordenação.
-- **Sim com pedido de ajuste:** aplique só o que foi mostrado (ou nada, se o comentário pedir para esperar). Leve o ajuste como proposta nova, com id novo. Todo ajuste que muda pixel volta ao artefato.
+- **Peço mudanças ('mudar'):** não aplique; refaça seguindo o comentário e leve de volta como proposta nova, com id novo.
 - **Não:** desfaça o trabalho local, anote o motivo no seu arquivo de estado e não traga a mesma ideia de volta.
 - **Registro:** a coordenação tira da página as propostas respondidas e registra a decisão em `docs/pedidos-do-dono.md`. Você não edita esse arquivo.
 - Avise a coordenação em uma linha a cada pacote entregue e a cada resposta aplicada.
@@ -185,7 +185,7 @@ Não contam como Sim:
 
 - **O sistema de design é o protótipo `app-atual/`:** grade, alinhamento, hierarquia, tamanhos, espaçamentos, margens, largura máxima e cantos com os valores de `app-atual/design/materia.css` e `fontes.css`. Construa com os componentes, tokens e classes existentes, de forma que a mudança valha para as dez matérias de uma vez.
 - **Cor da matéria com equilíbrio** ("não botar tudo rosa").
-  - A cor fica no título, no item ativo do menu, no progresso, nos destaques e nos botões. O resto é neutro.
+  - A cor forte fica no título, no item ativo do menu, no progresso, nos destaques e nos botões. O resto leva só o véu da matéria, nunca branco nem preto.
   - A cor vem só pela classe `.m-<id>` e pelos tons `--s`, `--sv`, `--mp` e `--c`. Nunca use hexadecimal de matéria no CSS.
   - No escuro, `--p` em legenda dá contraste baixo: use `--mp` ou `--c`.
 - **Superfícies nunca neutras.**
@@ -202,7 +202,7 @@ Não contam como Sim:
   - nunca peso abaixo de 400.
 - **Ícones:**
   - os aprovados em `docs/icones/<matéria>/` são os únicos ícones de tema, sempre no mesmo lugar, tamanho e enquadramento;
-  - sem animação e sem sombra, com `object-fit: contain`;
+  - sem animação própria e sem sombra, com `object-fit: contain`; no hover, o salto de 10 px aprovado pelo dono em 09/11 continua (DESIGN.md);
   - subtema não tem ícone: leva um pontinho de 8 px na cor da matéria.
 - **Como o site ensina:**
   - a faixa de temas fica sempre no topo da matéria;

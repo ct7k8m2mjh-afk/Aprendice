@@ -24,7 +24,7 @@ arquivo ou variável. Se o script responder 401/403, avise o dono que a chave n�
 - **Imagem gerada é proposta visual:** vai para a página de aprovação e só entra no site com o Sim do dono
   (decisão do dono, 11/11/2026; página de 02/12/2026).
 - **Princípio 8:** nada de emoji nem visual "de IA" genérico; siga as cores do `DESIGN.md` e de
-  `docs/cores/paleta.json` (cor de cada matéria; fundo creme, nunca branco nem preto) e o estilo dos ícones
+  `docs/cores/paleta.json` (cor de cada matéria; fundo no tom da superfície onde a imagem vai: véu da matéria dentro dela, creme fora, ou transparente; nunca branco nem preto) e o estilo dos ícones
   aprovados em `docs/icones/`. Escreva no prompt as cores em hexadecimal e o estilo exato.
 - **Princípio 12:** nunca peça para copiar uma obra, marca ou personagem existente; use referências só para estilo.
 - **Questão de prova nunca é gerada nem redesenhada** (princípio 1): o print da prova é sempre o original.

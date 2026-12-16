@@ -10,8 +10,8 @@ Créditos mensais cobrem: Messages API, **Message Batches API**, Playground, Age
 
 ## Linha de produção (cada etapa é um lote; nada entra no app sem passar por todas)
 1. **Ingestão** (sem IA): baixar provas públicas, recortar prints, extrair texto, ler o gabarito publicado. Respeitar robots.txt; registrar a origem de cada print (o dono decide sobre direitos de uso).
-2. **Classificação** — modelo rápido (`claude-haiku-5-5`), Batches: matéria, módulo/conteúdo (taxonomia do `dados.json`), dificuldade 1–10, conceito em uma linha, se tem figura.
-3. **Resolução (rascunho)** — `claude-sonnet-5-5`, Batches: campos `antes, pista, passos, resposta, checagem, erradas (origem de cada distrator), armadilha, essencial`. O modelo resolve **antes** de ver o gabarito; divergência com o gabarito publicado → fila de exceção, nunca "ajustar" a resolução ao gabarito sem explicação.
+2. **Classificação** — modelo rápido (`claude-haiku-5-5`), Batches: matéria, módulo/conteúdo (taxonomia do `dados.json`), dificuldade 1–10 (no ENEM, a do INEP/TRI, `docs/provas/nivel-tri.md`), conceito em uma linha, se tem figura.
+3. **Resolução (rascunho)** — `claude-sonnet-5-5`, Batches: campos `antes, pista, passos, resposta, checagem, erradas (origem de cada distrator), armadilha, essencial`. O modelo resolve **antes** de ver o gabarito; se divergir do gabarito publicado, procure na web errata, gabarito definitivo e resoluções publicadas. Vale o gabarito oficial: entenda e explique no `alerta` por que ele é o certo. A questão só sai com anulação confirmada pela banca ou como "Questão anulada pelo Aprendice" (gabarito que contradiz fatos ou contas, ou enunciado com erro), decisões do dono de 12/11 e 13/11/2026; fica pendente só o que não se resolver assim. Nunca ajuste a resolução ao gabarito sem explicar.
 4. **Lente 1 — fatos** — `claude-opus-5-5`, outro prompt, sem ver o raciocínio do rascunho: refaz a questão, confere cada afirmação e número, aponta correções exatas.
 5. **Lente 2 — utilidade e clareza** — `claude-opus-5-5`, prompt diferente: linguagem de aluno, pista que não entrega, distratores honestos.
 6. **Lente 1 de novo** em tudo que mudou.
@@ -22,11 +22,11 @@ O mesmo esquema vale para flashcards e frases (padrão em `docs/pesquisa/padrao_
 ## Regras da fábrica
 - Pasta sugerida: `ferramentas/fabrica/` (scripts) e `fabrica_saida/<lote>/` (resultados, fora do app até aprovação).
 - **Orçamento**: cada lote declara o teto em dólares antes de rodar; o script estima o custo, para se passar do teto e registra o gasto real em `fabrica_saida/gastos.csv`. No Console, definir também limite de gasto da organização.
-- Preferir **Batches** (metade do preço, resposta em até 24 h) para tudo que não é urgente; Messages só para testes.
-- Prompts versionados em arquivo (`ferramentas/fabrica/prompts/*.md`), testados primeiro no Playground com casos difíceis.
-- A chave fica só na variável de ambiente `ANTHROPIC_API_KEY` (segredo do ambiente do Claude Code). Nunca no código, nunca no chat, nunca no repositório.
+- Preferir **Batches** (metade do preço, resposta em até 24 h) para tudo que não é urgente; Messages para testes e para o que for urgente.
+- Prompts versionados em arquivo (`ferramentas/fabrica/prompts/*.md`), testados primeiro pela própria sessão num lote pequeno de casos difíceis.
+- A chave fica só em variável de ambiente (segredo do ambiente do Claude Code): `APRENDICE_API_KEY`; resolve_api.py e conteudo_api.py aceitam também `ANTHROPIC_API_KEY`, e classifica_api.py só `APRENDICE_API_KEY`. Nunca no código, nunca no chat, nunca no repositório.
 - Saída sempre em JSON validado por esquema; resposta que não valida volta para a fila.
-- Nenhum conteúdo da fábrica é "verdade" sem fonte publicada: o gabarito vem da fonte (sem gabarito publicado, só o gabarito do Aprendice: dois especialistas às cegas na mesma letra — princípio 2), a resolução é conferida, as frases de teoria citam a fonte.
+- Nenhum conteúdo da fábrica é "verdade" sem fonte publicada: o gabarito vem da fonte (sem gabarito publicado, só o gabarito do Aprendice: dois especialistas às cegas na mesma letra — princípio 2; na Questão Aprendice, o gabarito é do especialista da matéria, confirmado de forma independente pela lente de fatos — princípio 2), a resolução é conferida, as frases de teoria citam a fonte.
 
 ## Piloto de Português (19/11/2026): o que já está construído e o que ele mediu
 

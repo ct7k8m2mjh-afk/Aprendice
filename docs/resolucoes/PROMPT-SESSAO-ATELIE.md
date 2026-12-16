@@ -1,3 +1,5 @@
+> **SUBSTITUÍDO em 09/12/2026** pela Coordenação de design (`docs/coordenacao-design/PROMPT-COORDENACAO.md`). Não abra sessão com este prompt; ele fica só como registro.
+
 # Prompt da sessão "Ateliê" — correções visuais, de escrita e de design (pedido do dono, 27/11/2026)
 
 Uma única sessão, sempre aberta, onde o dono pede correções de tela, de texto e de design. Ela não resolve nem revisa

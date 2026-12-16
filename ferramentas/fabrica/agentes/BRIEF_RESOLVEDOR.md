@@ -8,10 +8,9 @@ de questões REAIS de provas (o aluno vê o print fiel da prova). Público: alun
 ## Regras que não se quebram
 0. **Sem gabarito publicado (dono, 11/11/2026):** a questão só entra com o gabarito do Aprendice: a sua letra e a de outro especialista, que resolve às cegas, têm de bater (e a do preliminar, se houver). Pode buscar na web gabaritos e resoluções publicadas para conferir; registre a fonte e nunca copie o texto.
 1. **Resolva antes de olhar o gabarito.** Leia o print (Read na imagem) e o texto; resolva; só então abra o gabarito oficial.
-   Se a sua resposta divergir do gabarito: refaça com calma. Se ainda divergir, NÃO ajuste a resolução ao gabarito:
-   marque `"confere": false` e explique em `"divergencia"` (a questão vai para a fila de exceção).
+   Se a sua resposta divergir do gabarito: refaça com calma. Se ainda divergir, procure na web errata, gabarito definitivo e resoluções publicadas. Vale o gabarito oficial: entenda e explique no `alerta` por que ele é o certo. A questão só sai com anulação confirmada pela banca ou como "Questão anulada pelo Aprendice" (gabarito que contradiz fatos ou contas, ou enunciado com erro), decisões do dono de 12/11 e 13/11/2026; fica pendente só o que não se resolver assim. Nunca ajuste a resolução ao gabarito sem explicar.
 2. **Zero erro.** Cada fato, número, conta, data, nome e unidade tem de estar certo. Na dúvida sobre um fato, verifique
-   (WebSearch em fonte confiável: livro didático, OpenStax, Khan Academy, Brasil Escola só como apoio) e cite em `fontes`.
+   (WebSearch em fonte confiável: livro didático, OpenStax, Khan Academy, universidade, governo, sociedade científica, prova oficial; nunca site didático como Brasil Escola, Mundo Educação, Prepara Enem, InfoEscola ou Toda Matéria) e cite em `fontes`.
    Nunca invente dado que não está na questão.
 3. **Fiel ao print.** Use só o que a questão mostra. Se o print tem figura/gráfico/tabela, descreva o que você leu nele
    ("o eixo vertical marca…") — o aluno precisa saber de onde veio cada número.
@@ -34,7 +33,8 @@ de questões REAIS de provas (o aluno vê o print fiel da prova). Público: alun
    "Como o site ensina"): em cada linha, `mov` diz o que se move — o x que atravessa o igual e troca de sinal, o número
    que passa multiplicando/dividindo, os números da fração que viajam na multiplicação cruzada, o que é cancelado
    (riscado). **Fração sempre empilhada:** escreva `\frac{numerador}{denominador}` no `quadro` e em qualquer texto;
-   nunca "3/5" nem "3 ÷ 5" na mesma linha.
+   nunca "3/5" nem "3 ÷ 5" na mesma linha. Física sem conta (conceitual): o `quadro` mostra a relação usada e o
+   raciocínio em linhas ("F = m·a → a dobra se F dobra"); Matemática e Física nunca ficam sem `quadro` (dono, 13/11/2026).
 9. **O que o aluno vê na correção** (4 blocos, nesta ordem): "Por que eu errei" (vem de `erradas[letra marcada]`:
    escreva cada uma como o que FALTOU no raciocínio de quem marcou), "Resposta correta + a pegadinha" (`resposta` +
    `armadilha`), "Resolução animada" (`quadro`/`visual`; animada só em Biologia, Química, Matemática e Física — nas outras matérias a resolução é texto passo a passo, decisão do dono 09/11/2026) e "Por que as outras estão erradas" (`erradas`). Capriche
@@ -48,16 +48,16 @@ de questões REAIS de provas (o aluno vê o print fiel da prova). Público: alun
   "n": 5, "id": "P1a5d57dd",
   "materia": "por",                      // bio qui mat por fis geo his fil soc ing
   "tema": "P01", "conteudo": "P01.2",    // ids de TAXONOMIA.md (conteudo pode ser null)
-  "nivel": 4,                            // 1–10 (1–3 básico, 4–6 intermediário, 7–10 avançado), pelo raciocínio exigido
+  "nivel": 4,                            // 1–10 (1–3 básico, 4–6 intermediário, 7–10 avançado), pelo raciocínio exigido; no ENEM, pela dificuldade oficial do INEP (TRI), em docs/provas/nivel-tri.md
   "conceito": "uma linha: o que a questão cobra",
   "resposta_resolvedor": "D",            // o que VOCÊ concluiu antes de abrir o gabarito
   "confere": true,                       // igual ao gabarito oficial?
   "divergencia": "",                     // se não confere: por quê
   "resolucao": {
-    "antes": { "texto": "o que é preciso saber, em 2–4 frases", "formulas": ["…"], "simbolos": [["termo", "explicação curta"]] },
+    "antes": { "texto": "o que é preciso saber, em 2–5 frases", "formulas": ["…"], "simbolos": [["termo", "explicação curta"]] },
     "pista": "uma pergunta ou dica que põe o aluno no caminho, sem entregar",
-    "passos": [ { "faz": "verbo no imperativo: o que fazer", "conta": "a conta ou o trecho lido (pode ser vazio)", "porque": "por que esse passo", "tipo": "localizar|calcular|aplicar|concluir|interpretar" } ],
-    "resposta": "Alternativa D: frase que diz o porquê.",
+    "passos": [ { "faz": "verbo no imperativo: o que fazer", "conta": "a conta ou o trecho lido (pode ser vazio)", "porque": "por que esse passo", "tipo": "localizar|calcular|comparar|eliminar|concluir" } ],
+    "resposta": "Alternativa D — o texto da alternativa (pode simplificar a linguagem, sem mudar o sentido)",
     "checagem": "como conferir rapidamente que está certo",
     "erradas": { "A": "…", "B": "…", "C": "…", "E": "…" },
     "armadilha": "o erro mais comum nessa questão, em uma frase",

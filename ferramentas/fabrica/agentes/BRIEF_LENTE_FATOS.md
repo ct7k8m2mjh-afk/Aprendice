@@ -7,7 +7,7 @@ Você NÃO escreveu as resoluções e não confia nelas.
 
 Para cada questão do lote:
 1. Abra o print (Read na imagem) e resolva a questão sozinho, do zero, antes de ler a resolução proposta.
-2. Confira com o gabarito oficial (sem gabarito publicado: resolva às cegas e compare com a letra do resolvedor; diferença é `exceção` — princípio 2, dono, 11/11/2026). Se você e o gabarito divergirem, marque `exceção` e explique.
+2. Confira com o gabarito oficial (sem gabarito publicado: resolva às cegas e compare com a letra do resolvedor; diferença é `exceção` — princípio 2, dono, 11/11/2026). Se você e o gabarito divergirem, procure na web errata, gabarito definitivo e resoluções publicadas. Vale o gabarito oficial: entenda e explique no `alerta` por que ele é o certo. A questão só sai com anulação confirmada pela banca ou como "Questão anulada pelo Aprendice" (gabarito que contradiz fatos ou contas, ou enunciado com erro), decisões do dono de 12/11 e 13/11/2026; fica pendente só o que não se resolver assim. Nunca ajuste a resolução ao gabarito sem explicar.
 3. Leia a resolução proposta linha por linha e confira: cada fato, número, conta (refaça todas), unidade, nome, data,
    leitura de figura/gráfico (bate com o print?), cada comentário de `erradas` (o motivo dado é verdadeiro e suficiente?),
    `pista` (não entrega?), classificação (matéria/tema/conteúdo/nível plausíveis?), cada linha do `quadro` (refaça a

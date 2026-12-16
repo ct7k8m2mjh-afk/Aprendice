@@ -19,11 +19,10 @@ questão. Fala com o dono em português do Brasil, simples. Mantém a própria c
 - Nunca usa send_message com as sessões (pede aprovação ao dono). Fala com elas criando a sessão com o prompt certo.
 
 ## Sessões de matéria
-- 6 matérias ao mesmo tempo (dono, 13/11: pediu Geografia de volta e autorizou uso extra): Matemática, Física, Química,
-  Biologia, Português e Geografia. História, Inglês e Filosofia e Sociologia acabaram.
-- Modo enxuto (PROMPT-SESSAO-RESOLUCOES.md): lote de 50, 200 questões por sessão (4 lotes; dono 19/11), 6 agentes resolvem em paralelo, 2 conferentes (25 cada) em
-  segundo plano enquanto o próximo lote já anda; a conversa principal só organiza. Troca pelo contexto (40%), não por
-  número de lotes. Sessão de revisão separada: NÃO (avaliado em 13/11: o lote fica preso à sessão que o abriu, falar entre
+- No máximo 4 sessões ao mesmo tempo (dono, 21/11/2026): termina uma matéria e liga a próxima.
+- Modo enxuto (PROMPT-SESSAO-RESOLUCOES.md): lote de 50, 200 questões por sessão (4 lotes; dono 19/11), no máximo 3 agentes ao mesmo tempo (resolvedores e conferente), 1 conferente por
+  lote (dono, 11/11; partes de até 25) em segundo plano enquanto o próximo lote já anda; a conversa principal só
+  organiza. Troca ao gravar o 4º lote ou antes, se passar de 40% do contexto. Sessão de revisão separada: NÃO (avaliado em 13/11: o lote fica preso à sessão que o abriu, falar entre
   sessões pede aprovação ou consulta repetida, e o conferente em segundo plano já trabalha em paralelo e às cegas).
 - A sessão escreve FIM, PENDENCIAS ou ACABOU em docs/resolucoes/caixa/<m>.md (commit) e, no FIM, encerra.
 - Abrir sessão: create_session (Opus, ambiente env_01PD36og67UPYvCWa3DcbQpX, source_url
@@ -56,6 +55,8 @@ partes" do PROMPT-SESSAO-RESOLUCOES.md). A sessão sem --parte é a parte 1.
 3. Sessões vivas: `python3 ferramentas/resolucoes/vez.py <m>` para cada matéria da tabela. LIVRE com sessão marcada como
    trabalhando = a sessão caiu ou parou → abrir nova (a anterior: anotar para o dono arquivar).
 4. Publicação a cada 500 resolvidas a mais que publicacao.json: build em segundo plano (converte+tsc+vitest), verde →
+   antes de publicar, ler o `git log` de app/src e app/public desde a última publicação de produção; se houver commit
+   visual sem id de proposta aprovada, não publicar e escrever em docs/coordenacao-design/para-design.md; senão,
    create_deployment (dados na seção Publicação) e ENCERRAR a vez; na rodada seguinte conferir a contagem no site e
    registrar.
 5. Painel: só a cada 1.000 resolvidas a mais (seção Painel); nesse momento ler também as respostas do dono (ArtifactData
@@ -90,7 +91,6 @@ REGRA para qualquer trabalho em paralelo: logo depois do `lote.py proximo`, comm
 - No ar: dpl_Ho7ikkdfpS7HHZkXnFsGzFR22Kas (commit 62c4b05e, login de demonstração), 26.549 resoluções. publicacao.json corrigido.
 - Conferido no site às 22h15 UTC: com_resolucao soma 26.549 (relatorio.json). Ambiente novo da conta nova: "Aprendice"
   (env_017uFXKuGZ3YGuXrgUUTdSAd, libera aprendice.vercel.app). Faltam os conectores do Vercel e do Supabase: pedido ao dono.
-- Continua valendo "NÃO PUBLICAR" (abaixo) até o dono configurar o Supabase.
 - "Por que eu errei" fracos: dono decidiu (20/11 22h) "ignora API, faça aqui no Claude". Roteiro em
   docs/resolucoes/PROMPT-ERRADAS-CLAUDE.md (provas-alvo, ~1.700: mat ~436, fís ~825, quí ~435). Sessões abertas 22h13 UTC:
   session_01Tq253ZPg9jdmFb9cbntD91 (mat → qui, série mq) e session_01Tq253VAQptS9rzESrtPqkE (fís, série fis). Caixa: conteudo.md.
@@ -130,7 +130,8 @@ as partes 2–4 cobriram o resto). Pendentes "classificação: resolver na maté
 session_01PveEKYJhKA7RfgZCSftpct (bio/qui/mat/fis), session_01PveEKaCdFfRjWqaTYysva1 (geo/his), session_01PveEKYZChYRBxQSMaSYeoU
 (por/fs/ing). Ficam para o dono: 66 "anular" (já no site como indisponível ou para decidir), 17 outra matéria, 4 obra.
 
-## NÃO PUBLICAR até o dono configurar o Supabase (20/11 04h45)
+## SUPERADO em 22/11: NÃO PUBLICAR até o dono configurar o Supabase (20/11 04h45)
+Publicar não depende do Supabase: as contas reais só ligam com VITE_CONTAS_REAIS=1, que o dono autoriza (ver seção de 22/11).
 O ramo já tem as contas de verdade (commits 009df6826, 058fa7ffc, 47e5e6d9c, 834909bfa; docs/contas.md). Publicar antes de o dono
 configurar Site URL/Redirect (Authentication → URL Configuration) e SMTP próprio (Resend/Brevo) deixa os alunos sem conseguir se
 cadastrar. Site no ar: dpl_Ho7ikkdfpS7HHZkXnFsGzFR22Kas (62c4b05e, login de demonstração). Quando o dono avisar: publicar,
@@ -267,10 +268,10 @@ tratar cada mensagem. Na rodada, ler também a caixa.
 2. Contar os lotes de cada sessão (commits com o id dela: `git log --since=<criação> --format=%b | grep -c <id>`).
    Lote começado não se interrompe (dono, 13/11): a sessão só para quando termina os lotes que já abriu. Por isso o
    limite vem no prompt (gravados + abertos < 10 para abrir outro). Na rodada, quem tiver gravados + abertos >= 10 (ou
-   contexto > 40%) recebe send_message priority later: não abrir lote novo, terminar os abertos e mandar TROCA.
+   contexto > 40%): a sessão para sozinha ao gravar o 4º lote (passo 9 do PROMPT-SESSAO-RESOLUCOES) e escreve FIM na caixa.
    Não esperar a sessão pedir (dono, 13/11: Física chegou a 21 lotes sem troca).
-   Para cada sessão trabalhando: get_session. Parada com matéria ainda por fazer → send_message (priority later):
-   "Continue: próximo lote da sua matéria, sem encerrar a vez entre lotes, até o dono mandar parar." Falha por limite
+   Para cada sessão trabalhando: get_session. Parada com matéria ainda por fazer → abrir sessão nova com o prompt-padrão (nunca
+   send_message; ver 'Como trabalha'). Falha por limite
    ou créditos → anotar em docs/resolucoes/conferencia.md e avisar o dono uma vez. Pedido de aprovação sem resposta →
    avisar o dono uma vez. Pediu TROCA → abrir a sessão nova (acima).
 3. Prints: questões pendentes por print (docs/resolucoes/lotes-<m>.md) que não estejam em docs/provas/prints-refeitos.md
@@ -278,7 +279,9 @@ tratar cada mensagem. Na rodada, ler também a caixa.
    sessão da matéria.
 4. `cd app && flock /tmp/converte.lock python3 scripts/converte.py && npx tsc --noEmit -p . && npx vitest run`.
 5. Publicação a cada 500 resoluções novas (compare com `ultima.resolvidas` de docs/resolucoes/publicacao.json), tudo
-   verde: create_deployment produção (time team_ktkWAyK9Cc0bRLSR5qu5GW5b, projeto prj_hVOH7ZV6islXYIUgzmgiJqxvNspM,
+   verde: antes de publicar, ler o `git log` de app/src e app/public desde a última publicação de produção; se houver
+   commit visual sem id de proposta aprovada, não publicar e escrever em docs/coordenacao-design/para-design.md; senão,
+   create_deployment produção (time team_ktkWAyK9Cc0bRLSR5qu5GW5b, projeto prj_hVOH7ZV6islXYIUgzmgiJqxvNspM,
    gitSource github ct7k8m2mjh-afk/Aprendice ref app-prototipo-completo sha=HEAD, projectSettings vite, rootDirectory
    app, installCommand "npm ci", buildCommand "python3 -m pip install -q --break-system-packages pillow numpy scipy &&
    python3 scripts/converte.py && npx vite build", outputDirectory dist, nodeVersion 22.x,
@@ -334,7 +337,9 @@ Painel de decisões do dono (com campo para ele responder): https://claude.ai/ar
 
 ## 27/11: SESSÃO ATELIÊ (pedido do dono)
 Uma sessão só para o dono pedir correções visuais, de escrita e de design: prompt `docs/resolucoes/PROMPT-SESSAO-ATELIE.md`,
-registro `docs/revisao-site/atelie/REGISTRO.md`. Conta como uma das 4 sessões. Ela publica no ar ao fim de cada pedido.
+registro `docs/revisao-site/atelie/REGISTRO.md`. Conta como uma das 4 sessões. De 27/11 a 09/12 houve uma sessão Ateliê. Desde
+09/12 as correções visuais são da Coordenação de design (`docs/coordenacao-design/`), e o que muda pixel só vai ao ar com o
+Sim do dono na página de aprovação.
 
 ### Pedidos do dono vindos do Ateliê
 (o Ateliê escreve aqui o que é da coordenação: resoluções, gabaritos, classificação, provas)

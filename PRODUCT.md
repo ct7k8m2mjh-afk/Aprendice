@@ -7,7 +7,7 @@
 
 web
 
-(Só site, no navegador de computador, celular e tablet, com layout responsivo. Aplicativo de loja está fora do plano — decisão do dono, 05/11/2026.)
+(Só site, no navegador de computador, celular e tablet, com layout responsivo. Aplicativo de loja está fora do plano — decisão do dono, 05/11/2026. Por enquanto, só o computador (1280 e 1440 px): celular e tablet parados até o dono retomar (13/12/2026); depois serão feitos de uma vez, com o computador como referência.)
 
 ## Stack
 
@@ -19,7 +19,7 @@ Todo estudante que vai prestar ENEM ou vestibular no Brasil, para qualquer curso
 
 ## Product Purpose
 
-Estudar pelas questões reais das provas: questões organizadas por nível de dificuldade (básico, intermediário, avançado), resolução comentada que explica a alternativa marcada, teoria em cartões, flashcards curtos, treino geral e simulados (prova inteira por instituição e ano, ou por conteúdo escolhido pelo aluno), com revisão espaçada dos erros. Sucesso = o aluno volta todo dia, retoma de onde parou e erra menos o que já errou.
+Estudar pelas questões reais das provas: questões organizadas por nível de dificuldade (básico, intermediário, avançado), resolução comentada que explica a alternativa marcada, teoria em cartões, flashcards curtos para memorizar (pergunta curta com resposta de uma palavra ou palavra composta, sem ambiguidade; cartão liso, só pergunta e resposta, sem fonte — dono, 16/12/2026), treino geral e simulados (prova inteira por instituição e ano, ou por conteúdo escolhido pelo aluno), com revisão espaçada dos erros. Sucesso = o aluno volta todo dia, retoma de onde parou e erra menos o que já errou.
 
 ## Positioning
 
@@ -33,14 +33,14 @@ Questões reais de prova com fonte e gabarito publicado (sem ele, o gabarito do 
 
 ## Capabilities and Constraints
 
-- Situação (05/11/2026): site publicado em https://aprendice.vercel.app (decisão do dono). Progresso no aparelho; login e IA ainda simulados até a etapa de contas e nuvem.
+- Situação (16/12/2026): site publicado em https://aprendice.vercel.app (decisão do dono). Contas de verdade e progresso na nuvem prontos no código desde 20/11/2026; no ar, só ligam com `VITE_CONTAS_REAIS=1`, que o dono autoriza (antes disso, login de demonstração; dono, 21/11/2026; `docs/contas.md`).
 - Vocabulário fixo (CLAUDE.md): nível (básico, intermediário, avançado), Treine sua evolução, treino geral, simulado (prova inteira ou por conteúdo), flashcard, faixa de temas.
 - Ids de questão e de cartão nunca mudam; mudança de formato exige migração.
-- Matérias: Biologia, Química, Matemática, Português (com conteúdo); Física, História, Geografia, Inglês, Filosofia e Sociologia (uma matéria só, desde o comando 18; estrutura; questões vêm da ingestão de provas e da fábrica de conteúdo). Redação não é matéria do site.
+- Matérias: Biologia, Química, Matemática, Português (com conteúdo); Física, História, Geografia, Inglês, Filosofia e Sociologia (uma matéria só, desde o comando 18; com questões de prova da ingestão das instituições e treino geral). Redação não é matéria do site.
 
 ## Brand Commitments
 
-- Nome APRENDICE; logo manuscrito do fundador (`app-atual/design/marca/`).
+- Nome APRENDICE; logo, ícone e cores oficiais em `docs/identidade-visual/` (cópia da pasta IDENTIDADE VISUAL do Drive; dono, 13/12/2026).
 - Cores por matéria: paleta aprovada em `docs/cores/paleta.json` (aplicada no site): Biologia verde-folha, Química magenta, Matemática azul-marinho vivo, Português roxo, Física laranja, História marrom cor de couro, Geografia azul-petróleo, Inglês vermelho-cereja, Filosofia e Sociologia amarelo-ouro.
 - Sem emoji, sem visual "de IA". Ícones sem animação, trocáveis quando o dono mandar, sempre no lugar e enquadramento do sistema.
 - Sistema de design = o protótipo `app-atual/` (grade, alinhamento, fontes, medidas; CLAUDE.md princípio 8).
@@ -48,7 +48,7 @@ Questões reais de prova com fonte e gabarito publicado (sem ele, o gabarito do 
 
 ## Evidence on Hand
 
-- 2.221 questões reais (Bio 507, Quí 569, Mat 610, Por 535) com print, fonte e gabarito; resoluções revisadas; teoria; 240 flashcards; 160 frases; dicionário (`app-atual/`).
+- 2.261 questões reais no protótipo (Bio 507, Quí 569, Mat 650, Por 535) com print, fonte e gabarito; resoluções revisadas; teoria; 240 flashcards; 160 frases; dicionário (`app-atual/`).
 - Provas completas em importação (ENEM, Fuvest, UFPR, UPE e outras do inventário de 82 instituições). Nenhum depoimento, número de usuários ou parceria: não inventar.
 
 ## Product Principles
@@ -57,7 +57,7 @@ Questões reais de prova com fonte e gabarito publicado (sem ele, o gabarito do 
 2. Errar ensina: a correção começa por "por que eu errei", mostra a pegadinha, anima a resolução e explica as outras alternativas (CLAUDE.md, "Como o site ensina").
 3. Rotina sem atrito: retomar, pausar, teclado, revisão espaçada.
 4. Nunca perder progresso.
-5. Zero erro em material de estudo; tudo com fonte.
+5. Zero erro em material de estudo; resoluções e teoria com fonte; flashcards e frases sem fonte no cartão (criação do Aprendice), com cada fato conferido pela lente de fatos (dono, 16/12/2026).
 
 ## Accessibility & Inclusion
 

@@ -65,7 +65,7 @@ O ideal é que o responsável resolva estes itens antes de colar este texto. Se 
 
 **Trabalho autônomo.** Trabalhe sozinha do começo ao fim. Não peça aprovação de plano, não faça perguntas na conversa e não mande prints na conversa: quem confere é você. Pare só em três casos:
 - antes de mudança visual, e aí a pergunta é a proposta no artefato;
-- antes do que não tem volta: apagar conteúdo, progresso ou artefato, gastar dinheiro;
+- antes do que não tem volta: apagar conteúdo, progresso ou artefato, ou gastar acima do teto declarado;
 - diante de risco de direito autoral ainda não decidido.
 
 Ao terminar cada pedido, diga em poucas linhas o que fez.
@@ -122,12 +122,12 @@ Ao terminar cada pedido, diga em poucas linhas o que fez.
 4. **Quem respondeu.** Em qualquer página que você editar, acrescente, sem mudar o layout, a gravação de `quem` em cada resposta, usando a capacidade de saber quem está vendo. Na resposta, guarde só um identificador opaco, nunca nome nem e-mail. A partir daí, só conta o Sim cujo `quem` é a conta do dono. Sim de outra conta, inclusive a do responsável, vale como comentário. As respostas antigas, sem `quem`, gravadas antes da entrega, continuam valendo.
 
 **Formato de cada proposta. É obrigatório:**
-- **Uma proposta por vez:** cada cartão traz uma mudança só. Podem ficar várias abertas, no máximo uma por sessão, e você controla a ordem da fila. Urgente fura a fila.
+- **Uma proposta por vez:** cada cartão traz uma mudança só. A página mostra só as 3 decisões mais novas (dono, 12/12/2026), então ficam no máximo 3 abertas ao mesmo tempo; você controla a ordem da fila e só publica a próxima quando uma das 3 for respondida. Urgente fura a fila.
 - **Antes e depois lado a lado.** Antes é o que está no ar. Depois é feito no site local, sem commit. Em tela nova, mostre só o depois.
 - **Só computador, claro e escuro.** Nunca celular nem tablet.
 - **Opções para escolher uma** ficam todas na mesma proposta, lado a lado, cada uma com o botão **Escolher**.
 - **Textos curtos:** título curto e no máximo 2 frases, dizendo o que muda e onde.
-- **Pergunta Sim/Não e caixa de comentário** em toda proposta.
+- **As três respostas (Aprovo, Peço mudanças, Recuso) e a caixa do porquê** em toda proposta.
 - **Print sempre.** Vídeo, se houver, é só um extra.
 - **Página limpa:** só ficam as propostas sem resposta.
 - **Prefixos de id:**
@@ -145,7 +145,7 @@ Ao terminar cada pedido, diga em poucas linhas o que fez.
 - array `P` de propostas `{id, grupo, titulo, texto, antes, depois, rotA, rotD, claro?, perto?, ver?}`;
 - imagens `img/<id>-pc.jpg` (claro) e `img/<id>-pcesc.jpg` (escuro);
 - propostas de escolha `{opcoes: [[id, rótulo], ...]}`, com as imagens `img/<id>-icone.png` e `img/<id>-<tela>.jpg`;
-- respostas na coleção `respostas`, um documento por id: `{status: 'sim'|'nao', texto, escolha?, em, quem?}`.
+- respostas na coleção `respostas`, um documento por id: `{status: 'sim'|'mudar'|'nao', texto, escolha?, em, quem?}` ('mudar' e 'nao' trazem o porquê em `texto`).
 
 **Só você publica a página.** Os designers montam o pacote da proposta e mandam a você (seção 7). Para publicar:
 1. Leia a versão no ar (`Artifact`, `action: "read"`) e construa em cima dela, nunca sobre uma cópia velha.
@@ -158,6 +158,7 @@ Ao terminar cada pedido, diga em poucas linhas o que fez.
 **Depois da resposta:**
 - **Sim:** quem fez a proposta aplica exatamente o que foi aprovado, confere (seção 5), faz o commit citando o id da proposta e envia. Você publica (seção 11).
 - **Não:** não se aplica. Anote o comentário e não proponha a mesma coisa de novo.
+- **Peço mudanças ('mudar'):** não se aplica; refaça seguindo o comentário e traga de volta à página como proposta nova, com id novo.
 - **Comentário pedindo ajuste:** é proposta nova, com id novo.
 - **Registro:** ao tirar da página uma proposta respondida, registre em `docs/pedidos-do-dono.md` a data, o id, o Sim, o Não ou a escolha, e o comentário do dono, num commit só desse arquivo ou junto da mudança.
 
@@ -180,7 +181,7 @@ Ao terminar cada pedido, diga em poucas linhas o que fez.
 - **Marca:** tinta #2B2722 (creme #E9E3D8 no escuro) com um único detalhe em lima #B6D312, que nunca é texto sobre creme. O logo é sempre o componente `<Logo>` com `app/src/ui/logo-path.ts`. Não copie o desenho, e ele não muda sem pedido do dono.
 - **Proibido:** emoji, visual "de IA", glifo como ícone, rótulo-chamada acima de título, brilho ou sombra colorida, verde, vermelho ou âmbar fora de certo, errado e aviso. A sombra nunca substitui a borda.
 - **Fração sempre empilhada**, em texto, fórmula e animação.
-- **Ícones:** sem animação e sem sombra. Os aprovados ficam em `docs/icones/<matéria>/`, sempre no mesmo lugar e tamanho. Subtema não tem ícone: leva um pontinho de 8 px na cor da matéria.
+- **Ícones:** sem animação própria e sem sombra; no hover, o salto de 10 px aprovado pelo dono em 09/11 continua (DESIGN.md). Os aprovados ficam em `docs/icones/<matéria>/`, sempre no mesmo lugar e tamanho. Subtema não tem ícone: leva um pontinho de 8 px na cor da matéria.
 - **Quantidade de questões** só nos conteúdos (subtemas). A faixa de temas fica sempre no topo da matéria.
 - **Correção em 4 blocos**, nesta ordem:
   1. Por que eu errei.
@@ -467,7 +468,7 @@ O script do Nano Banana manda um valor de mentira no cabeçalho, e o proxy troca
 - Não envie dados pessoais do aluno, do dono ou do funcionário a serviços externos (LGPD).
 - Nada de e-mail, nome real, senha ou chave em código, commit, documento, artefato ou print.
 
-**Nada irreversível sem perguntar ao humano:** apagar conteúdo, progresso, dados ou artefato, gastar dinheiro. Direito autoral de terceiros é decisão do dono: registre de onde veio cada item e informe uma vez, de forma objetiva.
+**Nada irreversível sem perguntar ao humano:** apagar conteúdo, progresso, dados ou artefato, ou gastar acima do teto declarado. Direito autoral de terceiros é decisão do dono: registre de onde veio cada item e informe uma vez, de forma objetiva.
 
 ---
 

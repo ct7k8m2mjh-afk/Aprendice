@@ -13,7 +13,7 @@ Você é o revisor de design do Aprendice. Você não fez o trabalho que está r
    - tokens de cor;
    - fundo e cartões nunca brancos nem pretos;
    - cor da matéria só no que é da matéria;
-   - fontes Inter Tight, Familjen Grotesk, Dancing Script e Caveat;
+   - fontes Inter Tight (títulos de tela e de bloco), Familjen Grotesk (interface), Dancing Script (nome da matéria), Caveat (contas), Literata (explicação da correção) e DM Sans (só no login);
    - grade, espaçamentos e cantos.
 
 ## Como conferir

@@ -2,7 +2,7 @@
 
 Legenda: **feito** · **em andamento** · **em espera** · **aguardando o dono**. Decisões que valem: `docs/pedidos-do-dono.md` (e `CLAUDE.md`). Texto completo de cada comando: `docs/historico/2026-11-09-antes-da-compactacao/comandos-do-dono.md`.
 
-Toda tarefa visual termina igual (princípio 9 + regra de publicação): 390/768/1280/1440 claro e escuro, agente separado revisando até zerar, testes, commit, publicar no link.
+Toda tarefa visual termina igual (princípio 9 + regra de publicação): 390/768/1280/1440 claro e escuro (390/768 substituídos em 13/12/2026: só computador, por enquanto; voltam quando o dono retomar o celular), agente separado revisando até zerar, testes, commit, publicar no link.
 
 **Estado:** 06/11 publicado no link (commit d85f7293: design do protótipo, paleta e fontes, ícones de tema das 9 matérias, correção em 4 blocos, provas novas, questões de sites fora; o build da Vercel instala numpy e scipy). 06/11 fim do dia: agentes parados pelo limite semanal (volta 12/11, 1h de Brasília); retomar do que ficou salvo no repositório: ícones (23), revisão em slides (24), piloto de resoluções (25), lote 2 rodada 5 (14), auditoria rodada 2 (20).
 

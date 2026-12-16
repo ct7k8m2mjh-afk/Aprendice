@@ -501,8 +501,8 @@ def cmd_proximo(m=None, n=30):
             print(f'Saída: {caminho_saida(nome)}')
             return
     if NOVO and sum(1 for nm, l in reg['lotes'].items() if l['materia'] == m and l['estado'] == 'aberto'
-                    and l.get('dono') == SESSAO and e_pend(nm) == bool(PENDENTES)) >= 3:
-        sys.exit('Esta sessão já tem 3 lotes abertos nesta matéria: grave um antes de abrir outro.')
+                    and l.get('dono') == SESSAO and e_pend(nm) == bool(PENDENTES)) >= 2:
+        sys.exit('Esta sessão já tem 2 lotes abertos nesta matéria: grave um antes de abrir outro.')
     if PENDENTES:
         return abre_pendentes(m, n, tudo, reg)
     qs = faltam(m, tudo, resolvidas_em_provas())

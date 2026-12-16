@@ -37,7 +37,10 @@ Para um lote de `lote.py`:
 2. **Resolvedor** (Sonnet, BRIEF_RESOLVEDOR + especialista de Português): resolve SEM ver o gabarito e escreve todos os
    campos no formato da saída do PROMPT-SESSAO-RESOLUCOES.md, em JSON validado por esquema (o que não validar volta uma vez;
    falhou de novo, vira `pendente` com motivo).
-3. Compara a letra com `gabarito_oficial`. Diferente: `status: "divergencia"` com motivo; nunca ajuste a resolução ao gabarito.
+3. Compara a letra com `gabarito_oficial`. Diferente: checar na web errata, anulação e resoluções publicadas
+   (PROMPT-SESSAO-RESOLUCOES, item 1). Sem errata nem anulação, resolver com o gabarito oficial e explicar no `alerta` por
+   que ele prevalece; se o oficial contraria fatos ou contas, `pendente` com motivo "anular: ...". `divergencia` só existe
+   para questão sem gabarito publicado.
 4. **Lente de fatos** (Opus, BRIEF_LENTE_FATOS, chamada separada, sem ver o raciocínio do resolvedor): refaz a questão e
    confere cada afirmação e citação contra o print; devolve correções exatas.
 5. **Lente didática** (Opus, BRIEF_LENTE_DIDATICA): clareza para o aluno, pista que não entrega, "por que as outras estão
@@ -51,7 +54,7 @@ Para um lote de `lote.py`:
 9. Escreve a saída no caminho que o `lote.py` indicar e roda `python3 ferramentas/resolucoes/lote.py valida <saida>`.
 
 **3. Piloto (só isto nesta sessão)**
-1. `python3 ferramentas/resolucoes/lote.py proximo por 50 --novo` (o lote fica com o dono = esta sessão; no máximo 3 lotes
+1. `python3 ferramentas/resolucoes/lote.py proximo por 50 --novo` (o lote fica com o dono = esta sessão; no máximo 2 lotes
    abertos por sessão). Rode a fábrica nesse lote.
 2. Sua conferência (Claude Code, com agentes): 100% das divergências, pendentes, obras e questões que as lentes mudaram muito,
    mais uma amostra aleatória de 10% das outras. Compare com o print e o gabarito. Corrija o que estiver errado.

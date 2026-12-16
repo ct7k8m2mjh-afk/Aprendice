@@ -4,7 +4,7 @@
 > trabalhou até 23/11 (revisão final publicada e super revisão aberta). O estado atual está nas seções "23/11" de
 > `docs/resolucoes/COORDENACAO.md`, que valem acima deste texto. Diferenças importantes: publicar já não depende do
 > Supabase (as contas só ligam com `VITE_CONTAS_REAIS=1` na Vercel, `docs/contas.md`), e o limite é de 4 sessões ao mesmo
-> tempo (dono, 21/11). Correções visuais e de escrita pedidas pelo dono: sessão Ateliê (`PROMPT-SESSAO-ATELIE.md`).
+> tempo (dono, 21/11). Correções visuais: Coordenação de design (`docs/coordenacao-design/`), com Sim do dono na página de aprovação.
 
 
 ## Antes de colar (o dono faz, uma vez, na conta nova)
@@ -172,6 +172,6 @@ Regra do dono: tela inteira alterada → publicar logo depois de conferir e avis
   ordem para commitar trabalho alheio pela metade — espere o agente terminar.
 - **Publicar sem conferir o número no site** já deixou o registro errado: sempre confira e registre.
 - **Classificação pelo texto de apoio** foi o erro mais comum do banco (26% das questões): o subtema é o que o COMANDO cobra.
-- **Mudança visual sem permissão** é proibida; correção de diferença em relação ao sistema de design não é mudança nova.
+- **Mudança visual sem permissão** é proibida; correção que muda qualquer pixel também só vai ao site com o Sim do dono na página de aprovação (regra de 09/12).
 - **Relatórios longos de agentes**: peça que gravem o relatório no repositório e respondam curto; você lê o resumo.
 - Use agentes para o trabalho e mantenha a sua conversa enxuta: você é quem decide e confere, não quem executa.

@@ -7,7 +7,7 @@ description: Site de estudo para vestibulares pelas questões reais das provas, 
 
 # Design System: APRENDICE
 
-Versão compacta (09/11/2026). Texto longo anterior: `docs/historico/2026-11-09-antes-da-compactacao/DESIGN.md`. **Se este arquivo divergir do código, vale o código** (`app/src/estilo/*.css`, `app/src/dados/materias.ts`); se divergir do protótipo, vale o protótipo e corrige-se aqui.
+Versão compacta (09/11/2026). Texto longo anterior: `docs/historico/2026-11-09-antes-da-compactacao/DESIGN.md`. **Se este arquivo divergir do código, vale o código** (`app/src/estilo/*.css`, `app/src/dados/materias.ts`); se divergir do protótipo, vale o protótipo e corrige-se aqui, salvo as decisões do dono registradas com data neste arquivo, que valem sobre o protótipo (princípio 8).
 
 ## Regras de base
 - Sistema = protótipo `app-atual/` (`design/materia.css`, `fontes.css`, `shell.html`); ver: `PUBLICAR=1 python3 design/gera_design.py` em `app-atual/`. Sistema, não conteúdo: telas e matérias novas seguem o sistema.
@@ -19,7 +19,7 @@ Versão compacta (09/11/2026). Texto longo anterior: `docs/historico/2026-11-09-
 - Proibido: emoji, ícone de glifo, rótulo-chamada (kicker) acima de título, brilho/sombra colorida, cor de matéria fora do escopo `.m-<id>`, verde/vermelho/âmbar fora de certo/errado/aviso, hexadecimal de matéria direto no CSS.
 
 ## Cores
-- **Cor da marca (dono, 29/11/2026):** Tinta `#2B2722` (no escuro, creme `#E9E3D8`) no logo (com um risco de giz lima embaixo da palavra: forma feita à mão, mais cheia no começo e fina no fim, borda irregular e falhas de giz; `RISCO` e `FiltroGiz` em `ui/comum.tsx`, só no logo do menu lateral; dono, 03/12/2026. Na abertura do site o "Aprendice" é escrito em cursiva cheia e ligada, letra por letra, e em seguida a mão risca a barra da esquerda para a direita em 430 ms; o logo voa até o menu na cor do destino e os dois se cruzam num fade de 150 ms; `ui/Abertura.tsx`), no menu, nos botões principais e nos destaques fora das matérias; um único detalhe em lima `#B6D312` (sublinhado do logo, ponto, selo), nunca como texto no creme. Dentro de uma matéria vale a cor da matéria. Fonte: `docs/cores/paleta.json` → `marca`.
+- **Cor da marca (dono, 29/11/2026):** Tinta `#2B2722` (no escuro, creme `#E9E3D8`) no logo (com um risco de giz lima embaixo da palavra: forma feita à mão, mais cheia no começo e fina no fim, borda irregular e falhas de giz; `RISCO` e `FiltroGiz` em `ui/comum.tsx`, só no logo do menu lateral; dono, 03/12/2026. Na abertura do site o "Aprendice" é escrito em cursiva cheia e ligada, letra por letra, e em seguida a mão risca a barra da esquerda para a direita em 430 ms; o logo voa até o menu na cor do destino e os dois se cruzam num fade de 150 ms; `ui/Abertura.tsx`), no menu, nos botões principais e nos destaques fora das matérias; lima `#B6D312` só em detalhes (sublinhado do logo, ponto, selo) e nos usos aprovados pelo dono descritos em cada tela, nunca como texto no creme. Dentro de uma matéria vale a cor da matéria. Fonte: `docs/cores/paleta.json` → `marca`.
 - **Início em destaque no menu (dono, 29/11/2026):** a barra inteira do Início é uma tecla em relevo bem discreto na cor da marca (degradê suave de tinta, brilho fino no alto, sombra de 1px; creme no escuro), com o ícone junto e um pontinho lima no fim, que fica aceso mesmo com outra aba aberta (dono, 03/12/2026); na barra do celular, a bolha do ícone vira a mesma tecla (`.nav-destaque` em `estilo/app.css`).
 
 ### Base (`base.css`, claro / escuro)
@@ -47,13 +47,13 @@ Regra: **o fundo e os cartões nunca são branco nem preto.** Dentro de uma mat�
 |---|---|---|
 | papel (fundo), fora das matérias | #F5F0E6 | #1A1712 |
 | folha (cartão), fora das matérias | #FCFAF5 | #24201A (café) |
-| papel, em matéria | `color-mix(in srgb, var(--p) 8%, #FDFBFA)` | `color-mix(in srgb, var(--p) 10%, #0A0B0E)` |
-| folha, em matéria | `color-mix(in srgb, var(--p) 2.5%, #FFFEFC)` | `color-mix(in srgb, var(--p) 11%, #121417)` |
+| papel, em matéria | `color-mix(in srgb, var(--p) 3%, #FDFBFA)` | `color-mix(in srgb, var(--p) 4%, #0A0B0E)` |
+| folha, em matéria | `color-mix(in srgb, var(--p) 2.5%, #FFFEFC)` | `color-mix(in srgb, var(--p) 5%, #121417)` |
 | folha2 | folha 30% + papel 70% | tinta 4% sobre a folha |
 | linha / borda2 | tinta 11% / 18% sobre a folha | tinta 7% / 13% sobre a folha |
 | malha | tinta 7% sobre a folha | tinta 3% sobre a folha |
 
-Resultado por matéria (papel / folha):
+Resultado por matéria (papel / folha), valores de 19/11; desde 22/11 o papel (claro e escuro) e a folha escura seguem os tokens acima:
 
 | Matéria | Claro | Escuro |
 |---|---|---|
@@ -174,7 +174,7 @@ Guia do dono `docs/fontes/Guia-tipografico-APRENDICE.pdf`. Fontes servidas pelo 
 | Botão (`--fs-botao`) | Familjen | 600 | 15px | 15px | 1 |
 | Login | DM Sans | — | só na tela de entrada | | |
 
-- Dancing Script: só o nome da matéria (máx. 2 palavras, nunca < 24px). Caveat: só conta e fórmula do caderno. Literata: só texto longo da correção e da teoria.
+- Dancing Script: só o nome da matéria (nunca < 24px). Caveat: só conta e fórmula do caderno. Literata: só texto longo da correção e da teoria.
 - Rótulos/etiquetas: 600 no tamanho secundário; caixa alta só em rótulos curtos (áreas 13px 0.08em, "SUA RESPOSTA"). Números de tempo/placar/porcentagem tabulares.
 
 ### Fração, notação e conta × texto (`logica/fracao.ts`, `notacao.ts`, `ui/Fracao.tsx`, `ui/maoGlifos.tsx`, `ui/Formula.tsx`; testes `fracao`, `notacao`, `motorConta`, `indiceMenor`)
@@ -213,7 +213,7 @@ Hover brilho +5%; pressionar desce 1px; foco contorno 2px `--t` afastado 2px; de
 - **Chip**: pílula 20, borda `linha`, `lapis` 500 14.5px (entrelinha 1.2), padding 7/14; selecionado fundo `tinta`, letra `papel`.
 - **Alvo de toque** (≤700px ou toque): 44×44 mínimo; controle menor (chip, link "Trocar", migalha, botão pequeno, sanfona, Dia/Noite, setas, cronômetro) ganha uma área invisível centrada de 44px (`::before`), sem mudar o desenho.
 - **Etiqueta**: canto 8, 13px 600; neutra `malha`/`lapis`, da matéria `--sv`/`--t`, semânticas `*-bg`/cor.
-- **Folha/cartão**: `folha`, borda 1px `linha`, canto 14 (18 nos destaques), padding 20–22 (14–18 compactos); sem sombra por padrão; clicável: hover `borda2` + sobe 1px. Destaque da matéria: lavagem diagonal de `--c` 14–16% até 70% da largura, borda com 30% de `--c`.
+- **Folha/cartão**: `folha`, borda 1px `linha`, canto 14 (18 nos destaques), padding 20–22 (14–18 compactos); sombra neutra discreta (`.folha`: `--sombra`; `.bloco` e cartão de teoria: `--sombra-folha`); clicável: hover `borda2` + sobe 1px. Destaque da matéria: lavagem diagonal de `--c` 14–16% até 70% da largura, borda com 30% de `--c`.
 - **Ícones de interface**: Lucide, traço 1.75, 18–22px, sem preenchimento.
 
 ## Casca
@@ -331,8 +331,8 @@ círculo "i" 22px (`--nota-i`), texto Familjen 14px `--nota`. As outras matéria
 - Topo como as telas da matéria: `CabMateria` (nome em Dancing Script na cor da matéria), "‹ Todos os temas" (como no Tema), capa `.tp-capa` (lavagem da matéria, canto 18) com título `--fs-tela` "Revisão geral" (fs: "de Filosofia"/"de Sociologia"), apoio `--fs-texto` `lapis` até 72ch, números `.tp-stat` (lidos · marcados). Busca: rótulo 600 `--fs-botao` acima, campo 48px canto 12 borda `campo-borda` (texto `--fs-texto`), lupa 18px a 14px, botão limpar 36px canto `--r-item`, ajuda `--fs-info` `fraco`; até 720px de largura; foco borda `--t` + anel 3px. Enter abre o melhor resultado; Esc limpa.
 - Corpo: lista | tópico, grade `minmax(300px,1fr) : 1.55fr`, gap 28 (>900px); tópico preso no alto (`top: --topo + 16px`) e rolando por dentro. ≤900px um de cada vez: lista, ou tópico com "‹ Todos os tópicos" (o tópico sobe para o alto ao abrir).
 - Lista (folha `.tp-bloco`): chips Todos · Não lidos · Marcados; capítulo em caixa alta `--fs-info` 600 0.08em `--t`; tópico = ponto `.ponto-sub` 8px `--p` + nome `--fs-tema` 600 (sem ícone), padding 12 (12/8 ≤700), canto 12, fio `linha` entre itens; atual (só o tópico aberto por `?t=`; no computador a lista rola até ele) `--sv2` com contorno 1px `--p` 45% e nome em `--t`; marcados/lidos com ícone 16px (marcador, check) em `--t`; termo achado em `<mark>` `--p` 26%.
-- Tópico (folha): etiqueta do capítulo (`.etq.cor`) + "N de M" `--fs-info`; título `--fs-tela` 700; subtemas com ponto 8px em `--fs-info` (link para o conteúdo); pontos em Familjen `--fs-expl` 1.55 com ponto 8px `--p` (gap 12); fórmulas pelo renderizador do site (fração empilhada, Caveat); pegadinha `.es-pegadinha` (`aviso-bg`); caixa de imagem: imagem do dono (canto 12, borda `linha`); sem ela, nada aparece (material incompleto não vai ao ar, revisão de 19/11/2026 — vale também para o Resumo do conteúdo). Ações: "Marcar como lido" (primário; depois "Lido", secundário em `--sv`/`--t`) e "Marcar para rever" (secundário); largura toda ≤520. Anterior/Próximo (`.tp-viz`) com fio em cima; em coluna ≤520.
-- Sem animação em nenhuma matéria (texto, fórmula e imagem); só o fundo de hover/foco.
+- Tópico (folha): etiqueta do capítulo (`.etq.cor`) + "N de M" `--fs-info`; título `--fs-tela` 700; subtemas com ponto 8px em `--fs-info` (link para o conteúdo); pontos em Familjen `--fs-expl` 1.55 com ponto 8px `--p` (gap 12); fórmulas pelo renderizador do site (fração empilhada, Caveat); pegadinha `.es-pegadinha` (`aviso-bg`); caixa de imagem: imagem do dono (canto 12, borda `linha`); sem ela, hoje nada aparece, também no Resumo do conteúdo (revisão de 19/11/2026, sem pedido do dono). Decisão do dono (10/11/2026): no lugar, caixa tracejada com "EM CONSTRUÇÃO... (o que será colocado: <imagem.descricao>)"; volta ao site só como proposta na página de aprovação. Ações: "Marcar como lido" (primário; depois "Lido", secundário em `--sv`/`--t`) e "Marcar para rever" (secundário); largura toda ≤520. Anterior/Próximo (`.tp-viz`) com fio em cima; em coluna ≤520.
+- Hoje sem animação (texto, fórmula e imagem); só o fundo de hover/foco. Animação nova vai antes à página de aprovação.
 
 ### Revisão em livro de Matemática (dono, 13/12/2026: "O livro com mapa e aula em passos"; `telas/RevisaoLivro.tsx`, `ui/revisao-livro/`, `estilo/livro.css`, regras em `logica/revisaoLivro.ts`)
 - Em Matemática, `/m/mat/geral` abre o **livro de revisão** no lugar da tela de tópicos (as outras matérias continuam nela). Referência visual: `docs/revisao-site/atelie/revisao-livro/prototipo/` (v2-unificada); formato do conteúdo: `docs/revisao/FORMATO-LICAO.md`. Só computador (1280 e 1440), claro e escuro.
@@ -354,7 +354,7 @@ círculo "i" 22px (`--nota-i`), texto Familjen 14px `--nota`. As outras matéria
 - **Agenda** (topo da Revisão, todas as abas): folha `.bloco`, grade texto | gráfico (1fr : 300–420px, gap 16/28; empilha ≤1100). Título `--fs-secao` 700 ("ENEM em 2 de dezembro de 2026" ou "Sua agenda de revisão"); apoio `--fs-info` `lapis`, máx. 62ch; botão secundário pequeno "Trocar a data"/"Informar a data da prova" (largura toda ≤520) abre o campo de data ali mesmo (`ui/DataProvaNoLugar.tsx`); sem prova-alvo, "Escolher as provas" leva ao Início. Gráfico de 14 dias (7 ≤520, e a legenda conta os mesmos 7): colunas 64px em trilho tinta 5% (canto 4), barra até 22px em `--p` 55% sobre a folha, hoje `--p` cheio (como o "Meu progresso"); número 12px 600 em cima; dia da semana + data 12px; dia da prova em `aviso-bg` com contorno `aviso` e rótulo "Prova"; dias depois da prova a 45%.
 - **Aba Domínio**: resumo (folha canto 18, padding 22/28): Domina · Aprendendo · Esqueceu em 30–40px 700 com ponto 10px (rótulo `--fs-info`), "No dia da prova" (média de R = e^(−t/S) no dia, supondo as revisões já marcadas feitas até a véspera — `projetaAte`; só com data) como número secundário 24px `lapis`, separado por fio a 28px; barra 10px empilhada das questões feitas (gap 3); legenda `--fs-info`. Por matéria (`.m-<id>`): nome `--fs-secao` 700 com ponto, números com ponto 8px (14px 600), previsão em `--t`; temas em `<details>` (linha padding 12/4, gap 16, fio `linha`, seta em traço 1.75px), nome `--fs-tema` 600, barra 6px (120–220px) e números em coluna de 136px; conteúdos com `ponto-sub`, 15px, "ainda não feito" `fraco` `--fs-info`. Espaços só da escala (8/12/16/22/28). Cores: domina `--p` (escuro `--t`), aprendendo `--p` 42% sobre a folha (escuro `--t` 62%), esqueceu `aviso`. ≤700: barra desce para a 2ª linha.
 - **Revisão geral em destaque** (dono, 11/11/2026): no topo da Revisão, antes da agenda, folha `.rv-geral-dest` no desenho do destaque da tela Hoje (canto 18, 22px 28px; título `--fs-secao`, apoio `--fs-info` `lapis` até 72ch, botão grande "Abrir a revisão geral" à direita, 100% ≤700) e chips das 9 matérias com o ponto na cor, cada um abre `/m/<m>/geral`. Some na própria aba Revisão geral.
-- Abas da Revisão: Questões · Flashcards · Marcadas · Conteúdos · Domínio · Revisão geral (≤700: uma linha que rola por dentro, sem a aba "Revisão geral" enquanto o destaque está na tela; linha da questão com o título em cima e a etiqueta embaixo). Etiqueta da questão vencida: "Errou com certeza" (`err`), "N de 3 acertos" ou "Vencida" (`aviso`).
+- Abas da Revisão: Questões · Flashcards · Marcadas · Conteúdos · Domínio · Revisão geral (≤700: uma linha que rola por dentro, sem a aba "Revisão geral" enquanto o destaque está na tela; linha da questão com o título em cima e a etiqueta embaixo). Etiqueta da questão vencida: "Errou com certeza" (`err`), "N de 3 acertos" ou "Vencida" (`aviso`). (Estado no ar. Decisão do dono, 07/12/2026: a aba Revisão fica só com conteúdo teórico e flashcards, sem Questões, Marcadas, Domínio e Próximos dias; aplicação parada até o dono retomar a aba, patch em `docs/revisao-site/atelie/pendente-revisao-so-teoria.patch`; nenhuma sessão mexe na aba Revisão até lá.)
 
 ### Hoje e Escudo TRI (comando 24, fase 3; `telas/Hoje.tsx`, `estilo/hoje.css`, regras em `logica/hoje.ts`)
 - **Aba arquivada (dono, 29/11/2026: "esta aba é desnecessária"):** saiu do menu e do botão da Revisão; `/hoje` leva ao Início. O código e a regra do plano do dia continuam (o Início usa `planoHoje`), e uma sessão já aberta ainda termina em `/hoje/sessao`. As regras abaixo ficam como registro.
@@ -365,7 +365,7 @@ círculo "i" 22px (`--nota-i`), texto Familjen 14px `--nota`. As outras matéria
 
 ## Ícones e ilustrações
 - **Ícones de tema** (fonte: `docs/icones/<m>/<id>-<nome>.png`, intactos; onde entram: `docs/icones/ONDE-USAR.md`): `app/scripts/converte.py` + `icones_tema.py` geram `public/conteudo/<m>/ic/<id>.webp` (320px, WebP q84, 8–29 KB, fundo apagado, objeto 100% opaco, sem franja, até 88% do raio) e `src/dados/iconesTema.ts`. Todas as 9 matérias (B01–B12, Q01–Q12, M01–M17, P01–P12, F01–F12, G01–G12, H01–H08, I01–I04, L01–L08 e S01–S08); únicos ícones de tema do site.
-- Círculo claro (`IcTema`, `icones-tema.css`) do tamanho do lugar: faixa 112px, compacta 76px, capa do tema 100px (74px até 420px), filtros dos flashcards 36/28px, busca 32px. Gradiente do branco a `--s` (escuro: #F1F3EF com 14% de `--p`); o ladrilho de trás sai.
+- Círculo claro (`IcTema`, `icones-tema.css`) do tamanho do lugar: faixa 112px, compacta 76px, capa do tema 100px (74px até 420px), filtros dos flashcards 36/28px, busca 32px. Neutro, sem a cor da matéria (dono, 22/11/2026): gradiente da `folha` até tinta 6% sobre a folha (escuro: #F1F3EF a #DCDDD9); o ladrilho de trás sai.
 - **Sem sombra em nenhum ícone** (09/11): `box-shadow: none` nos círculos (`.ic-tema`, `.circ-mat`), `filter: none` nas artes (`.ilu-mat`, `.ic-materia`, `.capa-ilu`, `.bv-ilus`, `.in-cont-arte`); capas sem sombra de chão (`SEM_SOMBRA` em `capas.py`).
 - **Hover/foco** (09/11): o ícone **salta 10px para cima** (scale 1.04) e fica no alto enquanto o mouse estiver em cima; nos pequenos (filtros, áreas, busca) 4px. Transição 0,38s cubic-bezier(.34,1.56,.64,1). Só em aparelho com mouse (`hover: hover`) ou foco pelo teclado; toque sem efeito; reduzir movimento: sem salto.
 - **Ícone da matéria** (`ui/IconeMateria.tsx`): um objeto das peças das capas, `public/conteudo/capas/ic-<m>.webp` (320px) por `scripts/capas.py`.
