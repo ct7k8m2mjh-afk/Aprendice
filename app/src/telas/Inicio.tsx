@@ -14,6 +14,8 @@ import { minutosDe, segPorQuestao } from '../logica/hoje';
 import { useIndiceProvas } from '../dados/provasCompletas';
 import { filaRetirada, progressoEscada, questoesVencidas, atividadeRecente, semana } from '../logica/estatisticas';
 import { desempenhoPeriodo, diasDeConstancia } from '../logica/inicio';
+import { metaDoDia } from '../logica/perfil';
+export { metaDoDia };
 import { MATERIAS_ATIVAS } from '../dados/materias';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { nomeProva } from '../ui/revisao/AgendaRevisao';
@@ -188,10 +190,6 @@ export function tempoCurto(min: number): string {
   const h = Math.floor(min / 60), m = min % 60;
   return `cerca de ${h} h${m ? ` ${String(m).padStart(2, '0')}` : ''}`;
 }
-
-/** Questões por dia que o aluno prometeu: a meta semanal do cadastro (perfil.meta, trocável no painel do perfil, no topo) dividida pelos
- *  7 dias da semana, como o próprio cadastro diz ("70: 10 por dia"). Dono, 03/12/2026. */
-export function metaDoDia(metaSemanal: number | undefined): number { return Math.max(1, Math.round((metaSemanal || 150) / 7)); }
 
 /** Revisões de hoje: o que falta da meta do dia (meta do dia menos o que já respondeu hoje), nunca mais que a fila. */
 export function sessaoDeHoje(fila: number, metaSemanal: number | undefined, feitasHoje: number): number {
