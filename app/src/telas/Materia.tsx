@@ -2,7 +2,7 @@ import { useRegiao } from '../ui/FiltroRegiao';
 import { filtraTema, questoesTreinoGeral } from '../logica/regiao';
 import { Link, useParams } from 'react-router-dom';
 import { useEffect, useId, useLayoutEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
-import { urlCapa, useMateria, useQuestaoComTexto, type MateriaCarregada } from '../dados/conteudo';
+import { urlCapa, useMateria, type MateriaCarregada } from '../dados/conteudo';
 import { CAIXA_CAPA } from '../dados/capas';
 import { MATERIAS, ORDEM_MENU, materia as infoMateria } from '../dados/materias';
 import { useEstado, useMateriaEstado } from '../estado/loja';
@@ -10,7 +10,6 @@ import { progressoEscada, resumoMateria } from '../logica/estatisticas';
 import { agendaDe, diasEntre, SAIDA, type Agenda } from '../logica/revisao';
 import { resumoErros, type ErroAluno } from '../logica/resumoErros';
 import { folhaErros } from '../logica/folhaErros';
-import { nivelDe, nomeNivel } from '../logica/nivel';
 import { Anel, Barra, Carregando, plural, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
 import { ArteTreinoMateria, CirculoMateria } from '../ui/IconeMateria';
@@ -18,7 +17,6 @@ import { IcTema } from '../ui/IconeTema';
 import { ProgressoMateria } from '../ui/ProgressoMateria';
 import { COPIAS_CICLO, propsCopia, useRoloHorizontal } from '../ui/rolo';
 import type { Letra, MateriaId } from '../dados/tipos';
-import { trechoDaQuestao } from '../logica/trecho';
 import { fonteDaQuestao } from '../logica/numeroProva';
 import { previasFlash } from '../logica/previasFlash';
 import { comFracoes } from '../ui/Fracao';
@@ -249,24 +247,21 @@ export function Materia() {
 /** dias da semana, como no gráfico do Meu progresso */
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 
-/** Bloco "Revise seus erros" da matéria (PROPOSTA de 15/12/2026, quarta versão: "a folha com diagnóstico"). Pedido do
- *  dono: trazer os erros da própria pessoa e uma referência de erro que mostre de cara para que serve o botão; depois,
- *  aprimorar a folha e a fila. No centro, uma folha de prova com um erro real do aluno: o conteúdo e quantas vezes ele já
- *  errou a questão, a prova e o nível, quando errou ou volta, o começo do enunciado e a fileira de letras com a letra que
- *  ele marcou riscada em vermelho e "Sua" embaixo, como na tela da questão, e os acertos que faltam para sair da revisão;
- *  a letra certa nunca aparece. Embaixo, a fila: os próximos erros, uma linha cada, com a letra marcada, o conteúdo e
- *  quando volta. Com questão para hoje o bloco fica na cor da matéria e abre a questão da
- *  folha; sem nenhuma, fica calmo e só informa (as erradas não se abrem fora da data: dono, 07/12). */
+/** Bloco "Revise seus erros" da matéria (PROPOSTA de 16/12/2026, quinta versão: "a folha com o número no fundo").
+ *  Pedido do dono: manter o desenho da folha de prova do estado sem erros e pôr o número de erros, em vermelho, enorme e
+ *  apagado, ao lado do título, como parte do fundo do cartão. A folha mostra um erro real do aluno: o conteúdo, quando
+ *  errou ou volta, a fileira de letras com a letra que ele marcou riscada em vermelho e "Sua" embaixo, como na tela da
+ *  questão, e os acertos que faltam para sair da revisão; a letra certa nunca aparece. Com questão para hoje o bloco fica
+ *  na cor da matéria e abre a questão da folha; sem nenhuma, fica calmo e só informa (as erradas não se abrem fora da
+ *  data: dono, 07/12). */
 function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag: Agenda }) {
   const agora = Date.now();
   const er = useMemo(() => resumoErros(mc, s, Date.now(), ag), [mc, s, ag]);
   const nomeSub = useMemo(() => new Map(mc.conteudo.modulos.flatMap((x) => x.subs.map((c) => [c.id, c.nome] as const))), [mc]);
   const vazio = er.emRevisao === 0;
   const cheio = !!er.primeira;
-  const { erro: erroFolha, folhaId, substituta, fila, resto } = useMemo(() => folhaErros(er), [er]);
+  const { erro: erroFolha, folhaId, substituta } = useMemo(() => folhaErros(er), [er]);
   const qf = folhaId ? mc.porId.get(folhaId) : undefined;
-  const qt = useQuestaoComTexto(mc.id, qf);
-  const trecho = qt ? trechoDaQuestao(qt) : qt === undefined ? null : undefined; // undefined: o texto ainda carrega
   const [anima] = useState(() => !vazio && podeAnimar(mc.id)); // o bloco ganha key por matéria: troca de matéria remonta
   useEffect(() => { if (anima) marcaAnimado(mc.id); }, [anima, mc.id]);
 
@@ -274,13 +269,11 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
   const letras = qf ? LETRAS_ALT.filter((l) => l in qf.alts) : [];
   const fileira = letras.length ? letras : LETRAS_ALT;
   const letra = erroFolha?.letra; // null: em branco no simulado; undefined: nenhuma letra a mostrar
-  const quando = !erroFolha ? ''
+  const quando = vazio ? 'exemplo' : !erroFolha ? ''
     : erroFolha.dica ? 'acertou com dica' : !erroFolha.hoje ? voltaEm(diasEntre(agora, erroFolha.vence), erroFolha.vence)
       : erroFolha.letra === undefined ? 'na revisão' : errouHa(diasEntre(erroFolha.ts, agora)); // sem letra a mostrar (gabarito trocado): não diz que errou
   const marcou = (x: ErroAluno | null) => (!x ? 'no lugar de uma questão retirada' : x.letra === null ? 'deixada em branco' : x.letra ? `você marcou ${x.letra}` : x.dica ? 'acertou com dica' : 'na revisão');
   const fonte = qf ? fonteDaQuestao(qf) : '';
-  const nivel = qf ? nomeNivel(nivelDe(qf.dif)).toLowerCase() : '';
-  const nErros = erroFolha?.nErros ?? 0;
   // acertos espaçados que a questão da folha já tem para sair (a substituta ainda não foi respondida: não mostra)
   const acertos = vazio ? 0 : erroFolha ? erroFolha.acertos : null;
   const faltam = er.proxima !== null ? diasEntre(agora, er.proxima) : 0;
@@ -289,36 +282,28 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
       : `Em dia: a próxima volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`;
   const apoio = vazio ? `Com ${SAIDA} acertos em dias diferentes, a questão sai`
     : `${er.emRevisao} em revisão` + (er.superadas > 0 ? ` · ${er.superadas} ${er.superadas === 1 ? 'já superada' : 'já superadas'}` : '');
-  const subDe = (x: ErroAluno) => { const q = mc.porId.get(x.id); return q ? nomeSub.get(q.sub) || q.sub : ''; };
-  // o que a folha e a fila mostram, dito ao leitor de tela (elas ficam aria-hidden); o nome do bloco sai do texto visível
+  // o número do fundo: quantas questões erradas estão na revisão (o mesmo "N em revisão" do pé)
+  const numero = er.emRevisao;
+  // o que a folha mostra, dito ao leitor de tela (ela fica aria-hidden); o nome do bloco sai do texto visível
   const faltaSair = acertos === null ? '' : `; ${SAIDA - acertos === 1 ? 'falta 1 acerto' : `faltam ${SAIDA - acertos} acertos`} para sair da revisão`;
-  const depois = fila.map((x) => `${subDe(x)}, ${marcou(x)}${x.nErros >= 2 ? `, errou ${x.nErros} vezes` : ''}, volta ${x.hoje ? 'hoje' : voltaPorExtenso(diasEntre(agora, x.vence), x.vence)}`);
-  if (resto) depois.push(fila.length ? `e mais ${resto} na fila` : `${plural(resto, 'questão', 'questões')} na fila`);
   const descricao = vazio
     ? `A questão que você errar volta aqui na data certa, até você acertar ${SAIDA} vezes em dias diferentes.`
-    : (cheio ? `Abre a primeira: ${fonte}, ${sub}, nível ${nivel}${erroFolha && quando ? `, ${quando}` : ''}` : `A próxima, ${fonte}, ${sub}, nível ${nivel}, volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`)
-      + `; ${marcou(erroFolha)}` + (nErros >= 2 ? `; errou ${nErros} vezes` : '') + faltaSair + '.'
-      + (depois.length ? ` Depois: ${depois.join('; ')}.` : '');
+    : (cheio ? `Abre a primeira: ${fonte}, ${sub}${erroFolha ? `, ${quando}` : ''}` : `A próxima, ${fonte}, ${sub}, volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`)
+      + `; ${marcou(erroFolha)}` + faltaSair + '.';
   const idTit = useId();
   const classe = 'grande-item er-bloco' + (cheio ? ' er-cheio' : ' er-calmo') + (vazio ? ' er-vazio' : '');
 
   const miolo = (
     <>
+      <span className={'er-num' + (numero >= 100 ? ' er-num-3' : '')} aria-hidden>{numero}</span>
       <span className="er-cab"><b className="grande-tit" id={idTit}>Revise seus erros</b></span>
       <span className={'er-folha' + (vazio ? ' er-exemplo' : '') + (anima ? ' er-anima' : '')} aria-hidden>
-        {/* linha 1, o assunto: o conteúdo e, se o aluno já errou a questão mais de uma vez, quantas */}
+        {/* o assunto: o conteúdo da questão (no exemplo, o convite) e, à direita, quando errou ou volta */}
         <span className="er-l1">
           {vazio ? <b className="er-l1-t">A questão que você errar aparece aqui</b>
             : <b className="er-l1-t"><i className="ponto-sub" /><span>{sub}</span></b>}
-          {vazio ? <span className="er-etq">exemplo</span> : nErros >= 2 && <span className="er-selo">{nErros} erros</span>}
+          {quando && <span className="er-etq">{quando}</span>}
         </span>
-        {/* linha 2, a origem: de que prova, o nível, e quando errou ou volta */}
-        {!vazio && (
-          <span className="er-l2"><span className="er-origem">{fonte}{'\u00a0· '}<span className="er-nivel">{nivel}</span></span>{quando && <span className="er-quando">{quando}</span>}</span>
-        )}
-        {!vazio && (trecho === null
-          ? <span className="er-enun er-semtexto">Enunciado completo na questão</span>
-          : <span className="er-enun">{trecho ? comFracoes(trecho) : null}</span>)}
         <span className="er-linha-l">
           <span className="er-letras">
             {fileira.map((l) => {
@@ -336,21 +321,6 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
         </span>
         {substituta && <span className="er-nova">No lugar de uma questão retirada</span>}
       </span>
-      {fila.length + resto > 0 && (
-        <span className={'er-fila' + (anima ? ' er-anima' : '')} aria-hidden>
-          {fila.length > 0
-            ? <span className="er-fila-rot"><span>Na fila</span>{resto > 0 && <span>e mais {resto}</span>}</span>
-            : <span className="er-fila-rot"><span>Mais {resto} na fila</span></span>}
-          {fila.map((x, i) => (
-            <span key={x.id} className={'er-it' + (x.hoje ? ' hoje' : '')} style={{ ['--i' as string]: i } as CSSProperties}>
-              <span className="er-fi">{x.letra ?? '–'}<Risco ficha /></span>
-              <span className="er-it-sub">{subDe(x)}</span>
-              {x.nErros >= 2 && <span className="er-it-n">{x.nErros} erros</span>}
-              <span className="er-it-q">{x.hoje ? 'hoje' : voltaEm(diasEntre(agora, x.vence), x.vence).replace(/^volta /, '')}</span>
-            </span>
-          ))}
-        </span>
-      )}
       <span className="grande-pe">
         {cheio && <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>}
         <span className="grande-num er-total">{principal}<small>{apoio}</small></span>
@@ -365,14 +335,11 @@ function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag:
 
 const LETRAS_ALT: Letra[] = ['A', 'B', 'C', 'D', 'E'];
 const errouHa = (d: number) => (d <= 0 ? 'errou hoje' : d === 1 ? 'errou ontem' : `errou há ${d} dias`);
-const SEMANA_EXT = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
-const voltaPorExtenso = (k: number, d: number) => (k <= 1 ? 'amanhã' : k < 7 ? SEMANA_EXT[new Date(d).getDay()] : `em ${new Date(d).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}`);
 const voltaEm = (k: number, d: number) => (k <= 1 ? 'volta amanhã' : k < 7 ? `volta ${SEMANA[new Date(d).getDay()]}` : `volta ${new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}`);
 
-/** traço de caneta sobre a letra marcada. Na folha (letra grande) é mais deitado, para não correr junto da perna do A
- *  (que riscado parecia "Ⱥ"); nas fichas da fila (letra pequena) é a diagonal, para não parecer uma barra da letra. */
-function Risco({ ficha = false }: { ficha?: boolean }) {
-  return <svg className="er-risco" viewBox="0 0 30 30" aria-hidden><path d={ficha ? 'M6 24 L24 6' : 'M4 21 L26 9'} pathLength={1} /></svg>;
+/** traço de caneta sobre a letra marcada, deitado para não correr junto da perna do A (que riscado parecia "Ⱥ") */
+function Risco() {
+  return <svg className="er-risco" viewBox="0 0 30 30" aria-hidden><path d="M4 21 L26 9" pathLength={1} /></svg>;
 }
 
 /* a letra se risca uma vez por sessão em cada matéria (e nunca com "reduzir movimento"); o estado final já está no HTML */
