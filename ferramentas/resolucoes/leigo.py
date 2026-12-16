@@ -185,6 +185,10 @@ def troca_rotulos(t, troca, rotulo):
     também entregam as letras; viram o símbolo fixo da questão."""
     t = re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+(' + _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')*)',
                lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    # SR-2 (16/12): "as alternativas [◆2] (F - V - F) e E (F - V - V)": lista com parênteses depois de "alternativas"
+    _it = r'(?:' + _LET + r'|\[◆\d\])(?:\s*\([^()]{0,60}\))?'
+    t = re.sub(r'\b([Aa]lternativas)\s+(' + _it + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _it + r')+)',
+               lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: troca(k.group(0)), m.group(2)), t)
     if rotulo:
         troca0 = troca
         troca = lambda x: re.sub(_LET, lambda k: k.group(0) if k.group(0) in rotulo else troca0(k.group(0)), x)
