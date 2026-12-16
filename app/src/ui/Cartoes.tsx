@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Completar, Flashcard, MateriaId } from '../dados/tipos';
 import { confereCompletarDet, criaCorretor, type Correcao, type Veredito } from '../logica/correcao';
@@ -10,6 +10,7 @@ import { materia as infoMateria } from '../dados/materias';
 import { ARTE_NO_LUGAR, DESENHOS_FLASH, urlDesenhoFlash, type FundoDesenho as FundoDesenhoTipo } from '../dados/ilustracoesFlash';
 import { Icone } from './Icone';
 import { comFracoes, MateriaDoTexto } from './Fracao';
+import { partesFracao } from '../logica/fracao';
 import { Protecao } from './Protecao';
 
 export type Nota = 'a' | 'q' | 'e';
@@ -105,27 +106,104 @@ const NOTAS: [Nota, string, string][] = [['e', 'Errei', '1'], ['q', 'Quase', '2'
 /** O próximo cartão da pilha: a matéria dele dá a cor da borda. */
 export interface ProximoNaPilha { m: MateriaId }
 
-/** A palavra certa, com o trecho de cada marca da grafia [i, i + n) em vermelho (n = 0: o que sobrou entrou ali). */
+/** A palavra certa, com o trecho de cada marca da grafia [i, i + n) em vermelho (n = 0: o que sobrou entrou ali).
+ *  Cada palavra vai num <span class="fcard-w"> que não quebra: a resposta de várias palavras só quebra nos espaços,
+ *  nunca no meio de uma palavra nem no hífen ("sódio-potássio"). Resposta com fração ("10/3 h") sai inteira, com a
+ *  fração empilhada do site (ui/Fracao.tsx). O texto do documento não muda. */
 export function PalavraCerta({ texto, grafia }: { texto: string; grafia?: Grafia }) {
-  if (!grafia || !grafia.marcas.length) return <>{comFracoes(texto)}</>;
-  const ms = [...grafia.marcas].sort((x, y) => x.i - y.i || x.n - y.n);
-  const out: ReactNode[] = [];
+  const materia = useContext(MateriaDoTexto);
+  const marcas = grafia?.marcas.length ? [...grafia.marcas].sort((x, y) => x.i - y.i || x.n - y.n) : [];
+  if (!marcas.length && partesFracao(texto, materia).some((p) => p.t !== 'txt')) return <span className="fcard-w">{comFracoes(texto)}</span>;
+  // pedaços do texto: comum, marcado em vermelho ou a marca vazia (n = 0)
+  const peds: { v: string; t: 'txt' | 'gm' | 'gm0' }[] = [];
   let k = 0;
-  ms.forEach((mc, j) => {
+  marcas.forEach((mc) => {
     if (mc.i < k) return;
-    if (mc.i > k) out.push(texto.slice(k, mc.i));
-    if (mc.n > 0) out.push(<span key={j} className="fcard-gm">{texto.slice(mc.i, mc.i + mc.n)}</span>);
-    else out.push(<span key={j} className="fcard-gm0" aria-hidden />);
+    if (mc.i > k) peds.push({ v: texto.slice(k, mc.i), t: 'txt' });
+    peds.push(mc.n > 0 ? { v: texto.slice(mc.i, mc.i + mc.n), t: 'gm' } : { v: '', t: 'gm0' });
     k = mc.i + mc.n;
   });
-  if (k < texto.length) out.push(texto.slice(k));
+  if (k < texto.length) peds.push({ v: texto.slice(k), t: 'txt' });
+  // agrupa os pedaços em palavras (o espaço separa; fica como texto entre as palavras)
+  const palavras: ReactNode[][] = [[]];
+  const out: ReactNode[] = [];
+  let n = 0;
+  const fecha = () => { const w = palavras[palavras.length - 1]; if (w.length) out.push(<span key={'w' + n++} className="fcard-w">{w}</span>); palavras.push([]); };
+  peds.forEach((pd, j) => {
+    if (pd.t === 'gm0') { palavras[palavras.length - 1].push(<span key={'z' + j} className="fcard-gm0" aria-hidden />); return; }
+    pd.v.split(/(\s+)/).forEach((pe, q) => {
+      if (!pe) return;
+      if (/^\s+$/.test(pe)) { fecha(); out.push(pe); return; }
+      const cont = pd.t === 'gm' ? <span key={`g${j}-${q}`} className="fcard-gm">{pe}</span> : marcas.length ? pe : <Fragment key={`t${j}-${q}`}>{comFracoes(pe)}</Fragment>;
+      palavras[palavras.length - 1].push(typeof cont === 'string' ? <Fragment key={`s${j}-${q}`}>{cont}</Fragment> : cont);
+    });
+  });
+  fecha();
   return <>{out}</>;
 }
-/** tamanho da palavra certa pelo comprimento: sempre o maior texto da correção, numa linha só (até 30 letras, como
- *  "Ponto de compensação fótico"); resposta mais longa (cartão antigo, de frase) quebra em linhas, menor */
+/** classe de partida da palavra certa pelo comprimento (antes da medida; também sem layout, como nos testes). Na tela o
+ *  tamanho vem da LARGURA medida do texto no cartão (ajustaPalavra), sem saltos entre 23 e 25 letras. */
 export function tamanhoPalavra(t: string): 'g' | 'm' | 'p' | 'pp' | 'frase' {
   const n = [...t].length;
   return n <= 12 ? 'g' : n <= 18 ? 'm' : n <= 24 ? 'p' : n <= 30 ? 'pp' : 'frase';
+}
+
+/* Medidas da palavra certa, em px × --fk (1,2 em 1440; 1,06 em 1280): teto = o tamanho aprovado para palavra curta
+   (100 → 120 px em 1440, 106 em 1280); piso legível; em duas linhas, no máximo DUAS_MAX (as duas linhas juntas ficam
+   pouco mais altas que uma palavra curta, e "Discordo da correção" aberto ainda cabe em 800 px). */
+const PAL_TETO = 100, PAL_PISO = 40, PAL_DUAS_MAX = 56, PAL_DUAS_SE = 44;
+/** Ajusta a palavra certa à largura do cartão: mede a largura do texto numa linha (offsetWidth não sofre com a animação
+ *  de entrada) e escala a fonte para preencher a largura, até o teto. Várias palavras que numa linha ficariam pequenas
+ *  demais (abaixo de PAL_DUAS_SE) vão para no máximo 2 linhas, na melhor divisão entre palavras. */
+export function ajustaPalavra(p: HTMLElement) {
+  const dentro = p.querySelector<HTMLElement>('.fcard-pal-in');
+  const larg = p.clientWidth;
+  if (!dentro || !larg) return;
+  const fk = parseFloat(getComputedStyle(p).getPropertyValue('--fk')) || 1;
+  const REF = 100;
+  p.classList.add('fcard-mede');
+  p.classList.remove('fcard-pal-2');
+  p.style.fontSize = REF + 'px';
+  const total = dentro.offsetWidth;
+  const ws = [...dentro.querySelectorAll<HTMLElement>(':scope > .fcard-w')].map((w) => w.offsetWidth);
+  p.classList.remove('fcard-mede');
+  if (!total) { p.style.fontSize = ''; return; }
+  const util = larg * 0.985; // folga para o sublinhado da grafia e o arredondamento
+  const uma = (util / total) * REF;
+  let tam = Math.min(PAL_TETO * fk, uma);
+  let duas = false;
+  if (ws.length >= 2 && uma < PAL_DUAS_SE * fk) {
+    const esp = Math.max(0, (total - ws.reduce((a, b) => a + b, 0)) / (ws.length - 1));
+    let melhor = Infinity;
+    for (let i = 1; i < ws.length; i++) {
+      const a = ws.slice(0, i).reduce((x, y) => x + y, 0) + esp * (i - 1);
+      const b = ws.slice(i).reduce((x, y) => x + y, 0) + esp * (ws.length - i - 1);
+      melhor = Math.min(melhor, Math.max(a, b));
+    }
+    const t2 = Math.min(PAL_DUAS_MAX * fk, (util / melhor) * REF);
+    if (t2 > uma * 1.08) { tam = t2; duas = true; }
+  }
+  // uma palavra só nunca quebra: abaixo do piso ela encolhe (raro); várias palavras ficam no piso (e quebram, se preciso)
+  if (!duas && ws.length >= 2 && tam < PAL_PISO * fk) { tam = PAL_PISO * fk; duas = true; }
+  p.style.fontSize = Math.floor(tam * 10) / 10 + 'px';
+  p.classList.toggle('fcard-pal-2', duas);
+  p.style.whiteSpace = duas ? 'normal' : 'nowrap';
+}
+
+/** A faixa do desenho na frente encolhe quando a pergunta é longa: a frente e a pilha cabem na altura da janela, sem
+ *  rolagem (1440 × 900 e 1280 × 800). Só a figura da pergunta (cartão com imagem, que se ajusta sem recorte) e até um piso. */
+export function ajustaFaixa(art: HTMLElement) {
+  const faixa = art.querySelector<HTMLElement>('.fcard-faixa.fcard-comfig');
+  const mesa = art.parentElement;
+  if (!faixa || !mesa) return;
+  faixa.style.height = '';
+  const fk = parseFloat(getComputedStyle(art).getPropertyValue('--fk')) || 1;
+  const nat = faixa.offsetHeight;
+  const cont = art.closest<HTMLElement>('.conteudo');
+  const pe = Math.min(24, cont ? parseFloat(getComputedStyle(cont).paddingBottom) || 0 : 0);
+  const fundo = mesa.getBoundingClientRect().bottom + scrollY + pe;
+  const falta = Math.ceil(fundo - innerHeight);
+  if (falta > 0) faixa.style.height = Math.max(Math.round(150 * fk), nat - falta) + 'px';
 }
 
 /** padrão fino atrás do desenho (≤ 1,2:1 contra o lima): água, íons, lago, ou os raios da luz */
@@ -219,6 +297,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
   const prox = useRef<HTMLButtonElement>(null);
   const art = useRef<HTMLElement>(null);
   const notou = useRef(false);
+  const palRef = useRef<HTMLParagraphElement>(null);
   const passagem = useRef<{ h: number; faixa: HTMLElement; r: DOMRect; d: DOMRect | null } | null>(null);
 
   useEffect(() => {
@@ -251,6 +330,19 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     setFase('verso');
   };
 
+  // a palavra certa preenche a largura do cartão (medida, não pelo número de letras); refaz se a largura ou a fonte mudar
+  useLayoutEffect(() => {
+    const p = palRef.current;
+    if (fase !== 'verso' || !p) return;
+    let larg = -1;
+    const f = () => { if (p.clientWidth !== larg) { larg = p.clientWidth; ajustaPalavra(p); } };
+    f();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(f) : null;
+    ro?.observe(p);
+    let vivo = true;
+    document.fonts?.ready.then(() => { if (vivo) { larg = -1; f(); } });
+    return () => { vivo = false; ro?.disconnect(); };
+  }, [fase, certa]);
   // frente -> correção: a altura do cartão cruza da antiga para a nova e o desenho voa até a miniatura
   useLayoutEffect(() => {
     if (fase !== 'verso') return;
@@ -290,6 +382,22 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     const fim = setTimeout(() => { mini.style.visibility = ''; fant.remove(); }, dur + 10);
     return () => { clearTimeout(fim); mini.style.visibility = ''; fant.remove(); };
   }, [fase]);
+
+  // a faixa da figura encolhe quando a pergunta é longa (a frente e a pilha cabem na janela)
+  useLayoutEffect(() => {
+    const el = art.current;
+    if (fase !== 'pergunta' || !el || !el.querySelector('.fcard-comfig')) return;
+    const f = () => ajustaFaixa(el);
+    f();
+    const perg = el.querySelector('.fcard-perg');
+    let alt = -1;
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => { const h = (perg as HTMLElement | null)?.offsetHeight ?? 0; if (h !== alt) { alt = h; f(); } }) : null;
+    if (perg) ro?.observe(perg);
+    addEventListener('resize', f);
+    let vivo = true;
+    document.fonts?.ready.then(() => { if (vivo) f(); });
+    return () => { vivo = false; ro?.disconnect(); removeEventListener('resize', f); };
+  }, [fase, c.id]);
 
   const nota1 = () => { if (notou.current) return; notou.current = true; aoNotar(notaFinal, origem); };
   // "Próximo cartão": o respondido sai e só no fim dele o próximo sobe da pilha (nunca dois textos juntos)
@@ -355,7 +463,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
                 <p className="fcard-ver"><IconeResultado v={v} /><span>{VEREDITO_TXT[v]}</span></p>
                 <Palco m={m} c={c} modo="mini" />
               </div>
-              <p className={'fcard-pal fcard-pal-' + tam} lang="pt-BR"><PalavraCerta texto={certa} grafia={grafia} /></p>
+              <p ref={palRef} className={'fcard-pal fcard-pal-' + tam} lang="pt-BR"><span className="fcard-pal-in"><PalavraCerta texto={certa} grafia={grafia} /></span></p>
               {(grafia || v !== 'certo') && (
                 <div className="fcard-avisos">
                   {/* um aviso por pílula ("Faltou o acento." e "Erro de digitação." juntos viram duas) */}

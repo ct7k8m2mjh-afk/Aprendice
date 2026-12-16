@@ -169,8 +169,23 @@
 .fcard-pal-p { font-size: calc(68px * var(--fk)); letter-spacing: -0.03em; }
 /* 25 a 30 letras ("Ponto de compensação fótico"): ainda numa linha, bem maior que o resultado */
 .fcard-pal-pp { font-size: calc(58px * var(--fk)); letter-spacing: -0.03em; }
-/* resposta longa (cartão antigo, de frase): quebra em linhas, ainda o maior texto da correção */
-.fcard-pal-frase { font-size: calc(40px * var(--fk)); font-weight: 750; line-height: 1.16; letter-spacing: -0.02em; white-space: normal; text-wrap: pretty; }
+/* resposta longa: até 2 linhas, ainda o maior texto da correção */
+.fcard-pal-frase { font-size: calc(40px * var(--fk)); line-height: 1.08; white-space: normal; text-wrap: balance; }
+/* As classes acima são só o ponto de partida (sem medida). Na tela, o tamanho vem da LARGURA medida do texto
+   (ui/Cartoes.tsx, ajustaPalavra): a palavra preenche a largura do cartão, até o teto de 100 × --fk (120 px em 1440, 106
+   em 1280), sem saltos. Cada palavra é um .fcard-w que não quebra (nem no hífen); várias palavras pequenas demais numa
+   linha vão para no máximo 2 linhas (.fcard-pal-2), divididas nos espaços. */
+.fcard-pal-in { display: inline; }
+.fcard-w { white-space: nowrap; }
+.fcard-pal.fcard-mede { white-space: nowrap !important; }
+.fcard-pal.fcard-mede .fcard-pal-in { white-space: nowrap; }
+.fcard-pal.fcard-pal-2 { white-space: normal; line-height: 1.06; text-wrap: balance; }
+/* fração na palavra certa ("10/3 h"): a fração empilhada do site (.frac), numa altura proporcional: numerador e
+   denominador com metade do corpo, a pilha inteira pouco mais alta que a letra (antes ~200 px, empurrava "Próximo cartão") */
+.fcard-pal .frac { font-size: .52em; line-height: 1.02; margin: 0 .1em; letter-spacing: -0.02em; vertical-align: .02em; }
+.fcard-pal .frac-n { padding: 0 .16em .05em; border-bottom-width: max(2px, .075em); }
+.fcard-pal .frac-d { padding: .07em .16em 0; }
+.fcard-pal .nuc { letter-spacing: -0.01em; }
 /* grafia: a letra ou o acento que faltou em vermelho, sublinhado (≥ 3:1 em texto grande) */
 .fcard-gm { color: var(--lima-grafia); text-decoration: underline calc(6px * var(--fk, 1)) var(--lima-grafia); text-underline-offset: .1em; text-decoration-skip-ink: none; }
 .fcard-gm0 { display: inline-block; width: calc(4px * var(--fk)); height: .8em; margin: 0 .04em; vertical-align: -.02em; border-radius: 2px; background: var(--lima-grafia); }
