@@ -19,6 +19,14 @@ didática. Zero erro: só escreva o que você assinaria embaixo como fato consol
   direta e SEM AMBIGUIDADE: quem sabe tem certeza da resposta; nunca uma resposta que serviria para várias perguntas.
   Referência: as questões discursivas dos vestibulares (docs/pesquisa/mapa_discursivas.md), sobretudo em Quí e Bio. Frente até ~90 caracteres; verso: a palavra. Uma só resposta certa
   possível; formas equivalentes vão em `aceita`.
+- Como escrever (piloto Bio e Quí, 16/12/2026): cada cartão nasce de uma discursiva real do mapa (campo
+  `discursiva_ref`: prova, ano, questão e o que ela pedia, em até 10 palavras, sem copiar o enunciado). A pergunta é uma
+  frase completa e natural ("Como se chama…?", "Que hormônio…?", "Em que fase…?"), nunca telegráfica ("Nome da família
+  do grupo 17?"). Antes de entregar, teste cada pergunta: existe uma segunda resposta certa (outro termo, outro nível
+  de detalhe, outro exemplo)? Se sim, reescreva até ter uma só. Nunca dois cartões do lote com a mesma resposta. O
+  `verso` é a palavra; a explicação vai no campo `explica`: uma frase curta (até ~90 caracteres) que ajuda a lembrar
+  e aparece na correção, abaixo da palavra.
+  Depois do escritor, a lente de ambiguidade (`conteudo-flash-ambiguidade.md`, leitor cego) responde só pela pergunta.
 - Frase para completar: uma lacuna "___", a lacuna é o termo que a PROVA cobra (1 a 3 palavras); frase até ~120
   caracteres; o contexto deixa uma só resposta possível.
 - Cobertura: os temas que MAIS caem, na quantidade pedida por conteúdo na encomenda (lista abaixo, já calculada pela
