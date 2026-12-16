@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B09.4 (corretor nos lotes 4-7; leigo t2 nos 1-3), B09.5 (leigo), B09.6 (professor nos lotes 1-3) e B09.7; depois crítico de tela do B08 (B09.3 feito; B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B09.4 (corretor nos lotes 4-7; leigo t2 nos 1-3), B09.6 (professor nos lotes 1-3) e B09.7; depois crítico de tela do B08 (B09.5 feito; B09.3 feito; B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -64,6 +64,7 @@ CONTINUAR DE: B09.4 (corretor nos lotes 4-7; leigo t2 nos 1-3), B09.5 (leigo), B
 | B09.1 | 47 | 3 | 136 (+ ajustes do professor novo) | 0/273 | — | 43 / 4 |
 | B09.2 | 26 | 2 | 85 (+ ajustes do professor novo) | 2/174 | P184eee96 (afirmação V discutível; coordenação) | 25 / 1 |
 | B09.3 | 83 | 6 | 357 (+ ajustes do professor novo) | 1/627 | — | 76 / 6 (+1 sem acerto: P335d76ba, imprecisão da banca) |
+| B09.5 | 44 | 3 | 297 (+ ajustes do professor novo) | 0/237 | — | 42 / 2 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
