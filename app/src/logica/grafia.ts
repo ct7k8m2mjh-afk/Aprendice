@@ -692,17 +692,20 @@ export function comparaGrafia(resp: string, alvos: string[], vocab?: Vocab, opco
   const ctx: Ctx = { vocab: vb, aceitas, modo, travou: false };
   const R = tokens(tipografia(digitada), false);
   if (!R.length) return { casa: 'nao' };
-  // a melhor forma: a de menos erro de letra; no empate, a resposta certa do cartão (a primeira, o verso: é com ela que o
-  // aluno compara, e "corveias" é o plural de "Corveia", não a grafia antiga "corvéias"); depois, a forma no mesmo número
-  // da digitada (custo PLURAL) e a de menos marcas (conferência dos cartões de uma palavra, 16/12/2026)
+  // a melhor forma: a de menos erro de letra, depois a de menos hífen/espaço trocado ("nao-disjuncao" casa com a forma
+  // aceita "não-disjunção", não com "Não disjunção"); no empate, a resposta certa do cartão (a primeira, o verso: é com
+  // ela que o aluno compara, e "corveias" é o plural de "Corveia", não a grafia antiga "corvéias"); depois, a forma no
+  // mesmo número da digitada (custo PLURAL) e a de menos marcas (conferência dos cartões de uma palavra, 16/12/2026)
   const letra = (x: number) => Math.floor(x * 4 + 1e-6) / 4;
+  const seps = (c: Casamento) => c.marcas.filter((x) => x.tipo === 'hifen' || x.tipo === 'espaco').length;
   let melhor: (Casamento & { certa: string; k: number }) | null = null;
   for (let k = 0; k < lista.length; k++) {
     const certa = lista[k], c = casaFrase(tokens(tipografia(certa), true), R, ctx);
     if (!c) continue;
     const ganha = !melhor || letra(c.custo) < letra(melhor.custo) || (letra(c.custo) === letra(melhor.custo) && (
-      (k === 0) !== (melhor.k === 0) ? k === 0
-        : c.custo < melhor.custo || (c.custo === melhor.custo && c.marcas.length < melhor.marcas.length)));
+      seps(c) !== seps(melhor) ? seps(c) < seps(melhor)
+        : (k === 0) !== (melhor.k === 0) ? k === 0
+          : c.custo < melhor.custo || (c.custo === melhor.custo && c.marcas.length < melhor.marcas.length)));
     if (ganha) melhor = { ...c, certa, k };
   }
   if (!melhor) return ctx.travou ? { casa: 'nao', trava: true } : { casa: 'nao' };
