@@ -1,0 +1,131 @@
+[
+ {
+  "id": "fis-d052",
+  "sua_resposta_antes_de_ler": "3,6·10^6 J",
+  "veredito": "corrigir",
+  "correcoes": [
+   {
+    "campo": "aceita",
+    "antes": [
+     "3,6·10^6 J",
+     "3,6 × 10^6 J",
+     "3.6·10^6 J",
+     "3600000 J",
+     "3.600.000 J",
+     "3,6·10^6",
+     "3,6 x 10^6 J",
+     "3600000",
+     "3600000 joules"
+    ],
+    "depois": [
+     "3,6·10^6 J",
+     "3,6 × 10^6 J",
+     "3.6·10^6 J",
+     "3600000 J",
+     "3,6·10^6",
+     "3,6 x 10^6 J",
+     "3600000",
+     "3600000 joules"
+    ],
+    "motivo": "'3.600.000 J' sai: o leitor de números do site (nums em materia.js) só junta o primeiro grupo de milhar e lê '3.600.000' como 3600,000 = 3600; com isso a correção local deu 'certo' para '3600 J', o erro típico de esquecer o quilo (testado no código). Sem ela, '3600 J' passa a 'errado'."
+   }
+  ],
+  "motivo": "Fato certo (1 kWh = 1000 W × 3600 s = 3,6·10^6 J); resposta única; erro_comum real; frente 27 caracteres. Só a lista aceita deixava passar um erro típico."
+ },
+ {
+  "id": "fis-d053",
+  "sua_resposta_antes_de_ler": "2,5 kWh",
+  "veredito": "ok",
+  "correcoes": [],
+  "motivo": "5 kW × 0,5 h = 2,5 kWh, conferido. Testado na correção local: 2500, 2500 Wh, 150 kWh e 0,25 kWh dão 'errado'; '2,5' sem unidade não coincide com erro típico. Frente 57 caracteres."
+ },
+ {
+  "id": "fis-d055",
+  "sua_resposta_antes_de_ler": "Corrente",
+  "veredito": "ok",
+  "correcoes": [],
+  "motivo": "Com resistores diferentes, tensão e potência diferem; só a corrente é igual. Testado: tensão, ddp, resistência, potência dão 'errado'; 'i' só casa com o token isolado 'i'. Frente 70 caracteres."
+ },
+ {
+  "id": "fis-d030",
+  "sua_resposta_antes_de_ler": "10000 cal",
+  "veredito": "corrigir",
+  "correcoes": [
+   {
+    "campo": "aceita",
+    "antes": [
+     "10000 cal",
+     "10.000 cal",
+     "10 000 cal",
+     "10000",
+     "1,0·10^4 cal",
+     "1·10^4 cal",
+     "10000 calorias"
+    ],
+    "depois": [
+     "10000 cal",
+     "10.000 cal",
+     "10000",
+     "1,0·10^4 cal",
+     "1·10^4 cal",
+     "10000 calorias"
+    ],
+    "motivo": "'10 000 cal' sai: o leitor de números lê o espaço como separador e vira os números 10 e 0; o 10 passa a 'conhecido' e '10 cal' e '10 kcal' saíam 'quase' em vez de 'errado' (testado). Sem ela, '10 cal' dá 'errado'."
+   }
+  ],
+  "motivo": "Q = 200 · 1 · 50 = 10000 cal, conferido; erro_comum (usar 70 °C, daria 14000) real; frente 70 caracteres."
+ },
+ {
+  "id": "fis-d031",
+  "sua_resposta_antes_de_ler": "Constante",
+  "veredito": "corrigir",
+  "correcoes": [
+   {
+    "campo": "aceita",
+    "antes": [
+     "permanece constante",
+     "fica constante",
+     "não varia",
+     "não muda",
+     "fica em 0 °C",
+     "permanece em 0 °C",
+     "fica igual",
+     "continua a mesma"
+    ],
+    "depois": [
+     "permanece constante",
+     "fica constante",
+     "não varia",
+     "não muda",
+     "fica em 0 °C",
+     "permanece em 0 °C",
+     "continua a mesma",
+     "fica a mesma"
+    ],
+    "motivo": "'fica igual' sai: 'igual' é palavra ignorada pela correção local (STOP em materia.js), então a forma aceita vira só 'fica' e 'fica maior', 'fica quente' saíam 'certo' (testado). 'fica a mesma' entra no lugar: aceita a forma certa e continua recusando 'fica maior' e 'fica mais alta' (testado)."
+   }
+  ],
+  "motivo": "Fato certo (fusão a pressão constante: temperatura constante, Q = m·L). Limite do corretor que aceita não resolve: 'aumenta, não fica constante' ainda dá 'certo' por conter 'constante'."
+ },
+ {
+  "id": "fis-d032",
+  "sua_resposta_antes_de_ler": "1 atm",
+  "veredito": "ok",
+  "correcoes": [],
+  "motivo": "Boyle: 2 · 1 = p · 2, p = 1 atm. '1' sem unidade não coincide com erro típico (4 atm, 2 atm, 0,5 atm dão 'errado', testado). Frente 72 caracteres."
+ },
+ {
+  "id": "fis-d005",
+  "sua_resposta_antes_de_ler": "48 km/h",
+  "veredito": "ok",
+  "correcoes": [],
+  "motivo": "2·60·40/(60+40) = 48 km/h; com 'escalar', o 0 da velocidade vetorial média deixa de servir. 50 e 0 dão 'errado' (testado). Frente 79 caracteres."
+ },
+ {
+  "id": "fis-d006",
+  "sua_resposta_antes_de_ler": "Horizontal",
+  "veredito": "ok",
+  "correcoes": [],
+  "motivo": "Sem atrito do ar, só a gravidade (vertical) age: v_x constante. vertical, vy, v_y dão 'errado' (testado). Frente 83 caracteres."
+ }
+]
