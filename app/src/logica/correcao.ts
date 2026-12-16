@@ -45,7 +45,7 @@ export function nums(s: string): Num[] {
   t = t.replace(/(\d+(?:\.\d+)?)?\s*(?:π|(?<![a-z])pi(?![a-z]))\s*\/\s*(\d+(?:\.\d+)?)(?![\d.])/gi, (m, a: string | undefined, d: string) => {
     const dv = parseFloat(d);
     return dv ? ' @' + (CALCPI.push((a ? parseFloat(a) : 1) / dv) - 1) + '@ ' : m;
-  }).replace(/([-+]?)\s*(?<![\d.]\s*)(π|(?<![a-z])pi(?![a-z]))/gi, ' $11$2');
+  }).replace(/([-+]?)\s*(?<![\d.]\s*)(π|(?<![a-z])pi(?![a-z]))/gi, (_m, sg: string, p: string) => ' ' + sg + '1' + p);
   const CALC: number[] = [];
   const SUPM: Record<string, string> = { '⁻': '-', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
   t = t.replace(/(\d+(?:[.,]\d+)?)\s*[x×·*.]\s*10\s*(?:\^\s*(-?\d+)|([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))/g, (_m, a: string, e1?: string, e2?: string) => {
@@ -200,6 +200,27 @@ const RESPOSTA_CURTA = { certo: 'Você acertou.', quase: 'Foi quase.', errado: '
 /** palavra de unidade (já normalizada por toks): símbolo curto (g, mg, L, mL, mol, Hz, pH) ou o nome por extenso */
 const UNIDADE = /^([a-z]{1,3}|ph|poh|mmhg|kpa|kcal|ohms?|litros?|mililitros?|gramas?|miligramas?|quilogramas?|quilos?|metros?|centimetros?|milimetros?|quilometros?|segundos?|minutos?|horas?|kelvin|celsius|joules?|calorias?|mols?|watts?|volts?|amperes?|newtons?|pascals?|atmosferas?)$/;
 
+/** grandeza de cada unidade, para separar a unidade trocada da mesma grandeza ("2 km" por "2 m": quase) da outra grandeza
+ *  ("R$ 200" por "200 min": errado) */
+const GRANDEZA: [string, RegExp][] = [
+  ['tempo', /^(h|min|s|seg|horas?|minutos?|segundos?|dias?|semanas?|mes|meses|anos?)$/],
+  ['comprimento', /^(m|km|cm|mm|metros?|quilometros?|centimetros?|milimetros?)$/],
+  ['massa', /^(g|kg|mg|t|gramas?|quilogramas?|quilos?|miligramas?|toneladas?)$/],
+  ['volume', /^(l|ml|litros?|mililitros?)$/],
+  ['dinheiro', /^(reais|real|dolar|dolares)$/],
+];
+function grandezas(s: string): Set<string> {
+  const out = new Set<string>();
+  if (/R\$|US\$/.test(s)) out.add('dinheiro');
+  toks(s, true).forEach((w) => GRANDEZA.forEach(([g, re]) => { if (re.test(w)) out.add(g); }));
+  return out;
+}
+/** expressão com variável ("(x − 3)/2", "2x + 1"); o x entre dois números é o sinal de vezes ("3 x 4") */
+function expressao(s: string): boolean {
+  const t = String(s || '').replace(/\d\s*x\s*(?=\d)/gi, '0');
+  return /(^|[^\p{L}])[xy](?!\p{L})/iu.test(t) && /[-−+*/×·^]/.test(t.replace(/^\s*[xy]\s*=/i, ''));
+}
+
 /** Cria o corretor de flashcards de uma matéria (o peso das palavras depende do conjunto de cartões). O vocabulário da
  *  grafia junta verso, essencial, aceita e quase dos cartões de resposta curta, os termos curtos dos outros cartões, o
  *  dicionário da matéria (termo e formas), se vier, e as palavras-irmãs da matéria (palavrasIrmas.ts). A matéria vem do id
@@ -334,8 +355,21 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     if (v === 'errado') return fim(v);
     const formas = [c.verso, ...(c.aceita || []), ...(c.essencial || [])];
     const nR = nums(resp);
+    // conferência dos cartões de uma palavra (16/12/2026): a resposta curta tem um valor. Número a mais que não é de
+    // nenhuma forma do cartão nem da pergunta ("4 − π" para "4%": o π é outro valor) e expressão com variável quando a
+    // resposta é um número ("(x − 3)/2" para "2") são outra resposta
+    if (nR.length) {
+      const conhecidos = ([] as Num[]).concat(...formas.map(nums), nums(c.frente));
+      if (nR.some((y) => !conhecidos.some((x) => mesmoNum(x, y)))) return fim('errado');
+    }
+    if (expressao(resp) && !formas.some(expressao)) return fim('errado');
     const comNumero = formas.filter((f) => { const nf = nums(f); return nR.length && nf.length === nR.length && contemNums(nf, nR); });
-    if (comNumero.length) return fim(unidadesBatem(resp, comNumero, c) ? v : 'quase');
+    if (comNumero.length) {
+      if (unidadesBatem(resp, comNumero, c)) return fim(v);
+      // unidade de outra grandeza ("R$ 200" para "200 min"): errado; da mesma ("2 km" para "2 m") ou desconhecida: quase
+      const gR = grandezas(resp), gF = new Set(comNumero.flatMap((f) => [...grandezas(f)]));
+      return fim(gR.size && gF.size && ![...gR].some((g) => gF.has(g)) ? 'errado' : 'quase');
+    }
     if (pt && flexaoErrada(resp, formas)) v = 'quase';
     const qi = formas.some((x) => !RELACAO.test(x) && /(^| )igual( |$)/.test(norm(x)));
     const negadasR = negadasNaOracao(resp);
@@ -410,7 +444,8 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     }
     if (nR.length) {
       const nE = nums(ess.join(' '));
-      const alvosN = [nE].concat((c.aceita || []).map(nums).filter((x) => x.length && x.length >= nE.length)).filter((x) => x.length);
+      // no cartão curto cada forma aceita é uma resposta inteira: vale qualquer uma ("≈ 0,86" para "4 − π")
+      const alvosN = [nE].concat((c.aceita || []).map(nums).filter((x) => x.length && (curto || x.length >= nE.length))).filter((x) => x.length);
       if (alvosN.length) {
         const conhecidos = ([] as Num[]).concat(nums(c.verso), ...alvosN);
         const bate = alvosN.some((x) => contemNums(x, nR));
