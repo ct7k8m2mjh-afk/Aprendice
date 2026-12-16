@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B09.6 (professor nos lotes 1-3) e B09.7; depois crítico de tela do B08 (B09.5 feito; B09.4 feito; B09.3 feito; B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: crítico de tela do B08 e do B09; B10.1 (corretor), B10.2 e B10.3 (professor) (tema B09 inteiro feito; B09.5 feito; B09.4 feito; B09.3 feito; B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -66,6 +66,8 @@ CONTINUAR DE: B09.6 (professor nos lotes 1-3) e B09.7; depois crítico de tela d
 | B09.3 | 83 | 6 | 357 (+ ajustes do professor novo) | 1/627 | — | 76 / 6 (+1 sem acerto: P335d76ba, imprecisão da banca) |
 | B09.4 | 100 | 7 | 322 (+ ajustes do professor novo) | 2/531 | Pe6efc90d (leitura da banca defensável; alerta) | 91 / 9 |
 | B09.5 | 44 | 3 | 297 (+ ajustes do professor novo) | 0/237 | — | 42 / 2 |
+| B09.6 | 121 | 8 | 822 (+ ajustes do professor novo) | 5/735 | — | 115 / 6 |
+| B09.7 | 8 | 1 | 62 | 0/53 | — | 8 / 0 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
