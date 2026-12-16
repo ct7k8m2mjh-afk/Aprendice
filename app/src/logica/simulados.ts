@@ -187,3 +187,45 @@ export function planoRefazer(f: Pick<SimuladoFeito, 'sid' | 'titulo' | 'ts' | 'i
     segPorQuestao,
   };
 }
+
+/** Casa da folha de respostas e do gabarito do simulado da prova inteira (dono, 16/12/2026: "o usuário não irá abrir
+ *  [as anuladas], apenas irá aparecer no gabarito ou no número de questões que será feita durante os simulados como
+ *  questão anulada, representada por um pequeno texto no lugar do número da questão: Anulada"). `pos` é o número que a
+ *  casa mostra (1, 2, …), contando as anuladas; `i` é o índice do item no simulado. */
+export type CasaFolha = { anulada: true; pos: number } | { anulada: false; pos: number; i: number };
+
+/** Números na prova das questões anuladas (pela banca: sem gabarito ou em fora.anuladas; pelo Aprendice: em
+ *  fora.anuladas_aprendice). Nunca entram no simulado; só ocupam o lugar delas na folha. */
+export function anuladasDaProva(p: Pick<ProvaCompleta, 'questoes' | 'fora'>): number[] {
+  const ns = new Set<number>(p.questoes.filter((q) => !q.gab).map((q) => q.n));
+  for (const n of [...(p.fora?.anuladas || []), ...(p.fora?.anuladas_aprendice || [])]) ns.add(n);
+  return [...ns].sort((a, b) => a - b);
+}
+
+/** Folha com as anuladas no lugar delas, pela ordem da prova. Simulado por conteúdo (sem prova) ou item sem número na
+ *  prova: a folha fica como antes, só com os itens. Num dia do ENEM (sid com ":d1"/":d2") só entram as anuladas entre a
+ *  primeira e a última questão do dia. */
+export function casasDaFolha(itens: { id: string }[], p: Pick<ProvaCompleta, 'questoes' | 'fora'> | null | undefined, sid = ''): CasaFolha[] {
+  const nDe = new Map((p?.questoes || []).map((q) => [q.id, q.n]));
+  const ns = itens.map((x) => nDe.get(x.id));
+  if (!p || ns.some((n) => n === undefined)) return itens.map((_, i) => ({ anulada: false, pos: i + 1, i }));
+  let anul = anuladasDaProva(p);
+  if (/:d[12]$/.test(sid) && ns.length) {
+    const lo = Math.min(...(ns as number[])), hi = Math.max(...(ns as number[]));
+    anul = anul.filter((n) => n > lo && n < hi);
+  }
+  const out: CasaFolha[] = [];
+  let k = 0, pos = 0;
+  ns.forEach((n, i) => {
+    while (k < anul.length && anul[k] < (n as number)) { out.push({ anulada: true, pos: ++pos }); k++; }
+    out.push({ anulada: false, pos: ++pos, i });
+  });
+  while (k < anul.length) { out.push({ anulada: true, pos: ++pos }); k++; }
+  return out;
+}
+
+/** Número que o item i mostra no simulado (cabeçalho, folha, gabarito), contando as anuladas antes dele. */
+export function posDoItem(casas: CasaFolha[], i: number): number {
+  const c = casas.find((x) => !x.anulada && x.i === i);
+  return c ? c.pos : i + 1;
+}

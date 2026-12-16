@@ -5,7 +5,7 @@ import { carregaResolucoes, urlPrint, useMateria, useTodasMaterias, type Materia
 import { nomeMateria, ORDEM_MENU } from '../dados/materias';
 import { comoQuestao, urlPrintProva, useProvaCompleta, type ProvaCompleta } from '../dados/provasCompletas';
 import { atualiza, atualizaMateria, useEstado } from '../estado/loja';
-import { planoDaProva, planoDoConteudo, planoRefazer, tempoPorQuestao, classeCorSimulado, sidConteudoSemQtd, tituloDaBarra, ehParteEnem, temPartes, ORDEM_PARTES, type ParteEnem, type PlanoSimulado } from '../logica/simulados';
+import { planoDaProva, planoDoConteudo, planoRefazer, tempoPorQuestao, classeCorSimulado, sidConteudoSemQtd, tituloDaBarra, ehParteEnem, temPartes, ORDEM_PARTES, casasDaFolha, posDoItem, type ParteEnem, type PlanoSimulado } from '../logica/simulados';
 import { EscolhaParte } from '../ui/EscolhaParte';
 import { abreSimulado, andamentoDaProva, emAndamento } from '../logica/simuladosAndamento';
 import { deFiltro, filtraRegiao } from '../logica/regiao';
@@ -283,6 +283,8 @@ export function SimuladoExec() {
   const prova = useProvaCompleta(sim?.itens[0]?.p);
   const qq = questaoDoItem(it, prova, todas);
   const q = qq?.q;
+  // anuladas no lugar delas na folha (dono, 16/12/2026): o número de cada questão conta as anuladas antes dela
+  const casas = useMemo(() => (sim ? casasDaFolha(sim.itens, sim.itens[0]?.p ? prova : null, sim.sid) : []), [sim?.itens, sim?.sid, prova]);
 
   useEffect(() => {
     if (!sim || !it) return;
@@ -364,7 +366,7 @@ export function SimuladoExec() {
         <div className="q-barq">
           <span className="g" aria-hidden><Icone nome="arquivo" /></span>
           <span className="n" title={sim.titulo}>{tituloDaBarra(sim)}</span>
-          <span className="t num"><span className="lg">Questão </span><b>{sim.i + 1}</b> de {sim.itens.length} · {respondidas} <span className="lg">respondidas</span><span className="cu">resp.</span></span>
+          <span className="t num"><span className="lg">Questão </span><b>{posDoItem(casas, sim.i)}</b> de {casas.length || sim.itens.length} · {respondidas} <span className="lg">respondidas</span><span className="cu">resp.</span></span>
           <span className="p" aria-hidden><i style={{ width: `${((sim.i + 1) / sim.itens.length) * 100}%` }} /></span>
         </div>
         {/* pausado: questões escondidas, e a folha e o Entregar também param (revisão de 19/11/2026, casca 22) */}
@@ -394,7 +396,7 @@ export function SimuladoExec() {
                 com alternativas em texto ela continua embaixo */}
             <article className={'folha q-cartao' + (!q.transcricao && qq?.print ? ' q-lado-a-lado' : '') + (revelado && sim.modo === 'treino' ? ' com-correcao' : '')}>
               <EnunciadoQuestao q={q} print={qq?.print ?? null} semFonte
-                antes={<CabQuestaoSim n={sim.i + 1} grupo={it.m ? nomeMateria(it.m) : grupoDoItem(it)} nome={nomeConteudoDoItem(it, q.sub, todas)} />}
+                antes={<CabQuestaoSim n={posDoItem(casas, sim.i)} grupo={it.m ? nomeMateria(it.m) : grupoDoItem(it)} nome={nomeConteudoDoItem(it, q.sub, todas)} />}
                 acao={<button className={'q-marca' + (sim.marcadas.includes(it.id) ? ' marcado' : '')} onClick={marca} aria-pressed={sim.marcadas.includes(it.id)} aria-label="Revisar depois" title={sim.marcadas.includes(it.id) ? 'Marcada para revisar' : 'Revisar depois'}><Icone nome="bandeira" /></button>} />
               <RespostaCartao q={q} escolha={escolha} aoEscolher={(l) => grava(l)} revelado={revelado} riscadas={riscadas}
                 aoRiscar={(l) => setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; })} mostrarTexto={!!q.transcricao || !qq?.print}>
@@ -416,15 +418,18 @@ export function SimuladoExec() {
               <h2 className="q-lado-tit">Folha de respostas</h2>
               <div className="q-lado-corpo" id="q-lado-corpo">
                   <div className="folha-resp">
-                    {sim.itens.map((x, i) => {
+                    {casas.map((c) => {
+                      // anulada: só o lugar dela, com "Anulada" no lugar do número; não abre (dono, 16/12/2026)
+                      if (c.anulada) return <span key={`anul-${c.pos}`} className="fr-q fr-anul" aria-label={`Questão ${c.pos}, anulada`}><span className="fr-anul-t">Anulada</span></span>;
+                      const i = c.i, x = sim.itens[i];
                       const r = sim.resp[x.id];
                       // respondida: verde se acertou, vermelho se errou; nunca a cor da matéria (dono, 27/11/2026)
                       const gab = r && FOLHA_CORRIGE(sim.modo) ? questaoDoItem(x, prova, todas)?.q.gab : undefined;
                       const est = !r ? '' : !gab ? ' resp' : r.letra === gab ? ' resp ok' : ' resp err';
                       return (
                         <button key={x.id} className={'fr-q' + (i === sim.i ? ' atual' : '') + est + (sim.marcadas.includes(x.id) ? ' marc' : '')} onClick={() => vai(i)}
-                          aria-label={`Questão ${i + 1}${r ? `, marcada ${r.letra}` : ', em branco'}${est.includes('ok') ? ', certa' : est.includes('err') ? ', errada' : ''}${sim.marcadas.includes(x.id) ? ', para revisar' : ''}`}>
-                          <span className="num">{i + 1}</span><b>{r?.letra || ''}</b>
+                          aria-label={`Questão ${c.pos}${r ? `, marcada ${r.letra}` : ', em branco'}${est.includes('ok') ? ', certa' : est.includes('err') ? ', errada' : ''}${sim.marcadas.includes(x.id) ? ', para revisar' : ''}`}>
+                          <span className="num">{c.pos}</span><b>{r?.letra || ''}</b>
                         </button>
                       );
                     })}
