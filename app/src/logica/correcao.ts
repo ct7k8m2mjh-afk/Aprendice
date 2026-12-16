@@ -284,7 +284,13 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     if (curto && g.trava) return { veredito: 'errado', faltou: [], comentario: RESPOSTA_CURTA.errado };
     // 4) a correção de sempre
     const r = corrigeIdeias(c, resp, curto);
-    if (curto) return refinaCurto(c, resp, r);
+    if (curto) {
+      const f = refinaCurto(c, resp, r);
+      // Português: a grafia recusou o acento (sobra, troca, ou falta onde o acento é a gramática: "tem" por "têm", "a" por
+      // "à"); a correção de ideias, que ignora acento, não pode devolver "certo" (conferência, 16/12/2026)
+      if (pt && f.veredito === 'certo' && acentoRecusado(resp, alvos)) return { veredito: 'errado', faltou: [], comentario: RESPOSTA_CURTA.errado };
+      return f;
+    }
     if (r.veredito === 'certo' && pt && flexaoErrada(resp, [c.verso, ...(c.essencial || []), ...(c.aceita || [])])) {
       return { veredito: 'quase', faltou: r.faltou, comentario: 'Sua resposta tem parte do essencial. Compare com a resposta-modelo: se você disse o mesmo com outras palavras, marque Acertei.' };
     }
@@ -479,6 +485,14 @@ function flexaoErrada(resp: string, formas: string[]): boolean {
     while (p < w.length && p < k.length && w[p] === k[p]) p++;
     return p >= 3 && p >= Math.max(w.length, k.length) - 2;
   }));
+}
+
+/** uma palavra da resposta é a de uma forma do cartão a menos do acento (e só dele): "tem" para "Eles têm" */
+function acentoRecusado(resp: string, formas: string[]): boolean {
+  const palavras = (x: string) => String(x || '').normalize('NFC').toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
+  const sem = (x: string) => x.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const F = formas.flatMap(palavras);
+  return palavras(resp).some((w) => !F.includes(w) && F.some((x) => sem(x) === sem(w)));
 }
 
 /** certo pela grafia: o comentário é só o aviso ("Faltou o acento."), sem repetir o veredito; sem aviso quando é igual (ou
