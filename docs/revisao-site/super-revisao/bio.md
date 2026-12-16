@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B12.4 (corretor; leigo t1: 11 falhas); críticos de tela B10 e B11 rodando; varredura da máscara nova do leigo nos lotes aprovados; depois o resto do B12, críticos de tela B10 e B11 (B12.3 feito; tema B11 inteiro feito; B12.1 e B12.2 feitos; B11.4 feito; B11.3 feito; críticos B08 e B09 feitos; B11.2 feito; B11.1 feito; tema B10 inteiro feito; B10.5 feito; B10.4 feito; B10.3 feito; B10.2 feito; B10.1 feito; tema B09 inteiro feito; B09.5 feito; B09.4 feito; B09.3 feito; B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B12.5 (professor 1-4 feito; leigo t1 rodando; professor 5-8 a fazer); críticos de tela B10 e B11 rodando; depois o resto do B12, críticos de tela B10 e B11 (B12.4 feito; B12.3 feito; tema B11 inteiro feito; B12.1 e B12.2 feitos; B11.4 feito; B11.3 feito; críticos B08 e B09 feitos; B11.2 feito; B11.1 feito; tema B10 inteiro feito; B10.5 feito; B10.4 feito; B10.3 feito; B10.2 feito; B10.1 feito; tema B09 inteiro feito; B09.5 feito; B09.4 feito; B09.3 feito; B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -81,6 +81,7 @@ CONTINUAR DE: B12.4 (corretor; leigo t1: 11 falhas); críticos de tela B10 e B11
 | B12.1 | 68 | 6 | 118 (+ ajustes do professor novo) | 3/115 | — | 68 / 0 |
 | B12.2 | 49 | 4 | 107 (+ ajustes do professor novo) | 0/64 | Pf4bdd064 (dado) | 49 / 0 |
 | B12.3 | 54 | 5 | 123 (+ ajustes do professor novo) | 1/117 | P05cbfeca (gabarito suspeito; alerta) | 53 / 1 |
+| B12.4 | 58 | 5 | 204 (+ ajuste do professor novo) | 0/171 | Pc481e226 (alerta mantido) | 47 / 11 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
