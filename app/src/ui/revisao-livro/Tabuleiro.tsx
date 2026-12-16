@@ -63,11 +63,11 @@ export function Tabuleiro({ mi, nomeMateria, foco, achado, troca, filtro, rotaTo
 
   const casa = (c: CasaMateria): ReactNode => (
     <button key={c.n} type="button" data-n={c.n} className={k('casa', c.estado, c.atual && 'atual', nomeLongo(c) && 'nm-longo', c.n === foco.n && 'sel', filtro && filtro.has(c.n) && 'acha')}
-      style={{ ['--w' as string]: pesoCasa(c) }} tabIndex={c.n === foco.n ? 0 : -1} aria-label={`Casa ${c.n}: ${c.nome}. ${linhaEstado(c)}`} aria-pressed={c.n === foco.n}
+      style={{ ['--w' as string]: pesoCasa(c) }} tabIndex={c.n === foco.n ? 0 : -1} aria-label={`${c.n} ${c.nome}. ${linhaEstado(c)}`} aria-pressed={c.n === foco.n}
       onClick={() => onFoca(c, null)}>
       {c.atual && <Peao />}
       <span className="lv-cs-pp" aria-hidden="true">{c.topicos.map((t, i) => <i key={i} className={t.feito ? 'lv-f' : undefined} />)}</span>
-      <span className="lv-cs-tx" aria-hidden="true"><b className="lv-cs-n">{c.n}</b><span className="lv-cs-nm">{c.nome}</span></span>
+      <span className="lv-cs-tx" aria-hidden="true"><b className="lv-cs-n">{c.n}</b>{' '}<span className="lv-cs-nm">{c.nome}</span></span>
     </button>
   );
   const territorio = (a: AreaMateria | undefined): ReactNode => a && (

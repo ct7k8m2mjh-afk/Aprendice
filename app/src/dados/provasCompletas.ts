@@ -23,6 +23,8 @@ export interface IndiceProva {
   alternativas: number;
   total_oficial: number;
   questoes: number;
+  /** questões da prova sem gabarito (anuladas), fora do simulado; só existe quando há alguma (15/12/2026) */
+  sem_gabarito?: number;
   areas: Record<string, number>;
 }
 

@@ -115,15 +115,15 @@ export function Mapa({ onZerou }: { onZerou: () => void }) {
     const fim = j === N, bj = B[j], ej = bj ? vista.est[bj.id] : undefined;
     const classes = k('no', fim ? 'fim baixo' : j % 2 ? 'cima' : 'baixo', j === pad && !(fim && quizFeito) && 'anel', rota !== null && j > rota && 'fosco', foc === j && 'foco',
       fim ? quizFeito && 'ok' : ej === 'ok' && 'ok', !fim && ej === 'dep' && 'dep', !fim && rota !== null && j <= rota && 'luz');
-    const rot = fim ? `Chegada: confira se entendeu, ${licao.confira.length} perguntas`
-      : `Parada ${j + 1}: ${bj.titulo}. ${bj.pergunta}${ej === 'ok' ? ' Entendida.' : ej === 'dep' ? ' Marcada para voltar depois.' : ''}${rota === j ? ' Sua dúvida se resolve aqui.' : j === pad ? ' É a parada que o botão principal abre.' : ''}`;
+    const rot = fim ? `Confira: a chegada, ${licao.confira.length} perguntas para ver se entendeu`
+      : `${j + 1} ${bj.titulo}. Parada ${j + 1}. ${bj.pergunta}${ej === 'ok' ? ' Entendida.' : ej === 'dep' ? ' Marcada para voltar depois.' : ''}${rota === j ? ' Sua dúvida se resolve aqui.' : j === pad ? ' É a parada que o botão principal abre.' : ''}`;
     const p = geo?.P[j];
     return (
       <button key={j} type="button" className={classes} ref={(el) => { nosRef.current[j] = el; }} aria-label={rot}
         style={{ ['--i' as string]: j, left: p ? (p.x - (j < nE ? 0 : geo!.W)).toFixed(1) + 'px' : undefined, top: p ? p.y.toFixed(1) + 'px' : undefined, visibility: p ? undefined : 'hidden' }}
         onPointerEnter={(ev) => { if (ev.pointerType === 'touch') return; clearTimeout(tempo.current); tempo.current = window.setTimeout(() => poeFoco(j), 90); }}
         onPointerLeave={() => clearTimeout(tempo.current)} onFocus={() => poeFoco(j)} onClick={() => abre(j)}>
-        <span className="lv-bola">{fim ? '' : String(j + 1)}</span>
+        <span className="lv-bola">{fim ? '' : String(j + 1)}</span>{' '}
         {!fim && <span className="lv-band"><Bandeira /></span>}
         <span className="lv-nm">{fim ? 'Confira' : bj.titulo}</span>
       </button>

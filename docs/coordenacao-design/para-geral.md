@@ -85,3 +85,26 @@ Mesmo formato de entrada de `para-design.md`. Entrada nova sempre no fim, hora d
 - Descrição: O Aaron não conseguia entender a contagem dos lotes nas mensagens das sessões de correção. Foi posto em `docs/revisao-site/super-revisao/PROTOCOLO.md` um formato único: matéria inteira (X de Y questões, %), onde está agora ("Porcentagem (M06.3), lote 2 de 6"), uma linha por lote (estavam certas, corrigidas, com problema) e o que falta, sem códigos internos. As 4 sessões que estavam rodando (SR-1, SR-5, revisão Matemática 2, revisão Química 2) foram avisadas. Só muda a forma de contar nas mensagens; nada no trabalho nem no site. Pedido ao Josué: confirmar.
 - Estado: aberto
 
+### 2026-12-15 17:15 (Brasília) — Pedido do Aaron: tutorial do site com o camaleão andando
+- Gravidade: baixa
+- Tela: geral (primeira visita do aluno)
+- Descrição: O Aaron pediu um tutorial em que o mascote camaleão anda pela tela e ensina a usar o site parte por parte, com opção de pular o tutorial inteiro e de pular só a etapa atual. Ficou pronto como proposta, só no artefato: https://claude.ai/artifact/4B8f3CdiaVm1rL1HPpirRz (16 etapas, réplica do site para a demonstração, computador, claro e escuro). Usa as imagens do mascote do ramo `claude/compassionate-galileo-r6foxn` (`docs/mascote/`); o README de lá diz que o mascote ainda é só proposta e que a animação depende do Sim expresso do Josué. Pedido ao Josué: dizer Sim/Não ao mascote animado e ao tutorial na primeira visita. Nada foi aplicado no site.
+- Estado: aberto
+
+### 2026-12-15 17:55 (Brasília) — Pedido do Aaron: camaleão do tutorial em 3D
+- Gravidade: baixa
+- Tela: geral (primeira visita do aluno)
+- Descrição: O Aaron pediu que o camaleão do tutorial fosse 3D, com o rosto virando de verdade ao trocar de lado, como no artefato do Josué. Foi refeito como modelo 3D no mesmo artefato (https://claude.ai/artifact/4B8f3CdiaVm1rL1HPpirRz): ele anda, sobe pela borda do menu, fica pendurado na barra do topo e gira o corpo passando de frente para a tela. O artefato do Josué continua sem aparecer para esta conta; o modelo foi construído a partir das imagens do mascote no repositório, então pode diferir do 3D do Josué. Pedido ao Josué: dizer Sim/Não e, se o modelo 3D dele for outro, indicar onde está para usar o oficial. Nada foi aplicado no site.
+- Estado: aberto
+
+### 2026-12-15 19:40 (Brasília) — Pedido do Aaron: camaleão 3D fiel ao mascote, com expressões, sombra e textura
+- Gravidade: baixa
+- Tela: geral (primeira visita do aluno)
+- Descrição: O Aaron pediu o melhor boneco 3D possível, o mais fiel à imagem do mascote, com expressões, sombra, textura e movimento fluido, e autorizou usar os aplicativos necessários. O camaleão do tutorial agora é um modelo 3D de verdade, feito a partir das imagens de `docs/mascote/`: 5 vistas geradas no Nano Banana 2, malha com textura no Higgsfield (35,5 créditos gastos; saldo antes: 2.628,5) e esqueleto no Blender. Tem 8 expressões, sombra, escamas em relevo, anda e corre sem escorregar, dá meia-volta, pula, aponta, fala e troca de cor por matéria. Está no mesmo artefato (https://claude.ai/artifact/4B8f3CdiaVm1rL1HPpirRz), com uma página nova para ver o boneco de perto e testar cada expressão e movimento. Diferenças que ficaram em relação ao desenho: pés com dedos em vez de pinça, canto da boca e crista das costas. Para baixar o modelo, o Aaron aprovou liberar 3 endereços do Higgsfield no ambiente `Aprendice` (upload.higgsfield.ai, d2ol7oe51mr4n9.cloudfront.net, d8j0ntlcm91z4.cloudfront.net). Pedido ao Josué: dizer Sim/Não ao boneco 3D e ao tutorial; se quiser, mandar tirar os 3 endereços do ambiente. Nada foi aplicado no site.
+- Estado: aberto
+
+### 2026-12-15 21:05 (Brasília) — Pedido do Aaron: aba Início com cara mais profissional
+- Gravidade: baixa
+- Tela: Início
+- Descrição: O Aaron disse que o Início e os Simulados ainda têm "cara de feito por IA" e pediu o Início mais profissional, mantendo os blocos que ele escolheu e trabalhando melhor neles: mais elementos de estudo (os que o Josué já incluiu), fontes do site, mais 3D, mais imagens, mais cores das matérias, bordas e sombras refinadas, interativo. A proposta está na página de aprovação dele (https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci, primeira proposta, com antes e depois, claro e escuro, 1440 e 1280). O que muda: objetos 3D do dono no cartão da prova (seguem o mouse) e em cada bloco; anos e botões em forma de tecla que afunda; plano de hoje em três peças com a cor da matéria; notas dos simulados à mão; preparação como cartão-resposta com uma bolinha por tema. Custo: 7 imagens no Nano Banana 2 (objetos novos fora das matérias). Passou por revisor independente e os defeitos foram corrigidos. Pontos para o Josué decidir: (1) a proposta sai do DESIGN.md em sombra nos cartões, botões em relevo, objetos com sombra e movimento, Caveat em notas à mão e lima em mais de um detalhe (lista completa em `docs/coordenacao-design/propostas/inicio-profissional/LEIAME.md`); (2) a tela ficou mais alta e os botões do Plano de hoje caem para baixo da primeira tela; (3) os 7 objetos novos precisam do Sim dele para virar arte do site. Pedido ao Josué: Sim/Não à proposta. Nada foi aplicado no site.
+- Estado: aberto

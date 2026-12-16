@@ -145,3 +145,7 @@ Tudo o que o dono envia (texto, imagem, prancha) tem uso e fica registrado com d
 ## 13/12/2026 — Página de aprovações com três respostas
 - Página refeita pelo Ateliê a pedido do dono ("design simples e direto; eu respondo se aprovo, se exijo mudanças ou se recuso e por quê"). Respostas na coleção `respostas`: `status` 'sim' (Aprovo), 'mudar' (Peço mudanças) ou 'nao' (Recuso); em 'mudar' e 'nao' o porquê é obrigatório e fica em `texto`; com opções, 'sim' + `escolha`.
 - Para as sessões: 'mudar' = refazer seguindo o comentário e trazer de volta à página como proposta nova; só 'sim' vai ao site. Formato de `const P = [...]` igual, propostas novas no fim.
+
+## 15/12/2026 — Não pedir permissão para o que tem volta
+- Dono: "Pq vc pede permissão pra isso? … Eu não consigo ficar com o claude aberto o dia todo esperando." Reforça a regra de trabalho autônomo do `CLAUDE.md`: correção que pode ser desfeita (ex.: acento quebrado em transcrição, conferido com o PDF oficial) é feita direto, sem pergunta; ao terminar, informar em poucas linhas. Só param para pergunta: apagar conteúdo ou progresso, gasto acima do teto, direito autoral não decidido e mudança visual (página de aprovação).
+- Sessões não abrem pull request para o dono esperar: gravam no ramo `app-prototipo-completo` e publicam quando a regra de publicação pede.

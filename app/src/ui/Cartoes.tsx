@@ -21,6 +21,19 @@ export function corretorDe(m: MateriaId, cartoes: Flashcard[]) {
 
 const TIPO: Record<string, string> = { conceito: 'Conceito', formula: 'Fórmula', identificar: 'Como identificar', comparar: 'Comparação', processo: 'Processo', exemplo: 'Exemplo', imagem: 'Com imagem' };
 
+const HESITA_TXT = 'As ideias essenciais estão aí, mas você escreveu com dúvida. Por isso a sugestão é Quase: confirme se sabia mesmo.';
+const HESITA = /\b(acho|talvez|chutei|chute|esqueci|n[aã]o (lembro|sei|tenho certeza))\b/i;
+/** maiúscula só quando o termo começa por palavra toda em minúscula (não estraga "pH", "mRNA", "x = 2") */
+function cap1(x: string) { const t = String(x).trim(); return /^[a-zà-ÿ]{2,}(\s|$|[,.;:])/.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
+/** fonte do cartão (regra do dono: material de estudo sempre com fonte; protótipo, fonteCartao) */
+function linkFonte(f?: string) {
+  const mu = String(f || '').match(/https?:\/\/[^\s·]+/); if (!mu) return null;
+  return { url: mu[0], dom: mu[0].replace(/^https?:\/\/(www\.)?/, '').split('/')[0] };
+}
+
+/** título do veredito do flashcard (protótipo: Certo, Quase, Ainda não; "Parece certo" quando a resposta tem dúvida) */
+function titVer(v: Veredito, hesita: boolean) { return v === 'certo' ? (hesita ? 'Parece certo' : 'Certo') : v === 'quase' ? 'Quase' : 'Ainda não'; }
+
 function rotuloVer(v: Veredito) { return v === 'certo' ? 'Parece certo' : v === 'quase' ? 'Quase' : 'Não bateu'; }
 
 export function Gosto({ m, id, tipo, mod }: { m: MateriaId; id: string; tipo?: string; mod?: string }) {
@@ -37,7 +50,7 @@ export function Gosto({ m, id, tipo, mod }: { m: MateriaId; id: string; tipo?: s
   );
 }
 
-export function BotoesNota({ aoNotar, sugestao, rec }: { aoNotar: (n: Nota) => void; sugestao?: Nota | null; rec?: Parameters<typeof quandoVolta>[0] }) {
+export function BotoesNota({ aoNotar, sugestao, rec, foca }: { aoNotar: (n: Nota) => void; sugestao?: Nota | null; rec?: Parameters<typeof quandoVolta>[0]; foca?: boolean }) {
   // teclas 1, 2 e 3 só levam o foco ao botão (Errei, Quase, Acertei); quem confirma é o aluno, com Enter ou clique.
   // Antes a tecla já gravava a nota e pulava o cartão sem o aluno escolher (dono, 01/12).
   const grupo = useRef<HTMLDivElement>(null);
@@ -55,12 +68,25 @@ export function BotoesNota({ aoNotar, sugestao, rec }: { aoNotar: (n: Nota) => v
     addEventListener('keydown', f);
     return () => removeEventListener('keydown', f);
   }, []);
+  // depois da correção o foco vai ao botão sugerido: Enter confirma, Tab troca (o campo some e o foco não cai no começo da página)
+  useEffect(() => {
+    if (!foca || !grupo.current) return;
+    const g = grupo.current;
+    (g.querySelector<HTMLButtonElement>('.nota.sugerida') || g.querySelector<HTMLButtonElement>('.nota'))?.focus({ preventScroll: true });
+    // se os botões ficaram abaixo da dobra, sobe a tela o bastante para eles aparecerem, sem esconder o veredito atrás da barra
+    const ver = g.closest('.flashcard')?.querySelector('.fcl-ver, .fc-veredito');
+    const falta = g.getBoundingClientRect().bottom + 24 - innerHeight;
+    if (falta > 0 && ver) {
+      const max = ver.getBoundingClientRect().top - 132;
+      scrollBy({ top: Math.max(0, Math.min(falta, max)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  }, [foca]);
   return (
     <div className="notas" role="group" aria-label="Como foi" ref={grupo}>
       <span className="fraco">Como foi?</span>
       {([['e', 'Errei', 1], ['q', 'Quase', 2], ['a', 'Acertei', 3]] as [Nota, string, number][]).map(([n, t, k]) => (
         <button key={n} className={'nota n-' + n + (sugestao === n ? ' sugerida' : '')} onClick={() => aoNotar(n)}>
-          <b>{t}</b><small>{quandoVolta(rec, n, Date.now(), agendaDe(pegaEstado()))}</small><kbd>{k}</kbd>
+          <b>{t}</b>{sugestao === n && <i className="nota-sug">sugerido</i>}<small>{quandoVolta(rec, n, Date.now(), agendaDe(pegaEstado()))}</small><kbd>{k}</kbd>
         </button>
       ))}
     </div>
@@ -99,51 +125,66 @@ function FlashcardCartao({ m, c, todos, aoNotar, usarIA = true, tema, conteudo }
     } else { setCor(corrige(c, resp)); setOrigem('local'); }
     setFase('verso');
   };
-  const sug: Nota | null = cor ? (cor.veredito === 'certo' ? 'a' : cor.veredito === 'quase' ? 'q' : 'e') : origem === 'nao-sei' ? 'e' : null;
+  // resposta com dúvida ("acho que…") não recebe Acertei sugerido: acerto no chute conta como não sabido (Método, pilar 3; protótipo)
+  const hesita = !!cor && cor.veredito === 'certo' && HESITA.test(resp);
+  const sug: Nota | null = cor ? (cor.veredito === 'certo' ? (hesita ? 'q' : 'a') : cor.veredito === 'quase' ? 'q' : 'e') : origem === 'nao-sei' ? 'e' : null;
   const img = c.img ? (EH_PREVIA ? null : urlFlashImg(m, c.img)) : null;
 
+  const tipo = TIPO[c.tipo || (c.img ? 'imagem' : '')] || 'Flashcard';
+  const novo = !s.flash[c.id]?.hist?.length;
+  // Foco total em cartão lima (aprovado pelo dono, 15/12/2026): a pergunta e a correção dentro de um cartão que salta da tela;
+  // as notas (Errei, Quase, Acertei) e o "Curtiu?" ficam fora dele, na folha do site.
   return (
-    <article className="flashcard folha">
-      {tema ? (
-        <div className="fc-faixa">
-          <i className="ponto-sub" aria-hidden />
-          <span className="fc-faixa-nm"><b>{tema}</b>{conteudo && <span>{conteudo}</span>}</span>
-          <span className="fc-faixa-tg">
-            <span className="etq">{TIPO[c.tipo || (c.img ? 'imagem' : '')] || 'Flashcard'}</span>
-            {!s.flash[c.id]?.hist?.length && <span className="etq cor">Novo</span>}
-          </span>
+    <article className="flashcard fcl" aria-labelledby={'fcf-' + c.id}>
+      <div className={'fcl-card' + (fase === 'verso' ? ' corr' : '')}>
+        <div className="fcl-topo">
+          {tema ? <span className="fcl-tema"><i className="ponto-sub" aria-hidden /><span><b>{tema}</b>{conteudo && <> · {conteudo}</>}</span></span> : <span />}
+          <span className="fcl-tipo">{novo ? 'Novo · ' : ''}{tipo}</span>
         </div>
-      ) : <div className="fc-topo"><span className="etq cor">{TIPO[c.tipo || (c.img ? 'imagem' : '')] || 'Flashcard'}</span></div>}
-      {img && <img className="fc-img" src={img} alt="" />}
-      <h2 className="fc-frente">{comFracoes(c.frente)}</h2>
-      <label className="fc-lab" htmlFor={'fc-' + c.id}><Icone nome="caneta" tam={17} /> Escreva a resposta com suas palavras</label>
-      <textarea id={'fc-' + c.id} ref={inp} className="fc-resp" rows={3} value={resp} readOnly={fase !== 'pergunta'} placeholder="Escreva aqui o que você lembra"
-        onChange={(e) => setResp(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (fase === 'pergunta') corrigir(); } }} />
-      {fase === 'pergunta' && (
-        <div className="fc-acoes fc-acoes-ini">
-          <button className="btn fc-corr" onClick={() => corrigir()}><Icone nome="check" /> Corrigir</button>
-          <button className="btn sec" onClick={() => corrigir(true)}>Não sei: ver a resposta</button>
-          <span className="fc-tecla fraco">Enter corrige · Shift + Enter pula linha</span>
-        </div>
-      )}
-      {fase === 'corrigindo' && <p className="fc-corrigindo fraco" role="status"><span className="giro-p" /> Corrigindo…</p>}
-      {fase === 'verso' && (
-        <div className="fc-verso">
-          {cor && (
-            <div className={'fc-veredito v-' + cor.veredito}>
-              <b>{rotuloVer(cor.veredito)}</b>
-              <p>{cor.comentario}</p>
-              {cor.faltou.length > 0 && cor.veredito !== 'certo' && <p className="fraco">Faltou: {cor.faltou.join('; ')}</p>}
-              <small className="fraco">{origem === 'ia-simulada' ? 'Correção feita no próprio aparelho' : 'Correção automática'}. É uma sugestão: a decisão final é sua.</small>
+        {img && <img className="fc-img" src={img} alt="" />}
+        <h2 className="fc-frente" id={'fcf-' + c.id}>{comFracoes(c.frente)}</h2>
+        {fase !== 'verso' && <>
+          <label className="sr" htmlFor={'fc-' + c.id}>Sua resposta, com as suas palavras</label>
+          <textarea id={'fc-' + c.id} ref={inp} className="fcl-linha" rows={1} value={resp} readOnly={fase !== 'pergunta'} placeholder="Escreva o que você lembra…"
+            aria-describedby={'fcf-' + c.id}
+            onChange={(e) => { setResp(e.target.value); const t = e.target; t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 220) + 'px'; /* acima de 220px o campo rola por dentro */ }}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (fase === 'pergunta') corrigir(); } }} />
+        </>}
+        {fase === 'pergunta' && (
+          <div className="fcl-acoes">
+            <button className="fcl-btn" onClick={() => corrigir()}>Corrigir</button>
+            <button className="fcl-btn sec" onClick={() => corrigir(true)}>Não sei</button>
+          </div>
+        )}
+        <p className="sr" aria-live="polite">{fase === 'verso' ? (cor ? `${titVer(cor.veredito, hesita)}. ${hesita ? HESITA_TXT : cor.comentario}` : 'Resposta-modelo aberta.') : ''}</p>
+        {fase === 'corrigindo' && <p className="fc-corrigindo" role="status"><span className="giro-p" /> Corrigindo…</p>}
+        {fase === 'verso' && (() => {
+          const v: Veredito | 'nao' = cor ? cor.veredito : 'nao';
+          const tit = v === 'nao' ? 'Resposta' : titVer(v, hesita);
+          const ic = v === 'certo' ? 'check' : v === 'quase' ? 'alvo' : v === 'nao' ? 'olho' : 'fechar';
+          const com = v === 'nao' ? 'Sem problema: leia a resposta-modelo com calma. Este cartão volta ainda hoje, para você tentar de novo.'
+            : hesita ? HESITA_TXT : cor!.comentario;
+          const fonte = linkFonte(c.fonte);
+          return (<>
+            <p className={'fcl-ver t-' + v}><Icone nome={ic as never} tam={28} />{tit}</p>
+            <p className="fcl-com">{com}</p>
+            {cor && cor.faltou.length > 0 && cor.veredito !== 'certo' && <p className="fcl-falta"><b>O que faltou:</b> {cor.faltou.map((x, k) => <span key={k}>{k ? ' · ' : ''}{comFracoes(cap1(x))}</span>)}</p>}
+            <div className={'fcl-duas' + (resp.trim() ? '' : ' so')}>
+              {resp.trim() && <div><span>Sua resposta</span><p>{comFracoes(resp.trim())}</p></div>}
+              <div className="mod"><span>Resposta-modelo</span><p>{comFracoes(c.verso)}</p></div>
             </div>
-          )}
-          <div className="fc-modelo"><span className="fraco">Resposta-modelo</span><p>{comFracoes(c.verso)}</p></div>
-          {c.erro_comum && <p className="fc-erro"><b>Erro comum: </b>{comFracoes(c.erro_comum)}</p>}
-          {c.credito && <p className="fc-fonte fraco">Imagem: {c.credito}</p>}
-          <Gosto m={m} id={c.id} tipo={c.tipo || (c.img ? 'imagem' : 'conceito')} mod={c.mod} />
-          <BotoesNota aoNotar={(n) => aoNotar(n, origem)} sugestao={sug} rec={s.flash[c.id]} />
-        </div>
-      )}
+            {c.erro_comum && v !== 'certo' && <p className="fcl-cuid"><b>Cuidado:</b> {comFracoes(c.erro_comum)}</p>}
+            {(fonte || c.credito) && (
+              <p className="fcl-fonte"><Icone nome="livro" tam={16} /><span>{fonte ? <>Fonte: <a href={fonte.url} target="_blank" rel="noopener noreferrer">{fonte.dom}<span className="sr"> (abre em outra aba)</span></a></> : null}{fonte && c.credito ? ' · ' : ''}{c.credito ? `Imagem: ${c.credito}` : ''}</span></p>
+            )}
+          </>);
+        })()}
+      </div>
+      {fase === 'pergunta' && <p className="fcl-dicas"><span><kbd>Enter</kbd> corrige</span><span><kbd>Shift</kbd> + <kbd>Enter</kbd> pula linha</span></p>}
+      {fase === 'verso' && <>
+        <BotoesNota aoNotar={(n) => aoNotar(n, origem)} sugestao={sug} rec={s.flash[c.id]} foca />
+        <Gosto m={m} id={c.id} tipo={c.tipo || (c.img ? 'imagem' : 'conceito')} mod={c.mod} />
+      </>}
     </article>
   );
 }

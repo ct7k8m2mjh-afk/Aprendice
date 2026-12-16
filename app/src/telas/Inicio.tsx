@@ -276,8 +276,8 @@ function DesempenhoGeral({ e }: { e: Estado }) {
         <div><b className="num">{feitas.toLocaleString('pt-BR')}</b><span>{feitas === 1 ? 'questão feita' : 'questões feitas'}</span>{semana > 0 && <em>+{semana.toLocaleString('pt-BR')} nesta semana</em>}</div>
         <div><b className="num">{feitas ? `${pct(acertos, feitas)}%` : '—'}</b><span>de acerto</span>{delta !== null && delta !== 0 && <em className={delta < 0 ? 'baixo' : ''}>{delta > 0 ? '+' : '−'}{Math.abs(delta)} {Math.abs(delta) === 1 ? 'ponto' : 'pontos'} no mês</em>}</div>
         {/* dias seguidos em destaque: número dourado com o feixe de luz que passa devagar (dono, 02/12/2026) */}
-        <Link to="/revisao" className="in2-d2-dias" aria-label={dias === 0 ? 'Dias seguidos: comece hoje a sua sequência' : `${dias} ${dias === 1 ? 'dia seguido' : 'dias seguidos'} estudando`}>
-          <b className="num" aria-hidden><i>{dias} {dias === 1 ? 'dia' : 'dias'}</i></b><span aria-hidden>{dias === 0 ? 'comece hoje' : dias === 1 ? 'seguido' : 'seguidos'}</span>
+        <Link to="/revisao" className="in2-d2-dias">
+          <b className="num"><i>{dias} {dias === 1 ? 'dia' : 'dias'}</i></b><span>{dias === 0 ? 'comece hoje' : dias === 1 ? 'seguido' : 'seguidos'}</span><span className="sr">{dias === 0 ? ' a sua sequência de dias seguidos' : ' estudando'}</span>
         </Link>
       </div>
       <ul className="in2-d2-mats">
