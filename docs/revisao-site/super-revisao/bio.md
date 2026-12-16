@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B08.5 (corretores), B08.6 (lotes 1-2 com o leigo; 3-5 a fazer) e B08.7 em diante (B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B08.6 (corretores e leigo t2), B08.7 (professor nos lotes 1-3) e B08.8 (B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -57,6 +57,7 @@ CONTINUAR DE: B08.5 (corretores), B08.6 (lotes 1-2 com o leigo; 3-5 a fazer) e B
 | B08.2 | 15 | 1 | 66 (+ ajustes do professor novo) | 4/76 | — | 1 / 14 (P1ae149c6, P03c11021, Pdb3a1e4e, Pb79fc4ec só na prova sonnet: leigo-limite) |
 | B08.3 | 18 | 2 | 117 (+ ajustes do professor novo) | 0/55 | — | 13 / 5 |
 | B08.4 | 23 | 2 | 142 (+ ajustes do professor novo) | 3/113 | — | 2 / 21 (P840795d8 só na prova sonnet: leigo-limite) |
+| B08.5 | 58 | 4 | 139 (+ ajustes do professor novo) | 6/265 | — | 22 / 36 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
