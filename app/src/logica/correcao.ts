@@ -39,6 +39,13 @@ export function nums(s: string): Num[] {
   t = t.replace(/(^|[^\d])(\d+)((?:\.\d{3})+)(?!\d)/g, (m, p: string, a: string, g: string) => (/^0+$/.test(a) ? m : p + a + g.replace(/\./g, '')))
     .replace(/(^|[^\d.,])([1-9]\d{0,2})((?:[   ]\d{3})+)(?!\d)/g, (_m, p: string, a: string, g: string) => p + a + g.replace(/\D/g, ''))
     .replace(/(\d),(\d)/g, '$1.$2');
+  // π como valor (conferência dos cartões de uma palavra, 16/12/2026): "π/2", "3π/4" viram um número com π; o π sozinho
+  // ("4 − π") vale 1π, com o sinal da frente. Antes o π sem número na frente se perdia e "4 − π" passava por "4%".
+  const CALCPI: number[] = [];
+  t = t.replace(/(\d+(?:\.\d+)?)?\s*(?:π|(?<![a-z])pi(?![a-z]))\s*\/\s*(\d+(?:\.\d+)?)(?![\d.])/gi, (m, a: string | undefined, d: string) => {
+    const dv = parseFloat(d);
+    return dv ? ' @' + (CALCPI.push((a ? parseFloat(a) : 1) / dv) - 1) + '@ ' : m;
+  }).replace(/(?<![\d.]\s*)(π|(?<![a-z])pi(?![a-z]))/gi, '1$1');
   const CALC: number[] = [];
   const SUPM: Record<string, string> = { '⁻': '-', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
   t = t.replace(/(\d+(?:[.,]\d+)?)\s*[x×·*.]\s*10\s*(?:\^\s*(-?\d+)|([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))/g, (_m, a: string, e1?: string, e2?: string) => {
@@ -53,7 +60,8 @@ export function nums(s: string): Num[] {
   t = t.replace(/\s*\braiz\s*(?:quadrada\s*)?(?:de\s*)?(?=\d)/gi, '√').replace(/(\d)raiz\s*(?:de\s*)?(?=\d)/gi, '$1√');
   t = t.replace(/(\d+(?:\.\d+)?)?\s*√\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?/g, (_m, a: string | undefined, b: string) => ' ' + ((a ? parseFloat(a) : 1) * Math.sqrt(parseFloat(b))).toFixed(9) + 'R ');
   const out: Num[] = [];
-  t = t.replace(/(-?)\s*#(\d+)#/g, (_m, sg: string, k: string) => { out.push({ v: (sg ? -1 : 1) * CALC[+k], pc: false, pi: false, dec: 99 }); return ' '; });
+  t = t.replace(/(-?)\s*#(\d+)#/g, (_m, sg: string, k: string) => { out.push({ v: (sg ? -1 : 1) * CALC[+k], pc: false, pi: false, dec: 99 }); return ' '; })
+    .replace(/(-?)\s*@(\d+)@/g, (_m, sg: string, k: string) => { out.push({ v: (sg ? -1 : 1) * CALCPI[+k], pc: false, pi: true, dec: 99 }); return ' '; });
   const re = /([^\w.]|[a-z)\]])(\s*)([-+]?)\s*(\d+(?:\.\d+)?)(R)?(?:\s*\/\s*(\d+(?:\.\d+)?))?(?:\s*(%|pi\b|π))?/gi;
   let m: RegExpExecArray | null;
   while ((m = re.exec(t))) {
