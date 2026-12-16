@@ -10,6 +10,6 @@ describe('R10: número de massa sobrescrito na resolução de qui Pd7109aee', ()
     const res = JSON.parse(r).Pd7109aee;
     const txt = JSON.stringify(res);
     expect(txt).not.toMatch(/(?<![\d⁰-⁹²³¹])235U/);
-    expect(res.resolucao.passos[2].conta).toBe('²³⁵U em arma → fissão em cadeia → explosão de grande energia');
+    expect(res.resolucao.passos[2].conta).toBe('²³⁵U em arma: fissão em cadeia, explosão de grande energia');
   });
 });

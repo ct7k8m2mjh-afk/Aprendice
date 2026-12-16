@@ -34,7 +34,8 @@ describe.skipIf(!tem)('C1: linha do quadro que repete a conta não entra de novo
     expect(porPasso('mat', 'P146f445c')[1]).toEqual(['(32 − 6c)² − 4 × 25 × (c² − 48) = 0 → −64c² − 384c + 5824 = 0 → c² + 6c − 91 = 0 «quadrado perfeito em y»']);
   });
   it('quí Peb5ea8ca: "0,0034 L" é "3,4 × 10⁻³ L"', () => {
-    expect(porPasso('qui', 'Peb5ea8ca')[2]).toEqual(['C = (2,70 × 10⁻³ mol)/(3,4 × 10⁻³ L) ≈ 0,79 mol/L «divide pelo volume final»']);
+    // super revisão de Química (SR-5, 16/12/2026): "C" virou "concentração" por extenso
+    expect(porPasso('qui', 'Peb5ea8ca')[2]).toEqual(['concentração = (2,70 × 10⁻³ mol)/(3,4 × 10⁻³ L) ≈ 0,79 mol/L «divide pelo volume final»']);
   });
   it('fís P41dcc9b8: "A: P − NA = m v²/R" é trecho da conta do passo', () => {
     const ps = porPasso('fis', 'P41dcc9b8');
@@ -108,12 +109,15 @@ describe.skipIf(!tem)('C2: linha do quadro no passo certo, nunca depois da concl
   });
   it('nenhuma linha do quadro depois da conclusão do passo (resoluções de exemplo)', () => {
     expect(porPasso('fis', 'P733b8dee')[3].at(-1)).toBe('grooving → maior força de atrito pneu-piso → alternativa A');
-    expect(porPasso('qui', 'P988a6ce2')[3].at(-1)).toBe('4º período, grupo 2, 2 elétrons de valência → B');
+    // SR-5 (16/12/2026): a leitura do período e do grupo foi para o passo 2; a conclusão termina em ": B", sem "→" como "logo"
+    expect(porPasso('qui', 'P988a6ce2')[3]).toEqual(['4º período, grupo 2, 2 elétrons de valência: B']);
   });
   it('o lugar não muda por uma palavra solta da nota (fís P20f45835, Clarice no passo 1; quí P1e14511a)', () => {
     expect(porPasso('fis', 'P20f45835')[0]).toEqual(['vê de perto, não de longe → miopia', 'Clarice: miopia → divergente «não vê de longe»']);
     expect(porPasso('qui', 'P1e14511a')[0]).toEqual(['dependem da quantidade de partículas, não da natureza', '1 g/0,01 mol = 100 g/mol «exemplo de massa molar»']);
-    expect(porPasso('qui', 'Pdeb86dd5')[0]).toHaveLength(6);
+    // SR-5 (16/12/2026): as equações dos decaimentos foram para o passo 1 e os nomes saíram do quadro (repetiam o passo 0)
+    expect(porPasso('qui', 'Pdeb86dd5')[0]).toEqual(['U (92) → Np (93) → Pu (94)']);
+    expect(porPasso('qui', 'Pdeb86dd5')[3]).toEqual(['alternativa D']);
   });
 });
 
@@ -132,16 +136,19 @@ describe.skipIf(!tem)('passadas anteriores continuam (Z, A1–A5, B1–B3)', () 
   });
   it('A3 e B2: quí Pf90acda4 (pH numa linha; Mg no passo 2)', () => {
     const ps = porPasso('qui', 'Pf90acda4');
-    expect(ps[2]).toEqual(['pH: 4,0; 3,6; 2,5 → todos < 7 → caráter ácido «todas ácidas: C cai»']);
+    // SR-5 (16/12/2026): "→" como "logo" virou ":" e ","
+    expect(ps[2]).toEqual(['pH: 4,0; 3,6; 2,5, todos < 7: caráter ácido «todas ácidas: C cai»']);
     expect(ps[1][1]).toBe('Mg: abacaxi 70,0 > acerola 48,0 > cajá 23,0 mg/100 g «cajá é o menor: D cai»');
-    expect(ps[3]).toEqual(['8,61% e 7,49% > 5,13% → alternativa A']);
+    expect(ps[3]).toEqual(['8,61% e 7,49% > 5,13%: alternativa A']);
   });
   it('B1: mat Pc9132e4a, um jogador por linha', () => {
     // a super revisão de Mat (SR-1) escreveu vitórias, empates e derrotas por extenso, sem ";"; continua um jogador por linha
     expect(porPasso('mat', 'Pc9132e4a')[0]).toEqual(['Alice: 1 vitória, 2 empates, 1 derrota', 'Bruno: 3 vitórias, 0 empate, 1 derrota', 'Carla: 2 vitórias, 1 empate, 1 derrota', 'Diego: 1 vitória, 1 empate, 2 derrotas', 'Elias: 0 vitória, 2 empates, 2 derrotas «único sem vitória»']);
   });
   it('B2 e B3: quí P16af84a2 e fís P9ba33c4c', () => {
-    expect(porPasso('qui', 'P16af84a2')[2]).toEqual(['ΔH = −92,6 kJ/mol → ↓ T favorece a direta → mais NH3 → II correta «alternativa C»']);
+    // SR-5 (16/12/2026): uma ideia por linha, sem "→" como "logo"; a conclusão fica só no passo 3
+    expect(porPasso('qui', 'P16af84a2')[2]).toEqual(['ΔH = −92,6 kJ/mol: direta exotérmica', 'esfriar favorece a direta, mais NH₃', 'II correta']);
+    expect(porPasso('qui', 'P16af84a2')[3]).toEqual(['I e II corretas: alternativa C']);
     const f = porPasso('fis', 'P9ba33c4c');
     expect(f[1]).toEqual(['d > r: V = k · Q/d → d = 2r: V = (k · Q/r)/2 «como carga pontual; decai com 1/d»']);
     expect(f[3]).toEqual(['d > r: V decai com 1/d']);
