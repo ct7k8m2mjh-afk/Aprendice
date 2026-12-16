@@ -9,6 +9,7 @@ import { AgendaRevisao } from '../ui/revisao/AgendaRevisao';
 import { PainelDominio } from '../ui/revisao/PainelDominio';
 import { Carregando, plural, useTitulo } from '../ui/comum';
 import { Icone, type NomeIcone } from '../ui/Icone';
+import { areasDe, rotaMateria } from '../logica/materiaInteira';
 import { estadoMateriaVazio } from '../estado/tipos';
 import { revisoesVencidas } from '../logica/cicloRevisao';
 import { fonteDaQuestao } from '../logica/numeroProva';
@@ -60,7 +61,7 @@ function Cartaz({ c }: { c: (typeof CARTAZES)[number] }) {
       </div>
       <div className="rm-cz-pe">
         <h2 className="rm-nome">{c.id === 'fs' ? <>Filosofia<br />e Sociologia</> : nome}</h2>
-        <Link className="rm-btn" to={`/m/${c.id}/geral`} aria-label={`Revisar ${nome}`}>Revisar</Link>
+        <Link className="rm-btn" to={areasDe(c.id) ? rotaMateria(c.id) : `/m/${c.id}/geral`} aria-label={`Revisar ${nome}`}>Revisar</Link>
       </div>
     </article>
   );
