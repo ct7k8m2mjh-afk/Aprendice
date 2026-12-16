@@ -24,8 +24,8 @@ didática. Zero erro: só escreva o que você assinaria embaixo como fato consol
   frase completa e natural ("Como se chama…?", "Que hormônio…?", "Em que fase…?"), nunca telegráfica ("Nome da família
   do grupo 17?"). Antes de entregar, teste cada pergunta: existe uma segunda resposta certa (outro termo, outro nível
   de detalhe, outro exemplo)? Se sim, reescreva até ter uma só. Nunca dois cartões do lote com a mesma resposta. O
-  `verso` é a palavra. Sem explicação nem resolução: depois da resposta o cartão mostra só o veredito, a resposta certa
-  grande e "Revise este conteúdo" (dono, 16/12/2026).
+  `verso` é a palavra. Sem explicação nem resolução: depois da resposta o cartão mostra só o veredito ("Você acertou", "Foi quase",
+  "Você errou") em cima da resposta certa, e "Revise este conteúdo" (dono, 16/12/2026).
   Depois do escritor, a lente de ambiguidade (`conteudo-flash-ambiguidade.md`, leitor cego) responde só pela pergunta.
 - Frase para completar: uma lacuna "___", a lacuna é o termo que a PROVA cobra (1 a 3 palavras); frase até ~120
   caracteres; o contexto deixa uma só resposta possível.
@@ -47,9 +47,18 @@ didática. Zero erro: só escreva o que você assinaria embaixo como fato consol
 - Sem emoji. Português do Brasil, frases curtas, voz ativa. Inglês: a pergunta pode trazer uma palavra ou frase curta em
   inglês (autoral), mas a pergunta e a resposta são em português; a frase de completar pode ser em inglês quando a lacuna
   é de vocabulário/gramática em inglês.
-- Nada de enunciado de prova copiado ou parafraseado de perto. Exemplo autoral marcado com `exemplo_autoral: true`.
+- Nada de enunciado de prova copiado ou parafraseado de perto.
 - `essencial`: 1 a 3 termos que a resposta do aluno precisa conter (a correção automática procura esses termos).
-  `aceita`: sinônimos e formas equivalentes aceitas. `erro_comum`: uma frase com o erro típico de quem responde.
+  `aceita`: TODAS as formas equivalentes CERTAS que um aluno que sabe escreveria (dono, 16/12/2026: "ampliar o
+  vocabulário"): sinônimo, sigla e nome por extenso, plural, nome alternativo, número escrito de outro jeito (2,5 kWh /
+  2500 Wh). Não precisa listar a grafia sem acento nem com erro de digitação: o corretor do site já aceita e avisa.
+  `quase` (dono, 16/12/2026): 2 a 5 respostas APARENTADAS, ERRADAS para esta pergunta, que mostram que o aluno chegou
+  perto (ex.: "Qual a principal função da mitocôndria?" → certa: produção de energia / ATP; quase: respiração
+  celular). O cartão responde "Foi quase". Nunca ponha em `quase` uma resposta certa (essa vai em `aceita`) nem o erro
+  grosseiro ou o oposto (esse é "Você errou"). Se não houver resposta legitimamente aparentada, deixe a lista vazia.
+  `erro_comum`: uma frase curta com o erro típico de quem responde (fica nos dados para as lentes; não aparece na tela).
+  Não escreva `explica` nem `exemplo`: depois da resposta o cartão mostra só o veredito em cima da resposta certa e
+  "Revise este conteúdo" (dono, 16/12/2026).
   `peso`: 3 = cai quase todo ano; 2 = cai com frequência; 1 = cai às vezes (use a frequência da lista).
 - `tipo` do flashcard: conceito | processo | comparar | identificar | formula | exemplo.
 

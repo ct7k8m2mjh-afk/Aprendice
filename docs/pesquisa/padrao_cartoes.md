@@ -29,13 +29,15 @@
  "tipo": "conceito|processo|comparar|identificar|formula|exemplo",
  "frente": "...", "verso": "...",
  "essencial": ["1 a 3 termos que a resposta precisa conter"],
- "aceita": ["sinônimos/formas equivalentes aceitas na correção automática"],
- "erro_comum": "uma frase: o erro típico de quem responde",
+ "aceita": ["todas as formas equivalentes CERTAS: sinônimo, sigla, nome por extenso, plural"],
+ "quase": ["2 a 5 respostas aparentadas, ERRADAS para a pergunta: o site responde 'Foi quase' (dono, 16/12/2026)"],
+ "erro_comum": "uma frase curta: o erro típico (fica nos dados, não aparece na tela)",
  "peso": 1|2|3,                 // 3 = cai quase todo ano
- "exemplo": "opcional, até ~200 caracteres, concreto",
- "fonte": "URL",
- "exemplo_autoral": true|false
+ "fonte": "URL"
 }
+// Sem "exemplo" nem "explica" nos cartões novos: depois da resposta o cartão mostra só o veredito ("Você acertou",
+// "Foi quase", "Você errou") em cima da resposta certa, e "Revise este conteúdo" (dono, 16/12/2026). Acento e erro de
+// digitação não precisam ir em "aceita": o corretor do site aceita e avisa ("Faltou o acento").
 
 ## Frases de completar (campo "essencial.completar")
 {"id":"<m>-k001","mod":"..","sub":"..","frase":"... ___ ...","resp":"1 a 3 palavras","aceita":[...],"fonte":"URL"}

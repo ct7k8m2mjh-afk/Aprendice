@@ -19,6 +19,9 @@ Para CADA pergunta:
 3. `unica`: true só se, tirando sinônimos e grafias, não existir nenhuma outra resposta certa.
 4. `colide_com`: ids de outros cartões deste lote que têm a mesma resposta, ou cuja resposta também caberia aqui.
 5. `problema`: em uma frase, por que a pergunta confunde (vazio se não confunde).
+6. `quase_que_eu_daria`: respostas aparentadas que um aluno que estudou pela metade daria (o site responde "Foi
+   quase"). O programa compara com o `quase` do escritor: o que você listar em `outras_respostas_certas` e estiver
+   em `quase` volta para o escritor (resposta certa não pode valer "quase").
 
 Não use a web. Não leia as respostas do escritor. Devolva o JSON do esquema com um item para cada pergunta recebida.
 

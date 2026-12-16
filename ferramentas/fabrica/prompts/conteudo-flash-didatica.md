@@ -18,7 +18,12 @@ Para cada item, confira e melhore (menor mudança possível):
 - Frase de completar: até ~120 caracteres, uma lacuna "___" com o termo que a prova cobra; só uma resposta possível.
 - Palavra difícil ou sigla sem explicação: troque por palavra simples ou explique em poucas palavras.
 - Nenhuma frase com dois sentidos. Voz ativa. Sem emoji. Fração como "a/b".
-- `erro_comum` útil: o aluno que lê entende o erro e não o repete.
+- `erro_comum` curto e real (fica só nos dados, não aparece na tela).
+- `quase` (dono, 16/12/2026): o veredito "Foi quase" tem de ser justo. Cada resposta de `quase` é algo que o aluno
+  reconheceria como "cheguei perto"; se um professor que sabe o conteúdo pudesse considerá-la CERTA, tire de `quase`
+  e registre em `alerta_fato`; se faltou uma resposta aparentada óbvia, acrescente.
+- Sem `explica` e sem `exemplo`: depois da resposta o cartão mostra só o veredito em cima da resposta certa e
+  "Revise este conteúdo" (dono, 16/12/2026).
 - Item fraco demais para estudo (óbvio, decoreba sem uso na prova, repete outro item): veredito `remover`.
 
 Veredito por item: `ok` | `melhorar` (com as correções campo a campo; listas com " | ") | `remover`.

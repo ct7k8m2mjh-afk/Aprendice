@@ -12,6 +12,9 @@ lacuna). Depois compare e confira:
   entra em `aceita`.
 - números, unidades, datas, nomes, leis, definições, regras gramaticais: todos conferidos. Refaça toda conta.
 - `essencial` traz termos que a resposta certa realmente precisa ter? `aceita` não aceita nada errado?
+- `quase` (respostas que o site responde com "Foi quase"; dono, 16/12/2026): NENHUMA delas pode estar certa para a
+  pergunta (se estiver certa, vai para `aceita`); nenhuma pode ser o erro grosseiro ou o oposto (esse é "Você errou":
+  tire de `quase`). Cada uma tem de ser aparentada de verdade (o aluno chegou perto).
 - `erro_comum` descreve um erro real e diz por que é erro?
 - o conteúdo (`sub`) é o certo para o item?
 - (a fonte é só para a sua conferência; não aparece no cartão — dono, 16/12/2026) a `fonte` é de tipo permitido (prova oficial com link, livro com edição, site institucional ou enciclopédia
@@ -23,7 +26,7 @@ lacuna). Depois compare e confira:
 Veredito por item:
 - `ok`: assinaria embaixo de cada palavra.
 - `corrigir`: dê a menor correção que deixa o item 100% certo, campo a campo (`campo` = frente, verso, essencial,
-  aceita, erro_comum, sub, fonte, frase, resp, exemplo). Para listas (essencial, aceita), `depois` traz os itens
+  aceita, quase, erro_comum, sub, fonte, frase, resp). Para listas (essencial, aceita, quase), `depois` traz os itens
   separados por " | ".
 - `remover`: o item não tem conserto seguro (fato duvidoso, ambíguo sem remédio, fora do que a prova cobra, repetido).
 

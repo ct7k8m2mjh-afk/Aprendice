@@ -155,17 +155,18 @@ def encomenda(m, n_flash, n_frases):
 
 def esq_flash(subs, n):
     item = {'type': 'object', 'additionalProperties': False,
-            'required': ['sub', 'tipo', 'frente', 'verso', 'essencial', 'aceita', 'erro_comum', 'peso', 'exemplo',
-                         'exemplo_autoral', 'fonte'],
+            # sem exemplo/explica e com `quase` (dono, 16/12/2026: só o veredito em cima da resposta certa)
+            'required': ['sub', 'tipo', 'frente', 'verso', 'essencial', 'aceita', 'quase', 'erro_comum', 'peso',
+                         'fonte'],
             'properties': {
                 'sub': {'type': 'string', 'enum': subs},
                 'tipo': {'type': 'string', 'enum': TIPOS_FLASH},
                 'frente': {'type': 'string'}, 'verso': {'type': 'string'},
                 'essencial': {'type': 'array', 'items': {'type': 'string'}},
                 'aceita': {'type': 'array', 'items': {'type': 'string'}},
+                'quase': {'type': 'array', 'items': {'type': 'string'}},
                 'erro_comum': {'type': 'string'},
                 'peso': {'type': 'integer', 'enum': [1, 2, 3]},
-                'exemplo': {'type': 'string'}, 'exemplo_autoral': {'type': 'boolean'},
                 'fonte': {'type': 'string'}}}
     return {'type': 'object', 'additionalProperties': False, 'required': ['cartoes'],
             'properties': {'cartoes': {'type': 'array', 'items': item}}}
@@ -199,8 +200,8 @@ def esq_veredito(vereditos, com_alerta=False):
 
 # ---------------------------------------------------------------- parte 1: pipeline
 
-CAMPOS_LISTA = {'essencial', 'aceita'}
-CAMPOS_FLASH = {'frente', 'verso', 'essencial', 'aceita', 'erro_comum', 'sub', 'fonte', 'exemplo', 'tipo', 'peso'}
+CAMPOS_LISTA = {'essencial', 'aceita', 'quase'}
+CAMPOS_FLASH = {'frente', 'verso', 'essencial', 'aceita', 'quase', 'erro_comum', 'sub', 'fonte', 'tipo', 'peso'}
 CAMPOS_FRASE = {'frase', 'resp', 'aceita', 'sub', 'fonte'}
 
 
@@ -340,7 +341,7 @@ def flash_roda(cl, m):
 
 
 def limpa(it):
-    campos = (['id', 'mod', 'sub', 'tipo', 'frente', 'verso', 'essencial', 'aceita', 'erro_comum', 'peso', 'exemplo',
+    campos = (['id', 'mod', 'sub', 'tipo', 'frente', 'verso', 'essencial', 'aceita', 'quase', 'erro_comum', 'peso', 'exemplo',
                'exemplo_autoral', 'fonte'] if it['_k'] == 'flash' else ['id', 'mod', 'sub', 'frase', 'resp', 'aceita', 'fonte'])
     d = {k: it[k] for k in campos if k in it}
     d['mod'] = d['sub'].split('.')[0]
