@@ -271,7 +271,8 @@ def cmd_prepara(lote, t=1, ids=None):
         # nas erradas, nenhuma letra de alternativa aparece ("A alternativa B sai de...") para o leigo não eliminar pela letra
         erradas = [re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+\(?[A-E]\)?(?![a-zà-ú])', lambda m: m.group(1) + ' ' + ESC,
                           re.sub(r'\b([Aa]|[Nn]a|[Dd]a)\s+' + k + r'(?=\s+(?:não|sai|é|está|traz|diz|erra|inverte|troca|confunde|usa|soma|esquece|falha|fica|seria|vem|aparece|descreve|afirma|cai|dá|chama|junta|mistura|atribui|aponta|cita|fala)\b)', lambda m: m.group(1) + ' ' + ESC,
-                          re.sub(r'^\(?' + k + r'\)?(?=\s+(?:não|sai|é|está|traz|diz|erra|inverte|troca|confunde|usa|soma|esquece|falha|fica|seria|vem|aparece|descreve|afirma|cai|junta|mistura|dá|chama|atribui|aponta|cita|fala|põe|coloca|tem|mostra)\b)', ESC,
+                          re.sub(r'^\(?' + k + r'\)?(?=\s+' + (r'(?:não|sai|é|está|traz|diz|erra|inverte|troca|confunde|usa|soma|esquece|falha|fica|seria|vem|aparece|descreve|afirma|cai|junta|mistura|dá|chama|atribui|aponta|cita|fala|põe|coloca|tem|mostra|impõe|exige|nega|limita|restringe|generaliza|omite|ignora)\b' if k in 'AE' else r'[a-zà-ú]') + ')', ESC,  # a errada de k começando por "k <verbo>" é sempre a alternativa k (SR-2 16/12)
+                          
                                  limpa(v, gab, alt))))
                    for k, v in sorted((r.get('erradas') or {}).items()) if k != gab]
         random.Random(e['id']).shuffle(erradas)
