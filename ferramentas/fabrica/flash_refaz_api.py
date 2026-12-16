@@ -115,7 +115,9 @@ def pedacos(lst, n=TAM):
 def norm(s):
     s = unicodedata.normalize('NFD', str(s or '').lower())
     s = ''.join(ch for ch in s if unicodedata.category(ch) != 'Mn')
-    return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9,./^·×+-]+', ' ', s)).strip()
+    # guarda sinal de menos, índices e expoentes (−7 não é 7; H₂SO₃ não é H₂SO₄): só tira pontuação solta
+    s = s.replace('−', '-').replace('–', '-')
+    return re.sub(r'\s+', ' ', re.sub(r'[\s"\'“”‘’()\[\]!?;:]+', ' ', s)).strip()
 
 
 def estado_cartoes():

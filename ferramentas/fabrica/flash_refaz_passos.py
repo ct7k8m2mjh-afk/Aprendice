@@ -105,7 +105,95 @@ def aplica(etapa, m):
         print('  ', x)
 
 
+CAMPOS = ['id', 'mod', 'sub', 'tipo', 'frente', 'verso', 'essencial', 'aceita', 'quase', 'erro_comum', 'peso', 'fonte',
+          'discursiva_ref', 'img', 'credito']
+
+
+def ultimo(m):
+    for e in reversed(ORDEM):
+        f = os.path.join(P, e, m + '.json')
+        if os.path.exists(f) and (e != 's5-fatos2' or os.path.exists(os.path.join(P, e, m + '-vereditos.json'))):
+            return e, lj(f'{e}/{m}.json')
+    sys.exit(m + ': sem etapa')
+
+
+def monta(m):
+    """Junta os cartões que passaram pelas lentes (com os da amostra), na ordem de hoje, e grava final/<m>.json."""
+    e, cs = ultimo(m)
+    if e != 's5-fatos2':
+        sys.exit(f'{m}: ainda em {e}')
+    por = {c['id']: c for c in cs}
+    am = F.amostra()
+    out, fora, acoes = [], [], {}
+    for v in F.velhos(m):
+        c = por.get(v['id']) or am.get(v['id'])
+        if c is None or c.get('_fora') or c.get('acao') == 'remover':
+            fora.append((v['id'], (c or {}).get('_fora') or (c or {}).get('motivo', '')))
+            continue
+        acoes[v['id']] = c.get('acao', 'amostra')
+        d = {k: c[k] for k in CAMPOS if k in c and c[k] not in (None, '')}
+        d['mod'], d['sub'] = v['mod'], v['sub']
+        out.append(d)
+    # "quase" que é a resposta certa de outro cartão: fica registrado para conferência (as lentes decidiram)
+    versos = {F.norm(c['verso']): c['id'] for c in out}
+    tirados = []
+    for c in out:
+        q = [x for x in c.get('quase', []) if versos.get(F.norm(x), c['id']) == c['id']]
+        if len(q) != len(c.get('quase', [])):  # só registra: as lentes julgaram que é aparentada
+            tirados.append((c['id'], [x for x in c['quase'] if x not in q]))
+    gj(f'final/{m}.json', {'cartoes': out, 'removidos': fora, 'acoes': acoes, 'quase_de_outro_cartao': tirados})
+    print('quase que é resposta de outro cartão (mantidos):', len(tirados))
+    from collections import Counter
+    print(m, len(out), 'cartões', dict(Counter(acoes.values())), 'removidos', len(fora))
+
+
+def grava(m):
+    """Grava final/<m>.json no arquivo-fonte que o converte lê (os ids não mudam)."""
+    fin = lj(f'final/{m}.json')['cartoes']
+    for c in fin:
+        if C.proibida(c.get('fonte')):
+            sys.exit(f'{c["id"]}: fonte proibida')
+    if m in F.ANTIGAS:
+        f = os.path.join(F.RAIZ, 'app', 'conteudo-fonte', 'flash', m + '.json')
+        obj = {'_sobre': 'Flashcards de uma palavra (dono, 16/12/2026), refeitos pela fábrica com os mesmos ids; '
+                         'substituem flash e flash_img de app-atual/' + m + '/dados.json (que não se altera).',
+               'flash': [c for c in fin if not c.get('img')], 'flash_img': [c for c in fin if c.get('img')]}
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        open(f, 'w', encoding='utf-8').write(json.dumps(obj, ensure_ascii=False, indent=1) + '\n')
+    else:
+        f = os.path.join(C.MATERIAS_FONTE, m + '.json')
+        d = json.load(open(f, encoding='utf-8'))
+        d['flash'] = fin
+        dic = os.path.join(P, 'final', m + '-dic.json')
+        if os.path.exists(dic):
+            d['dic'] = lj(f'final/{m}-dic.json')
+        open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+    print(m, 'gravado em', os.path.relpath(f, F.RAIZ))
+
+
+def dic(m):
+    """Aplica os vereditos da lente de fatos ao dicionário e grava final/<m>-dic.json (formato Verbete do site)."""
+    vs = {v['id']: v for v in lj(f's6-dic/{m}-vereditos.json')}
+    out = []
+    for x in lj(f's6-dic/{m}.json'):
+        v = vs.get(x['cartao'])
+        if v is None:
+            sys.exit(f'{x["cartao"]}: verbete sem veredito')
+        if v['veredito'] == 'remover':
+            continue
+        for c in v.get('correcoes', []) if v['veredito'] == 'corrigir' else []:
+            k = c['campo'].strip()
+            if k == 'formas':
+                x[k] = [t.strip() for t in c['depois'].split('|') if t.strip()]
+            elif k in ('def', 'fonte', 'termo'):
+                x[k] = c['depois'].strip()
+        formas = list(dict.fromkeys([x['termo']] + x['formas']))
+        out.append({'termo': x['termo'], 'formas': formas, 'def': x['def'], 'fonte': x['fonte']})
+    gj(f'final/{m}-dic.json', out)
+    print(m, len(out), 'verbetes')
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     {'cego-entrada': lambda: cego_entrada(a[1]), 'aplica-cego': lambda: aplica_cego(a[1]),
-     'aplica': lambda: aplica(a[1], a[2])}[a[0]]()
+     'aplica': lambda: aplica(a[1], a[2]), 'monta': lambda: monta(a[1]), 'grava': lambda: grava(a[1]), 'dic': lambda: dic(a[1])}[a[0]]()
