@@ -11,7 +11,8 @@ resposta; se achar um erro de fato, NÃO corrija: registre em `alerta_fato` (a l
 
 Para cada item, confira e melhore (menor mudança possível):
 - Frente curta (até ~90 caracteres), uma ideia, pergunta aberta e precisa; pede para FAZER ou EXPLICAR o que a prova
-  cobra, não o nome de um conceito de manual. Verso em UMA frase (até ~110 caracteres), sem lista longa.
+  cobra, não o nome de um conceito de manual. Verso: UMA PALAVRA (ou um número/símbolo; dono, 16/12/2026); se a
+  resposta não cabe numa palavra, reescreva a pergunta até caber.
 - Frase de completar: até ~120 caracteres, uma lacuna "___" com o termo que a prova cobra; só uma resposta possível.
 - Palavra difícil ou sigla sem explicação: troque por palavra simples ou explique em poucas palavras.
 - Nenhuma frase com dois sentidos. Voz ativa. Sem emoji. Fração como "a/b".

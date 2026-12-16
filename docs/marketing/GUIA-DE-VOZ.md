@@ -20,7 +20,7 @@ Inventário completo e propostas: `docs/marketing/TEXTOS.md`.
 | **Treino geral** | questões reais + frases para completar + flashcards dos temas que mais caem |
 | **Simulado** | prova inteira, por instituição e ano |
 | **Simulado por conteúdo** | matéria + conteúdos + 10, 20, 30 ou 45 questões |
-| **Flashcard** | pergunta curta, resposta em uma frase; no verso "Curtiu este cartão? Sim/Não" |
+| **Flashcard** | pergunta curta, resposta de uma palavra; no verso "Curtiu este cartão? Sim/Não" |
 | **Questão Aprendice** | questão criada pelo site, sempre com esse nome |
 | **Gabarito do Aprendice** | sempre com o aviso "a banca não publicou gabarito oficial" |
 | **Revisão** | a área e o ato de rever no dia certo |
