@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: crítico de tela do B09 (B08 feito); B11.1 (professor), B11.2 (lotes prontos); críticos de tela B08 e B09 rodando; crítico de tela B10 (tema B10 inteiro feito; B10.5 feito; B10.4 feito; B10.3 feito; B10.2 feito; B10.1 feito; tema B09 inteiro feito; B09.5 feito; B09.4 feito; B09.3 feito; B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: crítico de tela do B09 (B08 feito); B11.2 (corretor 5-8; leigo t2 de 1-4 feito), B11.3 (professor) (B11.1 feito); críticos de tela B08 e B09 rodando; crítico de tela B10 (tema B10 inteiro feito; B10.5 feito; B10.4 feito; B10.3 feito; B10.2 feito; B10.1 feito; tema B09 inteiro feito; B09.5 feito; B09.4 feito; B09.3 feito; B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -73,6 +73,7 @@ CONTINUAR DE: crítico de tela do B09 (B08 feito); B11.1 (professor), B11.2 (lot
 | B10.3 | 37 | 3 | 148 (+ ajustes do professor novo) | 1/85 | — | 36 / 1 |
 | B10.4 | 28 | 3 | 133 | 1/56 | — | 26 / 2 |
 | B10.5 | 73 | 6 | 370 (+ ajustes do professor novo) | 5/306 | — | 71 / 2 |
+| B11.1 | 41 | 4 | 194 (+ ajustes do professor novo) | 2/85 | Pddb3296f e P926a9365 (dados) | 37 / 4 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
 ## Questões novas em conteúdos já revisados (provas novas do Drive, 24–30/11)
