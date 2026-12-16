@@ -20,7 +20,7 @@
   - Quí: pH/ionização e gases todo ano; físico-química, soluções, orgânica (funções, isomeria, polímeros, reações), eletroquímica, termoquímica.
   - Mat: geometria, porcentagem/proporção, funções, probabilidade/contagem, PA/PG, log/exponencial. Cartão de Mat = um passo-chave de resolução ou uma relação que se usa na prova (não só "fórmula de X?"; prefira "Como achar X quando se sabe Y?" com resposta curta), conta mental curta permitida.
   - Port: tarefas da 2ª fase — reescrever com restrição (voz, tempo, discurso, pontuação, conector), efeito de sentido de uma palavra/pontuação/figura numa frase dada, identificar e JUSTIFICAR, erro de norma numa frase e a correção (concordância, regência, crase, colocação, pontuação), função de um conector, literatura (característica marcante do movimento/autor reconhecida num traço concreto).
-- Exatidão: zero erro. Cada cartão traz "fonte" com URL de material confiável (livro/site didático reconhecido, apostila pública, gramática, site de universidade). Não inventar fonte.
+- Exatidão: zero erro. O cartão não mostra fonte (dono, 16/12/2026: os cartões são criação do Aprendice); a lente de fatos confere cada fato em material confiável (nunca site didático) e o campo "fonte" fica só como apoio interno dessa conferência. Não inventar fonte.
 
 ## Formato JSON de cada cartão (campo "flash" do dados.json)
 {

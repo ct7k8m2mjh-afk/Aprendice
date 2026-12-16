@@ -32,7 +32,8 @@ didática. Zero erro: só escreva o que você assinaria embaixo como fato consol
 - Cobertura: os temas que MAIS caem, na quantidade pedida por conteúdo na encomenda (lista abaixo, já calculada pela
   frequência real no banco de questões de provas da matéria). Não repita a mesma ideia em dois cartões, nem um cartão e
   uma frase com a mesma resposta.
-- Fonte (campo `fonte`): a referência confiável onde o fato está, no formato "Nome da obra ou página — URL" quando houver
+- Fonte: o cartão NÃO mostra fonte (dono, 16/12/2026: os cartões são criação do Aprendice). O campo `fonte` é só
+  apoio interno para a lente de fatos conferir, e não aparece no site: a referência confiável onde o fato está, no formato "Nome da obra ou página — URL" quando houver
   página na web. Só valem: prova oficial (INEP, banca) com link; livro com edição (autor, título, edição); site
   institucional (universidade, órgão de governo, IBGE, NASA, museus, enciclopédias reconhecidas como Britannica,
   Stanford Encyclopedia of Philosophy, dicionários Cambridge/Oxford/Merriam-Webster). NUNCA site didático (Brasil

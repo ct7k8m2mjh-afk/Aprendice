@@ -14,7 +14,7 @@ lacuna). Depois compare e confira:
 - `essencial` traz termos que a resposta certa realmente precisa ter? `aceita` não aceita nada errado?
 - `erro_comum` descreve um erro real e diz por que é erro?
 - o conteúdo (`sub`) é o certo para o item?
-- a `fonte` é de tipo permitido (prova oficial com link, livro com edição, site institucional ou enciclopédia
+- (a fonte é só para a sua conferência; não aparece no cartão — dono, 16/12/2026) a `fonte` é de tipo permitido (prova oficial com link, livro com edição, site institucional ou enciclopédia
   reconhecida; NUNCA site didático como Brasil Escola, Mundo Educação, Prepara Enem, InfoEscola, Toda Matéria, Só
   Física, Wikipedia) e trata mesmo daquele fato? Endereço que você suspeita não existir: troque pela obra (livro e
   edição) ou por página institucional que você tem certeza de que existe. Você não tem web: não invente endereço.

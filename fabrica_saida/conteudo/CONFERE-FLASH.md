@@ -8,7 +8,7 @@ Arquivo de entrada: o caminho que veio no seu pedido (`parteN.json`: lista de it
 campos do cartão (`frente`, `verso`, `essencial`, `aceita`, `erro_comum`) ou da frase (`frase` com "___", `resp`,
 `aceita`). Itens com `"amostra": true` recebem a revisão completa (B); todos recebem a conferência da fonte (A).
 
-## A. Fonte (100% dos itens)
+## A. Fonte (100% dos itens; só para conferir o fato, não aparece no cartão — dono, 16/12/2026)
 Para cada item, abra na web (WebSearch/WebFetch) uma página que confirme o fato do item e grave em `fonte` no formato
 `"Nome da página ou obra — URL"`. Só valem:
 - prova oficial (INEP, banca) com link; página de universidade, órgão de governo (gov.br, IBGE, Embrapa, Câmara,

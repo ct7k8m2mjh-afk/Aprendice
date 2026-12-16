@@ -27,8 +27,8 @@ nunca use send_message; nunca mostre a chave.
 **2. Parte 1 — flashcards e frases (fis, his, geo, ing, fs)**
 - Para cada matéria: 60 flashcards e 40 frases para completar, no MESMO formato e nos mesmos arquivos-fonte dos que já existem em
   bio/qui/mat/por (descubra onde o converte lê `flash` e `essencial.completar`), cobrindo os temas que MAIS caem (raio-x/frequência
-  pelo banco de questões da matéria). Flashcard: pergunta curta no estilo das discursivas, resposta de UMA PALAVRA ou palavra composta, sem ambiguidade, com base nas discursivas (dono, 16/12/2026), fonte confiável
-  (prova oficial com link, livro/edição, site institucional) — NUNCA site didático (Brasil Escola, Mundo Educação, Prepara Enem,
+  pelo banco de questões da matéria). Flashcard: pergunta curta no estilo das discursivas, resposta de UMA PALAVRA ou palavra composta, sem ambiguidade, com base nas discursivas (dono, 16/12/2026), sem fonte no cartão (dono, 16/12/2026; a lente de fatos confere em
+  material confiável: prova oficial com link, livro/edição, site institucional) — NUNCA site didático (Brasil Escola, Mundo Educação, Prepara Enem,
   InfoEscola, Toda Matéria). Fração sempre empilhada (formato que o site empilha). Sem emoji.
 - Lentes: especialista escreve → lente de fatos (outro modelo, chamada separada) confere cada afirmação e a fonte → lente didática →
   lente de fatos de novo no que mudou. Sua conferência (Claude Code, agentes): 20% por amostra, 100% das fontes abertas na web.
