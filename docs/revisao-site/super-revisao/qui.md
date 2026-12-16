@@ -49,6 +49,7 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 | Q05.4 | 38 | 4 | 119 | 10/37/64 | P6886f581 com ressalva (a B também se defende) | 32 / 6 |
 | Q05.5 | 30 | 3 | 97 | 1/30/59 | — (10 questões com defeito no texto transcrito, para a coordenação) | 28 / 2 |
 | Q06.1 | 28 | 3 | 76 | 4/29/40 | — (Pdbdb8068: alternativas sem campo próprio, para a coordenação) | 27 / 1 |
+| Q06.3 | 13 | 1 | 53 | 1/24/26 | — | 10 / 3 |
 | Q08.1 | 93 | 8 | 287 | 4/75/162 | Pd7e4692a discutível (PUCPR 2024/1 q24, oficial A; item IV com justificativa imprecisa) | 80 / 13 |
 | Q08.2 | 43 | 4 | 92 | 3/16/61 | — | 36 / 6 (P1d1c718d sem acerto direto em 3 tentativas: leigo-limite; aceitou a passagem da razão de exponenciais para ln sem ver a álgebra) |
 | Q08.3 | 32 | 3 | 91 | 1/18/55 | — | 29 / 3 |
