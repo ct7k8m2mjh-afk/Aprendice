@@ -131,6 +131,10 @@ def esconde_letras(r, e):
     def forte(t):
         t = re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+(' + _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')*)',
                    lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: mapa.get(k.group(0), k.group(0)), m.group(2)), t)
+        # lista depois de verbo de eliminação é sempre de alternativas, mesmo com C/B como elemento ("Elimina A, C e E", SR-2 16/12)
+        _it = r'(?:' + _LET + r'|\[◆\d\])'
+        t = re.sub(r'\b([Ee]limina[m]?|[Cc]ai|[Cc]aem|[Dd]erruba[m]?|[Dd]escarta[m]?|[Ss]obra[m]?|[Rr]esta[m]?)\s+(' + _it + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _it + r')*)',
+                   lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: mapa.get(k.group(0), k.group(0)), m.group(2)), t)
         cab = re.compile(r'(^|\|\s*|;\s*|:\s+|\n)([A-E])(?=\s*:)')
         if len(cab.findall(t)) + len(re.findall(r'\[◆\d\]\s*:', t)) >= 3:
             t = cab.sub(lambda m: m.group(1) + mapa.get(m.group(2), m.group(2)), t)
@@ -214,7 +218,8 @@ def troca_rotulos(t, troca, rotulo):
 def _verbos_de_eliminacao(t, troca):
     """SR-2 (03/12): "Cai C.", "Caem B e E", "D diz:" entregam letras mesmo quando o enunciado tem rótulo de figura."""
     par = r'(?:\s*\([^()]{0,60}\))?'
-    lista = _LET + par + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + par + r')*'
+    _it2 = r'(?:' + _LET + r'|\[◆\d\])'  # item já trocado conta na lista ("Elimina [◆1], C e [◆5]", SR-2 16/12)
+    lista = _it2 + par + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _it2 + par + r')*'
     t = _sub_fora_gene(r'\b([Cc]ai|[Cc]aem|[Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Ss]obra[m]?|[Rr]esta[m]?|[Jj]ulgue|[Cc]onfira|[Cc]onfirma[m]?|[Vv]alida[m]?|[Mm]ant[ée]m|[Ss]alva[m]?|[Ll]eva[m]? (?:à|a)|[Aa]ponta[m]? para|[Ff]ica[m]? com)\s+(' + lista + ')',
                        lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: troca(k.group(0)), m.group(2)), t)
     t = _sub_fora_gene(r'(' + lista + r')(?=\s+(?:dizem|descrevem|afirmam|trazem|falam|citam|apresentam|diz|descreve|afirma|traz|fala|cita|propõe|sugere|apresenta|associa|relaciona|atribui|confunde|inverte|dá|dão|chama|chamam|nomeia|nomeiam|troca|trocam|erra|erram|acerta|acertam)\b)', lambda m: troca(m.group(1)), t)
@@ -257,8 +262,9 @@ def cmd_prepara(lote, t=1, ids=None):
         alt = alts.get(gab) if isinstance(alts, dict) else None
         # nas erradas, nenhuma letra de alternativa aparece ("A alternativa B sai de...") para o leigo não eliminar pela letra
         erradas = [re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+\(?[A-E]\)?(?![a-zà-ú])', lambda m: m.group(1) + ' ' + ESC,
+                          re.sub(r'\b([Aa]|[Nn]a|[Dd]a)\s+' + k + r'(?=\s+(?:não|sai|é|está|traz|diz|erra|inverte|troca|confunde|usa|soma|esquece|falha|fica|seria|vem|aparece|descreve|afirma|cai|dá|chama|junta|mistura|atribui|aponta|cita|fala)\b)', lambda m: m.group(1) + ' ' + ESC,
                           re.sub(r'^\(?' + k + r'\)?(?=\s+(?:não|sai|é|está|traz|diz|erra|inverte|troca|confunde|usa|soma|esquece|falha|fica|seria|vem|aparece|descreve|afirma|cai)\b)', ESC,
-                                 limpa(v, gab, alt)))
+                                 limpa(v, gab, alt))))
                    for k, v in sorted((r.get('erradas') or {}).items()) if k != gab]
         random.Random(e['id']).shuffle(erradas)
         rs.append({'id': e['id'],
