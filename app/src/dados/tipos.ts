@@ -160,6 +160,9 @@ export interface Flashcard {
   verso: string;
   essencial?: string[];
   aceita?: string[];
+  /** respostas aparentadas que valem "Foi quase" (dono, 16/12/2026): função da mitocôndria, certa = produção de energia,
+   *  "respiração celular" = quase. Conferidas com a mesma tolerância de grafia da resposta certa (logica/grafia.ts). */
+  quase?: string[];
   erro_comum?: string;
   peso?: number;
   fonte?: string;
