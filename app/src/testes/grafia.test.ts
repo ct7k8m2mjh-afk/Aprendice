@@ -654,3 +654,14 @@ describe('achado: Inglês sem as trocas de som do português, mas só na palavra
     expect(criaCorretor([...MATS.ing.cartoes, c])(c, 'algo muito facl').veredito).toBe('certo');
   });
 });
+
+describe('achado (coordenação, 16/12/2026): grafia acentuada declarada no cartão é certa, sem aviso', () => {
+  it('Édito/Edito de Milão, agogé/Agogê, lógos/Logos', () => {
+    expect(g('Édito de Milão', ['Edito de Milão', 'Édito de Milão']).casa).toBe('exata');
+    expect(g('Edito de Milão', ['Edito de Milão', 'Édito de Milão']).casa).toBe('exata');
+    expect(g('agogé', ['Agogê', 'agogé']).casa).toBe('exata');
+    expect(g('lógos', ['Logos', 'lógos']).casa).toBe('exata');
+    // a variante sem acento listada continua com o aviso
+    expect(g('sublimacao', ['Sublimação', 'sublimacao']).grafia!.aviso).toBe('Faltaram os acentos.');
+  });
+});

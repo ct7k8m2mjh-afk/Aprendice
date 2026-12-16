@@ -625,6 +625,13 @@ export function comparaGrafia(resp: string, alvos: string[], vocab?: Vocab, opco
   if (!digitada || !lista.length) return { casa: 'nao' };
   const l = limpa(digitada);
   if (lista.some((a) => limpa(a) === l)) return { casa: 'exata' };
+  // grafia acentuada que o cartão declara como certa ("Édito de Milão" ao lado de "Edito de Milão", "agogé" ao lado de
+  // "Agogê", "lógos" ao lado de "Logos"; coordenação, 16/12/2026): é exata, sem aviso. Continuam com o aviso a variante
+  // sem acento da lista e a grafia antiga, de acento abolido pelo Acordo Ortográfico (éi/ói: "corvéia"; trema)
+  if (alvos.some((a) => {
+    const x = String(a || '').normalize('NFC').trim();
+    return x.normalize('NFD').length !== x.length && !/[éó][iu]|ü/i.test(x) && limpa(x) === l;
+  })) return { casa: 'exata' };
   const aceitas = new Set<string>();
   alvos.forEach((a) => tokens(tipografia(String(a || '').normalize('NFC')), false).forEach((t) => singulares(t.b).forEach((s) => aceitas.add(s))));
   const ctx: Ctx = { vocab: vb, aceitas, modo, travou: false };
