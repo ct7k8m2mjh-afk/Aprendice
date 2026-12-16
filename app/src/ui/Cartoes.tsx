@@ -121,11 +121,11 @@ export function PalavraCerta({ texto, grafia }: { texto: string; grafia?: Grafia
   if (k < texto.length) out.push(texto.slice(k));
   return <>{out}</>;
 }
-/** tamanho da palavra certa pelo comprimento: sempre o maior texto da correção, numa linha só; resposta longa (cartão
- *  antigo, de frase) quebra em linhas, menor */
-export function tamanhoPalavra(t: string): 'g' | 'm' | 'p' | 'frase' {
+/** tamanho da palavra certa pelo comprimento: sempre o maior texto da correção, numa linha só (até 30 letras, como
+ *  "Ponto de compensação fótico"); resposta mais longa (cartão antigo, de frase) quebra em linhas, menor */
+export function tamanhoPalavra(t: string): 'g' | 'm' | 'p' | 'pp' | 'frase' {
   const n = [...t].length;
-  return n <= 12 ? 'g' : n <= 18 ? 'm' : n <= 24 ? 'p' : 'frase';
+  return n <= 12 ? 'g' : n <= 18 ? 'm' : n <= 24 ? 'p' : n <= 30 ? 'pp' : 'frase';
 }
 
 /** padrão fino atrás do desenho (≤ 1,2:1 contra o lima): água, íons, lago, ou os raios da luz */

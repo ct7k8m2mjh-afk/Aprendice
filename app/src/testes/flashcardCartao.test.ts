@@ -72,6 +72,7 @@ describe('grafia tolerada: acento ou letra trocada contam como certo, com aviso 
     expect(tamanhoPalavra('Auxina')).toBe('g');
     expect(tamanhoPalavra('Eutrofização')).toBe('g');
     expect(tamanhoPalavra('Bomba de sódio-potássio')).toBe('p');
+    expect(tamanhoPalavra('Ponto de compensação fótico')).toBe('pp');
     expect(tamanhoPalavra('A água entra na hemácia por osmose até a membrana romper.')).toBe('frase');
   });
 });
