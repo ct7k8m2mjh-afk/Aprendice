@@ -210,8 +210,8 @@
    "antes": {
     "texto": "Leia o efeito da chegada do interagente em cada gráfico. Se a biomassa da planta passa a crescer mais rápido, o interagente traz benefício: mutualista. Se a biomassa cai, o interagente prejudica a planta: um herbívoro, por exemplo. Comensais não alteram a planta, e competidores e parasitas a prejudicam.",
     "formulas": [
-     "biomassa ↑ mais rápido → benefício → mutualista",
-     "biomassa ↓ → prejuízo → herbívoro, parasita ou competidor"
+     "biomassa passa a subir mais rápido: benefício, mutualista",
+     "biomassa cai: prejuízo, herbívoro, parasita ou competidor"
     ],
     "simbolos": [
      [
@@ -229,6 +229,10 @@
      [
       "comensal",
       "espécie que ganha sem afetar a outra"
+     ],
+     [
+      "herbívoro",
+      "animal que come a planta; tira biomassa dela"
      ]
     ]
    },
@@ -236,42 +240,42 @@
    "passos": [
     {
      "faz": "Leia a população A",
-     "conta": "antes: subida lenta | depois: subida mais íngreme",
+     "conta": "população A antes da chegada: sobe devagar\npopulação A depois da chegada: sobe mais rápido",
      "porque": "O interagente acelerou o crescimento da planta: benefício.",
      "tipo": "localizar"
     },
     {
      "faz": "Leia a população B",
-     "conta": "antes: subida | depois: queda",
+     "conta": "população B antes da chegada: sobe\npopulação B depois da chegada: cai",
      "porque": "O interagente prejudicou a planta.",
      "tipo": "localizar"
     },
     {
-     "faz": "Associe",
-     "conta": "A: mutualista (+) | B: herbívoro (−)",
-     "porque": "Só a D tem benefício para A e prejuízo para B.",
+     "faz": "Associe cada efeito a um interagente",
+     "conta": "população A: benefício (+), mutualista\npopulação B: prejuízo (−), herbívoro",
+     "porque": "Quem acelera o crescimento da planta traz benefício a ela; quem faz a biomassa cair a prejudica, como o animal que come a planta.",
      "tipo": "comparar"
     },
     {
      "faz": "Elimine as outras",
-     "conta": "A e C: competidor prejudicaria A | B: parasita prejudicaria A | E: comensal não acelera A e mutualista não derruba B",
+     "conta": "competidor ou parasita: frearia a população A, não aceleraria\ncomensal: não mudaria a população A\nmutualista: não derrubaria a população B",
      "porque": "Todas dão o efeito errado para pelo menos uma população.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "mutualista e herbívoro → alternativa D",
-     "porque": "É a combinação que explica os dois gráficos.",
+     "conta": "população A: mutualista\npopulação B: herbívoro",
+     "porque": "É a combinação que explica os dois gráficos: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — um mutualista e um herbívoro.",
    "checagem": "Pelos exemplos: um fungo de micorriza que chega a uma planta pioneira aumenta a absorção de nutrientes e acelera o crescimento (como em A); um animal que come a planta reduz a biomassa dela (como em B).",
    "erradas": {
-    "A": "Um competidor reduziria o crescimento de A, mas o gráfico mostra aceleração depois da chegada.",
-    "B": "Um parasita prejudicaria A, que acelera; e um comensal não reduziria a biomassa de B.",
-    "C": "Um competidor não aceleraria o crescimento de A; o parasita em B até poderia reduzir, mas o par falha em A.",
-    "E": "Um comensal não alteraria o crescimento de A, e um mutualista não faria a biomassa de B cair."
+    "A": "Um competidor reduziria o crescimento da população A, mas o gráfico mostra aceleração depois da chegada.",
+    "B": "Um parasita prejudicaria a população A, que acelera depois da chegada; e um comensal não reduziria a biomassa da população B.",
+    "C": "Um competidor não aceleraria o crescimento da população A; o parasita na população B até poderia reduzir a biomassa, mas o par falha na população A.",
+    "E": "Um comensal não alteraria o crescimento da população A, e um mutualista não faria a biomassa da população B cair."
    },
    "armadilha": "Ler só um dos gráficos e escolher uma alternativa que explica apenas metade da questão.",
    "alerta": "",
