@@ -9,7 +9,7 @@ Total: 2.869 questões com resolução em 75 conteúdos (B01.1 … B12.10), 225 
 Fluxo por lote: professor + aluno (2 etapas) → corretor (aplica) → professor novo (confere; ajustes aplicados).
 Crítico de tela: um agente por tema, com 1 a 2 questões de cada conteúdo do tema.
 
-CONTINUAR DE: B09.1 (corretor), B09.3 (professor nos lotes 1-3) e B09.4 em diante; depois crítico de tela do B08 (B09.2 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
+CONTINUAR DE: B09.3 (lotes 1-3 com o corretor; 4-6 com o leigo), B09.4 (professor nos lotes 1-3) e B09.5 em diante; depois crítico de tela do B08 (B09.2 feito; B09.1 feito; tema B08 inteiro feito; B08.8 feito; B08.6 feito; B08.5 feito; B08.4 feito; B08.3 feito; crítico de tela do B07 feito; B08.2 feito; B08.1 feito; tema B07 inteiro feito; refação do leigo com a máscara nova feita; B06 inteiro feito; críticos de tela B01–B06 feitos). A partir de B05.3 entra o ALUNO LEIGO (pedido do dono, 02/12; ferramentas/resolucoes/leigo.py). Aluno, aluno leigo (sempre sonnet, nunca haiku: coordenação 03/12) e crítico com model sonnet; no máximo 4 agentes.
 
 ## Andamento por conteúdo
 | Conteúdo | Questões | Lotes | Corrigidas (campos) | Achados erro/clareza | Gabarito suspeito | Aluno leigo (de primeira / com correção) |
@@ -61,6 +61,7 @@ CONTINUAR DE: B09.1 (corretor), B09.3 (professor nos lotes 1-3) e B09.4 em diant
 | B08.6 | 69 | 5 | 368 (+ ajustes do professor novo) | 0/340 | Pd884733a (atenuado × inativado; coordenação) | 45 / 23 (+1 sem acerto: Pd884733a, polêmica) |
 | B08.7 | 89 | 6 | 682 (+ ajustes do professor novo) | 0/622 | — | 82 / 7 |
 | B08.8 | 5 | 1 | 16 (+ ajuste do professor novo) | 0/39 | — | 5 / 0 |
+| B09.1 | 47 | 3 | 136 (+ ajustes do professor novo) | 0/273 | — | 43 / 4 |
 | B09.2 | 26 | 2 | 85 (+ ajustes do professor novo) | 2/174 | P184eee96 (afirmação V discutível; coordenação) | 25 / 1 |
 | B01.2 | 8 | 1 | 8 | 1/3 | — | — |
 
