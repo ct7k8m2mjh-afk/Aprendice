@@ -189,6 +189,8 @@ const ENCHE = new Set(('fica ficam permanece permanecem continua continuam mante
 /** palavras de conta que não são unidade ("3,6 × 10^6") */
 const CONTA = new Set('vezes elevado sobre mais menos igual raiz x graus pi'.split(' '));
 const RESPOSTA_CURTA = { certo: 'Você acertou.', quase: 'Foi quase.', errado: 'Você errou.' } as const;
+/** palavra de unidade (já normalizada por toks): símbolo curto (g, mg, L, mL, mol, Hz, pH) ou o nome por extenso */
+const UNIDADE = /^([a-z]{1,3}|ph|poh|mmhg|kpa|kcal|ohms?|litros?|mililitros?|gramas?|miligramas?|quilogramas?|quilos?|metros?|centimetros?|milimetros?|quilometros?|segundos?|minutos?|horas?|kelvin|celsius|joules?|calorias?|mols?|watts?|volts?|amperes?|newtons?|pascals?|atmosferas?)$/;
 
 /** Cria o corretor de flashcards de uma matéria (o peso das palavras depende do conjunto de cartões). O vocabulário da
  *  grafia junta verso, essencial, aceita e quase dos cartões de resposta curta, os termos curtos dos outros cartões, o
@@ -303,9 +305,13 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     });
   }
 
-  /** as palavras de unidade da resposta (o que não é número nem conta) estão todas numa das formas com o mesmo número */
+  /** as palavras de unidade da resposta (o que não é número nem conta) estão todas numa das formas com o mesmo número.
+   *  As palavras da pergunta podem sobrar na resposta, menos a unidade quando o cartão diz a unidade da resposta: em
+   *  "50 mg em 5 mL, em g/L?" (resposta "10 g/L"), "10 mg/L" não vale certo só porque mg e L estão na pergunta. */
   function unidadesBatem(resp: string, formas: string[], c: Flashcard): boolean {
-    const permitidas = toks(c.frente).concat([...ENCHE]);
+    const resto = (f: string) => toks(f, true).filter((w) => !/^\d+$/.test(w) && !STOP[w] && !CONTA.has(w) && !ENCHE.has(w));
+    const comUnidade = [c.verso, ...(c.aceita || []), ...(c.essencial || []), ...formas].some((f) => nums(f).length && resto(f).some((w) => UNIDADE.test(w)));
+    const permitidas = toks(c.frente).filter((w) => !(comUnidade && UNIDADE.test(w))).concat([...ENCHE]);
     const U = toks(resp, true).filter((w) => !/^\d+$/.test(w) && !STOP[w] && !CONTA.has(w) && !permitidas.some((k) => estrito(w, k)));
     return formas.some((f) => { const F = toks(f, true); return U.every((w) => F.some((k) => estrito(w, k))); });
   }
