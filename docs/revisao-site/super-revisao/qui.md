@@ -47,6 +47,7 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 | Q05.2 | 54 | 5 | 169 | 11/69/73 | — | 44 / 10 |
 | Q05.3 | 35 | 3 | 67 | 0/40/27 | — (Pcec4dea1: alternativa D faltando no print, para a coordenação) | 34 / 1 |
 | Q05.4 | 38 | 4 | 119 | 10/37/64 | P6886f581 com ressalva (a B também se defende) | 32 / 6 |
+| Q05.5 | 30 | 3 | 97 | 1/30/59 | — (10 questões com defeito no texto transcrito, para a coordenação) | 28 / 2 |
 | Q06.1 | 28 | 3 | 76 | 4/29/40 | — (Pdbdb8068: alternativas sem campo próprio, para a coordenação) | 27 / 1 |
 | Q08.1 | 93 | 8 | 287 | 4/75/162 | Pd7e4692a discutível (PUCPR 2024/1 q24, oficial A; item IV com justificativa imprecisa) | 80 / 13 |
 | Q08.2 | 43 | 4 | 92 | 3/16/61 | — | 36 / 6 (P1d1c718d sem acerto direto em 3 tentativas: leigo-limite; aceitou a passagem da razão de exponenciais para ln sem ver a álgebra) |
@@ -105,6 +106,7 @@ Ajuste da ferramenta (03/12): `leigo.py` troca as letras soltas dos passos ("Jul
 ## Para a coordenação
 - DADO Pcec4dea1 (Q05.3): a alternativa D falta no texto da questão e aparece cortada no print; precisa de print novo (dado da questão: coordenação).
 - DADO Pdbdb8068 (ITA, Q06.1): a questão não tem o campo das alternativas; as letras ficaram dentro do texto da prova na ordem A, C, E, B, D (leitura das 3 colunas do caderno). Pelo print: A 267 · B 300 · C 315 · D 325 · E 492 (mL). Dado da questão: coordenação.
+- DADO Q05.5 (texto transcrito da prova; o print está certo; coordenação): P3bc0c1a0 quadro "Note e adote" grudado no fim da alternativa E; P211f0259 alternativa D "61500 46" (o 46 é número de página; deve ser 61500); Pe45804a alternativa E termina com "#####"; P7d4a7e4e e P27efa478 o "ℓ" de Cℓ sumiu ("CaC2", "NaC", "KC", "KCO3" no lugar de CaCℓ₂, NaCℓ, KCℓ, KCℓO₃); P8141ab33 "o" solto antes de "QUESTÃO 94", tabela achatada e letras duplicadas ("A A 1"); Pee8d39b1 eixos dos gráficos colados na alternativa D; P43453977 texto em colunas cortadas e sem alternativas; Pa105eecf "7x10-5" sem o expoente (7×10⁻⁵); Pb149e599 "90 oC" no lugar de 90 °C.
 - DADO Pd096fa40 (Q04.1): o print da questão (083) não traz o esquema do HMF, que ficou no print 082 (página anterior); sem ele, as fórmulas de I e II não se leem, e o texto OCR das alternativas está ilegível. Precisa de print novo (dado da questão: coordenação).
 - Pe51b186d (Q03.5, gabarito discutível): o campo `equivocos.A` (fora da resolução, usado pela revisão espaçada) marca como equívoco o raciocínio de quem marcou A, que pela química é o certo. Não mexi (não é texto da correção); para a coordenação decidir se tira a chave A.
 - P4642dd34 (Q03.1): o aluno leigo não chega à A de forma direta nem na 3ª tentativa, porque a afirmação V é falsa e a letra da banca a inclui (gabarito discutível). A resolução diz isso com honestidade; não há como corrigir sem mudar a letra. Para o dono decidir (anular?).
