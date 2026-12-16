@@ -1011,196 +1011,71 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
   .er-cheio:hover .er-folha { transform: none; }
 }
 
-/* ---------- Flashcard: Revelação em camadas (aprovado pelo dono, 16/12/2026, escolha flN3) ----------
-   Continua o cartão lima da marca, igual nos dois temas. A ilustração (só nos cartões que têm uma) é uma faixa 16:5 no
-   topo da frente e vira miniatura 16:9 ao lado do veredito. A correção se revela de cima para baixo, numa folha com
-   trilho: veredito → resposta-modelo × sua resposta → comentário → cuidado → fonte. As notas ficam fora do cartão.
-   Escada tipográfica: 46 veredito · 38 pergunta · 24 resposta-modelo · 18 comentário · 16 sua resposta e cuidado ·
-   14 informação · 12,5 rótulos em maiúsculas. */
-.flashcard.fcc { --fcc-tx: var(--marca); --fcc-lima: var(--marca-lima); --fcc-creme: #FCFAF5; --fcc-fr: rgba(43, 39, 34, .74); --fcc-fr2: rgba(43, 39, 34, .70);
-  --fcc-folha: #F2F5D5; --fcc-mk: color-mix(in srgb, var(--p) 40%, var(--fcc-folha));
-  --fcc-certo: #0B5E40; --fcc-quase: #6B4200; --fcc-errado: #8E2314; --fcc-nao: var(--marca); --fcc-falta: #9C2A1E; --fcc-aviso: #7A5600; --fcc-cuid: #5E4300;
-  --fcc-ease: cubic-bezier(.2, .7, .2, 1);
-  display: block; width: 100%; max-width: 880px; margin: 14px auto 0; padding: 0; /* o espaço de baixo vem do contêiner (.questao-tela, 48 px): a frente cabe sem rolar */ background: none; border: 0; box-shadow: none; border-radius: 0;
-  font-family: var(--fonte); color: var(--fcc-tx); }
-/* no escuro, a folha da correção fica perto do lima (não vira um painel quase branco) */
-[data-theme='dark'] .flashcard.fcc { --fcc-folha: #DCE8A0; }
-.flashcard.fcc > * + * { margin-top: 0; }
-.flashcard.fcc > .fcc-notas { margin-top: 18px; }
-
-/* cartão: o lima da marca, igual nos dois temas, com moldura interna para a ilustração */
-.fcc-cartao { position: relative; background: var(--fcc-lima); border-radius: 28px; padding: 14px; color: var(--fcc-tx);
-  box-shadow: 0 1px 0 rgba(252, 250, 245, .35) inset, 0 32px 64px -30px rgba(20, 18, 14, .55), 0 12px 24px -14px rgba(20, 18, 14, .32);
-  animation: fcc-entra 560ms var(--fcc-ease) both; }
-[data-theme='dark'] .fcc-cartao { box-shadow: 0 34px 80px -26px rgba(0, 0, 0, .85), 0 0 0 1px rgba(0, 0, 0, .25); }
-
-/* faixa da ilustração 16:5 (o papel da própria imagem continua até as bordas) */
-.fcc-faixa { position: relative; margin: 0; aspect-ratio: 16 / 5; border-radius: 16px; overflow: hidden; background: var(--bg); }
-.fcc-fx { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; }
-.fcc-im { position: relative; flex: none; height: var(--h); aspect-ratio: 4 / 3; top: var(--y); }
-.fcc-im img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.fcc-rem { position: absolute; background: var(--bg); border-radius: 40%; filter: blur(5px); }
-.fcc-faixa .fcc-im {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent);
-  animation: fcc-foto 600ms var(--fcc-ease) both; }
-.fcc-faixa::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(43, 39, 34, .10); pointer-events: none; }
-/* no escuro a figura escurece inteira, com a moldura de papel junto (a moldura não fica creme em volta de uma figura acinzentada) */
-[data-theme='dark'] .fcc-faixa, [data-theme='dark'] .fcc-mini { filter: brightness(.86) saturate(.95); }
-[data-theme='dark'] .fcc-print, [data-theme='dark'] .fcc-print-mini { filter: brightness(.88) saturate(.95); } /* print: brilho 0,88 (DESIGN.md) */
-/* cartão "Com imagem": o print da pergunta inteiro, numa moldura de papel, legível */
-.fcc-print { margin: 0; padding: 16px; border-radius: 16px; background: var(--fcc-creme); display: flex; justify-content: center; box-shadow: inset 0 0 0 1px rgba(43, 39, 34, .10);
-  animation: fcc-foto 600ms var(--fcc-ease) both; }
-.fcc-print img { display: block; width: auto; max-width: 100%; max-height: 300px; }
-
-.fcc-corpo { padding: 24px 38px 28px; display: flex; flex-direction: column; }
-.fcc-corpo.so { padding-top: 30px; }
-.fcc-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.fcc-tema { display: inline-flex; align-items: baseline; gap: 10px; min-width: 0; }
-.fcc-tema .ponto-sub, [data-theme='dark'] .fcc-tema .ponto-sub { flex: none; width: 8px; height: 8px; align-self: center; background: color-mix(in srgb, var(--p) 72%, #000); } /* subtema: ponto na cor da matéria (CLAUDE.md) */
-.fcc-tema b { font: 600 16px/1.3 var(--fonte); color: var(--fcc-tx); white-space: nowrap; }
-.fcc-sub { font: 400 14px/1.3 var(--fonte); color: var(--fcc-fr); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.fcc-selo { flex: none; padding: 5px 10px 4px; border-radius: 8px; color: var(--fcc-tx); box-shadow: inset 0 0 0 1.5px rgba(43, 39, 34, .45);
-  font: 700 12.5px/1.2 var(--fonte); letter-spacing: .09em; text-transform: uppercase; }
-.fcc-perg { margin: 16px 0 0; font: 750 38px/1.14 var(--titulo); letter-spacing: -0.016em; color: var(--fcc-tx); max-width: 28ch; text-wrap: balance; }
-/* a caixa cresce com o texto até 3 linhas e rola por dentro */
-.fcc-linha { margin-top: 22px; width: 100%; min-height: 56px; max-height: 112px; resize: none; overflow-y: auto; display: block;
-  border: 0; border-bottom: 2px solid var(--fcc-tx); border-radius: 12px 12px 3px 3px; background: rgba(252, 250, 245, .38);
-  padding: 14px 18px 13px; font: 400 18px/1.4 var(--fonte); color: var(--fcc-tx); transition: background-color 200ms var(--fcc-ease); }
-.fcc-linha::placeholder { color: var(--fcc-fr); opacity: 1; }
-.fcc-linha:focus { outline: none; background: rgba(252, 250, 245, .62); box-shadow: inset 0 -1px 0 var(--fcc-tx); }
-.fcc-acoes { margin-top: 20px; display: flex; align-items: center; gap: 12px; min-height: 52px; }
-.fcc-btn { height: 52px; padding: 0 28px; border: 0; border-radius: 14px; cursor: pointer; font: 600 16px/1 var(--fonte);
-  background: var(--fcc-tx); color: var(--fcc-creme); transition: transform 160ms var(--fcc-ease), box-shadow 160ms var(--fcc-ease); }
-.fcc-btn.fcc-sec { background: transparent; color: var(--fcc-tx); box-shadow: inset 0 0 0 1.5px rgba(43, 39, 34, .55); }
-.fcc-btn:active { transform: translateY(1px) scale(.98); }
-.fcc-btn:focus-visible, .flashcard.fcc .gosto .chip:focus-visible, .fcc-fonte a:focus-visible { outline: 3px solid var(--fcc-tx); outline-offset: 3px; }
-@media (hover: hover) and (pointer: fine) { .fcc-btn:hover { box-shadow: 0 6px 14px -8px rgba(20, 18, 14, .6); } .fcc-btn.fcc-sec:hover { box-shadow: inset 0 0 0 1.5px var(--fcc-tx); } }
-.fcc-corrigindo { margin: 0; display: flex; align-items: center; gap: 10px; font: 600 16px/1 var(--fonte); color: var(--fcc-tx); }
-.fcc-corrigindo .giro-p { border-color: rgba(43, 39, 34, .22); border-top-color: var(--fcc-tx); }
-.fcc-dicas { margin: 0 0 0 auto; display: flex; gap: 18px; font: 400 14px/1 var(--fonte); color: var(--fcc-fr); }
-.fcc-dicas span { display: inline-flex; align-items: center; gap: 6px; }
-.flashcard.fcc kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px;
-  font: 600 12.5px/1 var(--fonte); color: var(--fcc-tx); background: rgba(252, 250, 245, .5); box-shadow: inset 0 0 0 1px rgba(43, 39, 34, .22); }
-
-/* ---------- correção ---------- */
-.fcc-cab { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 22px; align-items: center; padding: 0 24px 0 0; }
-.fcc-cab.sem { grid-template-columns: minmax(0, 1fr); padding: 10px 38px 4px; } /* o texto cai a 52 px da borda, na coluna da frente */
-.fcc-cab.com-print { grid-template-columns: 160px minmax(0, 1fr); }
-.fcc-mini { position: relative; margin: 0; width: 160px; height: 90px; border-radius: 14px; overflow: hidden; background: var(--bg);
-  animation: fcc-mini 520ms var(--fcc-ease) both; }
-.fcc-mini .fcc-fx { display: block; }
-.fcc-mini .fcc-im { position: absolute; left: 0; top: -15px; width: 160px; height: 120px; transform: scale(var(--mz)); transform-origin: var(--mini); }
-.fcc-mini::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(43, 39, 34, .12); }
-.fcc-mini.fcc-voa { z-index: 3; }
-.fcc-mini.fcc-voa::after { opacity: 0; }
-.fcc-print-mini { position: relative; margin: 0; width: 160px; height: 120px; border-radius: 14px; background: var(--fcc-creme);
-  box-shadow: inset 0 0 0 1px rgba(43, 39, 34, .12); animation: fcc-mini 520ms var(--fcc-ease) both; }
-.fcc-print-mini img { position: absolute; inset: 8px; display: block; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: contain; }
-.fcc-cab-tx { padding: 2px 0; min-width: 0; }
-.fcc-perg-p { margin: 0; font: 600 16px/1.35 var(--fonte); color: var(--fcc-fr); }
-.fcc-ver { --k: var(--fcc-quase); margin: 6px 0 0; display: flex; align-items: center; gap: 14px; color: var(--k);
-  font: 800 46px/1 var(--titulo); letter-spacing: -0.03em; animation: fcc-veredito 520ms 60ms var(--fcc-ease) both; }
-.fcc-vcerto .fcc-ver { --k: var(--fcc-certo); } .fcc-verrado .fcc-ver { --k: var(--fcc-errado); } .fcc-vnao .fcc-ver { --k: var(--fcc-nao); }
-.fcc-ic { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--k); color: var(--fcc-lima); display: grid; place-items: center;
-  animation: fcc-selo 480ms 120ms cubic-bezier(.3, 1.4, .5, 1) both; }
-.fcc-ic svg { width: 26px; height: 26px; }
-.fcc-falta { margin: 8px 0 0; font: 400 18px/1.4 var(--fonte); color: var(--fcc-tx); animation: fcc-sobe 420ms 140ms var(--fcc-ease) both; }
-.fcc-falta b { font-weight: 700; color: var(--fcc-tx); }
-
-/* folha de correção com o trilho das camadas */
-.fcc-folha { position: relative; margin-top: 12px; padding: 6px 30px 4px 58px; border-radius: 18px; background: var(--fcc-folha);
-  box-shadow: inset 0 0 0 1px rgba(43, 39, 34, .08); animation: fcc-sobe 380ms var(--fcc-ease) both; }
-.fcc-folha::before { content: ''; position: absolute; left: 31px; top: 26px; bottom: 30px; width: 2px; border-radius: 2px; background: rgba(43, 39, 34, .16);
-  transform-origin: top; animation: fcc-trilho 620ms 160ms var(--fcc-ease) both; }
-.fcc-cam { position: relative; padding: 15px 0; animation: fcc-sobe 460ms var(--d, 0ms) var(--fcc-ease) both; }
-.fcc-cam + .fcc-cam { border-top: 1px solid rgba(43, 39, 34, .10); }
-.fcc-cam::before { content: ''; position: absolute; left: -31px; top: 20px; width: 10px; height: 10px; border-radius: 50%;
-  background: var(--fcc-folha); box-shadow: inset 0 0 0 2px var(--fcc-tx); }
-.fcc-c2::before { background: var(--fcc-tx); }
-.fcc-c4::before { top: 30px; box-shadow: inset 0 0 0 2px var(--fcc-aviso); }
-.fcc-c5 { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0 13px; }
-.fcc-c5::before { top: 22px; }
-.fcc-rot { display: block; font: 700 12.5px/1.2 var(--fonte); letter-spacing: .1em; text-transform: uppercase; color: var(--fcc-fr2); }
-
-.fcc-cmp { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
-.fcc-cmp.so { grid-template-columns: minmax(0, 1fr); }
-.fcc-col { min-width: 0; padding-right: 30px; }
-.fcc-col.fcc-col-alu { padding: 0 0 0 28px; border-left: 1px solid rgba(43, 39, 34, .14); }
-.fcc-mod { margin: 10px 0 0; font: 500 24px/1.4 var(--fonte); letter-spacing: -0.006em; color: var(--fcc-tx); }
-.fcc-alu { margin: 12px 0 0; font: 400 16px/1.5 var(--fonte); color: var(--fcc-fr); white-space: pre-wrap; overflow-wrap: anywhere; }
-/* marca-texto na cor da matéria = está na resposta; sublinhado tracejado vermelho = faltou. Sem padding lateral: o texto alinha com o rótulo */
-.fcc-mk, .fcc-mkf { color: inherit; padding: 0; margin: 0; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; font-weight: 600; }
-.fcc-mk { background: linear-gradient(var(--fcc-mk), var(--fcc-mk)) no-repeat 0 62% / 100% 80%; animation: fcc-marca 460ms var(--d, 0ms) var(--fcc-ease) both; }
-.fcc-alu .fcc-mk { color: var(--fcc-tx); }
-.fcc-mkf { border-radius: 0; background: repeating-linear-gradient(90deg, var(--fcc-falta) 0 6px, transparent 6px 10px) no-repeat 0 100% / 100% 2px;
-  padding-bottom: 2px; animation: fcc-marcaf 460ms var(--d, 0ms) var(--fcc-ease) both; }
-.fcc-termos { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px dashed rgba(43, 39, 34, .22); }
-.fcc-tr { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding: 6px 0 4px;
-  font: 400 14px/1.3 var(--fonte); animation: fcc-sobe 380ms var(--d, 0ms) var(--fcc-ease) both; }
-.fcc-tr + .fcc-tr { border-top: 1px dashed rgba(43, 39, 34, .14); }
-.fcc-st { flex: none; display: inline-flex; align-items: center; gap: 4px; font: 700 12.5px/1 var(--fonte); letter-spacing: .08em; text-transform: uppercase; color: var(--fcc-certo); }
-.fcc-st svg { width: 16px; height: 16px; }
-
-.fcc-com { margin: 8px 0 0; font: 400 18px/1.5 var(--fonte); color: var(--fcc-tx); }
-.fcc-cuid { margin: 0; padding: 11px 16px 12px; border-radius: 12px; background: color-mix(in srgb, var(--fcc-aviso) 10%, var(--fcc-folha));
-  font: 400 16px/1.5 var(--fonte); color: var(--fcc-cuid); }
-.fcc-cuid .fcc-rot { margin-bottom: 4px; color: var(--fcc-cuid); }
-.fcc-fonte { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font: 400 14px/1.3 var(--fonte); color: var(--fcc-fr2); }
-.fcc-fonte svg { flex: none; width: 17px; height: 17px; }
-.fcc-fonte a { margin-left: 4px; color: var(--fcc-tx); font-weight: 600; text-underline-offset: 3px; border-radius: 4px; }
-/* "Curtiu este cartão?" dentro da folha, à direita da fonte */
-.flashcard.fcc .gosto { flex: none; display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap; margin: 0; padding: 0; border: 0;
-  font: 400 14px/1.3 var(--fonte); color: var(--fcc-fr2); }
-.flashcard.fcc .gosto .chip { height: 30px; padding: 0 13px; border: 0; border-radius: 999px; cursor: pointer; background: transparent;
-  font: 600 14px/1 var(--fonte); color: var(--fcc-tx); box-shadow: inset 0 0 0 1px rgba(43, 39, 34, .28); }
-.flashcard.fcc .gosto .chip[aria-pressed='true'] { background: var(--fcc-tx); color: var(--fcc-creme); box-shadow: none; }
-.flashcard.fcc .gosto small { font: 400 14px/1.3 var(--fonte); color: var(--fcc-fr2); }
-@media (hover: hover) and (pointer: fine) { .flashcard.fcc .gosto .chip:hover { box-shadow: inset 0 0 0 1.5px var(--fcc-tx); } }
-/* aviso do "Não": aparece ao passar o mouse ou focar, por cima da linha da fonte, sem mudar a altura da folha */
-.flashcard.fcc .gosto { position: relative; }
-.flashcard.fcc .gosto-av { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 2; padding: 6px 10px; border-radius: 8px; white-space: nowrap;
-  background: var(--fcc-tx); color: var(--fcc-creme); font: 400 14px/1.3 var(--fonte); opacity: 0; transform: translateY(4px); pointer-events: none;
-  transition: opacity 160ms var(--fcc-ease), transform 160ms var(--fcc-ease); }
-.flashcard.fcc .gosto:has(.gosto-nao:hover, .gosto-nao:focus-visible) .gosto-av { opacity: 1; transform: none; }
-
-/* notas, fora do cartão, na folha do site; a sugerida leva o selo ao lado do nome */
+/* ---------- Flashcard: Foco total em cartão lima (aprovado pelo dono, 15/12/2026) ----------
+   O cartão é igual nos dois temas (lima da marca com letra em tinta, como a faixa "Continuar" dos Simulados).
+   Pergunta e correção ficam dentro dele; as notas e o "Curtiu?" ficam fora, na folha. */
+.flashcard.fcl { --fcl-tx: var(--marca); --fcl-creme: #FCFAF5; --fcl-fr: rgba(43, 39, 34, .74); --fcl-li: rgba(43, 39, 34, .24); --fcl-cx: rgba(43, 39, 34, .07);
+  max-width: 900px; margin: 0 auto; padding: 34px 0 40px; background: none; border: 0; box-shadow: none; border-radius: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.flashcard.fcl > * + * { margin-top: 0; }
+.fcl-card { width: 100%; padding: 40px 52px 42px; border-radius: 28px; background: var(--marca-lima); color: var(--fcl-tx);
+  box-shadow: 0 30px 60px -28px rgba(20, 18, 14, .55), 0 10px 22px -12px rgba(20, 18, 14, .35);
+  display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+[data-theme='dark'] .fcl-card { box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .8); }
+.fcl-card.corr { padding: 30px 44px 32px; gap: 20px; }
+.fcl-topo { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; }
+.fcl-tema { display: inline-flex; align-items: center; gap: 10px; min-width: 0; font-size: var(--fs-info); color: var(--fcl-fr); }
+.fcl-tema .ponto-sub, [data-theme='dark'] .fcl-tema .ponto-sub { flex: none; background: color-mix(in srgb, var(--c) 72%, #000); } /* subtema: ponto na cor da matéria (CLAUDE.md), também no cartão lima */
+.fcl-tema b { color: var(--fcl-tx); font-weight: 600; font-size: 15px; }
+.fcl-tipo { flex: none; font: 600 13px var(--fonte); letter-spacing: .08em; text-transform: uppercase; color: var(--fcl-fr); }
+.flashcard.fcl .fc-frente { margin: 8px 0 0; color: var(--fcl-tx); font-family: var(--fonte); font-weight: 700; font-size: 38px; line-height: 1.2; letter-spacing: -0.015em; max-width: 24ch; }
+.fcl-card.corr .fc-frente { margin: 0; font-size: 26px; max-width: none; }
+.flashcard.fcl .fcl-card.corr .fc-img { max-height: 150px; }
+.flashcard.fcl .fc-img { max-height: 260px; background: rgba(252, 250, 245, .85); border-color: var(--fcl-li); }
+.fcl-linha { width: 100%; min-height: 54px; max-height: 220px; resize: none; overflow-y: auto; border: 0; border-bottom: 2px solid var(--fcl-tx); border-radius: 0; background: transparent;
+  padding: 12px 4px; font: 400 21px/1.4 var(--fonte); color: var(--fcl-tx); }
+.fcl-linha::placeholder { color: var(--fcl-fr); }
+.fcl-linha:focus { outline: none; border-bottom-width: 3px; padding-bottom: 11px; }
+.fcl-acoes { display: flex; gap: 12px; }
+.fcl-btn { height: 52px; padding: 0 28px; border-radius: 14px; border: 0; font: 600 16px var(--fonte); background: var(--fcl-tx); color: var(--fcl-creme); cursor: pointer; }
+.fcl-btn.sec { background: transparent; color: var(--fcl-tx); box-shadow: inset 0 0 0 1.5px rgba(43, 39, 34, .5); }
+.fcl-btn:focus-visible { outline: 3px solid var(--fcl-tx); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .fcl-btn:hover { opacity: .9; } .fcl-btn.sec:hover { box-shadow: inset 0 0 0 1.5px var(--fcl-tx); opacity: 1; } }
+.flashcard.fcl .fc-corrigindo { color: var(--fcl-fr); display: flex; align-items: center; gap: 10px; }
+.fcl-ver { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 700 26px var(--titulo); color: var(--fcl-tx); }
+.fcl-ver.t-quase { color: #6E4300; } .fcl-ver.t-errado { color: #8A1F12; } .fcl-ver.t-certo { color: #1F5A0C; }
+.fcl-com { margin: -12px 0 0; font-size: 16.5px; line-height: 1.5; max-width: 60ch; color: var(--fcl-tx); }
+.fcl-falta { margin: -10px 0 0; font-size: var(--fs-texto); line-height: 1.5; color: var(--fcl-tx); }
+.fcl-falta b { font-weight: 600; }
+.fcl-duas { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; text-align: left; }
+.fcl-duas.so { grid-template-columns: minmax(0, 1fr); }
+.fcl-duas > div { padding: 14px 18px; border-radius: 14px; background: var(--fcl-cx); }
+.fcl-duas > .mod { box-shadow: inset 0 0 0 1.5px var(--fcl-tx); }
+.fcl-duas > div > span { display: block; margin-bottom: 6px; font-size: var(--fs-info); font-weight: 600; color: var(--fcl-tx); }
+.fcl-duas > .mod > span { color: var(--fcl-tx); }
+.fcl-duas > div > p { margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--fcl-tx); white-space: pre-wrap; overflow-wrap: anywhere; }
+.fcl-cuid { width: 100%; margin: 0; padding: 12px 18px; border-radius: 14px; background: var(--fcl-cx); text-align: left; font-size: var(--fs-texto); line-height: 1.5; color: var(--fcl-tx); }
+.fcl-cuid b { font-weight: 600; }
+.fcl-fonte { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-info); color: var(--fcl-fr); }
+.fcl-fonte a { color: var(--fcl-tx); text-underline-offset: 3px; }
+.fcl-fonte a:focus-visible { outline: 2px solid var(--fcl-tx); outline-offset: 2px; border-radius: 4px; }
+.fcl-dicas { display: flex; gap: 22px; margin: 0; font-size: var(--fs-info); color: var(--fraco); }
+.fcl-dicas span { display: inline-flex; align-items: center; gap: 6px; }
+.fcl-dicas kbd, .flashcard.fcl .nota kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border: 1px solid var(--linha); border-radius: 6px; font: 600 11.5px var(--fonte); color: var(--lapis); background: var(--folha); }
+/* notas fora do cartão: três pílulas, a sugerida com o selo em cima (fora do cartão lima o selo não aparece) */
 .nota-sug { display: none; }
-.fcc-notas { margin-top: 18px; animation: fcc-sobe 460ms 820ms var(--fcc-ease) both; }
-.fcc-notas-rot { margin: 0 0 13px; display: flex; align-items: baseline; gap: 12px; font: 400 14px/1.3 var(--fonte); color: var(--fraco); }
-.fcc-notas-rot b { font: 600 16px/1.3 var(--fonte); color: var(--tinta); }
-.flashcard.fcc .notas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.flashcard.fcc .notas > span { display: none; }
-.flashcard.fcc .nota { --k: var(--errado); position: relative; height: 60px; padding: 0 52px 0 20px; border-radius: 16px; cursor: pointer; text-align: left;
-  display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; column-gap: 10px; row-gap: 3px;
-  background: var(--folha); border: 1.5px solid var(--linha); color: var(--tinta); box-shadow: none;
-  transition: transform 200ms var(--fcc-ease), background-color 200ms var(--fcc-ease), border-color 200ms var(--fcc-ease); }
-.flashcard.fcc .nota.n-q { --k: var(--aviso); } .flashcard.fcc .nota.n-a { --k: var(--certo); }
-.flashcard.fcc .nota b { grid-column: 1; font: 700 18px/1.1 var(--fonte); color: var(--k); }
-.flashcard.fcc .nota small { grid-column: 1 / -1; font: 400 14px/1.2 var(--fonte); color: var(--fraco); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.flashcard.fcc .nota kbd { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--lapis); background: var(--folha2); box-shadow: inset 0 0 0 1px var(--linha); }
-.flashcard.fcc .nota.sugerida { border: 2px solid var(--k); background: color-mix(in srgb, var(--k) 7%, var(--folha)); animation: fcc-sug 520ms 1000ms var(--fcc-ease) both; }
-.flashcard.fcc .nota-sug { display: inline-block; grid-column: 2; justify-self: start; padding: 0 7px; border-radius: 6px; background: var(--k); color: var(--folha);
-  font: 700 12.5px/19px var(--fonte); font-style: normal; letter-spacing: .07em; text-transform: uppercase; }
-[data-theme='dark'] .flashcard.fcc .nota-sug { color: var(--papel); }
-.flashcard.fcc .nota:focus-visible { outline: 3px solid var(--k); outline-offset: 3px; }
-.flashcard.fcc .nota:active, .flashcard.fcc .nota.fcc-escolhida { transform: scale(.98); background: color-mix(in srgb, var(--k) 16%, var(--folha)); }
-@media (hover: hover) and (pointer: fine) { .flashcard.fcc .nota:hover { border-color: var(--k); } }
-
-/* saída para o próximo cartão (a nota escolhida fica marcada; o cartão vai para a esquerda e as notas somem antes) */
-.flashcard.fcc.fcc-sai .fcc-cartao, .flashcard.fcc.fcc-sai .fcc-notas { animation: fcc-sai 380ms cubic-bezier(.4, 0, .7, .2) both; pointer-events: none; }
-.flashcard.fcc.fcc-sai .fcc-notas { animation-duration: 300ms; }
-@keyframes fcc-sai { to { opacity: 0; transform: translateX(-56px) rotate(-1.2deg); } }
-@keyframes fcc-entra { from { opacity: 0; transform: translateY(22px) scale(.985); } to { opacity: 1; transform: none; } }
-@keyframes fcc-foto { from { opacity: 0; transform: scale(1.05); } to { opacity: 1; transform: none; } }
-@keyframes fcc-mini { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
-@keyframes fcc-veredito { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
-@keyframes fcc-selo { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes fcc-sobe { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes fcc-trilho { from { transform: scaleY(0); } to { transform: none; } }
-@keyframes fcc-marca { from { background-size: 0% 80%; } to { background-size: 100% 80%; } }
-@keyframes fcc-marcaf { from { background-size: 0% 2px; } to { background-size: 100% 2px; } }
-@keyframes fcc-sug { 0% { transform: none; } 40% { transform: translateY(-3px); } 100% { transform: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .flashcard.fcc, .flashcard.fcc *, .flashcard.fcc *::before, .flashcard.fcc *::after { animation: none !important; transition: none !important; }
-}
+.flashcard.fcl .nota-sug { display: block; }
+.flashcard.fcl .notas { display: grid; grid-template-columns: repeat(3, 276px); gap: 12px; justify-content: center; }
+.flashcard.fcl .notas > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.flashcard.fcl .nota { --k: var(--errado); height: 62px; padding: 0 48px; border-radius: 999px; text-align: center; align-items: center; justify-content: center; gap: 1px; background: var(--folha); cursor: pointer; }
+.flashcard.fcl .nota.n-q { --k: var(--aviso); } .flashcard.fcl .nota.n-a { --k: var(--certo); }
+.flashcard.fcl .nota b { font-size: 17px; }
+.flashcard.fcl .nota small { white-space: nowrap; }
+.flashcard.fcl .nota kbd { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); }
+.flashcard.fcl .nota.sugerida { border-color: var(--k); box-shadow: none; }
+.flashcard.fcl .nota-sug { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); padding: 0 8px; border-radius: 20px; background: var(--folha);
+  border: 1px solid color-mix(in srgb, var(--k) 40%, transparent); font: 600 12px/18px var(--fonte); font-style: normal; color: color-mix(in srgb, var(--k) 85%, #000); }
+[data-theme='dark'] .flashcard.fcl .nota-sug { color: var(--k); }
+.flashcard.fcl .nota:focus-visible { outline: 2px solid var(--k); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .flashcard.fcl .nota:hover { border-color: var(--k); } }
+.flashcard.fcl .gosto { border-top: 0; padding-top: 0; justify-content: center; }
