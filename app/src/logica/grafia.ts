@@ -394,7 +394,7 @@ function travaVocab(vb: VocabDentro, a: string, r: string, R: Le[], custo: numbe
   return false;
 }
 
-/** varias: a forma certa tem duas palavras de conteúdo ou mais ("São vendidas", "Nós vamos") */
+/** varias: a forma certa tem duas palavras ou mais ("São vendidas", "Nós vamos") */
 interface Ctx { vocab?: VocabDentro; aceitas: Set<string>; modo: Modo; travou: boolean; varias?: boolean }
 
 /** Português: palavras curtas em que o acento é a gramática (crase, verbo, a forma tônica): sem ele é outra palavra */
@@ -523,7 +523,7 @@ function casaFrase(A: Tok[], R: Tok[], ctx: Ctx): Casamento | null {
   const contA = A.filter((t) => !t.func).length, contR = R.filter((t) => !t.func).length;
   if (!contR || Math.abs(contA - contR) > 2) return null;
   const frase = contA >= 5, pt = ctx.modo === 'pt';
-  ctx.varias = contA >= 2;
+  ctx.varias = n >= 2;
   const pulaA = !pt && contA > 0;
   interface Passo { custo: number; pulos: number; de: number; via: number; comp?: Comp }
   const T: (Passo | undefined)[] = new Array((n + 1) * (m + 1));
@@ -692,10 +692,18 @@ export function comparaGrafia(resp: string, alvos: string[], vocab?: Vocab, opco
   const ctx: Ctx = { vocab: vb, aceitas, modo, travou: false };
   const R = tokens(tipografia(digitada), false);
   if (!R.length) return { casa: 'nao' };
-  let melhor: (Casamento & { certa: string }) | null = null;
-  for (const certa of lista) {
-    const c = casaFrase(tokens(tipografia(certa), true), R, ctx);
-    if (c && (!melhor || c.custo < melhor.custo || (c.custo === melhor.custo && c.marcas.length < melhor.marcas.length))) melhor = { ...c, certa };
+  // a melhor forma: a de menos erro de letra; no empate, a resposta certa do cartão (a primeira, o verso: é com ela que o
+  // aluno compara, e "corveias" é o plural de "Corveia", não a grafia antiga "corvéias"); depois, a forma no mesmo número
+  // da digitada (custo PLURAL) e a de menos marcas (conferência dos cartões de uma palavra, 16/12/2026)
+  const letra = (x: number) => Math.floor(x * 4 + 1e-6) / 4;
+  let melhor: (Casamento & { certa: string; k: number }) | null = null;
+  for (let k = 0; k < lista.length; k++) {
+    const certa = lista[k], c = casaFrase(tokens(tipografia(certa), true), R, ctx);
+    if (!c) continue;
+    const ganha = !melhor || letra(c.custo) < letra(melhor.custo) || (letra(c.custo) === letra(melhor.custo) && (
+      (k === 0) !== (melhor.k === 0) ? k === 0
+        : c.custo < melhor.custo || (c.custo === melhor.custo && c.marcas.length < melhor.marcas.length)));
+    if (ganha) melhor = { ...c, certa, k };
   }
   if (!melhor) return ctx.travou ? { casa: 'nao', trava: true } : { casa: 'nao' };
   return { casa: 'grafia', grafia: { certa: melhor.certa, digitada, tipos: melhor.tipos, marcas: melhor.marcas, aviso: melhor.aviso } };

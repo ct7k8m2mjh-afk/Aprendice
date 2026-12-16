@@ -190,20 +190,20 @@ export function ajustaPalavra(p: HTMLElement) {
   p.style.whiteSpace = duas ? 'normal' : 'nowrap';
 }
 
-/** A faixa do desenho na frente encolhe quando a pergunta é longa: a frente e a pilha cabem na altura da janela, sem
- *  rolagem (1440 × 900 e 1280 × 800). Só a figura da pergunta (cartão com imagem, que se ajusta sem recorte) e até um piso. */
+/** A faixa da frente encolhe quando a pergunta é longa: a frente e a pilha cabem na altura da janela, sem rolagem
+ *  (1440 × 900 e 1280 × 800). A faixa ganha um --fk próprio, menor: a figura da pergunta (cartão com imagem) e o desenho
+ *  diminuem juntos com ela, sem recorte, centrados; até 62% do tamanho aprovado. */
 export function ajustaFaixa(art: HTMLElement) {
-  const faixa = art.querySelector<HTMLElement>('.fcard-faixa.fcard-comfig');
+  const faixa = art.querySelector<HTMLElement>('.fcard-faixa');
   const mesa = art.parentElement;
   if (!faixa || !mesa) return;
-  faixa.style.height = '';
+  faixa.style.removeProperty('--fk');
   const fk = parseFloat(getComputedStyle(art).getPropertyValue('--fk')) || 1;
   const nat = faixa.offsetHeight;
   const cont = art.closest<HTMLElement>('.conteudo');
   const pe = Math.min(24, cont ? parseFloat(getComputedStyle(cont).paddingBottom) || 0 : 0);
-  const fundo = mesa.getBoundingClientRect().bottom + scrollY + pe;
-  const falta = Math.ceil(fundo - innerHeight);
-  if (falta > 0) faixa.style.height = Math.max(Math.round(150 * fk), nat - falta) + 'px';
+  const falta = Math.ceil(mesa.getBoundingClientRect().bottom + scrollY + pe - innerHeight);
+  if (falta > 0 && nat > 0) faixa.style.setProperty('--fk', String(+(fk * Math.max(0.62, (nat - falta) / nat)).toFixed(4)));
 }
 
 /** padrão fino atrás do desenho (≤ 1,2:1 contra o lima): água, íons, lago, ou os raios da luz */
@@ -360,7 +360,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     const fant = p.faixa;
     const fk = getComputedStyle(el).getPropertyValue('--fk');
     Object.assign(fant.style, { position: 'fixed', left: p.r.left + 'px', top: p.r.top + 'px', width: p.r.width + 'px', height: p.r.height + 'px', margin: '0', zIndex: '60', background: 'var(--marca-lima)', pointerEvents: 'none' });
-    fant.style.setProperty('--fk', fk);
+    if (!fant.style.getPropertyValue('--fk')) fant.style.setProperty('--fk', fk); // a faixa encolhida guarda o --fk dela
     fant.setAttribute('aria-hidden', 'true');
     mini.style.visibility = 'hidden';
     document.body.appendChild(fant);
@@ -383,10 +383,10 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     return () => { clearTimeout(fim); mini.style.visibility = ''; fant.remove(); };
   }, [fase]);
 
-  // a faixa da figura encolhe quando a pergunta é longa (a frente e a pilha cabem na janela)
+  // a faixa do desenho ou da figura encolhe quando a pergunta é longa (a frente e a pilha cabem na janela)
   useLayoutEffect(() => {
     const el = art.current;
-    if (fase !== 'pergunta' || !el || !el.querySelector('.fcard-comfig')) return;
+    if (fase !== 'pergunta' || !el || !el.querySelector('.fcard-faixa')) return;
     const f = () => ajustaFaixa(el);
     f();
     const perg = el.querySelector('.fcard-perg');
@@ -427,6 +427,14 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     addEventListener('keydown', f);
     return () => removeEventListener('keydown', f);
   });
+
+  // "Discordo da correção" aberto: se o painel passa do fim da janela, a tela sobe só o que falta para ele aparecer
+  useEffect(() => {
+    if (!disc) return;
+    const d = document.getElementById('fcard-disco-' + c.id);
+    const falta = d ? d.getBoundingClientRect().bottom + 16 - innerHeight : 0;
+    if (falta > 0) scrollBy({ top: falta, behavior: reduzMovimento() ? 'auto' : 'smooth' });
+  }, [disc, c.id]);
 
   const lido = fase === 'verso'
     ? `${VEREDITO_TXT[v]}.${grafia ? ' ' + grafia.aviso : ''} Resposta certa: ${certa}.${resp.trim() ? ` Você escreveu: ${resp.trim()}.` : ''}`
