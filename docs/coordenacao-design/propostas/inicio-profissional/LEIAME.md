@@ -4,6 +4,121 @@ Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Al
 https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), na primeira proposta da página, com antes e depois,
 claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
 
+## Rodada 4: sem bolinhas, barras de volta e menos ícones (16/12/2026, 17:40)
+O Aaron viu a rodada 3 e pediu quatro mudanças. Estão na mesma página de aprovação, na primeira proposta
+("Aba Início: sem bolinhas, barras de volta e menos ícones"): à esquerda a rodada 3, à direita a nova, e
+embaixo a barra de opções. Nada foi ao site.
+
+**O que ele pediu e como ficou**
+- **Continue de onde parou:** saíram as bolinhas verdes. Ficou só o texto "questão 7 de 18".
+- **Meta da semana:** voltou o gráfico de barras em 2D da rodada 2 (anel de 61%, "92 de 150", uma barra por
+  dia e o pontilhado "20 por dia"). Saíram os quatro gráficos da rodada 3 (Arco, Tubos, Subida e Bolinhas) e
+  a opção de gráfico na barra. Números iguais: 22, 18, 25 e 27.
+- **Seu desempenho:** ele achou que tinha ícone demais. Saíram o objeto 3D das barras e as bolinhas dos dias
+  da semana (virou a nota "4 dias nesta semana"). Os ícones das matérias viraram uma opção na barra: **Sem
+  ícones** (abre marcada) ou **Com ícones**.
+- **Sua preparação:** ele achou grande, com ícone demais e não gostou das bolinhas. O bloco caiu de 534 para
+  372 px de altura. Saíram o cartão-resposta 3D, as bolinhas e os ícones da lista: agora é uma barra fina por
+  matéria com "9 de 12" ao lado, em três colunas. Só as três linhas de "Onde falta mais" têm um ícone pequeno
+  (de 13 imagens ficaram 3). A soma continua 45 de 72.
+- O resto (cartão da Unesp, Plano de hoje, Meus resultados) ficou igual à rodada 3.
+
+**Opções esperando a escolha do Aaron:** Seu desempenho (2), desenho do plano (3), ícone de Física (4), ícone
+de Química (4), calendário (2) e continuar (3). O que ele já tinha marcado na rodada 3 abre marcado: plano
+"Vitrine", Química "Tubos", Física "Tomada", calendário "Mês" e continuar "À mão". A escolha fica salva no
+documento `prototipos/inicio-pro` do artefato (`rodada: 4`).
+
+**Custo:** nenhum. Nenhuma imagem nova foi gerada e nenhuma referência nova do 21st.dev foi usada.
+
+**Conferência:** renderizado em 1440 e 1280, claro e escuro, nas duas opções de "Seu desempenho": sem rolagem
+lateral, nenhum texto cortado e sem erro no console. Testes da rodada: 25 de 25 nas quatro combinações
+(bolinhas e objetos fora, barras proporcionais, soma 45 de 72, troca de período, contraste, axe). O teste do
+Plano de hoje continua passando (51 de 51; 19 de 19 na vitrine) e a barra de opções cabe numa linha, troca o
+"depois" e guarda a escolha. O agente `revisor-design`, que não fez o trabalho, conferiu contra o sistema de
+design: os quatro pedidos atendidos, nenhum defeito grave, 4 médios e 5 pequenos. Corrigidos antes de ir ao
+artefato: nome da matéria em Dancing Script estava com 23 e 21 px (agora 24 px nas duas larguras, regra do
+DESIGN.md); "Onde falta mais" estava em ordem diferente do texto (agora por temas que faltam: Física 5,
+Química 4, Filosofia e Sociologia 3); "Filosofia e Sociologia" cabia por meio pixel em 1280 (o nome ganhou a
+linha inteira e a contagem foi para o lado da barra); a folga entre "Seu desempenho" e "Sua preparação" estava
+em 38 px (agora 24); botão "Treinar" de 32 para 36 px e títulos de bloco de 17 para 19 px, as medidas da
+proposta; o subtítulo da preparação voltou ao texto de antes; a nota dos dias ganhou a palavra "dias"; os
+ícones ganharam largura e altura. A opção que abre marcada em "Seu desempenho" passou a ser "Sem ícones",
+porque só ela atende de fato o "muitos ícones".
+Fica como está, por decisão registrada: o contraste das barras na cor da matéria contra o trilho fica abaixo
+de 3:1 em algumas matérias (claro: Biologia 2,7, Física 2,4, Filosofia e Sociologia 1,6; escuro: Matemática,
+Inglês e História entre 2,0 e 2,6). São as cores da paleta aprovada, o valor está escrito ao lado de cada
+barra e a barra não é lida pelo leitor de tela, então a regra de acessibilidade está cumprida. O revisor
+sugeriu um fio de 1 px no tom de texto da matéria em volta da barra; não foi feito porque o pedido desta
+rodada é menos informação visual. O Josué decide.
+Lighthouse (computador): desempenho 97, acessibilidade 100, igual à rodada 3. Resta o mesmo aviso do axe que
+não é desta proposta (`.busca-btn` da casca do site).
+
+**Arquivos:** `fonte/` tem as fontes desta rodada. `monta.py` parte das fontes da rodada 3 e da 2 e gera as
+desta; `monta_pagina.py` gera a página de comparação e a entrada na página de aprovação. Os caminhos dos dois
+são os do ambiente de trabalho e precisam ser ajustados antes de usar. `fonte-rodada-3/` guarda as da rodada
+anterior.
+
+## Rodada 3: plano de hoje e gráfico novos (16/12/2026, tarde)
+O Aaron viu a rodada 2 e pediu mais três mudanças. Estão na mesma página de aprovação, na primeira proposta
+("Aba Início: plano de hoje e gráfico novos"): à esquerda a rodada 2, à direita a nova, e embaixo a barra de
+opções. Nada foi ao site.
+
+**O que ele pediu e como ficou**
+- **Cartão da Unesp:** saíram todos os ícones de matéria do lado preto (frasco, lâmpada e compasso). O lado
+  preto fica só com "Sua prova", Unesp, a chamada escrita à mão e os anos.
+- **Plano de hoje:** ele não gostou da caixa separando o ícone dos textos e achou tudo "muito separado". Agora
+  o ícone 3D fica solto no cartão, com uma luz da cor da matéria atrás e a sombra no chão, sem quadrado em
+  volta; "10 questões" e "15 min" viraram etiquetas com desenho pequeno. Três desenhos para escolher:
+  **Abas** (um cartão só: título, tarefa e, embaixo, as 4 tarefas com a barra de tempo de cada uma),
+  **Pilha** (fichas empilhadas com a borda na cor da matéria; a de cima vai para o fim da pilha) e
+  **Vitrine** (a tarefa da vez no meio e as vizinhas aparecendo dos lados).
+- **Passa sozinho:** nos três desenhos o plano troca de tarefa a cada 6 segundos e dá a volta, sem clicar. Há
+  um botão de pausar. Também para: com o foco do teclado na tarefa, nas abas, nos pontos ou nas setas, com o
+  mouse em cima de um botão da tarefa (para o botão não fugir do clique) e enquanto se arrasta. A troca
+  automática nunca tira o foco do teclado de onde está. Com "reduzir movimento" ligado no aparelho, começa
+  parado e o botão liga. Setas do teclado, arrastar, abas ou pontos e "Marcar como feita" continuam.
+- **Meta da semana:** saíram os dois gráficos da rodada 2. Quatro opções novas, todas com os mesmos números
+  (22, 18, 25 e 27 por dia; 92 de 150; 61%; faltam 58, uns 20 por dia até domingo): **Arco** (a semana num arco,
+  um pedaço por dia, com o 92 no meio), **Tubos** (um tubo de ensaio por dia; o tracejado marca os 20 que
+  faltam), **Subida** (a soma da semana subindo até a meta de 150, com o caminho que falta tracejado) e
+  **Bolinhas** (cartão-resposta com 150 bolinhas, uma por questão da meta).
+- O resto (Continue de onde parou, Meus resultados, Seu desempenho, Sua preparação) ficou igual à rodada 2.
+
+**Opções esperando a escolha do Aaron:** desenho do plano (3), gráfico da meta (4), ícone de Física (4), ícone
+de Química (4), calendário (2) e continuar (3). O que ele já tinha marcado na rodada 2 (calendário "Mês" e
+continuar "À mão") abre marcado. A escolha fica salva no documento `prototipos/inicio-pro` do artefato
+(`rodada: 3`).
+
+**Referências do 21st.dev (só estrutura e comportamento; nada de código nem de aparência foi copiado, e o
+`create` pago não foi usado):** abas com barra de progresso, https://21st.dev/@sean0205/components/c-stepper-11
+(sean0205, importado do reui.io); pilha de cartões, https://21st.dev/@ruixen.ui/components/card-stack (Ruixen
+UI); carrossel com vizinhos, https://21st.dev/@shadcnspace/components/carousel-07 (shadcnspace); meta semanal
+com ritmo por dia, https://21st.dev/@codeandchill/components/ardeo-streak (codeandchill); colunas por dia,
+https://21st.dev/@shadcnspace/components/card-12 (shadcnspace). Só as miniaturas da busca foram vistas; nenhum
+código foi baixado, então não há licença a cumprir. Tudo foi construído do zero com as fontes, cores, sombras
+e medidas do Aprendice.
+
+**Custo:** nenhum. Nenhuma imagem nova foi gerada (os ícones são as artes do dono da rodada 2).
+
+**Conferência:** renderizado em 1440 e 1280, claro e escuro: o plano mede 384 px nos três desenhos e o cartão
+da meta 436 px nos quatro gráficos (trocar de opção não empurra a página), sem rolagem lateral e sem erro no
+console. Testes de comportamento: passagem automática, pausa, teclado, arrastar, abas e pontos, "Marcar como
+feita" e movimento reduzido (51 de 51 em cada tamanho; 19 de 19 na vitrine). O agente `revisor-design`, que
+não fez o trabalho, conferiu contra o sistema de design: os quatro pedidos atendidos, nenhum defeito grave, e
+uma lista de 4 defeitos médios e 11 pequenos, todos corrigidos antes de ir ao artefato (a troca automática
+mexia no foco do teclado; o nome falado das abas não continha o texto visível; contraste de 3:1 nas marcas dos
+gráficos no tema claro, agora com um fio mais fechado em volta do lima; as dicas da subida não somavam; anel
+de foco cortado; pulo de duas tarefas na vitrine; marca d'água vazando nas vizinhas; seta colada no objeto;
+título que pulava; canto de 24 para 22; bordas direitas desalinhadas; a entrada dos gráficos agora repete
+quando o cartão aparece e a cada troca; dica de domingo; alvo dos pontos; rótulo "Telescópio" na barra).
+Contraste medido depois: todas as marcas dos gráficos e os pontos acima de 3:1 nos dois temas. Lighthouse
+(computador), medido antes das correções: desempenho 97 e acessibilidade 100 (a rodada 2 tinha 96 e 96).
+Resta um aviso do axe que não é desta proposta: o botão de busca da casca do site (`.busca-btn`) tem nome
+falado diferente do texto visível; já existe no site no ar.
+
+**Arquivos:** `fonte/` tem as fontes desta rodada (`monta.py` junta tudo na página; os caminhos dele são os do
+ambiente de trabalho e precisam ser ajustados antes de usar); `fonte-rodada-2/` guarda as da rodada anterior.
+
 ## Rodada 2: ajustes pedidos pelo Aaron (16/12/2026)
 O Aaron gostou da proposta e pediu mudanças. Estão na mesma página de aprovação, na primeira proposta
 ("Aba Início: com os seus ajustes"): à esquerda a versão de ontem, à direita a nova, e embaixo uma barra de
