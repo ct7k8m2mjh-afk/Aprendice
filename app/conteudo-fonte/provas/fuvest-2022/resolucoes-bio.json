@@ -412,7 +412,10 @@
    "antes": {
     "texto": "O esquema mostra uma colônia azul (selvagem) em que surgem mutantes pretos (X) e brancos (Y). Cada condição seleciona quem sobrevive: na I só sobram pretos (X); na II só sobram brancos (Y); na III a colônia continua quase toda azul, com um X e um Y; na IV só sobram azuis. As mutações surgiram antes, ao acaso; a condição só seleciona.",
     "formulas": [
-     "I → só X | II → só Y | III → maioria azul com X e Y | IV → só azuis"
+     "condição I: só X",
+     "condição II: só Y",
+     "condição III: maioria azul, com uma X e uma Y",
+     "condição IV: só azuis"
     ],
     "simbolos": [
      [
@@ -437,26 +440,26 @@
    "passos": [
     {
      "faz": "Leia o esquema",
-     "conta": "I: só X | II: só Y | III: azuis com um X e um Y | IV: só azuis",
-     "porque": "Cada condição seleciona um tipo.",
+     "conta": "azul: bactéria sem mutação\nI: sobraram só as X\nII: sobraram só as Y\nIII: quase todas azuis, uma X e uma Y\nIV: só azuis",
+     "porque": "Quem sobra numa condição é quem tem vantagem nela.",
      "tipo": "localizar"
     },
     {
-     "faz": "Teste a C",
-     "conta": "II → só Y sobrevive → Y resiste ao que há no meio II",
-     "porque": "Com penicilina, Y seria resistente.",
+     "faz": "Teste a condição II",
+     "conta": "só Y sobreviveu\nY resiste ao que há no meio II",
+     "porque": "Se o meio II tem penicilina, a mutação Y dá resistência a ela; o antibiótico seleciona, não cria a mutação.",
      "tipo": "comparar"
     },
     {
-     "faz": "Elimine as outras",
-     "conta": "A: X sobreviveu em I, não poderia estar sem glicose | B: em III a maioria é azul | D: em IV X e Y sumiram | E: a condição não muda a taxa de mutação",
-     "porque": "Contradizem o esquema.",
+     "faz": "Teste as outras relações",
+     "conta": "I: X sobreviveu, então não perdeu a fonte de carbono\nIII: X não foi favorecida\nIV: X e Y sumiram\ncondição: seleciona, não cria mutação",
+     "porque": "Cada uma contradiz o que o esquema mostra. Caem A, B, D e E.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Conclua",
-     "conta": "alternativa C",
-     "porque": "Y confere resistência ao antibiótico do meio II.",
+     "faz": "Ligue à alternativa",
+     "conta": "Y resistente à penicilina do meio II",
+     "porque": "É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -726,7 +729,11 @@
    "antes": {
     "texto": "Esgoto não tratado leva nitrogênio, fósforo e matéria orgânica para a lagoa. Os nutrientes fazem as algas proliferarem; algas e matéria orgânica mortas alimentam os decompositores aeróbios, que se multiplicam e consomem o oxigênio da água. Com pouco oxigênio, muitas espécies morrem ou somem. O trabalho é dizer, para cada linha, se o parâmetro sobe ou desce e comparar com o gráfico.",
     "formulas": [
-     "esgoto → N e P ↑ → algas ↑ → matéria orgânica morta ↑ → decompositores ↑ → O₂ ↓ → espécies ↓"
+     "esgoto: traz nitrogênio, fósforo e matéria orgânica",
+     "nutrientes: algas aumentam",
+     "matéria orgânica morta: decompositores aumentam",
+     "decompositores respirando: O₂ diminui",
+     "pouco O₂: número de espécies diminui"
     ],
     "simbolos": [
      [
@@ -747,26 +754,26 @@
    "passos": [
     {
      "faz": "Leia o que o gráfico mostra",
-     "conta": "sobem: (1) algas, (2) nitrogenados, (3) espécies | descem: (4) O₂, (5) decompositores",
+     "conta": "(1) algas: sobe\n(2) compostos nitrogenados: sobe\n(3) número de espécies: sobe\n(4) O₂: desce\n(5) decompositores: desce",
      "porque": "As linhas 1, 2 e 3 sobem com o tempo; 4 e 5 descem. Agora compare cada uma com o que a eutrofização provoca.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a cadeia da eutrofização",
-     "conta": "esgoto → N e P ↑ → algas ↑ → matéria orgânica morta ↑ → decompositores ↑ → O₂ ↓ → espécies ↓",
+     "conta": "esgoto: mais nitrogênio e fósforo\nnutrientes: mais algas\nmatéria orgânica morta: mais decompositores\ndecompositores respirando: menos O₂\npouco O₂: menos espécies",
      "porque": "Os nutrientes alimentam as algas; a matéria orgânica alimenta os decompositores, que respiram e gastam o oxigênio dissolvido.",
      "tipo": "comparar"
     },
     {
      "faz": "Confronte as linhas com a cadeia",
-     "conta": "(1) ↑ certo | (2) ↑ certo | (3) ↑ errado | (4) ↓ certo | (5) ↓ errado",
+     "conta": "(1) sobe: certo\n(2) sobe: certo\n(3) sobe: errado\n(4) desce: certo\n(5) desce: errado",
      "porque": "O número de espécies deveria cair, e a densidade de decompositores deveria subir. As linhas 3 e 5 estão invertidas.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
      "conta": "corretas: 1, 2 e 4",
-     "porque": "É a alternativa B.",
+     "porque": "Só uma alternativa reúne exatamente as linhas 1, 2 e 4: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -822,8 +829,9 @@
    "antes": {
     "texto": "Depois do desmatamento, o número de espécies só volta a subir quando a área é abandonada e começa a sucessão secundária (pioneiras, depois outras espécies). Enquanto ela segue em uso, como pasto ou lavoura, a recuperação não começa. Então leia cada gráfico procurando o momento em que a curva começa a subir: é quando o uso parou.",
     "formulas": [
-     "abandono → sucessão secundária → número de espécies ↑",
-     "uso contínuo → número de espécies baixo e constante"
+     "abandono da área: começa a sucessão secundária",
+     "sucessão secundária: o número de espécies sobe",
+     "uso contínuo: número de espécies baixo e constante"
     ],
     "simbolos": [
      [
@@ -840,26 +848,26 @@
    "passos": [
     {
      "faz": "Leia o início da subida em cada gráfico",
-     "conta": "I: baixa nos primeiros 20 anos, depois sobe | II: sobe desde o ano 0 | III: baixa até os 40 anos",
+     "conta": "I: baixa nos primeiros 20 anos, depois sobe\nII: sobe desde o ano 0\nIII: baixa até os 40 anos",
      "porque": "A curva só sobe quando a sucessão começa, isto é, quando a área é abandonada.",
      "tipo": "localizar"
     },
     {
      "faz": "Associe cada curva ao uso da área",
-     "conta": "I → pastagem nos primeiros 20 anos, depois abandono | II → abandono logo após o desmatamento | III → pastagem e depois soja",
+     "conta": "I: pastagem nos primeiros 20 anos, depois abandono\nII: abandono logo após o desmatamento\nIII: pastagem e depois soja",
      "porque": "No II a recuperação começa já no início; no I ela espera o fim dos 20 anos de pasto; no III o uso nunca parou, então não há recuperação no período.",
      "tipo": "comparar"
     },
     {
      "faz": "Confira a ordem nas alternativas",
-     "conta": "I: pastagem 20 anos e abandono | II: abandonada logo | III: pastagem e soja",
-     "porque": "O comando pede “respectivamente” I, II e III. A sequência certa é a da alternativa C.",
+     "conta": "I: pastagem 20 anos e abandono\nII: abandonada logo\nIII: pastagem e soja",
+     "porque": "O comando pede “respectivamente” I, II e III: a alternativa certa tem de trazer os três usos nessa ordem.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "I, II e III → alternativa C",
-     "porque": "C é a única que põe o abandono imediato no II e o uso contínuo no III.",
+     "conta": "abandono imediato: II\nabandono depois de 20 anos: I\nuso contínuo: III",
+     "porque": "Só uma sequência põe o abandono imediato no II e o uso contínuo no III: alternativa C.",
      "tipo": "concluir"
     }
    ],

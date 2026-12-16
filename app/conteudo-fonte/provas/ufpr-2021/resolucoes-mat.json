@@ -143,24 +143,24 @@
     ],
     "simbolos": []
    },
-   "pista": "Numere as fatias: C1 C2 C3 C4 M1 M2 M3 M4, em volta. Onde três fatias seguidas têm 2 de calabresa e 1 de mozarela?",
+   "pista": "Numere as fatias de 1 a 8 em volta: 1 a 4 de calabresa, 5 a 8 de mozarela. Onde três fatias seguidas têm 2 de calabresa e 1 de mozarela?",
    "passos": [
     {
      "faz": "Escolhas possíveis",
-     "conta": "pares de calabresa: C(4, 2) = 6 | fatia de mozarela: 4 → 6 × 4 = 24",
-     "porque": "Conjuntos de fatias escolhidas.",
+     "conta": "C(4, 2) = (4 × 3)/2 = 6 | 6 × 4 = 24",
+     "porque": "Ana e Carlos ficam com 2 das 4 fatias de calabresa: C(4, 2) (combinação: escolha em que a ordem não importa) = (4 × 3)/2, pois há 4 opções para uma fatia e 3 para a outra, e cada par sai duas vezes (3, 4 e 4, 3 são o mesmo par), por isso divide por 2: 6 pares. Beatriz pega 1 das 4 de mozarela. Cada par combina com cada fatia: 6 × 4 = 24.",
      "tipo": "calcular"
     },
     {
-     "faz": "Favoráveis",
-     "conta": "C3, C4, M1 ou M4, C1, C2 → 2",
-     "porque": "Só nas duas divisas.",
+     "faz": "Escolhas favoráveis",
+     "conta": "fatias 3, 4, 5 | fatias 8, 1, 2",
+     "porque": "Numere as fatias em volta: 1 a 4 de calabresa, 5 a 8 de mozarela; como a pizza é redonda, a 8 encosta na 1. Três fatias seguidas com 2 de calabresa e 1 de mozarela só existem nas duas divisas entre os sabores: Ana e Carlos com o par 3, 4 e Beatriz com a 5, ou Ana e Carlos com o par 1, 2 e Beatriz com a 8. Cada caso é uma das 24 escolhas (1 par de calabresa e 1 mozarela): 2 casos favoráveis.",
      "tipo": "localizar"
     },
     {
      "faz": "Probabilidade",
-     "conta": "2/24 = 1/12 → alternativa A",
-     "porque": "Simplifique.",
+     "conta": "2/24 = 1/12",
+     "porque": "Todas as 24 escolhas têm a mesma chance: P = favoráveis/possíveis; dividindo em cima e embaixo por 2, 1/12. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -172,7 +172,7 @@
     "D": "Quem marca D olha só a última escolha: Carlos pegar a calabresa que falta entre as 3 restantes (1/3). Faltou exigir que Beatriz (2/4) e Ana (2/4) acertem antes: 1/4 × 1/3 = 1/12.",
     "E": "1/2 é só a chance de Beatriz pegar uma fatia da divisa."
    },
-   "armadilha": "Achar que a mozarela pode ficar entre duas calabresas: os sabores ocupam metades contínuas.",
+   "armadilha": "Parar na chance de Beatriz pegar uma fatia da divisa (a 5 ou a 8, as únicas mozarelas encostadas na calabresa), 2/4 = 1/2 (alternativa E): Ana e Carlos ainda precisam pegar as duas calabresas vizinhas dela (3, 4 ou 1, 2), 1 par entre os 6: (1/2) × (1/6) = 1/12.",
    "alerta": "",
    "essencial": {
     "pede": "P(fatias lado a lado).",
@@ -188,11 +188,11 @@
   ],
   "quadro": [
    {
-    "linha": "C(4, 2) × 4 = 24",
+    "linha": "C(4, 2) = (4 × 3)/2 = 6 | 6 × 4 = 24",
     "nota": "possíveis"
    },
    {
-    "linha": "2",
+    "linha": "fatias 3, 4, 5 | fatias 8, 1, 2",
     "nota": "favoráveis"
    },
    {
@@ -210,7 +210,12 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P4f0eef20": {
   "n": "46",
@@ -326,45 +331,44 @@
    "pista": "Abra a face de cima junto com uma face lateral: o caminho mais curto vira uma reta nesse desenho.",
    "passos": [
     {
-     "faz": "Calcule o percurso de A, de P a Q",
-     "conta": "√(2² + (2 + 2)²) = √20 → 2√5 ≈ 4,47 cm",
-     "porque": "Abrindo a face de cima e uma lateral, P e Q ficam num retângulo 2 × 4; o caminho é a diagonal.",
+     "faz": "Calcule o percurso da partícula A, de P a Q",
+     "conta": "d = √(2² + 4²) → d = √20 → d = 2√5 ≈ 4,47 cm",
+     "porque": "Pela figura, P e Q são vértices opostos do cubo. Na superfície, o caminho mais curto vira uma reta quando se abrem (planificam) as faces num plano, como uma caixa desmontada. Abrindo a face de cima com uma lateral, P e Q ficam nos cantos opostos de um retângulo 2 × 4 (4 = 2 + 2, uma aresta de cada face), e a diagonal sai do teorema de Pitágoras. √20 = √4 × √5 = 2√5.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o trecho P até N",
-     "conta": "(2√2)/2 → √2 ≈ 1,41 cm",
-     "porque": "P e N estão na mesma face; N é o centro, a metade da diagonal da face.",
+     "conta": "√(2² + 2²) = √8 = 2√2 | (2√2)/2 = √2 ≈ 1,41 cm",
+     "porque": "P e N estão na face de cima, então o caminho é reto. A diagonal da face sai de Pitágoras (√8 = √4 × √2 = 2√2), e N, o centro, fica na metade dela.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o trecho N até Q",
      "conta": "√((1 + 2)² + 1²) = √10 ≈ 3,16 cm",
-     "porque": "Abrindo a face de cima com uma lateral que contém Q, N fica a 1 cm da aresta e Q a mais 2 cm dela; a distância lateral entre eles é 1 cm.",
+     "porque": "Abrindo a face de cima com a lateral que contém Q, N fica a 1 cm da aresta comum e Q a mais 2 cm dela, do outro lado: 1 + 2 = 3 cm numa direção. Na direção da aresta, N está a 1 cm do canto e Q no canto: 1 cm. Por Pitágoras, d² = 3² + 1².",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia os percursos",
-     "conta": "(√2 + √10) − 2√5 ≈ 4,58 − 4,47 = 0,10 cm",
-     "porque": "O percurso de B é o maior, então a diferença em módulo é B − A.",
+     "conta": "(√2 + √10) − 2√5 ≈ 4,576 − 4,472 ≈ 0,10 cm",
+     "porque": "O percurso da partícula B, que desvia por N, é o maior; a diferença em módulo é o percurso dela menos o da partícula A.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "√2 + √10 − 2√5 → alternativa E",
-     "porque": "É a expressão da alternativa E.",
+     "faz": "Escreva a diferença exata",
+     "porque": "A diferença em módulo é √2 + √10 − 2√5 cm, a expressão da alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — √2 + √10 − 2√5 cm",
    "checagem": "Desigualdade triangular: o caminho de B passa por N, um desvio, então tem de ser maior que o de A. De fato 4,58 > 4,47, e a diferença ≈ 0,10 cm é pequena porque N quase está na rota de A.",
    "erradas": {
-    "A": "Não confere: 6 + √2 − √5 ≈ 5,18 cm, maior que o próprio percurso de B (≈ 4,58 cm). A diferença entre dois percursos positivos não pode passar do maior deles.",
-    "B": "Sai de levar B pelas arestas depois de N: √2 até o vértice de cima, mais 2 cm de aresta até Q, mais √2 de P a N, dando 2 + 2√2; e |2 + 2√2 − 2√5| ≈ 0,36.",
-    "C": "Não confere: 4 + √2 ≈ 5,41 cm é maior que o percurso de B (≈ 4,58 cm), então não pode ser a diferença entre os dois.",
-    "D": "Não confere: 4 + 2√2 ≈ 6,83 cm passa dos dois percursos (≈ 4,47 e ≈ 4,58 cm); nenhuma diferença entre eles chega a isso."
+    "A": "6 + √2 − √5 ≈ 5,18 cm é maior que o percurso inteiro da partícula B (√2 + √10 ≈ 4,58 cm); a diferença entre dois percursos não passa do maior deles.",
+    "B": "Quem leva a partícula B pelas arestas depois de N: √2 de P a N, mais √2 de N até o vértice de cima, mais 2 cm de aresta até Q, dá 2 + 2√2 ≈ 4,83 cm, e |2 + 2√2 − 2√5| ≈ 0,36. Mas da face de cima até Q o caminho mais curto corta a lateral em reta: √10 ≈ 3,16 cm, menos que √2 + 2 ≈ 3,41 cm.",
+    "C": "4 + √2 ≈ 5,41 cm é maior que o percurso inteiro da partícula B (≈ 4,58 cm); a diferença entre dois percursos não passa do maior deles.",
+    "D": "4 + 2√2 ≈ 6,83 cm passa dos dois percursos (≈ 4,47 cm e ≈ 4,58 cm); a diferença entre eles não chega a isso."
    },
-   "armadilha": "Andar pelas arestas: na superfície, o caminho mais curto corta as faces em diagonal, e só aparece abrindo as faces num plano.",
+   "armadilha": "Levar a partícula B pelas arestas depois de N (√2 até o vértice de cima, mais 2 cm de aresta até Q) dá 2 + 2√2 e leva à alternativa B. Na superfície, o caminho mais curto corta as faces em linha reta, e só aparece abrindo as faces num plano.",
    "alerta": "",
    "essencial": {
     "pede": "A diferença entre o caminho mais curto de P a Q e o caminho P → N → Q, na superfície do cubo.",
@@ -380,19 +384,19 @@
   ],
   "quadro": [
    {
-    "linha": "√(2² + 4²) = √20 = 2√5",
-    "nota": "percurso de A"
+    "linha": "d = √(2² + 4²) → d = √20 → d = 2√5 ≈ 4,47 cm",
+    "nota": "percurso da partícula A"
    },
    {
-    "linha": "(2√2)/2 = √2",
+    "linha": "√(2² + 2²) = √8 = 2√2 | (2√2)/2 = √2 ≈ 1,41 cm",
     "nota": "P até N"
    },
    {
-    "linha": "√(3² + 1²) = √10",
+    "linha": "√((1 + 2)² + 1²) = √10 ≈ 3,16 cm",
     "nota": "N até Q, na planificação"
    },
    {
-    "linha": "√2 + √10 − 2√5 ≈ 0,10",
+    "linha": "(√2 + √10) − 2√5 ≈ 4,576 − 4,472 ≈ 0,10 cm",
     "nota": "diferença"
    }
   ],
@@ -411,7 +415,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2c9c0c8d": {
   "n": "50",
@@ -546,8 +553,8 @@
    "antes": {
     "texto": "Setor e triângulo têm os mesmos dois lados: os raios CP e CQ, com o ângulo α entre eles. O raio r aparece ao quadrado nas duas áreas e some na razão; o que importa é o ângulo.",
     "formulas": [
-     "setor = (α · r²)/2, com α em radianos",
-     "triângulo = (r · r · sen α)/2"
+     "setor = (α × r²)/2, com α em radianos",
+     "triângulo = (r × r × sen α)/2"
     ],
     "simbolos": [
      [
@@ -568,76 +575,72 @@
    "passos": [
     {
      "faz": "Área do setor",
-     "conta": "setor = (α · r²)/2 = ((π/3) · r²)/2 = (π · r²)/6",
-     "porque": "Com o ângulo em radianos, o setor é α/(2π) do círculo πr², o que dá αr²/2.",
+     "conta": "setor = (α × r²)/2 = ((π/3) × r²)/2 = (π × r²)/6",
+     "porque": "CP e CQ são raios, de medida r, e o enunciado dá α = π/3 radianos. Radiano é outra unidade de ângulo: a volta inteira vale 2π radianos (360°), então π/3 = 180°/3 = 60°. O setor é a fração α/(2π) do círculo de área π × r², o que dá (α × r²)/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Área do triângulo",
-     "conta": "triângulo = (r · r · sen(π/3))/2 = (r² · (√3)/2)/2 = (√3 · r²)/4",
-     "porque": "Dois lados (os raios) e o ângulo entre eles: área = (1/2) · lado · lado · seno do ângulo. sen 60° = √3/2.",
+     "conta": "triângulo = (r × r × sen(π/3))/2 = (r² × (√3/2))/2 = (√3 × r²)/4",
+     "porque": "Com base CQ = r, a altura que sai de P mede r × sen α (seno = cateto oposto/hipotenusa no triângulo retângulo da altura). Área = base × altura/2 = (r × r × sen α)/2, e sen 60° = √3/2 (ângulo notável).",
      "tipo": "calcular"
     },
     {
      "faz": "Divida as áreas",
-     "conta": "((π · r²)/6) ÷ ((√3 · r²)/4) = (π/6) · (4/(√3)) = (4π)/(6√3) = (2π)/(3√3)",
+     "conta": "((π × r²)/6)/((√3 × r²)/4) = (π/6) × (4/√3) = (4π)/(6√3) = (2π)/(3√3)",
      "porque": "O r² de cima cancela com o de baixo; dividir por uma fração é multiplicar pela inversa.",
      "tipo": "calcular"
     },
     {
      "faz": "Racionalize",
-     "conta": "(2π)/(3√3) · (√3)/(√3) = (2π√3)/9",
-     "porque": "Multiplicar em cima e embaixo por √3 tira a raiz do denominador: 3√3 · √3 = 9.",
+     "conta": "(2π)/(3√3) × (√3/√3) = (2π√3)/9",
+     "porque": "Multiplicar em cima e embaixo por √3 tira a raiz do denominador: 3√3 × √3 = 3 × 3 = 9.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque a letra",
-     "conta": "(2π√3)/9 → alternativa C",
-     "porque": "É a forma racionalizada que aparece nas alternativas.",
+     "conta": "",
+     "porque": "A razão entre a área do setor e a do triângulo é (2π√3)/9: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — (2π√3)/9",
    "checagem": "Ordem de grandeza: (2π√3)/9 ≈ 1,21. O setor contém o triângulo e ainda o pedaço curvo entre a corda PQ e o arco, então a razão tem de ser um pouco maior que 1. Confere.",
    "erradas": {
-    "A": "Você acerta as áreas e chega a 2π/(3√3). Ao tirar a raiz de baixo, multiplica 3√3 por √3 e escreve 6. O certo é 3 · 3 = 9. Com 6, sai π√3/3.",
-    "B": "(2π)/3 sai de usar sen 30° = 1/2 no lugar de sen 60°: (π/6) ÷ (1/4) = (2π)/3.",
+    "A": "Você acerta as áreas e chega a (2π)/(3√3). Ao tirar a raiz de baixo, multiplica 3√3 por √3 e escreve 6. O certo é 3 × 3 = 9. Com 6, sai (2π√3)/6 = (π√3)/3.",
+    "B": "(2π)/3 sai de usar sen 30° = 1/2 no lugar de sen 60°: o triângulo fica com (r² × 1/2)/2 = r²/4, e (π/6)/(1/4) = (π/6) × 4 = (2π)/3.",
     "D": "(π√3)/6 ≈ 0,91 não confere: é menor que 1, mas o setor contém o triângulo e tem de ser maior.",
-    "E": "(4π√3)/9 sai de esquecer o 1/2 do setor: (π/3) ÷ (√3/4) = (4π)/(3√3) = (4π√3)/9."
+    "E": "(4π√3)/9 sai de esquecer o 1/2 da área do setor: (π/3)/(√3/4) = (π/3) × (4/√3) = (4π)/(3√3) = (4π√3)/9."
    },
-   "armadilha": "Esquecer o 1/2 da área do setor (ou trocar sen 60° por sen 30°) leva direto a uma alternativa errada.",
+   "armadilha": "Esquecer o 1/2 da área do setor e dividir (π/3) × r² por (√3/4) × r² dá (4π√3)/9 (alternativa E): a área do setor é (α × r²)/2, metade de α × r².",
    "alerta": "",
    "essencial": {
     "pede": "Área do setor PCQ dividida pela do triângulo PCQ.",
-    "chave": "(αr²/2) ÷ (r² sen α/2) = α/sen α = (π/3) ÷ ((√3)/2).",
+    "chave": "((α × r²)/2)/((r² × sen α)/2) = α/sen α = (π/3)/(√3/2)",
     "cuidado": "Ângulo em radianos no setor e sen 60° = (√3)/2 no triângulo."
    }
   },
   "caminhos": [
    {
     "nome": "atalho α/sen α",
-    "ideia": "Como os dois têm (1/2) · r², a razão é α ÷ sen α = (π/3) ÷ ((√3)/2) = (2π)/(3√3) = (2π√3)/9."
+    "ideia": "Como os dois têm (1/2) × r², a razão é α/sen α = (π/3)/(√3/2) = (2π)/(3√3) = (2π√3)/9."
    }
   ],
   "quadro": [
    {
-    "linha": "setor = ((π/3) · r²)/2 = (π · r²)/6",
-    "nota": "αr²/2"
+    "linha": "setor = (α × r²)/2 = ((π/3) × r²)/2 = (π × r²)/6",
+    "nota": "setor: fração α/(2π) do círculo"
    },
    {
-    "linha": "triângulo = (r² · sen 60°)/2 = (√3 · r²)/4",
-    "nota": "(1/2) · r · r · sen α"
+    "linha": "triângulo = (r × r × sen(π/3))/2 = (r² × (√3/2))/2 = (√3 × r²)/4",
+    "nota": "base × altura/2"
    },
    {
-    "linha": "((π r²)/6) ÷ ((√3 r²)/4) = (π/6) · (4/(√3))",
+    "linha": "((π × r²)/6)/((√3 × r²)/4) = (π/6) × (4/√3) = (4π)/(6√3) = (2π)/(3√3)",
     "nota": "r² cancela; inverte e multiplica"
    },
    {
-    "linha": "(4π)/(6√3) = (2π)/(3√3)",
-    "nota": "simplifica por 2"
-   },
-   {
-    "linha": "(2π)/(3√3) · (√3)/(√3) = (2π√3)/9",
+    "linha": "(2π)/(3√3) × (√3/√3) = (2π√3)/9",
     "nota": "racionaliza"
    }
   ],
@@ -656,6 +659,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-pend-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

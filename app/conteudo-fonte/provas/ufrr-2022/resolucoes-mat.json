@@ -318,38 +318,38 @@
    "passos": [
     {
      "faz": "Substitua os dados",
-     "conta": "16 = 2 · e^(0,25(t − 1))",
-     "porque": "I(t) = 16, I₁ = 2 e r = 0,25.",
+     "conta": "2 × e^(0,25(t − 1)) = 16",
+     "porque": "O pedido é o dia t em que I(t) = 16. Do enunciado: I₁ = 2 (infectados no 1.º dia) e r = 0,25.",
      "tipo": "localizar"
     },
     {
      "faz": "Isole a potência de e",
-     "conta": "2 · e^(0,25(t − 1)) = 16 → e^(0,25(t − 1)) = 16/2 = 8",
+     "conta": "e^(0,25(t − 1)) = 16/2 = 8",
      "porque": "O 2 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o logaritmo natural",
      "conta": "0,25(t − 1) = ln 8 = 2,25 → t − 1 = 2,25/0,25 = 9",
-     "porque": "e^a = 8 quer dizer a = ln 8; o 0,25 que multiplica passa dividindo.",
+     "porque": "ln é o logaritmo na base e, o log_e do enunciado: ln 8 é o expoente a que se eleva e para dar 8. Se e elevado a 0,25(t − 1) dá 8, esse expoente é ln 8 = 2,25. Depois, o 0,25 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o dia",
-     "conta": "t − 1 = 9 → t = 9 + 1 = 10 → 10.º dia",
-     "porque": "O 1 atravessa o igual trocando de sinal.",
+     "conta": "t = 9 + 1 = 10",
+     "porque": "O 1 atravessa o igual trocando de sinal: 10.º dia, a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 10.º dia de infecção",
    "checagem": "Por dobras: e^(0,25(t − 1)) = 8 = 2³. Se ln 8 = 2,25, então ln 2 = 0,75 e o número dobra a cada 0,75/0,25 = 3 dias. De 2 para 16 são 3 dobras: 9 dias depois do dia 1, ou seja, dia 10.",
    "erradas": {
-    "A": "7.º dia não confere: com ln 8 = 2,25, o número dobra a cada 3 dias; do dia 1 ao 7 são 6 dias, 2 dobras: 2 → 8 infectados, não 16.",
-    "B": "8.º dia não confere: do dia 1 ao 8 são 7 dias, pouco mais de 2 dobras (7/3): cerca de 10 infectados, ainda menos que 16.",
+    "A": "7.º dia sai de contar só duas das três dobras de 2 até 16 (2 → 4 → 8 → 16). Cada dobra leva 3 dias (2,25/3 = 0,75 no expoente, e 0,75/0,25 = 3): duas dobras são 6 dias, dia 1 + 6 = 7, com só 8 infectados.",
+    "B": "8.º dia sai de errar o sinal ao passar o 1: de t − 1 = 9, quem escreve t = 9 − 1 chega a 8. O 1 que subtrai passa somando: t = 9 + 1 = 10. No 8.º dia ainda são cerca de 10 infectados.",
     "C": "9.º dia sai de usar t em vez de t − 1: 0,25t = 2,25 → t = 9.",
-    "E": "11.º dia não confere: do dia 1 ao 11 são 10 dias, mais de 3 dobras (10/3): cerca de 20 infectados, já acima de 16."
+    "E": "11.º dia não confere: aí já passaram 10 dias, e 0,25 × 10 = 2,5 é maior que ln 8 = 2,25, então já há mais de 16 infectados (cerca de 20). O engano mais perto é somar o 1 de novo depois de achar t = 10."
    },
-   "armadilha": "Esquecer o '− 1' do expoente (o 1.º dia é t = 1) e responder 9.",
+   "armadilha": "Esquecer o − 1 do expoente (o 1.º dia é t = 1) dá 0,25t = 2,25 e t = 9, a alternativa C. Com o − 1, t − 1 = 9 e o dia é o 10.º.",
    "alerta": "",
    "essencial": {
     "pede": "O dia em que havia 16 infectados.",
@@ -365,36 +365,24 @@
   ],
   "quadro": [
    {
-    "linha": "2 · e^(0,25(t − 1)) = 16",
+    "linha": "2 × e^(0,25(t − 1)) = 16",
     "nota": "modelo com os dados"
    },
    {
-    "linha": "e^(0,25(t − 1)) = 16/2",
+    "linha": "e^(0,25(t − 1)) = 16/2 = 8",
     "nota": "o 2 vai dividindo"
    },
    {
-    "linha": "e^(0,25(t − 1)) = 8",
-    "nota": "divide"
+    "linha": "0,25(t − 1) = ln 8 = 2,25",
+    "nota": "ln 8 = 2,25 (dado)"
    },
    {
-    "linha": "0,25(t − 1) = 2,25",
-    "nota": "ln 8 = 2,25"
-   },
-   {
-    "linha": "t − 1 = 2,25/0,25",
+    "linha": "t − 1 = 2,25/0,25 = 9",
     "nota": "o 0,25 vai dividindo"
    },
    {
-    "linha": "t − 1 = 9",
-    "nota": "divide"
-   },
-   {
-    "linha": "t = 9 + 1",
-    "nota": "o 1 troca de lado e de sinal"
-   },
-   {
-    "linha": "t = 10",
-    "nota": "10.º dia"
+    "linha": "t = 9 + 1 = 10",
+    "nota": "o 1 troca de lado e de sinal; 10.º dia"
    }
   ],
   "visual": null,
@@ -407,7 +395,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf56cf876": {
   "n": "17",
@@ -420,9 +411,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Complete o quadrado em y para achar o centro da circunferência: ele é o foco da parábola. Com vértice (0, 0) e foco (0, f) no eixo y, a parábola é x² = 4f·y, em que f é a distância do vértice ao foco.",
+    "texto": "Complete o quadrado em y para achar o centro da circunferência: ele é o foco da parábola. Com vértice (0, 0) e foco (0, f) no eixo y, a parábola é x² = 4f × y, em que f é a distância do vértice ao foco.",
     "formulas": [
-     "vértice (0, 0) e foco (0, f): x² = 4f·y"
+     "vértice (0, 0) e foco (0, f): x² = 4f × y"
     ],
     "simbolos": [
      [
@@ -435,38 +426,32 @@
    "passos": [
     {
      "faz": "Ache o centro da circunferência",
-     "conta": "x² + y² − 4y = 0 → x² + (y − 2)² = 4",
-     "porque": "Somando 4 dos dois lados: centro (0, 2), raio 2.",
+     "conta": "x² + y² − 4y = 0 → x² + y² − 4y + 4 = 4 → x² + (y − 2)² = 4",
+     "porque": "Para completar o quadrado de y² − 4y soma-se (4/2)² = 4 dos dois lados: y² − 4y + 4 = (y − 2)². A circunferência (x − h)² + (y − k)² = r² tem centro (h, k): centro (0, 2), raio 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Tome o foco e a distância ao vértice",
-     "conta": "foco (0, 2) | vértice (0, 0) → f = 2",
-     "porque": "O foco está no eixo y, acima do vértice: a parábola abre para cima, com eixo vertical.",
+     "conta": "foco (0, 2) | vértice (0, 0) | f = 2 − 0 = 2",
+     "porque": "O foco é o centro da circunferência, como diz o enunciado; o vértice (o ponto da parábola mais perto do foco) é a origem. f é a distância entre eles. O foco está acima do vértice: a parábola abre para cima.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a equação",
-     "conta": "x² = 4f·y → x² = 4·2·y = 8y",
-     "porque": "Parábola de vértice na origem e foco (0, f).",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "x² = 8y → alternativa E",
-     "porque": "É a equação da alternativa E.",
+     "conta": "x² = 4f × y → x² = 4 × 2 × y → x² = 8y",
+     "porque": "Todo ponto da parábola fica à mesma distância do foco (0, f) e da diretriz, a reta y = −f; dessa igualdade sai x² = 4f × y. Com f = 2: x² = 8y, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — x² = 8y",
-   "checagem": "A diretriz é y = −2. O ponto (4, 2) está na parábola (16 = 8·2) e dista 2 − (−2) = 4 da diretriz e √(4² + 0²) = 4 do foco (0, 2): iguais, como exige a definição.",
+   "checagem": "A diretriz é y = −2. O ponto (4, 2) está na parábola (16 = 8 × 2) e dista 2 − (−2) = 4 da diretriz e √(4² + 0²) = 4 do foco (0, 2): iguais, como exige a definição.",
    "erradas": {
-    "A": "x² = 4y sai de usar x² = 2p·y com p = 2 (vértice–foco); nessa fórmula p é a distância do foco à diretriz, 4, o que dá 8y. x² = 4y tem foco (0, 1).",
+    "A": "x² = 4y sai de usar x² = 2p × y com p = 2 (vértice–foco); nessa fórmula p é a distância do foco à diretriz, 4, o que dá 8y. x² = 4y tem foco (0, 1).",
     "B": "y² = 8x tem o f certo, mas o foco em (2, 0), no eixo x; o foco é (0, 2).",
     "C": "x² = 16y sai de usar 4p com p = 4 (distância foco–diretriz) no lugar de f = 2; o foco seria (0, 4).",
-    "D": "y² = 4x não confere: tem foco (1, 0), no eixo x e a distância 1 do vértice."
+    "D": "y² = 4x junta dois enganos: o coeficiente 4 da alternativa A (em vez de 8) e o eixo trocado (y² em vez de x²). Tem foco (1, 0), no eixo x; o foco é (0, 2)."
    },
-   "armadilha": "Na fórmula x² = 4f·y, f é a distância do vértice ao foco (2), não a do foco à diretriz (4).",
+   "armadilha": "Na fórmula x² = 4f × y, f é a distância do vértice ao foco (2), não a do foco à diretriz (4): usar 4 dá x² = 16y, a alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "A equação da parábola de vértice (0, 0) cujo foco é o centro de x² + y² − 4y = 0.",
@@ -482,15 +467,15 @@
   ],
   "quadro": [
    {
-    "linha": "x² + (y − 2)² = 4",
+    "linha": "x² + y² − 4y = 0 → x² + y² − 4y + 4 = 4 → x² + (y − 2)² = 4",
     "nota": "centro (0, 2) = foco"
    },
    {
-    "linha": "f = 2",
+    "linha": "foco (0, 2) | vértice (0, 0) | f = 2 − 0 = 2",
     "nota": "distância do vértice ao foco"
    },
    {
-    "linha": "x² = 4·2·y = 8y",
+    "linha": "x² = 4f × y → x² = 4 × 2 × y → x² = 8y",
     "nota": "parábola de eixo vertical"
    }
   ],
@@ -504,7 +489,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7cc48e4b": {
   "n": "10",
@@ -561,20 +549,20 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "104 mil habitantes → alternativa A",
-     "porque": "É a população imunizada apenas contra a COVID-19.",
+     "conta": "",
+     "porque": "104 mil é a população imunizada apenas contra a COVID-19: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 104 mil habitantes",
    "checagem": "Some as quatro regiões: só COVID 16%, as duas 29%, só H1N1 64% − 29% = 35% e nenhuma 20%. 16 + 29 + 35 + 20 = 100%: fecha a população inteira.",
    "erradas": {
-    "B": "286 mil não confere: é 44% de 650 mil; com 44% só de COVID-19, as duas seriam 45% − 44% = 1%, só H1N1 63%, e 44 + 1 + 63 + 20 = 128%, mais que a população.",
+    "B": "286 mil sai de tirar dos 64% da H1N1 os 20% que não tomaram nenhuma: 64% − 20% = 44%, e 0,44 × 650 mil = 286 mil. Mas os 20% de fora não estão dentro dos 64%; o certo é tirar dos 45% da COVID-19 a interseção de 29%.",
     "C": "130 mil sai de usar os 20% que não tomaram nenhuma: 0,20 × 650 mil = 130 mil. Esse é o grupo de fora, não o da COVID-19.",
     "D": "234 mil sai de 100% − 64% = 36%, quem não tomou a da H1N1: 0,36 × 650 mil = 234 mil. Faltou tirar os 20% que não tomaram nenhuma.",
     "E": "416 mil sai de usar os 64% da H1N1: 0,64 × 650 mil = 416 mil. A pergunta é sobre a vacina da COVID-19."
    },
-   "armadilha": "Os 45% da COVID-19 incluem quem também tomou a da H1N1; \"apenas\" exige tirar a interseção.",
+   "armadilha": "\"Apenas COVID-19\" é quem tomou a da COVID e não a da H1N1: os 36% sem H1N1 ainda incluem os 20% que não tomaram nenhuma; parar aí dá 0,36 × 650 mil = 234 mil (alternativa D).",
    "alerta": "",
    "essencial": {
     "pede": "A população imunizada só com a vacina da COVID-19.",
@@ -616,7 +604,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa2bed03b": {
   "n": "16",
@@ -631,7 +622,7 @@
    "antes": {
     "texto": "1/2 + (√3/2)i tem módulo 1 e ângulo 60°. Elevar à 15ª potência é multiplicar o ângulo por 15 e descontar as voltas completas.",
     "formulas": [
-     "(cos θ + i·sen θ)^n = cos(nθ) + i·sen(nθ)"
+     "(cos θ + i sen θ)^n = cos(nθ) + i sen(nθ)"
     ],
     "simbolos": [
      [
@@ -648,32 +639,32 @@
    "passos": [
     {
      "faz": "Ache módulo e ângulo",
-     "conta": "|u| = √(1/4 + 3/4) = 1 | cos θ = 1/2, sen θ = √3/2 → θ = 60°",
-     "porque": "É o ponto do círculo unitário a 60°.",
+     "conta": "|u| = √((1/2)² + (√3/2)²) = √(1/4 + 3/4) = 1 | cos θ = 1/2 | sen θ = √3/2 | θ = 60°",
+     "porque": "Chame u = 1/2 + (√3/2)i. O módulo √(a² + b²) é a distância até a origem; o ângulo θ com o eixo real tem cos θ = a/|u| e sen θ = b/|u|. Cosseno 1/2 e seno √3/2 são os de 60°.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique o ângulo por 15",
-     "conta": "15 · 60° = 900° → 900° − 2·360° = 180°",
-     "porque": "Cada 360° é uma volta inteira e pode ser descontada.",
+     "conta": "15 × 60° = 900° | 900° − 2 × 360° = 180°",
+     "porque": "Fórmula de De Moivre: elevar cos θ + i sen θ à potência 15 multiplica o ângulo por 15, e o módulo 1 continua 1. Cada 360° é uma volta inteira e pode ser descontada.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia o ponto de 180°",
-     "conta": "cos 180° + i·sen 180° = −1 + 0i = −1",
-     "porque": "180° é o ponto (−1, 0). Alternativa E.",
+     "conta": "cos 180° + i sen 180° = −1 + 0i = −1",
+     "porque": "O ângulo de 180° é o ponto (−1, 0): cos 180° = −1 e sen 180° = 0. Alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — −1",
-   "checagem": "Pelo cubo: u³ = cos 180° + i·sen 180° = −1, e u^15 = (u³)^5 = (−1)^5 = −1.",
+   "checagem": "Pelo cubo: u³ = cos 180° + i sen 180° = −1, e u^15 = (u³)^5 = (−1)^5 = −1.",
    "erradas": {
-    "B": "1 sai de achar que u³ = 1 (como a raiz cúbica da unidade de 120°); aqui u³ = −1, e (−1)^5 = −1.",
+    "B": "Sai de achar que u³ = 1, como na raiz cúbica da unidade de 120°: (u³)^5 = 1. Aqui u³ tem ângulo 3 × 60° = 180°, u³ = −1, e (−1)^5 = −1.",
     "A": "i não confere: precisaria de ângulo 90°, mas 900° cai em 180°.",
     "C": "−i não confere: precisaria de ângulo 270°, mas 900° cai em 180°.",
     "D": "1 − i não confere: tem módulo √2, e toda potência de u tem módulo 1."
    },
-   "armadilha": "Confundir u (60°) com a raiz cúbica da unidade (120°), cujo cubo é 1.",
+   "armadilha": "Confundir u (60°) com a raiz cúbica da unidade de 120°, cujo cubo é 1: quem acha u³ = 1 faz u^15 = (u³)^5 = 1 e marca a alternativa B. Aqui u³ = −1.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de (1/2 + (√3/2)i)^15.",
@@ -689,19 +680,15 @@
   ],
   "quadro": [
    {
-    "linha": "u = cos 60° + i·sen 60°",
+    "linha": "|u| = √((1/2)² + (√3/2)²) = √(1/4 + 3/4) = 1 | cos θ = 1/2 | sen θ = √3/2 | θ = 60°",
     "nota": "forma trigonométrica"
    },
    {
-    "linha": "u^15 → ângulo 15 · 60° = 900°",
-    "nota": "De Moivre"
+    "linha": "15 × 60° = 900° | 900° − 2 × 360° = 180°",
+    "nota": "De Moivre e voltas"
    },
    {
-    "linha": "900° − 720° = 180°",
-    "nota": "tirar duas voltas"
-   },
-   {
-    "linha": "cos 180° + i·sen 180° = −1",
+    "linha": "cos 180° + i sen 180° = −1 + 0i = −1",
     "nota": "ler o ponto"
    }
   ],
@@ -715,7 +702,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4196ada5": {
   "n": "15",
@@ -754,31 +744,31 @@
     {
      "faz": "Reescreva a soma das quartas potências",
      "conta": "sen⁴ x + cos⁴ x = (sen² x + cos² x)² − 2 sen² x cos² x → 1 − 2 sen² x cos² x",
-     "porque": "O quadrado da soma tem o termo do meio 2 sen² x cos² x; tirando-o, sobram só as quartas potências. E sen² x + cos² x vale 1.",
+     "porque": "O quadrado da soma tem o termo do meio 2 sen² x cos² x; tirando-o, sobram só as quartas potências. E sen² x + cos² x = 1 (relação fundamental, vale para todo arco).",
      "tipo": "calcular"
     },
     {
      "faz": "Troque o produto pelo arco duplo",
      "conta": "2 sen² x cos² x = ((2 sen x cos x)²)/2 → (sen² 2x)/2",
-     "porque": "2 sen x cos x é sen 2x; elevando ao quadrado aparece 4 sen² x cos² x, por isso se divide por 2.",
+     "porque": "Pela fórmula do arco duplo, 2 sen x cos x = sen 2x; elevando ao quadrado aparece 4 sen² x cos² x, por isso se divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva para sen 2x",
      "conta": "1 − (sen² 2x)/2 = 7/8 → sen² 2x = 1/4 → sen 2x = ±1/2",
-     "porque": "O 1 passa subtraindo (1 − 7/8 = 1/8), o 2 do denominador passa multiplicando (2 · 1/8 = 1/4) e a raiz quadrada dá os dois sinais.",
+     "porque": "O 1 passa subtraindo (1 − 7/8 = 1/8), o 2 do denominador passa multiplicando (2 × 1/8 = 1/4) e a raiz quadrada dá os dois sinais.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache 2x em [0, 2π]",
      "conta": "sen 2x = 1/2 → 2x = π/6 ou 5π/6 | sen 2x = −1/2 → 2x = 7π/6 ou 11π/6",
-     "porque": "Como x está em [0, π], o arco 2x percorre uma volta inteira, e cada valor de seno aparece duas vezes nela.",
+     "porque": "sen(π/6) = 1/2 (valor notável de 30°). No ciclo, o seno é a altura do ponto: a altura 1/2 aparece em π/6 e em π − π/6 = 5π/6, e a altura −1/2 em π + π/6 = 7π/6 e em 2π − π/6 = 11π/6. Como x está em [0, π], o arco 2x percorre uma volta inteira, [0, 2π].",
      "tipo": "calcular"
     },
     {
      "faz": "Divida por 2 e marque a alternativa",
-     "conta": "x = π/12, 5π/12, 7π/12, 11π/12 → alternativa D",
-     "porque": "Os quatro valores de x estão entre 0 e π, então todos entram no conjunto solução.",
+     "conta": "2x = π/6 → x = π/12 | 2x = 5π/6 → x = 5π/12 | 2x = 7π/6 → x = 7π/12 | 2x = 11π/6 → x = 11π/12",
+     "porque": "O 2 que multiplica x passa dividindo. Os quatro valores estão entre 0 e π, então todos entram no conjunto solução: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -786,11 +776,11 @@
    "checagem": "Teste x = π/12 direto: sen(π/12) ≈ 0,2588 e cos(π/12) ≈ 0,9659; as quartas potências são ≈ 0,0045 e ≈ 0,8705, que somam ≈ 0,875 = 7/8. Pela simetria x ↔ π/2 − x (troca seno e cosseno) e x ↔ π − x (só muda sinais), os outros três também valem.",
    "erradas": {
     "A": "{π/6, 5π/6, 7π/6, 11π/6} sai de parar nos valores de 2x e esquecer de dividir por 2. Além disso, 7π/6 e 11π/6 passam de π e nem estão no intervalo.",
-    "B": "{5π/12, 7π/12, 11π/12} não confere: falta π/12, que está em [0, π] e satisfaz a equação, pois sen(2 · π/12) = sen(π/6) = 1/2.",
+    "B": "{5π/12, 7π/12, 11π/12} não confere: falta π/12, que está em [0, π] e satisfaz a equação, pois sen(2 × π/12) = sen(π/6) = 1/2.",
     "C": "{π/12, 5π/12} sai de tomar só sen 2x = +1/2 e esquecer a raiz negativa sen 2x = −1/2, que dá 7π/12 e 11π/12.",
     "E": "{π/6, 5π/6} sai de usar só sen 2x = +1/2 e não dividir por 2. Teste: em x = π/6, sen⁴ x + cos⁴ x = 1/16 + 9/16 = 5/8, não 7/8."
    },
-   "armadilha": "De sen² 2x = 1/4 saem dois sinais, e com x em [0, π] o arco 2x dá uma volta inteira: são quatro soluções, não duas.",
+   "armadilha": "De sen² 2x = 1/4 saem dois sinais, sen 2x = 1/2 e sen 2x = −1/2. Quem toma só o sinal positivo fica com {π/12, 5π/12}, alternativa C; com x em [0, π], 2x dá uma volta inteira e são quatro soluções.",
    "alerta": "",
    "essencial": {
     "pede": "Os valores de x em [0, π] com sen⁴ x + cos⁴ x = 7/8.",
@@ -806,7 +796,7 @@
   ],
   "quadro": [
    {
-    "linha": "sen⁴ x + cos⁴ x = 1 − 2 sen² x cos² x",
+    "linha": "1 − 2 sen² x cos² x",
     "nota": "quadrado da soma menos o termo do meio"
    },
    {
@@ -814,16 +804,16 @@
     "nota": "2 sen x cos x = sen 2x"
    },
    {
-    "linha": "sen² 2x = 2 · (1 − 7/8) = 1/4",
+    "linha": "sen² 2x = 1/4",
     "nota": "isolar sen² 2x"
    },
    {
-    "linha": "sen 2x = ±1/2 → 2x = π/6, 5π/6, 7π/6, 11π/6",
+    "linha": "2x = 7π/6 ou 11π/6",
     "nota": "dois sinais, uma volta inteira"
    },
    {
-    "linha": "x = π/12, 5π/12, 7π/12, 11π/12",
-    "nota": "dividir por 2: alternativa D"
+    "linha": "x = 11π/12",
+    "nota": "dividir por 2"
    }
   ],
   "visual": null,
@@ -836,6 +826,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

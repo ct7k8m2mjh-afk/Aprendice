@@ -27,25 +27,25 @@
     {
      "faz": "Escreva as parcelas",
      "conta": "p, 2p, 4p, …, 512p",
-     "porque": "De trás para a frente, cada uma é o dobro da seguinte.",
+     "porque": "Chame de p a décima (última) parcela. Cada parcela é 50% menor que a anterior, isto é, a metade dela; de trás para a frente, cada uma é o dobro da seguinte: p, 2p, 4p, … até a primeira, 2⁹ × p = 512p.",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "1 + 2 + 4 + … + 512 = 1.023",
-     "porque": "Soma das dez potências de 2, de 2⁰ a 2⁹: 2¹⁰ − 1.",
+     "conta": "1 + 2 + 4 + … + 512 = (2¹⁰ − 1)/(2 − 1) = 1.023",
+     "porque": "São os dez números que multiplicam p, uma PG (progressão geométrica) de razão 2. Soma de PG: Sₙ = a₁ × (qⁿ − 1)/(q − 1), com a₁ = 1, q = 2 e n = 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale ao preço",
-     "conta": "1.023p = 2.046 → p = 2",
-     "porque": "As dez parcelas somam o valor da televisão.",
+     "conta": "1.023 × p = 2.046 → p = 2.046/1.023 = 2",
+     "porque": "As dez parcelas somam o valor da televisão; o 1.023 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "2,00",
-     "porque": "É a alternativa C.",
+     "conta": "",
+     "porque": "A décima parcela vale R$ 2,00, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -54,9 +54,9 @@
    "erradas": {
     "A": "4,00 é a nona parcela, a penúltima.",
     "B": "10,23 não confere: com a última de 10,23, as dez parcelas somariam 1.023 × 10,23, mais de 10.000 reais.",
-    "D": "20,46 não confere: é 1% do preço; com a última de 20,46, as parcelas somariam 1.023 × 20,46, mais de 20.000 reais."
+    "D": "20,46 não confere: com a última de 20,46, as parcelas somariam 1.023 × 20,46, mais de 20.000 reais."
    },
-   "armadilha": "Dividir 2.046 por 10, como se as parcelas fossem iguais, ou parar na nona parcela.",
+   "armadilha": "Tomar a penúltima parcela, 2p = R$ 4,00, alternativa A, como a última. A décima e última é a menor de todas: p = R$ 2,00.",
    "alerta": "",
    "essencial": {
     "pede": "o valor da décima parcela",
@@ -72,15 +72,15 @@
   ],
   "quadro": [
    {
-    "linha": "p + 2p + 4p + … + 512p = 1.023p",
-    "nota": ""
+    "linha": "1 + 2 + 4 + … + 512 = (2¹⁰ − 1)/(2 − 1) = 1.023",
+    "nota": "soma da PG"
    },
    {
-    "linha": "1.023p = 2.046",
-    "nota": ""
+    "linha": "1.023 × p = 2.046",
+    "nota": "soma das parcelas"
    },
    {
-    "linha": "p = 2",
+    "linha": "p = 2.046/1.023 = 2",
     "nota": "reais"
    }
   ],
@@ -99,7 +99,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1f838026": {
   "n": "65",
@@ -258,36 +261,36 @@
     {
      "faz": "Calcule o que falta vender",
      "conta": "25% de 16 384 = 16 384/4 = 4096 = 2¹²",
-     "porque": "75% vendidos deixam 25%.",
+     "porque": "75% vendidos deixam 25% = 1/4 do total. 16 384 = 2¹⁴, e 2¹⁴/4 = 2¹⁴/2² = 2¹² = 4096 (na divisão de mesma base, subtraem-se os expoentes).",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale à parcela da fórmula",
      "conta": "2^(−(t − 14)) = 2¹² → −(t − 14) = 12",
-     "porque": "p(t) = 16 384 menos o que falta.",
+     "porque": "Os vendidos são o total menos a parcela, p(t) = 16 384 − 2^(−(t − 14)): essa parcela é o que falta vender. Com a mesma base 2, os expoentes são iguais.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "14 − t = 12 → t = 2 horas",
-     "porque": "Expoentes iguais.",
+     "conta": "14 − t = 12 → −t = 12 − 14 → −t = −2 → t = 2",
+     "porque": "−(t − 14) = −t + 14 = 14 − t: o menos na frente troca os sinais do parêntese. O 14 passa para a direita como −14; depois, multiplique por −1. t = 2 horas.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta e conclua",
-     "conta": "2 × 60 = 120 minutos → alternativa B",
-     "porque": "A pergunta pede minutos.",
+     "conta": "2 × 60 = 120",
+     "porque": "A pergunta pede minutos, e 1 hora = 60 minutos: 120 minutos, a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 120",
    "checagem": "De volta: p(2) = 16 384 − 2¹² = 16 384 − 4096 = 12 288, e 12 288/16 384 = 0,75.",
    "erradas": {
-    "A": "Quem marca A erra a potência da parte que falta vender. Faltam 25% de 16384, ou seja, 4096 = 2^12. Usar 2^13 = 8192 dá 14 − t = 13, t = 1 h = 60 min, com só 50% vendidos.",
-    "C": "23 não confere: é um tempo menor que 1 hora, e em t = 1 só 50% foram vendidos.",
-    "D": "Quem marca D faz a parte não vendida igual a 2^11 = 2048, que é 1/8 do total, e não 1/4. Sai 14 − t = 11, t = 3 h = 180 min, com 87,5% vendidos. Devem faltar 25%: 4096 = 2^12."
+    "A": "60 minutos é 1 hora, uma metade só: faltam 2^(14 − 1) = 2^13 = 8192, metade de 16 384, e só 50% foram vendidos. Para faltar 1/4 são duas metades, 2 horas = 120 minutos.",
+    "C": "23 minutos não confere: é menos de 1 hora, e em 1 hora só 50% foram vendidos (faltam 2^13 = 8192). O engano mais perto é misturar horas e minutos: t = 2 horas, 120 minutos.",
+    "D": "180 minutos não confere: em 3 horas faltam 2^(14 − 3) = 2^11 = 2048, 1/8 do total, e 87,5% já foram vendidos. O engano mais perto é contar uma metade a mais: 1/4 = 1/2 × 1/2 pede só 2 horas."
    },
-   "armadilha": "Deixar a resposta em horas (2) sem converter para minutos, ou igualar a parcela exponencial a 75% em vez de 25%.",
+   "armadilha": "Cada hora corta pela metade o que falta vender: em 1 hora (60 minutos, a alternativa A) só metade foi vendida; para faltar 1/4 são duas metades, 2 horas = 120 minutos.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo, em minutos, para vender 75% dos ingressos.",
@@ -319,12 +322,16 @@
     "nota": "tira o parêntese"
    },
    {
-    "linha": "t = 2 h",
-    "nota": "isola t"
+    "linha": "−t = 12 − 14",
+    "nota": "o 14 passa subtraindo"
    },
    {
-    "linha": "2 × 60 = 120 min",
-    "nota": "converte para minutos"
+    "linha": "t = 2",
+    "nota": "horas"
+   },
+   {
+    "linha": "2 × 60 = 120",
+    "nota": "minutos"
    }
   ],
   "visual": null,
@@ -337,7 +344,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa970570a": {
   "n": "69",
@@ -360,20 +370,26 @@
    "passos": [
     {
      "faz": "Inclinação de X",
-     "conta": "(2 − 0)/(7 − 3) = 1/2",
-     "porque": "Por A e C.",
+     "conta": "m_X = (2 − 0)/(7 − 3) → m_X = 2/4 → m_X = 1/2",
+     "porque": "A inclinação m (o coeficiente angular) é quanto y varia dividido por quanto x varia entre dois pontos da reta; a avenida X passa por A(3, 0) e C(7, 2), da figura.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Inclinação de Y",
+     "conta": "1/2 × m_Y = −1 → m_Y = −2",
+     "porque": "As avenidas são perpendiculares em C (ângulo reto na figura): o produto das inclinações é −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache B",
-     "conta": "m(Y) = −2: 0 − 2 = −2(x − 7) → x = 8 → B(8, 0)",
-     "porque": "Y passa por C.",
+     "conta": "0 − 2 = −2 × (x − 7) → x − 7 = 1 → x = 8",
+     "porque": "y − y₀ = m × (x − x₀) é a reta de inclinação m que passa pelo ponto (x₀, y₀): Y passa por C(7, 2) com m = −2. B está no eixo x, onde y = 0; dividindo os dois lados por −2, x − 7 = 1. Logo B = (8, 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Área",
-     "conta": "base 8 − 3 = 5 | altura 2 → 5 × 2/2 = 5 → alternativa B",
-     "porque": "Altura é a ordenada de C.",
+     "conta": "8 − 3 = 5 | (5 × 2)/2 = 5",
+     "porque": "A base AB fica no eixo x, de 3 a 8; a altura é o y de C, 2. Área do triângulo = (base × altura)/2. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -382,9 +398,9 @@
    "erradas": {
     "A": "8 sai de usar a base OB = 8, da origem até B, em vez de AB: 8 × 2/2 = 8.",
     "C": "16 sai de OB × altura sem dividir por 2: 8 × 2 = 16.",
-    "D": "10 sai de esquecer o ÷ 2: 5 × 2 = 10."
+    "D": "10 sai de esquecer de dividir por 2: 5 × 2 = 10."
    },
-   "armadilha": "Esquecer a metade na área do triângulo.",
+   "armadilha": "Esquecer de dividir por 2 na área do triângulo: 5 × 2 = 10, a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo ABC.",
@@ -400,15 +416,19 @@
   ],
   "quadro": [
    {
-    "linha": "m(X) = 1/2",
+    "linha": "m_X = (2 − 0)/(7 − 3) → m_X = 2/4 → m_X = 1/2",
     "nota": "X"
    },
    {
-    "linha": "m(Y) = −2 → B(8, 0)",
-    "nota": "B"
+    "linha": "1/2 × m_Y = −1 → m_Y = −2",
+    "nota": "Y perpendicular a X"
    },
    {
-    "linha": "5 × 2/2 = 5",
+    "linha": "x − 7 = 1 → x = 8",
+    "nota": "B no eixo x"
+   },
+   {
+    "linha": "(5 × 2)/2 = 5",
     "nota": "área"
    }
   ],
@@ -422,7 +442,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2fc00d30": {
   "n": "71",
@@ -444,31 +467,31 @@
    "passos": [
     {
      "faz": "Total",
-     "conta": "C(9, 3) = 84",
-     "porque": "Sem restrição.",
+     "conta": "C(9, 3) = (9 × 8 × 7)/(3 × 2 × 1) = 84",
+     "porque": "C(9, 3) é a combinação: quantas comissões de 3 se formam com 9 pessoas, sem ordem. 9 × 8 × 7 conta com ordem, e cada trio aparece em 3 × 2 × 1 = 6 ordens, por isso divide.",
      "tipo": "calcular"
     },
     {
      "faz": "Sem médico",
-     "conta": "C(6, 3) = 20",
-     "porque": "Só os 6 não médicos.",
+     "conta": "C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) = 20",
+     "porque": "Comissões sem nenhum médico: só com os 6 que não são médicos. Pelo menos um médico = todas − as sem médico.",
      "tipo": "calcular"
     },
     {
      "faz": "Com médico",
-     "conta": "84 − 20 = 64 = 8² → alternativa A",
-     "porque": "Quadrado perfeito.",
+     "conta": "84 − 20 = 64 = 8 × 8",
+     "porque": "64 = 8 × 8 é quadrado perfeito (quadrado de um inteiro): alternativa A. Não é múltiplo de 3 (6 + 4 = 10), não termina em 0 nem em 5 e não é primo (é par).",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — quadrado perfeito.",
    "checagem": "Contando direto pelo número de médicos: 1 médico, 3 × C(6, 2) = 45; 2 médicos, C(3, 2) × 6 = 18; 3 médicos, 1; 45 + 18 + 1 = 64.",
    "erradas": {
-    "B": "64 não é múltiplo de 3: 6 + 4 = 10.",
-    "C": "64 não é divisível por 5: termina em 4.",
+    "B": "84 é múltiplo de 3 (8 + 4 = 12): sai de C(9, 3) sem tirar as 20 comissões sem médico, ou de 3 × C(8, 2), que conta comissões repetidas. O certo é 84 − 20 = 64, e 6 + 4 = 10 não é múltiplo de 3.",
+    "C": "45 e 20 são divisíveis por 5: 45 são as comissões com exatamente 1 médico, 3 × C(6, 2) = 3 × 15, e 20 as sem médico. Faltam as com 2 ou 3 médicos: 45 + 18 + 1 = 64, que termina em 4.",
     "D": "64 = 2⁶ não é primo."
    },
-   "armadilha": "Contar 3 × C(8, 2) = 84 (um médico e mais dois quaisquer): conta comissões com 2 ou 3 médicos mais de uma vez.",
+   "armadilha": "Contar 3 × C(8, 2) = 84 (um médico e mais dois quaisquer) conta as comissões com 2 ou 3 médicos mais de uma vez; 84 é múltiplo de 3, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "A propriedade do número de comissões.",
@@ -484,15 +507,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(9, 3) = 84",
+    "linha": "C(9, 3) = (9 × 8 × 7)/(3 × 2 × 1) = 84",
     "nota": "Total"
    },
    {
-    "linha": "C(6, 3) = 20",
+    "linha": "C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) = 20",
     "nota": "Sem médico"
    },
    {
-    "linha": "84 − 20 = 64 = 8²",
+    "linha": "84 − 20 = 64 = 8 × 8",
     "nota": "Com médico"
    }
   ],
@@ -506,7 +529,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paef924ef": {
   "n": "67",
@@ -529,30 +555,30 @@
     {
      "faz": "União",
      "conta": "40 − 4 = 36",
-     "porque": "Pelo menos uma.",
+     "porque": "Dos 40 associados, 4 não praticam nenhuma das duas; os outros 36 praticam pelo menos uma.",
      "tipo": "calcular"
     },
     {
      "faz": "Interseção",
      "conta": "35 + 31 − 36 = 30",
-     "porque": "As duas.",
+     "porque": "Somando 35 + 31 = 66, quem pratica as duas entra nas duas parcelas e é contado duas vezes. Como só 36 praticam alguma, o que passa de 36 é exatamente quem pratica as duas.",
      "tipo": "calcular"
     },
     {
      "faz": "Probabilidade",
-     "conta": "30/40 = 0,75 → alternativa D",
-     "porque": "Sobre os 40.",
+     "conta": "30/40 = 0,75",
+     "porque": "Probabilidade é casos favoráveis sobre o total: os 30 que praticam as duas entre os 40 associados. Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 0,75",
    "checagem": "Monte o diagrama: só hidroginástica 35 − 30 = 5, só dança 31 − 30 = 1, as duas 30, nenhuma 4; 5 + 1 + 30 + 4 = 40.",
    "erradas": {
-    "A": "0,90 = 36/40 é a chance de praticar pelo menos uma.",
+    "A": "0,90 sai de 36/40: é a chance de praticar pelo menos uma atividade. A pergunta é praticar as duas: 30/40 = 0,75.",
     "B": "Quem marca B acha os 30 das duas atividades, mas responde o contrário: 40 − 30 = 10 não praticam as duas, e 10/40 = 0,25. A pergunta é quem pratica as duas: 30/40 = 0,75.",
     "C": "Quem marca C conta os 40 como praticantes: 35 + 31 − 40 = 26, e 26/40 = 0,65. Faltou tirar os 4 que não praticam nada. São 36 praticantes, e 35 + 31 − 36 = 30."
    },
-   "armadilha": "Responder a chance de pelo menos uma atividade (36/40).",
+   "armadilha": "Responder a chance de praticar pelo menos uma atividade, 36/40 = 0,90 (alternativa A), em vez da chance de praticar as duas.",
    "alerta": "",
    "essencial": {
     "pede": "P(pratica as duas).",
@@ -576,7 +602,7 @@
     "nota": "as duas"
    },
    {
-    "linha": "0,75",
+    "linha": "30/40 = 0,75",
     "nota": "probabilidade"
    }
   ],
@@ -590,7 +616,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P54a5d66d": {
   "n": "72",
@@ -605,7 +634,7 @@
     "texto": "O corte horizontal passa pelo centro: é um diâmetro. Um diâmetro perpendicular a uma corda divide essa corda ao meio, por isso o corte vertical tem 12 cm acima e 12 cm abaixo. Duas cordas que se cruzam dentro do círculo têm o produto das partes igual. Assim sai a parte que falta do diâmetro.",
     "formulas": [
      "cordas que se cruzam: a × b = c × d",
-     "raio = diâmetro ÷ 2"
+     "raio = diâmetro/2"
     ],
     "simbolos": [
      [
@@ -638,14 +667,14 @@
     },
     {
      "faz": "Some para ter o diâmetro",
-     "conta": "16 + 9 = 25 → raio = 25/2 cm",
+     "conta": "diâmetro = 16 + 9 = 25 | raio = 25/2 cm",
      "porque": "O corte horizontal inteiro é o diâmetro; o raio é a metade.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "raio = 25/2 cm → alternativa A",
-     "porque": "A pergunta é o raio, não o diâmetro.",
+     "conta": "",
+     "porque": "A pergunta é o raio, 25/2 cm, não o diâmetro: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -656,7 +685,7 @@
     "C": "10 sai de tomar a hipotenusa da peça como diâmetro: √(12² + 16²) = 20 e 20/2 = 10. O ângulo reto da peça não fica sobre o círculo, então ela não está num semicírculo.",
     "D": "Você achou os 9 cm que faltam no corte horizontal. Mas tomou como diâmetro o lado inclinado da peça menor, 15 cm, e dividiu por 2. Esse lado é só uma corda. O diâmetro é o corte horizontal inteiro: 16 + 9 = 25."
    },
-   "armadilha": "O lado de 12 cm da peça pequena é a mesma metade da corda vertical; a parte desconhecida do diâmetro não é 12, sai do produto das cordas.",
+   "armadilha": "Achar que a parte que falta do corte horizontal também mede 12, como no corte vertical: diâmetro 16 + 12 = 28 e raio 14, alternativa B. Pelas cordas, 12 × 12 = 16 × x dá x = 9, diâmetro 25 e raio 25/2.",
    "alerta": "",
    "essencial": {
     "pede": "O raio do círculo de madeira.",
@@ -676,7 +705,7 @@
     "nota": "produto das partes das cordas"
    },
    {
-    "linha": "144 = 16x → x = 9",
+    "linha": "x = 144/16 = 9 cm",
     "nota": "o 16 passa dividindo"
    },
    {
@@ -684,7 +713,7 @@
     "nota": "corte horizontal inteiro"
    },
    {
-    "linha": "raio = 25/2",
+    "linha": "raio = 25/2 cm",
     "nota": "metade do diâmetro"
    }
   ],
@@ -698,7 +727,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P024764c9": {
   "n": "68",
@@ -713,7 +745,7 @@
     "texto": "Primeiro escreva 103 em binário e conte quantos 1 e quantos 0 aparecem. Depois, como no exemplo do enunciado (0111 conta), vale qualquer ordem dos algarismos, inclusive com 0 na frente. Algarismos iguais trocados entre si não geram número novo: é permutação com repetição.",
     "formulas": [
      "103 = soma de potências de 2",
-     "permutação com repetição = n!/(a! · b!)"
+     "permutação com repetição = n!/(a! × b!)"
     ],
     "simbolos": [
      [
@@ -722,7 +754,7 @@
      ],
      [
       "n!",
-      "fatorial: n · (n − 1) · ... · 1"
+      "fatorial: n × (n − 1) × ... × 1"
      ],
      [
       "permutação com repetição",
@@ -734,8 +766,8 @@
    "passos": [
     {
      "faz": "Escreva 103 com potências de 2",
-     "conta": "103 = 64 + 32 + 4 + 2 + 1 → 1100111",
-     "porque": "Ocupam as posições 2⁶, 2⁵, 2², 2¹ e 2⁰; as posições 2⁴ e 2³ ficam com 0.",
+     "conta": "103 = 64 + 32 + 4 + 2 + 1 | (103)₂ = 1100111",
+     "porque": "Potências de 2: 1, 2, 4, 8, 16, 32, 64. Tire sempre a maior que cabe: 103 − 64 = 39, 39 − 32 = 7, 7 − 4 = 3, 3 − 2 = 1, 1 − 1 = 0. As usadas, 2⁶, 2⁵, 2², 2¹ e 2⁰, ganham algarismo 1; 2⁴ = 16 e 2³ = 8 ficam com 0.",
      "tipo": "calcular"
     },
     {
@@ -746,25 +778,19 @@
     },
     {
      "faz": "Aplique a permutação com repetição",
-     "conta": "7!/(5! · 2!) = 5040/(120 · 2) → 5040/240 = 21",
-     "porque": "Os 7! ordens contam cada número várias vezes: dividimos pelas 5! trocas entre os 1 e pelas 2! trocas entre os 0.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "21 números → alternativa C",
-     "porque": "Vale contar os que começam com 0, como o 0111 do exemplo.",
+     "conta": "7!/(5! × 2!) = 5040/(120 × 2) = 5040/240 = 21",
+     "porque": "Se os 7 algarismos fossem diferentes, haveria 7! = 7 × 6 × 5 × 4 × 3 × 2 × 1 = 5040 ordens. Trocar os cinco 1 entre si (5! = 120 modos) ou os dois 0 (2! = 2) não muda o número: divide-se por 5! × 2!. São 21 números, alternativa C (valem os que começam com 0, como o 0111 do exemplo).",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 21",
-   "checagem": "Escolha só as posições dos dois zeros entre as sete: C(7, 2) = (7 · 6)/2 = 21. É o mesmo número, contado por combinação.",
+   "checagem": "Escolha só as posições dos dois zeros entre as sete: C(7, 2) = (7 × 6)/2 = 21. É o mesmo número, contado por combinação.",
    "erradas": {
-    "A": "42 sai de não dividir pelas trocas entre os dois zeros: 7!/5! = 7 · 6 = 42. Trocar um 0 com o outro dá o mesmo número.",
-    "B": "Quem marca B trata a correção das repetições como subtração: tira 5! de 7! em vez de dividir. Dá 5040 − 120 = 4920. O certo é dividir os 7! por 5! · 2!, o que dá 21.",
-    "D": "Quem marca D conta só as ordens dos cinco algarismos 1, como se fossem diferentes: 5! = 120. Esquece os dois 0 e que trocar um 1 por outro não muda o número. O certo é 7!/(5! · 2!) = 21."
+    "A": "42 sai de não dividir pelas trocas entre os dois zeros: 7!/5! = 7 × 6 = 42. Trocar um 0 com o outro dá o mesmo número.",
+    "B": "7! − 5! sai de tratar a correção das repetições como subtração: 5040 − 120 = 4920. O certo é dividir 7! por 5! × 2!, o que dá 21.",
+    "D": "5! = 120 sai de contar só as ordens dos cinco algarismos 1, como se fossem diferentes; esquece os dois 0 e que trocar um 1 por outro não muda o número. O certo é 7!/(5! × 2!) = 21."
    },
-   "armadilha": "Esquecer que os algarismos repetidos não geram números novos: é preciso dividir pelas trocas entre os 1 e entre os 0.",
+   "armadilha": "Dividir só pelas trocas entre os 1 e esquecer as dos dois 0: 7!/5! = 42, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos números saem das permutações dos algarismos de 103 na base 2.",
@@ -780,20 +806,12 @@
   ],
   "quadro": [
    {
-    "linha": "103 = 64 + 32 + 4 + 2 + 1",
+    "linha": "103 = 64 + 32 + 4 + 2 + 1 | (103)₂ = 1100111",
     "nota": "potências de 2"
    },
    {
-    "linha": "(103)₂ = 1100111",
-    "nota": "cinco 1 e dois 0"
-   },
-   {
-    "linha": "7!/(5! · 2!) = 5040/240",
+    "linha": "7!/(5! × 2!) = 5040/(120 × 2) = 5040/240 = 21",
     "nota": "permutação com repetição"
-   },
-   {
-    "linha": "5040/240 = 21",
-    "nota": "total de números"
    }
   ],
   "visual": null,
@@ -806,6 +824,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

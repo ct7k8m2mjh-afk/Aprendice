@@ -202,7 +202,7 @@ export function ResolucaoView({ q, r, marcada, materia, origem, partes }: { q: Q
           <Icone nome={acertou ? 'check' : marcada ? 'fechar' : 'info'} tam={18} />
         </span>
         <div>
-          <h2 id="res-tit">{acertou ? 'Você acertou' : marcada ? `Você marcou ${marcada}. A resposta correta é ${q.gab}.` : `Gabarito: ${q.gab}`}</h2>
+          <h2 id="res-tit">{!q.gab ? 'Questão anulada: não entra na correção.' : acertou ? 'Você acertou' : marcada ? `Você marcou ${marcada}. A resposta correta é ${q.gab}.` : `Gabarito: ${q.gab}`}</h2>
           {/* a fonte da prova e a do gabarito ficam numa linha só, embaixo da questão (dono, 02/12/2026: nada de fonte no meio
               da correção); aqui só o aviso do gabarito do Aprendice, que o princípio 2 pede também na correção */}
           {origem ?? (avisoGabarito(q) && <p className="res-gab-ap"><span className="etq aviso"><Icone nome="info" tam={14} /> {avisoGabarito(q)}</span></p>)}

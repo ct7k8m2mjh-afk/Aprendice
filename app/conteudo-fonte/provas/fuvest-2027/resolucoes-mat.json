@@ -26,38 +26,38 @@
    "passos": [
     {
      "faz": "Liste as potências",
-     "conta": "1, 3, 9, 27, 81, 243, 729 (a seguinte, 2187, passa de 820)",
-     "porque": "Pontuações possíveis.",
+     "conta": "1, 3, 9, 27, 81, 243, 729",
+     "porque": "Cada rodada vale o triplo da anterior, a partir de 1: as pontuações são potências de 3. A seguinte, 3 × 729 = 2187, já passa de 820.",
      "tipo": "localizar"
     },
     {
      "faz": "Tire a maior",
      "conta": "820 − 729 = 91",
-     "porque": "Sem a de 729, o máximo seria 1 + 3 + 9 + 27 + 81 + 243 = 364.",
+     "porque": "Sem a de 729, mesmo vencendo todas as outras rodadas, o máximo seria 1 + 3 + 9 + 27 + 81 + 243 = 364, menos que 820: a rodada de 729 entra.",
      "tipo": "calcular"
     },
     {
      "faz": "Continue com o resto",
-     "conta": "91 − 81 = 10 → 10 − 9 = 1 → 1 − 1 = 0",
-     "porque": "Sempre a maior potência que cabe.",
+     "conta": "91 − 81 = 10 | 10 − 9 = 1 | 1 − 1 = 0",
+     "porque": "Em cada resto entra a maior pontuação que cabe: 81 em 91, 9 em 10 e 1 em 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte e conclua",
-     "conta": "820 = 729 + 81 + 9 + 1 → 4 rodadas → alternativa C",
-     "porque": "Rodadas 7, 5, 3 e 1.",
+     "conta": "820 = 729 + 81 + 9 + 1 | rodadas ganhas = 4",
+     "porque": "Cada parcela é uma rodada vencida (rodadas 7, 5, 3 e 1). É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 4",
-   "checagem": "Somando: 729 + 81 = 810; 810 + 9 = 819; 819 + 1 = 820.",
+   "checagem": "Somando: 729 + 81 = 810, 810 + 9 = 819 e 819 + 1 = 820.",
    "erradas": {
-    "A": "Quem marca A tira 729 e trata os 91 que sobram como uma só pontuação: 729 + 91, duas rodadas. Mas 91 não é potência de 3; ele se decompõe em 81 + 9 + 1.",
-    "B": "Quem marca B tira 729 e 81 e trata os 10 que sobram como uma só pontuação: 729 + 81 + 10, três rodadas. Mas 10 não é potência de 3; é 9 + 1.",
-    "D": "5 não confere: a decomposição em potências de 3 distintas é única, e tem 4 parcelas.",
-    "E": "Quem marca E conta o expoente de 729 = 3 elevado a 6 como número de rodadas. Esse 6 só indica o maior prêmio (729, o da 7ª rodada). O que se conta são as parcelas: 729 + 81 + 9 + 1, quatro rodadas."
+    "A": "2 sai de tirar 729 e tratar os 91 que sobram como uma pontuação só: 729 + 91, duas rodadas. Mas 91 não é potência de 3: é 81 + 9 + 1.",
+    "B": "3 sai de tirar 729 e 81 e tratar os 10 que sobram como uma pontuação só: 729 + 81 + 10, três rodadas. Mas 10 não é potência de 3: é 9 + 1.",
+    "D": "Cada parcela é forçada: sem a de 729 o máximo seria 364, então ela entra; dos 91 que sobram, sem a de 81 o máximo seria 1 + 3 + 9 + 27 = 40, então ela entra; sobram 10 = 9 + 1. São 4 rodadas, e não sobra lugar para uma quinta.",
+    "E": "6 sai de contar o expoente de 729 = 3 elevado a 6 como número de rodadas. Esse 6 só indica o maior prêmio (o da 7ª rodada); o que se conta são as parcelas de 729 + 81 + 9 + 1: quatro rodadas."
    },
-   "armadilha": "Somar as pontuações em sequência (1 + 3 + 9 + ...) como se o jogador tivesse vencido as primeiras rodadas seguidas: 820 não é uma dessas somas.",
+   "armadilha": "Achar o maior prêmio, 729 = 3 elevado a 6, e responder 6, alternativa E. O 6 é só o expoente; o que se conta são as parcelas de 820 = 729 + 81 + 9 + 1: 4 rodadas.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas rodadas o jogador ganhou.",
@@ -68,7 +68,7 @@
   "caminhos": [
    {
     "nome": "base 3",
-    "ideia": "Escreva 820 na base 3: 820 = 1·3⁶ + 0·3⁵ + 1·3⁴ + 0·3³ + 1·3² + 0·3 + 1, isto é, 1010101. Cada algarismo 1 é uma rodada pontuada: são 4."
+    "ideia": "Escreva 820 na base 3: 820 = 1 × 3⁶ + 0 × 3⁵ + 1 × 3⁴ + 0 × 3³ + 1 × 3² + 0 × 3 + 1, isto é, 1010101. Cada algarismo 1 é uma rodada pontuada: são 4."
    }
   ],
   "quadro": [
@@ -107,7 +107,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa9904cb8": {
   "n": "31",
@@ -141,47 +144,41 @@
     {
      "faz": "Ache a distância horizontal",
      "conta": "y = 12/2 = 6 m",
-     "porque": "Telhado simétrico.",
+     "porque": "O telhado é simétrico: a cumeeira fica no meio da frente de 12 m, e cada água cobre metade dela na horizontal. Esse é o y da fórmula.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a altura antiga",
-     "conta": "x = 0,176 × 6 = 1,056 m",
-     "porque": "Inclinação de 17,6%.",
+     "conta": "17,6 = (x/6) × 100 → x/6 = 0,176 → x = 0,176 × 6 = 1,056",
+     "porque": "Pela fórmula da prova, i = (x/y) × 100, com i = 17,6 e y = 6. O 100 que multiplica passa dividindo (17,6/100 = 0,176) e o 6 que divide passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a altura nova",
-     "conta": "x = 0,47 × 6 = 2,82 m",
-     "porque": "tg 25° ≈ 0,47.",
+     "conta": "tg 25° = x/6 → 0,47 = x/6 → x = 0,47 × 6 = 2,82",
+     "porque": "Com o ângulo de 25°, a altura x é o cateto oposto e y = 6 é o adjacente: tangente = oposto/adjacente, o mesmo x/y da fórmula. O \"Note e adote\" da prova dá tg 25° ≈ 0,47.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
      "conta": "2,82 − 1,056 = 1,764 ≈ 1,76 m",
-     "porque": "Quanto a cumeeira sobe.",
+     "porque": "Quanto a cumeeira sobe é a altura nova menos a antiga: cerca de 1,76 m, alternativa C.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "1,76 → alternativa C",
-     "porque": "Elevação da cumeeira.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1,76",
    "checagem": "Em porcentagem: 25° equivalem a uma inclinação de 47%. A inclinação aumenta 47 − 17,6 = 29,4 pontos, e 29,4% de 6 m são 0,294 × 6 = 1,764 m.",
    "erradas": {
-    "A": "0,44 sai de tratar 25° como 25%: 0,25 × 6 = 1,5 m; 1,5 − 1,056 ≈ 0,44. Grau não é porcentagem: usa-se tg 25° ≈ 0,47.",
+    "A": "0,44 sai de tratar 25° como inclinação de 25%: 0,25 × 6 = 1,5 m e 1,5 − 1,056 ≈ 0,44. Grau não é porcentagem: com 25°, usa-se tg 25° ≈ 0,47.",
     "B": "1,06 m é a altura antiga da cumeeira (0,176 × 6), não o quanto ela sobe.",
     "D": "2,82 m é a altura nova da cumeeira (0,47 × 6); falta descontar a altura antiga.",
-    "E": "2,94 é 0,294 × 10: usa metade da profundidade da casa (20 m) em vez de metade da frente (12 m)."
+    "E": "2,94 sai de usar metade da profundidade (20/2 = 10 m) em vez de metade da frente (12/2 = 6 m): (0,47 − 0,176) × 10 = 0,294 × 10 = 2,94. O telhado de duas águas cai para os lados da frente de 12 m."
    },
-   "armadilha": "As duas alturas (1,06 m e 2,82 m) estão nas alternativas; a pergunta é a diferença entre elas.",
+   "armadilha": "Marcar uma das alturas em vez da diferença: 1,06 m é a antiga (alternativa B) e 2,82 m é a nova (alternativa D). A pergunta é quanto a cumeeira sobe: 2,82 − 1,056 ≈ 1,76.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos metros a cumeeira sobe com a nova inclinação.",
-    "chave": "y = 6 m; altura antiga 1,056 m; nova 2,82 m; diferença 1,76 m.",
+    "chave": "y = 6 m, altura antiga 0,176 × 6 = 1,056 m, nova 0,47 × 6 = 2,82 m, diferença 2,82 − 1,056 ≈ 1,76 m.",
     "cuidado": "Usar metade da frente (6 m) e subtrair as alturas."
    }
   },
@@ -194,23 +191,27 @@
   "quadro": [
    {
     "linha": "y = 12/2 = 6 m",
-    "nota": "metade do vão"
+    "nota": "metade da frente"
    },
    {
-    "linha": "x = 0,176 × 6 = 1,056 m",
+    "linha": "17,6 = (x/6) × 100",
+    "nota": "fórmula da prova"
+   },
+   {
+    "linha": "x = 0,176 × 6 = 1,056",
     "nota": "altura com 17,6%"
    },
    {
-    "linha": "x = 0,47 × 6 = 2,82 m",
-    "nota": "altura com tg 25°"
+    "linha": "0,47 = x/6",
+    "nota": "tg 25° ≈ 0,47"
    },
    {
-    "linha": "2,82 − 1,056 = 1,764 m",
+    "linha": "x = 0,47 × 6 = 2,82",
+    "nota": "altura com 25°"
+   },
+   {
+    "linha": "2,82 − 1,056 = 1,764 ≈ 1,76 m",
     "nota": "subtrai as alturas"
-   },
-   {
-    "linha": "1,764 ≈ 1,76 m",
-    "nota": "arredonda"
    }
   ],
   "visual": null,
@@ -223,7 +224,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6e1f0f1b": {
   "n": "35",
@@ -633,32 +637,32 @@
    "passos": [
     {
      "faz": "Conte as escolhas de duas patas",
-     "conta": "C(8, 2) = (8 · 7)/2 = 28",
-     "porque": "A bolinha não tem ordem: escolher a pata 1 e a 3 é o mesmo que 3 e 1.",
+     "conta": "C(8, 2) = (8 × 7)/2 = 28",
+     "porque": "C(8, 2) é o número de modos de escolher 2 das 8 patas, sem ordem: patas 1 e 3 é o mesmo que 3 e 1, por isso divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire os pares opostos",
-     "conta": "pares opostos = 4 diâmetros → 28 − 4 = 24",
-     "porque": "Cada diâmetro dá um par de patas opostas, e só esses deixam a aranha parada.",
+     "conta": "28 − 4 = 24",
+     "porque": "Com as 8 patas igualmente distribuídas, cada pata tem exatamente uma oposta: são 8/2 = 4 pares opostos (4 diâmetros), e só esses deixam a aranha parada.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as escolhas de quatro patas",
-     "conta": "C(8, 4) = (8 · 7 · 6 · 5)/(4 · 3 · 2 · 1) = 70",
-     "porque": "Mesmo raciocínio, agora com quatro bolinhas.",
+     "conta": "C(8, 4) = (8 × 7 × 6 × 5)/(4 × 3 × 2 × 1) = 70",
+     "porque": "Mesmo raciocínio, agora com quatro bolinhas: 4 fatores descendo de 8, divididos por 4 × 3 × 2 × 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire os dois pares opostos",
-     "conta": "C(4, 2) = 6 escolhas de 2 diâmetros → 70 − 6 = 64",
-     "porque": "A aranha só fica parada quando as quatro formam dois pares opostos, ou seja, quando se escolhem 2 dos 4 diâmetros inteiros.",
+     "conta": "C(4, 2) = 6 | 70 − 6 = 64",
+     "porque": "A aranha só fica parada quando as quatro formam dois pares opostos, ou seja, quando se escolhem 2 dos 4 diâmetros inteiros: C(4, 2) = 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os dois casos",
-     "conta": "24 + 64 = 88 → alternativa A",
-     "porque": "O enunciado pede a situação com duas ou com quatro bolinhas: os casos se excluem e se somam.",
+     "conta": "24 + 64 = 88",
+     "porque": "O enunciado pede a situação com duas ou com quatro bolinhas: os casos se excluem e se somam, 88, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -666,11 +670,11 @@
    "checagem": "Conte as duplas que se movem diretamente: cada uma das 8 patas forma dupla com 6 outras (ela mesma e a oposta não servem), e cada dupla aparece duas vezes: 8 · 6/2 = 24, o mesmo do passo 2.",
    "erradas": {
     "B": "85 não confere: das 28 + 70 = 98 escolhas, sobrariam 13 paradas, mas só param 4 (pares opostos) + 6 (dois diâmetros inteiros) = 10.",
-    "C": "Quem marca C escolhe os dois diâmetros parados contando a ordem: 4 · 3 = 12. Mas trocar a ordem dá o mesmo par: são 4 · 3/2 = 6. Com 12, sai 24 + (70 − 12) = 82; o certo é 24 + 64 = 88.",
-    "D": "58 não confere: é menos que os 64 casos de quatro bolinhas em que a aranha anda, sem somar ainda os 24 de duas bolinhas.",
+    "C": "82 sai de escolher os dois diâmetros parados contando a ordem: 4 × 3 = 12, quando trocar a ordem dá o mesmo par, (4 × 3)/2 = 6. Com 12, sai 24 + (70 − 12) = 82; o certo é 24 + 64 = 88.",
+    "D": "58 sai de 70 − 12: contar com ordem os pares de diâmetros (4 × 3 = 12) nas quatro bolinhas e esquecer de somar os 24 casos de duas bolinhas. O certo é 24 + (70 − 6) = 88.",
     "E": "63 não confere: fica abaixo de 64, que é só o número de escolhas de quatro patas em que a aranha se move (70 − 6)."
    },
-   "armadilha": "Com quatro bolinhas, a aranha só fica parada com dois pares opostos inteiros; ter um par oposto só não basta (figura 5).",
+   "armadilha": "Contar com ordem os dois diâmetros que deixam a aranha parada: 4 × 3 = 12 em vez de (4 × 3)/2 = 6. Sai 24 + (70 − 12) = 82, alternativa C; trocar a ordem dá o mesmo par de diâmetros.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas escolhas de duas ou de quatro bolinhas fazem a aranha se mover.",
@@ -686,15 +690,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(8, 2) = 28 → 28 − 4 = 24",
+    "linha": "28 − 4 = 24",
     "nota": "duas bolinhas, sem os pares opostos"
    },
    {
-    "linha": "C(8, 4) = 70",
+    "linha": "C(8, 4) = (8 × 7 × 6 × 5)/(4 × 3 × 2 × 1) = 70",
     "nota": "quatro bolinhas"
    },
    {
-    "linha": "C(4, 2) = 6 → 70 − 6 = 64",
+    "linha": "C(4, 2) = 6 | 70 − 6 = 64",
     "nota": "sem os dois pares opostos"
    },
    {
@@ -712,7 +716,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pef7bf37f": {
   "n": "67",
@@ -728,7 +735,7 @@
     "texto": "Sem a regra de equivalência, basta escolher 2 das 36 casas. A rotação de 120° em torno do centro junta as pinturas em grupos: cada pintura, girada uma e duas vezes, gera outras duas equivalentes. Se nenhum grupo tiver menos de 3 pinturas, o número de pinturas diferentes é o total dividido por 3.",
     "formulas": [
      "C(36, 2) = (36 × 35)/2 : pares de casas sem ordem",
-     "pinturas não equivalentes = total ÷ 3, se cada classe tem 3 pinturas"
+     "pinturas não equivalentes = total/3, se cada classe tem 3 pinturas"
     ],
     "simbolos": [
      [
@@ -750,31 +757,25 @@
     {
      "faz": "Conte as pinturas sem rotação",
      "conta": "C(36, 2) = (36 × 35)/2 = 630",
-     "porque": "Escolher 2 casas para pintar, sem ordem, porque as duas são amarelas.",
+     "porque": "C(36, 2) é a combinação: quantos pares de casas se formam com 36, sem ordem; 36 × 35 conta cada par duas vezes. A ordem não importa porque as duas casas são amarelas.",
      "tipo": "calcular"
     },
     {
      "faz": "Veja se alguma casa fica parada",
-     "conta": "centro = vértice da malha → nenhuma das 36 casas fica no lugar",
-     "porque": "No desenho, as três linhas vermelhas se cruzam num vértice da malha. Girando 120°, toda casa vai para outra casa.",
+     "conta": "casas paradas no giro: 0 de 36",
+     "porque": "No desenho, as três linhas vermelhas (bissetrizes) se cruzam num vértice da malha, não no meio de uma casa. Girando 120° em torno desse ponto, toda casa vai para outra casa.",
      "tipo": "localizar"
     },
     {
      "faz": "Veja se alguma pintura fica parada",
-     "conta": "2 casas trocadas entre si exigiriam giro de ordem 2, mas o de 120° tem ordem 3 → nenhuma pintura fixa",
-     "porque": "Três giros de 120° voltam ao início; um par de casas não se repete em ciclo de 3 sem uma casa parada.",
+     "conta": "pinturas paradas no giro: 0 de 630",
+     "porque": "Uma pintura só fica igual depois do giro se ele levar uma casa amarela na outra e vice-versa; aí dois giros devolveriam cada casa ao lugar, mas o giro de 120° só devolve depois de três (360°). Então nenhuma pintura fica igual a si mesma.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Divida pelo tamanho das classes",
+     "faz": "Divida pelo tamanho dos grupos",
      "conta": "630/3 = 210",
-     "porque": "Cada pintura gera exatamente outras duas diferentes, então as 630 se agrupam de 3 em 3.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "210 pinturas não equivalentes → alternativa A",
-     "porque": "Há 210 pinturas que não se obtêm uma da outra por rotação.",
+     "porque": "Girando 120° e 240°, cada pintura dá outras duas, diferentes dela, e o terceiro giro volta ao início: as 630 se juntam de 3 em 3, e cada grupo é uma pintura não equivalente. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -786,7 +787,7 @@
     "D": "630 sai de não aplicar a equivalência: C(36, 2) = 630 conta como diferentes pinturas que se obtêm por rotação.",
     "E": "1260 sai de contar a ordem das casas: 36 × 35 = 1260. As duas casas são amarelas, então a ordem não importa, e ainda falta a rotação."
    },
-   "armadilha": "A rotação de 120° junta as pinturas de 3 em 3, e não de 2 em 2: cada pintura tem duas outras equivalentes (giro de 120° e de 240°).",
+   "armadilha": "Dividir 630 por 2, como se cada pintura tivesse uma só equivalente, dá 315, a alternativa B. A rotação junta as pinturas de 3 em 3 (giro de 120° e de 240°): 630/3 = 210.",
    "alerta": "",
    "essencial": {
     "pede": "O número de pinturas de duas casas que não se obtêm uma da outra por rotação de 120°.",
@@ -806,16 +807,16 @@
     "nota": "pares de casas"
    },
    {
-    "linha": "casas fixas = 0",
+    "linha": "casas paradas no giro: 0 de 36",
     "nota": "centro é vértice da malha"
    },
    {
-    "linha": "pinturas fixas = 0",
-    "nota": "giro de ordem 3"
+    "linha": "pinturas paradas no giro: 0 de 630",
+    "nota": "giro de 120° só volta em três"
    },
    {
     "linha": "630/3 = 210",
-    "nota": "classes de 3 pinturas"
+    "nota": "grupos de 3 pinturas"
    }
   ],
   "visual": null,
@@ -828,7 +829,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P52694ea1": {
   "n": "13",
@@ -844,7 +848,7 @@
     "texto": "A tabela tem duas entradas: as linhas dizem quem (sexo e cor) e as colunas dizem onde (Brasil ou região). Cada alternativa aponta uma ou duas células; o trabalho é achar a célula certa e fazer a conta que a frase pede (diferença, razão, metade). A alternativa D compara duas diferenças, ambas na coluna Brasil.",
     "formulas": [
      "diferença = maior − menor",
-     "razão = parte ÷ todo"
+     "razão = parte/todo"
     ],
     "simbolos": [
      [
@@ -857,12 +861,12 @@
      ]
     ]
    },
-   "pista": "Para cada frase, marque as duas células que ela compara antes de fazer qualquer conta; em D, as duas diferenças ficam na coluna Brasil.",
+   "pista": "Para cada frase, marque as duas células que ela compara antes de fazer qualquer conta; na alternativa D, as duas diferenças ficam na coluna Brasil.",
    "passos": [
     {
      "faz": "Localize as células da alternativa D",
      "conta": "homens brancos: 4644 | mulheres brancas: 3529 | homens pretos ou pardos: 2680 | mulheres pretas ou pardas: 2146",
-     "porque": "D compara a distância entre homens e mulheres dentro de cada cor, no Brasil todo.",
+     "porque": "A alternativa D compara a distância entre homens e mulheres dentro de cada cor, na coluna Brasil.",
      "tipo": "localizar"
     },
     {
@@ -880,25 +884,25 @@
     {
      "faz": "Compare as duas diferenças",
      "conta": "1115 > 534",
-     "porque": "A diferença entre brancos é mais que o dobro da diferença entre pretos ou pardos, como D afirma.",
+     "porque": "1115 é mais que o dobro de 534: a diferença entre brancos é maior, como afirma a alternativa D.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "D é verdadeira",
-     "porque": "As outras quatro falham no teste de células, como mostram as erradas.",
+     "conta": "",
+     "porque": "A afirmação da alternativa D é verdadeira; as outras quatro falham no teste das células, como mostram as erradas.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — é maior a diferença de rendimento entre homens e mulheres de cor branca (R$ 1.115) do que entre homens e mulheres de cor preta ou parda (R$ 534).",
    "checagem": "Pelas razões, o resultado se mantém: 3529/4644 ≈ 0,76 entre brancos e 2146/2680 ≈ 0,80 entre pretos ou pardos; a mulher branca fica proporcionalmente mais longe do homem branco.",
    "erradas": {
-    "A": "Quem marca A compara mulheres pretas ou pardas com homens pretos ou pardos: aí elas ganham menos em todas as regiões. Mas A fala de todas as mulheres: no Nordeste, elas ganham 2081, e eles, 2044.",
-    "B": "Quem marca B usa a linha Total no lugar da linha Mulheres: 3214 ÷ 3529 ≈ 0,91, perto de 90 %. Com as mulheres, 2790 ÷ 3529 ≈ 0,79, cerca de 79 %.",
-    "C": "Quem marca C usa a linha Branca das mulheres, com Brasil em 3529: só Sudeste (3828) e Centro-Oeste (3914) passam disso. Na linha Mulheres (1), três regiões passam de 2790.",
-    "E": "Quem marca E usa a linha Branca do Total no Sudeste (4528): a metade é 2264, quase os 2262 delas. Os homens brancos do Sudeste ganham 5109, e a metade é 2554,5."
+    "A": "Vem de comparar só as mulheres pretas ou pardas com os homens pretos ou pardos: aí elas ganham menos em todas as regiões. A alternativa fala de todas as mulheres (linha Mulheres): no Nordeste, elas ganham 2081, e eles, 2044.",
+    "B": "Vem de dividir a linha Total pela linha Homens: 3214/3529 ≈ 0,91, perto de 90 %. A razão pedida usa a linha Mulheres: 2790/3529 ≈ 0,79, cerca de 79 %.",
+    "C": "Vem de usar a linha Branca das mulheres, com Brasil em 3529: só Sudeste (3828) e Centro-Oeste (3914) passam disso. Na linha Mulheres, três regiões passam de 2790: Sudeste (3080), Sul (2981) e Centro-Oeste (3025).",
+    "E": "Vem de usar a linha Branca do Total no Sudeste (4528): a metade é 2264, quase os 2262 delas. Os homens brancos do Sudeste ganham 5109, e a metade é 2554,5."
    },
-   "armadilha": "Em A, olhar só o Norte (2313 contra 2362) e generalizar para todas as regiões.",
+   "armadilha": "Conferir a alternativa A só no Norte (2313 contra 2362) e generalizar leva a marcá-la. No Nordeste, as mulheres ganham 2081, mais que os 2044 dos homens pretos ou pardos.",
    "alerta": "",
    "essencial": {
     "pede": "Qual comparação entre células da tabela é verdadeira.",
@@ -909,7 +913,7 @@
   "caminhos": [
    {
     "nome": "eliminação",
-    "ideia": "Teste A, B, C e E célula a célula; as quatro falham e sobra D sem precisar da conta de D."
+    "ideia": "Teste as alternativas A, B, C e E célula a célula; as quatro falham e sobra a alternativa D."
    }
   ],
   "quadro": [
@@ -944,6 +948,9 @@
    ],
    "data": "2026-11-20",
    "lote": "mat-pend-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

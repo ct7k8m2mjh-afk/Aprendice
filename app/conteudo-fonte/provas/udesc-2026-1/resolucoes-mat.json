@@ -140,45 +140,45 @@
    "pista": "Como escrever cos²x usando só o seno? Quantos ângulos de uma volta têm o mesmo seno?",
    "passos": [
     {
-     "faz": "Troque o cosseno",
-     "conta": "4(1 − s²) − 2s = 2",
-     "porque": "Com s = sen x.",
+     "faz": "Troque o cosseno ao quadrado",
+     "conta": "4cos²x − 2sen x = 2 → 4 × (1 − s²) − 2s = 2",
+     "porque": "A equação tem cosseno ao quadrado e seno. Pela relação fundamental sen²x + cos²x = 1, cos²x = 1 − sen²x, e tudo fica em s = sen x.",
      "tipo": "calcular"
     },
     {
      "faz": "Organize",
-     "conta": "4s² + 2s − 2 = 0 → 2s² + s − 1 = 0",
-     "porque": "Equação do 2.º grau em s.",
+     "conta": "4 − 4s² − 2s = 2 → −4s² − 2s + 2 = 0 → 4s² + 2s − 2 = 0 → 2s² + s − 1 = 0",
+     "porque": "Distribui o 4, passa o 2 para a esquerda com sinal trocado, multiplica tudo por −1 e divide por 2: equação do 2.º grau em s.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "Δ = 1 + 8 = 9 · s = (−1 ± 3)/4: 1/2 ou −1",
-     "porque": "Valores possíveis do seno.",
+     "conta": "Δ = 1² − 4 × 2 × (−1) → Δ = 9 | s = (−1 ± 3)/4 → s = 1/2 ou s = −1",
+     "porque": "Fórmula de Bhaskara com coeficientes 2, 1 e −1: Δ = b² − 4ac e s = (−b ± √Δ)/(2a). √9 = 3 e o denominador é 2 × 2 = 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os ângulos",
-     "conta": "sen x = 1/2: π/6 e 5π/6 · sen x = −1: 3π/2",
-     "porque": "Dois ângulos mais um.",
+     "conta": "sen x = 1/2 → x = π/6 ou x = 5π/6 | sen x = −1 → x = 3π/2",
+     "porque": "sen (π/6) = 1/2, e o seno é positivo no 1º e no 2º quadrantes: π/6 e π − π/6 = 5π/6. O seno vale −1 só no ponto mais baixo da volta, 3π/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "3 soluções",
-     "porque": "É a alternativa C.",
+     "conta": "2 + 1 → 3",
+     "porque": "São três soluções em [0, 2π], a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C: três números reais satisfazem a equação em [0, 2π].",
+   "resposta": "Alternativa C — 3 números reais de [0, 2π] satisfazem a equação",
    "checagem": "Para x = 3π/2: cos = 0 e sen = −1: 0 + 2 = 2. Para x = π/6: 4 × 3/4 − 2 × 1/2 = 3 − 1 = 2.",
    "erradas": {
-    "A": "Quem marca A usa cos²x = 1 + sen²x, com o sinal trocado. A equação vira 4sen²x − 2sen x + 2 = 0, de discriminante (Δ) −28, negativo: sem solução. O certo é cos²x = 1 − sen²x.",
+    "A": "0 sai de usar cos²x = 1 + sen²x, com o sinal trocado: a equação vira 4s² − 2s + 2 = 0, de discriminante Δ = 4 − 32 = −28, negativo, sem solução. O certo é cos²x = 1 − sen²x.",
     "B": "1 sai de contar só a solução de sen x = −1, esquecendo as duas de sen x = 1/2.",
     "D": "2 sai de contar só as soluções de sen x = 1/2, esquecendo a de sen x = −1.",
     "E": "4 sai de contar dois ângulos para cada valor de seno; sen x = −1 ocorre em um só ângulo da volta."
    },
-   "armadilha": "Descartar sen x = −1 por ser negativo, ou contar dois ângulos para ele: o seno vale −1 em um único ponto da volta.",
+   "armadilha": "Descartar sen x = −1 por ser negativo deixa só π/6 e 5π/6, 2 soluções, a alternativa D. O seno pode valer −1: isso acontece em um único ponto da volta, x = 3π/2.",
    "alerta": "",
    "essencial": {
     "pede": "quantas soluções a equação tem em [0, 2π]",
@@ -194,20 +194,24 @@
   ],
   "quadro": [
    {
-    "linha": "4(1 − s²) − 2s = 2",
-    "nota": ""
+    "linha": "4 × (1 − s²) − 2s = 2",
+    "nota": "cos²x = 1 − sen²x"
    },
    {
     "linha": "2s² + s − 1 = 0",
-    "nota": ""
+    "nota": "equação do 2º grau"
    },
    {
     "linha": "s = 1/2 ou s = −1",
-    "nota": ""
+    "nota": "Bhaskara"
    },
    {
-    "linha": "x = π/6, 5π/6 ou 3π/2",
-    "nota": "3 soluções"
+    "linha": "x = π/6 ou x = 5π/6",
+    "nota": "sen x = 1/2"
+   },
+   {
+    "linha": "x = 3π/2",
+    "nota": "sen x = −1"
    }
   ],
   "visual": {
@@ -225,7 +229,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0010"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P625083dd": {
   "n": "1",
@@ -367,8 +374,8 @@
    "passos": [
     {
      "faz": "Liste os candidatos",
-     "conta": "2^k + 1: 2, 3, 5, 9, 17, 33, 65, 129",
-     "porque": "Com k de 0 a 7; o seguinte, 257, passa de 130.",
+     "conta": "log₂ (x − 1) = k → x − 1 = 2^k → x = 2^k + 1 | 2^k + 1: 2, 3, 5, 9, 17, 33, 65, 129",
+     "porque": "Pela definição de logaritmo (o log é o expoente), log₂ (x − 1) = k inteiro quer dizer x − 1 = 2^k. Primo é o número maior que 1 que só se divide por 1 e por ele mesmo; como x ≥ 2, x − 1 ≥ 1 e k vai de 0 a 7 (2^8 + 1 = 257 passa de 130).",
      "tipo": "calcular"
     },
     {
@@ -379,8 +386,8 @@
     },
     {
      "faz": "Some",
-     "conta": "2 + 3 + 5 + 17 = 27 → alternativa B",
-     "porque": "São os elementos de B.",
+     "conta": "2 + 3 + 5 + 17 = 27",
+     "porque": "São os elementos do conjunto B: a soma é 27, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -392,7 +399,7 @@
     "D": "10 é a soma 2 + 3 + 5; falta o 17, que é primo e tem 17 − 1 = 16 = 2⁴.",
     "E": "60 = 27 + 33: sai de contar 33 como primo, mas 33 = 3 × 11. A soma certa é 2 + 3 + 5 + 17 = 27."
    },
-   "armadilha": "Esquecer o 2: log₂ (2 − 1) = log₂ 1 = 0, que é inteiro.",
+   "armadilha": "Achar que 129 é primo (não é par nem termina em 5): 129 = 3 × 43. Contando o 129, a soma vira 27 + 129 = 156, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos elementos de B.",
@@ -408,40 +415,32 @@
   ],
   "quadro": [
    {
-    "linha": "x − 1 = 2^k",
-    "nota": "log₂ (x − 1) inteiro"
+    "linha": "log₂ (x − 1) = k → x − 1 = 2^k → x = 2^k + 1",
+    "nota": "definição de logaritmo"
    },
    {
-    "linha": "x = 2^k + 1",
-    "nota": "soma 1"
-   },
-   {
-    "linha": "x ∈ {2, 3, 5, 9, 17, 33, 65, 129}",
+    "linha": "2^k + 1: 2, 3, 5, 9, 17, 33, 65, 129",
     "nota": "k de 0 a 7"
    },
    {
-    "linha": "9 = 3 · 3",
+    "linha": "9 = 3 × 3",
     "nota": "não é primo"
    },
    {
-    "linha": "33 = 3 · 11",
+    "linha": "33 = 3 × 11",
     "nota": "não é primo"
    },
    {
-    "linha": "65 = 5 · 13",
+    "linha": "65 = 5 × 13",
     "nota": "não é primo"
    },
    {
-    "linha": "129 = 3 · 43",
+    "linha": "129 = 3 × 43",
     "nota": "não é primo"
-   },
-   {
-    "linha": "B = {2, 3, 5, 17}",
-    "nota": "sobram os primos"
    },
    {
     "linha": "2 + 3 + 5 + 17 = 27",
-    "nota": "soma"
+    "nota": "soma dos primos"
    }
   ],
   "visual": null,
@@ -454,7 +453,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P20a37d79": {
   "n": "9",
@@ -482,39 +484,39 @@
    "pista": "Teste a fórmula da soma nos primeiros setores (1, 1 + 3, 1 + 3 + 6) e depois procure onde ela passa de 1000.",
    "passos": [
     {
-     "faz": "Confira a fórmula",
-     "conta": "n = 3: 3 × 4 × 5/6 = 10 = 1 + 3 + 6",
-     "porque": "A fórmula reproduz os primeiros totais.",
-     "tipo": "comparar"
+     "faz": "Escreva o total de flores",
+     "conta": "Sₙ = n × (n + 1) × (n + 2)/6 | S₃ = 3 × 4 × 5/6 = 10",
+     "porque": "O setor n recebe o n-ésimo número triangular, n × (n + 1)/2 flores (1, 3, 6, 10, …). O total dos n primeiros setores, 1 + 3 + 6 + …, é n × (n + 1) × (n + 2)/6; com n = 3 dá 10 = 1 + 3 + 6, como na figura.",
+     "tipo": "localizar"
     },
     {
      "faz": "Teste n = 17",
-     "conta": "17 × 18 × 19/6 = 969",
-     "porque": "Ainda não passa de 1000.",
+     "conta": "S₁₇ = 17 × 18 × 19/6 = 969",
+     "porque": "Sₙ fica perto de n³/6; n³ perto de 6000 dá n perto de 18. Com 17 setores, 969 ainda não passa de 1000.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste n = 18",
-     "conta": "18 × 19 × 20/6 = 1140",
+     "conta": "S₁₈ = 18 × 19 × 20/6 = 1140",
      "porque": "Passa de 1000.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "mínimo de 18 setores → alternativa D",
-     "porque": "Com 17 setores faltam flores; com 18, sobram.",
+     "conta": "",
+     "porque": "Com 17 setores faltam flores; com 18, passa de 1000: mínimo de 18 setores, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 18",
    "checagem": "Somando a partir do total de 17 setores: o 18º setor recebe 18 × 19/2 = 171 flores, e 969 + 171 = 1140.",
    "erradas": {
-    "A": "16 não basta: 16 × 17 × 18/6 = 816 flores, menos de 1000.",
+    "A": "16 sai de usar a soma da PA com os triangulares, que não são PA (crescem 2, 3, 4, …): (1 + 136) × 16/2 = 1096, e com 15 setores (1 + 120) × 15/2 = 907,5. O total real com 16 setores é 16 × 17 × 18/6 = 816, menos de 1000.",
     "B": "22 passa de 1000 (22 × 23 × 24/6 = 2024), mas não é o mínimo: 18 já basta.",
     "C": "24 passa de 1000 (24 × 25 × 26/6 = 2600), mas não é o mínimo: 18 já basta.",
     "E": "31 passa de 1000 (31 × 32 × 33/6 = 5456), mas não é o mínimo: 18 já basta."
    },
-   "armadilha": "Procurar o setor que sozinho tem mais de 1000 flores (seria o 45º): a pergunta é sobre o total acumulado.",
+   "armadilha": "Usar a soma da PA, (primeiro + último) × n/2, como se os triangulares fossem uma PA: com 16 setores, (1 + 136) × 16/2 = 1096 já passaria de 1000, e marca-se 16, alternativa A. Eles crescem 2, 3, 4, …, não sempre o mesmo: com 16 setores são só 816 flores.",
    "alerta": "",
    "essencial": {
     "pede": "O número mínimo de setores para o total passar de 1000 flores.",
@@ -530,36 +532,20 @@
   ],
   "quadro": [
    {
-    "linha": "Sₙ = n(n + 1)(n + 2)/6",
+    "linha": "Sₙ = n × (n + 1) × (n + 2)/6",
     "nota": "soma dos triangulares"
    },
    {
-    "linha": "S₃ = (3 · 4 · 5)/6",
-    "nota": "testa n = 3"
+    "linha": "S₃ = 3 × 4 × 5/6 = 10",
+    "nota": "confere com 1 + 3 + 6"
    },
    {
-    "linha": "S₃ = 10 = 1 + 3 + 6",
-    "nota": "fórmula confere"
-   },
-   {
-    "linha": "S₁₇ = (17 · 18 · 19)/6",
-    "nota": "testa n = 17"
-   },
-   {
-    "linha": "S₁₇ = 969 < 1000",
+    "linha": "S₁₇ = 17 × 18 × 19/6 = 969",
     "nota": "ainda não passa"
    },
    {
-    "linha": "S₁₈ = (18 · 19 · 20)/6",
-    "nota": "testa n = 18"
-   },
-   {
-    "linha": "S₁₈ = 1140 > 1000",
+    "linha": "S₁₈ = 18 × 19 × 20/6 = 1140",
     "nota": "passa de 1000"
-   },
-   {
-    "linha": "n = 18",
-    "nota": "menor n"
    }
   ],
   "visual": null,
@@ -572,7 +558,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0020"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7adc136b": {
   "n": "6",
@@ -588,7 +577,7 @@
     "texto": "A diagonal BD divide o terreno em dois triângulos retângulos. BCD tem ângulo reto em C e 45° em D: é isósceles, com catetos iguais, e a hipotenusa é cateto × √2. BAD tem ângulo reto em A e 30° em D: o cateto oposto a 30° (AB) é metade da hipotenusa, e o adjacente (AD) é a hipotenusa × √3/2. A hipotenusa dos dois é BD.",
     "formulas": [
      "triângulo 45°-45°-90°: hipotenusa = cateto × √2",
-     "triângulo 30°-60°-90°: cateto oposto a 30° = hipotenusa/2; cateto adjacente = hipotenusa × √3/2"
+     "triângulo 30°-60°-90°: cateto oposto a 30° = hipotenusa/2 | cateto adjacente = hipotenusa × √3/2"
     ],
     "simbolos": [
      [
@@ -601,42 +590,36 @@
    "passos": [
     {
      "faz": "Resolva o triângulo BCD",
-     "conta": "BC = CD = 2 | BD = 2√2",
-     "porque": "Ângulos de 45°, 45° e 90°.",
+     "conta": "BC = CD = 2 | BD² = 2² + 2² = 8 → BD = √8 = 2√2",
+     "porque": "No triângulo BCD, reto em C, o ângulo em D é 45°, então o ângulo em B também é 180° − 90° − 45° = 45°: os catetos são iguais, BC = CD = 2. BD é a hipotenusa (lado oposto ao ângulo reto); por Pitágoras, hipotenusa² = soma dos quadrados dos catetos.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o triângulo BAD",
-     "conta": "AB = 2√2/2 = √2 ≈ 1,4 | AD = 2√2 × √3/2 = √2 × √3 ≈ 1,4 × 1,7 = 2,38",
-     "porque": "Ângulo de 30° em D, hipotenusa BD.",
+     "conta": "AB = BD × sen 30° = 2√2 × 1/2 = √2 ≈ 1,4 | AD = BD × cos 30° = 2√2 × √3/2 = √2 × √3 ≈ 1,4 × 1,7 = 2,38",
+     "porque": "No triângulo BAD, reto em A, BD é a hipotenusa. AB é oposto ao ângulo de 30° em D: AB/BD = sen 30° = 1/2 (seno = oposto/hipotenusa). AD é adjacente: AD/BD = cos 30° = √3/2 (cosseno = adjacente/hipotenusa). A prova manda usar √2 ≈ 1,4 e √3 ≈ 1,7.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os quatro lados",
      "conta": "AB + BC + CD + DA = 1,4 + 2 + 2 + 2,38 = 7,78",
-     "porque": "A diagonal BD não entra no perímetro.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "7,78 km → alternativa A",
-     "porque": "Comprimento da cerca.",
+     "porque": "A cerca contorna o terreno pelos quatro lados; a diagonal BD fica dentro e não entra. São 7,78 km, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 7,78",
    "checagem": "Com valores exatos: AB = √2 e AD = √6, e AB² + AD² = 2 + 6 = 8 = (2√2)² = BD². E, por outro caminho, AD = AB × √3 ≈ 1,4 × 1,7 = 2,38.",
    "erradas": {
-    "B": "7,20 não confere: BC + CD = 4 é fixo, e 7,20 exigiria AB + AD = 3,20; mas AB + AD = 1,4 + 2,38 = 3,78.",
+    "B": "7,20 não confere: BC + CD = 2 + 2 = 4, e 7,20 exigiria AB + AD = 3,20, mas AB + AD = 1,4 + 2,38 = 3,78.",
     "C": "6,23 não confere: só BC + CD + DA já somam 6,38.",
-    "D": "8,42 não confere: BC + CD = 4 é fixo, e 8,42 exigiria AB + AD = 4,42; mas AB + AD = 1,4 + 2,38 = 3,78.",
-    "E": "Quem marca E usa a diagonal BD no lugar do lado AB: 2,8 + 2 + 2 + 2,38 = 9,18. AB é o cateto oposto ao ângulo de 30°, metade de BD: 1,4."
+    "D": "8,42 não confere: BC + CD = 2 + 2 = 4, e 8,42 exigiria AB + AD = 4,42, mas AB + AD = 1,4 + 2,38 = 3,78.",
+    "E": "9,18 sai de usar a diagonal BD (2√2 ≈ 2,8) no lugar do lado AB: 2,8 + 2 + 2 + 2,38 = 9,18. AB é o cateto oposto ao ângulo de 30°, metade de BD: 1,4."
    },
-   "armadilha": "Somar a diagonal BD ao perímetro: a cerca passa só pelos quatro lados.",
+   "armadilha": "Usar a diagonal BD (2√2 ≈ 2,8) no lugar do lado AB: 2,8 + 2 + 2 + 2,38 = 9,18, alternativa E. A cerca passa pelos quatro lados, e AB, oposto ao ângulo de 30°, é metade de BD: 1,4.",
    "alerta": "",
    "essencial": {
     "pede": "O comprimento da cerca ao longo do perímetro.",
-    "chave": "BC = CD = 2; BD = 2√2; AB = √2; AD = √6 ≈ 2,38; soma 7,78.",
+    "chave": "BC = CD = 2 | BD = 2√2 | AB = √2 ≈ 1,4 | AD = √6 ≈ 2,38 | soma 7,78.",
     "cuidado": "Use as aproximações dadas para √2 e √3."
    }
   },
@@ -652,36 +635,24 @@
     "nota": "triângulo 45°, 45°, 90°"
    },
    {
-    "linha": "BD = 2√2",
-    "nota": "hipotenusa = cateto × √2"
+    "linha": "BD² = 2² + 2² = 8",
+    "nota": "Pitágoras"
    },
    {
-    "linha": "AB = 2√2/2",
+    "linha": "BD = √8 = 2√2",
+    "nota": "hipotenusa"
+   },
+   {
+    "linha": "AB = BD × sen 30° = 2√2 × 1/2 = √2 ≈ 1,4",
     "nota": "oposto a 30°"
    },
    {
-    "linha": "AB = √2 ≈ 1,4",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "AD = 2√2 · √3/2",
+    "linha": "AD = BD × cos 30° = 2√2 × √3/2 = √2 × √3 ≈ 1,4 × 1,7 = 2,38",
     "nota": "adjacente a 30°"
    },
    {
-    "linha": "AD = √2 · √3 ≈ 1,4 · 1,7",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "AD ≈ 2,38",
-    "nota": "multiplica"
-   },
-   {
-    "linha": "P = 1,4 + 2 + 2 + 2,38",
-    "nota": "soma os lados"
-   },
-   {
-    "linha": "P = 7,78 km",
-    "nota": "perímetro"
+    "linha": "AB + BC + CD + DA = 1,4 + 2 + 2 + 2,38 = 7,78",
+    "nota": "perímetro em km"
    }
   ],
   "visual": null,
@@ -694,7 +665,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0020"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paa6934d4": {
   "n": "11",
@@ -718,19 +692,19 @@
     {
      "faz": "Juiz do Sudeste",
      "conta": "6 opções",
-     "porque": "Um do Sudeste.",
+     "porque": "O painel tem de ter um juiz do Sudeste, e o enunciado lista 6. Os outros 2 juízes não podem ser do Sudeste, porque as 3 regiões são diferentes.",
      "tipo": "calcular"
     },
     {
-     "faz": "Dois de outras regiões distintas",
+     "faz": "Dois de outras regiões diferentes",
      "conta": "3 × 5 + 3 × 4 + 3 × 2 + 5 × 4 + 5 × 2 + 4 × 2 = 15 + 12 + 6 + 20 + 10 + 8 = 71",
-     "porque": "Seis pares de regiões.",
+     "porque": "Os outros 2 vêm de duas regiões diferentes entre Norte (3 juízes), Nordeste (5), Sul (4) e Centro-Oeste (2). Para cada par de regiões, 1 juiz de cada: multiplica-se (Norte e Nordeste: 3 × 5 = 15 duplas). Os 6 pares de regiões não têm dupla em comum, por isso se somam.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique",
-     "conta": "6 × 71 = 426 → alternativa B",
-     "porque": "Painéis.",
+     "conta": "6 × 71 = 426",
+     "porque": "Cada um dos 6 juízes do Sudeste forma painel com cada uma das 71 duplas: 426 painéis, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -738,11 +712,11 @@
    "checagem": "Pelo complementar nos pares: os outros 14 juízes formam C(14, 2) = 91 pares; tire os da mesma região, C(3, 2) + C(5, 2) + C(4, 2) + C(2, 2) = 3 + 10 + 6 + 1 = 20; 91 − 20 = 71, e 6 × 71 = 426.",
    "erradas": {
     "A": "580 é o total de painéis com 3 regiões diferentes, com ou sem juiz do Sudeste; sem o Sudeste há 154.",
-    "C": "294 não confere: 6 × 71 = 426.",
-    "D": "258 não confere: 6 × 71 = 426.",
+    "C": "294 não confere: nenhuma contagem plausível de painéis chega a ele. O engano mais perto é somar só os pares de regiões vizinhas na lista (15 + 20 + 8 = 43), que dá 6 × 43 = 258; os 6 pares somam 71, e 6 × 71 = 426.",
+    "D": "258 sai de somar só os pares de regiões vizinhas na lista: Norte-Nordeste (15), Nordeste-Sul (20) e Sul-Centro-Oeste (8) = 43, e 6 × 43 = 258. Faltam Norte-Sul (12), Norte-Centro-Oeste (6) e Nordeste-Centro-Oeste (10): são 71 duplas, e 6 × 71 = 426.",
     "E": "Quem marca E põe um juiz por região: 6 × 3 × 5 × 4 × 2 = 720. Mas o painel tem só 3 juízes: o do Sudeste e 2 de outras regiões diferentes."
    },
-   "armadilha": "Aceitar dois juízes da mesma região entre os outros (6 × 91 = 546).",
+   "armadilha": "Contar todos os painéis com 3 regiões diferentes e esquecer que um juiz tem de ser do Sudeste dá 580, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos painéis com um juiz do Sudeste.",
@@ -758,12 +732,12 @@
   ],
   "quadro": [
    {
-    "linha": "6",
+    "linha": "6 opções",
     "nota": "Sudeste"
    },
    {
-    "linha": "71",
-    "nota": "pares"
+    "linha": "3 × 5 + 3 × 4 + 3 × 2 + 5 × 4 + 5 × 2 + 4 × 2 = 15 + 12 + 6 + 20 + 10 + 8 = 71",
+    "nota": "duplas"
    },
    {
     "linha": "6 × 71 = 426",
@@ -780,7 +754,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8e983640": {
   "n": "13",
@@ -804,39 +781,39 @@
    "pista": "Qual é o centro da elipse e quanto valem a e c?",
    "passos": [
     {
-     "faz": "a, c, b",
-     "conta": "a = 1 | c = 1/2 | b² = 1 − 1/4 = 3/4",
-     "porque": "Fio de 2 m, estacas a 1 m.",
+     "faz": "Ache a, c e b",
+     "conta": "2a = 2 → a = 1 | 2c = 1 → c = 1/2 | b² = a² − c² = 1 − 1/4 = 3/4",
+     "porque": "As estacas são os focos da elipse. Todo ponto da elipse tem soma das distâncias aos dois focos igual ao fio esticado: 2a = 2 (a é o semieixo maior, metade do maior diâmetro). A distância entre os focos é 2c = 1. b é o semieixo menor: a ponta do eixo menor fica à distância a de cada foco (a soma das duas é 2a), num triângulo retângulo de catetos b e c e hipotenusa a, então a² = b² + c².",
      "tipo": "calcular"
     },
     {
-     "faz": "Equação",
-     "conta": "(x + 1/2)²/1 + y²/(3/4) = 1 → × 3: 3(x + 1/2)² + 4y² = 3",
-     "porque": "Centro (−1/2, 0).",
+     "faz": "Monte a equação",
+     "conta": "(x + 1/2)²/1 + y²/(3/4) = 1 → 3(x + 1/2)² + 4y² = 3",
+     "porque": "O centro é o meio dos focos F1(−1, 0) e F2(0, 0) da Figura 6: (−1/2, 0), por isso x − (−1/2) = x + 1/2. Com os focos na horizontal, a elipse de centro (h, k) é (x − h)²/a² + (y − k)²/b² = 1. Multiplicando tudo por 3: y²/(3/4) = 4y²/3, que vezes 3 dá 4y².",
      "tipo": "calcular"
     },
     {
-     "faz": "Confira as outras",
-     "conta": "círculo de raio 1: área π | elipse: π × 1 × (√3/2) → razão círculo/elipse = 2/√3 = (2√3)/3",
-     "porque": "B e D falsas.",
+     "faz": "Compare as áreas",
+     "conta": "círculo: π × 1² = π | elipse: π × a × b = π × 1 × √3/2 = π√3/2",
+     "porque": "O círculo tem raio 1 (o fio de 1 m). A área da elipse é π × a × b (a do círculo, π × r × r, com os dois raios trocados pelos semieixos), com b = √(3/4) = √3/2. Áreas diferentes: alternativa B falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Ligue ao gabarito",
-     "conta": "3(x + 1/2)² + 4y² = 3 → alternativa A",
-     "porque": "Equação certa.",
+     "faz": "Calcule a razão das áreas",
+     "conta": "π/(π√3/2) = 2/√3 = (2√3)/3",
+     "porque": "Razão das áreas é a área da circunferência dividida pela da elipse. O π se cancela e sobra 2/√3; multiplicando em cima e embaixo por √3 (√3 × √3 = 3), tira-se a raiz de baixo: 2√3/3, não √3/3. Alternativa D falsa; a equação do passo 2 é a da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — A equação da elipse é 3(x + 1/2)² + 4y² = 3",
    "checagem": "Pontos da figura: (−3/2, 0) dá 3 × 1 + 0 = 3 e (1/2, 0) dá 3 × 1 + 0 = 3, os vértices; (−1/2, √3/2) dá 0 + 4 × 3/4 = 3.",
    "erradas": {
-    "B": "Áreas diferentes: círculo π e elipse π√3/2.",
+    "B": "Achar que, com o mesmo fio (a = 1 na elipse e raio 1 no círculo), as duas curvas cobrem a mesma área. Mas a elipse é achatada: área π × a × b = π × 1 × √3/2 = π√3/2, menor que a do círculo, π × 1² = π.",
     "C": "Quem marca C usa b = 1/2, metade da distância entre as estacas, como semieixo menor. Esse 1/2 é o c; o b sai de b² = 1 − 1/4 = 3/4.",
-    "D": "A razão círculo/elipse é 2/√3 = (2√3)/3, não √3/3.",
+    "D": "√3/3 = 1/√3 sai de tomar b = √3 (ler b² = 3 em vez de 3/4): área da elipse π√3 e razão π/(π√3) = √3/3. Com b = √3/2, a área da elipse é π√3/2 e a razão é 2/√3 = 2√3/3.",
     "E": "(x − 1/2)² + 4y² = 1 põe o centro em (1/2, 0); o centro está em (−1/2, 0)."
    },
-   "armadilha": "Usar c = 1 (a distância entre as estacas) em vez de 2c = 1.",
+   "armadilha": "Tomar a metade da distância entre as estacas, 1/2, como semieixo menor b dá (x + 1/2)² + 4y² = 1, a alternativa C. Esse 1/2 é o c; o b sai de b² = 1 − 1/4 = 3/4.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta sobre elipse e círculo.",
@@ -852,20 +829,20 @@
   ],
   "quadro": [
    {
-    "linha": "a = 1 | c = 1/2 | b² = 1 − 1/4 = 3/4",
-    "nota": "a, c, b"
+    "linha": "2a = 2 → a = 1 | 2c = 1 → c = 1/2 | b² = a² − c² = 1 − 1/4 = 3/4",
+    "nota": "fio = 2a, estacas = 2c"
    },
    {
-    "linha": "(x + 1/2)²/1 + y²/(3/4) = 1 → × 3: 3(x + 1/2)² + 4y² = 3",
-    "nota": "Equação"
+    "linha": "(x + 1/2)²/1 + y²/(3/4) = 1 → 3(x + 1/2)² + 4y² = 3",
+    "nota": "centro (−1/2, 0), vezes 3"
    },
    {
-    "linha": "círculo de raio 1: área π | elipse: π × 1 × (√3/2) → razão círculo/elipse = 2/√3 = (2√3)/3",
-    "nota": "Confira as outras"
+    "linha": "círculo: π × 1² = π | elipse: π × a × b = π × 1 × √3/2 = π√3/2",
+    "nota": "áreas diferentes"
    },
    {
-    "linha": "3(x + 1/2)² + 4y² = 3",
-    "nota": "Ligue ao gabarito"
+    "linha": "π/(π√3/2) = 2/√3 = (2√3)/3",
+    "nota": "razão das áreas"
    }
   ],
   "visual": null,
@@ -878,7 +855,11 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0039"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P6dac350c": {
   "n": "4",
@@ -900,33 +881,27 @@
    "pista": "Qual é o peso de cada cidade?",
    "passos": [
     {
-     "faz": "Produtos",
+     "faz": "Calcule, em cada cidade, a fração de turistas que estão lá e estão muito satisfeitos",
      "conta": "0,45 × 0,75 = 0,3375 | 0,32 × 0,68 = 0,2176 | 0,23 × 0,85 = 0,1955",
-     "porque": "Cidade a cidade.",
+     "porque": "Porcentagem vira decimal (45% = 0,45). Fração de turistas da cidade (45%, 32%, 23%) vezes a fração de satisfeitos dela (75%, 68%, 85%): é uma parte de uma parte, por isso multiplica.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some",
+     "faz": "Some as três fatias",
      "conta": "0,3375 + 0,2176 + 0,1955 = 0,7506",
-     "porque": "Probabilidade total.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao gabarito",
-     "conta": "0,7506 → alternativa D",
-     "porque": "Valor.",
+     "porque": "Cada turista visita uma só cidade: o satisfeito veio da A, da B ou da C, e as três fatias se somam (probabilidade total). É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 0,7506",
    "checagem": "Desvios em torno de 0,75 (satisfação de A): B fica 0,07 abaixo com peso 0,32 (−0,0224) e C fica 0,10 acima com peso 0,23 (+0,023); saldo +0,0006, logo 0,7506.",
    "erradas": {
-    "A": "0,7727 não confere: a média ponderada dá 0,7506.",
+    "A": "0,7727 fica a um décimo de milésimo de 0,7726, que sai de trocar as satisfações de A e C: 0,45 × 0,85 + 0,32 × 0,68 + 0,23 × 0,75 = 0,7726. Cada taxa vai com a fração de turistas da sua cidade: 0,7506.",
     "B": "0,7441 não confere: a média ponderada dá 0,7506.",
     "C": "0,7689 não confere: a média ponderada dá 0,7506 (e nem a média simples das satisfações, 0,76, chega a 0,7689).",
     "E": "0,7846 não confere: a média ponderada dá 0,7506."
    },
-   "armadilha": "Fazer a média simples das satisfações (0,76), sem pesar pelos turistas de cada cidade.",
+   "armadilha": "Ligar a satisfação à cidade errada: pôr os 85% de C nos 45% de turistas de A (e os 75% nos 23% de C) dá 0,45 × 0,85 + 0,32 × 0,68 + 0,23 × 0,75 = 0,7726, praticamente a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "P(muito satisfeito).",
@@ -943,11 +918,11 @@
   "quadro": [
    {
     "linha": "0,45 × 0,75 = 0,3375 | 0,32 × 0,68 = 0,2176 | 0,23 × 0,85 = 0,1955",
-    "nota": "Produtos"
+    "nota": "satisfeitos de cada cidade"
    },
    {
     "linha": "0,3375 + 0,2176 + 0,1955 = 0,7506",
-    "nota": "Some"
+    "nota": "soma das fatias"
    }
   ],
   "visual": null,
@@ -960,7 +935,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2b7ef1ad": {
   "n": "8",
@@ -982,33 +960,44 @@
    "pista": "Se AᵀA = I, quanto vale (det A)²?",
    "passos": [
     {
-     "faz": "Teste E",
-     "conta": "[[√3/2, −1/2], [1/2, √3/2]]: colunas de comprimento 1 e perpendiculares (−√3/4 + √3/4 = 0); det = 3/4 + 1/4 = 1 → verdadeira",
-     "porque": "Rotação de 30°.",
+     "faz": "Teste as colunas da matriz da alternativa E",
+     "conta": "(√3/2)² + (1/2)² = 3/4 + 1/4 = 1 | (−1/2)² + (√3/2)² = 1/4 + 3/4 = 1 | (√3/2) × (−1/2) + (1/2) × (√3/2) = 0",
+     "porque": "AᵀA é a transposta (linhas trocadas pelas colunas) vezes A: cada elemento da diagonal é uma coluna de A multiplicada por ela mesma, termo a termo e somando, e os de fora são uma coluna vezes a outra. AᵀA = I (1 na diagonal, 0 fora) exige que cada coluna dê 1 e que as duas juntas deem 0, como aqui: a matriz da alternativa E é ortogonal.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste A, B e C",
-     "conta": "A: Aᵀ = A⁻¹, não A | B: det pode ser −1 | C: coluna (√2, 1) tem comprimento √3 → não ortogonal",
-     "porque": "Falsas.",
+     "faz": "Calcule o determinante da matriz da alternativa E",
+     "conta": "det = (√3/2) × (√3/2) − (−1/2) × (1/2) = 3/4 + 1/4 = 1",
+     "porque": "Determinante de uma matriz 2 × 2: produto da diagonal principal menos o da secundária. Dá 1, então a alternativa E é toda verdadeira.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Teste a matriz da alternativa C",
+     "conta": "(√2)² + 1² = 2 + 1 = 3",
+     "porque": "A primeira coluna da matriz da alternativa C, (√2, 1), dá 3, e numa matriz ortogonal cada coluna dá 1: ela não é ortogonal, e a alternativa C é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste D",
-     "conta": "ortogonal, mas det = −1/4 − 3/4 = −1, não 1 → falsa → alternativa E",
-     "porque": "Reflexão.",
+     "faz": "Teste a matriz da alternativa D",
+     "conta": "det = (1/2) × (−1/2) − (√3/2) × (√3/2) = −1/4 − 3/4 = −1",
+     "porque": "As colunas dessa matriz, (1/2, √3/2) e (√3/2, −1/2), também dão 1 cada e 0 juntas, então ela é ortogonal, mas o determinante é −1, não 1: a alternativa D é falsa. Ela também derruba a alternativa B, que diz que toda ortogonal tem determinante 1.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Derrube a alternativa A e conclua",
+     "porque": "AᵀA = I quer dizer que Aᵀ é a inversa de A (a matriz que, multiplicada por A, dá I), e não a própria A: na matriz da alternativa E, a transposta troca o −1/2 com o 1/2 e fica diferente dela. A alternativa A é falsa, e sobra a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — A matriz [[√3/2, −1/2], [1/2, √3/2]] é ortogonal e tem determinante igual a 1.",
    "checagem": "Multiplique AᵀA em E: [[√3/2, 1/2], [−1/2, √3/2]] × [[√3/2, −1/2], [1/2, √3/2]] = [[3/4 + 1/4, 0], [0, 1/4 + 3/4]] = I.",
    "erradas": {
-    "A": "O determinante é 1 ou −1, mas a transposta coincide com a inversa, não com a própria matriz.",
-    "B": "Há ortogonais com determinante −1 (como a matriz da D).",
-    "C": "A coluna (√2, 1) tem comprimento √3, não 1: não é ortogonal.",
+    "A": "O determinante é mesmo 1 ou −1, mas a transposta coincide com a inversa, não com a própria matriz: na matriz da alternativa E, que é ortogonal, a transposta troca o −1/2 com o 1/2 e fica diferente dela.",
+    "B": "Há matrizes ortogonais com determinante −1: a da alternativa D tem det = −1/4 − 3/4 = −1.",
+    "C": "A primeira coluna, (√2, 1), dá (√2)² + 1² = 3, e numa matriz ortogonal cada coluna dá 1: não é ortogonal (o determinante 2 − 1 = 1 não basta).",
     "D": "É ortogonal, mas o determinante é −1/4 − 3/4 = −1."
    },
-   "armadilha": "Confundir \"transposta igual à inversa\" com \"transposta igual à própria matriz\" (simétrica).",
+   "armadilha": "Confundir \"transposta igual à inversa\" com \"transposta igual à própria matriz\" e marcar a alternativa A. A matriz ortogonal da alternativa E não é igual à sua transposta.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta.",
@@ -1024,16 +1013,20 @@
   ],
   "quadro": [
    {
-    "linha": "[[√3/2, −1/2], [1/2, √3/2]]: colunas de comprimento 1 e perpendiculares (−√3/4 + √3/4 = 0); det = 3/4 + 1/4 = 1 → verdadeira",
-    "nota": "Teste E"
+    "linha": "(√3/2)² + (1/2)² = 3/4 + 1/4 = 1 | (−1/2)² + (√3/2)² = 1/4 + 3/4 = 1 | (√3/2) × (−1/2) + (1/2) × (√3/2) = 0",
+    "nota": "colunas (alternativa E)"
    },
    {
-    "linha": "A: Aᵀ = A⁻¹, não A | B: det pode ser −1 | C: coluna (√2, 1) tem comprimento √3 → não ortogonal",
-    "nota": "Teste A, B e C"
+    "linha": "det = (√3/2) × (√3/2) − (−1/2) × (1/2) = 3/4 + 1/4 = 1",
+    "nota": "det (alternativa E)"
    },
    {
-    "linha": "ortogonal, mas det = −1/4 − 3/4 = −1, não 1 → falsa",
-    "nota": "Teste D"
+    "linha": "(√2)² + 1² = 2 + 1 = 3",
+    "nota": "1ª coluna (alternativa C)"
+   },
+   {
+    "linha": "det = (1/2) × (−1/2) − (√3/2) × (√3/2) = −1/4 − 3/4 = −1",
+    "nota": "det (alternativa D)"
    }
   ],
   "visual": null,
@@ -1046,7 +1039,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4c7b3b39": {
   "n": "10",
@@ -1080,13 +1076,13 @@
    "passos": [
     {
      "faz": "Fatore 144 e iguale os expoentes",
-     "conta": "2^(5x − 6y) · 3^(−x + 4y) = 2⁴ · 3² → 5x − 6y = 4 | −x + 4y = 2",
-     "porque": "Com x e y inteiros, os expoentes são inteiros, e a fatoração em primos é única; por isso cada expoente se iguala ao de 144.",
+     "conta": "2^(5x − 6y) × 3^(−x + 4y) = 2⁴ × 3² → 5x − 6y = 4 | −x + 4y = 2",
+     "porque": "144 = 16 × 9 = 2⁴ × 3². Com x e y inteiros, os expoentes são inteiros, e a fatoração em primos é única (todo inteiro se escreve de um só jeito como produto de primos); por isso o expoente do 2 é 4 e o do 3 é 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o sistema",
-     "conta": "x = 4y − 2 → 5(4y − 2) − 6y = 4 → 14y = 14 → y = 1, x = 2",
+     "conta": "x = 4y − 2 → 5(4y − 2) − 6y = 4 → 14y = 14 → y = 1 | x = 4 × 1 − 2 = 2",
      "porque": "Isole x na segunda equação e substitua na primeira; o 10 passa somando e o 14 passa dividindo.",
      "tipo": "calcular"
     },
@@ -1098,26 +1094,25 @@
     },
     {
      "faz": "Simplifique os logaritmos",
-     "conta": "log₂(3²) = 2 log₂ 3 | log₃ 1 = 0 → S = 2 log₂ 3",
-     "porque": "O expoente desce multiplicando, e 2⁰ = 1, cujo logaritmo em qualquer base é zero.",
+     "conta": "log₂(3²) = 2 log₂ 3 | log₃ 1 = 0 | S = 2 log₂ 3 − 0 = 2 log₂ 3",
+     "porque": "log_b(a^k) = k × log_b a: o expoente desce multiplicando. E 2⁰ = 1, e log de 1 em qualquer base é zero.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "S = 2 log₂ 3 → alternativa E",
-     "porque": "O segundo logaritmo some; só sobra o termo 2 log₂ 3.",
+     "porque": "O segundo logaritmo some; só sobra o termo 2 log₂ 3: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — S = 2 log₂ 3",
    "checagem": "Substitua x = 2 e y = 1 na equação: 2^(10 − 6) · 3^(−2 + 4) = 2⁴ · 3² = 16 · 9 = 144. Confere.",
    "erradas": {
-    "A": "2 log₂ 3 − 3 log₃ 2 não confere: o termo −3 log₃ 2 exigiria 2^(x − 2) = 2³, ou x = 5, mas o sistema dá x = 2 e 2⁰ = 1.",
-    "B": "2 log₂ 3 − log₃ 2 não confere: o termo −log₃ 2 exigiria x − 2 = 1, ou x = 3, mas com x = 3 a equação −x + 4y = 2 daria y = 5/4, que não é inteiro.",
-    "C": "3 log₂ 3 − log₃ 2 não confere: 3 log₂ 3 exigiria y + 1 = 3, ou y = 2, e então 5x − 6y = 4 daria x = 3,2, que não é inteiro.",
-    "D": "3 log₃ 2 não confere: com y = 1 o primeiro termo é log₂ 9 = 2 log₂ 3, que não se anula; e o segundo termo é zero, não um múltiplo de log₃ 2."
+    "A": "2 log₂ 3 − 3 log₃ 2 não confere: pede log₃(2³), isto é, x − 2 = 3 e x = 5; mas x = 5 e y = 1 não satisfazem −x + 4y = 2 (−5 + 4 = −1). O sistema dá x = 2, e log₃(2⁰) = log₃ 1 = 0.",
+    "B": "2 log₂ 3 − log₃ 2 sai de achar que 2⁰ vale 2: aí o segundo termo vira log₃ 2. Mas todo número diferente de zero elevado a 0 dá 1, e log₃ 1 = 0.",
+    "C": "3 log₂ 3 − log₃ 2 não confere: pede y + 1 = 3 (y = 2) e x − 2 = 1 (x = 3), par que não satisfaz a equação: com y = 2, 5x − 6y = 4 daria x = 3,2, não inteiro. O par certo é x = 2, y = 1.",
+    "D": "3 log₃ 2 troca os papéis do 2 e do 3 em 2 log₂ 3. Com y = 1, o primeiro termo é log₂(3²) = 2 log₂ 3, e o segundo é log₃ 1 = 0."
    },
-   "armadilha": "Achar que o segundo logaritmo sobra: com x = 2 ele vira log₃ 1 = 0.",
+   "armadilha": "Achar que 2⁰ vale 2 e manter −log₃ 2, alternativa B: com x = 2, o segundo termo é log₃ 1 = 0.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de S depois de achar os inteiros x e y.",
@@ -1133,23 +1128,23 @@
   ],
   "quadro": [
    {
-    "linha": "144 = 2⁴ · 3²",
-    "nota": "fatorar"
+    "linha": "2^(5x − 6y) × 3^(−x + 4y) = 2⁴ × 3²",
+    "nota": "144 = 2⁴ × 3²"
    },
    {
     "linha": "5x − 6y = 4 | −x + 4y = 2",
     "nota": "igualar expoentes"
    },
    {
-    "linha": "x = 4y − 2 → 14y = 14 → y = 1",
-    "nota": "substituir e resolver"
+    "linha": "14y = 14",
+    "nota": "substituir"
    },
    {
-    "linha": "x = 4 · 1 − 2 = 2",
+    "linha": "x = 4 × 1 − 2 = 2",
     "nota": "voltar em x"
    },
    {
-    "linha": "S = log₂ 9 − log₃ 1 = 2 log₂ 3 − 0",
+    "linha": "S = 2 log₂ 3 − 0 = 2 log₂ 3",
     "nota": "calcular S"
    }
   ],
@@ -1167,7 +1162,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0074"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd122f0a5": {
   "n": "14",
@@ -1309,7 +1307,7 @@
    "antes": {
     "texto": "O reservatório é um prisma deitado: a seção é o trapézio da vista lateral e o comprimento é 2 m da vista frontal. Na metade da altura o líquido forma um trapézio menor, com a base de baixo 1,5 m e a de cima na largura que o reservatório tem a 0,6 m do fundo. Como as laterais são retas, a largura cresce de forma linear: na metade da altura ela fica na média de 1,5 m e 2,5 m.",
     "formulas": [
-     "área do trapézio = (B + b)/2 · h",
+     "área do trapézio = (B + b)/2 × h",
      "volume do prisma = área da seção × comprimento"
     ],
     "simbolos": [
@@ -1332,61 +1330,61 @@
     {
      "faz": "Ache a largura na metade da altura",
      "conta": "b(0,6) = (1,5 + 2,5)/2 = 2,0 m",
-     "porque": "Com as laterais retas, a largura varia linearmente de 1,5 m (fundo) a 2,5 m (topo); na metade da altura é a média das duas.",
+     "porque": "O nível fica na metade da altura: 1,2/2 = 0,6 m do fundo. Com as laterais retas, a largura cresce por igual de 1,5 m (fundo) a 2,5 m (topo); na metade da altura ela é a média das duas.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área da seção do líquido",
-     "conta": "(1,5 + 2,0)/2 · 0,6 = 1,75 · 0,6 = 1,05 m²",
-     "porque": "O líquido ocupa um trapézio de bases 1,5 m e 2,0 m e altura 0,6 m.",
+     "conta": "(1,5 + 2,0)/2 × 0,6 = 1,75 × 0,6 = 1,05 m²",
+     "porque": "O líquido ocupa um trapézio de bases 1,5 m e 2,0 m e altura 0,6 m, e a área do trapézio é (B + b)/2 × h: a média das bases vezes a altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pelo comprimento",
-     "conta": "1,05 m² · 2 m = 2,1 m³",
+     "conta": "1,05 × 2 = 2,1 m³",
      "porque": "A vista frontal mostra que o reservatório tem 2 m de comprimento; volume de prisma é seção vezes comprimento.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "2,1 m³ → alternativa E",
-     "porque": "O volume de líquido é 2,1 m³.",
+     "conta": "",
+     "porque": "O volume de líquido é 2,1 m³, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 2,1 m³",
-   "checagem": "O volume total é (1,5 + 2,5)/2 · 1,2 · 2 = 4,8 m³ e a metade de cima, mais larga, tem (2,0 + 2,5)/2 · 0,6 · 2 = 2,7 m³. Somando, 2,1 + 2,7 = 4,8 m³: fecha, e o líquido é menos da metade, como esperado.",
+   "checagem": "O volume total é (1,5 + 2,5)/2 × 1,2 × 2 = 4,8 m³ e a metade de cima, mais larga, tem (2,0 + 2,5)/2 × 0,6 × 2 = 2,7 m³. Somando, 2,1 + 2,7 = 4,8 m³: fecha, e o líquido é menos da metade, como esperado.",
    "erradas": {
-    "A": "3,2 não confere: o líquido fica na metade de baixo, a mais estreita, então tem menos que a metade do total (4,8 ÷ 2 = 2,4 m³); 3,2 passa disso.",
-    "B": "4,2 sai de esquecer de dividir por 2 a soma das bases: (1,5 + 2,0) · 0,6 · 2 = 4,2.",
-    "C": "4,8 é o volume do reservatório cheio: (1,5 + 2,5)/2 · 1,2 · 2 = 4,8 m³.",
-    "D": "2,4 sai de tomar metade do volume total: 4,8 ÷ 2 = 2,4. Isso só valeria se as paredes fossem verticais; a parte de baixo é mais estreita."
+    "A": "Com o nível a 0,6 m, o líquido é um trapézio de bases 1,5 m e 2,0 m: (1,5 + 2,0)/2 × 0,6 × 2 = 2,1 m³. 3,2 m³ passa até da metade do reservatório cheio, 4,8/2 = 2,4 m³, e a metade de baixo é a mais estreita.",
+    "B": "4,2 sai de esquecer de dividir por 2 a soma das bases: (1,5 + 2,0) × 0,6 × 2 = 4,2. A área do trapézio é (B + b)/2 × h.",
+    "C": "4,8 sai de usar a altura inteira, 1,2 m, em vez do nível de 0,6 m: (1,5 + 2,5)/2 × 1,2 × 2 = 4,8 m³, o reservatório cheio.",
+    "D": "2,4 sai de tomar metade do volume total: 4,8/2 = 2,4. Isso só valeria se as paredes fossem verticais; a parte de baixo é mais estreita."
    },
-   "armadilha": "Metade da altura não é metade do volume: a parte de baixo do trapézio é mais estreita.",
+   "armadilha": "A pegadinha é achar que metade da altura é metade do volume: 4,8/2 = 2,4 m³, alternativa D. A metade de baixo do trapézio é mais estreita e guarda só 2,1 m³.",
    "alerta": "",
    "essencial": {
     "pede": "O volume de líquido, em m³, com o nível na metade da altura do reservatório.",
-    "chave": "Na metade da altura a largura é 2,0 m; seção (1,5 + 2,0)/2 · 0,6 = 1,05 m² vezes 2 m = 2,1 m³.",
+    "chave": "Na metade da altura a largura é 2,0 m; seção (1,5 + 2,0)/2 × 0,6 = 1,05 m² vezes 2 m = 2,1 m³.",
     "cuidado": "Não divida o volume total por 2: a seção do líquido é um trapézio menor."
    }
   },
   "caminhos": [
    {
     "nome": "pela diferença",
-    "ideia": "volume total 4,8 m³ menos a metade de cima, (2,0 + 2,5)/2 · 0,6 · 2 = 2,7 m³, dá 2,1 m³"
+    "ideia": "volume total 4,8 m³ menos a metade de cima, (2,0 + 2,5)/2 × 0,6 × 2 = 2,7 m³, dá 2,1 m³"
    }
   ],
   "quadro": [
    {
-    "linha": "b = (1,5 + 2,5)/2 = 2,0",
+    "linha": "b(0,6) = (1,5 + 2,5)/2 = 2,0 m",
     "nota": "largura na metade da altura"
    },
    {
-    "linha": "(1,5 + 2,0)/2 · 0,6 = 1,05",
+    "linha": "(1,5 + 2,0)/2 × 0,6 = 1,75 × 0,6 = 1,05 m²",
     "nota": "área da seção do líquido"
    },
    {
-    "linha": "1,05 · 2 = 2,1 m³",
+    "linha": "1,05 × 2 = 2,1 m³",
     "nota": "vezes o comprimento"
    }
   ],
@@ -1400,6 +1398,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

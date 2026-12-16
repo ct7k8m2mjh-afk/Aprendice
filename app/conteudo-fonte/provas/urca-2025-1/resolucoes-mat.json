@@ -467,13 +467,13 @@
     {
      "faz": "Abra o primeiro log",
      "conta": "log_a (bc) = log_a b + log_a c = 1/2 + 3 = 7/2",
-     "porque": "log_a b é o inverso de log_b a = 2.",
+     "porque": "Dados: log_b a = 2 e log_a c = 3. O log é o expoente: log_b a = 2 quer dizer b² = a, então b = a^(1/2) e log_a b = 1/2 (trocar a base e o logaritmando, o número de dentro do log, inverte o valor). Log do produto vira soma: log_a (bc) = log_a b + log_a c.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache log_b c",
      "conta": "log_b c = log_b a × log_a c = 2 × 3 = 6",
-     "porque": "Ir de b para a e de a para c é ir de b para c.",
+     "porque": "log_b c não foi dado. Como b² = a e a³ = c, c = (b²)³ = b^6: log_b c = 2 × 3 = 6.",
      "tipo": "calcular"
     },
     {
@@ -484,20 +484,20 @@
     },
     {
      "faz": "Subtraia",
-     "conta": "7/2 − 8 = 7/2 − 16/2 = −9/2 → alternativa C",
-     "porque": "A pergunta é o primeiro menos o segundo.",
+     "conta": "7/2 − 8 = 7/2 − 16/2 = −9/2",
+     "porque": "A pergunta é o primeiro menos o segundo; 8 = 16/2. Dá −9/2, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — −9/2",
    "checagem": "Com números: b = 2, a = 4 (log₂ 4 = 2) e c = 64 (log₄ 64 = 3). Então log₄ (2 × 64) = log₄ 128 = 3,5 e log₂ (64 × 4) = log₂ 256 = 8; 3,5 − 8 = −4,5 = −9/2.",
    "erradas": {
-    "A": "6/5 não confere: com b = 2, a = 4 e c = 64 a expressão vale 3,5 − 8 = −4,5, e não 1,2.",
-    "B": "3/4 não confere: com b = 2, a = 4 e c = 64 a expressão vale −4,5, e não 0,75.",
-    "D": "−9/4 não confere: com b = 2, a = 4 e c = 64 a expressão vale −4,5, o dobro de −9/4.",
-    "E": "−3/2 não confere: com b = 2, a = 4 e c = 64 a expressão vale −4,5, e não −1,5."
+    "A": "6/5 não sai de engano comum: é positivo, e o mais perto disso é subtrair na ordem trocada, 8 − 7/2 = 9/2. Como log_b (ca) = 8 é maior que log_a (bc) = 7/2, o primeiro menos o segundo é negativo: 7/2 − 8 = −9/2.",
+    "B": "3/4 também é positivo e não sai de engano comum; o mais perto é dividir em vez de multiplicar no encadeamento, log_b c = 3/2, que dá 7/2 − (3/2 + 2) = 0. O certo é log_b c = 2 × 3 = 6, e 7/2 − 8 = −9/2.",
+    "D": "−9/4 é a metade de −9/2: aparece quando se troca o denominador 2 por 4 na subtração final, (7 − 16)/4. O 8 vira 16/2 e o denominador continua 2: 7/2 − 16/2 = −9/2.",
+    "E": "−3/2 sai de usar log_b c = 3, copiando o log_a c dado: 7/2 − (3 + 2) = −3/2. A base mudou de a para b: como b² = a e a³ = c, c = b^6 e log_b c = 6; então 7/2 − 8 = −9/2."
    },
-   "armadilha": "log_a b não é 2: é o inverso, 1/2, porque base e logaritmando trocaram de lugar.",
+   "armadilha": "Achar que log_b c também vale 3, como log_a c: a base mudou de a para b, e log_b c = 2 × 3 = 6. Com 3, a conta dá 7/2 − (3 + 2) = −3/2, alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de log_a (bc) − log_b (ca), dados log_b a = 2 e log_a c = 3.",
@@ -513,23 +513,19 @@
   ],
   "quadro": [
    {
-    "linha": "log_a (bc) = log_a b + log_a c",
+    "linha": "log_a (bc) = log_a b + log_a c = 1/2 + 3 = 7/2",
+    "nota": "log do produto; log_a b = 1/2"
+   },
+   {
+    "linha": "log_b c = log_b a × log_a c = 2 × 3 = 6",
+    "nota": "c = b^6"
+   },
+   {
+    "linha": "log_b (ca) = log_b c + log_b a = 6 + 2 = 8",
     "nota": "log do produto"
    },
    {
-    "linha": "log_a (bc) = 1/2 + 3 = 7/2",
-    "nota": "log_a b = 1/2"
-   },
-   {
-    "linha": "log_b c = 2 × 3 = 6",
-    "nota": "encadeamento"
-   },
-   {
-    "linha": "log_b (ca) = 6 + 2 = 8",
-    "nota": "log do produto"
-   },
-   {
-    "linha": "7/2 − 8 = −9/2",
+    "linha": "7/2 − 8 = 7/2 − 16/2 = −9/2",
     "nota": "diferença"
    }
   ],
@@ -543,7 +539,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P819edfee": {
   "n": "28",
@@ -584,44 +583,44 @@
    "passos": [
     {
      "faz": "Monte a condição de PG",
-     "conta": "(−n)² = (2 + n)(1 − n) → n² = 2 − n − n²",
-     "porque": "O termo do meio, −n, ao quadrado tem de ser o produto dos extremos.",
+     "conta": "(−n)² = (2 + n)(1 − n) → n² = 2 − 2n + n − n² → n² = 2 − n − n²",
+     "porque": "Numa PG (progressão geométrica), o termo do meio ao quadrado é o produto dos extremos. Na expansão, cada termo do 1º parêntese multiplica cada termo do 2º; −2n + n = −n.",
      "tipo": "calcular"
     },
     {
      "faz": "Organize a equação do 2º grau",
-     "conta": "n² = 2 − n − n² → 2n² + n − 2 = 0",
+     "conta": "n² + n² + n − 2 = 0 → 2n² + n − 2 = 0",
      "porque": "Passe tudo para um lado: o −n² vira +n² e soma com o n² da esquerda.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva por Bhaskara",
-     "conta": "Δ = 1 + 16 = 17 → n = (−1 ± √17)/4 → n ≈ 0,78 ou n ≈ −1,28",
-     "porque": "Com √17 ≈ 4,12, as raízes são (−1 + 4,12)/4 ≈ 0,78 e (−1 − 4,12)/4 ≈ −1,28.",
+     "conta": "Δ = 1² − 4 × 2 × (−2) = 17 | n = (−1 ± √17)/4 → n ≈ 0,78 ou n ≈ −1,28",
+     "porque": "Fórmula de Bhaskara para an² + bn + c = 0: Δ = b² − 4ac e n = (−b ± √Δ)/(2a), aqui com a = 2, b = 1 e c = −2. Com √17 ≈ 4,12: (−1 + 4,12)/4 ≈ 0,78 e (−1 − 4,12)/4 ≈ −1,28.",
      "tipo": "calcular"
     },
     {
      "faz": "Localize as raízes nos intervalos",
      "conta": "−3/2 = −1,5 < −1,28 < −1,25 = −5/4",
-     "porque": "A raiz −1,28 cai em C. A outra, 0,78, passa de 3/4 = 0,75 e não está em nenhum intervalo.",
+     "porque": "A raiz −1,28 cai no intervalo da alternativa C. A outra, 0,78, passa de 3/4 = 0,75 e não está em nenhum intervalo.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "n ≈ −1,28 ∈ (−3/2, −5/4) → alternativa C",
-     "porque": "Só a raiz negativa está dentro de um dos intervalos oferecidos.",
+     "conta": "",
+     "porque": "Só a raiz negativa está dentro de um dos intervalos oferecidos: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — −3/2 < n < −5/4",
-   "checagem": "Teste n ≈ −1,28: os termos ficam cerca de 0,72; 1,28; 2,28, e as razões 1,28 ÷ 0,72 e 2,28 ÷ 1,28 dão ambas cerca de 1,78. É mesmo uma PG.",
+   "checagem": "Teste n ≈ −1,28: os termos ficam cerca de 0,72; 1,28; 2,28, e as razões 1,28/0,72 e 2,28/1,28 dão ambas cerca de 1,78. É mesmo uma PG.",
    "erradas": {
     "A": "−1 < n < −5/4 não confere: −1 é maior que −5/4 = −1,25, então nenhum número fica entre eles; o intervalo é vazio.",
     "B": "−3 < n < −3/2 não confere: as raízes são cerca de −1,28 e 0,78, e nenhuma é menor que −1,5.",
     "D": "5/4 < n < 3/2 sai de trocar o sinal do termo em n: 2n² − n − 2 = 0 dá n = (1 ± √17)/4 ≈ 1,28, que cai nesse intervalo.",
     "E": "0 < n < 3/4 quase pega a raiz positiva, mas ela vale (−1 + √17)/4 ≈ 0,78, maior que 3/4 = 0,75."
    },
-   "armadilha": "O termo do meio é −n, e (−n)² = n²; quem erra o sinal ao expandir (2 + n)(1 − n) cai no intervalo positivo errado.",
+   "armadilha": "Errar o sinal ao juntar −2n + n (escrever +n em vez de −n) leva a 2n² − n − 2 = 0, com raiz ≈ 1,28, e à alternativa D; o certo é 2 − 2n + n − n² = 2 − n − n².",
    "alerta": "A equação tem duas raízes que formam PG (≈ 0,78 e ≈ −1,28), mas só a negativa está entre os intervalos oferecidos.",
    "essencial": {
     "pede": "Em que intervalo está o n que faz (2 + n, −n, 1 − n) ser PG.",
@@ -641,19 +640,23 @@
     "nota": "meio ao quadrado = produto dos extremos"
    },
    {
+    "linha": "n² = 2 − n − n²",
+    "nota": "expande com cuidado no sinal"
+   },
+   {
     "linha": "2n² + n − 2 = 0",
     "nota": "equação organizada"
    },
    {
-    "linha": "n = (−1 ± √17)/4",
-    "nota": "Bhaskara, Δ = 17"
+    "linha": "Δ = 1² − 4 × 2 × (−2) = 17",
+    "nota": "Bhaskara"
    },
    {
     "linha": "n ≈ 0,78 ou n ≈ −1,28",
     "nota": "√17 ≈ 4,12"
    },
    {
-    "linha": "−1,5 < −1,28 < −1,25 → C",
+    "linha": "−3/2 = −1,5 < −1,28 < −1,25 = −5/4",
     "nota": "intervalo que contém a raiz"
    }
   ],
@@ -667,7 +670,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb0c16d2a": {
   "n": "20",
@@ -704,32 +710,23 @@
    "passos": [
     {
      "faz": "Ligue P aos vértices",
-     "conta": "região de C = (1/2)[PCA] + (1/2)[PCD]",
-     "porque": "E é o meio de CA, então PE divide o triângulo PCA em duas partes iguais; o mesmo faz PF em PCD. A região do vértice C pega metade de cada um.",
+     "porque": "Ligue P aos quatro vértices: o trapézio fica dividido em quatro triângulos, PCA, PCD, PDB e PBA. E é o ponto médio de CA, então PE divide o triângulo PCA em duas partes de mesma área (bases CE e EA iguais e mesma altura, a distância de P ao lado CA). Do mesmo jeito, PF divide PCD ao meio. A região do vértice C (área 16) é metade de PCA mais metade de PCD.",
      "tipo": "localizar"
     },
     {
      "faz": "Some as regiões opostas",
-     "conta": "região C + região B = (1/2)([PCA] + [PCD] + [PDB] + [PBA])",
-     "porque": "A região de B pega metade de PDB e metade de PBA. Juntas, as regiões de C e B têm metade de cada um dos quatro triângulos: metade do trapézio. O mesmo vale para as regiões de D e de A.",
+     "porque": "A região do vértice B (área α) é metade de PDB mais metade de PBA (G e H são pontos médios). Juntas, as regiões de C e de B têm metade de cada um dos quatro triângulos, isto é, metade do trapézio. O mesmo vale para as regiões de D e de A: as duas somas são iguais.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Monte a igualdade e resolva",
+     "conta": "16 + α = 20 + 36 → 16 + α = 56 → α = 56 − 16 → α = 40",
+     "porque": "As regiões opostas são 16 (vértice C) com α (vértice B) e 20 (vértice D) com 36 (vértice A). O 16 passa para o outro lado subtraindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a igualdade com os valores",
-     "conta": "16 + α = 20 + 36",
-     "porque": "As regiões opostas são 16 (vértice C) com α (vértice B) e 20 (vértice D) com 36 (vértice A).",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Resolva",
-     "conta": "16 + α = 56 → α = 40",
-     "porque": "Passe o 16 para o outro lado subtraindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "α = 40 → alternativa C",
-     "porque": "A área da região do vértice B é 40.",
+     "faz": "Marque a alternativa",
+     "porque": "A área da região do vértice B é 40: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -741,7 +738,7 @@
     "D": "46 não confere: com α = 46, as opostas dariam 16 + 46 = 62 contra 20 + 36 = 56.",
     "E": "52 não confere: com α = 52, as opostas dariam 16 + 52 = 68 contra 20 + 36 = 56."
    },
-   "armadilha": "Usar a regra das áreas do retângulo cortado por retas paralelas (produtos cruzados iguais): aqui os cortes vão aos pontos médios, e a regra é a das somas opostas.",
+   "armadilha": "Usar a regra dos produtos, como no retângulo cortado por paralelas (16 × α = 20 × 36), dá α = 45, que nem está entre as alternativas. Aqui os cortes vão aos pontos médios e a regra é de soma: 16 + α = 20 + 36, α = 40.",
    "alerta": "",
    "essencial": {
     "pede": "A área α da quarta região quando P é ligado aos pontos médios dos lados.",
@@ -757,20 +754,8 @@
   ],
   "quadro": [
    {
-    "linha": "região C = (1/2)[PCA] + (1/2)[PCD]",
-    "nota": "medianas PE e PF"
-   },
-   {
-    "linha": "C + B = D + A = metade",
-    "nota": "regiões opostas"
-   },
-   {
-    "linha": "16 + α = 20 + 36",
-    "nota": "monta a igualdade"
-   },
-   {
-    "linha": "α = 56 − 16 = 40",
-    "nota": "resolve"
+    "linha": "16 + α = 20 + 36 → 16 + α = 56 → α = 56 − 16 → α = 40",
+    "nota": "regiões opostas somam o mesmo"
    }
   ],
   "visual": null,
@@ -783,7 +768,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4db2bbce": {
   "n": "23",
@@ -821,7 +809,7 @@
     {
      "faz": "Localize o ângulo e o triângulo",
      "conta": "ângulo CÂB, entre AC e AB | triângulo ABC, reto em B",
-     "porque": "E está sobre AB, então o ângulo entre AC e AE é o mesmo que entre AC e AB. Leia o alerta sobre o nome do ângulo.",
+     "porque": "O enunciado chama de β o ângulo EĈA, mas o gabarito oficial (alternativa E) é o cosseno do ângulo em A, entre AC e AB, marcado na figura. Como E está sobre AB, esse ângulo é o mesmo que CÂE.",
      "tipo": "localizar"
     },
     {
@@ -838,8 +826,7 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "2/√5 → alternativa E",
-     "porque": "É exatamente o valor da alternativa E.",
+     "porque": "cos CÂB = 2/√5, exatamente o valor da alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -851,36 +838,32 @@
     "C": "√2(4 + √5)/(4√5) ≈ 0,986 não confere com cos CÂB = 4/(2√5) ≈ 0,894.",
     "D": "(4 − √5)/(4√5) ≈ 0,197 não confere com cos CÂB = 4/(2√5) ≈ 0,894."
    },
-   "armadilha": "A hipotenusa é a diagonal 2√5, não √5: esquecer o 2 dá 4/√5, maior que 1.",
+   "armadilha": "Tomar a hipotenusa como √5 em vez de 2√5 e chegar a 4/√5, alternativa A, maior que 1: nenhum cosseno passa de 1. A diagonal é √(16 + 4) = 2√5.",
    "alerta": "Problema da prova: o enunciado escreve β = EĈA (vértice em C), e a figura marca arcos em A, em E e em C. O ângulo com vértice em C, entre CE e CA, tem cosseno 3/√10 ≈ 0,949, que não está em nenhuma alternativa. O gabarito oficial E (2/√5) é o cosseno do ângulo em A, entre AC e AB, e a questão não foi anulada nem teve gabarito alterado na resposta aos recursos da CEV/URCA. Por isso a resolução calcula o ângulo em A, chamado aqui de CÂB; β fica só para o ângulo em C do enunciado.",
    "essencial": {
     "pede": "O cosseno do ângulo marcado em A, entre a diagonal AC e o lado AB.",
-    "chave": "Diagonal AC = √(16 + 4) = 2√5; cos = AB/AC = 4/(2√5) = 2/√5.",
+    "chave": "Diagonal AC = √(16 + 4) = 2√5 | cos = AB/AC = 4/(2√5) = 2/√5.",
     "cuidado": "A hipotenusa é 2√5; um cosseno nunca passa de 1 nem é negativo para ângulo agudo."
    }
   },
   "caminhos": [
    {
     "nome": "tangente",
-    "ideia": "tg CÂB = BC/AB = 2/4 = 1/2; com 1 + tg² = 1/cos², cos² = 4/5 e cos = 2/√5."
+    "ideia": "tg CÂB = BC/AB = 2/4 = 1/2 | 1 + tg² = 1/cos² → cos² = 4/5 → cos = 2/√5."
    }
   ],
   "quadro": [
    {
-    "linha": "AC² = 4² + 2² = 20",
+    "linha": "triângulo ABC, reto em B",
+    "nota": "ângulo em A"
+   },
+   {
+    "linha": "AC = 2√5 cm",
     "nota": "Pitágoras no triângulo ABC"
    },
    {
-    "linha": "AC = 2√5",
-    "nota": "diagonal"
-   },
-   {
-    "linha": "cos CÂB = 4/(2√5)",
+    "linha": "2/√5",
     "nota": "adjacente sobre hipotenusa"
-   },
-   {
-    "linha": "cos CÂB = 2/√5",
-    "nota": "simplificou por 2"
    }
   ],
   "visual": null,
@@ -898,7 +881,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4065b49b": {
   "n": "22",
@@ -913,7 +899,7 @@
    "antes": {
     "texto": "Cada pessoa escolhe um carro, e as escolhas se multiplicam. O único caso que fere a regra é as três pessoas no mesmo carro, porque cada carro leva no máximo duas. Conte tudo e tire esse caso.",
     "formulas": [
-     "total = 4 · 4 · 4 (cada pessoa escolhe um dos 4 carros)",
+     "total = 4 × 4 × 4 (cada pessoa escolhe um dos 4 carros)",
      "permitidos = total − proibidos"
     ],
     "simbolos": [
@@ -931,14 +917,14 @@
    "passos": [
     {
      "faz": "Conte as escolhas sem a restrição",
-     "conta": "4 · 4 · 4 = 4³ = 64",
-     "porque": "Cada uma das 3 pessoas pode ir em qualquer um dos 4 carros, independentemente das outras.",
+     "conta": "4 × 4 × 4 = 4³ = 64",
+     "porque": "As três pessoas são diferentes, e cada uma escolhe um dos 4 carros sem depender das outras: as opções se multiplicam (princípio multiplicativo). 4³ é a forma curta de 4 × 4 × 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os casos proibidos",
      "conta": "três no mesmo carro: 4",
-     "porque": "A lotação só é estourada quando as três escolhem o mesmo carro, e há 4 carros para isso acontecer.",
+     "porque": "A lotação só é estourada quando as três escolhem o mesmo carro: um caso para cada um dos 4 carros.",
      "tipo": "calcular"
     },
     {
@@ -949,20 +935,20 @@
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "60 maneiras → alternativa D",
-     "porque": "A pergunta é de quantas maneiras as três podem viajar respeitando a lotação.",
+     "conta": "60 maneiras",
+     "porque": "A pergunta é de quantas maneiras as três podem viajar respeitando a lotação: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 60 maneiras.",
-   "checagem": "Conte direto pelos casos: todas em carros diferentes, 4 · 3 · 2 = 24; duas juntas e uma sozinha, C(3, 2) · 4 · 3 = 3 · 12 = 36. Total 24 + 36 = 60.",
+   "checagem": "Conte direto pelos casos: todas em carros diferentes, 4 × 3 × 2 = 24 | duas juntas e uma sozinha, 3 × 4 × 3 = 36 (3 duplas possíveis). Total 24 + 36 = 60.",
    "erradas": {
-    "A": "36 sai de contar só os casos com duas pessoas juntas: C(3, 2) · 4 · 3 = 36. Faltam os 24 casos com cada pessoa num carro diferente.",
-    "B": "24 sai de contar só os casos com cada pessoa num carro diferente: 4 · 3 · 2 = 24. Faltam os 36 com duas no mesmo carro.",
-    "C": "48 sai de 4 · 4 · 3: tira sempre um carro da 3ª pessoa. Ela só perde opção quando as duas primeiras dividem carro (4 casos): 64 − 4 = 60.",
-    "E": "16 não confere: só os casos com as três em carros diferentes já são 4 · 3 · 2 = 24, mais que 16."
+    "A": "36 sai de contar só os casos com duas pessoas juntas: 3 duplas possíveis × 4 carros para a dupla × 3 carros para a terceira pessoa, 3 × 4 × 3 = 36. Faltam os 24 casos com cada pessoa num carro diferente.",
+    "B": "24 sai de contar só os casos com cada pessoa num carro diferente: 4 × 3 × 2 = 24. Faltam os 36 com duas no mesmo carro.",
+    "C": "48 sai de 4 × 4 × 3: tira sempre um carro da 3ª pessoa. Ela só perde opção quando as duas primeiras dividem carro (4 casos, com 3 opções cada); nos outros 12 ela tem 4: 4 × 3 + 12 × 4 = 60.",
+    "E": "16 não confere: nenhuma contagem das viagens chega a 16. Só os casos com as três em carros diferentes já são 4 × 3 × 2 = 24, mais que 16."
    },
-   "armadilha": "Achar que as pessoas têm de ir em carros diferentes: o limite é duas por carro, então duas juntas também vale.",
+   "armadilha": "Achar que as pessoas têm de ir em carros diferentes dá 4 × 3 × 2 = 24, alternativa B; o limite é duas por carro, então duas juntas também vale.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos jeitos 3 pessoas têm de se distribuir em 4 carros com no máximo 2 por carro.",
@@ -978,7 +964,7 @@
   ],
   "quadro": [
    {
-    "linha": "4 · 4 · 4 = 64",
+    "linha": "4 × 4 × 4 = 4³ = 64",
     "nota": "cada pessoa escolhe um carro"
    },
    {
@@ -996,7 +982,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd6403951": {
   "n": "19",
@@ -1120,7 +1109,7 @@
    "antes": {
     "texto": "O plano paralelo à base corta uma pirâmide menor, semelhante à grande. A razão entre os lados das bases é a mesma razão entre as alturas, e os volumes ficam na razão do cubo. A pergunta é a altura h do corte medida a partir da base, e não a altura da pirâmide pequena.",
     "formulas": [
-     "razão linear k = lado pequeno ÷ lado grande = altura pequena ÷ altura grande",
+     "razão linear k = lado pequeno/lado grande = altura pequena/altura grande",
      "razão de volumes = k³",
      "h = altura grande − altura da pirâmide pequena"
     ],
@@ -1148,78 +1137,51 @@
     {
      "faz": "Ache a razão de semelhança",
      "conta": "k = 2/4 → k = 1/2",
-     "porque": "O lado da base de p é 2 cm e o de P é 4 cm; como as pirâmides são semelhantes, todas as medidas lineares de p são metade das de P.",
+     "porque": "O plano é paralelo à base, então p é semelhante a P. O lado da base de p é 2 cm e o de P é 4 cm: todas as medidas lineares de p são metade das de P.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a altura da pirâmide pequena",
-     "conta": "4 · 1/2 → 2 cm",
+     "conta": "4 × 1/2 → 2 cm",
      "porque": "A altura de p também é metade da altura de P, que mede 4 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Confira a condição do volume",
-     "conta": "V(p)/V(P) = (1/2)³ = 1/8 → V(t) = V(P) − V(p) = 8 − 1 = 7 partes → V(t) = 7 · V(p)",
+     "conta": "V(p)/V(P) = (1/2)³ = 1/8 | V(t) = 8 − 1 = 7 partes | V(t) = 7 × V(p)",
      "porque": "O volume escala com o cubo da razão; o tronco é o que sobra, 7 de 8 partes, exatamente 7 vezes p.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule a altura do corte",
      "conta": "h = 4 − 2 → h = 2 cm",
-     "porque": "h é medida da base até o plano, então é a altura total menos a altura da pirâmide pequena do topo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "h = 2 cm → alternativa B",
-     "porque": "O valor de h é 2, que é a alternativa B.",
+     "porque": "h é medida da base até o plano, então é a altura total menos a altura da pirâmide pequena do topo: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — o plano passa a 2 cm da base.",
-   "checagem": "Calcule os volumes: P = (16 · 4)/3 = 64/3 cm³; p = (4 · 2)/3 = 8/3 cm³; tronco = 64/3 − 8/3 = 56/3 cm³, e (56/3) ÷ (8/3) = 7. Fecha com a condição do enunciado.",
+   "checagem": "Calcule os volumes: P = (16 × 4)/3 = 64/3 cm³ | p = (4 × 2)/3 = 8/3 cm³ | tronco = 64/3 − 8/3 = 56/3 cm³ | (56/3)/(8/3) = 7. Fecha com a condição do enunciado.",
    "erradas": {
-    "A": "0,5 não confere: com h = 0,5 a pirâmide pequena teria altura 3,5 e lado da base 3,5, não 2 cm.",
+    "A": "0,5 é a razão de semelhança k = 2/4, não a altura: com h = 0,5 a pirâmide pequena teria altura 3,5 e lado da base 3,5 cm, não 2 cm.",
     "C": "4 não confere: com h = 4 o plano passa pelo vértice e não sobra pirâmide p.",
     "D": "1 não confere: com h = 1 a pirâmide pequena teria altura 3 e lado 3; o tronco valeria 1 − 27/64 = 37/64 de P, menos de 1,4 vez p.",
-    "E": "3 não confere: com h = 3 a pirâmide pequena teria altura 1 e lado 1 cm, e o tronco seria 63 vezes p, não 7."
+    "E": "3 sai de usar na altura a razão das áreas, (1/2)² = 1/4: altura de p = 4 × 1/4 = 1 e h = 4 − 1 = 3. Altura é medida linear e vai com k = 1/2: p tem 2 cm."
    },
-   "armadilha": "Confundir a altura do corte, medida a partir da base, com a altura da pirâmide pequena; aqui as duas dão 2, mas só porque o corte é no meio.",
+   "armadilha": "Responder a razão de semelhança k = 2/4 = 0,5 no lugar da altura leva à alternativa A. A razão vale para as alturas: a pirâmide p tem 4 × 1/2 = 2 cm, e h = 4 − 2 = 2 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A altura h, a partir da base, do plano que separa p e o tronco.",
-    "chave": "k = 2/4 = 1/2; altura de p = 2; volumes 1 : 8, tronco 7 vezes p; h = 4 − 2 = 2.",
+    "chave": "k = 2/4 = 1/2 | altura de p = 4 × 1/2 = 2 | volumes 1 : 8, tronco 7 vezes p | h = 4 − 2 = 2",
     "cuidado": "A razão de volumes é o cubo da razão linear, e h se mede a partir da base."
    }
   },
   "caminhos": [
    {
     "nome": "pela condição do volume",
-    "ideia": "V(t) = 7 · V(p) dá V(P) = 8 · V(p), logo k³ = 1/8, k = 1/2, altura de p = 2 e h = 4 − 2 = 2."
+    "ideia": "V(t) = 7 × V(p) dá V(P) = 8 × V(p), logo k³ = 1/8, k = 1/2, altura de p = 2 e h = 4 − 2 = 2."
    }
   ],
-  "quadro": [
-   {
-    "linha": "k = 2/4 = 1/2",
-    "nota": "razão entre os lados"
-   },
-   {
-    "linha": "altura de p = 4 · 1/2 = 2",
-    "nota": "mesma razão nas alturas"
-   },
-   {
-    "linha": "V(p)/V(P) = (1/2)³ = 1/8",
-    "nota": "volume: razão ao cubo"
-   },
-   {
-    "linha": "V(t) = 8 − 1 = 7 partes = 7 · V(p)",
-    "nota": "condição confere"
-   },
-   {
-    "linha": "h = 4 − 2 = 2",
-    "nota": "altura medida da base"
-   }
-  ],
+  "quadro": [],
   "visual": {
    "cabe": true,
    "tipo": "estrutura",
@@ -1234,6 +1196,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

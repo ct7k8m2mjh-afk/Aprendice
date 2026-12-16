@@ -152,38 +152,44 @@
     {
      "faz": "Leia os pontos do gráfico",
      "conta": "(0,25; 0) e (0,5; 10)",
-     "porque": "A reta corta o eixo x em 0,25 e chega a log y = 10 em x = 0,5.",
+     "porque": "A reta corta o eixo x em 0,25 (log y = 0) e chega a log y = 10 em x = 0,5.",
      "tipo": "localizar"
+    },
+    {
+     "faz": "Aplique log nos dois lados",
+     "conta": "log y = log a^(bx − 10) → log y = (bx − 10) × log a",
+     "porque": "Log da potência: o expoente desce multiplicando, log (aᵖ) = p × log a (log é o logaritmo na base 10). Assim log y fica uma reta em x, que é o gráfico dado.",
+     "tipo": "calcular"
     },
     {
      "faz": "Use o zero da reta",
      "conta": "b × 0,25 − 10 = 0 → b × 0,25 = 10 → b = 10/0,25 → b = 40",
-     "porque": "Com log a ≠ 0 (a reta não é horizontal), log y = 0 exige bx − 10 = 0.",
+     "porque": "No ponto (0,25; 0), log y = 0. Como log a ≠ 0 (a reta não é horizontal), o fator bx − 10 tem de ser zero em x = 0,25.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a inclinação",
      "conta": "b × log a = (10 − 0)/(0,5 − 0,25) = 40 → 40 × log a = 40 → log a = 1 → a = 10",
-     "porque": "A inclinação da reta é b × log a; com b = 40, log a = 1.",
+     "porque": "Abrindo, log y = (b × log a) × x − 10 × log a: o número que multiplica x, a inclinação, é b × log a. No gráfico, a inclinação é a subida 10 dividida pelo avanço 0,5 − 0,25. Pela definição de logaritmo, log a = 1 quer dizer a = 10¹ = 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "a + b = 10 + 40 = 50 → alternativa D",
-     "porque": "A pergunta é a soma a + b.",
+     "conta": "a + b = 10 + 40 = 50",
+     "porque": "A pergunta é a soma a + b: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 50",
    "checagem": "Substitua: com a = 10 e b = 40, log y = 40x − 10. Em x = 0,25 dá 0 e em x = 0,5 dá 10, os dois pontos do gráfico.",
    "erradas": {
-    "A": "20 não confere: com b = 40 seria a = −20, e uma base negativa não tem logaritmo.",
-    "B": "30 não confere: com b = 40 seria a = −10, e uma base negativa não tem logaritmo.",
+    "A": "20 não confere: com b = 40 (o zero da reta), a + b = 20 daria a = −20, e uma base negativa não tem logaritmo.",
+    "B": "30 não confere: com b = 40 (o zero da reta), a + b = 30 daria a = −10, e uma base negativa não tem logaritmo.",
     "C": "40 sai de responder só b = 40, esquecendo de somar a = 10.",
-    "E": "60 não confere: com b = 40 seria a = 20, e a inclinação 40 × log 20 ≈ 52 não bate com a do gráfico, 40."
+    "E": "60 não confere: com b = 40 (o zero da reta), a + b = 60 daria a = 20, e a inclinação seria 40 × log 20 ≈ 52, não os 40 do gráfico."
    },
-   "armadilha": "Depois de achar b = 40, ainda falta a = 10: a pergunta é a soma.",
-   "alerta": "",
+   "armadilha": "Parar em b = 40 e marcar a alternativa C, 40. A pergunta é a soma: com a = 10, a + b = 50.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa D, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O valor de a + b, sabendo que log y em função de x é a reta do gráfico.",
     "chave": "log y = (bx − 10) log a; zero em x = 0,25 dá b = 40; inclinação 40 dá log a = 1, a = 10.",
@@ -222,11 +228,15 @@
     "nota": "inclinação 10/0,25"
    },
    {
-    "linha": "log a = 1 → a = 10",
+    "linha": "log a = 1",
     "nota": "o 40 vai dividindo"
    },
    {
-    "linha": "a + b = 50",
+    "linha": "a = 10",
+    "nota": "10¹ = 10"
+   },
+   {
+    "linha": "a + b = 10 + 40 = 50",
     "nota": "soma"
    }
   ],
@@ -248,7 +258,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P84c242f6": {
   "n": "4",
@@ -263,7 +276,7 @@
    "antes": {
     "texto": "Não se resolve a equação: por Girard, a + b = p e ab = q, e toda soma simétrica se escreve com esses dois. O caminho é subir de grau aos poucos: primeiro a² + b², depois eleve ao quadrado e tire o termo cruzado 2a²b².",
     "formulas": [
-     "a + b = p ; ab = q",
+     "a + b = p | ab = q",
      "a² + b² = (a + b)² − 2ab",
      "a⁴ + b⁴ = (a² + b²)² − 2a²b²"
     ],
@@ -296,25 +309,19 @@
      "faz": "Calcule a⁴ + b⁴",
      "conta": "(p² − 2q)² − 2q² → p⁴ − 4p²q + 4q² − 2q² → p⁴ + 2q² − 4p²q",
      "porque": "(a² + b²)² = a⁴ + 2a²b² + b⁴; tira-se 2a²b² = 2q².",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ache a alternativa",
-     "conta": "p⁴ + 2q² − 4p²q → C",
-     "porque": "É a expressão da alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a⁴ + b⁴ = p⁴ + 2q² − 4p²q",
    "checagem": "Teste um caso: x² − 2x + 1 = 0 tem a = b = 1, então a⁴ + b⁴ = 2; com p = 2 e q = 1, C dá 16 + 2 − 16 = 2. Fecha.",
    "erradas": {
-    "A": "A não confere: com p = 2, q = 1 (a = b = 1) dá 16 + 4 − 8 = 12, e o certo é 2.",
-    "B": "B sai de esquecer o −2a²b²: parar em (a² + b²)² = (p² − 2q)² = p⁴ − 4p²q + 4q².",
-    "D": "D não confere: com p = 2, q = 1 dá 16 + 4 − 64 = −44, mas a⁴ + b⁴ nunca é negativo com raízes reais.",
-    "E": "E não confere: com p = 2, q = 1 dá 16 + 2 − 8 = 10, e o certo é 2."
+    "A": "Com p = 2 e q = 1, a equação é x² − 2x + 1 = 0, com a = b = 1 e a⁴ + b⁴ = 2. Essa expressão dá 16 + 4 − 8 = 12, e não 2.",
+    "B": "p⁴ + 4q² − 4p²q é só (a² + b²)² = (p² − 2q)²: faltou tirar o termo cruzado 2a²b² = 2q².",
+    "D": "Com p = 2 e q = 1 (a = b = 1, a⁴ + b⁴ = 2), essa expressão dá 16 + 4 − 64 = −44, e não 2.",
+    "E": "p⁴ + 2q² − 2p²q sai de esquecer o 2 do termo do meio ao abrir (p² − 2q)²: fica p⁴ − 2p²q + 4q², e tirando 2q² sobra p⁴ + 2q² − 2p²q. O termo do meio é 2 × p² × 2q = 4p²q."
    },
    "armadilha": "Ao elevar a² + b² ao quadrado aparece 2a²b²; quem não tira esse termo marca B.",
-   "alerta": "",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial.",
    "essencial": {
     "pede": "a⁴ + b⁴ em função de p e q.",
     "chave": "a² + b² = p² − 2q e a⁴ + b⁴ = (p² − 2q)² − 2q².",
@@ -329,24 +336,16 @@
   ],
   "quadro": [
    {
-    "linha": "a + b = p ; ab = q",
+    "linha": "a + b = p",
     "nota": "Girard"
    },
    {
-    "linha": "a² + b² = p² − 2q",
-    "nota": "quadrado da soma menos 2ab"
+    "linha": "p² − 2q",
+    "nota": "a² + b²"
    },
    {
-    "linha": "a⁴ + b⁴ = (p² − 2q)² − 2q²",
-    "nota": "quadrado menos 2a²b²"
-   },
-   {
-    "linha": "= p⁴ − 4p²q + 4q² − 2q²",
-    "nota": "expandir"
-   },
-   {
-    "linha": "= p⁴ + 2q² − 4p²q",
-    "nota": "juntar q²"
+    "linha": "p⁴ + 2q² − 4p²q",
+    "nota": "a⁴ + b⁴"
    }
   ],
   "visual": null,
@@ -367,7 +366,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd7f0ad5f": {
   "n": "5",
@@ -383,7 +385,7 @@
     "texto": "Não tente achar as raízes: a cúbica não tem raiz racional simples. Use que α + β + γ = s, então cada soma de duas raízes é s menos a terceira. Assim o produto pedido vira (s − γ)(s − α)(s − β), que é o próprio polinômio calculado em x = s.",
     "formulas": [
      "x³ + ax² + bx + c = 0: soma = −a, soma dos produtos dois a dois = b, produto = −c",
-     "(α + β)(β + γ)(γ + α) = s·(αβ + βγ + γα) − αβγ"
+     "(α + β)(β + γ)(γ + α) = s × (αβ + βγ + γα) − αβγ"
     ],
     "simbolos": [
      [
@@ -408,39 +410,39 @@
    "passos": [
     {
      "faz": "Tire as relações de Girard",
-     "conta": "x³ + 6x² − 6x − 3: s = −6 | αβ + βγ + γα = −6 | αβγ = 3",
-     "porque": "Com coeficiente líder 1, a soma é o oposto do 2º coeficiente, a soma dos produtos dois a dois é o 3º e o produto é o oposto do termo independente.",
+     "conta": "s = −6 | αβ + βγ + γα = −6 | αβγ = 3",
+     "porque": "As relações de Girard ligam coeficientes e raízes. Em x³ + 6x² − 6x − 3 = 0, com o número na frente de x³ igual a 1: a soma das raízes, s = α + β + γ, é o oposto do 2º coeficiente (6 → s = −6); a soma dos produtos dois a dois é o 3º coeficiente (−6); o produto αβγ é o oposto do termo independente (−3 → 3).",
      "tipo": "localizar"
     },
     {
      "faz": "Troque cada soma de duas raízes",
-     "conta": "α + β = s − γ → (α + β)(β + γ)(γ + α) = (s − γ)(s − α)(s − β)",
+     "conta": "α + β = s − γ | β + γ = s − α | γ + α = s − β",
      "porque": "Como as três raízes somam s, a soma de duas delas é s menos a que ficou de fora.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o polinômio em x = s",
-     "conta": "(s − α)(s − β)(s − γ) = P(s) → P(−6) = −216 + 216 + 36 − 3 = 33",
-     "porque": "P(x) = (x − α)(x − β)(x − γ), porque o coeficiente líder é 1; trocar x por s dá exatamente o produto pedido.",
+     "conta": "(s − α)(s − β)(s − γ) = P(s) → P(−6) = (−6)³ + 6 × (−6)² − 6 × (−6) − 3 → −216 + 216 + 36 − 3 → 33",
+     "porque": "P(x) = x³ + 6x² − 6x − 3 = (x − α)(x − β)(x − γ), porque α, β e γ são as raízes e o número na frente de x³ é 1. Trocar x por s dá exatamente o produto do passo anterior, em outra ordem.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "(α + β)(β + γ)(γ + α) = 33 → alternativa D",
-     "porque": "O valor saiu sem precisar conhecer nenhuma raiz.",
+     "conta": "",
+     "porque": "O valor saiu sem precisar conhecer nenhuma raiz: 33, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 33",
-   "checagem": "Pela identidade (α + β)(β + γ)(γ + α) = s·(αβ + βγ + γα) − αβγ: (−6)·(−6) − 3 = 36 − 3 = 33. Mesmo valor.",
+   "checagem": "Pela identidade (α + β)(β + γ)(γ + α) = s × (αβ + βγ + γα) − αβγ: (−6) × (−6) − 3 = 36 − 3 = 33. Mesmo valor.",
    "erradas": {
-    "A": "12 não confere: pela identidade, o produto é s·(αβ + βγ + γα) − αβγ = 36 − 3 = 33; para dar 12, s·(αβ + βγ + γα) teria de valer 15.",
-    "B": "18 não confere: P(−6) = −216 + 216 + 36 − 3 = 33, e não 18.",
-    "C": "27 não confere: 36 − 3 = 33; para chegar a 27 seria preciso subtrair 9, mas o produto das raízes é 3.",
-    "E": "42 não confere: com os sinais certos, s·(αβ + βγ + γα) = (−6)·(−6) = 36 e o resultado é 36 − 3 = 33, não 42."
+    "A": "O produto pedido é (s − α)(s − β)(s − γ) = P(−6) = −216 + 216 + 36 − 3 = 33, e não 12.",
+    "B": "O produto pedido é (s − α)(s − β)(s − γ) = P(−6) = −216 + 216 + 36 − 3 = 33, e não 18.",
+    "C": "27 sai de abrir o produto e esquecer um pedaço: os seis termos do tipo α²β somam s × (αβ + βγ + γα) − 3αβγ = 36 − 9 = 27, mas o produto ainda tem 2αβγ = 6. Total: 27 + 6 = 33.",
+    "E": "42 sai de abrir o produto e tomar os termos do tipo α²β como s × (αβ + βγ + γα) = 36, sem tirar 3αβγ = 9: 36 + 2 × 3 = 42. O certo é 36 − 9 + 6 = 33."
    },
-   "armadilha": "Trocar o sinal de alguma relação de Girard: a soma é o oposto do 2º coeficiente e o produto é o oposto do termo independente.",
-   "alerta": "",
+   "armadilha": "Abrir o produto e esquecer o termo 2αβγ: os seis termos do tipo α²β somam s × (αβ + βγ + γα) − 3αβγ = 36 − 9 = 27, e se marca a alternativa C. Somando 2αβγ = 6, o produto é 33.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa D, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O valor de (α + β)(β + γ)(γ + α) para as raízes de x³ + 6x² − 6x − 3 = 0.",
     "chave": "Cada soma de duas raízes é s − (a terceira), então o produto é P(s) = P(−6) = 33.",
@@ -450,7 +452,7 @@
   "caminhos": [
    {
     "nome": "identidade direta",
-    "ideia": "(α + β)(β + γ)(γ + α) = s·(αβ + βγ + γα) − αβγ = (−6)(−6) − 3 = 33"
+    "ideia": "(α + β)(β + γ)(γ + α) = s × (αβ + βγ + γα) − αβγ = (−6) × (−6) − 3 = 33"
    }
   ],
   "quadro": [
@@ -459,16 +461,12 @@
     "nota": "relações de Girard"
    },
    {
-    "linha": "(α + β)(β + γ)(γ + α) = (s − γ)(s − α)(s − β)",
+    "linha": "α + β = s − γ | β + γ = s − α | γ + α = s − β",
     "nota": "cada soma de duas é s menos a terceira"
    },
    {
-    "linha": "= P(−6) = −216 + 216 + 36 − 3",
+    "linha": "(s − α)(s − β)(s − γ) = P(s) → P(−6) = (−6)³ + 6 × (−6)² − 6 × (−6) − 3 → −216 + 216 + 36 − 3 → 33",
     "nota": "o produto é o polinômio em x = s"
-   },
-   {
-    "linha": "= 33",
-    "nota": "resultado: alternativa D"
    }
   ],
   "visual": null,
@@ -489,7 +487,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3b7c7e71": {
   "n": "1",
@@ -530,20 +531,20 @@
    "passos": [
     {
      "faz": "Converta o limite para a base 2",
-     "conta": "(377)8 → 3 | 7 | 7 → 011 | 111 | 111 → (11111111)2 = 255",
-     "porque": "Cada algarismo da base 8 corresponde a exatamente três da base 2. O resultado tem 8 algarismos iguais a 1: é o maior número binário de 8 algarismos.",
+     "conta": "(377)8 → (011 111 111)2 → (11111111)2",
+     "porque": "(377)8 é 377 escrito na base 8. Cada algarismo da base 8 vira exatamente três da base 2 (casas de 4, 2 e 1), porque 8 = 2^3: 3 = 2 + 1 = 011 e 7 = 4 + 2 + 1 = 111. O zero da frente some, e sobram 8 algarismos iguais a 1: é o maior número binário de 8 algarismos (em decimal, 3 × 64 + 7 × 8 + 7 = 255).",
      "tipo": "calcular"
     },
     {
      "faz": "Traduza o que se conta",
-     "conta": "todos os palíndromos binários com 1 a 8 algarismos",
-     "porque": "Como o limite é 11111111, todo número binário com até 8 algarismos é menor ou igual a ele; nenhum de 9 algarismos entra.",
+     "conta": "",
+     "porque": "Como o limite é 11111111, todo número binário com até 8 algarismos é menor ou igual a ele, e nenhum de 9 algarismos entra. O zero não conta: a questão pede naturais positivos.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte por quantidade de algarismos",
-     "conta": "L = 1, 2 → 2^0 = 1 cada | L = 3, 4 → 2^1 = 2 cada | L = 5, 6 → 2^2 = 4 cada | L = 7, 8 → 2^3 = 8 cada",
-     "porque": "O 1º algarismo é 1; os outros da primeira metade são livres (0 ou 1) e a segunda metade é o espelho. Com 8 algarismos há 4 na metade, 3 livres: 2^3 = 8.",
+     "conta": "L = 1 ou 2: 2^0 = 1 | L = 3 ou 4: 2^1 = 2 | L = 5 ou 6: 2^2 = 4 | L = 7 ou 8: 2^3 = 8",
+     "porque": "L é a quantidade de algarismos. O 1º algarismo é sempre 1 (observação do enunciado); os outros da primeira metade são livres (0 ou 1) e a segunda metade é o espelho. Com 8 algarismos decidem os 4 primeiros: 3 livres, 2^3 = 8. Com 7, a metade inclui o do meio: também 4, com 3 livres. Com 1 ou 2 não há casa livre: só 1 e 11.",
      "tipo": "calcular"
     },
     {
@@ -554,21 +555,21 @@
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "30 palíndromos → alternativa C",
-     "porque": "A contagem já exclui o zero, porque a questão pede naturais positivos.",
+     "conta": "",
+     "porque": "São 30 naturais positivos, alternativa C; o zero não entra, porque a questão pede naturais positivos.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 30",
    "checagem": "Liste os menores: 1, 11, 101, 111, 1001, 1111 — são 1 + 1 + 2 + 2 = 6 com até 4 algarismos, como na contagem. E o próprio limite 11111111 é palíndromo e já está entre os 8 de oito algarismos.",
    "erradas": {
-    "A": "A não confere: 16 não é nenhum dos totais acumulados por comprimento (1, 2, 4, 6, 10, 14, 22, 30); falta quase metade dos palíndromos.",
-    "B": "B não confere: nenhuma contagem por comprimento dá 26; os totais acumulados são 1, 2, 4, 6, 10, 14, 22 e 30.",
-    "D": "D sai de incluir o zero: 30 + 1 = 31. A questão pede naturais positivos, e o zero fica de fora.",
-    "E": "E não confere: mesmo incluindo o zero, o total é 31; as contagens 1, 1, 2, 2, 4, 4, 8, 8 por comprimento já estão completas e não sobra palíndromo para chegar a 32."
+    "A": "16 sai de contar só os palíndromos de 8 algarismos, decididos pelos 4 primeiros, como se fossem todos livres: 2^4 = 16. O 1º algarismo é sempre 1, e faltam os palíndromos com 1 a 7 algarismos.",
+    "B": "Por quantidade de algarismos, de 1 a 8, há 1, 1, 2, 2, 4, 4, 8 e 8 palíndromos; os totais acumulados são 1, 2, 4, 6, 10, 14, 22 e 30, e nenhum dá 26.",
+    "D": "31 sai de contar também o zero, que é palíndromo: 30 + 1 = 31. A questão pede naturais positivos, e o zero fica de fora.",
+    "E": "Por quantidade de algarismos há 1, 1, 2, 2, 4, 4, 8 e 8 palíndromos: 30 ao todo, ou 31 se o zero entrasse. Não sobra palíndromo para chegar a 32."
    },
-   "armadilha": "O 1º algarismo de um número binário é sempre 1 e não é escolha livre: contar 2 opções para ele dobra o resultado.",
-   "alerta": "",
+   "armadilha": "Contar o zero como palíndromo: 30 + 1 = 31 (alternativa D). A questão pede naturais positivos, e o zero fica de fora.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa C, a mesma letra do gabarito preliminar do IME.",
    "essencial": {
     "pede": "Quantos naturais positivos até (377)8 são palíndromos na base 2.",
     "chave": "(377)8 = (11111111)2, então valem todos os palíndromos com 1 a 8 algarismos: 2 × (1 + 2 + 4 + 8) = 30.",
@@ -583,20 +584,12 @@
   ],
   "quadro": [
    {
-    "linha": "(377)8 = (011 111 111)2",
-    "nota": "cada algarismo octal vira 3 binários"
+    "linha": "(377)8 → (011 111 111)2 → (11111111)2",
+    "nota": "cada algarismo da base 8 vira 3 da base 2"
    },
    {
-    "linha": "(11111111)2 = 255",
-    "nota": "limite: todos os números de até 8 algarismos"
-   },
-   {
-    "linha": "1 + 1 + 2 + 2 + 4 + 4 + 8 + 8",
-    "nota": "palíndromos com 1, 2, ..., 8 algarismos"
-   },
-   {
-    "linha": "2 × (1 + 2 + 4 + 8) = 2 × 15 = 30",
-    "nota": "agrupa as potências repetidas"
+    "linha": "2 × (1 + 2 + 4 + 8) → 2 × 15 = 30",
+    "nota": "cada potência vale para dois comprimentos"
    }
   ],
   "visual": null,
@@ -617,7 +610,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9a25175b": {
   "n": "10",
@@ -914,7 +910,7 @@
    "antes": {
     "texto": "Dois círculos de raio r tangentes por fora têm centros a 2r de distância. Como cada círculo toca os dois vizinhos, o lado do polígono P mede 2r. A ponte com o raio circunscrito R é o triângulo formado pelo centro do polígono e um lado.",
     "formulas": [
-     "lado do polígono regular = 2R · sen(180°/n)",
+     "lado do polígono regular = 2R × sen(180°/n)",
      "tangentes externos: distância entre centros = r + r = 2r"
     ],
     "simbolos": [
@@ -945,47 +941,41 @@
     {
      "faz": "Ache o lado do polígono",
      "conta": "ℓ = r + r = 2r",
-     "porque": "Os centros de dois círculos tangentes por fora ficam a uma distância igual à soma dos raios.",
+     "porque": "Os centros de dois círculos tangentes por fora (que se encostam num ponto só, um fora do outro) ficam a uma distância igual à soma dos raios.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva o lado pelo raio circunscrito",
-     "conta": "ℓ = 2R · sen(180°/n)",
-     "porque": "O centro do polígono e um lado formam um triângulo isósceles de lados R e ângulo 360°/n; a metade do lado é R · sen(180°/n).",
+     "conta": "ℓ = 2R × sen(180°/n)",
+     "porque": "O círculo circunscrito passa pelos vértices, então o centro do polígono e um lado formam um triângulo isósceles de lados R e ângulo 360°/n (a volta dividida em n partes). A altura desse triângulo o divide em dois triângulos retângulos com ângulo 180°/n no centro e hipotenusa R. A metade do lado é o cateto oposto a esse ângulo, e seno = cateto oposto/hipotenusa, então ℓ/2 = R × sen(180°/n).",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua R = 2r e ℓ = 2r",
-     "conta": "2r = 2 · 2r · sen(180°/n) → sen(180°/n) = (2r)/(4r) = 1/2",
-     "porque": "O 2 · 2r que multiplica o seno passa dividindo, e o r se cancela.",
+     "conta": "2r = 2 × 2r × sen(180°/n) → sen(180°/n) = (2r)/(4r) → sen(180°/n) = 1/2",
+     "porque": "O 2 × 2r = 4r que multiplica o seno passa dividindo, e o r se cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o ângulo e o número de lados",
-     "conta": "sen(180°/n) = 1/2 → 180°/n = 30° → n = 6",
-     "porque": "Entre 0° e 90°, o único ângulo com seno 1/2 é 30°.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "n = 6 → alternativa D",
-     "porque": "O polígono é o hexágono regular.",
+     "conta": "180°/n = 30° → n = 180°/30° → n = 6",
+     "porque": "Entre 0° e 90°, o único ângulo com seno 1/2 é 30° (ângulo notável). 180°/30° = 6 lados, o hexágono regular. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — n = 6 (hexágono regular).",
    "checagem": "No hexágono regular, o lado é igual ao raio circunscrito: ℓ = R. Com ℓ = 2r, fica R = 2r, exatamente a condição dada.",
    "erradas": {
-    "A": "3 não confere: no triângulo equilátero de lado 2r, R = 2r/√3 ≈ 1,15r, menor que 2r.",
+    "A": "3 sai de usar cosseno no lugar de seno: cos(180°/n) = 1/2 dá 180°/n = 60° e n = 3. A metade do lado é oposta ao ângulo do centro, então entra o seno; no triângulo equilátero de lado 2r, R = 2r/√3 ≈ 1,15r, não 2r.",
     "B": "4 não confere: no quadrado de lado 2r, R = metade da diagonal = r√2 ≈ 1,41r, menor que 2r.",
     "C": "5 não confere: no pentágono, R = r/sen 36° ≈ 1,70r, ainda menor que 2r.",
     "E": "8 não confere: no octógono, R = r/sen 22,5° ≈ 2,61r, maior que 2r."
    },
-   "armadilha": "O lado do polígono é 2r (soma dos raios), não r: com lado r o resultado mudaria.",
-   "alerta": "",
+   "armadilha": "Trocar seno por cosseno no triângulo do centro: cos(180°/n) = 1/2 dá 180°/n = 60° e n = 3, a alternativa A. A metade do lado é o cateto oposto ao ângulo 180°/n, por isso entra o seno.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa D, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O número n de círculos para que R = 2r.",
-    "chave": "ℓ = 2r e ℓ = 2R · sen(180°/n) dão sen(180°/n) = 1/2, então n = 6.",
+    "chave": "ℓ = 2r e ℓ = 2R × sen(180°/n) dão sen(180°/n) = 1/2, então n = 6.",
     "cuidado": "Tangência externa: distância entre centros é a soma dos raios."
    }
   },
@@ -1001,19 +991,15 @@
     "nota": "tangentes por fora"
    },
    {
-    "linha": "ℓ = 2R · sen(180°/n)",
+    "linha": "ℓ = 2R × sen(180°/n)",
     "nota": "lado do polígono pelo raio circunscrito"
    },
    {
-    "linha": "2r = 2 · 2r · sen(180°/n)",
-    "nota": "substituir R = 2r"
+    "linha": "2r = 2 × 2r × sen(180°/n) → sen(180°/n) = (2r)/(4r) → sen(180°/n) = 1/2",
+    "nota": "R = 2r; o 4r passa dividindo e o r se cancela"
    },
    {
-    "linha": "sen(180°/n) = (2r)/(4r) = 1/2",
-    "nota": "o 4r passa dividindo; r se cancela"
-   },
-   {
-    "linha": "180°/n = 30° → n = 6",
+    "linha": "180°/n = 30° → n = 180°/30° → n = 6",
     "nota": "seno de 30° é 1/2"
    }
   ],
@@ -1035,7 +1021,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P697ff0a6": {
   "n": "13",
@@ -1050,7 +1039,7 @@
    "antes": {
     "texto": "A semirreta AI é a bissetriz do ângulo A, e a bissetriz corta a circunferência circunscrita no ponto médio do arco BC que não contém A. Por isso as cordas BL e CL são iguais. Com A, B, L e C na mesma circunferência, o teorema de Ptolomeu relaciona os quatro lados e as duas diagonais.",
     "formulas": [
-     "Ptolomeu (ABLC inscrito): AB · CL + AC · BL = AL · BC",
+     "Ptolomeu (ABLC inscrito): AB × CL + AC × BL = AL × BC",
      "L no meio do arco BC ⇒ BL = CL"
     ],
     "simbolos": [
@@ -1072,48 +1061,42 @@
    "passos": [
     {
      "faz": "Mostre que BL = CL",
-     "conta": "ângulo BAL = ângulo LAC → arco BL = arco LC → BL = CL",
-     "porque": "AI é bissetriz de A; ângulos inscritos iguais enxergam arcos iguais, e arcos iguais têm cordas iguais.",
+     "conta": "ângulo BAL = ângulo LAC | arco BL = arco LC | BL = CL",
+     "porque": "O incentro I é o encontro das bissetrizes (retas que dividem cada ângulo do triângulo ao meio), então AI divide o ângulo A em dois iguais. Ângulos inscritos (com vértice na circunferência) iguais enxergam arcos iguais, e arcos iguais têm cordas iguais.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique Ptolomeu em ABLC",
-     "conta": "AB · CL + AC · BL = AL · BC → BL · (AB + AC) = AL · BC",
-     "porque": "Em ABLC os lados opostos são AB com CL e AC com BL, e as diagonais são AL e BC. Como CL = BL, BL sai em evidência.",
+     "conta": "AB × CL + AC × BL = AL × BC → BL × (AB + AC) = AL × BC",
+     "porque": "Ptolomeu: num quadrilátero inscrito numa circunferência, a soma dos produtos dos lados opostos é igual ao produto das diagonais. Em ABLC os lados opostos são AB com CL e AC com BL, e as diagonais são AL e BC. Como CL = BL, BL sai em evidência.",
      "tipo": "calcular"
     },
     {
      "faz": "Use AB + AC = 2BC",
-     "conta": "BL · 2BC = AL · BC → 2BL = AL",
-     "porque": "O BC aparece dos dois lados e se cancela.",
+     "conta": "BL × 2BC = AL × BC → 2BL = AL",
+     "porque": "Troque AB + AC por 2BC, como dá o enunciado. O BC aparece dos dois lados e se cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a razão pedida",
-     "conta": "2BL = AL → BL/AL = 1/2",
-     "porque": "O AL passa dividindo e o 2 também.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "BL/AL = 1/2 → alternativa A",
-     "porque": "A questão pede BL sobre AL, nessa ordem.",
+     "conta": "BL/AL = BL/(2BL) → BL/AL = 1/2",
+     "porque": "Troque AL por 2BL; o BL de cima cancela com o de baixo. A questão pede BL sobre AL, nessa ordem: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1/2",
-   "checagem": "Teste o triângulo 3, 4, 5 com BC = 4, AC = 3 e AB = 5 (5 + 3 = 2 · 4). Em coordenadas, B = (0, 0), C = (4, 0), A = (4, 3); a semirreta AI corta a circunferência em L com BL = √5 e AL = 2√5. A razão é √5 ÷ 2√5 = 1/2. Fecha.",
+   "checagem": "Teste o triângulo 3, 4, 5 com BC = 4, AC = 3 e AB = 5 (5 + 3 = 2 × 4). Em coordenadas, B = (0, 0), C = (4, 0), A = (4, 3); a semirreta AI corta a circunferência em L = (2, −1), com BL = √5 e AL = 2√5. A razão é √5/(2√5) = 1/2. Fecha.",
    "erradas": {
     "B": "1 não confere: Ptolomeu dá BL/AL = BC/(AB + AC) = BC/(2BC) = 1/2; e no triângulo 3, 4, 5, BL = √5 e AL = 2√5 são diferentes.",
     "C": "3/2 não confere: Ptolomeu dá BL/AL = BC/(AB + AC) = BC/(2BC) = 1/2; no triângulo 3, 4, 5, √5/(2√5) = 1/2.",
     "D": "2 sai de inverter a razão: a conta dá AL = 2BL, ou seja, AL/BL = 2. Pede-se BL/AL, que é 1/2.",
     "E": "5/2 não confere: com BL = √5 e AL = 2√5 no triângulo 3, 4, 5, a razão é 1/2, e não 5/2."
    },
-   "armadilha": "Ptolomeu dá AL = 2BL; a pergunta é BL sobre AL, então a resposta é 1/2, e não 2.",
-   "alerta": "",
+   "armadilha": "Ptolomeu dá AL = 2BL, e quem lê a razão ao contrário marca 2 (alternativa D). A pergunta é BL sobre AL, que vale 1/2.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa A, a mesma letra do gabarito preliminar do IME.",
    "essencial": {
     "pede": "A razão BL/AL quando AB + AC = 2BC.",
-    "chave": "L é o meio do arco BC (BL = CL); Ptolomeu em ABLC dá BL · (AB + AC) = AL · BC.",
+    "chave": "L é o meio do arco BC (BL = CL); Ptolomeu em ABLC dá BL × (AB + AC) = AL × BC.",
     "cuidado": "Respeite a ordem da razão pedida: BL em cima."
    }
   },
@@ -1125,20 +1108,16 @@
   ],
   "quadro": [
    {
-    "linha": "AB · CL + AC · BL = AL · BC",
-    "nota": "Ptolomeu em ABLC"
+    "linha": "AB × CL + AC × BL = AL × BC → BL × (AB + AC) = AL × BC",
+    "nota": "Ptolomeu em ABLC; CL = BL, em evidência"
    },
    {
-    "linha": "BL · (AB + AC) = AL · BC",
-    "nota": "CL = BL, em evidência"
+    "linha": "BL × 2BC = AL × BC → 2BL = AL",
+    "nota": "AB + AC = 2BC; BC se cancela"
    },
    {
-    "linha": "BL · 2BC = AL · BC",
-    "nota": "AB + AC = 2BC"
-   },
-   {
-    "linha": "2BL = AL → BL/AL = 1/2",
-    "nota": "BC se cancela; AL passa dividindo"
+    "linha": "BL/AL = BL/(2BL) → BL/AL = 1/2",
+    "nota": "troca AL por 2BL"
    }
   ],
   "visual": null,
@@ -1159,7 +1138,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P37a5169b": {
   "n": "11",
@@ -1172,7 +1154,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Soma de cubos e sen(2x) juntos pedem duas letras: s = sen x + cos x e p = sen x · cos x. A soma de cubos vira s(1 − p) e ½ sen(2x) vira p. Aí a equação se fatora e sobra sen x + cos x = 1. O intervalo [0, 2π) inclui o 0 e exclui o 2π.",
+    "texto": "Soma de cubos e sen(2x) juntos pedem duas letras: s = sen x + cos x e p = sen x × cos x. A soma de cubos vira s(1 − p) e 1/2 × sen(2x) vira p. Aí a equação se fatora e sobra sen x + cos x = 1. O intervalo [0, 2π) inclui o 0 e exclui o 2π.",
     "formulas": [
      "a³ + b³ = (a + b)(a² − ab + b²)",
      "sen² x + cos² x = 1",
@@ -1186,7 +1168,7 @@
      ],
      [
       "p",
-      "sen x · cos x"
+      "sen x × cos x"
      ],
      [
       "[0, 2π)",
@@ -1198,8 +1180,8 @@
    "passos": [
     {
      "faz": "Reescreva a equação em s e p",
-     "conta": "cos³x + sen³x = s(1 − p) e ½ sen(2x) = p → s(1 − p) + p = 1",
-     "porque": "Na soma de cubos, a² + b² = 1, então a² − ab + b² = 1 − p. E ½ · 2 sen x cos x = p.",
+     "conta": "cos³x + sen³x = s(1 − p) | 1/2 × sen(2x) = p | s(1 − p) + p = 1",
+     "porque": "Chame s = sen x + cos x e p = sen x × cos x. Pela soma de cubos, a³ + b³ = (a + b)(a² − ab + b²), e com a² + b² = sen²x + cos²x = 1 o segundo fator vira 1 − p. E sen(2x) = 2 sen x cos x, então 1/2 × sen(2x) = p.",
      "tipo": "calcular"
     },
     {
@@ -1210,36 +1192,35 @@
     },
     {
      "faz": "Descarte o fator 1 − p",
-     "conta": "p = ½ sen(2x) ≤ ½ → 1 − p ≥ ½ > 0",
+     "conta": "sen(2x) ≤ 1 | p = 1/2 × sen(2x) ≤ 1/2 | 1 − p ≥ 1/2",
      "porque": "Como sen(2x) ≤ 1, p nunca chega a 1. O produto só zera se s − 1 = 0.",
      "tipo": "eliminar"
     },
     {
      "faz": "Resolva sen x + cos x = 1",
      "conta": "√2 sen(x + π/4) = 1 → sen(x + π/4) = √2/2 → x + π/4 = π/4 ou 3π/4 → x = 0 ou π/2",
-     "porque": "Com x em [0, 2π), o arco x + π/4 vai de π/4 a 9π/4; nesse trecho o seno vale √2/2 só em π/4 e 3π/4 (9π/4 fica de fora).",
+     "porque": "Pelo seno da soma, √2 sen(x + π/4) = √2(sen x cos(π/4) + cos x sen(π/4)), e cos(π/4) = sen(π/4) = √2/2, então √2 × √2/2 = 1 e sobra sen x + cos x. Com x em [0, 2π), o arco x + π/4 vai de π/4 a 9π/4; nesse trecho o seno vale √2/2 só em π/4 e 3π/4 (9π/4 fica de fora).",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as soluções",
-     "conta": "x = 0 e x = π/2 → 2 soluções",
-     "porque": "x = 2π daria outra, mas o intervalo é aberto em 2π. São 2 soluções: alternativa C.",
+     "porque": "x = 2π daria outra, mas o intervalo [0, 2π) exclui o 2π. Sobram x = 0 e x = π/2: 2 soluções, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 2 soluções",
-   "checagem": "Substitua na equação original: x = 0 dá 1 + 0 + 0 = 1; x = π/2 dá 0 + 1 + 0 = 1. Já x = π dá −1 + 0 + 0 = −1 e x = 3π/2 dá 0 − 1 + 0 = −1: não servem.",
+   "checagem": "Substitua na equação original: x = 0 dá 1 + 0 + 0 = 1. x = π/2 dá 0 + 1 + 0 = 1. Já x = π dá −1 + 0 + 0 = −1 e x = 3π/2 dá 0 − 1 + 0 = −1: não servem.",
    "erradas": {
-    "A": "A não confere: x = 0 satisfaz a equação, pois cos³0 + sen³0 + ½ sen 0 = 1 + 0 + 0 = 1. Há pelo menos uma solução.",
-    "B": "B não confere: além de x = 0, x = π/2 também satisfaz, pois 0 + 1 + ½ sen π = 1. São duas soluções.",
-    "D": "D sai de contar x = 2π, como se o intervalo fosse fechado [0, 2π]: 0, π/2 e 2π. Mas o intervalo dado é [0, 2π), que exclui o 2π.",
-    "E": "E sai de elevar s = 1 ao quadrado: (sen x + cos x)² = 1 dá sen(2x) = 0, com x = 0, π/2, π e 3π/2. Mas π e 3π/2 dão s = −1, raízes falsas."
+    "A": "x = 0 satisfaz a equação: cos³0 + sen³0 + 1/2 × sen 0 = 1 + 0 + 0 = 1. Há pelo menos uma solução.",
+    "B": "Além de x = 0, x = π/2 também satisfaz: 0 + 1 + 1/2 × sen π = 1. São duas soluções.",
+    "D": "Sai de contar x = 2π, como se o intervalo fosse fechado [0, 2π]: 0, π/2 e 2π. Mas o intervalo dado é [0, 2π), que exclui o 2π.",
+    "E": "Sai de elevar sen x + cos x = 1 ao quadrado: (sen x + cos x)² = 1 dá sen(2x) = 0, com x = 0, π/2, π e 3π/2. Mas π e 3π/2 dão sen x + cos x = −1: raízes falsas."
    },
-   "armadilha": "Quem eleva sen x + cos x = 1 ao quadrado ganha as raízes falsas π e 3π/2; quem esquece que o intervalo é aberto em 2π conta uma solução a mais.",
-   "alerta": "",
+   "armadilha": "Elevar sen x + cos x = 1 ao quadrado dá sen(2x) = 0 e as raízes 0, π/2, π e 3π/2: 4 soluções (alternativa E). Mas π e 3π/2 dão sen x + cos x = −1: são raízes falsas, e só 0 e π/2 servem.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa C, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "Quantas soluções a equação tem em [0, 2π).",
-    "chave": "Com s = sen x + cos x e p = sen x cos x, a equação vira (s − 1)(1 − p) = 0; como p ≤ ½, sobra sen x + cos x = 1, com x = 0 e π/2.",
+    "chave": "Com s = sen x + cos x e p = sen x cos x, a equação vira (s − 1)(1 − p) = 0; como p ≤ 1/2, sobra sen x + cos x = 1, com x = 0 e π/2.",
     "cuidado": "Não eleve ao quadrado sem testar as raízes e respeite o intervalo aberto em 2π."
    }
   },
@@ -1252,22 +1233,22 @@
   "quadro": [
    {
     "linha": "s(1 − p) + p = 1",
-    "nota": "soma de cubos = s(1 − p) e ½ sen 2x = p"
+    "nota": "s = sen x + cos x e p = sen x × cos x"
    },
    {
     "linha": "(s − 1)(1 − p) = 0",
     "nota": "fatoração por agrupamento"
    },
    {
-    "linha": "1 − p ≥ ½ → s = 1",
-    "nota": "p = ½ sen 2x nunca passa de ½"
+    "linha": "1 − p ≥ 1/2",
+    "nota": "p nunca passa de 1/2, então s = 1"
    },
    {
     "linha": "sen(x + π/4) = √2/2",
     "nota": "sen x + cos x = √2 sen(x + π/4)"
    },
    {
-    "linha": "x = 0 ou x = π/2",
+    "linha": "x = 0 ou π/2",
     "nota": "2 soluções em [0, 2π)"
    }
   ],
@@ -1299,7 +1280,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe922fcad": {
   "n": "15",
@@ -1340,45 +1324,45 @@
    "passos": [
     {
      "faz": "Monte as coordenadas com l = 1",
-     "conta": "A(0, 0, 1) | B(1, 0, 1) | D(0, 1, 1) | G(1, 1, 0) | H(0, 1, 0) → B1(1/3, 0, 1) | D1(0, 1/3, 1) | H1(2/3, 1, 0)",
-     "porque": "B1 anda 1/3 de A para B e D1 anda 1/3 de A para D. H1 está a 1/3 de G na aresta GH, então fica a 2/3 de H.",
+     "conta": "B1(1/3, 0, 1) | D1(0, 1/3, 1) | H1(2/3, 1, 0)",
+     "porque": "Ponha E na origem, com o eixo x de A para B, o eixo y de A para D e o eixo z de E para A, e use l = 1: A(0, 0, 1), B(1, 0, 1), D(0, 1, 1), G(1, 1, 0) e H(0, 1, 0). B1 anda 1/3 de A para B e D1 anda 1/3 de A para D. H1 está a 1/3 de G na aresta GH, então fica a 2/3 de H.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva dois lados a partir de B1",
      "conta": "u = D1 − B1 = (−1/3, 1/3, 0) | v = H1 − B1 = (1/3, 1, −1)",
-     "porque": "Os dois vetores saem do mesmo vértice B1 e formam o triângulo.",
+     "porque": "Vetor é a seta de um ponto a outro: coordenadas do ponto final menos as do inicial. Os dois vetores saem do mesmo vértice B1 e são dois lados do triângulo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o produto vetorial",
-     "conta": "u × v = (1/3·(−1) − 0·1, 0·1/3 − (−1/3)·(−1), (−1/3)·1 − 1/3·1/3) → (−1/3, −1/3, −4/9)",
-     "porque": "Cada coordenada é um determinante 2 × 2 das outras duas; o módulo desse vetor é a área do paralelogramo de lados u e v.",
+     "conta": "u × v = ((1/3) × (−1) − 0 × 1, 0 × (1/3) − (−1/3) × (−1), (−1/3) × 1 − (1/3) × (1/3)) → (−1/3, −1/3, −4/9)",
+     "porque": "Com u = (u₁, u₂, u₃) e v = (v₁, v₂, v₃), o produto vetorial é u × v = (u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁). O módulo (comprimento) desse vetor é a área do paralelogramo de lados u e v.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o módulo e divida por 2",
-     "conta": "|u × v| = √(1/9 + 1/9 + 16/81) = √(34/81) = √34/9 → área = √34/18",
-     "porque": "O triângulo é metade do paralelogramo. Somando 9/81 + 9/81 + 16/81 = 34/81.",
+     "conta": "|u × v| = √(1/9 + 1/9 + 16/81) → √(34/81) → √34/9 | área = √34/(9 × 2) = √34/18",
+     "porque": "O módulo é a raiz da soma dos quadrados das coordenadas: 9/81 + 9/81 + 16/81 = 34/81. O triângulo é metade do paralelogramo.",
      "tipo": "calcular"
     },
     {
      "faz": "Volte com l² e marque",
-     "conta": "área = (l²√34)/18 → alternativa E",
-     "porque": "Com aresta l, todas as medidas multiplicam por l e a área por l².",
+     "conta": "área = (l²√34)/18",
+     "porque": "Com aresta l, todas as medidas multiplicam por l e a área por l²: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — l²√34/18",
-   "checagem": "Por projeção no plano da face de cima (z = 1): a sombra do triângulo tem vértices (1/3, 0), (0, 1/3) e (2/3, 1), com área |(−1/3)·1 − (1/3)·(1/3)|/2 = 2/9. A normal (3, 3, 4) faz com o eixo vertical cosseno 4/√34, e área = (2/9)/(4/√34) = √34/18. Mesmo valor.",
+   "checagem": "Por projeção no plano da face de cima (z = 1): a sombra do triângulo tem vértices (1/3, 0), (0, 1/3) e (2/3, 1), com área |(−1/3) × 1 − (1/3) × (1/3)|/2 = 2/9. A normal (3, 3, 4) faz com o eixo vertical cosseno 4/√34, e área = (2/9)/(4/√34) = √34/18. Mesmo valor.",
    "erradas": {
-    "A": "l²/9 não confere: B1D1 = l√2/3 está na face de cima e H1 na de baixo, então a altura relativa a B1D1 é pelo menos l, e a área é pelo menos (l√2/3)·l/2 ≈ 0,236 l², mais que 1/9 ≈ 0,111.",
-    "B": "l²√3/18 sai de tratar o triângulo como equilátero de lado B1D1 = l√2/3: (√3/4)·(2l²/9) = l²√3/18. Os lados são diferentes: B1H1 = l√19/3 e D1H1 = l√17/3.",
-    "C": "5l²√34/18 ≈ 1,62 l² não confere: a área não passa de (B1H1 · D1H1)/2 = (l√19/3)(l√17/3)/2 ≈ 0,998 l².",
-    "D": "2l²√2/9 não confere: o quadrado dela é 8l⁴/81 ≈ 0,0988 l⁴, mas o quadrado da área certa é 34l⁴/324 ≈ 0,1049 l⁴."
+    "A": "H1 está na face de baixo e o lado B1D1 = l√2/3 está na de cima, então a altura do triângulo sobre B1D1 é pelo menos a aresta l, e a área é pelo menos (l√2/3 × l)/2 ≈ 0,236 l². l²/9 ≈ 0,111 l² é menor que isso.",
+    "B": "l²√3/18 sai de tratar o triângulo como equilátero de lado B1D1 = l√2/3: (√3/4) × (2l²/9) = l²√3/18. Os lados são diferentes: B1H1 = l√19/3 e D1H1 = l√17/3.",
+    "C": "5l²√34/18 ≈ 1,62 l², e a área do triângulo não passa de (B1H1 × D1H1)/2 = (l√19/3 × l√17/3)/2 ≈ 0,998 l². A conta dá l²√34/18 ≈ 0,324 l², cinco vezes menos.",
+    "D": "2l²√2/9 ≈ 0,314 l², e a área certa é |u × v|/2 = l²√34/18 ≈ 0,324 l²."
    },
-   "armadilha": "H1 está a l/3 de G (não de H): com o ponto no lugar errado a área muda; a medida GH1 = l/3 manda H1 ficar a 2l/3 de H.",
-   "alerta": "",
+   "armadilha": "A pegadinha é achar que o triângulo é equilátero, com os três lados iguais a B1D1 = l√2/3: a área vira (√3/4) × (2l²/9) = l²√3/18, alternativa B. Os lados são diferentes: B1H1 = l√19/3 e D1H1 = l√17/3.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa E, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "A área do triângulo B1D1H1 no cubo de aresta l.",
     "chave": "Coordenadas B1(1/3, 0, 1), D1(0, 1/3, 1), H1(2/3, 1, 0) e área = |u × v|/2 = √34/18 para l = 1.",
@@ -1388,7 +1372,7 @@
   "caminhos": [
    {
     "nome": "área projetada",
-    "ideia": "Projete o triângulo na face de cima (área 2/9) e divida pelo cosseno 4/√34 entre o plano do triângulo e a face: (2/9)·(√34/4) = √34/18."
+    "ideia": "Projete o triângulo na face de cima (área 2/9) e divida pelo cosseno 4/√34 entre o plano do triângulo e a face: (2/9) × (√34/4) = √34/18."
    }
   ],
   "quadro": [
@@ -1397,20 +1381,20 @@
     "nota": "coordenadas com l = 1"
    },
    {
-    "linha": "u = (−1/3, 1/3, 0) | v = (1/3, 1, −1)",
+    "linha": "u = D1 − B1 = (−1/3, 1/3, 0) | v = H1 − B1 = (1/3, 1, −1)",
     "nota": "lados saindo de B1"
    },
    {
-    "linha": "u × v = (−1/3, −1/3, −4/9)",
+    "linha": "u × v = ((1/3) × (−1) − 0 × 1, 0 × (1/3) − (−1/3) × (−1), (−1/3) × 1 − (1/3) × (1/3)) → (−1/3, −1/3, −4/9)",
     "nota": "produto vetorial"
    },
    {
-    "linha": "|u × v| = √(34/81) = √34/9",
-    "nota": "módulo"
+    "linha": "|u × v| = √(1/9 + 1/9 + 16/81) → √(34/81) → √34/9 | área = √34/(9 × 2) = √34/18",
+    "nota": "módulo e metade"
    },
    {
-    "linha": "área = (√34/9)/2 = (l²√34)/18",
-    "nota": "metade, vezes l²: alternativa E"
+    "linha": "área = (l²√34)/18",
+    "nota": "vezes l²"
    }
   ],
   "visual": null,
@@ -1431,7 +1415,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9eb01b32": {
   "n": "12",
@@ -1474,41 +1461,35 @@
     {
      "faz": "Escreva os vetores que saem de A",
      "conta": "AB = (2 − 1, 2 − 2) = (1, 0) | AC = (4 − 1, 0 − 2) = (3, −2)",
-     "porque": "Os lados AB e AC formam o ângulo do vértice A.",
+     "porque": "Os lados AB e AC formam o ângulo do vértice A; o vetor (deslocamento) de A até B é B − A.",
      "tipo": "calcular"
     },
     {
      "faz": "Torne os dois unitários",
      "conta": "|AB| = 1 | |AC| = √(9 + 4) = √13 → AC/√13 = (3/√13, −2/√13)",
-     "porque": "Só com o mesmo comprimento a soma aponta para o meio do ângulo.",
+     "porque": "Unitário é o vetor de comprimento 1: divide-se cada vetor pelo seu comprimento. Dois vetores de mesmo comprimento formam um losango, e a diagonal do losango (a soma deles) divide o ângulo ao meio.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os unitários",
      "conta": "(1, 0) + (3/√13, −2/√13) → (√13 + 3, −2), multiplicando por √13",
-     "porque": "Esse é o vetor diretor da bissetriz interna.",
+     "porque": "Esse é o vetor diretor (a direção) da bissetriz interna; multiplicar por √13 não muda a direção.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a reta por A",
      "conta": "normal (2, 3 + √13): 2(x − 1) + (3 + √13)(y − 2) = 0 → 2x + (3 + √13)y − (2√13 + 8) = 0",
-     "porque": "A normal é o diretor girado 90°: (√13 + 3, −2) vira (2, √13 + 3). Abrindo: −2 − 6 − 2√13.",
+     "porque": "A reta por A(1, 2) com vetor normal (a, b), perpendicular a ela, é a(x − 1) + b(y − 2) = 0. Girar o diretor (u, v) de 90° dá a normal (−v, u): (√13 + 3, −2) vira (2, √13 + 3). Abrindo: −2 − 6 − 2√13. É a alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à letra",
-     "conta": "2x + (3 + √13)y − (2√13 + 8) = 0 → alternativa B",
-     "porque": "É exatamente a equação da alternativa B.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 2x + (3 + √13)y − (2√13 + 8) = 0.",
    "checagem": "Pelo teorema da bissetriz, a reta corta BC em D com BD/DC = AB/AC = 1/√13, isto é, D = B + t · (C − B) com t = 1/(1 + √13) ≈ 0,217. Na reta da B: em B a expressão vale 2 e em C vale 8 − (2√13 + 8) = −2√13 ≈ −7,21; o zero fica em t = 2/(2 + 7,21) ≈ 0,217. Confere.",
    "erradas": {
     "A": "A sai de somar AB/1 com −AC/√13: é a bissetriz EXTERNA de A, perpendicular à da B (2 · 2 + (3 − √13)(3 + √13) = 4 + 9 − 13 = 0).",
-    "C": "C não confere: passa por A, mas corta BC em t ≈ 0,076, e a bissetriz interna corta em t = 1/(1 + √13) ≈ 0,217.",
-    "D": "D não confere: passa por A, mas em B vale 1 e em C vale 4 + 2√13 − 9 ≈ 2,21, mesmo sinal: não corta o lado BC, e toda bissetriz interna corta o lado oposto.",
-    "E": "E não confere: em B vale 2(3 + √13) + 4 − √13 − 7 ≈ 6,61 e em C ≈ 15,82, mesmo sinal: não corta o lado BC."
+    "C": "Passa por A, mas faz com AB um ângulo de cerca de 7,5°; a bissetriz faz metade do ângulo entre AB e AC, que é cerca de 33,7°: uns 16,8°, como a reta da alternativa B.",
+    "D": "Passa por A, mas desce com inclinação de cerca de −2,5, mais íngreme que AC (−2/3): fica fora do ângulo BAC, e a bissetriz interna fica dentro dele, entre AB (inclinação 0) e AC.",
+    "E": "Passa por A, mas tem inclinação de cerca de −3,3, mais íngreme que AC (−2/3): fica fora do ângulo BAC; a bissetriz interna tem inclinação entre 0 (AB) e −2/3 (AC)."
    },
    "armadilha": "Somar AB com AC sem torná-los unitários não dá a bissetriz, e trocar um sinal dá a bissetriz externa, que também está nas alternativas.",
    "alerta": "",
@@ -1526,7 +1507,7 @@
   ],
   "quadro": [
    {
-    "linha": "AB = (1, 0) | AC = (3, −2), |AC| = √13",
+    "linha": "AB = (2 − 1, 2 − 2) = (1, 0) | AC = (4 − 1, 0 − 2) = (3, −2)",
     "nota": "vetores do vértice A"
    },
    {
@@ -1560,7 +1541,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7b6cf661": {
   "n": "8",
@@ -1602,44 +1586,38 @@
    "passos": [
     {
      "faz": "Ache o arco onde C pode estar",
-     "conta": "AB = r → triângulo OAB equilátero → arco menor 60° → arco maior 360° − 60° = 300°",
-     "porque": "Com OA = OB = AB = r, o ângulo central é 60°. C é sorteado no arco maior, então o espaço de possibilidades mede 300°.",
+     "conta": "OA = OB = AB = r | arco maior = 360° − 60° = 300°",
+     "porque": "O é o centro; OA e OB são raios (r) e a corda AB também mede r, então o triângulo OAB é equilátero (três lados iguais, ângulos de 60°). O ângulo central AÔB mede 60°, a medida do arco menor AB. C é sorteado no arco maior, de 300°, e a chance de cair num trecho é proporcional ao tamanho do trecho.",
      "tipo": "localizar"
     },
     {
      "faz": "Troque a área pela altura",
-     "conta": "(r · h)/2 > (r²√3)/4 → h > (r√3)/2",
-     "porque": "A base é AB = r. Multiplicando os dois lados por 2 e dividindo por r, a condição fica só sobre a altura h.",
+     "conta": "(r × h)/2 > (r² × √3)/4 → r × h > (r² × √3)/2 → h > (r × √3)/2",
+     "porque": "Área do triângulo = (base × altura)/2. A base é AB = r e h é a altura de C até a reta AB. Multiplicando os dois lados por 2 e dividindo por r, a condição fica só sobre h.",
      "tipo": "calcular"
     },
     {
      "faz": "Localize os pontos com essa altura",
-     "conta": "distância de O a AB = (r√3)/2 → h > (r√3)/2 ⇔ C além do diâmetro paralelo a AB",
-     "porque": "Os pontos a exatamente (r√3)/2 da reta AB, do lado do centro, estão na reta paralela que passa por O. Para ter altura maior, C precisa estar na semicircunferência do lado oposto a AB.",
+     "conta": "distância de O a AB = (r × √3)/2",
+     "porque": "É a altura do triângulo equilátero OAB de lado r (por Pitágoras, r² − (r/2)² = (3 × r²)/4). Os pontos a essa mesma distância de AB, do lado do centro, estão no diâmetro paralelo a AB; para ter altura maior, C precisa estar na semicircunferência (meia volta) do lado oposto a AB.",
      "tipo": "localizar"
     },
     {
      "faz": "Divida o arco favorável pelo possível",
-     "conta": "semicircunferência oposta: 180° (toda dentro do arco maior) → 180/300 = 3/5",
-     "porque": "Essa semicircunferência não encosta no arco menor AB, então cabe inteira nos 300°. Os outros 120° são os dois trechos de 60° perto de A e de B.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "P = 3/5 → alternativa D",
-     "porque": "A questão pede a probabilidade de a área passar de (r²√3)/4, e é isso que a fração do arco mede.",
+     "conta": "arco favorável = 180° | 180/300 = 3/5",
+     "porque": "Essa semicircunferência mede 180° e não encosta no arco menor AB, então cabe inteira nos 300°; os outros 120° são os dois trechos de 60° perto de A e de B: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 3/5",
-   "checagem": "Confira nos pontos de fronteira: com C na ponta do diâmetro paralelo a AB, a altura é exatamente (r√3)/2 e a área é (r · (r√3)/2)/2 = (r²√3)/4, o limite. Do lado de A e de B sobram 60° + 60° = 120° com área menor, e 120 + 180 = 300 fecha o arco maior.",
+   "checagem": "Confira nos pontos de fronteira: com C na ponta do diâmetro paralelo a AB, a altura é exatamente (r × √3)/2 e a área é (r × (r × √3)/2)/2 = (r² × √3)/4, o limite. Do lado de A e de B sobram 60° + 60° = 120° com área menor, e 120 + 180 = 300 fecha o arco maior.",
    "erradas": {
     "A": "1/5 não confere: é 60/300, mas a área já passa do limite em toda a semicircunferência oposta a AB, que mede 180°, bem mais que 60°.",
     "B": "2/5 sai do evento contrário: 120/300 = 2/5 é a chance de C cair nos dois trechos de 60° junto de A e B, onde a área fica menor.",
     "C": "1/2 sai de dividir pela circunferência inteira: 180/360. C só pode estar no arco maior, de 300°, então o denominador é 300.",
     "E": "4/5 sai de descontar só um dos dois trechos de 60° onde a área é menor: (300 − 60)/300 = 240/300 = 4/5."
    },
-   "armadilha": "O espaço de sorteio é o arco maior de 300°, não a circunferência inteira, e a área fica menor nos dois lados, junto de A e junto de B.",
+   "armadilha": "Dividir pela circunferência inteira, 180/360 = 1/2, leva à alternativa C: C só pode estar no arco maior, de 300°.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de a área de ABC passar de (r²√3)/4 com C sorteado no arco maior.",
@@ -1655,24 +1633,20 @@
   ],
   "quadro": [
    {
-    "linha": "AB = r → arco menor 60° → arco maior 300°",
+    "linha": "OA = OB = AB = r | arco maior = 360° − 60° = 300°",
     "nota": "espaço de sorteio"
    },
    {
-    "linha": "(r · h)/2 > (r²√3)/4",
+    "linha": "(r × h)/2 > (r² × √3)/4 → r × h > (r² × √3)/2 → h > (r × √3)/2",
     "nota": "condição sobre a área"
    },
    {
-    "linha": "h > (r√3)/2",
-    "nota": "multiplica por 2 e divide por r"
+    "linha": "distância de O a AB = (r × √3)/2",
+    "nota": "altura do triângulo OAB"
    },
    {
-    "linha": "arco favorável = 180°",
+    "linha": "arco favorável = 180° | 180/300 = 3/5",
     "nota": "semicircunferência oposta a AB"
-   },
-   {
-    "linha": "180/300 = 3/5",
-    "nota": "alternativa D"
    }
   ],
   "visual": null,
@@ -1693,7 +1667,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P910903cf": {
   "n": "6",
@@ -1735,32 +1712,31 @@
    "passos": [
     {
      "faz": "Leia a 1ª linha e a diagonal",
-     "conta": "L₁ = (2, 0, 1, 2, …, 2022) | na coluna j ≥ 2 vale j − 2 | diagonal: 2, x, x, …, x",
+     "conta": "L₁ = (2, 0, 1, 2, …, 2022) | diagonal: 2, x, x, …, x",
      "porque": "A linha i (i ≥ 2) é igual à 1ª, só que com x na posição i. Na coluna j ≥ 2, a 1ª linha tem o número j − 2.",
      "tipo": "localizar"
     },
     {
      "faz": "Subtraia a 1ª linha de cada linha",
      "conta": "Lᵢ − L₁ = (0, …, 0, x − (i − 2), 0, …, 0)",
-     "porque": "As entradas iguais se cancelam; sobra só a da diagonal, x menos o número que a 1ª linha tinha naquela coluna. Substituir Lᵢ por Lᵢ − L₁ não altera o determinante.",
+     "porque": "As entradas iguais se cancelam; sobra só a da diagonal, x menos o número que a 1ª linha tinha naquela coluna. Trocar Lᵢ por Lᵢ − L₁ não altera o determinante.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique a diagonal da triangular",
-     "conta": "det(A) = 2 · (x − 0)(x − 1)(x − 2) ⋯ (x − 2022)",
-     "porque": "Abaixo da diagonal tudo virou zero (a 1ª coluna também: 2 − 2 = 0), então o determinante é o produto da diagonal: o 2 da 1ª linha e os 2023 fatores x − (i − 2), de i = 2 a i = 2024.",
+     "conta": "det(A) = 2 × (x − 0)(x − 1)(x − 2) ⋯ (x − 2022)",
+     "porque": "Abaixo da diagonal tudo virou zero (a 1ª coluna também: 2 − 2 = 0), e o determinante de matriz triangular é o produto da diagonal: o 2 da 1ª linha e os 2023 fatores x − (i − 2), de i = 2 a i = 2024.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as raízes",
-     "conta": "raízes: 0, 1, 2, …, 2022 → soma = (2022 · 2023)/2 = 1011 × 2023",
-     "porque": "Cada fator x − k zera em x = k. O 2 da frente não cria raiz. A soma 0 + 1 + … + 2022 é a de Gauss, com n = 2022.",
+     "conta": "0 + 1 + 2 + … + 2022 = (2022 × 2023)/2 → 1011 × 2023",
+     "porque": "Cada fator x − k zera em x = k, então as raízes são 0, 1, 2, …, 2022; o 2 da frente não cria raiz. Soma de Gauss: 0 + 1 + … + n = n(n + 1)/2, com n = 2022.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "1011 × 2023 = 2 045 253 → alternativa E",
-     "porque": "A soma pedida é exatamente o produto da alternativa E.",
+     "porque": "A soma pedida, 1011 × 2023 = 2 045 253, é exatamente o produto da alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1770,10 +1746,10 @@
     "A": "2024 × 2023 = 4 094 552 não confere: é o dobro de 0 + 1 + … + 2023. As raízes vão só até 2022, e a soma correta, 2 045 253, é cerca de metade disso.",
     "B": "2025² = 4 100 625 não confere: a soma de 2023 números de 0 a 2022 não passa de 2023 × 2022 = 4 090 506, menor que 2025².",
     "C": "2024 × 2025 = 4 098 600 não confere: é o dobro de 1 + 2 + … + 2024; a soma das raízes 0, 1, …, 2022 é 2 045 253.",
-    "D": "1012 × 2025 = 2 049 300 não confere: é 1 + 2 + … + 2024, a soma de 2024 números. O polinômio tem grau 2023 (a 1ª linha não tem x), e as raízes vão de 0 a 2022."
+    "D": "Vem de achar que, por ser de ordem 2024, o polinômio tem as raízes 1, 2, …, 2024: (2024 × 2025)/2 = 1012 × 2025. Mas a 1ª linha não tem x: o grau é 2023, e as raízes são 0, 1, …, 2022."
    },
-   "armadilha": "A 1ª linha não tem x: o polinômio tem grau 2023, e não 2024, e as raízes são os números da 1ª linha, de 0 a 2022.",
-   "alerta": "",
+   "armadilha": "Achar que, por ser de ordem 2024, o polinômio tem as raízes 1, 2, …, 2024 e somar 1 + 2 + … + 2024 = 1012 × 2025, alternativa D. A 1ª linha não tem x: o grau é 2023, e as raízes são 0, 1, …, 2022.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa E, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "A soma das raízes de p(x) = det(A), com A de ordem 2024.",
     "chave": "Lᵢ − L₁ deixa a matriz triangular: p(x) = 2x(x − 1)⋯(x − 2022), raízes de 0 a 2022.",
@@ -1788,15 +1764,15 @@
   ],
   "quadro": [
    {
-    "linha": "Lᵢ − L₁ = (0, …, x − (i − 2), …, 0)",
+    "linha": "Lᵢ − L₁ = (0, …, 0, x − (i − 2), 0, …, 0)",
     "nota": "subtrai a 1ª linha de cada linha"
    },
    {
-    "linha": "det(A) = 2 · x(x − 1)(x − 2) ⋯ (x − 2022) → raízes: 0, 1, …, 2022",
-    "nota": "triangular: produto da diagonal; cada fator x − k zera em k"
+    "linha": "det(A) = 2 × (x − 0)(x − 1)(x − 2) ⋯ (x − 2022)",
+    "nota": "triangular: produto da diagonal"
    },
    {
-    "linha": "(2022 · 2023)/2 = 1011 × 2023",
+    "linha": "0 + 1 + 2 + … + 2022 = (2022 × 2023)/2 → 1011 × 2023",
     "nota": "soma de Gauss"
    }
   ],
@@ -1818,7 +1794,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1ddbe8c2": {
   "n": "3",
@@ -1856,32 +1835,32 @@
    "passos": [
     {
      "faz": "Ponha zₙ em evidência",
-     "conta": "zₙ, zₙ₊₁, zₙ₊₂ → zₙ · 1, zₙ · (1 + i), zₙ · (1 + i)²",
-     "porque": "Cada termo é o anterior vezes 1 + i.",
+     "conta": "zₙ, zₙ₊₁, zₙ₊₂ → zₙ × 1, zₙ × (1 + i), zₙ × (1 + i)²",
+     "porque": "Cada termo é o anterior vezes 1 + i: zₙ₊₁ = zₙ × (1 + i) e zₙ₊₂ = zₙ × (1 + i)².",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a área do triângulo base",
-     "conta": "1 → (1, 0) | 1 + i → (1, 1) | (1 + i)² = 2i → (0, 2) | área = |0 · 2 − 1 · (−1)|/2 → 1/2",
-     "porque": "Com vetores (0, 1) e (−1, 2) a partir de (1, 0), a área é metade do módulo do determinante.",
+     "conta": "(1 + i)² = 1 + 2i + i² = 2i | área = |0 × 2 − 1 × (−1)|/2 = 1/2",
+     "porque": "Os afixos (pontos do plano que representam os complexos: a + bi vira (a, b)) são 1 = (1, 0), 1 + i = (1, 1) e 2i = (0, 2). Saindo de (1, 0), os lados são os vetores (0, 1) e (−1, 2). Para lados (u₁, u₂) e (v₁, v₂), a área do triângulo é |u₁ × v₂ − u₂ × v₁|/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o fator de ampliação",
-     "conta": "área = |zₙ|² · 1/2 → 2ⁿ · 1/2 → 2^(n − 1)",
-     "porque": "Multiplicar por zₙ gira (não muda área) e amplia as medidas por |zₙ| = (√2)ⁿ; a área cresce com o quadrado.",
+     "conta": "área = |zₙ|² × 1/2 → área = 2ⁿ × 1/2 → área = 2^(n − 1)",
+     "porque": "Multiplicar os pontos por zₙ gira a figura (não muda a área) e amplia as medidas pelo fator |zₙ|; ampliar as medidas por um fator multiplica a área pelo quadrado dele. Como |1 + i| = √(1² + 1²) = √2 e o módulo de uma potência é a potência do módulo, |zₙ| = (√2)ⁿ e |zₙ|² = 2ⁿ.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o maior n possível",
-     "conta": "último trio: z₁₈, z₁₉, z₂₀ → n = 18 → 2^17",
-     "porque": "A área cresce com n, e o trio só pode começar até n = 18, porque a sequência para em z₂₀.",
+     "conta": "n + 2 ≤ 20 → n ≤ 18 | área = 2^(18 − 1) = 2^17",
+     "porque": "A área cresce com n, e o trio zₙ, zₙ₊₁, zₙ₊₂ só existe se n + 2 ≤ 20, porque a sequência para em z₂₀: o último trio é z₁₈, z₁₉, z₂₀.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "área máxima = 2^17 → alternativa B",
-     "porque": "É o valor da alternativa B.",
+     "conta": "",
+     "porque": "A maior área é 2^17: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1890,11 +1869,11 @@
    "erradas": {
     "A": "2^16 sai de tomar o trio z₁₇, z₁₈, z₁₉: área 2^(17 − 1) = 2^16. Mas o trio z₁₈, z₁₉, z₂₀ também existe e é maior.",
     "C": "2^18 sai de esquecer a metade na área: |z₁₈|² = 2^18. A área do triângulo base é 1/2, então fica 2^17.",
-    "D": "2^19 sai de usar |z₂₀|² com a metade: 2^20 · 1/2 = 2^19. O fator de ampliação é o módulo do primeiro ponto do trio, z₁₈.",
-    "E": "2^20 sai de tomar |z₂₀|² = 2^20 como área, sem a metade e com o ponto errado do trio."
+    "D": "2^19 sai de usar |z₂₀|² com a metade: 2^20 × 1/2 = 2^19. O fator de ampliação é o módulo do primeiro ponto do trio, z₁₈.",
+    "E": "2^20 não confere: é |z₂₀|², e o trio z₁₈, z₁₉, z₂₀ tem área |z₁₈|² × 1/2 = 2^18 × 1/2 = 2^17."
    },
-   "armadilha": "O fator de ampliação é |z₁₈|², do primeiro ponto do trio, e a área do triângulo base é 1/2, não 1.",
-   "alerta": "",
+   "armadilha": "Esquecer a metade na área do triângulo: tomar |z₁₈|² = 2^18 como área (alternativa C). A área do triângulo 1, 1 + i, 2i é 1/2, então a maior área é 2^18 × 1/2 = 2^17.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa B, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "A maior área do triângulo formado por três termos consecutivos de (1 + i)ⁿ, n até 20.",
     "chave": "Área = |zₙ|² · 1/2 = 2^(n − 1); o maior n é 18, então 2^17.",
@@ -1909,24 +1888,24 @@
   ],
   "quadro": [
    {
-    "linha": "zₙ, zₙ₊₁, zₙ₊₂ → zₙ · {1, 1 + i, 2i}",
+    "linha": "zₙ × 1, zₙ × (1 + i), zₙ × (1 + i)²",
     "nota": "zₙ em evidência"
    },
    {
-    "linha": "área(1, 1 + i, 2i) = 1/2",
-    "nota": "triângulo base"
+    "linha": "(1 + i)² = 1 + 2i + i² = 2i",
+    "nota": "terceiro ponto do triângulo base"
    },
    {
-    "linha": "área = |zₙ|² · 1/2 = 2ⁿ · 1/2",
-    "nota": "|zₙ|² = 2ⁿ"
+    "linha": "área = |0 × 2 − 1 × (−1)|/2 = 1/2",
+    "nota": "área do triângulo base"
    },
    {
     "linha": "área = 2^(n − 1)",
     "nota": "cresce com n"
    },
    {
-    "linha": "n = 18 → 2^17",
-    "nota": "alternativa B"
+    "linha": "área = 2^(18 − 1) = 2^17",
+    "nota": "último trio: n = 18"
    }
   ],
   "visual": null,
@@ -1952,6 +1931,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

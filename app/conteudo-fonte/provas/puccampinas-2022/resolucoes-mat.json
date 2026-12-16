@@ -138,31 +138,31 @@
     {
      "faz": "Isole x na PA",
      "conta": "2y = x + 14 → x = 2y − 14",
-     "porque": "Termo do meio é a média.",
+     "porque": "Numa PA (progressão aritmética), o termo do meio é a média dos vizinhos: y = (x + 14)/2, ou seja, 2y = x + 14.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua na PG",
-     "conta": "y² = 32 × (2y − 14) → y² − 64y + 448 = 0",
-     "porque": "Termo do meio ao quadrado.",
+     "conta": "y² = 32 × (2y − 14) → y² = 64y − 448 → y² − 64y + 448 = 0",
+     "porque": "Numa PG (progressão geométrica), o termo do meio ao quadrado é o produto dos vizinhos: y² = x × 32. Troque x por 2y − 14 e passe tudo para o lado esquerdo.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "y = (64 ± √(4096 − 1792))/2 = (64 ± 48)/2 → y = 56 ou y = 8",
-     "porque": "√2304 = 48.",
+     "conta": "Δ = 64² − 4 × 1 × 448 = 2304 | y = (64 ± √2304)/2 → y = (64 ± 48)/2 → y = 56 ou y = 8",
+     "porque": "Fórmula de Bhaskara (resolve a equação do 2º grau ay² + by + c = 0): Δ = b² − 4ac e y = (−b ± √Δ)/(2a), aqui com a = 1, b = −64 e c = 448. Como 48 × 48 = 2304, √2304 = 48.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha a PA crescente",
-     "conta": "y = 8 → x = 2: PA 2, 8, 14 (crescente) | y = 56 → x = 98: PA 98, 56, 14 (decrescente)",
-     "porque": "O enunciado exige PA crescente.",
+     "conta": "x = 2 × 8 − 14 = 2 | x = 2 × 56 − 14 = 98",
+     "porque": "Com y = 8, a PA é 2, 8, 14 (crescente); com y = 56, é 98, 56, 14 (decrescente). O enunciado exige PA crescente: ficam y = 8 e x = 2.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "x + y = 2 + 8 = 10 → alternativa C",
-     "porque": "É a soma pedida.",
+     "conta": "x + y = 2 + 8 = 10",
+     "porque": "É a soma pedida: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -174,7 +174,7 @@
     "D": "9 não confere: com x + y = 9 e 2y = x + 14, viria y = 23/3 e x = 4/3; então y² ≈ 58,8 e 32x ≈ 42,7.",
     "E": "6 não confere: com x + y = 6 e 2y = x + 14, viria y = 20/3 e x = −2/3, e y² = 32x não vale (x negativo)."
    },
-   "armadilha": "Ficar com a solução y = 56, x = 98: ela dá uma PA decrescente.",
+   "armadilha": "Parar em y = 8 e marcar a alternativa A: a pergunta é x + y, e x = 2 × 8 − 14 = 2, então x + y = 10.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x + y.",
@@ -206,7 +206,7 @@
     "nota": "organiza"
    },
    {
-    "linha": "y = (64 ± √(4096 − 1792))/2",
+    "linha": "Δ = 64² − 4 × 1 × 448 = 2304",
     "nota": "Bhaskara"
    },
    {
@@ -236,7 +236,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc12c4e77": {
   "n": "30",
@@ -259,27 +262,27 @@
    "pista": "Que ângulo AB faz com o eixo x?",
    "passos": [
     {
-     "faz": "Ângulo e inclinação",
-     "conta": "ângulo em B = 60° → m = tg 60° = √3",
-     "porque": "Ângulo interno do equilátero, medido a partir de BC no eixo x.",
+     "faz": "Ache a inclinação de AB",
+     "conta": "m = tg 60° → m = √3",
+     "porque": "C = (c, 0) com c > 1 está à direita de B no eixo x, e A tem coordenadas positivas, acima. No triângulo equilátero cada ângulo mede 60° (180°/3), então AB faz 60° com o eixo x; a inclinação de uma reta é a tangente do ângulo que ela faz com o eixo x, e tg 60° = √3 (ângulo notável).",
      "tipo": "calcular"
     },
     {
-     "faz": "Equação",
-     "conta": "y − 0 = √3(x − 1) → y = √3x − √3 → alternativa B",
-     "porque": "Passa por B(1, 0).",
+     "faz": "Escreva a reta",
+     "conta": "y − 0 = √3(x − 1) → y = √3x − √3",
+     "porque": "Reta de inclinação √3 por B(1, 0): y − y₀ = m(x − x₀). É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — y = √3x − √3",
    "checagem": "Teste B: √3 × 1 − √3 = 0. E com c = 3, A = (2, √3) está na reta: √3 × 2 − √3 = √3.",
    "erradas": {
-    "A": "Quem marca A escreve y − 0 = √3(x + 1), trocando o sinal de x0 = 1 em y − y0 = m(x − x0). Essa reta passa por (−1, 0), não por B. O certo é (x − 1): y = √3x − √3.",
+    "A": "y = √3x + √3 sai de trocar o sinal de x₀ = 1: y − 0 = √3(x + 1) dá essa reta, que passa por (−1, 0), não por B. O certo é (x − 1): y = √3x − √3.",
     "C": "y = √2x − √2 passa por B, mas tem inclinação √2, que corresponde a cerca de 54,7°, não 60°.",
     "D": "y = √2x + √2 não passa por B e tem inclinação √2.",
     "E": "y = √3x − √2 tem a inclinação certa, mas em x = 1 dá √3 − √2 ≠ 0."
    },
-   "armadilha": "Usar tg 30° (ângulo errado) ou esquecer de impor que a reta passa por B.",
+   "armadilha": "Errar o sinal em y − y₀ = m(x − x₀): escrever (x + 1) em vez de (x − 1) dá y = √3x + √3, a alternativa A, que passa por (−1, 0) e não por B(1, 0).",
    "alerta": "",
    "essencial": {
     "pede": "A equação da reta AB.",
@@ -295,12 +298,12 @@
   ],
   "quadro": [
    {
-    "linha": "m = tg 60° = √3",
+    "linha": "m = tg 60° → m = √3",
     "nota": "inclinação"
    },
    {
-    "linha": "y = √3(x − 1)",
-    "nota": "reta"
+    "linha": "y − 0 = √3(x − 1) → y = √3x − √3",
+    "nota": "reta por B"
    }
   ],
   "visual": null,
@@ -313,7 +316,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pff903a75": {
   "n": "29",
@@ -329,7 +335,7 @@
     "texto": "Com 4 jogadores, cada par se enfrenta uma vez: são 6 jogos. Cada jogo com vencedor põe 3 pontos no total; cada empate põe 1 + 1 = 2.",
     "formulas": [
      "jogos = 6",
-     "3 · (vitórias) + 2 · (empates) = total de pontos"
+     "3 × (jogos com vencedor) + 2 × (empates) = total de pontos"
     ],
     "simbolos": [
      [
@@ -345,39 +351,39 @@
    "pista": "Some todos os pontos da tabela e pense em quanto cada tipo de jogo acrescenta a essa soma.",
    "passos": [
     {
-     "faz": "Total de pontos",
+     "faz": "Some os pontos da tabela",
      "conta": "7 + 5 + 4 + 0 = 16",
-     "porque": "Soma da tabela.",
+     "porque": "É o total de pontos distribuídos no torneio.",
      "tipo": "calcular"
     },
     {
-     "faz": "Número de jogos",
-     "conta": "v + e = 6",
-     "porque": "4 jogadores, cada um com 3 jogos: 4 · 3 = 12 participações, 6 jogos.",
+     "faz": "Conte os jogos",
+     "conta": "jogos = 4 × 3/2 → jogos = 12/2 → jogos = 6 | v + e = 6",
+     "porque": "Cada um dos 4 jogadores fez 3 jogos, mas cada jogo tem 2 jogadores e foi contado duas vezes: por isso divide por 2. Cada jogo ou tem vencedor (v) ou é empate (e).",
      "tipo": "calcular"
     },
     {
-     "faz": "Pontos",
+     "faz": "Escreva a equação dos pontos",
      "conta": "3v + 2e = 16",
-     "porque": "Vitória gera 3 pontos no total; empate gera 2.",
+     "porque": "Jogo com vencedor põe 3 pontos no total (3 para quem vence, 0 para quem perde); empate põe 1 + 1 = 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resolver",
-     "conta": "3v + 2e = 16 e 2v + 2e = 12 → v = 4, e = 2 → alternativa E",
-     "porque": "Subtraindo as equações.",
+     "faz": "Resolva o sistema",
+     "conta": "2 × (v + e) = 2 × 6 → 2v + 2e = 12 | (3v + 2e) − (2v + 2e) = 16 − 12 → v = 4 | e = 6 − 4 → e = 2",
+     "porque": "Multiplicando v + e = 6 por 2 dá 2v + 2e = 12; subtraindo essa equação da dos pontos, o 2e some e sobra v = 4. Então e = 6 − 4 = 2: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 2",
    "checagem": "Monte um torneio com 2 empates que dê a tabela: Ana empata com Bruno e vence Carla e Daniel (1 + 3 + 3 = 7); Bruno empata com Ana e com Carla e vence Daniel (1 + 1 + 3 = 5); Carla empata com Bruno, perde de Ana e vence Daniel (1 + 0 + 3 = 4); Daniel perde os três (0). A tabela existe com exatamente 2 empates. Confere.",
    "erradas": {
-    "A": "Com 4 empates, os pontos seriam 3 · 2 + 2 · 4 = 14, não 16.",
-    "B": "Com 1 empate, 3 · 5 + 2 · 1 = 17, não 16.",
-    "C": "Sem empates, 3 · 6 = 18, não 16.",
-    "D": "Com 3 empates, 3 · 3 + 2 · 3 = 15, não 16."
+    "A": "4 sai de contar os empates de cada jogador: Ana 7 = 3 + 3 + 1 (1 empate), Bruno 5 = 3 + 1 + 1 (2 empates), Carla 4 = 3 + 1 + 0 (1 empate), 1 + 2 + 1 = 4. Mas cada empate envolve dois jogadores e foi contado duas vezes: 4/2 = 2 empates.",
+    "B": "1 sai de achar que o empate põe só 1 ponto no total: 3v + e = 16 com v + e = 6 dá 2v = 10, v = 5 e e = 1. Mas no empate cada jogador ganha 1 ponto, então o jogo põe 2 pontos no total.",
+    "C": "Sem empates, os 6 jogos teriam vencedor e dariam 3 × 6 = 18 pontos, mas a tabela soma 16.",
+    "D": "3 sai de contar quantos jogadores empataram (Ana, Bruno e Carla), e não quantos jogos terminaram empatados. Com 3 empates, os pontos seriam 3 × 3 + 2 × 3 = 15, e não 16."
    },
-   "armadilha": "Achar que cada jogo distribui sempre 3 pontos; o empate distribui só 2.",
+   "armadilha": "Somar os empates de cada jogador (Ana 1, Bruno 2, Carla 1) e marcar 4, alternativa A, esquecendo que cada empate aparece na pontuação dos dois jogadores.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos empates.",
@@ -394,19 +400,19 @@
   "quadro": [
    {
     "linha": "7 + 5 + 4 + 0 = 16",
-    "nota": "Total de pontos"
+    "nota": "total de pontos"
    },
    {
     "linha": "v + e = 6",
-    "nota": "Número de jogos"
+    "nota": "número de jogos"
    },
    {
     "linha": "3v + 2e = 16",
-    "nota": "Pontos"
+    "nota": "pontos"
    },
    {
-    "linha": "3v + 2e = 16 e 2v + 2e = 12 → v = 4, e = 2",
-    "nota": "Resolver"
+    "linha": "e = 2",
+    "nota": "empates"
    }
   ],
   "visual": null,
@@ -419,6 +425,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0043"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

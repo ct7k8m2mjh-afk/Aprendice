@@ -824,7 +824,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Leve log₅ 28 para a base 10: log 28 ÷ log 5. O numerador sai de 28 = 4 × 7. O denominador é o truque: 5 = 10/2, então log 5 = 1 − log 2, e log 2 é metade de log 4.",
+    "texto": "Leve log₅ 28 para a base 10: log 28/log 5. O numerador sai de 28 = 4 × 7. O denominador é o truque: 5 = 10/2, então log 5 = 1 − log 2, e log 2 é metade de log 4.",
     "formulas": [
      "log_5 28 = log 28/log 5",
      "log 5 = log (10/2) = 1 − log 2",
@@ -846,43 +846,37 @@
     {
      "faz": "Mude a base",
      "conta": "log₅ 28 = log 28/log 5",
-     "porque": "Mudança de base para a base 10, onde estão os dados.",
+     "porque": "Mudança de base: log₅ 28 é o log de 28 dividido pelo log de 5, os dois numa mesma base. Use a base 10 (log sem base), onde estão os dados.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o numerador",
      "conta": "log 28 = log (4 × 7) = x + y",
-     "porque": "Log do produto é soma.",
+     "porque": "Log do produto é soma: log 4 = x e log 7 = y pelo enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o denominador",
      "conta": "log 5 = log 10 − log 2 = 1 − x/2",
-     "porque": "5 = 10/2; log 10 = 1; log 2 = metade de log 4.",
+     "porque": "5 = 10/2, e log do quociente é diferença; log 10 = 1; e log 4 = log 2² = 2 log 2, então log 2 = x/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique a fração",
      "conta": "(x + y)/(1 − x/2) = 2(x + y)/(2 − x)",
-     "porque": "Multiplique em cima e embaixo por 2 para tirar a fração do denominador.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Responda",
-     "conta": "2(x + y)/(2 − x) → alternativa D",
-     "porque": "É a forma da alternativa D.",
+     "porque": "Multiplique em cima e embaixo por 2 para tirar a fração do denominador: 2 × (1 − x/2) = 2 − x. Dá 2(x + y)/(2 − x), alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 2(x + y)/(2 − x)",
    "checagem": "Com números: x = log 4 ≈ 0,602 e y = log 7 ≈ 0,845 dão 2 × 1,447/1,398 ≈ 2,070, e de fato 5^2,070 ≈ 28.",
    "erradas": {
-    "A": "(x + 2y)/(2 − x) não confere: dá cerca de 1,640, e log₅ 28 ≈ 2,070.",
-    "B": "(2x + y)/(1 − x) não confere: dá cerca de 5,150, e log₅ 28 ≈ 2,070.",
-    "C": "(x + y)/(1 − x) sai de usar log 5 = 1 − log 4, tomando x como log 2; dá cerca de 3,637.",
+    "A": "(x + 2y)/(2 − x) sai de multiplicar por 2 só o y ao tirar a fração do denominador: 2(x + y) vira x + 2y. O 2 multiplica o numerador inteiro: 2(x + y) = 2x + 2y, e a resposta é 2(x + y)/(2 − x).",
+    "B": "(2x + y)/(1 − x) sai de tomar x como log 2: aí 28 = 2² × 7 dá log 28 = 2x + y, e log 5 = 1 − log 2 = 1 − x. Mas x é log 4: log 28 = log (4 × 7) = x + y e log 2 = x/2.",
+    "C": "(x + y)/(1 − x) acerta o numerador, log 28 = x + y, mas no denominador troca log 2 por x e escreve log 5 = 1 − x. Só que x é log 4; log 2 é a metade, x/2, e log 5 = 1 − x/2.",
     "E": "(x + y)/(2 − x) sai de esquecer de multiplicar o numerador por 2 ao tirar a fração do denominador; dá cerca de 1,035."
    },
-   "armadilha": "x é log 4, não log 2: log 5 = 1 − x/2.",
+   "armadilha": "x é log 4, não log 2: quem usa log 5 = 1 − x no denominador chega a (x + y)/(1 − x), alternativa C. Como log 4 = 2 log 2, log 2 = x/2 e log 5 = 1 − x/2.",
    "alerta": "",
    "essencial": {
     "pede": "log₅ 28 em função de x = log 4 e y = log 7.",
@@ -902,11 +896,11 @@
     "nota": "mudança de base"
    },
    {
-    "linha": "log 28 = x + y",
+    "linha": "log 28 = log (4 × 7) = x + y",
     "nota": "28 = 4 × 7"
    },
    {
-    "linha": "log 5 = 1 − x/2",
+    "linha": "log 5 = log 10 − log 2 = 1 − x/2",
     "nota": "5 = 10/2, log 2 = x/2"
    },
    {
@@ -924,7 +918,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1c5351e6": {
   "n": "28",
@@ -937,10 +934,10 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Não é preciso achar r e h separados. A área total, 2πr² + 2πrh, fatora como 2πr(r + h). O volume πr²h pode ser escrito como πr · (rh), e o enunciado troca rh por 3(r + h). Aí aparece o mesmo πr(r + h) da área.",
+    "texto": "Não é preciso achar r e h separados. A área total, 2πr² + 2πrh, fatora como 2πr(r + h). O volume πr²h pode ser escrito como πr × (rh), e o enunciado troca rh por 3(r + h). Aí aparece o mesmo πr(r + h) da área.",
     "formulas": [
      "área total = 2πr² + 2πrh = 2πr(r + h)",
-     "V = π · r² · h = πr · (rh)"
+     "V = π × r² × h = πr × (rh)"
     ],
     "simbolos": [
      [
@@ -962,7 +959,7 @@
     {
      "faz": "Fatore a área total",
      "conta": "2πr² + 2πrh = 50 → 2πr(r + h) = 50 → πr(r + h) = 25",
-     "porque": "Coloque 2πr em evidência e divida os dois lados por 2.",
+     "porque": "Área total = duas bases (2 × πr²) mais a lateral (2πrh, o retângulo de lados 2πr e h). Coloque 2πr em evidência e divida os dois lados por 2.",
      "tipo": "calcular"
     },
     {
@@ -973,64 +970,56 @@
     },
     {
      "faz": "Reescreva o volume com rh",
-     "conta": "V = πr · (rh) → V = πr · 3(r + h) → V = 3 · πr(r + h)",
-     "porque": "πr²h = πr · r · h; troque rh por 3(r + h).",
+     "conta": "V = πr²h → V = πr × (rh) → V = πr × 3(r + h) → V = 3 × πr(r + h)",
+     "porque": "Volume do cilindro: V = πr²h = πr × r × h. Troque rh por 3(r + h), como diz o enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua o valor da área",
-     "conta": "V = 3 · 25 → V = 75 cm³",
+     "conta": "V = 3 × 25 → V = 75 cm³",
      "porque": "πr(r + h) vale 25, achado no primeiro passo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "75 cm³ → alternativa A",
-     "porque": "É o volume pedido.",
+     "conta": "",
+     "porque": "75 cm³ é o volume pedido: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 75 cm³",
-   "checagem": "Teste da relação V = 3 · (área total)/2 num cilindro que cumpre rh = 3(r + h), como r = h = 6 (rh = 36 e 3 · (6 + 6) = 36): área total = 2π · 36 + 2π · 36 = 144π e V = π · 36 · 6 = 216π = 3 · 144π/2. A relação vale; quem não fecha são os 50 cm² da prova (ver o alerta). Com área 50, ela dá 3 · 50/2 = 75.",
+   "checagem": "Teste da relação V = 3 × (área total)/2 num cilindro que cumpre rh = 3(r + h), como r = h = 6 (rh = 36 e 3 × (6 + 6) = 36): área total = 2π × 36 + 2π × 36 = 144π e V = π × 36 × 6 = 216π = 3 × 144π/2. A relação vale; quem não fecha são os 50 cm² da prova (ver o alerta). Com área 50, ela dá 3 × 50/2 = 75.",
    "erradas": {
-    "B": "95 cm³ não confere: pela relação V = 3 · (área)/2, exigiria área total de 95 · 2/3 ≈ 63,3 cm², e a área é 50.",
-    "C": "80 cm³ não confere: exigiria área total de 80 · 2/3 ≈ 53,3 cm², não 50.",
-    "D": "85 cm³ não confere: exigiria área total de 85 · 2/3 ≈ 56,7 cm², não 50.",
-    "E": "90 cm³ não confere: exigiria área total de 90 · 2/3 = 60 cm², não 50."
+    "B": "95 cm³ não confere: pela relação V = 3 × (área)/2, exigiria área total de 95 × 2/3 ≈ 63,3 cm², e a área é 50.",
+    "C": "80 cm³ não confere: exigiria área total de 80 × 2/3 ≈ 53,3 cm², não 50.",
+    "D": "85 cm³ não confere: exigiria área total de 85 × 2/3 ≈ 56,7 cm², não 50.",
+    "E": "90 cm³ não confere: exigiria área total de 90 × 2/3 = 60 cm², não 50."
    },
-   "armadilha": "Tentar achar r e h separadamente trava a questão; o caminho é trocar rh por 3(r + h) dentro do volume.",
-   "alerta": "Os dados da prova são incompatíveis entre si: rh = 3(r + h) equivale a 1/r + 1/h = 1/3, o que exige r > 3 e h > 3, e aí a área total passaria de 2π · 3 · 6 ≈ 113 cm², nunca 50 cm². Esse cilindro não existe, mas a questão não foi anulada; a banca espera só a manipulação algébrica, que leva a 75 cm³, e vale o gabarito oficial.",
+   "armadilha": "Usar a área inteira no lugar da metade: 3 × 50 = 150 cm³, valor que nem está nas alternativas. No volume entra πr(r + h), que é a metade da área: 25.",
+   "alerta": "Os dados da prova são incompatíveis entre si: rh = 3(r + h) equivale a 1/r + 1/h = 1/3, o que exige r > 3 e h > 3, e aí a área total passaria de 2π × 3 × 6 ≈ 113 cm², nunca 50 cm². Esse cilindro não existe, mas a questão não foi anulada; a banca espera só a manipulação algébrica, que leva a 75 cm³, e vale o gabarito oficial.",
    "essencial": {
     "pede": "O volume do cilindro dada a área total e a relação rh = 3(r + h).",
-    "chave": "Área: πr(r + h) = 25; volume: πr · rh = 3 · πr(r + h) = 75.",
+    "chave": "Área: πr(r + h) = 25 | volume: πr × rh = 3 × πr(r + h) = 75",
     "cuidado": "Fatore a área e substitua rh; não tente achar r e h."
    }
   },
   "caminhos": [
    {
     "nome": "relação direta",
-    "ideia": "Como rh = 3(r + h), V = πr²h = 3πr(r + h) = 3 · (área total)/2 = 3 · 25 = 75."
+    "ideia": "Como rh = 3(r + h), V = πr²h = 3πr(r + h) = 3 × (área total)/2 = 3 × 25 = 75."
    }
   ],
   "quadro": [
    {
-    "linha": "2πr² + 2πrh = 50",
-    "nota": "área total"
+    "linha": "2πr² + 2πrh = 50 → 2πr(r + h) = 50 → πr(r + h) = 25",
+    "nota": "área total fatorada"
    },
    {
-    "linha": "2πr(r + h) = 50 → πr(r + h) = 25",
-    "nota": "fatora e divide por 2"
-   },
-   {
-    "linha": "V = πr²h = πr · (rh)",
-    "nota": "separa o produto rh"
-   },
-   {
-    "linha": "V = πr · 3(r + h) = 3 · πr(r + h)",
+    "linha": "V = πr²h → V = πr × (rh) → V = πr × 3(r + h) → V = 3 × πr(r + h)",
     "nota": "troca rh por 3(r + h)"
    },
    {
-    "linha": "V = 3 · 25 = 75 cm³",
+    "linha": "V = 3 × 25 → V = 75 cm³",
     "nota": "substitui a área"
    }
   ],
@@ -1044,7 +1033,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2f537b11": {
   "n": "18",
@@ -1083,31 +1075,25 @@
     {
      "faz": "Ache a altura do centro",
      "conta": "y = (−2 + 4)/2 → y = 1",
-     "porque": "B e C estão na vertical x = 2; a mediatriz de BC é horizontal e passa pelo ponto médio, y = 1.",
+     "porque": "O centro O está à mesma distância (o raio) de B, C e D. Os pontos à mesma distância de B e C formam a mediatriz de BC: a reta perpendicular a BC pelo meio dele. B(2, −2) e C(2, 4) têm o mesmo x, então BC é vertical e a mediatriz é horizontal, na altura do meio. O centro é O = (h, 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale as distâncias a C e a D",
-     "conta": "(h − 2)² + 3² = (h − 5)² → −4h + 13 = −10h + 25 → 6h = 12 → h = 2",
-     "porque": "Com o centro O = (h, 1), OC = OD. O h² cancela dos dois lados e sobra uma equação do 1º grau.",
+     "conta": "(h − 2)² + 3² = (h − 5)² + 0² → h² − 4h + 13 = h² − 10h + 25 → 6h = 12 → h = 2",
+     "porque": "OC = OD. Pela distância entre pontos (Pitágoras), OC² = (h − 2)² + (1 − 4)², com (1 − 4)² = 3², e OD² = (h − 5)² + (1 − 1)², com 1 − 1 = 0. O h² aparece dos dois lados e se cancela. Centro O = (2, 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a reta CD",
-     "conta": "C(2, 4), D(5, 1): inclinação (1 − 4)/(5 − 2) = −1 → y − 4 = −(x − 2) → x + y − 6 = 0",
-     "porque": "Dois pontos dão a inclinação; com ela e o ponto C sai a equação geral.",
+     "conta": "m = (1 − 4)/(5 − 2) → m = −1 | y − 4 = −1 × (x − 2) → x + y − 6 = 0",
+     "porque": "A inclinação m é a variação de y dividida pela de x, de C(2, 4) até D(5, 1). Com ela e o ponto C, y − 4 = m × (x − 2). Passando tudo para um lado fica a forma ax + by + c = 0 (equação geral), a que a fórmula da distância usa.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a distância do centro à reta",
-     "conta": "d = |2 + 1 − 6|/√(1² + 1²) → d = 3/√2 → d = 3√2/2",
-     "porque": "Substitua O = (2, 1) na fórmula e racionalize multiplicando em cima e embaixo por √2.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "d = 3√2/2 → alternativa D",
-     "porque": "É exatamente o valor da alternativa D.",
+     "conta": "d = |2 + 1 − 6|/√(1² + 1²) → d = 3/√2 → d = (3 × √2)/(√2 × √2) → d = 3√2/2",
+     "porque": "Distância do ponto (x₀, y₀) à reta ax + by + c = 0: d = |ax₀ + by₀ + c|/√(a² + b²). Aqui a = 1, b = 1, c = −6 e (x₀, y₀) = (2, 1), o centro. Para tirar a raiz de baixo (racionalizar), multiplique em cima e embaixo por √2, pois √2 × √2 = 2. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1119,7 +1105,7 @@
     "C": "2√3/3 ≈ 1,15 não confere: a conta |2 + 1 − 6|/√2 dá 3/√2 ≈ 2,12, sem √3 em lugar nenhum.",
     "E": "√2/2 sai de esquecer o 3 do numerador: 1/√2 = √2/2. O valor |2 + 1 − 6| é 3, não 1."
    },
-   "armadilha": "Racionalizar 3/√2 dá 3√2/2: quem para em 3/√2 não acha a alternativa, e quem perde o 3 cai em √2/2.",
+   "armadilha": "Perder o 3 do numerador (|2 + 1 − 6| = 3) leva a 1/√2 = √2/2, alternativa E. E quem para em 3/√2 precisa racionalizar: 3/√2 = 3√2/2.",
    "alerta": "",
    "essencial": {
     "pede": "A distância do centro da circunferência à reta CD.",
@@ -1135,24 +1121,20 @@
   ],
   "quadro": [
    {
-    "linha": "(h − 2)² + 9 = (h − 5)²",
-    "nota": "OC = OD com centro (h, 1)"
+    "linha": "y = (−2 + 4)/2 → y = 1",
+    "nota": "mediatriz de BC"
    },
    {
-    "linha": "6h = 12 → h = 2",
-    "nota": "h² cancela; centro (2, 1)"
+    "linha": "(h − 2)² + 3² = (h − 5)² + 0² → h² − 4h + 13 = h² − 10h + 25 → 6h = 12 → h = 2",
+    "nota": "OC = OD: centro (2, 1)"
    },
    {
-    "linha": "x + y − 6 = 0",
+    "linha": "m = (1 − 4)/(5 − 2) → m = −1 | y − 4 = −1 × (x − 2) → x + y − 6 = 0",
     "nota": "reta por C e D"
    },
    {
-    "linha": "d = |2 + 1 − 6|/√2 = 3/√2",
-    "nota": "fórmula da distância"
-   },
-   {
-    "linha": "3/√2 = 3√2/2",
-    "nota": "racionalizar"
+    "linha": "d = |2 + 1 − 6|/√(1² + 1²) → d = 3/√2 → d = (3 × √2)/(√2 × √2) → d = 3√2/2",
+    "nota": "fórmula da distância e racionalização"
    }
   ],
   "visual": null,
@@ -1165,7 +1147,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8ee33cf0": {
   "n": "25",
@@ -1198,38 +1183,32 @@
    "passos": [
     {
      "faz": "Reescreva cada parcela",
-     "conta": "1 · 2 + 2 · 3 + ... + 29 · 30 = 2 · [C(2, 2) + C(3, 2) + ... + C(30, 2)]",
-     "porque": "Para k = 1, 2, ..., 29, o termo k(k + 1) vira 2 · C(k + 1, 2); o índice de cima vai de 2 a 30.",
+     "conta": "1 × 2 + 2 × 3 + ... + 29 × 30 = 2 × [C(2, 2) + C(3, 2) + ... + C(30, 2)]",
+     "porque": "O enunciado dá k(k + 1) = 2 × C(k + 1, 2), em que C(n, 2) é o número de modos de escolher 2 entre n. Cada parcela é k(k + 1), com k de 1 (1 × 2) até 29 (29 × 30); então k + 1 vai de 2 a 30.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a coluna de Pascal",
-     "conta": "C(2, 2) + ... + C(30, 2) = C(31, 3) = (31 · 30 · 29)/6 = 4 495",
-     "porque": "Somar a coluna do 2 até a linha 30 dá o número da linha 31 na coluna 3 (taco de hóquei).",
+     "conta": "C(2, 2) + ... + C(30, 2) = C(31, 3) = (31 × 30 × 29)/(3 × 2 × 1) = 4 495",
+     "porque": "No triângulo de Pascal cada número é a soma dos dois de cima; por isso a soma de uma coluna, do começo até a linha 30, dá o número da linha 31 na coluna seguinte (regra do taco de hóquei). Teste pequeno: C(2, 2) + C(3, 2) = 1 + 3 = 4 = C(4, 3).",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique por 2",
-     "conta": "2 · 4 495 = 8 990",
-     "porque": "O fator 2 da identidade estava em todas as parcelas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "8 990 → alternativa B",
-     "porque": "É o valor da soma pedida.",
+     "conta": "2 × 4 495 = 8 990",
+     "porque": "O fator 2 estava em todas as parcelas: a soma é 8 990, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 8.990",
    "checagem": "Pela fórmula Σ k(k + 1) = n(n + 1)(n + 2)/3 com n = 29: (29 · 30 · 31)/3 = 8 990. Fecha.",
    "erradas": {
-    "A": "7.990 não confere: a soma é (29 · 30 · 31)/3, múltiplo de 29, e 7 990/29 não é inteiro (dá cerca de 275,5).",
-    "C": "8.890 não confere: a soma é múltipla de 29 e de 31, e 8 890/29 não é inteiro (cerca de 306,6).",
-    "D": "7.890 não confere: 7 890/29 não é inteiro (cerca de 272,1), e a soma (29 · 30 · 31)/3 é múltipla de 29.",
-    "E": "6.890 não confere: 6 890/29 não é inteiro (cerca de 237,6), e a soma é múltipla de 29."
+    "A": "7.990 não confere: nenhum raciocínio leva a ele; é o resultado com o produto 31 × 29 = 899 errado para 799. Teste: a soma é 31 × 29 × 10, múltipla de 29, e 7 990/29 não é inteiro.",
+    "C": "8.890 não confere: nenhum raciocínio leva a ele; é o resultado com o produto 31 × 29 = 899 errado para 889. Teste: a soma é 31 × 29 × 10, múltipla de 29, e 8 890/29 não é inteiro.",
+    "D": "7.890 não confere: nenhum raciocínio leva a ele; é o resultado com o produto 31 × 29 = 899 errado para 789. Teste: a soma é 31 × 29 × 10, múltipla de 29, e 7 890/29 não é inteiro.",
+    "E": "6.890 não confere: nenhum raciocínio leva a ele; é o resultado com o produto 31 × 29 = 899 errado para 689. Teste: a soma é 31 × 29 × 10, múltipla de 29, e 6 890/29 não é inteiro."
    },
-   "armadilha": "Errar o fim da soma: a última parcela é 29 · 30, então a coluna vai até C(30, 2) e o resultado é C(31, 3).",
+   "armadilha": "A conta final é 2 × (31 × 30 × 29)/6 = 31 × 29 × 10 = 899 × 10, e as alternativas só mudam o 899: errar 31 × 29 = 899 para 889 dá 8 890, alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de 1 · 2 + 2 · 3 + ... + 29 · 30.",
@@ -1245,19 +1224,15 @@
   ],
   "quadro": [
    {
-    "linha": "Σ k(k + 1) = 2 · Σ C(k + 1, 2)",
+    "linha": "1 × 2 + 2 × 3 + ... + 29 × 30 = 2 × [C(2, 2) + C(3, 2) + ... + C(30, 2)]",
     "nota": "identidade do enunciado"
    },
    {
-    "linha": "C(2, 2) + ... + C(30, 2) = C(31, 3)",
+    "linha": "C(2, 2) + ... + C(30, 2) = C(31, 3) = (31 × 30 × 29)/(3 × 2 × 1) = 4 495",
     "nota": "taco de hóquei"
    },
    {
-    "linha": "C(31, 3) = (31 · 30 · 29)/6 = 4 495",
-    "nota": "calcula o binomial"
-   },
-   {
-    "linha": "2 · 4 495 = 8 990",
+    "linha": "2 × 4 495 = 8 990",
     "nota": "o fator 2"
    }
   ],
@@ -1271,7 +1246,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf68bd2d6": {
   "n": "20",
@@ -1287,7 +1265,7 @@
     "texto": "BC = 4 é o lado vertical do retângulo e CD = 6 o horizontal. O triângulo EBC é equilátero de lado 4, então E fica a 2√3 de BC. FG está sobre AD, que é paralelo a BC: os triângulos EFG e ECB têm os mesmos ângulos e são semelhantes. A razão de semelhança é a razão entre as alturas a partir de E.",
     "formulas": [
      "altura do equilátero de lado ℓ = (ℓ√3)/2",
-     "área do equilátero de lado ℓ = (ℓ² · √3)/4",
+     "área do equilátero de lado ℓ = (ℓ² × √3)/4",
      "razão das áreas de figuras semelhantes = k²"
     ],
     "simbolos": [
@@ -1309,48 +1287,42 @@
    "passos": [
     {
      "faz": "Ache a distância de E a BC e a AD",
-     "conta": "altura de EBC = (4√3)/2 = 2√3 → distância de E a AD = 6 − 2√3",
-     "porque": "AD e BC estão a 6 cm um do outro; E fica a 2√3 de BC.",
+     "conta": "altura de EBC = (4√3)/2 = 2√3 | distância de E a AD = 6 − 2√3",
+     "porque": "A altura do equilátero de lado ℓ é (ℓ√3)/2 (Pitágoras na metade dele). AD e BC estão a 6 cm um do outro (CD = 6); E fica a 2√3 de BC.",
      "tipo": "calcular"
     },
     {
      "faz": "Reconheça a semelhança EFG ~ ECB",
      "conta": "k = (6 − 2√3)/(2√3) → (3/√3) − 1 → √3 − 1",
-     "porque": "FG ∥ BC; em E os ângulos são opostos pelo vértice e em F e C são alternos internos. A razão é a das alturas relativas aos lados paralelos.",
+     "porque": "FG ∥ BC: em E os ângulos são opostos pelo vértice e em F e C são alternos internos, então EFG ~ ECB. A razão k é a das alturas a partir de E. Separe a fração: 6/(2√3) = 3/√3 e (2√3)/(2√3) = 1; e 3/√3 = √3, porque √3 × √3 = 3.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule a área de ECB",
-     "conta": "área(ECB) = (4² · √3)/4 = 4√3",
-     "porque": "É o triângulo equilátero de lado 4.",
+     "conta": "área(ECB) = (4² × √3)/4 → 4√3",
+     "porque": "Área do triângulo = (base × altura)/2; no equilátero de lado ℓ, (ℓ × (ℓ√3)/2)/2 = (ℓ² × √3)/4. Aqui ℓ = 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pela razão ao quadrado",
-     "conta": "área(EFG) = 4√3 · (√3 − 1)² → 4√3 · (4 − 2√3) → 16√3 − 24",
-     "porque": "Em figuras semelhantes, as áreas estão na razão k².",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "área(EFG) = 16√3 − 24 ≈ 3,71 cm² → alternativa B",
-     "porque": "É a área pedida, em cm².",
+     "conta": "área(EFG) = 4√3 × (√3 − 1)² → 4√3 × (4 − 2√3) → 16√3 − 24",
+     "porque": "Em figuras semelhantes cada comprimento multiplica por k, então a área multiplica por k². (√3 − 1)² = 3 − 2√3 + 1 = 4 − 2√3; na distributiva, 4√3 × 4 = 16√3 e 4√3 × 2√3 = 24. É a área pedida, em cm²: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 16√3 − 24 (em cm²)",
-   "checagem": "Por coordenadas, com D = (0; 0): E = (6 − 2√3; 2); a reta BE corta AD em G = (0; 4 − 2√3) e a reta CE em F = (0; 2√3). FG = 4√3 − 4 e a altura é 6 − 2√3, então a área é ((4√3 − 4) · (6 − 2√3))/2 = 16√3 − 24 ≈ 3,71.",
+   "checagem": "Por coordenadas, com D = (0; 0): E = (6 − 2√3; 2); a reta BE corta AD em G = (0; 4 − 2√3) e a reta CE em F = (0; 2√3). FG = 4√3 − 4 e a altura é 6 − 2√3, então a área é ((4√3 − 4) × (6 − 2√3))/2 = 16√3 − 24 ≈ 3,71.",
    "erradas": {
     "A": "8√3 − 4 ≈ 9,86 não confere: como k = √3 − 1 ≈ 0,73 < 1, EFG é menor que ECB, cuja área é 4√3 ≈ 6,93.",
-    "C": "16√3 − 8 ≈ 19,71 não confere: passa da área de ECB, 4√3 ≈ 6,93, e EFG é menor que ECB.",
+    "C": "16√3 − 8 sai de fazer 4√3 × 2√3 = 8 na distributiva, esquecendo que √3 × √3 = 3. O certo é 8 × 3 = 24: a área é 16√3 − 24. Além disso, 16√3 − 8 ≈ 19,71 passa da área de ECB, 4√3 ≈ 6,93, e EFG é menor que ECB.",
     "D": "8(√3 − 1) ≈ 5,86 não confere: exigiria k² = 5,86/6,93 ≈ 0,85, mas k² = (√3 − 1)² ≈ 0,54.",
     "E": "4(√3 − 2) ≈ −1,07 não confere: é negativo, e área não pode ser negativa."
    },
-   "armadilha": "A razão de semelhança é a das alturas a partir de E (6 − 2√3 para 2√3), e a área muda com o quadrado dela.",
+   "armadilha": "Na distributiva, fazer 4√3 × 2√3 = 8, esquecendo que √3 × √3 = 3: sai 16√3 − 8 (alternativa C). O certo é 4√3 × 2√3 = 8 × 3 = 24, e a área é 16√3 − 24 cm².",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo EFG.",
-    "chave": "EFG ~ ECB com k = √3 − 1; área = 4√3 · (√3 − 1)² = 16√3 − 24.",
+    "chave": "EFG ~ ECB com k = √3 − 1; área = 4√3 × (√3 − 1)² = 16√3 − 24.",
     "cuidado": "Eleve a razão ao quadrado para passar de comprimento a área."
    }
   },
@@ -1366,20 +1338,16 @@
     "nota": "equilátero de lado 4"
    },
    {
-    "linha": "k = (6 − 2√3)/(2√3) = √3 − 1",
+    "linha": "k = (6 − 2√3)/(2√3) → (3/√3) − 1 → √3 − 1",
     "nota": "razão das alturas a partir de E"
    },
    {
-    "linha": "área(ECB) = (4² · √3)/4 = 4√3",
+    "linha": "área(ECB) = (4² × √3)/4 → 4√3",
     "nota": "área do equilátero"
    },
    {
-    "linha": "4√3 · (√3 − 1)² = 4√3 · (4 − 2√3)",
+    "linha": "área(EFG) = 4√3 × (√3 − 1)² → 4√3 × (4 − 2√3) → 16√3 − 24",
     "nota": "área × k²"
-   },
-   {
-    "linha": "= 16√3 − 24",
-    "nota": "distributiva"
    }
   ],
   "visual": null,
@@ -1392,7 +1360,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3caeccd0": {
   "n": "24",
@@ -1408,7 +1379,7 @@
     "texto": "A transposta troca linhas por colunas: B, que é 2×3, vira B^t, 3×2. O produto A·B^t de uma 2×3 por uma 3×2 dá uma matriz 2×2, e cada elemento é linha de A vezes coluna de B^t. No fim, o determinante 2×2 vira uma equação do 1.º grau em x.",
     "formulas": [
      "c_ij = (linha i de A) · (coluna j de B^t)",
-     "det [a b ; c d] = a·d − b·c"
+     "det [[a, b], [c, d]] = a × d − b × c"
     ],
     "simbolos": [
      [
@@ -1429,48 +1400,42 @@
    "passos": [
     {
      "faz": "Escreva a transposta de B",
-     "conta": "B = [x − 2  4  x − 3 ; −1  5  2] → B^t = [x − 2  −1 ; 4  5 ; x − 3  2]",
-     "porque": "Cada linha de B vira uma coluna de B^t. Assim A (2×3) e B^t (3×2) podem ser multiplicadas.",
+     "conta": "B = [[x − 2, 4, x − 3], [−1, 5, 2]] → B^t = [[x − 2, −1], [4, 5], [x − 3, 2]]",
+     "porque": "Cada linha de B vira uma coluna de B^t. Assim A (2 × 3) e B^t (3 × 2) podem ser multiplicadas.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule os quatro elementos de C",
-     "conta": "c11 = −(x − 2) − 8 + 3(x − 3) = 2x − 15 | c12 = 1 − 10 + 6 = −3 | c21 = 2(x − 2) − 4 + (x − 3) = 3x − 11 | c22 = −2 − 5 + 2 = −5",
-     "porque": "Cada elemento é a soma dos produtos da linha de A pela coluna de B^t, termo a termo.",
+     "conta": "c11 = (−1) × (x − 2) + (−2) × 4 + 3 × (x − 3) = 2x − 15 | c12 = (−1) × (−1) + (−2) × 5 + 3 × 2 = −3 | c21 = 2 × (x − 2) + (−1) × 4 + 1 × (x − 3) = 3x − 11 | c22 = 2 × (−1) + (−1) × 5 + 1 × 2 = −5",
+     "porque": "Com A = [[−1, −2, 3], [2, −1, 1]], cada elemento de C é a soma dos produtos da linha de A pela coluna de B^t, termo a termo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o determinante de C",
-     "conta": "det C = (2x − 15)(−5) − (−3)(3x − 11) → −10x + 75 + 9x − 33 → 42 − x",
+     "conta": "det C = (2x − 15) × (−5) − (−3) × (3x − 11) → det C = −10x + 75 + 9x − 33 → det C = 42 − x",
      "porque": "Diagonal principal menos diagonal secundária. O −(−3) vira +3, que multiplica 3x − 11.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a 15 e isole x",
      "conta": "42 − x = 15 → −x = 15 − 42 → x = 27",
-     "porque": "O 42 passa para o outro lado subtraindo; trocando o sinal dos dois lados, x = 27.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "x = 27 → alternativa C",
-     "porque": "É o valor de x que faz det C = 15.",
+     "porque": "O 42 passa para o outro lado subtraindo; trocando o sinal dos dois lados, x = 27: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 27",
    "checagem": "Substitua x = 27 em C: c11 = 54 − 15 = 39 e c21 = 81 − 11 = 70, então C = [39  −3 ; 70  −5] e det C = 39·(−5) − (−3)·70 = −195 + 210 = 15. Fecha.",
    "erradas": {
-    "A": "A não confere: com x = 25, det C = 42 − 25 = 17, e não 15.",
-    "B": "B não confere: com x = 30, det C = 42 − 30 = 12, e não 15.",
-    "D": "D não confere: com x = 35, det C = 42 − 35 = 7, e não 15.",
-    "E": "E não confere: com x = 23, det C = 42 − 23 = 19, e não 15."
+    "A": "Com x = 25, det C = 42 − 25 = 17, e não 15.",
+    "B": "Com x = 30, det C = 42 − 30 = 12, e não 15.",
+    "D": "Com x = 35, det C = 42 − 35 = 7, e não 15.",
+    "E": "Com x = 23, det C = 42 − 23 = 19, e não 15."
    },
-   "armadilha": "Multiplicar A por B sem transpor, ou errar o sinal no −(−3)(3x − 11), que troca a equação inteira.",
+   "armadilha": "Errar o sinal em −(−3) × (3x − 11): o certo é + 9x − 33, que deixa det C = 42 − x; com o sinal trocado sai 108 − 19x = 15, e x = 93/19 não é nenhuma das alternativas, sinal de que a conta precisa ser refeita.",
    "alerta": "",
    "essencial": {
     "pede": "O x que faz det(A·B^t) = 15.",
-    "chave": "C = [2x − 15  −3 ; 3x − 11  −5], det C = 42 − x = 15, x = 27.",
+    "chave": "C = [[2x − 15, −3], [3x − 11, −5]], det C = 42 − x = 15, x = 27.",
     "cuidado": "Transponha B antes de multiplicar e cuide dos sinais no determinante."
    }
   },
@@ -1482,23 +1447,15 @@
   ],
   "quadro": [
    {
-    "linha": "B^t = [x − 2  −1 ; 4  5 ; x − 3  2]",
+    "linha": "B = [[x − 2, 4, x − 3], [−1, 5, 2]] → B^t = [[x − 2, −1], [4, 5], [x − 3, 2]]",
     "nota": "linhas de B viram colunas"
    },
    {
-    "linha": "C = A·B^t = [2x − 15  −3 ; 3x − 11  −5]",
-    "nota": "linha de A vezes coluna de B^t"
-   },
-   {
-    "linha": "det C = (2x − 15)(−5) − (−3)(3x − 11)",
+    "linha": "det C = (2x − 15) × (−5) − (−3) × (3x − 11) → det C = −10x + 75 + 9x − 33 → det C = 42 − x",
     "nota": "diagonal principal menos secundária"
    },
    {
-    "linha": "det C = −10x + 75 + 9x − 33 = 42 − x",
-    "nota": "distribui e junta os termos"
-   },
-   {
-    "linha": "42 − x = 15 → x = 27",
+    "linha": "42 − x = 15 → −x = 15 − 42 → x = 27",
     "nota": "o 42 passa subtraindo"
    }
   ],
@@ -1512,6 +1469,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -66,9 +66,9 @@ export function MenuPerfil() {
   return (
     <div className="mpf" ref={raiz} onBlur={(ev) => { if (ev.relatedTarget && !raiz.current?.contains(ev.relatedTarget as Node)) setAberto(false); }}>
       <button ref={botao} type="button" className="perfil-chip" aria-haspopup="dialog" aria-expanded={aberto} aria-controls="mpf-painel"
-        aria-label={`${primeiro}: meu perfil`} title={nome} onClick={() => setAberto(!aberto)}>
-        <span className="avatar" aria-hidden>{nome.charAt(0).toUpperCase()}</span>
-        <span className="nome">{primeiro}</span>
+        title={nome} onClick={() => setAberto(!aberto)}>
+        <span className="avatar" aria-hidden>{nome.trim().charAt(0).toUpperCase()}</span>
+        <span className="nome">{primeiro}</span><span className="sr">, meu perfil</span>
         <Icone nome="baixo" tam={16} className="mpf-seta" />
       </button>
       {aberto && <Painel aoFechar={() => setAberto(false)} rascunho={rascunho} setRascunho={setRascunho} />}

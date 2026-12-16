@@ -37,8 +37,8 @@
     },
     {
      "faz": "Conclua",
-     "conta": "centro (1/2, 1/2) | r² = 5/2 → circunferência → alternativa A",
-     "porque": "Os pontos que distam √(5/2) de (1/2, 1/2) formam uma circunferência.",
+     "conta": "centro (1/2, 1/2) | r² = 5/2",
+     "porque": "Os pontos que distam √(5/2) de (1/2, 1/2) formam uma circunferência: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -50,7 +50,7 @@
     "D": "Retas paralelas exigiriam a forma (ax + by + c)² = k; x² e y² com coeficiente 1 não são o quadrado de um binômio do 1º grau, e completando os quadrados r² = 5/2 > 0: circunferência.",
     "E": "Hipérbole não confere: hipérbole tem x² e y² com sinais opostos; aqui os dois são positivos."
    },
-   "armadilha": "Achar que precisa de r² escrito pronto: a equação geral esconde a circunferência até você completar os quadrados.",
+   "armadilha": "Sem o r² escrito pronto, a equação parece não ser circunferência e o aluno marca elipse (alternativa C); completando os quadrados aparece (x − 1/2)² + (y − 1/2)² = 5/2.",
    "alerta": "",
    "essencial": {
     "pede": "A figura que a equação x² + y² − x − y = 2 representa.",
@@ -74,7 +74,7 @@
     "nota": "quadrados completados"
    },
    {
-    "linha": "(x − 1/2)² + (y − 1/2)² = 5/2",
+    "linha": "2 + 1/4 + 1/4 = 5/2",
     "nota": "r² positivo: circunferência"
    }
   ],
@@ -88,7 +88,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf562a746": {
   "n": "49",
@@ -126,20 +129,20 @@
    "passos": [
     {
      "faz": "Ache centro e raio",
-     "conta": "x² + y² − 2y = 0 → x² + (y − 1)² − 1 = 0 → x² + (y − 1)² = 1 → centro (0, 1), raio 1",
-     "porque": "Somando e subtraindo 1, y² − 2y vira (y − 1)² − 1.",
+     "conta": "x² + y² − 2y = 0 → x² + (y − 1)² − 1 = 0 → x² + (y − 1)² = 1",
+     "porque": "Como (y − 1)² = y² − 2y + 1, somando e subtraindo 1, y² − 2y vira (y − 1)² − 1. Na forma (x − a)² + (y − b)² = r², o centro é (a, b) e o raio é r: centro (0, 1), raio 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a distância do centro à reta",
-     "conta": "d = |2 · 0 + 2 · 1 + δ|/√(2² + 2²) → d = |2 + δ|/(2√2)",
-     "porque": "√8 = 2√2.",
+     "conta": "d = |2 × 0 + 2 × 1 + δ|/√(2² + 2²) → d = |2 + δ|/(2√2)",
+     "porque": "Distância do ponto (x₀, y₀) à reta ax + by + c = 0: |ax₀ + by₀ + c|/√(a² + b²); as barras (módulo) tiram o sinal, pois distância não é negativa. Aqui a = 2, b = 2, c = δ (da reta) e (x₀, y₀) = (0, 1), o centro. √8 = √(4 × 2) = 2√2.",
      "tipo": "calcular"
     },
     {
      "faz": "Imponha d maior que o raio",
      "conta": "|2 + δ|/(2√2) > 1 → |δ + 2| > 2√2",
-     "porque": "O denominador positivo 2√2 passa multiplicando para o outro lado.",
+     "porque": "A reta é exterior (não toca a circunferência) quando passa mais longe do centro do que o raio: d > 1. O denominador positivo 2√2 passa multiplicando para o outro lado.",
      "tipo": "calcular"
     },
     {
@@ -150,20 +153,19 @@
     },
     {
      "faz": "Compare com as alternativas",
-     "conta": "δ < −2 − 2√2 ou δ > −2 + 2√2 → alternativa E",
-     "porque": "É exatamente o intervalo de E.",
+     "porque": "É exatamente o intervalo da alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — δ < −2 − 2√2 ou δ > −2 + 2√2.",
    "checagem": "No limite δ = −2 + 2√2, a reta deveria ser tangente: substituindo y = −x − δ/2 na circunferência, 2x² + (δ + 2)x + δ²/4 + δ = 0 tem discriminante (δ + 2)² − 2δ² − 8δ = −δ² − 4δ + 4, que zera em δ = −2 ± 2√2. Fecha com as duas fronteiras.",
    "erradas": {
-    "A": "A não confere: δ = −0,5 está em A (> −2 + √2 ≈ −0,59), mas a distância fica |1,5|/(2√2) ≈ 0,53 < 1, e a reta corta a circunferência.",
-    "B": "B não confere: δ = −4 está em B (< −1 − 2√2 ≈ −3,83), mas a distância fica |−2|/(2√2) ≈ 0,71 < 1, e a reta corta a circunferência.",
-    "C": "C não confere: deixa de fora δ = 1 (pois −2 + 2√3 ≈ 1,46), e com δ = 1 a distância é 3/(2√2) ≈ 1,06 > 1, reta exterior.",
-    "D": "D não confere: δ = −4,6 está em D (< −1 − 2√3 ≈ −4,46), mas a distância fica |−2,6|/(2√2) ≈ 0,92 < 1, e a reta corta a circunferência."
+    "A": "Esse intervalo sai de pôr √2 = √(1² + 1²) no denominador, como se os coeficientes da reta fossem 1 e 1: |2 + δ|/√2 > 1 dá |δ + 2| > √2. Mas são 2 e 2: √(2² + 2²) = 2√2. Teste: δ = −0,5 está nesse intervalo, mas a distância fica 1,5/(2√2) ≈ 0,53 < 1, e a reta corta a circunferência.",
+    "B": "Esse intervalo sai de pôr o y do centro sem o coeficiente 2 da reta: |1 + δ|/(2√2) > 1 dá |δ + 1| > 2√2. O numerador certo é |2 × 1 + δ| = |δ + 2|. Teste: δ = −4 está nesse intervalo, mas a distância fica 2/(2√2) ≈ 0,71 < 1, e a reta corta a circunferência.",
+    "C": "Não há conta plausível que dê 2√3; o engano mais perto é errar a raiz do denominador (√12 = 2√3 em vez de √8 = 2√2). Teste: δ = 1 fica fora desse intervalo (−2 + 2√3 ≈ 1,46), mas com δ = 1 a distância é 3/(2√2) ≈ 1,06 > 1, e a reta é exterior.",
+    "D": "Junta dois enganos: o 1 sem o coeficiente 2 (como na alternativa B) e 2√3 no lugar de 2√2. Teste: δ = −4,6 está nesse intervalo (−1 − 2√3 ≈ −4,46), mas a distância fica 2,6/(2√2) ≈ 0,92 < 1, e a reta corta a circunferência."
    },
-   "armadilha": "O centro é (0, 1), não a origem: o termo 2 · 1 = 2 entra no módulo junto com δ.",
+   "armadilha": "O centro é (0, 1), e o y do centro é multiplicado pelo 2 da reta: o numerador é |2 × 1 + δ| = |2 + δ|. Quem escreve só |1 + δ| chega a δ < −1 − 2√2 ou δ > −1 + 2√2, a alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "Os valores de δ para os quais a reta 2x + 2y + δ = 0 não toca a circunferência x² + y² − 2y = 0.",
@@ -205,7 +207,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbd97378b": {
   "n": "53",
@@ -257,18 +262,17 @@
     },
     {
      "faz": "Marque",
-     "conta": "61 e √8,67 → alternativa C",
-     "porque": "Média e desvio batem com a alternativa C.",
+     "porque": "Média 61 e desvio padrão √8,67: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 61 e √8,67.",
    "checagem": "Os desvios 3, −4 e 1 somam zero, como sempre acontece em relação à média: isso confirma que 61 é a média certa.",
    "erradas": {
-    "A": "A não confere: a média 49 é menor que todas as notas (57, 62 e 64), e a média fica sempre entre a menor e a maior.",
-    "B": "B não confere: a média 52 é menor que a menor nota, 57, o que é impossível para uma média.",
-    "D": "D não confere: a média 74 passa da maior nota, 64, o que é impossível para uma média.",
-    "E": "E não confere: a média 81 passa da maior nota, 64; e a variância é 26/3 ≈ 8,67, não 9,75."
+    "A": "A média 49 é menor que todas as notas (57, 62 e 64), e a média fica sempre entre a menor e a maior.",
+    "B": "A média 52 é menor que a menor nota, 57: impossível para uma média.",
+    "D": "A média 74 passa da maior nota, 64: impossível para uma média.",
+    "E": "A média 81 passa da maior nota, 64; e a variância é 26/3 ≈ 8,67, não 9,75."
    },
    "armadilha": "As alternativas trazem raízes parecidas para confundir; a média, que fica entre 57 e 64, decide a questão sozinha.",
    "alerta": "",
@@ -290,7 +294,7 @@
     "nota": "média"
    },
    {
-    "linha": "3² + (−4)² + 1² = 9 + 16 + 1 = 26",
+    "linha": "9 + 16 + 1 = 26",
     "nota": "desvios ao quadrado"
    },
    {
@@ -312,7 +316,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P843d270a": {
   "n": "50",
@@ -345,7 +352,7 @@
     {
      "faz": "Ache o valor que zera o divisor",
      "conta": "x − 1 = 0 → x = 1",
-     "porque": "Pelo teorema do resto, o resto da divisão por x − 1 é P(1).",
+     "porque": "Divisível quer dizer resto zero. Pelo teorema do resto, o resto da divisão por x − 1 é o valor de P no número que zera o divisor: P(1).",
      "tipo": "localizar"
     },
     {
@@ -362,20 +369,20 @@
     },
     {
      "faz": "Marque o valor de c",
-     "conta": "c = −2 → alternativa B",
-     "porque": "É o único valor que zera o resto.",
+     "conta": "",
+     "porque": "c = −2 é o único valor que zera o resto: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — −2.",
-   "checagem": "Com c = −2, divida por Briot-Ruffini com a = 1: 3; 3 + 4 = 7; 7 − 5 = 2; 2 − 2 = 0. Resto zero e quociente 3x² + 7x + 2. Fecha.",
+   "checagem": "Com c = −2, divida por Briot-Ruffini com a raiz 1: 3 | 1 × 3 + 4 = 7 | 1 × 7 − 5 = 2 | 1 × 2 − 2 = 0. Resto zero e quociente 3x² + 7x + 2. Fecha.",
    "erradas": {
-    "A": "A não confere: com c = −4, P(1) = 2 − 4 = −2, resto diferente de zero.",
-    "C": "C não confere: com c = 0, P(1) = 2, resto diferente de zero.",
-    "D": "D não confere: com c = 1, P(1) = 3, resto diferente de zero.",
-    "E": "E não confere: com c = 3, P(1) = 5, resto diferente de zero."
+    "A": "Com c = −4, P(1) = 3 + 4 − 5 − 4 = −2: o resto da divisão por x − 1 não é zero.",
+    "C": "0 sai de substituir x = 0 em vez da raiz do divisor: P(0) = c = 0. A raiz de x − 1 é 1, e P(1) = 2 + c = 0 dá c = −2.",
+    "D": "Com c = 1, P(1) = 3 + 4 − 5 + 1 = 3: o resto da divisão por x − 1 não é zero.",
+    "E": "Com c = 3, P(1) = 3 + 4 − 5 + 3 = 5: o resto da divisão por x − 1 não é zero."
    },
-   "armadilha": "O valor a substituir é a raiz do divisor, x = 1; usar x = −1 daria c = −6, que nem está entre as opções.",
+   "armadilha": "Substituir x = 0 em vez da raiz do divisor dá P(0) = c = 0, alternativa C. A raiz de x − 1 é 1, e P(1) = 2 + c = 0 dá c = −2.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de c para que 3x³ + 4x² − 5x + c seja divisível por x − 1.",
@@ -395,16 +402,12 @@
     "nota": "raiz do divisor"
    },
    {
-    "linha": "3 + 4 − 5 + c = 0",
-    "nota": "P(1) = 0: divisível"
+    "linha": "P(1) = 3 + 4 − 5 + c = 2 + c",
+    "nota": "resto da divisão por x − 1"
    },
    {
-    "linha": "2 + c = 0",
-    "nota": "juntar os números"
-   },
-   {
-    "linha": "c = −2",
-    "nota": "o 2 passa subtraindo"
+    "linha": "2 + c = 0 → c = −2",
+    "nota": "divisível: resto zero"
    }
   ],
   "visual": null,
@@ -417,7 +420,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa0d186b0": {
   "n": "51",
@@ -451,49 +457,49 @@
    "passos": [
     {
      "faz": "Leia os coeficientes",
-     "conta": "8x³ + 0x² − 32x + 24 = 0 → a = 8, b = 0, d = 24",
+     "conta": "8x³ + 0x² − 32x + 24 = 0 | a = 8 | b = 0 | c = −32 | d = 24",
      "porque": "Sem termo em x², b = 0.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache α + β pela soma",
      "conta": "α + β + 1 = −0/8 = 0 → α + β = −1",
-     "porque": "A soma das três raízes é zero; o 1 passa para o outro lado subtraindo.",
+     "porque": "Relações de Girard: abrindo a(x − α)(x − β)(x − 1) e comparando com ax³ + bx² + cx + d, a soma das raízes é −b/a e o produto é −d/a. Aqui −b/a = −0/8 = 0; o 1 passa para o outro lado subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache αβ pelo produto",
-     "conta": "α·β·1 = −24/8 = −3 → αβ = −3",
+     "conta": "α × β × 1 = −24/8 = −3 → αβ = −3",
      "porque": "O produto das três raízes é −d/a, e multiplicar por 1 não muda nada.",
      "tipo": "calcular"
     },
     {
      "faz": "Use o quadrado da soma",
-     "conta": "α² + β² = (α + β)² − 2αβ = (−1)² − 2·(−3) = 1 + 6 = 7",
+     "conta": "α² + β² = (α + β)² − 2αβ = (−1)² − 2 × (−3) = 1 + 6 = 7",
      "porque": "(α + β)² = α² + 2αβ + β²; tirando o 2αβ, sobram os dois quadrados.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque o valor",
-     "conta": "α² + β² = 7 → alternativa D",
-     "porque": "É o valor pedido.",
+     "conta": "",
+     "porque": "α² + β² = 7: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 7.",
    "checagem": "Divida a equação por 8 e tire a raiz 1: x³ − 4x + 3 = (x − 1)(x² + x − 3). As raízes de x² + x − 3 são (−1 ± √13)/2, e a soma dos quadrados dá (1 + 13 + 1 + 13)/4 = 28/4 = 7. Fecha.",
    "erradas": {
-    "A": "A não confere: α² + β² = (α + β)² − 2αβ = 1 + 6 = 7, e não 3; 3 é só o módulo do produto αβ = −3.",
-    "B": "B sai de esquecer o 2 da identidade: (α + β)² − αβ = 1 − (−3) = 4.",
-    "C": "C sai de esquecer o (α + β)²: só −2αβ = −2·(−3) = 6.",
-    "E": "E sai de elevar o produto ao quadrado: (αβ)² = (−3)² = 9, que não é α² + β²."
+    "A": "α² + β² = (α + β)² − 2αβ = (−1)² − 2 × (−3) = 1 + 6 = 7, e não 3.",
+    "B": "4 sai de esquecer o 2 da identidade: (α + β)² − αβ = 1 − (−3) = 4. O certo é (α + β)² − 2αβ = 1 + 6 = 7.",
+    "C": "6 sai de esquecer o (α + β)²: só −2αβ = −2 × (−3) = 6. Falta somar (α + β)² = (−1)² = 1: 1 + 6 = 7.",
+    "E": "9 sai de elevar o produto ao quadrado: (αβ)² = (−3)² = 9, que não é α² + β²; o certo é (α + β)² − 2αβ = 1 + 6 = 7."
    },
-   "armadilha": "α² + β² não é (α + β)²: falta subtrair 2αβ, e como αβ é negativo, a subtração vira soma.",
+   "armadilha": "Na identidade α² + β² = (α + β)² − 2αβ, esquecer o 2 dá 1 − (−3) = 4, alternativa B. Com o 2, e como αβ = −3 é negativo, a subtração vira soma: 1 + 6 = 7.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de α² + β², sendo α, β e 1 as raízes de 8x³ − 32x + 24 = 0.",
     "chave": "Girard: α + β = −1 e αβ = −3; α² + β² = 1 + 6 = 7.",
-    "cuidado": "O coeficiente de x² é zero; cuide do sinal em −2·(−3)."
+    "cuidado": "O coeficiente de x² é zero; cuide do sinal em −2 × (−3)."
    }
   },
   "caminhos": [
@@ -504,24 +510,16 @@
   ],
   "quadro": [
    {
-    "linha": "α + β + 1 = 0",
-    "nota": "soma das raízes: −b/a com b = 0"
+    "linha": "α + β + 1 = −0/8 = 0 → α + β = −1",
+    "nota": "soma das raízes: −b/a"
    },
    {
-    "linha": "α + β = −1",
-    "nota": "o 1 passa subtraindo"
-   },
-   {
-    "linha": "αβ·1 = −24/8 = −3",
+    "linha": "α × β × 1 = −24/8 = −3 → αβ = −3",
     "nota": "produto das raízes: −d/a"
    },
    {
-    "linha": "α² + β² = (−1)² − 2·(−3)",
+    "linha": "α² + β² = (α + β)² − 2αβ = (−1)² − 2 × (−3) = 1 + 6 = 7",
     "nota": "quadrado da soma menos o dobro do produto"
-   },
-   {
-    "linha": "α² + β² = 1 + 6 = 7",
-    "nota": "resultado"
    }
   ],
   "visual": null,
@@ -534,7 +532,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9fc24bc2": {
   "n": "52",
@@ -576,26 +577,26 @@
     },
     {
      "faz": "Divida o expoente por 4",
-     "conta": "2024 = 4 · 506 + 0 → z^2024 = ((−i)⁴)^506 = 1^506 = 1",
-     "porque": "Resto 0: a potência cai na mesma posição de (−i)⁴, que vale 1.",
+     "conta": "2024 = 4 × 506 + 0 | z^2024 = ((−i)⁴)^506 → 1^506 → 1",
+     "porque": "Resto 0: como 4 × 506 = 2024, a potência é (−i)⁴ elevado a 506, e (−i)⁴ = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque a alternativa",
-     "conta": "z^2024 = 1 → alternativa B",
-     "porque": "É o valor da alternativa B.",
+     "conta": "",
+     "porque": "1 é o valor da alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1.",
-   "checagem": "Pelo módulo e argumento: z = −i tem módulo 1 e argumento −π/2; 2024 · (−π/2) = −1012π, múltiplo de 2π, então z^2024 = cos 0 + i sen 0 = 1.",
+   "checagem": "Pelo módulo e argumento: z = −i tem módulo 1 e argumento −π/2. Então 2024 × (−π/2) = −1012π, múltiplo de 2π, e z^2024 = cos 0 + i sen 0 = 1.",
    "erradas": {
-    "A": "A seria o valor de z² = −1: vale para expoente com resto 2 na divisão por 4, e 2024 deixa resto 0.",
-    "C": "C é o próprio z = −i: vale para expoente com resto 1 na divisão por 4, e 2024 deixa resto 0.",
-    "D": "D seria z³ = i: vale para expoente com resto 3 na divisão por 4, e 2024 deixa resto 0.",
-    "E": "E não confere: |z| = 1, então |z^2024| = 1, e 4 tem módulo 4."
+    "A": "−1 sai de olhar só se o expoente é par: (−i)² = −1 e 2024 é par. Mas o ciclo é de 4 em 4, (−i)⁴ = 1, e 2024 deixa resto 0 na divisão por 4.",
+    "C": "−i é o próprio z, o valor das potências com resto 1 na divisão por 4; 2024 deixa resto 0.",
+    "D": "i é (−i)³, o valor das potências com resto 3 na divisão por 4; 2024 deixa resto 0.",
+    "E": "4 não confere: |z| = 1, então |z^2024| = 1, e 4 tem módulo 4."
    },
-   "armadilha": "Calcular a potência sem simplificar z antes; com z = −i a conta vira só o resto de 2024 por 4.",
+   "armadilha": "Achar que toda potência par de −i vale −1, como (−i)² = −1: dá a alternativa A. As potências repetem de 4 em 4, e 2024 deixa resto 0 na divisão por 4, então z^2024 = 1.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de z^2024 com z = (1 − i)/(1 + i).",
@@ -611,19 +612,19 @@
   ],
   "quadro": [
    {
-    "linha": "z = ((1 − i)(1 − i))/((1 + i)(1 − i))",
+    "linha": "z = (1 − i)/(1 + i) → ((1 − i)(1 − i))/((1 + i)(1 − i)) → (1 − 2i + i²)/2 → (−2i)/2 = −i",
     "nota": "multiplicar pelo conjugado"
    },
    {
-    "linha": "z = (−2i)/2 = −i",
-    "nota": "simplificar"
+    "linha": "(−i)⁴ = 1",
+    "nota": "o ciclo fecha de 4 em 4"
    },
    {
-    "linha": "2024 = 4 · 506",
+    "linha": "2024 = 4 × 506 + 0",
     "nota": "resto 0 na divisão por 4"
    },
    {
-    "linha": "z^2024 = ((−i)⁴)^506 = 1",
+    "linha": "z^2024 = ((−i)⁴)^506 → 1^506 → 1",
     "nota": "o ciclo fecha em 1"
    }
   ],
@@ -637,6 +638,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

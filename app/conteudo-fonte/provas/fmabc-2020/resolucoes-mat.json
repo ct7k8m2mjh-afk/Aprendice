@@ -238,39 +238,33 @@
    "pista": "Escreva cada termo da soma como um número: log₂ 4, log₂ 2, log₂ √2...",
    "passos": [
     {
-     "faz": "Calcule os termos",
-     "conta": "log₂ 4 = 2 | log₂ 2 = 1 | log₂ √2 = 1/2 | log₂ ⁴√2 = 1/4 | ...",
-     "porque": "Cada raiz divide o expoente por 2.",
+     "faz": "Calcule cada termo da esquerda",
+     "conta": "log₂ 4 + log₂ 2 + log₂ √2 + log₂ ⁴√2 + log₂ ⁸√2 + ... = logₓ 81 → 2 + 1 + 1/2 + 1/4 + 1/8 + ... = logₓ 81",
+     "porque": "log₂ N é o expoente que o 2 precisa ter para dar N: 4 = 2², 2 = 2¹, √2 = 2^(1/2), ⁴√2 = 2^(1/4), ⁸√2 = 2^(1/8). Cada raiz nova tem o índice dobrado, e o expoente cai pela metade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some a PG infinita",
-     "conta": "2 + 1 + 1/2 + 1/4 + ... = 2/(1 − 1/2) = 4",
-     "porque": "Primeiro termo 2 e razão 1/2.",
+     "faz": "Some os infinitos termos",
+     "conta": "2 + 1 + 1/2 + 1/4 + ... = 2/(1 − 1/2) = 2/(1/2) = 4",
+     "porque": "Os termos formam uma PG (progressão geométrica: cada termo é o anterior vezes um número fixo, a razão). Aqui o primeiro termo é 2 e a razão é 1/2, porque cada termo é metade do anterior. Com razão entre −1 e 1, a soma dos infinitos termos é primeiro termo/(1 − razão).",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva a equação",
      "conta": "logₓ 81 = 4 → x⁴ = 81 = 3⁴ → x = 3",
-     "porque": "A base de um logaritmo é positiva.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "x = 3 → alternativa A",
-     "porque": "É o valor que resolve a equação.",
+     "porque": "logₓ 81 = 4 quer dizer x⁴ = 81: o logaritmo é o expoente da base x. Como 81 = 3⁴, x = 3; o −3 também tem quarta potência 81, mas a base de um logaritmo tem de ser positiva e diferente de 1. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 3",
    "checagem": "De volta: log₃ 81 = 4, porque 3⁴ = 81. E as somas parciais 2; 3; 3,5; 3,75; 3,875... se aproximam de 4.",
    "erradas": {
-    "B": "5/2 não confere: (5/2)⁴ ≈ 39, e x⁴ tem de ser 81.",
-    "C": "2 não confere: 2⁴ = 16, e x⁴ tem de ser 81.",
-    "D": "3/2 não confere: (3/2)⁴ ≈ 5, e x⁴ tem de ser 81.",
-    "E": "Quem marca E inverte a base: 1/3 é o inverso de 3. Com base 1/3, (1/3)^(−4) = 81, então log_{1/3} 81 = −4, o oposto da soma 4. Para dar +4, a base é 3."
+    "B": "5/2 não confere: (5/2)⁴ = 625/16 ≈ 39, e x⁴ tem de ser 81.",
+    "C": "2 sai de copiar a base 2 dos logaritmos da esquerda para o x, como se a equação fosse log₂ 81. Mas log₂ 81 ≈ 6,3, e a soma da esquerda dá 4: o x é a base que, elevada a 4, dá 81, e 3⁴ = 81.",
+    "D": "3/2 não confere: (3/2)⁴ = 81/16 ≈ 5, e x⁴ tem de ser 81.",
+    "E": "1/3 sai de inverter a base: 1/3 é o inverso de 3. Com base 1/3, (1/3) elevado a −4 dá 81, então o log de 81 na base 1/3 é −4, o oposto da soma 4. Para dar +4, a base é 3."
    },
-   "armadilha": "Somar só os termos escritos (2 + 1 + 1/2 + 1/4 + 1/8) e esquecer que a soma continua.",
+   "armadilha": "Copiar a base 2 dos logaritmos da esquerda para o x e marcar 2, a alternativa C. A soma da esquerda dá 4, e o x é a base que elevada a 4 dá 81: x = 3.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x.",
@@ -286,32 +280,12 @@
   ],
   "quadro": [
    {
-    "linha": "S = 2 + 1 + 1/2 + 1/4 + ...",
-    "nota": "calcula cada log"
-   },
-   {
-    "linha": "S = 2/(1 − 1/2)",
+    "linha": "2 + 1 + 1/2 + 1/4 + ... = 2/(1 − 1/2) = 2/(1/2) = 4",
     "nota": "soma da PG infinita"
    },
    {
-    "linha": "S = 2/(1/2)",
-    "nota": "subtrai"
-   },
-   {
-    "linha": "S = 4",
-    "nota": "divide"
-   },
-   {
-    "linha": "logₓ 81 = 4",
-    "nota": "iguala"
-   },
-   {
-    "linha": "x⁴ = 81",
+    "linha": "x⁴ = 81 = 3⁴",
     "nota": "definição de log"
-   },
-   {
-    "linha": "x⁴ = 3⁴",
-    "nota": "81 = 3⁴"
    },
    {
     "linha": "x = 3",
@@ -328,7 +302,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf9efc3d5": {
   "n": "78",
@@ -362,44 +339,43 @@
    "passos": [
     {
      "faz": "Ache o ângulo central",
-     "conta": "cos (AĈD) = √3/2 → 30° → AĈB = 60°",
-     "porque": "CD é perpendicular à corda e a divide ao meio.",
+     "conta": "cos (AĈD) = CD/CA = √3/2 | AĈD = 30° | AĈB = 2 × 30° = 60°",
+     "porque": "No triângulo CDA o ângulo em D é reto (marcado na figura). Cosseno do ângulo em C = cateto ao lado dele dividido pela hipotenusa = CD/CA, com CD = √3 cm (dado) e CA = 2 cm (raio). Cosseno √3/2 é o do ângulo notável de 30°. CD divide o triângulo CAB em duas metades iguais, então o ângulo central AĈB é o dobro: 60°.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o setor",
      "conta": "(60/360) × π × 2² = 4π/6 = 2π/3",
-     "porque": "Um sexto do círculo.",
+     "porque": "Setor é o pedaço do círculo entre os raios CA e CB: área = (ângulo/360°) × π × r². 60° de 360° é 1/6 do círculo de raio 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o triângulo CAB",
      "conta": "2² × √3/4 = √3",
-     "porque": "Equilátero de lado 2.",
+     "porque": "CA = CB = 2 (raios) e o ângulo entre eles é 60°; os outros dois ângulos são iguais e somam 120°, então também medem 60°: equilátero de lado L = 2, com área L² × √3/4.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a fração",
-     "conta": "(2π/3 − √3)/(4π) = (2π − 3√3)/(12π)",
-     "porque": "Segmento dividido pela área do círculo, 4π; multiplicando em cima e embaixo por 3.",
+     "conta": "(2π/3 − √3)/(4π) → (2π − 3√3)/(3 × 4π) → (2π − 3√3)/(12π)",
+     "porque": "O segmento (óleo) é o setor menos o triângulo, e ele se divide pela área do círculo, π × 2² = 4π. Multiplicando em cima e embaixo por 3, o √3 vira 3√3.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "(2π − 3√3)/(12π) → alternativa E",
-     "porque": "Fração ocupada pelo fluido.",
+     "porque": "A fração ocupada pelo fluido é (2π − 3√3)/(12π): alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — (2π − 3√3)/(12π)",
-   "checagem": "Em decimal: segmento ≈ 2,094 − 1,732 = 0,362 cm²; círculo ≈ 12,566 cm²; fração ≈ 0,029, cerca de 3%. Pela fórmula: (6,283 − 5,196)/37,70 ≈ 0,029.",
+   "checagem": "Em decimal: segmento ≈ 2,094 − 1,732 = 0,362 cm². Círculo ≈ 12,566 cm². Fração ≈ 0,362/12,566 ≈ 0,029, cerca de 3%. Pela fórmula: (6,283 − 5,196)/37,70 ≈ 0,029.",
    "erradas": {
-    "A": "Quem marca A acerta o setor, 1/6 do círculo, mas põe tudo sobre 6π. A área do triângulo, √3, também se divide pela área do círculo, 4π: 1/6 − √3/(4π) = (2π − 3√3)/(12π).",
-    "B": "Quem marca B toma o setor como um quarto do círculo (ângulo de 90°, área π) e depois subtrai √3. Mas o ângulo central é 60°, então o setor é 1/6 do círculo: 2π/3.",
+    "A": "(π − √3)/(6π) ≈ 0,075 não confere: o segmento, 2π/3 − √3 ≈ 0,36 cm², dividido pelo círculo, 4π ≈ 12,57 cm², dá cerca de 0,029.",
+    "B": "Tomar o setor como um quarto do círculo (ângulo de 90°, área π) e subtrair √3: (π − √3)/(4π). Mas o ângulo central é 60°, então o setor é 1/6 do círculo: 2π/3.",
     "C": "(π − √3)/(24π) ≈ 0,019 não confere: a fração é cerca de 0,029.",
     "D": "(2π − √3)/(12π) ≈ 0,121 usa √3 no lugar de 3√3: ao reduzir ao mesmo denominador, √3 = 3√3/3."
    },
-   "armadilha": "Esquecer de multiplicar o √3 por 3 ao colocar as frações no mesmo denominador.",
+   "armadilha": "Esquecer de multiplicar o √3 por 3 ao colocar as frações no mesmo denominador e marcar (2π − √3)/(12π), a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "A fração do reservatório ocupada pelo fluido.",
@@ -415,44 +391,32 @@
   ],
   "quadro": [
    {
-    "linha": "cos (AĈD) = √3/2",
-    "nota": "CD/CA"
+    "linha": "cos (AĈD) = CD/CA = √3/2",
+    "nota": "cateto ao lado sobre hipotenusa"
    },
    {
     "linha": "AĈD = 30°",
     "nota": "ângulo notável"
    },
    {
-    "linha": "AĈB = 60°",
+    "linha": "AĈB = 2 × 30° = 60°",
     "nota": "dobro"
    },
    {
-    "linha": "setor = (60/360) × π × 2²",
+    "linha": "(60/360) × π × 2² = 4π/6 = 2π/3",
     "nota": "área do setor"
    },
    {
-    "linha": "setor = 4π/6",
-    "nota": "multiplica"
+    "linha": "2² × √3/4 = √3",
+    "nota": "triângulo equilátero de lado 2"
    },
    {
-    "linha": "setor = 2π/3",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "triângulo = 2² × √3/4",
-    "nota": "equilátero de lado 2"
-   },
-   {
-    "linha": "triângulo = √3",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "fração = (2π/3 − √3)/(4π)",
+    "linha": "(2π/3 − √3)/(4π)",
     "nota": "segmento sobre círculo"
    },
    {
-    "linha": "fração = (2π − 3√3)/(12π)",
-    "nota": "multiplica por 3/3"
+    "linha": "(2π − 3√3)/(12π)",
+    "nota": "multiplica por 3 em cima e embaixo"
    }
   ],
   "visual": null,
@@ -465,7 +429,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P545bac7e": {
   "n": "75",
@@ -493,21 +460,15 @@
    "pista": "BC é adjacente ou oposto ao ângulo de 60°? Qual razão liga esse cateto à hipotenusa?",
    "passos": [
     {
-     "faz": "Ache a hipotenusa",
-     "conta": "cos 60° = 1/AB → AB = 1/0,5 = 2 m",
-     "porque": "BC é adjacente ao ângulo em B.",
+     "faz": "Ache a hipotenusa AB",
+     "conta": "cos 60° = BC/AB → 1/2 = 1/AB → AB = 2 m",
+     "porque": "No triângulo ABC, retângulo em C, AB é a hipotenusa, o lado de frente para o ângulo reto, e BC = 1 m é o cateto adjacente ao ângulo de 60° em B, o lado do ângulo reto que encosta nele. Cosseno = cateto adjacente/hipotenusa, e cos 60° = 1/2 (ângulo notável).",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia TB",
-     "conta": "AT = 2 − 1,5 = 0,5 m",
-     "porque": "T está entre A e B.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "1/2 → alternativa E",
-     "porque": "Medida do fêmur.",
+     "conta": "AT = 2 − 1,5 = 0,5 = 1/2 m",
+     "porque": "T está sobre AB, entre A e B, então AT = AB − TB, com TB = 1,5 m (dado). As alternativas estão em fração, e 0,5 = 1/2: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -515,15 +476,15 @@
    "checagem": "Pelo outro ângulo: o ângulo em A mede 30°, e o cateto oposto a 30° (BC = 1) é metade da hipotenusa: AB = 2 m. AT = 2 − 1,5 = 0,5 m.",
    "erradas": {
     "A": "(9 − 4√3)/6 é 1,5 − 2√3/3: usa AB = 1/sen 60° (seno no lugar do cosseno) e ainda subtrai na ordem contrária.",
-    "B": "(6 − 2√3)/6 ≈ 0,42 m não confere: daria AB ≈ 1,92 m, e a hipotenusa mede 2 m.",
-    "C": "(3 − √3)/6 ≈ 0,21 m não confere: daria AB ≈ 1,71 m, e a hipotenusa mede 2 m.",
+    "B": "(6 − 2√3)/6 ≈ 0,42 m daria AB = 1,5 + 0,42 ≈ 1,92 m, mas a hipotenusa mede AB = 1/cos 60° = 2 m, e AT = 2 − 1,5 = 0,5 m.",
+    "C": "(3 − √3)/6 ≈ 0,21 m daria AB = 1,5 + 0,21 ≈ 1,71 m, mas a hipotenusa mede AB = 1/cos 60° = 2 m, e AT = 0,5 m.",
     "D": "(2√3 − 3)/2 é √3 − 1,5: usa √3 (que é a medida do cateto AC = BC × tg 60°) no lugar da hipotenusa AB."
    },
-   "armadilha": "√3 aparece na conta do outro cateto (AC), mas T está sobre a hipotenusa AB.",
+   "armadilha": "Calcular o cateto AC = 1 × tg 60° = √3 e fazer AC − TB = √3 − 1,5 = (2√3 − 3)/2, alternativa D. T está sobre a hipotenusa AB, que mede 2 m, e não sobre AC.",
    "alerta": "As alternativas são frações lidas no print.",
    "essencial": {
     "pede": "A medida do segmento AT.",
-    "chave": "AB = 1/cos 60° = 2 m; AT = 2 − 1,5 = 0,5 m.",
+    "chave": "AB = 1/cos 60° = 2 m | AT = 2 − 1,5 = 0,5 m",
     "cuidado": "Usar o cosseno para a hipotenusa."
    }
   },
@@ -535,28 +496,16 @@
   ],
   "quadro": [
    {
-    "linha": "cos 60° = 1/AB",
+    "linha": "cos 60° = BC/AB",
     "nota": "adjacente sobre hipotenusa"
    },
    {
-    "linha": "AB = 1/0,5",
+    "linha": "AB = 2 m",
     "nota": "isola AB"
    },
    {
-    "linha": "AB = 2 m",
-    "nota": "divide"
-   },
-   {
-    "linha": "AT = 2 − 1,5",
+    "linha": "AT = 2 − 1,5 = 0,5 = 1/2 m",
     "nota": "tira TB"
-   },
-   {
-    "linha": "AT = 0,5 m",
-    "nota": "subtrai"
-   },
-   {
-    "linha": "AT = 1/2 m",
-    "nota": "em fração"
    }
   ],
   "visual": null,
@@ -569,7 +518,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0025"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1ce1437e": {
   "n": "76",
@@ -585,7 +537,7 @@
     "texto": "Primeiro descubra a aresta de cada compartimento: os 32 cm de comprimento incluem três paredes de 4 cm e duas arestas. A água enche o compartimento 1 até o furo A (6 cm do fundo) e só então passa para o 2. O furo B está a 5 cm do chão, mas o fundo tem 4 cm: dentro do compartimento 2 ele fica só 1 cm acima do fundo.",
     "formulas": [
      "volume = aresta × aresta × altura da água",
-     "tempo = volume ÷ vazão",
+     "tempo = volume/vazão",
      "1 L = 1 000 cm³"
     ],
     "simbolos": [
@@ -599,39 +551,33 @@
    "passos": [
     {
      "faz": "Ache a aresta interna",
-     "conta": "32 − 3 × 4 = 20 → aresta = 20/2 = 10 cm | confere: 18 − 2 × 4 = 10",
-     "porque": "No comprimento há três paredes (duas de fora e a do meio); na largura, duas.",
+     "conta": "32 − 3 × 4 = 20 | 20/2 = 10 cm | 18 − 2 × 4 = 10 cm",
+     "porque": "A figura dá 32 cm de comprimento, 18 cm de largura e paredes e fundo de 4 cm. No comprimento há três paredes (duas de fora e a do meio) e duas arestas; na largura, duas paredes e uma aresta, o que confere.",
      "tipo": "calcular"
     },
     {
      "faz": "Encha o compartimento 1 até A",
      "conta": "10 × 10 × 6 = 600 cm³",
-     "porque": "Só depois de chegar ao furo A a água passa para o 2.",
+     "porque": "Volume de água = aresta × aresta × altura da água: 10 × 10 × 6, com o furo A a 6 cm do fundo. Só depois de chegar ao furo A a água passa para o 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Encha o compartimento 2 até B",
-     "conta": "altura de B no compartimento: 5 − 4 = 1 cm → 10 × 10 × 1 = 100 cm³",
+     "conta": "5 − 4 = 1 cm | 10 × 10 × 1 = 100 cm³",
      "porque": "B é medido do chão; descontando o fundo de 4 cm, fica 1 cm acima do fundo interno.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o tempo",
-     "conta": "700 cm³ = 0,7 L → 0,7/2 = 0,35 min = 0,35 × 60 = 21 s",
-     "porque": "A vazão é de 2 litros por minuto.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao gabarito",
-     "conta": "21 segundos → alternativa C",
-     "porque": "É quando a água começa a sair por B.",
+     "conta": "600 + 100 = 700 cm³ = 0,7 L | 0,7/2 = 0,35 min | 0,35 × 60 = 21 s",
+     "porque": "Tempo = volume/vazão, com vazão de 2 L por minuto. 1 L = 1000 cm³ (700/1000 = 0,7) e 1 min = 60 s. Em 21 s a água começa a sair por B, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 21 segundos",
    "checagem": "Em 21 s a torneira despeja 2 × 21/60 = 0,7 L = 700 cm³, exatamente 600 no compartimento 1 e 100 no 2.",
    "erradas": {
-    "A": "Quem marca A esquece o fundo de 4 cm e mede tudo a partir do chão: A a 10 cm, B a 5 cm. Dá 10×10×10 + 10×10×5 = 1 500 cm³ = 1,5 L, ou 45 s. Acima do fundo, são só 6 cm e 1 cm.",
+    "A": "45 s sai de somar o fundo em vez de descontar: B a 5 + 4 = 9 cm do fundo interno. Dá 600 + 10 × 10 × 9 = 1500 cm³ = 1,5 L, e 1,5/2 = 0,75 min = 45 s. B fica a 5 − 4 = 1 cm do fundo interno.",
     "B": "1 min e 10 s não confere: seriam cerca de 2,33 L, mais que os 0,7 L necessários.",
     "D": "1 min e 18 s não confere: seriam 2,6 L, mais que os 0,7 L necessários.",
     "E": "56 segundos não confere: seriam cerca de 1,87 L, mais que os 0,7 L necessários."
@@ -647,24 +593,24 @@
   "caminhos": [
    {
     "nome": "por segundo",
-    "ideia": "A torneira dá 2000/60 ≈ 33,3 cm³ por segundo; 700 ÷ 33,3 = 21 s."
+    "ideia": "A torneira dá 2000/60 ≈ 33,3 cm³ por segundo, e 700/33,3 ≈ 21 s."
    }
   ],
   "quadro": [
    {
-    "linha": "(32 − 3 × 4)/2 = 10",
+    "linha": "20/2 = 10 cm",
     "nota": "aresta"
    },
    {
-    "linha": "10 × 10 × 6 = 600",
+    "linha": "10 × 10 × 6 = 600 cm³",
     "nota": "até A"
    },
    {
-    "linha": "10 × 10 × (5 − 4) = 100",
+    "linha": "10 × 10 × 1 = 100 cm³",
     "nota": "até B"
    },
    {
-    "linha": "0,7/2 × 60 = 21 s",
+    "linha": "0,35 × 60 = 21 s",
     "nota": "tempo"
    }
   ],
@@ -678,7 +624,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5a24a21a": {
   "n": "79",
@@ -703,31 +652,37 @@
     {
      "faz": "Inclinação de FA",
      "conta": "(−1 − 3)/(3 + 3) = −4/6 = −2/3",
-     "porque": "F(−3, 3), A(3, −1).",
+     "porque": "Inclinação = (y₂ − y₁)/(x₂ − x₁), com F(−3, 3) e A(3, −1) do enunciado.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Inclinação de FC",
+     "conta": "−2/3 × 3/2 = −1",
+     "porque": "No trapézio retângulo FABC as bases FA e CB são paralelas, e os ângulos retos em F e C (figura) deixam FC perpendicular a elas. Perpendiculares têm inclinações de produto −1: a de FC é 3/2 (inverte −2/3 e troca o sinal).",
      "tipo": "calcular"
     },
     {
      "faz": "Retas CB e FC",
      "conta": "CB: y = 1 − 2(x − 8)/3 | FC: y = 3 + 3(x + 3)/2",
-     "porque": "CB ∥ FA por B; FC ⟂ FA por F.",
+     "porque": "Reta de inclinação m por (x₀, y₀): y = y₀ + m(x − x₀). CB passa por B(8, 1) com a inclinação de FA, −2/3; FC passa por F(−3, 3) com 3/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale",
-     "conta": "1 − 2(x − 8)/3 = 3 + 3(x + 3)/2 → 6 − 4x + 32 = 18 + 9x + 27 → −13x = 7 → x = −7/13 → alternativa B",
-     "porque": "Multiplique por 6.",
+     "conta": "1 − 2(x − 8)/3 = 3 + 3(x + 3)/2 → 6 − 4x + 32 = 18 + 9x + 27 → 38 − 4x = 45 + 9x → −13x = 7 → x = −7/13",
+     "porque": "C está nas duas retas: iguale os y e multiplique tudo por 6 para tirar as frações; junte o x de um lado. x = −7/13, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — −7/13",
    "checagem": "C(−7/13, 87/13) também está em CB: 1 − 2(−7/13 − 8)/3 = 1 + 74/13 = 87/13. E FC = (32/13, 48/13), proporcional a (2, 3), tem produto escalar com FA = (6, −4) igual a 12 − 12 = 0: ângulo reto em F.",
    "erradas": {
-    "A": "−5/13 não confere: nesse x, CB dá y ≈ 6,59 e FC dá y ≈ 6,92; as retas não se encontram aí.",
-    "C": "−11/20 não confere: nesse x, CB dá y = 6,70 e FC dá y = 6,675.",
-    "D": "−14/25 não confere: nesse x, CB dá y ≈ 6,71 e FC dá y = 6,66.",
-    "E": "−6/13 não confere: nessa abscissa as retas dão y ≈ 6,64 e ≈ 6,81, diferentes."
+    "A": "−5/13 não sai de um caminho direto; o valor fica perto de −7/13 ≈ −0,54 e só a conta exata separa. Teste: nesse x, CB dá y ≈ 6,59 e FC dá y ≈ 6,92; as retas não se encontram aí.",
+    "C": "−11/20 não sai de um caminho direto; o valor fica perto de −7/13 ≈ −0,54 e só a conta exata separa. Teste: nesse x, CB dá y = 6,70 e FC dá y = 6,675.",
+    "D": "−14/25 não sai de um caminho direto; o valor fica perto de −7/13 ≈ −0,54 e só a conta exata separa. Teste: nesse x, CB dá y ≈ 6,71 e FC dá y = 6,66.",
+    "E": "−6/13 não sai de um caminho direto; o valor fica perto de −7/13 ≈ −0,54 e só a conta exata separa. Teste: nesse x, CB dá y ≈ 6,64 e FC dá y ≈ 6,81, diferentes."
    },
-   "armadilha": "Fazer FC paralela a FA em vez de perpendicular: o ângulo em F é reto.",
+   "armadilha": "As cinco alternativas ficam entre −0,56 e −0,38, e na figura C está quase em cima do eixo y: ler o x no desenho não decide entre elas (−6/13 ≈ −0,46, alternativa E, parece tão certo quanto −7/13). Só a conta das retas CB e FC dá −7/13.",
    "alerta": "",
    "essencial": {
     "pede": "A abscissa de C.",
@@ -744,15 +699,19 @@
   "quadro": [
    {
     "linha": "(−1 − 3)/(3 + 3) = −4/6 = −2/3",
-    "nota": "Inclinação de FA"
+    "nota": "inclinação de FA"
+   },
+   {
+    "linha": "−2/3 × 3/2 = −1",
+    "nota": "FC perpendicular a FA"
    },
    {
     "linha": "CB: y = 1 − 2(x − 8)/3 | FC: y = 3 + 3(x + 3)/2",
-    "nota": "Retas CB e FC"
+    "nota": "retas CB e FC"
    },
    {
-    "linha": "1 − 2(x − 8)/3 = 3 + 3(x + 3)/2 → 6 − 4x + 32 = 18 + 9x + 27 → −13x = 7 → x = −7/13",
-    "nota": "Iguale"
+    "linha": "1 − 2(x − 8)/3 = 3 + 3(x + 3)/2 → 6 − 4x + 32 = 18 + 9x + 27 → 38 − 4x = 45 + 9x → −13x = 7 → x = −7/13",
+    "nota": "C nas duas retas"
    }
   ],
   "visual": null,
@@ -765,7 +724,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P29935320": {
   "n": "80",
@@ -788,21 +750,27 @@
    "pista": "Quais dois casos ficam de fora?",
    "passos": [
     {
-     "faz": "Acertar os 4",
-     "conta": "(0,1)⁴ = 0,0001",
-     "porque": "Senha certa.",
+     "faz": "Ache a chance de acertar os 4",
+     "conta": "(0,1)⁴ = 0,1 × 0,1 × 0,1 × 0,1 = 0,0001",
+     "porque": "Cada dígito tem 10 algarismos possíveis (0 a 9) e só 1 é o certo: chance 1/10 = 0,1. Um dígito não depende do outro (são independentes), então as chances se multiplicam; o expoente 4 é esse produto de quatro fatores. Acertar os 4 é digitar a senha certa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Errar os 4",
-     "conta": "(0,9)⁴ = 0,6561",
-     "porque": "Dispositivo trava.",
+     "faz": "Ache a chance de errar os 4",
+     "conta": "(0,9)⁴ = 0,9 × 0,9 × 0,9 × 0,9 = 0,6561",
+     "porque": "Cada dígito erra em 9 dos 10 algarismos: 9/10 = 0,9. Errar os 4 é o caso em que o dispositivo trava.",
      "tipo": "calcular"
     },
     {
-     "faz": "Resto",
-     "conta": "1 − 0,0001 − 0,6561 = 0,3438 = 34,38% → alternativa C",
-     "porque": "Errar 1, 2 ou 3.",
+     "faz": "Tire os dois casos do total",
+     "conta": "1 − 0,0001 − 0,6561 = 0,3438",
+     "porque": "Todos os casos juntos têm chance 1 (100%). O pedido, senha errada mas com outra chance, é errar 1, 2 ou 3 dígitos: tudo menos acertar os 4 e menos errar os 4.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Passe para porcentagem",
+     "conta": "0,3438 × 100 = 34,38%",
+     "porque": "Porcentagem é a chance multiplicada por 100: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -810,11 +778,11 @@
    "checagem": "Pela binomial: errar exatamente 1: 4 × 0,9 × 0,001 = 0,0036; exatamente 2: 6 × 0,81 × 0,01 = 0,0486; exatamente 3: 4 × 0,729 × 0,1 = 0,2916; soma 0,3438.",
    "erradas": {
     "A": "65,61% é a chance de errar os 4 dígitos, quando o cofre trava.",
-    "B": "72,20% não confere: 1 − 0,0001 − 0,6561 = 0,3438.",
-    "D": "Quem marca D conta as senhas sem algarismo repetido: 10·9·8·7 = 5040 em 10000 (50,40%). Mas repetir algarismo não importa aqui. O certo é tirar de 100% a chance de errar os quatro (65,61%) e a de acertar tudo (0,01%).",
-    "E": "42,25% não confere: 1 − 0,0001 − 0,6561 = 0,3438."
+    "B": "72,20% não confere: 1 − 0,0001 − 0,6561 = 0,3438. O engano comum, tirar só o caso de errar tudo, dá 1 − 0,6561 = 34,39%, perto da alternativa C e longe de 72,20%.",
+    "D": "50,40% sai de contar as senhas sem algarismo repetido: 10 × 9 × 8 × 7 = 5040 em 10 000. Mas a senha pode repetir algarismo e isso não importa aqui: o certo é tirar de 100% a chance de errar os quatro (65,61%) e a de acertar tudo (0,01%).",
+    "E": "42,25% não confere: 1 − 0,0001 − 0,6561 = 0,3438. O engano comum, tirar só o caso de errar tudo, dá 34,39%, não 42,25%."
    },
-   "armadilha": "Tirar só o caso de errar tudo (1 − 0,6561 = 34,39%) e esquecer o de acertar tudo.",
+   "armadilha": "\"Errada mas com outra chance\" não é \"errar tudo\": 65,61% é a chance de errar os quatro dígitos, justamente o caso em que o cofre trava (alternativa A). É preciso tirar esse caso e também o de acertar tudo.",
    "alerta": "",
    "essencial": {
     "pede": "P(errada, mas com nova chance).",
@@ -831,15 +799,19 @@
   "quadro": [
    {
     "linha": "(0,1)⁴ = 0,0001",
-    "nota": "Acertar os 4"
+    "nota": "acertar os 4"
    },
    {
     "linha": "(0,9)⁴ = 0,6561",
-    "nota": "Errar os 4"
+    "nota": "errar os 4"
    },
    {
-    "linha": "1 − 0,0001 − 0,6561 = 0,3438 = 34,38%",
-    "nota": "Resto"
+    "linha": "1 − 0,0001 − 0,6561 = 0,3438",
+    "nota": "errar 1, 2 ou 3"
+   },
+   {
+    "linha": "0,3438 × 100 = 34,38%",
+    "nota": "em porcentagem"
    }
   ],
   "visual": null,
@@ -852,7 +824,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb6e6a774": {
   "n": "77",
@@ -867,7 +842,7 @@
    "antes": {
     "texto": "Chame de a a medida AH. Todas as outras medidas do pátio e dos jardins saem de a e dos números da figura. A área livre dá uma equação do 2º grau com duas raízes; a condição de os jardins não se cruzarem escolhe uma. Depois, o menor caminho de C a G é o segmento reto, se ele não atravessar os jardins.",
     "formulas": [
-     "área do retângulo = base · altura",
+     "área do retângulo = base × altura",
      "área livre = pátio − jardim 1 − jardim 2",
      "Pitágoras: diagonal² = base² + altura²"
     ],
@@ -891,7 +866,7 @@
     {
      "faz": "Escreva as medidas em função de a",
      "conta": "AH = a | AB = a + 1 | AG = a + 4 | DE = AG − 3 = a + 1 | FE = a + 2 | AC = a + 6",
-     "porque": "AG = AH + HG; a altura do pátio também é CD + DE; e a largura é AB + BC = (a + 1) + 5.",
+     "porque": "AB supera AH em 1 m e FE supera DE em 1 m (enunciado). AG = AH + HG = a + 4, com HG = 4 m da figura. A altura do pátio também é CD + DE, com CD = 3 m, e a largura é AB + BC = (a + 1) + 5.",
      "tipo": "localizar"
     },
     {
@@ -902,33 +877,33 @@
     },
     {
      "faz": "Escolha a raiz que serve",
-     "conta": "a = 2 ou a = 4 ; a = 4 → jardim 1 vai até x = 5 e jardim 2 começa em x = 4 (se cruzam) → a = 2",
-     "porque": "Com a = 4 os jardins se sobrepõem num quadrado de 1 m de lado, e o enunciado diz que não se intersectam.",
+     "conta": "(a − 2)(a − 4) = 0 → a = 2 ou a = 4 | a = 4: AB = 5 > AC − FE = 10 − 6 = 4 | a = 2: AB = 3 < AC − FE = 8 − 4 = 4",
+     "porque": "Dois números com soma 6 e produto 8 são 2 e 4, e (a − 2)(a − 4) = a² − 6a + 8; o produto só é zero se um fator for zero. O jardim 1 vai de A até AB; o jardim 2 começa a AC − FE de A. Com a = 4 eles se sobrepõem num quadrado de 1 m de lado, e o enunciado diz que não se intersectam. Com a = 2, o jardim 1 acaba antes de o jardim 2 começar.",
      "tipo": "eliminar"
     },
     {
      "faz": "Meça o segmento de C a G",
-     "conta": "pátio 8 m × 6 m → CG² = 8² + 6² = 100 → CG = 10 m",
-     "porque": "Com a = 2, AC = 8 e AG = 6. O caminho mais curto entre dois pontos é o segmento reto, que é a diagonal do pátio.",
+     "conta": "CG² = 8² + 6² → CG² = 64 + 36 = 100 → CG = 10 m",
+     "porque": "Com a = 2, AC = a + 6 = 8 m e AG = a + 4 = 6 m. O caminho mais curto entre dois pontos é o segmento reto CG. No triângulo CEG o ângulo em E é reto (canto do retângulo), então CG é a hipotenusa e vale Pitágoras: hipotenusa² = cateto² + cateto².",
      "tipo": "calcular"
     },
     {
      "faz": "Confira que a diagonal não cruza os jardins",
-     "conta": "G = (0, 0), C = (8, 6): y = (3/4)x ; x = 3 → y = 2,25 < 4 ; x = 4 → y = 3 (canto J) → percurso = 10 m → alternativa A",
-     "porque": "Abaixo de I (altura 4) a reta passa por baixo do jardim 1; ela só encosta no canto J do jardim 2, sem passar por cima dele.",
+     "conta": "y = (3/4)x | x = 3: y = (3/4) × 3 = 2,25 | x = 4: y = (3/4) × 4 = 3 | percurso = CG = 10 m",
+     "porque": "Ponha G na origem, com GE no eixo x: C = (8, 6), e a reta GC sobe 6 a cada 8, ou seja, y = (3/4)x. O jardim 1 ocupa x de 0 a 3 e altura de 4 a 6; o jardim 2 ocupa x de 4 a 8 e altura de 0 a 3, com o canto J = (4, 3). Em x = 3 a reta está em 2,25, abaixo do jardim 1; em x = 4 ela passa pelo canto J e depois fica acima do jardim 2. Só encosta no canto: o percurso é 10 m, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 10 m",
-   "checagem": "Substitua a = 2: pátio 8 · 6 = 48, jardins 2 · 3 = 6 e 3 · 4 = 12, livre 48 − 6 − 12 = 30 m². Fecha com o enunciado.",
+   "checagem": "Substitua a = 2: pátio 8 × 6 = 48, jardins 2 × 3 = 6 e 3 × 4 = 12, livre 48 − 6 − 12 = 30 m². Fecha com o enunciado.",
    "erradas": {
     "B": "Quem marca B usa só a altura AG = 6 m e trata o pátio como quadrado: diagonal 6√2 ≈ 8,49 m. Faltou a largura de 8 m. A diagonal de 8 m × 6 m é √(64 + 36) = 10 m.",
-    "C": "5√3 ≈ 8,66 m não confere: também é menor que o segmento CG = 10 m, o mínimo possível entre os dois pontos.",
+    "C": "5√3 ≈ 8,66 m é menor que o segmento CG = 10 m, e nenhum percurso entre C e G pode ser menor que o segmento reto entre eles.",
     "D": "8 m sai da largura do pátio, AC = GE = 8 m. Ela não liga C a G, e qualquer percurso de C a G mede pelo menos 10 m.",
     "E": "Quem marca E usa a largura de 8 m nos dois lados, como se o pátio fosse quadrado: 8√2 ≈ 11,31 m. Faltou a altura de 6 m. A diagonal de 8 m × 6 m é √(64 + 36) = 10 m."
    },
-   "armadilha": "A equação tem duas raízes; a = 4 faz os jardins se cruzarem e deve ser descartada antes de medir a diagonal.",
-   "alerta": "A diagonal CG passa exatamente pelo canto J do jardim 2 (y = (3/4) · 4 = 3); encostar no canto não é passar por cima do jardim, como a banca considerou.",
+   "armadilha": "Parar na largura AC = 8 m, que sai da equação, e marcar a alternativa D. C e G são cantos opostos do pátio: o menor percurso é a diagonal CG = 10 m, que só encosta no canto J.",
+   "alerta": "A diagonal CG passa exatamente pelo canto J do jardim 2 (y = (3/4) × 4 = 3); encostar no canto não é passar por cima do jardim, como a banca considerou.",
    "essencial": {
     "pede": "O menor percurso de C a G sem passar sobre os jardins.",
     "chave": "a² − 6a + 8 = 0 com a = 2 (a = 4 cruza os jardins); pátio 8 × 6 e diagonal 10 m livre.",
@@ -938,7 +913,7 @@
   "caminhos": [
    {
     "nome": "eliminação",
-    "ideia": "Nenhum percurso é menor que o segmento CG; com CG = 10 livre, ficam fora B, C, D (menores) e E (maior)."
+    "ideia": "Nenhum percurso é menor que o segmento CG; com CG = 10 m livre, ficam fora as alternativas B, C e D (menores que 10) e a alternativa E (maior)."
    }
   ],
   "quadro": [
@@ -947,19 +922,15 @@
     "nota": "área livre"
    },
    {
-    "linha": "−a² + 6a + 22 = 30 → a² − 6a + 8 = 0",
-    "nota": "expandir e arrumar"
+    "linha": "(a − 2)(a − 4) = 0 → a = 2 ou a = 4",
+    "nota": "soma 6, produto 8"
    },
    {
-    "linha": "a = 2 ou a = 4 → a = 2",
-    "nota": "a = 4 cruza os jardins"
-   },
-   {
-    "linha": "CG² = 8² + 6² = 100",
+    "linha": "CG² = 8² + 6²",
     "nota": "Pitágoras no pátio 8 × 6"
    },
    {
-    "linha": "CG = 10",
+    "linha": "CG = 10 m",
     "nota": "a diagonal só toca o canto J"
    }
   ],
@@ -973,7 +944,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdad61ff1": {
   "n": "72",
@@ -990,7 +964,7 @@
     "formulas": [
      "k = HA'/HA",
      "HA' = HA + AA'",
-     "área nova = k² · área original"
+     "área nova = k² × área original"
     ],
     "simbolos": [
      [
@@ -1023,30 +997,24 @@
     },
     {
      "faz": "Eleve a razão ao quadrado para a área",
-     "conta": "área = 2,5² · 1 = 6,25 cm²",
-     "porque": "Área tem duas dimensões; cada uma multiplica por 2,5, então a área multiplica por 2,5 · 2,5.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "6,25 cm² → alternativa B",
-     "porque": "É a área do triângulo A'B'C'.",
+     "conta": "área = 2,5² × 1 → área = 6,25 cm²",
+     "porque": "Área tem duas dimensões; cada uma multiplica por 2,5, então a área multiplica por 2,5 × 2,5 = 2,5². É a área de A'B'C': alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 6,25 cm²",
-   "checagem": "Pelo lado: área do equilátero = (√3/4) · lado², então lado² = 4/√3 ≈ 2,31 e lado ≈ 1,52 cm. O lado novo é 2,5 · 1,52 ≈ 3,80 cm, e (√3/4) · 3,80² ≈ 6,25 cm².",
+   "checagem": "Pelo lado: área do equilátero = (√3/4) × lado², então lado² = 4/√3 ≈ 2,31 e lado ≈ 1,52 cm. O lado novo é 2,5 × 1,52 ≈ 3,80 cm, e (√3/4) × 3,80² ≈ 6,25 cm².",
    "erradas": {
-    "A": "2,5 cm² sai de usar a razão linear na área: 1 · 2,5. A área multiplica por k² = 6,25.",
+    "A": "2,5 cm² sai de usar a razão linear na área: 1 × 2,5. A área multiplica por k² = 6,25.",
     "C": "2,25 cm² sai de tomar AA' como se fosse HA': (11,25/7,5)² = 1,5² = 2,25. A distância de H a A' é 18,75.",
     "D": "4,25 cm² não confere: exigiria k = √4,25 ≈ 2,06, ou seja, HA' ≈ 15,46 cm, mas HA' = 18,75 cm.",
     "E": "1,5 cm² sai de dois erros juntos: AA' no lugar de HA' e razão sem elevar ao quadrado, 11,25/7,5 = 1,5."
    },
-   "armadilha": "AA' não é a distância de H a A': a razão é (7,5 + 11,25)/7,5 = 2,5, e a área usa 2,5².",
+   "armadilha": "Tomar AA' = 11,25 como a distância de H a A': a razão sairia 11,25/7,5 = 1,5 e a área 1,5² = 2,25 cm² (alternativa C). HA' = 7,5 + 11,25 = 18,75, a razão é 2,5 e a área 2,5² = 6,25 cm².",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo ampliado por homotetia de centro H.",
-    "chave": "k = 18,75/7,5 = 2,5 e área = k² · 1 = 6,25 cm².",
+    "chave": "k = 18,75/7,5 = 2,5 e área = k² × 1 = 6,25 cm².",
     "cuidado": "Some HA + AA' para ter HA' e eleve k ao quadrado na área."
    }
   },
@@ -1058,7 +1026,7 @@
   ],
   "quadro": [
    {
-    "linha": "HA' = 7,5 + 11,25 = 18,75",
+    "linha": "HA' = HA + AA' = 7,5 + 11,25 = 18,75 cm",
     "nota": "A' depois de A na semirreta"
    },
    {
@@ -1066,7 +1034,7 @@
     "nota": "razão da homotetia"
    },
    {
-    "linha": "área = 2,5² · 1 = 6,25",
+    "linha": "área = 2,5² × 1 → área = 6,25 cm²",
     "nota": "área multiplica por k²"
    }
   ],
@@ -1080,6 +1048,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

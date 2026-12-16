@@ -30,7 +30,7 @@ function progressoDe(e: Estado): ProgressoConta {
   return { materias: e.materias, simulado: e.simulado, simuladosFeitos: e.simuladosFeitos, treino: e.treino, treinoMisto: e.treinoMisto,
     simuladosPendentes: e.simuladosPendentes, sessaoHoje: e.sessaoHoje, revisaoDesde: e.revisaoDesde };
 }
-function progressoVazio(): ProgressoConta {
+export function progressoVazio(): ProgressoConta {
   const v = estadoVazio();
   return { materias: v.materias, simulado: null, simuladosFeitos: [], treino: {}, treinoMisto: null, simuladosPendentes: [], sessaoHoje: null, revisaoDesde: v.revisaoDesde };
 }
@@ -77,6 +77,14 @@ export function voltaAConta(e: Estado, email: string): Estado | null {
   delete ps[k];
   // com progresso guardado, ele volta; sem (estado de antes desta regra), o progresso do aparelho fica como está
   return { ...e, ...(prog || {}), perfil: { ...p, email: email.trim() }, perfisSalvos: m, progressosSalvos: ps, perfilSalvo: null };
+}
+
+/** O que é das OUTRAS contas deste aparelho (perfil, progresso e senha guardados por e-mail), sem a conta `email`.
+ *  Excluir a conta ou zerar o progresso nunca apaga o que é de outra pessoa (revisão funcional de 15/12/2026). */
+export function dasOutrasContas(e: Estado, email: string): Pick<Estado, 'perfisSalvos' | 'progressosSalvos' | 'senhasLocais'> {
+  const k = chaveConta(email);
+  const sem = <T,>(m: Record<string, T> | undefined) => { const c = { ...(m || {}) }; if (k) delete c[k]; return c; };
+  return { perfisSalvos: sem(guardados(e)), progressosSalvos: sem(e.progressosSalvos), senhasLocais: sem(e.senhasLocais) };
 }
 
 /** Resumo da senha (SHA-256 de e-mail + senha) para conferir a senha no modo de demonstração; a senha nunca é guardada. */

@@ -20,30 +20,30 @@
      ]
     ]
    },
-   "pista": "Chame a = 1/x e b = 1/y: quanto valem a + b e a · b?",
+   "pista": "Chame u = 1/x e v = 1/y: quanto valem u + v e u × v?",
    "passos": [
     {
-     "faz": "Troque as variáveis",
-     "conta": "a + b = 5 | a · b = 6",
-     "porque": "a = 1/x e b = 1/y.",
+     "faz": "Troque 1/x e 1/y por letras novas",
+     "conta": "1/x + 1/y = 5 → u + v = 5 | 1/x × 1/y = 6 → u × v = 6",
+     "porque": "Os dados falam dos inversos de x e y. Chamando u = 1/x e v = 1/y, as equações dizem: soma 5 e produto 6.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache a e b",
-     "conta": "t² − 5t + 6 = 0 → t = 2 ou t = 3",
-     "porque": "Soma 5 e produto 6.",
+     "faz": "Ache u e v pela soma e pelo produto",
+     "conta": "t² − 5t + 6 = 0 → (t − 2)(t − 3) = 0 → t = 2 | t = 3",
+     "porque": "Dois números com soma S e produto P são as raízes de t² − St + P = 0, porque (t − u)(t − v) = t² − (u + v)t + uv. Aqui S = 5 e P = 6, e 2 e 3 zeram (t − 2)(t − 3).",
      "tipo": "calcular"
     },
     {
      "faz": "Volte para x e y",
-     "conta": "x = 1/2 e y = 1/3 (ou o contrário)",
-     "porque": "x = 1/a e y = 1/b.",
+     "conta": "x = 1/2 | y = 1/3",
+     "porque": "x = 1/u e y = 1/v (ou o contrário; a ordem não muda o módulo).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule e responda",
-     "conta": "|1/2 − 1/3| = |3/6 − 2/6| = 1/6 → alternativa A",
-     "porque": "O módulo não depende da ordem.",
+     "faz": "Calcule |x − y|",
+     "conta": "|1/2 − 1/3| → |3/6 − 2/6| → 1/6",
+     "porque": "|x − y| (módulo) é a distância entre x e y: a diferença sem o sinal. Para subtrair as frações, use o denominador comum 6.",
      "tipo": "concluir"
     }
    ],
@@ -54,7 +54,7 @@
     "C": "2/3 não confere: x e y são 1/2 e 1/3, e a diferença é 1/6.",
     "D": "1 sai de calcular |1/x − 1/y| = |2 − 3| = 1, a diferença dos inversos, não de x e y."
    },
-   "armadilha": "Achar 2 e 3 e esquecer que são 1/x e 1/y: a diferença pedida é entre 1/2 e 1/3.",
+   "armadilha": "Parar em 2 e 3, que são 1/x e 1/y, e fazer |3 − 2| = 1, alternativa D: x e y são os inversos, 1/2 e 1/3, e |x − y| = 1/6.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de |x − y|.",
@@ -71,19 +71,15 @@
   "quadro": [
    {
     "linha": "t² − 5t + 6 = 0",
-    "nota": "1/x e 1/y: soma 5, produto 6"
+    "nota": "soma 5, produto 6"
    },
    {
-    "linha": "(t − 2)(t − 3) = 0",
-    "nota": "fatora"
+    "linha": "x = 1/2",
+    "nota": "inverso de 2"
    },
    {
-    "linha": "x = 1/2, y = 1/3",
-    "nota": "inversos de 2 e 3"
-   },
-   {
-    "linha": "1/2 − 1/3 = 3/6 − 2/6 = 1/6",
-    "nota": "|x − y|"
+    "linha": "y = 1/3",
+    "nota": "inverso de 3"
    }
   ],
   "visual": null,
@@ -96,7 +92,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0051"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf98ef49d": {
   "n": "34",
@@ -129,14 +128,14 @@
    "passos": [
     {
      "faz": "Passe tudo para a base 2",
-     "conta": "√(8^(x − 1)) = 2^(3(x − 1)/2) | 1/4ˣ = 2^(−2x)",
-     "porque": "8 = 2³, e a raiz quadrada divide o expoente por 2; o 4ˣ no denominador vira expoente negativo.",
+     "conta": "√(8^(x − 1)) = 1/4^x → 2^(3(x − 1)/2) = 2^(−2x)",
+     "porque": "8 = 2³, então 8^(x − 1) = 2^(3(x − 1)) (potência de potência multiplica expoentes); a raiz quadrada é o expoente 1/2 e divide o expoente por 2. 4^x = 2^(2x), e 1 sobre uma potência é a potência com expoente negativo: 1/2^(2x) = 2^(−2x).",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale os expoentes",
      "conta": "3(x − 1)/2 = −2x → 3(x − 1) = −2x × 2",
-     "porque": "Mesma base, potências iguais: expoentes iguais. O 2 que divide passa multiplicando.",
+     "porque": "Com a mesma base 2 (positiva e diferente de 1), duas potências só são iguais se os expoentes forem iguais. O 2 que divide passa multiplicando.",
      "tipo": "calcular"
     },
     {
@@ -155,11 +154,11 @@
    "resposta": "Alternativa D — log₃ x = 1 − log₃ (7)",
    "checagem": "Volte com x = 3/7: o lado esquerdo vale 2^(3 × (−4/7)/2) = 2^(−6/7), e o direito vale 2^(−2 × 3/7) = 2^(−6/7). Iguais.",
    "erradas": {
-    "A": "−log₃ (4) não confere: equivale a x = 1/4, e com x = 1/4 os expoentes ficam 3(−3/4)/2 = −9/8 e −2/4 = −1/2, diferentes.",
+    "A": "−log₃ (4) sai de juntar os enganos das alternativas B e C: dobrar o expoente em vez de tirar a raiz, que dá x = 3/4, e depois calcular log₃ (3/4) como −log₃ 4, esquecendo que log₃ 3 = 1 entra somando.",
     "B": "1 − log₃ (4) sai de dobrar o expoente em vez de tirar a raiz: 6(x − 1) = −2x dá x = 3/4, e log₃ (3/4) = 1 − log₃ 4.",
     "C": "−log₃ (7) sai de calcular log₃ (3/7) como −log₃ 7, esquecendo que log₃ 3 = 1 entra somando."
    },
-   "armadilha": "Esquecer que a raiz quadrada divide o expoente por 2, ou trocar log₃ (3/7) por −log₃ 7.",
+   "armadilha": "Esquecer que log₃ 3 = 1 entra na conta: log₃ (3/7) vira só −log₃ 7, a alternativa C. O certo é log₃ 3 − log₃ 7 = 1 − log₃ 7.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de log₃ x para o x da equação.",
@@ -203,7 +202,7 @@
     "nota": "o 7 que multiplica vai dividindo"
    },
    {
-    "linha": "log₃ (3/7) = 1 − log₃ 7",
+    "linha": "log₃ (3/7) = log₃ 3 − log₃ 7 = 1 − log₃ 7",
     "nota": "log do quociente"
    }
   ],
@@ -217,7 +216,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P937aad4b": {
   "n": "33",
@@ -253,37 +255,31 @@
    "passos": [
     {
      "faz": "Iguale os dois volumes",
-     "conta": "πr²h = (4/3)πr³",
-     "porque": "O enunciado diz que o cilindro e a esfera de raio r têm o mesmo volume.",
+     "conta": "π × r² × h = (4/3) × π × r³",
+     "porque": "Volume do cilindro = π × r² × h (área da base vezes a altura); volume da esfera = (4/3) × π × r³. O enunciado diz que os dois têm o mesmo volume e o mesmo raio r.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida os dois lados por πr²",
-     "conta": "πr²h = (4/3)πr³ → h = (4/3)r",
-     "porque": "O π e o r² cancelam; do r³ da direita sobra um r.",
+     "faz": "Isole o h",
+     "conta": "h = ((4/3) × π × r³)/(π × r²) → h = (4/3) × r",
+     "porque": "Divida os dois lados por π × r²: o π cancela, e como r³ = r² × r, o r² cancela e sobra um r.",
      "tipo": "calcular"
     },
     {
-     "faz": "Passe o r para dividir",
-     "conta": "h = (4/3)r → h/r = 4/3",
-     "porque": "O r que multiplica do lado direito passa para o esquerdo dividindo, formando a razão pedida.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "h/r = 4/3 → alternativa A",
-     "porque": "A razão entre altura e raio é 4/3.",
+     "faz": "Forme a razão pedida",
+     "conta": "h/r = ((4/3) × r)/r → h/r = 4/3",
+     "porque": "A razão h/r é a altura dividida pelo raio. Dividindo os dois lados por r, o r cancela. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 4/3",
    "checagem": "Teste com r = 3: a esfera tem (4/3)π × 27 = 36π. O cilindro com h = 4 (pois h = (4/3) × 3) tem π × 9 × 4 = 36π. Os volumes batem.",
    "erradas": {
-    "B": "3/4 sai de inverter a razão: é r/h, e não h/r. Como h = (4/3)r, a altura é maior que o raio e h/r passa de 1.",
+    "B": "3/4 sai de inverter a razão: é a altura dividida pelo raio, e não o raio dividido pela altura. Como h = (4/3)r, a altura é maior que o raio e h/r passa de 1.",
     "C": "3 não confere: com h = 3r o cilindro teria πr² × 3r = 3πr³, mais que o dobro do volume da esfera, (4/3)πr³ ≈ 1,33πr³.",
     "D": "4 sai de usar a fórmula do cone no lugar da do cilindro: (1/3)πr²h = (4/3)πr³ → h = 4r. O cilindro não tem o 1/3."
    },
-   "armadilha": "Pedir h/r e responder r/h: confira que a altura sai maior que o raio.",
+   "armadilha": "Inverter a razão e responder r/h = 3/4, alternativa B. Como h = (4/3) × r, a altura é maior que o raio, e h/r = 4/3.",
    "alerta": "",
    "essencial": {
     "pede": "A razão h/r de um cilindro com o mesmo volume de uma esfera de raio r.",
@@ -294,21 +290,21 @@
   "caminhos": [
    {
     "nome": "caso particular",
-    "ideia": "Tome r = 3: a esfera tem 36π, e o cilindro de raio 3 precisa de altura 36π ÷ 9π = 4, logo h/r = 4/3."
+    "ideia": "Tome r = 3: a esfera tem 36π, e o cilindro de raio 3 precisa de altura 36π/(9π) = 4, logo h/r = 4/3."
    }
   ],
   "quadro": [
    {
-    "linha": "πr²h = (4/3)πr³",
+    "linha": "π × r² × h = (4/3) × π × r³",
     "nota": "volumes iguais"
    },
    {
-    "linha": "h = (4/3)r",
-    "nota": "dividiu os dois lados por πr²"
+    "linha": "h = ((4/3) × π × r³)/(π × r²) → h = (4/3) × r",
+    "nota": "dividiu os dois lados por π × r²"
    },
    {
-    "linha": "h/r = 4/3",
-    "nota": "o r passou dividindo"
+    "linha": "h/r = ((4/3) × r)/r → h/r = 4/3",
+    "nota": "dividiu os dois lados por r"
    }
   ],
   "visual": null,
@@ -321,7 +317,11 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P5bc440e8": {
   "n": "32",
@@ -359,13 +359,13 @@
     },
     {
      "faz": "Ache c pelo ponto (1, −2)",
-     "conta": "2 · 1 − 3 · (−2) = c → c = 2 + 6 = 8",
+     "conta": "2 × 1 − 3 × (−2) = c → c = 2 + 6 = 8",
      "porque": "O ponto pertence a r, então satisfaz a equação.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a alternativa B",
-     "conta": "2 · 3 − 3 · (−2/3) = 6 + 2 = 8",
+     "conta": "2 × 3 − 3 × (−2/3) = 6 + 2 = 8",
      "porque": "Dá exatamente 8: o ponto (3, −2/3) está em r.",
      "tipo": "calcular"
     },
@@ -379,11 +379,11 @@
    "resposta": "Alternativa B — a reta r também contém o ponto (3, −2/3).",
    "checagem": "Pela inclinação: de (1, −2) até (3, −2/3), Δy/Δx = (−2/3 + 2)/2 = (4/3)/2 = 2/3, a mesma inclinação da reta 2x − 3y = 4.",
    "erradas": {
-    "A": "(3, 2/3) sai de testar o ponto na reta dada, e não em r: 2 · 3 − 3 · (2/3) = 4. Ele está na reta 2x − 3y = 4, paralela a r e distinta dela.",
-    "C": "(−8/3, 0) não confere: 2 · (−8/3) − 3 · 0 = −16/3, diferente de 8.",
-    "D": "(0, 4/3) não confere: 2 · 0 − 3 · (4/3) = −4, diferente de 8."
+    "A": "(3, 2/3) sai de testar o ponto na reta dada, e não em r: 2 × 3 − 3 × (2/3) = 4. Ele está na reta 2x − 3y = 4, paralela a r e distinta dela.",
+    "C": "(−8/3, 0) não confere: 2 × (−8/3) − 3 × 0 = −16/3, diferente de 8.",
+    "D": "(0, 4/3) não confere: 2 × 0 − 3 × (4/3) = −4, diferente de 8."
    },
-   "armadilha": "O ponto (3, 2/3) satisfaz a reta dada, e não a reta r: teste sempre na equação de r, com c = 8.",
+   "armadilha": "O ponto (3, 2/3), da alternativa A, satisfaz a reta dada 2x − 3y = 4, e não a reta r: teste sempre em r, 2x − 3y = 8.",
    "alerta": "",
    "essencial": {
     "pede": "Que ponto pertence à reta paralela a 2x − 3y = 4 pelo ponto (1, −2).",
@@ -403,11 +403,11 @@
     "nota": "paralela: só c muda"
    },
    {
-    "linha": "2 · 1 − 3 · (−2) = c → c = 8",
+    "linha": "2 × 1 − 3 × (−2) = c → c = 8",
     "nota": "ponto (1, −2)"
    },
    {
-    "linha": "2 · 3 − 3 · (−2/3) = 8",
+    "linha": "2 × 3 − 3 × (−2/3) = 8",
     "nota": "(3, −2/3) satisfaz r"
    }
   ],
@@ -426,7 +426,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6d913eb1": {
   "n": "35",
@@ -458,26 +461,20 @@
    "passos": [
     {
      "faz": "Fixe a primeira pessoa sorteada",
-     "conta": "1ª pessoa: qualquer uma das 16 → sobram 15",
-     "porque": "Seja quem for a primeira, ela pertence a um casal; isso não muda a conta.",
-     "tipo": "localizar"
+     "conta": "16 − 1 = 15",
+     "porque": "Seja quem for a primeira, ela pertence a um casal; sobram 15 pessoas.",
+     "tipo": "calcular"
     },
     {
      "faz": "Conte quem serve como segunda",
-     "conta": "favoráveis: 1 (o cônjuge) | possíveis: 15",
+     "conta": "favoráveis: 1 | possíveis: 15",
      "porque": "Entre as 15 restantes, só uma é o marido ou a mulher da primeira.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a probabilidade",
-     "conta": "1 cônjuge entre 15 → 1/15",
-     "porque": "As 15 pessoas restantes têm a mesma chance de ser a segunda sorteada.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "1/15 → alternativa C",
-     "porque": "É a chance de o par sorteado ser marido e mulher.",
+     "conta": "P = 1/15",
+     "porque": "As 15 pessoas restantes têm a mesma chance de ser a segunda, e só o cônjuge serve: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -488,7 +485,7 @@
     "B": "1/16 sai de pôr 16 no denominador da segunda escolha: 1/16. Depois da primeira pessoa sobram 15, não 16.",
     "D": "1/30 sai de contar pares com ordem no total e casais sem ordem: 8/(16 × 15) = 8/240 = 1/30. Os casais também teriam de ser contados nas duas ordens: 16/240 = 1/15."
    },
-   "armadilha": "Misturar contagem com ordem e sem ordem, ou esquecer que a segunda pessoa sai das 15 que sobraram.",
+   "armadilha": "Pôr 16 no denominador da segunda escolha dá 1/16 e leva à alternativa B; depois da primeira pessoa sobram 15.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de as duas pessoas sorteadas entre as 16 serem marido e mulher.",
@@ -504,16 +501,12 @@
   ],
   "quadro": [
    {
-    "linha": "16 pessoas → 1ª fixa → sobram 15",
+    "linha": "16 − 1 = 15",
     "nota": "a primeira pode ser qualquer uma"
    },
    {
-    "linha": "favorável: 1 cônjuge",
-    "nota": "só uma das 15 forma casal com a primeira"
-   },
-   {
     "linha": "P = 1/15",
-    "nota": "1 favorável entre 15 possíveis"
+    "nota": "1 favorável entre 15"
    }
   ],
   "visual": null,
@@ -526,7 +519,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P68e93fb6": {
   "n": "36",
@@ -559,8 +555,8 @@
    "passos": [
     {
      "faz": "Monte o triângulo de referência",
-     "conta": "catetos 3 e 4 → hipotenusa = √(3² + 4²) → hipotenusa = √25 = 5",
-     "porque": "tg = 3/4 é a razão entre o cateto oposto e o adjacente; Pitágoras dá a hipotenusa.",
+     "conta": "hipotenusa = √(3² + 4²) → hipotenusa = √25 → hipotenusa = 5",
+     "porque": "tg = 3/4 é a razão entre o cateto oposto (3) e o adjacente (4); Pitágoras (hipotenusa² = cateto² + cateto²) dá a hipotenusa.",
      "tipo": "calcular"
     },
     {
@@ -571,8 +567,8 @@
     },
     {
      "faz": "Ponha os sinais do 3º quadrante",
-     "conta": "π < x < 3π/2 → sen(x) = −3/5 e cos(x) = −4/5",
-     "porque": "No 3º quadrante o ponto do ciclo tem as duas coordenadas negativas. E a tangente fica positiva, (−3/5)/(−4/5) = 3/4, como o enunciado pede.",
+     "conta": "sen(x) = −3/5 | cos(x) = −4/5",
+     "porque": "π < x < 3π/2 é o 3º quadrante, onde o ponto do ciclo tem as duas coordenadas negativas. E a tangente fica positiva, (−3/5)/(−4/5) = 3/4, como o enunciado pede.",
      "tipo": "localizar"
     },
     {
@@ -583,13 +579,13 @@
     }
    ],
    "resposta": "Alternativa A — sen(x) + cos(x) = −7/5",
-   "checagem": "Confira pela identidade (sen x + cos x)² = 1 + 2 sen x cos x = 1 + 2 · 12/25 = 49/25. A raiz dá ±7/5; como as duas parcelas são negativas, a soma é −7/5.",
+   "checagem": "Confira pela identidade (sen x + cos x)² = 1 + 2 × sen x × cos x = 1 + 2 × 12/25 = 49/25. A raiz dá ±7/5; como as duas parcelas são negativas, a soma é −7/5.",
    "erradas": {
-    "B": "B sai dos sinais do 2º quadrante (seno positivo, cosseno negativo): 3/5 − 4/5 = −1/5. Mas aí a tangente seria negativa, e o enunciado diz 3/4.",
-    "C": "C sai dos sinais do 4º quadrante (seno negativo, cosseno positivo): −3/5 + 4/5 = 1/5. Também daria tangente negativa, contra os 3/4 do enunciado.",
-    "D": "D sai de ignorar o quadrante e usar os sinais do 1º: 3/5 + 4/5 = 7/5. A tangente bate, mas x está entre π e 3π/2, onde seno e cosseno são negativos."
+    "B": "Sai dos sinais do 2º quadrante (seno positivo, cosseno negativo): 3/5 − 4/5 = −1/5. Mas aí a tangente seria negativa, e o enunciado diz 3/4.",
+    "C": "Sai dos sinais do 4º quadrante (seno negativo, cosseno positivo): −3/5 + 4/5 = 1/5. Também daria tangente negativa, contra os 3/4 do enunciado.",
+    "D": "Sai de ignorar o quadrante e usar os sinais do 1º: 3/5 + 4/5 = 7/5. A tangente bate, mas x está entre π e 3π/2, onde seno e cosseno são negativos."
    },
-   "armadilha": "Tangente positiva acontece no 1º e no 3º quadrante; quem não olha o intervalo π < x < 3π/2 usa os sinais do 1º e marca 7/5.",
+   "armadilha": "Tangente positiva acontece no 1º e no 3º quadrantes; quem não olha o intervalo π < x < 3π/2 usa os sinais do 1º e marca 7/5 (alternativa D).",
    "alerta": "",
    "essencial": {
     "pede": "sen(x) + cos(x), sabendo tg(x) = 3/4 e x no 3º quadrante.",
@@ -605,20 +601,16 @@
   ],
   "quadro": [
    {
-    "linha": "tg(x) = 3/4 → catetos 3 e 4",
-    "nota": "triângulo de referência"
-   },
-   {
-    "linha": "hipotenusa = √(9 + 16) = 5",
+    "linha": "hipotenusa = 5",
     "nota": "Pitágoras"
    },
    {
-    "linha": "sen(x) = −3/5 | cos(x) = −4/5",
-    "nota": "3º quadrante: os dois negativos"
+    "linha": "sen(x) = −3/5",
+    "nota": "3º quadrante: negativo"
    },
    {
-    "linha": "sen(x) + cos(x) = −3/5 − 4/5",
-    "nota": "mesmo denominador"
+    "linha": "cos(x) = −4/5",
+    "nota": "3º quadrante: negativo"
    },
    {
     "linha": "sen(x) + cos(x) = −7/5",
@@ -635,6 +627,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

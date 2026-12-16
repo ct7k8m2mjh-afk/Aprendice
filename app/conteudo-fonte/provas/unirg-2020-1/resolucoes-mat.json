@@ -212,37 +212,36 @@
    "passos": [
     {
      "faz": "Ache o lado do quadrado cinza",
-     "conta": "lado cinza = a − b → área cinza = (a − b)²",
+     "conta": "lado cinza = a − b | área cinza = (a − b)²",
      "porque": "Na horizontal, o lado a perde a faixa b da direita; na vertical, perde a faixa b de baixo. Os dois lados do cinza medem a − b.",
      "tipo": "localizar"
     },
     {
      "faz": "Tire as duas faixas do quadrado grande",
-     "conta": "a² − a·b − a·b → a² − 2ab",
+     "conta": "a² − a × b − a × b → a² − 2ab",
      "porque": "Cada faixa branca inteira é um retângulo de a por b. A faixa da direita e a de baixo, juntas, valem 2ab.",
      "tipo": "calcular"
     },
     {
      "faz": "Devolva o canto tirado duas vezes",
-     "conta": "a² − 2ab + b² → (a − b)² = a² + b² − 2ab",
+     "conta": "área cinza = a² − 2ab + b² | (a − b)² = a² + b² − 2ab",
      "porque": "O quadradinho b por b do canto pertence às duas faixas, então foi descontado duas vezes. Somando b² uma vez, sobra exatamente o cinza.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue a expressão à alternativa",
-     "conta": "(a − b)² = a² + b² − 2ab → alternativa C",
-     "porque": "É a única alternativa que escreve a área do quadrado cinza, (a − b)², a partir das medidas do quadrado grande.",
+     "porque": "É a única alternativa que escreve a área do quadrado cinza, (a − b)², a partir das medidas do quadrado grande: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — (a − b)² = a² + b² − 2ab",
    "checagem": "Teste com números: a = 5 e b = 2. O cinza tem lado 3 e área 9. Pela expressão, 25 + 4 − 20 = 9. Fecha. Na alternativa A, 9 + 20 = 29, que não é 25.",
    "erradas": {
-    "A": "A não confere: com a = 5 e b = 2, (a − b)² + 2ab = 9 + 20 = 29, e não 25. Somar as duas faixas inteiras conta o canto b² duas vezes.",
-    "B": "B não confere: com a = 5 e b = 2, (a − b)² − 2ab = 9 − 20 = −11, e não 25. Uma área não pode ser negativa.",
-    "D": "D é uma identidade verdadeira, mas fala de (a + b)², um quadrado de lado a + b que não aparece na figura. A pergunta é a área do quadrado cinza, de lado a − b."
+    "A": "Montar o quadrado grande como o cinza mais as duas faixas de a por b: as faixas se sobrepõem no canto b por b e, somadas, contam esse canto duas vezes. Com a = 5 e b = 2: (a − b)² + 2ab = 9 + 20 = 29, e não a² = 25.",
+    "B": "(a − b)² − 2ab não confere: com a = 5 e b = 2, dá 9 − 20 = −11, e não a² = 25. Uma área não pode ser negativa.",
+    "D": "(a + b)² = a² + b² + 2ab é uma identidade verdadeira, mas fala de um quadrado de lado a + b, que não aparece na figura. A pergunta é a área do quadrado cinza, de lado a − b."
    },
-   "armadilha": "Tirar as duas faixas de a por b e esquecer que o cantinho b² foi descontado duas vezes.",
+   "armadilha": "Somar o cinza e as duas faixas de a por b como se completassem o quadrado grande e marcar a² = (a − b)² + 2ab (alternativa A): as faixas se sobrepõem no canto b por b, que fica contado duas vezes.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão que dá a área do quadrado cinza, de lado a − b.",
@@ -262,16 +261,16 @@
     "nota": "o lado a perde a faixa b"
    },
    {
-    "linha": "a² − ab − ab = a² − 2ab",
+    "linha": "a² − 2ab",
     "nota": "tira as duas faixas (o canto b² sai duas vezes)"
    },
    {
     "linha": "área cinza = a² − 2ab + b²",
-    "nota": "devolve o canto b² tirado duas vezes"
+    "nota": "devolve o canto b²"
    },
    {
     "linha": "(a − b)² = a² + b² − 2ab",
-    "nota": "alternativa C"
+    "nota": "área do quadrado cinza"
    }
   ],
   "visual": null,
@@ -284,7 +283,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5b51829b": {
   "n": "15",
@@ -317,25 +319,19 @@
     },
     {
      "faz": "Multiplique as opções",
-     "conta": "1 × 3 × 3 × 100 → 900",
-     "porque": "Cada bloco é escolhido de forma independente dos outros, então as opções se multiplicam.",
+     "conta": "1 × 3 × 3 × 100 → 9 × 100 → 900",
+     "porque": "Cada bloco é escolhido de forma independente dos outros, então as opções se multiplicam. São 900 códigos, alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "900 códigos → alternativa D",
-     "porque": "É a quantidade de códigos possíveis para os ônibus comprados em 2019.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 900 códigos",
    "checagem": "Pense em blocos de 100: cada par (motor, eixos) gera os números de ônibus 00 a 99, ou seja, 100 códigos. Há 3 × 3 = 9 pares (motor, eixos), então 9 blocos de 100 = 900.",
    "erradas": {
     "A": "100 sai de contar só os dois últimos algarismos (00 a 99), esquecendo os 3 motores e as 3 quantidades de eixos.",
-    "B": "240 não confere: o total é 3 (motor) × 3 (eixos) × números, sempre múltiplo de 9, e 240 ÷ 9 ≈ 26,7 não é inteiro.",
+    "B": "240 não confere: o total é 3 (motor) × 3 (eixos) × números, sempre múltiplo de 9, e 240 não é (2 + 4 + 0 = 6, que não é múltiplo de 9).",
     "C": "729 sai de usar só os algarismos de 1 a 9 nos dois últimos: 3 × 3 × 9 × 9 = 729. O número do ônibus aceita o zero (o exemplo traz 01), então são 100 opções."
    },
-   "armadilha": "Os dois últimos algarismos vão de 00 a 99 e aceitam o zero: são 100 opções, não 81.",
+   "armadilha": "Tirar o zero dos dois últimos algarismos (1 a 9 em cada) dá 3 × 3 × 9 × 9 = 729, a alternativa C; o número do ônibus vai de 00 a 99 (o exemplo traz 01): 100 opções.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos códigos existem para os ônibus comprados em 2019.",
@@ -355,11 +351,11 @@
     "nota": "ano fixo, motor, eixos, número 00 a 99"
    },
    {
-    "linha": "= 9 × 100",
+    "linha": "9 × 100",
     "nota": "3 × 3 = 9 pares de motor e eixos"
    },
    {
-    "linha": "= 900",
+    "linha": "900",
     "nota": "códigos para 2019"
    }
   ],
@@ -373,7 +369,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P91aa3d1f": {
   "n": "13",
@@ -414,31 +413,30 @@
     },
     {
      "faz": "Ordene do menor para o maior",
-     "conta": "5,5 ; 132,5 ; 499 ; 712,5 ; 2 500 ; 3 700 ; 5 280 ; 17 100 ; 18 000",
-     "porque": "Sem ordenar, o valor do meio da lista não tem significado: a figura não está em ordem de consumo.",
+     "conta": "5,5 | 132,5 | 499 | 712,5 | 2 500 | 3 700 | 5 280 | 17 100 | 18 000",
+     "porque": "A mediana é o valor do meio dos dados em ordem crescente; a figura não está em ordem de consumo, então ordene antes.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a posição central",
-     "conta": "n = 9 → (9 + 1)/2 = 5 → 5º termo = 2 500 L",
-     "porque": "Com nove dados há quatro abaixo e quatro acima do 5º termo, que é a mediana.",
+     "conta": "(9 + 1)/2 = 5",
+     "porque": "Com 9 dados (número ímpar), a mediana é o termo da posição (n + 1)/2 no rol (lista em ordem crescente), em que n é a quantidade de dados: o 5.º, 2 500 L, com quatro valores abaixo e quatro acima.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o valor ao alimento",
-     "conta": "2 500 L → arroz (1 kg) → alternativa A",
-     "porque": "A pergunta é em qual produção a mediana está, então a resposta é o alimento, não o número.",
+     "porque": "2 500 L é o gasto do arroz (1 kg). A pergunta é em qual produção está a mediana: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — arroz (2 500 L por quilograma)",
    "checagem": "Conte os lados: abaixo de 2 500 L ficam cerveja, batata, banana e leite (4); acima ficam frango, queijo, carne de boi e manteiga (4). Quatro de cada lado: 2 500 L está no meio.",
    "erradas": {
-    "B": "Queijo (5 280 L) é o 7º valor do rol, não o 5º: tem seis valores abaixo e só dois acima.",
+    "B": "Sai de pegar o alimento do meio da figura: o queijo é o 5.º da esquerda para a direita. Mas a figura não está em ordem de consumo; no rol, os 5 280 L do queijo são o 7.º valor, com seis abaixo e só dois acima.",
     "C": "Manteiga (18 000 L) é o maior valor do rol, o 9º; seria o máximo, não a mediana.",
-    "D": "Carne de boi (17 100 L) é o 8º valor do rol, o 2º maior; quem marca D pega um dos maiores gastos no lugar do valor central."
+    "D": "Nenhuma carne está no meio do rol: a carne de boi (17 100 L) é o 8.º valor e a de frango (3 700 L) é o 6.º. O 5.º valor é 2 500 L, do arroz."
    },
-   "armadilha": "Pegar o alimento do meio da figura (queijo, o 5º da esquerda para a direita) sem antes ordenar os valores.",
+   "armadilha": "Pegar o alimento do meio da figura (queijo, o 5.º da esquerda para a direita) sem ordenar os valores: alternativa B. Em ordem crescente, o 5.º valor é 2 500 L, do arroz.",
    "alerta": "",
    "essencial": {
     "pede": "Em qual alimento está a mediana dos litros de água gastos.",
@@ -454,20 +452,12 @@
   ],
   "quadro": [
    {
-    "linha": "5,5 ; 2 500 ; 18 000 ; 712,5 ; 5 280 ; 132,5 ; 17 100 ; 499 ; 3 700",
-    "nota": "valores na ordem da figura"
-   },
-   {
-    "linha": "5,5 ; 132,5 ; 499 ; 712,5 ; 2 500 ; 3 700 ; 5 280 ; 17 100 ; 18 000",
+    "linha": "5,5 | 132,5 | 499 | 712,5 | 2 500 | 3 700 | 5 280 | 17 100 | 18 000",
     "nota": "rol em ordem crescente"
    },
    {
-    "linha": "(9 + 1)/2 = 5 → 5º termo = 2 500",
-    "nota": "posição central"
-   },
-   {
-    "linha": "2 500 L → arroz",
-    "nota": "mediana"
+    "linha": "(9 + 1)/2 = 5",
+    "nota": "posição central: o 5.º valor, 2 500 L"
    }
   ],
   "visual": null,
@@ -480,7 +470,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P136236fb": {
   "n": "14",
@@ -518,31 +511,31 @@
     },
     {
      "faz": "Escreva C1",
-     "conta": "C1 = 0,82·C0 + 0,06·S0",
+     "conta": "C1 = 0,82 × C0 + 0,06 × S0",
      "porque": "O centro fica com 82% dos seus e recebe 6% do subúrbio.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva S1",
-     "conta": "S1 = 0,18·C0 + 0,94·S0",
+     "conta": "S1 = 0,18 × C0 + 0,94 × S0",
      "porque": "O subúrbio recebe os 18% que saíram do centro e mantém 94% dos seus.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe para a forma matricial",
-     "conta": "(C1, S1) = (0,82  0,06 / 0,18  0,94)·(C0, S0) → alternativa B",
-     "porque": "Os coeficientes de C1 formam a 1.ª linha da matriz, e os de S1 a 2.ª.",
+     "conta": "(C1 ; S1) = (0,82  0,06 ; 0,18  0,94) × (C0 ; S0)",
+     "porque": "O ; separa as linhas de cada matriz. Matriz vezes coluna: a 1ª linha (0,82 e 0,06) vezes C0 e S0 dá C1, e a 2ª linha (0,18 e 0,94) dá S1. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — a matriz com 0,82 e 0,06 na 1.ª linha e 0,18 e 0,94 na 2.ª",
    "checagem": "Cada coluna da matriz soma 1: 0,82 + 0,18 = 1 e 0,06 + 0,94 = 1. Ninguém some nem aparece: todo morador do centro e do subúrbio está em algum lugar depois de um ano.",
    "erradas": {
-    "A": "A não confere: usa 0,08 e 0,92 na coluna do subúrbio, mas saem 6% dele, então ficam 0,94 e chegam ao centro 0,06.",
-    "C": "C não confere: a 1.ª coluna soma 1,80 + 1,06 = 2,86, o que criaria moradores; quem fica no centro é 1 − 0,18 = 0,82.",
-    "D": "D não confere: a 1.ª coluna soma 1,80 + 1,06 = 2,86 e a 2.ª usa 0,08 e 0,92; as taxas certas são 0,82, 0,18, 0,06 e 0,94."
+    "A": "A coluna do centro (0,82 e 0,18) está certa, mas a do subúrbio usa 0,08 e 0,92, como se saíssem 8%; saem 6%, então chegam ao centro 0,06 e ficam 0,94.",
+    "C": "A 1ª coluna soma 1,80 + 1,06 = 2,86: o centro mandaria quase 3 vezes os moradores que tem. Quem fica no centro é 1 − 0,18 = 0,82, e quem vai ao subúrbio é 0,18.",
+    "D": "A 1ª coluna soma 1,80 + 1,06 = 2,86 e a 2ª usa 0,08 e 0,92; as taxas certas são 0,82 e 0,18 na coluna do centro e 0,06 e 0,94 na do subúrbio."
    },
-   "armadilha": "Pôr na matriz a taxa de quem sai no lugar de quem fica: no centro ficam 0,82, não 0,18.",
+   "armadilha": "Conferir só a coluna do centro, 0,82 e 0,18, que é igual nas alternativas A e B, e marcar a alternativa A: na coluna do subúrbio ela usa 0,08 e 0,92, mas saem 6% do subúrbio, então vão 0,06 ao centro e ficam 0,94.",
    "alerta": "",
    "essencial": {
     "pede": "A equação matricial que dá C1 e S1 depois de um ano.",
@@ -558,20 +551,20 @@
   ],
   "quadro": [
    {
-    "linha": "1 − 0,18 = 0,82 | 1 − 0,06 = 0,94",
+    "linha": "centro: 100% − 18% = 82% → 0,82 | subúrbio: 100% − 6% = 94% → 0,94",
     "nota": "quem fica em cada região"
    },
    {
-    "linha": "C1 = 0,82·C0 + 0,06·S0",
+    "linha": "C1 = 0,82 × C0 + 0,06 × S0",
     "nota": "fica no centro + chega do subúrbio"
    },
    {
-    "linha": "S1 = 0,18·C0 + 0,94·S0",
+    "linha": "S1 = 0,18 × C0 + 0,94 × S0",
     "nota": "chega do centro + fica no subúrbio"
    },
    {
-    "linha": "(0,82  0,06 / 0,18  0,94)",
-    "nota": "coeficientes em linhas: alternativa B"
+    "linha": "(C1 ; S1) = (0,82  0,06 ; 0,18  0,94) × (C0 ; S0)",
+    "nota": "coeficientes em linhas"
    }
   ],
   "visual": null,
@@ -584,6 +577,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -30,44 +30,38 @@
    "passos": [
     {
      "faz": "Decida o valor de a × b e da soma",
-     "conta": "55 = 5 × 11 → a × b = 5 e c + d + e = 11",
-     "porque": "A soma de três algarismos distintos fica entre 3 e 24, então não pode ser 1 nem 55; a soma 5 exigiria a × b = 11, e 11 não é produto de dois algarismos; a × b = 55 também não é; a × b = 1 exigiria a = b = 1.",
+     "conta": "55 = 5 × 11 | a × b = 5 | c + d + e = 11",
+     "porque": "A condição da senha a b c d e é a × b × (c + d + e) = 55, e 55 só se escreve como 1 × 55 ou 5 × 11. A soma de três algarismos distintos fica entre 0 + 1 + 2 = 3 e 9 + 8 + 7 = 24, então não é 1 nem 55. Se fosse 5, a × b seria 11, que não é produto de dois algarismos. Sobram a × b = 5 e soma 11.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conte as escolhas de a e b",
-     "conta": "a × b = 5 → (1, 5) ou (5, 1) → 2 opções",
-     "porque": "5 é primo, então só 1 × 5 serve, nas duas ordens.",
+     "conta": "(a, b) = (1, 5) ou (5, 1)",
+     "porque": "5 é primo (só se divide por 1 e por 5), então só 1 × 5 serve, nas duas ordens: 2 opções.",
      "tipo": "calcular"
     },
     {
      "faz": "Liste os conjuntos de soma 11 sem 1 e 5",
-     "conta": "{0, 2, 9} | {0, 3, 8} | {0, 4, 7} | {2, 3, 6} → 4 conjuntos",
-     "porque": "Os algarismos 1 e 5 já foram usados e a senha tem algarismos distintos.",
+     "conta": "{0, 2, 9} | {0, 3, 8} | {0, 4, 7} | {2, 3, 6}",
+     "porque": "O 1 e o 5 já foram usados e a senha não repete algarismo. Com o 0, faltam dois de soma 11: 2 + 9, 3 + 8, 4 + 7 (6 + 5 usa o 5). Sem o 0, o menor é 2 e faltam dois de soma 9: só 3 + 6 (4 + 5 usa o 5); começando em 3, faltaria 4 + 4, repetido. São 4 conjuntos.",
      "tipo": "localizar"
     },
     {
      "faz": "Ordene e multiplique",
-     "conta": "4 × 3! → 4 × 6 = 24 ternas | 2 × 24 → 48",
-     "porque": "Cada conjunto pode ser colocado em c, d, e de 3! = 6 modos, e cada terna combina com as 2 escolhas de a e b.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o total à alternativa",
-     "conta": "48 senhas → alternativa A",
-     "porque": "O número máximo de senhas é a contagem completa dos casos.",
+     "conta": "4 × 3! = 4 × 6 = 24 | 2 × 24 = 48",
+     "porque": "Cada conjunto vai para c, d, e em 3! = 3 × 2 × 1 = 6 ordens (fatorial de 3): 24 ternas. Cada terna combina com as 2 escolhas de a e b: 48 senhas, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 48 senhas",
    "checagem": "Ordem de grandeza: mesmo sem a condição da soma, com a × b = 5 haveria no máximo 2 × 8 × 7 × 6 = 672 senhas; C, D e E passam desse teto. Um exemplo confere: 1 5 0 2 9 dá 1 × 5 × (0 + 2 + 9) = 55.",
    "erradas": {
-    "B": "60 não confere: exigiria 5 conjuntos de três algarismos de soma 11 sem o 1 e o 5 (5 × 6 × 2 = 60), mas há só 4.",
+    "B": "60 não confere: exigiria 5 conjuntos de soma 11 sem o 1 e o 5 (5 × 3! × 2 = 60), mas há só 4. Esquecer de tirar o 5 também não chega a 60: entram {0, 5, 6} e {2, 4, 5}, 6 conjuntos, 72 senhas.",
     "C": "1 512 não confere: com a × b = 5 obrigatório, o total não passa de 2 × 8 × 7 × 6 = 672 senhas.",
     "D": "1 890 não confere: passa do teto de 2 × 8 × 7 × 6 = 672 senhas possíveis com a × b = 5.",
     "E": "2 592 não confere: passa do teto de 2 × 8 × 7 × 6 = 672 senhas possíveis com a × b = 5."
    },
-   "armadilha": "Esquecer que c, d e e não podem repetir os algarismos 1 e 5 usados em a e b, nem um ao outro.",
+   "armadilha": "Esquecer de tirar o 1 e o 5 da lista de c, d, e: aparecem 9 conjuntos de soma 11 e a conta passa de 48 (2 × 9 × 3! = 108). Só valem os 4 conjuntos sem 1 e 5.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas senhas de 5 algarismos distintos satisfazem a × b × (c + d + e) = 55.",
@@ -83,20 +77,12 @@
   ],
   "quadro": [
    {
-    "linha": "a × b × (c + d + e) = 55",
-    "nota": "condição da senha"
+    "linha": "55 = 5 × 11 | a × b = 5 | c + d + e = 11",
+    "nota": "condição a × b × (c + d + e) = 55"
    },
    {
-    "linha": "a × b = 5 ; c + d + e = 11",
-    "nota": "55 = 5 × 11"
-   },
-   {
-    "linha": "4 conjuntos × 3! = 24",
-    "nota": "ternas sem 1 e 5"
-   },
-   {
-    "linha": "2 × 24 = 48",
-    "nota": "casos de a e b"
+    "linha": "4 × 3! = 4 × 6 = 24 | 2 × 24 = 48",
+    "nota": "ternas e casos de a e b"
    }
   ],
   "visual": null,
@@ -109,7 +95,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7d8ba75e": {
   "n": "16",
@@ -262,43 +251,37 @@
     {
      "faz": "Ache C",
      "conta": "y = x e y = −2 → C = (−2, −2)",
-     "porque": "C pertence à bissetriz e à reta y = −2. Ele está no 3º quadrante.",
+     "porque": "A bissetriz dos quadrantes ímpares (1º e 3º) é a reta y = x: cada ponto dela tem y igual a x. C está nela e na reta y = −2, então x = y = −2; fica no 3º quadrante.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache A",
-     "conta": "A = (a, a): |a|√2 = 5√2 → a = 5 ou a = −5 → A = (5, 5)",
-     "porque": "A e C estão em quadrantes distintos; (−5, −5) ficaria no 3º, como C. Então A está no 1º.",
+     "conta": "√(a² + a²) = 5√2 → |a|√2 = 5√2 → a = 5 ou a = −5",
+     "porque": "A está na bissetriz: A = (a, a). Sua distância à origem é √(a² + a²) (Pitágoras, com catetos |a| e |a|) = |a|√2. A e C estão em quadrantes distintos; (−5, −5) ficaria no 3º, como C. Então A = (5, 5).",
      "tipo": "calcular"
     },
     {
      "faz": "Ache B",
      "conta": "B em y = −2, com AB vertical → B = (5, −2)",
-     "porque": "O ângulo reto está em B; como BC é horizontal (os dois estão em y = −2), AB tem de ser vertical, com a mesma abscissa de A.",
+     "porque": "O ângulo reto está em B, porque AC é a hipotenusa; como BC é horizontal (os dois estão em y = −2), AB tem de ser vertical, com o mesmo x de A.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule os catetos e a área",
-     "conta": "AB = 5 − (−2) = 7 | BC = 5 − (−2) = 7 → área = (7 · 7)/2 = 49/2 = 24,5",
-     "porque": "Catetos vertical e horizontal se medem pela diferença das coordenadas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "24,5 cm² → alternativa B",
-     "porque": "A área do triângulo ABC é 24,5 centímetros quadrados.",
+     "conta": "AB = 5 − (−2) = 7 | BC = 5 − (−2) = 7 | área = (7 × 7)/2 = 49/2 = 24,5",
+     "porque": "AB é vertical: diferença dos y de A(5, 5) e B(5, −2). BC é horizontal: diferença dos x de B(5, −2) e C(−2, −2). Área do triângulo retângulo = cateto × cateto/2 (metade do retângulo). A área é 24,5 cm², alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 24,5 cm².",
    "checagem": "Pitágoras: AC vai de (−2, −2) a (5, 5), AC = 7√2, e 7² + 7² = 98 = (7√2)². O triângulo é retângulo isósceles, de área (7 · 7)/2 = 24,5.",
    "erradas": {
-    "A": "12,5 sai de medir os catetos até os eixos, (5 · 5)/2 = 12,5, em vez de até a reta y = −2 e até x = −2, onde estão B e C.",
-    "C": "25,0 sai de 5 · 5 = 25: catetos medidos até os eixos e sem dividir por 2.",
-    "D": "10√2 não confere: os catetos são inteiros, AB = BC = 7, e a área (7 · 7)/2 = 24,5 não tem raiz.",
+    "A": "12,5 sai de medir os catetos até os eixos, (5 × 5)/2 = 12,5, em vez de até a reta y = −2 e até x = −2, onde estão B e C.",
+    "C": "25,0 sai de 5 × 5 = 25: catetos medidos até os eixos e sem dividir por 2.",
+    "D": "10√2 não confere: os catetos são inteiros, AB = BC = 7, e a área (7 × 7)/2 = 24,5 não tem raiz.",
     "E": "49√2 sai de multiplicar o cateto AB = 7 pela hipotenusa AC = 7√2; área é cateto vezes cateto, dividido por 2."
    },
-   "armadilha": "Os catetos vão até a reta y = −2 e até x = −2, não até os eixos: medem 7, não 5.",
+   "armadilha": "Os catetos vão até a reta y = −2 e até x = −2, não até os eixos: medem 7, não 5; com 5 cai-se em 12,5, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo retângulo ABC, com hipotenusa AC sobre y = x e B, C em y = −2.",
@@ -318,19 +301,11 @@
     "nota": "interseção das retas"
    },
    {
-    "linha": "|a|√2 = 5√2 → A = (5, 5)",
+    "linha": "√(a² + a²) = 5√2 → |a|√2 = 5√2 → a = 5 ou a = −5",
     "nota": "A no 1º quadrante"
    },
    {
-    "linha": "B = (5, −2)",
-    "nota": "ângulo reto em B"
-   },
-   {
-    "linha": "AB = 7 | BC = 7",
-    "nota": "diferenças das coordenadas"
-   },
-   {
-    "linha": "área = (7 · 7)/2 = 24,5",
+    "linha": "AB = 5 − (−2) = 7 | BC = 5 − (−2) = 7 | área = (7 × 7)/2 = 49/2 = 24,5",
     "nota": "metade do produto dos catetos"
    }
   ],
@@ -344,7 +319,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3af453bc": {
   "n": "20",
@@ -379,38 +357,32 @@
     },
     {
      "faz": "Conte os pares possíveis",
-     "conta": "C(25, 2) = (25 · 24)/2 = 300",
-     "porque": "As duas peças são iguais, então só importa o par de casas ocupadas.",
+     "conta": "C(25, 2) = (25 × 24)/2 = 300",
+     "porque": "As duas peças são iguais, então só importa o par de casas ocupadas: C(25, 2), o número de modos de escolher 2 casas entre 25. Divide-se por 2 porque a casa 1 com a casa 2 é o mesmo par que a casa 2 com a casa 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os pares de mesma cor",
-     "conta": "C(13, 2) + C(12, 2) = (13 · 12)/2 + (12 · 11)/2 = 78 + 66 = 144",
+     "conta": "C(13, 2) + C(12, 2) = (13 × 12)/2 + (12 × 11)/2 = 78 + 66 = 144",
      "porque": "Duas escuras ou duas claras: dois casos que não se sobrepõem, por isso somam.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
      "conta": "144/300 = 12/25",
-     "porque": "Favoráveis sobre possíveis; dividindo por 12, fica 12/25.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "12/25 → alternativa D",
-     "porque": "É a probabilidade de as duas peças ficarem em casas da mesma cor.",
+     "porque": "Todos os pares têm a mesma chance: favoráveis sobre possíveis; dividindo por 12, fica 12/25, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 12/25",
    "checagem": "Pelo complementar: cores diferentes são 13 · 12 = 156 pares, e 156/300 = 13/25. Somando, 12/25 + 13/25 = 1. Fecha.",
    "erradas": {
-    "A": "288/625 sai de contar os favoráveis com ordem (13 · 12 + 12 · 11 = 288) mas dividir por 25 · 25 = 625, como se as duas peças pudessem cair na mesma casa.",
-    "B": "23/48 sai de dar chance 1/2 a cada cor para a primeira peça: (1/2) · (12/24) + (1/2) · (11/24) = 23/48. Mas 13 das 25 casas são escuras, não metade.",
-    "C": "13/25 é a probabilidade de cores DIFERENTES: 13 · 12 = 156 pares, e 156/300 = 13/25.",
-    "E": "1/4 não confere: só os pares de duas escuras já dão 78/300 = 0,26, mais que 1/4."
+    "A": "288/625 sai de contar os favoráveis com ordem (13 × 12 + 12 × 11 = 288) mas dividir por 25 × 25 = 625, como se as duas peças pudessem cair na mesma casa.",
+    "B": "23/48 sai de dar chance 1/2 a cada cor para a primeira peça: (1/2) × (12/24) + (1/2) × (11/24) = 23/48. Mas 13 das 25 casas são escuras, não metade.",
+    "C": "13/25 é a probabilidade de cores DIFERENTES: 13 × 12 = 156 pares, e 156/300 = 13/25.",
+    "E": "1/4 não confere: o engano mais perto é supor metade das casas de cada cor e calcular só a chance de as duas serem escuras, 1/2 × 1/2 = 1/4. Teste: só os pares de duas escuras já dão 78/300 = 0,26, mais que 1/4."
    },
-   "armadilha": "Supor metade das casas de cada cor: no 5 × 5 há 13 escuras e 12 claras.",
+   "armadilha": "Supor metade das casas de cada cor dá (1/2) × (12/24) + (1/2) × (11/24) = 23/48, alternativa B. No 5 × 5 há 13 escuras e 12 claras.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de duas peças, em casas distintas sorteadas, ficarem em casas da mesma cor.",
@@ -426,15 +398,15 @@
   ],
   "quadro": [
    {
-    "linha": "13 escuras | 12 claras",
+    "linha": "linhas: 3 + 2 + 3 + 2 + 3 = 13 escuras | 25 − 13 = 12 claras",
     "nota": "contagem na figura"
    },
    {
-    "linha": "C(25, 2) = (25 · 24)/2 = 300",
+    "linha": "C(25, 2) = (25 × 24)/2 = 300",
     "nota": "pares possíveis"
    },
    {
-    "linha": "C(13, 2) + C(12, 2) = 78 + 66 = 144",
+    "linha": "C(13, 2) + C(12, 2) = (13 × 12)/2 + (12 × 11)/2 = 78 + 66 = 144",
     "nota": "pares de mesma cor"
    },
    {
@@ -452,7 +424,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0b082b6a": {
   "n": "18",
@@ -468,7 +443,7 @@
     "texto": "Toda divisão obedece a dividendo = divisor × quociente + resto. Com isso você tem p(x) por completo, sem precisar expandir. O resto da divisão por 2x + 1 é o valor de p na raiz de 2x + 1, que é x = −1/2.",
     "formulas": [
      "p(x) = (x² − x)(2x² + x + 1) + 3x",
-     "resto de p(x) ÷ (2x + 1) = p(−1/2)"
+     "resto da divisão de p(x) por 2x + 1 = p(−1/2)"
     ],
     "simbolos": [
      [
@@ -500,37 +475,37 @@
     {
      "faz": "Ache a raiz de 2x + 1",
      "conta": "2x + 1 = 0 → 2x = −1 → x = −1/2",
-     "porque": "O 1 passa subtraindo e o 2 passa dividindo. O resto procurado é p(−1/2).",
+     "porque": "O 1 passa subtraindo e o 2 passa dividindo. Pelo teorema do resto, o resto da divisão por 2x + 1 é o valor de p no número que zera o divisor: p(−1/2).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule cada parte em x = −1/2",
-     "conta": "x² − x = 1/4 + 1/2 = 3/4 ; 2x² + x + 1 = 1/2 − 1/2 + 1 = 1 ; 3x = −3/2",
+     "conta": "x² − x = 1/4 + 1/2 = 3/4 | 2x² + x + 1 = 1/2 − 1/2 + 1 = 1 | 3x = −3/2",
      "porque": "Calcular os fatores separados evita expandir o polinômio de grau 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte as partes",
-     "conta": "p(−1/2) = (3/4)·1 + (−3/2) = 3/4 − 6/4 = −3/4",
+     "conta": "p(−1/2) = 3/4 × 1 + (−3/2) = 3/4 − 6/4 = −3/4",
      "porque": "Escrevendo 3/2 como 6/4, as frações ficam com o mesmo denominador.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque o resto",
-     "conta": "resto = −3/4 → alternativa B",
-     "porque": "O resto de uma divisão por polinômio de grau 1 é um número, aqui −3/4.",
+     "conta": "",
+     "porque": "O resto da divisão por um polinômio de grau 1 é um número, aqui −3/4: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — −3/4",
    "checagem": "Expanda p(x) = 2x⁴ − x³ + 2x e divida por 2x + 1: o quociente é x³ − x² + x/2 + 3/4 e o resto é −3/4. Fecha.",
    "erradas": {
-    "A": "A não confere: p(−1/2) = 3/4 − 3/2 = −3/4, e não −1/2.",
-    "C": "C não confere: p(−1/2) = 3/4 − 3/2 = −3/4; o resultado é negativo, e não 1/2.",
-    "D": "D sai de esquecer o resto 3x da primeira divisão: (x² − x)(2x² + x + 1) em x = −1/2 dá 3/4 · 1 = 3/4.",
-    "E": "E sai de substituir x = 1/2 em vez de −1/2: p(1/2) = 2/16 − 1/8 + 1 = 1."
+    "A": "−1/2 é a raiz de 2x + 1, o ponto onde se calcula p, e não o resto: p(−1/2) = 3/4 × 1 + (−3/2) = −3/4.",
+    "C": "O resto é p(−1/2) = 3/4 × 1 + (−3/2) = 3/4 − 6/4 = −3/4, negativo, e não 1/2.",
+    "D": "3/4 sai de esquecer o resto 3x ao montar p(x): (x² − x)(2x² + x + 1) em x = −1/2 dá 3/4 × 1 = 3/4. Somando 3 × (−1/2) = −3/2, fica 3/4 − 3/2 = −3/4.",
+    "E": "1 sai de usar x = 1/2, com o sinal da raiz trocado: p(1/2) = (1/4 − 1/2) × (1/2 + 1/2 + 1) + 3/2 = −1/2 + 3/2 = 1. A raiz de 2x + 1 é −1/2."
    },
-   "armadilha": "A raiz de 2x + 1 é −1/2, e o resto 3x da primeira divisão faz parte de p(x).",
+   "armadilha": "Esquecer o resto 3x ao montar p(x): sobra (x² − x)(2x² + x + 1), que em x = −1/2 dá 3/4 × 1 = 3/4, alternativa D. Com o resto, p(−1/2) = 3/4 − 3/2 = −3/4.",
    "alerta": "",
    "essencial": {
     "pede": "O resto da divisão de p(x) por 2x + 1, sabendo divisor, quociente e resto de outra divisão.",
@@ -550,15 +525,11 @@
     "nota": "dividendo = divisor × quociente + resto"
    },
    {
-    "linha": "2x + 1 = 0 → x = −1/2",
+    "linha": "x = −1/2",
     "nota": "raiz do novo divisor"
    },
    {
-    "linha": "p(−1/2) = (3/4)·1 + (−3/2)",
-    "nota": "substituir em cada parte"
-   },
-   {
-    "linha": "3/4 − 6/4 = −3/4",
+    "linha": "p(−1/2) = 3/4 × 1 + (−3/2) = 3/4 − 6/4 = −3/4",
     "nota": "mesmo denominador"
    }
   ],
@@ -572,6 +543,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

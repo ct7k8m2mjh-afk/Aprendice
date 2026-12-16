@@ -497,6 +497,10 @@ button.pm:hover { background: var(--folha2); }
 .gq.ok { background: var(--certo-bg); border-color: color-mix(in srgb, var(--certo) 40%, transparent); } .gq.ok b { color: var(--certo); }
 .gq.err { background: var(--errado-bg); border-color: color-mix(in srgb, var(--errado) 40%, transparent); } .gq.err b { color: var(--errado); }
 .gq.sel { box-shadow: inset 0 0 0 2px var(--tinta); }
+/* questão anulada (pela banca ou pelo Aprendice; dono, 16/12/2026): só ocupa o lugar dela na folha e no gabarito, com
+   "Anulada" no lugar do número; não abre */
+.fr-q.fr-anul, .gq.gq-anul { border-style: dashed; background: transparent; cursor: default; }
+.fr-anul-t { font-size: 10.5px; line-height: 1.1; color: var(--fraco); letter-spacing: .01em; }
 @media (max-width: 640px) { .gabarito-grade { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; } .gabarito-grade .gq { height: 50px; } }
 
 /* ===================== desempenho ===================== */
@@ -850,3 +854,228 @@ kbd { font: 600 12.5px var(--fonte); border: 1px solid var(--borda2); border-bot
   .rg-pop { left: 0; width: 320px; }
 }
 .busca-item[class*=' m-'] .mini-ic:not(.mini-ponto) { color: var(--t-texto); } /* matérias na busca: ícone do menu na cor da matéria (varredura de 05/12/2026) */
+
+/* ===== Flashcards na página da matéria (pedido do dono, 12/12/2026; aprovado em 13/12): botão grande no lugar da barra de
+   atalhos, com o título no estilo de título de tela. Prévias dos cartões da matéria passam dentro do botão (só transform e
+   opacidade; pausa com o ponteiro ou o foco em cima; parado para quem pede menos movimento) ===== */
+.mat-grandes { display: grid; grid-template-columns: minmax(0, 1fr); }
+.grande-item { display: flex; align-items: stretch; gap: 24px; padding: 26px 28px; min-height: 272px; border-radius: var(--r-dest); background: var(--folha);
+  border: 1px solid var(--cartao-borda); box-shadow: var(--sombra-cartao); color: var(--tinta); text-decoration: none; transition: transform .2s var(--curva), border-color .2s var(--curva); }
+.grande-txt { flex: 1 0 212px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.grande-tit { font: 800 32px/1.15 var(--titulo); letter-spacing: -0.022em; word-spacing: .04em; white-space: nowrap; } /* título de tela, como o do Treino geral */
+.grande-p { margin-top: 8px; font-size: 17px; line-height: 1.55; color: var(--lapis); }
+.grande-pe { margin-top: auto; padding-top: 16px; display: flex; align-items: center; gap: 12px; }
+.grande-seta { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: var(--ink); transition: transform .4s var(--curva); }
+[data-theme='light'] .m-fs .grande-seta { box-shadow: inset 0 0 0 1px var(--t); } /* amarelo no claro leva contorno, como a barra (DESIGN.md) */
+.grande-seta .ic { width: 20px; height: 20px; }
+.grande-num { font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+@media (hover: hover) { .grande-item:hover { border-color: var(--borda2); transform: translateY(-1px); } .grande-item:hover .grande-seta { transform: translateX(4px); } }
+.grande-palco { position: relative; border-radius: 14px; background: var(--sv); overflow: hidden; }
+/* matéria sem pergunta curta para a prévia: um desenho da pilha de cartões no lugar */
+.fp-vazio { flex: 0 0 172px; display: grid; place-items: center; }
+.grande-des { width: 96px; height: 96px; }
+.grande-des > rect, .grande-des > g { stroke: var(--t-texto); } /* traço legível também no escuro */
+/* o baralho de prévias, centrado no palco: o cartão da frente sai para a esquerda e os de trás avançam um lugar */
+.fp-palco { flex: 0 1 420px; min-width: 0; min-height: 220px; --fw: min(320px, calc(100% - 72px)); }
+.fp-cartao { position: absolute; top: 20px; left: calc((100% - var(--fw) - 40px) / 2 + 2px); width: var(--fw); height: 164px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+  border-radius: 12px; background: var(--folha); border: 1px solid var(--borda2); box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .3);
+  transform-origin: 50% 100%; will-change: transform, opacity; animation: fp-passa 20s cubic-bezier(.4, 0, .2, 1) infinite; animation-delay: calc(var(--i) * 5s - 20s); }
+.fp-cartao:nth-child(1) { z-index: 4; }
+.fp-cartao:nth-child(2) { z-index: 3; transform: translate(14px, 6px) rotate(2deg); }
+.fp-cartao:nth-child(3) { z-index: 2; transform: translate(28px, 12px) rotate(4deg); }
+.fp-cartao:nth-child(4) { z-index: 1; opacity: 0; }
+@keyframes fp-passa {
+  0%, 21% { transform: translate(0, 0) rotate(0deg); opacity: 1; z-index: 4; }
+  21.01% { transform: translate(0, 0) rotate(0deg); opacity: 1; z-index: 5; }
+  23% { opacity: 1; }
+  25% { transform: translate(-112%, 4px) rotate(-5deg); opacity: 0; z-index: 5; }
+  25.01%, 46% { transform: translate(28px, 12px) rotate(4deg); opacity: 0; z-index: 1; }
+  50%, 71% { transform: translate(28px, 12px) rotate(4deg); opacity: 1; z-index: 2; }
+  75%, 96% { transform: translate(14px, 6px) rotate(2deg); opacity: 1; z-index: 3; }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 1; z-index: 4; }
+}
+.fp-cartao > * { animation: fp-texto 20s cubic-bezier(.4, 0, .2, 1) infinite; animation-delay: inherit; }
+.fp-cartao:nth-child(n+2) > * { opacity: 0; }
+@keyframes fp-texto { 0%, 21% { opacity: 1; } 25%, 96% { opacity: 0; } 100% { opacity: 1; } }
+@media (hover: hover) { .grande-item:hover .fp-cartao, .grande-item:hover .fp-cartao > * { animation-play-state: paused; } }
+.grande-item:focus-visible .fp-cartao, .grande-item:focus-visible .fp-cartao > * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .fp-cartao, .fp-cartao > * { animation: none !important; } }
+.fp-tema { display: flex; align-items: center; gap: 8px; font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-tema .ponto-sub { flex: none; }
+.fp-tema > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.fp-frente { flex: 1; min-height: 0; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.fp-resp { display: flex; align-items: center; gap: 7px; min-height: 28px; padding: 0 10px; border-radius: 8px; background: var(--folha2); border: 1px solid var(--linha); font-size: var(--fs-info); color: var(--fraco); }
+.fp-resp .ic { color: var(--t); flex: none; }
+@media (max-width: 1439px) { .grande-tit { font-size: 25px; } .fp-frente { font-size: 15px; } .grande-txt { flex-basis: 196px; } }
+@media (max-width: 899px) { .grande-item { padding-inline: 20px; } }
+/* celular: compacto (regra "celular poupa rolagem"); a frase sai, a seta sobe para a linha do título */
+@media (max-width: 760px) {
+  .grande-item { padding: 16px 20px; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tit seta" "num seta" "palco palco"; column-gap: 12px; row-gap: 2px; align-items: center; }
+  .grande-txt, .grande-pe { display: contents; }
+  .grande-tit { grid-area: tit; font-size: var(--fs-secao); font-weight: 700; line-height: 1.2; letter-spacing: -0.005em; word-spacing: normal; }
+  .grande-p { display: none; }
+  .grande-num { grid-area: num; font-size: var(--fs-info); font-weight: 400; color: var(--lapis); }
+  .grande-seta { grid-area: seta; width: 40px; height: 40px; }
+  .grande-seta .ic { width: 18px; height: 18px; }
+  .fp-palco { grid-area: palco; margin-top: 12px; min-height: 158px; --fw: min(340px, calc(100% - 68px)); }
+  .fp-cartao { top: 14px; height: 112px; padding: 12px 14px; gap: 6px; }
+  .fp-resp { display: none; }
+  .fp-vazio { grid-area: palco; margin-top: 12px; min-height: 120px; }
+}
+@media (max-width: 380px) { .fp-palco { min-height: 178px; } .fp-cartao { height: 132px; } .fp-frente { -webkit-line-clamp: 4; } }
+
+/* ===== "Revise seus erros" (aprovado pelo dono em 16/12/2026, "a folha com o número no fundo", opção "sumindo para baixo") ao lado do Flashcards
+   (posição aprovada pelo dono). Pedido dele: manter a folha de prova do estado sem erros e pôr o número de erros em
+   vermelho, enorme e apagado, ao lado do título, como parte do fundo do cartão. A folha (papel do caderno, --cad-papel,
+   diferente dos cartões --folha do Flashcards) mostra um erro real do aluno: o conteúdo, quando errou ou volta, a letra
+   que ele marcou riscada em vermelho com "Sua" embaixo, como na tela da questão, e os acertos que faltam para sair.
+   Com questão para hoje o bloco fica na cor da matéria (o par do botão do sistema, --c/--ink); sem nenhuma, calmo, no
+   véu da matéria. Só computador (regra de 13/12). ===== */
+.mat-grandes.em-par { grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 22px; }
+.mat-grandes.em-par > :only-child { grid-column: 1 / -1; }
+.mat-grandes.em-par .fp-cartao { top: calc((100% - 180px) / 2); } /* a pilha fica no meio quando o bloco ao lado é mais alto */
+.er-bloco { position: relative; overflow: hidden; isolation: isolate; flex-direction: column; gap: 14px; padding: 26px 22px; } /* 26 em cima e embaixo, como o Flashcards: títulos e setas na mesma linha */
+.er-cheio { background: var(--c); border-color: transparent; color: var(--ink); --er-apoio: var(--ink); --er-num-op: .22; }
+.er-calmo { background: var(--sv); border-color: color-mix(in srgb, var(--tinta) 10%, var(--sv)); box-shadow: none; cursor: default;
+  --er-apoio: var(--lapis); --er-num-op: .16; }
+.er-calmo .grande-tit { color: var(--t-texto); }
+@media (hover: hover) {
+  .er-cheio:hover { border-color: transparent; filter: brightness(1.04); }
+  .er-calmo:hover { transform: none; border-color: color-mix(in srgb, var(--tinta) 10%, var(--sv)); }
+  .er-cheio .er-folha { transition: transform 220ms var(--curva); }
+  .er-cheio:hover .er-folha { transform: translateY(-2px); }
+}
+/* o número de erros: um destaque discreto do cartão, enorme, no vermelho do erro sumindo para baixo (degradê no texto), no canto de cima ao
+   lado do título, saindo pela borda; o título ganha altura para o número aparecer, e o conteúdo passa por cima dele */
+.er-num { position: absolute; z-index: -1; top: -40px; right: 10px; font: 800 176px/1 var(--titulo); letter-spacing: -0.05em; color: transparent;
+  background: linear-gradient(180deg, var(--errado) 10%, transparent 85%); -webkit-background-clip: text; background-clip: text;
+  opacity: calc(var(--er-num-op) * 1.8); pointer-events: none; user-select: none; font-variant-numeric: lining-nums; }
+.er-num.er-num-3 { font-size: 132px; top: -28px; }
+.er-cab { display: flex; flex-direction: column; min-width: 0; min-height: 72px; }
+
+/* a folha de prova */
+.er-folha { position: relative; display: flex; flex-direction: column; padding: 12px 14px; border-radius: 8px; background: var(--cad-papel); border: 1px solid var(--cad-borda); color: var(--tinta);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 6px 14px -10px rgba(0, 0, 0, .35); }
+/* no escuro o papel ganha o véu da matéria (princípio 8) sobre o papel do caderno */
+[data-theme='dark'] .er-folha { background: color-mix(in srgb, var(--p) 12%, var(--cad-papel)); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .6); }
+[data-theme='dark'] .er-l { background: transparent; }
+/* o assunto (o conteúdo, em até 2 linhas; o nome inteiro vai na descrição para o leitor de tela) e, à direita, quando errou ou volta */
+.er-l1 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
+.er-l1-t { display: flex; align-items: baseline; gap: 7px; min-width: 0; font-size: 14.5px; line-height: 1.25; font-weight: 600; color: var(--tinta); }
+.er-l1-t > span { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.er-l1-t .ponto-sub { align-self: flex-start; margin-top: calc((1.25em - 8px) / 2); }
+.er-folha .ponto-sub, [data-theme] .er-bloco.er-cheio .er-folha .ponto-sub { background: var(--p); flex: none; }
+[data-theme='dark'] .er-bloco .er-folha .ponto-sub, [data-theme='dark'] .er-bloco.er-cheio .er-folha .ponto-sub { background: var(--t-texto); }
+.er-etq { flex: none; font-size: var(--fs-info); line-height: 1.3; font-weight: 400; color: var(--lapis); white-space: nowrap; }
+.er-linha-l { position: relative; margin-top: 14px; padding-bottom: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.er-letras { display: flex; gap: 8px; }
+.er-l { position: relative; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; flex: none; font-size: 14px; font-weight: 700; line-height: 1;
+  background: var(--cad-papel); border: 1.5px solid color-mix(in srgb, var(--tinta) 28%, var(--cad-papel)); color: var(--lapis); }
+.er-l.er-sua { background: var(--errado-bg); border-color: var(--errado); color: var(--errado); }
+.er-l.er-sua::after { content: 'Sua'; position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-size: 11.5px; line-height: 1; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--errado); }
+.er-risco { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); overflow: visible; pointer-events: none; }
+.er-risco path { fill: none; stroke: var(--errado); stroke-width: 1.75px; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .8; }
+.er-branco { position: absolute; left: 0; top: calc(100% - 13px); font-size: 11.5px; line-height: 1; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--errado); }
+/* quantos acertos espaçados a questão já tem para sair da revisão (SAIDA bolinhas); nada aqui é a resposta */
+.er-saida { position: relative; flex: none; display: flex; align-items: center; align-self: stretch; }
+.er-bolas { display: flex; gap: 4px; }
+.er-bolas i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--tinta) 55%, transparent); }
+.er-bolas i.cheia { background: var(--tinta); border-color: var(--tinta); }
+.er-saida-rot { position: absolute; right: 0; top: calc(100% + 4px); font-size: 11.5px; line-height: 1; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--lapis); white-space: nowrap; }
+.er-nova { margin-top: 2px; font-size: var(--fs-info); line-height: 1.3; color: var(--lapis); }
+/* sem erro ainda: uma folha de exemplo, a única girada */
+.er-exemplo { border: 1px dashed var(--borda2); transform: rotate(-1.5deg); box-shadow: none; margin: 4px 4px 2px; }
+[data-theme='dark'] .er-exemplo { box-shadow: none; }
+
+.er-bloco .grande-pe { padding-top: 0; min-height: 46px; margin-top: auto; }
+.er-cheio .grande-seta, [data-theme='light'] .m-fs .er-cheio .grande-seta { background: var(--ink); color: var(--c); box-shadow: none; }
+.er-total { display: flex; flex-direction: column; gap: 2px; }
+.er-total small { font-size: var(--fs-info); font-weight: 400; color: var(--er-apoio); }
+@media (max-width: 1439px) {
+  .er-letras { gap: 7px; }
+  .er-l { width: 26px; height: 26px; font-size: 13px; }
+  .er-num { font-size: 150px; top: -34px; }
+  .er-num.er-num-3 { font-size: 112px; top: -24px; }
+  .er-cab { min-height: 64px; }
+}
+
+/* a letra se risca uma vez por sessão (o estado final já está no HTML; com "reduzir movimento" nada roda) */
+.er-anima .er-l.er-sua .er-risco path { stroke-dasharray: 1; animation: er-risca 320ms var(--curva) 300ms backwards; }
+.er-anima .er-l.er-sua::after { animation: er-sua 180ms ease-out 660ms backwards; }
+.er-anima .er-saida { animation: er-aparece 150ms ease-out 760ms backwards; }
+@keyframes er-risca { from { stroke-dashoffset: 1; stroke-opacity: 0; } 10% { stroke-opacity: 1; } to { stroke-dashoffset: 0; } } /* sem o pontinho da ponta redonda antes de o traço começar */
+@keyframes er-aparece { from { opacity: 0; } }
+@keyframes er-sua { from { opacity: 0; transform: translate(-50%, -3px); } to { opacity: 1; transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .er-anima .er-risco path, .er-anima .er-l.er-sua::after, .er-anima .er-saida { animation: none !important; }
+  .er-cheio:hover .er-folha { transform: none; }
+}
+
+/* ---------- Flashcard: Foco total em cartão lima (aprovado pelo dono, 15/12/2026) ----------
+   O cartão é igual nos dois temas (lima da marca com letra em tinta, como a faixa "Continuar" dos Simulados).
+   Pergunta e correção ficam dentro dele; as notas e o "Curtiu?" ficam fora, na folha. */
+.flashcard.fcl { --fcl-tx: var(--marca); --fcl-creme: #FCFAF5; --fcl-fr: rgba(43, 39, 34, .74); --fcl-li: rgba(43, 39, 34, .24); --fcl-cx: rgba(43, 39, 34, .07);
+  max-width: 900px; margin: 0 auto; padding: 34px 0 40px; background: none; border: 0; box-shadow: none; border-radius: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.flashcard.fcl > * + * { margin-top: 0; }
+.fcl-card { width: 100%; padding: 40px 52px 42px; border-radius: 28px; background: var(--marca-lima); color: var(--fcl-tx);
+  box-shadow: 0 30px 60px -28px rgba(20, 18, 14, .55), 0 10px 22px -12px rgba(20, 18, 14, .35);
+  display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+[data-theme='dark'] .fcl-card { box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .8); }
+.fcl-card.corr { padding: 30px 44px 32px; gap: 20px; }
+.fcl-topo { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; }
+.fcl-tema { display: inline-flex; align-items: center; gap: 10px; min-width: 0; font-size: var(--fs-info); color: var(--fcl-fr); }
+.fcl-tema .ponto-sub, [data-theme='dark'] .fcl-tema .ponto-sub { flex: none; background: color-mix(in srgb, var(--c) 72%, #000); } /* subtema: ponto na cor da matéria (CLAUDE.md), também no cartão lima */
+.fcl-tema b { color: var(--fcl-tx); font-weight: 600; font-size: 15px; }
+.fcl-tipo { flex: none; font: 600 13px var(--fonte); letter-spacing: .08em; text-transform: uppercase; color: var(--fcl-fr); }
+.flashcard.fcl .fc-frente { margin: 8px 0 0; color: var(--fcl-tx); font-family: var(--fonte); font-weight: 700; font-size: 38px; line-height: 1.2; letter-spacing: -0.015em; max-width: 24ch; }
+.fcl-card.corr .fc-frente { margin: 0; font-size: 26px; max-width: none; }
+.flashcard.fcl .fcl-card.corr .fc-img { max-height: 150px; }
+.flashcard.fcl .fc-img { max-height: 260px; background: rgba(252, 250, 245, .85); border-color: var(--fcl-li); }
+.fcl-linha { width: 100%; min-height: 54px; max-height: 220px; resize: none; overflow-y: auto; border: 0; border-bottom: 2px solid var(--fcl-tx); border-radius: 0; background: transparent;
+  padding: 12px 4px; font: 400 21px/1.4 var(--fonte); color: var(--fcl-tx); }
+.fcl-linha::placeholder { color: var(--fcl-fr); }
+.fcl-linha:focus { outline: none; border-bottom-width: 3px; padding-bottom: 11px; }
+.fcl-acoes { display: flex; gap: 12px; }
+.fcl-btn { height: 52px; padding: 0 28px; border-radius: 14px; border: 0; font: 600 16px var(--fonte); background: var(--fcl-tx); color: var(--fcl-creme); cursor: pointer; }
+.fcl-btn.sec { background: transparent; color: var(--fcl-tx); box-shadow: inset 0 0 0 1.5px rgba(43, 39, 34, .5); }
+.fcl-btn:focus-visible { outline: 3px solid var(--fcl-tx); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .fcl-btn:hover { opacity: .9; } .fcl-btn.sec:hover { box-shadow: inset 0 0 0 1.5px var(--fcl-tx); opacity: 1; } }
+.flashcard.fcl .fc-corrigindo { color: var(--fcl-fr); display: flex; align-items: center; gap: 10px; }
+.fcl-ver { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 700 26px var(--titulo); color: var(--fcl-tx); }
+.fcl-ver.t-quase { color: #6E4300; } .fcl-ver.t-errado { color: #8A1F12; } .fcl-ver.t-certo { color: #1F5A0C; }
+.fcl-com { margin: -12px 0 0; font-size: 16.5px; line-height: 1.5; max-width: 60ch; color: var(--fcl-tx); }
+.fcl-falta { margin: -10px 0 0; font-size: var(--fs-texto); line-height: 1.5; color: var(--fcl-tx); }
+.fcl-falta b { font-weight: 600; }
+.fcl-duas { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; text-align: left; }
+.fcl-duas.so { grid-template-columns: minmax(0, 1fr); }
+.fcl-duas > div { padding: 14px 18px; border-radius: 14px; background: var(--fcl-cx); }
+.fcl-duas > .mod { box-shadow: inset 0 0 0 1.5px var(--fcl-tx); }
+.fcl-duas > div > span { display: block; margin-bottom: 6px; font-size: var(--fs-info); font-weight: 600; color: var(--fcl-tx); }
+.fcl-duas > .mod > span { color: var(--fcl-tx); }
+.fcl-duas > div > p { margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--fcl-tx); white-space: pre-wrap; overflow-wrap: anywhere; }
+.fcl-cuid { width: 100%; margin: 0; padding: 12px 18px; border-radius: 14px; background: var(--fcl-cx); text-align: left; font-size: var(--fs-texto); line-height: 1.5; color: var(--fcl-tx); }
+.fcl-cuid b { font-weight: 600; }
+.fcl-fonte { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-info); color: var(--fcl-fr); }
+.fcl-fonte a { color: var(--fcl-tx); text-underline-offset: 3px; }
+.fcl-fonte a:focus-visible { outline: 2px solid var(--fcl-tx); outline-offset: 2px; border-radius: 4px; }
+.fcl-dicas { display: flex; gap: 22px; margin: 0; font-size: var(--fs-info); color: var(--fraco); }
+.fcl-dicas span { display: inline-flex; align-items: center; gap: 6px; }
+.fcl-dicas kbd, .flashcard.fcl .nota kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border: 1px solid var(--linha); border-radius: 6px; font: 600 11.5px var(--fonte); color: var(--lapis); background: var(--folha); }
+/* notas fora do cartão: três pílulas, a sugerida com o selo em cima (fora do cartão lima o selo não aparece) */
+.nota-sug { display: none; }
+.flashcard.fcl .nota-sug { display: block; }
+.flashcard.fcl .notas { display: grid; grid-template-columns: repeat(3, 276px); gap: 12px; justify-content: center; }
+.flashcard.fcl .notas > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.flashcard.fcl .nota { --k: var(--errado); height: 62px; padding: 0 48px; border-radius: 999px; text-align: center; align-items: center; justify-content: center; gap: 1px; background: var(--folha); cursor: pointer; }
+.flashcard.fcl .nota.n-q { --k: var(--aviso); } .flashcard.fcl .nota.n-a { --k: var(--certo); }
+.flashcard.fcl .nota b { font-size: 17px; }
+.flashcard.fcl .nota small { white-space: nowrap; }
+.flashcard.fcl .nota kbd { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); }
+.flashcard.fcl .nota.sugerida { border-color: var(--k); box-shadow: none; }
+.flashcard.fcl .nota-sug { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); padding: 0 8px; border-radius: 20px; background: var(--folha);
+  border: 1px solid color-mix(in srgb, var(--k) 40%, transparent); font: 600 12px/18px var(--fonte); font-style: normal; color: color-mix(in srgb, var(--k) 85%, #000); }
+[data-theme='dark'] .flashcard.fcl .nota-sug { color: var(--k); }
+.flashcard.fcl .nota:focus-visible { outline: 2px solid var(--k); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .flashcard.fcl .nota:hover { border-color: var(--k); } }
+.flashcard.fcl .gosto { border-top: 0; padding-top: 0; justify-content: center; }

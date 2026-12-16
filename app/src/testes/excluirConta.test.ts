@@ -92,6 +92,19 @@ describe('excluir minha conta', () => {
     expect(localStorage.getItem(CHAVE + '.zerado.1')).toBeNull();
   });
 
+  it('modo de demonstração: o progresso e a senha guardados de outra conta ficam (revisão funcional de 15/12/2026)', async () => {
+    const outra = { ...perfil, nome: 'Bia', email: 'bia@x.com' };
+    const progBia = { ...comQ(estadoVazio()) };
+    substituiSemMarcar(comQ({ ...estadoVazio(), perfil, perfisSalvos: { 'bia@x.com': outra },
+      progressosSalvos: { 'bia@x.com': { materias: progBia.materias, simulado: null, simuladosFeitos: [], treino: {}, treinoMisto: null } },
+      senhasLocais: { 'ana@x.com': 'h-ana', 'bia@x.com': 'h-bia' } }));
+    expect(await excluirConta()).toBeNull();
+    const e = pegaEstado();
+    expect(Object.keys(e.perfisSalvos || {})).toEqual(['bia@x.com']);
+    expect(e.progressosSalvos?.['bia@x.com']?.materias.bio?.q.P1).toBeDefined();
+    expect(e.senhasLocais).toEqual({ 'bia@x.com': 'h-bia' });
+  });
+
   it('a função do servidor só apaga a conta logada e não fica aberta para visitantes', () => {
     const sql = readFileSync(resolve(__dirname, '../../../supabase/migrations/20261120230000_excluir_conta.sql'), 'utf8');
     expect(sql).toMatch(/security definer set search_path = ''/);

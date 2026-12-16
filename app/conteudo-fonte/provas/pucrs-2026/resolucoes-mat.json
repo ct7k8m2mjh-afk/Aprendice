@@ -255,13 +255,13 @@
     {
      "faz": "Calcule a área de ABC",
      "conta": "A_ABC = (α × α × sen 2θ)/2",
-     "porque": "AB = AC = α e o ângulo entre eles é o ângulo A, de 2θ.",
+     "porque": "O triângulo desenhado é o grande, de base α. Área com dois lados e o ângulo entre eles = (a × b × sen do ângulo)/2. Aqui AB = AC = α (enunciado) e o ângulo entre eles é o ângulo A, de 2θ.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a altura do triângulo desenhado",
      "conta": "tg θ = (α/2)/h → h = α/(2 tg θ)",
-     "porque": "A altura do isósceles cai no meio da base e divide o ângulo 2θ ao meio; θ fica oposto a α/2.",
+     "porque": "A altura do isósceles cai no meio da base (α/2) e divide o ângulo 2θ ao meio. No triângulo retângulo que se forma, θ fica oposto a α/2 e h é o cateto vizinho; tangente = cateto oposto/cateto adjacente.",
      "tipo": "calcular"
     },
     {
@@ -272,14 +272,14 @@
     },
     {
      "faz": "Divida e simplifique",
-     "conta": "(α² sen 2θ/2)/(α²/(4 tg θ)) = 2 sen 2θ tg θ → 4 sen θ cos θ × (sen θ)/(cos θ) → 4 sen²θ",
-     "porque": "α² cancela; troque sen 2θ por 2 sen θ cos θ e tg θ por sen θ ÷ cos θ, e o cos θ se cancela.",
+     "conta": "((α² × sen 2θ)/2)/(α²/(4 tg θ)) → 2 × sen 2θ × tg θ → 4 sen θ cos θ × (sen θ)/(cos θ) → 4 sen²θ",
+     "porque": "α² cancela; troque sen 2θ por 2 sen θ cos θ (seno do ângulo dobrado) e tg θ por (sen θ)/(cos θ), e o cos θ se cancela.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque a alternativa",
-     "conta": "razão = 4 sen²θ → alternativa D",
-     "porque": "A razão pedida é área de ABC sobre área do triângulo desenhado.",
+     "conta": "",
+     "porque": "A razão entre a área de ABC e a do triângulo desenhado é 4 sen²θ, a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -287,10 +287,10 @@
    "checagem": "Teste θ = 30°: o ângulo A vale 60° e o triângulo desenhado vira equilátero de lado α; então B e C são os próprios vértices da base, ABC é o triângulo inteiro e a razão tem de ser 1. De fato, 4 × sen²30° = 4 × 1/4 = 1.",
    "erradas": {
     "A": "2 cos(θ) não confere: com θ = 30° (caso em que ABC é o próprio triângulo) dá 2 × 0,866 ≈ 1,73, e a razão tem de ser 1.",
-    "B": "2 tg(θ) não confere: com θ = 30° dá 2 × 0,577 ≈ 1,15, e não 1.",
+    "B": "2 tg θ sai de calcular a área de ABC como (α × α)/2, como se o ângulo em A fosse reto: (α²/2)/(α²/(4 tg θ)) = 2 tg θ. O ângulo entre AB e AC é 2θ, e a área precisa do sen 2θ.",
     "C": "4 não confere: a razão depende de θ, e no caso θ = 30° vale 1. Além disso, ABC fica dentro do triângulo desenhado quando θ < 30°, e a razão não pode passar de 1 nesse caso."
    },
-   "armadilha": "A altura do triângulo grande não é α: ela sai da tangente de θ, metade do ângulo em A.",
+   "armadilha": "Calcular a área de ABC como (α × α)/2, como se o ângulo em A fosse reto, leva a 2 tg θ (alternativa B); o ângulo entre AB e AC é 2θ, e a área precisa do sen 2θ.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre a área de ABC e a área do triângulo isósceles desenhado.",
@@ -306,7 +306,7 @@
   ],
   "quadro": [
    {
-    "linha": "A_ABC = (α² sen 2θ)/2",
+    "linha": "A_ABC = (α × α × sen 2θ)/2",
     "nota": "dois lados e o ângulo"
    },
    {
@@ -315,14 +315,10 @@
    },
    {
     "linha": "A_T = α²/(4 tg θ)",
-    "nota": "base × altura ÷ 2"
+    "nota": "base × altura/2"
    },
    {
-    "linha": "2 sen 2θ tg θ = 4 sen θ cos θ × (sen θ)/(cos θ)",
-    "nota": "divisão das áreas"
-   },
-   {
-    "linha": "= 4 sen²θ",
+    "linha": "4 sen²θ",
     "nota": "cos θ se cancela"
    }
   ],
@@ -336,7 +332,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P92b356cf": {
   "n": "14",
@@ -350,8 +349,8 @@
    "antes": {
     "texto": "A água que sobe no tanque ocupa exatamente o volume da esfera: é um cilindro de água com o raio do tanque e altura igual à subida. Com o volume, sai o raio da esfera. Depois, a esfera encosta nas seis paredes do cubo, então a aresta do cubo é o diâmetro da esfera.",
     "formulas": [
-     "volume do cilindro = π·r²·h",
-     "volume da esfera = (4/3)·π·R³",
+     "volume do cilindro = π × r² × h",
+     "volume da esfera = (4/3) × π × R³",
      "esfera encostando no cubo: aresta = 2R"
     ],
     "simbolos": [
@@ -373,65 +372,65 @@
    "passos": [
     {
      "faz": "Calcule o volume de água deslocado",
-     "conta": "V = π·60²·10 → V = 36000π",
-     "porque": "O volume da esfera é o do cilindro de água que subiu: raio 60 cm (metade de 120) e altura 10 cm.",
+     "conta": "V = π × r² × h → V = π × 60² × 10 → V = π × 3 600 × 10 → V = 36 000π",
+     "porque": "A esfera, toda dentro da água, empurra para cima exatamente o seu volume de água. Essa água forma um cilindro, cujo volume é a área do círculo da base, π × r², vezes a altura h: o raio é o do tanque, 60 cm (metade dos 120 cm de diâmetro), e a altura é a subida do nível, 10 cm. 60² = 60 × 60 = 3 600.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale ao volume da esfera",
-     "conta": "(4/3)·π·R³ = 36000π → R³ = 36000·3/4 → R³ = 27000",
-     "porque": "O π se cancela; o 4/3 que multiplica R³ passa para o outro lado como 3/4.",
+     "conta": "(4/3) × π × R³ = 36 000π → R³ = (36 000 × 3)/4 → R³ = 27 000",
+     "porque": "O volume da esfera de raio R é (4/3) × π × R³, e ele é igual ao da água que subiu. O π aparece dos dois lados e se cancela; o 4/3 que multiplica R³ passa para o outro lado como 3/4.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz cúbica",
-     "conta": "R³ = 27000 → R = 30",
-     "porque": "30 × 30 × 30 = 27000, então o raio da esfera é 30 cm.",
+     "conta": "R = ∛27 000 → R = 30",
+     "porque": "A raiz cúbica (∛) é o número que, multiplicado por ele mesmo três vezes, dá 27 000. Como 27 000 = 27 × 1 000, 3 × 3 × 3 = 27 e 10 × 10 × 10 = 1 000, o raio é 3 × 10 = 30 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe do raio para a aresta",
-     "conta": "a = 2R → a = 2·30 → a = 60",
+     "conta": "a = 2R → a = 2 × 30 → a = 60",
      "porque": "A esfera encosta nas paredes opostas da caixa, então a aresta interna é o diâmetro: 60 cm.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 60",
-   "checagem": "Volta pelo caminho inverso: aresta 60 dá raio 30, e (4/3)·π·30³ = 36000π, que é π·60²·10, o volume de água que subiu. Fecha.",
+   "checagem": "Volta pelo caminho inverso: aresta 60 dá raio 30, e (4/3) × π × 30³ = 36 000π, que é π × 60² × 10, o volume de água que subiu. Fecha.",
    "erradas": {
     "A": "30 é o raio da esfera. A caixa tem de caber a esfera inteira de parede a parede, então a aresta é o diâmetro, 2 × 30 = 60.",
-    "C": "30∛9 não confere: daria raio 15∛9 e volume (4/3)·π·(15∛9)³ = 40500π, maior que os 36000π de água deslocada.",
-    "D": "60∛9 não confere: daria raio 30∛9 e volume (4/3)·π·(30∛9)³ = 324000π, nove vezes os 36000π de água deslocada."
+    "C": "30∛9 não confere: daria raio 15∛9 e volume (4/3) × π × (15∛9)³ = 40 500π, maior que os 36 000π de água que subiu.",
+    "D": "60∛9 não confere: daria raio 30∛9 e volume (4/3) × π × (30∛9)³ = 324 000π, nove vezes os 36 000π de água que subiu."
    },
-   "armadilha": "Parar no raio (30 cm) quando a pergunta é a aresta do cubo, que é o diâmetro da esfera.",
+   "armadilha": "Parar no raio, 30 cm, e marcar a alternativa A; a esfera encosta em paredes opostas da caixa, então a aresta é o diâmetro, 60 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A aresta interna do cubo em que a esfera encosta nas paredes.",
-    "chave": "Volume deslocado π·60²·10 = 36000π = (4/3)·π·R³ → R = 30; aresta = 2R = 60 cm.",
+    "chave": "Volume deslocado π × 60² × 10 = 36 000π = (4/3) × π × R³, então R = 30 e aresta = 2R = 60 cm.",
     "cuidado": "Use o raio do tanque (60 cm), não o diâmetro, e responda o diâmetro da esfera, não o raio."
    }
   },
   "caminhos": [
    {
     "nome": "teste das alternativas",
-    "ideia": "Aresta 60 → raio 30 → (4/3)·π·27000 = 36000π, igual a π·3600·10: a B confere de cara."
+    "ideia": "Aresta 60 dá raio 30 e (4/3) × π × 27 000 = 36 000π, igual a π × 3 600 × 10: a alternativa B confere de cara."
    }
   ],
   "quadro": [
    {
-    "linha": "V = π·60²·10 = 36000π",
+    "linha": "V = π × r² × h → V = π × 60² × 10 → V = π × 3 600 × 10 → V = 36 000π",
     "nota": "água que subiu"
    },
    {
-    "linha": "(4/3)·π·R³ = 36000π → R³ = 27000",
+    "linha": "(4/3) × π × R³ = 36 000π → R³ = (36 000 × 3)/4 → R³ = 27 000",
     "nota": "iguala ao volume da esfera"
    },
    {
-    "linha": "R = 30",
+    "linha": "R = ∛27 000 → R = 30",
     "nota": "raiz cúbica"
    },
    {
-    "linha": "a = 2·30 = 60",
+    "linha": "a = 2R → a = 2 × 30 → a = 60",
     "nota": "aresta = diâmetro"
    }
   ],
@@ -445,7 +444,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P01b3d647": {
   "n": "19",
@@ -479,25 +481,19 @@
     {
      "faz": "Teste a afirmação I",
      "conta": "AB: (6 − 3, 3 − 3) = (3, 0) | DC: (5 − 2, 1 − 1) = (3, 0)",
-     "porque": "Lados opostos AB e DC são iguais e paralelos (mesmo deslocamento), o que basta para ser paralelogramo. I é verdadeira.",
+     "porque": "O deslocamento de um lado é quanto se anda em x e em y de um vértice ao outro. AB e DC têm o mesmo deslocamento (3, 0): mesmo tamanho e mesma direção, isto é, são iguais e paralelos. Os outros dois lados também: de D a A anda-se (3 − 2, 3 − 1) = (1, 2) e de C a B, (6 − 5, 3 − 1) = (1, 2). Lados opostos iguais e paralelos fazem um paralelogramo. I é verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule a área (II)",
-     "conta": "base AB = 3 | altura = 3 − 1 = 2 → área = 3 · 2 → área = 6",
-     "porque": "AB está em y = 3 e DC em y = 1: a distância entre essas retas é a altura. II é verdadeira.",
+     "conta": "base AB = 6 − 3 = 3 | altura = 3 − 1 = 2 | área = 3 × 2 = 6",
+     "porque": "A área do paralelogramo é base × altura: cortando um triângulo de uma ponta e encaixando na outra, ele vira um retângulo de mesma base e altura. AB está na reta y = 3 e DC na reta y = 1: a altura é a distância entre elas. II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Meça as diagonais (III)",
-     "conta": "AC = √((5 − 3)² + (1 − 3)²) → √8 → 2√2 | BD = √((2 − 6)² + (1 − 3)²) → √20 → 2√5",
-     "porque": "As diagonais têm medidas diferentes; só BD mede 2√5. III é falsa.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "I V | II V | III F → alternativa A",
-     "porque": "Estão corretas só I e II.",
+     "conta": "AC = √((5 − 3)² + (1 − 3)²) = √(4 + 4) = √8 = 2√2 | BD = √((2 − 6)² + (1 − 3)²) = √(16 + 4) = √20 = 2√5",
+     "porque": "Diagonal liga vértices não vizinhos. A distância entre dois pontos é a hipotenusa de um triângulo retângulo de catetos Δx e Δy (as diferenças dos x e dos y), por Pitágoras. √8 = √(4 × 2) = 2√2 e √20 = √(4 × 5) = 2√5. As diagonais são diferentes: III é falsa. Estão corretas só I e II: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -508,7 +504,7 @@
     "C": "II e III não confere: III é falsa (AC = 2√2 ≠ 2√5), e I é verdadeira, pois AB e DC têm o mesmo deslocamento (3, 0).",
     "D": "I, II e III sai de medir só a diagonal BD = √20 = 2√5 e supor a outra igual; AC mede √8 = 2√2. Diagonais iguais só em retângulo."
    },
-   "armadilha": "Diagonais iguais é propriedade de retângulo, não de qualquer paralelogramo: meça as duas.",
+   "armadilha": "Supor que as diagonais de um paralelogramo são sempre iguais (isso só vale no retângulo) e aceitar a III leva à alternativa D. Aqui AC = 2√2 e BD = 2√5.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das três afirmações sobre ABCD são verdadeiras.",
@@ -524,20 +520,16 @@
   ],
   "quadro": [
    {
-    "linha": "AB = (3, 0) = DC",
+    "linha": "AB: (6 − 3, 3 − 3) = (3, 0) | DC: (5 − 2, 1 − 1) = (3, 0)",
     "nota": "lados opostos iguais e paralelos: I V"
    },
    {
-    "linha": "área = 3 · 2 = 6",
-    "nota": "base 3, altura 3 − 1: II V"
+    "linha": "base AB = 6 − 3 = 3 | altura = 3 − 1 = 2 | área = 3 × 2 = 6",
+    "nota": "base 3, altura 2: II V"
    },
    {
-    "linha": "AC = √(2² + 2²) = 2√2",
-    "nota": "primeira diagonal"
-   },
-   {
-    "linha": "BD = √(4² + 2²) = 2√5",
-    "nota": "segunda diagonal: III F"
+    "linha": "AC = √((5 − 3)² + (1 − 3)²) = √(4 + 4) = √8 = 2√2 | BD = √((2 − 6)² + (1 − 3)²) = √(16 + 4) = √20 = 2√5",
+    "nota": "diagonais diferentes: III F"
    }
   ],
   "visual": null,
@@ -550,7 +542,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P8ce97960": {
   "n": "12",
@@ -583,43 +579,37 @@
    "passos": [
     {
      "faz": "Conte os dígitos de cada tipo",
-     "conta": "1001001 → 1: três | 0: quatro",
-     "porque": "Os dígitos estão em posições diferentes; cada um conta como um objeto distinto.",
+     "conta": "uns: 3 | zeros: 4",
+     "porque": "1001001 tem três algarismos 1 e quatro 0; cada um está numa posição diferente e conta como um objeto distinto.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os pares que podem sobrar",
-     "conta": "C(7, 2) = (7 · 6)/2 = 21",
-     "porque": "Escolher os 5 que saem é o mesmo que escolher os 2 que ficam: C(7, 5) = C(7, 2).",
+     "conta": "C(7, 2) = (7 × 6)/2 = 21",
+     "porque": "Tirar 5 dos 7 dígitos deixa exatamente 2, e cada retirada deixa um par diferente: contar as retiradas é contar os pares que ficam. C(7, 2) é o número de pares sem ordem entre 7: 7 × 6 pares em ordem, divididos por 2 porque cada par aparece duas vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os pares com um 0 e um 1",
-     "conta": "4 · 3 = 12",
+     "conta": "4 × 3 = 12",
      "porque": "Um dos quatro zeros e um dos três uns.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
      "conta": "12/21 = 4/7",
-     "porque": "12 e 21 têm o fator 3 em comum.",
+     "porque": "Favoráveis sobre possíveis; 12 e 21 têm o fator 3 em comum: alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "4/7 → alternativa D",
-     "porque": "É a chance de sobrarem um zero e um um, em qualquer ordem.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 4/7",
    "checagem": "Pelo complementar: sobrarem dois zeros, C(4, 2) = 6, ou dois uns, C(3, 2) = 3, somam 9 dos 21 pares; 1 − 9/21 = 12/21 = 4/7.",
    "erradas": {
-    "A": "2/7 sai de contar uma ordem só: primeiro um 0 e depois um 1, 4/7 · 3/6 = 12/42 = 2/7. O enunciado aceita qualquer ordem, e a outra ordem soma mais 2/7.",
+    "A": "2/7 sai de contar uma ordem só: primeiro um 0 e depois um 1, 4/7 × 3/6 = 12/42 = 2/7. O enunciado aceita qualquer ordem, e a outra ordem soma mais 2/7.",
     "B": "3/7 sai do evento contrário: sobrarem dois dígitos iguais, (6 + 3)/21 = 9/21 = 3/7.",
-    "C": "1/2 não confere: com 21 pares possíveis, 1/2 exigiria 10,5 pares favoráveis, e o número de pares é inteiro."
+    "C": "1/2 não confere. O engano que chega perto é achar que \"um de cada\" e \"dois iguais\" têm a mesma chance. Teste: com 21 pares possíveis, 1/2 exigiria 10,5 pares favoráveis, e são 12."
    },
-   "armadilha": "Contar uma ordem só (0 depois 1) dá metade da resposta; \"em qualquer ordem\" pede as duas.",
+   "armadilha": "Contar uma ordem só (primeiro o 0, depois o 1) dá 2/7, a alternativa A; \"em qualquer ordem\" pede as duas: 2/7 + 2/7 = 4/7.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de os dois dígitos que sobram serem um 0 e um 1.",
@@ -635,11 +625,11 @@
   ],
   "quadro": [
    {
-    "linha": "C(7, 2) = (7 · 6)/2 = 21",
+    "linha": "C(7, 2) = (7 × 6)/2 = 21",
     "nota": "pares que podem sobrar"
    },
    {
-    "linha": "4 · 3 = 12",
+    "linha": "4 × 3 = 12",
     "nota": "um zero e um um"
    },
    {
@@ -657,7 +647,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0020ce7f": {
   "n": "18",
@@ -801,36 +794,36 @@
     {
      "faz": "Teste a afirmação I",
      "conta": "29,4% × 102 = 0,294 × 102 ≈ 30",
-     "porque": "Cerca de 30 estudantes da PUCRS ficaram entre 80 e 90; 30 não é menor que 29, então I é falsa.",
+     "porque": "No gráfico, a barra preta é a PUCRS, a cinza escura o RS e a clara a Região Sul. Na faixa (80, 90), a barra da PUCRS marca 29,4%, e esse percentual é dos 102 estudantes da PUCRS; porcentagem vira decimal dividindo por 100 (29,4% = 0,294). Dá cerca de 30, que não é menor que 29: a I é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmação II",
-     "conta": "PUCRS: 0,088 × 102 ≈ 9 | RS: 0,038 × 1 613 ≈ 61 → 9/61 ≈ 0,15 = 15%",
-     "porque": "Os estudantes da PUCRS fazem parte dos do RS; 9 de cerca de 61 dá aproximadamente 15%, então II é verdadeira.",
+     "conta": "0,088 × 102 ≈ 9 | 0,038 × 1 613 ≈ 61 | 9/61 ≈ 0,15 = 15%",
+     "porque": "Na faixa (90, 100), a barra da PUCRS é 8,8% de 102 e a do RS é 3,8% de 1 613. Os estudantes da PUCRS fazem parte dos do RS, então a fração da PUCRS é 9/61, cerca de 15%: a II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmação III",
-     "conta": "RS (70, 80): 0,252 × 1 613 ≈ 406 | Sul (80, 90): 0,145 × 4 529 ≈ 657",
-     "porque": "406 é menor que 657: o RS tem menos estudantes naquela faixa, então III é falsa.",
+     "conta": "0,252 × 1 613 ≈ 406 | 0,145 × 4 529 ≈ 657",
+     "porque": "25,2% é a barra cinza escura (RS) na faixa (70, 80), sobre 1 613 estudantes; 14,5% é a barra clara (Região Sul) na faixa (80, 90), sobre 4 529. Em pessoas, 406 é menor que 657: a III é falsa.",
      "tipo": "comparar"
     },
     {
      "faz": "Junte os resultados",
-     "conta": "I falsa, II verdadeira, III falsa → alternativa B",
-     "porque": "Só a II está correta.",
+     "conta": "",
+     "porque": "Só a II está correta: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — apenas a afirmação II",
    "checagem": "Na II, faça o contrário: se 15% dos cerca de 61 do RS fossem da PUCRS, seriam 0,15 × 61 ≈ 9, exatamente o que a PUCRS tem (8,8% de 102 ≈ 9). Na III, a Região Sul tem quase três vezes mais estudantes que o RS, o que basta para os 14,5% dela superarem os 25,2% do RS.",
    "erradas": {
-    "A": "A não confere: 29,4% de 102 dá 29,988, cerca de 30 estudantes, que não é menor que 29; a I é falsa.",
-    "C": "C sai de comparar só os percentuais na III (25,2% > 14,5%), sem ver que a Região Sul tem 4 529 estudantes e o RS 1 613; além disso a I é falsa.",
-    "D": "D acerta a II, mas a III sai de comparar só os percentuais: em número, são cerca de 406 no RS contra 657 na Região Sul."
+    "A": "Na I, 29,4% de 102 dá 0,294 × 102 ≈ 30 estudantes, que não é menor que 29: a I é falsa. E a II, que é verdadeira (cerca de 9 de 61, perto de 15%), fica de fora.",
+    "C": "Quem marca I e III compara só os percentuais na III (25,2% do RS contra 14,5% da Região Sul), sem ver que os grupos têm tamanhos diferentes: em número, são 0,252 × 1 613 ≈ 406 no RS contra 0,145 × 4 529 ≈ 657 na Região Sul. Além disso, a I é falsa (cerca de 30 estudantes, não menos de 29).",
+    "D": "Quem marca II e III acerta a II, mas aceita a III comparando só os percentuais (25,2% contra 14,5%): em número de estudantes, são cerca de 406 no RS contra 657 na Região Sul, e a III é falsa."
    },
-   "armadilha": "Percentuais de grupos diferentes só se comparam depois de virar número de estudantes.",
+   "armadilha": "Comparar só os percentuais na III (25,2% do RS contra 14,5% da Região Sul) faz a III parecer verdadeira e leva à alternativa D; em número de estudantes, são cerca de 406 contra 657.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre número de estudantes são verdadeiras.",
@@ -841,12 +834,12 @@
   "caminhos": [
    {
     "nome": "ordem de grandeza na III",
-    "ideia": "A Região Sul tem 4529/1613 ≈ 2,8 vezes mais estudantes; 14,5% × 2,8 ≈ 41% do RS, bem mais que 25,2%."
+    "ideia": "A Região Sul tem 4529/1613 ≈ 2,8 vezes mais estudantes, e 14,5% × 2,8 ≈ 41% do RS, bem mais que 25,2%."
    }
   ],
   "quadro": [
    {
-    "linha": "0,294 × 102 ≈ 30",
+    "linha": "29,4% × 102 = 0,294 × 102 ≈ 30",
     "nota": "I: 30 não é menor que 29"
    },
    {
@@ -858,12 +851,16 @@
     "nota": "RS de 90 a 100"
    },
    {
-    "linha": "9/61 ≈ 15%",
+    "linha": "9/61 ≈ 0,15 = 15%",
     "nota": "II verdadeira"
    },
    {
-    "linha": "0,252 × 1 613 ≈ 406 < 0,145 × 4 529 ≈ 657",
-    "nota": "III falsa"
+    "linha": "0,252 × 1 613 ≈ 406",
+    "nota": "RS de 70 a 80"
+   },
+   {
+    "linha": "0,145 × 4 529 ≈ 657",
+    "nota": "Região Sul de 80 a 90: III falsa"
    }
   ],
   "visual": null,
@@ -876,7 +873,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1f55003a": {
   "n": "13",
@@ -913,7 +913,7 @@
    "passos": [
     {
      "faz": "Calcule Girassol em 1955",
-     "conta": "y(5) = 3125·2⁵ = 3125·32 = 100000",
+     "conta": "y(5) = 3125 × 2⁵ = 3125 × 32 = 100000",
      "porque": "De 1950 a 1955 passam 5 anos, então n = 5. Girassol não tem incógnita e dá um número exato.",
      "tipo": "calcular"
     },
@@ -925,31 +925,31 @@
     },
     {
      "faz": "Isole a potência de 10",
-     "conta": "1024·10^(5c) = 50000 → 10^(5c) = 50000/1024",
-     "porque": "O 1024 que multiplica a potência passa para o outro lado dividindo.",
+     "conta": "1024 × 10^(5c) = 50000 → 10^(5c) = 50000/1024",
+     "porque": "Com n = 5, x(5) = 1024 × 10^(c × 5) = 1024 × 10^(5c). O 1024 que multiplica a potência passa para o outro lado dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique log dos dois lados",
-     "conta": "5c = log 50000 − log 1024 = (5 − log 2) − 10·log 2 = 5 − 11·log 2",
-     "porque": "log 10^(5c) = 5c. Como 50000 = 10⁵/2, log 50000 = 5 − log 2; e 1024 = 2¹⁰ dá log 1024 = 10·log 2.",
+     "conta": "5c = log 50000 − log 1024 = (5 − log 2) − 10 × log 2 = 5 − 11 × log 2",
+     "porque": "log 10^(5c) = 5c. Log de uma divisão é a diferença dos logs: log(50000/1024) = log 50000 − log 1024. Como 50000 = 10⁵/2, log 50000 = 5 − log 2; e 1024 = 2¹⁰ dá log 1024 = 10 × log 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida por 5 e ligue à alternativa",
-     "conta": "c = (5 − 11·log 2)/5 = 1 − (11/5)·log 2 → alternativa D",
-     "porque": "O 5 que multiplica c vai para o outro lado dividindo cada parcela. A pergunta é c, não 5c.",
+     "conta": "c = (5 − 11 × log 2)/5 = 1 − (11/5) × log 2",
+     "porque": "O 5 que multiplica c vai para o outro lado dividindo cada parcela. A pergunta é c, não 5c: alternativa D.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa D — c = 1 − (11/5)·log(2)",
+   "resposta": "Alternativa D — c = 1 − (11/5) × log(2)",
    "checagem": "Use log 2 ≈ 0,301: c ≈ 1 − 2,2·0,301 ≈ 0,338, positivo como o enunciado exige. Então 10^(5·0,338) ≈ 48,8 e 1024·48,8 ≈ 50000, a metade de 100000.",
    "erradas": {
-    "A": "5 − 9·log(2) sai de dois erros: inverter a relação (Hortênsia com o dobro, 200000) e não dividir por 5. Fica 5c = log 200000 − log 1024 = 5 + log 2 − 10·log 2 = 5 − 9·log 2.",
-    "B": "5 − 11·log(2) é o valor de 5c: a conta está certa até o fim, mas faltou dividir por 5 para chegar a c.",
-    "C": "1 − (9/5)·log(2) sai de inverter a metade: com Hortênsia = 2·100000 = 200000, 5c = 5 − 9·log 2 e c = 1 − (9/5)·log 2."
+    "A": "5 − 9 × log(2) sai de dois erros: inverter a relação (Hortênsia com o dobro, 200 000) e não dividir por 5. Fica 5c = log 200 000 − log 1024 = 5 + log 2 − 10 × log 2 = 5 − 9 × log 2.",
+    "B": "5 − 11 × log(2) é o valor de 5c: a conta está certa até o fim, mas faltou dividir por 5 para chegar a c.",
+    "C": "1 − (9/5) × log(2) sai de inverter a metade: com Hortênsia = 2 × 100 000 = 200 000, 5c = 5 − 9 × log 2 e c = 1 − (9/5) × log 2."
    },
-   "armadilha": "Hortênsia é a metade de Girassol, não o dobro; e a pergunta é c, não 5c.",
+   "armadilha": "Parar em 5c = 5 − 11 × log(2) e marcar a alternativa B: a pergunta é c, e falta dividir por 5.",
    "alerta": "",
    "essencial": {
     "pede": "O parâmetro c do modelo de Hortênsia, sabendo que em 1955 ela tinha metade da população de Girassol.",
@@ -965,7 +965,7 @@
   ],
   "quadro": [
    {
-    "linha": "y(5) = 3125·32 = 100000",
+    "linha": "y(5) = 3125 × 2⁵ = 3125 × 32 = 100000",
     "nota": "n = 5 em 1955"
    },
    {
@@ -977,11 +977,11 @@
     "nota": "1024 passa dividindo"
    },
    {
-    "linha": "5c = (5 − log 2) − 10·log 2 = 5 − 11·log 2",
+    "linha": "5c = log 50000 − log 1024 = (5 − log 2) − 10 × log 2 = 5 − 11 × log 2",
     "nota": "log dos dois lados"
    },
    {
-    "linha": "c = 1 − (11/5)·log 2",
+    "linha": "c = (5 − 11 × log 2)/5 = 1 − (11/5) × log 2",
     "nota": "divide por 5"
    }
   ],
@@ -995,7 +995,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P645557bb": {
   "n": "15",
@@ -1032,32 +1035,31 @@
    "passos": [
     {
      "faz": "Calcule o primeiro termo",
-     "conta": "A₁ = 1 · (1/2) · (1/3) = 1/6",
-     "porque": "Matriz triangular: o determinante é o produto da diagonal.",
+     "conta": "A₁ = 1 × 1/2 × 1/3 = 1/6",
+     "porque": "A₁ é o determinante de linhas (1, 4, 6), (0, 1/2, 5) e (0, 0, 1/3). A matriz é triangular (só zeros abaixo da diagonal principal): todo produto de Sarrus fora o da diagonal passa por um zero, então o determinante é o produto da diagonal.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a recorrência",
-     "conta": "A(n + 1) = Aₙ · (1/2) · (1/3) = Aₙ · (1/6)",
-     "porque": "A matriz da recorrência também é triangular, com Aₙ no canto. Cada termo é o anterior vezes 1/6: PG de razão q = 1/6. A afirmação I é verdadeira.",
+     "conta": "A(n + 1) = Aₙ × 1/2 × 1/3 = Aₙ × 1/6",
+     "porque": "A matriz de A(n + 1) é a mesma com Aₙ no lugar do 1: linhas (Aₙ, 4, 6), (0, 1/2, 5) e (0, 0, 1/3), também triangular. Cada termo é o anterior vezes 1/6: é uma PG (progressão geométrica: cada termo é o anterior vezes um número fixo, a razão q) com q = 1/6. A afirmação I é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmação II",
-     "conta": "A₆ = (1/6) · (1/6)⁵ = 1/6⁶ → 1/A₆ = 6⁶ = 46 656 | 64 · 9³ = 64 · 729 = 46 656",
-     "porque": "O inverso do 6º termo é 6⁶, e 6⁶ = 2⁶ · 3⁶ = 64 · (3²)³ = 64 · 9³. A afirmação II é verdadeira.",
+     "conta": "A₆ = (1/6) × (1/6)⁵ = 1/6⁶ | 1/A₆ = 6⁶ = 46 656 | 64 × 9³ = 64 × 729 = 46 656",
+     "porque": "Termo geral da PG: aₙ = a₁ × qⁿ⁻¹, com a₁ = q = 1/6. O inverso de A₆ é 6⁶, e 6⁶ = 2⁶ × 3⁶ = 64 × (3²)³ = 64 × 9³. A afirmação II é verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste a afirmação III",
-     "conta": "S = (1/6)/(1 − 1/6) = (1/6)/(5/6) = 1/5 ≠ 6/5",
-     "porque": "A soma infinita vale 1/5, então a afirmação III é falsa.",
+     "conta": "S = (1/6)/(1 − 1/6) = (1/6)/(5/6) = 1/5",
+     "porque": "Soma infinita de uma PG com |q| < 1: S = a₁/(1 − q), com a₁ = 1/6 e q = 1/6. Dá 1/5, não 6/5: a afirmação III é falsa.",
      "tipo": "comparar"
     },
     {
      "faz": "Marque as corretas",
-     "conta": "I V | II V | III F → alternativa A",
-     "porque": "Só I e II são verdadeiras.",
+     "porque": "Só I e II são verdadeiras: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1065,38 +1067,38 @@
    "checagem": "Some alguns termos: 1/6 + 1/36 + 1/216 ≈ 0,1667 + 0,0278 + 0,0046 = 0,1991, que se aproxima de 0,2 = 1/5, e não de 1,2 = 6/5.",
    "erradas": {
     "B": "I e III erra III: 6/5 sai de começar a PG em 1 em vez de 1/6: 1/(1 − 1/6) = 6/5. O primeiro termo é A₁ = 1/6, e a soma é 1/5.",
-    "C": "II e III erra duas vezes: a sequência é PG (I é verdadeira, razão 1/6) e a soma é 1/5, não 6/5.",
+    "C": "II e III deixa a I de fora, mas abrindo os determinantes A(n + 1) = Aₙ × 1/6: cada termo é o anterior vezes 1/6, uma PG, e I é verdadeira. E a III é falsa: a soma infinita é 1/5, não 6/5.",
     "D": "I, II e III inclui III, que é falsa: a soma infinita é (1/6)/(5/6) = 1/5."
    },
-   "armadilha": "O primeiro termo da PG é A₁ = 1/6, não 1: somar a partir de 1 dá 6/5, o número que a afirmação III usa.",
+   "armadilha": "Começar a PG em 1 em vez de A₁ = 1/6: a soma 1/(1 − 1/6) = 6/5 é o número da afirmação III e leva à alternativa B (I e III). Com A₁ = 1/6, a soma é 1/5.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre a sequência de determinantes são verdadeiras.",
-    "chave": "Triangular: A₁ = 1/6 e A(n + 1) = Aₙ/6; PG com a₁ = q = 1/6, A₆ = 1/6⁶ e S = 1/5.",
+    "chave": "Triangular: A₁ = 1/6 e A(n + 1) = Aₙ/6. É PG com a₁ = q = 1/6, A₆ = 1/6⁶ e S = 1/5.",
     "cuidado": "Na soma infinita, use a₁ = 1/6 no numerador."
    }
   },
   "caminhos": [
    {
     "nome": "fórmula fechada",
-    "ideia": "Aₙ = (1/6)ⁿ direto; então 1/A₆ = 6⁶ = 64 · 9³ e a soma é (1/6)/(1 − 1/6) = 1/5."
+    "ideia": "Aₙ = (1/6)ⁿ direto. Então 1/A₆ = 6⁶ = 64 × 9³ e a soma é (1/6)/(1 − 1/6) = 1/5."
    }
   ],
   "quadro": [
    {
-    "linha": "A₁ = 1 · (1/2) · (1/3) = 1/6",
+    "linha": "A₁ = 1 × 1/2 × 1/3 = 1/6",
     "nota": "triangular: produto da diagonal"
    },
    {
-    "linha": "A(n + 1) = Aₙ · (1/6)",
+    "linha": "A(n + 1) = Aₙ × 1/2 × 1/3 = Aₙ × 1/6",
     "nota": "PG de razão 1/6"
    },
    {
-    "linha": "1/A₆ = 6⁶ = 64 · 9³ = 46 656",
+    "linha": "A₆ = (1/6) × (1/6)⁵ = 1/6⁶ | 1/A₆ = 6⁶ = 46 656 | 64 × 9³ = 64 × 729 = 46 656",
     "nota": "II verdadeira"
    },
    {
-    "linha": "S = (1/6)/(5/6) = 1/5",
+    "linha": "S = (1/6)/(1 − 1/6) = (1/6)/(5/6) = 1/5",
     "nota": "III falsa"
    }
   ],
@@ -1110,6 +1112,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

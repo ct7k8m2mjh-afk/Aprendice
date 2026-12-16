@@ -29,20 +29,20 @@
    "passos": [
     {
      "faz": "Monte a inequação",
-     "conta": "200 · 3ⁿ > 51 200 → 3ⁿ > 51200/200 = 256",
-     "porque": "O 200 que multiplica vai dividindo.",
+     "conta": "200 × 3ⁿ > 51 200 → 3ⁿ > 51 200/200 → 3ⁿ > 256",
+     "porque": "Triplicar a cada hora é multiplicar por 3 a cada hora: depois de n horas há 200 × 3ⁿ vírus. O 200 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique log",
-     "conta": "n × 0,48 > 8 × 0,3 = 2,4",
-     "porque": "256 = 2⁸, então log 256 = 8 log 2.",
+     "conta": "3ⁿ > 2⁸ → n × log 3 > 8 × log 2 → n × 0,48 > 8 × 0,3 → n × 0,48 > 2,4",
+     "porque": "256 = 2⁸. Aplique log dos dois lados: log é o logaritmo na base 10 (log x é o expoente que se põe no 10 para dar x). Log de potência: log aⁿ = n × log a, e é isso que tira o n do expoente. O log cresce junto com o número, então o sentido de > se mantém. Depois entram os valores dados, log 3 ≈ 0,48 e log 2 ≈ 0,3.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole n",
      "conta": "n > 2,4/0,48 = 5",
-     "porque": "O 0,48 que multiplica vai dividindo.",
+     "porque": "O 0,48 que multiplica vai dividindo. Com os logs aproximados, a conta para exatamente em 5; o passo seguinte decide se a 5.ª hora já passa.",
      "tipo": "calcular"
     },
     {
@@ -53,8 +53,8 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "n = 6 → alternativa B",
-     "porque": "Primeira hora cheia em que passa de 51 200.",
+     "conta": "",
+     "porque": "A primeira hora cheia em que passa de 51 200 é n = 6: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -62,10 +62,10 @@
    "checagem": "Liste: 200, 600, 1800, 5400, 16 200, 48 600 (5 h), 145 800 (6 h). A primeira acima de 51 200 é a da 6.ª hora. Fecha.",
    "erradas": {
     "A": "5 sai de ler n > 5 como n = 5; na 5.ª hora há 200 × 243 = 48 600 vírus, menos que 51 200.",
-    "C": "7 não confere: já na 6.ª hora há 145 800 vírus, acima de 51 200.",
+    "C": "7 sai de contar o instante inicial como a 1.ª hora: na lista 200, 600, 1800, 5400, 16 200, 48 600, 145 800, o valor 145 800 é o 7.º e vira \"7.ª hora\". Mas 200 é a contagem inicial (hora 0), e 145 800 = 200 × 3⁶ é a da 6.ª hora.",
     "D": "8 sai de confundir 256 = 2⁸ com 3⁸; o expoente 8 é da base 2, não da base 3."
    },
-   "armadilha": "Parar em n = 5 porque a conta com logs deu exatamente 5: precisa ultrapassar, e 3⁵ = 243 < 256.",
+   "armadilha": "Parar em n = 5, a alternativa A, porque a conta com logs deu exatamente 5: é preciso ultrapassar, e 3⁵ = 243 < 256.",
    "alerta": "Com os logaritmos aproximados dados, a conta dá n > 5 exatamente; a fronteira se decide pela conta exata 3⁵ = 243 < 256, e a resposta é 6.",
    "essencial": {
     "pede": "A primeira hora em que passa de 51 200 vírus.",
@@ -81,32 +81,28 @@
   ],
   "quadro": [
    {
-    "linha": "200 · 3ⁿ > 51 200",
+    "linha": "200 × 3ⁿ > 51 200",
     "nota": "condição"
    },
    {
-    "linha": "3ⁿ > 51200/200",
-    "nota": "o 200 vai dividindo"
-   },
-   {
     "linha": "3ⁿ > 256",
-    "nota": "256 = 2⁸"
+    "nota": "o 200 vai dividindo"
    },
    {
     "linha": "n × 0,48 > 2,4",
     "nota": "log dos dois lados"
    },
    {
-    "linha": "n > 2,4/0,48",
+    "linha": "n > 2,4/0,48 = 5",
     "nota": "o 0,48 vai dividindo"
    },
    {
-    "linha": "n > 5",
-    "nota": "3⁵ = 243 não passa"
+    "linha": "3⁵ = 243 < 256",
+    "nota": "a 5.ª hora não passa"
    },
    {
-    "linha": "n = 6",
-    "nota": "6.ª hora"
+    "linha": "3⁶ = 729 > 256",
+    "nota": "a 6.ª hora passa"
    }
   ],
   "visual": null,
@@ -119,7 +115,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P39992ddd": {
   "n": "38",
@@ -156,7 +155,7 @@
     {
      "faz": "Calcule a 7.ª semana",
      "conta": "a₇ = 110 + 6 × 20 = 230",
-     "porque": "Seis saltos de 20 desde a 1.ª semana.",
+     "porque": "O crescimento é constante: 130 − 110 = 20 exames por semana. É uma PA (progressão aritmética) com a₁ = 110 e razão r = 20; pelo termo geral aₙ = a₁ + (n − 1) × r, da 1ª à 7ª semana são 6 saltos de 20.",
      "tipo": "calcular"
     },
     {
@@ -167,25 +166,25 @@
     },
     {
      "faz": "Calcule o aumento",
-     "conta": "290 − 230 = 60 → 60/230 ≈ 0,261",
+     "conta": "290 − 230 = 60 | 60/230 ≈ 0,261",
      "porque": "O aumento se mede em relação ao valor da 7.ª semana.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta para porcentagem",
      "conta": "0,261 × 100 ≈ 26 %",
-     "porque": "A pergunta pede o valor aproximado.",
+     "porque": "A pergunta pede o valor aproximado: cerca de 26 %, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — cerca de 26 %",
    "checagem": "Aplique 26 % sobre 230: 230 × 1,26 = 289,8, praticamente os 290 da 10.ª semana.",
    "erradas": {
-    "A": "A sai de dividir o aumento pelo valor novo: 60/290 ≈ 0,207, cerca de 20 %; mas 230 × 1,20 = 276, longe de 290.",
-    "B": "B não confere: 230 × 1,23 = 282,9, abaixo dos 290 exames.",
-    "D": "D não confere: 230 × 1,29 = 296,7, acima dos 290 exames."
+    "A": "20 sai de dividir o aumento pelo valor novo: 60/290 ≈ 0,207, cerca de 20 %. O aumento percentual compara com o valor antigo, o da 7ª semana: 60/230 ≈ 26 %.",
+    "B": "23 não confere: um aumento de 23 % sobre 230 dá 230 × 1,23 = 282,9, abaixo dos 290 exames da 10ª semana.",
+    "D": "29 não confere: um aumento de 29 % sobre 230 dá 230 × 1,29 = 296,7, acima dos 290 exames da 10ª semana."
    },
-   "armadilha": "O percentual é sobre a 7.ª semana (230), não sobre a 10.ª (290).",
+   "armadilha": "Dividir o aumento de 60 pela 10ª semana (290) dá cerca de 20 % e leva à alternativa A. O percentual de aumento é sobre o valor antigo, a 7ª semana (230): cerca de 26 %.",
    "alerta": "",
    "essencial": {
     "pede": "O aumento percentual da 10.ª semana em relação à 7.ª.",
@@ -231,7 +230,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P66626638": {
   "n": "40",
@@ -255,7 +257,7 @@
      ],
      [
       "sen",
-      "seno: cateto oposto ÷ hipotenusa"
+      "seno: cateto oposto/hipotenusa"
      ]
     ]
    },
@@ -269,56 +271,54 @@
     },
     {
      "faz": "Aplique o seno",
-     "conta": "sen 30° = h/35 → h = 35 · sen 30°",
-     "porque": "Seno liga o cateto oposto à hipotenusa, que são exatamente o pedido e o dado.",
+     "conta": "sen 30° = h/35 → h = 35 × sen 30°",
+     "porque": "Seno de um ângulo é o cateto oposto a ele dividido pela hipotenusa: liga o pedido (h) ao dado (35 cm). O 35 passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua sen 30°",
-     "conta": "h = 35 · 1/2 → h = 17,5 cm",
-     "porque": "sen 30° = 1/2 é valor notável.",
+     "conta": "h = 35 × 1/2 → h = 17,5 cm",
+     "porque": "sen 30° = 1/2 é valor de tabela dos ângulos notáveis 30°, 45° e 60°, que se sabem de cor. A altura do pulso é 17,5 cm, alternativa C.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "h = 17,5 cm → alternativa C",
-     "porque": "A pergunta é a altura do pulso, e foi o que se calculou.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 17,5 cm",
    "checagem": "Num triângulo 30°-60°-90°, o cateto oposto a 30° é a metade da hipotenusa: metade de 35 é 17,5.",
    "erradas": {
     "A": "10,5 cm sai de usar 30 % no lugar de sen 30°: 0,3 × 35 = 10,5. O ângulo de 30° tem seno 0,5.",
-    "B": "15,5 cm não confere: 15,5 ÷ 35 ≈ 0,443, e sen 30° = 0,5.",
-    "D": "20,5 cm não confere: 20,5 ÷ 35 ≈ 0,586, e sen 30° = 0,5."
+    "B": "15,5 cm não confere: 15,5/35 ≈ 0,443, e sen 30° = 0,5.",
+    "D": "20,5 cm não confere: 20,5/35 ≈ 0,586, e sen 30° = 0,5."
    },
-   "armadilha": "30° não é 30 %: o seno de 30° é 0,5, não 0,3.",
+   "armadilha": "Ler 30° como 30 %: 0,3 × 35 = 10,5 cm, alternativa A. O seno de 30° é 0,5, não 0,3.",
    "alerta": "",
    "essencial": {
     "pede": "A altura do pulso acima da mesa, com antebraço de 35 cm inclinado 30°.",
-    "chave": "h = 35 · sen 30° = 17,5 cm.",
+    "chave": "h = 35 × sen 30° = 35 × 1/2 = 17,5 cm.",
     "cuidado": "A altura é o cateto oposto ao ângulo: use seno, não cosseno."
    }
   },
   "caminhos": [
    {
     "nome": "triângulo 30-60-90",
-    "ideia": "Oposto a 30° é sempre metade da hipotenusa: 35 ÷ 2 = 17,5 cm, sem fórmula."
+    "ideia": "Oposto a 30° é sempre metade da hipotenusa: 35/2 = 17,5 cm, sem fórmula."
    }
   ],
   "quadro": [
    {
     "linha": "sen 30° = h/35",
-    "nota": "seno = oposto ÷ hipotenusa"
+    "nota": "seno = oposto/hipotenusa"
    },
    {
-    "linha": "h = 35 · sen 30°",
+    "linha": "h = 35 × sen 30°",
     "nota": "o 35 passa multiplicando"
    },
    {
-    "linha": "h = 35 · 1/2 = 17,5",
+    "linha": "h = 35 × 1/2",
     "nota": "sen 30° = 1/2"
+   },
+   {
+    "linha": "h = 17,5 cm",
+    "nota": "metade de 35"
    }
   ],
   "visual": null,
@@ -331,7 +331,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P11ff5560": {
   "n": "41",
@@ -345,7 +348,7 @@
    "antes": {
     "texto": "O diâmetro vem em milímetros e a altura em centímetros: passe tudo para centímetros antes. Depois some as frações cheias dos dois recipientes (80 % + 50 % = 130 % de um recipiente). No fim converta: 1 cL = 10 mL = 10 cm³.",
     "formulas": [
-     "V = π · r² · h",
+     "V = π × r² × h",
      "1 cm³ = 1 mL",
      "1 cL = 10 mL"
     ],
@@ -368,32 +371,32 @@
    "passos": [
     {
      "faz": "Converta e tire o raio",
-     "conta": "d = 40 mm = 4 cm → r = 4/2 = 2 cm",
-     "porque": "A altura está em cm; o diâmetro precisa estar também, e a fórmula usa o raio.",
+     "conta": "40 mm = 4 cm | r = 4/2 → r = 2 cm",
+     "porque": "Cada 1 cm tem 10 mm, e a altura está em cm. O raio é a metade do diâmetro, e a fórmula do volume usa o raio.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a capacidade de um recipiente",
-     "conta": "V = 3 · 2² · 12 → V = 3 · 4 · 12 → V = 144 cm³",
-     "porque": "Área da base vezes a altura, com π = 3.",
+     "conta": "V = π × r² × h → V = 3 × 2² × 12 → V = 3 × 4 × 12 → V = 144 cm³",
+     "porque": "Volume do cilindro: área do círculo da base (π × r²) vezes a altura, com π = 3 (a prova manda), r = 2 cm e h = 12 cm (enunciado).",
      "tipo": "calcular"
     },
     {
      "faz": "Some as partes preenchidas",
-     "conta": "0,80 · 144 + 0,50 · 144 → 1,3 · 144 → 187,2 mL",
-     "porque": "Os dois recipientes são idênticos: juntos têm 130 % de um recipiente.",
+     "conta": "0,80 × 144 + 0,50 × 144 → 1,3 × 144 → 187,2 cm³",
+     "porque": "Os dois recipientes são idênticos: juntos têm 80% + 50% = 130% = 1,3 de um recipiente.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta para centilitros",
      "conta": "187,2/10 → 18,72 cL",
-     "porque": "Cada centilitro tem 10 mL.",
+     "porque": "Como 1 cm³ = 1 mL, são 187,2 mL. Cada centilitro tem 10 mL, por isso divide por 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "18,72 cL → alternativa B",
-     "porque": "É o volume total das duas amostras.",
+     "conta": "",
+     "porque": "18,72 cL é o volume total das duas amostras: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -401,43 +404,39 @@
    "checagem": "Separe as amostras: 80 % de 144 = 115,2 mL e 50 % de 144 = 72 mL; 115,2 + 72 = 187,2 mL = 18,72 cL.",
    "erradas": {
     "A": "14,4 cL sai de parar na capacidade de um recipiente: 144 mL = 14,4 cL, sem aplicar 80 % e 50 %.",
-    "C": "28,8 cL sai de somar os dois recipientes cheios: 2 · 144 = 288 mL = 28,8 cL.",
-    "D": "11,52 cL sai de contar só o primeiro recipiente: 0,8 · 144 = 115,2 mL = 11,52 cL."
+    "C": "28,8 cL sai de somar os dois recipientes cheios: 2 × 144 = 288 mL = 28,8 cL, sem aplicar 80% e 50%.",
+    "D": "11,52 cL sai de contar só o primeiro recipiente: 0,8 × 144 = 115,2 mL = 11,52 cL."
    },
-   "armadilha": "40 mm é o diâmetro: o raio é 2 cm, não 4 cm nem 40.",
+   "armadilha": "Parar na capacidade de um recipiente, 144 mL = 14,4 cL, leva à alternativa A. As amostras ocupam 80% de um e 50% do outro: 18,72 cL.",
    "alerta": "",
    "essencial": {
     "pede": "O volume, em cL, das duas amostras (80 % e 50 % de recipientes iguais).",
-    "chave": "Um recipiente: 3 · 2² · 12 = 144 mL; 1,3 · 144 = 187,2 mL = 18,72 cL.",
+    "chave": "Um recipiente: 3 × 2² × 12 = 144 mL | 1,3 × 144 = 187,2 mL = 18,72 cL",
     "cuidado": "Converta mm para cm, use o raio e some as duas porcentagens."
    }
   },
   "caminhos": [
    {
     "nome": "em litros",
-    "ideia": "144 cm³ = 0,144 L; 1,3 · 0,144 = 0,1872 L, e 1 L = 100 cL dá 18,72 cL."
+    "ideia": "144 cm³ = 0,144 L | 1,3 × 0,144 = 0,1872 L, e 1 L = 100 cL dá 18,72 cL."
    }
   ],
   "quadro": [
    {
-    "linha": "40 mm = 4 cm → r = 2 cm",
-    "nota": "converte e tira o raio"
+    "linha": "r = 4/2 → r = 2 cm",
+    "nota": "o raio é a metade do diâmetro"
    },
    {
-    "linha": "V = 3 · 2² · 12 = 144 cm³",
+    "linha": "V = π × r² × h → V = 3 × 2² × 12 → V = 3 × 4 × 12 → V = 144 cm³",
     "nota": "um recipiente"
    },
    {
-    "linha": "0,8 + 0,5 = 1,3",
-    "nota": "soma das frações cheias"
-   },
-   {
-    "linha": "1,3 · 144 = 187,2 mL",
+    "linha": "0,80 × 144 + 0,50 × 144 → 1,3 × 144 → 187,2 cm³",
     "nota": "volume das amostras"
    },
    {
-    "linha": "187,2 mL = 18,72 cL",
-    "nota": "divide por 10"
+    "linha": "187,2/10 → 18,72 cL",
+    "nota": "1 cL = 10 mL"
    }
   ],
   "visual": null,
@@ -450,7 +449,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P45c194c9": {
   "n": "37",
@@ -483,13 +485,13 @@
     {
      "faz": "Ache a união das três cidades",
      "conta": "470 − 36 = 434",
-     "porque": "Os 36 que nunca atuaram nessas cidades ficam fora; os demais estão em pelo menos uma.",
+     "porque": "Dos 470 médicos, os 36 que nunca atuaram nessas cidades ficam fora; os demais estão em pelo menos uma.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a união e ache t",
      "conta": "235 + 212 + 258 − 127 − 76 − 110 + t = 434 → 392 + t = 434 → t = 42",
-     "porque": "A fórmula da união é o único lugar onde t aparece. O 392 passa subtraindo.",
+     "porque": "Chame de t os médicos que atuaram nas três cidades. Na soma 235 + 212 + 258, quem atuou em duas cidades entra duas vezes e quem atuou nas três, três vezes; tirando as três duplas, os das três cidades somem de vez, então voltam uma vez (+t). O 392 passa subtraindo.",
      "tipo": "calcular"
     },
     {
@@ -500,14 +502,8 @@
     },
     {
      "faz": "Transforme em percentual",
-     "conta": "34/470 ≈ 0,0723 = 7,23%",
-     "porque": "O percentual é sobre os 470 cooperados.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "7,23% ≈ 7,2% → alternativa A",
-     "porque": "É o percentual mais próximo.",
+     "conta": "34/470 ≈ 0,0723 = 7,23% ≈ 7,2%",
+     "porque": "O percentual é sobre os 470 cooperados: 0,0723 vezes 100 dá 7,23%; o mais próximo é 7,2%, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -518,7 +514,7 @@
     "C": "40,2% não confere: 40,2% de 470 dá cerca de 189 médicos, mais do que os 76 que atuaram em Palmas e Gurupi no total.",
     "D": "95,1% sai de somar Palmas e Gurupi: (235 + 212)/470 = 447/470 ≈ 95,1%. A pergunta é quem atuou nas duas, sem Araguaína."
    },
-   "armadilha": "\"Palmas e Gurupi\" (76) inclui quem também atuou em Araguaína; para \"nunca em Araguaína\" é preciso tirar os 42 das três cidades.",
+   "armadilha": "Usar os 76 direto: 76/470 ≈ 16,2%, perto da alternativa B. Os 76 incluem os 42 que também atuaram em Araguaína.",
    "alerta": "",
    "essencial": {
     "pede": "O percentual dos 470 médicos que atuaram em Palmas e Gurupi, mas nunca em Araguaína.",
@@ -534,11 +530,11 @@
   ],
   "quadro": [
    {
-    "linha": "união = 470 − 36 = 434",
+    "linha": "470 − 36 = 434",
     "nota": "tirar quem não atuou nas três"
    },
    {
-    "linha": "392 + t = 434 → t = 434 − 392 = 42",
+    "linha": "235 + 212 + 258 − 127 − 76 − 110 + t = 434 → 392 + t = 434 → t = 42",
     "nota": "o 392 passa subtraindo"
    },
    {
@@ -546,7 +542,7 @@
     "nota": "Palmas e Gurupi sem Araguaína"
    },
    {
-    "linha": "34/470 ≈ 0,072",
+    "linha": "34/470 ≈ 0,0723 = 7,23% ≈ 7,2%",
     "nota": "percentual sobre os 470"
    }
   ],
@@ -560,7 +556,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7ac3030c": {
   "n": "39",
@@ -574,7 +573,7 @@
    "antes": {
     "texto": "São oito tempos; calcule a média e a mediana e subtraia. Com número par de dados, a mediana é a média dos dois valores centrais do rol. As alternativas só pedem comparar a diferença com 1 minuto.",
     "formulas": [
-     "média = soma ÷ 8",
+     "média = soma/8",
      "mediana (n = 8) = (4º termo + 5º termo)/2 no rol"
     ],
     "simbolos": [
@@ -596,37 +595,37 @@
    "passos": [
     {
      "faz": "Some os tempos e divida por 8",
-     "conta": "30 + 40 + 28 + 25 + 20 + 40 + 35 + 25 = 243 → 243/8 = 30,375 min",
-     "porque": "A média reparte o total de espera igualmente entre os oito pacientes.",
+     "conta": "30 + 40 + 28 + 25 + 20 + 40 + 35 + 25 = 243 | 243/8 = 30,375",
+     "porque": "A média é a soma dividida pela quantidade: reparte o total de espera igualmente entre os oito pacientes.",
      "tipo": "calcular"
     },
     {
      "faz": "Ordene e ache a mediana",
-     "conta": "20, 25, 25, 28, 30, 35, 40, 40 → (28 + 30)/2 = 29 min",
-     "porque": "Com oito dados não há um termo central único: a mediana é a média do 4º e do 5º termos.",
+     "conta": "20, 25, 25, 28, 30, 35, 40, 40 | (28 + 30)/2 = 29",
+     "porque": "A mediana é o valor do meio dos tempos em ordem crescente. Com oito dados não há um termo central único: a mediana é a média do 4.º e do 5.º termos, com três antes e três depois.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia as duas medidas",
-     "conta": "30,375 − 29 = 1,375 min",
+     "conta": "30,375 − 29 = 1,375",
      "porque": "A pergunta é a diferença entre os dois indicadores.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com 1 minuto",
-     "conta": "1,375 > 1 → alternativa D",
-     "porque": "A diferença passa de 1 minuto, que é o corte usado nas alternativas.",
+     "conta": "1,375 > 1",
+     "porque": "A diferença passa de 1 minuto: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a diferença é maior do que 1 minuto (1,375 min)",
-   "checagem": "Confira a média pelos desvios em relação a 29: −9, −4, −4, −1, +1, +6, +11, +11 somam 11; 11/8 = 1,375. A média fica 1,375 acima da mediana.",
+   "checagem": "Confira a média pelos desvios em relação a 29: −9 − 4 − 4 − 1 + 1 + 6 + 11 + 11 = 11 | 11/8 = 1,375. A média fica 1,375 acima da mediana.",
    "erradas": {
-    "A": "A não confere: a média é 243/8 = 30,375 e a mediana 29; elas não são iguais.",
-    "B": "B sai de arredondar a média 30,375 para 30: 30 − 29 = 1. Sem arredondar, a diferença é 1,375 min.",
-    "C": "C sai de tomar o 5º termo, 30, como mediana: 30,375 − 30 = 0,375. Com oito dados, a mediana é (28 + 30)/2 = 29."
+    "A": "Média e mediana não são iguais: a média é 243/8 = 30,375 e a mediana é (28 + 30)/2 = 29.",
+    "B": "Sai de arredondar a média 30,375 para 30: 30 − 29 = 1. Sem arredondar, a diferença é 30,375 − 29 = 1,375 min.",
+    "C": "Sai de tomar só o 5.º termo do rol, 30, como mediana: 30,375 − 30 = 0,375, menor que 1. Com oito dados, a mediana é a média do 4.º e do 5.º: (28 + 30)/2 = 29."
    },
-   "armadilha": "Com número par de dados, a mediana é a média dos dois centrais (28 e 30), e não um deles.",
+   "armadilha": "Tomar só um dos termos centrais como mediana: com o 30, a diferença fica 30,375 − 30 = 0,375, menor que 1 minuto (alternativa C). Com oito dados, a mediana é (28 + 30)/2 = 29.",
    "alerta": "",
    "essencial": {
     "pede": "A diferença entre a média e a mediana dos oito tempos de espera.",
@@ -650,12 +649,12 @@
     "nota": "média"
    },
    {
-    "linha": "20, 25, 25, 28, 30, 35, 40, 40 → (28 + 30)/2 = 29",
-    "nota": "mediana"
+    "linha": "(28 + 30)/2 = 29",
+    "nota": "mediana: 4.º e 5.º termos"
    },
    {
-    "linha": "30,375 − 29 = 1,375 > 1",
-    "nota": "diferença maior que 1 minuto"
+    "linha": "30,375 − 29 = 1,375",
+    "nota": "diferença, em minutos"
    }
   ],
   "visual": null,
@@ -668,6 +667,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

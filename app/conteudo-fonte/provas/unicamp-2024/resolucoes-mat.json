@@ -145,19 +145,19 @@
     {
      "faz": "Monte a igualdade de áreas",
      "conta": "4 × π × (d/2)² = π × 10²",
-     "porque": "Quatro individuais com a área da pizza de raio 10 cm.",
+     "porque": "O preço é proporcional à área, então quatro individuais custam o mesmo que a pizza grande inteira quando a soma das áreas é igual. Área do círculo = π × raio², e o raio é a metade do diâmetro: d/2 na individual e 20/2 = 10 cm na grande.",
      "tipo": "localizar"
     },
     {
      "faz": "Simplifique",
      "conta": "4 × d²/4 = 100 → d² = 100",
-     "porque": "O π se cancela e 4 × 1/4 = 1.",
+     "porque": "(d/2)² = d²/4. O π aparece dos dois lados e se cancela, e 4 × d²/4 = d².",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz e conclua",
      "conta": "d = 10 cm",
-     "porque": "É a alternativa C.",
+     "porque": "O número positivo que ao quadrado dá 100 é 10 (raiz quadrada de 100), pois 10 × 10 = 100. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -179,7 +179,7 @@
   "caminhos": [
    {
     "nome": "pela razão de semelhança",
-    "ideia": "Cada individual deve ter 1/4 da área da grande. Área 4 vezes menor pede diâmetro 2 vezes menor: 20 ÷ 2 = 10 cm."
+    "ideia": "Cada individual deve ter 1/4 da área da grande. Área 4 vezes menor pede diâmetro 2 vezes menor: 20/2 = 10 cm."
    }
   ],
   "quadro": [
@@ -215,7 +215,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2654e4db": {
   "n": "56",
@@ -700,8 +703,8 @@
    "passos": [
     {
      "faz": "Some os termos com x",
-     "conta": "x + 2x + ... + 2024x = x × 2024 × 2025/2",
-     "porque": "Soma de 1 a 2024.",
+     "conta": "p(kx) = kx + 2024 | x + 2x + … + 2024x = x × 2024 × 2025/2",
+     "porque": "Cada parcela é p(kx) = kx + 2024 (troque x por kx em p(x) = x + 2024), com k de 1 a 2024. Os termos com x dão x × (1 + 2 + … + 2024); essa soma é uma PA (progressão aritmética: cada termo é o anterior mais um valor fixo, aqui 1), que vale (primeiro + último) × número de termos/2 = (1 + 2024) × 2024/2.",
      "tipo": "calcular"
     },
     {
@@ -712,8 +715,8 @@
     },
     {
      "faz": "Monte e resolva",
-     "conta": "x × 2024 × 2025/2 + 2024 × 2024 = 0 → x × 2025/2 = −2024 → x = −4048/2025",
-     "porque": "Dividindo tudo por 2024.",
+     "conta": "x × 2024 × 2025/2 + 2024 × 2024 = 0 → x × 2025/2 + 2024 = 0 → x × 2025/2 = −2024 → x = −4048/2025",
+     "porque": "Dividindo tudo por 2024, sobra x × 2025/2 + 2024 = 0. O 2024 passa para o outro lado trocando de sinal, e o 2025/2 que multiplica passa dividindo: x = −2024 × 2/2025 = −4048/2025.",
      "tipo": "calcular"
     },
     {
@@ -724,8 +727,8 @@
     },
     {
      "faz": "Conclua",
-     "conta": "−2 < x < 0 → alternativa B",
-     "porque": "x é negativo e maior que −2.",
+     "conta": "−2 < x < 0",
+     "porque": "x é negativo e maior que −2: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -736,7 +739,7 @@
     "C": "Você errou o sinal ao passar 2024 para o outro lado. De x × 2025/2 + 2024 = 0 escreveu x × 2025/2 = +2024 e achou x = 4048/2025 ≈ 1,999. Mas com x positivo todas as parcelas kx + 2024 são positivas, e a soma nunca zera.",
     "D": "x > 2 não confere: com x positivo todas as parcelas seriam positivas, e a soma não daria zero."
    },
-   "armadilha": "Arredondar x para −2 e marcar x < −2: o valor é um pouco maior que −2.",
+   "armadilha": "Arredondar x ≈ −1,999 para −2 e marcar a alternativa A (x < −2): 4048/2025 é um pouco menor que 2, pois 2 × 2025 = 4050; então x fica logo acima de −2.",
    "alerta": "",
    "essencial": {
     "pede": "O intervalo em que está a solução x.",
@@ -752,19 +755,15 @@
   ],
   "quadro": [
    {
-    "linha": "x + 2x + ... + 2024x = x · (2024 · 2025)/2",
+    "linha": "x + 2x + … + 2024x = x × 2024 × 2025/2",
     "nota": "soma de 1 a 2024"
    },
    {
-    "linha": "2024 + ... + 2024 = 2024 · 2024",
-    "nota": "2024 parcelas iguais"
+    "linha": "2024 × 2024",
+    "nota": "2024 parcelas iguais a 2024"
    },
    {
-    "linha": "x · (2024 · 2025)/2 + 2024 · 2024 = 0",
-    "nota": "iguala a zero"
-   },
-   {
-    "linha": "x · 2025/2 = −2024",
+    "linha": "x × 2025/2 = −2024",
     "nota": "divide por 2024"
    },
    {
@@ -772,7 +771,7 @@
     "nota": "isola x"
    },
    {
-    "linha": "x ≈ −1,9990",
+    "linha": "−4048/2025 ≈ −1,9990",
     "nota": "em decimal"
    },
    {
@@ -790,7 +789,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc63ee250": {
   "n": "63",
@@ -823,25 +825,25 @@
     {
      "faz": "Escreva base e altura de MBN",
      "conta": "base MB = 1/2 | altura = h/2",
-     "porque": "M é ponto médio de AB; N está a meia altura.",
+     "porque": "M é ponto médio de AB e AB = 1 (enunciado), então MB = 1/2. N é o ponto médio de BC, que desce da base AB até a base CD; como as bases são paralelas, N fica na metade da altura h do trapézio (a distância entre as bases), a h/2 da reta AB. Essa é a altura de MBN em relação à base MB.",
      "tipo": "localizar"
     },
     {
      "faz": "Use a área de MBN",
-     "conta": "(1/2 × h/2)/2 = h/8 = 1 → h = 8",
-     "porque": "A área de MBN é 1.",
+     "conta": "(1/2 × h/2)/2 = 1 → h/8 = 1 → h = 8",
+     "porque": "Área do triângulo = base × altura/2, e a área de MBN é 1 (enunciado). O 8 que divide passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do trapézio",
      "conta": "(5 + 1) × 8/2 = 24",
-     "porque": "Bases 5 e 1, altura 8.",
+     "porque": "Área do trapézio = (base maior + base menor) × altura/2: bases CD = 5 e AB = 1, altura h = 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "24 → alternativa D",
-     "porque": "Área do trapézio ABCD.",
+     "conta": "",
+     "porque": "A área do trapézio ABCD é 24: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -849,10 +851,10 @@
    "checagem": "De volta: com h = 8, N está a 4 de AB, e a área de MBN é (0,5 × 4)/2 = 1.",
    "erradas": {
     "A": "18 não confere: a altura seria 2 × 18/6 = 6, e a área de MBN seria 6/8 = 0,75.",
-    "B": "20 não confere: a altura seria 2 × 20/6 ≈ 6,67, e a área de MBN seria cerca de 0,83.",
+    "B": "20 sai de usar só a base maior na fórmula, como num triângulo: 5 × 8/2 = 20. A área do trapézio soma as duas bases: (5 + 1) × 8/2 = 24.",
     "C": "22 não confere: a altura seria 2 × 22/6 ≈ 7,33, e a área de MBN seria cerca de 0,92."
    },
-   "armadilha": "Usar a altura inteira do trapézio como altura de MBN: N está na metade do lado BC.",
+   "armadilha": "Usar só a base maior na fórmula, como num triângulo: 5 × 8/2 = 20 (alternativa B). A área do trapézio soma as duas bases: (5 + 1) × 8/2 = 24.",
    "alerta": "",
    "essencial": {
     "pede": "A área do trapézio.",
@@ -868,32 +870,16 @@
   ],
   "quadro": [
    {
-    "linha": "MB = 1/2",
-    "nota": "metade de AB"
-   },
-   {
-    "linha": "altura de MBN = h/2",
-    "nota": "N no meio de BC"
-   },
-   {
-    "linha": "((1/2) · (h/2))/2 = 1",
+    "linha": "(1/2 × h/2)/2 = 1",
     "nota": "área de MBN"
    },
    {
-    "linha": "h/8 = 1",
-    "nota": "simplifica"
-   },
-   {
     "linha": "h = 8",
-    "nota": "multiplica por 8"
+    "nota": "o 8 passa multiplicando"
    },
    {
-    "linha": "A = ((5 + 1) · 8)/2",
+    "linha": "(5 + 1) × 8/2 = 24",
     "nota": "área do trapézio"
-   },
-   {
-    "linha": "A = 24",
-    "nota": "calcula"
    }
   ],
   "visual": null,
@@ -906,7 +892,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0020"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf6bb2653": {
   "n": "58",
@@ -935,25 +924,25 @@
     {
      "faz": "Escreva c",
      "conta": "c = 50 − a − (a + 2) = 48 − 2a",
-     "porque": "Os três somam 50.",
+     "porque": "Os três pedaços somam os 50 cm do graveto, e o enunciado dá b = a + 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Imponha a condição",
-     "conta": "c ≥ a + b → 48 − 2a ≥ 2a + 2",
-     "porque": "Sem triângulo: o maior não é menor que a soma dos outros.",
+     "conta": "c ≥ a + b → 48 − 2a ≥ a + (a + 2) → 48 − 2a ≥ 2a + 2",
+     "porque": "Três segmentos só formam triângulo se o maior for menor que a soma dos outros dois (desigualdade triangular). Não foi possível, então o maior, c, é maior ou igual a a + b. Troque c por 48 − 2a e b por a + 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "46 ≥ 4a → a ≤ 11,5",
-     "porque": "Isolando a.",
+     "conta": "46 ≥ 4a → a ≤ 46/4 → a ≤ 11,5",
+     "porque": "O 2 passa para a esquerda subtraindo e o −2a passa para a direita somando: 48 − 2 ≥ 2a + 2a, ou 46 ≥ 4a. Depois o 4 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "maior valor: a = 11,5 cm → alternativa C",
-     "porque": "Com a = 11,5, c = a + b exatamente.",
+     "conta": "",
+     "porque": "Com a = 11,5, c = a + b exatamente e o triângulo não fecha; qualquer a maior faria o triângulo existir. O maior valor é 11,5 cm: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -964,7 +953,7 @@
     "B": "10,5 cm também impede o triângulo (pedaços 10,5; 12,5; 27), mas não é o maior valor possível.",
     "D": "Com 12,5 cm os pedaços seriam 12,5; 14,5 e 23, e 12,5 + 14,5 = 27 > 23: o triângulo existiria."
    },
-   "armadilha": "Usar a desigualdade ao contrário e procurar valores para os quais o triângulo existe.",
+   "armadilha": "Usar a condição ao contrário, c < a + b, que é a de o triângulo existir: sai a > 11,5, e quem faz isso marca a alternativa D (12,5 cm). Aqui o triângulo não fechou, então c ≥ a + b e a ≤ 11,5.",
    "alerta": "",
    "essencial": {
     "pede": "O maior valor possível de a.",
@@ -980,16 +969,8 @@
   ],
   "quadro": [
    {
-    "linha": "b = a + 2",
-    "nota": "dado do problema"
-   },
-   {
-    "linha": "c = 50 − a − (a + 2)",
+    "linha": "c = 50 − a − (a + 2) = 48 − 2a",
     "nota": "total de 50 cm"
-   },
-   {
-    "linha": "c = 48 − 2a",
-    "nota": "simplifica"
    },
    {
     "linha": "48 − 2a ≥ a + (a + 2)",
@@ -1008,7 +989,7 @@
     "nota": "divide por 4"
    },
    {
-    "linha": "a ≤ 11,5 cm",
+    "linha": "a ≤ 11,5",
     "nota": "maior valor"
    }
   ],
@@ -1022,7 +1003,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P464ad2fe": {
   "n": "65",
@@ -1051,31 +1035,31 @@
     {
      "faz": "Ache FC",
      "conta": "FC = L × cos 60° = L/2",
-     "porque": "Triângulo BFC, retângulo em F, com hipotenusa BC = L.",
+     "porque": "No losango, ângulos opostos são iguais: o ângulo em C também mede 60°. No triângulo BFC, retângulo em F, a hipotenusa é BC = L (lado do losango) e FC é o cateto vizinho ao ângulo de 60°: FC = L × cos 60°, com cos 60° = 1/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o lado",
      "conta": "DC = DF + FC → L = 3 + L/2 → L = 6",
-     "porque": "F está entre D e C.",
+     "porque": "F está entre D e C, com DF = 3 (figura), e no losango todos os lados medem L.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache AE",
      "conta": "AE = AD − ED = 6 − 2 = 4",
-     "porque": "E está no lado AD.",
+     "porque": "E está no lado AD, que mede L = 6, com ED = 2 (figura).",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a lei dos cossenos",
-     "conta": "BE² = 4² + 6² − 2 × 4 × 6 × 1/2 = 16 + 36 − 24 = 28",
-     "porque": "No triângulo ABE, o ângulo em A mede 60°.",
+     "conta": "BE² = 4² + 6² − 2 × 4 × 6 × cos 60° → BE² = 16 + 36 − 24 → BE² = 28",
+     "porque": "No triângulo ABE conhecemos AE = 4 e AB = 6 e o ângulo entre eles, 60° em A: a lei dos cossenos dá o lado oposto, BE. cos 60° = 1/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "BE = √28 → alternativa C",
-     "porque": "Medida de BE.",
+     "conta": "BE = √28",
+     "porque": "BE mede √28, a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1083,10 +1067,10 @@
    "checagem": "Por coordenadas, com A = (0, 0) e B = (6, 0): E está a 4 de A na direção de 60° para baixo, E = (2, −2√3). BE² = (6 − 2)² + (2√3)² = 16 + 12 = 28.",
    "erradas": {
     "A": "Com BE = √26, a lei dos cossenos daria cos Â = (16 + 36 − 26)/48 ≈ 0,54, e cos 60° = 0,5.",
-    "B": "Quem marca B para na altura: BF² = 6² − 3² = 27, então BF = √27. Mas BF vai de B a DC, e o pedido é BE, de B a E, no lado AD. Falta a lei dos cossenos no triângulo ABE: BE² = 28.",
+    "B": "√27 é a altura BF: BF² = 6² − 3² = 27. Mas BF vai de B ao lado DC, e o pedido é BE, de B ao ponto E do lado AD. Falta a lei dos cossenos no triângulo ABE: BE² = 28.",
     "D": "Com BE = √29, a lei dos cossenos daria cos Â = (16 + 36 − 29)/48 ≈ 0,48, e cos 60° = 0,5."
    },
-   "armadilha": "Os números 2 e 3 da figura não são lados do triângulo ABE: servem para achar o lado do losango e o segmento AE.",
+   "armadilha": "Calcular a altura BF (BF² = 6² − 3² = 27) e marcar √27, alternativa B. BF vai de B ao lado DC; o pedido é BE, que vai de B ao ponto E do lado AD.",
    "alerta": "",
    "essencial": {
     "pede": "A medida do segmento BE.",
@@ -1102,44 +1086,24 @@
   ],
   "quadro": [
    {
-    "linha": "FC = L · cos 60°",
+    "linha": "FC = L × cos 60° = L/2",
     "nota": "triângulo BFC"
    },
    {
-    "linha": "FC = L/2",
-    "nota": "cos 60° = 1/2"
-   },
-   {
-    "linha": "L = 3 + L/2",
+    "linha": "L = 6",
     "nota": "DC = DF + FC"
    },
    {
-    "linha": "L/2 = 3",
-    "nota": "L/2 passa subtraindo"
-   },
-   {
-    "linha": "L = 6",
-    "nota": "multiplica por 2"
-   },
-   {
-    "linha": "AE = 6 − 2 = 4",
+    "linha": "AE = AD − ED = 6 − 2 = 4",
     "nota": "AE = AD − ED"
    },
    {
-    "linha": "BE² = 4² + 6² − 2 · 4 · 6 · (1/2)",
+    "linha": "BE² = 28",
     "nota": "lei dos cossenos"
    },
    {
-    "linha": "BE² = 16 + 36 − 24",
-    "nota": "calcula"
-   },
-   {
-    "linha": "BE² = 28",
-    "nota": "soma"
-   },
-   {
     "linha": "BE = √28",
-    "nota": "tira a raiz"
+    "nota": "raiz"
    }
   ],
   "visual": null,
@@ -1152,7 +1116,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc72be5da": {
   "n": "60",
@@ -1174,20 +1141,20 @@
    "passos": [
     {
      "faz": "Total",
-     "conta": "C(10, 2) = 45",
-     "porque": "Pares de 10 itens.",
+     "conta": "C(10, 2) = (10 × 9)/2 = 45",
+     "porque": "São 5 + 3 + 2 = 10 itens e Ana pega 2, sem ordem (combinação, C(10, 2)). 10 × 9 conta cada par duas vezes, por isso divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Proibidos",
-     "conta": "2 pirulitos: C(3, 2) = 3 | pirulito e bolo: 3 × 2 = 6 → 9",
-     "porque": "Pirulito sem fruta.",
+     "conta": "2 pirulitos: C(3, 2) = 3 | pirulito e bolo: 3 × 2 = 6 | 3 + 6 = 9",
+     "porque": "O pai proíbe pirulito sem fruta: com 2 itens, é pegar 2 pirulitos (3 pares) ou 1 dos 3 pirulitos com 1 dos 2 bolos (3 × 2 = 6).",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
-     "conta": "45 − 9 = 36 → alternativa B",
-     "porque": "Pares permitidos.",
+     "conta": "45 − 9 = 36",
+     "porque": "Tira os pares proibidos do total: 36 pares permitidos, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1198,7 +1165,7 @@
     "C": "45 é o total sem a restrição do pai.",
     "D": "47 é maior que o total de pares possíveis, 45."
    },
-   "armadilha": "Esquecer o par de dois pirulitos ou o par pirulito e bolo entre os proibidos.",
+   "armadilha": "Ignorar a regra do pai e contar todos os pares: C(10, 2) = 45, alternativa C. Saem os pares com pirulito e sem fruta: 2 pirulitos (3) e pirulito com bolo (6).",
    "alerta": "",
    "essencial": {
     "pede": "De quantas formas escolher.",
@@ -1214,15 +1181,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(10, 2) = 45",
+    "linha": "C(10, 2) = (10 × 9)/2 = 45",
     "nota": "total"
    },
    {
-    "linha": "3 + 6 = 9",
+    "linha": "2 pirulitos: C(3, 2) = 3 | pirulito e bolo: 3 × 2 = 6 | 3 + 6 = 9",
     "nota": "proibidos"
    },
    {
-    "linha": "36",
+    "linha": "45 − 9 = 36",
     "nota": "permitidos"
    }
   ],
@@ -1236,7 +1203,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4c5bc9cd": {
   "n": "61",
@@ -1257,32 +1227,32 @@
    "pista": "Quantas pedrinhas de cada cor restam?",
    "passos": [
     {
-     "faz": "Restantes",
+     "faz": "Conte o que sobrou",
      "conta": "brancas 60 − 35 = 25 | pretas 40 − 25 = 15 | total 40",
-     "porque": "Já jogadas não voltam.",
+     "porque": "As pedrinhas jogadas não voltam à sacola: das 100, sobram 100 − 60 = 40.",
      "tipo": "calcular"
     },
     {
-     "faz": "Duas brancas",
-     "conta": "(25/40) × (24/39) = 600/1 560",
-     "porque": "Sem reposição.",
+     "faz": "Duas brancas seguidas",
+     "conta": "(25/40) × (24/39) = 600/1560",
+     "porque": "A 1ª tem 25 brancas em 40. Se ela for branca, sobram 24 brancas em 39. As duas precisam acontecer: multiplica a chance da 1ª pela da 2ª, já sabendo que a 1ª foi branca.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique",
-     "conta": "600/1 560 = 5/13 → alternativa B",
-     "porque": "Divida por 120.",
+     "conta": "600/1560 = 5/13",
+     "porque": "600 = 5 × 120 e 1560 = 13 × 120: dividindo em cima e embaixo por 120, fica 5/13. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 5/13.",
    "checagem": "Por combinações: C(25, 2)/C(40, 2) = 300/780 = 5/13.",
    "erradas": {
-    "A": "7/13 não confere: (25/40) × (24/39) = 5/13.",
-    "C": "11/52 não confere: (25/40) × (24/39) = 5/13.",
+    "A": "7/13 não confere: nenhuma contagem com o que sobrou chega a ele. Os enganos comuns dão outros valores: usar a sacola cheia, 60/100 × 59/99 = 59/165, ou repor a pedrinha, (25/40) × (25/40) = 25/64. Sem reposição, com o que restou: 5/13.",
+    "C": "11/52 não confere: nenhuma contagem com o que sobrou chega a ele. O engano mais perto é calcular duas pretas, 7/52 (alternativa D). Para duas brancas: (25/40) × (24/39) = 5/13.",
     "D": "Quem marca D calcula a chance de duas pretas, não de duas brancas: (15/40) × (14/39) = 210/1 560 = 7/52. O enunciado pede brancas: 25 de 40, depois 24 de 39, que dá 5/13."
    },
-   "armadilha": "Usar a sacola cheia (60/100 × 59/99): as 60 já jogadas mudaram a composição.",
+   "armadilha": "Trocar as cores e calcular duas pretas: (15/40) × (14/39) = 7/52, alternativa D. O enunciado pede brancas: (25/40) × (24/39) = 5/13.",
    "alerta": "",
    "essencial": {
     "pede": "P(as próximas duas brancas).",
@@ -1298,15 +1268,15 @@
   ],
   "quadro": [
    {
-    "linha": "25 brancas, 15 pretas",
+    "linha": "brancas 60 − 35 = 25 | pretas 40 − 25 = 15 | total 40",
     "nota": "restante"
    },
    {
-    "linha": "(25/40)(24/39)",
+    "linha": "(25/40) × (24/39) = 600/1560",
     "nota": "produto"
    },
    {
-    "linha": "5/13",
+    "linha": "600/1560 = 5/13",
     "nota": "resultado"
    }
   ],
@@ -1320,7 +1290,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6ef08269": {
   "n": "55",
@@ -1342,32 +1315,32 @@
    "pista": "Reescreva a segunda regra na forma \"se …, então …\".",
    "passos": [
     {
-     "faz": "Regra de Bruna",
-     "conta": "Bruna patins → Carol bicicleta",
-     "porque": "\"Apenas quando\".",
+     "faz": "Reescreva a regra de Bruna",
+     "conta": "se Bruna anda de patins, então Carol anda de bicicleta",
+     "porque": "\"Apenas quando\" marca a condição necessária: Bruna só anda de patins se Carol estiver de bicicleta. Então, sempre que Bruna está de patins, Carol está de bicicleta.",
      "tipo": "localizar"
     },
     {
-     "faz": "Contrapositiva",
-     "conta": "Carol não anda de bicicleta (anda de patins) → Bruna não anda de patins",
-     "porque": "Carol andou de patins.",
+     "faz": "Use a contrapositiva",
+     "conta": "se Carol não anda de bicicleta, então Bruna não anda de patins",
+     "porque": "A contrapositiva troca as duas partes de lugar e nega as duas; ela diz o mesmo que a regra: se Bruna estivesse de patins, Carol estaria de bicicleta.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclusão",
-     "conta": "Bruna não andou de patins → alternativa D",
-     "porque": "Necessariamente.",
+     "faz": "Aplique ao fim de semana",
+     "conta": "Carol andou de patins = Carol não andou de bicicleta | Bruna não andou de patins",
+     "porque": "Cada amiga anda de patins ou de bicicleta, então Carol de patins é Carol não de bicicleta, e a contrapositiva vale: alternativa D. A regra de Ana não decide nada: ela diz o que acontece quando Ana anda de patins, não quando Carol anda.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — Bruna não andou de patins.",
    "checagem": "Suponha que Bruna andou de patins: pela regra, Carol teria andado de bicicleta, o que contradiz o dado. Logo Bruna não andou de patins.",
    "erradas": {
-    "A": "\"Se Ana anda de patins, Carol anda de patins\" não permite concluir nada sobre Ana quando Carol anda de patins.",
+    "A": "Inverte a regra de Ana: ela diz que Ana de patins leva Carol de patins, não o contrário. Carol de patins não obriga Ana a nada.",
     "B": "Ana pode ter andado de patins ou de bicicleta: a regra não força nenhum dos dois.",
     "C": "Bruna andar de patins exigiria Carol de bicicleta, o que não aconteceu."
    },
-   "armadilha": "Inverter a condicional: de \"Ana patins → Carol patins\" concluir \"Carol patins → Ana patins\".",
+   "armadilha": "Inverter a condicional: de \"se Ana anda de patins, Carol anda de patins\" concluir \"se Carol anda de patins, Ana anda de patins\" e marcar a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "O que é necessariamente verdade.",
@@ -1383,16 +1356,12 @@
   ],
   "quadro": [
    {
-    "linha": "Bruna patins → Carol bicicleta",
-    "nota": "regra"
+    "linha": "se Bruna anda de patins, então Carol anda de bicicleta",
+    "nota": "regra de Bruna"
    },
    {
-    "linha": "Carol patins",
-    "nota": "dado"
-   },
-   {
-    "linha": "Bruna não patins",
-    "nota": "conclusão"
+    "linha": "se Carol não anda de bicicleta, então Bruna não anda de patins",
+    "nota": "contrapositiva"
    }
   ],
   "visual": null,
@@ -1405,6 +1374,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

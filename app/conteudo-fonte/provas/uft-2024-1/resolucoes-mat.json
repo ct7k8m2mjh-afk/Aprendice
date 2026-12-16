@@ -202,7 +202,7 @@
    "passos": [
     {
      "faz": "Escreva o 1 na mesma base",
-     "conta": "(1/7)^(3x − 1) ≥ (1/7)^0",
+     "conta": "(1/7)^(3x − 1) ≥ 1 → (1/7)^(3x − 1) ≥ (1/7)^0",
      "porque": "Todo número diferente de zero elevado a 0 vale 1.",
      "tipo": "localizar"
     },
@@ -214,13 +214,13 @@
     },
     {
      "faz": "Isole x",
-     "conta": "3x − 1 ≤ 0 → 3x ≤ 0 + 1 → 3x ≤ 1 → x ≤ 1/3",
+     "conta": "3x ≤ 0 + 1 → 3x ≤ 1 → x ≤ 1/3",
      "porque": "O −1 troca de lado e vira +1; o 3 que multiplica vai dividindo (positivo, não inverte).",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o conjunto",
-     "conta": "U = {x ∈ ℝ | x ≤ 1/3} → alternativa A",
+     "conta": "U = {x ∈ ℝ / x ≤ 1/3}",
      "porque": "É o conjunto da alternativa A.",
      "tipo": "concluir"
     }
@@ -228,11 +228,11 @@
    "resposta": "Alternativa A — {x ∈ ℝ / x ≤ 1/3}",
    "checagem": "Teste x = 0: (1/7)^(−1) = 7 ≥ 1, vale. Teste x = 1: (1/7)^2 = 1/49 < 1, não vale. Bate com x ≤ 1/3.",
    "erradas": {
-    "B": "x ≤ 1/7 não confere: deixa de fora x = 0,3, que satisfaz, porque (1/7)^(−0,1) é maior que 1.",
-    "C": "x ≥ 3/7 não confere: x = 1 está nele, mas (1/7)^2 = 1/49 < 1.",
-    "D": "x ≥ 2/3 não confere: x = 1 está nele, mas (1/7)^2 = 1/49 < 1."
+    "B": "x ≤ 1/7 acerta o sentido, mas 1/7 é a base, não o valor que zera o expoente 3x − 1 (x = 1/3). Teste: x = 0,3 fica fora de x ≤ 1/7, mas serve: 3 × 0,3 − 1 = −0,1 e (1/7)^(−0,1) = 7^0,1, maior que 1.",
+    "C": "x ≥ 3/7 não confere: x = 1 está nele, mas (1/7)^2 = 1/49 < 1. O engano mais perto é não inverter o sinal: 3x − 1 ≥ 0 também põe o conjunto do lado dos maiores.",
+    "D": "x ≥ 2/3 sai de comparar o expoente com o 1 do lado direito, sem escrevê-lo como (1/7)^0, e manter o ≥: 3x − 1 ≥ 1, 3x ≥ 2, x ≥ 2/3. Teste: x = 1 está em x ≥ 2/3, mas (1/7)^2 = 1/49 < 1."
    },
-   "armadilha": "Base menor que 1: ao comparar os expoentes, o sinal ≥ vira ≤.",
+   "armadilha": "Comparar o expoente com o próprio 1 do lado direito e manter o ≥: 3x − 1 ≥ 1 dá x ≥ 2/3, a alternativa D. O 1 é (1/7)^0, e com base menor que 1 o sinal vira: 3x − 1 ≤ 0, x ≤ 1/3.",
    "alerta": "",
    "essencial": {
     "pede": "O conjunto solução de (1/7)^(3x − 1) ≥ 1.",
@@ -278,7 +278,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb3fb530f": {
   "n": "30",
@@ -306,37 +309,30 @@
    "passos": [
     {
      "faz": "Identifique a hipotenusa",
-     "conta": "a > b e a > c → a é a hipotenusa",
-     "porque": "No triângulo retângulo, a hipotenusa é o maior lado.",
+     "porque": "O enunciado diz a > b e a > c: a é o maior lado. No triângulo retângulo, o maior lado é a hipotenusa (o lado oposto ao ângulo reto); b e c são os catetos.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste a afirmativa I",
-     "conta": "a = b + c → falsa (ex.: 5 ≠ 3 + 4 = 7)",
-     "porque": "Se a fosse b + c, os três pontos ficariam alinhados e não haveria triângulo.",
+     "conta": "5 ≠ 3 + 4 = 7",
+     "porque": "Afirmativa I: a = b + c. No triângulo retângulo 3, 4, 5 (3² + 4² = 9 + 16 = 25 = 5²), a = 5 e b + c = 7: a I é falsa. Além disso, se a fosse b + c, os três vértices ficariam alinhados e não haveria triângulo.",
      "tipo": "eliminar"
     },
     {
      "faz": "Confirme II e III",
-     "conta": "II: a < b + c (desigualdade triangular) | III: a² = b² + c² (Pitágoras)",
-     "porque": "II vale em todo triângulo; III vale porque a é a hipotenusa.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "II e III corretas → alternativa B",
-     "porque": "Só a I é falsa.",
+     "conta": "5 < 3 + 4 = 7 | 5² = 3² + 4² = 25",
+     "porque": "Afirmativa II, a < b + c, é a desigualdade triangular: em todo triângulo, cada lado é menor que a soma dos outros dois (ir direto é mais curto que passar pelo outro vértice). Afirmativa III, a² = b² + c², é Pitágoras com a como hipotenusa. As duas valem e só a I é falsa: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — apenas as afirmativas II e III estão corretas",
    "checagem": "No triângulo 3, 4, 5 (com a = 5): 5 < 3 + 4 = 7, 5² = 25 = 9 + 16, e 5 ≠ 7. Só II e III passam.",
    "erradas": {
-    "A": "Inclui a I, falsa: a = b + c contradiz a desigualdade triangular; no 3, 4, 5, 5 ≠ 7.",
+    "A": "Inclui a I, falsa: a = b + c contradiz a desigualdade triangular, e no triângulo 3, 4, 5, 5 ≠ 7.",
     "C": "Inclui a I, falsa (5 ≠ 3 + 4 no triângulo 3, 4, 5), e deixa de fora a II, que vale em todo triângulo.",
     "D": "A I é falsa: a soma dos catetos é sempre maior que a hipotenusa (3 + 4 = 7 > 5)."
    },
-   "armadilha": "Confundir a² = b² + c² com a = b + c: a raiz de uma soma não é a soma das raízes.",
+   "armadilha": "Achar que a = b + c vale por lembrar Pitágoras sem os quadrados e marcar todas como corretas, alternativa D. No triângulo 3, 4, 5, 5 ≠ 3 + 4 = 7: a I é falsa.",
    "alerta": "",
    "essencial": {
     "pede": "Quais relações valem entre os lados inteiros de um triângulo retângulo com a como maior lado.",
@@ -352,11 +348,7 @@
   ],
   "quadro": [
    {
-    "linha": "a > b, a > c → a = hipotenusa",
-    "nota": "maior lado"
-   },
-   {
-    "linha": "5 = 3 + 4? 5 ≠ 7",
+    "linha": "5 ≠ 3 + 4 = 7",
     "nota": "I falsa"
    },
    {
@@ -364,7 +356,7 @@
     "nota": "II verdadeira"
    },
    {
-    "linha": "5² = 3² + 4² → 25 = 25",
+    "linha": "5² = 3² + 4² = 25",
     "nota": "III verdadeira"
    }
   ],
@@ -378,7 +370,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0f7be864": {
   "n": "29",
@@ -393,7 +388,8 @@
     "texto": "Os três ângulos internos de qualquer triângulo somam 180°. O enunciado escreve γ e β em função de α, então tudo vira uma equação só em α. Atenção à cadeia: β é o triplo de γ, e não de α.",
     "formulas": [
      "α + β + γ = 180°",
-     "γ = α + 20° ; β = 3γ"
+     "γ = α + 20°",
+     "β = 3γ"
     ],
     "simbolos": [
      [
@@ -411,7 +407,7 @@
     {
      "faz": "Escreva β em função de α",
      "conta": "β = 3γ → β = 3(α + 20°) → β = 3α + 60°",
-     "porque": "β é o triplo de γ, e γ já está escrito como α + 20°; o 3 multiplica as duas parcelas.",
+     "porque": "O enunciado diz que γ mede 20° a mais que α (γ = α + 20°) e que β é o triplo de γ (β = 3γ). Troque γ por α + 20°; o 3 multiplica as duas parcelas.",
      "tipo": "calcular"
     },
     {
@@ -422,14 +418,14 @@
     },
     {
      "faz": "Isole α",
-     "conta": "5α + 80° = 180° → 5α = 100° → α = 20°",
+     "conta": "5α = 180° − 80° → 5α = 100° → α = 100°/5 → α = 20°",
      "porque": "O 80° passa para o outro lado subtraindo e o 5 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Confira e marque",
-     "conta": "α = 20° → γ = 40° ; β = 120° → alternativa B",
-     "porque": "A pergunta é o ângulo α. β = 120° é obtuso, como o enunciado diz.",
+     "conta": "",
+     "porque": "Conferindo: γ = 20° + 20° = 40° e β = 3 × 40° = 120°, que é obtuso, como o enunciado diz. A pergunta é o ângulo α = 20°: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -440,7 +436,7 @@
     "C": "40° sai de parar em γ: γ = 20° + 20° = 40°. A pergunta é α.",
     "D": "60° sai de α + γ = 20° + 40° = 60°, o ângulo externo em β, e não o ângulo α."
    },
-   "armadilha": "Fazer β = 3α em vez de β = 3γ: a relação do triplo é com γ.",
+   "armadilha": "Parar em γ: a conta dá α = 20° e γ = α + 20° = 40°, e quem responde γ marca a alternativa C (40°). A pergunta é o ângulo α.",
    "alerta": "",
    "essencial": {
     "pede": "A medida do ângulo α.",
@@ -456,11 +452,11 @@
   ],
   "quadro": [
    {
-    "linha": "β = 3(α + 20°) = 3α + 60°",
+    "linha": "β = 3α + 60°",
     "nota": "distribuiu o 3"
    },
    {
-    "linha": "α + α + 20° + 3α + 60° = 180°",
+    "linha": "α + (α + 20°) + (3α + 60°) = 180°",
     "nota": "soma dos ângulos internos"
    },
    {
@@ -472,7 +468,7 @@
     "nota": "80° passou subtraindo"
    },
    {
-    "linha": "α = 100°/5 = 20°",
+    "linha": "α = 20°",
     "nota": "o 5 passou dividindo"
    }
   ],
@@ -486,7 +482,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc5f37fb2": {
   "n": "32",
@@ -515,7 +514,7 @@
     {
      "faz": "Conte puras e misturas de duas",
      "conta": "C(4, 1) = 4 | C(4, 2) = (4 × 3)/2 → 6",
-     "porque": "Puras são as 4 essências; pares sem ordem são (4 × 3)/2.",
+     "porque": "Cada aroma é um grupo de essências, e a ordem não muda o aroma: é combinação, C(4, k) = quantos grupos de k essências se formam com as 4. Puras: as 4 essências. Pares: 4 × 3 conta cada par duas vezes, por isso divide por 2.",
      "tipo": "calcular"
     },
     {
@@ -527,13 +526,7 @@
     {
      "faz": "Some os tamanhos",
      "conta": "4 + 6 + 4 + 1 = 15",
-     "porque": "Cada aroma tem um número definido de essências, então os grupos se somam sem repetição.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "15 aromas → alternativa C",
-     "porque": "O máximo de aromas distintos é 15.",
+     "porque": "Cada aroma tem um número definido de essências, então os grupos se somam sem repetição: 15 aromas, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -542,9 +535,9 @@
    "erradas": {
     "A": "20 não confere: por tamanho de mistura há só 4 + 6 + 4 + 1 = 15 aromas, e nem contando a mistura vazia (16) se chega a 20.",
     "B": "18 não confere: 15 aromas pela soma dos tamanhos; mesmo somando a mistura vazia são 16, não 18.",
-    "D": "12 não confere: os 7 aromas antigos continuam e a rosa cria 2³ = 8 novos (ela pura ou com cada subconjunto das outras 3), 7 + 8 = 15."
+    "D": "12 sai de 7 + 1 + 3 + 1: soma aos 7 antigos a rosa pura, a rosa com cada uma e a mistura das quatro, e esquece a rosa com duas das antigas (3 aromas). A rosa cria 1 + 3 + 3 + 1 = 8 novos: 7 + 8 = 15."
    },
-   "armadilha": "Esquecer um tamanho de mistura (a de quatro essências ou as puras) deixa a contagem incompleta.",
+   "armadilha": "Somar aos 7 aromas antigos só a rosa pura, a rosa com cada essência e a mistura das quatro: 7 + 1 + 3 + 1 = 12, alternativa D. Faltam as 3 misturas da rosa com duas das antigas: 12 + 3 = 15.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos aromas diferentes saem de 4 essências misturadas sem ordem.",
@@ -560,10 +553,6 @@
   ],
   "quadro": [
    {
-    "linha": "C(4, 1) + C(4, 2) + C(4, 3) + C(4, 4)",
-    "nota": "misturas de 1, 2, 3 e 4 essências"
-   },
-   {
     "linha": "4 + 6 + 4 + 1 = 15",
     "nota": "aromas distintos"
    }
@@ -578,7 +567,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P86e5014c": {
   "n": "25",
@@ -609,13 +601,13 @@
    "passos": [
     {
      "faz": "Teste a afirmativa I",
-     "conta": "\"houve redução dos percentuais de homens e mulheres em todas as faixas etárias até 34 anos\" + \"houve crescimento em todas as demais faixas etárias acima de 34 anos\"",
-     "porque": "O texto diz que a participação até 34 anos caiu e acima de 34 subiu: I resume isso e é verdadeira para a banca.",
+     "conta": "até 34 anos: percentuais caem | acima de 34 anos: percentuais sobem",
+     "porque": "O texto diz que os percentuais caíram em todas as faixas até 34 anos e subiram em todas acima de 34: a afirmativa I resume isso e é verdadeira.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste II e III",
-     "conta": "\"Nos grupos mais jovens, existe maior proporção de homens.\" | \"A partir dos 30 anos, o percentual de mulheres é maior que o de homens\"",
+     "conta": "0 a 24 anos: homens > mulheres | a partir de 30 anos: mulheres > homens",
      "porque": "Nos jovens há mais homens, não mais mulheres: II é falsa. E as proporções mudam com a idade: III é falsa.",
      "tipo": "eliminar"
     },
@@ -627,8 +619,8 @@
     },
     {
      "faz": "Junte as corretas",
-     "conta": "I e IV corretas → alternativa D",
-     "porque": "II e III caem pelo próprio texto.",
+     "conta": "",
+     "porque": "Só as afirmativas I e IV são verdadeiras: é a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -639,7 +631,7 @@
     "B": "Aceita II e III, que são falsas (há mais homens entre os jovens e mais mulheres a partir dos 30), e deixa de fora a I.",
     "C": "Aceita a III, que é falsa: a proporção muda com a idade, e deixa de fora a IV, verdadeira pela barra de 80 anos ou mais."
    },
-   "armadilha": "Ler \"grupos mais jovens\" com mais mulheres: o texto e o gráfico mostram o contrário.",
+   "armadilha": "Aceitar a afirmativa II sem conferir leva à alternativa A (I, II e IV). O texto diz que nos grupos mais jovens há maior proporção de homens, e as barras de 0 a 24 anos são maiores do lado deles.",
    "alerta": "A afirmativa I fala em população que \"diminuiu\", mas o texto e a pirâmide tratam de percentuais da população, não de números absolutos. A banca considerou I correta como resumo da frase do texto sobre os percentuais; vale o gabarito oficial.",
    "essencial": {
     "pede": "Quais afirmativas sobre a pirâmide etária estão corretas.",
@@ -650,25 +642,21 @@
   "caminhos": [
    {
     "nome": "eliminação",
-    "ideia": "II é falsa pela frase do texto sobre os jovens: isso já derruba A e B; III falsa derruba C."
+    "ideia": "II é falsa pela frase do texto sobre os jovens: isso já derruba as alternativas A e B; III falsa derruba a alternativa C."
    }
   ],
   "quadro": [
    {
-    "linha": "até 34 anos: % ↓ | acima de 34: % ↑",
-    "nota": "I correta (texto)"
+    "linha": "até 34 anos: percentuais caem | acima de 34 anos: percentuais sobem",
+    "nota": "I correta"
    },
    {
-    "linha": "jovens: homens > mulheres",
+    "linha": "0 a 24 anos: homens > mulheres",
     "nota": "II falsa"
    },
    {
-    "linha": "30 anos ou mais: mulheres > homens",
+    "linha": "a partir de 30 anos: mulheres > homens",
     "nota": "III falsa"
-   },
-   {
-    "linha": "80+: mulheres ≈ 1,4 > homens ≈ 0,8",
-    "nota": "IV correta"
    }
   ],
   "visual": null,
@@ -681,7 +669,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1049812b": {
   "n": "26",
@@ -695,7 +686,7 @@
    "antes": {
     "texto": "O quadro traz duas colunas que medem coisas diferentes: número de pessoas quilombolas e percentual de quilombolas na população do município. Cada afirmativa usa uma das duas; leia a coluna certa antes de comparar.",
     "formulas": [
-     "percentual = pessoas quilombolas ÷ população do município × 100"
+     "percentual = pessoas quilombolas/população do município × 100"
     ],
     "simbolos": [
      [
@@ -708,14 +699,14 @@
    "passos": [
     {
      "faz": "Teste a afirmativa I",
-     "conta": "Mateiros: 1.190 | Arraias: 1.572 → 1.190 < 1.572",
-     "porque": "I fala do número de pessoas: Mateiros tem menos quilombolas que Arraias, então I é falsa.",
+     "conta": "1.190 < 1.572",
+     "porque": "I fala do número de pessoas (coluna Pessoas Quilombolas): Mateiros tem 1.190 e Arraias, 1.572. I é falsa.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste a afirmativa II",
-     "conta": "Aragominas: 15,67% | São Félix do Tocantins: 38,25% → 15,67 < 38,25",
-     "porque": "II fala de percentual, e o de Aragominas é menor: II é falsa.",
+     "conta": "15,67 < 38,25",
+     "porque": "II fala de percentual (última coluna): Aragominas tem 15,67% e São Félix do Tocantins, 38,25%. II é falsa.",
      "tipo": "comparar"
     },
     {
@@ -726,8 +717,8 @@
     },
     {
      "faz": "Conclua",
-     "conta": "só III correta → alternativa C",
-     "porque": "I e II caem na comparação direta.",
+     "conta": "",
+     "porque": "Só a III está correta: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -735,10 +726,10 @@
    "checagem": "Refaça o percentual de Mateiros: 1.190/2.748 ≈ 0,4330 = 43,30%, igual ao quadro. Mateiros tem o maior percentual com poucos habitantes, por isso fica atrás de Arraias em número de pessoas.",
    "erradas": {
     "A": "Aceita I e II, as duas falsas: 1.190 < 1.572 e 15,67% < 38,25%.",
-    "B": "Aceita a II, falsa: o percentual de Aragominas (15,67%) é menor que o de São Félix do Tocantins (38,25%).",
-    "D": "Aceita I e II: quem tem o maior percentual (Mateiros) não tem o maior número de quilombolas; Arraias tem 1.572 contra 1.190."
+    "B": "Quem aceita a II leu a coluna de pessoas: Aragominas tem 829 quilombolas, mais que os 682 de São Félix do Tocantins. Mas a II fala de percentual: 15,67% contra 38,25%, então é falsa.",
+    "D": "Aceita I e II. Quem tem o maior percentual (Mateiros) não tem o maior número de quilombolas: Arraias tem 1.572 contra 1.190. E o percentual de Aragominas (15,67%) é menor que o de São Félix do Tocantins (38,25%)."
    },
-   "armadilha": "Maior percentual não quer dizer mais pessoas: Mateiros lidera em percentual, mas Arraias tem mais quilombolas.",
+   "armadilha": "Ler a II na coluna de pessoas: Aragominas (829) supera São Félix do Tocantins (682), a II parece certa e leva à alternativa B. A II fala de percentual, e 15,67% é menor que 38,25%.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre o quadro estão corretas.",
@@ -776,6 +767,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

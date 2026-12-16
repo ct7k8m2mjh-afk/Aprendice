@@ -480,38 +480,38 @@
    "passos": [
     {
      "faz": "Separe o expoente",
-     "conta": "2^(x + 2) = 2^x × 4",
-     "porque": "Produto de potências de mesma base soma expoentes; o caminho de volta separa a soma em produto.",
+     "conta": "2^(x + 2) = 2^x × 2² = 4 × 2^x",
+     "porque": "Produto de potências de mesma base soma os expoentes, a^m × a^n = a^(m + n); lido de trás para a frente, 2^(x + 2) = 2^x × 2², e 2² = 2 × 2 = 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Ponha 2^x em evidência",
-     "conta": "4 × 2^x + 2^x = 80 → 5 × 2^x = 80",
+     "conta": "2^(x + 2) + 2^x = 80 → 4 × 2^x + 2^x = 80 → 5 × 2^x = 80",
      "porque": "4 vezes alguma coisa mais uma vez a mesma coisa dá 5 vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole 2^x",
-     "conta": "5 × 2^x = 80 → 2^x = 80/5 → 2^x = 16",
+     "conta": "2^x = 80/5 → 2^x = 16",
      "porque": "O 5 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale as bases e responda",
-     "conta": "2^x = 2^4 → x = 4 → alternativa C",
-     "porque": "16 = 2^4.",
+     "conta": "2^x = 2^4 → x = 4",
+     "porque": "16 = 2 × 2 × 2 × 2 = 2^4. Com a mesma base 2, potências iguais têm expoentes iguais: x = 4, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 4",
    "checagem": "Substitua x = 4: 2^6 + 2^4 = 64 + 16 = 80. Fecha.",
    "erradas": {
-    "A": "2 não confere: 2^4 + 2^2 = 16 + 4 = 20, e não 80.",
-    "B": "3 não confere: 2^5 + 2^3 = 32 + 8 = 40, metade de 80.",
-    "D": "5 não confere: 2^7 + 2^5 = 128 + 32 = 160, o dobro de 80.",
-    "E": "6 não confere: 2^8 + 2^6 = 256 + 64 = 320."
+    "A": "2 sai de tratar o 16 como 2^(x + 2): x + 2 = 4 dá x = 2. Mas o 16 é 2^x, então x = 4. Com x = 2 a soma é 2^4 + 2^2 = 16 + 4 = 20, e não 80.",
+    "B": "3 não confere: 2^5 + 2^3 = 32 + 8 = 40, metade de 80. O engano mais perto é errar o fator de 2^(x + 2): ele é 2^x × 2² = 4 × 2^x, e 5 × 2^x = 80 pede 2^x = 16.",
+    "D": "5 não confere: 2^7 + 2^5 = 128 + 32 = 160, o dobro de 80. O engano mais perto é contar um 2 a mais ao escrever 16 como potência: 16 = 2 × 2 × 2 × 2 = 2^4.",
+    "E": "6 é o expoente de 64 = 2^(x + 2), não o x: quem testa potências de 2 vê 64 + 16 = 80 e marca o 6, mas 6 = x + 2, então x = 4. Com x = 6 a soma seria 2^8 + 2^6 = 256 + 64 = 320."
    },
-   "armadilha": "2^(x+2) é 4 × 2^x, e não 2^x + 2.",
+   "armadilha": "Ver que 64 + 16 = 80 e responder 6, o expoente de 64 = 2^6, a alternativa E: esse 6 é x + 2, então x = 4.",
    "alerta": "",
    "essencial": {
     "pede": "O x real com 2^(x+2) + 2^x = 80.",
@@ -561,7 +561,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6b2cea4d": {
   "n": "11",
@@ -594,14 +597,14 @@
    "passos": [
     {
      "faz": "Escolha lado 3 e marque os pedaços",
-     "conta": "AP = 1 | PB = 2 ; BQ = 1 | QC = 2",
-     "porque": "Com lado 3, um terço vale 1 e o resto vale 2. O mesmo vale nos quatro lados, por isso os quatro cantos são iguais.",
+     "conta": "AP = 1 | PB = 2 | BQ = 1 | QC = 2",
+     "porque": "A razão entre áreas não depende do tamanho do quadrado; com lado 3 os terços ficam inteiros: um terço vale 1 e o resto vale 2. O mesmo vale nos quatro lados, por isso os quatro cantos são triângulos iguais.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a área de um triângulo do canto",
-     "conta": "canto B: catetos PB = 2 e BQ = 1 → (2 × 1)/2 = 1",
-     "porque": "O triângulo PBQ tem ângulo reto em B; os catetos são os pedaços dos lados que chegam a B.",
+     "conta": "(2 × 1)/2 = 1",
+     "porque": "O canto em B é o triângulo PBQ, com ângulo reto em B (canto do quadrado) e catetos PB = 2 e BQ = 1. Área do triângulo retângulo = (cateto × cateto)/2.",
      "tipo": "calcular"
     },
     {
@@ -612,8 +615,8 @@
     },
     {
      "faz": "Monte a razão e marque",
-     "conta": "5/9 → alternativa E",
-     "porque": "Área de PQRS sobre área de ABCD: 5 sobre 9.",
+     "conta": "5/9",
+     "porque": "Área de PQRS sobre área de ABCD: 5/9, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -622,10 +625,10 @@
    "erradas": {
     "A": "1/5 não confere: com lado 3, PQRS teria área 9 × 1/5 = 1,8, mas o lado de PQRS mede √5 e a área é 5.",
     "B": "2/7 não confere: daria 9 × 2/7 ≈ 2,57 de área, cerca da metade do valor real 5 (lado √5).",
-    "C": "2/3 não confere: daria área 6 e cantos somando 3, mas cada canto tem catetos 1 e 2 e área 1, total 4.",
+    "C": "2/3 é a razão entre os segmentos PB e AB, não entre as áreas: com lado 3, PQRS tem 9 − 4 × 1 = 5 de área, e a razão é 5/9.",
     "D": "7/11 não confere: com lado 3, daria 9 × 7/11 ≈ 5,73, e não os 5 que sobram depois de tirar os quatro cantos de área 1."
    },
-   "armadilha": "Os pontos dividem os lados em 1/3 e 2/3: o triângulo de cada canto tem um cateto de 1 e outro de 2, não dois catetos iguais.",
+   "armadilha": "Tomar a razão dos segmentos, PB/AB = 2/3, como se fosse a razão das áreas leva à alternativa C. Com lado 3, os quatro cantos de área 1 saem do quadrado de área 9 e sobram 5: razão 5/9.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre a área do quadrilátero PQRS e a do quadrado ABCD.",
@@ -641,20 +644,20 @@
   ],
   "quadro": [
    {
-    "linha": "lado 3: AP = 1, PB = 2",
+    "linha": "AP = 1 | PB = 2 | BQ = 1 | QC = 2",
     "nota": "um terço e dois terços"
    },
    {
-    "linha": "canto: (2 × 1)/2 = 1",
-    "nota": "triângulo retângulo"
+    "linha": "(2 × 1)/2 = 1",
+    "nota": "triângulo de um canto"
    },
    {
-    "linha": "PQRS = 9 − 4 × 1 = 5",
+    "linha": "9 − 4 × 1 → 9 − 4 = 5",
     "nota": "quadrado menos os quatro cantos"
    },
    {
     "linha": "5/9",
-    "nota": "razão: alternativa E"
+    "nota": "razão das áreas"
    }
   ],
   "visual": null,
@@ -667,7 +670,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2336d119": {
   "n": "17",
@@ -705,31 +711,25 @@
     {
      "faz": "Calcule a inclinação de r",
      "conta": "m = (−4 − 2)/(3 − (−1)) → m = (−6)/4 → m = −3/2",
-     "porque": "Inclinação é quanto y varia para cada unidade de x, medida entre A e B.",
+     "porque": "Inclinação (m) é quanto y varia para cada unidade de x: variação de y dividida pela variação de x, entre A(−1, 2) e B(3, −4).",
      "tipo": "calcular"
     },
     {
      "faz": "Use a mesma inclinação em s",
-     "conta": "s ∥ r → m_s = −3/2",
+     "conta": "m_s = m_r = −3/2",
      "porque": "Retas paralelas têm a mesma inclinação.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva s passando por C = (1, 3)",
-     "conta": "y − 3 = −3/2 · (x − 1)",
-     "porque": "Equação da reta por um ponto e uma inclinação.",
+     "conta": "y − 3 = −3/2 × (x − 1)",
+     "porque": "Reta com inclinação m que passa por (x₀, y₀): y − y₀ = m(x − x₀). Aqui m = −3/2 (de r) e (x₀, y₀) = C = (1, 3).",
      "tipo": "calcular"
     },
     {
      "faz": "Faça x = 0",
-     "conta": "y − 3 = −3/2 · (0 − 1) → y − 3 = 3/2 → y = 3 + 3/2 → y = 9/2",
-     "porque": "O eixo y é onde x vale zero; o −1 vezes −3/2 dá +3/2.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "y = 9/2 → alternativa A",
-     "porque": "É a ordenada do ponto (0, 9/2) onde s corta o eixo y.",
+     "conta": "y − 3 = −3/2 × (0 − 1) → y − 3 = 3/2 → y = 3 + 3/2 → y = 9/2",
+     "porque": "O eixo y é onde x vale zero; −3/2 × (−1) dá +3/2, e o 3 passa somando. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -737,11 +737,11 @@
    "checagem": "Do ponto (0, 9/2) até C = (1, 3): Δy = 3 − 9/2 = −3/2 com Δx = 1, inclinação −3/2, igual à de r. E a reta desce, como r, que vai de y = 2 para y = −4 enquanto x cresce.",
    "erradas": {
     "B": "4 não confere: a reta por (0, 4) e C = (1, 3) tem inclinação (3 − 4)/1 = −1, não −3/2; não seria paralela a r.",
-    "C": "7/2 não confere: por (0, 7/2) e C = (1, 3) a inclinação é 3 − 7/2 = −1/2, não −3/2.",
-    "D": "3 sai de trocar de eixo: é onde s corta o eixo x (0 − 3 = −3/2 · (x − 1) dá x = 3), e não o eixo y.",
+    "C": "7/2 sai de errar o sinal no Δy: (−4 + 2)/(3 + 1) = −2/4 = −1/2; com essa inclinação, y = 3 + 1/2 = 7/2. Mas Δy = −4 − 2 = −6, e a inclinação é −6/4 = −3/2.",
+    "D": "3 sai de trocar de eixo: é onde s corta o eixo x (0 − 3 = −3/2 × (x − 1) dá x = 3), e não o eixo y.",
     "E": "5/2 não confere: por (0, 5/2) e C = (1, 3) a inclinação é 3 − 5/2 = +1/2; a reta subiria, e r desce."
    },
-   "armadilha": "Errar o sinal em −3/2 · (0 − 1): o produto é +3/2, e a ordenada no eixo y fica acima de 3, não abaixo.",
+   "armadilha": "Responder onde s corta o eixo x em vez do eixo y: com y = 0, 0 − 3 = −3/2 × (x − 1) dá x = 3, a alternativa D. O eixo y é onde x = 0, e lá y = 9/2.",
    "alerta": "",
    "essencial": {
     "pede": "A ordenada do ponto em que s, paralela a r e passando por C, corta o eixo y.",
@@ -757,20 +757,16 @@
   ],
   "quadro": [
    {
-    "linha": "m = (−4 − 2)/(3 + 1) = −6/4 = −3/2",
+    "linha": "m = (−4 − 2)/(3 − (−1)) → m = (−6)/4 → m = −3/2",
     "nota": "inclinação de r por A e B"
    },
    {
-    "linha": "y − 3 = −3/2 · (x − 1)",
+    "linha": "y − 3 = −3/2 × (x − 1)",
     "nota": "s paralela a r, passando por C"
    },
    {
-    "linha": "y − 3 = −3/2 · (−1) = 3/2",
+    "linha": "y − 3 = −3/2 × (0 − 1) → y − 3 = 3/2 → y = 3 + 3/2 → y = 9/2",
     "nota": "x = 0 no eixo y"
-   },
-   {
-    "linha": "y = 3 + 3/2 = 9/2",
-    "nota": "o 3 passa somando"
    }
   ],
   "visual": null,
@@ -783,7 +779,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7f88186b": {
   "n": "16",
@@ -812,20 +811,20 @@
    "passos": [
     {
      "faz": "Conte as senhas válidas",
-     "conta": "26 · 25 · 10 → 6500 senhas",
+     "conta": "26 × 25 × 10 = 6500",
      "porque": "A segunda letra tem 25 opções porque não pode repetir a primeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as senhas favoráveis",
-     "conta": "1 (A) · 25 · 5 (0, 2, 4, 6, 8) → 125 senhas",
-     "porque": "A primeira casa é A; a segunda pode ser qualquer uma das outras 25; o algarismo par tem 5 opções.",
+     "conta": "1 × 25 × 5 = 125",
+     "porque": "A primeira casa é A (1 opção); a segunda pode ser qualquer uma das outras 25; o algarismo par tem 5 opções (0, 2, 4, 6, 8).",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
-     "conta": "125/6500 → (125 ÷ 125)/(6500 ÷ 125) → 1/52",
-     "porque": "6500 ÷ 125 = 52, então a fração fica 1/52.",
+     "conta": "125/6500 → 1/52",
+     "porque": "Favoráveis sobre possíveis; divida em cima e embaixo por 125 (125 × 52 = 6500): alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -833,11 +832,11 @@
    "checagem": "Por casas independentes: a primeira letra é A com chance 1/26 e o algarismo é par com chance 5/10 = 1/2, sem relação entre as duas casas. (1/26) · (1/2) = 1/52.",
    "erradas": {
     "B": "1/26 sai de olhar só a primeira letra: P(começar com A) = 1/26, esquecendo o algarismo par.",
-    "C": "5/52 não confere: 5/52 de 6500 são 625 senhas, e com A na frente e algarismo par só existem 1 · 25 · 5 = 125.",
+    "C": "5/52 não confere. O engano que chega perto é usar as 5 opções pares no lugar da chance 5/10 (5/26, alternativa D). Teste: 5/52 de 6500 são 625 senhas, e com A na frente e algarismo par só existem 1 × 25 × 5 = 125.",
     "D": "5/26 sai de multiplicar 1/26 pelas 5 opções pares, em vez de pela chance 5/10 de o algarismo ser par.",
     "E": "1/2 sai de olhar só o algarismo: 5 pares em 10. Faltou exigir a letra A na frente."
    },
-   "armadilha": "As duas condições têm de valer juntas: a chance da letra A (1/26) multiplica a chance do par (1/2).",
+   "armadilha": "As duas condições valem juntas. Quem olha só a letra A para em 1/26, a alternativa B; a chance do algarismo par (5/10 = 1/2) ainda multiplica.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de a senha começar com A e terminar com algarismo par.",
@@ -853,15 +852,15 @@
   ],
   "quadro": [
    {
-    "linha": "26 · 25 · 10 = 6500",
+    "linha": "26 × 25 × 10 = 6500",
     "nota": "senhas válidas"
    },
    {
-    "linha": "1 · 25 · 5 = 125",
+    "linha": "1 × 25 × 5 = 125",
     "nota": "A na frente e algarismo par"
    },
    {
-    "linha": "125/6500 = 1/52",
+    "linha": "125/6500 → 1/52",
     "nota": "simplificar por 125"
    }
   ],
@@ -875,7 +874,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1e824fac": {
   "n": "18",
@@ -904,32 +906,32 @@
    "passos": [
     {
      "faz": "Conte os grupos possíveis",
-     "conta": "C(12, 3) = (12 · 11 · 10)/(3 · 2 · 1) → 1320/6 → 220",
-     "porque": "São 5 + 4 + 3 = 12 bolas, e retirar simultaneamente não tem ordem.",
+     "conta": "C(12, 3) = (12 × 11 × 10)/(3 × 2 × 1) = 1320/6 = 220",
+     "porque": "São 5 + 4 + 3 = 12 bolas, e retirar simultaneamente não tem ordem: C(12, 3) conta os grupos de 3; 12 × 11 × 10 conta as escolhas em ordem, e dividir por 3 × 2 × 1 tira as 6 ordens de cada grupo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os grupos com uma de cada cor",
-     "conta": "5 vermelhas · 4 azuis · 3 brancas → 60 grupos",
-     "porque": "Cada grupo favorável tem exatamente uma bola de cada cor; as três escolhas se multiplicam.",
+     "conta": "5 × 4 × 3 = 60",
+     "porque": "Cada grupo favorável tem uma bola de cada cor: 5 escolhas de vermelha, 4 de azul e 3 de branca, e cada escolha combina com as outras.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
-     "conta": "60/220 → (60 ÷ 20)/(220 ÷ 20) → 3/11",
-     "porque": "Favoráveis sobre possíveis, simplificando por 20.",
+     "conta": "60/220 = 3/11",
+     "porque": "Favoráveis sobre possíveis, dividindo em cima e embaixo por 20: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3/11",
    "checagem": "Em sequência: a 1ª bola é qualquer uma; a 2ª tem de ser de outra cor e a 3ª da cor que falta. Somando as 3! = 6 ordens de cores: 6 · (5/12) · (4/11) · (3/10) = 360/1320 = 3/11.",
    "erradas": {
-    "A": "1/5 não confere: 1/5 de 220 são 44 grupos, e com uma bola de cada cor há 5 · 4 · 3 = 60.",
+    "A": "1/5 não confere: 1/5 de 220 são 44 grupos, e com uma bola de cada cor há 5 × 4 × 3 = 60.",
     "C": "2/13 não confere: o total de grupos é 220, que não tem fator 13; nenhuma contagem sobre 220 dá denominador 13.",
     "D": "5/17 não confere: o total de grupos é 220, que não tem fator 17; nenhuma contagem sobre 220 dá denominador 17.",
     "E": "6/37 não confere: o total de grupos é 220, que não tem fator 37; nenhuma contagem sobre 220 dá denominador 37."
    },
-   "armadilha": "Misturar contagem ordenada com não ordenada: 60 grupos sobre 1320 sequências daria 1/22. Use os dois sem ordem (60 e 220) ou os dois com ordem (360 e 1320).",
+   "armadilha": "Multiplicar as chances em sequência, (5/12) × (4/11) × (3/10) = 1/22, esquece as 6 ordens em que as três cores podem sair: falta multiplicar por 6. O 1/22 não está nas alternativas; contando grupos, 60/220 = 3/11.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de três bolas retiradas juntas terem três cores diferentes.",
@@ -945,11 +947,11 @@
   ],
   "quadro": [
    {
-    "linha": "C(12, 3) = 220",
+    "linha": "C(12, 3) = (12 × 11 × 10)/(3 × 2 × 1) = 1320/6 = 220",
     "nota": "grupos possíveis"
    },
    {
-    "linha": "5 · 4 · 3 = 60",
+    "linha": "5 × 4 × 3 = 60",
     "nota": "uma bola de cada cor"
    },
    {
@@ -967,7 +969,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P88330a41": {
   "n": "45",
@@ -999,38 +1004,37 @@
    "passos": [
     {
      "faz": "Leia as letalidades extremas",
-     "conta": "Peru = 0,16 % e Brasil = 0,04 %",
-     "porque": "O Peru tem a barra de letalidade mais longa; o Brasil tem a menor, empatada com o Paraguai.",
+     "conta": "Peru = 0,16 % | Brasil = 0,04 %",
+     "porque": "Letalidade é a porcentagem dos casos que terminam em morte (óbito), a última coluna do infográfico. O Peru tem a barra de letalidade mais longa; o Brasil tem a menor, 0,04 %, empatada com o Paraguai (também 0,04 %).",
      "tipo": "localizar"
     },
     {
      "faz": "Confira a letalidade do Peru",
      "conta": "441/274227 × 100 ≈ 0,16 %",
-     "porque": "441 óbitos em 274.227 casos: a conta confirma o valor do infográfico.",
+     "porque": "O rodapé do infográfico dá a fórmula: letalidade = óbitos/casos × 100. O Peru tem 441 óbitos (coluna Óbitos) em 274.227 casos (coluna Número de casos): a conta confirma os 0,16 %.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare o número de casos",
      "conta": "3028590/274227 ≈ 11,04",
-     "porque": "O Brasil tem cerca de 11 vezes mais casos que o Peru.",
+     "porque": "Para saber quantas vezes um número cabe no outro, divide-se: 3.028.590 casos do Brasil por 274.227 do Peru (coluna Número de casos). O Brasil tem cerca de 11 vezes mais casos, ou seja, o Peru tem cerca de onze vezes menos.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "muitos casos com letalidade baixa → alternativa D",
-     "porque": "Mais casos não significa mais letalidade: são dimensões diferentes da mesma epidemia.",
+     "porque": "O Brasil tem cerca de 11 vezes mais casos, mas letalidade muito menor (0,04 % contra 0,16 % do Peru): mais casos não significam mais letalidade, são dimensões diferentes da mesma epidemia. É o que diz a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — o Peru tem a maior letalidade (0,16 % ante 0,04 %) com cerca de onze vezes menos casos que o Brasil: número de casos e letalidade são dimensões diferentes",
    "checagem": "Confira a letalidade do Brasil: 1094/3028590 × 100 ≈ 0,036 %, que arredonda para 0,04 %. O país com mais casos tem uma das menores letalidades, o contrário do que haveria se as duas medidas andassem juntas.",
    "erradas": {
-    "A": "Não confere: em casos o Brasil é 1º e o Peru 3º; em letalidade o Peru é 1º (0,16 %) e o Brasil está entre os menores (0,04 %). Os rankings diferem.",
-    "B": "Não confere: o Brasil, com 3.028.590 casos, tem a menor letalidade do quadro, 0,04 %, empatado com o Paraguai.",
-    "C": "Não confere: o Peru teve 441 óbitos e o Brasil 1.094. Letalidade alta não quer dizer mais mortes em número absoluto.",
-    "E": "Não confere: a Bolívia, com 156.774 casos, tem letalidade de 0,06 %, maior que a do Brasil (0,04 %), o país com mais casos."
+    "A": "Quem marca A acha que mais casos significam uma doença mais grave, e então os dois rankings seriam iguais. Mas em casos o Brasil é o 1º e o Peru o 3º; em letalidade o Peru é o 1º (0,16 %) e o Brasil fica entre os últimos (0,04 %).",
+    "B": "Quem marca B vê a barra enorme de casos do Brasil e supõe que ele também tem a maior letalidade. Mas o Brasil, com 3.028.590 casos, tem a menor letalidade do quadro, 0,04 %, empatado com o Paraguai.",
+    "C": "Quem marca C confunde letalidade (porcentagem dos casos que terminam em morte) com número de mortes: a barra de letalidade do Peru é a maior, mas na coluna Óbitos o Peru tem 441 e o Brasil 1.094.",
+    "E": "Quem marca E repara que o Paraguai, com poucos casos (63.216), tem letalidade baixa (0,04 %) e generaliza. Mas a Bolívia, com 156.774 casos, tem 0,06 %, mais que o Brasil (0,04 %), o país com mais casos."
    },
-   "armadilha": "Achar que muitos casos significam alta letalidade: letalidade é proporção, não quantidade.",
+   "armadilha": "Achar que o país com mais casos também tem a maior letalidade leva à alternativa B: o Brasil tem 3.028.590 casos, mas letalidade de só 0,04 %, a menor do quadro; a maior é a do Peru, 0,16 %.",
    "alerta": "",
    "essencial": {
     "pede": "O que se conclui ao cruzar número de casos e letalidade.",
@@ -1046,24 +1050,16 @@
   ],
   "quadro": [
    {
-    "linha": "letalidade = 441/274227 × 100",
+    "linha": "Peru = 0,16 % | Brasil = 0,04 %",
+    "nota": "maior e menor letalidade"
+   },
+   {
+    "linha": "441/274227 × 100 ≈ 0,16 %",
     "nota": "Peru: óbitos sobre casos"
    },
    {
-    "linha": "letalidade ≈ 0,16 %",
-    "nota": "a maior do quadro"
-   },
-   {
-    "linha": "razão de casos = 3028590/274227",
-    "nota": "Brasil sobre Peru"
-   },
-   {
-    "linha": "razão de casos ≈ 11,04",
-    "nota": "cerca de onze vezes"
-   },
-   {
-    "linha": "mais casos, menos letalidade → D",
-    "nota": "medidas diferentes"
+    "linha": "3028590/274227 ≈ 11,04",
+    "nota": "Brasil sobre Peru: cerca de onze vezes"
    }
   ],
   "visual": null,
@@ -1076,6 +1072,9 @@
    ],
    "data": "2026-11-20",
    "lote": "mat-pend-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

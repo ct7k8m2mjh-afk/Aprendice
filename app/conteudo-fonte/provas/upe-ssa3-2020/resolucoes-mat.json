@@ -130,25 +130,24 @@
     {
      "faz": "Leia a figura",
      "conta": "pintados: 1/4 do círculo de raio 4, 1/4 do anel entre 4 e 6, 1/4 do anel entre 6 e 7",
-     "porque": "Cada pedaço ocupa um quadrante.",
+     "porque": "Os dois diâmetros perpendiculares formam ângulos de 90° no centro e cortam cada região em 4 partes iguais (90° é 1/4 de 360°). Anel é a faixa entre dois círculos de mesmo centro. Há um pedaço pintado de cada região.",
      "tipo": "localizar"
     },
     {
      "faz": "Junte os pedaços",
-     "conta": "1/4 × (círculo menor + anel do meio + anel de fora) = 1/4 × círculo de raio 7",
-     "porque": "As três regiões, juntas, formam o círculo maior.",
-     "tipo": "comparar"
+     "conta": "π × 4²/4 + (π × 6² − π × 4²)/4 + (π × 7² − π × 6²)/4 → (π × 7²)/4",
+     "porque": "Cada anel é o círculo maior menos o menor. Somando, π × 4² e π × 6² se cancelam: as três regiões juntas formam o círculo de raio 7.",
+     "tipo": "calcular"
     },
     {
      "faz": "Calcule",
-     "conta": "(π × 7²)/4 = 49π/4 = 12,25π",
-     "porque": "Um quarto do círculo de raio 7.",
+     "conta": "49π/4 = 12,25π",
+     "porque": "Área do círculo = π × raio²: com raio 7, 7² = 49, e a parte pintada é um quarto disso.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "12,25π → alternativa E",
-     "porque": "Área da parte pintada.",
+     "porque": "A parte pintada mede 12,25π: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -160,7 +159,7 @@
     "C": "5,00π é só o quarto do anel do meio: (36 − 16)π/4.",
     "D": "9,00π é a soma de dois dos três pedaços (4π + 5π); falta o quarto do anel de fora."
    },
-   "armadilha": "Somar só dois dos três pedaços pintados.",
+   "armadilha": "Somar só o quarto do círculo menor e o do anel do meio, 4π + 5π = 9π (alternativa D), e esquecer o pedaço do anel de fora, 3,25π.",
    "alerta": "",
    "essencial": {
     "pede": "A área da parte pintada.",
@@ -176,20 +175,16 @@
   ],
   "quadro": [
    {
-    "linha": "A = (1/4)(π × 4²) + (1/4)(π × 6² − π × 4²) + (1/4)(π × 7² − π × 6²)",
-    "nota": "junta os três pedaços"
+    "linha": "π × 4²/4 + (π × 6² − π × 4²)/4 + (π × 7² − π × 6²)/4",
+    "nota": "os três quartos pintados"
    },
    {
-    "linha": "A = (1/4) × π × 7²",
-    "nota": "termos se cancelam"
+    "linha": "(π × 7²)/4",
+    "nota": "um quarto do círculo de raio 7"
    },
    {
-    "linha": "A = 49π/4",
-    "nota": "eleva ao quadrado"
-   },
-   {
-    "linha": "A = 12,25π",
-    "nota": "divide por 4"
+    "linha": "49π/4 = 12,25π",
+    "nota": "parte pintada"
    }
   ],
   "visual": null,
@@ -202,7 +197,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0021"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe1c0e2f4": {
   "n": "20",
@@ -232,20 +230,20 @@
     },
     {
      "faz": "Ache meio e amplitude",
-     "conta": "meio (5 + (−1))/2 = 2 | amplitude (5 − (−1))/2 = 3",
-     "porque": "O gráfico oscila 3 para cima e 3 para baixo em torno de 2.",
+     "conta": "(5 + (−1))/2 = 2 | (5 − (−1))/2 = 3",
+     "porque": "A linha do meio é a média entre o máximo 5 e o mínimo −1; a amplitude é metade da distância entre eles. O gráfico oscila 3 para cima e 3 para baixo em torno de 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o sinal",
-     "conta": "mínimo em x = 0, onde cos 0 = 1 → f(x) = 2 − 3cos x",
-     "porque": "Para valer 2 − 3 = −1 em x = 0, o cosseno entra com sinal de menos.",
+     "conta": "f(0) = 2 − 3 × cos 0 = 2 − 3 × 1 = −1",
+     "porque": "O mínimo está em x = 0, onde cos 0 = 1 (no ângulo 0 o ponto do ciclo é (1, 0)). Para dar 2 − 3 = −1 ali, o cosseno entra com sinal de menos: f(x) = 2 − 3cos x.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue ao gabarito",
-     "conta": "f(x) = 2 − 3cos(x) → alternativa A",
-     "porque": "f(π) = 2 − 3 × (−1) = 5, como no gráfico.",
+     "faz": "Confira o máximo",
+     "conta": "f(π) = 2 − 3 × cos π = 2 − 3 × (−1) = 5",
+     "porque": "Com cos π = −1 (no ângulo π o ponto do ciclo é (−1, 0)), confere o máximo 5 do gráfico em x = π: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -257,7 +255,7 @@
     "D": "Quem marca D toma o máximo 5 como amplitude e esquece o deslocamento vertical. 5 cos x oscila entre −5 e 5; o gráfico vai de −1 a 5, amplitude 3 em torno de 2.",
     "E": "f(x) = −4 sen x não confere: f(0) = 0, mas o gráfico vale −1 em x = 0."
    },
-   "armadilha": "Tomar o 5 (o máximo) como amplitude: a amplitude é metade da distância entre máximo e mínimo, 3.",
+   "armadilha": "Tomar o máximo 5 como amplitude e marcar f(x) = 5 cos(x), a alternativa D: a amplitude é metade da distância entre máximo e mínimo, 3, em torno de 2.",
    "alerta": "",
    "essencial": {
     "pede": "A lei da função do gráfico.",
@@ -281,8 +279,12 @@
     "nota": "amplitude"
    },
    {
-    "linha": "f(0) = 2 − 3 = −1 | f(π) = 2 + 3 = 5",
-    "nota": "confere"
+    "linha": "f(0) = 2 − 3 × cos 0 = 2 − 3 × 1 = −1",
+    "nota": "mínimo em x = 0"
+   },
+   {
+    "linha": "f(π) = 2 − 3 × cos π = 2 − 3 × (−1) = 5",
+    "nota": "máximo em x = π"
    }
   ],
   "visual": null,
@@ -295,7 +297,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe1047140": {
   "n": "16",
@@ -319,31 +324,31 @@
     {
      "faz": "Ache o quadrante",
      "conta": "ícone com x > 0 e y > 0",
-     "porque": "No desenho, x é o eixo vertical e y o horizontal; o ícone está acima e à direita.",
+     "porque": "No desenho, x é o eixo vertical e y o horizontal; o ícone está acima e à direita, no quadrante (cada uma das quatro regiões que os eixos formam) em que x e y são positivos.",
      "tipo": "localizar"
     },
     {
      "faz": "Troque as coordenadas",
      "conta": "(x, y) → (y, x): os dois continuam positivos",
-     "porque": "Trocar a ordem não muda os sinais.",
+     "porque": "Trocar a ordem não muda os sinais: x e y continuam positivos. E trocar x com y em todos os pontos é refletir a figura na reta em que x = y (a diagonal entre os eixos): o ponto (1, 3), de altura 1, vira (3, 1), de altura 3. Por isso o ícone aparece espelhado.",
      "tipo": "localizar"
     },
     {
      "faz": "Escolha a figura",
-     "conta": "mesmo quadrante, ícone espelhado pela diagonal → alternativa D",
-     "porque": "Só a D mantém o ícone acima e à direita.",
+     "conta": "mesmo quadrante, ícone espelhado pela diagonal",
+     "porque": "Só a alternativa D mantém o ícone acima e à direita, espelhado pela diagonal.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — o ícone no mesmo quadrante, refletido pela diagonal",
-   "checagem": "Um ponto coerente com os eixos da figura (x vertical, y horizontal): (1, 3) tem altura 1 e fica perto do eixo horizontal; vira (3, 1), altura 3, perto do eixo vertical. Só a D mostra o ícone no mesmo quadrante, rebatido assim.",
+   "checagem": "Um ponto coerente com os eixos da figura (x vertical, y horizontal): (1, 3) tem altura 1 e fica perto do eixo horizontal. Ele vira (3, 1), altura 3, perto do eixo vertical. Só a alternativa D mostra o ícone no mesmo quadrante, rebatido assim.",
    "erradas": {
     "A": "Põe o ícone abaixo do eixo horizontal (x negativo); trocar coordenadas positivas não cria sinal negativo.",
     "B": "Põe o ícone abaixo e à esquerda (x e y negativos); os sinais não mudam na troca.",
     "C": "Põe o ícone à esquerda do eixo vertical (y negativo); os sinais não mudam na troca.",
     "E": "Põe o ícone abaixo e à esquerda (x e y negativos); os sinais não mudam na troca."
    },
-   "armadilha": "Achar que trocar coordenadas leva a figura para outro quadrante: com x e y positivos, os dois continuam positivos.",
+   "armadilha": "Achar que trocar x e y joga o ícone para outro quadrante leva à alternativa C, com o ícone à esquerda do eixo vertical. Com x e y positivos, os dois continuam positivos e o ícone fica acima e à direita.",
    "alerta": "",
    "essencial": {
     "pede": "A figura após trocar x e y.",
@@ -359,12 +364,12 @@
   ],
   "quadro": [
    {
-    "linha": "(x, y) → (y, x)",
-    "nota": "troca"
+    "linha": "ícone com x > 0 e y > 0",
+    "nota": "acima e à direita"
    },
    {
-    "linha": "x > 0, y > 0",
-    "nota": "mesmo quadrante"
+    "linha": "(x, y) → (y, x): os dois continuam positivos",
+    "nota": "troca"
    }
   ],
   "visual": null,
@@ -377,7 +382,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0032"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa61d23df": {
   "n": "19",
@@ -405,26 +413,26 @@
    "passos": [
     {
      "faz": "Complete quadrados",
-     "conta": "(x − 1)² + (y + 3)² = 10 − B",
-     "porque": "x² − 2x = (x − 1)² − 1; y² + 6y = (y + 3)² − 9.",
+     "conta": "x² − 2x + y² + 6y + B = 0 → (x − 1)² − 1 + (y + 3)² − 9 + B = 0 → (x − 1)² + (y + 3)² = 10 − B",
+     "porque": "Completar quadrados é escrever x² − 2x como parte de um quadrado: (x − 1)² = x² − 2x + 1, então x² − 2x = (x − 1)² − 1; do mesmo jeito, y² + 6y = (y + 3)² − 9. O −1, o −9 e o B passam para a direita com o sinal trocado: 1 + 9 − B = 10 − B.",
      "tipo": "calcular"
     },
     {
-     "faz": "Condição",
-     "conta": "10 − B > 0 → B < 10 → alternativa B",
-     "porque": "Raio ao quadrado positivo.",
+     "faz": "Exija raio² positivo",
+     "conta": "10 − B > 0 → −B > −10 → B < 10",
+     "porque": "Na forma (x − x₀)² + (y − y₀)² = r², o lado direito é o raio ao quadrado: tem de ser positivo. Se for 0, a equação é só o ponto (1, −3); se for negativo, nenhum ponto. Multiplicando por −1, o sinal da desigualdade inverte. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — B < 10",
    "checagem": "Teste os extremos: B = 10 dá (x − 1)² + (y + 3)² = 0, só o ponto (1, −3); B = 11 dá soma de quadrados igual a −1, nenhum ponto; B = 9 dá raio 1.",
    "erradas": {
-    "A": "B > 10 não confere: dá raio² = 10 − B negativo, e a equação não tem ponto nenhum.",
+    "A": "Sai de 10 − B > 0 → −B > −10 e, ao multiplicar por −1, esquecer de inverter o sinal: B > 10. Teste B = 11: raio² = 10 − 11 = −1, nenhum ponto.",
     "C": "Quem marca C resolve 10 − B = 0 como equação, em vez de exigir 10 − B > 0. Com B = 10 o raio é zero e a equação representa só o ponto (1, −3).",
-    "D": "B > 1 não confere: inclui B = 20, que dá raio² = −10, sem pontos.",
+    "D": "B > 1 não sai de conta natural: inclui B = 20, que dá raio² = 10 − 20 = −10, sem pontos. O engano mais perto é esquecer o −9 do quadrado de y (chega em 1 − B) e ainda inverter o sinal.",
     "E": "B = 1 dá uma circunferência (raio 3), mas não é a condição completa: B = 0 ou B = 5 também servem."
    },
-   "armadilha": "Confundir a condição (todos os B que funcionam) com um valor que funciona.",
+   "armadilha": "Resolver 10 − B = 0 e marcar B = 10, alternativa C: com B = 10 o raio é zero e a equação representa só o ponto (1, −3), não uma circunferência.",
    "alerta": "",
    "essencial": {
     "pede": "Os valores de B que dão circunferência.",
@@ -444,7 +452,7 @@
     "nota": "quadrados"
    },
    {
-    "linha": "10 − B > 0 → B < 10",
+    "linha": "10 − B > 0 → −B > −10 → B < 10",
     "nota": "condição"
    }
   ],
@@ -458,7 +466,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0032"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc06f8f94": {
   "n": "17",
@@ -480,27 +491,27 @@
    "pista": "Onde a reta corta cada eixo?",
    "passos": [
     {
-     "faz": "Cortes",
-     "conta": "y = 0: x = 2 | x = 0: y = 3",
-     "porque": "Forma segmentária.",
+     "faz": "Ache onde a reta corta os eixos",
+     "conta": "y = 0: x/2 = 1 → x = 2 | x = 0: y/3 = 1 → y = 3",
+     "porque": "No eixo x todo ponto tem y = 0, e no eixo y todo ponto tem x = 0. Trocando na equação x/2 + y/3 = 1, a reta corta o eixo x em (2, 0) e o eixo y em (0, 3).",
      "tipo": "localizar"
     },
     {
-     "faz": "Área",
-     "conta": "2 × 3/2 = 3 → alternativa C",
-     "porque": "Catetos 2 e 3.",
+     "faz": "Calcule a área do triângulo",
+     "conta": "(2 × 3)/2 = 6/2 = 3",
+     "porque": "Os eixos se cruzam em ângulo reto, então o triângulo de vértices (0, 0), (2, 0) e (0, 3), no 1º quadrante (a região de x e y positivos), é retângulo, com catetos (os lados do ângulo reto) 2 e 3. Ele é metade do retângulo 2 × 3: área = cateto × cateto/2. Alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 3",
    "checagem": "Substitua os cortes na equação: (2, 0) dá 1 + 0 = 1 e (0, 3) dá 0 + 1 = 1.",
    "erradas": {
-    "A": "6 sai de esquecer o ÷ 2: 2 × 3 = 6.",
-    "B": "4,8 não confere: com catetos 2 e 3, a área é 3.",
-    "D": "2,4 não confere: com catetos 2 e 3, a área é 3.",
-    "E": "2 não confere: com catetos 2 e 3, a área é 3."
+    "A": "6 sai de esquecer a metade: 2 × 3 = 6, a área do retângulo de lados 2 e 3. O triângulo é metade dele: (2 × 3)/2 = 3.",
+    "B": "4,8 não confere: nenhuma conta com os catetos 2 e 3 dá 4,8. O engano comum aqui é esquecer a metade, que dá 6. A área é (2 × 3)/2 = 3.",
+    "D": "2,4 não confere: nenhuma conta com os catetos 2 e 3 dá 2,4. O engano comum aqui é esquecer a metade, que dá 6. A área é (2 × 3)/2 = 3.",
+    "E": "2 não confere: 2 é só o corte da reta no eixo x, não uma área. A área usa os dois catetos: (2 × 3)/2 = 3."
    },
-   "armadilha": "Esquecer a metade na área do triângulo.",
+   "armadilha": "Esquecer a metade na área do triângulo: 2 × 3 = 6, alternativa A. Esse 6 é o retângulo de lados 2 e 3; o triângulo é metade dele.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo com os eixos.",
@@ -516,11 +527,11 @@
   ],
   "quadro": [
    {
-    "linha": "p = 2 | q = 3",
-    "nota": "cortes"
+    "linha": "y = 0: x/2 = 1 → x = 2 | x = 0: y/3 = 1 → y = 3",
+    "nota": "cortes nos eixos"
    },
    {
-    "linha": "2 × 3/2 = 3",
+    "linha": "(2 × 3)/2 = 6/2 = 3",
     "nota": "área"
    }
   ],
@@ -534,7 +545,11 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P01c814e8": {
   "n": "21",
@@ -557,20 +572,20 @@
    "passos": [
     {
      "faz": "Cada grupo",
-     "conta": "ímpares: 50 | maiores que 40: 41 a 100 → 60",
-     "porque": "De 1 a 100.",
+     "conta": "ímpares: 100/2 = 50 | maiores que 40: 100 − 40 = 60",
+     "porque": "De 1 a 100 os números alternam ímpar e par, então metade é ímpar. Os maiores que 40 vão de 41 a 100: tirando os 40 primeiros, sobram 60.",
      "tipo": "calcular"
     },
     {
      "faz": "Interseção",
-     "conta": "ímpares de 41 a 99: 30",
-     "porque": "Metade de 60.",
+     "conta": "ímpares de 41 a 99: 60/2 = 30",
+     "porque": "Esses estão nos dois grupos ao mesmo tempo. Entre os 60 números de 41 a 100, também metade é ímpar.",
      "tipo": "calcular"
     },
     {
      "faz": "União",
-     "conta": "50 + 60 − 30 = 80 → 80/100 = 80% → alternativa D",
-     "porque": "Tire a dupla contagem.",
+     "conta": "50 + 60 − 30 = 80 | 80/100 = 80%",
+     "porque": "'Ou' junta os dois grupos; os 30 ímpares maiores que 40 foram contados nos dois, então saem uma vez. Probabilidade é casos favoráveis sobre o total: 80 bilhetes em 100, 80%. Alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -579,10 +594,10 @@
    "erradas": {
     "A": "50% conta só os ímpares.",
     "B": "60% conta só os maiores que 40.",
-    "C": "75% não confere: só 20 números (pares até 40) ficam de fora, 80%.",
-    "E": "95% não confere: os 20 pares até 40 ficam de fora, 80%."
+    "C": "75% não confere: seriam 25 bilhetes de fora, mas de fora ficam só os pares de 2 a 40 (nem ímpares nem maiores que 40), que são 20. O engano que chega perto é errar essa contagem de quem fica de fora; contando os pares até 40, entram 100 − 20 = 80 bilhetes, 80%.",
+    "E": "95% não confere: seriam só 5 bilhetes de fora; chega perto quem tira de 100 só os pares de 1 a 10. De fora ficam todos os pares de 2 a 40, que são 20: 80%."
    },
-   "armadilha": "Somar 50 + 60 = 110 sem tirar os 30 ímpares maiores que 40.",
+   "armadilha": "Ler 'ou' como um grupo só: contar só os maiores que 40 dá 60% (alternativa B); só os ímpares, 50% (alternativa A). 'Ou' junta os dois grupos, tirando os 30 que estão nos dois.",
    "alerta": "",
    "essencial": {
     "pede": "P(ímpar ou maior que 40).",
@@ -598,8 +613,8 @@
   ],
   "quadro": [
    {
-    "linha": "50 + 60 − 30 = 80 → 80/100 = 80%",
-    "nota": "União"
+    "linha": "50 + 60 − 30 = 80",
+    "nota": "união"
    }
   ],
   "visual": null,
@@ -612,7 +627,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P96ea200f": {
   "n": "24",
@@ -722,19 +740,19 @@
     {
      "faz": "Média",
      "conta": "(0 × 4 + 1 × 5 + 2 × 2 + 4 × 1)/12 = 13/12 ≈ 1,083",
-     "porque": "12 atletas.",
+     "porque": "Do quadro: 4 atletas praticam 0 esporte, 5 praticam 1, 2 praticam 2 e 1 pratica 4. Média = soma/12 atletas.",
      "tipo": "calcular"
     },
     {
      "faz": "Média dos quadrados",
-     "conta": "(0 + 5 + 8 + 16)/12 = 29/12 ≈ 2,417",
-     "porque": "Quadrados × frequências.",
+     "conta": "(0² × 4 + 1² × 5 + 2² × 2 + 4² × 1)/12 = (0 + 5 + 8 + 16)/12 = 29/12 ≈ 2,417",
+     "porque": "Atalho da variância: média dos quadrados menos o quadrado da média, o mesmo valor da média dos (valor − média)², mais curto aqui porque a média 13/12 não é inteira. Cada valor ao quadrado, vezes quantos atletas o têm.",
      "tipo": "calcular"
     },
     {
      "faz": "Variância",
-     "conta": "29/12 − (13/12)² = 348/144 − 169/144 = 179/144 ≈ 1,24 → alternativa E",
-     "porque": "Diferença.",
+     "conta": "29/12 − (13/12)² = 348/144 − 169/144 = 179/144 ≈ 1,24",
+     "porque": "Média dos quadrados menos o quadrado da média, com denominador comum 144. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -742,7 +760,7 @@
    "checagem": "Pelos desvios: (0 − 13/12)² × 4 + (1 − 13/12)² × 5 + (2 − 13/12)² × 2 + (4 − 13/12)² × 1 = (676 + 5 + 242 + 1225)/144 = 2148/144; dividido por 12: 179/144 ≈ 1,24.",
    "erradas": {
     "A": "0,98 não confere: a variância é 179/144 ≈ 1,24.",
-    "B": "Quem marca B responde com a moda (e a mediana): 1 esporte, o valor mais comum. A variância mede o quanto os dados se espalham: média dos quadrados menos o quadrado da média, 179/144, cerca de 1,24.",
+    "B": "1,00 é a moda (e a mediana): 1 esporte, o valor mais comum. A variância mede o quanto os dados se espalham: média dos quadrados menos o quadrado da média, 179/144 ≈ 1,24.",
     "C": "1,08 é a média (13/12), não a variância.",
     "D": "1,11 ≈ √1,24 é o desvio padrão, não a variância."
    },
@@ -762,15 +780,15 @@
   ],
   "quadro": [
    {
-    "linha": "13/12",
+    "linha": "(0 × 4 + 1 × 5 + 2 × 2 + 4 × 1)/12 = 13/12 ≈ 1,083",
     "nota": "média"
    },
    {
-    "linha": "29/12",
+    "linha": "(0 + 5 + 8 + 16)/12 = 29/12 ≈ 2,417",
     "nota": "média dos quadrados"
    },
    {
-    "linha": "179/144 ≈ 1,24",
+    "linha": "29/12 − (13/12)² = 348/144 − 169/144 = 179/144 ≈ 1,24",
     "nota": "variância"
    }
   ],
@@ -784,7 +802,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P03e555c9": {
   "n": "13",
@@ -927,7 +948,7 @@
    "antes": {
     "texto": "Às 9h15 o ponteiro dos minutos aponta para o 3 e o das horas está logo depois do 9: os dois vetores ficam quase opostos. Vetores opostos se subtraem, e a resultante aponta para o lado do vetor maior. A lei dos cossenos confirma o valor aproximado.",
     "formulas": [
-     "|R|² = a² + b² + 2ab · cos θ (θ = ângulo entre os vetores)",
+     "|R|² = a² + b² + 2 × a × b × cos θ (θ = ângulo entre os vetores)",
      "ponteiro das horas: 0,5° por minuto além do número"
     ],
     "simbolos": [
@@ -949,26 +970,25 @@
    "passos": [
     {
      "faz": "Ache o ângulo entre os ponteiros",
-     "conta": "horas: 9 h + 15 · 0,5° = 7,5° além do 9 → θ = 180° − 7,5° = 172,5°",
-     "porque": "O 9 e o 3 estão em lados opostos do mostrador (180°). Em 15 minutos o ponteiro das horas avança 7,5° rumo ao 10, aproximando-se um pouco do 3.",
+     "conta": "15 × 0,5° = 7,5° | θ = 180° − 7,5° = 172,5°",
+     "porque": "O ponteiro das horas dá uma volta de 360° em 12 horas: 30° por hora, ou 30°/60 = 0,5° por minuto. Às 9h15 ele passou 7,5° do 9, rumo ao 10, enquanto o dos minutos está no 3. O 9 e o 3 ficam em lados opostos (180°), então o ângulo entre os ponteiros é 180° − 7,5°.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a lei dos cossenos",
-     "conta": "|R|² = 3² + 5² + 2 · 3 · 5 · cos 172,5° = 34 − 29,74 ≈ 4,26 → |R| ≈ 2,06",
-     "porque": "Na soma de vetores, o termo 2ab cos θ entra com o cosseno do ângulo entre eles; cos 172,5° ≈ −0,991, quase −1.",
+     "conta": "|R|² = 3² + 5² + 2 × 3 × 5 × cos 172,5° → |R|² ≈ 9 + 25 + 30 × (−0,9914) → |R|² ≈ 34 − 29,74 → |R|² ≈ 4,26 → |R| ≈ 2,06",
+     "porque": "A resultante R (o vetor soma) é a diagonal do paralelogramo formado pelos dois vetores, e |R| é o tamanho dela (o módulo). No triângulo que ela fecha, o ângulo oposto a R mede 180° − 172,5°, e cos (180° − θ) = −cos θ; por isso a lei dos cossenos vira |R|² = a² + b² + 2 × a × b × cos θ. cos 172,5° ≈ −0,9914 (calculadora), quase −1, porque 172,5° é quase 180°.",
      "tipo": "calcular"
     },
     {
      "faz": "Decida o sentido da resultante",
-     "conta": "5 cm (para o 3) > 3 cm (perto do 9) → R aponta para o 3",
-     "porque": "Com vetores quase opostos, a resultante fica no sentido do maior, que é o ponteiro dos minutos, voltado para o 3.",
+     "conta": "5 cm > 3 cm",
+     "porque": "Com vetores quase opostos, a resultante fica no sentido do maior, que é o ponteiro dos minutos, de 5 cm, voltado para o 3.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "|R| ≈ 2 cm, sentido do 3 → alternativa C",
-     "porque": "O módulo arredonda para 2 cm e o sentido é o do ponteiro dos minutos.",
+     "porque": "O módulo arredonda para 2 cm e o sentido é o do ponteiro dos minutos, voltado para o 3: a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -978,13 +998,13 @@
     "A": "8 cm sai de somar os tamanhos, 3 + 5 = 8, como se os ponteiros apontassem no mesmo sentido; e o sentido do 9 é o do ponteiro menor.",
     "B": "8 cm sai de somar os tamanhos, 3 + 5 = 8. Isso só vale para vetores no mesmo sentido, e às 9h15 os ponteiros estão quase opostos.",
     "D": "O módulo de 2 cm está certo, mas o sentido do 9 é o do ponteiro menor, de 3 cm; a resultante segue o maior, de 5 cm, voltado para o 3.",
-    "E": "Quem marca E monta o triângulo 3-4-5: toma o ponteiro de 5 cm como hipotenusa e o de 3 cm como cateto, e faz raiz de 25 − 9 = 4. Pitágoras só vale com ângulo reto, e às 9h15 os ponteiros estão quase opostos: a resultante é cerca de 5 − 3 = 2 cm, para o 3."
+    "E": "Vem de usar Pitágoras como se o ponteiro de 5 cm fosse a hipotenusa e o de 3 cm um cateto: √(25 − 9) = 4. Pitágoras só vale com ângulo reto, e às 9h15 os ponteiros estão quase opostos: a resultante é cerca de 5 − 3 = 2 cm, para o 3."
    },
-   "armadilha": "Somar vetores não é somar tamanhos: ponteiros quase opostos se descontam, e a resultante vai para o lado do maior.",
+   "armadilha": "Somar vetores não é somar tamanhos: 3 + 5 = 8 cm só valeria com os ponteiros no mesmo sentido, e leva à alternativa B. Às 9h15 eles estão quase opostos e se descontam: a resultante tem cerca de 5 − 3 = 2 cm, no sentido do maior, o 3.",
    "alerta": "",
    "essencial": {
     "pede": "O módulo e o sentido da soma dos vetores dos ponteiros (3 cm e 5 cm) às 9h15.",
-    "chave": "Os ponteiros ficam a 172,5°: |R|² = 34 + 30 · cos 172,5° ≈ 4,26, |R| ≈ 2 cm, para o 3.",
+    "chave": "Os ponteiros ficam a 172,5°: |R|² = 34 + 30 × cos 172,5° ≈ 4,26 | |R| ≈ 2 cm, para o 3.",
     "cuidado": "Vetores opostos se subtraem; a resultante segue o vetor maior."
    }
   },
@@ -996,19 +1016,15 @@
   ],
   "quadro": [
    {
-    "linha": "θ = 180° − 15 · 0,5° = 172,5°",
+    "linha": "θ = 180° − 7,5° = 172,5°",
     "nota": "ângulo entre os ponteiros"
    },
    {
-    "linha": "|R|² = 9 + 25 + 30 · cos 172,5°",
-    "nota": "lei dos cossenos"
-   },
-   {
-    "linha": "|R|² ≈ 34 − 29,74 = 4,26 → |R| ≈ 2,06",
+    "linha": "|R| ≈ 2,06",
     "nota": "módulo da resultante"
    },
    {
-    "linha": "5 > 3 → sentido do 3",
+    "linha": "5 cm > 3 cm",
     "nota": "vence o ponteiro maior"
    }
   ],
@@ -1022,6 +1038,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

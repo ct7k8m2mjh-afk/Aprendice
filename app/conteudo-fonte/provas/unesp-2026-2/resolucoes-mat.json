@@ -286,7 +286,7 @@
     {
      "faz": "Monte a proporção",
      "conta": "x/(x + 10) = log x/log (x + 10)",
-     "porque": "Largura sobre altura nos dois retângulos.",
+     "porque": "Retângulos semelhantes têm lados proporcionais: largura de R1/altura de R1 = largura de R2/altura de R2. R1: largura x e altura x + 10 (supera a largura em 10); R2: largura log x e altura log (x + 10), com log = logaritmo na base 10.",
      "tipo": "localizar"
     },
     {
@@ -298,31 +298,25 @@
     {
      "faz": "Leve os fatores para os expoentes",
      "conta": "log (x + 10)ˣ = log xˣ⁺¹⁰",
-     "porque": "k × log a = log aᵏ.",
+     "porque": "Propriedade do logaritmo: k × log a = log aᵏ (o número que multiplica o log vira expoente).",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale os logaritmandos",
      "conta": "(x + 10)ˣ = xˣ⁺¹⁰",
-     "porque": "Logaritmos iguais na mesma base.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "(x + 10)ˣ = xˣ⁺¹⁰ → alternativa C",
-     "porque": "É a equação da situação.",
+     "porque": "Se dois logaritmos na mesma base são iguais, os números de dentro (logaritmandos) também são iguais: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — (x+10)ˣ = xˣ⁺¹⁰",
    "checagem": "Pela outra proporção (lado de R1 com o lado correspondente de R2): x/log x = (x + 10)/log (x + 10). Multiplicando cruzado, volta a x × log (x + 10) = (x + 10) × log x, a mesma equação.",
    "erradas": {
-    "A": "(x+10)ˣ⁺¹⁰ = xˣ vem de (x + 10) × log (x + 10) = x × log x: multiplica cada lado pelo seu próprio logaritmo, sem cruzar.",
-    "B": "(x+10)ˣ = x perde o expoente x + 10 do lado direito.",
-    "D": "xˣ⁺¹⁰ = x perde a base x + 10 e o expoente x do outro lado.",
-    "E": "xˣ⁺¹⁰ = x + 10 perde o expoente x de (x + 10)."
+    "A": "(x+10)ˣ⁺¹⁰ = xˣ sai de parear x com log (x + 10): x/(x + 10) = log (x + 10)/log x dá x × log x = (x + 10) × log (x + 10), e os fatores viram expoentes. Na semelhança, largura vai com largura: x com log x.",
+    "B": "Aplicando log aos dois lados de (x+10)ˣ = x: x × log (x + 10) = log x. A semelhança exige x × log (x + 10) = (x + 10) × log x.",
+    "D": "Aplicando log aos dois lados de xˣ⁺¹⁰ = x: (x + 10) × log x = log x. A semelhança exige (x + 10) × log x = x × log (x + 10).",
+    "E": "Aplicando log aos dois lados de xˣ⁺¹⁰ = x + 10: (x + 10) × log x = log (x + 10). A semelhança exige (x + 10) × log x = x × log (x + 10)."
    },
-   "armadilha": "Na multiplicação cruzada, o x multiplica o logaritmo de (x + 10), não o seu próprio logaritmo.",
+   "armadilha": "Parear x com log (x + 10) na proporção dá x × log x = (x + 10) × log (x + 10), isto é, (x+10)ˣ⁺¹⁰ = xˣ, alternativa A. Largura vai com largura: x/(x + 10) = log x/log (x + 10).",
    "alerta": "",
    "essencial": {
     "pede": "A equação em x que traduz a semelhança entre R1 e R2.",
@@ -338,11 +332,11 @@
   ],
   "quadro": [
    {
-    "linha": "x/(x + 10) = (log x)/(log (x + 10))",
+    "linha": "x/(x + 10) = log x/log (x + 10)",
     "nota": "proporção dos lados"
    },
    {
-    "linha": "x · log (x + 10) = (x + 10) · log x",
+    "linha": "x × log (x + 10) = (x + 10) × log x",
     "nota": "multiplica cruzado"
    },
    {
@@ -364,7 +358,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbcd0a089": {
   "n": "87",
@@ -392,45 +389,39 @@
    "pista": "Onde os segmentos UE e AO se cruzam? Que polígonos esse ponto ajuda a formar?",
    "passos": [
     {
-     "faz": "Use o triângulo AXE",
-     "conta": "ângulo AX̂E = 180° − Â − Ê",
-     "porque": "Soma dos ângulos do triângulo.",
-     "tipo": "localizar"
+     "faz": "Nomeie o cruzamento e use o triângulo AXE",
+     "conta": "AX̂E = 180° − Â − Ê",
+     "porque": "Chame de X o ponto onde os segmentos UE e AO se cruzam (ele não tem nome na figura). A, X e E formam um triângulo, e os três ângulos de um triângulo somam 180°.",
+     "tipo": "calcular"
     },
     {
      "faz": "Ache o ângulo do hexágono em X",
-     "conta": "360° − (180° − Â − Ê) = 180° + Â + Ê",
-     "porque": "UX̂O = AX̂E, opostos pelo vértice.",
+     "conta": "X̂ = 360° − (180° − Â − Ê) = 180° + Â + Ê",
+     "porque": "O hexágono T, R, U, X, O, S tem em X um ângulo maior que 180° (reentrante), que é a volta inteira menos UX̂O. E UX̂O = AX̂E, porque são opostos pelo vértice (formados pelas mesmas duas retas, um de frente para o outro, e por isso iguais).",
      "tipo": "calcular"
     },
     {
      "faz": "Some os ângulos do hexágono",
-     "conta": "T̂ + R̂ + Û + (180° + Â + Ê) + Ô + Ŝ = 720°",
-     "porque": "Hexágono T, R, U, X, O, S.",
-     "tipo": "comparar"
+     "conta": "(6 − 2) × 180° = 720° | T̂ + R̂ + Û + (180° + Â + Ê) + Ô + Ŝ = 720°",
+     "porque": "Os ângulos internos de um polígono de n lados somam (n − 2) × 180°. Em T, R, U, O e S, os ângulos do hexágono são os marcados na figura; em X entra o valor do passo anterior.",
+     "tipo": "calcular"
     },
     {
      "faz": "Isole a soma pedida",
      "conta": "T̂ + Ê + Ŝ + Ô + Û + R̂ + Â = 720° − 180° = 540°",
-     "porque": "Passando 180° para o outro lado.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "540° → alternativa B",
-     "porque": "Soma dos sete ângulos.",
+     "porque": "O 180° passa para o outro lado subtraindo. É a soma dos sete ângulos marcados: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 540º.",
    "checagem": "Pelo giro: percorrendo a linha fechada, em cada vértice vira-se 180° menos o ângulo marcado, sempre para o mesmo lado, e a figura dá duas voltas completas (720°). Então 7 × 180° − soma = 720°, e a soma é 1260° − 720° = 540°.",
    "erradas": {
-    "A": "Pelo giro, a soma é 7 × 180° − 360° × (número de voltas). 600° pediria 1,83 volta, e a linha fechada dá um número inteiro de voltas (2).",
-    "C": "Pelo giro, 660° pediria (1260° − 660°)/360° = 1,67 volta, e a linha fechada dá um número inteiro de voltas (2).",
+    "A": "Se a soma fosse 600°, o hexágono T, R, U, X, O, S somaria 600° + 180° = 780°, mas os ângulos de um hexágono somam (6 − 2) × 180° = 720°.",
+    "C": "Se a soma fosse 660°, o hexágono T, R, U, X, O, S somaria 660° + 180° = 840°, mas os ângulos de um hexágono somam (6 − 2) × 180° = 720°.",
     "D": "720° é a soma dos ângulos do hexágono T, R, U, X, O, S; falta descontar os 180° que vêm do ângulo em X.",
-    "E": "Pelo giro, 750° pediria (1260° − 750°)/360° = 1,42 volta, e a linha fechada dá um número inteiro de voltas (2)."
+    "E": "Se a soma fosse 750°, o hexágono T, R, U, X, O, S somaria 750° + 180° = 930°, mas os ângulos de um hexágono somam (6 − 2) × 180° = 720°."
    },
-   "armadilha": "A fórmula (n − 2) × 180° com n = 7 daria 900°, mas ela vale para polígonos cujos lados não se cruzam.",
+   "armadilha": "Parar na soma do hexágono, 720° (alternativa D): ela inclui o ângulo em X, que vale 180° + Â + Ê. Tirando os 180° que não são ângulo marcado, os sete ângulos somam 540°.",
    "alerta": "O ponto X não tem nome na figura; é o cruzamento dos segmentos AO e EU.",
    "essencial": {
     "pede": "A soma dos ângulos marcados nos sete vértices.",
@@ -450,23 +441,15 @@
     "nota": "triângulo AXE"
    },
    {
-    "linha": "X̂ = 360° − (180° − Â − Ê)",
+    "linha": "X̂ = 360° − (180° − Â − Ê) = 180° + Â + Ê",
     "nota": "ângulo reentrante em X"
    },
    {
-    "linha": "X̂ = 180° + Â + Ê",
-    "nota": "tira os parênteses"
-   },
-   {
-    "linha": "T̂ + R̂ + Û + 180° + Â + Ê + Ô + Ŝ = 720°",
+    "linha": "(6 − 2) × 180° = 720°",
     "nota": "soma do hexágono"
    },
    {
-    "linha": "T̂ + Ê + Ŝ + Ô + Û + R̂ + Â = 720° − 180°",
-    "nota": "180° passa subtraindo"
-   },
-   {
-    "linha": "T̂ + Ê + Ŝ + Ô + Û + R̂ + Â = 540°",
+    "linha": "T̂ + Ê + Ŝ + Ô + Û + R̂ + Â = 720° − 180° = 540°",
     "nota": "soma pedida"
    }
   ],
@@ -480,7 +463,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc9abfc04": {
   "n": "85",
@@ -509,7 +495,7 @@
     {
      "faz": "Ache a seção",
      "conta": "área de EFGH = 18 m²",
-     "porque": "Dado do enunciado.",
+     "porque": "Dado do enunciado. Seção transversal é o corte perpendicular ao comprimento do sólido; aqui é o retângulo EFGH, de 18 m².",
      "tipo": "localizar"
     },
     {
@@ -520,20 +506,20 @@
     },
     {
      "faz": "Multiplique",
-     "conta": "18 × 8,5 = 153 m³ → alternativa E",
-     "porque": "Volume = seção × comprimento.",
+     "conta": "18 × 8,5 = 153 m³",
+     "porque": "O paralelepípedo é um prisma: volume = área da seção transversal × comprimento. Vazado quer dizer aberto nas pontas; o volume é o do espaço de dentro. São 153 m³, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 153,00 m³",
-   "checagem": "Ordem de grandeza: 18 × 8 = 144 e 18 × 9 = 162; o volume fica entre esses valores, e 153 ÷ 18 = 8,5 dá exatamente DC.",
+   "checagem": "Ordem de grandeza: 18 × 8 = 144 e 18 × 9 = 162. O volume fica entre esses valores, e 153/18 = 8,5 dá exatamente DC.",
    "erradas": {
-    "A": "Quem marca A escolhe AE = 2 m sem usar a área de 18 m². Aí EH = 12 − 4 = 8, a seção dá 16 m² e o volume, 136. Faltou usar a área dada: a seção mede 18 m² (de fato, AE × (12 − 2 × AE) = 18 dá AE = 3), e o volume é 18 × 8,5 = 153.",
-    "B": "Quem marca B escolhe AE = 2,5 m sem usar a área de 18 m². Aí EH = 7, a seção dá 17,5 m² e o volume, 148,75. Faltou usar a área dada: a seção mede 18 m² (de fato, AE × (12 − 2 × AE) = 18 dá AE = 3), e o volume é 18 × 8,5 = 153.",
-    "C": "Quem marca C escolhe AE = 2,6 m sem usar a área de 18 m². Aí EH = 6,8, a seção dá 17,68 m² e o volume, 150,28. Faltou usar a área dada: a seção mede 18 m² (de fato, AE × (12 − 2 × AE) = 18 dá AE = 3), e o volume é 18 × 8,5 = 153.",
-    "D": "Quem marca D escolhe AE = 2,8 m, perto do certo, mas sem usar a área de 18 m². Aí EH = 6,4, a seção dá 17,92 m² e o volume, 152,32. Faltou usar a área dada: a seção mede 18 m² (de fato, AE × (12 − 2 × AE) = 18 dá AE = 3), e o volume é 18 × 8,5 = 153."
+    "A": "Dividindo 136 m³ pelo comprimento de 8,5 m, a seção teria 136/8,5 = 16 m², mas o enunciado dá seção de 18 m²: o volume é 18 × 8,5 = 153 m³.",
+    "B": "Dividindo 148,75 m³ pelo comprimento de 8,5 m, a seção teria 148,75/8,5 = 17,5 m², mas o enunciado dá seção de 18 m²: o volume é 18 × 8,5 = 153 m³.",
+    "C": "Dividindo 150,28 m³ pelo comprimento de 8,5 m, a seção teria 150,28/8,5 = 17,68 m², mas o enunciado dá seção de 18 m²: o volume é 18 × 8,5 = 153 m³.",
+    "D": "Dividindo 152,32 m³ pelo comprimento de 8,5 m, a seção teria 152,32/8,5 = 17,92 m², quase os 18 m² do enunciado, mas não igual: o volume é 18 × 8,5 = 153 m³."
    },
-   "armadilha": "Achar que é preciso descobrir as dobras (x = 3) para ter o volume: a área da seção já vem pronta.",
+   "armadilha": "Achar que é preciso medir a dobra AE: as alternativas A a D são volumes de seções um pouco menores que 18 m², como a alternativa D, 152,32 m³, que dá seção de 152,32/8,5 = 17,92 m². Com a área dada, 18 × 8,5 = 153 m³.",
    "alerta": "",
    "essencial": {
     "pede": "O volume do paralelepípedo vazado.",
@@ -549,16 +535,16 @@
   ],
   "quadro": [
    {
-    "linha": "seção = 18",
-    "nota": "dado"
+    "linha": "área de EFGH = 18 m²",
+    "nota": "seção dada"
    },
    {
-    "linha": "comprimento = 8,5",
-    "nota": "DC"
+    "linha": "comprimento = DC = 8,5 m",
+    "nota": "medida da folha"
    },
    {
-    "linha": "18 × 8,5 = 153",
-    "nota": "volume"
+    "linha": "18 × 8,5 = 153 m³",
+    "nota": "seção × comprimento"
    }
   ],
   "visual": null,
@@ -571,7 +557,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8895227e": {
   "n": "86",
@@ -586,7 +575,7 @@
    "antes": {
     "texto": "As peças da mesma cor são iguais entre si: importa só quais casas recebem peças pretas e quais recebem brancas. Escolha 12 das 32 casas pretas para as peças pretas; depois 12 das 20 que sobram para as brancas.",
     "formulas": [
-     "C(n, p) = n!/(p!(n − p)!)"
+     "C(n, p) = n!/(p! × (n − p)!)"
     ],
     "simbolos": []
    },
@@ -594,32 +583,32 @@
    "passos": [
     {
      "faz": "Peças pretas",
-     "conta": "C(32, 12) = 32!/(12! 20!)",
-     "porque": "Peças iguais: combinação.",
+     "conta": "C(32, 12) = 32!/(12! × 20!)",
+     "porque": "São 32 casas pretas e 12 peças pretas, todas iguais: trocar duas pretas de lugar não muda nada, então só importa quais 12 casas ficam com elas. C(32, 12) é a combinação, o número de grupos de 12 casas entre 32, sem ordem: n!/(p! × (n − p)!), com n! (fatorial) o produto de n até 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Peças brancas",
-     "conta": "C(20, 12) = 20!/(12! 8!)",
-     "porque": "Das casas que sobraram.",
+     "conta": "C(20, 12) = 20!/(12! × 8!)",
+     "porque": "Sobram 32 − 12 = 20 casas pretas livres; nelas vão as 12 brancas, também iguais: mesma conta, com 20 e 12.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique e simplifique",
-     "conta": "32!/(12! 20!) × 20!/(12! 8!) = 32!/(8! (12!)²) → alternativa B",
-     "porque": "O 20! cancela.",
+     "conta": "32!/(12! × 20!) × 20!/(12! × 8!) = 32!/(8! × (12!)²)",
+     "porque": "Para cada escolha das casas das pretas há C(20, 12) escolhas para as brancas: multiplica-se. O 20! de cima cancela com o de baixo, e 12! × 12! = (12!)²: alternativa B.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — 32!/(8! · (12!)²)",
+   "resposta": "Alternativa B — 32!/(8! × (12!)²)",
    "checagem": "Pela permutação com repetição: as 32 casas pretas recebem 12 P, 12 B e 8 vazias, ou seja, anagramas de uma palavra com 12 P, 12 B e 8 V: 32!/(12! 12! 8!), o mesmo valor.",
    "erradas": {
     "A": "Quem marca A dá 12 opções a cada uma das 32 casas, como se as peças nunca acabassem. Mas há só 12 peças de cada cor, todas iguais. Basta escolher 12 casas para as pretas e 12 das 20 restantes para as brancas.",
     "C": "24!/(8!)³ divide as 24 peças em três grupos de 8; não há grupos de 8 peças.",
-    "D": "20!/8! não considera a escolha das casas das peças pretas.",
+    "D": "20!/8! é o arranjo de 20 casas tomadas 12 a 12: põe as brancas como se fossem diferentes nas 20 casas que sobram e esquece a escolha das 12 casas das pretas, C(32, 12).",
     "E": "32!/24! = A(32, 8) ≈ 4,2 × 10¹¹ não confere: C(32, 12) × C(20, 12) ≈ 2,8 × 10¹³; falta escolher as casas de cada cor."
    },
-   "armadilha": "Tratar as peças como diferentes (arranjo): peças da mesma cor são iguais.",
+   "armadilha": "Dar 12 opções a cada uma das 32 casas, como se as peças não acabassem, leva a 12³², alternativa A; há só 12 peças de cada cor, e elas são iguais.",
    "alerta": "",
    "essencial": {
     "pede": "A conta do número de distribuições.",
@@ -635,15 +624,15 @@
   ],
   "quadro": [
    {
-    "linha": "C(32, 12)",
+    "linha": "C(32, 12) = 32!/(12! × 20!)",
     "nota": "pretas"
    },
    {
-    "linha": "C(20, 12)",
+    "linha": "C(20, 12) = 20!/(12! × 8!)",
     "nota": "brancas"
    },
    {
-    "linha": "32!/(8! (12!)²)",
+    "linha": "32!/(12! × 20!) × 20!/(12! × 8!) = 32!/(8! × (12!)²)",
     "nota": "total"
    }
   ],
@@ -657,7 +646,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0034"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P166e6405": {
   "n": "90",
@@ -684,33 +676,33 @@
    "pista": "Escreva a união de duas formas.",
    "passos": [
     {
-     "faz": "Equação",
-     "conta": "N − 20 = 1,2N − 60 → 0,2N = 40 → N = 200",
-     "porque": "União pela fórmula e pelo complementar.",
+     "faz": "Monte a equação do total",
+     "conta": "N − 20 = 0,75N + 0,45N − 60 → N − 20 = 1,2N − 60 → 0,2N = 40 → N = 200",
+     "porque": "N é o total de alunos. Quem cursa pelo menos uma disciplina é o total menos os 20 de nenhuma: N − 20. O mesmo grupo sai somando Cálculo (75% de N) e Álgebra (45% de N) e tirando os 60 das duas, contados duas vezes. Juntando os N de um lado (1,2N − N = 0,2N) e os números do outro (60 − 20 = 40): 0,2N = 40; dividindo por 0,2, N = 200.",
      "tipo": "calcular"
     },
     {
-     "faz": "Álgebra só",
+     "faz": "Ache só Álgebra",
      "conta": "0,45 × 200 − 60 = 90 − 60 = 30",
-     "porque": "Tire os que fazem as duas.",
+     "porque": "Álgebra tem 45% de 200 = 90 alunos; tirando os 60 que fazem também Cálculo, sobram os que fazem só Álgebra.",
      "tipo": "calcular"
     },
     {
      "faz": "Porcentagem",
-     "conta": "30/200 = 15% → alternativa A",
-     "porque": "Do total.",
+     "conta": "30/200 = 15%",
+     "porque": "A pergunta é a porcentagem sobre todos os alunos (200): alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 15%.",
    "checagem": "Monte o diagrama com N = 200: só Cálculo 150 − 60 = 90, ambas 60, só Álgebra 30, nenhuma 20; 90 + 60 + 30 + 20 = 200.",
    "erradas": {
-    "B": "18% não confere: só Álgebra são 30 de 200, 15%.",
+    "B": "18% não confere: só Álgebra são 30 de 200, 15%. O engano que chega perto é dividir os 30 pelos 180 que cursam alguma disciplina (30/180 ≈ 16,7%); a pergunta é sobre todos os 200 alunos.",
     "C": "Você calculou a porcentagem sobre 180, os alunos que cursam alguma disciplina, e esqueceu os 20 que não cursam nenhuma. Assim: 0,45 × 180 − 60 = 21 e 21/180 ≈ 11,7%, quase 12%. O total certo é 200.",
     "D": "Você também usou 180 como total, esquecendo os 20 que não cursam nenhuma. Achou 21 alunos só de Álgebra (0,45 × 180 − 60) e leu 21 alunos como 21%, sem dividir. Com 200: 30 alunos, 15%.",
     "E": "20% é o excesso 75% + 45% − 100%, que é (ambas − nenhuma)/N, não a parte só de Álgebra."
    },
-   "armadilha": "Tratar a união como 100% (esquecer os 20 de nenhuma) ou subtrair 60 direto de 45%: primeiro ache N pela união, N − 20 = 0,75N + 0,45N − 60.",
+   "armadilha": "Ler o excesso 75% + 45% − 100% = 20% como a parte só de Álgebra leva à alternativa E; esse excesso mistura ambas e nenhuma. Primeiro ache N = 200 pela união.",
    "alerta": "",
    "essencial": {
     "pede": "% em Álgebra Linear sem Cálculo.",
@@ -726,7 +718,7 @@
   ],
   "quadro": [
    {
-    "linha": "N − 20 = 1,2N − 60 → 0,2N = 40 → N = 200",
+    "linha": "N − 20 = 0,75N + 0,45N − 60 → N − 20 = 1,2N − 60 → 0,2N = 40 → N = 200",
     "nota": "Equação"
    },
    {
@@ -748,7 +740,11 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P4fb1f241": {
   "n": "75",
@@ -867,8 +863,8 @@
    "passos": [
     {
      "faz": "Ache o raio e a altura do retângulo",
-     "conta": "AD = BC = 9 + 4 = 13 → R = 13/2 = 6,5 → AB = 6,5",
-     "porque": "A semicircunferência inscrita toca BC no ponto mais alto, que fica a um raio de AD.",
+     "conta": "AD = BC = 9 + 4 = 13 | R = 13/2 = 6,5 | AB = R = 6,5",
+     "porque": "O raio R é metade do diâmetro AD, e AD = BC (lados opostos do retângulo). A semicircunferência inscrita toca BC no ponto mais alto, que fica a um raio de AD: por isso a altura AB também é R.",
      "tipo": "calcular"
     },
     {
@@ -885,48 +881,52 @@
     },
     {
      "faz": "Desconte da altura do retângulo",
-     "conta": "QP = 6,5 − 6 = 0,5 → alternativa D",
-     "porque": "P está no lado BC, à altura 6,5; Q está logo abaixo, à altura 6.",
+     "conta": "QP = 6,5 − 6 = 0,5 cm",
+     "porque": "P está no lado BC, à altura 6,5; Q está logo abaixo, à altura 6. QP = 0,5 cm: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 0,50 cm",
    "checagem": "Substitua no círculo: a 2,5 cm do centro e a 6,5 − 0,5 = 6 cm de altura, 2,5² + 6² = 6,25 + 36 = 42,25 = 6,5². Q está mesmo sobre a semicircunferência. (Também é a terna 5, 12, 13 dividida por 2.)",
    "erradas": {
-    "A": "0,75 não confere: Q ficaria a 6,5 − 0,75 = 5,75 de altura, e 2,5² + 5,75² ≈ 39,31, diferente de 6,5² = 42,25.",
+    "A": "Com QP = 0,75, Q ficaria a 6,5 − 0,75 = 5,75 cm de altura (6,5 é o raio, igual à altura do retângulo). A 2,5 cm do centro na horizontal, Pitágoras daria 2,5² + 5,75² ≈ 39,31, diferente de 6,5² = 42,25: Q não estaria na semicircunferência.",
     "B": "0,60 não confere: Q ficaria a 5,9 de altura, e 2,5² + 5,9² = 41,06, diferente de 42,25.",
     "C": "0,25 não confere: Q ficaria a 6,25 de altura, e 2,5² + 6,25² ≈ 45,31, que passa de 42,25 (fora da semicircunferência).",
     "E": "0,40 não confere: Q ficaria a 6,1 de altura, e 2,5² + 6,1² = 43,46, diferente de 42,25."
    },
-   "armadilha": "Medir a distância horizontal a partir de B (9) em vez de a partir do centro (9 − 6,5 = 2,5).",
+   "armadilha": "Confundir 2,5² = 6,25 com a altura de Q: 6,5 − 6,25 = 0,25 cm, alternativa C. A altura de Q sai de y² = 42,25 − 6,25 = 36, ou seja y = 6, e QP = 6,5 − 6 = 0,5 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A medida de QP.",
-    "chave": "Raio 6,5 = altura do retângulo; Pitágoras com 2,5 dá altura 6 para Q; QP = 6,5 − 6 = 0,5.",
+    "chave": "O raio 6,5 é a altura do retângulo. Pitágoras com 2,5 dá altura 6 para Q, e QP = 6,5 − 6 = 0,5.",
     "cuidado": "A distância horizontal é contada do centro da semicircunferência, não do vértice B."
    }
   },
   "caminhos": [
    {
     "nome": "relação métrica",
-    "ideia": "A projeção de Q em AD divide o diâmetro em 9 e 4; a altura é √(9 · 4) = 6, e QP = 6,5 − 6 = 0,5."
+    "ideia": "A projeção de Q em AD divide o diâmetro em 9 e 4; a altura é √(9 × 4) = 6, e QP = 6,5 − 6 = 0,5."
    }
   ],
   "quadro": [
    {
-    "linha": "R = (9 + 4)/2 = 6,5",
+    "linha": "R = 13/2 = 6,5",
     "nota": "raio = altura do retângulo"
    },
    {
-    "linha": "9 − 6,5 = 2,5",
+    "linha": "BP − R = 9 − 6,5 = 2,5",
     "nota": "distância do centro à vertical de P"
    },
    {
-    "linha": "y² = 6,5² − 2,5² = 42,25 − 6,25 = 36 → y = 6",
+    "linha": "y² + 2,5² = 6,5²",
     "nota": "Pitágoras com o raio"
    },
    {
-    "linha": "QP = 6,5 − 6 = 0,5",
+    "linha": "y = 6",
+    "nota": "raiz de 36"
+   },
+   {
+    "linha": "QP = 6,5 − 6 = 0,5 cm",
     "nota": "o que falta até BC"
    }
   ],
@@ -944,6 +944,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

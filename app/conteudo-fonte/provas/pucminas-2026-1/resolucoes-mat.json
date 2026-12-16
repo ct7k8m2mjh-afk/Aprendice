@@ -346,19 +346,19 @@
    "passos": [
     {
      "faz": "Compare os perímetros",
-     "conta": "3 × 17 = 51 → 3 × 34 = 102 → 102/51 = 2",
+     "conta": "3 × 17 = 51 | 3 × 34 = 102 | 102/51 = 2",
      "porque": "O perímetro é a soma dos lados; se cada lado dobra, a soma dobra.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare as áreas",
      "conta": "(ℓ² × √3)/4 → ((2ℓ)² × √3)/4 = 4 × (ℓ² × √3)/4",
-     "porque": "O lado aparece ao quadrado na área: (2ℓ)² = 4ℓ².",
+     "porque": "A área do equilátero de lado ℓ (aqui o lado original, 17 cm) é (ℓ² × √3)/4; com o lado 2ℓ, o lado aparece ao quadrado: (2ℓ)² = 4ℓ².",
      "tipo": "calcular"
     },
     {
      "faz": "Junte e marque",
-     "conta": "perímetro × 2 | área × 4 → alternativa B",
+     "conta": "",
      "porque": "A alternativa B é a única com dobro do perímetro e quatro vezes a área.",
      "tipo": "concluir"
     }
@@ -368,9 +368,9 @@
    "erradas": {
     "A": "Erra a área: trata a área como se fosse comprimento, multiplicando por 2. O perímetro dobra, mas a área quadruplica.",
     "C": "Troca os fatores: o perímetro só dobra (102 cm contra 51 cm) e a área é que fica quatro vezes maior.",
-    "D": "Não confere: o triplo do perímetro exigiria lados três vezes maiores, e o lado só dobrou; 102 ÷ 51 = 2."
+    "D": "O triplo exigiria lados três vezes maiores: o lado foi de 17 para 34 cm, o perímetro de 51 para 102 cm (102/51 = 2) e a área ficou 2² = 4 vezes maior."
    },
-   "armadilha": "Dobrar o lado dobra o perímetro, mas multiplica a área por 4, porque a área depende do lado ao quadrado.",
+   "armadilha": "Achar que a área também dobra, como o perímetro, leva à alternativa A; a área depende do lado ao quadrado e fica 2² = 4 vezes maior.",
    "alerta": "",
    "essencial": {
     "pede": "O que acontece com o perímetro e a área de um triângulo equilátero quando o lado dobra.",
@@ -386,15 +386,11 @@
   ],
   "quadro": [
    {
-    "linha": "P: 51 → 102 ; 102/51 = 2",
+    "linha": "102/51 = 2",
     "nota": "perímetro dobra"
    },
    {
-    "linha": "(2ℓ)² = 4ℓ²",
-    "nota": "lado ao quadrado na área"
-   },
-   {
-    "linha": "A: 125,1 → 500,6 ; × 4",
+    "linha": "4 × (ℓ² × √3)/4",
     "nota": "área quadruplica"
    }
   ],
@@ -408,7 +404,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P784a44ce": {
   "n": "41",
@@ -445,32 +444,26 @@
     {
      "faz": "Ache o ângulo do meio",
      "conta": "(a − r) + a + (a + r) = 180° → 3a = 180° → a = 60°",
-     "porque": "Os r se cancelam na soma, e o do meio é a média dos três.",
+     "porque": "Três ângulos em PA (progressão aritmética: cada um é o anterior mais uma razão fixa r) podem ser escritos como a − r, a e a + r. Os ângulos internos de um triângulo somam 180°, e os r se cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o terceiro ângulo",
-     "conta": "90° − 60° = 30° → ângulos 30°, 60°, 90°",
-     "porque": "O maior ângulo é o reto, 60° + 30°; a PA tem razão 30°.",
+     "conta": "a + r = 90° → 60° + r = 90° → r = 30° | a − r = 60° − 30° → a − r = 30°",
+     "porque": "O maior ângulo é o reto, 90°, então ele é o último termo, a + r. O primeiro termo, a − r, é o menor: os ângulos são 30°, 60° e 90°.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule os outros lados",
-     "conta": "menor lado = 6 (oposto a 30°) → hipotenusa = 2 × 6 = 12 → outro cateto = 6√3",
-     "porque": "No 30-60-90 o cateto oposto a 30° é metade da hipotenusa e o oposto a 60° é ele vezes √3.",
+     "faz": "Ache a hipotenusa e o outro cateto",
+     "conta": "sen 30° = 6/x → 1/2 = 6/x → x = 12 | tg 60° = c/6 → √3 = c/6 → c = 6√3",
+     "porque": "O menor lado fica de frente para o menor ângulo, 30°. Seno é cateto oposto/hipotenusa, e sen 30° = 1/2 dá a hipotenusa x. Tangente é cateto oposto/cateto adjacente, e tg 60° = √3 dá o outro cateto c, que fica de frente para 60°, com o lado 6 encostado nesse ângulo. São valores de tabela dos ângulos notáveis.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os lados",
      "conta": "6 + 12 + 6√3 = 18 + 6√3",
-     "porque": "Perímetro é a soma dos três lados.",
+     "porque": "Perímetro é a soma dos três lados: 18 + 6√3 cm, alternativa C.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "18 + 6√3 → alternativa C",
-     "porque": "É exatamente a forma da alternativa C.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 18 + 6√3 cm",
@@ -480,7 +473,7 @@
     "B": "36 sai de supor lados proporcionais aos ângulos 30°, 60°, 90° (1 : 2 : 3): 6 + 12 + 18. Os lados seguem 1 : √3 : 2, não a razão dos ângulos.",
     "D": "12 + 6√2 sai do triângulo retângulo isósceles (45°, 45°, 90°) com catetos 6: 6 + 6 + 6√2. Ângulos 45°, 45°, 90° não estão em PA."
    },
-   "armadilha": "Achar que os lados são proporcionais aos ângulos: no 30-60-90 a razão dos lados é 1 : √3 : 2.",
+   "armadilha": "Achar que os lados são proporcionais aos ângulos (1 : 2 : 3): 6 + 12 + 18 = 36, alternativa B. No 30-60-90 os lados seguem 1 : √3 : 2, e o perímetro é 18 + 6√3.",
    "alerta": "",
    "essencial": {
     "pede": "O perímetro de um triângulo retângulo com ângulos em PA e menor lado 6 cm.",
@@ -491,24 +484,32 @@
   "caminhos": [
    {
     "nome": "trigonometria",
-    "ideia": "sen 30° = 6/h dá h = 12 e tg 30° = 6/c dá c = 6√3; some 6 + 12 + 6√3."
+    "ideia": "sen 30° = 6/x dá x = 12 | tg 30° = 6/c dá c = 6√3 | perímetro = 6 + 12 + 6√3 = 18 + 6√3."
    }
   ],
   "quadro": [
    {
-    "linha": "3a = 180° → a = 60°",
+    "linha": "3a = 180°",
+    "nota": "soma dos ângulos"
+   },
+   {
+    "linha": "a = 60°",
     "nota": "ângulo do meio da PA"
    },
    {
-    "linha": "30°, 60°, 90°",
-    "nota": "ângulos do triângulo"
+    "linha": "r = 30°",
+    "nota": "razão da PA"
    },
    {
-    "linha": "6 | 6√3 | 12",
-    "nota": "lados na razão 1 : √3 : 2"
+    "linha": "x = 12",
+    "nota": "hipotenusa"
    },
    {
-    "linha": "6 + 6√3 + 12 = 18 + 6√3",
+    "linha": "c = 6√3",
+    "nota": "outro cateto"
+   },
+   {
+    "linha": "6 + 12 + 6√3 = 18 + 6√3",
     "nota": "perímetro"
    }
   ],
@@ -522,6 +523,9 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -141,26 +141,26 @@
     },
     {
      "faz": "Teste a PG com um exemplo",
-     "conta": "f(x) = x + 1 e x = 1, 2, 4 → 2, 3, 5",
-     "porque": "3/2 ≠ 5/3 e 3 − 2 ≠ 5 − 3: de uma PG não sai nem PA nem PG, o que derruba C e D.",
+     "conta": "f(x) = x + 1 | 1, 2, 4 → 2, 3, 5",
+     "porque": "PG (progressão geométrica) é a sequência em que cada termo é o anterior vezes um número fixo; 1, 2, 4 é PG. 3/2 ≠ 5/3 e 3 − 2 ≠ 5 − 3: de uma PG não sai nem PA nem PG, o que derruba as alternativas C e D.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
      "conta": "x em PA ⇒ f(x) em PA",
-     "porque": "Vale para qualquer a e b; isso também derruba B e E.",
+     "porque": "Vale para qualquer a e b; isso também derruba as alternativas B e E. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — se x₁, x₂, ..., xₙ forma PA, então f(x₁), f(x₂), ..., f(xₙ) também forma PA",
    "checagem": "Exemplo numérico: f(x) = 2x + 3 e x = 1, 4, 7 (razão 3) dão 5, 11, 17, PA de razão 6 = 2 × 3.",
    "erradas": {
-    "B": "B não confere: f(x) = x + 1 com x = 1, 2, 3 dá 2, 3, 4; 3/2 ≠ 4/3, não é PG.",
-    "C": "C não confere: f(x) = x + 1 com x = 1, 2, 4 (PG) dá 2, 3, 5; 3 − 2 ≠ 5 − 3, não é PA.",
-    "D": "D não confere: no mesmo exemplo, 2, 3, 5 não é PG, porque 3/2 ≠ 5/3.",
-    "E": "E contradiz a conta: a diferença entre imagens vizinhas é sempre a × r, então as imagens formam PA."
+    "B": "Com f(x) = x + 1 e a PA 1, 2, 3, as imagens são 2, 3, 4; 3/2 ≠ 4/3, então não formam PG (progressão geométrica: cada termo é o anterior vezes um número fixo).",
+    "C": "Com f(x) = x + 1 e a PG 1, 2, 4, as imagens são 2, 3, 5; 3 − 2 ≠ 5 − 3, então não formam PA.",
+    "D": "Com f(x) = x + 1, a PG 1, 2, 4 vira 2, 3, 5, que não é PG: 3/2 ≠ 5/3. O + b estraga a multiplicação fixa.",
+    "E": "A conta mostra o contrário: a diferença entre imagens vizinhas é sempre a × r, então as imagens de uma PA formam PA (f(x) = 2x + 3 leva 1, 4, 7 em 5, 11, 17)."
    },
-   "armadilha": "Reta transforma soma fixa em soma fixa; não transforma multiplicação fixa em multiplicação fixa (o + b atrapalha).",
+   "armadilha": "Achar que a função afim também leva PG em PG e marcar a alternativa D: o + b estraga a multiplicação fixa (f(x) = x + 1 leva 1, 2, 4 em 2, 3, 5, que não é PG).",
    "alerta": "",
    "essencial": {
     "pede": "O que a função afim faz com uma PA ou uma PG.",
@@ -198,7 +198,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P52e1e0e4": {
   "n": "67",
@@ -213,8 +216,8 @@
    "antes": {
     "texto": "M·v = a·v é o mesmo que (M − a·I)·v = 0. Um sistema homogêneo só tem solução diferente da nula quando o determinante da matriz é zero. Isso dá uma equação do 2º grau em a, e a questão pede só a soma das raízes.",
     "formulas": [
-     "(M − a·I)·v = 0 com v ≠ 0 ⇔ det(M − a·I) = 0",
-     "soma das raízes de a² + Ba + C = 0: −B"
+     "(M − a × I) × v = 0 com v ≠ 0 ⇔ det(M − a × I) = 0",
+     "soma das raízes de a² + pa + q = 0: −p"
     ],
     "simbolos": [
      [
@@ -231,38 +234,37 @@
    "passos": [
     {
      "faz": "Reescreva a equação",
-     "conta": "M·v = a·v → (M − a·I)·v = 0 → [[4 − a, 12], [12, −3 − a]]·v = 0",
-     "porque": "Subtrair a só da diagonal é o mesmo que tirar a·I.",
+     "conta": "[[4, 12], [12, −3]] × v = a × v → (M − a × I) × v = 0 → [[4 − a, 12], [12, −3 − a]] × v = 0",
+     "porque": "M é a matriz [[4, 12], [12, −3]] do enunciado e v é o vetor [x; y], que não pode ser nulo. Passar a × v para a esquerda e pôr v em evidência pede a matriz identidade I (1 na diagonal, 0 fora): tirar a × I subtrai a só da diagonal de M.",
      "tipo": "calcular"
     },
     {
      "faz": "Imponha det = 0",
-     "conta": "(4 − a)(−3 − a) − 12·12 = 0 → a² − a − 12 − 144 = 0 → a² − a − 156 = 0",
-     "porque": "Só com det = 0 o sistema homogêneo tem solução v diferente de zero.",
+     "conta": "(4 − a)(−3 − a) − 12 × 12 = 0 → a² − a − 12 − 144 = 0 → a² − a − 156 = 0",
+     "porque": "Se o determinante não fosse zero, a matriz teria inversa e a única solução seria v = 0, que o enunciado proíbe. Determinante 2 × 2: diagonal principal menos diagonal secundária.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some as raízes",
-     "conta": "a² − a − 156 = 0 → a = 13 ou a = −12 → 13 + (−12) = 1",
-     "porque": "Δ = 1 + 624 = 625 > 0, as duas raízes são reais; a soma também sai de −B = 1.",
+     "faz": "Ache as raízes e some",
+     "conta": "Δ = (−1)² − 4 × 1 × (−156) → Δ = 1 + 624 → Δ = 625 | a = (1 ± 25)/2 → a = 13 ou a = −12 | 13 + (−12) = 1",
+     "porque": "Em a² − a − 156 = 0 os coeficientes são 1, −1 e −156. Bhaskara: Δ = (−1)² − 4 × 1 × (−156) e as raízes são (1 ± √Δ)/(2 × 1), com √625 = 25. A soma também sai do oposto do coeficiente de a: −(−1) = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "soma = 1 → alternativa C",
-     "porque": "Coincide com o traço de M: 4 + (−3) = 1.",
+     "porque": "A soma 1 coincide com o traço de M (soma da diagonal), 4 + (−3) = 1: é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1.",
    "checagem": "A soma dos valores a é sempre o traço da matriz (soma da diagonal): 4 + (−3) = 1. E a = 13 serve: (4 − 13)(−3 − 13) − 144 = 144 − 144 = 0.",
    "erradas": {
-    "A": "−156 sai de dar o produto das raízes, 13·(−12) = −156, em vez da soma.",
-    "B": "−1 sai de trocar o sinal da soma: tomar B = −1 como a soma em vez de −B = 1.",
+    "A": "−156 sai de dar o produto das raízes, 13 × (−12) = −156, em vez da soma.",
+    "B": "Vem de tomar o coeficiente de a, que é −1, como a soma das raízes, sem trocar o sinal. Em a² − a − 156 = 0, a soma é o oposto desse coeficiente: −(−1) = 1.",
     "D": "25 sai de dar a diferença das raízes, 13 − (−12) = 25 (que também é √625).",
-    "E": "156 sai do termo independente com o sinal trocado (−C = 156), que nem é a soma nem o produto."
+    "E": "Vem de trocar o sinal do termo independente, −156, em vez do coeficiente de a: dá 156. A soma das raízes é o oposto do coeficiente de a: −(−1) = 1."
    },
-   "armadilha": "Confundir soma com produto das raízes ou esquecer o sinal de −B.",
+   "armadilha": "Calcular o produto das raízes, 13 × (−12) = −156, em vez da soma, e marcar a alternativa A: a soma é 13 + (−12) = 1.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos a reais com M·v = a·v e v não nulo.",
@@ -278,20 +280,16 @@
   ],
   "quadro": [
    {
-    "linha": "(4 − a)(−3 − a) − 144 = 0",
-    "nota": "det(M − a·I) = 0"
+    "linha": "[[4, 12], [12, −3]] × v = a × v → (M − a × I) × v = 0 → [[4 − a, 12], [12, −3 − a]] × v = 0",
+    "nota": "subtrai a da diagonal"
    },
    {
-    "linha": "a² − a − 12 − 144 = 0",
-    "nota": "produto expandido"
+    "linha": "(4 − a)(−3 − a) − 12 × 12 = 0 → a² − a − 12 − 144 = 0 → a² − a − 156 = 0",
+    "nota": "det(M − a × I) = 0"
    },
    {
-    "linha": "a² − a − 156 = 0",
-    "nota": "equação do 2º grau"
-   },
-   {
-    "linha": "a = 13 ou a = −12 → soma = 1",
-    "nota": "Bhaskara (Δ = 625)"
+    "linha": "Δ = (−1)² − 4 × 1 × (−156) → Δ = 1 + 624 → Δ = 625 | a = (1 ± 25)/2 → a = 13 ou a = −12 | 13 + (−12) = 1",
+    "nota": "Bhaskara e soma"
    }
   ],
   "visual": null,
@@ -304,7 +302,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbe0989e0": {
   "n": "65",
@@ -346,32 +347,32 @@
    "pista": "Troque x por −x dentro de cada função e veja se o sinal sobrevive à função de fora.",
    "passos": [
     {
-     "faz": "Teste a paridade de f",
+     "faz": "Teste se f é par",
      "conta": "f(−x) = sen(cos(−x)) → sen(cos x) = f(x)",
-     "porque": "O cosseno é par, então cos(−x) já é igual a cos x, e o seno de fora recebe o mesmo número.",
+     "porque": "As funções do print são f(x) = sen(cos x) e g(x) = cos(sen x). Função par é a que tem o mesmo valor em x e em −x. O cosseno é par, então cos(−x) = cos x, e o seno de fora recebe o mesmo número.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste a paridade de g",
+     "faz": "Teste se g é par",
      "conta": "g(−x) = cos(sen(−x)) = cos(−sen x) → cos(sen x) = g(x)",
-     "porque": "O seno troca o sinal, mas o cosseno de fora é par e devolve o mesmo valor para um número e para o seu oposto.",
+     "porque": "O seno troca o sinal, sen(−x) = −sen x, mas o cosseno de fora é par e devolve o mesmo valor para um número e para o seu oposto.",
      "tipo": "calcular"
     },
     {
-     "faz": "Derrube A, B e C em x = 0",
-     "conta": "f(0) = sen 1 ≈ 0,841 | g(0) = cos 0 = 1",
-     "porque": "Os valores diferem, então C é falsa. Funções pares repetem valor em x e −x, logo não são inversíveis (A cai). E g atinge 1, mas f nunca passa de sen 1 < 1, então as imagens diferem (B cai).",
+     "faz": "Derrube as alternativas A, B e C em x = 0",
+     "conta": "f(0) = sen(cos 0) → sen 1 ≈ 0,841 | g(0) = cos(sen 0) → cos 0 → 1",
+     "porque": "Os valores diferem: a alternativa C é falsa. Inversível é a função que nunca repete valor; funções pares repetem valor em x e −x, então cai a alternativa A. O conjunto imagem (os valores que a função assume) também difere: g atinge 1, mas f nunca passa de sen 1 < 1, pois cos x fica entre −1 e 1; cai a alternativa B.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste o período π em f",
      "conta": "f(x + π) = sen(cos(x + π)) = sen(−cos x) → −f(x)",
-     "porque": "Com π de deslocamento f troca de sinal; em x = 0, f(0) = sen 1 e f(π) = −sen 1. Então f não tem período π e D cai.",
+     "porque": "Período π quer dizer repetir os valores a cada deslocamento π. Mas cos(x + π) = −cos x, e o seno é ímpar: sen(−cos x) = −sen(cos x). Com π de deslocamento f troca de sinal: f(0) = sen 1 e f(π) = −sen 1. Então f não tem período π, e cai a alternativa D.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua pela paridade",
-     "conta": "f(−x) = f(x) e g(−x) = g(x) → alternativa E",
+     "conta": "",
      "porque": "Os dois primeiros passos mostraram que f e g são pares, que é exatamente o que diz a alternativa E.",
      "tipo": "concluir"
     }
@@ -379,12 +380,12 @@
    "resposta": "Alternativa E — f(x) = f(−x) e g(x) = g(−x) para todo x real (as duas funções são pares)",
    "checagem": "Teste numérico em x = 1 e x = −1: cos 1 = cos(−1) ≈ 0,540, logo f(1) = f(−1) ≈ 0,514; sen 1 ≈ 0,841 e sen(−1) ≈ −0,841, e cos(0,841) = cos(−0,841) ≈ 0,667, logo g(1) = g(−1). Fecha.",
    "erradas": {
-    "A": "A não confere: f e g são pares, então repetem valor (f(1) = f(−1)); função que repete valor não é inversível.",
-    "B": "B não confere: cos x vai de −1 a 1, então f vai de −sen 1 ≈ −0,841 a sen 1 ≈ 0,841; já g vai de cos 1 ≈ 0,540 a 1. As imagens são diferentes.",
-    "C": "C não confere: em x = 0, f(0) = sen 1 ≈ 0,841 e g(0) = cos 0 = 1.",
-    "D": "D sai de estender a f o que vale só para g: g(x + π) = cos(−sen x) = g(x), mas f(x + π) = −f(x), e f(0) = sen 1 enquanto f(π) = −sen 1."
+    "A": "f e g são pares, então repetem valor: f(1) = f(−1). Função que repete valor não é inversível.",
+    "B": "cos x vai de −1 a 1, então f vai de −sen 1 ≈ −0,841 a sen 1 ≈ 0,841; já g vai de cos 1 ≈ 0,540 a 1. As imagens são diferentes.",
+    "C": "Em x = 0, f(0) = sen(cos 0) = sen 1 ≈ 0,841 e g(0) = cos(sen 0) = cos 0 = 1: os valores diferem.",
+    "D": "Sai de estender a f o que vale só para g: g(x + π) = cos(−sen x) = g(x), mas f(x + π) = −f(x), e f(0) = sen 1 enquanto f(π) = −sen 1."
    },
-   "armadilha": "g tem período π, o que torna D tentadora; mas f troca de sinal ao deslocar π, e a afirmação exige as duas.",
+   "armadilha": "Ver que g tem período π e marcar a alternativa D: f troca de sinal ao deslocar π, f(0) = sen 1 e f(π) = −sen 1, e a alternativa D exige período π nas duas.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta sobre f(x) = sen(cos x) e g(x) = cos(sen x).",
@@ -395,29 +396,25 @@
   "caminhos": [
    {
     "nome": "eliminação numérica",
-    "ideia": "Calcule f e g em 0 e em π: f(0) = sen 1, f(π) = −sen 1, g(0) = g(π) = 1; isso derruba B, C e D, e A cai porque função par repete valor."
+    "ideia": "Calcule f e g em 0 e em π: f(0) = sen 1, f(π) = −sen 1, g(0) = g(π) = 1; isso derruba as alternativas B, C e D, e a alternativa A cai porque função par repete valor."
    }
   ],
   "quadro": [
    {
-    "linha": "f(−x) = sen(cos(−x)) = sen(cos x) = f(x)",
+    "linha": "f(−x) = sen(cos(−x)) → sen(cos x) = f(x)",
     "nota": "cosseno par por dentro"
    },
    {
-    "linha": "g(−x) = cos(−sen x) = cos(sen x) = g(x)",
+    "linha": "g(−x) = cos(sen(−x)) = cos(−sen x) → cos(sen x) = g(x)",
     "nota": "cosseno par por fora"
    },
    {
-    "linha": "f(0) = sen 1 ≈ 0,841 ≠ g(0) = 1",
-    "nota": "derruba C e mostra imagens diferentes"
+    "linha": "f(0) = sen(cos 0) → sen 1 ≈ 0,841 | g(0) = cos(sen 0) → cos 0 → 1",
+    "nota": "valores diferentes em x = 0"
    },
    {
-    "linha": "f(x + π) = sen(−cos x) = −f(x)",
-    "nota": "f não tem período π: D cai"
-   },
-   {
-    "linha": "f e g pares → alternativa E",
-    "nota": "conclusão"
+    "linha": "f(x + π) = sen(cos(x + π)) = sen(−cos x) → −f(x)",
+    "nota": "f não tem período π"
    }
   ],
   "visual": null,
@@ -430,7 +427,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdb33a15f": {
   "n": "66",
@@ -445,9 +445,9 @@
    "antes": {
     "texto": "O tanque deitado tem a mesma seção circular em todo o comprimento, então o volume de óleo é a área molhada do círculo vezes h. O óleo sobe 1,5 m num círculo de raio 1, então a corda da superfície fica 0,5 m acima do centro. A área molhada é o setor de 240° mais o triângulo formado pelo centro e as pontas da corda.",
     "formulas": [
-     "área do setor = (ângulo/360°) · π · r²",
-     "área do triângulo = (1/2) · r · r · sen θ",
-     "volume = área da seção · comprimento"
+     "área do setor = (ângulo/360°) × π × r²",
+     "área do triângulo = (1/2) × r × r × sen θ",
+     "volume = área da seção × comprimento"
     ],
     "simbolos": [
      [
@@ -468,32 +468,32 @@
    "passos": [
     {
      "faz": "Ache a distância do centro à corda",
-     "conta": "1,5 − 1 → 0,5 m acima do centro",
-     "porque": "O fundo do círculo está a 1 m abaixo do centro; o óleo sobe 1,5 m, então passa 0,5 m do centro.",
+     "conta": "d = 1,5 − 1 → d = 0,5 m",
+     "porque": "Deitado, o tanque tem o centro a 1 m (o raio) do chão. O óleo sobe 1,5 m, então a superfície fica 0,5 m acima do centro. Na seção, essa superfície é uma corda: o segmento que liga duas pontas do círculo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o ângulo central da parte vazia",
      "conta": "cos(θ/2) = 0,5/1 → θ/2 = 60° → θ = 120°",
-     "porque": "No triângulo retângulo entre o centro, o meio da corda e uma ponta, o cateto 0,5 é adjacente ao ângulo e a hipotenusa é o raio 1.",
+     "porque": "θ é o ângulo no centro entre os raios que vão às pontas da corda. No triângulo retângulo entre o centro, o meio da corda e uma ponta, o cateto 0,5 fica junto ao ângulo θ/2 e a hipotenusa é o raio 1: cosseno = cateto junto ao ângulo/hipotenusa = 1/2, e o ângulo de cosseno 1/2 é 60°.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a área molhada",
-     "conta": "setor de 240° + triângulo → (240/360) · π · 1² + (1/2) · 1 · 1 · sen 120° → 2π/3 + √3/4",
-     "porque": "A parte com óleo é o círculo menos a parte vazia: o setor de 360° − 120° = 240° mais o triângulo de vértice no centro, que fica dentro do óleo.",
+     "faz": "Calcule a área com óleo",
+     "conta": "A = (240/360) × π × 1² + (1/2) × 1 × 1 × sen 120° → A = 2π/3 + (1/2) × √3/2 → A = 2π/3 + √3/4",
+     "porque": "A parte com óleo é o setor de 360° − 120° = 240° (setor: a fatia do círculo entre dois raios) mais o triângulo de vértice no centro e pontas na corda, que fica dentro do óleo. Setor = (ângulo/360°) × π × r²; triângulo com dois lados r e ângulo θ entre eles = (1/2) × r × r × sen θ, com sen 120° = sen 60° = √3/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ponha sobre o mesmo denominador",
-     "conta": "2π/3 + √3/4 → (8π)/12 + (3√3)/12 → (8π + 3√3)/12",
+     "conta": "A = (8π)/12 + (3√3)/12 → A = (8π + 3√3)/12",
      "porque": "O denominador comum de 3 e 4 é 12; 2π/3 vira 8π/12 e √3/4 vira 3√3/12.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pelo comprimento",
-     "conta": "V = h/12 · (8π + 3√3) → alternativa D",
-     "porque": "Toda seção paralela às faces é igual, então o volume é a área da seção vezes o comprimento h.",
+     "conta": "V = (8π + 3√3)/12 × h → V = (h/12) × (8π + 3√3) m³",
+     "porque": "Toda seção paralela às faces é igual, então o volume é a área da seção vezes o comprimento h. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -505,7 +505,7 @@
     "C": "(h/4)(3π + 1) não confere: vale ≈ 2,61 por metro, contra 2,53 da área molhada; e não tem √3, que vem do triângulo de 120°.",
     "E": "(h/12)(4π + 3√3) sai de usar o setor de 120° no lugar do de 240°: π/3 + √3/4 = (4π + 3√3)/12, que é menos que meio círculo."
    },
-   "armadilha": "Usar o setor de 120°, que é o da parte vazia, em vez do setor de 240° da parte com óleo.",
+   "armadilha": "Usar o setor de 120°, que é o da parte vazia, em vez do setor de 240° da parte com óleo, dá π/3 + √3/4 = (4π + 3√3)/12 por metro, a alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "O volume de óleo num cilindro deitado de raio 1 m com óleo a 1,5 m de altura.",
@@ -521,23 +521,23 @@
   ],
   "quadro": [
    {
-    "linha": "d = 1,5 − 1 = 0,5",
+    "linha": "d = 1,5 − 1 → d = 0,5 m",
     "nota": "distância do centro à corda"
    },
    {
-    "linha": "cos(θ/2) = 0,5 → θ = 120°",
+    "linha": "cos(θ/2) = 0,5/1 → θ/2 = 60° → θ = 120°",
     "nota": "ângulo da parte vazia"
    },
    {
-    "linha": "A = (240/360) · π + (1/2) · sen 120°",
+    "linha": "A = (240/360) × π × 1² + (1/2) × 1 × 1 × sen 120° → A = 2π/3 + (1/2) × √3/2 → A = 2π/3 + √3/4",
     "nota": "setor de 240° + triângulo"
    },
    {
-    "linha": "A = 2π/3 + √3/4 = (8π + 3√3)/12",
+    "linha": "A = (8π)/12 + (3√3)/12 → A = (8π + 3√3)/12",
     "nota": "denominador 12"
    },
    {
-    "linha": "V = h/12 · (8π + 3√3)",
+    "linha": "V = (8π + 3√3)/12 × h → V = (h/12) × (8π + 3√3) m³",
     "nota": "área vezes comprimento"
    }
   ],
@@ -555,7 +555,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc0c87ffa": {
   "n": "68",

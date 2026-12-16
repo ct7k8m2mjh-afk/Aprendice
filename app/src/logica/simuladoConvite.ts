@@ -6,7 +6,7 @@
  */
 import type { IndiceProva } from '../dados/provasCompletas';
 import type { SimuladoAndamento, SimuladoFeito } from '../estado/tipos';
-import { PARTES_ENEM, temPartes, tempoTotalDaProva, type ParteEnem } from './simulados';
+import { PARTES_ENEM, temPartes, tempoPorQuestao, tempoTotalDaProva, type ParteEnem } from './simulados';
 
 /** texto sem acento e em minúsculas, para a busca e para ler a fase */
 export const semAcento = (t: string) => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -53,9 +53,10 @@ export function horasMinutos(seg: number): string {
  * tempoTotalDaProva): com a prova completa no ar, a duração oficial; faltando questão (anulada, fora do ar), o número de
  * questões no ar x o tempo oficial por questão. `oficial` diz se o total é a duração oficial inteira ou só o ritmo dela.
  */
-export function tempoDaProva(ed: Pick<IndiceProva, 'questoes' | 'duracao_horas' | 'total_oficial' | 'catalogoId'>): { seg: number; oficial: 'prova' | 'questao' } {
-  const t = tempoTotalDaProva(ed, ed.questoes);
-  return { seg: t.seg, oficial: t.oficial ? 'prova' : 'questao' };
+export function tempoDaProva(ed: Pick<IndiceProva, 'questoes' | 'duracao_horas' | 'total_oficial' | 'catalogoId' | 'sem_gabarito'>): { seg: number; oficial: 'prova' | 'questao' } {
+  // o tempo oficial conta a prova inteira, com as anuladas; sem ele, o tempo é o das questões que o simulado tem
+  const t = tempoTotalDaProva(ed, ed.questoes + (ed.sem_gabarito || 0));
+  return t.oficial ? { seg: t.seg, oficial: 'prova' } : { seg: ed.questoes * tempoPorQuestao(ed), oficial: 'questao' };
 }
 
 /** A duração escrita ao lado da prova, a mesma no convite e no cartão da grade: no ENEM, a da prova inteira (os dois

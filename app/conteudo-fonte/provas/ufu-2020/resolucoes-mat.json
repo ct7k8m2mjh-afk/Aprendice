@@ -147,38 +147,32 @@
    "pista": "Que relação existe entre a₃ + a₁₈ e a₁ + a₂₀?",
    "passos": [
     {
-     "faz": "Use os termos equidistantes",
-     "conta": "a₁ + a₂₀ = a₃ + a₁₈ = 256",
-     "porque": "3 + 18 = 1 + 20 = 21.",
-     "tipo": "comparar"
+     "faz": "Troque a₃ + a₁₈ por a₁ + a₂₀",
+     "conta": "a₃ + a₁₈ = 256 → (a₁ + 2r) + (a₂₀ − 2r) = 256 → a₁ + a₂₀ = 256",
+     "porque": "Numa PA (progressão aritmética) cada termo é o anterior mais a razão r. O a₃ está 2 razões depois do a₁ (a₃ = a₁ + 2r) e o a₁₈ está 2 razões antes do a₂₀ (a₁₈ = a₂₀ − 2r). Na soma, o + 2r e o − 2r se cancelam.",
+     "tipo": "calcular"
     },
     {
-     "faz": "Escreva como potência de 4",
-     "conta": "256 = 4⁴ → 256² = 4⁸",
-     "porque": "4⁴ = 256.",
+     "faz": "Escreva 256² como potência de 4",
+     "conta": "256 = 4 × 4 × 4 × 4 = 4⁴ | 256² = (4⁴)² = 4⁸",
+     "porque": "A base do logaritmo é 4, então convém escrever 256 como potência de 4. Ao elevar uma potência ao quadrado, multiplicam-se os expoentes: 4 × 2 = 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o logaritmo",
-     "conta": "log₄ (4⁸) = 8",
-     "porque": "O logaritmo devolve o expoente.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "8 → alternativa B",
-     "porque": "É o valor pedido.",
+     "conta": "log₄ (a₁ + a₂₀)² = log₄ 256² → log₄ (4⁸) = 8",
+     "porque": "log₄ N é o expoente que se põe no 4 para dar N. Como 256² = 4⁸, o expoente é 8. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 8.",
    "checagem": "Pela propriedade do expoente: log₄ (256²) = 2 × log₄ 256 = 2 × 4 = 8.",
    "erradas": {
-    "A": "Quem marca A eleva o logaritmo inteiro ao quadrado: calcula (log₄ 256)² = 4² = 16. Mas o quadrado vale só para a soma: log₄ (256²) = log₄ (4^8) = 8. Trocar a base 4 pela base 2 também leva a 16.",
-    "C": "4 é log₄ 256, sem o quadrado.",
+    "A": "16 sai de elevar o logaritmo inteiro ao quadrado: (log₄ 256)² = 4² = 16. Mas o quadrado está só em a₁ + a₂₀: log₄ (256²) = log₄ (4⁸) = 8. Trocar a base 4 pela 2 também dá 16: log₂ (2¹⁶) = 16.",
+    "C": "4 sai de esquecer o quadrado: log₄ 256 = 4, porque 4⁴ = 256. O logaritmo é de 256² = 4⁸, que dá 8.",
     "D": "32 não confere: exigiria (a₁ + a₂₀)² = 4³², e (a₁ + a₂₀)² = 256² = 4⁸."
    },
-   "armadilha": "Esquecer o expoente 2 e responder log₄ 256 = 4.",
+   "armadilha": "Esquecer o quadrado e responder log₄ 256 = 4, a alternativa C. O logaritmo é de 256² = 4⁸: vale 8.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de log₄ (a₁ + a₂₀)².",
@@ -194,24 +188,20 @@
   ],
   "quadro": [
    {
-    "linha": "a₃ + a₁₈ = 256",
-    "nota": "dado"
-   },
-   {
     "linha": "a₁ + a₂₀ = 256",
-    "nota": "termos equidistantes"
+    "nota": "termos à mesma distância das pontas"
    },
    {
-    "linha": "256 = 4⁴",
+    "linha": "256 = 4 × 4 × 4 × 4 = 4⁴",
     "nota": "potência de 4"
    },
    {
-    "linha": "256² = 4⁸",
-    "nota": "eleva ao quadrado"
+    "linha": "256² = (4⁴)² = 4⁸",
+    "nota": "multiplica os expoentes"
    },
    {
     "linha": "log₄ (4⁸) = 8",
-    "nota": "logaritmo da potência"
+    "nota": "o logaritmo é o expoente"
    }
   ],
   "visual": null,
@@ -224,7 +214,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4ce96098": {
   "n": "69",
@@ -263,19 +256,19 @@
     {
      "faz": "Ache as alturas",
      "conta": "altura de A: AQ = x | altura de C: QC = y",
-     "porque": "AC é perpendicular a BQ.",
+     "porque": "P está sobre a altura BQ (figura), então PB fica na reta BQ. Como BQ é perpendicular a AC, a distância de A até essa reta é AQ = x, e a de C é QC = y.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a razão das áreas",
      "conta": "(PB × x/2)/(PB × y/2) = x/y",
-     "porque": "PB e o 2 cancelam.",
+     "porque": "Área do triângulo = base × altura/2; PB e o 2 aparecem em cima e embaixo e se cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "x/y = 2/3 → alternativa C",
-     "porque": "A razão das áreas é dada: 2/3.",
+     "conta": "x/y = 2/3",
+     "porque": "O enunciado diz que a área de PAB é 2/3 da área de PBC: a razão das áreas, que é x/y, vale 2/3. Alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -286,7 +279,7 @@
     "B": "Com x/y = 1/9, a área de PAB seria 1/9 da área de PBC, e o enunciado diz 2/3.",
     "D": "4/9 é (2/3)²: eleva a razão ao quadrado, regra de figuras semelhantes, mas PAB e PBC não são semelhantes."
    },
-   "armadilha": "Razão de áreas igual ao quadrado da razão dos lados só vale para figuras semelhantes; aqui a base é comum e a razão é direta.",
+   "armadilha": "Elevar a razão ao quadrado, regra que só vale para figuras semelhantes, dá (2/3)² = 4/9 (alternativa D); aqui a base PB é comum e a razão das áreas é igual a x/y.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x/y.",
@@ -301,14 +294,6 @@
    }
   ],
   "quadro": [
-   {
-    "linha": "área PAB = PB × x/2",
-    "nota": "altura AQ = x"
-   },
-   {
-    "linha": "área PBC = PB × y/2",
-    "nota": "altura QC = y"
-   },
    {
     "linha": "(PB × x/2)/(PB × y/2) = x/y",
     "nota": "PB e 2 cancelam"
@@ -328,7 +313,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P31a4965d": {
   "n": "66",
@@ -362,25 +350,24 @@
     {
      "faz": "Use o valor máximo",
      "conta": "a + 1 = 2 → a = 1",
-     "porque": "Máximo do cosseno é 1.",
+     "porque": "O ponto mais alto do gráfico é (π/6, 2). O cosseno vale no máximo 1, então o máximo de f(x) = a + cos(x + b) é a + 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a posição do máximo",
      "conta": "π/6 + b = 0 → b = −π/6",
-     "porque": "O único valor no intervalo de −π/2 a π/2.",
+     "porque": "No máximo, cos(x + b) = 1, e o cosseno vale 1 quando o ângulo dentro dele é 0 (mais voltas 2kπ). O máximo é em x = π/6, então π/6 + b = 0; com b entre −π/2 e π/2, só serve essa volta.",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "a + b = 1 − π/6",
+     "conta": "a + b = 1 + (−π/6) → 1 − π/6",
      "porque": "Soma pedida.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "1 − π/6 → alternativa A",
-     "porque": "Valor de a + b.",
+     "porque": "Valor de a + b: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -391,7 +378,7 @@
     "C": "2 + π/6 usa a = 2 (o valor máximo) e b com o sinal trocado.",
     "D": "1 + π/6 troca o sinal de b: com b = π/6, o máximo ficaria em x = −π/6, não em x = π/6."
    },
-   "armadilha": "O gráfico andou π/6 para a direita, e isso aparece como b negativo: x + b = x − π/6.",
+   "armadilha": "Achar que andar π/6 para a direita dá b = +π/6 e marcar 1 + π/6, a alternativa D: deslocar para a direita é subtrair dentro do cosseno, x + b = x − π/6.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de a + b.",
@@ -416,14 +403,14 @@
    },
    {
     "linha": "π/6 + b = 0",
-    "nota": "cos (x + b) = 1"
+    "nota": "cos(x + b) = 1"
    },
    {
     "linha": "b = −π/6",
     "nota": "isola b"
    },
    {
-    "linha": "a + b = 1 − π/6",
+    "linha": "1 − π/6",
     "nota": "soma"
    }
   ],
@@ -437,7 +424,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc9e4e512": {
   "n": "67",
@@ -459,38 +449,38 @@
    "pista": "Separe pelo número de livros trocados.",
    "passos": [
     {
-     "faz": "Troca 1",
+     "faz": "Troca de 1 livro",
      "conta": "C(3, 1) × C(7, 1) = 3 × 7 = 21",
-     "porque": "Um livro de cada.",
+     "porque": "C(n, p) é a combinação: quantos grupos de p itens se tiram de n, sem ordem. Só importa quais livros saem. João escolhe 1 dos seus 3 e Maria 1 dos seus 7; cada escolha de João combina com cada uma de Maria, por isso multiplica.",
      "tipo": "calcular"
     },
     {
-     "faz": "Troca 2",
-     "conta": "C(3, 2) × C(7, 2) = 3 × 21 = 63",
-     "porque": "Dois de cada.",
+     "faz": "Troca de 2 livros",
+     "conta": "C(7, 2) = (7 × 6)/2 = 21 | C(3, 2) × C(7, 2) = 3 × 21 = 63",
+     "porque": "Dois livros de cada. 7 × 6 conta cada par de Maria duas vezes (A com B e B com A), por isso divide por 2. João escolher 2 dos 3 é deixar 1 de fora: 3 jeitos.",
      "tipo": "calcular"
     },
     {
-     "faz": "Troca 3",
-     "conta": "C(3, 3) × C(7, 3) = 1 × 35 = 35",
-     "porque": "João entrega todos.",
+     "faz": "Troca de 3 livros",
+     "conta": "C(7, 3) = (7 × 6 × 5)/(3 × 2 × 1) = 210/6 = 35 | C(3, 3) × C(7, 3) = 1 × 35 = 35",
+     "porque": "João entrega os 3 (um jeito só) e Maria escolhe 3 dos 7. 7 × 6 × 5 conta cada trio nas suas 3 × 2 × 1 = 6 ordens, por isso divide por 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "21 + 63 + 35 = 119 → alternativa C",
-     "porque": "Casos disjuntos.",
+     "conta": "21 + 63 + 35 = 119",
+     "porque": "Uma troca é de 1, de 2 ou de 3 livros, nunca de duas quantidades ao mesmo tempo: os casos se somam. 119 é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 119",
    "checagem": "Pelo conjunto final de Maria: ela termina com 7 dos 10 livros, C(10, 7) = 120 conjuntos; tirando o conjunto original (sem troca), 119.",
    "erradas": {
-    "A": "210 não confere: os casos somam 21 + 63 + 35 = 119.",
+    "A": "210 sai de contar com ordem os 3 livros que Maria entrega: 7 × 6 × 5 = 210. Mas só importa o conjunto de livros, não a ordem, e a troca também pode ser de 1 ou de 2 livros: 21 + 63 + 35 = 119.",
     "B": "35 é só o caso de trocar os 3 livros.",
-    "D": "359 não confere: os casos somam 119."
+    "D": "359 não confere. Chega perto quem conta com ordem os livros de Maria: 3 × 7 + 3 × 42 + 1 × 210 = 357. O teste que derruba: Maria termina com 7 dos 10 livros, e só existem C(10, 7) = 120 conjuntos assim, um deles o original; o total não passa de 119."
    },
-   "armadilha": "Esquecer os casos de troca de 1 ou 2 livros.",
+   "armadilha": "Contar só a troca dos 3 livros, C(7, 3) = 35, e marcar a alternativa B: a troca também pode ser de 1 ou de 2 livros.",
    "alerta": "",
    "essencial": {
     "pede": "De quantas maneiras trocar.",
@@ -506,19 +496,19 @@
   ],
   "quadro": [
    {
-    "linha": "3 × 7 = 21",
-    "nota": "k = 1"
+    "linha": "C(3, 1) × C(7, 1) = 3 × 7 = 21",
+    "nota": "troca de 1"
    },
    {
-    "linha": "3 × 21 = 63",
-    "nota": "k = 2"
+    "linha": "C(3, 2) × C(7, 2) = 3 × 21 = 63",
+    "nota": "troca de 2"
    },
    {
-    "linha": "1 × 35 = 35",
-    "nota": "k = 3"
+    "linha": "C(3, 3) × C(7, 3) = 1 × 35 = 35",
+    "nota": "troca de 3"
    },
    {
-    "linha": "119",
+    "linha": "21 + 63 + 35 = 119",
     "nota": "total"
    }
   ],
@@ -532,7 +522,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P555cd856": {
   "n": "72",
@@ -553,32 +546,32 @@
    "pista": "Quanto valem juntas as medalhas da Alemanha e da Itália?",
    "passos": [
     {
-     "faz": "Faltantes",
-     "conta": "182 − 157 = 25 | Itália 8 ou 9 → Alemanha 17 ou 16",
-     "porque": "Ordem decrescente da tabela.",
+     "faz": "Ache as medalhas da Alemanha e da Itália",
+     "conta": "46 + 27 + 26 + 19 + 12 + 10 + 9 + 8 = 157 | 182 − 157 = 25 | 25 − 8 = 17 | 25 − 9 = 16",
+     "porque": "Os 10 países somam 182; tirando os 8 valores conhecidos da tabela, sobram 25 para Alemanha e Itália juntas. A tabela está em ordem decrescente: a Itália (9.º) fica entre a Coreia do Sul (9) e a Austrália (8), então tem 8 ou 9, e a Alemanha fica com 17 ou 16, os dois entre 19 e 12.",
      "tipo": "calcular"
     },
     {
-     "faz": "Medidas",
-     "conta": "média 182/10 = 18,2 | mediana (Alemanha + 12)/2 = 14,5 ou 14 | moda 9 (se Itália 9) ou 8 (se Itália 8)",
-     "porque": "Os dois casos.",
+     "faz": "Calcule as três medidas",
+     "conta": "182/10 = 18,2 | (17 + 12)/2 = 14,5 | (16 + 12)/2 = 14",
+     "porque": "Média: soma das 10 quantidades dividida por 10. Mediana: com 10 valores (número par) em ordem, é a média dos dois do meio, o 5.º (Alemanha) e o 6.º (Japão, 12). Moda, o valor que mais se repete: com a Itália em 8, o 8 aparece duas vezes (com a Austrália); com a Itália em 9, o 9 aparece duas vezes (com a Coreia do Sul).",
      "tipo": "calcular"
     },
     {
-     "faz": "Ordem",
-     "conta": "18,2 > 14 ou 14,5 > 8 ou 9 → ma > md > mo → alternativa C",
-     "porque": "Vale nos dois casos.",
+     "faz": "Ordene as três medidas",
+     "conta": "18,2 > 14,5 > 8 | 18,2 > 14 > 9",
+     "porque": "Nos dois casos a média é a maior e a moda a menor: ma > md > mo, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — ma > md > mo.",
    "checagem": "Sem achar os valores exatos: a Alemanha tem no máximo 19, então a mediana é no máximo (19 + 12)/2 = 15,5 < 18,2. A Itália tem 8 ou 9 e repete um desses valores, então a moda é 8 ou 9, abaixo de 12 ≤ mediana.",
    "erradas": {
-    "A": "A moda (8 ou 9) é menor que a mediana (14 ou 14,5).",
+    "A": "Sai de trocar mediana e moda: a média é 18,2, a mediana 14 ou 14,5 e a moda 8 ou 9, então a ordem certa é ma > md > mo, e não ma > mo > md.",
     "B": "A mediana (no máximo 14,5) é menor que a média 18,2.",
-    "D": "A mediana é menor que a média, e a moda é a menor das três."
+    "D": "Os valores não confirmam: a mediana (14 ou 14,5) é menor que a média (18,2), e a moda (8 ou 9) é a menor das três."
    },
-   "armadilha": "Achar que a moda não existe por faltar dados: o valor da Itália repete o 8 ou o 9.",
+   "armadilha": "Trocar mediana e moda (as duas abreviações começam com m): com 18,2 > 14 ou 14,5 > 8 ou 9, a troca dá ma > mo > md, alternativa A. A mediana (14 ou 14,5) fica acima da moda (8 ou 9).",
    "alerta": "",
    "essencial": {
     "pede": "A ordem das três medidas.",
@@ -594,16 +587,40 @@
   ],
   "quadro": [
    {
-    "linha": "182 − 157 = 25 | Itália 8 ou 9 → Alemanha 17 ou 16",
-    "nota": "Faltantes"
+    "linha": "46 + 27 + 26 + 19 + 12 + 10 + 9 + 8 = 157",
+    "nota": "soma dos 8 valores da tabela"
    },
    {
-    "linha": "média 182/10 = 18,2 | mediana (Alemanha + 12)/2 = 14,5 ou 14 | moda 9 (se Itália 9) ou 8 (se Itália 8)",
-    "nota": "Medidas"
+    "linha": "182 − 157 = 25",
+    "nota": "Alemanha + Itália"
    },
    {
-    "linha": "18,2 > 14 ou 14,5 > 8 ou 9 → ma > md > mo",
-    "nota": "Ordem"
+    "linha": "25 − 8 = 17",
+    "nota": "Alemanha, se a Itália tem 8"
+   },
+   {
+    "linha": "25 − 9 = 16",
+    "nota": "Alemanha, se a Itália tem 9"
+   },
+   {
+    "linha": "182/10 = 18,2",
+    "nota": "média"
+   },
+   {
+    "linha": "(17 + 12)/2 = 14,5",
+    "nota": "mediana, Itália com 8"
+   },
+   {
+    "linha": "(16 + 12)/2 = 14",
+    "nota": "mediana, Itália com 9"
+   },
+   {
+    "linha": "18,2 > 14,5 > 8",
+    "nota": "ma > md > mo, Itália com 8"
+   },
+   {
+    "linha": "18,2 > 14 > 9",
+    "nota": "ma > md > mo, Itália com 9"
    }
   ],
   "visual": null,
@@ -616,7 +633,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3961a210": {
   "n": "70",
@@ -628,16 +648,16 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Tudo fica fácil depois de pôr x² em evidência: x² + x³ = x²·(1 + x). Elevando à 20, p(x) = x⁴⁰·(1 + x)²⁰. Com essa forma, raízes, grau e coeficientes saem direto.",
+    "texto": "Tudo fica fácil depois de pôr x² em evidência: x² + x³ = x² × (1 + x). Elevando à 20, p(x) = x⁴⁰ × (1 + x)²⁰. Com essa forma, raízes, grau e coeficientes saem direto.",
     "formulas": [
-     "(a·b)ⁿ = aⁿ·bⁿ",
+     "(a × b)ⁿ = aⁿ × bⁿ",
      "p(x) divisível por x + 1 ⇔ p(−1) = 0",
      "em (1 + x)ⁿ, o coeficiente de xᵏ é C(n, k)"
     ],
     "simbolos": [
      [
       "C(n, k)",
-      "número binomial: n!/(k!·(n − k)!)"
+      "número binomial: n!/(k! × (n − k)!)"
      ],
      [
       "grau",
@@ -649,13 +669,13 @@
    "passos": [
     {
      "faz": "Fatore o polinômio",
-     "conta": "(x² + x³)²⁰ = (x²·(1 + x))²⁰ = x⁴⁰·(1 + x)²⁰",
+     "conta": "(x² + x³)²⁰ = (x² × (1 + x))²⁰ = x⁴⁰ × (1 + x)²⁰",
      "porque": "x² é comum às duas parcelas. A potência se distribui: (x²)²⁰ = x⁴⁰.",
      "tipo": "calcular"
     },
     {
      "faz": "Analise I e III",
-     "conta": "x⁴⁰·(1 + x)²⁰ = 0 → x = 0 ou x = −1 ; p(−1) = 0",
+     "conta": "x⁴⁰ × (1 + x)²⁰ = 0 → x = 0 ou x = −1 | p(−1) = (−1)⁴⁰ × 0²⁰ = 0",
      "porque": "Só há duas raízes distintas, 0 e −1 (com repetição). Como −1 é raiz, p é divisível por x + 1: I e III verdadeiras.",
      "tipo": "calcular"
     },
@@ -667,53 +687,53 @@
     },
     {
      "faz": "Analise IV",
-     "conta": "x⁴³ = x⁴⁰·x³ → coeficiente = C(20, 3) = 1140 ≠ C(20, 2) = 190",
-     "porque": "Para chegar a x⁴³, o fator (1 + x)²⁰ tem de fornecer x³; o coeficiente de x³ ali é C(20, 3). IV é falsa.",
+     "conta": "x⁴³ = x⁴⁰ × x³ | C(20, 3) = (20 × 19 × 18)/(3 × 2 × 1) = 1140 | C(20, 2) = (20 × 19)/2 = 190",
+     "porque": "Pelo binômio de Newton, em (1 + x)ⁿ o coeficiente de xᵏ é o número binomial C(n, k). Para chegar a x⁴³, o fator (1 + x)²⁰ tem de fornecer x³: o coeficiente é C(20, 3) = 1140, e não C(20, 2) = 190. IV é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "I e III verdadeiras → alternativa D",
-     "porque": "Só I e III resistem.",
+     "conta": "",
+     "porque": "Só I e III resistem: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — apenas I e III",
    "checagem": "Teste numérico de III: p(−1) = ((−1)² + (−1)³)²⁰ = (1 − 1)²⁰ = 0. E o maior termo de (x² + x³)²⁰ é (x³)²⁰ = x⁶⁰, confirmando o grau 60.",
    "erradas": {
-    "A": "A deixa I de fora, mas I é verdadeira: x⁴⁰·(1 + x)²⁰ só se anula em x = 0 e x = −1.",
-    "B": "B sai de somar os expoentes antes de multiplicar, (2 + 3)·20 = 100, e de tomar C(20, 2); o grau é 3·20 = 60 e o coeficiente de x⁴³ é C(20, 3).",
-    "C": "C inclui IV, que é falsa: x⁴³ pede x³ do fator (1 + x)²⁰, coeficiente C(20, 3) = 1140, e não C(20, 2) = 190."
+    "A": "Apenas III deixa de fora a I, que é verdadeira: contando com repetição há 60 raízes (0 quarenta vezes e −1 vinte vezes), mas a I fala de raízes distintas, e só há duas, 0 e −1.",
+    "B": "II e IV saem de dois enganos: somar os expoentes, (2 + 3) × 20 = 100, quando o grau é o do maior termo, (x³)²⁰ = x⁶⁰; e tomar C(20, 2), quando x⁴³ = x⁴⁰ × x³ pede C(20, 3). E ficam de fora I e III, que são verdadeiras.",
+    "C": "I e III estão certas, mas IV é falsa: x⁴³ = x⁴⁰ × x³ pede o x³ do fator (1 + x)²⁰, de coeficiente C(20, 3) = 1140, e não C(20, 2) = 190."
    },
-   "armadilha": "Somar os expoentes 2 + 3 dentro do parêntese: o grau é o do maior termo, (x³)²⁰ = x⁶⁰.",
+   "armadilha": "Somar os expoentes dentro do parêntese, (2 + 3) × 20 = 100, faz aceitar a II, que só aparece na alternativa B. O grau é o do maior termo: (x³)²⁰ = x⁶⁰.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das afirmações I a IV sobre (x² + x³)²⁰ são corretas.",
-    "chave": "p(x) = x⁴⁰·(1 + x)²⁰: raízes 0 e −1, grau 60, x⁴³ com coeficiente C(20, 3).",
+    "chave": "p(x) = x⁴⁰ × (1 + x)²⁰: raízes 0 e −1, grau 60, x⁴³ com coeficiente C(20, 3).",
     "cuidado": "Desconte o x⁴⁰ antes de buscar o coeficiente: sobra x³, não x²."
    }
   },
   "caminhos": [
    {
     "nome": "teste de casos",
-    "ideia": "p(0) = 0 e p(−1) = 0; o termo de maior grau é x⁶⁰; e x⁴³ = (x²)¹⁷·(x³)³ dá C(20, 3)"
+    "ideia": "p(0) = 0 e p(−1) = 0; o termo de maior grau é x⁶⁰; e x⁴³ = (x²)¹⁷ × (x³)³ dá C(20, 3)"
    }
   ],
   "quadro": [
    {
-    "linha": "(x² + x³)²⁰ = x⁴⁰·(1 + x)²⁰",
+    "linha": "(x² + x³)²⁰ = (x² × (1 + x))²⁰ = x⁴⁰ × (1 + x)²⁰",
     "nota": "x² em evidência"
    },
    {
-    "linha": "raízes: x = 0 ou x = −1",
+    "linha": "p(−1) = (−1)⁴⁰ × 0²⁰ = 0",
     "nota": "I e III verdadeiras"
    },
    {
-    "linha": "grau = 40 + 20 = 60",
+    "linha": "grau = 40 + 20 = 60 ≠ 100",
     "nota": "II falsa"
    },
    {
-    "linha": "x⁴³ = x⁴⁰·x³ → C(20, 3)",
+    "linha": "C(20, 3) = (20 × 19 × 18)/(3 × 2 × 1) = 1140",
     "nota": "IV falsa"
    }
   ],
@@ -727,7 +747,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P837e8ec4": {
   "n": "71",
@@ -756,7 +779,7 @@
      ],
      [
       "coeficiente angular",
-      "inclinação da reta, Δy ÷ Δx"
+      "inclinação da reta, Δy/Δx"
      ]
     ]
    },
@@ -764,37 +787,37 @@
    "passos": [
     {
      "faz": "Localize as raízes",
-     "conta": "z₂: 270° → 270° − 120° = 150° ; 270° + 120° = 390° = 30° → z₁: 30°",
-     "porque": "z₂ = bi com b negativo fica no eixo imaginário, para baixo: 270°. Das outras duas, só a de 30° está no 1.º quadrante.",
+     "conta": "270° − 120° = 150° | 270° + 120° = 390° | 390° − 360° = 30°",
+     "porque": "Raiz cúbica de w é um número que, elevado ao cubo, dá w. As três raízes cúbicas têm o mesmo módulo ρ (o enunciado não dá) e ângulos separados por 360°/3 = 120°: ao elevar ao cubo o ângulo triplica, e 3 × 120° = 360° é uma volta inteira, então as três caem no mesmo w. z₂ = bi com b negativo fica no eixo imaginário, para baixo: 270°. Das outras duas, só a de 30° está no 1.º quadrante: é z₁.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva as coordenadas",
-     "conta": "z₁ = (ρ·√3/2, ρ/2) ; z₂ = (0, −ρ)",
-     "porque": "cos 30° = √3/2 e sen 30° = 1/2; z₂ está a distância ρ abaixo da origem.",
+     "conta": "z₁ = (ρ√3/2, ρ/2) | z₂ = (0, −ρ)",
+     "porque": "Um ponto de módulo ρ e ângulo θ fica em (ρ cos θ, ρ sen θ). cos 30° = √3/2 e sen 30° = 1/2; z₂ está a distância ρ abaixo da origem.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a inclinação",
      "conta": "Δy/Δx = (ρ/2 + ρ)/(ρ√3/2) = (3/2)/(√3/2) = 3/√3 = √3",
-     "porque": "O ρ cancela em cima e embaixo. Dividir por √3/2 é multiplicar por 2/√3; racionalizando, 3/√3 = √3.",
+     "porque": "O coeficiente angular é a variação de y dividida pela variação de x entre os dois pontos: Δy = ρ/2 − (−ρ) = ρ/2 + ρ e Δx = ρ√3/2 − 0. O ρ cancela em cima e embaixo. Dividir por √3/2 é multiplicar por 2/√3; racionalizando, 3/√3 = √3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "coeficiente angular = √3 → alternativa A",
-     "porque": "A reta por z₁ e z₂ tem inclinação √3.",
+     "conta": "",
+     "porque": "A reta por z₁ e z₂ tem inclinação √3: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — √3",
    "checagem": "Pelo ângulo: z₁ (30°) e z₂ (270°) estão na mesma circunferência; a corda entre pontos de ângulos α e β tem direção (α + β)/2 + 90° = 150° + 90° = 240°, e tg 240° = tg 60° = √3. Fecha.",
    "erradas": {
-    "B": "B não confere: inclinação 1 exigiria Δy = Δx, mas Δy = 3ρ/2 e Δx = ρ√3/2 ≈ 0,87ρ.",
-    "C": "C sai de calcular a inclinação da reta da origem até z₁: tg 30° = √3/3. A reta pedida passa por z₁ e z₂.",
-    "D": "Quem marca D acerta a subida, 3r/2 (r é o módulo das raízes). Mas esquece o 1/2 no x de z₁: usa r√3 em vez de r√3/2. Aí sai (3/2)/√3 = √3/2, e não √3."
+    "B": "1 não confere: inclinação 1 exigiria Δy = Δx, mas Δy = ρ/2 + ρ = 3ρ/2 e Δx = ρ√3/2, cerca de 0,87ρ.",
+    "C": "√3/3 sai de calcular a inclinação da reta da origem até z₁: tg 30° = √3/3. A reta pedida passa por z₁ e z₂.",
+    "D": "√3/2 sai de acertar a subida, 3ρ/2 (ρ é o módulo das raízes), mas esquecer o 1/2 no x de z₁: com ρ√3 no lugar de ρ√3/2, sai (3ρ/2)/(ρ√3) = √3/2, e não √3."
    },
-   "armadilha": "Calcular a inclinação do segmento da origem até z₁ (tg 30°) em vez da reta que liga z₁ a z₂.",
+   "armadilha": "Calcular a inclinação do segmento da origem até z₁, tg 30° = √3/3 (alternativa C), em vez da reta que liga z₁ a z₂.",
    "alerta": "",
    "essencial": {
     "pede": "O coeficiente angular da reta por z₁ e z₂, raízes cúbicas de w.",
@@ -810,20 +833,20 @@
   ],
   "quadro": [
    {
-    "linha": "z₂: 270° → z₁: 30°",
-    "nota": "raízes a 120°"
+    "linha": "270° − 120° = 150°",
+    "nota": "raízes a 120° uma da outra"
    },
    {
-    "linha": "z₁ = (ρ√3/2, ρ/2) ; z₂ = (0, −ρ)",
-    "nota": "coordenadas"
+    "linha": "390° − 360° = 30°",
+    "nota": "z₁, no 1.º quadrante"
    },
    {
-    "linha": "Δy/Δx = (3ρ/2)/(ρ√3/2)",
-    "nota": "inclinação"
+    "linha": "z₁ = (ρ√3/2, ρ/2)",
+    "nota": "coordenadas de z₁"
    },
    {
-    "linha": "= 3/√3 = √3",
-    "nota": "racionalizar"
+    "linha": "z₂ = (0, −ρ)",
+    "nota": "coordenadas de z₂"
    }
   ],
   "visual": null,
@@ -836,6 +859,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

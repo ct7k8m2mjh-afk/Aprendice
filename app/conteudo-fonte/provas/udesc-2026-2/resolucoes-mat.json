@@ -226,39 +226,33 @@
    "pista": "Divida os dois lados por 2 antes de juntar os logaritmos.",
    "passos": [
     {
-     "faz": "Divida por 2",
-     "conta": "log (x + y) + log (x − y) = 2",
-     "porque": "Todos os termos são divisíveis por 2.",
+     "faz": "Divida a equação por 2",
+     "conta": "2 log₁₀(x + y) + 2 log₁₀(x − y) = 4 → log₁₀(x + y) + log₁₀(x − y) = 2",
+     "porque": "Todos os termos são divisíveis por 2; dividir os dois lados por 2 tira o coeficiente de cada log.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os logaritmos",
-     "conta": "log ((x + y)(x − y)) = 2 → log (x² − y²) = 2",
-     "porque": "Produto da soma pela diferença.",
+     "conta": "log₁₀((x + y)(x − y)) = 2 → log₁₀(x² − y²) = 2",
+     "porque": "Soma de logaritmos de mesma base é o logaritmo do produto: log a + log b = log (a × b); vale aqui porque x > |y| deixa x + y e x − y positivos. E (x + y)(x − y) = x² − y² (produto da soma pela diferença).",
      "tipo": "calcular"
     },
     {
      "faz": "Desfaça o logaritmo",
      "conta": "x² − y² = 10² = 100",
-     "porque": "Base 10 elevada a 2.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "x² − y² = 100 → alternativa E",
-     "porque": "É a relação entre x e y.",
+     "porque": "log₁₀ N = 2 quer dizer N = 10²: o logaritmo é o expoente da base 10. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — x² − y² = 100",
    "checagem": "Exemplo: x = 26 e y = 24 dão x + y = 50 e x − y = 2. 2 log 50 + 2 log 2 = 2 log 100 = 4. E 26² − 24² = 676 − 576 = 100.",
    "erradas": {
-    "A": "Quem marca A acha que x > |y| troca o igual por maior. Essa condição só garante x + y e x − y positivos; a equação dá a igualdade x² − y² = 100.",
+    "A": "Quem marca a alternativa A acha que x > |y| troca o igual por maior. Essa condição só garante x + y e x − y positivos; a equação dá a igualdade x² − y² = 100.",
     "B": "x² + y² = 100 erra o produto notável: (x + y)(x − y) = x² − y², com sinal de menos.",
     "C": "x² − y² = 10 sai de dividir o 4 por 2 duas vezes e chegar a log (x² − y²) = 1; dividindo a equação por 2 uma vez, dá 2, e 10² = 100.",
     "D": "y² − x² = 100 inverte a diferença: como x > |y|, x² − y² é positivo e y² − x² é negativo."
    },
-   "armadilha": "Esquecer de dividir o 4 por 2 e chegar a 10⁴, ou dividir demais e chegar a 10.",
+   "armadilha": "Dividir o 4 por 2 duas vezes, uma para cada logaritmo, e chegar a log (x² − y²) = 1, ou seja, x² − y² = 10, a alternativa C. A equação inteira se divide por 2 uma vez só: log (x² − y²) = 2 e x² − y² = 100.",
    "alerta": "",
    "essencial": {
     "pede": "A relação correta entre x e y.",
@@ -274,28 +268,20 @@
   ],
   "quadro": [
    {
-    "linha": "2 log (x + y) + 2 log (x − y) = 4",
-    "nota": "equação dada"
-   },
-   {
-    "linha": "log (x + y) + log (x − y) = 2",
+    "linha": "log₁₀(x + y) + log₁₀(x − y) = 2",
     "nota": "divide por 2"
    },
    {
-    "linha": "log ((x + y)(x − y)) = 2",
+    "linha": "log₁₀((x + y)(x − y)) = 2",
     "nota": "soma de logs"
    },
    {
-    "linha": "log (x² − y²) = 2",
+    "linha": "log₁₀(x² − y²) = 2",
     "nota": "diferença de quadrados"
    },
    {
-    "linha": "x² − y² = 10²",
+    "linha": "x² − y² = 10² = 100",
     "nota": "desfaz o logaritmo"
-   },
-   {
-    "linha": "x² − y² = 100",
-    "nota": "calcula a potência"
    }
   ],
   "visual": null,
@@ -308,7 +294,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P57774d27": {
   "n": "1",
@@ -341,45 +330,39 @@
    "pista": "Escreva cada lado em função do seno do ângulo oposto e some os quadrados.",
    "passos": [
     {
-     "faz": "Escreva os lados",
+     "faz": "Escreva os lados pela lei dos senos",
      "conta": "a = 2 sen α | b = 2 sen β | c = 2 sen γ",
-     "porque": "Lei dos senos com R = 1.",
-     "tipo": "localizar"
+     "porque": "Lei dos senos: em um triângulo inscrito numa circunferência de raio R, cada lado dividido pelo seno do ângulo oposto dá 2R. Pela figura, a = BC fica de frente para α, b = AC para β e c = AB para γ, e o enunciado dá R = 1; então cada lado é 2 vezes o seno do ângulo oposto.",
+     "tipo": "calcular"
     },
     {
      "faz": "Some os quadrados",
      "conta": "a² + b² + c² = 4 × (sen² α + sen² β + sen² γ)",
-     "porque": "Cada quadrado traz o fator 4.",
+     "porque": "sen² α quer dizer (sen α)². Elevar ao quadrado eleva os dois fatores: (2 sen α)² = 4 sen² α, e o mesmo vale para b e c. O 4 fica em evidência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use a identidade",
-     "conta": "sen² α + sen² β + sen² γ = 2 + 2 × (−1/3) = 2 − 2/3 = 4/3",
-     "porque": "O produto dos cossenos vale −1/3.",
+     "faz": "Use a identidade dos três ângulos",
+     "conta": "sen² α + sen² β + sen² γ = 2 + 2 × (−1/3) → sen² α + sen² β + sen² γ = 2 − 2/3 → sen² α + sen² β + sen² γ = 4/3",
+     "porque": "Para os três ângulos de um triângulo (que somam 180°) vale cos² α + cos² β + cos² γ + 2 × cos α × cos β × cos γ = 1. Trocando cada cos² por 1 − sen² (porque sen² x + cos² x = 1), ela vira sen² α + sen² β + sen² γ = 2 + 2 × cos α × cos β × cos γ. O enunciado dá cos α × cos β × cos γ = −1/3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule",
-     "conta": "4 × 4/3 = 16/3",
-     "porque": "Soma dos quadrados dos lados.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "16/3 → alternativa D",
-     "porque": "Valor de a² + b² + c².",
+     "faz": "Substitua e conclua",
+     "conta": "a² + b² + c² = 4 × 4/3 → a² + b² + c² = 16/3",
+     "porque": "É o valor pedido, a² + b² + c², que é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 16/3",
    "checagem": "Teste da identidade no triângulo equilátero (60°, 60°, 60°): sen² 60° × 3 = 3 × 3/4 = 9/4, e 2 + 2 × (1/2)³ = 2 + 1/4 = 9/4. Confere. E, no problema, o produto negativo dos cossenos indica um ângulo obtuso: a soma 16/3 ≈ 5,33 fica abaixo de 8, valor de um triângulo retângulo inscrito (hipotenusa 2).",
    "erradas": {
-    "A": "4 não confere: exigiria soma dos quadrados dos senos igual a 1, e ela vale 2 + 2 × (−1/3) = 4/3.",
-    "B": "8/3 é 2 × 4/3: usa a² = 2 sen² α; o certo é a² = 4 sen² α.",
-    "C": "12/3 = 4 não confere: é o mesmo valor da alternativa A.",
-    "E": "20/3 é 4 × 5/3: sai de 2 − 1/3 = 5/3, esquecendo o fator 2 que multiplica o produto dos cossenos."
+    "A": "4 não confere: exigiria sen² α + sen² β + sen² γ = 1, mas pela identidade ela vale 2 + 2 × (−1/3) = 4/3, e a² + b² + c² = 4 × 4/3 = 16/3.",
+    "B": "8/3 sai de elevar ao quadrado só o seno e não o 2: (2 sen α)² escrito como 2 sen² α. Assim a² + b² + c² = 2 × 4/3 = 8/3. O certo é (2 sen α)² = 4 sen² α, e o resultado é 4 × 4/3 = 16/3.",
+    "C": "12/3 é o mesmo que 4, e 4 não confere: exigiria sen² α + sen² β + sen² γ = 1, mas pela identidade ela vale 2 + 2 × (−1/3) = 4/3, e a² + b² + c² = 4 × 4/3 = 16/3.",
+    "E": "20/3 sai de esquecer o 2 que multiplica o produto dos cossenos: 2 − 1/3 = 5/3 e 4 × 5/3 = 20/3. O certo é 2 + 2 × (−1/3) = 4/3."
    },
-   "armadilha": "Esquecer o fator 2 que multiplica o produto dos cossenos na identidade.",
+   "armadilha": "Esquecer o 2 que multiplica o produto dos cossenos na identidade: sen² α + sen² β + sen² γ = 2 − 1/3 = 5/3 e a² + b² + c² = 4 × 5/3 = 20/3, alternativa E. O certo é 2 + 2 × (−1/3) = 4/3, e o resultado é 16/3.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de a² + b² + c².",
@@ -395,32 +378,20 @@
   ],
   "quadro": [
    {
-    "linha": "a = 2 sen α, b = 2 sen β, c = 2 sen γ",
-    "nota": "lei dos senos, R = 1"
+    "linha": "a = 2 sen α",
+    "nota": "lei dos senos com R = 1"
    },
    {
-    "linha": "a² + b² + c² = 4 · (sen² α + sen² β + sen² γ)",
-    "nota": "soma os quadrados"
+    "linha": "a² + b² + c² = 4 × (sen² α + sen² β + sen² γ)",
+    "nota": "soma dos quadrados"
    },
    {
-    "linha": "sen² α + sen² β + sen² γ = 2 + 2 · (−1/3)",
-    "nota": "usa a identidade"
+    "linha": "sen² α + sen² β + sen² γ = 2 + 2 × (−1/3) → sen² α + sen² β + sen² γ = 2 − 2/3 → sen² α + sen² β + sen² γ = 4/3",
+    "nota": "identidade dos três ângulos"
    },
    {
-    "linha": "sen² α + sen² β + sen² γ = 2 − 2/3",
-    "nota": "multiplica"
-   },
-   {
-    "linha": "sen² α + sen² β + sen² γ = 4/3",
-    "nota": "subtrai"
-   },
-   {
-    "linha": "a² + b² + c² = 4 · 4/3",
-    "nota": "substitui"
-   },
-   {
-    "linha": "a² + b² + c² = 16/3",
-    "nota": "multiplica"
+    "linha": "a² + b² + c² = 4 × 4/3 → a² + b² + c² = 16/3",
+    "nota": "valor pedido"
    }
   ],
   "visual": null,
@@ -433,7 +404,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0021"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P18859593": {
   "n": "2",
@@ -461,33 +435,33 @@
    "pista": "Iguale a reta e a parábola e passe tudo para um lado.",
    "passos": [
     {
-     "faz": "Interseção",
-     "conta": "x² − 8x + 24 = mx − m + 1 → x² − (8 + m)x + (23 + m) = 0",
-     "porque": "Tudo para o lado da parábola.",
+     "faz": "Iguale reta e parábola",
+     "conta": "x² − 8x + 24 = mx − m + 1 → x² − 8x − mx + 24 + m − 1 = 0 → x² − (8 + m)x + (23 + m) = 0",
+     "porque": "Nos pontos comuns a reta e a parábola têm o mesmo y. Distribua m(x − 1) = mx − m e passe tudo para o lado da parábola, trocando os sinais.",
      "tipo": "calcular"
     },
     {
-     "faz": "Δ = 0",
-     "conta": "(8 + m)² − 4(23 + m) = 0 → m² + 12m − 28 = 0",
-     "porque": "Raiz dupla: tangência.",
+     "faz": "Imponha Δ = 0",
+     "conta": "(8 + m)² − 4(23 + m) = 0 → 64 + 16m + m² − 92 − 4m = 0 → m² + 12m − 28 = 0",
+     "porque": "Tangente toca a parábola num ponto só: a equação em x tem uma única raiz (raiz dupla). Na fórmula de Bhaskara isso acontece quando o discriminante Δ = b² − 4ac é zero; aqui a = 1, b = −(8 + m) e c = 23 + m.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some os m",
-     "conta": "−12/1 = −12 → alternativa B",
-     "porque": "Soma das raízes de m² + 12m − 28.",
+     "faz": "Some os valores de m",
+     "conta": "soma = −12/1 = −12",
+     "porque": "Em am² + bm + c = 0, a soma das duas raízes é −b/a: somando as raízes da fórmula de Bhaskara, (−b + √Δ)/(2a) + (−b − √Δ)/(2a), os √Δ se cancelam (aqui b = 12 e a = 1); fatorando, m² + 12m − 28 = (m − 2)(m + 14), os valores são m = 2 e m = −14. Soma −12, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — −12",
    "checagem": "Os valores são m = 2 e m = −14 (2 × (−14) = −28, 2 − 14 = −12). Teste m = 2: x² − 10x + 25 = 0, raiz dupla x = 5; a reta toca a parábola em (5, 9).",
    "erradas": {
-    "A": "−10 não confere: m² + 12m − 28 = 0 tem raízes 2 e −14, e 2 − 14 = −12.",
-    "C": "8 não confere: as duas tangentes têm m = 2 e m = −14, soma −12.",
-    "D": "16 não confere: a soma das raízes de m² + 12m − 28 é −12, negativa.",
+    "A": "−10 não sai de um caminho direto; o engano mais comum (esquecer o −m e trocar o sinal da soma) dá 16, alternativa D. Teste: m² + 12m − 28 = 0 tem raízes 2 e −14, e 2 − 14 = −12.",
+    "C": "8 não sai de um caminho direto; o engano mais comum (esquecer o −m e trocar o sinal da soma) dá 16, alternativa D. Teste: as duas tangentes têm m = 2 e m = −14, soma −12.",
+    "D": "Quem marca D esquece o −m ao distribuir m(x − 1) (fica m² + 16m − 28 = 0) e soma as raízes com b/a, sem o sinal: 16. O certo: m² + 12m − 28 = 0 e soma −b/a = −12.",
     "E": "23 é o termo independente da parábola menos 1, não a soma dos m."
    },
-   "armadilha": "Esquecer o −m + 1 da reta ao montar a equação: muda o termo independente e a soma.",
+   "armadilha": "Ao distribuir m(x − 1), esquecer o −m: a equação vira m² + 16m − 28 = 0, e quem ainda erra o sinal da soma (b/a em vez de −b/a) marca 16, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos m que deixam a reta tangente.",
@@ -503,16 +477,16 @@
   ],
   "quadro": [
    {
-    "linha": "x² − 8x + 24 = mx − m + 1 → x² − (8 + m)x + (23 + m) = 0",
-    "nota": "Interseção"
+    "linha": "x² − 8x + 24 = mx − m + 1 → x² − 8x − mx + 24 + m − 1 = 0 → x² − (8 + m)x + (23 + m) = 0",
+    "nota": "interseção"
    },
    {
-    "linha": "(8 + m)² − 4(23 + m) = 0 → m² + 12m − 28 = 0",
-    "nota": "Δ = 0"
+    "linha": "(8 + m)² − 4(23 + m) = 0 → 64 + 16m + m² − 92 − 4m = 0 → m² + 12m − 28 = 0",
+    "nota": "Δ = 0: tangência"
    },
    {
-    "linha": "−12/1 = −12",
-    "nota": "Some os m"
+    "linha": "soma = −12/1 = −12",
+    "nota": "soma das raízes"
    }
   ],
   "visual": null,
@@ -525,7 +499,12 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P214d203a": {
   "n": "10",
@@ -549,31 +528,31 @@
     {
      "faz": "Supervisor e técnico",
      "conta": "C(2, 1) = 2 | C(4, 1) = 4",
-     "porque": "Um de cada.",
+     "porque": "C(n, p) é a combinação: quantos grupos de p pessoas se formam com n, sem ordem. 1 supervisor entre 2: 2 jeitos; 1 técnico entre 4: 4 jeitos.",
      "tipo": "calcular"
     },
     {
      "faz": "Operadores e inspetores",
-     "conta": "C(4, 2) = 6 | C(4, 2) = 6",
-     "porque": "Dois de cada.",
+     "conta": "operadores: C(4, 2) = (4 × 3)/2 = 6 | inspetores: C(4, 2) = 6",
+     "porque": "2 entre 4: 4 × 3 conta cada dupla duas vezes (A com B e B com A), por isso divide por 2. Os inspetores também são 2 entre 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique",
-     "conta": "2 × 6 × 6 × 4 = 288 → alternativa E",
-     "porque": "Funções independentes.",
+     "conta": "2 × 6 × 6 × 4 = 288",
+     "porque": "Cada escolha de uma função combina com qualquer escolha das outras (princípio multiplicativo): supervisor 2, operadores 6, inspetores 6, técnico 4. Alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 288",
    "checagem": "Com ordem e depois dividindo: operadores 4 × 3 = 12 com ordem, ÷ 2 = 6; inspetores também 6; 2 × 6 × 6 × 4 = 288.",
    "erradas": {
-    "A": "144 é metade de 288: divide os operadores ou os inspetores por 2 a mais.",
-    "B": "192 não confere: 2 × 6 × 6 × 4 = 288.",
-    "C": "216 não confere: 2 × 6 × 6 × 4 = 288.",
+    "A": "144 sai de 6 × 6 × 4: esquece a escolha do supervisor, que tem 2 opções. Com ela, 2 × 144 = 288.",
+    "B": "192 sai de 2 × 6 × 4 × 4: usa C(4, 1) = 4 para os inspetores, como se fosse 1 só. São 2 inspetores: C(4, 2) = 6, e 2 × 6 × 6 × 4 = 288.",
+    "C": "216 sai de 2 × 6 × 6 × 3: usa 3 técnicos em vez de 4. São 4 técnicos: 2 × 6 × 6 × 4 = 288.",
     "D": "240 não confere: 2 × 6 × 6 × 4 = 288."
    },
-   "armadilha": "Contar a ordem dos dois operadores ou dos dois inspetores (12 em vez de 6).",
+   "armadilha": "Esquecer que há 2 supervisores para escolher: 6 × 6 × 4 = 144, alternativa A. Há C(2, 1) = 2 jeitos de escolher o supervisor: 2 × 6 × 6 × 4 = 288.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas equipes.",
@@ -593,7 +572,7 @@
     "nota": "Supervisor e técnico"
    },
    {
-    "linha": "C(4, 2) = 6 | C(4, 2) = 6",
+    "linha": "operadores: C(4, 2) = (4 × 3)/2 = 6 | inspetores: C(4, 2) = 6",
     "nota": "Operadores e inspetores"
    },
    {
@@ -611,7 +590,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdfcfe2a2": {
   "n": "7",
@@ -633,33 +615,51 @@
    "pista": "Quantos alunos há em cada classe?",
    "passos": [
     {
-     "faz": "Média e total",
-     "conta": "total 2 + 6 + 7 + 8 + 4 + 3 = 30 | média (1 × 2 + 3 × 6 + 5 × 7 + 7 × 8 + 9 × 4 + 11 × 3)/30 = 180/30 = 6 → V, V",
-     "porque": "Pontos médios.",
+     "faz": "Leia a frequência de cada classe",
+     "conta": "",
+     "porque": "No histograma, cada barra é uma classe (faixa de horas) e a altura dela, no eixo Frequência, é o número de alunos da faixa: 0 a 2 h, 2 alunos; 2 a 4 h, 6; 4 a 6 h, 7; 6 a 8 h, 8; 8 a 10 h, 4; 10 a 12 h, 3.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Some as frequências (2ª proposição)",
+     "conta": "2 + 6 + 7 + 8 + 4 + 3 = 30",
+     "porque": "O total de alunos é a soma das alturas de todas as barras: a 2ª proposição é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Classe modal e contagens",
-     "conta": "maior frequência: 6–8 (8) → F | menos de 6: 2 + 6 + 7 = 15 → V | pelo menos 6: 15, exatamente a metade → F",
-     "porque": "Leitura.",
+     "faz": "Calcule a média (1ª proposição)",
+     "conta": "(1 × 2 + 3 × 6 + 5 × 7 + 7 × 8 + 9 × 4 + 11 × 3)/30 → (2 + 18 + 35 + 56 + 36 + 33)/30 → 180/30 = 6",
+     "porque": "Sem o valor de cada aluno, o enunciado manda usar o ponto médio de cada classe (o meio da faixa: de 0 a 2, o 1; de 2 a 4, o 3; e assim por diante), vezes o número de alunos da classe; a soma dividida pelo total é a média. Dá 6 horas: a 1ª é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Sequência",
-     "conta": "V – V – F – V – F → alternativa C",
-     "porque": "De cima para baixo.",
+     "faz": "Ache a classe de maior frequência (3ª proposição)",
+     "conta": "8 > 7 > 6 > 4 > 3 > 2",
+     "porque": "A classe de maior frequência é a da barra mais alta: 6 a 8 horas, com 8 alunos; a de 4 a 6 horas tem 7. A 3ª é falsa.",
+     "tipo": "comparar"
+    },
+    {
+     "faz": "Conte abaixo e a partir de 6 horas (4ª e 5ª)",
+     "conta": "2 + 6 + 7 = 15 | 8 + 4 + 3 = 15",
+     "porque": "Menos de 6 horas são as três primeiras classes (a de 4 a 6 vai até 6, sem incluir o 6): exatamente 15, a 4ª é verdadeira. Pelo menos 6 horas (6 ou mais) são as outras três: 15 de 30 é exatamente a metade, não mais da metade, então a 5ª é falsa.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Monte a sequência de cima para baixo",
+     "conta": "",
+     "porque": "Verdadeira, verdadeira, falsa, verdadeira, falsa: é a sequência da alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — V – V – F – V – F",
    "checagem": "Simetria das contagens: abaixo de 6 há 15 e de 6 em diante há 15; por isso a quinta proposição (mais da metade) é falsa.",
    "erradas": {
-    "A": "A primeira é verdadeira (média 6) e a terceira é falsa (a classe modal é 6–8).",
-    "B": "A segunda é verdadeira: o total é 30.",
-    "D": "A quarta é verdadeira (15 alunos) e a quinta é falsa (15 é exatamente a metade).",
-    "E": "A primeira e a segunda são verdadeiras."
+    "A": "F – V – V – F – V erra quatro proposições: a média pelos pontos médios é 180/30 = 6 horas (1ª verdadeira); a barra mais alta é a de 6 a 8 horas, com 8 alunos, não a de 4 a 6, com 7 (3ª falsa); menos de 6 horas são 2 + 6 + 7 = 15 (4ª verdadeira); pelo menos 6 horas são 8 + 4 + 3 = 15, a metade dos 30, não mais da metade (5ª falsa).",
+    "B": "V – F – F – V – F só erra a 2ª: somando as alturas das barras, 2 + 6 + 7 + 8 + 4 + 3 = 30 alunos, então ela é verdadeira.",
+    "D": "V – V – F – F – V põe a classe de 4 a 6 horas entre quem estuda pelo menos 6, porque ela encosta no 6: menos de 6 ficariam 2 + 6 = 8 e pelo menos 6, 7 + 8 + 4 + 3 = 22, mais da metade. Essa classe vai até 6 sem incluir o 6: são 15 e 15, exatamente a metade.",
+    "E": "F – F – V – V – F rejeita a média e o total e aceita a classe de 4 a 6 horas como a mais frequente. Mas o total é 2 + 6 + 7 + 8 + 4 + 3 = 30, a média pelos pontos médios é 180/30 = 6 horas e a barra mais alta é a de 6 a 8 horas, com 8 alunos."
    },
-   "armadilha": "Achar que 15 de 30 é \"mais da metade\".",
+   "armadilha": "Contar a classe de 4 a 6 horas como “pelo menos 6 horas”, porque ela encosta no 6: dá 7 + 8 + 4 + 3 = 22 alunos, mais da metade, e leva à alternativa D. Essa classe não inclui o 6; pelo menos 6 horas são 8 + 4 + 3 = 15, exatamente a metade de 30.",
    "alerta": "",
    "essencial": {
     "pede": "A sequência de V e F.",
@@ -675,20 +675,20 @@
   ],
   "quadro": [
    {
-    "linha": "30",
-    "nota": "total"
+    "linha": "2 + 6 + 7 + 8 + 4 + 3 = 30",
+    "nota": "total de alunos"
    },
    {
     "linha": "180/30 = 6",
-    "nota": "média"
+    "nota": "média, em horas"
    },
    {
-    "linha": "6–8",
-    "nota": "classe modal"
+    "linha": "2 + 6 + 7 = 15",
+    "nota": "menos de 6 horas"
    },
    {
-    "linha": "15 | 15",
-    "nota": "contagens"
+    "linha": "8 + 4 + 3 = 15",
+    "nota": "pelo menos 6 horas: a metade, não mais"
    }
   ],
   "visual": null,
@@ -701,7 +701,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0c4a6739": {
   "n": "14",
@@ -729,57 +732,61 @@
    "passos": [
     {
      "faz": "Meta",
-     "conta": "82 × 9 = 738",
-     "porque": "Soma dos pesos 9.",
+     "conta": "2 + 3 + 2 + 2 = 9 | 82 × 9 = 738",
+     "porque": "Média ponderada: cada nota vezes o seu peso, somadas e divididas pela soma dos pesos (9). Para a média chegar a 82, a soma ponderada tem de chegar a 82 × 9.",
      "tipo": "calcular"
     },
     {
      "faz": "Já obtido",
      "conta": "3 × 88 + 2 × 78 + 2 × 80 = 264 + 156 + 160 = 580",
-     "porque": "Inglês, Português, História.",
+     "porque": "Inglês (88) tem peso 3; Português (78) e História (80) têm peso 2. Cada nota entra multiplicada pelo seu peso.",
      "tipo": "calcular"
     },
     {
      "faz": "Matemática",
-     "conta": "2M ≥ 738 − 580 = 158 → M ≥ 79 → alternativa D",
-     "porque": "Peso 2.",
+     "conta": "2M + 580 ≥ 738 → 2M ≥ 158 → M ≥ 79",
+     "porque": "M é a nota de Matemática, que entra com peso 2 (2M). O 580 passa subtraindo (738 − 580 = 158) e o 2 passa dividindo: a nota mínima é 79, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 79 pontos.",
    "checagem": "Com M = 79: (158 + 580)/9 = 738/9 = 82, exatamente o mínimo.",
    "erradas": {
-    "A": "Ele pode ser aprovado: 79 em Matemática basta.",
-    "B": "Sem Matemática ele tem só 580 dos 738 pontos ponderados.",
+    "A": "Esquecer o peso 2 da Matemática: M + 580 ≥ 738 dá M ≥ 158, impossível numa escala até 100. Com o peso, 2M ≥ 158 e M ≥ 79 basta.",
+    "B": "Média simples das três notas já obtidas: (88 + 78 + 80)/3 = 82, e parece que ele já passou. Mas a Matemática ainda entra, com peso 2: sem ela, a soma ponderada é 580, abaixo dos 738.",
     "C": "100 pontos aprova, mas não é o mínimo pedido; 79 já basta.",
     "E": "70 pontos não basta: (140 + 580)/9 = 80 < 82."
    },
-   "armadilha": "Fazer a média simples das notas (sem pesos).",
+   "armadilha": "Fazer a média simples das três notas já obtidas, (88 + 78 + 80)/3 = 82, e achar que ele já passou (alternativa B). Falta a Matemática, que entra com peso 2: a nota mínima nela é 79.",
    "alerta": "",
    "essencial": {
     "pede": "A nota mínima em Matemática.",
-    "chave": "2M = 738 − 580; M = 79.",
+    "chave": "2M = 738 − 580 | M = 79",
     "cuidado": "Pesos somam 9."
    }
   },
   "caminhos": [
    {
     "nome": "desvios",
-    "ideia": "Desvios em relação a 82, ponderados: Inglês 3 × 6 = +18; Português 2 × (−4) = −8; História 2 × (−2) = −4; soma +6; Matemática pode ficar 3 abaixo: 79."
+    "ideia": "Desvios em relação a 82, ponderados: Inglês 3 × 6 = +18 | Português 2 × (−4) = −8 | História 2 × (−2) = −4 | soma +6. A Matemática pode ficar 3 abaixo de 82: 79."
    }
   ],
   "quadro": [
    {
+    "linha": "2 + 3 + 2 + 2 = 9",
+    "nota": "soma dos pesos"
+   },
+   {
     "linha": "82 × 9 = 738",
-    "nota": "Meta"
+    "nota": "soma ponderada mínima"
    },
    {
     "linha": "3 × 88 + 2 × 78 + 2 × 80 = 264 + 156 + 160 = 580",
-    "nota": "Já obtido"
+    "nota": "já obtido"
    },
    {
-    "linha": "2M ≥ 738 − 580 = 158 → M ≥ 79",
-    "nota": "Matemática"
+    "linha": "2M + 580 ≥ 738 → 2M ≥ 158 → M ≥ 79",
+    "nota": "nota mínima de Matemática"
    }
   ],
   "visual": null,
@@ -792,7 +799,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P169b8d2e": {
   "n": "11",
@@ -814,30 +824,24 @@
    "pista": "Quais são os elementos da diagonal de M?",
    "passos": [
     {
-     "faz": "det M",
-     "conta": "x × 1 × (−y) × 1 = −xy",
-     "porque": "Diagonal x, 1, −y, 1.",
+     "faz": "Calcule det M pela diagonal",
+     "conta": "det M = x × 1 × (−y) × 1 → det M = −xy",
+     "porque": "As linhas de M são (x, 0, y, 1), (0, 1, 0, y), (0, 0, −y, x) e (0, 0, 0, 1). Tudo abaixo da diagonal principal é zero (matriz triangular), e o determinante de uma matriz triangular é o produto dos elementos da diagonal: x, 1, −y e 1.",
      "tipo": "calcular"
     },
     {
-     "faz": "det M²",
-     "conta": "(−xy)² = x²y²",
-     "porque": "Quadrado.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue ao gabarito",
-     "conta": "x²y² → alternativa A",
-     "porque": "Resultado.",
+     "faz": "Eleve ao quadrado",
+     "conta": "det M² = (det M)² → det M² = (−xy)² → det M² = x²y²",
+     "porque": "O determinante de um produto de matrizes é o produto dos determinantes: M² = M × M, então det M² = det M × det M. Menos vezes menos dá mais. x²y² é a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — x²y²",
    "checagem": "M² também é triangular, com diagonal x², 1, y², 1; o produto é x²y².",
    "erradas": {
-    "B": "Quem marca B acha que os zeros da última linha zeram o determinante. Zeros só fazem isso ocupando a linha inteira, e ali há o 1. M é triangular: det M = −xy e det M² = x²y².",
+    "B": "M é triangular (tudo abaixo da diagonal é zero), então det M = x × 1 × (−y) × 1 = −xy e det M² = (−xy)² = x²y², que só vale 0 quando x ou y é 0.",
     "C": "−x²y² esquece que o quadrado de −xy é positivo.",
-    "D": "−1 não confere: det M² = x²y².",
+    "D": "det M² = (det M)² é um quadrado: nunca dá número negativo como −1.",
     "E": "−x²y eleva só o x ao quadrado."
    },
    "armadilha": "Calcular det M² como −(det M)² (esquecendo que o quadrado tira o sinal).",
@@ -856,12 +860,12 @@
   ],
   "quadro": [
    {
-    "linha": "x · 1 · (−y) · 1 = −xy",
-    "nota": "det M"
+    "linha": "det M = x × 1 × (−y) × 1 → det M = −xy",
+    "nota": "produto da diagonal"
    },
    {
-    "linha": "x²y²",
-    "nota": "det M²"
+    "linha": "det M² = (det M)² → det M² = (−xy)² → det M² = x²y²",
+    "nota": "det do produto"
    }
   ],
   "visual": null,
@@ -874,7 +878,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3fbe983b": {
   "n": "6",
@@ -896,21 +903,27 @@
    "pista": "Quanto vale p(1)? E D?",
    "passos": [
     {
-     "faz": "Leitura",
-     "conta": "raízes −2, 1, 2 | p(0) = D = 8",
-     "porque": "Pelo gráfico.",
+     "faz": "Leia no gráfico as raízes e o ponto no eixo y",
+     "conta": "p(−2) = 0 | p(1) = 0 | p(2) = 0 | p(0) = 8",
+     "porque": "A curva corta o eixo x em −2, 1 e 2 (onde p vale 0) e passa por (0, 8), marcado no gráfico. A, B, C e D aqui são os coeficientes do polinômio, não as alternativas.",
      "tipo": "localizar"
     },
     {
-     "faz": "p(1)",
-     "conta": "1 é raiz → p(1) = 0 = A + B + C + D",
-     "porque": "Soma dos coeficientes.",
+     "faz": "Ache o coeficiente D",
+     "conta": "p(0) = A × 0³ + B × 0² + C × 0 + D → p(0) = D → D = 8",
+     "porque": "Em x = 0 todos os termos com x somem e sobra D; o gráfico dá p(0) = 8.",
      "tipo": "calcular"
     },
     {
-     "faz": "A + B + C",
-     "conta": "0 − 8 = −8 → alternativa D",
-     "porque": "Tire o D.",
+     "faz": "Use a raiz x = 1",
+     "conta": "A × 1³ + B × 1² + C × 1 + D = 0 → A + B + C + D = 0",
+     "porque": "Com x = 1, toda potência de x vale 1, e p(1) é a soma dos coeficientes. Como 1 é raiz, p(1) = 0.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Tire o D",
+     "conta": "A + B + C + 8 = 0 → A + B + C = −8",
+     "porque": "Troque D por 8 e passe o 8 para o outro lado, subtraindo.",
      "tipo": "concluir"
     }
    ],
@@ -918,11 +931,11 @@
    "checagem": "Com p(x) = 2x³ − 2x² − 8x + 8, p(−1) = −2 − 2 + 8 + 8 = 12, que bate com o topo da curva perto de x = −1 no gráfico. A + B + C = 2 − 2 − 8 = −8.",
    "erradas": {
     "A": "0 é A + B + C + D (que vale p(1)); falta tirar D = 8.",
-    "B": "Quem marca B supõe A = 1: (x + 2)(x − 1)(x − 2) = x³ − x² − 4x + 4, e 1 − 1 − 4 = −4. Faltou ver que p(0) = 8 obriga A = 2.",
-    "C": "Quem marca C troca o sinal das raízes: A(x − 2)(x + 1)(x + 2) com p(0) = 8 dá −2x³ − 2x² + 8x + 8, e −2 − 2 + 8 = 4.",
-    "E": "8 é o valor de D, com sinal trocado em relação à resposta."
+    "B": "−4 sai de supor o coeficiente de x³ igual a 1: (x + 2)(x − 1)(x − 2) = x³ − x² − 4x + 4, e 1 − 1 − 4 = −4. Mas esse polinômio vale 4 em x = 0, e o gráfico passa por (0, 8): o coeficiente de x³ é 2, e todos os coeficientes dobram.",
+    "C": "4 sai de trocar o sinal das três raízes: com raízes 2, −1 e −2 e p(0) = 8, o polinômio fica −2x³ − 2x² + 8x + 8, e −2 − 2 + 8 = 4. O gráfico corta o eixo x em −2, 1 e 2.",
+    "E": "8 é o próprio coeficiente D, lido no ponto (0, 8). A + B + C é o que sobra de A + B + C + D = 0 depois de tirar esse 8: −8."
    },
-   "armadilha": "Responder p(1) = 0 sem tirar o D.",
+   "armadilha": "Parar em p(1) = A + B + C + D = 0 e marcar 0, alternativa A: o pedido deixa o D de fora, e D = 8.",
    "alerta": "",
    "essencial": {
     "pede": "A + B + C.",
@@ -938,16 +951,16 @@
   ],
   "quadro": [
    {
-    "linha": "raízes −2, 1, 2 | p(0) = D = 8",
-    "nota": "Leitura"
+    "linha": "p(0) = 8",
+    "nota": "ponto (0, 8)"
    },
    {
-    "linha": "1 é raiz → p(1) = 0 = A + B + C + D",
-    "nota": "p(1)"
+    "linha": "A + B + C + D = 0",
+    "nota": "x = 1 é raiz"
    },
    {
-    "linha": "0 − 8 = −8",
-    "nota": "A + B + C"
+    "linha": "A + B + C = −8",
+    "nota": "o pedido"
    }
   ],
   "visual": null,
@@ -960,7 +973,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa51bcf06": {
   "n": "4",
@@ -1236,13 +1252,13 @@
     {
      "faz": "Calcule a diagonal",
      "conta": "d = √(1² + 1² + 2²) = √(1 + 1 + 4) = √6",
-     "porque": "As três arestas do vértice medem 1, 1 e 2 cm.",
+     "porque": "As três arestas que saem do vértice medem 1, 1 e 2 cm. Pelo teorema de Pitágoras na base, a diagonal da base mede √(1² + 1²); de novo por Pitágoras, com a aresta vertical de 2, d² = 1² + 1² + 2².",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva os três cossenos",
-     "conta": "cos α = 1/√6 ; cos β = 1/√6 ; cos γ = 2/√6",
-     "porque": "Em cada triângulo retângulo a aresta é o cateto adjacente ao ângulo e a diagonal é a hipotenusa.",
+     "conta": "cos α = 1/√6 | cos β = 1/√6 | cos γ = 2/√6",
+     "porque": "A diagonal e cada aresta formam um triângulo retângulo, e no triângulo retângulo cosseno = cateto adjacente/hipotenusa: a aresta é o cateto junto ao ângulo e a diagonal é a hipotenusa.",
      "tipo": "calcular"
     },
     {
@@ -1253,24 +1269,24 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "(2√6)/3 → alternativa A",
-     "porque": "A soma dos cossenos é 2√6/3 ≈ 1,63.",
+     "conta": "",
+     "porque": "A soma dos cossenos é 2√6/3 ≈ 1,63, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 2√6/3",
    "checagem": "Confira pelos quadrados: 1/6 + 1/6 + 4/6 = 1, a identidade que vale em qualquer paralelepípedo, então os três cossenos estão certos. E 2√6/3 ≈ 1,63 fica abaixo de √3 ≈ 1,73, o maior valor possível para essa soma.",
    "erradas": {
-    "B": "√6 sai de usar 2/√6 nos três cossenos: 3 · 2/√6 = 6/√6 = √6. Duas arestas medem 1, não 2.",
-    "C": "4√6/3 não confere: ≈ 3,27, e três cossenos cujos quadrados somam 1 nunca passam de √3 ≈ 1,73.",
+    "B": "√6 sai de usar 2/√6 nos três cossenos: 3 × 2/√6 = 6/√6 = √6. Duas arestas medem 1, não 2.",
+    "C": "4√6/3 sai de simplificar errado no fim: em (4√6)/6, dividir só o 6 de baixo por 2 dá (4√6)/3. Para simplificar, divida os dois por 2: (4√6)/6 = (2√6)/3.",
     "D": "√6/2 sai de usar 1 nas três arestas sem trocar a diagonal: 3/√6 = √6/2. Uma das arestas mede 2.",
-    "E": "3√6/2 não confere: ≈ 3,67, mais que √3 ≈ 1,73, o máximo dessa soma."
+    "E": "3√6/2 ≈ 3,67, mas cada cosseno é uma aresta dividida pela diagonal √6, e as três arestas somam 1 + 1 + 2 = 4: a soma é 4/√6 = 2√6/3 ≈ 1,63."
    },
-   "armadilha": "Uma das arestas mede 2: o cosseno correspondente é 2/√6, e os outros dois são 1/√6.",
+   "armadilha": "A pegadinha é usar 1 no numerador dos três cossenos: 3/√6 = √6/2, alternativa D. Uma das arestas mede 2, então um cosseno é 2/√6 e a soma é 4/√6 = 2√6/3.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de cos(α) + cos(β) + cos(γ) para a diagonal de um paralelepípedo 1 × 1 × 2.",
-    "chave": "d = √6 e cada cosseno é aresta ÷ d: (1 + 1 + 2)/√6 = 2√6/3.",
+    "chave": "d = √6 e cada cosseno é aresta/d: (1 + 1 + 2)/√6 = 2√6/3.",
     "cuidado": "Racionalize e simplifique: 4√6/6 é 2√6/3."
    }
   },
@@ -1282,16 +1298,16 @@
   ],
   "quadro": [
    {
-    "linha": "d = √(1 + 1 + 4) = √6",
+    "linha": "d = √(1² + 1² + 2²) = √(1 + 1 + 4) = √6",
     "nota": "diagonal"
    },
    {
-    "linha": "(1 + 1 + 2)/√6 = 4/√6",
-    "nota": "somar os cossenos"
+    "linha": "cos α = 1/√6 | cos β = 1/√6 | cos γ = 2/√6",
+    "nota": "aresta sobre diagonal"
    },
    {
-    "linha": "4/√6 = (4√6)/6 = (2√6)/3",
-    "nota": "racionalizar e simplificar"
+    "linha": "(1 + 1 + 2)/√6 = 4/√6 = (4√6)/6 = (2√6)/3",
+    "nota": "somar, racionalizar e simplificar"
    }
   ],
   "visual": null,
@@ -1304,6 +1320,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

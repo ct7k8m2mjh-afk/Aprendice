@@ -167,26 +167,26 @@
    "pista": "Que porcentagem das peças P1 tem defeito?",
    "passos": [
     {
-     "faz": "Defeito em P1",
+     "faz": "Ache a taxa de defeito das P1",
      "conta": "100% − 95% = 5%",
-     "porque": "Complementar.",
+     "porque": "O enunciado diz que 95% das P1 não têm defeito; as outras têm: tudo (100%) menos as sem defeito.",
      "tipo": "calcular"
     },
     {
-     "faz": "Interseção",
-     "conta": "0,30 × 0,05 = 0,015 = 1,5% → alternativa D",
-     "porque": "Fração de fração.",
-     "tipo": "concluir"
+     "faz": "Ache as P1 defeituosas entre todas as peças",
+     "conta": "0,30 × 0,05 = 0,015 = 1,5%",
+     "porque": "A peça tem de ser P1 (30% de todas = 0,30) e, entre as P1, defeituosa (5% = 0,05). 5% de 30%: o \"de\" vira multiplicação. Alternativa D.",
+     "tipo": "calcular"
     }
    ],
    "resposta": "Alternativa D — 1,5%",
    "checagem": "Em 1 000 peças: 300 são P1, e 5% de 300 = 15 defeituosas; 15 de 1 000 = 1,5%.",
    "erradas": {
     "A": "35% soma 30% + 5% em vez de multiplicar.",
-    "B": "Quem marca B não usa a taxa certa de defeito nas P1: 100% − 95% = 5%. A peça tem de ser P1 e defeituosa: 5% de 30% = 0,30 × 0,05 = 1,5%, não 3%.",
+    "B": "3% não confere: só sairia com 10% de defeito nas P1 (0,30 × 0,10 = 0,03). A taxa é 100% − 95% = 5%, e 0,30 × 0,05 = 1,5%.",
     "C": "5% é a chance de defeito entre as P1, não entre todas as peças."
    },
-   "armadilha": "Responder 5%: é a taxa dentro das P1; a pergunta é sobre todas as peças.",
+   "armadilha": "Responder 5% (alternativa C): é a taxa de defeito dentro das P1, e a pergunta é sobre todas as peças da fábrica.",
    "alerta": "",
    "essencial": {
     "pede": "P(defeituosa e P1).",
@@ -202,12 +202,12 @@
   ],
   "quadro": [
    {
-    "linha": "5%",
-    "nota": "defeito em P1"
+    "linha": "100% − 95% = 5%",
+    "nota": "defeito entre as P1"
    },
    {
-    "linha": "0,30 × 0,05 = 0,015",
-    "nota": "interseção"
+    "linha": "0,30 × 0,05 = 0,015 = 1,5%",
+    "nota": "P1 e defeituosa"
    }
   ],
   "visual": null,
@@ -220,7 +220,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc3fcb782": {
   "n": "28",
@@ -241,32 +244,38 @@
    "pista": "Que equações saem dos coeficientes de x³ e x²?",
    "passos": [
     {
-     "faz": "x³ e x²",
-     "conta": "a + b = 0 | 5a − b + 4 = 0 → 6a = −4 → a = −2/3, b = 2/3",
-     "porque": "Some as duas.",
+     "faz": "Iguale a zero os coeficientes de x³ e x²",
+     "conta": "a + b = 0 | 5a − b + 4 = 0",
+     "porque": "Polinômio nulo vale 0 para todo x, e isso só acontece se todos os coeficientes (os números que multiplicam x³, x², x e o termo sem x) forem zero. O de x³ é a + b; o de x², 5a − b + 4.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Some as duas equações",
+     "conta": "(a + b) + (5a − b + 4) = 0 → 6a + 4 = 0 → a = −2/3",
+     "porque": "Somando, o b se cancela. Depois 6a = −4 e a = −4/6 = −2/3.",
      "tipo": "calcular"
     },
     {
-     "faz": "x e termo independente",
-     "conta": "d + 2 = 0 → d = −2 | 3c + d = 0 → c = 2/3",
-     "porque": "Coeficientes.",
+     "faz": "Iguale a zero os outros dois coeficientes",
+     "conta": "d + 2 = 0 → d = −2 | 3c − 2 = 0 → c = 2/3",
+     "porque": "O termo sem x é d + 2; o coeficiente de x é 3c + d, que com d = −2 vira 3c − 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "|a + c|",
-     "conta": "|−2/3 + 2/3| = 0 → alternativa D",
-     "porque": "Módulo.",
+     "faz": "Calcule |a + c|",
+     "conta": "|a + c| = |−2/3 + 2/3| → |0| → 0",
+     "porque": "Módulo (| |) é o valor sem o sinal; módulo de zero é zero: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 0",
    "checagem": "Teste os coeficientes: a + b = 0; 5(−2/3) − 2/3 + 4 = −10/3 − 2/3 + 4 = 0; 3(2/3) − 2 = 0; −2 + 2 = 0.",
    "erradas": {
-    "A": "Quem marca A isola b errado em a + b = 0: usa b = a em vez de b = −a. Daí 5a − a + 4 = 0, a = −1 e |−1 + 2/3| = 1/3.",
+    "A": "Isolar b errado em a + b = 0, usando b = a em vez de b = −a: aí 5a − a + 4 = 0 dá a = −1, e |−1 + 2/3| = 1/3. O certo é b = −a.",
     "B": "2/3 é |a| ou |c| sozinho, não |a + c|.",
     "C": "2 é |d|."
    },
-   "armadilha": "Responder só |a| ou |c| (2/3).",
+   "armadilha": "Responder só |a| ou só |c|, que valem 2/3, alternativa B. O pedido é |a + c|, e a e c são opostos.",
    "alerta": "",
    "essencial": {
     "pede": "|a + c|.",
@@ -282,16 +291,20 @@
   ],
   "quadro": [
    {
-    "linha": "a + b = 0 | 5a − b + 4 = 0 → 6a = −4 → a = −2/3, b = 2/3",
-    "nota": "x³ e x²"
+    "linha": "a + b = 0 | 5a − b + 4 = 0",
+    "nota": "Iguale a zero os coeficientes de x³ e x²"
    },
    {
-    "linha": "d + 2 = 0 → d = −2 | 3c + d = 0 → c = 2/3",
-    "nota": "x e termo independente"
+    "linha": "(a + b) + (5a − b + 4) = 0 → 6a + 4 = 0 → a = −2/3",
+    "nota": "Some as duas equações"
    },
    {
-    "linha": "|−2/3 + 2/3| = 0",
-    "nota": "|a + c|"
+    "linha": "d + 2 = 0 → d = −2 | 3c − 2 = 0 → c = 2/3",
+    "nota": "Iguale a zero os outros dois coeficientes"
+   },
+   {
+    "linha": "|a + c| = |−2/3 + 2/3| → |0| → 0",
+    "nota": "Calcule |a + c|"
    }
   ],
   "visual": null,
@@ -304,7 +317,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P76cbbd0e": {
   "n": "23",
@@ -340,20 +356,20 @@
    "passos": [
     {
      "faz": "Troque cos² x por 1 − sen² x",
-     "conta": "2 · (1 − sen² x) − sen x = 1 → 2 − 2 sen² x − sen x − 1 = 0 → 2 sen² x + sen x − 1 = 0",
-     "porque": "Assim a equação fica só em sen x. O 1 passa subtraindo e multiplicamos tudo por −1.",
+     "conta": "2(1 − sen² x) − sen x = 1 → 2 − 2sen² x − sen x − 1 = 0 → 2sen² x + sen x − 1 = 0",
+     "porque": "Pela relação fundamental, sen² x + cos² x = 1, então cos² x = 1 − sen² x: assim a equação fica só em sen x. O 1 passa subtraindo e multiplicamos tudo por −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva em s = sen x",
-     "conta": "2s² + s − 1 = 0 → Δ = 1 + 8 = 9 → s = (−1 ± 3)/4 → s = 1/2 ou s = −1",
-     "porque": "Equação do 2.º grau com a = 2, b = 1 e c = −1.",
+     "conta": "2s² + s − 1 = 0 | Δ = 1² − 4 × 2 × (−1) = 9 | s = (−1 ± 3)/4 → s = 1/2 ou s = −1",
+     "porque": "Chame sen x de s: é uma equação do 2.º grau. Bhaskara: Δ = 1² − 4 × 2 × (−1) e s = (−1 ± √Δ)/(2 × 2), com √9 = 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os ângulos com sen x = 1/2",
      "conta": "sen x = 1/2 → x = π/6 ou x = 5π/6",
-     "porque": "Seno positivo acontece no 1.º e no 2.º quadrantes: dois ângulos na volta.",
+     "porque": "sen(π/6) = sen 30° = 1/2. O seno é positivo no 1.º e no 2.º quadrantes, então há outro ângulo: π − π/6 = 5π/6.",
      "tipo": "localizar"
     },
     {
@@ -364,19 +380,19 @@
     },
     {
      "faz": "Some e ligue à alternativa",
-     "conta": "2 + 1 = 3 soluções → alternativa B",
-     "porque": "As duas raízes valem (as duas estão entre −1 e 1), então somam-se os ângulos de cada uma.",
+     "conta": "2 + 1 = 3",
+     "porque": "As duas raízes valem (as duas estão entre −1 e 1), então somam-se os ângulos de cada uma: 3 soluções, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — a equação tem 3 soluções em [0, 2π]",
-   "checagem": "Substitua: em x = π/6, 2 · (√3/2)² − 1/2 = 3/2 − 1/2 = 1; em x = 3π/2, 2 · 0² − (−1) = 1. Os três ângulos satisfazem a equação.",
+   "checagem": "Substitua: em x = π/6, 2 × (√3/2)² − 1/2 = 3/2 − 1/2 = 1. Em x = 3π/2, 2 × 0² − (−1) = 1. Os três ângulos satisfazem a equação.",
    "erradas": {
     "A": "2 sai de contar só sen x = 1/2 (π/6 e 5π/6) e descartar s = −1, que vale: −1 é um seno possível, em x = 3π/2.",
-    "C": "1 sai de contar um ângulo por valor de seno e ficar só com um deles; mas sen x = 1/2 tem dois ângulos na volta (π/6 e 5π/6) e sen x = −1 tem mais um (3π/2).",
-    "D": "Quem marca D troca cos² x por 1 + sen² x. Com s = sen x, sai 2s² − s + 1 = 0: Δ = −7, sem raiz. O certo é cos² x = 1 − sen² x."
+    "C": "Só sen x = 1/2 já dá dois ângulos que satisfazem a equação, π/6 e 5π/6: em x = π/6, 2 × (√3/2)² − 1/2 = 3/2 − 1/2 = 1. Com x = 3π/2, são 3 soluções, não 1.",
+    "D": "Nenhuma solução sai de trocar cos² x por 1 + sen² x: com s = sen x, fica 2s² − s + 1 = 0, de Δ = 1 − 8 = −7, sem raiz. O certo é cos² x = 1 − sen² x."
    },
-   "armadilha": "Cada valor de seno pode dar dois ângulos na volta: sen x = 1/2 tem duas soluções, não uma.",
+   "armadilha": "Descartar a raiz s = −1, como se não fosse um seno possível, deixa só π/6 e 5π/6: 2 soluções (alternativa A). Mas sen x = −1 vale em x = 3π/2, a 3ª solução.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos x em [0, 2π] satisfazem 2cos² x − sen x = 1.",
@@ -392,24 +408,24 @@
   ],
   "quadro": [
    {
-    "linha": "2(1 − sen² x) − sen x = 1",
-    "nota": "trocar cos² x"
-   },
-   {
-    "linha": "2s² + s − 1 = 0",
-    "nota": "organizar, com s = sen x"
-   },
-   {
-    "linha": "s = (−1 ± 3)/4",
-    "nota": "Bhaskara, Δ = 9"
+    "linha": "2sen² x + sen x − 1 = 0",
+    "nota": "cos² x = 1 − sen² x"
    },
    {
     "linha": "s = 1/2 ou s = −1",
-    "nota": "as duas raízes"
+    "nota": "Bhaskara com s = sen x, Δ = 9"
    },
    {
-    "linha": "π/6, 5π/6, 3π/2",
-    "nota": "3 ângulos na volta"
+    "linha": "x = π/6 ou x = 5π/6",
+    "nota": "sen x = 1/2"
+   },
+   {
+    "linha": "x = 3π/2",
+    "nota": "sen x = −1"
+   },
+   {
+    "linha": "2 + 1 = 3",
+    "nota": "3 soluções"
    }
   ],
   "visual": null,
@@ -422,7 +438,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4121c976": {
   "n": "26",
@@ -436,8 +455,9 @@
    "antes": {
     "texto": "Cada afirmação é uma conta independente; faça uma de cada vez e marque V ou F. Em I, a linha pontilhada divide o terreno num triângulo retângulo e num trapézio. Em III, comece pela interseção dos três grupos. Em IV, o total de R$ 5.600 dividido por menos sócios fica R$ 70 mais caro por sócio.",
     "formulas": [
-     "área do trapézio = (base maior + base menor) × altura ÷ 2",
-     "volume do paralelepípedo = a · b · c ; volume do cubo = aresta³",
+     "área do trapézio = ((base maior + base menor) × altura)/2",
+     "volume do paralelepípedo = a × b × c",
+     "volume do cubo = aresta³",
      "só boi e frango = (boi e frango) − (os três)"
     ],
     "simbolos": [
@@ -455,67 +475,67 @@
    "passos": [
     {
      "faz": "Julgue a I: área do terreno",
-     "conta": "hipotenusa: √(20² + 15²) = √625 = 25 → triângulo: 20 × 15/2 = 150 → trapézio: (25 + 18) × 20/2 = 430 → 150 + 430 = 580",
-     "porque": "O pontilhado é a hipotenusa do triângulo retângulo de catetos 20 e 15 e é a base maior do trapézio, que tem base menor 18 e altura 20. I é verdadeira.",
+     "conta": "hipotenusa = √(20² + 15²) = √625 = 25 | triângulo = (20 × 15)/2 = 150 | trapézio = ((25 + 18) × 20)/2 = 430 | 150 + 430 = 580",
+     "porque": "O pontilhado divide o terreno em um triângulo retângulo (90° no alto) e um trapézio (quadrilátero com dois lados paralelos, as bases). No triângulo, Pitágoras (hipotenusa² = soma dos quadrados dos catetos) dá o pontilhado, 25, e a área é (cateto × cateto)/2. No trapézio, as bases são 25 e 18 e a altura é o lado vertical de 20: área = ((base maior + base menor) × altura)/2. I é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue a II: os dois cubos",
-     "conta": "9 × 8 × 6 = 432 → 432/2 = 216 → aresta³ = 216 → aresta = 6",
-     "porque": "Derreter não perde material: cada cubo fica com metade do volume. II é verdadeira.",
+     "conta": "9 × 8 × 6 = 432 | aresta³ = 432/2 = 216 → aresta = 6",
+     "porque": "Derreter não perde material: cada cubo fica com metade do volume da barra (volume do paralelepípedo = comprimento × largura × altura; do cubo = aresta³). Como 6 × 6 × 6 = 216, II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue a III: boi e frango sem porco",
-     "conta": "boi e frango: 16 → menos os três: 16 − 5 = 11",
+     "conta": "16 − 5 = 11",
      "porque": "Os 16 de boi e frango incluem os 5 que também gostam de porco. O certo é 11, não 12: III é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue a IV: número de sócios",
-     "conta": "5600/(n − 4) − 5600/n = 70 → 5600 · 4 = 70 n(n − 4) → n(n − 4) = 320 → n² − 4n − 320 = 0 → n = 20",
-     "porque": "A taxa nova menos a antiga é 70. Tirando os denominadores, sai uma equação do 2.º grau com raízes 20 e −16; só 20 serve. IV é falsa.",
+     "conta": "5600/(n − 4) − 5600/n = 70 → 5600 × 4 = 70 × n(n − 4) → n(n − 4) = 320 → n² − 4n − 320 = 0 → (n − 20)(n + 16) = 0 → n = 20",
+     "porque": "Com n sócios a taxa é 5600/n; com os n − 4 que pagaram, 5600/(n − 4); a nova menos a antiga é 70. Multiplicando tudo por n(n − 4), os denominadores somem: 5600n − 5600(n − 4) = 5600 × 4. Para fatorar n² − 4n − 320, procure dois números de produto −320 e soma −4: −20 e 16. Só n = 20 serve, porque número de sócios é positivo. IV é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte as verdadeiras",
-     "conta": "I: V | II: V | III: F | IV: F → I e II → alternativa C",
-     "porque": "A alternativa certa traz exatamente as afirmações verdadeiras.",
+     "conta": "",
+     "porque": "As verdadeiras são exatamente I e II: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — I e II",
-   "checagem": "Confira a IV substituindo: com 20 sócios, a taxa é 5600 ÷ 20 = 280; com 16 pagantes, 5600 ÷ 16 = 350, e 350 − 280 = 70. Com 21, a taxa nem dá valor exato em reais (5600 ÷ 21 ≈ 266,67).",
+   "checagem": "Confira a IV substituindo: com 20 sócios, a taxa é 5600/20 = 280; com 16 pagantes, 5600/16 = 350, e 350 − 280 = 70. Com 21, a taxa nem dá valor exato em reais (5600/21 ≈ 266,67).",
    "erradas": {
-    "A": "A inclui a IV, falsa: com 20 sócios a taxa sobe de 280 para 350, os R$ 70 do enunciado; o número é 20, não 21.",
-    "B": "B inclui a III, falsa: quem gosta de boi e frango sem porco é 16 − 5 = 11, não 12. E deixa de fora a II, verdadeira.",
-    "D": "D inclui a III (são 11, não 12) e a IV (são 20 sócios), e deixa de fora a I, que dá 580 m²."
+    "A": "Aceita a IV, que é falsa: com 21 sócios, 5600/17 − 5600/21 ≈ 62,75, não 70; quem dá 70 é 20 sócios (5600/16 − 5600/20 = 350 − 280 = 70). E deixa de fora a I, verdadeira: 150 + 430 = 580 m².",
+    "B": "Aceita a III, que é falsa: os 16 que gostam de boi e de frango incluem os 5 que gostam dos três, então só boi e frango são 16 − 5 = 11, não 12. E deixa de fora a II, verdadeira: 432/2 = 216 = 6³.",
+    "D": "Aceita a III e a IV, as duas falsas: a III dá 16 − 5 = 11, não 12, e a IV dá 20 sócios, não 21. E deixa de fora a I, verdadeira: 150 + 430 = 580 m²."
    },
-   "armadilha": "Em III, os 16 que gostam de boi e de frango já incluem os 5 que gostam dos três: quem não desconta erra a conta.",
+   "armadilha": "Aceitar o 21 da afirmação IV sem testar puxa para as alternativas A e D, as únicas com a IV: com 21 sócios, a taxa passaria de 5600/21 ≈ 266,67 para 5600/17 ≈ 329,41, aumento de só R$ 62,75. O número de sócios que dá R$ 70 de aumento é 20.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das quatro afirmações são verdadeiras.",
-    "chave": "I: 150 + 430 = 580 m² (V); II: 432 ÷ 2 = 216 = 6³ (V); III: 16 − 5 = 11 (F); IV: n(n − 4) = 320 dá n = 20 (F).",
+    "chave": "I: 150 + 430 = 580 m² (V) | II: 432/2 = 216 = 6³ (V) | III: 16 − 5 = 11 (F) | IV: n(n − 4) = 320 dá n = 20 (F).",
     "cuidado": "Desconte a interseção dos três grupos e confira a raiz substituindo no rateio."
    }
   },
   "caminhos": [
    {
     "nome": "teste direto na IV",
-    "ideia": "Em vez de resolver a equação, teste n = 21: 5600 ÷ 17 − 5600 ÷ 21 ≈ 62,75, não 70, então IV é falsa; isso já elimina A e D."
+    "ideia": "Em vez de resolver a equação, teste n = 21: 5600/17 − 5600/21 ≈ 62,75, não 70, então IV é falsa; isso já elimina as alternativas A e D."
    }
   ],
   "quadro": [
    {
-    "linha": "√(20² + 15²) = 25",
-    "nota": "hipotenusa = base maior do trapézio"
+    "linha": "hipotenusa = √(20² + 15²) = √625 = 25",
+    "nota": "o pontilhado, base maior do trapézio"
    },
    {
-    "linha": "150 + (25 + 18) × 20/2 = 150 + 430 = 580",
+    "linha": "150 + 430 = 580",
     "nota": "I verdadeira"
    },
    {
-    "linha": "432/2 = 216 = 6³",
+    "linha": "aresta = 6",
     "nota": "II verdadeira"
    },
    {
@@ -523,7 +543,7 @@
     "nota": "III falsa"
    },
    {
-    "linha": "5600/(n − 4) − 5600/n = 70 → n² − 4n − 320 = 0 → n = 20",
+    "linha": "n = 20",
     "nota": "IV falsa"
    }
   ],
@@ -537,7 +557,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdcd08974": {
   "n": "27",
@@ -681,9 +704,9 @@
     "texto": "São quatro testes independentes; resolva um por um e anote V ou F. Paralela tem os mesmos coeficientes de x e y; perpendiculares têm inclinações de produto −1. Circunferência tem x² e y² com o mesmo coeficiente. Para saber se a reta corta, toca ou não encosta, compare a distância do centro à reta com o raio.",
     "formulas": [
      "paralela a ax + by + c = 0: ax + by + k = 0",
-     "perpendiculares: m1 · m2 = −1",
+     "perpendiculares: m1 × m2 = −1",
      "distância do ponto (x0, y0) à reta ax + by + c = 0: |ax0 + by0 + c|/√(a² + b²)",
-     "d < r secante ; d = r tangente ; d > r exterior"
+     "d < r secante | d = r tangente | d > r exterior"
     ],
     "simbolos": [
      [
@@ -712,32 +735,32 @@
    "passos": [
     {
      "faz": "Teste o item I",
-     "conta": "3x + 4y + k = 0 em A(−1, 6) → −3 + 24 + k = 0 → k = −21 → I é V",
-     "porque": "A paralela mantém 3x + 4y e só muda o termo independente, que sai do ponto A.",
+     "conta": "3 × (−1) + 4 × 6 + k = 0 → −3 + 24 + k = 0 → k = −21",
+     "porque": "Retas paralelas têm a mesma inclinação: s mantém 3x + 4y e só muda o número k, que sai de pôr A(−1, 6) na equação. Dá 3x + 4y − 21 = 0: I é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste o item II pelo gráfico",
-     "conta": "v: (0, 2) e (2, 0) → y = −x + 2 | t ⟂ v, corta y em 3 → y = x + 3 → x + 3 = −x + 2 → x = −1/2, y = 5/2 → m + n = 2 → II é V",
-     "porque": "v desce com inclinação −1; t é perpendicular, então tem inclinação 1. Igualando as duas, o x passa para um lado e o número para o outro.",
+     "conta": "x + 3 = −x + 2 → 2x = −1 → x = −1/2 | y = −1/2 + 3 = 5/2 | m + n = −1/2 + 5/2 = 2",
+     "porque": "No gráfico, v passa por (0, 2) e (2, 0): desce 2 enquanto anda 2, inclinação −1, y = −x + 2. Retas perpendiculares têm inclinações de produto −1, então t tem inclinação 1; ela corta o eixo y em 3: y = x + 3. O ponto A é o cruzamento das duas: II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste o item III com os pontos do gráfico",
-     "conta": "A(2, 2), B(2, 5), C(−2, 2) → centro (0; 3,5), r² = 2² + 1,5² = 6,25 → x² + y² − 7y + 6 = 0 → III é F",
-     "porque": "A mediatriz de AB é y = 3,5 e a de AC é x = 0; o centro é o cruzamento. A equação certa não é a do item.",
+     "conta": "(x − 0)² + (y − 3,5)² = 2² + 1,5² → x² + y² − 7y + 12,25 = 6,25 → x² + y² − 7y + 6 = 0",
+     "porque": "Do gráfico: A(2, 2), B(2, 5), C(−2, 2). O centro fica à mesma distância dos três: na altura do meio de A e B (y = 3,5) e no meio de A e C na horizontal (x = 0). O raio vai do centro (0; 3,5) até A: 2 na horizontal e 1,5 na vertical. A equação certa não é a do item, que nem é circunferência (x² e y² com coeficientes 45 e 18 diferentes): III é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste o item IV pela distância",
-     "conta": "x + y − √2 = 0 e centro (0, 0) → d = |−√2|/√(1 + 1) = √2/√2 = 1 = r → tangente → IV é F",
-     "porque": "Distância igual ao raio significa que a reta só encosta na circunferência; secante exigiria d < 1.",
+     "conta": "d = |0 + 0 − √2|/√(1² + 1²) → d = √2/√2 = 1",
+     "porque": "A reta y = −x + √2 é x + y − √2 = 0. A distância do ponto (x₀, y₀) à reta ax + by + c = 0 é |ax₀ + by₀ + c|/√(a² + b²); com o centro (0, 0) dá 1, igual ao raio: a reta só encosta (tangente). Secante, cortando em dois pontos, exigiria d < 1: IV é falsa.",
      "tipo": "comparar"
     },
     {
      "faz": "Junte as verdadeiras",
-     "conta": "I V | II V | III F | IV F → I − II → alternativa A",
-     "porque": "Só I e II são corretas, e a alternativa A é a única que traz exatamente essas duas.",
+     "conta": "I V | II V | III F | IV F",
+     "porque": "V = verdadeira, F = falsa. Só I e II são corretas: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -748,7 +771,7 @@
     "C": "Quem marca C erra o sinal no I: acha k = +21, mas é −21, e o I é verdadeiro. Aceita o III sem testar: A(2, 2) em 45x² + 18y² − 63y resulta em 126, não 0.",
     "D": "Quem marca D descarta o II, verdadeiro (m + n = 2), e aceita o III sem testar A(2, 2), que resulta em 126. No IV, divide por 2, não por √2; com √2, a distância é 1: tangente."
    },
-   "armadilha": "No item IV, d = 1 igual ao raio quer dizer tangente; quem não compara com cuidado chama de secante.",
+   "armadilha": "No item IV, d = 1 igual ao raio quer dizer tangente; quem chama de secante dá o IV como verdadeiro e cai na alternativa B (I e IV).",
    "alerta": "",
    "essencial": {
     "pede": "Quais das quatro afirmações de geometria analítica são verdadeiras.",
@@ -768,7 +791,7 @@
     "nota": "I: paralela por A(−1, 6)"
    },
    {
-    "linha": "x + 3 = −x + 2 → x = −1/2 → y = 5/2",
+    "linha": "x + 3 = −x + 2 → 2x = −1 → x = −1/2",
     "nota": "II: cruzamento de t e v"
    },
    {
@@ -776,11 +799,11 @@
     "nota": "II é verdadeira"
    },
    {
-    "linha": "(x − 0)² + (y − 3,5)² = 6,25 → x² + y² − 7y + 6 = 0",
+    "linha": "x² + y² − 7y + 6 = 0",
     "nota": "III: circunferência certa"
    },
    {
-    "linha": "d = √2/√2 = 1 = r",
+    "linha": "d = √2/√2 = 1",
     "nota": "IV: tangente, não secante"
    }
   ],
@@ -794,6 +817,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0003"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

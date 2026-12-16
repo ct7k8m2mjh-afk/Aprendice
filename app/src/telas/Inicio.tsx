@@ -1,9 +1,9 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { useIndiceRevisao, type MateriaCarregada, type MateriaRevisao } from '../dados/conteudo';
 import { DATAS_PROVA, type StatusData } from '../dados/datasProvas';
 import { createPortal } from 'react-dom';
-import { atualiza, useEstado } from '../estado/loja';
+import { atualiza, pegaEstado, useEstado } from '../estado/loja';
 import { EscolhaProvas } from './EscolhaProvas';
 import { Icone } from '../ui/Icone';
 import { DataProvaNoLugar } from '../ui/DataProvaNoLugar';
@@ -60,19 +60,27 @@ function dataDaProva(id: string, e: Estado, agora: number): { dia: number; statu
 /** Janela (não ocupa a tela inteira) para o aluno marcar as provas que vai fazer; cada marca já vale no perfil. */
 function JanelaProvas({ e, aoFechar }: { e: Estado; aoFechar: () => void }) {
   const valor = e.perfil?.provasAlvo || [];
+  const muda = (v: string[]) => atualiza((x) => (x.perfil ? { ...x, perfil: { ...x.perfil, provasAlvo: v } } : x));
+  // fechar (Esc, X ou clique fora) com nenhuma prova marcada devolve as provas de quando a janela abriu,
+  // como o "Pronto", que fica bloqueado sem prova (revisão funcional de 15/12/2026)
+  const inicial = useRef(valor);
+  const fecha = useRef(aoFechar);
+  fecha.current = () => {
+    if (!(pegaEstado().perfil?.provasAlvo || []).length && inicial.current.length) muda(inicial.current);
+    aoFechar();
+  };
   useEffect(() => {
-    const tecla = (ev: KeyboardEvent) => { if (ev.key === 'Escape') aoFechar(); };
+    const tecla = (ev: KeyboardEvent) => { if (ev.key === 'Escape') fecha.current(); };
     window.addEventListener('keydown', tecla);
     return () => window.removeEventListener('keydown', tecla);
-  }, [aoFechar]);
-  const muda = (v: string[]) => atualiza((x) => (x.perfil ? { ...x, perfil: { ...x.perfil, provasAlvo: v } } : x));
+  }, []);
   // vai para o fim da página: dentro do Início, os blocos de cima cobririam a janela
   return createPortal(
-    <div className="veu" onMouseDown={(ev) => { if (ev.target === ev.currentTarget) aoFechar(); }}>
+    <div className="veu" onMouseDown={(ev) => { if (ev.target === ev.currentTarget) fecha.current(); }}>
       <div className="janela in2-janela" role="dialog" aria-modal="true" aria-labelledby="in2-jan-tit">
         <div className="cab">
           <h2 id="in2-jan-tit">Provas que você vai fazer</h2>
-          <button className="btn-ic" onClick={aoFechar} aria-label="Fechar"><Icone nome="fechar" /></button>
+          <button className="btn-ic" onClick={() => fecha.current()} aria-label="Fechar"><Icone nome="fechar" /></button>
         </div>
         <div className="corpo"><EscolhaProvas valor={valor} aoMudar={muda} /></div>
         <div className="in2-jan-pe"><button type="button" className="btn" onClick={aoFechar} disabled={!valor.length}>Pronto</button></div>
@@ -82,12 +90,15 @@ function JanelaProvas({ e, aoFechar }: { e: Estado; aoFechar: () => void }) {
   );
 }
 
+const CHAVE_ABA = 'aprendice.inicio.aba';
 /** Abas de pasta com as provas do aluno, unidas ao ingresso da prova aberta. */
 function ProvaEmDestaque({ e }: { e: Estado }) {
   const indice = useIndiceProvas();
   const agora = Date.now();
   const alvos = e.perfil?.provasAlvo?.length ? e.perfil.provasAlvo : ['enem'];
-  const [aberta, setAberta] = useState<string>(alvos[0]);
+  // a aba escolhida sobrevive ao Voltar do navegador (revisão funcional de 15/12/2026): fica guardada nesta aba do navegador
+  const [aberta, setAbertaJa] = useState<string>(() => { try { return sessionStorage.getItem(CHAVE_ABA) || alvos[0]; } catch { return alvos[0]; } });
+  const setAberta = (p: string) => { setAbertaJa(p); try { sessionStorage.setItem(CHAVE_ABA, p); } catch { /* sem armazenamento */ } };
   const [janela, setJanela] = useState(false);
   const id = alvos.includes(aberta) ? aberta : alvos[0];
   const nome = nomeProva(id);
@@ -263,8 +274,8 @@ function DesempenhoGeral({ e }: { e: Estado }) {
         <div><b className="num">{feitas.toLocaleString('pt-BR')}</b><span>{feitas === 1 ? 'questão feita' : 'questões feitas'}</span>{semana > 0 && <em>+{semana.toLocaleString('pt-BR')} nesta semana</em>}</div>
         <div><b className="num">{feitas ? `${pct(acertos, feitas)}%` : '—'}</b><span>de acerto</span>{delta !== null && delta !== 0 && <em className={delta < 0 ? 'baixo' : ''}>{delta > 0 ? '+' : '−'}{Math.abs(delta)} {Math.abs(delta) === 1 ? 'ponto' : 'pontos'} no mês</em>}</div>
         {/* dias seguidos em destaque: número dourado com o feixe de luz que passa devagar (dono, 02/12/2026) */}
-        <Link to="/revisao" className="in2-d2-dias" aria-label={dias === 0 ? 'Dias seguidos: comece hoje a sua sequência' : `${dias} ${dias === 1 ? 'dia seguido' : 'dias seguidos'} estudando`}>
-          <b className="num" aria-hidden><i>{dias} {dias === 1 ? 'dia' : 'dias'}</i></b><span aria-hidden>{dias === 0 ? 'comece hoje' : dias === 1 ? 'seguido' : 'seguidos'}</span>
+        <Link to="/revisao" className="in2-d2-dias">
+          <b className="num"><i>{dias} {dias === 1 ? 'dia' : 'dias'}</i></b><span>{dias === 0 ? 'comece hoje' : dias === 1 ? 'seguido' : 'seguidos'}</span><span className="sr">{dias === 0 ? ' a sua sequência de dias seguidos' : ' estudando'}</span>
         </Link>
       </div>
       <ul className="in2-d2-mats">
@@ -286,7 +297,7 @@ function DesempenhoGeral({ e }: { e: Estado }) {
 }
 
 /** Início (redesenho com o dono, 01–02/12/2026): página lisa montada aos poucos. Topo com as provas do aluno e a
- *  Revisão de hoje; fundo com o monograma "A" em relevo seco e o nome Aprendice no centro. */
+ *  Revisão de hoje; no fundo, o nome Aprendice em relevo no centro (sobre o fundo comum, estilo/fundo.css). */
 /** Passagem da Revisão de hoje (dono, 07/12/2026: as questões para revisar abrem direto do Início; a aba Revisão é só
  *  conteúdo teórico e flashcards). /inicio/revisar?seguir=<matérias já feitas>&n=<quantas faltam> abre a primeira questão
  *  vencida da próxima matéria, com o índice leve; quando não sobra nenhuma, volta ao Início. A questão (ctx=revisao)

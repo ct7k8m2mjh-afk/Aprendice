@@ -146,44 +146,38 @@
    "passos": [
     {
      "faz": "Ache o contrário do evento",
-     "conta": "pelo menos uma vitória × nenhuma vitória",
-     "porque": "Os dois juntos cobrem todos os casos, então somam 1.",
+     "conta": "P(pelo menos uma) = 1 − P(nenhuma)",
+     "porque": "P( ) é a chance do que está nos parênteses. \"Pelo menos uma vitória\" e \"nenhuma vitória\" são contrários (complementares): juntos cobrem todos os casos, então somam 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a chance de não vencer uma partida",
      "conta": "1 − 0,4 = 0,6",
-     "porque": "Não vencer é perder ou empatar: tudo menos os 40%.",
+     "porque": "Não vencer é perder ou empatar: tudo menos os 40% do enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique para as 3 partidas",
-     "conta": "P(nenhuma) = 0,6 · 0,6 · 0,6 = 0,216",
-     "porque": "As partidas são independentes, então as chances se multiplicam.",
+     "conta": "P(nenhuma) = 0,6 × 0,6 × 0,6 = 0,216",
+     "porque": "Nenhuma vitória é não vencer na 1ª, na 2ª e na 3ª; uma partida não muda a chance da outra (independentes), então as chances se multiplicam.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire de 1",
      "conta": "1 − 0,216 = 0,784 = 78,4%",
-     "porque": "O que sobra é a chance de pelo menos uma vitória.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "78,4%",
-     "porque": "É a alternativa D.",
+     "porque": "O que sobra é a chance de pelo menos uma vitória: 78,4%, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 78,4%.",
-   "checagem": "Somando os casos: 1 vitória 3 · 0,4 · 0,36 = 0,432; 2 vitórias 3 · 0,16 · 0,6 = 0,288; 3 vitórias 0,064. Total 0,784.",
+   "checagem": "Somando os casos: 1 vitória 3 × 0,4 × 0,36 = 0,432 | 2 vitórias 3 × 0,16 × 0,6 = 0,288 | 3 vitórias 0,064. Total 0,784.",
    "erradas": {
-    "A": "A não confere: 40,2% está próximo da chance de uma única partida, mas com 3 partidas a chance de vencer alguma tem de ser maior que 40%; o valor certo é 78,4%.",
-    "B": "B sai de calcular \"no máximo uma\" vitória: 0,216 + 0,432 = 0,648.",
-    "C": "C não confere: é menor que 40%, a chance de vencer só a primeira partida; com 3 tentativas a chance não pode diminuir.",
-    "E": "E não confere: os casos de 1, 2 e 3 vitórias somam 0,432 + 0,288 + 0,064 = 0,784, não 0,526."
+    "A": "40,2% não confere: fica perto dos 40% de uma partida só, mas com 3 partidas a chance de vencer alguma tem de ser maior que 40%. Teste: 1 − 0,6 × 0,6 × 0,6 = 0,784.",
+    "B": "64,8% sai de calcular \"no máximo uma\" vitória: nenhuma (0,216) + exatamente uma (3 × 0,4 × 0,36 = 0,432) = 0,648.",
+    "C": "30,5% não confere: é menor que os 40% de vencer uma única partida; com 3 tentativas a chance de vencer alguma não pode diminuir.",
+    "E": "52,6% não confere. O engano comum que chega mais perto é parar em exatamente uma vitória (43,2%). Teste: 1, 2 e 3 vitórias somam 0,432 + 0,288 + 0,064 = 0,784."
    },
-   "armadilha": "\"Pelo menos uma\" não é \"exatamente uma\" nem \"no máximo uma\": o caminho seguro é 1 − P(nenhuma).",
+   "armadilha": "Calcular \"no máximo uma\" vitória, nenhuma (0,216) + exatamente uma (0,432) = 0,648, leva a 64,8%, alternativa B. \"Pelo menos uma\" é 1 − P(nenhuma).",
    "alerta": "",
    "essencial": {
     "pede": "a chance de A vencer ao menos uma de 3 partidas",
@@ -199,16 +193,20 @@
   ],
   "quadro": [
    {
-    "linha": "P(não vencer) = 1 − 0,4 = 0,6",
-    "nota": "complementar de uma partida"
+    "linha": "P(pelo menos uma) = 1 − P(nenhuma)",
+    "nota": "complementar"
    },
    {
-    "linha": "P(nenhuma) = 0,6³ = 0,216",
+    "linha": "1 − 0,4 = 0,6",
+    "nota": "não vencer uma partida"
+   },
+   {
+    "linha": "P(nenhuma) = 0,6 × 0,6 × 0,6 = 0,216",
     "nota": "3 partidas independentes"
    },
    {
-    "linha": "P(pelo menos uma) = 1 − 0,216 = 0,784",
-    "nota": "complementar do total"
+    "linha": "1 − 0,216 = 0,784 = 78,4%",
+    "nota": "pelo menos uma"
    }
   ],
   "visual": {
@@ -226,7 +224,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0083"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4a4657e6": {
   "n": "38",
@@ -241,7 +242,7 @@
    "antes": {
     "texto": "A reta y = −12 é horizontal: os pontos A e B ficam na mesma altura, e a base AB é só a distância entre os x deles. A altura do triângulo é a distância vertical do vértice C até essa reta.",
     "formulas": [
-     "área do triângulo = base · altura/2",
+     "área do triângulo = base × altura/2",
      "x do vértice = −b/(2a)"
     ],
     "simbolos": [
@@ -259,44 +260,44 @@
    "passos": [
     {
      "faz": "Iguale reta e parábola",
-     "conta": "−x² + 6x − 5 = −12 → x² − 6x − 7 = 0",
-     "porque": "No ponto de encontro, as duas curvas têm o mesmo y.",
+     "conta": "−x² + 6x − 5 = −12 → −x² + 6x + 7 = 0 → x² − 6x − 7 = 0",
+     "porque": "Nos pontos A e B, reta e parábola têm o mesmo y. O −12 passa para a esquerda somando 12 (−5 + 12 = 7); depois, multiplicar tudo por −1 troca todos os sinais.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva a equação",
      "conta": "(x − 7)(x + 1) = 0 → x = 7 ou x = −1",
-     "porque": "Dois números com produto −7 e soma 6: 7 e −1.",
+     "porque": "Dois números com produto −7 e soma 6 são 7 e −1, e (x − 7)(x + 1) = x² − 6x − 7. Um produto só é zero se um dos fatores for zero.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a base AB",
      "conta": "AB = 7 − (−1) = 8",
-     "porque": "A e B estão na mesma reta horizontal; basta subtrair os x.",
+     "porque": "A e B estão na mesma reta horizontal y = −12; basta subtrair os x.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o vértice e a altura",
-     "conta": "x = −6/(2 · (−1)) = 3 → y = −9 + 18 − 5 = 4 → altura = 4 − (−12) = 16",
-     "porque": "A altura vai do vértice, em y = 4, até a reta, em y = −12.",
+     "conta": "x = −6/(2 × (−1)) = 3 | y = −9 + 18 − 5 = 4 | altura = 4 − (−12) = 16",
+     "porque": "O vértice C da parábola y = ax² + bx + c tem x = −b/(2a); aqui a = −1 e b = 6. O y sai pondo x = 3 na parábola: −3² = −9 e 6 × 3 = 18. A altura vai do vértice, em y = 4, até a reta y = −12, onde está a base.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área",
-     "conta": "(8 · 16)/2 = 64",
-     "porque": "É a alternativa C.",
+     "conta": "(8 × 16)/2 = 64",
+     "porque": "Área do triângulo = base × altura/2. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 64.",
-   "checagem": "Pela simetria, o eixo x = 3 fica no meio de −1 e 7 (média 3): confirma o x do vértice. Dividindo o triângulo em dois triângulos retângulos de catetos 4 e 16: 2 · (4 · 16)/2 = 64.",
+   "checagem": "Pela simetria, o eixo x = 3 fica no meio de −1 e 7 (média 3): confirma o x do vértice. Dividindo o triângulo em dois triângulos retângulos de catetos 4 e 16: 2 × (4 × 16)/2 = 64.",
    "erradas": {
-    "A": "A sai de usar a meia-base: (4 · 16)/2 = 32, com 4 = 7 − 3, a distância do eixo até um dos pontos.",
-    "B": "B sai de parar na altura: 4 − (−12) = 16.",
-    "D": "D sai de parar no y do vértice, 4.",
-    "E": "E sai de parar na base: 7 − (−1) = 8."
+    "A": "Sai de usar a meia-base 4 (de x = 3 a x = 7): (4 × 16)/2 = 32.",
+    "B": "Sai de usar o y do vértice, 4, como altura: (8 × 4)/2 = 16; a altura vai até y = −12 e mede 16.",
+    "D": "Sai de parar no y do vértice, 4.",
+    "E": "Sai de parar na base, 7 − (−1) = 8."
    },
-   "armadilha": "A altura não é o y do vértice (4): é a distância dele até a reta y = −12, que dá 16.",
+   "armadilha": "Usar o y do vértice (4) como altura: (8 × 4)/2 = 16, alternativa B. A altura é a distância do vértice até a reta y = −12: 4 − (−12) = 16.",
    "alerta": "",
    "essencial": {
     "pede": "a área do triângulo formado pelos cortes e pelo vértice",
@@ -312,23 +313,23 @@
   ],
   "quadro": [
    {
-    "linha": "−x² + 6x − 5 = −12",
+    "linha": "−x² + 6x − 5 = −12 → −x² + 6x + 7 = 0 → x² − 6x − 7 = 0",
     "nota": "igualar reta e parábola"
    },
    {
-    "linha": "x² − 6x − 7 = 0",
-    "nota": "o −12 passa somando; trocar sinais"
+    "linha": "(x − 7)(x + 1) = 0 → x = 7 ou x = −1",
+    "nota": "raízes"
    },
    {
-    "linha": "x = 7 ou x = −1 → AB = 8",
-    "nota": "raízes e base"
+    "linha": "AB = 7 − (−1) = 8",
+    "nota": "base"
    },
    {
-    "linha": "xv = 3 → yv = 4 → h = 4 − (−12) = 16",
+    "linha": "x = −6/(2 × (−1)) = 3 | y = −9 + 18 − 5 = 4 | altura = 4 − (−12) = 16",
     "nota": "vértice e altura"
    },
    {
-    "linha": "A = (8 · 16)/2 = 64",
+    "linha": "(8 × 16)/2 = 64",
     "nota": "área"
    }
   ],
@@ -347,7 +348,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0083"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paf1ffdc2": {
   "n": "39",
@@ -363,7 +367,7 @@
     "texto": "Não dá para ler 0,1% no gráfico, mas dá para ler a meia-vida: a curva passa por 50% em 13 horas e por 25% em 26 horas. A cada meia-vida a quantidade cai pela metade, então basta contar quantas metades levam de 100% a 0,1%. O truque é 2¹⁰ = 1 024 ≈ 1 000.",
     "formulas": [
      "depois de n meias-vidas: fração restante = 1/2ⁿ",
-     "tempo = n · (meia-vida)"
+     "tempo = n × (meia-vida)"
     ],
     "simbolos": [
      [
@@ -380,44 +384,44 @@
    "passos": [
     {
      "faz": "Leia a meia-vida",
-     "conta": "100% → 50% em 13 h; 50% → 25% em 26 h",
-     "porque": "A cada 13 horas a quantidade cai pela metade.",
+     "conta": "t = 13 h: 50% | t = 26 h: 25%",
+     "porque": "No gráfico, a curva passa por 50% em 13 h e por 25% em 26 h: a cada 13 horas a quantidade cai pela metade. Essa é a meia-vida.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva 0,1% como fração",
-     "conta": "0,1% = 0,1/100 = 1/1 000",
+     "conta": "0,1% = 0,1/100 = 1/1000",
      "porque": "É a fração do inicial que deve restar.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as meias-vidas",
-     "conta": "1/2ⁿ = 1/1 000 → 2ⁿ = 1 000 → 2¹⁰ = 1 024 → n ≈ 10",
+     "conta": "1/2ⁿ = 1/1000 → 2ⁿ = 1000 | 2¹⁰ = 1024 ≈ 1000 | n ≈ 10",
      "porque": "Dez metades seguidas dividem por 1 024, quase 1 000.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta em horas",
-     "conta": "10 · 13 h = 130 h",
+     "conta": "t = 10 × 13 = 130 h",
      "porque": "Cada meia-vida vale 13 horas.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "≈ 130 h",
-     "porque": "É a alternativa A.",
+     "conta": "",
+     "porque": "Em 130 horas resta 100%/1024 ≈ 0,098%, praticamente 0,1%: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — aproximadamente 130 horas.",
-   "checagem": "Volte do resultado: em 130 h sobram 100% ÷ 1 024 ≈ 0,098%, praticamente 0,1%. Em 117 h (9 meias-vidas) ainda sobrariam cerca de 0,2%.",
+   "checagem": "Volte do resultado: em 130 h sobram 100%/1024 ≈ 0,098%, praticamente 0,1%. Em 117 h (9 meias-vidas) ainda sobrariam cerca de 0,2%.",
    "erradas": {
-    "B": "B não confere: em 91 h (7 meias-vidas) ainda resta 100% ÷ 128 ≈ 0,78%, bem acima de 0,1%.",
-    "C": "C sai de usar 8 meias-vidas: 8 · 13 = 104 h, quando ainda resta 100% ÷ 256 ≈ 0,39%.",
-    "D": "D não confere: em 143 h (11 meias-vidas) resta só 100% ÷ 2 048 ≈ 0,05%, já abaixo de 0,1%.",
-    "E": "E sai de usar 9 meias-vidas: 9 · 13 = 117 h, quando ainda resta 100% ÷ 512 ≈ 0,2%."
+    "B": "Lê no gráfico onde a curva já parece encostar no zero, perto de 78 a 91 h. Mas em 91 h (7 meias-vidas de 13 h) ainda resta 100%/2⁷ = 100%/128 ≈ 0,78%, bem acima de 0,1%.",
+    "C": "104 h sai de parar em 8 meias-vidas (8 × 13 = 104 h), onde a curva do gráfico já parece zerada; mas ainda resta 100%/2⁸ = 100%/256 ≈ 0,39%, acima de 0,1%.",
+    "D": "D não confere: em 143 h (11 meias-vidas de 13 h) já resta 100%/2¹¹ = 100%/2048 ≈ 0,05%, abaixo de 0,1%. Os 0,1% chegam antes, perto de 130 h.",
+    "E": "117 h sai de parar em 9 meias-vidas, achando que 2⁹ = 512 já basta: 9 × 13 = 117 h. Mas ainda resta 100%/512 ≈ 0,2%, o dobro de 0,1%."
    },
-   "armadilha": "Tentar ler 0,1% direto no gráfico (a curva já parece zero) em vez de contar meias-vidas.",
+   "armadilha": "Tentar ler 0,1% direto no gráfico, onde a curva já parece zero perto de 91 h, leva à alternativa B. É preciso contar meias-vidas de 13 h.",
    "alerta": "",
    "essencial": {
     "pede": "o tempo até restar 0,1% dos núcleos",
@@ -433,19 +437,19 @@
   ],
   "quadro": [
    {
-    "linha": "meia-vida = 13 h",
-    "nota": "leitura do gráfico"
+    "linha": "t = 13 h: 50%",
+    "nota": "meia-vida = 13 h"
    },
    {
-    "linha": "0,1% = 1/1 000",
+    "linha": "0,1% = 0,1/100 = 1/1000",
     "nota": "fração que resta"
    },
    {
-    "linha": "2ⁿ = 1 000 → n ≈ 10",
-    "nota": "2¹⁰ = 1 024"
+    "linha": "2¹⁰ = 1024 ≈ 1000",
+    "nota": "dez metades"
    },
    {
-    "linha": "t = 10 · 13 = 130 h",
+    "linha": "t = 10 × 13 = 130 h",
     "nota": "tempo total"
    }
   ],
@@ -464,7 +468,10 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0083"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P54d06672": {
   "n": "40",
@@ -505,44 +512,38 @@
    "passos": [
     {
      "faz": "Monte o triângulo retângulo",
-     "conta": "centro O, tangência T, encontro P → ângulo reto em T",
-     "porque": "O raio OT é perpendicular à tangente em T.",
+     "conta": "",
+     "porque": "Chame de O o centro, T o ponto onde a reta toca a circunferência (ponto de tangência) e P o encontro de r e s. O raio OT é perpendicular à reta tangente em T, então o triângulo OTP é retângulo em T.",
      "tipo": "localizar"
     },
     {
      "faz": "Meça a hipotenusa",
      "conta": "OP = R + 6",
-     "porque": "De O até a borda da circunferência é R; da borda até s, 6 cm (figura).",
+     "porque": "OP é a hipotenusa, o lado de frente para o ângulo reto em T. De O até a borda da circunferência, sobre r, é um raio R; da borda até s são 6 cm (dado).",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache o ângulo em P",
-     "conta": "ângulo OPT = 90° − θ → sen(90° − θ) = cos θ = 5/7",
-     "porque": "r ⊥ s: o ângulo entre r e a tangente completa θ até 90°.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Monte e resolva a equação",
-     "conta": "R/(R + 6) = 5/7 → 7R = 5(R + 6) → 7R = 5R + 30 → 2R = 30 → R = 15",
-     "porque": "Multiplicação cruzada; o 5R passa subtraindo e o 2 passa dividindo.",
+     "faz": "Ache o seno do ângulo em P",
+     "conta": "OPT = 90° − θ | sen (90° − θ) = cos θ = 5/7",
+     "porque": "r ⊥ s: o ângulo de 90° entre r e s fica dividido pela tangente em θ e no ângulo OPT. No triângulo OTP, o raio OT = R é o cateto oposto ao ângulo em P; seno = cateto oposto/hipotenusa, então sen (OPT) = R/(R + 6). O seno de um ângulo é o cosseno do que falta para 90°, e cos θ = 5/7 é dado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "R = 15 cm",
-     "porque": "É a alternativa C.",
+     "faz": "Monte e resolva a equação",
+     "conta": "R/(R + 6) = 5/7 → 7R = 5(R + 6) → 7R = 5R + 30 → 2R = 30 → R = 15 cm",
+     "porque": "Multiplicação cruzada; o 5R passa subtraindo e o 2 passa dividindo: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 15 cm.",
    "checagem": "Substitua: 15/(15 + 6) = 15/21 = 5/7. Confere com o cos θ dado.",
    "erradas": {
-    "A": "A não confere: 9/(9 + 6) = 9/15 = 3/5, e não 5/7.",
-    "B": "B sai de copiar a distância de 6 cm como se fosse o raio; teste: 6/12 = 1/2 ≠ 5/7.",
-    "D": "D não confere: 12/(12 + 6) = 2/3 ≠ 5/7.",
-    "E": "E não confere: 18/(18 + 6) = 3/4 ≠ 5/7."
+    "A": "Com raio 9 cm, a hipotenusa OP seria 9 + 6 = 15 e R/(R + 6) = 9/15 = 3/5, mas essa razão tem de ser cos θ = 5/7.",
+    "B": "6 cm é a distância da circunferência até s, copiada como se fosse o raio. Com R = 6, R/(R + 6) = 6/12 = 1/2, e essa razão tem de ser cos θ = 5/7.",
+    "D": "Com raio 12 cm, R/(R + 6) = 12/18 = 2/3, e essa razão tem de ser cos θ = 5/7.",
+    "E": "Com raio 18 cm, R/(R + 6) = 18/24 = 3/4, e essa razão tem de ser cos θ = 5/7."
    },
-   "armadilha": "θ não está dentro do triângulo retângulo: o ângulo em P é 90° − θ, e por isso o cosseno de θ vira o seno dele.",
+   "armadilha": "Tomar os 6 cm como o raio leva à alternativa B: 6 cm é a distância da borda da circunferência até s. A hipotenusa OP vai do centro até s e mede R + 6, e R/(R + 6) = 5/7 dá R = 15 cm.",
    "alerta": "",
    "essencial": {
     "pede": "o raio da circunferência",
@@ -563,14 +564,14 @@
    },
    {
     "linha": "R/(R + 6) = 5/7",
-    "nota": "sen(90° − θ) = cos θ"
+    "nota": "sen (90° − θ) = cos θ"
    },
    {
     "linha": "7R = 5R + 30",
     "nota": "multiplicação cruzada"
    },
    {
-    "linha": "2R = 30 → R = 15",
+    "linha": "R = 15 cm",
     "nota": "o 5R passa subtraindo, o 2 dividindo"
    }
   ],
@@ -589,6 +590,9 @@
    ],
    "data": "2026-11-27",
    "lote": "mat-0083"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

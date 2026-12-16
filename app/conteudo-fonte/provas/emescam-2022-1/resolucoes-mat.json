@@ -218,38 +218,38 @@
    "passos": [
     {
      "faz": "Escreva a PG",
-     "conta": "estágio 1: 1 | estágio 2: 3 | estágio 3: 9 → estágio X: 3^(X − 1)",
-     "porque": "Cada infectado passa para 3; o estágio 1 tem só João.",
+     "conta": "estágio 1: 1 = 3⁰ | estágio 2: 3 = 3¹ | estágio 3: 9 = 3² | estágio X: 3^(X − 1)",
+     "porque": "Cada infectado passa o vírus para 3: cada estágio tem o triplo do anterior, uma PG (progressão geométrica: cada termo é o anterior vezes o mesmo número, a razão q) de 1º termo a₁ = 1 (só João) e razão q = 3. Termo geral aₙ = a₁ × qⁿ⁻¹ = 1 × 3ⁿ⁻¹: o expoente é o número do estágio menos 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Fatore 6561",
      "conta": "6561 = 81 × 81 = 3⁴ × 3⁴ = 3⁸",
-     "porque": "81 = 3⁴.",
+     "porque": "81 = 3 × 3 × 3 × 3 = 3⁴; multiplicar potências de mesma base soma os expoentes: 4 + 4 = 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale os expoentes",
      "conta": "3^(X − 1) = 3⁸ → X − 1 = 8 → X = 8 + 1 = 9",
-     "porque": "Mesma base, expoentes iguais; o 1 passa somando.",
+     "porque": "Mesma base 3, então os expoentes são iguais; o 1 passa para o outro lado somando.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste as alternativas",
      "conta": "9: ímpar | não é múltiplo de 5 | não passa de 10 | 81 = 9 × 9",
-     "porque": "Só a D vale para X = 9.",
+     "porque": "Só a alternativa D vale para X = 9.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — X é divisor de 81",
    "checagem": "Conte multiplicando por 3: 1, 3, 9, 27, 81, 243, 729, 2187, 6561. O 6561 é o 9.º valor.",
    "erradas": {
-    "A": "A sai de tomar o expoente como estágio: 6561 = 3⁸ dá X = 8, que é par; mas o estágio 1 tem 3⁰, então X = 9.",
-    "B": "B não confere: X = 9 não é múltiplo de 5.",
-    "C": "C não confere: X = 9 não é maior que 10."
+    "A": "Tomar o expoente como o número do estágio dá X = 8 (6561 = 3⁸), que é par. Mas o estágio 1 tem 3⁰ = 1 pessoa, então o estágio é o expoente mais 1: X = 9, ímpar.",
+    "B": "X = 9 não é múltiplo de 5: 9/5 não é inteiro.",
+    "C": "X = 9 não é maior que 10."
    },
-   "armadilha": "O estágio 1 já tem 1 pessoa (3⁰): o estágio é o expoente mais 1.",
-   "alerta": "",
+   "armadilha": "Tomar o expoente de 3⁸ como o estágio: X = 8, par (alternativa A). O estágio 1 já tem 1 pessoa (3⁰), então o estágio é o expoente mais 1: X = 9.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial; o gabarito preliminar dá D.",
    "essencial": {
     "pede": "Uma propriedade do número X do estágio com 6561 novos casos.",
     "chave": "Estágio X tem 3^(X − 1) pessoas; 6561 = 3⁸, então X = 9.",
@@ -264,11 +264,11 @@
   ],
   "quadro": [
    {
-    "linha": "3^(X − 1) = 6561",
-    "nota": "termo geral"
+    "linha": "estágio X: 3^(X − 1)",
+    "nota": "termo geral: a₁ = 1 e q = 3"
    },
    {
-    "linha": "3^(X − 1) = 3⁸",
+    "linha": "6561 = 81 × 81 = 3⁴ × 3⁴ = 3⁸",
     "nota": "fatora 6561"
    },
    {
@@ -298,7 +298,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Peac4bc7b": {
   "n": "17",
@@ -437,7 +440,7 @@
    "antes": {
     "texto": "São 80 pacientes com 2 folhas cada: 160 folhas no chão. Carla já pegou uma (a ficha de P), então sobram 159. Dessas, só uma é o formulário de anamnese de P.",
     "formulas": [
-     "probabilidade = casos favoráveis ÷ casos possíveis"
+     "probabilidade = casos favoráveis/casos possíveis"
     ],
     "simbolos": [
      [
@@ -466,14 +469,8 @@
     },
     {
      "faz": "Divida favoráveis por possíveis",
-     "conta": "1 formulário de P ÷ 159 folhas → P = 1/159",
-     "porque": "Só uma folha serve: o formulário de anamnese de P.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1/159 → alternativa B",
-     "porque": "O valor bate com a alternativa B.",
+     "conta": "probabilidade = 1/159",
+     "porque": "Cada uma das 159 folhas tem a mesma chance de ser a próxima, então probabilidade = favoráveis/possíveis: só uma folha serve, o formulário de anamnese de P. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -500,15 +497,15 @@
   ],
   "quadro": [
    {
-    "linha": "80 × 2 = 160",
+    "linha": "80 pacientes × 2 folhas = 160 folhas",
     "nota": "folhas no chão"
    },
    {
-    "linha": "160 − 1 = 159",
+    "linha": "160 − 1 = 159 folhas no chão",
     "nota": "tira a ficha de P"
    },
    {
-    "linha": "1 ÷ 159 = 1/159",
+    "linha": "probabilidade = 1/159",
     "nota": "probabilidade"
    }
   ],
@@ -541,6 +538,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

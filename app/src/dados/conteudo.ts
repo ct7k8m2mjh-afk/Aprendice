@@ -88,13 +88,14 @@ export function carregaIndiceRevisao(): Promise<MateriaRevisao[]> {
   return indiceLeve;
 }
 
-export function useIndiceRevisao(): MateriaRevisao[] | null {
+export function useIndiceRevisao(ativo = true): MateriaRevisao[] | null {
   const [d, setD] = useState<MateriaRevisao[] | null>(null);
   useEffect(() => {
+    if (!ativo) return;
     let vivo = true;
     carregaIndiceRevisao().then((x) => vivo && setD(x));
     return () => { vivo = false; };
-  }, []);
+  }, [ativo]);
   return d;
 }
 

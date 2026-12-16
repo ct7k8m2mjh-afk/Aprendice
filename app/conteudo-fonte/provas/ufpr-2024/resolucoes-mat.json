@@ -134,37 +134,37 @@
     {
      "faz": "Ache a temperatura inicial",
      "conta": "T(0) = 30 + 150 × a^0 = 180",
-     "porque": "Qualquer base elevada a zero vale 1.",
+     "porque": "A temperatura inicial é a do instante em que o bolo sai do forno, t = 0. Aí o expoente é zero, e qualquer base elevada a zero vale 1: T(0) = 30 + 150 × 1 = 180.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a equação da metade",
-     "conta": "30 + 150 × a^(−0,05t) = 90 → a^(−0,05t) = 60/150 = 2/5",
-     "porque": "Metade de 180 é 90.",
+     "conta": "30 + 150 × a^(−0,05t) = 90 → 150 × a^(−0,05t) = 60 → a^(−0,05t) = 60/150 = 2/5",
+     "porque": "A metade de 180 é 180/2 = 90. O 30 que soma passa subtraindo (90 − 30 = 60) e o 150 que multiplica passa dividindo; 60/150 simplifica para 2/5.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o logaritmo",
-     "conta": "−0,05t = log de (2/5) na base a = 0,7 − 1,6 = −0,9",
-     "porque": "Log do quociente: log de 2 menos log de 5.",
+     "conta": "−0,05t = logₐ (2/5) = logₐ 2 − logₐ 5 = 0,7 − 1,6 = −0,9",
+     "porque": "logₐ N é o expoente a que se eleva a para dar N. Como a^(−0,05t) = 2/5, o expoente −0,05t é logₐ (2/5). O log de uma divisão é a diferença dos logs, com os valores dados logₐ 2 = 0,7 e logₐ 5 = 1,6.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole t",
-     "conta": "t = 0,9/0,05 = 18 → alternativa D",
-     "porque": "Os sinais de menos se cancelam.",
+     "conta": "t = (−0,9)/(−0,05) = 18",
+     "porque": "O −0,05 que multiplica o t passa dividindo; menos dividido por menos dá mais: 18 minutos, a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 18 minutos",
    "checagem": "De volta: em t = 18 o expoente é −0,9, e a^(−0,9) = a^(0,7 − 1,6) = 2/5. Então T = 30 + 150 × 2/5 = 30 + 60 = 90, metade de 180.",
    "erradas": {
-    "A": "10 minutos não confere: o expoente seria −0,5, e é preciso −0,9 para a potência valer 2/5.",
-    "B": "12 minutos não confere: o expoente seria −0,6, e é preciso −0,9.",
-    "C": "16 minutos não confere: o expoente seria −0,8, e é preciso −0,9.",
-    "E": "22 minutos não confere: o expoente seria −1,1, e é preciso −0,9."
+    "A": "10 minutos não confere: com t = 10 o expoente é −0,05 × 10 = −0,5, e para a potência valer 2/5 é preciso −0,9. O engano mais perto, esquecer o 30 ao tomar a metade, dá 14 minutos, não 10.",
+    "B": "12 minutos não confere: com t = 12 o expoente é −0,05 × 12 = −0,6, e é preciso −0,9. O engano mais perto, esquecer o 30 ao tomar a metade, dá a^(−0,05t) = 1/2 e t = 14, não 12.",
+    "C": "16 minutos não confere: com t = 16 o expoente é −0,05 × 16 = −0,8, e é preciso −0,9. O engano mais perto, esquecer o 30 ao tomar a metade, dá t = 0,7/0,05 = 14, não 16.",
+    "E": "22 minutos não confere: com t = 22 o expoente é −0,05 × 22 = −1,1, e é preciso −0,9; aos 22 minutos o bolo já está abaixo de 90 graus. O engano mais perto, esquecer o 30, dá 14, longe de 22."
    },
-   "armadilha": "Dividir por 2 só a parte exponencial: a metade é da temperatura toda, 180.",
+   "armadilha": "Tomar a metade só da parte 150 × a^(−0,05t), esquecendo o 30, dá a^(−0,05t) = 1/2 e t = 0,7/0,05 = 14 minutos, valor que nem está nas alternativas. A metade é da temperatura toda, 180/2 = 90: daí a^(−0,05t) = 2/5 e t = 18 minutos, a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo para o bolo chegar à metade da temperatura inicial.",
@@ -180,12 +180,8 @@
   ],
   "quadro": [
    {
-    "linha": "T(0) = 30 + 150 × a⁰",
-    "nota": "t = 0"
-   },
-   {
-    "linha": "T(0) = 180",
-    "nota": "a⁰ = 1"
+    "linha": "T(0) = 30 + 150 × a^0 = 180",
+    "nota": "t = 0 e a^0 = 1"
    },
    {
     "linha": "30 + 150 × a^(−0,05t) = 90",
@@ -196,28 +192,16 @@
     "nota": "subtrai 30"
    },
    {
-    "linha": "a^(−0,05t) = 60/150",
+    "linha": "a^(−0,05t) = 60/150 = 2/5",
     "nota": "divide por 150"
    },
    {
-    "linha": "a^(−0,05t) = 2/5",
-    "nota": "simplifica"
+    "linha": "−0,05t = logₐ (2/5) = logₐ 2 − logₐ 5 = 0,7 − 1,6 = −0,9",
+    "nota": "log da divisão"
    },
    {
-    "linha": "−0,05t = 0,7 − 1,6",
-    "nota": "log do quociente"
-   },
-   {
-    "linha": "−0,05t = −0,9",
-    "nota": "subtrai"
-   },
-   {
-    "linha": "t = 0,9/0,05",
-    "nota": "isola t"
-   },
-   {
-    "linha": "t = 18 min",
-    "nota": "divide"
+    "linha": "t = (−0,9)/(−0,05) = 18",
+    "nota": "o −0,05 vai dividindo"
    }
   ],
   "visual": null,
@@ -230,7 +214,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdd448202": {
   "n": "3",
@@ -263,38 +250,38 @@
    "passos": [
     {
      "faz": "Identifique o quadrado",
-     "conta": "P, Q, centro e R: quadrado de lado r",
-     "porque": "Ângulos retos em P, Q e R; dois lados são raios.",
+     "conta": "PQ = PR = r",
+     "porque": "A tangente é perpendicular ao raio no ponto de tangência: há ângulos retos em Q e em R, e o enunciado dá o reto em P; então o quarto ângulo, no centro, também é reto. Com dois lados iguais ao raio, P, Q, o centro e R formam um quadrado de lado r.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva o perímetro da região",
-     "conta": "r + r + π × r/2 = 2r + π × r/2",
-     "porque": "Dois segmentos tangentes e um quarto de circunferência.",
+     "conta": "2πr/4 = πr/2 | r + r + πr/2 = 2r + πr/2",
+     "porque": "O contorno da região hachurada é PQ, PR e o arco QR; o arco fica entre dois raios perpendiculares (90°), um quarto da circunferência 2πr.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale ao valor dado",
-     "conta": "2r + π × r/2 = 2π + 8 → r × (2 + π/2) = 4 × (π/2 + 2) → r = 4",
-     "porque": "2π + 8 = 4 × (π/2 + 2).",
+     "conta": "2r + πr/2 = 2π + 8 → r × (2 + π/2) = 4 × (2 + π/2) → r = 4",
+     "porque": "2π + 8 = 4 × (2 + π/2): os dois lados têm o fator (2 + π/2); dividindo por ele, sobra r = 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "r = 4 cm → alternativa C",
-     "porque": "Raio da circunferência.",
+     "conta": "",
+     "porque": "Raio da circunferência, em cm: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 4",
    "checagem": "De volta: com r = 4, os dois segmentos somam 8 cm e o arco mede (2π × 4)/4 = 2π cm: total 2π + 8.",
    "erradas": {
-    "A": "Você tomou o arco como meia volta (π × r) e igualou a 2π, achando r = 2. Mas o ângulo reto deixa só um quarto de volta (πr/2). E os dois trechos retos, 2r, precisam somar 8.",
+    "A": "2 sai de tomar o arco como meia volta (π × r) e igualá-lo a 2π. Mas o ângulo reto deixa só um quarto de volta (πr/2), e os dois trechos retos, 2r, precisam somar 8.",
     "B": "3 não confere: o perímetro seria 6 + 3π/2.",
     "D": "5 não confere: o perímetro seria 10 + 5π/2.",
     "E": "6 não confere: o perímetro seria 12 + 3π."
    },
-   "armadilha": "Usar a circunferência inteira ou meia circunferência como contorno: o arco entre as tangentes perpendiculares é um quarto.",
+   "armadilha": "Tomar o arco QR como meia circunferência (π × r) e igualá-lo a 2π: dá r = 2, a alternativa A. Com o ângulo reto em P, o arco é só um quarto de volta (πr/2), e o perímetro inteiro 2r + πr/2 = 2π + 8 dá r = 4.",
    "alerta": "",
    "essencial": {
     "pede": "O raio da circunferência.",
@@ -314,12 +301,8 @@
     "nota": "quadrado de lado r"
    },
    {
-    "linha": "arco QR = (2πr)/4",
-    "nota": "quarto de volta"
-   },
-   {
-    "linha": "arco QR = πr/2",
-    "nota": "simplifica"
+    "linha": "2πr/4 = πr/2",
+    "nota": "arco QR, quarto de volta"
    },
    {
     "linha": "2r + πr/2 = 2π + 8",
@@ -330,7 +313,7 @@
     "nota": "fatora os dois lados"
    },
    {
-    "linha": "r = 4 cm",
+    "linha": "r = 4",
     "nota": "divide por 2 + π/2"
    }
   ],
@@ -344,7 +327,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0021"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb211603d": {
   "n": "5",
@@ -374,38 +360,38 @@
    "passos": [
     {
      "faz": "Desenvolva o quadrado",
-     "conta": "sen² x + 2 × sen x × cos x + cos² x",
-     "porque": "Quadrado da soma.",
+     "conta": "(sen x + cos x)² → sen² x + 2 × sen x × cos x + cos² x",
+     "porque": "O enunciado pede [sen x + cos x]². É o quadrado da soma, (a + b)² = a² + 2ab + b², com a = sen x e b = cos x.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique as identidades",
      "conta": "1 + sen 2x",
-     "porque": "sen² + cos² = 1 e 2 sen x cos x = sen 2x.",
+     "porque": "A relação fundamental dá sen² x + cos² x = 1, para todo x, e a fórmula do arco duplo dá 2 × sen x × cos x = sen 2x.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua",
      "conta": "1 + 3/5 = 8/5 = 1,6",
-     "porque": "sen 2x = 3/5.",
+     "porque": "O enunciado dá sen 2x = 3/5. Como 1 = 5/5, 5/5 + 3/5 = 8/5 = 1,6.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "1,6 → alternativa E",
-     "porque": "Valor da expressão.",
+     "conta": "",
+     "porque": "1,6 é o valor de [sen x + cos x]², a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 1,6",
-   "checagem": "Com um arco concreto: sen 2x = 0,6 dá 2x ≈ 36,87° e x ≈ 18,43°. sen x ≈ 0,316 e cos x ≈ 0,949; soma ≈ 1,265; quadrado ≈ 1,6.",
+   "checagem": "Com um arco concreto: sen 2x = 0,6 dá 2x ≈ 36,87° e x ≈ 18,43°. sen x ≈ 0,316 | cos x ≈ 0,949 | soma ≈ 1,265 | quadrado ≈ 1,6.",
    "erradas": {
-    "A": "0,8 é o cosseno de 2x (4/5), que não é o que a expressão pede.",
-    "B": "1,0 é só sen² x + cos² x: esquece o termo do meio, 2 × sen x × cos x.",
-    "C": "1,2 é 1 + 0,2: o termo do meio vale 0,6, não 0,2.",
-    "D": "1,4 é 1 + 0,4: o termo do meio vale 0,6, não 0,4."
+    "A": "0,8 não confere: (sen x + cos x)² = 1 + sen 2x, e com sen 2x = 3/5 = 0,6 o valor é 1 + 0,6 = 1,6. Para dar 0,8, sen 2x teria de ser −0,2.",
+    "B": "1,0 sai de escrever (sen x + cos x)² = sen² x + cos² x = 1, esquecendo o termo do meio, 2 × sen x × cos x = sen 2x = 3/5.",
+    "C": "1,2 não confere: o termo do meio, 2 × sen x × cos x, é sen 2x = 3/5 = 0,6, e a expressão vale 1 + 0,6 = 1,6.",
+    "D": "1,4 não confere: o termo do meio, 2 × sen x × cos x, é sen 2x = 3/5 = 0,6, e a expressão vale 1 + 0,6 = 1,6."
    },
-   "armadilha": "O quadrado da soma não é a soma dos quadrados: o termo do meio é justamente sen 2x.",
+   "armadilha": "Quem escreve (sen x + cos x)² = sen² x + cos² x, esquecendo o termo do meio, fica com 1,0, alternativa B. O termo do meio, 2 × sen x × cos x = sen 2x = 3/5, leva a 1 + 3/5 = 1,6.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de [sen x + cos x]².",
@@ -421,24 +407,16 @@
   ],
   "quadro": [
    {
-    "linha": "(sen x + cos x)² = sen² x + 2 sen x cos x + cos² x",
+    "linha": "sen² x + 2 × sen x × cos x + cos² x",
     "nota": "quadrado da soma"
    },
    {
-    "linha": "(sen x + cos x)² = 1 + sen 2x",
+    "linha": "1 + sen 2x",
     "nota": "identidades"
    },
    {
-    "linha": "(sen x + cos x)² = 1 + 3/5",
-    "nota": "substitui sen 2x"
-   },
-   {
-    "linha": "(sen x + cos x)² = 8/5",
-    "nota": "soma"
-   },
-   {
-    "linha": "(sen x + cos x)² = 1,6",
-    "nota": "em decimal"
+    "linha": "1 + 3/5 = 8/5 = 1,6",
+    "nota": "substitui sen 2x = 3/5"
    }
   ],
   "visual": null,
@@ -451,7 +429,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0025"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdb17b14d": {
   "n": "2",
@@ -474,20 +455,20 @@
    "passos": [
     {
      "faz": "Último dígito",
-     "conta": "ímpar: 1, 3, 5, 7 ou 9 → 5 opções",
-     "porque": "Número ímpar termina em dígito ímpar.",
+     "conta": "ímpar: 1, 3, 5, 7 ou 9 (5 opções)",
+     "porque": "A senha tem 4 dígitos: 4, 6, 8 e mais um. Número ímpar termina em dígito ímpar; 4, 6 e 8 são pares, então o quarto dígito é ímpar e fica no final.",
      "tipo": "calcular"
     },
     {
      "faz": "Três primeiras posições",
-     "conta": "4, 6 e 8 em qualquer ordem: 3! = 6",
-     "porque": "Os três dígitos da residência.",
+     "conta": "4, 6 e 8 em qualquer ordem: 3 × 2 × 1 = 6",
+     "porque": "Na 1ª casa cabe qualquer um dos 3, na 2ª um dos 2 que sobram e na 3ª o último; as escolhas se multiplicam (3 × 2 × 1 se escreve 3!, \"três fatorial\").",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique",
-     "conta": "5 × 6 = 30 → alternativa E",
-     "porque": "Princípio multiplicativo.",
+     "conta": "5 × 6 = 30",
+     "porque": "Cada final ímpar combina com as 6 ordens: 30 senhas, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -499,7 +480,7 @@
     "C": "Quem marca C conta só 3 modos de arrumar 4, 6 e 8 e faz 5 × 3 = 15. São 6 ordens: 3 opções na 1ª casa, 2 na 2ª e 1 na 3ª. Total: 5 × 6 = 30.",
     "D": "24 sai de usar 4 finais ímpares em vez de 5: 4 × 6 = 24."
    },
-   "armadilha": "Esquecer um dos ímpares (são 1, 3, 5, 7 e 9).",
+   "armadilha": "Esquecer um dos ímpares (são 1, 3, 5, 7 e 9) dá 4 × 6 = 24, a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas senhas são possíveis.",
@@ -519,7 +500,7 @@
     "nota": "finais ímpares"
    },
    {
-    "linha": "3! = 6",
+    "linha": "3 × 2 × 1 = 6",
     "nota": "ordens"
    },
    {
@@ -537,7 +518,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0c48fc58": {
   "n": "6",
@@ -821,37 +805,37 @@
     {
      "faz": "Passe da razão dos raios à dos volumes",
      "conta": "V(S)/V(S1) = (∛7)³ = 7",
-     "porque": "Em sólidos semelhantes, volume é proporcional ao cubo das medidas lineares.",
+     "porque": "S1 é o cone do topo, cortado por plano paralelo à base: é semelhante a S, e a razão entre os raios, ∛7, é dada no enunciado. Em sólidos semelhantes o volume é proporcional ao cubo das medidas lineares.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o cone inteiro pela PG",
      "conta": "V(S) = v + vq + vq² → V(S)/v = 1 + q + q²",
-     "porque": "S é a soma das três partes S1, S2 e S3.",
+     "porque": "Numa PG (progressão geométrica) cada termo é o anterior vezes q: com v = volume de S1, S2 = vq e S3 = vq². O cone S é a soma das três partes.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale e resolva",
      "conta": "1 + q + q² = 7 → q² + q − 6 = 0 → (q + 3)(q − 2) = 0",
-     "porque": "O 7 passa subtraindo; as raízes são q = 2 e q = −3.",
+     "porque": "O 7 passa subtraindo. Para fatorar, procure dois números de soma 1 e produto −6: 3 e −2.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha a raiz válida",
-     "conta": "q > 1 → q = 2 → alternativa A",
-     "porque": "q = −3 daria volume negativo e não satisfaz q > 1.",
+     "conta": "q − 2 = 0 → q = 2 | q + 3 = 0 → q = −3",
+     "porque": "q = −3 não serve: o enunciado diz q > 1 (e volume não é negativo). Fica q = 2, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 2",
    "checagem": "Com v = 1: S1 = 1, S2 = 2, S3 = 4, total 7 = 7 × S1; a razão dos raios é ∛7, como dado.",
    "erradas": {
-    "B": "Quem marca B resolve q² + q − 6 = 0, pega a raiz −3 e descarta o sinal. Mas o cone todo tem 7 vezes o volume de S1, e 1 + 3 + 9 = 13, não 7. A raiz que serve é 2.",
-    "C": "Quem marca C acha q = 2, mas segue a conta e responde o volume de S3: v·q² = 4, com v = 1. A pergunta pede a razão q, não esse volume.",
+    "B": "3 sai de resolver q² + q − 6 = 0 e tomar a raiz −3 sem o sinal. Com q = 3 o cone inteiro teria 1 + 3 + 9 = 13 vezes o volume de S1, não 7.",
+    "C": "4 é q², o volume de S3 quando S1 vale 1 (S1 = 1, S2 = 2, S3 = 4). A pergunta pede a razão q = 2, não esse volume.",
     "D": "5 não confere: 1 + 5 + 25 = 31, razão de raios ∛31.",
     "E": "7 sai de tomar a razão dos volumes V(S)/V(S1) = 7 como se fosse a razão q da PG."
    },
-   "armadilha": "O 7 é a razão entre o cone inteiro e S1, que é a soma 1 + q + q², não a razão q.",
+   "armadilha": "Tomar o 7 como a razão q leva à alternativa E; 7 é quantas vezes o cone inteiro é maior que S1, a soma 1 + q + q².",
    "alerta": "",
    "essencial": {
     "pede": "A razão q da PG formada pelos volumes de S1, S2 e S3.",
@@ -865,24 +849,7 @@
     "ideia": "Calcule 1 + q + q² para cada alternativa e veja qual dá 7: só q = 2."
    }
   ],
-  "quadro": [
-   {
-    "linha": "V(S)/v = (∛7)³ = 7",
-    "nota": "cubo da razão dos raios"
-   },
-   {
-    "linha": "1 + q + q² = 7",
-    "nota": "S = S1 + S2 + S3"
-   },
-   {
-    "linha": "q² + q − 6 = 0 → (q + 3)(q − 2) = 0",
-    "nota": "o 7 passa subtraindo"
-   },
-   {
-    "linha": "q = 2",
-    "nota": "q > 1"
-   }
-  ],
+  "quadro": [],
   "visual": {
    "cabe": true,
    "tipo": "estrutura",
@@ -897,7 +864,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9b396aaf": {
   "n": "7",
@@ -942,19 +912,19 @@
     {
      "faz": "Ache P sobre y = x",
      "conta": "P = (1 + √2/2, 1 + √2/2)",
-     "porque": "Andar 1 unidade numa direção de 45° soma √2/2 em x e √2/2 em y; P fica do lado oposto à origem.",
+     "porque": "r passa por O e A = (1, 1): é a reta y = x, a 45°. P está nela, a 1 (o raio) de A, do lado oposto à origem. Andar 1 a 45° é andar L em x e L em y com L² + L² = 1, ou seja, L = √2/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a reta tangente s",
-     "conta": "m = −1 → x + y = 2 · (1 + √2/2) → x + y = 2 + √2",
-     "porque": "s é perpendicular a r (m = 1), então tem m = −1, e passa por P.",
+     "conta": "x + y = (1 + √2/2) + (1 + √2/2) → x + y = 2 + √2",
+     "porque": "A tangente é perpendicular ao raio AP, que está em r (inclinação 1); perpendiculares têm produto das inclinações −1, então s tem inclinação −1: y = −x + k, ou x + y = k. Como s passa por P, k é a soma das coordenadas de P.",
      "tipo": "calcular"
     },
     {
      "faz": "Corte s com o eixo x",
-     "conta": "y = 0 → x = 2 + √2 → alternativa E",
-     "porque": "Q está no eixo x, onde y = 0.",
+     "conta": "y = 0 → x = 2 + √2",
+     "porque": "Q está no eixo x, onde y = 0. Alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -966,7 +936,7 @@
     "C": "1 + 2√2 ≈ 3,83 não confere: a tangente x + y = 2 + √2 corta o eixo x em 2 + √2 ≈ 3,41.",
     "D": "4√2 − 2 ≈ 3,66 não confere: a tangente x + y = 2 + √2 corta o eixo x em 2 + √2 ≈ 3,41."
    },
-   "armadilha": "Somar 1 (o raio) a cada coordenada de A: andar 1 sobre a reta de 45° soma só √2/2 em x e em y.",
+   "armadilha": "Usar a distância OA = √2 como coordenada põe P em (√2, √2): a tangente vira x + y = 2√2 e Q fica em 2√2, alternativa A. Andar um raio (1) sobre y = x soma só √2/2 a cada coordenada de A.",
    "alerta": "",
    "essencial": {
     "pede": "A abscissa do ponto Q, onde a tangente em P corta o eixo x.",
@@ -986,7 +956,7 @@
     "nota": "andar o raio sobre y = x"
    },
    {
-    "linha": "x + y = (1 + √2/2) + (1 + √2/2) = 2 + √2",
+    "linha": "x + y = (1 + √2/2) + (1 + √2/2) → x + y = 2 + √2",
     "nota": "tangente com m = −1 por P"
    },
    {
@@ -1008,6 +978,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

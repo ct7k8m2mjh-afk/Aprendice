@@ -195,44 +195,38 @@
    "passos": [
     {
      "faz": "Veja se há letra repetida",
-     "conta": "PEDRA → P, E, D, R, A → 5 letras distintas",
-     "porque": "Sem repetição, não há o que descontar: é permutação simples.",
+     "conta": "PEDRA: P, E, D, R, A | 5 letras distintas",
+     "porque": "Sem repetição, não há o que descontar: cada ordem das 5 letras é um anagrama diferente.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o número de anagramas",
-     "conta": "5! = 5 × 4 × 3 × 2 × 1 → 120",
-     "porque": "Há 5 escolhas para a 1ª posição, 4 para a 2ª, e assim por diante.",
+     "conta": "5! = 5 × 4 × 3 × 2 × 1 = 120",
+     "porque": "Há 5 escolhas para a 1.ª posição, 4 para a 2.ª, e assim por diante; as escolhas se multiplicam. Esse produto se escreve 5! (fatorial de 5).",
      "tipo": "calcular"
     },
     {
      "faz": "Descarte as alternativas sem 120",
-     "conta": "B: 60 | C: 60 | D: 240 → fora; sobram A e E",
-     "porque": "A quantidade é a mesma para qualquer anagrama de PEDRA, então só A e E podem estar certas.",
+     "conta": "B: 60 | C: 60 | D: 240",
+     "porque": "A quantidade de anagramas de PEDRA é uma só, 120: B, C e D saem. Sobram A e E.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste os exemplos de A e E",
-     "conta": "A: PERDA, DRAEP, DEPRA, DRAPE → só P, E, D, R, A | E: MADRE → tem M",
-     "porque": "MADRE troca o P por M, então não é anagrama de PEDRA; os quatro de A usam exatamente as cinco letras.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "120 anagramas e quatro exemplos válidos → alternativa A",
-     "porque": "A é a única que acerta a quantidade e os exemplos.",
+     "conta": "A: PERDA, DRAEP, DEPRA, DRAPE: só P, E, D, R, A | E: MADRE tem M",
+     "porque": "MADRE troca o P por M, então não é anagrama de PEDRA; os quatro de A usam exatamente as cinco letras: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 120 anagramas; exemplos PERDA, DRAEP, DEPRA e DRAPE",
    "checagem": "Conte por posição: fixando a 1ª letra (5 escolhas), sobram 4! = 24 arranjos para as outras; 5 × 24 = 120, o mesmo valor de 5!.",
    "erradas": {
-    "B": "60 sai de dividir 5! por 2, como se houvesse letra repetida (120 ÷ 2 = 60); além disso, PERDI e DIPRA têm a letra I, que PEDRA não tem.",
+    "B": "60 sai de dividir 5! por 2, como se houvesse letra repetida (120/2 = 60); além disso, PERDI e DIPRA têm a letra I, que PEDRA não tem.",
     "C": "60 sai de dividir 5! por 2 sem haver letra repetida; e ORDEP tem a letra O, que não está em PEDRA.",
     "D": "240 sai de dobrar 5! (2 × 120); e PERDE tem dois E e nenhum A, então não é anagrama de PEDRA.",
     "E": "A quantidade 120 está certa, mas MADRE tem a letra M no lugar do P: não é anagrama de PEDRA."
    },
-   "armadilha": "Acertar o 120 não basta: em E há o exemplo MADRE, que troca uma letra e por isso não é anagrama.",
+   "armadilha": "Acertar o 120 não basta: a alternativa E também traz 120, mas tem o exemplo MADRE, que troca o P por M e por isso não é anagrama.",
    "alerta": "",
    "essencial": {
     "pede": "O número de anagramas de PEDRA e quatro exemplos válidos.",
@@ -248,20 +242,12 @@
   ],
   "quadro": [
    {
-    "linha": "PEDRA: 5 letras distintas",
+    "linha": "PEDRA: P, E, D, R, A | 5 letras distintas",
     "nota": "nenhuma repetida"
    },
    {
-    "linha": "5! = 5 × 4 × 3 × 2 × 1",
-    "nota": "permutação simples"
-   },
-   {
-    "linha": "5! = 120",
+    "linha": "5! = 5 × 4 × 3 × 2 × 1 = 120",
     "nota": "total de anagramas"
-   },
-   {
-    "linha": "MADRE tem M → E fora",
-    "nota": "exemplo inválido"
    }
   ],
   "visual": null,
@@ -274,7 +260,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6cba1fb3": {
   "n": "49",
@@ -289,8 +278,8 @@
    "antes": {
     "texto": "O próprio enunciado dá a fórmula em palavras: quatro terços de π vezes o cubo do raio. Calcule o volume de uma esfera com R = 20 cm e π = 3,14 e só depois multiplique por 10, porque a pergunta é o volume das 10 esferas.",
     "formulas": [
-     "V = (4/3) · π · R³",
-     "volume total = 10 · V"
+     "V = (4/3) × π × R³",
+     "volume total = 10 × V"
     ],
     "simbolos": [
      [
@@ -311,66 +300,61 @@
    "passos": [
     {
      "faz": "Calcule o cubo do raio",
-     "conta": "R³ = 20 · 20 · 20 = 8 000 cm³",
+     "conta": "R³ = 20 × 20 × 20 = 8 000",
      "porque": "A fórmula usa o raio elevado ao cubo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume de uma esfera",
-     "conta": "V = (4 · 3,14 · 8 000)/3 → V = 100480/3 → V ≈ 33 493,33 cm³",
-     "porque": "Quatro terços: multiplica por 4 e divide por 3, com π = 3,14 como manda a prova.",
+     "conta": "V = (4 × 3,14 × 8 000)/3 → V = 100 480/3 → V ≈ 33 493,33 cm³",
+     "porque": "O enunciado dá a fórmula: V = (4/3) × π × R³ (quatro terços de π vezes o cubo do raio), com π = 3,14 e R = 20 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pelas 10 esferas",
-     "conta": "10 · 33 493,33 = 334 933,33 cm³",
+     "conta": "10 × 33 493,33 = 334 933,33 cm³",
      "porque": "Todas as esferas são iguais, então o volume total é dez vezes o de uma.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "334 933,33 cm³ → alternativa C",
-     "porque": "É o volume das 10 esferas, em cm³, como o comando pede.",
+     "porque": "É o volume das 10 esferas, em cm³: 334 933,33, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 334.933,33 cm³",
-   "checagem": "Ordem de grandeza: a esfera de raio 20 cm cabe num cubo de lado 40 cm, de 64 000 cm³, e ocupa pouco mais da metade dele (cerca de 52 %); 0,52 · 64 000 ≈ 33 000 cm³ por esfera, cerca de 330 000 cm³ para 10. Fecha.",
+   "checagem": "Ordem de grandeza: a esfera de raio 20 cm cabe num cubo de lado 40 cm, de 64 000 cm³, e ocupa pouco mais da metade dele (cerca de 52 %). Então 0,52 × 64 000 ≈ 33 000 cm³ por esfera, cerca de 330 000 cm³ para 10. Fecha.",
    "erradas": {
-    "A": "33.933,34 não confere: o volume de uma esfera é 33.493,33 cm³ (algarismos diferentes), e a pergunta pede as 10 esferas.",
-    "B": "16.746,67 sai de usar 2/3 no lugar de 4/3 numa esfera só: (2 · 3,14 · 8 000)/3 = 16 746,67, metade de uma esfera e sem multiplicar por 10.",
-    "D": "188.400,00 sai de inverter a fração: (3/4) · 3,14 · 8 000 = 18 840 por esfera, vezes 10 = 188 400. A fórmula é quatro terços, 4/3.",
-    "E": "18.840,00 sai de inverter a fração, (3/4) · 3,14 · 8 000 = 18 840, e ainda esquecer de multiplicar pelas 10 esferas."
+    "A": "33.933,34 não confere: uma esfera tem (4 × 3,14 × 8 000)/3 ≈ 33 493,33 cm³, e as 10 esferas, 334 933,33 cm³.",
+    "B": "16.746,67 sai de usar 2/3 no lugar de 4/3 numa esfera só: (2 × 3,14 × 8 000)/3 ≈ 16 746,67, meia esfera e sem multiplicar por 10.",
+    "D": "188.400,00 sai de inverter a fração: 3/4 × 3,14 × 8 000 = 18 840 por esfera, e 10 × 18 840 = 188 400. A fórmula é quatro terços, 4/3.",
+    "E": "18.840,00 sai de inverter a fração, 3/4 × 3,14 × 8 000 = 18 840, e ainda esquecer de multiplicar pelas 10 esferas."
    },
-   "armadilha": "Parar no volume de uma esfera ou inverter a fração 4/3: a pergunta é o volume de 10 esferas, com quatro terços.",
+   "armadilha": "Inverter a fração e usar 3/4 no lugar de 4/3: 3/4 × 3,14 × 8 000 × 10 = 188 400, a alternativa D. A fórmula é quatro terços: (4 × 3,14 × 8 000)/3 × 10 ≈ 334 933,33 cm³.",
    "alerta": "",
    "essencial": {
     "pede": "O volume total de 10 esferas iguais de raio 20 cm, com π = 3,14.",
-    "chave": "Uma esfera: (4 · 3,14 · 8 000)/3 ≈ 33 493,33 cm³; dez: 334 933,33 cm³.",
+    "chave": "Uma esfera: (4 × 3,14 × 8 000)/3 ≈ 33 493,33 cm³ | dez: 334 933,33 cm³.",
     "cuidado": "É 4/3, não 3/4, e multiplique por 10 no final."
    }
   },
   "caminhos": [
    {
     "nome": "multiplicar antes",
-    "ideia": "Faça 10 · 8 000 = 80 000 primeiro: (4 · 3,14 · 80 000)/3 = 1004800/3 ≈ 334 933,33 cm³."
+    "ideia": "Faça 10 × 8 000 = 80 000 primeiro: (4 × 3,14 × 80 000)/3 = 1 004 800/3 ≈ 334 933,33 cm³."
    }
   ],
   "quadro": [
    {
-    "linha": "R³ = 20³ = 8 000",
+    "linha": "R³ = 20 × 20 × 20 = 8 000",
     "nota": "cubo do raio"
    },
    {
-    "linha": "V = (4 · 3,14 · 8 000)/3",
-    "nota": "quatro terços de π vezes R³"
+    "linha": "V = (4 × 3,14 × 8 000)/3 → V = 100 480/3 → V ≈ 33 493,33 cm³",
+    "nota": "uma esfera"
    },
    {
-    "linha": "V = 100480/3 ≈ 33 493,33",
-    "nota": "uma esfera, em cm³"
-   },
-   {
-    "linha": "10 · 33 493,33 = 334 933,33",
+    "linha": "10 × 33 493,33 = 334 933,33 cm³",
     "nota": "as 10 esferas"
    }
   ],
@@ -384,7 +368,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1e7255e2": {
   "n": "48",

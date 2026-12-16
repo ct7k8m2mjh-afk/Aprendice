@@ -28,7 +28,7 @@
     {
      "faz": "Monte a equação de m",
      "conta": "3^(2m) = 729 = 3^6",
-     "porque": "f(m) = 3^(2m), e 729 = 3^6.",
+     "porque": "f(m) = 3^(2m), e 729 = 3 × 3 × 3 × 3 × 3 × 3 = 3^6; com as duas potências na base 3 dá para comparar os expoentes.",
      "tipo": "localizar"
     },
     {
@@ -40,25 +40,25 @@
     {
      "faz": "Calcule f(−m/2)",
      "conta": "f(−3/2) = 3^(2 × (−3/2)) = 3^(−3)",
-     "porque": "O 2 do expoente cancela o 2 do denominador.",
+     "porque": "Com m = 3, −m/2 = −3/2. Em f(x) = 3^(2x), o x vira −3/2: 2 × (−3/2) = −3.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva como fração",
-     "conta": "3^(−3) = 1/27 → alternativa E",
-     "porque": "Expoente negativo vira o inverso.",
+     "conta": "3^(−3) = 1/3^3 = 1/27",
+     "porque": "Expoente negativo é o inverso: a^(−n) = 1/a^n, e 3^3 = 3 × 3 × 3 = 27. Alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 1/27",
    "checagem": "Por outro caminho: f(−m/2) = 3^(−m) e f(m) = 3^(2m) = (3^m)^2 = 729, então 3^m = 27 e 3^(−m) = 1/27.",
    "erradas": {
-    "A": "1/3 não confere: 3^(−m) = 1/3 exigiria m = 1, e f(1) = 9, não 729.",
-    "B": "1/9 não confere: 3^(−m) = 1/9 exigiria m = 2, e f(2) = 81, não 729.",
-    "C": "1/81 não confere: 3^(−m) = 1/81 exigiria m = 4, e f(4) = 6561, não 729.",
-    "D": "1/243 não confere: 3^(−m) = 1/243 exigiria m = 5, e f(5) = 59049, não 729."
+    "A": "1/3 = 3^(−1) sai de esquecer o m e calcular f(−1/2) = 3^(2 × (−1/2)). Com m = 3, o ponto é −3/2, e f(−3/2) = 3^(−3) = 1/27.",
+    "B": "1/9 sai de calcular 3^3 como 3 × 3 = 9 no último passo. A potência 3^3 é 3 × 3 × 3 = 27, então f(−3/2) = 3^(−3) = 1/27.",
+    "C": "1/81 = 3^(−4) não confere: pediria m = 4, e f(4) = 3^8 = 6561, não 729. Como 729 = 3^6, 2m = 6, m = 3 e f(−3/2) = 3^(−3) = 1/27.",
+    "D": "1/243 = 3^(−5) não confere: pediria m = 5, e f(5) = 3^10 = 59049, não 729. Como 729 = 3^6, 2m = 6, m = 3 e f(−3/2) = 3^(−3) = 1/27."
    },
-   "armadilha": "f(m) tem expoente 2m: 3^(2m) = 3^6 dá m = 3, e não m = 6.",
+   "armadilha": "Em 3^(−3), calcular 3^3 como 3 × 3 = 9 e marcar 1/9, alternativa B: 3^3 = 3 × 3 × 3 = 27, então f(−3/2) = 1/27.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de f(−m/2), sabendo que f(m) = 729 e f(x) = 3^(2x).",
@@ -74,7 +74,7 @@
   ],
   "quadro": [
    {
-    "linha": "3^(2m) = 3^6",
+    "linha": "3^(2m) = 729 = 3^6",
     "nota": "f(m) = 729"
    },
    {
@@ -82,19 +82,15 @@
     "nota": "bases iguais"
    },
    {
-    "linha": "m = 6/2",
+    "linha": "m = 3",
     "nota": "o 2 vai dividindo"
    },
    {
-    "linha": "m = 3",
-    "nota": "divide"
-   },
-   {
-    "linha": "f(−3/2) = 3^(−3)",
+    "linha": "f(−3/2) = 3^(2 × (−3/2)) = 3^(−3)",
     "nota": "2 × (−3/2) = −3"
    },
    {
-    "linha": "3^(−3) = 1/27",
+    "linha": "3^(−3) = 1/3^3 = 1/27",
     "nota": "inverso"
    }
   ],
@@ -108,7 +104,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P57bc64e5": {
   "n": "32",
@@ -146,44 +145,44 @@
    "passos": [
     {
      "faz": "Encurte a cadeia de logaritmos",
-     "conta": "log₅ 3 · log₇ 5 · log₉ 7 = log₉ 3 = 1/2",
-     "porque": "Cada base repete o logaritmando do fator seguinte e se cancela; 9 = 3², então log₉ 3 = 1/2.",
+     "conta": "log₅ 3 × log₇ 5 × log₉ 7 = (log 3/log 5) × (log 5/log 7) × (log 7/log 9) = log 3/log 9 = log₉ 3 = 1/2",
+     "porque": "Mudança de base: logₐ b = log b/log a. O log 5 e o log 7 aparecem em cima e embaixo e se cancelam. Sobra log₉ 3, que é 1/2 porque 9^(1/2) = √9 = 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Termine o lado direito",
      "conta": "1/2 × log 9 = log 9^(1/2) = log 3",
-     "porque": "Um meio vezes log 9 é o log da raiz de 9.",
+     "porque": "O último fator do lado direito é log 9, na base 10. Um número vezes um log vira expoente: k × log a = log aᵏ, e 9^(1/2) = 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva a equação logarítmica",
-     "conta": "(5x + 3)/(x + 2) = 3 → 5x + 3 = 3 × (x + 2) → 5x − 3x = 6 − 3 → x = 3/2",
-     "porque": "Log do quociente igual a log 3 dá o quociente igual a 3; multiplicação cruzada e cada termo troca de lado. x = 1,5 deixa 5x + 3 e x + 2 positivos.",
+     "conta": "log(5x + 3) − log(x + 2) = log 3 → log((5x + 3)/(x + 2)) = log 3 → (5x + 3)/(x + 2) = 3 → 5x + 3 = 3 × (x + 2) → 5x − 3x = 6 − 3 → 2x = 3 → x = 3/2",
+     "porque": "Diferença de logs de mesma base é o log do quociente: log A − log B = log (A/B). Logs iguais na mesma base têm os números de dentro iguais; depois, multiplicação cruzada e cada termo troca de lado com o sinal trocado. x = 3/2 deixa 5x + 3 e x + 2 positivos, como o log exige.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o determinante",
-     "conta": "x·2·9 + 1·1·2x + x·3·0 − (x·2·2x + 1·3·9 + x·1·0) = 20x − 4x² − 27",
-     "porque": "Sarrus: soma as diagonais descendo e subtrai as subindo.",
+     "conta": "x × 2 × 9 + 1 × 1 × 2x + x × 3 × 0 − (2x × 2 × x + 0 × 1 × x + 9 × 3 × 1) = 20x − 4x² − 27",
+     "porque": "As linhas do determinante são (x, 1, x), (3, 2, 1) e (2x, 0, 9). O determinante 3 × 3 sai pela regra de Sarrus: soma os produtos das diagonais que descem e subtrai os das diagonais que sobem.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua x = 3/2",
-     "conta": "20 × 1,5 − 4 × 2,25 − 27 = 30 − 9 − 27 = −6",
-     "porque": "Com o x da equação, o determinante fica −6.",
+     "conta": "20 × 3/2 − 4 × (3/2)² − 27 = 30 − 9 − 27 = −6",
+     "porque": "Com o x da equação, o determinante fica −6. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — −6",
    "checagem": "Por Laplace na 2.ª coluna, com x = 1,5: −1 × (3 × 9 − 1 × 3) + 2 × (1,5 × 9 − 1,5 × 3) = −24 + 18 = −6. Fecha.",
    "erradas": {
-    "B": "−18 não confere: 20x − 4x² − 27 = −18 só para x = 1/2 ou x = 9/2; aí (5x + 3)/(x + 2) vale 2,2 ou ≈ 3,92, nunca 3.",
-    "C": "−38 não confere: 20x − 4x² − 27 = −38 só para x = 11/2 ou x = −1/2; aí (5x + 3)/(x + 2) vale ≈ 4,07 ou 1/3, nunca 3.",
-    "D": "38 não confere: 20x − 4x² − 27 tem valor máximo −2 (em x = 2,5), então nunca é positivo.",
-    "E": "66 não confere: pelo mesmo motivo, 20x − 4x² − 27 nunca passa de −2."
+    "B": "−18 vem de trocar o log do quociente pelo log da diferença: log(5x + 3) − log(x + 2) vira log(5x + 3 − x − 2) = log(4x + 1) = log 3, e x = 1/2. No determinante, 20 × 1/2 − 4 × 1/4 − 27 = 10 − 1 − 27 = −18.",
+    "C": "−38 vem de esquecer de distribuir o 3: 5x + 3 = 3x + 2, que dá 2x = −1 e x = −1/2. No determinante, 20 × (−1/2) − 4 × 1/4 − 27 = −10 − 1 − 27 = −38. O certo é 3 × (x + 2) = 3x + 6, que dá x = 3/2.",
+    "D": "38 junta dois erros: x = 1/2, do log da diferença no lugar do quociente, e somar as diagonais que sobem em vez de subtrair: (9 + 1 + 0) + (1 + 27 + 0) = 38. Com x = 3/2 e as diagonais que sobem subtraídas, dá −6.",
+    "E": "66 vem de somar as diagonais que sobem em vez de subtrair: com x = 3/2, (27 + 3 + 0) + (9 + 27 + 0) = 66. Na regra de Sarrus, as diagonais que sobem entram com sinal de menos: 30 − 36 = −6."
    },
-   "armadilha": "Não perceber que a cadeia log₅ 3 · log₇ 5 · log₉ 7 se reduz a 1/2 e que o último fator é log 9 na base 10.",
+   "armadilha": "Trocar log(5x + 3) − log(x + 2) por log(5x + 3 − x − 2): sai x = 1/2 e o determinante −18, a alternativa B. Diferença de logs é o log do quociente, que dá x = 3/2 e −6.",
    "alerta": "",
    "essencial": {
     "pede": "O valor do determinante para o x da equação.",
@@ -199,36 +198,28 @@
   ],
   "quadro": [
    {
-    "linha": "log₅ 3 · log₇ 5 · log₉ 7 · log 9 = log 3",
+    "linha": "1/2 × log 9 = log 9^(1/2) = log 3",
     "nota": "cadeia de mudança de base"
    },
    {
-    "linha": "log ((5x + 3)/(x + 2)) = log 3",
+    "linha": "log((5x + 3)/(x + 2)) = log 3",
     "nota": "diferença de logs"
    },
    {
-    "linha": "(5x + 3)/(x + 2) = 3/1",
-    "nota": "logs iguais, logaritmandos iguais"
+    "linha": "(5x + 3)/(x + 2) = 3",
+    "nota": "logs iguais, números de dentro iguais"
    },
    {
     "linha": "5x + 3 = 3 × (x + 2)",
     "nota": "multiplicação cruzada"
    },
    {
-    "linha": "5x − 3x = 6 − 3",
-    "nota": "termos trocam de lado e de sinal"
-   },
-   {
-    "linha": "2x = 3",
-    "nota": "simplifica"
-   },
-   {
     "linha": "x = 3/2",
     "nota": "o 2 vai dividindo"
    },
    {
-    "linha": "det = 20x − 4x² − 27 = 30 − 9 − 27 = −6",
-    "nota": "Sarrus com x = 1,5"
+    "linha": "20 × 3/2 − 4 × (3/2)² − 27 = 30 − 9 − 27 = −6",
+    "nota": "Sarrus com x = 3/2"
    }
   ],
   "visual": null,
@@ -241,7 +232,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P78598ee8": {
   "n": "33",
@@ -280,20 +274,20 @@
     },
     {
      "faz": "Conte o caso que começa por 3 a 7",
-     "conta": "5 × 6 × 5 × 4 → 600",
+     "conta": "5 × 6 × 5 × 4 = 600",
      "porque": "5 escolhas para a 1ª casa; sobram 6 algarismos para a 2ª, 5 para a 3ª e 4 para a 4ª, porque nenhum pode repetir.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte o caso que começa por 2",
-     "conta": "1 × 2 × 5 × 4 → 40",
+     "conta": "1 × 2 × 5 × 4 = 40",
      "porque": "O 2 está fixo e a 2ª casa só aceita 6 ou 7. Usados dois algarismos, sobram 5 para a 3ª casa e 4 para a 4ª.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os dois casos",
-     "conta": "600 + 40 = 640 → alternativa B",
-     "porque": "Os casos não têm número em comum (começam por algarismos diferentes), então o total é a soma.",
+     "conta": "600 + 40 = 640",
+     "porque": "Os casos não têm número em comum (começam por algarismos diferentes), então o total é a soma. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -305,7 +299,7 @@
     "D": "1134 não confere: com os sete algarismos só existem 7 × 6 × 5 × 4 = 840 números de quatro algarismos distintos, então nenhuma parte deles pode passar de 840.",
     "E": "5040 sai de 7! = 5040, que ordena os sete algarismos todos. O número tem só quatro casas; e 5040 passa até do total possível, 840."
    },
-   "armadilha": "Começando por 2, nem todo número passa de 2600: o segundo algarismo tem de ser 6 ou 7.",
+   "armadilha": "Ignorar a condição \"maior que 2600\" e contar todos os números de quatro algarismos distintos: 7 × 6 × 5 × 4 = 840, alternativa C. Com 1 na frente nenhum serve, e com 2 na frente só servem os que seguem com 6 ou 7.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos números de quatro algarismos distintos, feitos com 1 a 7, são maiores que 2600.",
@@ -321,20 +315,12 @@
   ],
   "quadro": [
    {
-    "linha": "1º de 3 a 7: 5 × 6 × 5 × 4",
-    "nota": "cinco escolhas na frente, depois sem repetir"
+    "linha": "5 × 6 × 5 × 4 = 600",
+    "nota": "1º de 3 a 7, depois sem repetir"
    },
    {
-    "linha": "= 600",
-    "nota": "números que já passam de 2600"
-   },
-   {
-    "linha": "1º = 2, 2º ∈ {6, 7}: 1 × 2 × 5 × 4",
-    "nota": "o 2 fixo, a 2ª casa só aceita 6 ou 7"
-   },
-   {
-    "linha": "= 40",
-    "nota": "números que começam por 26 ou 27"
+    "linha": "1 × 2 × 5 × 4 = 40",
+    "nota": "2 fixo, 2ª casa 6 ou 7"
    },
    {
     "linha": "600 + 40 = 640",
@@ -351,7 +337,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P60e7c1b0": {
   "n": "30",
@@ -383,44 +372,38 @@
    "passos": [
     {
      "faz": "Conte vogais e letras",
-     "conta": "M, A, T, E, M, A, T, I, C, A → 10 letras | vogais: A, A, A, E, I = 5",
-     "porque": "Cada A conta como uma vogal: são 5 vogais em 10 letras.",
+     "conta": "10 letras | vogais: A, A, A, E, I = 5",
+     "porque": "M, A, T, E, M, A, T, I, C, A, sem o acento. Cada A é uma letra que ocupa sua própria casa: os três contam como três vogais, e são 5 vogais em 10 letras.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a chance da primeira",
      "conta": "P(1ª vogal) = 5/10 = 1/2",
-     "porque": "Das 10 letras, 5 são vogais.",
+     "porque": "P( ) é a probabilidade, a chance. Num anagrama sorteado, cada uma das 10 letras tem a mesma chance de cair na 1ª casa, e 5 delas são vogais.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a chance da última",
-     "conta": "P(última vogal | 1ª vogal) = 4/9",
-     "porque": "Uma vogal já foi para a frente: sobram 4 vogais entre as 9 letras restantes.",
+     "conta": "P(última vogal) = 4/9",
+     "porque": "Com uma vogal já na frente, sobram 9 letras para as outras casas, 4 delas vogais; cada uma tem a mesma chance de cair na última.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as duas",
      "conta": "1/2 × 4/9 = 4/18 = 2/9",
-     "porque": "A primeira e a última precisam ser vogais ao mesmo tempo: multiplica-se.",
+     "porque": "A primeira e a última precisam ser vogais ao mesmo tempo: multiplica-se. 4/18 simplifica dividindo em cima e embaixo por 2: 2/9, alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "2/9 → alternativa A",
-     "porque": "É a fração de A.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 2/9",
-   "checagem": "Conte os anagramas. Total: 10!/(3! · 2! · 2!) = 151200. Favoráveis: os pares de vogais nas pontas (A…A, A…E, E…A, A…I, I…A, E…I, I…E) somam 33600 anagramas. E 33600/151200 = 2/9.",
+   "checagem": "Conte os anagramas. Total: 10!/(3! × 2! × 2!) = 151200. Favoráveis: os pares de vogais nas pontas (A…A, A…E, E…A, A…I, I…A, E…I, I…E) somam 33600 anagramas. E 33600/151200 = 2/9.",
    "erradas": {
-    "B": "13/90 não confere: os pares de vogais nas pontas pesam A…A 6/90, A com E ou I nas duas ordens 12/90 e E com I 2/90, total 20/90 = 2/9.",
+    "B": "13/90 sai de contar os pares de vogais das pontas numa ordem só: A…A 6/90, A…(E ou I) 6/90 e E…I 1/90, total 13/90. Faltam as ordens trocadas, (E ou I)…A 6/90 e I…E 1/90: 20/90 = 2/9.",
     "C": "2/45 não confere: só começar e terminar com A já tem chance 3/10 × 2/9 = 1/15, maior que 2/45; com E e I, a chance só cresce.",
     "D": "1/15 sai de contar só o A como vogal: 3/10 × 2/9 = 6/90 = 1/15. E e I também são vogais.",
     "E": "1/5 sai de manter 10 letras no segundo sorteio: 5/10 × 4/10 = 20/100 = 1/5. Com uma letra já na frente, sobram 9."
    },
-   "armadilha": "Esquecer que a vogal da frente sai do grupo: a última vogal se escolhe entre 9 letras, não 10.",
+   "armadilha": "Esquecer que a vogal da frente sai do grupo e usar 5/10 × 4/10 = 1/5 leva à alternativa E: a última vogal se escolhe entre 9 letras, não 10.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de um anagrama de MATEMATICA começar e terminar com vogal.",
@@ -431,7 +414,7 @@
   "caminhos": [
    {
     "nome": "contagem de anagramas",
-    "ideia": "Favoráveis ÷ total: 33600/151200 = 2/9."
+    "ideia": "Favoráveis/total: 33600/151200 = 2/9."
    }
   ],
   "quadro": [
@@ -458,7 +441,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1462c228": {
   "n": "31",
@@ -473,7 +459,7 @@
    "antes": {
     "texto": "A primeira linha de M tem dois zeros, então o determinante sai pela regra de Laplace nessa linha: só sobra o termo de −x + 2 vezes um determinante 2×2. Com f(x) em mãos, III e IV são só substituição. Para crescer ou decrescer, olhe a derivada (ou o gráfico da cúbica).",
     "formulas": [
-     "det M = (−x + 2) · [(−x)·x − x·(−6)] (Laplace na 1ª linha)",
+     "det M = (−x + 2) × [(−x) × x − x × (−6)] (Laplace na 1ª linha)",
      "f crescente onde f'(x) > 0"
     ],
     "simbolos": [
@@ -491,8 +477,8 @@
    "passos": [
     {
      "faz": "Abra o determinante pela 1ª linha",
-     "conta": "det M = (−x + 2) · (−x·x − x·(−6)) → f(x) = (−x + 2)(−x² + 6x)",
-     "porque": "Os dois zeros da 1ª linha anulam os outros termos; sobra o elemento −x + 2 vezes o menor 2×2 da direita.",
+     "conta": "det M = (−x + 2) × [(−x) × x − x × (−6)] → f(x) = (−x + 2)(−x² + 6x)",
+     "porque": "M tem linhas (−x + 2, 0, 0), (x² + 1, −x, x) e (x³ − 1, −6, x). Pela regra de Laplace, cada elemento da 1ª linha multiplica o determinante 2 × 2 que sobra ao riscar a linha e a coluna dele (o menor). Os dois zeros anulam os outros termos; sobra −x + 2 (sinal +) vezes o 2 × 2 de linhas (−x, x) e (−6, x): diagonal principal menos secundária.",
      "tipo": "calcular"
     },
     {
@@ -503,32 +489,31 @@
     },
     {
      "faz": "Teste III e IV",
-     "conta": "f(1) = 1 − 8 + 12 = 5 | f(4) = 64 − 128 + 48 = −16",
-     "porque": "Substituição direta: as duas afirmações são verdadeiras.",
+     "conta": "f(1) = 1 − 8 + 12 → f(1) = 5 | f(4) = 64 − 128 + 48 → f(4) = −16",
+     "porque": "Troque x por 1 e por 4 em x³ − 8x² + 12x: as duas afirmações são verdadeiras.",
      "tipo": "calcular"
     },
     {
      "faz": "Estude o crescimento",
      "conta": "f'(x) = 3x² − 16x + 12 = 0 → x = (16 ± √112)/6 → x ≈ 0,90 ou x ≈ 4,43",
-     "porque": "f sobe em [0; 0,90], desce em [0,90; 4,43] e sobe a partir de 4,43. Logo I é falsa, II é falsa (no começo de [0, 6] ela sobe) e V é verdadeira (5 > 4,43).",
+     "porque": "A derivada f'(x) diz se f sobe (f' > 0) ou desce (f' < 0); cada xⁿ vira n × xⁿ⁻¹, então x³ − 8x² + 12x dá 3x² − 16x + 12. Bhaskara com 3, −16 e 12: Δ = 256 − 144 = 112. Entre as raízes f' é negativa e fora delas é positiva: f sobe em [0; 0,90], desce em [0,90; 4,43] e sobe a partir de 4,43. Logo I é falsa, II é falsa (no começo de [0, 6] ela sobe) e V é verdadeira (5 > 4,43).",
      "tipo": "comparar"
     },
     {
      "faz": "Junte as verdadeiras",
-     "conta": "III, IV e V verdadeiras → alternativa D",
-     "porque": "É a única alternativa com exatamente essas três.",
+     "porque": "III, IV e V são verdadeiras, e a alternativa D é a única com exatamente essas três.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — Somente as afirmações III, IV e V são verdadeiras.",
    "checagem": "Pela forma fatorada f(x) = x(x − 2)(x − 6): f(0) = 0, f(2) = 0 e f(6) = 0, mas f(1) = 5 > 0. Se f subisse de 0 até 1 e voltasse a 0 em 2, ela não pode ser decrescente em todo [0, 6] nem crescente sempre.",
    "erradas": {
-    "A": "A inclui I e II, que se contradizem: I diz crescente sempre, II diz decrescente em [0, 6]; e f(0) = 0 < f(1) = 5 derruba as duas.",
-    "B": "B inclui II, mas f(0) = 0 e f(1) = 5: a função sobe no começo de [0, 6], então não é decrescente nesse intervalo.",
-    "C": "C deixa de fora IV e V, que são verdadeiras (f(4) = −16 e f' > 0 para x ≥ 5), e inclui II, que é falsa.",
-    "E": "E esquece IV: f(4) = 64 − 128 + 48 = −16, verdadeira."
+    "A": "I e II se contradizem (crescente sempre e decrescente em [0, 6]) e as duas são falsas: f(0) = 0 < f(1) = 5 mostra que f sobe no começo de [0, 6] (II falsa), e f(1) = 5 > f(4) = −16 mostra que f também desce (I falsa).",
+    "B": "Vem de ver f(0) = f(2) = f(6) = 0 e f(4) = −16 e achar que f desce em todo [0, 6]. Mas f(0) = 0 e f(1) = 5: a função sobe no começo do intervalo, então a II é falsa (III e IV estão certas).",
+    "C": "Junta o erro da II (f sobe de f(0) = 0 para f(1) = 5, então não é decrescente em [0, 6]) e deixa de fora IV e V, que são verdadeiras: f(4) = 64 − 128 + 48 = −16 e, para x ≥ 5, f'(x) > 0.",
+    "E": "Deixa de fora a IV, que também é verdadeira: f(4) = 4³ − 8 × 4² + 12 × 4 = 64 − 128 + 48 = −16."
    },
-   "armadilha": "Achar que, porque f(0) = f(2) = f(6) = 0 e f é negativa entre 2 e 6, ela desce em todo [0, 6]: no começo ela sobe até x ≈ 0,90.",
+   "armadilha": "Achar que, porque f(0) = f(2) = f(6) = 0 e f é negativa entre 2 e 6, ela desce em todo [0, 6] e marcar a alternativa B: no começo ela sobe até x ≈ 0,90.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre f(x) = det M são verdadeiras.",
@@ -544,24 +529,20 @@
   ],
   "quadro": [
    {
-    "linha": "f(x) = (−x + 2) · (−x·x − x·(−6))",
+    "linha": "det M = (−x + 2) × [(−x) × x − x × (−6)] → f(x) = (−x + 2)(−x² + 6x)",
     "nota": "Laplace na 1ª linha"
    },
    {
-    "linha": "f(x) = (−x + 2)(−x² + 6x)",
-    "nota": "menor 2×2 calculado"
-   },
-   {
-    "linha": "f(x) = x³ − 8x² + 12x",
+    "linha": "(−x + 2)(−x² + 6x) → x³ − 6x² − 2x² + 12x → f(x) = x³ − 8x² + 12x",
     "nota": "produto expandido"
    },
    {
-    "linha": "f(1) = 5 | f(4) = −16",
+    "linha": "f(1) = 1 − 8 + 12 → f(1) = 5 | f(4) = 64 − 128 + 48 → f(4) = −16",
     "nota": "III e IV verdadeiras"
    },
    {
-    "linha": "f'(x) = 3x² − 16x + 12 = 0 → x ≈ 0,90 ou x ≈ 4,43",
-    "nota": "sobe, desce e volta a subir: V verdadeira"
+    "linha": "f'(x) = 3x² − 16x + 12 = 0 → x = (16 ± √112)/6 → x ≈ 0,90 ou x ≈ 4,43",
+    "nota": "sobe, desce e volta a subir"
    }
   ],
   "visual": null,
@@ -574,7 +555,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa730a175": {
   "n": "34",
@@ -621,31 +605,31 @@
     },
     {
      "faz": "Use Girard na II",
-     "conta": "raízes 3 + 2i, 3 − 2i, r: soma 6 + r = −m | produto 13r = −m → 6 + r = 13r → r = 6/12 = 1/2",
-     "porque": "Coeficientes reais trazem a conjugada; (3 + 2i)(3 − 2i) = 9 + 4 = 13. Soma e produto valem os dois −m: iguale. II é correta.",
+     "conta": "6 + r = −m | 13r = −m | 6 + r = 13r → 6 = 12r → r = 6/12 → r = 1/2",
+     "porque": "Em x³ + mx² + nx + m = 0, com m e n reais, a conjugada de 3 + 2i (o mesmo número com o sinal do termo com i trocado), 3 − 2i, também é raiz; chame de r a terceira. Por Girard, a soma das raízes é o oposto do coeficiente de x²: (3 + 2i) + (3 − 2i) + r = 6 + r = −m. O produto é o oposto do termo independente: (3 + 2i)(3 − 2i) = 9 + 4 = 13 (i² = −1), e 13r = −m. As duas valem −m: iguale. II é correta.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as raízes da III",
-     "conta": "−5, 2, −1 − i, 3i + conjugadas −1 + i, −3i → 6 raízes",
-     "porque": "Com coeficientes reais, as duas raízes complexas trazem as conjugadas: o grau mínimo é 6, não 4. III é falsa.",
+     "conta": "4 + 2 = 6",
+     "porque": "As raízes dadas são 4: −5, 2, −1 − i e 3i. Com coeficientes reais, −1 − i traz a conjugada −1 + i e 3i traz −3i: são 4 + 2 = 6 raízes. O grau (maior expoente de x) é o número de raízes, então o grau mínimo é 6, não 4. III é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Avalie a IV",
-     "conta": "grau 3 (ímpar) e coeficientes reais → ao menos uma raiz real",
-     "porque": "As raízes não reais vêm em pares; de três raízes, pelo menos uma sobra real. IV é correta.",
+     "conta": "",
+     "porque": "As raízes não reais vêm em pares (cada uma com a sua conjugada); de três raízes, pelo menos uma sobra real. IV é correta.",
      "tipo": "comparar"
     },
     {
      "faz": "Junte as corretas",
-     "conta": "I, II e IV corretas → alternativa C",
-     "porque": "Só a III é falsa.",
+     "conta": "",
+     "porque": "Só a III é falsa: I, II e IV, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — I, II e IV",
-   "checagem": "Na II, com r = 1/2: m = −13/2; a soma dá 3 + 3 + 1/2 = 13/2 = −m. Confere. Na III, só a alternativa C não contém a III; as outras quatro caem juntas.",
+   "checagem": "Na II, com r = 1/2: m = −13/2, e a soma 3 + 3 + 1/2 = 13/2 = −m confere. Na III, só a alternativa C não contém a III: as outras quatro caem juntas.",
    "erradas": {
     "A": "III e IV deixa de fora I e II, que são corretas (−5 é raiz da I e 1/2 sai de Girard na II), e inclui a III, falsa: o grau mínimo é 6.",
     "B": "II, III e IV inclui a III, falsa (com as conjugadas −1 + i e −3i são 6 raízes), e deixa de fora a I, correta: x = −5 é raiz.",
@@ -668,20 +652,16 @@
   ],
   "quadro": [
    {
-    "linha": "(x + 5)(x² − 5) = 0 → x = −5",
+    "linha": "x³ + 5x² − 5x − 25 = x²(x + 5) − 5(x + 5) = (x + 5)(x² − 5) → x = −5",
     "nota": "I correta"
    },
    {
-    "linha": "6 + r = −m | 13r = −m → r = 1/2",
+    "linha": "6 + r = −m | 13r = −m | 6 + r = 13r → 6 = 12r → r = 6/12 → r = 1/2",
     "nota": "II correta (Girard)"
    },
    {
-    "linha": "−5, 2, −1 ± i, ±3i → grau 6",
-    "nota": "III falsa"
-   },
-   {
-    "linha": "grau 3 com coeficientes reais → raiz real",
-    "nota": "IV correta: alternativa C"
+    "linha": "4 + 2 = 6",
+    "nota": "III falsa: grau mínimo 6"
    }
   ],
   "visual": null,
@@ -694,7 +674,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6a5a84ee": {
   "n": "37",
@@ -709,8 +692,8 @@
    "antes": {
     "texto": "O divisor x² − x tem grau 2, então o resto tem grau no máximo 1: R(x) = ax + b. Nas raízes do divisor (0 e 1), P e R valem o mesmo. Depois é só calcular os determinantes das alternativas e ver qual dá esse resto.",
     "formulas": [
-     "P(x) = D(x)·Q(x) + R(x), com grau de R menor que o de D",
-     "|p q; r s| = p·s − q·r"
+     "P(x) = D(x) × Q(x) + R(x), com grau de R menor que o de D",
+     "|p q; r s| = p × s − q × r"
     ],
     "simbolos": [
      [
@@ -731,44 +714,38 @@
    "passos": [
     {
      "faz": "Escreva a forma do resto",
-     "conta": "D(x) = x² − x = x(x − 1) → R(x) = ax + b",
-     "porque": "Resto tem grau menor que o do divisor, que é 2.",
+     "conta": "x² − x → x(x − 1) | R(x) = ax + b",
+     "porque": "Na divisão, P(x) = D(x) × Q(x) + R(x), e o resto R tem grau menor que o do divisor (grau 2): no máximo 1, R(x) = ax + b. O divisor zera em x = 0 e em x = 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Use x = 0",
-     "conta": "P(0) = 0 − 0 + 1 = 1 → R(0) = b = 1",
-     "porque": "Em x = 0 o divisor zera, então P(0) = R(0).",
+     "conta": "P(0) = 0⁴ − 2 × 0² + 1 → 1 | R(0) = b = 1",
+     "porque": "Em x = 0 o divisor vale 0, então D(0) × Q(0) some e P(0) = R(0) = a × 0 + b = b.",
      "tipo": "calcular"
     },
     {
      "faz": "Use x = 1",
-     "conta": "P(1) = 1 − 2 + 1 = 0 → a + 1 = 0 → a = −1 → R(x) = −x + 1",
-     "porque": "Em x = 1 o divisor também zera; o 1 passa subtraindo.",
+     "conta": "P(1) = 1⁴ − 2 × 1² + 1 → 0 | R(1) = a + 1 = 0 → a = −1 | R(x) = −x + 1",
+     "porque": "Em x = 1 o divisor também zera: P(1) = R(1) = a × 1 + b, com b = 1. O 1 passa subtraindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o determinante da A",
-     "conta": "|x −1; 1 −1| = x·(−1) − (−1)·1 = −x + 1",
-     "porque": "Diagonal principal menos secundária; é o resto encontrado.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "R(x) = −x + 1 → alternativa A",
-     "porque": "Só a A dá exatamente −x + 1.",
+     "faz": "Calcule o determinante da alternativa A",
+     "conta": "|x −1; 1 −1| = x × (−1) − (−1) × 1 → −x + 1",
+     "porque": "Determinante 2 × 2: produto da diagonal principal (x e −1) menos o da secundária (−1 e 1). Dá −x + 1, o resto encontrado: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — o determinante |x −1; 1 −1|, que vale 1 − x",
    "checagem": "Faça a divisão longa: x⁴ − 2x² + 1 = (x² − x)(x² + x − 1) + (1 − x). Expanda: (x² − x)(x² + x − 1) = x⁴ − 2x² + x; somando 1 − x volta x⁴ − 2x² + 1.",
    "erradas": {
-    "B": "B não confere: |2 −3; −x 1| = 2·1 − (−3)(−x) = 2 − 3x, e R(1) daria −1, mas P(1) = 0.",
-    "C": "C não confere: |−2 3; −x −1| = (−2)(−1) − 3(−x) = 2 + 3x, e R(0) daria 2, mas P(0) = 1.",
-    "D": "D sai do resto com o sinal trocado: |x 1; 1 1| = x − 1, o oposto de 1 − x; em x = 0 daria −1, mas P(0) = 1.",
-    "E": "E não confere: |−x 1; 1 x| = −x² − 1 tem grau 2, e o resto da divisão por um polinômio de grau 2 tem grau no máximo 1."
+    "B": "2 − 3x não confere: |2 −3; −x 1| = 2 × 1 − (−3) × (−x) = 2 − 3x, e em x = 1 daria −1, mas P(1) = 0.",
+    "C": "2 + 3x não confere: |−2 3; −x −1| = (−2) × (−1) − 3 × (−x) = 2 + 3x, e em x = 0 daria 2, mas P(0) = 1.",
+    "D": "Fazer o determinante ao contrário, secundária menos principal, dá |x 1; 1 1| = 1 × 1 − x × 1 = 1 − x, igual ao resto. Na ordem certa, x × 1 − 1 × 1 = x − 1, o oposto do resto.",
+    "E": "|−x 1; 1 x| = −x² − 1 tem grau 2, e o resto da divisão por um polinômio de grau 2 tem grau no máximo 1."
    },
-   "armadilha": "Trocar a ordem da subtração no determinante (secundária menos principal) e chegar a x − 1 no lugar de 1 − x.",
+   "armadilha": "Fazer o determinante como secundária menos principal: |x 1; 1 1| vira 1 − x, igual ao resto, e leva à alternativa D. Na ordem certa (principal menos secundária), quem dá 1 − x é |x −1; 1 −1|.",
    "alerta": "",
    "essencial": {
     "pede": "O resto da divisão de x⁴ − 2x² + 1 por x² − x, escrito como determinante.",
@@ -784,24 +761,20 @@
   ],
   "quadro": [
    {
-    "linha": "R(x) = ax + b",
-    "nota": "resto de grau no máximo 1"
+    "linha": "x² − x → x(x − 1) | R(x) = ax + b",
+    "nota": "Escreva a forma do resto"
    },
    {
-    "linha": "P(0) = 1 → b = 1",
-    "nota": "x = 0 zera o divisor"
+    "linha": "P(0) = 0⁴ − 2 × 0² + 1 → 1 | R(0) = b = 1",
+    "nota": "Use x = 0"
    },
    {
-    "linha": "P(1) = 0 → a + 1 = 0 → a = −1",
-    "nota": "x = 1 zera o divisor"
+    "linha": "P(1) = 1⁴ − 2 × 1² + 1 → 0 | R(1) = a + 1 = 0 → a = −1 | R(x) = −x + 1",
+    "nota": "Use x = 1"
    },
    {
-    "linha": "R(x) = −x + 1",
-    "nota": "resto"
-   },
-   {
-    "linha": "|x −1; 1 −1| = −x + 1",
-    "nota": "determinante da alternativa A"
+    "linha": "|x −1; 1 −1| = x × (−1) − (−1) × 1 → −x + 1",
+    "nota": "Calcule o determinante da alternativa A"
    }
   ],
   "visual": null,
@@ -814,7 +787,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P04511c00": {
   "n": "29",
@@ -856,38 +832,37 @@
     },
     {
      "faz": "Use a condição I para achar X",
-     "conta": "X + W = 12 → X + (X + 3·2) = 12 → 2X + 6 = 12 → 2X = 6 → X = 3",
+     "conta": "X + W = 12 → X + (X + 3 × 2) = 12 → 2X + 6 = 12 → 2X = 12 − 6 → 2X = 6 → X = 6/2 → X = 3",
      "porque": "W é X mais três razões. O 6 passa subtraindo e o 2 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva os quatro algarismos",
-     "conta": "X = 3 | Y = 5 | Z = 7 | W = 9",
-     "porque": "Basta somar a razão 2 a cada termo.",
+     "conta": "3 + 2 = 5 | 5 + 2 = 7 | 7 + 2 = 9",
+     "porque": "Some a razão 2 a cada termo: Y = 5, Z = 7, W = 9. A condição III confere: 975 − 579 = 396.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a expressão pedida",
-     "conta": "Z + 2W − Y = 7 + 2·9 − 5 → 7 + 18 − 5 = 20",
+     "conta": "Z + 2W − Y = 7 + 2 × 9 − 5 → 7 + 18 − 5 = 20",
      "porque": "Substitua e faça primeiro a multiplicação.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "Z + 2W − Y = 20 → alternativa D",
-     "porque": "O valor pedido é o da expressão, não o número N.",
+     "porque": "O valor pedido é o da expressão, 20, e não o número N: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 20",
    "checagem": "Teste a condição III, que não foi usada: WZY − YZW = 975 − 579 = 396. Bate com o enunciado.",
    "erradas": {
-    "A": "A não confere: com X = 3, Y = 5, Z = 7 e W = 9, a expressão vale 7 + 18 − 5 = 20, não 6.",
-    "B": "B não confere: com X = 3, Y = 5, Z = 7, W = 9 (confirmados pela III: 975 − 579 = 396), Z + 2W − Y = 7 + 18 − 5 = 20, não 8.",
-    "C": "C não confere: com X = 3, Y = 5, Z = 7, W = 9 (confirmados pela III: 975 − 579 = 396), Z + 2W − Y = 7 + 18 − 5 = 20, não 14.",
-    "E": "E não confere: 22 exigiria Z + 2W − Y = 22, mas com os algarismos 3, 5, 7 e 9 dá 20; III confirma esses algarismos."
+    "A": "Com X = 3, Y = 5, Z = 7 e W = 9, Z + 2W − Y = 7 + 18 − 5 = 20, não 6.",
+    "B": "Com X = 3, Y = 5, Z = 7 e W = 9 (a condição III confirma: 975 − 579 = 396), Z + 2W − Y = 7 + 18 − 5 = 20, não 8.",
+    "C": "Com X = 3, Y = 5, Z = 7 e W = 9 (a condição III confirma: 975 − 579 = 396), Z + 2W − Y = 7 + 18 − 5 = 20, não 14.",
+    "E": "22 sai de escrever W = X + 2r: X + X + 4 = 12 dá X = 4, os termos ficam 4, 6, 8 e 10, e Z + 2W − Y = 8 + 20 − 6 = 22. W é o 4.º termo, três razões depois de X: X + (X + 6) = 12 dá X = 3, e a expressão vale 7 + 18 − 5 = 20."
    },
-   "armadilha": "Ler a condição II como a razão: Z − X é DUAS razões (2r = 4), então r = 2, e não 4.",
+   "armadilha": "Contar errado as razões até W: W é o 4.º termo, três razões depois de X. Quem usa W = X + 2r em X + W = 12 acha X = 4, os termos 4, 6, 8 e 10, e Z + 2W − Y = 8 + 20 − 6 = 22, alternativa E (e 10 nem é algarismo).",
    "alerta": "",
    "essencial": {
     "pede": "O valor de Z + 2W − Y para os algarismos de N.",
@@ -903,8 +878,8 @@
   ],
   "quadro": [
    {
-    "linha": "Z − X = 2r = 4",
-    "nota": "condição II"
+    "linha": "2r = 4",
+    "nota": "condição II: Z está duas razões depois de X"
    },
    {
     "linha": "r = 2",
@@ -915,15 +890,11 @@
     "nota": "condição I com W = X + 6"
    },
    {
-    "linha": "2X = 6 → X = 3",
-    "nota": "o 6 passa subtraindo"
+    "linha": "X = 3",
+    "nota": "o 6 passa subtraindo; o 2 passa dividindo"
    },
    {
-    "linha": "N = 3579",
-    "nota": "algarismos 3, 5, 7, 9"
-   },
-   {
-    "linha": "7 + 2·9 − 5 = 20",
+    "linha": "7 + 18 − 5 = 20",
     "nota": "expressão pedida"
    }
   ],
@@ -937,6 +908,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

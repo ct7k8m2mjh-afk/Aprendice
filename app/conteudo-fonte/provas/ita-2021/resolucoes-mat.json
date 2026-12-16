@@ -158,32 +158,32 @@
    "passos": [
     {
      "faz": "Teste a I com um contraexemplo",
-     "conta": "OA = 1 | OC = 3 | OB = OD = 2 → AC = BD = 4",
-     "porque": "Com diagonais perpendiculares de 4 cada, cortando-se fora do meio de AC, AB² = 1 + 4 = 5 e BC² = 9 + 4 = 13: lados diferentes, então não é losango. A I é falsa.",
+     "conta": "AC = 1 + 3 = 4 | BD = 2 + 2 = 4 | AB² = 1² + 2² = 5 | BC² = 3² + 2² = 13",
+     "porque": "Losango é o quadrilátero de quatro lados iguais; \"intersectam ortogonalmente\" quer dizer que as diagonais se cruzam em ângulo reto. Para derrubar a I basta um exemplo. Chamando de O o encontro das diagonais, tome OA = 1, OC = 3 e OB = OD = 2: as diagonais medem 4 cada e são perpendiculares. Cada lado é a hipotenusa de um triângulo retângulo com catetos nos pedaços das diagonais (Pitágoras: hipotenusa² = cateto² + cateto²), e AB ≠ BC: não é losango. A I é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Escreva as quatro áreas na II",
-     "conta": "OA·OB = OB·OC = OC·OD = OD·OA",
-     "porque": "Cada triângulo tem área (1/2)·(dois pedaços de diagonal)·sen θ, com o mesmo sen θ (ângulos opostos pelo vértice ou suplementares). Áreas iguais dão esses produtos iguais.",
+     "conta": "OA × OB = OB × OC = OC × OD = OD × OA",
+     "porque": "As diagonais cortam ABCD em quatro triângulos com vértice em O. A área de um triângulo é (1/2) × lado × lado × seno do ângulo entre eles. Os ângulos em O são iguais (opostos pelo vértice) ou somam 180° e, nesse caso, têm o mesmo seno. Então cada área é (1/2) × (dois pedaços de diagonal) × o mesmo seno, e áreas iguais dão esses produtos iguais.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a conclusão da II",
-     "conta": "OA·OB = OB·OC → OA = OC | OB·OC = OC·OD → OB = OD",
-     "porque": "As diagonais se cortam ao meio, e quadrilátero com diagonais que se cortam ao meio é paralelogramo. A II é verdadeira.",
+     "conta": "OA × OB = OB × OC → OA = OC | OB × OC = OC × OD → OB = OD",
+     "porque": "Na primeira igualdade dividem-se os dois lados por OB e, na segunda, por OC (nenhum é zero). As diagonais se cortam ao meio, e quadrilátero com diagonais que se cortam ao meio é paralelogramo (lados opostos paralelos). A II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Analise a III",
-     "conta": "OA = OB = OC = OD = R → AC = BD = 2R",
-     "porque": "O centro do círculo está à mesma distância R dos quatro vértices. Então O é o meio das duas diagonais (paralelogramo) e as diagonais são iguais: paralelogramo com diagonais iguais é retângulo. A III é verdadeira.",
+     "conta": "AC = OA + OC = 2R | BD = OB + OD = 2R",
+     "porque": "O círculo que circunscreve o quadrilátero passa pelos quatro vértices, e o centro dele fica à mesma distância R (o raio) de todos: OA = OB = OC = OD = R. Então O é o meio das duas diagonais (paralelogramo) e as diagonais são iguais: paralelogramo com diagonais iguais é retângulo. A III é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os resultados",
-     "conta": "I falsa | II verdadeira | III verdadeira → alternativa E",
-     "porque": "Apenas II e III são verdadeiras.",
+     "conta": "",
+     "porque": "A I é falsa, a II e a III são verdadeiras: apenas II e III, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -195,7 +195,7 @@
     "C": "Apenas III não confere: falta a II, que vale porque áreas iguais forçam OA = OC e OB = OD.",
     "D": "I e II não confere: a I é falsa; diagonais iguais e perpendiculares não precisam se cortar ao meio, e sem isso o quadrilátero pode ter lados diferentes."
    },
-   "armadilha": "Achar que diagonais iguais e perpendiculares bastam para o losango: falta elas se cortarem ao meio.",
+   "armadilha": "Aceitar a I porque diagonais iguais e perpendiculares lembram o quadrado, e marcar apenas I e II (alternativa D). Sem se cortarem ao meio, as diagonais podem formar lados diferentes.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das três implicações sobre diagonais de um quadrilátero convexo são verdadeiras.",
@@ -211,28 +211,24 @@
   ],
   "quadro": [
    {
-    "linha": "I: OA = 1, OC = 3, OB = OD = 2",
-    "nota": "diagonais de 4, perpendiculares"
+    "linha": "AB² = 1² + 2² = 5",
+    "nota": "I: lado AB"
    },
    {
-    "linha": "AB² = 1 + 4 = 5 | BC² = 9 + 4 = 13",
+    "linha": "BC² = 3² + 2² = 13",
     "nota": "lados diferentes: I falsa"
    },
    {
-    "linha": "OA·OB = OB·OC → OA = OC",
+    "linha": "OA × OB = OB × OC → OA = OC",
     "nota": "II: áreas iguais"
    },
    {
-    "linha": "OB·OC = OC·OD → OB = OD",
+    "linha": "OB × OC = OC × OD → OB = OD",
     "nota": "diagonais se cortam ao meio: paralelogramo"
    },
    {
-    "linha": "OA = OB = OC = OD = R",
-    "nota": "III: O é centro do círculo"
-   },
-   {
-    "linha": "AC = BD = 2R → retângulo",
-    "nota": "paralelogramo de diagonais iguais"
+    "linha": "BD = OB + OD = 2R",
+    "nota": "III: diagonais iguais, retângulo"
    }
   ],
   "visual": null,
@@ -245,7 +241,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe2db4f84": {
   "n": "53",
@@ -286,25 +285,25 @@
     {
      "faz": "Ache os valores possíveis de k",
      "conta": "48 − 2k ≥ 6 → 2k ≤ 42 → k ≤ 21 | k de 3 a 21",
-     "porque": "A e C precisam de pelo menos 3 cada, então juntas precisam de 6.",
+     "porque": "A e C precisam de pelo menos 3 cada, então juntas precisam de 6. E k começa em 3 porque B e D também têm pelo menos 3 balas.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os pares (A, C) para cada k",
-     "conta": "A de 3 até 48 − 2k − 3 → 48 − 2k − 5 = 43 − 2k pares",
-     "porque": "A pode ir de 3 até deixar 3 para C; o número de valores é o último menos o primeiro mais 1.",
+     "conta": "48 − 2k − A ≥ 3 → A ≤ 45 − 2k | (45 − 2k) − 3 + 1 = 43 − 2k",
+     "porque": "C = 48 − 2k − A precisa de pelo menos 3, então A vai de 3 até 45 − 2k. A quantidade de inteiros de 3 até 45 − 2k é o último menos o primeiro mais 1: 43 − 2k pares.",
      "tipo": "calcular"
     },
     {
      "faz": "Some todos os casos",
-     "conta": "k = 3: 37 | k = 4: 35 | ... | k = 21: 1 → 37 + 35 + ... + 1 = 19² = 361",
-     "porque": "São os 19 ímpares de 1 a 37, e a soma dos n primeiros ímpares é n².",
+     "conta": "k = 3: 37 | k = 4: 35 | ... | k = 21: 1 | 37 + 35 + ... + 1 = 19² = 361",
+     "porque": "São os ímpares de 1 a 37, que são (37 + 1)/2 = 19. A soma dos n primeiros ímpares é n² (1 + 3 = 2², 1 + 3 + 5 = 3², ...): cada ímpar novo completa o quadrado seguinte.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "361 distribuições → alternativa B",
-     "porque": "Cada k dá distribuições diferentes, e os casos não se repetem, então somam.",
+     "conta": "361 distribuições",
+     "porque": "Cada k dá distribuições diferentes, e os casos não se repetem, então somam. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -313,10 +312,10 @@
    "erradas": {
     "A": "190 sai de tratar A e C como iguais, contando só pares com A ≤ C: para cada k são 22 − k pares, e 19 + 18 + ... + 1 = 190. Mas as tigelas A e C são diferentes.",
     "C": "722 não confere: é o dobro de 361; como B = D, trocar o conteúdo de B e D não cria distribuição nova, e nada mais justifica dobrar.",
-    "D": "1083 não confere: a soma tem 19 parcelas (k de 3 a 21) e a maior delas é 37, então o total é no máximo 19 · 37 = 703, e 1083 passa desse limite.",
+    "D": "1083 não confere: a soma tem 19 parcelas (k de 3 a 21) e a maior delas é 37, então o total é no máximo 19 × 37 = 703, e 1083 passa desse limite.",
     "E": "1444 não confere: é 4 × 361 = 38²; a maior parcela é 37 (k = 3) e são só 19 parcelas, cuja soma é 361."
    },
-   "armadilha": "(A, C) = (3, 39) e (39, 3) são distribuições diferentes: as tigelas têm nome.",
+   "armadilha": "Contar (A, C) = (3, 39) e (39, 3) como uma só distribuição leva a 190 (alternativa A); as tigelas têm nome, então são distribuições diferentes.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas distribuições de 48 balas em A, B, C, D, com pelo menos 3 em cada e B = D.",
@@ -332,19 +331,19 @@
   ],
   "quadro": [
    {
-    "linha": "A + C + 2k = 48",
+    "linha": "A + k + C + k = 48 → A + C = 48 − 2k",
     "nota": "B e D valem k"
    },
    {
-    "linha": "A + C = 48 − 2k",
-    "nota": "o 2k passa subtraindo"
+    "linha": "48 − 2k ≥ 6 → 2k ≤ 42 → k ≤ 21 | k de 3 a 21",
+    "nota": "A e C com pelo menos 3"
    },
    {
-    "linha": "pares (A, C): 43 − 2k",
-    "nota": "A vai de 3 a 45 − 2k"
+    "linha": "48 − 2k − A ≥ 3 → A ≤ 45 − 2k | (45 − 2k) − 3 + 1 = 43 − 2k",
+    "nota": "pares (A, C) para cada k"
    },
    {
-    "linha": "37 + 35 + ... + 1 = 19² = 361",
+    "linha": "k = 3: 37 | k = 4: 35 | ... | k = 21: 1 | 37 + 35 + ... + 1 = 19² = 361",
     "nota": "soma dos 19 primeiros ímpares"
    }
   ],
@@ -358,7 +357,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P02582d92": {
   "n": "41",
@@ -373,7 +376,7 @@
    "antes": {
     "texto": "Matriz não comuta em geral: AB e BA podem ser diferentes. Por isso a I, a II e a III caem com um contraexemplo cada. A IV é a propriedade-chave: uma antissimétrica de ordem ímpar tem determinante zero, porque det(−B) = −det B quando a ordem é ímpar.",
     "formulas": [
-     "simétrica: A^T = A ; antissimétrica: B^T = −B",
+     "simétrica: A^T = A | antissimétrica: B^T = −B",
      "det(B^T) = det B",
      "det(k B) = k^n × det B (n = ordem)",
      "det(A B) = det A × det B"
@@ -405,20 +408,20 @@
    "passos": [
     {
      "faz": "Teste a afirmação I",
-     "conta": "(A + B)^2 = A^2 + AB + BA + B^2",
-     "porque": "Só vira A^2 + 2AB + B^2 se AB = BA. Com A = diag(1, 2, 3) e B = (0 1 0 ; −1 0 0 ; 0 0 0), AB tem −2 onde BA tem −1: I é falsa.",
+     "conta": "(A + B)^2 = (A + B) × (A + B) → (A + B)^2 = A^2 + AB + BA + B^2",
+     "porque": "Elevar ao quadrado é multiplicar a matriz por ela mesma (A^2 = A × A), e no produto de matrizes a ordem importa: AB e BA podem ser diferentes. Só vira A^2 + 2AB + B^2 se AB = BA. Teste com A = diag(1, 2, 3), a matriz com 1, 2 e 3 na diagonal e zeros fora dela, que é simétrica (igual à transposta, a matriz com linhas trocadas por colunas), e B = [[0, 1, 0], [−1, 0, 0], [0, 0, 0]] (linhas entre colchetes), que é antissimétrica (a transposta é −B): AB tem −2 na linha 2, coluna 1, e BA tem −1. I é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste II e III",
-     "conta": "A S ≠ S A ; B1 B2 ≠ B2 B1",
-     "porque": "Com S = (0 1 0 ; 1 0 0 ; 0 0 0), simétrica, AS tem 1 onde SA tem 2. Com B1 = (0 1 0 ; −1 0 0 ; 0 0 0) e B2 = (0 0 1 ; 0 0 0 ; −1 0 0), B1B2 ≠ B2B1. Ambas falsas.",
+     "conta": "A × S ≠ S × A | B1 × B2 ≠ B2 × B1",
+     "porque": "Comutar é dar o mesmo produto nas duas ordens. S = [[0, 1, 0], [1, 0, 0], [0, 0, 0]] é simétrica, mas AS tem 1 na linha 1, coluna 2, e SA tem 2: II falsa. B1 = [[0, 1, 0], [−1, 0, 0], [0, 0, 0]] e B2 = [[0, 0, 1], [0, 0, 0], [−1, 0, 0]] são antissimétricas, mas B1B2 tem −1 na linha 2, coluna 3, e B2B1 tem 0: III falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Prove a IV",
      "conta": "det B = det(B^T) = det(−B) = (−1)^n det B → det B = −det B → det B = 0",
-     "porque": "n ímpar faz (−1)^n = −1. Um número igual ao próprio oposto é zero.",
+     "porque": "Transpor não muda o determinante, e B^T = −B porque B é antissimétrica. Trocar o sinal da matriz troca o sinal de cada uma das n linhas (n é a ordem), e cada troca multiplica o determinante por −1: fica (−1)^n. Ordem ímpar (1, 3, 5, … linhas) faz (−1)^n = −1. Um número igual ao próprio oposto é zero.",
      "tipo": "calcular"
     },
     {
@@ -429,20 +432,20 @@
     },
     {
      "faz": "Conclua",
-     "conta": "só IV verdadeira → alternativa D",
-     "porque": "I, II e III caíram por contraexemplo; IV vale para qualquer A e qualquer B antissimétrica de ordem ímpar.",
+     "conta": "I, II e III falsas | IV verdadeira",
+     "porque": "I, II e III caíram por contraexemplo; IV vale para qualquer A e qualquer B antissimétrica de ordem ímpar. Só a IV: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — apenas IV",
    "checagem": "Caso concreto de ordem 3: B = (0 2 −1 ; −2 0 3 ; 1 −3 0) é antissimétrica e o seu determinante dá 0, como a IV prevê.",
    "erradas": {
-    "A": "Não confere: a IV é sempre verdadeira, pois det B = det(B^T) = det(−B) = −det B força det B = 0 e, com isso, det(AB) = 0.",
-    "B": "Não confere: a I exige AB = BA; com A = diag(1, 2, 3) e B = (0 1 0 ; −1 0 0 ; 0 0 0), AB ≠ BA. Além disso, deixa de fora a IV.",
-    "C": "Não confere: B1 = (0 1 0 ; −1 0 0 ; 0 0 0) e B2 = (0 0 1 ; 0 0 0 ; −1 0 0) são antissimétricas e B1B2 ≠ B2B1.",
-    "E": "Não confere: a II falha com A = diag(1, 2, 3) e S = (0 1 0 ; 1 0 0 ; 0 0 0), simétricas, pois AS ≠ SA."
+    "A": "Quem marca nenhuma não vê que a IV vale sempre. Transpor não muda o determinante e trocar o sinal das n linhas multiplica o determinante por (−1)^n = −1 (n ímpar): det B = det(B^T) = det(−B) = −det B, então det B = 0 e det(AB) = det A × det B = 0.",
+    "B": "Quem marca apenas I usa o produto notável como se matrizes fossem números. Com matrizes, (A + B)^2 = A^2 + AB + BA + B^2, e AB + BA só vira 2AB se AB = BA; com A = diag(1, 2, 3) e B = [[0, 1, 0], [−1, 0, 0], [0, 0, 0]], AB tem −2 na linha 2, coluna 1, e BA tem −1. E a IV, que é verdadeira, ficou de fora.",
+    "C": "Quem marca apenas III supõe que duas antissimétricas sempre comutam. B1 = [[0, 1, 0], [−1, 0, 0], [0, 0, 0]] e B2 = [[0, 0, 1], [0, 0, 0], [−1, 0, 0]] são antissimétricas, mas B1B2 tem −1 na linha 2, coluna 3, e B2B1 tem 0 ali. E a IV, que é verdadeira, ficou de fora.",
+    "E": "Quem marca II e IV acerta a IV, mas supõe que duas simétricas sempre comutam. A = diag(1, 2, 3) e S = [[0, 1, 0], [1, 0, 0], [0, 0, 0]] são simétricas, mas AS tem 1 na linha 1, coluna 2, e SA tem 2 ali: a II é falsa."
    },
-   "armadilha": "Aplicar o produto notável (A + B)^2 = A^2 + 2AB + B^2 como se matrizes comutassem.",
+   "armadilha": "Aplicar o produto notável (A + B)^2 = A^2 + 2AB + B^2 como se matrizes comutassem e marcar a I, alternativa B; com matrizes, AB e BA podem ser diferentes.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações valem para A simétrica e B antissimétrica de ordem ímpar.",
@@ -458,23 +461,23 @@
   ],
   "quadro": [
    {
-    "linha": "B^T = −B",
-    "nota": "definição de antissimétrica"
+    "linha": "(A + B)^2 = A^2 + AB + BA + B^2",
+    "nota": "só vira 2AB se AB = BA"
    },
    {
-    "linha": "det B = det(B^T) = det(−B)",
-    "nota": "transpor não muda o determinante"
+    "linha": "A × S ≠ S × A",
+    "nota": "II falsa"
    },
    {
-    "linha": "det(−B) = (−1)^n det B = −det B",
-    "nota": "n ímpar"
+    "linha": "B1 × B2 ≠ B2 × B1",
+    "nota": "III falsa"
    },
    {
-    "linha": "det B = −det B → det B = 0",
-    "nota": "número igual ao oposto"
+    "linha": "det B = 0",
+    "nota": "ordem ímpar"
    },
    {
-    "linha": "det(AB) = det A × 0 = 0",
+    "linha": "det(A B) = det A × det B → det A × 0 → 0",
     "nota": "IV verdadeira"
    }
   ],
@@ -488,7 +491,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd6e06d7a": {
   "n": "46",
@@ -649,14 +655,14 @@
    "passos": [
     {
      "faz": "Aplique logaritmo dos dois lados",
-     "conta": "7ˣ = 59⁽ˣ⁻¹⁾ → x · log 7 = (x − 1) · log 59",
+     "conta": "7ˣ = 59^(x − 1) → x × log 7 = (x − 1) × log 59",
      "porque": "O logaritmo de uma potência traz o expoente para a frente; assim o x sai do expoente.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole x",
-     "conta": "x · log 7 = x · log 59 − log 59 → x · (log 59 − log 7) = log 59 → x = (log 59)/(log 59 − log 7)",
-     "porque": "Os termos com x vão para um lado; o x · log 7 passa subtraindo e o log 59 passa somando.",
+     "conta": "x × log 7 = x × log 59 − log 59 → x × (log 59 − log 7) = log 59 → x = (log 59)/(log 59 − log 7)",
+     "porque": "Os termos com x vão para um lado; o x × log 7 passa subtraindo e o log 59 passa somando.",
      "tipo": "calcular"
     },
     {
@@ -667,26 +673,25 @@
     },
     {
      "faz": "Teste os extremos da alternativa C",
-     "conta": "x > 4/3 ⇔ t > 1/4 ⇔ 7⁴ > 59: 2401 > 59 | x ≤ 5/2 ⇔ t ≤ 3/5 ⇔ 7⁵ ≤ 59³: 16807 ≤ 205379",
-     "porque": "x = 1/(1 − t) cresce com t. Então x > 4/3 equivale a 1 − t < 3/4, e x ≤ 5/2 equivale a 1 − t ≥ 2/5. Multiplicando por log 59, cada uma vira potência contra potência.",
+     "conta": "7⁴ = 2401 > 59 | 7⁵ = 16807 < 59³ = 205379",
+     "porque": "x = 1/(1 − t) cresce com t. x > 4/3 pede 1 − t < 3/4, isto é, t > 1/4: 4 × log 7 > log 59, ou log(7⁴) > log 59, ou 7⁴ > 59. x ≤ 5/2 pede 1 − t ≥ 2/5, isto é, t ≤ 3/5: 5 × log 7 ≤ 3 × log 59, ou 7⁵ ≤ 59³. Com base maior que 1, o log maior vem do número maior.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue ao intervalo",
-     "conta": "4/3 < x ≤ 5/2 → alternativa C",
-     "porque": "As duas comparações são verdadeiras, então a raiz está no intervalo da C.",
+     "porque": "As duas comparações são verdadeiras: 4/3 < x ≤ 5/2, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a solução pertence ao intervalo (4/3, 5/2].",
    "checagem": "Teste o sinal de 7ˣ − 59⁽ˣ⁻¹⁾ em dois pontos. Em x = 4/3, eleve ao cubo: 7⁴ = 2401 contra 59¹ = 59, o lado esquerdo ganha. Em x = 2: 7² = 49 contra 59, o direito ganha. A troca acontece entre 4/3 e 2, dentro de C. Com log 7 ≈ 0,845 e log 59 ≈ 1,771, x ≈ 1,91.",
    "erradas": {
-    "A": "(0, 2/5] não confere: x = 1/(1 − t) com 0 < t < 1 é sempre maior que 1.",
-    "B": "(2/5, 4/3] não confere: exigiria x ≤ 4/3, isto é, 7⁴ ≤ 59, mas 7⁴ = 2401.",
-    "D": "(5/2, 10/3] não confere: exigiria x > 5/2, isto é, 7⁵ > 59³, mas 16807 < 205379.",
-    "E": "(10/3, 4] não confere: exigiria x > 10/3, isto é, 7¹⁰ > 59⁷, mas 7¹⁰ ≈ 2,8 · 10⁸ e 59⁷ ≈ 2,5 · 10¹²."
+    "A": "(0, 2/5] sai de achar que x é menor que 1 porque 7 é menor que 59. Mas x = 1/(1 − t), com 0 < t < 1, é sempre maior que 1.",
+    "B": "(2/5, 4/3] sai de parar em t = (log 7)/(log 59) ≈ 0,48 e tomar t como a resposta. Mas x = 1/(1 − t), e x ≤ 4/3 exigiria 7⁴ ≤ 59, falso: 7⁴ = 2401.",
+    "D": "(5/2, 10/3] não confere: x > 5/2 exigiria 7⁵ > 59³, mas 7⁵ = 16 807 é menor que 59³ = 205 379. O engano mais perto é estimar os logaritmos de cabeça em vez de comparar potências inteiras.",
+    "E": "(10/3, 4] não confere: x > 10/3 exigiria 7¹⁰ > 59⁷, mas 7¹⁰ ≈ 2,8 × 10⁸ e 59⁷ ≈ 2,5 × 10¹². É o mesmo engano de estimativa, ainda maior."
    },
-   "armadilha": "Errar o sinal ao passar os termos com x, ou tentar calcular a raiz com logaritmos de cabeça em vez de comparar potências inteiras.",
+   "armadilha": "Achar que x fica perto de 1 porque 59 é bem maior que 7 e marcar (2/5, 4/3], alternativa B. O teste do extremo 4/3 dá 7⁴ = 2401 > 59, então x passa de 4/3 (x ≈ 1,91).",
    "alerta": "",
    "essencial": {
     "pede": "O intervalo que contém a raiz de 7ˣ = 59⁽ˣ⁻¹⁾.",
@@ -702,28 +707,24 @@
   ],
   "quadro": [
    {
-    "linha": "7ˣ = 59⁽ˣ⁻¹⁾",
-    "nota": "a equação"
-   },
-   {
-    "linha": "x · log 7 = (x − 1) · log 59",
+    "linha": "x × log 7 = (x − 1) × log 59",
     "nota": "logaritmo dos dois lados"
    },
    {
-    "linha": "x · (log 59 − log 7) = log 59",
+    "linha": "x × (log 59 − log 7) = log 59",
     "nota": "termos com x de um lado"
    },
    {
-    "linha": "x = 1/(1 − t), t = (log 7)/(log 59)",
+    "linha": "x = 1/(1 − t), com t = (log 7)/(log 59) e 0 < t < 1",
     "nota": "divide por log 59"
    },
    {
-    "linha": "7⁴ = 2401 > 59 → x > 4/3",
-    "nota": "extremo esquerdo"
+    "linha": "7⁴ = 2401 > 59",
+    "nota": "x > 4/3"
    },
    {
-    "linha": "7⁵ = 16807 ≤ 59³ = 205379 → x ≤ 5/2",
-    "nota": "extremo direito"
+    "linha": "7⁵ = 16807 < 59³ = 205379",
+    "nota": "x ≤ 5/2"
    }
   ],
   "visual": {
@@ -741,7 +742,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P17c82bb3": {
   "n": "45",
@@ -757,9 +761,9 @@
     "texto": "Com um lado e os cossenos de dois ângulos, o triângulo está determinado. Os senos saem de sen² + cos² = 1, o terceiro ângulo sai de C = 180° − A − B, e a lei dos senos dá os outros dois lados. O raio inscrito vem da área: área = r · p, com p o semiperímetro.",
     "formulas": [
      "sen² x + cos² x = 1",
-     "sen C = sen(A + B) = sen A · cos B + cos A · sen B",
+     "sen C = sen(A + B) = sen A × cos B + cos A × sen B",
      "lei dos senos: a/sen A = b/sen B = c/sen C",
-     "área = r · p (p = semiperímetro)"
+     "área = r × p (p = semiperímetro)"
     ],
     "simbolos": [
      [
@@ -784,76 +788,80 @@
    "passos": [
     {
      "faz": "Ache os senos dos ângulos dados",
-     "conta": "cos A = 3/5 → sen A = 4/5 | cos B = 5/13 → sen B = 12/13",
-     "porque": "sen² + cos² = 1, com seno positivo porque ângulo de triângulo fica entre 0° e 180°.",
+     "conta": "sen A = √(1 − 9/25) = 4/5 | sen B = √(1 − 25/169) = 12/13",
+     "porque": "sen² x + cos² x = 1 (sen² x quer dizer (sen x)²), com seno positivo porque ângulo de triângulo fica entre 0° e 180°.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule sen C pelo seno da soma",
-     "conta": "sen C = (4/5)(5/13) + (3/5)(12/13) → sen C = 20/65 + 36/65 = 56/65",
-     "porque": "C = 180° − (A + B), e o seno de um ângulo é igual ao do seu suplemento: sen C = sen(A + B).",
+     "conta": "sen C = (4/5) × (5/13) + (3/5) × (12/13) → sen C = 20/65 + 36/65 → sen C = 56/65",
+     "porque": "C = 180° − (A + B), e um ângulo e seu suplemento têm o mesmo seno: sen C = sen(A + B) = sen A × cos B + cos A × sen B.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a lei dos senos com AB = 14",
-     "conta": "14/(56/65) = 65/4 → a = (65/4)(4/5) = 13 | b = (65/4)(12/13) = 15",
-     "porque": "AB é oposto a C; o quociente 65/4 vale para os três lados.",
+     "conta": "14/(56/65) = 65/4 | a = (65/4) × (4/5) = 13 | b = (65/4) × (12/13) = 15",
+     "porque": "Lei dos senos: em qualquer triângulo, cada lado dividido pelo seno do ângulo oposto dá o mesmo número. AB = 14 é oposto a C, então esse número é 65/4; a = BC é oposto a A e b = AC é oposto a B.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule área e semiperímetro",
-     "conta": "p = (13 + 14 + 15)/2 = 21 → área = √(21 · 8 · 7 · 6) = 84",
-     "porque": "Fórmula de Heron com p − a = 8, p − b = 6 e p − c = 7.",
+     "conta": "p = (13 + 14 + 15)/2 = 21 | área = √(21 × 8 × 7 × 6) = √7056 = 84",
+     "porque": "p é o semiperímetro, metade do perímetro. Fórmula de Heron: área = √(p × (p − a) × (p − b) × (p − c)), com p − a = 8, p − b = 6 e p − c = 7.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o raio inscrito",
-     "conta": "84 = r · 21 → r = 84/21 = 4 → alternativa D",
-     "porque": "A área do triângulo é a soma de três triângulos de altura r com bases nos lados.",
+     "conta": "84 = r × 21 → r = 84/21 → r = 4",
+     "porque": "Ligando o centro da circunferência inscrita aos vértices, o triângulo se divide em três triângulos de altura r, com bases a, b e c: área = r × a/2 + r × b/2 + r × c/2 = r × p. O raio é 4, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — o raio inscrito mede 4",
-   "checagem": "Pela altura relativa a AB: h = AC · sen A = 15 · 4/5 = 12, então área = (14 · 12)/2 = 84, o mesmo valor de Heron. E r = 84/21 = 4.",
+   "checagem": "Pela altura relativa a AB: h = AC × sen A = 15 × 4/5 = 12, então área = (14 × 12)/2 = 84, o mesmo valor de Heron. E r = 84/21 = 4.",
    "erradas": {
     "A": "2 sai de dividir a área pelo perímetro inteiro: 84/42 = 2. A fórmula usa o semiperímetro, 21.",
-    "B": "2√2 não confere: r · p = 2√2 · 21 ≈ 59,4, e a área do triângulo 13-14-15 é 84.",
-    "C": "3 não confere: r · p = 3 · 21 = 63, e a área do triângulo é 84.",
-    "E": "4√2 não confere: r · p = 4√2 · 21 ≈ 118,8, bem acima da área 84."
+    "B": "2√2 não confere: r × p = 2√2 × 21 ≈ 59,4, e a área do triângulo 13-14-15 é 84.",
+    "C": "3 não confere: r × p = 3 × 21 = 63, e a área do triângulo é 84.",
+    "E": "4√2 não confere: r × p = 4√2 × 21 ≈ 118,8, bem acima da área 84."
    },
-   "armadilha": "Área = r · p usa o semiperímetro; com o perímetro inteiro o raio sai pela metade, e 2 está nas alternativas.",
+   "armadilha": "Dividir a área pelo perímetro inteiro: 84/42 = 2, alternativa A. A fórmula área = r × p usa o semiperímetro, p = 21, e r = 84/21 = 4.",
    "alerta": "",
    "essencial": {
     "pede": "O raio da circunferência inscrita num triângulo com AB = 14, cos A = 3/5 e cos B = 5/13.",
-    "chave": "Senos 4/5 e 12/13, sen C = 56/65, lados 13, 14 e 15; área 84 = r · 21.",
+    "chave": "Senos 4/5 e 12/13, sen C = 56/65, lados 13, 14 e 15. Área 84 = r × 21.",
     "cuidado": "Use sen C = sen(A + B) e divida a área pelo semiperímetro, não pelo perímetro."
    }
   },
   "caminhos": [
    {
     "nome": "altura sobre AB",
-    "ideia": "Com h a altura de C, AH = h · 3/4 e HB = h · 5/12 somam 14h/12 = 14, logo h = 12, AC = 15, BC = 13 e r = 84/21 = 4."
+    "ideia": "Com h a altura de C, AH = h × 3/4 e HB = h × 5/12 somam 14h/12 = 14, logo h = 12, AC = 15, BC = 13 e r = 84/21 = 4."
    }
   ],
   "quadro": [
    {
-    "linha": "sen A = 4/5 | sen B = 12/13",
+    "linha": "sen B = √(1 − 25/169) = 12/13",
     "nota": "sen² + cos² = 1"
    },
    {
-    "linha": "sen C = 20/65 + 36/65 = 56/65",
+    "linha": "sen C = (4/5) × (5/13) + (3/5) × (12/13) → sen C = 20/65 + 36/65 → sen C = 56/65",
     "nota": "seno da soma"
    },
    {
-    "linha": "2R = 14/(56/65) = 65/4",
+    "linha": "14/(56/65) = 65/4",
     "nota": "lei dos senos com AB"
    },
    {
-    "linha": "a = 13 | b = 15",
-    "nota": "lados opostos a A e B"
+    "linha": "b = (65/4) × (12/13) = 15",
+    "nota": "lados BC e AC"
    },
    {
-    "linha": "84 = r · 21 → r = 4",
+    "linha": "área = √(21 × 8 × 7 × 6) = √7056 = 84",
+    "nota": "fórmula de Heron"
+   },
+   {
+    "linha": "84 = r × 21 → r = 84/21 → r = 4",
     "nota": "área dividida pelo semiperímetro"
    }
   ],
@@ -867,7 +875,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7c99fa0e": {
   "n": "51",
@@ -912,44 +923,44 @@
    "passos": [
     {
      "faz": "Compare 30° com o ângulo mínimo",
-     "conta": "ângulo(r, α) = 45° → ângulo(r, s) ≥ 45° → 30° < 45°: impossível",
-     "porque": "45° já é o menor ângulo entre r e as retas de α; nenhuma reta do plano faz 30° com r. I é falsa.",
+     "conta": "ângulo(r, α) = 45° | ângulo(r, s) ≥ 45° para toda s em α | 30° < 45°",
+     "porque": "O ângulo entre uma reta e um plano é, por definição, o ângulo entre r e a sua projeção (sombra) em α, e é o menor ângulo que r faz com as retas de α; com as outras, o ângulo fica entre 45° e 90°. Nenhuma reta de α faz 30° com r: a I é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Derrube a II com retas paralelas",
-     "conta": "s ∥ t em α e r ⊥ s → r pode estar contida em α",
-     "porque": "Se s e t são paralelas, uma reta de α perpendicular às duas não é perpendicular a α. A regra exige s e t concorrentes. II é falsa.",
+     "conta": "s ∥ t em α | r em α, r ⊥ s e r ⊥ t | r não é ⊥ α",
+     "porque": "∥ quer dizer paralela e ⊥ perpendicular; r ⊥ α exige r perpendicular a todas as retas de α que passam pelo pé de r. Se s e t são paralelas, uma reta de α perpendicular às duas está dentro de α e não é perpendicular a α. A regra exige s e t concorrentes (que se cortam). A II é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conte os pontos equidistantes na III",
-     "conta": "incentro I → reta por I perpendicular ao plano: infinitos pontos",
-     "porque": "Todo ponto da perpendicular ao plano pelo incentro está à mesma distância das três retas; no próprio plano ainda há os três ex-incentros. Não é único. III é falsa.",
+     "conta": "incentro O: distância ρ às 3 retas | ponto a altura h sobre O: distância √(h² + ρ²) às 3 retas",
+     "porque": "O incentro O (centro da circunferência que toca os três lados por dentro) fica à mesma distância ρ das três retas. Um ponto a uma altura h acima de O forma com O e cada reta um triângulo retângulo de catetos h e ρ: pelo teorema de Pitágoras, fica a √(h² + ρ²) das três. São infinitos pontos, não um único: a III é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ponha P e Q do mesmo lado na IV",
-     "conta": "P e Q a 3 do plano, mesmo lado → ponto médio a 3 do plano → fora de α",
-     "porque": "A afirmação só vale se P e Q estiverem em lados opostos. IV é falsa.",
+     "conta": "P e Q do mesmo lado, a 3 do plano | distância do ponto médio = (3 + 3)/2 = 3 | 3 ≠ 0: ponto médio fora de α",
+     "porque": "Com P e Q do mesmo lado, a distância do ponto médio ao plano é a média das distâncias de P e Q. A afirmação só vale com P e Q em lados opostos. A IV é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue o resultado à letra",
-     "conta": "I, II, III e IV falsas → nenhuma",
-     "porque": "Cada afirmação tem um contraexemplo.",
+     "conta": "I falsa | II falsa | III falsa | IV falsa",
+     "porque": "Cada afirmação tem um contraexemplo: alternativa A, nenhuma.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — nenhuma das afirmações é verdadeira.",
    "checagem": "Confira a I com vetores: r com direção (1, 0, 1) faz 45° com o plano z = 0; uma reta do plano com direção (cos θ, sen θ, 0) forma com r ângulo de cosseno |cos θ|/√2 ≤ 1/√2, isto é, ângulo de 45° a 90°. Nunca 30°.",
    "erradas": {
-    "B": "B aceita a I e a II; a I pede 30°, menor que o ângulo mínimo de 45°, e a II falha com s e t paralelas.",
-    "C": "C aceita a I e a III; a III falha porque toda a perpendicular ao plano pelo incentro é equidistante das três retas.",
-    "D": "D aceita a III e a IV; a IV falha com P e Q do mesmo lado do plano, que dá ponto médio fora de α.",
-    "E": "E aceita II, III e IV, as três com contraexemplo: retas paralelas, a perpendicular pelo incentro e pontos do mesmo lado."
+    "B": "Quem marca esta acha que r pode fazer qualquer ângulo com as retas de α e lembra a regra da perpendicular sem a condição de as retas se cortarem. Mas 45° já é o menor ângulo entre r e as retas de α, então 30° é impossível (a I é falsa), e a II falha com s e t paralelas.",
+    "C": "Quem marca esta pensa, na III, só no incentro do triângulo, equidistante dos três lados. No espaço, todo ponto da perpendicular ao plano pelo incentro também é equidistante das três retas: são infinitos pontos. E a I é falsa porque 30° é menor que o ângulo mínimo de 45°.",
+    "D": "Quem marca esta pensa no incentro na III e em P e Q de lados opostos de α na IV. Mas, com P e Q do mesmo lado, a 3 do plano, o ponto médio também fica a 3 do plano, fora de α; e na III há infinitos pontos equidistantes, na perpendicular ao plano pelo incentro.",
+    "E": "Quem marca esta aceita três regras de livro sem a condição que as faz valer: a II exige s e t concorrentes, a III esquece os pontos fora do plano do triângulo e a IV só vale com P e Q em lados opostos. Contraexemplos: s e t paralelas, a perpendicular pelo incentro e P e Q do mesmo lado."
    },
-   "armadilha": "A II e a III parecem regras de livro, mas a II esquece que s e t precisam ser concorrentes e a III esquece que o espaço tem pontos fora do plano do triângulo.",
+   "armadilha": "Aceitar a II, a III e a IV como regras de livro e marcar a alternativa E: a II esquece que s e t precisam ser concorrentes, a III esquece os pontos fora do plano do triângulo e a IV esquece P e Q do mesmo lado.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das quatro afirmações de geometria de posição são verdadeiras.",
@@ -965,24 +976,24 @@
   ],
   "quadro": [
    {
-    "linha": "I: ângulo mínimo 45° → 30° impossível",
-    "nota": "falsa"
+    "linha": "ângulo(r, α) = 45° | ângulo(r, s) ≥ 45° para toda s em α | 30° < 45°",
+    "nota": "a I é falsa"
    },
    {
-    "linha": "II: s ∥ t → r pode estar em α",
-    "nota": "falsa: falta serem concorrentes"
+    "linha": "s ∥ t em α | r em α, r ⊥ s e r ⊥ t | r não é ⊥ α",
+    "nota": "a II é falsa: falta serem concorrentes"
    },
    {
-    "linha": "III: perpendicular pelo incentro → infinitos pontos",
-    "nota": "falsa: não é único"
+    "linha": "incentro O: distância ρ às 3 retas | ponto a altura h sobre O: distância √(h² + ρ²) às 3 retas",
+    "nota": "a III é falsa: não é único"
    },
    {
-    "linha": "IV: P, Q do mesmo lado → médio fora de α",
-    "nota": "falsa"
+    "linha": "P e Q do mesmo lado, a 3 do plano | distância do ponto médio = (3 + 3)/2 = 3 | 3 ≠ 0: ponto médio fora de α",
+    "nota": "a IV é falsa"
    },
    {
-    "linha": "nenhuma",
-    "nota": "alternativa A"
+    "linha": "I falsa | II falsa | III falsa | IV falsa",
+    "nota": "nenhuma verdadeira"
    }
   ],
   "visual": null,
@@ -995,7 +1006,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfecae415": {
   "n": "43",
@@ -1037,32 +1051,26 @@
    "passos": [
     {
      "faz": "Ache o raio e o ponto médio",
-     "conta": "r = OQ = 8 − 5 = 3 ; M = ((4 + 8)/2, (2√2 + 0)/2) = (6, √2)",
-     "porque": "P também está a 3 de O: (4 − 5)² + (2√2)² = 1 + 8 = 9. O ponto médio M fixa a mediatriz.",
+     "conta": "r = OQ = 8 − 5 = 3 | M = ((4 + 8)/2, (2√2 + 0)/2) = (6, √2)",
+     "porque": "P também está a 3 de O: (4 − 5)² + (2√2)² = 1 + 8 = 9. M é o ponto médio da base PQ.",
      "tipo": "calcular"
     },
     {
      "faz": "Meça OM e a base PQ",
-     "conta": "OM = √(1² + (√2)²) = √3 ; PQ = √(4² + (2√2)²) = √24 = 2√6",
-     "porque": "OM é a distância do centro à corda; PQ é a base do triângulo.",
+     "conta": "OM = √(1² + (√2)²) = √3 | PQ = √(4² + (2√2)²) = √24 = 2√6",
+     "porque": "Distância entre pontos: raiz da soma dos quadrados das diferenças de x e de y. OM é a distância do centro à corda; PQ é a base do triângulo.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o R do 1º quadrante",
-     "conta": "R = O ± 3 · (1, √2)/√3 → (5 + √3, √6) ou (5 − √3, −√6)",
-     "porque": "Andando de O na direção de M, sobe-se; o outro ponto tem y = −√6, no 4º quadrante. Fica R = (5 + √3, √6), do mesmo lado de M.",
+     "conta": "R = (5 ± √3 × 1, 0 ± √3 × √2) → (5 + √3, √6) ou (5 − √3, −√6)",
+     "porque": "Isósceles de base PQ: PR = QR, então R está na mediatriz de PQ (a perpendicular a PQ pelo ponto médio M). A mediatriz de uma corda passa pelo centro, então R está na reta OM, a 3 de O. De O a M anda-se (1, √2), de comprimento √3; para andar 3, multiplica-se por √3. O ponto com y = −√6 está no 4º quadrante: fica R = (5 + √3, √6), do lado de M.",
      "tipo": "eliminar"
     },
     {
      "faz": "Calcule altura e área",
-     "conta": "altura = RM = 3 − √3 → área = (2√6 · (3 − √3))/2 = √6(3 − √3)",
-     "porque": "R e M estão do mesmo lado de O na mesma reta, então RM = OR − OM = 3 − √3.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "√6(3 − √3) → alternativa E",
-     "porque": "É a área do triângulo com o vértice R no 1º quadrante.",
+     "conta": "altura = RM = 3 − √3 | área = (2√6 × (3 − √3))/2 = √6(3 − √3)",
+     "porque": "R e M estão do mesmo lado de O na reta OM, perpendicular a PQ: a altura é RM = OR − OM = 3 − √3. Área do triângulo = base × altura/2. Alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1074,7 +1082,7 @@
     "C": "C não confere: com base 2√6, a altura seria √3(3 − √3)/√6 ≈ 0,90, e não 3 − √3 ≈ 1,27.",
     "D": "D sai de usar o outro ponto da mediatriz, (5 − √3, −√6), que está no 4º quadrante: altura 3 + √3 e área √6(3 + √3)."
    },
-   "armadilha": "Há dois pontos da mediatriz sobre a circunferência; só o que está no 1º quadrante, do lado de M, vale, com altura 3 − √3.",
+   "armadilha": "Há dois pontos da mediatriz sobre a circunferência. O do 4º quadrante, (5 − √3, −√6), dá altura 3 + √3 e área √6(3 + √3), alternativa D. Só vale o do 1º quadrante, do lado de M, com altura 3 − √3.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo isósceles PQR com R no 1º quadrante.",
@@ -1090,20 +1098,16 @@
   ],
   "quadro": [
    {
-    "linha": "r = 3 ; M = (6, √2)",
+    "linha": "r = OQ = 8 − 5 = 3 | M = ((4 + 8)/2, (2√2 + 0)/2) = (6, √2)",
     "nota": "raio e ponto médio"
    },
    {
-    "linha": "OM = √3 ; PQ = 2√6",
+    "linha": "OM = √(1² + (√2)²) = √3 | PQ = √(4² + (2√2)²) = √24 = 2√6",
     "nota": "distâncias"
    },
    {
-    "linha": "RM = 3 − √3",
+    "linha": "altura = RM = 3 − √3 | área = (2√6 × (3 − √3))/2 = √6(3 − √3)",
     "nota": "R do lado de M"
-   },
-   {
-    "linha": "(2√6 · (3 − √3))/2 = √6(3 − √3)",
-    "nota": "área"
    }
   ],
   "visual": null,
@@ -1116,7 +1120,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd4d9e0ab": {
   "n": "44",
@@ -1154,31 +1161,31 @@
     {
      "faz": "Complete quadrados",
      "conta": "9(x + 2)² − 36 + 4(y + 3)² − 36 + 36 = 0 → 9(x + 2)² + 4(y + 3)² = 36",
-     "porque": "9x² + 36x vira 9(x + 2)² − 36, e 4y² + 24y vira 4(y + 3)² − 36.",
+     "porque": "9x² + 36x = 9(x² + 4x) = 9[(x + 2)² − 4] = 9(x + 2)² − 36; do mesmo jeito 4y² + 24y = 4[(y + 3)² − 9] = 4(y + 3)² − 36.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida por 36",
      "conta": "9(x + 2)² + 4(y + 3)² = 36 → (x + 2)²/4 + (y + 3)²/9 = 1",
-     "porque": "Agora se lê: centro (−2, −3), semieixo 2 em x e 3 em y.",
+     "porque": "Essa curva é uma elipse (um oval) de centro (−2, −3). Semieixo é a distância do centro até a borda numa direção: √4 = 2 em x e √9 = 3 em y.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o retângulo envolvente",
-     "conta": "x de −2 − 2 a −2 + 2 → [−4, 0] ; y de −3 − 3 a −3 + 3 → [−6, 0]",
-     "porque": "O retângulo de lados paralelos aos eixos encosta na elipse nos quatro extremos; o vértice (0, 0) confirma que é ele.",
+     "conta": "−2 − 2 = −4 | −2 + 2 = 0 | −3 − 3 = −6 | −3 + 3 = 0",
+     "porque": "O retângulo circunscrito (por fora, de lados paralelos aos eixos) encosta na elipse nos quatro extremos: x vai de −4 a 0 e y de −6 a 0. O vértice (0, 0) confirma que é ele.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o raio",
      "conta": "raio² = 2² + 3² → raio² = 13",
-     "porque": "O centro do retângulo é o centro da elipse, e o raio vai até um vértice, como (0, 0): (0 + 2)² + (0 + 3)² = 13.",
+     "porque": "O centro do retângulo é o centro da elipse, (−2, −3), e a circunferência que passa pelos quatro vértices tem esse centro. O raio vai até um vértice, como (0, 0): (0 + 2)² + (0 + 3)² = 13.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "(x + 2)² + (y + 3)² = 13 → alternativa D",
-     "porque": "Centro (−2, −3) e raio² 13.",
+     "conta": "(x + 2)² + (y + 3)² = 13",
+     "porque": "Circunferência de centro (a, b) e raio r: (x − a)² + (y − b)² = r². Centro (−2, −3) e raio² 13: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1190,7 +1197,7 @@
     "C": "C sai de errar o sinal ao completar quadrados: centro (2, 3). Ela passa por (0, 0), mas não pelo vértice (−4, −6): 36 + 81 ≠ 13.",
     "E": "E sai de trocar x com y no centro: (−3, −2). Passa por (0, 0), mas não por (−4, −6): 1 + 16 = 17 ≠ 13."
    },
-   "armadilha": "Completar quadrados dá (x + 2)², que corresponde ao centro em x = −2; trocar o sinal ou as coordenadas leva a circunferências que até passam por (0, 0).",
+   "armadilha": "Errar o sinal dá centro (2, 3), a alternativa C, e trocar as coordenadas dá (−3, −2), a alternativa E; as duas passam por (0, 0), então testar só esse vértice não basta: teste também (−4, −6).",
    "alerta": "",
    "essencial": {
     "pede": "A circunferência que passa pelos vértices do retângulo que envolve a elipse.",
@@ -1232,7 +1239,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5cdfcc31": {
   "n": "52",
@@ -1247,10 +1257,10 @@
    "antes": {
     "texto": "Dois vértices pertencem a uma mesma aresta exatamente quando são as duas pontas de uma aresta. Então os casos favoráveis são as arestas e os casos possíveis são os pares de vértices sem ordem. O trabalho real é contar arestas e vértices a partir das 12 faces pentagonais, lembrando que cada aresta é compartilhada por 2 faces e cada vértice por 3.",
     "formulas": [
-     "arestas = (faces · lados por face)/2",
-     "vértices = (faces · vértices por face)/3 (3 faces em cada vértice)",
+     "arestas = (faces × lados por face)/2",
+     "vértices = (faces × vértices por face)/3 (3 faces em cada vértice)",
      "probabilidade = (casos favoráveis)/(casos possíveis)",
-     "pares sem ordem: C(n, 2) = (n · (n − 1))/2"
+     "pares sem ordem: C(n, 2) = (n × (n − 1))/2"
     ],
     "simbolos": [
      [
@@ -1271,43 +1281,43 @@
    "passos": [
     {
      "faz": "Conte as arestas pelas faces",
-     "conta": "A = (12 · 5)/2 → A = 30",
-     "porque": "Cada pentágono tem 5 lados, mas cada aresta é lado de duas faces vizinhas, então a soma 60 conta cada aresta duas vezes.",
+     "conta": "A = (12 × 5)/2 → A = 30",
+     "porque": "O dodecaedro tem 12 faces, todas pentágonos (5 lados); cada lado de face é uma aresta, o segmento onde duas faces se encontram. Cada aresta é lado de duas faces vizinhas, então a soma 60 conta cada aresta duas vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os vértices pelas faces",
-     "conta": "V = (12 · 5)/3 → V = 20",
-     "porque": "No dodecaedro regular, 3 pentágonos se encontram em cada vértice. Euler confirma: V − A + F = 20 − 30 + 12 = 2.",
+     "conta": "V = (12 × 5)/3 → V = 20",
+     "porque": "Cada pentágono tem 5 vértices (pontas), e no dodecaedro regular 3 pentágonos se encontram em cada vértice, então 60 conta cada vértice três vezes. A relação de Euler, V − A + F = 2, confirma: 20 − 30 + 12 = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os pares de vértices",
-     "conta": "C(20, 2) = (20 · 19)/2 → 190",
-     "porque": "A escolha é de 2 vértices distintos e a ordem não importa.",
+     "conta": "C(20, 2) = (20 × 19)/2 → 190",
+     "porque": "C(20, 2) é o número de pares de 2 vértices distintos sem ordem: 20 × 19 pares em ordem, divididos por 2 porque cada par aparece duas vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
-     "conta": "30/190 → 3/19 → alternativa B",
-     "porque": "Cada aresta corresponde a um único par de vértices vizinhos. Dividindo numerador e denominador por 10, sai 3/19.",
+     "conta": "30/190 → 3/19",
+     "porque": "Dois vértices estão na mesma aresta quando são as duas pontas dela, então cada aresta é um par favorável. Probabilidade é casos favoráveis sobre casos possíveis; dividindo numerador e denominador por 10, sai 3/19: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3/19",
    "checagem": "Olhe de um vértice só: escolhido o primeiro, sobram 19 para o segundo, e só 3 deles são vizinhos (3 arestas saem de cada vértice). A chance é 3/19, a mesma.",
    "erradas": {
-    "A": "15/100 sai de contar os pares como 20²/2 = 200, sem tirar o vértice repetido: 30/200 = 15/100. O certo é (20 · 19)/2 = 190.",
-    "C": "15/190 sai de dividir as 30 arestas pelos pares com ordem, 20 · 19 = 380: 30/380 = 15/190. Ou se conta ordem em cima e embaixo, ou em nenhum.",
-    "D": "5/12 não confere: 5/12 de 190 pares dá 79,17, que não é número inteiro de pares favoráveis.",
-    "E": "2/5 não confere: 2/5 de 190 pares são 76 pares, mas o dodecaedro tem só 30 arestas."
+    "A": "15/100 sai de contar os pares como 20²/2 = 200, sem tirar o vértice repetido: 30/200 = 15/100. O certo é (20 × 19)/2 = 190.",
+    "C": "15/190 sai de dividir as 30 arestas pelos pares com ordem, 20 × 19 = 380: 30/380 = 15/190. Ou se conta ordem em cima e embaixo, ou em nenhum.",
+    "D": "5/12 não confere: nenhuma contagem de arestas e pares chega a esse valor; os enganos comuns na contagem dos pares dão valores menores que 3/19 (alternativas A e C). Teste: 5/12 de 190 pares dá 79,17, que nem é um número inteiro de pares favoráveis.",
+    "E": "2/5 não confere: nenhuma contagem de arestas e pares chega a esse valor; os enganos comuns na contagem dos pares dão valores menores que 3/19 (alternativas A e C). Teste: 2/5 de 190 pares são 76 pares, mas o dodecaedro tem só 30 arestas."
    },
-   "armadilha": "Na contagem pelas faces, cada aresta aparece duas vezes e cada vértice três: sem dividir, os números de arestas e vértices saem errados.",
+   "armadilha": "Os pares de vértices não têm ordem: quem conta 20 × 19 = 380 pares chega a 30/380 = 15/190, alternativa C; quem faz 20²/2 = 200 chega a 30/200 = 15/100, alternativa A. O certo é (20 × 19)/2 = 190.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de dois vértices sorteados do dodecaedro serem as pontas de uma aresta.",
     "chave": "30 arestas sobre C(20, 2) = 190 pares: 30/190 = 3/19.",
-    "cuidado": "Divida 12 · 5 por 2 para arestas e por 3 para vértices, e conte os pares sem ordem."
+    "cuidado": "Divida 12 × 5 por 2 para arestas e por 3 para vértices, e conte os pares sem ordem."
    }
   },
   "caminhos": [
@@ -1318,20 +1328,20 @@
   ],
   "quadro": [
    {
-    "linha": "A = (12 · 5)/2 = 30",
+    "linha": "A = (12 × 5)/2 → A = 30",
     "nota": "cada aresta em 2 faces"
    },
    {
-    "linha": "V = (12 · 5)/3 = 20",
+    "linha": "V = (12 × 5)/3 → V = 20",
     "nota": "cada vértice em 3 faces"
    },
    {
-    "linha": "C(20, 2) = (20 · 19)/2 = 190",
+    "linha": "C(20, 2) = (20 × 19)/2 → 190",
     "nota": "pares de vértices"
    },
    {
-    "linha": "30/190 = 3/19",
-    "nota": "simplifica por 10: alternativa B"
+    "linha": "30/190 → 3/19",
+    "nota": "simplifica por 10"
    }
   ],
   "visual": null,
@@ -1344,7 +1354,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P363f15d5": {
   "n": "49",
@@ -1382,25 +1395,25 @@
     {
      "faz": "Escreva os lados pelo termo do meio",
      "conta": "(a − r) + a + (a + r) = 87 → 3a = 87 → a = 29",
-     "porque": "O − r e o + r se cancelam na soma, então o lado do meio é fixo: 29.",
+     "porque": "Perímetro é a soma dos três lados. Lados em PA de razão r escrevem-se a − r, a e a + r; na soma, o − r e o + r se cancelam, e o lado do meio fica fixo: 29.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a desigualdade triangular",
      "conta": "29 + r < (29 − r) + 29 → 2r < 29 → r < 14,5",
-     "porque": "Só o maior lado, 29 + r, pode falhar o teste; os outros dois casos valem sempre com r > 0.",
+     "porque": "Desigualdade triangular: em todo triângulo, cada lado é menor que a soma dos outros dois. Só o maior lado, 29 + r, pode falhar esse teste; os outros dois casos valem sempre com r > 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Liste as razões possíveis",
-     "conta": "r inteiro, 0 < r < 14,5 → r = 1, 2, ..., 14",
+     "conta": "0 < r < 14,5 → r = 1, 2, …, 14",
      "porque": "A razão não pode ser nula e precisa ser inteira; com r < 14,5, o menor lado 29 − r também fica positivo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte e marque",
-     "conta": "14 valores de r → 14 triângulos → alternativa B",
-     "porque": "Cada r gera lados diferentes, então são 14 triângulos não congruentes.",
+     "conta": "",
+     "porque": "De 1 a 14 são 14 valores de r, e cada r gera lados diferentes: 14 triângulos não congruentes (que não têm os mesmos três lados), alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1412,7 +1425,7 @@
     "D": "18 não confere: precisaria de r até 18, e já r = 15 falha a desigualdade triangular.",
     "E": "20 não confere: precisaria de r até 20; com r = 20, os lados 9, 29, 49 têm 9 + 29 = 38 < 49."
    },
-   "armadilha": "O limite de r vem da desigualdade triangular (r < 14,5), não só de o menor lado ser positivo.",
+   "armadilha": "Contar também r = 15 (lados 14, 29 e 44) erra a ponta da contagem: 14 + 29 = 43 é menor que 44 e esses lados não fecham. A última razão é r = 14 (15 + 29 = 44 > 43): 14 triângulos, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos triângulos de perímetro 87 têm lados inteiros em PA de razão não nula.",
@@ -1428,20 +1441,20 @@
   ],
   "quadro": [
    {
-    "linha": "3a = 87 → a = 29",
+    "linha": "a = 29",
     "nota": "lado do meio"
    },
    {
-    "linha": "29 + r < 58 − r → 2r < 29",
+    "linha": "2r < 29",
     "nota": "desigualdade triangular"
    },
    {
-    "linha": "r < 14,5 → r = 1, ..., 14",
-    "nota": "razões inteiras positivas"
+    "linha": "r < 14,5",
+    "nota": "razão máxima"
    },
    {
-    "linha": "14 triângulos",
-    "nota": "alternativa B"
+    "linha": "r = 1, 2, …, 14",
+    "nota": "14 razões, 14 triângulos"
    }
   ],
   "visual": null,
@@ -1454,7 +1467,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5303d68f": {
   "n": "48",
@@ -1492,44 +1508,44 @@
    "passos": [
     {
      "faz": "Subtraia as duas igualdades",
-     "conta": "A(2 3; 4 5) − A(1 2; 3 4) = A(1 1; 1 1) → (x − 1   3 − x; 1   1)",
-     "porque": "A matriz (1 1; 1 1) tem colunas iguais, então A vezes ela também tem colunas iguais.",
+     "conta": "A × [[2, 3], [4, 5]] − A × [[1, 2], [3, 4]] = [[x, 3], [y + 1, 1]] − [[1, x], [y, 0]] → A × [[1, 1], [1, 1]] = [[x − 1, 3 − x], [1, 1]]",
+     "porque": "O enunciado dá A × [[1, 2], [3, 4]] = [[1, x], [y, 0]] e A × [[2, 3], [4, 5]] = [[x, 3], [y + 1, 1]]. Subtraindo, A fica em evidência e sobra [[1, 1], [1, 1]], de colunas iguais; então o resultado também tem colunas iguais.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale as colunas e ache x",
-     "conta": "x − 1 = 3 − x → 2x = 4 → x = 2 ; e A · (1, 1) = (1, 1)",
-     "porque": "As duas colunas do resultado são A · (1, 1); a segunda linha já mostra que essa coluna é (1, 1).",
+     "conta": "x − 1 = 3 − x → 2x = 4 → x = 2 | A × (1, 1) = (1, 1)",
+     "porque": "As duas colunas do resultado são A × (1, 1); a segunda linha já mostra que essa coluna é (1, 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a primeira linha de A",
      "conta": "a + b = 1 e a + 3b = 1 → 2b = 0 → b = 0, a = 1",
-     "porque": "A 1ª coluna de A(1 2; 3 4) é A · (1, 3), cujo número de cima é 1. Junte com a + b = 1.",
+     "porque": "Escreva A = [[a, b], [c, d]]. A × (1, 1) = (a + b, c + d) = (1, 1). A 1ª coluna de A × [[1, 2], [3, 4]] é A × (1, 3), cujo número de cima é a + 3b = 1. Junte com a + b = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a segunda linha de A",
      "conta": "c + d = 1 e 2c + 4d = 0 → c = −2d → −d = 1 → d = −1, c = 2",
-     "porque": "A 2ª coluna de A(1 2; 3 4) é A · (2, 4) = (x, 0); o 0 de baixo dá 2c + 4d = 0.",
+     "porque": "A 2ª coluna de A × [[1, 2], [3, 4]] é A × (2, 4) = (x, 0); o 0 de baixo dá 2c + 4d = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Some a diagonal",
-     "conta": "tr(A) = a + d = 1 + (−1) = 0 → alternativa A",
-     "porque": "O traço é só a + d; os elementos fora da diagonal não entram.",
+     "conta": "tr(A) = a + d = 1 + (−1) = 0",
+     "porque": "O traço, tr(A), é a soma da diagonal principal, a + d; os elementos fora da diagonal não entram. Traço 0: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — o traço de A é 0",
    "checagem": "Com A = (1 0; 2 −1): A(1 2; 3 4) = (1 2; −1 0), que é (1 x; y 0) com x = 2 e y = −1; e A(2 3; 4 5) = (2 3; 0 1), que é (x 3; y + 1 1) com x = 2 e y + 1 = 0. Fecha.",
    "erradas": {
-    "B": "B sai de somar a diagonal do produto A(1 2; 3 4) = (1 2; −1 0), que dá 1 + 0 = 1, e não a diagonal de A.",
-    "C": "C sai de parar em x = 2 e dar x como resposta; o pedido é o traço de A, a + d = 1 − 1 = 0.",
-    "D": "D sai de somar a diagonal do produto A(2 3; 4 5) = (2 3; 0 1), que dá 2 + 1 = 3, e não a diagonal de A.",
-    "E": "E não confere: com A = (1 0; 2 −1), a diagonal é 1 e −1; nenhuma conta com esses dois números dá 4."
+    "B": "1 sai de somar a diagonal do produto A × [[1, 2], [3, 4]] = [[1, 2], [−1, 0]]: 1 + 0 = 1. O traço pedido é o da própria matriz A.",
+    "C": "2 é o valor de x, achado no meio da conta; o pedido é o traço da matriz A, a + d = 1 + (−1) = 0.",
+    "D": "3 sai de somar a diagonal do produto A × [[2, 3], [4, 5]] = [[2, 3], [0, 1]]: 2 + 1 = 3, e não a diagonal da matriz A.",
+    "E": "4 sai de somar as diagonais dos dois produtos dados: (1 + 0) + (2 + 1) = 4. O traço pedido é o da matriz A = [[1, 0], [2, −1]]: 1 + (−1) = 0."
    },
-   "armadilha": "Somar a diagonal de um dos produtos dados (1 ou 3) em vez da diagonal da própria matriz A.",
+   "armadilha": "Somar a diagonal do produto A × [[2, 3], [4, 5]] = [[2, 3], [0, 1]] e marcar 3, a alternativa D, em vez da diagonal da própria matriz A.",
    "alerta": "",
    "essencial": {
     "pede": "O traço da matriz A.",
@@ -1545,24 +1561,24 @@
   ],
   "quadro": [
    {
-    "linha": "A(1 1; 1 1) = (x − 1   3 − x; 1   1)",
+    "linha": "A × [[2, 3], [4, 5]] − A × [[1, 2], [3, 4]] = [[x, 3], [y + 1, 1]] − [[1, x], [y, 0]] → A × [[1, 1], [1, 1]] = [[x − 1, 3 − x], [1, 1]]",
     "nota": "subtrair as igualdades"
    },
    {
-    "linha": "x − 1 = 3 − x → x = 2",
+    "linha": "x − 1 = 3 − x → 2x = 4 → x = 2",
     "nota": "colunas iguais"
    },
    {
-    "linha": "a + b = 1, a + 3b = 1 → a = 1, b = 0",
+    "linha": "a + b = 1 e a + 3b = 1 → 2b = 0 → b = 0, a = 1",
     "nota": "1ª linha de A"
    },
    {
-    "linha": "c + d = 1, 2c + 4d = 0 → c = 2, d = −1",
+    "linha": "c + d = 1 e 2c + 4d = 0 → c = −2d → −d = 1 → d = −1, c = 2",
     "nota": "2ª linha de A"
    },
    {
-    "linha": "tr(A) = 1 + (−1) = 0",
-    "nota": "alternativa A"
+    "linha": "tr(A) = a + d = 1 + (−1) = 0",
+    "nota": "soma da diagonal de A"
    }
   ],
   "visual": null,
@@ -1575,7 +1591,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4e1e9f6e": {
   "n": "55",
@@ -1600,46 +1619,46 @@
      ],
      [
       "múltiplo de 48",
-      "número da forma 48 · m, com m inteiro"
+      "número da forma 48 × m, com m inteiro"
      ]
     ]
    },
    "pista": "Compare p(51) com p(3): a diferença 51 − 3 tem um papel especial quando os coeficientes são inteiros.",
    "passos": [
     {
-     "faz": "Aplique a propriedade da diferença",
-     "conta": "(51 − 3) divide p(51) − p(3) → 48 divide 391 − p(3)",
-     "porque": "Cada termo c·(51ⁿ − 3ⁿ) é múltiplo de 51 − 3 e c é inteiro, então a soma também é.",
+     "faz": "Use os coeficientes inteiros",
+     "conta": "51 − 3 = 48 | p(51) − p(3) = 391 − p(3)",
+     "porque": "Em p(51) − p(3), o termo sem x se cancela e cada termo c × xⁿ vira c × (51ⁿ − 3ⁿ). Como 51ⁿ − 3ⁿ = (51 − 3) × (51ⁿ⁻¹ + … + 3ⁿ⁻¹) e c é inteiro, cada parcela é múltiplo de 48 (dividida por 48, dá número inteiro). Logo 391 − p(3) é múltiplo de 48.",
      "tipo": "localizar"
     },
     {
      "faz": "Divida 391 por 48",
-     "conta": "391 = 48 · 8 + 7",
-     "porque": "48 · 8 = 384 e 391 − 384 = 7. O resto de 391 na divisão por 48 é 7.",
+     "conta": "391 = 48 × 8 + 7",
+     "porque": "48 × 8 = 384 e 391 − 384 = 7: 391 dividido por 48 dá quociente 8 e resto 7.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache o resto que p(3) precisa ter",
-     "conta": "391 − p(3) = 48m → p(3) = 391 − 48m → p(3) = 7 + 48(8 − m)",
-     "porque": "Tirar um múltiplo de 48 não muda o resto: p(3) também deixa resto 7 na divisão por 48.",
+     "faz": "Ache a forma de p(3)",
+     "conta": "391 − p(3) = 48m → p(3) = 391 − 48m → p(3) = 48 × 8 + 7 − 48m → p(3) = 7 + 48 × (8 − m)",
+     "porque": "m é o número inteiro de vezes que 48 cabe em 391 − p(3). Trocando 391 por 48 × 8 + 7 e juntando os termos com 48, p(3) fica 7 mais um múltiplo de 48.",
      "tipo": "calcular"
     },
     {
-     "faz": "Use a faixa dada",
-     "conta": "0 ≤ p(3) < 12 → p(3) = 7",
-     "porque": "Os números com resto 7 na divisão por 48 são …, −41, 7, 55, …; só o 7 está entre 0 e 12.",
+     "faz": "Use a faixa 0 ≤ p(3) < 12",
+     "conta": "7 + 48 × (−1) = −41 | 7 + 48 × 1 = 55 | 7 + 48 × 0 = 7",
+     "porque": "8 − m é um número inteiro. Com 8 − m = −1 ou menos, p(3) fica negativo; com 8 − m = 1 ou mais, passa de 12. Só 8 − m = 0 deixa p(3) entre 0 e 12: p(3) = 7, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 7",
    "checagem": "Um exemplo confirma que 7 é possível: p(x) = 8x − 17 tem coeficientes inteiros, p(51) = 408 − 17 = 391 e p(3) = 24 − 17 = 7.",
    "erradas": {
-    "A": "5 não confere: 391 − 5 = 386, e 386 = 48 · 8 + 2, resto 2: não é múltiplo de 48.",
-    "B": "6 não confere: 391 − 6 = 385, e 385 não é múltiplo de 48 (48 · 8 = 384).",
-    "D": "8 não confere: 391 − 8 = 383, que deixa resto 47 na divisão por 48.",
-    "E": "9 não confere: 391 − 9 = 382, que deixa resto 46 na divisão por 48."
+    "A": "Com p(3) = 5, 391 − 5 = 386 = 48 × 8 + 2: sobra 2, então 386 não é múltiplo de 48.",
+    "B": "Com p(3) = 6, 391 − 6 = 385 = 48 × 8 + 1: sobra 1, então 385 não é múltiplo de 48.",
+    "D": "8 é o quociente da divisão 391 = 48 × 8 + 7, não o resto. Com p(3) = 8, 391 − 8 = 383 = 48 × 7 + 47: sobra 47, então 383 não é múltiplo de 48.",
+    "E": "Com p(3) = 9, 391 − 9 = 382 = 48 × 7 + 46: sobra 46, então 382 não é múltiplo de 48."
    },
-   "armadilha": "Não dá para achar o polinômio: a questão se resolve só pela divisibilidade de p(51) − p(3) por 51 − 3.",
+   "armadilha": "Na divisão 391 = 48 × 8 + 7, pegar o quociente 8 em vez do resto leva à alternativa D; p(3) tem o mesmo resto de 391 na divisão por 48, que é 7.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de p(3), sabendo p(51) = 391 e 0 ≤ p(3) < 12.",
@@ -1650,25 +1669,25 @@
   "caminhos": [
    {
     "nome": "teste das alternativas",
-    "ideia": "Só 391 − 7 = 384 = 48 · 8 é múltiplo de 48; 386, 385, 383 e 382 não são."
+    "ideia": "Só 391 − 7 = 384 = 48 × 8 é múltiplo de 48; 386, 385, 383 e 382 não são."
    }
   ],
   "quadro": [
    {
-    "linha": "51 − 3 = 48 → 48 divide 391 − p(3)",
-    "nota": "coeficientes inteiros"
+    "linha": "51 − 3 = 48",
+    "nota": "coeficientes inteiros: 391 − p(3) é múltiplo de 48"
    },
    {
-    "linha": "391 = 48 · 8 + 7",
+    "linha": "391 = 48 × 8 + 7",
     "nota": "resto 7"
    },
    {
-    "linha": "p(3) = 7 + 48k",
-    "nota": "mesmo resto"
+    "linha": "p(3) = 7 + 48 × (8 − m)",
+    "nota": "7 mais um múltiplo de 48"
    },
    {
-    "linha": "0 ≤ p(3) < 12 → p(3) = 7",
-    "nota": "único na faixa"
+    "linha": "7 + 48 × 0 = 7",
+    "nota": "único entre 0 e 12"
    }
   ],
   "visual": null,
@@ -1681,7 +1700,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4a4aaf61": {
   "n": "54",
@@ -1724,43 +1746,43 @@
     {
      "faz": "Escreva os lados que saem do vértice 4",
      "conta": "(z + 2) − 4 → z − 2 | z² − 4 → (z − 2)(z + 2)",
-     "porque": "O lado entre dois vértices é a diferença entre eles. A fatoração mostra que o segundo vetor é o primeiro multiplicado por z + 2.",
+     "porque": "O lado entre dois vértices é a diferença entre eles (o vetor de um ponto ao outro). Pela diferença de quadrados, z² − 4 = (z − 2)(z + 2): o segundo vetor é o primeiro multiplicado por z + 2.",
      "tipo": "localizar"
     },
     {
      "faz": "Imponha o giro de 60°",
-     "conta": "((z − 2)(z + 2))/(z − 2) = z + 2 → z + 2 = 1/2 ± (√3/2)i",
-     "porque": "Os dois lados que saem de 4 têm o mesmo tamanho e formam 60°, então a razão entre eles é cos 60° ± i sen 60°. Pode dividir por z − 2 porque z = 2 faria os três pontos coincidirem.",
+     "conta": "((z − 2)(z + 2))/(z − 2) → z + 2 | z + 2 = 1/2 ± (√3/2)i",
+     "porque": "Os dois lados que saem de 4 têm o mesmo tamanho e formam 60°. Dividir complexos divide os tamanhos (dá 1) e subtrai os ângulos (dá ±60°), então a razão é cos 60° ± i sen 60° = 1/2 ± (√3/2)i. Pode dividir por z − 2 porque z = 2 faria os três pontos coincidirem.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole z",
-     "conta": "z + 2 = 1/2 ± (√3/2)i → z = −3/2 ± (√3/2)i",
+     "conta": "z = 1/2 − 2 ± (√3/2)i → z = −3/2 ± (√3/2)i",
      "porque": "O 2 passa para o outro lado subtraindo: 1/2 − 2 = −3/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o lado |z − 2|",
-     "conta": "z − 2 = −7/2 ± (√3/2)i → |z − 2| = √(49/4 + 3/4) = √(52/4) = √13",
-     "porque": "O lado é a distância de 4 até z + 2, que é o módulo de z − 2. Os dois sinais dão o mesmo módulo.",
+     "conta": "z − 2 = −7/2 ± (√3/2)i | lado = √((7/2)² + (√3/2)²) → √(49/4 + 3/4) → √(52/4) → √13",
+     "porque": "O lado é a distância de 4 até z + 2, que é o módulo de z − 2; o módulo de a + bi é √(a² + b²). Os dois sinais dão o mesmo módulo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o lado à alternativa",
-     "conta": "lado = √13 → alternativa E",
-     "porque": "A pergunta é o comprimento do lado, e não o valor de z.",
+     "conta": "",
+     "porque": "O lado mede √13: alternativa E. A pergunta é o comprimento do lado, e não o valor de z.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — o lado mede √13",
-   "checagem": "Substitua z = −3/2 + (√3/2)i nos três lados. Com z + 2 = 1/2 + (√3/2)i e z² = 3/2 − (3√3/2)i: |(z + 2) − 4|² = 49/4 + 3/4 = 13; |z² − (z + 2)|² = 1² + (2√3)² = 13; |z² − 4|² = 25/4 + 27/4 = 13. Os três lados ao quadrado valem 13. Fecha.",
+   "checagem": "Substitua z = −3/2 + (√3/2)i nos três lados. Com z + 2 = 1/2 + (√3/2)i e z² = 3/2 − (3√3/2)i: |(z + 2) − 4|² = 49/4 + 3/4 = 13, |z² − (z + 2)|² = 1² + (2√3)² = 13 e |z² − 4|² = 25/4 + 27/4 = 13. Os três lados ao quadrado valem 13. Fecha.",
    "erradas": {
-    "A": "3 não confere: pelo passo 2, |z + 2| = 1; lado 3 exigiria |z − 2| = 3, o que só ocorre em z = −1, e aí z + 2 = 1 e z² = 1 coincidem: não há triângulo.",
+    "A": "3 sai de tomar z + 2 = 1 (razão de módulo 1, sem o giro de 60°): o lado de 4 até 1 mede 3. Só que aí z = −1, z² = 1 coincide com z + 2 e não há triângulo.",
     "B": "√10 não confere: daria lado ao quadrado igual a 10, mas com z = −3/2 ± (√3/2)i os três lados ao quadrado valem 13.",
     "C": "√11 não confere: no triângulo de vértices −2, 2 e z, a lei dos cossenos dá |z − 2|² = 4² + 1² − 2 · 4 · 1 · cos 60° = 13, não 11.",
     "D": "2√3 não confere: (2√3)² = 12, uma unidade a menos que (7/2)² + (√3/2)² = 49/4 + 3/4 = 13."
    },
-   "armadilha": "Depois de achar z + 2 = 1/2 ± (√3/2)i, o lado não é |z + 2| = 1: o lado é a distância de 4 até z + 2, ou seja, |z − 2|.",
+   "armadilha": "Tomar z + 2 = 1 (razão de módulo 1, mas sem o giro de 60°): o lado de 4 até 1 mediria 3, a alternativa A. Só que aí z = −1, z² = 1 coincide com z + 2 e não há triângulo; com o giro, z + 2 = 1/2 ± (√3/2)i e o lado é √13.",
    "alerta": "",
    "essencial": {
     "pede": "O comprimento do lado do triângulo equilátero de vértices 4, z + 2 e z².",
@@ -1771,33 +1793,29 @@
   "caminhos": [
    {
     "nome": "condição algébrica",
-    "ideia": "a, b, c formam triângulo equilátero quando a² + b² + c² = ab + bc + ca; com a = 4, b = z + 2 e c = z² sai o mesmo z = −3/2 ± (√3/2)i."
+    "ideia": "a, b, c formam triângulo equilátero quando a² + b² + c² = ab + bc + ca. Com a = 4, b = z + 2 e c = z² sai z = −3/2 ± (√3/2)i, além de z = 2, que junta os três pontos em 4 e não forma triângulo."
    }
   ],
   "quadro": [
    {
-    "linha": "lados a partir de 4: z − 2 e z² − 4",
-    "nota": "diferenças entre vértices"
+    "linha": "(z + 2) − 4 → z − 2",
+    "nota": "lado de 4 até z + 2"
    },
    {
-    "linha": "z² − 4 = (z − 2)(z + 2)",
-    "nota": "fatorar a diferença de quadrados"
+    "linha": "z² − 4 → (z − 2)(z + 2)",
+    "nota": "diferença de quadrados"
    },
    {
     "linha": "z + 2 = 1/2 ± (√3/2)i",
     "nota": "a razão entre os lados é o giro de 60°"
    },
    {
-    "linha": "z = −3/2 ± (√3/2)i",
+    "linha": "z = 1/2 − 2 ± (√3/2)i → z = −3/2 ± (√3/2)i",
     "nota": "o 2 passa subtraindo"
    },
    {
-    "linha": "|z − 2|² = 49/4 + 3/4 = 13",
-    "nota": "módulo ao quadrado"
-   },
-   {
-    "linha": "lado = √13",
-    "nota": "alternativa E"
+    "linha": "lado = √((7/2)² + (√3/2)²) → √(49/4 + 3/4) → √(52/4) → √13",
+    "nota": "módulo de z − 2"
    }
   ],
   "visual": null,
@@ -1810,6 +1828,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0081"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

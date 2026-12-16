@@ -95,47 +95,56 @@
    "antes": {
     "texto": "Para cada estado pedido (MT, RS, GO), a redução é a barra sem redução menos a barra com redução. Depois faça a média das três.",
     "formulas": [
-     "redução = sem − com",
-     "média = soma ÷ 3"
+     "redução = produção sem redução − produção com redução",
+     "média = soma/3"
     ],
-    "simbolos": []
+    "simbolos": [
+     [
+      "MT, RS, GO",
+      "Mato Grosso, Rio Grande do Sul e Goiás"
+     ],
+     [
+      "redução",
+      "produção sem redução menos produção com redução"
+     ]
+    ]
    },
    "pista": "Leia as duas barras de MT, RS e GO.",
    "passos": [
     {
-     "faz": "MT",
+     "faz": "Calcule a redução de MT",
      "conta": "32 000 − 30 000 = 2 000",
-     "porque": "Gráfico.",
-     "tipo": "localizar"
+     "porque": "O enunciado pede Mato Grosso (MT), Rio Grande do Sul (RS) e Goiás (GO). A redução de cada estado é a barra vermelha (sem redução) menos a azul (com redução): em MT, 32.000 e 30.000.",
+     "tipo": "calcular"
     },
     {
-     "faz": "RS",
+     "faz": "Calcule a redução de RS",
      "conta": "19 000 − 18 000 = 1 000",
-     "porque": "Gráfico.",
-     "tipo": "localizar"
+     "porque": "Em RS, as barras marcam 19.000 (sem redução) e 18.000 (com redução).",
+     "tipo": "calcular"
     },
     {
-     "faz": "GO",
+     "faz": "Calcule a redução de GO",
      "conta": "12 000 − 10 000 = 2 000",
-     "porque": "Gráfico.",
-     "tipo": "localizar"
+     "porque": "Em GO, as barras marcam 12.000 (sem redução) e 10.000 (com redução).",
+     "tipo": "calcular"
     },
     {
-     "faz": "Média",
-     "conta": "(2 000 + 1 000 + 2 000) ÷ 3 ≈ 1 667 → alternativa E",
-     "porque": "Três estados.",
+     "faz": "Faça a média das três reduções",
+     "conta": "(2 000 + 1 000 + 2 000)/3 = 5 000/3 ≈ 1 667",
+     "porque": "A média é a soma dividida pela quantidade: são só os três estados pedidos, então divide-se por 3. Dá cerca de 1 667, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 1667",
-   "checagem": "Pelo desvio: dois estados com 2 000 e um com 1 000 → média = 2 000 − 1 000/3 ≈ 1 667. Confere.",
+   "checagem": "Pelo desvio: dois estados com 2 000 e um com 1 000, então a média é 2 000 − 1 000/3 ≈ 1 667. Confere.",
    "erradas": {
     "A": "Média 1 304 daria soma 3 912 nas três reduções; a soma é 2 000 + 1 000 + 2 000 = 5 000.",
     "B": "Média 1 027 daria soma 3 081 nas três reduções; a soma é 2 000 + 1 000 + 2 000 = 5 000.",
     "C": "Média 1 532 daria soma 4 596 nas três reduções; a soma é 2 000 + 1 000 + 2 000 = 5 000.",
     "D": "Média 1 120 daria soma 3 360 nas três reduções; a soma é 2 000 + 1 000 + 2 000 = 5 000."
    },
-   "armadilha": "Incluir PR e MS na média (2 400) ou ler as barras erradas.",
+   "armadilha": "Fazer a média das reduções dos cinco estados do gráfico, (2 000 + 5 000 + 1 000 + 2 000 + 2 000)/5 = 2 400, valor que nem está nas alternativas. A pergunta é só sobre MT, RS e GO: 5 000/3 ≈ 1 667.",
    "alerta": "",
    "essencial": {
     "pede": "Média das reduções de MT, RS e GO.",
@@ -163,8 +172,8 @@
     "nota": "GO"
    },
    {
-    "linha": "(2 000 + 1 000 + 2 000) ÷ 3 ≈ 1 667",
-    "nota": "Média"
+    "linha": "(2 000 + 1 000 + 2 000)/3 = 5 000/3 ≈ 1 667",
+    "nota": "média das três reduções"
    }
   ],
   "visual": null,
@@ -177,7 +186,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0047"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfe0df308": {
   "n": "16",
@@ -286,14 +298,14 @@
    "passos": [
     {
      "faz": "Substitua os parâmetros",
-     "conta": "y = 2 + 1 · sen(πx + π/2)",
-     "porque": "a = 2, b = 1, c = π, d = π/2.",
+     "conta": "y = 2 + 1 × sen(πx + π/2)",
+     "porque": "Na função do enunciado, y = a + b × sen(cx + d), troque a = 2, b = 1, c = π e d = π/2.",
      "tipo": "localizar"
     },
     {
      "faz": "Use o limite do seno",
      "conta": "−1 ≤ sen(πx + π/2) ≤ 1",
-     "porque": "Vale para qualquer argumento.",
+     "porque": "O seno é a altura de um ponto num círculo de raio 1: vai no mínimo a −1 e no máximo a 1, qualquer que seja o ângulo.",
      "tipo": "calcular"
     },
     {
@@ -304,20 +316,20 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "[1, 3] → alternativa D",
-     "porque": "Esse é o conjunto imagem.",
+     "conta": "imagem = [1, 3]",
+     "porque": "A imagem é o conjunto dos valores que y assume; [1, 3] é o intervalo de 1 a 3 com as pontas incluídas: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — [1, 3]",
    "checagem": "Teste dois pontos: x = 0 dá 2 + sen(π/2) = 3 (máximo) e x = 1 dá 2 + sen(3π/2) = 1 (mínimo).",
    "erradas": {
-    "A": "[1, 2] não confere: em x = 0, y = 2 + sen(π/2) = 3, fora do intervalo.",
+    "A": "[1, 2] não confere: em x = 0, y = 2 + sen(π/2) = 2 + 1 = 3, fora do intervalo.",
     "B": "[1, π] sai de usar c = π como máximo; mas c fica dentro do seno e não muda a imagem. O máximo é 3.",
     "C": "[1, 2π] não confere: y nunca passa de 2 + 1 = 3, e 2π ≈ 6,28.",
     "E": "[1, 4] não confere: chegar a 4 exigiria sen = 2, e o seno não passa de 1."
    },
-   "armadilha": "c e d mudam o período e o deslocamento, não a imagem.",
+   "armadilha": "Usar c = π como valor máximo e marcar [1, π], a alternativa B: c e d ficam dentro do seno e mudam só o período e o deslocamento, não a imagem.",
    "alerta": "",
    "essencial": {
     "pede": "A imagem de y = 2 + sen(πx + π/2).",
@@ -333,16 +345,20 @@
   ],
   "quadro": [
    {
-    "linha": "y = 2 + sen(πx + π/2)",
-    "nota": "parâmetros dados"
+    "linha": "y = 2 + 1 × sen(πx + π/2)",
+    "nota": "a = 2, b = 1, c = π, d = π/2"
    },
    {
-    "linha": "y = 2 − 1 = 1",
-    "nota": "seno no mínimo"
+    "linha": "−1 ≤ sen(πx + π/2) ≤ 1",
+    "nota": "limite do seno"
    },
    {
-    "linha": "y = 2 + 1 = 3",
-    "nota": "seno no máximo"
+    "linha": "1 ≤ y ≤ 3",
+    "nota": "soma 2"
+   },
+   {
+    "linha": "imagem = [1, 3]",
+    "nota": "conjunto imagem"
    }
   ],
   "visual": null,
@@ -355,7 +371,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0053"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf4f0d440": {
   "n": "18",
@@ -507,19 +526,13 @@
     {
      "faz": "Substitua na relação de Euler",
      "conta": "V − A + F = 2 → V − 2V + 8 = 2",
-     "porque": "Troque A por 2V e F por 8.",
+     "porque": "Em todo poliedro convexo vale a relação de Euler: vértices menos arestas mais faces dá 2 (V − A + F = 2). Troque A por 2V e F por 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva a equação",
      "conta": "−V + 8 = 2 → −V = −6 → V = 6",
-     "porque": "O 8 passa para o outro lado subtraindo; depois troque o sinal dos dois lados.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "V = 6 → alternativa E",
-     "porque": "A pergunta é o número de vértices.",
+     "porque": "V − 2V = −V. O 8 passa para o outro lado subtraindo; depois troque o sinal dos dois lados. São 6 vértices, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -531,7 +544,7 @@
     "C": "12 sai de trocar vértices por arestas: o octaedro tem 12 arestas (o dobro dos 6 vértices).",
     "D": "8 sai de trocar vértices por faces: o octaedro tem 8 faces, como diz o nome."
    },
-   "armadilha": "Octa indica 8 faces, não 8 vértices; e as 12 arestas também aparecem nas alternativas.",
+   "armadilha": "Ler “octa” como 8 vértices e marcar a alternativa D: o nome conta as faces (8); os vértices são 6.",
    "alerta": "",
    "essencial": {
     "pede": "O número de vértices do octaedro.",
@@ -547,20 +560,16 @@
   ],
   "quadro": [
    {
-    "linha": "F = 8 ; A = 2V",
+    "linha": "F = 8 | A = 2V",
     "nota": "dados: octaedro e condição do enunciado"
    },
    {
-    "linha": "V − 2V + 8 = 2",
-    "nota": "substitui na relação de Euler"
+    "linha": "V − A + F = 2 → V − 2V + 8 = 2",
+    "nota": "relação de Euler"
    },
    {
-    "linha": "−V = 2 − 8 → −V = −6",
-    "nota": "o 8 passa subtraindo"
-   },
-   {
-    "linha": "V = 6",
-    "nota": "troca o sinal dos dois lados"
+    "linha": "−V + 8 = 2 → −V = −6 → V = 6",
+    "nota": "o 8 passa subtraindo; troca o sinal dos dois lados"
    }
   ],
   "visual": null,
@@ -573,7 +582,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P69e52388": {
   "n": "15",
@@ -602,38 +614,32 @@
    "passos": [
     {
      "faz": "Calcule a chance de dois azuis",
-     "conta": "3/7 · 2/6 = 6/42 = 1/7",
-     "porque": "No 1º sorteio há 3 azuis em 7; sobram 2 azuis em 6.",
+     "conta": "3/7 × 2/6 → 6/42 → 1/7",
+     "porque": "Chance = casos favoráveis/casos possíveis: no 1º sorteio, 3 azuis em 7 lenços. Sem reposição, o lenço tirado não volta: sobram 2 azuis em 6. Para o 1º e o 2º acontecerem juntos, as chances se multiplicam.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a chance de dois brancos",
-     "conta": "4/7 · 3/6 = 12/42 = 2/7",
-     "porque": "No 1º sorteio há 4 brancos em 7; sobram 3 brancos em 6.",
+     "conta": "4/7 × 3/6 → 12/42 → 2/7",
+     "porque": "No 1º sorteio, 4 brancos em 7; depois, 3 brancos nos 6 que sobram.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os dois casos",
      "conta": "1/7 + 2/7 = 3/7",
-     "porque": "Os casos se excluem (ou são azuis, ou brancos), então as probabilidades se somam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "3/7 → alternativa C",
-     "porque": "É a chance de o mágico tirar dois lenços da mesma cor.",
+     "porque": "Os casos se excluem (ou são azuis, ou brancos), então as chances se somam. É a chance de tirar dois lenços da mesma cor: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 3/7",
    "checagem": "Conte pares sem ordem: C(3, 2) + C(4, 2) = 3 + 6 = 9 pares de mesma cor em C(7, 2) = 21 pares; 9/21 = 3/7.",
    "erradas": {
-    "A": "1/7 sai de contar só os dois azuis: 3/7 · 2/6 = 1/7. Esquece os dois brancos, que também são da mesma cor.",
+    "A": "1/7 sai de contar só os dois azuis: 3/7 × 2/6 = 1/7. Esquece os dois brancos, que também são da mesma cor.",
     "B": "5/7 sai de 1 − 2/7, a chance de sair pelo menos um azul; isso inclui o par azul e branco, que não tem a mesma cor.",
-    "D": "1/6 não confere: em pares, daria 21/6 = 3,5 pares de mesma cor, mas a contagem é inteira (são 9 pares).",
-    "E": "1/147 não confere: é menor que só a chance de dois azuis, 1/7 = 21/147, que já é parte do sucesso."
+    "D": "1/6 não confere: nenhuma contagem dos lenços dá 1/6. O engano que chega perto é contar só os dois azuis, 1/7, a alternativa A. Teste: em pares sem ordem, são 9 pares de mesma cor em 21, e 9/21 = 3/7.",
+    "E": "1/147 não confere. O engano que chega perto é multiplicar os dois casos em vez de somar: 1/7 × 2/7 = 2/49. Teste: 1/147 é menor que a chance de só dois azuis, 1/7 = 21/147, que já é parte do sucesso."
    },
-   "armadilha": "\"Mesma cor\" são dois casos: quem calcula só os azuis (ou só os brancos) para no meio do caminho.",
+   "armadilha": "\"Mesma cor\" são dois casos. Quem calcula só os dois azuis para em 1/7, a alternativa A; falta somar os dois brancos (2/7).",
    "alerta": "",
    "essencial": {
     "pede": "A chance de dois lenços tirados sem reposição terem a mesma cor.",
@@ -649,11 +655,11 @@
   ],
   "quadro": [
    {
-    "linha": "3/7 · 2/6 = 1/7",
+    "linha": "3/7 × 2/6 → 6/42 → 1/7",
     "nota": "dois azuis"
    },
    {
-    "linha": "4/7 · 3/6 = 2/7",
+    "linha": "4/7 × 3/6 → 12/42 → 2/7",
     "nota": "dois brancos"
    },
    {
@@ -671,7 +677,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf34a4a8e": {
   "n": "24",
@@ -734,20 +743,20 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "116 alunos → alternativa E",
-     "porque": "O total da escola é a união mais os que não gostam de nenhuma opção.",
+     "conta": "",
+     "porque": "O total da escola é a união mais os que não gostam de nenhuma opção: 116, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 116 alunos",
    "checagem": "Pelas regiões: só salgado 35 − 7 − 5 + 3 = 26; só doce 33 − 7 − 3 + 3 = 26; só suco 52 − 5 − 3 + 3 = 47; só salgado e doce 4; só salgado e suco 2; só doce e suco 0; os três 3. Soma 108, mais 8: 116.",
    "erradas": {
-    "A": "A não confere: 145 − 8 = 137 alunos gostariam de alguma opção, mais que 35 + 33 + 52 = 120, o máximo possível mesmo sem descontar nada.",
-    "B": "B não confere: só as regiões de uma opção já somam 26 + 26 + 47 = 99 alunos, mais que 98.",
-    "C": "C não confere: 137 − 8 = 129 passa de 120, a soma bruta dos três grupos.",
-    "D": "D não confere: as sete regiões do diagrama somam 108, e 108 + 8 = 116, não 114."
+    "A": "145 não confere: 145 − 8 = 137 alunos gostariam de alguma opção, mais que 35 + 33 + 52 = 120, o máximo possível. Chega perto quem soma as duplas em vez de tirá-las: 120 + 15 + 3 + 8 = 146.",
+    "B": "98 não confere: só as regiões de uma opção já somam 26 + 26 + 47 = 99, mais que 98. Chega perto quem tira os 8 em vez de somá-los: 108 − 8 = 100.",
+    "C": "137 não confere: 137 − 8 = 129 alunos gostariam de alguma opção, mais que 120, a soma dos três grupos. Chega perto quem soma as duplas em vez de tirá-las: 120 + 15 + 3 = 138.",
+    "D": "114 não confere: as sete regiões somam 108, e 108 + 8 = 116. O engano comum de esquecer de devolver os 3 da tripla dá 105 + 8 = 113, perto de 114."
    },
-   "armadilha": "Somar 35 + 33 + 52 conta duas ou três vezes quem gosta de mais de uma opção; e os 8 de fora também são alunos.",
+   "armadilha": "Os 3 que gostam das três opções foram somados três vezes e subtraídos três vezes: esquecer de devolvê-los dá 105 + 8 = 113, perto da alternativa D (114).",
    "alerta": "",
    "essencial": {
     "pede": "O número total de alunos da escola.",
@@ -767,12 +776,8 @@
     "nota": "soma dos grupos"
    },
    {
-    "linha": "120 − 15 = 105",
-    "nota": "tira as duplas 7 + 5 + 3"
-   },
-   {
-    "linha": "105 + 3 = 108",
-    "nota": "devolve a tripla"
+    "linha": "120 − 15 + 3 = 108",
+    "nota": "tira as duplas 7 + 5 + 3 e devolve a tripla"
    },
    {
     "linha": "108 + 8 = 116",
@@ -789,7 +794,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P915e390c": {
   "n": "26",
@@ -816,39 +824,33 @@
    "pista": "Escreva as seis diagonais separadamente antes de juntar termos.",
    "passos": [
     {
-     "faz": "Multiplique as diagonais principais",
-     "conta": "y·5·3 + 2·x·(−1) + (−1)·4·2 → 15y − 2x − 8",
-     "porque": "São as três diagonais que descem para a direita.",
+     "faz": "Some os produtos que descem para a direita",
+     "conta": "y × 5 × 3 + 2 × x × (−1) + (−1) × 4 × 2 → 15y − 2x − 8",
+     "porque": "As linhas da matriz são (y, 2, −1), (4, 5, x) e (−1, 2, 3). Pela regra de Sarrus, repita as duas primeiras colunas à direita; cada diagonal pega um número de cada linha. O determinante 3 × 3 é a soma dos três produtos que descem para a direita (começam no y, no 2 e no −1 da 1ª linha) menos a soma dos três que descem para a esquerda.",
      "tipo": "calcular"
     },
     {
-     "faz": "Multiplique as diagonais secundárias",
-     "conta": "(−1)·5·(−1) + y·x·2 + 2·4·3 → 5 + 2xy + 24 = 2xy + 29",
-     "porque": "São as três que descem para a esquerda; essa soma inteira será subtraída.",
+     "faz": "Some os produtos que descem para a esquerda",
+     "conta": "(−1) × 5 × (−1) + y × x × 2 + 2 × 4 × 3 → 5 + 2xy + 24 → 2xy + 29",
+     "porque": "Começam no −1, no y e no 2 da 1ª linha (com as colunas repetidas) e descem para a esquerda. Menos vezes menos dá mais: (−1) × 5 × (−1) = 5. Essa soma inteira vai ser subtraída.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia as duas somas",
-     "conta": "(15y − 2x − 8) − (2xy + 29) → −2x − 2xy + 15y − 37",
-     "porque": "O sinal de menos troca o sinal de cada termo da segunda soma: +2xy vira −2xy e +29 vira −29.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Compare com as alternativas",
-     "conta": "−2x − 2xy + 15y − 37 → alternativa C",
-     "porque": "Só a C tem exatamente esses quatro termos.",
+     "conta": "(15y − 2x − 8) − (2xy + 29) → 15y − 2x − 8 − 2xy − 29 → −2x − 2xy + 15y − 37",
+     "porque": "O menos na frente do parêntese troca o sinal de cada termo de dentro: +2xy vira −2xy e +29 vira −29. Depois, −8 − 29 = −37. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — −2x − 2xy + 15y − 37.",
    "checagem": "Teste x = 1 e y = 1: a matriz fica [[1, 2, −1], [4, 5, 1], [−1, 2, 3]], cujo determinante numérico é −26; a C dá −2 − 2 + 15 − 37 = −26.",
    "erradas": {
-    "A": "−4x²y + 15y − 37 não confere: com x = 1 e y = 0 o determinante é −39, e A dá −37.",
-    "B": "−2x + 17xy² − 37 não confere: com x = 1 e y = 1 o determinante é −26, e B dá −22.",
-    "D": "−2x + 2xy − 15y − 37 sai de trocar o sinal de 2xy e de 15y; com x = 0 e y = 1 o determinante é −22, e D dá −52.",
-    "E": "−2x²y − 17xy² − 37 não confere: com x = 1 e y = 0 o determinante é −39, e E dá −37."
+    "A": "Com x = 1 e y = 0, o determinante vale −2 − 37 = −39, e −4x²y + 15y − 37 dá −37.",
+    "B": "Com x = 1 e y = 1, o determinante vale −2 − 2 + 15 − 37 = −26, e −2x + 17xy² − 37 dá −2 + 17 − 37 = −22.",
+    "D": "Com x = 0 e y = 1, o determinante vale 15 − 37 = −22, e −2x + 2xy − 15y − 37 dá −15 − 37 = −52.",
+    "E": "Com x = 1 e y = 0, o determinante vale −2 − 37 = −39, e −2x²y − 17xy² − 37 dá −37."
    },
-   "armadilha": "Esquecer que a soma das diagonais secundárias é subtraída inteira: o +2xy vira −2xy.",
+   "armadilha": "Conferir só se os termos aparecem, sem olhar os sinais, leva à alternativa D, que tem −2x, 2xy, 15y e −37 com os sinais de 2xy e de 15y trocados. O determinante é −2x − 2xy + 15y − 37.",
    "alerta": "",
    "essencial": {
     "pede": "O determinante 3×3 com x e y.",
@@ -864,20 +866,16 @@
   ],
   "quadro": [
    {
-    "linha": "15y − 2x − 8",
-    "nota": "diagonais principais"
+    "linha": "y × 5 × 3 + 2 × x × (−1) + (−1) × 4 × 2 → 15y − 2x − 8",
+    "nota": "descem para a direita"
    },
    {
-    "linha": "2xy + 29",
-    "nota": "diagonais secundárias"
+    "linha": "(−1) × 5 × (−1) + y × x × 2 + 2 × 4 × 3 → 5 + 2xy + 24 → 2xy + 29",
+    "nota": "descem para a esquerda"
    },
    {
-    "linha": "(15y − 2x − 8) − (2xy + 29)",
-    "nota": "principais menos secundárias"
-   },
-   {
-    "linha": "−2x − 2xy + 15y − 37",
-    "nota": "sinais trocados ao tirar o parêntese"
+    "linha": "(15y − 2x − 8) − (2xy + 29) → 15y − 2x − 8 − 2xy − 29 → −2x − 2xy + 15y − 37",
+    "nota": "o menos troca os sinais"
    }
   ],
   "visual": null,
@@ -890,7 +888,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1f973c5d": {
   "n": "21",
@@ -923,31 +924,31 @@
    "passos": [
     {
      "faz": "Agrupe os termos",
-     "conta": "x³ − 2x² + x − 2 = x²(x − 2) + 1·(x − 2) → (x − 2)(x² + 1)",
-     "porque": "x − 2 aparece nos dois grupos e vai para a evidência.",
+     "conta": "x³ − 2x² + x − 2 = x²(x − 2) + 1(x − 2) → (x − 2)(x² + 1)",
+     "porque": "Em P(x) = x³ − 2x² + x − 2, x − 2 aparece nos dois grupos e vai para a evidência (sai como fator comum).",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o fator do 1º grau",
      "conta": "x − 2 = 0 → x = 2",
-     "porque": "O −2 passa somando.",
+     "porque": "O produto (x − 2)(x² + 1) é zero quando um dos fatores é zero. No fator x − 2 = 0, o −2 passa para o outro lado somando.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o fator do 2º grau",
      "conta": "x² + 1 = 0 → x² = −1 → x = ±i",
-     "porque": "Não há real cujo quadrado seja −1; as raízes são i e −i.",
+     "porque": "Nenhum número real tem quadrado −1. A unidade imaginária i é o número com i² = −1, e também (−i)² = −1: as raízes são i e −i.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "raízes 2, −i e i → alternativa A",
-     "porque": "Bate com a alternativa A.",
+     "conta": "",
+     "porque": "As raízes 2, −i e i são as da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 2, −i e i",
-   "checagem": "Girard: a soma das raízes deve ser 2 (o oposto de −2) e o produto, 2 (o oposto de −2). Soma: 2 + (−i) + i = 2; produto: 2·(−i)·i = 2·1 = 2. Fecha.",
+   "checagem": "Girard: a soma das raízes deve ser 2 (o oposto de −2) e o produto, 2 (o oposto de −2). Soma: 2 + (−i) + i = 2 | produto: 2 × (−i) × i = 2 × 1 = 2. Fecha.",
    "erradas": {
     "B": "−2, −1 e 1 não confere: a soma daria −2, mas pelo coeficiente −2x² a soma das raízes é 2; e P(−2) = −20 ≠ 0.",
     "C": "−2, −i e i sai de trocar o sinal da raiz de x − 2 = 0; mas P(−2) = −8 − 8 − 2 − 2 = −20 ≠ 0.",
@@ -970,16 +971,16 @@
   ],
   "quadro": [
    {
-    "linha": "x²(x − 2) + 1·(x − 2)",
+    "linha": "x³ − 2x² + x − 2 = x²(x − 2) + 1(x − 2) → (x − 2)(x² + 1)",
     "nota": "agrupamento"
    },
    {
-    "linha": "(x − 2)(x² + 1) = 0",
-    "nota": "fator comum em evidência"
+    "linha": "x − 2 = 0 → x = 2",
+    "nota": "1º fator"
    },
    {
-    "linha": "x = 2 | x² = −1 → x = ±i",
-    "nota": "raízes: alternativa A"
+    "linha": "x² + 1 = 0 → x² = −1 → x = ±i",
+    "nota": "2º fator"
    }
   ],
   "visual": null,
@@ -992,7 +993,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfa918462": {
   "n": "23",
@@ -1007,8 +1011,8 @@
    "antes": {
     "texto": "Ao girar, a porta varre um cilindro: a base é o círculo do piso e a altura é a da porta. O enunciado dá o diâmetro, e a fórmula usa o raio, que é metade dele. O raio entra ao quadrado; a altura entra uma vez só.",
     "formulas": [
-     "r = d ÷ 2",
-     "V = π · r² · h"
+     "r = d/2",
+     "V = π × r² × h"
     ],
     "simbolos": [
      [
@@ -1033,67 +1037,57 @@
    "passos": [
     {
      "faz": "Tire o raio do diâmetro",
-     "conta": "r = 1,60 m ÷ 2 → r = 0,80 m",
-     "porque": "O raio vai do centro (o eixo da porta) até a borda, que é metade do diâmetro.",
+     "conta": "r = 1,60/2 → r = 0,80 m",
+     "porque": "O raio vai do centro (o eixo da porta) até a borda, que é metade do diâmetro de 1,60 m.",
      "tipo": "calcular"
     },
     {
      "faz": "Eleve o raio ao quadrado",
      "conta": "r² = 0,80 × 0,80 → r² = 0,64 m²",
-     "porque": "A área da base é π r², e o r² é o que mais engana: 0,8² não é 1,6.",
+     "porque": "A área da base é π × r², e o r² é o que mais engana: 0,8² não é 1,6.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pela altura",
-     "conta": "V = π · 0,64 · 2,30 → V = 1,472π m³",
-     "porque": "O volume do cilindro é a área da base vezes a altura: 0,64 × 2,30 = 1,472.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1,472π m³ → alternativa B",
-     "porque": "A pergunta é o volume do cilindro ocupado ao girar, que é o valor calculado.",
+     "conta": "V = π × r² × h → V = π × 0,64 × 2,30 → V = 1,472π m³",
+     "porque": "Ao girar, a porta varre um cilindro: a base é o círculo do piso e a altura é a da porta, 2,30 m. O volume do cilindro é a área da base (π × r²) vezes a altura: 0,64 × 2,30 = 1,472. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1,472π m³",
-   "checagem": "Pela fórmula com o diâmetro, V = π d² h ÷ 4 = π · 2,56 · 2,30 ÷ 4 = 5,888π ÷ 4 = 1,472π m³. Ordem de grandeza: 1,472 × 3,14 ≈ 4,6 m³, plausível para uma porta giratória.",
+   "checagem": "Pela fórmula com o diâmetro, V = (π × d² × h)/4 = (π × 2,56 × 2,30)/4 = 5,888π/4 = 1,472π m³. Ordem de grandeza: 1,472 × 3,14 ≈ 4,6 m³, plausível para uma porta giratória.",
    "erradas": {
-    "A": "3,68π m³ sai de usar o diâmetro sem elevar ao quadrado: π · 1,60 · 2,30 = 3,68π.",
-    "C": "1,84π m³ sai de esquecer o quadrado do raio: π · 0,80 · 2,30 = 1,84π.",
-    "D": "3,3856π m³ sai de multiplicar pela altura duas vezes: π · 0,64 · 2,30 · 2,30 = 3,3856π.",
-    "E": "4,232π m³ sai de trocar os papéis, elevando a altura ao quadrado: π · 0,80 · 2,30² = 4,232π."
+    "A": "3,68π m³ sai de usar o diâmetro sem elevar ao quadrado: π × 1,60 × 2,30 = 3,68π.",
+    "C": "1,84π m³ sai de esquecer o quadrado do raio: π × 0,80 × 2,30 = 1,84π.",
+    "D": "3,3856π m³ sai de multiplicar pela altura duas vezes: π × 0,64 × 2,30 × 2,30 = 3,3856π.",
+    "E": "4,232π m³ sai de trocar os papéis, elevando a altura ao quadrado: π × 0,80 × 2,30² = 4,232π."
    },
-   "armadilha": "O dado é o diâmetro: sem dividir por 2 (ou sem elevar o raio ao quadrado) o volume sai errado.",
+   "armadilha": "Esquecer de elevar o raio ao quadrado dá π × 0,80 × 2,30 = 1,84π, a alternativa C; o certo é 0,80² = 0,64, que dá 1,472π.",
    "alerta": "",
    "essencial": {
     "pede": "O volume do cilindro que a porta varre, com diâmetro 1,60 m e altura 2,30 m.",
-    "chave": "r = 0,80 m e V = π · 0,64 · 2,30 = 1,472π m³.",
+    "chave": "r = 0,80 m e V = π × 0,64 × 2,30 = 1,472π m³.",
     "cuidado": "Divida o diâmetro por 2 e eleve o raio, não a altura, ao quadrado."
    }
   },
   "caminhos": [
    {
     "nome": "pelo diâmetro",
-    "ideia": "Use V = π d² h ÷ 4: π · 2,56 · 2,30 ÷ 4 = 1,472π m³, sem passar pelo raio."
+    "ideia": "Use V = (π × d² × h)/4: (π × 2,56 × 2,30)/4 = 1,472π m³, sem passar pelo raio."
    }
   ],
   "quadro": [
    {
-    "linha": "r = 1,60 ÷ 2 = 0,80 m",
+    "linha": "r = 1,60/2 → r = 0,80 m",
     "nota": "raio é metade do diâmetro"
    },
    {
-    "linha": "r² = 0,80² = 0,64 m²",
+    "linha": "r² = 0,80 × 0,80 → r² = 0,64 m²",
     "nota": "raio ao quadrado"
    },
    {
-    "linha": "V = π · 0,64 · 2,30",
+    "linha": "V = π × r² × h → V = π × 0,64 × 2,30 → V = 1,472π m³",
     "nota": "base vezes altura"
-   },
-   {
-    "linha": "V = 1,472π m³",
-    "nota": "alternativa B"
    }
   ],
   "visual": null,
@@ -1106,7 +1100,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3a507027": {
   "n": "22",
@@ -1148,7 +1145,7 @@
     {
      "faz": "Escreva as duas equações",
      "conta": "x² + y² = 5 | x − y + 1 = 0 → y = x + 1",
-     "porque": "Raio √5 ao quadrado dá 5. Na reta, o y passa para o outro lado e fica isolado.",
+     "porque": "A circunferência de centro na origem e raio r é x² + y² = r²; raio √5 ao quadrado dá 5. Na reta, o y passa para o outro lado e fica isolado.",
      "tipo": "localizar"
     },
     {
@@ -1160,25 +1157,25 @@
     {
      "faz": "Resolva e ache os pontos",
      "conta": "x² + x − 2 = 0 → x = 1 ou x = −2 → P1 = (1, 2) | P2 = (−2, −1)",
-     "porque": "Soma das raízes −1 e produto −2: são 1 e −2. Cada x volta em y = x + 1.",
+     "porque": "Dois números de soma −1 e produto −2 são as raízes: 1 e −2. Cada x volta em y = x + 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a distância entre eles",
-     "conta": "d = √((1 − (−2))² + (2 − (−1))²) = √(9 + 9) = √18 = 3√2 → alternativa D",
-     "porque": "As duas diferenças valem 3; √18 = √(9 · 2) = 3√2.",
+     "conta": "d = √((1 − (−2))² + (2 − (−1))²) = √(9 + 9) = √18 = 3√2",
+     "porque": "Distância entre dois pontos: raiz da soma dos quadrados das diferenças de x e de y. As duas diferenças valem 3; √18 = √(9 × 2) = 3√2. Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a distância entre P1 e P2 é 3√2.",
    "checagem": "Pela distância do centro à reta: d = |0 − 0 + 1|/√(1² + 1²) = 1/√2, e a meia corda é √(5 − 1/2) = √(9/2). A corda inteira é 2 · √(9/2) = √18 = 3√2.",
    "erradas": {
-    "A": "√6 ≈ 2,45 não confere: os pontos (1, 2) e (−2, −1) diferem 3 em x e 3 em y, e a distância ao quadrado é 18, não 6.",
+    "A": "√6 sai de somar as diferenças sem elevar ao quadrado: √(3 + 3). Os pontos (1, 2) e (−2, −1) diferem 3 em x e 3 em y, e a distância é √(3² + 3²) = √18 = 3√2.",
     "B": "2√3 ≈ 3,46 não confere: ao quadrado dá 12, e a corda ao quadrado é 9 + 9 = 18.",
     "C": "2√2 ≈ 2,83 não confere: ao quadrado dá 8, e não 18; seria a corda de uma reta mais afastada do centro.",
     "E": "3√3 ≈ 5,20 não confere: é maior que o diâmetro, 2√5 ≈ 4,47, e nenhuma corda passa do diâmetro."
    },
-   "armadilha": "O raio é √5, então na equação entra r² = 5, e não √5 nem 25.",
+   "armadilha": "Na distância, as diferenças 3 e 3 entram ao quadrado: quem soma 3 + 3 sem elevar acha √6, alternativa A. O certo é √(9 + 9) = √18 = 3√2.",
    "alerta": "",
    "essencial": {
     "pede": "O comprimento da corda que a reta x − y + 1 = 0 faz em x² + y² = 5.",
@@ -1194,23 +1191,15 @@
   ],
   "quadro": [
    {
-    "linha": "x² + (x + 1)² = 5",
+    "linha": "x² + (x + 1)² = 5 → 2x² + 2x + 1 = 5 → x² + x − 2 = 0",
     "nota": "y = x + 1 na circunferência"
    },
    {
-    "linha": "2x² + 2x − 4 = 0 → x² + x − 2 = 0",
-    "nota": "o 5 passa subtraindo; divide por 2"
+    "linha": "x² + x − 2 = 0 → x = 1 ou x = −2 → P1 = (1, 2) | P2 = (−2, −1)",
+    "nota": "raízes e pontos"
    },
    {
-    "linha": "x = 1 ou x = −2",
-    "nota": "raízes"
-   },
-   {
-    "linha": "(1, 2) e (−2, −1)",
-    "nota": "y = x + 1"
-   },
-   {
-    "linha": "d = √(9 + 9) = 3√2",
+    "linha": "d = √((1 − (−2))² + (2 − (−1))²) = √(9 + 9) = √18 = 3√2",
     "nota": "distância entre os pontos"
    }
   ],
@@ -1224,6 +1213,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

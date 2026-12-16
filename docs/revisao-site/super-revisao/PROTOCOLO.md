@@ -99,3 +99,18 @@ equação dos gases: precisa explicar o porquê desta fórmula e onde cada valor
 A partir do próximo lote, cada sessão segue `FLUXO-NOVO.md`: programa `checa.py` em 100% das questões, professor +
 aluno leigo (`haiku`) em paralelo, segundo professor só com sinal de risco, correção em massa para erro repetido e
 auditoria por amostra da coordenação. O aluno comum (2 etapas) sai. Motivo e números do teste em `FLUXO-NOVO.md`.
+
+## Como contar o andamento nas mensagens (pedido do Aaron, 13/12/2026)
+Toda mensagem de andamento para a pessoa que acompanha (chat, resumo de turno, aviso à coordenação) usa esta contagem simples, nesta ordem, em português do dia a dia:
+
+1. **Matéria inteira:** "Matemática: 1.234 de 2.000 questões revisadas (62%)."
+2. **Onde está agora:** "Agora: Porcentagem (M06.3), lote 2 de 6 (questões 16 a 30 de 76)."
+3. **Como foi o lote, numa linha:** "Lote 2: 15 questões · 11 estavam certas · 4 corrigidas · 0 com problema."
+4. **O que falta:** "Faltam 4 lotes neste conteúdo e 9 conteúdos na matéria."
+
+Regras:
+- O lote tem número dentro do conteúdo, sempre com o total: "lote 2 de 6". Nunca só o código (`mat-M05.2-9`); o nome do conteúdo vem antes do código.
+- "Estavam certas": nada precisou mudar. "Corrigidas": mudou alguma coisa e foi conferida. "Com problema": ainda não fechou depois das 3 rodadas; diga em palavras o que falta (ex.: "2 ainda confusas para um aluno iniciante").
+- Nessas linhas não entram id de questão, "tentativa", "leigo-limite", "patch", "aplica", "FLUXO-NOVO" nem nome de arquivo. Detalhe técnico fica no registro da matéria, não na mensagem.
+- Números com ponto de milhar e porcentagem arredondada. No máximo uma mensagem de andamento por lote.
+

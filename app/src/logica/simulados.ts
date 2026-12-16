@@ -77,9 +77,13 @@ export function diaDaQuestao(q: Pick<QuestaoProva, 'area' | 'materia' | 'caderno
 export function planoDaProva(p: ProvaCompleta, parte: ParteEnem = 'inteira'): PlanoSimulado {
   const partes = temPartes(p);
   const pt = partes ? parte : 'inteira';
-  const qs = pt === 'inteira' ? p.questoes : p.questoes.filter((q) => diaDaQuestao(q) === pt);
+  const daParte = pt === 'inteira' ? p.questoes : p.questoes.filter((q) => diaDaQuestao(q) === pt);
+  // questão sem gabarito (anulada) não entra: não tem como ser corrigida (revisão funcional de 15/12/2026); o tempo
+  // continua o da prova inteira, com ela
+  const qs = daParte.filter((q) => !!q.gab);
   const info = PARTES_ENEM[pt];
-  const total = tempoTotalDaProva(p, qs.length);
+  const t = tempoTotalDaProva(p, daParte.length);
+  const total = t.oficial ? t : { seg: qs.length * tempoPorQuestao(p), oficial: false };
   return {
     sid: 'prova:' + p.id + (pt === 'inteira' ? '' : ':' + pt),
     titulo: pt === 'inteira' ? p.titulo : `${p.titulo} · ${info.dia}`,
@@ -124,13 +128,20 @@ export function planoDoConteudo(m: MateriaId, banco: Questao[], subs: string[], 
   escolhidas.sort((a, b) => a.dif - b.dif);
   const nome = (s: string) => nomes[s] || s;
   return {
-    sid: `conteudo:${m}:${ordem.join(',')}`,
+    // a quantidade entra no sid: outra quantidade dos mesmos conteúdos é outro simulado (revisão funcional de 15/12/2026;
+    // os começados antes, sem ela, continuam: sidConteudoSemQtd)
+    sid: `conteudo:${m}:${ordem.join(',')}:${n}`,
     titulo: ordem.length === 1 ? `Simulado de ${nome(ordem[0])}` : `Simulado de ${nomeMateria(m)}: ${ordem.length} conteúdos`,
     descricao: `Questões reais de prova ${ordem.length === 1 ? 'deste conteúdo' : 'dos conteúdos escolhidos'}, da mais fácil à mais difícil. Só questões com gabarito publicado (oficial ou de resolução reconhecida).`,
     // a = nome do conteúdo: o resultado separa os acertos por conteúdo
     itens: escolhidas.map((q) => ({ m, id: q.id, a: nome(q.sub) })),
     segPorQuestao: 180,
   };
+}
+
+/** sid de um simulado por conteúdo começado antes de 15/12/2026 (sem a quantidade no fim); null nos outros */
+export function sidConteudoSemQtd(sid: string): string | null {
+  return sid.startsWith('conteudo:') && /:\d+$/.test(sid) ? sid.replace(/:\d+$/, '') : null;
 }
 
 /** Classe de cor do simulado: o por conteúdo leva a cor da matéria (montar e resultado, dono 23/11/2026);
@@ -175,4 +186,46 @@ export function planoRefazer(f: Pick<SimuladoFeito, 'sid' | 'titulo' | 'ts' | 'i
     itens,
     segPorQuestao,
   };
+}
+
+/** Casa da folha de respostas e do gabarito do simulado da prova inteira (dono, 16/12/2026: "o usuário não irá abrir
+ *  [as anuladas], apenas irá aparecer no gabarito ou no número de questões que será feita durante os simulados como
+ *  questão anulada, representada por um pequeno texto no lugar do número da questão: Anulada"). `pos` é o número que a
+ *  casa mostra (1, 2, …), contando as anuladas; `i` é o índice do item no simulado. */
+export type CasaFolha = { anulada: true; pos: number } | { anulada: false; pos: number; i: number };
+
+/** Números na prova das questões anuladas (pela banca: sem gabarito ou em fora.anuladas; pelo Aprendice: em
+ *  fora.anuladas_aprendice). Nunca entram no simulado; só ocupam o lugar delas na folha. */
+export function anuladasDaProva(p: Pick<ProvaCompleta, 'questoes' | 'fora'>): number[] {
+  const ns = new Set<number>(p.questoes.filter((q) => !q.gab).map((q) => q.n));
+  for (const n of [...(p.fora?.anuladas || []), ...(p.fora?.anuladas_aprendice || [])]) ns.add(n);
+  return [...ns].sort((a, b) => a - b);
+}
+
+/** Folha com as anuladas no lugar delas, pela ordem da prova. Simulado por conteúdo (sem prova) ou item sem número na
+ *  prova: a folha fica como antes, só com os itens. Num dia do ENEM (sid com ":d1"/":d2") só entram as anuladas entre a
+ *  primeira e a última questão do dia. */
+export function casasDaFolha(itens: { id: string }[], p: Pick<ProvaCompleta, 'questoes' | 'fora'> | null | undefined, sid = ''): CasaFolha[] {
+  const nDe = new Map((p?.questoes || []).map((q) => [q.id, q.n]));
+  const ns = itens.map((x) => nDe.get(x.id));
+  if (!p || ns.some((n) => n === undefined)) return itens.map((_, i) => ({ anulada: false, pos: i + 1, i }));
+  let anul = anuladasDaProva(p);
+  if (/:d[12]$/.test(sid) && ns.length) {
+    const lo = Math.min(...(ns as number[])), hi = Math.max(...(ns as number[]));
+    anul = anul.filter((n) => n > lo && n < hi);
+  }
+  const out: CasaFolha[] = [];
+  let k = 0, pos = 0;
+  ns.forEach((n, i) => {
+    while (k < anul.length && anul[k] < (n as number)) { out.push({ anulada: true, pos: ++pos }); k++; }
+    out.push({ anulada: false, pos: ++pos, i });
+  });
+  while (k < anul.length) { out.push({ anulada: true, pos: ++pos }); k++; }
+  return out;
+}
+
+/** Número que o item i mostra no simulado (cabeçalho, folha, gabarito), contando as anuladas antes dele. */
+export function posDoItem(casas: CasaFolha[], i: number): number {
+  const c = casas.find((x) => !x.anulada && x.i === i);
+  return c ? c.pos : i + 1;
 }

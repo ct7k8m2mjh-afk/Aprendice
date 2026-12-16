@@ -89,7 +89,7 @@
     "texto": "Pintar a lateral externa do vaso é cobrir a área lateral do cilindro: um retângulo de largura igual ao comprimento da base e altura do vaso. Com a área, conte quantas receitas de 450 cm² são necessárias. Depois calcule o custo de uma receita, com o azeite e o urucum, e multiplique.",
     "formulas": [
      "área lateral do cilindro = 2πr × h",
-     "receitas = área ÷ 450 cm²",
+     "receitas = área/450 cm²",
      "custo de um ingrediente = quantidade usada × preço por unidade"
     ],
     "simbolos": [
@@ -111,8 +111,8 @@
    "passos": [
     {
      "faz": "Calcule a área lateral",
-     "conta": "2 × 3 × 10 × 30 = 1 800 cm²",
-     "porque": "A lateral aberta é um retângulo: comprimento da base (2πr = 60 cm) por altura (30 cm). Base e boca não são pintadas.",
+     "conta": "A = 2π × r × h → A = 2 × 3 × 10 × 30 → A = 1800 cm²",
+     "porque": "Só a lateral é pintada. Aberta, ela é um retângulo: comprimento da base (2πr) por altura. O texto dá raio 10 cm e altura 30 cm, e a questão manda usar π = 3.",
      "tipo": "calcular"
     },
     {
@@ -123,20 +123,14 @@
     },
     {
      "faz": "Calcule o custo de uma receita",
-     "conta": "30 × 60/1000 = 1,80 | 12 × 2/100 = 0,24 → 1,80 + 0,24 = 2,04",
+     "conta": "30 × 60/1000 = 1,80 | 12 × 2/100 = 0,24 | 1,80 + 0,24 = 2,04",
      "porque": "O azeite custa R$ 60,00 por 1 000 mL e a receita usa 30 mL; o urucum custa R$ 2,00 por 100 g e a receita usa 12 g.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pelas receitas",
      "conta": "4 × 2,04 = 8,16",
-     "porque": "Quatro receitas, cada uma a R$ 2,04.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "R$ 8,16 → alternativa A",
-     "porque": "É o custo total de matéria-prima para pintar a lateral.",
+     "porque": "Quatro receitas, cada uma a R$ 2,04: R$ 8,16 de matéria-prima.",
      "tipo": "concluir"
     }
    ],
@@ -144,11 +138,11 @@
    "checagem": "Some os ingredientes todos de uma vez: 4 receitas usam 120 mL de azeite (120 × 0,06 = R$ 7,20) e 48 g de urucum (48 × 0,02 = R$ 0,96). Total: 7,20 + 0,96 = R$ 8,16.",
    "erradas": {
     "B": "R$ 7,20 sai de contar só o azeite: 4 × 1,80 = 7,20. Faltou o urucum, R$ 0,96.",
-    "C": "R$ 4,50 não confere: dividido pelo custo de uma receita, 4,50 ÷ 2,04 ≈ 2,2, que não é o número de receitas para cobrir 1 800 cm².",
+    "C": "R$ 4,50 não confere: dividido pelo custo de uma receita, 4,50/2,04 ≈ 2,2, que não é o número de receitas para cobrir 1 800 cm² (são 4).",
     "D": "R$ 1,68 não confere: é menos que uma única receita (R$ 2,04), que pinta só 450 cm² dos 1 800 cm².",
     "E": "R$ 0,96 sai de contar só o urucum: 4 × 0,24 = 0,96. Faltou o azeite, R$ 7,20."
    },
-   "armadilha": "Esquecer um dos dois ingredientes da receita: o custo é azeite mais urucum.",
+   "armadilha": "Contar só o azeite, 4 × 1,80 = R$ 7,20 (alternativa B): a receita leva também 12 g de urucum, R$ 0,24 por receita, e o total é 4 × 2,04 = R$ 8,16.",
    "alerta": "",
    "essencial": {
     "pede": "O custo da tinta para pintar a área lateral de um cilindro de raio 10 cm e altura 30 cm.",
@@ -164,8 +158,8 @@
   ],
   "quadro": [
    {
-    "linha": "2 × 3 × 10 × 30 = 1 800",
-    "nota": "área lateral em cm²"
+    "linha": "A = 2π × r × h → A = 2 × 3 × 10 × 30 → A = 1800 cm²",
+    "nota": "área lateral"
    },
    {
     "linha": "1800/450 = 4",
@@ -190,7 +184,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6163d54d": {
   "n": "14",
@@ -205,8 +202,8 @@
    "antes": {
     "texto": "Miniatura proporcional quer dizer que raio e altura encolhem pelo mesmo fator. O raio passou de 10 cm para 2 cm, fator 1/5; então a altura vai de 30 cm para 6 cm. Depois é só a fórmula do cilindro.",
     "formulas": [
-     "fator = raio da miniatura ÷ raio do vaso",
-     "V = π · r² · h"
+     "fator = raio da miniatura/raio do vaso",
+     "V = π × r² × h"
     ],
     "simbolos": [
      [
@@ -228,66 +225,62 @@
     {
      "faz": "Ache o fator de redução",
      "conta": "k = 2/10 → k = 1/5",
-     "porque": "Comparar o raio da miniatura com o do vaso diz quanto tudo encolheu.",
+     "porque": "Proporcional quer dizer que todas as medidas são multiplicadas pelo mesmo fator. O raio passou de 10 cm (vaso) para 2 cm (miniatura).",
      "tipo": "calcular"
     },
     {
      "faz": "Reduza a altura no mesmo fator",
-     "conta": "h = 30 · 1/5 → h = 6 cm",
-     "porque": "Proporcional: altura e raio diminuem na mesma razão.",
+     "conta": "h = 30 × 1/5 → h = 6 cm",
+     "porque": "A altura do vaso, 30 cm, é multiplicada pelo mesmo fator do raio.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume da miniatura",
-     "conta": "V = π · 2² · 6 → V = π · 4 · 6 = 24π cm³",
-     "porque": "Área da base vezes altura.",
+     "conta": "V = π × r² × h → V = π × 2² × 6 → V = π × 4 × 6 → V = 24π cm³",
+     "porque": "Volume do cilindro: área da base (π × r²) vezes a altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "24π cm³ → alternativa B",
-     "porque": "É o volume da miniatura pedido.",
+     "conta": "",
+     "porque": "24π cm³ é o volume da miniatura: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 24π cm³",
-   "checagem": "Pelo fator ao cubo: o vaso tem π · 10² · 30 = 3000π cm³, e (1/5)³ = 1/125; 3000π/125 = 24π. Fecha.",
+   "checagem": "Pelo fator ao cubo: o vaso tem π × 10² × 30 = 3000π cm³, e (1/5)³ = 1/125, então 3000π/125 = 24π. Fecha.",
    "erradas": {
-    "A": "30π não confere: π · 2² · h = 30π exigiria altura de 7,5 cm, mas a altura proporcional é 30 ÷ 5 = 6 cm.",
-    "C": "18π não confere: exigiria altura de 18 ÷ 4 = 4,5 cm, e a altura proporcional é 6 cm.",
-    "D": "12π sai de esquecer o quadrado do raio: π · 2 · 6 = 12π. A fórmula é π · r² · h = π · 4 · 6.",
-    "E": "6π não confere: exigiria altura de 6 ÷ 4 = 1,5 cm, e a altura proporcional é 6 cm."
+    "A": "30π não confere: π × 2² × h = 30π exigiria altura de 30/4 = 7,5 cm, mas a altura proporcional é 30/5 = 6 cm.",
+    "C": "18π não confere: π × 2² × h = 18π exigiria altura de 18/4 = 4,5 cm, e a altura proporcional é 6 cm.",
+    "D": "12π sai de esquecer o quadrado do raio: π × 2 × 6 = 12π. A fórmula é π × r² × h = π × 4 × 6.",
+    "E": "6π não confere: π × 2² × h = 6π exigiria altura de 6/4 = 1,5 cm, e a altura proporcional é 6 cm."
    },
-   "armadilha": "Manter a altura de 30 cm ou esquecer de elevar o raio ao quadrado: na miniatura proporcional, a altura também cai para 1/5.",
+   "armadilha": "Esquecer de elevar o raio ao quadrado: π × 2 × 6 = 12π, a alternativa D. A fórmula é π × r² × h = π × 4 × 6 = 24π.",
    "alerta": "",
    "essencial": {
     "pede": "O volume da miniatura proporcional com raio 2 cm.",
-    "chave": "Fator 1/5: altura 6 cm, V = π · 4 · 6 = 24π cm³.",
+    "chave": "Fator 1/5: altura 6 cm, V = π × 4 × 6 = 24π cm³.",
     "cuidado": "Reduza a altura pelo mesmo fator e eleve o raio ao quadrado."
    }
   },
   "caminhos": [
    {
     "nome": "fator ao cubo",
-    "ideia": "Volumes de sólidos semelhantes variam com o cubo do fator: 3000π · (1/5)³ = 3000π/125 = 24π."
+    "ideia": "Volumes de sólidos semelhantes variam com o cubo do fator: 3000π × (1/5)³ = 3000π/125 = 24π."
    }
   ],
   "quadro": [
    {
-    "linha": "k = 2/10 = 1/5",
+    "linha": "k = 2/10 → k = 1/5",
     "nota": "fator do raio"
    },
    {
-    "linha": "h = 30 · 1/5 = 6",
+    "linha": "h = 30 × 1/5 → h = 6 cm",
     "nota": "altura no mesmo fator"
    },
    {
-    "linha": "V = π · 2² · 6",
-    "nota": "fórmula do cilindro"
-   },
-   {
-    "linha": "V = π · 4 · 6 = 24π cm³",
-    "nota": "2² = 4"
+    "linha": "V = π × r² × h → V = π × 2² × 6 → V = π × 4 × 6 → V = 24π cm³",
+    "nota": "volume do cilindro, 2² = 4"
    }
   ],
   "visual": null,
@@ -300,7 +293,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb07c4be7": {
   "n": "26",
@@ -328,32 +324,26 @@
    "passos": [
     {
      "faz": "Conte as regiões da figura",
-     "conta": "espaços menores: 12 | médios: 18 | maiores: 6\n12 + 18 + 6 = 36 regiões",
-     "porque": "Separar os espaços por tamanho evita contar duas vezes ou pular algum: cada espaço entra em um grupo só.",
+     "conta": "centro: 6 | 2º anel: 6 | 3º anel: 12 | borda: 12\n6 + 6 + 12 + 12 = 36",
+     "porque": "Contar anel por anel, do centro para a borda, usando a simetria (o desenho se repete 6 vezes em volta do centro), evita contar duas vezes ou pular algum espaço: 6 pétalas no centro, 6 espaços em volta delas, 12 espaços pequenos no anel do meio e 12 encostados no círculo (6 grandes e 6 médios).",
      "tipo": "localizar"
     },
     {
      "faz": "Escolha uma cor por região",
      "conta": "4 × 4 × … × 4 (36 vezes) → 4³⁶",
-     "porque": "Cada região pode receber qualquer uma das 4 cores, sem depender das outras: as escolhas se multiplicam.",
+     "porque": "Cada região pode receber qualquer uma das 4 cores, sem depender das outras: as escolhas se multiplicam. 4 multiplicado por ele mesmo 36 vezes se escreve 4³⁶. A mandala está fixa, então pinturas que só diferem por um giro contam como diferentes: 4³⁶, alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "4³⁶ → alternativa D",
-     "porque": "A posição da mandala está fixa, então pinturas que só diferem por um giro contam como diferentes; não há nada a dividir.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 4³⁶.",
-   "checagem": "Conte de novo do centro para a borda, anel por anel, e marque cada espaço contado: o total volta a ser 36. Cada espaço vale um fator 4, logo 4³⁶.",
+   "checagem": "Conte de novo do centro para a borda, anel por anel, e marque cada espaço contado: 6 + 6 + 12 + 12 = 36. Cada espaço vale um fator 4, logo 4³⁶.",
    "erradas": {
     "A": "4¹ = 4 é o número de cores para um único espaço; a mandala tem 36 espaços, e cada um escolhe a sua cor.",
-    "B": "4¹² não confere: corresponderia a só 12 espaços, e a mandala tem 36.",
-    "C": "4²⁴ não confere: corresponderia a 24 espaços, e a contagem dá 36.",
-    "E": "4⁴⁸ não confere: corresponderia a 48 espaços, mais do que os 36 da figura."
+    "B": "4¹² sai de contar só os 12 espaços pequenos do anel do meio, como se fossem os únicos; a mandala tem 36 espaços, e cada um recebe a sua cor.",
+    "C": "4²⁴ sai de contar só os 24 espaços de dentro e esquecer os 12 encostados no círculo (6 grandes e 6 médios): 24 + 12 = 36.",
+    "E": "4⁴⁸ não confere: a figura não tem 48 espaços. O engano que chega perto é contar duas vezes os 12 pequenos do anel do meio (36 + 12 = 48); marcar cada espaço já contado derruba."
    },
-   "armadilha": "Errar a contagem das regiões: o expoente é exatamente o número de espaços da mandala.",
+   "armadilha": "Esquecer o anel encostado no círculo (6 espaços grandes e 6 médios) deixa só 24 espaços e leva a 4²⁴, a alternativa C; a mandala tem 36 espaços.",
    "alerta": "",
    "essencial": {
     "pede": "De quantas maneiras pintar a mandala fixa com 4 cores, uma por espaço.",
@@ -369,12 +359,12 @@
   ],
   "quadro": [
    {
-    "linha": "12 + 18 + 6 = 36",
-    "nota": "contar as regiões por tamanho"
+    "linha": "6 + 6 + 12 + 12 = 36",
+    "nota": "contar os espaços anel por anel"
    },
    {
     "linha": "4 × 4 × … × 4 (36 vezes) = 4³⁶",
-    "nota": "uma cor por região"
+    "nota": "uma cor por espaço"
    }
   ],
   "visual": {
@@ -391,7 +381,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa81f75c7": {
   "n": "6",
@@ -424,8 +417,8 @@
    "passos": [
     {
      "faz": "Ache a moda",
-     "conta": "8,5 aparece 3 vezes (2008, 2009, 2010) | 9,3 aparece 2 vezes → moda = 8,5",
-     "porque": "Nenhum outro valor se repete tanto quanto 8,5.",
+     "conta": "",
+     "porque": "Moda é o valor que mais se repete: 8,5 aparece 3 vezes (2008, 2009 e 2010); 9,3 aparece 2 vezes (2013 e 2014); os outros, uma vez. Moda = 8,5.",
      "tipo": "localizar"
     },
     {
@@ -437,13 +430,7 @@
     {
      "faz": "Calcule a mediana",
      "conta": "(8º + 9º)/2 = (8,5 + 8,5)/2 = 8,5",
-     "porque": "Com 16 valores, o meio fica entre o 8º e o 9º, e os dois são 8,5.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "moda 8,5 e mediana 8,5 → alternativa C",
-     "porque": "A pergunta pede as duas medidas, nessa ordem.",
+     "porque": "Mediana é o valor do meio da lista em ordem. Com 16 valores, o meio fica entre o 8º e o 9º, e os dois são 8,5. Moda 8,5 e mediana 8,5: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -455,7 +442,7 @@
     "D": "10,2 de moda sai de tomar a maior barra (2018) como moda; 10,2 aparece uma vez só. E 8,6 é o 9º valor na ordem dos anos, sem ordenar.",
     "E": "10,2 de moda sai de tomar a maior barra (2018) como moda; 10,2 aparece uma vez só, enquanto 8,5 aparece três vezes."
    },
-   "armadilha": "A moda é o valor que mais se repete (8,5), não a barra mais alta (10,2).",
+   "armadilha": "Tomar como moda a barra mais alta, 10,2, leva às alternativas D e E: moda é o valor que mais se repete, e 10,2 aparece uma vez só, enquanto 8,5 aparece 3 vezes.",
    "alerta": "",
    "essencial": {
     "pede": "A moda e a mediana do número de visitantes de 2007 a 2022.",
@@ -471,15 +458,7 @@
   ],
   "quadro": [
    {
-    "linha": "8,5 aparece 3 vezes → moda = 8,5",
-    "nota": "valor mais repetido"
-   },
-   {
-    "linha": "16 valores → posições 8 e 9",
-    "nota": "meio da lista ordenada"
-   },
-   {
-    "linha": "(8,5 + 8,5)/2 = 8,5",
+    "linha": "(8º + 9º)/2 = (8,5 + 8,5)/2 = 8,5",
     "nota": "mediana"
    }
   ],
@@ -493,7 +472,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0969d73a": {
   "n": "28",
@@ -525,32 +507,32 @@
    "passos": [
     {
      "faz": "Conte os rolês com 3 ou mais estrelas",
-     "conta": "9 + 14 + 10 → 33 rolês",
-     "porque": "A alternativa A fala só desse grupo: 5, 4 e 3 estrelas.",
+     "conta": "9 + 14 + 10 = 33",
+     "porque": "A alternativa A fala só dos rolês com 3 ou mais estrelas. No quadro de satisfação, 5, 4 e 3 estrelas têm 9, 14 e 10 rolês.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as vagas pagas",
-     "conta": "3 + 16 + 9 → 28 rolês pagos",
-     "porque": "Alto, mediano e baixo somam 28 rolês no quadro de custo; o resto dos 40 é gratuito (12).",
+     "conta": "3 + 16 + 9 = 28",
+     "porque": "No quadro de custo, alto, mediano e baixo têm 3, 16 e 9 rolês: são os pagos. Os outros 12 dos 40 são gratuitos.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare os dois números",
-     "conta": "33 − 28 = 5 → pelo menos 5 gratuitos com 3 ou mais estrelas",
-     "porque": "Mesmo que todos os 28 pagos estivessem entre os 33, sobrariam 5 rolês desse grupo sem custo pago: são gratuitos.",
+     "conta": "33 − 28 = 5",
+     "porque": "Mesmo que os 28 rolês pagos estivessem todos entre os 33 de 3 ou mais estrelas, sobrariam 33 − 28 = 5 rolês desse grupo sem custo pago: pelo menos 5 (no mínimo 5) são gratuitos.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste as outras com um contraexemplo",
-     "conta": "B, C, D, E: cada uma pode falhar numa distribuição possível",
-     "porque": "Nada impede, por exemplo, que os 3 de custo alto tenham 3 ou menos estrelas (C cai) ou que os 9 de 5 estrelas sejam todos medianos (E cai).",
+     "conta": "",
+     "porque": "\"É correto afirmar\" pede o que vale em qualquer forma de cruzar as duas tabelas, e as outras podem falhar: os 3 de custo alto podem ter todos 3 ou menos estrelas (a alternativa C falha), e os 9 de 5 estrelas podem estar todos no custo mediano (a alternativa E falha).",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "única garantida → alternativa A",
-     "porque": "Só A vale em qualquer forma de cruzar as duas tabelas.",
+     "conta": "",
+     "porque": "Só a alternativa A vale em qualquer cruzamento das duas tabelas.",
      "tipo": "concluir"
     }
    ],
@@ -562,7 +544,7 @@
     "D": "Não garantida: os 9 de custo baixo cabem todos entre os 26 rolês que não têm 4 estrelas, sem nenhum de 4 estrelas.",
     "E": "Não garantida: os 9 rolês de 5 estrelas podem estar todos numa só categoria, por exemplo os 16 de custo mediano."
    },
-   "armadilha": "\"É correto afirmar\" aqui é \"tem de ser verdade\": alternativa que pode acontecer, mas não é obrigatória, está errada.",
+   "armadilha": "Ver que os 14 rolês de 4 estrelas cabem nos 16 de custo mediano e concluir que estão todos lá (alternativa B): caber não obriga. \"É correto afirmar\" pede o que vale em qualquer cruzamento das duas tabelas.",
    "alerta": "",
    "essencial": {
     "pede": "Qual afirmação vale em qualquer cruzamento das duas tabelas de 40 rolês.",
@@ -578,20 +560,16 @@
   ],
   "quadro": [
    {
-    "linha": "3+ estrelas: 9 + 14 + 10 = 33",
-    "nota": "o grupo da alternativa A"
+    "linha": "9 + 14 + 10 = 33",
+    "nota": "rolês com 3 ou mais estrelas"
    },
    {
-    "linha": "pagos: 3 + 16 + 9 = 28",
-    "nota": "alto + mediano + baixo"
+    "linha": "3 + 16 + 9 = 28",
+    "nota": "rolês pagos"
    },
    {
     "linha": "33 − 28 = 5",
-    "nota": "rolês de 3+ estrelas que não cabem nos pagos"
-   },
-   {
-    "linha": "≥ 5 gratuitos com 3+ estrelas → A",
-    "nota": "conclusão garantida"
+    "nota": "no mínimo 5 gratuitos com 3 ou mais estrelas"
    }
   ],
   "visual": null,
@@ -604,7 +582,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8c018e6c": {
   "n": "1",
@@ -726,7 +707,7 @@
     "texto": "Os dias da semana se repetem de 7 em 7. Conte quantos dias se passam de 3 de janeiro até 15 de abril e veja o resto da divisão por 7: é esse resto que anda na semana. O ano é bissexto, então fevereiro tem 29 dias.",
     "formulas": [
      "dias passados = (31 − 3) + 29 + 31 + 15",
-     "dia da semana anda o resto de (dias passados ÷ 7)"
+     "o dia da semana anda o resto da divisão dos dias passados por 7"
     ],
     "simbolos": [
      [
@@ -749,20 +730,20 @@
     },
     {
      "faz": "Tire as semanas inteiras",
-     "conta": "103 ÷ 7 → 103 = 14 × 7 + 5 → resto 5",
-     "porque": "As 14 semanas inteiras voltam sempre ao mesmo dia da semana; só os 5 dias que sobram mudam o dia.",
+     "conta": "103 = 14 × 7 + 5",
+     "porque": "Dividindo 103 por 7 dá 14 semanas inteiras e resto 5. As 14 semanas voltam ao mesmo dia da semana; só os 5 dias que sobram mudam o dia.",
      "tipo": "calcular"
     },
     {
      "faz": "Ande 5 dias a partir de quarta",
-     "conta": "quarta + 5 → quinta, sexta, sábado, domingo, segunda → segunda-feira",
-     "porque": "Cada dia a mais avança um dia na semana.",
+     "conta": "quarta + 5 → segunda",
+     "porque": "Cada dia a mais avança um dia na semana: quinta, sexta, sábado, domingo, segunda.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "15 de abril → segunda-feira → alternativa A",
-     "porque": "O Dia Mundial da Arte, 15 de abril, cai na segunda-feira.",
+     "conta": "",
+     "porque": "O Dia Mundial da Arte, 15 de abril, cai numa segunda-feira: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -772,9 +753,9 @@
     "B": "Terça sai de contar os dois extremos: 104 dias = 14 × 7 + 6, e quarta + 6 = terça. De 3 a 15 passam 103 dias, não 104.",
     "C": "Quarta exigiria um número de dias múltiplo de 7; 103 = 14 × 7 + 5 deixa resto 5, não 0.",
     "D": "Quinta sai de usar o dia do ano de 15/4 sem descontar os 3 dias: 106 = 15 × 7 + 1, e quarta + 1 = quinta.",
-    "E": "Sexta exigiria resto 2 na divisão por 7; os 103 dias deixam resto 5, então sexta não confere."
+    "E": "Sexta exigiria resto 2 na divisão por 7, mas 103 = 14 × 7 + 5 deixa resto 5."
    },
-   "armadilha": "Contar o dia de partida e o de chegada (104 em vez de 103) desloca a resposta em um dia.",
+   "armadilha": "Contar o dia de partida e o de chegada (104 em vez de 103) e marcar terça-feira, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "O dia da semana de 15 de abril num ano bissexto em que 3 de janeiro é quarta.",
@@ -790,15 +771,11 @@
   ],
   "quadro": [
    {
-    "linha": "(31 − 3) + 29 + 31 + 15 = 103",
-    "nota": "dias de 3/1 a 15/4"
-   },
-   {
     "linha": "103 = 14 × 7 + 5",
     "nota": "tira as semanas inteiras"
    },
    {
-    "linha": "quarta + 5 = segunda",
+    "linha": "quarta + 5 → segunda",
     "nota": "avança o resto"
    }
   ],
@@ -812,7 +789,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P03d12517": {
   "n": "34",
@@ -840,20 +820,14 @@
    "passos": [
     {
      "faz": "Conte quem fica entre os dois de cada lado",
-     "conta": "esquerda: 6ª → 5 crianças entre | direita: 7ª → 6 crianças entre",
-     "porque": "Se Letícia é a 6ª, há 5 crianças antes dela daquele lado; se é a 7ª do outro lado, há 6.",
-     "tipo": "localizar"
-    },
-    {
-     "faz": "Some todas as crianças da roda",
-     "conta": "Gustavo + Letícia + 5 + 6 → 1 + 1 + 5 + 6 → 13",
-     "porque": "Na roda só existem esses dois lados entre Gustavo e Letícia, mais os dois.",
+     "conta": "esquerda: 6 − 1 = 5 | direita: 7 − 1 = 6",
+     "porque": "Se Letícia é a 6ª à esquerda de Gustavo, há 5 crianças entre os dois desse lado; se é a 7ª à direita, há 6 do outro lado.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "13 crianças → alternativa C",
-     "porque": "A pergunta é o total de crianças na roda.",
+     "faz": "Some todas as crianças da roda",
+     "conta": "Gustavo + Letícia + 5 + 6 → 1 + 1 + 5 + 6 = 13",
+     "porque": "Na roda só existem esses dois lados entre Gustavo e Letícia, mais os dois. São 13 crianças: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -865,7 +839,7 @@
     "D": "14 sai de 6 + 7 + 1, somando Gustavo à parte sem perceber que Letícia já foi contada nas duas posições.",
     "E": "15 sai de 6 + 7 + 2, somando Gustavo e Letícia por fora, quando Letícia já está no 6 e no 7."
    },
-   "armadilha": "Contar Gustavo ou Letícia duas vezes, ou nenhuma: desenhe a roda antes de somar.",
+   "armadilha": "Somar 6 + 7 e ainda acrescentar Gustavo, chegando a 14 (alternativa D), sem perceber que Letícia já está contada no 6 e no 7, e Gustavo em nenhum.",
    "alerta": "",
    "essencial": {
     "pede": "O total de crianças na roda.",
@@ -881,15 +855,15 @@
   ],
   "quadro": [
    {
-    "linha": "6ª à esquerda → 5 entre",
+    "linha": "6 − 1 = 5",
     "nota": "de um lado"
    },
    {
-    "linha": "7ª à direita → 6 entre",
+    "linha": "7 − 1 = 6",
     "nota": "do outro lado"
    },
    {
-    "linha": "5 + 6 + 2 = 13",
+    "linha": "1 + 1 + 5 + 6 = 13",
     "nota": "mais Gustavo e Letícia"
    }
   ],
@@ -903,7 +877,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P90d737c6": {
   "n": "44",
@@ -938,45 +915,45 @@
    "pista": "Comece pelo 2º amistoso, o único em que Francisca aparece, e pergunte quem pode ser a outra atacante.",
    "passos": [
     {
-     "faz": "Monte o 2º amistoso",
-     "conta": "2º: Sônia, Carol, Maria, Francisca (A) → mais 1 A entre Sônia, Carol e Maria",
+     "faz": "Escreva a escalação do quadro",
+     "conta": "1º jogo: Lúcia, Carol, Maria, Alice | 2º jogo: Sônia, Carol, Maria, Francisca | 3º jogo: Maria, Lúcia, Alice, Sônia",
+     "porque": "É o trecho do quadro do técnico; cada jogo tem 2 zagueiras e 2 atacantes, e cada jogadora tem sempre a mesma posição.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Comece pelo 2º jogo",
+     "conta": "2º jogo: Francisca atacante | falta 1 atacante entre Sônia, Carol e Maria",
      "porque": "Com Francisca atacante, falta exatamente uma atacante nesse jogo; as outras duas são zagueiras.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste Carol atacante",
-     "conta": "Carol A → Sônia Z, Maria Z → 3º: Lúcia A, Alice A → 1º: Lúcia, Carol, Alice A → 3 atacantes",
+     "conta": "Carol atacante | Sônia e Maria zagueiras | 3º jogo: Lúcia e Alice atacantes | 1º jogo: Lúcia, Carol e Alice atacantes, 3 atacantes",
      "porque": "No 3º jogo Maria e Sônia já são as 2 zagueiras, então Lúcia e Alice viram atacantes; no 1º elas se juntam a Carol e passam de 2. Caso impossível.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste Sônia atacante",
-     "conta": "Sônia A → Carol Z, Maria Z → 1º: Lúcia A, Alice A → 3º: Lúcia, Alice, Sônia A → 3 atacantes",
+     "conta": "Sônia atacante | Carol e Maria zagueiras | 1º jogo: Lúcia e Alice atacantes | 3º jogo: Lúcia, Alice e Sônia atacantes, 3 atacantes",
      "porque": "No 1º jogo Carol e Maria já são as zagueiras; Lúcia e Alice viram atacantes e, no 3º, somam 3 com Sônia. Impossível também.",
      "tipo": "eliminar"
     },
     {
      "faz": "Fique com o caso que funciona",
-     "conta": "Maria A → Carol Z, Sônia Z → 1º: Carol Z, Maria A, Lúcia e Alice uma de cada",
-     "porque": "Esse caso respeita os três jogos. Carol e Sônia são zagueiras e Maria é atacante; Lúcia e Alice podem trocar entre si.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "Carol é sempre zagueira → alternativa B",
-     "porque": "Só a posição de Carol entre as alternativas é a mesma em todos os casos possíveis.",
+     "conta": "Maria atacante | Carol e Sônia zagueiras | Lúcia e Alice: uma zagueira e uma atacante",
+     "porque": "Esse caso respeita os três jogos, e Lúcia e Alice podem trocar entre si. Entre as alternativas, só a posição de Carol é a mesma em todos os casos possíveis: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — Carol é zagueira",
    "checagem": "Confira o caso que sobrou com Lúcia Z e Alice A: 1º jogo Lúcia Z, Carol Z, Maria A, Alice A; 2º Sônia Z, Carol Z, Maria A, Francisca A; 3º Maria A, Lúcia Z, Alice A, Sônia Z. Todos têm 2 e 2.",
    "erradas": {
-    "A": "Alice pode ser zagueira ou atacante: no caso possível, no 1º jogo Lúcia e Alice dividem uma vaga de cada, e as duas trocas funcionam.",
+    "A": "Sai de achar uma escalação que funciona, com Lúcia atacante e Alice zagueira, e parar nela. A troca, Lúcia zagueira e Alice atacante, também fecha 2 e 2 nos três jogos: Alice não é necessariamente zagueira.",
     "C": "Maria é atacante em todo caso possível: com Maria zagueira, os casos Carol atacante e Sônia atacante levam a um jogo com 3 atacantes.",
     "D": "Lúcia pode ser zagueira ou atacante, como Alice; a escalação fecha das duas formas, então não é necessariamente atacante.",
     "E": "Sônia é zagueira em todo caso possível: Sônia atacante obriga Lúcia e Alice a atacar no 1º jogo, e o 3º fica com 3 atacantes."
    },
-   "armadilha": "\"Necessariamente\" pede o que vale em TODOS os casos: Alice e Lúcia podem ser de uma posição ou de outra.",
+   "armadilha": "Achar uma escalação que funciona, por exemplo Lúcia atacante e Alice zagueira, e marcar a alternativa A; há outra escalação válida com Alice atacante, então Alice não é necessariamente zagueira.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação verdadeira em toda escalação possível.",
@@ -992,19 +969,19 @@
   ],
   "quadro": [
    {
-    "linha": "2º: Francisca A + 1 A entre Sônia, Carol, Maria",
-    "nota": "falta uma atacante"
+    "linha": "falta 1 atacante entre Sônia, Carol e Maria",
+    "nota": "Francisca já é uma"
    },
    {
-    "linha": "Carol A → 1º com 3 atacantes",
+    "linha": "1º jogo: Lúcia, Carol e Alice atacantes, 3 atacantes",
     "nota": "impossível"
    },
    {
-    "linha": "Sônia A → 3º com 3 atacantes",
+    "linha": "3º jogo: Lúcia, Alice e Sônia atacantes, 3 atacantes",
     "nota": "impossível"
    },
    {
-    "linha": "Maria A → Carol Z, Sônia Z",
+    "linha": "Carol e Sônia zagueiras",
     "nota": "único caso possível"
    }
   ],
@@ -1018,7 +995,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P74fa919a": {
   "n": "47",
@@ -1283,8 +1263,8 @@
    "passos": [
     {
      "faz": "Leia 2019 e 2020 no gráfico",
-     "conta": "2019 = 9,6 e 2020 = 2,7 (milhões)",
-     "porque": "A alternativa D fala de 2020; o ano anterior é 2019.",
+     "conta": "2019: 9,6 | 2020: 2,7",
+     "porque": "A alternativa D fala de 2020; o ano anterior é 2019. Os valores do gráfico estão em milhões de visitantes.",
      "tipo": "localizar"
     },
     {
@@ -1295,32 +1275,32 @@
     },
     {
      "faz": "Veja o tamanho da queda",
-     "conta": "2,7/9,6 ≈ 0,28 → queda de cerca de 72 %",
+     "conta": "2,7/9,6 ≈ 0,28 | 1 − 0,28 = 0,72 = 72%",
      "porque": "Sobrou só cerca de 28 % do público, a maior queda do gráfico, compatível com o fechamento de museus na pandemia de covid-19, em 2020.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste as outras pelo gráfico",
      "conta": "2009: 8,5 − 8,5 = 0",
-     "porque": "Em 2009 não houve redução; em 2015 houve queda (9,3 → 8,6), não aumento; em 2019 e 2022 as causas citadas são falsas.",
+     "porque": "Em 2009 não houve redução; em 2015 houve queda (de 9,3 para 8,6), não aumento. Em 2019 a queda existiu (de 10,2 para 9,6), mas o incêndio daquele ano em Paris foi na catedral de Notre-Dame, não no Louvre; em 2022 houve aumento (de 2,8 para 7,7), mas a França não saiu da União Europeia: quem saiu foi o Reino Unido.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "2020: redução por causa da covid-19 → alternativa D",
-     "porque": "Variação e causa estão certas só na D.",
+     "conta": "",
+     "porque": "Variação e causa estão certas só na alternativa D: queda em 2020, na pandemia de covid-19.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — em 2020, por causa da pandemia de covid-19, houve redução no número de visitantes",
    "checagem": "Olhe o ano seguinte: em 2021 o público ficou em 2,8 milhões e só em 2022 voltou a 7,7 milhões. Uma queda que dura dois anos e depois se recupera combina com a pandemia, não com um evento de um dia.",
    "erradas": {
-    "A": "Não confere pelo gráfico: 2008 e 2009 têm 8,5 milhões cada (8,5 − 8,5 = 0). Não houve redução em 2009.",
+    "A": "A pandemia de H1N1 em 2009 existiu, e por isso a frase parece certa; mas o gráfico não mostra redução: 2008 e 2009 têm 8,5 milhões cada (8,5 − 8,5 = 0).",
     "B": "Não confere: 2015 teve 8,6 milhões contra 9,3 em 2014, uma queda de 0,7 milhão, não aumento. E o roubo da Mona Lisa aconteceu em 1911.",
-    "C": "Houve queda em 2019 (10,2 → 9,6), mas a causa não confere: 9,6 milhões de visitantes não cabem num museu fechado por mais de um ano.",
+    "C": "Houve queda em 2019 (de 10,2 para 9,6 milhões), mas a causa é falsa: o incêndio de 2019 em Paris foi na catedral de Notre-Dame, não no Louvre, e 9,6 milhões de visitantes não cabem num museu fechado por mais de um ano.",
     "E": "Houve aumento em 2022 (2,8 → 7,7), mas a causa é falsa: a França não saiu da União Europeia; quem saiu foi o Reino Unido."
    },
-   "armadilha": "Aceitar uma causa só porque ela soa verdadeira, sem conferir no gráfico se a variação existiu e no sentido dito.",
+   "armadilha": "Aceitar a alternativa A porque a pandemia de H1N1 de 2009 existiu, sem conferir no gráfico: de 2008 para 2009 o público ficou em 8,5 milhões, não caiu.",
    "alerta": "",
    "essencial": {
     "pede": "O ano em que a variação em relação ao ano anterior e a causa apontada estão certas.",
@@ -1336,20 +1316,20 @@
   ],
   "quadro": [
    {
-    "linha": "2020 − 2019 = 2,7 − 9,6",
-    "nota": "ano da alternativa menos o anterior"
-   },
-   {
-    "linha": "2,7 − 9,6 = −6,9 milhões",
-    "nota": "sinal negativo: redução"
+    "linha": "2,7 − 9,6 = −6,9",
+    "nota": "milhões: o sinal negativo é redução"
    },
    {
     "linha": "2,7/9,6 ≈ 0,28",
-    "nota": "sobrou cerca de 28 %"
+    "nota": "sobrou cerca de 28%"
    },
    {
-    "linha": "queda de cerca de 72 % → D",
-    "nota": "a maior queda do gráfico"
+    "linha": "1 − 0,28 = 0,72 = 72%",
+    "nota": "queda de cerca de 72%"
+   },
+   {
+    "linha": "2009: 8,5 − 8,5 = 0",
+    "nota": "2009 sem redução"
    }
   ],
   "visual": null,
@@ -1362,6 +1342,9 @@
    ],
    "data": "2026-11-20",
    "lote": "mat-pend-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

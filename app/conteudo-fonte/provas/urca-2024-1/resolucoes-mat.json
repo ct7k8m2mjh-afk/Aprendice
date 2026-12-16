@@ -213,7 +213,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Tire o logaritmo dos dois lados de a^b = b^a: os expoentes descem multiplicando. Depois, log_b a é o quociente log a ÷ log b (mudança de base), e a igualdade já dá esse quociente.",
+    "texto": "Tire o logaritmo dos dois lados de a^b = b^a: os expoentes descem multiplicando. Depois, log_b a é o quociente log a/log b (mudança de base), e a igualdade já dá esse quociente.",
     "formulas": [
      "log (a^b) = b × log a",
      "log_b a = log a/log b"
@@ -230,37 +230,31 @@
     {
      "faz": "Aplique log nos dois lados",
      "conta": "a^b = b^a → b × log a = a × log b",
-     "porque": "O expoente desce multiplicando.",
+     "porque": "Como a > 1 e b > 1, os dois lados são positivos e dá para tirar o log (log sem base escrita é na base 10) dos dois. Propriedade da potência: log aᵇ = b × log a, o expoente desce multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o quociente dos logs",
-     "conta": "b × log a = a × log b → log a/log b = a/b",
-     "porque": "Divida os dois lados por b × log b; log b ≠ 0 porque b > 1.",
+     "conta": "(b × log a)/(b × log b) = (a × log b)/(b × log b) → log a/log b = a/b",
+     "porque": "Divida os dois lados por b × log b; log b ≠ 0 porque b > 1 (só o log de 1 é zero). O b de cima e de baixo cancela à esquerda, e o log b cancela à direita.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a mudança de base",
      "conta": "log_b a = log a/log b = a/b",
-     "porque": "O log de a na base b é o quociente dos logs decimais.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Responda",
-     "conta": "log_b a = a/b → alternativa B",
-     "porque": "É a forma da alternativa B.",
+     "porque": "Mudança de base: o log de a na base b é o log de a dividido pelo log de b, os dois na base 10, e o passo anterior diz que esse quociente vale a/b. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — a/b",
    "checagem": "Teste com a = 4 e b = 2, que satisfazem 4^2 = 2^4 = 16: log₂ 4 = 2 e a/b = 4/2 = 2. Fecha.",
    "erradas": {
-    "A": "a + b não confere: com a = b = 2 (2^2 = 2^2), log₂ 2 = 1, mas a + b = 4.",
-    "C": "ab não confere: com a = b = 2, log₂ 2 = 1, mas ab = 4.",
-    "D": "a − b não confere: com a = b = 2, log₂ 2 = 1, mas a − b = 0.",
-    "E": "a + 2b não confere: com a = b = 2, log₂ 2 = 1, mas a + 2b = 6."
+    "A": "Lembra que log transforma produto em soma e escreve uma soma no lugar do quociente. Mas o que aparece é b × log a = a × log b, e dividir dá log a/log b = a/b. Teste com a = b = 2 (2² = 2²): log₂ 2 = 1, e a + b = 4.",
+    "C": "Vê os dois produtos b × log a e a × log b e multiplica em vez de dividir. Isolar o quociente pede dividir por b × log b: log a/log b = a/b. Teste com a = b = 2: log₂ 2 = 1, e ab = 4.",
+    "D": "Confunde log a/log b com log a − log b, que é o log do quociente, e chega a a − b. A mudança de base é um quociente: log_b a = log a/log b = a/b. Teste com a = b = 2: log₂ 2 = 1, e a − b = 0.",
+    "E": "a + 2b não confere. Teste com a = b = 2, que cumpre a > 1, b > 1 e 2² = 2²: log₂ 2 = 1, mas a + 2b = 6. Pela igualdade, b × log a = a × log b, e dividindo por b × log b fica log_b a = a/b."
    },
-   "armadilha": "Os expoentes descem multiplicando os logs; o que sobra é uma razão, não uma soma ou diferença.",
+   "armadilha": "Confundir log a/log b com log a − log b (que é o log do quociente) e marcar a alternativa D, a − b. A mudança de base dá um quociente de logs: log_b a = log a/log b = a/b.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de log_b a, sabendo que a^b = b^a.",
@@ -286,10 +280,6 @@
    {
     "linha": "log a/log b = a/b",
     "nota": "divide por b × log b"
-   },
-   {
-    "linha": "log_b a = a/b",
-    "nota": "mudança de base"
    }
   ],
   "visual": null,
@@ -302,7 +292,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P622a7b93": {
   "n": "21",
@@ -341,25 +334,19 @@
     {
      "faz": "Ache o lado do hexágono",
      "conta": "lado = R = 6 cm",
-     "porque": "Os 6 triângulos com vértice no centro são equiláteros, então o lado vale o raio do círculo de fora.",
+     "porque": "Ligando o centro aos 6 vértices, saem 6 triângulos com ângulo de 360°/6 = 60° no centro e dois lados iguais ao raio; com os outros dois ângulos iguais, cada um tem 60° e o triângulo é equilátero. Então o lado do hexágono vale o raio do círculo de fora, 6 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o apótema",
      "conta": "r = 6 × √3/2 → r = 3√3 cm",
-     "porque": "O raio do círculo inscrito é a altura de um triângulo equilátero de lado 6.",
+     "porque": "O raio do círculo inscrito (o de dentro, que toca os seis lados) vai do centro ao meio de um lado: é o apótema, a altura de um dos triângulos equiláteros de lado 6. A altura do triângulo equilátero é lado × √3/2 (por Pitágoras, h² = 6² − 3² = 27).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área de C",
-     "conta": "π × (3√3)² → π × 27 → 27π cm²",
-     "porque": "(3√3)² = 9 × 3 = 27.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "27π cm² → alternativa C",
-     "porque": "É a área do círculo inscrito no hexágono.",
+     "conta": "área = π × (3√3)² → área = π × 27 → área = 27π cm²",
+     "porque": "A área do círculo é π × raio². (3√3)² = 9 × 3 = 27. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -368,14 +355,14 @@
    "erradas": {
     "A": "24π cm² não confere: daria r² = 24, r ≈ 4,90 cm, mas o apótema é 3√3 ≈ 5,20 cm.",
     "B": "9π cm² sai de tomar o meio lado como raio: r = 3 cm e 3² = 9. O 3 é a distância do meio do lado ao vértice, não ao centro.",
-    "D": "18π cm² sai de usar o apótema do quadrado, R√2/2: 6√2/2 = 3√2 e (3√2)² = 18. O polígono aqui é hexágono.",
+    "D": "18π cm² não confere: daria r² = 18, r ≈ 4,24 cm, menor que o apótema 3√3 ≈ 5,20 cm.",
     "E": "21π cm² não confere: daria r² = 21, r ≈ 4,58 cm, menor que o apótema 3√3 ≈ 5,20 cm."
    },
-   "armadilha": "Usar o raio 6 cm do círculo de fora, ou o meio lado 3 cm, como raio do círculo inscrito.",
+   "armadilha": "Tomar o meio lado, 3 cm, como raio do círculo de dentro: sai 9π cm², a alternativa B. O raio de C é o apótema, 3√3 cm.",
    "alerta": "",
    "essencial": {
     "pede": "A área do círculo inscrito num hexágono regular que está inscrito num círculo de raio 6 cm.",
-    "chave": "Lado = 6 e apótema = 6√3/2 = 3√3; área = π × 27.",
+    "chave": "Lado = 6 e apótema = 6√3/2 = 3√3, então a área é π × 27 = 27π cm².",
     "cuidado": "O raio do círculo inscrito é o apótema, não o raio do círculo de fora."
    }
   },
@@ -387,20 +374,16 @@
   ],
   "quadro": [
    {
-    "linha": "lado = R = 6",
+    "linha": "lado = R = 6 cm",
     "nota": "6 triângulos equiláteros"
    },
    {
-    "linha": "r = 6√3/2 = 3√3",
+    "linha": "r = 6 × √3/2 → r = 3√3 cm",
     "nota": "apótema"
    },
    {
-    "linha": "π(3√3)² = 27π",
+    "linha": "área = π × (3√3)² → área = π × 27 → área = 27π cm²",
     "nota": "área de C"
-   },
-   {
-    "linha": "27π cm²",
-    "nota": "letra C"
    }
   ],
   "visual": null,
@@ -413,7 +396,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P79f4d229": {
   "n": "18",
@@ -447,44 +433,44 @@
    "passos": [
     {
      "faz": "Ache cos x",
-     "conta": "cos²x = 1 − 16/25 → cos²x = 9/25 → cos x = −3/5",
-     "porque": "π/2 < x < π: 2º quadrante, cosseno negativo.",
+     "conta": "cos²x = 1 − (4/5)² → cos²x = 1 − 16/25 → cos²x = 9/25 → cos x = −3/5",
+     "porque": "Pela relação fundamental sen²x + cos²x = 1, com sen x = 4/5 (enunciado): cos²x = 1 − (4/5)². Como π/2 < x < π (2º quadrante), o cosseno é negativo.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o arco metade",
-     "conta": "cos²(x/2) = (1 + (−3/5))/2 → (2/5)/2 → cos²(x/2) = 1/5",
-     "porque": "1 − 3/5 = 2/5, e dividir por 2 dá 1/5.",
+     "conta": "cos²(x/2) = (1 + (−3/5))/2 → cos²(x/2) = (2/5)/2 → cos²(x/2) = 1/5",
+     "porque": "Para passar de x para x/2 usa-se o arco metade: de cos x = 2cos²(x/2) − 1 sai cos²(x/2) = (1 + cos x)/2. Com cos x = −3/5: 1 − 3/5 = 2/5, e dividir por 2 dá 1/5.",
      "tipo": "calcular"
     },
     {
      "faz": "Decida o sinal pelo quadrante de x/2",
-     "conta": "π/2 < x < π → π/4 < x/2 < π/2 → cos(x/2) = 1/√5",
+     "conta": "π/2 < x < π → π/4 < x/2 < π/2 | cos(x/2) = √(1/5) → cos(x/2) = 1/√5",
      "porque": "x/2 está no 1º quadrante, onde o cosseno é positivo.",
      "tipo": "localizar"
     },
     {
      "faz": "Inverta para a secante",
-     "conta": "sec(x/2) = 1/(1/√5) → √5",
+     "conta": "sec(x/2) = 1/(1/√5) → sec(x/2) = √5",
      "porque": "Secante é o inverso do cosseno.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "√5 → alternativa B",
-     "porque": "É o valor da letra B.",
+     "conta": "",
+     "porque": "sec(x/2) = √5 é a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — √5",
    "checagem": "Pelo arco duplo de volta: com cos(x/2) = 1/√5, cos x = 2cos²(x/2) − 1 = 2/5 − 1 = −3/5, e o seno de x fica 4/5 no 2º quadrante. Bate com o enunciado.",
    "erradas": {
-    "A": "A sai de dois erros juntos: usar (1 − cos x)/2, que dá 4/5 e sec = √5/2, e ainda pôr sinal negativo como se x/2 estivesse no 2º quadrante.",
-    "C": "C não confere: √3/2 ≈ 0,87 tem módulo menor que 1, e uma secante sempre tem módulo maior ou igual a 1.",
-    "D": "D sai de usar o quadrante de x em vez do de x/2: tomar cos(x/2) = −1/√5 dá sec(x/2) = −√5.",
-    "E": "E sai de usar (1 − cos x)/2, que é a fórmula de sen²(x/2): (1 + 3/5)/2 = 4/5, cos(x/2) = 2/√5 e sec = √5/2."
+    "A": "−√5/2 sai de dois erros juntos: usar (1 − cos x)/2, que dá cos²(x/2) = 4/5 e sec(x/2) = √5/2, e ainda pôr sinal negativo como se x/2 estivesse no 2º quadrante.",
+    "C": "√3/2 ≈ 0,87 é menor que 1, e a secante, inverso de um cosseno que fica entre −1 e 1, sempre tem módulo maior ou igual a 1.",
+    "D": "−√5 sai de tirar o sinal pelo quadrante de x (2º, cosseno negativo) em vez do de x/2: cos(x/2) = −1/√5 dá sec(x/2) = −√5.",
+    "E": "√5/2 sai de usar (1 − cos x)/2, que é a fórmula de sen²(x/2): (1 − (−3/5))/2 = 4/5, cos(x/2) = 2/√5 e sec(x/2) = √5/2."
    },
-   "armadilha": "O sinal de sec(x/2) vem do quadrante de x/2 (1º, positivo), e não do de x (2º, negativo).",
+   "armadilha": "O sinal de sec(x/2) vem do quadrante de x/2 (1º, positivo), e não do de x (2º, negativo): com o sinal de x sai −√5, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de sec(x/2), com sen x = 4/5 e x no 2º quadrante.",
@@ -500,19 +486,19 @@
   ],
   "quadro": [
    {
-    "linha": "cos²x = 1 − 16/25 = 9/25 → cos x = −3/5",
+    "linha": "cos²x = 1 − (4/5)² → cos²x = 1 − 16/25 → cos²x = 9/25 → cos x = −3/5",
     "nota": "2º quadrante"
    },
    {
-    "linha": "cos²(x/2) = (1 − 3/5)/2 = (2/5)/2 = 1/5",
+    "linha": "cos²(x/2) = (1 + (−3/5))/2 → cos²(x/2) = (2/5)/2 → cos²(x/2) = 1/5",
     "nota": "arco metade"
    },
    {
-    "linha": "π/4 < x/2 < π/2 → cos(x/2) = 1/√5",
+    "linha": "π/2 < x < π → π/4 < x/2 < π/2 | cos(x/2) = √(1/5) → cos(x/2) = 1/√5",
     "nota": "1º quadrante: positivo"
    },
    {
-    "linha": "sec(x/2) = 1/(1/√5) = √5",
+    "linha": "sec(x/2) = 1/(1/√5) → sec(x/2) = √5",
     "nota": "inverso do cosseno"
    }
   ],
@@ -526,7 +512,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4a1651c3": {
   "n": "26",
@@ -568,13 +557,7 @@
     {
      "faz": "Multiplique pela altura",
      "conta": "120 × 10 → 1200 m³",
-     "porque": "A parede tem 10 m de altura.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1200 m³ → alternativa D",
-     "porque": "É o concreto da parede.",
+     "porque": "Volume do prisma = área da base × altura: o anel de 120 m² vezes os 10 m de altura da parede. É o concreto da parede, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -582,11 +565,11 @@
    "checagem": "Divida a parede em 4 placas que não se sobrepõem, cada uma de 10 m × 3 m de seção e comprimento 13 − 3 = 10 m: 4 × 10 × 3 × 10 = 1200 m³.",
    "erradas": {
     "A": "690 sai de descontar a espessura de um lado só: (13² − 10²) × 10 = 690. A parede ocupa os dois lados do quadrado.",
-    "B": "1100 não confere: 1100 ÷ 10 = 110 m² de anel, e o anel mede 169 − 49 = 120 m².",
-    "C": "890 não confere: 890 ÷ 10 = 89 m², diferente dos 120 m² do anel.",
-    "E": "990 não confere: 990 ÷ 10 = 99 m², diferente dos 120 m² do anel."
+    "B": "1100 não confere: 1100/10 = 110 m² de anel, e o anel mede 169 − 49 = 120 m².",
+    "C": "890 não confere: 890/10 = 89 m², diferente dos 120 m² do anel.",
+    "E": "990 não confere: 990/10 = 99 m², diferente dos 120 m² do anel."
    },
-   "armadilha": "A espessura sai dos dois lados: o vão interno mede 13 − 6 = 7 m, não 10 m.",
+   "armadilha": "Descontar a espessura de um lado só: vão de 13 − 3 = 10 m e (13² − 10²) × 10 = 690 m³, alternativa A. A parede ocupa os dois lados, e o vão mede 13 − 6 = 7 m.",
    "alerta": "",
    "essencial": {
     "pede": "O volume de concreto da parede da caixa.",
@@ -602,15 +585,15 @@
   ],
   "quadro": [
    {
-    "linha": "13 − 2 · 3 = 7 m",
+    "linha": "13 − 2 × 3 → 13 − 6 → 7 m",
     "nota": "lado interno"
    },
    {
-    "linha": "13² − 7² = 169 − 49 = 120 m²",
+    "linha": "13² − 7² → 169 − 49 → 120 m²",
     "nota": "área do anel"
    },
    {
-    "linha": "120 · 10 = 1200 m³",
+    "linha": "120 × 10 → 1200 m³",
     "nota": "vezes a altura"
    }
   ],
@@ -624,7 +607,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pfa9a35a9": {
   "n": "17",
@@ -656,26 +642,26 @@
    "passos": [
     {
      "faz": "Conte o 7 nas unidades",
-     "conta": "7, 17, 27, ..., 137 → 14 números",
-     "porque": "Há um 7 nas unidades a cada 10 páginas; de 7 até 137 são (137 − 7) ÷ 10 + 1 = 14. A próxima, 147, passa de 145.",
+     "conta": "7, 17, 27, ..., 137: 14 números",
+     "porque": "Há um 7 nas unidades a cada 10 páginas; de 7 até 137 são (137 − 7)/10 + 1 = 14. A próxima, 147, passa de 145.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte o 7 nas dezenas",
-     "conta": "70, 71, ..., 79 → 10 números",
+     "conta": "70, 71, ..., 79: 10 números",
      "porque": "De 1 a 145 só a dezena 70 a 79 tem 7 na casa das dezenas; a 170 passa de 145.",
      "tipo": "calcular"
     },
     {
      "faz": "Confira as centenas",
-     "conta": "centenas de 1 a 145: só 0 ou 1 → nenhum 7",
+     "conta": "centenas de 1 a 145: só 0 ou 1, nenhum 7",
      "porque": "Nenhuma página chega a 700.",
      "tipo": "eliminar"
     },
     {
      "faz": "Some as casas",
-     "conta": "14 + 10 + 0 = 24 → alternativa C",
-     "porque": "O 77 entrou nas duas contagens de propósito: ele tem dois setes.",
+     "conta": "14 + 10 + 0 = 24",
+     "porque": "O 77 entrou nas duas contagens de propósito: ele tem dois setes. São 24 setes, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -687,7 +673,7 @@
     "D": "26 não confere: a contagem exata é 14 nas unidades + 10 nas dezenas = 24; não há outra página com 7 até 145.",
     "E": "27 não confere: são só 14 setes nas unidades e 10 nas dezenas até 145; nenhuma centena tem 7."
    },
-   "armadilha": "A pergunta é quantas vezes o algarismo aparece: o 77 vale dois.",
+   "armadilha": "Contar páginas com 7 em vez de algarismos 7 conta o 77 uma vez só: 14 + 10 − 1 = 23, a alternativa A; o 77 tem dois setes.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas vezes o algarismo 7 aparece na numeração de 1 a 145.",
@@ -703,15 +689,15 @@
   ],
   "quadro": [
    {
-    "linha": "unidades: 7, 17, ..., 137 → 14",
+    "linha": "7, 17, 27, ..., 137: 14 números",
     "nota": "um 7 a cada dez páginas"
    },
    {
-    "linha": "dezenas: 70 a 79 → 10",
+    "linha": "70, 71, ..., 79: 10 números",
     "nota": "só uma dezena com 7"
    },
    {
-    "linha": "14 + 10 = 24",
+    "linha": "14 + 10 + 0 = 24",
     "nota": "soma das casas"
    }
   ],
@@ -725,7 +711,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2c2d70a5": {
   "n": "29",
@@ -757,44 +746,38 @@
    "passos": [
     {
      "faz": "Liste as unidades",
-     "conta": "pares sem o zero: 2, 4, 6, 8 → 4 opções",
+     "conta": "pares sem o zero: 2, 4, 6, 8 (4 opções)",
      "porque": "O zero é par, mas o enunciado diz que o algarismo das unidades é diferente de zero.",
      "tipo": "localizar"
     },
     {
      "faz": "Liste as dezenas",
-     "conta": "múltiplos de 3 sem o zero: 3, 6, 9 → 3 opções",
-     "porque": "O zero também é múltiplo de 3 e também foi excluído.",
+     "conta": "múltiplos de 3 sem o zero: 3, 6, 9 (3 opções)",
+     "porque": "Múltiplo de 3 é o resultado de 3 × um inteiro; entre os algarismos, 0, 3, 6 e 9. O zero também foi excluído das dezenas.",
      "tipo": "localizar"
     },
     {
      "faz": "Liste as centenas",
-     "conta": "primos de 0 a 9: 2, 3, 5, 7 → 4 opções",
-     "porque": "O 2 é primo (o único par), e o 1 não é primo.",
+     "conta": "primos de 0 a 9: 2, 3, 5, 7 (4 opções)",
+     "porque": "Primo é o número maior que 1 que só se divide por 1 e por ele mesmo. O 2 é primo (o único par); 4, 6, 8 e 9 se dividem por 2 ou por 3; 0 e 1 não são primos.",
      "tipo": "localizar"
     },
     {
      "faz": "Multiplique as opções",
      "conta": "4 × 3 × 4 = 48",
-     "porque": "As escolhas de cada casa são independentes e se multiplicam.",
+     "porque": "A regra de cada casa não depende das outras: cada centena combina com cada dezena e cada unidade, então as opções se multiplicam. São 48 números, alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "48 → alternativa D",
-     "porque": "São 48 números desse tipo.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 48",
    "checagem": "Fixe a centena e conte: para cada primo há 3 × 4 = 12 finais (dezena e unidade); 4 primos × 12 = 48. Fecha.",
    "erradas": {
-    "A": "60 sai de aceitar o zero nas unidades: 4 × 3 × 5 = 60, ignorando que unidades e dezenas são diferentes de zero.",
+    "A": "60 sai de aceitar o zero nas unidades (0, 2, 4, 6, 8): 4 × 3 × 5 = 60. O enunciado exclui o zero das unidades.",
     "B": "52 não confere: não é múltiplo de 3 (5 + 2 = 7), e a contagem tem o fator 3 das dezenas.",
     "C": "64 sai de aceitar o zero nas dezenas: 4 × 4 × 4 = 64, com 0, 3, 6 e 9 como múltiplos de 3.",
     "E": "36 sai de esquecer que 2 é primo: 3 × 3 × 4 = 36, com só 3, 5 e 7 nas centenas."
    },
-   "armadilha": "Esquecer que o 2 é primo, ou deixar o zero entrar nas unidades e nas dezenas contra a regra do enunciado.",
+   "armadilha": "Esquecer que o 2 é primo deixa 3 opções nas centenas: 3 × 3 × 4 = 36, a alternativa E. O 2 é primo (o único par).",
    "alerta": "",
    "essencial": {
     "pede": "Quantos números de três algarismos cumprem as regras de cada casa.",
@@ -810,10 +793,6 @@
   ],
   "quadro": [
    {
-    "linha": "centenas: 2, 3, 5, 7 | dezenas: 3, 6, 9 | unidades: 2, 4, 6, 8",
-    "nota": "opções de cada casa"
-   },
-   {
     "linha": "4 × 3 × 4 = 48",
     "nota": "princípio multiplicativo"
    }
@@ -828,7 +807,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P94b2d4c5": {
   "n": "27",
@@ -869,15 +851,21 @@
    "pista": "Divida cada parcela do numerador por n(n − 1)/2 separadamente; o n(n − 1) some.",
    "passos": [
     {
+     "faz": "Escreva cada símbolo pela fórmula",
+     "conta": "(A(n,3) + P(n))/C(n,2) = 2n + 44 → (n(n − 1)(n − 2) + n!)/(n(n − 1)/2) = 2n + 44",
+     "porque": "A(n,3) (arranjo) conta as filas de 3 escolhidos entre n, com ordem: n opções para o 1º, n − 1 para o 2º e n − 2 para o 3º. P(n) (permutação) conta as ordens de n elementos: n! (fatorial de n) = n × (n − 1) × ... × 2 × 1. C(n,2) (combinação) conta os pares sem ordem: as n(n − 1) filas de 2 divididas por 2, porque AB e BA são o mesmo par.",
+     "tipo": "localizar"
+    },
+    {
      "faz": "Divida a primeira parcela",
      "conta": "(n(n − 1)(n − 2))/(n(n − 1)/2) → 2(n − 2)",
-     "porque": "O n(n − 1) cancela, e dividir por 1/2 é multiplicar por 2.",
+     "porque": "Uma fração com soma em cima se divide parcela por parcela. O n(n − 1) cancela, e dividir por 1/2 é multiplicar por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida a segunda parcela",
      "conta": "n!/(n(n − 1)/2) → 2(n − 2)!",
-     "porque": "n! = n(n − 1)(n − 2)!, então o n(n − 1) cancela de novo.",
+     "porque": "n! = n(n − 1)(n − 2)!, porque o fatorial de n é n vezes n − 1 vezes o fatorial de n − 2; então o n(n − 1) cancela de novo.",
      "tipo": "calcular"
     },
     {
@@ -889,25 +877,25 @@
     {
      "faz": "Ache n",
      "conta": "(n − 2)! = 24 = 4! → n − 2 = 4 → n = 6",
-     "porque": "4! = 4 × 3 × 2 × 1 = 24, e o 2 passa somando.",
+     "porque": "4! = 4 × 3 × 2 × 1 = 24, e só o fatorial de 4 dá 24 (3! = 6 e 5! = 120). O 2 passa somando.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste as afirmações",
-     "conta": "n = 6 → n + 1 = 7, primo → alternativa A",
-     "porque": "7 só é divisível por 1 e por 7.",
+     "conta": "n + 1 = 6 + 1 = 7",
+     "porque": "7 é primo: só é divisível (dá divisão sem resto) por 1 e por ele mesmo. É a alternativa A. As outras falham com n = 6: 6 não é quadrado perfeito, 6 + 2 = 8 é par, 6 não é divisível por 5 e 6 − 3 = 3 é ímpar.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — n + 1 é um número primo",
    "checagem": "Substitua n = 6 no enunciado: A(6,3) = 120, P(6) = 720, C(6,2) = 15; (120 + 720)/15 = 56, e 2 × 6 + 44 = 56. Fecha.",
    "erradas": {
-    "B": "Com n = 6, B não confere: 6 não é quadrado perfeito (fica entre 4 e 9).",
+    "B": "Sai de parar em (n − 2)! = 4! e achar n = 4, que é quadrado perfeito. Mas 4 é n − 2, então n = 6, e 6 não é quadrado perfeito (fica entre 4 e 9).",
     "C": "Com n = 6, C não confere: n + 2 = 8 é par.",
     "D": "Com n = 6, D não confere: 6 não é divisível por 5.",
     "E": "Com n = 6, E não confere: n − 3 = 3 é ímpar, não divisível por 2."
    },
-   "armadilha": "Esquecer o 2 do denominador de C(n,2): sem ele, a equação não se simplifica num fatorial exato.",
+   "armadilha": "Chegar a (n − 2)! = 4! e tomar n = 4: 4 = 2 × 2 é quadrado perfeito, alternativa B. Mas 4 é o valor de n − 2, então n = 6.",
    "alerta": "",
    "essencial": {
     "pede": "Qual propriedade vale para o n que satisfaz a equação.",
@@ -932,14 +920,14 @@
    },
    {
     "linha": "2(n − 2)! = 48",
-    "nota": "2n cancela; −4 passa somando"
+    "nota": "2n cancela, −4 passa somando"
    },
    {
     "linha": "(n − 2)! = 24 = 4!",
     "nota": "o 2 passa dividindo"
    },
    {
-    "linha": "n = 6 ; n + 1 = 7",
+    "linha": "n + 1 = 6 + 1 = 7",
     "nota": "primo"
    }
   ],
@@ -953,7 +941,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3ed3ed3c": {
   "n": "25",
@@ -969,8 +960,8 @@
     "texto": "Primeiro ache B, o outro encontro de r com a circunferência. Depois a reta s, perpendicular a r em B, encontra a circunferência em D. Como o ângulo em B é reto, o triângulo ABD é retângulo em B e a área é metade do produto dos catetos BA e BD.",
     "formulas": [
      "(x − 1)² + (y − 2)² = 9",
-     "retas perpendiculares: m₁ · m₂ = −1",
-     "área do triângulo retângulo = (cateto · cateto)/2"
+     "retas perpendiculares: m₁ × m₂ = −1",
+     "área do triângulo retângulo = (cateto × cateto)/2"
     ],
     "simbolos": [
      [
@@ -996,13 +987,13 @@
     {
      "faz": "Ache B na interseção de r com C",
      "conta": "y = x − 2 → (x − 1)² + (x − 4)² = 9 → 2x² − 10x + 8 = 0 → x² − 5x + 4 = 0 → x = 1 ou x = 4",
-     "porque": "x = 1 é o ponto A = (1, −1) já dado; o outro, x = 4, dá y = 2, então B = (4, 2).",
+     "porque": "Completando quadrados, C é (x − 1)² + (y − 2)² = 9: x² − 2x = (x − 1)² − 1 e y² − 4y = (y − 2)² − 4, e 4 + 1 + 4 = 9 (centro (1, 2), raio 3). Da reta, y = x − 2, então y − 2 = x − 4. x = 1 é o ponto A = (1, −1) já dado; x = 4 dá y = 2, então B = (4, 2).",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a reta s perpendicular em B",
      "conta": "m_r = 1 → m_s = −1 → y − 2 = −(x − 4) → y = −x + 6",
-     "porque": "Perpendicular troca a inclinação pelo inverso negativo; s passa por B.",
+     "porque": "r: y = x − 2 tem inclinação 1. Retas perpendiculares têm inclinações de produto −1, então s tem inclinação −1 e passa por B(4, 2).",
      "tipo": "calcular"
     },
     {
@@ -1013,26 +1004,26 @@
     },
     {
      "faz": "Calcule a área com os catetos",
-     "conta": "BA = √(9 + 9) = 3√2 ; BD = √(9 + 9) = 3√2 → área = (3√2 · 3√2)/2 = 18/2 = 9",
-     "porque": "O ângulo em B é reto (r ⟂ s), então BA e BD são os catetos.",
+     "conta": "BA = √(3² + 3²) = 3√2 | BD = √(3² + 3²) = 3√2 | área = (3√2 × 3√2)/2 = 18/2 = 9",
+     "porque": "Distâncias pelo teorema de Pitágoras: de B(4, 2) até A(1, −1) e até D(1, 5) andam 3 em x e 3 em y. O ângulo em B é reto (r ⟂ s), então BA e BD são os catetos, e a área é metade do produto deles.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "área de ABD = 9 → alternativa B",
-     "porque": "O valor pedido é a área, 9.",
+     "conta": "área de ABD = 9",
+     "porque": "O valor pedido é a área, 9: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 9",
-   "checagem": "A(1, −1) e D(1, 5) têm ponto médio (1, 2), o centro: AD é diâmetro, de comprimento 6, e a altura até ele vem de B(4, 2), que está a 3 da reta x = 1. Área = (6 · 3)/2 = 9. Fecha.",
+   "checagem": "A(1, −1) e D(1, 5) têm ponto médio (1, 2), o centro: AD é diâmetro, de comprimento 6, e a altura até ele vem de B(4, 2), que está a 3 da reta x = 1. Área = (6 × 3)/2 = 9. Fecha.",
    "erradas": {
     "A": "A não confere: a área de ABD, com catetos 3√2 e 3√2, é 9; 21 é mais que o dobro disso.",
     "C": "C não confere: 27 é o triplo da área; nem o produto dos catetos (18) chega lá.",
-    "D": "D sai de esquecer a metade: 3√2 · 3√2 = 18 é o produto dos catetos, a área é 18/2 = 9.",
-    "E": "E não confere: com base AD = 6 e altura 3, a área é 9, não 12."
+    "D": "D sai de esquecer a metade: 3√2 × 3√2 = 18 é o produto dos catetos; a área é 18/2 = 9.",
+    "E": "12 sai de usar AD = 6 como base e a abscissa 4 de B como altura: (6 × 4)/2 = 12. Mas a altura é a distância de B até a reta x = 1 de AD: 4 − 1 = 3, e a área é (6 × 3)/2 = 9."
    },
-   "armadilha": "A área do triângulo retângulo é metade do produto dos catetos; parar em 3√2 · 3√2 = 18 leva à D.",
+   "armadilha": "A área do triângulo retângulo é metade do produto dos catetos; parar em 3√2 × 3√2 = 18 leva à alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo ABD inscrito na circunferência.",
@@ -1043,7 +1034,7 @@
   "caminhos": [
    {
     "nome": "diâmetro e altura",
-    "ideia": "Ângulo inscrito reto enxerga o diâmetro: AD = 6 passa pelo centro, e a distância de B até x = 1 é 3, então área = (6 · 3)/2 = 9."
+    "ideia": "Ângulo inscrito reto enxerga o diâmetro: AD = 6 passa pelo centro, e a distância de B até x = 1 é 3, então área = (6 × 3)/2 = 9."
    }
   ],
   "quadro": [
@@ -1052,23 +1043,23 @@
     "nota": "substituir y = x − 2 na circunferência"
    },
    {
-    "linha": "x² − 5x + 4 = 0 → x = 1 ou 4",
+    "linha": "x² − 5x + 4 = 0 → x = 1 ou x = 4",
     "nota": "x = 4 dá B = (4, 2)"
    },
    {
-    "linha": "s: y = −x + 6",
-    "nota": "perpendicular a r por B"
+    "linha": "y = −x + 6",
+    "nota": "s: perpendicular a r por B"
    },
    {
-    "linha": "(x − 1)² + (4 − x)² = 9 → x = 1",
+    "linha": "(x − 1)² + (4 − x)² = 9",
     "nota": "D = (1, 5)"
    },
    {
-    "linha": "BA = BD = 3√2",
+    "linha": "BA = √(3² + 3²) = 3√2",
     "nota": "catetos do triângulo retângulo em B"
    },
    {
-    "linha": "área = (3√2 · 3√2)/2 = 9",
+    "linha": "área = (3√2 × 3√2)/2 = 18/2 = 9",
     "nota": "metade do produto dos catetos"
    }
   ],
@@ -1082,7 +1073,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Ped957061": {
   "n": "24",
@@ -1098,7 +1092,7 @@
     "texto": "Na figura, os lados congruentes são AB e AC, e Â = 45° é o ângulo entre eles. O ângulo inscrito de 45° enxerga o arco BC, e o ângulo central desse arco é o dobro, 90°: assim BC sai de Pitágoras no triângulo BOC. Depois, a lei dos cossenos no vértice A liga BC aos dois lados iguais.",
     "formulas": [
      "ângulo central = 2 × ângulo inscrito",
-     "lei dos cossenos: BC² = x² + x² − 2·x·x·cos Â",
+     "lei dos cossenos: BC² = x² + x² − 2 × x × x × cos Â",
      "cos 45° = √2/2"
     ],
     "simbolos": [
@@ -1124,8 +1118,8 @@
    "passos": [
     {
      "faz": "Ache o ângulo central BOC",
-     "conta": "BÔC = 2 · 45° = 90°",
-     "porque": "O ângulo central mede o dobro do inscrito que enxerga o mesmo arco BC.",
+     "conta": "BÔC = 2 × 45° = 90°",
+     "porque": "O é o centro do círculo. O ângulo central mede o dobro do inscrito que enxerga o mesmo arco BC.",
      "tipo": "calcular"
     },
     {
@@ -1136,65 +1130,55 @@
     },
     {
      "faz": "Aplique a lei dos cossenos em A",
-     "conta": "18 = x² + x² − 2x² · (√2/2) → 18 = x²(2 − √2)",
-     "porque": "AB = AC = x e o ângulo entre eles é Â = 45°; x² fica em evidência.",
+     "conta": "18 = x² + x² − 2 × x × x × (√2/2) → 18 = 2x² − √2 × x² → 18 = x²(2 − √2)",
+     "porque": "Pela figura, AB e AC são os lados iguais, com Â = 45° entre eles. Lei dos cossenos, usada porque conhecemos o lado BC e o ângulo oposto a ele: BC² = AB² + AC² − 2 × AB × AC × cos Â, com AB = AC = x e cos 45° = √2/2 (valor notável). x² fica em evidência.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole x",
+     "faz": "Isole x e conclua",
      "conta": "x² = 18/(2 − √2) → x² = (18(2 + √2))/2 → x² = 9(2 + √2) → x = 3√(2 + √2)",
-     "porque": "O (2 − √2) passa dividindo; multiplicando em cima e embaixo por (2 + √2), o denominador vira 4 − 2 = 2. A raiz de 9 é 3.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "AB = AC = 3√(2 + √2) → alternativa A",
-     "porque": "É a medida de cada lado congruente.",
+     "porque": "O (2 − √2) passa dividindo; multiplicando em cima e embaixo por (2 + √2), o denominador vira 4 − 2 = 2. A raiz de 9 é 3. É a medida de cada lado congruente, AB = AC, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 3√(2 + √2) (a prova escreve cm²; é uma medida de lado, em cm)",
-   "checagem": "Pela lei dos senos: os ângulos da base medem (180° − 45°)/2 = 67,5°, e x = 2R · sen 67,5° = 6 · 0,9239 ≈ 5,543; 3√(2 + √2) ≈ 3 · 1,8478 ≈ 5,543. Fecha.",
+   "checagem": "Pela lei dos senos: os ângulos da base medem (180° − 45°)/2 = 67,5°, e x = 2R × sen 67,5° = 6 × 0,9239 ≈ 5,543. E 3√(2 + √2) ≈ 3 × 1,8478 ≈ 5,543. Fecha.",
    "erradas": {
     "B": "√(2 + √2) não confere: é o valor para raio 1 (cerca de 1,85); com raio 3 todos os lados triplicam e x ≈ 5,54.",
     "C": "3√2 sai de responder a base: BC = 3√2 é o lado oposto ao ângulo de 45°, e não os lados congruentes.",
     "D": "3√(1 + √2) não confere: daria x² = 9(1 + √2) ≈ 21,7, e a lei dos cossenos exige x² = 18/(2 − √2) ≈ 30,7.",
     "E": "3(1 + √2) não confere: vale cerca de 7,24 cm, mais que o diâmetro de 6 cm, e nenhuma corda passa do diâmetro."
    },
-   "armadilha": "Parar na base BC = 3√2: ela é o lado diferente; a pergunta é a medida dos lados congruentes.",
+   "armadilha": "Parar na base BC = 3√2, alternativa C: ela é o lado diferente, oposto ao ângulo de 45°. A pergunta é a medida dos lados congruentes, AB = AC = 3√(2 + √2).",
    "alerta": "Dois pontos da prova. As alternativas vêm em cm², unidade de área, mas a questão pede medidas de lados (em cm). E o enunciado não diz qual lado é diferente; a figura mostra AB e AC mais longos que BC, com Â entre eles, e é essa a leitura do gabarito oficial. Se Â fosse ângulo da base, o triângulo seria retângulo isósceles e os lados congruentes mediriam 3√2.",
    "essencial": {
     "pede": "A medida dos lados congruentes AB = AC do triângulo isósceles com Â = 45° inscrito em círculo de raio 3 cm.",
-    "chave": "BÔC = 90° dá BC = 3√2; lei dos cossenos: 18 = x²(2 − √2), x = 3√(2 + √2).",
+    "chave": "BÔC = 90° dá BC = 3√2. Lei dos cossenos: 18 = x²(2 − √2), x = 3√(2 + √2).",
     "cuidado": "BC é a base, não a resposta; e racionalize o (2 − √2)."
    }
   },
   "caminhos": [
    {
     "nome": "lei dos senos",
-    "ideia": "Ângulos da base de 67,5°: x = 2R · sen 67,5° = 6 · √(2 + √2)/2 = 3√(2 + √2)."
+    "ideia": "Ângulos da base de 67,5°: x = 2R × sen 67,5° = 6 × √(2 + √2)/2 = 3√(2 + √2)."
    }
   ],
   "quadro": [
    {
-    "linha": "BÔC = 2 · 45° = 90°",
+    "linha": "BÔC = 2 × 45° = 90°",
     "nota": "central é o dobro do inscrito"
    },
    {
-    "linha": "BC² = 3² + 3² = 18",
+    "linha": "BC² = 3² + 3² → BC² = 18 → BC = 3√2",
     "nota": "Pitágoras no triângulo BOC"
    },
    {
-    "linha": "18 = x² + x² − 2x² · (√2/2) = x²(2 − √2)",
+    "linha": "18 = x² + x² − 2 × x × x × (√2/2) → 18 = 2x² − √2 × x² → 18 = x²(2 − √2)",
     "nota": "lei dos cossenos em A"
    },
    {
-    "linha": "x² = 18/(2 − √2) = 9(2 + √2)",
-    "nota": "racionalizar por (2 + √2)"
-   },
-   {
-    "linha": "x = 3√(2 + √2)",
-    "nota": "raiz de 9 é 3"
+    "linha": "x² = 18/(2 − √2) → x² = (18(2 + √2))/2 → x² = 9(2 + √2) → x = 3√(2 + √2)",
+    "nota": "racionaliza por (2 + √2)"
    }
   ],
   "visual": null,
@@ -1207,6 +1191,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

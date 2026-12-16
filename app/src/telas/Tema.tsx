@@ -107,8 +107,19 @@ export function figurasPorCartao(cartoes: Pick<CartaoTeoria, 'sub'>[], figs: Fig
 function fraseDe(mod: Modulo, sub: string): string {
   const c = mod.cartoes.find((x) => x.sub === sub && x.oque);
   if (!c?.oque) return '';
-  const m = c.oque.match(/^.+?[.!?](?=\s|$)/);
-  return (m ? m[0] : c.oque).trim();
+  return primeiraFrase(c.oque);
+}
+
+/** A primeira frase de um texto, sem cortar em abreviações ("séc. XV", "D. Pedro", "c. 1680"; revisão funcional de 15/12/2026). */
+export function primeiraFrase(t: string): string {
+  const fim = /(\S*)[.!?](?=\s|$)/g;
+  for (let m = fim.exec(t); m; m = fim.exec(t)) {
+    const antes = m[1].replace(/^[(“"']+/, '');
+    const depois = t.slice(m.index + m[0].length).trimStart();
+    const abreviacao = /^(séc|sécs|D|Dr|Dra|Sr|Sra|Pe|Sto|Sta|pág|cf|aprox|c)$/.test(antes) || /^[IVXL]+(?![\p{L}\p{N}])/u.test(depois);
+    if (!abreviacao || !depois) return t.slice(0, m.index + m[0].length).trim();
+  }
+  return t.trim();
 }
 
 /** Tela do tema (sistema do protótipo, #v-modulo): "Todos os temas", capa do tema (ícone, números, barras por nível,

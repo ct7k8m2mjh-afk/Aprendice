@@ -136,48 +136,42 @@
    "passos": [
     {
      "faz": "Ache o valor aplicado",
-     "conta": "900 000 − 450 000 = 450 000 | carro: 450000/3 = 150 000 | ações: 450 000 − 150 000 = 300 000",
-     "porque": "O terço é do restante (450 mil), não da herança toda.",
-     "tipo": "localizar"
+     "conta": "900 000 − 450 000 = 450 000 | 450 000/3 = 150 000 | 450 000 − 150 000 = 300 000",
+     "porque": "Metade da herança (450 mil) foi para o apartamento; o carro custou um terço do restante (150 mil), não da herança toda; sobraram 300 mil para as ações.",
+     "tipo": "calcular"
     },
     {
      "faz": "Monte a equação",
-     "conta": "300 000 · 0,98ⁿ = 150 000 → 0,98ⁿ = 150000/300000 = 1/2",
-     "porque": "Perder 2% ao mês multiplica o saldo por 0,98; o 300 000 vai dividindo.",
+     "conta": "300 000 × 0,98ⁿ = 150 000 → 0,98ⁿ = 150 000/300 000 = 1/2",
+     "porque": "Perder 2% ao mês é multiplicar o saldo por 1 − 0,02 = 0,98 a cada mês, n vezes. O 300 000 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule log 0,98",
-     "conta": "log 0,98 = log 98 − 2 = log 2 + 2 log 7 − 2 = 0,301 + 1,690 − 2 = −0,009",
-     "porque": "98 = 2 × 7² e 0,98 = 98/100.",
+     "conta": "log 0,98 = log 98 − 2 = log 2 + 2 × log 7 − 2 = 0,301 + 1,690 − 2 = −0,009",
+     "porque": "log é o logaritmo na base 10. 0,98 = 98/100 e log (a/b) = log a − log b, com log 100 = 2; 98 = 2 × 7², e log (a × b) = log a + log b, log 7² = 2 × log 7. Os valores log 2 ≈ 0,301 e log 7 ≈ 0,845 são dados.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva para n",
      "conta": "n × (−0,009) = −0,301 → n = 0,301/0,009 ≈ 33,4",
-     "porque": "log (1/2) = −log 2; o −0,009 que multiplica vai dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ache o intervalo",
-     "conta": "33,4 ∈ [33; 35) → alternativa A",
-     "porque": "n fica entre 33 e 35 meses.",
+     "porque": "Aplicando log nos dois lados de 0,98ⁿ = 1/2: log 0,98ⁿ = n × log 0,98 e log (1/2) = −log 2 = −0,301. O −0,009 que multiplica passa dividindo. n ≈ 33,4 está em [33; 35): alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — n está no intervalo [33; 35)",
-   "checagem": "Com logaritmos exatos, log 0,5 ÷ log 0,98 ≈ 34,3, ainda dentro de [33; 35). E 0,98³⁴ ≈ 0,503, praticamente a metade. Fecha.",
+   "checagem": "Com logaritmos exatos, log 0,5/log 0,98 ≈ 34,3, ainda dentro de [33; 35). E 0,98³⁴ ≈ 0,503, praticamente a metade. Fecha.",
    "erradas": {
-    "B": "[35; 37) não confere: com n = 35, 0,98³⁵ ≈ 0,493, já abaixo da metade, e n ≈ 33,4 pelos logs dados.",
-    "C": "[37; 39) não confere: com n = 37, 0,98³⁷ ≈ 0,474, o saldo já estaria em cerca de 142 mil.",
-    "D": "[39; 41) não confere: com n = 39, 0,98³⁹ ≈ 0,455, cerca de 136 mil.",
-    "E": "[41; 43) não confere: com n = 41, 0,98⁴¹ ≈ 0,437, cerca de 131 mil."
+    "B": "[35; 37) sai da regra prática \"70 dividido pela taxa\" (70/2 = 35 meses), que é aproximada. Com os logs dados, n ≈ 33,4; e com n = 35, 0,98³⁵ ≈ 0,493, o saldo já está abaixo da metade.",
+    "C": "[37; 39) não confere: com n = 37, 0,98³⁷ ≈ 0,474, e o saldo estaria em cerca de 142 mil, não 150 mil.",
+    "D": "[39; 41) não confere: com n = 39, 0,98³⁹ ≈ 0,455, e o saldo estaria em cerca de 136 mil, não 150 mil.",
+    "E": "[41; 43) não confere: com n = 41, 0,98⁴¹ ≈ 0,437, e o saldo estaria em cerca de 131 mil, não 150 mil."
    },
-   "armadilha": "Calcular o carro como um terço da herança toda (300 mil) e errar o valor aplicado: o terço é do restante.",
+   "armadilha": "Usar a regra prática \"70 dividido pela taxa\": 70/2 = 35 meses e a alternativa B. Com os logs dados, n = 0,301/0,009 ≈ 33,4, no intervalo [33; 35).",
    "alerta": "",
    "essencial": {
     "pede": "O intervalo que contém o número de meses n.",
-    "chave": "Aplicou 300 mil; 300 000 · 0,98ⁿ = 150 000 dá n = 0,301/0,009 ≈ 33,4.",
+    "chave": "Aplicou 300 mil; 300 000 × 0,98ⁿ = 150 000 dá n = 0,301/0,009 ≈ 33,4.",
     "cuidado": "O terço é do restante, e a perda de 2% é multiplicativa."
    }
   },
@@ -189,31 +183,11 @@
   ],
   "quadro": [
    {
-    "linha": "ações = 450 000 − 150 000 = 300 000",
-    "nota": "metade e um terço do resto"
+    "linha": "450 000 − 150 000 = 300 000",
+    "nota": "aplicado em ações"
    },
    {
-    "linha": "300 000 · 0,98ⁿ = 150 000",
-    "nota": "perda de 2% ao mês"
-   },
-   {
-    "linha": "0,98ⁿ = 150000/300000",
-    "nota": "o 300 000 vai dividindo"
-   },
-   {
-    "linha": "0,98ⁿ = 1/2",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "n × (−0,009) = −0,301",
-    "nota": "log dos dois lados"
-   },
-   {
-    "linha": "n = 0,301/0,009",
-    "nota": "o −0,009 vai dividindo"
-   },
-   {
-    "linha": "n ≈ 33,4",
+    "linha": "n = 0,301/0,009 ≈ 33,4",
     "nota": "intervalo [33; 35)"
    }
   ],
@@ -227,7 +201,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbaa0138c": {
   "n": "35",
@@ -259,33 +236,27 @@
    "pista": "Descubra o ângulo do raio com o espelho de cima em B, usando que AB é paralelo ao espelho de baixo.",
    "passos": [
     {
-     "faz": "Ache o ângulo em B",
-     "conta": "AB ∥ espelho de baixo → ângulo do raio com o espelho de cima = 30°",
-     "porque": "Ângulos alternos com a paralela: o raio chega a B formando 30° com o espelho, como o ângulo em C. Ele sai também a 30°.",
+     "faz": "Ache o ângulo do raio com o espelho em B",
+     "conta": "ângulo do raio com o espelho de cima = ângulo em C = 30°",
+     "porque": "AB é paralelo ao espelho de baixo, e a reta do espelho de cima corta os dois: o ângulo do raio com esse espelho em B e o ângulo em C são alternos internos (ficam entre as paralelas, em lados opostos da reta que as corta) e por isso iguais, 30°. Na reflexão o raio sai com o mesmo ângulo com que chegou: 30°.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o trecho até o espelho de baixo",
-     "conta": "triângulo B, C, P: ângulos 30°, 30°, 120° → BP = PC = 2/√3",
-     "porque": "O raio refletido e o espelho de cima formam 30° em B, e em C também há 30°: o triângulo é isósceles com BC = 2. Pela lei dos senos, BP = 2 × sen 30° ÷ sen 120° = 2/√3.",
+     "conta": "180° − 30° − 30° = 120° | BP = 2 × sen 30°/sen 120° = 1/(√3/2) = 2/√3",
+     "porque": "Chame de P o ponto onde o raio refletido bate no espelho de baixo. No triângulo BCP, os ângulos em B e em C medem 30°, o de P sai da soma 180°, e BC = 2. Pela lei dos senos (num triângulo, cada lado dividido pelo seno do ângulo oposto dá o mesmo valor), BP/sen 30° = 2/sen 120°, com sen 30° = 1/2 e sen 120° = √3/2. Como os ângulos em B e C são iguais, o triângulo é isósceles e PC = BP.",
      "tipo": "calcular"
     },
     {
      "faz": "Siga a segunda reflexão",
-     "conta": "em P: ângulo de saída 60° → chega ao espelho de cima a 90° → PQ = (2/√3) × sen 30° = 1/√3",
-     "porque": "O raio chega ao espelho de baixo a 60° e sai a 60°; com os 30° de C, o terceiro ângulo é 90°: o raio bate perpendicular e volta pelo mesmo caminho.",
+     "conta": "180° − 120° = 60° | 180° − 30° − 60° = 90° | PQ = (2/√3) × sen 30° = 1/√3",
+     "porque": "O raio chega ao espelho de baixo a 180° − 120° = 60° e sai também a 60°. Chame de Q o ponto onde ele bate de novo no espelho de cima: no triângulo PCQ, com 30° em C e 60° em P, o ângulo em Q é 90°. Batendo perpendicular, o raio volta pelo mesmo caminho. PQ é o cateto oposto aos 30° de C, com hipotenusa PC = 2/√3, e seno = cateto oposto/hipotenusa: PQ = PC × sen 30°.",
      "tipo": "calcular"
     },
     {
      "faz": "Some ida e volta",
-     "conta": "2 × (2 + 2/√3 + 1/√3) = 2 × (2 + √3) = 4 + 2√3",
-     "porque": "2/√3 + 1/√3 = 3/√3 = √3. Ida e volta têm o mesmo comprimento.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "4 + 2√3 m → alternativa A",
-     "porque": "É o trajeto completo, da lanterna de volta a ela.",
+     "conta": "2 + 2/√3 + 1/√3 = 2 + 3/√3 = 2 + √3 | 2 × (2 + √3) = 4 + 2√3",
+     "porque": "A ida é AB + BP + PQ, e 3/√3 = √3 (3 = √3 × √3). A volta tem o mesmo comprimento, então o trajeto completo é o dobro, em metros: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -295,9 +266,9 @@
     "B": "(4 + 2√3)/3 ≈ 2,49 não confere: o raio sai de A, passa por B e volta a A, então o trajeto é no mínimo 2 × AB = 4 m.",
     "C": "2 + √3 sai de contar só a ida (2 + 2/√3 + 1/√3) e esquecer a volta pelo mesmo caminho.",
     "D": "(2 + 3√3)/3 ≈ 2,40 não confere: é menor que 2 × AB = 4 m, o mínimo de qualquer trajeto que sai de A, passa por B e volta a A.",
-    "E": "5 não confere: só AB e BP, na ida e na volta, já dão 2 · (2 + 2/√3) ≈ 6,3 m, mais que 5."
+    "E": "5 m é pouco: só AB e BP, na ida e na volta, já dão 2 × (2 + 2/√3) ≈ 6,3 m, mais que 5."
    },
-   "armadilha": "Parar quando o raio bate perpendicular ao espelho: a pergunta é até ele voltar à lanterna, o dobro da ida.",
+   "armadilha": "Contar só a ida até o raio bater perpendicular no espelho, 2 + 2/√3 + 1/√3 = 2 + √3 (alternativa C): o raio ainda volta pelo mesmo caminho até a lanterna, e o total é 2 × (2 + √3) = 4 + 2√3.",
    "alerta": "",
    "essencial": {
     "pede": "O comprimento total do raio, saindo da lanterna e voltando a ela.",
@@ -313,23 +284,23 @@
   ],
   "quadro": [
    {
-    "linha": "ângulo em B = 30°",
-    "nota": "alternos com a paralela"
+    "linha": "ângulo do raio com o espelho de cima = ângulo em C = 30°",
+    "nota": "alternos internos"
    },
    {
-    "linha": "BP = 2 × sen 30°/sen 120° = 2/√3",
+    "linha": "BP = 2 × sen 30°/sen 120° = 1/(√3/2) = 2/√3",
     "nota": "lei dos senos no triângulo BCP"
    },
    {
     "linha": "PQ = (2/√3) × sen 30° = 1/√3",
-    "nota": "triângulo 30-60-90"
+    "nota": "triângulo retângulo PCQ"
    },
    {
-    "linha": "ida = 2 + 2/√3 + 1/√3 = 2 + √3",
+    "linha": "2 + 2/√3 + 1/√3 = 2 + 3/√3 = 2 + √3",
     "nota": "soma da ida"
    },
    {
-    "linha": "total = 2 × (2 + √3) = 4 + 2√3",
+    "linha": "2 × (2 + √3) = 4 + 2√3",
     "nota": "ida e volta"
    }
   ],
@@ -343,7 +314,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9b0745ff": {
   "n": "32",
@@ -360,7 +334,7 @@
     "formulas": [
      "volume do paralelepípedo = comprimento × largura × altura",
      "volume do cilindro = πr²h, com π = 3",
-     "1 m³ = 1000 L ; 1 L = 1000 cm³"
+     "1 m³ = 1 000 L | 1 L = 1 000 cm³"
     ],
     "simbolos": [
      [
@@ -381,80 +355,66 @@
    "passos": [
     {
      "faz": "Calcule a meta do reservatório",
-     "conta": "V = 2 × 0,6 × 0,86 = 1,032 m³ = 1032 L → 0,75 × 1032 = 774 L",
-     "porque": "Os 60 cm viram 0,6 m. A meta é ao menos 75% da capacidade.",
+     "conta": "V = 2 × 0,6 × 0,86 = 1,032 m³ = 1 032 L | 0,75 × 1 032 = 774 L",
+     "porque": "Volume do paralelepípedo = comprimento × largura × altura; os 60 cm viram 0,6 m, e 1 m³ = 1 000 L (um cubo de 1 m de lado guarda 1 000 caixas de 1 L). A meta é ao menos 75% da capacidade.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a capacidade do balde",
-     "conta": "V = 3 × 20² × 50 = 60000 cm³ → 60000/1000 = 60 L",
-     "porque": "O diâmetro é 40 cm, então o raio é 20 cm; usa-se π = 3.",
+     "conta": "V = 3 × 20² × 50 = 60 000 cm³ | 60 000/1 000 = 60 L",
+     "porque": "Volume do cilindro = π × r² × h, com π = 3 (dado). O diâmetro é 40 cm, então o raio é 20 cm; e 1 L = 1 000 cm³.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a água que chega por viagem",
-     "conta": "(4/5) × 60 = 48 L → 48 − 0,1 × 48 = 43,2 L",
+     "conta": "(4/5) × 60 = 48 L | 48 − 0,1 × 48 = 43,2 L",
      "porque": "Ele enche 4/5 do balde e perde 10% da água que estava no balde, ou seja, 10% de 48 L.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida a meta pela água útil",
      "conta": "774/43,2 ≈ 17,9 → 18 viagens",
-     "porque": "Com 17 viagens chegam 17 × 43,2 = 734,4 L, menos que 774 L; com 18 chegam 777,6 L, que bastam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "mínimo de 18 viagens → alternativa D",
-     "porque": "O pedido é o número mínimo que garante os 75%.",
+     "porque": "Não existe parte de viagem: com 17 viagens chegam 17 × 43,2 = 734,4 L, menos que 774 L; com 18 chegam 777,6 L, que bastam. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 18 viagens",
-   "checagem": "Com o π da calculadora o balde tem cerca de 62,8 L, chegam cerca de 45,2 L por viagem e 774 ÷ 45,2 ≈ 17,1: ainda são 18 viagens. A aproximação π = 3 não muda a resposta.",
+   "checagem": "Com o π da calculadora o balde tem cerca de 62,8 L, chegam cerca de 45,2 L por viagem e 774/45,2 ≈ 17,1: ainda são 18 viagens. A aproximação π = 3 não muda a resposta.",
    "erradas": {
-    "A": "15 sai de esquecer que o balde vai só com 4/5: 60 L menos 10% dá 54 L, e 774 ÷ 54 ≈ 14,3, arredondado para 15.",
+    "A": "15 sai de esquecer que o balde vai só com 4/5: 60 L menos 10% dá 54 L, e 774/54 ≈ 14,3, arredondado para 15.",
     "B": "16 não confere: 16 viagens levam 16 × 43,2 = 691,2 L, bem menos que os 774 L necessários.",
-    "C": "17 sai de esquecer o desperdício: 774 ÷ 48 ≈ 16,1, arredondado para 17. Mas chegam só 43,2 L por viagem, e 17 × 43,2 = 734,4 L não alcançam 774 L.",
-    "E": "19 sai de tirar os 10% da capacidade do balde (6 L) em vez da água que havia nele: 48 − 6 = 42 L, e 774 ÷ 42 ≈ 18,4, arredondado para 19."
+    "C": "17 sai de esquecer o desperdício: 774/48 ≈ 16,1, arredondado para 17. Mas chegam só 43,2 L por viagem, e 17 × 43,2 = 734,4 L não alcançam 774 L.",
+    "E": "19 sai de tirar os 10% da capacidade do balde (6 L) em vez da água que havia nele: 48 − 6 = 42 L, e 774/42 ≈ 18,4, arredondado para 19."
    },
-   "armadilha": "O desperdício é de 10% da água que estava no balde (48 L), não da capacidade dele; e o número de viagens arredonda para cima.",
+   "armadilha": "Tirar os 10% da capacidade do balde (6 L) em vez da água que havia nele: chegariam 48 − 6 = 42 L por viagem, 774/42 ≈ 18,4, e a resposta seria 19, alternativa E. Os 10% saem dos 48 L, chegam 43,2 L, e bastam 18 viagens.",
    "alerta": "",
    "essencial": {
     "pede": "O número mínimo de viagens para encher ao menos 75% do reservatório.",
-    "chave": "Meta 774 L; por viagem chegam 0,9 × 0,8 × 60 = 43,2 L; 774 ÷ 43,2 ≈ 17,9 → 18.",
+    "chave": "Meta 774 L | por viagem chegam 0,9 × 0,8 × 60 = 43,2 L | 774/43,2 ≈ 17,9 → 18.",
     "cuidado": "Aplique o 4/5 e o desconto de 10% sobre a água do balde, e arredonde para cima."
    }
   },
   "caminhos": [
    {
     "nome": "fator único",
-    "ideia": "Cada viagem entrega 0,8 × 0,9 = 0,72 do balde, 0,72 × 60 = 43,2 L; 774 ÷ 43,2 ≈ 17,9, então 18 viagens."
+    "ideia": "Cada viagem entrega 0,8 × 0,9 = 0,72 do balde, 0,72 × 60 = 43,2 L. Como 774/43,2 ≈ 17,9, são 18 viagens."
    }
   ],
   "quadro": [
    {
-    "linha": "V = 2 × 0,6 × 0,86 = 1,032 m³ = 1032 L",
-    "nota": "reservatório"
+    "linha": "V = 2 × 0,6 × 0,86 = 1,032 m³ = 1 032 L | 0,75 × 1 032 = 774 L",
+    "nota": "meta de 75% do reservatório"
    },
    {
-    "linha": "0,75 × 1032 = 774 L",
-    "nota": "meta de 75%"
-   },
-   {
-    "linha": "V = 3 × 20² × 50 = 60000 cm³ = 60 L",
+    "linha": "V = 3 × 20² × 50 = 60 000 cm³ | 60 000/1 000 = 60 L",
     "nota": "balde"
    },
    {
-    "linha": "(4/5) × 60 = 48 L",
-    "nota": "balde com 4/5"
-   },
-   {
-    "linha": "48 − 0,1 × 48 = 43,2 L",
+    "linha": "(4/5) × 60 = 48 L | 48 − 0,1 × 48 = 43,2 L",
     "nota": "perde 10% no caminho"
    },
    {
-    "linha": "774/43,2 ≈ 17,9 → 18",
+    "linha": "774/43,2 ≈ 17,9 → 18 viagens",
     "nota": "arredonda para cima"
    }
   ],
@@ -468,7 +428,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb7b092ab": {
   "n": "33",
@@ -502,43 +465,37 @@
     {
      "faz": "Liste os formatos possíveis",
      "conta": "5 = 5 (roda única) | 5 = 2 + 3 (dupla + roda de 3)",
-     "porque": "Ninguém pode ficar num ciclo de 1, porque daria presente a si mesmo; 4 + 1 e 3 + 1 + 1 ficam de fora.",
+     "porque": "Siga quem dá para quem: como todos dão e recebem um presente, as trocas fecham rodas (A dá a B, B dá a C, …, o último dá ao primeiro); uma dupla que troca entre si é uma roda de 2. Ninguém pode ficar numa roda de 1, porque daria presente a si mesmo: 4 + 1 e 3 + 1 + 1 ficam de fora.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte a roda com as 5 pessoas",
      "conta": "(5 − 1)! = 4! = 24",
-     "porque": "Fixe uma pessoa na roda; as outras 4 se ordenam em 4! maneiras de seguir a cadeia de presentes.",
+     "porque": "Fixe uma pessoa no começo da roda (girar a roda não muda quem dá a quem); as outras 4 entram na sequência de presentes em qualquer ordem: 4! = 4 × 3 × 2 × 1 = 24.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte dupla mais roda de 3",
      "conta": "C(5, 2) × (3 − 1)! = 10 × 2 = 20",
-     "porque": "Escolha a dupla que troca entre si (10 formas); as 3 restantes formam uma roda, que pode girar em 2 sentidos.",
+     "porque": "C(5, 2) = (5 × 4)/2 = 10 é o número de duplas que dá para escolher entre 5 pessoas (a ordem dentro da dupla não importa). As 3 restantes formam uma roda: fixada uma delas, ela dá à 2ª ou à 3ª, (3 − 1)! = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os dois formatos",
      "conta": "24 + 20 = 44",
-     "porque": "Os formatos não se misturam, então os casos se somam.",
+     "porque": "Os formatos não se misturam, então os casos se somam: 44 maneiras, alternativa C.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "44 maneiras → alternativa C",
-     "porque": "É o número de distribuições em que todos dão e recebem um presente de outra pessoa.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 44 maneiras",
-   "checagem": "Pelo princípio da inclusão e exclusão: 5! − C(5, 1)·4! + C(5, 2)·3! − C(5, 3)·2! + C(5, 4)·1! − 1 = 120 − 120 + 60 − 20 + 5 − 1 = 44. Um programa que testa as 120 permutações também acha 44.",
+   "checagem": "Pelo princípio da inclusão e exclusão: 5! − C(5, 1) × 4! + C(5, 2) × 3! − C(5, 3) × 2! + C(5, 4) × 1! − 1 = 120 − 120 + 60 − 20 + 5 − 1 = 44. Um programa que testa as 120 permutações também acha 44.",
    "erradas": {
     "A": "20 sai de contar só o formato dupla + roda de 3: 10 × 2 = 20, esquecendo a roda com as 5 pessoas.",
     "B": "24 sai de contar só a roda com as 5 pessoas: 4! = 24, esquecendo as trocas em que uma dupla presenteia entre si.",
     "D": "116 não confere: das 120 distribuições, as que deixam alguém com o próprio presente são 120 − 44 = 76, e não só 4.",
     "E": "120 sai de contar todas as permutações dos 5: 5! = 120, incluindo aquelas em que alguém dá presente a si mesmo, o que a regra proíbe."
    },
-   "armadilha": "A troca não precisa ser uma roda única: uma dupla pode trocar entre si enquanto os outros três formam uma roda.",
+   "armadilha": "Contar só a roda com as 5 pessoas dá 4! = 24, alternativa B: uma dupla também pode trocar entre si enquanto os outros três formam uma roda.",
    "alerta": "",
    "essencial": {
     "pede": "De quantos modos 5 pessoas trocam presentes sem ninguém se presentear.",
@@ -554,12 +511,12 @@
   ],
   "quadro": [
    {
-    "linha": "roda de 5: 4! = 24",
-    "nota": "uma cadeia com todos"
+    "linha": "(5 − 1)! = 4! = 24",
+    "nota": "roda de 5"
    },
    {
-    "linha": "dupla + trio: 10 × 2 = 20",
-    "nota": "a dupla troca entre si"
+    "linha": "C(5, 2) × (3 − 1)! = 10 × 2 = 20",
+    "nota": "dupla + roda de 3"
    },
    {
     "linha": "24 + 20 = 44",
@@ -576,7 +533,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4dab5d78": {
   "n": "37",
@@ -609,38 +569,38 @@
    "passos": [
     {
      "faz": "Ache os raios de α e β",
-     "conta": "α: r² = 9 + 4 − 4 → 9 | β: r² = 9 + 4 − 12 → 1",
-     "porque": "Centro (3, −2) nas duas: (x − 3)² + (y + 2)² = 13 − F.",
+     "conta": "α: r² = 9 + 4 − 4 = 9 | β: r² = 9 + 4 − 12 = 1",
+     "porque": "Completar quadrados: x² − 6x = (x − 3)² − 9 e y² + 4y = (y + 2)² − 4, então x² + y² − 6x + 4y + F = 0 vira (x − 3)² + (y + 2)² = 9 + 4 − F, sendo F o número solto (4 em α, 12 em β). Centro (3, −2) e r² = 13 − F.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache os raios de γ e δ",
-     "conta": "γ: 13 − 51/4 → 1/4 | δ: 13 − 113/9 → 4/9",
-     "porque": "Dividindo por 4 e por 9, as equações ficam com o mesmo centro (3, −2) e o termo constante vira 51/4 e 113/9.",
+     "conta": "γ: r² = 13 − 51/4 = 1/4 | δ: r² = 13 − 113/9 = 4/9",
+     "porque": "Antes, divida γ por 4 e δ por 9, para x² e y² ficarem sem número na frente: F vira 51/4 e 113/9, e o centro continua (3, −2).",
      "tipo": "calcular"
     },
     {
      "faz": "Ordene e calcule as áreas de B e D",
-     "conta": "r²: 1/4 (A) < 4/9 < 1 < 9 | B = π(4/9 − 1/4) → 7π/36 | D = π(9 − 1) → 8π",
-     "porque": "B fica entre os dois menores círculos e D entre os dois maiores.",
+     "conta": "1/4 < 4/9 < 1 < 9 | B = π(4/9 − 1/4) = 7π/36 | D = π(9 − 1) = 8π",
+     "porque": "As quatro têm o mesmo centro. Pela figura, a região A é o menor círculo (r² = 1/4); B é a coroa (anel) entre r² = 1/4 e 4/9, e D, entre 1 e 9. A área do círculo é πr²; a da coroa é a do círculo maior menos a do menor.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida D por B e aproxime",
-     "conta": "n = 8π/(7π/36) → 288/7 ≈ 41,1 → alternativa D",
-     "porque": "O π cancela; 288 ÷ 7 ≈ 41,1, mais perto de 41.",
+     "conta": "n = 8π/(7π/36) → n = 288/7 ≈ 41,1",
+     "porque": "Probabilidade proporcional à área: n é a área de D dividida pela de B. O π cancela; 288/7 ≈ 41,1, mais perto de 41: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 41",
-   "checagem": "Confira a ordem de grandeza: D tem 8π ≈ 25,1 de área e B tem 7π/36 ≈ 0,61; 25,1 ÷ 0,61 ≈ 41. E a soma das quatro regiões, π/4 + 7π/36 + 5π/9 + 8π, dá 9π, a área do círculo α: fecha.",
+   "checagem": "Confira a ordem de grandeza: D tem 8π ≈ 25,1 de área e B tem 7π/36 ≈ 0,61; 25,1/0,61 ≈ 41. E a soma das quatro regiões, π/4 + 7π/36 + 5π/9 + 8π, dá 9π, a área do círculo α: fecha.",
    "erradas": {
     "A": "8 sai de dividir a coroa D (8π) pelo círculo β inteiro (π), e não pela coroa B (7π/36).",
-    "B": "9 sai de comparar os círculos inteiros α e β: 9π ÷ π = 9, em vez das coroas D e B.",
-    "C": "36 sai de comparar o maior e o menor círculo: 9 ÷ (1/4) = 36, em vez das coroas D e B.",
-    "E": "50 sai de usar o círculo α inteiro no lugar da coroa D: 9π ÷ (7π/36) = 324/7 ≈ 46,3, mais perto de 50 que de 41."
+    "B": "9 sai de comparar os círculos inteiros α e β: 9π/π = 9, em vez das coroas D e B.",
+    "C": "36 sai de comparar o maior e o menor círculo: 9/(1/4) = 36, em vez das coroas D e B.",
+    "E": "50 sai de usar o círculo α inteiro no lugar da coroa D: 9π/(7π/36) = 324/7 ≈ 46,3, mais perto de 50 que de 41."
    },
-   "armadilha": "γ e δ precisam ser divididas por 4 e 9 antes de ler o raio, e B e D são coroas, não círculos inteiros.",
+   "armadilha": "Comparar círculos inteiros em vez das coroas: α contra β dá 9, a alternativa B. E γ e δ precisam ser divididas por 4 e 9 antes de ler o raio.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas vezes a área da coroa D é maior que a da coroa B.",
@@ -651,28 +611,24 @@
   "caminhos": [
    {
     "nome": "só com r²",
-    "ideia": "como o π cancela, n = (9 − 1)/(4/9 − 1/4) = 8 · 36/7 ≈ 41,1"
+    "ideia": "como o π cancela, n = (9 − 1)/(4/9 − 1/4) = (8 × 36)/7 ≈ 41,1"
    }
   ],
   "quadro": [
    {
-    "linha": "α: r² = 9 | β: r² = 1",
+    "linha": "α: r² = 9 + 4 − 4 = 9 | β: r² = 9 + 4 − 12 = 1",
     "nota": "completar quadrados, centro (3, −2)"
    },
    {
-    "linha": "γ: r² = 1/4 | δ: r² = 4/9",
+    "linha": "γ: r² = 13 − 51/4 = 1/4 | δ: r² = 13 − 113/9 = 4/9",
     "nota": "dividir por 4 e por 9"
    },
    {
-    "linha": "B = π(4/9 − 1/4) = 7π/36",
-    "nota": "coroa entre γ e δ"
+    "linha": "1/4 < 4/9 < 1 < 9 | B = π(4/9 − 1/4) = 7π/36 | D = π(9 − 1) = 8π",
+    "nota": "coroas B e D"
    },
    {
-    "linha": "D = π(9 − 1) = 8π",
-    "nota": "coroa entre β e α"
-   },
-   {
-    "linha": "n = 8π/(7π/36) = 288/7 ≈ 41,1",
+    "linha": "n = 8π/(7π/36) → n = 288/7 ≈ 41,1",
     "nota": "π cancela"
    }
   ],
@@ -686,7 +642,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0ab5e950": {
   "n": "30",
@@ -720,7 +679,7 @@
     {
      "faz": "Monte a condição da nova média",
      "conta": "(4,7N + 5n)/(N + n) ≥ 4,9",
-     "porque": "A soma antiga é 4,7N, cada nova nota excelente acrescenta 5 e o total de notas passa a N + n.",
+     "porque": "Seja N o número de viagens que Paulo já fez e n o de próximas viagens, todas com nota 5. A média é a soma das notas dividida pelo número de notas, então a soma antiga é 4,7N; cada nova nota soma 5, e o total de notas passa a N + n.",
      "tipo": "calcular"
     },
     {
@@ -731,26 +690,25 @@
     },
     {
      "faz": "Use o maior N possível",
-     "conta": "N < 6000 → N ≤ 5999 → n ≥ 2 · 5999 = 11998",
+     "conta": "N < 6000 → N ≤ 5999 → n ≥ 2 × 5999 = 11998",
      "porque": "Para garantir, n tem de funcionar para qualquer N do intervalo. Quanto maior N, maior o n exigido, e o maior N com menos de 6000 viagens é 5999.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "n mínimo = 11998 → alternativa D",
-     "porque": "11998 cobre todos os casos e qualquer valor menor falha para N = 5999.",
+     "porque": "11998 cobre todos os casos e qualquer valor menor falha para N = 5999. Alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 11.998 viagens",
-   "checagem": "Substitua N = 5999 e n = 11998: (4,7 · 5999 + 5 · 11998)/(5999 + 11998) = 4,9 exatamente. Com n = 11997, a média fica em 4,89999…, abaixo de 4,9. Fecha.",
+   "checagem": "Substitua N = 5999 e n = 11998: (4,7 × 5999 + 5 × 11998)/(5999 + 11998) = 4,9 exatamente. Com n = 11997, a média fica em 4,89999…, abaixo de 4,9. Fecha.",
    "erradas": {
     "A": "6.000 não confere: com n ≈ N a nova média fica perto de (4,7 + 5)/2 = 4,85, abaixo de 4,9. É preciso o dobro de N.",
     "B": "11.798 sai de n = 2N com N = 5899, que está abaixo de 5900; Paulo tem mais de 5900 viagens, e para N = 5999 esse n não basta.",
     "C": "11.800 sai de n = 2N com N = 5900. Paulo tem MAIS de 5900 viagens; para N = 5999 seriam necessárias 11998.",
     "E": "12.000 sai de n = 2N com N = 6000, que já é excluído (menos de 6000). Garante 4,9, mas não é o menor valor."
    },
-   "armadilha": "Usar um extremo do intervalo errado: \"garantir\" exige o pior caso, N = 5999, e não 5900 nem 6000.",
+   "armadilha": "Usar N = 5900, o número que aparece no enunciado: dá n = 2 × 5900 = 11800, alternativa C. \"Mais de 5900 e menos de 6000\" deixa N chegar a 5999, e garantir exige esse pior caso: n = 11998.",
    "alerta": "A questão trata a média 4,7 como exata para qualquer N do intervalo. Com notas naturais, uma média exatamente 4,7 só ocorre se N for múltiplo de 10; a banca ignora esse detalhe e o gabarito D corresponde ao raciocínio n ≥ 2N com N = 5999, que é o que se espera do candidato.",
    "essencial": {
     "pede": "O menor número de notas 5 que garante média 4,9 para qualquer N entre 5900 e 6000.",
@@ -782,7 +740,7 @@
     "nota": "divide por 0,1"
    },
    {
-    "linha": "n ≥ 2 · 5999 = 11998",
+    "linha": "n ≥ 2 × 5999 = 11998",
     "nota": "pior caso: N = 5999"
    }
   ],
@@ -796,7 +754,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P47113b71": {
   "n": "31",
@@ -829,42 +790,42 @@
    "passos": [
     {
      "faz": "Ache a última leva completa",
-     "conta": "n(n + 1)/2 ≤ 1000 → 44 · 45/2 = 990 | 45 · 46/2 = 1035",
-     "porque": "Até a leva 44 usam-se 990 cartas; a leva 45 pediria 1035, mais do que há.",
+     "conta": "1 + 2 + … + 44 = 44 × 45/2 = 990 | 1 + 2 + … + 45 = 45 × 46/2 = 1035",
+     "porque": "Até a leva n usam-se 1 + 2 + … + n = n × (n + 1)/2 cartas (soma dos inteiros de 1 a n). Até a leva 44 são 990 cartas; a leva 45 pediria 1035, mais do que as 1000 do baralho.",
      "tipo": "calcular"
     },
     {
      "faz": "Coloque a sobra na coluna da vez",
-     "conta": "1000 − 990 = 10 cartas → leva 45 → 3.ª coluna",
-     "porque": "A leva 45 é múltipla de 3, então cabe à 3.ª coluna; ela recebe só as 10 que restam.",
+     "conta": "1000 − 990 = 10",
+     "porque": "Sobram 10 cartas para a leva 45. As colunas se revezam de 3 em 3: as levas 3, 6, 9, … (múltiplas de 3) vão para a 3.ª coluna, e 45 é múltiplo de 3. A 3.ª coluna recebe só essas 10 cartas.",
      "tipo": "calcular"
     },
     {
      "faz": "Some cada coluna como uma PA",
-     "conta": "1.ª: 1 + 4 + ... + 43 = 15 · 44/2 = 330 | 2.ª: 2 + 5 + ... + 44 = 15 · 46/2 = 345 | 3.ª: 3 + 6 + ... + 42 + 10 = 14 · 45/2 + 10 = 325",
-     "porque": "Cada coluna recebe levas de 3 em 3. A 1.ª e a 2.ª têm 15 levas; a 3.ª tem 14 levas completas mais a sobra.",
+     "conta": "1.ª: 1 + 4 + … + 43 = 15 × (1 + 43)/2 = 330 | 2.ª: 2 + 5 + … + 44 = 15 × (2 + 44)/2 = 345 | 3.ª: 3 + 6 + … + 42 + 10 = 14 × (3 + 42)/2 + 10 = 325",
+     "porque": "Cada coluna recebe levas de 3 em 3: uma PA (progressão aritmética) de razão 3. Soma da PA = número de termos × (primeiro + último)/2. A 1.ª e a 2.ª colunas têm 15 levas cada (1 a 43 e 2 a 44); a 3.ª tem 14 levas completas (3 a 42) mais as 10 cartas da sobra.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a diferença entre a maior e a menor",
-     "conta": "345 − 325 = 20",
+     "conta": "|345 − 325| = 20",
      "porque": "A 2.ª coluna é a que mais recebeu e a 3.ª, a que menos recebeu.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "|345 − 325| = 20 → alternativa C",
-     "porque": "A pergunta é a diferença em módulo, não um total.",
+     "conta": "",
+     "porque": "A diferença entre a coluna que mais recebeu (2.ª, 345) e a que menos recebeu (3.ª, 325) é 20: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 20",
    "checagem": "Some as três colunas: 330 + 345 + 325 = 1000, exatamente as cartas do baralho.",
    "erradas": {
-    "A": "A não confere: 10 é a sobra da última leva, não a diferença entre colunas; a diferença é 345 − 325 = 20.",
-    "B": "B sai de comparar a 2.ª com a 1.ª coluna: 345 − 330 = 15. A que menos recebeu é a 3.ª, com 325.",
-    "D": "D sai de esquecer a sobra de 10 cartas: a 3.ª coluna ficaria com 315 e 345 − 315 = 30.",
-    "E": "E não confere: as colunas têm 330, 345 e 325 cartas; a maior diferença entre duas delas é 20."
+    "A": "10 é a sobra da última leva (1000 − 990), que vai para a 3.ª coluna, e não a diferença entre colunas: a diferença é 345 − 325 = 20.",
+    "B": "15 sai de comparar a 2.ª com a 1.ª coluna: 345 − 330 = 15. A que menos recebeu é a 3.ª, com 325, e 345 − 325 = 20.",
+    "D": "30 sai de esquecer a sobra de 10 cartas: a 3.ª coluna ficaria com 315 e 345 − 315 = 30. Com a sobra ela tem 325, e a diferença é 20.",
+    "E": "As colunas ficam com 330, 345 e 325 cartas; a maior menos a menor dá 345 − 325 = 20, não 50."
    },
    "armadilha": "Esquecer as 10 cartas que sobram na leva incompleta: sem elas a 3.ª coluna fica com 315 e a diferença sai 30.",
    "alerta": "",
@@ -877,12 +838,12 @@
   "caminhos": [
    {
     "nome": "por rodadas",
-    "ideia": "cada rodada de 3 levas dá à 2.ª coluna uma carta a mais que à 1.ª; após 14 rodadas e as levas 43 e 44, a 2.ª tem 345; a 3.ª fica com 315 + 10"
+    "ideia": "Em cada rodada de 3 levas (k, k + 1, k + 2) a 2.ª coluna recebe 1 carta a mais que a 1.ª. Depois de 14 rodadas (levas 1 a 42) e das levas 43 (1.ª) e 44 (2.ª), a 1.ª tem 330 e a 2.ª 345; a 3.ª fica com 315 + 10 = 325."
    }
   ],
   "quadro": [
    {
-    "linha": "44 · 45/2 = 990",
+    "linha": "44 × 45/2 = 990",
     "nota": "levas completas"
    },
    {
@@ -890,20 +851,20 @@
     "nota": "sobra na leva 45, 3.ª coluna"
    },
    {
-    "linha": "1.ª: 15 · 44/2 = 330",
-    "nota": "levas 1, 4, ..., 43"
+    "linha": "15 × (1 + 43)/2 = 330",
+    "nota": "1.ª coluna"
    },
    {
-    "linha": "2.ª: 15 · 46/2 = 345",
-    "nota": "levas 2, 5, ..., 44"
+    "linha": "15 × (2 + 44)/2 = 345",
+    "nota": "2.ª coluna"
    },
    {
-    "linha": "3.ª: 14 · 45/2 + 10 = 325",
-    "nota": "levas 3, ..., 42 e a sobra"
+    "linha": "14 × (3 + 42)/2 + 10 = 325",
+    "nota": "3.ª coluna, com a sobra"
    },
    {
-    "linha": "345 − 325 = 20",
-    "nota": "alternativa C"
+    "linha": "|345 − 325| = 20",
+    "nota": "maior menos menor"
    }
   ],
   "visual": null,
@@ -916,6 +877,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

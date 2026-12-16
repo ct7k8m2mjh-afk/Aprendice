@@ -271,25 +271,25 @@
     {
      "faz": "Converta os arcos para graus",
      "conta": "7π/12 = 105° | 5π/12 = 75°",
-     "porque": "Como π equivale a 180°, 180 ÷ 12 = 15° e os arcos são 7 × 15° e 5 × 15°.",
+     "porque": "Os lados sen(7π/12) e cos(5π/12) estão no enunciado. Como π rad equivale a 180°, π/12 vale 180°/12 = 15°, e os arcos são 7 × 15° e 5 × 15°.",
      "tipo": "calcular"
     },
     {
      "faz": "Reduza os dois ao ângulo de 15°",
-     "conta": "sen 105° = sen 75° = cos 15° | cos 75° = sen 15°",
+     "conta": "sen(105°) = sen(75°) = cos(15°) | cos(75°) = sen(15°)",
      "porque": "105° e 75° são suplementares (mesmo seno), e 75° e 15° são complementares (seno de um é cosseno do outro).",
      "tipo": "calcular"
     },
     {
      "faz": "Use o seno do arco duplo",
-     "conta": "cos 15° × sen 15° = (sen 30°)/2 → (1/2)/2 = 1/4",
-     "porque": "sen 2a = 2 sen a cos a; com a = 15°, o produto vale metade de sen 30°.",
+     "conta": "área = cos 15° × sen 15° → área = (sen 30°)/2 → área = (1/2)/2 → área = 1/4",
+     "porque": "A área do retângulo é o produto dos lados, sen 105° × cos 75° = cos 15° × sen 15°. Pelo seno do arco duplo, sen 2a = 2 × sen a × cos a, então sen a × cos a = (sen 2a)/2; com a = 15°, o produto vale metade de sen 30°, e sen 30° = 1/2 (ângulo notável).",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "área = 1/4 → alternativa A",
-     "porque": "A área é o produto dos lados, 1/4.",
+     "conta": "",
+     "porque": "A área vale 1/4: é a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -301,11 +301,11 @@
     "D": "√2/2 ≈ 0,707 não confere: o produto 0,966 × 0,259 dá cerca de 0,25.",
     "E": "√3/2 ≈ 0,866 não confere: o produto 0,966 × 0,259 dá cerca de 0,25."
    },
-   "armadilha": "Achar que sen a × cos a = sen 2a: o certo é sen 2a dividido por 2.",
+   "armadilha": "Achar que sen a × cos a = sen 2a dá sen 30° = 1/2, alternativa B; o certo é sen 2a dividido por 2, 1/4.",
    "alerta": "",
    "essencial": {
     "pede": "A área do retângulo de lados sen(7π/12) e cos(5π/12).",
-    "chave": "sen 105° = cos 15° e cos 75° = sen 15°; o produto é sen 30° ÷ 2 = 1/4.",
+    "chave": "sen 105° = cos 15° e cos 75° = sen 15°; o produto é (sen 30°)/2 = 1/4.",
     "cuidado": "No arco duplo, sen 2a = 2 sen a cos a: não esqueça o fator 2."
    }
   },
@@ -321,20 +321,12 @@
     "nota": "arcos em graus"
    },
    {
-    "linha": "sen 105° = cos 15°",
+    "linha": "sen(105°) = sen(75°) = cos(15°) | cos(75°) = sen(15°)",
     "nota": "suplementar e complementar"
    },
    {
-    "linha": "cos 75° = sen 15°",
-    "nota": "complementares"
-   },
-   {
-    "linha": "sen 15° cos 15° = (sen 30°)/2",
+    "linha": "área = cos 15° × sen 15° → área = (sen 30°)/2 → área = (1/2)/2 → área = 1/4",
     "nota": "arco duplo"
-   },
-   {
-    "linha": "(1/2)/2 = 1/4",
-    "nota": "área"
    }
   ],
   "visual": null,
@@ -347,7 +339,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P37692c52": {
   "n": "19",
@@ -381,37 +376,37 @@
     {
      "faz": "Ache y com B na circunferência",
      "conta": "(2 − 1)² + (y − 2)² = 10 → (y − 2)² = 9 → y = 5 ou y = −1",
-     "porque": "A distância de B ao centro tem de ser √10. No primeiro quadrante y > 0, então y = 5 e B = (2, 5).",
+     "porque": "Todo ponto da circunferência fica à distância √10 do centro (1, 2); pela distância entre pontos (Pitágoras), (x − 1)² + (y − 2)² = 10, com x = 2 para B. y − 2 = 3 ou −3. No primeiro quadrante y > 0, então y = 5 e B = (2, 5).",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o determinante da área",
-     "conta": "D = det[[x, x/2, 1], [2, 5, 1], [1, 2, 1]] → D = 5x/2 − 1",
-     "porque": "Desenvolvendo pela regra de Sarrus, os termos se juntam em 5x/2 − 1.",
+     "conta": "D = x(5 − 2) + 2(2 − x/2) + 1(x/2 − 5) → D = 3x + 4 − x + x/2 − 5 → D = 5x/2 − 1",
+     "porque": "Com A(x, x/2), B(2, 5) e C(1, 2). Fórmula da área pelas coordenadas: x de cada vértice vezes a diferença dos y dos outros dois, em ordem circular; essa soma (o determinante D) vale o dobro da área, com sinal (vem de somar e subtrair os trapézios entre cada lado e o eixo x).",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a área a 2",
      "conta": "|5x/2 − 1|/2 = 2 → 5x/2 − 1 = ±4 → x = 2 ou x = −6/5",
-     "porque": "A área é metade do módulo do determinante. Como A está no primeiro quadrante, x = 2 e A = (2, 1).",
+     "porque": "A área é metade do módulo de D, então D = 4 ou D = −4. x = −6/5 daria A com x e y = x/2 = −3/5 negativos, fora do primeiro quadrante; então x = 2 e A = (2, 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Some as coordenadas de A",
-     "conta": "2 + 1 = 3 → alternativa D",
-     "porque": "A pergunta é a soma das coordenadas de A, não o valor de x.",
+     "conta": "2 + 1 = 3",
+     "porque": "A pergunta é a soma das coordenadas de A, não o valor de x: 3,0, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 3,0",
    "checagem": "A(2, 1) e B(2, 5) estão na reta x = 2: base AB = 4, e C(1, 2) está a 1 dessa reta. Área = (4 · 1)/2 = 2. Fecha.",
    "erradas": {
-    "A": "A não confere: soma 1,5 dá x = 1, A(1; 0,5), e a área com B(2, 5) e C(1, 2) seria 3/4, não 2.",
-    "B": "B não confere: soma 2,0 dá x = 4/3, e a área seria |5·(4/3)/2 − 1|/2 = 7/6, não 2.",
-    "C": "C não confere: soma 2,5 dá x = 5/3, e a área seria 19/12, não 2.",
-    "E": "E não confere: soma 3,5 dá x = 7/3, e a área seria 29/12, não 2."
+    "A": "1,5 não confere: soma 1,5 dá x = 1, A(1; 0,5), e a área com B(2, 5) e C(1, 2) seria 3/4, não 2.",
+    "B": "2,0 é o valor de x, não a soma pedida: com x = 2, A = (2, 1) e a soma das coordenadas é 2 + 1 = 3.",
+    "C": "2,5 não confere: soma 2,5 dá x = 5/3, e a área seria 19/12, não 2.",
+    "E": "3,5 não confere: soma 3,5 dá x = 7/3, e a área seria 29/12, não 2."
    },
-   "armadilha": "A pergunta é a soma das coordenadas de A (x + x/2), não só x; e as soluções negativas saem pelo primeiro quadrante.",
+   "armadilha": "A pergunta é a soma das coordenadas de A, não só x: quem para em x = 2 marca a alternativa B. A soma é 2 + 1 = 3.",
    "alerta": "",
    "essencial": {
     "pede": "A soma das coordenadas do vértice A.",
@@ -427,24 +422,16 @@
   ],
   "quadro": [
    {
-    "linha": "1 + (y − 2)² = 10",
-    "nota": "B(2, y) na circunferência"
+    "linha": "(2 − 1)² + (y − 2)² = 10 → (y − 2)² = 9 → y = 5 ou y = −1",
+    "nota": "B(2, y) na circunferência; y = −1 sai"
    },
    {
-    "linha": "(y − 2)² = 9 → y = 5",
-    "nota": "y = −1 sai: fora do 1º quadrante"
+    "linha": "D = x(5 − 2) + 2(2 − x/2) + 1(x/2 − 5) → D = 3x + 4 − x + x/2 − 5 → D = 5x/2 − 1",
+    "nota": "determinante"
    },
    {
-    "linha": "D = 5x/2 − 1",
-    "nota": "determinante com A(x, x/2), B(2, 5), C(1, 2)"
-   },
-   {
-    "linha": "|5x/2 − 1|/2 = 2 → 5x/2 − 1 = 4",
-    "nota": "área 2; o sinal negativo dá x < 0"
-   },
-   {
-    "linha": "x = 2 → A = (2, 1)",
-    "nota": "isolar x"
+    "linha": "|5x/2 − 1|/2 = 2 → 5x/2 − 1 = ±4 → x = 2 ou x = −6/5",
+    "nota": "área 2; x < 0 sai"
    },
    {
     "linha": "2 + 1 = 3",
@@ -461,7 +448,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P0dd76e8b": {
   "n": "20",
@@ -476,7 +467,7 @@
    "antes": {
     "texto": "São 10 pessoas e cada uma tem dois pontos no gráfico: o quadrado (17 a 23 anos) e o losango (54 a 60 anos). A Imagem 02 dá as faixas: baixo até 0,3; moderado de 0,3 a 0,8; elevado de 0,8 a 1. O indivíduo precisa cumprir as DUAS condições: quadrado moderado ou elevado E losango elevado. Conte quem passa nos dois testes e divida por 10.",
     "formulas": [
-     "probabilidade = casos favoráveis ÷ casos possíveis",
+     "probabilidade = casos favoráveis/casos possíveis",
      "moderado ou elevado: grau ≥ 0,3 | elevado: grau ≥ 0,8"
     ],
     "simbolos": [
@@ -499,31 +490,31 @@
     {
      "faz": "Leia as faixas da Imagem 02",
      "conta": "baixo: 0 a 0,3 | moderado: 0,3 a 0,8 | elevado: 0,8 a 1",
-     "porque": "As linhas verticais do gráfico de classificação caem nos graus 0,3 e 0,8, que separam as três faixas.",
+     "porque": "O grau vai de 0 (nenhuma dependência) a 1 (dependência completa), pelo enunciado. As linhas verticais do gráfico de classificação caem nos graus 0,3 e 0,8, que separam as três faixas. Nenhum ponto da Imagem 01 cai exatamente em 0,3 ou 0,8.",
      "tipo": "localizar"
     },
     {
      "faz": "Liste quem tinha grau moderado ou elevado jovem",
-     "conta": "■ ≥ 0,3: 1 (0,7), 2 (0,6), 4 (0,9), 9 (0,9), 10 (0,35) → 5 pessoas",
-     "porque": "Os quadrados de 3, 5, 6, 7 e 8 ficam abaixo de 0,3, na faixa baixa.",
+     "conta": "■ ≥ 0,3: 1 (0,7), 2 (0,6), 4 (0,9), 9 (0,9), 10 (0,35)",
+     "porque": "Na Imagem 01, pela legenda, o quadrado (■) é a medida dos 17 aos 23 anos e o losango (◆), a dos 54 aos 60; o grau f(x) de cada ponto é a altura dele no eixo vertical. São 5 pessoas; os quadrados de 3 (0,2), 5 (0,25), 6 (0), 7 (0,1) e 8 (0,15) ficam abaixo de 0,3, na faixa baixa.",
      "tipo": "localizar"
     },
     {
      "faz": "Liste quem tem grau elevado depois dos 54",
-     "conta": "◆ ≥ 0,8: 1 (0,85), 3 (0,95), 9 (1), 10 (0,9) → 4 pessoas",
-     "porque": "Os losangos de 4 (0,6) e 7 (0,75) ficam na faixa moderada; os demais, na baixa.",
+     "conta": "◆ ≥ 0,8: 1 (0,85), 3 (0,95), 9 (1), 10 (0,9)",
+     "porque": "\"Passou a ter, ou manteve\" grau elevado quer dizer: o losango está na faixa elevada, seja qual for o quadrado. São 4 pessoas; os losangos de 4 (0,6) e 7 (0,75) ficam na faixa moderada, e os demais, na baixa.",
      "tipo": "localizar"
     },
     {
      "faz": "Fique com quem está nas duas listas",
-     "conta": "{1, 2, 4, 9, 10} ∩ {1, 3, 9, 10} = {1, 9, 10} → 3 pessoas",
-     "porque": "A pergunta exige as duas condições ao mesmo tempo. O 3 sai porque era baixo jovem (0,2); o 4 sai porque caiu para moderado (0,6).",
+     "conta": "{1, 2, 4, 9, 10} ∩ {1, 3, 9, 10} = {1, 9, 10}",
+     "porque": "As chaves { } guardam cada lista de pessoas. O sinal ∩ (interseção) pega quem aparece nas duas listas, porque a pergunta exige as duas condições ao mesmo tempo: 3 pessoas. O 3 sai porque era baixo jovem (0,2); o 4 sai porque caiu para moderado (0,6).",
      "tipo": "comparar"
     },
     {
-     "faz": "Divida pelo total e ligue à alternativa",
-     "conta": "P = 3/10 = 30% → alternativa D",
-     "porque": "O sorteio é entre as 10 pessoas da pesquisa.",
+     "faz": "Divida pelo total",
+     "conta": "P = 3/10 = 30%",
+     "porque": "Probabilidade é o número de casos favoráveis dividido pelo total de casos possíveis. O sorteio é entre as 10 pessoas da pesquisa, e 3 delas cumprem as duas condições: 30% é a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -535,7 +526,7 @@
     "C": "40% sai de usar só a segunda condição: 4 pessoas com grau elevado depois dos 54, 4/10 = 40%.",
     "E": "20% sai de contar só quem \"passou a ter\" grau elevado (1 e 10), esquecendo o 9, que \"manteve\": 2/10 = 20%."
    },
-   "armadilha": "As duas condições valem juntas: quem só cumpre uma delas (como o 3 e o 4) fica fora da contagem.",
+   "armadilha": "As duas condições valem juntas: contar também quem cumpre só uma delas (como o 3, baixo jovem, e o 4, que caiu para moderado) dá a união ∪ (quem está em pelo menos uma lista) {1, 2, 3, 4, 9, 10}, 6/10 = 60%, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de sortear alguém moderado ou elevado jovem e elevado depois dos 54 anos.",
@@ -551,15 +542,15 @@
   ],
   "quadro": [
    {
-    "linha": "moderado/elevado (■ ≥ 0,3): 1, 2, 4, 9, 10",
-    "nota": "condição dos 17 aos 23 anos"
+    "linha": "■ ≥ 0,3: 1 (0,7), 2 (0,6), 4 (0,9), 9 (0,9), 10 (0,35)",
+    "nota": "17 a 23 anos: moderado ou elevado"
    },
    {
-    "linha": "elevado (◆ ≥ 0,8): 1, 3, 9, 10",
-    "nota": "condição dos 54 aos 60 anos"
+    "linha": "◆ ≥ 0,8: 1 (0,85), 3 (0,95), 9 (1), 10 (0,9)",
+    "nota": "54 a 60 anos: elevado"
    },
    {
-    "linha": "nas duas: 1, 9, 10 → 3",
+    "linha": "{1, 2, 4, 9, 10} ∩ {1, 3, 9, 10} = {1, 9, 10}",
     "nota": "interseção das listas"
    },
    {
@@ -577,6 +568,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  }
 }

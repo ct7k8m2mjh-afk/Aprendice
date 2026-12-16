@@ -735,37 +735,37 @@
    "passos": [
     {
      "faz": "Conte os termos",
-     "conta": "expoentes de 0 a 22 → 23 termos",
-     "porque": "1 = 10⁰ também conta.",
+     "conta": "22 − 0 + 1 = 23",
+     "porque": "Os números são 10⁰, 10¹, …, 10²²: expoentes de 0 a 22, e 1 = 10⁰ também conta. São 23 termos.",
      "tipo": "localizar"
     },
     {
      "faz": "Some os expoentes",
      "conta": "0 + 1 + ... + 22 = (0 + 22) × 23/2 = 253",
-     "porque": "Soma de uma PA de 23 termos.",
+     "porque": "No produto, potências de mesma base somam os expoentes: 10⁰ × 10¹ × … × 10²² = 10^(0 + 1 + … + 22). Os expoentes formam uma PA (cada um é o anterior mais 1), e soma da PA = (primeiro + último) × (número de termos)/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz de índice 23",
-     "conta": "M = raiz 23ª de 10²⁵³ = 10^(253/23) = 10¹¹",
-     "porque": "253/23 = 11.",
+     "conta": "M = raiz 23ª de 10²⁵³ → M = 10^(253/23) → M = 10¹¹",
+     "porque": "Pela fórmula do enunciado, M é a raiz de índice 23 do produto. Raiz de índice n divide o expoente por n: 253/23 = 11.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "M = 10¹¹ → alternativa A",
-     "porque": "É a média geométrica.",
+     "conta": "",
+     "porque": "A média geométrica é 10¹¹: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 10¹¹.",
    "checagem": "Pelo termo central: em uma PG com número ímpar de termos, a média geométrica é o termo do meio. O 12º dos 23 termos é 10¹¹.",
    "erradas": {
-    "B": "Aqui a média geométrica é o termo do meio, o 12º dos 23. Quem marca B confunde posição com expoente. O 1º termo é 10^0, então o 12º é 10^11, não 10^12.",
+    "B": "Confunde posição com expoente: numa PG com 23 termos, a média geométrica é o termo do meio, o 12º; mas o 1º termo é 10⁰, então o 12º é 10¹¹, não 10¹².",
     "C": "10¹³ não confere: exigiria soma de expoentes 13 × 23 = 299, e a soma é 253.",
     "D": "10¹⁴ não confere: exigiria soma de expoentes 14 × 23 = 322, e a soma é 253."
    },
-   "armadilha": "Contar 22 termos: os expoentes vão de 0 a 22, e isso dá 23 números.",
+   "armadilha": "Tomar o 12º termo, o do meio, como 10¹² (alternativa B): o 1º termo é 10⁰, então o 12º é 10¹¹.",
    "alerta": "",
    "essencial": {
     "pede": "A média geométrica de 1, 10, 100, ..., 10²².",
@@ -781,24 +781,16 @@
   ],
   "quadro": [
    {
-    "linha": "n = 22 − 0 + 1 = 23",
+    "linha": "22 − 0 + 1 = 23",
     "nota": "conta os termos"
    },
    {
-    "linha": "S = ((0 + 22) × 23)/2",
+    "linha": "0 + 1 + ... + 22 = (0 + 22) × 23/2 = 253",
     "nota": "soma dos expoentes"
    },
    {
-    "linha": "S = 253",
-    "nota": "calcula"
-   },
-   {
-    "linha": "M = 10^(253/23)",
-    "nota": "raiz divide o expoente"
-   },
-   {
-    "linha": "M = 10¹¹",
-    "nota": "divide"
+    "linha": "M = raiz 23ª de 10²⁵³ → M = 10^(253/23) → M = 10¹¹",
+    "nota": "a raiz de índice 23 divide o expoente por 23"
    }
   ],
   "visual": null,
@@ -811,7 +803,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P44e0710d": {
   "n": "19",
@@ -844,7 +839,7 @@
     {
      "faz": "Use a soma dos lados opostos",
      "conta": "(BC − d) + (BC + d) = BC + 3 → 2 × BC = BC + 3 → BC = 3",
-     "porque": "AB + CD = BC + DA.",
+     "porque": "Com o círculo inscrito, os dois segmentos tangentes que saem de um mesmo vértice são iguais; por isso os lados opostos somam igual: AB + CD = BC + DA. Na PA de razão d, AB = BC − d e CD = BC + d; DA = 3 vem do enunciado.",
      "tipo": "calcular"
     },
     {
@@ -855,20 +850,20 @@
     },
     {
      "faz": "Use o segmento TA",
-     "conta": "TA é inteiro e menor que DA = 3 → TA = 1 ou 2; e TA é menor que AB",
-     "porque": "O segmento tangente que sai de A é o mesmo sobre AB e sobre DA, e é só uma parte de AB.",
+     "conta": "TA + TD = 3 | AB = TA + PB",
+     "porque": "T divide DA = 3 em TA e TD. Em AB, o ponto de tangência P divide o lado em PA, igual a TA (os dois segmentos tangentes que saem de A são iguais), e PB. Como os pedaços são positivos, TA é um inteiro menor que 3 e menor que AB.",
      "tipo": "comparar"
     },
     {
      "faz": "Elimine AB = 1",
-     "conta": "AB = 1 exigiria TA < 1: não há inteiro → AB = 2",
-     "porque": "Sobra 2, 3, 4, com TA = 1.",
+     "conta": "TA < AB = 1",
+     "porque": "Não existe inteiro positivo menor que 1, então AB = 1 (d = 2) não serve. Sobra d = 1: AB = 2, BC = 3 e CD = 4, com TA = 1.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "2, 3, 4 → alternativa B",
-     "porque": "Medidas de AB, BC e CD.",
+     "conta": "",
+     "porque": "Medidas de AB, BC e CD: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -876,8 +871,8 @@
    "checagem": "Com TA = 1: de A saem tangentes de 1; de D, 3 − 1 = 2; de B, 2 − 1 = 1; de C, 4 − 2 = 2. E BC = 1 + 2 = 3. Tudo coerente.",
    "erradas": {
     "A": "1, 3, 5 respeita AB + CD = BC + DA, mas com AB = 1 o segmento TA teria de ser menor que 1, e não seria inteiro.",
-    "C": "Quem marca C monta só uma PA crescente de inteiros começando em 2. Esquece que, com círculo inscrito, lados opostos somam igual: AB + CD = 2 + 6 = 8, mas BC + DA = 4 + 3 = 7. Isso obriga BC = 3.",
-    "D": "Quem marca D começa a PA no 3 do enunciado, mas esse 3 é o lado DA, não AB. Esquece que lados opostos somam igual: AB + CD = 3 + 5 = 8, mas BC + DA = 4 + 3 = 7. Isso obriga BC = 3."
+    "C": "2, 4, 6 é uma PA crescente de inteiros, mas não respeita a regra do círculo inscrito, lados opostos com a mesma soma: AB + CD = 2 + 6 = 8, e BC + DA = 4 + 3 = 7. A regra obriga BC = 3.",
+    "D": "3, 4, 5 sai de começar a PA no 3 do enunciado, que é o lado DA, não AB. Lados opostos somariam diferente: AB + CD = 3 + 5 = 8, e BC + DA = 4 + 3 = 7. A regra obriga BC = 3."
    },
    "armadilha": "Parar na condição das somas e aceitar 1, 3, 5: a informação de que TA é inteiro existe para descartar esse caso.",
    "alerta": "",
@@ -895,12 +890,8 @@
   ],
   "quadro": [
    {
-    "linha": "AB + CD = BC + DA",
-    "nota": "quadrilátero circunscrito"
-   },
-   {
     "linha": "(BC − d) + (BC + d) = BC + 3",
-    "nota": "escreve a PA"
+    "nota": "AB + CD = BC + DA com a PA"
    },
    {
     "linha": "2 × BC = BC + 3",
@@ -919,16 +910,12 @@
     "nota": "segunda possibilidade"
    },
    {
-    "linha": "TA = 1 ou TA = 2",
-    "nota": "inteiro menor que 3"
+    "linha": "TA + TD = 3",
+    "nota": "T divide DA"
    },
    {
-    "linha": "TA < AB → AB ≠ 1",
-    "nota": "elimina AB = 1"
-   },
-   {
-    "linha": "AB = 2",
-    "nota": "sobra d = 1"
+    "linha": "TA < AB = 1",
+    "nota": "nenhum inteiro: d = 2 sai"
    }
   ],
   "visual": null,
@@ -941,7 +928,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0020"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe3308fd8": {
   "n": "24",
@@ -975,42 +965,36 @@
     {
      "faz": "Monte L",
      "conta": "L = 30 × sen 67,5° + 400 × cos 67,5°",
-     "porque": "Meio lado de trás mais o eixo.",
+     "porque": "O caminho do canto de trás (na margem esquerda, onde está α) até a ponta da frente (na margem direita) passa por 30 m do lado de trás e pelos 400 m do eixo tracejado, e os dois trechos avançam para a direita. Cada trecho avança na horizontal o cateto oposto ao seu ângulo com a margem (vertical), isto é, comprimento × seno: o lado de trás faz α = 67,5° e avança 30 × sen 67,5°; o eixo, perpendicular ao lado de trás, faz 90° − 67,5° = 22,5° e avança 400 × sen 22,5°, que é igual a 400 × cos 67,5°, porque 22,5° e 67,5° somam 90°.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache cos 67,5°",
-     "conta": "cos 135° = 2 × cos² 67,5° − 1 → cos² 67,5° = (2 − √2)/4 → cos 67,5° = √(2 − √2)/2",
-     "porque": "cos 135° = −√2/2.",
+     "conta": "cos 135° = 2 × cos² 67,5° − 1 → −√2/2 = 2 × cos² 67,5° − 1 → cos² 67,5° = (2 − √2)/4 → cos 67,5° = √(2 − √2)/2",
+     "porque": "135° é o dobro de 67,5°, então a fórmula dada cos(2θ) = 2 cos²(θ) − 1 serve com θ = 67,5°. cos 135° = −√2/2. A raiz é positiva porque 67,5° é agudo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache sen 67,5°",
      "conta": "sen² 67,5° = 1 − (2 − √2)/4 = (2 + √2)/4 → sen 67,5° = √(2 + √2)/2",
-     "porque": "Relação fundamental.",
+     "porque": "Relação fundamental: sen² θ + cos² θ = 1. A raiz é positiva porque 67,5° é agudo.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua",
-     "conta": "L = 15 × √(2 + √2) + 200 × √(2 − √2) ≈ 27,7 + 153,1 = 180,8",
-     "porque": "30/2 = 15 e 400/2 = 200.",
+     "conta": "L = 30 × √(2 + √2)/2 + 400 × √(2 − √2)/2 → L = 15√(2 + √2) + 200√(2 − √2) → L ≈ 27,7 + 153,1 → L ≈ 180,8",
+     "porque": "Troque sen 67,5° e cos 67,5° pelos valores achados: 30/2 = 15 e 400/2 = 200. A largura, ≈ 180,8 m, é a alternativa C, a que soma as duas parcelas.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "200√(2 − √2) + 15√(2 + √2) ≈ 180,8 → alternativa C",
-     "porque": "Largura do canal.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 200√(2 − √2) + 15√(2 + √2) ≈ 180,8",
    "checagem": "Com valores decimais: sen 67,5° ≈ 0,924 e cos 67,5° ≈ 0,383. L ≈ 30 × 0,924 + 400 × 0,383 = 27,7 + 153,1 = 180,8 m, abaixo dos 200 m que o enunciado dá como limite da largura do canal.",
    "erradas": {
-    "A": "Usa 400 e 60 sem as divisões por 2 que vêm do seno e do cosseno (e de meio lado de trás), e subtrai as parcelas.",
-    "B": "Os coeficientes estão certos, mas a parcela 15√(2 + √2) é somada, não subtraída: o meio lado de trás também avança na horizontal.",
+    "A": "400√(2 − √2) − 60√(2 + √2) ≈ 195,3 não confere: L é a soma de 30 × sen 67,5° ≈ 27,7 com 400 × cos 67,5° ≈ 153,1, que dá ≈ 180,8. Os coeficientes certos são 30/2 = 15 e 400/2 = 200, e as parcelas se somam.",
+    "B": "200√(2 − √2) − 15√(2 + √2) ≈ 125,4 sai de subtrair a projeção do meio lado de trás, como se ela voltasse para a esquerda: 153,1 − 27,7 ≈ 125,4. Do canto até o eixo o caminho também avança para a direita, então as duas projeções se somam.",
     "D": "O arco duplo de 67,5° é 135°, cujo cosseno é −√2/2: só aparece √2, nunca √3; e a segunda parcela é somada, não subtraída."
    },
-   "armadilha": "O ângulo α está na borda do navio, não no meio: é preciso somar os 30 m do meio lado de trás até o eixo.",
+   "armadilha": "Subtrair a projeção do meio lado de trás, como se ela voltasse para a esquerda: 153,1 − 27,7 ≈ 125,4, alternativa B. Do canto ao eixo e do eixo à ponta o caminho só avança para a direita: as duas projeções se somam.",
    "alerta": "A leitura da figura (qual margem toca qual ponto do navio e onde está α) foi feita no print; a foto de satélite só ilustra.",
    "essencial": {
     "pede": "A largura L do canal.",
@@ -1021,29 +1005,33 @@
   "caminhos": [
    {
     "nome": "sinal das parcelas",
-    "ideia": "L é a soma de duas projeções positivas, então nenhuma parcela é subtraída: só a alternativa c soma as duas raízes; a, b e d têm sinal de menos. Conferindo: 15√(2 + √2) + 200√(2 − √2) ≈ 27,7 + 153,1 ≈ 180,8."
+    "ideia": "L é a soma de duas projeções positivas, então nenhuma parcela é subtraída: só a alternativa C soma as duas raízes, e as alternativas A, B e D têm sinal de menos. Conferindo: 15√(2 + √2) + 200√(2 − √2) ≈ 27,7 + 153,1 ≈ 180,8."
    }
   ],
   "quadro": [
    {
     "linha": "L = 30 × sen 67,5° + 400 × cos 67,5°",
-    "nota": "Monte L"
+    "nota": "projeções do lado de trás e do eixo"
    },
    {
-    "linha": "cos 135° = 2 × cos² 67,5° − 1 → cos² 67,5° = (2 − √2)/4 → cos 67,5° = √(2 − √2)/2",
-    "nota": "Ache cos 67,5°"
+    "linha": "−√2/2 = 2 × cos² 67,5° − 1",
+    "nota": "cos 135° = −√2/2"
    },
    {
-    "linha": "sen² 67,5° = 1 − (2 − √2)/4 = (2 + √2)/4 → sen 67,5° = √(2 + √2)/2",
-    "nota": "Ache sen 67,5°"
+    "linha": "cos 67,5° = √(2 − √2)/2",
+    "nota": "raiz positiva: ângulo agudo"
    },
    {
-    "linha": "L = 15 × √(2 + √2) + 200 × √(2 − √2) ≈ 27,7 + 153,1 = 180,8",
-    "nota": "Substitua"
+    "linha": "sen 67,5° = √(2 + √2)/2",
+    "nota": "relação fundamental"
    },
    {
-    "linha": "200√(2 − √2) + 15√(2 + √2) ≈ 180,8",
-    "nota": "Conclua"
+    "linha": "L = 15√(2 + √2) + 200√(2 − √2)",
+    "nota": "30/2 = 15 e 400/2 = 200"
+   },
+   {
+    "linha": "L ≈ 180,8",
+    "nota": "largura do canal"
    }
   ],
   "visual": null,
@@ -1056,7 +1044,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc55df42c": {
   "n": "21",
@@ -1077,32 +1068,32 @@
    "pista": "Qual a chance de não empatar em uma partida?",
    "passos": [
     {
-     "faz": "Uma partida",
-     "conta": "empate 3/9 = 1/3 | não empate 2/3",
-     "porque": "3 combinações iguais em 9.",
+     "faz": "Ache as chances em uma partida",
+     "conta": "empate 3/9 = 1/3 | não empate 1 − 1/3 = 2/3",
+     "porque": "Cada jogador tem 3 símbolos, então há 3 × 3 = 9 pares de escolhas, todos com a mesma chance. Empate é os dois escolherem o mesmo símbolo: pedra e pedra, papel e papel, tesoura e tesoura, 3 dos 9. Não empatar é todo o resto.",
      "tipo": "calcular"
     },
     {
-     "faz": "Nenhum empate em 3",
-     "conta": "(2/3)³ = 8/27",
-     "porque": "Partidas independentes.",
+     "faz": "Nenhum empate em 3 partidas",
+     "conta": "2/3 × 2/3 × 2/3 = 8/27",
+     "porque": "Nenhum empate exige não empatar na 1ª, na 2ª e na 3ª partida; uma partida não muda a chance da outra (independentes), então as chances se multiplicam.",
      "tipo": "calcular"
     },
     {
-     "faz": "Pelo menos um",
-     "conta": "1 − 8/27 = 19/27 → alternativa D",
-     "porque": "Complementar.",
+     "faz": "Pelo menos um empate",
+     "conta": "1 − 8/27 = 19/27",
+     "porque": "O contrário (complementar) de \"pelo menos um empate\" é \"nenhum empate\"; os dois juntos cobrem todos os casos e somam 1, então tire 8/27 de 1. Dá 19/27, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 19/27.",
    "checagem": "Por casos: exatamente 1 empate 3 × (1/3)(2/3)² = 12/27; exatamente 2: 3 × (1/3)²(2/3) = 6/27; 3 empates: 1/27; 12 + 6 + 1 = 19.",
    "erradas": {
-    "A": "16/27 não confere: 1 − (2/3)³ = 19/27.",
+    "A": "16/27 não confere. O engano que chega perto é contar os casos de 2 empates com só 2 jeitos de escolher as partidas (4/27) e ainda esquecer os 3 empates: 12/27 + 4/27 = 16/27. Teste: por casos, 12/27 + 6/27 + 1/27 = 19/27, o mesmo que 1 − 8/27.",
     "B": "Quem marca B erra os casos de 2 empates. As 2 partidas empatadas podem ser escolhidas de 3 jeitos, não 2. Com 2 jeitos dá 4/27 e total 17/27. O certo é 3 × (1/3)² × (2/3) = 6/27, total 19/27.",
     "C": "Quem marca C soma só exatamente 1 empate (12/27) e exatamente 2 (6/27), chegando a 18/27, e esquece o caso dos 3 empates (1/27). \"Pelo menos um\" inclui esse caso: 19/27."
    },
-   "armadilha": "Somar 1/3 + 1/3 + 1/3 = 1: os empates não são excludentes.",
+   "armadilha": "Somar só os casos de exatamente 1 empate (12/27) e de exatamente 2 (6/27) e esquecer os 3 empates (1/27) dá 18/27, alternativa C. \"Pelo menos um\" inclui os três; o caminho seguro é 1 − P(nenhum).",
    "alerta": "",
    "essencial": {
     "pede": "P(pelo menos um empate).",
@@ -1118,15 +1109,15 @@
   ],
   "quadro": [
    {
-    "linha": "1/3 | 2/3",
+    "linha": "empate 3/9 = 1/3 | não empate 1 − 1/3 = 2/3",
     "nota": "uma partida"
    },
    {
-    "linha": "(2/3)³ = 8/27",
-    "nota": "nenhum"
+    "linha": "2/3 × 2/3 × 2/3 = 8/27",
+    "nota": "nenhum empate"
    },
    {
-    "linha": "19/27",
+    "linha": "1 − 8/27 = 19/27",
     "nota": "pelo menos um"
    }
   ],
@@ -1140,7 +1131,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6f74b532": {
   "n": "20",
@@ -1161,21 +1155,27 @@
    "pista": "Monte B = A + Aᵀ e veja para quais k o determinante zera.",
    "passos": [
     {
-     "faz": "B geral",
-     "conta": "[[2, k + 3], [k + 3, 2k²]] → det = 4k² − (k + 3)²",
-     "porque": "Soma com a transposta.",
+     "faz": "Monte B = A + Aᵀ",
+     "conta": "A + Aᵀ = [[1 + 1, k + 3], [3 + k, k² + k²]] → [[2, k + 3], [k + 3, 2k²]] | det B = 2 × 2k² − (k + 3)² = 4k² − (k + 3)²",
+     "porque": "A transposta Aᵀ troca linhas por colunas: Aᵀ = [[1, 3], [k, k²]]. Soma-se elemento a elemento. O determinante decide: diferente de zero, solução única; igual a zero, nenhuma ou infinitas soluções, e aí é preciso olhar o lado direito.",
      "tipo": "calcular"
     },
     {
-     "faz": "k = −1",
-     "conta": "B = [[2, 2], [2, 2]]: 2x + 2y = 2021 e 2x + 2y = 2022 → contradição → sem solução",
-     "porque": "C verdadeira; B falsa.",
+     "faz": "Teste k = −1",
+     "conta": "B = [[2, 2], [2, 2]] | 2x + 2y = 2021 | 2x + 2y = 2022",
+     "porque": "As duas equações têm o mesmo lado esquerdo e lados direitos diferentes: 2x + 2y não pode valer 2021 e 2022 ao mesmo tempo. Sem solução: a alternativa C é verdadeira e a alternativa B é falsa.",
      "tipo": "calcular"
     },
     {
-     "faz": "Outras",
-     "conta": "k = 0: det = −9 ≠ 0, solução única → A falsa | k = 3: B = [[2, 6], [6, 18]], 3 × 2021 ≠ 2022 → sem solução → D falsa → alternativa C",
-     "porque": "Testes.",
+     "faz": "Teste k = 0",
+     "conta": "det B = 4 × 0² − (0 + 3)² = −9",
+     "porque": "Determinante diferente de zero: solução única, então a alternativa A é falsa.",
+     "tipo": "eliminar"
+    },
+    {
+     "faz": "Teste k = 3",
+     "conta": "B = [[2, 6], [6, 18]] | 3 × (2x + 6y) = 3 × 2021 → 6x + 18y = 6063 | 6x + 18y = 2022",
+     "porque": "A 2.ª linha de B é 3 vezes a 1.ª. Multiplicando a 1.ª equação por 3, o lado esquerdo fica igual ao da 2.ª, mas os lados direitos dão 6063 e 2022: nenhuma solução, e a alternativa D é falsa. Sobra a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1183,10 +1183,10 @@
    "checagem": "Pelas raízes de det = 0: 4k² = (k + 3)² → 2k = ±(k + 3) → k = 3 ou k = −1; nos dois casos o lado direito (2021, 2022) não acompanha a proporção das linhas, então o sistema nunca tem infinitas soluções.",
    "erradas": {
     "A": "Com k = 0, det B = −9 ≠ 0: há solução única.",
-    "B": "Com k = −1, as duas equações têm o mesmo lado esquerdo e lados direitos diferentes: nenhuma solução.",
-    "D": "Com k = 3, a 2.ª linha é 3 vezes a 1.ª, mas 3 × 2021 ≠ 2022: nenhuma solução."
+    "B": "Ver det B = 0 em k = −1 e concluir infinitas soluções sem olhar o lado direito. Com B = [[2, 2], [2, 2]], as equações 2x + 2y = 2021 e 2x + 2y = 2022 se contradizem: nenhuma solução.",
+    "D": "Ver det B = 0 em k = 3 e concluir infinitas soluções sem olhar o lado direito. A 2.ª linha de B é 3 vezes a 1.ª, mas 3 × 2021 = 6063, não 2022: nenhuma solução."
    },
-   "armadilha": "Concluir \"infinitas soluções\" só porque det = 0, sem olhar o lado direito.",
+   "armadilha": "Concluir \"infinitas soluções\" só porque det B = 0, sem olhar o lado direito: leva à alternativa B (k = −1) ou à alternativa D (k = 3). Nos dois casos os lados direitos 2021 e 2022 não acompanham a proporção das linhas, e o sistema não tem solução.",
    "alerta": "",
    "essencial": {
     "pede": "A afirmação correta sobre o sistema.",
@@ -1202,16 +1202,20 @@
   ],
   "quadro": [
    {
-    "linha": "B = [[2, k + 3], [k + 3, 2k²]]",
-    "nota": "B"
+    "linha": "A + Aᵀ = [[1 + 1, k + 3], [3 + k, k² + k²]] → [[2, k + 3], [k + 3, 2k²]] | det B = 2 × 2k² − (k + 3)² = 4k² − (k + 3)²",
+    "nota": "B = A + Aᵀ"
    },
    {
-    "linha": "k = −1: [[2, 2], [2, 2]]",
-    "nota": "contradição"
+    "linha": "B = [[2, 2], [2, 2]] | 2x + 2y = 2021 | 2x + 2y = 2022",
+    "nota": "k = −1: contradição"
    },
    {
-    "linha": "C",
-    "nota": "resposta"
+    "linha": "det B = 4 × 0² − (0 + 3)² = −9",
+    "nota": "k = 0: solução única"
+   },
+   {
+    "linha": "B = [[2, 6], [6, 18]] | 3 × (2x + 6y) = 3 × 2021 → 6x + 18y = 6063 | 6x + 18y = 2022",
+    "nota": "k = 3: contradição"
    }
   ],
   "visual": null,
@@ -1224,7 +1228,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P51100f6a": {
   "n": "23",
@@ -1252,19 +1259,19 @@
     {
      "faz": "Expanda",
      "conta": "(2x² − x + 4)(x + k) = 2x³ + (2k − 1)x² + (4 − k)x + 4k",
-     "porque": "Quociente x + k.",
+     "porque": "Divisível quer dizer resto zero, então p(x) = divisor × quociente. Para dar 2x³, o quociente tem grau 1 e começa por x (2x² × x = 2x³): é x + k, com k a descobrir.",
      "tipo": "calcular"
     },
     {
      "faz": "Coeficientes",
      "conta": "a = 2k − 1 | b = 4 − k | c = 4k",
-     "porque": "Compare.",
+     "porque": "Polinômios iguais têm o mesmo coeficiente em cada potência de x: compare com p(x) = 2x³ + ax² + bx + c.",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule",
-     "conta": "c + 2b − a = 4k + 8 − 2k − 2k + 1 = 9 → alternativa A",
-     "porque": "O k some.",
+     "faz": "Calcule c + 2b − a",
+     "conta": "c + 2b − a = 4k + 2 × (4 − k) − (2k − 1) → 4k + 8 − 2k − 2k + 1 → 9",
+     "porque": "Os termos com k se cancelam (4k − 2k − 2k = 0): o valor não depende de k e é 9, a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1279,7 +1286,7 @@
    "alerta": "",
    "essencial": {
     "pede": "c + 2b − a.",
-    "chave": "a = 2k − 1, b = 4 − k, c = 4k; 9.",
+    "chave": "a = 2k − 1 | b = 4 − k | c = 4k | c + 2b − a = 9.",
     "cuidado": "Quociente x + k."
    }
   },
@@ -1309,7 +1316,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0042"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1ceeaf64": {
   "n": "39",
@@ -1323,7 +1333,7 @@
    "antes": {
     "texto": "No gráfico de áreas empilhadas, a altura total é o consumo, e a faixa de cada cor é a quantidade de cada destino. Quantidade é a altura da faixa; percentual é a faixa dividida pela altura total. As alternativas jogam exatamente com essa diferença.",
     "formulas": [
-     "percentual = faixa ÷ total × 100"
+     "percentual = (faixa/total) × 100"
     ],
     "simbolos": [
      [
@@ -1340,76 +1350,68 @@
    "passos": [
     {
      "faz": "Leia o aterro e o total em 1990 e perto de 2018",
-     "conta": "1990: aterro ≈ 15 | total ≈ 18,5 ; 2018: aterro ≈ 28 | total ≈ 38,5",
-     "porque": "A faixa clara (aterro) sobe; o topo do gráfico (total) também.",
+     "conta": "aterro 1990 ≈ 15 | total 1990 ≈ 18,5 | aterro 2018 ≈ 28 | total 2018 ≈ 38,5",
+     "porque": "No eixo vertical, em milhões de toneladas: a faixa clara (aterro) vai até cerca de 15 em 1990 e 28 perto de 2018; o topo do gráfico (consumo total) vai de cerca de 18,5 a 38,5.",
      "tipo": "localizar"
     },
     {
      "faz": "Compare a quantidade no aterro",
-     "conta": "15 → 28 milhões de t",
+     "conta": "15 < 28",
      "porque": "A quantidade enviada ao aterro aumentou.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule o percentual do aterro",
-     "conta": "p = 15/18,5 → p ≈ 81% ; p = 28/38,5 → p ≈ 73%",
-     "porque": "Em percentual, o aterro perdeu espaço.",
+     "conta": "p₁ = 15/18,5 → p₁ ≈ 81 % | p₂ = 28/38,5 → p₂ ≈ 73 %",
+     "porque": "Percentual = (faixa/total) × 100: p₁ é o percentual do aterro em 1990 e p₂, perto de 2018. Em percentual, o aterro perdeu espaço.",
      "tipo": "calcular"
     },
     {
      "faz": "Veja reciclagem e queima",
-     "conta": "faixas cinza (combustão) e preta (reciclado): ≈ 19 % em 1990 → ≈ 27 % perto de 2018",
-     "porque": "Juntas, combustão e reciclagem passam de cerca de 19 % para cerca de 27 % do total: os percentuais de reciclagem e de queima cresceram.",
+     "conta": "100 % − 81 % = 19 % | 100 % − 73 % = 27 %",
+     "porque": "Os três destinos somam 100 % do consumo; combustão (cinza) e reciclagem (preta) juntas são o que sobra do aterro, e esse percentual cresce.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "quantidade no aterro sobe | % de reciclagem e queima sobe",
-     "porque": "É exatamente o que diz D.",
+     "conta": "",
+     "porque": "A quantidade no aterro sobe, e os percentuais de reciclagem e de queima também: é o que diz a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — o consumo aumenta assim como a quantidade de plásticos que vai para os aterros sanitários, mesmo com o aumento dos percentuais de reciclagem e de queima.",
    "checagem": "Pelo complemento: se o aterro caiu de cerca de 81% para 73%, os outros dois destinos juntos subiram de cerca de 19% para 27%, de acordo com D.",
    "erradas": {
-    "A": "A acerta o percentual do aterro caindo (≈ 81% → 73%), mas erra ao dizer que os percentuais de reciclagem e queima também caem: eles sobem.",
-    "B": "B confunde quantidade com percentual: o percentual do aterro cai de ≈ 81% para ≈ 73%, não aumenta.",
-    "C": "C troca percentual por quantidade: a quantidade no aterro sobe de ≈ 15 para ≈ 28 milhões de toneladas."
+    "A": "Vem de ver a faixa do aterro perder espaço (de cerca de 81 % para 73 %) e supor que todos os percentuais caem. Mas os três somam 100 %: se o do aterro cai, reciclagem e queima juntas sobem, de cerca de 19 % para 27 %.",
+    "B": "Vem de ver a faixa do aterro subir (de cerca de 15 para 28 milhões de toneladas) e achar que o percentual também sobe. O percentual é a faixa dividida pelo total: 15/18,5 ≈ 81 % e 28/38,5 ≈ 73 %, então cai.",
+    "C": "Vem de ler o percentual do aterro caindo (de 81 % para 73 %) como se a quantidade caísse. A altura da faixa clara sobe de cerca de 15 para 28 milhões de toneladas."
    },
-   "armadilha": "Confundir quantidade (altura da faixa) com percentual (faixa dividida pelo total).",
+   "armadilha": "Ver a faixa do aterro subir e concluir que o percentual também sobe leva à alternativa B. O percentual cai de cerca de 81 % para 73 %, porque o total cresce mais.",
    "alerta": "",
    "essencial": {
     "pede": "O que acontece com o aterro e com os outros destinos enquanto o consumo cresce.",
-    "chave": "Quantidade é altura da faixa; percentual é faixa ÷ total.",
+    "chave": "Quantidade é altura da faixa; percentual é faixa/total.",
     "cuidado": "Uma faixa pode crescer em quantidade e diminuir em percentual ao mesmo tempo."
    }
   },
   "caminhos": [
    {
     "nome": "eliminação",
-    "ideia": "Reciclagem e queima crescem visivelmente (elimina A); a faixa clara sobe (elimina C); entre B e D, o aterro perde participação, então fica D."
+    "ideia": "Reciclagem e queima crescem visivelmente (elimina a alternativa A); a faixa clara sobe (elimina a alternativa C); entre as alternativas B e D, o aterro perde participação, então fica a alternativa D."
    }
   ],
   "quadro": [
    {
-    "linha": "p = 15/18,5",
+    "linha": "15 < 28",
+    "nota": "quantidade no aterro sobe"
+   },
+   {
+    "linha": "p₁ ≈ 81 %",
     "nota": "aterro em 1990"
    },
    {
-    "linha": "p ≈ 81%",
-    "nota": "resultado"
-   },
-   {
-    "linha": "p = 28/38,5",
-    "nota": "aterro perto de 2018"
-   },
-   {
-    "linha": "p ≈ 73%",
-    "nota": "percentual cai"
-   },
-   {
-    "linha": "15 → 28 milhões de t",
-    "nota": "quantidade sobe"
+    "linha": "p₂ ≈ 73 %",
+    "nota": "percentual do aterro cai"
    }
   ],
   "visual": null,
@@ -1422,6 +1424,9 @@
    ],
    "data": "2026-11-20",
    "lote": "mat-pend-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

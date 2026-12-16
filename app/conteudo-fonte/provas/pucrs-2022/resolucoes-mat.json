@@ -249,26 +249,26 @@
    "passos": [
     {
      "faz": "Escolha o complementar",
-     "conta": "P(X ≤ 2) = 1 − P(3) − P(4)",
-     "porque": "O contrário de 'no máximo duas' é 'três ou quatro'.",
+     "conta": "P(no máximo 2) = 1 − P(3) − P(4)",
+     "porque": "P(k) é a chance de exatamente k das 4 pessoas passarem mal. O contrário (complementar) de 'no máximo duas' é 'três ou quatro', e a chance de um caso mais a do seu contrário dá 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule P(4)",
      "conta": "P(4) = 0,6⁴ = 0,1296 = 81/625",
-     "porque": "Todas as quatro passam mal.",
+     "porque": "60% do enunciado é 0,6 para cada pessoa. As pessoas são independentes (uma não muda a chance da outra), então a chance de as quatro passarem mal é o produto 0,6 × 0,6 × 0,6 × 0,6. Como 0,6 = 3/5, fica 3⁴/5⁴ = 81/625.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule P(3)",
      "conta": "P(3) = 4 × 0,6³ × 0,4 = 4 × 0,216 × 0,4 = 0,3456 = 216/625",
-     "porque": "Há 4 jeitos de escolher quem NÃO passa mal.",
+     "porque": "Quem não passa mal tem chance 1 − 0,6 = 0,4. Essa pessoa pode ser qualquer uma das 4 (4 jeitos), e cada jeito vale 0,6³ × 0,4.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia do total",
      "conta": "1 − 216/625 − 81/625 = (625 − 297)/625 = 328/625",
-     "porque": "A soma de todos os casos é 1 = 625/625.",
+     "porque": "Todos os casos juntos somam 1 = 625/625; tirando três e quatro pessoas, sobra o pedido: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -276,10 +276,10 @@
    "checagem": "Some os três casos direto: P(0) = 16/625, P(1) = 4 × 0,6 × 0,4³ = 96/625 e P(2) = 6 × 0,36 × 0,16 = 216/625; 16 + 96 + 216 = 328. Fecha.",
    "erradas": {
     "A": "312/625 sai de esquecer o caso de nenhuma pessoa: 96 + 216 = 312.",
-    "C": "528/625 não confere com 'no máximo duas': 528 = 96 + 216 + 216 é a soma dos casos de 1, 2 e 3 pessoas, que inclui três e deixa de fora zero.",
+    "C": "528/625 sai de somar os casos de 1, 2 e 3 pessoas: 96 + 216 + 216 = 528. Isso inclui três pessoas, que 'no máximo duas' exclui, e deixa de fora o caso de nenhuma.",
     "D": "544/625 sai de tirar do total só o caso de quatro pessoas: 1 − 81/625 = 544/625, esquecendo de tirar também o de três."
    },
-   "armadilha": "Tirar só P(4) do total, ou esquecer o caso de zero pessoas: 'no máximo duas' inclui 0, 1 e 2.",
+   "armadilha": "Tirar do total só o caso de quatro pessoas (1 − 81/625 = 544/625) leva à alternativa D; esquecer o caso de nenhuma pessoa (96/625 + 216/625 = 312/625) leva à alternativa A. 'No máximo duas' é 0, 1 ou 2 pessoas.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de no máximo 2 das 4 pessoas terem problemas.",
@@ -295,23 +295,19 @@
   ],
   "quadro": [
    {
-    "linha": "P(4) = 0,6⁴ = 81/625",
-    "nota": "todas"
-   },
-   {
-    "linha": "P(3) = 4 × 0,6³ × 0,4 = 216/625",
-    "nota": "três de quatro"
-   },
-   {
-    "linha": "P(X ≤ 2) = 1 − 216/625 − 81/625",
+    "linha": "P(no máximo 2) = 1 − P(3) − P(4)",
     "nota": "complementar"
    },
    {
-    "linha": "P(X ≤ 2) = (625 − 297)/625",
-    "nota": "mesmo denominador"
+    "linha": "P(4) = 0,6⁴ = 0,1296 = 81/625",
+    "nota": "todas"
    },
    {
-    "linha": "P(X ≤ 2) = 328/625",
+    "linha": "P(3) = 4 × 0,6³ × 0,4 = 4 × 0,216 × 0,4 = 0,3456 = 216/625",
+    "nota": "três de quatro"
+   },
+   {
+    "linha": "1 − 216/625 − 81/625 = (625 − 297)/625 = 328/625",
     "nota": "resultado"
    }
   ],
@@ -325,7 +321,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdd1871fa": {
   "n": "17",
@@ -363,7 +362,7 @@
     {
      "faz": "Monte a PG em segundos",
      "conta": "15 × 1,25ⁿ⁻¹ = 300",
-     "porque": "Aumentar 25 % é multiplicar por 1,25; 5 min = 300 s.",
+     "porque": "Os tempos formam uma PG (progressão geométrica: cada termo é o anterior vezes um número fixo, a razão). Aumentar 25% é multiplicar por 1,25. Termo geral: aₙ = a₁ × qⁿ⁻¹, com a₁ = 15 s, q = 1,25 e a última série aₙ = 5 min = 5 × 60 = 300 s; n é o número de séries.",
      "tipo": "calcular"
     },
     {
@@ -374,31 +373,31 @@
     },
     {
      "faz": "Calcule os logaritmos",
-     "conta": "log 1,25 = log (5/4) = 0,7 − 2 × 0,3 = 0,1 | log 20 = log 2 + 1 = 1,3",
-     "porque": "1,25 = 5/4 e 20 = 2 × 10, para usar só log 5 e log 2.",
+     "conta": "log 1,25 = log 5 − 2 × log 2 = 0,7 − 2 × 0,3 = 0,1 | log 20 = log 2 + log 10 = 0,3 + 1 = 1,3",
+     "porque": "log x é o expoente a que se eleva 10 para dar x. Por isso log 10 = 1, porque 10¹ = 10. Para usar só os valores da prova: 1,25 = 5/4, log (5/4) = log 5 − log 4 e log 4 = log 2² = 2 × log 2. Já 20 = 2 × 10, e log (2 × 10) = log 2 + log 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o número de séries",
      "conta": "(n − 1) × 0,1 = 1,3 → n − 1 = 1,3/0,1 = 13 → n = 14",
-     "porque": "O log desce o expoente; o 0,1 passa dividindo.",
+     "porque": "Aplicando log nos dois lados de 1,25ⁿ⁻¹ = 20, a propriedade log (aⁿ) = n × log a faz o expoente descer: (n − 1) × log 1,25 = log 20. O 0,1 que multiplica passa dividindo; n − 1 = 13 aumentos dão 14 séries.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as abdominais",
      "conta": "14 × 30 = 420",
-     "porque": "Cada série tem 30 repetições.",
+     "porque": "Cada série tem 30 repetições, então o total é o número de séries vezes 30: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 420 abdominais",
    "checagem": "Pela conta inversa: 30 repetições por série e 420 no total dão 420/30 = 14 séries, e com os logs da prova 1,25¹³ = 10^1,3 = 20, então a 14.ª série dura 15 × 20 = 300 s = 5 min.",
    "erradas": {
-    "B": "B não confere: 450 abdominais são 15 séries; pelos logs da prova a 15.ª duraria 15 × 10^1,4 ≈ 377 s, mais que 5 min.",
-    "C": "C não confere: 480 abdominais são 16 séries; a 16.ª duraria 15 × 10^1,5 ≈ 474 s, bem mais que 5 min.",
-    "D": "D não confere: 510 abdominais são 17 séries; a 17.ª duraria 15 × 10^1,6 ≈ 597 s, quase 10 min."
+    "B": "450 sai de usar log 2 = 0,301 e log 5 = 0,699 no lugar dos valores da prova: n − 1 ≈ 1,301/0,097 ≈ 13,4, n ≈ 14,4, arredondado para cima, 15 séries, e 15 × 30 = 450. Com log 5 = 0,7 e log 2 = 0,3, n − 1 = 13 exatos: 14 séries.",
+    "C": "480 abdominais são 480/30 = 16 séries. Com log 1,25 = 0,1, a 16.ª duraria 15 × 1,25¹⁵ = 15 × 10^(15 × 0,1) ≈ 474 s, bem mais que os 300 s da última.",
+    "D": "510 abdominais são 510/30 = 17 séries. A 17.ª duraria 15 × 1,25¹⁶ = 15 × 10^(16 × 0,1) ≈ 597 s, quase 10 min, e a última durou 300 s."
    },
-   "armadilha": "O expoente dá n − 1 = 13; o número de séries é 14, e a resposta pede abdominais, não séries.",
+   "armadilha": "Usar log 2 = 0,301 e log 5 = 0,699 no lugar dos valores da prova: n − 1 ≈ 13,4, n ≈ 14,4, e arredondar para cima dá 15 séries, 450 abdominais, alternativa B. Com log 5 = 0,7 e log 2 = 0,3, n − 1 = 13 exatos: 14 séries, 420 abdominais.",
    "alerta": "Com os valores exatos, log 1,25 ≈ 0,0969 e log 20 ≈ 1,301, e n − 1 sairia ≈ 13,4, não inteiro; a conta só fecha com os valores aproximados que a própria prova manda usar (log 5 = 0,7 e log 2 = 0,3).",
    "essencial": {
     "pede": "O total de abdominais, sabendo que a última série durou 5 min.",
@@ -418,27 +417,15 @@
     "nota": "PG em segundos"
    },
    {
-    "linha": "1,25ⁿ⁻¹ = 300/15",
-    "nota": "o 15 passa dividindo"
-   },
-   {
     "linha": "1,25ⁿ⁻¹ = 20",
-    "nota": "divide"
+    "nota": "o 15 passa dividindo"
    },
    {
     "linha": "(n − 1) × 0,1 = 1,3",
     "nota": "aplica log"
    },
    {
-    "linha": "n − 1 = 1,3/0,1",
-    "nota": "o 0,1 passa dividindo"
-   },
-   {
-    "linha": "n − 1 = 13",
-    "nota": "saltos"
-   },
-   {
-    "linha": "n = 13 + 1 = 14",
+    "linha": "n = 14",
     "nota": "séries"
    },
    {
@@ -456,7 +443,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0059"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa7a6da58": {
   "n": "13",
@@ -488,33 +478,27 @@
    "pista": "Use as duas condições para o centro da piscina maior: distância igual a (0, 0) e a (0, 4), e alinhamento com o centro da menor.",
    "passos": [
     {
-     "faz": "Ache a mediatriz de (0, 0) e (0, 4)",
+     "faz": "Ache uma reta que contém o centro da maior",
      "conta": "y = (0 + 4)/2 → y = 2",
-     "porque": "O segmento é vertical, no eixo y; a mediatriz é a reta horizontal pelo ponto médio (0, 2).",
+     "porque": "O centro da piscina maior está à mesma distância (o raio) de (0, 0) e de (0, 4), que ficam na borda. Os pontos à mesma distância de dois pontos formam a mediatriz: a reta perpendicular ao segmento entre eles, pelo meio. O segmento está no eixo y (vertical), então a mediatriz é a reta horizontal na altura do meio.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a reta dos centros",
-     "conta": "de (−1, 5) a (0, 4): inclinação (4 − 5)/(0 + 1) = −1 → y = −x + 4",
-     "porque": "O centro da maior está na reta que passa pelo centro da menor e pelo ponto de tangência (0, 4).",
+     "conta": "m = (4 − 5)/(0 − (−1)) → m = −1 | y = −1 × x + 4 → y = −x + 4",
+     "porque": "As bordas se tangenciam (se tocam num só ponto) em (0, 4); ali as duas bordas têm a mesma reta tangente, e cada raio que chega a esse ponto é perpendicular a ela, por isso os dois raios ficam numa mesma reta, que passa pelos dois centros. A inclinação m é a variação de y dividida pela de x, de (−1, 5) até (0, 4); a reta corta o eixo y em 4, no próprio (0, 4).",
      "tipo": "calcular"
     },
     {
      "faz": "Cruze as duas retas",
-     "conta": "2 = −x + 4 → x = 2 → centro (2, 2)",
-     "porque": "O centro precisa estar nas duas retas ao mesmo tempo.",
+     "conta": "2 = −x + 4 → x = 2",
+     "porque": "O centro está nas duas retas ao mesmo tempo: troque y por 2. Centro (2, 2).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o raio e a área",
-     "conta": "r² = (2 − 0)² + (2 − 0)² = 8 → área = 8π",
-     "porque": "O raio vai do centro (2, 2) até (0, 0). A área é π r², e r² já vale 8.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "área = 8π → alternativa C",
-     "porque": "É a área da piscina maior.",
+     "conta": "r² = (2 − 0)² + (2 − 0)² → r² = 8 | área = π × 8 → área = 8π",
+     "porque": "O raio vai do centro (2, 2) até (0, 0), um ponto da borda; por Pitágoras, r² = (diferença em x)² + (diferença em y)². A área do círculo é π × r², e r² já vale 8. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -525,7 +509,7 @@
     "B": "2√2π sai do comprimento da borda da piscina menor: 2π × √2 = 2√2π. É comprimento e da piscina errada.",
     "D": "16π sai de usar a distância 4, entre (0, 0) e (0, 4), como raio: π × 4² = 16π. Esses pontos não são diametralmente opostos, porque o centro é (2, 2)."
    },
-   "armadilha": "Supor que (0, 0) e (0, 4) são extremos de um diâmetro: o centro não fica no eixo y.",
+   "armadilha": "Usar a distância 4 entre (0, 0) e (0, 4) como raio leva a 16π, alternativa D; e calcular a piscina menor (r² = 2) leva a 2π, alternativa A. O raio da maior vai do centro (2, 2) até (0, 0): r² = 8.",
    "alerta": "",
    "essencial": {
     "pede": "A área da piscina maior, que passa por (0, 0) e (0, 4) e toca a menor, de centro (−1, 5), em (0, 4).",
@@ -541,11 +525,11 @@
   ],
   "quadro": [
    {
-    "linha": "y = (0 + 4)/2 = 2",
+    "linha": "y = (0 + 4)/2 → y = 2",
     "nota": "mediatriz"
    },
    {
-    "linha": "y = −x + 4",
+    "linha": "m = (4 − 5)/(0 − (−1)) → m = −1 | y = −1 × x + 4 → y = −x + 4",
     "nota": "reta dos centros"
    },
    {
@@ -553,7 +537,7 @@
     "nota": "centro (2, 2)"
    },
    {
-    "linha": "r² = 2² + 2² = 8 → 8π",
+    "linha": "r² = (2 − 0)² + (2 − 0)² → r² = 8 | área = π × 8 → área = 8π",
     "nota": "área"
    }
   ],
@@ -567,7 +551,11 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P0c258d2f": {
   "n": "18",
@@ -581,7 +569,7 @@
    "antes": {
     "texto": "O corte paralelo à base separa uma pirâmide pequena, semelhante à grande. A secção fica a 1/3 da altura contada do vértice, então a pirâmide pequena tem 1/3 de cada medida da grande. O tronco é o que sobra: volume da pirâmide inteira menos o da ponta.",
     "formulas": [
-     "pirâmide: V = (área da base × altura) ÷ 3",
+     "pirâmide: V = (área da base × altura)/3",
      "sólidos semelhantes: medidas na razão k, volumes na razão k³"
     ],
     "simbolos": [
@@ -604,36 +592,36 @@
     {
      "faz": "Ache o lado da secção",
      "conta": "4ℓ = 20 → ℓ = 5 cm",
-     "porque": "A secção é um quadrado, com quatro lados iguais.",
+     "porque": "A secção (a figura que o corte deixa) é um quadrado: seus quatro lados iguais somam o perímetro de 20 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a razão 1/3 para a pirâmide grande",
-     "conta": "k = 1/3 → altura da ponta = 18/3 = 6 cm | lado da base = 5 ÷ (1/3) = 15 cm",
-     "porque": "A ponta vai do vértice até a secção: tem 1/3 da altura, logo 1/3 de cada medida linear.",
+     "conta": "altura da ponta = 18/3 = 6 cm | lado da base = 5 × 3 = 15 cm",
+     "porque": "A ponta é uma pirâmide semelhante à inteira (mesma forma, tamanho menor) e vai do vértice até a secção, com 1/3 da altura. Em sólidos semelhantes toda medida de comprimento segue a mesma razão, então o lado da base grande é o triplo do lado da secção.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume da pirâmide inteira",
      "conta": "V = (15² × 18)/3 = (225 × 18)/3 = 1 350 cm³",
-     "porque": "Base de 15 cm de lado e altura de 18 cm.",
+     "porque": "Volume da pirâmide = (área da base × altura)/3. A base é um quadrado de lado 15 cm (área 15²) e a altura é 18 cm, dada no enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume da ponta",
      "conta": "v = (5² × 6)/3 = (25 × 6)/3 = 50 cm³",
-     "porque": "Base é a secção, altura é a distância do vértice ao corte.",
+     "porque": "Mesma fórmula: a base da ponta é a secção, quadrado de lado 5 cm, e a altura é a distância do vértice ao corte, 6 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
      "conta": "1 350 − 50 = 1 300 cm³",
-     "porque": "O tronco é a pirâmide inteira sem a ponta.",
+     "porque": "O tronco (a parte entre a base e o corte) é a pirâmide inteira sem a ponta. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1 300 cm³",
-   "checagem": "Pela razão de volumes: a ponta tem (1/3)³ = 1/27 do volume, e 1 350 ÷ 27 = 50 cm³; o tronco fica com 26/27 de 1 350 = 1 300 cm³. Também pela fórmula do tronco: 12/3 × (225 + 25 + √(225 × 25)) = 4 × 325 = 1 300.",
+   "checagem": "Pela razão de volumes: a ponta tem (1/3)³ = 1/27 do volume, 1 350/27 = 50 cm³, e o tronco fica com 26/27 de 1 350 = 1 300 cm³. Pela fórmula do tronco: (12/3) × (225 + 25 + √(225 × 25)) = 4 × 325 = 1 300 cm³.",
    "erradas": {
     "A": "1 250 não confere: tronco mais ponta tem de dar a pirâmide inteira, e 1 250 + 50 = 1 300, não 1 350.",
     "C": "1 625 não confere: é maior que a pirâmide inteira, que tem 1 350 cm³; o tronco é só uma parte dela.",
@@ -659,15 +647,19 @@
     "nota": "lado da secção"
    },
    {
-    "linha": "5 ÷ (1/3) = 15 | 18/3 = 6",
-    "nota": "base e altura da ponta"
+    "linha": "altura da ponta = 18/3 = 6",
+    "nota": "altura da ponta"
    },
    {
-    "linha": "(15² × 18)/3 = 1 350",
+    "linha": "lado da base = 5 × 3 = 15",
+    "nota": "lado da base"
+   },
+   {
+    "linha": "V = (15² × 18)/3 = 1 350",
     "nota": "pirâmide inteira"
    },
    {
-    "linha": "(5² × 6)/3 = 50",
+    "linha": "v = (5² × 6)/3 = 50",
     "nota": "ponta"
    },
    {
@@ -685,7 +677,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pab0372ac": {
   "n": "19",
@@ -717,20 +712,14 @@
    "passos": [
     {
      "faz": "Ache quem compra algum tipo",
-     "conta": "190 + 130 − 60 → 260",
-     "porque": "Os 60 estão nos 190 e nos 130; subtraindo uma vez, cada pessoa conta uma vez só.",
+     "conta": "190 + 130 − 60 = 260",
+     "porque": "Os 60 que compram os dois tipos estão entre os 190 do tipo 1 e também entre os 130 do tipo 2; subtraindo uma vez, cada pessoa conta uma vez só.",
      "tipo": "calcular"
     },
     {
      "faz": "Some quem não compra nenhum",
-     "conta": "260 + 230 → 490",
-     "porque": "Os 230 também foram entrevistados e ficam fora dos dois conjuntos.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "490 entrevistados → alternativa C",
-     "porque": "É o total pedido.",
+     "conta": "260 + 230 = 490",
+     "porque": "Os 230 também foram entrevistados e ficam fora dos dois tipos. Total: 490 entrevistados, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -741,7 +730,7 @@
     "B": "320 sai de 190 + 130: soma só os compradores, conta duas vezes os 60 dos dois tipos e esquece os 230 que não compram.",
     "D": "610 sai de 190 + 130 + 60 + 230: soma a intersecção em vez de subtraí-la. Os 60 já estão dentro dos 190 e dos 130."
    },
-   "armadilha": "Os 60 que compram os dois já estão nos 190 e nos 130: devem ser subtraídos, não somados.",
+   "armadilha": "Os 60 que compram os dois já estão nos 190 e nos 130: somá-los de novo dá 190 + 130 + 60 + 230 = 610 (alternativa D); eles devem ser subtraídos.",
    "alerta": "",
    "essencial": {
     "pede": "O número total de entrevistados.",
@@ -775,7 +764,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7f94f61c": {
   "n": "16",
@@ -815,44 +807,43 @@
    "pista": "Comece pela diferença m − M com o sinal certo: 2,3 − 4,8 é negativo.",
    "passos": [
     {
-     "faz": "Substitua as magnitudes",
-     "conta": "2,3 − 4,8 = 5 · log(d/10) → −2,5 = 5 · log(d/10)",
-     "porque": "d · 10^(−1) é o mesmo que d/10. A diferença sai negativa, e isso vai importar no expoente.",
+     "faz": "Substitua as magnitudes na fórmula",
+     "conta": "m − M = 5 × log(d × 10⁻¹) → 2,3 − 4,8 = 5 × log(d/10) → −2,5 = 5 × log(d/10)",
+     "porque": "A fórmula é a do enunciado, com m = 2,3 e M = 4,8. d × 10⁻¹ é o mesmo que d/10. A diferença sai negativa, e isso vai importar no expoente.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole o logaritmo",
-     "conta": "−2,5 = 5 · log(d/10) → log(d/10) = −2,5/5 → log(d/10) = −0,5",
+     "conta": "log(d/10) = −2,5/5 = −0,5",
      "porque": "O 5 que multiplica o log passa para o outro lado dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe do log para a potência",
-     "conta": "log(d/10) = −0,5 → d/10 = 10^(−1/2) → d = 10 · 10^(−1/2) = 10^(1/2)",
-     "porque": "Logaritmo é expoente: se o log de d/10 é −0,5, então d/10 = 10^(−0,5). O 10 que divide passa multiplicando e os expoentes somam.",
+     "conta": "d/10 = 10^(−1/2) → d = 10 × 10^(−1/2) = 10^(1/2)",
+     "porque": "Logaritmo é expoente: log(d/10) = −0,5 quer dizer d/10 = 10^(−0,5), e −0,5 = −1/2. O 10 que divide passa multiplicando, e na multiplicação de potências de mesma base os expoentes somam: 1 − 1/2 = 1/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Use os valores dados",
-     "conta": "d = √10 = √2 · √5 → d = 1,4 · 2,2 = 3,08 ≈ 3,1",
-     "porque": "10 = 2 · 5, e a raiz de um produto é o produto das raízes. A prova deu justamente √2 e √5.",
+     "conta": "d = √10 = √2 × √5 → d = 1,4 × 2,2 = 3,08 ≈ 3,1",
+     "porque": "Expoente 1/2 é a raiz quadrada: 10^(1/2) = √10. Como 10 = 2 × 5 e a raiz de um produto é o produto das raízes, √10 = √2 × √5, os dois valores que a prova deu.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "d ≈ 3,1 parsecs → alternativa C",
-     "porque": "3,08 arredonda para 3,1, a única alternativa nessa faixa.",
+     "porque": "3,08 arredonda para 3,1, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 3,1 parsecs",
    "checagem": "Faça a conta de volta: com d = 3,1, d/10 = 0,31 e 5 · log 0,31 ≈ −2,54, praticamente o −2,5 de m − M. E faz sentido: M maior que m quer dizer que a estrela parece mais brilhante do que pareceria a 10 parsecs, então ela está mais perto que 10.",
    "erradas": {
-    "A": "0,6 não confere: d/10 = 0,06 e 5 · log 0,06 ≈ −6,1, longe do −2,5 de m − M.",
-    "B": "2,9 não confere: d/10 = 0,29 e 5 · log 0,29 ≈ −2,69, enquanto m − M = −2,5; √10 = 1,4 · 2,2 = 3,08.",
-    "D": "3,9 não confere: d/10 = 0,39 e 5 · log 0,39 ≈ −2,04, enquanto m − M = −2,5."
+    "A": "0,6 está perto de √2/√5 = 1,4/2,2 ≈ 0,64: é o resultado de quem divide as raízes dadas em vez de multiplicar. Mas √10 = √(2 × 5) = √2 × √5 = 1,4 × 2,2 ≈ 3,1.",
+    "B": "2,9 não confere: d/10 = 0,29 e 5 × log 0,29 ≈ −2,69, e não −2,5, que é m − M. Com os dados, d = √10 = 1,4 × 2,2 = 3,08.",
+    "D": "Somar as raízes em vez de multiplicar dá √2 + √5 = 1,4 + 2,2 = 3,6, o valor mais perto de 3,9. Mas a raiz de um produto é o produto das raízes: √10 = √2 × √5 = 1,4 × 2,2 ≈ 3,1."
    },
-   "armadilha": "O log de d/10 é negativo (−0,5): quem perde o sinal chega a d/10 = √10 e d ≈ 31, que nem aparece nas alternativas.",
+   "armadilha": "Somar as raízes dadas em vez de multiplicar dá √2 + √5 = 1,4 + 2,2 = 3,6, e o aluno marca 3,9, alternativa D, o valor mais perto. A raiz de um produto é o produto das raízes: √10 = 1,4 × 2,2 ≈ 3,1.",
    "alerta": "",
    "essencial": {
     "pede": "A distância d, em parsecs, de uma estrela com m = 2,3 e M = 4,8.",
@@ -868,19 +859,19 @@
   ],
   "quadro": [
    {
-    "linha": "−2,5 = 5 · log(d/10)",
+    "linha": "−2,5 = 5 × log(d/10)",
     "nota": "m − M substituído"
    },
    {
-    "linha": "log(d/10) = −0,5",
+    "linha": "log(d/10) = −2,5/5 = −0,5",
     "nota": "o 5 passa dividindo"
    },
    {
-    "linha": "d/10 = 10^(−1/2) → d = 10^(1/2)",
-    "nota": "log vira expoente; o 10 passa multiplicando"
+    "linha": "d = 10 × 10^(−1/2) = 10^(1/2)",
+    "nota": "log vira expoente"
    },
    {
-    "linha": "d = √2 · √5 = 1,4 · 2,2 = 3,08",
+    "linha": "d = 1,4 × 2,2 = 3,08 ≈ 3,1",
     "nota": "valores dados na prova"
    }
   ],
@@ -899,7 +890,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcebac8bc": {
   "n": "11",
@@ -936,31 +930,25 @@
     {
      "faz": "Monte os dois triângulos retângulos",
      "conta": "HAG: AG = 1,5 | HDC: DC = AB = 1,5 + 0,9 = 2,4",
-     "porque": "A mesa é retangular: os ângulos em A e em D são retos, e DC tem a medida de AB.",
+     "porque": "A mesa é retangular: os ângulos em A e em D são retos, então HAG e HDC são triângulos retângulos, e DC tem a medida de AB = AG + GB.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache AH",
-     "conta": "tg 60° = AG/AH → √3 = 1,5/AH → AH = 1,5/√3 = (√3)/2",
-     "porque": "AG é oposto ao ângulo de 60° em H e AH é adjacente.",
+     "conta": "tg 60° = AG/AH → √3 = 1,5/AH → AH = 1,5/√3 → AH = (1,5√3)/3 = (√3)/2",
+     "porque": "No triângulo HAG, retângulo em A, AG = 1,5 m é o cateto oposto ao ângulo de 60° em H e AH é o adjacente (catetos são os dois lados que formam o ângulo reto). Tangente = cateto oposto/cateto adjacente, e tg 60° = √3 (ângulo notável). Para tirar a raiz de baixo, multiplique em cima e embaixo por √3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache HD",
-     "conta": "tg 60° = DC/HD → √3 = 2,4/HD → HD = 2,4/√3 = (4√3)/5",
-     "porque": "A bola é rebatida com o mesmo ângulo, então em cima também há 60° entre HC e HD.",
+     "conta": "tg 60° = DC/HD → √3 = 2,4/HD → HD = 2,4/√3 → HD = (2,4√3)/3 = (4√3)/5",
+     "porque": "A bola é rebatida com o mesmo ângulo, então em cima também há 60° entre HC e HD. No triângulo HDC, retângulo em D, DC = 2,4 m é o cateto oposto a esse ângulo e HD é o adjacente. E 2,4/3 = 0,8 = 4/5.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os dois pedaços",
-     "conta": "AD = (√3)/2 + (4√3)/5 → (5√3)/10 + (8√3)/10 → (13√3)/10",
-     "porque": "Mesmo denominador antes de somar.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "AD = (13√3)/10 m ≈ 2,25 m → alternativa C",
-     "porque": "Os lados menores da mesa são AD e BC, iguais.",
+     "conta": "AD = (√3)/2 + (4√3)/5 → AD = (5√3)/10 + (8√3)/10 → AD = (13√3)/10",
+     "porque": "Mesmo denominador antes de somar. AD é um dos lados menores da mesa (AD = BC): alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -969,9 +957,9 @@
    "erradas": {
     "A": "(15√3)/30 sai de parar em AH = 1,5/√3 = (√3)/2: é só o pedaço de baixo do lado AD.",
     "B": "(24√3)/30 sai de parar em HD = 2,4/√3: é só o pedaço de cima; falta somar AH.",
-    "D": "(24√3)/10 sai de multiplicar em vez de dividir: 2,4 · √3, tratando DC como cateto adjacente ao 60°, e ainda sem somar AH."
+    "D": "(24√3)/10 sai de multiplicar em vez de dividir: 2,4 × √3, tratando DC como cateto adjacente ao 60°, e ainda sem somar AH."
    },
-   "armadilha": "AH e HD são catetos ADJACENTES ao ângulo de 60°: divide-se o cateto oposto por √3, não se multiplica.",
+   "armadilha": "Achar só o pedaço de cima, HD = 2,4/√3 = (24√3)/30, leva à alternativa B. O lado AD também tem o pedaço de baixo, AH = (√3)/2, e a soma dá (13√3)/10.",
    "alerta": "",
    "essencial": {
     "pede": "O lado menor AD da mesa, em metros.",
@@ -987,11 +975,11 @@
   ],
   "quadro": [
    {
-    "linha": "AH = 1,5/√3 = (√3)/2",
+    "linha": "AH = (1,5√3)/3 = (√3)/2",
     "nota": "tg 60° no triângulo de baixo"
    },
    {
-    "linha": "HD = 2,4/√3 = (4√3)/5",
+    "linha": "HD = (2,4√3)/3 = (4√3)/5",
     "nota": "tg 60° no triângulo de cima"
    },
    {
@@ -1013,6 +1001,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

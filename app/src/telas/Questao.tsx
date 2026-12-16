@@ -2,7 +2,7 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import { anteriorE, marcaRespondida, respostaDaVisita } from '../logica/historico';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ETIQUETA_OCULTO } from '../dados/modoAdmin';
-import { useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
+import { useIndiceRevisao, useMateria, useQuestaoComTexto, useResolucoes, type MateriaCarregada } from '../dados/conteudo';
 import { materia as infoMateria } from '../dados/materias';
 import { atualizaMateria, pegaEstado, useMateriaEstado } from '../estado/loja';
 import { questoesVencidas } from '../logica/estatisticas';
@@ -17,7 +17,7 @@ import { defineTelaCheia, useTelaCheia } from '../ui/telaCheia';
 import { ResolucaoView } from '../ui/Resolucao';
 import { urlPrint } from '../dados/conteudo';
 import { ehQuestaoAprendice, type Letra, type MateriaId, type Modulo, type Questao } from '../dados/tipos';
-import type { Tentativa } from '../estado/tipos';
+import { estadoMateriaVazio, type Tentativa } from '../estado/tipos';
 import { regiaoDoEstado } from '../ui/FiltroRegiao';
 import { filtraRegiao, passa, soDaRegiao } from '../logica/regiao';
 
@@ -78,6 +78,8 @@ export function QuestaoTela() {
   const faltam = seguir != null ? Math.max(0, Math.floor(Number(qs.get('n')) || 0)) : 0;
   const nSeg = faltam > 1 ? `&n=${faltam - 1}` : '';
   const nav = useNavigate();
+  // só na revisão do dia: decide se a última questão da fila diz "Continuar a revisão" ou "Concluir"
+  const indiceRev = useIndiceRevisao(seguir != null);
   const mc = useMateria(m);
   const s = useMateriaEstado(m);
   // questão indisponível (dono, 19/11/2026): fora do banco, aberta só para consulta (print e selo, sem responder)
@@ -136,6 +138,14 @@ export function QuestaoTela() {
 
   const pos = fila.findIndex((x) => x.id === id);
   const prox = pos >= 0 && faltam !== 1 ? fila[pos + 1] : undefined;
+  // "Continuar a revisão" só quando outra matéria ainda tem questão vencida; senão a revisão acaba aqui ("Concluir")
+  // (revisão funcional de 15/12/2026: antes, a última questão da fila dizia "Continuar" e voltava ao Início)
+  const continuaRevisao = useMemo(() => seguir != null && faltam !== 1 && !prox && (() => {
+    if (!indiceRev) return true;
+    const est = pegaEstado(), agora = Date.now(), ag = agendaDe(est, agora), conj = regiaoDoEstado(est).conj;
+    const feitas = new Set([...seguir.split(','), m].filter(Boolean));
+    return indiceRev.some((mc) => !feitas.has(mc.id) && soDaRegiao(questoesVencidas(mc, est.materias[mc.id] || estadoMateriaVazio(), agora, ag), conj).length > 0);
+  })(), [indiceRev, seguir, faltam, prox, m]);
   const ant = pos > 0 ? fila[pos - 1] : undefined;
   const voltarPara = ctx === 'revisao' ? '/' : q ? `/m/${m}/escada/${q.sub}` : `/m/${m}`;
 
@@ -171,9 +181,11 @@ export function QuestaoTela() {
       if (document.querySelector('.lupa')) return;
       const k = e.key.toUpperCase();
       if (crono.pausado) { if (k === 'P') crono.alterna(); else if (e.key === 'Escape') volta(); return; }
-      if (e.key === 'Enter' && alvo?.closest('button, a, summary, [role="button"]')) return;
+      // as alternativas (role="radio") ficam de fora: com o foco numa delas, Enter confirma a marcada (revisão de 15/12/2026)
+      if (e.key === 'Enter' && alvo?.closest('button:not([role="radio"]), a, summary, [role="button"]')) return;
       const mapa: Record<string, Letra> = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
-      const l = (['A', 'B', 'C', 'D', 'E'].includes(k) ? k : mapa[k]) as Letra | undefined;
+      const l0 = (['A', 'B', 'C', 'D', 'E'].includes(k) ? k : mapa[k]) as Letra | undefined;
+      const l = l0 && q && (q.alts[l0] !== undefined || !Object.keys(q.alts).length) ? l0 : undefined;
       if (l && !revelado) {
         e.preventDefault();
         if (e.shiftKey) setRiscadas((r) => { const n = new Set(r); n.has(l) ? n.delete(l) : n.add(l); return n; });
@@ -276,7 +288,7 @@ export function QuestaoTela() {
               ) : (
                 <>
                   {ant && <button className="q-ant" onClick={() => vaiPara(ant, true)} aria-label="Questão anterior" title="Anterior"><Icone nome="esquerda" /></button>}
-                  <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : seguir != null && faltam !== 1 ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
+                  <button className="btn btn-conf" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
                 </>
               )}
             </RespostaCartao>
@@ -289,13 +301,13 @@ export function QuestaoTela() {
               {aba === 'res' && (revelado ? (
                 dupla ? (
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} partes={{
-                    fim: <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : seguir != null && faltam !== 1 ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>,
+                    fim: <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>,
                   }} />
                 ) : <>
                   <ResolucaoView q={q} r={res ? r : undefined} marcada={escolha} />
                   <div className="q-lado-fim">
                     {ant ? <button className="btn sec" onClick={() => vaiPara(ant, true)}><Icone nome="esquerda" /> Anterior</button> : <span />}
-                    <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : seguir != null && faltam !== 1 ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
+                    <button className="btn" onClick={() => vaiPara(prox)}>{prox ? <>Próxima questão <Icone nome="direita" /></> : continuaRevisao ? <>Continuar a revisão <Icone nome="direita" /></> : 'Concluir'}</button>
                   </div>
                 </>
               ) : (

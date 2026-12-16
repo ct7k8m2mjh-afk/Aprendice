@@ -68,7 +68,7 @@ describe.skipIf(!montado)('questões anuladas pelo Aprendice (fora do site)', ()
   });
 
   it('no simulado da prova inteira conta como anulada: sai da prova publicada e o número vai para fora.anuladas_aprendice', () => {
-    const indice = ler<{ id: string; questoes: number }[]>(join(PUB, 'provas', 'indice.json'));
+    const indice = ler<{ id: string; questoes: number; sem_gabarito?: number }[]>(join(PUB, 'provas', 'indice.json'));
     const vistas = new Set<string>();
     for (const e of indice) {
       const fonte = ler<ProvaCompleta>(join(APP, 'conteudo-fonte', 'provas', e.id, 'prova.json'));
@@ -80,7 +80,8 @@ describe.skipIf(!montado)('questões anuladas pelo Aprendice (fora do site)', ()
       // a indisponível (dono, 19/11/2026: conteudo-fonte/indisponiveis.json) também sai da prova publicada
       const ind = fonte.questoes.filter((q) => IND[q.id] && !LISTA[q.id]);
       expect(pub.questoes).toHaveLength(fonte.questoes.length - anul.length - ind.length);
-      expect(e.questoes).toBe(pub.questoes.length);
+      // o índice conta à parte as sem gabarito (anuladas pela banca), que também ficam fora do simulado (15/12/2026)
+      expect(e.questoes + (e.sem_gabarito || 0)).toBe(pub.questoes.length);
       expect(pub.fora?.anuladas_aprendice).toEqual(anul.map((q) => q.n).sort((a, b) => a - b));
       expect(planoDaProva(pub).itens.some((x) => LISTA[x.id])).toBe(false);
     }

@@ -71,6 +71,14 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
   }, [t, indice]);
 
   useEffect(() => setSel(0), [t]);
+  // com as setas, o item escolhido fica sempre à vista na lista (revisão funcional de 15/12/2026)
+  const porTeclado = useRef(false);
+  const corpo = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!porTeclado.current) return;
+    porTeclado.current = false;
+    corpo.current?.querySelector('.busca-item.sel')?.scrollIntoView({ block: 'nearest' });
+  }, [sel]);
 
   const vai = (r: Resultado) => { foi.current = true; aoFechar(); nav(r.ir); };
 
@@ -83,13 +91,13 @@ export function Busca({ aoFechar }: { aoFechar: () => void }) {
           <input ref={inp} className="entrada" style={{ border: 0, boxShadow: 'none', height: 40, padding: 0 }} placeholder="Buscar matérias, temas, conteúdos, flashcards e provas" value={t}
             onChange={(e) => setT(e.target.value)} aria-label="O que você procura"
             onKeyDown={(e) => {
-              if (e.key === 'ArrowDown') { e.preventDefault(); setSel((s) => Math.min(lista.length - 1, s + 1)); }
-              else if (e.key === 'ArrowUp') { e.preventDefault(); setSel((s) => Math.max(0, s - 1)); }
+              if (e.key === 'ArrowDown') { e.preventDefault(); porTeclado.current = true; setSel((s) => Math.min(lista.length - 1, s + 1)); }
+              else if (e.key === 'ArrowUp') { e.preventDefault(); porTeclado.current = true; setSel((s) => Math.max(0, s - 1)); }
               else if (e.key === 'Enter' && lista[sel]) vai(lista[sel]);
             }} />
           <button className="btn-ic" onClick={aoFechar} aria-label="Fechar"><Icone nome="fechar" /></button>
         </div>
-        <div className="corpo" style={{ padding: '6px 10px 12px' }}>
+        <div className="corpo" ref={corpo} style={{ padding: '6px 10px 12px' }}>
           {!lista.length && <p className="vazio">Nada encontrado para “{t}”. Tente parte da palavra.</p>}
           {lista.map((r, i) => {
             const g = r.grupo !== grupoAnt ? (grupoAnt = r.grupo) : null;

@@ -314,7 +314,7 @@
     {
      "faz": "Monte as duas funções",
      "conta": "A(n) = 729 × 2^n | B(n) = 64 × 3^n",
-     "porque": "Dobrar a cada semana é multiplicar por 2 a cada semana; triplicar, por 3.",
+     "porque": "Dobrar a cada semana é multiplicar por 2 a cada semana; triplicar, por 3. Depois de n semanas, a população do tipo A é 729 × 2^n e a do tipo B, 64 × 3^n.",
      "tipo": "localizar"
     },
     {
@@ -325,8 +325,8 @@
     },
     {
      "faz": "Reconheça a mesma base",
-     "conta": "(3/2)^n ≥ (3/2)^6",
-     "porque": "729 = 3^6 e 64 = 2^6.",
+     "conta": "(3/2)^n ≥ 3^6/2^6 → (3/2)^n ≥ (3/2)^6",
+     "porque": "729 = 3^6 (3 × 3 × 3 × 3 × 3 × 3) e 64 = 2^6. Potências com o mesmo expoente se dividem juntando as bases: 3^n/2^n = (3/2)^n e 3^6/2^6 = (3/2)^6. Os dois lados ficam com a base 3/2.",
      "tipo": "calcular"
     },
     {
@@ -337,19 +337,19 @@
     },
     {
      "faz": "Responda o menor tempo",
-     "conta": "n = 6 semanas → alternativa B",
-     "porque": "O primeiro n que satisfaz é 6; nessa semana as duas populações empatam, e o enunciado aceita igual.",
+     "conta": "n = 6",
+     "porque": "O primeiro n que satisfaz é 6 semanas, a alternativa B; nessa semana as duas populações empatam, e o enunciado aceita igual.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 6 semanas",
    "checagem": "Conte direto: com 5 semanas, A = 729 × 32 = 23328 e B = 64 × 243 = 15552 (B ainda menor). Com 6 semanas, A = 729 × 64 = 46656 e B = 64 × 729 = 46656 (empate).",
    "erradas": {
-    "A": "5 não confere: com 5 semanas B = 15552 e A = 23328, B ainda é menor.",
-    "C": "7 é uma semana depois do necessário: desde a 6.ª semana B já é igual a A, e o enunciado aceita maior ou igual.",
-    "D": "8 é duas semanas depois do necessário: desde a 6.ª semana B já é igual a A."
+    "A": "5 semanas é cedo: com n = 5 a população do tipo B tem 64 × 3^5 = 15 552 e a do tipo A, 729 × 2^5 = 23 328, ainda maior. Nenhuma conta com os dados dá 5; o engano mais perto é ler n ≥ 6 como n > 5 e responder o 5, mas com n = 5 a população do tipo B ainda não alcançou a do tipo A.",
+    "C": "7 sai de ler a condição como \"maior que\" e descartar o empate: na 6.ª semana as duas populações valem 46 656, e só na 7.ª a do tipo B passa. Mas o enunciado pede maior ou igual, então a 6.ª semana já serve.",
+    "D": "8 não confere: já na 6.ª semana a população do tipo B é igual à do tipo A (46 656). O engano mais perto é exigir a do tipo B estritamente maior, e mesmo esse dá 7 semanas, não 8."
    },
-   "armadilha": "O enunciado pede maior ou igual: o empate na 6.ª semana já conta.",
+   "armadilha": "Ler só \"maior\" e descartar o empate leva a 7 semanas, a alternativa C. O enunciado pede maior ou igual, e na 6.ª semana as duas populações já valem 46 656.",
    "alerta": "",
    "essencial": {
     "pede": "O menor número de semanas para B alcançar ou passar A.",
@@ -366,7 +366,7 @@
   "quadro": [
    {
     "linha": "64 × 3^n ≥ 729 × 2^n",
-    "nota": "condição B ≥ A"
+    "nota": "condição: tipo B ≥ tipo A"
    },
    {
     "linha": "3^n/2^n ≥ 729/64",
@@ -391,7 +391,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P97a57de0": {
   "n": "11",
@@ -403,11 +406,11 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Ângulo de 30° em A e de 60° em B fazem o terceiro ângulo, em O, valer 90°: AB = 25 km é a hipotenusa. Os catetos saem de seno e cosseno de 30°. Depois é física de sala: tempo = distância ÷ velocidade, trecho por trecho. A frase pede duas coisas: se S chegou antes ou depois de V e o tempo de S.",
+    "texto": "Ângulo de 30° em A e de 60° em B fazem o terceiro ângulo, em O, valer 90°: AB = 25 km é a hipotenusa. Os catetos saem de seno e cosseno de 30°. Depois é física de sala: tempo = distância/velocidade, trecho por trecho. A frase pede duas coisas: se S chegou antes ou depois de V e o tempo de S.",
     "formulas": [
      "ângulo em O = 180° − 30° − 60°",
-     "AO = AB · cos 30° | OB = AB · sen 30°",
-     "tempo = distância ÷ velocidade"
+     "AO = AB × cos 30° | OB = AB × sen 30°",
+     "tempo = distância/velocidade"
     ],
     "simbolos": [
      [
@@ -428,76 +431,76 @@
    "passos": [
     {
      "faz": "Ache o ângulo em O",
-     "conta": "180° − 30° − 60° → 90°",
-     "porque": "Com o ângulo reto em O, AB = 25 km é a hipotenusa, e AO e OB são catetos.",
+     "conta": "180° − 30° − 60° = 90°",
+     "porque": "Os ângulos internos de um triângulo somam 180°. Com o ângulo reto em O, AB = 25 km é a hipotenusa (lado oposto ao ângulo reto), e AO e OB são catetos.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule os dois trechos de S",
-     "conta": "AO = 25 · 1,7/2 → AO = 21,25 km | OB = 25 · 1/2 → OB = 12,5 km",
-     "porque": "AO é adjacente ao ângulo de 30° (cosseno); OB é oposto a ele (seno). A prova manda usar √3 = 1,7.",
+     "conta": "AO = 25 × cos 30° = 25 × 1,7/2 = 21,25 km | OB = 25 × sen 30° = 25 × 1/2 = 12,5 km",
+     "porque": "AO é adjacente ao ângulo de 30° em A (cosseno = adjacente/hipotenusa, cos 30° = √3/2) e OB é oposto a ele (seno = oposto/hipotenusa, sen 30° = 1/2). A prova manda usar √3 = 1,7.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o tempo de S",
-     "conta": "21,25/34 + 12,5/20 = 0,625 + 0,625 → 1,25 h = 1h15min",
-     "porque": "Cada trecho tem a sua velocidade, então o tempo é calculado trecho por trecho e somado. 0,25 h = 15 min.",
+     "conta": "21,25/34 + 12,5/20 = 0,625 + 0,625 = 1,25 h | 0,25 h = 0,25 × 60 min = 15 min",
+     "porque": "Cada trecho tem a sua velocidade (tempo = distância/velocidade), então o tempo é calculado trecho por trecho e somado: 1,25 h = 1h15min.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o tempo de V",
-     "conta": "25/25 → 1 h",
+     "conta": "25/25 = 1 h",
      "porque": "V vai em linha reta de A a B, 25 km a 25 km/h.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare e complete a frase",
-     "conta": "1h15min > 1 h → depois, no tempo de 1h15min → alternativa C",
-     "porque": "S levou mais tempo que V, então chegou depois; o tempo de S é 1h15min.",
+     "conta": "1h15min > 1 h",
+     "porque": "S levou mais tempo que V, então chegou depois, e o tempo de S é 1h15min: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — depois; 1h15min",
-   "checagem": "Confira em minutos, por proporção: a 34 km/h, S anda 17 km em 30 min, e 21,25 km é 17 km mais um quarto disso (21,25/17 = 1,25), então leva 30 × 1,25 = 37,5 min; a 20 km/h, cada km leva 3 min, e 12,5 km levam 12,5 × 3 = 37,5 min. Total 75 min = 1h15min, contra 60 min de V: S chega depois.",
+   "checagem": "Confira em minutos, por proporção: a 34 km/h, S anda 17 km em 30 min, e 21,25 km é 17 km mais um quarto disso (21,25/17 = 1,25), então leva 30 × 1,25 = 37,5 min. A 20 km/h, cada km leva 3 min, e 12,5 km levam 12,5 × 3 = 37,5 min. Total 75 min = 1h15min, contra 60 min de V: S chega depois.",
    "erradas": {
     "A": "antes, 45min não confere: S leva 37,5 min no primeiro trecho e 37,5 min no segundo, 75 min no total, mais que os 60 min de V.",
     "B": "antes, 50min não confere: os dois trechos de S somam 0,625 h + 0,625 h = 1,25 h, mais que a 1 h de V; S não chega antes.",
     "D": "depois, 1h25min não confere: 1h25min = 85 min, e os trechos de S dão 21,25/34 + 12,5/20 = 1,25 h = 75 min."
    },
-   "armadilha": "A velocidade muda no ponto O: o tempo de S é a soma dos tempos de cada trecho, cada um com a sua velocidade.",
+   "armadilha": "Trocar seno e cosseno nos trechos: com AO = 12,5 km a 34 km/h e OB = 21,25 km a 20 km/h, o tempo de S daria cerca de 1h26min, e a mais próxima é a alternativa D. AO é adjacente ao ângulo de 30° (cosseno) e mede 21,25 km, e OB é oposto (seno) e mede 12,5 km: o tempo de S é 1h15min.",
    "alerta": "",
    "essencial": {
     "pede": "Se S chegou antes ou depois de V e o tempo do percurso de S.",
-    "chave": "Triângulo retângulo em O: AO = 21,25 km e OB = 12,5 km; tempo de S = 21,25/34 + 12,5/20 = 1,25 h, contra 1 h de V.",
+    "chave": "Triângulo retângulo em O: AO = 21,25 km e OB = 12,5 km. Tempo de S = 21,25/34 + 12,5/20 = 1,25 h, contra 1 h de V.",
     "cuidado": "Calcule o tempo de cada trecho separado; não use uma velocidade só para o percurso todo."
    }
   },
   "caminhos": [
    {
     "nome": "lei dos senos",
-    "ideia": "Com o ângulo de 90° em O, AO = 25 · sen 60°/sen 90° e OB = 25 · sen 30°/sen 90° dão os mesmos 21,25 km e 12,5 km."
+    "ideia": "Com o ângulo de 90° em O, AO = (25 × sen 60°)/sen 90° e OB = (25 × sen 30°)/sen 90° dão os mesmos 21,25 km e 12,5 km."
    }
   ],
   "quadro": [
    {
-    "linha": "Ô = 180° − 30° − 60° = 90°",
+    "linha": "180° − 30° − 60° = 90°",
     "nota": "triângulo retângulo em O"
    },
    {
-    "linha": "AO = 25 · 1,7/2 = 21,25 km",
+    "linha": "AO = 25 × cos 30° = 25 × 1,7/2 = 21,25 km",
     "nota": "cateto adjacente ao 30°"
    },
    {
-    "linha": "OB = 25 · 1/2 = 12,5 km",
+    "linha": "OB = 25 × sen 30° = 25 × 1/2 = 12,5 km",
     "nota": "cateto oposto ao 30°"
    },
    {
-    "linha": "tS = 21,25/34 + 12,5/20 = 0,625 + 0,625 = 1,25 h",
+    "linha": "21,25/34 + 12,5/20 = 0,625 + 0,625 = 1,25 h",
     "nota": "tempo de S, trecho por trecho"
    },
    {
-    "linha": "tV = 25/25 = 1 h → S chega depois, em 1h15min",
-    "nota": "comparação"
+    "linha": "25/25 = 1 h",
+    "nota": "tempo de V"
    }
   ],
   "visual": null,
@@ -510,7 +513,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd955699a": {
   "n": "15",
@@ -542,14 +548,14 @@
    "passos": [
     {
      "faz": "Ache o apótema da pirâmide",
-     "conta": "ap² = 20² + 20² → ap = √800 = 20√2 m",
-     "porque": "O triângulo retângulo tem a altura da pirâmide (20 m) e metade do lado da base (20 m) como catetos.",
+     "conta": "ap² = 20² + 20² → ap² = 800 → ap = 20√2 m",
+     "porque": "O apótema da pirâmide é a altura de uma face lateral, do vértice ao meio da aresta da base. Ele é a hipotenusa do triângulo retângulo de catetos 20 m (altura da pirâmide, do vértice ao centro da base) e 20 m (do centro da base ao meio da aresta, metade do lado: 40/2). Pitágoras: hipotenusa² = soma dos quadrados dos catetos. √800 = √(400 × 2) = 20√2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a altura de cada triângulo",
-     "conta": "k = 1/40 → altura = (20√2)/40 = √2/2 m",
-     "porque": "Base 1 m contra base 40 m: todas as medidas lineares ficam divididas por 40.",
+     "conta": "altura = (20√2)/40 → altura = √2/2 m",
+     "porque": "Base 1 m contra base 40 m: a razão de semelhança é k = 1/40, então todas as medidas lineares ficam divididas por 40, inclusive a altura da face (o apótema).",
      "tipo": "calcular"
     },
     {
@@ -561,18 +567,18 @@
     {
      "faz": "Some as quatro faces",
      "conta": "4 × 1 600 = 6 400 triângulos",
-     "porque": "A superfície lateral tem quatro faces iguais.",
+     "porque": "A superfície lateral tem quatro faces iguais. Resposta: 6 400 triângulos de altura √2/2 m, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 6400 triângulos de altura √2/2 m",
-   "checagem": "Pelas áreas: a face tem 40 × 20√2 ÷ 2 = 400√2 m² e cada triângulo tem 1 × (√2/2) ÷ 2 = √2/4 m²; 400√2 ÷ (√2/4) = 1 600 por face, 6 400 nas quatro.",
+   "checagem": "Pelas áreas: a face tem (40 × 20√2)/2 = 400√2 m² e cada triângulo tem (1 × √2/2)/2 = √2/4 m² | (400√2)/(√2/4) = 1 600 por face, 6 400 nas quatro.",
    "erradas": {
     "A": "1 600 sai de contar só uma face: a pirâmide tem quatro faces laterais, 4 × 1 600 = 6 400. A altura √2/2 está certa.",
     "B": "1 600 conta só uma face, e √5/4 não confere: a altura do triângulo tem de ser 1/40 do apótema, 20√2/40 = √2/2 ≈ 0,71, e √5/4 ≈ 0,56.",
     "D": "6 400 está certo, mas √5/4 não confere: a altura é 1/40 do apótema de 20√2 m, ou seja, √2/2 ≈ 0,71 m, não 0,56 m."
    },
-   "armadilha": "Contar só uma face (1 600) em vez das quatro, ou usar a altura da pirâmide (20 m) como altura da face.",
+   "armadilha": "Contar só uma face dá 1 600 triângulos, alternativa A. A superfície lateral tem quatro faces: 4 × 1 600 = 6 400.",
    "alerta": "",
    "essencial": {
     "pede": "O número de triângulos de vidro e a altura de cada um.",
@@ -588,19 +594,31 @@
   ],
   "quadro": [
    {
-    "linha": "ap = √(20² + 20²) = 20√2",
+    "linha": "ap² = 20² + 20²",
+    "nota": "Pitágoras"
+   },
+   {
+    "linha": "ap² = 800",
+    "nota": "soma"
+   },
+   {
+    "linha": "ap = 20√2 m",
     "nota": "apótema da pirâmide"
    },
    {
-    "linha": "(20√2)/40 = √2/2",
+    "linha": "altura = (20√2)/40",
+    "nota": "razão 1/40"
+   },
+   {
+    "linha": "altura = √2/2 m",
     "nota": "altura do triângulo de vidro"
    },
    {
-    "linha": "(40/1)² = 1 600",
+    "linha": "(40/1)² = 1 600 triângulos",
     "nota": "triângulos por face"
    },
    {
-    "linha": "4 × 1 600 = 6 400",
+    "linha": "4 × 1 600 = 6 400 triângulos",
     "nota": "quatro faces"
    }
   ],
@@ -614,7 +632,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4f1923d8": {
   "n": "16",
@@ -643,37 +664,31 @@
    "passos": [
     {
      "faz": "Conte as partidas possíveis",
-     "conta": "C(20, 2) = (20 · 19)/2 = 190",
-     "porque": "Cada partida é um par de equipes e a ordem não importa, por isso se divide por 2.",
-     "tipo": "calcular"
+     "porque": "Cada partida é um par de equipes. C(20, 2) conta os pares tirados de 20: 20 escolhas para a 1.ª equipe e 19 para a 2.ª, divididas por 2 porque a ordem não importa (A contra B é a mesma partida que B contra A).",
+     "tipo": "calcular",
+     "conta": "C(20, 2) = (20 × 19)/2 = 190"
     },
     {
      "faz": "Conte as partidas Sul × Sudeste",
-     "conta": "5 · 10 = 50",
      "porque": "Escolha uma das 5 equipes do Sul e uma das 10 do Sudeste. Cada escolha é uma partida diferente, já sem ordem.",
-     "tipo": "calcular"
+     "tipo": "calcular",
+     "conta": "5 × 10 = 50"
     },
     {
      "faz": "Divida e simplifique",
-     "conta": "50/190 = 5/19",
-     "porque": "50 e 190 têm o fator 10 em comum.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "5/19 → alternativa B",
-     "porque": "É a chance de a partida reunir uma equipe do Sul e uma do Sudeste.",
-     "tipo": "concluir"
+     "porque": "Probabilidade = partidas favoráveis/partidas possíveis. Dividindo 50 e 190 por 10: 5/19, alternativa B.",
+     "tipo": "concluir",
+     "conta": "50/190 = 5/19"
     }
    ],
    "resposta": "Alternativa B — 5/19",
    "checagem": "Faça com ordem: a 1ª equipe é do Sul e a 2ª do Sudeste (5/20 · 10/19) ou o contrário (10/20 · 5/19); somando, 50/380 + 50/380 = 100/380 = 5/19. Mesmo resultado.",
    "erradas": {
-    "A": "5/38 sai de contar só uma ordem: 5/20 · 10/19 = 50/380 = 5/38. Esquece o caso em que a equipe do Sudeste vem primeiro.",
-    "C": "10/19 sai de contar com ordem só os favoráveis: 2 · 50 = 100 sobre os 190 pares sem ordem. Numerador e denominador têm de ser contados do mesmo jeito.",
+    "A": "5/38 sai de contar só uma ordem: 5/20 × 10/19 = 50/380 = 5/38. Esquece o caso em que a equipe do Sudeste vem primeiro.",
+    "C": "10/19 sai de contar com ordem só os favoráveis: 2 × 50 = 100 sobre os 190 pares sem ordem. Numerador e denominador têm de ser contados do mesmo jeito.",
     "D": "21/38 sai de contar todos os pares com as duas equipes do Sul ou do Sudeste: C(15, 2)/C(20, 2) = 105/190 = 21/38. Isso inclui Sul × Sul e Sudeste × Sudeste."
    },
-   "armadilha": "A ordem não importa numa partida: contar os favoráveis com ordem e o total sem ordem (ou o contrário) dobra ou corta pela metade a resposta.",
+   "armadilha": "Contar só a ordem Sul e depois Sudeste: 5/20 × 10/19 = 5/38, alternativa A. Falta o caso em que a equipe do Sudeste vem primeiro.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de uma partida ser entre uma equipe do Sul e uma do Sudeste.",
@@ -689,11 +704,11 @@
   ],
   "quadro": [
    {
-    "linha": "C(20, 2) = (20 · 19)/2 = 190",
+    "linha": "C(20, 2) = (20 × 19)/2 = 190",
     "nota": "partidas possíveis"
    },
    {
-    "linha": "5 · 10 = 50",
+    "linha": "5 × 10 = 50",
     "nota": "partidas Sul × Sudeste"
    },
    {
@@ -711,7 +726,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4c89b8a8": {
   "n": "12",
@@ -749,43 +767,42 @@
    "passos": [
     {
      "faz": "Faça o produto da matriz pela coluna",
-     "conta": "x = −3 + 2 + 0 = −1 | y = 3 − 2 + 0 = 1 | z = 0 + 2 + 0 = 2",
-     "porque": "Linha 1 (−1, 1, 0), linha 2 (1, −1, 1) e linha 3 (0, 1, 0), cada uma vezes (3, 2, 0).",
+     "conta": "x = (−1) × 3 + 1 × 2 + 0 × 0 = −1 | y = 1 × 3 + (−1) × 2 + 1 × 0 = 1 | z = 0 × 3 + 1 × 2 + 0 × 0 = 2",
+     "porque": "No produto de matriz por coluna, cada linha da matriz, (−1, 1, 0), (1, −1, 1) e (0, 1, 0), multiplica termo a termo a coluna (3, 2, 0), e os produtos se somam: a 1ª linha dá x, a 2ª dá y e a 3ª dá z.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmação I",
-     "conta": "d = √((3 + 1)² + (2 − 1)² + (0 − 2)²) → √(16 + 1 + 4) → √21 ≈ 4,58",
-     "porque": "√21 não é 4 (4 seria √16). A I é falsa.",
+     "conta": "d = √((3 + 1)² + (2 − 1)² + (0 − 2)²) → d = √(16 + 1 + 4) → d = √21 ≈ 4,58",
+     "porque": "A distância entre dois pontos é a raiz da soma dos quadrados das diferenças das coordenadas; aqui, entre (3, 2, 0) e (x, y, z) = (−1, 1, 2). Como 4 = √16, e √21 ≠ √16, a I é falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmação II",
-     "conta": "centro (2, 3), ponto (−1, 1): d = √(3² + 2²) → √13 ≈ 3,61 < 4",
-     "porque": "O centro é (z, z + 1) = (2, 3). A distância ao centro é menor que o raio 4, então o ponto está no interior: II verdadeira.",
+     "conta": "d = √((2 + 1)² + (3 − 1)²) → d = √(9 + 4) → d = √13 ≈ 3,61",
+     "porque": "O círculo tem centro (z, z + 1) = (2, 3) e raio 4 (o raio é a distância do centro à borda). Um ponto está no interior quando a distância dele ao centro é menor que o raio: de (x, y) = (−1, 1) ao centro dá √13 ≈ 3,61 < 4, e a II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmação III",
-     "conta": "(−1, 1), (−1, 2), (1, 2): catetos 1 e 2 → área = (1 × 2)/2 → 1",
-     "porque": "De (−1, 1) a (−1, 2) o lado é vertical; de (−1, 2) a (1, 2) é horizontal; o ângulo reto fica em (−1, 2). III verdadeira.",
+     "conta": "2 − 1 = 1 | 1 − (−1) = 2 | área = (1 × 2)/2 = 1",
+     "porque": "Os vértices são (x, y) = (−1, 1), (x, z) = (−1, 2) e (y, z) = (1, 2). De (−1, 1) a (−1, 2) o lado é vertical e mede 2 − 1 = 1; de (−1, 2) a (1, 2) é horizontal e mede 1 − (−1) = 2; o ângulo reto fica em (−1, 2). Área do triângulo retângulo = (cateto × cateto)/2: a III é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "I falsa | II e III verdadeiras → alternativa C",
-     "porque": "Só a C reúne exatamente II e III.",
+     "porque": "A I é falsa, e a II e a III são verdadeiras: alternativa C, II e III, apenas.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — II e III, apenas",
    "checagem": "Na III, pela fórmula do determinante dos vértices: |(−1)(2 − 2) + (−1)(2 − 1) + 1(1 − 2)|/2 = |0 − 1 − 1|/2 = 1. Área 1, como antes.",
    "erradas": {
-    "A": "Não confere: deixa de fora a III, que é verdadeira (catetos 1 e 2 em (−1, 2), área (1 × 2)/2 = 1).",
-    "B": "Não confere: inclui a I, mas a distância é √21 ≈ 4,58, não 4; e deixa de fora a II.",
-    "D": "Não confere: a I é falsa, pois √(16 + 1 + 4) = √21 ≠ 4."
+    "A": "Sai de julgar a III falsa calculando a área como 1 × 2 = 2, sem dividir por 2. Os catetos são 1 e 2, e a área do triângulo retângulo é (1 × 2)/2 = 1: a III é verdadeira.",
+    "B": "A I é falsa: a distância é √(16 + 1 + 4) = √21 ≈ 4,58, não 4. E a II, deixada de fora, é verdadeira: √13 ≈ 3,61 < 4.",
+    "D": "A I é falsa: a distância é √(16 + 1 + 4) = √21 ≈ 4,58, e 4 seria √16."
    },
-   "armadilha": "Errar um sinal no produto (por exemplo, x = 3 − 2 = 1) muda os três pontos e todas as afirmações.",
+   "armadilha": "Calcular a área como cateto × cateto = 1 × 2 = 2, sem dividir por 2: a III parece falsa e sobra só a II, alternativa A. A área certa é (1 × 2)/2 = 1.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das três afirmações sobre x, y e z são corretas.",
@@ -801,28 +818,20 @@
   ],
   "quadro": [
    {
-    "linha": "x = (−1)(3) + 1 × 2 + 0 × 0 = −1",
-    "nota": "linha 1 × coluna"
+    "linha": "x = (−1) × 3 + 1 × 2 + 0 × 0 = −1 | y = 1 × 3 + (−1) × 2 + 1 × 0 = 1 | z = 0 × 3 + 1 × 2 + 0 × 0 = 2",
+    "nota": "linha × coluna"
    },
    {
-    "linha": "y = 1 × 3 + (−1)(2) + 1 × 0 = 1",
-    "nota": "linha 2 × coluna"
+    "linha": "d = √((3 + 1)² + (2 − 1)² + (0 − 2)²) → d = √(16 + 1 + 4) → d = √21 ≈ 4,58",
+    "nota": "I falsa"
    },
    {
-    "linha": "z = 0 × 3 + 1 × 2 + 0 × 0 = 2",
-    "nota": "linha 3 × coluna"
+    "linha": "d = √((2 + 1)² + (3 − 1)²) → d = √(9 + 4) → d = √13 ≈ 3,61",
+    "nota": "II verdadeira"
    },
    {
-    "linha": "I: √(16 + 1 + 4) = √21 ≠ 4",
-    "nota": "falsa"
-   },
-   {
-    "linha": "II: √(9 + 4) = √13 < 4",
-    "nota": "verdadeira"
-   },
-   {
-    "linha": "III: (1 × 2)/2 = 1",
-    "nota": "verdadeira"
+    "linha": "2 − 1 = 1 | 1 − (−1) = 2 | área = (1 × 2)/2 = 1",
+    "nota": "III verdadeira"
    }
   ],
   "visual": null,
@@ -835,7 +844,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9708de6f": {
   "n": "19",
@@ -868,37 +880,31 @@
    "passos": [
     {
      "faz": "Localize x, y e z",
-     "conta": "x = a₁₂ ; y = a₂₂ ; z = a₂₃",
-     "porque": "x está na linha 1, coluna 2; y no centro; z na linha 2, coluna 3. A matriz é simétrica, por isso x e z se repetem.",
+     "conta": "x = a₁₂ | y = a₂₂ | z = a₂₃",
+     "porque": "aᵢⱼ é o elemento da linha i e coluna j. A matriz do enunciado tem linhas (0, x, 1), (x, y, z) e (1, z, 2): x está na linha 1, coluna 2; y na linha 2, coluna 2; z na linha 2, coluna 3.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique a lei de formação",
-     "conta": "x = log₃(1 · 2) = log₃ 2 ; y = log₃(2 · 2) = log₃ 4 ; z = log₃(2 · 3) = log₃ 6",
+     "conta": "x = log₃(1 × 2) = log₃ 2 | y = log₃(2 × 2) = log₃ 4 | z = log₃(2 × 3) = log₃ 6",
      "porque": "Cada elemento é o log na base 3 do produto linha × coluna.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte num logaritmo só",
-     "conta": "log₃ 2 + log₃ 6 − log₃ 4 = log₃((2 · 6)/4) = log₃ 3",
-     "porque": "Soma de logs de mesma base vira log do produto; subtração vira log da divisão.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "log₃ 3 = 1 → alternativa A",
-     "porque": "3 elevado a 1 dá 3.",
+     "conta": "x + z − y = log₃ 2 + log₃ 6 − log₃ 4 → x + z − y = log₃((2 × 6)/4) → x + z − y = log₃ 3 = 1",
+     "porque": "Na mesma base, soma de logs vira log do produto e subtração vira log do quociente. log₃ 3 = 1 porque 3¹ = 3. O valor 1 é a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — x + z − y = 1",
    "checagem": "Confira a lei nos elementos dados: a₁₁ = log₃ 1 = 0, a₁₃ = log₃ 3 = 1 e a₃₃ = log₃ 9 = 2, exatamente os números escritos na matriz. Em decimal: 0,631 + 1,631 − 1,262 = 1,000.",
    "erradas": {
-    "B": "B sai de parar em y = log₃ 4 e dar o valor de y, sem fazer x + z − y.",
-    "C": "C sai de parar em x = log₃ 2 e dar o valor de x, sem fazer x + z − y.",
-    "D": "D não confere: dar 0 exigiria (x · z)/y = 1, mas (2 · 6)/4 = 3, e log₃ 3 = 1."
+    "B": "log₃ 4 é o valor de y: sai de parar no elemento do centro da matriz, sem fazer x + z − y = log₃ 2 + log₃ 6 − log₃ 4 = log₃ 3 = 1.",
+    "C": "log₃ 2 é o valor de x: sai de parar no primeiro elemento calculado, sem fazer x + z − y = log₃ 2 + log₃ 6 − log₃ 4 = log₃ 3 = 1.",
+    "D": "0 é log₃ 1: só sairia se o número dentro do log desse 1. O engano mais perto é achar que x + z e y se anulam; mas (2 × 6)/4 = 3, e log₃ 3 = 1."
    },
-   "armadilha": "Trocar a ordem linha e coluna não muda nada aqui (a matriz é simétrica); o erro comum é não juntar os logaritmos e parar num deles.",
+   "armadilha": "Calcular só y = log₃ 4, o elemento do centro, e marcar a alternativa B. A pergunta é x + z − y, que junta os três em log₃((2 × 6)/4) = log₃ 3 = 1.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x + z − y.",
@@ -914,16 +920,16 @@
   ],
   "quadro": [
    {
-    "linha": "x = log₃ 2 ; y = log₃ 4 ; z = log₃ 6",
-    "nota": "aᵢⱼ = log₃(i · j)"
+    "linha": "x = log₃(1 × 2) = log₃ 2 | y = log₃(2 × 2) = log₃ 4 | z = log₃(2 × 3) = log₃ 6",
+    "nota": "aᵢⱼ = log₃(i × j)"
    },
    {
-    "linha": "x + z − y = log₃((2 · 6)/4)",
+    "linha": "x + z − y = log₃((2 × 6)/4)",
     "nota": "propriedades do log"
    },
    {
-    "linha": "log₃ 3 = 1",
-    "nota": "alternativa A"
+    "linha": "x + z − y = log₃ 3 = 1",
+    "nota": "log₃ 3 = 1"
    }
   ],
   "visual": null,
@@ -936,7 +942,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P72f1ad80": {
   "n": "18",
@@ -950,7 +959,7 @@
    "antes": {
     "texto": "Ser divisível por um polinômio quer dizer ter todas as raízes dele. Fatore os três polinômios de grau 2: aparecem raízes repetidas entre eles. As raízes diferentes são quatro, exatamente o grau de p(x), então são todas as raízes de p(x).",
     "formulas": [
-     "x² + Sx + P = (x + m)(x + n), com m + n = S e m · n = P",
+     "x² + Sx + P = (x + m)(x + n), com m + n = S e m × n = P",
      "p divisível por (x + m) → x = −m é raiz de p"
     ],
     "simbolos": [
@@ -975,7 +984,7 @@
     {
      "faz": "Liste as raízes sem repetir",
      "conta": "{−3, −4} ∪ {−2, −4} ∪ {−1, −3} → {−1, −2, −3, −4}",
-     "porque": "O −3 e o −4 aparecem duas vezes, mas cada um é uma raiz só. Sobram quatro raízes diferentes.",
+     "porque": "Se p1, p2 e p3 dividem p(x), cada fator x + m deles também divide, e x + m zera em x = −m: −1, −2, −3 e −4 são raízes de p. O −3 e o −4 aparecem duas vezes, mas cada um é uma raiz só.",
      "tipo": "localizar"
     },
     {
@@ -992,8 +1001,8 @@
     },
     {
      "faz": "Ligue a soma à alternativa",
-     "conta": "−10 → alternativa D",
-     "porque": "A questão pede a soma das raízes de p(x).",
+     "conta": "",
+     "porque": "A questão pede a soma das raízes de p(x): −10, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1004,7 +1013,7 @@
     "B": "17 sai de somar as raízes das três quadráticas com repetição e trocar o sinal: 7 + 6 + 4 = 17.",
     "C": "−17 sai de somar as raízes das três quadráticas contando −3 e −4 duas vezes: (−7) + (−6) + (−4) = −17. Mas p(x) tem só quatro raízes."
    },
-   "armadilha": "As três quadráticas têm raízes em comum: contar −3 e −4 duas vezes dá seis raízes para um polinômio de grau 4.",
+   "armadilha": "As três quadráticas têm raízes em comum: somar as raízes de cada uma, (−7) + (−6) + (−4) = −17, conta −3 e −4 duas vezes e leva à alternativa C. O polinômio de grau 4 tem só as quatro raízes −1, −2, −3 e −4.",
    "alerta": "",
    "essencial": {
     "pede": "A soma das raízes do polinômio de grau 4 divisível por p1, p2 e p3.",
@@ -1020,15 +1029,15 @@
   ],
   "quadro": [
    {
-    "linha": "p1 = (x + 3)(x + 4) | p2 = (x + 2)(x + 4) | p3 = (x + 1)(x + 3) → raízes: −1, −2, −3, −4",
-    "nota": "fatorar e listar sem repetir"
+    "linha": "{−3, −4} ∪ {−2, −4} ∪ {−1, −3} → {−1, −2, −3, −4}",
+    "nota": "listar sem repetir"
    },
    {
     "linha": "p(x) = k(x + 1)(x + 2)(x + 3)(x + 4)",
     "nota": "grau 4"
    },
    {
-    "linha": "−1 − 2 − 3 − 4 = −10",
+    "linha": "(−1) + (−2) + (−3) + (−4) → −10",
     "nota": "somar"
    }
   ],
@@ -1042,6 +1051,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

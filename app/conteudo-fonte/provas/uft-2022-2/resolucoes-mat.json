@@ -478,7 +478,7 @@
      "retângulo = base × altura",
      "trapézio = ((base maior + base menor) × altura)/2",
      "triângulo = (base × altura)/2",
-     "tinta = (área ÷ 2) × 0,1 L"
+     "tinta = (área/2) × 0,1 L"
     ],
     "simbolos": [
      [
@@ -495,14 +495,14 @@
    "passos": [
     {
      "faz": "Calcule a área total da casa",
-     "conta": "parede: 6 × 4 = 24 | telhado: ((6 + 4) × 2)/2 = 10 → total 34 m²",
-     "porque": "A parede vai de x = 0 a 6 e de y = 0 a 4. O telhado é um trapézio de base 6 (de 0 a 6), topo 4 (de 1 a 5) e altura 2 (de 4 a 6).",
+     "conta": "parede: 6 × 4 = 24 | telhado: ((6 + 4) × 2)/2 = 10 | casa: 24 + 10 = 34 m²",
+     "porque": "Cada quadradinho da malha tem 1 m de lado. A parede é um retângulo de x = 0 a 6 e de y = 0 a 4: área = base × altura. O telhado é um trapézio (dois lados paralelos): base 6 (de x = 0 a 6), topo 4 (de x = 1 a 5) e altura 2 (de y = 4 a 6); área = ((base maior + base menor) × altura)/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área tracejada",
-     "conta": "janelas: 2 × (1 × 1) = 2 | porta: (2 × 2)/2 = 2 → 4 m²",
-     "porque": "Cada janela é um quadrado de 1 m. A porta é um triângulo de base 2 (de x = 2 a 4) e altura 2.",
+     "conta": "janelas: 2 × (1 × 1) = 2 | porta: (2 × 2)/2 = 2 | tracejado: 2 + 2 = 4 m²",
+     "porque": "Cada janela é um quadrado de lado 1 m. A porta é um triângulo de base 2 (de x = 2 a 4) e altura 2 (até y = 2): área de triângulo = (base × altura)/2.",
      "tipo": "calcular"
     },
     {
@@ -519,19 +519,18 @@
     },
     {
      "faz": "Marque na ordem pedida",
-     "conta": "azul 1,5 L e amarela 0,2 L → alternativa A",
-     "porque": "O enunciado pede azul e amarela, nessa ordem.",
+     "porque": "O enunciado pede azul e amarela, nessa ordem: 1,5 L de azul e 0,2 L de amarela, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1,5 litro de tinta azul e 0,2 litro de tinta amarela",
    "checagem": "Pelo total: 34 m² de casa gastam (34/2) × 0,1 = 1,7 L, e 1,5 + 0,2 = 1,7 L. Fecha.",
    "erradas": {
-    "B": "0,4 L de amarela sai de usar 0,1 L por 1 m² na parte tracejada: 4 × 0,1 = 0,4; o rendimento é 0,1 L para cada 2 m².",
-    "C": "3,0 L de azul sai de usar 0,1 L por 1 m²: 30 × 0,1 = 3,0, esquecendo que 0,1 L cobre 2 m².",
+    "B": "O azul, 1,5 L, está certo, mas 0,4 L de amarela pintariam (0,4/0,1) × 2 = 8 m², e o tracejado tem 4 m² (duas janelas de 1 m² e a porta de 2 m²), que gastam (4/2) × 0,1 = 0,2 L.",
+    "C": "O amarelo, 0,2 L, está certo, mas 3,0 L de azul pintariam (3,0/0,1) × 2 = 60 m², e a parte azul tem 34 − 4 = 30 m², que gastam (30/2) × 0,1 = 1,5 L.",
     "D": "3,0 L e 0,4 L saem de usar 0,1 L por 1 m² nas duas cores: 30 × 0,1 e 4 × 0,1; a tinta rende o dobro disso."
    },
-   "armadilha": "O rendimento é de 0,1 L para 2 m²: quem aplica 0,1 L por metro quadrado dobra a tinta.",
+   "armadilha": "O rendimento é de 0,1 L para 2 m²: quem usa 0,1 L por metro quadrado dobra as duas quantidades, 30 × 0,1 = 3,0 L e 4 × 0,1 = 0,4 L, e marca a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "Os litros de tinta azul (parte lisa) e amarela (parte tracejada) para pintar toda a casa.",
@@ -555,16 +554,20 @@
     "nota": "trapézio"
    },
    {
-    "linha": "tracejado: 1 + 1 + (2 × 2)/2 = 4",
+    "linha": "casa: 24 + 10 = 34 m²",
+    "nota": "casa inteira"
+   },
+   {
+    "linha": "tracejado: 2 + 2 = 4 m²",
     "nota": "janelas e porta"
    },
    {
-    "linha": "azul: 34 − 4 = 30",
-    "nota": "resto da casa"
+    "linha": "34 − 4 = 30 m²",
+    "nota": "parte azul"
    },
    {
-    "linha": "(30/2) × 0,1 = 1,5 ; (4/2) × 0,1 = 0,2",
-    "nota": "alternativa A"
+    "linha": "azul: (30/2) × 0,1 = 1,5 L | amarela: (4/2) × 0,1 = 0,2 L",
+    "nota": "litros de cada cor"
    }
   ],
   "visual": null,
@@ -577,7 +580,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0e62f543": {
   "n": "29",
@@ -604,26 +610,25 @@
    "passos": [
     {
      "faz": "Leia os valores do gráfico",
-     "conta": "2011: 40 | 2012: 52 | 2013: ≈ 74 | 2014: 50 | 2015: ≈ 57 | 2016: ≈ 58 | 2017: ≈ 31 | 2019: ≈ 23",
+     "conta": "2011: 40 | 2012: 52 | 2013: ≈ 74 | 2014: 50 | 2015: ≈ 57 | 2016: ≈ 58 | 2017: ≈ 31 | 2018: ≈ 25 | 2019: ≈ 23 | 2020: ≈ 25 | 2021: ≈ 28",
      "porque": "Os pontos ficam sobre ou perto das linhas de grade de 10 em 10; basta a leitura aproximada.",
      "tipo": "localizar"
     },
     {
      "faz": "Teste I e II pelas variações",
-     "conta": "2012 → 2013: 74 − 52 = +22 (maior subida) | 2013 → 2014: 50 − 74 = −24 | 2016 → 2017: 31 − 58 = −27 (maior queda)",
-     "porque": "A maior subida é a de 2012 para 2013: I é verdadeira. A maior queda é a de 2016 para 2017, não a de 2013 para 2014: II é falsa.",
+     "conta": "2011 a 2012: 52 − 40 = 12 | 2012 a 2013: 74 − 52 = 22 | 2014 a 2015: 57 − 50 = 7 | 2013 a 2014: 50 − 74 = −24 | 2016 a 2017: 31 − 58 = −27",
+     "porque": "As outras subidas (2015 a 2016 e de 2019 a 2021) não passam de 3. A maior subida é a de 2012 para 2013: I é verdadeira. A maior queda é a de 2016 para 2017, não a de 2013 para 2014: II é falsa.",
      "tipo": "comparar"
     },
     {
      "faz": "Teste III e IV",
-     "conta": "máximo: 2013 (≈ 74) | 2 × 23 = 46 → 58 > 46",
+     "conta": "máximo: 2013, ≈ 74 | 2 × 23 = 46 | 58 > 46",
      "porque": "O ponto mais alto da linha é 2013: III é verdadeira. A área de 2016 passa do dobro da de 2019: IV é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte as verdadeiras",
-     "conta": "I, III e IV verdadeiras → alternativa B",
-     "porque": "Só II é falsa.",
+     "porque": "Só a II é falsa: I, III e IV são verdadeiras, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -634,7 +639,7 @@
     "C": "Apenas I e IV deixa de fora a III, que é verdadeira: 2013 é o ponto mais alto do gráfico (≈ 74).",
     "D": "Aceita a II, que é falsa: a queda de 2013 para 2014 é de 24, menor que a de 2016 para 2017, de 27; e deixa de fora a I, que é verdadeira."
    },
-   "armadilha": "A queda que segue o pico chama a atenção, mas a maior queda é a de 2016 para 2017.",
+   "armadilha": "A queda logo depois do pico (2013 a 2014, de 24) chama a atenção e faz aceitar a II, o que leva à alternativa D, a única com a II; a maior queda é a de 2016 a 2017, de 27.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre o gráfico de desmatamento são verdadeiras.",
@@ -650,19 +655,19 @@
   ],
   "quadro": [
    {
-    "linha": "74 − 52 = +22",
+    "linha": "2012 a 2013: 74 − 52 = 22",
     "nota": "maior subida: I verdadeira"
    },
    {
-    "linha": "50 − 74 = −24",
+    "linha": "2013 a 2014: 50 − 74 = −24",
     "nota": "queda depois do pico"
    },
    {
-    "linha": "31 − 58 = −27",
+    "linha": "2016 a 2017: 31 − 58 = −27",
     "nota": "maior queda: II falsa"
    },
    {
-    "linha": "2 × 23 = 46 < 58",
+    "linha": "58 > 46",
     "nota": "IV verdadeira"
    }
   ],
@@ -676,6 +681,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

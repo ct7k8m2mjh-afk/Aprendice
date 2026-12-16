@@ -457,26 +457,26 @@
    "passos": [
     {
      "faz": "Use o ponto P",
-     "conta": "f(0) = a + b × 1 = −1",
-     "porque": "P(0, −1) está no gráfico.",
+     "conta": "f(0) = a + b × cos 0 = −1 → a + b × 1 = −1 → a + b = −1",
+     "porque": "P(0, −1) está no gráfico de f(x) = a + b cos x: em x = 0, f vale −1. cos 0 = 1 (no ciclo, o cosseno é a coordenada horizontal do ponto, e o ângulo 0 é o ponto (1, 0)).",
      "tipo": "calcular"
     },
     {
      "faz": "Use o ponto Q",
      "conta": "f(π) = a + b × (−1) = 5 → a − b = 5",
-     "porque": "Q(π, 5) está no gráfico.",
+     "porque": "Q(π, 5) está no gráfico, e cos π = −1 (meia volta: o ponto (−1, 0) do ciclo).",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o sistema",
-     "conta": "2a = 4 → a = 2 | b = −1 − 2 = −3",
-     "porque": "Somando as duas equações, b se cancela.",
+     "conta": "(a + b) + (a − b) = −1 + 5 → 2a = 4 → a = 2 | b = −1 − 2 = −3",
+     "porque": "Somando as duas equações, b se cancela. Com a = 2 em a + b = −1, b = −1 − a.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule f(π/3)",
-     "conta": "2 − 3 × 1/2 = 2 − 1,5 = 0,5 → alternativa C",
-     "porque": "cos(π/3) = 1/2.",
+     "conta": "f(π/3) = 2 − 3 × 1/2 → f(π/3) = 2 − 1,5 → f(π/3) = 0,5",
+     "porque": "Com a = 2 e b = −3, f(x) = 2 − 3cos x. cos(π/3) = cos 60° = 1/2: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -484,22 +484,22 @@
    "checagem": "Pelo gráfico: π/3 ≈ 1,05 fica logo depois do primeiro zero da curva (x ≈ 0,84, onde cos x = 2/3); o valor é pequeno e positivo, como 0,5.",
    "erradas": {
     "A": "−1 é o valor em x = 0 (ponto P), não em π/3.",
-    "B": "Quem marca −0,5 usa √3/2 para cos(π/3), mas esse é o valor do seno. Faz 2 − 3 × 0,87 ≈ −0,6 e escolhe a mais perto, −0,5. Pela tabela, cos(π/3) = 1/2.",
+    "B": "−0,5 não confere: com a = 2 e b = −3, f(π/3) = 2 − 3 × 1/2 = 0,5, positivo. Para sair −0,5, cos(π/3) teria de valer 5/6, e ele vale 1/2.",
     "D": "2 sai de usar cos(π/3) = 0: sobra só a = 2.",
     "E": "3,5 sai de usar cos(π/3) = −1/2: 2 − 3 × (−1/2) = 3,5."
    },
-   "armadilha": "Trocar o sinal de b: com mínimo em x = 0 e máximo em π, b é negativo (b = −3).",
+   "armadilha": "Errar o sinal na conta final: quem troca o sinal de b ou de cos(π/3) faz 2 + 3 × 1/2 = 3,5 e marca a alternativa E. Com b = −3 e cos(π/3) = 1/2, f(π/3) = 2 − 1,5 = 0,5.",
    "alerta": "",
    "essencial": {
     "pede": "A imagem de π/3.",
-    "chave": "a + b = −1 e a − b = 5 dão a = 2 e b = −3; f(π/3) = 2 − 1,5 = 0,5.",
+    "chave": "a + b = −1 e a − b = 5 dão a = 2 e b = −3. f(π/3) = 2 − 1,5 = 0,5.",
     "cuidado": "cos(π/3) é +1/2; o sinal negativo é do b."
    }
   },
   "caminhos": [
    {
     "nome": "meio e amplitude",
-    "ideia": "Meio (5 − 1)/2 = 2 e amplitude 3, com mínimo em 0: f = 2 − 3cos x; f(π/3) = 0,5."
+    "ideia": "Meio (5 − 1)/2 = 2 e amplitude 3, com mínimo em 0: f = 2 − 3cos x. f(π/3) = 0,5."
    }
   ],
   "quadro": [
@@ -512,12 +512,12 @@
     "nota": "Q(π, 5)"
    },
    {
-    "linha": "a = 2 | b = −3",
+    "linha": "b = −1 − 2 = −3",
     "nota": "sistema"
    },
    {
-    "linha": "2 − 3 × 1/2 = 0,5",
-    "nota": "f(π/3)"
+    "linha": "f(π/3) = 2 − 3 × 1/2 → f(π/3) = 2 − 1,5 → f(π/3) = 0,5",
+    "nota": "cos(π/3) = 1/2"
    }
   ],
   "visual": null,
@@ -530,7 +530,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc7983236": {
   "n": "16",
@@ -552,21 +555,21 @@
    "pista": "Quais vértices são opostos no quadrilátero ABCD?",
    "passos": [
     {
-     "faz": "AC",
-     "conta": "A(2, 2) → C(8, 5): √(36 + 9) = √45 = 3√5",
-     "porque": "Δx = 6, Δy = 3.",
+     "faz": "Calcule a diagonal AC",
+     "conta": "AC = √((8 − 2)² + (5 − 2)²) = √(36 + 9) = √45 = 3√5",
+     "porque": "As diagonais ligam vértices opostos: A com C e B com D. A distância vem de Pitágoras: a diferença dos x (Δx) e a dos y (Δy) são os catetos de um triângulo retângulo, e a distância é a hipotenusa: d² = (Δx)² + (Δy)². Aqui Δx = 6 e Δy = 3. √45 = √(9 × 5) = 3√5.",
      "tipo": "calcular"
     },
     {
-     "faz": "BD",
-     "conta": "B(6, 2) → D(4, 5): √(4 + 9) = √13 ≈ 3,6",
-     "porque": "Δx = −2, Δy = 3.",
+     "faz": "Calcule a diagonal BD",
+     "conta": "BD = √((4 − 6)² + (5 − 2)²) = √(4 + 9) = √13 ≈ 3,6",
+     "porque": "Δx = −2 (ao quadrado, 4) e Δy = 3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Maior diagonal",
-     "conta": "3√5 ≈ 3 × 2,23 = 6,69 ≈ 6,70 → alternativa B",
-     "porque": "AC é a maior.",
+     "faz": "Aproxime a maior",
+     "conta": "3√5 ≈ 3 × 2,23 = 6,69 ≈ 6,70",
+     "porque": "O enunciado manda adotar √5 ≈ 2,23. AC é a maior diagonal: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -578,7 +581,7 @@
     "D": "8,80 não confere: AC² seria ≈ 77, mas é 45.",
     "E": "Quem marca E soma os y em vez de subtrair: a subida vira 5 + 2 = 7, e √(6² + 7²) = √85 ≈ 9,22, o valor mais perto de 9,20. A subida certa é 5 − 2 = 3."
    },
-   "armadilha": "Ligar vértices vizinhos (lados) em vez de opostos (diagonais).",
+   "armadilha": "Somar as ordenadas em vez de subtrair: a subida de A a C vira 5 + 2 = 7, e √(6² + 7²) = √85 ≈ 9,22, a alternativa E. A subida certa é 5 − 2 = 3.",
    "alerta": "",
    "essencial": {
     "pede": "A medida da diagonal maior.",
@@ -594,15 +597,15 @@
   ],
   "quadro": [
    {
-    "linha": "AC = √45 = 3√5",
+    "linha": "AC = √((8 − 2)² + (5 − 2)²) = √(36 + 9) = √45 = 3√5",
     "nota": "diagonal"
    },
    {
-    "linha": "BD = √13",
+    "linha": "BD = √((4 − 6)² + (5 − 2)²) = √(4 + 9) = √13 ≈ 3,6",
     "nota": "outra"
    },
    {
-    "linha": "3 × 2,23 = 6,69",
+    "linha": "3√5 ≈ 3 × 2,23 = 6,69 ≈ 6,70",
     "nota": "aproxima"
    }
   ],
@@ -616,7 +619,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1f62e773": {
   "n": "20",
@@ -640,20 +646,20 @@
    "passos": [
     {
      "faz": "Equação",
-     "conta": "m = (1 − 0)/(1 + 1) = 1/2 → y = (x + 1)/2",
-     "porque": "Pelos dois pontos.",
+     "conta": "m = (1 − 0)/(1 − (−1)) → m = 1/2 | y − 0 = 1/2 × (x − (−1)) → y = (x + 1)/2",
+     "porque": "A inclinação m (o coeficiente angular) é quanto y varia dividido por quanto x varia entre dois pontos da reta: entre (−1, 0) e (1, 1), do enunciado. Depois, y − y₀ = m × (x − x₀) é a reta de inclinação m que passa pelo ponto (x₀, y₀), com (x₀, y₀) = (−1, 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a e b",
      "conta": "a = (4 + 1)/2 = 5/2 = 2,5 | b = (8 + 1)/2 = 9/2 = 4,5",
-     "porque": "x = 4 e x = 8.",
+     "porque": "P(4, a) e Q(8, b) estão na reta: troca-se x por 4 e por 8, e o y que sai é a e b.",
      "tipo": "calcular"
     },
     {
      "faz": "Distância",
-     "conta": "√(4² + 2²) = √20 = 2√5 ≈ 2 × 2,23 = 4,46 ≈ 4,5 → alternativa D",
-     "porque": "Δx = 4, Δy = 2.",
+     "conta": "8 − 4 = 4 | 4,5 − 2,5 = 2 | d = √(4² + 2²) → d = √20 → d = √(4 × 5) → d = 2√5 ≈ 2 × 2,23 = 4,46",
+     "porque": "De P a Q, x varia 4 e y varia 2: PQ é a hipotenusa do triângulo retângulo de catetos 4 e 2, e pelo teorema de Pitágoras d² = 4² + 2². √(4 × 5) = √4 × √5 = 2√5; com √5 = 2,23 do enunciado, d ≈ 4,46 ≈ 4,5, a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -665,7 +671,7 @@
     "C": "4,0 sai de usar só Δx = 8 − 4, esquecendo a subida de 2.",
     "E": "5,0 não confere: daria d² = 25, mas d² = 16 + 4 = 20."
    },
-   "armadilha": "Usar só a diferença das abscissas (4) como distância.",
+   "armadilha": "Usar só a diferença das abscissas, 8 − 4 = 4, como distância: é a alternativa C. P e Q também diferem em y (2), e a distância é a hipotenusa.",
    "alerta": "",
    "essencial": {
     "pede": "A distância PQ.",
@@ -681,7 +687,7 @@
   ],
   "quadro": [
    {
-    "linha": "m = (1 − 0)/(1 + 1) = 1/2 → y = (x + 1)/2",
+    "linha": "y − 0 = 1/2 × (x − (−1)) → y = (x + 1)/2",
     "nota": "Equação"
    },
    {
@@ -689,7 +695,7 @@
     "nota": "Ache a e b"
    },
    {
-    "linha": "√(4² + 2²) = √20 = 2√5 ≈ 2 × 2,23 = 4,46 ≈ 4,5",
+    "linha": "d = √(4² + 2²) → d = √20 → d = √(4 × 5) → d = 2√5 ≈ 2 × 2,23 = 4,46",
     "nota": "Distância"
    }
   ],
@@ -703,7 +709,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0032"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P44788ef3": {
   "n": "17",
@@ -727,31 +736,31 @@
     {
      "faz": "Bases",
      "conta": "AB = 6 − 2 = 4 | DC = 8 − 4 = 4",
-     "porque": "Horizontais e iguais: paralelogramo.",
+     "porque": "A(2, 2) e B(6, 2) têm o mesmo y, e D(4, 5) e C(8, 5) também: AB e DC são horizontais, e o comprimento é a diferença dos x. Lados opostos paralelos e iguais: ABCD é um paralelogramo.",
      "tipo": "calcular"
     },
     {
      "faz": "Altura",
      "conta": "5 − 2 = 3",
-     "porque": "Distância entre y = 2 e y = 5.",
+     "porque": "A altura é a distância entre as duas bases horizontais: a diferença dos y, de y = 2 até y = 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Área",
-     "conta": "4 × 3 = 12 → alternativa A",
-     "porque": "Base vezes altura.",
+     "conta": "4 × 3 = 12",
+     "porque": "Área do paralelogramo = base × altura: o triângulo da esquerda, cortado e colado à direita, transforma ABCD num retângulo 4 × 3. 12 é a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 12",
    "checagem": "Pela fórmula com coordenadas, na ordem A(2, 2), B(6, 2), C(8, 5), D(4, 5): (4 − 12) + (30 − 16) + (40 − 20) + (8 − 10) = −8 + 14 + 20 − 2 = 24, e 24/2 = 12.",
    "erradas": {
-    "B": "11,5 não confere: base 4 e altura 3 dão 12.",
-    "C": "11 não confere: base 4 e altura 3 dão 12.",
-    "D": "10,5 não confere: base 4 e altura 3 dão 12.",
-    "E": "10 não confere: base 4 e altura 3 dão 12."
+    "B": "11,5 não sai de conta exata; o engano que chega perto é contar os quadradinhos da malha e estimar a olho os pedaços cortados pelos lados inclinados. Teste: base 4 × altura 3 = 12.",
+    "C": "11 não sai de conta exata; o engano que chega perto é contar os quadradinhos da malha e estimar a olho os pedaços cortados pelos lados inclinados. Teste: base 4 × altura 3 = 12.",
+    "D": "10,5 não sai de conta exata; o engano que chega perto é contar os quadradinhos da malha e estimar a olho os pedaços cortados pelos lados inclinados. Teste: base 4 × altura 3 = 12.",
+    "E": "10 não sai de conta exata; o engano que chega perto é contar os quadradinhos da malha e estimar a olho os pedaços cortados pelos lados inclinados. Teste: base 4 × altura 3 = 12."
    },
-   "armadilha": "Usar o lado inclinado AD (√13) como altura.",
+   "armadilha": "Contar os quadradinhos da malha e estimar a olho os pedaços cortados pelos lados inclinados AD e BC: a estimativa fica em valores como 11,5, 11 ou 10,5 (alternativas B, C e D). A conta exata é base 4 × altura 3 = 12.",
    "alerta": "",
    "essencial": {
     "pede": "A área de ABCD.",
@@ -767,11 +776,11 @@
   ],
   "quadro": [
    {
-    "linha": "AB = DC = 4",
+    "linha": "AB = 6 − 2 = 4 | DC = 8 − 4 = 4",
     "nota": "bases"
    },
    {
-    "linha": "h = 3",
+    "linha": "5 − 2 = 3",
     "nota": "altura"
    },
    {
@@ -789,7 +798,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5f190b9a": {
   "n": "18",
@@ -811,33 +823,33 @@
    "pista": "Quais somas pares maiores que 4 são possíveis?",
    "passos": [
     {
-     "faz": "Possíveis",
-     "conta": "4 × 4 = 16",
-     "porque": "Pares ordenados.",
-     "tipo": "calcular"
+     "faz": "Conte os pares possíveis",
+     "porque": "Cada dado tem 4 faces (1 a 4) com a mesma chance, e cada face do 1.º combina com cada face do 2.º. Os dados são dois, então (2, 4) e (4, 2) são resultados diferentes: 16 pares em ordem, todos com a mesma chance.",
+     "tipo": "calcular",
+     "conta": "4 × 4 = 16"
     },
     {
-     "faz": "Favoráveis",
-     "conta": "soma 6: (2, 4), (3, 3), (4, 2) → 3 | soma 8: (4, 4) → 1 → 4",
-     "porque": "Somas 6 e 8.",
-     "tipo": "calcular"
+     "faz": "Conte os pares favoráveis",
+     "porque": "A maior soma é 4 + 4 = 8, então as somas pares maiores que 4 são só 6 e 8.",
+     "tipo": "calcular",
+     "conta": "soma 6: (2, 4), (3, 3), (4, 2) | soma 8: (4, 4) | 3 + 1 = 4"
     },
     {
-     "faz": "Probabilidade",
-     "conta": "4/16 = 25% → alternativa D",
-     "porque": "Simplifique.",
-     "tipo": "concluir"
+     "faz": "Calcule a probabilidade",
+     "porque": "Probabilidade = pares favoráveis/pares possíveis. Dividindo 4 e 16 por 4: 1/4, que é 25 em 100, ou 25%, alternativa D.",
+     "tipo": "concluir",
+     "conta": "4/16 = 1/4 = 25/100 = 25%"
     }
    ],
    "resposta": "Alternativa D — 25%",
    "checagem": "Pelo complementar entre as pares: somas pares são 8 de 16 pares; as pares até 4 são soma 2 (1) e soma 4 (3): 8 − 4 = 4.",
    "erradas": {
-    "A": "55% não confere: são 4 pares em 16.",
+    "A": "55% não sai da contagem. O engano que chega perto é esquecer de exigir soma par e contar todas as somas maiores que 4 (5, 6, 7 e 8): 4 + 3 + 2 + 1 = 10 pares, e 10/16 = 62,5%. Só as somas 6 e 8 servem: 4 pares em 16.",
     "B": "Quem marca B conta os 4 casos favoráveis em ordem, mas divide pelos 10 resultados sem ordem ({1,1}, {1,2}, …): 4/10 = 40%. Favoráveis e total precisam ser contados do mesmo jeito: 4 de 16 pares em ordem.",
-    "C": "35% não confere: são 4 pares em 16.",
-    "E": "20% não confere: são 4 pares em 16."
+    "C": "35% não sai da contagem. O engano que chega perto é contar as somas 6 ou mais sem exigir par: 3 + 2 + 1 = 6 pares, e 6/16 = 37,5%. A soma 7 é ímpar e sai: 4/16 = 25%.",
+    "E": "20% não sai da contagem. O engano que chega perto é contar (2, 4) e (4, 2) como um só: 3/16 ≈ 19%. Os dois dados são diferentes e os pares em ordem são 4: 4/16 = 25%."
    },
-   "armadilha": "Contar (2, 4) e (4, 2) como um só: os dois dados são lançados e os pares ordenados é que são igualmente prováveis.",
+   "armadilha": "Contar os resultados sem ordem ({1, 1}, {1, 2}, …: 10) e dividir os 4 favoráveis por 10: 40%, alternativa B. Favoráveis e total têm de ser contados do mesmo jeito: em ordem, 4 de 16.",
    "alerta": "",
    "essencial": {
     "pede": "P(soma par maior que 4).",
@@ -853,15 +865,15 @@
   ],
   "quadro": [
    {
-    "linha": "16",
-    "nota": "pares"
+    "linha": "4 × 4 = 16",
+    "nota": "pares possíveis"
    },
    {
     "linha": "3 + 1 = 4",
     "nota": "somas 6 e 8"
    },
    {
-    "linha": "25%",
+    "linha": "4/16 = 1/4 = 25/100 = 25%",
     "nota": "probabilidade"
    }
   ],
@@ -875,7 +887,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P52a0eb3b": {
   "n": "22",
@@ -899,13 +914,13 @@
     {
      "faz": "Desvios",
      "conta": "Linguagens 0,69 | Redação 0,78 | Humanas 0,80 | Natureza 0,50 | Matemática 0,85",
-     "porque": "Do quadro.",
+     "porque": "O desvio padrão, dado no quadro, mede quanto as notas se afastam da média: quanto maior, maior a dispersão.",
      "tipo": "localizar"
     },
     {
      "faz": "Maior",
-     "conta": "0,85 → Matemática → alternativa E",
-     "porque": "Mais dispersa.",
+     "conta": "0,85 > 0,80 > 0,78 > 0,69 > 0,50",
+     "porque": "O maior desvio padrão é o de Matemática, 0,85: é a área de maior dispersão, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -917,7 +932,7 @@
     "C": "Humanas tem a maior média (9,5), não o maior desvio padrão.",
     "D": "Natureza tem o menor desvio padrão (0,50)."
    },
-   "armadilha": "Escolher pela média (a maior ou a menor) em vez do desvio padrão.",
+   "armadilha": "Escolher a maior média, Ciências Humanas e Sociais (9,5), alternativa C: média mede o centro, não a dispersão.",
    "alerta": "",
    "essencial": {
     "pede": "A área de maior dispersão.",
@@ -933,12 +948,8 @@
   ],
   "quadro": [
    {
-    "linha": "0,85",
-    "nota": "maior desvio"
-   },
-   {
-    "linha": "Matemática",
-    "nota": "área"
+    "linha": "0,85 > 0,80 > 0,78 > 0,69 > 0,50",
+    "nota": "maior desvio padrão: Matemática"
    }
   ],
   "visual": null,
@@ -951,7 +962,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P05b5b1a9": {
   "n": "19",
@@ -995,26 +1009,26 @@
     },
     {
      "faz": "Calcule a parte hachurada",
-     "conta": "3 × (π · 2² − (π · 2²)/6) → 3 × (5/6) × 4π → 10π",
-     "porque": "De cada círculo sai a fatia de 60° que fica dentro do triângulo; sobram 5/6 de cada um.",
+     "conta": "3 × (π × 2² − (π × 2²)/6) → 3 × (5/6) × 4π → 10π",
+     "porque": "Cada círculo tem área π × r² = 4π. De cada um sai a fatia que fica dentro do triângulo, com o ângulo do vértice, 60° (ângulo do triângulo equilátero); 60/360 = 1/6, então sobram 5/6 de cada círculo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do triângulo",
-     "conta": "(4² √3)/4 → 4√3",
-     "porque": "Fórmula do triângulo equilátero de lado 4 cm.",
+     "conta": "(4² × √3)/4 → 4√3",
+     "porque": "Área do triângulo equilátero de lado ℓ = (ℓ² × √3)/4, com ℓ = 4 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a razão e aproxime",
      "conta": "(10π)/(4√3) → (5π√3)/6 → (5 × 3 × 1,7)/6 = 25,5/6 = 4,25",
-     "porque": "Simplifique e tire a raiz do denominador antes de usar π = 3 e √3 = 1,7.",
+     "porque": "Divida 10 e 4 por 2 e multiplique em cima e embaixo por √3, que tira a raiz de baixo (√3 × √3 = 3). Só no fim use π = 3 e √3 = 1,7, dados pela prova.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com as alternativas",
-     "conta": "4,25 ≈ 4,3 → alternativa C",
-     "porque": "Entre os valores oferecidos, 4,3 é o mais próximo de 4,25.",
+     "conta": "",
+     "porque": "Entre as alternativas, a mais próxima de 4,25 é 4,3: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1023,10 +1037,10 @@
    "erradas": {
     "A": "Quem marca 5 usa como área do triângulo a dos três setores de dentro, meio círculo: 2π = 6. Aí 30/6 = 5. Os setores não cobrem o triângulo todo; a área dele é 4√3 ≈ 6,8.",
     "B": "4,8 não confere: o maior valor possível com as aproximações é 30/6,8 ≈ 4,41, e o exato é cerca de 4,53; 4,8 passa de ambos.",
-    "D": "Quem marca 3,9 tira de cada círculo um quarto (90°), como num quadrado: sobram 3 × 3/4 × 12 = 27 cm², e 27/6,8 ≈ 3,97. O ângulo do triângulo equilátero é 60°, um sexto do círculo.",
+    "D": "Tirou de cada círculo um quarto (90°), como num quadrado: sobram 3 × (3/4) × 12 = 27 cm², e 27/6,8 ≈ 3,97, mais perto de 3,9. O ângulo do triângulo equilátero é 60°, um sexto do círculo.",
     "E": "Quem marca 3,6 acha que os três setores de dentro somam um círculo inteiro e tira 4π: 12π − 4π = 8π = 24 cm², e 24/6,8 ≈ 3,53. Três ângulos de 60° somam 180°, meio círculo."
    },
-   "armadilha": "De cada círculo só sai a fatia de 60° de dentro do triângulo, não um terço nem a metade dele.",
+   "armadilha": "Achar que os três setores de dentro somam um círculo inteiro: 12π − 4π = 8π = 24 e 24/6,8 ≈ 3,5, alternativa E. Cada setor tem 60°, e os três juntos somam 180°, meio círculo: a hachurada é 10π.",
    "alerta": "O valor depende da forma de aproximar: racionalizando, (5 × 3 × 1,7)/6 = 4,25; dividindo direto, 30/6,8 ≈ 4,41; o exato é cerca de 4,53. Nos três casos a alternativa mais próxima é a C, gabarito oficial.",
    "essencial": {
     "pede": "A razão entre a área hachurada e a área do triângulo.",
@@ -1042,23 +1056,23 @@
   ],
   "quadro": [
    {
-    "linha": "2r = 4 → r = 2",
+    "linha": "r = 2 cm",
     "nota": "raio é metade do lado"
    },
    {
-    "linha": "3 × 4π − 3 × (4π)/6 = 12π − 2π = 10π",
+    "linha": "10π",
     "nota": "três círculos menos três setores de 60°"
    },
    {
-    "linha": "(16√3)/4 = 4√3",
+    "linha": "4√3",
     "nota": "área do triângulo"
    },
    {
-    "linha": "(10π)/(4√3) = (5π√3)/6",
+    "linha": "(5π√3)/6",
     "nota": "simplifica e racionaliza"
    },
    {
-    "linha": "(5 × 3 × 1,7)/6 = 4,25 ≈ 4,3",
+    "linha": "(5 × 3 × 1,7)/6 = 25,5/6 = 4,25",
     "nota": "π = 3 e √3 = 1,7"
    }
   ],
@@ -1072,7 +1086,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0002"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P08081585": {
   "n": "21",

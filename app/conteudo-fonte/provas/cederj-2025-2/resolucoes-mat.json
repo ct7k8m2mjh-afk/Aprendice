@@ -212,26 +212,26 @@
    "passos": [
     {
      "faz": "Passe o 9 para a base 3",
-     "conta": "9^(b + 1/2) = 3^(2(b + 1/2)) = 3^(2b + 1)",
-     "porque": "Potência de potência multiplica expoentes: 2 × (b + 1/2) = 2b + 1.",
+     "conta": "9^(b + 1/2) = 3^5 → 3^(2(b + 1/2)) = 3^5 → 3^(2b + 1) = 3^5",
+     "porque": "9 = 3², então 9^(b + 1/2) = (3²)^(b + 1/2). Potência de potência multiplica expoentes: 2 × (b + 1/2) = 2b + 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale os expoentes",
      "conta": "2b + 1 = 5 → 2b = 5 − 1 → 2b = 4 → b = 4/2 → b = 2",
-     "porque": "Bases iguais, expoentes iguais.",
+     "porque": "Com a mesma base 3 (positiva e diferente de 1), duas potências só são iguais se os expoentes forem iguais. O 1 passa subtraindo e o 2 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o logaritmo",
      "conta": "log₂ 4 = 2",
-     "porque": "2^2 = 4.",
+     "porque": "log₂ 4 é o expoente a que se eleva 2 para dar 4; como 2² = 4, log₂ 4 = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a diferença pedida",
-     "conta": "b − log₂ 4 = 2 − 2 = 0 → alternativa D",
-     "porque": "A pergunta é b menos o logaritmo, não b sozinho.",
+     "conta": "b − log₂ 4 = 2 − 2 = 0",
+     "porque": "A pergunta é b menos o logaritmo, não b sozinho: 0, a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -239,10 +239,10 @@
    "checagem": "Substitua b = 2: 9^(2,5) = 9^2 × 9^(1/2) = 81 × 3 = 243 = 3^5. Fecha.",
    "erradas": {
     "A": "4 sai de somar em vez de subtrair: b + log₂ 4 = 2 + 2 = 4.",
-    "B": "3 não confere: exigiria b = 5, e 9^(5,5) = 3^11, não 3^5.",
-    "C": "1 não confere: exigiria b = 3, e 9^(3,5) = 3^7, não 3^5."
+    "B": "3 não confere: exigiria b = 5, e 9^(5 + 1/2) = 3^11, não 3^5. O engano mais perto é igualar b ao 5 olhando só o expoente do 3, sem converter o 9 em 3² nem contar o 1/2: 5 − 2 = 3.",
+    "C": "1 sai de errar o sinal ao passar o 1: de 2b + 1 = 5, quem escreve 2b = 5 + 1 = 6 acha b = 3 e 3 − log₂ 4 = 3 − 2 = 1. O 1 que soma passa subtraindo: 2b = 4, b = 2."
    },
-   "armadilha": "Converter 9 em 3^2 multiplica o expoente inteiro por 2, inclusive o 1/2.",
+   "armadilha": "Ao passar o 1 de 2b + 1 = 5, ele troca de sinal: 2b = 4 e b = 2. Quem soma (2b = 6, b = 3) chega a 3 − 2 = 1, a alternativa C. O certo é 2 − 2 = 0.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de b − log₂ 4, com b tirado de 9^(b + 1/2) = 3^5.",
@@ -263,7 +263,7 @@
    },
    {
     "linha": "3^(2b + 1) = 3^5",
-    "nota": "9 = 3^2"
+    "nota": "9 = 3²"
    },
    {
     "linha": "2b + 1 = 5",
@@ -296,7 +296,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6c3316d3": {
   "n": "34",
@@ -310,7 +313,7 @@
    "antes": {
     "texto": "Em sólidos semelhantes, todas as medidas lineares mudam pelo mesmo fator k. As áreas mudam por k² e os volumes por k³. Aqui o fator sai das alturas, 6 cm e 4 cm.",
     "formulas": [
-     "k = altura maior ÷ altura menor",
+     "k = altura maior/altura menor",
      "V maior = V menor × k³"
     ],
     "simbolos": [
@@ -336,14 +339,8 @@
     },
     {
      "faz": "Multiplique o volume menor",
-     "conta": "V = 12·3,375 → V = 40,5",
-     "porque": "A menor tem 12 cm³; a maior tem 3,375 vezes isso.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "V = 40,5 cm³",
-     "porque": "É a alternativa C.",
+     "conta": "V = 12 × 3,375 → V = 40,5",
+     "porque": "O volume da maior é o da menor (12 cm³) vezes k³: 40,5 cm³.",
      "tipo": "concluir"
     }
    ],
@@ -352,34 +349,34 @@
    "erradas": {
     "A": "18 cm³ sai de usar a razão linear no volume: 12 × 1,5 = 18.",
     "B": "27 cm³ sai de usar a razão ao quadrado, que é a das áreas: 12 × 1,5² = 12 × 2,25 = 27.",
-    "D": "60,75 cm³ sai de elevar a razão à quarta potência: 12 × 1,5⁴ = 12 × 5,0625 = 60,75. Volume usa o cubo."
+    "D": "60,75 cm³ não confere: dividido por 12 dá 5,0625 = 1,5⁴, e a razão dos volumes é 1,5³ = 3,375."
    },
-   "armadilha": "Usar a razão das alturas sem elevar ao cubo (ou elevar ao quadrado).",
+   "armadilha": "Multiplicar o volume pela razão das alturas, 12 × 1,5 = 18 (alternativa A), ou pelo quadrado dela, 12 × 2,25 = 27 (alternativa B): volume cresce com o cubo da razão, 12 × 3,375 = 40,5.",
    "alerta": "",
    "essencial": {
     "pede": "O volume da pirâmide maior, semelhante à menor de 12 cm³.",
-    "chave": "k = 6/4 = 1,5; V = 12 × 1,5³ = 40,5 cm³.",
+    "chave": "k = 6/4 = 1,5 | V = 12 × 1,5³ = 40,5 cm³",
     "cuidado": "Linear × k, área × k², volume × k³."
    }
   },
   "caminhos": [
    {
     "nome": "proporção direta",
-    "ideia": "V/12 = (6/4)³ = 27/8, então V = 12·27/8 = 40,5 cm³."
+    "ideia": "V/12 = (6/4)³ = 27/8, então V = (12 × 27)/8 = 40,5 cm³."
    }
   ],
   "quadro": [
    {
-    "linha": "k = 6/4 = 1,5",
+    "linha": "k = 6/4 → k = 1,5",
     "nota": "razão das alturas"
    },
    {
-    "linha": "k³ = 1,5³ = 3,375",
+    "linha": "k³ = 1,5³ → k³ = 3,375",
     "nota": "razão dos volumes"
    },
    {
-    "linha": "V = 12·3,375 = 40,5",
-    "nota": "volume da maior"
+    "linha": "V = 12 × 3,375 → V = 40,5",
+    "nota": "volume da maior, em cm³"
    }
   ],
   "visual": null,
@@ -392,7 +389,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pedc4b182": {
   "n": "33",
@@ -437,13 +437,7 @@
     {
      "faz": "Troque o casal dentro do bloco",
      "conta": "5040 × 2! = 5040 × 2 = 10080",
-     "porque": "Em cada ordem das peças, o casal pode sentar como ele-ela ou ela-ele: duas posições diferentes.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "10080 maneiras → alternativa B",
-     "porque": "É o valor de B.",
+     "porque": "Em cada ordem das peças, o casal pode sentar como ele-ela ou ela-ele: cada ordem vira duas. Total 10080, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -452,9 +446,9 @@
    "erradas": {
     "A": "40320 sai de 8! = 40320, que conta todas as ordens das 8 pessoas, inclusive as que separam o casal.",
     "C": "5040 sai de parar em 7! = 5040: falta multiplicar por 2, porque o casal pode trocar de lugar dentro do bloco.",
-    "D": "2520 sai de dividir 7! por 2 (5040 ÷ 2) em vez de multiplicar: a troca dentro do bloco cria ordens novas, não repete as que já existem."
+    "D": "2520 sai de dividir 7! por 2 (5040/2 = 2520) em vez de multiplicar: a troca dentro do bloco cria ordens novas, não repete as que já existem."
    },
-   "armadilha": "Esquecer que o casal pode trocar de lugar dentro do bloco: 7! sozinho conta só metade.",
+   "armadilha": "Esquecer que o casal pode trocar de lugar dentro do bloco: 7! = 5040, alternativa C, que conta só metade.",
    "alerta": "",
    "essencial": {
     "pede": "De quantas maneiras 8 pessoas sentam em fila com o casal sempre junto.",
@@ -470,15 +464,15 @@
   ],
   "quadro": [
    {
-    "linha": "8 pessoas → 7 peças",
+    "linha": "8 pessoas → 6 pessoas + 1 bloco = 7 peças",
     "nota": "o casal vira um bloco"
    },
    {
-    "linha": "7! = 5040",
+    "linha": "7! = 7 × 6 × 5 × 4 × 3 × 2 × 1 = 5040",
     "nota": "ordens das 7 peças"
    },
    {
-    "linha": "5040 × 2 = 10080",
+    "linha": "5040 × 2! = 5040 × 2 = 10080",
     "nota": "o casal troca de lugar"
    }
   ],
@@ -492,7 +486,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0b6da5de": {
   "n": "31",

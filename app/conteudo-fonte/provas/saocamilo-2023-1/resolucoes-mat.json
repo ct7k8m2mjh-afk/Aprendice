@@ -27,25 +27,19 @@
     {
      "faz": "Decida o tipo de contagem",
      "conta": "{R1, R2} = {R2, R1}",
-     "porque": "A mistura é a mesma em qualquer ordem, então cada dupla conta uma vez só.",
+     "porque": "As chaves { } indicam um grupo, em que a ordem não conta. A mistura é a mesma em qualquer ordem, então cada dupla conta uma vez só.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte as duplas",
-     "conta": "C(5, 2) = (5 · 4)/2 = 10",
-     "porque": "São 5 · 4 = 20 pares ordenados, e cada dupla aparece duas vezes nessa conta.",
+     "conta": "C(5, 2) = (5 × 4)/2 = 20/2 = 10",
+     "porque": "C(5, 2) é a combinação: quantas duplas sem ordem se tiram de 5 reagentes. São 5 × 4 = 20 pares em ordem (1º reagente entre 5, 2º entre os 4 restantes), e cada dupla aparece duas vezes nessa conta, por isso divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta em tempo",
-     "conta": "10 × 3 min = 30 min",
-     "porque": "Cada tentativa leva 3 minutos e todas precisam ser testadas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "30 minutos → alternativa D",
-     "porque": "É o tempo mínimo para testar todas as combinações.",
+     "conta": "10 × 3 = 30",
+     "porque": "Cada tentativa leva 3 minutos e todas as 10 precisam ser testadas: 30 minutos, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -57,7 +51,7 @@
     "C": "Quem marca C faz 5 × 4 = 20 e para aí. Essa conta pega cada dupla duas vezes (A com B e B com A). Faltou dividir por 2 (10 duplas) e multiplicar por 3: 10 × 3 = 30 min.",
     "E": "60 minutos sai de contar a ordem: 5 × 4 = 20 tentativas, 20 × 3 = 60. Mas misturar A com B é o mesmo que B com A."
    },
-   "armadilha": "Contar a ordem (arranjo) onde ela não importa, o que dobra o número de misturas.",
+   "armadilha": "Contar a ordem dos reagentes: 5 × 4 = 20 tentativas e 20 × 3 = 60 minutos, alternativa E. Misturar R1 com R2 é a mesma tentativa que R2 com R1.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo para testar todas as misturas de dois reagentes diferentes.",
@@ -73,15 +67,11 @@
   ],
   "quadro": [
    {
-    "linha": "C(5, 2) = (5 · 4)/2",
+    "linha": "C(5, 2) = (5 × 4)/2 = 20/2 = 10",
     "nota": "duplas sem ordem"
    },
    {
-    "linha": "C(5, 2) = 10",
-    "nota": "divide por 2"
-   },
-   {
-    "linha": "10 × 3 = 30 min",
+    "linha": "10 × 3 = 30",
     "nota": "3 min por tentativa"
    }
   ],
@@ -95,7 +85,11 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pbd15354b": {
   "n": "37",
@@ -124,14 +118,14 @@
    "passos": [
     {
      "faz": "Calcule B²",
-     "conta": "linha 1: (−1)(−1) + 0 · 3 = 1 | (−1) · 0 + 0 · 3 = 0\nlinha 2: 3(−1) + 3 · 3 = 6 | 3 · 0 + 3 · 3 = 9",
-     "porque": "Cada elemento é a soma dos produtos da linha da primeira pela coluna da segunda.",
+     "conta": "linha 1: (−1) × (−1) + 0 × 3 = 1 | (−1) × 0 + 0 × 3 = 0\nlinha 2: 3 × (−1) + 3 × 3 = 6 | 3 × 0 + 3 × 3 = 9",
+     "porque": "No print, B tem 1ª linha −1 e 0 e 2ª linha 3 e 3; A tem 1ª linha 2 e p − 6 e 2ª linha 3 e p. B² é B × B: cada elemento é a linha de B vezes a coluna de B, termo a termo, somando; não é o quadrado de cada número.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule A + B",
-     "conta": "1 | p − 6\n6 | p + 3",
-     "porque": "Soma de matrizes é posição por posição: 2 − 1 = 1, 3 + 3 = 6.",
+     "conta": "linha 1: 2 + (−1) = 1 | (p − 6) + 0 = p − 6\nlinha 2: 3 + 3 = 6 | p + 3",
+     "porque": "Soma de matrizes é posição por posição: cada número de A mais o número de B na mesma posição.",
      "tipo": "calcular"
     },
     {
@@ -142,20 +136,20 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "p = 6 → alternativa E",
-     "porque": "As duas condições concordam, então p = 6 é a resposta.",
+     "conta": "",
+     "porque": "As duas condições dão p = 6: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 6.",
    "checagem": "Substitua p = 6: A = [[2, 0], [3, 6]] e A + B = [[1, 0], [6, 9]], igual a B². Com qualquer outro p, a posição da linha 1, coluna 2 deixa de ser 0.",
    "erradas": {
-    "A": "Quem marca A compara posições diferentes. Iguala p + 3 ao 6 de B², mas esse 6 fica na linha 2, coluna 1. O p + 3 está na linha 2, coluna 2, onde B² vale 9. Logo p = 6.",
+    "A": "Sai de igualar posições diferentes: p + 3 = 6 → p = 3. Mas o 6 de B² fica na linha 2, coluna 1, e o p + 3 está na linha 2, coluna 2, onde B² vale 9: p + 3 = 9 dá p = 6.",
     "B": "4 não confere: com p = 4, a posição (1, 2) de A + B vale −2, e em B² ela vale 0.",
     "C": "2 não confere: com p = 2, a posição (1, 2) de A + B vale −4, e em B² ela vale 0.",
     "D": "5 não confere: com p = 5, a posição (1, 2) de A + B vale −1, e em B² ela vale 0."
    },
-   "armadilha": "Elevar cada elemento de B ao quadrado em vez de multiplicar B por B: a posição (2, 1) daria 9 em vez de 6.",
+   "armadilha": "Igualar posições diferentes: quem iguala p + 3 (linha 2, coluna 2 de A + B) ao 6 de B² (linha 2, coluna 1) acha p = 3 e marca a alternativa A; na mesma posição, B² vale 9, e p + 3 = 9 dá p = 6.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de p que faz B² = A + B.",
@@ -171,40 +165,28 @@
   ],
   "quadro": [
    {
-    "linha": "(−1)(−1) + 0 · 3 = 1",
-    "nota": "B², linha 1 coluna 1"
+    "linha": "linha 1: (−1) × (−1) + 0 × 3 = 1 | (−1) × 0 + 0 × 3 = 0",
+    "nota": "B², linha 1"
    },
    {
-    "linha": "(−1) · 0 + 0 · 3 = 0",
-    "nota": "B², linha 1 coluna 2"
+    "linha": "linha 2: 3 × (−1) + 3 × 3 = 6 | 3 × 0 + 3 × 3 = 9",
+    "nota": "B², linha 2"
    },
    {
-    "linha": "3(−1) + 3 · 3 = 6",
-    "nota": "B², linha 2 coluna 1"
+    "linha": "linha 1: 2 + (−1) = 1 | (p − 6) + 0 = p − 6",
+    "nota": "A + B, linha 1"
    },
    {
-    "linha": "3 · 0 + 3 · 3 = 9",
-    "nota": "B², linha 2 coluna 2"
+    "linha": "linha 2: 3 + 3 = 6 | p + 3",
+    "nota": "A + B, linha 2"
    },
    {
-    "linha": "A + B = (1 | p − 6; 6 | p + 3)",
-    "nota": "soma A e B"
+    "linha": "p − 6 = 0 → p = 6",
+    "nota": "iguala a posição (1, 2)"
    },
    {
-    "linha": "p − 6 = 0",
-    "nota": "iguala posição (1, 2)"
-   },
-   {
-    "linha": "p = 6",
-    "nota": "isola p"
-   },
-   {
-    "linha": "p + 3 = 9",
-    "nota": "iguala posição (2, 2)"
-   },
-   {
-    "linha": "p = 6",
-    "nota": "confirma p"
+    "linha": "p + 3 = 9 → p = 6",
+    "nota": "iguala a posição (2, 2)"
    }
   ],
   "visual": null,
@@ -217,7 +199,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0eea1b22": {
   "n": "38",
@@ -339,8 +324,8 @@
    "antes": {
     "texto": "A face quadrada ABEH tem área 16, então o lado é 4; a aresta EF mede 6. M (centro da face EFGH) e N (meio de FG) estão na linha que liga os pontos médios de EH e de FG. Chame de Q o ponto médio de EH: Q, M e N ficam alinhados, numa reta perpendicular à face ABEH. A pirâmide MABN é a pirâmide ABQN menos a pirâmide ABQM.",
     "formulas": [
-     "volume da pirâmide = área da base × altura ÷ 3",
-     "área do triângulo = base × altura ÷ 2"
+     "volume da pirâmide = (área da base × altura)/3",
+     "área do triângulo = (base × altura)/2"
     ],
     "simbolos": [
      [
@@ -352,45 +337,45 @@
    "pista": "Procure um ponto da face ABEH que fique alinhado com M e N.",
    "passos": [
     {
-     "faz": "Leia as medidas",
-     "conta": "AB = 4 | EH = 4 | EF = 6 | QM = 3 | QN = 6",
-     "porque": "Face de área 16 tem lado 4; QN é paralelo a EF e vai até o meio de FG, por isso mede 6, e M fica no meio dele.",
+     "faz": "Leia as medidas e marque o ponto Q",
+     "conta": "AB = √16 = 4 | QN = EF = 6 | QM = 6/2 = 3",
+     "porque": "A face ABEH é um quadrado de área 16, então o lado é √16 = 4. Chame de Q o ponto médio da aresta EH: o segmento QN liga os meios de EH e de FG, é paralelo a EF e mede 6; o centro M da face EFGH fica no meio dele, a 3 de Q.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a base ABQ",
-     "conta": "área(ABQ) = (4 · 4)/2 = 8 cm²",
-     "porque": "Q está na aresta EH, oposta a AB no quadrado, a 4 cm de AB.",
+     "faz": "Calcule a área do triângulo ABQ",
+     "conta": "área(ABQ) = (4 × 4)/2 = 8",
+     "porque": "O triângulo ABQ está na face ABEH: a base é AB = 4, e Q, na aresta EH oposta a AB, fica a 4 cm dela (o lado do quadrado). Área do triângulo = (base × altura)/2, em cm².",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a pirâmide ABQN",
-     "conta": "(8 · 6)/3 = 16 cm³",
-     "porque": "A reta QN é perpendicular à face ABEH, então QN = 6 é a altura dessa pirâmide.",
+     "faz": "Calcule o volume da pirâmide ABQN",
+     "conta": "V(ABQN) = (8 × 6)/3 = 16",
+     "porque": "Volume da pirâmide = (área da base × altura)/3. A base é ABQ; QN é paralelo à aresta EF, que é perpendicular à face ABEH, então QN = 6 é a altura (a distância de N ao plano da base).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule a pirâmide ABQM",
-     "conta": "(8 · 3)/3 = 8 cm³",
-     "porque": "Mesma base; M está a 3 cm da face ABEH.",
+     "faz": "Calcule o volume da pirâmide ABQM",
+     "conta": "V(ABQM) = (8 × 3)/3 = 8",
+     "porque": "Mesma base ABQ; M está no segmento QN, a QM = 3 cm da face ABEH, e essa é a altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia e conclua",
-     "conta": "16 − 8 = 8 cm³ → alternativa A",
-     "porque": "Como M está no segmento QN, a pirâmide ABQN se divide em ABQM e MABN.",
+     "conta": "V(MABN) = 16 − 8 = 8",
+     "porque": "Como M está no segmento QN, o plano ABM corta a pirâmide ABQN em duas: ABQM e MABN. O volume pedido é a diferença, 8 cm³.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 8 cm³.",
-   "checagem": "Por coordenadas: A = (0, 0, 0), B = (0, 4, 0), M = (3, 2, 4) e N = (6, 2, 4). O volume é o módulo do determinante dos vetores AB, AM e AN dividido por 6: 48 ÷ 6 = 8 cm³.",
+   "checagem": "Por coordenadas: A = (0, 0, 0), B = (0, 4, 0), M = (3, 2, 4) e N = (6, 2, 4). O volume é o módulo do determinante dos vetores AB, AM e AN dividido por 6: 48/6 = 8 cm³.",
    "erradas": {
     "B": "6 cm³ não confere: a pirâmide MABN é ABQN (16 cm³) menos ABQM (8 cm³); para dar 6, a parte retirada teria de valer 10 cm³.",
     "C": "4 cm³ não confere: exigiria tirar 12 cm³ de ABQN, mas ABQM, com M no meio de QN, vale exatamente metade, 8 cm³.",
-    "D": "10 sai de tomar MN = 3 como altura sobre a base ABM, de área 10 cm²: (10 · 3) ÷ 3 = 10; mas MN não é perpendicular ao plano ABM.",
+    "D": "10 sai de tomar MN = 3 como altura sobre a base ABM: o triângulo ABM tem base AB = 4 e altura 5 (de M até AB, √(3² + 4²) = 5), área 10 cm², e (10 × 3)/3 = 10. Mas MN não é perpendicular ao plano ABM, então não é a altura dessa pirâmide.",
     "E": "2 cm³ não confere: exigiria tirar 14 cm³ de ABQN, mas ABQM vale 8 cm³."
    },
-   "armadilha": "Procurar a altura da pirâmide MABN diretamente; o caminho fácil é completar até a pirâmide ABQN e subtrair.",
+   "armadilha": "Tomar MN = 3 como altura da pirâmide sobre a base ABM (área 10 cm²) dá (10 × 3)/3 = 10 cm³, alternativa D; MN não é perpendicular ao plano ABM. O caminho seguro é completar até a pirâmide ABQN e tirar ABQM: 16 − 8 = 8 cm³.",
    "alerta": "",
    "essencial": {
     "pede": "O volume da pirâmide de vértices M, A, B e N.",
@@ -401,29 +386,25 @@
   "caminhos": [
    {
     "nome": "arestas reversas",
-    "ideia": "AB e MN são perpendiculares e distam 4; volume = AB · MN · 4 ÷ 6 = 4 · 3 · 4 ÷ 6 = 8."
+    "ideia": "AB e MN são perpendiculares e a distância entre as duas retas é 4, então volume = (AB × MN × 4)/6 = (4 × 3 × 4)/6 = 8."
    }
   ],
   "quadro": [
    {
-    "linha": "área(ABQ) = (4 · 4)/2 = 8 cm²",
-    "nota": "base comum"
+    "linha": "área(ABQ) = (4 × 4)/2 = 8",
+    "nota": "base comum, em cm²"
    },
    {
-    "linha": "V(ABQN) = (8 · 6)/3 = 16 cm³",
+    "linha": "V(ABQN) = (8 × 6)/3 = 16",
     "nota": "altura QN = 6"
    },
    {
-    "linha": "V(ABQM) = (8 · 3)/3 = 8 cm³",
+    "linha": "V(ABQM) = (8 × 3)/3 = 8",
     "nota": "altura QM = 3"
    },
    {
-    "linha": "V(MABN) = 16 − 8",
-    "nota": "subtrai as pirâmides"
-   },
-   {
-    "linha": "V(MABN) = 8 cm³",
-    "nota": "resultado"
+    "linha": "V(MABN) = 16 − 8 = 8",
+    "nota": "volume em cm³"
    }
   ],
   "visual": null,
@@ -436,7 +417,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paf67ed4e": {
   "n": "40",
@@ -466,44 +450,44 @@
    "passos": [
     {
      "faz": "Rode as linhas antes do laço",
-     "conta": "x = 1 → 1 · 2 = 2 → 2 · 3 = 6 → 6 + 4 = 10",
-     "porque": "Cada comando usa o valor que x acabou de ganhar.",
+     "conta": "1 × 2 = 2 | 2 × 3 = 6 | 6 + 4 = 10",
+     "porque": "x começa em 1; x *= 2 multiplica x por 2, x *= 3 multiplica por 3 e x += 4 soma 4, cada comando sobre o valor que x acabou de ganhar.",
      "tipo": "calcular"
     },
     {
      "faz": "Rode a 1.ª volta",
-     "conta": "10 mod 3 = 1 → 1 + 7 = 8",
-     "porque": "10 = 3 · 3 + 1: o resto é 1, e x passa a ser 1 antes de somar 7.",
+     "conta": "10 mod 3 = 1 | 1 + 7 = 8",
+     "porque": "Pelo exemplo do enunciado, x mod 3 troca x pelo resto da divisão de x por 3. Como 10 = 3 × 3 + 1, o resto é 1, e x passa a ser 1 antes de somar 7.",
      "tipo": "calcular"
     },
     {
      "faz": "Rode a 2.ª volta",
-     "conta": "8 mod 3 = 2 → 2 + 7 = 9",
-     "porque": "8 = 3 · 2 + 2: resto 2.",
+     "conta": "8 mod 3 = 2 | 2 + 7 = 9",
+     "porque": "8 = 3 × 2 + 2: resto 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Rode a 3.ª volta",
-     "conta": "9 mod 3 = 0 → 0 + 7 = 7",
-     "porque": "9 é múltiplo de 3: resto 0.",
+     "conta": "9 mod 3 = 0 | 0 + 7 = 7",
+     "porque": "9 = 3 × 3 + 0: resto 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Rode a última linha",
-     "conta": "7 + 5 = 12 → alternativa E",
-     "porque": "Depois das 3 voltas, soma-se 5 uma vez só.",
+     "conta": "7 + 5 = 12",
+     "porque": "Depois das 3 voltas, a linha x += 5 roda uma vez só. É a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 12.",
    "checagem": "Confira pelo padrão do laço: em cada volta x vira resto + 7, e o resto por 3 só pode ser 0, 1 ou 2; logo, depois do laço, x está entre 7 e 9 e o final entre 12 e 14. A entrada da 3.ª volta é 9, múltiplo de 3, por isso sai o menor valor, 7, e o final é 12.",
    "erradas": {
-    "A": "18 não confere: depois do laço x vale no máximo 9 (resto até 2, mais 7), então o resultado final não passa de 9 + 5 = 14.",
+    "A": "Depois de cada volta, x é um resto da divisão por 3 (0, 1 ou 2) mais 7, ou seja, no máximo 9; com o + 5 do fim, x não passa de 14, e 18 passa.",
     "B": "10 sai de parar antes do laço: é o valor de x depois de x += 4, sem rodar o bloco nem somar 5.",
     "C": "14 sai de rodar o laço só 2 vezes: 10 → 8 → 9, e 9 + 5 = 14.",
-    "D": "16 não confere: depois do laço x vale no máximo 9, então o final não passa de 14."
+    "D": "Depois de cada volta, x é um resto da divisão por 3 (0, 1 ou 2) mais 7, ou seja, no máximo 9; com o + 5 do fim, x não passa de 14, e 16 passa."
    },
-   "armadilha": "Errar a contagem das voltas do laço ou esquecer que mod substitui x pelo resto.",
+   "armadilha": "Parar depois de 2 voltas: x fica 9 e o final dá 9 + 5 = 14, alternativa C. O bloco roda 3 vezes; na 3.ª, 9 mod 3 = 0 e x vira 7.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x ao fim do código.",
@@ -519,35 +503,31 @@
   ],
   "quadro": [
    {
-    "linha": "x = 1",
-    "nota": "valor inicial"
-   },
-   {
-    "linha": "x = 1 · 2 = 2",
+    "linha": "1 × 2 = 2",
     "nota": "multiplica por 2"
    },
    {
-    "linha": "x = 2 · 3 = 6",
+    "linha": "2 × 3 = 6",
     "nota": "multiplica por 3"
    },
    {
-    "linha": "x = 6 + 4 = 10",
+    "linha": "6 + 4 = 10",
     "nota": "soma 4"
    },
    {
-    "linha": "10 mod 3 = 1 → x = 1 + 7 = 8",
+    "linha": "1 + 7 = 8",
     "nota": "1.ª volta"
    },
    {
-    "linha": "8 mod 3 = 2 → x = 2 + 7 = 9",
+    "linha": "2 + 7 = 9",
     "nota": "2.ª volta"
    },
    {
-    "linha": "9 mod 3 = 0 → x = 0 + 7 = 7",
+    "linha": "0 + 7 = 7",
     "nota": "3.ª volta"
    },
    {
-    "linha": "x = 7 + 5 = 12",
+    "linha": "7 + 5 = 12",
     "nota": "soma 5 no fim"
    }
   ],
@@ -561,6 +541,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0012"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

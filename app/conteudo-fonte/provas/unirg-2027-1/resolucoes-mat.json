@@ -235,10 +235,10 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Na meia-vida, e^(−k · 6) = 1/2, então k = ln 2 ÷ 6. Já 12,5% é 1/8 = (1/2)³: três meias-vidas, sem precisar de log nenhum.",
+    "texto": "Na meia-vida, e^(−k × 6) = 1/2, então k = ln 2/6. Já 12,5% é 1/8 = (1/2)³: três meias-vidas, sem precisar de log nenhum.",
     "formulas": [
-     "C(t) = C₀ · e^(−kt)",
-     "k = ln 2 ÷ t₁/₂",
+     "C(t) = C₀ × e^(−kt)",
+     "k = ln 2/t₁/₂",
      "12,5% = 1/8 = (1/2)³"
     ],
     "simbolos": [
@@ -264,14 +264,14 @@
    "passos": [
     {
      "faz": "Iguale a meia-vida",
-     "conta": "e^(−6k) = 1/2 → 6k = ln 2",
-     "porque": "Em t = 6 h a concentração é a metade; aplicando ln, −6k = −ln 2.",
+     "conta": "C₀ × e^(−6k) = C₀/2 → e^(−6k) = 1/2 → −6k = ln (1/2) = −ln 2 → 6k = ln 2",
+     "porque": "Meia-vida (6 h) é o tempo para a concentração cair à metade: C(6) = C₀/2, e o C₀ cancela. Aplique ln dos dois lados: ln é o logaritmo na base e (o número de Euler, e ≈ 2,72), ln (eˣ) = x e ln (1/2) = −ln 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule k",
      "conta": "6k = 0,69 → k = 0,69/6 = 0,115 h⁻¹",
-     "porque": "O 6 que multiplica vai dividindo.",
+     "porque": "ln 2 ≈ 0,69 vem do enunciado; o 6 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
     {
@@ -288,20 +288,20 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "k ≈ 0,115 h⁻¹ e t_f = 18 h → alternativa A",
-     "porque": "Os dois valores aparecem juntos só na A.",
+     "conta": "",
+     "porque": "k ≈ 0,115 h⁻¹ e t_f = 18 h aparecem juntos só na alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — k ≈ 0,115 h⁻¹ e t_f = 18 h",
-   "checagem": "Pela fórmula: t_f = ln 8 ÷ k = 3 × 0,69 ÷ 0,115 = 2,07 ÷ 0,115 = 18 h. Fecha.",
+   "checagem": "Pela fórmula: t_f = ln 8/k = 3 × 0,69/0,115 = 2,07/0,115 = 18 h. Fecha.",
    "erradas": {
-    "B": "k ≈ 0,230 e 12 h sai de usar 3 horas como meia-vida (0,69/3 = 0,23) ou de contar só 2 meias-vidas (25%, não 12,5%).",
-    "C": "k certo, mas 24 h são 4 meias-vidas: sobrariam 6,25%, não 12,5%.",
-    "D": "k ≈ 0,057 sai de dividir ln 2 por 12 em vez de 6; com esse k, 18 h não dariam 12,5%."
+    "B": "0,230 é o dobro do k certo (0,69/3 em vez de 0,69/6), e 12 h são só 2 meias-vidas de 6 h, que deixam (1/2)² = 25%, não 12,5%. O certo é k = 0,69/6 = 0,115 e 3 × 6 = 18 h.",
+    "C": "k está certo, mas conta 4 meias-vidas porque lista quatro valores (100%, 50%, 25%, 12,5%): entre eles há só 3 passagens de metade, 3 × 6 = 18 h. Em 24 h sobrariam 6,25%.",
+    "D": "0,057 sai de dividir ln 2 por 12 em vez de 6: 0,69/12 ≈ 0,057. A meia-vida é de 6 horas, então k = 0,69/6 = 0,115; o tempo de 18 h está certo, mas o k não."
    },
-   "armadilha": "Contar errado as meias-vidas: 12,5% é 1/8, três metades, e não quatro.",
-   "alerta": "",
+   "armadilha": "Contar os quatro valores 100%, 50%, 25% e 12,5% como quatro meias-vidas leva a 24 h, a alternativa C: são só três metades, 3 × 6 = 18 h.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial.",
    "essencial": {
     "pede": "A taxa k e o tempo até 12,5% da concentração inicial.",
     "chave": "k = ln 2/6 ≈ 0,115 h⁻¹; 12,5% = (1/2)³, logo t_f = 18 h.",
@@ -320,24 +320,20 @@
     "nota": "meia-vida"
    },
    {
-    "linha": "6k = 0,69",
+    "linha": "6k = ln 2",
+    "nota": "ln dos dois lados"
+   },
+   {
+    "linha": "k = 0,69/6 = 0,115 h⁻¹",
     "nota": "ln 2 ≈ 0,69"
    },
    {
-    "linha": "k = 0,69/6",
-    "nota": "o 6 vai dividindo"
-   },
-   {
-    "linha": "k = 0,115",
-    "nota": "h⁻¹"
-   },
-   {
-    "linha": "12,5% = (1/2)³",
+    "linha": "12,5% = 1/8 = (1/2)³",
     "nota": "três metades"
    },
    {
-    "linha": "t_f = 3 × 6 = 18",
-    "nota": "horas"
+    "linha": "t_f = 3 × 6 = 18 h",
+    "nota": "três meias-vidas"
    }
   ],
   "visual": null,
@@ -358,7 +354,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P535d7645": {
   "n": "42",
@@ -394,20 +393,20 @@
    "passos": [
     {
      "faz": "Isole o seno",
-     "conta": "2,5 + 1,2·sen u ≥ 3,1 → 1,2·sen u ≥ 0,6 → sen u ≥ 1/2",
-     "porque": "O 2,5 passa subtraindo e o 1,2, que é positivo, passa dividindo sem inverter a desigualdade: 0,6/1,2 = 1/2.",
+     "conta": "2,5 + 1,2 × sen u ≥ 3,1 → 1,2 × sen u ≥ 0,6 → sen u ≥ 1/2",
+     "porque": "Em V(t) = 2,5 + 1,2 × sen(πt/4 − π/6) (no print, \"sin\" é seno), chame de u o ângulo πt/4 − π/6. O 2,5 passa subtraindo e o 1,2, positivo, passa dividindo sem inverter a desigualdade: 0,6/1,2 = 1/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Veja a faixa de ângulos",
-     "conta": "t: 0 → 8 ⇒ u: −π/6 → 11π/6 | sen u ≥ 1/2 ⇒ π/6 ≤ u ≤ 5π/6",
-     "porque": "Com t de 0 a 8, o ângulo anda de −π/6 a 2π − π/6, uma volta só. Nela, o seno é pelo menos 1/2 apenas entre π/6 e 5π/6.",
+     "conta": "u(0) = −π/6 | u(8) = 8π/4 − π/6 = 11π/6",
+     "porque": "Com t de 0 a 8, o ângulo anda de −π/6 a 11π/6, uma volta só. Nela, sen(π/6) = sen(5π/6) = 1/2, e o seno é pelo menos 1/2 só entre π/6 e 5π/6.",
      "tipo": "localizar"
     },
     {
      "faz": "Converta o começo em tempo",
      "conta": "πt/4 − π/6 = π/6 → πt/4 = π/3 → t = 4/3",
-     "porque": "O −π/6 passa somando e o π/4 que multiplica t passa dividindo: (π/3)·(4/π) = 4/3.",
+     "porque": "O −π/6 passa somando e o π/4 que multiplica t passa dividindo: (π/3) × (4/π) = 4/3.",
      "tipo": "calcular"
     },
     {
@@ -418,20 +417,20 @@
     },
     {
      "faz": "Meça a duração",
-     "conta": "4 − 4/3 → 12/3 − 4/3 = 8/3 s → alternativa B",
-     "porque": "O volume fica em 3,1 L ou mais de t = 4/3 até t = 4; a pergunta é a duração, a diferença entre os dois instantes.",
+     "conta": "4 − 4/3 → 12/3 − 4/3 = 8/3 s",
+     "porque": "O volume fica em 3,1 L ou mais de t = 4/3 até t = 4; a duração é a diferença: 8/3 s, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 8/3 s",
-   "checagem": "Pelo ângulo: a faixa π/6 a 5π/6 mede 2π/3, e cada segundo avança π/4 no ângulo; (2π/3)/(π/4) = 8/3 s. Nas pontas, V(4/3) = V(4) = 2,5 + 1,2·0,5 = 3,1 L. Fecha.",
+   "checagem": "Pelo ângulo: a faixa π/6 a 5π/6 mede 2π/3, e cada segundo avança π/4 no ângulo; (2π/3)/(π/4) = 8/3 s. Nas pontas, V(4/3) = V(4) = 2,5 + 1,2 × 0,5 = 3,1 L. Fecha.",
    "erradas": {
     "A": "4/3 s sai de responder o instante em que o volume chega a 3,1 L (t = 4/3), e não quanto tempo ele fica acima.",
     "C": "4 s sai de responder o instante em que o volume volta a 3,1 L (t = 4), e não a duração 4 − 4/3.",
     "D": "16/3 s sai de medir o tempo abaixo de 3,1 L: 8 − 8/3 = 16/3, o complemento da duração pedida."
    },
-   "armadilha": "Responder um dos instantes (4/3 s ou 4 s) em vez da duração entre eles.",
-   "alerta": "",
+   "armadilha": "Responder o instante em que o volume volta a 3,1 L, t = 4, e marcar 4 s, alternativa C: a duração é 4 − 4/3 = 8/3 s.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial (só o preliminar, que dá B); dois especialistas resolveram de forma independente e chegaram a B.",
    "essencial": {
     "pede": "Quanto tempo, entre 0 e 8 s, o volume fica em pelo menos 3,1 L.",
     "chave": "sen u ≥ 1/2 para u entre π/6 e 5π/6, ou seja, t de 4/3 a 4: duração 8/3 s.",
@@ -446,31 +445,23 @@
   ],
   "quadro": [
    {
-    "linha": "2,5 + 1,2·sen u ≥ 3,1",
-    "nota": "condição pedida"
-   },
-   {
-    "linha": "1,2·sen u ≥ 0,6",
-    "nota": "2,5 passa subtraindo"
-   },
-   {
     "linha": "sen u ≥ 1/2",
-    "nota": "divide por 1,2"
+    "nota": "isola o seno"
    },
    {
-    "linha": "π/6 ≤ u ≤ 5π/6",
-    "nota": "faixa na volta de −π/6 a 11π/6"
+    "linha": "u(8) = 8π/4 − π/6 = 11π/6",
+    "nota": "uma volta só"
    },
    {
-    "linha": "πt/4 = π/3 → t = 4/3",
+    "linha": "πt/4 − π/6 = π/6 → πt/4 = π/3 → t = 4/3",
     "nota": "começo (u = π/6)"
    },
    {
-    "linha": "πt/4 = π → t = 4",
+    "linha": "πt/4 − π/6 = 5π/6 → πt/4 = π → t = 4",
     "nota": "fim (u = 5π/6)"
    },
    {
-    "linha": "4 − 4/3 = 8/3 s",
+    "linha": "12/3 − 4/3 = 8/3 s",
     "nota": "duração"
    }
   ],
@@ -492,7 +483,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2ea56ca5": {
   "n": "40",
@@ -504,9 +498,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Todas as senhas válidas têm a mesma chance, então a probabilidade é favoráveis ÷ possíveis. Conte as possíveis posição por posição, com a restrição de que os dois algarismos do meio são diferentes. Nas favoráveis, a 1ª e a 4ª posições ficam presas (A e #), e o miolo continua livre do mesmo jeito.",
+    "texto": "Todas as senhas válidas têm a mesma chance, então a probabilidade é o número de senhas favoráveis dividido pelo de possíveis. Conte as possíveis posição por posição, com a restrição de que os dois algarismos do meio são diferentes. Nas favoráveis, a 1ª e a 4ª posições ficam presas (A e #), e o miolo continua livre do mesmo jeito.",
     "formulas": [
-     "probabilidade = casos favoráveis ÷ casos possíveis",
+     "probabilidade = casos favoráveis/casos possíveis",
      "princípio multiplicativo: escolhas de cada posição se multiplicam"
     ],
     "simbolos": [
@@ -524,27 +518,21 @@
    "passos": [
     {
      "faz": "Conte as senhas possíveis",
-     "conta": "vogal: 5 | 2º: 10 | 3º: 9 | símbolo: 4 → 5 × 10 × 9 × 4 = 1800",
-     "porque": "O 3º caractere não pode repetir o 2º, então sobram 9 algarismos para ele. As quatro escolhas são independentes e se multiplicam.",
+     "conta": "5 × 10 × 9 × 4 = 1800",
+     "porque": "São 5 vogais, 10 algarismos no 2º caractere, 9 no 3º (não pode repetir o 2º) e 4 símbolos. Cada escolha combina com todas as outras, então se multiplicam.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as senhas favoráveis",
-     "conta": "A: 1 | 2º: 10 | 3º: 9 | #: 1 → 1 × 10 × 9 × 1 = 90",
-     "porque": "Começar com A e terminar com # deixa uma só opção nas pontas; o miolo continua com 10 × 9 opções.",
+     "conta": "1 × 10 × 9 × 1 = 90",
+     "porque": "Começar com A e terminar com # deixa uma só opção em cada ponta; o meio continua com 10 × 9 opções.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida favoráveis por possíveis",
      "conta": "90/1800 → 1/20",
-     "porque": "Cancelando o 90 de cima com o de baixo (1800 = 90 × 20), sobra 1 em 20.",
+     "porque": "Como todas as senhas têm a mesma chance, a probabilidade é a fração favoráveis/possíveis. Dividindo em cima e embaixo por 90 (1800 = 90 × 20), sobra 1/20, alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "1/20 → alternativa A",
-     "porque": "A fração pedida é 1/20, a alternativa A.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1/20",
@@ -554,7 +542,7 @@
     "C": "1/12 não confere: 1/12 × 1800 = 150 senhas favoráveis, mas fixando A e # sobram só 10 × 9 = 90.",
     "D": "1/5 sai de olhar só a letra inicial: a chance de começar com A é 1/5, mas falta exigir também o # no fim (× 1/4)."
    },
-   "armadilha": "A restrição dos algarismos distintos assusta, mas aparece igual em cima e embaixo e se cancela; o que decide são só as pontas.",
+   "armadilha": "Exigir só a letra A e esquecer o # no fim dá 1/5, a alternativa D; as duas condições valem juntas: 1/5 × 1/4 = 1/20.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de a senha começar com A e terminar com #.",
@@ -579,7 +567,7 @@
    },
    {
     "linha": "90/1800 = 1/20",
-    "nota": "favoráveis ÷ possíveis, simplificando por 90"
+    "nota": "favoráveis divididas pelas possíveis, simplificando por 90"
    }
   ],
   "visual": null,
@@ -600,7 +588,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc5b5f0f8": {
   "n": "38",
@@ -614,7 +605,7 @@
    "antes": {
     "texto": "São dez dias, então a mediana é a média do 5º e do 6º termos do rol. A moda é o número de consertos que mais se repete. Calcule as três e ponha em ordem crescente.",
     "formulas": [
-     "M = soma ÷ 10",
+     "M = soma/10",
      "Md (n = 10) = (5º termo + 6º termo)/2",
      "Mo = valor que mais se repete"
     ],
@@ -643,32 +634,32 @@
     },
     {
      "faz": "Ache a moda e a mediana",
-     "conta": "5 aparece 4 vezes → Mo = 5 | Md = (5 + 6)/2 = 5,5",
-     "porque": "O 5 é o valor mais frequente; com dez dados, o meio fica entre o 5º termo (5) e o 6º (6).",
+     "conta": "Mo = 5 | Md = (5 + 6)/2 = 5,5",
+     "porque": "Moda (Mo) é o valor mais frequente: o 5 aparece 4 vezes. Mediana (Md) é o valor do meio da lista em ordem: com dez dados, o meio fica entre o 5º termo (5) e o 6º (6), e a mediana é a média dos dois.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a média",
-     "conta": "4 + 6 + 5 + 8 + 5 + 7 + 5 + 9 + 6 + 5 = 60 → 60/10 = 6",
-     "porque": "A média reparte o total de consertos pelos dez dias.",
+     "conta": "4 + 6 + 5 + 8 + 5 + 7 + 5 + 9 + 6 + 5 = 60 | 60/10 = 6",
+     "porque": "A média aritmética (M) reparte o total de consertos pelos dez dias: soma dividida por 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Ordene as três medidas",
-     "conta": "Mo = 5 < Md = 5,5 < M = 6 → alternativa A",
-     "porque": "A ordem crescente das três medidas é exatamente a da alternativa A.",
+     "conta": "Mo = 5 < Md = 5,5 < M = 6",
+     "porque": "A ordem crescente das três medidas, Mo < Md < M, é a da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — Mo < Md < M (5 < 5,5 < 6)",
    "checagem": "Pelos desvios em relação a 6: −2, −1, −1, −1, −1, 0, 0, +1, +2, +3 somam 0, então a média é mesmo 6. Os valores altos (8 e 9) puxam a média acima da mediana, como se espera numa distribuição com cauda para a direita.",
    "erradas": {
-    "B": "B põe M antes de Md, mas M = 6 é maior que Md = 5,5.",
-    "C": "C inverte tudo: diz M < Md < Mo, mas 6 > 5,5 > 5.",
-    "D": "D não confere: Md = 5,5 é maior que Mo = 5."
+    "B": "A ordem Mo < M < Md exige mediana maior que a média. Mas Md = (5 + 6)/2 = 5,5 e M = 60/10 = 6: a mediana fica abaixo da média.",
+    "C": "Vem de montar a ordem do maior para o menor (M = 6, Md = 5,5, Mo = 5) e copiar com o sinal de menor: M < Md < Mo. Em ordem crescente, 5 < 5,5 < 6, ou seja, Mo < Md < M.",
+    "D": "A ordem Md < Mo < M exige mediana menor que a moda. Mas Md = (5 + 6)/2 = 5,5 e Mo = 5: a mediana fica acima da moda."
    },
-   "armadilha": "Com dez dados a mediana é a média do 5º e do 6º termos (5 e 6), não só o 5º.",
-   "alerta": "",
+   "armadilha": "Montar a ordem do maior para o menor (M, Md, Mo) e marcar a alternativa C, M < Md < Mo, que usa o sinal de menor: a ordem certa é 5 < 5,5 < 6, ou seja, Mo < Md < M.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa A, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "A ordem entre média, moda e mediana dos consertos diários.",
     "chave": "Mo = 5, Md = (5 + 6)/2 = 5,5 e M = 60/10 = 6.",
@@ -683,19 +674,19 @@
   ],
   "quadro": [
    {
-    "linha": "4, 5, 5, 5, 5, 6, 6, 7, 8, 9",
+    "linha": "4, 6, 5, 8, 5, 7, 5, 9, 6, 5 → 4, 5, 5, 5, 5, 6, 6, 7, 8, 9",
     "nota": "rol"
    },
    {
-    "linha": "Mo = 5 ; Md = (5 + 6)/2 = 5,5",
+    "linha": "Mo = 5 | Md = (5 + 6)/2 = 5,5",
     "nota": "moda e mediana"
    },
    {
-    "linha": "60/10 = 6",
+    "linha": "4 + 6 + 5 + 8 + 5 + 7 + 5 + 9 + 6 + 5 = 60 | 60/10 = 6",
     "nota": "média"
    },
    {
-    "linha": "5 < 5,5 < 6 → Mo < Md < M",
+    "linha": "Mo = 5 < Md = 5,5 < M = 6",
     "nota": "ordem crescente"
    }
   ],
@@ -717,6 +708,9 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

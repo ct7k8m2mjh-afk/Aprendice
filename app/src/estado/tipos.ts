@@ -1,6 +1,7 @@
 import type { Letra, MateriaId } from '../dados/tipos';
 import type { FiltroRegiao, RegiaoId } from '../logica/regiao';
 import type { ProgressoGeral } from '../logica/revisaoGeral';
+import type { ProgressoLivro } from '../logica/revisaoLivro';
 
 /** Mesmo formato do protótipo (S.q[id].tent), para a migração não perder nada. */
 export interface Tentativa {
@@ -73,6 +74,10 @@ export interface EstadoMateria {
    *  prefixos FK e SK separam Filosofia e Sociologia). Lido, marcado para rever e o momento da mudança. A migração v8
    *  cria vazio; estados antigos não têm. */
   geral?: ProgressoGeral;
+  /** revisão em livro (13/12/2026; logica/revisaoLivro.ts): por tópico com lição, as paradas entendidas ou marcadas para
+   *  voltar depois, onde o aluno parou e as respostas do Confira; e o último tópico aberto. Campo novo e OPCIONAL:
+   *  estados antigos não têm, a versão do estado não muda e nada do que existia muda de formato. */
+  livro?: ProgressoLivro;
 }
 
 export interface Perfil {

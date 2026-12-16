@@ -28,7 +28,7 @@ describe('planoDoConteudo', () => {
     const p = planoDoConteudo('bio', banco, ['B01.2', 'B01.1'], 10, nomes, { rnd: semente(2) });
     expect(p.itens).toHaveLength(10);
     expect(p.itens.filter((x) => x.id.startsWith('b'))).toHaveLength(3);
-    expect(p.sid).toBe('conteudo:bio:B01.1,B01.2');
+    expect(p.sid).toBe('conteudo:bio:B01.1,B01.2:10');
   });
   it('ordena do nível mais fácil ao mais difícil', () => {
     const p = planoDoConteudo('bio', banco, ['B01.1'], 10, nomes, { rnd: semente(3) });

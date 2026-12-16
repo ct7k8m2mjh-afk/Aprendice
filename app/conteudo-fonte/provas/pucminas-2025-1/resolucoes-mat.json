@@ -228,8 +228,8 @@
    "passos": [
     {
      "faz": "Ache C em t = 0",
-     "conta": "36 = 32 + C · B⁰ → C = 36 − 32 = 4",
-     "porque": "B⁰ = 1, e o 32 troca de lado e de sinal.",
+     "conta": "36 = 32 + C × B⁰ → C = 36 − 32 = 4",
+     "porque": "O t conta os minutos a partir das 12 horas, então às 12 h t = 0. B⁰ = 1 (todo número diferente de zero elevado a 0 dá 1), e o 32 troca de lado e de sinal.",
      "tipo": "calcular"
     },
     {
@@ -240,14 +240,14 @@
     },
     {
      "faz": "Iguale a 33 ºC",
-     "conta": "33 = 32 + 4 · (1/2)ᵗ → 4 · (1/2)ᵗ = 1 → (1/2)ᵗ = 1/4",
+     "conta": "33 = 32 + 4 × (1/2)ᵗ → 4 × (1/2)ᵗ = 1 → (1/2)ᵗ = 1/4",
      "porque": "O 32 passa subtraindo e o 4 passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva e volte ao relógio",
-     "conta": "(1/2)ᵗ = (1/2)² → t = 2 min → 12 h 2 min",
-     "porque": "Bases iguais, expoentes iguais. O t conta minutos a partir das 12 horas.",
+     "conta": "(1/2)ᵗ = (1/2)² → t = 2 | 12 h + 2 min = 12 h 2 min",
+     "porque": "1/4 = (1/2)², porque 2 × 2 = 4. Bases iguais, expoentes iguais: t = 2 minutos depois das 12 horas, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -255,10 +255,10 @@
    "checagem": "A diferença para a sala cai pela metade a cada minuto: 4 ºC (12h00) → 2 ºC (12h01) → 1 ºC (12h02). Diferença de 1 ºC é 33 ºC. Fecha.",
    "erradas": {
     "A": "12 h 1 min 30 s sai de supor queda linear de 2 ºC por minuto: 36 − 2t = 33 dá t = 1,5 min. No modelo, quem cai pela metade a cada minuto é a diferença para a sala.",
-    "B": "12 h 2 min 30 s não confere: em t = 2,5 a diferença seria 4 · (1/2)^2,5 ≈ 0,71 ºC, ou 32,71 ºC.",
-    "D": "12 h 3 min não confere: em t = 3 a diferença é 4 · (1/2)³ = 0,5 ºC, ou 32,5 ºC."
+    "B": "12 h 2 min 30 s não confere: em t = 2,5 a diferença para a sala é 4 × (1/2)^2,5 ≈ 0,71 ºC, ou 32,71 ºC. O engano mais perto é achar que a queda de 34 ºC para 33 ºC demora mais; no modelo, cada minuto corta a diferença pela metade: 2 ºC vira 1 ºC em um minuto.",
+    "D": "12 h 3 min sai de contar as três leituras da diferença, 4 ºC, 2 ºC e 1 ºC, como se fossem 3 minutos. A primeira é às 12 h (t = 0), então 1 ºC (33 ºC) chega em t = 2; em t = 3 a diferença já é 4 × (1/2)³ = 0,5 ºC, ou 32,5 ºC."
    },
-   "armadilha": "Pensar que a temperatura cai sempre 2 ºC por minuto: quem cai pela metade é a diferença em relação à sala.",
+   "armadilha": "Pensar que a temperatura cai sempre 2 ºC por minuto: 36 − 2t = 33 dá t = 1,5 min, alternativa A. Quem cai pela metade a cada minuto é a diferença para a sala.",
    "alerta": "",
    "essencial": {
     "pede": "O horário em que o corpo chega a 33 ºC.",
@@ -274,7 +274,7 @@
   ],
   "quadro": [
    {
-    "linha": "36 = 32 + C",
+    "linha": "36 = 32 + C × B⁰",
     "nota": "t = 0"
    },
    {
@@ -282,7 +282,7 @@
     "nota": "o 32 troca de lado"
    },
    {
-    "linha": "34 = 32 + 4B → 4B = 2",
+    "linha": "4B = 2",
     "nota": "t = 1"
    },
    {
@@ -290,20 +290,16 @@
     "nota": "o 4 vai dividindo"
    },
    {
-    "linha": "33 = 32 + 4 · (1/2)ᵗ",
+    "linha": "33 = 32 + 4 × (1/2)ᵗ",
     "nota": "33 ºC"
-   },
-   {
-    "linha": "4 · (1/2)ᵗ = 33 − 32",
-    "nota": "o 32 troca de lado"
    },
    {
     "linha": "(1/2)ᵗ = 1/4",
     "nota": "o 4 vai dividindo"
    },
    {
-    "linha": "t = 2",
-    "nota": "minutos: 12 h 2 min"
+    "linha": "12 h + 2 min = 12 h 2 min",
+    "nota": "t = 2 minutos depois das 12 h"
    }
   ],
   "visual": null,
@@ -316,7 +312,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3ed98f2e": {
   "n": "42",

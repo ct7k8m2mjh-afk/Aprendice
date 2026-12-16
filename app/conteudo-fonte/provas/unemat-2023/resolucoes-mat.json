@@ -461,7 +461,7 @@
     {
      "faz": "Some as áreas das colunas",
      "conta": "1/2 × 1/4 × (1 + 2 + … + 15) = 1/8 × 120 = 15 m²",
-     "porque": "A largura e o passo de altura são comuns e saem da soma; 1 + 2 + … + 15 = (15 × 16)/2 = 120.",
+     "porque": "A largura 1/2 e o passo de altura 1/4 são comuns às 15 colunas e saem da soma. 1 + 2 + … + 15 é uma PA (cada termo é o anterior mais 1): soma = (primeiro + último) × número de termos/2 = (1 + 15) × 15/2 = 120.",
      "tipo": "calcular"
     },
     {
@@ -472,8 +472,8 @@
     },
     {
      "faz": "Ligue o volume à alternativa",
-     "conta": "750 m³ → A",
-     "porque": "É o volume de todo o concreto.",
+     "conta": "",
+     "porque": "O volume de todo o concreto é 750 m³, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -485,7 +485,7 @@
     "D": "50/8 m³ sai de calcular só a primeira coluna: 1/2 × 1/4 × 50 = 50/8.",
     "E": "11.250 m³ sai de contar o bloco em degraus sem as medidas: 15 × 15 × 50 = 11 250; esquece a largura de 1/2 m e a altura de 1/4 m."
    },
-   "armadilha": "O concreto não é um bloco retangular: cada coluna tem uma altura, e o volume é a soma de uma PA de colunas.",
+   "armadilha": "Tomar o bloco retangular inteiro, (15/2) × (15/4) × 50 = 11 250/8 m³, alternativa B, sem descontar os vãos dos degraus: cada coluna tem uma altura, e a área do perfil é a soma de uma PA de colunas.",
    "alerta": "",
    "essencial": {
     "pede": "O volume de concreto da arquibancada de 15 degraus e 50 m de comprimento.",
@@ -501,20 +501,16 @@
   ],
   "quadro": [
    {
-    "linha": "coluna k: 1/2 × k/4",
-    "nota": "área de cada coluna"
+    "linha": "coluna k: largura 1/2 m | altura k/4 m (k = 1 a 15)",
+    "nota": "perfil visto de lado"
    },
    {
-    "linha": "1 + 2 + … + 15 = 120",
-    "nota": "soma da PA"
+    "linha": "1/2 × 1/4 × (1 + 2 + … + 15) = 1/8 × 120 = 15 m²",
+    "nota": "área do perfil"
    },
    {
-    "linha": "1/8 × 120 = 15",
-    "nota": "área do perfil, em m²"
-   },
-   {
-    "linha": "15 × 50 = 750",
-    "nota": "volume, em m³"
+    "linha": "15 m² × 50 m = 750 m³",
+    "nota": "volume"
    }
   ],
   "visual": null,
@@ -527,7 +523,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P513ad04f": {
   "n": "12",
@@ -555,38 +554,38 @@
    "passos": [
     {
      "faz": "Leia os meses de janeiro a maio",
-     "conta": "jan: A ≈ 17, B ≈ 2 | abr: A ≈ 32, B ≈ 5 | mai: A ≈ 16, B ≈ 15",
-     "porque": "De janeiro a maio o círculo fica acima do triângulo; em maio as linhas quase se tocam, mas A ainda está acima.",
+     "conta": "jan: 17 > 2 | fev: 21 > −1 | mar: 28 > −2 | abr: 32 > 5 | mai: 16 > 15",
+     "porque": "Em cada mês, o primeiro número é o Fundo A (círculo) e o segundo, o Fundo B (triângulo). De janeiro a maio o Fundo A fica acima; em maio as linhas quase se tocam, mas o Fundo A ainda está acima.",
      "tipo": "localizar"
     },
     {
      "faz": "Leia os meses de junho a setembro",
-     "conta": "jun: A ≈ 9, B ≈ 21 | jul: A ≈ 12, B ≈ 21 | ago: A ≈ 9, B ≈ 33 | set: A ≈ 9, B ≈ 33",
-     "porque": "Nesses quatro meses o triângulo fica bem acima do círculo.",
+     "conta": "jun: 9 < 21 | jul: 12 < 21 | ago: 9 < 33 | set: 9 < 33",
+     "porque": "Primeiro o Fundo A, depois o Fundo B: nesses quatro meses o triângulo (Fundo B) fica bem acima do círculo (Fundo A).",
      "tipo": "localizar"
     },
     {
      "faz": "Leia outubro a dezembro",
-     "conta": "out: A ≈ 26, B ≈ 18 | nov: A ≈ 34, B ≈ 24 | dez: A ≈ 35, B ≈ 15",
-     "porque": "Em outubro as linhas se cruzam de volta e A volta a ficar acima até o fim do ano.",
+     "conta": "out: 26 > 18 | nov: 34 > 24 | dez: 35 > 15",
+     "porque": "Em outubro as linhas se cruzam de volta e o Fundo A volta a ficar acima até o fim do ano.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os meses",
-     "conta": "jun, jul, ago, set → 4 meses → alternativa A",
-     "porque": "Só nesses quatro meses o Fundo B rendeu mais que o Fundo A.",
+     "conta": "",
+     "porque": "Só em junho, julho, agosto e setembro o Fundo B rendeu mais que o Fundo A: são 4 meses, a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 4 meses",
    "checagem": "Pelo complemento: A fica acima de B em jan, fev, mar, abr, mai, out, nov e dez, que são 8 meses; 12 − 8 = 4.",
    "erradas": {
-    "B": "8 sai de contar a série trocada: são 8 os meses em que o Fundo A supera o B (jan a mai e out a dez); 12 − 4 = 8.",
-    "C": "7 não confere: nos meses de maio e outubro, os mais próximos dos cruzamentos, A ainda está acima (mai: 16 × 15; out: 26 × 18); B só fica acima de jun a set.",
-    "D": "2 não confere: além de agosto e setembro (B ≈ 33), B também supera A em junho (21 × 9) e julho (21 × 12).",
-    "E": "0 não confere: em junho, por exemplo, B rende cerca de 21% e A cerca de 9%."
+    "B": "Vem de contar a série trocada: o Fundo A supera o Fundo B em 8 meses (janeiro a maio e outubro a dezembro), e 12 − 4 = 8.",
+    "C": "Vem de ver o Fundo B passar à frente em junho e contar até dezembro (7 meses), sem notar que o Fundo A volta à frente em outubro (26 contra 18). O Fundo B só fica acima de junho a setembro: 4 meses.",
+    "D": "Vem de contar só agosto e setembro, onde a distância é grande (Fundo B perto de 33, Fundo A perto de 9). O Fundo B também supera o Fundo A em junho (21 contra 9) e julho (21 contra 12).",
+    "E": "0 não confere: em junho, por exemplo, o Fundo B rende cerca de 21 % e o Fundo A, cerca de 9 %."
    },
-   "armadilha": "Contar os meses em que A supera B (8) em vez dos meses em que B supera A.",
+   "armadilha": "Contar os meses em que o Fundo A supera o Fundo B (8) leva à alternativa B; a pergunta é sobre o Fundo B acima do Fundo A.",
    "alerta": "",
    "essencial": {
     "pede": "Em quantos meses o Fundo B rendeu mais que o Fundo A.",
@@ -602,20 +601,12 @@
   ],
   "quadro": [
    {
-    "linha": "jan–mai: A > B",
-    "nota": "5 meses com A acima"
+    "linha": "mai: 16 > 15",
+    "nota": "Fundo A ainda acima"
    },
    {
-    "linha": "jun–set: B > A",
-    "nota": "4 meses com B acima"
-   },
-   {
-    "linha": "out–dez: A > B",
-    "nota": "3 meses com A acima"
-   },
-   {
-    "linha": "12 − 8 = 4",
-    "nota": "conferência pelo complemento"
+    "linha": "out: 26 > 18",
+    "nota": "Fundo A volta a ficar acima"
    }
   ],
   "visual": null,
@@ -628,7 +619,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pacaaed6d": {
   "n": "15",
@@ -644,7 +638,7 @@
     "texto": "Cada posição da placa é uma escolha independente: 26 opções para cada letra e 10 para cada algarismo, e as opções se multiplicam. O novo formato troca um algarismo por uma letra. A pergunta é quantas placas a MAIS, então é a diferença entre os dois totais, e não o total novo.",
     "formulas": [
      "total = produto das opções de cada posição",
-     "26⁴ · 10³ − 26³ · 10⁴ = 26³ · 10³ · (26 − 10)"
+     "26⁴ × 10³ − 26³ × 10⁴ = 26³ × 10³ × (26 − 10)"
     ],
     "simbolos": [
      [
@@ -657,7 +651,7 @@
      ],
      [
       "26³",
-      "26 · 26 · 26"
+      "26 × 26 × 26"
      ]
     ]
    },
@@ -665,66 +659,60 @@
    "passos": [
     {
      "faz": "Conte o formato novo",
-     "conta": "LLL NLNN → 4 letras e 3 algarismos → 26⁴ · 10³",
-     "porque": "Quatro posições com 26 opções e três com 10; pelo princípio multiplicativo, multiplicam-se.",
+     "conta": "26 × 26 × 26 × 10 × 26 × 10 × 10 = 26⁴ × 10³",
+     "porque": "LLL NLNN: cada L tem 26 opções (as letras do alfabeto) e cada N tem 10 (algarismos de 0 a 9). As posições se preenchem uma depois da outra, então as opções se multiplicam (princípio multiplicativo).",
      "tipo": "calcular"
     },
     {
      "faz": "Conte o formato antigo",
-     "conta": "LLL NNNN → 3 letras e 4 algarismos → 26³ · 10⁴",
-     "porque": "Três posições de letra e quatro de algarismo.",
+     "conta": "26 × 26 × 26 × 10 × 10 × 10 × 10 = 26³ × 10⁴",
+     "porque": "LLL NNNN: três posições de letra e quatro de algarismo.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia pondo o comum em evidência",
-     "conta": "26⁴ · 10³ − 26³ · 10⁴ = 26³ · 10³ · (26 − 10) = 16 · 26³ · 10³",
-     "porque": "Os dois totais têm 26³ · 10³ em comum; o que sobra é 26 no novo e 10 no antigo.",
+     "conta": "26⁴ × 10³ − 26³ × 10⁴ = 26³ × 10³ × (26 − 10) = 16 × 26³ × 10³",
+     "porque": "Os dois totais têm 26³ × 10³ em comum; o que sobra é 26 no novo e 10 no antigo. É a quantidade de placas a mais pedida: alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "16 · 26³ · 10³ placas a mais → alternativa D",
-     "porque": "O enunciado pede a quantidade a mais, que é exatamente a diferença.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 16 × 26³ × 10³ placas",
-   "checagem": "Em números: 26⁴ · 10³ = 456 976 000 e 26³ · 10⁴ = 175 760 000; a diferença é 281 216 000, e 16 · 17 576 · 1 000 = 281 216 000. Fecha.",
+   "checagem": "Em números: 26⁴ × 10³ = 456 976 000 e 26³ × 10⁴ = 175 760 000; a diferença é 281 216 000, e 16 × 17 576 × 1 000 = 281 216 000. Fecha.",
    "erradas": {
-    "A": "16 · 10³ sai de subtrair e perder o fator comum 26³: sobrou só (26 − 10) · 10³.",
-    "B": "26³ · 10⁴ é o total do formato ANTIGO, não a quantidade a mais.",
-    "C": "10 · 26³ · 10³ é o mesmo número que 26³ · 10⁴, o total do formato antigo, escrito de outro jeito.",
-    "E": "26⁴ · 10³ é o total do formato NOVO; faltou subtrair as placas do formato antigo."
+    "A": "16 × 10³ sai de subtrair e perder o fator comum 26³: sobrou só (26 − 10) × 10³.",
+    "B": "26³ × 10⁴ é o total do formato ANTIGO, não a quantidade a mais.",
+    "C": "10 × 26³ × 10³ é o mesmo número que 26³ × 10⁴, o total do formato antigo, escrito de outro jeito.",
+    "E": "26⁴ × 10³ é o total do formato NOVO; faltou subtrair as placas do formato antigo."
    },
-   "armadilha": "Responder o total do formato novo em vez da diferença pedida (placas a mais).",
+   "armadilha": "Responder o total do formato novo (26⁴ × 10³, a alternativa E) em vez da diferença pedida: o enunciado quer quantas placas a mais o novo formato dá.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas placas a mais o formato LLL NLNN permite em relação ao LLL NNNN.",
-    "chave": "26⁴ · 10³ − 26³ · 10⁴ = 26³ · 10³ · (26 − 10) = 16 · 26³ · 10³.",
+    "chave": "26⁴ × 10³ − 26³ × 10⁴ = 26³ × 10³ × (26 − 10) = 16 × 26³ × 10³.",
     "cuidado": "A pergunta é a diferença; ponha o fator comum em evidência para não perder o 26³."
    }
   },
   "caminhos": [
    {
     "nome": "por algarismo trocado",
-    "ideia": "Só a 5.ª posição muda (10 opções viram 26): as outras dão 26³ · 10³ e ganham-se 26 − 10 = 16 opções nela."
+    "ideia": "Só a 5.ª posição muda (10 opções viram 26): as outras dão 26³ × 10³ e ganham-se 26 − 10 = 16 opções nela."
    }
   ],
   "quadro": [
    {
-    "linha": "novo: 26⁴ · 10³",
-    "nota": "4 letras, 3 algarismos"
+    "linha": "26 × 26 × 26 × 10 × 26 × 10 × 10 = 26⁴ × 10³",
+    "nota": "novo: 4 letras, 3 algarismos"
    },
    {
-    "linha": "antigo: 26³ · 10⁴",
-    "nota": "3 letras, 4 algarismos"
+    "linha": "26 × 26 × 26 × 10 × 10 × 10 × 10 = 26³ × 10⁴",
+    "nota": "antigo: 3 letras, 4 algarismos"
    },
    {
-    "linha": "26⁴ · 10³ − 26³ · 10⁴ = 26³ · 10³ · (26 − 10)",
+    "linha": "26⁴ × 10³ − 26³ × 10⁴ = 26³ × 10³ × (26 − 10)",
     "nota": "fator comum em evidência"
    },
    {
-    "linha": "= 16 · 26³ · 10³",
+    "linha": "= 16 × 26³ × 10³",
     "nota": "26 − 10 = 16"
    }
   ],
@@ -738,6 +726,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -106,9 +106,9 @@
    "antes": {
     "texto": "Três números estão em PG quando o do meio ao quadrado é igual ao produto dos outros dois. Aplicando isso a A1, A2 e A3, sai uma relação entre h e r. Depois, crescente quer dizer razão maior que 1; e a razão, com essa relação, depende só do raio.",
     "formulas": [
-     "A1 = πr² ; A2 = 2πrh ; A3 = πr²h",
+     "A1 = πr² | A2 = 2πrh | A3 = πr²h",
      "PG: A2² = A1 × A3",
-     "razão q = A2/A1 ; crescente: q > 1"
+     "razão q = A2/A1 | crescente: q > 1"
     ],
     "simbolos": [
      [
@@ -134,7 +134,7 @@
     {
      "faz": "Aplique a condição da PG",
      "conta": "A2² = A1 × A3 → (2πrh)² = πr² × πr²h",
-     "porque": "Em PG, o termo do meio ao quadrado é o produto dos vizinhos.",
+     "porque": "Em PG (progressão geométrica: cada termo é o anterior vezes a mesma razão), o termo do meio ao quadrado é o produto dos vizinhos. Área da base A1 = πr² (círculo), área lateral A2 = 2πrh (retângulo de lados 2πr, a volta da base, e h), volume A3 = πr²h.",
      "tipo": "calcular"
     },
     {
@@ -157,8 +157,8 @@
     },
     {
      "faz": "Escolha o intervalo",
-     "conta": "r > 2 → só (2, 5/2) serve → alternativa E",
-     "porque": "Os outros intervalos têm todos os valores abaixo de 2, o que daria PG decrescente.",
+     "conta": "",
+     "porque": "r > 2 só acontece no intervalo (2, 5/2), o da alternativa E. Os outros intervalos, (1, 5/4), (5/4, 3/2), (3/2, 7/4) e (7/4, 2), têm todos os valores abaixo de 2, o que daria razão menor que 1 e PG decrescente.",
      "tipo": "concluir"
     }
    ],
@@ -174,7 +174,7 @@
    "alerta": "",
    "essencial": {
     "pede": "Um intervalo possível para o raio quando área da base, área lateral e volume formam PG crescente.",
-    "chave": "A2² = A1·A3 dá h = r²/4; a razão vira r/2, e crescente exige r > 2.",
+    "chave": "A2² = A1 × A3 dá h = r²/4. A razão vira r/2, e crescente exige r > 2.",
     "cuidado": "Use o crescente: razão maior que 1."
    }
   },
@@ -216,7 +216,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8cd77c57": {
   "n": "38",
@@ -256,9 +259,9 @@
    "pista": "Isole Y na segunda equação e veja o que sobra para decidir o número de soluções.",
    "passos": [
     {
-     "faz": "Isole Y na 2ª equação",
+     "faz": "Isole Y na 2.ª equação",
      "conta": "DX + Y = C → Y = C − DX",
-     "porque": "Para cada X, existe um único Y. A segunda equação nunca trava o sistema.",
+     "porque": "X e Y são matrizes quadradas n × n de números reais (é o que diz Mn(R)). Para cada X existe um único Y: a 2.ª equação nunca trava o sistema.",
      "tipo": "calcular"
     },
     {
@@ -268,33 +271,32 @@
      "tipo": "localizar"
     },
     {
-     "faz": "Teste I com A = B = 0",
-     "conta": "0·X = 0 → qualquer X serve",
-     "porque": "det A = 0 e o sistema tem infinitas soluções: possível, não impossível. Também det D = 0 não muda nada. I é falsa.",
+     "faz": "Teste a afirmação I com A = B = 0",
+     "conta": "0 × X = 0",
+     "porque": "0 é a matriz nula (todos os elementos zero). Como 0 × X = 0 para qualquer X, toda matriz X serve: infinitas soluções, embora det A = 0 (det é o determinante). E det D = 0 também não atrapalha, porque Y = C − DX sai sempre. A afirmação I é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste II e III",
-     "conta": "A = B = 0: infinitas | A = I, D = 0: única",
-     "porque": "Em II, A = B = 0 tem infinitas soluções. Em III, A = I e D = 0 dão solução única X = B, Y = C, mesmo com D não inversível.",
+     "faz": "Teste as afirmações II e III",
+     "conta": "Iₙ × X = B → X = B | Y = C − 0 × B → Y = C",
+     "porque": "Em II: A = B = 0 cumpre A = B e, pelo passo anterior, tem infinitas soluções; II é falsa. Em III: tome A = Iₙ, a matriz identidade (1 na diagonal e 0 fora dela, que faz Iₙ × X = X), e D = 0. A única solução é X = B, Y = C, embora D = 0 não seja inversível (inversível é a matriz que tem inversa, ou seja, determinante diferente de zero). III é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "I falsa | II falsa | III falsa → nenhuma",
-     "porque": "Nenhuma das três resiste a um contraexemplo.",
+     "porque": "Nenhuma das três afirmações resiste a um caso que a desmente: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — nenhuma das afirmações é verdadeira.",
    "checagem": "Pense por blocos: a matriz do sistema em (X, Y) é [A 0; D I], cujo determinante é det A · det I = det A. Solução única ⇔ det A ≠ 0, sem nenhuma exigência sobre D.",
    "erradas": {
-    "A": "A não confere: com A = B = 0 temos det A = 0 e o sistema tem infinitas soluções; e det D = 0 nunca impede achar Y = C − DX.",
-    "B": "B não confere: com A = B = 0, a hipótese A = B vale e o sistema tem infinitas soluções, não uma só.",
-    "C": "C não confere: A = I e D = 0 dão solução única (X = B, Y = C) sem D ser inversível.",
-    "D": "D não confere: II e III caem com os contraexemplos A = B = 0 e D = 0, respectivamente."
+    "A": "Achar que determinante zero sempre deixa o sistema sem solução. Com as matrizes A = B = 0 (matriz nula), det A = 0 e a 1.ª equação vira 0 × X = 0: qualquer X serve, infinitas soluções. E det D = 0 não atrapalha, porque Y = C − DX existe para qualquer X. A afirmação I é falsa.",
+    "B": "Pensar que A = B obriga X = Iₙ (matriz identidade) como solução única. X = Iₙ resolve AX = A, mas com as matrizes A = B = 0 qualquer X resolve 0 × X = 0: infinitas soluções. A afirmação II é falsa.",
+    "C": "Achar que D também precisa ser inversível para a solução ser única. Mas Y = C − DX sai direto para cada X, sem dividir por D: com A = Iₙ (matriz identidade) e D = 0, a única solução é X = B e Y = C. A afirmação III é falsa.",
+    "D": "Juntar os dois enganos: a afirmação II cai com as matrizes A = B = 0 (infinitas soluções), e a afirmação III cai com A = Iₙ e D = 0 (solução única sem D inversível)."
    },
-   "armadilha": "Achar que D precisa ser inversível: Y aparece sozinho na 2ª equação, então D não decide nada.",
+   "armadilha": "Achar que D precisa ser inversível e marcar a alternativa C (apenas III): Y aparece sozinho na 2.ª equação, Y = C − DX, então D não decide nada.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre o sistema AX = B, DX + Y = C são verdadeiras.",
@@ -314,16 +316,16 @@
     "nota": "Y sempre determinado"
    },
    {
-    "linha": "sistema ⇔ AX = B",
+    "linha": "nº de soluções (X, Y) = nº de soluções de AX = B",
     "nota": "só A e B decidem"
    },
    {
-    "linha": "A = B = 0 → 0·X = 0",
-    "nota": "infinitas soluções: I e II caem"
+    "linha": "0 × X = 0",
+    "nota": "infinitas soluções: afirmações I e II caem"
    },
    {
-    "linha": "A = I, D = 0 → X = B, Y = C",
-    "nota": "única sem D inversível: III cai"
+    "linha": "Iₙ × X = B → X = B | Y = C − 0 × B → Y = C",
+    "nota": "única sem D inversível: afirmação III cai"
    }
   ],
   "visual": null,
@@ -336,7 +338,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Peccab88e": {
   "n": "48",
@@ -353,7 +358,7 @@
     "formulas": [
      "elipse: (x − x₀)²/a² + (y − y₀)²/b² = 1",
      "c² = a² − b² e e = c/a",
-     "círculo: (x − a)² + (y − b)² = R²"
+     "círculo: (x − x₀)² + (y − y₀)² = R²"
     ],
     "simbolos": [
      [
@@ -378,31 +383,31 @@
    "passos": [
     {
      "faz": "Ponha a elipse na forma canônica",
-     "conta": "λ(x − 2)² + (λ + 4)(y − 5)² = λ(λ + 4) → (x − 2)²/(λ + 4) + (y − 5)²/λ = 1",
-     "porque": "Completando quadrados, os 25(λ + 4) se cancelam e sobra λ² + 4λ do lado direito. Para ser elipse real, λ > 0. Centro (2, 5), a² = λ + 4 (horizontal) e b² = λ (vertical).",
+     "conta": "λ(x² − 4x) + (λ + 4)(y² − 10y) + 25(λ + 4) − λ² = 0 → λ(x − 2)² − 4λ + (λ + 4)(y − 5)² − 25(λ + 4) + 25(λ + 4) − λ² = 0 → λ(x − 2)² + (λ + 4)(y − 5)² = λ(λ + 4) → (x − 2)²/(λ + 4) + (y − 5)²/λ = 1",
+     "porque": "Agrupe x com λ e y com (λ + 4) e complete quadrados (metade do coeficiente, ao quadrado): como (x − 2)² = x² − 4x + 4, x² − 4x = (x − 2)² − 4; do mesmo jeito, y² − 10y = (y − 5)² − 25. Multiplicado por (λ + 4), esse −25 vira −25(λ + 4) e cancela o +25(λ + 4) da equação; o que sobra solto, −4λ − λ², passa para a direita como λ² + 4λ = λ(λ + 4). Dividindo por λ(λ + 4) sai a forma da elipse, que só é elipse com os dois denominadores positivos (um negativo dá hipérbole; os dois negativos, λ < −4, deixam a soma sempre ≤ 0, sem pontos): λ > 0. Centro (2, 5); semieixos (do centro até a borda): a = √(λ + 4) na horizontal, o maior, porque λ + 4 > λ para todo λ, e b = √λ na vertical.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva a excentricidade",
      "conta": "c² = (λ + 4) − λ = 4 → e² = 4/(λ + 4)",
-     "porque": "Como c = 2 fixo, a excentricidade é maior quanto menor for λ.",
+     "porque": "Na elipse, c é a distância do centro a cada foco: na ponta do eixo menor a distância a cada foco é a, e o triângulo retângulo de catetos b e c dá c² = a² − b². A excentricidade é e = c/a (mede o achatamento), logo e² = c²/a² = 4/(λ + 4). Como c = 2 fixo, e é maior quanto menor for λ.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache centro e raio do círculo",
-     "conta": "(x − 2)² + (y − 6)² = 4 + 36 − 36 = 4",
-     "porque": "Centro (2, 6) e raio 2: o círculo vai de y = 4 a y = 8 na vertical x = 2.",
+     "conta": "x² − 4x + y² − 12y + 36 = 0 → (x − 2)² − 4 + (y − 6)² − 36 + 36 = 0 → (x − 2)² + (y − 6)² = 4",
+     "porque": "Completando quadrados como no passo 1: x² − 4x = (x − 2)² − 4 e y² − 12y = (y − 6)² − 36. Centro (2, 6) e raio 2: o círculo vai de y = 4 a y = 8 na vertical x = 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Imponha o topo do círculo dentro da elipse",
      "conta": "5 + √λ ≥ 8 → √λ ≥ 3 → λ ≥ 9",
-     "porque": "O topo do círculo, (2, 8), está a 3 do centro da elipse; o semieixo vertical √λ precisa alcançar isso. Com λ = 9, a elipse (x − 2)²/13 + (y − 5)²/9 = 1 toca o círculo só em (2, 8) e o contém.",
+     "porque": "O topo da elipse fica em y = 5 + √λ (centro mais o semieixo vertical). O centro do círculo está 1 acima do da elipse, então o ponto que chega mais perto da borda é o topo do círculo, (2, 8), a 3 do centro da elipse: √λ precisa alcançar 3. Embaixo o círculo para em y = 4, a só 1 do centro da elipse; dos lados também sobra folga: na altura y = 6 do centro do círculo, a elipse com λ = 9 tem meia largura √(104/9) ≈ 3,4, mais que o raio 2. Com λ = 9, a elipse (x − 2)²/13 + (y − 5)²/9 = 1 toca o círculo só em (2, 8) e contém todo o resto.",
      "tipo": "comparar"
     },
     {
      "faz": "Escolha o menor λ",
-     "conta": "λ = 9 → e² = 4/13 (o maior possível)",
+     "conta": "e² = 4/(9 + 4) = 4/13",
      "porque": "λ = 9 é o menor valor permitido, logo dá a excentricidade máxima: alternativa C.",
      "tipo": "concluir"
     }
@@ -410,12 +415,12 @@
    "resposta": "Alternativa C — 9.",
    "checagem": "Ponto a ponto com λ = 9: no círculo, x − 2 = 2cos t e y − 5 = 1 + 2sen t. Substituindo, 4cos²t/13 + (1 + 2sen t)²/9 cresce com sen t em todo o intervalo e vale 1 só em sen t = 1, o ponto (2, 8). Todo o resto do círculo fica dentro da elipse.",
    "erradas": {
-    "A": "λ = 3 não serve: o topo da elipse fica em y = 5 + √3 ≈ 6,73, abaixo do topo do círculo, y = 8; o círculo sai da elipse.",
-    "B": "λ = 5 não serve: o topo da elipse fica em y = 5 + √5 ≈ 7,24 < 8; o círculo não cabe.",
-    "D": "λ = 13 cabe, mas dá e² = 4/17, menor que 4/13; não é a excentricidade máxima.",
-    "E": "λ = 15 cabe, mas dá e² = 4/19, menor que 4/13; quanto maior λ, menor a excentricidade."
+    "A": "Sai de pôr a distância 3 direto em λ, esquecendo que o semieixo vertical é √λ: λ ≥ 3. Com λ = 3 o topo da elipse fica em y = 5 + √3 ≈ 6,73, abaixo do topo do círculo, y = 8; o certo é √λ ≥ 3, λ ≥ 9.",
+    "B": "Sai de exigir a distância 3 no semieixo horizontal: λ + 4 ≥ 9, λ ≥ 5. Mas o topo do círculo está na vertical do centro, e o semieixo vertical é √λ: com λ = 5 o topo da elipse fica em y = 5 + √5 ≈ 7,24 < 8; o círculo não cabe.",
+    "D": "Sai de responder a² = λ + 4 = 9 + 4 = 13 em vez do próprio λ. Com λ = 13 o círculo cabe, mas e² = 4/17, menor que 4/13: não é a excentricidade máxima.",
+    "E": "Sai de achar que λ maior deixa a elipse mais achatada e escolher o maior valor. É o contrário: e² = 4/(λ + 4) diminui quando λ cresce; λ = 15 dá e² = 4/19, menor que 4/13."
    },
-   "armadilha": "Excentricidade máxima pede o MENOR λ permitido, e o limite vem do topo do círculo, que fica a 3 do centro da elipse, não a 2.",
+   "armadilha": "Excentricidade máxima pede o MENOR λ que ainda contém o círculo: quem acha que λ grande dá a elipse mais achatada marca a alternativa E (15). E a condição é no semieixo vertical, √λ ≥ 3; escrever λ ≥ 3 leva à alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "O λ que dá excentricidade máxima com o círculo dentro da elipse.",
@@ -435,7 +440,7 @@
     "nota": "completar quadrados"
    },
    {
-    "linha": "c² = 4 → e² = 4/(λ + 4)",
+    "linha": "e² = 4/(λ + 4)",
     "nota": "e cresce quando λ diminui"
    },
    {
@@ -443,11 +448,11 @@
     "nota": "círculo: centro (2, 6), raio 2"
    },
    {
-    "linha": "5 + √λ ≥ 8 → λ ≥ 9",
+    "linha": "λ ≥ 9",
     "nota": "topo do círculo dentro da elipse"
    },
    {
-    "linha": "λ = 9 → e² = 4/13",
+    "linha": "e² = 4/(9 + 4) = 4/13",
     "nota": "menor λ, maior excentricidade"
    }
   ],
@@ -461,7 +466,12 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "Pa121f096": {
   "n": "47",
@@ -499,32 +509,32 @@
    "passos": [
     {
      "faz": "Escreva os vetores a partir de B",
-     "conta": "BA = (−√2, −√3), |BA| = √5 ; BC = (3√2/2, −√3), |BC| = √30/2",
-     "porque": "Os lados do ângulo em B saem de B; o comprimento de cada um vem de Pitágoras: 2 + 3 = 5 e 9/2 + 3 = 15/2.",
+     "conta": "BA = (−√2, −√3) | |BA| = √5 | BC = (3√2/2, −√3) | |BC| = √30/2",
+     "porque": "Os lados do ângulo em B saem de B: cada vetor é o ponto final menos B. O comprimento vem de Pitágoras: 2 + 3 = 5 e 9/2 + 3 = 15/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Torne os dois vetores unitários",
-     "conta": "u_BA = (−√6, −3)/√15 ; u_BC = (3, −√6)/√15",
-     "porque": "Dividindo pelo comprimento e racionalizando com o mesmo denominador √15, fica fácil somar e subtrair.",
+     "conta": "u_BA = (−√6, −3)/√15 | u_BC = (3, −√6)/√15",
+     "porque": "Vetor unitário é o de comprimento 1 na mesma direção: divide-se cada vetor pelo seu comprimento (√5 e √30/2) e racionaliza-se com o mesmo denominador √15, para somar e subtrair fácil.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia para achar a direção perpendicular",
-     "conta": "u_BA − u_BC = (−√6 − 3, −3 + √6)/√15 → m = (√6 − 3)/(−(√6 + 3)) = (3 − √6)/(3 + √6)",
-     "porque": "A soma dá a bissetriz; a diferença, perpendicular a ela, dá a direção da reta pedida.",
+     "conta": "u_BA − u_BC = (−√6 − 3, −3 + √6)/√15 → m = (√6 − 3)/(−√6 − 3) → m = (3 − √6)/(3 + √6)",
+     "porque": "Os dois unitários têm comprimento 1, então desenhados a partir de B formam um losango. A diagonal u_BA + u_BC divide o ângulo em B ao meio: é a bissetriz. A outra diagonal, u_BA − u_BC, é perpendicular a ela, porque as diagonais de um losango são perpendiculares: é a direção da reta pedida. Inclinação = variação de y/variação de x.",
      "tipo": "calcular"
     },
     {
      "faz": "Racionalize a inclinação",
-     "conta": "(3 − √6)/(3 + √6) = (3 − √6)²/(9 − 6) = (15 − 6√6)/3 → m = 5 − 2√6",
+     "conta": "m = (3 − √6)/(3 + √6) → m = (3 − √6)²/(9 − 6) → m = (15 − 6√6)/3 → m = 5 − 2√6",
      "porque": "Multiplicando em cima e embaixo por 3 − √6, o denominador vira 9 − 6 = 3.",
      "tipo": "calcular"
     },
     {
-     "faz": "Escreva a reta por B e compare",
-     "conta": "b = √3 − (5 − 2√6)√2 = √3 − 5√2 + 4√3 → y = (5 − 2√6)x + 5√3 − 5√2 → alternativa A",
-     "porque": "Como 2√6·√2 = 2√12 = 4√3, o coeficiente linear fica 5√3 − 5√2.",
+     "faz": "Escreva a reta por B",
+     "conta": "b = √3 − (5 − 2√6) × √2 → b = √3 − 5√2 + 4√3 → b = 5√3 − 5√2",
+     "porque": "A reta pedida é y = mx + b e passa por B(√2, √3): √3 = m × √2 + b, então b = √3 − m × √2. Como 2√6 × √2 = 2√12 = 4√3, fica y = (5 − 2√6)x + 5√3 − 5√2, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -552,28 +562,32 @@
   ],
   "quadro": [
    {
-    "linha": "BA = (−√2, −√3) ; BC = (3√2/2, −√3)",
-    "nota": "vetores a partir de B"
+    "linha": "BA = (−√2, −√3)",
+    "nota": "vetor de B até A"
    },
    {
-    "linha": "u_BA = (−√6, −3)/√15 ; u_BC = (3, −√6)/√15",
-    "nota": "dividir pelo comprimento √5 e √30/2"
+    "linha": "BC = (3√2/2, −√3)",
+    "nota": "vetor de B até C"
    },
    {
-    "linha": "u_BA − u_BC = (−√6 − 3, √6 − 3)/√15",
+    "linha": "u_BA = (−√6, −3)/√15",
+    "nota": "dividir por √5"
+   },
+   {
+    "linha": "u_BC = (3, −√6)/√15",
+    "nota": "dividir por √30/2"
+   },
+   {
+    "linha": "u_BA − u_BC = (−√6 − 3, −3 + √6)/√15 → m = (√6 − 3)/(−√6 − 3) → m = (3 − √6)/(3 + √6)",
     "nota": "diferença: perpendicular à bissetriz"
    },
    {
-    "linha": "m = (3 − √6)/(3 + √6) = (15 − 6√6)/3 = 5 − 2√6",
+    "linha": "m = (3 − √6)/(3 + √6) → m = (3 − √6)²/(9 − 6) → m = (15 − 6√6)/3 → m = 5 − 2√6",
     "nota": "racionalizar"
    },
    {
-    "linha": "b = √3 − (5 − 2√6)√2 = 5√3 − 5√2",
+    "linha": "b = √3 − (5 − 2√6) × √2 → b = √3 − 5√2 + 4√3 → b = 5√3 − 5√2",
     "nota": "a reta passa por B"
-   },
-   {
-    "linha": "y = (5 − 2√6)x + 5√3 − 5√2",
-    "nota": "reta pedida"
    }
   ],
   "visual": null,
@@ -586,7 +600,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0d2bc88b": {
   "n": "41",
@@ -626,45 +643,39 @@
    "pista": "Escreva a soma das raízes de um polinômio só em função de dois coeficientes; depois pergunte quantos polinômios têm aquele mesmo par.",
    "passos": [
     {
-     "faz": "Use Girard em um polinômio",
-     "conta": "a4x⁴ + a3x³ + ... + a0 → soma das raízes = −a3/a4",
-     "porque": "Num polinômio de grau 4, a soma das raízes (com multiplicidade) é menos o coeficiente de x³ dividido pelo de x⁴. Os outros coeficientes não entram.",
+     "faz": "Use Girard em cada polinômio",
+     "conta": "x1 + x2 + x3 + x4 = −a3/a4",
+     "porque": "Relação de Girard (liga coeficientes e raízes): escrevendo o polinômio como a4(x − x1)(x − x2)(x − x3)(x − x4) e abrindo, o coeficiente de x³ é a3 = −a4(x1 + x2 + x3 + x4). Raiz repetida conta tantas vezes quanto se repete (multiplicidade). Os outros coeficientes não entram.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os polinômios de cada par (a3, a4)",
-     "conta": "a3 = i, a4 = j (i ≠ j) → a2, a1, a0 com os 3 restantes: 3! = 6 polinômios",
-     "porque": "Fixados a3 e a4, sobram três números para três posições, e todos são diferentes: 3 · 2 · 1 = 6 jeitos. Ao todo, 5 · 4 · 6 = 120 polinômios.",
+     "conta": "3 × 2 × 1 = 6 | 5 × 4 × 6 = 120",
+     "porque": "Chame de i o valor de a3 e de j o de a4, com i ≠ j. Fixados os dois, sobram três números para a2, a1 e a0, todos diferentes: 3 × 2 × 1 = 6 jeitos. Há 5 escolhas para a3 e 4 para a4, então são 120 polinômios, e cada par (i, j) aparece em 6 deles, cada um com soma −i/j.",
      "tipo": "calcular"
     },
     {
-     "faz": "Some i/j em todos os pares distintos",
-     "conta": "Σ i/j (todos os pares) = 15 · (137/60) = 137/4 → tirando i = j (5 parcelas iguais a 1): 137/4 − 5 = 117/4",
-     "porque": "Somar i/j em todos os pares, inclusive i = j, é multiplicar a soma 1 + 2 + 3 + 4 + 5 = 15 pela soma 1 + 1/2 + 1/3 + 1/4 + 1/5 = 137/60. Os 5 pares com i = j dão 1 cada e não valem, porque os coeficientes são distintos.",
+     "faz": "Some i/j nos pares com i ≠ j",
+     "conta": "15 × 137/60 → 137/4 | 137/4 − 5 → 117/4",
+     "porque": "Somar i/j em todos os pares, inclusive i = j, é multiplicar 1 + 2 + 3 + 4 + 5 = 15 por 1 + 1/2 + 1/3 + 1/4 + 1/5 = 137/60 (denominador comum 60); como 15/60 = 1/4, dá 137/4. Os 5 pares com i = j valem 1 cada e saem, porque os coeficientes são distintos.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique por 6 e ponha o sinal",
-     "conta": "−6 · (117/4) = −702/4 = −351/2",
-     "porque": "Cada par aparece em 6 polinômios, e cada um contribui com −i/j.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "−351/2 → alternativa D",
-     "porque": "É a soma das raízes dos 120 polinômios, como pede o enunciado.",
+     "conta": "−6 × 117/4 → −702/4 → −351/2",
+     "porque": "Cada par aparece em 6 polinômios, e cada um contribui com −i/j. Simplificando por 2, a soma é −351/2, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — −351/2",
    "checagem": "Pares invertidos: i/j + j/i para os 10 pares {i, j}. Por exemplo, {1, 2} dá 2 + 1/2 = 5/2. Somando os 10 pares: 5/2 + 10/3 + 17/4 + 26/5 + 13/6 + 5/2 + 29/10 + 25/12 + 34/15 + 41/20 = 117/4. Vezes 6 e com sinal: −351/2. Fecha.",
    "erradas": {
-    "A": "−17125/4 sai de esquecer que os coeficientes são distintos: com repetição, cada par (a3, a4) aparece 5³ = 125 vezes, e 125 · 15 · (137/60) = 17125/4.",
-    "B": "−1800 não confere: cada polinômio tem soma −a3/a4, que vale no máximo 5 em módulo (5/1). Os 120 polinômios somam no máximo 600 em módulo.",
-    "C": "−360 sai de somar só −a3, sem dividir por a4: cada número aparece 24 vezes como a3, e 24 · 15 = 360.",
-    "E": "−101/4 não confere: para cada par {i, j}, i/j + j/i ≥ 2. São 10 pares em 6 polinômios cada, então a soma tem módulo de pelo menos 6 · 10 · 2 = 120, e 101/4 é cerca de 25."
+    "A": "−17125/4 sai de esquecer que os coeficientes são distintos: com repetição, cada par (a3, a4) aparece 5 × 5 × 5 = 125 vezes, inclusive com a3 = a4, e 125 × 15 × 137/60 = 17125/4.",
+    "B": "Cada polinômio tem soma −a3/a4, que em módulo vale no máximo 5/1 = 5. Os 120 polinômios somam no máximo 120 × 5 = 600 em módulo, menos que 1800.",
+    "C": "−360 sai de somar só −a3, sem dividir por a4: cada número aparece 24 vezes como a3, e 24 × 15 = 360.",
+    "E": "Para cada par {i, j}, i/j + j/i ≥ 2. São 10 pares, cada um em 6 polinômios, então a soma tem módulo de pelo menos 6 × 10 × 2 = 120, e 101/4 é cerca de 25."
    },
-   "armadilha": "Tentar achar raízes ou esquecer quantos polinômios repetem o mesmo par (a3, a4): a soma é −a3/a4, e cada par aparece 6 vezes.",
+   "armadilha": "Contar os polinômios como se os coeficientes pudessem se repetir faz cada par (a3, a4) aparecer 5 × 5 × 5 = 125 vezes e leva a −17125/4, alternativa A; com coeficientes distintos, cada par com a3 ≠ a4 aparece 6 vezes.",
    "alerta": "",
    "essencial": {
     "pede": "A soma das raízes de todos os 120 polinômios com coeficientes distintos tirados de {1, 2, 3, 4, 5}.",
@@ -680,19 +691,19 @@
   ],
   "quadro": [
    {
-    "linha": "soma das raízes = −a3/a4",
+    "linha": "x1 + x2 + x3 + x4 = −a3/a4",
     "nota": "Girard no grau 4"
    },
    {
-    "linha": "cada par (a3, a4) → 3! = 6 polinômios",
-    "nota": "os outros três coeficientes"
+    "linha": "3 × 2 × 1 = 6",
+    "nota": "polinômios por par de coeficientes de x³ e x⁴"
    },
    {
-    "linha": "Σ i/j = 15 · 137/60 − 5 = 117/4",
-    "nota": "todos os pares menos os 5 com i = j"
+    "linha": "137/4 − 5 → 117/4",
+    "nota": "tira os 5 pares de números iguais"
    },
    {
-    "linha": "−6 · 117/4 = −351/2",
+    "linha": "−6 × 117/4 → −702/4 → −351/2",
     "nota": "seis polinômios por par, com sinal"
    }
   ],
@@ -706,7 +717,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P930cd982": {
   "n": "45",
@@ -721,7 +735,7 @@
    "antes": {
     "texto": "Triângulos com o mesmo vértice e bases sobre a mesma reta têm áreas proporcionais às bases. O trabalho real é descobrir em que fração P divide AB e S divide AC. B é ponto médio de AR, e Q fica além de C, com CQ igual à metade de AC. A mediana AM parte o quadrilátero APMS em dois triângulos, APM e AMS.",
     "formulas": [
-     "Menelaus: (AR/RB) · (BM/MC) · (CS/SA) = 1",
+     "Menelaus: (AR/RB) × (BM/MC) × (CS/SA) = 1",
      "mesma altura: razão das áreas = razão das bases",
      "área(APMS) = área(APM) + área(AMS)"
     ],
@@ -744,44 +758,44 @@
    "passos": [
     {
      "faz": "Marque as medidas de R e Q",
-     "conta": "AR = 2 · AB, RB = AB | AQ = (3 · AC)/2, CQ = AC/2",
-     "porque": "AB = BR com R ≠ A põe B no meio de AR. AC = 2 · CQ com Q fora do segmento AC põe Q além de C, a meia medida de AC.",
+     "conta": "AR = 2 × AB, RB = AB | AQ = (3 × AC)/2, CQ = AC/2",
+     "porque": "AB = BR com R ≠ A põe B no meio de AR. AC = 2 × CQ com Q fora do segmento AC põe Q além de C, a meia medida de AC.",
      "tipo": "localizar"
     },
     {
      "faz": "Menelaus na reta R, M, S",
-     "conta": "(AR/RB) · (BM/MC) · (CS/SA) = 1 → 2 · 1 · (CS/SA) = 1 → CS/SA = 1/2 → AS = (2 · AC)/3",
-     "porque": "A reta RM corta o prolongamento de AB em R, BC em M e AC em S.",
+     "conta": "(AR/RB) × (BM/MC) × (CS/SA) = 1 → 2 × 1 × (CS/SA) = 1 → CS/SA = 1/2 → AS = (2 × AC)/3",
+     "porque": "Teorema de Menelaus: se uma reta corta as retas dos três lados de um triângulo, o produto das três razões em que ela divide os lados, andando A → B → C → A, é 1. A reta RM corta AB (prolongado) em R, BC em M e AC em S; AR/RB = 2 e BM/MC = 1, porque M é ponto médio.",
      "tipo": "calcular"
     },
     {
      "faz": "Menelaus na reta Q, M, P",
-     "conta": "(AP/PB) · (BM/MC) · (CQ/QA) = 1 → (AP/PB) · 1 · (1/3) = 1 → AP/PB = 3 → AP = (3 · AB)/4",
-     "porque": "CQ/QA = (AC/2)/((3 · AC)/2) = 1/3.",
+     "conta": "(AP/PB) × (BM/MC) × (CQ/QA) = 1 → (AP/PB) × 1 × (1/3) = 1 → AP/PB = 3 → AP = (3 × AB)/4",
+     "porque": "A reta QM corta AB em P, BC em M e AC (prolongado) em Q. CQ/QA = (AC/2)/((3 × AC)/2) = 1/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as duas partes do quadrilátero",
-     "conta": "área(ABM) = área(AMC) = 24/2 = 12 → área(APM) = (3/4) · 12 = 9 | área(AMS) = (2/3) · 12 = 8 → 9 + 8 = 17",
-     "porque": "APM e ABM têm o vértice M e bases sobre AB; AMS e AMC têm o vértice M e bases sobre AC.",
+     "conta": "área(ABM) = área(AMC) = 24/2 = 12 | área(APM) = (3/4) × 12 = 9 | área(AMS) = (2/3) × 12 = 8 | 9 + 8 = 17",
+     "porque": "A mediana AM divide ABC em dois triângulos de mesma altura (a partir de A) e bases iguais BM = MC: 12 cada. APM e ABM têm o vértice M e bases sobre AB, então a razão das áreas é AP/AB; AMS e AMC têm bases sobre AC, razão AS/AC.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "área(APMS) = 17 → alternativa C",
-     "porque": "O quadrilátero é a soma exata dos dois triângulos separados pela mediana.",
+     "conta": "",
+     "porque": "O quadrilátero APMS é a soma dos dois triângulos separados pela mediana: 17, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 17",
    "checagem": "Pelo que sobra: PB é 1/4 de AB, então o triângulo PBM tem 12/4 = 3; SC é 1/3 de AC, então o triângulo SMC tem 12/3 = 4. APMS = 24 − 3 − 4 = 17.",
    "erradas": {
-    "A": "15 não confere: os pedaços que sobram, PBM e SMC, teriam de somar 24 − 15 = 9, mas valem 3 + 4 = 7.",
-    "B": "16 não confere: PBM e SMC teriam de somar 24 − 16 = 8, mas valem 3 + 4 = 7.",
+    "A": "Usou AB/BR = 1 no lugar de AR/RB = 2 na reta RMS: sai CS/SA = 1, AS = metade de AC e área(AMS) = 6; com área(APM) = 9, o total vira 15. A razão vai de A até R, e AR = 2 × AB: AS = (2/3) de AC e área(AMS) = 8.",
+    "B": "Usou CQ/CA = 1/2 em vez de CQ/QA = 1/3 na reta QMP: sai AP/PB = 2, AP = (2/3) de AB e área(APM) = 8; com área(AMS) = 8, o total vira 16. Q fica além de C, QA = (3/2) × AC, e CQ/QA = 1/3 dá AP = (3/4) de AB e área(APM) = 9.",
     "D": "18 não confere: PBM e SMC teriam de somar 24 − 18 = 6, mas valem 3 + 4 = 7.",
     "E": "19 não confere: PBM e SMC teriam de somar 24 − 19 = 5, mas valem 3 + 4 = 7."
    },
-   "armadilha": "Q fica além de C, e não sobre AC: por isso CQ/QA vale 1/3, e AP é 3/4 de AB, não a metade.",
+   "armadilha": "Na reta QMP, usar CQ/CA = 1/2 em vez de CQ/QA = 1/3: sai AP = (2/3) de AB, área(APM) = 8 e o total 8 + 8 = 16, alternativa B. Q fica além de C, QA = (3/2) × AC, e o certo é AP = (3/4) de AB.",
    "alerta": "",
    "essencial": {
     "pede": "A área do quadrilátero APMS num triângulo de área 24.",
@@ -797,24 +811,20 @@
   ],
   "quadro": [
    {
-    "linha": "AR/RB = 2 | CQ/QA = 1/3",
-    "nota": "posição de R e de Q"
-   },
-   {
-    "linha": "2 · 1 · (CS/SA) = 1 → AS = (2 · AC)/3",
+    "linha": "AS = (2 × AC)/3",
     "nota": "Menelaus na reta RMS"
    },
    {
-    "linha": "(AP/PB) · 1 · (1/3) = 1 → AP = (3 · AB)/4",
+    "linha": "AP = (3 × AB)/4",
     "nota": "Menelaus na reta QMP"
    },
    {
-    "linha": "área(APM) = (3/4) · 12 = 9",
-    "nota": "metade ABM tem 12"
+    "linha": "área(APM) = (3/4) × 12 = 9",
+    "nota": "ABM tem metade de 24, 12"
    },
    {
-    "linha": "área(AMS) = (2/3) · 12 = 8",
-    "nota": "metade AMC tem 12"
+    "linha": "área(AMS) = (2/3) × 12 = 8",
+    "nota": "AMC tem 12"
    },
    {
     "linha": "9 + 8 = 17",
@@ -831,7 +841,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9fb593b0": {
   "n": "39",
@@ -846,7 +859,7 @@
    "antes": {
     "texto": "Chame θ = arctg(4/3): é o ângulo agudo com tg θ = 4/3, o do triângulo 3, 4, 5. Então sen θ = 4/5 e cos θ = 3/5. A questão pede o arco dobro, 2θ, e não θ: use as fórmulas de arco duplo.",
     "formulas": [
-     "sen 2θ = 2·sen θ·cos θ",
+     "sen 2θ = 2 × sen θ × cos θ",
      "cos 2θ = cos²θ − sen²θ"
     ],
     "simbolos": [
@@ -864,8 +877,8 @@
    "passos": [
     {
      "faz": "Monte o triângulo de θ = arctg(4/3)",
-     "conta": "tg θ = 4/3 → catetos 4 e 3, hipotenusa 5 → sen θ = 4/5 | cos θ = 3/5",
-     "porque": "A hipotenusa vem de √(4² + 3²) = 5, e θ é agudo porque 4/3 > 0.",
+     "conta": "√(4² + 3²) = √25 = 5 | sen θ = 4/5 | cos θ = 3/5",
+     "porque": "θ = arctg(4/3) é o ângulo cuja tangente é 4/3; como 4/3 > 0, θ é agudo e cabe num triângulo retângulo com cateto oposto 4 e cateto adjacente 3 (tangente = oposto/adjacente). Pitágoras dá a hipotenusa 5; seno = oposto/hipotenusa e cosseno = adjacente/hipotenusa.",
      "tipo": "calcular"
     },
     {
@@ -876,26 +889,26 @@
     },
     {
      "faz": "Calcule o seno do dobro",
-     "conta": "sen 2θ = 2 · 4/5 · 3/5 → sen 2θ = 24/25",
+     "conta": "sen 2θ = 2 × 4/5 × 3/5 → sen 2θ = 24/25",
      "porque": "Seno do dobro é duas vezes seno vezes cosseno.",
      "tipo": "calcular"
     },
     {
      "faz": "Some e marque",
-     "conta": "−7/25 + 24/25 = 17/25 → alternativa A",
-     "porque": "Mesmo denominador: −7 + 24 = 17.",
+     "conta": "−7/25 + 24/25 = 17/25",
+     "porque": "Mesmo denominador: −7 + 24 = 17. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 17/25",
    "checagem": "Pelas fórmulas em tangente, com t = 4/3: cos 2θ = (1 − t²)/(1 + t²) = (−7/9)/(25/9) = −7/25 e sen 2θ = 2t/(1 + t²) = (8/3)/(25/9) = 24/25. Soma 17/25 de novo.",
    "erradas": {
-    "B": "B, 4/5, é sen θ: usou o ângulo θ em vez do dobro 2θ.",
-    "C": "C, 24/25, é só sen 2θ: esqueceu de somar cos 2θ = −7/25.",
-    "D": "D não confere: com sen 2θ = 24/25, precisaria cos 2θ = 4/25, mas (3/5)² − (4/5)² = −7/25.",
-    "E": "E sai do sinal trocado no cosseno do dobro: sen²θ − cos²θ = 7/25, e 7/25 + 24/25 = 31/25."
+    "B": "4/5 é só sen θ, do triângulo 3, 4, 5: sai de parar no passo 1, sem dobrar o ângulo nem somar o cosseno.",
+    "C": "24/25 é só sen 2θ = 2 × 4/5 × 3/5: quem para aí esquece de somar cos 2θ = −7/25.",
+    "D": "28/25 não confere: cos 2θ = (3/5)² − (4/5)² = −7/25 e sen 2θ = 24/25, e −7/25 + 24/25 = 17/25.",
+    "E": "31/25 sai de trocar a ordem no cosseno do dobro: sen²θ − cos²θ = 16/25 − 9/25 = 7/25, e 7/25 + 24/25 = 31/25."
    },
-   "armadilha": "cos 2θ é cos²θ − sen²θ e dá negativo (−7/25); trocar a ordem ou esquecer o sinal leva a 31/25.",
+   "armadilha": "cos 2θ é cos²θ − sen²θ e dá negativo, −7/25; fazer sen²θ − cos²θ = 7/25 leva a 7/25 + 24/25 = 31/25, alternativa E.",
    "alerta": "",
    "essencial": {
     "pede": "cos(2 arctg 4/3) + sen(2 arctg 4/3).",
@@ -911,7 +924,7 @@
   ],
   "quadro": [
    {
-    "linha": "θ = arctg(4/3) → sen θ = 4/5, cos θ = 3/5",
+    "linha": "√(4² + 3²) = √25 = 5",
     "nota": "triângulo 3, 4, 5"
    },
    {
@@ -919,7 +932,7 @@
     "nota": "cos² menos sen²"
    },
    {
-    "linha": "sen 2θ = 2 · 4/5 · 3/5 = 24/25",
+    "linha": "sen 2θ = 24/25",
     "nota": "duas vezes seno vezes cosseno"
    },
    {
@@ -937,7 +950,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P69300310": {
   "n": "44",
@@ -983,47 +999,47 @@
     {
      "faz": "Ache o número de faces por Euler",
      "conta": "V − A + F = 2 → 24 − 36 + F = 2 → F = 14",
-     "porque": "A relação de Euler vale para todo poliedro convexo.",
+     "porque": "A relação de Euler, V − A + F = 2 (V vértices, A arestas, F faces), vale para todo poliedro convexo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte as arestas pelas faces",
-     "conta": "a + b = 14 | m·a + n·b = 2 · 36 = 72",
-     "porque": "Cada aresta é lado de duas faces, então somar os lados de todas as faces conta cada aresta duas vezes.",
+     "conta": "a + b = 14 | m × a + n × b = 2 × 36 = 72",
+     "porque": "Chame de a o número de faces com m lados e de b o de faces com n lados: juntas são as 14 faces. Cada aresta é lado de duas faces, então somar os lados de todas as faces conta cada aresta duas vezes: 2A = 72.",
      "tipo": "calcular"
     },
     {
      "faz": "Fixe m = 3 e isole b",
-     "conta": "3·(14 − b) + n·b = 72 → 42 + (n − 3)·b = 72 → (n − 3)·b = 30",
+     "conta": "3 × (14 − b) + n × b = 72 → 42 + (n − 3) × b = 72 → (n − 3) × b = 30",
      "porque": "As alternativas A a D têm m = 3; com a = 14 − b, tudo depende de n.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste cada valor de n",
-     "conta": "n = 4 → b = 30 > 14 | n = 5 → b = 15 > 14 | n = 7 → b = 30/4 = 7,5 | n = 8 → b = 30/5 = 6, a = 8",
-     "porque": "b tem de ser inteiro e caber nas 14 faces. Só n = 8 serve: 8 triângulos e 6 octógonos.",
+     "faz": "Teste cada alternativa",
+     "conta": "n = 4: b = 30/1 = 30 > 14 | n = 5: b = 30/2 = 15 > 14 | n = 7: b = 30/4 = 7,5 | n = 8: b = 30/5 = 6 | m = 4, n = 5: 4 × (14 − b) + 5 × b = 72 → 56 + b = 72 → b = 16 > 14",
+     "porque": "b tem de ser inteiro e caber nas 14 faces; na alternativa E, m = 4 e a = 14 − b. Só n = 8 serve, com a = 14 − 6 = 8: 8 triângulos e 6 octógonos.",
      "tipo": "eliminar"
     },
     {
      "faz": "Confirme que esse poliedro existe",
-     "conta": "cubo truncado: 8 triângulos + 6 octógonos | V = 24, A = 36, 3 faces por vértice → alternativa D",
-     "porque": "Cortar os oito cantos de um cubo dá exatamente esse poliedro convexo, com três faces em cada vértice.",
+     "conta": "",
+     "porque": "Cortar os oito cantos de um cubo (cubo truncado) troca cada canto por um triângulo e transforma cada face quadrada em octógono: 8 triângulos e 6 octógonos, 24 vértices, 36 arestas e três faces em cada vértice (um triângulo e dois octógonos), como pede o enunciado. O poliedro existe: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — é possível que m = 3 e n = 8",
    "checagem": "Conte pelos vértices: cada vértice tem 3 arestas e cada aresta tem 2 vértices, então 3 × 24 = 2A dá A = 36, coerente. No cubo truncado, 8 × 3 + 6 × 8 = 72 = 2 × 36 e 8 + 6 = 14 faces. Fecha.",
    "erradas": {
-    "A": "m = 3 e n = 4 não confere: (4 − 3)·b = 30 dá b = 30 faces quadradas, mais que as 14 faces do poliedro.",
-    "B": "m = 3 e n = 5 não confere: (5 − 3)·b = 30 dá b = 15 faces pentagonais, mais que as 14 faces.",
-    "C": "m = 3 e n = 7 não confere: (7 − 3)·b = 30 dá b = 7,5, e número de faces tem de ser inteiro.",
-    "E": "m = 4 e n = 5 não confere: 4·(14 − b) + 5b = 72 dá b = 16, mais que as 14 faces."
+    "A": "m = 3 e n = 4 não confere: (4 − 3) × b = 30 dá b = 30 faces quadradas, mais que as 14 faces do poliedro.",
+    "B": "m = 3 e n = 5 não confere: (5 − 3) × b = 30 dá b = 15 faces pentagonais, mais que as 14 faces.",
+    "C": "m = 3 e n = 7 não confere: (7 − 3) × b = 30 dá b = 7,5, e número de faces tem de ser inteiro.",
+    "E": "m = 4 e n = 5 não confere: 4 × (14 − b) + 5 × b = 72 dá b = 16, mais que as 14 faces."
    },
-   "armadilha": "Euler sozinho não basta: é a soma dos lados das faces, igual a 2A, que decide quais pares (m, n) são possíveis.",
+   "armadilha": "Ficar só em Euler (F = 14), que vale para qualquer par, e aceitar m = 3 e n = 4, alternativa A. Pela soma dos lados, (4 − 3) × b = 30 exige 30 faces quadradas, mais que as 14 do poliedro.",
    "alerta": "",
    "essencial": {
     "pede": "Qual par de tipos de face é compatível com um poliedro convexo de 24 vértices e 36 arestas.",
-    "chave": "F = 14 por Euler; com m = 3, (n − 3)·b = 30 só tem solução válida em n = 8 (b = 6), o cubo truncado.",
+    "chave": "F = 14 por Euler; com m = 3, (n − 3) × b = 30 só tem solução válida em n = 8 (b = 6), o cubo truncado.",
     "cuidado": "O número de faces de cada tipo tem de ser inteiro e caber no total de faces."
    }
   },
@@ -1035,19 +1051,19 @@
   ],
   "quadro": [
    {
-    "linha": "24 − 36 + F = 2 → F = 14",
+    "linha": "F = 14",
     "nota": "relação de Euler"
    },
    {
-    "linha": "a + b = 14 ; m·a + n·b = 72",
+    "linha": "m × a + n × b = 2 × 36 = 72",
     "nota": "soma dos lados = 2A"
    },
    {
-    "linha": "3·(14 − b) + n·b = 72 → (n − 3)·b = 30",
+    "linha": "(n − 3) × b = 30",
     "nota": "m = 3, a = 14 − b"
    },
    {
-    "linha": "n = 8 → b = 30/5 = 6 ; a = 8",
+    "linha": "n = 8: b = 30/5 = 6",
     "nota": "único caso inteiro e até 14 faces"
    }
   ],
@@ -1061,7 +1077,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P48cddac5": {
   "n": "40",
@@ -1100,37 +1119,37 @@
     {
      "faz": "Forme as casas",
      "conta": "{1, 256} | {2, 128} | {4, 64} | {8, 32} | {16}",
-     "porque": "Os expoentes que somam 8 são 0 e 8, 1 e 7, 2 e 6, 3 e 5. O 16 = 2⁴ só faria 256 com outro 16, e um subconjunto não repete elemento.",
+     "porque": "Todos são potências de 2 (1 = 2⁰, 2 = 2¹, ..., 256 = 2⁸), e multiplicar potências de 2 soma os expoentes: o produto dá 256 = 2⁸ quando os expoentes somam 8 (0 e 8, 1 e 7, 2 e 6, 3 e 5). O 16 = 2⁴ só faria 256 com outro 16, e um subconjunto (parte do conjunto) não repete elemento.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte o maior subconjunto sem par",
-     "conta": "{1, 2, 4, 8, 16} → maior produto 8 · 16 = 128 < 256",
+     "conta": "{1, 2, 4, 8, 16}: maior produto 8 × 16 = 128 < 256",
      "porque": "Um elemento de cada uma das 5 casas não forma par nenhum: com 5 elementos ainda dá para fugir do 256.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique as casas dos pombos",
-     "conta": "5 casas e 6 elementos → 6 − 5 = 1 casa com dois",
-     "porque": "Com 6 elementos, duas escolhas caem na mesma casa. Não pode ser a casa do 16 (ela tem um elemento só), então é um dos pares de produto 256.",
+     "conta": "6 elementos em 5 casas: 6 − 5 = 1 casa com dois",
+     "porque": "Princípio das casas dos pombos: pondo mais objetos do que casas, alguma casa recebe dois. Não pode ser a casa do 16 (ela tem um elemento só), então é um dos pares de produto 256.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua o menor n",
-     "conta": "máximo sem par = 5 → n = 5 + 1 = 6 → alternativa B",
-     "porque": "Com 5 há subconjunto sem par; com 6 o par é obrigatório. O menor n é 6.",
+     "conta": "n = 5 + 1 = 6",
+     "porque": "Com 5 há subconjunto sem par; com 6 o par é obrigatório. O menor n é 6: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — n = 6",
    "checagem": "Teste os vizinhos: com n = 5 o conjunto {16, 32, 64, 128, 256} também escapa (o menor produto é 16 · 32 = 512, acima de 256, e 256 só sai de pares que somam expoente 8). Então 5 não basta; e 6 é o primeiro que força o par.",
    "erradas": {
-    "A": "n = 5 não serve: o subconjunto {1, 2, 4, 8, 16} tem 5 elementos e nenhum par com produto 256 (o maior é 8 · 16 = 128).",
+    "A": "n = 5 não serve: o subconjunto {1, 2, 4, 8, 16} tem 5 elementos e nenhum par com produto 256 (o maior é 8 × 16 = 128).",
     "C": "n = 7 garante o par, mas não é o menor: com 6 elementos o par já é obrigatório.",
     "D": "n = 8 garante o par, mas não é o menor: 6 elementos já obrigam o produto 256.",
-    "E": "n = 9 é o conjunto inteiro, que tem o par 1 · 256; mas a pergunta é o MENOR n, e 6 já basta."
+    "E": "n = 9 é o conjunto inteiro, que tem o par 1 × 256; mas a pergunta é o MENOR n, e 6 já basta."
    },
-   "armadilha": "O 16 não faz par consigo mesmo: são 5 casas, não 4, e por isso o subconjunto sem par chega a 5 elementos.",
+   "armadilha": "Esquecer o 16, que fica sozinho, conta só 4 casas e leva a n = 5, a alternativa A; mas {1, 2, 4, 8, 16} tem 5 elementos e nenhum produto 256.",
    "alerta": "",
    "essencial": {
     "pede": "O menor tamanho de subconjunto de A que obriga a existência de dois elementos com produto 256.",
@@ -1150,11 +1169,11 @@
     "nota": "5 casas: expoentes que somam 8"
    },
    {
-    "linha": "{1, 2, 4, 8, 16}: 8 · 16 = 128 < 256",
+    "linha": "{1, 2, 4, 8, 16}: maior produto 8 × 16 = 128 < 256",
     "nota": "5 elementos sem par"
    },
    {
-    "linha": "6 elementos em 5 casas → 6 − 5 = 1 casa com dois",
+    "linha": "6 elementos em 5 casas: 6 − 5 = 1 casa com dois",
     "nota": "casas dos pombos"
    },
    {
@@ -1172,7 +1191,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pab4dcb68": {
   "n": "42",
@@ -1213,42 +1235,36 @@
    "passos": [
     {
      "faz": "Escreva as relações de Girard",
-     "conta": "soma: a · (1/q + 1 + q) = −3 | produtos 2 a 2: a² · (1/q + 1 + q) = −6 | produto: a³ = −k",
-     "porque": "(a/q)·a + (a/q)·aq + a·aq = a²/q + a² + a²q, que tem o mesmo fator da soma.",
+     "conta": "a/q + a + aq = −3 → a(1/q + 1 + q) = −3 | (a/q) × a + (a/q) × aq + a × aq = −6 → a²(1/q + 1 + q) = −6 | (a/q) × a × aq = −k → a³ = −k",
+     "porque": "Raízes em PG (progressão geométrica: cada termo é o anterior vezes a razão q) se escrevem a/q, a e aq. Pelas relações de Girard (ligam coeficientes e raízes), em x³ + 3x² − 6x + k a soma das raízes é o oposto do coeficiente de x² (−3), a soma dos produtos dois a dois é o coeficiente de x (−6) e o produto é o oposto do termo independente (−k).",
      "tipo": "calcular"
     },
     {
      "faz": "Divida as duas primeiras relações",
-     "conta": "(a² · (1/q + 1 + q))/(a · (1/q + 1 + q)) = (−6)/(−3) → a = 2",
+     "conta": "(a²(1/q + 1 + q))/(a(1/q + 1 + q)) = (−6)/(−3) → a = 2",
      "porque": "O fator (1/q + 1 + q) se cancela e um a de cima cancela com o de baixo.",
      "tipo": "calcular"
     },
     {
      "faz": "Use o produto para achar k",
      "conta": "a³ = −k → 2³ = −k → k = −8",
-     "porque": "O produto das raízes de x³ + … + k é −k.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "k = −8 → alternativa C",
-     "porque": "É o valor de k que põe as raízes em PG.",
+     "porque": "O produto das raízes é a³ = −k; com a = 2: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — −8",
-   "checagem": "Com k = −8, p(x) = x³ + 3x² − 6x − 8 = (x − 2)(x + 1)(x + 4): raízes −4, 2 e −1, que formam a PG de razão −1/2 (−4 · (−1/2) = 2; 2 · (−1/2) = −1). Fecha.",
+   "checagem": "Com k = −8, p(x) = x³ + 3x² − 6x − 8 = (x − 2)(x + 1)(x + 4): raízes −4, 2 e −1, que formam a PG de razão −1/2: −4 × (−1/2) = 2 | 2 × (−1/2) = −1. Fecha.",
    "erradas": {
-    "A": "A não confere: o termo do meio da PG, 2, tem de ser raiz, mas p(2) = 8 + 12 − 12 − 18 = −10 ≠ 0.",
-    "B": "B não confere: com k = −16, p(2) = 8 − 16 = −8 ≠ 0; 2 não é raiz.",
-    "D": "D não confere: com k = −2, p(2) = 8 − 2 = 6 ≠ 0.",
-    "E": "E não confere: com k = −1, p(2) = 8 − 1 = 7 ≠ 0."
+    "A": "Com k = −18, p(2) = 8 + 12 − 12 − 18 = −10, e não 0: o termo do meio da PG, 2, não seria raiz.",
+    "B": "−16 sai de trocar o sinal da soma de Girard: com soma 3, a = (−6)/3 = −2, e p(−2) = −8 + 12 + 12 + k = 0 dá k = −16. A soma das raízes é −3, então a = 2.",
+    "D": "Com k = −2, p(2) = 8 + 12 − 12 − 2 = 6, e não 0: 2 não seria raiz.",
+    "E": "Com k = −1, p(2) = 8 + 12 − 12 − 1 = 7, e não 0: 2 não seria raiz."
    },
-   "armadilha": "Procurar a PG nas raízes em ordem de tamanho: o termo do meio é 2, mas a PG é −4, 2, −1, com razão negativa.",
+   "armadilha": "Trocar o sinal da soma de Girard: com soma 3, a = (−6)/3 = −2, e impor p(−2) = 0 dá −8 + 12 + 12 + k = 0, k = −16, a alternativa B. A soma é −3, e a = 2.",
    "alerta": "",
    "essencial": {
     "pede": "O k que põe as raízes de x³ + 3x² − 6x + k em PG.",
-    "chave": "Dividindo produtos 2 a 2 pela soma: a = (−6)/(−3) = 2; a³ = −k, k = −8.",
+    "chave": "Produtos dois a dois divididos pela soma: a = (−6)/(−3) = 2 | a³ = −k → k = −8.",
     "cuidado": "O produto das raízes do cúbico mônico é −k, não k."
    }
   },
@@ -1260,24 +1276,24 @@
   ],
   "quadro": [
    {
-    "linha": "raízes: a/q, a, aq",
-    "nota": "forma da PG"
-   },
-   {
-    "linha": "a · (1/q + 1 + q) = −3",
+    "linha": "a(1/q + 1 + q) = −3",
     "nota": "soma das raízes"
    },
    {
-    "linha": "a² · (1/q + 1 + q) = −6",
-    "nota": "soma dos produtos 2 a 2"
+    "linha": "a²(1/q + 1 + q) = −6",
+    "nota": "soma dos produtos dois a dois"
    },
    {
-    "linha": "a = (−6)/(−3) = 2",
-    "nota": "divide e cancela o fator comum"
-   },
-   {
-    "linha": "a³ = −k → 8 = −k → k = −8",
+    "linha": "a³ = −k",
     "nota": "produto das raízes"
+   },
+   {
+    "linha": "a = 2",
+    "nota": "o fator comum se cancela"
+   },
+   {
+    "linha": "k = −8",
+    "nota": "com a = 2"
    }
   ],
   "visual": null,
@@ -1290,7 +1306,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P08bd1f74": {
   "n": "46",
@@ -1329,76 +1348,76 @@
     {
      "faz": "Calcule os dois módulos",
      "conta": "|a|² = 1² + (3√3)² = 1 + 27 = 28 | |b|² = (2√3)² + 4² = 12 + 16 = 28",
-     "porque": "Módulos iguais tornam possível a igualdade a^m = b^m; sem isso, os módulos das potências nunca bateriam.",
+     "porque": "O módulo |x + yi| = √(x² + y²) é a distância do ponto à origem. Módulos iguais tornam possível a igualdade a^m = b^m; sem isso, os módulos das potências nunca bateriam.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o quociente a/b",
      "conta": "a/b = ((1 + 3√3i)(2√3 − 4i))/28 → (2√3 − 4i + 18i + 12√3)/28 → (14√3 + 14i)/28 = √3/2 + i/2",
-     "porque": "Multiplicar em cima e embaixo pelo conjugado de b deixa o denominador real, igual a |b|² = 28. Note que 3√3i · (−4i) = +12√3, porque i² = −1.",
+     "porque": "a^m = b^m é o mesmo que (a/b)^m = 1 (divida os dois lados por b^m). Para dividir, multiplique em cima e embaixo pelo conjugado de b, 2√3 − 4i (sinal da parte imaginária trocado): o denominador vira |b|² = 28. E 3√3i × (−4i) = +12√3, porque i² = −1.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia o argumento de a/b",
      "conta": "√3/2 + i/2 = cos(π/6) + i sen(π/6)",
-     "porque": "Cosseno √3/2 e seno 1/2 correspondem a 30°, ou π/6.",
+     "porque": "Um complexo de módulo 1 é cos θ + i sen θ, com θ o seu ângulo (argumento). Cosseno √3/2 e seno 1/2 dão 30°, ou π/6.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache o menor m",
-     "conta": "(a/b)^m = 1 → m · π/6 = 2kπ → m = 12k → menor m = 12",
-     "porque": "Pela fórmula de De Moivre, o argumento é multiplicado por m; volta a 1 só quando m · π/6 é múltiplo de 2π.",
+     "conta": "(a/b)^m = 1 → m × π/6 = 2kπ → m = 12k → menor m = 12",
+     "porque": "Pela fórmula de De Moivre, (cos θ + i sen θ)^m = cos(mθ) + i sen(mθ): o ângulo é multiplicado por m. Volta a 1 só quando m × π/6 é um número inteiro de voltas, 2kπ.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque a alternativa",
-     "conta": "m = 12 → alternativa D",
-     "porque": "12 é o menor natural positivo com (a/b)^m = 1.",
+     "conta": "",
+     "porque": "12 é o menor natural positivo com (a/b)^m = 1: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 12.",
    "checagem": "Por outro caminho, eleve ao cubo: a^3 = −80 − 72√3i e b^3 = −72√3 + 80i, e i · b^3 = −80 − 72√3i = a^3, então (a/b)^3 = i (é cis(π/2)). Logo (a/b)^12 = i^4 = 1, e (a/b)^6 = i^2 = −1, o que derruba o 6.",
    "erradas": {
-    "A": "A sai de parar em meia volta: 6 · π/6 = π, e (a/b)^6 = −1, ou seja, a^6 = −b^6, não b^6.",
-    "B": "B não confere: 8 · π/6 = 4π/3, e (a/b)^8 = −1/2 − (√3/2)i, diferente de 1.",
-    "C": "C não confere: 10 · π/6 = 5π/3, e (a/b)^10 = 1/2 − (√3/2)i, diferente de 1.",
-    "E": "E é falsa: os módulos são iguais (√28) e m = 12 satisfaz a igualdade."
+    "A": "6 sai de parar na meia volta: 6 × π/6 = π, e (a/b)⁶ = −1, ou seja, a⁶ = −b⁶, não b⁶.",
+    "B": "8 não confere: 8 × π/6 = 4π/3, e (a/b)⁸ = −1/2 − (√3/2)i, diferente de 1.",
+    "C": "10 não confere: 10 × π/6 = 5π/3, e (a/b)¹⁰ = 1/2 − (√3/2)i, diferente de 1.",
+    "E": "Dizer que não existe m é falso: os módulos são iguais (√28) e m = 12 satisfaz a igualdade."
    },
-   "armadilha": "Tentar elevar a e b às potências separadamente; dividir um pelo outro transforma tudo numa raiz da unidade.",
+   "armadilha": "Parar em m = 6, quando (a/b)⁶ = −1: aí a⁶ = −b⁶, não b⁶, e a marca cai na alternativa A. Só com m = 12 o quociente volta a 1.",
    "alerta": "",
    "essencial": {
     "pede": "O menor natural m com a^m = b^m.",
-    "chave": "|a| = |b| = √28 e a/b = cis(π/6); (a/b)^m = 1 pede m · π/6 múltiplo de 2π: m = 12.",
+    "chave": "|a| = |b| = √28 e a/b = cis(π/6), e (a/b)^m = 1 pede m × π/6 múltiplo de 2π: m = 12.",
     "cuidado": "Em 3√3i · (−4i), i² = −1 deixa o termo positivo: +12√3."
    }
   },
   "caminhos": [
    {
     "nome": "argumentos separados",
-    "ideia": "a = √28 · cis(α) e b = √28 · cis(β); a^m = b^m pede m(α − β) múltiplo de 2π, e α − β = π/6 (tan α = 3√3 e tan β = 2/√3), logo m = 12."
+    "ideia": "a = √28 × cis(α) e b = √28 × cis(β). Então a^m = b^m pede m(α − β) múltiplo de 2π, e α − β = π/6 (tan α = 3√3 e tan β = 2/√3), logo m = 12."
    }
   ],
   "quadro": [
    {
-    "linha": "|a|² = 1 + 27 = 28  e  |b|² = 12 + 16 = 28",
+    "linha": "|a|² = 1² + (3√3)² = 1 + 27 = 28",
+    "nota": "módulo de a"
+   },
+   {
+    "linha": "|b|² = (2√3)² + 4² = 12 + 16 = 28",
     "nota": "módulos iguais"
    },
    {
-    "linha": "a/b = ((1 + 3√3i)(2√3 − 4i))/28",
+    "linha": "a/b = ((1 + 3√3i)(2√3 − 4i))/28 → (2√3 − 4i + 18i + 12√3)/28 → (14√3 + 14i)/28 = √3/2 + i/2",
     "nota": "multiplicar pelo conjugado"
    },
    {
-    "linha": "a/b = (14√3 + 14i)/28 = √3/2 + i/2",
-    "nota": "simplificar por 14"
+    "linha": "√3/2 + i/2 = cos(π/6) + i sen(π/6)",
+    "nota": "ângulo de 30°"
    },
    {
-    "linha": "a/b = cis(π/6) → m · π/6 = 2kπ",
+    "linha": "(a/b)^m = 1 → m × π/6 = 2kπ → m = 12k → menor m = 12",
     "nota": "De Moivre"
-   },
-   {
-    "linha": "m = 12k → m = 12",
-    "nota": "menor natural"
    }
   ],
   "visual": null,
@@ -1411,6 +1430,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

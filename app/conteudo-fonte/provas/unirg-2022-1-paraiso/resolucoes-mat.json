@@ -33,8 +33,8 @@
    "passos": [
     {
      "faz": "Ache b pela meia-vida",
-     "conta": "K · (1/2)^(29b) = K/2 → 29b = 1 → b = 1/29",
-     "porque": "Na meia-vida o fator é (1/2)¹; o 29 que multiplica vai dividindo.",
+     "conta": "K × (1/2)^(29b) = K/2 → (1/2)^(29b) = (1/2)¹ → 29b = 1 → b = 1/29",
+     "porque": "Meia-vida (29 anos) é o tempo para a concentração cair à metade: em t = 29, P = K/2. O K cancela; com a mesma base 1/2 dos dois lados, os expoentes são iguais; o 29 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
     {
@@ -45,25 +45,25 @@
     },
     {
      "faz": "Iguale os expoentes",
-     "conta": "(1/29) · t = 2 → t = 2 × 29 = 58 anos",
-     "porque": "O 29 que divide vai multiplicando.",
+     "conta": "K × (1/2)^(t/29) = K/4 → (1/2)^(t/29) = (1/2)² → t/29 = 2 → t = 2 × 29 = 58 anos",
+     "porque": "25% de K é K/4, e com b = 1/29 o expoente bt vira t/29. O K cancela, a base 1/2 é a mesma dos dois lados e os expoentes se igualam; o 29 que divide vai multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "b = 1/29 e t = 58 anos → alternativa C",
-     "porque": "Duas meias-vidas de 29 anos.",
+     "conta": "",
+     "porque": "b = 1/29 e 58 anos, duas meias-vidas de 29 anos: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — b = 1/29 e 58 anos",
    "checagem": "Desça meia-vida por meia-vida: 100% → 50% (29 anos) → 25% (58 anos). Fecha.",
    "erradas": {
-    "A": "−1/29 e 32 anos não confere: com b negativo o fator (1/2)^(bt) cresceria; e em 32 anos a concentração seria (1/2)^(32/29) ≈ 47%, não 25%.",
-    "B": "1/29 e 46 anos não confere: (1/2)^(46/29) ≈ 33%, não 25%.",
-    "D": "−3/29 e 48 anos não confere: b negativo faz a concentração crescer, e 48 anos não são duas meias-vidas."
+    "A": "−1/29 vem de pôr sinal negativo em b, como nas fórmulas do tipo e^(−kt); mas a base 1/2 já faz a concentração cair, e com b negativo ela cresceria. E 32 anos deixam (1/2)^(32/29) ≈ 47% de K, não 25%.",
+    "B": "b = 1/29 está certo, mas 46 anos não são 2 meias-vidas: em 46 anos ainda resta (1/2)^(46/29) ≈ 33% de K. Como 25% = (1/2)², são 2 × 29 = 58 anos.",
+    "D": "−3/29 também põe sinal negativo em b, e com b negativo a concentração cresceria. E 48 anos não são as 2 meias-vidas que levam a 25%: 2 × 29 = 58 anos."
    },
-   "armadilha": "Pôr sinal negativo em b: o (1/2) já faz o decaimento, então b é positivo.",
+   "armadilha": "Pôr sinal negativo em b, como em e^(−kt), leva às alternativas A e D. Aqui a base 1/2 já faz a concentração cair, então b = 1/29 é positivo.",
    "alerta": "",
    "essencial": {
     "pede": "A constante b e o tempo para chegar a 25% de K.",
@@ -79,28 +79,24 @@
   ],
   "quadro": [
    {
-    "linha": "(1/2)^(29b) = (1/2)¹",
-    "nota": "meia-vida"
+    "linha": "K × (1/2)^(29b) = K/2",
+    "nota": "meia-vida: metade de K"
    },
    {
-    "linha": "29b = 1 → b = 1/29",
+    "linha": "b = 1/29",
     "nota": "o 29 vai dividindo"
    },
    {
-    "linha": "(1/2)^(t/29) = (1/2)²",
-    "nota": "25%"
+    "linha": "25% = 1/4 = (1/2)²",
+    "nota": "duas metades"
    },
    {
     "linha": "t/29 = 2",
     "nota": "expoentes iguais"
    },
    {
-    "linha": "t = 2 × 29",
-    "nota": "o 29 vai multiplicando"
-   },
-   {
-    "linha": "t = 58",
-    "nota": "anos"
+    "linha": "t = 2 × 29 = 58 anos",
+    "nota": "duas meias-vidas"
    }
   ],
   "visual": null,
@@ -113,7 +109,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P54759b13": {
   "n": "42",
@@ -125,7 +124,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "A escada é a mesma nas duas posições: a hipotenusa vale L nas duas. O que muda é a distância do pé à parede, que é o cateto adjacente ao ângulo com o piso: L · cos 30° na primeira posição e L · cos 60° na segunda. A diferença entre elas é o deslocamento de 4 m.",
+    "texto": "A escada é a mesma nas duas posições: a hipotenusa vale L nas duas. O que muda é a distância do pé à parede, que é o cateto adjacente ao ângulo com o piso: L × cos 30° na primeira posição e L × cos 60° na segunda. A diferença entre elas é o deslocamento de 4 m.",
     "formulas": [
      "cateto adjacente = hipotenusa × cos do ângulo",
      "cos 30° = √3/2 | cos 60° = 1/2",
@@ -150,37 +149,31 @@
    "passos": [
     {
      "faz": "Escreva as duas distâncias à parede",
-     "conta": "d₁ = L · √3/2 | d₂ = L · 1/2",
-     "porque": "O piso é o cateto adjacente ao ângulo que a escada faz com ele, e a escada é a hipotenusa.",
+     "conta": "d₁ = L × cos 30° → d₁ = L × √3/2 | d₂ = L × cos 60° → d₂ = L × 1/2",
+     "porque": "d₁ é a distância do pé à parede na 1ª posição (30°) e d₂ na 2ª (60°). Ela é o cateto encostado no ângulo com o piso (cateto adjacente), e a escada é a hipotenusa: cos = adjacente/hipotenusa, então adjacente = L × cos. cos 30° = √3/2 e cos 60° = 1/2 (valores de tabela).",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a diferença a 4 m",
-     "conta": "L · √3/2 − L · 1/2 = 4 → L(√3 − 1)/2 = 4 → L = 8/(√3 − 1)",
-     "porque": "Mais deitada (30°), a escada fica mais longe da parede; a diferença é o trecho de 4 m da figura.",
+     "conta": "L × √3/2 − L × 1/2 = 4 → L × (√3 − 1)/2 = 4 → L = 8/(√3 − 1)",
+     "porque": "Mais deitada (30°), a escada fica mais longe da parede; a diferença é o trecho de 4 m da figura. O 2 que divide passa multiplicando e o (√3 − 1) passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Use √3 = 1,7",
      "conta": "L = 8/(1,7 − 1) → L = 8/0,7 → L ≈ 11,4 m",
-     "porque": "A prova manda usar 1,7.",
+     "porque": "A prova manda usar √3 = 1,7. A mais próxima de 11,4 m é 11 m, alternativa A; com √3 exato, L ≈ 10,9 m, também perto de 11.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "L ≈ 11,4 m → alternativa A (11 m)",
-     "porque": "A mais próxima de 11,4 m é 11 m; com √3 exato, L ≈ 10,9 m, também perto de 11.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — aproximadamente 11 m",
-   "checagem": "Com L = 11: d₁ = 11 · 0,85 = 9,35 m e d₂ = 11 · 0,5 = 5,5 m; a diferença é 3,85 m, perto dos 4 m. Com 13 m a diferença já seria 4,55 m.",
+   "checagem": "Com L = 11: d₁ = 11 × 0,85 = 9,35 m e d₂ = 11 × 0,5 = 5,5 m, e a diferença é 3,85 m, perto dos 4 m. Com 13 m a diferença já seria 4,55 m.",
    "erradas": {
-    "B": "13 m não confere: L(1,7 − 1)/2 = 13 · 0,35 = 4,55 m, longe dos 4 m.",
-    "C": "16 m não confere: 16 · 0,35 = 5,6 m de deslocamento, e não 4 m.",
-    "D": "18 m não confere: 18 · 0,35 = 6,3 m de deslocamento, e não 4 m."
+    "B": "13 m não confere: 13 × (1,7 − 1)/2 = 13 × 0,35 = 4,55 m de deslocamento, e não 4 m.",
+    "C": "16 m não confere: 16 × (1,7 − 1)/2 = 16 × 0,35 = 5,6 m de deslocamento, e não 4 m.",
+    "D": "18 m não confere: 18 × (1,7 − 1)/2 = 18 × 0,35 = 6,3 m de deslocamento, e não 4 m."
    },
-   "armadilha": "O dado é a diferença entre as duas distâncias à parede, não uma das distâncias; é preciso escrever as duas com o mesmo L e subtrair.",
+   "armadilha": "Tomar os 4 m como a distância do pé à parede na segunda posição: L = 4/cos 60° = 8 m, que nem está nas alternativas. Os 4 m são a diferença L × cos 30° − L × cos 60°, e L ≈ 11 m.",
    "alerta": "",
    "essencial": {
     "pede": "O comprimento L da escada, sabendo que o pé dela se desloca 4 m ao passar de 30° para 60°.",
@@ -196,19 +189,23 @@
   ],
   "quadro": [
    {
-    "linha": "d₁ = L · √3/2 | d₂ = L · 1/2",
-    "nota": "cateto adjacente = L × cos"
+    "linha": "d₁ = L × √3/2",
+    "nota": "cos 30° = √3/2"
    },
    {
-    "linha": "L · √3/2 − L · 1/2 = 4",
+    "linha": "d₂ = L × 1/2",
+    "nota": "cos 60° = 1/2"
+   },
+   {
+    "linha": "L × √3/2 − L × 1/2 = 4",
     "nota": "diferença das distâncias"
    },
    {
-    "linha": "L(√3 − 1)/2 = 4 → L = 8/(√3 − 1)",
+    "linha": "L = 8/(√3 − 1)",
     "nota": "o 2 passa multiplicando, o (√3 − 1) passa dividindo"
    },
    {
-    "linha": "L = 8/0,7 ≈ 11,4",
+    "linha": "L = 8/0,7",
     "nota": "com √3 = 1,7"
    }
   ],
@@ -222,7 +219,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2a85434d": {
   "n": "39",
@@ -236,8 +236,8 @@
    "antes": {
     "texto": "A água sobe porque a esfera ocupa espaço: o volume da esfera é o cilindro de água que subiu, com o raio do recipiente e altura de 5 cm. Os 60 % de capacidade e a altura de 30 cm só garantem que a água não transborda (18 cm + 5 cm = 23 cm, abaixo de 30 cm).",
     "formulas": [
-     "volume do cilindro = π·r²·h",
-     "volume da esfera = (4/3)·π·R³"
+     "volume do cilindro = π × r² × h",
+     "volume da esfera = (4/3) × π × R³"
     ],
     "simbolos": [
      [
@@ -258,65 +258,65 @@
    "passos": [
     {
      "faz": "Calcule o volume deslocado",
-     "conta": "V = π·10²·5 → V = 500π",
-     "porque": "Raio 10 cm (metade do diâmetro de 20 cm) e altura igual à subida do nível, 5 cm.",
+     "conta": "V = π × r² × h → V = π × 10² × 5 → V = 500π",
+     "porque": "A esfera mergulhada empurra para cima exatamente o seu volume de água. Essa água forma um cilindro, cujo volume é a área do círculo da base, π × r², vezes a altura h: raio 10 cm (metade do diâmetro de 20 cm) e altura igual à subida do nível, 5 cm. Os 60 % e os 30 cm só garantem que não transborda.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale ao volume da esfera",
-     "conta": "(4/3)·π·R³ = 500π → R³ = 500·3/4 → R³ = 375",
-     "porque": "O π se cancela; o 4/3 passa para o outro lado como 3/4.",
+     "conta": "(4/3) × π × R³ = 500π → R³ = (500 × 3)/4 → R³ = 375",
+     "porque": "O volume da esfera de raio R é (4/3) × π × R³, igual ao da água que subiu. O π se cancela; o 4/3 passa para o outro lado como 3/4.",
      "tipo": "calcular"
     },
     {
      "faz": "Fatore para usar o valor dado",
-     "conta": "R³ = 125·3 → R = 5·∛3",
-     "porque": "375 = 125 × 3 e 125 = 5³, então a raiz cúbica de 125 sai como 5.",
+     "conta": "R³ = 125 × 3 → R = ∛125 × ∛3 → R = 5∛3",
+     "porque": "375 = 125 × 3, e a raiz cúbica de um produto é o produto das raízes cúbicas. Como 125 = 5 × 5 × 5, ∛125 = 5; o ∛3 fica para a aproximação da prova.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a aproximação da prova",
-     "conta": "R = 5·1,4 → R = 7,0",
+     "conta": "R = 5 × 1,4 → R = 7,0",
      "porque": "A observação manda usar 1,4 para ∛3; o raio é 7,0 cm.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 7,0 cm",
-   "checagem": "Com R = 7, (4/3)·π·7³ = (4/3)·π·343 ≈ 457π, perto dos 500π deslocados; a diferença vem só de arredondar ∛3 ≈ 1,442 para 1,4 (com o valor mais preciso, R ≈ 7,21 cm). As outras opções ficam muito longe.",
+   "checagem": "Com R = 7, (4/3) × π × 7³ = (4/3) × π × 343 ≈ 457π, perto dos 500π deslocados; a diferença vem só de arredondar ∛3 ≈ 1,442 para 1,4 (com o valor mais preciso, R ≈ 7,21 cm). As outras opções ficam muito longe.",
    "erradas": {
-    "A": "2,4 cm não confere: uma esfera desse raio tem volume (4/3)·π·2,4³ ≈ 18π cm³ e faria a água subir só 18π ÷ 100π ≈ 0,18 cm, não 5 cm.",
-    "B": "3,0 cm não confere: o volume seria (4/3)·π·27 = 36π cm³, e a água subiria 36π ÷ 100π = 0,36 cm, não 5 cm.",
-    "C": "4,7 cm não confere: o volume seria (4/3)·π·4,7³ ≈ 138π cm³, e a água subiria cerca de 1,4 cm, não 5 cm."
+    "A": "2,4 cm não confere: uma esfera desse raio tem volume (4/3) × π × 2,4³ ≈ 18π cm³; dividido pela área da base do recipiente, π × 10² = 100π, a água subiria só (18π)/(100π) ≈ 0,18 cm, não 5 cm.",
+    "B": "3,0 cm sai de, na fatoração R³ = 125 × 3, ficar só com o 3. A raiz cúbica vale para os dois fatores: ∛125 = 5 e ∛3 ≈ 1,4, então R = 5 × 1,4 = 7,0 cm.",
+    "C": "4,7 cm não confere: o volume seria (4/3) × π × 4,7³ ≈ 138π cm³; dividido pela área da base, 100π, a água subiria cerca de 1,4 cm, não 5 cm."
    },
-   "armadilha": "Usar o diâmetro (20 cm) como raio do recipiente ou se perder nos dados de 60 % e 30 cm, que não entram na conta.",
+   "armadilha": "Na fatoração R³ = 125 × 3, ficar só com o 3 e marcar 3,0 cm, a alternativa B; a raiz cúbica vale para os dois fatores: ∛125 = 5 e ∛3 ≈ 1,4, então R = 5 × 1,4 = 7,0 cm.",
    "alerta": "",
    "essencial": {
     "pede": "O raio da esfera que faz a água subir 5 cm num cilindro de 20 cm de diâmetro.",
-    "chave": "π·10²·5 = 500π = (4/3)·π·R³ → R³ = 375 = 125·3 → R = 5∛3 ≈ 7,0 cm.",
+    "chave": "π × 10² × 5 = 500π = (4/3) × π × R³, então R³ = 375 = 125 × 3 e R = 5∛3 ≈ 7,0 cm.",
     "cuidado": "Raio do cilindro é metade do diâmetro; só a subida do nível mede o volume da esfera."
    }
   },
   "caminhos": [
    {
     "nome": "teste das alternativas",
-    "ideia": "Para subir 5 cm é preciso 500π cm³; R = 7 dá (4/3)·π·343 ≈ 457π, a única ordem de grandeza compatível."
+    "ideia": "Para subir 5 cm é preciso 500π cm³; R = 7 dá (4/3) × π × 343 ≈ 457π, a única ordem de grandeza compatível."
    }
   ],
   "quadro": [
    {
-    "linha": "V = π·10²·5 = 500π",
+    "linha": "V = π × r² × h → V = π × 10² × 5 → V = 500π",
     "nota": "água que subiu"
    },
    {
-    "linha": "(4/3)·π·R³ = 500π → R³ = 375",
+    "linha": "(4/3) × π × R³ = 500π → R³ = (500 × 3)/4 → R³ = 375",
     "nota": "iguala ao volume da esfera"
    },
    {
-    "linha": "R³ = 125·3 → R = 5∛3",
+    "linha": "R³ = 125 × 3 → R = ∛125 × ∛3 → R = 5∛3",
     "nota": "fatora o 375"
    },
    {
-    "linha": "R = 5·1,4 = 7,0",
+    "linha": "R = 5 × 1,4 → R = 7,0",
     "nota": "usa ∛3 ≈ 1,4"
    }
   ],
@@ -330,7 +330,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pce4f7105": {
   "n": "41",
@@ -366,33 +369,27 @@
    "pista": "Descubra onde s toca o eixo horizontal: é ali que r termina.",
    "passos": [
     {
-     "faz": "Ache a raiz de s",
+     "faz": "Ache onde s toca o eixo do tempo",
      "conta": "−2x + 0 + 12 = 0 → 2x = 12 → x = 6",
-     "porque": "No gráfico, r chega ao eixo do tempo no mesmo ponto em que s parte: (6, 0).",
+     "porque": "No eixo do tempo, y = 0: substituindo na equação de s, x = 6. No gráfico, r chega ao eixo do tempo no mesmo ponto em que s parte: (6, 0).",
      "tipo": "calcular"
     },
     {
      "faz": "Leia o outro ponto de r",
-     "conta": "r corta o eixo do lucro em 3 → (0, 3)",
-     "porque": "O gráfico marca 3 no eixo vertical.",
+     "conta": "(0, 3)",
+     "porque": "O gráfico marca 3 no eixo do lucro, onde x = 0.",
      "tipo": "localizar"
     },
     {
-     "faz": "Calcule a inclinação de r",
-     "conta": "m = (0 − 3)/(6 − 0) = −1/2 → y = −1/2 · x + 3",
-     "porque": "O coeficiente linear é o 3 lido no eixo.",
+     "faz": "Calcule a inclinação e escreva r",
+     "conta": "m = (0 − 3)/(6 − 0) → m = −1/2 | y = −1/2 × x + 3",
+     "porque": "Inclinação = variação de y dividida pela variação de x, de (0, 3) a (6, 0). Na forma y = mx + b, b é o valor de y em x = 0: o 3 lido no eixo do lucro.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe para a forma geral",
      "conta": "2y = −x + 6 → x + 2y − 6 = 0",
-     "porque": "Multiplique por 2 e leve tudo para a esquerda.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "x + 2y − 6 = 0 → alternativa A",
-     "porque": "É a reta da Down Health.",
+     "porque": "Forma geral é ax + by + c = 0 (tudo de um lado, igual a zero). Multiplique por 2; o −x passa para a esquerda somando e o 6 passa subtraindo: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -403,7 +400,7 @@
     "C": "x − 2y + 6 = 0 sai de errar o sinal da inclinação: passa por (0, 3), mas sobe (m = 1/2) e em (6, 0) dá 6 + 6 = 12, não 0.",
     "D": "−x − y − 3 = 0 não confere: em (0, 3) dá −3 − 3 = −6 e em (6, 0) dá −6 − 3 = −9; não passa por nenhum dos dois pontos."
    },
-   "armadilha": "O ponto de r no eixo do tempo não aparece no gráfico: tem de sair da equação de s.",
+   "armadilha": "r desce, então a inclinação é negativa, −1/2. Com o sinal trocado (+1/2), a reta por (0, 3) vira x − 2y + 6 = 0, a alternativa C, que sobe.",
    "alerta": "",
    "essencial": {
     "pede": "A equação geral da reta r da Down Health.",
@@ -419,16 +416,16 @@
   ],
   "quadro": [
    {
-    "linha": "−2x + 12 = 0 → x = 6",
-    "nota": "raiz de s"
+    "linha": "−2x + 0 + 12 = 0 → 2x = 12 → x = 6",
+    "nota": "s toca o eixo do tempo"
    },
    {
-    "linha": "(0, 3) e (6, 0)",
-    "nota": "pontos de r"
+    "linha": "(0, 3)",
+    "nota": "r corta o eixo do lucro"
    },
    {
-    "linha": "m = (0 − 3)/(6 − 0) = −1/2",
-    "nota": "inclinação"
+    "linha": "m = (0 − 3)/(6 − 0) → m = −1/2",
+    "nota": "inclinação de r"
    },
    {
     "linha": "2y = −x + 6 → x + 2y − 6 = 0",
@@ -450,7 +447,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0bbda4b6": {
   "n": "40",
@@ -486,26 +486,26 @@
    "passos": [
     {
      "faz": "Escreva a soma dos n primeiros dias",
-     "conta": "Sₙ = ((10 + 10n) × n)/2 → Sₙ = 5n(n + 1)",
-     "porque": "A soma de uma PA é a média do primeiro e do último termo vezes o número de termos. Tirando o 10 e dividindo por 2, sobra 5n(n + 1).",
+     "conta": "Sₙ = (10 + 10n) × n/2 → Sₙ = 10 × (1 + n) × n/2 → Sₙ = 5n(n + 1)",
+     "porque": "As vacinas por dia, 10, 20, 30, …, formam uma PA (progressão aritmética: cada termo é o anterior mais 10); no dia n são 10 × n = 10n. A soma de uma PA é (primeiro + último) × número de termos/2; Sₙ é o total dos n primeiros dias. Tirando o 10 em evidência, 10/2 = 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale à população",
      "conta": "5n(n + 1) ≥ 50000 → n(n + 1) ≥ 10000",
-     "porque": "A cidade fica imunizada quando o total aplicado alcança 50 000. O 5 que multiplica passa dividindo: 50 000 ÷ 5 = 10 000.",
+     "porque": "A cidade fica imunizada quando o total aplicado alcança 50 000. O 5 que multiplica passa dividindo: 50 000/5 = 10 000.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste o n perto de 100",
      "conta": "n = 99: 99 × 100 = 9900 < 10000 | n = 100: 100 × 101 = 10100 ≥ 10000",
-     "porque": "n(n + 1) é quase n²; n² = 10 000 dá n = 100. Em 99 dias ainda faltam doses; em 100 dias já passa.",
+     "porque": "n(n + 1) é quase n², e n² = 10 000 dá n = 100, porque 100 × 100 = 10 000. Em 99 dias ainda faltam doses; em 100 dias já passa.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "n = 100 dias → alternativa B",
-     "porque": "O enunciado pede o mínimo de dias: o primeiro n em que o acumulado chega a 50 000.",
+     "conta": "n = 100",
+     "porque": "O enunciado pede o mínimo de dias: o primeiro n em que o acumulado chega a 50 000, 100 dias, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -516,7 +516,7 @@
     "C": "150 dias não confere: em 100 dias já se aplicam 50 500 doses, mais que os 50 000 habitantes; 150 não é o mínimo.",
     "D": "160 dias não confere: o acumulado passa de 50 000 já no 100º dia (50 500 doses), então 160 não é o mínimo."
    },
-   "armadilha": "O que conta é a soma acumulada dos dias, não a quantidade aplicada num dia só.",
+   "armadilha": "Conferir só se o número de dias basta, e não se é o mínimo, e marcar a alternativa C: 150 dias dão 5 × 150 × 151 = 113 250 doses, mas 100 dias já dão 50 500 (e 99 dias, 49 500, não bastam).",
    "alerta": "",
    "essencial": {
     "pede": "O menor número de dias para o total de vacinas chegar a 50 000.",
@@ -532,24 +532,20 @@
   ],
   "quadro": [
    {
-    "linha": "Sₙ = ((10 + 10n) × n)/2",
+    "linha": "Sₙ = (10 + 10n) × n/2",
     "nota": "soma da PA"
    },
    {
     "linha": "Sₙ = 5n(n + 1)",
-    "nota": "simplifica"
+    "nota": "10/2 = 5"
    },
    {
-    "linha": "5n(n + 1) ≥ 50000 → n(n + 1) ≥ 10000",
+    "linha": "n(n + 1) ≥ 10000",
     "nota": "o 5 passa dividindo"
    },
    {
-    "linha": "100 × 101 = 10100 ≥ 10000",
-    "nota": "99 × 100 = 9900 não basta"
-   },
-   {
-    "linha": "n = 100",
-    "nota": "mínimo de dias"
+    "linha": "n = 100: 100 × 101 = 10100 ≥ 10000",
+    "nota": "99 dias não bastam"
    }
   ],
   "visual": null,
@@ -562,7 +558,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P55f4ad60": {
   "n": "38",
@@ -576,7 +575,7 @@
    "antes": {
     "texto": "Letras que devem ficar juntas viram um bloco só, que se permuta com as outras letras; depois o bloco se embaralha por dentro. ARSENELUPIN tem 11 letras, com E e N repetidos duas vezes cada, e esse desconto não pode ser esquecido.",
     "formulas": [
-     "anagramas = (número de unidades)! ÷ repetições × (ordens dentro do bloco)"
+     "anagramas = ((número de unidades)! × (ordens dentro do bloco))/(fatoriais das repetições)"
     ],
     "simbolos": [
      [
@@ -593,71 +592,69 @@
    "passos": [
     {
      "faz": "Conte letras e repetições",
-     "conta": "A, R, S, E, N, E, L, U, P, I, N → 11 letras | E: 2, N: 2",
-     "porque": "As demais (A, R, S, L, U, P, I) aparecem uma vez.",
+     "conta": "ARSENELUPIN: 11 letras | E: 2, N: 2",
+     "porque": "Sem o espaço: A, R, S, E, N, E, L, U, P, I, N. E e N aparecem duas vezes; as demais, uma vez. n! (fatorial de n) = n × (n − 1) × ... × 1: o número de ordens de n peças diferentes.",
      "tipo": "localizar"
     },
     {
      "faz": "Junte L, U e P num bloco",
-     "conta": "11 letras → [LUP] + 8 letras → 9 unidades",
-     "porque": "As três letras juntas ocupam o lugar de uma unidade só.",
+     "conta": "[LUP] + 8 letras = 9 unidades",
+     "porque": "As três letras juntas andam como uma peça só; com as 8 letras restantes, são 9 peças para ordenar.",
      "tipo": "calcular"
     },
     {
      "faz": "Permute as 9 unidades com repetição",
-     "conta": "9! → 9!/(2! · 2!) → 9!/4",
-     "porque": "O E e o N aparecem duas vezes; trocar letras iguais não cria anagrama novo.",
+     "conta": "9! → 9!/(2! × 2!) → 9!/4",
+     "porque": "Trocar os dois E de lugar dá a mesma palavra, então em 9! cada anagrama aparece 2! = 2 vezes por causa do E, e mais 2 vezes por causa do N: divide-se por 2! × 2! = 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Permute o bloco por dentro",
      "conta": "9!/4 → 9!/4 × 3! → (9! × 3!)/4",
-     "porque": "L, U e P podem ficar em 3! = 6 ordens dentro do bloco (LUP, LPU, ULP...).",
+     "porque": "Para cada arrumação das 9 peças, L, U e P podem ficar em 3! = 6 ordens dentro do bloco (LUP, LPU, ULP...); cada ordem combina com cada arrumação, por isso multiplica. É a alternativa D.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "(9! × 3!)/4 → alternativa D",
-     "porque": "É a expressão de D.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — (9! × 3!)/4",
-   "checagem": "Em números: 9! = 362 880; × 6 = 2 177 280; ÷ 4 = 544 320. Isso é menor que o total sem restrição, 11!/(2! · 2!) = 9 979 200, como deve ser.",
+   "checagem": "Em números: 9! = 362 880; × 6 = 2 177 280; 2 177 280/4 = 544 320. Isso é menor que o total sem restrição, 11!/(2! × 2!) = 9 979 200, como deve ser.",
    "erradas": {
     "A": "10!/2 não confere: com o bloco LUP são 9 unidades, não 10; o valor 1 814 400 também passa do total certo de 544 320.",
     "B": "9! × 6 sai de esquecer as repetições: 9! × 3!, sem dividir por 2! do E nem por 2! do N.",
-    "C": "(9! × 3!)/2 sai de descontar só uma repetição, a do E ou a do N; são duas, e o divisor é 2! · 2! = 4."
+    "C": "(9! × 3!)/2 sai de descontar só uma repetição, a do E ou a do N; são duas, e o divisor é 2! × 2! = 4."
    },
-   "armadilha": "Esquecer uma das letras repetidas: E e N aparecem duas vezes cada, e o divisor é 4, não 2.",
+   "armadilha": "Descontar só a repetição do E (ou só a do N) dá (9! × 3!)/2, a alternativa C; E e N aparecem duas vezes cada, e o divisor é 2! × 2! = 4.",
    "alerta": "",
    "essencial": {
     "pede": "O número de anagramas de ARSENELUPIN com L, U e P juntos.",
-    "chave": "Bloco LUP + 8 letras = 9 unidades: 9!/(2! · 2!) × 3!.",
+    "chave": "Bloco LUP + 8 letras = 9 unidades: 9!/(2! × 2!) × 3!.",
     "cuidado": "Divida pelas duas repetições (E e N) e multiplique pelas 3! ordens do bloco."
    }
   },
   "caminhos": [
    {
     "nome": "por posições",
-    "ideia": "O bloco ocupa 9 posições iniciais possíveis; as 8 letras restantes se arrumam em 8!/(2! · 2!) modos; × 3!: 9 × 8!/4 × 6 = (9! × 3!)/4."
+    "ideia": "O bloco ocupa 9 posições iniciais possíveis; as 8 letras restantes se arrumam em 8!/(2! × 2!) modos; × 3!: 9 × 8!/4 × 6 = (9! × 3!)/4."
    }
   ],
   "quadro": [
    {
-    "linha": "ARSENELUPIN: 11 letras ; E ×2, N ×2",
+    "linha": "ARSENELUPIN: 11 letras",
+    "nota": "contar as letras"
+   },
+   {
+    "linha": "E: 2, N: 2",
     "nota": "repetições"
    },
    {
-    "linha": "[LUP] + 8 = 9 unidades",
+    "linha": "[LUP] + 8 letras = 9 unidades",
     "nota": "bloco"
    },
    {
-    "linha": "9!/(2! · 2!) = 9!/4",
+    "linha": "9!/(2! × 2!)",
     "nota": "permutação com repetição"
    },
    {
-    "linha": "9!/4 × 3! = (9! × 3!)/4",
+    "linha": "(9! × 3!)/4",
     "nota": "ordens dentro do bloco"
    }
   ],
@@ -671,6 +668,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

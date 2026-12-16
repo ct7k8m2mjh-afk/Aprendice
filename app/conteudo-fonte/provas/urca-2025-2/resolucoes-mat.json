@@ -755,37 +755,37 @@
     {
      "faz": "Escreva a restrição para 2θ",
      "conta": "cos 2θ ≠ 0 → 2θ ≠ π/2 + kπ",
-     "porque": "A tangente de 2θ é sen 2θ/cos 2θ, e não se divide por zero.",
+     "porque": "A tangente é seno dividido por cosseno, tg 2θ = sen 2θ/cos 2θ, e não se divide por zero. O cosseno zera em π/2 e em 3π/2 (pontos de cima e de baixo do ciclo) e daí a cada meia volta: π/2 + kπ, com k inteiro (k ∈ Z).",
      "tipo": "calcular"
     },
     {
      "faz": "Divida tudo por 2",
-     "conta": "2θ ≠ π/2 + kπ → θ ≠ π/4 + kπ/2",
+     "conta": "θ ≠ (π/2)/2 + kπ/2 → θ ≠ π/4 + kπ/2",
      "porque": "O 2 que multiplica θ passa dividindo cada termo do outro lado.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte numa fração só",
-     "conta": "π/4 + 2kπ/4 → θ ≠ (2k + 1)π/4",
+     "conta": "θ ≠ π/4 + 2kπ/4 → θ ≠ (2k + 1)π/4",
      "porque": "Pondo tudo sobre 4, os valores proibidos são os múltiplos ímpares de π/4: π/4, 3π/4, 5π/4...",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare com as alternativas",
-     "conta": "θ ≠ (2k + 1)π/4, k ∈ Z → alternativa D",
-     "porque": "É exatamente a forma escrita na alternativa D.",
+     "faz": "Marque a alternativa D",
+     "conta": "",
+     "porque": "θ ≠ (2k + 1)π/4, com k inteiro (k ∈ Z), é exatamente a forma da alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — θ ≠ (2k + 1)π/4, com k inteiro",
-   "checagem": "Teste θ = π/4 (k = 0): 2θ = π/2 e tg(π/2) não existe, então ele tem de ser proibido. Teste θ = 0: tg 0 = 0 existe, então não pode ser proibido. Só a D proíbe π/4 e libera 0.",
+   "checagem": "Teste θ = π/4 (k = 0): 2θ = π/2 e tg(π/2) não existe, então ele tem de ser proibido. Teste θ = 0: tg 0 = 0 existe, então não pode ser proibido. Só a alternativa D proíbe π/4 e libera 0.",
    "erradas": {
     "A": "θ ≠ kπ/2 sai de proibir os zeros da tangente (tg 2θ = 0 quando 2θ = kπ); ela proíbe θ = 0, onde tg 0 = 0 existe, e libera θ = π/4, onde não existe.",
     "B": "θ ≠ kπ/4 não confere: proíbe θ = 0, onde tg 0 = 0 existe normalmente.",
-    "C": "θ ≠ kπ não confere: libera θ = π/4, e tg(2·π/4) = tg(π/2) não existe.",
+    "C": "θ ≠ kπ não confere: libera θ = π/4, e tg(2 × π/4) = tg(π/2) não existe.",
     "E": "θ ≠ 2kπ não confere: libera θ = π/4, onde tg(π/2) não existe, e proíbe θ = 0, onde a tangente vale 0."
    },
-   "armadilha": "Aplicar a restrição de tg θ (θ ≠ π/2 + kπ) sem levar em conta que o ângulo é 2θ, ou confundir onde a tangente não existe com onde ela vale zero.",
+   "armadilha": "Proibir os zeros da tangente em vez dos pontos onde ela não existe: tg 2θ = 0 quando 2θ = kπ, o que dá θ ≠ kπ/2, alternativa A. A tangente não existe onde o cosseno zera: 2θ ≠ π/2 + kπ.",
    "alerta": "",
    "essencial": {
     "pede": "Os valores de θ que precisam ser excluídos para tg 2θ existir.",
@@ -796,17 +796,13 @@
   "caminhos": [
    {
     "nome": "teste de valores",
-    "ideia": "Teste θ = 0 (tg existe) e θ = π/4 (tg(π/2) não existe): a única alternativa que libera 0 e proíbe π/4 é a D."
+    "ideia": "Teste θ = 0 (tg existe) e θ = π/4 (tg(π/2) não existe): a única alternativa que libera 0 e proíbe π/4 é a alternativa D."
    }
   ],
   "quadro": [
    {
-    "linha": "tg 2θ = sen 2θ / cos 2θ",
-    "nota": "definição"
-   },
-   {
-    "linha": "cos 2θ ≠ 0 → 2θ ≠ π/2 + kπ",
-    "nota": "não dividir por zero"
+    "linha": "2θ ≠ π/2 + kπ",
+    "nota": "cosseno não pode ser zero"
    },
    {
     "linha": "θ ≠ π/4 + kπ/2",
@@ -827,7 +823,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pef3d0934": {
   "n": "25",
@@ -862,25 +861,19 @@
     {
      "faz": "Converta litros para dm³",
      "conta": "729 L → 729 dm³",
-     "porque": "Cada litro é exatamente 1 dm³.",
+     "porque": "Cada litro é exatamente 1 dm³ (decímetro cúbico: um cubinho de 1 dm = 10 cm de aresta).",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz cúbica",
-     "conta": "a³ = 729 → a = ∛729 → a = 9 dm",
-     "porque": "9 × 9 × 9 = 729.",
+     "conta": "V = a³ → 729 = a³ → a = ∛729 → a = 9 dm",
+     "porque": "Caixa cúbica tem as três arestas iguais, e o volume do cubo é a aresta multiplicada três vezes, V = a³. A raiz cúbica desfaz o cubo: 9 × 9 × 9 = 729.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe para metros",
      "conta": "9 dm → 9/10 m → 0,9 m",
-     "porque": "1 m = 10 dm.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "0,9 m → alternativa A",
-     "porque": "É a aresta em metros.",
+     "porque": "1 m = 10 dm, então cada dm é 1/10 de metro. A aresta mede 0,9 m, a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -892,11 +885,11 @@
     "D": "81 m não confere: 81 m é a aresta de um cubo de 531.441 m³, muito mais que 729 litros.",
     "E": "90 m sai de trocar a unidade: a aresta é 90 cm, não 90 m."
    },
-   "armadilha": "729 L não é 729 m³: a raiz cúbica 9 está em decímetros.",
+   "armadilha": "729 litros não são 729 m³: quem tira a raiz cúbica e escreve 9 m marca a alternativa B, mas esse 9 está em decímetros, e 9 dm = 0,9 m.",
    "alerta": "",
    "essencial": {
     "pede": "A aresta do cubo de 729 litros, em metros.",
-    "chave": "729 L = 729 dm³; ∛729 = 9 dm = 0,9 m.",
+    "chave": "729 L = 729 dm³ | ∛729 = 9 dm = 0,9 m.",
     "cuidado": "Converta antes de responder em metros."
    }
   },
@@ -908,15 +901,15 @@
   ],
   "quadro": [
    {
-    "linha": "729 L = 729 dm³",
+    "linha": "729 L → 729 dm³",
     "nota": "1 L = 1 dm³"
    },
    {
-    "linha": "a³ = 729 → a = ∛729 = 9 dm",
+    "linha": "V = a³ → 729 = a³ → a = ∛729 → a = 9 dm",
     "nota": "raiz cúbica"
    },
    {
-    "linha": "9 dm = 9/10 m = 0,9 m",
+    "linha": "9 dm → 9/10 m → 0,9 m",
     "nota": "dm para m"
    }
   ],
@@ -930,7 +923,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3106593b": {
   "n": "24",
@@ -967,26 +963,26 @@
    "passos": [
     {
      "faz": "Teste a alternativa A",
-     "conta": "3 pontos na mesma reta → infinitos planos",
-     "porque": "Pontos colineares ficam em todos os planos que contêm aquela reta; falta o \"não colineares\". A é falsa.",
+     "conta": "3 pontos na mesma reta: infinitos planos",
+     "porque": "Pontos colineares (na mesma reta) ficam em todos os planos que contêm aquela reta; falta o \"não colineares\". A alternativa A é falsa.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste B e C",
-     "conta": "2 planos secantes → 1 reta (infinitos pontos) | reta paralela ao chão × reta do chão em outra direção: reversas",
-     "porque": "Duas paredes se encontram numa reta inteira, com infinitos pontos: B é falsa. Uma reta no teto paralela ao chão e uma reta do chão em outra direção não são paralelas: C é falsa.",
+     "faz": "Teste as alternativas B e C",
+     "conta": "2 planos secantes: interseção = 1 reta (infinitos pontos) | reta paralela ao chão e reta do chão em outra direção: reversas",
+     "porque": "Dois planos secantes (que se cortam), como duas paredes, se encontram numa reta inteira, com infinitos pontos: a alternativa B é falsa. Uma reta no teto paralela ao chão e uma reta do chão em outra direção são reversas (não se cortam e não estão num mesmo plano), não paralelas: a alternativa C é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste D na quina da sala",
-     "conta": "chão ∩ parede 1 ∩ parede 2 → 1 ponto (o canto)",
-     "porque": "Chão e duas paredes são três planos distintos e só têm em comum o canto. Então pode ser um ponto: D é verdadeira.",
+     "conta": "chão ∩ parede 1 ∩ parede 2 = 1 ponto (o canto)",
+     "porque": "Chão e duas paredes são três planos distintos e só têm em comum (∩ é a interseção) o canto. Então a interseção pode ser um ponto: a alternativa D é verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "D verdadeira → E falsa → alternativa D",
-     "porque": "Como D é verdadeira, \"Nenhuma das anteriores\" cai.",
+     "conta": "",
+     "porque": "Como a alternativa D é verdadeira, a alternativa E (\"Nenhuma das anteriores\") é falsa. Resposta: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -996,7 +992,7 @@
     "A": "Falsa: três pontos colineares estão em infinitos planos. Só três pontos não colineares determinam um plano.",
     "B": "Falsa: dois planos distintos que se cortam têm uma reta em comum, com infinitos pontos; se forem o mesmo plano, também são infinitos.",
     "C": "Falsa: a reta paralela ao plano pode ser reversa a retas dele. Uma reta do teto paralela ao chão não é paralela a uma reta do chão em outra direção.",
-    "E": "Falsa: a alternativa D é verdadeira."
+    "E": "\"Nenhuma das anteriores\" só valeria se as quatro primeiras fossem falsas, mas a alternativa D é verdadeira: chão e duas paredes têm só o canto em comum."
    },
    "armadilha": "Esquecer a condição \"não colineares\" na alternativa A, que parece a frase do livro.",
    "alerta": "",
@@ -1014,16 +1010,16 @@
   ],
   "quadro": [
    {
-    "linha": "3 pontos colineares → infinitos planos",
-    "nota": "A falsa"
+    "linha": "3 pontos na mesma reta: infinitos planos",
+    "nota": "alternativa A falsa"
    },
    {
-    "linha": "2 planos secantes → 1 reta",
-    "nota": "B falsa"
+    "linha": "2 planos secantes: interseção = 1 reta (infinitos pontos) | reta paralela ao chão e reta do chão em outra direção: reversas",
+    "nota": "alternativas B e C falsas"
    },
    {
-    "linha": "chão ∩ parede ∩ parede → 1 ponto",
-    "nota": "D verdadeira"
+    "linha": "chão ∩ parede 1 ∩ parede 2 = 1 ponto (o canto)",
+    "nota": "alternativa D verdadeira"
    }
   ],
   "visual": null,
@@ -1036,7 +1032,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P41db8b44": {
   "n": "27",
@@ -1078,43 +1077,37 @@
     {
      "faz": "Ache o ponto médio",
      "conta": "M = ((−2 + 3)/2, (−1 + 8)/2) → M = (1/2, 7/2)",
-     "porque": "A mediatriz corta o segmento exatamente no meio.",
+     "porque": "A mediatriz de XY é a reta perpendicular a XY que passa pelo seu ponto médio; o ponto médio é a média das coordenadas.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a inclinação de XY",
-     "conta": "m = (8 − (−1))/(3 − (−2)) = 9/5",
+     "conta": "m = (8 − (−1))/(3 − (−2)) → m = 9/5",
      "porque": "Variação de y dividida pela variação de x.",
      "tipo": "calcular"
     },
     {
      "faz": "Tome a perpendicular",
      "conta": "m' = −1/(9/5) → m' = −5/9",
-     "porque": "Inverta a fração e troque o sinal.",
+     "porque": "Retas perpendiculares têm inclinações de produto −1: inverta a fração e troque o sinal.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o coeficiente linear",
-     "conta": "7/2 = −5/9 · 1/2 + b → b = 7/2 + 5/18 = 34/9",
-     "porque": "Substitua M na reta y = −5/9 · x + b: 63/18 + 5/18 = 68/18 = 34/9.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "y = −5/9 · x + 34/9 → alternativa A",
-     "porque": "É a mediatriz pedida.",
+     "conta": "7/2 = −5/9 × 1/2 + b → b = 7/2 + 5/18 → b = 34/9",
+     "porque": "Na reta y = mx + b, b é o valor de y em x = 0. Substitua M na reta y = −5/9 × x + b: −5/9 × 1/2 = −5/18, que passa para o outro lado somando; 7/2 = 63/18, e 63/18 + 5/18 = 68/18 = 34/9. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — y = −5/9 · x + 34/9",
+   "resposta": "Alternativa A — y = −5/9 × x + 34/9",
    "checagem": "Pela definição: um ponto da mediatriz fica à mesma distância de X e de Y. Tome x = −1 na reta: y = 5/9 + 34/9 = 39/9 = 13/3. A distância ao quadrado até X é 1 + (16/3)² = 265/9; até Y é 16 + (11/3)² = 144/9 + 121/9 = 265/9. Iguais.",
    "erradas": {
     "B": "y = −x − 34/5 não confere: a inclinação −1 não é perpendicular a 9/5, e em x = 1/2 a reta dá −73/10, não 7/2.",
-    "C": "y = −9/5 · x − 34/5 não confere: só trocou o sinal de 9/5 sem inverter a fração, e em x = 1/2 dá −77/10, não 7/2.",
-    "D": "y = −9/5 · x + 34/5 não confere: inclinação com o sinal trocado mas sem inverter (o produto 9/5 · (−9/5) não é −1), e em x = 1/2 dá 59/10, não 7/2.",
-    "E": "y = 9/5 · x + 34/5 não confere: 9/5 é a inclinação da própria XY, paralela ao segmento, e em x = 1/2 dá 77/10, não 7/2."
+    "C": "y = −9/5 × x − 34/5 não confere: só trocou o sinal de 9/5 sem inverter a fração, e em x = 1/2 dá −77/10, não 7/2.",
+    "D": "y = −9/5 × x + 34/5 sai de isolar a letra errada: a mediatriz é 10x + 18y = 68 (pontos à mesma distância de X e de Y); isolando x sai x = −9/5 × y + 34/5, e trocar x por y dá a D. Isolando y: y = −5/9 × x + 34/9.",
+    "E": "y = 9/5 × x + 34/5 não confere: 9/5 é a inclinação da própria XY, paralela ao segmento, e em x = 1/2 dá 77/10, não 7/2."
    },
-   "armadilha": "A inclinação perpendicular exige inverter a fração E trocar o sinal: −5/9, não −9/5.",
+   "armadilha": "A inclinação perpendicular exige inverter a fração e trocar o sinal: −5/9. Só trocar o sinal de 9/5 dá −9/5, a inclinação das alternativas C e D.",
    "alerta": "",
    "essencial": {
     "pede": "A equação da mediatriz de XY, com X(−2, −1) e Y(3, 8).",
@@ -1125,24 +1118,24 @@
   "caminhos": [
    {
     "nome": "equidistância",
-    "ideia": "Iguale as distâncias de (x, y) a X e a Y: (x + 2)² + (y + 1)² = (x − 3)² + (y − 8)² → 10x + 18y = 68 → y = −5/9 · x + 34/9."
+    "ideia": "Iguale as distâncias de (x, y) a X e a Y: (x + 2)² + (y + 1)² = (x − 3)² + (y − 8)² → 10x + 18y = 68 → y = −5/9 × x + 34/9."
    }
   ],
   "quadro": [
    {
-    "linha": "M = (1/2, 7/2)",
+    "linha": "M = ((−2 + 3)/2, (−1 + 8)/2) → M = (1/2, 7/2)",
     "nota": "ponto médio"
    },
    {
-    "linha": "m = 9/5",
+    "linha": "m = (8 − (−1))/(3 − (−2)) → m = 9/5",
     "nota": "inclinação de XY"
    },
    {
-    "linha": "m' = −5/9",
+    "linha": "m' = −1/(9/5) → m' = −5/9",
     "nota": "inverte e troca o sinal"
    },
    {
-    "linha": "b = 7/2 + 5/18 = 34/9",
+    "linha": "7/2 = −5/9 × 1/2 + b → b = 7/2 + 5/18 → b = 34/9",
     "nota": "passa por M"
    }
   ],
@@ -1161,7 +1154,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P0f62dd9c": {
   "n": "26",
@@ -1176,7 +1173,7 @@
    "antes": {
     "texto": "Quando algumas letras precisam ficar juntas, amarre-as num bloco e trate o bloco como uma letra só. Conte primeiro as ordens dos elementos de fora com o bloco e, depois, as ordens das letras dentro do bloco. As duas contagens se multiplicam, porque cada ordem de fora combina com cada ordem de dentro.",
     "formulas": [
-     "permutação de n elementos distintos: n! = n · (n − 1) · ... · 1",
+     "permutação de n elementos distintos: n! = n × (n − 1) × ... × 1",
      "com bloco: (ordens com o bloco) × (ordens dentro do bloco)"
     ],
     "simbolos": [
@@ -1186,7 +1183,7 @@
      ],
      [
       "n!",
-      "fatorial de n: produto de n até 1, por exemplo 5! = 5 · 4 · 3 · 2 · 1"
+      "fatorial de n: produto de n até 1, por exemplo 5! = 5 × 4 × 3 × 2 × 1"
      ]
     ]
    },
@@ -1194,66 +1191,66 @@
    "passos": [
     {
      "faz": "Separe vogais e consoantes",
-     "conta": "LEANDRO → vogais: E, A, O | consoantes: L, N, D, R",
-     "porque": "São 7 letras, todas diferentes. As 3 vogais precisam ficar juntas, então elas formam o bloco.",
+     "conta": "vogais: E, A, O | consoantes: L, N, D, R",
+     "porque": "LEANDRO tem 7 letras, todas diferentes. As 3 vogais precisam ficar juntas, então elas formam um bloco.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os elementos com o bloco",
-     "conta": "[EAO] + L + N + D + R → 5 elementos → 5! = 120",
-     "porque": "O bloco ocupa o lugar de uma letra só. Sobram 5 elementos diferentes para ordenar em fila.",
+     "conta": "[EAO], L, N, D, R: 5 elementos | 5! = 5 × 4 × 3 × 2 × 1 = 120",
+     "porque": "O bloco ocupa o lugar de uma letra só. Sobram 5 elementos diferentes para ordenar em fila: 5 opções para o 1º lugar, 4 para o 2º, e assim até 1, produto que se escreve 5! (fatorial de 5).",
      "tipo": "calcular"
     },
     {
      "faz": "Permute as vogais dentro do bloco",
-     "conta": "E, A, O → 3! = 6",
+     "conta": "3! = 3 × 2 × 1 = 6",
      "porque": "Dentro do bloco as vogais podem aparecer em qualquer ordem (EAO, AEO, OAE...), e cada ordem gera um anagrama diferente.",
      "tipo": "calcular"
     },
     {
-     "faz": "Multiplique e marque",
-     "conta": "120 · 6 → 720 → alternativa D",
-     "porque": "Cada uma das 120 ordens de fora combina com cada uma das 6 ordens de dentro.",
+     "faz": "Multiplique",
+     "conta": "5! × 3! = 120 × 6 = 720",
+     "porque": "Cada uma das 120 ordens de fora combina com cada uma das 6 ordens de dentro (princípio multiplicativo): 720 anagramas, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 720 anagramas",
-   "checagem": "Pense pela posição do bloco: as 3 vogais juntas podem começar na 1ª, 2ª, 3ª, 4ª ou 5ª casa (5 posições); as vogais se ordenam de 3! = 6 modos e as 4 consoantes, nas 4 casas restantes, de 4! = 24 modos. 5 · 6 · 24 = 720.",
+   "checagem": "Pense pela posição do bloco: as 3 vogais juntas podem começar na 1ª, 2ª, 3ª, 4ª ou 5ª casa (5 posições), as vogais se ordenam de 3! = 6 modos e as 4 consoantes, nas 4 casas restantes, de 4! = 24 modos. 5 × 6 × 24 = 720.",
    "erradas": {
     "A": "60 não confere: só a ordem dos 5 elementos com o bloco já dá 5! = 120, e qualquer arrumação das vogais só aumenta esse número.",
     "B": "120 sai de parar no bloco: 5! = 120, esquecendo que as vogais dentro dele trocam de lugar (× 3! = 6).",
-    "C": "360 sai de multiplicar por 3 em vez de 3!: 120 · 3 = 360. As 3 vogais se ordenam de 3 · 2 · 1 = 6 modos.",
-    "E": "840 não confere: toda contagem com o bloco é 120 vezes o número de ordens das vogais, e 840 ÷ 120 = 7, que não é 3! = 6."
+    "C": "360 sai de multiplicar por 3 em vez de 3!: 120 × 3 = 360. As 3 vogais se ordenam de 3 × 2 × 1 = 6 modos.",
+    "E": "840 não confere: toda contagem com o bloco é 120 vezes o número de ordens das vogais, e 840/120 = 7, que não é 3! = 6."
    },
-   "armadilha": "Depois de amarrar as vogais num bloco, é preciso multiplicar pelas 3! ordens das vogais dentro dele.",
+   "armadilha": "Amarrar as vogais num bloco e parar em 5! = 120, alternativa B: as 3 vogais ainda trocam de lugar dentro do bloco (× 3! = 6).",
    "alerta": "",
    "essencial": {
     "pede": "O número de anagramas de LEANDRO com as vogais E, A, O juntas.",
-    "chave": "Bloco das vogais + 4 consoantes = 5 elementos: 5! · 3! = 120 · 6 = 720.",
+    "chave": "Bloco das vogais + 4 consoantes = 5 elementos: 5! × 3! = 120 × 6 = 720.",
     "cuidado": "Não esqueça a permutação interna do bloco."
    }
   },
   "caminhos": [
    {
     "nome": "posição do bloco",
-    "ideia": "o bloco de 3 vogais começa em 5 posições possíveis: 5 · 3! · 4! = 5 · 6 · 24 = 720"
+    "ideia": "o bloco de 3 vogais começa em 5 posições possíveis: 5 × 3! × 4! = 5 × 6 × 24 = 720"
    }
   ],
   "quadro": [
    {
-    "linha": "LEANDRO: vogais E, A, O; consoantes L, N, D, R",
+    "linha": "vogais: E, A, O | consoantes: L, N, D, R",
     "nota": "separar o que fica junto"
    },
    {
-    "linha": "[EAO] L N D R → 5! = 120",
+    "linha": "5! = 5 × 4 × 3 × 2 × 1 = 120",
     "nota": "o bloco conta como um elemento"
    },
    {
-    "linha": "dentro do bloco → 3! = 6",
+    "linha": "3! = 3 × 2 × 1 = 6",
     "nota": "as vogais trocam de lugar"
    },
    {
-    "linha": "120 · 6 = 720",
+    "linha": "5! × 3! = 120 × 6 = 720",
     "nota": "multiplicar as duas contagens"
    }
   ],
@@ -1267,7 +1264,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pef9d892c": {
   "n": "23",
@@ -1297,38 +1297,38 @@
    "passos": [
     {
      "faz": "Isole a potência",
-     "conta": "10·2^(−3x) = 1 → 2^(−3x) = 1/10 → 2^(3x) = 10",
-     "porque": "O 10 que multiplica passa dividindo; invertendo os dois lados, o expoente fica positivo.",
+     "conta": "10 × 2^(−3x) = 1 → 2^(−3x) = 1/10 → 2^(3x) = 10",
+     "porque": "O 10 que multiplica passa dividindo. Como 2^(−3x) = 1/2^(3x) (expoente negativo indica o inverso), invertendo os dois lados o expoente fica positivo: 2^(3x) = 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique log dos dois lados",
-     "conta": "log 2^(3x) = log 10 → 3x·log 2 = log 10",
-     "porque": "O log transforma o expoente em fator multiplicando.",
+     "conta": "log 2^(3x) = log 10 → 3x × log 2 = log 10",
+     "porque": "10 não é potência inteira de 2, então não dá para igualar bases. O log (logaritmo decimal: o expoente a que se eleva 10 para obter o número) tem a propriedade log a^m = m × log a, que traz o expoente 3x para a frente, multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva log 10 como nas alternativas",
-     "conta": "log 10 = log(2·5) = log 2 + log 5",
-     "porque": "10 = 2·5 e log do produto é a soma. Todas as alternativas trabalham com logs de 2, 3 e 5.",
+     "conta": "log 10 = log(2 × 5) = log 2 + log 5",
+     "porque": "10 = 2 × 5, e o log de um produto é a soma dos logs: log(a × b) = log a + log b. As alternativas escrevem tudo com logs de 2, 3 e 5.",
      "tipo": "calcular"
     },
     {
-     "faz": "Isole x e ligue à alternativa",
-     "conta": "x = (log 2 + log 5)/(3·log 2) → alternativa E",
-     "porque": "O 3·log 2 que multiplica x passa dividindo.",
+     "faz": "Isole x",
+     "conta": "3x × log 2 = log 2 + log 5 → x = (log 2 + log 5)/(3 × log 2)",
+     "porque": "O 3 × log 2 que multiplica x passa dividindo. É a expressão da alternativa E.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa E — x = (log 2 + log 5)/(3·log 2)",
+   "resposta": "Alternativa E — x = (log 2 + log 5)/(3 log 2)",
    "checagem": "Como log 2 + log 5 = log 10 = 1, x = 1/(3·0,301) ≈ 1,107. Substituindo: 2^(−3·1,107) = 2^(−3,32) ≈ 0,1, e 10·0,1 = 1.",
    "erradas": {
-    "A": "(log 5 − log 2)/(3·log 2) sai de trocar log 10 por log(5/2) = log 5 − log 2. Testando: esse x ≈ 0,441 dá 10·2^(−3x) = 4, não 1.",
-    "B": "(log 5 − log 3)/(3·log 2) não confere: esse x ≈ 0,246 dá 10·2^(−3x) = 6, não 1.",
-    "C": "(log 3 + log 5)/(2·log 3) não confere: o 3 nem aparece na equação; esse x ≈ 1,232 dá 10·2^(−3x) ≈ 0,77.",
-    "D": "(log 2 + log 3)/(2·log 3) não confere: esse x ≈ 0,815 dá 10·2^(−3x) ≈ 1,83, não 1."
+    "A": "Quem desmonta log 10 = log(2 × 5) com a regra do quociente escreve log 5 − log 2 no lugar de log 2 + log 5; isso é log(5/2), não log 10. Com esse x ≈ 0,441, 10 × 2^(−3x) = 4, não 1.",
+    "B": "Quem acerta o denominador 3 log 2 (que vem de 2^(3x)) mas erra o numerador fica com log 5 − log 3 = log(5/3), que não é log 10; o numerador tem de ser log 10 = log 2 + log 5. Com esse x ≈ 0,246, 10 × 2^(−3x) = 6, não 1.",
+    "C": "(log 3 + log 5)/(2 log 3) = log 15/(2 log 3) é a solução de outra equação, 3^(2x) = 15: o 3 nem aparece em 10 × 2^(−3x) = 1. Teste: esse x ≈ 1,232 dá 10 × 2^(−3x) ≈ 0,77, não 1.",
+    "D": "(log 2 + log 3)/(2 log 3) = log 6/(2 log 3) é a solução de outra equação, 3^(2x) = 6: o 3 nem aparece em 10 × 2^(−3x) = 1. Teste: esse x ≈ 0,815 dá 10 × 2^(−3x) ≈ 1,83, não 1."
    },
-   "armadilha": "Errar o sinal ao desmontar log 10: é log 2 + log 5 (produto), não log 5 − log 2.",
+   "armadilha": "Desmontar log 10 com sinal de menos dá log 5 − log 2, da alternativa A; como 10 = 2 × 5 é produto, log 10 = log 2 + log 5.",
    "alerta": "",
    "essencial": {
     "pede": "A solução de 10·2^(−3x) = 1 escrita com logaritmos decimais.",
@@ -1344,20 +1344,20 @@
   ],
   "quadro": [
    {
-    "linha": "10·2^(−3x) = 1 → 2^(3x) = 10",
+    "linha": "2^(3x) = 10",
     "nota": "isolar a potência"
    },
    {
-    "linha": "3x·log 2 = log 10",
+    "linha": "3x × log 2 = log 10",
     "nota": "log dos dois lados"
    },
    {
-    "linha": "log 10 = log 2 + log 5",
-    "nota": "10 = 2·5"
+    "linha": "log 10 = log(2 × 5) = log 2 + log 5",
+    "nota": "10 = 2 × 5"
    },
    {
-    "linha": "x = (log 2 + log 5)/(3·log 2)",
-    "nota": "3·log 2 passa dividindo"
+    "linha": "x = (log 2 + log 5)/(3 × log 2)",
+    "nota": "3 × log 2 passa dividindo"
    }
   ],
   "visual": null,
@@ -1370,7 +1370,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P464fe526": {
   "n": "29",
@@ -1420,20 +1423,20 @@
    "passos": [
     {
      "faz": "Teste o somatório da alternativa A",
-     "conta": "Σ (3n + 1), n de 1 a 20: a1 = 4 | a20 = 61 → ((4 + 61) · 20)/2 = 650",
-     "porque": "As parcelas 4, 7, 10, ... formam uma PA de razão 3; a soma dá exatamente 650. A é verdadeira.",
+     "conta": "a1 = 3 × 1 + 1 = 4 | a20 = 3 × 20 + 1 = 61 | ((4 + 61) × 20)/2 = 650",
+     "porque": "Σ (3n + 1), com n de 1 a 20, é a soma das parcelas 3n + 1 para n = 1, 2, ..., 20: 4, 7, 10, ..., 61. Elas formam uma PA (progressão aritmética: cada termo é o anterior mais o mesmo valor, aqui 3), e soma da PA = (primeiro + último) × n/2. Dá 650: a alternativa A é verdadeira.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste B, C e E pela condição 2b = a + c",
-     "conta": "B: f(x) = ax + b preserva diferenças iguais | C: 2n = m + p e n² = mp → (m − p)² = 0 | E: multiplicando por mnp → (m, n, p)",
-     "porque": "Função afim multiplica as diferenças pelo mesmo número; PA e PG ao mesmo tempo obriga m = p e daí n = m; em E, 1/np, 1/mp, 1/mn são m, n, p divididos por mnp, logo seguem em PA. As três são verdadeiras.",
+     "faz": "Teste as alternativas B, C e E",
+     "conta": "f(n) − f(m) = a(n − m) | f(p) − f(n) = a(p − n) | (m + p)² = 4mp → (m − p)² = 0 | 1/np = m/(mnp) | 1/mp = n/(mnp) | 1/mn = p/(mnp)",
+     "porque": "Três números estão em PA quando a diferença se repete; em PG, quando a razão se repete. Alternativa B: a função afim multiplica as diferenças pelo mesmo número a. Alternativa C: PA dá 2n = m + p e PG dá n² = mp; daí (m + p)² = 4mp, o que obriga m = p e n = m. Alternativa E: os três termos são m, n, p divididos por mnp, logo seguem em PA. As três são verdadeiras.",
      "tipo": "eliminar"
     },
     {
      "faz": "Some a PG infinita da alternativa D",
-     "conta": "x + x/3 + x/9 + ... → x/(1 − 1/3) → (3x)/2",
-     "porque": "A partir de x, a razão é 1/3, que está entre −1 e 1, então a soma infinita existe e vale o primeiro termo dividido por 1 menos a razão.",
+     "conta": "x + x/3 + x/9 + ... = x/(1 − 1/3) → x/(2/3) → (3x)/2",
+     "porque": "O 1 da frente fica de fora. A partir de x, cada termo é o anterior vezes 1/3: PG (progressão geométrica) de razão 1/3, entre −1 e 1. A soma infinita vale o primeiro termo dividido por 1 menos a razão.",
      "tipo": "calcular"
     },
     {
@@ -1444,20 +1447,20 @@
     },
     {
      "faz": "Ligue à alternativa incorreta",
-     "conta": "x = 2 ≠ 2/3 → D é falsa → alternativa D",
-     "porque": "O comando pede a INCORRETA, e a única afirmação falsa é a D.",
+     "conta": "",
+     "porque": "A solução é x = 2, e não 2/3: a afirmação da alternativa D é a falsa, e o comando pede a INCORRETA.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a afirmação de que a solução de 1 + x + x/3 + x/9 + x/27 + x/81 + ... = 4 é x = 2/3; a solução verdadeira é x = 2.",
    "checagem": "Substitua os dois valores na equação: com x = 2, 1 + (3 · 2)/2 = 1 + 3 = 4, fecha; com x = 2/3, 1 + (3 · 2/3)/2 = 1 + 1 = 2, que não é 4. A afirmação D falha.",
    "erradas": {
-    "A": "A é verdadeira: a soma da PA 4, 7, ..., 61 dá ((4 + 61) · 20)/2 = 650. Quem a marca costuma somar 20 parcelas iguais a 3n ou esquecer o +1 de cada termo (3 · 210 = 630).",
-    "B": "B é verdadeira: com f(x) = ax + b, f(n) − f(m) = a(n − m) e f(p) − f(n) = a(p − n); diferenças iguais continuam iguais.",
-    "C": "C é verdadeira: 2n = m + p e n² = mp dão (m + p)² = 4mp, ou seja, (m − p)² = 0; logo m = p e n = m.",
-    "E": "E é verdadeira: 1/np, 1/mp, 1/mn são m/(mnp), n/(mnp), p/(mnp); como m, n, p está em PA, a sequência também está."
+    "A": "Quem esquece o + 1 de cada parcela soma só 3 × (1 + 2 + … + 20) = 3 × 210 = 630, acha a igualdade errada e marca esta. Com o + 1, as parcelas 4, 7, …, 61 formam uma PA e somam ((4 + 61) × 20)/2 = 650: a afirmação é verdadeira.",
+    "B": "A afirmação é verdadeira: com f(x) = ax + b, f(n) − f(m) = a(n − m) e f(p) − f(n) = a(p − n); diferenças iguais continuam iguais.",
+    "C": "A afirmação é verdadeira: 2n = m + p e n² = mp dão (m + p)² = 4mp, ou seja, (m − p)² = 0; logo m = p e n = m.",
+    "E": "A afirmação é verdadeira: 1/np, 1/mp, 1/mn são m/(mnp), n/(mnp), p/(mnp); como m, n, p está em PA, a sequência também está."
    },
-   "armadilha": "O comando pede a INCORRETA, e o 1 da frente não faz parte da PG: quem soma 1 + x + x/3 + ... como uma PG só erra a equação.",
+   "armadilha": "Esquecer o + 1 das parcelas da alternativa A: 3 × (1 + 2 + … + 20) = 630 ≠ 650, e ela parece a incorreta, alternativa A. Com o + 1 a soma dá 650; a incorreta é a D, que tem solução x = 2, não 2/3.",
    "alerta": "",
    "essencial": {
     "pede": "A única afirmação falsa sobre PA, PG e somatório.",
@@ -1473,20 +1476,12 @@
   ],
   "quadro": [
    {
-    "linha": "x + x/3 + x/9 + ... = x/(1 − 1/3)",
+    "linha": "x + x/3 + x/9 + ... = x/(1 − 1/3) → x/(2/3) → (3x)/2",
     "nota": "soma da PG infinita de razão 1/3"
    },
    {
-    "linha": "x/(1 − 1/3) = (3x)/2",
-    "nota": "1 − 1/3 = 2/3; dividir por 2/3 é multiplicar por 3/2"
-   },
-   {
-    "linha": "1 + (3x)/2 = 4 → (3x)/2 = 3",
-    "nota": "o 1 passa subtraindo"
-   },
-   {
-    "linha": "3x = 6 → x = 2",
-    "nota": "o 2 passa multiplicando e o 3 dividindo"
+    "linha": "1 + (3x)/2 = 4 → (3x)/2 = 3 → 3x = 6 → x = 2",
+    "nota": "o 1 passa subtraindo, o 2 multiplicando e o 3 dividindo"
    }
   ],
   "visual": null,
@@ -1499,7 +1494,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5d2762a2": {
   "n": "28",
@@ -1538,31 +1536,31 @@
     {
      "faz": "Leia centros e raios",
      "conta": "C1 = (0, 0), r1 = 1 | C2 = (3, 4), r2 = √k",
-     "porque": "O lado direito da equação é o raio ao quadrado, então o raio é √k.",
+     "porque": "Circunferência de centro (a, b) e raio r: (x − a)² + (y − b)² = r². A de raio 1 na origem é x² + y² = 1; em (C) o centro é (3, 4) e k, do lado direito, é o raio ao quadrado: raio √k.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a distância entre os centros",
      "conta": "d = √(3² + 4²) = √25 = 5",
-     "porque": "É o triângulo 3, 4, 5.",
+     "porque": "Distância entre os centros pelo teorema de Pitágoras: catetos 3 e 4, o triângulo 3, 4, 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Tangência por fora",
      "conta": "√k + 1 = 5 → √k = 4 → k = 16",
-     "porque": "O 1 passa subtraindo; elevando ao quadrado, k = 16.",
+     "porque": "Tangentes por fora (uma encosta na outra pelo lado de fora): o ponto de contato fica entre os centros, então a distância entre eles é a soma dos raios. O 1 passa subtraindo; elevando ao quadrado, k = 16.",
      "tipo": "calcular"
     },
     {
      "faz": "Tangência por dentro",
      "conta": "√k − 1 = 5 → √k = 6 → k = 36",
-     "porque": "A circunferência (C) envolve a de raio 1 e encosta nela por dentro. O caso 1 − √k = 5 daria raio negativo.",
+     "porque": "Tangentes por dentro (a menor encosta na maior pelo lado de dentro): a distância entre os centros é a diferença dos raios. A (C) é a maior e envolve a de raio 1; o caso 1 − √k = 5 daria √k = −4, impossível.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os dois casos",
-     "conta": "k = 16 ou k = 36 → alternativa A",
-     "porque": "Os dois valores tornam as circunferências tangentes.",
+     "conta": "k = 16 ou k = 36",
+     "porque": "Os dois valores tornam as circunferências tangentes: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1574,7 +1572,7 @@
     "D": "2 ou 4 não confere: os raios seriam √2 ≈ 1,41 e 2; somados a 1 dão ≈ 2,41 e 3, longe da distância 5.",
     "E": "Não confere: k = 16 já deixa as circunferências tangentes por fora, então existem valores."
    },
-   "armadilha": "k é o raio ao quadrado; e há dois casos de tangência, por fora e por dentro.",
+   "armadilha": "k é o raio ao quadrado: tomar k como raio dá k + 1 = 5, k = 4, o 4 da alternativa C. E há dois casos de tangência, por fora (k = 16) e por dentro (k = 36).",
    "alerta": "",
    "essencial": {
     "pede": "Os valores de k que deixam (x − 3)² + (y − 4)² = k tangente a x² + y² = 1.",
@@ -1620,6 +1618,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

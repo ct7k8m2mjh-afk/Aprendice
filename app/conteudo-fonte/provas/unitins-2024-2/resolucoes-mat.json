@@ -230,30 +230,24 @@
     {
      "faz": "Conte as diagonais",
      "conta": "8 × (8 − 3)/2 → 8 × 5/2 → 20",
-     "porque": "De cada vértice saem n − 3 diagonais (não vai para si nem para os dois vizinhos); divide-se por 2 porque cada diagonal foi contada nas duas pontas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "20 diagonais → alternativa D",
-     "porque": "A pergunta é o número de diagonais do octógono.",
+     "porque": "De cada vértice saem n − 3 diagonais (não vai para si nem para os dois vizinhos); divide-se por 2 porque cada diagonal foi contada nas duas pontas. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 20.",
-   "checagem": "Some os segmentos entre vértices: 8 vértices formam 8 × 7/2 = 28 pares; tirando os 8 lados, sobram 28 − 8 = 20 diagonais.",
+   "checagem": "Conte os segmentos entre vértices: 8 vértices formam 8 × 7/2 = 28 pares, e tirando os 8 lados sobram 28 − 8 = 20 diagonais.",
    "erradas": {
-    "A": "8 sai de parar no número de lados: n = 360 ÷ 45 = 8. A pergunta é o número de diagonais.",
+    "A": "8 sai de parar no número de lados: n = 360/45 = 8. A pergunta é o número de diagonais.",
     "B": "40 sai de esquecer de dividir por 2: 8 × 5 = 40, contando cada diagonal duas vezes.",
-    "C": "30 não confere: n(n − 3)/2 = 30 não tem n inteiro (9 lados dão 27; 10 lados dão 35).",
+    "C": "30 não confere: n(n − 3)/2 = 30 não tem n inteiro (9 lados dão 27 e 10 lados dão 35).",
     "E": "24 sai de usar n − 2 no lugar de n − 3: 8 × 6/2 = 24, que conta também uma ligação com vizinho."
    },
-   "armadilha": "Usar o dodecágono do enunciado (12 lados) ou parar no número de lados, 8.",
+   "armadilha": "Parar no número de lados: 360°/45° = 8 é a alternativa A, mas a pergunta é o número de diagonais.",
    "alerta": "",
    "essencial": {
     "pede": "O número de diagonais do polígono regular de ângulo externo 45°.",
-    "chave": "360° ÷ 45° = 8 lados; 8 × 5/2 = 20 diagonais.",
-    "cuidado": "O dodecágono é só exemplo; e não esqueça o ÷ 2 das diagonais."
+    "chave": "360°/45° = 8 lados e 8 × 5/2 = 20 diagonais.",
+    "cuidado": "O dodecágono é só exemplo, e não esqueça de dividir por 2 na fórmula das diagonais."
    }
   },
   "caminhos": [
@@ -264,16 +258,12 @@
   ],
   "quadro": [
    {
-    "linha": "360/n = 45 → n = 8",
+    "linha": "360°/n = 45° → n = 360/45 → n = 8",
     "nota": "soma dos externos"
    },
    {
-    "linha": "8 × 5/2 = 20",
+    "linha": "8 × (8 − 3)/2 → 8 × 5/2 → 20",
     "nota": "fórmula das diagonais"
-   },
-   {
-    "linha": "20",
-    "nota": "letra D"
    }
   ],
   "visual": null,
@@ -286,7 +276,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1fcb8bcf": {
   "n": "12",
@@ -301,7 +294,7 @@
    "antes": {
     "texto": "ENCHENTE tem 8 letras, mas algumas se repetem. Trocar dois E de lugar não forma anagrama novo, então se divide 8! pelo fatorial de cada repetição. O trabalho real é contar certo quantas vezes cada letra aparece.",
     "formulas": [
-     "permutação com repetição: n!/(a! · b!), com a e b as repetições"
+     "permutação com repetição: n!/(a! × b!), com a e b as repetições"
     ],
     "simbolos": [
      [
@@ -318,62 +311,56 @@
    "passos": [
     {
      "faz": "Conte as letras repetidas",
-     "conta": "E N C H E N T E → 8 letras | E: 3 | N: 2 | C, H, T: 1",
-     "porque": "São três E e dois N; as demais aparecem uma vez.",
+     "conta": "8 letras | E: 3 | N: 2 | C, H, T: 1",
+     "porque": "Letra por letra: E, N, C, H, E, N, T, E. Anagrama é qualquer reordenação dessas letras. São três E e dois N; as demais aparecem uma vez.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a permutação com repetição",
-     "conta": "8!/(3! · 2!) → 40320/(6 · 2) → 40320/12",
-     "porque": "Divide-se por 3! porque as trocas entre os três E não mudam a palavra, e por 2! pelos dois N.",
+     "conta": "8!/(3! × 2!) → 40320/(6 × 2) → 40320/12",
+     "porque": "8! (fatorial de 8) = 8 × 7 × … × 1 = 40320 conta as ordens como se as 8 letras fossem diferentes. Trocar os três E entre si (3! = 6 trocas) ou os dois N (2! = 2) não muda a palavra: cada anagrama foi contado 6 × 2 = 12 vezes, por isso se divide por 12.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a divisão",
      "conta": "40320/12 → 3360",
-     "porque": "É o número de sequências realmente diferentes.",
+     "porque": "São 3360 anagramas diferentes: alternativa E.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Marque a alternativa",
-     "conta": "3360 anagramas → alternativa E",
-     "porque": "A contagem já descontou as duas repetições.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 3360 anagramas",
-   "checagem": "Conte por escolha de casas: escolha as 3 casas dos E entre 8, C(8, 3) = 56; as 2 casas dos N entre as 5 restantes, C(5, 2) = 10; as 3 letras C, H, T nas 3 casas finais, 3! = 6. 56 · 10 · 6 = 3360.",
+   "checagem": "Conte por escolha de casas: escolha as 3 casas dos E entre 8, C(8, 3) = 56; as 2 casas dos N entre as 5 restantes, C(5, 2) = 10; as 3 letras C, H, T nas 3 casas finais, 3! = 6. 56 × 10 × 6 = 3360.",
    "erradas": {
-    "A": "336 sai de 8!/5! = 8 · 7 · 6: divide por 5! = 120 em vez de 3! · 2! = 12. As repetições de ENCHENTE são três E e dois N.",
+    "A": "336 sai de 8!/5! = 8 × 7 × 6: divide por 5! = 120 em vez de 3! × 2! = 12. As repetições de ENCHENTE são três E e dois N.",
     "B": "40320 sai de usar só 8! = 40320, sem dividir pelas letras repetidas.",
     "C": "6720 sai de dividir só pelos três E: 40320/6 = 6720, esquecendo os dois N.",
     "D": "20160 sai de dividir só pelos dois N: 40320/2 = 20160, esquecendo os três E."
    },
-   "armadilha": "São duas repetições, E (3 vezes) e N (2 vezes): é preciso dividir por 3! e por 2!.",
+   "armadilha": "Dividir só pelos três E dá 40320/6 = 6720, alternativa C: os dois N também se repetem, então se divide por 3! e por 2!.",
    "alerta": "",
    "essencial": {
     "pede": "O número de anagramas de ENCHENTE.",
-    "chave": "8!/(3! · 2!) = 40320/12 = 3360.",
+    "chave": "8!/(3! × 2!) = 40320/12 = 3360.",
     "cuidado": "Conte todas as letras repetidas antes de dividir."
    }
   },
   "caminhos": [
    {
     "nome": "escolher as casas",
-    "ideia": "C(8, 3) casas para os E, C(5, 2) para os N e 3! para C, H, T: 56 · 10 · 6 = 3360"
+    "ideia": "C(8, 3) casas para os E, C(5, 2) para os N e 3! para C, H, T: 56 × 10 × 6 = 3360"
    }
   ],
   "quadro": [
    {
-    "linha": "ENCHENTE: 8 letras, E 3 vezes, N 2 vezes",
+    "linha": "8 letras | E: 3 | N: 2 | C, H, T: 1",
     "nota": "contar repetições"
    },
    {
-    "linha": "8!/(3! · 2!) = 40320/12",
+    "linha": "8!/(3! × 2!) → 40320/(6 × 2) → 40320/12",
     "nota": "dividir pelas trocas que não mudam a palavra"
    },
    {
-    "linha": "40320/12 = 3360",
+    "linha": "40320/12 → 3360",
     "nota": "anagramas distintos"
    }
   ],
@@ -387,7 +374,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa986587a": {
   "n": "13",
@@ -419,27 +409,21 @@
    "passos": [
     {
      "faz": "Ache o novo universo",
-     "conta": "paus + espadas = 13 + 13 = 26 cartas pretas",
-     "porque": "A condição diz que a carta é preta; só essas 26 contam.",
+     "conta": "13 + 13 = 26",
+     "porque": "A condição diz que a carta é preta: só as 13 de paus e as 13 de espadas contam.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os 3 pretos",
-     "conta": "3 de paus + 3 de espadas = 2 cartas",
-     "porque": "Cada naipe tem um 3, e só dois naipes são pretos.",
+     "conta": "1 + 1 = 2",
+     "porque": "Cada naipe tem um só 3, e só dois naipes são pretos: o 3 de paus e o 3 de espadas.",
      "tipo": "localizar"
     },
     {
      "faz": "Divida e simplifique",
      "conta": "2/26 = 1/13",
-     "porque": "Favoráveis sobre o novo universo; 2 e 26 dividem por 2.",
+     "porque": "Favoráveis sobre o novo universo; 2 e 26 dividem por 2. É a chance de ser 3 sabendo que é preta: alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "1/13 → alternativa A",
-     "porque": "É a chance pedida: ser 3, sabendo que é preta.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1/13",
@@ -450,7 +434,7 @@
     "D": "1/26 sai de contar um só 3 entre as 26 pretas, esquecendo que há dois naipes pretos.",
     "E": "2/13 sai de 4/26: contou os quatro 3 do baralho sobre as pretas, mas os 3 de copas e de ouros são vermelhos."
    },
-   "armadilha": "Esquecer que a condição troca o denominador para 26, ou contar no numerador cartas que não são pretas.",
+   "armadilha": "Contar no numerador os quatro 3 do baralho (4/26 = 2/13, alternativa E) ou dividir pelas 52 cartas (2/52 = 1/26, alternativa D): a condição deixa só as 26 pretas, e entre elas há dois 3.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de a carta ser um 3, sabendo que é preta.",
@@ -466,11 +450,11 @@
   ],
   "quadro": [
    {
-    "linha": "pretas: 13 + 13 = 26",
-    "nota": "paus e espadas"
+    "linha": "13 + 13 = 26",
+    "nota": "pretas: paus e espadas"
    },
    {
-    "linha": "3 pretos: 2",
+    "linha": "1 + 1 = 2",
     "nota": "3 de paus e 3 de espadas"
    },
    {
@@ -488,6 +472,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

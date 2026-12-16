@@ -577,14 +577,14 @@
    "passos": [
     {
      "faz": "Escreva o último termo",
-     "conta": "a₁₀ = a₁ + 27",
-     "porque": "Nove aumentos de 3 exercícios.",
+     "conta": "a₁₀ = a₁ + 9 × 3 = a₁ + 27",
+     "porque": "Os exercícios por dia formam uma PA (progressão aritmética) de razão 3: cada dia, 3 a mais. Termo geral: aₙ = a₁ + (n − 1) × r; do 1º ao 10º dia são 9 razões, o que bate com os 27 a mais do enunciado.",
      "tipo": "localizar"
     },
     {
      "faz": "Use a soma",
-     "conta": "(a₁ + a₁ + 27) × 10/2 = 185 → 2a₁ + 27 = 37 → a₁ = 5",
-     "porque": "Dividindo 185 por 5.",
+     "conta": "(a₁ + a₁ + 27) × 10/2 = 185 → (2a₁ + 27) × 5 = 185 → 2a₁ + 27 = 37 → 2a₁ = 10 → a₁ = 5",
+     "porque": "Soma da PA: (primeiro + último) × número de termos/2, com 10 dias. Depois, divida os dois lados por 5, tire 27 e divida por 2.",
      "tipo": "calcular"
     },
     {
@@ -595,8 +595,8 @@
     },
     {
      "faz": "Conclua",
-     "conta": "20 exercícios → alternativa E",
-     "porque": "É o total do sexto dia.",
+     "conta": "",
+     "porque": "No sexto dia ele resolveu 20 exercícios, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -605,10 +605,10 @@
    "erradas": {
     "A": "18 não confere: o sexto dia vale a₁ + 15, e 18 exigiria a₁ = 3, com soma (3 + 30) × 5 = 165.",
     "B": "30 não confere: exigiria a₁ = 15, com soma (15 + 42) × 5 = 285.",
-    "C": "26 é o número de exercícios do oitavo dia (5 + 7 × 3).",
+    "C": "26 não confere: o sexto dia vale a₁ + 15, e 26 exigiria a₁ = 11, com soma (11 + 38) × 5 = 245.",
     "D": "24 não confere: exigiria a₁ = 9, com soma (9 + 36) × 5 = 225."
    },
-   "armadilha": "Somar 6 razões para chegar ao sexto dia: do 1º ao 6º são 5.",
+   "armadilha": "Somar 6 razões para chegar ao sexto dia: 5 + 6 × 3 = 23, que não está nas alternativas e leva a marcar a mais próxima, 24 (alternativa D). Do 1º ao 6º dia são 5 razões: 5 + 5 × 3 = 20.",
    "alerta": "",
    "essencial": {
     "pede": "O número de exercícios resolvidos no sexto dia.",
@@ -624,36 +624,16 @@
   ],
   "quadro": [
    {
-    "linha": "a₁₀ = a₁ + 9 · 3 = a₁ + 27",
+    "linha": "a₁₀ = a₁ + 9 × 3 = a₁ + 27",
     "nota": "último termo"
    },
    {
-    "linha": "(a₁ + a₁ + 27) · 10/2 = 185",
+    "linha": "(a₁ + a₁ + 27) × 10/2 = 185 → (2a₁ + 27) × 5 = 185 → 2a₁ + 27 = 37 → 2a₁ = 10 → a₁ = 5",
     "nota": "soma da PA"
    },
    {
-    "linha": "(2a₁ + 27) · 5 = 185",
-    "nota": "simplifica"
-   },
-   {
-    "linha": "2a₁ + 27 = 37",
-    "nota": "divide por 5"
-   },
-   {
-    "linha": "2a₁ = 10",
-    "nota": "subtrai 27"
-   },
-   {
-    "linha": "a₁ = 5",
-    "nota": "divide por 2"
-   },
-   {
-    "linha": "a₆ = 5 + 5 · 3",
-    "nota": "cinco razões"
-   },
-   {
-    "linha": "a₆ = 20",
-    "nota": "sexto dia"
+    "linha": "a₆ = 5 + 5 × 3 = 20",
+    "nota": "sexto dia, cinco razões"
    }
   ],
   "visual": null,
@@ -666,7 +646,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6baf2b74": {
   "n": "61",
@@ -696,25 +679,18 @@
     {
      "faz": "Ache a duração do ciclo",
      "conta": "5 + 5 = 10 s",
-     "porque": "Cinco segundos acendendo e cinco apagando.",
+     "porque": "Cinco segundos acendendo, uma parte por segundo, e cinco apagando, também uma por segundo.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os ciclos em 1 minuto",
      "conta": "60/10 = 6",
-     "porque": "1 minuto = 60 segundos.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conte as vezes em que fica todo aceso",
-     "conta": "uma vez por ciclo → 6 vezes (aos 5, 15, 25, 35, 45 e 55 s)",
-     "porque": "Em cada ciclo isso acontece no 5º segundo.",
+     "porque": "1 minuto = 60 s, e cada ciclo de 10 s tem exatamente um momento todo aceso (no 5º segundo do ciclo); então basta contar quantos ciclos cabem em 60 s.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "6 vezes → alternativa C",
-     "porque": "É o número de vezes em 1 minuto.",
+     "porque": "O display fica todo aceso aos 5, 15, 25, 35, 45 e 55 s; o próximo seria aos 65 s, fora do minuto. São 6 vezes: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -722,11 +698,11 @@
    "checagem": "Listando os instantes: totalmente aceso em 5 s, 15 s, 25 s, 35 s, 45 s e 55 s; o seguinte seria 65 s, fora do minuto. São 6.",
    "erradas": {
     "A": "1 vez seria se o display parasse depois de acender; o processo se repete indefinidamente.",
-    "B": "Quem marca B supõe que as partes se apagam todas de uma vez: ciclo de 5 + 1 = 6 s, e 60/6 = 10. Elas se apagam uma a uma; o ciclo dura 10 s.",
-    "D": "3 vezes não confere: seria uma vez a cada 20 s, e o ciclo completo dura 10 s.",
-    "E": "Quem marca E conta intervalos, não instantes: do 1º momento aceso (5 s) ao último (55 s) há 50/10 = 5 intervalos. Os momentos acesos são 6: 5, 15, 25, 35, 45 e 55 s."
+    "B": "10 sai de supor que as partes se apagam todas de uma vez: ciclo de 5 + 1 = 6 s e 60/6 = 10. Elas se apagam uma a uma, então o ciclo dura 5 + 5 = 10 s.",
+    "D": "O ciclo de acender e apagar dura 5 + 5 = 10 s, e o display fica todo aceso uma vez por ciclo: 60/10 = 6 vezes, não 3.",
+    "E": "5 sai de contar os intervalos entre os momentos acesos, e não os momentos: de 5 s a 55 s há 50/10 = 5 intervalos. Os momentos todo aceso são 6: 5, 15, 25, 35, 45 e 55 s."
    },
-   "armadilha": "Dividir 60 por 5 (12 vezes): o display só volta a ficar todo aceso depois de apagar e acender de novo, a cada 10 s.",
+   "armadilha": "Achar que as cinco partes se apagam de uma vez e usar ciclo de 6 s: 60/6 = 10 (alternativa B). Elas se apagam uma a uma, o ciclo dura 10 s, e são 6 vezes.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas vezes o display fica totalmente aceso em 1 minuto.",
@@ -742,20 +718,12 @@
   ],
   "quadro": [
    {
-    "linha": "ciclo = 5 + 5 = 10 s",
-    "nota": "acende e apaga"
+    "linha": "5 + 5 = 10 s",
+    "nota": "ciclo: acende e apaga"
    },
    {
-    "linha": "60/10 = 6 ciclos",
+    "linha": "60/10 = 6",
     "nota": "ciclos em 1 minuto"
-   },
-   {
-    "linha": "6 · 1 = 6",
-    "nota": "um aceso por ciclo"
-   },
-   {
-    "linha": "t = 5, 15, 25, 35, 45, 55 s",
-    "nota": "instantes todo aceso"
    }
   ],
   "visual": null,
@@ -768,7 +736,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbd39bc74": {
   "n": "58",
@@ -796,49 +767,43 @@
    "pista": "Quais dois lados do triângulo ACE ainda faltam calcular? Que triângulos retângulos dão cada um?",
    "passos": [
     {
-     "faz": "Ache DE",
-     "conta": "√(13² − 12²) = √25 = 5 cm",
-     "porque": "Triângulo EDC, reto em D.",
+     "faz": "Ache DE no triângulo EDC",
+     "conta": "DE = √(13² − 12²) = √(169 − 144) = √25 = 5 cm",
+     "porque": "No retângulo, DC = AB = 12 cm e o ângulo D é reto. No triângulo EDC, EC = 13 é a hipotenusa (lado oposto ao ângulo reto) e DE, DC são os catetos. Pitágoras: DE² + DC² = EC², então DE² = EC² − DC².",
      "tipo": "calcular"
     },
     {
      "faz": "Ache AE",
-     "conta": "9 − 5 = 4 cm",
-     "porque": "E está sobre AD.",
+     "conta": "AE = 9 − 5 = 4 cm",
+     "porque": "E está sobre o lado AD, que mede 9 cm: AE = AD − DE.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache AC",
-     "conta": "√(12² + 9²) = √225 = 15 cm",
-     "porque": "Diagonal do retângulo.",
+     "faz": "Ache a diagonal AC",
+     "conta": "AC = √(12² + 9²) = √(144 + 81) = √225 = 15 cm",
+     "porque": "AC é a hipotenusa do triângulo ABC, reto em B, de catetos AB = 12 e BC = AD = 9 (lados opostos do retângulo são iguais).",
      "tipo": "calcular"
     },
     {
-     "faz": "Some",
+     "faz": "Some os lados do triângulo ACE",
      "conta": "4 + 13 + 15 = 32 cm",
-     "porque": "Lados AE, EC e AC.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "32 cm → alternativa E",
-     "porque": "Perímetro do triângulo ACE.",
+     "porque": "O perímetro (soma dos lados) do triângulo ACE é AE + EC + AC: 32 cm, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 32 cm.",
-   "checagem": "Por área: o triângulo ACE, com base AE = 4 e altura DC = 12, tem área (4 × 12)/2 = 24 cm². Pelo outro lado: retângulo 9 × 12 = 108, menos ABC (54), menos EDC (30) = 24 cm². Confere, então AE = 4 cm.",
+   "checagem": "Conferindo os dois Pitágoras: 5² + 12² = 25 + 144 = 169 = 13² e 9² + 12² = 81 + 144 = 225 = 15². Com AE = 9 − 5 = 4, o perímetro é 4 + 13 + 15 = 32 cm.",
    "erradas": {
     "A": "35 cm não confere: AE teria de medir 7 cm, e mede 9 − 5 = 4 cm.",
     "B": "28 cm é 13 + 15: falta somar o lado AE = 4 cm.",
-    "C": "Quem marca C soma os lados do triângulo CDE: 5 + 12 + 13 = 30 cm. O destacado é ACE: AE = 4, EC = 13 e AC = 15, total 32 cm.",
+    "C": "Vem de somar os lados do triângulo EDC: 5 + 12 + 13 = 30 cm. O destacado é ACE: AE = 4, EC = 13 e AC = 15, total 32 cm.",
     "D": "25 cm não confere: só EC + AC já somam 28 cm."
    },
-   "armadilha": "Usar DE = 5 no lugar de AE = 4 no perímetro (daria 33).",
+   "armadilha": "Somar os lados do triângulo EDC, o primeiro que se calcula: 5 + 12 + 13 = 30 cm, alternativa C. O destacado é ACE, com AE = 4, EC = 13 e AC = 15, total 32 cm.",
    "alerta": "",
    "essencial": {
     "pede": "O perímetro do triângulo ACE.",
-    "chave": "DE = 5 → AE = 4; AC = 15; 4 + 13 + 15 = 32 cm.",
+    "chave": "DE = 5 cm, AE = 9 − 5 = 4 cm, AC = 15 cm e o perímetro é 4 + 13 + 15 = 32 cm.",
     "cuidado": "AE = AD − DE."
    }
   },
@@ -850,40 +815,20 @@
   ],
   "quadro": [
    {
-    "linha": "DE = √(13² − 12²)",
+    "linha": "DE = √(13² − 12²) = √(169 − 144) = √25 = 5 cm",
     "nota": "Pitágoras em EDC"
-   },
-   {
-    "linha": "DE = √25",
-    "nota": "subtrai"
-   },
-   {
-    "linha": "DE = 5 cm",
-    "nota": "raiz"
    },
    {
     "linha": "AE = 9 − 5 = 4 cm",
     "nota": "AD − DE"
    },
    {
-    "linha": "AC = √(12² + 9²)",
+    "linha": "AC = √(12² + 9²) = √(144 + 81) = √225 = 15 cm",
     "nota": "Pitágoras em ABC"
    },
    {
-    "linha": "AC = √225",
-    "nota": "soma"
-   },
-   {
-    "linha": "AC = 15 cm",
-    "nota": "raiz"
-   },
-   {
-    "linha": "P = 4 + 13 + 15",
-    "nota": "soma os lados"
-   },
-   {
-    "linha": "P = 32 cm",
-    "nota": "perímetro"
+    "linha": "4 + 13 + 15 = 32 cm",
+    "nota": "perímetro de ACE"
    }
   ],
   "visual": null,
@@ -896,7 +841,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P514d7dd3": {
   "n": "57",
@@ -926,25 +874,25 @@
     {
      "faz": "Ache PQ",
      "conta": "PQ = BS = 10/2 = 5 cm",
-     "porque": "S é ponto médio de BC.",
+     "porque": "BPQS é retângulo, então PQ = BS. BC = AD = 10 cm e S é o ponto médio de BC: BS = 10/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache QR por semelhança",
-     "conta": "QR/5 = 8/10 → QR = 4 cm",
-     "porque": "PC desce 10 cm e avança 8 cm.",
+     "conta": "QR/5 = 8/10 → QR = 5 × 8/10 → QR = 4 cm",
+     "porque": "Descendo a vertical de P até DC, forma-se o triângulo retângulo de catetos 10 cm (altura AD) e 8 cm (de baixo de P até C, metade de 16, porque P é ponto médio). PQR tem o ângulo em P comum e ângulo reto em Q, então é semelhante a ele: QR/PQ = 8/10.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área",
-     "conta": "(5 × 4)/2 = 10 cm²",
-     "porque": "Catetos PQ e QR.",
+     "conta": "área = (5 × 4)/2 → área = 10 cm²",
+     "porque": "Área do triângulo retângulo = cateto × cateto/2, com catetos PQ = 5 e QR = 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "10 cm² → alternativa B",
-     "porque": "Área do triângulo PQR.",
+     "conta": "",
+     "porque": "A área do triângulo PQR é 10 cm²: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -956,11 +904,11 @@
     "D": "Com área 18 cm², QR mediria 2 × 18/5 = 7,2 cm, e QR mede 4 cm.",
     "E": "Com área 8 cm², QR mediria 2 × 8/5 = 3,2 cm, e QR mede 4 cm."
    },
-   "armadilha": "R é o ponto médio de QS (QR = 4 cm); a área do triângulo ainda leva a divisão por 2.",
+   "armadilha": "Esquecer a divisão por 2 da área do triângulo dá 5 × 4 = 20 cm², alternativa C. A área é (5 × 4)/2 = 10 cm².",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo PQR.",
-    "chave": "PQ = 5; QR = 5 × 8/10 = 4; área = 5 × 4/2 = 10 cm².",
+    "chave": "PQ = 5 | QR = 5 × 8/10 = 4 | área = (5 × 4)/2 = 10 cm²",
     "cuidado": "Dividir por 2."
    }
   },
@@ -973,26 +921,26 @@
   "quadro": [
    {
     "linha": "PQ = BS = 10/2 = 5 cm",
-    "nota": "S é ponto médio"
+    "nota": "S é ponto médio de BC"
    },
    {
     "linha": "QR/5 = 8/10",
     "nota": "semelhança"
    },
    {
-    "linha": "QR = 5 · 8/10",
-    "nota": "isola QR"
+    "linha": "QR = 5 × 8/10",
+    "nota": "o 5 passa multiplicando"
    },
    {
     "linha": "QR = 4 cm",
     "nota": "multiplica"
    },
    {
-    "linha": "A = (5 · 4)/2",
+    "linha": "área = (5 × 4)/2",
     "nota": "catetos PQ e QR"
    },
    {
-    "linha": "A = 10 cm²",
+    "linha": "área = 10 cm²",
     "nota": "área"
    }
   ],
@@ -1006,7 +954,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Peeb57e65": {
   "n": "59",
@@ -1033,21 +984,21 @@
    "pista": "Quanto chocolate vai em um bombom?",
    "passos": [
     {
-     "faz": "Volume de um bombom",
+     "faz": "Ache o volume de um bombom",
      "conta": "510/85 = 6 cm³",
-     "porque": "Os 85 bombons usam 510 cm³ ao todo.",
+     "porque": "Os 85 bombons juntos usam 510 cm³; dividindo pelo número de bombons sai o volume de um.",
      "tipo": "calcular"
     },
     {
-     "faz": "Monte a equação",
-     "conta": "x² × 1,5 = 6 → x² = 4",
-     "porque": "Base quadrada de lado x, altura 1,5 cm.",
+     "faz": "Monte a equação do volume",
+     "conta": "x² × 1,5 = 6 → x² = 6/1,5 → x² = 4",
+     "porque": "Volume do prisma = área da base × altura. A base é um quadrado de lado x, de área x², e a altura é 1,5 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache x",
-     "conta": "x = 2 cm → alternativa E",
-     "porque": "Raiz positiva de 4.",
+     "conta": "x = √4 → x = 2 cm",
+     "porque": "x é medida, então só a raiz positiva de 4 serve: x = 2 cm, a alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1055,15 +1006,15 @@
    "checagem": "Refaça o total: cada bombom tem 2 × 2 × 1,5 = 6 cm³, e 85 × 6 = 510 cm³.",
    "erradas": {
     "A": "1,5 cm não confere: o bombom teria 1,5² × 1,5 ≈ 3,4 cm³, e 85 deles ≈ 287 cm³, não 510.",
-    "B": "Quem marca B inverte a divisão: faz 1,5/6 = 0,25 em vez de 6/1,5 = 4, e tira a raiz de 0,25, que é 0,5. O certo é x² = 4, então x = 2 cm.",
-    "C": "2,5 cm não confere: 85 bombons teriam 85 × 9,375 ≈ 797 cm³, não 510.",
-    "D": "Quem marca D usa o perímetro da base, 4x, no lugar da área: 4x × 1,5 = 6 e x = 1. A base quadrada tem área x²: x² × 1,5 = 6, x = 2 cm."
+    "B": "Vem de inverter a divisão: 1,5/6 = 0,25 em vez de 6/1,5 = 4, e a raiz de 0,25 é 0,5. O certo é x² = 4, então x = 2 cm.",
+    "C": "2,5 cm não confere: cada bombom teria 2,5 × 2,5 × 1,5 = 9,375 cm³, e 85 deles, 85 × 9,375 ≈ 797 cm³, não 510 cm³.",
+    "D": "Vem de usar o perímetro da base, 4x, no lugar da área: 4x × 1,5 = 6 dá x = 1. A base quadrada tem área x², e x² × 1,5 = 6 dá x = 2 cm."
    },
-   "armadilha": "Esquecer a raiz: x² = 4 dá x = 2, não 4.",
+   "armadilha": "Usar o perímetro da base, 4x, no lugar da área x²: 4x × 1,5 = 6 dá x = 1 cm, a alternativa D. A base é um quadrado, e a área dele é x × x = x².",
    "alerta": "",
    "essencial": {
     "pede": "A aresta x da base.",
-    "chave": "510 ÷ 85 = 6 cm³ por bombom; x² × 1,5 = 6 dá x = 2.",
+    "chave": "510/85 = 6 cm³ por bombom | x² × 1,5 = 6 dá x = 2.",
     "cuidado": "Divida pelo número de bombons antes de usar a fórmula."
    }
   },
@@ -1075,15 +1026,15 @@
   ],
   "quadro": [
    {
-    "linha": "510/85 = 6",
+    "linha": "510/85 = 6 cm³",
     "nota": "um bombom"
    },
    {
-    "linha": "1,5x² = 6 → x² = 4",
+    "linha": "x² × 1,5 = 6 → x² = 6/1,5 → x² = 4",
     "nota": "volume"
    },
    {
-    "linha": "x = 2",
+    "linha": "x = √4 → x = 2 cm",
     "nota": "aresta"
    }
   ],
@@ -1097,7 +1048,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6542ab18": {
   "n": "54",
@@ -1121,13 +1075,13 @@
     {
      "faz": "Combinação",
      "conta": "C(6, 4) = C(6, 2)",
-     "porque": "Escolher os 2 que ficam fora.",
+     "porque": "Sem preferência, a ordem não importa: é combinação. C(6, 4) é o número de grupos de 4 livros entre 6. Escolher os 4 que entram é o mesmo que escolher os 2 que ficam fora, então C(6, 4) = C(6, 2).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule",
-     "conta": "(6 × 5)/2 = 15 → alternativa C",
-     "porque": "Pares de excluídos.",
+     "conta": "C(6, 2) = (6 × 5)/2 = 15",
+     "porque": "6 opções para o 1º livro de fora e 5 para o 2º; cada par sai duas vezes ({1, 2} e {2, 1}), por isso divide por 2: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1135,11 +1089,11 @@
    "checagem": "Pela fórmula: 6!/(4! 2!) = 720/(24 × 2) = 15.",
    "erradas": {
     "A": "Quem marca A soma as opções das vagas: 6 + 5 + 4 + 3 = 18. Sem ordem, escolha os 2 livros que ficam fora: 6 × 5 = 30 pares, cada um contado 2 vezes: 30/2 = 15.",
-    "B": "21 é C(7, 2), com um livro a mais.",
+    "B": "21 sai de somar 6 + 5 + 4 + 3 + 2 + 1: começa a lista de pares pelo 6 em vez do 5. Os pares de livros de fora entre 6 são 5 + 4 + 3 + 2 + 1 = 15.",
     "D": "24 é 4!, as ordens de 4 livros, não as escolhas.",
     "E": "30 é 6 × 5 sem dividir por 2: conta os excluídos com ordem."
    },
-   "armadilha": "Contar a ordem dos excluídos ou dos escolhidos.",
+   "armadilha": "Contar com ordem os 2 livros que ficam de fora: 6 × 5 = 30, alternativa E. O par {1, 2} é o mesmo que {2, 1}: divide por 2 e dá 15.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas escolhas de 4 livros.",
@@ -1159,7 +1113,7 @@
     "nota": "complementar"
    },
    {
-    "linha": "30/2 = 15",
+    "linha": "C(6, 2) = (6 × 5)/2 = 15",
     "nota": "conta"
    }
   ],
@@ -1173,7 +1127,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd0a733cc": {
   "n": "52",
@@ -1195,33 +1152,33 @@
    "pista": "Quantas bolas são vermelhas e amarelas?",
    "passos": [
     {
-     "faz": "Terceiro tipo",
-     "conta": "30 − 12 − 10 = 8",
-     "porque": "As demais.",
-     "tipo": "calcular"
+     "faz": "Conte as bolas do terceiro tipo",
+     "porque": "As demais bolas são as vermelhas e amarelas: o total, 30, menos as 12 azuis e amarelas e as 10 azuis e vermelhas.",
+     "tipo": "calcular",
+     "conta": "30 − 12 − 10 = 8"
     },
     {
-     "faz": "Com vermelho",
-     "conta": "10 + 8 = 18",
-     "porque": "Azul-vermelha e vermelha-amarela.",
-     "tipo": "calcular"
+     "faz": "Conte as bolas com listra vermelha",
+     "porque": "Têm vermelho as azuis e vermelhas (10) e as vermelhas e amarelas (8).",
+     "tipo": "calcular",
+     "conta": "10 + 8 = 18"
     },
     {
-     "faz": "Probabilidade",
-     "conta": "18/30 = 3/5 → alternativa A",
-     "porque": "Simplifique.",
-     "tipo": "concluir"
+     "faz": "Calcule a probabilidade",
+     "porque": "Probabilidade = bolas com listra vermelha/total de bolas, pois cada bola tem a mesma chance. Dividindo 18 e 30 por 6: 3/5, alternativa A.",
+     "tipo": "concluir",
+     "conta": "18/30 = 3/5"
     }
    ],
    "resposta": "Alternativa A — 3/5",
    "checagem": "Pelo complementar: sem vermelho só as azuis e amarelas, 12 de 30 = 2/5; 1 − 2/5 = 3/5.",
    "erradas": {
     "B": "2/5 é a chance de não ter vermelho (12/30).",
-    "C": "4/5 não confere: 18 de 30 bolas têm vermelho.",
+    "C": "4/5 = 24/30 não sai de contagem certa. O engano que chega perto é contar as bolas com listra azul em vez de vermelha: 12 + 10 = 22, e 22/30 ≈ 73%. Têm vermelho só 10 + 8 = 18 bolas: 18/30 = 3/5.",
     "D": "Quem marca D conta as bolas com listra amarela, 12 + 8 = 20, e faz 20/30 = 2/3. A pergunta é sobre a vermelha: 10 + 8 = 18 bolas, e 18/30 = 3/5.",
     "E": "1/3 = 10/30 conta só as azuis e vermelhas."
    },
-   "armadilha": "Contar só as bolas azul-vermelha e esquecer as vermelha-amarela.",
+   "armadilha": "Contar só as bolas azuis e vermelhas, que o enunciado cita com vermelho: 10/30 = 1/3, alternativa E. As vermelhas e amarelas (8) também têm vermelho.",
    "alerta": "",
    "essencial": {
     "pede": "P(uma listra vermelha).",
@@ -1238,14 +1195,14 @@
   "quadro": [
    {
     "linha": "30 − 12 − 10 = 8",
-    "nota": "terceiro tipo"
+    "nota": "vermelhas e amarelas"
    },
    {
     "linha": "10 + 8 = 18",
     "nota": "com vermelho"
    },
    {
-    "linha": "3/5",
+    "linha": "18/30 = 3/5",
     "nota": "probabilidade"
    }
   ],
@@ -1259,7 +1216,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pce3ead55": {
   "n": "56",
@@ -1288,19 +1248,19 @@
     {
      "faz": "Total",
      "conta": "9 × 45 = 405",
-     "porque": "Média × quantidade.",
+     "porque": "A média é o total gasto dividido pelo número de camisetas; por isso o total gasto é a média (R$ 45,00) vezes as 9 camisetas.",
      "tipo": "calcular"
     },
     {
      "faz": "Conhecidos",
-     "conta": "3 × 46 = 138 | 4 × 37,50 = 150 → 288",
-     "porque": "Careca e V.",
+     "conta": "3 × 46 + 4 × 37,50 = 138 + 150 = 288",
+     "porque": "Da tabela: 3 camisetas de decote careca a R$ 46,00 e 4 de decote em V a R$ 37,50. Cada preço vezes o número de camisetas.",
      "tipo": "calcular"
     },
     {
      "faz": "Gola polo",
-     "conta": "2p = 405 − 288 = 117 → p = 58,50 → alternativa A",
-     "porque": "Duas camisetas.",
+     "conta": "2p + 288 = 405 → 2p = 117 → p = 58,50",
+     "porque": "p é o preço de uma gola polo; são 2 camisetas, que custaram 2p. O 288 passa subtraindo e o 2 passa dividindo: a polo custava R$ 58,50, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1312,11 +1272,11 @@
     "D": "Quem marca D faz a média simples, (46 + 37,50 + p)/3 = 45, e acha p = 51,50. Cada preço pesa pelo número de camisetas: 2p = 405 − 288 = 117, p = 58,50.",
     "E": "R$ 53,60 não confere: o total seria 395,20, não 405."
    },
-   "armadilha": "Esquecer que são 2 camisetas polo (p = 117).",
+   "armadilha": "Fazer a média simples dos três preços, (46 + 37,50 + p)/3 = 45, e achar p = 51,50 (alternativa D). Cada preço pesa pelo número de camisetas: a polo custava R$ 58,50.",
    "alerta": "",
    "essencial": {
     "pede": "O preço da gola polo.",
-    "chave": "405 − 288 = 117; 117/2 = 58,50.",
+    "chave": "405 − 288 = 117 | 117/2 = 58,50",
     "cuidado": "Total = média × quantidade."
    }
   },
@@ -1328,16 +1288,16 @@
   ],
   "quadro": [
    {
-    "linha": "405",
-    "nota": "total"
+    "linha": "9 × 45 = 405",
+    "nota": "total gasto"
    },
    {
-    "linha": "288",
-    "nota": "conhecidos"
+    "linha": "3 × 46 + 4 × 37,50 = 138 + 150 = 288",
+    "nota": "careca e decote em V"
    },
    {
-    "linha": "117/2 = 58,50",
-    "nota": "polo"
+    "linha": "2p + 288 = 405 → 2p = 117 → p = 58,50",
+    "nota": "preço da gola polo"
    }
   ],
   "visual": null,
@@ -1350,6 +1310,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

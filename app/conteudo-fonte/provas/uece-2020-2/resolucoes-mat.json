@@ -41,7 +41,7 @@
     {
      "faz": "Calcule os subconjuntos",
      "conta": "2⁸ = 256",
-     "porque": "Cada elemento entra ou não entra.",
+     "porque": "Cada um dos 8 primos entra ou não no subconjunto: 2 escolhas para cada, e as escolhas se multiplicam, 2 × 2 × ... × 2 = 2⁸. Contam também o vazio (nenhum entra) e o próprio K (todos entram).",
      "tipo": "calcular"
     },
     {
@@ -55,10 +55,10 @@
    "checagem": "2⁸ = 2⁴ × 2⁴ = 16 × 16 = 256.",
    "erradas": {
     "A": "128 é 2⁷: contou 7 primos. São 8; o 2 também é primo.",
-    "C": "420 não é potência de 2. O número de subconjuntos é sempre 2ⁿ.",
+    "C": "420 não confere: o número de subconjuntos de um conjunto com n elementos é sempre uma potência de 2 (..., 128, 256, 512), e 420 não é. Quem soma ou multiplica os primos em vez de contar subconjuntos sai dessa lista; com 8 elementos, 2⁸ = 256.",
     "D": "512 é 2⁹: contou 9 elementos, incluindo o 1. O 1 não é primo: o enunciado pede p maior do que 1."
    },
-   "armadilha": "Contar o 1 como primo, ou esquecer o 2.",
+   "armadilha": "Contar o 1 como primo dá 9 elementos e 2⁹ = 512 (alternativa D); esquecer o 2 dá 7 elementos e 2⁷ = 128 (alternativa A). São 8 primos: 2⁸ = 256.",
    "alerta": "",
    "essencial": {
     "pede": "o número de subconjuntos de K",
@@ -97,7 +97,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb49eddc3": {
   "n": "13",
@@ -455,25 +458,25 @@
     {
      "faz": "Identifique a PG",
      "conta": "a₁ = 1 | q = 0,5/1 = 1/2",
-     "porque": "Cada termo é metade do anterior.",
+     "porque": "PG (progressão geométrica): cada termo é o anterior vezes um número fixo, a razão q. Aqui cada termo é metade do anterior: q = 0,5/1 = 1/2, e o primeiro termo é a₁ = 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a soma",
      "conta": "S = 1/(1 − 1/2) = 1/(1/2) = 2",
-     "porque": "Soma infinita da PG.",
+     "porque": "Com razão entre −1 e 1 os termos ficam cada vez menores e a soma infinita se aproxima de um valor fixo: S = a₁/(1 − q), com a₁ = 1 e q = 1/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o logaritmo",
      "conta": "log₂ 2 = 1",
-     "porque": "2¹ = 2.",
+     "porque": "log₂ S é o expoente que se dá ao 2 para obter S. Como S = 2 e 2¹ = 2, log₂ 2 = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "1 → alternativa C",
-     "porque": "É o logaritmo de S na base 2.",
+     "conta": "",
+     "porque": "O logaritmo de S na base 2 vale 1: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -482,7 +485,7 @@
    "erradas": {
     "A": "2 é o valor de S, não o logaritmo de S na base 2.",
     "B": "0 seria o logaritmo se S valesse 1 (2⁰ = 1); S = 2.",
-    "D": "4 seria o logaritmo se S valesse 16 (2⁴ = 16); S = 2."
+    "D": "4 sai de trocar o logaritmo pela potência: 2 elevado a S dá 2² = 4. O logaritmo pede o expoente: 2 elevado a quanto dá 2? A 1, então log₂ 2 = 1."
    },
    "armadilha": "Parar no valor da soma (2) e esquecer de calcular o logaritmo.",
    "alerta": "",
@@ -530,7 +533,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2d833894": {
   "n": "22",
@@ -565,38 +571,32 @@
    "pista": "Qual circunferência passa pelos vértices e qual toca os lados? Quanto mede cada raio?",
    "passos": [
     {
-     "faz": "Ache r",
-     "conta": "3/2 = 1,5 cm",
-     "porque": "Metade do lado.",
+     "faz": "Ache o raio r da circunferência de dentro",
+     "conta": "r = 3/2 → r = 1,5 cm",
+     "porque": "O quadrado está circunscrito à circunferência de raio r: ela fica dentro dele e toca os quatro lados no meio. O diâmetro dela vai de um lado ao lado oposto e mede o lado, 3 cm; o raio é a metade.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache R",
-     "conta": "3√2/2 cm",
-     "porque": "Metade da diagonal.",
+     "faz": "Ache o raio R da circunferência de fora",
+     "conta": "d² = 3² + 3² → d² = 18 → d = √(9 × 2) → d = 3√2 | R = 3√2/2 cm",
+     "porque": "O quadrado está inscrito na circunferência de raio R: ela passa pelos quatro cantos, e o diâmetro dela é a diagonal d do quadrado. A diagonal e dois lados formam um triângulo retângulo; pelo teorema de Pitágoras (hipotenusa² = soma dos quadrados dos catetos), d² = 3² + 3². Como √9 = 3, √18 = 3√2. O raio R é metade da diagonal.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida",
-     "conta": "r/R = (3/2)/(3√2/2) = 1/√2 = √2/2",
-     "porque": "O lado se cancela; racionalizando.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "√2/2 → alternativa A",
-     "porque": "Razão entre os raios.",
+     "faz": "Divida r por R",
+     "conta": "r/R = (3/2)/(3√2/2) → r/R = 1/√2 → r/R = √2/2",
+     "porque": "Dividir por uma fração é multiplicar pelo inverso: (3/2) × 2/(3√2) = 1/√2, porque o 3 e o 2 se cancelam. Para tirar a raiz de baixo (racionalizar), multiplique em cima e embaixo por √2: (1 × √2)/(√2 × √2) = √2/2, já que √2 × √2 = 2. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — √2/2.",
-   "checagem": "A razão não depende do lado: com lado 2, r = 1 e R = √2; r/R = 1/√2 ≈ 0,707, e √2/2 ≈ 0,707.",
+   "checagem": "A razão não depende do lado: com lado 2, r = 1 e R = √2, então r/R = 1/√2 ≈ 0,707, igual a √2/2 ≈ 0,707.",
    "erradas": {
-    "B": "√3/2 ≈ 0,87 é a razão entre apótema e raio no hexágono regular, não no quadrado.",
+    "B": "√3/2 ≈ 0,87 não confere: r/R = 1,5/2,12 ≈ 0,71.",
     "C": "√2/3 ≈ 0,47 não confere: r/R = 1,5/2,12 ≈ 0,71.",
-    "D": "Quem marca D usa L√3 como diagonal do quadrado, mas L√3 é a diagonal do cubo. Fica R = 3√3/2 e r/R = (3/2)/(3√3/2) = 1/√3 = √3/3. A diagonal do quadrado é L√2."
+    "D": "√3/3 sai de usar L√3 como diagonal do quadrado (L√3 é a diagonal do cubo): R = 3√3/2 e r/R = (3/2)/(3√3/2) = 1/√3 = √3/3. A diagonal do quadrado é L√2."
    },
-   "armadilha": "Inverter a razão (R/r = √2) ou trocar os papéis de r e R.",
+   "armadilha": "Usar L√3 como diagonal do quadrado (essa é a diagonal do cubo): sai R = 3√3/2 e r/R = √3/3, a alternativa D. A diagonal do quadrado é L√2, e a razão é √2/2.",
    "alerta": "",
    "essencial": {
     "pede": "A razão r/R.",
@@ -612,24 +612,20 @@
   ],
   "quadro": [
    {
-    "linha": "r = 3/2 = 1,5 cm",
+    "linha": "r = 3/2 → r = 1,5 cm",
     "nota": "metade do lado"
    },
    {
-    "linha": "R = (3√2)/2 cm",
+    "linha": "d² = 3² + 3² → d² = 18 → d = √(9 × 2) → d = 3√2",
+    "nota": "diagonal por Pitágoras"
+   },
+   {
+    "linha": "R = 3√2/2 cm",
     "nota": "metade da diagonal"
    },
    {
-    "linha": "r/R = (3/2)/((3√2)/2)",
-    "nota": "divide"
-   },
-   {
-    "linha": "r/R = 1/√2",
-    "nota": "cancela 3/2"
-   },
-   {
-    "linha": "r/R = √2/2",
-    "nota": "racionaliza"
+    "linha": "r/R = (3/2)/(3√2/2) → r/R = 1/√2 → r/R = √2/2",
+    "nota": "divide e racionaliza"
    }
   ],
   "visual": null,
@@ -642,7 +638,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0021"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1e11e987": {
   "n": "18",
@@ -670,55 +669,59 @@
    "passos": [
     {
      "faz": "Troque sen²x",
-     "conta": "f(x) = 2(1 − cos²x) + 5cos²x − 1 = 1 + 3cos²x",
-     "porque": "Agora só cos²x varia.",
+     "conta": "f(x) = 2sen²x + 5cos²x − 1 → f(x) = 2(1 − cos²x) + 5cos²x − 1 → f(x) = 2 − 2cos²x + 5cos²x − 1 → f(x) = 1 + 3cos²x",
+     "porque": "Pela relação fundamental, sen²x + cos²x = 1 para todo x, então sen²x = 1 − cos²x. O 2 multiplica os dois termos do parêntese. Assim só cos²x varia.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache M e m",
-     "conta": "cos²x = 1 → M = 4 | cos²x = 0 → m = 1",
-     "porque": "cos²x vai de 0 a 1.",
+     "conta": "cos²x = 1: M = 1 + 3 × 1 = 4 | cos²x = 0: m = 1 + 3 × 0 = 1",
+     "porque": "cos x vai de −1 a 1, então cos²x (um quadrado, nunca negativo) vai de 0 a 1. O maior cos²x dá M; o menor, m.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça a média",
-     "conta": "(4 + 1)/2 = 2,5 → alternativa B",
-     "porque": "Média aritmética de M e m.",
+     "conta": "(4 + 1)/2 = 2,5",
+     "porque": "Média aritmética de M e m: a soma dividida por 2. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 2,5",
-   "checagem": "Teste nos extremos: x = 0 dá 2 × 0 + 5 × 1 − 1 = 4; x = π/2 dá 2 × 1 + 5 × 0 − 1 = 1. Média 2,5.",
+   "checagem": "Teste nos extremos: x = 0 dá 2 × 0 + 5 × 1 − 1 = 4. x = π/2 dá 2 × 1 + 5 × 0 − 1 = 1. Média 2,5.",
    "erradas": {
     "A": "Quem marca A troca 2sen²x por 1 − cos²x e esquece o 2 na frente. Aí f vira 4cos²x, de 0 a 4, com média 2,0. O certo é 2(1 − cos²x).",
     "C": "Quem marca C acha M = 4, mas busca o mínimo zerando sen²x e cos²x juntos: m = −1 e média 1,5. Isso nunca acontece, pois sen²x + cos²x = 1; o mínimo é 1.",
     "D": "Quem marca D multiplica o 2 só pelo 1: escreve 2 − cos²x em vez de 2 − 2cos²x. Aí f vira 1 + 4cos²x, de 1 a 5, e a média sai 3,0."
    },
-   "armadilha": "Pôr sen²x = 1 e cos²x = 1 ao mesmo tempo para achar o máximo: isso nunca acontece, porque sen²x + cos²x = 1.",
+   "armadilha": "Buscar o mínimo zerando sen²x e cos²x ao mesmo tempo: m = −1 e, com M = 4, a média sai 1,5, alternativa C. Como sen²x + cos²x = 1, os dois nunca são 0 juntos; o mínimo é 1.",
    "alerta": "",
    "essencial": {
     "pede": "A média entre o máximo e o mínimo de f.",
-    "chave": "f = 1 + 3cos²x, com M = 4 e m = 1; média 2,5.",
+    "chave": "f = 1 + 3cos²x, com M = 4 e m = 1. Média (4 + 1)/2 = 2,5.",
     "cuidado": "Deixe a função com uma só variável antes de buscar extremos."
    }
   },
   "caminhos": [
    {
     "nome": "com cos 2x",
-    "ideia": "cos²x = (1 + cos 2x)/2: f = 1 + 1,5 + 1,5cos 2x = 2,5 + 1,5cos 2x; a linha do meio, 2,5, é a média de M e m."
+    "ideia": "cos²x = (1 + cos 2x)/2: f = 1 + 1,5 + 1,5cos 2x = 2,5 + 1,5cos 2x. A linha do meio, 2,5, é a média de M e m."
    }
   ],
   "quadro": [
    {
-    "linha": "f = 2(1 − cos²x) + 5cos²x − 1",
-    "nota": "sen² = 1 − cos²"
+    "linha": "f(x) = 1 + 3cos²x",
+    "nota": "sen²x = 1 − cos²x"
    },
    {
-    "linha": "f = 1 + 3cos²x",
-    "nota": "simplifica"
+    "linha": "cos²x = 1: M = 1 + 3 × 1 = 4",
+    "nota": "máximo"
    },
    {
-    "linha": "M = 4 | m = 1 → (4 + 1)/2 = 2,5",
+    "linha": "cos²x = 0: m = 1 + 3 × 0 = 1",
+    "nota": "mínimo"
+   },
+   {
+    "linha": "(4 + 1)/2 = 2,5",
     "nota": "média"
    }
   ],
@@ -732,7 +735,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0028"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf23371b4": {
   "n": "19",
@@ -754,21 +760,21 @@
    "pista": "Iguale f e g e simplifique.",
    "passos": [
     {
-     "faz": "Iguale",
-     "conta": "2x² + 3x + 1 = 5 + 3x − 2x² → 4x² = 4 → x = ±1",
-     "porque": "O 3x some dos dois lados.",
+     "faz": "Iguale as duas funções",
+     "conta": "2x² + 3x + 1 = 5 + 3x − 2x² → 4x² = 4 → x² = 1 → x = ±1",
+     "porque": "Nos pontos de encontro os dois gráficos (as curvas y = f(x) e y = g(x)) têm o mesmo x e o mesmo y, então f(x) = g(x). O 3x some dos dois lados, o −2x² passa somando e o 1 passa subtraindo: 4x² = 5 − 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache os pontos",
-     "conta": "x = 1: f(1) = 6 | x = −1: f(−1) = 0 → P(1, 6), Q(−1, 0)",
-     "porque": "Use f ou g.",
+     "conta": "f(1) = 2 + 3 + 1 = 6 | f(−1) = 2 − 3 + 1 = 0",
+     "porque": "Troque x por 1 e por −1 em f(x) = 2x² + 3x + 1 (g dá o mesmo, pois ali f = g): P = (1, 6) e Q = (−1, 0).",
      "tipo": "calcular"
     },
     {
-     "faz": "Distância",
-     "conta": "√(2² + 6²) = √40 = 2√10 → alternativa A",
-     "porque": "Δx = 2, Δy = 6.",
+     "faz": "Calcule a distância",
+     "conta": "PQ = √(2² + 6²) → PQ = √40 = 2√10",
+     "porque": "A distância vem de Pitágoras: a diferença dos x (Δx) e a dos y (Δy) são os catetos de um triângulo retângulo, e a distância é a hipotenusa: d² = (Δx)² + (Δy)². Aqui Δx = 1 − (−1) = 2 e Δy = 6 − 0 = 6. √40 = √(4 × 10) = 2√10: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -779,11 +785,11 @@
     "C": "3√10 não confere: (3√10)² = 90, e PQ² = 40.",
     "D": "Quem marca D ignora o 4 de 4x² = 4 e lê x² = 4, logo x = ±2: pontos (2, 15) e (−2, 3), distância √160 = 4√10. Dividindo por 4, x² = 1."
    },
-   "armadilha": "Usar só Δy = 6 como distância, esquecendo o Δx = 2.",
+   "armadilha": "Esquecer de dividir por 4: ler 4x² = 4 como x² = 4 dá x = ±2, pontos (2, 15) e (−2, 3) e distância √(4² + 12²) = √160 = 4√10, a alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "A distância entre P e Q.",
-    "chave": "4x² = 4 dá x = ±1; P(1, 6), Q(−1, 0); PQ = 2√10.",
+    "chave": "4x² = 4 dá x = ±1 | P(1, 6), Q(−1, 0) | PQ = 2√10",
     "cuidado": "Calcule os y antes da distância."
    }
   },
@@ -795,15 +801,15 @@
   ],
   "quadro": [
    {
-    "linha": "2x² + 3x + 1 = 5 + 3x − 2x² → 4x² = 4 → x = ±1",
+    "linha": "2x² + 3x + 1 = 5 + 3x − 2x² → 4x² = 4 → x² = 1 → x = ±1",
     "nota": "Iguale"
    },
    {
-    "linha": "x = 1: f(1) = 6 | x = −1: f(−1) = 0 → P(1, 6), Q(−1, 0)",
+    "linha": "f(1) = 2 + 3 + 1 = 6 | f(−1) = 2 − 3 + 1 = 0",
     "nota": "Ache os pontos"
    },
    {
-    "linha": "√(2² + 6²) = √40 = 2√10",
+    "linha": "PQ = √(2² + 6²) → PQ = √40 = 2√10",
     "nota": "Distância"
    }
   ],
@@ -817,7 +823,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P83da7e02": {
   "n": "15",
@@ -851,13 +860,13 @@
     {
      "faz": "Escreva as raízes em PA e some",
      "conta": "(m − r) + m + (m + r) = 4 → 3m = 4 → m = 4/3",
-     "porque": "O coeficiente de x² é −4, então a soma das raízes é 4. O r se cancela na soma.",
+     "porque": "Em PA (progressão aritmética: diferença constante r entre termos seguidos), as raízes são m − r, m e m + r. Em x³ − 4x² + ax − 28/27 = 0 o coeficiente de x² é −4, então, por Girard, a soma das raízes é 4. O r se cancela na soma.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a razão pelo produto",
-     "conta": "(4/3)·((4/3)² − r²) = 28/27 → 16/9 − r² = 7/9 → r² = 1 → r = 1",
-     "porque": "O produto das raízes é −(−28/27) = 28/27. Dividindo por 4/3, (m − r)(m + r) = 7/9. As raízes ficam 1/3, 4/3 e 7/3.",
+     "conta": "(4/3) × ((4/3)² − r²) = 28/27 → 16/9 − r² = 7/9 → r² = 16/9 − 7/9 → r² = 1 → r = 1",
+     "porque": "O produto das raízes é o oposto do termo independente: −(−28/27) = 28/27. Como (m − r)(m + r) = m² − r² (diferença de quadrados), o produto é (4/3) × ((4/3)² − r²); o 4/3 que multiplica passa dividindo: 28/27 × 3/4 = 7/9. As raízes ficam 1/3, 4/3 e 7/3 (r = −1 dá as mesmas, em outra ordem).",
      "tipo": "calcular"
     },
     {
@@ -868,19 +877,19 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "a = 13/3 → alternativa A",
-     "porque": "O valor de a é 13/3.",
+     "conta": "",
+     "porque": "O valor de a é 13/3, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 13/3",
-   "checagem": "Substitua a raiz 4/3 com a = 13/3: 64/27 − 4·16/9 + (13/3)(4/3) − 28/27 = 64/27 − 192/27 + 156/27 − 28/27 = 0. Fecha.",
+   "checagem": "Substitua a raiz 4/3 com a = 13/3: 64/27 − 4 × 16/9 + (13/3)(4/3) − 28/27 = 64/27 − 192/27 + 156/27 − 28/27 = 0. Fecha.",
    "erradas": {
-    "B": "B não confere: com a = 11/3, trocando x por 4/3 o lado esquerdo dá −8/9, e não 0; 4/3 tem de ser raiz.",
-    "C": "C não confere: com a = 11/4, trocando x por 4/3 o lado esquerdo dá −19/9, e não 0.",
-    "D": "D não confere: com a = 13/4, trocando x por 4/3 o lado esquerdo dá −13/9, e não 0."
+    "B": "Com a = 11/3, trocar x pela raiz do meio 4/3 dá 64/27 − 64/9 + 44/9 − 28/27 = −8/9, e não 0: 4/3 tem de ser raiz.",
+    "C": "Com a = 11/4, trocar x por 4/3 dá 64/27 − 64/9 + 11/3 − 28/27 = −19/9, e não 0: 4/3 tem de ser raiz.",
+    "D": "Com a = 13/4, trocar x por 4/3 dá 64/27 − 64/9 + 13/3 − 28/27 = −13/9, e não 0: 4/3 tem de ser raiz."
    },
-   "armadilha": "Errar o sinal do produto das raízes: em x³ − 4x² + ax − 28/27 = 0 o produto é −(−28/27) = +28/27; usando −28/27, sai r² = 23/9 e a = 25/9, valor que não está em nenhuma alternativa.",
+   "armadilha": "Errar o sinal do produto das raízes: em x³ − 4x² + ax − 28/27 = 0 o produto é −(−28/27) = +28/27. Com −28/27 sairia a = 25/9, que nem está nas alternativas; com o sinal certo, a = 13/3, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de a para que as raízes de x³ − 4x² + ax − 28/27 = 0 formem uma PA.",
@@ -896,19 +905,15 @@
   ],
   "quadro": [
    {
-    "linha": "3m = 4 → m = 4/3",
+    "linha": "(m − r) + m + (m + r) = 4 → 3m = 4 → m = 4/3",
     "nota": "soma das raízes"
    },
    {
-    "linha": "(4/3)(16/9 − r²) = 28/27",
+    "linha": "(4/3) × ((4/3)² − r²) = 28/27 → 16/9 − r² = 7/9 → r² = 16/9 − 7/9 → r² = 1 → r = 1",
     "nota": "produto das raízes"
    },
    {
-    "linha": "r² = 1 → raízes 1/3, 4/3, 7/3",
-    "nota": "isolar r"
-   },
-   {
-    "linha": "a = 4/9 + 7/9 + 28/9 = 13/3",
+    "linha": "a = (1/3)(4/3) + (1/3)(7/3) + (4/3)(7/3) = 4/9 + 7/9 + 28/9 = 39/9 = 13/3",
     "nota": "soma dos produtos 2 a 2"
    }
   ],
@@ -922,6 +927,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

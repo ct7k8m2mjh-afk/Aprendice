@@ -127,36 +127,35 @@
     {
      "faz": "Traduza duplicar",
      "conta": "C × 2^(0,01t) = 2C",
-     "porque": "O investimento inicial é M(0) = C × 2^0 = C; o dobro é 2C.",
+     "porque": "O investimento inicial é M(0) = C × 2⁰ = C × 1 = C; o dobro é 2C.",
      "tipo": "localizar"
     },
     {
      "faz": "Cancele C e iguale expoentes",
      "conta": "2^(0,01t) = 2^1 → 0,01t = 1 → t = 1/0,01 → t = 100",
-     "porque": "C é positivo e aparece nos dois lados; com base 2 nos dois lados, os expoentes são iguais.",
+     "porque": "C é positivo e aparece nos dois lados: divida por C. Escreva 2 = 2¹; com base 2 nos dois lados, os expoentes são iguais. O 0,01 que multiplica vai dividindo: 1/0,01 = 100.",
      "tipo": "calcular"
     },
     {
      "faz": "Converta meses em anos",
-     "conta": "100 = 12 × 8 + 4 → 8 anos e 4 meses",
-     "porque": "100 ÷ 12 dá 8 e sobram 4 meses.",
+     "conta": "12 × 8 = 96 | 100 − 96 = 4",
+     "porque": "Cada ano tem 12 meses: em 100 meses cabem 8 anos inteiros (96 meses) e sobram 4 meses. 100 meses são 8 anos e 4 meses.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha a alternativa",
-     "conta": "8 anos e 4 meses → alternativa D",
-     "porque": "É o tempo mínimo, porque M cresce sempre.",
+     "porque": "8 anos e 4 meses, a alternativa D. É o tempo mínimo, porque M cresce sempre.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 8 anos e 4 meses",
    "checagem": "Substitua t = 100: M = C × 2^(0,01 × 100) = C × 2^1 = 2C. É exatamente o dobro.",
    "erradas": {
-    "A": "8 anos e 10 meses não confere: são 106 meses, e já em 100 meses o investimento dobrou; não é o tempo mínimo.",
-    "B": "8 anos e 8 meses não confere: são 104 meses, e já em 100 meses o investimento dobrou; não é o tempo mínimo.",
-    "C": "8 anos e 6 meses não confere: são 102 meses, e já em 100 meses o investimento dobrou; não é o tempo mínimo."
+    "A": "8 anos e 10 meses não confere: são 8 × 12 + 10 = 106 meses, e em 100 meses o investimento já dobrou. O engano mais perto é errar a sobra da divisão: 100 − 96 = 4 meses.",
+    "B": "8 anos e 8 meses não confere: são 8 × 12 + 8 = 104 meses, e em 100 meses o investimento já dobrou. O engano mais perto é errar a sobra da divisão: 100 − 96 = 4 meses.",
+    "C": "8 anos e 6 meses sai de arredondar 100/12 ≈ 8,33 para 8 anos e meio; mas 12 × 8 = 96 e sobram só 4 meses. 8 anos e 6 meses são 102 meses, e em 100 o investimento já dobrou."
    },
-   "armadilha": "t vem em meses: 100 meses são 8 anos e 4 meses, e não 8,33 lido como anos e décimos.",
+   "armadilha": "Dividir 100 por 12 e arredondar 8,33 anos para 8 anos e meio leva a 8 anos e 6 meses, a alternativa C. Os 0,33 de ano não são meio ano: 12 × 8 = 96, e sobram 100 − 96 = 4 meses.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo mínimo, em anos e meses, para M(t) = C × 2^(0,01t) chegar a 2C.",
@@ -192,8 +191,12 @@
     "nota": "meses"
    },
    {
-    "linha": "100 = 12 × 8 + 4",
-    "nota": "8 anos e 4 meses"
+    "linha": "12 × 8 = 96",
+    "nota": "8 anos"
+   },
+   {
+    "linha": "100 − 96 = 4",
+    "nota": "sobram 4 meses"
    }
   ],
   "visual": null,
@@ -206,7 +209,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa916a5cb": {
   "n": "38",
@@ -220,7 +226,7 @@
    "antes": {
     "texto": "A distância do navio à praia é a perpendicular h de E até a reta AB. Como os ângulos em A (60°) e em B (45°) são agudos, o pé H dessa perpendicular cai entre A e B e divide os 1.200 m em AH e HB. Escreva cada pedaço em função de h com a tangente e some.",
     "formulas": [
-     "tg = cateto oposto ÷ cateto adjacente, logo adjacente = oposto ÷ tg",
+     "tg = cateto oposto/cateto adjacente, logo adjacente = oposto/tg",
      "tg 60° = √3 | tg 45° = 1"
     ],
     "simbolos": [
@@ -242,8 +248,8 @@
    "passos": [
     {
      "faz": "Escreva os dois pedaços em função de h",
-     "conta": "AH = h/√3 | HB = h/1 = h",
-     "porque": "Em cada triângulo retângulo, h é o cateto oposto ao ângulo e o pedaço da praia é o adjacente: adjacente = oposto ÷ tangente.",
+     "conta": "AH = h/tg 60° → AH = h/√3 | HB = h/tg 45° → HB = h/1 = h",
+     "porque": "A distância do navio à praia é a perpendicular h de E até a reta AB; o pé dela é H. Como os ângulos em A e em B são agudos, H cai entre A e B. Em cada triângulo retângulo, h é o cateto oposto ao ângulo e o pedaço da praia é o adjacente: de tg = oposto/adjacente sai adjacente = oposto/tg. tg 60° = √3 e tg 45° = 1 (valores de tabela).",
      "tipo": "calcular"
     },
     {
@@ -255,41 +261,39 @@
     {
      "faz": "Racionalize o denominador",
      "conta": "h = 1200√3(√3 − 1)/((√3 + 1)(√3 − 1)) → h = 1200(3 − √3)/2 → h = 600(3 − √3)",
-     "porque": "Multiplicar em cima e embaixo por √3 − 1 tira a raiz do denominador: (√3 + 1)(√3 − 1) = 3 − 1 = 2.",
+     "porque": "Multiplicar em cima e embaixo por √3 − 1 tira a raiz do denominador (racionalizar): (√3 + 1)(√3 − 1) = 3 − 1 = 2, e em cima √3 × (√3 − 1) = 3 − √3. As alternativas vêm nessa forma: 600(3 − √3) m, cerca de 761 m, alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "h = 600(3 − √3) ≈ 761 m → alternativa B",
-     "porque": "As alternativas vêm na forma racionalizada.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 600(3 − √3) metros",
-   "checagem": "Com h ≈ 760,77 m: AH = 760,77 ÷ 1,732 ≈ 439,23 m e HB = 760,77 m; somados dão 1.200 m.",
+   "checagem": "Com h ≈ 760,77 m: AH = 760,77/1,732 ≈ 439,23 m e HB = 760,77 m, que somados dão 1.200 m.",
    "erradas": {
     "A": "600(2 − √3) ≈ 160,8 m não confere: AH + HB = 160,8/√3 + 160,8 ≈ 253,6 m, e não 1.200 m.",
     "C": "600(2 − √2) ≈ 351,5 m não confere: AH + HB = 351,5/√3 + 351,5 ≈ 554,4 m, e não 1.200 m.",
     "D": "600(√3 − 1) ≈ 439,2 m sai de inverter a tangente em A, escrevendo AH = h√3: h√3 + h = 1200 dá h = 1200/(√3 + 1) = 600(√3 − 1). Esse valor é AH, não a distância."
    },
-   "armadilha": "Em A o pedaço de praia é h ÷ tg 60°, não h × tg 60°; inverter dá 600(√3 − 1), que é o trecho AH.",
+   "armadilha": "Em A o pedaço de praia é h/tg 60°, não h × tg 60°. Inverter dá h√3 + h = 1200 e h = 600(√3 − 1), alternativa D, que na verdade é o trecho AH.",
    "alerta": "",
    "essencial": {
     "pede": "A distância do navio à praia, vista de A sob 60° e de B sob 45°, com AB = 1.200 m.",
     "chave": "h/√3 + h = 1.200, que dá h = 600(3 − √3).",
-    "cuidado": "Adjacente = oposto ÷ tangente; racionalize no fim para comparar com as alternativas."
+    "cuidado": "Adjacente = oposto/tangente. Racionalize no fim para comparar com as alternativas."
    }
   },
   "caminhos": [
    {
     "nome": "lei dos senos",
-    "ideia": "O ângulo em E é 75°; BE = 1200 · sen 60°/sen 75° e h = BE · sen 45°, que dá o mesmo 600(3 − √3)."
+    "ideia": "O ângulo em E é 180° − 60° − 45° = 75°. Pela lei dos senos, BE = 1200 × sen 60°/sen 75°, e h = BE × sen 45°, que dá o mesmo 600(3 − √3)."
    }
   ],
   "quadro": [
    {
-    "linha": "AH = h/√3 | HB = h",
-    "nota": "adjacente = oposto ÷ tangente"
+    "linha": "AH = h/√3",
+    "nota": "tg 60° = √3"
+   },
+   {
+    "linha": "HB = h/1 = h",
+    "nota": "tg 45° = 1"
    },
    {
     "linha": "h/√3 + h = 1200",
@@ -300,12 +304,12 @@
     "nota": "h isolado"
    },
    {
-    "linha": "h = 1200√3(√3 − 1)/2",
+    "linha": "h = 1200(3 − √3)/2",
     "nota": "racionaliza: (√3 + 1)(√3 − 1) = 2"
    },
    {
     "linha": "h = 600(3 − √3)",
-    "nota": "√3 · √3 = 3 e 1200 ÷ 2 = 600"
+    "nota": "1200/2 = 600"
    }
   ],
   "visual": null,
@@ -318,7 +322,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P55269b72": {
   "n": "41",
@@ -332,8 +339,8 @@
    "antes": {
     "texto": "Veja quantos pacotes cabem em cada direção da caixa: as medidas da caixa são o dobro das do pacote. Depois divida os 100 pacotes pela capacidade de uma caixa e arredonde para cima, porque não existe meia caixa.",
     "formulas": [
-     "pacotes por caixa = (40 ÷ 20) × (40 ÷ 20) × (60 ÷ 30)",
-     "caixas = 100 ÷ pacotes por caixa, arredondado para cima"
+     "pacotes por caixa = (40/20) × (40/20) × (60/30)",
+     "caixas = 100/(pacotes por caixa), arredondado para cima"
     ],
     "simbolos": [
      [
@@ -347,65 +354,55 @@
     {
      "faz": "Conte os pacotes por caixa",
      "conta": "(40/20) × (40/20) × (60/30) → 2 × 2 × 2 → 8",
-     "porque": "Cada medida da caixa comporta exatamente 2 pacotes enfileirados.",
+     "porque": "Cada medida da caixa é o dobro da medida do pacote: cabem 2 pacotes enfileirados em cada direção, e o total é o produto.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida o total",
+     "faz": "Divida o total pela capacidade",
      "conta": "100/8 → 12,5",
      "porque": "São 12 caixas cheias e ainda sobram pacotes.",
      "tipo": "calcular"
     },
     {
      "faz": "Arredonde para cima",
-     "conta": "12 caixas → 96 pacotes; 13 caixas → 104 pacotes",
-     "porque": "12 caixas deixam 4 pacotes de fora; a 13ª caixa leva o resto.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "13 caixas → alternativa C",
-     "porque": "É a menor quantidade que leva os 100 pacotes.",
+     "conta": "12 × 8 = 96 | 13 × 8 = 104",
+     "porque": "12 caixas levam 96 pacotes e deixam 4 de fora. Com 13 caixas cabem 104, e os 100 pacotes vão todos: 13 caixas, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 13 caixas",
-   "checagem": "Pelo volume: a caixa tem 40 × 40 × 60 = 96.000 cm³ e o pacote 20 × 20 × 30 = 12.000 cm³; 96.000 ÷ 12.000 = 8, então nenhuma arrumação põe mais de 8 pacotes numa caixa.",
+   "checagem": "Pelo volume: a caixa tem 40 × 40 × 60 = 96000 cm³ e o pacote 20 × 20 × 30 = 12000 cm³. Como 96000/12000 = 8, nenhuma arrumação põe mais de 8 pacotes numa caixa.",
    "erradas": {
     "A": "7 caixas não confere: 7 × 8 = 56 pacotes, bem menos que 100.",
     "B": "10 caixas não confere: 10 × 8 = 80 pacotes, faltam 20.",
     "D": "16 caixas levam os pacotes, mas não é o mínimo: 13 caixas já comportam 104 pacotes."
    },
-   "armadilha": "12,5 não é resposta: meia caixa não existe, então são 13.",
+   "armadilha": "16 caixas (alternativa D) também levam os 100 pacotes, mas a pergunta pede a MENOR quantidade: 100/8 = 12,5 sobe para 13, porque não existe meia caixa.",
    "alerta": "",
    "essencial": {
     "pede": "O menor número de caixas para 100 pacotes.",
-    "chave": "Cabem 2 × 2 × 2 = 8 por caixa; 100 ÷ 8 = 12,5, logo 13 caixas.",
+    "chave": "Cabem 2 × 2 × 2 = 8 por caixa | 100/8 = 12,5, logo 13 caixas.",
     "cuidado": "Arredonde para cima."
    }
   },
   "caminhos": [
    {
     "nome": "pelo volume",
-    "ideia": "96.000 cm³ ÷ 12.000 cm³ = 8 pacotes por caixa; 100 ÷ 8 = 12,5, arredonda para 13."
+    "ideia": "96000/12000 = 8 pacotes por caixa | 100/8 = 12,5, arredonda para 13."
    }
   ],
   "quadro": [
    {
-    "linha": "(40/20) · (40/20) · (60/30) = 8",
+    "linha": "(40/20) × (40/20) × (60/30) → 2 × 2 × 2 → 8",
     "nota": "pacotes por caixa"
    },
    {
-    "linha": "100/8 = 12,5",
+    "linha": "100/8 → 12,5",
     "nota": "caixas necessárias"
    },
    {
-    "linha": "12 · 8 = 96 < 100",
-    "nota": "12 não bastam"
-   },
-   {
-    "linha": "13 · 8 = 104 ≥ 100",
-    "nota": "13 caixas"
+    "linha": "12 × 8 = 96 | 13 × 8 = 104",
+    "nota": "13 caixas bastam"
    }
   ],
   "visual": null,
@@ -418,7 +415,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P93516b5f": {
   "n": "40",
@@ -446,21 +446,15 @@
    "passos": [
     {
      "faz": "Ache a chance em uma questão",
-     "conta": "1 certa em 5 → 1/5 → 0,2",
-     "porque": "As cinco alternativas são igualmente prováveis no chute e só uma é a correta.",
-     "tipo": "calcular"
+     "porque": "Marcando ao acaso, as cinco alternativas têm a mesma chance e só uma é a correta: 1 favorável em 5 possíveis.",
+     "tipo": "calcular",
+     "conta": "P(acerto) = 1/5 = 0,2"
     },
     {
      "faz": "Multiplique as dez questões",
-     "conta": "0,2 × 0,2 × ... × 0,2 (10 vezes) → (0,2)¹⁰",
-     "porque": "Cada chute é independente dos outros; para acertar todas, as chances se multiplicam, e dez fatores iguais formam a potência de expoente 10.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "(0,2)¹⁰ → alternativa B",
-     "porque": "A base é a chance de um acerto, e o expoente, o número de questões.",
-     "tipo": "concluir"
+     "porque": "Cada resposta ao acaso é independente das outras; para acertar todas, as chances se multiplicam, e dez fatores iguais formam a potência de expoente 10. (0,2)¹⁰ é a alternativa B.",
+     "tipo": "concluir",
+     "conta": "0,2 × 0,2 × ... × 0,2 (10 vezes) → (0,2)¹⁰"
     }
    ],
    "resposta": "Alternativa B — (0,2)¹⁰",
@@ -470,7 +464,7 @@
     "C": "(0,3)¹⁰ não confere: a base é a chance de um acerto, 1/5 = 0,2; 0,3 seria 3 respostas certas em 10 alternativas, e cada questão tem 5 alternativas com uma só correta.",
     "D": "(0,4)¹⁰ não confere: 0,4 = 2/5 seria a chance se cada questão tivesse 2 alternativas corretas entre 5; aqui só uma é correta."
    },
-   "armadilha": "O 10 do enunciado é o número de questões e vai no expoente; a base é a chance de um acerto, 1 em 5 alternativas.",
+   "armadilha": "Usar o 10 das questões na base: 1/10 = 0,1 e marcar (0,1)¹⁰, alternativa A. O 10 vai no expoente; a base é 1 acerto em 5 alternativas.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de acertar as 10 questões chutando entre 5 alternativas cada.",
@@ -490,11 +484,7 @@
     "nota": "uma questão"
    },
    {
-    "linha": "0,2 × 0,2 × ... × 0,2",
-    "nota": "dez acertos seguidos"
-   },
-   {
-    "linha": "= (0,2)¹⁰",
+    "linha": "0,2 × 0,2 × ... × 0,2 (10 vezes) → (0,2)¹⁰",
     "nota": "dez fatores iguais viram potência"
    }
   ],
@@ -508,7 +498,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P12f2c58e": {
   "n": "42",
@@ -545,8 +538,8 @@
    "passos": [
     {
      "faz": "Calcule a área total do terreno",
-     "conta": "A(1,0), B(5,0), C(2,3), D(0,1): (0 + 15 + 2 − 1)/2 → 16/2 = 8",
-     "porque": "Percorrendo os vértices em ordem, as parcelas x_i · y_{i+1} − x_{i+1} · y_i são 0, 15, 2 e −1; a área é a metade da soma.",
+     "conta": "1 × 0 − 5 × 0 = 0 | 5 × 3 − 2 × 0 = 15 | 2 × 1 − 0 × 3 = 2 | 0 × 0 − 1 × 1 = −1 | (0 + 15 + 2 − 1)/2 = 16/2 = 8",
+     "porque": "Fórmula da área pelas coordenadas: percorrendo A(1, 0), B(5, 0), C(2, 3), D(0, 1) em ordem e voltando a A, cada parcela é x de um vértice vezes y do seguinte, menos x do seguinte vezes y dele; a soma vale o dobro da área (vem de somar e subtrair os trapézios entre cada lado e o eixo x).",
      "tipo": "calcular"
     },
     {
@@ -557,20 +550,20 @@
     },
     {
      "faz": "Descreva o pedaço do lado de B",
-     "conta": "x de k a 5 | teto: y = 5 − x | catetos: 5 − k e 5 − k",
-     "porque": "Se a cerca fica entre x = 2 e x = 5, o pedaço à direita é limitado pelo eixo x, pela cerca e pelo lado BC. É um triângulo retângulo com os dois catetos iguais a 5 − k, porque BC desce 1 para cada 1 que anda.",
+     "conta": "BC: y = 5 − x | base = 5 − k | altura = 5 − k",
+     "porque": "AB está no eixo x, então a cerca perpendicular a ele é vertical, x = k. Se ela fica entre x = 2 e x = 5, o pedaço do lado de B é um triângulo retângulo: base no eixo x, de k até 5, e altura na cerca, até o lado BC. De B(5, 0) a C(2, 3), BC desce 1 para cada 1 que anda para a direita: y = 5 − x, e em x = k a altura é 5 − k.",
      "tipo": "localizar"
     },
     {
      "faz": "Iguale a área do triângulo a 4",
      "conta": "(5 − k)²/2 = 4 → (5 − k)² = 8 → 5 − k = 2√2",
-     "porque": "O 2 que divide passa multiplicando; depois tira-se a raiz, ficando com a positiva, porque 5 − k é um comprimento. √8 = 2√2.",
+     "porque": "Área do triângulo retângulo = cateto × cateto/2 (metade do retângulo). O 2 que divide passa multiplicando; depois tira-se a raiz positiva, porque 5 − k é um comprimento. √8 = √(4 × 2) = 2√2.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole k e confira a posição",
-     "conta": "k = 5 − 2√2 ≈ 2,17 → ponto (5 − 2√2, 0) → alternativa D",
-     "porque": "k fica entre 2 e 5, como o triângulo supunha. O ponto é o pé da cerca no eixo x.",
+     "conta": "k = 5 − 2√2 ≈ 2,17",
+     "porque": "O k passa somando e o 2√2 passa subtraindo. k fica entre 2 e 5, como o triângulo supunha. A cerca passa por (5 − 2√2, 0), alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -581,7 +574,7 @@
     "B": "(5 − √3, 0) não confere: o triângulo à direita teria área (√3)²/2 = 1,5, não 4.",
     "C": "(5 − √2, 0) não confere: o triângulo à direita teria área (√2)²/2 = 1, não 4."
    },
-   "armadilha": "A cerca é perpendicular a AB, que está no eixo x: ela é vertical, e o pedaço perto de B é um triângulo retângulo com catetos iguais.",
+   "armadilha": "Não conferir onde a cerca cai: a conta do triângulo só vale se a cerca ficar entre x = 2 e x = 5, embaixo do lado BC. A alternativa A, 5 − 2√3 ≈ 1,54, cai à esquerda de 2; ali o pedaço do lado de B já não é triângulo e tem área de cerca de 5,78, não 4.",
    "alerta": "",
    "essencial": {
     "pede": "O ponto de AB por onde passa a cerca vertical que divide o terreno em duas áreas iguais.",
@@ -597,24 +590,20 @@
   ],
   "quadro": [
    {
-    "linha": "área = (0 + 15 + 2 − 1)/2 = 8",
+    "linha": "(0 + 15 + 2 − 1)/2 = 16/2 = 8",
     "nota": "coordenadas em ordem"
    },
    {
-    "linha": "metade = 8/2 = 4",
+    "linha": "8/2 = 4",
     "nota": "cada lado da cerca"
    },
    {
-    "linha": "(5 − k)²/2 = 4",
-    "nota": "triângulo perto de B"
+    "linha": "(5 − k)²/2 = 4 → (5 − k)² = 8 → 5 − k = 2√2",
+    "nota": "triângulo perto de B; raiz positiva"
    },
    {
-    "linha": "(5 − k)² = 8",
-    "nota": "o 2 passa multiplicando"
-   },
-   {
-    "linha": "5 − k = 2√2 → k = 5 − 2√2",
-    "nota": "raiz positiva"
+    "linha": "k = 5 − 2√2 ≈ 2,17",
+    "nota": "pé da cerca"
    }
   ],
   "visual": null,
@@ -627,6 +616,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

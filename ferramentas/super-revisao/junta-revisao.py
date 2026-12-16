@@ -16,6 +16,10 @@ def tipo_ok(campo, v):
         return isinstance(v, dict)
     if campo in ('erradas', 'essencial', 'antes', 'visual'):
         return isinstance(v, dict)
+    if campo == 'antes.simbolos':  # lista de pares [símbolo, explicação]
+        return isinstance(v, list) and all(isinstance(x, list) and all(isinstance(y, str) for y in x) for x in v)
+    if campo == 'antes.formulas':
+        return isinstance(v, list) and all(isinstance(x, str) for x in v)
     if not isinstance(v, str):
         return False
     return not re.match(r'(Tirar|Trocar|Apagar|Reescrever|Acrescentar|Substituir|Remover)\b.*(linha|passo|quadro)', v)

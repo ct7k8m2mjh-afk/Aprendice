@@ -28,43 +28,37 @@
     {
      "faz": "Passe a terceira parcela para a base 120",
      "conta": "2 log_14400 125 = 2 × (1/2) log_120 125 = log_120 125",
-     "porque": "14400 = 120^2, e log na base b^2 é metade do log na base b.",
+     "porque": "14400 = 120 × 120 = 120². Mudança de base: o log numa base é o log do número dividido pelo log da base, os dois numa mesma base qualquer. Então log_(120²) 125 = log 125/log 120² = log 125/(2 log 120), metade de log_120 125.",
      "tipo": "calcular"
     },
     {
      "faz": "Suba os coeficientes para os expoentes",
      "conta": "9 log_120 2 + 3 log_120 3 = log_120 (2^9 × 3^3) = log_120 13824",
-     "porque": "2^9 = 512 e 3^3 = 27; 512 × 27 = 13824.",
+     "porque": "Propriedade da potência: n × log_b a = log_b aⁿ, e a soma de logs de mesma base é o log do produto. 2⁹ = 512, 3³ = 27 e 512 × 27 = 13824.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte tudo num log só",
      "conta": "x = log_120 (13824 × 125) = log_120 1728000",
-     "porque": "Soma de logs na mesma base é log do produto.",
+     "porque": "Soma de logs na mesma base é o log do produto: 13824 × 125 = 1728000.",
      "tipo": "calcular"
     },
     {
-     "faz": "Reconheça a potência",
-     "conta": "1728000 = 120^3 → x = 3",
-     "porque": "120^3 = 1728000; também 2^9 × 3^3 × 5^3 = (2^3 × 3 × 5)^3 = 120^3.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Responda",
-     "conta": "x = 3 → alternativa B",
-     "porque": "É o valor de x.",
+     "faz": "Reconheça a potência de 120",
+     "conta": "x = log_120 120^3 = 3",
+     "porque": "120³ = 1728000 (ou 2⁹ × 3³ × 5³ = (2³ × 3 × 5)³ = 120³). E log_b bⁿ = n, porque o expoente que leva b até bⁿ é n. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — x = 3",
    "checagem": "Fatore em primos: 120 = 2^3 × 3 × 5, então 120^3 = 2^9 × 3^3 × 5^3. Os expoentes 9, 3 e 3 são exatamente os coeficientes 9 e 3 e o 125 = 5^3 da questão.",
    "erradas": {
-    "A": "x = 2 não confere: 120^2 = 14400, bem menor que 1728000.",
-    "C": "x = 4 não confere: 120^4 = 207360000, muito maior que 1728000.",
-    "D": "x = 5 não confere: 120^5 = 24883200000, muito maior que 1728000.",
-    "E": "x = 6 não confere: 120^6 é cerca de 3 × 10^12, muito maior que 1728000."
+    "A": "Deixa de lado a terceira parcela, que está em outra base, e fica com log_120 13824 ≈ 1,99, perto de 2. Mas 2 log_14400 125 = log_120 125 completa o produto: 13824 × 125 = 1728000 = 120³.",
+    "C": "Usa o 2 log_14400 125 como se fosse 2 log_120 125, sem dividir por 2: x = log_120 (13824 × 125²) ≈ 4,01, perto de 4, porque 120⁴ = 207360000 fica perto de 216000000. Como 14400 = 120², o log na base 14400 é a metade do log na base 120.",
+    "D": "5 não sai de nenhuma conta com estes dados; os enganos comuns chegam a 2 (sem a terceira parcela), 4 (sem dividir por 2) ou 6 (multiplicando por 2 em vez de dividir). Teste: 120⁵ = 24883200000, muito maior que 1728000 = 120³.",
+    "E": "Passa da base 14400 para a base 120 multiplicando por 2 em vez de dividir: fica 4 log_120 125 e x = log_120 (2⁹ × 3³ × 5¹²) ≈ 6,03, perto de 6. Como 14400 = 120², log_14400 125 = (1/2) × log_120 125."
    },
-   "armadilha": "A base 14400 é 120^2: ao passar para a base 120, o logaritmo cai pela metade.",
+   "armadilha": "Manter o 2 na frente sem passar a base 14400 para 120: x = log_120 (13824 × 125²) = log_120 216000000 ≈ 4,01, e leva à alternativa C, x = 4. Como 14400 = 120², o log na base 14400 é a metade: 2 log_14400 125 = log_120 125.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x = 9 log_120 2 + 3 log_120 3 + 2 log_14400 125.",
@@ -84,7 +78,7 @@
     "nota": "14400 = 120^2"
    },
    {
-    "linha": "x = log_120 (2^9 × 3^3 × 5^3)",
+    "linha": "9 log_120 2 + 3 log_120 3 = log_120 (2^9 × 3^3) = log_120 13824",
     "nota": "coeficientes viram expoentes"
    },
    {
@@ -106,7 +100,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P733e79f7": {
   "n": "42",
@@ -147,26 +144,20 @@
    "passos": [
     {
      "faz": "Calcule a hipotenusa AC",
-     "conta": "AC² = 10² + 24² → AC² = 676 → AC = 26",
-     "porque": "O triângulo é retângulo em B, então AC é a hipotenusa e AB, BC são os catetos.",
+     "conta": "AC² = 10² + 24² → AC² = 100 + 576 → AC² = 676 → AC = 26",
+     "porque": "O triângulo é retângulo em B, então AC é a hipotenusa (lado oposto ao ângulo reto) e AB, BC são os catetos. Pitágoras: hipotenusa² = soma dos quadrados dos catetos. E 26 × 26 = 676.",
      "tipo": "calcular"
     },
     {
      "faz": "Localize o pé da perpendicular",
-     "conta": "O na mediatriz de AC → pé em M, com AM = 26/2 = 13",
-     "porque": "Como OA = OC, O está na mediatriz de AC, que cruza r em ângulo reto no ponto médio M. Logo a distância de O a r é OM.",
+     "conta": "AM = 26/2 = 13",
+     "porque": "A distância de O até a reta r é medida na perpendicular (o segmento que faz 90° com r); o ponto M onde ela toca r é o pé da perpendicular. O é equidistante de A e C: OA = OC = 85. Pelo próprio Pitágoras, AM² = OA² − OM² e CM² = OC² − OM², então AM = CM: M é o ponto médio de AC, que divide AC ao meio.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique Pitágoras no triângulo AMO",
-     "conta": "OM² = 85² − 13² → OM² = 7225 − 169 = 7056 → OM = 84",
-     "porque": "AMO é retângulo em M, com hipotenusa AO = 85 e cateto AM = 13.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "OM = 84 → alternativa E",
-     "porque": "A distância pedida é OM. O dado de O estar do mesmo lado que B só fixa a posição de O; não muda a distância.",
+     "conta": "OM² + 13² = 85² → OM² = 7225 − 169 → OM² = 7056 → OM = √7056 = 84",
+     "porque": "AMO é retângulo em M, com hipotenusa AO = 85 e catetos AM = 13 e OM. 85² = 85 × 85 = 7225 e 13² = 169. A raiz fica entre 80 (80² = 6400) e 90 (90² = 8100), e 84 × 84 = 7056. A distância é 84, alternativa E; O estar do mesmo lado que B só fixa a posição de O, não muda a distância.",
      "tipo": "concluir"
     }
    ],
@@ -174,11 +165,11 @@
    "checagem": "13, 84, 85 é uma terna pitagórica conhecida: 13² + 84² = 169 + 7056 = 7225 = 85². E 10, 24, 26 é o dobro da terna 5, 12, 13. As duas contas fecham.",
    "erradas": {
     "A": "64 não confere: 64² + 13² = 4265, e não 85² = 7225.",
-    "B": "66 não confere: 66² + 13² = 4525, longe de 7225.",
+    "B": "66 não confere: 66² + 13² = 4525, e não 85² = 7225.",
     "C": "74 não confere: 74² + 13² = 5645, e não 7225.",
     "D": "76 não confere: 76² + 13² = 5945, e não 7225."
    },
-   "armadilha": "Usar o AC inteiro (26) como cateto no triângulo com O; o pé da perpendicular é o ponto médio, então o cateto é 13.",
+   "armadilha": "Usar o AC inteiro, 26, como cateto no triângulo com O: √(85² − 26²) = √6549 ≈ 80,9, valor que não está entre as alternativas. A perpendicular de O cai no ponto médio M de AC, então o cateto é AM = 13 e OM = 84.",
    "alerta": "",
    "essencial": {
     "pede": "A distância de O, equidistante de A e C, à reta AC.",
@@ -194,20 +185,24 @@
   ],
   "quadro": [
    {
-    "linha": "AC² = 10² + 24² = 100 + 576 = 676",
+    "linha": "AC² = 10² + 24²",
     "nota": "Pitágoras em ABC"
    },
    {
-    "linha": "AC = 26 → AM = 26/2 = 13",
-    "nota": "O na mediatriz: pé no ponto médio"
+    "linha": "AC = 26",
+    "nota": "hipotenusa de ABC"
    },
    {
-    "linha": "OM² = 85² − 13² = 7225 − 169",
+    "linha": "AM = 26/2 = 13",
+    "nota": "pé da perpendicular no ponto médio"
+   },
+   {
+    "linha": "OM² + 13² = 85²",
     "nota": "Pitágoras em AMO"
    },
    {
-    "linha": "OM² = 7056 → OM = 84",
-    "nota": "raiz quadrada"
+    "linha": "OM = √7056 = 84",
+    "nota": "distância de O a r"
    }
   ],
   "visual": null,
@@ -220,7 +215,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P59cc1373": {
   "n": "53",
@@ -263,43 +261,43 @@
     {
      "faz": "Reescreva o 1.º cosseno",
      "conta": "cos(β + θ) = cos(180° − α) → cos(β + θ) = −cos α",
-     "porque": "β + θ é o que falta para α completar 180°.",
+     "porque": "Os três ângulos internos de um triângulo somam 180°, então β + θ = 180° − α. Ângulos que somam 180° têm cossenos opostos: cos(180° − α) = −cos α.",
      "tipo": "calcular"
     },
     {
      "faz": "Reescreva o 2.º cosseno",
      "conta": "α + 2β = 180° + (β − θ) → cos(α + 2β) = −cos(β − θ)",
-     "porque": "α + 2β = (α + β + θ) + β − θ; somar 180° troca o sinal do cosseno.",
+     "porque": "Somando e subtraindo θ, α + 2β = (α + β + θ) + β − θ = 180° + (β − θ). Andar meia volta (180°) no ciclo leva o ponto ao lado oposto, e o cosseno troca de sinal: cos(180° + x) = −cos x.",
      "tipo": "calcular"
     },
     {
      "faz": "Troque cossenos por ângulos",
      "conta": "−cos α ≤ −cos(β − θ) → cos α ≥ cos|β − θ| → α ≤ |β − θ|",
-     "porque": "Multiplicar por −1 inverte o sinal; α e |β − θ| estão entre 0° e 180°, onde o cosseno decresce, e cosseno maior significa ângulo menor.",
+     "porque": "A hipótese cos(β + θ) ≤ cos(α + 2β), com os passos 1 e 2, vira −cos α ≤ −cos(β − θ). Multiplicar por −1 inverte a desigualdade. Um ângulo e o seu oposto têm o mesmo cosseno, então cos(β − θ) = cos|β − θ|. Entre 0° e 180° o cosseno diminui quando o ângulo cresce (vai de 1 a −1): cosseno maior significa ângulo menor.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a conclusão sobre o maior ângulo",
-     "conta": "β ≥ θ: α + θ ≤ β → 180° − β ≤ β → β ≥ 90°",
-     "porque": "Se θ ≥ β, a mesma conta dá θ ≥ 90°. Em qualquer caso, há um ângulo de 90° ou mais.",
+     "conta": "α ≤ β − θ → α + θ ≤ β → 180° − β ≤ β → 180° ≤ 2β → β ≥ 90°",
+     "porque": "Se β ≥ θ, o valor absoluto |β − θ| é o próprio β − θ. O θ passa para a esquerda somando, e α + θ = 180° − β, porque os três ângulos somam 180°. Se θ ≥ β, a mesma conta dá θ ≥ 90°. Em qualquer caso, há um ângulo de 90° ou mais.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "ângulo ≥ 90° → não é acutângulo → alternativa C",
-     "porque": "Um triângulo com ângulo reto ou obtuso não pode ter os três ângulos agudos.",
+     "conta": "",
+     "porque": "Acutângulo é o triângulo com os três ângulos agudos, menores que 90°. Com um ângulo de 90° ou mais, o triângulo não é acutângulo, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — o triângulo não é acutângulo",
    "checagem": "Teste o equilátero, que é acutângulo: cos(120°) = −0,5 e cos(180°) = −1, e −0,5 ≤ −1 é falso. Já o triângulo 45°, 90°, 45° dá cos 135° = cos 225° ≈ −0,707: vale com igualdade.",
    "erradas": {
-    "A": "Não se garante: α = 30°, β = 120°, θ = 30° é isósceles e satisfaz, pois cos 150° ≈ −0,866 ≤ cos 270° = 0.",
-    "B": "Não se garante: α = 45°, β = 90°, θ = 45° é retângulo e satisfaz com igualdade, cos 135° = cos 225° ≈ −0,707.",
-    "D": "Não se garante: o triângulo 30°, 120°, 30° é obtusângulo e satisfaz a desigualdade.",
-    "E": "Não confere: a desigualdade obriga β ≥ 90° ou θ ≥ 90°, então garante que o triângulo não é acutângulo."
+    "A": "Isósceles (dois ângulos iguais) não se pode excluir: α = 30°, β = 120°, θ = 30° é isósceles e satisfaz, pois cos 150° ≈ −0,866 ≤ cos 270° = 0.",
+    "B": "Retângulo (com um ângulo de 90°) não se pode excluir: α = 45°, β = 90°, θ = 45° satisfaz com igualdade, cos 135° = cos 225° ≈ −0,707.",
+    "D": "Obtusângulo (com um ângulo maior que 90°) não se pode excluir: o triângulo 30°, 120°, 30° é obtusângulo e satisfaz a desigualdade.",
+    "E": "Há uma garantia: a desigualdade obriga β ≥ 90° ou θ ≥ 90°, então o triângulo sempre tem um ângulo reto ou obtuso e não é acutângulo."
    },
-   "armadilha": "Ao multiplicar −cos α ≤ −cos(β − θ) por −1, o sinal da desigualdade inverte; e cosseno maior corresponde a ângulo menor.",
+   "armadilha": "Esquecer de inverter a desigualdade ao multiplicar por −1 dá cos α ≤ cos|β − θ|, que até o triângulo equilátero satisfaz; parece que nada se garante, a alternativa E. Com a inversão, α ≤ |β − θ|, e o equilátero fica de fora: cos 120° = −0,5 ≤ cos 180° = −1 é falso.",
    "alerta": "A prova escreve \"actuângulo\" e \"isóceles\"; as formas corretas são acutângulo e isósceles. Isso não muda a questão.",
    "essencial": {
     "pede": "O que se garante sobre o triângulo se cos(β + θ) ≤ cos(α + 2β).",
@@ -310,7 +308,7 @@
   "caminhos": [
    {
     "nome": "teste de casos",
-    "ideia": "O equilátero falha (−0,5 ≤ −1 é falso), enquanto um retângulo e um obtusângulo isósceles passam; só C resiste."
+    "ideia": "O equilátero falha (−0,5 ≤ −1 é falso), enquanto um retângulo e um obtusângulo isósceles passam; só a alternativa C resiste."
    }
   ],
   "quadro": [
@@ -323,7 +321,7 @@
     "nota": "α + 2β = 180° + β − θ"
    },
    {
-    "linha": "−cos α ≤ −cos(β − θ) → cos α ≥ cos(β − θ)",
+    "linha": "cos α ≥ cos|β − θ|",
     "nota": "multiplicou por −1"
    },
    {
@@ -331,8 +329,12 @@
     "nota": "cosseno decrescente"
    },
    {
-    "linha": "α + θ ≤ β → β ≥ 90°",
-    "nota": "trocou α + θ por 180° − β"
+    "linha": "180° − β ≤ β",
+    "nota": "α + θ = 180° − β"
+   },
+   {
+    "linha": "β ≥ 90°",
+    "nota": "um ângulo de 90° ou mais"
    }
   ],
   "visual": null,
@@ -345,7 +347,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P345e64d7": {
   "n": "50",
@@ -382,20 +387,20 @@
    "passos": [
     {
      "faz": "Julgue a I",
-     "conta": "r ⊂ α → r ∩ α = r ≠ ∅ e r ∩ β = ∅",
-     "porque": "Se r está dentro de α e β é paralelo a α e distinto dele, r nunca encontra β. I é falsa.",
+     "conta": "r ⊂ α: r ∩ α = r ≠ ∅ | α ∥ β distintos: r ∩ β = ∅",
+     "porque": "r ⊂ α quer dizer que r está contida em α; ∩ é a interseção, ∅ o conjunto vazio e ∥ quer dizer paralelo. Se r está dentro de α e β é paralelo a α e distinto dele, r encontra α em todos os pontos e nunca encontra β. A I é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Julgue a II",
-     "conta": "r = eixo x | P = (0, 0, 1) | Q = (0, 0, 3) → só o plano y = 0",
-     "porque": "Os planos por r são a·y + b·z = 0; as distâncias a P e a Q ficam proporcionais a |b| e |3b|, iguais só com b = 0. Há um único plano, não infinitos: II é falsa.",
+     "conta": "M = (0, 0, (1 + 3)/2) = (0, 0, 2) | plano pelo eixo x e por M: y = 0 | plano pelo eixo x paralelo a PQ: y = 0",
+     "porque": "Um plano fica à mesma distância de P e Q quando passa pelo ponto médio M de PQ ou é paralelo a PQ. Tome r no eixo x, P = (0, 0, 1) e Q = (0, 0, 3), a terceira coordenada sendo a altura. Os planos que contêm o eixo x giram em torno dele como páginas de um livro; só a página em pé, y = 0, passa por M e só ela é paralela a PQ, que é vertical. Há um único plano, não infinitos: a II é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Julgue a III",
-     "conta": "A, B, C, D alinhados → nenhum ponto equidistante",
-     "porque": "Não existe ponto equidistante de três pontos alinhados (não há circunferência por eles). III é falsa.",
+     "conta": "4 pontos alinhados: nenhum ponto equidistante",
+     "porque": "Um ponto equidistante dos quatro seria o centro de uma esfera que passa pelos quatro. Mas uma reta fura uma esfera em no máximo dois pontos, então quatro pontos alinhados não cabem numa esfera. A III é falsa.",
      "tipo": "eliminar"
     },
     {
@@ -408,12 +413,12 @@
    "resposta": "Alternativa A — nenhuma das afirmações é verdadeira",
    "checagem": "Outro contraexemplo para III: quatro pontos sobre a mesma circunferência têm infinitos pontos equidistantes (toda a reta perpendicular ao plano pelo centro), e não um único. A afirmação falha nos dois sentidos.",
    "erradas": {
-    "B": "I é falsa: se r está contida em α, ela encontra α em todos os pontos, mas não toca β, que é paralelo e distinto.",
-    "C": "II é falsa: com r no eixo x, P = (0, 0, 1) e Q = (0, 0, 3), só o plano y = 0 contém r e fica equidistante de P e Q.",
-    "D": "III é falsa: se os quatro pontos estão alinhados, nenhum ponto é equidistante deles; se estão numa circunferência, há infinitos.",
-    "E": "As três têm contraexemplo: r contida em α (I), um único plano no caso do eixo x (II) e pontos alinhados (III)."
+    "B": "Quem marca esta pensa só na reta que atravessa α: ela atravessa também β, que é paralelo. Mas, se r está contida em α, ela encontra α em todos os pontos e nunca toca β, que é paralelo e distinto: a I é falsa.",
+    "C": "Quem marca esta lembra que todo plano pelo ponto médio de PQ é equidistante de P e Q, e por r passam infinitos planos. Isso só vale quando r passa pelo ponto médio ou é paralela a PQ. Com r no eixo x, P = (0, 0, 1) e Q = (0, 0, 3), só o plano y = 0 serve: a II é falsa.",
+    "D": "Quem marca esta lembra que quatro pontos fora de um mesmo plano têm um único ponto equidistante, o centro da esfera que passa por eles. Mas a afirmação vale para quaisquer quatro pontos: se estão alinhados, nenhum ponto é equidistante; se estão numa mesma circunferência, há infinitos. A III é falsa.",
+    "E": "Quem marca esta aceita as três porque valem nos casos comuns: reta que atravessa α, r passando pelo ponto médio de PQ, quatro pontos fora de um mesmo plano. Mas cada uma tem contraexemplo: r contida em α (I), r no eixo x com P = (0, 0, 1) e Q = (0, 0, 3) (II) e pontos alinhados (III)."
    },
-   "armadilha": "Aceitar a I pensando só na reta que atravessa α, esquecendo a reta contida em α.",
+   "armadilha": "Aceitar a I pensando só na reta que atravessa α e marcar a alternativa B, esquecendo a reta contida em α, que nunca toca β.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das três afirmações de geometria de posição são verdadeiras.",
@@ -429,20 +434,20 @@
   ],
   "quadro": [
    {
-    "linha": "I: r ⊂ α → r ∩ β = ∅",
-    "nota": "falsa"
+    "linha": "r ⊂ α: r ∩ α = r ≠ ∅ | α ∥ β distintos: r ∩ β = ∅",
+    "nota": "a I é falsa"
    },
    {
-    "linha": "II: a·y + b·z = 0 → |b| = |3b| → b = 0",
-    "nota": "falsa: um plano só"
+    "linha": "M = (0, 0, (1 + 3)/2) = (0, 0, 2) | plano pelo eixo x e por M: y = 0 | plano pelo eixo x paralelo a PQ: y = 0",
+    "nota": "a II é falsa: um plano só"
    },
    {
-    "linha": "III: pontos alinhados → nenhum equidistante",
-    "nota": "falsa"
+    "linha": "4 pontos alinhados: nenhum ponto equidistante",
+    "nota": "a III é falsa"
    },
    {
-    "linha": "nenhuma verdadeira → A",
-    "nota": "conclusão"
+    "linha": "I falsa | II falsa | III falsa",
+    "nota": "nenhuma verdadeira"
    }
   ],
   "visual": null,
@@ -455,7 +460,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P75cd0a82": {
   "n": "55",
@@ -471,7 +479,7 @@
     "texto": "O raio R = 5 entra pela lei dos senos: BC/sen A = 2R dá o seno do ângulo A. Mas o seno não decide se A é agudo ou obtuso, e cada caso gera um triângulo diferente. Resolva os dois pela lei dos cossenos e use a condição de B agudo para descartar um deles.",
     "formulas": [
      "lei dos senos: BC/sen A = 2R",
-     "lei dos cossenos: BC² = AB² + AC² − 2 · AB · AC · cos A",
+     "lei dos cossenos: BC² = AB² + AC² − 2 × AB × AC × cos A",
      "B agudo ⇔ AC² < AB² + BC²"
     ],
     "simbolos": [
@@ -497,32 +505,26 @@
    "passos": [
     {
      "faz": "Lei dos senos com o raio",
-     "conta": "6/sen A = 2 · 5 → sen A = 6/10 = 3/5 → cos A = ±4/5",
-     "porque": "BC é oposto a A. O cosseno pode ser positivo (A agudo) ou negativo (A obtuso): os dois servem para o seno.",
+     "conta": "6/sen A = 2 × 5 → sen A = 6/10 → sen A = 3/5 | cos A = ±√(1 − 9/25) = ±4/5",
+     "porque": "Lei dos senos com o raio da circunferência circunscrita (a que passa pelos três vértices): cada lado dividido pelo seno do ângulo oposto dá 2R. BC = 6 é oposto a A. Como sen² A + cos² A = 1, o cosseno pode ser positivo (A agudo) ou negativo (A obtuso): os dois servem para o mesmo seno.",
      "tipo": "calcular"
     },
     {
      "faz": "Caso A agudo: lei dos cossenos",
-     "conta": "36 = 20 + x² − 2 · 2√5 · x · (4/5) → x² − (16√5/5)x − 16 = 0 → x = 4√5",
-     "porque": "A raiz negativa da equação não serve como comprimento; sobra x = 4√5.",
+     "conta": "36 = 20 + x² − 2 × 2√5 × x × 4/5 → x² − (16√5/5)x − 16 = 0 → x = (16√5/5 + 24√5/5)/2 → x = 4√5",
+     "porque": "Lei dos cossenos, usada porque conhecemos dois lados e o ângulo A entre AB e AC: BC² = AB² + AC² − 2 × AB × AC × cos A, com BC² = 6² = 36, AB² = (2√5)² = 20, AC = x e cos A = 4/5. Bhaskara: x = (−b ± √Δ)/2, com Δ = b² − 4 × 1 × (−16) = 256/5 + 64 = 576/5 e √Δ = 24√5/5. A raiz negativa não serve como comprimento.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste B no caso agudo",
-     "conta": "x² = 80 > AB² + BC² = 20 + 36 = 56 → B obtuso",
-     "porque": "Se o lado oposto a B ao quadrado passa da soma dos outros dois ao quadrado, B é obtuso; o enunciado diz que é agudo.",
+     "conta": "x² = 80 | AB² + BC² = 20 + 36 = 56 | 80 > 56",
+     "porque": "AC = x é o lado oposto a B. Se o quadrado dele passa da soma dos quadrados dos outros dois, B é obtuso; o enunciado diz que é agudo, então este caso sai.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Caso A obtuso: lei dos cossenos",
-     "conta": "36 = 20 + x² + 2 · 2√5 · x · (4/5) → x² + (16√5/5)x − 16 = 0 → x = (−16√5/5 + 24√5/5)/2 = 4√5/5",
-     "porque": "Δ = 256/5 + 64 = 576/5, e √Δ = 24√5/5. A raiz positiva é 4√5/5.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Confirme B agudo e conclua",
-     "conta": "x² = 16/5 < 56 → B agudo → AC = 4√5/5 → alternativa C",
-     "porque": "Agora a condição do enunciado vale, e esse é o único triângulo possível.",
+     "faz": "Caso A obtuso e conclusão",
+     "conta": "36 = 20 + x² + 2 × 2√5 × x × 4/5 → x² + (16√5/5)x − 16 = 0 → x = (−16√5/5 + 24√5/5)/2 → x = 4√5/5",
+     "porque": "Agora cos A = −4/5, e o sinal do último termo troca. Δ = 256/5 + 64 = 576/5 e √Δ = 24√5/5; a raiz positiva é 4√5/5. Teste de B: x² = 16/5 é menor que AB² + BC² = 56, então B é agudo, como o enunciado pede. AC = 4√5/5, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -530,44 +532,44 @@
    "checagem": "Volte pela lei dos senos: com AC = 4√5/5, a lei dos cossenos dá cos B = (20 + 36 − 16/5)/(24√5) = 11√5/25, então sen B = 2√5/25 e AC/sen B = (4√5/5)/(2√5/25) = 10 = 2R. Fecha com R = 5.",
    "erradas": {
     "A": "√5/5 não confere: em x² + (16√5/5)x = 16, dá 1/5 + 16/5 = 17/5 = 3,4, e não 16.",
-    "B": "2√5/5 sai de esquecer o 2 de 2R: AC = R · sen B = 5 · 2√5/25. Na equação dá 4/5 + 32/5 = 7,2, e não 16.",
-    "D": "8√5/5 não confere: em x² + (16√5/5)x = 16, dá 64/5 + 128/5 = 38,4, e não 16.",
+    "B": "2√5/5 não confere: na equação do caso A obtuso, x² + (16√5/5)x = 16, dá 4/5 + 32/5 = 36/5 = 7,2, e não 16.",
+    "D": "8√5/5 sai de esquecer de dividir por 2 na fórmula de Bhaskara do caso A obtuso: −16√5/5 + 24√5/5 = 8√5/5. A fórmula é x = (−b + √Δ)/(2a), com a = 1, e dá (8√5/5)/2 = 4√5/5.",
     "E": "14√5/5 não confere: em x² + (16√5/5)x = 16, dá 196/5 + 224/5 = 84, e não 16."
    },
-   "armadilha": "sen A = 3/5 vale para A agudo e para A obtuso; o caso agudo dá AC = 4√5, que não está nas alternativas, e só o dado de B agudo decide.",
+   "armadilha": "Ficar só com cos A = 4/5 dá AC = 4√5, que deixa B obtuso e nem está nas alternativas; no caso certo, A obtuso, esquecer de dividir por 2 na fórmula de Bhaskara leva a 8√5/5, alternativa D. Dividindo, AC = 4√5/5.",
    "alerta": "",
    "essencial": {
     "pede": "A medida de AC num triângulo com AB = 2√5, BC = 6, R = 5 e B agudo.",
-    "chave": "BC = 2R · sen A dá sen A = 3/5; o caso A agudo deixa B obtuso, e com cos A = −4/5 a lei dos cossenos dá AC = 4√5/5.",
+    "chave": "BC = 2R × sen A dá sen A = 3/5. O caso A agudo deixa B obtuso, e com cos A = −4/5 a lei dos cossenos dá AC = 4√5/5.",
     "cuidado": "Teste os dois sinais do cosseno e descarte o que contraria B agudo."
    }
   },
   "caminhos": [
    {
     "nome": "seno da soma",
-    "ideia": "sen C = 2√5/10 = √5/5 e sen A = 3/5; com A obtuso, sen B = sen(A + C) = (3/5)(2√5/5) − (4/5)(√5/5) = 2√5/25 e AC = 2R · sen B = 10 · 2√5/25 = 4√5/5."
+    "ideia": "sen C = 2√5/10 = √5/5 e sen A = 3/5. Com A obtuso, sen B = sen(A + C) = (3/5) × (2√5/5) − (4/5) × (√5/5) = 2√5/25 e AC = 2R × sen B = 10 × 2√5/25 = 4√5/5."
    }
   ],
   "quadro": [
    {
-    "linha": "6/sen A = 10 → sen A = 3/5",
+    "linha": "6/sen A = 2 × 5 → sen A = 6/10 → sen A = 3/5",
     "nota": "lei dos senos com 2R = 10"
    },
    {
-    "linha": "cos A = ±4/5",
+    "linha": "cos A = ±√(1 − 9/25) = ±4/5",
     "nota": "dois casos possíveis"
    },
    {
-    "linha": "A agudo: x = 4√5 → x² = 80 > 56",
-    "nota": "B obtuso: descartado"
+    "linha": "36 = 20 + x² − 2 × 2√5 × x × 4/5 → x² − (16√5/5)x − 16 = 0 → x = (16√5/5 + 24√5/5)/2 → x = 4√5",
+    "nota": "caso do ângulo A agudo"
    },
    {
-    "linha": "A obtuso: x² + (16√5/5)x − 16 = 0",
-    "nota": "lei dos cossenos com cos A = −4/5"
+    "linha": "80 > 56",
+    "nota": "ângulo B obtuso: caso descartado"
    },
    {
-    "linha": "x = (−16√5/5 + 24√5/5)/2 = 4√5/5",
-    "nota": "raiz positiva"
+    "linha": "36 = 20 + x² + 2 × 2√5 × x × 4/5 → x² + (16√5/5)x − 16 = 0 → x = (−16√5/5 + 24√5/5)/2 → x = 4√5/5",
+    "nota": "caso do ângulo A obtuso, cos A = −4/5"
    }
   ],
   "visual": null,
@@ -580,7 +582,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb3ca7386": {
   "n": "47",
@@ -596,7 +601,7 @@
     "texto": "Três números estão em PA quando o do meio é a média dos outros dois: tan(x − r) + tan(x + r) = 2 tan x. Escreva as duas tangentes pelas fórmulas da soma e da diferença, com t = tan x e u = tan r. Não divida por t sem antes olhar o caso t = 0: é ele que decide a questão.",
     "formulas": [
      "a, b, c em PA ⇔ a + c = 2b",
-     "tan(x ± r) = (tan x ± tan r)/(1 ∓ tan x · tan r)"
+     "tan(x ± r) = (tan x ± tan r)/(1 ∓ tan x × tan r)"
     ],
     "simbolos": [
      [
@@ -623,49 +628,49 @@
     },
     {
      "faz": "Some as duas tangentes",
-     "conta": "(t − u)/(1 + tu) + (t + u)/(1 − tu) → (2t + 2tu²)/(1 − t²u²) → (2t(1 + u²))/(1 − t²u²)",
-     "porque": "No denominador comum, os termos com u e com t²u se cancelam entre as duas frações.",
+     "conta": "(t − u)/(1 + tu) + (t + u)/(1 − tu) → [(t − u)(1 − tu) + (t + u)(1 + tu)]/(1 − t²u²) → (2t + 2tu²)/(1 − t²u²) → (2t(1 + u²))/(1 − t²u²)",
+     "porque": "Com t = tan x e u = tan r, a fórmula da tangente da soma e da diferença dá tan(x − r) = (t − u)/(1 + tu) e tan(x + r) = (t + u)/(1 − tu). O denominador comum é (1 + tu)(1 − tu) = 1 − t²u²; no numerador, os termos com u e com t²u se cancelam.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a 2t e fatore",
-     "conta": "(2t(1 + u²))/(1 − t²u²) = 2t → 2t[(1 + u²) − (1 − t²u²)] = 0 → 2t · u²(1 + t²) = 0",
-     "porque": "Multiplique pelo denominador e ponha 2t em evidência, sem cancelar t.",
+     "conta": "(2t(1 + u²))/(1 − t²u²) = 2t → 2t[(1 + u²) − (1 − t²u²)] = 0 → 2t × u²(1 + t²) = 0",
+     "porque": "Multiplique os dois lados pelo denominador: 2t(1 + u²) = 2t(1 − t²u²). Passe tudo para um lado e ponha 2t em evidência, sem cancelar t.",
      "tipo": "calcular"
     },
     {
      "faz": "Leia os dois casos",
-     "conta": "t = 0 → x = 0, qualquer r | u = 0 → r = 0, qualquer x",
-     "porque": "1 + t² nunca é zero. Com x = 0, a sequência é −tan r, 0, tan r: PA para todo r em [0, π/2).",
+     "conta": "t = 0 → x = 0 | u = 0 → r = 0",
+     "porque": "Um produto é zero quando um fator é zero, e 1 + t² nunca é zero. u = 0 dá r = 0 (os três termos iguais). t = 0 dá x = 0, e então a sequência é −tan r, 0, tan r: PA para todo r de 0 até antes de π/2.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "x = 0 e 0 ≤ r < π/2 → PA para infinitos valores de r",
-     "porque": "O enunciado permite x = 0 com qualquer r em [0, π/2). Isso é a alternativa D.",
+     "conta": "",
+     "porque": "O enunciado permite x = 0 com qualquer r de 0 até antes de π/2: são infinitos valores de r, a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — pode determinar uma PA para infinitos valores distintos de r",
    "checagem": "Teste numérico: x = 0 e r = 1 rad (permitido, pois 1 < π/2) dão tan(−1) ≈ −1,557, 0 e tan 1 ≈ 1,557, uma PA de razão 1,557. Com r = 0,5 rad o mesmo acontece: já são dois valores de r diferentes de 0.",
    "erradas": {
-    "A": "A não confere: r = 0 dá a sequência constante tan x, tan x, tan x, que é PA de razão zero; e x = 0 dá PA para qualquer r.",
-    "B": "B sai de dividir por tan x sem olhar o caso tan x = 0: sobra só u²(1 + t²) = 0, isto é, r = 0. Com x = 0, qualquer r serve.",
-    "C": "C não confere: com x = π/6 e r = √3/3, tan(x − r) + tan(x + r) ≈ 1,916, enquanto 2 tan x ≈ 1,155. Não é PA.",
-    "E": "E não confere: com x = π/6 e r = π/6 os termos são 0, √3/3 ≈ 0,577 e √3 ≈ 1,732; as diferenças 0,577 e 1,155 não são iguais."
+    "A": "Com r = 0 a sequência é tan x, tan x, tan x, uma PA de razão zero; e com x = 0 os termos −tan r, 0, tan r formam PA para qualquer r.",
+    "B": "Sai de dividir por tan x sem olhar o caso tan x = 0: sobra só u²(1 + t²) = 0, isto é, r = 0. Mas com x = 0 qualquer r serve.",
+    "C": "Com x = 0, os termos −tan r, 0 e tan r formam PA para qualquer r, por exemplo r = 1: os valores de r não se limitam a 0 e √3/3.",
+    "E": "Teste com x = π/6 e r = π/6: os termos são 0, √3/3 ≈ 0,577 e √3 ≈ 1,732; as diferenças 0,577 e 1,155 não são iguais, então não é PA para todo x e r."
    },
-   "armadilha": "Dividir por tan x apaga o caso x = 0, que é justamente o que dá infinitos valores de r.",
+   "armadilha": "Dividir por tan x, achar só r = 0 e marcar a alternativa B: o caso tan x = 0, isto é, x = 0, dá PA para qualquer r.",
    "alerta": "",
    "essencial": {
     "pede": "Quando tan(x − r), tan x e tan(x + r) formam PA.",
-    "chave": "A condição de PA vira 2 tan x · tan² r · (1 + tan² x) = 0: ou r = 0, ou x = 0 com qualquer r em [0, π/2).",
+    "chave": "A condição de PA vira 2 tan x × tan² r × (1 + tan² x) = 0: ou r = 0, ou x = 0 com qualquer r de 0 até antes de π/2.",
     "cuidado": "Ponha tan x em evidência em vez de cancelar; o caso tan x = 0 é o que importa."
    }
   },
   "caminhos": [
    {
     "nome": "simetria",
-    "ideia": "Para x = 0, tan(−r) = −tan r: os termos −tan r, 0, tan r são simétricos em torno de 0 e formam PA para qualquer r, o que já derruba A, B, C; E cai com um contraexemplo."
+    "ideia": "Para x = 0, tan(−r) = −tan r: os termos −tan r, 0, tan r são simétricos em torno de 0 e formam PA para qualquer r, o que já derruba as alternativas A, B e C; a alternativa E cai com um contraexemplo."
    }
   ],
   "quadro": [
@@ -674,20 +679,16 @@
     "nota": "condição de PA"
    },
    {
-    "linha": "(2t(1 + u²))/(1 − t²u²) = 2t",
-    "nota": "soma das frações, t = tan x e u = tan r"
+    "linha": "(t − u)/(1 + tu) + (t + u)/(1 − tu) → [(t − u)(1 − tu) + (t + u)(1 + tu)]/(1 − t²u²) → (2t + 2tu²)/(1 − t²u²) → (2t(1 + u²))/(1 − t²u²)",
+    "nota": "t = tan x e u = tan r"
    },
    {
-    "linha": "2t · u²(1 + t²) = 0",
+    "linha": "(2t(1 + u²))/(1 − t²u²) = 2t → 2t[(1 + u²) − (1 − t²u²)] = 0 → 2t × u²(1 + t²) = 0",
     "nota": "multiplica pelo denominador e põe 2t em evidência"
    },
    {
-    "linha": "t = 0 ou u = 0",
+    "linha": "t = 0 → x = 0 | u = 0 → r = 0",
     "nota": "1 + t² nunca zera"
-   },
-   {
-    "linha": "x = 0: −tan r, 0, tan r",
-    "nota": "PA para todo r em [0, π/2)"
    }
   ],
   "visual": null,
@@ -700,7 +701,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7428ceb2": {
   "n": "54",
@@ -735,7 +739,7 @@
     {
      "faz": "Troque tudo por c = cos² x",
      "conta": "cos²(2x) = (2c − 1)² → (2c − 1)² = 3 − c³ − 5c",
-     "porque": "cos(2x) = 2c − 1 e cos⁶ x = c³.",
+     "porque": "Cosseno do arco duplo: cos(2x) = 2cos² x − 1 = 2c − 1. E cos⁶ x = (cos² x)³ = c³.",
      "tipo": "calcular"
     },
     {
@@ -746,30 +750,30 @@
     },
     {
      "faz": "Fatore pela raiz c = −1",
-     "conta": "(−1)³ + 4 − 1 − 2 = 0 → (c + 1)(c² + 3c − 2) = 0",
-     "porque": "Testar ±1 e ±2 (divisores de 2) acha c = −1; a divisão dá o fator do 2º grau.",
+     "conta": "(−1)³ + 4 × (−1)² + (−1) − 2 = 0 | c³ + 4c² + c − 2 = (c + 1)(c² + 3c − 2)",
+     "porque": "Testando os divisores de 2 (±1 e ±2), c = −1 zera a cúbica; então c + 1 é fator, e a divisão por c + 1 dá c² + 3c − 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Fique só com c entre 0 e 1",
-     "conta": "c = −1 (não serve) | c = (−3 ± √17)/2 → c = (√17 − 3)/2 ≈ 0,562",
-     "porque": "cos² x não é negativo, então c = −1 e c = (−3 − √17)/2 caem. Só (√17 − 3)/2 está entre 0 e 1.",
+     "conta": "Δ = 3² − 4 × 1 × (−2) = 17 | c = (−3 ± √17)/2 → c = (√17 − 3)/2 ≈ 0,562",
+     "porque": "Bhaskara em c² + 3c − 2 = 0. Como c = cos² x não é negativo, caem c = −1 e c = (−3 − √17)/2 ≈ −3,56; só (√17 − 3)/2 fica entre 0 e 1.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conte os x",
-     "conta": "cos x = ±√0,562 ≈ ±0,749 → 2 arcos para + e 2 para − → 4 soluções",
-     "porque": "Como 0 < 0,749 < 1, cada valor de cos x aparece em dois arcos de [0, 2π[. São 4: alternativa C.",
+     "conta": "cos x = ±√((√17 − 3)/2) ≈ ±0,749 | 2 + 2 = 4",
+     "porque": "Se cos² x = c, então cos x = √c ou −√c. Como 0 < 0,749 < 1, cos x = 0,749 dá dois arcos em [0, 2π[ e cos x = −0,749 dá outros dois. São 4: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 4 soluções",
-   "checagem": "Pela paridade: se x é solução, 2π − x também é, e x ≠ 2π − x, pois em x = 0 ou π o cos² vale 1 ≠ 0,562. As soluções vêm em pares, o número é par. Pela calculadora: x ≈ 0,724; 2,418; 3,865 e 5,559 rad satisfazem a equação.",
+   "checagem": "Pela paridade: se x é solução, 2π − x também é, e x ≠ 2π − x, pois em x = 0 ou π o cos² vale 1 ≠ 0,562. As soluções vêm em pares, o número é par. Pela calculadora, satisfazem a equação x ≈ 0,724, x ≈ 2,418, x ≈ 3,865 e x ≈ 5,559 rad.",
    "erradas": {
-    "A": "A sai de esquecer o ± na raiz: cos x = +0,749 dá só 2 arcos (x ≈ 0,724 e 5,559). O valor cos x = −0,749 dá outros 2.",
-    "B": "B não confere: as soluções vêm em pares (x e 2π − x são distintos, pois cos² x ≈ 0,562 ≠ 1), então o total é par.",
-    "D": "D não confere: o total é par, porque cada solução x tem a parceira 2π − x, distinta dela; 5 é ímpar.",
-    "E": "E não confere: 6 soluções exigiriam outro valor de c entre 0 e 1, mas as outras raízes da cúbica, −1 e (−3 − √17)/2 ≈ −3,56, são negativas."
+    "A": "Sai de esquecer o ± na raiz: cos x = 0,749 dá só 2 arcos (x ≈ 0,724 e 5,559). O valor cos x = −0,749 dá outros 2.",
+    "B": "3 não serve: as soluções vêm em pares (x e 2π − x são distintos, pois cos² x ≈ 0,562 ≠ 1), então o total é par.",
+    "D": "5 não serve: o total é par, porque cada solução x tem a parceira 2π − x, distinta dela.",
+    "E": "6 soluções exigiriam outro valor de c entre 0 e 1, mas as outras raízes da cúbica, −1 e (−3 − √17)/2 ≈ −3,56, são negativas."
    },
    "armadilha": "Depois de achar cos² x, a raiz dá cos x = ± √c: quem pega só o sinal + conta metade das soluções.",
    "alerta": "",
@@ -795,15 +799,15 @@
     "nota": "tudo para a esquerda"
    },
    {
-    "linha": "(c + 1)(c² + 3c − 2) = 0",
+    "linha": "c³ + 4c² + c − 2 = (c + 1)(c² + 3c − 2)",
     "nota": "c = −1 é raiz"
    },
    {
     "linha": "c = (√17 − 3)/2 ≈ 0,562",
-    "nota": "única raiz em [0, 1]"
+    "nota": "única raiz entre 0 e 1"
    },
    {
-    "linha": "cos x = ±0,749 → 4 soluções",
+    "linha": "2 + 2 = 4",
     "nota": "dois arcos para cada sinal"
    }
   ],
@@ -817,7 +821,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P90014aad": {
   "n": "49",
@@ -832,12 +839,12 @@
    "antes": {
     "texto": "Os seis pontos médios formam um hexágono regular num plano perpendicular à diagonal do cubo que sai de V, passando pelo centro do cubo. O centro da esfera circunscrita fica sobre o eixo da pirâmide, a uma distância R do vértice V e também R de cada vértice do hexágono. Isso dá uma equação com Pitágoras.",
     "formulas": [
-     "distância de V ao plano x + y + z = d: d/√3",
+     "distância entre dois pontos: √((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²)",
      "(altura − R)² + (raio do hexágono)² = R²"
     ],
     "simbolos": [
      [
-      "l",
+      "ℓ",
       "aresta do cubo"
      ],
      [
@@ -858,81 +865,76 @@
      ]
     ]
    },
-   "pista": "Ponha V na origem e o vértice oposto em (l, l, l); descubra em que plano estão os seis pontos médios.",
+   "pista": "Ponha V na origem e o vértice oposto em (ℓ, ℓ, ℓ); descubra em que plano estão os seis pontos médios.",
    "passos": [
     {
      "faz": "Localize o hexágono",
-     "conta": "V = (0, 0, 0) | pontos médios: (l, l/2, 0), (l, 0, l/2), (l/2, l, 0), (0, l, l/2), (l/2, 0, l), (0, l/2, l) | todos com x + y + z = 3l/2",
-     "porque": "As seis arestas que não tocam V nem (l, l, l) têm uma coordenada 0 e outra l; o ponto médio soma 3l/2. O centro do hexágono é o centro do cubo, (l/2, l/2, l/2).",
+     "conta": "V = (0, 0, 0) | pontos médios: (ℓ, ℓ/2, 0), (ℓ, 0, ℓ/2), (ℓ/2, ℓ, 0), (0, ℓ, ℓ/2), (ℓ/2, 0, ℓ), (0, ℓ/2, ℓ) | todos com x + y + z = 3ℓ/2",
+     "porque": "Com V na origem e as arestas do cubo sobre os eixos x, y e z, cada vértice tem coordenadas 0 ou ℓ, e o oposto a V é (ℓ, ℓ, ℓ). Cada uma das seis arestas que não tocam nenhum dos dois liga um vértice de soma ℓ a um de soma 2ℓ, então o ponto médio soma 3ℓ/2: os seis estão no mesmo plano. O centro do hexágono (média dos seis pontos) é o centro do cubo, (ℓ/2, ℓ/2, ℓ/2).",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a altura e o raio do hexágono",
-     "conta": "h = (3l/2)/√3 → l√3/2 | ρ² = (l/2)² + 0² + (l/2)² → l²/2",
-     "porque": "A altura é a distância da origem ao plano x + y + z = 3l/2. O raio é a distância do centro (l/2, l/2, l/2) ao ponto (l, l/2, 0).",
+     "conta": "h² = (ℓ/2)² + (ℓ/2)² + (ℓ/2)² → h² = 3ℓ²/4 → h = ℓ√3/2 | ρ² = (ℓ/2)² + 0² + (ℓ/2)² → ρ² = ℓ²/2",
+     "porque": "Na pirâmide regular a altura cai no centro da base, então h é a distância de V ao centro (ℓ/2, ℓ/2, ℓ/2). O raio ρ é a distância do centro ao vértice (ℓ, ℓ/2, 0). Distância entre dois pontos no espaço: raiz da soma dos quadrados das diferenças das coordenadas.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a equação do centro da esfera",
      "conta": "(h − R)² + ρ² = R² → h² − 2hR + ρ² = 0 → R = (h² + ρ²)/(2h)",
-     "porque": "O centro está no eixo, a R de V; até um vértice do hexágono a distância também é R, com cateto h − R no eixo e cateto ρ no plano.",
+     "porque": "A esfera que circunscreve a pirâmide passa por V e pelos seis vértices do hexágono, então o centro dela fica no eixo, a R de V. Até um vértice do hexágono a distância também é R: Pitágoras com catetos h − R (no eixo) e ρ (no plano da base). Ao expandir, R² sai dos dois lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua os valores",
-     "conta": "R = (3l²/4 + l²/2)/(2 · l√3/2) → (5l²/4)/(l√3) → 5l/(4√3) → 5l√3/12",
-     "porque": "3l²/4 + 2l²/4 = 5l²/4; racionalizando 5/(4√3) = 5√3/12.",
+     "conta": "R = (3ℓ²/4 + ℓ²/2)/(2 × ℓ√3/2) → R = (5ℓ²/4)/(ℓ√3) → R = 5ℓ/(4√3) → R = 5ℓ√3/12",
+     "porque": "h² = 3ℓ²/4 e ρ² = ℓ²/2 = 2ℓ²/4 somam 5ℓ²/4; 2h = ℓ√3. Racionalizar é multiplicar em cima e embaixo por √3: 5/(4√3) = 5√3/12.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "R = 5l√3/12 → alternativa D",
-     "porque": "O valor coincide com o da alternativa D.",
+     "porque": "R = 5ℓ√3/12, alternativa D.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa D — 5l√3/12.",
-   "checagem": "Teste de tamanho: a esfera passa pelos vértices do hexágono, então R ≥ ρ = l√2/2 ≈ 0,707l; 5l√3/12 ≈ 0,722l passa. E o centro fica a R ≈ 0,722l de V, antes do plano do hexágono (h ≈ 0,866l), dentro da pirâmide, como deve ser numa pirâmide alta.",
+   "resposta": "Alternativa D — 5ℓ√3/12.",
+   "checagem": "Teste de tamanho: a esfera passa pelos vértices do hexágono, então R ≥ ρ = ℓ√2/2 ≈ 0,707ℓ; 5ℓ√3/12 ≈ 0,722ℓ passa. E o centro fica a R ≈ 0,722ℓ de V, antes do plano do hexágono (h ≈ 0,866ℓ), dentro da pirâmide, como deve ser numa pirâmide alta.",
    "erradas": {
-    "A": "l√2/12 ≈ 0,118l não confere: a esfera passa pelos vértices do hexágono, então R ≥ ρ ≈ 0,707l.",
-    "B": "l√3/12 ≈ 0,144l não confere: é menor que ρ ≈ 0,707l, raio do próprio hexágono da base.",
-    "C": "5l√2/12 ≈ 0,589l não confere: também é menor que ρ ≈ 0,707l, então a esfera não alcançaria os vértices da base.",
-    "E": "l√3/6 ≈ 0,289l não confere: é menor que ρ ≈ 0,707l."
+    "A": "ℓ√2/12 ≈ 0,118ℓ não confere: a esfera passa pelos vértices do hexágono, então R ≥ ρ ≈ 0,707ℓ.",
+    "B": "ℓ√3/12 ≈ 0,144ℓ não confere: é menor que ρ ≈ 0,707ℓ, raio do próprio hexágono da base.",
+    "C": "5ℓ√2/12 ≈ 0,589ℓ não confere: também é menor que ρ ≈ 0,707ℓ, então a esfera não alcançaria os vértices da base.",
+    "E": "ℓ√3/6 ≈ 0,289ℓ não confere: é menor que ρ ≈ 0,707ℓ."
    },
-   "armadilha": "Supor que o centro da esfera coincide com o centro do hexágono ou do cubo; ele fica no eixo, mais perto de V.",
+   "armadilha": "Marcar a alternativa C, 5ℓ√2/12, parecida com a resposta: ela vale ≈ 0,589ℓ, menos que o raio do hexágono, ρ = ℓ√2/2 ≈ 0,707ℓ, e a esfera não alcançaria os vértices da base. O certo é 5ℓ√3/12 ≈ 0,722ℓ.",
    "alerta": "",
    "essencial": {
     "pede": "O raio da esfera que passa por V e pelos seis vértices do hexágono.",
-    "chave": "h = l√3/2, ρ² = l²/2 e R = (h² + ρ²)/(2h) = 5l√3/12.",
+    "chave": "h = ℓ√3/2, ρ² = ℓ²/2 e R = (h² + ρ²)/(2h) = 5ℓ√3/12.",
     "cuidado": "O centro da esfera está sobre o eixo da pirâmide, a R de V e a R de cada vértice da base."
    }
   },
   "caminhos": [
    {
     "nome": "coordenadas do centro",
-    "ideia": "O centro é (t, t, t); igualando a distância a V e a (l, l/2, 0): 3t² = (t − l)² + (t − l/2)² + t², que dá t = 5l/12 e R = t√3 = 5l√3/12."
+    "ideia": "O centro é (t, t, t); igualando a distância a V e a (ℓ, ℓ/2, 0): 3t² = (t − ℓ)² + (t − ℓ/2)² + t², que dá t = 5ℓ/12 e R = t√3 = 5ℓ√3/12."
    }
   ],
   "quadro": [
    {
-    "linha": "h = (3l/2)/√3 = l√3/2",
+    "linha": "h² = (ℓ/2)² + (ℓ/2)² + (ℓ/2)² → h² = 3ℓ²/4 → h = ℓ√3/2",
     "nota": "altura da pirâmide"
    },
    {
-    "linha": "ρ² = (l/2)² + (l/2)² = l²/2",
+    "linha": "ρ² = (ℓ/2)² + 0² + (ℓ/2)² → ρ² = ℓ²/2",
     "nota": "raio do hexágono"
    },
    {
-    "linha": "(h − R)² + ρ² = R² → R = (h² + ρ²)/(2h)",
+    "linha": "(h − R)² + ρ² = R² → h² − 2hR + ρ² = 0 → R = (h² + ρ²)/(2h)",
     "nota": "Pitágoras no eixo"
    },
    {
-    "linha": "R = (5l²/4)/(l√3)",
-    "nota": "substitui"
-   },
-   {
-    "linha": "R = 5l√3/12",
-    "nota": "racionaliza"
+    "linha": "R = (3ℓ²/4 + ℓ²/2)/(2 × ℓ√3/2) → R = (5ℓ²/4)/(ℓ√3) → R = 5ℓ/(4√3) → R = 5ℓ√3/12",
+    "nota": "substitui e racionaliza"
    }
   ],
   "visual": {
@@ -949,7 +951,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P18a8dc68": {
   "n": "48",
@@ -992,31 +998,31 @@
     {
      "faz": "Complete os quadrados",
      "conta": "(x − 3b)² − 9b² − (1 − b²)[(y − b)² − b²] + b⁴ + 8b² − 1 = 0",
-     "porque": "x² − 6bx vira (x − 3b)² − 9b²; y² − 2by vira (y − b)² − b².",
+     "porque": "x² − 6bx + 9b² = (x − 3b)² (metade de 6b é 3b), então x² − 6bx vira (x − 3b)² − 9b²; do mesmo jeito, y² − 2by vira (y − b)² − b².",
      "tipo": "calcular"
     },
     {
      "faz": "Junte as constantes",
-     "conta": "−9b² + b² − b⁴ + b⁴ + 8b² − 1 = −1 → (x − 3b)² − (1 − b²)(y − b)² = 1",
-     "porque": "−(1 − b²) · (−b²) dá + b² − b⁴; o b⁴ e os b² se cancelam, e sobra só −1, que passa para a direita como 1.",
+     "conta": "−9b² + b² − b⁴ + b⁴ + 8b² − 1 = −1 | (x − 3b)² − (1 − b²)(y − b)² − 1 = 0 → (x − 3b)² − (1 − b²)(y − b)² = 1",
+     "porque": "−(1 − b²) × (−b²) dá + b² − b⁴; o b⁴ e os b² se cancelam, e sobra só −1, que passa para a direita como 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Imponha a condição de hipérbole",
-     "conta": "1 − b² > 0 → b² < 1 ; centro C = (3b, b)",
-     "porque": "Com 1 − b² negativo a curva é elipse; com 1 − b² = 0 vira as duas retas x = 3b ± 1.",
+     "conta": "1 − b² > 0 → b² < 1 | centro C = (3b, b)",
+     "porque": "Hipérbole é dois quadrados com sinais opostos, igual a um número positivo: o fator (1 − b²) tem de ser positivo. Com 1 − b² negativo os dois ficam com sinal + (elipse); com 1 − b² = 0 vira as duas retas x = 3b ± 1. O centro é o ponto que zera os dois quadrados: x = 3b, y = b.",
      "tipo": "eliminar"
     },
     {
-     "faz": "Teste C nas alternativas",
-     "conta": "C: (3b)²/9 − b²/2 = b² − b²/2 = b²/2 < 1/2 < 1",
-     "porque": "Com b² < 1, b²/2 fica abaixo de 1/2, sempre menor que 1.",
+     "faz": "Teste o centro na alternativa C",
+     "conta": "(3b)²/9 − b²/2 = b² − b²/2 = b²/2 < 1/2 < 1",
+     "porque": "Com b² < 1, b²/2 fica abaixo de 1/2, sempre menor que 1: a alternativa C vale para todo b que faz hipérbole.",
      "tipo": "comparar"
     },
     {
-     "faz": "Ligue à alternativa",
-     "conta": "b²/2 < 1 para todo b com b² < 1 → alternativa C",
-     "porque": "É a única desigualdade garantida para qualquer valor de b que faz hipérbole.",
+     "faz": "Derrube as outras",
+     "conta": "b = 0: C = (0, 0), 0 > 1 é falso | b = 0,99: (3b)²/9 + b²/12 = 13b²/12 ≈ 1,06",
+     "porque": "A certa tem de valer para todo b com b² < 1. Com b = 0 (x² − y² = 1, hipérbole), o centro é (0, 0) e B e D dão 0 > 1, falso. Com b = 0,99, A dá 1,06, que não é menor que 1. Como C vale sempre, E é falsa: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1025,10 +1031,10 @@
    "erradas": {
     "A": "A não confere para b perto de 1: com b = 0,99, (3b)²/9 + b²/12 = 13b²/12 ≈ 1,06, que não é menor que 1.",
     "B": "B não confere: com b = 0 (x² − y² = 1, hipérbole), o centro é (0, 0) e 0 + 0 > 1 é falso.",
-    "D": "D não confere: com b = 0, o centro é (0, 0) e 3 · 0 − 2 · 0 > 1 é falso.",
+    "D": "3x² − 2y² > 1 sai de testar só b perto de 1: com b = 0,9, o centro (2,7; 0,9) dá 3 × 7,29 − 2 × 0,81 = 20,25 > 1. Mas a alternativa tem de valer para todo b com b² < 1: com b = 0 (x² − y² = 1, hipérbole), o centro é (0, 0) e 3 × 0 − 2 × 0 = 0, que não é maior que 1.",
     "E": "E não confere: a alternativa C vale para todo b com b² < 1, pois b²/2 < 1."
    },
-   "armadilha": "A alternativa tem de valer para todo b que faz hipérbole (b² < 1), e não só para alguns; teste b = 0 e b perto de 1.",
+   "armadilha": "Testar só b = 0: o centro (0, 0) cumpre a alternativa A (0 < 1), que parece certa. Com b = 0,99 ela falha (13b²/12 ≈ 1,06); a alternativa tem de valer para todo b com b² < 1.",
    "alerta": "",
    "essencial": {
     "pede": "Qual conjunto contém o centro C da hipérbole, para todo b permitido.",
@@ -1048,15 +1054,15 @@
     "nota": "completar quadrados"
    },
    {
-    "linha": "(x − 3b)² − (1 − b²)(y − b)² = 1",
+    "linha": "−9b² + b² − b⁴ + b⁴ + 8b² − 1 = −1 | (x − 3b)² − (1 − b²)(y − b)² − 1 = 0 → (x − 3b)² − (1 − b²)(y − b)² = 1",
     "nota": "constantes somam −1"
    },
    {
-    "linha": "1 − b² > 0 → b² < 1 ; C = (3b, b)",
+    "linha": "1 − b² > 0 → b² < 1 | centro C = (3b, b)",
     "nota": "condição e centro"
    },
    {
-    "linha": "(3b)²/9 − b²/2 = b²/2 < 1",
+    "linha": "(3b)²/9 − b²/2 = b² − b²/2 = b²/2 < 1/2 < 1",
     "nota": "teste da alternativa C"
    }
   ],
@@ -1070,7 +1076,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pccdeb7eb": {
   "n": "52",
@@ -1104,26 +1113,26 @@
    "passos": [
     {
      "faz": "Conte as retas",
-     "conta": "C(8, 2) = (8 · 7)/2 → 28 retas",
-     "porque": "Cada par de vértices dá uma reta, e nenhuma reta do cubo passa por três vértices.",
+     "conta": "C(8, 2) = (8 × 7)/2 = 28",
+     "porque": "C(8, 2) é a combinação: quantos pares de vértices se formam com 8, sem ordem; 8 × 7 conta cada par duas vezes. Cada par dá uma reta, e no cubo três vértices nunca estão na mesma reta, então não há reta repetida.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os pares de retas",
-     "conta": "C(28, 2) = (28 · 27)/2 → 378 pares",
-     "porque": "Escolhem-se duas retas distintas sem ordem: esse é o espaço amostral.",
+     "conta": "C(28, 2) = (28 × 27)/2 = 378",
+     "porque": "Escolhem-se duas retas distintas sem ordem: esse é o total de casos.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os pares que se cruzam num vértice",
-     "conta": "por vértice: C(7, 2) = 21 → 8 × 21 = 168 pares",
-     "porque": "Por cada vértice passam 7 retas (uma para cada outro vértice). Duas retas distintas só se cruzam num ponto, então nenhum par é contado em dois vértices.",
+     "conta": "C(7, 2) = (7 × 6)/2 = 21 | 8 × 21 = 168",
+     "porque": "Por cada vértice passam 7 retas (uma para cada outro vértice), e cada par delas se cruza ali. Duas retas distintas só se cruzam num ponto, então nenhum par é contado em dois vértices.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida e simplifique",
-     "conta": "168/378 → 4/9 → alternativa A",
-     "porque": "Dividindo os dois por 42, a probabilidade fica 4/9.",
+     "conta": "168/378 = 4/9",
+     "porque": "Dividindo os dois por 42 (168 = 42 × 4 e 378 = 42 × 9), a probabilidade fica 4/9: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1135,7 +1144,7 @@
     "D": "1/14 não confere: daria 378/14 = 27 pares favoráveis, mas só um vértice já tem 21 pares e são 8 vértices.",
     "E": "3/7 sai de 12/28: contou as 12 retas pelas pontas sobre as 28 retas, incluindo a própria reta fixada; as outras são 27."
    },
-   "armadilha": "A segunda reta é escolhida entre as 27 restantes, e duas retas distintas nunca se cruzam em dois vértices.",
+   "armadilha": "Dividir as 12 retas que encontram a reta fixada num vértice por 28, contando a própria reta, dá 12/28 = 3/7, a alternativa E; a segunda reta é escolhida entre as 27 restantes: 12/27 = 4/9.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de duas retas por vértices do cubo se cruzarem num vértice.",
@@ -1151,20 +1160,20 @@
   ],
   "quadro": [
    {
-    "linha": "C(8, 2) = 28",
+    "linha": "C(8, 2) = (8 × 7)/2 = 28",
     "nota": "retas"
    },
    {
-    "linha": "C(28, 2) = 378",
+    "linha": "C(28, 2) = (28 × 27)/2 = 378",
     "nota": "pares de retas"
    },
    {
-    "linha": "8 · C(7, 2) = 8 · 21 = 168",
+    "linha": "8 × 21 = 168",
     "nota": "pares que se cruzam num vértice"
    },
    {
     "linha": "168/378 = 4/9",
-    "nota": "alternativa A"
+    "nota": "probabilidade"
    }
   ],
   "visual": null,
@@ -1177,7 +1186,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd6b419ef": {
   "n": "46",
@@ -1219,48 +1231,47 @@
    "passos": [
     {
      "faz": "Teste I com duas inversíveis",
-     "conta": "(1 1; 0 1)(1 0; 1 1) = (2 1; 1 1) ; (1 0; 1 1)(1 1; 0 1) = (1 1; 1 2)",
-     "porque": "As duas matrizes têm determinante 1, logo são inversíveis, e mesmo assim AB ≠ BA. I é falsa.",
+     "conta": "(1 1; 0 1)(1 0; 1 1) = (2 1; 1 1) | (1 0; 1 1)(1 1; 0 1) = (1 1; 1 2)",
+     "porque": "Com A = (1 1; 0 1) e B = (1 0; 1 1): as duas têm determinante 1 × 1 − 1 × 0 = 1 ≠ 0, logo são inversíveis (têm inversa). Cada casa do produto é uma linha da 1ª vezes uma coluna da 2ª, somando. AB ≠ BA mesmo assim: I é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste II com matrizes de zeros e uns",
-     "conta": "A = (1 0; 0 0), B = (0 0; 1 0) → AB = (0 0; 0 0) ; BA = (0 0; 1 0)",
-     "porque": "AB = 0 não obriga BA = 0, porque a ordem do produto muda tudo. II é falsa.",
+     "conta": "(1 0; 0 0)(0 0; 1 0) = (0 0; 0 0) | (0 0; 1 0)(1 0; 0 0) = (0 0; 1 0)",
+     "porque": "Com A = (1 0; 0 0) e B = (0 0; 1 0), AB é a matriz nula, mas BA não: a ordem do produto muda o resultado. II é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Aplique determinante na III",
-     "conta": "det(Aᵀ) = det(−A²) → det A = (−1)ⁿ (det A)² → det A = (−1)ⁿ",
-     "porque": "Como A é inversível, det A ≠ 0 e dá para dividir por det A. O resultado depende de n.",
+     "conta": "det(Aᵀ) = det(−A²) → det A = (−1)ⁿ × (det A)² → 1 = (−1)ⁿ × det A → det A = (−1)ⁿ",
+     "porque": "AT no enunciado é a transposta Aᵀ (linhas trocadas por colunas), que tem o mesmo determinante de A. O sinal de menos multiplica as n linhas de A², então sai como (−1)ⁿ; e det(A²) = (det A)². Como A é inversível, det A ≠ 0 e dá para dividir por det A; e 1/(−1)ⁿ = (−1)ⁿ. O resultado depende de n.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache um contraexemplo para III com n = 2",
-     "conta": "A = (1/2   √3/2; −√3/2   1/2) → Aᵀ = −A² e det A = 1/4 + 3/4 = 1",
-     "porque": "É uma rotação de 120° com o sinal trocado; a conta confirma Aᵀ = −A², e o determinante é 1, não −1. III é falsa.",
+     "conta": "A² = (−1/2  √3/2; −√3/2  −1/2) | −A² = (1/2  −√3/2; √3/2  1/2) = Aᵀ | det A = 1/2 × 1/2 − (√3/2) × (−√3/2) = 1/4 + 3/4 = 1",
+     "porque": "Tome A = (1/2  √3/2; −√3/2  1/2). Multiplicando A por ela mesma (por exemplo, 1/2 × 1/2 + (√3/2) × (−√3/2) = −1/2) e trocando os sinais, sai exatamente Aᵀ. Com n = 2, det A = (−1)² = 1, e a conta confirma 1, não −1: III é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "I, II e III falsas → nenhuma afirmação → alternativa E",
-     "porque": "As três caem com contraexemplos 2 × 2.",
+     "porque": "As três afirmações caem com contraexemplos 2 × 2: nenhuma é verdadeira, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — nenhuma das afirmações é verdadeira",
    "checagem": "Em III, com n ímpar a regra dá det A = −1 (A = −I de ordem 3 cumpre Aᵀ = −A²), mas com n par dá +1. Como a afirmação vale para todo n ≥ 2, basta o caso n = 2 para derrubá-la.",
    "erradas": {
-    "A": "A não confere: I cai com (1 1; 0 1) e (1 0; 1 1), ambas de determinante 1 e com AB ≠ BA.",
-    "B": "B não confere: II cai com A = (1 0; 0 0) e B = (0 0; 1 0), em que AB = 0 mas BA = (0 0; 1 0).",
-    "C": "C sai de fazer III só com n ímpar: det A = (−1)ⁿ dá −1 quando n é ímpar, mas dá +1 quando n é par.",
-    "D": "D junta dois erros: I cai com duas inversíveis que não comutam, e III só vale para n ímpar (com n = 2, det A = 1)."
+    "A": "Apenas I exige que duas matrizes inversíveis sempre comutem. Não é assim: (1 1; 0 1) e (1 0; 1 1) têm determinante 1, são inversíveis, e os produtos nas duas ordens dão (2 1; 1 1) e (1 1; 1 2). I é falsa.",
+    "B": "Apenas II trata matrizes como números, em que ab = 0 dá ba = 0. Com (1 0; 0 0) e (0 0; 1 0), o produto numa ordem é a matriz nula, mas na outra dá (0 0; 1 0). II é falsa.",
+    "C": "Apenas III sai de tratar det(−A²) como −det(A²): fica det A = −(det A)², e det A = −1 para todo n. Mas o sinal sai elevado a n: det A = (−1)ⁿ, e com n = 2 dá det A = 1. III é falsa.",
+    "D": "Apenas I e III junta dois enganos: duas inversíveis podem não comutar, como (1 1; 0 1) e (1 0; 1 1), e det A = (−1)ⁿ vale 1 com n = 2, não −1."
    },
-   "armadilha": "Tratar det(−A²) como −det(A²), esquecendo que o sinal sai elevado a n: (−1)ⁿ.",
+   "armadilha": "Tratar det(−A²) como −det(A²), esquecendo que o sinal sai elevado a n, dá det A = −1 para todo n e leva à alternativa C (apenas III). Com n = 2, (−1)² = 1 e det A = 1.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das três afirmações sobre matrizes n × n são verdadeiras.",
-    "chave": "Contraexemplos 2 × 2 derrubam I e II; em III, det A = (−1)ⁿ, que é +1 para n par.",
+    "chave": "Contraexemplos 2 × 2 derrubam I e II. Em III, det A = (−1)ⁿ, que é +1 para n par.",
     "cuidado": "det(kA) = kⁿ det(A): o fator sai elevado à ordem da matriz."
    }
   },
@@ -1272,20 +1283,20 @@
   ],
   "quadro": [
    {
-    "linha": "(1 1; 0 1)(1 0; 1 1) = (2 1; 1 1) ≠ (1 1; 1 2)",
+    "linha": "(1 1; 0 1)(1 0; 1 1) = (2 1; 1 1) | (1 0; 1 1)(1 1; 0 1) = (1 1; 1 2)",
     "nota": "I falsa"
    },
    {
-    "linha": "(1 0; 0 0)(0 0; 1 0) = 0, mas (0 0; 1 0)(1 0; 0 0) ≠ 0",
+    "linha": "(1 0; 0 0)(0 0; 1 0) = (0 0; 0 0) | (0 0; 1 0)(1 0; 0 0) = (0 0; 1 0)",
     "nota": "II falsa"
    },
    {
-    "linha": "det A = (−1)ⁿ (det A)² → det A = (−1)ⁿ",
+    "linha": "det(Aᵀ) = det(−A²) → det A = (−1)ⁿ × (det A)² → 1 = (−1)ⁿ × det A → det A = (−1)ⁿ",
     "nota": "determinante dos dois lados"
    },
    {
-    "linha": "n = 2 → det A = 1 ≠ −1",
-    "nota": "III falsa"
+    "linha": "det A = 1/2 × 1/2 − (√3/2) × (−√3/2) = 1/4 + 3/4 = 1",
+    "nota": "n = 2: III falsa"
    }
   ],
   "visual": null,
@@ -1298,7 +1309,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1e9413bb": {
   "n": "43",
@@ -1458,50 +1472,50 @@
    "passos": [
     {
      "faz": "Use a raiz conjugada",
-     "conta": "raízes i e −i → fator (z − i)(z + i) = z² + 1",
-     "porque": "Coeficientes reais obrigam as raízes não reais a virem em pares conjugados.",
+     "conta": "(z − i)(z + i) → z² − i² → z² + 1",
+     "porque": "p(i) = 0 diz que i é raiz. Coeficientes reais obrigam o conjugado de i (mesma parte real, parte imaginária com sinal trocado), −i, a ser raiz também. Cada raiz dá um fator, e i² = −1.",
      "tipo": "localizar"
     },
     {
      "faz": "Divida p(z) por z² + 1",
      "conta": "z⁴ − 6z³ + 14z² − 6z + 13 → (z² + 1)(z² − 6z + 13)",
-     "porque": "Conferindo: z⁴ − 6z³ + 13z² + z² − 6z + 13 devolve o polinômio original.",
+     "porque": "Como z² + 1 é fator, o outro fator é z² + bz + c: o termo em z³ dá b = −6 e o termo constante dá c = 13. Conferindo: z⁴ − 6z³ + 13z² + z² − 6z + 13 devolve o polinômio original.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva o fator de grau 2",
-     "conta": "Δ = 36 − 52 = −16 → z = (6 ± 4i)/2 → z = 3 ± 2i",
-     "porque": "A raiz de −16 é 4i; dividindo 6 ± 4i por 2, as outras raízes são 3 + 2i e 3 − 2i.",
+     "conta": "Δ = (−6)² − 4 × 1 × 13 → 36 − 52 → −16 | z = (6 ± 4i)/2 → z = 3 ± 2i",
+     "porque": "Fórmula de Bhaskara para z² − 6z + 13 = 0: Δ = b² − 4ac e z = (−b ± √Δ)/(2a). Como (4i)² = 16i² = −16, √(−16) = 4i.",
      "tipo": "calcular"
     },
     {
      "faz": "Marque os vértices no plano",
-     "conta": "i, −i, 3 + 2i, 3 − 2i → (0, 1), (0, −1), (3, 2), (3, −2)",
+     "conta": "i = (0, 1) | −i = (0, −1) | 3 + 2i = (3, 2) | 3 − 2i = (3, −2)",
      "porque": "Parte real no eixo horizontal, parte imaginária no vertical. Os pares ficam nas retas verticais x = 0 e x = 3: é um trapézio de bases verticais.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a área do trapézio",
-     "conta": "b = 2 | B = 4 | h = 3 → ((4 + 2)/2) · 3 = 9",
-     "porque": "A base menor vai de −1 a 1, a maior de −2 a 2, e a distância entre as retas x = 0 e x = 3 é a altura.",
+     "conta": "b = 2 | B = 4 | h = 3 | área = ((4 + 2)/2) × 3 → 3 × 3 → 9",
+     "porque": "Área do trapézio = ((B + b)/2) × h. A base menor vai de −1 a 1 (mede 2), a maior de −2 a 2 (mede 4), e a altura é a distância entre as retas x = 0 e x = 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue a área à alternativa",
-     "conta": "área = 9 → alternativa D",
-     "porque": "A questão pede a área do quadrilátero, e ela vale 9.",
+     "conta": "",
+     "porque": "A questão pede a área do quadrilátero, 9: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 9",
    "checagem": "Pela fórmula do polígono (shoelace) com os vértices em ordem, (0, −1), (3, −2), (3, 2), (0, 1): a soma dos produtos cruzados é 3 + 12 + 3 + 0 = 18, e metade dá 9. Fecha.",
    "erradas": {
-    "A": "4 não confere: o trapézio contém o retângulo de vértices (0, ±1) e (3, ±1), de área 2 · 3 = 6. A área tem de passar de 6.",
-    "B": "6 não confere: 6 é só o retângulo 2 × 3 dentro do trapézio; faltam os dois triângulos acima e abaixo dele, de área 1,5 cada.",
-    "C": "8 não confere: com bases 2 e 4, área 8 pediria altura 8/3 ≈ 2,67, mas a distância entre x = 0 e x = 3 é 3.",
-    "E": "10 não confere: com bases 2 e 4, área 10 pediria altura 10/3 ≈ 3,33, mas a distância entre x = 0 e x = 3 é 3."
+    "A": "4 não confere: o trapézio contém o retângulo de vértices (0, ±1) e (3, ±1), de área 2 × 3 = 6, então a área passa de 6.",
+    "B": "6 sai de tomar a base maior igual a 2, a parte imaginária de 3 + 2i, e não 4, a distância de 3 − 2i a 3 + 2i: ((2 + 2)/2) × 3 = 6.",
+    "C": "8 não confere: com bases 2 e 4, área 8 pediria altura 8/3, mas a distância entre x = 0 e x = 3 é 3.",
+    "E": "10 não confere: com bases 2 e 4, área 10 pediria altura 10/3, mas a distância entre x = 0 e x = 3 é 3."
    },
-   "armadilha": "Sem usar que −i também é raiz, não há como fatorar p(z): a dica p(i) = 0 vale por duas raízes.",
+   "armadilha": "Medir a base maior como 2 (a parte imaginária de 3 + 2i) em vez de 4, a distância de 3 − 2i a 3 + 2i: o trapézio vira um retângulo 2 × 3 e dá 6, a alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "A área do quadrilátero cujos vértices são as quatro raízes de p(z).",
@@ -1517,23 +1531,23 @@
   ],
   "quadro": [
    {
-    "linha": "i e −i → z² + 1",
-    "nota": "raiz conjugada"
+    "linha": "(z − i)(z + i) → z² − i² → z² + 1",
+    "nota": "i e −i são raízes"
    },
    {
-    "linha": "p(z) = (z² + 1)(z² − 6z + 13)",
+    "linha": "z⁴ − 6z³ + 14z² − 6z + 13 → (z² + 1)(z² − 6z + 13)",
     "nota": "dividir p por z² + 1"
    },
    {
-    "linha": "Δ = 36 − 52 = −16",
+    "linha": "Δ = (−6)² − 4 × 1 × 13 → 36 − 52 → −16",
     "nota": "fator de grau 2"
    },
    {
-    "linha": "z = (6 ± 4i)/2 = 3 ± 2i",
+    "linha": "z = (6 ± 4i)/2 → z = 3 ± 2i",
     "nota": "as outras raízes"
    },
    {
-    "linha": "((4 + 2)/2) · 3 = 9",
+    "linha": "área = ((4 + 2)/2) × 3 → 3 × 3 → 9",
     "nota": "trapézio de bases 2 e 4"
    }
   ],
@@ -1547,7 +1561,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P21fdf9e7": {
   "n": "44",
@@ -1593,38 +1610,37 @@
    "passos": [
     {
      "faz": "Recupere z1 e z2 na afirmação I",
-     "conta": "s = z1 + z2 ∈ ℝ | d = z1 − z2 ∈ ℝ → z1 = (s + d)/2 ∈ ℝ | z2 = (s − d)/2 ∈ ℝ",
-     "porque": "Somando e subtraindo as duas igualdades, cada número vira uma média de reais, e média de reais é real. Vale em qualquer caso.",
+     "conta": "s + d = (z1 + z2) + (z1 − z2) = 2z1 → z1 = (s + d)/2 | s − d = (z1 + z2) − (z1 − z2) = 2z2 → z2 = (s − d)/2",
+     "porque": "ℂ são os complexos, números a + bi com i² = −1; ℝ são os reais; z ∈ ℝ quer dizer que z é real. Chame s = z1 + z2 e d = z1 − z2, reais pela hipótese de I. Somando, z2 some; subtraindo, z1 some. Soma e metade de reais são reais, então z1 e z2 são reais em qualquer caso.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a afirmação II com z1 = z2 = i",
-     "conta": "i · i = i² = −1 ∈ ℝ | i/i = 1 ∈ ℝ → mas i ∉ ℝ",
-     "porque": "As duas hipóteses valem e a conclusão falha. Um contraexemplo basta para a afirmação não ser sempre verdadeira.",
+     "conta": "i × i = i² = −1 | i/i = 1",
+     "porque": "As duas hipóteses dão números reais, mas i não é real: nenhum real ao quadrado dá −1. Um contraexemplo (caso em que as hipóteses valem e a conclusão não) basta para a afirmação não ser sempre verdadeira.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste a afirmação III com i e −i",
-     "conta": "i + (−i) = 0 ∈ ℝ | i · (−i) = −i² = 1 ∈ ℝ → mas i ∉ ℝ",
-     "porque": "Um par de conjugados tem soma e produto reais: são as raízes de t² + 1 = 0, que não tem raiz real.",
+     "conta": "i + (−i) = 0 | i × (−i) = −i² = 1",
+     "porque": "Soma e produto são reais, mas i e −i não são reais. São conjugados (a + bi e a − bi): somados, a parte imaginária some; multiplicados, dão a² + b², sempre real.",
      "tipo": "eliminar"
     },
     {
      "faz": "Junte os resultados",
-     "conta": "I verdadeira | II falsa | III falsa → apenas I → alternativa A",
-     "porque": "Só a afirmação I vale em todos os casos.",
+     "porque": "I vale em todos os casos; II e III caem com um contraexemplo. Só a afirmação I: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — apenas a afirmação I é sempre verdadeira",
    "checagem": "Pela forma algébrica: com z1 = a + bi e z2 = c + di, soma real dá b + d = 0 e diferença real dá b − d = 0, logo b = d = 0, e I se confirma. Em III, z1 e z2 são raízes de t² − St + P = 0 com S e P reais; quando S² − 4P < 0, as raízes são complexas conjugadas, como em t² + 1 = 0.",
    "erradas": {
-    "B": "I e II não confere: II é falsa, porque z1 = z2 = i tem produto −1 e quociente 1, ambos reais, e i não é real.",
-    "C": "apenas I e III não confere: III é falsa, porque z1 = i e z2 = −i têm soma 0 e produto 1, ambos reais, e não são reais.",
-    "D": "apenas II não confere: II cai com z1 = z2 = i, e a afirmação I, que vale sempre pela média (s + d)/2, ficou de fora.",
-    "E": "apenas III não confere: III cai com o par i e −i, e a afirmação I, que vale sempre, ficou de fora."
+    "B": "Aceita II porque z1² = (z1 × z2) × (z1/z2) sai real. Mas quadrado real não obriga o número a ser real: z1 = z2 = i dá i × i = −1 e i/i = 1, reais, e i não é real.",
+    "C": "Aceita III porque z1 e z2 são raízes de t² − (z1 + z2)t + z1 × z2 = 0, de coeficientes reais. Mas essa equação pode não ter raiz real: i e −i têm soma 0 e produto 1 e são raízes de t² + 1 = 0.",
+    "D": "Aceita II, que cai com z1 = z2 = i (i × i = −1 e i/i = 1 são reais, e i não é real), e deixa de fora I, que vale sempre: z1 = (s + d)/2 e z2 = (s − d)/2 são metades de somas de reais.",
+    "E": "Aceita III, que cai com i e −i (soma 0 e produto 1, reais, sem serem reais), e deixa de fora I, que vale sempre: z1 = (s + d)/2 e z2 = (s − d)/2 são metades de somas de reais."
    },
-   "armadilha": "Soma e produto reais não forçam números reais: um par de conjugados, como i e −i, também tem soma e produto reais.",
+   "armadilha": "Achar que soma e produto reais obrigam z1 e z2 a serem reais leva à alternativa C (I e III). O par i e −i tem soma 0 e produto 1, ambos reais, e nenhum dos dois é real.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das três implicações valem para todos os z1, z2 complexos com z2 ≠ 0.",
@@ -1640,20 +1656,20 @@
   ],
   "quadro": [
    {
-    "linha": "I: z1 = (s + d)/2 e z2 = (s − d)/2",
-    "nota": "média de reais é real"
+    "linha": "z1 = (s + d)/2",
+    "nota": "metade de soma de reais"
    },
    {
-    "linha": "II: z1 = z2 = i → i · i = −1 e i/i = 1",
-    "nota": "hipóteses valem, i não é real"
+    "linha": "z2 = (s − d)/2",
+    "nota": "I vale sempre"
    },
    {
-    "linha": "III: i + (−i) = 0 e i · (−i) = 1",
-    "nota": "par conjugado derruba"
+    "linha": "i/i = 1",
+    "nota": "II cai: i não é real"
    },
    {
-    "linha": "só I é sempre verdadeira",
-    "nota": "alternativa A"
+    "linha": "i × (−i) = −i² = 1",
+    "nota": "III cai: i e −i não são reais"
    }
   ],
   "visual": null,
@@ -1666,7 +1682,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0081"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa37c6cc9": {
   "n": "51",
@@ -1704,7 +1723,7 @@
     {
      "faz": "Veja quando nasce um algarismo novo",
      "conta": "7 = (111)₂ → 8 = (1000)₂ | 8 = (1000)₂ → 9 = (1001)₂",
-     "porque": "Somar 1 a um número só de uns, (11…1)₂, dá uma potência de 2 com um algarismo a mais; nos outros casos o tamanho não muda.",
+     "porque": "(111)₂ é um número escrito na base 2. Na representação do enunciado, os zeros à esquerda são omitidos, então o tamanho é contado a partir do primeiro 1. Somar 1 a um número só de uns, (11…1)₂, dá uma potência de 2 (2, 4, 8, 16, …, cada uma o dobro da anterior) com um algarismo a mais; nos outros casos o tamanho não muda.",
      "tipo": "localizar"
     },
     {
@@ -1726,21 +1745,21 @@
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue o resultado à letra",
-     "conta": "6% → alternativa C",
-     "porque": "6% é o valor da alternativa C.",
+     "faz": "Ligue o resultado à alternativa",
+     "conta": "",
+     "porque": "6% é a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — a probabilidade é 6%.",
    "checagem": "Conte por faixas de tamanho: de 1 a 100 os números têm 1 algarismo (1), 2 (2 e 3), 3 (4 a 7), 4 (8 a 15), 5 (16 a 31), 6 (32 a 63) e 7 (64 a 100). O tamanho muda na saída de cada faixa até a de 6 algarismos: são 6 mudanças, e o 100 → 101 fica dentro da faixa de 7.",
    "erradas": {
-    "A": "A não confere: k = 1, 3, 7, 15, 31 e 63 já são 6 casos em que k e k + 1 mudam de tamanho, não 2.",
-    "B": "B não confere: as potências de 2 entre 2 e 101 são seis (2, 4, 8, 16, 32, 64), o que dá 6/100, não 4/100.",
-    "D": "D não confere: para 8 casos seria preciso k + 1 chegar a 256; com k ≤ 100, a maior potência possível é 64.",
-    "E": "E não confere: há só 6 valores de k (1, 3, 7, 15, 31, 63) entre 100; 10% exigiria 10 casos."
+    "A": "2% sai de contar os algarismos na base 10: só 9 → 10 e 99 → 100 ganham um algarismo, 2 casos em 100. A questão fala da representação binária, em que o tamanho muda sempre que k + 1 é potência de 2: 6 casos.",
+    "B": "4% exigiria 4 valores de k; k + 1 pode ser 2, 4, 8, 16, 32 ou 64 (128 já passa de 101), o que dá 6 valores, 6/100.",
+    "D": "8% exigiria 8 valores de k, mas k + 1 só pode ser 2, 4, 8, 16, 32 ou 64: a próxima potência, 128, passa de 101.",
+    "E": "10% exigiria 10 valores de k, e só há 6: k = 1, 3, 7, 15, 31 e 63."
    },
-   "armadilha": "Contar potências de 2 em k em vez de em k + 1 (seriam 7: 1, 2, 4, …, 64, e 7% nem é alternativa).",
+   "armadilha": "Contar os algarismos na base 10, e não na base 2: só 9 → 10 e 99 → 100 ganham um algarismo, 2 casos, 2% (alternativa A). Na base 2 o tamanho muda sempre que k + 1 é potência de 2: 6 casos, 6%.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de k e k + 1 terem número diferente de algarismos binários.",
@@ -1760,16 +1779,12 @@
     "nota": "o tamanho muda numa potência de 2"
    },
    {
-    "linha": "k + 1 = 2, 4, 8, 16, 32, 64",
-    "nota": "potências de 2 entre 2 e 101"
+    "linha": "k + 1 ∈ {2, 4, 8, 16, 32, 64} → k ∈ {1, 3, 7, 15, 31, 63}",
+    "nota": "6 casos favoráveis"
    },
    {
-    "linha": "k = 1, 3, 7, 15, 31, 63 → 6 casos",
-    "nota": "casos favoráveis"
-   },
-   {
-    "linha": "P = 6/100 = 6%",
-    "nota": "alternativa C"
+    "linha": "P = 6/100 → P = 6%",
+    "nota": "6 casos em 100"
    }
   ],
   "visual": null,
@@ -1782,6 +1797,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0081"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

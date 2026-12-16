@@ -144,14 +144,14 @@
    "passos": [
     {
      "faz": "Liste as cargas de A",
-     "conta": "22 · 24 · 26 · 28 · 30 · 32",
-     "porque": "Soma 2 kg por dia.",
+     "conta": "A: 22, 24, 26, 28, 30, 32",
+     "porque": "O amigo A começa com 22 kg no 1º dia e soma 2 kg por dia.",
      "tipo": "calcular"
     },
     {
      "faz": "Liste as cargas de B",
-     "conta": "1 · 2 · 4 · 8 · 16 · 32",
-     "porque": "Dobra a cada dia.",
+     "conta": "B: 1, 2, 4, 8, 16, 32",
+     "porque": "O amigo B começa com 1 kg no 1º dia e dobra a cada dia.",
      "tipo": "calcular"
     },
     {
@@ -162,20 +162,20 @@
     },
     {
      "faz": "Conclua",
-     "conta": "6º dia",
-     "porque": "É a alternativa E.",
+     "conta": "",
+     "porque": "No 6º dia de treino os dois usam 32 kg: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E: no 6º dia de treino, os dois usam 32 kg.",
    "checagem": "Pelas fórmulas, no dia n: A usa 22 + 2 × (n − 1) e B usa 2 elevado a (n − 1). Com n = 6: 22 + 10 = 32 e 2⁵ = 32.",
    "erradas": {
-    "A": "No 22º dia, A usaria 22 + 2 × 21 = 64 kg, e B, 2 elevado a 21, mais de 2 milhões de kg.",
-    "B": "No 16º dia, A usaria 22 + 2 × 15 = 52 kg, e B, 2 elevado a 15 = 32.768 kg.",
-    "C": "No 12º dia, A usaria 22 + 2 × 11 = 44 kg, e B, 2 elevado a 11 = 2.048 kg.",
-    "D": "No 8º dia, A usaria 22 + 2 × 7 = 36 kg, e B, 2 elevado a 7 = 128 kg."
+    "A": "No 22º dia, o amigo A usaria 22 + 2 × 21 = 64 kg, e o amigo B, 2²¹ = 2 097 152 kg.",
+    "B": "No 16º dia, o amigo A usaria 22 + 2 × 15 = 52 kg, e o amigo B, 2¹⁵ = 32 768 kg.",
+    "C": "No 12º dia, o amigo A usaria 22 + 2 × 11 = 44 kg, e o amigo B, 2¹¹ = 2 048 kg.",
+    "D": "No 8º dia, o amigo A usaria 22 + 2 × 7 = 36 kg, e o amigo B, 2⁷ = 128 kg."
    },
-   "armadilha": "Contar o primeiro dia como dia zero: no 1º dia as cargas são as iniciais, 22 kg e 1 kg; o primeiro aumento vale para o 2º dia.",
+   "armadilha": "Achar que quem começa com 1 kg demora muitos dias para alcançar quem começa com 22 kg e marcar o 22º dia (alternativa A): dobrando, o amigo B alcança o amigo A já no 6º dia, com 32 kg.",
    "alerta": "",
    "essencial": {
     "pede": "o dia em que A e B usam a mesma carga",
@@ -192,7 +192,7 @@
   "quadro": [
    {
     "linha": "A: 22, 24, 26, 28, 30, 32",
-    "nota": "soma 2"
+    "nota": "soma 2 kg por dia"
    },
    {
     "linha": "B: 1, 2, 4, 8, 16, 32",
@@ -218,7 +218,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbb4b28e1": {
   "n": "32",
@@ -252,38 +255,38 @@
    "passos": [
     {
      "faz": "Monte a condição-limite",
-     "conta": "(1/2)^(t/30) = 10⁻³",
-     "porque": "Fração restante igual a 0,1%.",
+     "conta": "0,1% = 0,1/100 = 1/1000 = 10⁻³ | (1/2)^(t/30) = 10⁻³",
+     "porque": "A cada 30 anos (meia-vida: tempo para a quantidade cair pela metade) a massa cai pela metade; em t anos passam t/30 meias-vidas e sobra a fração (1/2)^(t/30). O limite é 0,1% da quantidade inicial; a massa de 19,26 g não entra.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique o logaritmo",
-     "conta": "−(t/30) × 0,3 = −3 → (t/30) × 0,3 = 3",
-     "porque": "log de (1/2) é −log 2 = −0,3.",
+     "conta": "log (1/2)^(t/30) = log 10⁻³ → (t/30) × log (1/2) = −3 → (t/30) × (−0,3) = −3 → (t/30) × 0,3 = 3",
+     "porque": "Aplique log dos dois lados: log é o logaritmo na base 10 (log x é o expoente que se põe no 10 para dar x, então log 10⁻³ = −3). Log de potência: log aⁿ = n × log a. E log (1/2) = −log 2 = −0,3. Trocando os sinais dos dois lados, fica (t/30) × 0,3 = 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole t",
      "conta": "t/30 = 10 → t = 300 anos",
-     "porque": "Dez meias-vidas.",
+     "porque": "O 0,3 que multiplica vai dividindo (3/0,3 = 10) e o 30 que divide vai multiplicando: dez meias-vidas.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "300 anos → alternativa D",
-     "porque": "É o tempo mínimo, com log 2 = 0,3.",
+     "conta": "",
+     "porque": "300 anos é o tempo mínimo, com log 2 = 0,3: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 300 anos.",
    "checagem": "Dez meias-vidas dividem a massa por 2¹⁰ = 1024, pouco mais que 1000: a fração fica um pouco abaixo de 0,1%. Com nove (270 anos), seria 1/512 ≈ 0,2%, ainda acima do limite.",
    "erradas": {
-    "A": "Quem marca A lê 0,1% como 0,1. Tirando log de (1/2)^(t/30) = 0,1, vem (t/30) × 0,3 = 1 e t = 100. Mas 0,1% = 0,1/100 = 0,001, e a conta certa é (t/30) × 0,3 = 3.",
-    "B": "Quem marca B usa 1% (0,01) no lugar de 0,1%. Tirando log, (t/30) × 0,3 = 2 dá t = 200. Mas 0,1% = 0,001, então o lado direito da conta é 3, não 2.",
-    "C": "225 anos não confere: são 7,5 meias-vidas, e sobra cerca de 0,6% da massa, acima de 0,1%.",
+    "A": "Lê 0,1% como 0,1. Tirando log de (1/2)^(t/30) = 0,1, vem (t/30) × 0,3 = 1 e t = 100. Mas 0,1% = 0,1/100 = 0,001, e a conta certa é (t/30) × 0,3 = 3.",
+    "B": "Usa 1% (0,01) no lugar de 0,1%. Tirando log, (t/30) × 0,3 = 2 dá t = 200. Mas 0,1% = 0,001, então o lado direito da conta é 3, não 2.",
+    "C": "225 anos não sai da conta com log 2 = 0,3: são 7,5 meias-vidas, e ainda sobra (1/2)^7,5 ≈ 0,55% da massa, acima de 0,1%.",
     "E": "325 anos satisfaz o critério, mas não é o tempo mínimo: aos 300 anos a fração já chegou a 0,1%."
    },
-   "armadilha": "Usar os 19,26 g na conta: o critério é percentual e vale para qualquer massa inicial.",
+   "armadilha": "Ler 0,1% como 0,1: aí (t/30) × 0,3 = 1 e t = 100 anos, a alternativa A. Mas 0,1% = 0,1/100 = 10⁻³.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo mínimo para o material ser considerado inofensivo.",
@@ -299,24 +302,20 @@
   ],
   "quadro": [
    {
+    "linha": "0,1% = 0,1/100 = 1/1000 = 10⁻³",
+    "nota": "limite"
+   },
+   {
     "linha": "(1/2)^(t/30) = 10⁻³",
     "nota": "condição-limite"
    },
    {
-    "linha": "−(t/30) × 0,3 = −3",
-    "nota": "aplica log"
-   },
-   {
     "linha": "(t/30) × 0,3 = 3",
-    "nota": "troca os sinais"
-   },
-   {
-    "linha": "t/30 = 10",
-    "nota": "divide por 0,3"
+    "nota": "log dos dois lados"
    },
    {
     "linha": "t = 300 anos",
-    "nota": "multiplica por 30"
+    "nota": "dez meias-vidas"
    }
   ],
   "visual": null,
@@ -329,7 +328,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc465161d": {
   "n": "34",
@@ -363,43 +365,43 @@
     {
      "faz": "Calcule a área da praça",
      "conta": "3 × 5² = 75 dam²",
-     "porque": "Círculo de raio 5, com π = 3.",
+     "porque": "x² + y² = 25 é a circunferência de centro (0, 0) e raio² = 25, raio 5 (dam = decâmetro). Área do círculo = π × r², com π = 3.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache onde a reta corta a circunferência",
+     "conta": "y = 0: x = 5 | x = 0: y = 5",
+     "porque": "Na reta x + y = 5: com y = 0 sai x = 5; com x = 0 sai y = 5. (5, 0) e (0, 5) também estão na circunferência (5² + 0² = 25). A origem satisfaz 0 + 0 − 5 ≤ 0: as placas ficam do lado da reta que tem o centro, e sem placas fica só o pedaço do círculo além da reta.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o quarto de círculo",
      "conta": "75/4 = 18,75 dam²",
-     "porque": "Entre os pontos (5, 0) e (0, 5), no primeiro quadrante.",
+     "porque": "Os raios até (5, 0) e (0, 5) estão sobre os eixos e formam 90°: o pedaço entre eles, no 1º quadrante, é um quarto do círculo.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o triângulo",
      "conta": "(5 × 5)/2 = 12,5 dam²",
-     "porque": "Vértices (0, 0), (5, 0) e (0, 5).",
+     "porque": "Vértices (0, 0), (5, 0) e (0, 5): catetos 5 e 5; área = (base × altura)/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o pedaço sem placas e subtraia",
-     "conta": "18,75 − 12,5 = 6,25 → 75 − 6,25 = 68,75 dam²",
-     "porque": "O segmento circular fica do lado x + y > 5.",
+     "conta": "18,75 − 12,5 = 6,25 | 75 − 6,25 = 68,75 dam²",
+     "porque": "Quarto de círculo menos triângulo é o pedaço além da reta, sem placas (6,25); o resto da praça, 68,75 dam², recebe as placas: alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "68,75 dam² → alternativa B",
-     "porque": "Área que receberá as placas.",
-     "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa B — 68,75 dam2",
+   "resposta": "Alternativa B — 68,75 dam²",
    "checagem": "Somando as partes com placas: três quartos do círculo (56,25) mais o triângulo do primeiro quadrante (12,5): 56,25 + 12,5 = 68,75 dam².",
    "erradas": {
     "A": "75,00 dam² é a praça inteira, sem descontar o pedaço além da reta x + y = 5.",
     "C": "62,50 dam² é 75 − 12,5: desconta o triângulo, mas o que fica de fora é o segmento circular (6,25), não o triângulo.",
     "D": "56,25 dam² é três quartos do círculo: desconta o quarto de círculo inteiro, mas o triângulo dentro dele recebe placas.",
-    "E": "52,50 dam² não confere: descontaria 22,5 dam², mais que o quarto de círculo inteiro (18,75)."
+    "E": "52,50 dam² não sai de conta natural: descontaria 22,5 dam², mais que o quarto de círculo inteiro (18,75). O engano mais perto é descontar o quarto inteiro, que dá 56,25 (alternativa D); o certo é descontar só 6,25."
    },
-   "armadilha": "Descontar o quarto de círculo inteiro ou só o triângulo: o que fica de fora é a diferença entre os dois.",
+   "armadilha": "Descontar o quarto de círculo inteiro leva a 56,25 dam², alternativa D; descontar só o triângulo leva a 62,50 dam², alternativa C. O que fica sem placas é a diferença: 18,75 − 12,5 = 6,25.",
    "alerta": "",
    "essencial": {
     "pede": "A área da praça que receberá placas.",
@@ -427,7 +429,7 @@
     "nota": "Calcule o triângulo"
    },
    {
-    "linha": "18,75 − 12,5 = 6,25 → 75 − 6,25 = 68,75 dam²",
+    "linha": "18,75 − 12,5 = 6,25 | 75 − 6,25 = 68,75 dam²",
     "nota": "Calcule o pedaço sem placas e subtraia"
    }
   ],
@@ -441,7 +443,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0021"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe40c2909": {
   "n": "36",
@@ -476,26 +481,26 @@
     },
     {
      "faz": "Ache a primeira fileira",
-     "conta": "2 + 4 + 6 + 8 = 20 → primeira fileira: 8 poltronas",
-     "porque": "Fileiras de 8, 6, 4 e 2 poltronas.",
+     "conta": "2 + 4 + 6 + 8 = 20",
+     "porque": "Cada fileira tem 2 poltronas a menos que a anterior e a última tem 2: lidas de trás para a frente, as fileiras têm 2, 4, 6, ... poltronas. A soma chega a 20 com 4 fileiras, e a maior, a primeira, tem 8 poltronas.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o raio",
-     "conta": "diâmetro 8 m → raio 4 m",
-     "porque": "O número de poltronas da primeira fileira é o diâmetro.",
-     "tipo": "localizar"
+     "conta": "r = 8/2 = 4 m",
+     "porque": "O enunciado diz que a primeira fileira tem tantas poltronas quanto o diâmetro mede em metros: diâmetro 8 m. O raio é metade do diâmetro.",
+     "tipo": "calcular"
     },
     {
      "faz": "Calcule a área",
      "conta": "4 × (π × 4²)/2 = 4 × 8π = 32π m²",
-     "porque": "Quatro semicírculos de raio 4.",
+     "porque": "Área do círculo = π × r²; o semicírculo é metade: (π × r²)/2. São quatro semicírculos de raio 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "32π m² → alternativa C",
-     "porque": "Área destinada ao público.",
+     "conta": "",
+     "porque": "A área destinada ao público é 32π m²: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -507,7 +512,7 @@
     "D": "42π m² não confere: cada semicírculo teria 10,5π m², e o de raio 4 tem 8π m².",
     "E": "Quem marca E esquece que são semicírculos: usa a área do círculo inteiro, π × 4² = 16π, e multiplica por 4, chegando a 64π. Cada semicírculo é metade, 8π; o total é 4 × 8π = 32π m²."
    },
-   "armadilha": "Usar o diâmetro (8 m) no lugar do raio na fórmula da área.",
+   "armadilha": "Esquecer que cada região é meio círculo: 4 × π × 4² = 64π m², alternativa E. São quatro semicírculos: 4 × (π × 4²)/2 = 32π m².",
    "alerta": "",
    "essencial": {
     "pede": "A área total destinada ao público.",
@@ -528,19 +533,15 @@
    },
    {
     "linha": "2 + 4 + 6 + 8 = 20",
-    "nota": "fileiras"
+    "nota": "fileiras de 2 em 2"
    },
    {
     "linha": "r = 8/2 = 4 m",
     "nota": "metade do diâmetro"
    },
    {
-    "linha": "4 × (π × 4²)/2",
+    "linha": "4 × (π × 4²)/2 = 4 × 8π = 32π m²",
     "nota": "quatro semicírculos"
-   },
-   {
-    "linha": "4 × 8π = 32π m²",
-    "nota": "multiplica"
    }
   ],
   "visual": null,
@@ -553,7 +554,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0021"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6be5e401": {
   "n": "33",
@@ -584,43 +588,42 @@
     {
      "faz": "Ache o ângulo em A",
      "conta": "60° + 15° = 75°",
-     "porque": "Ângulo externo do triângulo ACD.",
+     "porque": "D, A e B estão na viga, então o ângulo CÂB é externo ao triângulo ACD, e o ângulo externo vale a soma dos dois internos não vizinhos: 60° (em D) + 15° (em C).",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule cos 75°",
-     "conta": "(√6 − √2)/4 = (2,4 − 1,4)/4 = 0,25",
-     "porque": "cos (45° + 30°), com os valores dados.",
+     "conta": "cos 75° = cos 45° × cos 30° − sen 45° × sen 30° → cos 75° = √2/2 × √3/2 − √2/2 × 1/2 → cos 75° = (√6 − √2)/4 → cos 75° = (2,4 − 1,4)/4 = 0,25",
+     "porque": "Cosseno da soma: cos (a + b) = cos a × cos b − sen a × sen b, com 75° = 45° + 30°, cos 45° = sen 45° = √2/2, cos 30° = √3/2 e sen 30° = 1/2. √6 = 2,4 e √2 = 1,4 são dados no enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a lei dos cossenos",
      "conta": "BC² = 6² + 4² − 2 × 6 × 4 × 0,25 = 36 + 16 − 12 = 40",
-     "porque": "Lados 6 e 4, ângulo de 75°.",
+     "porque": "No triângulo ABC conhecemos AB = 6 e AC = 4 e o ângulo entre eles, 75°: a lei dos cossenos dá o lado oposto, BC.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz",
-     "conta": "BC = √40 = 2√10 = 2 × 3,2 = 6,4",
-     "porque": "√10 = 3,2.",
+     "conta": "BC = √40 = √(4 × 10) = 2√10 = 2 × 3,2 = 6,4",
+     "porque": "40 = 4 × 10 e √4 = 2; o enunciado dá √10 = 3,2.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "6,4 → alternativa C",
-     "porque": "Medida da barra BC.",
+     "porque": "A barra BC mede cerca de 6,4 cm, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 6,4",
    "checagem": "Limites: com ângulo de 90° em A, BC seria √52 ≈ 7,2; com 60°, √28 ≈ 5,3. Para 75°, o valor fica entre os dois: 6,4 está nessa faixa.",
    "erradas": {
-    "A": "Quem marca A usa 60° como ângulo entre AB e AC. Mas o ângulo em A é externo ao triângulo ACD e vale 60° + 15° = 75°. Com 60°: BC² = 52 − 24 = 28, e √28 ≈ 5,3.",
-    "B": "Quem marca B erra o cosseno de 75°. Usa só √2/4 ≈ 0,35, que é apenas uma das parcelas da conta (sen 45° × sen 30°). O certo é (√6 − √2)/4 ≈ 0,25. Com 0,35: BC² = 52 − 16,8 = 35,2, e BC ≈ 5,9.",
-    "D": "Quem marca D esquece o 2 da lei dos cossenos. Faz 6 × 4 × 0,25 = 6 e chega a BC² = 46, com √46 ≈ 6,8. O certo é 2 × 6 × 4 × 0,25 = 12, e BC² = 40.",
-    "E": "Quem marca E trata o ângulo em A como reto e usa Pitágoras: BC² = 36 + 16 = 52, e √52 ≈ 7,2. Mas o ângulo é 75°, então falta subtrair 12, da lei dos cossenos."
+    "A": "5,4 sai de usar 60° como ângulo entre AB e AC: BC² = 52 − 48 × 1/2 = 28, e √28 ≈ 5,3, cujo valor mais próximo é 5,4. Mas o ângulo em A é externo ao triângulo ACD e vale 60° + 15° = 75°.",
+    "B": "5,9 não confere: daria BC² ≈ 34,8 e, na lei dos cossenos, 52 − 48 × cos Â = 34,8 exige cos Â ≈ 0,36, e não cos 75° = 0,25.",
+    "D": "6,9 sai de esquecer o 2 da lei dos cossenos: 6 × 4 × 0,25 = 6, BC² = 52 − 6 = 46 e √46 ≈ 6,8, cujo valor mais próximo é 6,9. O certo é 2 × 6 × 4 × 0,25 = 12, e BC² = 40.",
+    "E": "7,4 sai de tratar o ângulo em A como reto e usar Pitágoras: BC² = 36 + 16 = 52 e √52 ≈ 7,2, cujo valor mais próximo é 7,4. Mas o ângulo é 75°, e a lei dos cossenos ainda subtrai 12."
    },
-   "armadilha": "Usar 60° ou 15° como ângulo entre AB e AC: o ângulo em A é a soma dos dois.",
+   "armadilha": "Usar 60° como ângulo entre AB e AC: BC² = 28, BC ≈ 5,3, e marcar a alternativa A (5,4). O ângulo em A é externo ao triângulo ACD: 60° + 15° = 75°.",
    "alerta": "",
    "essencial": {
     "pede": "A medida da barra BC.",
@@ -636,31 +639,19 @@
   ],
   "quadro": [
    {
-    "linha": "Â = 60° + 15° = 75°",
+    "linha": "60° + 15° = 75°",
     "nota": "ângulo externo"
    },
    {
-    "linha": "cos 75° = (√6 − √2)/4",
-    "nota": "cos (45° + 30°)"
-   },
-   {
     "linha": "cos 75° = (2,4 − 1,4)/4 = 0,25",
-    "nota": "valores dados"
+    "nota": "cosseno da soma"
    },
    {
-    "linha": "BC² = 6² + 4² − 2 × 6 × 4 × 0,25",
+    "linha": "BC² = 6² + 4² − 2 × 6 × 4 × 0,25 = 36 + 16 − 12 = 40",
     "nota": "lei dos cossenos"
    },
    {
-    "linha": "BC² = 36 + 16 − 12 = 40",
-    "nota": "calcula"
-   },
-   {
-    "linha": "BC = √40 = 2√10",
-    "nota": "tira a raiz"
-   },
-   {
-    "linha": "BC = 2 × 3,2 = 6,4",
+    "linha": "BC = √40 = √(4 × 10) = 2√10 = 2 × 3,2 = 6,4",
     "nota": "√10 = 3,2"
    }
   ],
@@ -674,7 +665,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P4c0d7f0e": {
   "n": "35",
@@ -705,25 +699,19 @@
     {
      "faz": "Ache AB",
      "conta": "x = 10 × tg 60° = 10 × 1,7 = 17 m",
-     "porque": "Oposto ao ângulo em C.",
+     "porque": "O ângulo reto está em B (BC é perpendicular a AB) e o de 60° está em C (CA faz 60° com BC). Tangente = cateto oposto/cateto adjacente (catetos são os dois lados que formam o ângulo reto): AB = x é o oposto a 60° e BC = 10 m o adjacente, então x = 10 × tg 60°. tg 60° = √3 (ângulo notável), e a prova manda usar √3 ≈ 1,7.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache CA",
      "conta": "CA = 10/cos 60° = 10/0,5 = 20 m",
-     "porque": "Hipotenusa.",
+     "porque": "CA é a hipotenusa, o lado de frente para o ângulo reto em B, e BC = 10 m é o cateto adjacente a 60°. Cosseno = cateto adjacente/hipotenusa, com cos 60° = 0,5 (ângulo notável), então CA = 10/0,5.",
      "tipo": "calcular"
     },
     {
      "faz": "Some o percurso",
      "conta": "17 + 10 + 20 = 47 m",
-     "porque": "Três trechos.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "47,0 → alternativa A",
-     "porque": "Distância total.",
+     "porque": "O percurso é AB + BC + CA: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -731,15 +719,15 @@
    "checagem": "Por Pitágoras: 17² + 10² = 289 + 100 = 389, e 20² = 400. A pequena diferença vem do arredondamento √3 ≈ 1,7. Os três lados fecham o triângulo.",
    "erradas": {
     "B": "37,0 é 17 + 20: esquece o trecho BC, de 10 m.",
-    "C": "23,5 é metade de 47: não é a soma dos três trechos.",
+    "C": "23,5 sai de tomar BC = 10 m como hipotenusa e calcular os outros lados a partir dela: 10 × cos 60° = 5 e 10 × sen 60° = 10 × 1,7/2 = 8,5, e 5 + 8,5 + 10 = 23,5. Mas BC forma o ângulo reto com AB, então é cateto: AB = 17, CA = 20 e o total é 47 m.",
     "D": "20,0 é só o trecho CA, a volta até A.",
     "E": "17,0 é só o trecho AB, o valor de x."
    },
-   "armadilha": "A pergunta é a distância total, e não só x: os valores de cada trecho estão entre as alternativas.",
+   "armadilha": "Responder só x = 17 m, que é o trecho AB, alternativa E. A pergunta é a distância total: 17 + 10 + 20 = 47 m.",
    "alerta": "",
    "essencial": {
     "pede": "A distância total percorrida.",
-    "chave": "AB = 10 × tg 60° = 17; CA = 10/cos 60° = 20; total 17 + 10 + 20 = 47 m.",
+    "chave": "AB = 10 × tg 60° = 17 | CA = 10/cos 60° = 20 | total = 17 + 10 + 20 = 47 m",
     "cuidado": "Somar os três trechos."
    }
   },
@@ -751,20 +739,12 @@
   ],
   "quadro": [
    {
-    "linha": "x = 10 × tg 60°",
+    "linha": "x = 10 × tg 60° = 10 × 1,7 = 17 m",
     "nota": "cateto oposto"
    },
    {
-    "linha": "x = 10 × 1,7 = 17 m",
-    "nota": "tg 60° = 1,7"
-   },
-   {
-    "linha": "CA = 10/cos 60°",
+    "linha": "CA = 10/cos 60° = 10/0,5 = 20 m",
     "nota": "hipotenusa"
-   },
-   {
-    "linha": "CA = 10/0,5 = 20 m",
-    "nota": "cos 60° = 0,5"
    },
    {
     "linha": "17 + 10 + 20 = 47 m",
@@ -781,7 +761,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0025"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9856f48b": {
   "n": "37",
@@ -810,19 +793,19 @@
     {
      "faz": "Identifique os dados",
      "conta": "arco = 45 cm | área = 540 cm²",
-     "porque": "O arco externo do molde mede 45 cm; o setor inicial tem a mesma borda externa.",
+     "porque": "Setor circular é a fatia de círculo entre dois raios e um arco. O arco externo do molde mede 45 cm; o segundo corte só tira o pedaço perto do centro, então o setor inicial tem a mesma borda externa de 45 cm e o raio R procurado.",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a relação",
      "conta": "45 × R/2 = 540",
-     "porque": "Área do setor = arco × raio ÷ 2.",
+     "porque": "A área do setor é arco × raio/2: o setor se comporta como um triângulo de base igual ao arco e altura igual ao raio. Assim não é preciso o ângulo nem π.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole R",
-     "conta": "R = 540 × 2/45 = 1080/45 = 24 → alternativa B",
-     "porque": "Multiplique por 2 e divida por 45.",
+     "conta": "R = 540 × 2/45 = 1080/45 = 24",
+     "porque": "Multiplique os dois lados por 2 e divida por 45 (45 × 24 = 1080): R = 24 cm, a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -831,10 +814,10 @@
    "erradas": {
     "A": "30,0 cm sai de supor que o setor é um quarto de círculo: 2 × 3 × R/4 = 45 dá R = 30; mas aí a área seria 45 × 30/2 = 675, não 540.",
     "C": "12,5 cm não confere: a área seria 45 × 12,5/2 = 281,25 cm², não 540.",
-    "D": "Quem marca D trata o arco de 45 cm como a circunferência inteira: 2 × 3 × R = 45 dá R = 7,5. Mas o arco é só parte da volta, e a área de 540 cm² nem entra na conta.",
-    "E": "Quem marca E coloca π na área do setor: 3 × 45 × R = 540 dá R = 4. Isso confunde com a área lateral do cone (π × raio da base × geratriz). A área do setor é arco × R/2, sem π."
+    "D": "7,5 cm sai de tratar o arco de 45 cm como a circunferência inteira: 2 × 3 × R = 45 dá R = 7,5. Mas o arco é só parte da volta, e a área de 540 cm² nem entra na conta.",
+    "E": "4,0 cm sai de pôr π na área do setor: 3 × 45 × R = 540 dá R = 4. Isso confunde com a área lateral do cone (π × raio da base × geratriz). A área do setor é arco × R/2, sem π."
    },
-   "armadilha": "Achar que o setor é um quarto de círculo por causa do desenho: o ângulo não é dado; use arco e área.",
+   "armadilha": "Achar que o setor é um quarto de círculo por causa do desenho: 2 × 3 × R/4 = 45 dá R = 30 cm, a alternativa A. O ângulo não é dado; com arco e área, R = 24 cm.",
    "alerta": "",
    "essencial": {
     "pede": "O raio do setor recortado.",
@@ -854,8 +837,8 @@
     "nota": "área do setor"
    },
    {
-    "linha": "R = 1080/45 = 24",
-    "nota": "raio"
+    "linha": "R = 540 × 2/45 = 1080/45 = 24",
+    "nota": "raio em cm"
    }
   ],
   "visual": null,
@@ -868,7 +851,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P62ea83ec": {
   "n": "39",
@@ -891,32 +877,32 @@
    "passos": [
     {
      "faz": "Possíveis",
-     "conta": "4! = 24",
-     "porque": "Quatro amigos em quatro assentos.",
+     "conta": "4! = 4 × 3 × 2 × 1 = 24",
+     "porque": "O 1.º assento tem 4 amigos possíveis, o 2.º 3, o 3.º 2 e o último 1 (4!, lê-se \"4 fatorial\"): 24 atribuições, todas com a mesma chance.",
      "tipo": "calcular"
     },
     {
      "faz": "Favoráveis",
-     "conta": "2 pares vizinhos × 2 ordens do casal × 2 ordens dos outros = 8",
-     "porque": "Os solteiros ficam nos 2 assentos restantes.",
+     "conta": "2 × 2 × 2 = 8",
+     "porque": "Há 1 assento na frente e 3 atrás em fila. Lado a lado só atrás: esquerda-meio ou meio-direita (2 pares); o banco da frente não tem vizinho. O casal pode trocar de lugar no par (2), e os dois solteiros ocupam os 2 assentos que sobram (o da frente e o de trás que ficou livre) em 2 ordens. Cada escolha combina com as outras: multiplica-se.",
      "tipo": "calcular"
     },
     {
      "faz": "Probabilidade",
-     "conta": "8/24 = 1/3 ≈ 33% → alternativa A",
-     "porque": "Aproximado.",
+     "conta": "8/24 = 1/3 ≈ 33%",
+     "porque": "Probabilidade = favoráveis/possíveis; 1/3 ≈ 0,333, cerca de 33%: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 33%",
    "checagem": "Pelos pares de assentos do casal: há C(4, 2) = 6 pares de assentos igualmente prováveis, e só 2 são vizinhos: 2/6 = 1/3.",
    "erradas": {
-    "B": "45% não confere: são 8 de 24 atribuições.",
+    "B": "45% não confere. O engano mais perto é tratar os 4 assentos como uma fila (12/24 = 50%, alternativa C). Teste: só 2 pares vizinhos atrás, 2 × 2 × 2 = 8 em 24, 33%.",
     "C": "Quem marca C imagina os 4 assentos numa fila só, com 3 pares vizinhos: 3 × 2 × 2 = 12, e 12/24 = 50%. O banco da frente não tem vizinho. Atrás só há 2 pares (esquerda-meio e meio-direita): 8/24.",
     "D": "67% é a chance de o casal não ficar lado a lado, 2/3.",
-    "E": "75% não confere: são 8 de 24 atribuições."
+    "E": "75% não confere. O engano mais perto é tratar os 4 assentos como uma fila (12/24 = 50%, alternativa C). Teste: só 2 pares vizinhos atrás, 2 × 2 × 2 = 8 em 24, 33%."
    },
-   "armadilha": "Contar o banco da frente como vizinho de algum assento de trás.",
+   "armadilha": "Pensar nos 4 assentos como uma fila só, com 3 pares vizinhos, dá 3 × 2 × 2 = 12 e 12/24 = 50%, alternativa C; o banco da frente não tem vizinho.",
    "alerta": "",
    "essencial": {
     "pede": "P(casal lado a lado).",
@@ -932,7 +918,7 @@
   ],
   "quadro": [
    {
-    "linha": "4! = 24",
+    "linha": "4! = 4 × 3 × 2 × 1 = 24",
     "nota": "possíveis"
    },
    {
@@ -940,7 +926,7 @@
     "nota": "favoráveis"
    },
    {
-    "linha": "1/3 ≈ 33%",
+    "linha": "8/24 = 1/3 ≈ 33%",
     "nota": "probabilidade"
    }
   ],
@@ -954,7 +940,11 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P6f5a7d0a": {
   "n": "31",

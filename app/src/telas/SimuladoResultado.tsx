@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { carregaResolucoes, useTodasMaterias } from '../dados/conteudo';
 import { nomeMateria } from '../dados/materias';
 import { useEstado } from '../estado/loja';
@@ -10,7 +10,7 @@ import { useProvaCompleta } from '../dados/provasCompletas';
 import { CabQuestaoSim, grupoDoItem, nomeConteudoDoItem, ordenaGrupos, questaoDoItem } from './SimuladoExec';
 import { ResolucaoView } from '../ui/Resolucao';
 import { NumeroDaProva } from '../logica/numeroProva';
-import { classeCorSimulado } from '../logica/simulados';
+import { classeCorSimulado, casasDaFolha, posDoItem } from '../logica/simulados';
 import type { MateriaId, Resolucao } from '../dados/tipos';
 
 export function SimuladoResultado() {
@@ -27,6 +27,8 @@ export function SimuladoResultado() {
   useEffect(() => { const mq = matchMedia('(max-width: 640px)'); const fn = () => setEstreita(mq.matches); mq.addEventListener('change', fn); return () => mq.removeEventListener('change', fn); }, []);
 
   const prova = useProvaCompleta(f?.itens[0]?.p);
+  // anuladas no lugar delas no gabarito (dono, 16/12/2026): "Anulada" no lugar do número, sem abrir
+  const casas = useMemo(() => (f ? casasDaFolha(f.itens, f.itens[0]?.p ? prova : null, f.sid) : []), [f, prova]);
   const itAberto = f?.itens.find((x) => x.id === aberta);
   const qqAberta = questaoDoItem(itAberto, prova, todas);
   const qAberta = qqAberta?.q;
@@ -82,7 +84,8 @@ export function SimuladoResultado() {
   const grupos = f.sid.startsWith('conteudo:') ? gruposBrutos : ordenaGrupos(gruposBrutos as [string, { acertos: number; total: number }][]);
   // simulado por conteúdo: resultado na cor da matéria, como a tela de montar (dono, 23/11/2026); prova inteira fica neutra
   const corMat = classeCorSimulado(f.sid);
-  const lista = f.itens.map((x, i) => ({ ...x, n: i + 1 })).filter((x) => filtro === 'todas' || !x.ok);
+  const lista = casas.map((c) => (c.anulada ? { anulada: true as const, n: c.pos } : { ...f.itens[c.i], anulada: false as const, n: c.pos }))
+    .filter((x) => filtro === 'todas' || (!x.anulada && !x.ok));
 
   return (
     <div className="conteudo estreito">
@@ -112,7 +115,9 @@ export function SimuladoResultado() {
           <div className="chips"><button className="chip" aria-pressed={filtro === 'todas'} onClick={() => setFiltro('todas')}>Todas</button><button className="chip" aria-pressed={filtro === 'erros'} onClick={() => setFiltro('erros')}>Só erros ({f.itens.filter((x) => !x.ok).length})</button></div>
         </div>
         <div className="gabarito-grade">
-          {lista.map((x) => (
+          {lista.map((x) => x.anulada ? (
+            <span key={`anul-${x.n}`} className="gq gq-anul" aria-label={`Questão ${x.n}, anulada`}><span className="fr-anul-t">Anulada</span></span>
+          ) : (
             <button key={x.id} className={'gq ' + (x.ok ? 'ok' : x.letra ? 'err' : 'branco') + (aberta === x.id ? ' sel' : '') + (x.m ? ` m-${x.m}` : '')} onClick={() => setAberta(aberta === x.id ? null : x.id)}
               aria-label={`Questão ${x.n}: ${x.ok ? 'certa' : x.letra ? `errada, marcou ${x.letra}` : 'em branco'}`} aria-expanded={aberta === x.id}>
               <span className="num">{x.n}</span><b>{x.letra || '–'}</b>
@@ -123,12 +128,12 @@ export function SimuladoResultado() {
           <div className={itAberto.m ? `m-${itAberto.m}` : ''} style={{ marginTop: 18 }}>
             <div className="sr-nav" ref={navRef} role="group" aria-label="Passar de uma questão para outra">
               <button type="button" className="btn sec peq" onClick={() => passa(antId)} disabled={!antId} aria-label="Questão anterior" title="Questão anterior (←)"><Icone nome="esquerda" tam={16} /><span>Anterior</span></button>
-              <span className="sr-pos num" aria-live="polite"><b>Questão {f.itens.indexOf(itAberto) + 1}</b> de {f.itens.length}</span>
+              <span className="sr-pos num" aria-live="polite"><b>Questão {posDoItem(casas, f.itens.indexOf(itAberto))}</b> de {casas.length || f.itens.length}</span>
               <button type="button" className="btn sec peq" onClick={() => passa(proxId)} disabled={!proxId} aria-label="Próxima questão" title="Próxima questão (→)"><span>Próxima</span><Icone nome="direita" tam={16} /></button>
             </div>
             {/* número no print só na prova inteira (dono, 07/12/2026) */}
             <NumeroDaProva.Provider value={!!itAberto.p}><article className="folha q-cartao"><EnunciadoQuestao q={qAberta} print={qqAberta?.print ?? null} {...(itAberto.p
-                ? { semFonte: true, antes: <CabQuestaoSim n={f.itens.indexOf(itAberto) + 1} grupo={itAberto.m ? nomeMateria(itAberto.m) : grupoDoItem(itAberto)} nome={nomeConteudoDoItem(itAberto, qAberta.sub, todas)} /> }
+                ? { semFonte: true, antes: <CabQuestaoSim n={posDoItem(casas, f.itens.indexOf(itAberto))} grupo={itAberto.m ? nomeMateria(itAberto.m) : grupoDoItem(itAberto)} nome={nomeConteudoDoItem(itAberto, qAberta.sub, todas)} /> }
                 : { numero: grupoDoItem(itAberto) })} /></article></NumeroDaProva.Provider>
             <ResolucaoView q={qAberta} r={qAberta.res || res[qAberta.id]} marcada={itAberto.letra} />
           </div>

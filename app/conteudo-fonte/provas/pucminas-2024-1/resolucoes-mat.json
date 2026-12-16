@@ -181,9 +181,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "R(t) = R₀ · 2^(−0,5t): a cada 2 anos o expoente diminui 1, e o risco cai pela metade. De 2020 a 2026 são 6 anos.",
+    "texto": "R(t) = R₀ × 2^(−0,5t): a cada 2 anos o expoente diminui 1, e o risco cai pela metade. De 2020 a 2026 são 6 anos.",
     "formulas": [
-     "R(t) = R₀ · 2^(−0,5t)"
+     "R(t) = R₀ × 2^(−0,5t)"
     ],
     "simbolos": [
      [
@@ -195,36 +195,36 @@
    "pista": "Quanto vale −0,5t para t = 6?",
    "passos": [
     {
-     "faz": "Tempo",
+     "faz": "Ache o tempo t",
      "conta": "t = 2026 − 2020 = 6",
-     "porque": "Anos.",
+     "porque": "t conta os anos desde o início da contagem. O risco de 2% é de 2020, então 2020 é t = 0 e R₀ = 2%.",
      "tipo": "calcular"
     },
     {
-     "faz": "Expoente",
-     "conta": "−0,5 · 6 = −3 → 2^(−3) = 1/8",
-     "porque": "Potência.",
+     "faz": "Calcule o fator",
+     "conta": "−0,5 × 6 = −3 | 2⁻³ = 1/2³ = 1/8",
+     "porque": "No modelo R(t) = R₀ × 2^(−0,5t), substitua t = 6 no expoente. Expoente negativo é o inverso da potência: 2⁻³ = 1/2³.",
      "tipo": "calcular"
     },
     {
-     "faz": "Risco",
-     "conta": "2% · 1/8 = 0,25% → alternativa B",
-     "porque": "Resultado.",
+     "faz": "Calcule o risco em 2026",
+     "conta": "R(6) = 2% × 1/8 → R(6) = 0,25%",
+     "porque": "O risco inicial é multiplicado pelo fator: 2/8 = 0,25. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 0,25%",
-   "checagem": "R(6)/R(0) = 0,25/2 = 1/8 = 2^(−3) e −0,5 · 6 = −3. Confere.",
+   "checagem": "R(6)/R(0) = 0,25/2 = 1/8 = 2⁻³ e −0,5 × 6 = −3. Confere.",
    "erradas": {
-    "A": "0,20% = 2% ÷ 10 exigiria o fator 1/10; em 6 anos o fator é 2^(−3) = 1/8 (0,25%).",
+    "A": "0,20% não confere: seria 2% × 1/10, e em 6 anos o fator é 2⁻³ = 1/8: 2% × 1/8 = 0,25%.",
     "C": "0,33% = 2%/6: dividiu pelo número de anos em vez de usar a potência.",
     "D": "0,66% = 2%/3: tratou o expoente como divisão por 3."
    },
-   "armadilha": "Dividir 2% por 3 ou por 6 em vez de multiplicar por 2^(−3).",
+   "armadilha": "Dividir 2% pelo número de anos, 2%/6 ≈ 0,33% (alternativa C), em vez de multiplicar pelo fator 2⁻³ = 1/8: 2%/8 = 0,25%.",
    "alerta": "",
    "essencial": {
     "pede": "Risco em 2026.",
-    "chave": "2% · 2^(−3) = 0,25%.",
+    "chave": "2% × 2⁻³ = 0,25%.",
     "cuidado": "Expoente negativo: inverso da potência."
    }
   },
@@ -237,15 +237,11 @@
   "quadro": [
    {
     "linha": "t = 2026 − 2020 = 6",
-    "nota": "Tempo"
+    "nota": "anos desde 2020"
    },
    {
-    "linha": "−0,5 · 6 = −3 → 2^(−3) = 1/8",
-    "nota": "Expoente"
-   },
-   {
-    "linha": "2% · 1/8 = 0,25%",
-    "nota": "Risco"
+    "linha": "R(6) = 0,25%",
+    "nota": "risco em 2026"
    }
   ],
   "visual": null,
@@ -258,7 +254,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0047"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Paff665d7": {
   "n": "44",
@@ -298,25 +297,19 @@
     {
      "faz": "Monte a equação da área",
      "conta": "x² + ((x + 3)(2 − x))/2 = 3",
-     "porque": "A soma das duas áreas sombreadas deve ser metade de 3 × 2 = 6 m².",
+     "porque": "Área do quadrado = lado² = x²; área do trapézio = (base maior + base menor) × altura/2 = ((x + 3)(2 − x))/2. As duas juntas devem ser metade da tela: (3 × 2)/2 = 3 m².",
      "tipo": "calcular"
     },
     {
      "faz": "Tire o denominador e simplifique",
-     "conta": "2x² + (−x² − x + 6) = 6 → x² − x = 0",
-     "porque": "Multiplicando tudo por 2 e expandindo (x + 3)(2 − x) = −x² − x + 6, o 6 cancela dos dois lados.",
+     "conta": "2x² + (x + 3)(2 − x) = 6 → 2x² + 2x − x² + 6 − 3x = 6 → x² − x + 6 = 6 → x² − x = 0",
+     "porque": "Multiplique os dois lados por 2 para tirar a fração. Na distributiva, cada termo de (x + 3) multiplica cada termo de (2 − x): x × 2 = 2x, x × (−x) = −x², 3 × 2 = 6 e 3 × (−x) = −3x. Junte os termos parecidos (2x² − x² = x² e 2x − 3x = −x) e tire 6 dos dois lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva e descarte a raiz que não serve",
-     "conta": "x(x − 1) = 0 → x = 0 ou x = 1 → x = 1",
-     "porque": "Com x = 0 não existe quadrado; o lado precisa ser positivo.",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "x = 1,0 m → alternativa A",
-     "porque": "O pedido é o valor de x em metros.",
+     "conta": "x(x − 1) = 0 → x = 0 ou x = 1",
+     "porque": "Ponha x em evidência. Um produto só dá zero se um dos fatores for zero: x = 0 ou x − 1 = 0. Com x = 0 não existe quadrado, e o lado precisa ser positivo: x = 1,0 m, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -344,22 +337,14 @@
   "quadro": [
    {
     "linha": "x² + ((x + 3)(2 − x))/2 = 3",
-    "nota": "área do quadrado + área do trapézio = metade de 6"
+    "nota": "quadrado + trapézio = metade de 6"
    },
    {
-    "linha": "2x² + (x + 3)(2 − x) = 6",
-    "nota": "multiplica tudo por 2"
+    "linha": "2x² + (x + 3)(2 − x) = 6 → 2x² + 2x − x² + 6 − 3x = 6 → x² − x + 6 = 6 → x² − x = 0",
+    "nota": "tira a fração e distribui"
    },
    {
-    "linha": "2x² − x² − x + 6 = 6",
-    "nota": "expande (x + 3)(2 − x)"
-   },
-   {
-    "linha": "x² − x = 0 → x(x − 1) = 0",
-    "nota": "o 6 cancela; põe x em evidência"
-   },
-   {
-    "linha": "x = 1",
+    "linha": "x(x − 1) = 0 → x = 0 ou x = 1",
     "nota": "x = 0 não forma quadrado"
    }
   ],
@@ -373,7 +358,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P73a16a41": {
   "n": "43",
@@ -405,26 +393,25 @@
    "passos": [
     {
      "faz": "Some os dois dias em cada setor",
-     "conta": "Sul: 14 + 15 → 29 mm | Central: 10 + 9 → 19 mm | Norte: 13 + 14 → 27 mm",
-     "porque": "O índice do final de semana em cada setor é a chuva de sábado mais a de domingo.",
+     "conta": "14 + 15 = 29 | 10 + 9 = 19 | 13 + 14 = 27",
+     "porque": "Setores Sul, Central e Norte, nessa ordem: o índice do final de semana em cada setor é a chuva de sábado mais a de domingo, em mm.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique cada índice pela área",
-     "conta": "15 × 29 → 435 | 10 × 19 → 190 | 25 × 27 → 675",
-     "porque": "Cada setor pesa pela sua área: o Norte, com 25 km², conta mais que o Central, com 10 km².",
+     "conta": "15 × 29 = 435 | 10 × 19 = 190 | 25 × 27 = 675",
+     "porque": "O índice é a altura de chuva em cada metro quadrado; índice × área dá a quantidade de chuva do setor (Sul 15 km², Central 10 km², Norte 25 km²), por isso o setor maior pesa mais.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pela área total",
-     "conta": "(435 + 190 + 675)/(15 + 10 + 25) → 1300/50 → 26",
+     "conta": "(435 + 190 + 675)/(15 + 10 + 25) = 1300/50 = 26",
      "porque": "A soma ponderada dividida pelos 50 km² da cidade dá o índice médio da cidade inteira.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "26 mm → alternativa C",
-     "porque": "É o índice pluviométrico da cidade inteira no final de semana.",
+     "porque": "O índice pluviométrico da cidade inteira no final de semana é 26 mm. Alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -435,7 +422,7 @@
     "B": "25 mm sai da média simples, sem pesar as áreas: (14 + 10 + 13)/3 + (15 + 9 + 14)/3 = 37/3 + 38/3 = 25. Setores de áreas diferentes não pesam igual.",
     "D": "29 mm sai de olhar só o setor Sul: 14 + 15 = 29. A pergunta é sobre a cidade inteira."
    },
-   "armadilha": "Fazer a média simples dos setores: o Norte tem 25 km² e o Central só 10 km², por isso a média tem de ser ponderada pela área.",
+   "armadilha": "Fazer a média simples dos três setores, sem pesar as áreas: (29 + 19 + 27)/3 = 25 mm, alternativa B. O Norte tem 25 km² e o Central só 10 km², por isso a média tem de ser ponderada pela área.",
    "alerta": "",
    "essencial": {
     "pede": "O índice pluviométrico do final de semana na cidade inteira.",
@@ -451,15 +438,15 @@
   ],
   "quadro": [
    {
-    "linha": "29 | 19 | 27",
+    "linha": "14 + 15 = 29 | 10 + 9 = 19 | 13 + 14 = 27",
     "nota": "sábado + domingo em cada setor"
    },
    {
-    "linha": "15 × 29 + 10 × 19 + 25 × 27 = 1300",
+    "linha": "15 × 29 = 435 | 10 × 19 = 190 | 25 × 27 = 675",
     "nota": "cada índice vezes a área"
    },
    {
-    "linha": "1300/50 = 26",
+    "linha": "(435 + 190 + 675)/(15 + 10 + 25) = 1300/50 = 26",
     "nota": "divide pela área total"
    }
   ],
@@ -473,6 +460,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

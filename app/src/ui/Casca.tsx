@@ -117,7 +117,7 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
 
   return (
     <div className={'casca' + (fechado ? ' menu-fechado' : '') + (oculto ? ' trilho-oculto' : '') + (foco ? ' foco' : '') + (corMateria ? ` em-materia m-${corMateria}` : '')}>
-      <a href="#principal" className="sr">Pular para o conteúdo</a>
+      <a href="#principal" className="sr" onClick={pulaParaConteudo}>Pular para o conteúdo</a>
       <aside className="lado" aria-label="Menu principal">
         <div className="marca">
           <Link to="/" aria-label="Aprendice, ir ao início" data-logo-alvo><Logo risco /></Link>
@@ -155,8 +155,8 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
         <header className={'topo' + (rolou ? ' rolou' : '')}>
           <button className="btn-ic abre-trilho" onClick={() => poeOculto(false)} aria-label="Mostrar a barra lateral" title="Mostrar a barra"><Icone nome="direita" /></button>
           <Link to="/" className="logo-cel" aria-label="Aprendice, ir ao início"><Logo /></Link>
-          <button className="busca-btn" onClick={() => setBusca(true)} aria-label="Buscar matérias, temas, conteúdos, flashcards e provas" aria-keyshortcuts="Control+K">
-            <Icone nome="busca" tam={20} /><span className="txt">Busque por conteúdos, provas…</span><kbd>Ctrl K</kbd>
+          <button className="busca-btn" onClick={() => setBusca(true)} aria-keyshortcuts="Control+K">
+            <Icone nome="busca" tam={20} /><span className="txt">Busque por conteúdos, provas…</span><span className="sr"> (matérias, temas, conteúdos, flashcards e provas)</span><kbd>Ctrl K</kbd>
           </button>
           <div className="direita">
             <TemaSeg escuro={escuro} />
@@ -177,4 +177,16 @@ export function Casca({ children, foco = false }: { children: ReactNode; foco?: 
       {busca && <Busca aoFechar={() => setBusca(false)} />}
     </div>
   );
+}
+
+/** "Pular para o conteúdo": com o HashRouter, o #principal seria lido como rota (e caía em "Página não encontrada");
+ *  o foco vai para o conteúdo sem mudar de tela (revisão funcional de 15/12/2026). */
+function pulaParaConteudo(ev: { preventDefault(): void }) {
+  ev.preventDefault();
+  const m = document.getElementById('principal');
+  if (!m) return;
+  m.setAttribute('tabindex', '-1');
+  m.style.outline = 'none';
+  m.focus();
+  m.addEventListener('blur', () => { m.removeAttribute('tabindex'); m.style.outline = ''; }, { once: true });
 }

@@ -147,44 +147,44 @@
    "passos": [
     {
      "faz": "Localize a parcela mais cara",
-     "conta": "parcela 100 → paga 99 meses após a compra",
-     "porque": "Com acréscimo fixo, cada parcela é maior que a anterior; a 100ª é a maior.",
+     "conta": "parcela k: k − 1 meses após a compra | parcela 100: 100 − 1 = 99 meses após a compra",
+     "porque": "A imobiliária paga as parcelas que caem em maio, mês do aniversário: quanto mais caras elas forem, menos o cliente paga. Acréscimo percentual fixo é multiplicar sempre pelo mesmo fator maior que 1 (uma PG crescente), então a 100ª parcela é a mais cara. A 1ª é paga no mês da compra, logo a parcela k cai k − 1 meses depois.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache o mês da última parcela",
-     "conta": "99 = 8 × 12 + 3 → 3 meses depois do mês da compra",
-     "porque": "A cada 12 meses o mês se repete; sobram 3 meses.",
+     "conta": "99 = 8 × 12 + 3",
+     "porque": "A cada 12 meses o mês se repete: 8 anos inteiros (96 meses) voltam ao mês da compra e sobram 3 meses. A 100ª parcela cai 3 meses depois do mês da compra.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o mês da compra",
-     "conta": "maio − 3 meses → fevereiro | maio = parcelas 4, 16, …, 100",
-     "porque": "Comprando em fevereiro, maio recebe 9 parcelas, a 4ª, a 16ª e assim de 12 em 12, terminando na 100ª.",
+     "conta": "maio − 3 meses = fevereiro | pagas em maio: parcelas 4, 16, …, 100",
+     "porque": "Para a 100ª cair em maio, compra-se 3 meses antes, em fevereiro. Aí maio é o 4º mês de pagamento (fevereiro, março, abril, maio): parcela 4; de 12 em 12 vêm 16, 28, …, 100, ao todo 9 parcelas.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com as outras opções",
-     "conta": "abril: 2, …, 98 | maio: 1, …, 97 | junho: 12, …, 96 | agosto: 10, …, 94",
+     "conta": "compra em abril: 2, …, 98 | compra em maio: 1, …, 97 | compra em junho: 12, …, 96 | compra em agosto: 10, …, 94",
      "porque": "Abril e maio também dão 9 parcelas, mas cada uma vem antes (e mais barata) que a de fevereiro; junho e agosto dão só 8, sem a 100ª.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "fevereiro → alternativa A",
-     "porque": "Fevereiro faz o aniversário cobrir as parcelas mais caras possíveis.",
+     "conta": "",
+     "porque": "Comprando em fevereiro, o aniversário cobre as parcelas mais caras possíveis: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — Fevereiro",
-   "checagem": "Conte as parcelas de maio comprando em fevereiro: de 4 a 100, de 12 em 12, são (100 − 4) ÷ 12 + 1 = 9 parcelas, o máximo possível, e terminam na maior de todas.",
+   "checagem": "Conte as parcelas de maio comprando em fevereiro: de 4 a 100, de 12 em 12, são (100 − 4)/12 + 1 = 9 parcelas, o máximo possível, e terminam na maior de todas.",
    "erradas": {
     "B": "Quem marca B vê que abril também dá 9 parcelas em maio (2, 14, …, 98) e para na contagem. Faltou comparar valores: comprando em fevereiro, maio pega 4, 16, …, 100. As parcelas crescem, então essas valem mais.",
     "C": "Quem marca C compra no mês do aniversário para ganhar logo a 1ª parcela. Maio dá 9 parcelas (1, 13, …, 97), mas são as mais baratas, porque as parcelas crescem. Comprando em fevereiro, maio pega 4, 16, …, 100, todas maiores.",
     "D": "Junho dá só 8 parcelas de maio (12, 24, …, 96) e deixa de fora a 100ª, a mais cara.",
     "E": "Quem marca E sabe que a 100ª parcela cai 3 meses à frente do mês da compra, mas conta 3 meses para a frente de maio. O certo é voltar 3 meses: fevereiro. Comprando em agosto, maio recebe só 8 parcelas (10, 22, …, 94)."
    },
-   "armadilha": "Comprar no mês do aniversário parece vantagem, mas o melhor é que maio coincida com a última parcela, a mais cara.",
+   "armadilha": "Comprar no próprio mês do aniversário, maio, alternativa C, para ganhar já a 1ª parcela: maio pega 1, 13, …, 97, as mais baratas de cada ano. Comprando em fevereiro, maio pega 4, 16, …, 100, inclusive a mais cara.",
    "alerta": "",
    "essencial": {
     "pede": "O mês de compra que torna o total pago o menor possível.",
@@ -200,7 +200,7 @@
   ],
   "quadro": [
    {
-    "linha": "parcela 100 → 99 meses após a compra",
+    "linha": "parcela 100: 100 − 1 = 99 meses após a compra",
     "nota": "última e mais cara"
    },
    {
@@ -208,11 +208,11 @@
     "nota": "sobram 3 meses no ciclo"
    },
    {
-    "linha": "maio − 3 = fevereiro",
+    "linha": "maio − 3 meses = fevereiro",
     "nota": "mês da compra"
    },
    {
-    "linha": "maio: parcelas 4, 16, …, 100",
+    "linha": "pagas em maio: parcelas 4, 16, …, 100",
     "nota": "9 parcelas, as mais caras"
    }
   ],
@@ -226,7 +226,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P211472a7": {
   "n": "143",
@@ -742,9 +745,9 @@
    "antes": {
     "texto": "As três figuras têm o mesmo perímetro k, então o lado de cada uma é k dividido pelo número de lados. Calcule a área de cada uma em função de k e compare os coeficientes. O hexágono regular é formado por seis triângulos equiláteros iguais.",
     "formulas": [
-     "triângulo equilátero de lado ℓ: área = (ℓ² · √3)/4",
+     "triângulo equilátero de lado ℓ: área = (ℓ² × √3)/4",
      "quadrado de lado ℓ: área = ℓ²",
-     "hexágono regular de lado ℓ: área = 6 · (ℓ² · √3)/4"
+     "hexágono regular de lado ℓ: área = 6 × (ℓ² × √3)/4"
     ],
     "simbolos": [
      [
@@ -766,77 +769,73 @@
     {
      "faz": "Ache o lado de cada figura",
      "conta": "triângulo: ℓ = k/3 | quadrado: ℓ = k/4 | hexágono: ℓ = k/6",
-     "porque": "A cerca inteira forma o contorno, então o perímetro é k e cada lado é k dividido pelo número de lados.",
+     "porque": "A cerca inteira forma o contorno, então o perímetro (soma dos lados) é k. Nas três figuras os lados são iguais, e cada lado ℓ é k dividido pelo número de lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do triângulo",
-     "conta": "((k/3)² · √3)/4 → (k² · √3)/36",
-     "porque": "(k/3)² = k²/9, e dividir por 4 dá denominador 36.",
+     "conta": "((k/3)² × √3)/4 → (k² × √3)/36",
+     "porque": "O triângulo equilátero tem os três lados iguais, e sua área com lado ℓ é (ℓ² × √3)/4. Com ℓ = k/3, (k/3)² = k²/9, e dividir por 4 dá denominador 9 × 4 = 36.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do quadrado",
      "conta": "(k/4)² → k²/16",
-     "porque": "O lado ao quadrado.",
+     "porque": "A área do quadrado é o lado ao quadrado, e 4² = 16.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do hexágono",
-     "conta": "6 · ((k/6)² · √3)/4 → (6 · k² · √3)/144 → (k² · √3)/24",
-     "porque": "São seis triângulos equiláteros de lado k/6; 6/144 simplifica para 1/24.",
+     "conta": "6 × ((k/6)² × √3)/4 → (6 × k² × √3)/144 → (k² × √3)/24",
+     "porque": "Ligando o centro do hexágono regular aos seis vértices, saem seis triângulos equiláteros com o lado dele, k/6, cada um com a área (ℓ² × √3)/4 do passo anterior. (k/6)² = k²/36 e 36 × 4 = 144, e 6/144 simplifica para 1/24.",
      "tipo": "calcular"
     },
     {
-     "faz": "Compare os coeficientes",
+     "faz": "Compare as três áreas",
      "conta": "√3/24 ≈ 0,072 > 1/16 = 0,0625 > √3/36 ≈ 0,048",
-     "porque": "O hexágono tem a maior área. Com o mesmo contorno, quanto mais lados o polígono regular tem, maior a área.",
+     "porque": "As três áreas são um número vezes k², então basta comparar esses números. O hexágono tem a maior área: com o mesmo contorno, quanto mais lados o polígono regular tem, maior a área.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "hexágono, área (k² · √3)/24 → alternativa A",
-     "porque": "A alternativa A traz a figura certa e a área certa.",
+     "conta": "",
+     "porque": "O hexágono, com área (k² × √3)/24, é a alternativa A, que traz a figura certa e a área certa.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa A — hexágono regular, com área de (k² · √3)/24 metros quadrados",
-   "checagem": "Teste com k = 12 m: triângulo de lado 4 tem área 4 · √3 ≈ 6,93 m²; quadrado de lado 3 tem 9 m²; hexágono de lado 2 tem 6 · √3 ≈ 10,39 m², e (144 · √3)/24 = 6 · √3. Fecha.",
+   "resposta": "Alternativa A — hexágono regular, com área de (k² × √3)/24 metros quadrados",
+   "checagem": "Teste com k = 12 m. Triângulo de lado 4: área (16 × √3)/4 = 4√3 ≈ 6,93 m². Quadrado de lado 3: 9 m². Hexágono de lado 2: 6 × (4 × √3)/4 = 6√3 ≈ 10,39 m², e a fórmula dá (144 × √3)/24 = 6√3. Fecha.",
    "erradas": {
-    "B": "B sai de usar o lado k no hexágono: 6 · (k² · √3)/4 = (3 · k² · √3)/2. O lado é k/6, porque k é o perímetro.",
-    "C": "C traz a área certa do quadrado, k²/16 = 0,0625 · k², mas ela é menor que a do hexágono, cerca de 0,072 · k².",
-    "D": "D traz a área certa do triângulo, (k² · √3)/36 ≈ 0,048 · k², mas é a menor das três.",
-    "E": "E sai de usar o lado k no triângulo: (k² · √3)/4. O lado é k/3, e com a área certa, (k² · √3)/36, o triângulo é a menor das três."
+    "B": "Usar k como lado do hexágono, e não k/6: 6 × (k² × √3)/4 = (3 × k² × √3)/2. Mas k é o comprimento da cerca inteira (o perímetro), então cada um dos 6 lados mede k/6 e a área é (k² × √3)/24.",
+    "C": "A área do quadrado está certa: lado k/4, área (k/4)² = k²/16 ≈ 0,0625 × k². Mas o hexágono, com o mesmo contorno, tem (k² × √3)/24 ≈ 0,072 × k², que é maior, e a escolha é pela maior área.",
+    "D": "A área do triângulo está certa: lado k/3, área ((k/3)² × √3)/4 = (k² × √3)/36 ≈ 0,048 × k². Mas é a menor das três, e a escolha é pela maior.",
+    "E": "Usar k como lado do triângulo, e não k/3: (k² × √3)/4. Como k é o perímetro, o lado é k/3 e a área é (k² × √3)/36 ≈ 0,048 × k², a menor das três."
    },
-   "armadilha": "O k é o perímetro, não o lado: cada figura tem lado k dividido pelo número de lados.",
+   "armadilha": "Usar k como lado, e não como perímetro: no hexágono isso dá 6 × (k² × √3)/4 = (3 × k² × √3)/2, a alternativa B. Cada lado mede k/6, e a área certa do hexágono é (k² × √3)/24.",
    "alerta": "",
    "essencial": {
     "pede": "Qual das três figuras de perímetro k tem a maior área, e qual é essa área.",
-    "chave": "Lados k/3, k/4 e k/6; áreas (k² · √3)/36, k²/16 e (k² · √3)/24; a maior é a do hexágono.",
+    "chave": "Lados k/3, k/4 e k/6. Áreas (k² × √3)/36, k²/16 e (k² × √3)/24. A maior é a do hexágono.",
     "cuidado": "Divida o perímetro pelo número de lados antes de usar a fórmula da área."
    }
   },
   "caminhos": [
    {
     "nome": "regra do perímetro fixo",
-    "ideia": "Com o mesmo perímetro, o polígono regular com mais lados tem mais área: o hexágono vence, e só resta conferir a fórmula entre A e B."
+    "ideia": "Com o mesmo perímetro, o polígono regular com mais lados tem mais área: o hexágono vence, e só resta conferir a fórmula entre as alternativas A e B."
    }
   ],
   "quadro": [
    {
-    "linha": "ℓ = k/6",
+    "linha": "hexágono: ℓ = k/6",
     "nota": "lado do hexágono"
    },
    {
-    "linha": "6 · ((k/6)² · √3)/4 = (6 · k² · √3)/144",
-    "nota": "seis triângulos equiláteros"
+    "linha": "6 × ((k/6)² × √3)/4 → (6 × k² × √3)/144 → (k² × √3)/24",
+    "nota": "seis triângulos equiláteros, e 6/144 simplifica para 1/24"
    },
    {
-    "linha": "(6 · k² · √3)/144 = (k² · √3)/24",
-    "nota": "simplifica 6/144 para 1/24"
-   },
-   {
-    "linha": "√3/24 ≈ 0,072 > 1/16 > √3/36",
+    "linha": "√3/24 ≈ 0,072 > 1/16 = 0,0625 > √3/36 ≈ 0,048",
     "nota": "hexágono maior que quadrado e triângulo"
    }
   ],
@@ -855,7 +854,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3936ad62": {
   "n": "180",
@@ -888,32 +890,26 @@
    "passos": [
     {
      "faz": "Separe os casos de \"pelo menos 3\"",
-     "conta": "cardiologistas + neurologistas = 5 → 3 + 2 | 4 + 1 | 5 + 0",
+     "conta": "cardiologistas + neurologistas = 5: 3 + 2 | 4 + 1 | 5 + 0",
      "porque": "Com 7 cardiologistas disponíveis, a equipe pode ter 3, 4 ou 5 deles; o resto até 5 vem dos neurologistas.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte o caso 3 + 2",
      "conta": "C(7, 3) × C(6, 2) = 7!/(3! × 4!) × 6!/(2! × 4!) → 35 × 15 = 525",
-     "porque": "Escolhem-se 3 dos 7 cardiologistas E 2 dos 6 neurologistas: as duas escolhas acontecem juntas, então multiplicam.",
+     "porque": "C(7, 3) (combinação) é o número de grupos de 3 escolhidos entre 7, sem ordem, e vale 7!/(3! × 4!), com n! (fatorial) = n × (n − 1) × ... × 1: 7! conta as filas dos 7, e divide-se pelas ordens de quem entra (3!) e de quem fica fora (4!). Escolhem-se 3 cardiologistas E 2 neurologistas juntos, então multiplicam.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os casos 4 + 1 e 5 + 0",
      "conta": "7!/(4! × 3!) × 6!/(1! × 5!) = 35 × 6 = 210 | 7!/(5! × 2!) × 6!/(0! × 6!) = 21 × 1 = 21",
-     "porque": "Mesmo raciocínio: combinação para cada especialidade e produto dentro do caso. No último, nenhum neurologista: C(6, 0) = 1.",
+     "porque": "Mesmo raciocínio: combinação para cada especialidade e produto dentro do caso. No último, nenhum neurologista: C(6, 0) = 1 (0! vale 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Some os três casos",
      "conta": "525 + 210 + 21 = 756",
-     "porque": "Uma equipe tem 3, OU 4, OU 5 cardiologistas, nunca dois desses ao mesmo tempo: os casos não se repetem e se somam.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue a expressão à alternativa",
-     "conta": "(caso 3 + 2) + (caso 4 + 1) + (caso 5 + 0) → alternativa E",
-     "porque": "A alternativa E é exatamente a soma dos três produtos de combinações escritos com fatoriais.",
+     "porque": "Uma equipe tem 3, OU 4, OU 5 cardiologistas, nunca dois desses ao mesmo tempo: os casos se somam. A alternativa E é exatamente essa soma dos três produtos escritos com fatoriais.",
      "tipo": "concluir"
     }
    ],
@@ -925,7 +921,7 @@
     "C": "C soma onde deveria multiplicar: escolher cardiologistas E neurologistas forma uma equipe só. Além disso, 5!/(1! × 4!) não corresponde a nenhum grupo de médicos do hospital.",
     "D": "Quem marca D troca o \"e\" pelo \"ou\". Em cada caso (3, 4 ou 5 cardiologistas), soma os grupos em vez de multiplicar (35 + 15 = 50). Depois, multiplica os casos (50 × 41 × 22). O certo: multiplicar dentro do caso e somar os casos."
    },
-   "armadilha": "\"Pelo menos 3\" inclui 4 e 5 cardiologistas: são três casos que se somam, e dentro de cada um as escolhas se multiplicam.",
+   "armadilha": "\"Pelo menos 3\" inclui 4 e 5 cardiologistas: ficar só no caso de exatamente 3 dá a alternativa B. São três casos que se somam, e dentro de cada um as escolhas se multiplicam.",
    "alerta": "",
    "essencial": {
     "pede": "A expressão que conta as equipes de 5 médicos com pelo menos 3 cardiologistas.",
@@ -941,15 +937,15 @@
   ],
   "quadro": [
    {
-    "linha": "3 + 2: 7!/(3! × 4!) × 6!/(2! × 4!) = 35 × 15 = 525",
+    "linha": "C(7, 3) × C(6, 2) = 7!/(3! × 4!) × 6!/(2! × 4!) → 35 × 15 = 525",
     "nota": "exatamente 3 cardiologistas"
    },
    {
-    "linha": "4 + 1: 7!/(4! × 3!) × 6!/(1! × 5!) = 35 × 6 = 210",
+    "linha": "7!/(4! × 3!) × 6!/(1! × 5!) = 35 × 6 = 210",
     "nota": "exatamente 4 cardiologistas"
    },
    {
-    "linha": "5 + 0: 7!/(5! × 2!) × 6!/(0! × 6!) = 21 × 1 = 21",
+    "linha": "7!/(5! × 2!) × 6!/(0! × 6!) = 21 × 1 = 21",
     "nota": "os 5 são cardiologistas"
    },
    {
@@ -967,7 +963,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd1e19170": {
   "n": "165",
@@ -1003,39 +1002,33 @@
    "pista": "Escreva a nova chance de cada sinal com a redução como incógnita, lembrando que os dois sinais ficam iguais.",
    "passos": [
     {
-     "faz": "Dê nome à redução",
-     "conta": "vermelho: 15 → 15 − r → p = (15 − r)/60",
-     "porque": "Cada sinal perde r segundos de vermelho, e o ciclo continua de 60 s.",
+     "faz": "Escreva a chance de cada sinal",
+     "conta": "p = (15 − r)/60",
+     "porque": "Com chegada aleatória, a chance de pegar o vermelho é a fração do ciclo em que o sinal fica vermelho: hoje 15/60. Cada sinal perde r segundos de vermelho, e o ciclo continua de 60 s.",
      "tipo": "localizar"
     },
     {
      "faz": "Iguale o produto a 4/100",
      "conta": "p × p = 4/100 → p² = 4/100 → p = 2/10",
-     "porque": "Eventos independentes: a chance dos dois juntos é o produto. Probabilidade é positiva, então fica só a raiz positiva.",
+     "porque": "Eventos independentes (um sinal não muda a chance do outro): a chance dos dois juntos é o produto. p = 2/10 porque 2/10 × 2/10 = 4/100; probabilidade é positiva, então fica só a raiz positiva.",
      "tipo": "calcular"
     },
     {
      "faz": "Volte para segundos",
      "conta": "(15 − r)/60 = 2/10 → 15 − r = 60 × 2/10 → 15 − r = 12 → r = 3",
-     "porque": "O 60 que divide passa multiplicando; depois o r troca de lado com o 12.",
+     "porque": "O 60 que divide passa multiplicando; depois o r troca de lado com o 12. A pergunta é quanto o vermelho diminuiu (de 15 s para 12 s), e não quanto ele passou a durar: 3 s, alternativa B.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue a redução à alternativa",
-     "conta": "redução de 3 s (15 s → 12 s) → alternativa B",
-     "porque": "A pergunta é quanto o vermelho diminuiu, e não quanto ele passou a durar.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 3,00 segundos",
    "checagem": "Com 12 s de vermelho, cada sinal fica vermelho 12/60 = 1/5 do ciclo; os dois juntos, 1/5 × 1/5 = 1/25, que é 4/100. Fecha.",
    "erradas": {
     "A": "1,35 sai de tratar a chance conjunta como se fosse tempo: (1/16 − 4/100) × 60 = 1,35, com 1/16 = (15/60)². A conversão para segundos vale para cada sinal, não para o produto.",
-    "C": "9,00 não confere: com 15 − 9 = 6 s de vermelho, a chance de encontrar os dois vermelhos é 6/60 × 6/60 = 1/100, e não 4/100.",
+    "C": "9,00 não confere: nenhuma conta com os dados chega a 9. O engano comum nesta questão é usar 4/100 em cada sinal, que leva a 12,60, alternativa D. Teste: com 15 − 9 = 6 s de vermelho, a chance dos dois vermelhos fica 6/60 × 6/60 = 1/100, e não 4/100.",
     "D": "12,60 sai de usar 4/100 para cada sinal, sem tirar a raiz: (15 − r)/60 = 4/100 dá 15 − r = 2,4 e r = 12,6.",
     "E": "13,80 sai de dividir 4/100 por 2 em vez de tirar a raiz: (15 − r)/60 = 2/100 dá 15 − r = 1,2 e r = 13,8."
    },
-   "armadilha": "4/100 é a chance dos dois sinais juntos: para cada sinal vale a raiz, 2/10, e não 4/100 nem a metade disso.",
+   "armadilha": "4/100 é a chance dos dois sinais juntos: para cada sinal vale a raiz, 2/10. Quem usa 4/100 direto em cada sinal chega a 12,60, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "A redução, em segundos, do vermelho de cada sinal para que a chance de pegar os dois vermelhos seja 4/100.",
@@ -1055,15 +1048,11 @@
     "nota": "chance de cada sinal com a redução"
    },
    {
-    "linha": "p² = 4/100 → p = 2/10",
+    "linha": "p × p = 4/100 → p² = 4/100 → p = 2/10",
     "nota": "independentes: produto; raiz positiva"
    },
    {
-    "linha": "(15 − r)/60 = 2/10 → 15 − r = 12",
-    "nota": "o 60 passa multiplicando"
-   },
-   {
-    "linha": "r = 3",
+    "linha": "(15 − r)/60 = 2/10 → 15 − r = 60 × 2/10 → 15 − r = 12 → r = 3",
     "nota": "redução em segundos"
    }
   ],
@@ -1077,7 +1066,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5c6ce2a3": {
   "n": "169",
@@ -1110,41 +1102,35 @@
    "passos": [
     {
      "faz": "Conte os padrões possíveis",
-     "conta": "26 letras − o próprio A → 25 padrões",
-     "porque": "O A codificado vira outra letra; só uma das 25 é a certa.",
+     "conta": "26 − 1 = 25",
+     "porque": "O A pode ter virado qualquer uma das outras 25 letras (virar o próprio A não codificaria nada); só uma delas é o padrão certo.",
      "tipo": "localizar"
     },
     {
      "faz": "Erre a 1.ª tentativa",
-     "conta": "P(errar) = 24/25 → descarta 1 → sobram 24",
-     "porque": "Há 24 padrões errados entre 25; o testado sai da lista.",
+     "conta": "P(errar a 1.ª) = 24/25 | 25 − 1 = 24",
+     "porque": "Chance é casos que servem sobre o total: 24 padrões errados entre 25. O padrão testado sai da lista, e restam 24.",
      "tipo": "calcular"
     },
     {
      "faz": "Erre a 2.ª tentativa",
-     "conta": "P(errar) = 23/24 → descarta 1 → sobram 23",
-     "porque": "Agora são 24 candidatos, 23 deles errados.",
+     "conta": "P(errar a 2.ª) = 23/24 | 24 − 1 = 23",
+     "porque": "Agora são 24 candidatos, 23 deles errados; descartado mais um, restam 23.",
      "tipo": "calcular"
     },
     {
      "faz": "Acerte a 3.ª e multiplique",
-     "conta": "24/25 × 23/24 × 1/23 → 1/25",
-     "porque": "Entre os 23 que restam, 1 é o certo. Os 24 e os 23 se cancelam no produto.",
+     "conta": "P(acertar a 3.ª) = 1/23 | 24/25 × 23/24 × 1/23 → 1/25",
+     "porque": "Entre os 23 que restam, 1 é o certo. Errar, errar e acertar têm de acontecer um depois do outro, e chances em sequência se multiplicam. O produto 24/25 × 23/24 × 1/23 é a alternativa E; nele o 24 e o 23 se cancelam, e o valor é 1/25.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue a expressão à alternativa",
-     "conta": "24/25 × 23/24 × 1/23 → alternativa E",
-     "porque": "É o produto de errar, errar e acertar, com o denominador caindo a cada descarte.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 24/25 × 23/24 × 1/23",
    "checagem": "Pense na fila das 25 tentativas: com o descarte, o padrão certo tem a mesma chance de estar em qualquer posição dela, 1/25. O produto da alternativa E vale 1/25, e as 25 posições somam 25 × 1/25 = 1.",
    "erradas": {
-    "A": "A soma 1/25 três vezes: 3/25 é a chance de acertar em até três tentativas (na 1.ª, na 2.ª ou na 3.ª), e não apenas na terceira.",
-    "B": "B soma etapas que precisam acontecer juntas (errar e errar e acertar), que se multiplicam; a soma passa de 1, pois 24/25 + 23/24 já é maior que 1.",
-    "C": "C multiplica três acertos: 1/25 × 1/24 × 1/23 seria acertar nas três tentativas, mas as duas primeiras têm de ser erros (24/25 e 23/24).",
+    "A": "Somar 1/25 três vezes dá 3/25, a chance de acertar em até três tentativas (na 1.ª, na 2.ª ou na 3.ª), e não apenas na terceira.",
+    "B": "Somar 24/25 + 23/24 + 1/23 junta etapas que precisam acontecer juntas (errar e errar e acertar), e etapas em sequência se multiplicam; a soma até passa de 1, pois 24/25 + 23/24 já é maior que 1.",
+    "C": "1/25 × 1/24 × 1/23 seria acertar nas três tentativas, mas as duas primeiras têm de ser erros (24/25 e 23/24).",
     "D": "Quem marca D desconta o padrão descartado só no numerador (24 e depois 23 errados) e mantém 25 embaixo. O descarte também reduz o total: restam 24 e depois 23 candidatos. O certo é 24/25 × 23/24 × 1/23."
    },
    "armadilha": "\"Apenas na terceira\" exige errar as duas primeiras: os fatores de erro entram no produto, e o descarte faz o denominador cair de 25 para 24 e 23.",
@@ -1163,19 +1149,19 @@
   ],
   "quadro": [
    {
-    "linha": "1.ª: errar = 24/25",
+    "linha": "26 − 1 = 25",
+    "nota": "padrões possíveis"
+   },
+   {
+    "linha": "P(errar a 1.ª) = 24/25 | 25 − 1 = 24",
     "nota": "24 errados entre 25"
    },
    {
-    "linha": "2.ª: errar = 23/24",
+    "linha": "P(errar a 2.ª) = 23/24 | 24 − 1 = 23",
     "nota": "um padrão já descartado"
    },
    {
-    "linha": "3.ª: acertar = 1/23",
-    "nota": "1 certo entre os 23 restantes"
-   },
-   {
-    "linha": "24/25 × 23/24 × 1/23 = 1/25",
+    "linha": "P(acertar a 3.ª) = 1/23 | 24/25 × 23/24 × 1/23 → 1/25",
     "nota": "eventos em sequência se multiplicam"
    }
   ],
@@ -1189,6 +1175,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

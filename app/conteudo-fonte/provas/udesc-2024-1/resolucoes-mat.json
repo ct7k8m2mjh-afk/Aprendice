@@ -154,25 +154,19 @@
     {
      "faz": "Localize o que falta",
      "conta": "JF3 _ _ _: três dígitos",
-     "porque": "O 3 já é um dos quatro números distintos.",
+     "porque": "A senha tem 2 letras e 4 números distintos (todos diferentes entre si). O 3 legível já é o 1º número, então faltam 3 dígitos, diferentes de 3 e diferentes entre si.",
      "tipo": "localizar"
     },
     {
-     "faz": "Conte as opções",
-     "conta": "1º borrado: 9 · 2º: 8 · 3º: 7",
-     "porque": "Dos 10 algarismos, sai o 3 e saem os já usados.",
+     "faz": "Conte as opções de cada dígito borrado",
+     "conta": "1º borrado: 9 | 2º: 8 | 3º: 7",
+     "porque": "Há 10 algarismos (0 a 9). No 1º borrado só o 3 está proibido: 9 opções. No 2º, saem o 3 e o algarismo do 1º: 8. No 3º, saem o 3 e os dois já usados: 7.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique",
      "conta": "9 × 8 × 7 = 504",
-     "porque": "Princípio multiplicativo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "504",
-     "porque": "É a alternativa C.",
+     "porque": "Cada escolha de um dígito combina com todas as dos outros (princípio multiplicativo): no máximo 504 tentativas, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -182,9 +176,9 @@
     "A": "1 000 é 10 × 10 × 10: permite repetir algarismos e usar o 3. Os quatro números são distintos.",
     "B": "6! = 720 é 10 × 9 × 8: dígitos distintos entre si, mas ainda permite o 3, que já foi usado.",
     "D": "729 é 9 × 9 × 9: tira o 3, mas permite repetir os outros algarismos.",
-    "E": "3 · 6! = 2 160 é mais que as 1 000 combinações de três dígitos quaisquer."
+    "E": "3 × 6! = 2 160 é mais que as 10 × 10 × 10 = 1 000 sequências de três dígitos quaisquer, então não pode ser a resposta."
    },
-   "armadilha": "Esquecer que o 3 legível também conta como um dos quatro números distintos.",
+   "armadilha": "Esquecer que o 3 legível já é um dos quatro números distintos e contar 10 × 9 × 8 = 720 = 6!, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "o número máximo de tentativas",
@@ -200,7 +194,7 @@
   ],
   "quadro": [
    {
-    "linha": "JF3 _ _ _",
+    "linha": "JF3 _ _ _: três dígitos",
     "nota": "faltam três dígitos"
    },
    {
@@ -223,7 +217,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P2d6ed775": {
   "n": "2",
@@ -375,14 +372,14 @@
    "passos": [
     {
      "faz": "Ache a razão",
-     "conta": "q² = 597/5.373 = 1/9 → q = 1/3",
-     "porque": "Duas multiplicações pela razão separam a₂ de a₄; como as parcelas são positivas, q é positivo.",
+     "conta": "a₄ = a₂ × q² → 597 = 5.373 × q² → q² = 597/5.373 → q² = 1/9 → q = 1/3",
+     "porque": "Numa PG cada parcela é a anterior vezes a razão q; de a₂ para a₄ são duas multiplicações, por isso q². Como as parcelas são positivas, q é a raiz positiva de 1/9.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a primeira e a terceira",
-     "conta": "5.373 × 3 = 16.119 · 5.373/3 = 1.791",
-     "porque": "Dividindo ou multiplicando pela razão.",
+     "conta": "a₁ = 5.373 × 3 = 16.119 | a₃ = 5.373 × 1/3 = 1.791",
+     "porque": "Voltar de a₂ para a₁ é dividir pela razão 1/3, isto é, multiplicar por 3; ir de a₂ para a₃ é multiplicar por 1/3.",
      "tipo": "calcular"
     },
     {
@@ -399,8 +396,8 @@
     },
     {
      "faz": "Conclua",
-     "conta": "R$ 74.320,00",
-     "porque": "É a alternativa D.",
+     "conta": "",
+     "porque": "A entrada foi de R$ 74.320,00: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -412,7 +409,7 @@
     "C": "74.917 sai de esquecer a quarta parcela: 98.200 − (16.119 + 5.373 + 1.791) = 74.917.",
     "E": "71.121 não confere: as parcelas somariam 27.079, e elas somam 23.880."
    },
-   "armadilha": "Somar só três parcelas, ou tomar a razão como 1/9: de a₂ para a₄ há dois passos.",
+   "armadilha": "Esquecer a quarta parcela e somar só três: 98.200 − (16.119 + 5.373 + 1.791) = 74.917, alternativa C. São quatro parcelas, e a entrada é 74.320.",
    "alerta": "",
    "essencial": {
     "pede": "o valor da entrada",
@@ -428,19 +425,15 @@
   ],
   "quadro": [
    {
-    "linha": "q² = 597/5.373 = 1/9",
-    "nota": ""
-   },
-   {
     "linha": "q = 1/3",
-    "nota": ""
+    "nota": "de a₂ para a₄ são duas multiplicações"
    },
    {
-    "linha": "5.373 × 3 = 16.119",
+    "linha": "a₁ = 5.373 × 3 = 16.119",
     "nota": "primeira parcela"
    },
    {
-    "linha": "5.373/3 = 1.791",
+    "linha": "a₃ = 5.373 × 1/3 = 1.791",
     "nota": "terceira parcela"
    },
    {
@@ -467,7 +460,10 @@
    ],
    "data": "2026-11-11",
    "lote": "mat-0009"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P63abd3a8": {
   "n": "3",
@@ -734,33 +730,32 @@
    "pista": "Escreva os dois lados como potências de 3.",
    "passos": [
     {
-     "faz": "Iguale as bases",
-     "conta": "(3³)^(x² − x) > (3²)^(x − 1) → 3^(3x² − 3x) > 3^(2x − 2)",
-     "porque": "Potência de potência: multiplicam-se os expoentes.",
+     "faz": "Escreva tudo na base 3",
+     "conta": "27^(x² − x) > 9^(x − 1) → (3³)^(x² − x) > (3²)^(x − 1) → 3^(3x² − 3x) > 3^(2x − 2)",
+     "porque": "27 = 3 × 3 × 3 = 3³ e 9 = 3 × 3 = 3². Potência de potência multiplica os expoentes, (a^m)^n = a^(m × n): 3 × (x² − x) e 2 × (x − 1).",
      "tipo": "calcular"
     },
     {
      "faz": "Compare os expoentes",
      "conta": "3x² − 3x > 2x − 2 → 3x² − 5x + 2 > 0",
-     "porque": "A base 3 é maior que 1: o sinal da desigualdade se mantém.",
+     "porque": "Com a mesma base 3, maior que 1, a potência maior tem o expoente maior: o sinal > se mantém. Passe 2x − 2 para a esquerda trocando os sinais (−2x e +2): −3x − 2x = −5x.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache as raízes",
-     "conta": "Δ = 25 − 24 = 1 → x = (5 ± 1)/6 → x = 1 ou x = 2/3",
-     "porque": "Bhaskara.",
+     "conta": "Δ = (−5)² − 4 × 3 × 2 = 25 − 24 = 1 | x = (5 + 1)/6 = 1 | x = (5 − 1)/6 = 4/6 = 2/3",
+     "porque": "As raízes (valores que zeram 3x² − 5x + 2) saem da fórmula de Bhaskara para ax² + bx + c: Δ = b² − 4ac e x = (−b ± √Δ)/(2a). Aqui a = 3, b = −5, c = 2; √1 = 1 e 2 × 3 = 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Estude o sinal",
-     "conta": "parábola aberta para cima: positiva fora das raízes → x < 2/3 ou x > 1",
-     "porque": "Entre as raízes a expressão é negativa.",
+     "conta": "x < 2/3 ou x > 1",
+     "porque": "O x² tem o número 3, positivo: o gráfico de 3x² − 5x + 2 é uma parábola (curva em U) aberta para cima, negativa entre as raízes 2/3 e 1 e positiva fora delas. A inequação pede maior que zero: fora das raízes.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "S = {x ∈ ℝ / x < 2/3 ou x > 1} → alternativa A",
-     "porque": "É o conjunto da alternativa A.",
+     "porque": "S = {x ∈ ℝ / x < 2/3 ou x > 1}, o conjunto da alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -768,11 +763,11 @@
    "checagem": "Teste: x = 0 (fora das raízes) dá 27⁰ = 1 > 9^(−1) = 1/9, verdadeiro. x = 0,8 (entre as raízes) dá expoentes 3 × (−0,16) = −0,48 e 2 × (−0,2) = −0,4, e −0,48 não é maior que −0,4: falso.",
    "erradas": {
     "B": "É o intervalo entre as raízes, onde 3x² − 5x + 2 é negativo; a inequação pede positivo.",
-    "C": "x > 2/3 inclui valores entre 2/3 e 1, que não servem (x = 0,8, por exemplo), e exclui x < 2/3, que serve.",
-    "D": "Usa as raízes −1/3 e 2, que não são as de 3x² − 5x + 2; as raízes são 2/3 e 1.",
-    "E": "Usa as raízes −1/3 e 2, que não são as da inequação, e ainda o intervalo entre elas."
+    "C": "x > 2/3 parte da menor raiz e segue para a direita, como se a expressão fosse positiva depois de 2/3. Mas entre 2/3 e 1 ela é negativa (x = 0,8 dá 3 × 0,8² − 5 × 0,8 + 2 = −0,08), e para x < 2/3 ela é positiva e ficou de fora.",
+    "D": "−1/3 e 2 saem de errar o sinal do 2 ao passar 2x − 2 para a esquerda: 3x² − 5x − 2 > 0, com raízes (5 ± 7)/6, ou seja, 2 e −1/3; fora delas, x < −1/3 ou x > 2. O certo é +2: raízes 2/3 e 1.",
+    "E": "−1/3 < x < 2 junta dois enganos: o sinal do 2 trocado (3x² − 5x − 2, com raízes −1/3 e 2) e o intervalo entre as raízes, onde a expressão é negativa. O certo é 3x² − 5x + 2 > 0: fora das raízes 2/3 e 1."
    },
-   "armadilha": "Escolher o intervalo entre as raízes: com a > 0 e sinal de maior, a solução fica fora delas.",
+   "armadilha": "Pegar o intervalo entre as raízes, 2/3 < x < 1, a alternativa B: ali 3x² − 5x + 2 é negativo, e a inequação pede maior que zero, fora das raízes.",
    "alerta": "",
    "essencial": {
     "pede": "O conjunto solução da inequação.",
@@ -787,6 +782,10 @@
    }
   ],
   "quadro": [
+   {
+    "linha": "27^(x² − x) > 9^(x − 1)",
+    "nota": "inequação dada"
+   },
    {
     "linha": "(3³)^(x² − x) > (3²)^(x − 1)",
     "nota": "escreve na base 3"
@@ -804,16 +803,16 @@
     "nota": "passa tudo para um lado"
    },
    {
-    "linha": "Δ = 25 − 24 = 1",
-    "nota": "discriminante"
+    "linha": "Δ = (−5)² − 4 × 3 × 2 = 25 − 24 = 1",
+    "nota": "Δ = b² − 4ac"
    },
    {
-    "linha": "x = (5 ± 1)/6",
-    "nota": "Bhaskara"
+    "linha": "x = (5 + 1)/6 = 1",
+    "nota": "raiz"
    },
    {
-    "linha": "x = 1 ou x = 2/3",
-    "nota": "raízes"
+    "linha": "x = (5 − 1)/6 = 4/6 = 2/3",
+    "nota": "raiz"
    },
    {
     "linha": "x < 2/3 ou x > 1",
@@ -830,7 +829,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P98ef6bec": {
   "n": "4",
@@ -865,25 +867,25 @@
     {
      "faz": "Calcule a área do triângulo",
      "conta": "(12 × 9)/2 = 54 cm²",
-     "porque": "Base 12 cm e altura 9 cm.",
+     "porque": "Área do triângulo = base × altura/2; a figura dá base 12 cm e altura 9 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida entre os círculos",
-     "conta": "A + 2A = 54 → A = 18 cm²",
-     "porque": "O menor tem um terço do total.",
+     "conta": "A + 2A = 54 → 3A = 54 → A = 18 cm²",
+     "porque": "Se o menor tem área A, o outro tem o dobro, 2A (a área de um é metade da do outro); juntos têm a área do triângulo, 54 cm².",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o quadrado do raio",
      "conta": "π × r² = 18 → r² = 18/π",
-     "porque": "A pergunta é o quadrado do raio.",
+     "porque": "A área do círculo é π × raio²: iguale à área do menor, 18 cm², e divida por π. A pergunta é o quadrado do raio, então não tire a raiz.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "18/π → alternativa A",
-     "porque": "Quadrado do raio do círculo menor.",
+     "conta": "",
+     "porque": "O quadrado do raio do círculo menor é 18/π, a alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -893,9 +895,9 @@
     "B": "36/π é o quadrado do raio do círculo maior (área 36 cm²), não do menor.",
     "C": "54/π é a área do triângulo inteiro dividida por π, como se houvesse um círculo só.",
     "D": "6/√π é o raio do círculo maior (√(36/π)), não o quadrado do raio do menor.",
-    "E": "Quem marca E calcula o raio e tira a raiz só do 18: √18 = 3√2, deixando o π sem raiz. Mas a pergunta pede o quadrado do raio, r² = 18/π, sem raiz nenhuma."
+    "E": "3√2/π sai de calcular o raio e tirar a raiz só do 18: √18 = 3√2, deixando o π sem raiz. Mas a pergunta pede o quadrado do raio, r² = 18/π, sem raiz nenhuma."
    },
-   "armadilha": "Responder o raio em vez do quadrado do raio, ou o valor do círculo maior.",
+   "armadilha": "Achar o quadrado do raio do círculo maior (área 2/3 de 54 = 36 cm², r² = 36/π) leva à alternativa B. A pergunta é sobre o círculo de menor área: 18/π.",
    "alerta": "",
    "essencial": {
     "pede": "O quadrado do raio do círculo de menor área.",
@@ -945,7 +947,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0021"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P05ee8563": {
   "n": "14",
@@ -976,54 +981,53 @@
     {
      "faz": "Some os lados horizontais",
      "conta": "1 + 1 + 1 = 3",
-     "porque": "De (1, 3) a (2, 3), de (3, 2) a (4, 2) e de (4, 1) a (3, 1).",
+     "porque": "Ponha a malha em coordenadas, com D = (0, 0), C = (6, 0) e A = (0, 4). Os vértices da região cinza, em volta, são (0, 2), (1, 3), (2, 3), (3, 2), (4, 2), (6, 4), (5, 2), (6, 0), (4, 1), (3, 1) e (1, 0). Os lados horizontais vão de (1, 3) a (2, 3), de (3, 2) a (4, 2) e de (3, 1) a (4, 1): cada um mede 1 quadradinho.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as diagonais",
      "conta": "√2 + √2 + 2√2 = 4√2",
-     "porque": "De (0, 2) a (1, 3), de (2, 3) a (3, 2) e de (4, 2) a (6, 4).",
+     "porque": "A diagonal de um quadradinho de lado 1 é a hipotenusa (lado oposto ao ângulo reto) de catetos 1 e 1; por Pitágoras, √(1² + 1²) = √2. São os lados de (0, 2) a (1, 3) e de (2, 3) a (3, 2), com uma diagonal cada, e o de (4, 2) a (6, 4), com duas.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os lados 'um por dois'",
-     "conta": "5 × √5",
-     "porque": "De (6, 4) a (5, 2), de (5, 2) a (6, 0), de (6, 0) a (4, 1), de (3, 1) a (1, 0) e de (1, 0) a (0, 2).",
+     "conta": "√(1² + 2²) = √5 | 5 × √5 = 5√5 | P = 3 + 4√2 + 5√5 cm",
+     "porque": "Cada um anda 1 quadradinho numa direção e 2 na outra: é a hipotenusa de catetos 1 e 2, √(1² + 2²) = √5 (Pitágoras). São cinco: de (6, 4) a (5, 2), de (5, 2) a (6, 0), de (6, 0) a (4, 1), de (3, 1) a (1, 0) e de (1, 0) a (0, 2). O perímetro P é a soma de todos os lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área por partes",
-     "conta": "trapézio de cima à esquerda: (3 + 1) × 1/2 = 2 | parte de baixo à esquerda: 8 − 1 − 2 = 5 | triângulo de cima à direita: (1 × 2)/2 = 1 | parte de baixo à direita: 1 + 1 = 2 → total 10",
-     "porque": "Cortes em y = 2 e em x = 4. Embaixo à esquerda: retângulo 4 × 2 = 8 menos um triângulo de área 1 e um trapézio de área 2 que ficam fora. Embaixo à direita: dois triângulos de área 1.",
+     "conta": "((3 + 1) × 1)/2 = 2 | 4 × 2 − 1 − 2 = 5 | (1 × 2)/2 = 1 | (1 × 2)/2 + (1 × 2)/2 = 2 | 2 + 5 + 1 + 2 = 10 cm²",
+     "porque": "Corte a figura pela reta y = 2 e pela reta x = 4. Em cima à esquerda: trapézio de bases 3 e 1 e altura 1; área do trapézio = ((base maior + base menor) × altura)/2. Embaixo à esquerda: o retângulo 4 × 2 menos o triângulo do canto D, de catetos 1 e 2 (área 1), e menos o trapézio de bases 3 e 1 e altura 1 que fica sob (1, 0), (3, 1), (4, 1) (área 2). Em cima à direita: triângulo de base 1 e altura 2; área do triângulo = (base × altura)/2. Embaixo à direita: dois triângulos de base 1 e altura 2, separados pela diagonal de (4, 2) a (6, 0).",
      "tipo": "calcular"
     },
     {
-     "faz": "Conclua",
-     "conta": "10 cm² e 3 + 4√2 + 5√5 cm → alternativa A",
-     "porque": "Área e perímetro.",
+     "faz": "Marque área e perímetro, nessa ordem",
+     "porque": "Área de 10 cm² e perímetro de 3 + 4√2 + 5√5 cm: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 10 cm² e 3 + 4√2 + 5√5 cm.",
-   "checagem": "Por outro caminho, a fórmula dos vértices (somar x·y do vértice seguinte menos y·x do vértice seguinte, ao longo dos 11 vértices na ordem, e dividir por 2): a soma dá 20 em módulo, e 20/2 = 10 cm². Confere com a soma das partes.",
+   "checagem": "Por outro caminho, a fórmula dos vértices: para cada vértice (x, y) e o seguinte (x', y'), some x × y' − x' × y ao longo dos 11 vértices na ordem; a soma dá 20 em módulo, e 20/2 = 10 cm². Confere com a soma das partes.",
    "erradas": {
-    "B": "8,5 cm² e 5√3 não conferem: a área é 10 cm², e os lados inclinados 'um por dois' medem √5, não √3.",
+    "B": "5√3 sai de calcular a hipotenusa de catetos 1 e 2 como √(1 + 2) = √3, sem elevar o 2 ao quadrado; o certo é √(1² + 2²) = √5. E 8,5 cm² não confere: as partes somam 2 + 5 + 1 + 2 = 10 cm².",
     "C": "11,5 cm² e 2√2 não conferem: a área é 10 cm², e as diagonais somam 4√2.",
     "D": "11 cm², 2√2 e 5√3 não conferem: a área é 10 cm², as diagonais somam 4√2 e os lados 'um por dois' medem √5.",
     "E": "9,5 cm², 4 e 3√5 não conferem: a área é 10 cm², os lados horizontais somam 3 e há cinco lados de medida √5."
    },
-   "armadilha": "Tratar os lados 'um por dois' como diagonais de quadradinho: eles medem √5, não √2.",
+   "armadilha": "Calcular os lados 'um por dois' como √(1 + 2) = √3, sem elevar o 2 ao quadrado, leva ao 5√3 da alternativa B. O certo é √(1² + 2²) = √5.",
    "alerta": "",
    "essencial": {
     "pede": "A área e o perímetro da região cinza.",
-    "chave": "Área 10 cm²; perímetro 3 + 4√2 + 5√5 cm.",
+    "chave": "Área 10 cm² e perímetro 3 + 4√2 + 5√5 cm.",
     "cuidado": "Catetos 1 e 2 dão hipotenusa √5."
    }
   },
   "caminhos": [
    {
     "nome": "teorema de Pick",
-    "ideia": "Conte os pontos da malha: 12 sobre o contorno e 5 dentro da região. A área é 5 + 12/2 − 1 = 10 cm²; o perímetro sai da soma dos lados, 3 + 4√2 + 5√5 cm."
+    "ideia": "Conte os pontos da malha: 12 sobre o contorno e 5 dentro da região. A área é 5 + 12/2 − 1 = 10 cm². O perímetro sai da soma dos lados, 3 + 4√2 + 5√5 cm."
    }
   ],
   "quadro": [
@@ -1033,7 +1037,7 @@
    },
    {
     "linha": "√2 + √2 + 2√2 = 4√2",
-    "nota": "lados diagonais"
+    "nota": "diagonais de quadradinho"
    },
    {
     "linha": "5 × √5 = 5√5",
@@ -1044,24 +1048,24 @@
     "nota": "perímetro"
    },
    {
-    "linha": "(3 + 1) × 1/2 = 2",
+    "linha": "((3 + 1) × 1)/2 = 2",
     "nota": "trapézio de cima à esquerda"
    },
    {
-    "linha": "8 − 1 − 2 = 5",
-    "nota": "baixo à esquerda"
+    "linha": "4 × 2 − 1 − 2 = 5",
+    "nota": "embaixo à esquerda"
    },
    {
     "linha": "(1 × 2)/2 = 1",
     "nota": "triângulo de cima à direita"
    },
    {
-    "linha": "1 + 1 = 2",
-    "nota": "baixo à direita"
+    "linha": "(1 × 2)/2 + (1 × 2)/2 = 2",
+    "nota": "embaixo à direita"
    },
    {
     "linha": "2 + 5 + 1 + 2 = 10 cm²",
-    "nota": "soma as partes"
+    "nota": "área"
    }
   ],
   "visual": null,
@@ -1074,7 +1078,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0022"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P51364792": {
   "n": "8",
@@ -1193,58 +1200,68 @@
    "pista": "Quanto vale det A?",
    "passos": [
     {
-     "faz": "Inversa",
-     "conta": "det A = 0 + 2 = 2 → A⁻¹ = (1/2)[[0, −2], [1, 1]] → 2A⁻¹ = [[0, −2], [1, 1]]",
-     "porque": "Fórmula 2 × 2.",
+     "faz": "Calcule det A e a inversa",
+     "conta": "det A = 1 × 0 − 2 × (−1) = 2 | 2A⁻¹ = 2 × (1/2) × [[0, −2], [1, 1]] → 2A⁻¹ = [[0, −2], [1, 1]]",
+     "porque": "Do enunciado, A = [[1, 2], [−1, 0]]. Determinante de uma 2 × 2: produto da diagonal principal menos o da secundária. A inversa A⁻¹ (a matriz que, multiplicada por A, dá a identidade I) de uma 2 × 2: troque de lugar os dois elementos da diagonal principal, troque o sinal dos outros dois e divida tudo pelo determinante.",
      "tipo": "calcular"
     },
     {
-     "faz": "A + 2A⁻¹",
-     "conta": "[[1, 2], [−1, 0]] + [[0, −2], [1, 1]] = [[1, 0], [0, 1]] = I",
-     "porque": "Some.",
+     "faz": "Some A com 2A⁻¹",
+     "conta": "[[1, 2], [−1, 0]] + [[0, −2], [1, 1]] = [[1, 0], [0, 1]]",
+     "porque": "Somando elemento a elemento, A + 2A⁻¹ dá a identidade I: 1 na diagonal e 0 fora.",
      "tipo": "calcular"
     },
     {
-     "faz": "B e det",
-     "conta": "B = I − D = [[−2, 4], [−1, −1]] → det B = 2 + 4 = 6 → alternativa B",
-     "porque": "Diagonal menos diagonal.",
+     "faz": "Isole B",
+     "conta": "A + 2A⁻¹ − B = D → B = A + 2A⁻¹ − D → B = I − D → B = [[1 − 3, 0 + 4], [0 − 1, 1 − 2]] → B = [[−2, 4], [−1, −1]]",
+     "porque": "B passa para o outro lado somando e D passa subtraindo. Do enunciado, D = [[3, −4], [1, 2]]; I − D subtrai elemento a elemento.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule o determinante de B",
+     "conta": "det B = (−2) × (−1) − 4 × (−1) = 2 + 4 = 6",
+     "porque": "De novo, diagonal principal menos secundária: det B = 6, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 6",
    "checagem": "Confira a igualdade dada: A + 2A⁻¹ − B = I − [[−2, 4], [−1, −1]] = [[3, −4], [1, 2]] = D.",
    "erradas": {
-    "A": "−6 troca o sinal: det B = (−2)(−1) − 4(−1) = 2 + 4 = 6.",
-    "C": "3 não confere: det B = 6.",
-    "D": "−3 não confere: det B = 6.",
-    "E": "−1/2 não confere: det B = 6."
+    "A": "Sai de fazer o determinante na ordem trocada, diagonal secundária menos principal: 4 × (−1) − (−2) × (−1) = −4 − 2 = −6. O certo é principal menos secundária: (−2) × (−1) − 4 × (−1) = 2 + 4 = 6.",
+    "C": "Sai de esquecer o A na soma e fazer B = 2A⁻¹ − D = [[−3, 2], [0, −1]], com det = 3 − 0 = 3. A conta pede A + 2A⁻¹ − D, que dá B = [[−2, 4], [−1, −1]] e det B = 6.",
+    "D": "−3 não confere: B = [[−2, 4], [−1, −1]] e det B = (−2) × (−1) − 4 × (−1) = 6.",
+    "E": "−1/2 não confere: B = [[−2, 4], [−1, −1]] e det B = (−2) × (−1) − 4 × (−1) = 6."
    },
-   "armadilha": "Esquecer o fator 2 de 2A⁻¹ ou errar a inversa (trocar a diagonal sem inverter o sinal dos outros dois).",
+   "armadilha": "Fazer o determinante como diagonal secundária menos principal: 4 × (−1) − (−2) × (−1) = −6, alternativa A. O certo é (−2) × (−1) − 4 × (−1) = 6.",
    "alerta": "",
    "essencial": {
     "pede": "O determinante de B.",
-    "chave": "A + 2A⁻¹ = I; B = I − D; det B = 6.",
+    "chave": "A + 2A⁻¹ = I, então B = I − D e det B = 6.",
     "cuidado": "Inversa 2 × 2."
    }
   },
   "caminhos": [
    {
     "nome": "inversa sem fórmula",
-    "ideia": "A·[[p, q], [r, s]] = I dá −p = 0, p + 2r = 1, −q = 1, q + 2s = 0 → A⁻¹ = [[0, −1], [1/2, 1/2]]; então 2A⁻¹ = [[0, −2], [1, 1]] e A + 2A⁻¹ = I."
+    "ideia": "A × [[p, q], [r, s]] = I dá −p = 0, p + 2r = 1, −q = 1, q + 2s = 0 → A⁻¹ = [[0, −1], [1/2, 1/2]]. Então 2A⁻¹ = [[0, −2], [1, 1]] e A + 2A⁻¹ = I."
    }
   ],
   "quadro": [
    {
-    "linha": "det A = 0 + 2 = 2 → A⁻¹ = (1/2)[[0, −2], [1, 1]] → 2A⁻¹ = [[0, −2], [1, 1]]",
-    "nota": "Inversa"
+    "linha": "det A = 1 × 0 − 2 × (−1) = 2 | 2A⁻¹ = 2 × (1/2) × [[0, −2], [1, 1]] → 2A⁻¹ = [[0, −2], [1, 1]]",
+    "nota": "inversa de A"
    },
    {
-    "linha": "[[1, 2], [−1, 0]] + [[0, −2], [1, 1]] = [[1, 0], [0, 1]] = I",
-    "nota": "A + 2A⁻¹"
+    "linha": "[[1, 2], [−1, 0]] + [[0, −2], [1, 1]] = [[1, 0], [0, 1]]",
+    "nota": "A + 2A⁻¹ = I"
    },
    {
-    "linha": "B = I − D = [[−2, 4], [−1, −1]] → det B = 2 + 4 = 6",
-    "nota": "B e det"
+    "linha": "A + 2A⁻¹ − B = D → B = A + 2A⁻¹ − D → B = I − D → B = [[1 − 3, 0 + 4], [0 − 1, 1 − 2]] → B = [[−2, 4], [−1, −1]]",
+    "nota": "isolar B"
+   },
+   {
+    "linha": "det B = (−2) × (−1) − 4 × (−1) = 2 + 4 = 6",
+    "nota": "det B"
    }
   ],
   "visual": null,
@@ -1257,7 +1274,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0041"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pcc60c7b7": {
   "n": "13",
@@ -1286,66 +1306,66 @@
      ]
     ]
    },
-   "pista": "Escreva o cosseno de cada ângulo como aresta ÷ diagonal; antes de somar, calcule a diagonal.",
+   "pista": "Escreva o cosseno de cada ângulo como aresta/diagonal; antes de somar, calcule a diagonal.",
    "passos": [
     {
      "faz": "Calcule a diagonal",
      "conta": "AG² = 3² + 2² + 2² = 9 + 4 + 4 = 17 → AG = √17",
-     "porque": "AB = 3, AD = 2 e AE = 2 são as três arestas que saem de A; a diagonal é a raiz da soma dos quadrados.",
+     "porque": "AB = 3, AD = 2 e AE = 2 são as três arestas que saem de A. Pelo teorema de Pitágoras na base, a diagonal da base mede √(3² + 2²); de novo por Pitágoras, com a aresta vertical de 2, AG² = 3² + 2² + 2².",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva os cossenos",
-     "conta": "cos x = 3/√17 ; cos y = 2/√17 ; cos z = 2/√17",
-     "porque": "No triângulo retângulo formado por AG e cada aresta, a aresta é o cateto adjacente ao ângulo e AG é a hipotenusa.",
+     "conta": "cos x = 3/√17 | cos y = 2/√17 | cos z = 2/√17",
+     "porque": "AG e cada aresta formam um triângulo retângulo, com o ângulo reto na outra ponta da aresta (em B, D ou E). No triângulo retângulo, cosseno = cateto adjacente/hipotenusa: a aresta é o cateto junto ao ângulo e AG é a hipotenusa.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os quadrados",
      "conta": "9/17 + 4/17 + 4/17 = 17/17 = 1",
-     "porque": "Os quadrados dos numeradores somam 9 + 4 + 4 = 17, o mesmo valor de AG²: a fração vira 1.",
+     "porque": "cos²(x) quer dizer (cos x)²: (3/√17)² = 9/17. Os quadrados dos numeradores somam 9 + 4 + 4 = 17, o mesmo valor de AG²: a fração vira 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "cos²(x) + cos²(y) + cos²(z) = 1 → alternativa B",
-     "porque": "A soma é 1.",
+     "conta": "",
+     "porque": "A soma é 1, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1",
-   "checagem": "Teste num cubo de aresta 1: a diagonal é √3, cada cosseno é 1/√3 e a soma dos quadrados é 3 · 1/3 = 1. A soma não depende das medidas.",
+   "checagem": "Teste num cubo de aresta 1: a diagonal é √3, cada cosseno é 1/√3 e a soma dos quadrados é 3 × 1/3 = 1. A soma não depende das medidas.",
    "erradas": {
-    "A": "Quem marca A põe no numerador o cateto oposto, não a aresta (para x, BG = √8), e soma os sen²: 8/17 + 13/17 + 13/17 = 2. O cosseno usa a aresta: 3/√17.",
-    "C": "3 não confere: os três cos² valem 9/17, 4/17 e 4/17, cada um menor que 1; a soma 3 exigiria os três ângulos iguais a zero.",
-    "D": "3π² não confere: a soma é de cossenos ao quadrado, números entre 0 e 1 cada; o total fica no máximo 3, e 3π² ≈ 29,6.",
-    "E": "π²/3 não confere: π²/3 ≈ 3,29, mais que 3, impossível para uma soma de três cos²."
+    "A": "2 sai de pôr no numerador o cateto oposto, e não a aresta (para x, BG = √8): isso soma os senos ao quadrado, 8/17 + 13/17 + 13/17 = 2. O cosseno usa a aresta: 3/√17.",
+    "C": "3 sai de trocar cada cos² por sen² + cos² = 1 e somar 1 + 1 + 1 = 3. A expressão só tem os cos², sem os sen²: 9/17 + 4/17 + 4/17 = 1.",
+    "D": "3π² ≈ 29,6, e cada cos² está entre 0 e 1, então a soma de três deles fica entre 0 e 3. A conta dá 9/17 + 4/17 + 4/17 = 1.",
+    "E": "π²/3 ≈ 3,29, mais que 3, e três cos², cada um entre 0 e 1, não passam de 3. A conta dá 9/17 + 4/17 + 4/17 = 1."
    },
-   "armadilha": "Os cossenos usam a diagonal como hipotenusa; com d² = a² + b² + c², a soma dos cos² é sempre 1.",
+   "armadilha": "A pegadinha é usar no numerador o lado oposto ao ângulo em vez da aresta: isso soma os senos ao quadrado, 8/17 + 13/17 + 13/17 = 2, alternativa A. O cosseno usa a aresta que sai de A: cos x = 3/√17.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de cos²(x) + cos²(y) + cos²(z) para os ângulos da diagonal AG com as arestas AB, AD e AE.",
-    "chave": "Cada cosseno é aresta ÷ diagonal; a soma dos quadrados é (9 + 4 + 4)/17 = 1.",
+    "chave": "Cada cosseno é aresta/diagonal; a soma dos quadrados é (9 + 4 + 4)/17 = 1.",
     "cuidado": "Calcule a diagonal com as três arestas (√17), não só com duas."
    }
   },
   "caminhos": [
    {
     "nome": "caso particular",
-    "ideia": "num cubo de aresta 1, cada cosseno é 1/√3 e 3 · 1/3 = 1; a identidade vale para qualquer paralelepípedo reto"
+    "ideia": "num cubo de aresta 1, cada cosseno é 1/√3 e 3 × 1/3 = 1; a identidade vale para qualquer paralelepípedo reto"
    }
   ],
   "quadro": [
    {
-    "linha": "AG² = 9 + 4 + 4 = 17",
+    "linha": "AG² = 3² + 2² + 2² = 9 + 4 + 4 = 17 → AG = √17",
     "nota": "diagonal ao quadrado"
    },
    {
-    "linha": "cos x = 3/√17 ; cos y = cos z = 2/√17",
-    "nota": "aresta ÷ diagonal"
+    "linha": "cos x = 3/√17 | cos y = 2/√17 | cos z = 2/√17",
+    "nota": "aresta sobre diagonal"
    },
    {
-    "linha": "9/17 + 4/17 + 4/17 = 1",
+    "linha": "9/17 + 4/17 + 4/17 = 17/17 = 1",
     "nota": "somar os quadrados"
    }
   ],
@@ -1359,7 +1379,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1aee808c": {
   "n": "11",
@@ -1528,8 +1551,8 @@
    "passos": [
     {
      "faz": "Calcule o determinante",
-     "conta": "det(A) = 2x·x − y·(−3y) → det(A) = 2x² + 3y²",
-     "porque": "Diagonal principal menos secundária. O produto y·(−3y) é −3y², e o menos da fórmula o torna +3y².",
+     "conta": "det(A) = 2x × x − y × (−3y) → det(A) = 2x² + 3y²",
+     "porque": "Determinante de matriz 2 por 2: produto da diagonal principal menos o da secundária. O produto y × (−3y) é −3y², e o menos da fórmula o torna +3y².",
      "tipo": "calcular"
     },
     {
@@ -1541,13 +1564,13 @@
     {
      "faz": "Ache c pela relação da elipse",
      "conta": "a² = 3 | b² = 2 → c² = 3 − 2 = 1 → c = 1",
-     "porque": "Na elipse o semieixo maior vem do maior denominador, e c² = a² − b².",
+     "porque": "Na elipse x²/a² + y²/b² = 1, a é o semieixo maior (vem do maior denominador) e b, o menor; c é a distância do centro a cada foco, e c² = a² − b².",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a excentricidade",
-     "conta": "e = c/a = 1/√3 → alternativa A",
-     "porque": "A excentricidade divide c pelo semieixo maior a = √3.",
+     "conta": "e = c/a = 1/√3",
+     "porque": "Excentricidade é e = c/a, a medida do achatamento da elipse (perto de 0, quase círculo); aqui a = √3. Alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -1559,7 +1582,7 @@
     "D": "1/2 não confere: com e = 1/2, e² = 1/4, mas 1 − b²/a² = 1 − 2/3 = 1/3.",
     "E": "1/3 sai de parar em e² = c²/a² = 1/3 e esquecer a raiz quadrada."
    },
-   "armadilha": "O sinal: −y·(−3y) dá +3y²; errar aqui troca a elipse por uma hipérbole.",
+   "armadilha": "O sinal: −y × (−3y) dá +3y². Quem erra fica com 2x² − 3y² = 6, uma hipérbole, e chega a e = √5/√3, alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "A excentricidade da curva det(A) = 6.",
@@ -1575,15 +1598,15 @@
   ],
   "quadro": [
    {
-    "linha": "det(A) = 2x·x − y·(−3y) = 2x² + 3y²",
-    "nota": "determinante 2×2"
+    "linha": "det(A) = 2x × x − y × (−3y) → det(A) = 2x² + 3y²",
+    "nota": "determinante 2 por 2"
    },
    {
-    "linha": "2x² + 3y² = 6 → x²/3 + y²/2 = 1",
+    "linha": "2x² + 3y² = 6 → (2x²)/6 + (3y²)/6 = 1 → x²/3 + y²/2 = 1",
     "nota": "divide tudo por 6"
    },
    {
-    "linha": "c² = 3 − 2 = 1 → c = 1",
+    "linha": "a² = 3 | b² = 2 → c² = 3 − 2 = 1 → c = 1",
     "nota": "c² = a² − b²"
    },
    {
@@ -1601,6 +1624,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

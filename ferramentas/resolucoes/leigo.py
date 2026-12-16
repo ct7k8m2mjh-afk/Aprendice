@@ -118,7 +118,7 @@ def esconde_letras(r, e):
     random.Random('simb' + e['id']).shuffle(simb)
     mapa = dict(zip(letras, simb))
     # letra presa a traço de ligação ("C−C", "C═C") é átomo, não alternativa (SR-5, 03/12)
-    solta = re.compile(r'(?<![A-Za-zÀ-ú0-9₀-₉\[−═≡])(?<![A-Za-z0-9]\.)([A-E])(?![A-Za-zÀ-ú0-9₀-₉⁺⁻²³(\]−═≡])')
+    solta = re.compile(r'(?<![A-Za-zÀ-ú0-9₀-₉\[−═≡°=–])(?<![A-Za-z0-9]\.)([A-E])(?![A-Za-zÀ-ú0-9₀-₉⁺⁻²³(\]−═≡=–])')
     # B (boro) e C (carbono) também são símbolos de elemento: se a questão fala do elemento, a letra fica (SR-5, 03/12)
     texto = (str(e.get('texto_da_prova') or '') + json.dumps(e.get('alternativas') or {}, ensure_ascii=False)).lower()
     alts = ' '.join(str(v) for v in (e.get('alternativas') or {}).values()) if isinstance(e.get('alternativas'), dict) else ''
@@ -126,6 +126,15 @@ def esconde_letras(r, e):
             or re.search(r'(?<![A-Za-zÀ-ú0-9])' + L + r'(?![a-zà-ú0-9])', alts)}
     troca = lambda t: solta.sub(lambda m: m.group(0) if e_gene(t, m.start(), m.end()) or m.group(1) in elem
                                 else mapa.get(m.group(1), m.group(1)), t)
+    # SR-5 (14/12): "alternativa C" e listas de 3+ rótulos "B: … | C: … | D: …" são sempre alternativas, mesmo que
+    # C/B seja também símbolo de elemento na questão
+    def forte(t):
+        t = re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+(' + _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')*)',
+                   lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: mapa.get(k.group(0), k.group(0)), m.group(2)), t)
+        cab = re.compile(r'(^|\|\s*|;\s*|:\s+|\n)([A-E])(?=\s*:)')
+        if len(cab.findall(t)) + len(re.findall(r'\[◆\d\]\s*:', t)) >= 3:
+            t = cab.sub(lambda m: m.group(1) + mapa.get(m.group(2), m.group(2)), t)
+        return t
     for p in r.get('passos') or []:
         if isinstance(p, dict):
             if isinstance(p.get('faz'), str):
@@ -135,11 +144,26 @@ def esconde_letras(r, e):
                 p['conta'] = troca(c)
             for k in ('conta', 'porque'):
                 if isinstance(p.get(k), str):
-                    p[k] = troca_rotulos(p[k], troca, rotulo_no_texto(e))
+                    p[k] = troca_rotulos(forte(p[k]), troca, rotulo_no_texto(e))
+    # o quadro também entrega a letra ("certa: A", linha só com a letra) (SR-5, 14/12)
+    def no_quadro(v):
+        if isinstance(v, str):
+            if re.fullmatch(r'\s*[A-E](\s*(,|e|ou)\s*[A-E])*\s*[.]?\s*', v):
+                return troca(v)
+            return troca_rotulos(v, troca, rotulo_no_texto(e))
+        if isinstance(v, list):
+            return [no_quadro(x) for x in v]
+        if isinstance(v, dict):
+            return {k: no_quadro(x) for k, x in v.items()}
+        return v
+    if r.get('quadro'):
+        r['quadro'] = no_quadro(r['quadro'])
+    if isinstance(r.get('armadilha'), str):
+        r['armadilha'] = troca_rotulos(r['armadilha'], troca, rotulo_no_texto(e))
     return r
 
 
-_LET = r'(?<![A-Za-zÀ-ú0-9\[−═≡])(?<![A-Za-z0-9]\.)[A-E](?![A-Za-zÀ-ú0-9\]−═≡])'
+_LET = r'(?<![A-Za-zÀ-ú0-9\[−═≡°=–])(?<![A-Za-z0-9]\.)[A-E](?![A-Za-zÀ-ú0-9\]−═≡=–])'
 _LISTA = _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')+'
 
 
@@ -149,7 +173,11 @@ def rotulo_no_texto(e):
     if not re.search(r'(?<![A-Za-zÀ-ú0-9])[BCD](?![A-Za-zÀ-ú0-9])', txt):
         return set()
     # SR-2 (03/12): as letras que o enunciado usa como rótulo (paciente A, figura B...) não se escondem
-    return set(re.findall(r'(?<![A-Za-zÀ-ú0-9])([A-E])(?![A-Za-zÀ-ú0-9])', re.sub(r'(?m)^\s*[A-E][).]\s', '', txt))) or {'B'}
+    txt = re.sub(r'(?m)^\s*[A-E][).]\s', '', txt)
+    # SR-5 (14/12): "A" artigo e "E" conjunção no começo da frase não são rótulo; nem "C"/"B" de elemento ("C e H", "C2")
+    txt = re.sub(r'(^|[.!?:;]\s+|\n\s*)([AE])(?=\s+[a-zà-ú])', r'\1', txt)
+    txt = re.sub(r'(?<![A-Za-zÀ-ú0-9])[BC](?=\s*(?:,|e)\s*[HNOSPF](?![a-zà-ú])|[0-9₀-₉=≡−–])', '', txt)
+    return set(re.findall(r'(?<![A-Za-zÀ-ú0-9])([A-E])(?![A-Za-zÀ-ú0-9])', txt)) or {'B'}
 
 
 def troca_rotulos(t, troca, rotulo):
@@ -157,6 +185,10 @@ def troca_rotulos(t, troca, rotulo):
     também entregam as letras; viram o símbolo fixo da questão."""
     t = re.sub(r'\b([Aa]lternativas?|[Ll]etras?)\s+(' + _LET + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + r')*)',
                lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    # SR-2 (16/12): "as alternativas [◆2] (F - V - F) e E (F - V - V)": lista com parênteses depois de "alternativas"
+    _it = r'(?:' + _LET + r'|\[◆\d\])(?:\s*\([^()]{0,60}\))?'
+    t = re.sub(r'\b([Aa]lternativas)\s+(' + _it + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _it + r')+)',
+               lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: troca(k.group(0)), m.group(2)), t)
     if rotulo:
         troca0 = troca
         troca = lambda x: re.sub(_LET, lambda k: k.group(0) if k.group(0) in rotulo else troca0(k.group(0)), x)
@@ -169,7 +201,10 @@ def troca_rotulos(t, troca, rotulo):
     t = _sub_fora_gene(_LISTA, lambda m: troca(m.group(0)), t)
     # Química (SR-5, 03/12): "covalente (A), ligação de hidrogênio (B) e metálica (D)" também entrega as letras
     t = _sub_fora_gene(r'\(([A-E])\)', lambda m: '(' + troca(m.group(1)) + ')', t)
-    t = re.sub(r'(^|\|\s*|;\s*|\n)([A-E])(?=\s*:)', lambda m: m.group(1) + troca(m.group(2)), t)
+    # Química (SR-5, 13/12): "C: 4 + H: 3 × 1" é contagem de átomos; com outro símbolo de elemento como rótulo, a
+    # letra antes de ":" é o carbono/boro, não a alternativa
+    if not re.search(r'(?:^|[|;+·×,]\s*)(?![A-E]\s*:)[A-Z][a-z]?\s*:', t):
+        t = re.sub(r'(^|\|\s*|;\s*|·\s*|×\s*|,\s*|\n)([A-E])(?=\s*:)', lambda m: m.group(1) + troca(m.group(2)), t)
     t = _sub_fora_gene(r'\b([Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Cc]ompare|[Cc]onfira|[Jj]ulgue|[Ff]ica[m]?|[Ss]obra[m]?|[Rr]esta[m]?|com)\s+(' + _LET + ')',
                        lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
     t = _sub_fora_gene(r'\b([Nn][ao])\s+(' + _LET + r')(?=\s*[,:])', lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
@@ -180,11 +215,18 @@ def _verbos_de_eliminacao(t, troca):
     """SR-2 (03/12): "Cai C.", "Caem B e E", "D diz:" entregam letras mesmo quando o enunciado tem rótulo de figura."""
     par = r'(?:\s*\([^()]{0,60}\))?'
     lista = _LET + par + r'(?:(?:\s*,\s*|\s+e\s+|\s+ou\s+)' + _LET + par + r')*'
-    t = _sub_fora_gene(r'\b([Cc]ai|[Cc]aem|[Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Ss]obra[m]?|[Rr]esta[m]?|[Jj]ulgue|[Cc]onfira)\s+(' + lista + ')',
+    t = _sub_fora_gene(r'\b([Cc]ai|[Cc]aem|[Dd]erruba[m]?|[Ee]limina[m]?|[Dd]escarta[m]?|[Ss]obra[m]?|[Rr]esta[m]?|[Jj]ulgue|[Cc]onfira|[Cc]onfirma[m]?|[Vv]alida[m]?|[Mm]ant[ée]m|[Ss]alva[m]?|[Ll]eva[m]? (?:à|a)|[Aa]ponta[m]? para|[Ff]ica[m]? com)\s+(' + lista + ')',
                        lambda m: m.group(1) + ' ' + re.sub(_LET, lambda k: troca(k.group(0)), m.group(2)), t)
     t = _sub_fora_gene(r'(' + lista + r')(?=\s+(?:dizem|descrevem|afirmam|trazem|falam|citam|apresentam|diz|descreve|afirma|traz|fala|cita|propõe|sugere|apresenta|associa|relaciona|atribui|confunde|inverte)\b)', lambda m: troca(m.group(1)), t)
-    t = _sub_fora_gene(r'\b(é a|é|fica a|resposta|resposta é a|[Mm]arque a|[Mm]arque|[Mm]arca a|[Mm]arca)\s+(' + _LET + r')(?=\s*[.,;:)]|\s*$)',
+    t = _sub_fora_gene(r'\b(é a|é|fica a|resposta|resposta é a|[Mm]arque a|[Mm]arque|[Mm]arca a|[Mm]arca|[Mm]arcar a|[Mm]arcar)\s+(' + _LET + r')(?=\s*[.,;:)]|\s*$)',
                        lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    # "em D, as duas...", "D tem ramificações", "C é um polieno": letra como sujeito ou lugar (SR-5, 14/12)
+    t = _sub_fora_gene(r'\b([Ee]m|[Nn]a|[Nn]o)\s+(' + _LET + r')(?=\s*[,:;.)])', lambda m: m.group(1) + ' ' + troca(m.group(2)), t)
+    t = _sub_fora_gene(r'(' + lista + r')(?=\s+(?:tem|têm|é|são|fica|ficam|vem|vêm|usa|usam|põe|coloca|mostra|mostram|indica|indicam|tem\b))', lambda m: re.sub(_LET, lambda k: troca(k.group(0)), m.group(1)), t)
+    # "certa: A", "gabarito: D |": letra sozinha depois de ":" no fim do trecho (SR-5, 14/12)
+    t = _sub_fora_gene(r'(:\s*)(' + _LET + r')(?=\s*(?:$|[|;.,)\n]))', lambda m: m.group(1) + troca(m.group(2)), t)
+    # "(na coluna errada, C)", "(ânodo, A)": letra no fim de um parêntese, depois de vírgula (SR-5, 13/12)
+    t = _sub_fora_gene(r',\s*(' + _LET + r')(?=\))', lambda m: ', ' + troca(m.group(1)), t)
     # "A errada", "C correta", "B e D falsas", "D: certa" (SR-2, 03/12)
     t = _sub_fora_gene(r'(' + lista + r')(?!\s+(?:corret|cert)as?\s+(?:é|são|fica|:))(?=\s*:?\s*(?:est[áã]o?\s+|é\s+(?:a\s+|o\s+)?|s[ãa]o\s+(?:as\s+|os\s+)?)?(?:errad|fals|corret|incorret|cert|verdadeir|inv[áa]lid|v[áa]lid)[ao]s?\b)',
                        lambda m: re.sub(_LET, lambda k: troca(k.group(0)), m.group(1)), t)

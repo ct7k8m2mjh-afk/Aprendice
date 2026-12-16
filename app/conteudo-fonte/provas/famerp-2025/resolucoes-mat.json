@@ -481,31 +481,31 @@
     {
      "faz": "Fatore",
      "conta": "log 14 = log (2 × 7) = log 2 + log 7",
-     "porque": "Log do produto é soma dos logs.",
+     "porque": "14 = 2 × 7, e log do produto é a soma dos logs. log 7 = x pelo enunciado; falta log 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva log 2",
      "conta": "log 2 = log (10/5) = log 10 − log 5 = 1 − y",
-     "porque": "Log do quociente é diferença dos logs.",
+     "porque": "Log do quociente é diferença: 2 = 10/5, então log 2 = log 10 − log 5. log 10 = 1 porque 10¹ = 10, e log 5 = y pelo enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte",
-     "conta": "log 14 = 1 − y + x → alternativa A",
-     "porque": "É a expressão 1 + x − y.",
+     "conta": "log 14 = (1 − y) + x = 1 + x − y",
+     "porque": "Troque log 2 por 1 − y e log 7 por x: dá 1 + x − y, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 1 + x − y",
    "checagem": "Com valores aproximados: log 7 ≈ 0,845 e log 5 ≈ 0,699; 1 + 0,845 − 0,699 = 1,146, e log 14 ≈ 1,146.",
    "erradas": {
-    "B": "(x − y)/2 não confere: vale cerca de 0,07, e log 14 ≈ 1,146.",
-    "C": "Quem marca C acerta log 14 = log 2 + log 7, mas inverte a divisão: escreve log 2 = y − 1, que é log(5/10). O certo é log(10/5) = 1 − y. Com o erro, sai x + y − 1, cerca de 0,54.",
-    "D": "5(x − y)/7 não confere: vale cerca de 0,10, e log 14 ≈ 1,146.",
+    "B": "(x − y)/2 = (log 7 − log 5)/2 vale cerca de 0,07, longe de log 14 ≈ 1,15. O engano mais perto é usar só o 7 e o 5 dados e esquecer o fator 2 do 14. O certo é log 14 = log 2 + log 7, com log 2 = 1 − y: 1 + x − y.",
+    "C": "−1 + x + y sai de acertar log 14 = log 2 + log 7 e inverter a divisão: escrever log 2 = y − 1, que é log (5/10). O certo é log (10/5) = 1 − y. Com o erro, sai x + y − 1, cerca de 0,54.",
+    "D": "5(x − y)/7 vale cerca de 0,10, longe de log 14 ≈ 1,15. O engano mais perto é tratar log do quociente como quociente dos números (7/5 no lugar de log 7 − log 5). O certo é log 14 = log 2 + log 7 = (1 − y) + x.",
     "E": "1 − x + y troca os sinais de x e y: vale cerca de 0,85, que é log 7,14, não log 14."
    },
-   "armadilha": "Trocar os sinais: log 7 entra somando e log 5 entra subtraindo.",
+   "armadilha": "Trocar os sinais, subtraindo log 7 e somando log 5, leva a 1 − x + y, alternativa E. Pela fatoração 14 = 2 × 7, log 7 entra somando; e log 5 entra subtraindo porque log 2 = log 10 − log 5 = 1 − y.",
    "alerta": "",
    "essencial": {
     "pede": "O logaritmo de 14 na base 10 em função de x e y.",
@@ -521,27 +521,15 @@
   ],
   "quadro": [
    {
-    "linha": "log 14 = log (2 × 7)",
-    "nota": "fatora o 14"
-   },
-   {
-    "linha": "log 14 = log 2 + log 7",
+    "linha": "log 14 = log (2 × 7) = log 2 + log 7",
     "nota": "log do produto"
    },
    {
-    "linha": "log 2 = log (10/5)",
-    "nota": "escreve 2 = 10/5"
+    "linha": "log 2 = log (10/5) = log 10 − log 5 = 1 − y",
+    "nota": "log do quociente; log 10 = 1"
    },
    {
-    "linha": "log 2 = log 10 − log 5",
-    "nota": "log do quociente"
-   },
-   {
-    "linha": "log 2 = 1 − y",
-    "nota": "log 10 = 1"
-   },
-   {
-    "linha": "log 14 = 1 − y + x",
+    "linha": "log 14 = (1 − y) + x = 1 + x − y",
     "nota": "junta"
    }
   ],
@@ -555,7 +543,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd25c1fe5": {
   "n": "76",
@@ -584,20 +575,20 @@
    "passos": [
     {
      "faz": "Calcule f(50)",
-     "conta": "60 × 2^(−0,02 × 50) = 60 × 2⁻¹ = 30",
-     "porque": "−0,02 × 50 = −1.",
+     "conta": "f(50) = 60 × 2^(−0,02 × 50) → f(50) = 60 × 2⁻¹ = 30",
+     "porque": "O enunciado dá f(t) = 60 × 2^(−0,02t), com t em segundos; substitua t = 50: −0,02 × 50 = −1. Expoente negativo é o inverso: 2⁻¹ = 1/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule f(150)",
-     "conta": "60 × 2^(−0,02 × 150) = 60 × 2⁻³ = 60/8 = 7,5",
-     "porque": "−0,02 × 150 = −3.",
+     "conta": "f(150) = 60 × 2^(−0,02 × 150) → f(150) = 60 × 2⁻³ = 60/8 = 7,5",
+     "porque": "−0,02 × 150 = −3, e 2⁻³ = 1/2³ = 1/8.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia",
-     "conta": "30 − 7,5 = 22,5 → alternativa A",
-     "porque": "É a diferença pedida.",
+     "conta": "f(50) − f(150) = 30 − 7,5 = 22,5",
+     "porque": "É a diferença pedida, na unidade de f(t): alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -606,10 +597,10 @@
    "erradas": {
     "B": "15,0 é a quantidade aos 100 s (ou a diferença entre 50 s e 100 s); a pergunta compara 50 s com 150 s.",
     "C": "36,0 não confere: f(50) − f(150) = 30 − 7,5 = 22,5.",
-    "D": "18,5 não confere: f(50) − f(150) = 30 − 7,5 = 22,5.",
-    "E": "12,5 não confere: f(50) − f(150) = 30 − 7,5 = 22,5."
+    "D": "18,5 não confere: f(150) = 60 × 2⁻³ = 60/8 = 7,5, e f(50) − f(150) = 30 − 7,5 = 22,5.",
+    "E": "12,5 não confere: f(150) = 60 × 2⁻³ = 60/8 = 7,5, e f(50) − f(150) = 30 − 7,5 = 22,5."
    },
-   "armadilha": "Tratar o decaimento como linear entre 50 s e 150 s.",
+   "armadilha": "Parar em 100 s: f(50) − f(100) = 30 − 15 = 15 (alternativa B). A pergunta compara 50 s com 150 s: 30 − 7,5 = 22,5.",
    "alerta": "",
    "essencial": {
     "pede": "A diferença entre as quantidades restantes aos 50 s e aos 150 s.",
@@ -625,35 +616,15 @@
   ],
   "quadro": [
    {
-    "linha": "f(50) = 60 × 2^(−0,02 × 50)",
-    "nota": "substitui t = 50"
-   },
-   {
-    "linha": "f(50) = 60 × 2⁻¹",
-    "nota": "expoente −1"
-   },
-   {
-    "linha": "f(50) = 30",
+    "linha": "f(50) = 60 × 2⁻¹ = 30",
     "nota": "metade de 60"
    },
    {
-    "linha": "f(150) = 60 × 2^(−0,02 × 150)",
-    "nota": "substitui t = 150"
-   },
-   {
-    "linha": "f(150) = 60 × 2⁻³",
-    "nota": "expoente −3"
-   },
-   {
-    "linha": "f(150) = 60/8",
+    "linha": "f(150) = 60 × 2⁻³ = 60/8 = 7,5",
     "nota": "2³ = 8"
    },
    {
-    "linha": "f(150) = 7,5",
-    "nota": "divide"
-   },
-   {
-    "linha": "30 − 7,5 = 22,5",
+    "linha": "f(50) − f(150) = 30 − 7,5 = 22,5",
     "nota": "diferença"
    }
   ],
@@ -667,7 +638,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0017"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P68174abb": {
   "n": "74",
@@ -697,7 +671,7 @@
     {
      "faz": "Calcule o arco enxergado",
      "conta": "2 × 108° = 216°",
-     "porque": "Ângulo inscrito mede metade do arco.",
+     "porque": "A está sobre a circunferência, então CÂI é um ângulo inscrito: mede metade do arco que enxerga, o arco CI que não contém A. Esse arco mede o dobro de 108°.",
      "tipo": "calcular"
     },
     {
@@ -709,13 +683,13 @@
     {
      "faz": "Identifique α",
      "conta": "α = 144°",
-     "porque": "O ângulo interno em O, voltado para A, é o ângulo central do arco que contém A.",
+     "porque": "Ângulo central é o que tem o vértice no centro O; ele mede o mesmo que o arco que enxerga. O ângulo interno em O, voltado para A, enxerga o arco CI que contém A.",
      "tipo": "localizar"
     },
     {
      "faz": "Conclua",
-     "conta": "144° → alternativa B",
-     "porque": "Valor de α.",
+     "conta": "",
+     "porque": "Valor de α: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -727,7 +701,7 @@
     "D": "172º não confere: os ângulos em C e em I somam 108° (triângulos isósceles OCA e OAI, com lados iguais ao raio); a soma dos ângulos do quadrilátero seria 108° + 108° + 172° = 388°, e tem de ser 360°.",
     "E": "152º não confere: os ângulos em C e em I somam 108° (triângulos isósceles OCA e OAI, com lados iguais ao raio); a soma dos ângulos do quadrilátero seria 108° + 108° + 152° = 368°, e tem de ser 360°."
    },
-   "armadilha": "Responder 216° (o dobro do ângulo inscrito): esse é o ângulo central do lado de fora do quadrilátero.",
+   "armadilha": "Achar que α é o dobro de 108°: esse ângulo central de 216° fica do lado de fora do quadrilátero e nem está nas alternativas. O ângulo interno α, voltado para A, é o que falta para 360°: 144°, a alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "O valor do ângulo α.",
@@ -765,7 +739,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0021"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7926fba6": {
   "n": "77",
@@ -793,33 +770,33 @@
    "pista": "Iguale as duas expressões e divida por πr.",
    "passos": [
     {
-     "faz": "Iguale",
+     "faz": "Iguale área total e volume",
      "conta": "2πr² + 2πrh = πr²h",
-     "porque": "Área total numericamente igual ao volume.",
+     "porque": "A área total são as duas bases (2 × πr²) mais a lateral, que aberta é um retângulo de lados 2πr e h (2πrh). O volume é a área da base vezes a altura, πr²h. O enunciado diz que os dois números são iguais.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida por πr",
      "conta": "2r + 2h = rh",
-     "porque": "r ≠ 0.",
+     "porque": "Todos os termos têm π e r: dividindo os dois lados por πr (que não é zero, porque é um raio), a equação fica mais simples.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole r",
-     "conta": "rh − 2r = 2h → r(h − 2) = 2h → r = 2h/(h − 2) → alternativa D",
-     "porque": "Junte os termos com r e coloque r em evidência.",
+     "conta": "rh − 2r = 2h → r(h − 2) = 2h → r = 2h/(h − 2)",
+     "porque": "Os termos com r ficam de um lado (o 2r passa subtraindo), r é colocado em evidência e o (h − 2) passa dividindo. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 2h/(h − 2)",
    "checagem": "Teste h = 4: r = 8/2 = 4; área 2π × 16 + 2π × 4 × 4 = 64π e volume π × 16 × 4 = 64π. Iguais.",
    "erradas": {
-    "A": "Quem marca A esquece o fator 2 na área total e usa πr² + πrh. Igualando a πr²h e dividindo por πr, sai r + h = rh, logo r = h/(h − 1). A área certa é 2πr² + 2πrh.",
-    "B": "2h/(2 − h) troca o sinal: é −2h/(h − 2), negativo quando h > 2, e um raio não pode ser negativo.",
-    "C": "h/(1 − h) não confere: para h > 1 dá raio negativo.",
+    "A": "h/(h − 1) sai de esquecer o 2 da área total: πr² + πrh = πr²h. Dividindo por πr, r + h = rh, e r(h − 1) = h. A área total tem duas bases e a lateral: 2πr² + 2πrh.",
+    "B": "2h/(2 − h) sai de errar o sinal ao juntar os termos com r: de 2r + 2h = rh, passar o 2h sem trocar o sinal, 2r − rh = 2h, e então r(2 − h) = 2h. O certo é 2h = rh − 2r, ou seja, r(h − 2) = 2h. Além disso, 2h/(2 − h) é negativo quando h > 2, e um raio não pode ser negativo.",
+    "C": "h/(1 − h) sai de juntar os dois erros: esquecer o 2 da área total (r + h = rh) e errar o sinal (r − rh = h), o que dá r(1 − h) = h. A área total é 2πr² + 2πrh, e o sinal certo leva a r = 2h/(h − 2).",
     "E": "h²/(h − 2) não confere: com h = 4 daria r = 8, e a área 2π × 64 + 2π × 32 = 192π difere do volume π × 64 × 4 = 256π."
    },
-   "armadilha": "Errar o sinal ao juntar os termos com r: rh − 2r = 2h, então r = 2h/(h − 2).",
+   "armadilha": "Errar o sinal ao juntar os termos com r: de 2r + 2h = rh, escrever 2r − rh = 2h e chegar a 2h/(2 − h) (alternativa B). O certo é rh − 2r = 2h, que dá r = 2h/(h − 2).",
    "alerta": "",
    "essencial": {
     "pede": "O raio r em função da altura h.",
@@ -836,15 +813,15 @@
   "quadro": [
    {
     "linha": "2πr² + 2πrh = πr²h",
-    "nota": "iguala"
+    "nota": "área total = volume"
    },
    {
     "linha": "2r + 2h = rh",
     "nota": "divide por πr"
    },
    {
-    "linha": "r(h − 2) = 2h → r = 2h/(h − 2)",
-    "nota": "isola"
+    "linha": "rh − 2r = 2h → r(h − 2) = 2h → r = 2h/(h − 2)",
+    "nota": "r em evidência"
    }
   ],
   "visual": null,
@@ -857,7 +834,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0029"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3c820c85": {
   "n": "75",
@@ -881,19 +861,19 @@
     {
      "faz": "Equação da bissetriz",
      "conta": "y = x → x − y = 0",
-     "porque": "a = 1, b = −1, c = 0.",
+     "porque": "A bissetriz dos quadrantes ímpares é a reta que corta ao meio o 1º e o 3º quadrantes: em cada ponto dela, x = y. Escrita como ax + by + c = 0, fica a = 1, b = −1, c = 0.",
      "tipo": "localizar"
     },
     {
      "faz": "Aplique a fórmula",
-     "conta": "|2 − 8|/√(1 + 1) = 6/√2",
-     "porque": "Ponto (2, 8).",
+     "conta": "|1 × 2 + (−1) × 8 + 0|/√(1² + (−1)²) → |−6|/√2 → 6/√2",
+     "porque": "A distância de um ponto (x₀, y₀) à reta ax + by + c = 0 é |ax₀ + by₀ + c|/√(a² + b²), o comprimento da perpendicular, o caminho mais curto; as barras tiram o sinal. Com P, x₀ = 2 e y₀ = 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Simplifique",
-     "conta": "6/√2 = 6√2/2 = 3√2 → alternativa E",
-     "porque": "Racionalize.",
+     "conta": "6/√2 → 6√2/2 → 3√2",
+     "porque": "Multiplique em cima e embaixo por √2 (√2 × √2 = 2), e 6/2 = 3: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -905,7 +885,7 @@
     "C": "3√2/2 é metade do certo: corresponderia a |2 − 8|/(2√2), dividindo por 2√2 em vez de √2.",
     "D": "6 é |2 − 8| sem dividir por √2: é a diferença vertical, não a distância perpendicular."
    },
-   "armadilha": "Parar em |2 − 8| = 6: falta dividir por √(1² + 1²) = √2.",
+   "armadilha": "Parar em |2 − 8| = 6, a alternativa D: falta dividir por √(1² + 1²) = √2.",
    "alerta": "",
    "essencial": {
     "pede": "A distância de P à bissetriz.",
@@ -925,7 +905,7 @@
     "nota": "bissetriz"
    },
    {
-    "linha": "|2 − 8|/√2 = 6/√2",
+    "linha": "6/√2",
     "nota": "fórmula"
    },
    {
@@ -943,7 +923,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P55dbb007": {
   "n": "73",
@@ -966,8 +949,8 @@
    "passos": [
     {
      "faz": "Equação",
-     "conta": "a + b + c + d = 10 e a + b = 2c → 3c + d = 10",
-     "porque": "d ≥ 1 limita c.",
+     "conta": "a + b + c + d = 10 → 2c + c + d = 10 → 3c + d = 10",
+     "porque": "a, b, c, d são os livros de Ana, Beatriz, Carmen e Dirce, cada uma com pelo menos 1. Como a + b = 2c, troca-se a + b por 2c.",
      "tipo": "calcular"
     },
     {
@@ -979,13 +962,13 @@
     {
      "faz": "Pares (a, b)",
      "conta": "a + b = 2: 1 | a + b = 4: 3 | a + b = 6: 5",
-     "porque": "s − 1 pares em cada.",
+     "porque": "Com a + b = s e cada uma com pelo menos 1, a vai de 1 até s − 1: são s − 1 pares (Ana com 1 e Beatriz com 3 é diferente do inverso).",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "1 + 3 + 5 = 9 → alternativa D",
-     "porque": "Distribuições.",
+     "conta": "1 + 3 + 5 = 9",
+     "porque": "Cada valor de c dá distribuições diferentes, sem repetir, então os casos somam. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -993,11 +976,11 @@
    "checagem": "Liste todas (Ana, Beatriz, Carmen, Dirce): c = 1: (1, 1, 1, 7); c = 2: (1, 3, 2, 4), (2, 2, 2, 4), (3, 1, 2, 4); c = 3: (1, 5, 3, 1), (2, 4, 3, 1), (3, 3, 3, 1), (4, 2, 3, 1), (5, 1, 3, 1): 9 distribuições.",
    "erradas": {
     "A": "Você contou os pares de Ana e Beatriz sem ordem: as somas 2, 4 e 6 dão 1 + 2 + 3 = 6. Mas Ana com 1 e Beatriz com 3 é diferente do inverso. Com ordem: 1 + 3 + 5 = 9.",
-    "B": "8 não confere: os casos dão 1 + 3 + 5 = 9.",
+    "B": "8 sai de esquecer o caso c = 1 (Ana 1, Beatriz 1, Carmen 1, Dirce 7): 3 + 5 = 8. Com ele, 1 + 3 + 5 = 9.",
     "C": "10 não confere: os casos dão 1 + 3 + 5 = 9.",
     "E": "5 é só o caso c = 3; faltam c = 1 e c = 2."
    },
-   "armadilha": "Contar (a, b) e (b, a) como iguais: Ana e Beatriz são pessoas diferentes.",
+   "armadilha": "Contar (a, b) e (b, a) como iguais dá 1 + 2 + 3 = 6 (alternativa A): Ana e Beatriz são pessoas diferentes.",
    "alerta": "",
    "essencial": {
     "pede": "De quantas maneiras distribuir.",
@@ -1013,12 +996,16 @@
   ],
   "quadro": [
    {
-    "linha": "3c + d = 10",
+    "linha": "a + b + c + d = 10 → 2c + c + d = 10 → 3c + d = 10",
     "nota": "equação"
    },
    {
-    "linha": "c = 1, 2, 3",
+    "linha": "c = 1 (d = 7) | c = 2 (d = 4) | c = 3 (d = 1)",
     "nota": "casos"
+   },
+   {
+    "linha": "a + b = 2: 1 | a + b = 4: 3 | a + b = 6: 5",
+    "nota": "pares (a, b)"
    },
    {
     "linha": "1 + 3 + 5 = 9",
@@ -1035,6 +1022,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

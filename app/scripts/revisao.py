@@ -344,6 +344,52 @@ def geral_materia(m, saida):
     return info
 
 
+def ids_geral_de(m):
+    """ids dos tópicos de docs/revisao/<m>/geral.json (None quando a matéria não tem revisão geral)"""
+    f = os.path.join(FONTE, m, 'geral.json')
+    if not os.path.exists(f):
+        return None
+    return {t.get('id') for t in ler(f).get('topicos', [])}
+
+
+def licoes_materia(m, saida, ids_geral=None):
+    """Revisão em livro (estrutura aprovada pelo dono em 13/12/2026): docs/revisao/<m>/licoes/<id>.json ->
+    public/conteudo/<m>/revisao/licoes/<id>.json. Uma lição por tópico da revisão geral (o id é o do tópico em geral.json);
+    formato em docs/revisao/FORMATO-LICAO.md. Aqui só o mínimo para não levar arquivo quebrado ao site (a conferência
+    completa, com as cenas da figura, é o teste app/src/testes/revisaoLivro.test.ts). Devolve os ids, em ordem."""
+    pasta = os.path.join(FONTE, m, 'licoes')
+    if not os.path.isdir(pasta):
+        return []
+    ids = []
+    for a in sorted(f for f in os.listdir(pasta) if f.endswith('.json')):
+        onde = f'docs/revisao/{m}/licoes/{a}'
+        d = ler(os.path.join(pasta, a))
+        falta = [k for k in ('id', 'capitulo', 'titulo', 'resumo', 'figura', 'blocos', 'confira') if not d.get(k)]
+        if falta:
+            raise ErroRevisao(f'{onde}: falta {", ".join(falta)}')
+        if d['id'] != a[:-5]:
+            raise ErroRevisao(f'{onde}: o id ({d["id"]}) tem de ser o nome do arquivo')
+        if ids_geral is not None and d['id'] not in ids_geral:
+            raise ErroRevisao(f'{onde}: {d["id"]} não é um tópico de docs/revisao/{m}/geral.json')
+        blocos = set()
+        for i, b in enumerate(d['blocos']):
+            falta = [k for k in ('id', 'titulo', 'pergunta', 'texto', 'cena', 'guarde') if not b.get(k)]
+            if falta:
+                raise ErroRevisao(f'{onde}: bloco {i + 1} sem {", ".join(falta)}')
+            if b['id'] in blocos:
+                raise ErroRevisao(f'{onde}: id de bloco repetido ({b["id"]})')
+            blocos.add(b['id'])
+        for i, q in enumerate(d['confira']):
+            alts = q.get('alts') or []
+            if not q.get('p') or not q.get('porque') or not (2 <= len(alts) <= 4) or not isinstance(q.get('certa'), int) \
+                    or not (0 <= q['certa'] < len(alts)) or q.get('bloco') not in blocos:
+                raise ErroRevisao(f'{onde}: pergunta {i + 1} do Confira incompleta (p, alts, certa, porque, bloco)')
+        d['materia'] = m
+        gravar(os.path.join(saida, 'licoes', d['id'] + '.json'), d)
+        ids.append(d['id'])
+    return ids
+
+
 def converte(materias=None):
     rel = {}
     for m in CORRECOES_TEORIA:
@@ -369,6 +415,10 @@ def converte(materias=None):
         geral = geral_materia(m, saida)
         if geral:
             indice['geral'] = geral
+        # revisão em livro: tópicos que já têm a lição completa (o site só busca a lição que existe)
+        licoes = licoes_materia(m, saida, ids_geral_de(m))
+        if licoes:
+            indice['licoes'] = licoes
         temas = {}
         fotos = 0
         for a in arqs:
@@ -395,7 +445,7 @@ def converte(materias=None):
         cartoes = alimenta_teoria(m, temas)
         rel[m] = {'temas': len(temas), 'slides': sum(sum(t['subs'].values()) for t in indice['temas'].values()),
                   'fotos': fotos, 'cartoes_teoria': cartoes, 'resumos': n_res, 'imagens_resumo': n_img,
-                  'geral': (geral or {}).get('n', 0), 'imagens_geral': (geral or {}).get('imagens', 0)}
+                  'geral': (geral or {}).get('n', 0), 'imagens_geral': (geral or {}).get('imagens', 0), 'licoes': len(licoes)}
     return rel
 
 

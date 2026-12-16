@@ -1,0 +1,221 @@
+/**
+ * "A matéria inteira" (tabuleiro) da revisão em livro de Matemática (decisão do dono, 13/12/2026): agrupamento dos
+ * capítulos do índice real em áreas, união dos nomes quase iguais, progresso por casa a partir do estado do aluno,
+ * casa atual, busca sem acento e por palavra inteira, e a rota da tela.
+ */
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { agrupaPorCapitulo, type Capitulo, type RevisaoGeral, type TopicoGeral } from '../logica/revisaoGeral';
+import {
+  agrupaEmAreas, areasDe, buscaMateria, estadoCasa, linhaCentro, linhaEstado, montaMateria, progressoTopico, rotaMateria, topicoParaAbrir,
+  topicoParaContinuar, AREAS_MAT, type AreaDef,
+} from '../logica/materiaInteira';
+import type { Licao, ProgressoLivro } from '../logica/revisaoLivro';
+import type { ProgressoGeral } from '../logica/revisaoGeral';
+
+const RAIZ = resolve(__dirname, '../../..');
+const ler = <T,>(p: string): T => JSON.parse(readFileSync(p, 'utf-8'));
+const geralMat = ler<RevisaoGeral>(join(RAIZ, 'docs/revisao/mat/geral.json'));
+const M104 = ler<Licao>(join(RAIZ, 'docs/revisao/mat/licoes/M10.4.json'));
+const PARADAS = { 'M10.4': M104.blocos.map((b) => b.id) };
+const caps = agrupaPorCapitulo(geralMat.topicos);
+const ag = agrupaEmAreas(caps, AREAS_MAT);
+const casaDe = (mi: ReturnType<typeof montaMateria>, nome: string) => mi.casas.find((c) => c.nome === nome)!;
+const idsDe = (cap: string) => geralMat.topicos.filter((t) => t.capitulo === cap).map((t) => t.id);
+
+describe('agrupamento dos capítulos do índice nas 6 áreas', () => {
+  it('cobre todos os capítulos do índice real exatamente uma vez', () => {
+    const usados = ag.areas.flatMap((a) => a.casas.flatMap((c) => c.capitulos.map((x) => x.capitulo)));
+    expect(usados.length).toBe(caps.length);
+    expect(new Set(usados).size).toBe(caps.length);
+    expect([...usados].sort()).toEqual(caps.map((c) => c.capitulo).sort());
+    expect(ag.semArea).toEqual([]);
+    expect(ag.foraDoIndice).toEqual([]);
+  });
+  it('todos os tópicos do índice aparecem uma vez no tabuleiro, e as casas são 30 em 6 áreas', () => {
+    const mi = montaMateria(ag, {});
+    const ids = mi.casas.flatMap((c) => c.topicos.map((t) => t.t.id));
+    expect(ids.length).toBe(geralMat.topicos.length);
+    expect(new Set(ids).size).toBe(geralMat.topicos.length);
+    expect(mi.areas.map((a) => a.nome)).toEqual(['Números e álgebra', 'Funções', 'Geometria plana e trigonometria', 'Geometria espacial e analítica', 'Contagem e estatística', 'Álgebra avançada']);
+    expect(mi.casas.length).toBe(30);
+    expect(mi.casas.map((c) => c.n)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
+    expect(mi.total.topicos).toBe(geralMat.topicos.length);
+  });
+  it('o arquivo publicado (o que o site carrega) tem os mesmos capítulos do índice', () => {
+    let pub: RevisaoGeral | null = null;
+    try { pub = ler<RevisaoGeral>(join(RAIZ, 'app/public/conteudo/mat/revisao/geral.json')); } catch { /* sem conversão: o teste acima já cobre o índice */ }
+    if (pub) expect(agrupaPorCapitulo(pub.topicos).map((c) => c.capitulo)).toEqual(caps.map((c) => c.capitulo));
+  });
+  it('capítulo novo no índice, sem área na tabela: entra numa casa própria na área do capítulo anterior', () => {
+    const t = (id: string, capitulo: string): TopicoGeral => ({ id, capitulo, titulo: id, subs: [], busca: [], pontos: [], pegadinha: '', imagem: { descricao: '' } });
+    const cs: Capitulo[] = agrupaPorCapitulo([t('a1', 'A'), t('n1', 'Novo'), t('b1', 'B')]);
+    const defs: AreaDef[] = [{ nome: 'X', casas: [{ nome: 'A' }] }, { nome: 'Y', casas: [{ nome: 'B' }, { nome: 'Sumiu' }] }];
+    const g = agrupaEmAreas(cs, defs);
+    expect(g.semArea).toEqual(['Novo']);
+    expect(g.foraDoIndice).toEqual(['Sumiu']);
+    expect(g.areas[0].casas.map((c) => c.nome)).toEqual(['A', 'Novo']);
+    expect(g.areas[1].casas.map((c) => c.nome)).toEqual(['B']);
+  });
+  it('só Matemática tem a matéria inteira', () => {
+    expect(areasDe('mat')).toBe(AREAS_MAT);
+    expect(areasDe('bio')).toBeNull();
+    expect(areasDe(null)).toBeNull();
+  });
+});
+
+describe('união dos nomes quase iguais do índice', () => {
+  it('"Função do 1.º e 2.º grau" entra em "Função do 1.º e do 2.º grau"; "Exponencial e logaritmo" em "Exponenciais e logaritmos"', () => {
+    const mi = montaMateria(ag, {});
+    const f = casaDe(mi, 'Função do 1.º e do 2.º grau'), e = casaDe(mi, 'Exponenciais e logaritmos');
+    expect(f.capitulos).toEqual(['Função do 1.º e do 2.º grau', 'Função do 1.º e 2.º grau']);
+    expect(f.total).toBe(idsDe('Função do 1.º e do 2.º grau').length + idsDe('Função do 1.º e 2.º grau').length);
+    expect(e.capitulos).toEqual(['Exponenciais e logaritmos', 'Exponencial e logaritmo']);
+    expect(e.total).toBe(6);
+    expect(mi.casas.some((c) => c.nome === 'Função do 1.º e 2.º grau' || c.nome === 'Exponencial e logaritmo')).toBe(false);
+  });
+  it('o nome repetido na tabela não entra duas vezes', () => {
+    const g = agrupaEmAreas(caps, [{ nome: 'Z', casas: [{ nome: 'Radiciação', une: ['Radiciação'] }] }]);
+    expect(g.areas[0].casas[0].capitulos).toHaveLength(1);
+  });
+});
+
+describe('progresso por casa (estado do aluno, sem campo novo)', () => {
+  const ts = 1_800_000_000_000;
+  it('tópico estudado: lido no resumo, ou lição com todas as paradas em "Entendi"', () => {
+    const geral: ProgressoGeral = { 'M01.1': { lido: ts, ts }, 'M01.2': { marc: true, ts } };
+    expect(progressoTopico('M01.1', geral, undefined)).toEqual({ feito: true, comecado: true });
+    expect(progressoTopico('M01.2', geral, undefined)).toEqual({ feito: false, comecado: false }); // marcado para rever não é estudado
+    const todas: ProgressoLivro = { t: { 'M10.4': { est: Object.fromEntries(PARADAS['M10.4'].map((id) => [id, { e: 'ok' as const, ts }])) } } };
+    expect(progressoTopico('M10.4', {}, todas, PARADAS['M10.4'])).toEqual({ feito: true, comecado: true });
+    const parte: ProgressoLivro = { t: { 'M10.4': { est: { porque: { e: 'ok', ts }, radiano: { e: 'dep', ts } } } } };
+    expect(progressoTopico('M10.4', {}, parte, PARADAS['M10.4'])).toEqual({ feito: false, comecado: true });
+    const soDep: ProgressoLivro = { t: { 'M10.4': { est: { radiano: { e: 'dep', ts } } } } };
+    expect(progressoTopico('M10.4', {}, soDep, PARADAS['M10.4'])).toEqual({ feito: false, comecado: false });
+    // paradas anteriores ao "Zerar o progresso" não contam
+    const zerado: ProgressoLivro = { t: { 'M10.4': { est: { porque: { e: 'ok', ts } }, zerado: ts + 1 } } };
+    expect(progressoTopico('M10.4', {}, zerado, PARADAS['M10.4'])).toEqual({ feito: false, comecado: false });
+    // a lição lida no resumo também conta (o aluno pode ter marcado antes de a lição existir)
+    expect(progressoTopico('M10.4', { 'M10.4': { lido: ts, ts } }, undefined, PARADAS['M10.4']).feito).toBe(true);
+  });
+  it('estado da casa: completo, começado ou por fazer', () => {
+    expect(estadoCasa([{ feito: true, comecado: true }, { feito: true, comecado: true }])).toBe('ok');
+    expect(estadoCasa([{ feito: true, comecado: true }, { feito: false, comecado: false }])).toBe('meio');
+    expect(estadoCasa([{ feito: false, comecado: true }, { feito: false, comecado: false }])).toBe('meio');
+    expect(estadoCasa([{ feito: false, comecado: false }])).toBe('novo');
+    expect(estadoCasa([])).toBe('novo');
+  });
+  it('no tabuleiro real: casa completa, começada (inclusive só pela lição) e por fazer, com os totais', () => {
+    const geral: ProgressoGeral = {};
+    idsDe('Conjuntos numéricos').forEach((id) => { geral[id] = { lido: ts, ts }; });
+    geral[idsDe('Matemática financeira')[0]] = { lido: ts, ts };
+    // a casa unida só fica completa com os tópicos dos dois nomes do índice
+    idsDe('Função do 1.º e do 2.º grau').forEach((id) => { geral[id] = { lido: ts, ts }; });
+    const livro: ProgressoLivro = { t: { 'M10.4': { est: { porque: { e: 'ok', ts } } } } };
+    const mi = montaMateria(ag, { geral, livro, paradas: PARADAS });
+    expect(casaDe(mi, 'Conjuntos numéricos').estado).toBe('ok');
+    expect(casaDe(mi, 'Conjuntos numéricos').feitos).toBe(6);
+    expect(casaDe(mi, 'Matemática financeira')).toMatchObject({ estado: 'meio', feitos: 1 });
+    expect(casaDe(mi, 'Função do 1.º e do 2.º grau')).toMatchObject({ estado: 'meio', feitos: 5, total: 6 });
+    expect(casaDe(mi, 'Trigonometria')).toMatchObject({ estado: 'meio', feitos: 0 });
+    expect(casaDe(mi, 'Estatística').estado).toBe('novo');
+    expect(mi.total.completos).toBe(1);
+    expect(mi.total.feitos).toBe(12);
+  });
+});
+
+describe('casa atual ("Você está aqui")', () => {
+  it('é a do último tópico aberto no livro; o tópico leva "Você parou aqui"', () => {
+    const mi = montaMateria(ag, { livro: { t: {}, ult: { id: 'M10.4', ts: 1 } }, paradas: PARADAS });
+    expect(mi.atual?.nome).toBe('Trigonometria');
+    expect(mi.atual?.n).toBe(15);
+    expect(mi.casas.filter((c) => c.atual)).toHaveLength(1);
+    expect(mi.atual?.topicos.filter((t) => t.aqui).map((t) => t.t.id)).toEqual(['M10.4']);
+    expect(topicoParaContinuar(mi)?.id).toBe('M10.4');
+    expect(linhaEstado(mi.atual!)).toBe('Você está aqui. 0 de 6 tópicos estudados.');
+    expect(linhaCentro(mi)).toBe('Casa 15 de 30. Nenhum capítulo completo ainda.');
+  });
+  it('tópico de um nome unido: a casa atual é a casa unida', () => {
+    const id = idsDe('Exponencial e logaritmo')[0];
+    const mi = montaMateria(ag, { livro: { t: {}, ult: { id, ts: 1 } } });
+    expect(mi.atual?.nome).toBe('Exponenciais e logaritmos');
+  });
+  it('sem histórico (ou com um tópico que não existe mais), a primeira casa', () => {
+    expect(montaMateria(ag, {}).atual?.n).toBe(1);
+    const mi = montaMateria(ag, { livro: { t: {}, ult: { id: 'X99', ts: 1 } } });
+    expect(mi.atual?.n).toBe(1);
+    expect(mi.atual?.topicos.some((t) => t.aqui)).toBe(false);
+    expect(topicoParaContinuar(mi)?.id).toBe(caps[0].topicos[0].id);
+  });
+  it('"Abrir capítulo" abre o primeiro tópico ainda não estudado', () => {
+    const [a, b] = idsDe('Conjuntos numéricos');
+    const mi = montaMateria(ag, { geral: { [a]: { lido: 5, ts: 5 } } });
+    expect(topicoParaAbrir(casaDe(mi, 'Conjuntos numéricos'))?.id).toBe(b);
+    expect(topicoParaAbrir(casaDe(mi, 'Radiciação'))?.id).toBe(idsDe('Radiciação')[0]);
+  });
+  it('textos de estado', () => {
+    const geral: ProgressoGeral = {};
+    idsDe('Radiciação').forEach((id) => { geral[id] = { lido: 5, ts: 5 }; });
+    geral[idsDe('Triângulos')[0]] = { lido: 5, ts: 5 };
+    const mi = montaMateria(ag, { geral, livro: { t: {}, ult: { id: 'M10.4', ts: 1 } } });
+    expect(linhaEstado(casaDe(mi, 'Radiciação'))).toBe('Completo: 1 tópico.');
+    expect(linhaEstado(casaDe(mi, 'Triângulos'))).toBe('Começado: 1 de 3 tópicos.');
+    expect(linhaEstado(casaDe(mi, 'Estatística'))).toBe('Por fazer: 7 tópicos.');
+    expect(linhaCentro(mi)).toBe('Casa 15 de 30. 1 capítulo completo.');
+  });
+});
+
+describe('busca no tabuleiro: sem acento, palavra inteira ou começo de palavra', () => {
+  const mi = montaMateria(ag, {});
+  it('acha capítulo pelo nome sem acento e acende a casa', () => {
+    const r = buscaMateria(mi, 'estatistica');
+    expect(r.ativa).toBe(true);
+    expect(r.casas.map((c) => c.nome)).toEqual(['Estatística']);
+    expect(r.conj.has(casaDe(mi, 'Estatística').n)).toBe(true);
+    expect(buscaMateria(mi, 'GEOMETRIA').casas.map((c) => c.nome)).toEqual(['Introdução à Geometria plana', 'Geometria espacial', 'Geometria posicional e poliedros', 'Geometria analítica']);
+  });
+  it('acha tópico pelo título e pelos termos de busca do índice (o termo achado vem junto)', () => {
+    const r = buscaMateria(mi, 'radiano');
+    expect(r.topicos.map((x) => x.top.t.id)).toContain('M10.4');
+    const x = r.topicos.find((y) => y.top.t.id === 'M10.4')!;
+    expect(x.casa.nome).toBe('Trigonometria');
+    expect(x.termo && x.termo.toLowerCase()).toContain('radiano');
+    // pelo título vem antes de pelo termo
+    const j = buscaMateria(mi, 'juros');
+    expect(j.topicos.length).toBeGreaterThan(0);
+    const pesos = j.topicos.map((y) => y.peso);
+    expect([...pesos].sort((a, b) => a - b)).toEqual(pesos);
+    expect(j.topicos[0].peso).toBe(0);
+    expect(j.topicos.every((y) => y.casa.nome === 'Matemática financeira')).toBe(true);
+  });
+  it('palavra inteira ou começo de palavra: "seno" não acha "cosseno"', () => {
+    const r = buscaMateria(mi, 'seno');
+    const titulos = r.topicos.map((x) => x.top.t.titulo.toLowerCase());
+    expect(titulos.some((t) => t.includes('lei dos senos'))).toBe(true);
+    expect(titulos.some((t) => t.includes('cosseno') && !/\bsen/.test(t))).toBe(false);
+    expect(buscaMateria(mi, 'nometria').casas).toEqual([]); // meio de palavra não vale
+    expect(buscaMateria(mi, 'trigono').casas.map((c) => c.nome)).toEqual(['Trigonometria']);
+  });
+  it('várias palavras: todas precisam aparecer; sem acento nas duas direções', () => {
+    const r = buscaMateria(mi, 'funcao afim');
+    expect(r.topicos.length).toBeGreaterThan(0);
+    expect(r.topicos.every((x) => /fun[cç][aã]o/i.test(x.top.t.titulo + ' ' + x.top.t.busca.join(' ')))).toBe(true);
+    expect(buscaMateria(mi, 'Função').casas.length).toBe(buscaMateria(mi, 'funcao').casas.length);
+  });
+  it('consulta curta ou vazia não filtra; consulta sem achado filtra (tudo apagado)', () => {
+    expect(buscaMateria(mi, '').ativa).toBe(false);
+    expect(buscaMateria(mi, ' a ').ativa).toBe(false);
+    const nada = buscaMateria(mi, 'zzzzqq');
+    expect(nada.ativa).toBe(true);
+    expect(nada.conj.size + nada.casas.length + nada.topicos.length).toBe(0);
+  });
+});
+
+describe('rota', () => {
+  it('a matéria inteira fica dentro do livro', () => {
+    expect(rotaMateria('mat')).toBe('/m/mat/geral/materia');
+    // nenhum tópico do índice se chama "materia" (o endereço não cobre um tópico)
+    expect(geralMat.topicos.some((t) => t.id === 'materia')).toBe(false);
+  });
+});

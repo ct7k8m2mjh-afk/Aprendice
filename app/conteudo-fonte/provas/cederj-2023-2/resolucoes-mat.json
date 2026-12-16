@@ -407,8 +407,8 @@
    "antes": {
     "texto": "A primeira coluna tem dois zeros: desenvolvendo o determinante por ela (Laplace), só um termo sobrevive, e o determinante vira uma conta 2×2. Nessa conta só aparece log₂(x), então log₃(x) e log₃(2) nem entram. Depois é só resolver log₂(x) = número.",
     "formulas": [
-     "Laplace: det = soma de a_ij·(−1)^(i+j)·menor_ij numa linha ou coluna",
-     "det de [a b; c d] = a·d − b·c",
+     "Laplace: det = soma de a_ij × (−1)^(i+j) × menor_ij numa linha ou coluna",
+     "det de [a b; c d] = a × d − b × c",
      "log₂x = m ⇔ x = 2^m"
     ],
     "simbolos": [
@@ -430,14 +430,14 @@
    "passos": [
     {
      "faz": "Desenvolva pela 1ª coluna",
-     "conta": "det A = (−1)·(−1)^(2+1)·det[log₂x 1/3 ; log₂x 1]",
-     "porque": "Na 1ª coluna só o −1 (linha 2) não é zero. Riscando a linha 2 e a coluna 1, sobra a matriz 2×2 das linhas 1 e 3, colunas 2 e 3.",
+     "conta": "det A = (−1) × (−1)^(2+1) × det[[a, 1/3], [a, 1]]",
+     "porque": "A tem linhas (0, log₂x, 1/3), (−1, log₃x, log₃2) e (0, log₂x, 1). Chame a = log₂x. Na 1ª coluna só o −1 (linha 2) não é zero. Pela regra de Laplace, ele multiplica o 2 × 2 que sobra ao riscar a linha 2 e a coluna 1 (linhas 1 e 3, colunas 2 e 3), com o sinal (−1)^(linha + coluna) = (−1)^(2+1).",
      "tipo": "calcular"
     },
     {
-     "faz": "Calcule o menor 2×2",
-     "conta": "a·1 − (1/3)·a = 2a/3 → det A = (−1)·(−1)·2a/3 = 2a/3",
-     "porque": "Com a = log₂x, o menor vale a − a/3 = 2a/3. Os dois sinais negativos se anulam.",
+     "faz": "Calcule o menor 2 × 2",
+     "conta": "det[[a, 1/3], [a, 1]] = a × 1 − (1/3) × a → 2a/3 | det A = (−1) × (−1) × 2a/3 → det A = 2a/3",
+     "porque": "Diagonal principal menos secundária: a − a/3 = 2a/3. Os dois sinais negativos se anulam.",
      "tipo": "calcular"
     },
     {
@@ -447,20 +447,20 @@
      "tipo": "calcular"
     },
     {
-     "faz": "Volte para x e ligue à alternativa",
-     "conta": "log₂x = 3/2 → x = 2^(3/2) = 2·√2 → alternativa A",
-     "porque": "2^(3/2) = 2¹·2^(1/2) = 2√2, que é positivo, como o logaritmando exige.",
+     "faz": "Volte para x",
+     "conta": "log₂x = 3/2 → x = 2^(3/2) → x = 2¹ × 2^(1/2) → x = 2√2",
+     "porque": "Pela definição de logaritmo, log₂x = m quer dizer x = 2^m; e 2^(1/2) = √2. 2√2 é positivo, como o logaritmando exige: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — x = 2√2",
    "checagem": "Faça por Sarrus, com a = log₂x e b = log₃x: diagonais principais 0·b·1 + a·log₃2·0 + (1/3)·(−1)·a = −a/3; secundárias (1/3)·b·0 + 0·log₃2·a + a·(−1)·1 = −a. det = −a/3 − (−a) = 2a/3, o mesmo resultado.",
    "erradas": {
-    "B": "3√2 não confere: log₂(3√2) ≈ 2,085, e o determinante daria (2/3)·2,085 ≈ 1,39, não 1.",
-    "C": "2√3 não confere: log₂(2√3) ≈ 1,792, e o determinante daria (2/3)·1,792 ≈ 1,19, não 1.",
+    "B": "3√2 não confere: log₂(3√2) ≈ 2,085, e o determinante daria (2/3) × 2,085 ≈ 1,39, não 1.",
+    "C": "2√3 não confere: log₂(2√3) ≈ 1,792, e o determinante daria (2/3) × 1,792 ≈ 1,19, não 1.",
     "D": "3√3 sai de usar log₃x no lugar de log₂x: log₃x = 3/2 dá x = 3^(3/2) = 3√3. Mas o menor que sobra só tem log₂x; com x = 3√3 o determinante dá ≈ 1,58."
    },
-   "armadilha": "Pegar a entrada errada ao riscar linha e coluna: o menor do −1 usa só log₂(x), das linhas 1 e 3.",
+   "armadilha": "Usar log₃x, que está na linha riscada, no lugar de log₂x: log₃x = 3/2 dá x = 3√3, alternativa D. O 2 × 2 que sobra do −1 só tem log₂x, das linhas 1 e 3.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de x para o qual o determinante da matriz vale 1.",
@@ -476,11 +476,11 @@
   ],
   "quadro": [
    {
-    "linha": "det A = (−1)·(−1)^(2+1)·(a·1 − (1/3)·a)",
+    "linha": "det A = (−1) × (−1)^(2+1) × det[[a, 1/3], [a, 1]]",
     "nota": "Laplace pela 1ª coluna"
    },
    {
-    "linha": "det A = 2a/3",
+    "linha": "det[[a, 1/3], [a, 1]] = a × 1 − (1/3) × a → 2a/3 | det A = (−1) × (−1) × 2a/3 → det A = 2a/3",
     "nota": "sinais se anulam"
    },
    {
@@ -488,7 +488,7 @@
     "nota": "isolar a = log₂x"
    },
    {
-    "linha": "x = 2^(3/2) = 2√2",
+    "linha": "log₂x = 3/2 → x = 2^(3/2) → x = 2¹ × 2^(1/2) → x = 2√2",
     "nota": "definição de log"
    }
   ],
@@ -502,7 +502,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0077"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8e9d8143": {
   "n": "34",
@@ -538,14 +541,14 @@
    "passos": [
     {
      "faz": "Troque x por π/12 na fórmula",
-     "conta": "sen²(π/12) = (1 − cos(2 · π/12))/2 → sen²(π/12) = (1 − cos(π/6))/2",
+     "conta": "sen²(π/12) = (1 − cos(2 × π/12))/2 → sen²(π/12) = (1 − cos(π/6))/2",
      "porque": "A fórmula vale para todo x real; o dobro de π/12 é π/6, um arco notável.",
      "tipo": "calcular"
     },
     {
      "faz": "Use cos(π/6) e simplifique",
-     "conta": "(1 − √3/2)/2 → ((2 − √3)/2)/2 → (2 − √3)/4",
-     "porque": "Escreva 1 como 2/2 para juntar o numerador; dividir por 2 de novo põe 4 no denominador.",
+     "conta": "sen²(π/12) = (1 − √3/2)/2 → sen²(π/12) = ((2 − √3)/2)/2 → sen²(π/12) = (2 − √3)/4",
+     "porque": "cos(π/6) = cos 30° = √3/2. Escreva 1 como 2/2 para juntar o numerador; dividir por 2 de novo põe 4 no denominador.",
      "tipo": "calcular"
     },
     {
@@ -556,19 +559,19 @@
     },
     {
      "faz": "Escolha o sinal pelo quadrante",
-     "conta": "0 < π/12 < π/2 → sen(π/12) > 0 → sen(π/12) = (√(2 − √3))/2",
-     "porque": "π/12 = 15° está no 1º quadrante, onde o seno é positivo. Isso é a alternativa C.",
+     "conta": "sen(π/12) = (√(2 − √3))/2",
+     "porque": "π/12 = 15° está entre 0 e π/2, o 1º quadrante (primeiro quarto da volta), onde o seno é positivo: fica o sinal +. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — sen(π/12) = (√(2 − √3))/2",
    "checagem": "Valor numérico: √3 ≈ 1,732, então 2 − √3 ≈ 0,268, √0,268 ≈ 0,518 e 0,518/2 ≈ 0,259. A calculadora dá sen 15° ≈ 0,2588. Fecha.",
    "erradas": {
-    "A": "A sai de esquecer o 2 do denominador da fórmula: sen² = 1 − √3/2 = (2 − √3)/2. Teste: √((2 − √3)/2) ≈ 0,366, que não é sen 15° ≈ 0,259.",
-    "B": "B junta dois erros: esquece o 2 do denominador (fica (2 − √3)/2) e toma a raiz negativa. Em π/12, no 1º quadrante, o seno é positivo.",
-    "D": "D tem o módulo certo, mas o sinal negativo. π/12 está no 1º quadrante, onde o seno é positivo; o sinal − seria de um arco do 3º ou 4º quadrante."
+    "A": "Sai de esquecer o 2 do denominador da fórmula: sen²(π/12) = 1 − √3/2 = (2 − √3)/2. Teste: √((2 − √3)/2) ≈ 0,366, que não é sen 15° ≈ 0,259.",
+    "B": "Junta dois erros: esquece o 2 do denominador (fica (2 − √3)/2) e toma a raiz negativa. Em π/12, no 1º quadrante, o seno é positivo.",
+    "D": "O módulo está certo, mas o sinal é negativo. π/12 está no 1º quadrante, onde o seno é positivo; seno negativo seria de um arco do 3º ou 4º quadrante."
    },
-   "armadilha": "A fórmula dá sen², não sen: depois da raiz é o quadrante de π/12 que decide o sinal.",
+   "armadilha": "Esquecer o 2 do denominador da fórmula e tirar a raiz de 1 − √3/2 = (2 − √3)/2 leva à alternativa A; com o 2, sen²(π/12) = (2 − √3)/4, e a raiz de 4 sai como 2.",
    "alerta": "",
    "essencial": {
     "pede": "O valor exato de sen(π/12).",
@@ -585,23 +588,15 @@
   "quadro": [
    {
     "linha": "sen²(π/12) = (1 − cos(π/6))/2",
-    "nota": "x = π/12, então 2x = π/6"
-   },
-   {
-    "linha": "sen²(π/12) = (1 − √3/2)/2",
-    "nota": "cos(π/6) = √3/2"
+    "nota": "2 × π/12 = π/6"
    },
    {
     "linha": "sen²(π/12) = (2 − √3)/4",
-    "nota": "1 vira 2/2 e o 2 de baixo vai para o denominador"
+    "nota": "cos(π/6) = √3/2 e 1 vira 2/2"
    },
    {
     "linha": "sen(π/12) = ±(√(2 − √3))/2",
     "nota": "raiz quadrada: √4 = 2"
-   },
-   {
-    "linha": "sen(π/12) = (√(2 − √3))/2",
-    "nota": "1º quadrante: seno positivo"
    }
   ],
   "visual": null,
@@ -614,6 +609,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

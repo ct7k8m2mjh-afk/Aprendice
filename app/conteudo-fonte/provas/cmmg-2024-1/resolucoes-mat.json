@@ -131,14 +131,14 @@
    "passos": [
     {
      "faz": "Converta a altura para cm",
-     "conta": "h = 53,8 mm → 53,8/10 = 5,38 cm",
-     "porque": "O raio está em cm; para o volume sair em cm³, a altura também precisa estar em cm.",
+     "conta": "h = 53,8/10 → h = 5,38 cm",
+     "porque": "Cada 1 cm tem 10 mm. O raio (12,25 cm) está em cm; para o volume sair em cm³, a altura também precisa estar em cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o volume do reservatório",
-     "conta": "V = 3,1 × 12,25² × 5,38 = 3,1 × 150,0625 × 5,38 ≈ 2502,7 cm³",
-     "porque": "Área da base com π = 3,1 vezes a altura; 2502,7 cm³ = 2502,7 mL.",
+     "conta": "V = π × r² × h → V = 3,1 × 12,25² × 5,38 → V = 3,1 × 150,0625 × 5,38 → V ≈ 2502,7 cm³",
+     "porque": "Volume do cilindro: área da base (π × r²) vezes a altura, com π = 3,1. Na figura, os 12,25 cm vão do centro à borda da base: são o raio. Como 1 cm³ = 1 mL, são 2502,7 mL.",
      "tipo": "calcular"
     },
     {
@@ -155,19 +155,19 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "≈ 163 mL → alternativa A",
-     "porque": "O pedido é o volume da alocação, não o da preservação.",
+     "conta": "",
+     "porque": "O pedido é o volume da alocação, não o da preservação: cerca de 163 mL, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — aproximadamente 163 mL",
    "checagem": "Some as duas partes: preservação 0,935 × 2502,7 ≈ 2340,1 mL e alocação 162,7 mL dão 2502,8 mL, o volume inteiro (diferença só de arredondamento).",
    "erradas": {
-    "B": "175 mL não confere: é cerca de 7% de 2502,7 mL (175 ÷ 2502,7 ≈ 0,070), e a alocação é 6,5%.",
-    "C": "232 mL não confere: corresponde a cerca de 9,3% do volume (232 ÷ 2502,7 ≈ 0,093), e não aos 6,5% que sobram.",
-    "D": "250 mL não confere: é praticamente 10% do volume (2502,7 × 0,1 ≈ 250,3 mL), e a parte da alocação é 100 − 93,5 = 6,5%."
+    "B": "175 mL sai de arredondar 93,5% para 93% e tomar o restante como 7%: 0,07 × 2502,7 ≈ 175 mL. O restante é 100% − 93,5% = 6,5%.",
+    "C": "232 mL não confere: 232/2502,7 ≈ 0,093, cerca de 9,3% do volume, e a alocação fica com 6,5%.",
+    "D": "250 mL não confere: 250/2502,7 ≈ 0,10, cerca de 10% do volume, e a alocação fica com 6,5%."
    },
-   "armadilha": "Raio em centímetros e altura em milímetros: sem converter 53,8 mm para 5,38 cm, o volume sai dez vezes maior.",
+   "armadilha": "Arredondar 93,5% para 93% e usar 7% do volume: 0,07 × 2502,7 ≈ 175 mL, a alternativa B. O que sobra para a alocação é 6,5%.",
    "alerta": "",
    "essencial": {
     "pede": "O volume, em mL, dos 6,5% da capacidade reservados à alocação.",
@@ -183,23 +183,19 @@
   ],
   "quadro": [
    {
-    "linha": "h = 53,8/10 = 5,38 cm",
+    "linha": "h = 53,8/10 → h = 5,38 cm",
     "nota": "mm para cm"
    },
    {
-    "linha": "V = 3,1 × 12,25² × 5,38",
+    "linha": "V = π × r² × h → V = 3,1 × 12,25² × 5,38 → V = 3,1 × 150,0625 × 5,38 → V ≈ 2502,7 cm³",
     "nota": "volume do cilindro"
-   },
-   {
-    "linha": "V = 3,1 × 150,0625 × 5,38 ≈ 2502,7 cm³",
-    "nota": "12,25² = 150,0625"
    },
    {
     "linha": "100% − 93,5% = 6,5%",
     "nota": "parte da alocação"
    },
    {
-    "linha": "0,065 × 2502,7 ≈ 162,7 ≈ 163 mL",
+    "linha": "0,065 × 2502,7 ≈ 162,7 mL ≈ 163 mL",
     "nota": "1 cm³ = 1 mL"
    }
   ],
@@ -213,7 +209,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P36018f23": {
   "n": "58",
@@ -227,7 +226,7 @@
    "antes": {
     "texto": "A tabela não lista uma funcionária por linha: cada tempo de afastamento aparece com o número de pacientes que precisaram dele. A média é ponderada pela frequência: multiplique cada tempo pelo número de pacientes, some e divida pelo total de pacientes, não pelo número de linhas.",
     "formulas": [
-     "média = soma de (tempo × pacientes) ÷ total de pacientes"
+     "média = soma de (tempo × pacientes)/total de pacientes"
     ],
     "simbolos": [
      [
@@ -250,31 +249,25 @@
     },
     {
      "faz": "Multiplique cada tempo pela frequência",
-     "conta": "15·2 + 20·2 + 25·1 + 30·2 + 35·1 + 40·1 + 45·0 + 50·1 → 30 + 40 + 25 + 60 + 35 + 40 + 0 + 50 = 280 dias",
+     "conta": "15 × 2 + 20 × 2 + 25 × 1 + 30 × 2 + 35 × 1 + 40 × 1 + 45 × 0 + 50 × 1 → 30 + 40 + 25 + 60 + 35 + 40 + 0 + 50 = 280",
      "porque": "Somar tempo × pacientes dá o total de dias de afastamento do grupo inteiro. A linha de 45 dias tem 0 pacientes e não soma nada.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo total de pacientes",
-     "conta": "280/10 = 28 dias",
-     "porque": "Distribuir os 280 dias igualmente entre as 10 pacientes dá o afastamento médio de cada uma.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "28 dias → alternativa C",
-     "porque": "É o tempo médio por funcionária que a assistente social apresentou.",
+     "conta": "280/10 = 28",
+     "porque": "Distribuir os 280 dias igualmente entre as 10 pacientes dá o afastamento médio: 28 dias, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 28 dias",
-   "checagem": "Pelo desvio em torno de 30 dias: (−15)·2 + (−10)·2 + (−5)·1 + 0·2 + 5·1 + 10·1 + 20·1 = −30 − 20 − 5 + 5 + 10 + 20 = −20; dividido por 10 dá −2, e 30 − 2 = 28. Fecha.",
+   "checagem": "Pelo desvio em torno de 30 dias: (−15) × 2 + (−10) × 2 + (−5) × 1 + 0 × 2 + 5 × 1 + 10 × 1 + 20 × 1 = −30 − 20 − 5 + 5 + 10 + 20 = −20 | −20/10 = −2 | 30 − 2 = 28.",
    "erradas": {
     "A": "25 dias não confere: 25 × 10 pacientes = 250 dias, e a tabela soma 280 dias de afastamento.",
     "B": "27 dias não confere: 27 × 10 = 270 dias, 10 a menos que os 280 da tabela.",
     "D": "30 dias não confere: é um dos tempos mais frequentes (2 pacientes), mas 30 × 10 = 300 dias, mais que os 280 da tabela."
    },
-   "armadilha": "Fazer a média dos tempos da coluna sem pesar pelo número de pacientes, ou dividir pelo número de linhas em vez do número de pacientes.",
+   "armadilha": "Escolher 30 dias, um dos tempos que mais se repetem (2 pacientes), como se fosse a média (alternativa D). A média pesa cada tempo pelo número de pacientes: 280/10 = 28.",
    "alerta": "",
    "essencial": {
     "pede": "O tempo médio de afastamento por funcionária.",
@@ -312,7 +305,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf05e8355": {
   "n": "60",
@@ -349,20 +345,20 @@
    "passos": [
     {
      "faz": "Iguale o modelo a 500",
-     "conta": "500 = 800/(200 · e^(−0,24T) + 1) → 200 · e^(−0,24T) + 1 = 800/500 = 1,6",
+     "conta": "500 = 800/(200 × e^(−0,24T) + 1) → 200 × e^(−0,24T) + 1 = 800/500 = 1,6",
      "porque": "O denominador passa multiplicando o 500, e o 500 passa dividindo o 800.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a exponencial",
-     "conta": "200 · e^(−0,24T) = 1,6 − 1 = 0,6 → e^(−0,24T) = 0,6/200 = 0,003",
+     "conta": "200 × e^(−0,24T) = 1,6 − 1 = 0,6 → e^(−0,24T) = 0,6/200 = 0,003",
      "porque": "O 1 passa subtraindo e o 200 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique o ln",
-     "conta": "−0,24T = ln(3/1000) = ln 3 − 3 · ln 10 → −0,24T = 1,1 − 6,9 = −5,8",
-     "porque": "0,003 = 3/1000 = 3/10³: o log do quociente vira diferença e o expoente 3 desce multiplicando.",
+     "conta": "−0,24T = ln(3/1000) = ln 3 − 3 × ln 10 → −0,24T = 1,1 − 6,9 = −5,8",
+     "porque": "ln é o logaritmo na base e e desfaz a exponencial: se e^a = b, então a = ln b. 0,003 = 3/1000 = 3/10³: o ln do quociente vira diferença e o expoente 3 desce multiplicando. ln 3 = 1,1 e ln 10 = 2,3 são os dados.",
      "tipo": "calcular"
     },
     {
@@ -373,19 +369,19 @@
     },
     {
      "faz": "Ligue ao intervalo",
-     "conta": "22 < 24,2 < 26 → alternativa D",
-     "porque": "24,2 dias está entre 22 e 26.",
+     "conta": "22 < 24,2 < 26",
+     "porque": "24,2 dias está entre 22 e 26: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 22 < T < 26",
    "checagem": "Confira nas pontas do intervalo: P(22) = 800/(200 · e^(−5,28) + 1) ≈ 396 e P(26) = 800/(200 · e^(−6,24) + 1) ≈ 576. A população passa de 500 entre os dias 22 e 26.",
    "erradas": {
-    "A": "A sai de errar uma casa na divisão: 0,6/200 lido como 0,03 dá −0,24T = 1,1 − 2 · 2,3 = −3,5 e T ≈ 14,6. O certo é 0,003.",
-    "B": "B não confere: P(19) = 800/(200 · e^(−4,56) + 1) ≈ 259, ainda bem abaixo de 500; no dia 19 a população não chegou lá.",
-    "C": "C sai de esquecer de tirar o 1: 200 · e^(−0,24T) = 1,6 dá e^(−0,24T) = 0,008 e T ≈ 20,1. Mas P(22) ≈ 396 ainda é menor que 500."
+    "A": "Quem erra uma casa na divisão e escreve 0,6/200 = 0,03 = 3/100 chega a −0,24T = ln 3 − 2 × ln 10 = 1,1 − 4,6 = −3,5 e T = 3,5/0,24 ≈ 14,6. O certo é 0,6/200 = 0,003 = 3/1000.",
+    "B": "Nenhuma conta com os dados cai entre 16 e 19. O engano mais perto é errar uma casa na divisão (0,6/200 lido como 0,03), que dá T ≈ 14,6. E o dia 19 é cedo demais: P(19) = 800/(200 × e^(−4,56) + 1) ≈ 259, bem abaixo de 500.",
+    "C": "Quem esquece de tirar o 1 faz 200 × e^(−0,24T) = 1,6, chega a e^(−0,24T) = 1,6/200 = 0,008 e a T ≈ 20,1. Mas o 1 sai antes: 1,6 − 1 = 0,6; e P(22) ≈ 396 ainda é menor que 500."
    },
-   "armadilha": "Do denominador, o 1 tem de sair antes de dividir por 200: sobra 0,6, e não 1,6.",
+   "armadilha": "Do denominador, o 1 tem de sair antes de dividir por 200: sobra 0,6, e não 1,6. Quem divide 1,6 por 200 chega a T ≈ 20,1, alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "O intervalo de tempo em que a população chega a 500 microrganismos.",
@@ -401,19 +397,19 @@
   ],
   "quadro": [
    {
-    "linha": "200 · e^(−0,24T) + 1 = 800/500 = 1,6",
+    "linha": "200 × e^(−0,24T) + 1 = 800/500 = 1,6",
     "nota": "denominador passa multiplicando"
    },
    {
-    "linha": "e^(−0,24T) = 0,6/200 = 3/1000",
+    "linha": "e^(−0,24T) = 0,6/200 = 0,003",
     "nota": "tira o 1 e divide por 200"
    },
    {
-    "linha": "−0,24T = 1,1 − 3 · 2,3 = −5,8",
-    "nota": "ln 3 − 3 · ln 10"
+    "linha": "−0,24T = 1,1 − 6,9 = −5,8",
+    "nota": "ln 3 − 3 × ln 10"
    },
    {
-    "linha": "T = 5,8/0,24 ≈ 24,2",
+    "linha": "T = 5,8/0,24 ≈ 24,2 dias",
     "nota": "o −0,24 passa dividindo"
    }
   ],
@@ -432,7 +428,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P919e80b5": {
   "n": "59",
@@ -464,26 +463,26 @@
    "passos": [
     {
      "faz": "Conte os fumantes",
-     "conta": "300 − 120 = 180 fumantes",
-     "porque": "Das 300 pessoas, 120 não fumam; as outras fumam. Esse 180 é o novo denominador.",
+     "conta": "300 − 120 = 180",
+     "porque": "Das 300 pessoas, 120 não fumam; as outras 180 fumam. Esse 180 é o novo denominador. O dado dos 80 homens a menos não entra na conta.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida os fumantes entre homens e mulheres",
-     "conta": "h + 2h = 180 → 3h = 180 → h = 60",
-     "porque": "As mulheres fumantes são o dobro dos homens fumantes. O 3 que multiplica h passa dividindo: 180 ÷ 3 = 60 homens fumantes (e 120 mulheres).",
+     "conta": "h + 2h = 180 → 3h = 180 → h = 180/3 → h = 60",
+     "porque": "Chame de h os homens fumantes; as mulheres fumantes são o dobro, 2h. O 3 que multiplica h passa dividindo: 60 homens fumantes (e 120 mulheres).",
      "tipo": "calcular"
     },
     {
      "faz": "Tire os homens do aromatizado",
-     "conta": "60 − 15 = 45 homens só de cigarro comum",
-     "porque": "15 homens fumantes consomem só o aromatizado; como não há quem consuma os dois, os outros 45 não consomem aromatizado.",
+     "conta": "60 − 15 = 45",
+     "porque": "15 homens fumantes consomem só o aromatizado; como ninguém consome os dois, os outros 45 fumam só o cigarro comum.",
      "tipo": "calcular"
     },
     {
-     "faz": "Divida pelos fumantes e ligue à alternativa",
-     "conta": "P = 45/180 = 1/4 → alternativa B",
-     "porque": "Dado que é fumante, o sorteio é entre os 180 fumantes; 45 deles são homens que não consomem aromatizado.",
+     "faz": "Divida pelos fumantes",
+     "conta": "45/180 = 1/4",
+     "porque": "Já se sabe que é fumante: o sorteio é entre os 180 fumantes, e 45 deles são homens que não consomem aromatizado. Simplificando por 45: 1/4, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -494,7 +493,7 @@
     "C": "1/3 sai de parar em \"homem fumante\": 60/180 = 1/3, sem tirar os 15 que consomem o aromatizado.",
     "D": "3/5 sai de calcular a chance de a pessoa ser fumante: 180/300 = 3/5, que não é o que se pede."
    },
-   "armadilha": "O \"sabendo-se que é fumante\" troca o denominador de 300 para 180.",
+   "armadilha": "Dividir pelos 300 entrevistados: 45/300 = 3/20, alternativa A. \"Sabendo-se que é fumante\" troca o denominador para os 180 fumantes.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de ser homem que não consome aromatizado, sabendo que a pessoa sorteada é fumante.",
@@ -510,15 +509,15 @@
   ],
   "quadro": [
    {
-    "linha": "fumantes = 300 − 120 = 180",
+    "linha": "300 − 120 = 180",
     "nota": "novo espaço amostral"
    },
    {
-    "linha": "h + 2h = 180 → 3h = 180",
+    "linha": "3h = 180",
     "nota": "mulheres fumantes são o dobro"
    },
    {
-    "linha": "h = 180/3 = 60",
+    "linha": "h = 180/3",
     "nota": "o 3 passa dividindo"
    },
    {
@@ -526,7 +525,7 @@
     "nota": "homens fumantes sem aromatizado"
    },
    {
-    "linha": "P = 45/180 = 1/4",
+    "linha": "45/180 = 1/4",
     "nota": "favoráveis sobre fumantes"
    }
   ],
@@ -540,6 +539,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

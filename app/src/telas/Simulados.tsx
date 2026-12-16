@@ -122,9 +122,10 @@ function DestaqueProvas({ grupos, feitos }: { grupos: [string, IndiceProva[]][];
                   const det = `${plural(ed.questoes, 'questão', 'questões')}${ed.duracao_horas ? ` · ${String(ed.duracao_horas).replace('.', ',')} h` : ''}`;
                   return (
                     <span key={ed.id} role="listitem" className="sm2-li"><a tabIndex={vez ? undefined : -1} href={`#/simulados/prova/${encodeURIComponent(ed.id)}`} className={'sm2-ano' + (feito ? ' feito' : '')}
-                      title={feito ? `${ed.titulo} · feito: ${feito.acertos} de ${feito.total}` : `${ed.titulo} · ${det}`} aria-label={`${ed.titulo}, ${det}${feito ? `, feito: ${feito.acertos} de ${feito.total}` : ''}`}>
+                      title={feito ? `${ed.titulo} · feito: ${feito.acertos} de ${feito.total}` : `${ed.titulo} · ${det}`}>
                       <b className="num">{ed.ano}</b>{romano && <small>{romano}</small>}
                       {feito && feito.pct !== null && <i className="num">{feito.pct}%</i>}
+                      <span className="sr">{`: ${ed.titulo}, ${det}${feito ? `, feito: ${feito.acertos} de ${feito.total}` : ''}`}</span>
                     </a></span>
                   );
                 })}
@@ -268,9 +269,10 @@ function ConviteProvas({ grupos, feitos, andamentos }: { grupos: [string, Indice
                     return (
                       <li key={x.ed.id}>
                         <Link tabIndex={tab} to={endereco(x.ed.id, pt)}
-                          className={'sm3-ano' + (m.certo ? ' feito' : '') + (x.ed.id === c.ed.id ? ' agora' : '')} title={x.ed.titulo} aria-label={`${x.ed.titulo}, ${m.fala}`}>
+                          className={'sm3-ano' + (m.certo ? ' feito' : '') + (x.ed.id === c.ed.id ? ' agora' : '')} title={x.ed.titulo}>
                           <b className="num">{x.ed.ano}{x.romano && <i>{x.romano}</i>}</b>
                           <small className="num">{m.certo && <Icone nome="check" tam={13} />}{m.texto}</small>
+                          <span className="sr">{`: ${x.ed.titulo}, ${m.fala}`}</span>
                         </Link>
                       </li>
                     );
@@ -421,9 +423,10 @@ export function Simulados() {
                           : `${plural(ed.questoes, 'questão', 'questões')}${ed.duracao_horas ? ` · ${String(ed.duracao_horas).replace('.', ',')} h` : ''}`;
                         return (
                           <span key={ed.id} role="listitem" className="sm2-li"><a href={`#/simulados/prova/${encodeURIComponent(ed.id)}`} className={'sm2-ano' + (feito ? ' feito' : '')}
-                            title={feito ? `${ed.titulo} · feito: ${feito.acertos} de ${feito.total}` : `${ed.titulo} · ${det}`} aria-label={`${ed.titulo}, ${det}${feito ? `, feito: ${feito.acertos} de ${feito.total}` : ''}`}>
+                            title={feito ? `${ed.titulo} · feito: ${feito.acertos} de ${feito.total}` : `${ed.titulo} · ${det}`}>
                             <b className="num">{ed.ano}</b>{romano && <small>{romano}</small>}
                             {feito && feito.pct !== null && <i className="num">{feito.pct}%</i>}
+                      <span className="sr">{`: ${ed.titulo}, ${det}${feito ? `, feito: ${feito.acertos} de ${feito.total}` : ''}`}</span>
                           </a></span>
                         );
                       })}

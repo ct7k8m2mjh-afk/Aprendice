@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'react';
 import type { CartaoTeoria, MateriaId } from './tipos';
 import type { RevisaoGeral } from '../logica/revisaoGeral';
+import type { Licao } from '../logica/revisaoLivro';
 
 const PREVIA = import.meta.env.VITE_PREVIA === '1';
 const BASE = import.meta.env.BASE_URL + 'conteudo/';
@@ -74,7 +75,9 @@ export interface IndiceRevisao { materia: MateriaId; obra?: string; temas: Recor
   /** há resumos por subtema (revisao/resumos.json) */ resumos?: boolean;
   /** revisão geral da matéria (comando 37, revisao/geral.json): número de tópicos, imagens do dono já convertidas e,
    *  em Filosofia e Sociologia, quantos tópicos em cada parte */
-  geral?: { n: number; imagens?: number; partes?: Record<string, number> } }
+  geral?: { n: number; imagens?: number; partes?: Record<string, number> };
+  /** revisão em livro: ids dos tópicos da revisão geral que já têm a lição completa (revisao/licoes/<id>.json) */
+  licoes?: string[] }
 
 const VAZIO: IndiceRevisao = { materia: 'fis', temas: {} };
 const cacheIndice = new Map<MateriaId, Promise<IndiceRevisao>>();
@@ -198,4 +201,32 @@ export function useGeral(m: MateriaId | null | undefined): RevisaoGeral | null |
     return () => { vivo = false; };
   }, [m]);
   return x;
+}
+
+const cacheLicao = new Map<string, Promise<Licao | null>>();
+/** Lição completa de um tópico da revisão em livro (docs/revisao/FORMATO-LICAO.md): só busca quando o índice diz que
+ *  existe (nada de 404). null = o tópico ainda não tem lição (o livro mostra o resumo da revisão geral). */
+export function carregaLicao(m: MateriaId, id: string): Promise<Licao | null> {
+  const k = m + '/' + id;
+  let p = cacheLicao.get(k);
+  if (!p) {
+    p = carregaIndiceRevisao(m).then((ind) => (ind.licoes?.includes(id) && !PREVIA
+      ? fetch(BASE + m + '/revisao/licoes/' + encodeURIComponent(id) + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      : null));
+    cacheLicao.set(k, p);
+  }
+  return p;
+}
+/** undefined = carregando; null = o tópico não tem lição */
+export function useLicao(m: MateriaId | null | undefined, id: string | null | undefined): Licao | null | undefined {
+  const [x, setX] = useState<{ k: string; l: Licao | null } | undefined>(undefined);
+  const k = m && id ? m + '/' + id : '';
+  useEffect(() => {
+    if (!m || !id) return;
+    let vivo = true;
+    carregaLicao(m, id).then((l) => { if (vivo) setX({ k: m + '/' + id, l }); });
+    return () => { vivo = false; };
+  }, [m, id]);
+  if (!k) return null;
+  return x && x.k === k ? x.l : undefined;
 }

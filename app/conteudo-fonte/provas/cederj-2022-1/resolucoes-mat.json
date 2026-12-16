@@ -314,25 +314,25 @@
     {
      "faz": "Substitua t = 3 e cancele a",
      "conta": "a × 2^(−3b) = 3a → 2^(−3b) = 3",
-     "porque": "a é não nulo, então pode dividir os dois lados por a.",
+     "porque": "f(3) é a função com t = 3: o expoente −bt vira −3b, e o enunciado diz que f(3) = 3a. Como a não é zero, pode dividir os dois lados por a.",
      "tipo": "calcular"
     },
     {
      "faz": "Passe para logaritmo",
      "conta": "−3b = log₂ 3 → b = −(log₂ 3)/3",
-     "porque": "Pela definição, o expoente que leva 2 até 3 é log₂ 3; o −3 que multiplica vai dividindo.",
+     "porque": "log₂ 3 é o expoente a que se eleva 2 para dar 3; então, se 2^(−3b) = 3, o expoente −3b é log₂ 3. O −3 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Estime log₂ 3",
-     "conta": "2 < 3 < 4 → 1 < log₂ 3 < 2 → −2/3 < b < −1/3",
-     "porque": "Dividindo por −3, as desigualdades se invertem.",
+     "conta": "2^1 < 3 < 2^2 → 1 < log₂ 3 < 2 → −2/3 < b < −1/3",
+     "porque": "2^1 = 2 e 2^2 = 4; como 3 está entre 2 e 4, o expoente que leva 2 até 3 está entre 1 e 2. Dividindo por −3, as desigualdades se invertem.",
      "tipo": "comparar"
     },
     {
      "faz": "Classifique b",
-     "conta": "b negativo e maior que −1 → alternativa D",
-     "porque": "Todo o intervalo de b está entre −1 e 0.",
+     "conta": "−1 < −2/3 < b < −1/3 < 0",
+     "porque": "Todo o intervalo de b está entre −1 e 0: b é negativo e maior que −1, a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -340,10 +340,10 @@
    "checagem": "Valor numérico: log₂ 3 ≈ 1,585, então b ≈ −1,585/3 ≈ −0,528. Confira: 2^(−3 × (−0,528)) = 2^1,585 ≈ 3.",
    "erradas": {
     "A": "Positivo e menor que 1 sai de perder o sinal do expoente: 2^(3b) = 3 daria b ≈ 0,528.",
-    "B": "Positivo e maior que 1 não confere: com b > 0, 2^(−3b) é menor que 1 e não pode dar 3.",
-    "C": "Negativo e menor que −1 não confere: com b < −1, −3b > 3 e 2^(−3b) > 8, não 3."
+    "B": "Positivo e maior que 1 sai de dois enganos juntos: perder o sinal do expoente e esquecer de dividir por 3, tomando b = log₂ 3 ≈ 1,58. Com b > 0, 2^(−3b) é menor que 1 e não pode dar 3.",
+    "C": "Negativo e menor que −1 sai de esquecer de dividir por 3: de −3b = log₂ 3, quem escreve b = −log₂ 3 ≈ −1,58. O 3 também multiplica o b, então b = −(log₂ 3)/3 ≈ −0,53."
    },
-   "armadilha": "O expoente é −bt: o sinal de menos faz b sair negativo.",
+   "armadilha": "Esquecer o sinal de menos do expoente dá 2^(3b) = 3 e b ≈ 0,53, positivo e menor que 1: alternativa A. Com o menos, b = −(log₂ 3)/3 ≈ −0,53, negativo e maior que −1.",
    "alerta": "",
    "essencial": {
     "pede": "O sinal e o tamanho de b sabendo que f(3) = 3a.",
@@ -393,7 +393,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0057"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf5bd9055": {
   "n": "34",
@@ -432,25 +435,19 @@
     {
      "faz": "Monte a condição com P(x, y)",
      "conta": "(x − 4)² + y² + x² + (y + 4)² = 32",
-     "porque": "PA² e PB² escritos pela fórmula da distância, somados e igualados a AB².",
+     "porque": "Distância ao quadrado entre dois pontos, pelo teorema de Pitágoras: PA² = (x − 4)² + (y − 0)² e PB² = (x − 0)² + (y + 4)². Somados e igualados a AB².",
      "tipo": "calcular"
     },
     {
      "faz": "Desenvolva e simplifique",
      "conta": "2x² + 2y² − 8x + 8y + 32 = 32 → x² + y² − 4x + 4y = 0",
-     "porque": "O 32 sai dos dois lados e tudo se divide por 2.",
+     "porque": "(x − 4)² = x² − 8x + 16 e (y + 4)² = y² + 8y + 16; somando tudo sai 2x² + 2y² − 8x + 8y + 32. O 32 sai dos dois lados e tudo se divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Complete quadrados",
      "conta": "(x − 2)² + (y + 2)² = 4 + 4 = 8",
-     "porque": "Centro (2, −2), que é o ponto médio de AB, e raio √8 = 2√2, que é metade de AB = √32.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Identifique a curva",
-     "conta": "(x − 2)² + (y + 2)² = 8 → circunferência",
-     "porque": "É a circunferência de diâmetro AB, alternativa D.",
+     "porque": "x² − 4x + 4 = (x − 2)² e y² + 4y + 4 = (y + 2)²: somando 4 + 4 dos dois lados fica (x − 2)² + (y + 2)² = 8. É a forma (x − a)² + (y − b)² = r² da circunferência: centro (2, −2), o ponto médio de AB, e raio √8 = 2√2, metade de AB = √32. Alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -461,7 +458,7 @@
     "B": "Parábola teria só um termo ao quadrado (só x² ou só y²); a equação x² + y² − 4x + 4y = 0 tem os dois, com o mesmo coeficiente.",
     "C": "Elipse teria x² e y² com coeficientes diferentes (ou soma das distâncias constante, não dos quadrados); aqui os coeficientes são iguais, 1 e 1."
    },
-   "armadilha": "A palavra 'soma' lembra a definição da elipse, mas na elipse a soma é das distâncias, não dos quadrados das distâncias.",
+   "armadilha": "A palavra 'soma' lembra a definição da elipse (um oval) e leva à alternativa C, mas na elipse a soma é das distâncias, não dos quadrados das distâncias.",
    "alerta": "",
    "essencial": {
     "pede": "Que curva formam os pontos com PA² + PB² = AB².",
@@ -503,7 +500,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P99a448d4": {
   "n": "35",

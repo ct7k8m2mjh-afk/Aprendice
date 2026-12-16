@@ -230,43 +230,43 @@
     {
      "faz": "Iguale as funções",
      "conta": "2^x − 8 = 1/2^x − 4 → u − 8 = 1/u − 4 → u − 4 = 1/u",
-     "porque": "Com u = 2^x; some 4 nos dois lados.",
+     "porque": "No ponto P as duas funções têm o mesmo y, então f(x) = g(x). Chamando 2^x de u (troca de variável), 1/2^x vira 1/u e a equação fica só com u. Depois, some 4 nos dois lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Chegue ao 2º grau",
      "conta": "u² − 4u = 1 → u² − 4u − 1 = 0",
-     "porque": "Multiplique por u.",
+     "porque": "Multiplique os dois lados por u (u = 2^x nunca é zero) para tirar a fração: u × u = u², 4 × u = 4u e 1/u × u = 1. Depois o 1 passa subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "Δ = 16 + 4 = 20 → u = (4 ± 2√5)/2 = 2 ± √5",
-     "porque": "√20 = 2√5.",
+     "conta": "Δ = (−4)² − 4 × 1 × (−1) = 16 + 4 = 20 | u = (4 ± √20)/2 = (4 ± 2√5)/2 = 2 ± √5",
+     "porque": "É uma equação do 2.º grau, au² + bu + c = 0 com a = 1, b = −4 e c = −1, resolvida pela fórmula de Bhaskara: Δ = b² − 4ac e u = (−b ± √Δ)/(2a). E √20 = √(4 × 5) = 2√5.",
      "tipo": "calcular"
     },
     {
      "faz": "Descarte a raiz negativa",
-     "conta": "2 − √5 < 0 → u = 2 + √5",
+     "conta": "2 − √5 ≈ −0,24 < 0 | u = 2 + √5",
      "porque": "2^x nunca é negativo, e √5 ≈ 2,24.",
      "tipo": "eliminar"
     },
     {
      "faz": "Volte a x",
-     "conta": "2^x = 2 + √5 → x = log₂ (2 + √5) → alternativa A",
-     "porque": "Definição de logaritmo.",
+     "conta": "2^x = 2 + √5 → x = log₂ (2 + √5)",
+     "porque": "log₂ N é o expoente a que se eleva 2 para dar N. Se 2^x = 2 + √5, então x = log₂ (2 + √5), a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — log₂ (2 + √5)",
    "checagem": "Com u = 2 + √5 ≈ 4,24: f = 4,24 − 8 ≈ −3,76 e g = 1/4,24 − 4 ≈ −3,76. Iguais, e negativos, como o ponto P da figura, abaixo do eixo x.",
    "erradas": {
-    "B": "log₂ (2 + √2) não confere: com u = 2 + √2, u² − 4u − 1 = −3, e a equação exige zero.",
-    "C": "log₂ (1 + 2√2) não confere: com u = 1 + 2√2, u² − 4u − 1 = 4 − 4√2, diferente de zero.",
-    "D": "log₂ (3 + √3) não confere: com u = 3 + √3, u² − 4u − 1 = 2√3 − 1, diferente de zero.",
-    "E": "log₂ (3 + √5) não confere: com u = 3 + √5, u² − 4u − 1 = 1 + 2√5, diferente de zero."
+    "B": "log₂ (2 + √2) não confere: com u = 2 + √2, u² − 4u − 1 = −3, e a equação exige zero. O engano mais perto é trocar o sinal do 1 ao passá-lo (u² − 4u + 1 = 0), que dá u = 2 ± √3, também fora.",
+    "C": "log₂ (1 + 2√2) não confere: com u = 1 + 2√2, u² − 4u − 1 = 4 − 4√2, diferente de zero. O engano mais perto é simplificar mal (4 ± √20)/2; o certo é √20 = 2√5 e (4 + 2√5)/2 = 2 + √5.",
+    "D": "log₂ (3 + √3) não confere: com u = 3 + √3, u² − 4u − 1 = 2√3 − 1, diferente de zero. O engano mais perto é trocar o sinal do 1 ao passá-lo (u² − 4u + 1 = 0, √12 = 2√3), que dá u = 2 + √3, não 3 + √3.",
+    "E": "log₂ (3 + √5) não confere: com u = 3 + √5, u² − 4u − 1 = 1 + 2√5, diferente de zero. O engano mais perto é dividir mal (4 + 2√5)/2: cada termo dividido por 2 dá 2 + √5, não 3 + √5."
    },
-   "armadilha": "Esquecer de multiplicar todos os termos por u ao tirar a fração.",
+   "armadilha": "Bhaskara dá duas raízes, 2 + √5 e 2 − √5. Como √5 ≈ 2,24, 2 − √5 é negativo e não pode ser 2^x, que é sempre positivo: só serve u = 2 + √5, e a abscissa de P é log₂ (2 + √5), a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A abscissa do ponto P.",
@@ -298,16 +298,12 @@
     "nota": "passa o 1"
    },
    {
-    "linha": "u = (4 ± √20)/2",
+    "linha": "Δ = (−4)² − 4 × 1 × (−1) = 16 + 4 = 20",
     "nota": "Bhaskara"
    },
    {
-    "linha": "u = (4 ± 2√5)/2",
+    "linha": "u = (4 ± √20)/2 = (4 ± 2√5)/2 = 2 ± √5",
     "nota": "√20 = 2√5"
-   },
-   {
-    "linha": "u = 2 ± √5",
-    "nota": "divide por 2"
    },
    {
     "linha": "u = 2 + √5",
@@ -328,7 +324,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0016"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbab3dbe9": {
   "n": "74",
@@ -362,8 +361,8 @@
    "passos": [
     {
      "faz": "Calcule PQ",
-     "conta": "2 × (12 × √3/2) = 12√3 cm",
-     "porque": "Diagonal maior do losango de lado 12 e ângulos de 60° e 120°.",
+     "conta": "PQ = 2 × (12 × √3)/2 → PQ = 12√3",
+     "porque": "PQ liga os dois vértices de 60° do losango de lado 12 cm: é a diagonal maior. A diagonal menor corta o losango em dois triângulos equiláteros de lado 12, e PQ soma as alturas deles; a altura do equilátero de lado ℓ é (ℓ × √3)/2.",
      "tipo": "calcular"
     },
     {
@@ -374,14 +373,14 @@
     },
     {
      "faz": "Calcule a área",
-     "conta": "(12√3 × 24)/2 = 144√3 cm²",
-     "porque": "PQ e QT são perpendiculares.",
+     "conta": "área = (12√3 × 24)/2 → área = 144√3",
+     "porque": "PQ é vertical e QT é horizontal: o triângulo PQT é retângulo em Q, e a área do triângulo retângulo é (cateto × cateto)/2, com catetos PQ e QT.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "144√3 cm² → alternativa B",
-     "porque": "Área do triângulo PQT.",
+     "conta": "",
+     "porque": "A área do triângulo PQT é 144√3 cm²: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -393,7 +392,7 @@
     "D": "82√3 não confere: com QT = 24 cm, exigiria PQ ≈ 11,8 cm, e a diagonal maior mede 12√3 ≈ 20,8 cm.",
     "E": "288√3 é o dobro do correto: é o produto 12√3 × 24 sem dividir por 2."
    },
-   "armadilha": "Esquecer a divisão por 2 da área do triângulo, ou usar a diagonal menor do losango (12 cm) como PQ.",
+   "armadilha": "Esquecer de dividir por 2 na área do triângulo: 12√3 × 24 = 288√3, alternativa E. A área certa é (12√3 × 24)/2 = 144√3 cm².",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo PQT.",
@@ -409,28 +408,24 @@
   ],
   "quadro": [
    {
-    "linha": "PQ = 2 × (12√3/2)",
-    "nota": "dobro da altura"
+    "linha": "PQ = 2 × (12 × √3)/2",
+    "nota": "duas alturas de equilátero"
    },
    {
-    "linha": "PQ = 12√3 cm",
-    "nota": "diagonal maior"
+    "linha": "PQ = 12√3",
+    "nota": "diagonal maior, em cm"
    },
    {
-    "linha": "QT = 12 + 12",
-    "nota": "dois lados alinhados"
+    "linha": "12 + 12 = 24 cm",
+    "nota": "QT: dois lados alinhados"
    },
    {
-    "linha": "QT = 24 cm",
-    "nota": "soma"
-   },
-   {
-    "linha": "A = (12√3 × 24)/2",
+    "linha": "área = (12√3 × 24)/2",
     "nota": "catetos PQ e QT"
    },
    {
-    "linha": "A = 144√3 cm²",
-    "nota": "área de PQT"
+    "linha": "área = 144√3",
+    "nota": "área de PQT, em cm²"
    }
   ],
   "visual": null,
@@ -443,7 +438,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0020"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P145be20d": {
   "n": "80",
@@ -467,19 +465,19 @@
     {
      "faz": "Inclinação de s",
      "conta": "(0 − 4)/(2 − 0) = −2",
-     "porque": "Pontos (0, 4) e (2, 0).",
+     "porque": "s corta os eixos em (0, 4) e (2, 0), lidos na figura; inclinação = variação de y dividida pela variação de x.",
      "tipo": "calcular"
     },
     {
      "faz": "Inclinação de r",
      "conta": "−1/(−2) = 1/2 = 0,5",
-     "porque": "Perpendicular.",
+     "porque": "Retas perpendiculares têm inclinações de produto −1, então a de r é −1 dividido pela de s.",
      "tipo": "calcular"
     },
     {
      "faz": "Equação",
-     "conta": "r passa pela origem → y = 0,5x → alternativa A",
-     "porque": "Coeficiente linear 0.",
+     "conta": "y = 0,5x",
+     "porque": "Na reta y = mx + n, n é onde ela corta o eixo y. r passa pela origem (0, 0), então n = 0: y = 0,5x, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -488,10 +486,10 @@
    "erradas": {
     "B": "y = 0,8x não confere: 0,8 × (−2) = −1,6, não −1.",
     "C": "y = 1,2x não confere: 1,2 × (−2) = −2,4, não −1.",
-    "D": "Quem marca D toma o 4, ponto onde s corta o eixo y, como inclinação de s e inverte: 1/4 = 0,25. Mas a inclinação de s é (0 − 4)/(2 − 0) = −2; a de r é 1/2.",
+    "D": "Sai de tomar o 4, onde s corta o eixo y, como inclinação de s e inverter: 1/4 = 0,25. Mas a inclinação de s é (0 − 4)/(2 − 0) = −2, e a de r é 1/2.",
     "E": "y = 2x só troca o sinal de −2; 2 × (−2) = −4, não −1."
    },
-   "armadilha": "Trocar só o sinal (2) em vez de inverter e trocar o sinal (1/2).",
+   "armadilha": "Só trocar o sinal da inclinação de s (−2 vira 2), sem inverter, dá y = 2x, alternativa E. A perpendicular inverte e troca o sinal: 1/2.",
    "alerta": "",
    "essencial": {
     "pede": "A equação reduzida de r.",
@@ -515,8 +513,8 @@
     "nota": "Inclinação de r"
    },
    {
-    "linha": "r passa pela origem → y = 0,5x",
-    "nota": "Equação"
+    "linha": "y = 0,5x",
+    "nota": "r passa pela origem"
    }
   ],
   "visual": null,
@@ -529,7 +527,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0031"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb1080e42": {
   "n": "77",
@@ -551,33 +552,39 @@
    "pista": "Marque, a partir do fim, quantos caminhos saem de cada cruzamento até o nó antes de Q.",
    "passos": [
     {
-     "faz": "Do cruzamento de baixo",
-     "conta": "rua 8 → 1 caminho",
-     "porque": "Só a rua 8 sai dele.",
+     "faz": "Siga as setas",
+     "conta": "",
+     "porque": "De P só sai a rua 1. Onde ela termina, há duas saídas: a rua 3, para o cruzamento de baixo, e a rua 2, para o cruzamento de onde saem as ruas 4, 5, 6 e 7 (o cruzamento da rua 2). Todo trajeto acaba no cruzamento de onde a rua 13 leva a Q. Os trajetos que passam por um cruzamento são a soma dos trajetos de cada rua que sai dele.",
      "tipo": "localizar"
     },
     {
-     "faz": "Do cruzamento central",
-     "conta": "6 | 7 → 8 | 5 → 12 | 5 → 9 → 11 | 4 → 10 → 11: total 5 caminhos",
-     "porque": "Cada saída seguindo as setas.",
+     "faz": "Do cruzamento de baixo",
+     "conta": "",
+     "porque": "Dele só sai a rua 8, que chega ao cruzamento da rua 13: 1 trajeto.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Do cruzamento da rua 2",
+     "conta": "1 + 1 + 1 + 1 + 1 = 5",
+     "porque": "Seguindo as setas, os trajetos até o cruzamento da rua 13 são: rua 6; ruas 7 e 8; ruas 5 e 12; ruas 5, 9 e 11; ruas 4, 10 e 11. A rua 7 só desce.",
      "tipo": "calcular"
     },
     {
      "faz": "De P",
-     "conta": "1 → 3 → 8: 1 | 1 → 2 → (5 caminhos): 5 → 6 → alternativa C",
-     "porque": "Depois, a rua 13 até Q.",
+     "conta": "1 + 5 = 6",
+     "porque": "Pela rua 3, o 1 trajeto do cruzamento de baixo; pela rua 2, os 5 do cruzamento da rua 2. Depois, a rua 13 até Q. São 6 trajetos: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 6",
    "checagem": "Pela rua que chega ao nó antes de Q: pela 6, 1 trajeto (1-2-6); pela 8, 2 (1-3 ou 1-2-7); pela 12, 1 (1-2-5); pela 11, 2 (via 9 ou via 4-10). Total 1 + 2 + 1 + 2 = 6.",
    "erradas": {
-    "A": "8 não confere: a listagem completa seguindo as setas tem 6 trajetos.",
-    "B": "Quem marca B ignora a seta da rua 7 e anda por ela nos dois sentidos. Assim conta 5 trajetos saindo pela rua 3 e 5 pela rua 2, total 10. Respeitando a seta, a rua 7 só desce e sobram 6.",
-    "D": "9 não confere: a listagem completa tem 6 trajetos.",
-    "E": "7 não confere: a listagem completa tem 6 trajetos."
+    "A": "8 não confere: a listagem seguindo as setas tem 6 trajetos. O engano comum mais perto é andar contra a seta da rua 7, que dá 10.",
+    "B": "Ignora a seta da rua 7 e anda por ela nos dois sentidos. Assim conta 5 trajetos saindo pela rua 3 (a rua 8, mais 4 subindo a 7) e 5 pela rua 2, total 10. Respeitando a seta, a rua 7 só desce e sobram 6.",
+    "D": "9 não confere: a listagem seguindo as setas tem 6 trajetos. O engano comum mais perto é andar contra a seta da rua 7, que dá 10.",
+    "E": "7 não confere: a listagem seguindo as setas tem 6 trajetos (1 pelo cruzamento de baixo e 5 pelo cruzamento da rua 2). Um trajeto a mais só aparece andando contra alguma seta."
    },
-   "armadilha": "Andar contra a seta em alguma rua de mão única.",
+   "armadilha": "Andar pela rua 7 contra a seta, subindo do cruzamento de baixo: aparecem 4 trajetos que não existem e o total chega a 10, alternativa B. A seta da rua 7 só desce.",
    "alerta": "",
    "essencial": {
     "pede": "O número de trajetos de P a Q.",
@@ -593,16 +600,12 @@
   ],
   "quadro": [
    {
-    "linha": "baixo: 1",
-    "nota": "rua 8"
-   },
-   {
-    "linha": "central: 6, 7-8, 5-12, 5-9-11, 4-10-11 = 5",
-    "nota": "saídas"
+    "linha": "1 + 1 + 1 + 1 + 1 = 5",
+    "nota": "saídas do cruzamento da rua 2"
    },
    {
     "linha": "1 + 5 = 6",
-    "nota": "total"
+    "nota": "pela rua 3 ou pela rua 2"
    }
   ],
   "visual": null,
@@ -615,7 +618,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa691e46c": {
   "n": "75",
@@ -639,31 +645,31 @@
     {
      "faz": "União",
      "conta": "50 − 6 = 44",
-     "porque": "Pelo menos um.",
+     "porque": "Dos 50 da pesquisa, só os 6 de \"nenhum\" (tabela) não praticam exercício; os outros 44 praticam pelo menos um tipo (a união: aeróbico, anaeróbico ou os dois).",
      "tipo": "calcular"
     },
     {
      "faz": "Interseção",
      "conta": "37 + 29 − 44 = 22",
-     "porque": "Os dois tipos.",
+     "porque": "Somando 37 + 29 = 66, quem pratica os dois tipos entra duas vezes. Como só 44 praticam algum, o que passa de 44 são essas pessoas contadas em dobro: 22 praticam os dois (a interseção).",
      "tipo": "calcular"
     },
     {
      "faz": "Probabilidade",
-     "conta": "22/50 = 44% → alternativa A",
-     "porque": "Sobre 50.",
+     "conta": "22/50 = 44/100 = 44%",
+     "porque": "Probabilidade = casos favoráveis/total: 22 pessoas entre as 50. Multiplicando em cima e embaixo por 2, fica 44/100, que é 44%: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 44%.",
    "checagem": "Monte o diagrama: só aeróbico 37 − 22 = 15, só anaeróbico 29 − 22 = 7, ambos 22, nenhum 6; 15 + 7 + 22 + 6 = 50.",
    "erradas": {
-    "B": "2% não confere: os dois tipos são 22 de 50 pessoas, 44%.",
+    "B": "2% não confere: seria só 1 pessoa em 50 praticando os dois, e nenhuma conta com 37, 29 e 6 chega a isso. O engano mais perto é tratar um número de pessoas como porcentagem; o teste: ambos são 37 + 29 − 44 = 22 pessoas, e 22/50 = 44%.",
     "C": "Quem marca C faz 37 + 29 − 6 = 60 e lê 60 como porcentagem. O 6 serve para achar quem pratica algum exercício: 50 − 6 = 44. Ambos: 66 − 44 = 22, e 22/50 = 44%.",
     "D": "22% usa o número de pessoas (22) como se fosse a porcentagem; 22 de 50 é 44%.",
-    "E": "10% não confere: os dois tipos são 22 de 50, 44%."
+    "E": "10% não confere: seriam só 5 pessoas com os dois tipos, mas 37 + 29 = 66 passa de 44 por 22. O engano mais perto é confundir pessoas com porcentagem; 22/50 = 44%."
    },
-   "armadilha": "Esquecer o grupo \"nenhum\" e usar 50 como a união.",
+   "armadilha": "Achar as 22 pessoas e marcar 22%, alternativa D: 22 é o número de pessoas; a chance é 22/50 = 44%.",
    "alerta": "",
    "essencial": {
     "pede": "P(pratica os dois).",
@@ -687,7 +693,7 @@
     "nota": "ambos"
    },
    {
-    "linha": "44%",
+    "linha": "22/50 = 44/100 = 44%",
     "nota": "probabilidade"
    }
   ],
@@ -701,7 +707,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P48c5b16b": {
   "n": "73",
@@ -725,31 +734,31 @@
     {
      "faz": "Valor de uma cabeça",
      "conta": "100%/20 = 5%",
-     "porque": "20 cabeças por linha.",
+     "porque": "Cada linha do infográfico tem 20 cabeças (conte as de uma linha) e representa 100% das vacinas: cada cabeça vale 5%.",
      "tipo": "calcular"
     },
     {
      "faz": "Fração da cabeça",
      "conta": "0,3/5 = 0,06",
-     "porque": "Parte a pintar.",
+     "porque": "Cada cabeça inteira vale 5% das vacinas; os 0,3% da baixa renda são 0,3/5 = 0,06 de uma cabeça, isto é, 6% da área dela.",
      "tipo": "calcular"
     },
     {
-     "faz": "Área",
-     "conta": "0,06 × π × 1² ≈ 0,06 × 3,14 ≈ 0,19 mm² → alternativa D",
-     "porque": "Raio 1 mm.",
+     "faz": "Calcule a área a pintar",
+     "conta": "0,06 × π × 1² ≈ 0,06 × 3,14 ≈ 0,19 mm²",
+     "porque": "A cabeça é um círculo de diâmetro 2 mm, então o raio (metade do diâmetro) é 1 mm. A área do círculo é π × r², e a parte verde é 0,06 dessa área: cerca de 0,19 mm², alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 0,19 mm².",
    "checagem": "Confira com outra linha: média-baixa tem 20% = 4 cabeças inteiras pintadas, como na figura (4 verdes).",
    "erradas": {
-    "A": "0,38 mm² = 0,06 × 2π: usa a fórmula do comprimento (2πr) em vez da área (πr²).",
-    "B": "Quem marca B aplica 0,3% sobre uma só cabeça. Esquece que cada cabeça vale 5% do total. Ainda usa o diâmetro como raio: 0,003 × π × 2² ≈ 0,04 mm². O certo: 0,3/5 = 0,06 da cabeça, e 0,06 × π × 1² ≈ 0,19 mm².",
-    "C": "1,88 mm² é 60% da cabeça: usa 0,3/0,5 em vez de 0,3/5.",
-    "E": "Quem marca E lê 0,3% como 0,3 da cabeça e usa o diâmetro como raio: 0,3 × π × 2² ≈ 3,77 mm². Isso passa da cabeça inteira (cerca de 3,14 mm²). Cada cabeça vale 5%: 0,3/5 = 0,06, e 0,06 × π × 1² ≈ 0,19 mm²."
+    "A": "Quem marca a alternativa A acerta a fração 0,06, mas usa o comprimento da circunferência (2 × π × r) no lugar da área (π × r²): 0,06 × 2 × π × 1 ≈ 0,38 mm².",
+    "B": "Quem marca a alternativa B aplica 0,3% sobre uma só cabeça, esquecendo que cada cabeça vale 5%, e ainda usa o diâmetro como raio: 0,003 × π × 2² ≈ 0,04 mm². O certo é 0,3/5 = 0,06 da cabeça: 0,06 × π × 1² ≈ 0,19 mm².",
+    "C": "Quem marca a alternativa C erra a vírgula na divisão: faz 0,3/5 = 0,6 em vez de 0,06 e pinta 60% da cabeça: 0,6 × π × 1² ≈ 1,88 mm². Como 0,06 × 5 = 0,3, o certo é 0,06 da cabeça.",
+    "E": "Quem marca a alternativa E lê 0,3% como 0,3 da cabeça e usa o diâmetro como raio: 0,3 × π × 2² ≈ 3,77 mm², mais que a cabeça inteira (π × 1² ≈ 3,14 mm²). Cada cabeça vale 5%: 0,3/5 = 0,06 da cabeça."
    },
-   "armadilha": "Usar o diâmetro como raio (área 4π) ou esquecer que cada cabeça vale 5%.",
+   "armadilha": "Pintar 0,3% de uma cabeça só, esquecendo que cada cabeça vale 5%, e ainda usar o diâmetro 2 mm como raio dá 0,003 × π × 2² ≈ 0,04 mm², a alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "A área a pintar de verde.",
@@ -766,15 +775,15 @@
   "quadro": [
    {
     "linha": "100%/20 = 5%",
-    "nota": "Valor de uma cabeça"
+    "nota": "valor de uma cabeça"
    },
    {
     "linha": "0,3/5 = 0,06",
-    "nota": "Fração da cabeça"
+    "nota": "fração da cabeça"
    },
    {
     "linha": "0,06 × π × 1² ≈ 0,06 × 3,14 ≈ 0,19 mm²",
-    "nota": "Área"
+    "nota": "área verde"
    }
   ],
   "visual": null,
@@ -787,7 +796,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf7605a63": {
   "n": "72",
@@ -814,33 +826,33 @@
    "pista": "Escreva a média em função de x.",
    "passos": [
     {
-     "faz": "Média",
-     "conta": "(x + 2x + 3x)/3 = 6x/3 = 2x = 5,2 → x = 2,6",
-     "porque": "Três notas.",
+     "faz": "Escreva a média em função de x",
+     "conta": "(x + 2x + 3x)/3 = 6x/3 = 2x = 5,2 → x = 5,2/2 = 2,6",
+     "porque": "Média aritmética é a soma das notas dividida pela quantidade, 3; o enunciado diz que ela vale 5,2. Chamando a primeira nota de x, a segunda (o dobro) é 2x e a terceira (o triplo) é 3x.",
      "tipo": "calcular"
     },
     {
-     "faz": "Notas",
-     "conta": "2,6 | 5,2 | 7,8",
-     "porque": "x, 2x, 3x.",
+     "faz": "Calcule as notas",
+     "conta": "2 × 2,6 = 5,2 | 3 × 2,6 = 7,8",
+     "porque": "As notas são x = 2,6, 2x e 3x.",
      "tipo": "calcular"
     },
     {
-     "faz": "Mediana",
-     "conta": "a do meio: 5,2 → alternativa C",
-     "porque": "Já em ordem.",
+     "faz": "Ache a mediana",
+     "conta": "",
+     "porque": "Mediana é o valor do meio das notas em ordem crescente: 2,6 < 5,2 < 7,8, então a mediana é 5,2, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 5,2.",
    "checagem": "Confira as notas: 2,6 + 5,2 + 7,8 = 15,6 = 3 × 5,2; todas estão entre 0 e 10, e 5,2 = 2 × 2,6 e 7,8 = 3 × 2,6.",
    "erradas": {
-    "A": "5,0 não confere: a nota do meio é 2 × 2,6 = 5,2.",
-    "B": "5,1 não confere: a nota do meio é 5,2.",
-    "D": "4,9 não confere: a nota do meio é 5,2.",
-    "E": "4,8 não confere: a nota do meio é 5,2."
+    "A": "Com mediana 5,0, as notas seriam 2,5, 5,0 e 7,5, e a média daria (2,5 + 5,0 + 7,5)/3 = 5,0, e não 5,2.",
+    "B": "Com mediana 5,1, as notas seriam 2,55, 5,1 e 7,65, e a média daria (2,55 + 5,1 + 7,65)/3 = 5,1, e não 5,2.",
+    "D": "Com mediana 4,9, as notas seriam 2,45, 4,9 e 7,35, e a média daria (2,45 + 4,9 + 7,35)/3 = 4,9, e não 5,2.",
+    "E": "Com mediana 4,8, as notas seriam 2,4, 4,8 e 7,2, e a média daria (2,4 + 4,8 + 7,2)/3 = 4,8, e não 5,2."
    },
-   "armadilha": "Achar que mediana e média precisam ser diferentes.",
+   "armadilha": "Desconfiar de que a mediana possa ser igual à média e marcar outro valor, como 5,0 (alternativa A): as notas x, 2x e 3x são igualmente espaçadas, e a do meio é a própria média, 5,2.",
    "alerta": "",
    "essencial": {
     "pede": "A mediana das três notas.",
@@ -856,16 +868,16 @@
   ],
   "quadro": [
    {
-    "linha": "2x = 5,2",
-    "nota": "média"
+    "linha": "x = 5,2/2 = 2,6",
+    "nota": "primeira nota"
    },
    {
-    "linha": "2,6 | 5,2 | 7,8",
-    "nota": "notas"
+    "linha": "2 × 2,6 = 5,2",
+    "nota": "nota do meio: a mediana"
    },
    {
-    "linha": "5,2",
-    "nota": "mediana"
+    "linha": "3 × 2,6 = 7,8",
+    "nota": "terceira nota"
    }
   ],
   "visual": null,
@@ -878,7 +890,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P12ab4786": {
   "n": "76",
@@ -915,48 +930,48 @@
    "passos": [
     {
      "faz": "Calcule o volume de um cubo",
-     "conta": "6³ = 216 cm³ → 7 · 216 = 1512 cm³",
-     "porque": "Tudo será contado em cubos; o volume de cada um é a aresta ao cubo.",
+     "conta": "V = 6³ = 216 cm³ | 7 × 216 = 1 512 cm³",
+     "porque": "Tudo será contado em cubos; o volume de cada um é a aresta ao cubo, 6 × 6 × 6.",
      "tipo": "calcular"
     },
     {
      "faz": "Veja a reta de β na vista de cima",
-     "conta": "de (0, 0) a (1, 2) → passa só por 2 cubos",
+     "conta": "reta de β: diagonal de um retângulo de 1 cubo por 2 cubos | cubos cortados: 2",
      "porque": "As duas arestas de β são verticais e ficam em cantos opostos de um retângulo de 1 cubo por 2 cubos. Só os dois cubos desse retângulo são cortados.",
      "tipo": "localizar"
     },
     {
      "faz": "Divida cada cubo cortado",
-     "conta": "cubo de baixo: 1/4 | 3/4 ; cubo de cima: 3/4 | 1/4 → cada lado leva 1/4 + 3/4 = 1 cubo",
-     "porque": "No quadrado inferior a reta sai do canto e chega no meio do lado oposto, cortando um triângulo de área 1/4; no outro quadrado acontece o mesmo, ao contrário.",
+     "conta": "1º cubo cortado: 1/4 e 3/4 | 2º cubo cortado: 3/4 e 1/4 | cada lado: 1/4 + 3/4 = 1 cubo",
+     "porque": "Visto de cima, a reta sai de um canto do retângulo e cruza o lado comum dos dois quadrados bem no meio. Em cada quadrado ela corta um triângulo de catetos 1 e 1/2 (em arestas de cubo), de área igual à metade de 1 × 1/2, ou seja, 1/4 do quadrado; o resto é 3/4. Como β é vertical, cada cubo é cortado de alto a baixo e a fração do volume é a mesma da área vista de cima.",
      "tipo": "calcular"
     },
     {
      "faz": "Some cada lado",
-     "conta": "lado esquerdo: 4 + 1 = 5 cubos ; lado direito: 1 + 1 = 2 cubos → 5 · 216 = 1080 cm³",
+     "conta": "lado maior: 4 + 1 = 5 cubos | lado menor: 1 + 1 = 2 cubos | 5 × 216 = 1 080 cm³",
      "porque": "Dos 5 cubos não cortados, 4 ficam do lado dos cubos empilhados e 1 do outro lado; cada lado ganha ainda o equivalente a 1 cubo dos pedaços.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "1080 cm³ → alternativa B",
-     "porque": "O maior sólido tem o volume de 5 cubos.",
+     "conta": "",
+     "porque": "O maior sólido tem o volume de 5 cubos: 1 080 cm³, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 1 080 cm³",
-   "checagem": "Some as duas partes: o menor sólido tem 2 · 216 = 432 cm³, e 1080 + 432 = 1512 cm³ = 7 · 216, o volume total dos sete cubos. Fecha.",
+   "checagem": "Some as duas partes: o menor sólido tem 2 × 216 = 432 cm³, e 1 080 + 432 = 1 512 cm³ = 7 × 216, o volume total dos sete cubos. Fecha.",
    "erradas": {
-    "A": "1 188 cm³ sai de pôr no maior sólido o pedaço maior (3/4) dos dois cubos cortados: (4 + 3/4 + 3/4) · 216 = 5,5 · 216 = 1188. Cada lado leva um pedaço de 3/4 e um de 1/4.",
-    "C": "1 296 cm³ sai de contar os dois cubos cortados inteiros no maior sólido: 6 · 216 = 1296.",
-    "D": "972 cm³ sai de pôr no maior sólido só os pedaços menores (1/4) dos cortados: (4 + 1/4 + 1/4) · 216 = 4,5 · 216 = 972.",
-    "E": "864 cm³ sai de contar só os 4 cubos inteiros e esquecer os pedaços: 4 · 216 = 864."
+    "A": "1 188 cm³ sai de pôr no maior sólido o pedaço maior (3/4) dos dois cubos cortados: (4 + 3/4 + 3/4) × 216 = 5,5 × 216 = 1 188. Cada lado leva um pedaço de 3/4 e um de 1/4.",
+    "C": "1 296 cm³ sai de contar os dois cubos cortados inteiros no maior sólido: 6 × 216 = 1 296. Cada lado leva só pedaços deles, o equivalente a 1 cubo.",
+    "D": "972 cm³ sai de pôr no maior sólido só os pedaços menores (1/4) dos cubos cortados: (4 + 1/4 + 1/4) × 216 = 4,5 × 216 = 972. Cada lado leva um pedaço de 1/4 e um de 3/4.",
+    "E": "864 cm³ sai de contar só os 4 cubos inteiros e esquecer os pedaços: 4 × 216 = 864. Os pedaços somam mais 1 cubo desse lado."
    },
-   "armadilha": "A reta de β não é a diagonal de um cubo só: ela atravessa dois cubos, cortando 1/4 de um e 3/4 do outro de cada lado.",
+   "armadilha": "A pegadinha é pôr no maior sólido os dois pedaços grandes (3/4) dos cubos cortados: (4 + 3/4 + 3/4) × 216 = 1 188 cm³, alternativa A. Cada lado do plano leva um pedaço de 3/4 de um cubo e um de 1/4 do outro.",
    "alerta": "",
    "essencial": {
     "pede": "O volume do maior sólido em que o plano β divide os sete cubos de aresta 6 cm.",
-    "chave": "β corta dois cubos em 1/4 e 3/4; o lado maior fica com 4 cubos inteiros + 1 cubo em pedaços = 5 · 216 = 1080 cm³.",
+    "chave": "β corta dois cubos em 1/4 e 3/4; o lado maior fica com 4 cubos inteiros + 1 cubo em pedaços = 5 × 216 = 1 080 cm³.",
     "cuidado": "Leia na figura por quantos cubos passa a reta de β; não é um cubo cortado ao meio."
    }
   },
@@ -968,19 +983,15 @@
   ],
   "quadro": [
    {
-    "linha": "6³ = 216 cm³",
-    "nota": "volume de um cubo"
+    "linha": "V = 6³ = 216 cm³ | 7 × 216 = 1 512 cm³",
+    "nota": "volume de um cubo e dos sete"
    },
    {
-    "linha": "1/4 + 3/4 = 1",
+    "linha": "1º cubo cortado: 1/4 e 3/4 | 2º cubo cortado: 3/4 e 1/4 | cada lado: 1/4 + 3/4 = 1 cubo",
     "nota": "pedaços de cada lado"
    },
    {
-    "linha": "4 + 1 = 5 cubos",
-    "nota": "maior sólido"
-   },
-   {
-    "linha": "5 · 216 = 1080 cm³",
+    "linha": "lado maior: 4 + 1 = 5 cubos | lado menor: 1 + 1 = 2 cubos | 5 × 216 = 1 080 cm³",
     "nota": "volume pedido"
    }
   ],
@@ -994,6 +1005,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

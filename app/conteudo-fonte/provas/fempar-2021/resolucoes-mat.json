@@ -421,10 +421,10 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Ligue o centro grande aos centros de dois círculos pequenos vizinhos. Cada um desses segmentos mede R + r, porque os círculos se tangenciam por fora. Os dois centros pequenos ficam a 2r um do outro. São 12 círculos em volta, então o ângulo entre dois vizinhos é 360° ÷ 12 = 30°. A altura desse triângulo isósceles divide o ângulo em dois de 15° e forma um triângulo retângulo.",
+    "texto": "Ligue o centro grande aos centros de dois círculos pequenos vizinhos. Cada um desses segmentos mede R + r, porque os círculos se tangenciam por fora. Os dois centros pequenos ficam a 2r um do outro. São 12 círculos em volta, então o ângulo entre dois vizinhos é 360°/12 = 30°. A altura desse triângulo isósceles divide o ângulo em dois de 15° e forma um triângulo retângulo.",
     "formulas": [
      "distância entre centros de círculos tangentes por fora = soma dos raios",
-     "sen θ = cateto oposto ÷ hipotenusa"
+     "sen θ = cateto oposto/hipotenusa"
     ],
     "simbolos": [
      [
@@ -446,43 +446,37 @@
     {
      "faz": "Ache o ângulo central entre vizinhos",
      "conta": "360°/12 = 30°",
-     "porque": "Os 12 centros pequenos estão igualmente espalhados em volta do centro grande.",
+     "porque": "Os 12 centros pequenos ficam igualmente espalhados em volta do centro grande, e a volta toda tem 360°.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o triângulo retângulo",
      "conta": "hipotenusa: R + r | cateto oposto a 15°: r",
-     "porque": "A altura do triângulo isósceles divide o ângulo de 30° em dois de 15° e o lado 2r em duas metades r. O ângulo reto fica no ponto de tangência entre os dois pequenos.",
+     "porque": "Ligue o centro grande aos centros de dois pequenos vizinhos: cada segmento mede R + r, porque círculos que se tocam por fora têm os centros à distância da soma dos raios; os dois centros pequenos ficam a r + r = 2r. A altura desse triângulo isósceles divide o 30° em dois de 15° e o lado 2r em duas metades r; o ângulo reto fica no ponto onde os dois pequenos se tocam.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva o seno de 15°",
-     "conta": "sen 15° = r/(R + r) → r = R·sen 15° + r·sen 15°",
-     "porque": "Cateto oposto r sobre hipotenusa R + r. Multiplicando em cruz e distribuindo, aparece r dos dois lados.",
+     "conta": "sen 15° = r/(R + r) → r = R × sen 15° + r × sen 15°",
+     "porque": "Seno = cateto oposto/hipotenusa: oposto r, hipotenusa R + r. Multiplicando em cruz e distribuindo, aparece r dos dois lados.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole r",
-     "conta": "r − r·sen 15° = R·sen 15° → r(1 − sen 15°) = R·sen 15° → r = (R·sen 15°)/(1 − sen 15°)",
-     "porque": "Junte os termos com r de um lado, ponha r em evidência e divida.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "r = (R·sen 15°)/(1 − sen 15°) → alternativa C",
-     "porque": "É a expressão da alternativa C.",
+     "conta": "r − r × sen 15° = R × sen 15° → r(1 − sen 15°) = R × sen 15° → r = (R × sen 15°)/(1 − sen 15°)",
+     "porque": "Junte os termos com r de um lado, ponha r em evidência e divida. É a expressão da alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — r = (R·sen 15°)/(1 − sen 15°)",
+   "resposta": "Alternativa C — r = (R × sen 15°)/(1 − sen 15°)",
    "checagem": "Teste com números: para R = 1, sen 15° ≈ 0,2588 dá r ≈ 0,3492. Então R + r ≈ 1,3492 e a distância entre dois centros pequenos vizinhos é 2 × 1,3492 × sen 15° ≈ 0,6984, igual a 2r. Os pequenos se tocam, como pede o enunciado.",
    "erradas": {
-    "A": "Sai de usar o ângulo inteiro de 30° no triângulo retângulo: r = (R + r)·sen 30° dá r = R. Com r = R cabem só 6 círculos em volta, não 12.",
-    "B": "Sai de usar tangente: r = (R + r)·tg 15°. Isso trataria R + r como cateto, mas R + r é a hipotenusa, oposta ao ângulo reto.",
-    "D": "Sai de medir a distância entre centros como R − r: r = (R − r)·sen 15° dá r(1 + sen 15°) = R·sen 15°. Os círculos se tocam por fora, então a distância é R + r.",
-    "E": "Não confere: para R = 1 dá r ≈ 0,732, e então 2(1 + 0,732)·sen 15° ≈ 0,897, longe de 2r ≈ 1,464. Os pequenos não ficariam tangentes."
+    "A": "(R × sen 30°)/(1 − sen 30°) sai de usar o ângulo inteiro de 30° no triângulo retângulo: r = (R + r) × sen 30°. Como sen 30° = 1/2, isso dá r = R, e com r = R cabem só 6 círculos em volta, não 12.",
+    "B": "(R × tg 15°)/(1 − tg 15°) sai de usar a tangente: r = (R + r) × tg 15°. Isso trataria R + r como cateto, mas R + r é a hipotenusa, oposta ao ângulo reto.",
+    "D": "(R × sen 15°)/(1 + sen 15°) sai de medir a distância entre centros como R − r: r = (R − r) × sen 15° dá r(1 + sen 15°) = R × sen 15°. Os círculos se tocam por fora, então a distância é R + r.",
+    "E": "(R × (1 − tg 30°))/tg 30° não confere: para R = 1 dá r ≈ 0,732, e a distância entre dois centros pequenos vizinhos seria 2 × (1 + 0,732) × sen 15° ≈ 0,897, menor que 2r ≈ 1,464: os pequenos ficariam um sobre o outro, em vez de só se tocarem."
    },
-   "armadilha": "Usar o ângulo de 30° inteiro: o triângulo retângulo tem metade dele, 15°.",
+   "armadilha": "Usar o ângulo de 30° inteiro no triângulo retângulo: sen 30° = r/(R + r) leva à alternativa A, que dá r = R. O triângulo retângulo tem metade do ângulo, 15°.",
    "alerta": "",
    "essencial": {
     "pede": "O raio r dos 12 círculos pequenos em função do raio R do central.",
@@ -493,25 +487,25 @@
   "caminhos": [
    {
     "nome": "eliminação por caso",
-    "ideia": "Com 12 círculos o pequeno é menor que o central; teste R = 1 em cada alternativa e verifique se 2(R + r)·sen 15° = 2r: só a C passa."
+    "ideia": "Com 12 círculos o pequeno é menor que o central. Teste R = 1 em cada alternativa e verifique se 2 × (R + r) × sen 15° = 2r: só a alternativa C passa."
    }
   ],
   "quadro": [
    {
-    "linha": "360°/12 = 30° → 15°",
-    "nota": "ângulo do triângulo retângulo"
+    "linha": "360°/12 = 30°",
+    "nota": "ângulo entre vizinhos"
    },
    {
     "linha": "sen 15° = r/(R + r)",
-    "nota": "oposto ÷ hipotenusa"
+    "nota": "oposto sobre hipotenusa"
    },
    {
-    "linha": "r(1 − sen 15°) = R·sen 15°",
+    "linha": "r(1 − sen 15°) = R × sen 15°",
     "nota": "r em evidência"
    },
    {
-    "linha": "r = (R·sen 15°)/(1 − sen 15°)",
-    "nota": "resposta"
+    "linha": "r = (R × sen 15°)/(1 − sen 15°)",
+    "nota": "r em função de R"
    }
   ],
   "visual": null,
@@ -524,7 +518,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P562e193b": {
   "n": "73",
@@ -568,33 +565,27 @@
    "pista": "Ache primeiro o traço do plano na base (a reta FB) e depois descubra a que altura o plano passa por cima dos vértices C e E.",
    "passos": [
     {
-     "faz": "Ache o traço na base",
-     "conta": "base ABCDEF: plano ∩ base = segmento FB",
-     "porque": "F e B estão no plano e na base, então o plano corta a base exatamente na diagonal FB, que separa o vértice A do resto.",
+     "faz": "Ache o corte na base",
+     "conta": "plano ∩ base = segmento FB",
+     "porque": "O símbolo ∩ é a interseção, o que o plano e a face têm em comum. F e B estão no plano e na base, então o plano corta a base na diagonal FB (segmento entre dois vértices não vizinhos), que separa o vértice A do resto. Cada lado da seção plana é um corte como esse numa face.",
      "tipo": "localizar"
     },
     {
-     "faz": "Ache o traço no topo",
-     "conta": "topo: reta por I paralela a FB → toca o topo só em I",
-     "porque": "Faces paralelas são cortadas por retas paralelas. A paralela a FB por I é perpendicular à diagonal maior LI e fica do lado de fora do hexágono de cima, encostando só em I.",
+     "faz": "Ache o corte no topo",
+     "conta": "plano ∩ topo = {I}",
+     "porque": "As duas bases do prisma são paralelas, e um plano corta dois planos paralelos em retas paralelas: no topo, o corte fica na reta por I paralela a FB. I está sobre D, o vértice mais longe de FB, e essa reta só encosta no hexágono de cima em I.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a altura sobre C e E",
-     "conta": "distância a FB: em C e E = s; em D = 3s/2 → altura em C = h × s/(3s/2) = 2h/3",
-     "porque": "O plano sobe de 0 (na reta FB) até h (em I, sobre D) de forma proporcional à distância até FB. C e E estão a 2/3 desse caminho, então o plano corta CH e EJ a 2h/3 de altura, dentro das arestas.",
+     "conta": "distância até FB: C e E = s | D = 3s/2 | altura em C = h × s/(3s/2) → altura em C = 2h/3",
+     "porque": "No hexágono regular de lado s, A fica a s/2 de FB, D fica a s/2 de EC, e a diagonal maior AD mede 2s: entre FB e EC sobram 2s − s/2 − s/2 = s, e D fica a s + s/2 = 3s/2 de FB. O plano sobe de 0 (na reta FB) até a altura h do prisma (em I, sobre D) na proporção da distância até FB; C e E estão a s/(3s/2) = 2/3 desse caminho, então o plano corta as arestas laterais CH e EJ (as verticais sobre C e E) a 2h/3 de altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o polígono e compare lados",
-     "conta": "seção F → B → P → I → Q; BP² = s² + (2h/3)² e PI² = s² + (h/3)² → BP > PI",
-     "porque": "São 5 vértices, então é pentágono. BP sobe 2h/3 e PI sobe só mais h/3 com o mesmo afastamento horizontal s, então BP é sempre maior que PI.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "5 vértices, lados diferentes → pentágono de lados não congruentes",
-     "porque": "Basta um par de lados diferentes para o pentágono não ser regular.",
+     "conta": "BP² = s² + (2h/3)² | PI² = s² + (h/3)² | BP² − PI² = 4h²/9 − h²/9 → BP² − PI² = h²/3",
+     "porque": "A seção tem 5 vértices, F, B, P, I e Q (P em CH e Q em EJ): é um pentágono. De B a P anda-se s na horizontal (lado BC) e sobe-se 2h/3; de P a I, s na horizontal (lado CD) e só mais h/3. Por Pitágoras, cada lado² = s² + subida². A diferença h²/3 é positiva, então BP > PI e os lados não são todos iguais: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -606,7 +597,7 @@
     "C": "Pentágono regular não confere: BP² = s² + (2h/3)² é maior que PI² = s² + (h/3)² para qualquer altura h.",
     "E": "Triângulo seria a seção se o plano fosse direto de FB até I sem cortar faces laterais; mas ele corta as arestas CH e EJ a 2h/3 de altura, ganhando mais dois vértices."
    },
-   "armadilha": "Imaginar que o plano passa só pelos três vértices citados e responder triângulo, sem ver que ele atravessa as arestas laterais CH e EJ.",
+   "armadilha": "Imaginar que o plano passa só pelos três vértices citados e responder triângulo, alternativa E, sem ver que ele atravessa as arestas laterais CH e EJ e ganha mais dois vértices.",
    "alerta": "",
    "essencial": {
     "pede": "A forma da seção do prisma hexagonal regular reto pelo plano que contém I, F e B.",
@@ -622,7 +613,7 @@
   ],
   "quadro": [
    {
-    "linha": "plano ∩ base = FB",
+    "linha": "plano ∩ base = segmento FB",
     "nota": "F e B estão na base"
    },
    {
@@ -630,20 +621,12 @@
     "nota": "paralela a FB por I só encosta em I"
    },
    {
-    "linha": "altura em C = h × s/(3s/2) = 2h/3",
+    "linha": "distância até FB: C e E = s | D = 3s/2 | altura em C = h × s/(3s/2) → altura em C = 2h/3",
     "nota": "proporção da distância até FB"
    },
    {
-    "linha": "BP² = s² + (2h/3)²",
-    "nota": "lado que sobe 2h/3"
-   },
-   {
-    "linha": "PI² = s² + (h/3)²",
-    "nota": "lado que sobe h/3"
-   },
-   {
-    "linha": "BP ≠ PI → pentágono irregular",
-    "nota": "letra D"
+    "linha": "BP² = s² + (2h/3)² | PI² = s² + (h/3)² | BP² − PI² = 4h²/9 − h²/9 → BP² − PI² = h²/3",
+    "nota": "BP maior que PI"
    }
   ],
   "visual": null,
@@ -656,7 +639,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3ba83008": {
   "n": "76",
@@ -671,8 +657,8 @@
    "antes": {
     "texto": "Leia os vértices na malha: A(0, 0), B(1, 4), C(4, 6), D(6, 3) e E(6, 0). Como o lado AE está no eixo x, o pentágono é a região entre o contorno de cima (A–B–C–D) e o eixo. Fatie em pedaços verticais: um triângulo e dois trapézios.",
     "formulas": [
-     "trapézio: (base maior + base menor) · altura/2",
-     "triângulo: base · altura/2"
+     "trapézio: (base maior + base menor) × altura/2",
+     "triângulo: base × altura/2"
     ],
     "simbolos": [
      [
@@ -695,38 +681,32 @@
     },
     {
      "faz": "Calcule o triângulo sob AB",
-     "conta": "1 · 4/2 → 2",
-     "porque": "De x = 0 a x = 1, a figura é um triângulo de base 1 e altura 4.",
+     "conta": "1 × 4/2 = 2",
+     "porque": "De x = 0 a x = 1, entre o lado AB e o eixo x, a figura é um triângulo de base 1 e altura 4 (o y de B). Área do triângulo = base × altura/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule os trapézios sob BC e CD",
-     "conta": "(4 + 6)/2 · 3 → 15 | (6 + 3)/2 · 2 → 9",
-     "porque": "De x = 1 a 4, lados verticais 4 e 6; de x = 4 a 6, lados 6 e 3.",
+     "conta": "(4 + 6)/2 × 3 = 15 | (6 + 3)/2 × 2 = 9",
+     "porque": "De x = 1 a 4, entre BC e o eixo x, há um trapézio (quadrilátero com dois lados paralelos, aqui os verticais) de lados verticais 4 e 6 e largura 3; de x = 4 a 6, lados 6 e 3 e largura 2. Área do trapézio = (soma dos lados paralelos)/2 × distância entre eles.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os pedaços",
-     "conta": "2 + 15 + 9 → 26",
-     "porque": "Os três pedaços cobrem o pentágono sem sobrepor; o lado DE é a vertical x = 6.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "26 u.a. → alternativa B",
-     "porque": "É a área do pentágono.",
+     "conta": "2 + 15 + 9 = 26",
+     "porque": "Os três pedaços cobrem o pentágono sem sobrepor; o lado DE é a vertical x = 6. São 26 u.a. (unidades de área), alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 26",
-   "checagem": "Pelo quadrado 6 × 6 = 36: fora do pentágono ficam o triângulo C–(6, 6)–D, 2 · 3/2 = 3, e o quadrilátero A–B–C–(0, 6), de área 7 pelo determinante. 36 − 3 − 7 = 26.",
+   "checagem": "Pelo quadrado 6 × 6 = 36: fora do pentágono ficam o triângulo C–(6, 6)–D, 2 × 3/2 = 3, e o quadrilátero A–B–C–(0, 6), de área 7 pelo determinante. 36 − 3 − 7 = 26.",
    "erradas": {
-    "A": "27 não confere: as fatias verticais dão 2 + 15 + 9 = 26, uma unidade a menos.",
-    "C": "24 não confere: 2 + 15 + 9 = 26; para dar 24 faltariam 2 u.a., o triângulo inteiro sob AB.",
+    "A": "Sai de ler D como (6, 4): o trapézio sob CD vira (6 + 4)/2 × 2 = 10 e a soma, 2 + 15 + 10 = 27. D está em y = 3.",
+    "C": "Sai de esquecer o triângulo sob AB, de x = 0 a x = 1: 15 + 9 = 24. Esse triângulo tem base 1 e altura 4, área 2, e a soma certa é 26.",
     "D": "21 não confere: 36 − 3 − 7 = 26 pelo quadrado envolvente, não 21.",
     "E": "18 não confere: as fatias verticais somam 2 + 15 + 9 = 26; só o trapézio sob BC já mede 15 e, com o de CD, passa de 18."
    },
-   "armadilha": "Ler as coordenadas certas na malha: C é (4, 6) e D é (6, 3), e o lado DE é vertical.",
+   "armadilha": "Ler D como (6, 4): o ponto fica abaixo da linha 4, em y = 3. Com D(6, 4) o trapézio sob CD vira (6 + 4)/2 × 2 = 10 e a soma dá 27, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A área do pentágono ABCDE.",
@@ -742,16 +722,12 @@
   ],
   "quadro": [
    {
-    "linha": "1 · 4/2 = 2",
+    "linha": "1 × 4/2 = 2",
     "nota": "triângulo sob AB"
    },
    {
-    "linha": "(4 + 6)/2 · 3 = 15",
-    "nota": "trapézio sob BC"
-   },
-   {
-    "linha": "(6 + 3)/2 · 2 = 9",
-    "nota": "trapézio sob CD"
+    "linha": "(4 + 6)/2 × 3 = 15 | (6 + 3)/2 × 2 = 9",
+    "nota": "trapézios sob BC e CD"
    },
    {
     "linha": "2 + 15 + 9 = 26",
@@ -768,7 +744,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0065"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb0745b55": {
   "n": "80",
@@ -802,31 +781,25 @@
     {
      "faz": "Escolha as duplas em sequência",
      "conta": "C(6, 2) × C(4, 2) × C(2, 2) = 15 × 6 × 1 = 90",
-     "porque": "A 1ª dupla sai entre 6 pessoas, a 2ª entre as 4 que sobram e a última fica com as 2 restantes.",
+     "porque": "C(n, p) é a combinação: quantos grupos de p itens se tiram de n, sem ordem. C(6, 2) = (6 × 5)/2 = 15 e C(4, 2) = (4 × 3)/2 = 6 (cada dupla foi contada duas vezes). A 1ª dupla sai entre 6 pessoas, a 2ª entre as 4 que sobram e a última fica com as 2 restantes (um jeito).",
      "tipo": "calcular"
     },
     {
      "faz": "Desconte a ordem das três duplas",
      "conta": "90/6 = 15",
-     "porque": "As mesmas três duplas aparecem em 3! = 6 ordens diferentes na conta anterior, mas formam uma divisão só.",
+     "porque": "As mesmas três duplas aparecem em 3! = 3 × 2 × 1 = 6 ordens na conta anterior (3! é o fatorial de 3: quantas filas se fazem com 3 coisas), mas formam uma divisão só, porque as duplas não têm nome.",
      "tipo": "calcular"
     },
     {
      "faz": "Faça o mesmo com os trios",
-     "conta": "C(6, 3) × C(3, 3) = 20 → 20/2 = 10",
-     "porque": "O 1º trio sai entre 6 pessoas e o 2º é o resto; os dois trios aparecem em 2! = 2 ordens.",
+     "conta": "C(6, 3) × C(3, 3) = 20 × 1 = 20 | 20/2 = 10",
+     "porque": "O 1º trio sai entre 6 pessoas, C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) = 20, e o 2º é o resto (um jeito); os dois trios aparecem em 2! = 2 ordens.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare as quantidades",
-     "conta": "15 − 10 = 5 → 5 formas a mais de duplas",
-     "porque": "Há 15 divisões em duplas e 10 em trios.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "5 a mais de duplas → alternativa B",
-     "porque": "A alternativa que diz exatamente isso é a B.",
+     "conta": "15 − 10 = 5",
+     "porque": "Há 15 divisões em duplas e 10 em trios: as duplas têm 5 formas a mais, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -834,11 +807,11 @@
    "checagem": "Conte os trios de outro jeito: fixe uma pessoa, a Ana; o trio dela é ela mais 2 das outras 5, C(5, 2) = 10, e o outro trio fica determinado. Nas duplas, a Ana tem 5 parceiros e as 4 que sobram formam 3 pares de duplas: 5 × 3 = 15.",
    "erradas": {
     "A": "A inverte a comparação: são 15 formas de duplas e 10 de trios, então as duplas é que têm 5 a mais.",
-    "C": "C inverte o sentido da diferença de 70, que já vem da conta errada da D: são as duplas, e não os trios, que dão mais formas.",
+    "C": "70 sai de não descontar a ordem das equipes: 90 sequências de duplas e 20 de trios, diferença 70; e a C ainda põe os trios na frente. Descontando a ordem: 15 divisões em duplas e 10 em trios, as duplas têm 5 a mais.",
     "D": "70 sai de não dividir pela ordem das equipes: 90 sequências de duplas − 20 sequências de trios = 70. Cada divisão em duplas foi contada 6 vezes e cada divisão em trios 2 vezes.",
     "E": "E não confere: 15 divisões em duplas e 10 em trios não são a mesma quantidade."
    },
-   "armadilha": "As equipes não têm nome: escolher a 1ª, a 2ª e a 3ª dupla conta a mesma divisão 3! = 6 vezes.",
+   "armadilha": "Não descontar a ordem das equipes: 90 sequências de duplas − 20 de trios = 70, alternativa D. As duplas não têm nome: 90/3! = 15 e 20/2! = 10.",
    "alerta": "",
    "essencial": {
     "pede": "Comparar o número de maneiras de dividir 6 pessoas em 3 duplas e em 2 trios.",
@@ -854,7 +827,7 @@
   ],
   "quadro": [
    {
-    "linha": "duplas: 15 × 6 × 1 = 90",
+    "linha": "C(6, 2) × C(4, 2) × C(2, 2) = 15 × 6 × 1 = 90",
     "nota": "escolhas em sequência"
    },
    {
@@ -862,7 +835,7 @@
     "nota": "tira as 3! ordens das duplas"
    },
    {
-    "linha": "trios: 20 × 1 = 20",
+    "linha": "C(6, 3) × C(3, 3) = 20 × 1 = 20",
     "nota": "escolhas em sequência"
    },
    {
@@ -884,7 +857,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P77ae133f": {
   "n": "78",
@@ -926,14 +903,8 @@
     {
      "faz": "Calcule a fração imunizada",
      "conta": "1 − 1/4 = 3/4 → 75 %",
-     "porque": "Quem não está entre os não imunizados está imunizado.",
+     "porque": "Quem não está entre os não imunizados está imunizado: alternativa C.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "75 % → alternativa C",
-     "porque": "É a chance de um indivíduo sorteado estar imunizado.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 75 %",
@@ -944,7 +915,7 @@
     "D": "50 % sai de considerar só uma dose: metade da população. Faltou a segunda dose, que imuniza mais 25 %.",
     "E": "25 % sai de parar na fração que continua NÃO imunizada, 1/2 × 1/2 = 1/4. A pergunta é sobre os imunizados: 1 − 1/4."
    },
-   "armadilha": "A segunda dose imuniza metade dos que restavam, não metade da população: 50 % + 25 %, e não 50 % + 50 %.",
+   "armadilha": "A segunda dose imuniza metade dos que restavam, não metade da população. Quem faz 50 % + 50 % chega a 100 %, a alternativa A; o certo é 50 % + 25 % = 75 %.",
    "alerta": "",
    "essencial": {
     "pede": "A fração da população imunizada depois de duas doses que imunizam, cada uma, metade dos não imunizados.",
@@ -960,15 +931,11 @@
   ],
   "quadro": [
    {
-    "linha": "1ª dose: 1 × 1/2 = 1/2",
-    "nota": "não imunizados"
+    "linha": "1/2 → 1/2 × 1/2 = 1/4",
+    "nota": "não imunizados depois da 2ª dose"
    },
    {
-    "linha": "2ª dose: 1/2 × 1/2 = 1/4",
-    "nota": "não imunizados"
-   },
-   {
-    "linha": "imunizados: 1 − 1/4 = 3/4 = 75 %",
+    "linha": "1 − 1/4 = 3/4 → 75 %",
     "nota": "complementar"
    }
   ],
@@ -982,7 +949,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P16bc4231": {
   "n": "75",
@@ -1015,8 +985,8 @@
    "passos": [
     {
      "faz": "Transforme as médias em somas",
-     "conta": "d₁ + … + d₇ = 7 × 741 → 5187 | d₂ + … + d₈ = 7 × 872 → 6104",
-     "porque": "Média de 7 valores vezes 7 devolve a soma deles.",
+     "conta": "d₁ + … + d₇ = 7 × 741 = 5187 | d₂ + … + d₈ = 7 × 872 = 6104",
+     "porque": "Chame de d₁, d₂, …, d₈ as mortes dos dias 1 a 8. A média de 7 valores é a soma dividida por 7, então a soma é 7 vezes a média: dias 1 a 7 com média 741 e dias 2 a 8 com média 872.",
      "tipo": "calcular"
     },
     {
@@ -1027,14 +997,8 @@
     },
     {
      "faz": "Calcule a diferença",
-     "conta": "d₈ − d₁ = 6104 − 5187 → 917",
-     "porque": "A diferença entre as somas é o número de mortes a mais no dia 8 em relação ao dia 1.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "917 óbitos a mais → alternativa D",
-     "porque": "A pergunta é quanto o dia 8 teve a mais que o dia 1.",
+     "conta": "d₈ − d₁ = 6104 − 5187 = 917",
+     "porque": "A diferença entre as somas é o número de mortes a mais no dia 8 em relação ao dia 1: 917, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -1043,10 +1007,10 @@
    "erradas": {
     "A": "19 sai de dividir o aumento da média por 7: 131/7 ≈ 18,7 ≈ 19. O certo é multiplicar: 7 × 131 = 917.",
     "B": "131 sai de subtrair as médias: 872 − 741 = 131. Isso é quanto a média subiu, não a diferença entre os dois dias, que é 7 × 131.",
-    "C": "806 sai de tirar a média das duas médias: (741 + 872)/2 = 806,5, truncado para 806. Essa conta não compara o dia 8 com o dia 1.",
-    "E": "1.834 não confere: é o dobro de 917 (14 × 131). A troca de um único registro muda a soma de 7 dias em 7 × 131 = 917."
+    "C": "Se o dia 8 tivesse 806 mortes a mais que o dia 1, a soma de 7 dias subiria 806 e a média, 806/7 ≈ 115,1. Mas a média subiu 872 − 741 = 131, então a diferença é 7 × 131 = 917.",
+    "E": "Se o dia 8 tivesse 1 834 mortes a mais que o dia 1, a média de 7 dias subiria 1 834/7 = 262. Mas a média subiu 872 − 741 = 131, então a diferença é 7 × 131 = 917."
    },
-   "armadilha": "Responder a variação da média (131): a pergunta é a diferença entre dois registros, e cada unidade a mais na média de 7 dias vale 7 registros.",
+   "armadilha": "Parar na variação da média, 872 − 741 = 131, e marcar a alternativa B: a pergunta é a diferença entre dois registros, e cada unidade a mais na média de 7 dias vale 7 registros, 7 × 131 = 917.",
    "alerta": "",
    "essencial": {
     "pede": "Quantas mortes o dia 8 teve a mais que o dia 1.",
@@ -1057,24 +1021,20 @@
   "caminhos": [
    {
     "nome": "variação da média",
-    "ideia": "a média subiu 872 − 741 = 131; um registro trocado muda a soma em 7 × 131 = 917"
+    "ideia": "A média subiu 872 − 741 = 131, e um registro trocado muda a soma em 7 × 131 = 917."
    }
   ],
   "quadro": [
    {
-    "linha": "7 × 741 = 5187",
-    "nota": "soma dos dias 1 a 7"
+    "linha": "d₁ + … + d₇ = 7 × 741 = 5187 | d₂ + … + d₈ = 7 × 872 = 6104",
+    "nota": "somas dos dias 1 a 7 e 2 a 8"
    },
    {
-    "linha": "7 × 872 = 6104",
-    "nota": "soma dos dias 2 a 8"
-   },
-   {
-    "linha": "d₈ − d₁ = 6104 − 5187",
+    "linha": "(d₂ + … + d₈) − (d₁ + … + d₇) → d₈ − d₁",
     "nota": "os dias 2 a 7 se cancelam"
    },
    {
-    "linha": "d₈ − d₁ = 917",
+    "linha": "d₈ − d₁ = 6104 − 5187 = 917",
     "nota": "mortes a mais no dia 8"
    }
   ],
@@ -1088,6 +1048,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

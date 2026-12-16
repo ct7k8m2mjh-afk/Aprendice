@@ -134,13 +134,13 @@
     {
      "faz": "Escreva o coeficiente de x²",
      "conta": "C(6, 2) x² a⁶⁻² → 15 a⁴",
-     "porque": "Para ter x², o x é escolhido 2 vezes entre os 6 fatores; os outros 4 dão a⁴.",
+     "porque": "(x + a)⁶ é o produto de 6 fatores (x + a). Para ter x², pega-se o x em 2 deles e o a nos outros 4, que dão a⁴. C(6, 2) é a combinação: quantos jeitos há de escolher esses 2 fatores entre 6, sem ordem: (6 × 5)/(2 × 1) = 15.",
      "tipo": "calcular"
     },
     {
      "faz": "Conte os anagramas e dobre",
      "conta": "5! = 120 → 2 × 120 = 240",
-     "porque": "As 5 letras de TERMO são todas diferentes.",
+     "porque": "Anagrama é cada jeito de reordenar as letras da palavra. As 5 letras de TERMO são diferentes: 5 opções para a 1ª posição, 4 para a 2ª, e assim por diante, 5! = 5 × 4 × 3 × 2 × 1 = 120. O coeficiente é o dobro disso.",
      "tipo": "calcular"
     },
     {
@@ -152,23 +152,17 @@
     {
      "faz": "Tire a raiz quarta",
      "conta": "a⁴ = 16 → a² = 4 → a = ± 2",
-     "porque": "a² = −4 não tem solução real; de a² = 4 saem 2 e −2, porque o expoente par apaga o sinal.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "a = ± 2 → alternativa D",
-     "porque": "Os dois valores reais satisfazem a condição.",
+     "porque": "a² = −4 não tem solução real; de a² = 4 saem 2 e −2, porque o expoente par apaga o sinal: a = ± 2, alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — a = ± 2",
    "checagem": "Substitua: com a = 2, o termo em x² é 15 × 2⁴ = 15 × 16 = 240 = 2 × 120; com a = −2, (−2)⁴ = 16 dá o mesmo.",
    "erradas": {
-    "A": "± 5 não confere: 15 × 5⁴ = 9 375, bem longe de 240.",
+    "A": "± 5 não confere: daria 15 × 5⁴ = 9 375, e o dobro dos anagramas é 240. O engano mais perto é escrever a² no lugar de a⁴, que leva a ± 4 (alternativa B).",
     "B": "± 4 sai de escrever a² no lugar de a⁴: 15 a² = 240 → a² = 16 → a = ± 4. O termo em x² de (x + a)⁶ tem a⁴.",
-    "C": "± 3 não confere: 15 × 3⁴ = 15 × 81 = 1 215, não 240.",
-    "E": "± 1 não confere: 15 × 1⁴ = 15, não 240."
+    "C": "± 3 não confere: daria 15 × 3⁴ = 1 215, e o dobro dos anagramas é 240. O engano mais perto é escrever a² no lugar de a⁴, que leva a ± 4 (alternativa B).",
+    "E": "± 1 não confere: daria 15 × 1⁴ = 15, e o dobro dos anagramas é 240. O engano mais perto é escrever a² no lugar de a⁴, que leva a ± 4 (alternativa B)."
    },
    "armadilha": "No termo em x² de (x + a)⁶, o a vem com expoente 4: quem escreve a² chega a ± 4.",
    "alerta": "",
@@ -186,19 +180,19 @@
   ],
   "quadro": [
    {
-    "linha": "C(6, 2) a⁴ = 15 a⁴",
+    "linha": "C(6, 2) x² a⁶⁻² → 15 a⁴",
     "nota": "coeficiente de x²"
    },
    {
-    "linha": "15 a⁴ = 2 × 120 = 240",
+    "linha": "5! = 120 → 2 × 120 = 240",
     "nota": "dobro dos anagramas"
    },
    {
-    "linha": "a⁴ = 240/15 = 16",
+    "linha": "15 a⁴ = 240 → a⁴ = 240/15 → a⁴ = 16",
     "nota": "o 15 passa dividindo"
    },
    {
-    "linha": "a = ± 2",
+    "linha": "a⁴ = 16 → a² = 4 → a = ± 2",
     "nota": "raiz quarta real de 16"
    }
   ],
@@ -212,7 +206,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb16be995": {
   "n": "21",
@@ -225,10 +222,10 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "Dizer que A é a inversa de B é dizer que A·B dá a matriz identidade I. Você não precisa calcular inversa nenhuma: basta multiplicar linhas de A por colunas de B e igualar a 1 (na diagonal) ou a 0 (fora dela). A primeira linha de A já entrega a, b e c.",
+    "texto": "Dizer que A é a inversa de B é dizer que A × B dá a matriz identidade I. Você não precisa calcular inversa nenhuma: basta multiplicar linhas de A por colunas de B e igualar a 1 (na diagonal) ou a 0 (fora dela). A primeira linha de A já entrega a, b e c.",
     "formulas": [
-     "A·B = I (A é a inversa de B)",
-     "elemento (i, j) de A·B = linha i de A × coluna j de B"
+     "A × B = I (A é a inversa de B)",
+     "elemento (i, j) de A × B = linha i de A × coluna j de B"
     ],
     "simbolos": [
      [
@@ -245,85 +242,71 @@
      ]
     ]
    },
-   "pista": "Escreva A·B = I e use só a primeira linha de A, multiplicando-a por cada coluna de B.",
+   "pista": "Escreva A × B = I e use só a primeira linha de A, multiplicando-a por cada coluna de B.",
    "passos": [
     {
      "faz": "Use a primeira coluna de B",
-     "conta": "(−1)(a − 2) + (−1)·0 + 2·1 = 1 → −a + 4 = 1 → −a = −3 → a = 3",
-     "porque": "O elemento (1, 1) de A·B está na diagonal da identidade, então vale 1. O 4 passa subtraindo (1 − 4 = −3) e, trocando o sinal dos dois lados, a = 3.",
+     "conta": "(−1) × (a − 2) + (−1) × 0 + 2 × 1 = 1 → −a + 4 = 1 → −a = −3 → a = 3",
+     "porque": "A é a inversa de B, então A × B = I, a matriz identidade (1 na diagonal, 0 fora dela). Cada elemento do produto é uma linha de A vezes uma coluna de B, termo a termo e somando. O elemento (1, 1) usa a 1ª linha de A, (−1, −1, 2), e a 1ª coluna de B, (a − 2, 0, 1), e vale 1 por estar na diagonal. O 4 passa subtraindo e, trocando o sinal dos dois lados, a = 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a segunda coluna de B",
-     "conta": "(−1)·1 + (−1)·b + 2·0 = 0 → −1 − b = 0 → b = −1",
-     "porque": "O elemento (1, 2) está fora da diagonal, então vale 0. O −1 passa somando e o sinal de b se inverte.",
+     "conta": "(−1) × 1 + (−1) × b + 2 × 0 = 0 → −1 − b = 0 → b = −1",
+     "porque": "Elemento (1, 2): 1ª linha de A vezes a 2ª coluna de B, (1, b, 0). Está fora da diagonal, então vale 0. O −1 passa somando e o sinal de b se inverte.",
      "tipo": "calcular"
     },
     {
      "faz": "Use a terceira coluna de B",
-     "conta": "(−1)·0 + (−1)·2 + 2c = 0 → 2c = 2 → c = 1",
-     "porque": "O elemento (1, 3) também é 0. O −2 passa somando e o 2 que multiplica c vai dividindo.",
+     "conta": "(−1) × 0 + (−1) × 2 + 2 × c = 0 → 2c = 2 → c = 1",
+     "porque": "Elemento (1, 3): 1ª linha de A vezes a 3ª coluna de B, (0, 2, c), também vale 0. O −2 passa somando e o 2 que multiplica c vai dividindo.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste a relação de cada alternativa",
-     "conta": "bc = (−1)·1 = −1 | C: −1/(a − 2) = −1/(3 − 2) = −1",
-     "porque": "Com a = 3, b = −1 e c = 1, só a alternativa C dá o mesmo valor dos dois lados.",
-     "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "bc = −1 = −1/(a − 2) → alternativa C",
-     "porque": "A relação verdadeira é a da letra C.",
+     "faz": "Teste a relação da alternativa C",
+     "conta": "bc = (−1) × 1 = −1 | −1/(a − 2) = −1/(3 − 2) = −1",
+     "porque": "Com a = 3, b = −1 e c = 1, os dois lados da relação da alternativa C valem −1: ela é a verdadeira.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — bc = −1/(a − 2)",
    "checagem": "Com a = 3, b = −1 e c = 1, B = (1  1  0 / 0  −1  2 / 1  0  1). Faça as outras linhas do produto: a 2.ª linha de A, (2, 1, −2), dá 2 − 2 = 0, 2 − 1 = 1 e 2 − 2 = 0; a 3.ª, (1, 1, −1), dá 1 − 1 = 0, 1 − 1 = 0 e 2 − 1 = 1. Sai a identidade inteira.",
    "erradas": {
-    "A": "A não confere: −(2b + a)/2 = −(−2 + 3)/2 = −1/2, mas bc = −1.",
-    "B": "B não confere: 1/(ac) = 1/(3·1) = 1/3, mas bc = −1.",
-    "D": "D não confere: 2bc = −2, mas 1/(a − 1) = 1/2.",
-    "E": "E não confere: (1 − ba)/2 = (1 + 3)/2 = 2, mas bc = −1."
+    "A": "Com a = 3, b = −1 e c = 1: bc = −1, mas −(2b + a)/2 = −(−2 + 3)/2 = −1/2.",
+    "B": "Sai de abrir −(a − 2) como −a − 2 na 1ª equação: −a − 2 + 2 = 1 dá a = −1, e então 1/(ac) = 1/((−1) × 1) = −1 = bc. Com o sinal certo, a = 3, e 1/(ac) = 1/(3 × 1) = 1/3, diferente de bc = −1.",
+    "D": "Com a = 3, b = −1 e c = 1: 2bc = −2, mas 1/(a − 1) = 1/2.",
+    "E": "Com a = 3, b = −1 e c = 1: bc = −1, mas (1 − ba)/2 = (1 + 3)/2 = 2."
    },
-   "armadilha": "Tentar calcular a inversa de A pela fórmula; basta usar A·B = I, e a primeira linha de A já dá as três incógnitas.",
+   "armadilha": "Errar o sinal ao abrir −(a − 2) como −a − 2: a 1ª equação vira −a − 2 + 2 = 1 e dá a = −1; aí 1/(ac) = 1/((−1) × 1) = −1 = bc, e o aluno marca a alternativa B. O certo é −(a − 2) = −a + 2, que dá a = 3.",
    "alerta": "",
    "essencial": {
     "pede": "Qual relação entre a, b e c é verdadeira sabendo que A é a inversa de B.",
-    "chave": "A·B = I: a 1.ª linha de A vezes as colunas de B dá a = 3, b = −1 e c = 1, logo bc = −1 = −1/(a − 2).",
+    "chave": "A × B = I: a 1.ª linha de A vezes as colunas de B dá a = 3, b = −1 e c = 1, logo bc = −1 = −1/(a − 2).",
     "cuidado": "Na diagonal o produto vale 1; fora dela, 0."
    }
   },
   "caminhos": [
    {
-    "nome": "B·A = I",
-    "ideia": "Também vale B·A = I: a 1.ª coluna de A com a 3.ª linha de B dá −1 + c = 0, c = 1, e o resto sai igual."
+    "nome": "B × A = I",
+    "ideia": "Também vale B × A = I: a 1.ª coluna de A com a 3.ª linha de B dá −1 + c = 0, c = 1, e o resto sai igual."
    }
   ],
   "quadro": [
    {
-    "linha": "−a + 4 = 1",
+    "linha": "(−1) × (a − 2) + (−1) × 0 + 2 × 1 = 1 → −a + 4 = 1 → −a = −3 → a = 3",
     "nota": "linha 1 × coluna 1 = 1"
    },
    {
-    "linha": "−a = −3",
-    "nota": "o 4 passa subtraindo"
-   },
-   {
-    "linha": "a = 3",
-    "nota": "troca o sinal dos dois lados"
-   },
-   {
-    "linha": "−1 − b = 0 → b = −1",
+    "linha": "(−1) × 1 + (−1) × b + 2 × 0 = 0 → −1 − b = 0 → b = −1",
     "nota": "linha 1 × coluna 2 = 0"
    },
    {
-    "linha": "−2 + 2c = 0 → c = 1",
+    "linha": "(−1) × 0 + (−1) × 2 + 2 × c = 0 → 2c = 2 → c = 1",
     "nota": "linha 1 × coluna 3 = 0"
    },
    {
-    "linha": "bc = −1 = −1/(3 − 2)",
-    "nota": "confere com a alternativa C"
+    "linha": "bc = (−1) × 1 = −1 | −1/(a − 2) = −1/(3 − 2) = −1",
+    "nota": "os dois lados batem"
    }
   ],
   "visual": null,
@@ -336,7 +319,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdc0be22e": {
   "n": "19",
@@ -373,44 +359,44 @@
    "passos": [
     {
      "faz": "Descubra o fator por iteração",
-     "conta": "1 lado → 4 lados de 1/3 → fator 4 · 1/3 = 4/3",
-     "porque": "O segmento do meio sai, mas entram dois do mesmo tamanho: ficam 4 pedaços de um terço.",
+     "conta": "fator = 4 × 1/3 = 4/3",
+     "porque": "Cada lado é dividido em 3 partes iguais; a do meio sai e entram dois lados do triângulo novo, do mesmo tamanho: o lado vira 4 pedaços de 1/3 do comprimento. Assim, a cada iteração (cada vez que os passos 1 e 2 são feitos) o perímetro é multiplicado por 4/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva o perímetro na iteração n",
-     "conta": "P(0) = 3 · 1 = 3 → P(n) = 3 · (4/3)ⁿ",
-     "porque": "O triângulo inicial tem 3 lados de 1 cm, e cada iteração multiplica por 4/3.",
+     "conta": "P(0) = 3 × 1 = 3 | P(n) = 3 × (4/3)ⁿ",
+     "porque": "O triângulo inicial, a iteração 0, tem 3 lados de 1 cm. O perímetro forma uma PG (progressão geométrica: cada termo é o anterior vezes o mesmo número, a razão) que começa em 3 e tem razão 4/3; depois de n iterações, multiplicou-se n vezes por 4/3, que é (4/3)ⁿ.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale ao perímetro dado",
-     "conta": "3 · (4/3)ⁿ = 256/27 → (4/3)ⁿ = 256/81",
-     "porque": "O 3 que multiplica passa dividindo: 256/27 ÷ 3 = 256/81.",
+     "conta": "3 × (4/3)ⁿ = 256/27 → (4/3)ⁿ = 256/(27 × 3) → (4/3)ⁿ = 256/81",
+     "porque": "O perímetro dado no enunciado é 256/27 cm. O 3 que multiplica passa para o outro lado dividindo: 27 × 3 = 81.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva como potência de 4/3",
-     "conta": "256/81 = 4⁴/3⁴ = (4/3)⁴ → n = 4",
-     "porque": "256 = 4⁴ e 81 = 3⁴; com a mesma base, os expoentes são iguais.",
+     "conta": "256/81 = 4⁴/3⁴ = (4/3)⁴ | (4/3)ⁿ = (4/3)⁴ → n = 4",
+     "porque": "256 = 4 × 4 × 4 × 4 = 4⁴ e 81 = 3 × 3 × 3 × 3 = 3⁴; com a mesma base, os expoentes são iguais.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "iteração 4 → alternativa B",
-     "porque": "A questão pede o número da iteração, que é o expoente n.",
+     "conta": "",
+     "porque": "A questão pede o número da iteração, que é o expoente n = 4: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — iteração 4",
    "checagem": "Conte lados e tamanho: na iteração 4 há 3 · 4⁴ = 768 lados de 1/3⁴ = 1/81 cm; 768/81 = 256/27 cm. Fecha.",
    "erradas": {
-    "A": "3 sai de tirar o expoente do 27 = 3³; mas na iteração 3 o perímetro é 3 · (4/3)³ = 64/9 cm, e não 256/27.",
-    "C": "5 não confere: P(5) = 3 · (4/3)⁵ = 1024/81 cm, maior que 256/27 = 768/81.",
-    "D": "6 não confere: P(6) = 3 · (4/3)⁶ = 4096/243 cm, e 256/27 = 2304/243.",
-    "E": "7 não confere: P(7) = 3 · (4/3)⁷ = 16384/729 cm ≈ 22,47 cm, mais que o dobro de 256/27 ≈ 9,48 cm."
+    "A": "3 sai de tirar o expoente do 27 = 3³; mas na iteração 3 o perímetro é 3 × (4/3)³ = 64/9 cm, e não 256/27.",
+    "C": "5 sai de usar o termo geral aₙ = a₁ × qⁿ⁻¹ com a₁ = 3: 3 × (4/3)ⁿ⁻¹ = 256/27 dá n − 1 = 4 e n = 5. Mas o triângulo é a iteração 0, então o 5º termo é a iteração 4.",
+    "D": "Na iteração 6 o perímetro é 3 × (4/3)⁶ = 4096/243 cm, perto de 16,86 cm, bem mais que 256/27 cm, perto de 9,48 cm.",
+    "E": "Na iteração 7 o perímetro é 3 × (4/3)⁷ = 16384/729 cm, perto de 22,47 cm, mais que o dobro de 256/27 cm, perto de 9,48 cm."
    },
-   "armadilha": "O 27 do denominador é 3³, mas o expoente certo sai de 256/81 = (4/3)⁴, depois de dividir pelo 3 inicial.",
+   "armadilha": "Ver 27 = 3³ no denominador e marcar iteração 3, alternativa A. Antes é preciso dividir pelo perímetro inicial 3: (4/3)ⁿ = 256/81 = (4/3)⁴, iteração 4.",
    "alerta": "",
    "essencial": {
     "pede": "A iteração em que o perímetro vale 256/27 cm.",
@@ -426,19 +412,15 @@
   ],
   "quadro": [
    {
-    "linha": "fator = 4 · 1/3 = 4/3",
+    "linha": "fator = 4 × 1/3 = 4/3",
     "nota": "cada lado vira 4 de um terço"
    },
    {
-    "linha": "P(n) = 3 · (4/3)ⁿ",
+    "linha": "P(n) = 3 × (4/3)ⁿ",
     "nota": "PG que começa em 3 cm"
    },
    {
-    "linha": "3 · (4/3)ⁿ = 256/27",
-    "nota": "perímetro dado"
-   },
-   {
-    "linha": "(4/3)ⁿ = 256/81",
+    "linha": "3 × (4/3)ⁿ = 256/27 → (4/3)ⁿ = 256/(27 × 3) → (4/3)ⁿ = 256/81",
     "nota": "o 3 passa dividindo"
    },
    {
@@ -456,7 +438,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc2bd8b58": {
   "n": "23",
@@ -498,20 +483,20 @@
    "passos": [
     {
      "faz": "Leia os dados do modelo",
-     "conta": "N = 2024 − 2004 = 20 | P1/P0 = 16 | Pn = 2 · P0",
+     "conta": "N = 2024 − 2004 = 20 | P1/P0 = 16 | Pn = 2 × P0",
      "porque": "A população de 2024 é 16 vezes a de 2004, e se quer a estimativa igual ao dobro da de 2004.",
      "tipo": "localizar"
     },
     {
-     "faz": "Substitua e cancele log(P0)",
-     "conta": "log 2 + log(P0) = log(P0) + (n/20) · log 16 → log 2 = (n/20) · log 16",
-     "porque": "O log(P0) aparece dos dois lados e sai: o resultado não depende do tamanho da população.",
+     "faz": "Substitua no modelo e cancele log(P0)",
+     "conta": "log(Pn) = log(P0) + (n/N) × log(P1/P0) → log(2 × P0) = log(P0) + (n/20) × log 16 → log 2 + log(P0) = log(P0) + (n/20) × log 16 → log 2 = (n/20) × log 16",
+     "porque": "No modelo do enunciado entram Pn = 2 × P0, N = 20 e P1/P0 = 16. Log de produto é soma de logs: log(2 × P0) = log 2 + log(P0). O log(P0) aparece dos dois lados e sai: o resultado não depende do tamanho da população.",
      "tipo": "calcular"
     },
     {
      "faz": "Escreva 16 como potência de 2",
-     "conta": "log 2 = (n/20) · 4 · log 2 → 1 = (4n)/20",
-     "porque": "Com log 16 = 4 · log 2, divide-se tudo por log 2.",
+     "conta": "log 2 = (n/20) × 4 × log 2 → 1 = (4n)/20",
+     "porque": "16 = 2⁴, e o expoente desce multiplicando: log 16 = 4 × log 2. Depois, divide-se tudo por log 2.",
      "tipo": "calcular"
     },
     {
@@ -521,21 +506,21 @@
      "tipo": "calcular"
     },
     {
-     "faz": "Some ao ano base e marque",
-     "conta": "2004 + 5 → 2009 → alternativa A",
-     "porque": "n conta anos a partir de 2004, então o ano pedido é 2009.",
+     "faz": "Some ao ano base",
+     "conta": "2004 + 5 = 2009",
+     "porque": "n conta anos a partir de 2004, então o ano pedido é 2009: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 2009",
    "checagem": "Pelo crescimento: o modelo equivale a Pn = P0 · 16^(n/20). Em 20 anos multiplica por 16 = 2⁴, ou seja, dobra 4 vezes; cada dobra leva 20/4 = 5 anos, e 2004 + 5 = 2009.",
    "erradas": {
-    "B": "2012 não confere: com n = 8, Pn = 16^(8/20) · P0 ≈ 3,03 · P0, mais que o dobro.",
-    "C": "2014 é a metade do intervalo, mas com n = 10, Pn = 16^(1/2) · P0 = 4 · P0, o quádruplo, não o dobro.",
-    "D": "2016 não confere: com n = 12, Pn = 16^(12/20) · P0 ≈ 5,28 · P0.",
-    "E": "2020 não confere: com n = 16, Pn = 16^(16/20) · P0 ≈ 9,19 · P0."
+    "B": "2012 não confere: com n = 8, Pn = 16^(8/20) × P0 ≈ 3,03 × P0, já mais que o dobro.",
+    "C": "2014 é a metade do intervalo, mas com n = 10, Pn = 16^(1/2) × P0 = 4 × P0, o quádruplo, não o dobro.",
+    "D": "2016 não confere: com n = 12, Pn = 16^(12/20) × P0 ≈ 5,28 × P0, mais que 5 vezes a população de 2004, e não o dobro.",
+    "E": "Somar o 16 do enunciado ao ano base, 2004 + 16 = 2020, confunde o fator de crescimento (16 vezes) com um número de anos. Com n = 16, Pn = 16^(16/20) × P0 ≈ 9,19 × P0, bem mais que o dobro."
    },
-   "armadilha": "O crescimento é exponencial: o dobro não chega na metade do tempo, e sim depois de um quarto dele, porque 16 = 2⁴.",
+   "armadilha": "O crescimento é exponencial: quem divide o intervalo ao meio marca 2014, alternativa C, quando a população já é 4 vezes a de 2004. Como 16 = 2⁴, o dobro chega em um quarto do tempo: 5 anos.",
    "alerta": "",
    "essencial": {
     "pede": "Em que ano a estimativa da população é o dobro da de 2004.",
@@ -551,20 +536,20 @@
   ],
   "quadro": [
    {
-    "linha": "log(2P0) = log(P0) + (n/20) · log 16",
-    "nota": "substitui os dados"
+    "linha": "log 2 = (n/20) × log 16",
+    "nota": "log(P0) cancela"
    },
    {
-    "linha": "log 2 = (n/20) · 4 · log 2",
-    "nota": "cancela log(P0); 16 = 2⁴"
+    "linha": "1 = (4n)/20",
+    "nota": "16 = 2⁴; divide por log 2"
    },
    {
-    "linha": "1 = n/5 → n = 5",
-    "nota": "divide por log 2"
+    "linha": "n = 5",
+    "nota": "5 anos após 2004"
    },
    {
     "linha": "2004 + 5 = 2009",
-    "nota": "alternativa A"
+    "nota": "ano pedido"
    }
   ],
   "visual": null,
@@ -577,6 +562,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

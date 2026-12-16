@@ -18,7 +18,7 @@ import type { SupabaseClient, User } from '@supabase/supabase-js';
 import { nuvem } from '../nuvem/cliente';
 import { inscreve, limpaAparelho, pegaEstado, salvaAgora, substituiSemMarcar } from './loja';
 import { estadoDaNuvem, mesclaEstados, paraNuvem } from './mescla';
-import { chaveConta, voltaAConta } from './conta';
+import { chaveConta, dasOutrasContas, voltaAConta } from './conta';
 import { defineAdmin } from '../dados/modoAdmin';
 import { estadoVazio, type Estado, type Perfil } from './tipos';
 
@@ -276,9 +276,11 @@ let saindo = false;
 export async function excluirConta(): Promise<string | null> {
   const e = pegaEstado();
   const email = chaveConta(conta.email || e.perfil?.email || '');
-  const semPerfilDesta = (x: Estado) => { const m = { ...(x.perfisSalvos || {}) }; if (email) delete m[email]; return m; };
+  // o que é das outras contas do aparelho fica (perfil, progresso e senha; revisão funcional de 15/12/2026); as cópias
+  // de segurança do aparelho saem, porque guardam também os dados de quem excluiu a conta (LGPD)
+  const limpa = (x: Estado) => limpaAparelho(true, dasOutrasContas(x, email));
   if (conta.fase === 'local' || !nuvem()) {
-    limpaAparelho(true, { perfisSalvos: semPerfilDesta(e) });
+    limpa(e);
     return null;
   }
   if (conta.fase !== 'dentro' || !conta.uid) return 'Entre na sua conta para excluí-la.';
@@ -294,7 +296,7 @@ export async function excluirConta(): Promise<string | null> {
   saindo = false;
   rev = 0; ultimoEnviado = ''; ultimoPerfil = null;
   defineAdmin(false);
-  limpaAparelho(true, { perfisSalvos: semPerfilDesta(pegaEstado()) });
+  limpa(pegaEstado());
   muda({ fase: 'fora', uid: null, email: null, papel: 'aluno', sinc: 'ok', aviso: 'Sua conta e todos os seus dados foram excluídos.' });
   return null;
 }

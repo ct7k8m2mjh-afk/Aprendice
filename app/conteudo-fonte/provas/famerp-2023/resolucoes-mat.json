@@ -367,25 +367,25 @@
     {
      "faz": "Ache o raio",
      "conta": "π × R²/6 = 600π → R² = 3600 → R = 60 m",
-     "porque": "60° é 1/6 da circunferência.",
+     "porque": "R é a distância de P até a última fila. O setor de 60° é 60/360 = 1/6 da volta, então sua área é 1/6 da área do círculo, π × R².",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o número de filas",
-     "conta": "60/2,5 = 24",
-     "porque": "Cada fila fica 2,5 m depois da anterior, a partir de P.",
+     "conta": "n = 60/2,5 → n = 24",
+     "porque": "A figura mostra a fila 1 a 2,5 m de P e cada fila 2,5 m depois da anterior: a fila n fica a 2,5 × n metros de P. A última fila está a R = 60 m.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache os assentos da última fila",
-     "conta": "a₂₄ = 6 + 23 × 4 = 98",
-     "porque": "PA de primeiro termo 6 e razão 4.",
+     "conta": "a₂₄ = 6 + 23 × 4 → a₂₄ = 98",
+     "porque": "PA (progressão aritmética): cada termo é o anterior mais um número fixo, a razão. Aqui a razão é 10 − 6 = 4. Termo geral: aₙ = a₁ + (n − 1) × r, com a₁ = 6, n = 24 e r = 4.",
      "tipo": "calcular"
     },
     {
      "faz": "Some e conclua",
-     "conta": "(6 + 98) × 24/2 = 104 × 12 = 1248 → alternativa E",
-     "porque": "Soma dos 24 termos.",
+     "conta": "S = (6 + 98) × 24/2 → S = 104 × 12 → S = 1248",
+     "porque": "Soma dos n termos da PA: Sₙ = (a₁ + aₙ) × n/2, com a₁ = 6, a₂₄ = 98 e n = 24. A capacidade é 1 248 assentos: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -397,7 +397,7 @@
     "C": "1 760 não confere: daria média de 1760/24 ≈ 73,3 assentos por fila, e a média é (6 + 98)/2 = 52.",
     "D": "Você acertou n = 24 e os 98 assentos da última fila. Mas esqueceu de dividir por 2 na soma: (6 + 98) × 24 = 2 496. O certo é (6 + 98) × 24/2 = 1 248."
    },
-   "armadilha": "Usar a área do círculo inteiro: o teatro é um setor de 60°, um sexto do círculo.",
+   "armadilha": "Esquecer de dividir por 2 na soma da PA: (6 + 98) × 24 = 2 496, alternativa D. A soma é (6 + 98) × 24/2 = 1 248.",
    "alerta": "",
    "essencial": {
     "pede": "A capacidade máxima do teatro, em assentos.",
@@ -463,7 +463,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pacf57c55": {
   "n": "78",
@@ -485,27 +488,39 @@
    "pista": "Resolva o sistema das retas PR e PQ.",
    "passos": [
     {
-     "faz": "Ache P",
-     "conta": "×2: 10x + 12y = 80 | ×3: 9x − 12y = −42 → 19x = 38 → x = 2, y = 5",
-     "porque": "Some para eliminar y.",
+     "faz": "Prepare o sistema que dá P",
+     "conta": "5x + 6y = 40 → 10x + 12y = 80 | 3x − 4y = −14 → 9x − 12y = −42",
+     "porque": "Na figura, P é o encontro das retas PR (5x + 6y − 40 = 0) e PQ (3x − 4y + 14 = 0), então satisfaz as duas; passando os números para a direita, 5x + 6y = 40 e 3x − 4y = −14. Multiplicando a primeira por 2 e a segunda por 3, o y fica com 12 e −12.",
      "tipo": "calcular"
     },
     {
-     "faz": "Distância PR",
-     "conta": "√((8 − 2)² + (0 − 5)²) = √(36 + 25) = √61 → alternativa E",
-     "porque": "R = (8, 0).",
+     "faz": "Some as equações",
+     "conta": "19x = 80 − 42 → 19x = 38 → x = 2",
+     "porque": "Somando, 12y e −12y se cancelam e sobra só o x.",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Ache o y de P",
+     "conta": "5 × 2 + 6y = 40 → 6y = 30 → y = 5",
+     "porque": "O x = 2 volta na primeira equação: P = (2, 5).",
+     "tipo": "calcular"
+    },
+    {
+     "faz": "Calcule PR",
+     "conta": "PR = √((8 − 2)² + (0 − 5)²) → PR = √(36 + 25) = √61",
+     "porque": "R = (8, 0) é dado. A distância vem de Pitágoras: a diferença dos x (Δx) e a dos y (Δy) são os catetos de um triângulo retângulo, e a distância é a hipotenusa: d² = (Δx)² + (Δy)². Aqui Δx = 6 e Δy = −5. Alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — √61",
    "checagem": "Confira P nas duas retas: 10 + 30 − 40 = 0 e 6 − 20 + 14 = 0. E R na reta PR: 40 + 0 − 40 = 0.",
    "erradas": {
-    "A": "√58 não confere: (8 − 2)² + 5² = 61.",
-    "B": "√59 não confere: (8 − 2)² + 5² = 61.",
-    "C": "√63 não confere: (8 − 2)² + 5² = 61.",
-    "D": "√62 não confere: (8 − 2)² + 5² = 61."
+    "A": "√58 não confere: P(2, 5) satisfaz as duas retas e PR² = 6² + 5² = 61. √58 é vizinho de √61: chega perto quem erra uma conta ao achar P.",
+    "B": "√59 não confere: P(2, 5) satisfaz as duas retas e PR² = 6² + 5² = 61. √59 é vizinho de √61: chega perto quem erra uma conta ao achar P.",
+    "C": "√63 não confere: P(2, 5) satisfaz as duas retas e PR² = 6² + 5² = 61. √63 é vizinho de √61: chega perto quem erra uma conta ao achar P.",
+    "D": "√62 não confere: P(2, 5) satisfaz as duas retas e PR² = 6² + 5² = 61. √62 é vizinho de √61: chega perto quem erra uma conta ao achar P."
    },
-   "armadilha": "Errar o sinal ao eliminar y: os coeficientes 12 e −12 precisam se cancelar.",
+   "armadilha": "As alternativas são raízes vizinhas (√58 a √63): um erro de uma unidade em PR² já cai em outra letra, como √62 (alternativa D). O ponto que mais engana é o sinal do 14: 3x − 4y + 14 = 0 vira 3x − 4y = −14. Confira P(2, 5) nas duas retas antes de medir.",
    "alerta": "",
    "essencial": {
     "pede": "A medida de PR.",
@@ -516,16 +531,16 @@
   "caminhos": [
    {
     "nome": "substituição",
-    "ideia": "De 3x − 4y + 14 = 0, y = (3x + 14)/4; em 5x + 6y = 40: 10x + 9x + 42 = 80, x = 2 e y = 5; PR = √(6² + 5²) = √61."
+    "ideia": "De 3x − 4y + 14 = 0, y = (3x + 14)/4; em 5x + 6y = 40: 10x + 9x + 42 = 80, x = 2 e y = 5 | PR = √(6² + 5²) = √61."
    }
   ],
   "quadro": [
    {
-    "linha": "19x = 38 → P(2, 5)",
-    "nota": "P"
+    "linha": "5 × 2 + 6y = 40 → 6y = 30 → y = 5",
+    "nota": "P = (2, 5)"
    },
    {
-    "linha": "√(36 + 25) = √61",
+    "linha": "PR = √(36 + 25) = √61",
     "nota": "PR"
    }
   ],
@@ -539,7 +554,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0ba3ba20": {
   "n": "79",
@@ -563,7 +581,7 @@
     {
      "faz": "Escreva a combinação",
      "conta": "C(670, 5) = (670 × 669 × 668 × 667 × 666)/120",
-     "porque": "Ordem não importa.",
+     "porque": "Um pacotinho é um grupo de 5 figurinhas sem ordem: C(670, 5) é a combinação, o número desses grupos. O produto 670 × 669 × 668 × 667 × 666 conta as figurinhas em ordem, e cada pacotinho aparece 5! = 5 × 4 × 3 × 2 × 1 = 120 vezes (as ordens das 5), por isso se divide por 120.",
      "tipo": "calcular"
     },
     {
@@ -574,8 +592,8 @@
     },
     {
      "faz": "Produto",
-     "conta": "67 × 223 × 167 × 667 × 666 → alternativa A",
-     "porque": "667 e 666 ficam inteiros.",
+     "conta": "67 × 223 × 167 × 667 × 666",
+     "porque": "667 e 666 ficam inteiros: é o produto da alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -587,7 +605,7 @@
     "D": "670 × 669 × 668 × 667 × 666 é o arranjo A(670, 5): conta a ordem dentro do pacotinho.",
     "E": "670⁵ permite figurinhas repetidas e conta a ordem."
    },
-   "armadilha": "Usar arranjo: dentro do pacotinho não há ordem.",
+   "armadilha": "Usar arranjo, 670 × 669 × 668 × 667 × 666 (alternativa D): dentro do pacotinho não há ordem.",
    "alerta": "",
    "essencial": {
     "pede": "O produto que dá o número de pacotinhos.",
@@ -625,7 +643,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0035"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6748a1f8": {
   "n": "71",
@@ -653,20 +674,20 @@
    "passos": [
     {
      "faz": "Bilhetes e arrecadação",
-     "conta": "1 em 8 000 → 8 000 bilhetes | 8 000 × 3 = 24 000",
-     "porque": "Um número por bilhete, todos vendidos.",
+     "conta": "8 000 × 3 = 24 000",
+     "porque": "Chance de 1 em 8 000 com um bilhete de um número: há 8 000 números, um por bilhete, então 8 000 bilhetes, todos vendidos a R$ 3,00.",
      "tipo": "calcular"
     },
     {
-     "faz": "Equação",
-     "conta": "1,6C = 24 000",
-     "porque": "Custo mais 60% do custo.",
+     "faz": "Monte a equação",
+     "conta": "C + 0,6C = 24 000 → 1,6C = 24 000",
+     "porque": "C é o custo do eletrodoméstico. Lucro de 60% sobre o custo: a arrecadação é o custo C mais 60% de C (0,6C).",
      "tipo": "calcular"
     },
     {
      "faz": "Ache C",
-     "conta": "C = 24000/1,6 = 15 000 → alternativa B",
-     "porque": "Divida.",
+     "conta": "C = 24000/1,6 = 15 000",
+     "porque": "O 1,6 que multiplica C passa para o outro lado dividindo. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -674,7 +695,7 @@
    "checagem": "Confira o lucro: 24 000 − 15 000 = 9 000, e 9000/15000 = 0,6 = 60% do custo.",
    "erradas": {
     "A": "R$ 38.400,00 = 24 000 × 1,6: multiplica a arrecadação em vez de dividir.",
-    "C": "R$ 12.400,00 não confere: 1,6 × 12 400 = 19 840, não 24 000.",
+    "C": "R$ 12.400,00 não confere: 1,6 × 12 400 = 19 840, não 24 000. O engano mais perto é tirar 60% da arrecadação, R$ 14.400,00 (alternativa D).",
     "D": "R$ 14.400,00 = 24 000 × 0,6: aplica os 60% sobre a arrecadação; o lucro é sobre o custo, e C + 0,6C = 24 000.",
     "E": "R$ 40.000,00 = 24000/0,6: divide pelo lucro, não por 1,6."
    },
@@ -698,11 +719,11 @@
     "nota": "arrecadação"
    },
    {
-    "linha": "1,6C = 24 000",
+    "linha": "C + 0,6C = 24 000 → 1,6C = 24 000",
     "nota": "equação"
    },
    {
-    "linha": "C = 15 000",
+    "linha": "C = 24000/1,6 = 15 000",
     "nota": "custo"
    }
   ],
@@ -716,7 +737,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0036"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P005ce1f8": {
   "n": "73",
@@ -738,33 +762,33 @@
    "pista": "Quais barras entre 1991 e 2020 ficam entre as linhas de 10 e 15 mil?",
    "passos": [
     {
-     "faz": "Barras na faixa",
-     "conta": "1991, 1992, 1997, 2006, 2007, 2008, 2019 e 2020 → 8 anos",
-     "porque": "Acima de 10 e abaixo de 15 mil.",
+     "faz": "Conte as barras na faixa",
+     "conta": "2 + 1 + 3 + 2 = 8",
+     "porque": "Barras acima da linha de 10 mil e abaixo da de 15 mil, de 1991 a 2020: 1991 e 1992 (2), 1997 (1), 2006, 2007 e 2008 (3), 2019 e 2020 (2). As de 1993 e 1994 terminam na linha de 15 mil e não entram (veja o alerta).",
      "tipo": "localizar"
     },
     {
-     "faz": "Porcentagem",
-     "conta": "8/30 ≈ 0,267",
-     "porque": "30 anos.",
+     "faz": "Calcule a porcentagem",
+     "conta": "8/30 ≈ 0,267 → 26,7%",
+     "porque": "Porcentagem é a parte dividida pelo todo: 8 anos na faixa, dos 30 anos de 1991 a 2020 (2020 − 1991 + 1 = 30).",
      "tipo": "calcular"
     },
     {
      "faz": "Aproxime",
-     "conta": "≈ 27% → alternativa B",
-     "porque": "Mais próximo.",
+     "conta": "",
+     "porque": "26,7% fica mais perto de 27%: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 27%.",
    "checagem": "Conte os outros grupos: acima de 15 mil, de 1995 a 2005 sem 1997 (10 anos); 1993 e 1994 na linha de 15 mil; abaixo de 10 mil, de 2009 a 2018 (10 anos); 8 + 10 + 2 + 10 = 30.",
    "erradas": {
-    "A": "Quem marca A conta 7 anos na faixa de 10 a 15 mil e faz 7/30 ≈ 23%. Falta uma das barras: são 8 anos (1991, 1992, 1997, 2006, 2007, 2008, 2019 e 2020), e 8/30 ≈ 27%.",
-    "C": "Quem marca C usa só o limite de baixo: conta todos os anos acima de 10 mil, que são 20, e faz 20/30 ≈ 66,7%, o valor da alternativa C (66%). O enunciado também exige menos de 15 mil, o que deixa só 8 anos.",
-    "D": "46% não confere: só 8 dos 30 anos ficam entre 10 e 15 mil.",
+    "A": "Quem marca a alternativa A deixa de fora 2019, cuja barra mal passa da linha de 10 mil: 7/30 ≈ 23%. Essa barra está acima de 10 mil e entra: são 8 anos, e 8/30 ≈ 27%.",
+    "C": "Quem marca a alternativa C usa só o limite de baixo: conta os 20 anos acima de 10 mil e faz 20/30 ≈ 66,7%. O enunciado também exige menos de 15 mil, o que deixa só 8 anos.",
+    "D": "46% de 30 anos seriam cerca de 14 anos na faixa (14/30 ≈ 46,7%). No gráfico, só 8 dos 30 anos ficam entre 10 e 15 mil.",
     "E": "33% = 10/30 conta também 1993 e 1994, cujas barras chegam à linha de 15 mil."
    },
-   "armadilha": "Incluir anos fora do período (1990 ou 2021) ou as barras que encostam na linha de 15 mil.",
+   "armadilha": "Contar também 1993 e 1994, cujas barras encostam na linha de 15 mil, dá 10/30 ≈ 33%, a alternativa E; o enunciado pede menor que 15 mil.",
    "alerta": "Na figura, as barras de 1993 e 1994 terminam exatamente na linha de 15 mil km²; a banca não as contou como menores que 15 mil. Se fossem contadas, seriam 10 anos (33%, alternativa E). Vale o gabarito oficial, B.",
    "essencial": {
     "pede": "% de anos com desmatamento entre 10 e 15 mil km².",
@@ -780,12 +804,12 @@
   ],
   "quadro": [
    {
-    "linha": "8/30 ≈ 0,267",
-    "nota": "Porcentagem"
+    "linha": "2 + 1 + 3 + 2 = 8",
+    "nota": "anos entre 10 e 15 mil km²"
    },
    {
-    "linha": "≈ 27%",
-    "nota": "Aproxime"
+    "linha": "8/30 ≈ 0,267",
+    "nota": "8 dos 30 anos"
    }
   ],
   "visual": null,
@@ -798,7 +822,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0040"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P853cc142": {
   "n": "80",
@@ -941,31 +968,25 @@
     {
      "faz": "Ligue a tangente aos raios",
      "conta": "tg α = PR/QR = r1/r2 = 8/15",
-     "porque": "O ângulo reto é em R; visto de Q, PR é o cateto oposto a α e QR o adjacente.",
+     "porque": "R está nas duas circunferências: PR é o raio r1 de C1 e QR é o raio r2 de C2. A figura marca o ângulo reto em R; visto de Q, PR é o cateto oposto a α e QR o adjacente: tg α = oposto/adjacente.",
      "tipo": "localizar"
     },
     {
      "faz": "Eleve a razão ao quadrado",
-     "conta": "(π · r1²)/(π · r2²) = (r1/r2)² = (8/15)² = 64/225",
-     "porque": "O π se cancela e a área depende do quadrado do raio.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "64/225 → alternativa C",
-     "porque": "A ordem pedida é C1 para C2, ou seja, r1 em cima.",
+     "conta": "(π × r1²)/(π × r2²) = (r1/r2)² = (8/15)² = 64/225",
+     "porque": "Área do círculo = π × raio². O π se cancela e sobra o quadrado da razão dos raios. A ordem pedida é C1 para C2, com r1 em cima: 64/225, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 64/225",
-   "checagem": "Confira a dízima dividindo: 8 ÷ 15 = 0,5333..., com o 3 repetindo. E com r1 = 8 e r2 = 15 a distância PQ seria √(64 + 225) = 17, terna pitagórica 8, 15, 17: o triângulo retângulo fecha.",
+   "checagem": "Confira a dízima dividindo: 8/15 = 0,5333..., com o 3 repetindo. E com r1 = 8 e r2 = 15 a distância PQ seria √(64 + 225) = 17, terna pitagórica 8, 15, 17: o triângulo retângulo fecha.",
    "erradas": {
     "A": "225/289 sai de usar o cosseno no lugar da tangente e elevar ao quadrado: (15/17)² = 225/289. É a razão entre QR e PQ, não entre os raios.",
     "B": "15/17 sai de usar cos α = QR/PQ = 15/17, sem elevar ao quadrado; não é nem a razão dos raios.",
     "D": "8/15 sai de parar na razão dos raios: tg α = r1/r2 = 8/15. Faltou elevar ao quadrado, porque área vai com r².",
     "E": "64/289 sai de usar o seno, (8/17)² = 64/289: põe PQ, a distância entre os centros, no lugar do raio de C2."
    },
-   "armadilha": "Parar na razão dos raios (8/15): área é proporcional ao quadrado do raio.",
+   "armadilha": "Parar na razão dos raios, 8/15, alternativa D: área é proporcional ao quadrado do raio, e a razão das áreas é (8/15)² = 64/225.",
    "alerta": "",
    "essencial": {
     "pede": "A razão entre as áreas de C1 e C2.",
@@ -985,11 +1006,11 @@
     "nota": "dízima em fração"
    },
    {
-    "linha": "tg α = r1/r2 = 8/15",
+    "linha": "tg α = PR/QR = r1/r2 = 8/15",
     "nota": "raios são os catetos"
    },
    {
-    "linha": "(r1/r2)² = (8/15)² = 64/225",
+    "linha": "(π × r1²)/(π × r2²) = (r1/r2)² = (8/15)² = 64/225",
     "nota": "área vai com o quadrado"
    }
   ],
@@ -1007,6 +1028,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

@@ -34,44 +34,43 @@
    "passos": [
     {
      "faz": "Tire o logaritmo da condição",
-     "conta": "4·log[−K·(t + 1)·(t − 19)] ≤ 10 → log[...] ≤ 10/4 = 2,5 → −K·(t + 1)·(t − 19) ≤ 10^2,5",
+     "conta": "4 × log[−K × (t + 1) × (t − 19)] ≤ 10 → log[−K × (t + 1) × (t − 19)] ≤ 10/4 = 2,5 → −K × (t + 1) × (t − 19) ≤ 10^2,5",
      "porque": "O 4 que multiplica passa dividindo; depois, log A ≤ 2,5 significa A ≤ 10^2,5, porque o log de base 10 é crescente.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o pior instante do uso",
-     "conta": "f(t) = (t + 1)·(19 − t) | raízes −1 e 19 → vértice t = (−1 + 19)/2 = 9",
-     "porque": "f é uma parábola voltada para baixo; o máximo fica no meio das raízes, e t = 9 está dentro das 10 horas de uso.",
+     "conta": "−(t − 19) = 19 − t | f(t) = (t + 1) × (19 − t) | raízes: t = −1 e t = 19 | vértice: t = (−1 + 19)/2 = 9",
+     "porque": "O sinal de menos entra no último fator: −K × (t + 1) × (t − 19) = K × (t + 1) × (19 − t). Como K > 0 é fixo e o log cresce, a pressão é maior quando f(t) é maior. f é uma parábola voltada para baixo (o termo em t² é −t²); o máximo fica no meio das raízes, e t = 9 está dentro das 10 horas de uso.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o valor máximo",
-     "conta": "f(9) = (9 + 1)·(19 − 9) → 10 · 10 = 100",
+     "conta": "f(9) = (9 + 1) × (19 − 9) = 10 × 10 = 100",
      "porque": "Se a condição vale no instante de maior pressão, vale em todos os outros.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole K",
-     "conta": "K · 100 ≤ 10^2,5 → K ≤ (10^2,5)/(10^2) → K ≤ 10^0,5",
+     "conta": "K × 100 ≤ 10^2,5 → K ≤ (10^2,5)/(10^2) → K ≤ 10^0,5",
      "porque": "O 100 que multiplica passa dividindo; na divisão de potências de mesma base, subtraem-se os expoentes: 2,5 − 2 = 0,5.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue o resultado à alternativa",
-     "conta": "maior K = 10^0,5 → alternativa A",
-     "porque": "O maior valor permitido é o próprio limite da desigualdade.",
+     "porque": "O maior valor permitido é o próprio limite da desigualdade: K = 10^0,5, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — K = 10^0,5",
    "checagem": "Com K = 10^0,5, no instante t = 9: P = 4·log(10^0,5 · 100) = 4·log(10^2,5) = 4 · 2,5 = 10 atm, exatamente o limite; em qualquer outro instante a pressão é menor.",
    "erradas": {
-    "B": "Quem marca B esquece o 4 que multiplica o log. Faz log(100K) ≤ 10, então 100K ≤ 10^10 e K ≤ 10^8. O certo é 4·log(100K) ≤ 10, ou seja, log(100K) ≤ 2,5.",
-    "C": "C sai de testar só o meio do período, t = 5: (5 + 1)·(19 − 5) = 84, logo K = (10^2,5)/84. Mas em t = 9 o produto vale 100 e a pressão passa de 10 atm.",
-    "D": "D sai de testar só o fim do período, t = 10: (10 + 1)·(19 − 10) = 99, logo K = (10^2,5)/99. O máximo não é no fim: em t = 9 o produto vale 100 e a pressão passa de 10 atm.",
-    "E": "Quem marca E lê 10^2,5 como 10 · 2,5 = 25, em vez de elevar 10 a 2,5 (≈ 316). Daí K ≤ 25/100 = 25 × 10^−2. O certo é K ≤ (10^2,5)/100 = 10^0,5 ≈ 3,16."
+    "B": "Esquece o 4 que multiplica o log: faz log(100K) ≤ 10, então 100K ≤ 10^10 e K ≤ 10^8. O certo é 4 × log(100K) ≤ 10, ou seja, log(100K) ≤ 2,5.",
+    "C": "Quem testa só o meio do período, t = 5, faz (5 + 1) × (19 − 5) = 84 e chega a K = (10^2,5)/84. Mas em t = 9 o produto vale 100, e com esse K a pressão passa de 10 atm.",
+    "D": "Quem testa só o fim do período, t = 10, faz (10 + 1) × (19 − 10) = 99 e chega a K = (10^2,5)/99. O máximo não é no fim: em t = 9 o produto vale 100, e com esse K a pressão passa de 10 atm.",
+    "E": "Lê 10^2,5 como 10 × 2,5 = 25, em vez de elevar 10 a 2,5 (≈ 316). Daí K ≤ 25/100 = 25 × 10⁻². O certo é K ≤ (10^2,5)/100 = 10^0,5 ≈ 3,16."
    },
-   "armadilha": "O pior instante não é o fim das 10 horas nem o meio delas, e sim o vértice da parábola, t = 9.",
+   "armadilha": "Testar só o fim das 10 horas, t = 10, dá o produto (10 + 1) × (19 − 10) = 99 e K = (10^2,5)/99, alternativa D. O pior instante é o vértice da parábola, t = 9, onde o produto vale 100.",
    "alerta": "",
    "essencial": {
     "pede": "O maior K que mantém a pressão até 10 atm durante 10 horas seguidas de uso.",
@@ -87,23 +86,19 @@
   ],
   "quadro": [
    {
-    "linha": "4·log[K·(t + 1)·(19 − t)] ≤ 10",
-    "nota": "recomendação do fabricante"
-   },
-   {
-    "linha": "K·(t + 1)·(19 − t) ≤ 10^2,5",
+    "linha": "−K × (t + 1) × (t − 19) ≤ 10^2,5",
     "nota": "o 4 passa dividindo e o log sai"
    },
    {
     "linha": "t = (−1 + 19)/2 = 9",
-    "nota": "vértice: meio das raízes"
+    "nota": "meio das raízes"
    },
    {
-    "linha": "(9 + 1)·(19 − 9) = 100",
-    "nota": "maior valor do produto em 0 a 10 h"
+    "linha": "f(9) = (9 + 1) × (19 − 9) = 10 × 10 = 100",
+    "nota": "maior valor de f nas 10 h"
    },
    {
-    "linha": "K ≤ (10^2,5)/(10^2) = 10^0,5",
+    "linha": "K ≤ 10^0,5",
     "nota": "o 100 passa dividindo"
    }
   ],
@@ -117,7 +112,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0073"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbc4e0fd0": {
   "n": "162",
@@ -366,8 +364,8 @@
    "antes": {
     "texto": "Cada policial protege 200 m de ciclovia para cada lado, ou seja, um arco de 400 m. Para usar o mínimo de policiais, os arcos não se sobrepõem: basta dividir o comprimento da volta pelos 400 m. A largura da pista é desprezada, então a ciclovia tem o mesmo raio da lagoa.",
     "formulas": [
-     "comprimento da circunferência = 2 · π · r",
-     "número de policiais = comprimento ÷ trecho de cada um"
+     "comprimento da circunferência = 2 × π × r",
+     "número de policiais = comprimento/trecho de cada um"
     ],
     "simbolos": [
      [
@@ -394,8 +392,8 @@
     },
     {
      "faz": "Calcule o comprimento da ciclovia",
-     "conta": "2 · π · r = 2 · 3 · 1000 → 6000 m",
-     "porque": "Com a largura desprezada, a ciclovia é a circunferência de raio 1 000 m.",
+     "conta": "comprimento = 2 × π × r = 2 × 3 × 1000 = 6000 m",
+     "porque": "Com a largura desprezada, a ciclovia é a circunferência de raio 1000 m, e o comprimento da circunferência é 2 × π × raio, com π = 3.",
      "tipo": "calcular"
     },
     {
@@ -412,20 +410,20 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "15 policiais → alternativa C",
-     "porque": "Menos que 15 deixaria algum trecho descoberto, porque 14 · 400 = 5 600 m < 6 000 m.",
+     "conta": "",
+     "porque": "Menos que 15 deixaria algum trecho descoberto, porque 14 × 400 = 5600 m < 6000 m. São 15 policiais, a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 15 policiais",
    "checagem": "Teste um a menos: 14 policiais cobrem no máximo 14 · 400 = 5 600 m, e a volta tem 6 000 m; faltam 400 m. Com 15, 15 · 400 = 6 000 m, exatamente a volta.",
    "erradas": {
-    "A": "4 não confere: 4 policiais cobrem 4 · 400 = 1 600 m, pouco mais de um quarto dos 6 000 m da volta.",
-    "B": "Quem marca B calcula a volta só com π · r = 3 · 1000 = 3 000 m e esquece o 2 de 2 · π · r. Com 400 m por policial, 3000/400 = 7,5, que vira 8. A volta certa tem 6 000 m.",
+    "A": "4 não confere: 4 policiais cobrem 4 × 400 = 1600 m, pouco mais de um quarto dos 6000 m da volta.",
+    "B": "8 sai de calcular a volta com π × r = 3 × 1000 = 3000 m, esquecendo o 2 de 2πr: 3000/400 = 7,5, que vira 8 policiais. A volta tem 2 × 3 × 1000 = 6000 m.",
     "D": "30 sai de contar só um lado de cada policial: 6000/200 = 30. Ele protege 200 m para cada lado, 400 m ao todo.",
-    "E": "60 não confere: 60 · 400 = 24 000 m, quatro voltas inteiras; sobram policiais demais."
+    "E": "60 não confere: 60 × 400 = 24000 m, quatro voltas inteiras de 6000 m."
    },
-   "armadilha": "Cada policial protege 200 m para cada lado: o trecho dele é de 400 m, não de 200 m.",
+   "armadilha": "Achar que cada policial cobre só 200 m dá 6000/200 = 30, a alternativa D; ele protege 200 m para cada lado, 400 m ao todo.",
    "alerta": "",
    "essencial": {
     "pede": "O menor número de policiais para proteger toda a ciclovia.",
@@ -441,15 +439,15 @@
   ],
   "quadro": [
    {
-    "linha": "r = 1 km = 1000 m",
+    "linha": "r = 1 km → r = 1000 m",
     "nota": "mesma unidade dos 200 m"
    },
    {
-    "linha": "2 · 3 · 1000 = 6000 m",
+    "linha": "comprimento = 2 × π × r = 2 × 3 × 1000 = 6000 m",
     "nota": "comprimento da ciclovia"
    },
    {
-    "linha": "200 + 200 = 400 m",
+    "linha": "200 m + 200 m = 400 m",
     "nota": "trecho de um policial"
    },
    {
@@ -472,7 +470,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pabf066e3": {
   "n": "160",
@@ -485,9 +486,9 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "A tangente tem assíntotas separadas por um período, e o período de tg(p · x) é π/p. No meio entre duas assíntotas a tangente vale zero; ali o gráfico passa pelo ponto central, que entrega k e m. As assíntotas do gráfico estão em (5 − 2π)/2 e (5 + 2π)/2.",
+    "texto": "A tangente tem assíntotas separadas por um período, e o período de tg(px) é π/p. No meio entre duas assíntotas a tangente vale zero; ali o gráfico passa pelo ponto central, que entrega k e m. As assíntotas do gráfico estão em (5 − 2π)/2 e (5 + 2π)/2.",
     "formulas": [
-     "período de tg(p · x) = π/p",
+     "período de tg(px) = π/p",
      "tg 0 = 0",
      "assíntotas de tg(u): u = ±π/2"
     ],
@@ -519,13 +520,13 @@
     {
      "faz": "Ache o período pelas assíntotas",
      "conta": "(5 + 2π)/2 − (5 − 2π)/2 = (4π)/2 = 2π",
-     "porque": "Entre duas assíntotas vizinhas da tangente cabe exatamente um período.",
+     "porque": "Assíntota é a reta vertical de que o gráfico se aproxima sem tocar; ali a tangente não existe. Entre duas assíntotas vizinhas da tangente cabe exatamente um período.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule p",
      "conta": "π/p = 2π → p = π/(2π) → p = 1/2",
-     "porque": "O período de tg(p · x) é π/p; o p passa multiplicando e o 2π passa dividindo.",
+     "porque": "A tangente se repete a cada π (meia volta); com p multiplicando o ângulo, a repetição vem a cada π/p. O p passa multiplicando e o 2π passa dividindo.",
      "tipo": "calcular"
     },
     {
@@ -536,26 +537,26 @@
     },
     {
      "faz": "Calcule m e k",
-     "conta": "T + m = 0 em T = 5/2 → m = −5/2 | D = k + tg 0 = 30 → k = 30",
-     "porque": "No ponto central o ângulo da tangente é zero, então ali D = k.",
+     "conta": "5/2 + m = 0 → m = −5/2 | k + tg 0 = 30 → k + 0 = 30 → k = 30",
+     "porque": "No ponto central o ângulo da tangente é zero, p(T + m) = 0, e tg 0 = 0; então ali D = k.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a expressão",
-     "conta": "D = 30 + tg[(1/2)(T − 5/2)] → alternativa E",
+     "conta": "D = k + tg[p(T + m)] → D = 30 + tg[(1/2)(T − 5/2)]",
      "porque": "É exatamente a expressão da alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — D = 30 + tg[(1/2)(T − 5/2)]",
-   "checagem": "Substitua uma assíntota na resposta: em T = (5 + 2π)/2, o ângulo vale (1/2)((5 + 2π)/2 − 5/2) = (1/2) · π = π/2, onde a tangente não existe. Na outra, dá −π/2. As duas assíntotas conferem.",
+   "checagem": "Substitua uma assíntota na resposta: em T = (5 + 2π)/2, o ângulo vale (1/2)((5 + 2π)/2 − 5/2) = (1/2) × π = π/2, onde a tangente não existe. Na outra, dá −π/2. As duas assíntotas conferem.",
    "erradas": {
-    "A": "Quem marca A troca os eixos: usa 2,5 (do eixo T) como k e 30 (do eixo D) como p. Também toma a assíntota (5 − 2π)/2 como ponto do meio. O certo é k = 30, a altura no meio, e p = 1/2.",
-    "B": "Quem marca B usa o 4 do eixo T como k e o 30 do eixo D como p. Ainda troca o sinal de m: põe +5/2 em vez de −5/2. Com p = 30, o período seria π/30, mas as assíntotas distam 2π.",
-    "C": "Quem marca C usa números do eixo T, 4 e 2,5, como k e p. Também usa a assíntota (5 + 2π)/2 como deslocamento, com sinal trocado. Com p = 2,5, o período seria 0,4π, mas as assíntotas distam 2π.",
-    "D": "Quem marca D acerta k = 30 e p = 1/2, mas erra o ponto do meio. Soma as assíntotas e esquece de dividir por 2: (5 − 2π)/2 + (5 + 2π)/2 = 5. A média é 5/2, então m = −5/2."
+    "A": "Quem marca a alternativa A troca os eixos: usa 2,5 (do eixo T) como k e 30 (do eixo D) como p. Também toma a assíntota (5 − 2π)/2 como ponto do meio. O certo é k = 30, a altura no meio, e p = 1/2.",
+    "B": "Quem marca a alternativa B usa o 4 do eixo T como k e o 30 do eixo D como p. Ainda troca o sinal de m: põe +5/2 em vez de −5/2. Com p = 30, o período seria π/30, mas as assíntotas distam 2π.",
+    "C": "Quem marca a alternativa C usa números do eixo T, 4 e 2,5, como k e p. Também usa a assíntota (5 + 2π)/2 como deslocamento, com sinal trocado. Com p = 2,5, o período seria 0,4π, mas as assíntotas distam 2π.",
+    "D": "Quem marca a alternativa D acerta k = 30 e p = 1/2, mas erra o ponto do meio. Soma as assíntotas e esquece de dividir por 2: (5 − 2π)/2 + (5 + 2π)/2 = 5. A média é 5/2, então m = −5/2."
    },
-   "armadilha": "As assíntotas dão o período (π/p), e o centro entre elas dá o deslocamento: não use os números dos eixos como se fossem p.",
+   "armadilha": "Somar as duas assíntotas e esquecer de dividir por 2 põe o centro em T = 5 e dá m = −5, a alternativa D. O centro é a média, 5/2, então m = −5/2.",
    "alerta": "A figura está fora de escala: pela expressão oficial, D vai de cerca de 27 cm em T = 0 a cerca de 30,9 cm em T = 4, enquanto o desenho sugere uma variação bem maior. Isso não muda os parâmetros, que saem das assíntotas e do ponto (2,5; 30) marcados.",
    "essencial": {
     "pede": "Os parâmetros k, p e m da função tangente do gráfico.",
@@ -571,19 +572,19 @@
   ],
   "quadro": [
    {
-    "linha": "(5 + 2π)/2 − (5 − 2π)/2 = 2π",
+    "linha": "(5 + 2π)/2 − (5 − 2π)/2 = (4π)/2 = 2π",
     "nota": "distância entre as assíntotas"
    },
    {
-    "linha": "π/p = 2π → p = 1/2",
+    "linha": "π/p = 2π → p = π/(2π) → p = 1/2",
     "nota": "período da tangente"
    },
    {
-    "linha": "T + m = 0 em T = 5/2 → m = −5/2",
+    "linha": "5/2 + m = 0 → m = −5/2",
     "nota": "centro entre as assíntotas"
    },
    {
-    "linha": "k + tg 0 = 30 → k = 30",
+    "linha": "k + tg 0 = 30 → k + 0 = 30 → k = 30",
     "nota": "valor de D no centro"
    }
   ],
@@ -602,7 +603,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pef3ab225": {
   "n": "144",
@@ -645,26 +649,26 @@
     },
     {
      "faz": "Tire as faces da junção",
-     "conta": "2 + 6 + 2 + 6 = 16 → 16 − 2 = 14 faces na superfície",
+     "conta": "2 + 6 + 2 + 6 = 16 | 16 − 2 = 14 faces na superfície",
      "porque": "A base do prisma e a base maior do tronco coincidem: ficam dentro da peça e não são pintadas.",
      "tipo": "calcular"
     },
     {
      "faz": "Agrupe as faces congruentes",
      "conta": "1 hexágono grande | 6 retângulos | 6 trapézios | 1 hexágono pequeno",
-     "porque": "Os seis retângulos são iguais, porque o prisma é regular. Os seis trapézios também, porque o tronco é reto com base regular.",
+     "porque": "Congruentes = mesma forma e mesmo tamanho (uma cobre a outra exatamente). Os seis retângulos são iguais, porque o prisma é regular. Os seis trapézios também: o tronco é reto e suas bases são hexágonos regulares, então as seis laterais têm as mesmas medidas.",
      "tipo": "comparar"
     },
     {
      "faz": "Separe os dois hexágonos",
-     "conta": "hexágono grande × hexágono pequeno → não congruentes",
+     "conta": "hexágono grande ≠ hexágono pequeno",
      "porque": "A base menor do tronco é menor que a base do prisma: os dois são hexágonos regulares, mas de tamanhos diferentes.",
      "tipo": "comparar"
     },
     {
      "faz": "Conte os grupos",
-     "conta": "4 grupos → 4 cores → alternativa D",
-     "porque": "Cada grupo de faces congruentes recebe uma cor, e grupos diferentes recebem cores diferentes.",
+     "conta": "1 + 1 + 1 + 1 = 4 cores",
+     "porque": "Cada grupo de faces congruentes recebe uma cor, e grupos diferentes recebem cores diferentes: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -676,7 +680,7 @@
     "C": "6 não confere: seis é o número de faces laterais de cada sólido, mas as seis são congruentes entre si e levam uma cor só.",
     "E": "3 sai de juntar os dois hexágonos numa cor só. Eles são semelhantes, mas a base menor do tronco é menor que a base do prisma."
    },
-   "armadilha": "Hexágonos regulares de tamanhos diferentes são semelhantes, não congruentes: a base menor do tronco pede outra cor.",
+   "armadilha": "Juntar os dois hexágonos numa cor só dá 3 cores, a alternativa E. Hexágonos regulares de tamanhos diferentes são semelhantes, não congruentes: a base menor do tronco pede outra cor.",
    "alerta": "",
    "essencial": {
     "pede": "O número de cores, com uma cor para cada grupo de faces congruentes.",
@@ -690,24 +694,7 @@
     "ideia": "São três formatos (hexágono, retângulo, trapézio), mas os hexágonos têm tamanhos diferentes: 3 + 1 = 4 cores."
    }
   ],
-  "quadro": [
-   {
-    "linha": "2 + 6 + 2 + 6 = 16 faces",
-    "nota": "faces dos dois sólidos separados"
-   },
-   {
-    "linha": "16 − 2 = 14 faces",
-    "nota": "as duas bases da junção ficam escondidas"
-   },
-   {
-    "linha": "14 = 1 + 6 + 6 + 1",
-    "nota": "hexágono grande, retângulos, trapézios, hexágono pequeno"
-   },
-   {
-    "linha": "4 grupos → 4 cores",
-    "nota": "uma cor por grupo de faces congruentes"
-   }
-  ],
+  "quadro": [],
   "visual": null,
   "fontes": [
    {
@@ -723,7 +710,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc666c3ea": {
   "n": "171",
@@ -738,7 +728,7 @@
    "antes": {
     "texto": "A caixa tem de servir para TODAS as tortas, então a conta é feita com a maior, de raio 16 cm. Vista de cima, a torta é um círculo dentro de um quadrado: o lado precisa do diâmetro inteiro mais 1 cm de folga de cada lado. A pergunta é quanto a aresta nova é MAIOR que a antiga, não a aresta nova.",
     "formulas": [
-     "diâmetro = 2 · raio",
+     "diâmetro = 2 × raio",
      "aresta mínima = diâmetro + 1 cm + 1 cm",
      "aumento = aresta nova − aresta antiga"
     ],
@@ -761,14 +751,14 @@
    "passos": [
     {
      "faz": "Escolha a maior torta",
-     "conta": "raio entre 12 cm e 16 cm → r = 16 cm",
+     "conta": "maior raio: r = 16 cm",
      "porque": "A caixa que serve para a maior torta serve para todas as outras.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o diâmetro",
-     "conta": "2 · 16 = 32 cm",
-     "porque": "Visto de cima, o círculo ocupa o diâmetro inteiro de um lado ao outro do quadrado.",
+     "conta": "d = 2 × 16 = 32 cm",
+     "porque": "O diâmetro é 2 × raio. Visto de cima, o círculo ocupa o diâmetro inteiro de um lado ao outro do quadrado.",
      "tipo": "calcular"
     },
     {
@@ -785,8 +775,8 @@
     },
     {
      "faz": "Calcule quanto a aresta aumenta",
-     "conta": "34 − 14 = 20 cm → alternativa E",
-     "porque": "A pergunta é quanto a aresta nova é maior que a de 14 cm.",
+     "conta": "34 − 14 = 20 cm",
+     "porque": "A pergunta é quanto a aresta nova é maior que a de 14 cm: 20 cm, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -794,11 +784,11 @@
    "checagem": "Volte pelo caminho inverso: aresta nova 14 + 20 = 34 cm; tirando 1 cm de cada lado sobram 32 cm, o diâmetro exato da torta de raio 16 cm. Com 19 cm a mais (33 cm), sobrariam só 31 cm, e a torta maior não caberia com folga.",
    "erradas": {
     "A": "4 sai de usar o raio no lugar do diâmetro: 16 + 1 + 1 − 14 = 4. O círculo ocupa o diâmetro, 32 cm.",
-    "B": "12 sai de fazer a conta com a menor torta: 2 · 12 + 2 − 14 = 12. Essa caixa não serve para a torta de raio 16 cm.",
-    "C": "Quem marca C tira a folga do diâmetro da maior torta: 32 − 1 − 1 = 30 cm, e 30 − 14 = 16. Mas a folga é espaço a mais na caixa: 32 + 1 + 1 = 34 cm.",
+    "B": "12 sai de fazer a conta com a menor torta: 2 × 12 + 2 − 14 = 12. Essa caixa não serve para a torta de raio 16 cm.",
+    "C": "16 sai de tirar a folga do diâmetro da maior torta: 32 − 1 − 1 = 30 cm, e 30 − 14 = 16. Mas a folga é espaço a mais na caixa: 32 + 1 + 1 = 34 cm.",
     "D": "18 sai de esquecer a folga: 32 − 14 = 18. Assim a torta encostaria nas paredes, e o enunciado exige 1 cm de cada lado."
    },
-   "armadilha": "A folga de 1 cm vale para os dois lados e a conta usa o diâmetro da maior torta: 32 + 2 = 34 cm.",
+   "armadilha": "A pegadinha é esquecer a folga e fazer só 32 − 14 = 18 cm, alternativa D. A caixa precisa de 1 cm de cada lado da torta: 32 + 1 + 1 = 34 cm, e 34 − 14 = 20 cm.",
    "alerta": "",
    "essencial": {
     "pede": "Quantos centímetros a aresta da base nova precisa ter a mais que a de 14 cm.",
@@ -809,12 +799,12 @@
   "caminhos": [
    {
     "nome": "folga como raio maior",
-    "ideia": "Pense num círculo de raio 16 + 1 = 17 cm: o quadrado que o contém tem lado 2 · 17 = 34 cm, ou seja, 20 cm a mais que 14."
+    "ideia": "Pense num círculo de raio 16 + 1 = 17 cm: o quadrado que o contém tem lado 2 × 17 = 34 cm, ou seja, 20 cm a mais que 14."
    }
   ],
   "quadro": [
    {
-    "linha": "2 · 16 = 32 cm",
+    "linha": "d = 2 × 16 = 32 cm",
     "nota": "diâmetro da maior torta"
    },
    {
@@ -822,7 +812,7 @@
     "nota": "folga de cada lado"
    },
    {
-    "linha": "6 + 1 = 7 cm",
+    "linha": "6 + 1 = 7 cm = altura das caixas",
     "nota": "a altura atual já serve"
    },
    {
@@ -845,7 +835,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6f9c6618": {
   "n": "177",
@@ -860,7 +853,7 @@
    "antes": {
     "texto": "O ouro ocupa o cilindro menos o prisma de base quadrada. Como os dois têm a mesma altura (a espessura), basta calcular a área amarela da base e multiplicar pela espessura. O quadrado está inscrito no círculo: a diagonal dele é o diâmetro, 6 cm. A espessura vem em milímetro e precisa virar centímetro.",
     "formulas": [
-     "área do círculo = π · r²",
+     "área do círculo = π × r²",
      "área do quadrado = (diagonal²)/2",
      "volume = área da base × altura"
     ],
@@ -888,19 +881,19 @@
     {
      "faz": "Converta a espessura",
      "conta": "3 mm → 0,3 cm",
-     "porque": "A resposta é pedida em centímetro cúbico; todas as medidas precisam estar em cm.",
+     "porque": "1 cm = 10 mm, então 3 mm = 3/10 cm = 0,3 cm. A resposta é pedida em centímetro cúbico, e todas as medidas precisam estar em cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do círculo",
-     "conta": "π · r² = 3,1 · 3² → 3,1 · 9 = 27,9 cm²",
-     "porque": "O diâmetro é 6 cm, então o raio é 3 cm.",
+     "conta": "π × r² = 3,1 × 3² → 3,1 × 9 = 27,9 cm²",
+     "porque": "Área do círculo = π × r². O diâmetro é 6 cm, então o raio é 3 cm, e a questão manda usar π = 3,1.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do quadrado",
      "conta": "(6²)/2 = 36/2 = 18 cm²",
-     "porque": "A diagonal AC é o diâmetro, 6 cm. A área de um quadrado é metade do quadrado da diagonal (lado 3√2 dá (3√2)² = 18).",
+     "porque": "Os quatro vértices do quadrado ficam na borda da medalha, então a diagonal AC é o diâmetro, 6 cm. Pitágoras no triângulo ABC: lado² + lado² = 6², logo lado² = 36/2 = 18, e lado² é a área do quadrado.",
      "tipo": "calcular"
     },
     {
@@ -911,30 +904,24 @@
     },
     {
      "faz": "Multiplique pela espessura e por 100",
-     "conta": "9,9 · 0,3 = 2,97 cm³ → 2,97 · 100 = 297 cm³",
-     "porque": "Cada medalha é um sólido de base 9,9 cm² e altura 0,3 cm; são 100 medalhas.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "297 cm³ → alternativa B",
-     "porque": "É o volume de ouro das 100 medalhas.",
+     "conta": "9,9 × 0,3 = 2,97 cm³ | 2,97 × 100 = 297 cm³",
+     "porque": "Volume = área da base × altura: cada medalha é um sólido de base 9,9 cm² e altura 0,3 cm. São 100 medalhas: 297 cm³, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 297 centímetros cúbicos",
-   "checagem": "Confira pelos volumes inteiros: o cilindro de 100 medalhas tem 27,9 · 0,3 · 100 = 837 cm³ e os prismas, 18 · 0,3 · 100 = 540 cm³; 837 − 540 = 297 cm³.",
+   "checagem": "Confira pelos volumes inteiros: o cilindro de 100 medalhas tem 27,9 × 0,3 × 100 = 837 cm³ e os prismas, 18 × 0,3 × 100 = 540 cm³, e 837 − 540 = 297 cm³.",
    "erradas": {
     "A": "288 não confere: daria 288/30 = 9,6 cm² de ouro por base, mas com π = 3,1 a área é 27,9 − 18 = 9,9 cm².",
-    "C": "567 sai de tomar o lado do quadrado igual ao raio, 3 cm: (27,9 − 9) · 0,3 · 100 = 567. O lado é 3√2 cm, porque a diagonal é o diâmetro.",
-    "D": "990 sai de esquecer a espessura: 9,9 · 100 = 990. Isso é área em cm², não volume; falta multiplicar por 0,3 cm.",
+    "C": "567 sai de tomar o lado do quadrado igual ao raio, 3 cm: (27,9 − 9) × 0,3 × 100 = 567. O lado é 3√2 cm, porque a diagonal é o diâmetro.",
+    "D": "990 sai de esquecer a espessura: 9,9 × 100 = 990. Isso é área em cm², não volume; falta multiplicar por 0,3 cm.",
     "E": "1 134 não confere: daria 1134/30 = 37,8 cm² de ouro por base, mais que o círculo inteiro, de 27,9 cm²."
    },
-   "armadilha": "A espessura vem em milímetro: 3 mm é 0,3 cm, e sem ela a conta dá área, não volume.",
+   "armadilha": "Esquecer a espessura e parar na área: 9,9 × 100 = 990, alternativa D. Isso é área; o volume pede a espessura em centímetro, 3 mm = 0,3 cm, e dá 297 cm³.",
    "alerta": "",
    "essencial": {
     "pede": "O volume de ouro, em cm³, para 100 medalhas.",
-    "chave": "Área de ouro 3,1 · 9 − 36/2 = 9,9 cm², vezes 0,3 cm e vezes 100: 297 cm³.",
+    "chave": "Área de ouro 3,1 × 9 − 36/2 = 9,9 cm², vezes 0,3 cm e vezes 100: 297 cm³.",
     "cuidado": "Converta 3 mm em 0,3 cm e use a diagonal do quadrado igual ao diâmetro."
    }
   },
@@ -946,15 +933,15 @@
   ],
   "quadro": [
    {
-    "linha": "3 mm = 0,3 cm",
+    "linha": "3 mm → 0,3 cm",
     "nota": "espessura em centímetro"
    },
    {
-    "linha": "3,1 · 3² = 27,9 cm²",
+    "linha": "π × r² = 3,1 × 3² → 3,1 × 9 = 27,9 cm²",
     "nota": "área do círculo"
    },
    {
-    "linha": "(6²)/2 = 18 cm²",
+    "linha": "(6²)/2 = 36/2 = 18 cm²",
     "nota": "área do quadrado pela diagonal"
    },
    {
@@ -962,7 +949,7 @@
     "nota": "área de ouro da base"
    },
    {
-    "linha": "9,9 · 0,3 · 100 = 297 cm³",
+    "linha": "9,9 × 0,3 = 2,97 cm³ | 2,97 × 100 = 297 cm³",
     "nota": "volume das 100 medalhas"
    }
   ],
@@ -981,7 +968,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8ea1b625": {
   "n": "149",
@@ -1027,7 +1017,7 @@
     {
      "faz": "Conte as faces na planificação",
      "conta": "triângulos: 25 | quadrados: 5 | pentágono: 1 | decágono: 1",
-     "porque": "Os triângulos azuis são 20 em volta do decágono vermelho e 5 entre os quadrados; os quadrados são amarelos, o pentágono é verde.",
+     "porque": "A planificação é o poliedro aberto no plano: cada polígono dela é uma face. Os triângulos azuis são 20 em volta do decágono vermelho e 5 entre os quadrados; os quadrados são amarelos, o pentágono é verde.",
      "tipo": "localizar"
     },
     {
@@ -1038,20 +1028,20 @@
     },
     {
      "faz": "Calcule as arestas",
-     "conta": "25 · 3 + 5 · 4 + 5 + 10 = 110 → A = 110/2 = 55",
-     "porque": "Somando os lados de todas as faces, cada aresta aparece duas vezes, uma em cada face que ela separa.",
+     "conta": "25 × 3 + 5 × 4 + 5 + 10 = 110 | A = 110/2 = 55",
+     "porque": "São 25 triângulos (3 lados), 5 quadrados (4 lados), 1 pentágono (5 lados) e 1 decágono (10 lados). Somando os lados de todas as faces, cada aresta aparece duas vezes, uma em cada face que ela separa: divida por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Aplique a relação de Euler",
      "conta": "V − 55 + 32 = 2 → V = 2 + 55 − 32 = 25",
-     "porque": "O poliedro é convexo, então vale V − A + F = 2; o −55 e o +32 passam para o outro lado com sinal trocado.",
+     "porque": "O poliedro é convexo (sem reentrâncias), então vale a relação de Euler, V − A + F = 2, com V vértices, A arestas e F faces. O −55 e o +32 passam para o outro lado com sinal trocado.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "V = 25 → alternativa B",
-     "porque": "A pergunta é o número de vértices.",
+     "conta": "",
+     "porque": "A pergunta é o número de vértices: V = 25, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -1060,10 +1050,10 @@
    "erradas": {
     "A": "21 sai de errar o sinal na relação de Euler: 55 − 32 − 2 = 21. O certo é V = 2 + A − F = 2 + 55 − 32.",
     "C": "55 é o número de arestas, A = 110/2. A pergunta é sobre vértices.",
-    "D": "Quem marca D toma a soma dos lados das faces (110) como número de arestas: V = 2 + 110 − 32 = 80. Faltou dividir por 2, pois cada aresta é lado de duas faces: A = 55.",
-    "E": "110 sai de somar os lados de todas as faces sem dividir por 2. Esse total conta cada aresta duas vezes e nem é o número de vértices."
+    "D": "80 sai de tomar a soma dos lados das faces (110) como número de arestas: V = 2 + 110 − 32 = 80. Faltou dividir por 2, pois cada aresta é lado de duas faces: A = 55.",
+    "E": "110 é a soma dos lados de todas as faces, 25 × 3 + 5 × 4 + 5 + 10. Esse total conta cada aresta duas vezes e não é o número de vértices, que é o que se pergunta."
    },
-   "armadilha": "A soma dos lados das faces conta cada aresta duas vezes; divida por 2 e só então use Euler para os vértices.",
+   "armadilha": "Usar 110, a soma dos lados das faces, como número de arestas: Euler dá V = 2 + 110 − 32 = 80, alternativa D. Cada aresta é lado de duas faces, então A = 55 e V = 25.",
    "alerta": "",
    "essencial": {
     "pede": "O número de vértices da cúpula pentagonal giralongada.",
@@ -1083,7 +1073,7 @@
     "nota": "faces contadas na planificação"
    },
    {
-    "linha": "A = (75 + 20 + 5 + 10)/2 = 55",
+    "linha": "A = 110/2 = 55",
     "nota": "cada aresta é lado de duas faces"
    },
    {
@@ -1110,7 +1100,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8ef36df4": {
   "n": "153",
@@ -1157,20 +1150,19 @@
    "passos": [
     {
      "faz": "Diga o que se pede",
-     "conta": "herói à mesma distância de T e de V → mediatriz de TV",
-     "porque": "O herói é atacado pelo vilão mais próximo. Para nenhum estar mais perto, as duas distâncias têm de ser iguais o tempo todo.",
+     "porque": "O herói é atacado pelo vilão mais próximo; para nenhum estar mais perto, as distâncias até T e até V têm de ser iguais. Os pontos à mesma distância de T e de V formam a mediatriz de TV: a reta perpendicular a TV que passa pelo meio dele.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache T girando o lado SV",
-     "conta": "S → V: (8 − 6 ; 6 − 2) = (2 ; 4) → girado 90°: (−4 ; 2) → T = (6 − 4 ; 2 + 2) = (2 ; 4)",
-     "porque": "ST e SV são lados do quadrado: mesmo tamanho e perpendiculares. Girar o deslocamento (2 ; 4) de 90° dá (−4 ; 2), que leva S até T, à esquerda e acima de S, como na figura.",
+     "conta": "V − S = (8 − 6 ; 6 − 2) = (2 ; 4) → girado 90°: (−4 ; 2) | T = (6 − 4 ; 2 + 2) = (2 ; 4)",
+     "porque": "ST e SV são lados do quadrado: mesmo tamanho e perpendiculares. Girar um deslocamento (a ; b) de 90° é trocar a ordem e o sinal do primeiro: (−b ; a). Assim (2 ; 4) vira (−4 ; 2), que leva S até T, à esquerda e acima de S, como na figura. Por coincidência, T também é (2 ; 4).",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o centro, ponto médio de TV",
      "conta": "M = ((2 + 8)/2 ; (4 + 6)/2) → M = (5 ; 5)",
-     "porque": "As diagonais do quadrado se cortam ao meio. O centro está na mediatriz de TV, e S também está, porque ST = SV.",
+     "porque": "As diagonais do quadrado se cortam ao meio, no centro M. A outra diagonal, SU (U é o vértice oposto a S), é perpendicular a TV e passa por M: é a mediatriz de TV. S está nela, porque ST = SV.",
      "tipo": "calcular"
     },
     {
@@ -1182,14 +1174,8 @@
     {
      "faz": "Monte a equação da reta",
      "conta": "y − 2 = −3(x − 6) → y − 2 = −3x + 18 → y = −3x + 20",
-     "porque": "Use o ponto S(6 ; 2) e a inclinação −3. O −2 passa para o outro lado somando.",
+     "porque": "Reta pelo ponto S(6 ; 2) com inclinação −3: y − 2 = −3(x − 6). O −2 passa para o outro lado somando. É a diagonal SU, alternativa A.",
      "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue a equação à alternativa",
-     "conta": "y = −3x + 20 → alternativa A",
-     "porque": "É a reta da diagonal SU, a única trajetória dentro do quadrado em que o herói fica à mesma distância dos dois vilões.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — y = −3x + 20",
@@ -1200,7 +1186,7 @@
     "D": "y = 3x + 16 não confere: em x = 5 dá y = 31, longe do centro (5 ; 5); e a inclinação 3 não é perpendicular a TV, pois 3 × 1/3 = 1, e não −1.",
     "E": "y = 3x − 16 sai de esquecer o sinal da inclinação perpendicular: passa por S (3 × 6 − 16 = 2), mas a perpendicular a 1/3 tem inclinação −3, não 3."
    },
-   "armadilha": "A perpendicular a uma reta de inclinação 1/3 tem inclinação −3: invertida e com o sinal trocado; esquecer o sinal leva a uma reta que passa por S mas não pelo centro.",
+   "armadilha": "A perpendicular a uma reta de inclinação 1/3 tem inclinação −3: invertida e com o sinal trocado. Esquecer o sinal dá y = 3x − 16, alternativa E, que passa por S mas não pelo centro (5 ; 5).",
    "alerta": "",
    "essencial": {
     "pede": "A equação da reta formada pelos pontos à mesma distância dos vilões T e V.",
@@ -1216,8 +1202,12 @@
   ],
   "quadro": [
    {
-    "linha": "S → V = (2 ; 4) → girado 90°: (−4 ; 2) → T = (6 − 4 ; 2 + 2) = (2 ; 4)",
+    "linha": "V − S = (8 − 6 ; 6 − 2) = (2 ; 4) → girado 90°: (−4 ; 2)",
     "nota": "girar o lado SV de 90° a partir de S"
+   },
+   {
+    "linha": "T = (6 − 4 ; 2 + 2) = (2 ; 4)",
+    "nota": "vilão T"
    },
    {
     "linha": "M = ((2 + 8)/2 ; (4 + 6)/2) = (5 ; 5)",
@@ -1246,7 +1236,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P5f4e255f": {
   "n": "175",
@@ -1279,44 +1272,38 @@
    "passos": [
     {
      "faz": "Escolha o presente especial do mais velho",
-     "conta": "bicicleta ou celular → 2 modos",
+     "conta": "bicicleta ou celular: 2 modos",
      "porque": "Ele leva um dos dois, mas não ambos: são 2 escolhas possíveis.",
-     "tipo": "calcular"
+     "tipo": "localizar"
     },
     {
      "faz": "Complete o mais velho com presentes comuns",
-     "conta": "8 − 2 = 6 comuns → C(6, 2) = 6!/(2! × 4!) = 15",
-     "porque": "Faltam 2 presentes para chegar a 3. Eles saem dos 6 comuns; se viesse o outro especial, ele teria os dois.",
+     "conta": "8 − 2 = 6 | C(6, 2) = 6!/(2! × 4!) = 15",
+     "porque": "O mais velho recebe 3: 1 especial e mais 2, que saem dos 6 comuns (se viesse o outro especial, ele teria os dois). C(6, 2) é o número de modos de escolher 2 entre 6 sem ordem; 6! (fatorial) é 6 × 5 × 4 × 3 × 2 × 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Distribua os 5 que sobraram",
-     "conta": "8 − 3 = 5 → mais novo: C(5, 3) = 5!/(3! × 2!) = 10 → do meio: C(2, 2) = 1",
-     "porque": "O outro presente especial está entre esses 5 e pode ir para qualquer um dos dois filhos. Escolhidos os 3 do mais novo, os 2 restantes são do filho do meio.",
+     "conta": "8 − 3 = 5 | C(5, 3) = 5!/(3! × 2!) = 10 | C(2, 2) = 1",
+     "porque": "Sobram 5 presentes, entre eles o outro especial, que pode ir para qualquer um dos dois filhos sem regra extra. O mais novo escolhe 3 dos 5: C(5, 3) = 10; os 2 restantes são do filho do meio: C(2, 2) = 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique as etapas",
      "conta": "2 × 15 × 10 × 1 = 300",
-     "porque": "Cada escolha de uma etapa combina com todas as escolhas das outras: princípio multiplicativo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o total à alternativa",
-     "conta": "300 distribuições → alternativa C",
-     "porque": "A pergunta é o número de distribuições completas, e foi isso que o produto contou.",
+     "porque": "Cada escolha de uma etapa combina com todas as escolhas das outras (princípio multiplicativo): 300 distribuições, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 300",
    "checagem": "Conte pelo complemento: sem restrição seriam C(8, 3) × C(5, 3) = 56 × 10 = 560. Tire os casos proibidos do mais velho: com os dois especiais, 6 × 10 = 60; com nenhum, C(6, 3) × 10 = 200. 560 − 60 − 200 = 300.",
    "erradas": {
-    "A": "36 não confere: toda escolha do mais velho é seguida de C(5, 3) = 10 modos de repartir o resto, então o total tem de ser múltiplo de 10, e 36 não é.",
-    "B": "53 não confere: cada escolha do mais velho se abre em 10 distribuições para os outros dois filhos, então o total é múltiplo de 10, e 53 não é.",
+    "A": "36 sai de contar só os presentes do mais velho e ainda aceitar os dois especiais juntos: grupos de 3 com pelo menos um especial, C(8, 3) − C(6, 3) = 56 − 20 = 36. Faltam duas coisas: 'mas não ambos' tira os 6 grupos com bicicleta e celular juntos (ficam 2 × 15 = 30), e ainda é preciso repartir o resto entre os outros dois filhos: 30 × 10 × 1 = 300.",
+    "B": "53 não confere: nenhuma contagem da distribuição chega a 53. O engano mais perto é parar em C(8, 3) = 56, sem a restrição do mais velho e sem repartir o resto. Teste: o total é múltiplo de 10, e 53 não é.",
     "D": "360 sai de ler \"ou\" como \"pelo menos um\": soma aos 300 os 60 casos em que o mais velho leva os dois, 300 + 60 = 360. O enunciado exclui \"ambos\".",
     "E": "560 sai de ignorar a restrição do mais velho: C(8, 3) × C(5, 3) = 56 × 10 = 560."
    },
-   "armadilha": "“ou uma bicicleta ou um celular, mas não ambos” obriga exatamente um dos dois: o mais velho não pode levar os dois nem nenhum.",
+   "armadilha": "'Ou uma bicicleta ou um celular, mas não ambos' obriga exatamente um dos dois. Aceitar também o mais velho com os dois especiais soma 60 casos: 300 + 60 = 360, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "O número de modos de dar 3, 2 e 3 presentes aos filhos, com o mais velho levando exatamente um entre bicicleta e celular.",
@@ -1332,19 +1319,19 @@
   ],
   "quadro": [
    {
-    "linha": "mais velho: 2 × C(6, 2) = 2 × 15 = 30",
-    "nota": "um especial e dois comuns"
+    "linha": "C(6, 2) = 6!/(2! × 4!) = 15",
+    "nota": "mais velho: dois comuns"
    },
    {
-    "linha": "mais novo: C(5, 3) = 10",
-    "nota": "3 dos 5 que sobraram"
+    "linha": "C(5, 3) = 5!/(3! × 2!) = 10",
+    "nota": "mais novo: 3 dos 5"
    },
    {
-    "linha": "do meio: C(2, 2) = 1",
-    "nota": "fica com o resto"
+    "linha": "C(2, 2) = 1",
+    "nota": "do meio fica com o resto"
    },
    {
-    "linha": "30 × 10 × 1 = 300",
+    "linha": "2 × 15 × 10 × 1 = 300",
     "nota": "princípio multiplicativo"
    }
   ],
@@ -1358,7 +1345,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P37637b6a": {
   "n": "178",
@@ -1395,14 +1385,14 @@
    "passos": [
     {
      "faz": "Conte as vitórias de João para cada j",
-     "conta": "j = 1, 2, 3, 4, 5, 6 → j × j = 1, 4, 9, 16, 25, 36",
-     "porque": "João vence se os dois dados de Artur estão entre 1 e j: são j opções para cada dado, j × j pares.",
+     "conta": "1 × 1 = 1 | 2 × 2 = 4 | 3 × 3 = 9 | 4 × 4 = 16 | 5 × 5 = 25 | 6 × 6 = 36",
+     "porque": "Seja j o número de João. Ele vence quando o maior dado de Artur não passa de j (o empate é dele), isto é, quando os dois dados de Artur ficam entre 1 e j: j opções para cada dado, j × j pares.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os casos de João",
-     "conta": "1 + 4 + 9 + 16 + 25 + 36 = 91 → P(João) = 91/216",
-     "porque": "Os seis valores de j não se misturam, então os casos se somam e se dividem pelos 216 resultados.",
+     "conta": "1 + 4 + 9 + 16 + 25 + 36 = 91 | P(João) = 91/216",
+     "porque": "Os seis valores de j não se misturam, então os casos se somam. Os três dados dão 6 × 6 × 6 = 216 resultados, e a chance é casos favoráveis sobre o total.",
      "tipo": "calcular"
     },
     {
@@ -1413,26 +1403,20 @@
     },
     {
      "faz": "Compare as duas chances",
-     "conta": "125/216 > 91/216 → Artur tem a maior chance",
-     "porque": "Mesmo denominador: basta comparar os numeradores.",
+     "conta": "125/216 > 91/216",
+     "porque": "Mesmo denominador: basta comparar os numeradores. Artur tem a maior chance, 125/216: alternativa E.",
      "tipo": "comparar"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "Artur, 125/216 → alternativa E",
-     "porque": "A alternativa precisa dizer o jogador certo e a probabilidade certa.",
-     "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — Artur, com probabilidade de 125/216",
    "checagem": "Conte direto as vitórias de Artur: se João tira j, Artur vence nos 36 − j² pares restantes: 35 + 32 + 27 + 20 + 11 + 0 = 125. Com as 91 de João, dá 216, todos os resultados.",
    "erradas": {
     "A": "2/3 sai de pensar que cada um dos três dados tem a mesma chance de ser o maior e Artur tem 2 dos 3 dados; isso esquece os empates, que são todos de João.",
-    "B": "4/9 não confere: João vence em 91 dos 216 resultados (91/216 ≈ 0,42), e 4/9 = 96/216. Além disso, Artur tem chance maior que João.",
-    "C": "C troca os jogadores: 91/216 é a chance de João, não a de Artur; a de Artur é 1 − 91/216 = 125/216.",
-    "D": "D traz a chance certa de João, 91/216, mas ela é menor que a de Artur (125/216); João não é quem tem a maior probabilidade."
+    "B": "4/9 não confere. O engano que chega perto é calcular a chance de João, 91/216 ≈ 0,42, e achar que ela é a maior; mas 4/9 = 96/216, e Artur tem 125/216.",
+    "C": "91/216 é a chance de João, não a de Artur; a de Artur é 1 − 91/216 = 125/216.",
+    "D": "91/216 é mesmo a chance de João, mas ela é menor que a de Artur (125/216): João não é quem tem a maior probabilidade."
    },
-   "armadilha": "O empate é de João: por isso o raciocínio \"2 dados contra 1, logo 2/3\" falha, e a conta precisa considerar os empates.",
+   "armadilha": "O empate é de João: o raciocínio \"2 dados contra 1, logo 2/3\" leva à alternativa A e falha porque ignora que todo empate vai para João.",
    "alerta": "",
    "essencial": {
     "pede": "Qual jogador tem mais chance de vencer e com que probabilidade.",
@@ -1448,15 +1432,11 @@
   ],
   "quadro": [
    {
-    "linha": "João vence: 1 + 4 + 9 + 16 + 25 + 36 = 91",
+    "linha": "1 + 4 + 9 + 16 + 25 + 36 = 91 | P(João) = 91/216",
     "nota": "j × j pares de Artur para cada j"
    },
    {
-    "linha": "P(João) = 91/216",
-    "nota": "dividir pelos 216 resultados"
-   },
-   {
-    "linha": "P(Artur) = 1 − 91/216 = 125/216",
+    "linha": "P(Artur) = 1 − 91/216 → (216 − 91)/216 → 125/216",
     "nota": "evento complementar"
    },
    {
@@ -1474,7 +1454,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pa5c4b4d6": {
   "n": "128",

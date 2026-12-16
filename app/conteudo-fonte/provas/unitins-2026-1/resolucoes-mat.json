@@ -19,45 +19,39 @@
    "pista": "Quantas pessoas têm os dois antígenos?",
    "passos": [
     {
-     "faz": "AB",
+     "faz": "Ache quem tem os dois antígenos (tipo AB)",
      "conta": "200 + 110 − 270 = 40",
-     "porque": "Interseção.",
+     "porque": "Somando quem tem A (200) e quem tem B (110), quem tem os dois entra duas vezes; o que passa dos 270 que têm A ou B (enunciado) é esse grupo.",
      "tipo": "calcular"
     },
     {
      "faz": "Tipo A",
      "conta": "200 − 40 = 160",
-     "porque": "I verdadeira.",
+     "porque": "Tipo A tem só o antígeno A: dos 200 com A, tire os 40 que também têm B. I é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Tipo O",
      "conta": "300 − 270 = 30",
-     "porque": "II verdadeira.",
+     "porque": "Tipo O não tem nenhum antígeno: são os do grupo de 300 que ficam fora dos 270 com A ou B. II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Tipo B",
      "conta": "110 − 40 = 70",
-     "porque": "III diz 110: falsa.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Juntar",
-     "conta": "I e II → alternativa A",
-     "porque": "Apenas I e II.",
+     "porque": "Tipo B tem só o antígeno B: dos 110 com B, tire os 40 AB. São 70, não 110: III é falsa. (Confere com os 100 sem antígeno A: 70 + 30 = 100.) Só I e II valem: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — I e II apenas.",
    "checagem": "Some os quatro tipos: A 160 + B 70 + AB 40 + O 30 = 300, o total. E \"sem antígeno A\" = B + O = 70 + 30 = 100, como dado. Confere.",
    "erradas": {
-    "B": "III confunde \"tem o antígeno B\" (110) com \"tipo B\" (só B: 70).",
-    "C": "Deixa de fora I, mas tipo A = 200 − 40 = 160.",
-    "D": "Deixa de fora II, mas tipo O = 300 − 270 = 30.",
-    "E": "III é falsa: tipo B são 70."
+    "B": "Quem marca só III toma os 110 com antígeno B como tipo B; mas 40 deles têm também o A e são AB: tipo B = 110 − 40 = 70. E I (160) e II (30) são verdadeiras.",
+    "C": "Quem marca só II acha que tipo A são os 200 com antígeno A; mas 40 deles têm também o B e são AB: tipo A = 200 − 40 = 160, e I é verdadeira.",
+    "D": "Quem marca só I esquece o tipo O: quem não tem nenhum antígeno fica fora dos 270 com A ou B, 300 − 270 = 30, e II é verdadeira.",
+    "E": "Quem marca as três aceita III tomando os 110 com antígeno B como tipo B; mas 40 deles são AB: tipo B = 110 − 40 = 70."
    },
-   "armadilha": "Confundir \"tem o antígeno B\" com \"é do tipo B\"; quem tem os dois é AB.",
+   "armadilha": "Tomar os 110 com antígeno B como tipo B torna III verdadeira e leva à alternativa E; quem tem os dois antígenos (40) é AB, então tipo B são 110 − 40 = 70.",
    "alerta": "",
    "essencial": {
     "pede": "Quais proposições valem.",
@@ -77,12 +71,16 @@
     "nota": "AB"
    },
    {
-    "linha": "160 | 40 | 70",
-    "nota": "A | AB | B"
+    "linha": "200 − 40 = 160",
+    "nota": "tipo A"
    },
    {
-    "linha": "30",
-    "nota": "O"
+    "linha": "300 − 270 = 30",
+    "nota": "tipo O"
+   },
+   {
+    "linha": "110 − 40 = 70",
+    "nota": "tipo B"
    }
   ],
   "visual": null,
@@ -95,7 +93,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0045"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P34ca693d": {
   "n": "12",
@@ -235,20 +236,20 @@
     },
     {
      "faz": "Conte os erros de cada um",
-     "conta": "Amanda: 5/100 × 60 → 3 | Carlos: 10/100 × 40 → 4",
+     "conta": "Amanda: 5/100 × 60 = 3 | Carlos: 10/100 × 40 = 4",
      "porque": "Cada porcentagem de erro vale só para os processos daquele analista.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os processos com erro",
-     "conta": "3 + 4 → 7 processos com erro",
+     "conta": "3 + 4 = 7",
      "porque": "\"Sabe-se que apresenta erro\" faz desses 7 o novo total do sorteio.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida os de Amanda pelos com erro",
-     "conta": "3/7 → alternativa A",
-     "porque": "Dos 7 processos com erro, 3 são de Amanda.",
+     "conta": "3/(3 + 4) = 3/7",
+     "porque": "Dos 7 processos com erro, 3 são de Amanda: 3/7, alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -258,9 +259,9 @@
     "B": "3/100 sai de parar em 0,6 × 0,05 = 0,03: é a chance de o processo ser de Amanda e ter erro, entre todos. Falta dividir pelo total com erro, 0,07.",
     "C": "97/100 sai de 1 − 0,03 = 0,97: é a chance de o processo não ser um erro de Amanda, entre todos. Não responde à pergunta.",
     "D": "5/100 sai de inverter a condição: 5% é a chance de erro sabendo que foi Amanda. A pergunta é a contrária: a chance de ser de Amanda sabendo que há erro.",
-    "E": "1/8 não confere: dos 7 processos com erro em cada 100, 1/8 seria 7/8 = 0,875 processo, mas Amanda tem 3 deles."
+    "E": "1/8 não confere: 1/8 dos 7 processos com erro seria 0,875 processo, e Amanda tem 3 deles. O engano comum perto é dividir os 3 erros de Amanda pelo total errado, como 3/100 (alternativa B); o certo é dividir pelos 7 com erro."
    },
-   "armadilha": "Confundir a chance de ser de Amanda sabendo que há erro com a chance de erro sabendo que é de Amanda (os 5%).",
+   "armadilha": "Confundir a chance de ser de Amanda sabendo que há erro com a chance de erro sabendo que é de Amanda (5%): leva à alternativa D, 5/100.",
    "alerta": "",
    "essencial": {
     "pede": "A probabilidade de o processo ser de Amanda, sabendo que ele tem erro.",
@@ -302,7 +303,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P98bf5c2e": {
   "n": "14",
@@ -341,25 +345,25 @@
     {
      "faz": "Multiplique preço por fatia",
      "conta": "CP I: 44 × 9 = 396 | CP II: 42 × 33 = 1.386 | CP III: 56 × 25 = 1.400 | CP IV: 60 × 5 = 300 | CP V: 54 × 28 = 1.512",
-     "porque": "Para cada 100 unidades vendidas, CP V rende 54 × 28 = R$ 1.512; o mesmo vale para os outros. Isso basta para comparar.",
+     "porque": "A fatia diz quantas de cada 100 unidades vendidas são daquele tipo: o CP V vende 28 de cada 100 e rende 54 × 28 = R$ 1.512. Com os outros é igual, e isso basta para comparar.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare e conclua",
-     "conta": "1.512 > 1.400 > 1.386 > 396 > 300 → CP V → alternativa E",
-     "porque": "O CP V tem a maior arrecadação e é o que deve ter maior reposição.",
+     "conta": "1.512 > 1.400 > 1.386 > 396 > 300",
+     "porque": "O CP V tem a maior arrecadação e é o que deve ter maior reposição: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — CP V",
    "checagem": "Compare só os dois candidatos mais fortes por proporção: CP V vende 28/25 = 1,12 vez o que vende o CP III, e o preço do CP III é só 56/54 ≈ 1,04 vez o do CP V; a vantagem de volume do CP V é maior.",
    "erradas": {
-    "A": "CP I não confere: 44 × 9 = 396, uma das menores arrecadações.",
+    "A": "44 × 9 = 396, uma das menores arrecadações; o CP V chega a 54 × 28 = 1.512.",
     "B": "CP II sai de olhar só o gráfico de setores: é a maior fatia (33%), mas 42 × 33 = 1.386 < 1.512.",
     "C": "CP III fica em segundo: 56 × 25 = 1.400 < 1.512 do CP V.",
     "D": "CP IV sai de olhar só o gráfico de colunas: é o mais caro (R$ 60), mas vende 5%, e 60 × 5 = 300 é a menor arrecadação."
    },
-   "armadilha": "Escolher o cimento mais caro (CP IV) ou o mais vendido (CP II) sem multiplicar preço por quantidade.",
+   "armadilha": "Escolher o mais vendido, o CP II (33% das vendas), leva à alternativa B; com o preço, 42 × 33 = 1.386 fica abaixo dos 1.512 do CP V.",
    "alerta": "",
    "essencial": {
     "pede": "Qual cimento teve a maior arrecadação em abril de 2025.",
@@ -375,16 +379,16 @@
   ],
   "quadro": [
    {
-    "linha": "44 × 9 = 396 | 42 × 33 = 1.386",
-    "nota": "CP I e CP II"
+    "linha": "CP II: 42 × 33 = 1.386",
+    "nota": "o mais vendido"
    },
    {
-    "linha": "56 × 25 = 1.400 | 60 × 5 = 300",
-    "nota": "CP III e CP IV"
+    "linha": "CP III: 56 × 25 = 1.400",
+    "nota": "o segundo maior"
    },
    {
-    "linha": "54 × 28 = 1.512",
-    "nota": "CP V, a maior"
+    "linha": "CP V: 54 × 28 = 1.512",
+    "nota": "a maior arrecadação"
    }
   ],
   "visual": null,
@@ -397,7 +401,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1f38c5e4": {
   "n": "15",
@@ -429,8 +436,7 @@
    "passos": [
     {
      "faz": "Ache quem envia",
-     "conta": "aij: do irmão i (linha) para o irmão j (coluna)",
-     "porque": "Quem realiza a transferência é o dono da conta de origem, o índice i, que marca a linha.",
+     "porque": "aᵢⱼ conta as TEDs do irmão i para o irmão j. Quem realiza a transferência é o dono da conta de origem, o índice i, que marca a linha.",
      "tipo": "localizar"
     },
     {
@@ -441,14 +447,13 @@
     },
     {
      "faz": "Julgue as três afirmações",
-     "conta": "máx = 7 (irmão 3) → I verdadeira, II falsa | mín = 3 (irmão 2) → III verdadeira",
-     "porque": "O irmão 4 tem 6, abaixo dos 7 do irmão 3.",
+     "conta": "maior soma = 7 (irmão 3) | menor soma = 3 (irmão 2)",
+     "porque": "O irmão 3 tem a maior soma (7): I verdadeira; o irmão 4 tem 6, então a II é falsa. O irmão 2 tem a menor (3): III verdadeira.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "I e III verdadeiras → alternativa E",
-     "porque": "Só I e III resistem à comparação.",
+     "porque": "Só I e III resistem à comparação: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -460,7 +465,7 @@
     "C": "Só III: esquece que I também é verdadeira, pois o irmão 3 tem a maior linha (7).",
     "D": "I e II não podem valer juntas: o maior total é um só (7, do irmão 3); o irmão 4 tem 6."
    },
-   "armadilha": "Somar colunas em vez de linhas: a coluna mostra o que cada irmão recebeu, não o que fez.",
+   "armadilha": "Conferir só quem mais transferiu e marcar só a I, alternativa A, sem testar a III: a linha 2 soma 3, a menor, então a III também vale.",
    "alerta": "",
    "essencial": {
     "pede": "Quem fez mais e quem fez menos TEDs.",
@@ -476,23 +481,11 @@
   ],
   "quadro": [
    {
-    "linha": "L1 = 0 + 2 + 1 + 2 = 5",
-    "nota": "irmão 1"
+    "linha": "L1: 0 + 2 + 1 + 2 = 5 | L2: 1 + 0 + 1 + 1 = 3 | L3: 3 + 2 + 0 + 2 = 7 | L4: 5 + 0 + 1 + 0 = 6",
+    "nota": "soma de cada linha"
    },
    {
-    "linha": "L2 = 1 + 0 + 1 + 1 = 3",
-    "nota": "irmão 2"
-   },
-   {
-    "linha": "L3 = 3 + 2 + 0 + 2 = 7",
-    "nota": "irmão 3"
-   },
-   {
-    "linha": "L4 = 5 + 0 + 1 + 0 = 6",
-    "nota": "irmão 4"
-   },
-   {
-    "linha": "máx: irmão 3 (7) | mín: irmão 2 (3)",
+    "linha": "maior soma = 7 (irmão 3) | menor soma = 3 (irmão 2)",
     "nota": "comparar"
    }
   ],
@@ -506,6 +499,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

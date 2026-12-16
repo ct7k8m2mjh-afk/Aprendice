@@ -117,8 +117,8 @@
    "antes": {
     "texto": "Cada número complexo é um ponto: 1 = (1, 0), z = (a, 2) e z² = (a² − 4, 4a). Com os três pontos, a área sai do determinante das coordenadas, dividido por 2. Isso dá uma equação do 2º grau em a.",
     "formulas": [
-     "z² = (a + 2i)² = a² − 4 + 4a·i",
-     "área = |D|/2, D = determinante das coordenadas com coluna de 1"
+     "z² = (a + 2i)² = a² − 4 + 4ai",
+     "área = metade de |D|, D = determinante das coordenadas com coluna de 1"
     ],
     "simbolos": [
      [
@@ -135,38 +135,38 @@
    "passos": [
     {
      "faz": "Calcule z²",
-     "conta": "(a + 2i)² = a² + 4a·i + 4i² → a² − 4 + 4a·i",
-     "porque": "i² = −1 faz o 4i² virar −4, que vai para a parte real.",
+     "conta": "(a + 2i)² = a² + 4ai + 4i² → a² − 4 + 4ai",
+     "porque": "No plano de Argand-Gauss, x + yi é o ponto (x, y). Os vértices são 1 = (1, 0), z = (a, 2) e z² = (a² − 4, 4a), porque i² = −1 faz 4i² virar −4, que vai para a parte real.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte o determinante",
-     "conta": "D = 1·(2 − 4a) − 0 + 1·(4a² − 2(a² − 4)) → D = 2a² − 4a + 10",
-     "porque": "Linhas (1, 0, 1), (a, 2, 1) e (a² − 4, 4a, 1); desenvolvendo pela primeira linha.",
+     "conta": "D = 1 × (2 − 4a) + 1 × (4a² − 2(a² − 4)) → D = 2 − 4a + 4a² − 2a² + 8 → D = 2a² − 4a + 10",
+     "porque": "A área do triângulo de vértices dados é a metade de |D|, em que D é o determinante com uma linha (x, y, 1) por vértice: (1, 0, 1), (a, 2, 1) e (a² − 4, 4a, 1). Desenvolvendo pela 1ª linha, cada número dela multiplica o determinante 2 × 2 que sobra ao riscar sua linha e sua coluna, com sinais +, −, +; o termo do meio tem 0 e some.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a área a 200",
      "conta": "(2a² − 4a + 10)/2 = 200 → a² − 2a + 5 = 200 → a² − 2a − 195 = 0",
-     "porque": "Dividir por 2 é a fórmula da área; o 200 passa subtraindo.",
+     "porque": "D = 2a² − 4a + 10 é sempre positivo, então a área é D/2. Dividindo por 2 e passando o 200 subtraindo, sai uma equação do 2º grau.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva e escolha a positiva",
-     "conta": "(a − 15)(a + 13) = 0 → a = 15 ou a = −13 → a = 15",
-     "porque": "O enunciado diz que a é positivo. Alternativa B.",
+     "conta": "Δ = (−2)² − 4 × 1 × (−195) = 784 | a = (2 ± √784)/2 = (2 ± 28)/2 | a = (2 + 28)/2 = 15",
+     "porque": "Fórmula de Bhaskara para x² + bx + c = 0 (coeficiente 1 no x²): x = (−b ± √Δ)/2, com Δ = b² − 4 × 1 × c. Aqui a incógnita é a, com b = −2 e c = −195. O sinal de menos daria (2 − 28)/2 = −13, mas o enunciado diz que a é positivo. Alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 15",
-   "checagem": "Com a = 15: os pontos são (1, 0), (15, 2) e (221, 60). Vetores (14, 2) e (220, 60): 14·60 − 2·220 = 840 − 440 = 400, e 400/2 = 200.",
+   "checagem": "Com a = 15: os pontos são (1, 0), (15, 2) e (221, 60). Vetores (14, 2) e (220, 60): 14 × 60 − 2 × 220 = 840 − 440 = 400, e 400/2 = 200.",
    "erradas": {
-    "A": "14 não confere: a² − 2a + 5 com a = 14 dá 196 − 28 + 5 = 173, não 200.",
+    "A": "Sai de trocar o vértice 1 = (1, 0) pela origem (0, 0): a área fica (2a² + 8)/2 = a² + 4 = 200, a² = 196, a = 14. Com o vértice certo, 14 dá a² − 2a + 5 = 196 − 28 + 5 = 173, não 200.",
     "C": "16 não confere: 256 − 32 + 5 = 229, não 200.",
     "D": "17 não confere: 289 − 34 + 5 = 260, não 200.",
     "E": "18 não confere: 324 − 36 + 5 = 293, não 200."
    },
-   "armadilha": "Esquecer que i² = −1 em z² e usar (a², 4a) como ponto, ou esquecer de dividir o determinante por 2.",
+   "armadilha": "Usar a origem (0, 0) como vértice no lugar do ponto 1 = (1, 0): a área vira (2a² + 8)/2 = a² + 4 = 200, e a = 14, alternativa A. O vértice é 1 = (1, 0), e a conta certa dá a² − 2a + 5 = 200.",
    "alerta": "",
    "essencial": {
     "pede": "O a positivo que faz o triângulo de vértices 1, z, z² ter área 200.",
@@ -182,23 +182,19 @@
   ],
   "quadro": [
    {
-    "linha": "z² = a² − 4 + 4a·i",
+    "linha": "(a + 2i)² = a² + 4ai + 4i² → a² − 4 + 4ai",
     "nota": "quadrado do complexo"
    },
    {
-    "linha": "D = 2 − 4a + 4a² − 2a² + 8 = 2a² − 4a + 10",
+    "linha": "D = 1 × (2 − 4a) + 1 × (4a² − 2(a² − 4)) → D = 2 − 4a + 4a² − 2a² + 8 → D = 2a² − 4a + 10",
     "nota": "determinante"
    },
    {
-    "linha": "(2a² − 4a + 10)/2 = 200",
+    "linha": "(2a² − 4a + 10)/2 = 200 → a² − 2a + 5 = 200 → a² − 2a − 195 = 0",
     "nota": "área = D/2"
    },
    {
-    "linha": "a² − 2a + 5 = 200 → a² − 2a − 195 = 0",
-    "nota": "200 passa subtraindo"
-   },
-   {
-    "linha": "(a − 15)(a + 13) = 0 → a = 15",
+    "linha": "Δ = (−2)² − 4 × 1 × (−195) = 784 | a = (2 ± √784)/2 = (2 ± 28)/2 | a = (2 + 28)/2 = 15",
     "nota": "raiz positiva"
    }
   ],
@@ -212,7 +208,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P67d9c31b": {
   "n": "7",
@@ -492,13 +492,13 @@
     {
      "faz": "Calcule o discriminante",
      "conta": "Δ = (3a + 4)² − 4(2a² + 9a − 5) → Δ = a² − 12a + 36 → Δ = (a − 6)²",
-     "porque": "9a² + 24a + 16 − 8a² − 36a + 20 dá a² − 12a + 36, um quadrado perfeito. A raiz de Δ sai sem resto.",
+     "porque": "O discriminante Δ = b² − 4 × (número na frente de y²) × c decide quantas raízes há. Aqui b = −(3a + 4) e c = 2a² + 9a − 5 (a é o parâmetro do enunciado): 9a² + 24a + 16 − 8a² − 36a + 20 = a² − 12a + 36 = (a − 6)², um quadrado perfeito.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache as duas raízes em y",
      "conta": "y = ((3a + 4) ± (a − 6))/2 → y₁ = 2a − 1 | y₂ = a + 5",
-     "porque": "Com o sinal +: (4a − 2)/2. Com o sinal −: (2a + 10)/2. Confira: (2a − 1)(a + 5) = 2a² + 9a − 5, o termo independente.",
+     "porque": "Pela fórmula de Bhaskara, y = (−b ± √Δ)/2, com −b = 3a + 4 e √Δ = a − 6 (o ± cobre o sinal). Com o sinal +: (4a − 2)/2. Com o sinal −: (2a + 10)/2. Confira: (2a − 1)(a + 5) = 2a² + 9a − 5, o termo independente.",
      "tipo": "calcular"
     },
     {
@@ -509,20 +509,19 @@
     },
     {
      "faz": "Junte as condições e marque",
-     "conta": "a > 1/2 e a ≠ 6 → (1/2, ∞) \\ {6} → alternativa B",
-     "porque": "a > 1/2 já garante a > −5. Tirando o 6, fica o conjunto da alternativa B.",
+     "porque": "a > 1/2 já garante a > −5. Tirando o 6, fica (1/2, ∞) \\ {6}: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — (1/2, ∞) \\ {6}",
    "checagem": "Teste a = 1, que está em B: as raízes são y = 1 e y = 6, e x = 0 e x = log₃ 6, duas soluções. Teste a = 0, fora de B: y = −1 e y = 5, e só 3ˣ = 5 tem solução.",
    "erradas": {
-    "A": "(6, ∞) não confere: deixa de fora a = 2, que funciona: y = 3 e y = 7, com x = 1 e x = log₃ 7, duas soluções reais distintas.",
-    "C": "(3/2, ∞) \\ {6} não confere: deixa de fora a = 1, que funciona: y = 1 e y = 6 dão x = 0 e x = log₃ 6.",
+    "A": "(6, ∞) sai de resolver Δ = (a − 6)² > 0 como se fosse a − 6 > 0. Mas um quadrado é positivo para todo a ≠ 6; a = 2, por exemplo, dá y = 3 e y = 7, com x = 1 e x = log₃ 7, duas soluções.",
+    "C": "(3/2, ∞) \\ {6} não confere: deixa de fora a = 1, que funciona: y = 1 e y = 6 dão x = 0 e x = log₃ 6. O engano mais perto é errar a conta de 2a − 1 > 0: o certo é 2a > 1, a > 1/2.",
     "D": "ℝ \\ {6} sai de exigir só Δ > 0, esquecendo que y = 3ˣ tem de ser positivo. Com a = 0, y = −1 não dá x real, e sobra uma solução.",
     "E": "ℝ sai de esquecer também que Δ > 0: em a = 6, Δ = 0 e a raiz é dupla, y = 11, com uma única solução x = log₃ 11."
    },
-   "armadilha": "Exigir só Δ > 0: cada raiz y precisa ser positiva, porque y = 3ˣ nunca é negativo nem zero.",
+   "armadilha": "Exigir só Δ > 0 e marcar ℝ \\ {6}, alternativa D: cada raiz y precisa ser positiva, porque y = 3ˣ nunca é negativo nem zero.",
    "alerta": "",
    "essencial": {
     "pede": "Os valores de a para os quais a equação tem duas soluções reais distintas.",
@@ -542,7 +541,7 @@
     "nota": "y = 3ˣ"
    },
    {
-    "linha": "Δ = 9a² + 24a + 16 − 8a² − 36a + 20 = (a − 6)²",
+    "linha": "Δ = (a − 6)²",
     "nota": "discriminante"
    },
    {
@@ -550,11 +549,11 @@
     "nota": "Bhaskara"
    },
    {
-    "linha": "y₁ = 2a − 1 ; y₂ = a + 5",
+    "linha": "y₂ = a + 5",
     "nota": "as duas raízes"
    },
    {
-    "linha": "a > 1/2 e a ≠ 6",
+    "linha": "a ≠ 6",
     "nota": "positivas e distintas"
    }
   ],
@@ -568,7 +567,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P66109bca": {
   "n": "11",
@@ -610,44 +612,44 @@
    "passos": [
     {
      "faz": "Ache os focos da elipse",
-     "conta": "c² = 4 − 1 = 3 → F₁ = (−√3, 0), F₂ = (√3, 0)",
-     "porque": "Na elipse, c² = A² − B², com A² = 4 e B² = 1.",
+     "conta": "c² = 4 − 1 = 3 → c = √3 | F₁ = (−√3, 0) | F₂ = (√3, 0)",
+     "porque": "Os focos são os dois pontos fixos da curva; c é a distância do centro a cada um. Na elipse x²/A² + y²/B² = 1, c² = A² − B², com A² = 4 e B² = 1. A hipérbole tem os mesmos focos, então o mesmo c = √3.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache P na elipse",
-     "conta": "y = (√3/6)x → x²/4 + 3x²/36 = 1 → x²/3 = 1 → x = √3, y = 1/2",
-     "porque": "P está na reta OP e na elipse. No primeiro quadrante, x = √3 e y = (√3/6)·√3 = 1/2.",
+     "conta": "y = (√3/6)x → x²/4 + 3x²/36 = 1 → x²/4 + x²/12 = 1 → x²/3 = 1 → x = √3 | y = (√3/6) × √3 = 1/2",
+     "porque": "tan θ é a inclinação de OP, y/x = √3/6; então y = (√3/6)x e y² = 3x²/36. P está na elipse: troque y² na equação dela. No primeiro quadrante x e y são positivos: x = √3.",
      "tipo": "calcular"
     },
     {
      "faz": "Meça as distâncias de P aos focos",
      "conta": "PF₂ = √(0² + (1/2)²) = 1/2 | PF₁ = √((2√3)² + (1/2)²) = √(49/4) = 7/2",
-     "porque": "P tem a mesma abscissa de F₂, então PF₂ é só a altura 1/2. Para F₁, a distância horizontal é 2√3.",
+     "porque": "A distância entre dois pontos é a hipotenusa do triângulo retângulo cujos catetos são a diferença horizontal e a vertical (Pitágoras): √(horizontal² + vertical²). P tem a mesma abscissa de F₂, então PF₂ é só a altura 1/2. Para F₁, a horizontal é √3 − (−√3) = 2√3 e a vertical 1/2: 12 + 1/4 = 49/4.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o a da hipérbole",
      "conta": "2a = 7/2 − 1/2 = 3 → a = 3/2",
-     "porque": "Definição da hipérbole: a diferença das distâncias aos focos é 2a.",
+     "porque": "Definição da hipérbole: para todo ponto dela, a diferença das distâncias aos focos (maior menos menor) é 2a. P também está na hipérbole.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a excentricidade",
      "conta": "e = c/a = √3/(3/2) = 2√3/3",
-     "porque": "Com c = √3 e a = 3/2, sai a alternativa A.",
+     "porque": "A excentricidade é e = c/a. Com c = √3 e a = 3/2: alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 2√3/3.",
-   "checagem": "Pela elipse: PF₁ + PF₂ = 7/2 + 1/2 = 4 = 2·2, que é 2A da elipse; P está mesmo nela. E e = 2√3/3 ≈ 1,15 > 1, como deve ser numa hipérbole.",
+   "checagem": "Pela elipse: PF₁ + PF₂ = 7/2 + 1/2 = 4 = 2 × 2, que é 2A da elipse; P está mesmo nela. E e = 2√3/3 ≈ 1,15 > 1, como deve ser numa hipérbole.",
    "erradas": {
-    "B": "√6/2 não confere: daria a = √3/(√6/2) = √2 e 2a = 2√2 ≈ 2,83, mas PF₁ − PF₂ = 3.",
+    "B": "√6/2 sai de usar na hipérbole o semieixo menor da elipse, B = 1, como se fosse o b dela: a² = c² − 1 = 3 − 1 = 2, a = √2, e = √3/√2 = √6/2. Mas o b da hipérbole não é dado; pela definição, 2a = PF₁ − PF₂ = 3, a = 3/2.",
     "C": "3√3/4 não confere: daria a = 4/3 e 2a = 8/3 ≈ 2,67, diferente de 7/2 − 1/2 = 3.",
     "D": "2√6/3 não confere: daria a = 3/(2√2) ≈ 1,06 e 2a ≈ 2,12, diferente de 3.",
-    "E": "3√3/2 não confere: daria a = 2/3 e 2a = 4/3, diferente de 3."
+    "E": "3√3/2 sai de multiplicar c por a em vez de dividir: √3 × 3/2 = 3√3/2. A excentricidade é c/a = √3/(3/2) = 2√3/3."
    },
-   "armadilha": "Na hipérbole, 2a é a DIFERENÇA das distâncias aos focos; usar a soma (4) dá a = 2, o a da elipse.",
+   "armadilha": "Tomar para a hipérbole o mesmo b da elipse (B = 1): a² = c² − 1 = 2, a = √2 e e = √3/√2 = √6/2, a alternativa B. Os focos são comuns, mas o b não: o a da hipérbole sai de PF₁ − PF₂ = 2a.",
    "alerta": "",
    "essencial": {
     "pede": "A excentricidade da hipérbole que tem os focos da elipse e passa por P.",
@@ -663,23 +665,19 @@
   ],
   "quadro": [
    {
-    "linha": "c² = 4 − 1 = 3",
-    "nota": "focos (±√3, 0)"
+    "linha": "c² = 4 − 1 = 3 → c = √3 | F₁ = (−√3, 0) | F₂ = (√3, 0)",
+    "nota": "focos comuns"
    },
    {
-    "linha": "x²/4 + 3x²/36 = 1 → x = √3, y = 1/2",
+    "linha": "y = (√3/6)x → x²/4 + 3x²/36 = 1 → x²/4 + x²/12 = 1 → x²/3 = 1 → x = √3 | y = (√3/6) × √3 = 1/2",
     "nota": "P na elipse e na reta OP"
    },
    {
-    "linha": "PF₁ = 7/2 | PF₂ = 1/2",
-    "nota": "distâncias aos focos"
-   },
-   {
-    "linha": "2a = 3 → a = 3/2",
+    "linha": "2a = 7/2 − 1/2 = 3 → a = 3/2",
     "nota": "definição da hipérbole"
    },
    {
-    "linha": "e = √3/(3/2) = 2√3/3",
+    "linha": "e = c/a = √3/(3/2) = 2√3/3",
     "nota": "excentricidade"
    }
   ],
@@ -693,7 +691,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P4612f0e5": {
   "n": "5",
@@ -736,31 +738,31 @@
     {
      "faz": "Ache a relação entre an e bn",
      "conta": "an = Sn − Sn−1 = (bn+1 − b1) − (bn − b1) → an = bn+1 − bn",
-     "porque": "O b1 cancela; para n = 1, a1 = S1 = b2 − b1, a mesma fórmula.",
+     "porque": "Sn = a1 + a2 + ... + an é a soma dos n primeiros termos (o Σ do enunciado), e vale bn+1 − b1. Tirando dela a soma até n − 1, Sn−1 = bn − b1, sobra só o último termo, an. O b1 cancela; para n = 1, a1 = S1 = b2 − b1, a mesma fórmula.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste I",
-     "conta": "bn = b1·q^(n−1) → an = b1·q^(n−1)·(q − 1) → razão q",
-     "porque": "Cada an é o anterior vezes q: (an) é PG. I correta.",
+     "conta": "an = b1 × q^n − b1 × q^(n−1) → an = b1 × q^(n−1) × (q − 1)",
+     "porque": "Se (bn) é PG (progressão geométrica: cada termo é o anterior vezes a mesma razão q), bn = b1 × q^(n−1) e bn+1 = b1 × q^n. Então cada an é o anterior vezes q: (an) é PG. I correta.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste II com contraexemplo",
-     "conta": "an = 1, 1, 1, ... e b1 = 1 → bn = 1, 2, 3, ...",
-     "porque": "(an) é PG de razão 1, mas 2/1 ≠ 3/2: (bn) não é PG. II falsa.",
+     "conta": "an = 1 | b1 = 1 | bn+1 = 1 + Sn = 1 + n | bn = 1, 2, 3, ...",
+     "porque": "Com an = 1 para todo n (PG de razão 1) e b1 = 1, a soma é Sn = n e bn+1 = b1 + Sn = 1 + n. Mas 2/1 ≠ 3/2: (bn) não é PG. II falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste III com contraexemplo",
-     "conta": "an = 1, 2, 3, ... → Sn = 1, 3, 6, 10 → diferenças 2, 3, 4",
-     "porque": "As diferenças mudam: (Sn) não é PA. III falsa.",
+     "conta": "Sn = 1, 3, 6, 10 | 3 − 1 = 2 | 6 − 3 = 3 | 10 − 6 = 4",
+     "porque": "an = 1, 2, 3, ... é PA (progressão aritmética: cada termo é o anterior mais o mesmo valor, aqui 1). Somando, Sn = 1, 1 + 2, 1 + 2 + 3, ...; as diferenças mudam, então (Sn) não é PA. III falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Junte os resultados",
-     "conta": "I V | II F | III F → alternativa D",
-     "porque": "Só a afirmação I vale sempre.",
+     "conta": "",
+     "porque": "Só a afirmação I vale sempre (I verdadeira, II e III falsas): alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -770,9 +772,9 @@
     "A": "I e II não confere: II cai com an = 1 para todo n e b1 = 1, que dá bn = 1, 2, 3, ..., que não é PG.",
     "B": "II e III não confere: as duas caem por contraexemplo (bn = 1, 2, 3, ... e Sn = 1, 3, 6, 10), e ainda deixa de fora I, que é verdadeira.",
     "C": "I e III não confere: com an = 1, 2, 3, ... as somas 1, 3, 6, 10 têm diferenças 2, 3, 4, então (Sn) não é PA.",
-    "E": "nenhuma não confere: I é verdadeira, porque an = b1·q^(n−1)·(q − 1) é PG de razão q."
+    "E": "I é verdadeira: se (bn) é PG de razão q, an = b1 × q^(n−1) × (q − 1) também é PG de razão q; logo há ao menos uma afirmação correta."
    },
-   "armadilha": "Afirmação do tipo \"se..., então...\" precisa valer sempre: um único contraexemplo derruba II e III.",
+   "armadilha": "Testar II só com uma PG que funciona, como an = 2^(n−1) com b1 = 1 (dá bn = 2^(n−1)), e achá-la verdadeira leva à alternativa A; com an = 1, 1, 1, ... e b1 = 1, bn = 1, 2, 3, ... não é PG.",
    "alerta": "Se (bn) for constante (razão 1), (an) é a sequência nula. O gabarito oficial considera I correta; a sequência nula satisfaz an+1 = q·an.",
    "essencial": {
     "pede": "Quais das três afirmações sobre (an), (bn) e (Sn) são sempre verdadeiras, sabendo que Sn = bn+1 − b1.",
@@ -788,19 +790,19 @@
   ],
   "quadro": [
    {
-    "linha": "an = (bn+1 − b1) − (bn − b1) = bn+1 − bn",
+    "linha": "an = Sn − Sn−1 = (bn+1 − b1) − (bn − b1) → an = bn+1 − bn",
     "nota": "subtrair somas vizinhas"
    },
    {
-    "linha": "an = b1·q^(n−1)·(q − 1)",
+    "linha": "an = b1 × q^n − b1 × q^(n−1) → an = b1 × q^(n−1) × (q − 1)",
     "nota": "I: (an) é PG de razão q"
    },
    {
-    "linha": "an = 1 e b1 = 1 → bn = 1, 2, 3",
+    "linha": "an = 1 | b1 = 1 | bn+1 = 1 + Sn = 1 + n | bn = 1, 2, 3, ...",
     "nota": "II: contraexemplo"
    },
    {
-    "linha": "Sn = 1, 3, 6, 10",
+    "linha": "Sn = 1, 3, 6, 10 | 3 − 1 = 2 | 6 − 3 = 3 | 10 − 6 = 4",
     "nota": "III: diferenças 2, 3, 4, não é PA"
    }
   ],
@@ -814,7 +816,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf2f01bff": {
   "n": "8",
@@ -830,7 +835,7 @@
     "texto": "A raiz só existe se o que está dentro for maior ou igual a zero, e a fração só existe se o denominador não for zero. O denominador 8(cos 2x + 1) é 16cos²x: nunca negativo, só zera quando cos x = 0. O numerador fatora em (2sen x − 1)(2cos x + 1), e o problema vira estudar o sinal desse produto em [−π, 2π].",
     "formulas": [
      "cos 2x + 1 = 2cos²x",
-     "sen 2x = 2·sen x·cos x",
+     "sen 2x = 2 × sen x × cos x",
      "produto ≥ 0: os dois fatores com o mesmo sinal"
     ],
     "simbolos": [
@@ -848,44 +853,50 @@
    "passos": [
     {
      "faz": "Simplifique o denominador",
-     "conta": "8(cos 2x + 1) = 8 · 2cos²x = 16cos²x",
-     "porque": "cos 2x = 2cos²x − 1. O denominador é positivo sempre que cos x ≠ 0 e não interfere no sinal.",
+     "conta": "8(cos 2x + 1) = 8 × 2cos²x = 16cos²x",
+     "porque": "f(x) é a raiz de uma fração: só existe se a fração for maior ou igual a zero e o denominador não for zero. Como cos 2x = 2cos²x − 1, cos 2x + 1 = 2cos²x. O denominador 16cos²x nunca é negativo e só zera quando cos x = 0, então o sinal da fração é o do numerador.",
      "tipo": "calcular"
     },
     {
      "faz": "Fatore o numerador",
-     "conta": "4sen x cos x + 2sen x − 2cos x − 1 → 2sen x(2cos x + 1) − (2cos x + 1) → (2sen x − 1)(2cos x + 1)",
+     "conta": "2sen 2x + 2sen x − 2cos x − 1 → 4sen x cos x + 2sen x − 2cos x − 1 → 2sen x(2cos x + 1) − (2cos x + 1) → (2sen x − 1)(2cos x + 1)",
      "porque": "Com sen 2x = 2sen x cos x, os dois primeiros termos têm 2sen x em comum e os dois últimos têm −1; sobra o fator (2cos x + 1).",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache onde os dois fatores têm o mesmo sinal",
-     "conta": "ambos ≥ 0: sen x ≥ 1/2 e cos x ≥ −1/2 → [π/6, 2π/3] | ambos ≤ 0: sen x ≤ 1/2 e cos x ≤ −1/2 → [−π, −2π/3] e [5π/6, 4π/3]",
-     "porque": "Produto maior ou igual a zero exige fatores de mesmo sinal. Os cortes vêm de sen x = 1/2 (π/6 e 5π/6) e cos x = −1/2 (±2π/3 e 4π/3).",
+     "faz": "Ache onde os dois fatores são maiores ou iguais a zero",
+     "conta": "sen x ≥ 1/2: π/6 ≤ x ≤ 5π/6 | cos x ≥ −1/2: −2π/3 ≤ x ≤ 2π/3 ou 4π/3 ≤ x ≤ 2π | juntos: π/6 ≤ x ≤ 2π/3",
+     "porque": "Produto maior ou igual a zero exige fatores de mesmo sinal. Primeiro os dois ≥ 0: 2sen x − 1 ≥ 0 vira sen x ≥ 1/2, e 2cos x + 1 ≥ 0 vira cos x ≥ −1/2. No ciclo, o seno é a altura do ponto: vale 1/2 em π/6 e em 5π/6 e fica acima disso no arco entre os dois (o mesmo arco uma volta antes, de −11π/6 a −7π/6, fica fora de [−π, 2π]). O cosseno é a posição na horizontal: vale −1/2 em 2π/3 e 4π/3 e fica à direita disso de −2π/3 a 2π/3 e de 4π/3 a 2π. O que os dois trechos têm em comum vai de π/6 a 2π/3.",
+     "tipo": "localizar"
+    },
+    {
+     "faz": "Ache onde os dois fatores são menores ou iguais a zero",
+     "conta": "sen x ≤ 1/2: −π ≤ x ≤ π/6 ou 5π/6 ≤ x ≤ 2π | cos x ≤ −1/2: −π ≤ x ≤ −2π/3 ou 2π/3 ≤ x ≤ 4π/3 | juntos: −π ≤ x ≤ −2π/3 ou 5π/6 ≤ x ≤ 4π/3",
+     "porque": "Agora os dois ≤ 0: sen x ≤ 1/2 é todo o resto de [−π, 2π], fora do arco de π/6 a 5π/6, e cos x ≤ −1/2 é o arco da esquerda do ciclo, de 2π/3 a 4π/3 (uma volta antes, ele termina em −2π/3). Em comum: de −π a −2π/3, onde o seno é negativo, e de 5π/6 a 4π/3; entre 2π/3 e 5π/6 o seno ainda passa de 1/2, então esse pedaço fica fora.",
      "tipo": "localizar"
     },
     {
      "faz": "Tire os pontos com cos x = 0 e compare os comprimentos",
-     "conta": "[−π, −2π/3]: π/3 | (π/6, π/2): π/3 | (π/2, 2π/3): π/6 | [5π/6, 4π/3]: π/2",
-     "porque": "x = π/2 zera o denominador e parte o primeiro trecho em dois; 3π/2 não cai em nenhum trecho. O maior comprimento é π/2.",
+     "conta": "−2π/3 − (−π) = π/3 | π/2 − π/6 = π/3 | 2π/3 − π/2 = π/6 | 4π/3 − 5π/6 = π/2",
+     "porque": "Em [−π, 2π], cos x = 0 em −π/2, π/2 e 3π/2. π/2 está dentro de [π/6, 2π/3] e parte esse trecho em dois. −π/2 fica entre −2π/3 e π/6, e 3π/2 = 9π/6 passa de 4π/3 = 8π/6: os dois já estavam fora dos trechos. O comprimento de cada trecho é o extremo direito menos o esquerdo, e o maior é π/2.",
      "tipo": "comparar"
     },
     {
      "faz": "Some os extremos do maior intervalo",
-     "conta": "a + b = 5π/6 + 4π/3 = 5π/6 + 8π/6 = 13π/6 → alternativa E",
-     "porque": "O maior intervalo é (5π/6, 4π/3).",
+     "conta": "a + b = 5π/6 + 4π/3 = 5π/6 + 8π/6 = 13π/6",
+     "porque": "O maior trecho vai de 5π/6 a 4π/3. A questão pede o intervalo aberto I = (a, b): tirar as duas pontas não muda o comprimento, e fica a = 5π/6 e b = 4π/3. A soma 13π/6 é a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — a + b = 13π/6",
-   "checagem": "Teste x = π (dentro de (5π/6, 4π/3)): numerador (2·0 − 1)(2·(−1) + 1) = 1 > 0 e denominador 16 > 0, então f existe. Teste x = 3π/2 (fora): (−3)(1) = −3 < 0, f não existe. Confirma o trecho.",
+   "checagem": "Teste x = π (dentro de (5π/6, 4π/3)): numerador (2 × 0 − 1)(2 × (−1) + 1) = 1 > 0 e denominador 16 > 0, então f existe. Teste x = 3π/2 (fora): (−3)(1) = −3 < 0, f não existe. Confirma o trecho.",
    "erradas": {
-    "A": "A não confere: nenhum dos trechos válidos tem extremos que somam 0; o simétrico mais próximo, [−π, −2π/3], soma −5π/3.",
-    "B": "B não confere: π/3 não é a soma dos extremos de nenhum dos quatro trechos válidos (−5π/3, 2π/3, 7π/6 e 13π/6).",
-    "C": "C sai do trecho (π/6, π/2): π/6 + π/2 = 2π/3. Ele mede só π/3, menor que π/2.",
-    "D": "D sai de esquecer que cos x = 0 zera o denominador: tomou [π/6, 2π/3] inteiro, com soma π/6 + 2π/3 = 5π/6; mas π/2 está fora do domínio."
+    "A": "0 não confere: nos trechos onde f existe, os extremos somam −π + (−2π/3) = −5π/3, π/6 + π/2 = 2π/3, π/2 + 2π/3 = 7π/6 e 5π/6 + 4π/3 = 13π/6.",
+    "B": "π/3 não confere: nos trechos onde f existe, os extremos somam −5π/3, 2π/3, 7π/6 e 13π/6; o maior trecho, (5π/6, 4π/3), dá 13π/6.",
+    "C": "2π/3 sai do trecho (π/6, π/2): π/6 + π/2 = 2π/3. Ele mede só π/3, menor que π/2.",
+    "D": "5π/6 sai de esquecer que cos x = 0 zera o denominador: tomou [π/6, 2π/3] inteiro, com soma π/6 + 2π/3 = 5π/6; mas π/2 está fora do domínio."
    },
-   "armadilha": "O ponto x = π/2 anula o denominador e corta o trecho [π/6, 2π/3]; sem ver isso, parece haver dois candidatos de mesmo comprimento.",
+   "armadilha": "x = π/2 anula o denominador e corta o trecho [π/6, 2π/3]. Sem ver isso, esse trecho fica com o mesmo comprimento π/2 do certo, e quem fica com ele marca π/6 + 2π/3 = 5π/6, alternativa D.",
    "alerta": "",
    "essencial": {
     "pede": "a + b para o maior intervalo (a, b) em [−π, 2π] onde f está definida.",
@@ -901,24 +912,20 @@
   ],
   "quadro": [
    {
-    "linha": "8(cos 2x + 1) = 16cos²x",
+    "linha": "8(cos 2x + 1) = 8 × 2cos²x = 16cos²x",
     "nota": "denominador ≥ 0, zera em cos x = 0"
    },
    {
-    "linha": "numerador = (2sen x − 1)(2cos x + 1)",
+    "linha": "(2sen x − 1)(2cos x + 1)",
     "nota": "agrupar e fatorar"
    },
    {
-    "linha": "mesmo sinal: [−π, −2π/3], [π/6, 2π/3], [5π/6, 4π/3]",
-    "nota": "estudo do sinal no ciclo"
+    "linha": "4π/3 − 5π/6 = π/2",
+    "nota": "maior comprimento"
    },
    {
-    "linha": "tira π/2: (π/6, π/2) e (π/2, 2π/3)",
-    "nota": "cos x = 0 fora do domínio"
-   },
-   {
-    "linha": "maior: (5π/6, 4π/3) → a + b = 13π/6",
-    "nota": "comprimento π/2"
+    "linha": "a + b = 5π/6 + 4π/3 = 5π/6 + 8π/6 = 13π/6",
+    "nota": "soma dos extremos"
    }
   ],
   "visual": null,
@@ -931,7 +938,11 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P115d0dcc": {
   "n": "2",
@@ -977,26 +988,26 @@
    "passos": [
     {
      "faz": "Teste a afirmação I pela paridade",
-     "conta": "2A = 3 · 3 + 4 · q → 2A = 9 + 4q, que é ímpar → impossível",
-     "porque": "Cada aresta é lado de duas faces, então a soma dos lados é sempre par; 9 + 4q é sempre ímpar.",
+     "conta": "2A = 3 × 3 + 4 × q → 2A = 9 + 4q",
+     "porque": "V é o número de vértices, A o de arestas e F o de faces. Some os lados de todas as faces: 3 triângulos dão 3 × 3 lados e q quadriláteros dão 4 × q. Cada aresta é lado de duas faces, então essa soma é 2A, um número par; mas 9 + 4q é sempre ímpar (4q é par). Logo a afirmação I é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Teste a afirmação III pela desigualdade",
-     "conta": "Euler: 7 − 16 + 11 = 2 (passa) | 2A ≥ 3F → 32 ≥ 33 (falso) → impossível",
-     "porque": "Onze faces com pelo menos 3 lados somam no mínimo 33 lados, mas 16 arestas só dão 32.",
+     "conta": "7 − 16 + 11 = 2 | 2 × 16 ≥ 3 × 11 → 32 ≥ 33",
+     "porque": "A relação de Euler (V − A + F = 2) passa, mas não basta. Cada face tem pelo menos 3 lados, então a soma dos lados, 2A, é pelo menos 3F: 32 ≥ 33 é falso, e a afirmação III é falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Construa um exemplo para II",
-     "conta": "tetraedro ABCD + ponto E dentro, perto da face ABC → troca ABC por EAB, EBC, ECA → V = 5, A = 9, F = 6",
-     "porque": "Afundar uma face do tetraedro cria uma reentrância: o poliedro fica não convexo, com 5 vértices, 9 arestas (6 + 3) e 6 faces (4 − 1 + 3).",
+     "conta": "V = 4 + 1 = 5 | A = 6 + 3 = 9 | F = 4 − 1 + 3 = 6",
+     "porque": "Pegue um tetraedro PQRS e um ponto T dentro dele, perto da face PQR. Troque a face PQR pelas faces TPQ, TQR e TRP: a face afunda, e o poliedro fica não convexo (com uma reentrância, um canto para dentro). Ele ganha 1 vértice (T) e 3 arestas (TP, TQ, TR) e troca 1 face por 3. Logo a afirmação II é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os resultados",
-     "conta": "I falsa | II verdadeira | III falsa → apenas II → alternativa E",
-     "porque": "Só a afirmação II tem um poliedro que a realiza.",
+     "conta": "",
+     "porque": "I e III são falsas e só a II é verdadeira: apenas II, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1008,7 +1019,7 @@
     "C": "II e III não confere: a III satisfaz Euler (7 − 16 + 11 = 2), mas 11 faces exigem pelo menos 33 lados e 16 arestas só dão 32.",
     "D": "apenas III sai de aceitar a III só porque 7 − 16 + 11 = 2; Euler é condição necessária, não suficiente, e 2A ≥ 3F a derruba."
    },
-   "armadilha": "A afirmação III passa na relação de Euler, mas Euler não garante existência: 2A ≥ 3F (32 ≥ 33) falha.",
+   "armadilha": "Aceitar a afirmação III só porque 7 − 16 + 11 = 2 e marcar II e III, alternativa C. Euler não garante que o poliedro exista: 11 faces pedem pelo menos 33 lados, e 16 arestas só dão 32.",
    "alerta": "",
    "essencial": {
     "pede": "Quais das três afirmações sobre existência de poliedros são verdadeiras.",
@@ -1024,20 +1035,16 @@
   ],
   "quadro": [
    {
-    "linha": "I: 2A = 9 + 4q (ímpar) → falsa",
+    "linha": "2A = 3 × 3 + 4 × q → 2A = 9 + 4q",
     "nota": "a soma dos lados tem de ser par"
    },
    {
-    "linha": "III: 7 − 16 + 11 = 2, mas 32 ≥ 33 é falso → falsa",
+    "linha": "7 − 16 + 11 = 2 | 2 × 16 ≥ 3 × 11 → 32 ≥ 33",
     "nota": "cada face tem pelo menos 3 lados"
    },
    {
-    "linha": "II: 5 − 9 + 6 = 2 e 18 = 2 · 9",
+    "linha": "V = 4 + 1 = 5 | A = 6 + 3 = 9 | F = 4 − 1 + 3 = 6",
     "nota": "tetraedro com uma face afundada"
-   },
-   {
-    "linha": "apenas II → E",
-    "nota": "juntar as três"
    }
   ],
   "visual": null,
@@ -1050,7 +1057,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf9f83343": {
   "n": "10",
@@ -1065,7 +1075,7 @@
    "antes": {
     "texto": "Se z anula p e q, anula também p − (x + 1)·q, que é o resto da divisão de p por q. Esse resto é de grau 2, então as raízes comuns estão entre as raízes de uma equação do 2.º grau. Depois, basta confirmar que esse fator divide q.",
     "formulas": [
-     "p(x) = Q(x)·q(x) + R(x)",
+     "p(x) = (x + 1) × q(x) + R(x)",
      "p(z) = q(z) = 0 ⇒ R(z) = 0",
      "x² − 2x + 3 = 0 → x = (2 ± √(4 − 12))/2"
     ],
@@ -1089,47 +1099,41 @@
     {
      "faz": "Divida p por q",
      "conta": "x⁵ − x³ + 12x − 18 = (x + 1)(x⁴ − x³ + 5x − 3) + (−5x² + 10x − 15)",
-     "porque": "(x + 1)·q = x⁵ − x³ + 5x² + 2x − 3; tirando isso de p, sobra −5x² + 10x − 15.",
+     "porque": "Na divisão de p por q, p(x) = (x + 1) × q(x) + R(x): o quociente é x + 1, (x + 1) × q(x) = x⁵ − x³ + 5x² + 2x − 3, e tirando isso de p sobra o resto R(x) = −5x² + 10x − 15.",
      "tipo": "calcular"
     },
     {
      "faz": "Use que a raiz comum anula o resto",
-     "conta": "−5x² + 10x − 15 = 0 → −5(x² − 2x + 3) = 0 → x² − 2x + 3 = 0",
-     "porque": "Se p(z) = 0 e q(z) = 0, então R(z) = p(z) − (z + 1)·q(z) = 0. O −5 sai dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Resolva a equação do 2.º grau",
-     "conta": "x = (2 ± √(4 − 12))/2 → x = (2 ± 2√2 i)/2 → x = 1 ± √2 i",
-     "porque": "Δ = −8 e √(−8) = 2√2 i; o 2 se cancela com o denominador.",
+     "conta": "−5x² + 10x − 15 = 0 → x² − 2x + 3 = 0",
+     "porque": "Se z anula p e q, então R(z) = p(z) − (z + 1) × q(z) = 0 − 0 = 0. Dividindo tudo por −5, sobra x² − 2x + 3 = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Confirme que o fator divide q",
-     "conta": "q(x) = (x² − 2x + 3)(x² + x − 1)",
-     "porque": "Sem isso, 1 ± √2 i anularia o resto mas talvez não q. A divisão é exata, então são raízes de q e, portanto, de p.",
+     "conta": "(x² − 2x + 3)(x² + x − 1) → x⁴ + x³ − x² − 2x³ − 2x² + 2x + 3x² + 3x − 3 → x⁴ − x³ + 5x − 3",
+     "porque": "Anular o resto não basta: o fator também tem de dividir q. O produto devolve q(x), então as raízes de x² − 2x + 3 anulam q e, com o resto nulo, anulam p.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ligue a raiz à alternativa",
-     "conta": "1 + √2 i → alternativa D",
-     "porque": "Entre as alternativas, só 1 + √2 i está entre as raízes comuns 1 ± √2 i.",
+     "faz": "Resolva a equação do 2.º grau",
+     "conta": "x = (2 ± √(4 − 12))/2 → x = (2 ± √(−8))/2 → x = (2 ± 2√2 i)/2 → x = 1 ± √2 i",
+     "porque": "Fórmula de Bhaskara: x = (−b ± √Δ)/(2a), com a = 1, b = −2, c = 3 e Δ = b² − 4ac = 4 − 12 = −8. Como i² = −1, √(−8) = 2√2 i. Das duas raízes, só 1 + √2 i está nas alternativas: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 1 + √2 i",
    "checagem": "Substitua z = 1 + √2 i: z² = 1 + 2√2 i − 2 = −1 + 2√2 i, e z² − 2z + 3 = −1 + 2√2 i − 2 − 2√2 i + 3 = 0. Como p(x) = (x² − 2x + 3)(x³ + 2x² − 6), z anula p também.",
    "erradas": {
-    "A": "A não confere: −1 + √2 i e a conjugada têm soma −2 (fator x² + 2x + 3); as raízes comuns vêm de x² − 2x + 3, com soma 2.",
-    "B": "B não confere: √2 + √2 i e a conjugada têm soma 2√2 e produto 4; o fator comum tem soma 2 e produto 3.",
-    "C": "C não confere: √2 + i e a conjugada têm soma 2√2 e produto 3; a soma deveria ser 2.",
-    "E": "E não confere: −√2 + i e a conjugada têm soma −2√2 e produto 3; a soma deveria ser 2."
+    "A": "−1 + √2 i sai de esquecer o sinal de −b na fórmula de Bhaskara: em x² − 2x + 3 = 0, −b = 2, e não −2; com −2 sai (−2 ± 2√2 i)/2 = −1 ± √2 i.",
+    "B": "√2 + √2 i e a conjugada somam 2√2 e têm produto 4: são raízes de x² − 2√2 x + 4, e não de x² − 2x + 3, o fator que toda raiz comum anula.",
+    "C": "√2 + i e a conjugada somam 2√2 e têm produto 3: são raízes de x² − 2√2 x + 3, e não de x² − 2x + 3, o fator que toda raiz comum anula.",
+    "E": "−√2 + i e a conjugada somam −2√2 e têm produto 3: são raízes de x² + 2√2 x + 3, e não de x² − 2x + 3, o fator que toda raiz comum anula."
    },
-   "armadilha": "Testar alternativa por alternativa em polinômios de grau 4 e 5, com conta longa e fácil de errar, em vez de dividir p por q.",
+   "armadilha": "Esquecer o sinal de −b na fórmula de Bhaskara: em x² − 2x + 3 = 0, b = −2 e −b = 2; usando −2 sai x = (−2 ± 2√2 i)/2 = −1 ± √2 i, a alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "Uma raiz comum a p e q.",
-    "chave": "Resto de p ÷ q: −5(x² − 2x + 3); raízes 1 ± √2 i, e o fator divide q.",
+    "chave": "Resto da divisão de p por q: −5(x² − 2x + 3) | raízes 1 ± √2 i | o fator divide q.",
     "cuidado": "Confirme que o fator do resto divide q antes de concluir."
    }
   },
@@ -1141,24 +1145,20 @@
   ],
   "quadro": [
    {
-    "linha": "p = (x + 1)·q + (−5x² + 10x − 15)",
+    "linha": "x⁵ − x³ + 12x − 18 = (x + 1)(x⁴ − x³ + 5x − 3) + (−5x² + 10x − 15)",
     "nota": "divisão de p por q"
    },
    {
-    "linha": "−5x² + 10x − 15 = −5(x² − 2x + 3)",
-    "nota": "raiz comum anula o resto"
+    "linha": "x² − 2x + 3 = 0",
+    "nota": "a raiz comum anula o resto"
    },
    {
-    "linha": "x² − 2x + 3 = 0 → x = (2 ± √(−8))/2",
-    "nota": "fórmula de Bhaskara"
+    "linha": "x⁴ − x³ + 5x − 3",
+    "nota": "o fator divide q"
    },
    {
     "linha": "x = 1 ± √2 i",
     "nota": "√(−8) = 2√2 i"
-   },
-   {
-    "linha": "q = (x² − 2x + 3)(x² + x − 1)",
-    "nota": "o fator divide q"
    }
   ],
   "visual": null,
@@ -1171,7 +1171,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0007"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc99e3797": {
   "n": "3",
@@ -1186,8 +1189,8 @@
    "antes": {
     "texto": "Antes de expandir qualquer coisa, olhe o expoente de x em cada termo. Em (x + 1/x)⁶ os expoentes são todos pares; em (x − 2/x)⁵, todos ímpares. Par mais ímpar é sempre ímpar, e zero é par.",
     "formulas": [
-     "termo de (x + 1/x)⁶: C(6, i) · x^(6 − 2i)",
-     "termo de (x − 2/x)⁵: C(5, j) · (−2)^j · x^(5 − 2j)"
+     "termo de (x + 1/x)⁶: C(6, i) × x^(6 − 2i)",
+     "termo de (x − 2/x)⁵: C(5, j) × (−2)^j × x^(5 − 2j)"
     ],
     "simbolos": [
      [
@@ -1204,44 +1207,44 @@
    "passos": [
     {
      "faz": "Expoentes do primeiro fator",
-     "conta": "x^(6 − i) · (1/x)^i = x^(6 − 2i) → 6, 4, 2, 0, −2, −4, −6",
-     "porque": "Cada 1/x tira 1 do expoente, e cada x a menos também: o expoente cai de 2 em 2 a partir de 6, sempre par.",
+     "conta": "x^(6 − i) × (1/x)^i = x^(6 − 2i) | expoentes: 6, 4, 2, 0, −2, −4, −6",
+     "porque": "Pelo binômio de Newton, cada termo de (x + 1/x)⁶ escolhe i vezes o 1/x e 6 − i vezes o x (i = 0, 1, ..., 6), com um número na frente. Cada 1/x tira 1 do expoente: fica 6 − 2i, sempre par.",
      "tipo": "calcular"
     },
     {
      "faz": "Expoentes do segundo fator",
-     "conta": "x^(5 − j) · (−2/x)^j → expoente de x: 5 − 2j → 5, 3, 1, −1, −3, −5",
-     "porque": "Mesmo raciocínio a partir de 5: sempre ímpar.",
+     "conta": "x^(5 − j) × (−2/x)^j = (−2)^j × x^(5 − 2j) | expoentes: 5, 3, 1, −1, −3, −5",
+     "porque": "Mesmo raciocínio em (x − 2/x)⁵, com j = 0, 1, ..., 5: o −2 só muda o número na frente, não o expoente. Fica 5 − 2j, sempre ímpar.",
      "tipo": "calcular"
     },
     {
      "faz": "Some os expoentes",
      "conta": "(6 − 2i) + (5 − 2j) = 0 → 2(i + j) = 11 → i + j = 11/2",
-     "porque": "Ao multiplicar dois termos, os expoentes de x se somam; o termo independente precisa de soma 0.",
+     "porque": "Ao multiplicar um termo de cada fator, os expoentes de x se somam; o termo independente (o termo sem x) precisa de soma 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a solução",
-     "conta": "i + j = 11/2 não é inteiro → nenhum termo tem x⁰",
-     "porque": "i e j contam termos (são inteiros); par + ímpar nunca dá 0.",
+     "conta": "par + ímpar = ímpar ≠ 0",
+     "porque": "i e j contam quantas vezes se escolheu o 1/x ou o −2/x, então são inteiros, mas i + j = 11/2 não é: nenhum termo tem x⁰.",
      "tipo": "eliminar"
     },
     {
      "faz": "Marque a letra",
-     "conta": "termo independente = 0 → alternativa C",
-     "porque": "Se nenhum termo é constante, o coeficiente do termo constante é 0.",
+     "conta": "termo independente = 0",
+     "porque": "Se nenhum termo é constante, o coeficiente do termo constante é 0. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 0",
    "checagem": "Trocando x por −x, (x + 1/x)⁶ não muda e (x − 2/x)⁵ troca de sinal; o produto é função ímpar, e função ímpar não tem termo constante. Confere.",
    "erradas": {
-    "A": "−18 não confere: todo termo do produto tem expoente ímpar de x, então nenhum é constante.",
-    "B": "−12 não confere: todo termo do produto tem expoente ímpar de x, então nenhum é constante.",
-    "D": "12 não confere: todo termo do produto tem expoente ímpar de x, então nenhum é constante.",
-    "E": "18 não confere: todo termo do produto tem expoente ímpar de x, então nenhum é constante."
+    "A": "−18 não confere: nenhum termo do produto é constante, então o termo independente vale 0. O engano comum é juntar um par de termos achando que os expoentes se anulam, como x² do primeiro fator com x⁻¹ do segundo, que dá x¹, não x⁰. Teste: o primeiro fator só tem expoentes pares e o segundo só ímpares; par + ímpar nunca dá 0.",
+    "B": "−12 não confere: nenhum termo do produto é constante, então o termo independente vale 0. O engano comum é juntar um par de termos achando que os expoentes se anulam, como x² do primeiro fator com x⁻¹ do segundo, que dá x¹, não x⁰. Teste: o primeiro fator só tem expoentes pares e o segundo só ímpares; par + ímpar nunca dá 0.",
+    "D": "12 não confere: nenhum termo do produto é constante, então o termo independente vale 0. O engano comum é juntar um par de termos achando que os expoentes se anulam, como x² do primeiro fator com x⁻¹ do segundo, que dá x¹, não x⁰. Teste: o primeiro fator só tem expoentes pares e o segundo só ímpares; par + ímpar nunca dá 0.",
+    "E": "18 não confere: nenhum termo do produto é constante, então o termo independente vale 0. O engano comum é juntar um par de termos achando que os expoentes se anulam, como x² do primeiro fator com x⁻¹ do segundo, que dá x¹, não x⁰. Teste: o primeiro fator só tem expoentes pares e o segundo só ímpares; par + ímpar nunca dá 0."
    },
-   "armadilha": "Sair expandindo e combinando coeficientes, quando a paridade dos expoentes já mostra que não há termo sem x.",
+   "armadilha": "Achar que toda expansão tem um termo sem x e forçar um par de termos cujos expoentes não se anulam (como x² com x⁻¹, que dá x¹) para escolher entre −18, −12, 12 ou 18 (alternativas A, B, D ou E); par + ímpar nunca dá 0, então o termo independente vale 0.",
    "alerta": "",
    "essencial": {
     "pede": "O termo independente do produto.",
@@ -1257,24 +1260,20 @@
   ],
   "quadro": [
    {
-    "linha": "(x + 1/x)⁶: x^(6 − 2i)",
+    "linha": "x^(6 − i) × (1/x)^i = x^(6 − 2i) | expoentes: 6, 4, 2, 0, −2, −4, −6",
     "nota": "expoentes pares"
    },
    {
-    "linha": "(x − 2/x)⁵: x^(5 − 2j)",
+    "linha": "x^(5 − j) × (−2/x)^j = (−2)^j × x^(5 − 2j) | expoentes: 5, 3, 1, −1, −3, −5",
     "nota": "expoentes ímpares"
    },
    {
-    "linha": "(6 − 2i) + (5 − 2j) = 0 → 2(i + j) = 11",
+    "linha": "(6 − 2i) + (5 − 2j) = 0 → 2(i + j) = 11 → i + j = 11/2",
     "nota": "expoentes se somam"
    },
    {
-    "linha": "i + j = 11/2 → impossível",
-    "nota": "i, j inteiros"
-   },
-   {
     "linha": "termo independente = 0",
-    "nota": "alternativa C"
+    "nota": "nenhum termo sem x"
    }
   ],
   "visual": null,
@@ -1292,6 +1291,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-pend-0001"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

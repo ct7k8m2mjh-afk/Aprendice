@@ -126,37 +126,37 @@
     },
     {
      "faz": "Escreva o termo geral",
-     "conta": "aₙ = 180 + (n − 1) · 60 = 60n + 120",
-     "porque": "É o número de inscritos no dia n.",
+     "conta": "aₙ = 180 + (n − 1) × 60 → aₙ = 180 + 60n − 60 → aₙ = 60n + 120",
+     "porque": "Os inscritos de cada dia formam uma PA (progressão aritmética): cada dia tem 60 a mais que o anterior. Termo geral: aₙ = a₁ + (n − 1) × r, com a₁ = 180 e r = 60; dá os inscritos do dia n.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a soma",
-     "conta": "Sₙ = (180 + 60n + 120)n/2 = 30n² + 150n",
+     "conta": "Sₙ = (180 + 60n + 120) × n/2 → Sₙ = (60n + 300) × n/2 → Sₙ = 30n² + 150n",
      "porque": "Média do primeiro e do último dia vezes o número de dias.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale à meta",
      "conta": "30n² + 150n = 15 000 → n² + 5n − 500 = 0 → (n − 20)(n + 25) = 0 → n = 20",
-     "porque": "A raiz negativa não serve: é número de dias.",
+     "porque": "Dividindo tudo por 30 fica n² + 5n − 500 = 0. Dois números de soma 5 e produto −500 são 25 e −20, então n² + 5n − 500 = (n − 20)(n + 25). A raiz −25 não serve: é número de dias.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "S₂₀ = 30 · 400 + 150 · 20 = 15 000",
-     "porque": "No 20º dia o total chega exatamente a 15 000; em 19 dias seriam 13 680.",
+     "conta": "S₂₀ = 30 × 400 + 150 × 20 = 15 000",
+     "porque": "No 20.º dia o total chega exatamente a 15 000; em 19 dias seriam 13 680. O mínimo é 20 dias: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 20",
-   "checagem": "Some pela média: no 20º dia entram 180 + 19 · 60 = 1 320; a média de 180 e 1 320 é 750, e 750 × 20 = 15 000.",
+   "checagem": "Some pela média: no 20º dia entram 180 + 19 × 60 = 1 320; a média de 180 e 1 320 é 750, e 750 × 20 = 15 000.",
    "erradas": {
-    "A": "Não confere: S₁₂ = 30 · 144 + 150 · 12 = 6 120, bem abaixo de 15 000.",
-    "B": "Não confere: S₁₅ = 30 · 225 + 150 · 15 = 9 000.",
-    "C": "Não confere: S₁₈ = 30 · 324 + 150 · 18 = 12 420, ainda abaixo de 15 000."
+    "A": "Em 12 dias o total é S₁₂ = 30 × 12² + 150 × 12 = 6 120, bem abaixo de 15 000.",
+    "B": "15 sai de multiplicar os inscritos do último dia pelo número de dias: no 15.º dia entram 60 × 15 + 120 = 1 020, e 1 020 × 15 = 15 300 passa de 15 000. Mas os outros dias tiveram menos inscritos: a soma real em 15 dias é S₁₅ = 30 × 15² + 150 × 15 = 9 000.",
+    "C": "Em 18 dias o total é S₁₈ = 30 × 18² + 150 × 18 = 12 420, ainda abaixo de 15 000."
    },
-   "armadilha": "Usar o termo geral (inscritos de um dia) no lugar da soma (total acumulado).",
+   "armadilha": "Multiplicar os inscritos do último dia pelo número de dias, como se todo dia tivesse tanto quanto o último: (60n + 120) × n já passa de 15 000 com n = 15 (1 020 × 15 = 15 300), alternativa B. O total é a soma dos dias, que em 15 dias é só 9 000.",
    "alerta": "",
    "essencial": {
     "pede": "O menor número de dias para o total de inscritos chegar a 15 000.",
@@ -172,20 +172,24 @@
   ],
   "quadro": [
    {
-    "linha": "aₙ = 180 + (n − 1) · 60 = 60n + 120",
+    "linha": "aₙ = 60n + 120",
     "nota": "termo geral"
    },
    {
-    "linha": "Sₙ = (180 + 60n + 120)n/2 = 30n² + 150n",
+    "linha": "Sₙ = 30n² + 150n",
     "nota": "soma"
    },
    {
-    "linha": "30n² + 150n = 15 000 → n² + 5n − 500 = 0",
-    "nota": "iguala à meta"
+    "linha": "n² + 5n − 500 = 0",
+    "nota": "iguala à meta e divide por 30"
    },
    {
-    "linha": "(n − 20)(n + 25) = 0 → n = 20",
-    "nota": "raiz positiva"
+    "linha": "(n − 20)(n + 25) = 0",
+    "nota": "fatora: raiz positiva n = 20"
+   },
+   {
+    "linha": "S₂₀ = 30 × 400 + 150 × 20 = 15 000",
+    "nota": "confere"
    }
   ],
   "visual": null,
@@ -198,7 +202,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0054"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb92f55e2": {
   "n": "14",
@@ -236,42 +243,42 @@
     {
      "faz": "Volume do cubo",
      "conta": "40³ = 64 000 µm³",
-     "porque": "Aresta ao cubo.",
+     "porque": "Volume do cubo = aresta × aresta × aresta = aresta³, com aresta de 40 µm.",
      "tipo": "calcular"
     },
     {
      "faz": "Volume de uma bactéria",
-     "conta": "(4/3) · 3 · 0,5³ = 4 · 0,125 = 0,5 µm³",
-     "porque": "Raio 0,5 µm e π ≈ 3.",
+     "conta": "(4/3) × 3 × 0,5³ = 4 × 0,125 = 0,5 µm³",
+     "porque": "Volume da esfera: (4/3) × π × r³. O raio é metade do diâmetro de 1 µm, r = 0,5 µm, e a prova manda usar π ≈ 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Quantas bactérias enchem o cubo",
      "conta": "64000/0,5 = 128 000 bactérias",
-     "porque": "Volume do cubo dividido pelo de uma bactéria.",
+     "porque": "Volume do cubo dividido pelo de uma bactéria; dividir por 0,5 é dobrar.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare com as potências de 2",
-     "conta": "2^17 = 2^7 · 2^10 = 128 · 1 024 = 131 072 > 128 000 | 2^16 = 65 536 < 128 000",
-     "porque": "No dia n há 2^(n − 1) bactérias.",
+     "conta": "2^17 = 2^7 × 2^10 = 128 × 1 024 = 131 072 > 128 000 | 2^16 = 65 536 < 128 000",
+     "porque": "No dia 1 há 1 = 2⁰ bactéria e o número dobra a cada dia: PG (progressão geométrica) de razão 2, com 2^(n − 1) bactérias no dia n. Procura-se o menor n em que se passa de 128 000.",
      "tipo": "comparar"
     },
     {
      "faz": "Conclua",
-     "conta": "2^(n − 1) = 2^17 → n = 18",
-     "porque": "No 18º dia o volume passa o do cubo.",
+     "conta": "n − 1 = 17 → n = 18",
+     "porque": "17 é o primeiro expoente que passa de 128 000 (com 16 ainda falta): no 18º dia o volume ultrapassa o do cubo, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 18",
-   "checagem": "Confira o dia anterior: no dia 17 há 2^16 = 65 536 bactérias, volume 65 536 · 0,5 = 32 768 µm³, só metade do cubo. No dia 18 o volume dobra para 65 536 µm³, acima de 64 000.",
+   "checagem": "Confira o dia anterior: no dia 17 há 2^16 = 65 536 bactérias, volume 65 536 × 0,5 = 32 768 µm³, só metade do cubo. No dia 18 o volume dobra para 65 536 µm³, acima de 64 000.",
    "erradas": {
-    "A": "Sai de usar o diâmetro 1 µm como raio: volume 4 µm³ por bactéria, 64 000/4 = 16 000 ≈ 2^14, dia 15.",
-    "C": "Não confere: no dia 18 o volume (2^17 · 0,5 = 65 536 µm³) já passa de 64 000 µm³.",
-    "D": "Não confere: no dia 18 o volume já passa do cubo; no dia 21 seria 8 vezes maior."
+    "A": "15 sai de usar o diâmetro 1 µm como raio: (4/3) × 3 × 1³ = 4 µm³ por bactéria, 64 000/4 = 16 000 bactérias, e 2^14 = 16 384 já passa disso: n − 1 = 14, dia 15. O raio é 0,5 µm.",
+    "C": "20 dias passam do mínimo: no dia 18 há 2^17 bactérias, e o volume, 2^17 × 0,5 = 65 536 µm³, já passa dos 64 000 µm³ do cubo.",
+    "D": "21 dias passam do mínimo: no dia 18 o volume, 2^17 × 0,5 = 65 536 µm³, já passa dos 64 000 µm³ do cubo; no dia 21 seria 2³ = 8 vezes maior."
    },
-   "armadilha": "Usar o diâmetro como raio: o volume da bactéria fica 8 vezes maior e o dia sai 3 dias antes.",
+   "armadilha": "Usar o diâmetro como raio: o volume da bactéria fica 8 vezes maior e o dia sai 3 antes, 15, alternativa A.",
    "alerta": "Com a aproximação 2^10 ≈ 1 000 sugerida pela prova, 2^17 ≈ 128 000 fica exatamente igual ao necessário. O valor exato, 2^17 = 131 072, mostra que no 18º dia o volume já ultrapassa o do cubo, o que confirma o gabarito B.",
    "essencial": {
     "pede": "O primeiro dia em que o volume das bactérias passa o do cubo.",
@@ -287,19 +294,27 @@
   ],
   "quadro": [
    {
-    "linha": "40³ = 64 000",
+    "linha": "40³ = 64 000 µm³",
     "nota": "cubo"
    },
    {
-    "linha": "(4/3) · 3 · 0,5³ = 0,5",
+    "linha": "(4/3) × 3 × 0,5³ = 4 × 0,125 = 0,5 µm³",
     "nota": "bactéria"
    },
    {
-    "linha": "64000/0,5 = 128 000",
+    "linha": "64000/0,5 = 128 000 bactérias",
     "nota": "bactérias necessárias"
    },
    {
-    "linha": "2^17 = 131 072 > 128 000 → n − 1 = 17 → n = 18",
+    "linha": "2^17 = 2^7 × 2^10 = 128 × 1 024 = 131 072 > 128 000",
+    "nota": "passa"
+   },
+   {
+    "linha": "2^16 = 65 536 < 128 000",
+    "nota": "ainda falta"
+   },
+   {
+    "linha": "n − 1 = 17 → n = 18",
     "nota": "dia"
    }
   ],
@@ -313,7 +328,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0056"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P7a240e84": {
   "n": "11",
@@ -349,7 +367,7 @@
    "passos": [
     {
      "faz": "Escreva a condição",
-     "conta": "N(0) · 10^(0,004t) = 3 · N(0) → 10^(0,004t) = 3",
+     "conta": "N(0) × 10^(0,004t) = 3 × N(0) → 10^(0,004t) = 3",
      "porque": "Triplicar é chegar a três vezes o inicial; o N(0) se cancela.",
      "tipo": "calcular"
     },
@@ -361,25 +379,24 @@
     },
     {
      "faz": "Isole t",
-     "conta": "0,004t = 0,48 → t = 0,48/0,004 = 120",
+     "conta": "t = 0,48/0,004 = 120",
      "porque": "O 0,004 que multiplica vai dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "t = 120 anos → alternativa D",
-     "porque": "É o tempo mínimo para a população triplicar.",
+     "porque": "t = 120 anos é o tempo mínimo para a população triplicar: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 120 anos",
    "checagem": "Substitua: 0,004 × 120 = 0,48, e 10^0,48 ≈ 3,02 ≈ 3. Fecha.",
    "erradas": {
-    "A": "80 não confere: 0,004 × 80 = 0,32, e 10^0,32 ≈ 2,09; a população só dobraria.",
-    "B": "100 não confere: 0,004 × 100 = 0,4, e 10^0,4 ≈ 2,51; ainda não triplicou.",
-    "C": "110 não confere: 0,004 × 110 = 0,44, e 10^0,44 ≈ 2,75; ainda não triplicou."
+    "A": "80 vem de confundir triplicar com dobrar: com log 2 ≈ 0,30, t = 0,30/0,004 = 75, perto de 80. De fato, 0,004 × 80 = 0,32 e 10^0,32 ≈ 2,09: a população só dobraria.",
+    "B": "100 sai de usar 0,4 no lugar de log 3 ≈ 0,48: 0,4/0,004 = 100. Mas 10^0,4 ≈ 2,51, a população ainda não triplicou.",
+    "C": "110 não confere: 0,004 × 110 = 0,44 e 10^0,44 ≈ 2,75, ainda abaixo de 3. O engano mais perto é parar antes do triplo; para chegar a 3, o expoente tem de ser log 3 ≈ 0,48: t = 0,48/0,004 = 120."
    },
-   "armadilha": "Dividir 0,48 por 0,04 (uma casa a menos) ou esquecer de cancelar N(0).",
+   "armadilha": "Triplicar é 10^(0,004t) = 3, não 2: quem usa log 2 ≈ 0,30 (como se fosse dobrar) acha 0,30/0,004 = 75 e marca 80, alternativa A. Com log 3 ≈ 0,48, t = 120.",
    "alerta": "",
    "essencial": {
     "pede": "O número de anos para a população triplicar.",
@@ -395,7 +412,7 @@
   ],
   "quadro": [
    {
-    "linha": "N(0) · 10^(0,004t) = 3 · N(0)",
+    "linha": "N(0) × 10^(0,004t) = 3 × N(0)",
     "nota": "triplicar"
    },
    {
@@ -403,15 +420,11 @@
     "nota": "N(0) se cancela"
    },
    {
-    "linha": "0,004t = 0,48",
+    "linha": "0,004t = log 3 ≈ 0,48",
     "nota": "log 3 ≈ 0,48"
    },
    {
-    "linha": "t = 0,48/0,004",
-    "nota": "o 0,004 vai dividindo"
-   },
-   {
-    "linha": "t = 120",
+    "linha": "t = 0,48/0,004 = 120",
     "nota": "anos"
    }
   ],
@@ -425,7 +438,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P84265d03": {
   "n": "12",
@@ -462,26 +478,26 @@
    "passos": [
     {
      "faz": "Calcule a área do triângulo BDC",
-     "conta": "(4 · 4 · sen 45°)/2 = (16 · √2/2)/2 → 4√2",
-     "porque": "Você conhece dois lados (BD e DC) e o ângulo entre eles, exatamente o que a fórmula com seno pede.",
+     "conta": "(4 × 4 × sen 45°)/2 = (16 × √2/2)/2 → 4√2",
+     "porque": "A área de um triângulo com dois lados e o ângulo entre eles é (a × b × sen θ)/2. Aqui BD = DC = 4 dam (enunciado) e o ângulo entre eles é 45° (figura), com sen 45° = √2/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache BC² pela lei dos cossenos",
-     "conta": "BC² = 16 + 16 − 2 · 4 · 4 · √2/2 → BC² = 32 − 16√2",
-     "porque": "BC é o lado oposto ao ângulo de 45° no triângulo BDC; não precisa tirar a raiz, porque a área do outro triângulo usa BC².",
+     "conta": "BC² = 4² + 4² − 2 × 4 × 4 × cos 45° → BC² = 16 + 16 − 32 × √2/2 → BC² = 32 − 16√2",
+     "porque": "A lei dos cossenos dá o lado oposto a um ângulo a partir dos dois lados que o formam: BC é oposto ao ângulo de 45° entre BD = 4 e DC = 4, e cos 45° = √2/2. Não tire a raiz: a área do outro triângulo usa BC².",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule a área do triângulo ABC",
-     "conta": "2 · AB² = 32 − 16√2 → AB² = 16 − 8√2 → área = AB²/2 = 8 − 4√2",
-     "porque": "ABC é retângulo em A com AB = AC; por Pitágoras, AB² + AC² = BC², e a área é cateto vezes cateto sobre 2.",
+     "conta": "2 × AB² = 32 − 16√2 → AB² = (32 − 16√2)/2 = 16 − 8√2 | área ABC = AB²/2 = 8 − 4√2",
+     "porque": "ABC é retângulo em A (marca na figura) com AB = AC: por Pitágoras, AB² + AC² = BC², isto é, 2 × AB² = BC²; divida por 2. A área é cateto × cateto sobre 2, e AB × AC = AB².",
      "tipo": "calcular"
     },
     {
      "faz": "Some as duas áreas",
-     "conta": "4√2 + (8 − 4√2) = 8 dam² → alternativa C",
-     "porque": "O terreno é a união dos dois triângulos; os termos com √2 se anulam.",
+     "conta": "4√2 + (8 − 4√2) = 8 dam²",
+     "porque": "O terreno é a união dos dois triângulos; os termos com √2 se anulam: 8 dam², a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -492,40 +508,36 @@
     "B": "4√2 sai de calcular só o triângulo BDC e esquecer o triângulo ABC, que acrescenta 8 − 4√2 ≈ 2,34 dam².",
     "D": "8√2 sai de dobrar a área do BDC (2 × 4√2), como se ABC fosse igual a ele; ABC mede só 8 − 4√2 ≈ 2,34 dam²."
    },
-   "armadilha": "O triângulo ABC não é igual ao BDC: seus catetos não medem 4, e a área dele vem de BC², que você tira da lei dos cossenos.",
+   "armadilha": "Achar que o triângulo ABC é igual ao BDC e dobrar a área, 2 × 4√2 = 8√2 (alternativa D). Os catetos de ABC não medem 4: a área dele vem de BC², pela lei dos cossenos, e vale 8 − 4√2.",
    "alerta": "",
    "essencial": {
     "pede": "A área do terreno ABDC.",
-    "chave": "Diagonal BC: área BDC = 4√2 e área ABC = BC²/4 = 8 − 4√2; soma 8.",
+    "chave": "Diagonal BC: área BDC = 4√2 | área ABC = BC²/4 = 8 − 4√2 | soma = 8.",
     "cuidado": "Não tire a raiz de BC²: a área do triângulo retângulo isósceles usa o quadrado direto."
    }
   },
   "caminhos": [
    {
     "nome": "altura do BDC",
-    "ideia": "A altura do BDC relativa a BD vale 4 · sen 45° = 2√2, área 4 · 2√2/2 = 4√2; o resto segue igual."
+    "ideia": "A altura do BDC relativa a BD vale 4 × sen 45° = 2√2 | área = (4 × 2√2)/2 = 4√2. O resto segue igual."
    }
   ],
   "quadro": [
    {
-    "linha": "área BDC = (4 · 4 · √2/2)/2 = 4√2",
-    "nota": "dois lados e o ângulo entre eles"
+    "linha": "4√2",
+    "nota": "área com dois lados e o ângulo"
    },
    {
-    "linha": "BC² = 16 + 16 − 16√2 = 32 − 16√2",
+    "linha": "BC² = 32 − 16√2",
     "nota": "lei dos cossenos"
    },
    {
-    "linha": "AB² = (32 − 16√2)/2 = 16 − 8√2",
-    "nota": "Pitágoras com AB = AC"
+    "linha": "área ABC = AB²/2 = 8 − 4√2",
+    "nota": "área de ABC"
    },
    {
-    "linha": "área ABC = (16 − 8√2)/2 = 8 − 4√2",
-    "nota": "(cateto × cateto)/2"
-   },
-   {
-    "linha": "4√2 + 8 − 4√2 = 8",
-    "nota": "os radicais se cancelam"
+    "linha": "4√2 + (8 − 4√2) = 8 dam²",
+    "nota": "soma das áreas"
    }
   ],
   "visual": null,
@@ -538,7 +550,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P6b2c8df8": {
   "n": "13",
@@ -570,33 +585,27 @@
    "passos": [
     {
      "faz": "Conte as mãos possíveis",
-     "conta": "C(16, 8) = 12.870",
-     "porque": "Cada jogador recebe 8 das 16 cartas e todas as escolhas de 8 cartas são igualmente prováveis.",
-     "tipo": "calcular"
+     "porque": "Cada jogador recebe 8 das 16 cartas, e toda escolha de 8 cartas tem a mesma chance; basta olhar a mão desse jogador (o outro fica com as 8 que sobram). C(16, 8) é o número de grupos de 8 cartas tiradas de 16 sem importar a ordem: 16 × 15 × … (8 fatores) conta as escolhas em ordem, e a divisão por 8 × 7 × … × 1 tira as ordens de um mesmo grupo.",
+     "tipo": "calcular",
+     "conta": "C(16, 8) = (16 × 15 × 14 × 13 × 12 × 11 × 10 × 9)/(8 × 7 × 6 × 5 × 4 × 3 × 2 × 1) = 12.870"
     },
     {
      "faz": "Conte as mãos de 28 pontos",
-     "conta": "4 espadas + 4 escudos = 4·4 + 4·3 = 28 → C(4, 4)·C(4, 4) = 1 mão",
-     "porque": "28 é o máximo: as 8 cartas de maior valor. Só existe uma mão assim.",
-     "tipo": "calcular"
+     "porque": "28 é o máximo: as 4 espadas (4 pontos cada) e os 4 escudos (3 pontos cada), as 8 cartas de maior valor. Só existe uma mão assim.",
+     "tipo": "calcular",
+     "conta": "4 × 4 + 4 × 3 = 28 | C(4, 4) × C(4, 4) = 1"
     },
     {
      "faz": "Conte as mãos de 27 pontos",
-     "conta": "4 espadas + 3 escudos + 1 capacete = 16 + 9 + 2 = 27 → C(4, 3)·C(4, 1) = 4·4 = 16 mãos",
-     "porque": "Para perder só 1 ponto, troque um escudo (3) por um capacete (2). Qualquer outra troca perde 2 pontos ou mais.",
-     "tipo": "calcular"
+     "porque": "Para perder só 1 ponto, troque um escudo (3) por um capacete (2): escolha quais 3 dos 4 escudos ficam (4 modos) e qual dos 4 capacetes entra (4 modos); cada escolha de escudos combina com cada capacete, por isso 4 × 4. Fora da mão de 28 só há capacetes (2) e coroas (1): trocar uma espada perde 2 ou 3, pôr uma coroa no lugar de um escudo perde 2, e duas trocas perdem 2 ou mais. Só a troca escudo por capacete dá 27.",
+     "tipo": "calcular",
+     "conta": "4 × 4 + 3 × 3 + 1 × 2 = 27 | C(4, 3) × C(4, 1) = 4 × 4 = 16"
     },
     {
      "faz": "Tire do total as mãos acima de 26",
-     "conta": "1 − (1 + 16)/12.870 = 1 − 17/12.870 = 12.853/12.870",
-     "porque": "Somar 26 ou menos é o contrário de somar 27 ou 28.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "12.853/12.870 → alternativa C",
-     "porque": "É a probabilidade de o jogador somar 26 pontos ou menos.",
-     "tipo": "concluir"
+     "porque": "Probabilidade = mãos favoráveis/mãos possíveis. Somar 26 ou menos é o contrário de somar 27 ou 28, então é 1 menos a chance de 27 ou 28. Como 1 = 12.870/12.870, sobra 12.870 − 17 = 12.853 em cima. 12.853/12.870 é a alternativa C.",
+     "tipo": "concluir",
+     "conta": "1 − (1 + 16)/12.870 = 1 − 17/12.870 = 12.853/12.870"
     }
    ],
    "resposta": "Alternativa C — 12.853/12.870",
@@ -606,7 +615,7 @@
     "B": "17/12.870 sai de parar no evento contrário: é a chance de somar 27 ou 28. A pergunta é 26 ou menos, que é 1 menos isso.",
     "D": "12.869/12.870 sai de excluir só a mão de 28 pontos: 1 − 1/12.870. Esquece as 16 mãos de 27 pontos, que também passam de 26."
    },
-   "armadilha": "Contar direto as mãos de 26 ou menos é inviável; a saída é o complementar, sem esquecer nenhuma das 16 mãos de 27 pontos.",
+   "armadilha": "Excluir só a mão de 28 pontos e esquecer as 16 mãos de 27: 1 − 1/12.870 = 12.869/12.870, alternativa D. Quem soma 27 também passa de 26.",
    "alerta": "",
    "essencial": {
     "pede": "A chance de uma mão de 8 cartas somar 26 pontos ou menos.",
@@ -622,19 +631,19 @@
   ],
   "quadro": [
    {
-    "linha": "C(16, 8) = 12.870",
+    "linha": "C(16, 8) = (16 × 15 × 14 × 13 × 12 × 11 × 10 × 9)/(8 × 7 × 6 × 5 × 4 × 3 × 2 × 1) = 12.870",
     "nota": "total de mãos de 8 cartas"
    },
    {
-    "linha": "28 pontos: C(4, 4)·C(4, 4) = 1",
-    "nota": "4 espadas e 4 escudos"
+    "linha": "C(4, 4) × C(4, 4) = 1",
+    "nota": "28 pontos: 4 espadas e 4 escudos"
    },
    {
-    "linha": "27 pontos: C(4, 3)·C(4, 1) = 16",
-    "nota": "um escudo trocado por um capacete"
+    "linha": "C(4, 3) × C(4, 1) = 4 × 4 = 16",
+    "nota": "27 pontos: um escudo trocado por um capacete"
    },
    {
-    "linha": "1 − 17/12.870 = 12.853/12.870",
+    "linha": "1 − (1 + 16)/12.870 = 1 − 17/12.870 = 12.853/12.870",
     "nota": "complementar"
    }
   ],
@@ -648,7 +657,12 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ]
  },
  "P414f6e58": {
   "n": "16",
@@ -663,7 +677,7 @@
     "texto": "Faturamento não é preço nem quantidade sozinhos: é preço vezes quantidade. Calcule o faturamento de cada produto, some e divida cada um pelo total. Basta uma ou duas fatias para escolher o gráfico.",
     "formulas": [
      "faturamento = preço × quantidade",
-     "percentual = faturamento do produto ÷ faturamento total × 100"
+     "percentual = (faturamento do produto/faturamento total) × 100"
     ],
     "simbolos": [
      [
@@ -702,19 +716,19 @@
     },
     {
      "faz": "Compare com os gráficos",
-     "conta": "E1 ≈ 23%, E2 = 27%, A1 ≈ 30%, A2 ≈ 20% → alternativa A",
-     "porque": "Só o gráfico A tem essas quatro fatias.",
+     "conta": "E1 ≈ 23% | E2 = 27% | A1 ≈ 30% | A2 ≈ 20%",
+     "porque": "Só o gráfico da alternativa A tem essas quatro fatias.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — E1 23%, E2 27%, A1 30% e A2 20%",
-   "checagem": "As fatias do gráfico A somam 23 + 27 + 30 + 20 = 100%. E A1, o maior faturamento (15 200), é mesmo a maior fatia, e A2 (9 900), a menor.",
+   "checagem": "As fatias do gráfico da alternativa A somam 23 + 27 + 30 + 20 = 100%. E A1, o maior faturamento (15 200), é mesmo a maior fatia, e A2 (9 900), a menor.",
    "erradas": {
-    "B": "B sai de usar só os preços: 330/980 ≈ 34% para A2 e 190/980 ≈ 19% para E1 e A1, sem multiplicar pela quantidade.",
-    "C": "C sai de usar só as quantidades: 80/220 ≈ 36% para A1, 60/220 ≈ 27% para E1, 50/220 ≈ 23% para E2 e 30/220 ≈ 14% para A2.",
-    "D": "D não confere: A1 com 36% e A2 com 14% são fatias de quantidade (80 e 30 de 220); pelo faturamento A1 é 30,4% e A2 é 19,8%."
+    "B": "Sai de usar só os preços: 330/980 ≈ 34% para A2, 270/980 ≈ 28% para E2 e 190/980 ≈ 19% para E1 e A1, sem multiplicar pela quantidade.",
+    "C": "Sai de usar só as quantidades: 80/220 ≈ 36% para A1, 60/220 ≈ 27% para E1, 50/220 ≈ 23% para E2 e 30/220 ≈ 14% para A2.",
+    "D": "A1 com 36% e A2 com 14% são as fatias das quantidades (80 e 30 de 220), não do faturamento. Pelo faturamento, A1 tem 15200/50000 = 30,4% e A2, 9900/50000 = 19,8%."
    },
-   "armadilha": "Faturamento é preço × quantidade: as alternativas erradas usam só o preço ou só a quantidade.",
+   "armadilha": "Montar as fatias só com as quantidades (A1 com 80 de 220, cerca de 36%) leva à alternativa C; faturamento é preço × quantidade, e A1 fica com 30,4%.",
    "alerta": "",
    "essencial": {
     "pede": "Qual gráfico mostra o percentual de faturamento de cada produto.",
@@ -725,7 +739,7 @@
   "caminhos": [
    {
     "nome": "só uma fatia",
-    "ideia": "A2 rende 9 900 de 50 000, quase 20%: só o gráfico A tem A2 perto de 20%."
+    "ideia": "A2 rende 9 900 de 50 000, quase 20%: só o gráfico da alternativa A tem A2 perto de 20%."
    }
   ],
   "quadro": [
@@ -746,12 +760,8 @@
     "nota": "faturamento A2"
    },
    {
-    "linha": "total = 50 000",
-    "nota": "soma"
-   },
-   {
-    "linha": "A1: 15200/50000 = 30,4%",
-    "nota": "maior fatia"
+    "linha": "11 400 + 13 500 + 15 200 + 9 900 = 50 000",
+    "nota": "faturamento total"
    }
   ],
   "visual": null,
@@ -764,7 +774,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P68f38fc8": {
   "n": "15",
@@ -1023,7 +1036,7 @@
     {
      "faz": "Teste a afirmação I com o ponto P",
      "conta": "y = −x/2 − 1 → em x = 2: y = −1 − 1 = −2 ≠ 2",
-     "porque": "A inclinação −1/2 está certa (paralela a r), mas a reta proposta não passa por P(2, 2). A paralela certa é y = −x/2 + 3. I é falsa.",
+     "porque": "Paralela tem o mesmo coeficiente angular (o número que multiplica x) de r: y = −x/2 + 5/6 tem −1/2, e a reta proposta também. Mas ela precisa passar por P(2, 2), e em x = 2 dá −2. A paralela certa é y − 2 = −1/2 × (x − 2), ou seja, y = −x/2 + 3. I é falsa.",
      "tipo": "calcular"
     },
     {
@@ -1034,14 +1047,14 @@
     },
     {
      "faz": "Monte a perpendicular por Q",
-     "conta": "m · (−2) = −1 → m = 1/2 → y − 1 = (1/2)(x + 2) → y = x/2 + 2",
-     "porque": "A perpendicular tem inclinação inversa e de sinal trocado. Passando por Q(−2, 1), sai exatamente a reta da afirmação II, que é verdadeira.",
+     "conta": "m × (−2) = −1 → m = 1/2 → y − 1 = 1/2 × (x + 2) → y = x/2 + 2",
+     "porque": "Retas perpendiculares (cruzam em ângulo reto) têm inclinações de produto −1. A reta por (x₀, y₀) com inclinação m é y − y₀ = m(x − x₀); com Q(−2, 1) sai exatamente a reta da afirmação II, que é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare a distância de T ao centro com o raio",
      "conta": "(3 − 3)² + (2 − 5)² = 0 + 9 = 9 < 16",
-     "porque": "O centro é (3, 5) e R² = 16. Como 9 < 16, T está a 3 unidades do centro, menos que o raio 4: é interior. III é verdadeira.",
+     "porque": "A circunferência (x − a)² + (y − b)² = R² tem centro (a, b) e raio R; aqui centro (3, 5) e R² = 16, raio 4. T é interior (dentro) se a distância ao centro, ao quadrado, for menor que R²: 9 < 16, T está a 3 do centro, menos que 4. III é verdadeira.",
      "tipo": "comparar"
     },
     {
@@ -1054,11 +1067,11 @@
    "resposta": "Alternativa C — II e III, apenas.",
    "checagem": "Em II, confira Q na reta: −2/2 + 2 = 1, e as inclinações 1/2 e −2 multiplicadas dão −1. Em III, o ponto mais alto e o mais baixo da circunferência na vertical x = 3 são (3, 9) e (3, 1); T(3, 2) fica entre eles, dentro do círculo.",
    "erradas": {
-    "A": "A deixa II de fora, mas a reta y = x/2 + 2 tem inclinação 1/2 (perpendicular a −2) e passa por Q: −2/2 + 2 = 1.",
-    "B": "B aceita I, mas a reta y = −x/2 − 1 dá y = −2 em x = 2, não passa por P(2, 2); e B ainda descarta III, que é verdadeira (9 < 16).",
-    "D": "D aceita I, que é falsa: com inclinação −1/2 e passando por P(2, 2), a paralela é y = −x/2 + 3, e não y = −x/2 − 1."
+    "A": "Deixa II de fora, mas a reta y = x/2 + 2 tem inclinação 1/2 (perpendicular a −2) e passa por Q: −2/2 + 2 = 1.",
+    "B": "Aceita I, mas a reta y = −x/2 − 1 dá y = −2 em x = 2, não passa por P(2, 2); e ainda descarta III, que é verdadeira (9 < 16).",
+    "D": "Aceita I, que é falsa: com inclinação −1/2 e passando por P(2, 2), a paralela é y = −x/2 + 3, e não y = −x/2 − 1."
    },
-   "armadilha": "Em I a inclinação da reta proposta está certa, e quem só confere o coeficiente angular aceita a afirmação sem testar o ponto P.",
+   "armadilha": "Em I a inclinação −1/2 está certa; quem só confere o coeficiente angular aceita I e marca a alternativa D. Substituindo P(2, 2), a reta proposta dá y = −2, não 2.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmações sobre paralela, perpendicular e ponto interior estão corretas.",
@@ -1082,7 +1095,7 @@
     "nota": "II: inclinação de s"
    },
    {
-    "linha": "m = 1/2 → y = x/2 + 2",
+    "linha": "m × (−2) = −1 → m = 1/2 → y − 1 = 1/2 × (x + 2) → y = x/2 + 2",
     "nota": "II: perpendicular por Q confere"
    },
    {
@@ -1100,6 +1113,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

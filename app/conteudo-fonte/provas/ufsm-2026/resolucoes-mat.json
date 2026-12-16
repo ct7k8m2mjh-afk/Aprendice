@@ -349,13 +349,13 @@
     {
      "faz": "Ache o primeiro termo pela soma",
      "conta": "a1 × (2^10 − 1)/(2 − 1) = 20 460 → 1023a1 = 20 460 → a1 = 20",
-     "porque": "2^10 = 1024, logo 2^10 − 1 = 1023; dividindo 20 460 por 1023, sobram 20 livros no primeiro mês.",
+     "porque": "PG (progressão geométrica): cada termo é o anterior vezes a razão q, aqui 2. Soma dos n primeiros termos: S = a1 × (q^n − 1)/(q − 1), que sai de fazer q × S − S (quase todos os termos se cancelam). Com q = 2 e n = 10: 2^10 = 1024, fica 1023 × a1 = 20 460, e a1 = 20 livros.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o décimo termo",
      "conta": "a10 = 20 × 2^9 = 20 × 512 = 10 240",
-     "porque": "Do 1.º ao 10.º mês são 9 dobras, por isso o expoente é 9.",
+     "porque": "Termo geral da PG: an = a1 × q^(n − 1). Do 1.º ao 10.º mês são 9 dobras, por isso o expoente é 9.",
      "tipo": "calcular"
     },
     {
@@ -366,20 +366,20 @@
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "10 220 → A",
-     "porque": "É a diferença entre os livros do 10.º e os do 1.º mês.",
+     "conta": "",
+     "porque": "A diferença entre os livros do 10.º e do 1.º mês é 10 220, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 10 220 livros",
    "checagem": "Some os meses: 20, 40, 80, 160, 320, 640, 1280, 2560, 5120, 10 240 dão 20 460, o total do enunciado. A diferença também é 20 × (512 − 1) = 20 × 511 = 10 220.",
    "erradas": {
-    "B": "12 240 não confere: a diferença é a1 × (2^9 − 1) = 511 × a1, e 12 240 ÷ 511 não é inteiro (≈ 23,95).",
-    "C": "14 280 não confere: 14 280 ÷ 511 ≈ 27,95, não é inteiro; não pode ser 511 vezes um número de livros.",
-    "D": "16 800 não confere: 16 800 ÷ 511 ≈ 32,88, não é inteiro, então não é diferença entre o 10.º e o 1.º termo.",
-    "E": "19 600 não confere: 19 600 ÷ 511 ≈ 38,36, não é inteiro; e com a1 = 20 a diferença é 10 220."
+    "B": "12 240 não confere: a diferença é a1 × 2^9 − a1 = 511 × a1, um múltiplo de 511, e 12 240 fica entre 511 × 23 = 11 753 e 511 × 24 = 12 264.",
+    "C": "14 280 não confere: a diferença a1 × 2^9 − a1 = 511 × a1 é múltiplo de 511, e 14 280 fica entre 511 × 27 = 13 797 e 511 × 28 = 14 308.",
+    "D": "16 800 não confere: a diferença a1 × 2^9 − a1 = 511 × a1 é múltiplo de 511, e 16 800 fica entre 511 × 32 = 16 352 e 511 × 33 = 16 863.",
+    "E": "19 600 não confere: a diferença a1 × 2^9 − a1 = 511 × a1 é múltiplo de 511, e 19 600 fica entre 511 × 38 = 19 418 e 511 × 39 = 19 929; com a1 = 20 a diferença é 20 × 511 = 10 220."
    },
-   "armadilha": "Do 1.º ao 10.º mês há 9 multiplicações por 2, não 10: o décimo termo é a1 × 2^9.",
+   "armadilha": "Usar expoente 10 no décimo mês: 20 × 2^10 − 20 = 20 460, que não está nas alternativas e leva a marcar a mais próxima, 19 600 (alternativa E). Do 1.º ao 10.º mês são 9 dobras: 20 × 2^9 − 20 = 10 220.",
    "alerta": "",
    "essencial": {
     "pede": "A diferença entre os livros comprados no 10.º e no 1.º mês.",
@@ -395,19 +395,15 @@
   ],
   "quadro": [
    {
-    "linha": "S = a1 × (2^10 − 1)/(2 − 1)",
+    "linha": "q = 2 | n = 10 | S = 20 460",
+    "nota": "dados"
+   },
+   {
+    "linha": "a1 × (2^10 − 1)/(2 − 1) = 20 460 → 1023a1 = 20 460 → a1 = 20",
     "nota": "soma da PG"
    },
    {
-    "linha": "1023a1 = 20 460",
-    "nota": "2^10 − 1 = 1023"
-   },
-   {
-    "linha": "a1 = 20",
-    "nota": "divide por 1023"
-   },
-   {
-    "linha": "a10 = 20 × 2^9 = 10 240",
+    "linha": "a10 = 20 × 2^9 = 20 × 512 = 10 240",
     "nota": "9 dobras"
    },
    {
@@ -425,7 +421,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf9e1bbd5": {
   "n": "89",
@@ -441,7 +440,7 @@
     "texto": "Como DE é paralelo a BC, o triângulo de cima ADE é semelhante ao ABC. A seção de cima precisa ter 23% da área total. Em figuras semelhantes, a área cresce com o quadrado da razão dos lados; então a razão entre DE e BC é a raiz de 0,23, não 0,23.",
     "formulas": [
      "(DE/BC)² = área ADE / área ABC",
-     "DE = 10 · √0,23"
+     "DE = 10 × √0,23"
     ],
     "simbolos": [
      [
@@ -465,35 +464,35 @@
     {
      "faz": "Passe de área para lado",
      "conta": "(DE/10)² = 0,23 → DE/10 = √0,23",
-     "porque": "ADE e ABC são semelhantes (DE ∥ BC); a razão das áreas é o quadrado da razão dos lados.",
+     "porque": "ADE e ABC são semelhantes (DE é paralelo a BC e o ângulo A é comum). Base e altura do pequeno ficam multiplicadas pela mesma razão, então a área fica multiplicada pelo quadrado dela. O lado de ABC que corresponde a DE é a base BC = b = 10 cm.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule DE",
-     "conta": "DE = 10 · √0,23 → DE ≈ 10 · 0,48 → DE ≈ 4,8 cm",
-     "porque": "O 10 que dividia DE passa multiplicando. √0,23 fica entre 0,4 e 0,5, porque 0,16 < 0,23 < 0,25.",
+     "conta": "DE = 10 × √0,23 → DE ≈ 10 × 0,48 → DE ≈ 4,8 cm",
+     "porque": "O 10 que dividia DE passa multiplicando. √0,23 é o número que, vezes ele mesmo, dá 0,23: 0,48 × 0,48 = 0,2304, quase 0,23.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue ao intervalo",
-     "conta": "4 < 4,8 < 5 → alternativa E",
-     "porque": "As alternativas pedem só o intervalo.",
+     "conta": "4 < 4,8 < 5",
+     "porque": "As alternativas pedem só o intervalo: DE fica entre 4 cm e 5 cm, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — entre 4 cm e 5 cm",
    "checagem": "Sem raiz: DE = 4 dá (4/10)² = 16% e DE = 5 dá (5/10)² = 25%. Os 23% ficam entre os dois, então DE está entre 4 e 5 cm.",
    "erradas": {
-    "A": "Menos de 1 cm sai de elevar ao quadrado em vez de tirar a raiz: 10 · 0,23² ≈ 0,53 cm.",
+    "A": "Menos de 1 cm sai de elevar ao quadrado em vez de tirar a raiz: 10 × 0,23² ≈ 0,53 cm.",
     "B": "Entre 1 e 2 cm não confere: daria (DE/10)² entre 1% e 4% da área, longe de 23%.",
-    "C": "Entre 2 e 3 cm sai de usar a razão das áreas como razão dos lados: 10 · 0,23 = 2,3 cm.",
+    "C": "Entre 2 e 3 cm sai de usar a razão das áreas como razão dos lados: 10 × 0,23 = 2,3 cm.",
     "D": "Entre 3 e 4 cm não confere: daria a seção de cima com 9% a 16% da área, menos que 23%."
    },
-   "armadilha": "A razão de 23% é de áreas; o lado DE escala com a raiz dela, não com ela mesma.",
+   "armadilha": "Usar 0,23 direto como razão dos lados dá DE = 10 × 0,23 = 2,3 cm, alternativa C. Os 23% são razão de áreas: a razão dos lados é √0,23 ≈ 0,48.",
    "alerta": "",
    "essencial": {
     "pede": "O intervalo em que fica DE para que o triângulo de cima tenha 23% da área.",
-    "chave": "(DE/10)² = 0,23, então DE = 10 · √0,23 ≈ 4,8 cm.",
+    "chave": "(DE/10)² = 0,23, então DE = 10 × √0,23 ≈ 4,8 cm.",
     "cuidado": "Área é proporcional ao quadrado do lado: tire a raiz."
    }
   },
@@ -505,6 +504,10 @@
   ],
   "quadro": [
    {
+    "linha": "área ADE/área ABC = 23% = 0,23",
+    "nota": "fração da área de cima"
+   },
+   {
     "linha": "(DE/10)² = 0,23",
     "nota": "razão das áreas = quadrado da razão dos lados"
    },
@@ -513,12 +516,20 @@
     "nota": "tira a raiz"
    },
    {
-    "linha": "DE = 10 · √0,23 ≈ 4,8",
+    "linha": "DE = 10 × √0,23",
     "nota": "o 10 passa multiplicando"
    },
    {
+    "linha": "DE ≈ 10 × 0,48",
+    "nota": "0,48 × 0,48 ≈ 0,23"
+   },
+   {
+    "linha": "DE ≈ 4,8 cm",
+    "nota": "multiplica"
+   },
+   {
     "linha": "4 < 4,8 < 5",
-    "nota": "intervalo da alternativa E"
+    "nota": "intervalo"
    }
   ],
   "visual": null,
@@ -531,7 +542,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0061"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P07c8503f": {
   "n": "64",
@@ -547,7 +561,7 @@
     "texto": "O ano tem 4 trimestres, t = 1, 2, 3 e 4. Com o ângulo π/2 · (t − 1), os quatro trimestres percorrem 0, π/2, π e 3π/2: uma volta inteira. Numa volta assim, os cossenos somam zero e os senos também, então só sobram as partes fixas.",
     "formulas": [
      "total = soma de V1(t) + V2(t) para t = 1, 2, 3, 4",
-     "cos: 1, 0, −1, 0 ; sen: 0, 1, 0, −1"
+     "cos: 1, 0, −1, 0 | sen: 0, 1, 0, −1"
     ],
     "simbolos": [
      [
@@ -564,42 +578,41 @@
    "passos": [
     {
      "faz": "Liste os ângulos do ano",
-     "conta": "t = 1, 2, 3, 4 → π/2 · (t − 1) = 0, π/2, π, 3π/2",
-     "porque": "Os quatro trimestres dão uma volta completa no ciclo.",
+     "conta": "π/2 × (1 − 1) = 0 | π/2 × (2 − 1) = π/2 | π/2 × (3 − 1) = π | π/2 × (4 − 1) = 3π/2",
+     "porque": "O ângulo de cada trimestre sai de trocar t por 1, 2, 3 e 4 em π/2 × (t − 1). Os quatro dão uma volta completa no ciclo.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as partes que oscilam",
-     "conta": "cos: 1 + 0 − 1 + 0 = 0 | sen: 0 + 1 + 0 − 1 = 0",
-     "porque": "Numa volta completa, o que sobe compensa o que desce.",
+     "conta": "cos 0 + cos(π/2) + cos π + cos(3π/2) = 1 + 0 − 1 + 0 = 0 | sen 0 + sen(π/2) + sen π + sen(3π/2) = 0 + 1 + 0 − 1 = 0",
+     "porque": "O total do ano é a soma de V1(t) + V2(t) de t = 1 a 4. No ciclo (raio 1), o cosseno é a coordenada horizontal do ponto e o seno, a vertical; em 0, π/2, π e 3π/2 o ponto está à direita, no topo, à esquerda e embaixo. As partes 200 × cos e 200 × sen somam 200 × 0 = 0.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as partes fixas",
-     "conta": "4 · (500 + 600) → 4 · 1 100 = 4 400",
-     "porque": "Cada trimestre contribui com 500 mil didáticos e 600 mil não didáticos na parte fixa.",
+     "conta": "4 × (500 + 600) → 4 × 1 100 = 4 400",
+     "porque": "Sobram as partes fixas, os números que não multiplicam cos nem sen: 500 mil didáticos e 600 mil não didáticos em cada um dos 4 trimestres.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "total no ano = 4 400 mil → alternativa E",
-     "porque": "A pergunta é o total do ano inteiro, em milhares.",
+     "porque": "O total do ano é 4 400 mil livros: alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 4 400 milhares de livros",
-   "checagem": "Somando trimestre a trimestre: t = 1: 700 + 600 = 1 300; t = 2: 500 + 800 = 1 300; t = 3: 300 + 600 = 900; t = 4: 500 + 400 = 900. Total: 1 300 + 1 300 + 900 + 900 = 4 400.",
+   "checagem": "Somando trimestre a trimestre: t = 1: 700 + 600 = 1 300 | t = 2: 500 + 800 = 1 300 | t = 3: 300 + 600 = 900 | t = 4: 500 + 400 = 900. Total: 1 300 + 1 300 + 900 + 900 = 4 400.",
    "erradas": {
     "A": "1 100 sai de somar só as partes fixas de um trimestre, 500 + 600, sem multiplicar pelos 4 trimestres do ano.",
     "B": "1 300 sai de calcular só o primeiro trimestre: V1(1) + V2(1) = 700 + 600 = 1 300.",
-    "C": "2 300 não confere: o menor trimestre vende 900 mil, então o ano tem pelo menos 4 · 900 = 3 600 mil.",
-    "D": "3 100 não confere: é menos que 3 600, o mínimo possível para quatro trimestres de pelo menos 900 mil cada."
+    "C": "2 300 não confere: as partes que oscilam somam zero no ano, e as partes fixas dão 4 × (500 + 600) = 4 400.",
+    "D": "3 100 não confere: as partes que oscilam somam zero no ano, e as partes fixas dão 4 × (500 + 600) = 4 400."
    },
-   "armadilha": "Calcular um trimestre só, quando a pergunta é o ano inteiro, que tem quatro trimestres.",
+   "armadilha": "Calcular só o primeiro trimestre, 700 + 600 = 1 300, e marcar a alternativa B: a pergunta é o ano inteiro, que tem quatro trimestres.",
    "alerta": "",
    "essencial": {
     "pede": "O total de livros vendidos no ano, em milhares.",
-    "chave": "Em t = 1 a 4 os ângulos dão uma volta: senos e cossenos somam zero, e o total é 4 · 1 100 = 4 400.",
+    "chave": "Em t = 1 a 4 os ângulos dão uma volta: senos e cossenos somam zero, e o total é 4 × 1 100 = 4 400.",
     "cuidado": "Some os quatro trimestres, não só um."
    }
   },
@@ -611,15 +624,19 @@
   ],
   "quadro": [
    {
-    "linha": "π/2 · (t − 1) = 0, π/2, π, 3π/2",
+    "linha": "π/2 × (4 − 1) = 3π/2",
     "nota": "uma volta em 4 trimestres"
    },
    {
-    "linha": "cos: 1 + 0 − 1 + 0 = 0 ; sen: 0 + 1 + 0 − 1 = 0",
-    "nota": "as oscilações se anulam"
+    "linha": "cos 0 + cos(π/2) + cos π + cos(3π/2) = 1 + 0 − 1 + 0 = 0",
+    "nota": "cossenos se anulam"
    },
    {
-    "linha": "4 · (500 + 600) = 4 · 1 100 = 4 400",
+    "linha": "sen 0 + sen(π/2) + sen π + sen(3π/2) = 0 + 1 + 0 − 1 = 0",
+    "nota": "senos se anulam"
+   },
+   {
+    "linha": "4 × 1 100 = 4 400",
     "nota": "sobram as partes fixas"
    }
   ],
@@ -633,7 +650,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbca928e0": {
   "n": "94",
@@ -648,8 +668,8 @@
    "antes": {
     "texto": "O reservatório é um cilindro com um cone embaixo, de mesmo raio. Some os dois volumes. Como a altura do cone é h/2, tudo fica em função de r e h, e a soma vira um múltiplo de π r² h.",
     "formulas": [
-     "V cilindro = π · r² · h",
-     "V cone = (π · r² · altura do cone)/3",
+     "V cilindro = π × r² × h",
+     "V cone = (π × r² × altura do cone)/3",
      "altura do cone = h/2"
     ],
     "simbolos": [
@@ -671,76 +691,66 @@
    "passos": [
     {
      "faz": "Escreva o volume do cone com h/2",
-     "conta": "V cone = (π r² · h/2)/3 → V cone = (π r² h)/6",
-     "porque": "A altura do cone é metade da do cilindro; o 1/3 da fórmula vezes 1/2 dá 1/6.",
+     "conta": "V cone = (π r² × h/2)/3 → V cone = (π r² h)/6",
+     "porque": "Cone: V = (π × r² × altura)/3, e a altura do cone é metade da do cilindro, h/2. O 1/3 da fórmula vezes o 1/2 da altura dá 1/6.",
      "tipo": "calcular"
     },
     {
      "faz": "Some cilindro e cone",
      "conta": "π r² h + (π r² h)/6 → (7π r² h)/6",
-     "porque": "Com π r² h em evidência: 1 + 1/6 = 7/6.",
+     "porque": "Cilindro: V = π r² h (área da base × altura). Com π r² h em evidência: 1 + 1/6 = 7/6.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale à capacidade com π = 3,1",
-     "conta": "(7 · 3,1 · r² h)/6 = 217 → 21,7 r² h = 1 302",
-     "porque": "Multiplique os dois lados por 6: 217 · 6 = 1 302, e 7 · 3,1 = 21,7.",
+     "conta": "(7 × 3,1 × r² h)/6 = 217 → 21,7 r² h = 1 302",
+     "porque": "O enunciado manda usar π = 3,1. Multiplique os dois lados por 6: 217 × 6 = 1 302, e 7 × 3,1 = 21,7.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole r² h e depois h",
-     "conta": "r² h = 1302/21,7 → r² h = 60 → h = 60/r²",
-     "porque": "1 302 ÷ 21,7 = 60; o r² que multiplica h passa dividindo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "h = 60/r² → alternativa A",
-     "porque": "É a relação da alternativa A.",
+     "conta": "r² h = 1 302/21,7 → r² h = 60 → h = 60/r²",
+     "porque": "1 302/21,7 = 60. O r² que multiplica h passa para o outro lado dividindo. É a relação da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — h = 60/r²",
-   "checagem": "Teste r = 2 m: h = 60/4 = 15 m e o cone tem 7,5 m. Cilindro: 3,1 · 4 · 15 = 186; cone: 3,1 · 4 · 7,5 ÷ 3 = 31; total 217 m³. Fecha.",
+   "checagem": "Teste r = 2 m: h = 60/4 = 15 m e o cone tem 7,5 m. Cilindro: 3,1 × 4 × 15 = 186 m³. Cone: (3,1 × 4 × 7,5)/3 = 31 m³. Total: 186 + 31 = 217 m³.",
    "erradas": {
-    "B": "h = 120/r² não confere: com r = 1 dá h = 120, e o volume seria (7 · 3,1 · 120)/6 = 434 m³, o dobro de 217.",
-    "C": "h = r²/60 não confere: é a relação invertida; com r = 1 dá h = 1/60 m e um volume de cerca de 0,06 m³, longe de 217.",
+    "B": "h = 120/r² não confere: com r = 1 dá h = 120 m e um volume de (7 × 3,1 × 120)/6 = 434 m³, o dobro de 217.",
+    "C": "h = r²/60 sai de inverter a fração ao isolar h em r² h = 60: o r² multiplica h, então passa dividindo o 60, e h = 60/r². Com r = 1, r²/60 daria um volume de cerca de 0,06 m³, longe de 217.",
     "D": "h = r²/120 não confere: também invertida; com r = 1 o volume seria cerca de 0,03 m³, e não 217.",
     "E": "h = r/2 não confere: não usa a capacidade de 217 m³; com r = 2 dá h = 1 e um volume de cerca de 14,5 m³."
    },
-   "armadilha": "O cone tem a metade da altura do cilindro e ainda o 1/3 da fórmula: o volume dele é π r² h ÷ 6, não π r² h ÷ 3 nem ÷ 2.",
+   "armadilha": "Ao isolar h em r² h = 60, o r² que multiplica h passa dividindo o 60: h = 60/r². Inverter a fração dá h = r²/60, da alternativa C.",
    "alerta": "",
    "essencial": {
     "pede": "A relação entre h e r para o reservatório cilindro + cone ter 217 m³.",
-    "chave": "V = π r² h + π r² h ÷ 6 = 7π r² h ÷ 6 = 217 ⇒ r² h = 60 com π = 3,1.",
+    "chave": "V = π r² h + (π r² h)/6 = (7π r² h)/6 = 217, e com π = 3,1 sai r² h = 60.",
     "cuidado": "No cone, aplique o 1/3 da fórmula e a altura h/2 juntos."
    }
   },
   "caminhos": [
    {
     "nome": "teste das alternativas",
-    "ideia": "Escolha r = 1 em cada alternativa e veja qual dá (7 · 3,1 · h)/6 = 217: só h = 60 serve."
+    "ideia": "Escolha r = 1 em cada alternativa e veja qual dá (7 × 3,1 × h)/6 = 217: só h = 60 serve."
    }
   ],
   "quadro": [
    {
-    "linha": "V cone = (π r² · h/2)/3 = (π r² h)/6",
+    "linha": "V cone = (π r² h)/6",
     "nota": "altura do cone é h/2"
    },
    {
-    "linha": "π r² h + (π r² h)/6 = (7π r² h)/6",
+    "linha": "π r² h + (π r² h)/6 → (7π r² h)/6",
     "nota": "soma em evidência"
    },
    {
-    "linha": "(7 · 3,1 · r² h)/6 = 217",
-    "nota": "π = 3,1"
+    "linha": "(7 × 3,1 × r² h)/6 = 217 → 21,7 r² h = 1 302",
+    "nota": "π = 3,1 e multiplica por 6"
    },
    {
-    "linha": "21,7 r² h = 1 302",
-    "nota": "multiplica por 6"
-   },
-   {
-    "linha": "r² h = 1302/21,7 = 60",
+    "linha": "r² h = 60",
     "nota": "divide por 21,7"
    },
    {
@@ -758,7 +768,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9360cbd3": {
   "n": "77",
@@ -801,26 +814,26 @@
     },
     {
      "faz": "Teste a 1ª afirmativa: Matemática de nível superior",
-     "conta": "5 × 2 × 100 → 1000 ≠ 1200 → F",
-     "porque": "5 letras de Matemática, 2 letras de nível superior e 100 trincas. O máximo é 1000, não 1200.",
+     "conta": "5 × 2 × 100 = 1000",
+     "porque": "5 letras de Matemática, 2 letras de nível superior e 100 trincas. O máximo é 1000, não 1200: falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a 2ª afirmativa: Matemática no total",
-     "conta": "5 × (4 + 2) × 100 → 5 × 6 × 100 → 3000 ≠ 1800 → F",
-     "porque": "Matemática vale com qualquer nível: 6 letras na 2ª posição. O máximo é 3000, não 1800.",
+     "conta": "5 × (4 + 2) × 100 → 5 × 6 × 100 = 3000",
+     "porque": "Matemática vale com qualquer nível: 4 + 2 = 6 letras na 2ª posição. O máximo é 3000, não 1800: falsa.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste a 3ª afirmativa: básico menos superior",
-     "conta": "básico: 8 × 4 × 100 = 3200 | superior: 8 × 2 × 100 = 1600 | 3200 − 1600 → 1600 → V",
-     "porque": "Aqui entram os dois temas: 5 + 3 = 8 letras na 1ª posição. A diferença é 1600, como a afirmativa diz.",
+     "conta": "básico: 8 × 4 × 100 = 3200 | superior: 8 × 2 × 100 = 1600\n3200 − 1600 = 1600",
+     "porque": "Aqui entram os dois temas: 5 + 3 = 8 letras na 1ª posição. A diferença é 1600, como a afirmativa diz: verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Monte a sequência",
-     "conta": "F – F – V → alternativa E",
-     "porque": "As duas primeiras afirmativas não batem com as contas e a terceira bate.",
+     "conta": "F – F – V",
+     "porque": "As duas primeiras afirmativas não batem com as contas e a terceira bate: alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -832,7 +845,7 @@
     "C": "F – V – F não confere: a 2ª afirmativa é falsa (Matemática chega a 3000 códigos; 1800 é o total de Física, 3 × 6 × 100) e a 3ª é verdadeira (3200 − 1600 = 1600).",
     "D": "F – V – V erra só a 2ª afirmativa: 1800 é o total de livros de Física (3 × 6 × 100), não de Matemática, que chega a 5 × 6 × 100 = 3000."
    },
-   "armadilha": "A trinca numérica não é 6 × 5 × 4: o zero não pode abrir a parte numérica, então são 5 × 5 × 4 = 100.",
+   "armadilha": "Aceitar o zero na primeira casa numérica dá 6 × 5 × 4 = 120 trincas e torna a 1ª afirmativa verdadeira (5 × 2 × 120 = 1200): leva à alternativa B. O zero não pode abrir a parte numérica: 5 × 5 × 4 = 100.",
    "alerta": "",
    "essencial": {
     "pede": "Conferir três limites de códigos (Matemática superior, Matemática total, básico menos superior).",
@@ -848,20 +861,20 @@
   ],
   "quadro": [
    {
-    "linha": "trincas: 5 × 5 × 4 = 100",
-    "nota": "sem zero na frente, sem repetir"
+    "linha": "5 × 5 × 4 = 100",
+    "nota": "trincas: sem zero na frente, sem repetir"
    },
    {
-    "linha": "Mat. superior: 5 × 2 × 100 = 1000",
-    "nota": "1ª afirmativa: F"
+    "linha": "5 × 2 × 100 = 1000",
+    "nota": "Mat. superior: 1ª afirmativa F"
    },
    {
-    "linha": "Mat. total: 5 × 6 × 100 = 3000",
-    "nota": "2ª afirmativa: F"
+    "linha": "5 × 6 × 100 = 3000",
+    "nota": "Mat. total: 2ª afirmativa F"
    },
    {
-    "linha": "básico − superior: 3200 − 1600 = 1600",
-    "nota": "3ª afirmativa: V"
+    "linha": "3200 − 1600 = 1600",
+    "nota": "básico − superior: 3ª afirmativa V"
    }
   ],
   "visual": null,
@@ -874,7 +887,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0066"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3d72f6d2": {
   "n": "5",
@@ -889,7 +905,7 @@
    "antes": {
     "texto": "As três afirmativas pedem uma conta simples com os números sobre as colunas: uma média de cinco anos, uma comparação com a metade e uma comparação entre períodos. Na terceira, compare a visitação da pandemia (2020 e 2021) com a média de 2023 e 2024.",
     "formulas": [
-     "média = soma ÷ número de anos"
+     "média = soma/número de anos"
     ],
     "simbolos": [
      [
@@ -908,36 +924,35 @@
     },
     {
      "faz": "Compare 2020 com a metade de 2019",
-     "conta": "9,78/2 = 4,89 → 4,58 < 4,89",
+     "conta": "9,78/2 = 4,89 | 4,58 < 4,89",
      "porque": "2020 teve 4,58 milhões, menos que a metade dos 9,78 milhões de 2019: a 2ª é V.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare a pandemia com 2023 e 2024",
-     "conta": "(11,84 + 12,53)/2 = 12,185 | 2020: 4,58 e 2021: 7,00 → ambos menores",
+     "conta": "(11,84 + 12,53)/2 → 24,37/2 = 12,185 | 4,58 < 12,185 | 7,00 < 12,185",
      "porque": "Mesmo somando os dois anos da pandemia, 4,58 + 7,00 = 11,58, ainda fica abaixo de 12,185: a 3ª é F.",
      "tipo": "comparar"
     },
     {
      "faz": "Monte a sequência",
-     "conta": "V – V – F → alternativa B",
-     "porque": "A ordem das afirmativas é a do enunciado.",
+     "porque": "1ª V, 2ª V e 3ª F: a sequência V – V – F é a da alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — V – V – F",
    "checagem": "Pela 1ª afirmativa sem dividir: média abaixo de 9 equivale a soma abaixo de 5 × 9 = 45; a soma é 41,37. Na 2ª, o dobro de 2020 é 9,16, menor que 9,78. Confirma V e V.",
    "erradas": {
-    "A": "A erra a 2ª e a 3ª: 4,58 é menor que a metade de 9,78 (4,89), e a pandemia (4,58 e 7,00) fica abaixo da média de 2023 e 2024 (12,185).",
-    "C": "C marca a 3ª como V, mas 2020 (4,58) e 2021 (7,00) ficam abaixo de 12,185, a média de 2023 e 2024.",
-    "D": "D marca a 1ª como F, mas a média de 2015 a 2019 é 41,37/5 = 8,274, abaixo de 9.",
-    "E": "E erra as três: a média é 8,274 (< 9, V), 4,58 < 4,89 (V) e a pandemia fica abaixo de 12,185 (F)."
+    "A": "Marca a 2ª como F e a 3ª como V, e as duas estão erradas: 4,58 é menor que a metade de 9,78 (4,89), e a pandemia (4,58 e 7,00) fica abaixo da média de 2023 e 2024 (12,185).",
+    "C": "Marca a 3ª como V, mas 2020 (4,58) e 2021 (7,00) ficam abaixo de 12,185, a média de 2023 e 2024; mesmo somados, 4,58 + 7,00 = 11,58 ainda não chegam lá.",
+    "D": "Sai de dividir a soma por 4 (2019 − 2015) em vez de 5: 41,37/4 ≈ 10,34, acima de 9, faz a 1ª parecer F. De 2015 a 2019 são 5 anos: 41,37/5 = 8,274, abaixo de 9.",
+    "E": "Erra as três: a média é 8,274 (menor que 9, V), 4,58 < 4,89 (V) e a pandemia fica abaixo de 12,185 (F)."
    },
-   "armadilha": "Na 2ª afirmativa, 4,58 e 4,89 estão perto: sem dividir 9,78 por 2 com cuidado, dá para errar o V.",
+   "armadilha": "Contar 2019 − 2015 = 4 anos e dividir a soma por 4 dá 41,37/4 ≈ 10,34, acima de 9, e leva à alternativa D (F – V – F); de 2015 a 2019 são 5 anos, e a média é 8,274.",
    "alerta": "",
    "essencial": {
     "pede": "A sequência de V e F para as três afirmativas sobre o gráfico.",
-    "chave": "Média 2015–2019 = 8,274; 4,58 < 9,78/2 = 4,89; pandemia abaixo da média 12,185.",
+    "chave": "A média de 2015 a 2019 é 8,274 (abaixo de 9), 4,58 é menor que 9,78/2 = 4,89 e a pandemia fica abaixo da média 12,185.",
     "cuidado": "Use os números escritos e faça a divisão; os valores de 2020 e da metade de 2019 são próximos."
    }
   },
@@ -949,23 +964,19 @@
   ],
   "quadro": [
    {
-    "linha": "7,15 + 7,03 + 8,66 + 8,75 + 9,78 = 41,37",
-    "nota": "soma de 2015 a 2019"
-   },
-   {
     "linha": "41,37/5 = 8,274 < 9",
     "nota": "1ª afirmativa: V"
    },
    {
-    "linha": "9,78/2 = 4,89 > 4,58",
+    "linha": "4,58 < 4,89",
     "nota": "2ª afirmativa: V"
    },
    {
-    "linha": "(11,84 + 12,53)/2 = 24,37/2 = 12,185",
+    "linha": "24,37/2 = 12,185",
     "nota": "média de 2023 e 2024"
    },
    {
-    "linha": "4,58 e 7,00 < 12,185",
+    "linha": "7,00 < 12,185",
     "nota": "3ª afirmativa: F"
    }
   ],
@@ -979,7 +990,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pf745b011": {
   "n": "70",
@@ -1011,38 +1025,38 @@
    "passos": [
     {
      "faz": "Leia os três maiores fatores",
-     "conta": "Preço: 68,1 → 59,7 | Disponibilidade: 49,3 → 37,7 | Variedade: 33,9 → 31,7",
-     "porque": "Esses são os três maiores motivos nos dois anos, e os três caíram de 2023 para 2024: a I é verdadeira.",
+     "conta": "59,7 < 68,1 | 37,7 < 49,3 | 31,7 < 33,9",
+     "porque": "Barra clara = 2023, escura = 2024. Preço (68,1% para 59,7%), disponibilidade (49,3% para 37,7%) e variedade de títulos (33,9% para 31,7%) são os três maiores motivos, e os três caíram (\"regrediram numericamente\"): a I é verdadeira.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o aumento dos que subiram",
-     "conta": "Serviço/Atendimento: 18,7 − 8,9 = 9,8 | Vale-presente: 15,2 − 11,6 = 3,6 | Pré-venda: 8,3 − 5,9 = 2,4 | e-reader: 1,2 − 0,4 = 0,8",
-     "porque": "O maior aumento, 9,8 pontos, é o de serviço/atendimento, que é o relacionamento com o cliente: a III é verdadeira.",
+     "conta": "18,7 − 8,9 = 9,8 | 15,2 − 11,6 = 3,6 | 8,3 − 5,9 = 2,4 | 1,2 − 0,4 = 0,8",
+     "porque": "Diferença 2024 − 2023, em pontos percentuais, de cada motivo que subiu: serviço e atendimento 9,8; vale-presente 3,6; pré-venda 2,4; e-reader 0,8 (praticidade só aparece em 2024, com 2,2%). O maior aumento é o de serviço e atendimento, que é o relacionamento com o cliente: a III é verdadeira.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste II e IV no gráfico",
-     "conta": "II: \"pré-pagamento\" não aparece; pré-venda = 5,9% em 2023 | IV: disponibilidade cai 49,3 → 37,7; pré-venda = 8,3% em 2024",
-     "porque": "O gráfico mostra motivos de escolha do local, e não há categoria de pré-pagamento; e um motivo citado por 8,3% e outro que caiu não podem ser chamados de determinantes de 2024.",
+     "conta": "",
+     "porque": "A II fala em pré-pagamento, categoria que o gráfico não tem (a mais parecida, pré-venda, teve só 5,9% em 2023), e o gráfico trata da escolha do local, não do que impulsionou a venda: falsa. Na IV, a disponibilidade caiu de 49,3% para 37,7% e a pré-venda foi citada por só 8,3% em 2024, menos de 1 em cada 10 compradores: o gráfico não mostra que elas decidiram a compra, falsa.",
      "tipo": "eliminar"
     },
     {
      "faz": "Junte as verdadeiras",
-     "conta": "I e III → alternativa B",
-     "porque": "Só a combinação \"apenas I e III\" contém as duas verdadeiras e nenhuma das falsas.",
+     "conta": "",
+     "porque": "Só a I e a III são verdadeiras: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — apenas I e III",
-   "checagem": "Por eliminação com a I: ela é claramente verdadeira (três quedas), então sobram A (I e II) e B (I e III). A II fala em pré-pagamento, que o gráfico não traz; a III se confirma pela maior diferença, 9,8 pontos. Fica B.",
+   "checagem": "Por eliminação com a I: ela é claramente verdadeira (três quedas), então sobram as alternativas A (I e II) e B (I e III). A II fala em pré-pagamento, que o gráfico não traz, e a III se confirma pela maior diferença, 9,8 pontos. Fica a alternativa B.",
    "erradas": {
-    "A": "A inclui a II, mas o gráfico não tem \"pré-pagamento\": a categoria é pré-venda, citada por só 5,9% em 2023, e ele trata da escolha do local, não do que impulsionou a venda.",
-    "C": "C inclui a II, que o gráfico não sustenta, e deixa de fora a I, verdadeira: preço, disponibilidade e variedade caíram de 2023 para 2024.",
-    "D": "D junta II e IV, as duas falsas: não há pré-pagamento no gráfico, e disponibilidade caiu (49,3 → 37,7) enquanto pré-venda ficou em 8,3%.",
-    "E": "E inclui a IV, mas a disponibilidade regrediu de 49,3% para 37,7% e a pré-venda foi citada por só 8,3% em 2024."
+    "A": "Quem marca I e II lê a pré-venda do gráfico como \"pré-pagamento\": são coisas diferentes, e a pré-venda teve só 5,9% em 2023, num gráfico sobre a escolha do local, não sobre o que impulsionou a venda. A II é falsa, e a III, verdadeira, fica de fora.",
+    "C": "Quem marca II e III aceita o pré-pagamento, que o gráfico não traz, e deixa de fora a I, que é verdadeira: preço (68,1% para 59,7%), disponibilidade (49,3% para 37,7%) e variedade (33,9% para 31,7%) caíram de 2023 para 2024.",
+    "D": "Quem marca II e IV junta duas falsas: não há pré-pagamento no gráfico, e em 2024 a disponibilidade caiu (de 49,3% para 37,7%) e a pré-venda ficou em 8,3%; nenhuma das duas foi determinante.",
+    "E": "Quem marca III e IV acerta a III, mas a IV é falsa: a disponibilidade caiu de 49,3% para 37,7% e a pré-venda foi citada por só 8,3% em 2024."
    },
-   "armadilha": "Trocar o nome da categoria: \"pré-venda\" no gráfico não é \"pré-pagamento\", e \"serviço/atendimento\" é o mesmo que relacionamento com o cliente.",
+   "armadilha": "Ler a pré-venda do gráfico como \"pré-pagamento\" faz a II parecer certa e leva à alternativa A; pré-venda é outra coisa, e a afirmativa verdadeira que fica de fora é a III (serviço e atendimento, o relacionamento com o cliente, teve o maior aumento).",
    "alerta": "A III compara diferenças em pontos percentuais: serviço/atendimento subiu 9,8 pontos (8,9% → 18,7%), o maior aumento. Praticidade aparece só em 2024 (2,2%), sem valor de 2023 no gráfico, e por isso não entra na comparação. É essa leitura que torna a III verdadeira no gabarito oficial.",
    "essencial": {
     "pede": "Quais afirmativas o gráfico de 2023 e 2024 confirma.",
@@ -1053,21 +1067,17 @@
   "caminhos": [
    {
     "nome": "eliminação pela I",
-    "ideia": "A I é verdadeira pelas três quedas; das alternativas com I (A e B), a II cai por não haver pré-pagamento no gráfico, e fica B."
+    "ideia": "A I é verdadeira pelas três quedas. Das alternativas com a I (A e B), a II cai por não haver pré-pagamento no gráfico, e fica a alternativa B."
    }
   ],
   "quadro": [
    {
-    "linha": "59,7 − 68,1 = −8,4 | 37,7 − 49,3 = −11,6 | 31,7 − 33,9 = −2,2",
+    "linha": "31,7 < 33,9",
     "nota": "os três maiores caíram: I verdadeira"
    },
    {
     "linha": "18,7 − 8,9 = 9,8",
-    "nota": "serviço/atendimento: maior aumento"
-   },
-   {
-    "linha": "15,2 − 11,6 = 3,6 | 8,3 − 5,9 = 2,4",
-    "nota": "vale-presente e pré-venda sobem menos: III verdadeira"
+    "nota": "serviço e atendimento, maior aumento: III verdadeira"
    }
   ],
   "visual": null,
@@ -1080,7 +1090,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1c82c206": {
   "n": "105",
@@ -1247,26 +1260,25 @@
     },
     {
      "faz": "Leia os pesos",
-     "conta": "(1·P1 + 1·P2 + 2·P3)/(1 + 1 + 2) → pesos 1, 1 e 2",
+     "conta": "(1 × P1 + 1 × P2 + 2 × P3)/(1 + 1 + 2)",
      "porque": "Numa média ponderada o denominador é a soma dos pesos; aqui 1 + 1 + 2 = 4, exatamente o denominador obtido.",
      "tipo": "localizar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "pesos 1, 1 e 2 → alternativa C",
-     "porque": "É a única alternativa com esses pesos para P1, P2 e P3.",
+     "porque": "Pesos 1, 1 e 2 para P1, P2 e P3: é a única alternativa com esses pesos. Alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — média ponderada de P1, P2 e P3 com pesos 1, 1 e 2",
-   "checagem": "Teste com P1 = 0, P2 = 0 e P3 = 10: PA = 0, SA = 10 e MP = 5. Pela fórmula, (0 + 0 + 2·10)/4 = 5. A média simples daria 10/3 ≈ 3,33, então não é ela. Fecha.",
+   "checagem": "Teste com P1 = 0, P2 = 0 e P3 = 10: PA = 0, SA = 10 e MP = 5. Pela fórmula, (0 + 0 + 2 × 10)/4 = 5. A média simples daria 10/3 ≈ 3,33, então não é ela. Fecha.",
    "erradas": {
-    "A": "A não confere: com P1 = P2 = 0 e P3 = 10, a MP vale 5, mas a média simples das três provas dá 10/3 ≈ 3,33. P3 pesa o dobro.",
-    "B": "B não confere: com pesos 1/3, 1/3 e 1 a média seria (P1/3 + P2/3 + P3)/(5/3) = (P1 + P2 + 3P3)/5; com 0, 0 e 10 daria 6, não 5.",
-    "D": "D inverte os pesos: P3 tem peso 2, maior que o peso 1 de P1 e de P2.",
-    "E": "E não confere: soma ÷ 4 = (P1 + P2 + P3)/4; com 0, 0 e 10 daria 2,5, e a MP vale 5. Falta contar P3 duas vezes."
+    "A": "Sai de achar que média de médias é a média simples das três notas, (P1 + P2 + P3)/3. Com P1 = P2 = 0 e P3 = 10, essa conta dá 10/3 ≈ 3,33, mas a MP vale (0 + 10)/2 = 5: P3 pesa o dobro de P1 e de P2.",
+    "B": "Com pesos 1/3, 1/3 e 1, a média seria (P1/3 + P2/3 + P3)/(5/3) = (P1 + P2 + 3P3)/5: com P1 = P2 = 0 e P3 = 10 daria 30/5 = 6, e a MP vale 5.",
+    "D": "Os pesos estão invertidos: em MP = (P1 + P2 + 2P3)/4, P3 tem peso 2, maior que o peso 1 de P1 e de P2.",
+    "E": "Sai de acertar o denominador 4 e esquecer de dobrar P3: (P1 + P2 + P3)/4 com P1 = P2 = 0 e P3 = 10 dá 10/4 = 2,5, e a MP vale 5."
    },
-   "armadilha": "Achar que média de médias é a média simples de tudo: a P3 sozinha vale tanto quanto P1 e P2 juntas.",
+   "armadilha": "Achar que média de médias é a média simples das três notas, alternativa A: a P3 sozinha vale tanto quanto P1 e P2 juntas, por isso tem peso 2.",
    "alerta": "",
    "essencial": {
     "pede": "A que média das provas P1, P2 e P3 a MP equivale.",
@@ -1282,24 +1294,16 @@
   ],
   "quadro": [
    {
-    "linha": "MP = (PA + SA)/2",
-    "nota": "definição da MP"
-   },
-   {
     "linha": "MP = ((P1 + P2)/2 + P3)/2",
     "nota": "substitui PA e SA"
    },
    {
-    "linha": "MP = ((P1 + P2 + 2P3)/2)/2",
-    "nota": "P3 vira 2P3/2"
-   },
-   {
     "linha": "MP = (P1 + P2 + 2P3)/4",
-    "nota": "os dois /2 viram /4"
+    "nota": "P3 vira 2P3/2 e os dois /2 viram /4"
    },
    {
-    "linha": "pesos 1, 1, 2 ; 1 + 1 + 2 = 4",
-    "nota": "leitura dos pesos"
+    "linha": "(1 × P1 + 1 × P2 + 2 × P3)/(1 + 1 + 2)",
+    "nota": "pesos 1, 1 e 2"
    }
   ],
   "visual": null,
@@ -1312,7 +1316,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0071"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P83c42669": {
   "n": "11",
@@ -1486,44 +1493,43 @@
    "passos": [
     {
      "faz": "Iguale a 25% de q0",
-     "conta": "q0 · (1/2)^(T²/(98 · 10⁴)) = 0,25 · q0 → (1/2)^(T²/(98 · 10⁴)) = 1/4 = (1/2)²",
-     "porque": "O q0 cancela e 0,25 = 1/4 = (1/2)²: as duas potências ficam com a mesma base.",
+     "conta": "q0 × (1/2)^(T²/(98 × 10⁴)) = 0,25 × q0 → (1/2)^(T²/(98 × 10⁴)) = 1/4 = (1/2)²",
+     "porque": "Na idade T (o t da fórmula), Q vale 25% de q0. Dividindo os dois lados por q0, ele some; e 0,25 = 1/4 = (1/2)², porque 2² = 4: as duas potências ficam com a mesma base 1/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale os expoentes",
-     "conta": "T²/(98 · 10⁴) = 2 → T² = 2 · 98 · 10⁴ = 196 · 10⁴",
-     "porque": "Mesma base 1/2, expoentes iguais. O 98 · 10⁴ que divide passa multiplicando.",
+     "conta": "T²/(98 × 10⁴) = 2 → T² = 2 × 98 × 10⁴ = 196 × 10⁴",
+     "porque": "Com a mesma base 1/2 dos dois lados, as potências só são iguais se os expoentes forem iguais. O 98 × 10⁴ que divide passa multiplicando.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz",
-     "conta": "T² = 196 · 10⁴ → T = √196 · √10⁴ = 14 · 100 = 1 400",
+     "conta": "T = √(196 × 10⁴) → T = √196 × √10⁴ = 14 × 100 = 1 400",
      "porque": "O tempo é t ≥ 0, então só a raiz positiva vale. 196 = 14² e 10⁴ = 100².",
      "tipo": "calcular"
     },
     {
      "faz": "Julgue cada afirmativa",
      "conta": "I: racional e < 2 000 (V) | II: inteiro e > 1 000 (V) | III: inteiro e < 1 500 (V) | IV: diz que não é inteiro (F)",
-     "porque": "T = 1 400 é inteiro, portanto também racional, e fica entre 1 000 e 1 500. Só IV erra, porque nega que T seja inteiro.",
+     "porque": "T = 1 400 é inteiro e também racional (racional é o número que se escreve como fração de inteiros: 1 400 = 1 400/1); e fica entre 1 000 e 1 500. Só IV erra, porque nega que T seja inteiro.",
      "tipo": "comparar"
     },
     {
      "faz": "Volte ao comando",
-     "conta": "I, II e III corretas → alternativa D",
-     "porque": "A pergunta pede quais afirmativas estão corretas.",
+     "porque": "A pergunta pede quais afirmativas estão corretas: I, II e III, a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — apenas I, II e III",
    "checagem": "Substitua T = 1 400 no modelo: 1 400² = 1 960 000 e 1 960 000/980 000 = 2, então Q = q0 · (1/2)² = q0/4, os 25% medidos.",
    "erradas": {
-    "A": "Apenas III não confere: com T = 1 400, I também é verdadeira (1 400 = 1 400/1 é racional e menor que 2 000) e II também (inteiro maior que 1 000).",
-    "B": "I e IV não confere: IV diz que T não é inteiro, mas T² = 1 960 000 tem raiz exata 1 400. B ainda deixa de fora II e III, que são verdadeiras.",
-    "C": "II e IV não confere: as duas se contradizem, pois II diz que T é inteiro e IV diz que não é. Com T = 1 400, IV é falsa.",
-    "E": "Todas não confere: IV é falsa, porque T = 1 400 é inteiro."
+    "A": "Apenas III sai de ver que T = 1 400 é inteiro e menor que 1 500 e parar aí: o mesmo número também torna I verdadeira (inteiro é racional, 1 400 = 1 400/1, e 1 400 < 2 000) e II (inteiro maior que 1 000).",
+    "B": "I e IV saem de achar que a raiz de 1 960 000 não é exata, com T quebrado e menor que 2 000. Mas 1 960 000 = 1 400², então T = 1 400 é inteiro: IV é falsa, e II e III, deixadas de fora, são verdadeiras.",
+    "C": "Quem marca II e IV aceitou as duas sem notar que se contradizem: II diz que T é inteiro e IV diz que não é. Com T = 1 400, que é inteiro, IV é falsa; e I e III, que ficaram de fora, são verdadeiras.",
+    "E": "Quem marca todas viu que T = 1 400 é menor que 2 000 e aceitou IV só por essa parte, sem notar que IV começa negando que T seja inteiro. Como 1 400 é inteiro, IV é falsa."
    },
-   "armadilha": "A raiz de 1 960 000 parece dar número quebrado, mas 196 · 10⁴ = (14 · 100)²: T = 1 400 é inteiro, e inteiro também é racional.",
+   "armadilha": "A raiz de 1 960 000 parece dar número quebrado, o que leva a aceitar IV (alternativa B); mas 196 × 10⁴ = (14 × 100)², então T = 1 400 é inteiro, e inteiro também é racional.",
    "alerta": "",
    "essencial": {
     "pede": "Quais afirmativas sobre a idade T do fóssil, que tem 25% do carbono-14 inicial, estão corretas.",
@@ -1539,23 +1545,19 @@
   ],
   "quadro": [
    {
-    "linha": "(1/2)^(T²/(98 · 10⁴)) = 1/4",
-    "nota": "q0 cancela; 25% = 1/4"
+    "linha": "(1/2)^(T²/(98 × 10⁴)) = 1/4 = (1/2)²",
+    "nota": "q0 sai; 25% = 1/4 = (1/2)²"
    },
    {
-    "linha": "(1/2)^(T²/(98 · 10⁴)) = (1/2)²",
-    "nota": "1/4 como potência de 1/2"
-   },
-   {
-    "linha": "T²/(98 · 10⁴) = 2",
+    "linha": "T²/(98 × 10⁴) = 2",
     "nota": "bases iguais, expoentes iguais"
    },
    {
-    "linha": "T² = 196 · 10⁴",
-    "nota": "o 98 · 10⁴ passa multiplicando"
+    "linha": "T² = 2 × 98 × 10⁴ = 196 × 10⁴",
+    "nota": "o 98 × 10⁴ passa multiplicando"
    },
    {
-    "linha": "T = 14 · 100 = 1 400",
+    "linha": "T = √196 × √10⁴ = 14 × 100 = 1 400",
     "nota": "raiz positiva, pois t ≥ 0"
    }
   ],
@@ -1574,7 +1576,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0004"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P616fe611": {
   "n": "55",
@@ -1609,43 +1614,37 @@
     {
      "faz": "Calcule os totais que serão usados",
      "conta": "1º ano: 120 + 30 + 100 = 250 | dramático: 100 + 50 + 40 = 190 | épico: 120 + 80 + 120 = 320",
-     "porque": "A primeira afirmação usa a linha do 1º ano e a coluna do dramático; a segunda usa a coluna do épico.",
+     "porque": "Some a linha do 1º ano e as colunas do dramático e do épico da tabela. A casa \"1º ano e dramático\" (100) entra no total do 1º ano e no do dramático.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste a 1ª afirmação (união)",
+     "faz": "Teste a 1ª afirmação (\"1º ano ou dramático\")",
      "conta": "(250 + 190 − 100)/600 = 340/600 = 17/30 (V)",
-     "porque": "Os 100 alunos do 1º ano que escolheram dramático estão nas duas contagens; tira-se uma vez.",
+     "porque": "\"Ou\" junta os dois grupos, mas os 100 do 1º ano que escolheram dramático foram contados duas vezes: tira-se uma vez. Divide-se pelos 600 alunos; dividindo em cima e embaixo por 20, 340/600 vira 17/30.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste a 2ª afirmação (condicional)",
+     "faz": "Teste a 2ª afirmação (\"2º ano, dado que épico\")",
      "conta": "80/320 = 1/4 (V)",
-     "porque": "\"Dado que declarou épico\" põe o sorteio entre os 320 do épico; 80 deles são do 2º ano.",
+     "porque": "\"Dado que declarou épico\" quer dizer que já se sabe que o aluno é do épico: o sorteio fica entre os 320 do épico, e 80 deles são do 2º ano. Dividindo por 80, 80/320 vira 1/4.",
      "tipo": "calcular"
     },
     {
-     "faz": "Teste a 3ª afirmação (interseção)",
+     "faz": "Teste a 3ª afirmação (\"lírico e 3º ano\")",
      "conta": "40/600 = 1/15 ≠ 2/3 (F)",
-     "porque": "Lírico E 3º ano é uma célula só, 40 alunos, sobre os 600 da escola. 2/3 seria 400 alunos, mais do que todo o 3º ano (200).",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "V – V – F → alternativa D",
-     "porque": "As duas primeiras são verdadeiras e a terceira é falsa.",
+     "porque": "\"Lírico e 3º ano\" é uma casa só da tabela, 40 alunos, sobre os 600 da escola; dividindo por 40, vira 1/15. 2/3 seria 400 alunos, mais do que todo o 3º ano (200). Fica V – V – F: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — V – V – F.",
    "checagem": "Confira a união contando as células: 1º ano inteiro (250) mais dramático dos outros anos (50 + 40 = 90) dá 340, e 340/600 = 17/30. E a total da tabela fecha: 250 + 150 + 200 = 600.",
    "erradas": {
-    "A": "Não confere: a 3ª é falsa, pois lírico e 3º ano são 40 de 600, ou seja, 1/15, e não 2/3.",
-    "B": "Não confere: a 2ª é verdadeira (80 do 2º ano entre os 320 do épico, 1/4) e a 3ª é falsa (40/600 = 1/15).",
-    "C": "Não confere: a 1ª é verdadeira (340/600 = 17/30), a 2ª também (80/320 = 1/4) e a 3ª é falsa.",
-    "E": "Não confere: a 1ª é verdadeira; descontada a interseção de 100, a união tem 340 alunos, e 340/600 = 17/30."
+    "A": "Aceitar a 3ª afirmação sem fazer a conta leva a V – V – V. \"Lírico e 3º ano\" é uma casa só da tabela: 40 alunos entre os 600, e 40/600 = 1/15, bem longe de 2/3.",
+    "B": "Julgar a 2ª falsa vem de dividir os 80 do 2º ano pelo grupo errado (os 150 do 2º ano ou os 600 da escola); aceitando a 3ª sem conta, fica V – F – V. \"Dado que declarou épico\" põe o sorteio entre os 320 do épico: 80/320 = 1/4, verdadeira. E a 3ª é falsa: 40/600 = 1/15.",
+    "C": "Somar 250 + 190 = 440 sem tirar os 100 contados duas vezes (440/600 = 11/15) faz julgar a 1ª falsa; errando também a 2ª e a 3ª, fica F – F – V. Descontados os 100, 340/600 = 17/30 (V); a 2ª é V (80/320 = 1/4) e a 3ª é F (40/600 = 1/15).",
+    "E": "Julgar a 1ª falsa vem de somar 250 + 190 = 440 sem descontar os 100 do 1º ano que escolheram dramático: 440/600 = 11/15; com a 2ª V e a 3ª F, fica F – V – F. Descontados os 100, ficam 340 alunos, e 340/600 = 17/30: verdadeira."
    },
-   "armadilha": "Cada afirmação usa uma base diferente: na união, tira-se a interseção; na condicional, o denominador é o grupo dado (320); na interseção, é o total (600).",
+   "armadilha": "Na 1ª afirmação, quem soma 250 + 190 sem tirar os 100 contados duas vezes acha 440/600 = 11/15, julga a 1ª falsa e cai na alternativa E (F – V – F).",
    "alerta": "",
    "essencial": {
     "pede": "Julgar três probabilidades lidas na tabela de ano × gênero literário.",
@@ -1661,20 +1660,20 @@
   ],
   "quadro": [
    {
-    "linha": "n(1º) = 250 | n(dram.) = 190 | n(1º e dram.) = 100",
-    "nota": "totais da 1ª afirmação"
+    "linha": "1º ano: 120 + 30 + 100 = 250 | dramático: 100 + 50 + 40 = 190 | épico: 120 + 80 + 120 = 320",
+    "nota": "totais"
    },
    {
-    "linha": "(250 + 190 − 100)/600 = 340/600 = 17/30",
-    "nota": "união: V"
+    "linha": "(250 + 190 − 100)/600 = 340/600 = 17/30 (V)",
+    "nota": "\"ou\": V"
    },
    {
-    "linha": "n(épico) = 120 + 80 + 120 = 320 → 80/320 = 1/4",
-    "nota": "condicional: V"
+    "linha": "80/320 = 1/4 (V)",
+    "nota": "\"dado que\": V"
    },
    {
-    "linha": "40/600 = 1/15 ≠ 2/3",
-    "nota": "interseção: F"
+    "linha": "40/600 = 1/15 ≠ 2/3 (F)",
+    "nota": "\"e\": F"
    }
   ],
   "visual": null,
@@ -1687,7 +1686,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0006"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pdd84812d": {
   "n": "63",
@@ -1703,8 +1705,8 @@
     "texto": "Os três livros lado a lado formam um retângulo de 63 cm por 30 cm. B está 10 cm abaixo de D, então BC = 20 cm. A reta AB sobe sempre na mesma proporção: a altura da região cinza é proporcional à distância até A. No Livro 3, a parte cinza é um trapézio entre a altura na divisa com o Livro 2 (a 42 cm de A) e BC.",
     "formulas": [
      "tg α = BC/AC",
-     "altura da reta a x cm de A = x · tg α",
-     "área do trapézio = ((h1 + h2) · largura)/2"
+     "altura da reta a x cm de A = x × tg α",
+     "área do trapézio = ((h1 + h2) × largura)/2"
     ],
     "simbolos": [
      [
@@ -1725,44 +1727,38 @@
    "passos": [
     {
      "faz": "Ache AC e BC",
-     "conta": "AC = 3 · 21 = 63 | BC = 30 − 10 = 20",
+     "conta": "AC = 3 × 21 = 63 | BC = 30 − 10 = 20",
      "porque": "Os três livros somam a base; B está 10 cm abaixo do topo D.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache a inclinação",
      "conta": "tg α = BC/AC = 20/63",
-     "porque": "No triângulo retângulo ABC, BC é oposto a α e AC é adjacente.",
+     "porque": "A tangente (tg) de α é cateto oposto/cateto adjacente: quanto a linha sobe por centímetro andado na horizontal. No triângulo retângulo ABC, BC é oposto a α e AC é adjacente.",
      "tipo": "calcular"
     },
     {
      "faz": "Altura da linha no começo do Livro 3",
-     "conta": "h1 = 42 · (20/63) → 840/63 → 40/3 ≈ 13,33",
-     "porque": "O Livro 3 começa a 2 · 21 = 42 cm de A.",
+     "conta": "h1 = 42 × 20/63 → h1 = 840/63 → h1 = 40/3",
+     "porque": "A x cm de A, a linha AB forma um triângulo menor com o mesmo ângulo α, então a altura dela ali é x × tg α (cateto oposto = cateto adjacente × tangente). O Livro 3 começa depois dos Livros 1 e 2, a 2 × 21 = 42 cm de A.",
      "tipo": "calcular"
     },
     {
      "faz": "Área do trapézio do Livro 3",
-     "conta": "((40/3 + 20) · 21)/2 → ((100/3) · 21)/2 → 700/2 = 350",
-     "porque": "As bases do trapézio são h1 e BC; a largura é 21.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "350 cm² → alternativa D",
-     "porque": "É a área cinza só da capa do Livro 3.",
+     "conta": "área = ((40/3 + 20) × 21)/2 → ((100/3) × 21)/2 → 700/2 → 350",
+     "porque": "A parte cinza do Livro 3 é um trapézio: as bases (os dois lados paralelos) são as alturas nas bordas, h1 = 40/3 e BC = 20, e a altura do trapézio é a largura do livro, 21. Área do trapézio = ((base maior + base menor) × altura)/2. É a área cinza só do Livro 3: alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 350 cm²",
-   "checagem": "Pelas partes: o triângulo ABC inteiro tem (63 · 20)/2 = 630 cm²; o Livro 1 fica com o triângulo ((20/3) · 21)/2 = 70 e o Livro 2 com o trapézio ((20/3 + 40/3) · 21)/2 = 210. Sobra 630 − 70 − 210 = 350 para o Livro 3.",
+   "checagem": "Pelas partes: o triângulo ABC inteiro tem (63 × 20)/2 = 630 cm²; o Livro 1 fica com o triângulo ((20/3) × 21)/2 = 70 e o Livro 2 com o trapézio ((20/3 + 40/3) × 21)/2 = 210. Sobra 630 − 70 − 210 = 350 para o Livro 3.",
    "erradas": {
-    "A": "210 sai de calcular a parte cinza do Livro 2: ((20/3 + 40/3) · 21)/2 = 210; o pedido é o Livro 3.",
-    "B": "250 não confere: a parte cinza do Livro 3 contém o retângulo 21 · (40/3) = 280 cm², então tem mais de 280.",
+    "A": "210 sai de tratar a parte cinza do Livro 3 como um triângulo de catetos 21 e 20: (21 × 20)/2 = 210. Na divisa com o Livro 2 a linha já está a 40/3 cm de altura, então a região é um trapézio: ((40/3 + 20) × 21)/2 = 350.",
+    "B": "250 não confere: a parte cinza do Livro 3 contém o retângulo 21 × 40/3 = 280 cm², então tem mais de 280.",
     "C": "310 não confere: exigiria altura média 310/21 ≈ 14,76 cm, mas a média de 40/3 e 20 é 50/3 ≈ 16,67 cm.",
-    "E": "420 sai de 21 · 20, o retângulo inteiro abaixo da altura de B, sem tirar a parte branca acima da linha."
+    "E": "420 sai de 21 × 20, o retângulo inteiro abaixo da altura de B, sem tirar a parte branca acima da linha."
    },
-   "armadilha": "No Livro 3 a região cinza não começa do zero: na divisa com o Livro 2 ela já tem 40/3 cm de altura.",
+   "armadilha": "Tratar a parte cinza do Livro 3 como um triângulo de catetos 21 e 20: (21 × 20)/2 = 210 (alternativa A). Na divisa com o Livro 2 a linha já está a 40/3 cm de altura, então a região é um trapézio de área 350.",
    "alerta": "",
    "essencial": {
     "pede": "A área cinza na capa do Livro 3.",
@@ -1773,24 +1769,24 @@
   "caminhos": [
    {
     "nome": "área por diferença",
-    "ideia": "Triângulo ABC (630) menos o triângulo até x = 42, (42 · (40/3))/2 = 280, dá 350."
+    "ideia": "Triângulo ABC (630) menos o triângulo até x = 42, (42 × 40/3)/2 = 280, dá 350."
    }
   ],
   "quadro": [
    {
-    "linha": "AC = 63 | BC = 30 − 10 = 20",
+    "linha": "AC = 3 × 21 = 63 | BC = 30 − 10 = 20",
     "nota": "medidas do triângulo"
    },
    {
-    "linha": "tg α = 20/63",
+    "linha": "tg α = BC/AC = 20/63",
     "nota": "inclinação da linha"
    },
    {
-    "linha": "h1 = 42 · (20/63) = 40/3",
+    "linha": "h1 = 42 × 20/63 → h1 = 840/63 → h1 = 40/3",
     "nota": "altura no começo do Livro 3"
    },
    {
-    "linha": "((40/3 + 20) · 21)/2 = 350",
+    "linha": "área = ((40/3 + 20) × 21)/2 → ((100/3) × 21)/2 → 700/2 → 350",
     "nota": "área do trapézio"
    }
   ],
@@ -1804,6 +1800,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-p2-0005"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

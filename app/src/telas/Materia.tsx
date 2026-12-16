@@ -1,22 +1,26 @@
 import { useRegiao } from '../ui/FiltroRegiao';
-import { filtraRegiao, filtraTema, questoesTreinoGeral } from '../logica/regiao';
+import { filtraTema, questoesTreinoGeral } from '../logica/regiao';
 import { Link, useParams } from 'react-router-dom';
-import { useEffect, useLayoutEffect, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { urlCapa, useMateria, type MateriaCarregada } from '../dados/conteudo';
 import { CAIXA_CAPA } from '../dados/capas';
 import { MATERIAS, ORDEM_MENU, materia as infoMateria } from '../dados/materias';
 import { useEstado, useMateriaEstado } from '../estado/loja';
 import { progressoEscada, resumoMateria } from '../logica/estatisticas';
-import { agendaDe } from '../logica/revisao';
+import { agendaDe, diasEntre, SAIDA, type Agenda } from '../logica/revisao';
+import { resumoErros, type ErroAluno } from '../logica/resumoErros';
+import { folhaErros } from '../logica/folhaErros';
 import { Anel, Barra, Carregando, plural, useTitulo } from '../ui/comum';
 import { Icone } from '../ui/Icone';
 import { ArteTreinoMateria, CirculoMateria } from '../ui/IconeMateria';
 import { IcTema } from '../ui/IconeTema';
 import { ProgressoMateria } from '../ui/ProgressoMateria';
 import { COPIAS_CICLO, propsCopia, useRoloHorizontal } from '../ui/rolo';
-import type { MateriaId } from '../dados/tipos';
+import type { Letra, MateriaId } from '../dados/tipos';
+import { fonteDaQuestao } from '../logica/numeroProva';
+import { previasFlash } from '../logica/previasFlash';
+import { comFracoes } from '../ui/Fracao';
 import type { EstadoMateria } from '../estado/tipos';
-import { useIndiceRevisao } from '../dados/revisao';
 import { composicaoRodada, descreveTreino } from '../logica/rodadaTreino';
 import { AtalhosGeral } from './RevisaoGeral';
 
@@ -174,25 +178,12 @@ export function Materia() {
   const s = useMateriaEstado(m);
   const e = useEstado();
   const rg = useRegiao();
-  // revisão essencial (comando 33): atalho quando algum tema da matéria já tem
-  const indRev = useIndiceRevisao(info?.ativa ? m : null);
-  const temEssencial = !!indRev && Object.values(indRev.temas).some((t) => t.essencial);
   useTitulo(info?.nome || 'Matéria');
   if (!info) return <div className="conteudo vazio"><h3>Matéria não encontrada</h3><Link to="/materias" className="btn sec">Ver matérias</Link></div>;
   if (!info.ativa) return <EmPreparacao m={m} />;
   if (!mc) return <div className="conteudo"><Carregando /></div>;
 
   const r = resumoMateria(mc, s, Date.now(), agendaDe(e));
-  // "Continuar de onde parei" leva à próxima questão não respondida do conteúdo da última resposta (a mesma regra do
-  // Início e da tela do conteúdo; antes reabria a última já respondida; revisão 02/12)
-  const ultQ = (() => {
-    const u = s.ult ? mc.porId.get(s.ult) : null;
-    if (!u) return null;
-    const todasSub = mc.porSub.get(u.sub) || [];
-    const f = filtraRegiao(todasSub, rg.conj).l;
-    const escada = f.some((x) => x.id === u.id) ? f : todasSub;
-    return escada.find((x) => !s.q[x.id]?.tent.length) || u;
-  })();
   const nFlash = mc.conteudo.flash.length + mc.conteudo.flashImg.length;
   const temTreino = temTreinoGeral(mc, rg.conj);
 
@@ -226,33 +217,165 @@ export function Materia() {
         )}
         <ProgressoMateria mc={mc} s={s} />
         </div>
-        <nav className="mat-atalhos" aria-label={`Atalhos de ${info.nome}`}>
-          {ultQ && (
-            <Link to={`/m/${m}/q/${ultQ.id}?ctx=escada`} className="atalho">
-              <Icone nome="play" /><span><b>Continuar de onde parei</b><small>{mc.conteudo.modulos.find((x) => x.id === ultQ.modulo)?.nome} · {ultQ.escola} {ultQ.ano}</small></span><Icone nome="direita" className="at-seta" />
-            </Link>
-          )}
+        {/* Atalhos da matéria (dono, 12 e 13/12/2026): a barra de quatro atalhos saiu; ficam Flashcards e a revisão dos erros.
+            Flashcards é um botão grande, com prévias dos cartões da matéria passando dentro dele (aprovado em 13/12).
+            "Revise seus erros" fica ao lado dele (aprovado em 16/12/2026), na cor da matéria quando há questão para hoje. */}
+        <nav className="mat-grandes em-par" aria-label={`Flashcards e revisão dos erros de ${info.nome}`}>
           {nFlash > 0 && (
-          <Link to={`/m/${m}/flashcards`} className="atalho">
-            <Icone nome="cartas" /><span><b>Flashcards</b><small>{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : `${r.flashNovos} cartões novos`}</small></span><Icone nome="direita" className="at-seta" />
+          <Link to={`/m/${m}/flashcards`} className="grande-item">
+            <span className="grande-txt">
+              <b className="grande-tit">Flashcards</b>
+              <span className="grande-p">Responda com suas palavras e memorize cada conteúdo.</span>
+              <span className="grande-pe">
+                <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>
+                <span className="grande-num">{r.flashVencidos ? `${r.flashVencidos} para revisar hoje` : plural(r.flashNovos, 'cartão novo', 'cartões novos')}</span>
+              </span>
+            </span>
+            <PreviasFlash mc={mc} />
           </Link>
           )}
-          <AtalhosGeral m={m} />
-          {temEssencial && (
-            <Link to={`/m/${m}/essencial`} className="atalho">
-              <Icone nome="livro" /><span><b>Revisão essencial</b><small>O que mais cai, tema a tema</small></span><Icone nome="direita" className="at-seta" />
-            </Link>
-          )}
-          <Link to="/revisao" className="atalho">
-            <Icone nome="repetir" /><span><b>Revisão dos erros</b><small>{r.vencidas ? plural(r.vencidas, 'volta hoje', 'voltam hoje') : 'Em dia'}</small></span><Icone nome="direita" className="at-seta" />
-          </Link>
-          <Link to={`/simulados?aba=conteudo&m=${m}`} className="atalho">
-            <Icone nome="relogio" /><span><b>Simulados</b><small>Prova inteira ou por conteúdo</small></span><Icone nome="direita" className="at-seta" />
-          </Link>
+          <BotaoErros key={mc.id} mc={mc} s={s} ag={agendaDe(e)} />
         </nav>
       </div>
       )}
     </div>
+  );
+}
+
+/** dias da semana, como no gráfico do Meu progresso */
+const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+
+/** Bloco "Revise seus erros" da matéria (aprovado pelo dono em 16/12/2026: "a folha com o número no fundo", sumindo para baixo).
+ *  Pedido do dono: manter o desenho da folha de prova do estado sem erros e pôr o número de erros, em vermelho, enorme e
+ *  apagado, ao lado do título, como parte do fundo do cartão. A folha mostra um erro real do aluno: o conteúdo, quando
+ *  errou ou volta, a fileira de letras com a letra que ele marcou riscada em vermelho e "Sua" embaixo, como na tela da
+ *  questão, e os acertos que faltam para sair da revisão; a letra certa nunca aparece. Com questão para hoje o bloco fica
+ *  na cor da matéria e abre a questão da folha; sem nenhuma, fica calmo e só informa (as erradas não se abrem fora da
+ *  data: dono, 07/12). */
+function BotaoErros({ mc, s, ag }: { mc: MateriaCarregada; s: EstadoMateria; ag: Agenda }) {
+  const agora = Date.now();
+  const er = useMemo(() => resumoErros(mc, s, Date.now(), ag), [mc, s, ag]);
+  const nomeSub = useMemo(() => new Map(mc.conteudo.modulos.flatMap((x) => x.subs.map((c) => [c.id, c.nome] as const))), [mc]);
+  const vazio = er.emRevisao === 0;
+  const cheio = !!er.primeira;
+  const { erro: erroFolha, folhaId, substituta } = useMemo(() => folhaErros(er), [er]);
+  const qf = folhaId ? mc.porId.get(folhaId) : undefined;
+  const [anima] = useState(() => !vazio && podeAnimar(mc.id)); // o bloco ganha key por matéria: troca de matéria remonta
+  useEffect(() => { if (anima) marcaAnimado(mc.id); }, [anima, mc.id]);
+
+  const sub = qf ? nomeSub.get(qf.sub) || qf.sub : '';
+  const letras = qf ? LETRAS_ALT.filter((l) => l in qf.alts) : [];
+  const fileira = letras.length ? letras : LETRAS_ALT;
+  const letra = erroFolha?.letra; // null: em branco no simulado; undefined: nenhuma letra a mostrar
+  const quando = vazio ? 'exemplo' : !erroFolha ? ''
+    : erroFolha.dica ? 'acertou com dica' : !erroFolha.hoje ? voltaEm(diasEntre(agora, erroFolha.vence), erroFolha.vence)
+      : erroFolha.letra === undefined ? 'na revisão' : errouHa(diasEntre(erroFolha.ts, agora)); // sem letra a mostrar (gabarito trocado): não diz que errou
+  const marcou = (x: ErroAluno | null) => (!x ? 'no lugar de uma questão retirada' : x.letra === null ? 'deixada em branco' : x.letra ? `você marcou ${x.letra}` : x.dica ? 'acertou com dica' : 'na revisão');
+  const fonte = qf ? fonteDaQuestao(qf) : '';
+  // acertos espaçados que a questão da folha já tem para sair (a substituta ainda não foi respondida: não mostra)
+  const acertos = vazio ? 0 : erroFolha ? erroFolha.acertos : null;
+  const faltam = er.proxima !== null ? diasEntre(agora, er.proxima) : 0;
+  const principal = vazio ? 'Nenhum erro na revisão'
+    : cheio ? (er.hoje === 1 ? '1 questão volta hoje' : `${er.hoje} questões voltam hoje`)
+      : `Em dia: a próxima volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`;
+  const apoio = vazio ? `Com ${SAIDA} acertos em dias diferentes, a questão sai`
+    : `${er.emRevisao} em revisão` + (er.superadas > 0 ? ` · ${er.superadas} ${er.superadas === 1 ? 'já superada' : 'já superadas'}` : '');
+  // o número do fundo: quantas questões erradas estão na revisão (o mesmo "N em revisão" do pé)
+  const numero = er.emRevisao;
+  // o que a folha mostra, dito ao leitor de tela (ela fica aria-hidden); o nome do bloco sai do texto visível
+  const faltaSair = acertos === null ? '' : `; ${SAIDA - acertos === 1 ? 'falta 1 acerto' : `faltam ${SAIDA - acertos} acertos`} para sair da revisão`;
+  const descricao = vazio
+    ? `A questão que você errar volta aqui na data certa, até você acertar ${SAIDA} vezes em dias diferentes.`
+    : (cheio ? `Abre a primeira: ${fonte}, ${sub}${erroFolha ? `, ${quando}` : ''}` : `A próxima, ${fonte}, ${sub}, volta ${faltam <= 1 ? 'amanhã' : `em ${faltam} dias`}`)
+      + `; ${marcou(erroFolha)}` + faltaSair + '.';
+  const idTit = useId();
+  const classe = 'grande-item er-bloco' + (cheio ? ' er-cheio' : ' er-calmo') + (vazio ? ' er-vazio' : '');
+
+  const miolo = (
+    <>
+      <span className={'er-num' + (numero >= 100 ? ' er-num-3' : '')} aria-hidden>{numero}</span>
+      <span className="er-cab"><b className="grande-tit" id={idTit}>Revise seus erros</b></span>
+      <span className={'er-folha' + (vazio ? ' er-exemplo' : '') + (anima ? ' er-anima' : '')} aria-hidden>
+        {/* o assunto: o conteúdo da questão (no exemplo, o convite) e, à direita, quando errou ou volta */}
+        <span className="er-l1">
+          {vazio ? <b className="er-l1-t">A questão que você errar aparece aqui</b>
+            : <b className="er-l1-t"><i className="ponto-sub" /><span>{sub}</span></b>}
+          {quando && <span className="er-etq">{quando}</span>}
+        </span>
+        <span className="er-linha-l">
+          <span className="er-letras">
+            {fileira.map((l) => {
+              const sua = vazio ? l === 'C' : l === letra;
+              return <span key={l} className={'er-l' + (sua ? ' er-sua' : '')}>{l}{sua && <Risco />}</span>;
+            })}
+          </span>
+          {letra === null && <span className="er-branco">Em branco</span>}
+          {acertos !== null && (
+            <span className="er-saida">
+              <span className="er-bolas">{Array.from({ length: SAIDA }, (_, i) => <i key={i} className={i < acertos ? 'cheia' : undefined} />)}</span>
+              <span className="er-saida-rot">Para sair</span>
+            </span>
+          )}
+        </span>
+        {substituta && <span className="er-nova">No lugar de uma questão retirada</span>}
+      </span>
+      <span className="grande-pe">
+        {cheio && <span className="grande-seta" aria-hidden><Icone nome="direita" /></span>}
+        <span className="grande-num er-total">{principal}<small>{apoio}</small></span>
+      </span>
+      <span className="sr">{descricao}</span>
+    </>
+  );
+  return cheio && folhaId
+    ? <Link to={`/m/${mc.id}/q/${folhaId}?ctx=revisao`} className={classe}>{miolo}</Link>
+    : <div className={classe} role="group" aria-labelledby={idTit}>{miolo}</div>;
+}
+
+const LETRAS_ALT: Letra[] = ['A', 'B', 'C', 'D', 'E'];
+const errouHa = (d: number) => (d <= 0 ? 'errou hoje' : d === 1 ? 'errou ontem' : `errou há ${d} dias`);
+const voltaEm = (k: number, d: number) => (k <= 1 ? 'volta amanhã' : k < 7 ? `volta ${SEMANA[new Date(d).getDay()]}` : `volta ${new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}`);
+
+/** traço de caneta sobre a letra marcada, deitado para não correr junto da perna do A (que riscado parecia "Ⱥ") */
+function Risco() {
+  return <svg className="er-risco" viewBox="0 0 30 30" aria-hidden><path d="M4 21 L26 9" pathLength={1} /></svg>;
+}
+
+/* a letra se risca uma vez por sessão em cada matéria (e nunca com "reduzir movimento"); o estado final já está no HTML */
+function podeAnimar(m: string): boolean {
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    return sessionStorage.getItem('er-riscado-' + m) !== '1';
+  } catch { return false; }
+}
+function marcaAnimado(m: string) { try { sessionStorage.setItem('er-riscado-' + m, '1'); } catch { /* sem armazenamento: só não marca */ } }
+
+function PreviasFlash({ mc }: { mc: MateriaCarregada }) {
+  const previas = useMemo(() => previasFlash(mc.conteudo.flash, mc.conteudo.modulos), [mc]);
+  if (!previas.length) return <span className="grande-palco fp-vazio" aria-hidden><DesenhoPilha /></span>;
+  return (
+    <span className="grande-palco fp-palco" aria-hidden>
+      {previas.map((x, i) => (
+        <span className="fp-cartao" key={i} style={{ ['--i' as string]: i } as CSSProperties}>
+          <span className="fp-tema"><i className="ponto-sub" /><span>{x.tema}</span></span>
+          <span className="fp-frente">{comFracoes(x.c.frente)}</span>
+          <span className="fp-resp"><Icone nome="caneta" tam={14} />Sua resposta</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Pilha de cartões desenhada na cor da matéria: entra no botão de Flashcards quando a matéria não tem pergunta curta para a prévia. */
+function DesenhoPilha() {
+  return (
+    <svg className="grande-des" viewBox="0 0 72 72" aria-hidden>
+      <rect x="14" y="10" width="40" height="50" rx="7" transform="rotate(-12 34 35)" fill="var(--p)" stroke="none" opacity=".28" />
+      <rect x="18" y="11" width="40" height="50" rx="7" transform="rotate(-3 38 36)" fill="var(--p)" stroke="none" opacity=".55" />
+      <rect x="22" y="13" width="40" height="50" rx="7" transform="rotate(7 42 38)" fill="var(--folha)" stroke="var(--p)" strokeWidth="2.5" />
+      <g transform="rotate(7 42 38)" stroke="var(--p)" strokeWidth="3" strokeLinecap="round">
+        <path d="M30 27h24" /><path d="M30 36h17" opacity=".55" /><path d="M30 45h21" opacity=".55" />
+      </g>
+    </svg>
   );
 }
 

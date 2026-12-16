@@ -31,13 +31,13 @@
     {
      "faz": "Conte os termos de cada soma",
      "conta": "numerador: (x − 1) − 1 + 1 = x − 1 | denominador: (2x − 1) − (x + 1) + 1 = x − 1",
-     "porque": "As duas somas vão de 1 em 1. Contar os termos primeiro mostra que eles são iguais, o que vai simplificar tudo.",
+     "porque": "Numa sequência que vai de 1 em 1, de a até b há b − a + 1 termos. Contar primeiro mostra que as duas somas têm x − 1 termos, o que vai simplificar tudo.",
      "tipo": "localizar"
     },
     {
      "faz": "Some o numerador",
      "conta": "1 + 2 + … + (x − 1) = ((1 + x − 1)(x − 1))/2 = (x(x − 1))/2",
-     "porque": "Primeiro mais último dá x; vezes x − 1 termos; dividido por 2.",
+     "porque": "PA (progressão aritmética): cada termo é o anterior mais um número fixo. Soma da PA = (primeiro + último) × (número de termos)/2: primeiro mais último dá 1 + x − 1 = x, com x − 1 termos.",
      "tipo": "calcular"
     },
     {
@@ -54,20 +54,20 @@
     },
     {
      "faz": "Ligue o valor à alternativa",
-     "conta": "1/3 → C",
-     "porque": "A razão não depende de x: vale 1/3 para qualquer x ≥ 2.",
+     "conta": "",
+     "porque": "A expressão vale 1/3 para qualquer x ≥ 2: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 1/3",
    "checagem": "Teste com x = 3: numerador 1 + 2 = 3, denominador 4 + 5 = 9, e 3/9 = 1/3. Com x = 5: 1 + 2 + 3 + 4 = 10 e 6 + 7 + 8 + 9 = 30, de novo 1/3.",
    "erradas": {
-    "A": "1 não confere: com x = 3, a expressão vale (1 + 2)/(4 + 5) = 3/9 = 1/3, e não 1.",
+    "A": "1 sai de cancelar as duas somas por terem o mesmo número de termos; mas os termos de baixo são maiores: com x = 3, (1 + 2)/(4 + 5) = 3/9 = 1/3.",
     "B": "1/2 não confere: com x = 2, a expressão vale 1/3, e não 1/2.",
     "D": "1/4 não confere: com x = 5, a expressão vale 10/30 = 1/3, e não 1/4.",
     "E": "1/5 não confere: com x = 3, a expressão vale 3/9 = 1/3, e não 1/5."
    },
-   "armadilha": "As duas somas têm o mesmo número de termos, x − 1; quem conta x termos no denominador não consegue cancelar.",
+   "armadilha": "Cancelar as duas somas só porque têm o mesmo número de termos, x − 1, dá 1, alternativa A. O número de termos se cancela, mas as médias não: x/2 em cima e 3x/2 embaixo, e a razão é 1/3.",
    "alerta": "",
    "essencial": {
     "pede": "O valor da razão entre a soma de 1 a x − 1 e a soma de x + 1 a 2x − 1.",
@@ -83,19 +83,15 @@
   ],
   "quadro": [
    {
-    "linha": "1 + … + (x − 1) = (x(x − 1))/2",
-    "nota": "x − 1 termos, média x/2"
+    "linha": "1 + 2 + … + (x − 1) = ((1 + x − 1)(x − 1))/2 = (x(x − 1))/2",
+    "nota": "x − 1 termos, primeiro + último = x"
    },
    {
-    "linha": "(x + 1) + … + (2x − 1) = (3x(x − 1))/2",
-    "nota": "x − 1 termos, média 3x/2"
+    "linha": "(x + 1) + … + (2x − 1) = ((x + 1 + 2x − 1)(x − 1))/2 = (3x(x − 1))/2",
+    "nota": "x − 1 termos, primeiro + último = 3x"
    },
    {
-    "linha": "((x(x − 1))/2)/((3x(x − 1))/2)",
-    "nota": "monta a razão"
-   },
-   {
-    "linha": "= x/(3x) = 1/3",
+    "linha": "((x(x − 1))/2)/((3x(x − 1))/2) = x/(3x) = 1/3",
     "nota": "cancela (x − 1)/2 e depois x"
    }
   ],
@@ -109,7 +105,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P41465d9b": {
   "n": "23",
@@ -147,32 +146,26 @@
    "passos": [
     {
      "faz": "Ache β pelo complementar",
-     "conta": "30 − 10 = 20 infectados → β = 20/30 = 2/3",
-     "porque": "Quem não está entre os 10 sem vírus teve pelo menos um. Não é 15 + 20, porque há pessoas com os dois vírus.",
+     "conta": "30 − 10 = 20 | β = 20/30 = 2/3",
+     "porque": "Das 30 pessoas do grupo, 10 não tiveram vírus nenhum (enunciado); as outras 20 tiveram pelo menos um. Probabilidade = casos favoráveis/total. Não dá para somar 15 + 20: quem teve os dois vírus entraria duas vezes.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule 2/β",
-     "conta": "2/β = 2 ÷ 2/3 = 2 · 3/2 = 3",
-     "porque": "Dividir por uma fração é multiplicar pelo inverso.",
+     "conta": "2/β = 2/(2/3) = 2 × 3/2 = 3",
+     "porque": "Na fórmula P(t) = 100/(3⁻ᵗ + 2/β), o β aparece em 2/β. Dividir por uma fração é multiplicar pelo inverso.",
      "tipo": "calcular"
     },
     {
      "faz": "Substitua t = 1 no denominador",
      "conta": "3⁻¹ + 3 = 1/3 + 3 = 10/3",
-     "porque": "O primeiro semestre é t = 1, e 3⁻¹ = 1/3.",
+     "porque": "O primeiro semestre é t = 1. Expoente negativo é o inverso: 3⁻¹ = 1/3. E 1/3 + 3 = 1/3 + 9/3.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule P(1)",
-     "conta": "P(1) = 100/(10/3) = 100 · 3/10 = 30",
-     "porque": "Dividir 100 por 10/3 é multiplicar por 3/10.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "P(1) = 30 → alternativa C",
-     "porque": "São 30 pessoas infectadas no primeiro semestre no novo local.",
+     "conta": "P(1) = 100/(10/3) = 100 × 3/10 = 30",
+     "porque": "Dividir 100 por 10/3 é multiplicar por 3/10. São 30 pessoas infectadas no primeiro semestre: alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -184,7 +177,7 @@
     "D": "35 não confere: com β = 2/3 o denominador é 3⁻ᵗ + 3, sempre maior que 3, então P(t) < 100/3 ≈ 33,3 em qualquer semestre.",
     "E": "40 não confere: com β = 2/3 o denominador 3⁻ᵗ + 3 é sempre maior que 3, então P(t) fica abaixo de 100/3 ≈ 33,3; 40 é impossível."
    },
-   "armadilha": "β vem do complementar dos 10 sem vírus; somar 15 + 20 conta duas vezes quem teve os dois vírus.",
+   "armadilha": "Tomar o primeiro semestre como t = 0: 100/(3⁰ + 3) = 100/4 = 25, alternativa B. O primeiro semestre é t = 1, e 3⁻¹ = 1/3.",
    "alerta": "",
    "essencial": {
     "pede": "O valor do modelo P(t) no primeiro semestre (t = 1).",
@@ -200,11 +193,11 @@
   ],
   "quadro": [
    {
-    "linha": "β = (30 − 10)/30 = 20/30 = 2/3",
+    "linha": "30 − 10 = 20 | β = 20/30 = 2/3",
     "nota": "complementar de nenhum vírus"
    },
    {
-    "linha": "2/β = 2 · 3/2 = 3",
+    "linha": "2/β = 2/(2/3) = 2 × 3/2 = 3",
     "nota": "dividir pela fração"
    },
    {
@@ -212,7 +205,7 @@
     "nota": "t = 1 no denominador"
    },
    {
-    "linha": "P(1) = 100/(10/3) = 100 · 3/10 = 30",
+    "linha": "P(1) = 100/(10/3) = 100 × 3/10 = 30",
     "nota": "inverter e multiplicar"
    }
   ],
@@ -226,7 +219,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pb8682fd2": {
   "n": "22",
@@ -267,31 +263,25 @@
    "passos": [
     {
      "faz": "Monte o retângulo auxiliar",
-     "conta": "DQ ⊥ OT → QTPD é retângulo → DQ = TP = 10 m e DP = QT",
-     "porque": "DP e OT são paralelos e ambos perpendiculares a TP; com DQ perpendicular a OT, os quatro ângulos são retos.",
+     "conta": "DQ = TP = 10 | DP = QT",
+     "porque": "Chame de O o vértice do ângulo θ, de T o canto de cima do lado de 20 m e de Q o pé da perpendicular traçada de D até o lado de 20 m. DP é paralelo a OT, e os dois são perpendiculares a TP (quadradinhos em T e em P); com DQ perpendicular a OT, QTPD tem os quatro ângulos retos e é um retângulo, cujos lados opostos são iguais.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache OQ no triângulo OQD",
-     "conta": "tg θ = 0,9/0,4 = 9/4 → OQ = DQ/tg θ = 10 · 4/9 = 40/9 ≈ 4,44 m",
-     "porque": "No triângulo OQD, reto em Q, DQ é o cateto oposto a θ e OQ o adjacente.",
+     "conta": "tg θ = 0,9/0,4 = 9/4 | 9/4 = 10/OQ → OQ = (10 × 4)/9 = 40/9 ≈ 4,44",
+     "porque": "No triângulo OQD, retângulo em Q, DQ = 10 é o cateto oposto a θ e OQ o adjacente (catetos são os dois lados que formam o ângulo reto), e tangente = cateto oposto/cateto adjacente. Como seno = cateto oposto/hipotenusa e cosseno = cateto adjacente/hipotenusa, dividir um pelo outro cancela a hipotenusa: tg θ = sen θ/cos θ, com sen θ = 0,9 e cos θ = 0,4 dados no enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia do lado de 20 m",
-     "conta": "DP = QT = 20 − 40/9 → DP = 140/9 ≈ 15,56 m",
-     "porque": "Q divide OT em OQ e QT; QT é igual a DP pelo retângulo.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "DP ≈ 15,6 m → alternativa B",
-     "porque": "O enunciado pede o valor aproximado.",
+     "conta": "DP = QT = 20 − 40/9 → DP = 140/9 ≈ 15,56",
+     "porque": "Q divide OT em OQ e QT; QT é igual a DP pelo retângulo. O enunciado pede o valor aproximado: cerca de 15,6 m, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — DP mede aproximadamente 15,6 m",
-   "checagem": "Por alturas: o canto T está a 20 · 0,9 = 18 m acima do lado de baixo, e descer 10 m pelo lado de cima tira 10 · 0,4 = 4 m, então P fica a 14 m de altura. Como DP faz o ângulo θ com o chão, DP = 14/0,9 ≈ 15,56 m.",
+   "checagem": "Por alturas: o canto T está a 20 × 0,9 = 18 m acima do lado de baixo, e descer 10 m pelo lado de cima tira 10 × 0,4 = 4 m, então P fica a 14 m de altura. Como DP faz o ângulo θ com o chão, DP = 14/0,9 ≈ 15,56 m.",
    "erradas": {
     "A": "14,7 m não confere: daria OQ = 20 − 14,7 = 5,3 m e tg θ = 10/5,3 ≈ 1,89, mas tg θ = 0,9/0,4 = 2,25.",
     "C": "16,5 m não confere: daria OQ = 3,5 m e tg θ = 10/3,5 ≈ 2,86, e não 2,25.",
@@ -309,7 +299,7 @@
   "caminhos": [
    {
     "nome": "coordenadas",
-    "ideia": "Com O na origem, T = 20(0,4; 0,9) = (8; 18) e P = T + 10(0,9; −0,4) = (17; 14); DP = 14/0,9 ≈ 15,6 m."
+    "ideia": "Com O na origem, T = 20(0,4; 0,9) = (8; 18) e P = T + 10(0,9; −0,4) = (17; 14) | DP = 14/0,9 ≈ 15,6 m."
    }
   ],
   "quadro": [
@@ -322,11 +312,11 @@
     "nota": "seno dividido por cosseno"
    },
    {
-    "linha": "OQ = 10 · 4/9 = 40/9 ≈ 4,44",
-    "nota": "cateto adjacente = oposto ÷ tg θ"
+    "linha": "OQ = (10 × 4)/9 = 40/9 ≈ 4,44",
+    "nota": "cateto adjacente = oposto/tg θ"
    },
    {
-    "linha": "DP = 20 − 40/9 = 140/9 ≈ 15,56",
+    "linha": "DP = 140/9 ≈ 15,56",
     "nota": "QT = DP"
    }
   ],
@@ -340,7 +330,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3daf793f": {
   "n": "21",
@@ -355,8 +348,8 @@
    "antes": {
     "texto": "O mostrador tem 12 marcas numa volta de 360°, então cada marca corresponde a 30°. Na figura os números crescem no sentido horário (0, 1, 2, ... no sentido dos ponteiros do relógio). Girar no sentido anti-horário, portanto, faz o número diminuir; girar no horário faz o número aumentar. Cada giro começa onde o anterior terminou, e a questão soma as três posições em que o ponteiro para.",
     "formulas": [
-     "ângulo entre marcas vizinhas = 360° ÷ 12 = 30°",
-     "número de marcas percorridas = ângulo ÷ 30°",
+     "ângulo entre marcas vizinhas = 360°/12 = 30°",
+     "número de marcas percorridas = ângulo/30°",
      "anti-horário: posição diminui; horário: posição aumenta (contando módulo 12)"
     ],
     "simbolos": [
@@ -374,32 +367,32 @@
    "passos": [
     {
      "faz": "Ache o valor de cada marca",
-     "conta": "360° ÷ 12 = 30° por marca",
-     "porque": "São 12 marcas igualmente espaçadas numa volta inteira.",
+     "conta": "360°/12 = 30°",
+     "porque": "São 12 marcas (0 a 11) igualmente espaçadas numa volta de 360°. Na figura, o 0 está no alto e 1, 2, 3... seguem no sentido horário, então girar no horário aumenta o número e girar no anti-horário diminui.",
      "tipo": "calcular"
     },
     {
      "faz": "Gire +120° a partir do 0",
-     "conta": "120° ÷ 30° = 4 marcas → 0 − 4 = −4 → posição 8",
-     "porque": "Anti-horário anda contra a numeração. Quatro marcas para trás a partir do 0 passam por 11, 10, 9 e param no 8.",
+     "conta": "120°/30° = 4 | 0 − 4 + 12 = 8",
+     "porque": "+120° é anti-horário, contra a numeração: 4 marcas para trás a partir do 0. Antes do 0 vem o 11, então somar uma volta (12 marcas) dá a posição 8.",
      "tipo": "calcular"
     },
     {
      "faz": "Gire −45° a partir do 8",
-     "conta": "45° ÷ 30° = 1,5 marca → 8 + 1,5 → posição 9,5",
+     "conta": "45°/30° = 1,5 | 8 + 1,5 = 9,5",
      "porque": "O giro horário anda a favor da numeração. Uma marca e meia leva o ponteiro ao meio do caminho entre 9 e 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Gire +75° a partir do 9,5",
-     "conta": "75° ÷ 30° = 2,5 marcas → 9,5 − 2,5 → posição 7",
+     "conta": "75°/30° = 2,5 | 9,5 − 2,5 = 7",
      "porque": "De novo anti-horário, contra a numeração, partindo de onde o ponteiro parou.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as três posições",
-     "conta": "8 + 9,5 + 7 = 24,5 → alternativa D",
-     "porque": "A pergunta é a soma dos valores das posições do ponteiro em cada etapa da senha.",
+     "conta": "8 + 9,5 + 7 = 24,5",
+     "porque": "A pergunta é a soma dos valores das posições do ponteiro em cada etapa da senha: 24,5, alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -408,10 +401,10 @@
    "erradas": {
     "A": "7 sai de responder só a posição final do ponteiro, sem somar as paradas 8 e 9,5 que vêm antes.",
     "B": "11,5 sai de inverter os sentidos (anti-horário aumentando o número): as paradas viram 4, 2,5 e 5, e 4 + 2,5 + 5 = 11,5.",
-    "C": "15 não confere: as paradas pela senha são 8, 9,5 e 7, que somam 24,5; com os sentidos trocados, 4 + 2,5 + 5 = 11,5. Nenhuma leitura dá 15.",
-    "E": "26 não confere: pela senha as paradas são 8, 9,5 e 7 (soma 24,5); trocando os sentidos ficam 4, 2,5 e 5 (soma 11,5). Nenhuma dessas leituras chega a 26."
+    "C": "15 não confere: pela senha o ponteiro para em 8, 9,5 e 7, e 8 + 9,5 + 7 = 24,5.",
+    "E": "26 não confere: pela senha o ponteiro para em 8, 9,5 e 7, e 8 + 9,5 + 7 = 24,5."
    },
-   "armadilha": "Na figura os números crescem no sentido horário, então o giro anti-horário (sinal +) faz a posição diminuir.",
+   "armadilha": "Na figura os números crescem no sentido horário, então o giro anti-horário (sinal +) faz a posição diminuir; quem faz o + aumentar o número para em 4, 2,5 e 5 e soma 11,5, alternativa B.",
    "alerta": "",
    "essencial": {
     "pede": "A soma dos valores das três posições do ponteiro ao seguir a senha +120°, −45°, +75° a partir do 0.",
@@ -427,24 +420,24 @@
   ],
   "quadro": [
    {
-    "linha": "360° ÷ 12 = 30°",
+    "linha": "360°/12 = 30°",
     "nota": "valor de cada marca"
    },
    {
-    "linha": "0 − 120°/30° = 0 − 4 → 8",
+    "linha": "0 − 4 + 12 = 8",
     "nota": "anti-horário: 4 marcas para trás"
    },
    {
-    "linha": "8 + 45°/30° = 8 + 1,5 → 9,5",
+    "linha": "8 + 1,5 = 9,5",
     "nota": "horário: 1,5 marca para frente"
    },
    {
-    "linha": "9,5 − 75°/30° = 9,5 − 2,5 → 7",
+    "linha": "9,5 − 2,5 = 7",
     "nota": "anti-horário: 2,5 marcas para trás"
    },
    {
     "linha": "8 + 9,5 + 7 = 24,5",
-    "nota": "soma das paradas, alternativa D"
+    "nota": "soma das paradas"
    }
   ],
   "visual": null,
@@ -457,7 +450,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0078"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe56e85ad": {
   "n": "20",
@@ -472,8 +468,8 @@
    "antes": {
     "texto": "O líquido que entra nos cubos é exatamente o que sai do cilindro. Quando o nível do cilindro desce, o volume que saiu é a área da base vezes a queda de altura. Esse volume se divide entre os cubos na razão das vazões: a válvula 1 manda o triplo da 2, então o cubo II recebe 3 de cada 4 partes.",
     "formulas": [
-     "volume que sai do cilindro = π · r² · (queda da altura)",
-     "altura no cubo = volume recebido ÷ área da base do cubo"
+     "volume que sai do cilindro = π × r² × (queda da altura)",
+     "altura no cubo = (volume recebido)/(área da base do cubo)"
     ],
     "simbolos": [
      [
@@ -500,70 +496,56 @@
     },
     {
      "faz": "Calcule o volume que saiu do cilindro",
-     "conta": "π · 6² · 1/π → 36π/π → 36 m³",
-     "porque": "O volume que saiu é um cilindro de raio 6 m e altura igual à queda do nível. O π da base cancela com o π da altura.",
+     "conta": "V = π × 6² × 1/π → V = 36π/π → V = 36 m³",
+     "porque": "O volume que saiu é um cilindro de raio 6 m e altura igual à queda do nível, 1/π m: π × r² × queda. O π da base cancela com o π da queda.",
      "tipo": "calcular"
     },
     {
      "faz": "Reparta na razão das vazões",
-     "conta": "V(II) + V(III) = 36 e V(II) = 3 · V(III) → 4 · V(III) = 36 → V(III) = 9 m³ e V(II) = 27 m³",
-     "porque": "As válvulas ficam abertas pelo mesmo tempo, então o volume que cada cubo recebe é proporcional à vazão: 3 partes para II e 1 para III.",
+     "conta": "V(II) + V(III) = 36 | V(II) = 3 × V(III) | 3 × V(III) + V(III) = 36 → 4 × V(III) = 36 → V(III) = 9 m³ | V(II) = 3 × 9 = 27 m³",
+     "porque": "Vazão é o volume que passa pela válvula a cada unidade de tempo. As válvulas ficam abertas pelo mesmo tempo, então cada cubo recebe um volume proporcional à vazão: 3 partes para II e 1 para III, somando os 36 m³.",
      "tipo": "calcular"
     },
     {
      "faz": "Divida pelo chão do cubo II",
-     "conta": "27/(3 · 3) → 27/9 → 3 m",
-     "porque": "No cubo a altura do líquido é o volume dividido pela área da base, 3 m × 3 m = 9 m².",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "altura em II = 3 m → alternativa A",
-     "porque": "A pergunta é a altura no reservatório II, e não no III. Os 3 m coincidem com a aresta: o cubo II fica cheio, sem transbordar.",
+     "conta": "h = 27/(3 × 3) → h = 27/9 → h = 3 m",
+     "porque": "No cubo, a altura h do líquido é o volume dividido pela área da base, 3 m × 3 m = 9 m². Os 3 m coincidem com a aresta: o cubo II fica cheio, sem transbordar. É a alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — 3,0 m: o cubo II fica cheio.",
-   "checagem": "Confira pelo outro cubo: III recebe 9 m³ e sobe 9 ÷ 9 = 1 m. Somando o que está nos cubos, 27 + 9 = 36 m³, e 36 ÷ (36π) = 1/π m de queda no cilindro, como o enunciado diz.",
+   "checagem": "Confira pelo outro cubo: III recebe 9 m³ e sobe 9/9 = 1 m. Somando o que está nos cubos, 27 + 9 = 36 m³, e 36/(36π) = 1/π m de queda no cilindro, como o enunciado diz.",
    "erradas": {
-    "B": "2,5 m não confere: daria 2,5 × 9 = 22,5 m³ em II e 7,5 m³ em III, total 30 m³, que corresponde a uma queda de 30 ÷ (36π) = 5/(6π) m, e não 1/π.",
-    "C": "2,0 m sai de dividir os 36 m³ igualmente entre os cubos: 18 ÷ 9 = 2. A válvula 1 tem o triplo da vazão, então II recebe 27 m³.",
-    "D": "1,5 m não confere: daria 13,5 m³ em II e 4,5 m³ em III, total 18 m³, que corresponde a uma queda de 1/(2π) m, metade da dada.",
-    "E": "1,0 m é a altura no cubo III (9 ÷ 9 = 1). Trocou os reservatórios: o triplo da vazão vai para o II."
+    "B": "2,5 m não confere: o cubo II teria 2,5 × 9 = 22,5 m³ e o III, 7,5 m³; esses 30 m³ dariam uma queda de 30/(36π) = 5/(6π) m no cilindro, e não 1/π.",
+    "C": "2,0 m sai de dividir os 36 m³ igualmente entre os cubos: 18/9 = 2. A válvula 1 tem o triplo da vazão, então II recebe 27 m³.",
+    "D": "1,5 m não confere: o cubo II teria 13,5 m³ e o III, 4,5 m³; esses 18 m³ dariam uma queda de 18/(36π) = 1/(2π) m, metade da dada.",
+    "E": "1,0 m é a altura no cubo III (9/9 = 1). Trocou os reservatórios: o triplo da vazão vai para o II."
    },
-   "armadilha": "Repartir o volume em partes iguais ou responder a altura do cubo III, que recebe só um quarto do líquido.",
+   "armadilha": "Responder a altura do cubo III, que recebe só um quarto do líquido (9/9 = 1 m), leva à alternativa E; a pergunta é o cubo II, que recebe 27 m³ e fica com 3 m.",
    "alerta": "",
    "essencial": {
     "pede": "A altura do líquido no cubo II quando o nível do cilindro baixa 1/π m.",
-    "chave": "Sai 36π · 1/π = 36 m³; II recebe 3/4 disso, 27 m³, e sobe 27 ÷ 9 = 3 m.",
+    "chave": "Sai 36π × 1/π = 36 m³; II recebe 3/4 disso, 27 m³, e sobe 27/9 = 3 m.",
     "cuidado": "Reparta na razão 3 : 1 das vazões e divida pela base do cubo certo."
    }
   },
   "caminhos": [
    {
     "nome": "proporção direta",
-    "ideia": "II recebe 3/4 do volume: 3/4 · 36 = 27 m³, exatamente a capacidade do cubo de aresta 3 (3³ = 27), logo fica cheio: 3 m."
+    "ideia": "II recebe 3/4 do volume: 3/4 × 36 = 27 m³, exatamente a capacidade do cubo de aresta 3 (3³ = 27), logo fica cheio: 3 m."
    }
   ],
   "quadro": [
    {
-    "linha": "V = π · 6² · 1/π",
-    "nota": "volume que sai do cilindro"
-   },
-   {
-    "linha": "V = 36 m³",
+    "linha": "V = π × 6² × 1/π → V = 36π/π → V = 36 m³",
     "nota": "o π cancela"
    },
    {
-    "linha": "V(II) = 3 · V(III) → 4 · V(III) = 36",
+    "linha": "V(II) + V(III) = 36 | V(II) = 3 × V(III) | 3 × V(III) + V(III) = 36 → 4 × V(III) = 36 → V(III) = 9 m³ | V(II) = 3 × 9 = 27 m³",
     "nota": "razão das vazões"
    },
    {
-    "linha": "V(III) = 9 m³ | V(II) = 27 m³",
-    "nota": "divide por 4"
-   },
-   {
-    "linha": "altura em II = 27/9 = 3 m",
+    "linha": "h = 27/(3 × 3) → h = 27/9 → h = 3 m",
     "nota": "volume dividido pela área da base"
    }
   ],
@@ -581,6 +563,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

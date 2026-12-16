@@ -231,36 +231,30 @@
     {
      "faz": "Conte nos passos da figura",
      "conta": "passo 1: 2 | passo 2: 4 | passo 3: 8 | passo 4: 16",
-     "porque": "Cada segmento tem 2 extremos, e o número de segmentos dobra.",
+     "porque": "Cada segmento tem 2 extremos; conte as pontas dos segmentos em cada passo.",
      "tipo": "localizar"
     },
     {
      "faz": "Escreva a regra",
      "conta": "pontos no passo n = 2ⁿ",
-     "porque": "PG de primeiro termo 2 e razão 2.",
+     "porque": "Cada segmento perde o terço central e vira 2 segmentos, então os segmentos dobram a cada passo, e os pontos (2 por segmento) também. Sequência em que se multiplica sempre pelo mesmo número é uma PG, progressão geométrica; aqui começa em 2 e dobra: o passo n tem 2ⁿ pontos (2 multiplicado por ele mesmo n vezes).",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule o passo 6",
-     "conta": "2⁶ = 64",
-     "porque": "Dobrando: 16 → 32 → 64.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "64 pontos → alternativa B",
-     "porque": "Quantidade de extremos no passo 6.",
+     "conta": "2⁶ = 2 × 2 × 2 × 2 × 2 × 2 = 64",
+     "porque": "Do passo 4 (16 pontos), dobrando duas vezes: 32 no passo 5 e 64 no passo 6. São os extremos do passo 6: alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 64",
    "checagem": "Pelos segmentos: no passo 6 há 2⁵ = 32 segmentos, cada um com 2 extremos: 32 × 2 = 64.",
    "erradas": {
-    "A": "32 é o número de pontos do passo 5 (ou o número de segmentos do passo 6).",
-    "C": "128 é o número de pontos do passo 7.",
-    "D": "256 é o número de pontos do passo 8."
+    "A": "32 = 2⁵ é o número de segmentos do passo 6, não de pontos: cada segmento tem 2 extremos, e 32 × 2 = 64.",
+    "C": "128 = 2⁷ são os pontos do passo 7: dobrou uma vez a mais. Do passo 4 (16) ao passo 6 são duas dobras: 16 × 2 × 2 = 64.",
+    "D": "256 = 2⁸ são os pontos do passo 8, dois passos além do pedido; no passo 6 são 2⁶ = 64."
    },
-   "armadilha": "Contar segmentos em vez de pontos: cada segmento tem dois extremos.",
+   "armadilha": "Contar segmentos em vez de pontos: no passo 6 há 2⁵ = 32 segmentos (alternativa A), mas cada um tem 2 extremos: 32 × 2 = 64 pontos.",
    "alerta": "",
    "essencial": {
     "pede": "O número de pontos extremos no passo 6.",
@@ -276,20 +270,12 @@
   ],
   "quadro": [
    {
-    "linha": "2, 4, 8, 16",
-    "nota": "pontos nos passos 1 a 4"
-   },
-   {
-    "linha": "P(n) = 2ⁿ",
+    "linha": "pontos no passo n = 2ⁿ",
     "nota": "dobra a cada passo"
    },
    {
-    "linha": "P(6) = 2⁶",
+    "linha": "2⁶ = 2 × 2 × 2 × 2 × 2 × 2 = 64",
     "nota": "passo 6"
-   },
-   {
-    "linha": "P(6) = 64",
-    "nota": "calcula"
    }
   ],
   "visual": null,
@@ -302,7 +288,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0019"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P43fccc73": {
   "n": "32",
@@ -337,7 +326,7 @@
     {
      "faz": "Monte a proporção",
      "conta": "RU/3 = 3/5",
-     "porque": "Triângulos URT e PST semelhantes: RU ↔ SP, RT ↔ ST.",
+     "porque": "PST (reto em S) e URT (reto em R) têm ângulos iguais em T, opostos pelo vértice: são semelhantes, isto é, têm a mesma forma e lados proporcionais. RU e SP = 3 ficam opostos ao ângulo em T; RT = 3 e ST = 5 são os catetos junto de T.",
      "tipo": "comparar"
     },
     {
@@ -349,13 +338,7 @@
     {
      "faz": "Calcule a área",
      "conta": "(3 × 1,8)/2 = 2,7 = 27/10",
-     "porque": "Catetos RT e RU do triângulo retângulo RUT.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "27/10 cm² → alternativa A",
-     "porque": "Área do triângulo RUT.",
+     "porque": "Área do triângulo = base × altura/2; no triângulo retângulo RUT, os catetos RT e RU são base e altura: alternativa A.",
      "tipo": "concluir"
     }
    ],
@@ -366,7 +349,7 @@
     "C": "Com área 13/10, RU teria de medir 2 × 1,3/3 ≈ 0,87 cm, e RU mede 1,8 cm.",
     "D": "Com área 11/7, RU teria de medir 2 × (11/7)/3 ≈ 1,05 cm, e RU mede 1,8 cm."
    },
-   "armadilha": "O 5 cm é TS; o cateto do triângulo pintado é a outra parte do lado, TR = 3 cm.",
+   "armadilha": "O 5 cm é TS, do triângulo PST; no triângulo pintado o cateto é a outra parte do lado, TR = 8 − 5 = 3. Com RU/3 = 3/5, RU = 1,8 e a área é (3 × 1,8)/2 = 27/10, alternativa A.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo RUT.",
@@ -390,28 +373,12 @@
     "nota": "semelhança"
    },
    {
-    "linha": "RU = (3 × 3)/5",
+    "linha": "RU = 9/5 = 1,8 cm",
     "nota": "isola RU"
    },
    {
-    "linha": "RU = 9/5",
-    "nota": "multiplica"
-   },
-   {
-    "linha": "RU = 1,8 cm",
-    "nota": "divide"
-   },
-   {
-    "linha": "A = (3 × 1,8)/2",
-    "nota": "área do triângulo URT"
-   },
-   {
-    "linha": "A = 2,7",
-    "nota": "calcula"
-   },
-   {
-    "linha": "A = 27/10 cm²",
-    "nota": "em fração"
+    "linha": "(3 × 1,8)/2 = 2,7 = 27/10",
+    "nota": "área do triângulo RUT"
    }
   ],
   "visual": null,
@@ -424,7 +391,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0023"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Peb9eabec": {
   "n": "31",
@@ -451,26 +421,26 @@
    "passos": [
     {
      "faz": "Ache cos² α",
-     "conta": "cos² α = 1 − 9/16 = 7/16",
-     "porque": "Identidade fundamental.",
+     "conta": "cos² α = 1 − (3/4)² → cos² α = 1 − 9/16 → cos² α = 7/16",
+     "porque": "Pela identidade fundamental sen² α + cos² α = 1, que vale para qualquer ângulo, com sen α = 3/4: cos² α = 1 − (3/4)² = 1 − 9/16.",
      "tipo": "calcular"
     },
     {
      "faz": "Tire a raiz",
-     "conta": "|cos α| = √7/4",
-     "porque": "Módulo do cosseno.",
+     "conta": "cos α = ±√(7/16) → cos α = ±√7/4",
+     "porque": "A raiz de 7/16 é √7/√16 = √7/4; o sinal ainda não se sabe, porque tanto √7/4 quanto −√7/4 ao quadrado dão 7/16.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha o sinal",
-     "conta": "segundo quadrante → cos α = −√7/4",
-     "porque": "Projeção no lado negativo do eixo x.",
-     "tipo": "comparar"
+     "conta": "cos α = −√7/4",
+     "porque": "A figura mostra o ponto M no segundo quadrante (entre 90° e 180°), à esquerda do eixo y: a projeção cos α cai no lado negativo do eixo x, então o cosseno é negativo.",
+     "tipo": "eliminar"
     },
     {
      "faz": "Conclua",
-     "conta": "−√7/4 → alternativa C",
-     "porque": "Valor de cos α.",
+     "conta": "",
+     "porque": "cos α = −√7/4 é a alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -481,11 +451,11 @@
     "B": "1/4 é 1 − 3/4: subtrai o seno de 1 sem elevar ao quadrado, e ainda sem o sinal negativo.",
     "D": "−1/4 tem o sinal certo, mas vem de 1 − 3/4, sem os quadrados da identidade."
    },
-   "armadilha": "A identidade usa os quadrados: 1 − 3/4 = 1/4 não é o cosseno.",
+   "armadilha": "Fazer 1 − 3/4 = 1/4, sem elevar ao quadrado, e pôr o sinal do quadrante dá −1/4, a alternativa D. A identidade usa os quadrados: cos² α = 1 − 9/16 = 7/16.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de cos α.",
-    "chave": "cos² α = 1 − 9/16 = 7/16; segundo quadrante: cos α = −√7/4.",
+    "chave": "cos² α = 1 − 9/16 = 7/16. No segundo quadrante, cos α = −√7/4.",
     "cuidado": "Elevar ao quadrado e pôr o sinal do quadrante."
    }
   },
@@ -501,20 +471,16 @@
     "nota": "identidade fundamental"
    },
    {
-    "linha": "cos² α = 1 − 9/16",
-    "nota": "eleva ao quadrado"
-   },
-   {
     "linha": "cos² α = 7/16",
     "nota": "subtrai"
    },
    {
-    "linha": "|cos α| = √7/4",
+    "linha": "cos α = ±√7/4",
     "nota": "tira a raiz"
    },
    {
     "linha": "cos α = −√7/4",
-    "nota": "2º quadrante"
+    "nota": "2º quadrante: cosseno negativo"
    }
   ],
   "visual": null,
@@ -527,7 +493,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0025"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P766925e4": {
   "n": "33",
@@ -539,7 +508,7 @@
   },
   "resolucao": {
    "antes": {
-    "texto": "O triângulo ABC tem AB como diâmetro, então é retângulo em C: AB² = AC² + BC². A altura AD é perpendicular ao plano, então o triângulo ABD é retângulo em A, e BD é a hipotenusa. Volume = área de ABC × AD ÷ 3.",
+    "texto": "O triângulo ABC tem AB como diâmetro, então é retângulo em C: AB² = AC² + BC². A altura AD é perpendicular ao plano, então o triângulo ABD é retângulo em A, e BD é a hipotenusa. Volume = (área de ABC × AD)/3.",
     "formulas": [
      "volume = área da base × altura/3",
      "área do triângulo retângulo = cateto × cateto/2"
@@ -556,7 +525,7 @@
     {
      "faz": "Ache AB",
      "conta": "AB² = 6² + 8² = 100 → AB = 10",
-     "porque": "ABC é retângulo em C (lado AB é diâmetro).",
+     "porque": "O enunciado diz que triângulo inscrito com um lado igual ao diâmetro é retângulo: ABC é retângulo em C, com hipotenusa AB. Pitágoras com AC = 6 e BC = 8.",
      "tipo": "calcular"
     },
     {
@@ -567,8 +536,8 @@
     },
     {
      "faz": "Calcule o volume",
-     "conta": "(6 × 8/2) × 10/3 = 24 × 10/3 = 80 → alternativa D",
-     "porque": "Base ABC de catetos 6 e 8.",
+     "conta": "V = (6 × 8)/2 × 10/3 → V = 24 × 10/3 → V = 80 cm³",
+     "porque": "Volume = (área da base × altura)/3, com altura AD = 10. O triângulo ABC é retângulo em C: área = (AC × BC)/2 = (6 × 8)/2 = 24 cm². É a alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -579,11 +548,11 @@
     "B": "120 sai de dividir por 2 em vez de 3: 24 × 10/2 = 120.",
     "C": "90 não confere: exigiria AD = 90 × 3/24 = 11,25, mas AD = √(200 − 100) = 10."
    },
-   "armadilha": "Esquecer o 1/3 do volume da pirâmide.",
+   "armadilha": "Esquecer o 1/3 do volume da pirâmide dá 24 × 10 = 240, alternativa A. O tetraedro tem um terço disso: 80 cm³.",
    "alerta": "",
    "essencial": {
     "pede": "O volume do tetraedro.",
-    "chave": "AB = 10, AD = 10, área de ABC = 24; volume 24 × 10/3 = 80.",
+    "chave": "AB = 10, AD = 10 e área de ABC = 24. Volume (24 × 10)/3 = 80.",
     "cuidado": "Volume de pirâmide tem o fator 1/3."
    }
   },
@@ -595,15 +564,15 @@
   ],
   "quadro": [
    {
-    "linha": "AB = √(36 + 64) = 10",
+    "linha": "AB² = 6² + 8² = 100 → AB = 10",
     "nota": "base"
    },
    {
-    "linha": "AD = √(200 − 100) = 10",
+    "linha": "AD² = (10√2)² − 10² = 200 − 100 = 100 → AD = 10",
     "nota": "altura"
    },
    {
-    "linha": "24 × 10/3 = 80",
+    "linha": "V = (6 × 8)/2 × 10/3 → V = 24 × 10/3 → V = 80 cm³",
     "nota": "volume"
    }
   ],
@@ -617,7 +586,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0030"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Peb73581d": {
   "n": "34",
@@ -638,26 +610,26 @@
    "pista": "Quantas pessoas têm mais de 50 anos e curso superior?",
    "passos": [
     {
-     "faz": "Interseção",
+     "faz": "Ache quem tem mais de 50 anos e curso superior",
      "conta": "18 − 8 = 10",
-     "porque": "Mais de 50 com superior.",
+     "porque": "Das 18 pessoas com mais de 50 anos (enunciado), 8 não têm curso superior; as outras 10 têm.",
      "tipo": "calcular"
     },
     {
-     "faz": "Condicional",
-     "conta": "10/25 = 2/5 → alternativa D",
-     "porque": "Entre os de curso superior.",
+     "faz": "Divida pelo grupo da condição",
+     "conta": "10/25 = 2/5",
+     "porque": "\"Se a pessoa tem curso superior\" restringe o sorteio às 25 com curso superior (enunciado); dessas, 10 têm mais de 50 anos. Probabilidade = casos que servem / total do grupo; simplifique por 5. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 2/5",
    "checagem": "Monte a tabela: superior 25 (10 com mais de 50, 15 com até 50); sem superior 15 (8 com mais de 50, 7 com até 50); totais 18 e 22 somam 40.",
    "erradas": {
-    "A": "3/4 não confere: 10 de 25 = 2/5.",
+    "A": "3/4 não sai de nenhuma divisão dos dados: 10/25 = 2/5, 15/25 = 3/5, 10/40 = 1/4, 10/18 = 5/9. E 3/4 de 25 daria 18,75 pessoas, que não é inteiro.",
     "B": "1/4 = 10/40 divide a interseção pelo grupo todo, sem restringir aos 25 de curso superior.",
     "C": "3/5 = 15/25 é a chance de ter até 50 anos entre os de curso superior."
    },
-   "armadilha": "Dividir por 18 (os de mais de 50) em vez de 25 (os de curso superior): 10/18 é a pergunta inversa.",
+   "armadilha": "Dividir os 10 pelo grupo todo de 40 pessoas: 10/40 = 1/4, alternativa B. A condição \"tem curso superior\" põe os 25 no denominador.",
    "alerta": "",
    "essencial": {
     "pede": "P(mais de 50 | curso superior).",
@@ -674,11 +646,11 @@
   "quadro": [
    {
     "linha": "18 − 8 = 10",
-    "nota": "interseção"
+    "nota": "mais de 50 e curso superior"
    },
    {
     "linha": "10/25 = 2/5",
-    "nota": "condicional"
+    "nota": "entre os de curso superior"
    }
   ],
   "visual": null,
@@ -691,7 +663,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0037"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9476593a": {
   "n": "28",
@@ -712,32 +687,32 @@
    "pista": "Quantos alunos tiraram cada nota?",
    "passos": [
     {
-     "faz": "Frequências",
-     "conta": "2: 1 | 5: 7 | 6: 3 | 7: 5 | 9: 2 | 10: 2 → 20 alunos",
-     "porque": "Pelo gráfico.",
+     "faz": "Leia quantos alunos tiraram cada nota",
+     "conta": "1 + 7 + 3 + 5 + 2 + 2 = 20",
+     "porque": "Cada barra diz quantos alunos tiraram aquela nota: nota 2, 1 aluno; nota 5, 7; nota 6, 3; nota 7, 5; nota 9, 2; nota 10, 2. As notas 1, 3, 4 e 8 não têm barra. Somando as alturas, dá os 20 alunos do enunciado.",
      "tipo": "localizar"
     },
     {
-     "faz": "Soma das notas",
-     "conta": "2 + 35 + 18 + 35 + 18 + 20 = 128",
-     "porque": "Nota × frequência.",
+     "faz": "Some as notas de todos os alunos",
+     "conta": "2 × 1 + 5 × 7 + 6 × 3 + 7 × 5 + 9 × 2 + 10 × 2 = 2 + 35 + 18 + 35 + 18 + 20 = 128",
+     "porque": "Cada aluno soma a sua nota: os 7 alunos com nota 5 contribuem 5 × 7 = 35, e assim por diante. Multiplicar cada nota pelo número de alunos e somar dá o total de pontos da turma.",
      "tipo": "calcular"
     },
     {
-     "faz": "Média",
-     "conta": "128/20 = 6,4 → alternativa B",
-     "porque": "Divida por 20.",
+     "faz": "Divida pelo número de alunos",
+     "conta": "128/20 = 6,4",
+     "porque": "A média aritmética é a soma de todas as notas dividida pelo número de alunos, 20: 6,4, alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 6,4",
-   "checagem": "Por desvios em torno de 6: 1 × (−4) + 7 × (−1) + 3 × 0 + 5 × 1 + 2 × 3 + 2 × 4 = −4 − 7 + 5 + 6 + 8 = 8; 6 + 8/20 = 6,4.",
+   "checagem": "Por desvios em torno de 6: 1 × (−4) + 7 × (−1) + 3 × 0 + 5 × 1 + 2 × 3 + 2 × 4 = −4 − 7 + 5 + 6 + 8 = 8. Então a média é 6 + 8/20 = 6,4.",
    "erradas": {
-    "A": "6,2 não confere: a soma das notas é 128, e 128/20 = 6,4.",
-    "C": "Quem marca C esquece a barra baixa da nota 2, com só 1 aluno. A soma cai para 126 e a turma para 19: 126/19 ≈ 6,6. Mas os 20 alunos contam: 128/20 = 6,4.",
-    "D": "6,8 não confere: a soma das notas é 128, e 128/20 = 6,4."
+    "A": "Média 6,2 exigiria soma 20 × 6,2 = 124 pontos; pelo gráfico a soma é 128, e 128/20 = 6,4.",
+    "C": "Quem marca C deixa de fora a barra baixinha da nota 2, com 1 aluno: a soma cai para 126 e a turma para 19, e 126/19 ≈ 6,63, perto de 6,6. Os 20 alunos contam: 128/20 = 6,4.",
+    "D": "Média 6,8 exigiria soma 20 × 6,8 = 136 pontos; pelo gráfico a soma é 128, e 128/20 = 6,4."
    },
-   "armadilha": "Fazer a média das notas que aparecem (2, 5, 6, 7, 9, 10), sem pesar pela frequência.",
+   "armadilha": "Deixar de fora a barra baixinha da nota 2, com 1 aluno: 126/19 ≈ 6,63, e marcar a mais próxima, a alternativa C. Os 20 alunos contam: 128/20 = 6,4.",
    "alerta": "",
    "essencial": {
     "pede": "A média da turma.",
@@ -753,12 +728,12 @@
   ],
   "quadro": [
    {
-    "linha": "2 + 35 + 18 + 35 + 18 + 20 = 128",
-    "nota": "Soma das notas"
+    "linha": "2 × 1 + 5 × 7 + 6 × 3 + 7 × 5 + 9 × 2 + 10 × 2 = 2 + 35 + 18 + 35 + 18 + 20 = 128",
+    "nota": "soma das notas"
    },
    {
     "linha": "128/20 = 6,4",
-    "nota": "Média"
+    "nota": "média"
    }
   ],
   "visual": null,
@@ -771,6 +746,9 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0038"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

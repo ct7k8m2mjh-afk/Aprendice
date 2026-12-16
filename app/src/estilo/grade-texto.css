@@ -19,23 +19,9 @@ html.grade-texto {
   --gt-topo: var(--gt-meio);                /* espaço entre a barra do topo e a primeira linha do conteúdo */
 }
 
-/* ---- a grade sai do body e passa para a coluna principal, ancorada no canto do conteúdo ---- */
-html.grade-texto body, html.grade-texto .casca.em-materia { background-image: none; }
-html.grade-texto .principal {
-  /* x: canto esquerdo do .conteudo (também quando ele fica centralizado acima de --pag-max). Em background-position,
-     50% = (largura - 48)/2; somando 24 px - pag-max/2 + pag-x dá a mesma fase da borda do conteúdo centralizado. */
-  --gt-x: max(var(--pag-x), calc(50% + var(--gt-meio) - var(--pag-max) / 2 + var(--pag-x)));
-  --gt-y: calc(var(--topo) + var(--gt-topo));
-  background-image:
-    linear-gradient(to right, transparent calc(var(--margem-x) - 1px), var(--margem) calc(var(--margem-x) - 1px),
-      var(--margem) calc(var(--margem-x) + 1px), transparent calc(var(--margem-x) + 1px)),
-    linear-gradient(to right, var(--quadro) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--quadro) 1px, transparent 1px);
-  background-size: 100% 100%, var(--gt-passo) var(--gt-passo), var(--gt-passo) var(--gt-passo);
-  /* vertical: a linha de 1 px fica logo à esquerda da borda do texto; horizontal: logo abaixo da base das letras */
-  background-position: 0 0, calc(var(--gt-x) - 1px) 0, 0 var(--gt-y);
-  background-repeat: no-repeat, repeat, repeat;
-}
+/* ---- a grade fica na coluna do conteúdo, ancorada no canto do conteúdo, e só dentro das matérias (estilo/fundo.css,
+   fundo aprovado pelo dono em 13/12/2026): a borda esquerda do texto cai numa linha vertical e a primeira linha
+   horizontal fica meia linha (--gt-topo) abaixo da barra do topo ---- */
 html.grade-texto .conteudo { padding-top: var(--gt-topo); }
 
 /* ---- títulos direto sobre a folha: uma linha por quadrado ---- */

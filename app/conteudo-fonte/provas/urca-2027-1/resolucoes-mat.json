@@ -520,12 +520,12 @@
     {
      "faz": "Junte a soma num só logaritmo",
      "conta": "f(n) = log (3/1 × 4/2 × 5/3 × … × (n + 2)/n)",
-     "porque": "Soma de logaritmos na mesma base é o logaritmo do produto.",
+     "porque": "Soma de logaritmos na mesma base é o logaritmo do produto, porque log de um número é o expoente de 10 que dá esse número, e multiplicar potências de 10 soma os expoentes.",
      "tipo": "calcular"
     },
     {
      "faz": "Cancele numeradores e denominadores",
-     "conta": "3 × 4 × 5 × … × (n + 2) ÷ (1 × 2 × 3 × … × n) = ((n + 1)(n + 2))/2",
+     "conta": "(3 × 4 × 5 × … × (n + 2))/(1 × 2 × 3 × … × n) = ((n + 1)(n + 2))/2",
      "porque": "Os fatores de 3 até n aparecem em cima e embaixo e se cancelam; sobram (n + 1)(n + 2) em cima e 1 × 2 embaixo.",
      "tipo": "calcular"
     },
@@ -537,27 +537,26 @@
     },
     {
      "faz": "Resolva e confira o domínio",
-     "conta": "(n + 1)(n + 2) = 20 → n² + 3n − 18 = 0 → n = 3 ou n = −6",
-     "porque": "Só n = 3 pertence a X; −6 não está no domínio, então há um único valor.",
+     "conta": "n² + 3n + 2 = 20 → n² + 3n − 18 = 0 → (n − 3)(n + 6) = 0 → n = 3 ou n = −6",
+     "porque": "Abra o produto e passe o 20 para a esquerda. Para fatorar, procure dois números com soma 3 e produto −18: 6 e −3. Só n = 3 pertence a X, o domínio (os valores de n que a função aceita: 3, 4, 5, …); −6 fica de fora.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "n = 3 → alternativa C",
-     "porque": "Existe exatamente um n em X, e ele é 3.",
+     "porque": "Existe exatamente um n em X, e ele é 3: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — n = 3",
    "checagem": "Substitua n = 3 direto na soma: log 3 + log 2 + log (5/3) = log (3 × 2 × 5/3) = log 10 = 1. Fecha.",
    "erradas": {
-    "A": "5 não confere: com n = 5 o produto é (6 × 7)/2 = 21, e log 21 ≈ 1,32, não 1.",
-    "B": "4 não confere: com n = 4 o produto é (5 × 6)/2 = 15, e log 15 ≈ 1,18, não 1.",
-    "D": "D sai de contar a raiz n = −6 da equação n² + 3n − 18 = 0; ela não pertence a X = {3, 4, 5, …}.",
-    "E": "E não confere: n = 3 está em X e dá f(3) = log 10 = 1."
+    "A": "5 sai de fatorar (n + 1)(n + 2) = 20 como 4 × 5 e tomar o 5 como n. Mas o 5 é n + 2, então n = 3. Conferindo: com n = 5 o produto seria (6 × 7)/2 = 21, e log 21 não é 1.",
+    "B": "4 sai de fatorar (n + 1)(n + 2) = 20 como 4 × 5 e tomar o 4 como n. Mas o 4 é n + 1, então n = 3. Conferindo: com n = 4 o produto seria (5 × 6)/2 = 15, e log 15 não é 1.",
+    "D": "Contar também a raiz n = −6 de n² + 3n − 18 = 0 dá dois números. Mas X = {3, 4, 5, …} só tem inteiros a partir de 3, e −6 fica de fora.",
+    "E": "Quem esquece o 2 do denominador chega a (n + 1)(n + 2) = 10, isto é, n² + 3n − 8 = 0, que não tem raiz inteira, e conclui que nenhum n serve. Com o 2, (n + 1)(n + 2) = 20 e n = 3 está em X."
    },
-   "armadilha": "Somar as frações em vez de multiplicá-las: soma de logaritmos é logaritmo do produto.",
-   "alerta": "",
+   "armadilha": "Fatorar 20 = 4 × 5 e tomar o 4 como n, marcando a alternativa B (ou o 5, alternativa A). Em (n + 1)(n + 2) = 4 × 5, o 4 é n + 1 e o 5 é n + 2, então n = 3.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa C, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O n em X para o qual a soma dos logaritmos vale 1.",
     "chave": "O produto das frações é telescópico e vale ((n + 1)(n + 2))/2; igualado a 10, dá n = 3.",
@@ -572,27 +571,27 @@
   ],
   "quadro": [
    {
-    "linha": "f(n) = log (3/1 × 4/2 × … × (n + 2)/n)",
+    "linha": "f(n) = log (3/1 × 4/2 × 5/3 × … × (n + 2)/n)",
     "nota": "soma de logs vira log do produto"
    },
    {
-    "linha": "f(n) = log (((n + 1)(n + 2))/2)",
-    "nota": "os fatores do meio se cancelam"
+    "linha": "(3 × 4 × 5 × … × (n + 2))/(1 × 2 × 3 × … × n) = ((n + 1)(n + 2))/2",
+    "nota": "os fatores de 3 a n se cancelam"
    },
    {
     "linha": "((n + 1)(n + 2))/2 = 10",
     "nota": "log A = 1 ⇔ A = 10"
    },
    {
-    "linha": "(n + 1)(n + 2) = 10 × 2",
-    "nota": "o 2 que divide passa multiplicando"
+    "linha": "(n + 1)(n + 2) = 10 × 2 = 20",
+    "nota": "o 2 passa multiplicando"
    },
    {
-    "linha": "(n + 1)(n + 2) = 20",
-    "nota": "4 × 5 = 20, logo n + 1 = 4"
+    "linha": "n² + 3n − 18 = 0",
+    "nota": "o 20 passa subtraindo"
    },
    {
-    "linha": "n = 3",
+    "linha": "n = 3 ou n = −6",
     "nota": "−6 está fora de X"
    }
   ],
@@ -614,7 +613,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P17552d28": {
   "n": "22",
@@ -652,44 +654,43 @@
    "passos": [
     {
      "faz": "Escreva a condição de existência",
-     "conta": "10^(2x) − (m + 2)·10ˣ + 2m > 0",
-     "porque": "Raiz quadrada no denominador: o radicando não pode ser negativo nem zero.",
+     "conta": "10^(2x) − (m + 2) × 10ˣ + 2m > 0",
+     "porque": "Raiz quadrada no denominador: o radicando (o que está dentro da raiz) não pode ser negativo nem zero.",
      "tipo": "localizar"
     },
     {
      "faz": "Troque 10ˣ por y e fatore",
      "conta": "y² − (m + 2)y + 2m = (y − 2)(y − m) > 0",
-     "porque": "Soma das raízes m + 2 e produto 2m: as raízes são 2 e m.",
+     "porque": "Com y = 10ˣ, 10^(2x) = (10ˣ)² = y², porque potência de potência multiplica os expoentes. Abrindo, (y − 2)(y − m) = y² − my − 2y + 2m = y² − (m + 2)y + 2m: as raízes (valores que zeram) são 2 e m.",
      "tipo": "calcular"
     },
     {
      "faz": "Traduza o domínio dado para y",
-     "conta": "x < log 2 ⇔ y < 2 | x > log 3 ⇔ y > 3",
-     "porque": "10ˣ é crescente, então log 2 e log 3 viram 2 e 3.",
+     "conta": "10^(log 2) = 2 | 10^(log 3) = 3",
+     "porque": "log 2 é o expoente que leva 10 a 2 (log é o logaritmo na base 10). Como 10ˣ cresce com x, x < log 2 é o mesmo que y < 2, e x > log 3 o mesmo que y > 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Compare as raízes",
-     "conta": "(y − 2)(y − m) > 0 ⇔ y < 2 ou y > m → m = 3",
+     "conta": "y < 2 ou y > m | y < 2 ou y > 3 | m = 3",
      "porque": "O produto é positivo fora das raízes; a raiz maior tem de ser 3.",
      "tipo": "comparar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "m = 3 → alternativa C",
-     "porque": "Com m = 3 o domínio fica exatamente (−∞, log 2) ∪ (log 3, +∞).",
+     "porque": "Com m = 3 o domínio fica exatamente (−∞, log 2) ∪ (log 3, +∞): alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — m = 3",
    "checagem": "Substitua m = 3: 10^(2x) − 5·10ˣ + 6 = (10ˣ − 2)(10ˣ − 3), que se anula em x = log 2 e x = log 3 e é positivo fora desse intervalo. Fecha.",
    "erradas": {
-    "A": "m = 1 não confere: as raízes seriam y = 1 e y = 2, e o domínio ficaria (−∞, 0) ∪ (log 2, +∞).",
-    "B": "m = 2 não confere: (y − 2)² > 0 vale para todo y ≠ 2, e o domínio seria ℝ menos o ponto log 2.",
-    "D": "m = 4 não confere: o domínio seria (−∞, log 2) ∪ (log 4, +∞).",
+    "A": "m = 1 sai de igualar o coeficiente m + 2 à raiz maior 3. Mas m + 2 é a soma das raízes; com m = 1 as raízes seriam y = 1 e y = 2, e o domínio ficaria (−∞, 0) ∪ (log 2, +∞).",
+    "B": "m = 2 sai de ver log 2 no domínio e achar que m é 2. Mas a raiz 2 já está fixa; com m = 2 o radicando é (y − 2)², positivo para todo y ≠ 2, e o domínio seria ℝ menos o ponto log 2.",
+    "D": "m = 4 sai de igualar m + 2 ao produto das raízes, 2 × 3 = 6. O m + 2 é a soma, 2 + 3 = 5, que dá m = 3; com m = 4 o domínio seria (−∞, log 2) ∪ (log 4, +∞).",
     "E": "m = 6 sai de tomar m como o produto das raízes 2 × 3 = 6, confundindo m com o termo independente 2m; com m = 6 o domínio seria (−∞, log 2) ∪ (log 6, +∞)."
    },
-   "armadilha": "Ver log 2 e log 3 e esquecer que, em y = 10ˣ, eles valem 2 e 3: as raízes do trinômio são 2 e m.",
+   "armadilha": "Ver log 2 no domínio e tomar m = 2, alternativa B: em y = 10ˣ, log 2 e log 3 viram 2 e 3; a raiz 2 já está fixa e m é a outra, 3.",
    "alerta": "",
    "essencial": {
     "pede": "O m que faz o domínio ser (−∞, log 2) ∪ (log 3, +∞).",
@@ -705,24 +706,20 @@
   ],
   "quadro": [
    {
-    "linha": "10^(2x) − (m + 2)·10ˣ + 2m > 0",
+    "linha": "10^(2x) − (m + 2) × 10ˣ + 2m > 0",
     "nota": "radicando positivo"
    },
    {
-    "linha": "y² − (m + 2)y + 2m > 0",
-    "nota": "y = 10ˣ"
+    "linha": "y² − (m + 2)y + 2m = (y − 2)(y − m) > 0",
+    "nota": "y = 10ˣ; raízes 2 e m"
    },
    {
-    "linha": "(y − 2)(y − m) > 0",
-    "nota": "raízes 2 e m"
+    "linha": "10^(log 2) = 2 | 10^(log 3) = 3",
+    "nota": "domínio dado em y"
    },
    {
     "linha": "y < 2 ou y > 3",
-    "nota": "domínio dado, com 10^(log 2) = 2 e 10^(log 3) = 3"
-   },
-   {
-    "linha": "m = 3",
-    "nota": "a outra raiz é 3"
+    "nota": "domínio dado: a outra raiz m é 3"
    }
   ],
   "visual": null,
@@ -743,7 +740,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0058"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P191c7778": {
   "n": "19",
@@ -758,8 +758,8 @@
    "antes": {
     "texto": "Para ir de a_1 até a_11 você dá 10 passos, e cada passo soma uma diferença: a_11 = a_1 + d_1 + d_2 + ... + d_10. As diferenças formam uma PA (5, 7, 9, ...), então essa soma sai pela fórmula da soma da PA.",
     "formulas": [
-     "d_n = d_1 + (n − 1)·r",
-     "soma da PA = ((primeiro + último) · quantidade)/2"
+     "d_n = d_1 + (n − 1) × r",
+     "soma da PA = ((primeiro + último) × quantidade)/2"
     ],
     "simbolos": [
      [
@@ -781,19 +781,19 @@
     {
      "faz": "Escreva a_11 com as diferenças",
      "conta": "a_11 = a_1 + d_1 + d_2 + ... + d_10",
-     "porque": "De a_1 a a_11 são 10 passos; cada passo soma uma diferença.",
+     "porque": "d_n = a_(n+1) − a_n é a diferença entre um termo e o seguinte. De a_1 a a_11 são 10 passos; cada passo soma uma diferença.",
      "tipo": "localizar"
     },
     {
      "faz": "Ache a 10ª diferença",
      "conta": "d_10 = 5 + (10 − 1) × 2 = 5 + 18 = 23",
-     "porque": "Termo geral da PA das diferenças, com d_1 = 5 e razão 2.",
+     "porque": "As diferenças formam uma PA (progressão aritmética: cada termo é o anterior mais um valor fixo, a razão). Termo geral: d_n = d_1 + (n − 1) × r, com d_1 = 5, r = 2 e n = 10.",
      "tipo": "calcular"
     },
     {
      "faz": "Some as 10 diferenças",
      "conta": "((5 + 23) × 10)/2 = 140",
-     "porque": "Soma da PA: primeiro mais último, vezes a quantidade, dividido por 2.",
+     "porque": "Soma da PA: (primeiro + último) × quantidade/2, com primeiro d_1 = 5, último d_10 = 23 e 10 diferenças.",
      "tipo": "calcular"
     },
     {
@@ -804,25 +804,25 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "142 → alternativa C",
-     "porque": "O 11º termo é 142.",
+     "conta": "",
+     "porque": "O 11º termo é 142: alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 142",
    "checagem": "Continuando a lista: 2, 7, 14, 23, 34, 47, 62, 79, 98, 119, 142 (somando 5, 7, 9, ..., 23). Ou pela fórmula a_n = n² + 2n − 1, que dá 2, 7, 14, 23 e, em n = 11, 121 + 22 − 1 = 142.",
    "erradas": {
-    "A": "121 não confere: está entre a_10 = 119 e a_11 = 142, então não é termo da sequência. Coincide com 11², mas a fórmula dos termos é n² + 2n − 1.",
+    "A": "121 não confere: fica entre a_10 = 119 e a_11 = 142, então não é termo da sequência.",
     "B": "132 não confere: também fica entre a_10 = 119 e a_11 = 142, sem ser termo da sequência.",
     "D": "152 sai de errar o termo geral das diferenças: d_10 = 5 + 10 × 2 = 25 em vez de 23; soma ((5 + 25) × 10)/2 = 150 e 2 + 150 = 152.",
     "E": "161 não confere: a_11 − a_1 = 159 teria de ser a soma de 10 diferenças ímpares (5, 7, 9, ...), e soma de 10 ímpares é par; 159 é ímpar."
    },
-   "armadilha": "De a_1 a a_11 são 10 diferenças, e a 10ª diferença é 5 + 9 × 2 = 23, não 5 + 10 × 2.",
-   "alerta": "",
+   "armadilha": "Usar d_10 = 5 + 10 × 2 = 25 leva a 2 + 150 = 152, alternativa D; a 10.ª diferença é 5 + 9 × 2 = 23.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram de forma independente e chegaram à alternativa C, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O 11º termo de (2, 7, 14, 23, ...).",
     "chave": "a_11 = 2 + (5 + 7 + ... + 23) = 2 + 140 = 142.",
-    "cuidado": "São 10 diferenças, e o termo geral usa (n − 1)·r."
+    "cuidado": "São 10 diferenças, e o termo geral usa (n − 1) × r."
    }
   },
   "caminhos": [
@@ -833,11 +833,11 @@
   ],
   "quadro": [
    {
-    "linha": "a_11 = a_1 + d_1 + ... + d_10",
+    "linha": "a_11 = a_1 + d_1 + d_2 + ... + d_10",
     "nota": "10 passos"
    },
    {
-    "linha": "d_10 = 5 + 9 × 2 = 23",
+    "linha": "d_10 = 5 + (10 − 1) × 2 = 5 + 18 = 23",
     "nota": "última diferença"
    },
    {
@@ -845,12 +845,8 @@
     "nota": "soma das diferenças"
    },
    {
-    "linha": "2 + 140 = 142",
-    "nota": "a_11"
-   },
-   {
-    "linha": "resposta: 142 (C)",
-    "nota": "conclusão"
+    "linha": "a_11 = 2 + 140 = 142",
+    "nota": "11.º termo"
    }
   ],
   "visual": null,
@@ -881,7 +877,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P9e621521": {
   "n": "18",
@@ -896,7 +895,8 @@
    "antes": {
     "texto": "Escreva tg x e cotg x em seno e cosseno. As duas frações passam a ter o mesmo denominador, cos x − sen x, e no numerador aparece cos²x − sen²x, uma diferença de quadrados que se fatora e cancela.",
     "formulas": [
-     "tg x = sen x / cos x ; cotg x = cos x / sen x",
+     "tg x = sen x/cos x",
+     "cotg x = cos x/sen x",
      "a² − b² = (a − b)(a + b)"
     ],
     "simbolos": [
@@ -915,13 +915,13 @@
     {
      "faz": "Arrume a 1ª fração",
      "conta": "cos x/(1 − sen x/cos x) → cos x/((cos x − sen x)/cos x) → cos²x/(cos x − sen x)",
-     "porque": "Dividir por uma fração é multiplicar pelo inverso: o cos x de baixo sobe.",
+     "porque": "Tangente é seno sobre cosseno, tg x = sen x/cos x. No denominador, 1 = cos x/cos x junta as frações; dividir por uma fração é multiplicar pelo inverso: o cos x de baixo sobe.",
      "tipo": "calcular"
     },
     {
      "faz": "Arrume a 2ª fração",
      "conta": "sen x/(cos x/sen x − 1) → sen x/((cos x − sen x)/sen x) → sen²x/(cos x − sen x)",
-     "porque": "Mesmo movimento: o sen x de baixo sobe.",
+     "porque": "Cotangente é cosseno sobre seno, cotg x = cos x/sen x. Mesmo movimento: 1 = sen x/sen x e o sen x de baixo sobe.",
      "tipo": "calcular"
     },
     {
@@ -933,26 +933,25 @@
     {
      "faz": "Fatore e cancele",
      "conta": "(cos x − sen x)(cos x + sen x)/(cos x − sen x) → cos x + sen x",
-     "porque": "Diferença de quadrados; cos x − sen x ≠ 0 porque tg x ≠ 1 no domínio.",
+     "porque": "Diferença de quadrados: cos²x − sen²x = (cos x − sen x)(cos x + sen x), como 9 − 4 = (3 − 2)(3 + 2). O fator cos x − sen x cancela; ele não é zero, porque quando cos x = sen x a tangente vale 1 e o 1 − tg x do enunciado zera.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "E = sen x + cos x → alternativa A",
-     "porque": "É a expressão da letra A.",
+     "porque": "cos x + sen x é a expressão da alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — sen x + cos x",
-   "checagem": "Teste com x = π/6: cos x/(1 − tg x) ≈ 2,049 e sen x/(cotg x − 1) ≈ 0,683, logo E ≈ 1,366; e sen x + cos x = 0,5 + 0,866 = 1,366. Fecha.",
+   "checagem": "Teste com x = π/6: cos x/(1 − tg x) ≈ 2,049 e sen x/(cotg x − 1) ≈ 0,683, logo E ≈ 1,366. E sen x + cos x = 0,5 + 0,866 = 1,366. Fecha.",
    "erradas": {
-    "B": "B não confere: em x = π/6, sen x − cos x ≈ −0,366, mas E ≈ 1,366.",
-    "C": "C não confere: em x = π/6, tg x ≈ 0,577, mas E ≈ 1,366.",
-    "D": "D não confere: em x = π/6, sec x + cotg x ≈ 1,155 + 1,732 = 2,887, mas E ≈ 1,366.",
-    "E": "E não confere: em x = π/6, E ≈ 1,366, não 1; cos²x − sen²x não é a relação fundamental, que tem sinal de mais."
+    "B": "Em x = π/6, sen x − cos x = 0,5 − 0,866 ≈ −0,366, mas E ≈ 1,366.",
+    "C": "Em x = π/6, tg x ≈ 0,577, mas E ≈ 1,366.",
+    "D": "Em x = π/6, sec x + cotg x ≈ 1,155 + 1,732 = 2,887, mas E ≈ 1,366.",
+    "E": "Em x = π/6, E ≈ 2,049 − 0,683 = 1,366, e não 1."
    },
-   "armadilha": "Ver cos²x − sen²x e trocar por 1: a relação fundamental é com soma; a diferença se fatora em (cos x − sen x)(cos x + sen x).",
-   "alerta": "",
+   "armadilha": "Marcar sen x − cos x (alternativa B), que difere da resposta só no sinal do cosseno: depois de cancelar cos x − sen x, sobra cos x + sen x, com sinal de mais. Em x = π/6, E ≈ 1,366 e sen x − cos x ≈ −0,366.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa A, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "A forma simplificada de E.",
     "chave": "Em seno e cosseno, E = (cos²x − sen²x)/(cos x − sen x) = cos x + sen x.",
@@ -967,11 +966,11 @@
   ],
   "quadro": [
    {
-    "linha": "cos x/(1 − tg x) = cos²x/(cos x − sen x)",
+    "linha": "cos²x/(cos x − sen x)",
     "nota": "tg x = sen x/cos x"
    },
    {
-    "linha": "sen x/(cotg x − 1) = sen²x/(cos x − sen x)",
+    "linha": "sen²x/(cos x − sen x)",
     "nota": "cotg x = cos x/sen x"
    },
    {
@@ -979,7 +978,7 @@
     "nota": "mesmo denominador"
    },
    {
-    "linha": "E = (cos x − sen x)(cos x + sen x)/(cos x − sen x) = cos x + sen x",
+    "linha": "cos x + sen x",
     "nota": "diferença de quadrados"
    }
   ],
@@ -1006,7 +1005,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0062"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P62f8e05c": {
   "n": "29",
@@ -1023,7 +1025,7 @@
     "formulas": [
      "raio inscrito no triângulo retângulo: r = (cateto + cateto − hipotenusa)/2",
      "volume do prisma = área da base × altura",
-     "volume da esfera = (4/3)·π·R³"
+     "volume da esfera = (4/3) × π × R³"
     ],
     "simbolos": [
      [
@@ -1045,13 +1047,13 @@
     {
      "faz": "Ache a hipotenusa",
      "conta": "√(9² + 12²) → √(81 + 144) → √225 → 15 cm",
-     "porque": "Teorema de Pitágoras na base.",
+     "porque": "Teorema de Pitágoras no triângulo da base: hipotenusa² = 9² + 12².",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o raio inscrito na base",
      "conta": "r = (9 + 12 − 15)/2 → r = 6/2 → r = 3 cm",
-     "porque": "No triângulo retângulo, o raio inscrito é a soma dos catetos menos a hipotenusa, dividida por 2.",
+     "porque": "O círculo inscrito é o maior que cabe no triângulo, encostando nos três lados. No triângulo retângulo, o raio dele é a soma dos catetos menos a hipotenusa, dividida por 2.",
      "tipo": "calcular"
     },
     {
@@ -1062,30 +1064,30 @@
     },
     {
      "faz": "Calcule os dois volumes",
-     "conta": "V_prisma = (9 × 12)/2 × 10 → 540 | V_bola = (4/3)·π·3³ → 36π",
-     "porque": "A base é metade do retângulo 9 × 12; 3³ = 27 e (4/3) × 27 = 36.",
+     "conta": "V_prisma = (9 × 12)/2 × 10 → 540 | V_bola = (4/3) × π × 3³ → 36π",
+     "porque": "Prisma: volume = área da base × altura, e a base é metade do retângulo 9 × 12. Esfera: volume = (4/3) × π × R³, com R = 3: 3³ = 27 e (4/3) × 27 = 36.",
      "tipo": "calcular"
     },
     {
-     "faz": "Subtraia e ligue à alternativa",
-     "conta": "540 − 36π cm³ → alternativa C",
-     "porque": "A região que não é bola é o prisma menos a bola.",
+     "faz": "Subtraia a bola do prisma",
+     "conta": "540 − 36π cm³",
+     "porque": "A região que não é bola é o prisma menos a bola. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — 540 − 36π",
    "checagem": "Confira o raio pela área: área = r × semiperímetro, 54 = r × (9 + 12 + 15)/2 = r × 18, logo r = 3 cm.",
    "erradas": {
-    "A": "540 − 12π sai de usar o raio ao quadrado no volume da esfera: (4/3)·π·3² = 12π. O volume usa R³.",
+    "A": "540 − 12π sai de usar o raio ao quadrado no volume da esfera: (4/3) × π × 3² = 12π. O volume da esfera usa R³: (4/3) × π × 3³ = 36π.",
     "B": "540 − 24π não confere: 24π = (4/3)πR³ dá R³ = 18 e R ≈ 2,62 cm, menor que o raio inscrito de 3 cm.",
     "D": "540 − 108π/5 não confere: (4/3)πR³ = 108π/5 dá R³ = 16,2 e R ≈ 2,53 cm; uma bola maior, de raio 3, cabe.",
     "E": "540 − 48π não confere: 48π = (4/3)πR³ dá R³ = 36 e R ≈ 3,30 cm, maior que 3 cm; essa bola não cabe na base."
    },
    "armadilha": "A altura de 10 cm não decide o raio: a bola esbarra primeiro nas faces laterais, então R é o raio inscrito do triângulo, 3 cm.",
-   "alerta": "",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. Dois especialistas resolveram a questão de forma independente e chegaram à alternativa C, a mesma letra do gabarito preliminar.",
    "essencial": {
     "pede": "O volume do prisma fora da maior bola que cabe nele.",
-    "chave": "R = (9 + 12 − 15)/2 = 3 cm < 5 cm; 540 − (4/3)π·27 = 540 − 36π.",
+    "chave": "R = (9 + 12 − 15)/2 = 3 cm, e 2R = 6 cm cabe nos 10 cm de altura. Volume: 540 − (4/3) × π × 27 = 540 − 36π.",
     "cuidado": "Compare o diâmetro inscrito com a altura antes de escolher o raio."
    }
   },
@@ -1097,23 +1099,23 @@
   ],
   "quadro": [
    {
-    "linha": "√(9² + 12²) = √225 = 15",
+    "linha": "√(9² + 12²) → √(81 + 144) → √225 → 15",
     "nota": "hipotenusa"
    },
    {
-    "linha": "r = (9 + 12 − 15)/2 = 3",
+    "linha": "r = (9 + 12 − 15)/2 → r = 6/2 → r = 3",
     "nota": "raio inscrito"
    },
    {
-    "linha": "6 < 10 → R = 3",
+    "linha": "2r = 6 cm < 10 cm → R = 3 cm",
     "nota": "a base limita a bola"
    },
    {
-    "linha": "V = (9 · 12)/2 · 10 = 540",
+    "linha": "V_prisma = (9 × 12)/2 × 10 → 540",
     "nota": "volume do prisma"
    },
    {
-    "linha": "(4/3)·π·3³ = 36π",
+    "linha": "V_bola = (4/3) × π × 3³ → 36π",
     "nota": "volume da bola"
    },
    {
@@ -1144,7 +1146,10 @@
    "fontes_web": [],
    "data": "2026-11-13",
    "lote": "mat-0063"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P91be7e83": {
   "n": "30",
@@ -1185,8 +1190,8 @@
    "passos": [
     {
      "faz": "Calcule as duas inclinações",
-     "conta": "AB: (m − 2)/(3 − 1) = (m − 2)/2\nAC: (m² − 4m + 5 − 2)/(m + 1 − 1) = (m² − 4m + 3)/m",
-     "porque": "Alinhados significa mesma inclinação a partir de A. Para m = 0, C = (1, 5) fica na vertical de A, e B = (3, 0) não, então m = 0 não serve.",
+     "conta": "AB: (m − 2)/(3 − 1) = (m − 2)/2 | AC: (m² − 4m + 5 − 2)/(m + 1 − 1) = (m² − 4m + 3)/m",
+     "porque": "Inclinação = (y₂ − y₁)/(x₂ − x₁). Pontos alinhados (colineares) estão na mesma reta, então a inclinação de A até B é a mesma de A até C. Para m = 0, C = (1, 5) fica na vertical de A, e B = (3, 0) não, então m = 0 não serve.",
      "tipo": "calcular"
     },
     {
@@ -1203,8 +1208,8 @@
     },
     {
      "faz": "Confira as raízes e some",
-     "conta": "Δ = 36 − 24 = 12 > 0 → soma = −(−6)/1 = 6",
-     "porque": "Com Δ positivo há duas raízes reais (3 − √3 e 3 + √3), e a soma é −b/a. A soma pedida é 6, alternativa E.",
+     "conta": "Δ = 36 − 24 = 12 | soma = −(−6)/1 = 6",
+     "porque": "Δ = b² − 4ac (a = 1, b = −6, c = 6) positivo: há duas raízes reais, 3 − √3 e 3 + √3. Somando as raízes da fórmula de Bhaskara, (−b + √Δ)/(2a) + (−b − √Δ)/(2a), os √Δ se cancelam e sobra −b/a. A soma pedida é 6, alternativa E.",
      "tipo": "concluir"
     }
    ],
@@ -1244,7 +1249,7 @@
     "nota": "tudo para um lado"
    },
    {
-    "linha": "Δ = 12 > 0 → soma = −b/a = 6",
+    "linha": "Δ = 36 − 24 = 12 | soma = −(−6)/1 = 6",
     "nota": "soma das raízes"
    }
   ],
@@ -1277,7 +1282,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0064"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P45312a17": {
   "n": "26",
@@ -1318,26 +1326,20 @@
    "passos": [
     {
      "faz": "Liste os valores possíveis de y",
-     "conta": "y par em S: 2, 4, 6 → 3 valores",
-     "porque": "A relação exige y par; os ímpares nunca formam par válido.",
+     "conta": "y par em S: y = 2, 4 ou 6 (3 valores)",
+     "porque": "Cada par (X, y) junta um conjunto X de 3 elementos de S = {1, 2, 3, 4, 5, 6} com um número y de S. A relação só vale com y dentro de X e y par; os ímpares nunca formam par válido.",
      "tipo": "localizar"
     },
     {
      "faz": "Conte os X que contêm um y fixo",
-     "conta": "C(5, 2) = (5 · 4)/2 = 10",
-     "porque": "Com y dentro de X, faltam 2 dos 3 elementos, escolhidos entre os outros 5 números de S.",
+     "conta": "C(5, 2) = (5 × 4)/2 = 10",
+     "porque": "C(5, 2) (combinação) é o número de grupos de 2 escolhidos entre 5, sem ordem. Com y dentro de X, faltam os outros 2 dos 3 elementos, escolhidos entre os 5 números de S diferentes de y; 5 × 4 conta cada dupla duas vezes, por isso divide por 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Multiplique pelos valores de y",
-     "conta": "3 · 10 = 30",
-     "porque": "Cada um dos 3 valores pares tem 10 conjuntos que o contêm, e pares com y diferentes são pares diferentes.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "30 pares → alternativa C",
-     "porque": "A pergunta é o número de pares ordenados (X, y) que satisfazem a relação.",
+     "conta": "3 × 10 = 30",
+     "porque": "Cada um dos 3 valores pares tem 10 conjuntos que o contêm, e pares com y diferentes são pares diferentes. São 30 pares, alternativa C.",
      "tipo": "concluir"
     }
    ],
@@ -1345,11 +1347,11 @@
    "checagem": "Conte pelo X: dos C(6, 3) = 20 conjuntos, 1 não tem par ({1, 3, 5}), 9 têm um par (3 · C(3, 2)), 9 têm dois pares (C(3, 2) · 3) e 1 tem três ({2, 4, 6}). Pares: 0 + 9 + 18 + 3 = 30.",
    "erradas": {
     "A": "20 sai de C(6, 3) = 20: é o número de conjuntos X, e não o número de pares (X, y); um mesmo X pode formar par com até três valores de y.",
-    "B": "24 não confere: trocando 1 ↔ 2, 3 ↔ 4 e 5 ↔ 6, pares viram ímpares; então metade das 20 · 3 = 60 posições nos conjuntos é de número par: 30.",
-    "D": "36 não confere: trocando 1 ↔ 2, 3 ↔ 4 e 5 ↔ 6, pares viram ímpares; então metade das 20 · 3 = 60 posições nos conjuntos é de número par: 30.",
-    "E": "60 sai de esquecer que y tem de ser par: cada um dos 20 conjuntos tem 3 elementos, e 20 · 3 = 60 conta também os y ímpares."
+    "B": "24 não confere: nenhum caminho comum chega a 24. Teste: cada um dos 3 valores pares está em C(5, 2) = 10 conjuntos, total 3 × 10 = 30; o engano mais perto é contar só os conjuntos X (20).",
+    "D": "36 não confere: seria 12 conjuntos para cada valor par, mas com y fixo faltam 2 elementos entre os outros 5 números, C(5, 2) = 10; 3 × 10 = 30.",
+    "E": "60 sai de esquecer que y tem de ser par: cada um dos 20 conjuntos tem 3 elementos, e 20 × 3 = 60 conta também os y ímpares."
    },
-   "armadilha": "Contar conjuntos em vez de pares (20), ou esquecer a condição de y ser par (60).",
+   "armadilha": "Contar conjuntos em vez de pares dá 20 (alternativa A); esquecer que y tem de ser par dá 60 (alternativa E).",
    "alerta": "",
    "essencial": {
     "pede": "O número de pares (X, y) com X de três elementos de S e y par dentro de X.",
@@ -1365,15 +1367,15 @@
   ],
   "quadro": [
    {
-    "linha": "y ∈ {2, 4, 6} → 3 valores",
+    "linha": "y par em S: y = 2, 4 ou 6 (3 valores)",
     "nota": "só os pares servem"
    },
    {
-    "linha": "C(5, 2) = (5 · 4)/2 = 10",
+    "linha": "C(5, 2) = (5 × 4)/2 = 10",
     "nota": "conjuntos que contêm cada y"
    },
    {
-    "linha": "3 · 10 = 30",
+    "linha": "3 × 10 = 30",
     "nota": "total de pares (X, y)"
    }
   ],
@@ -1395,7 +1397,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P86784579": {
   "n": "28",
@@ -1410,8 +1415,8 @@
    "antes": {
     "texto": "O \"sabendo que\" muda o espaço amostral: só valem as duplas da primeira etapa que têm pelo menos um robô de manutenção. Dentro dele, a dupla pode já ter um robô de exploração ou nenhum, e isso decide o que o terceiro sorteado precisa ser. Por isso a questão se resolve em casos.",
     "formulas": [
-     "P(A | B) = casos de A dentro de B ÷ casos de B",
-     "duplas de n: C(n, 2) = n · (n − 1) ÷ 2"
+     "P(A | B) = casos de A dentro de B/casos de B",
+     "duplas de n: C(n, 2) = n × (n − 1)/2"
     ],
     "simbolos": [
      [
@@ -1431,45 +1436,39 @@
    "pista": "Liste que tipos de dupla a primeira etapa pode ter, sabendo que há manutenção nela, e pergunte em cada tipo o que o terceiro robô precisa ser.",
    "passos": [
     {
-     "faz": "Conte as duplas com manutenção",
-     "conta": "C(6, 2) − C(4, 2) = 15 − 6 = 9 duplas",
-     "porque": "Das 15 duplas possíveis, as 6 formadas só com os 4 robôs que não são de manutenção (3 E e 1 C) ficam fora pela condição.",
+     "faz": "Conte as duplas da primeira etapa que têm manutenção",
+     "conta": "(6 × 5)/2 = 15 | (4 × 3)/2 = 6 | 15 − 6 = 9",
+     "porque": "Duplas entre n robôs: n × (n − 1)/2 (cada robô forma par com os outros n − 1, e cada dupla foi contada duas vezes). \"Pelo menos um de manutenção\" tira as 6 duplas feitas só com os 4 robôs que não são de manutenção (3 E e 1 C).",
      "tipo": "calcular"
     },
     {
      "faz": "Separe as 9 duplas em dois tipos",
-     "conta": "E + M: 3 · 2 = 6 | sem E (M + M ou M + C): 1 + 2 = 3",
-     "porque": "Todas as duplas são igualmente prováveis. O que importa é se a dupla já tem um robô de exploração.",
+     "conta": "E + M: 3 × 2 = 6 | sem E: 1 + 2 = 3",
+     "porque": "E + M: 3 escolhas de E vezes 2 de M. Sem E: a dupla dos 2 M (1) ou um M com o C (2). Todas as duplas têm a mesma chance; o que importa é se a dupla já tem um E.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule o terceiro robô em cada tipo",
-     "conta": "E + M: restam 2 E e 2 não E → 2/4 = 1/2 | sem E: restam 3 E e 1 não E → 3/4",
-     "porque": "Com um E na dupla, o terceiro não pode ser E. Sem E na dupla, o terceiro tem de ser E. Em ambos os casos sobram 4 robôs.",
+     "conta": "E + M: 2/4 = 1/2 | sem E: 3/4",
+     "porque": "Sobram 4 robôs. Com um E na dupla restam 2 E e 2 não E, e o terceiro não pode ser E; sem E na dupla restam 3 E e 1 não E, e o terceiro tem de ser E.",
      "tipo": "calcular"
     },
     {
      "faz": "Junte os casos com o peso de cada um",
-     "conta": "(6/9) · (1/2) + (3/9) · (3/4) = 1/3 + 1/4 = 7/12",
-     "porque": "Cada tipo de dupla entra com a sua chance dentro da condição (6 de 9 e 3 de 9) multiplicada pela chance do terceiro robô.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "7/12 → alternativa D",
-     "porque": "A pergunta é a chance de a equipe final ter exatamente um robô de exploração, já com a condição aplicada.",
+     "conta": "(6/9) × (1/2) + (3/9) × (3/4) = 1/3 + 1/4 = 7/12",
+     "porque": "Cada tipo de dupla (6 de 9 e 3 de 9) e o terceiro certo: 'e' multiplica; os dois tipos não acontecem juntos: 'ou' soma. 1/3 + 1/4 = 4/12 + 3/12 = 7/12. É a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 7/12",
-   "checagem": "Conte as equipes ordenadas por etapa: são 9 duplas · 4 terceiros = 36 resultados igualmente prováveis. Favoráveis: 6 duplas E + M com 2 terceiros cada = 12, mais 3 duplas sem E com 3 terceiros cada = 9; total 21. E 21/36 = 7/12.",
+   "checagem": "Conte as equipes ordenadas por etapa: são 9 duplas × 4 terceiros = 36 resultados igualmente prováveis. Favoráveis: 6 duplas E + M com 2 terceiros cada = 12, mais 3 duplas sem E com 3 terceiros cada = 9; total 21. E 21/36 = 7/12.",
    "erradas": {
-    "A": "1/3 não confere: a resposta é uma média ponderada de 1/2 e 3/4 (as chances de cada tipo de dupla), então tem de ficar entre 1/2 e 3/4; 1/3 está abaixo de 1/2.",
+    "A": "1/3 = 3/9 é a chance de a dupla não ter E, sem olhar o terceiro robô; e a resposta, média de 1/2 e 3/4, tem de ficar entre 1/2 e 3/4.",
     "B": "5/12 sai do complementar: é a chance de a equipe NÃO ter exatamente um robô de exploração, 15/36 = 5/12, já que 1 − 7/12 = 5/12.",
     "C": "1/2 sai de olhar só o caso E + M: com um E na dupla, a chance do terceiro não ser E é 2/4 = 1/2. Faltou o caso da dupla sem E, que tem chance 3/4.",
     "E": "2/3 sai de parar na primeira etapa: 6/9 = 2/3 é a chance de a dupla ter exatamente um E, sem olhar o terceiro robô."
    },
-   "armadilha": "Achar que basta um robô de exploração na primeira dupla: o terceiro sorteado ainda pode ser outro E e estragar o \"exatamente um\".",
+   "armadilha": "Parar na primeira etapa: a chance de a dupla ter exatamente um E é 6/9 = 2/3, alternativa E. O terceiro robô ainda pode ser outro E.",
    "alerta": "",
    "essencial": {
     "pede": "P(exatamente um E na equipe | primeira dupla com pelo menos um M).",
@@ -1480,25 +1479,25 @@
   "caminhos": [
    {
     "nome": "contagem direta",
-    "ideia": "9 duplas · 4 terceiros = 36 resultados; 12 + 9 = 21 favoráveis: 21/36 = 7/12"
+    "ideia": "9 duplas × 4 terceiros = 36 resultados; 12 + 9 = 21 favoráveis: 21/36 = 7/12"
    }
   ],
   "quadro": [
    {
-    "linha": "15 − 6 = 9 duplas",
+    "linha": "(6 × 5)/2 = 15 | (4 × 3)/2 = 6 | 15 − 6 = 9",
     "nota": "só as que têm manutenção"
    },
    {
-    "linha": "E + M: 6 | sem E: 3",
+    "linha": "E + M: 3 × 2 = 6 | sem E: 1 + 2 = 3",
     "nota": "tipos de dupla"
    },
    {
-    "linha": "6 · 2 + 3 · 3 = 12 + 9 = 21",
-    "nota": "equipes favoráveis (terceiro robô certo)"
+    "linha": "E + M: 2/4 = 1/2 | sem E: 3/4",
+    "nota": "terceiro robô"
    },
    {
-    "linha": "21/(9 · 4) = 21/36 = 7/12",
-    "nota": "divide pelas 36 equipes possíveis"
+    "linha": "(6/9) × (1/2) + (3/9) × (3/4) = 1/3 + 1/4 = 7/12",
+    "nota": "média ponderada"
    }
   ],
   "visual": null,
@@ -1519,7 +1518,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0068"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1128d9d9": {
   "n": "25",
@@ -1534,7 +1536,7 @@
    "antes": {
     "texto": "Use o termo geral: cada termo de (x² + a/x)⁶ é escolher k vezes o a/x e 6 − k vezes o x². O expoente de x fica 2(6 − k) − k = 12 − 3k. Com isso, primeiro ache o k do termo em x³ para descobrir a; depois ache o k do termo independente (expoente 0).",
     "formulas": [
-     "T(k) = C(6, k) · (x²)⁶⁻ᵏ · (a/x)ᵏ = C(6, k) · aᵏ · x¹²⁻³ᵏ",
+     "T(k) = C(6, k) × (x²)⁶⁻ᵏ × (a/x)ᵏ = C(6, k) × aᵏ × x¹²⁻³ᵏ",
      "C(n, k) = n!/(k!(n − k)!)"
     ],
     "simbolos": [
@@ -1555,49 +1557,49 @@
    "pista": "Escreva o expoente de x no termo geral em função de k e iguale a 3.",
    "passos": [
     {
+     "faz": "Monte o termo geral",
+     "conta": "C(6, k) × (x²)^(6 − k) × (a/x)^k = C(6, k) × aᵏ × x^(12 − 3k)",
+     "porque": "Pelo binômio de Newton, cada termo escolhe k vezes o a/x e 6 − k vezes o x² (k = 0, 1, ..., 6); C(6, k) conta de quantos jeitos dá para escolher quais k dos 6 fatores dão o a/x. O x² dá expoente 2(6 − k) = 12 − 2k e cada 1/x tira mais 1: sobra 12 − 3k.",
+     "tipo": "calcular"
+    },
+    {
      "faz": "Ache o k do termo em x³",
      "conta": "12 − 3k = 3 → 3k = 9 → k = 3",
-     "porque": "O expoente de x no termo geral é 12 − 3k.",
+     "porque": "O termo em x³ tem expoente 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Descubra a pelo coeficiente 160",
-     "conta": "C(6, 3) · a³ = 160 → 20a³ = 160 → a³ = 160/20 = 8 → a = 2",
-     "porque": "C(6, 3) = (6 · 5 · 4)/(3 · 2 · 1) = 20; o 20 que multiplica passa dividindo, e o único real com cubo 8 é 2.",
+     "conta": "C(6, 3) × a³ = 160 → 20a³ = 160 → a³ = 160/20 → a³ = 8 → a = 2",
+     "porque": "C(6, 3) = (6 × 5 × 4)/(3 × 2 × 1) = 20; o 20 que multiplica passa dividindo, e o único real com cubo 8 é 2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache o k do termo independente",
      "conta": "12 − 3k = 0 → 3k = 12 → k = 4",
-     "porque": "Termo independente é o de expoente zero.",
+     "porque": "Termo independente é o termo sem x: expoente zero.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o coeficiente",
-     "conta": "C(6, 4) · a⁴ = 15 · 2⁴ = 15 · 16 = 240",
-     "porque": "C(6, 4) = (6 · 5)/(2 · 1) = 15 e a⁴ = 16.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue à alternativa",
-     "conta": "240 → alternativa B",
-     "porque": "O termo independente de x tem coeficiente 240.",
+     "conta": "C(6, 4) × a⁴ = 15 × 2⁴ = 15 × 16 = 240",
+     "porque": "C(6, 4) = (6 × 5)/(2 × 1) = 15 (escolher 4 de 6 é o mesmo que deixar 2 de fora) e a⁴ = 2⁴ = 16. É a alternativa B.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa B — 240",
-   "checagem": "Com a = 2, os coeficientes são C(6, k) · 2ᵏ: k = 3 dá 20 · 8 = 160 (bate com o enunciado) e a soma de todos, com x = 1, é (1 + 2)⁶ = 729 = 1 + 12 + 60 + 160 + 240 + 192 + 64. Fecha.",
+   "checagem": "Com a = 2, os coeficientes são C(6, k) × 2ᵏ: k = 3 dá 20 × 8 = 160 (bate com o enunciado) e a soma de todos, com x = 1, é (1 + 2)⁶ = 729 = 1 + 12 + 60 + 160 + 240 + 192 + 64. Fecha.",
    "erradas": {
     "A": "200 não confere: o termo independente vale 15a⁴, e 200 exigiria a⁴ = 200/15 = 40/3; com a = 2, a⁴ = 16.",
     "C": "260 não confere: 15a⁴ = 260 exigiria a⁴ = 260/15 = 52/3; com a = 2, a⁴ = 16.",
     "D": "300 não confere: 15a⁴ = 300 exigiria a⁴ = 20; mas a³ = 8 obriga a = 2 e a⁴ = 16.",
-    "E": "320 sai de usar o número binomial do termo em x³ no termo independente: C(6, 3) · 2⁴ = 20 · 16 = 320. O termo independente é k = 4, com C(6, 4) = 15."
+    "E": "320 sai de usar o número binomial do termo em x³ no termo independente: C(6, 3) × 2⁴ = 20 × 16 = 320. O termo independente é k = 4, com C(6, 4) = 15."
    },
-   "armadilha": "O expoente de x cai 3 a cada k (o x² perde 2 e o 1/x tira mais 1); quem usa o expoente errado escolhe o k errado e mistura os coeficientes.",
-   "alerta": "",
+   "armadilha": "Usar no termo independente o número binomial do termo em x³: C(6, 3) × 2⁴ = 20 × 16 = 320 (alternativa E). O termo independente é k = 4, com C(6, 4) = 15: 15 × 16 = 240.",
+   "alerta": "Gabarito do Aprendice: a banca publicou só o gabarito preliminar; a letra B foi confirmada por dois especialistas de forma independente e coincide com o preliminar. Se sair o gabarito definitivo, vale o oficial.",
    "essencial": {
     "pede": "O coeficiente do termo sem x em (x² + a/x)⁶, sabendo que o de x³ é 160.",
-    "chave": "Termo geral C(6, k) · aᵏ · x¹²⁻³ᵏ: k = 3 dá 20a³ = 160, a = 2; k = 4 dá 15 · 16 = 240.",
+    "chave": "Termo geral C(6, k) × aᵏ × x¹²⁻³ᵏ: k = 3 dá 20a³ = 160, a = 2; k = 4 dá 15 × 16 = 240.",
     "cuidado": "Use C(6, 4) = 15 no termo independente, não o C(6, 3) do termo em x³."
    }
   },
@@ -1609,23 +1611,23 @@
   ],
   "quadro": [
    {
-    "linha": "T(k) = C(6, k) · aᵏ · x¹²⁻³ᵏ",
+    "linha": "C(6, k) × (x²)^(6 − k) × (a/x)^k = C(6, k) × aᵏ × x^(12 − 3k)",
     "nota": "termo geral"
    },
    {
-    "linha": "12 − 3k = 3 → k = 3",
+    "linha": "12 − 3k = 3 → 3k = 9 → k = 3",
     "nota": "termo em x³"
    },
    {
-    "linha": "20a³ = 160 → a³ = 8 → a = 2",
+    "linha": "C(6, 3) × a³ = 160 → 20a³ = 160 → a³ = 160/20 → a³ = 8 → a = 2",
     "nota": "achar a constante"
    },
    {
-    "linha": "12 − 3k = 0 → k = 4",
+    "linha": "12 − 3k = 0 → 3k = 12 → k = 4",
     "nota": "termo independente"
    },
    {
-    "linha": "15 · 2⁴ = 240",
+    "linha": "C(6, 4) × a⁴ = 15 × 2⁴ = 15 × 16 = 240",
     "nota": "coeficiente pedido"
    }
   ],
@@ -1647,7 +1649,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0069"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pbfc6659b": {
   "n": "27",
@@ -1680,42 +1685,42 @@
    "passos": [
     {
      "faz": "Use a condição da moda",
-     "conta": "x = 2, 3 ou 4 → empate com o 5 (duas aparições cada) → proibidos",
-     "porque": "Com x = 2, por exemplo, 2 e 5 aparecem duas vezes e o conjunto fica bimodal. Sobram x = 1 ou x ≥ 5.",
+     "conta": "x ≠ 2 | x ≠ 3 | x ≠ 4",
+     "porque": "Moda é o valor que mais se repete. Se x fosse 2, 3 ou 4, esse valor apareceria duas vezes, empatando com o 5, e a moda deixaria de ser única. Sobram x = 1 ou x ≥ 5.",
      "tipo": "eliminar"
     },
     {
      "faz": "Ache a mediana para x ≥ 5",
      "conta": "2, 3, 4, 5, 5, x → Md = (4 + 5)/2 = 4,5",
-     "porque": "Se x é 5 ou mais, ele vai para o fim do rol e o 3º e o 4º termos são 4 e 5.",
+     "porque": "Mediana de 6 valores em ordem é a média do 3º e do 4º. Se x é 5 ou mais, ele vai para o fim do rol, e o 3º e o 4º termos são 4 e 5.",
      "tipo": "calcular"
     },
     {
      "faz": "Iguale a média à mediana",
      "conta": "(19 + x)/6 = 4,5 → 19 + x = 27 → x = 8",
-     "porque": "A soma dos cinco primeiros é 19; o 6 que divide passa multiplicando o 4,5, e o 19 passa subtraindo.",
+     "porque": "A média é a soma dividida pela quantidade, 6: os cinco primeiros somam 2 + 3 + 4 + 5 + 5 = 19, mais x. O 6 que divide passa multiplicando o 4,5 (4,5 × 6 = 27), e o 19 passa subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Confira e ligue à alternativa",
-     "conta": "x = 8 ≥ 5 (vale) | moda 5 única (vale) → alternativa E",
-     "porque": "O valor achado cumpre a hipótese x ≥ 5 usada na mediana e não cria outra moda. (Com x = 1 a mediana seria 3,5 e a média 20/6 ≈ 3,3: não serve.)",
+     "conta": "",
+     "porque": "x = 8 cumpre a hipótese x ≥ 5 usada na mediana e não cria outra moda: só o 5 se repete. Com x = 1 a mediana seria (3 + 4)/2 = 3,5 e a média 20/6 ≈ 3,33, então não serve. Alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — x = 8",
-   "checagem": "Substitua: 2, 3, 4, 5, 5, 8 tem soma 27 e média 27/6 = 4,5; mediana (4 + 5)/2 = 4,5; e só o 5 se repete. As duas condições valem.",
+   "checagem": "Substitua: 2, 3, 4, 5, 5, 8 tem soma 27 e média 27/6 = 4,5, a mediana é (4 + 5)/2 = 4,5, e só o 5 se repete. As duas condições valem.",
    "erradas": {
-    "A": "A sai de olhar só a primeira condição: com x = 2 a média (21/6 = 3,5) é igual à mediana (3,5), mas 2 e 5 empatam com duas aparições e o 5 deixa de ser moda única.",
-    "B": "B não confere: com x = 3 a média é 22/6 ≈ 3,67 e a mediana 3,5; além disso 3 e 5 empatam como moda.",
-    "C": "C não confere: com x = 4 a média é 23/6 ≈ 3,83 e a mediana 4; e 4 e 5 empatam como moda.",
-    "D": "D não confere: com x = 5 a moda continua única, mas a média é 24/6 = 4 e a mediana 4,5."
+    "A": "x = 2 passa só na primeira condição: média 21/6 = 3,5 e mediana (3 + 4)/2 = 3,5. Mas o 2 passa a aparecer duas vezes, empatando com o 5, e o 5 deixa de ser a moda única.",
+    "B": "Com x = 3, a média é 22/6 ≈ 3,67 e a mediana (3 + 4)/2 = 3,5, diferentes. E o 3 empata com o 5 como moda.",
+    "C": "Com x = 4, a média é 23/6 ≈ 3,83 e a mediana (4 + 4)/2 = 4, diferentes. E o 4 empata com o 5 como moda.",
+    "D": "Com x = 5 a moda continua única, mas a média é 24/6 = 4 e a mediana (4 + 5)/2 = 4,5, diferentes."
    },
-   "armadilha": "x = 2 iguala média e mediana, mas cria uma segunda moda: as duas condições têm de valer ao mesmo tempo.",
-   "alerta": "",
+   "armadilha": "Marcar x = 2, alternativa A: ele iguala média e mediana (3,5), mas o 2 passa a aparecer duas vezes e empata com o 5 como moda. As duas condições têm de valer juntas.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. A alternativa E é a mesma do gabarito preliminar da CEV-URCA; se a banca publicar o definitivo, vale o oficial.",
    "essencial": {
     "pede": "O número de livros do sexto estudante que iguala média e mediana sem tirar do 5 a moda única.",
-    "chave": "Para x ≥ 5 a mediana é 4,5; (19 + x)/6 = 4,5 dá x = 8.",
+    "chave": "Para x ≥ 5 a mediana é 4,5, e (19 + x)/6 = 4,5 dá x = 8.",
     "cuidado": "Teste as duas condições; x = 2 passa na primeira e falha na moda."
    }
   },
@@ -1727,20 +1732,16 @@
   ],
   "quadro": [
    {
-    "linha": "x ∉ {2, 3, 4}",
+    "linha": "x ≠ 2 | x ≠ 3 | x ≠ 4",
     "nota": "moda 5 tem de ser única"
    },
    {
-    "linha": "x ≥ 5 → Md = (4 + 5)/2 = 4,5",
-    "nota": "mediana com seis dados"
+    "linha": "2, 3, 4, 5, 5, x → Md = (4 + 5)/2 = 4,5",
+    "nota": "mediana com seis dados, para x ≥ 5"
    },
    {
-    "linha": "(19 + x)/6 = 4,5 → 19 + x = 27",
-    "nota": "o 6 passa multiplicando"
-   },
-   {
-    "linha": "x = 27 − 19 = 8",
-    "nota": "o 19 passa subtraindo"
+    "linha": "(19 + x)/6 = 4,5 → 19 + x = 27 → x = 8",
+    "nota": "média igual à mediana"
    }
   ],
   "visual": null,
@@ -1761,7 +1762,10 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0070"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P1bf589e2": {
   "n": "24",
@@ -1797,46 +1801,46 @@
    "pista": "Troque x + y por z na primeira equação antes de qualquer outra conta.",
    "passos": [
     {
-     "faz": "Use a condição na 1ª equação",
+     "faz": "Use a condição na 1.ª equação",
      "conta": "x + y + z = 6 → z + z = 6 → z = 3",
      "porque": "Como x0 + y0 = z0, a soma x + y vira z.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache x e y",
-     "conta": "2x − y + 3 = 3 → y = 2x | x + 2x = 3 → x = 1, y = 2",
-     "porque": "A 2ª equação com z = 3 dá y = 2x; e x + y = z = 3.",
+     "conta": "2x − y + 3 = 3 → y = 2x | x + 2x = 3 → x = 1",
+     "porque": "A 2.ª equação com z = 3 dá y = 2x; e x + y = z = 3. Então x = 1 e y = 2 × 1 = 2.",
      "tipo": "calcular"
     },
     {
-     "faz": "Ache p pela 3ª equação",
-     "conta": "p·1 + 2·2 − 3 = 2 → p + 1 = 2 → p = 1",
-     "porque": "A solução tem de satisfazer também a equação que tem o parâmetro.",
+     "faz": "Ache p pela 3.ª equação",
+     "conta": "p × 1 + 2 × 2 − 3 = 2 → p + 1 = 2 → p = 1",
+     "porque": "A solução (1, 2, 3) tem de satisfazer também a equação que tem o parâmetro.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule det(A) com p = 1",
-     "conta": "det [1 1 1; 2 −1 1; 1 2 −1] = (1 + 1 + 4) − (−1 + 2 − 2) → 6 − (−1) → 7",
-     "porque": "Sarrus: soma das diagonais descendentes menos a das ascendentes. Det ≠ 0 confirma que a solução é única.",
+     "conta": "(1 × (−1) × (−1) + 1 × 1 × 1 + 1 × 2 × 2) − (1 × (−1) × 1 + 1 × 1 × 2 + 1 × 2 × (−1)) → (1 + 1 + 4) − (−1 + 2 − 2) → 6 − (−1) → 7",
+     "porque": "A é a matriz dos números que multiplicam x, y e z; com p = 1, suas linhas são (1, 1, 1), (2, −1, 1) e (1, 2, −1). O determinante, det(A), sai pela regra de Sarrus: soma dos três produtos das diagonais que descem menos a soma dos três das que sobem. Como det(A) ≠ 0, a solução é única, como diz o enunciado.",
      "tipo": "calcular"
     },
     {
      "faz": "Some com p",
      "conta": "det(A) + p = 7 + 1 = 8",
-     "porque": "A pergunta é a soma, não o determinante sozinho.",
+     "porque": "A pergunta é a soma, não o determinante sozinho: 8, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — det(A) + p = 8",
    "checagem": "Substitua (1, 2, 3) nas três equações com p = 1: 1 + 2 + 3 = 6; 2 − 2 + 3 = 3; 1 + 4 − 3 = 2. Tudo fecha. Em geral det(A) = 5 + 2p, que com p = 1 dá 7.",
    "erradas": {
-    "A": "A não confere: det(A) + p = 5 + 3p; dar 6 exigiria p = 1/3, mas a solução obriga p = 1.",
-    "B": "B sai de parar no determinante: det(A) = 7, sem somar p = 1.",
-    "D": "D não confere: 5 + 3p = 9 exigiria p = 4/3, e a 3ª equação com (1, 2, 3) dá p = 1.",
-    "E": "E não confere: 5 + 3p = 10 exigiria p = 5/3, e a 3ª equação com (1, 2, 3) dá p = 1."
+    "A": "Errar o sinal na regra de Sarrus: fazer 6 + (−1) = 5 em vez de 6 − (−1) = 7. Aí det(A) + p = 5 + 1 = 6. O determinante subtrai a soma das diagonais que sobem: 6 − (−1) = 7, e a resposta é 7 + 1 = 8.",
+    "B": "Parar no determinante: com p = 1, det(A) = 7, e esquecer de somar p. A pergunta é det(A) + p = 7 + 1 = 8.",
+    "D": "Com p = 1, det(A) = 7, e det(A) + p = 7 + 1 = 8, não 9.",
+    "E": "Com p = 1, det(A) = 7, e det(A) + p = 7 + 1 = 8, não 10."
    },
-   "armadilha": "A pergunta é det(A) + p: quem para no determinante marca 7.",
-   "alerta": "",
+   "armadilha": "A pergunta é det(A) + p: quem para no determinante (7) marca a alternativa B; falta somar p = 1.",
+   "alerta": "Gabarito do Aprendice: a banca não publicou gabarito oficial. A CEV-URCA divulgou só o gabarito preliminar, alternativa C; dois especialistas do Aprendice resolveram a questão sem ver a resposta um do outro e chegaram à mesma alternativa, C. Se a banca publicar o gabarito definitivo, vale o oficial.",
    "essencial": {
     "pede": "O valor de det(A) + p, com a solução satisfazendo x0 + y0 = z0.",
     "chave": "x + y = z na 1ª equação dá z = 3; depois x = 1, y = 2, p = 1 e det(A) = 7.",
@@ -1851,27 +1855,23 @@
   ],
   "quadro": [
    {
-    "linha": "x + y + z = 6 → 2z = 6 → z = 3",
+    "linha": "x + y + z = 6 → z + z = 6 → z = 3",
     "nota": "x + y trocado por z"
    },
    {
-    "linha": "2x − y + 3 = 3 → y = 2x",
-    "nota": "2ª equação"
+    "linha": "2x − y + 3 = 3 → y = 2x | x + 2x = 3 → x = 1",
+    "nota": "2.ª equação e x + y = 3"
    },
    {
-    "linha": "x + 2x = 3 → x = 1, y = 2",
-    "nota": "x + y = 3"
+    "linha": "p × 1 + 2 × 2 − 3 = 2 → p + 1 = 2 → p = 1",
+    "nota": "3.ª equação"
    },
    {
-    "linha": "p + 4 − 3 = 2 → p = 1",
-    "nota": "3ª equação"
-   },
-   {
-    "linha": "det(A) = 6 − (−1) = 7",
+    "linha": "(1 × (−1) × (−1) + 1 × 1 × 1 + 1 × 2 × 2) − (1 × (−1) × 1 + 1 × 1 × 2 + 1 × 2 × (−1)) → (1 + 1 + 4) − (−1 + 2 − 2) → 6 − (−1) → 7",
     "nota": "Sarrus com p = 1"
    },
    {
-    "linha": "7 + 1 = 8",
+    "linha": "det(A) + p = 7 + 1 = 8",
     "nota": "det(A) + p"
    }
   ],
@@ -1893,6 +1893,9 @@
    "fontes_web": [],
    "data": "2026-11-19",
    "lote": "mat-0072"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

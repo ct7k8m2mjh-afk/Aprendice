@@ -7,6 +7,7 @@ import { useSyncExternalStore } from 'react';
 import type { Estado, EstadoMateria } from './tipos';
 import { estadoMateriaVazio, estadoVazio } from './tipos';
 import { migraDoNavegador, migraEstado, VERSAO_ATUAL } from './migracao';
+import { progressoVazio } from './conta';
 import type { MateriaId } from '../dados/tipos';
 
 export const CHAVE = 'aprendice.v1';
@@ -102,8 +103,9 @@ export function substitui(novo: Estado) { atualiza(() => novo); }
 
 export function zera() {
   gravarLS(CHAVE + '.zerado.' + Date.now(), JSON.stringify(estado));
-  const perfil = estado.perfil, pref = estado.pref;
-  atualiza(() => ({ ...estadoVazio(), perfil, pref, migradoDe: estado.migradoDe, conta: estado.conta }));
+  // só o progresso desta conta volta ao zero; perfil, senha e o que é de outras contas do aparelho ficam
+  // (revisão funcional de 15/12/2026: antes, perfis, progressos e senhas guardados de todas as contas se perdiam)
+  atualiza((e) => ({ ...e, ...progressoVazio() }));
 }
 
 export function inscreve(o: () => void) { ouvintes.add(o); return () => { ouvintes.delete(o); }; }

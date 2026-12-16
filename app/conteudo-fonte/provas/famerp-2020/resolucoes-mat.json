@@ -367,26 +367,20 @@
    "passos": [
     {
      "faz": "Leia o padrão",
-     "conta": "verdes: 4, 6, 8, 10 → 2 × (n + 1) | brancas: 1, 4, 9, 16 → n²",
-     "porque": "Contagem nas figuras 1 a 4.",
+     "conta": "verdes = 2 × (n + 1) | brancas = n × n = n²",
+     "porque": "Nas figuras 1 a 4 há 4, 6, 8 e 10 verdes (duas fileiras, em cima e embaixo, com n + 1 bolas cada) e 1, 4, 9 e 16 brancas (um quadrado de n por n bolas).",
      "tipo": "localizar"
     },
     {
      "faz": "Monte a condição",
-     "conta": "n² − 2 × (n + 1) = 286 → n² − 2n − 288 = 0",
-     "porque": "As brancas superam as verdes em 286.",
+     "conta": "n² − 2 × (n + 1) = 286 → n² − 2n − 2 = 286 → n² − 2n − 288 = 0",
+     "porque": "Brancas superam as verdes em 286 quer dizer brancas − verdes = 286. Depois o 286 passa para a esquerda subtraindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Resolva",
-     "conta": "n = (2 ± √(4 + 1152))/2 = (2 ± 34)/2 → n = 18 ou n = −16",
-     "porque": "√1156 = 34.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Conclua",
-     "conta": "n = 18 → alternativa B",
-     "porque": "O número da figura é positivo.",
+     "conta": "Δ = (−2)² − 4 × 1 × (−288) = 4 + 1152 = 1156 | n = (2 − 34)/2 = −32/2 = −16 | n = (2 + 34)/2 = 36/2 = 18",
+     "porque": "Equação do 2º grau an² + bn + c = 0 com a = 1, b = −2 e c = −288. Fórmula de Bhaskara: n = (−b ± √Δ)/(2a), com Δ = b² − 4ac; √1156 = 34, porque 34 × 34 = 1156. O número da figura é positivo, então fica n = 18: alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -395,15 +389,15 @@
    "erradas": {
     "A": "13 não confere: 169 brancas e 28 verdes, diferença 141.",
     "C": "14 não confere: 196 brancas e 30 verdes, diferença 166.",
-    "D": "Quem marca D chega a n² − 2n − 288 = 0, mas erra o sinal na fórmula de Bhaskara: usa (−2 ± 34)/2 e, ficando com a raiz positiva, acha 16. Como b = −2, −b = 2 e o certo é (2 + 34)/2 = 18.",
+    "D": "16 sai de errar o sinal na fórmula de Bhaskara: em n² − 2n − 288 = 0, b = −2, e quem usa (−2 + 34)/2 acha 16. O certo é −b = 2: n = (2 + 34)/2 = 18.",
     "E": "21 não confere: 441 brancas e 44 verdes, diferença 397."
    },
-   "armadilha": "Tratar as brancas como PA: elas crescem como quadrados (1, 4, 9, 16), não de um valor fixo.",
+   "armadilha": "Errar o sinal de b na fórmula de Bhaskara: com (−2 + 34)/2 sai 16 (alternativa D). Como b = −2, −b = 2 e n = (2 + 34)/2 = 18.",
    "alerta": "",
    "essencial": {
     "pede": "O número da figura em que as brancas superam as verdes em 286.",
-    "chave": "n² − 2(n + 1) = 286 → n = 18.",
-    "cuidado": "Brancas = n²; verdes = 2(n + 1)."
+    "chave": "n² − 2 × (n + 1) = 286 dá n = 18.",
+    "cuidado": "Brancas = n²; verdes = 2 × (n + 1)."
    }
   },
   "caminhos": [
@@ -414,23 +408,11 @@
   ],
   "quadro": [
    {
-    "linha": "n² − 2 × (n + 1) = 286",
-    "nota": "brancas menos verdes"
+    "linha": "Δ = (−2)² − 4 × 1 × (−288) = 4 + 1152 = 1156",
+    "nota": "Δ = b² − 4ac"
    },
    {
-    "linha": "n² − 2n − 288 = 0",
-    "nota": "passa 286 para a esquerda"
-   },
-   {
-    "linha": "n = (2 ± √(4 + 1152))/2",
-    "nota": "Bhaskara"
-   },
-   {
-    "linha": "n = (2 ± 34)/2",
-    "nota": "√1156 = 34"
-   },
-   {
-    "linha": "n = 18",
+    "linha": "n = (2 + 34)/2 = 36/2 = 18",
     "nota": "raiz positiva"
    }
   ],
@@ -444,7 +426,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pd8662916": {
   "n": "77",
@@ -481,25 +466,25 @@
     {
      "faz": "Identifique a PG",
      "conta": "a₁ = 100 | q = 1,005 | n = 10 × 12 = 120",
-     "porque": "Aumentar 0,5% é multiplicar por 1,005.",
+     "porque": "PG (progressão geométrica): cada termo é o anterior vezes um número fixo, a razão q. Aumentar 0,5% é multiplicar por 1 + 0,005 = 1,005; o primeiro depósito é R$ 100,00, e 10 anos têm 10 × 12 = 120 depósitos mensais.",
      "tipo": "localizar"
     },
     {
      "faz": "Substitua na soma",
-     "conta": "100 × (1,005¹²⁰ − 1)/(1,005 − 1) = 100 × (1,819 − 1)/0,005",
-     "porque": "O enunciado dá 1,005¹²⁰ = 1,819.",
+     "conta": "S = 100 × (1,005¹²⁰ − 1)/(1,005 − 1) → S = 100 × (1,819 − 1)/0,005",
+     "porque": "O total é a soma dos n termos da PG: Sₙ = a₁ × (qⁿ − 1)/(q − 1), com a₁ = 100, q = 1,005 e n = 120. O enunciado dá 1,005¹²⁰ = 1,819.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule",
-     "conta": "100 × 0,819/0,005 = 100 × 163,8 = 16 380",
-     "porque": "0,819/0,005 = 163,8.",
+     "conta": "S = 100 × 0,819/0,005 → S = 100 × 163,8 → S = 16380",
+     "porque": "1,819 − 1 = 0,819, e 0,819/0,005 = 163,8.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "total depositado = R$ 16.380,00 → alternativa D",
-     "porque": "É a soma dos 120 depósitos.",
+     "conta": "",
+     "porque": "A soma dos 120 depósitos é R$ 16.380,00: alternativa D.",
      "tipo": "concluir"
     }
    ],
@@ -511,7 +496,7 @@
     "C": "R$ 32.760,00 é o dobro do correto (2 × 16 380); passa do teto de 120 × 182 = R$ 21.840,00 que 120 depósitos menores que R$ 182,00 permitem.",
     "E": "R$ 6.500,00 não confere: só os 120 depósitos sem aumento já somariam 120 × 100 = R$ 12.000,00."
    },
-   "armadilha": "Calcular só o último depósito (100 × 1,005¹¹⁹) ou tratar como juros sobre o saldo: a pergunta é a soma dos depósitos.",
+   "armadilha": "Marcar R$ 32.760,00 (alternativa C) sem conferir a ordem de grandeza: 120 depósitos, todos menores que R$ 182,00, somam menos de 120 × 182 = R$ 21.840,00. O total certo é R$ 16.380,00.",
    "alerta": "",
    "essencial": {
     "pede": "O total depositado em 120 meses.",
@@ -557,7 +542,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0018"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P588940a9": {
   "n": "79",
@@ -592,25 +580,24 @@
     {
      "faz": "Ache AM",
      "conta": "AM = 12/2 = 6 m",
-     "porque": "Área do retângulo: ME × AM.",
+     "porque": "A área do retângulo FAME é ME × AM, com ME = 2 m: 2 × AM = 12.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache RM²",
-     "conta": "RM² = 2² + 2² − 2 × 2 × 2 × (−1/2) = 4 + 4 + 4 = 12",
-     "porque": "Lei dos cossenos, ângulo de 120°.",
+     "conta": "RM² = 2² + 2² − 2 × 2 × 2 × cos 120° → RM² = 4 + 4 − 8 × (−1/2) → RM² = 12",
+     "porque": "No losango MERP todos os lados medem ME = 2 m, e o ângulo MÊR = 120° fica entre EM e ER. A lei dos cossenos no triângulo MER dá o lado oposto, a diagonal RM. cos 120° = −1/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Ache RA",
-     "conta": "RA² = 12 + 6² = 48 → RA = √48 = 4√3 m",
-     "porque": "Triângulo AMR, retângulo em M.",
+     "conta": "RA² = 12 + 6² = 48 → RA = √48 = √(16 × 3) = 4√3 m",
+     "porque": "AM está na parede e RM no chão, que são perpendiculares: o triângulo AMR é retângulo em M, com hipotenusa RA. √48 = √(16 × 3) = 4√3.",
      "tipo": "calcular"
     },
     {
      "faz": "Conclua",
-     "conta": "4√3 m → alternativa B",
-     "porque": "Medida de RA.",
+     "porque": "RA mede 4√3 m, a alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -619,59 +606,35 @@
    "erradas": {
     "A": "3√3 ≈ 5,2 m é menor que AM = 6 m, e RA é a hipotenusa do triângulo AMR: tem de ser maior que 6 m.",
     "C": "Com RA = 5√2, RM² seria 50 − 36 = 14, e a diagonal do losango tem RM² = 12.",
-    "D": "3√2 ≈ 4,2 m é menor que AM = 6 m; a hipotenusa RA tem de ser maior que 6 m.",
+    "D": "3√2 sai de esquecer de elevar AM ao quadrado: RA² = 12 + 6 = 18 = 9 × 2. O certo é RA² = 12 + 36 = 48.",
     "E": "4√2 ≈ 5,7 m é menor que AM = 6 m; a hipotenusa RA tem de ser maior que 6 m."
    },
-   "armadilha": "RM não é lado do losango (2 m): é a diagonal maior, oposta ao ângulo de 120°.",
+   "armadilha": "Esquecer de elevar AM ao quadrado no Pitágoras: RA² = 12 + 6 = 18, RA = 3√2, alternativa D. O certo é RA² = 12 + 6² = 48, RA = 4√3 m.",
    "alerta": "As alternativas foram lidas no print: A) 3√3 m; B) 4√3 m; C) 5√2 m; D) 3√2 m; E) 4√2 m.",
    "essencial": {
     "pede": "A medida de RA.",
-    "chave": "AM = 6; RM² = 12 (lei dos cossenos, 120°); RA² = 12 + 36 = 48 → RA = 4√3 m.",
+    "chave": "AM = 6 | RM² = 12 (lei dos cossenos, 120°) | RA² = 12 + 36 = 48 → RA = 4√3 m.",
     "cuidado": "cos 120° é negativo: o termo vira soma."
    }
   },
   "caminhos": [
    {
     "nome": "triângulo isósceles",
-    "ideia": "O triângulo MER tem lados 2 e 2 com 120° em E, então os ângulos da base medem 30°; a base é RM = 2 × 2 × cos 30° = 2√3. Daí RA² = (2√3)² + 6² = 12 + 36 = 48 e RA = 4√3 m."
+    "ideia": "O triângulo MER tem lados 2 e 2 com 120° em E, então os ângulos da base medem 30°. A base é RM = 2 × 2 × cos 30° = 2√3, e RA² = (2√3)² + 6² = 12 + 36 = 48, RA = 4√3 m."
    }
   ],
   "quadro": [
    {
-    "linha": "AM = 12/2",
+    "linha": "AM = 12/2 = 6 m",
     "nota": "área sobre ME"
    },
    {
-    "linha": "AM = 6 m",
-    "nota": "divide"
-   },
-   {
-    "linha": "RM² = 2² + 2² − 2 × 2 × 2 × (−1/2)",
+    "linha": "RM² = 2² + 2² − 2 × 2 × 2 × cos 120°",
     "nota": "lei dos cossenos"
    },
    {
-    "linha": "RM² = 4 + 4 + 4",
-    "nota": "cos 120° = −1/2"
-   },
-   {
-    "linha": "RM² = 12",
-    "nota": "soma"
-   },
-   {
-    "linha": "RA² = 12 + 6²",
+    "linha": "RA = √48 = √(16 × 3) = 4√3 m",
     "nota": "Pitágoras em AMR"
-   },
-   {
-    "linha": "RA² = 48",
-    "nota": "soma"
-   },
-   {
-    "linha": "RA = √48",
-    "nota": "raiz quadrada"
-   },
-   {
-    "linha": "RA = 4√3 m",
-    "nota": "48 = 16 × 3"
    }
   ],
   "visual": null,
@@ -684,7 +647,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0024"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pe60e889f": {
   "n": "75",
@@ -708,32 +674,32 @@
    "passos": [
     {
      "faz": "Cores diferentes",
-     "conta": "3 pares (R-G, R-B, G-B) × 2⁸ × 2⁸ = 2¹⁶ × 3",
-     "porque": "Cada cor tem 256 tons.",
+     "conta": "3 × 2⁸ × 2⁸ = 3 × 2¹⁶ = 196 608",
+     "porque": "As 3 cores primárias formam 3 pares de cores diferentes (1ª com 2ª, 1ª com 3ª, 2ª com 3ª). Cada cor tem 256 tons (de 0 a 255), e 256 = 2⁸ (2 multiplicado 8 vezes); cada tom de uma cor combina com cada tom da outra, e 2⁸ × 2⁸ = 2¹⁶ (16 fatores 2).",
      "tipo": "calcular"
     },
     {
      "faz": "Mesma cor",
-     "conta": "3 cores × 256 × 255 = 2⁸ × (2⁸ − 1) × 3",
-     "porque": "O 1.º tom tem 256 opções e o 2.º, diferente, 255: a banca conta tom a sobre tom b e tom b sobre tom a como sobreposições distintas.",
+     "conta": "3 × 256 × 255 = 195 840",
+     "porque": "Para cada uma das 3 cores, o 1º tom tem 256 opções e o 2º, diferente do 1º, 255. A banca conta tom a sobre tom b e tom b sobre tom a como sobreposições diferentes, por isso não divide por 2. Escrito como nas alternativas: 2⁸ × (2⁸ − 1) × 3.",
      "tipo": "calcular"
     },
     {
      "faz": "Some",
-     "conta": "2⁸ × (2⁸ − 1) × 3 + 2¹⁶ × 3 = 195 840 + 196 608 = 392 448 → alternativa C",
-     "porque": "Casos disjuntos.",
+     "conta": "2⁸ × (2⁸ − 1) × 3 + 2¹⁶ × 3 = 195 840 + 196 608 = 392 448",
+     "porque": "Uma sobreposição é de cores diferentes ou da mesma cor, nunca as duas coisas; por isso os dois casos se somam. É a alternativa C.",
      "tipo": "concluir"
     }
    ],
-   "resposta": "Alternativa C — 2⁸ · (2⁸ − 1) · 3 + 2¹⁶ · 3 = 392 448",
+   "resposta": "Alternativa C — 2⁸ × (2⁸ − 1) × 3 + 2¹⁶ × 3 = 392 448",
    "checagem": "Confira o caso de cores diferentes por outro caminho: há 3 × 256 = 768 pares (cor, tom); os pares não ordenados de cores diferentes são (768² − 3 × 256²)/2 = (589 824 − 196 608)/2 = 196 608 = 3 × 2¹⁶.",
    "erradas": {
     "A": "2¹⁶ × 3 + 2¹⁷ = 327 680 não confere: o caso da mesma cor dá 3 × 256 × 255 = 195 840, não 2¹⁷ = 131 072.",
     "B": "2¹⁵ × 3 + 2¹⁷ não confere: o caso de cores diferentes é 3 × 2¹⁶, não 3 × 2¹⁵.",
-    "D": "Quem marca D acerta a mistura de uma cor com ela mesma: 3 × 256 × 255. Mas conta só 2 pares de cores diferentes: 2 × 256 × 256 = 2^17. Com três cores, são 3 pares: 3 × 2^16.",
+    "D": "Quem marca D acerta a mistura de uma cor com ela mesma: 3 × 256 × 255. Mas conta só 2 pares de cores diferentes: 2 × 256 × 256 = 2¹⁷. Com três cores, são 3 pares: 3 × 2¹⁶.",
     "E": "2¹⁷ × 3 = 393 216 conta também os pares de mesma cor e mesmo tom (que não geram cor inédita): 392 448 + 3 × 256 = 393 216."
    },
-   "armadilha": "Contar sobreposições de uma cor com ela mesma no mesmo tom: o enunciado diz que só tons diferentes geram cor inédita.",
+   "armadilha": "Contar também a mesma cor com o mesmo tom dá 392 448 + 3 × 256 = 2¹⁷ × 3, a alternativa E; só tons diferentes geram cor inédita.",
    "alerta": "Na mesma cor, a banca contou 256 × 255, tratando a ordem dos tons como diferente (tom a sobre tom b e tom b sobre tom a); nas cores diferentes, contou 256 × 256 por par de cores. Contando os pares de tons sem ordem, o caso da mesma cor daria 3 × 256 × 255/2, e o total não estaria entre as alternativas. Vale o gabarito oficial, C.",
    "essencial": {
     "pede": "O número de cores inéditas.",
@@ -771,7 +737,10 @@
    ],
    "data": "2026-11-12",
    "lote": "mat-0033"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc74d8f55": {
   "n": "80",
@@ -809,37 +778,37 @@
     {
      "faz": "Iguale as duas equações",
      "conta": "1 + 3 sen(2x) = 5/2 → 3 sen(2x) = 3/2 → sen(2x) = 1/2",
-     "porque": "No ponto de intersecção, a reta e a senoide têm a mesma altura.",
+     "porque": "A reta r é y = 5/2 e a senoide s é y = 1 + 3 sen(2x) (equações do print). No ponto de intersecção as duas têm a mesma altura.",
      "tipo": "calcular"
     },
     {
      "faz": "Liste as soluções positivas em ordem",
-     "conta": "2x = 30°, 150°, 390°, ... → x = 15°, 75°, 195°, ...",
-     "porque": "O seno vale 1/2 em 30° e em 150°, e de novo uma volta depois (390°). Dividindo por 2 se chega ao x.",
+     "conta": "2x = 30°, 150°, 390° → x = 15°, 75°, 195°",
+     "porque": "sen 30° = 1/2 e, pela simetria do seno, sen 150° = sen(180° − 30°) = 1/2. O seno se repete a cada volta de 360°: a próxima solução é 30° + 360° = 390°. Dividindo por 2 se chega ao x.",
      "tipo": "calcular"
     },
     {
      "faz": "Escolha na figura a solução de P",
-     "conta": "15° (subindo) → 75° (descendo) → 195° (subindo de novo) = P",
-     "porque": "A senoide sai de y = 1 em x = 0, corta a reta subindo, passa pelo pico, corta descendo, vai ao vale e corta subindo outra vez em P: é o terceiro cruzamento.",
+     "conta": "",
+     "porque": "A senoide sai de y = 1 em x = 0. 1.º cruzamento: x = 15°, subindo. 2.º: x = 75°, descendo. Ela vai ao vale e sobe de novo: o 3.º cruzamento, x = 195°, é P.",
      "tipo": "localizar"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "abscissa de P = 195° → alternativa E",
-     "porque": "A pergunta pede a abscissa de P em graus, e é o terceiro valor da lista.",
+     "conta": "",
+     "porque": "A pergunta pede a abscissa de P em graus: 195°, a alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — 195°",
-   "checagem": "Substitua: em x = 195°, 2x = 390°, e sen 390° = sen 30° = 1/2; então y = 1 + 3 · 1/2 = 5/2, a altura da reta. Fecha.",
+   "checagem": "Substitua: em x = 195°, 2x = 390°, e sen 390° = sen 30° = 1/2; então y = 1 + 3 × 1/2 = 5/2, a altura da reta. Fecha.",
    "erradas": {
     "A": "275° não confere: 2x = 550°, sen 550° = sen 190° ≈ −0,17, e y ≈ 0,48, bem abaixo de 5/2.",
     "B": "240° não confere: 2x = 480°, sen 480° = sen 120° ≈ 0,87, e y ≈ 3,60, acima de 5/2.",
-    "C": "Quem marca C usa o ponto mais alto da senoide, logo após P: sen(2x) = 1, 2x = 450°, x = 225°. Mas ali y = 4. Faltou igualar à reta: em P, y = 5/2, então sen(2x) = 1/2.",
+    "C": "225° é o ponto mais alto da senoide logo depois de P: sen(2x) = 1, 2x = 450°, x = 225°. Mas ali y = 1 + 3 = 4; em P a altura é a da reta, 5/2, e sen(2x) = 1/2.",
     "D": "210° não confere: 2x = 420°, sen 420° = sen 60° ≈ 0,87, e y ≈ 3,60, acima de 5/2."
    },
-   "armadilha": "sen(2x) = 1/2 tem várias soluções; é a figura que diz que P é o terceiro cruzamento, e o ângulo achado ainda precisa ser dividido por 2.",
+   "armadilha": "Tomar o ponto mais alto da senoide logo depois de P, onde sen(2x) = 1 e x = 225°, e marcar a alternativa C: em P a altura é a da reta, 5/2, e ali sen(2x) = 1/2.",
    "alerta": "",
    "essencial": {
     "pede": "A abscissa, em graus, do ponto P de intersecção marcado na figura.",
@@ -855,20 +824,12 @@
   ],
   "quadro": [
    {
-    "linha": "1 + 3 sen(2x) = 5/2 → sen(2x) = 1/2",
+    "linha": "1 + 3 sen(2x) = 5/2 → 3 sen(2x) = 3/2 → sen(2x) = 1/2",
     "nota": "igualar as alturas"
    },
    {
-    "linha": "2x = 30°, 150°, 390°",
-    "nota": "onde o seno vale 1/2"
-   },
-   {
-    "linha": "x = 15°, 75°, 195°",
-    "nota": "dividir por 2"
-   },
-   {
-    "linha": "P = 3.º cruzamento → x = 195°",
-    "nota": "escolha pela figura"
+    "linha": "2x = 30°, 150°, 390° → x = 15°, 75°, 195°",
+    "nota": "onde o seno vale 1/2, dividido por 2"
    }
   ],
   "visual": null,
@@ -881,7 +842,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0075"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P0feae392": {
   "n": "72",
@@ -898,7 +862,7 @@
     "formulas": [
      "diagonal da face de aresta a = a√2",
      "diagonal do cubo de aresta a = a√3",
-     "área do triângulo retângulo = (cateto · cateto)/2"
+     "área do triângulo retângulo = (cateto × cateto)/2"
     ],
     "simbolos": [
      [
@@ -921,38 +885,38 @@
     },
     {
      "faz": "Calcule os três lados",
-     "conta": "PR = √(1² + 1²) = √2 ; RQ = √(1² + 1² + 1²) = √3 ; PQ = √(2² + 1²) = √5",
-     "porque": "PR é diagonal de face, RQ é diagonal do cubo da direita e PQ é diagonal do retângulo 2 × 1 da frente.",
+     "conta": "PR = √(1² + 1²) = √2 | RQ = √(1² + 1² + 1²) = √3 | PQ = √(2² + 1²) = √5",
+     "porque": "Cada lado é a hipotenusa (o lado oposto ao ângulo reto) de um triângulo retângulo, e pelo teorema de Pitágoras hipotenusa² = cateto² + cateto². PR liga cantos opostos da face de cima do cubo da esquerda: catetos 1 e 1. RQ liga cantos opostos do cubo da direita: catetos √2 (diagonal da face de baixo) e 1 (aresta vertical), e (√2)² + 1² = 1² + 1² + 1². PQ é a diagonal do retângulo 2 × 1 da frente: catetos 2 e 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Teste Pitágoras",
      "conta": "(√2)² + (√3)² = 2 + 3 = 5 = (√5)²",
-     "porque": "A soma dos quadrados dos dois menores dá o quadrado do maior: o ângulo em R é reto.",
+     "porque": "Pela volta do teorema de Pitágoras: se a soma dos quadrados dos dois lados menores dá o quadrado do maior, o ângulo entre os dois menores é reto. Aqui ele fica em R.",
      "tipo": "comparar"
     },
     {
      "faz": "Calcule a área",
-     "conta": "(√2 · √3)/2 = √6/2",
-     "porque": "Com ângulo reto em R, PR e RQ são os catetos: a área é metade do produto deles.",
+     "conta": "(√2 × √3)/2 = √6/2",
+     "porque": "Com ângulo reto em R, PR e RQ são os catetos, e a área do triângulo retângulo é metade do produto deles (é metade de um retângulo PR por RQ). √2 × √3 = √(2 × 3) = √6.",
      "tipo": "calcular"
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "√6/2 dm² → alternativa A",
-     "porque": "A área do triângulo PQR é √6/2 dm².",
+     "conta": "",
+     "porque": "A área do triângulo PQR é √6/2 dm², alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — √6/2 dm²",
    "checagem": "Pela fórmula de Heron com lados √2, √3 e √5 (ou pelo produto vetorial dos vetores RP = (−1, −1, 0) e RQ = (1, −1, −1), cujo módulo é √6), a área sai √6/2 ≈ 1,22 dm². Fecha.",
    "erradas": {
-    "B": "√6/3 não confere: com catetos √2 e √3 a área é (√2 · √3)/2 = √6/2 ≈ 1,22; √6/3 ≈ 0,82.",
-    "C": "√3/2 sai de tomar PR como uma aresta (1 dm) em vez da diagonal da face: (1 · √3)/2 = √3/2.",
-    "D": "√6/6 não confere: √6/6 ≈ 0,41 é um terço de √6/2, a área com catetos √2 e √3.",
-    "E": "2√3/3 não confere: 2√3/3 ≈ 1,15, e a área com catetos √2 e √3 é √6/2 ≈ 1,22."
+    "B": "Com catetos √2 e √3, a área é (√2 × √3)/2 = √6/2 ≈ 1,22 dm², e √6/3 ≈ 0,82 dm² é menor que isso.",
+    "C": "√3/2 sai de tomar PR como uma aresta (1 dm) em vez da diagonal da face: (1 × √3)/2 = √3/2. PR liga cantos opostos da face de cima, então mede √2.",
+    "D": "Com catetos √2 e √3, a área é (√2 × √3)/2 = √6/2 ≈ 1,22 dm²; √6/6 ≈ 0,41 dm² é só um terço disso.",
+    "E": "Com catetos √2 e √3, a área é (√2 × √3)/2 = √6/2 ≈ 1,22 dm², e 2√3/3 ≈ 1,15 dm² não é esse valor."
    },
-   "armadilha": "Os lados não são arestas: PR é diagonal de face (√2) e RQ é diagonal do cubo (√3).",
+   "armadilha": "A pegadinha é tomar PR como uma aresta (1 dm): a área vira (1 × √3)/2 = √3/2, alternativa C. PR liga cantos opostos da face de cima do cubo da esquerda, então é diagonal de face e mede √2.",
    "alerta": "",
    "essencial": {
     "pede": "A área do triângulo PQR com vértices em dois cubos de aresta 1 dm unidos.",
@@ -968,23 +932,15 @@
   ],
   "quadro": [
    {
-    "linha": "PR = √(1 + 1) = √2",
-    "nota": "diagonal da face"
+    "linha": "PR = √(1² + 1²) = √2 | RQ = √(1² + 1² + 1²) = √3 | PQ = √(2² + 1²) = √5",
+    "nota": "Pitágoras em cada lado"
    },
    {
-    "linha": "RQ = √(1 + 1 + 1) = √3",
-    "nota": "diagonal do cubo"
+    "linha": "(√2)² + (√3)² = 2 + 3 = 5 = (√5)²",
+    "nota": "reto em R"
    },
    {
-    "linha": "PQ = √(4 + 1) = √5",
-    "nota": "diagonal do retângulo 2 × 1"
-   },
-   {
-    "linha": "2 + 3 = 5 → reto em R",
-    "nota": "Pitágoras"
-   },
-   {
-    "linha": "área = (√2 · √3)/2 = √6/2",
+    "linha": "(√2 × √3)/2 = √6/2",
     "nota": "metade do produto dos catetos"
    }
   ],
@@ -998,7 +954,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3d225983": {
   "n": "74",
@@ -1032,37 +991,37 @@
     {
      "faz": "Reconheça as paralelas",
      "conta": "y = 2x − 2 → 2x − y − 2 = 0 | y = 2x + 2 → 2x − y + 2 = 0",
-     "porque": "Mesmo coeficiente de x: as retas são paralelas e ficam na forma geral com os mesmos a e b.",
+     "porque": "O coeficiente de x (o número que multiplica x) é a inclinação; as duas têm 2, então são paralelas. Na forma geral ax + by + c = 0 (tudo de um lado), as duas têm a = 2 e b = −1; só o c muda: −2 e 2.",
      "tipo": "localizar"
     },
     {
      "faz": "Ligue a altura à distância",
      "conta": "altura = d(r₁, r₂)",
-     "porque": "O terceiro vértice está numa paralela e a base está na outra; a perpendicular entre elas tem sempre o mesmo comprimento.",
+     "porque": "A altura é o segmento perpendicular de um vértice até a reta do lado oposto. O terceiro vértice está numa paralela e a base na outra; entre paralelas, esse segmento tem sempre o mesmo comprimento: a distância entre elas.",
      "tipo": "localizar"
     },
     {
      "faz": "Calcule a distância",
      "conta": "d = |−2 − 2|/√(2² + (−1)²) → d = 4/√5",
-     "porque": "Fórmula da distância entre paralelas.",
+     "porque": "Para paralelas ax + by + c₁ = 0 e ax + by + c₂ = 0, a distância é |c₁ − c₂|/√(a² + b²): é a distância de um ponto de uma reta até a outra, igual em qualquer ponto. Aqui a = 2, b = −1, c₁ = −2 e c₂ = 2, do passo 1.",
      "tipo": "calcular"
     },
     {
      "faz": "Racionalize",
-     "conta": "4/√5 = (4√5)/(√5·√5) = 4√5/5 → alternativa D",
-     "porque": "Multiplique em cima e embaixo por √5.",
+     "conta": "4/√5 → (4 × √5)/(√5 × √5) → 4√5/5",
+     "porque": "Racionalizar é tirar a raiz de baixo: multiplique em cima e embaixo por √5, porque √5 × √5 = 5. 4√5/5 é a alternativa D.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — 4√5/5",
    "checagem": "Confira pela origem: a distância de (0, 0) até y = 2x − 2 é 2/√5 e até y = 2x + 2 também é 2/√5. A origem fica entre as retas, então a distância entre elas é 2/√5 + 2/√5 = 4/√5 = 4√5/5.",
    "erradas": {
-    "A": "Quem marca A acha certo a distância entre as retas, 4/√5. Mas, puxado pela palavra \"equilátero\", troca √5 por √3 ao racionalizar. O certo é multiplicar em cima e embaixo por √5: 4√5/5.",
-    "B": "3√3/4 não confere: vale cerca de 1,299, diferente de 4/√5 ≈ 1,789; nenhum lado do triângulo é dado para usar ℓ√3/2.",
+    "A": "Acha certo a distância 4/√5, mas, puxado pela palavra \"equilátero\", troca o √5 de cima por √3 ao racionalizar: 4√3/5. O certo é multiplicar em cima e embaixo por √5: 4√5/5.",
+    "B": "3√3/4 não sai da distância entre as retas; o engano que chega perto é usar uma fórmula do equilátero com √3, mas nenhum lado é dado. A altura é 4/√5 ≈ 1,789, e 3√3/4 ≈ 1,299.",
     "C": "2√5/5 sai de medir a distância da origem até uma das retas, |−2|/√5 = 2/√5, que é só metade da faixa entre elas.",
     "E": "√3/2 é a altura do equilátero de lado 1, e nenhum lado 1 é dado; vale cerca de 0,866, longe de 1,789."
    },
-   "armadilha": "A palavra equilátero puxa para h = ℓ√3/2, mas a altura sai direto da distância entre as paralelas.",
+   "armadilha": "A palavra \"equilátero\" puxa para √3 (h = ℓ√3/2): quem acha 4/√5 e troca √5 por √3 em cima marca a alternativa A, 4√3/5. A altura é só a distância entre as paralelas, 4√5/5.",
    "alerta": "",
    "essencial": {
     "pede": "A altura do triângulo com a base numa reta e o vértice oposto na paralela.",
@@ -1082,11 +1041,11 @@
     "nota": "forma geral, mesmos a e b"
    },
    {
-    "linha": "d = |−2 − 2|/√5 = 4/√5",
+    "linha": "d = |−2 − 2|/√(2² + (−1)²) → d = 4/√5",
     "nota": "distância entre paralelas"
    },
    {
-    "linha": "4/√5 = 4√5/5",
+    "linha": "4/√5 → (4 × √5)/(√5 × √5) → 4√5/5",
     "nota": "racionaliza"
    }
   ],
@@ -1100,6 +1059,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0076"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }

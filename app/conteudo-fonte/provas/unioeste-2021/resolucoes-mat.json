@@ -115,8 +115,8 @@
    "passos": [
     {
      "faz": "Ache os casos do primeiro dia",
-     "conta": "a1 × (2^7 − 1) = 381 → a1 × 127 = 381 → a1 = 3",
-     "porque": "Com razão 2, a soma de 7 termos é a1 vezes 127.",
+     "conta": "S = a1 × (2^7 − 1)/(2 − 1) → 381 = a1 × 127 → a1 = 381/127 → a1 = 3",
+     "porque": "Cada dia é o dobro do anterior: PG (progressão geométrica) de razão q = 2. Soma de n termos da PG: S = a1 × (qⁿ − 1)/(q − 1); aqui n = 7 dias e S = 381, do enunciado.",
      "tipo": "calcular"
     },
     {
@@ -128,7 +128,7 @@
     {
      "faz": "Teste a alternativa C",
      "conta": "6 > 3 | 12 > 3 + 6 = 9 | 24 > 21 | 48 > 45 | 96 > 93 | 192 > 189",
-     "porque": "A soma de todos os dias anteriores é sempre o termo do dia menos 3: 2^k − 1 vezes 3 contra 2^k vezes 3.",
+     "porque": "Some os dias anteriores: 3, 3 + 6 = 9, 9 + 12 = 21, … Cada soma fica 3 abaixo do dia seguinte, então cada dia supera a soma de todos os anteriores.",
      "tipo": "comparar"
     },
     {
@@ -139,20 +139,20 @@
     },
     {
      "faz": "Ligue à alternativa",
-     "conta": "cada dia supera a soma dos anteriores → alternativa C",
-     "porque": "É a única afirmação que vale para todos os dias.",
+     "conta": "",
+     "porque": "Cada dia supera a soma dos anteriores: é a única afirmação que vale, alternativa C.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa C — o número de casos de cada dia é sempre maior que a soma dos casos de todos os dias anteriores",
    "checagem": "Some a lista: 3 + 6 + 12 + 24 + 48 + 96 + 192 = 381, o total dado. Para a C, note que a soma até um dia é sempre o próximo termo menos 3 (por exemplo, 3 + 6 + 12 = 21 = 24 − 3).",
    "erradas": {
-    "A": "Não confere: o dobro do anterior é multiplicar por 2, o que dá PG de razão 2. As diferenças 3, 6, 12 não são constantes, então não é PA.",
-    "B": "Não confere: a soma 381 determina o primeiro termo, a1 × 127 = 381, logo a1 = 3.",
-    "D": "Não confere: os três últimos dias somam 48 + 96 + 192 = 336, não 335.",
-    "E": "Não confere: 6 × 12 = 72 e 24 + 48 = 72. Os valores são iguais, e a alternativa diz que são diferentes."
+    "A": "A razão é mesmo 2, mas o dobro do anterior é multiplicar por 2, o que faz uma PG, não uma PA. Numa PA as diferenças seriam iguais, e aqui são 3, 6, 12, …",
+    "B": "A soma 381 determina o primeiro termo: a1 × 127 = 381, então a1 = 3.",
+    "D": "Os três últimos dias somam 48 + 96 + 192 = 336, e não 335.",
+    "E": "6 × 12 = 72 e 24 + 48 = 72: os valores são iguais, e a alternativa diz que são diferentes."
    },
-   "armadilha": "\"o dobro do dia anterior\" é multiplicação pela razão 2, uma PG, e não soma de 2, que seria PA.",
+   "armadilha": "Ler “o dobro do dia anterior” como PA de razão 2 e marcar a alternativa A: dobrar é multiplicar por 2, o que faz uma PG; as diferenças 3, 6, 12 mudam.",
    "alerta": "",
    "essencial": {
     "pede": "Qual afirmação vale para 7 dias de casos dobrando a cada dia, com total 381.",
@@ -168,24 +168,24 @@
   ],
   "quadro": [
    {
-    "linha": "a1 × (2^7 − 1) = 381",
-    "nota": "soma da PG de razão 2"
-   },
-   {
-    "linha": "a1 × 127 = 381 → a1 = 3",
-    "nota": "primeiro dia"
+    "linha": "S = a1 × (2^7 − 1)/(2 − 1) → 381 = a1 × 127 → a1 = 381/127 → a1 = 3",
+    "nota": "soma da PG de razão 2: primeiro dia"
    },
    {
     "linha": "3, 6, 12, 24, 48, 96, 192",
     "nota": "os 7 dias"
    },
    {
-    "linha": "192 > 189 ; 96 > 93 ; ...",
-    "nota": "cada dia supera a soma anterior"
+    "linha": "192 > 189",
+    "nota": "cada dia supera a soma dos anteriores"
    },
    {
-    "linha": "48 + 96 + 192 = 336 ; 6 × 12 = 72 = 24 + 48",
-    "nota": "D e E caem → C"
+    "linha": "48 + 96 + 192 = 336",
+    "nota": "três últimos dias"
+   },
+   {
+    "linha": "6 × 12 = 72 = 24 + 48",
+    "nota": "produto igual à soma"
    }
   ],
   "visual": null,
@@ -198,7 +198,10 @@
    ],
    "data": "2026-11-13",
    "lote": "mat-0060"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "Pc8f68a7f": {
   "n": "67",
@@ -235,8 +238,8 @@
    "passos": [
     {
      "faz": "Traduza a equação em bolinhas e barras",
-     "conta": "x = 2, y = 0, z = 4, w = 1 → ●● | | ●●●● | ●",
-     "porque": "As bolinhas antes da 1ª barra são o x, entre a 1ª e a 2ª o y, e assim por diante; duas barras juntas significam uma variável igual a 0.",
+     "conta": "2 + 0 + 4 + 1 = 7",
+     "porque": "Cada solução de x + y + z + w = 7 vira uma fila de 7 bolinhas (as unidades do 7) e barras: x = 2, y = 0, z = 4, w = 1 é ●●||●●●●|●. As bolinhas antes da 1ª barra são o x, entre a 1ª e a 2ª o y, e assim por diante; duas barras juntas significam uma variável igual a 0.",
      "tipo": "localizar"
     },
     {
@@ -247,14 +250,8 @@
     },
     {
      "faz": "Escolha as posições das barras",
-     "conta": "C(10, 3) = (10 · 9 · 8)/(3 · 2 · 1) = 720/6 = 120",
-     "porque": "Cada escolha das 3 posições das barras dá exatamente uma solução, e cada solução dá uma fila.",
-     "tipo": "calcular"
-    },
-    {
-     "faz": "Ligue o resultado à alternativa",
-     "conta": "120 soluções → alternativa B",
-     "porque": "A pergunta é o número de soluções distintas.",
+     "conta": "C(10, 3) = (10 × 9 × 8)/(3 × 2 × 1) = 720/6 = 120",
+     "porque": "C(10, 3) (combinação) é o número de grupos de 3 posições escolhidos entre 10, sem ordem: 10 × 9 × 8 conta cada grupo nas suas 3 × 2 × 1 = 6 ordens. Cada escolha das posições das barras dá uma solução, e cada solução dá uma fila: 120 soluções, alternativa B.",
      "tipo": "concluir"
     }
    ],
@@ -263,10 +260,10 @@
    "erradas": {
     "A": "35 sai de esquecer as barras na contagem de posições: C(7, 3) = 35 escolhe 3 entre as 7 bolinhas, mas a fila tem 7 + 3 = 10 posições.",
     "C": "210 sai de usar 4 barras: C(10, 4) = 210. Para 4 variáveis bastam 3 barras.",
-    "D": "840 não confere: x, y e z valem cada um de 0 a 7 e o w fica determinado, então há no máximo 8 · 8 · 8 = 512 soluções, menos que 840.",
+    "D": "840 não confere: x, y e z valem cada um de 0 a 7 e o w fica determinado, então há no máximo 8 × 8 × 8 = 512 soluções, menos que 840.",
     "E": "7! = 5040 não confere: contaria as 7 unidades como se fossem diferentes entre si, mas elas são iguais, e o total de filas é 120."
    },
-   "armadilha": "Contar só as bolinhas (C(7, 3)) e esquecer que as barras também ocupam posições na fila.",
+   "armadilha": "Contar só as bolinhas, C(7, 3) = 35 (alternativa A), esquecendo que as 3 barras também ocupam posições na fila.",
    "alerta": "",
    "essencial": {
     "pede": "O número de soluções inteiras não negativas de x + y + z + w = 7.",
@@ -286,7 +283,7 @@
     "nota": "fila que representa a solução"
    },
    {
-    "linha": "C(10, 3) = 720/6 = 120",
+    "linha": "C(10, 3) = (10 × 9 × 8)/(3 × 2 × 1) = 720/6 = 120",
     "nota": "escolhe onde ficam as barras"
    }
   ],
@@ -300,7 +297,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0067"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P977ab99b": {
   "n": "64",
@@ -424,8 +424,8 @@
     "texto": "Primeiro complete os quadrados para achar o centro C e o raio. Na figura, a reta t é vertical e tangente em T, e CT é horizontal: o triângulo CTA tem ângulo reto em T. A região hachurada é o triângulo CTA menos o setor circular de centro C entre CT e CA.",
     "formulas": [
      "x² − 6x = (x − 3)² − 9",
-     "área do triângulo = (base · altura)/2",
-     "área do setor = (θ/360°) · π · r²"
+     "área do triângulo = (base × altura)/2",
+     "área do setor = (θ/360°) × π × r²"
     ],
     "simbolos": [
      [
@@ -455,7 +455,7 @@
     {
      "faz": "Complete os quadrados",
      "conta": "x² − 6x + y² − 2y + 6 = 0 → (x − 3)² − 9 + (y − 1)² − 1 + 6 = 0 → (x − 3)² + (y − 1)² = 4",
-     "porque": "Os números que sobram passam para o outro lado: 9 + 1 − 6 = 4. Centro C = (3, 1) e raio 2.",
+     "porque": "Completar quadrados deixa a equação na forma (x − a)² + (y − b)² = r², que mostra o centro (a, b) e o raio r. Como (x − 3)² = x² − 6x + 9, vale x² − 6x = (x − 3)² − 9; do mesmo jeito, y² − 2y = (y − 1)² − 1. Os números soltos passam para o outro lado: 9 + 1 − 6 = 4. Centro C = (3, 1) e raio √4 = 2.",
      "tipo": "calcular"
     },
     {
@@ -466,32 +466,32 @@
     },
     {
      "faz": "Calcule o triângulo CTA",
-     "conta": "área = (2 · 2)/2 = 2",
-     "porque": "Ângulo reto em T: o raio é perpendicular à tangente.",
+     "conta": "área = (2 × 2)/2 = 2",
+     "porque": "Ângulo reto em T, porque o raio é perpendicular à tangente; área do triângulo retângulo = (cateto × cateto)/2.",
      "tipo": "calcular"
     },
     {
      "faz": "Calcule o setor de 45°",
-     "conta": "θ = 45° | setor = (45/360) · π · 2² = (1/8) · 4π = π/2",
-     "porque": "Catetos iguais (2 e 2) fazem um triângulo isósceles: o ângulo em C é 45°.",
+     "conta": "θ = 45° | setor = (45/360) × π × 2² = (1/8) × 4π = π/2",
+     "porque": "O triângulo tem ângulo reto em T e catetos iguais (2 e 2), então os outros dois ângulos são iguais e somam 90°: 45° cada. O setor é a fração θ/360 do círculo de área π × r².",
      "tipo": "calcular"
     },
     {
      "faz": "Subtraia o setor do triângulo",
-     "conta": "hachurada = 2 − π/2 → alternativa A",
-     "porque": "A parte hachurada é o que sobra do triângulo fora da circunferência.",
+     "conta": "hachurada = 2 − π/2",
+     "porque": "A parte hachurada é o que sobra do triângulo fora da circunferência: 2 − π/2, alternativa A.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa A — a área hachurada é 2 − π/2.",
    "checagem": "Ordem de grandeza: 2 − π/2 ≈ 2 − 1,571 = 0,429, uma lasca pequena, como na figura. E CA = √(2² + 2²) = 2√2 ≈ 2,83 é maior que o raio 2: A fica fora da circunferência, como desenhado.",
    "erradas": {
-    "B": "4 − π/2 sai de esquecer a metade na área do triângulo: 2 · 2 = 4 em vez de (2 · 2)/2 = 2.",
+    "B": "4 − π/2 sai de esquecer a metade na área do triângulo: 2 × 2 = 4 em vez de (2 × 2)/2 = 2.",
     "C": "π/2 é só o setor circular; falta tirá-lo do triângulo.",
-    "D": "2 − π/4 sai de calcular o setor com r em vez de r²: (1/8) · π · 2 = π/4.",
+    "D": "2 − π/4 sai de calcular o setor com r em vez de r²: (1/8) × π × 2 = π/4.",
     "E": "4 − π/4 junta dois erros: triângulo sem a metade (4) e setor com r em vez de r² (π/4)."
    },
-   "armadilha": "A região é triângulo menos setor, e o triângulo retângulo leva a divisão por 2.",
+   "armadilha": "Esquecer a divisão por 2 na área do triângulo dá 2 × 2 = 4 e 4 − π/2, alternativa B. O triângulo CTA tem área (2 × 2)/2 = 2, e a hachurada é 2 − π/2.",
    "alerta": "",
    "essencial": {
     "pede": "A área da parte do triângulo CTA que fica fora da circunferência.",
@@ -507,19 +507,19 @@
   ],
   "quadro": [
    {
-    "linha": "(x − 3)² + (y − 1)² = 9 + 1 − 6 = 4",
-    "nota": "completa quadrados"
+    "linha": "(x − 3)² + (y − 1)² = 4",
+    "nota": "completa quadrados: centro (3, 1), raio 2"
    },
    {
-    "linha": "C = (3, 1), r = 2, T = (5, 1)",
-    "nota": "lê centro, raio e tangência"
+    "linha": "T = (5, 1)",
+    "nota": "tangência à direita do centro"
    },
    {
-    "linha": "triângulo = (2 · 2)/2 = 2",
+    "linha": "área = (2 × 2)/2 = 2",
     "nota": "catetos CT e TA"
    },
    {
-    "linha": "setor = (1/8) · π · 4 = π/2",
+    "linha": "setor = (45/360) × π × 2² = (1/8) × 4π = π/2",
     "nota": "ângulo de 45°"
    },
    {
@@ -537,7 +537,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P8c1541d6": {
   "n": "69",
@@ -571,37 +574,31 @@
     {
      "faz": "Ache a base e a altura",
      "conta": "base: 6 − 1 = 5 | altura: f(a) = a² + 1",
-     "porque": "A base está no eixo x, e a altura é a distância do terceiro vértice ao eixo, que é o y dele.",
+     "porque": "Os vértices (1, 0) e (6, 0) estão no eixo x: a base é a diferença dos x. A altura é a distância do terceiro vértice (a, f(a)) ao eixo x, que é o y dele: troque x por a em f(x) = x² + 1.",
      "tipo": "localizar"
     },
     {
      "faz": "Iguale a área a 100",
-     "conta": "(5 · (a² + 1))/2 = 100 → 5(a² + 1) = 200 → a² + 1 = 40",
-     "porque": "O 2 que divide passa multiplicando, e o 5 que multiplica passa dividindo.",
+     "conta": "(5 × (a² + 1))/2 = 100 → 5(a² + 1) = 200 → a² + 1 = 40",
+     "porque": "Área do triângulo = base × altura/2 (metade do retângulo de mesma base e altura). O 2 que divide passa multiplicando, e o 5 que multiplica passa dividindo.",
      "tipo": "calcular"
     },
     {
      "faz": "Isole a e use o domínio",
      "conta": "a² = 40 − 1 → a² = 39 → a = √39",
-     "porque": "O 1 passa subtraindo. A raiz −√39 sai porque o domínio de f é (0, ∞).",
-     "tipo": "eliminar"
-    },
-    {
-     "faz": "Ligue o valor à alternativa",
-     "conta": "a = √39 → alternativa E",
-     "porque": "A questão pede o número a, não a altura f(a).",
+     "porque": "O 1 passa subtraindo. A raiz −√39 sai porque f só aceita x > 0 (o domínio (0, ∞) do enunciado). A questão pede a, não a altura f(a): a = √39, alternativa E.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa E — √39",
    "checagem": "Substitua: f(√39) = 39 + 1 = 40, e a área fica 5 · 40/2 = 100. Fecha.",
    "erradas": {
-    "A": "2√10 sai de esquecer o +1 de f: a² = 40 dá a = √40 = 2√10. Com ela, a área é 5 · 41/2 = 102,5.",
-    "B": "200/5 sai de parar na altura: 2 · 100/5 = 40 é f(a), não a.",
-    "C": "2√5 não confere: f(2√5) = 21 e a área seria 5 · 21/2 = 52,5, não 100.",
-    "D": "7√2 não confere: f(7√2) = 99 e a área seria 5 · 99/2 = 247,5, não 100."
+    "A": "2√10 sai de esquecer o +1 de f: a² = 40 dá a = √40 = 2√10. Com ela, a área é (5 × 41)/2 = 102,5.",
+    "B": "200/5 sai de parar na altura: (2 × 100)/5 = 40 é f(a), não a.",
+    "C": "2√5 sai de esquecer a metade da fórmula da área e o +1 de f: 5a² = 100 dá a² = 20 e a = √20 = 2√5. Com ela, f(2√5) = 21 e a área seria (5 × 21)/2 = 52,5, não 100.",
+    "D": "7√2 não confere: f(7√2) = 99 e a área seria (5 × 99)/2 = 247,5, não 100."
    },
-   "armadilha": "A conta da área dá a altura f(a) = 40; ainda falta descontar o 1 e tirar a raiz para achar a.",
+   "armadilha": "A conta da área dá a altura f(a) = 40 (= 200/5, alternativa B); ainda falta descontar o 1 e tirar a raiz para achar a.",
    "alerta": "",
    "essencial": {
     "pede": "O valor de a para que o triângulo de vértices (1, 0), (6, 0) e (a, f(a)) tenha área 100.",
@@ -617,19 +614,11 @@
   ],
   "quadro": [
    {
-    "linha": "(5 · (a² + 1))/2 = 100",
+    "linha": "(5 × (a² + 1))/2 = 100 → 5(a² + 1) = 200 → a² + 1 = 40",
     "nota": "base 5, altura f(a)"
    },
    {
-    "linha": "5(a² + 1) = 200",
-    "nota": "o 2 passa multiplicando"
-   },
-   {
-    "linha": "a² + 1 = 40",
-    "nota": "o 5 passa dividindo"
-   },
-   {
-    "linha": "a² = 39 → a = √39",
+    "linha": "a² = 40 − 1 → a² = 39 → a = √39",
     "nota": "raiz positiva pelo domínio"
    }
   ],
@@ -643,7 +632,10 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0079"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  },
  "P3fb7bda1": {
   "n": "65",
@@ -659,7 +651,7 @@
     "texto": "O polinômio tem um parâmetro a, então procure uma raiz que não dependa dele. O termo x² + x vale zero em x = −1, e aí os termos ax³ e a se cancelam. Depois de tirar o fator x + 1, sobra uma equação do 2º grau que se fatora.",
     "formulas": [
      "r é raiz ⇔ P(r) = 0",
-     "P(x) = (x + 1) · (quociente)"
+     "P(x) = (x + 1) × (quociente)"
     ],
     "simbolos": [
      [
@@ -687,7 +679,7 @@
     {
      "faz": "Tire o fator x + 1",
      "conta": "P(x) = (x + 1)(ax² − (1 + a²)x + a)",
-     "porque": "Expandindo o produto, voltam os termos ax³ + (a − 1 − a²)x² + (a − 1 − a²)x + a.",
+     "porque": "Como −1 é raiz, x + 1 é fator. Divida os coeficientes a, a − 1 − a², a − 1 − a² e a por x + 1 pelo dispositivo de Briot-Ruffini (multiplique por −1 e some ao próximo): sai a, depois −1 − a², depois a, e resto 0.",
      "tipo": "calcular"
     },
     {
@@ -698,26 +690,26 @@
     },
     {
      "faz": "Teste cada alternativa",
-     "conta": "raízes: −1, a, 1/a | a = 1 → 1, 1, −1 (repetida) | a = 2 → −1, 2, 1/2",
+     "conta": "a = 1: (x + 1)(x − 1)(x − 1) | a = 2: (x + 1)(2x − 1)(x − 2)",
      "porque": "As três raízes são reais, mas −1 não depende de a, e com a = 1 aparecem raízes iguais.",
      "tipo": "eliminar"
     },
     {
      "faz": "Marque a afirmação correta",
-     "conta": "x = −1 vale para todo a → alternativa D",
-     "porque": "Só a D descreve a raiz −1, que não depende de a.",
+     "conta": "",
+     "porque": "Só a alternativa D descreve a raiz −1, que não depende de a.",
      "tipo": "concluir"
     }
    ],
    "resposta": "Alternativa D — P(x) possui uma raiz que não depende de a.",
    "checagem": "Com a = 2: P(x) = 2x³ − 3(x² + x) + 2 = 2x³ − 3x² − 3x + 2. Em x = −1: −2 − 3 + 3 + 2 = 0; em x = 2: 16 − 12 − 6 + 2 = 0; em x = 1/2: 1/4 − 3/4 − 3/2 + 2 = 0. As três raízes −1, 2 e 1/2 conferem.",
    "erradas": {
-    "A": "Não confere: as raízes −1, a e 1/a são todas reais, porque a é inteiro e diferente de zero. São três reais, não apenas duas.",
-    "B": "Não confere: as três são reais, mas −1 não é dada em função de a; ela é a mesma para todo a.",
-    "C": "Não confere: com a = 2, as raízes são −1, 2 e 1/2, e não 2, 4 e 8; em x = 4, P = 128 − 60 + 2 = 70, diferente de zero.",
-    "E": "Não confere: com a = 1, as raízes são 1, 1 e −1, e 1 aparece duas vezes; com a = −1, as três valem −1."
+    "A": "As raízes −1, a e 1/a são todas reais, porque a é inteiro e diferente de zero: são três raízes reais, e não apenas duas.",
+    "B": "As três raízes são reais, mas nem todas dependem de a: −1 é raiz para qualquer a, porque P(−1) = −a + 0 + a = 0.",
+    "C": "As raízes são −1, a e 1/a, e não a, a² e a³: com a = 2, P(x) = 2x³ − 3x² − 3x + 2 e P(4) = 128 − 48 − 12 + 2 = 70, diferente de zero.",
+    "E": "Com a = 1, as raízes são −1, 1 e 1: o 1 aparece duas vezes. Com a = −1, as três valem −1."
    },
-   "armadilha": "O parâmetro distrai: a raiz −1 aparece testando o valor que anula x² + x, sem nenhuma conta com a.",
+   "armadilha": "Achar as raízes a e 1/a, que dependem de a, e concluir que todas dependem dele leva à alternativa B. Mas −1 é raiz para todo a: P(−1) = −a + 0 + a = 0.",
    "alerta": "",
    "essencial": {
     "pede": "Qual afirmação sobre as raízes de P(x) é correta.",
@@ -733,7 +725,7 @@
   ],
   "quadro": [
    {
-    "linha": "P(−1) = −a + 0 + a = 0",
+    "linha": "P(−1) = a(−1)³ + (a − 1 − a²)(1 − 1) + a → −a + 0 + a → 0",
     "nota": "−1 é raiz para todo a"
    },
    {
@@ -741,8 +733,8 @@
     "nota": "tirar o fator x + 1"
    },
    {
-    "linha": "ax² − (1 + a²)x + a = (ax − 1)(x − a) → raízes: −1, a, 1/a",
-    "nota": "fatorar o trinômio; alternativa D"
+    "linha": "ax² − (1 + a²)x + a → (ax − 1)(x − a) → x = 1/a ou x = a",
+    "nota": "raízes que dependem de a"
    }
   ],
   "visual": null,
@@ -755,6 +747,9 @@
    ],
    "data": "2026-11-19",
    "lote": "mat-0080"
-  }
+  },
+  "super_revisao": [
+   "2026-11-23"
+  ]
  }
 }
