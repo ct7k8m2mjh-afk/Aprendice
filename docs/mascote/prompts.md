@@ -2,7 +2,7 @@
 
 Registro exato do texto (em inglês, a língua em que o gerador responde melhor) que produziu cada imagem final do mascote. Servem para gerar imagens novas do mesmo personagem: o bloco "CHARACTER" é a descrição fixa dele e deve ser repetido sem mudar; o que muda de uma imagem para outra é só a pose, o enquadramento e a expressão.
 
-Gerador: Figma AI (`generate_image`), modelo `gpt-image-2.5-sunburst`, só texto (sem imagem de referência). Data: 12/12/2026 (versão filhote), 13/12/2026 (nova cara) e 17/12/2026 (corpo e movimento, no fim deste arquivo).
+Gerador: Figma AI (`generate_image`), modelo `gpt-image-2.5-sunburst`, só texto (sem imagem de referência). Data: 12/12/2026 (versão filhote), 13/12/2026 (nova cara) e 17/12/2026 (corpo e movimento). A última parte deste arquivo, "No chão e animado" (17/12/2026), usou outro gerador, o Higgsfield, a partir de uma imagem.
 
 ## Herói (corpo inteiro)
 
@@ -301,3 +301,39 @@ FEET, STRICT RULE: zygodactyl chameleon feet. Every foot is a two-part tong of t
 
 Even soft studio lighting, everything in sharp focus. Each view complete inside its own cell with margin. Plain flat light gray seamless background, no cast shadows. No text, no labels, no numbers, no arrows, no frames, no logo.
 ```
+
+# No chão e animado (17/12/2026)
+
+Decisão do dono: "Trabalhe nele sem se apoiar no lápis. Anime ele como se estivesse no chão." Aqui o gerador é outro: o Higgsfield, na conta do dono. A imagem saiu do modelo de imagem que o próprio serviço escolheu (`seedream_5_5`); os vídeos, do modelo de vídeo `seedance_2_5`. Ao contrário das etapas anteriores, a geração parte de uma imagem: o corpo padrão.
+
+## Imagem no chão (a base dos dois vídeos)
+
+Imagem: `originais/adulto-chao.png` (2720 × 1536) · trabalho `a4ecb1f8-643e-4132-8ffb-91d7fd0526ce`
+
+Referência enviada: o corpo padrão (`imagens/adulto-andando.png`, já com os retoques: três manchas, cone creme) reduzido a 90% e colado sobre azul liso (36, 86, 240), em 1920 × 1080, com 150 px livres embaixo para o chão. O azul é a cor mais longe do verde dele, o que facilita o recorte. Parâmetros: 16:9, resolução 2k, uso "characters".
+
+```text
+Edit this image. Remove the yellow pencil completely. The chameleon now stands on a flat floor instead of on the pencil: the three feet that were gripping the pencil now rest on the floor, each foot with its two bundles of toes spread flat on the ground and the claws touching the floor; the lifted front foot stays lifted in the air, mid-step, exactly as it is. Keep the chameleon itself completely unchanged: same pose, same size and position in the frame, same head and face, same eyes with the radial lines, same open smile, same tall casque, same green skin with the scale texture, same darker green bands, same three cream oval spots in a row on its side, same striped tail held in the air with the curled tip, same lighting and 3D render style. Background: the same flat, uniform, saturated blue studio backdrop everywhere, with a seamless floor of exactly the same blue (no horizon line, no gradient, no texture, no reflections). Add only a soft, short contact shadow on the floor directly under the body and the feet. No pencil, no branch, no props, no text, no border.
+```
+
+## Vídeo: andando
+
+Vídeo: `originais/chao-andar.mp4` (1920 × 1080, 24 quadros por segundo, 5 s) · rascunho `cb083c5b-ba34-4565-96d1-2c062d2ad721` · final `6fae3294-4f8e-4f3a-9e6f-516568a51e57`
+
+Parâmetros: modo `omni_reference`, 5 s, 16:9, sem áudio; a imagem no chão como primeiro e como último quadro (para o vídeo fechar em laço). Primeiro um rascunho em 480p; conferido o rascunho, o mesmo trabalho foi finalizado em 1080p (`draft_job_id`, `resolution: 1080p`, `bitrate_mode: high`), com o mesmo texto e os mesmos parâmetros: o final repete o movimento do rascunho.
+
+```text
+Fixed locked-off camera, side view, no camera movement, no zoom. The green 3D animated chameleon walks slowly forward in place, as if on a treadmill: it stays in the centre of the frame at the same size while its legs step. Slow, deliberate chameleon gait: it lifts one front foot and the opposite hind foot, reaches forward, plants them flat on the floor, then the other pair; with every step the body rocks gently forward and back like a leaf in the wind. The tail stays lifted in the air with its curled tip and sways slightly for balance. Its turret eyes swivel independently: one looks ahead, the other glances at the viewer. The mouth keeps the same friendly open smile. The plain blue studio backdrop and floor stay exactly the same, perfectly still; the soft contact shadows follow the feet. Smooth, natural, seamless loop: the final pose is identical to the first frame.
+```
+
+## Vídeo: parado
+
+Vídeo: `originais/chao-parado.mp4` (1920 × 1080, 24 quadros por segundo, 5 s) · rascunho `749797b2-cf88-4213-8921-658e59e1b2b2` · final `76cd7bd2-c2d3-4423-9eda-1d636a09c1ce`
+
+Mesmos parâmetros do vídeo andando.
+
+```text
+Fixed locked-off camera, side view, no camera movement, no zoom. The green 3D animated chameleon stands on the floor in the same place, calm but alive: every movement is small and slow. Its torso rises and falls gently as it breathes. Its turret eyes swivel independently: one eye slowly scans around while the other stays on the viewer; then it blinks one eye, and a moment later the other. The curled tip of the tail tightens a little and loosens again. The head tilts slightly, curious, and comes back. The feet stay where they are. The mouth keeps the same friendly open smile. The plain blue studio backdrop and floor stay exactly the same, perfectly still. Smooth seamless loop: the final pose is identical to the first frame.
+```
+
+O que o gerador não seguiu nesses textos está em "No chão e animado", no `README.md` (trecho "Limites").
