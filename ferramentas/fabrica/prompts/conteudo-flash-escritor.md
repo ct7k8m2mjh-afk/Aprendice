@@ -11,6 +11,9 @@ didática. Zero erro: só escreva o que você assinaria embaixo como fato consol
 {{PADRAO_CARTOES}}
 
 ## Regras desta encomenda (decisões do dono, valem acima do padrão)
+- Só conteúdo teórico para decorar (dono, 17/12/2026): NUNCA conta, problema ou raciocínio lógico para resolver, e
+  nunca fração, expressão ou número de conta como resposta (o aluno digita no teclado). Em Mat, Fís e Quí, pergunte o
+  nome do conceito, fórmula, lei ou propriedade (ex.: lado do triângulo retângulo → Pitágoras).
 - Objetivo do flashcard (dono, 16/12/2026): ajudar o aluno a MEMORIZAR o conteúdo. Por isso, textos curtos: pergunta o
   mais curta possível, resposta de uma palavra ou palavra composta, `erro_comum` e apoio também curtos.
 - Flashcard: pergunta curta no estilo das questões discursivas (a pergunta pede para FAZER ou EXPLICAR algo que a
