@@ -1,8 +1,131 @@
 # Aba Início com cara mais profissional (proposta do Aaron, 15/12/2026)
 
 Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Alterações Aaron",
-https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), na primeira proposta da página, com antes e depois,
-claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
+https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), nas primeiras propostas da página (a mais nova em cima),
+com antes e depois, claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
+
+## Rodada 6: três opções do Plano de hoje para baixo (16/12/2026, 23:02)
+O Aaron viu a rodada 5 e disse que, do Plano de hoje para baixo, ela "repetia exatamente a mesma coisa que
+tinha antes, só tirando as caixas". Pediu três opções que mostrem os mesmos dados de formas diferentes, com
+cartões e mais movimento, sem ficar repetitivo. Estão na página de aprovação dele, na primeira proposta
+("Aba Início: três opções do Plano de hoje para baixo"): à esquerda a rodada 5, à direita a opção escolhida
+no seletor (Opção 1, 2 ou 3). As propostas das rodadas 5 e 4 continuam na página, logo abaixo. Nada foi ao site.
+
+O cartão da Unesp e "Continue de onde parou" não mudaram. Os números são os mesmos nas três opções (92 de 150;
+22, 18, 25 e 27; 61, 75 e 68; 199 questões, 66%, 27 dias; 45 de 72).
+
+**Opção 1, Roteiro**
+- Plano de hoje: uma linha vertical com quatro paradas. Só uma fica aberta; marcar como feita abre a próxima.
+- Meta da semana: uma régua de 0 a 150 com um trecho por dia (hoje em lima, sexta a domingo tracejados com "20").
+- Meus resultados: três pontos na altura da nota, com uma linha ligando as duas provas inteiras e o "+7".
+- Seu desempenho: uma frase grande ("Em 30 dias você respondeu 199 questões, acertou 66% e está há 27 dias
+  seguidos estudando") e uma coluna por matéria.
+- Sua preparação: uma barra só com os 72 temas, legenda em três colunas e "Onde falta mais" com o número grande.
+
+**Opção 2, Cartões**
+- Plano de hoje: quatro cartões em coluna; o da vez fica aberto e os outros estreitos. Passa sozinho a cada
+  6,5 s, com botão de pausa (para também com o mouse ou o foco em cima).
+- Meta da semana: cartão escuro com "92 de 150" e um copo por dia que enche.
+- Meus resultados: três canhotos de prova, o melhor com o canhoto em lima.
+- Seu desempenho: um placar com os três números e seis cartões de matéria com um nível que sobe.
+- Sua preparação: anel com um arco por matéria, "Onde falta mais" (com Treinar) e "As outras matérias".
+
+**Opção 3, Palco**
+- Plano de hoje: um cartão grande com a tarefa de agora e a fila "Depois" com as outras três.
+- Seu progresso: Meta da semana, Meus resultados, Seu desempenho e Sua preparação ficam num quadro só, com a
+  lista dos quatro assuntos à esquerda. Troca de assunto sozinho a cada 9 s até a pessoa escolher um; tem
+  botão de pausa e as setas do teclado trocam de assunto. A página fica com 2.284 px de altura no 1440
+  (a opção 1 tem 3.906 e a opção 2, 3.383).
+- Dentro do quadro: a semana num arco de 0 a 150; os três simulados em números grandes por data; as matérias
+  como pontos numa régua de 0 a 100%; a preparação com um tracinho por tema.
+- **Para o Josué decidir:** esta opção junta quatro blocos sob o título novo "Seu progresso". É mudança de
+  estrutura da tela, não só de aparência.
+
+**Movimento:** entradas quando o bloco aparece na tela, números que sobem até o valor, e a passagem automática
+das opções 2 e 3. Com "reduzir movimento" ligado no aparelho, nada passa sozinho. Nenhum ícone é animado.
+
+**Referências do 21st.dev** (só estrutura e comportamento, vistas pela busca; nenhum código foi aberto nem
+copiado, e o `create` não foi usado; por isso a licença de cada uma não chegou a ser conferida):
+- paradas numa linha vertical: https://21st.dev/@shadcnui-blocks/components/timeline-05 (shadcnui-blocks) e
+  https://21st.dev/@cubby-ui/components/timeline (cubby-ui);
+- colunas que abrem: https://21st.dev/@vaib215/components/expanding-cards (vaib215) e
+  https://21st.dev/@educalvolpz/components/hover-expand (educalvolpz);
+- lista à esquerda que troca o quadro: https://21st.dev/@0xUrvish/components/vertical-tabs (0xUrvish);
+- semana em copos: https://21st.dev/@codeandchill/components/ardeo-streak (codeandchill);
+- número que sobe: https://21st.dev/@danielpetho/components/basic-number-ticker (danielpetho).
+
+**Resposta do Aaron:** escolhe Opção 1, Opção 2, Opção 3 ou "Nenhuma, quero mudanças", com comentário. Fica
+no documento `prototipos/inicio-opcoes-6` do artefato (`rodada: 6`).
+
+**Conferência**
+- `t6.cjs`: 174 verificações por combinação (as três opções em 1440 claro, 1440 escuro, 1280 claro e 1280
+  escuro): textos e números, período 7 dias/30 dias/Tudo, marcar e desmarcar as quatro tarefas, passagem
+  automática e pausa, teclado com foco visível, nada cortado nem abaixo de 15 px, sem rolagem lateral, axe sem
+  avisos, movimento reduzido, sem erro no console.
+- `ct6.cjs` + `ct6.py`: contraste de cada texto medido contra o fundo real (473 textos por combinação, nenhum
+  abaixo do mínimo).
+- `idx6.cjs`: a página de aprovação com a proposta nova e as duas antigas inteiras.
+- `rev2.cjs`: 19 medições das correções da revisão, 19 de 19 nas quatro combinações.
+- Auditoria do Chrome (Lighthouse) nas três opções: acessibilidade 100, boas práticas 96, SEO 91. Os três
+  avisos não são destas opções: o ícone do site que falta no servidor de teste, a descrição da página
+  (é um protótipo) e o botão de busca do topo do site (`.busca-btn`, que já veio assim da casca do site).
+- Custo: zero (nenhuma imagem gerada; os objetos 3D são os das rodadas 1 e 2).
+
+**Revisão independente (`revisor-design`):** 1 defeito grave, 9 médios e 15 pequenos; 22 corrigidos.
+- Grave, corrigido: na opção 2, o contorno de foco do teclado ficava cortado nos cartões estreitos.
+- Médios e pequenos corrigidos: números que mostravam o valor final, zeravam e contavam de novo; "a melhor"
+  caindo para baixo do 75% na opção 3; cartão aberto da opção 1 com altura diferente no 1280; nome da matéria
+  mudando de lugar quando as etiquetas quebravam (opção 2); reticências na fila da opção 3; "Onde falta mais"
+  desalinhado no 1280; foco perdido depois da quarta tarefa (opção 1); régua somando 152 em vez de 150;
+  "20" nos copos vazios; cartão da meta e canhotos terminando em linhas diferentes; fila que pulava quando o
+  plano fechava; rótulo de Biologia descendo sem precisar; palavra sozinha na última linha de subtítulos;
+  canhoto saindo da coluna ao passar o mouse; movimento no mouse mesmo com "reduzir movimento"; contraste da
+  legenda e do nome da matéria; "+7" sem unidade (agora "+7 pontos"); ordem dos canhotos sem explicação;
+  cartão aberto sem o selo de feita e pausa ativa com tudo feito; anel colorido na parada aberta.
+- **Ficaram sem corrigir, para o Aaron e o Josué decidirem:** (1) na opção 3 o quadro tem altura fixa e sobra
+  espaço vazio em Meta da semana e Meus resultados; (2) na opção 3 há um instante de quadro vazio entre uma
+  troca e outra; (3) ainda há repetição dentro de cada opção: na 1, Meta e Preparação são as duas "número
+  grande + barra em trechos"; na 3, três dos quatro quadros são números grandes em colunas; na 2, copos e
+  cartões de matéria enchem os dois de baixo para cima; (4) na opção 2 a escala do copo (cheio = 30 questões)
+  não aparece escrita.
+- Fora destas opções, herdado das rodadas anteriores: o fundo com o monograma "A" repetido (o DESIGN.md diz
+  que ele saiu do Início) e "Revisão" escrito em Dancing Script (não é nome de matéria).
+
+**Arquivos:** `fonte/` tem as fontes desta rodada: `op-base.js` (dados e peças comuns), `op-a.js`, `op-b.js`,
+`op-c.js` e `op-fim.js` (as três opções e a troca), `op-base.css` (comum e opção 1), `op-b.css`, `op-c.css`,
+`op-1280.css`; `r6.py` monta a página a partir da rodada 5 (`fonte-rodada-5/src/`), e `r6_pag.py` monta a
+comparação e a proposta na página de aprovação; os testes são `t6.cjs`, `ct6.cjs` + `ct6.py`, `idx6.cjs`,
+`rev2.cjs`, `ver6.cjs` e `pan6.cjs`. Os caminhos dos programas são os do ambiente em que rodaram.
+
+## Rodada 5: mesmo conteúdo com mais espaço e menos caixas (16/12/2026, 21:41)
+O Aaron achou a página inicial com blocos demais e tudo muito colado, e mandou três referências do 21st.dev
+(buildify-ai, fintech-payments e geoframe) e um print com o que incomodava: calendário que parecia clicável,
+letras pequenas e sombra malfeita nos ícones. Pediu mais espaço, não depender só de caixas, alternar
+informação colorida com texto preto normal e manter o que já havia. Está na página de aprovação dele, na
+segunda proposta ("Aba Início: novo visual, mais simples de ler"), com a rodada 4 ao lado. Nada foi ao site.
+
+**O que mudou:** as mesmas informações, com 92 px entre as seções no 1440 (80 no 1280), títulos de seção em
+32 px, textos em 17 e 18 px, nenhum texto abaixo de 15 px, e a maior parte das caixas trocada por espaço e
+fios finos. O calendário do cartão da Unesp virou um canhoto que não parece botão.
+
+**Resposta do Aaron:** ele disse que, do Plano de hoje para baixo, era a mesma coisa sem as caixas. Daí a
+rodada 6. A resposta desta proposta fica em `prototipos/inicio-novo` (`rodada: 5`).
+
+**Revisão independente (`revisor-design`):** 1 defeito grave (um texto só para leitor de tela aparecia solto
+embaixo do plano e empurrava a página 24 px), corrigido; 4 médios e 10 pequenos, dos quais foram corrigidos o
+texto de 12,5 px no cartão dos anos, o contraste da tarefa feita, o selo de 14 px, o "Cancelar" com 23 px de
+altura e o recuo do "199". Ficaram sem corrigir, porque a rodada 6 refaz essa parte: a contagem do plano
+escrita de três jeitos, o plano abaixo da primeira tela e o vão embaixo de "Meus resultados".
+
+**Para o Josué decidir (vale para as rodadas 5 e 6):** a proposta sai da escala do `DESIGN.md` em alguns
+pontos, a pedido do Aaron ("fontes muito pequenas", "tudo muito colado"): título de seção em 32 px e peso 800
+(o DESIGN.md dá 21), título de bloco em 22, textos em 17 e 18 (16), secundário em 15 e 16 (14), botões com 60,
+56 e 44 px de altura, cantos de 26 a 30 px, vãos de 92 e 80 px entre seções, e o lima como marca-texto atrás
+de números.
+
+**Arquivos:** `fonte-rodada-5/` (`main.html`, `ingresso-fim.html`, `nv.css`, `r5.py`, `r5_pag.py`, e os testes
+`t8.cjs` e `idx5.cjs`); `fonte-rodada-5/src/` guarda a página da rodada 5 já montada (`main.html`, `pro.css`,
+`pro.js`), de onde a rodada 6 parte.
 
 ## Rodada 4: sem bolinhas, barras de volta e menos ícones (16/12/2026, 17:40)
 O Aaron viu a rodada 3 e pediu quatro mudanças. Estão na mesma página de aprovação, na primeira proposta
@@ -53,7 +176,7 @@ rodada é menos informação visual. O Josué decide.
 Lighthouse (computador): desempenho 97, acessibilidade 100, igual à rodada 3. Resta o mesmo aviso do axe que
 não é desta proposta (`.busca-btn` da casca do site).
 
-**Arquivos:** `fonte/` tem as fontes desta rodada. `monta.py` parte das fontes da rodada 3 e da 2 e gera as
+**Arquivos:** `fonte-rodada-4/` tem as fontes desta rodada. `monta.py` parte das fontes da rodada 3 e da 2 e gera as
 desta; `monta_pagina.py` gera a página de comparação e a entrada na página de aprovação. Os caminhos dos dois
 são os do ambiente de trabalho e precisam ser ajustados antes de usar. `fonte-rodada-3/` guarda as da rodada
 anterior.
