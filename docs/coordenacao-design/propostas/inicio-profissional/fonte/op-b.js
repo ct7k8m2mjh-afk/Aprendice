@@ -56,8 +56,8 @@
       </div>
     </section>`;
 
-    /* plano: rodada 7 (caixa para montar, montador de hoje ou da semana, cartões) em plano7.js */
-    PLANO7($('.bp', palcoOp));
+    /* plano: rodada 8 (caixa para montar, três formas de escolher o que estudar, cartões) em plano8.js */
+    PLANO8($('.bp', palcoOp));
 
     /* meta e resultados */
     esperaSobe($('.bm', palcoOp)); esperaSobe($('.br', palcoOp)); esperaSobe($('.bq-rosca', $('.bq', palcoOp)));

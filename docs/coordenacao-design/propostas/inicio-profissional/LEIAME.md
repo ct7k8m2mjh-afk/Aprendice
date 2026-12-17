@@ -4,6 +4,73 @@ Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Al
 https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), nas primeiras propostas da página (a mais nova em cima),
 com antes e depois, claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
 
+## Rodada 8: escolha livre do que estudar, em três formas (17/12/2026, 20:27)
+O Aaron testou o montador da rodada 7 com o dedo e pediu, pelas palavras dele:
+- "não deixar pré-selecionado as matérias";
+- "cuidado com a quantidade de textos que tem nessa aba. Quero que seja algo simples e fácil de entender, que não
+  tome muito tempo da pessoa que esteja estudando";
+- "uma forma de eu poder pesquisar o que eu quero estudar no dia, não apenas as sugestões"; "me apresente 2 ou 3
+  formas de apresentar tudo que tem para estudar e que eu possa escolher abertamente, sem ter que depender das
+  sugestões do app";
+- "melhora a sombra das imagens. A sombra está horrível."
+
+O que foi feito (só no bloco "Plano de hoje" da opção 2; tema claro; 1440 e 1280):
+- **Nada vem marcado.** O montador abre com as quatro vagas vazias e "Montar plano" desligado. A sugestão do
+  Aprendice virou um atalho opcional no rodapé ("Sugestão do Aprendice"), ao lado de "Limpar" e "Cancelar".
+- **Escolha livre no catálogo inteiro do site**: 9 matérias, 106 temas e 617 conteúdos (tirados de
+  `app/public/conteudo/<matéria>/materia.json` e `banco.json`; conteúdo sem questão fica de fora). Dá para pôr no
+  plano um conteúdo ou o tema inteiro (os dois do mesmo tema não ficam juntos: vale o último toque). Até 4 tarefas
+  por dia; ao tentar a quinta aparece "Plano cheio. Tire uma tarefa para trocar.".
+- **Busca** ("Buscar conteúdo"): acha por conteúdo, tema ou matéria, sem depender de acento; Esc ou o "x" limpam;
+  sem resultado mostra "Nada encontrado.". A Revisão tem botão próprio ao lado da busca.
+- **Três formas de navegar** (o Aaron escolhe uma na página de aprovação; os botões "Forma 1, 2, 3" ficam no topo
+  do quadro):
+  1. **Lista**: uma fileira de filtros por matéria e os temas em lista; o tema abre e mostra os conteúdos com a
+     quantidade de questões.
+  2. **Cartões**: um cartão por matéria, com o objeto 3D; ao tocar, as matérias viram uma fileira e os conteúdos
+     aparecem em botões, agrupados por tema.
+  3. **Colunas**: matéria, tema e conteúdo lado a lado.
+- **Menos texto**: a caixa vazia ficou com um título e um botão; o montador perdeu as frases de explicação, o
+  "porquê" de cada tarefa e a conta da meta; os cartões ficaram só com matéria, título, questões, minutos e os dois
+  botões.
+- **Sombras refeitas**: cada objeto ganhou um arquivo de sombra próprio (`s-<nome>.webp`), calculado a partir do
+  contorno do próprio objeto por `sombra.py` (sem imagem gerada, custo zero): objeto apoiado tem sombra de contato
+  colada na base e sombra projetada para a direita; objeto que flutua tem mancha solta e suave embaixo. Saíram a
+  elipse genérica e o halo cinza em volta. A sombra some até zero nas bordas do arquivo (sem corte reto).
+- **Objetos novos, da arte do dono** (`docs/capas/`, sem custo): balão vermelho (Inglês), balança e bonecos
+  (Filosofia e Sociologia), para toda matéria ter objeto no cartão.
+- Semana, folga, cartões que passam a cada 10 s e param com o mouse, verde com o sinal de certo e "Editar plano"
+  continuam como na rodada 7.
+
+Conferido: testes `t8.cjs` (clique e teclado, 1440 e 1280) e `toque8.cjs` (toque com o dedo dentro da página de
+aprovação, 1440 e 1280), axe sem violação, sem rolagem lateral, nenhum texto abaixo de 15 px.
+
+Revisão independente (agente `revisor-design`, que não fez o trabalho): confirmou nada pré-marcado e sombras sem
+retângulo, halo ou corte reto; apontou 15 acertos, todos corrigidos menos o último, que fica para decisão:
+nome do conteúdo cortado nas vagas (as vagas ficaram mais altas: objeto e matéria em cima, nome em até 3 linhas);
+título do bloco indo para baixo da barra do topo depois de montar ou cancelar; aviso de plano cheio empurrando a
+tela (virou aviso por cima); nomes desalinhados na fileira de matérias da forma 2; foco do teclado escondido sob o
+nome da matéria na forma 1; "Folga" fora do centro e com alvo pequeno; rolagem sobrando na forma 3 em 1280; número
+das vagas vazias com pouco contraste; alvos de toque abaixo de 44 px; ordem dos títulos na forma 2; busca cortando
+em 40 resultados sem avisar; "Sugestão do Aprendice" trocava o que o aluno já tinha escolhido (agora só completa as
+vagas livres); sombra mudando com "reduzir movimento"; frases parecidas na caixa vazia e título "Plano de hoje" no
+modo semana (agora "Plano da semana"). **Ficou para decidir:** nos rótulos pequenos (filtros, colunas, vagas) o nome
+da matéria está em Familjen Grotesk de 15 a 16,5 px, como no menu lateral do site, e não em Dancing Script (que não
+pode ficar abaixo de 24 px). Lighthouse não foi rodado (é proposta no artefato, não tela do site).
+
+**Para o Josué decidir:**
+- O plano montado pelo aluno, com escolha livre no catálogo e busca, é função nova (hoje o site só sugere).
+- A sugestão do Aprendice deixa de vir marcada e vira atalho opcional.
+- Qual das três formas de navegar fica (o Aaron responde na página; resposta em `prototipos/inicio-op2-8`).
+- Sombra nos objetos contraria o DESIGN.md ("Sem sombra em nenhum ícone", 09/11); foi ordem do Aaron.
+- Os objetos de Inglês e de Filosofia e Sociologia vieram das capas do dono (`docs/capas/`), recortados.
+- Cada tarefa do protótipo vale 10 questões e 15 min (número de exemplo); o tamanho real da tarefa é decisão de
+  produto.
+
+Arquivos: `fonte/` (rodada 8: `plano8.js`, `plano8.css`, `op-b.js`, `sombra.py`, `cat.json`, `r8.py`,
+`r8_pag.py`, testes; em `sombras/`, as 20 sombras e os 3 objetos novos); a rodada 7 foi para `fonte-rodada-7/`.
+No artefato: versão `1797550044-fbb9`, arquivos `inicio-pro8.html` e `inicio/pro8.html`.
+
 ## Rodada 7: opção 2 com o plano para montar (17/12/2026, 19:21)
 O Aaron escolheu a **opção 2 (Cartões)** da rodada 6 e mandou trabalhar só com ela daqui em diante (as opções 1
 e 3 continuam na página de aprovação, sem apagar). Mandou também, como regra para o trabalho dele, **não fazer mais
