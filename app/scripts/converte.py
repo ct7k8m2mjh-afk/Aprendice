@@ -325,13 +325,24 @@ def converte_materia(m, amostra_ids=None):
         })
 
     flash_img = d.get('flash_img') or []
+    flash = d.get('flash') or []
+    # flashcards de uma palavra (dono, 16/12/2026): app-atual/ não se altera; os cartões refeitos, com os mesmos ids,
+    # ficam em conteudo-fonte/flash/<m>.json ({flash, flash_img}); a figura de cada cartão com imagem continua a mesma
+    f_flash = os.path.join(APP, 'conteudo-fonte', 'flash', m + '.json')
+    if os.path.exists(f_flash):
+        novo = ler(f_flash)
+        flash = novo.get('flash', flash)
+        flash_img = novo.get('flash_img', flash_img)
+        dic_extra = novo.get('dic_extra') or []  # formas novas para o corretor (revisão pedagógica, 17/12/2026)
+    else:
+        dic_extra = []
     materia = {
         'id': m,
         'modulos': modulos,
         'areas': d.get('areas') or [],
         'glossario': d.get('glossario') or {},
-        'dic': d.get('dic') or [],
-        'flash': d.get('flash') or [],
+        'dic': (d.get('dic') or []) + dic_extra,
+        'flash': flash,
         'flashImg': flash_img,
         'essencial': d.get('essencial') or {'abc': [], 'completar': []},
         'alias': d.get('alias') or {},

@@ -47,6 +47,9 @@ describe.skipIf(!temConteudo)('treino geral em todas as matérias', () => {
       }
     });
   }
+  /** cartões que as lentes tiraram no lote de uma palavra (16/12/2026): his-d011, geo-d034, fs-d030, fs-d045, ing-d003,
+   *  ing-d007, ing-d016, ing-d062 */
+  const TIRADOS: Record<string, number> = { his: 1, geo: 1, fs: 2, ing: 4 };
   for (const m of NOVAS) {
     it(`${m}: cerca de 40 questões de prova, níveis 1 a 6, dos temas que mais caem`, () => {
       const mat = ler(join(DEST, m, 'materia.json'));
@@ -66,10 +69,14 @@ describe.skipIf(!temConteudo)('treino geral em todas as matérias', () => {
       // vazio, ou 60 cartões e 40 frases com fonte aberta na web e nunca de site didático
       const proibidos = /brasilescola|mundoeducacao|preparaenem|infoescola|todamateria|sofisica|wikipedia/i;
       if (mat.flash.length || mat.essencial.completar.length) {
-        expect(mat.flash.length).toBe(60);
+        // 60 cartões, menos os que as lentes tiraram no lote de uma palavra (dono autorizou, 16/12/2026); os ids não mudam
+        expect(mat.flash.length).toBe(60 - (TIRADOS[m] || 0));
         expect(mat.essencial.completar.length).toBe(40);
+        // o cartão não mostra fonte (dono, 16/12/2026): a fonte do flashcard é apoio da lente de fatos (pode ser só o
+        // livro); a da frase continua com endereço aberto na web; nenhuma de site didático
+        for (const c of mat.essencial.completar) expect(c.fonte).toMatch(/https?:\/\//);
         for (const c of [...mat.flash, ...mat.essencial.completar]) {
-          expect(c.fonte).toMatch(/https?:\/\//);
+          expect(c.fonte).toBeTruthy();
           expect(c.fonte).not.toMatch(proibidos);
         }
         for (const c of mat.flash) { expect(c.frente.length).toBeGreaterThan(0); expect(c.verso.length).toBeGreaterThan(0); }
