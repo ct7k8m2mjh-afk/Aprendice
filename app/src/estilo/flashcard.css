@@ -225,34 +225,9 @@
 [data-theme='dark'] .fcard-seg kbd { background: rgba(43, 39, 34, .08); box-shadow: inset 0 0 0 1px rgba(43, 39, 34, .35); }
 @media (hover: hover) and (pointer: fine) { .fcard-seg:hover { box-shadow: 0 8px 18px -10px rgba(20, 18, 14, .7); } }
 .fcard-seg:active { transform: translateY(1px) scale(.98); }
-.fcard-seg:focus-visible, .fcard-disc:focus-visible, .fcard-nota:focus-visible { outline: 2px solid var(--t); outline-offset: 2px; }
+.fcard-seg:focus-visible { outline: 2px solid var(--t); outline-offset: 2px; }
 .fcard-volta { display: inline-flex; align-items: center; gap: calc(7px * var(--fk)); font: 400 calc(14px * var(--fk))/1.2 var(--fonte); color: var(--lapis); }
 .fcard-volta .ic { width: calc(16px * var(--fk)); height: calc(16px * var(--fk)); color: var(--lapis); }
-.fcard-disc { position: relative; padding: 4px 0 4px calc(18px * var(--fk)); border: 0; background: none; cursor: pointer; font: 500 calc(14px * var(--fk))/1.2 var(--fonte); color: var(--lapis);
-  text-decoration: underline 1px color-mix(in srgb, var(--lapis) 55%, transparent); text-underline-offset: 4px; }
-.fcard-disc::before { content: ''; position: absolute; left: 0; top: 50%; width: 1px; height: calc(16px * var(--fk)); margin-top: calc(-8px * var(--fk)); background: var(--borda2); }
-.fcard-disc[aria-expanded='true'] { color: var(--tinta); text-decoration-color: var(--tinta); }
-@media (hover: hover) and (pointer: fine) { .fcard-disc:hover { color: var(--tinta); } }
-
-/* "Discordo da correção": as três notas, a da correção marcada; a escolhida em destaque */
-.fcard-disco { --ne: var(--errado); --nq: var(--aviso); --na: var(--certo); margin-top: calc(14px * var(--fk)); padding: calc(14px * var(--fk)) calc(16px * var(--fk)) calc(16px * var(--fk));
-  border-radius: calc(16px * var(--fk)); background: var(--folha); box-shadow: inset 0 0 0 1px var(--borda2), 0 12px 26px -20px rgba(20, 18, 14, .5); animation: fcard-menu 280ms var(--fcard-ease) both; transform-origin: 30% 0; }
-.fcard-disco-t { margin: 0 0 calc(12px * var(--fk)); display: flex; align-items: baseline; gap: calc(12px * var(--fk)); font: 400 calc(13.5px * var(--fk))/1.2 var(--fonte); color: var(--lapis); }
-.fcard-disco-t b { font: 600 calc(15px * var(--fk))/1.2 var(--fonte); color: var(--tinta); }
-.fcard-notas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(10px * var(--fk)); }
-.fcard-nota { --k: var(--ne); position: relative; height: calc(58px * var(--fk)); padding: 0 calc(50px * var(--fk)) 0 calc(16px * var(--fk)); border-radius: calc(12px * var(--fk)); cursor: pointer; text-align: left;
-  display: flex; flex-direction: column; justify-content: center; gap: calc(4px * var(--fk)); background: color-mix(in srgb, var(--tinta) 2.5%, var(--folha));
-  border: 1.5px solid var(--borda2); color: var(--tinta); transition: border-color 160ms var(--fcard-ease), background-color 160ms var(--fcard-ease); }
-.fcard-n-q { --k: var(--nq); } .fcard-n-a { --k: var(--na); }
-.fcard-nota-t { display: flex; align-items: center; gap: calc(8px * var(--fk)); }
-.fcard-nota b { font: 700 calc(16px * var(--fk))/1.1 var(--fonte); color: var(--k); }
-.fcard-nota em { font: 700 calc(11.5px * var(--fk))/calc(18px * var(--fk)) var(--fonte); font-style: normal; letter-spacing: .07em; text-transform: uppercase; padding: 0 calc(6px * var(--fk)); border-radius: calc(5px * var(--fk));
-  color: var(--k); box-shadow: inset 0 0 0 1px currentColor; }
-.fcard-nota small { font: 400 calc(13.5px * var(--fk))/1.2 var(--fonte); color: var(--lapis); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fcard-nota kbd { position: absolute; right: calc(14px * var(--fk)); top: 50%; transform: translateY(-50%); display: inline-grid; place-items: center; min-width: calc(24px * var(--fk)); height: calc(24px * var(--fk)); padding: 0 calc(6px * var(--fk));
-  border-radius: calc(6px * var(--fk)); font: 600 calc(12.5px * var(--fk))/1 var(--fonte); color: var(--tinta); background: var(--folha); border: 0; box-shadow: inset 0 0 0 1px var(--borda2), 0 1px 0 var(--borda2); }
-.fcard-nota.fcard-escolhida { border: 2px solid var(--k); background: color-mix(in srgb, var(--k) 8%, var(--folha)); }
-@media (hover: hover) and (pointer: fine) { .fcard-nota:hover { border-color: var(--k); } }
 
 /* ---------- a pilha dos próximos cartões (borda na cor da matéria de cada um) ---------- */
 .fcard-pilha { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -277,7 +252,7 @@
 /* saída do cartão respondido e subida do próximo, de dentro da pilha (nunca há dois textos sobrepostos) */
 .fcard.fcard-sai { animation: fcard-sai 260ms cubic-bezier(.4, 0, 1, 1) both; pointer-events: none; }
 .fcard.fcard-sobe { animation: fcard-sobepilha 600ms var(--fcard-ease) both; transform-origin: 50% 100%; }
-.fcard-saindo .fcard-pos, .fcard-saindo .fcard-disco { animation: fcard-some 220ms var(--fcard-ease) both; }
+.fcard-saindo .fcard-pos { animation: fcard-some 220ms var(--fcard-ease) both; }
 .fcard-saindo .fcard-prox { animation: fcard-some 200ms var(--fcard-ease) both; }
 
 @keyframes fcard-entra { from { opacity: 0; transform: translateY(20px) scale(.985); } to { opacity: 1; transform: none; } }

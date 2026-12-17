@@ -160,7 +160,6 @@ export function FlashcardsGeral() {
   const todos = cartoesDe[it.m] || [];
   const c = todos.find((x) => x.id === it.id);
   const avanca = (n: Nota) => setRodada((r) => (r ? { ...r, i: r.i + 1, res: { ...r.res, [it.id]: n } } : r));
-  const restam = total - i;
   return (
     <div className="conteudo fcard-tela"><div className="fcard-col">
       {cab}
@@ -168,8 +167,6 @@ export function FlashcardsGeral() {
         <Icone nome="cartas" />
         <span>Cartão <b>{i + 1}</b> de {total}</span>
         <i className="fcard-prog" role="progressbar" aria-label="Progresso da rodada" aria-valuemin={0} aria-valuemax={total} aria-valuenow={i + 1}><i style={{ width: `${((i + 1) / total) * 100}%` }} /></i>
-        <i className="fcard-sep" aria-hidden>·</i><span><b>{plural(total, 'cartão', 'cartões')}</b> para hoje</span>
-        <i className="fcard-sep" aria-hidden>·</i><span>≈ {minutosFlash(restam)} min no seu ritmo</span>
         <i className="fcard-sep" aria-hidden>·</i><span>{nomeFiltro(escolhidasDisp, disponiveis)}</span>
       </p>
       {c && mc ? (

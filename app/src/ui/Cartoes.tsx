@@ -101,7 +101,6 @@ export function CompletarView(p: Parameters<typeof CompletarCartao>[0]) {
 
 const VEREDITO_TXT: Record<Veredito, string> = { certo: 'Você acertou', quase: 'Foi quase', errado: 'Você errou' };
 const NOTA_DO: Record<Veredito, Nota> = { certo: 'a', quase: 'q', errado: 'e' };
-const NOTAS: [Nota, string, string][] = [['e', 'Errei', '1'], ['q', 'Quase', '2'], ['a', 'Acertei', '3']];
 
 /** O próximo cartão da pilha: a matéria dele dá a cor da borda. */
 export interface ProximoNaPilha { m: MateriaId }
@@ -286,12 +285,11 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
   const [cor, setCor] = useState<Correcao | null>(null);
   const [naoSei, setNaoSei] = useState(false);
   const [nota, setNota] = useState<Nota | null>(null);
-  const [disc, setDisc] = useState(false);
   const [saindo, setSaindo] = useState(false);
   const [chegada, setChegada] = useState<'entra' | 'sobe'>('entra');
   // cartão novo (o mesmo componente, outro cartão): tudo volta à frente, e ele sobe da pilha
   if (visto !== c.id) {
-    setVisto(c.id); setResp(''); setFase('pergunta'); setCor(null); setNaoSei(false); setNota(null); setDisc(false); setSaindo(false); setChegada('sobe');
+    setVisto(c.id); setResp(''); setFase('pergunta'); setCor(null); setNaoSei(false); setNota(null); setSaindo(false); setChegada('sobe');
   }
   const inp = useRef<HTMLInputElement>(null);
   const prox = useRef<HTMLButtonElement>(null);
@@ -412,29 +410,18 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
     return () => clearTimeout(t);
   }, [saindo]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // teclado na correção: 1, 2 e 3 abrem "Discordo" e escolhem a nota; Esc fecha; Enter fora de botão vai ao próximo
+  // teclado na correção: Enter fora de botão vai ao próximo (o "Discordo da correção" saiu, pedido do dono em 17/12/2026)
   useEffect(() => {
     if (fase !== 'verso') return;
     const f = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const alvo = e.target as HTMLElement | null;
       if (alvo && (alvo.tagName === 'INPUT' || alvo.tagName === 'TEXTAREA' || alvo.isContentEditable)) return;
-      const n = ({ '1': 'e', '2': 'q', '3': 'a' } as Record<string, Nota>)[e.key];
-      if (n) { e.preventDefault(); setDisc(true); setNota(n); return; }
-      if (e.key === 'Escape' && disc) { setDisc(false); return; }
       if (e.key === 'Enter' && (!alvo || !alvo.closest('button, a, [role="button"]'))) { e.preventDefault(); proximo(); }
     };
     addEventListener('keydown', f);
     return () => removeEventListener('keydown', f);
   });
-
-  // "Discordo da correção" aberto: se o painel passa do fim da janela, a tela sobe só o que falta para ele aparecer
-  useEffect(() => {
-    if (!disc) return;
-    const d = document.getElementById('fcard-disco-' + c.id);
-    const falta = d ? d.getBoundingClientRect().bottom + 16 - innerHeight : 0;
-    if (falta > 0) scrollBy({ top: falta, behavior: reduzMovimento() ? 'auto' : 'smooth' });
-  }, [disc, c.id]);
 
   const lido = fase === 'verso'
     ? `${VEREDITO_TXT[v]}.${grafia ? ' ' + grafia.aviso : ''} Resposta certa: ${certa}.${resp.trim() ? ` Você escreveu: ${resp.trim()}.` : ''}`
@@ -506,20 +493,7 @@ function FlashcardCartao({ m, c, todos, dic, aoNotar, proximos = [], resto = 0, 
         <div className="fcard-pos">
           <button type="button" ref={prox} className="fcard-seg" aria-keyshortcuts="Enter" onClick={proximo}>{rotuloProximo}<kbd aria-hidden>Enter</kbd></button>
           <span className="fcard-volta"><Icone nome="calendario" tam={16} />{maiuscula(volta(notaFinal))}</span>
-          <button type="button" className="fcard-disc" aria-expanded={disc} aria-controls={'fcard-disco-' + c.id} onClick={() => setDisc((x) => !x)}>Discordo da correção</button>
         </div>
-        {disc && (
-          <div className="fcard-disco" id={'fcard-disco-' + c.id} role="group" aria-labelledby={'fcard-disco-t-' + c.id}>
-            <p className="fcard-disco-t" id={'fcard-disco-t-' + c.id}><b>Escolha a nota que vale para você</b><span>Teclas 1, 2 e 3</span></p>
-            <div className="fcard-notas">
-              {NOTAS.map(([n, t, k]) => (
-                <button key={n} type="button" className={'fcard-nota fcard-n-' + n + (notaFinal === n ? ' fcard-escolhida' : '')} aria-pressed={notaFinal === n} aria-keyshortcuts={k} onClick={() => setNota(n)}>
-                  <span className="fcard-nota-t"><b>{t}</b>{n === notaDa && <em>da correção</em>}</span><small>{volta(n)}</small><kbd aria-hidden>{k}</kbd>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
       </>)}
     </div>
   );

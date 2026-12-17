@@ -1,7 +1,7 @@
 // Cartão do flashcard aprovado pelo dono em 16/12/2026 (modelo "Camadas"): resposta de uma palavra; a correção dá
 // "Você acertou", "Foi quase" ou "Você errou", aceita acento ou letra trocada (com aviso e a marca em vermelho), e o
 // número certo com a unidade errada não vale "certo" (qui-p15 e qui-p17 do piloto de uma palavra). Também a ordem da
-// rodada da aba Flashcards e um teste de render do cartão (Enter corrige, Próximo cartão, Discordo, Curtiu).
+// rodada da aba Flashcards e um teste de render do cartão (Enter corrige, Próximo cartão, Curtiu).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -115,7 +115,7 @@ describe('rodada da aba Flashcards (a mesma agenda da sessão por matéria)', ()
   });
 });
 
-describe('o cartão na tela: Enter corrige, Próximo cartão, Discordo e Curtiu', () => {
+describe('o cartão na tela: Enter corrige, Próximo cartão e Curtiu', () => {
   let raiz: Root | null = null;
   let el: HTMLDivElement;
   const notas: [string, string][] = [];
@@ -161,18 +161,16 @@ describe('o cartão na tela: Enter corrige, Próximo cartão, Discordo e Curtiu'
     act(() => botao('Próximo cartão').click());
     expect(notas).toEqual([['a', 'local']]);
   });
-  it('quase: "Foi quase", "Revise este conteúdo"; Discordo abre as três notas e a tecla 3 escolhe Acertei', () => {
+  it('quase: "Foi quase", "Revise este conteúdo"; sem "Discordo da correção" (saiu, dono 17/12/2026); a tecla 3 não muda a nota', () => {
     escreve('Lise');
     expect(el.querySelector('.fcard-ver')?.textContent).toBe('Foi quase');
     expect(el.querySelector('.fcard-revise')?.getAttribute('href')).toBe('/m/bio/tema/B01?aba=revisao');
     expect(el.querySelector('.fcard-volta')?.textContent).toBe('Volta amanhã');
-    act(() => botao('Discordo da correção').click());
-    expect([...el.querySelectorAll('.fcard-nota b')].map((b) => b.textContent)).toEqual(['Errei', 'Quase', 'Acertei']);
-    expect(el.querySelector('.fcard-nota[aria-pressed="true"] b')?.textContent).toBe('Quase');
+    expect(el.textContent).not.toContain('Discordo');
+    expect(el.querySelector('.fcard-nota')).toBeNull();
     act(() => { document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '3', bubbles: true, cancelable: true })); });
-    expect(el.querySelector('.fcard-nota[aria-pressed="true"] b')?.textContent).toBe('Acertei');
     act(() => botao('Próximo cartão').click());
-    expect(notas).toEqual([['a', 'discordo']]);
+    expect(notas).toEqual([['q', 'local']]);
   });
   it('Não sei: "Você errou" e volta hoje; Curtiu "Não" tira o cartão das próximas sessões', () => {
     act(() => botao('Não sei').click());
