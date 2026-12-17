@@ -10,9 +10,10 @@ da íris, branco com a sombra da beirada) trocam só a parte de branco que têm.
 verde colado ao remendo (bege, cáqui) recebe a pele verde ao lado.
 
 O olho continua redondo, do tamanho em que foi desenhado: a pupila, os brilhos e o âmbar ficam como estão.
-A única parte da íris que muda é a fileira de fora dela, do lado onde havia branco, porque ali o âmbar vinha
-misturado com o branco (medido nas quatro expressões: de 28 a 36 pixels por olho, nenhum deles a 2 px ou
-mais para dentro da íris). A beirada antiga da abertura fica como uma dobra a mais da pálpebra.
+A única parte da íris que muda é a beirada dela, do lado onde havia branco, porque ali o âmbar vinha
+misturado com o branco (medido nos cinco olhos retocados, em três expressões: de 28 a 36 pixels por olho,
+quase todos na fileira de fora e, em quatro olhos, de 1 a 5 na segunda fileira; nenhum com o centro a 2 px
+ou mais da beirada da íris). A beirada antiga da abertura fica como uma dobra a mais da pálpebra.
 
 Serve para o olho de frente (o branco é uma meia-lua ao lado da íris) e para o olho do lado de lá do rosto,
 visto de perfil (o branco é uma lasca fina entre o âmbar e o contorno do olho). Nesse olho, os pixels meio

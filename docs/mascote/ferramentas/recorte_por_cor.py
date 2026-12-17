@@ -65,8 +65,11 @@ def _moldura(m, lados_abertos):
     return q
 
 
-def recorta(rgb, tolC=0.012, tolL=0.05, fecha=2, sigma=0.8, entalhes=()):
+def recorta(rgb, tolC=0.012, tolL=0.05, fecha=2, sigma=0.8, entalhes=(), vaos=0):
     """rgb = imagem (altura, largura, 3) de 0 a 1, sobre o cinza liso do gerador. Devolve RGBA de 0 a 1.
+    vaos = no corpo inteiro, o fundo aparece também em vãos fechados (entre a barriga, as patas e o lápis),
+    sem ligação com a borda da imagem: com vaos > 0, o cinza do fundo que forma uma área de pelo menos `vaos`
+    pixels também é fundo. Um brilho cinza pequeno dentro do corpo continua sendo corpo.
     entalhes = caixas (x0, y0, x1, y1) onde o fundo entra em cunha entre duas pontas do personagem (espinhos do
     papo): ali o halo claro do fundo ganha um pouco de cor das pontas vizinhas, escapa do critério e sobra como
     mancha clara. Dentro dessas caixas, o que é quase sem cor (croma abaixo de 0,03, ou do 5º número da caixa,
@@ -80,7 +83,10 @@ def recorta(rgb, tolC=0.012, tolL=0.05, fecha=2, sigma=0.8, entalhes=()):
     # fundo = cinza ligado à borda da imagem (um brilho cinza dentro do corpo não é fundo)
     rot, n = ndi.label(eh)
     toca = np.unique(np.concatenate([rot[0], rot[-1], rot[:, 0], rot[:, -1]]))
-    corpo = ~np.isin(rot, toca[toca > 0])
+    toca = toca[toca > 0]
+    if vaos:
+        toca = np.union1d(toca, 1 + np.flatnonzero(ndi.sum(eh, rot, range(1, n+1)) >= vaos))
+    corpo = ~np.isin(rot, toca)
     rot, n = ndi.label(corpo)
     if n > 1:                                             # ciscos soltos
         tam = ndi.sum(corpo, rot, range(1, n+1))

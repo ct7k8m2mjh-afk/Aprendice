@@ -89,20 +89,31 @@ p,figcaption{text-wrap:pretty}
 .quatro>.folha:not(.cartao){padding:22px 24px}
 .quatro p+p{margin-top:10px}
 .marca-cor{display:flex;gap:28px;margin-top:16px}
-.quatro .cartao .img{flex:1;height:auto;min-height:262px;background:#EEF2DD;justify-content:flex-start}
+.quatro .cartao .img{flex:1;background:#EEF2DD;justify-content:flex-start}
 .quatro .cartao .img img{width:94%;height:auto}
 .quatro .cartao .img img.adulto{width:84.7%}
 .quatro .cartao .txt{flex:none}
 .cinco{display:grid;grid-template-columns:repeat(4,1fr) 1.2fr;gap:22px;margin-top:22px}
 .nq{white-space:nowrap}
 .nota+.nota{margin-top:10px}
+
+/* prancha 6: só componentes das pranchas 1 a 4 (ficha, vistas, faixa de quatro figuras, cartões de texto, nota) */
+.vistas.v4{grid-template-columns:708fr 405fr 434fr 678fr;column-gap:22px;margin:12px 0 0}
+.vistas.v4 figure{display:contents}
+.vistas.v4 img{grid-row:1;width:100%;height:auto;align-self:end}
+.vistas.v4 figcaption{grid-row:2;text-align:center}
+.humor.mov{margin:22px 0 0}
+.humor.mov img{width:100%;margin:0 auto}
+.mov .linha4.bote{grid-template-columns:690fr 690fr 929fr 690fr}
+.mov .bote img.parte{aspect-ratio:690/466;object-fit:cover;object-position:left top}
+.mov+.tres{margin-top:22px}
 </style>
 </head>
 <body>
 
 <!-- ============ PRANCHA 1 ============ -->
 <section class="prancha" id="p1">
-  <div class="topo"><h1>O camaleão do Aprendice</h1><span>Proposta de personagem · 1 de 5 · quem ele é</span></div>
+  <div class="topo"><h1>O camaleão do Aprendice</h1><span>Proposta de personagem · 1 de 6 · quem ele é</span></div>
   <div class="ficha">
     <svg viewBox="-400 0 1824 1000" role="img" aria-label="Camaleão verde-lima agarrado a um lápis amarelo, com as partes do corpo indicadas">
       <image href="../imagens/heroi.png" x="0" y="0" width="1024" height="1024"/>
@@ -155,7 +166,7 @@ p,figcaption{text-wrap:pretty}
 
 <!-- ============ PRANCHA 2 ============ -->
 <section class="prancha" id="p2">
-  <div class="topo"><h1>Rosto e olhar</h1><span>Proposta de personagem · 2 de 5 · expressões</span></div>
+  <div class="topo"><h1>Rosto e olhar</h1><span>Proposta de personagem · 2 de 6 · expressões</span></div>
   <div class="rosto">
     <div class="folha retrato">
       <div class="img"><img src="../imagens/retrato.png" alt="Retrato do camaleão olhando para a câmera"></div>
@@ -178,7 +189,7 @@ p,figcaption{text-wrap:pretty}
 
 <!-- ============ PRANCHA 3 ============ -->
 <section class="prancha" id="p3">
-  <div class="topo"><h1>Corpo e poses</h1><span>Proposta de personagem · 3 de 5 · comportamentos do animal</span></div>
+  <div class="topo"><h1>Corpo e poses</h1><span>Proposta de personagem · 3 de 6 · comportamentos do animal</span></div>
   <div class="folha vistas">
     <figure><img src="../imagens/vista-1.png" alt=""><figcaption>De lado: corpo alto, em forma de folha</figcaption></figure>
     <figure><img src="../imagens/vista-2.png" alt=""><figcaption>De frente: corpo estreito, olhos saltados para os lados</figcaption></figure>
@@ -197,7 +208,7 @@ p,figcaption{text-wrap:pretty}
 
 <!-- ============ PRANCHA 4 ============ -->
 <section class="prancha" id="p4">
-  <div class="topo"><h1>Cor e camuflagem</h1><span>Proposta de personagem · 4 de 5 · uma pele por matéria</span></div>
+  <div class="topo"><h1>Cor e camuflagem</h1><span>Proposta de personagem · 4 de 6 · uma pele por matéria</span></div>
   <div class="materias">
     <div class="mat" style="--bg:#EEF4FF;--t:#1F3FA6"><img src="../imagens/heroi-mat.webp" alt=""><div class="nome">Matemática</div><div class="hex">#1F3FA6</div></div>
     <div class="mat" style="--bg:#F6F0FF;--t:#8A3FD1"><img src="../imagens/heroi-por.webp" alt=""><div class="nome">Português</div><div class="hex">#8A3FD1</div></div>
@@ -245,7 +256,7 @@ p,figcaption{text-wrap:pretty}
 
 <!-- ============ PRANCHA 5 ============ -->
 <section class="prancha" id="p5">
-  <div class="topo"><h1>A nova cara</h1><span>Proposta de personagem · 5 de 5 · personalidade</span></div>
+  <div class="topo"><h1>A nova cara</h1><span>Proposta de personagem · 5 de 6 · personalidade</span></div>
   <div class="ficha">
     <svg viewBox="-432 0 1824 1092" role="img" aria-label="Retrato do camaleão adulto, sorrindo e olhando para a câmera, com os traços do rosto indicados">
       <defs><clipPath id="janela5"><rect x="0.5" y="0.5" width="960" height="1091" rx="17.5"/></clipPath></defs>
@@ -299,8 +310,82 @@ p,figcaption{text-wrap:pretty}
     <div class="folha cartao"><div class="img"><img src="../imagens/adulto-exp-4.png" alt=""></div><div class="txt"><h3>Piscando</h3><p class="info">Um olho fecha, o outro continua em você.</p><p class="uso"><b>No site:</b> dica; a pegadinha que você já conhece.</p></div></div>
     <div class="folha cartao"><div class="img"><img src="../imagens/adulto-corpo.png" alt="" style="align-self:center"></div><div class="txt"><h3>Corpo inteiro</h3><p class="info">Cabeça menor em relação ao corpo, tronco mais longo, pernas finas. De peito aberto, com uma pinça erguida.</p><p class="uso"><b>No site:</b> boas-vindas; chama você para começar.</p></div></div>
   </div>
-  <p class="nota"><b>O que é final e o que é estudo.</b> O retrato é o padrão do rosto novo. As quatro expressões e o corpo inteiro são estudos de direção, gerados antes dele: mostram a ideia de cada momento, não o acabamento. Serão refeitos no padrão do retrato, com expressões mais fortes e o olhar raiado; depois o personagem novo vai para as pranchas 1 a 4, que ainda mostram o filhote.</p>
-  <p class="nota"><b>O que os estudos têm de diferente do retrato.</b> Não têm os raios em volta do olho e o brilho do olho é outro; nas expressões, a íris não tem o aro escuro. O capacete muda de formato e de número de faixas e, no Explicando e no Comemorando, tem riscos claros que lembram letras. As listras mudam de lugar e de tom (no corpo inteiro saíram em <span class="nq">amarelo-ouro</span>), o papo é mais amarelo, as contas da crista e a textura da pele variam, a narina é um anel saliente, os espinhos da nuca são menores e no Comemorando aparecem dentes. No Piscando há espinhos dos dois lados do pescoço; no corpo inteiro, cada metade da pinça erguida tem uma garra só. Em três expressões e no corpo inteiro o gerador de imagens desenhou branco em volta da íris, que o animal não tem. Nas expressões, um retoque fechou a pálpebra em volta da íris, com a pele da própria pálpebra; a beirada antiga da abertura ficou como uma dobra a mais. No corpo inteiro o branco foi pintado de verde, e o contorno dele também aparece como uma dobra.</p>
+  <p class="nota"><b>O que é final e o que é estudo.</b> O retrato é o padrão do rosto novo. As quatro expressões e o corpo inteiro são estudos de direção, gerados antes dele: mostram a ideia de cada momento, não o acabamento. O corpo já foi refeito no padrão do retrato e está na prancha 6. As expressões ainda serão refeitas, mais fortes e com o olhar raiado; depois o personagem novo vai para as pranchas 1 a 4, que ainda mostram o filhote.</p>
+  <p class="nota"><b>O que os estudos têm de diferente do retrato.</b> Não têm os raios em volta do olho e o brilho do olho é outro; no Pensando e no Piscando a íris não tem o aro escuro, e no Explicando ele é mais fraco. O capacete muda de formato e de número de faixas e, no Explicando e no Comemorando, tem riscos claros que lembram letras. As listras mudam de lugar e de tom (no corpo inteiro saíram em <span class="nq">amarelo-ouro</span>), o papo é mais amarelo, as contas da crista e a textura da pele variam, a narina é um anel saliente, os espinhos da nuca são menores e no Comemorando aparecem dentes. No Piscando há espinhos dos dois lados do pescoço; no corpo inteiro, cada metade da pinça erguida tem uma garra só. Em três expressões e no corpo inteiro o gerador de imagens desenhou branco em volta da íris, que o animal não tem. Nas expressões, um retoque fechou a pálpebra em volta da íris, com a pele da própria pálpebra; a beirada antiga da abertura ficou como uma dobra a mais. No corpo inteiro o branco foi pintado de verde, e o contorno dele também aparece como uma dobra.</p>
+</section>
+
+<!-- ============ PRANCHA 6 ============ -->
+<section class="prancha" id="p6">
+  <div class="topo"><h1>Corpo e movimento</h1><span>Proposta de personagem · 6 de 6 · como ele se mexe</span></div>
+  <div class="ficha">
+    <svg viewBox="-400 0 1824 610" role="img" aria-label="Camaleão adulto de corpo inteiro, andando de lado sobre o lápis, com as partes que se movem indicadas">
+      <image href="../imagens/adulto-andando.png" x="0" y="20" width="1024" height="565"/>
+      <g>
+        <line x1="818" y1="203" x2="1060" y2="112"/><circle cx="818" cy="203" r="5"/>
+        <text x="1074" y="110">Olhos em torre</text><text class="sub" x="1074" y="136">cada um gira sozinho; chegam antes do corpo</text>
+        <line x1="853" y1="328" x2="1060" y2="222"/><circle cx="853" cy="328" r="5"/>
+        <text x="1074" y="220">Boca e língua</text><text class="sub" x="1074" y="246">o bote é o único movimento rápido</text>
+        <line x1="791" y1="397" x2="1060" y2="332"/><circle cx="791" cy="397" r="5"/>
+        <text x="1074" y="330">Papo</text><text class="sub" x="1074" y="356">sobe e desce com a respiração</text>
+        <line x1="893" y1="462" x2="1060" y2="442"/><circle cx="893" cy="462" r="5"/>
+        <text x="1074" y="440">Pinça no ar</text><text class="sub" x="1074" y="466">solta, alcança e fecha no lápis</text>
+        <line x1="866" y1="548" x2="1060" y2="552"/><circle cx="866" cy="548" r="5"/>
+        <text x="1074" y="550">O lápis fica parado</text><text class="sub" x="1074" y="576">é o galho dele; quem se mexe é o camaleão</text>
+      </g>
+      <g text-anchor="end">
+        <line x1="523" y1="170" x2="-36" y2="152"/><circle cx="523" cy="170" r="5"/>
+        <text x="-50" y="150">Corpo em folha</text><text class="sub" x="-50" y="176">balança para a frente e para trás ao andar</text>
+        <line x1="440" y1="309" x2="-36" y2="282"/><circle cx="440" cy="309" r="5"/>
+        <text x="-50" y="280">Pele que troca de cor</text><text class="sub" x="-50" y="306">por matéria e por humor, sempre devagar</text>
+        <line x1="72" y1="441" x2="-36" y2="394"/><circle cx="72" cy="441" r="5"/>
+        <text x="-50" y="392">Cauda que agarra</text><text class="sub" x="-50" y="418">enrola, pendura e equilibra</text>
+        <line x1="265" y1="504" x2="-36" y2="506"/><circle cx="265" cy="504" r="5"/>
+        <text x="-50" y="504">Pés em pinça</text><text class="sub" x="-50" y="530">agarram antes de o corpo avançar</text>
+      </g>
+    </svg>
+  </div>
+  <div class="folha vistas v4">
+    <figure><img src="../imagens/adulto-vista-1.png" alt="" style="margin-bottom:7.77%"><figcaption>De lado: corpo alto, em forma de folha</figcaption></figure>
+    <figure><img src="../imagens/adulto-vista-2.png" alt="" style="margin-bottom:14.32%"><figcaption>De frente: estreito, olhos para os lados</figcaption></figure>
+    <figure><img src="../imagens/adulto-vista-3.png" alt=""><figcaption>De trás: a crista desce da nuca à cauda</figcaption></figure>
+    <figure><img src="../imagens/adulto-vista-4.png" alt="" style="margin-bottom:10.4%"><figcaption>De cima: fino como uma folha vista de perfil</figcaption></figure>
+  </div>
+  <div class="folha humor mov">
+    <h2>Como ele anda</h2>
+    <p>O passo do camaleão é lento e balançado: o corpo vai e volta, como folha ao vento, e só avança depois que as pinças fecham no lápis. Os quatro tempos, com o lápis sempre no mesmo lugar:</p>
+    <div class="linha4">
+      <figure><img src="../imagens/adulto-andar-1.png" alt=""><figcaption><b>1. Firme</b>as quatro pinças presas, cauda pendurada</figcaption></figure>
+      <figure><img src="../imagens/adulto-andar-2.png" alt=""><figcaption><b>2. Alcança</b>duas patas saem do lápis; a cauda sobe e equilibra</figcaption></figure>
+      <figure><img src="../imagens/adulto-andar-3.png" alt=""><figcaption><b>3. Puxa</b>as pinças fecham e o corpo desliza, baixo e esticado</figcaption></figure>
+      <figure><img src="../imagens/adulto-andar-4.png" alt=""><figcaption><b>4. Troca</b>o passo se repete com as outras duas patas</figcaption></figure>
+    </div>
+  </div>
+  <div class="folha humor mov">
+    <h2>O bote da língua</h2>
+    <p>É o único movimento rápido dele, e por isso chama a atenção na hora certa. Antes do bote, os dois olhos giram para a frente e miram o mesmo ponto: é quando o camaleão mede a distância.</p>
+    <div class="linha4 bote">
+      <figure><img class="parte" src="../imagens/adulto-bote-1.png" alt=""><figcaption><b>1. Mira</b>corpo baixo, cauda enrolada no lápis, olhos no alvo</figcaption></figure>
+      <figure><img class="parte" src="../imagens/adulto-bote-2.png" alt=""><figcaption><b>2. Arma</b>a ponta da língua aparece entre os lábios</figcaption></figure>
+      <figure><img src="../imagens/adulto-bote-3.png" alt=""><figcaption><b>3. Dispara</b>a língua sai reta; a ponta gruda no alvo</figcaption></figure>
+      <figure><img class="parte" src="../imagens/adulto-bote-4.png" alt=""><figcaption><b>4. Volta</b>recolhe a língua e olha para você</figcaption></figure>
+    </div>
+  </div>
+  <div class="tres">
+    <div class="folha">
+      <h2>Parado, mas vivo</h2>
+      <p>Mesmo parado ele se mexe um pouco. O tronco sobe e desce com a respiração. Um olho passeia pela tela e o outro fica em você. De vez em quando ele pisca, um olho de cada vez, e a cauda aperta e solta o lápis. Tudo num ciclo lento, de 4 a 6 segundos, que não tira a atenção de quem está lendo.</p>
+    </div>
+    <div class="folha">
+      <h2>As regras do movimento</h2>
+      <p>Devagar sempre: nada de pulo, corrida ou tremor de desenho animado. Pelo menos duas pinças ficam presas no lápis. A cauda nunca fica solta: enrola, pendura ou equilibra. Os olhos chegam antes: primeiro ele olha, depois vira a cabeça, depois anda. Rápido, só a língua.</p>
+    </div>
+    <div class="folha">
+      <h2>Onde cada movimento entra</h2>
+      <p>O passo lento, enquanto a próxima questão chega. O bote, na correção: a língua marca a pegadinha. Os olhos, o tempo todo: um segue o cursor, o outro aponta a alternativa em foco. A cauda desenrola conforme o treino avança. Ele nunca cobre a questão nem interrompe quem está respondendo, dá para desligar e respeita a opção “reduzir movimento” do aparelho.</p>
+    </div>
+  </div>
+  <p class="nota"><b>O que é padrão e o que é estudo.</b> O corpo do alto da prancha é o padrão do corpo novo: tem o rosto do retrato (olhar raiado, sobrancelha de contas, listras lima, sorriso aberto), os pés em pinça e as três manchas creme. As vistas, a caminhada e o bote são estudos de forma e de movimento: mostram o corpo de cada lado e a mecânica de cada tempo, não o acabamento. São imagens paradas; a animação só começa com a aprovação do dono.</p>
+  <p class="nota"><b>O que os estudos têm de diferente do padrão.</b> Na caminhada, a cabeça está de perfil, a boca fechada e séria, a íris é alaranjada e menor, a listra lima do capacete é mais larga e a primeira mancha creme é menor que as outras. No bote, o traço é mais de desenho animado: capacete menor e arredondado, olho sem os raios, cabeça mais redonda. Nas vistas, a boca está fechada; na de frente e na de trás o lápis aparece atravessado, quando devia aparecer de topo, e na de cima ele quase some debaixo do corpo. No padrão e na vista de lado, o gerador de imagens pôs uma quarta mancha creme, pequena; ela foi tirada por programa, com a pele que fica logo acima.</p>
 </section>
 
 </body>
