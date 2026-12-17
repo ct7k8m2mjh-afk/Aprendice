@@ -20,12 +20,11 @@ export interface DesenhoFlash {
 }
 
 export const DESENHOS_FLASH: Record<string, DesenhoFlash> = {
-  // bio-d001 (hemólise) e bio-d002 (bomba de sódio-potássio): desenhos prontos, à espera do cartão de uma palavra
-  'bio-d001': { arquivo: 'bio-d001.webp', alt: 'Hemácia normal, depois inchada com água entrando, depois rompida', f: [164, 21, 520], m: [3, 13, 90], fundo: 'agua' },
-  'bio-d002': { arquivo: 'bio-d002.webp', alt: 'Bomba de sódio e potássio na membrana levando sódio para fora e potássio para dentro com gasto de ATP', f: [309, 12, 230], m: [17, 3, 62], fundo: 'ions' },
-  // os cartões de uma palavra com a mesma pergunta (conteudo-fonte/flash-uma-palavra/bio.json) usam o mesmo desenho
-  'bio-p27': { arquivo: 'bio-d060.webp', alt: 'Broto num vaso se curvando em direção a uma lâmpada', f: [235, 6, 305], m: [14, 3, 68], s: [385, 184, 92], fundo: 'luz' },
-  'bio-p21': { arquivo: 'bio-d047.webp', alt: 'Corte de um lago coberto de algas, com escoamento de uma lavoura e um peixe morto no fundo', f: [300, 8, 248], m: [16, 3, 64], s: [436, 187, 236], fundo: 'lago' },
+  // chave = id do cartão em conteudo-fonte/flash/bio.json (ids do protótipo, princípio 7); resposta de cada um entre parênteses
+  'bio-d001': { arquivo: 'bio-d001.webp', alt: 'Hemácia normal, depois inchada com água entrando, depois rompida', f: [164, 21, 520], m: [3, 13, 90], fundo: 'agua' }, // (Hemólise)
+  'bio-d002': { arquivo: 'bio-d002.webp', alt: 'Bomba de sódio e potássio na membrana levando sódio para fora e potássio para dentro com gasto de ATP', f: [309, 12, 230], m: [17, 3, 62], fundo: 'ions' }, // (Bomba de sódio-potássio)
+  'bio-d047': { arquivo: 'bio-d047.webp', alt: 'Corte de um lago coberto de algas, com escoamento de uma lavoura e um peixe morto no fundo', f: [300, 8, 248], m: [16, 3, 64], s: [436, 187, 236], fundo: 'lago' }, // (Eutrofização)
+  'bio-d060': { arquivo: 'bio-d060.webp', alt: 'Broto num vaso se curvando em direção a uma lâmpada', f: [235, 6, 305], m: [14, 3, 68], s: [385, 184, 92], fundo: 'luz' }, // (Auxina)
 };
 
 /** Arte da matéria no lugar do desenho: quadrada, centrada na faixa (mesma altura útil dos desenhos). */

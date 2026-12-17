@@ -192,8 +192,6 @@ export interface MateriaConteudo {
   dic: Verbete[];
   flash: Flashcard[];
   flashImg: Flashcard[];
-  /** true quando `flash` é o conjunto de uma palavra (dono, 16/12/2026; scripts/converte.py, conteudo-fonte/flash-uma-palavra/) */
-  flashUmaPalavra?: boolean;
   essencial: { abc: string[]; completar: Completar[] };
   alias: Record<string, string>;
 }
