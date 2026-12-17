@@ -7,6 +7,7 @@
 
 ## Regras de forma
 1. Frente: uma pergunta, uma ideia. Até ~90 caracteres. Em Português, quando a pergunta cita uma frase curta de exemplo, até ~150 caracteres no total.
+00. Flashcard é teórico, para decorar (dono, 17/12/2026): nada de conta nem fração como resposta; em Mat, Fís e Quí, o nome do conceito, fórmula, lei ou propriedade (ex.: lado do triângulo retângulo → Pitágoras).
 0. Objetivo (dono, 16/12/2026): ajudar o aluno a memorizar o conteúdo; por isso, textos curtos em tudo.
 2. Verso: a resposta em UMA PALAVRA ou UMA PALAVRA COMPOSTA (ex.: Hemólise, Auxina, Bomba de sódio-potássio; ou um número/símbolo; decisão do dono, 16/12/2026). A pergunta é curta, direta e sem ambiguidade: quem sabe tem certeza da resposta, e a resposta não se encaixa em várias perguntas. Referência: as discursivas dos vestibulares, principalmente em Química e Biologia.
 3. Pergunta aberta (não sim/não), precisa: só uma resposta certa possível.
