@@ -275,7 +275,7 @@ export function criaCorretor(cartoes: Flashcard[], dic?: { termo?: string; forma
     // de várias ideias), a forma aceita cobre só uma ideia essencial e continua com a correção de sempre
     const alvos = curto ? formasCurtas(c) : [c.verso];
     // 1) a resposta certa, igual ou com a grafia tolerada (acento, hífen, letra): certo, com o aviso
-    const g = comparaGrafia(resp, alvos, vocab);
+    const g = comparaGrafia(resp, alvos, vocab, pt ? { foco: c.essencial && c.essencial.length ? c.essencial : [c.verso] } : undefined);
     if (g.casa !== 'nao') return certoGrafia(g.grafia);
     // 2) resposta aparentada (quase do cartão): "Foi quase"
     if (ehQuase(c, resp)) return { veredito: 'quase', faltou: [], comentario: RESPOSTA_CURTA.quase };

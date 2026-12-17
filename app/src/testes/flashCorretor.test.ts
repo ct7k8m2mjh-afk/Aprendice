@@ -41,6 +41,10 @@ const POR = [
   k('por-d012', 'Na voz passiva analítica, como fica o verbo de “Vendem-se casas na praia”?', 'São vendidas', ['casas são vendidas na praia', 'casas são vendidas'], ['é vendida', 'são vendidos', 'foram vendidas'], ['são vendidas']),
   k('por-d032', 'No registro formal, como fica “A gente vai” em “A gente vai ver isso amanhã”?', 'Nós vamos', ['nós iremos', 'vamos'], ['nós vai', 'nós'], ['nós vamos']),
   k('por-d034', 'Que trecho torna ambígua a frase “Vi o acidente do prédio”?', 'Do prédio', ['prédio', 'a expressão do prédio', 'o termo do prédio'], ['acidente', 'o acidente'], ['do prédio']),
+  k('por-d021', 'Qual é o sujeito de “choveu” em “Choveu a noite toda”?', 'Inexistente', ['sujeito inexistente', 'oração sem sujeito', 'sem sujeito', 'não há sujeito', 'não tem sujeito', 'nenhum'], ['sujeito oculto', 'sujeito indeterminado'], ['inexistente']),
+  k('por-d025', 'Que sentido tem o prefixo de “inviável” em “O plano era inviável”?', 'Negação', ['sentido de negação', 'ideia de negação', 'negativo', 'privação', 'não'], ['contrário'], ['negação']),
+  k('por-d055', 'Que acento falta em “Ontem fui a farmácia”, pela norma-padrão?', 'Acento grave', ['crase', 'acento indicativo de crase', 'grave', 'à'], ['acento agudo', 'acento circunflexo'], ['acento grave']),
+  k('por-d058', 'Mantido o artigo, como fica “proibido” em “É proibido a entrada de estranhos”?', 'Proibida', ['é proibida a entrada', 'é proibida'], ['proibidas', 'proibidos'], ['proibida']),
   k('por-z1', 'Concordância: “Eles ___ razão” (verbo ter).', 'Eles têm', [], [], ['têm']),
   k('por-z2', 'Crase: “Fui ___ escola”.', 'À escola', [], [], ['à']),
 ];
@@ -96,10 +100,16 @@ describe('1. sem acento conta como certo, com o aviso e a marca, na resposta cer
   it('Português: o acento que falta na palavra curta de uma resposta de duas palavras avisa (antes: certo sem aviso)', () => {
     avisa('por-d012', 'Sao vendidas', 'Faltou o acento.', 'São vendidas');
     avisa('por-d032', 'Nos vamos', 'Faltou o acento.', 'Nós vamos');
-    // onde o acento é a gramática (verbo, crase), sem ele continua não sendo a resposta certa
-    expect(corrige('por-z1', 'Eles tem').grafia).toBeUndefined();
-    expect(veredito('por-z1', 'Eles tem')).not.toBe('certo');
-    expect(corrige('por-z2', 'A escola').grafia).toBeUndefined();
+    avisa('por-d021', 'nao ha sujeito', 'Faltaram os acentos.', 'não há sujeito');
+    avisa('por-d025', 'nao', 'Faltou o acento.', 'não');
+    // "é" não é o foco do cartão (o essencial é "proibida"): o acento que faltou nele avisa
+    avisa('por-d058', 'e proibida', 'Faltou o acento.', 'é proibida');
+    // onde o acento é a gramática e é o foco do cartão (verbo, crase), sem ele é outra palavra: errado, sem passar pela
+    // correção de ideias, que ignora acento (antes: "Eles tem" e "a" davam certo sem aviso)
+    expect(veredito('por-z1', 'Eles tem')).toBe('errado');
+    expect(veredito('por-z2', 'A escola')).toBe('errado');
+    expect(veredito('por-d055', 'a')).toBe('errado');
+    certoSemAviso('por-z1', 'Eles têm');
   });
   it('nome longo (5 palavras de conteúdo) com uma letra trocada: certo com aviso (antes: certo sem aviso)', () => {
     avisa('his-z049', 'Declatação dos Direitos do Homem e do Cidadão', 'Erro de digitação.', 'Declaração dos Direitos do Homem e do Cidadão');

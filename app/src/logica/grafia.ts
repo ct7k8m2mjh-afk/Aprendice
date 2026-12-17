@@ -27,8 +27,8 @@
  * (e) sufixo de nomenclatura trocado: -ato/-ito/-eto, -ano/-eno/-ino, -ol/-al/-il/-ona, -ase/-ose/-ise, -topo/-tono/-baro,
  *     -ico/-oso ("sulfito" não é "sulfato", "lactose" não é "lactase").
  * Por matéria (16/12/2026, revisão): em Português a flexão e o acento são o conteúdo ("haviam" por "havia", "àquele" por
- * "aquele", "por que" por "porque"): só vale faltar acento (em palavra de 5 letras ou mais; na menor, só na resposta de duas
- * palavras ou mais e fora de à, é, têm, pôr...: "Sao vendidas"), erro de letra só fora das duas últimas letras, sem
+ * "aquele", "por que" por "porque"): só vale faltar acento (na palavra de até 4 letras, fora de à, é, têm, pôr... quando
+ * são o foco do cartão: "Sao vendidas" vale, "Eles tem" não; acentoPtOk), erro de letra só fora das duas últimas letras, sem
  * juntar/separar palavras e sem pular artigo. Em Inglês, na palavra com cara de inglês, não há as trocas de som do
  * português; a palavra de até 4 letras tem de vir certa e a de 5 só aceita uma consoante trocada por outra ("Conic" por
  * "Comic"; quiet x quite, throw x threw continuam erradas); as respostas em português dos cartões de Inglês ("Margem",
@@ -54,8 +54,9 @@ export interface Grafia {
 }
 /** casa: 'exata' | 'grafia' | 'nao'; trava: não casou porque a palavra digitada é outro termo (travas a, b, c, e) */
 export interface ResultadoGrafia { casa: 'exata' | 'grafia' | 'nao'; grafia?: Grafia; trava?: boolean }
-/** materia: o id da matéria ('bio', 'por', 'ing'...); sem ela, vale a do vocabulário */
-export interface OpcoesGrafia { materia?: string }
+/** materia: o id da matéria ('bio', 'por', 'ing'...); sem ela, vale a do vocabulário. foco: o essencial do cartão (em
+ *  Português, a palavra curta em que o acento é a gramática só precisa vir acentuada quando é o foco do cartão) */
+export interface OpcoesGrafia { materia?: string; foco?: string[] }
 
 declare const MARCA_VOCAB: unique symbol;
 /** Vocabulário da matéria (palavras das respostas dos cartões, do dicionário e as palavras-irmãs), usado nas travas (a) e
@@ -394,17 +395,20 @@ function travaVocab(vb: VocabDentro, a: string, r: string, R: Le[], custo: numbe
   return false;
 }
 
-/** varias: a forma certa tem duas palavras ou mais ("São vendidas", "Nós vamos") */
-interface Ctx { vocab?: VocabDentro; aceitas: Set<string>; modo: Modo; travou: boolean; varias?: boolean }
+/** varias: a forma certa tem duas palavras ou mais ("São vendidas", "Nós vamos"); foco: palavras do essencial do cartão */
+interface Ctx { vocab?: VocabDentro; aceitas: Set<string>; modo: Modo; travou: boolean; varias?: boolean; foco?: Set<string> }
 
-/** Português: palavras curtas em que o acento é a gramática (crase, verbo, a forma tônica): sem ele é outra palavra */
-const ACENTO_GRAMATICAL = new Set('à às á ás é há têm vêm pôr pôde quê dá dás dê dês dó lá sé'.split(' '));
-/** Português: só vale faltar acento; acento que sobra ou troca é outra palavra ("àquele", "concluíra", "porquê"). Em
- *  palavra de até 4 letras, faltar o acento só vale na resposta de duas palavras ou mais e fora das palavras em que o
- *  acento é a gramática ("Sao vendidas" e "Nos vamos" contam, com aviso; "tem" por "têm", "a" por "à" não; conferência
- *  dos cartões de uma palavra, 16/12/2026) */
+/** Português: palavras curtas que, sem o acento, são outra palavra e em que o acento é a gramática (crase, verbo, a forma
+ *  tônica): "a" por "à", "tem" por "têm", "e" por "é", "por" por "pôr" */
+const ACENTO_GRAMATICAL = new Set('à às ás é têm vêm pôr pôde quê dá dás dê dês dó lá sé'.split(' '));
+/** Português: só vale faltar acento; acento que sobra ou troca é outra palavra ("àquele", "concluíra", "porquê"). Na
+ *  palavra de até 4 letras (conferência dos cartões de uma palavra, 16/12/2026), faltar o acento também vale ("Sao
+ *  vendidas", "Nos vamos", "nao"), com aviso, salvo nas palavras em que o acento é a gramática quando são a resposta
+ *  inteira, o foco do cartão (o essencial) ou quando o cartão não diz o foco: "tem" por "Eles têm" (foco "têm") e "a" por
+ *  "à" continuam errados; "e proibida" por "é proibida" (foco "proibida") vale, com aviso */
 function acentoPtOk(a: Tok, c: Comp, ctx: Ctx): boolean {
-  const curtaOk = !!ctx.varias && !ACENTO_GRAMATICAL.has(a.txt.toLowerCase());
+  const w = a.txt.toLowerCase();
+  const curtaOk = !ACENTO_GRAMATICAL.has(w) || (!!ctx.varias && !!ctx.foco && !ctx.foco.has(w));
   return c.ops.every((op) => op.t !== 'acento' || (!!op.falta && (a.b.length >= 5 || curtaOk)));
 }
 /** Português: letra errada nas duas últimas letras é flexão (haviam, proibido, fossem, seje), não erro de digitação */
@@ -689,7 +693,8 @@ export function comparaGrafia(resp: string, alvos: string[], vocab?: Vocab, opco
   })) return { casa: 'exata' };
   const aceitas = new Set<string>();
   alvos.forEach((a) => tokens(tipografia(String(a || '').normalize('NFC')), false).forEach((t) => singulares(t.b).forEach((s) => aceitas.add(s))));
-  const ctx: Ctx = { vocab: vb, aceitas, modo, travou: false };
+  const foco = opcoes?.foco ? new Set(opcoes.foco.flatMap((x) => String(x || '').normalize('NFC').toLowerCase().split(/[^\p{L}]+/u)).filter(Boolean)) : undefined;
+  const ctx: Ctx = { vocab: vb, aceitas, modo, travou: false, foco };
   const R = tokens(tipografia(digitada), false);
   if (!R.length) return { casa: 'nao' };
   // a melhor forma: a de menos erro de letra, depois a de menos hífen/espaço trocado ("nao-disjuncao" casa com a forma

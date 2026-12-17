@@ -192,7 +192,7 @@ export function ajustaPalavra(p: HTMLElement) {
 
 /** A faixa da frente encolhe quando a pergunta é longa: a frente e a pilha cabem na altura da janela, sem rolagem
  *  (1440 × 900 e 1280 × 800). A faixa ganha um --fk próprio, menor: a figura da pergunta (cartão com imagem) e o desenho
- *  diminuem juntos com ela, sem recorte, centrados; até 62% do tamanho aprovado. */
+ *  diminuem juntos com ela, sem recorte, centrados; até metade do tamanho aprovado. */
 export function ajustaFaixa(art: HTMLElement) {
   const faixa = art.querySelector<HTMLElement>('.fcard-faixa');
   const mesa = art.parentElement;
@@ -203,7 +203,7 @@ export function ajustaFaixa(art: HTMLElement) {
   const cont = art.closest<HTMLElement>('.conteudo');
   const pe = Math.min(24, cont ? parseFloat(getComputedStyle(cont).paddingBottom) || 0 : 0);
   const falta = Math.ceil(mesa.getBoundingClientRect().bottom + scrollY + pe - innerHeight);
-  if (falta > 0 && nat > 0) faixa.style.setProperty('--fk', String(+(fk * Math.max(0.62, (nat - falta) / nat)).toFixed(4)));
+  if (falta > 0 && nat > 0) faixa.style.setProperty('--fk', String(+(fk * Math.max(0.5, (nat - falta) / nat)).toFixed(4)));
 }
 
 /** padrão fino atrás do desenho (≤ 1,2:1 contra o lima): água, íons, lago, ou os raios da luz */
