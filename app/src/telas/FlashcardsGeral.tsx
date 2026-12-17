@@ -219,7 +219,7 @@ function MenuMaterias({ habilitadas, inicial, contagem, aoAplicar, aoFechar }: {
                 <input type="checkbox" className="sr" checked={on} disabled={!tem} onChange={() => troca(m.id)} />
                 <Icone nome={`m_${m.id}` as NomeIcone} tam={20} className="fcard-mi" />
                 <span className="fcard-mn">{m.nome}</span>
-                <span className="fcard-mq num">{tem ? conta[m.id] || 0 : 0} hoje</span>
+                <span className="fcard-mq num">{tem ? Math.min(N_SESSAO_FLASH, conta[m.id] || 0) : 0} hoje</span>
                 <i className="fcard-cx" aria-hidden><Icone nome="check" tam={14} /></i>
               </label>
             </li>
