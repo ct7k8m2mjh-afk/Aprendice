@@ -2,17 +2,21 @@
 
 Regra do personagem: camaleão não tem branco no olho. A pálpebra em cone cobre tudo e, pela abertura dela,
 só se vê a íris. Quando o gerador desenha um globo branco de um lado da íris, a pálpebra é fechada em volta
-da íris: cada pixel do branco recebe a pele da pálpebra que está do outro lado da beirada, espelhada (o
-pixel a 3 px para dentro do branco copia o que está a 3 px para fora, mais a largura da sombra da beirada).
-A pele entra no tamanho original, sem esticar, com as escamas dela. A sombra que a pálpebra fazia sobre o
-branco continua no lugar, agora sobre a pele nova. Os pixels mistos da borda (branco com o contorno da íris,
-branco com a sombra da beirada) trocam só a parte de branco que têm.
+da íris: cada pixel do branco recebe a pele verde da pálpebra que está do outro lado da beirada, espelhada
+(o pixel a 3 px para dentro do branco copia o que está a 3 px para fora, mais a largura da sombra da
+beirada). A pele entra no tamanho original, sem esticar, com as escamas dela. A sombra que a pálpebra fazia
+sobre o branco continua no lugar, agora sobre a pele nova. Os pixels mistos da borda (branco com o contorno
+da íris, branco com a sombra da beirada) trocam só a parte de branco que têm. O que ainda sobra claro e sem
+verde colado ao remendo (bege, cáqui) recebe a pele verde ao lado.
 
-A íris, a pupila e os brilhos não são tocados: o olho continua redondo, do tamanho em que foi desenhado.
-A beirada antiga da abertura fica como uma dobra a mais da pálpebra.
+O olho continua redondo, do tamanho em que foi desenhado: a pupila, os brilhos e o âmbar ficam como estão.
+A única parte da íris que muda é a fileira de fora dela, do lado onde havia branco, porque ali o âmbar vinha
+misturado com o branco (medido nas quatro expressões: de 28 a 36 pixels por olho, nenhum deles a 2 px ou
+mais para dentro da íris). A beirada antiga da abertura fica como uma dobra a mais da pálpebra.
 
 Serve para o olho de frente (o branco é uma meia-lua ao lado da íris) e para o olho do lado de lá do rosto,
-visto de perfil (o branco é uma lasca fina entre o âmbar e o contorno do olho).
+visto de perfil (o branco é uma lasca fina entre o âmbar e o contorno do olho). Nesse olho, os pixels meio
+transparentes do contorno, que guardavam a cor do branco, ficam com a cor do pixel opaco mais próximo.
 
 Uso (na pasta docs/mascote/ferramentas):
     python3 retoque_olho.py imagem.png saida.png x0,y0,x1,y1 [x0,y0,x1,y1 ...]
@@ -26,6 +30,11 @@ from PIL import Image
 from scipy import ndimage as ndi
 from skimage.morphology import convex_hull_image
 from cores import rgb2oklab, oklab2rgb
+
+
+def _lch(rgb):
+    lab = rgb2oklab(rgb)
+    return lab[..., 0], np.hypot(lab[..., 1], lab[..., 2]), np.degrees(np.arctan2(lab[..., 2], lab[..., 1])) % 360
 
 
 def fecha_palpebra(rgb, caixa, solido=None, Cmax=0.07, Lmin=0.45, alcance=2, salto=2, relata=False):
@@ -64,7 +73,9 @@ def fecha_palpebra(rgb, caixa, solido=None, Cmax=0.07, Lmin=0.45, alcance=2, sal
     if not branco.any():
         return 0
     zona = ndi.binary_dilation(branco, iterations=2) & corpo         # o branco e os pixels mistos da borda dele
-    pele = corpo & ~zona & ~ndi.binary_dilation(olho, iterations=1)
+    # pele da pálpebra = o que é verde. O contorno cáqui do olho e as contas bege da crista não servem de fonte
+    junto_da_iris = ndi.binary_dilation(olho, iterations=1)
+    pele = corpo & ~zona & ~junto_da_iris & (h > 105) & (h < 165) & (C > 0.05)
     # para cada pixel da zona: o pixel de pele mais próximo (na beirada da abertura) e, a partir dele, o pixel
     # espelhado do outro lado, pulando a sombra da beirada. Se o espelhado cair fora da pele, vale o da beirada
     iy, ix = ndi.distance_transform_edt(~pele, return_distances=False, return_indices=True)
@@ -93,6 +104,26 @@ def fecha_palpebra(rgb, caixa, solido=None, Cmax=0.07, Lmin=0.45, alcance=2, sal
     t_luz = np.clip((L - 0.35)/np.maximum(branco_local[..., 0] - 0.35, 1e-3), 0, 1)
     t = np.minimum(t_cor, t_luz)*zona
     sub[...] = np.where(zona[..., None], oklab2rgb(lab + t[..., None]*(alvo - branco_local)), orig)
+    # sobras: o que continua claro e sem verde colado ao remendo (o branco em sombra é bege, e escapa da conta
+    # acima) recebe a pele verde ao lado, com a passagem suave
+    L2, C2, h2 = _lch(sub)
+    sobra = ndi.binary_dilation(zona, iterations=2) & corpo & ~junto_da_iris & (L2 > 0.5) & ((h2 < 100) | (C2 < 0.045))
+    if sobra.any():
+        fonte = corpo & ~sobra & ~junto_da_iris & (h2 > 105) & (h2 < 165) & (C2 > 0.05)
+        ky, kx = ndi.distance_transform_edt(~fonte, return_distances=False, return_indices=True)
+        f = fonte.astype(float)
+        conta = np.maximum(ndi.uniform_filter(f, 3), 1e-6)
+        liso = np.stack([ndi.uniform_filter(sub[..., k]*f, 3)/conta for k in range(3)], -1)
+        peso = np.clip(ndi.gaussian_filter(sobra.astype(float), 0.7)*2, 0, 1)*~junto_da_iris
+        sub[...] = sub + peso[..., None]*(liso[ky, kx] - sub)
+    # contorno: os pixels meio transparentes ao lado do remendo guardavam a cor do branco e, em fundo escuro,
+    # apareciam como pontos claros. Ficam com a cor do pixel opaco mais próximo, já retocado
+    beira = ~corpo & ndi.binary_dilation(zona, iterations=3)
+    if beira.any():
+        ky, kx = ndi.distance_transform_edt(~corpo, return_distances=False, return_indices=True)
+        sub[beira] = sub[ky, kx][beira]
+    if relata:
+        print('      sobras sem verde', int(sobra.sum()), '| pixels de contorno', int(beira.sum()))
     return int(branco.sum())
 
 

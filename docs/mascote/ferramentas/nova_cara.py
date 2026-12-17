@@ -1,10 +1,13 @@
 """Mascote do Aprendice: refaz as imagens da nova cara (imagens/adulto-*.png) a partir dos originais do gerador.
 
     python3 nova_cara.py retrato        retrato: recorte pela cor do fundo e três retoques (cunhas do olho,
-                                        franja branca do contorno, ponta do capacete)
+                                        luz de recorte quase branca do contorno cortada fora, ponta do capacete)
     python3 nova_cara.py expressoes     folha de expressões: recorte, um arquivo por busto, olhos sem branco,
-                                        duas manchas claras apagadas
+                                        calombos claros no fundo da boca do Explicando e um brilho branco no
+                                        olho fechado do Comemorando apagados
     python3 nova_cara.py corpo          corpo inteiro: retoques pontuais sobre o recorte guardado em originais/
+                                        (contas do capacete, globo do olho, cauda, fio do olho de trás, grafite
+                                        e anel do lápis, dois furos de 1 px)
 
 Sem argumento, refaz as três. Cada função parte sempre do original, então pode ser rodada de novo à vontade.
 
@@ -20,7 +23,7 @@ import sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
-from cores import rgb2oklab, oklab2rgb, salva
+from cores import rgb2oklab, oklab2rgb, salva, _disco
 from recorte_por_cor import recorta, bustos
 from retoque_olho import fecha_palpebra
 
@@ -33,6 +36,8 @@ IMG = os.path.join(AQUI, '..', 'imagens')
 ENTALHES_RETRATO = [(600, 840, 780, 1024)]
 # duas cunhas marrom-acinzentadas que o gerador deixou entre a íris e a pálpebra
 CUNHAS_OLHO = [(478, 410, 522, 452), (585, 480, 618, 540)]
+# espinhos das costas: no fundo do vão entre dois espinhos sobrou fundo cinza opaco
+VAOS_DAS_COSTAS = [(0, 360, 330, 730)]
 
 # FOLHA DE EXPRESSÕES
 # cunhas de fundo entre os espinhos do papo do 3º busto (coordenadas da folha; 5º número = limite de croma)
@@ -43,11 +48,12 @@ OLHOS = {1: [((160, 175, 255, 270), 2), ((325, 170, 370, 225), 4)],
          2: [((140, 170, 240, 260), 2), ((285, 135, 330, 180), 4)],
          4: [((205, 185, 310, 285), 2)]}
 
+# Explicando: dois calombos claros no canto da boca, atrás da ponta da língua, que lembram dentes.
+# (caixa dos calombos, caixas de onde se lê o fundo escuro da boca: acima deles e à direita deles)
+CALOMBOS_DA_BOCA = {1: ((322, 315, 338, 325), [(324, 304, 338, 315), (336, 304, 342, 324)])}
 # manchas claras que não são do animal: (caixa no arquivo da expressão, luminosidade mínima, croma máximo,
-# faixa de matiz ou None). Explicando: calombos rosa-claros no canto da boca, que lembram dentes.
-# Comemorando: brilho branco na fenda do olho fechado de trás
-CLAROS = {1: [((318, 319, 337, 326), 0.50, 0.09, (0, 60))],
-          3: [((354, 114, 362, 117), 0.40, 0.06, None)]}
+# faixa de matiz ou None). Comemorando: brilho branco na fenda do olho fechado de trás
+CLAROS = {3: [((354, 114, 362, 117), 0.40, 0.06, None)]}
 
 # CORPO INTEIRO: onde o recorte fica dentro do original (x, y)
 CORPO_EM = (51, 12)
@@ -55,9 +61,13 @@ CORPO_EM = (51, 12)
 # da mão sobre o lápis): ali a cor volta a ser a do original. A caixa do olho de trás fica de fora
 BORRADO = [(0, 0, 941, 172), (240, 630, 270, 670)]
 OLHO_DE_TRAS = (684, 94, 742, 156)
+# trecho do contorno do olho de trás com um fio creme por fora do traço marrom
+FIO_DO_OLHO_DE_TRAS = (702, 112, 728, 138)
 # peças cinza sobre o fundo cinza (ponta do grafite, base do anel de metal): o recorte automático deixou a
-# beirada em degraus; nessas caixas o recorte é refeito pela luminosidade do original
-CINZAS = [(903, 660, 941, 686), (56, 712, 152, 728)]
+# beirada em degraus; nessas caixas o recorte é refeito pela luminosidade do original. O 5º item diz com que
+# tom da peça a beirada é comparada: o mais escuro por perto (grafite: a beirada é escura e o brilho fica no
+# meio) ou o do pixel de dentro mais próximo (metal: tons claros e escuros chegam até a beirada)
+CINZAS = [(903, 660, 941, 692, 'escuro'), (56, 712, 152, 728, 'vizinho')]
 # pontinhos de brilho sobre os vincos da espiral da cauda
 PONTOS_DA_CAUDA = [(322, 796, 331, 805), (310, 818, 319, 827), (335, 811, 344, 820), (276, 850, 285, 859)]
 
@@ -97,38 +107,97 @@ def apaga_claro(rgb, caixa, Lmin, Cmax, matiz=None):
     return int(claro.sum())
 
 
-def tira_franja(rgb, alfa, largura=6, fundo=2, onde=None):
-    """Na faixa de `largura` px junto do contorno, o que é quase branco (luz de recorte do gerador) e os pixels
-    de passagem em volta recebem a cor da própria peça: a do pixel mais próximo fora da franja, lida `fundo` px
-    mais para dentro. Cada pixel troca na medida em que tem menos cor que a peça; o que já tem a cor dela
-    (contas e espinhos creme) fica. onde = máscara que limita o retoque a uma parte da imagem.
-    Devolve a imagem nova e quantos pixels mudaram."""
+def escurece_fundo_da_boca(rgb, caixa, fontes, sigma=2.5, folga=0.03):
+    """Dentro da caixa, o que é mais claro que o fundo escuro da boca, sem ser língua (mais cor, brilhos claros)
+    nem lábio (amarelo), recebe a cor do fundo escuro. O fundo é lido nas caixas `fontes` (só os pixels
+    escuros delas) e estendido até a caixa por média com peso de distância, sem emenda.
+    rgb é alterada no lugar. Devolve quantos pixels mudaram."""
+    x0, y0, x1, y1 = caixa
+    m = 12
+    X0, Y0 = x0 - m, y0 - m
+    sub = rgb[Y0:y1 + m, X0:x1 + m]
+    L, C, h = lch(sub)
+    fonte = np.zeros(L.shape, bool)
+    for fx0, fy0, fx1, fy1 in fontes:
+        fonte[fy0-Y0:fy1-Y0, fx0-X0:fx1-X0] = True
+    fonte &= (L < 0.45) & (C < 0.105) & (h < 45)
+    peso = np.maximum(ndi.gaussian_filter(fonte.astype(float), sigma, truncate=6), 1e-9)
+    fundo = np.stack([ndi.gaussian_filter(sub[..., k]*fonte, sigma, truncate=6)/peso for k in range(3)], -1)
+    na_caixa = np.zeros(L.shape, bool)
+    na_caixa[y0-Y0:y1-Y0, x0-X0:x1-X0] = True
+    pode = na_caixa & (C < 0.095) & (h < 60) & (L < 0.70)
+    calombo = pode & (L > lch(fundo)[0] + folga)
+    calombo = ndi.binary_dilation(calombo, iterations=1) & pode
+    forca = np.clip(ndi.gaussian_filter(calombo.astype(float), 0.6)*2, 0, 1)*pode
+    sub[...] = sub + forca[..., None]*(fundo - sub)
+    return int(calombo.sum())
+
+
+def corta_franja(rgb, alfa, largura=5, onde=None, vaos=(), janela=6, sigma=0.8):
+    """Tira a luz de recorte do gerador: uma faixa quase branca, de 3 a 4 px, por fora das contas e dos espinhos
+    da beirada, que em fundo escuro vira um fio branco em volta do personagem. A faixa é cortada (fica
+    transparente) e o contorno passa a ser o das próprias contas e espinhos; nada é pintado por cima.
+
+    Franja = o que é quase branco, está a até `largura` px do contorno e se liga a ele por pixels quase brancos
+    (um brilho no meio de uma conta não se liga ao contorno e fica). Em cada ponto do contorno mede-se a
+    profundidade da franja; as falhas curtas (até `janela` px ao longo do contorno, onde a franja é creme e
+    escapa do critério) são fechadas com a profundidade dos vizinhos, para a linha de corte acompanhar o
+    contorno sem deixar dentinhos. vaos = caixas onde sobrou fundo cinza opaco no vão entre dois espinhos:
+    ali o cinza sem cor a até `largura` px do contorno também sai, e com ele o cinza ligado a esse, até o
+    dobro da distância (o fundo do vão). onde = máscara que limita o corte.
+
+    Na beirada nova, os pixels de passagem (peça misturada com o branco) ficam com a cor da peça, lida 2 px
+    para dentro, na medida em que têm menos cor que ela. Devolve a cor, o recorte e quantos pixels saíram."""
     L, C, _ = lch(rgb)
-    H, W = alfa.shape
-    dist = ndi.distance_transform_edt(alfa > 0.02)
-    branco = (C < 0.045) & (L > 0.84) & (dist > 0) & (dist <= largura + 1)
+    opaco = alfa > 0.02
+    # o lado em que o personagem sai da imagem é corte reto, não contorno
+    p = np.pad(opaco, 1, constant_values=False)
+    for lado, fatia in ((opaco[0], (0, slice(None))), (opaco[-1], (-1, slice(None))),
+                        (opaco[:, 0], (slice(None), 0)), (opaco[:, -1], (slice(None), -1))):
+        if lado.mean() > 0.03:
+            p[fatia] = True
+    dist, (qy, qx) = ndi.distance_transform_edt(p, return_indices=True)
+    dist, qy, qx = dist[1:-1, 1:-1], qy[1:-1, 1:-1], qx[1:-1, 1:-1]      # (qy, qx) = pixel de fora mais próximo
+    faixa = opaco & (dist <= largura)
+    branco = (((C < 0.05) & (L > 0.82)) | ((C < 0.03) & (L > 0.72))) & faixa
     if onde is not None:
         branco &= onde
-    zona = ndi.binary_dilation(branco, iterations=2) & (alfa > 0.02)
-    fonte = (alfa > 0.5) & ~zona
-    longe, (iy, ix) = ndi.distance_transform_edt(~fonte, return_indices=True)
-    zona &= longe <= largura + 3                                     # branco largo não é franja: fica
-    yy, xx = np.mgrid[0:H, 0:W]
-    dy, dx = iy - yy, ix - xx
-    d = np.maximum(np.hypot(dy, dx), 1e-6)
-    sy = np.clip(np.rint(iy + fundo*dy/d).astype(int), 0, H-1)
-    sx = np.clip(np.rint(ix + fundo*dx/d).astype(int), 0, W-1)
-    cai = fonte[sy, sx]
-    sy, sx = np.where(cai, sy, iy), np.where(cai, sx, ix)
-    liso = np.stack([ndi.uniform_filter(rgb[..., k], 3) for k in range(3)], -1)
-    # a cor lida muda de um pixel para o vizinho (cada um lê de um ponto); a média dentro da franja tira o xadrez
-    z = zona.astype(float)
-    conta = np.maximum(ndi.uniform_filter(z, 3), 1e-6)
-    alvo = np.stack([ndi.uniform_filter(liso[sy, sx][..., k]*z, 3)/conta for k in range(3)], -1)
-    Ca = lch(alvo)[1]
-    falta = np.clip(1.5*(1 - (C - 0.02)/np.maximum(Ca - 0.02, 1e-3)), 0, 1)*z      # quanto falta de cor ao pixel
-    falta = np.minimum(ndi.uniform_filter(falta, 3)/conta, 1)*z
-    return rgb + falta[..., None]*(alvo - rgb), int((falta > 0.5).sum())
+    franja = ndi.binary_propagation(branco & (dist <= 1.5), mask=branco)
+    for x0, y0, x1, y1 in vaos:
+        c = (slice(y0, y1), slice(x0, x1))
+        cinza = (L[c] > 0.72) & (L[c] < 0.88) & opaco[c]
+        raso = cinza & (C[c] < 0.035) & (dist[c] <= largura - 0.5)
+        # no fundo do vão o cinza vai mais fundo que a franja: sai o que se liga ao cinza da beirada
+        fundo = cinza & (C[c] < 0.031) & (dist[c] <= 2*largura)
+        franja[c] |= ndi.binary_propagation(raso | (fundo & (dist[c] <= largura + 0.5)), mask=raso | fundo)
+    # profundidade da franja em cada ponto do contorno; fechamento das falhas curtas ao longo dele
+    Hp, Wp = p.shape
+    prof = np.zeros(Hp*Wp)
+    np.maximum.at(prof, (qy*Wp + qx)[franja], dist[franja])
+    prof = prof.reshape(Hp, Wp)
+    beira = ~p & ndi.binary_dilation(p)
+    disco = _disco(janela)
+    fechada = ndi.grey_erosion(np.where(beira, ndi.grey_dilation(prof, footprint=disco), 99.0), footprint=disco)
+    fechada = np.where(beira, np.maximum(fechada, prof), 0.0)
+    corte = franja | (faixa & (dist <= fechada[qy, qx] + 0.01))
+    if onde is not None:
+        corte &= onde
+    corpo = opaco & ~corte
+    perto = ndi.binary_dilation(corte, iterations=3)
+    liso = ndi.gaussian_filter(np.pad(corpo, 6, mode='edge').astype(float), 1.0)[6:-6, 6:-6] > 0.5
+    corpo = np.where(perto, liso & opaco, corpo)                    # tira o degrau de 1 px da linha de corte
+    rot, n = ndi.label(corpo)
+    corpo = np.isin(rot, 1 + np.flatnonzero(ndi.sum(corpo, rot, range(1, n+1)) > 30))   # ciscos soltos
+    g = ndi.gaussian_filter(np.pad(corpo, 3, mode='edge').astype(float), sigma)[3:-3, 3:-3]
+    novo = np.where(perto, np.minimum(alfa, np.clip((g - 0.25)/0.75, 0, 1)), alfa)
+    novo[novo < 0.012] = 0
+    firme = ndi.binary_erosion(corpo, iterations=2)
+    iy, ix = ndi.distance_transform_edt(~firme, return_distances=False, return_indices=True)
+    ref = rgb[iy, ix]
+    Lr, Cr, _ = lch(ref)
+    falta = np.clip(1 - (C - 0.03)/np.maximum(Cr - 0.03, 1e-3), 0, 1)*(L > Lr)
+    peso = (falta*(perto & ~firme & (novo > 0)))[..., None]
+    return rgb + peso*(ref - rgb), novo, int((corte & (alfa > 0.5)).sum())
 
 
 def retrato():
@@ -150,11 +219,12 @@ def retrato():
     cunha = ndi.binary_opening(cunha, iterations=1)
     rot, n = ndi.label(cunha)
     cunha = np.isin(rot, 1 + np.flatnonzero(ndi.sum(cunha, rot, range(1, n+1)) > 40))
-    # na ponta da cunha o marrom se mistura com o amarelo das escamas e sobra um resto bege: ele vai junto
+    # na ponta da cunha o marrom se mistura com o amarelo das escamas e sobra um resto bege, claro: ele vai
+    # junto. O aro escuro da íris, que encosta na cunha e também tem pouca cor, fica de fora pela luminosidade
     nas_caixas = np.zeros((H, W), bool)
     for cx0, cy0, cx1, cy1 in CUNHAS_OLHO:
         nas_caixas[cy0:cy1, cx0:cx1] = True
-    cunha |= ndi.binary_dilation(cunha, iterations=4, mask=nas_caixas & (C < 0.095) & (h < 112))
+    cunha |= ndi.binary_dilation(cunha, iterations=4, mask=nas_caixas & (C < 0.095) & (h < 112) & (L > 0.5))
     viz = ndi.binary_dilation(cunha, iterations=7) & ~cunha & (h > 118) & (h < 150) & (C > 0.07)
     Cd, hd = 0.9*np.median(C[viz]), np.radians(np.median(h[viz]))
     lab = rgb2oklab(rgb)
@@ -163,11 +233,12 @@ def retrato():
     rgb = oklab2rgb(lab*(1 - forca) + alvo*forca)
     print('retrato: cunhas do olho,', int(cunha.sum()), 'pixels')
 
-    # 2. franja branca do contorno: o gerador pôs uma luz de recorte quase branca, de 3 a 4 px, na beirada do
+    # 2. luz de recorte do contorno: o gerador pôs uma faixa quase branca, de 3 a 4 px, por fora das contas do
     #    capacete, dos espinhos das costas e do focinho. Em fundo escuro ela vira um fio branco em volta do
-    #    personagem. Ela recebe a cor da própria peça, lida 2 px mais para dentro
-    rgb, n = tira_franja(rgb, a)
-    print('retrato: franja branca do contorno,', n, 'pixels')
+    #    personagem. A faixa é cortada e o contorno passa a ser o das próprias contas e espinhos; as sobras de
+    #    fundo cinza no vão entre os espinhos das costas saem junto
+    rgb, a, n = corta_franja(rgb, a, vaos=VAOS_DAS_COSTAS)
+    print('retrato: luz de recorte do contorno cortada,', n, 'pixels')
 
     # 3. ponta do capacete: o gerador encostou a ponta na borda de cima da imagem. As duas primeiras linhas
     #    esmaecem e entram 3 linhas vazias em cima, para a ponta não terminar em corte seco
@@ -189,6 +260,9 @@ def expressoes():
         rgb = peca[..., :3].copy()
         for caixa, alcance in OLHOS.get(i, []):
             fecha_palpebra(rgb, caixa, solido=peca[..., 3] > 0.5, alcance=alcance, relata=True)
+        if i in CALOMBOS_DA_BOCA:
+            caixa, fontes = CALOMBOS_DA_BOCA[i]
+            print('   calombos do canto da boca em', caixa, escurece_fundo_da_boca(rgb, caixa, fontes), 'pixels')
         for caixa, Lmin, Cmax, matiz in CLAROS.get(i, []):
             print('   mancha clara em', caixa, apaga_claro(rgb, caixa, Lmin, Cmax, matiz), 'pixels')
         peca = np.dstack([rgb, peca[..., 3]])
@@ -278,34 +352,63 @@ def corpo():
         n += int(ponto.sum())
     print('corpo: pontinhos claros da espiral,', n, 'pixels')
 
-    # 5. olho de trás: fio creme de 1 px no contorno (luz de recorte do gerador), que aparece em fundo escuro
-    no_olho = np.zeros((H, W), bool)
-    x0, y0, x1, y1 = OLHO_DE_TRAS
-    no_olho[y0:y1, x0:x1 + 12] = True
-    rgb, n = tira_franja(rgb, a, onde=no_olho)
-    print('corpo: franja clara do olho de trás,', n, 'pixels')
+    # 5. olho de trás: fio creme de 1 px por fora do contorno marrom do olho (luz de recorte do gerador), que
+    #    aparece em fundo escuro. O fio é cortado e o contorno passa a ser o traço marrom
+    no_fio = np.zeros((H, W), bool)
+    x0, y0, x1, y1 = FIO_DO_OLHO_DE_TRAS
+    no_fio[y0:y1, x0:x1] = True
+    rgb, a, n = corta_franja(rgb, a, onde=no_fio)
+    print('corpo: fio claro do contorno do olho de trás cortado,', n, 'pixels')
 
     # 6. ponta do grafite e base do anel de metal: peças cinza sobre fundo cinza, que o recorte automático
     #    deixou com a beirada em degraus. Nessas caixas, o que não tem cor é recortado pela luminosidade do
-    #    original: fundo (e o halo claro dele) transparente, peça opaca, e na faixa de 3 px entre os dois o
-    #    recorte acompanha a luminosidade. A cor da faixa é a do original descontado o fundo misturado
+    #    original: o fundo (mais claro que a peça, com um halo ainda mais claro junto dela) fica transparente e
+    #    a peça, opaca. Só as duas fileiras de pixels junto do fundo podem ficar meio transparentes: cada uma na
+    #    medida em que está entre o claro do halo ao lado e o escuro da peça logo atrás dela. Um pixel mais claro
+    #    que o vizinho de fora não é mistura com o fundo, é brilho da peça, e fica opaco
     Lo, Co, _ = lch(o)
-    for x0, y0, x1, y1 in CINZAS:
+    for x0, y0, x1, y1, tom in CINZAS:
         cx = (slice(y0, y1), slice(x0, x1))
         L, C = Lo[cx], Co[cx]
+        h, w = L.shape
         sem_cor = C < 0.04
         fundo = (L > 0.775) & (C < 0.015)
         rot, n = ndi.label(fundo)
         liga = np.unique(rot[a[cx] < 0.02])                          # só o fundo ligado ao que já é transparente
         fundo = np.isin(rot, liga[liga > 0])
-        faixa = ndi.binary_dilation(fundo, iterations=3) & ~fundo & sem_cor
-        novo_a = np.where(fundo, 0.0, np.where(faixa, np.clip((0.79 - L)/0.17, 0, 1), 1.0))
-        cinza = np.median(o[cx][fundo], axis=0)
-        limpo = np.clip((o[cx] - (1 - novo_a[..., None])*cinza)/np.maximum(novo_a[..., None], 0.3), 0, 1)
-        muda = sem_cor & (fundo | faixa | (a[cx] < 0.99))
+        fundo = ndi.median_filter(fundo.astype(np.uint8), 3, mode='nearest') > 0     # sem dentes de 1 px
+        dist, (fy, fx) = ndi.distance_transform_edt(~fundo, return_indices=True)     # (fy, fx) = fundo mais próximo
+        dentro = dist > 2.5
+        iy, ix = ndi.distance_transform_edt(~dentro, return_distances=False, return_indices=True)
+        L_peca = L[iy, ix]                                           # a peça logo atrás de cada pixel
+        if tom == 'escuro':
+            L_peca = np.minimum(L_peca, ndi.grey_erosion(np.where(dentro, L, 9.0), size=7))
+        L_halo = ndi.grey_dilation(np.where(fundo, L, 0.0), size=5)  # o claro do fundo ao lado
+        yy2, xx2 = np.mgrid[0:h, 0:w]
+        d = np.maximum(dist, 1e-6)
+        vy = np.clip(np.rint(yy2 + (fy - yy2)/d).astype(int), 0, h-1)
+        vx = np.clip(np.rint(xx2 + (fx - xx2)/d).astype(int), 0, w-1)
+        mistura = np.clip((L_halo - L)/np.maximum(L_halo - L_peca, 0.05), 0, 1)
+        mistura = np.where(L[vy, vx] < L - 0.03, 1.0, mistura)       # brilho da peça, não mistura
+        borda = ~fundo & ~dentro
+        novo_a = np.where(fundo, 0.0, np.where(borda, mistura, 1.0))
+        novo_a = np.where(borda & (dist > 1.5), np.maximum(novo_a, novo_a[vy, vx]), novo_a)   # nunca menos que o de fora
+        muda = sem_cor & (fundo | borda | (a[cx] < 0.99))
         a[cx] = np.where(muda, novo_a, a[cx])
-        rgb[cx] = np.where((muda & ~fundo)[..., None], np.where((novo_a < 1)[..., None], limpo, o[cx]), rgb[cx])
+        atras = rgb2oklab(o[cx][iy, ix])                             # na borda, a cor da peça logo atrás,
+        atras[..., 0] = L_peca                                       # no tom com que a beirada foi comparada
+        cor = np.where((novo_a < 0.999)[..., None], oklab2rgb(atras), o[cx])
+        rgb[cx] = np.where((muda & ~fundo)[..., None], cor, rgb[cx])
         print('corpo: recorte pela luminosidade em', (x0, y0, x1, y1), int(muda.sum()), 'pixels')
+
+    # 7. furos de 1 px que o recorte automático deixou meio transparentes no meio do corpo (um deles numa conta
+    #    do capacete, que em fundo escuro virava um ponto azulado): o pixel bem mais transparente que os oito
+    #    vizinhos, todos quase opacos, fica como o menos opaco deles
+    em_volta = np.array([[1, 1, 1], [1, 0, 1], [1, 1, 1]], bool)
+    menor = ndi.minimum_filter(a, footprint=em_volta, mode='nearest')
+    furo = (a < menor - 0.12) & (menor > 0.68)
+    a = np.where(furo, menor, a)
+    print('corpo: furos de 1 px fechados,', int(furo.sum()))
     salva(np.dstack([rgb, a]), os.path.join(IMG, 'adulto-corpo.png'))
     print('corpo', a.shape)
 
