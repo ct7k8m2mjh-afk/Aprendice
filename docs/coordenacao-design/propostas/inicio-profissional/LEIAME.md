@@ -4,6 +4,56 @@ Proposta, não é o site. Está na página de aprovação do Aaron (artefato "Al
 https://claude.ai/artifact/MyqTbkWqkEFgJiA9go1gci), nas primeiras propostas da página (a mais nova em cima),
 com antes e depois, claro e escuro, 1440 e 1280. Só entra no site com o Sim do Josué.
 
+## Rodada 7: opção 2 com o plano para montar (17/12/2026, 19:21)
+O Aaron escolheu a **opção 2 (Cartões)** da rodada 6 e mandou trabalhar só com ela daqui em diante (as opções 1
+e 3 continuam na página de aprovação, sem apagar). Mandou também, como regra para o trabalho dele, **não fazer mais
+o tema escuro** nas propostas. Pediu, pelas palavras dele:
+- ao entrar no Início, abaixo do cartão de convite, onde ficam os cartões do plano, aparece uma caixa do tamanho
+  dos 4 cartões juntos para montar o plano de hoje; clicando nela, escolhe-se o plano de hoje ou da semana;
+- mais tempo entre a troca dos cartões;
+- ao clicar em "Marcar como feita", a imagem fica esverdeada com um check no meio;
+- com o mouse parado em cima dos cartões, a contagem para trocar para, e só volta quando o mouse sai;
+- melhorar as sombras dos objetos (estavam sem sombra).
+
+O que foi feito (só no bloco "Plano de hoje"; o resto da opção 2 ficou igual):
+- **Caixa "Monte o seu plano de hoje"**, da largura da fila de cartões, com o botão "Montar meu plano" e quatro
+  vagas tracejadas com os objetos claros; a caixa inteira é clicável.
+- **Montador** dentro da própria tela: "Só hoje" ou "A semana toda"; a sugestão do Aprendice já vem marcada
+  (revisão primeiro, depois o que mais cai na Unesp); 11 tarefas para escolher, até 4 por dia, com o número da
+  ordem no canto; na semana, um cartão por dia (hoje, sexta, sábado e domingo) com "Folga"; embaixo, o total
+  (tarefas, questões e tempo) e quanto o plano faz da meta da semana (150); botões "Voltar à sugestão",
+  "Cancelar" e "Montar plano de hoje" (ou "da semana"). Em 1280 a grade fica em 3 colunas.
+- **Cartões**: trocam a cada **10 s** (antes 6 s); param com o mouse em cima, com o foco do teclado dentro ou
+  com o botão de pausa, e só voltam a contar quando o mouse sai; ao marcar como feita, o objeto fica verde com
+  um círculo verde e o check branco no meio, e o cartão passa para a próxima tarefa 1,5 s depois. Com o plano
+  da semana aparece uma faixa com os dias; o dia de folga mostra um aviso no lugar dos cartões. "Editar plano"
+  reabre o montador com o plano atual.
+- **Sombras**: cada objeto ganhou uma sombra no chão (mancha suave embaixo, que diminui quando o cartão abre)
+  e uma sombra própria mais marcada.
+
+**Para o Josué decidir:**
+- O plano da semana e a folga são **função nova** (hoje o site só tem o plano de hoje, feito pelo Aprendice).
+  Os dados da proposta são de exemplo; no site precisam vir do plano real e ser salvos na conta do aluno.
+- O DESIGN.md diz "sem sombra em nenhum ícone (09/11)"; o Aaron pediu sombra nos objetos do plano. Feito como
+  ele pediu; a regra precisa da sua decisão.
+- O verde do "feita" usa a cor de acerto do site (`--certo`, #0A7550).
+- As rodadas 5 a 7 continuam fora da escala do DESIGN.md em letras, vãos e cantos (a pedido do Aaron), e a
+  análise completa da opção 2 que o Claude fez para o Aaron (14 melhorias, entre elas: o plano não aparece na
+  primeira tela, números que não batem entre si, a troca dos cartões corre mesmo fora da tela) ficou para
+  depois, por decisão dele ("depois vemos").
+- Só tema claro e só computador (1440 e 1280), por ordem do Aaron.
+
+**Conferência:** 23 verificações em 1440 e 1280 (caixa do tamanho do bloco, teclado no montador, Cancelar,
+folga, ordem do plano, troca em 10 s, mouse em cima por 13 s sem trocar, volta a trocar ao sair, check verde,
+passa para a próxima, Editar plano, sem rolagem lateral, axe sem avisos nos cartões e no montador, sem erro no
+console); conferida também dentro da página de aprovação (antes e depois lado a lado, "Só o depois, para
+clicar" abre o montador e a pausa funciona). Custo: nenhum (só objetos que já existiam). Nada foi ao site.
+
+**Arquivos:** `fonte/` tem só o que mudou sobre a rodada 6 (`fonte-rodada-6/`): `plano7.js` e `plano7.css`
+(caixa, montador e cartões), `op-b.js` (a opção 2 chamando o plano novo); `r7.py` monta a página, `r7_pag.py` a
+comparação e a proposta na página de aprovação (resposta em `prototipos/inicio-op2-7`); os testes são
+`t7.cjs`, `ver7.cjs` e `idx7.cjs`. Os caminhos dos programas são os do ambiente em que rodaram.
+
 ## Rodada 6: três opções do Plano de hoje para baixo (16/12/2026, 23:02)
 O Aaron viu a rodada 5 e disse que, do Plano de hoje para baixo, ela "repetia exatamente a mesma coisa que
 tinha antes, só tirando as caixas". Pediu três opções que mostrem os mesmos dados de formas diferentes, com
@@ -91,7 +141,7 @@ no documento `prototipos/inicio-opcoes-6` do artefato (`rodada: 6`).
 - Fora destas opções, herdado das rodadas anteriores: o fundo com o monograma "A" repetido (o DESIGN.md diz
   que ele saiu do Início) e "Revisão" escrito em Dancing Script (não é nome de matéria).
 
-**Arquivos:** `fonte/` tem as fontes desta rodada: `op-base.js` (dados e peças comuns), `op-a.js`, `op-b.js`,
+**Arquivos:** `fonte-rodada-6/` tem as fontes desta rodada: `op-base.js` (dados e peças comuns), `op-a.js`, `op-b.js`,
 `op-c.js` e `op-fim.js` (as três opções e a troca), `op-base.css` (comum e opção 1), `op-b.css`, `op-c.css`,
 `op-1280.css`; `r6.py` monta a página a partir da rodada 5 (`fonte-rodada-5/src/`), e `r6_pag.py` monta a
 comparação e a proposta na página de aprovação; os testes são `t6.cjs`, `ct6.cjs` + `ct6.py`, `idx6.cjs`,

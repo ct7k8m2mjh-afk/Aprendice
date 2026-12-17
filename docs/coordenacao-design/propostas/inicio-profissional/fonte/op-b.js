@@ -10,20 +10,7 @@
       return `<circle class="bq-t m-${id}" ${base} stroke-dasharray="${L} ${720 - L}"/><circle class="bq-b m-${id}" ${base} style="--lf:${lf};--k:${k}"/><circle class="bq-f m-${id}" ${base} style="--lf:${lf};--k:${k}"/>`;
     }).join('');
     palcoOp.innerHTML = `
-    <section class="op-sec bp" aria-labelledby="bp-t" data-bloco="plano">
-      ${cabPlano('bp-t', '<button type="button" class="op-pausa" aria-pressed="false" aria-label="Pausar a passagem automática">' + IC.pausa + '</button>')}
-      <ol class="bp-fila">${TAREFAS.map((t, i) => `
-        <li class="bp-p ${t.cls}${feitas.has(i) ? ' feita' : ''}" data-i="${i}">
-          <button type="button" class="bp-aba" aria-label="Abrir ${t.mat}: ${t.tema}"><img src="${t.img}" alt="" width="${t.w}" height="${t.h}" draggable="false"><span class="pz-mat">${t.mat}</span></button><span class="bp-ok" aria-hidden="true">${IC.ok}</span>
-          <div class="bp-corpo">
-            <img src="${t.img}" alt="" width="${t.w}" height="${t.h}" draggable="false">
-            <div class="bp-txt"><p class="pz-mat">${t.mat}</p><h3>${t.tema}</h3><p class="pz-porque">${t.porque}</p>${chipsDe(t)}<div class="bp-bts">${botoesDe(t, i)}</div></div>
-          </div>
-          <i class="bp-tempo" aria-hidden="true"></i>
-        </li>`).join('')}
-      </ol>
-      <p class="bp-fim" hidden>Plano de hoje completo.</p>
-    </section>
+    <section class="op-sec bp" aria-labelledby="bp-t" data-bloco="plano"></section>
 
     <div class="op-sec bd">
       <section class="bm" aria-labelledby="bm-t" data-bloco="meta">
@@ -69,47 +56,8 @@
       </div>
     </section>`;
 
-    /* plano: quatro colunas; a da vez fica larga e as outras estreitas. Passa sozinho (pedido do Aaron, 16/12/2026) e para no botão de pausar,
-       com o mouse em cima e com o foco do teclado dentro */
-    const bp = $('.bp', palcoOp), fila = $('.bp-fila', bp), ps = $$('.bp-p', fila), pausaB = $('.op-pausa', bp), DUR = 6500;
-    let atual = feitas.has(0) ? Math.max(0, proximaAberta(0)) : 0, prog = 0, pausado = calmo, dentro = false, comFoco = false, vivo = true, ultimo = 0;
-    aoSair(() => { vivo = false; });
-    const pinta = () => ps.forEach((p, k) => { const on = k === atual; p.setAttribute('aria-current', String(on)); $('.bp-corpo', p).inert = !on; $('.bp-tempo', p).style.setProperty('--prog', '0'); });
-    const vai = (i, porMim) => {
-      const foco = document.activeElement, naAba = porMim && foco && foco.classList.contains('bp-aba');
-      atual = ((i % NT) + NT) % NT; prog = 0; pinta();
-      if (naAba) { const alvo = $('.pz-tecla:not(:disabled)', ps[atual]) || $('.pz-feito', ps[atual]); setTimeout(() => alvo.focus({ preventScroll: true }), calmo ? 0 : 320); }
-    };
-    const mede = () => { const g = parseFloat(getComputedStyle(fila).columnGap) || 14, cresce = parseFloat(getComputedStyle(fila).getPropertyValue('--bp-g')) || 4.6; fila.style.setProperty('--bp-l', Math.floor((fila.clientWidth - g * (NT - 1)) * cresce / (cresce + NT - 1)) + 'px'); };
-    $('.bp-fim', bp).hidden = feitas.size < NT; pausaB.disabled = feitas.size >= NT;
-    mede(); addEventListener('resize', mede); aoSair(() => removeEventListener('resize', mede));
-    const poePausa = (sim) => { pausado = sim; pausaB.setAttribute('aria-pressed', String(sim)); pausaB.setAttribute('aria-label', sim ? 'Voltar a passar as tarefas sozinhas' : 'Pausar a passagem automática'); };
-    poePausa(pausado); pausaB.addEventListener('click', () => poePausa(!pausado));
-    fila.addEventListener('pointerenter', () => { dentro = true; }); fila.addEventListener('pointerleave', () => { dentro = false; });
-    const vejaFoco = () => { const f = document.activeElement; comFoco = !!f && fila.contains(f) && f.matches(':focus-visible'); };
-    fila.addEventListener('focusin', vejaFoco); fila.addEventListener('focusout', () => setTimeout(vejaFoco, 0));
-    ps.forEach((p, i) => {
-      $('.bp-aba', p).addEventListener('click', () => vai(i, true));
-      const bf = $('.pz-feito', p);
-      bf.addEventListener('click', () => {
-        const on = !feitas.has(i); if (on) feitas.add(i); else feitas.delete(i);
-        bf.setAttribute('aria-pressed', String(on)); $('span', bf).textContent = on ? 'Feita' : 'Marcar como feita';
-        p.classList.toggle('feita', on); $('.pz-tecla', p).disabled = on; poeConta();
-        $('.bp-fim', bp).hidden = feitas.size < NT; pausaB.disabled = feitas.size >= NT;
-        if (on) { const j = proximaAberta(i); if (j >= 0) setTimeout(() => { if (vivo) { vai(j, false); $('.pz-feito', ps[j]).focus({ preventScroll: true }); } }, calmo ? 0 : 520); }
-      });
-    });
-    const quadro = (agora) => {
-      if (!vivo) return;
-      const dt = Math.min(120, agora - ultimo); ultimo = agora;
-      if (!(pausado || dentro || comFoco || document.hidden || feitas.size >= NT)) {
-        prog += dt / DUR;
-        if (prog >= 1) { const j = proximaAberta(atual); vai(j < 0 ? atual + 1 : j, false); } else $('.bp-tempo', ps[atual]).style.setProperty('--prog', prog.toFixed(4));
-      }
-      requestAnimationFrame(quadro);
-    };
-    pinta(); requestAnimationFrame((t) => { ultimo = t; requestAnimationFrame(quadro); });
-    window.__bp = { vai, pausar: poePausa, estado: () => ({ atual, prog, pausado }) };
+    /* plano: rodada 7 (caixa para montar, montador de hoje ou da semana, cartões) em plano7.js */
+    PLANO7($('.bp', palcoOp));
 
     /* meta e resultados */
     esperaSobe($('.bm', palcoOp)); esperaSobe($('.br', palcoOp)); esperaSobe($('.bq-rosca', $('.bq', palcoOp)));
