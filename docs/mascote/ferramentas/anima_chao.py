@@ -17,10 +17,15 @@ O que o programa faz, sem nenhum ajuste à mão:
      movimento é mistura de pele com fundo, com a transparência tirada de quanto a cor andou do fundo até a pele
      (pele escura, na sombra, não é borrão: fica inteira). No borrão o azul é limitado, para a garra creme não
      sair lilás. Na sombra funda, junto da sola, a medida de azul não vale: ali é chão o ponto escuro que tem a
-     cor do chão escurecido, e pontos soltos de "corpo" no meio da sombra voltam a ser chão.
+     cor do chão escurecido. Só na faixa do chão o fundo "atrás" de um ponto é lido também dos pontos de chão
+     colados nele (a sombra de contato é mais escura que a de alguns pontos adiante); fora do chão não, porque
+     a pupila também tem ponto escuro e azulado, e com essa leitura ela furava. Pontos soltos de "corpo" no
+     meio da sombra voltam a ser chão.
   3. Sombra. O que o chão escurece em relação ao modelo vira uma sombra preta, transparente, sob o corpo, junto
      ao chão; ela continua por baixo da beirada dos pés e o véu muito fraco some aos poucos. Onde não há corpo
      vale o escuro do próprio ponto, e não o dos vizinhos (um véu de borrão sobre fundo claro não ganha sombra).
+     A sombra é alisada só com os pontos em que ela se conhece (fora do corpo e na beirada dele): o miolo do
+     corpo não entra na média, senão clareava a sombra entre as garras borradas.
   4. Laço parado. O vídeo abre e fecha quase no mesmo quadro. Nos últimos quadros cada ponto é levado, aos
      poucos, ao lugar que tem no primeiro quadro (fluxo óptico), e só depois a diferença de cor que sobra é
      diluída. Somar a diferença sem alinhar antes duplica o desenho.
@@ -33,7 +38,9 @@ O que o programa faz, sem nenhum ajuste à mão:
   6. Saída. Os dois laços no mesmo quadro (mesmo tamanho, mesmo chão), em WebM (1120 px de largura) e em
      WebP (800 px) com transparência; parado.png, o primeiro quadro do laço parado, para quem pede menos
      movimento; uma prévia de cada laço em MP4 sobre o papel do site, uma prévia dele atravessando o chão (o
-     laço andando, deslocado a cada quadro) e medidas.json.
+     laço andando, deslocado a cada quadro) e medidas.json. Ponto quase transparente recebe a cor dos vizinhos
+     mais opacos (a cor que sobra nele depois da redução de tamanho é ruído, e no vídeo mancharia os vizinhos),
+     e ponto meio transparente nenhum fica mais azul que vermelho ou verde.
 
 Precisa de: numpy, scipy, scikit-image, pillow e do ffmpeg instalado. Leva cerca de 13 minutos.
 """
@@ -235,15 +242,16 @@ def recorta(quadro, fundo, y_sombra, baixo=0.08, alto=0.92):
     desvio = np.sqrt(((a - quanto_chao[..., None] * fundo) ** 2).sum(2))
     puro |= chao & (luz < 60.0) & (desvio < 8.0)
     # quanto o fundo está escurecido em cada ponto; nas bordas e atrás do personagem, a média do fundo vizinho.
-    # Junto do fundo vale a média de bem perto, se for mais escura: debaixo da sola a sombra muda em poucos pixels
+    # Junto do fundo vale a média de bem perto, se for mais escura: debaixo da sola a sombra muda em poucos pixels.
+    # Isso só na faixa do chão: a pupila também tem ponto escuro e azulado, e com essa média ela furava
     escuro = np.clip(luz / np.maximum(fundo @ LUMA, 1.0), 0.0, 1.3)
     peso = ndi.binary_erosion(puro, iterations=max(1, round(2 * e))).astype(np.float32)
     perto = ndi.gaussian_filter(peso, 5.0 * e)
     vizinho = np.where(perto > 1e-3, ndi.gaussian_filter(escuro * peso, 5.0 * e) / np.maximum(perto, 1e-3), 1.0)
-    limpo = puro.astype(np.float32)
+    limpo = (puro & chao).astype(np.float32)
     junto = ndi.gaussian_filter(limpo, 1.5 * e)
     colado = ndi.gaussian_filter(escuro * limpo, 1.5 * e) / np.maximum(junto, 1e-4)
-    vizinho = np.where(junto > 1e-3, np.minimum(vizinho, colado), vizinho)
+    vizinho = np.where(chao & (junto > 1e-3), np.minimum(vizinho, colado), vizinho)
     local = np.where(peso > 0, escuro, vizinho)
     alfa = 1.0 - sobra / np.maximum(local * sobra_fundo, 1.0)
     alfa = np.clip((alfa - baixo) / (alto - baixo), 0.0, 1.0)
@@ -284,7 +292,11 @@ def recorta(quadro, fundo, y_sombra, baixo=0.08, alto=0.92):
     bruta = np.clip(1.0 - (proprio * escuro + (1 - proprio) * vizinho), 0.0, 1.0)
     longe, (iy, ix) = ndi.distance_transform_edt(~puro, return_indices=True)
     bruta = np.where((~puro) & (longe <= 3.0 * e), np.maximum(bruta, bruta[iy, ix]), bruta)
-    sombra = ndi.gaussian_filter(bruta, 1.5 * e)
+    # alisa só com os pontos em que a sombra se conhece (fora do corpo e na beirada dele): o miolo do corpo, onde
+    # ela não existe, não pode clarear a sombra dos pontos meio transparentes encostados nele
+    sabe = ((alfa < 0.999) | (longe <= 3.0 * e)).astype(np.float32)
+    quanto_sabe = ndi.gaussian_filter(sabe, 1.5 * e)
+    sombra = np.where(quanto_sabe > 0.05, ndi.gaussian_filter(bruta * sabe, 1.5 * e) / np.maximum(quanto_sabe, 0.05), 0.0)
     sombra *= np.clip((np.arange(alt) - y_sombra) / (20.0 * e), 0.0, 1.0)[:, None].astype(np.float32)
     sombra = np.clip((sombra - 0.03) / 0.97, 0.0, 1.0)
     rotulo, n = ndi.label(sombra > 0)
@@ -524,9 +536,20 @@ def velocidade_do_chao(cor, corpo, pes, t0, t1):
 # ---------------------------------------------------------------- saída
 
 def reta(pm):
-    """De cor multiplicada pelo alfa (float) para RGBA comum, uint8."""
+    """De cor multiplicada pelo alfa (float) para RGBA comum, uint8.
+
+    Em ponto quase transparente a cor que sai da divisão pelo alfa é ruído (qualquer resto da redução de tamanho
+    vira uma cor forte), e no vídeo esse ruído contamina a cor dos pontos vizinhos. Ali vale a cor dos vizinhos
+    mais opacos; e ponto meio transparente nenhum fica mais azul que vermelho ou verde (o personagem não tem
+    essa cor, e a sombra é preta)."""
     alfa = pm[..., 3:4]
-    cor = np.where(alfa >= 0.5, pm[..., :3] * 255.0 / np.maximum(alfa, 1e-3), 0)   # alfa que arredonda para 0: sem cor
+    cor = pm[..., :3] * 255.0 / np.maximum(alfa, 1e-3)
+    perto = [ndi.gaussian_filter(pm[..., c], 1.5) for c in range(4)]
+    vizinha = np.dstack(perto[:3]) * 255.0 / np.maximum(perto[3], 1e-3)[..., None]
+    conta = np.clip(alfa / 48.0, 0.0, 1.0)
+    cor = np.clip(conta * cor + (1 - conta) * vizinha, 0.0, 255.0)
+    cor[..., 2] = np.where(alfa[..., 0] < 254.5, np.minimum(cor[..., 2], np.maximum(cor[..., 0], cor[..., 1])), cor[..., 2])
+    cor = np.where(alfa >= 0.5, cor, 0)                                # alfa que arredonda para 0: sem cor
     return np.clip(np.dstack([cor, alfa]) + 0.5, 0, 255).astype(np.uint8)
 
 
@@ -611,6 +634,7 @@ def principal():
         print(*t, flush=True)
 
     os.makedirs(SAIDA, exist_ok=True)
+    os.makedirs(IMG, exist_ok=True)
     avisa('Imagem no chão')
     imagem_no_chao(avisa)
 
