@@ -333,12 +333,15 @@ def converte_materia(m, amostra_ids=None):
         novo = ler(f_flash)
         flash = novo.get('flash', flash)
         flash_img = novo.get('flash_img', flash_img)
+        dic_extra = novo.get('dic_extra') or []  # formas novas para o corretor (revisão pedagógica, 17/12/2026)
+    else:
+        dic_extra = []
     materia = {
         'id': m,
         'modulos': modulos,
         'areas': d.get('areas') or [],
         'glossario': d.get('glossario') or {},
-        'dic': d.get('dic') or [],
+        'dic': (d.get('dic') or []) + dic_extra,
         'flash': flash,
         'flashImg': flash_img,
         'essencial': d.get('essencial') or {'abc': [], 'completar': []},

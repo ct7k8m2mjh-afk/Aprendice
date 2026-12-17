@@ -158,6 +158,9 @@ def grava(m):
         obj = {'_sobre': 'Flashcards de uma palavra (dono, 16/12/2026), refeitos pela fábrica com os mesmos ids; '
                          'substituem flash e flash_img de app-atual/' + m + '/dados.json (que não se altera).',
                'flash': [c for c in fin if not c.get('img')], 'flash_img': [c for c in fin if c.get('img')]}
+        extra = os.path.join(P, 'final', m + '-dic-extra.json')
+        if os.path.exists(extra):
+            obj['dic_extra'] = lj(f'final/{m}-dic-extra.json')
         os.makedirs(os.path.dirname(f), exist_ok=True)
         open(f, 'w', encoding='utf-8').write(json.dumps(obj, ensure_ascii=False, indent=1) + '\n')
     else:
