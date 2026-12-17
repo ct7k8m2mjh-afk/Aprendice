@@ -38,6 +38,23 @@ s = s[:a] + ("  // a página do \"depois\" avisa quando muda de altura (montador
 s = troca(s, "quadros.forEach((f) => f.addEventListener('load', () => { aplicaTema(); setTimeout(ajusta, 600); }));",
           "quadros.forEach((f) => f.addEventListener('load', () => { setTimeout(ajusta, 600); }));")
 s = troca(s, '  .seg-op button { font-weight: 700; min-width: 92px; }\n  .seg-op button[aria-pressed="true"] { background: #B6D312; color: #17181C; }\n', '')
+# Aaron, 17/12: o depois sempre clicável (mouse e dedo) e abrindo já sozinho, grande, para testar o montador
+s = troca(s, '  .lado.so-depois .palco iframe { pointer-events: auto; }\n', '  .lado.so-depois .palco iframe { pointer-events: auto; }\n  .palco #depois { pointer-events: auto; touch-action: manipulation; }\n')
+s = troca(s, '<button type="button" data-v="lado" aria-pressed="true">Antes e depois</button><button type="button" data-v="depois" aria-pressed="false">Só o depois, para clicar</button>',
+          '<button type="button" data-v="depois" aria-pressed="true">Só o depois, para clicar</button><button type="button" data-v="lado" aria-pressed="false">Antes e depois</button>')
+s = troca(s, '<div class="lado" id="lado">', '<div class="lado so-depois" id="lado">')
+s = troca(s, "  let larg = 1440, vista = 'lado';", "  let larg = 1440, vista = 'depois';")
+s = troca(s, "depois.tabIndex = v === 'depois' ? 0 : -1; ", '')
+s = troca(s, '  depois.tabIndex = -1;\n', '')
+a = s.index('<p class="nota" id="nota">'); b = s.index('</p>', a) + 4
+s = s[:a] + ('<p class="nota" id="nota">Tudo aqui é clicável, com o mouse ou com o dedo: toque na caixa “Monte o seu plano de hoje”, '
+             'escolha “Só hoje” ou “A semana toda”, marque as tarefas e toque em “Montar plano”. Depois dá para marcar como feita, '
+             'trocar de dia e tocar em “Editar plano”. Para comparar com o que era antes, toque em “Antes e depois”.</p>') + s[b:]
+# a explicação vai para cima do quadro, onde se vê antes de tocar
+a = s.index('  <p class="nota" id="nota">'); b = s.index('</p>', a) + 5
+nota = s[a:b]; s = s[:a] + s[b:]
+s = troca(s, '  <div class="lado so-depois" id="lado">', nota + '  <div class="lado so-depois" id="lado">')
+s = troca(s, '  .nota { margin: 8px 0 0;', '  .nota { margin: 0 0 12px;')
 assert 'tema' not in s.split('<script>')[1] and 'opc' not in s.split('<script>')[1], 'sobrou tema ou opção'
 (P / 'inicio-pro7.html').write_text(s, encoding='utf8')
 print('comparacao', len(s))
@@ -50,7 +67,7 @@ if not bak.exists():
 s = bak.read_text(encoding='utf8')
 nova = '''  <section id="inicio-op2">
     <h2>Aba Início, opção 2: montar o plano e ajustes nos cartões</h2>
-    <p class="sub">Uma caixa para montar o plano de hoje ou da semana; os cartões trocam a cada 10 segundos, param com o mouse em cima e ficam verdes com o check ao marcar como feita.</p>
+    <p class="sub">Tudo é clicável, com o mouse ou com o dedo: toque na caixa para montar o plano de hoje ou da semana. Os cartões trocam a cada 10 segundos, param com o mouse em cima e ficam verdes com o check ao marcar como feita.</p>
     <iframe id="op7-quadro" src="inicio-pro7.html" title="Aba Início, opção 2: antes e depois" style="display:block;width:100%;height:1500px;border:0"></iframe>
     <div class="textos" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px">
       <div class="op"><div class="op-txt"><span class="rot">Sim</span><span class="frase">Quero assim</span><p>Segue para o Josué aprovar.</p><label class="marcar"><input type="radio" name="iop2" value="Sim, quero a opção 2 com estas mudanças"> Escolher</label></div></div>

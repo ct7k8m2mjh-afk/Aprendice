@@ -49,6 +49,12 @@ passa para a próxima, Editar plano, sem rolagem lateral, axe sem avisos nos car
 console); conferida também dentro da página de aprovação (antes e depois lado a lado, "Só o depois, para
 clicar" abre o montador e a pausa funciona). Custo: nenhum (só objetos que já existiam). Nada foi ao site.
 
+**Ajuste pedido pelo Aaron (17/12/2026, 19:27):** ele pediu para testar o montador com os próprios dedos no
+artefato. A comparação agora abre já em "Só o depois, para clicar" (grande), o "depois" aceita mouse e toque
+também no modo "Antes e depois", e a explicação de como testar fica em cima do quadro. Conferido com toques
+simulados em todo o caminho (caixa, desmarcar e marcar, Voltar à sugestão, semana, troca de dia, folga, Montar,
+faixa dos dias, cartão fechado, Marcar como feita, Editar plano, Cancelar): 19 de 19 em 1440 e 1280 (`toque7.cjs`).
+
 **Arquivos:** `fonte/` tem só o que mudou sobre a rodada 6 (`fonte-rodada-6/`): `plano7.js` e `plano7.css`
 (caixa, montador e cartões), `op-b.js` (a opção 2 chamando o plano novo); `r7.py` monta a página, `r7_pag.py` a
 comparação e a proposta na página de aprovação (resposta em `prototipos/inicio-op2-7`); os testes são
