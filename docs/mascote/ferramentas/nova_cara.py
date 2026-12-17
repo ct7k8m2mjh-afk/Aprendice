@@ -213,16 +213,31 @@ def corta_franja(rgb, alfa, largura=5, onde=None, vaos=(), poupa=(), raio=8, sig
     corpo = np.where(perto, liso & opaco, corpo)                    # tira o degrau de 1 px da linha de corte
     rot, n = ndi.label(corpo)
     corpo = np.isin(rot, 1 + np.flatnonzero(ndi.sum(corpo, rot, range(1, n+1)) > 30))   # ciscos soltos
+    # furos: o fundo de um vão, depois de cortado, às vezes fica separado de fora por uma ponte de 1 ou 2 px
+    # (o halo claro do fundo, que o alisamento acima fechou) e vira um furo fechado no meio da peça. A ponte
+    # clara sai e o vão fica aberto até o fundo; o furo que não tiver ponte clara é fechado com a cor da peça
+    def furos(m):
+        f = ndi.binary_fill_holes(m) & ~m
+        rot, n = ndi.label(f)
+        return np.isin(rot, 1 + np.flatnonzero(ndi.sum(f, rot, range(1, n+1)) <= 40)) & perto
+    furo = furos(corpo)
+    tapado = np.zeros((H, W), bool)
+    if furo.any():
+        ponte = ndi.binary_dilation(furo, iterations=3) & corpo & (dist <= 4.5) & (C < 0.08) & (L > 0.6)
+        corpo &= ~ponte
+        tapado = furos(corpo)
+        corpo |= tapado
+        perto |= ndi.binary_dilation(ponte | tapado, iterations=3)
     g = ndi.gaussian_filter(np.pad(corpo, 3, mode='edge').astype(float), sigma)[3:-3, 3:-3]
     novo = np.where(perto, np.minimum(alfa, np.clip((g - 0.25)/0.75, 0, 1)), alfa)
     novo[novo < 0.012] = 0
-    firme = ndi.binary_erosion(corpo, iterations=2)
+    firme = ndi.binary_erosion(corpo & ~tapado, iterations=2)
     iy, ix = ndi.distance_transform_edt(~firme, return_distances=False, return_indices=True)
     ref = rgb[iy, ix]
     Lr, Cr, _ = lch(ref)
     falta = np.clip(1 - (C - 0.03)/np.maximum(Cr - 0.03, 1e-3), 0, 1)*(L > Lr)
     resto = franja & ~corte          # quase branco ligado ao contorno que ficou além da profundidade do corte
-    peso = (falta*((perto | resto) & ~firme & (novo > 0)))[..., None]
+    peso = np.where(tapado, 1.0, falta*((perto | resto) & ~firme & (novo > 0)))[..., None]
     return rgb + peso*(ref - rgb), novo, int((corte & (alfa > 0.5)).sum())
 
 
@@ -238,12 +253,13 @@ def retrato():
 
     # 1. olho: as duas cunhas marrom-acinzentadas entre a íris e a pálpebra viram dobra verde, com a cor das
     #    dobras vizinhas (a luminosidade e a textura de cada pixel ficam). O aro escuro da íris encosta nas
-    #    cunhas e também tem pouca cor; ele fica de fora: o que está a até 2 px do âmbar, e dali até 10 px o
-    #    que é escuro e se liga a ele
+    #    cunhas e também tem pouca cor; ele fica de fora: o que está a até 2 px do âmbar, e dali até 4 px o
+    #    que é bem escuro (o traço do aro) e se liga a ele. A cunha tem, mais para fora, uma faixa marrom um
+    #    pouco mais clara e um segundo traço escuro, que é a beirada dela: esses entram na cunha
     L, C, h = lch(rgb)
     ix0, iy0, ir = IRIS_RETRATO
     r = np.hypot(xx - ix0, yy - iy0)
-    aro = ndi.binary_propagation(r < ir + 2, mask=(r < ir + 2) | ((r < ir + 10) & (L < 0.44)))
+    aro = ndi.binary_propagation(r < ir + 2, mask=(r < ir + 2) | ((r < ir + 4) & (L < 0.37)))
     cunha = np.zeros((H, W), bool)
     for cx0, cy0, cx1, cy1 in CUNHAS_OLHO:
         cunha |= (xx >= cx0) & (xx < cx1) & (yy >= cy0) & (yy < cy1) & (C < 0.065) & (h < 118) & ~aro

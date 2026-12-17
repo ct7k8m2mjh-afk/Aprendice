@@ -19,8 +19,9 @@ Precisa de: numpy, scipy, pillow.
 """
 import sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
+from scipy.spatial import ConvexHull
 from cores import rgb2oklab, salva, _disco
 
 MARGEM = 8          # moldura de trabalho, para as operações de vizinhança não estragarem a borda da imagem
@@ -65,11 +66,66 @@ def _moldura(m, lados_abertos):
     return q
 
 
-def recorta(rgb, tolC=0.012, tolL=0.05, fecha=2, sigma=0.8, entalhes=(), vaos=0):
+def sobras_de_fundo(croma, dL, corpo, L, matiz):
+    """O fundo que escapou do critério principal e ficou opaco: o cinza de um vão fechado pequeno (entre duas
+    patas, dentro da espiral da cauda), a cunha de fundo entre dois cones da crista e o halo claro do fundo
+    colado a eles. Tudo isso é claro e sem cor nenhuma, como o fundo. O que separa a sobra de uma peça cinza do
+    personagem (o anel de metal do lápis, o brilho do grafite, o brilho do olho) é a vizinhança: a sobra está
+    cercada de pele ou de lápis, que têm cor; o brilho do metal está cercado de metal, sem cor.
+
+    Medido nas quatro folhas de corpo e movimento: nas peças cinza o croma mediano da vizinhança fica abaixo
+    de 0,025; nas sobras, de 0,035 para cima. Um brilho de conta do capacete também tem vizinhança com cor,
+    mas é bem mais claro que o fundo (0,14 ou mais de luminosidade acima dele) e pequeno.
+
+    Sai cada mancha clara e sem cor (croma abaixo de 0,02), cercada de cor (croma mediano de 0,035 para cima
+    nos 3 px em volta), a partir de 2 pixels quando encosta no contorno (o pontinho branco entre dois cones da
+    crista ou dois espinhos do papo) e de 4 pixels quando é fechada, em dois casos:
+      - é até 0,13 mais clara que o fundo e encosta no contorno ou, quando é fechada, tem 12 pixels ou mais
+        (o cinza do fundo e o halo dele);
+      - está cercada de pele verde e escura (matiz acima de 105 graus, luminosidade abaixo de 0,75), seja
+        qual for o tamanho e o brilho dela: é o fio branco do halo no vão entre as voltas da cauda. Os brilhos
+        das contas têm em volta o bege claro da conta e não entram.
+    Sai também o que é quase sem cor (croma abaixo de 0,03) e está a até 3 px do que saiu (o halo). As manchas
+    sem cor que não saem ficam protegidas desse avanço. Devolve a máscara do que sai."""
+    H, W = corpo.shape
+    neutro = (croma < 0.02) & (dL > -0.06) & corpo
+    rot, n = ndi.label(neutro)
+    sai = np.zeros((H, W), bool)
+    fica = np.zeros((H, W), bool)
+    for i, sl in enumerate(ndi.find_objects(rot), 1):
+        y0, x0 = max(sl[0].start - 4, 0), max(sl[1].start - 4, 0)
+        c = (slice(y0, sl[0].stop + 4), slice(x0, sl[1].stop + 4))
+        m = rot[c] == i
+        area = int(m.sum())
+        if area < 2:
+            continue
+        anel = ndi.binary_dilation(m, iterations=3) & ~m
+        toca = bool((anel & ~corpo[c]).any())
+        if area < 4 and not toca:
+            continue
+        v = anel & corpo[c]
+        tem_cor = v.any() and np.median(croma[c][v]) >= 0.035
+        do_fundo = np.median(dL[c][m]) < 0.13 and (toca or area >= 12)
+        na_pele = tem_cor and np.median(matiz[c][v]) > 105 and np.median(L[c][v]) < 0.75
+        if tem_cor and (do_fundo or na_pele):
+            sai[c] |= m
+        else:
+            fica[c] |= m
+    if sai.any():
+        halo = (croma < 0.03) & (dL > -0.06) & corpo & ~fica
+        sai = ndi.binary_dilation(sai, iterations=3, mask=halo | sai)
+    return sai
+
+
+def recorta(rgb, tolC=0.012, tolL=0.05, fecha=2, sigma=0.8, entalhes=(), vaos=0, sobras=False, convexos=()):
     """rgb = imagem (altura, largura, 3) de 0 a 1, sobre o cinza liso do gerador. Devolve RGBA de 0 a 1.
     vaos = no corpo inteiro, o fundo aparece também em vãos fechados (entre a barriga, as patas e o lápis),
     sem ligação com a borda da imagem: com vaos > 0, o cinza do fundo que forma uma área de pelo menos `vaos`
     pixels também é fundo. Um brilho cinza pequeno dentro do corpo continua sendo corpo.
+    sobras = com True, sai também o fundo que escapou desse critério (ver sobras_de_fundo).
+    convexos = caixas (x0, y0, x1, y1) onde a peça é convexa e cinza como o fundo (a ponta do lápis: o brilho
+    do grafite tem a cor do fundo e o recorte o come em mordidas). Dentro de cada caixa, a peça passa a ser o
+    menor contorno convexo em volta do que foi reconhecido como peça.
     entalhes = caixas (x0, y0, x1, y1) onde o fundo entra em cunha entre duas pontas do personagem (espinhos do
     papo): ali o halo claro do fundo ganha um pouco de cor das pontas vizinhas, escapa do critério e sobra como
     mancha clara. Dentro dessas caixas, o que é quase sem cor (croma abaixo de 0,03, ou do 5º número da caixa,
@@ -87,6 +143,19 @@ def recorta(rgb, tolC=0.012, tolL=0.05, fecha=2, sigma=0.8, entalhes=(), vaos=0)
     if vaos:
         toca = np.union1d(toca, 1 + np.flatnonzero(ndi.sum(eh, rot, range(1, n+1)) >= vaos))
     corpo = ~np.isin(rot, toca)
+    cortado = np.zeros((H, W), bool)
+    if sobras:
+        cortado = sobras_de_fundo(croma, lab[..., 0] - Lf, corpo, lab[..., 0],
+                                  np.degrees(np.arctan2(lab[..., 2], lab[..., 1])) % 360)
+        corpo &= ~cortado
+    for x0, y0, x1, y1 in convexos:
+        ys, xs = np.nonzero(corpo[y0:y1, x0:x1])
+        if len(ys) < 3:
+            continue
+        casco = ConvexHull(np.c_[xs, ys])
+        tela = Image.new('L', (x1 - x0, y1 - y0), 0)
+        ImageDraw.Draw(tela).polygon([tuple(q) for q in casco.points[casco.vertices]], fill=1, outline=1)
+        corpo[y0:y1, x0:x1] |= np.asarray(tela, bool)
     rot, n = ndi.label(corpo)
     if n > 1:                                             # ciscos soltos
         tam = ndi.sum(corpo, rot, range(1, n+1))
@@ -96,7 +165,7 @@ def recorta(rgb, tolC=0.012, tolL=0.05, fecha=2, sigma=0.8, entalhes=(), vaos=0)
     p = MARGEM
     cheio = _moldura(corpo, abertos)
     # mordidas pequenas na borda (um brilho cinza colado ao fundo) são fechadas
-    cheio |= ndi.binary_closing(cheio, structure=_disco(fecha))
+    cheio |= ndi.binary_closing(cheio, structure=_disco(fecha)) & ~np.pad(cortado, p)   # a sobra cortada não volta
     # contorno macio: o desfoque tira o serrilhado e a escala põe o meio da rampa 0,25 px para dentro,
     # porque o pixel misto da borda (personagem + fundo) conta como personagem no critério acima
     g = ndi.gaussian_filter(cheio.astype(float), sigma)[p:-p, p:-p]

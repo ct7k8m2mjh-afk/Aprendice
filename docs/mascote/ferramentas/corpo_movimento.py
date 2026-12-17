@@ -1,18 +1,25 @@
 """Mascote do Aprendice: refaz as imagens de corpo e movimento (imagens/adulto-andando.png, adulto-andar-*.png,
 adulto-bote-*.png, adulto-vista-*.png) a partir dos originais do gerador.
 
-    python3 corpo_movimento.py corpo     corpo padrão (de lado, andando no lápis): recorte pela cor do fundo e um
-                                         retoque (a quarta mancha creme, pequena, que o gerador pôs junto do ombro)
-    python3 corpo_movimento.py andar     folha da caminhada: recorte e um arquivo por tempo do passo
-    python3 corpo_movimento.py bote      folha do bote da língua: recorte e um arquivo por tempo
-    python3 corpo_movimento.py vistas    folha das quatro vistas: recorte, um arquivo por vista e o mesmo retoque
-                                         na vista de lado (um risco creme depois das três manchas)
+    python3 corpo_movimento.py corpo     corpo padrão (de lado, andando no lápis): recorte pela cor do fundo e dois
+                                         retoques (a quarta mancha creme, pequena, que o gerador pôs junto do ombro,
+                                         e um resto de fio branco no centro da espiral da cauda)
+    python3 corpo_movimento.py andar     folha da caminhada: recorte, um arquivo por tempo do passo e o fio branco
+                                         entre as voltas da cauda pintado com a cor da pele
+    python3 corpo_movimento.py bote      folha do bote da língua: recorte, um arquivo por tempo e três retoques (a
+                                         quarta mancha creme de cada quadro, a faixa clara da boca do quadro 2 e
+                                         o fio branco da cauda do quadro 4)
+    python3 corpo_movimento.py vistas    folha das quatro vistas: recorte, um arquivo por vista e dois retoques (um
+                                         risco creme depois das três manchas da vista de lado e o fio branco da
+                                         cauda da vista de trás)
 
 Sem argumento, refaz tudo. Cada função parte sempre do original, então pode ser rodada de novo à vontade.
 
-Nas folhas de movimento (andar e bote), os quatro arquivos saem do mesmo tamanho e com o lápis no mesmo lugar
-(a ponta do grafite e o eixo do lápis são a âncora): trocados um pelo outro no mesmo lugar da tela, o lápis fica
-parado e só o camaleão se mexe. As vistas saem cada uma no seu tamanho, todas na escala da folha.
+Nas folhas de movimento (andar e bote), os quatro arquivos saem do mesmo tamanho e alinhados pelo lápis: a âncora
+é a ponta do grafite e o eixo do lápis (o meio entre a borda de cima e a de baixo). Trocados um pelo outro no
+mesmo lugar da tela, a ponta e a altura do lápis não saem do lugar. O comprimento do lápis é o que o gerador
+desenhou em cada quadro e não é igual em todos: do lado da borracha ele muda de posição (até 15 px na caminhada;
+cerca de 85 px no quarto quadro do bote). As vistas saem cada uma no seu tamanho, todas na escala da folha.
 
 Precisa de: numpy, scipy, pillow.
 """
@@ -21,7 +28,7 @@ import sys
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
-from cores import rgb2oklab, salva
+from cores import rgb2oklab, oklab2rgb, salva
 from recorte_por_cor import recorta
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -37,6 +44,20 @@ ENTALHES_CORPO = [(640, 540, 1300, 680)]
 QUARTA_MANCHA = (946, 370, 1008, 426)
 # vista de lado: o mesmo defeito, um risco creme depois das três manchas (caixa na folha das vistas)
 RISCO_DA_VISTA = (512, 178, 555, 207)
+# bote: os quatro quadros saíram com quatro manchas (pequena, grande, grande, média). Sai a pequena, a primeira
+# (caixas na folha do bote, um quadro cada)
+QUARTA_MANCHA_DO_BOTE = [(232, 188, 265, 219), (1009, 196, 1042, 227), (264, 708, 298, 740), (1105, 720, 1133, 751)]
+# bote, quadro 2: uma faixa clara e sem cor entre o lábio de cima e a língua, que se lê como dentes
+FAIXA_DA_BOCA = (1390, 244, 1426, 258)
+# fio branco do halo do fundo que sobra onde duas voltas da cauda se encostam (caixas em cada folha): na
+# caminhada, a espiral dos quadros 1, 2 e 4 e a beirada da cauda onde ela cruza o lápis no quadro 1; no bote,
+# a espiral do quadro 4 (a caixa começa abaixo do anel de metal, que é cinza de verdade)
+FIOS_DA_CAMINHADA = [(140, 410, 190, 460), (112, 386, 121, 410), (775, 222, 835, 282), (795, 697, 855, 757)]
+FIOS_DO_BOTE = [(955, 884, 1035, 945)]
+# o mesmo fio no centro da espiral do corpo padrão (ali misturado com a pele: resto oliva, menos claro) e da
+# vista de trás (caixa na folha das vistas)
+FIO_DO_CORPO = (113, 630, 130, 642)
+FIO_DA_VISTA_DE_TRAS = (368, 952, 388, 974)
 
 
 def le(nome):
@@ -54,29 +75,140 @@ def apara(arr, folga=FOLGA):
     return arr[y0:ys.max() + folga + 1, x0:xs.max() + folga + 1], (x0, y0)
 
 
-def tira_mancha(rgb, caixa, desloca=46):
-    """A mancha creme dentro da caixa recebe a pele que está `desloca` px acima dela (a mesma faixa do flanco,
-    com as escamas e a luz dela), com a emenda esfumada. Creme = menos cor e matiz mais amarelo que a pele
-    verde em volta. rgb é alterada no lugar. Devolve quantos pixels eram creme."""
-    x0, y0, x1, y1 = caixa
-    L, C, h = lch(rgb[y0:y1, x0:x1])
+def mancha_creme(sub):
+    """A mancha creme de um recorte da imagem: menos cor e matiz mais amarelo que a pele verde em volta.
+    Devolve a máscara da maior mancha (ou None)."""
+    L, C, h = lch(sub)
     creme = ndi.binary_closing((C < 0.115) & (h < 121), iterations=2)
     rot, n = ndi.label(creme)
     if n == 0:
+        return None
+    return rot == 1 + int(np.argmax(ndi.sum(creme, rot, range(1, n + 1))))
+
+
+def tira_mancha(rgb, caixa, desloca=46):
+    """Tira a mancha creme que está dentro da caixa, copiando por cima a pele que está `desloca` px acima dela
+    (a mesma faixa do flanco, com as escamas e a luz dela), com a emenda esfumada. Serve quando há, logo acima,
+    um trecho da mesma faixa do tamanho da mancha. rgb é alterada no lugar. Devolve quantos pixels eram creme."""
+    x0, y0, x1, y1 = caixa
+    sub = rgb[y0:y1, x0:x1]
+    creme = mancha_creme(sub)
+    if creme is None:
         return 0
-    creme = rot == 1 + int(np.argmax(ndi.sum(creme, rot, range(1, n + 1))))
     zona = ndi.binary_dilation(creme, iterations=4)
     peso = np.clip(ndi.gaussian_filter(zona.astype(float), 1.5)*1.5, 0, 1)[..., None]
-    fonte = rgb[y0 - desloca:y1 - desloca, x0:x1]
-    rgb[y0:y1, x0:x1] = rgb[y0:y1, x0:x1]*(1 - peso) + fonte*peso
+    rgb[y0:y1, x0:x1] = sub*(1 - peso) + rgb[y0 - desloca:y1 - desloca, x0:x1]*peso
     return int(creme.sum())
+
+
+def tinge_mancha(rgb, caixa, borda=16):
+    """Tira a mancha creme que está dentro da caixa sem copiar nada por cima. Serve quando a pele vizinha tem
+    dobras ou muda de faixa, e uma cópia deixaria emenda. rgb é alterada no lugar. Devolve quantos pixels
+    eram creme.
+
+    Como: cada pixel da mancha fica com o desenho fino das escamas que já tinha (a diferença entre o pixel e
+    a mediana dos 5 x 5 em volta dele, que guarda o relevo e não guarda a borda da mancha) e ganha, como cor
+    de fundo, a cor da pele em volta da mancha esfumada para dentro dela (se a mancha está na divisa de duas
+    faixas, a divisa continua por baixo). Nada muda a mais de uns 6 px da mancha."""
+    x0, y0, x1, y1 = caixa
+    creme = mancha_creme(rgb[y0:y1, x0:x1])
+    if creme is None:
+        return 0
+    jan = rgb[y0 - borda:y1 + borda, x0 - borda:x1 + borda]
+    creme = np.pad(creme, borda)
+    lab = rgb2oklab(jan)
+    pele = (~ndi.binary_dilation(creme, iterations=6)).astype(float)
+    peso = np.maximum(ndi.gaussian_filter(pele, 6), 1e-6)
+    fundo = np.dstack([ndi.gaussian_filter(lab[..., k]*pele, 6)/peso for k in range(3)])
+    fino = lab - np.dstack([ndi.median_filter(lab[..., k], size=5) for k in range(3)])
+    zona = ndi.binary_dilation(creme, iterations=4)
+    w = np.clip(ndi.gaussian_filter(zona.astype(float), 1.5)*1.5, 0, 1)[..., None]
+    jan[...] = np.clip(oklab2rgb(lab*(1 - w) + (fundo + fino)*w), 0, 1)
+    return int(creme.sum())
+
+
+def tapa_claro(rgb, caixa, Lmin=0.62, Cmax=0.05):
+    """Dentro da caixa, o que é claro e quase sem cor recebe a cor do vizinho mais próximo que não é, alisada
+    para não ficar em blocos. rgb é alterada no lugar. Devolve quantos pixels mudaram."""
+    x0, y0, x1, y1 = caixa
+    sub = rgb[y0:y1, x0:x1]
+    L, C, _ = lch(sub)
+    claro = ndi.binary_dilation((L > Lmin) & (C < Cmax), iterations=1)
+    if claro.any():
+        iy, ix = ndi.distance_transform_edt(claro, return_distances=False, return_indices=True)
+        cheio = ndi.gaussian_filter(sub[iy, ix], (1, 1, 0))
+        peso = np.clip(ndi.gaussian_filter(claro.astype(float), 0.7)*1.6, 0, 1)[..., None]
+        sub[...] = sub*(1 - peso) + cheio*peso
+    return int(claro.sum())
+
+
+def tapa_fio(arr, caixa, Lmin=0.6, Cmax=0.07):
+    """Depois do recorte: dentro da caixa, o que ficou no desenho e é claro e quase sem cor (o fio branco do
+    halo do fundo, onde duas voltas da cauda se encostam e não há vão para abrir) recebe a cor da pele mais
+    próxima. A sombra escura entre as voltas não serve de fonte, para o fio não virar risco preto. Só a cor
+    muda; a transparência fica como o recorte deixou. arr (RGBA) é alterada no lugar. Devolve quantos pixels
+    eram fio."""
+    x0, y0, x1, y1 = caixa
+    sub = arr[y0:y1, x0:x1]
+    L, C, _ = lch(sub[..., :3])
+    dentro = sub[..., 3] > 0
+    fio = dentro & (C < Cmax) & (L > Lmin)
+    if not fio.any():
+        return 0
+    zona = ndi.binary_dilation(fio, iterations=1) & dentro
+    fonte = (sub[..., 3] > 0.5) & ~zona & (L > 0.4)
+    iy, ix = ndi.distance_transform_edt(~fonte, return_distances=False, return_indices=True)
+    peso = np.clip(ndi.gaussian_filter(zona.astype(float), 0.7)*1.6, 0, 1)[..., None]
+    sub[..., :3] = sub[..., :3]*(1 - peso) + sub[..., :3][iy, ix]*peso
+    return int(fio.sum())
+
+
+def pontas_do_lapis(arr):
+    """A caixa da ponta do lápis (o grafite e um pouco da madeira) de cada desenho de uma folha já recortada.
+    A ponta é o pixel mais à direita do desenho na altura do lápis; o grafite é o cinza-escuro sem cor que
+    vem dali para a esquerda."""
+    L, C, h = lch(arr[..., :3])
+    amarelo = (C > 0.12) & (h > 80) & (h < 100) & (L > 0.72)
+    escuro = (C < 0.04) & (L < 0.62)
+    caixas = []
+    for m in pecas(arr):
+        ys, xs = np.nonzero(m)
+        ly = np.nonzero(m & amarelo)[0]
+        if len(ly) < 50:
+            continue
+        eixo = int(round(np.median(ly)))
+        perto = np.abs(ys - eixo) <= 12
+        ponta = int(xs[perto].max())
+        meio = int(round(np.median(ys[perto & (xs >= ponta - 2)])))
+        x = ponta
+        while x > ponta - 120 and (m & escuro)[meio - 2:meio + 3, x - 4:x + 1].any():
+            x -= 1
+        x0 = x - max(6, (ponta - x)//4)
+        col = m[:, x0]
+        ya = yb = meio
+        while ya > 0 and col[ya - 1]:
+            ya -= 1
+        while yb < len(col) - 1 and col[yb + 1]:
+            yb += 1
+        caixas.append((x0, ya - 2, ponta + 4, yb + 3))
+    return caixas
+
+
+def recorta_folha(rgb, **mais):
+    """O recorte das folhas de corpo e movimento: pela cor do fundo, com os vãos fechados, as sobras de fundo
+    e a ponta do lápis inteira. São duas passadas: a primeira acha onde está a ponta do lápis de cada desenho."""
+    pontas = pontas_do_lapis(recorta(rgb, vaos=VAO, sobras=True, **mais))
+    print('   pontas do lápis em', pontas)
+    return recorta(rgb, vaos=VAO, sobras=True, convexos=pontas, **mais)
 
 
 def corpo():
     rgb = le('adulto-corpo-andando.png')
     n = tira_mancha(rgb, QUARTA_MANCHA)
     print('corpo: quarta mancha creme tirada,', n, 'pixels')
-    arr, canto = apara(recorta(rgb, vaos=VAO, entalhes=ENTALHES_CORPO))
+    arr = recorta_folha(rgb, entalhes=ENTALHES_CORPO)
+    print('   resto do fio branco no centro da espiral da cauda tapado,', tapa_fio(arr, FIO_DO_CORPO, Lmin=0.5, Cmax=0.09), 'pixels')
+    arr, canto = apara(arr)
     salva(arr, os.path.join(IMG, 'adulto-andando.png'))
     print('corpo', arr.shape, 'canto no original', canto)
 
@@ -98,17 +230,35 @@ def pecas(arr):
     return [(dono == i) & (arr[..., 3] > 0) for _, _, i in ordem]
 
 
-def folha_de_movimento(original, prefixo):
-    arr = recorta(le(original), vaos=VAO)
+def eixo_do_lapis(lapis):
+    """A linha do meio do lápis de um desenho. lapis = os pixels do desenho com cor de lápis (amarelo e laranja).
+    O lápis é uma barra deitada e comprida: as linhas dele são as que têm mais desses pixels. As bordas de cima
+    e de baixo ficam onde a contagem cruza a metade do máximo (com fração de pixel); o eixo é o meio das duas.
+    A pele amarelada da cauda tem cor parecida, mas ocupa poucas colunas e não chega à metade."""
+    perfil = lapis.sum(1).astype(float)
+    meio = 0.5*perfil.max()
+    lin = np.flatnonzero(perfil > meio)
+    a, b = lin.min(), lin.max()
+    topo = a - 1 + (meio - perfil[a - 1])/(perfil[a] - perfil[a - 1])
+    base = b + 1 - (meio - perfil[b + 1])/(perfil[b] - perfil[b + 1])
+    return (topo + base)/2
+
+
+def folha_de_movimento(original, prefixo, retoque=None, fios=()):
+    rgb = le(original)
+    if retoque:
+        retoque(rgb)
+    arr = recorta_folha(rgb)
+    if fios:
+        print('   fio branco entre as voltas da cauda tapado,', [tapa_fio(arr, caixa) for caixa in fios], 'pixels')
     L, C, h = lch(arr[..., :3])
-    amarelo = (C > 0.12) & (h > 80) & (h < 100) & (L > 0.72)
+    cor_de_lapis = (C > 0.10) & (h > 55) & (h < 97)
     quadros = []
     for m in pecas(arr):
         ys, xs = np.nonzero(m)
-        # âncora: o eixo do lápis (altura mediana do amarelo) e a ponta do grafite (o pixel mais à direita
-        # do desenho na altura do lápis)
-        ly = np.nonzero(m & amarelo)[0]
-        eixo = int(round(np.median(ly)))
+        # âncora: o eixo do lápis (o meio entre a borda de cima e a de baixo da madeira pintada) e a ponta do
+        # grafite (o pixel mais à direita do desenho na altura do lápis)
+        eixo = int(round(eixo_do_lapis(m & cor_de_lapis)))
         ponta = int(xs[np.abs(ys - eixo) <= 10].max())
         quadros.append((m, eixo, ponta, xs.min() - ponta, xs.max() - ponta, ys.min() - eixo, ys.max() - eixo))
     esq = min(q[3] for q in quadros) - FOLGA
@@ -128,17 +278,22 @@ def folha_de_movimento(original, prefixo):
 
 
 def andar():
-    folha_de_movimento('adulto-folha-andar.png', 'adulto-andar')
+    folha_de_movimento('adulto-folha-andar.png', 'adulto-andar', fios=FIOS_DA_CAMINHADA)
 
 
 def bote():
-    folha_de_movimento('adulto-folha-bote.png', 'adulto-bote')
+    def retoque(rgb):
+        n = [tinge_mancha(rgb, caixa) for caixa in QUARTA_MANCHA_DO_BOTE]
+        print('bote: quarta mancha creme tirada dos quatro quadros,', n, 'pixels')
+        print('bote: faixa clara entre o lábio e a língua do quadro 2,', tapa_claro(rgb, FAIXA_DA_BOCA), 'pixels')
+    folha_de_movimento('adulto-folha-bote.png', 'adulto-bote', retoque, fios=FIOS_DO_BOTE)
 
 
 def vistas():
     rgb = le('adulto-folha-vistas.png')
-    print('vistas: risco creme da vista de lado tirado,', tira_mancha(rgb, RISCO_DA_VISTA, desloca=24), 'pixels')
-    arr = recorta(rgb, vaos=VAO)
+    print('vistas: risco creme da vista de lado tirado,', tinge_mancha(rgb, RISCO_DA_VISTA), 'pixels')
+    arr = recorta_folha(rgb)
+    print('   fio branco no centro da espiral da vista de trás tapado,', tapa_fio(arr, FIO_DA_VISTA_DE_TRAS), 'pixels')
     for i, m in enumerate(pecas(arr), 1):
         peca = arr.copy()
         peca[..., 3] *= m
