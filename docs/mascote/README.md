@@ -6,7 +6,7 @@
 
 **Rosto novo aprovado como caminho (17/12/2026).** O dono pediu um rosto mais adulto, inteligente e extrovertido; viu o retrato da prancha 5 e decidiu: "Vamos continuar com esse. Eu amei os detalhes, a textura." O passo seguinte, pedido por ele, foi o corpo e como ele se movimenta: está na prancha 6 (ver "Corpo e movimento"). As pranchas 1 a 4 ainda mostram a versão anterior, o filhote.
 
-Comece pelas animações, em `animacao/`: `previa-parado.mp4` e `previa-andar.mp4`. As seis pranchas, em `pranchas/`, contam o caminho até elas (todas anteriores à decisão de tirar o lápis):
+Comece pelas animações, em `animacao/`: `previa-parado.mp4`, `previa-andar.mp4` e `previa-atravessando.mp4`. As seis pranchas, em `pranchas/`, contam o caminho até elas (todas anteriores à decisão de tirar o lápis):
 
 1. `prancha-1-personagem.png` — quem ele é, parte por parte
 2. `prancha-2-rosto-e-olhar.png` — retrato e seis expressões
@@ -114,47 +114,58 @@ Recomendação daquele momento: começar pelo caminho 1, para o que ele faz o te
 
 ## No chão e animado (17/12/2026)
 
-**O que o dono pediu.** Vendo a prancha 6: "Trabalhe nele sem se apoiar no lápis. Anime ele como se estivesse no chão." São duas decisões: o lápis sai (ele fica no chão, sem galho e sem objeto nenhum) e a animação está mandada.
+**O que o dono pediu.** Vendo a prancha 6: "Trabalhe nele sem se apoiar no lápis. Anime ele como se estivesse no chão." São duas decisões: o lápis sai (ele fica no chão, sem galho e sem objeto nenhum) e a animação foi pedida.
 
 **O que foi feito.**
 
 | Arquivo | O que é |
 |---|---|
-| `imagens/adulto-chao.png` | O corpo padrão, sem o lápis: três patas apoiadas no chão, uma da frente erguida no meio do passo, a cauda no ar com a ponta enrolada. Fundo transparente, com a sombra de contato sob o corpo. |
-| `animacao/parado.webm` e `parado.webp` | Laço parado, 5 s (120 quadros). O tronco sobe e desce devagar, a cabeça acompanha, o olho de perto gira sozinho para trás e volta, a ponta da cauda aperta e afrouxa e a mão erguida se mexe de leve. As três patas apoiadas não saem do lugar. |
+| `imagens/adulto-chao.png` | O corpo padrão, sem o lápis (2034 × 1106 px): duas patas inteiras no chão, a de trás do lado de lá apoiada só na ponta das garras, uma da frente erguida no meio do passo, a cauda no ar com a ponta enrolada. Fundo transparente, com a sombra de contato sob o corpo. |
+| `animacao/parado.webm` e `parado.webp` | Laço parado, 5 s (120 quadros). Ele fica no lugar, quase imóvel: o tronco oscila menos de 1 px. O olho de perto vira para trás e volta (entre os quadros 19 e 48) e ele pisca três vezes: o olho de perto sozinho nos quadros 34–35 e 46–47, os dois juntos nos quadros 67 a 70. No último segundo a cabeça vai um pouco para a frente e volta, e a ponta da cauda aperta e afrouxa. As patas não saem do lugar. |
 | `animacao/andar.webm` e `andar.webp` | Laço andando, 3,17 s (76 quadros): um passo inteiro, com as quatro patas, sem sair do lugar. O corpo balança para a frente e para trás, a cauda equilibra e ele pisca uma vez (a pálpebra fecha em fenda, como no animal). |
+| `animacao/parado.png` | O primeiro quadro do laço parado, no mesmo quadro dos dois laços (1120 × 592 px, chão na mesma linha). É a imagem para quem pede menos movimento. |
 | `animacao/previa-parado.mp4` e `previa-andar.mp4` | Os mesmos laços sobre o papel do site, repetidos (2 e 4 voltas), só para assistir. Não têm transparência. |
+| `animacao/previa-atravessando.mp4` | Ele atravessando o chão: o laço andando deslocado a cada quadro, quatro passos, em 1920 × 540 px. Mostra como fica quando o site o faz andar, com as patas apoiadas paradas no chão. |
 | `animacao/medidas.json` | Tamanho do quadro, linha do chão, duração de cada laço e o avanço do passo. |
 
-Fundo transparente nos dois formatos: WebM (1120 × 526 px) e WebP animado (800 × 376 px). O rosto, a pele, as faixas, as três manchas e os pés em pinça são os do corpo padrão; nada foi acrescentado ao corpo.
+Fundo transparente nos dois formatos: WebM (1120 × 592 px) e WebP animado (800 × 422 px). O rosto, a pele, as faixas, as três manchas e os pés em pinça são os do corpo padrão; nada foi acrescentado ao corpo.
 
 **Como usar no site** (quando o dono decidir onde ele entra; nada disto está no site).
 
-- Os dois laços têm o mesmo quadro e o chão na mesma linha (`linha_dos_pes`, em `medidas.json`: 445 px a partir do topo, no quadro de 1120 px de largura). Trocar um pelo outro no mesmo lugar não desloca o personagem.
-- **Para ele atravessar a tela:** o laço `andar` anda sem sair do lugar; o site desloca o elemento para a direita `avanco_por_quadro_px` a cada quadro (4,33 px no quadro de 1120 px; 329 px por passo). Nessa velocidade as patas apoiadas ficam paradas no chão; mais rápido ou mais devagar, elas patinam. Ele anda para a direita; para a esquerda, é só espelhar.
+- Os dois laços e `parado.png` têm o mesmo quadro e o chão na mesma linha (`linha_dos_pes`, em `medidas.json`: 530 px a partir do topo, no quadro de 1120 px). Trocar um pelo outro no mesmo lugar não desloca o personagem.
+- **Para ele atravessar a tela:** o laço `andar` anda sem sair do lugar; o site desloca o elemento para a direita `avanco_por_quadro_px` a cada quadro (5,08 px no quadro de 1120 px, ou 386 px por passo; no WebP de 800 px, 3,63 px). Nessa velocidade as patas apoiadas ficam paradas no chão, como em `previa-atravessando.mp4`; mais rápido ou mais devagar, elas patinam. Ele anda para a direita; para a esquerda, é só espelhar.
 - **Formato:** o WebM é mais nítido e mais leve. A transparência do WebM precisa ser testada no Safari (iPhone, iPad e Mac) antes de ir ao site; o WebP animado é a alternativa que não depende disso.
-- **"Reduzir movimento":** mostrar a imagem parada, `imagens/adulto-chao.png`.
+- **Tamanho:** 1120 px e 800 px são tamanhos de trabalho. Quando o lugar dele no site estiver decidido, os laços devem ser gravados na largura em que vão aparecer (duas constantes no começo de `anima_chao.py`), para pesar menos.
+- **"Reduzir movimento":** mostrar `animacao/parado.png`, que tem o mesmo quadro dos laços. `imagens/adulto-chao.png` é a mesma pose em tamanho maior, com outro enquadramento.
 - **Sombra:** é preta e transparente, feita para fundo claro. Em fundo escuro ela quase não aparece.
 
 **Como foi feito.**
 
 1. **Imagem no chão.** Gerada por IA a partir do corpo padrão, com o pedido de tirar o lápis, apoiar as patas no chão e não mudar mais nada, sobre fundo azul liso (o azul é a cor mais longe do verde dele, o que facilita o recorte).
-2. **Dois vídeos de 5 s.** Gerados por IA a partir dessa imagem, que entra como primeiro e como último quadro, com câmera fixa e o mesmo fundo azul. Primeiro um rascunho pequeno de cada um; conferidos os rascunhos, os dois foram finalizados em 1920 × 1080. Os textos exatos estão em `prompts.md`.
-3. **Recorte, sombra e laço** (`ferramentas/anima_chao.py`, sem nenhum ajuste à mão). O programa estima o azul do fundo de cada vídeo, recorta o personagem quadro a quadro pela cor, dá à borda a cor da pele vizinha (para não sobrar fio azul) e transforma o que o chão escurece em uma sombra transparente. No laço parado, o vídeo já abre e fecha quase no mesmo quadro; a diferença que sobra é diluída nos últimos 10 quadros. No laço andando, o programa acha os dois quadros mais parecidos com um passo inteiro entre eles (os quadros 41 e 117 do vídeo), tira os 63 px que o corpo avançou nesse trecho e, nos últimos 8 quadros, leva o desenho aos poucos à pose do passo anterior, seguindo o movimento de cada ponto. Onde as duas poses não casam (uma pata que, nos dois primeiros desses quadros, ainda está descendo), a emenda espera o quadro em que elas casam.
+2. **Dois vídeos de 5 s** (121 quadros cada). Gerados por IA a partir dessa imagem, que entra como primeiro e como último quadro, com câmera fixa e o mesmo fundo azul. Primeiro um rascunho pequeno de cada um; conferidos os rascunhos, os dois foram finalizados em 1920 × 1080. Os textos exatos estão em `prompts.md`.
+3. **Recorte, sombra e laço** (`ferramentas/anima_chao.py`, sem nenhum ajuste à mão).
+   - **Recorte.** O programa estima o azul do fundo de cada vídeo e recorta o personagem quadro a quadro pela cor; a borda recebe a cor da pele vizinha, para não sobrar fio azul. Dois casos são tratados à parte: a pupila, que reflete o azul (sem isso viraria furo), e o borrão de movimento da mão, que mistura o verde da pele com o azul do fundo (vira transparência parcial com a cor da pele, e não uma mancha cinza).
+   - **Sombra.** O que o chão escurece vira uma sombra preta e transparente, que continua por baixo da beirada dos pés. O véu muito fraco, longe do corpo, some aos poucos.
+   - **Laço parado.** São os quadros 1 a 120 do vídeo. O quadro 121 quase repete o primeiro, mas com o desenho um pouco fora do lugar (0,65 px na mediana e até 2,4 px, medidos no quadro de 1120 px). Nos últimos 10 quadros cada ponto é levado, aos poucos, ao lugar que tem no primeiro quadro; só depois a diferença de cor que sobra é diluída.
+   - **Laço andando.** O programa acha os dois quadros do vídeo mais parecidos com um passo inteiro entre eles (o 39 e o 115); o laço são os quadros 39 a 114. O chão é a âncora. Nesse passo, no vídeo, o corpo avança 58 px e os pés apoiados recuam 450 px, mas não por igual: de 4,6 a 6,4 px por quadro, porque o vídeo desacelera no fim. O programa mede esse recuo quadro a quadro e desloca cada quadro para os lados, de modo que o chão recue sempre o mesmo tanto (6,69 px do vídeo, que são 5,08 px no laço). Na vertical nada é mexido. Nos últimos 8 quadros o desenho é levado, aos poucos, à pose do passo anterior, seguindo o movimento de cada ponto. Onde as duas poses não casam, a emenda espera o quadro em que elas casam: a pata que pousa fica fora nos quatro primeiros desses quadros, e a mão erguida, nos sete primeiros.
 
-**Gasto.** O dono mandou animar sem falar de gasto. Quem fez o trabalho declarou um teto de **300 créditos** do Higgsfield (conta do dono) para este lote e usou **191,5**: 1,5 na imagem no chão, 15 em cada rascunho de vídeo e 80 em cada vídeo final. O saldo da conta foi de 2.593 para 2.401,5 créditos. Nenhuma geração foi repetida.
+**Gasto.** O dono mandou animar sem falar de gasto. Quem fez o trabalho declarou um teto de **300 créditos** do Higgsfield (conta do dono) para este lote e usou **191,5**: 1,5 na imagem no chão, 15 em cada rascunho de vídeo e 80 em cada vídeo final. O saldo da conta foi de 2.593 para 2.401,5 créditos. Nenhuma geração foi repetida: todas as correções depois da revisão foram feitas por programa, sobre os mesmos vídeos.
 
-**O que foi conferido.** Os rascunhos e os vídeos finais, em folhas de quadros: o personagem é o mesmo do primeiro ao último quadro, com as quatro patas, as três manchas e o rosto do padrão. O recorte, ampliado, sobre papel claro, fundo escuro e rosa. Os dois laços, quadro a quadro, com atenção à emenda: na caminhada, a diferença entre o último quadro e o primeiro (3,1) fica igual à de dois quadros vizinhos quaisquer (3,2 na mediana); no parado, 0,5 contra 0,4. O programa foi rodado mais de uma vez, do começo ao fim: a imagem, os dois WebP, as prévias e as medidas saem iguais, byte a byte, e os WebM, com os mesmos quadros.
+**O que foi conferido por quem fez.** Os rascunhos e os vídeos finais, em folhas de quadros: o personagem é o mesmo do primeiro ao último quadro, com as quatro patas, as três manchas e o rosto do padrão. O recorte, ampliado, sobre papel claro, fundo escuro e rosa, com atenção à pupila, à pinça em movimento e ao contato dos pés com a sombra. Os dois laços, quadro a quadro, com atenção à emenda. No parado, a diferença do último quadro para o primeiro (0,6) é menor que a de dois quadros vizinhos do último segundo (de 1,1 a 2,2). Na caminhada, ela (3,6) fica igual à dos vizinhos (de 2,9 a 3,9). A caminhada foi vista também num gráfico de pisadas (o chão de cada quadro lado a lado): as patas apoiadas ficam paradas. O programa foi rodado duas vezes do começo ao fim, uma delas numa cópia: todos os arquivos saem iguais, byte a byte.
+
+**Revisão independente.** Uma nona revisão (outro agente, que não fez o trabalho) conferiu a primeira versão da animação quadro a quadro, ampliada, nos três fundos, e não a deu como limpa. Deu como certos os formatos e as durações, a fidelidade do personagem, as bordas do recorte e as contas do gasto. Apontou defeitos, corrigidos por programa, sem gerar nada de novo: no fim do laço parado, as contas do capacete e a cauda apareciam duplicadas (a diferença do fecho era somada sem alinhar o desenho antes); na emenda da caminhada, uma casca fantasma e uma lasca na mão erguida, e os pés apoiados escorregando cerca de 6 px (o laço tirava do corpo um avanço constante, e o vídeo não anda em velocidade constante); uma bolha cinza-azulada dentro da pinça em dois quadros de movimento rápido; furos de 1 a 6 pixels na pupila; o chão descendo cerca de 2 px ao longo do passo; o contato dos pés com a sombra granulado; e um véu fraco e em faixas na sombra, longe do corpo. Apontou também o que já vem do gerador, declarado em "Limites" (a pata de trás na ponta das garras, o movimento do laço parado concentrado no último segundo, a pálpebra lisa, o corpo um pouco mais baixo nos vídeos que na imagem), e 16 frases ou números deste arquivo, do programa e de `prompts.md` que não batiam com os arquivos, todos corrigidos.
 
 **Limites.**
 
-- **Quem desenha cada quadro é o gerador.** O personagem se mantém, mas detalhes finos (o desenho exato das escamas, as contas da crista) mudam um pouco de um quadro para o outro. Em tamanho de site isso não se vê; ampliado, a textura "respira".
-- **Parado, ele fica com uma pata no ar.** É a pose do corpo padrão. Uma pose de descanso, com as quatro patas no chão, pede um vídeo novo.
-- **Ele não pisca no laço parado.** O texto pedia um olho de cada vez; o gerador fez só o olho girar. Na caminhada ele pisca uma vez.
+- **Quem desenha cada quadro é o gerador.** O personagem se mantém, mas detalhes finos (o desenho exato das escamas, as contas da crista) mudam um pouco de um quadro para o outro. Em tamanho de site isso não se vê; ampliado, a textura "respira". Nos vídeos o corpo é cerca de 2% mais baixo que na imagem no chão.
+- **A pata de trás do lado de lá apoia só na ponta das garras**, com a pinça fechada, em vez de pousar aberta no chão. Vem da imagem do gerador: aparece na imagem, em todo o laço parado e nos primeiros quadros da caminhada. Corrigir pede gerar de novo a imagem e os dois vídeos.
+- **Parado, ele fica com uma pata no ar** e quase não respira. É a pose do corpo padrão, e o tronco oscila menos de 1 px. O movimento da cabeça e da cauda fica concentrado no último segundo do laço. Uma pose de descanso, com as quatro patas no chão e a respiração visível, pede um vídeo novo.
+- **A pálpebra fechada é lisa.** Na piscada o gerador desenha a pálpebra sem o desenho de raios que ela tem aberta.
 - **Não há passagem entre parado e andando.** São dois laços independentes: trocar de um para o outro dá um pequeno salto de pose. Uma passagem desenhada pede outro vídeo.
 - **Só anda de lado, e só verde.** Outros ângulos e outros gestos (o bote da língua, virar a cabeça, dormir) pedem vídeos novos. A troca de cor por matéria ainda não foi levada à animação.
-- **O WebP é menor e pesado.** 800 px de largura, 4,8 MB no parado e 2,8 MB no andar; o WebM tem 1,5 MB e 2,2 MB em 1120 px.
-- **Na emenda da caminhada**, uma pata fica fora da mistura nos dois primeiros dos oito quadros, porque num passo ela já pousou e no outro ainda desce. Ali fica o quadro do próprio passo.
+- **O WebP é menor e pesado.** 800 px de largura, 6,3 MB no parado e 3,8 MB no andar; o WebM tem 2,1 MB e 2,9 MB em 1120 px.
+- **Na emenda da caminhada** (os oito últimos quadros), a mão erguida abre a pinça depressa, em dois quadros (do penúltimo para o último e do último para o primeiro do laço), porque num passo ela chega aberta e no outro fechada; e o desenho fica um pouco menos nítido, por ser a mistura de dois quadros.
+- **O corpo não anda em velocidade constante.** No fim de cada passo ele freia alguns pixels, como no vídeo; é o que mantém os pés parados no chão.
 - **A sombra** vem do vídeo. Na beirada dela, longe do corpo, a transparência oscila de leve de um quadro para o outro.
 
 ## O que é final e o que é estudo (versão filhote, pranchas 1 a 4)
@@ -279,7 +290,7 @@ Ainda sem nome; a escolha é do dono. Sugestões: **Tino** ("ter tino" é ter ac
 
 | Pasta | Conteúdo |
 |---|---|
-| `animacao/` | Os dois laços no chão, com fundo transparente (`parado` e `andar`, em `.webm` e `.webp`), as prévias sobre papel (`previa-*.mp4`) e `medidas.json`. Ver "No chão e animado". |
+| `animacao/` | Os dois laços no chão, com fundo transparente (`parado` e `andar`, em `.webm` e `.webp`), `parado.png` (o primeiro quadro do laço parado), as três prévias sobre papel (`previa-*.mp4`) e `medidas.json`. Ver "No chão e animado". |
 | `pranchas/` | As seis pranchas de apresentação (PNG, 2000 px de largura). Todas anteriores à decisão de tirar o lápis. |
 | `imagens/` | As imagens com fundo transparente. Versão filhote: `heroi.png`, `retrato.png`, `vista-1..3.png`, `exp-1..6.png`, `pose-1..6.png` e as variações do herói (`heroi-*.webp`). Nova cara: `adulto-retrato.png`, `adulto-corpo.png`, `adulto-exp-1..4.png`. Corpo e movimento: `adulto-andando.png` (corpo padrão), `adulto-vista-1..4.png`, `adulto-andar-1..4.png`, `adulto-bote-1..4.png`. No chão: `adulto-chao.png` (o corpo padrão sem o lápis, com a sombra). |
 | `originais/` | As imagens como saíram do gerador (fundo cinza, sem tratamento). Guardar: são a fonte. Uma exceção: `adulto-corpo-recortado.png` é o corpo inteiro da nova cara já recortado e limpo, a base de onde `nova_cara.py` parte. As quatro de corpo e movimento: `adulto-corpo-andando.png`, `adulto-folha-vistas.png`, `adulto-folha-andar.png`, `adulto-folha-bote.png`. As três do chão, estas com fundo azul: `adulto-chao.png` (imagem) e os vídeos `chao-parado.mp4` e `chao-andar.mp4`. |
@@ -287,7 +298,7 @@ Ainda sem nome; a escolha é do dono. Sugestões: **Tino** ("ter tino" é ter ac
 | `ferramentas/` | `cores.py` (troca de cor, humor, camuflagem e limpeza de recorte), `recorte_por_cor.py` (recorte pela cor do fundo: os bustos da nova cara e as imagens de corpo e movimento), `retoque_olho.py` (tira o branco do olho que o gerador desenha, fechando a pálpebra em volta da íris), `nova_cara.py` (refaz as imagens da nova cara a partir dos originais), `corpo_movimento.py` (refaz as imagens de corpo e movimento: recorte, um arquivo por vista ou por tempo do movimento, quadros de cada folha alinhados pela ponta e pela altura do lápis), `anima_chao.py` (refaz a imagem no chão e os dois laços a partir dos originais: recorte do fundo azul, sombra, laço e gravação), `pranchas.html` + `render.js` (montam as pranchas), `fontes/`. |
 | `prompts.md` | O texto exato que gerou cada imagem final, da versão filhote, da nova cara e do corpo e movimento, e os da imagem no chão e dos dois vídeos. |
 
-Para refazer as variações do herói: `python3 cores.py` dentro de `ferramentas/` (precisa de `numpy`, `scipy` e `pillow`). Para refazer as imagens da nova cara (retrato, expressões e corpo inteiro): `python3 nova_cara.py` (precisa também de `scikit-image`); cada uma parte sempre do original, então pode ser rodada de novo à vontade. Para refazer as imagens de corpo e movimento: `python3 corpo_movimento.py`. Para refazer a imagem no chão e os dois laços: `python3 anima_chao.py` (precisa de `scikit-image` e do `ffmpeg`; leva cerca de 7 minutos). Para refazer as pranchas: `node render.js` na mesma pasta (precisa do Playwright).
+Para refazer as variações do herói: `python3 cores.py` dentro de `ferramentas/` (precisa de `numpy`, `scipy` e `pillow`). Para refazer as imagens da nova cara (retrato, expressões e corpo inteiro): `python3 nova_cara.py` (precisa também de `scikit-image`); cada uma parte sempre do original, então pode ser rodada de novo à vontade. Para refazer as imagens de corpo e movimento: `python3 corpo_movimento.py`. Para refazer a imagem no chão e os dois laços: `python3 anima_chao.py` (precisa de `scikit-image` e do `ffmpeg`; leva cerca de 12 minutos). Para refazer as pranchas: `node render.js` na mesma pasta (precisa do Playwright).
 
 ## Como foi feito
 

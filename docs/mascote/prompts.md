@@ -318,9 +318,9 @@ Edit this image. Remove the yellow pencil completely. The chameleon now stands o
 
 ## Vídeo: andando
 
-Vídeo: `originais/chao-andar.mp4` (1920 × 1080, 24 quadros por segundo, 5 s) · rascunho `cb083c5b-ba34-4565-96d1-2c062d2ad721` · final `6fae3294-4f8e-4f3a-9e6f-516568a51e57`
+Vídeo: `originais/chao-andar.mp4` (1920 × 1080, 24 quadros por segundo, 121 quadros, 5,04 s) · rascunho `cb083c5b-ba34-4565-96d1-2c062d2ad721` · final `6fae3294-4f8e-4f3a-9e6f-516568a51e57`
 
-Parâmetros: modo `omni_reference`, 5 s, 16:9, sem áudio; a imagem no chão como primeiro e como último quadro (para o vídeo fechar em laço). Primeiro um rascunho em 480p; conferido o rascunho, o mesmo trabalho foi finalizado em 1080p (`draft_job_id`, `resolution: 1080p`, `bitrate_mode: high`), com o mesmo texto e os mesmos parâmetros: o final repete o movimento do rascunho.
+Parâmetros: modo `omni_reference`, 5 s, 16:9, sem áudio; a imagem no chão como primeiro e como último quadro (para o vídeo fechar em laço; o gerador redesenha os dois, que ficam quase iguais à imagem e um ao outro, não idênticos). Primeiro um rascunho em 480p; conferido o rascunho, o mesmo trabalho foi finalizado em 1080p (`draft_job_id`, `resolution: 1080p`, `bitrate_mode: high`), com o mesmo texto e os mesmos parâmetros: o final repete o movimento do rascunho.
 
 ```text
 Fixed locked-off camera, side view, no camera movement, no zoom. The green 3D animated chameleon walks slowly forward in place, as if on a treadmill: it stays in the centre of the frame at the same size while its legs step. Slow, deliberate chameleon gait: it lifts one front foot and the opposite hind foot, reaches forward, plants them flat on the floor, then the other pair; with every step the body rocks gently forward and back like a leaf in the wind. The tail stays lifted in the air with its curled tip and sways slightly for balance. Its turret eyes swivel independently: one looks ahead, the other glances at the viewer. The mouth keeps the same friendly open smile. The plain blue studio backdrop and floor stay exactly the same, perfectly still; the soft contact shadows follow the feet. Smooth, natural, seamless loop: the final pose is identical to the first frame.
@@ -328,7 +328,7 @@ Fixed locked-off camera, side view, no camera movement, no zoom. The green 3D an
 
 ## Vídeo: parado
 
-Vídeo: `originais/chao-parado.mp4` (1920 × 1080, 24 quadros por segundo, 5 s) · rascunho `749797b2-cf88-4213-8921-658e59e1b2b2` · final `76cd7bd2-c2d3-4423-9eda-1d636a09c1ce`
+Vídeo: `originais/chao-parado.mp4` (1920 × 1080, 24 quadros por segundo, 121 quadros, 5,04 s) · rascunho `749797b2-cf88-4213-8921-658e59e1b2b2` · final `76cd7bd2-c2d3-4423-9eda-1d636a09c1ce`
 
 Mesmos parâmetros do vídeo andando.
 

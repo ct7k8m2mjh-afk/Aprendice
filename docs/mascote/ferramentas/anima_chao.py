@@ -12,17 +12,26 @@ O que o programa faz, sem nenhum ajuste à mão:
      da conta e o ajuste se repete.
   2. Recorte. Mede-se em cada ponto quanto de azul sobra sobre o vermelho e o verde, dividido pelo azul: no fundo
      isso fica entre 0,40 e 0,60, com sombra ou sem; no personagem é zero ou negativo. A transparência da borda
-     sai dessa medida, e a cor da borda vem da pele vizinha de dentro (sem fio azul).
-  3. Sombra. O que o chão escurece em relação ao modelo vira uma sombra preta, transparente, só junto aos pés.
-  4. Laço. Parado: o vídeo abre e fecha no mesmo quadro; a pequena diferença que sobra é diluída nos últimos
-     quadros. Andando: o programa acha os dois quadros mais parecidos com um passo inteiro entre eles, tira o
-     deslocamento que o corpo ganhou no caminho (ele anda sem sair do lugar) e, nos últimos quadros, leva o
-     desenho aos poucos à pose do passo anterior, seguindo o movimento de cada ponto (fluxo óptico). Onde as
-     duas poses não casam (uma pata que ainda desce), a emenda espera o quadro em que elas casam.
-  5. Saída. Os dois laços no mesmo quadro (mesmo tamanho, mesmo chão), em WebM (1120 px de largura) e em
-     WebP (800 px) com transparência, uma prévia em MP4 sobre o papel do site e medidas.json.
+     sai dessa medida, e a cor da borda vem da pele vizinha de dentro (sem fio azul). Dois casos à parte: furo
+     pequeno e escuro fechado dentro do corpo (a pupila reflete o azul) é corpo; e faixa larga de borrão de
+     movimento é mistura de pele com fundo, com a transparência tirada de quanto a cor andou do fundo até a pele.
+  3. Sombra. O que o chão escurece em relação ao modelo vira uma sombra preta, transparente, sob o corpo, junto
+     ao chão; ela continua por baixo da beirada dos pés e o véu muito fraco some aos poucos.
+  4. Laço parado. O vídeo abre e fecha quase no mesmo quadro. Nos últimos quadros cada ponto é levado, aos
+     poucos, ao lugar que tem no primeiro quadro (fluxo óptico), e só depois a diferença de cor que sobra é
+     diluída. Somar a diferença sem alinhar antes duplica o desenho.
+  5. Laço andando. O programa acha os dois quadros mais parecidos com um passo inteiro entre eles. O chão é a
+     âncora: mede, quadro a quadro, quanto os pés encostados andam para trás no vídeo e desloca cada quadro para
+     que eles andem sempre a mesma distância (o corpo não tem velocidade constante no vídeo; se a âncora fosse o
+     corpo, os pés patinariam). Na vertical nada se mexe: o chão do vídeo é fixo. Nos últimos quadros o desenho
+     é levado, aos poucos, à pose do passo anterior, seguindo o movimento de cada ponto. Onde as duas poses não
+     casam (uma pata que ainda desce, a pinça que abre diferente), a emenda espera o quadro em que elas casam.
+  6. Saída. Os dois laços no mesmo quadro (mesmo tamanho, mesmo chão), em WebM (1120 px de largura) e em
+     WebP (800 px) com transparência; parado.png, o primeiro quadro do laço parado, para quem pede menos
+     movimento; uma prévia de cada laço em MP4 sobre o papel do site, uma prévia dele atravessando o chão (o
+     laço andando, deslocado a cada quadro) e medidas.json.
 
-Precisa de: numpy, scipy, scikit-image, pillow e do ffmpeg instalado. Leva cerca de 7 minutos.
+Precisa de: numpy, scipy, scikit-image, pillow e do ffmpeg instalado. Leva cerca de 12 minutos.
 """
 import json
 import os
@@ -46,7 +55,9 @@ FPS = 24
 LARGURA = 1120                   # largura dos laços em WebM, em pixels (o vídeo do gerador tem 1920)
 LARGURA_WEBP = 800               # o WebP pesa muito mais por quadro; fica menor
 FUNDE_ANDAR = 8                  # quadros finais do passo levados, aos poucos, à pose do passo anterior
-FUNDE_PARADO = 10                # quadros finais do laço parado em que a diferença do fecho é diluída
+FUNDE_PARADO = 10                # quadros finais do laço parado levados, aos poucos, ao primeiro quadro
+DETALHE_PARADO = 3               # desses, os últimos em que entra também o desenho fino do primeiro quadro
+CRUZ = ndi.generate_binary_structure(2, 1)
 
 
 # ---------------------------------------------------------------- leitura
@@ -117,6 +128,79 @@ def modelo_do_fundo(q, passo=4, graus=5, voltas=5, avisa=None):
 
 # ---------------------------------------------------------------- recorte
 
+def furos_do_corpo(alfa, escuro, e):
+    """Furos pequenos e escuros fechados dentro do corpo: a pupila reflete o azul e a medida a toma por fundo.
+    Fundo de verdade visto por um vão é azul claro, não escuro."""
+    cheio = alfa >= 0.98
+    furos = ndi.binary_fill_holes(cheio) & ~cheio
+    marca, n = ndi.label(furos)
+    if not n:
+        return furos
+    ids = np.arange(1, n + 1)
+    pequeno = ndi.sum(furos, marca, ids) <= 60 * e * e
+    sem_luz = ndi.mean(escuro, marca, ids) < 0.5
+    return np.isin(marca, ids[pequeno & sem_luz])
+
+
+def borrao(a, alfa, medida, escuro, atras, e, baixo, alto):
+    """Borrão de movimento: faixa larga de pontos que não são pele certa nem fundo puro.
+
+    Ali o ponto é mistura de pele com fundo, e a medida de azul não vê a mistura (pele amarelada + azul dá
+    cinza). A transparência sai de quanto a cor do ponto andou na linha que vai do fundo (`atras`) até a pele
+    vizinha; só vale onde a cor fica mesmo perto dessa linha, numa mancha inteira. Devolve o alfa corrigido,
+    a cor da pele para esses pontos e onde eles estão."""
+    alt, larg = alfa.shape
+    certo = (alfa >= 0.999) & (medida < -0.35)
+    duvida = (alfa > 0) & ~certo
+    marca, n = ndi.label(duvida | (alfa <= 0))
+    aberta = np.zeros(n + 1, bool)
+    aberta[np.unique(marca[alfa <= 0])] = True                   # encosta no fundo...
+    azulado = duvida & (medida > 0.10) & (escuro > 0.3)          # ...ou tem azul à vista (o da pupila é escuro)
+    aberta[np.flatnonzero(np.bincount(marca[azulado], minlength=n + 1) >= 3)] = True
+    aberta[0] = False
+    duvida &= aberta[marca]
+    miolo = ndi.binary_erosion(duvida, CRUZ, iterations=max(1, round(2 * e)))      # borda comum, fina, não entra
+    larga = ndi.binary_dilation(miolo, CRUZ, iterations=max(1, round(4 * e))) & duvida
+    mistura = np.zeros_like(larga)
+    pele = np.zeros_like(a)
+    if not larga.any():
+        return alfa, pele, mistura
+    ys, xs = np.where(larga)
+    m = int(round(40 * e))
+    s = (slice(max(ys.min() - m, 0), min(ys.max() + m + 1, alt)), slice(max(xs.min() - m, 0), min(xs.max() + m + 1, larg)))
+    a_, c, lg, atras = a[s], certo[s].astype(np.float32), larga[s].astype(np.float32), atras[s]
+    ponto = a_ - atras
+    lg_s = np.maximum(ndi.gaussian_filter(lg, 1.5 * e), 1e-3)
+    melhor = None
+    for sigma in (4.0 * e, 12.0 * e):                            # a pele ao lado e a pele do membro inteiro
+        w = ndi.gaussian_filter(c, sigma)
+        cor = np.dstack([ndi.gaussian_filter(a_[..., k] * c, sigma) for k in range(3)]) / np.maximum(w, 1e-4)[..., None]
+        _, (iy, ix) = ndi.distance_transform_edt(w < 0.02, return_indices=True)
+        cor = cor[iy, ix]                                        # longe de qualquer pele, a mais próxima
+        d = cor - atras
+        n2 = (d * d).sum(2)
+        al = np.clip((ponto * d).sum(2) / np.maximum(n2, 1.0), 0.0, 1.0)
+        erro = np.sqrt(((ponto - al[..., None] * d) ** 2).sum(2))
+        erro = ndi.gaussian_filter(erro * lg, 1.5 * e) / lg_s
+        erro = np.where(n2 > 70.0 ** 2, erro, 1e6)              # pele e fundo quase iguais: não dá para medir
+        if melhor is None:
+            melhor = [erro, al, cor]
+        else:
+            troca = erro < melhor[0]
+            melhor = [np.where(troca, erro, melhor[0]), np.where(troca, al, melhor[1]),
+                      np.where(troca[..., None], cor, melhor[2])]
+    erro, al, cor = melhor
+    al = np.clip((al - baixo) / (alto - baixo), 0.0, 1.0)
+    marca, n = ndi.label(larga[s])
+    boa = np.concatenate([[False], ndi.median(erro, marca, np.arange(1, n + 1)) < 25.0])[marca]
+    vale = larga[s] & boa & (erro < 40.0) & (al < alfa[s])
+    alfa = alfa.copy()
+    alfa[s] = np.where(vale, al, alfa[s])
+    mistura[s] = vale
+    pele[s] = cor
+    return alfa, pele, mistura
+
+
 def recorta(quadro, fundo, y_sombra, baixo=0.08, alto=0.92):
     """Personagem e sombra de contato de um quadro, RGBA float32 (0..255) com a cor já multiplicada pelo alfa.
 
@@ -126,7 +210,8 @@ def recorta(quadro, fundo, y_sombra, baixo=0.08, alto=0.92):
     e = alt / 1080.0                                             # as medidas em pixels valem para 1080 linhas
     sobra = a[..., 2] - np.maximum(a[..., 0], a[..., 1])
     sobra_fundo = fundo[..., 2] - np.maximum(fundo[..., 0], fundo[..., 1])
-    puro = sobra / np.maximum(a[..., 2], 1.0) > 0.40             # fundo, com sombra ou sem
+    medida = sobra / np.maximum(a[..., 2], 1.0)
+    puro = medida > 0.40                                         # fundo, com sombra ou sem
     # sombra funda: no chão, junto da sola, o azul quase some; ponto escuro que não puxa para o verde nem para
     # o vermelho é sombra, não corpo (a medida de azul não vale em ponto quase preto)
     luz = a @ LUMA
@@ -141,13 +226,16 @@ def recorta(quadro, fundo, y_sombra, baixo=0.08, alto=0.92):
     alfa = 1.0 - sobra / np.maximum(local * sobra_fundo, 1.0)
     alfa = np.clip((alfa - baixo) / (alto - baixo), 0.0, 1.0)
     alfa[puro] = 0.0
+    tapa = furos_do_corpo(alfa, escuro, e)
+    alfa[tapa] = 1.0
+    alfa, pele, mistura = borrao(a, alfa, medida, escuro, local[..., None] * fundo, e, baixo, alto)
     # cor da frente na borda: tira a parte do fundo, limita o azul e, onde há pele cheia ao lado, usa a cor dela
     cor = a.copy()
     borda = (alfa > 0) & (alfa < 1)
     ab = alfa[borda][:, None]
     cor[borda] = np.clip((a[borda] - (1 - ab) * (local[..., None] * fundo)[borda]) / np.maximum(ab, 0.05), 0, 255)
     teto = np.maximum(cor[..., 0], cor[..., 1])
-    cor[..., 2] = np.where(borda & (cor[..., 2] > teto), teto, cor[..., 2])
+    cor[..., 2] = np.where((borda | tapa) & (cor[..., 2] > teto), teto, cor[..., 2])
     miolo = ndi.binary_erosion(alfa >= 0.999, iterations=1)
     cheio = miolo.astype(np.float32)
     quanto = ndi.gaussian_filter(cheio, 1.6 * e)
@@ -155,14 +243,21 @@ def recorta(quadro, fundo, y_sombra, baixo=0.08, alto=0.92):
     for c in range(3):
         cor[..., c] = np.where(troca, ndi.gaussian_filter(cor[..., c] * cheio, 1.6 * e) / np.maximum(quanto, 1e-3),
                                cor[..., c])
-    # sombra de contato: só no chão, só as manchas que têm um miolo forte (o resto é textura do fundo)
-    sombra = ndi.gaussian_filter(np.clip(1.0 - np.where(puro, escuro, vizinho), 0.0, 1.0), 1.5 * e)
+    cor[mistura] = pele[mistura]
+    # sombra de contato: só no chão, só as manchas que têm um miolo forte (o resto é textura do fundo). Debaixo
+    # da beirada do corpo vale a sombra do chão encostado (a média dos vizinhos clarearia o contato)
+    bruta = np.clip(1.0 - np.where(puro, escuro, vizinho), 0.0, 1.0)
+    longe, (iy, ix) = ndi.distance_transform_edt(~puro, return_indices=True)
+    bruta = np.where((~puro) & (longe <= 3.0 * e), np.maximum(bruta, bruta[iy, ix]), bruta)
+    sombra = ndi.gaussian_filter(bruta, 1.5 * e)
     sombra *= np.clip((np.arange(alt) - y_sombra) / (20.0 * e), 0.0, 1.0)[:, None].astype(np.float32)
     sombra = np.clip((sombra - 0.03) / 0.97, 0.0, 1.0)
     rotulo, n = ndi.label(sombra > 0)
     if n:
         forte = ndi.maximum(sombra, rotulo, index=np.arange(1, n + 1))
         sombra *= np.concatenate([[0.0], (forte >= 0.18).astype(np.float32)])[rotulo]
+    t = np.clip(sombra / 0.10, 0.0, 1.0)
+    sombra = sombra * t * t * (3 - 2 * t)                        # o véu muito fraco some aos poucos, sem degrau
     total = alfa + (1 - alfa) * sombra
     return np.dstack([cor * alfa[..., None], total * 255.0]).astype(np.float32), alfa
 
@@ -203,15 +298,16 @@ def centro(corpo):
 
 
 def acha_passo(cor, c, minimo=40):
-    """Os dois quadros mais parecidos com pelo menos `minimo` quadros entre eles, depois de alinhar pelo centro
-    do corpo: é um passo inteiro (as quatro patas voltam ao mesmo lugar). Devolve (i, j, diferença)."""
+    """Os dois quadros mais parecidos com pelo menos `minimo` quadros entre eles, depois de alinhar para os
+    lados pelo centro do corpo (na vertical não: o chão é fixo): é um passo inteiro, as quatro patas voltam ao
+    mesmo lugar. Devolve (i, j, diferença)."""
     pequeno = cor[:, ::4, ::4].astype(np.float32)
     n = len(pequeno)
     melhor = None
     for i in range(FUNDE_ANDAR, n - minimo):                   # antes de i têm de existir os quadros da fusão
         for j in range(i + minimo, n):
-            dx, dy = (c[j] - c[i]) / 4
-            outro = ndi.shift(pequeno[j], (-dy, -dx, 0), order=1, mode='constant')
+            dx = (c[j, 0] - c[i, 0]) / 4
+            outro = ndi.shift(pequeno[j], (0, -dx, 0), order=1, mode='constant')
             d = float(np.abs(pequeno[i] - outro).mean())
             if melhor is None or d < melhor[2]:
                 melhor = (i, j, d)
@@ -221,9 +317,11 @@ def acha_passo(cor, c, minimo=40):
 def janela(quadro, caixa, tamanho):
     """Recorte de `caixa` (x0, y0, x1, y1, com fração de pixel) reduzido para `tamanho`, canal a canal.
     O que cai fora do quadro é transparente."""
-    m = 160
-    cheio = np.pad(quadro, ((m, m), (m, m), (0, 0))).astype(np.float32)
-    caixa = tuple(v + m for v in caixa)
+    alt, larg = quadro.shape[:2]
+    cima, esq = max(160, int(np.ceil(-caixa[1])) + 16), max(160, int(np.ceil(-caixa[0])) + 16)
+    baixo, dir_ = max(160, int(np.ceil(caixa[3] - alt)) + 16), max(160, int(np.ceil(caixa[2] - larg)) + 16)
+    cheio = np.pad(quadro, ((cima, baixo), (esq, dir_), (0, 0))).astype(np.float32)
+    caixa = (caixa[0] + esq, caixa[1] + cima, caixa[2] + esq, caixa[3] + cima)
     canais = [Image.fromarray(cheio[..., c]).resize(tamanho, Image.LANCZOS, box=caixa) for c in range(4)]
     return np.clip(np.dstack([np.asarray(c) for c in canais]), 0, 255)
 
@@ -240,45 +338,152 @@ def puxa(pm, vy, vx):
                       for c in range(4)])
 
 
-def emenda(atuais, anteriores):
+def fluxo(a, b):
+    """Para onde foi, em `b`, cada ponto de `a` (vy, vx): puxa(b, vy, vx) fica igual a `a`."""
+    return optical_flow_tvl1(claro(a), claro(b), attachment=30, tightness=0.3, num_warp=10, num_iter=20)
+
+
+def para_fora(v, u, dentro, e):
+    """Fora do contorno o fundo é liso e o fluxo não diz nada: ali vale o do ponto mais próximo do corpo.
+    Sem isso, o que está logo fora do contorno de um quadro busca um pedaço do corpo do outro (uma casca)."""
+    longe, (iy, ix) = ndi.distance_transform_edt(~dentro, return_indices=True)
+    p = np.clip(2.0 - longe / (22.0 * e), 0.0, 1.0)             # inteiro até 22 px do corpo, zero a 44 px
+    v2 = p * v[iy, ix] + (1 - p) * v
+    u2 = p * u[iy, ix] + (1 - p) * u
+    return (np.where(dentro, v2, ndi.gaussian_filter(v2, 2.4 * e)),
+            np.where(dentro, u2, ndi.gaussian_filter(u2, 2.4 * e)))
+
+
+def manchas(mapa, limite, area):
+    """Onde `mapa` passa de `limite` em manchas de pelo menos `area` pontos (manchinhas não contam)."""
+    marca, n = ndi.label(mapa > limite)
+    if not n:
+        return np.zeros(mapa.shape, np.float32)
+    tamanho = ndi.sum(np.ones(mapa.shape), marca, np.arange(1, n + 1))
+    return np.isin(marca, 1 + np.flatnonzero(tamanho >= area)).astype(np.float32)
+
+
+def emenda(atuais, anteriores, e):
     """Os últimos quadros do passo (`atuais`) levados, aos poucos, à pose dos mesmos quadros um passo antes.
 
     Para cada par, mede para onde cada ponto do quadro atual foi no anterior (fluxo óptico) e leva os dois
     desenhos ao ponto intermediário antes de misturar; misturar sem isso deixa cauda e patas duplicadas.
-    Onde as duas poses não casam nem depois de alinhadas (a pata que num passo já pousou e no outro ainda
-    desce), a mistura rasgaria o desenho: ali fica o quadro atual, e a emenda só entra a partir do quadro em
-    que as poses casam. Devolve os quadros e, de cada um, quantos pontos ficaram fora da emenda."""
+    Onde as duas poses não casam nem depois de alinhadas, a mistura rasgaria o desenho: na cor (a pata que num
+    passo já pousou e no outro ainda desce) ou no contorno (o vão da pinça que abre num passo e no outro não).
+    Ali a emenda espera, com passagem suave em volta, e o caminho até a pose do passo anterior é dividido
+    igualmente entre os quadros em que as poses casam naquele ponto: todos os quadros, no corpo quase inteiro;
+    só os últimos, onde elas demoram a casar. `e` é o tamanho do desenho em relação ao vídeo (as medidas em
+    pixels valem para o vídeo). Devolve os quadros e, de cada um, quantos pontos ficaram fora da emenda."""
     fluxos, fora = [], []
+    lado = 2 * int(round(38 * e)) + 1
     for a, b in zip(atuais, anteriores):
-        v, u = optical_flow_tvl1(claro(a), claro(b), attachment=30, tightness=0.3, num_warp=10, num_iter=20)
-        erro = ndi.gaussian_filter(np.abs(claro(puxa(b, v, u)) - claro(a)), 2.0)   # b levado até a: deve dar a
-        marca, quantas = ndi.label(erro > 0.08)
-        area = ndi.sum(np.ones(erro.shape), marca, np.arange(1, quantas + 1)) if quantas else np.zeros(0)
-        grande = np.isin(marca, 1 + np.flatnonzero(area >= 100)).astype(np.float32)   # manchinhas não contam
-        fora.append(np.clip(1.5 * ndi.gaussian_filter(ndi.maximum_filter(grande, 49), 8.0), 0.0, 1.0))   # com folga
+        v, u = para_fora(*fluxo(a, b), a[..., 3] > 128, e)
+        levado = puxa(b, v, u)                                  # b levado até a: deve dar a
+        cor = manchas(ndi.gaussian_filter(np.abs(claro(levado) - claro(a)), 3.2 * e), 0.08, 250 * e * e)
+        contorno = manchas(ndi.gaussian_filter(np.abs(levado[..., 3] - a[..., 3]) / 255.0, 1.6 * e), 0.35, 20 * e * e)
+        ruim = ndi.maximum_filter(np.maximum(cor, contorno), lado)                 # com folga em volta
+        fora.append(np.clip(1.5 * ndi.gaussian_filter(ruim, 12.5 * e), 0.0, 1.0))
         fluxos.append((v, u))
     for k in range(len(fora) - 2, -1, -1):                     # o que não casa num quadro não casa nos de antes
         fora[k] = np.maximum(fora[k], fora[k + 1])
+    casa = np.cumsum([1 - f for f in fora], axis=0)            # em quantos quadros, até cada um, as poses casam ali
     saida = []
     for k, (a, b, (v, u)) in enumerate(zip(atuais, anteriores, fluxos)):
-        peso = (k + 1) / (len(atuais) + 1.0)
-        meio = (1 - peso) * puxa(a, -peso * v, -peso * u) + peso * puxa(b, (1 - peso) * v, (1 - peso) * u)
-        saida.append(np.clip(a + (1 - fora[k])[..., None] * (meio - a), 0, 255))
+        peso = casa[k] / (casa[-1] + 1.0)                      # onde casam sempre: 1/9, 2/9, ... 8/9
+        p = peso[..., None]
+        meio = (1 - p) * puxa(a, -peso * v, -peso * u) + p * puxa(b, (1 - peso) * v, (1 - peso) * u)
+        saida.append(np.clip(meio, 0, 255))
     return saida, [int((f > 0.5).sum()) for f in fora]
 
 
-def avanco_dos_pes(corpo, pes, i, j):
-    """Quantos pixels por quadro o pé apoiado escorrega para trás no vídeo (mediana ao longo do passo)."""
-    faixa = slice(pes - 14, pes + 3)
-    passos = []
-    for t in range(i, j):
-        a = corpo[t, faixa].astype(np.float32).sum(0)
-        b = corpo[t + 1, faixa].astype(np.float32).sum(0)
-        if a.sum() < 255 * 40 or b.sum() < 255 * 40:
+def fecha_parado(parado, e):
+    """O laço parado: recebe os quadros do vídeo (o último quase repete o primeiro) e devolve todos menos o
+    último, com os FUNDE_PARADO finais levados ao primeiro quadro.
+
+    O vídeo não fecha exatamente: do último para o primeiro quadro o desenho sai do lugar (até uns 2 pixels) e
+    muda um pouco de cor. Primeiro o lugar: cada ponto anda, aos poucos, o caminho que falta (fluxo óptico).
+    Depois a cor: o que sobra de diferença, já alinhado, entra aos poucos; a parte suave em todos os quadros,
+    o desenho fino só nos DETALHE_PARADO últimos, quando a cabeça e a cauda já voltaram ao lugar (antes disso
+    ele cairia sobre o desenho errado). `e` é o tamanho do desenho em relação ao vídeo. Devolve os quadros e o
+    tamanho do desencontro, em pixels."""
+    n = len(parado) - 1
+    v, u = fluxo(parado[0], parado[n])
+    resto = parado[0] - puxa(parado[n], v, u)
+    suave = np.dstack([ndi.gaussian_filter(resto[..., c], 4.7 * e) for c in range(4)])
+    saida = list(parado[:n])
+    for k in range(1, FUNDE_PARADO + 1):
+        t = n - FUNDE_PARADO + k - 1
+        peso = k / (FUNDE_PARADO + 1.0)
+        fino = max(0, k - (FUNDE_PARADO - DETALHE_PARADO)) / (DETALHE_PARADO + 1.0)
+        saida[t] = np.clip(puxa(parado[t], peso * v, peso * u) + peso * suave + fino * (resto - suave), 0, 255)
+    corpo = parado[0][..., 3] > 128
+    return saida, float(np.median(np.hypot(v, u)[corpo])), float(np.hypot(v, u)[corpo].max())
+
+
+# ---------------------------------------------------------------- chão
+
+def pes_no_chao(corpo, pes, zona=58, minimo=25):
+    """Trechos de colunas em que o corpo chega perto do chão num quadro: (x0, x1, linha do chão do trecho).
+    As patas do fundo pisam mais alto na imagem que as de perto; cada trecho tem a sua linha."""
+    m = corpo > 127
+    topo = pes - zona
+    sub = m[topo:pes + 4]
+    tem = sub.any(0)
+    baixo = np.where(tem, topo + sub.shape[0] - 1 - np.argmax(sub[::-1], axis=0), -1)
+    marca, n = ndi.label(ndi.binary_closing(tem, iterations=2))
+    saida = []
+    for k in range(1, n + 1):
+        xs = np.flatnonzero((marca == k) & tem)
+        if len(xs) >= minimo:
+            saida.append((int(xs[0]), int(xs[-1]) + 1, int(np.percentile(baixo[xs], 95))))
+    return saida
+
+
+def passo_dos_pes(cor, corpo, pes, t, limite=(-18, 8), alto=18):
+    """De cada pé perto do chão no quadro t: (quanto andou até o quadro t + 1, em pixels com fração; largura;
+    erro do casamento). Compara a faixa de baixo do pé (desenho e contorno) deslocada para os lados."""
+    saida = []
+    for x0, x1, linha in pes_no_chao(corpo[t], pes):
+        x0, x1 = max(x0 - 3, 0), min(x1 + 3, corpo.shape[2])
+        if x0 + limite[0] < 0 or x1 + limite[1] > corpo.shape[2]:
             continue
-        erros = [(np.abs(a[30:-30] - np.roll(b, -d)[30:-30]).sum(), d) for d in range(-30, 11)]
-        passos.append(min(erros)[1])
-    return float(np.median(passos)) if passos else 0.0
+        s = slice(linha - alto, linha + 4)
+        la, ma = cor[t, s].astype(np.float32)[..., :3] @ LUMA, corpo[t, s].astype(np.float32) / 255.0
+        lb, mb = cor[t + 1, s].astype(np.float32)[..., :3] @ LUMA, corpo[t + 1, s].astype(np.float32) / 255.0
+        ref, peso = la[:, x0:x1], ma[:, x0:x1]
+        erros = np.array([(((ref - lb[:, x0 + d:x1 + d]) ** 2).sum()
+                           + 0.25 * 255.0 ** 2 * ((peso - mb[:, x0 + d:x1 + d]) ** 2).sum()) / max(peso.sum(), 1.0)
+                          for d in range(limite[0], limite[1] + 1)])
+        m = int(erros.argmin())
+        fracao = 0.0
+        if 0 < m < len(erros) - 1:                             # o mínimo entre dois pixels, por parábola
+            antes, aqui, depois = erros[m - 1], erros[m], erros[m + 1]
+            fracao = 0.5 * (antes - depois) / max(antes - 2 * aqui + depois, 1e-6)
+        saida.append((limite[0] + m + fracao, x1 - x0, float(np.sqrt(erros[m]))))
+    return saida
+
+
+def velocidade_do_chao(cor, corpo, pes, t0, t1):
+    """Quanto o chão anda no vídeo de cada quadro t0..t1-1 para o seguinte (pixels; negativo = para trás).
+
+    O chão é liso e não dá para medir nele; mede-se nos pés encostados, que andam junto com ele. Pé no ar ou
+    pousando casa mal (erro alto) e fica de fora; entre os que sobram vale a mediana, com peso para os pés
+    mais largos e de melhor casamento. A medida é levemente alisada no tempo (o corpo não dá trancos)."""
+    bruto = np.full(t1 - t0, np.nan)
+    for t in range(t0, t1):
+        bons = [p for p in passo_dos_pes(cor, corpo, pes, t) if p[2] <= 50.0]
+        if not bons:
+            continue
+        d = np.array([p[0] for p in bons])
+        w = np.array([p[1] / max(p[2], 5.0) ** 2 for p in bons])
+        ordem = np.argsort(d)
+        soma = np.cumsum(w[ordem])
+        bruto[t - t0] = d[ordem][np.searchsorted(soma, soma[-1] / 2.0)]
+    falta = ~np.isfinite(bruto)
+    if falta.all():
+        return np.zeros(len(bruto))
+    bruto[falta] = np.interp(np.flatnonzero(falta), np.flatnonzero(~falta), bruto[~falta])
+    return np.convolve(np.pad(bruto, 1, mode='edge'), [0.25, 0.5, 0.25], mode='valid')
 
 
 # ---------------------------------------------------------------- saída
@@ -317,12 +522,33 @@ def reduz(pm, tamanho):
     return np.clip(np.dstack([np.asarray(c) for c in canais]), 0, 255)
 
 
-def grava_mp4(quadros, caminho):
+def grava_mp4(quadros, caminho, tamanho):
+    """Grava os quadros (RGB uint8, um de cada vez: podem vir de um gerador) em MP4; `tamanho` = (largura, altura)."""
+    ffmpeg = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % tamanho,
+                               '-framerate', str(FPS), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17',
+                               '-preset', 'slow', '-threads', '1', '-movflags', '+faststart', '-an', caminho],
+                              stdin=subprocess.PIPE)
+    for q in quadros:
+        ffmpeg.stdin.write(q.tobytes())
+    ffmpeg.stdin.close()
+    if ffmpeg.wait():
+        raise RuntimeError('o ffmpeg não conseguiu gravar ' + caminho)
+
+
+def atravessa(quadros, por_quadro, voltas=4, tela=(1920, 540), margem=40):
+    """O laço andando numa tela larga, cada quadro `por_quadro` pixels (do laço) à frente do anterior: o camaleão
+    atravessa o chão, e dá para ver que as patas apoiadas não patinam. Ele aparece no maior tamanho em que o
+    caminho inteiro cabe na tela, com `margem` pixels (do laço) de cada lado. Entrega um quadro de cada vez."""
     alt, larg = quadros[0].shape[:2]
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (larg, alt),
-                    '-framerate', str(FPS), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17',
-                    '-preset', 'slow', '-threads', '1', '-movflags', '+faststart', '-an', caminho],
-                   input=b''.join(q.tobytes() for q in quadros), check=True)
+    n = voltas * len(quadros)
+    caminho = larg + por_quadro * (n - 1)                            # do começo do primeiro quadro ao fim do último
+    fator = min(tela[0] / (caminho + 2.0 * margem), tela[1] / float(alt))
+    larg_t, alt_t = tela[0] / fator, tela[1] / fator                 # a tela, medida em pixels do laço
+    x0 = (larg_t - caminho) / 2.0
+    y0 = (alt_t - alt) / 2.0
+    for f in range(n):
+        x = x0 + por_quadro * f
+        yield janela(quadros[f % len(quadros)], (-x, -y0, larg_t - x, alt_t - y0), tela)
 
 
 # ---------------------------------------------------------------- imagem parada
@@ -361,22 +587,34 @@ def principal():
     avisa('Passo da caminhada')
     c_a = centro(corpo_a)
     i, j, d = acha_passo(cor_a, c_a)
-    desvio = c_a[j] - c_a[i]                                   # o que o corpo andou no vídeo durante o passo
-    avisa('  quadros %d e %d (passo de %d quadros, %.2f s); diferença %.2f; corpo andou %.1f px para a frente e %.1f para baixo'
-          % (i + 1, j + 1, j - i, (j - i) / FPS, d, desvio[0], desvio[1]))
+    passo = j - i
+    andou = c_a[j, 0] - c_a[i, 0]                              # o que o corpo andou no vídeo durante o passo
+    pes = max(int(np.where((corpo_a[t] > 127).any(1))[0].max()) for t in range(i, j))
+    chao = velocidade_do_chao(cor_a, corpo_a, pes, i - FUNDE_ANDAR, j)
+    velocidade = (andou - chao[FUNDE_ANDAR:].sum()) / passo    # do corpo em relação ao chão, por quadro
+    lugar = np.concatenate([[0.0], np.cumsum(chao)])           # onde está o chão em cada quadro, desde i - FUNDE_ANDAR
+    avisa('  quadros %d e %d (passo de %d quadros, %.2f s); diferença %.2f' % (i + 1, j + 1, passo, passo / FPS, d))
+    avisa('  no vídeo, durante o passo, o corpo andou %.1f px e o chão %.1f px: %.3f px por quadro de um em relação'
+          ' ao outro; de quadro para quadro o chão anda de %.2f a %.2f px'
+          % (andou, chao[FUNDE_ANDAR:].sum(), velocidade, chao[FUNDE_ANDAR:].max(), chao[FUNDE_ANDAR:].min()))
 
     def onde(t):
-        """Deslocamento do quadro t do vídeo andando para ficar onde o corpo está no quadro j (fim do passo)."""
-        return desvio * (j - t) / (j - i)
+        """Deslocamento, para os lados, do quadro t do vídeo andando: o chão passa a andar sempre `velocidade`
+        para trás, e o quadro j (fim do passo) cai em cima do quadro i (o começo)."""
+        return andou - (lugar[t - i + FUNDE_ANDAR] - lugar[FUNDE_ANDAR]) - velocidade * (t - i)
+
+    fora_da_reta = np.array([onde(t) - andou * (j - t) / passo for t in range(i, j + 1)])
+    avisa('  em relação a um deslocamento em linha reta, o corpo fica de %.1f px atrás a %.1f px à frente'
+          % (-fora_da_reta.min(), fora_da_reta.max()))
 
     # quadro comum aos dois laços: tudo o que aparece (corpo e sombra), com folga, em tamanho par
     x0, y0, x1, y1 = larg, alt, 0, 0
-    for quadros, desloca in ((cor_p, lambda t: (0.0, 0.0)), (cor_a[i - FUNDE_ANDAR:j], lambda t: onde(t + i - FUNDE_ANDAR))):
+    for quadros, desloca in ((cor_p, lambda t: 0.0), (cor_a[i - FUNDE_ANDAR:j], lambda t: onde(t + i - FUNDE_ANDAR))):
         for t, quadro in enumerate(quadros):
             ys, xs = np.where(quadro[..., 3] > 2)
-            dx, dy = desloca(t)
+            dx = desloca(t)
             x0, x1 = min(x0, xs.min() + dx), max(x1, xs.max() + dx)
-            y0, y1 = min(y0, ys.min() + dy), max(y1, ys.max() + dy)
+            y0, y1 = min(y0, ys.min()), max(y1, ys.max())
     folga = 20
     x0, y0 = int(np.floor(x0 - folga)), int(np.floor(y0 - folga))
     larg_q = int(np.ceil((x1 + folga - x0) / 12.0)) * 12       # múltiplo de 12: reduz para 2/3 e fica par
@@ -386,33 +624,28 @@ def principal():
     tamanho = (LARGURA, int(round(alt_q * escala / 2)) * 2)
     avisa('  quadro comum: %d x %d a partir de (%d, %d) no vídeo; laços em %d x %d' % (larg_q, alt_q, x0, y0, *tamanho))
 
-    def tira(quadro, dx=0.0, dy=0.0):
-        return janela(quadro, (x0 - dx, y0 - dy, x0 - dx + larg_q, y0 - dy + alt_q), tamanho)
+    def tira(quadro, dx=0.0):
+        return janela(quadro, (x0 - dx, y0, x0 - dx + larg_q, y0 + alt_q), tamanho)
 
     avisa('Laço parado')
-    n = len(cor_p) - 1                                         # o último quadro repete o primeiro
+    n = len(cor_p) - 1                                         # o último quadro quase repete o primeiro
     parado = [tira(cor_p[t]) for t in range(n + 1)]
-    fecho = parado[0] - parado[n]
+    vizinhos = np.median([np.abs(parado[t + 1] - parado[t]).mean() for t in range(0, n, 7)])
     avisa('  diferença entre o primeiro e o último quadro do vídeo: %.2f (entre vizinhos: %.2f)'
-          % (np.abs(fecho).mean(), np.median([np.abs(parado[t + 1] - parado[t]).mean() for t in range(0, n, 7)])))
-    for k in range(1, FUNDE_PARADO + 1):
-        t = n - FUNDE_PARADO + k - 1
-        parado[t] = np.clip(parado[t] + fecho * (k / (FUNDE_PARADO + 1.0)), 0, 255)
-    parado = parado[:n]
+          % (np.abs(parado[0] - parado[n]).mean(), vizinhos))
+    parado, meio, maior = fecha_parado(parado, escala)
+    avisa('  do último para o primeiro quadro o desenho sai do lugar %.2f px (mediana no corpo; no máximo %.2f);'
+          ' depois do fecho, do último quadro do laço para o primeiro: %.2f' % (meio, maior, np.abs(parado[0] - parado[-1]).mean()))
 
     avisa('Laço andando')
-    passo = j - i
-    andar = [tira(cor_a[t], *onde(t)) for t in range(i, j)]
-    antes = [tira(cor_a[t - passo], *onde(t - passo)) for t in range(j - FUNDE_ANDAR, j)]
-    andar[-FUNDE_ANDAR:], fora = emenda(andar[-FUNDE_ANDAR:], antes)
+    andar = [tira(cor_a[t], onde(t)) for t in range(i, j)]
+    antes = [tira(cor_a[t - passo], onde(t - passo)) for t in range(j - FUNDE_ANDAR, j)]
+    andar[-FUNDE_ANDAR:], fora = emenda(andar[-FUNDE_ANDAR:], antes, escala)
     avisa('  emenda nos últimos %d quadros; pontos que ficaram fora dela, quadro a quadro: %s'
           % (FUNDE_ANDAR, ', '.join(str(f) for f in fora)))
-    pes = max(int(np.where((corpo_a[t] > 127).any(1))[0].max()) for t in range(i, j))
-    escorrega = avanco_dos_pes(corpo_a, pes, i, j)
-    por_quadro = (desvio[0] / (j - i) - escorrega) * escala
-    avisa('  pé apoiado escorrega %.1f px por quadro no vídeo; para os pés não patinarem, o laço deve avançar'
-          ' %.2f px por quadro (%.0f px por passo, %.0f%% da largura do quadro)'
-          % (escorrega, por_quadro, por_quadro * (j - i), 100 * por_quadro * (j - i) / LARGURA))
+    por_quadro = velocidade * escala
+    avisa('  para os pés não patinarem, o laço deve avançar %.2f px por quadro (%.0f px por passo, %.0f%% da largura'
+          ' do quadro)' % (por_quadro, por_quadro * passo, 100 * por_quadro * passo / LARGURA))
 
     menor = (LARGURA_WEBP, int(round(tamanho[1] * LARGURA_WEBP / tamanho[0] / 2)) * 2)
     medidas = dict(quadros_por_segundo=FPS, largura=tamanho[0], altura=tamanho[1], largura_webp=menor[0],
@@ -420,15 +653,23 @@ def principal():
     for nome, quadros, extra in (('parado', parado, {}),
                                  ('andar', andar, dict(quadros_do_video=[i + 1, j],
                                                        avanco_por_quadro_px=round(por_quadro, 2),
-                                                       avanco_por_passo_px=round(por_quadro * (j - i), 1)))):
+                                                       avanco_por_passo_px=round(por_quadro * passo, 1)))):
         grava_webm([reta(q) for q in quadros], os.path.join(SAIDA, nome + '.webm'))
         grava_webp([reta(reduz(q, menor)) for q in quadros], os.path.join(SAIDA, nome + '.webp'))
         voltas = 2 if nome == 'parado' else 4
-        grava_mp4([sobre(q, PAPEL) for q in quadros] * voltas, os.path.join(SAIDA, 'previa-%s.mp4' % nome))
+        grava_mp4((sobre(q, PAPEL) for _ in range(voltas) for q in quadros), os.path.join(SAIDA, 'previa-%s.mp4' % nome),
+                  tamanho)
         medidas[nome] = dict(quadros=len(quadros), segundos=round(len(quadros) / FPS, 3), **extra)
         avisa('  %s: %d quadros, %.2f s' % (nome, len(quadros), len(quadros) / FPS))
         for fim in ('.webm', '.webp'):
             avisa('    %s%s: %.0f KB' % (nome, fim, os.path.getsize(os.path.join(SAIDA, nome + fim)) / 1024))
+    Image.fromarray(reta(parado[0])).save(os.path.join(SAIDA, 'parado.png'), optimize=True)
+    avisa('  parado.png: o primeiro quadro do laço parado, %d x %d' % tamanho)
+    tela, passos = (1920, 540), 4
+    grava_mp4((sobre(q, PAPEL) for q in atravessa(andar, por_quadro, passos, tela)),
+              os.path.join(SAIDA, 'previa-atravessando.mp4'), tela)
+    avisa('  previa-atravessando.mp4: %d passos, %d quadros, %.2f s, %d x %d'
+          % (passos, passos * len(andar), passos * len(andar) / FPS, *tela))
     with open(os.path.join(SAIDA, 'medidas.json'), 'w', encoding='utf-8') as f:
         json.dump(medidas, f, ensure_ascii=False, indent=1)
         f.write('\n')
