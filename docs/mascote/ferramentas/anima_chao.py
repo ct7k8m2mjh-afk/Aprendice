@@ -14,9 +14,13 @@ O que o programa faz, sem nenhum ajuste à mão:
      isso fica entre 0,40 e 0,60, com sombra ou sem; no personagem é zero ou negativo. A transparência da borda
      sai dessa medida, e a cor da borda vem da pele vizinha de dentro (sem fio azul). Dois casos à parte: furo
      pequeno e escuro fechado dentro do corpo (a pupila reflete o azul) é corpo; e faixa larga de borrão de
-     movimento é mistura de pele com fundo, com a transparência tirada de quanto a cor andou do fundo até a pele.
+     movimento é mistura de pele com fundo, com a transparência tirada de quanto a cor andou do fundo até a pele
+     (pele escura, na sombra, não é borrão: fica inteira). No borrão o azul é limitado, para a garra creme não
+     sair lilás. Na sombra funda, junto da sola, a medida de azul não vale: ali é chão o ponto escuro que tem a
+     cor do chão escurecido, e pontos soltos de "corpo" no meio da sombra voltam a ser chão.
   3. Sombra. O que o chão escurece em relação ao modelo vira uma sombra preta, transparente, sob o corpo, junto
-     ao chão; ela continua por baixo da beirada dos pés e o véu muito fraco some aos poucos.
+     ao chão; ela continua por baixo da beirada dos pés e o véu muito fraco some aos poucos. Onde não há corpo
+     vale o escuro do próprio ponto, e não o dos vizinhos (um véu de borrão sobre fundo claro não ganha sombra).
   4. Laço parado. O vídeo abre e fecha quase no mesmo quadro. Nos últimos quadros cada ponto é levado, aos
      poucos, ao lugar que tem no primeiro quadro (fluxo óptico), e só depois a diferença de cor que sobra é
      diluída. Somar a diferença sem alinhar antes duplica o desenho.
@@ -31,7 +35,7 @@ O que o programa faz, sem nenhum ajuste à mão:
      movimento; uma prévia de cada laço em MP4 sobre o papel do site, uma prévia dele atravessando o chão (o
      laço andando, deslocado a cada quadro) e medidas.json.
 
-Precisa de: numpy, scipy, scikit-image, pillow e do ffmpeg instalado. Leva cerca de 12 minutos.
+Precisa de: numpy, scipy, scikit-image, pillow e do ffmpeg instalado. Leva cerca de 13 minutos.
 """
 import json
 import os
@@ -147,10 +151,16 @@ def borrao(a, alfa, medida, escuro, atras, e, baixo, alto):
 
     Ali o ponto é mistura de pele com fundo, e a medida de azul não vê a mistura (pele amarelada + azul dá
     cinza). A transparência sai de quanto a cor do ponto andou na linha que vai do fundo (`atras`) até a pele
-    vizinha; só vale onde a cor fica mesmo perto dessa linha, numa mancha inteira. Devolve o alfa corrigido,
-    a cor da pele para esses pontos e onde eles estão."""
+    vizinha; só vale onde a cor fica mesmo perto dessa linha, numa mancha inteira, e onde o ponto tem pelo menos
+    o azul que a mistura teria (pele escura, na sombra, tem menos: é pele inteira). Devolve o alfa corrigido, a
+    cor da pele para esses pontos, onde eles estão e a faixa larga inteira."""
     alt, larg = alfa.shape
-    certo = (alfa >= 0.999) & (medida < -0.35)
+
+    def azul(cor):
+        return cor[..., 2] - np.maximum(cor[..., 0], cor[..., 1])
+
+    # pele certa: inteira e bem longe do azul; em ponto escuro a medida (uma divisão) não vale, vale a diferença
+    certo = (alfa >= 0.999) & ((medida < -0.35) | ((a @ LUMA < 70.0) & (azul(a) < -5.0)))
     duvida = (alfa > 0) & ~certo
     marca, n = ndi.label(duvida | (alfa <= 0))
     aberta = np.zeros(n + 1, bool)
@@ -162,43 +172,48 @@ def borrao(a, alfa, medida, escuro, atras, e, baixo, alto):
     miolo = ndi.binary_erosion(duvida, CRUZ, iterations=max(1, round(2 * e)))      # borda comum, fina, não entra
     larga = ndi.binary_dilation(miolo, CRUZ, iterations=max(1, round(4 * e))) & duvida
     mistura = np.zeros_like(larga)
-    pele = np.zeros_like(a)
+    frente = np.zeros_like(a)
     if not larga.any():
-        return alfa, pele, mistura
+        return alfa, frente, mistura, larga
     ys, xs = np.where(larga)
     m = int(round(40 * e))
     s = (slice(max(ys.min() - m, 0), min(ys.max() + m + 1, alt)), slice(max(xs.min() - m, 0), min(xs.max() + m + 1, larg)))
     a_, c, lg, atras = a[s], certo[s].astype(np.float32), larga[s].astype(np.float32), atras[s]
     ponto = a_ - atras
     lg_s = np.maximum(ndi.gaussian_filter(lg, 1.5 * e), 1e-3)
-    melhor = None
+    cores = []
     for sigma in (4.0 * e, 12.0 * e):                            # a pele ao lado e a pele do membro inteiro
         w = ndi.gaussian_filter(c, sigma)
         cor = np.dstack([ndi.gaussian_filter(a_[..., k] * c, sigma) for k in range(3)]) / np.maximum(w, 1e-4)[..., None]
         _, (iy, ix) = ndi.distance_transform_edt(w < 0.02, return_indices=True)
-        cor = cor[iy, ix]                                        # longe de qualquer pele, a mais próxima
+        cores.append(cor[iy, ix])                                # longe de qualquer pele, a mais próxima
+
+    melhor = None
+    for cor in cores:
         d = cor - atras
         n2 = (d * d).sum(2)
         al = np.clip((ponto * d).sum(2) / np.maximum(n2, 1.0), 0.0, 1.0)
         erro = np.sqrt(((ponto - al[..., None] * d) ** 2).sum(2))
         erro = ndi.gaussian_filter(erro * lg, 1.5 * e) / lg_s
-        erro = np.where(n2 > 70.0 ** 2, erro, 1e6)              # pele e fundo quase iguais: não dá para medir
+        erro = np.where(n2 > 70.0 ** 2, erro, 1e6)              # frente e fundo quase iguais: não dá para medir
+        falta = al * azul(cor) + (1 - al) * azul(atras) - azul(a_)       # azul que a mistura teria e o ponto não tem
+        falta = ndi.gaussian_filter(falta * lg, 1.5 * e) / lg_s
         if melhor is None:
-            melhor = [erro, al, cor]
+            melhor = [erro, al, cor, falta]
         else:
             troca = erro < melhor[0]
             melhor = [np.where(troca, erro, melhor[0]), np.where(troca, al, melhor[1]),
-                      np.where(troca[..., None], cor, melhor[2])]
-    erro, al, cor = melhor
+                      np.where(troca[..., None], cor, melhor[2]), np.where(troca, falta, melhor[3])]
+    erro, al, cor, falta = melhor
     al = np.clip((al - baixo) / (alto - baixo), 0.0, 1.0)
     marca, n = ndi.label(larga[s])
     boa = np.concatenate([[False], ndi.median(erro, marca, np.arange(1, n + 1)) < 25.0])[marca]
-    vale = larga[s] & boa & (erro < 40.0) & (al < alfa[s])
+    vale = larga[s] & boa & (erro < 40.0) & (falta < 12.0) & (al < alfa[s])
     alfa = alfa.copy()
     alfa[s] = np.where(vale, al, alfa[s])
     mistura[s] = vale
-    pele[s] = cor
-    return alfa, pele, mistura
+    frente[s] = cor
+    return alfa, frente, mistura, larga
 
 
 def recorta(quadro, fundo, y_sombra, baixo=0.08, alto=0.92):
@@ -212,23 +227,37 @@ def recorta(quadro, fundo, y_sombra, baixo=0.08, alto=0.92):
     sobra_fundo = fundo[..., 2] - np.maximum(fundo[..., 0], fundo[..., 1])
     medida = sobra / np.maximum(a[..., 2], 1.0)
     puro = medida > 0.40                                         # fundo, com sombra ou sem
-    # sombra funda: no chão, junto da sola, o azul quase some; ponto escuro que não puxa para o verde nem para
-    # o vermelho é sombra, não corpo (a medida de azul não vale em ponto quase preto)
+    # sombra funda: no chão, junto da sola, o azul quase some e a medida não vale. Ali é sombra o ponto escuro
+    # que tem a cor do chão escurecido (fica a menos de 8 níveis dela); pele escura e borda de pata não têm
     luz = a @ LUMA
     chao = (np.arange(alt) >= y_sombra)[:, None]
-    puro |= chao & (luz < 60.0) & (sobra >= -3.0)
-    # quanto o fundo está escurecido em cada ponto; nas bordas e atrás do personagem, a média do fundo vizinho
+    quanto_chao = (a * fundo).sum(2) / np.maximum((fundo * fundo).sum(2), 1.0)
+    desvio = np.sqrt(((a - quanto_chao[..., None] * fundo) ** 2).sum(2))
+    puro |= chao & (luz < 60.0) & (desvio < 8.0)
+    # quanto o fundo está escurecido em cada ponto; nas bordas e atrás do personagem, a média do fundo vizinho.
+    # Junto do fundo vale a média de bem perto, se for mais escura: debaixo da sola a sombra muda em poucos pixels
     escuro = np.clip(luz / np.maximum(fundo @ LUMA, 1.0), 0.0, 1.3)
     peso = ndi.binary_erosion(puro, iterations=max(1, round(2 * e))).astype(np.float32)
     perto = ndi.gaussian_filter(peso, 5.0 * e)
     vizinho = np.where(perto > 1e-3, ndi.gaussian_filter(escuro * peso, 5.0 * e) / np.maximum(perto, 1e-3), 1.0)
+    limpo = puro.astype(np.float32)
+    junto = ndi.gaussian_filter(limpo, 1.5 * e)
+    colado = ndi.gaussian_filter(escuro * limpo, 1.5 * e) / np.maximum(junto, 1e-4)
+    vizinho = np.where(junto > 1e-3, np.minimum(vizinho, colado), vizinho)
     local = np.where(peso > 0, escuro, vizinho)
     alfa = 1.0 - sobra / np.maximum(local * sobra_fundo, 1.0)
     alfa = np.clip((alfa - baixo) / (alto - baixo), 0.0, 1.0)
     alfa[puro] = 0.0
     tapa = furos_do_corpo(alfa, escuro, e)
     alfa[tapa] = 1.0
-    alfa, pele, mistura = borrao(a, alfa, medida, escuro, local[..., None] * fundo, e, baixo, alto)
+    alfa, pele, mistura, larga = borrao(a, alfa, medida, escuro, local[..., None] * fundo, e, baixo, alto)
+    # pontos soltos de "corpo" no meio da sombra funda são ruído do vídeo, não corpo: voltam a ser chão
+    marca, n = ndi.label(alfa > 0)
+    if n > 1:
+        solto = np.concatenate([[False], np.bincount(marca.ravel(), minlength=n + 1)[1:] < 30 * e * e])[marca]
+        alfa[solto] = 0.0
+        mistura &= ~solto
+        larga &= ~solto
     # cor da frente na borda: tira a parte do fundo, limita o azul e, onde há pele cheia ao lado, usa a cor dela
     cor = a.copy()
     borda = (alfa > 0) & (alfa < 1)
@@ -244,9 +273,15 @@ def recorta(quadro, fundo, y_sombra, baixo=0.08, alto=0.92):
         cor[..., c] = np.where(troca, ndi.gaussian_filter(cor[..., c] * cheio, 1.6 * e) / np.maximum(quanto, 1e-3),
                                cor[..., c])
     cor[mistura] = pele[mistura]
+    # no borrão que sobra (a garra creme borrada sobre o azul fica lilás) o azul não passa de 80% do verde: o
+    # personagem não tem cor mais azulada que isso fora da boca, que é pele certa e não entra aqui
+    cor[..., 2] = np.where(larga, np.minimum(cor[..., 2], 0.8 * cor[..., 1]), cor[..., 2])
     # sombra de contato: só no chão, só as manchas que têm um miolo forte (o resto é textura do fundo). Debaixo
     # da beirada do corpo vale a sombra do chão encostado (a média dos vizinhos clarearia o contato)
-    bruta = np.clip(1.0 - np.where(puro, escuro, vizinho), 0.0, 1.0)
+    # (onde não há corpo nenhum vale o escuro do próprio ponto, mesmo que a medida de azul não o dê por fundo puro:
+    # um véu de borrão sobre fundo claro não pode herdar a sombra dos vizinhos)
+    proprio = np.where(puro, 1.0, np.clip(1.0 - alfa / 0.25, 0.0, 1.0))
+    bruta = np.clip(1.0 - (proprio * escuro + (1 - proprio) * vizinho), 0.0, 1.0)
     longe, (iy, ix) = ndi.distance_transform_edt(~puro, return_indices=True)
     bruta = np.where((~puro) & (longe <= 3.0 * e), np.maximum(bruta, bruta[iy, ix]), bruta)
     sombra = ndi.gaussian_filter(bruta, 1.5 * e)
@@ -491,7 +526,7 @@ def velocidade_do_chao(cor, corpo, pes, t0, t1):
 def reta(pm):
     """De cor multiplicada pelo alfa (float) para RGBA comum, uint8."""
     alfa = pm[..., 3:4]
-    cor = np.where(alfa > 0, pm[..., :3] * 255.0 / np.maximum(alfa, 1e-3), 0)
+    cor = np.where(alfa >= 0.5, pm[..., :3] * 255.0 / np.maximum(alfa, 1e-3), 0)   # alfa que arredonda para 0: sem cor
     return np.clip(np.dstack([cor, alfa]) + 0.5, 0, 255).astype(np.uint8)
 
 
@@ -652,7 +687,7 @@ def principal():
                    altura_webp=menor[1], linha_dos_pes=round((pes - y0) * escala, 1), escala_do_video=round(escala, 4))
     for nome, quadros, extra in (('parado', parado, {}),
                                  ('andar', andar, dict(quadros_do_video=[i + 1, j],
-                                                       avanco_por_quadro_px=round(por_quadro, 2),
+                                                       avanco_por_quadro_px=round(por_quadro, 3),
                                                        avanco_por_passo_px=round(por_quadro * passo, 1)))):
         grava_webm([reta(q) for q in quadros], os.path.join(SAIDA, nome + '.webm'))
         grava_webp([reta(reduz(q, menor)) for q in quadros], os.path.join(SAIDA, nome + '.webp'))
