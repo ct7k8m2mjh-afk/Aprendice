@@ -21,7 +21,7 @@
 
 /* ---------- a aba: título, "Escolha sua matéria", tela cheia e a faixa fina de informação ---------- */
 .fcard-cab { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 44px; animation: fcard-sobe 420ms var(--fcard-ease) both; }
-.fcard-cab h1 { margin: 0; font: 900 calc(90px * var(--fk))/0.95 var(--titulo); letter-spacing: -0.04em; white-space: nowrap; color: var(--tinta); }
+.fcard-cab h1 { margin: 0; font: 900 calc(73px * var(--fk))/0.95 var(--titulo); letter-spacing: -0.04em; white-space: nowrap; color: var(--tinta); }
 .fcard-acts { display: flex; align-items: center; gap: 10px; }
 .fcard-escw { position: relative; }
 .fcard-esc, .fcard-tc { position: relative; height: 42px; display: inline-flex; align-items: center; gap: 9px; padding: 0 14px 0 15px; border-radius: 12px; cursor: pointer;
@@ -41,10 +41,10 @@
 .fcard-esc.fcard-destaque { border-color: var(--tinta); box-shadow: 0 0 0 1px var(--tinta), 0 0 0 5px color-mix(in srgb, var(--marca-lima) 60%, var(--fcard-halo)); }
 .fcard-esc.fcard-destaque::after { content: ''; position: absolute; inset: -1px; border-radius: 12px; pointer-events: none; opacity: 0;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--tinta) 32%, transparent); animation: fcard-pulsa 1100ms 500ms ease-out 2 both; }
-.fcard-balao { position: absolute; right: calc(100% + 16px); top: 50%; width: 356px; z-index: 20; display: flex; align-items: center; gap: 14px;
+.fcard-balao { position: absolute; right: 0; top: calc(100% + 14px); width: 356px; z-index: 20; display: flex; align-items: center; gap: 14px;
   padding: 12px 12px 12px 18px; border-radius: 14px; background: var(--fcard-marca); color: var(--fcard-marca-tx);
-  box-shadow: 0 14px 30px -14px rgba(20, 18, 14, .55); transform: translateY(-50%); animation: fcard-balao 420ms 380ms var(--fcard-ease) both; }
-.fcard-balao::after { content: ''; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 2px; background: var(--fcard-marca); transform: rotate(45deg); }
+  box-shadow: 0 14px 30px -14px rgba(20, 18, 14, .55); animation: fcard-balao 420ms 380ms var(--fcard-ease) both; }
+.fcard-balao::after { content: ''; position: absolute; right: 28px; top: -6px; width: 12px; height: 12px; border-radius: 2px; background: var(--fcard-marca); transform: rotate(45deg); }
 .fcard-balao p { margin: 0; font: 400 15px/1.35 var(--fonte); }
 .fcard-balao b { font-weight: 600; }
 .fcard-entendi { flex: none; height: 36px; padding: 0 14px; border: 0; border-radius: 10px; cursor: pointer; background: var(--marca-lima); color: var(--marca); font: 600 15px/1 var(--fonte); }
@@ -270,7 +270,7 @@
 @keyframes fcard-anda1 { from { transform: translateY(12px) scaleX(.948); } to { transform: none; } }
 @keyframes fcard-anda2 { from { transform: translateY(12px) scaleX(.944); } to { transform: none; } }
 @keyframes fcard-pulsa { 0% { opacity: .9; box-shadow: 0 0 0 3px color-mix(in srgb, var(--tinta) 32%, transparent); } 100% { opacity: 0; box-shadow: 0 0 0 14px color-mix(in srgb, var(--tinta) 32%, transparent); } }
-@keyframes fcard-balao { from { opacity: 0; transform: translate(10px, -50%); } to { opacity: 1; transform: translate(0, -50%); } }
+@keyframes fcard-balao { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @keyframes fcard-menu { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes fcard-pulo { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
 
