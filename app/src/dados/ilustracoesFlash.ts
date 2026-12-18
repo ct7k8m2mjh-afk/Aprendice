@@ -38,8 +38,9 @@ export function urlDesenhoFlash(arquivo: string): string {
  * PROPOSTA (chave temporária "des=2d", logica/proposta.ts): o desenho do flashcard direto sobre a cor do cartão, revelado
  * por uma caneta ao entrar (ui/Desenho2D.tsx). Um WebP com transparência por cartão em
  * public/ilustracoes/flash2d/<id do cartão>.webp, recortado no conteúdo, sem fundo, sem texto, letra ou número, e sem
- * entregar a resposta. Origem: ilustrações do Aprendice geradas no Nano Banana 3 (Higgsfield, 18/12/2026; prompt, modelo
- * e job de cada uma em conteudo-fonte/desenhos-flash/<id>.txt); nenhuma é de terceiros. O texto alternativo descreve o
+ * entregar a resposta. Origem: ilustrações do Aprendice geradas no Nano Banana 2 (Higgsfield, 18/12/2026; a grade do
+ * mat-d001 é desenhada por código; prompt, modelo, job e remoção de fundo de cada uma em
+ * conteudo-fonte/desenhos-flash/<id>.txt); nenhuma é de terceiros. O texto alternativo descreve o
  * desenho sem dizer a resposta (a resposta fica só no comentário, entre parênteses).
  */
 export const DESENHOS_2D: Record<string, { alt: string }> = {
