@@ -1,15 +1,17 @@
 /* ============================================================================================================
    Flashcard: o cartão "Camadas" (aprovado pelo dono em 16/12/2026). ui/Cartoes.tsx (FlashcardCartao) e
    telas/FlashcardsGeral.tsx (aba Flashcards).
-   Cartão LISO, lima nos dois temas: na frente, o desenho sobre fundo discreto, a pergunta usando a largura toda, o campo
-   de uma linha, Corrigir (Enter) e Não sei. Na correção, só o resultado com a cor dele (faixa, anel e ícone), a palavra
-   certa grande, "Revise este conteúdo" (quando não acertou) e "Curtiu este cartão?" pequeno. Fora do cartão: a pilha dos
-   próximos, "Próximo cartão" com quando ele volta e "Discordo da correção".
+   Cartão LISO, na cor da matéria dele, igual nos dois temas, em tons da própria matéria (aprovado em 18/12/2026; cores
+   calculadas em logica/corCartao.ts e postas no cartão como variáveis --fc-*). Na frente, o desenho sobre fundo discreto,
+   a pergunta usando a largura toda e, na faixa de baixo (um tom mais fundo da matéria), o campo de uma linha, Corrigir
+   (Enter) e Não sei. Na correção, só o resultado com a cor dele (faixa do alto, anel e ícone), a palavra certa grande,
+   "Revise este conteúdo" (quando não acertou) e "Curtiu este cartão?" pequeno na faixa de baixo. Fora do cartão: a linha
+   "Próximo: <matéria>" e "+N cartões" e "Próximo cartão" com quando ele volta.
    Escala (decisão do dono, depois do Sim): a coluna é a largura útil da página, como as outras abas, e tudo o que está no
-   cartão, na pilha e na linha "Próximo cartão" cresce na mesma proporção, --fk × as medidas do cartão aprovado
+   cartão, na linha de baixo e na linha "Próximo cartão" cresce na mesma proporção, --fk × as medidas do cartão aprovado
    (1,2 em 1440; 1,06 em 1280).
    Escada tipográfica: pergunta 42 (Inter Tight 750) > campo 20 > botões 16; correção: palavra certa 100/82/68 (Inter
-   Tight 800, o maior texto) > resultado 36 > "Revise" e aviso 15 > "Curtiu" 14 (tudo × --fk).
+   Tight 800, o maior texto) > resultado 36 > aviso 30 (Caveat) > "Revise" 15 > "Curtiu" 14 (tudo × --fk).
    ============================================================================================================ */
 .fcard-area, .fcard-tela { --fk: 1.2; --fcard-ease: cubic-bezier(.2, .7, .2, 1); }
 @media (max-width: 1360px) { .fcard-area, .fcard-tela { --fk: 1.06; } }
@@ -35,7 +37,7 @@
 .fcard-tc .ic { width: 18px; height: 18px; }
 /* o contorno de tinta do aberto (e do destaque da 1ª visita) não cede ao cinza do hover */
 @media (hover: hover) and (pointer: fine) { .fcard-esc:not(.fcard-aberto):not(.fcard-destaque):hover, .fcard-tc:hover { border-color: color-mix(in srgb, var(--tinta) 40%, var(--folha)); } }
-.fcard-esc:focus-visible, .fcard-tc:focus-visible, .fcard-entendi:focus-visible, .fcard-aplica:focus-visible, .fcard-link:focus-visible { outline: 2px solid var(--t); outline-offset: 2px; }
+.fcard-esc:focus-visible, .fcard-tc:focus-visible, .fcard-entendi:focus-visible, .fcard-aplica:focus-visible { outline: 2px solid var(--t); outline-offset: 2px; }
 
 /* primeira visita: anel lima que pulsa 2 vezes e para; balão à esquerda do botão (não cobre o cartão) */
 .fcard-esc.fcard-destaque { border-color: var(--tinta); box-shadow: 0 0 0 1px var(--tinta), 0 0 0 5px color-mix(in srgb, var(--marca-lima) 60%, var(--fcard-halo)); }
@@ -49,62 +51,22 @@
 .fcard-balao b { font-weight: 600; }
 .fcard-entendi { flex: none; height: 36px; padding: 0 14px; border: 0; border-radius: 10px; cursor: pointer; background: var(--marca-lima); color: var(--marca); font: 600 15px/1 var(--fonte); }
 
-/* seletor compacto, ancorado no botão */
-.fcard-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 344px; padding: 6px; border-radius: 16px;
+/* seletor em botões de matéria (aprovado pelo dono em 18/12/2026), ancorado no botão: "Todas as matérias" em cima, a
+   grade de 3 colunas e "Juntar várias" no rodapé */
+.fcard-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 504px; padding: 6px 8px 8px; border-radius: 16px; /* largura em que "Filosofia e Sociologia" cabe numa linha (129 px de nome) */
   background: var(--folha); border: 1px solid var(--borda2); box-shadow: var(--sombra-alta); animation: fcard-menu 260ms var(--fcard-ease) both; transform-origin: 85% 0; }
-.fcard-menu-cab { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 8px 12px; }
+.fcard-menu-cab { display: flex; align-items: center; justify-content: space-between; padding: 8px 6px 10px 6px; }
 .fcard-menu-cab b { font: 600 15px/1.2 var(--fonte); color: var(--tinta); }
-.fcard-link { border: 0; background: none; padding: 4px 2px; cursor: pointer; font: 600 14px/1 var(--fonte); color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; }
-.fcard-lista { list-style: none; margin: 0; padding: 0; }
-.fcard-li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 20px; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 10px; cursor: pointer; }
-.fcard-li .fcard-mi { width: 20px; height: 20px; color: var(--t-texto); }
 .fcard-mn { font: 500 15px/1.2 var(--fonte); color: var(--tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fcard-mq { font: 400 14px/1 var(--fonte); color: var(--lapis); }
 .fcard-cx { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--borda2); color: transparent; }
 .fcard-cx .ic { width: 14px; height: 14px; stroke-width: 2.6; }
-.fcard-li.fcard-on { background: color-mix(in srgb, var(--p) 9%, var(--folha)); }
-.fcard-li.fcard-on .fcard-mn { font-weight: 600; }
-.fcard-li.fcard-on .fcard-cx { background: var(--tinta); box-shadow: none; color: var(--folha); }
-.fcard-li:has(input:focus-visible) { outline: 2px solid var(--tinta); outline-offset: -2px; }
-/* matéria ainda sem cartões: fica na lista (as nove, na ordem do menu), apagada e sem marcar */
-.fcard-li.fcard-off { cursor: default; }
-.fcard-li.fcard-off .fcard-mi, .fcard-li.fcard-off .fcard-mn, .fcard-li.fcard-off .fcard-mq { color: var(--fraco); }
-.fcard-li.fcard-off .fcard-cx { opacity: .55; }
-@media (hover: hover) and (pointer: fine) { .fcard-li:not(.fcard-off):hover { background: color-mix(in srgb, var(--tinta) 5%, var(--folha)); } .fcard-li.fcard-on:hover { background: color-mix(in srgb, var(--p) 13%, var(--folha)); } }
-.fcard-menu-pe { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; padding: 10px 6px 4px 12px; border-top: 1px solid var(--linha); }
+.fcard-menu-pe { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding: 8px 0 0 2px; min-height: 48px; border-top: 1px solid var(--linha); }
 .fcard-menu-pe span { font: 400 14px/1.2 var(--fonte); color: var(--lapis); }
-.fcard-menu-pe b { font-weight: 600; color: var(--tinta); }
 .fcard-aplica { height: 40px; padding: 0 18px; border: 0; border-radius: 11px; cursor: pointer; background: var(--fcard-marca); color: var(--fcard-marca-tx); font: 600 15px/1 var(--fonte); }
-
-/* ---------- PROPOSTA TEMPORÁRIA do seletor (chave menu=a|b, logica/proposta.ts; sai quando o dono escolher) ---------- */
-.fcard-dica { margin: -2px 12px 6px; font: 400 13px/1.35 var(--fonte); color: var(--fraco); }
 .fcard-dica-pe { font: 400 13px/1.2 var(--fonte); color: var(--fraco); padding-right: 6px; }
-.fcard-ma .fcard-link[aria-pressed='true'] { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px 6px 9px; border-radius: 999px; text-decoration: none;
-  background: var(--tinta); color: var(--folha); }
-.fcard-ma .fcard-link .ic { width: 14px; height: 14px; stroke-width: 2.6; }
 .fcard-menu .fcard-mi { width: 20px; height: 20px; color: var(--t-texto); }
-/* a: a linha é o botão "só ela" (ícone, nome, hoje) e a caixa de juntar à direita */
-.fcard-ra { display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; height: 40px; border-radius: 10px; }
-.fcard-ra.fcard-va { background: color-mix(in srgb, var(--p) 9%, var(--folha)); }
-.fcard-ra.fcard-va .fcard-mn { font-weight: 600; }
-.fcard-so { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; height: 40px; padding: 0 4px 0 12px; border: 0; border-radius: 10px;
-  background: none; cursor: pointer; text-align: left; font: inherit; color: inherit; }
-.fcard-so:focus-visible, .fcard-bt:focus-visible, .fcard-junta:focus-visible { outline: 2px solid var(--t); outline-offset: 2px; }
-.fcard-cxw { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; }
-.fcard-cxw:has(input:focus-visible) .fcard-cx { outline: 2px solid var(--t); outline-offset: 2px; }
-.fcard-ra.fcard-mc .fcard-cx { background: var(--tinta); box-shadow: none; color: var(--folha); }
-.fcard-ra.fcard-off .fcard-so, .fcard-ra.fcard-off .fcard-cxw { cursor: default; }
-.fcard-ra.fcard-off .fcard-mi, .fcard-ra.fcard-off .fcard-mn, .fcard-ra.fcard-off .fcard-mq { color: var(--fraco); }
-.fcard-ra.fcard-off .fcard-cx { opacity: .55; }
-@media (hover: hover) and (pointer: fine) {
-  .fcard-ra:not(.fcard-off):not(.fcard-va):hover { background: color-mix(in srgb, var(--tinta) 5%, var(--folha)); }
-  .fcard-ra.fcard-va:hover { background: color-mix(in srgb, var(--p) 13%, var(--folha)); }
-  .fcard-ra:not(.fcard-off) .fcard-cxw:hover .fcard-cx { box-shadow: inset 0 0 0 1.5px var(--tinta); }
-  .fcard-ra.fcard-mc .fcard-cxw:hover .fcard-cx { box-shadow: none; }
-}
-/* b: grade de botões de matéria, "Todas as matérias" em cima, "Juntar várias" no rodapé */
-.fcard-mb { width: 504px; padding: 6px 8px 8px; } /* largura em que "Filosofia e Sociologia" cabe numa linha (129 px de nome) */
-.fcard-mb .fcard-menu-cab { padding: 8px 6px 10px 6px; }
+.fcard-bt:focus-visible, .fcard-junta:focus-visible { outline: 2px solid var(--t); outline-offset: 2px; }
 .fcard-conta { font: 400 13px/1.2 var(--fonte); color: var(--lapis); }
 .fcard-conta b { font-weight: 600; color: var(--tinta); }
 .fcard-bt { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; min-height: 88px; padding: 11px 12px 10px; border-radius: 12px;
@@ -130,7 +92,6 @@
 @media (hover: hover) and (pointer: fine) {
   .fcard-bt:not(:disabled):not(.fcard-sel):hover { background: color-mix(in srgb, var(--p) 11%, var(--folha)); border-color: color-mix(in srgb, var(--p) 40%, var(--folha)); }
 }
-.fcard-mb .fcard-menu-pe { margin-top: 8px; padding: 8px 0 0 2px; min-height: 48px; }
 .fcard-junta { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px 0 6px; border: 0; border-radius: 10px; background: none; cursor: pointer;
   font: 500 14px/1 var(--fonte); color: var(--tinta); }
 .fcard-chave { position: relative; width: 34px; height: 20px; border-radius: 10px; background: var(--borda2); transition: background-color 180ms var(--fcard-ease); }
@@ -152,40 +113,49 @@
 .fcard-fim { margin-top: 18px; }
 .fcard-fim h2 { font: 800 30px/1.15 var(--titulo); letter-spacing: -0.02em; color: var(--tinta); }
 
-/* ---------- a mesa: o cartão e a pilha dos próximos embaixo dele ---------- */
-.fcard-mesa { position: relative; padding-bottom: calc(52px * var(--fk)); }
-/* sem pilha (treino geral, onde o item seguinte pode não ser cartão): só o respiro até "Próximo cartão" */
+/* ---------- a mesa: o cartão e a linha do próximo embaixo dele ---------- */
+.fcard-mesa { position: relative; padding-bottom: calc(40px * var(--fk)); }
+/* sem o próximo (treino geral, onde o item seguinte pode não ser cartão): só o respiro até "Próximo cartão" */
 .fcard-mesa.fcard-sem-pilha { padding-bottom: calc(24px * var(--fk)); }
-.fcard { position: relative; z-index: 2; border-radius: calc(28px * var(--fk)); overflow: hidden; background: var(--marca-lima); color: var(--marca);
+/* --fc-*: as cores do cartão, calculadas da paleta da matéria (logica/corCartao.ts) e postas no cartão (ui/Cartoes.tsx) */
+.fcard { position: relative; z-index: 2; border-radius: calc(28px * var(--fk)); overflow: hidden; background: var(--fc-bg); color: var(--fc-tx);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 30px 60px -32px rgba(20, 18, 14, .55), 0 10px 22px -14px rgba(20, 18, 14, .30);
   animation: fcard-entra 560ms 80ms var(--fcard-ease) both; }
 [data-theme='dark'] .fcard { box-shadow: 0 34px 80px -26px rgba(0, 0, 0, .85), 0 0 0 1px rgba(0, 0, 0, .25); }
 .fcard h2, .fcard p, .fcard figure { margin: 0; }
-/* fio mudo da matéria no alto (sem texto); na correção vira a faixa do resultado */
-.fcard-fio { position: absolute; left: 0; right: 0; top: 0; z-index: 3; height: calc(5px * var(--fk)); background: var(--mk, var(--marca)); }
+/* a faixa do resultado no alto, só na correção (na frente o cartão inteiro já tem a cor da matéria: "tire esta borda",
+   dono, 17/12/2026) */
+.fcard-fio { position: absolute; left: 0; right: 0; top: 0; z-index: 3; height: calc(5px * var(--fk)); }
+.fcard-frente .fcard-fio { display: none; }
 
 /* frente: grade de 36 nas laterais; respiros 24 / 26 / 22 */
 .fcard-topo { padding: calc(24px * var(--fk)) calc(36px * var(--fk)) calc(26px * var(--fk)); }
-.fcard-perg { margin-top: calc(22px * var(--fk)) !important; font: 750 calc(42px * var(--fk))/1.14 var(--titulo); letter-spacing: -0.02em; color: var(--marca); max-width: none; text-wrap: pretty; }
+.fcard-perg { margin-top: calc(22px * var(--fk)) !important; font: 750 calc(42px * var(--fk))/1.14 var(--titulo); letter-spacing: -0.02em; color: var(--fc-tx); max-width: none; text-wrap: pretty; }
+/* a faixa de baixo: um tom mais fundo da mesma matéria (nunca um tom claro de outra cor: o cartão é uma cor só, em tons;
+   dono, 18/12/2026). Tudo nela é creme: o campo num tom ainda mais fundo da matéria, com letra creme; Corrigir creme
+   com a letra no fundo suave escuro da matéria; Não sei com contorno creme */
 .fcard-baixo { display: flex; align-items: center; gap: calc(12px * var(--fk)); padding: calc(20px * var(--fk)) calc(36px * var(--fk)) calc(22px * var(--fk));
-  background: var(--lima-folha); box-shadow: inset 0 1px 0 rgba(43, 39, 34, .08); }
-.fcard-linha { flex: 1 1 auto; min-width: 0; height: calc(54px * var(--fk)); display: block; margin: 0; border: 1.5px solid rgba(43, 39, 34, .55); border-radius: calc(14px * var(--fk));
-  background: var(--lima-creme); padding: 0 calc(18px * var(--fk)); font: 500 calc(20px * var(--fk))/1 var(--fonte); color: var(--marca);
+  background: var(--fc-faixa); color: var(--fc-faixa-tx); }
+.fcard-linha { flex: 1 1 auto; min-width: 0; height: calc(54px * var(--fk)); display: block; margin: 0; border: 1.5px solid color-mix(in srgb, var(--fc-faixa-tx) 40%, transparent); border-radius: calc(14px * var(--fk));
+  background: var(--fc-campo); padding: 0 calc(18px * var(--fk)); font: 500 calc(20px * var(--fk))/1 var(--fonte); color: var(--fc-faixa-tx); caret-color: var(--fc-faixa-tx);
   transition: border-color 180ms var(--fcard-ease), box-shadow 180ms var(--fcard-ease); }
-.fcard-linha::placeholder { color: rgba(43, 39, 34, .70); opacity: 1; }
-.fcard-linha:focus { outline: none; border-color: var(--marca); box-shadow: 0 0 0 3px rgba(43, 39, 34, .16); }
+.fcard-linha::placeholder { color: var(--fc-campo-ph); opacity: 1; }
+.fcard-linha:focus { outline: none; border-color: var(--fc-faixa-tx); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fc-faixa-tx) 24%, transparent); }
 .fcard-btn { flex: none; height: calc(54px * var(--fk)); display: inline-flex; align-items: center; gap: calc(12px * var(--fk)); padding: 0 calc(12px * var(--fk)) 0 calc(24px * var(--fk));
-  border: 0; border-radius: calc(14px * var(--fk)); cursor: pointer; font: 600 calc(16px * var(--fk))/1 var(--fonte); background: var(--marca); color: var(--lima-creme);
+  border: 0; border-radius: calc(14px * var(--fk)); cursor: pointer; font: 600 calc(16px * var(--fk))/1 var(--fonte); background: var(--fc-acao); color: var(--fc-acao-tx);
   transition: transform 160ms var(--fcard-ease), box-shadow 160ms var(--fcard-ease); }
-.fcard-btn.fcard-sec { padding: 0 calc(24px * var(--fk)); background: transparent; color: var(--marca); box-shadow: inset 0 0 0 1.5px rgba(43, 39, 34, .55); }
+.fcard-btn.fcard-sec { padding: 0 calc(24px * var(--fk)); background: transparent; color: var(--fc-faixa-tx); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fc-faixa-tx) 60%, transparent); }
 .fcard-btn:active { transform: translateY(1px) scale(.98); }
-.fcard-btn:focus-visible, .fcard-curt button:focus-visible, .fcard-revise:focus-visible { outline: 2px solid var(--t); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .fcard-btn:hover { box-shadow: 0 6px 14px -8px rgba(20, 18, 14, .6); } .fcard-btn.fcard-sec:hover { box-shadow: inset 0 0 0 1.5px var(--marca); } }
+/* o foco do teclado na faixa de baixo (Corrigir, Não sei, Sim, Não): contorno creme (≥ 5:1 sobre todas as faixas) */
+.fcard-btn:focus-visible, .fcard-curt button:focus-visible { outline: 2px solid var(--fc-faixa-tx); outline-offset: 2px; }
+.fcard-revise:focus-visible { outline: 2px solid var(--fc-tx); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .fcard-btn:hover { box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .65); } .fcard-btn.fcard-sec:hover { box-shadow: inset 0 0 0 1.5px var(--fc-faixa-tx); } }
 /* a dica de teclado "Enter corrige" mora dentro do botão Corrigir */
 .fcard-btn kbd, .fcard-seg kbd { display: inline-grid; place-items: center; height: calc(26px * var(--fk)); padding: 0 calc(8px * var(--fk)); margin: 0; border: 0; border-radius: calc(7px * var(--fk));
   font: 600 calc(12.5px * var(--fk))/1 var(--fonte); color: inherit; background: rgba(252, 250, 245, .14); box-shadow: inset 0 0 0 1px rgba(252, 250, 245, .38); }
+.fcard-btn kbd { background: color-mix(in srgb, var(--fc-acao-tx) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc-acao-tx) 32%, transparent); }
 
-/* o palco do desenho: fundo discreto (≤ 1,2:1 contra o lima) */
+/* o palco do desenho: fundo discreto (o brilho creme e o padrão na cor do texto do cartão, bem apagados) */
 .fcard-palco { position: relative; overflow: hidden; isolation: isolate; }
 .fcard-faixa { height: calc(196px * var(--fk)); border-radius: calc(18px * var(--fk)); }
 .fcard-mini { flex: none; width: calc(96px * var(--fk)); height: calc(52px * var(--fk)); border-radius: calc(12px * var(--fk)); opacity: .9; }
@@ -194,8 +164,8 @@
 .fcard-palco::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(43, 39, 34, .07); pointer-events: none; }
 .fcard-mancha { position: absolute; z-index: -2; border-radius: 50%; filter: blur(calc(22px * var(--fk))); }
 .fcard-m1 { width: 34%; height: 90%; left: -6%; top: -30%; background: rgba(252, 250, 240, .20); }
-.fcard-m2 { width: 30%; height: 80%; right: -4%; bottom: -34%; background: rgba(46, 107, 18, .07); }
-.fcard-motivo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; color: var(--lima-verde); opacity: .12;
+.fcard-m2 { width: 30%; height: 80%; right: -4%; bottom: -34%; background: rgba(43, 39, 34, .07); }
+.fcard-motivo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; color: var(--fc-tx); opacity: .12;
   -webkit-mask-image: radial-gradient(ellipse 72% 92% at 50% 52%, transparent 22%, #000 52%, #000 72%, transparent 100%);
   mask-image: radial-gradient(ellipse 72% 92% at 50% 52%, transparent 22%, #000 52%, #000 72%, transparent 100%); }
 .fcard-sombra { position: absolute; height: calc(14px * var(--fk)); border-radius: 50%; background: radial-gradient(closest-side, rgba(43, 39, 34, .28), rgba(43, 39, 34, 0)); }
@@ -209,13 +179,9 @@
 .fcard-mini .fcard-fig { inset: 4px; max-width: calc(100% - 8px); max-height: calc(100% - 8px); border-radius: 4px; }
 
 /* ---------- correção: só o resultado (com cor), a palavra certa grande, "Revise este conteúdo" e "Curtiu" ---------- */
-/* --vk: letra do resultado sobre o lima · --vf: faixa e círculo do ícone · --vg: traço do ícone · --vr: anel por dentro */
-.fcard-corr { --vk: var(--lima-quase); --vf: var(--quase); --vr: var(--quase); --vg: var(--marca); }
-.fcard-vcerto { --vk: var(--lima-certo); --vf: var(--faixa-certo); --vr: var(--faixa-certo); --vg: var(--lima-creme); }
-.fcard-verrado { --vk: var(--lima-errado); --vf: var(--faixa-errado); --vr: var(--faixa-errado); --vg: var(--lima-creme); }
-[data-theme='dark'] .fcard-corr { --vr: var(--aviso); }
-[data-theme='dark'] .fcard-vcerto { --vr: var(--certo); }
-[data-theme='dark'] .fcard-verrado { --vr: var(--errado); }
+/* postas no cartão na correção (logica/corCartao.ts): --vk letra do resultado (a do cartão) · --vf faixa do alto · --vr
+   anel por dentro (o verde, o âmbar ou o vermelho do site ajustados a 3:1 na cor da matéria) · --fc-ic e --fc-icg o
+   círculo do ícone no verde, âmbar ou vermelho do site e o traço dele */
 .fcard-corr::after { content: ''; position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 3px var(--vr);
   animation: fcard-aparece 360ms 240ms var(--fcard-ease) both; }
 .fcard-corr .fcard-fio { height: calc(8px * var(--fk)); background: var(--vf); transform-origin: 0 50%; animation: fcard-faixav 520ms 240ms var(--fcard-ease) both; }
@@ -223,11 +189,13 @@
 .fcard-reslin { display: flex; align-items: center; justify-content: space-between; gap: calc(24px * var(--fk)); min-height: calc(52px * var(--fk)); }
 .fcard-ver { display: flex; align-items: center; gap: calc(12px * var(--fk)); color: var(--vk); font: 800 calc(36px * var(--fk))/1.05 var(--titulo); letter-spacing: -0.025em;
   animation: fcard-veredito 460ms 320ms var(--fcard-ease) both; }
-.fcard-ic { flex: none; width: calc(40px * var(--fk)); height: calc(40px * var(--fk)); border-radius: 50%; background: var(--vf); color: var(--vg); display: grid; place-items: center;
-  animation: fcard-selo 460ms 340ms cubic-bezier(.3, 1.4, .5, 1) both; }
+/* o círculo do ícone no verde, âmbar ou vermelho do site (não clareado), com um fio da cor do texto em volta, que dá o
+   contraste com o cartão */
+.fcard-ic { flex: none; width: calc(40px * var(--fk)); height: calc(40px * var(--fk)); border-radius: 50%; background: var(--fc-ic); color: var(--fc-icg); display: grid; place-items: center;
+  box-shadow: 0 0 0 calc(2.5px * var(--fk)) var(--fc-tx); animation: fcard-selo 460ms 340ms cubic-bezier(.3, 1.4, .5, 1) both; }
 .fcard-ic svg { width: calc(24px * var(--fk)); height: calc(24px * var(--fk)); }
 .fcard-reslin .fcard-mini { animation: fcard-sobe 380ms 400ms var(--fcard-ease) both; }
-.fcard-pal { margin-top: calc(14px * var(--fk)) !important; font: 800 calc(100px * var(--fk))/1.04 var(--titulo); letter-spacing: -0.035em; color: var(--marca); white-space: nowrap; hyphens: none;
+.fcard-pal { margin-top: calc(14px * var(--fk)) !important; font: 800 calc(100px * var(--fk))/1.04 var(--titulo); letter-spacing: -0.035em; color: var(--fc-tx); white-space: nowrap; hyphens: none;
   animation: fcard-palavra 560ms 500ms var(--fcard-ease) both; }
 .fcard-pal-m { font-size: calc(82px * var(--fk)); }
 .fcard-pal-p { font-size: calc(68px * var(--fk)); letter-spacing: -0.03em; }
@@ -250,28 +218,31 @@
 .fcard-pal .frac-n { padding: 0 .16em .05em; border-bottom-width: max(2px, .075em); }
 .fcard-pal .frac-d { padding: .07em .16em 0; }
 .fcard-pal .nuc { letter-spacing: -0.01em; }
-/* grafia: a letra ou o acento que faltou em vermelho, sublinhado (≥ 3:1 em texto grande) */
-.fcard-gm { color: var(--lima-grafia); text-decoration: underline calc(6px * var(--fk, 1)) var(--lima-grafia); text-underline-offset: .1em; text-decoration-skip-ink: none; }
-.fcard-gm0 { display: inline-block; width: calc(4px * var(--fk)); height: .8em; margin: 0 .04em; vertical-align: -.02em; border-radius: 2px; background: var(--lima-grafia); }
+/* grafia: a letra ou o acento que faltou, sublinhado (≥ 3:1 em texto grande). --fc-grafia: um tom da própria matéria
+   (logica/corCartao.ts, letraDe; uma cor só no cartão, dono, 18/12/2026) */
+.fcard-gm { color: var(--fc-grafia); text-decoration: underline calc(6px * var(--fk, 1)) var(--fc-grafia); text-underline-offset: .1em; text-decoration-skip-ink: none; }
+.fcard-gm0 { display: inline-block; width: calc(4px * var(--fk)); height: .8em; margin: 0 .04em; vertical-align: -.02em; border-radius: 2px; background: var(--fc-grafia); }
 .fcard-avisos { display: flex; align-items: center; flex-wrap: wrap; gap: calc(18px * var(--fk)); margin-top: calc(18px * var(--fk)); }
-.fcard-aviso { display: inline-flex; align-items: center; margin: 0; font: 700 calc(30px * var(--fk))/1 var(--mao); color: var(--lima-grafia);
-  animation: fcard-sobe 380ms 760ms var(--fcard-ease) both; } /* escrito à mão em vermelho, sem caixa (dono, 17/12/2026) */
-/* "Revise este conteúdo": pequeno, mas chama um pouco a atenção (sublinhado grosso e seta na cor do resultado) */
-.fcard-revise { display: inline-flex; align-items: center; gap: calc(7px * var(--fk)); font: 600 calc(15px * var(--fk))/1.2 var(--fonte); color: var(--marca);
-  text-decoration: underline 2px var(--vk); text-underline-offset: calc(5px * var(--fk)); border-radius: 4px; animation: fcard-sobe 380ms 800ms var(--fcard-ease) both; }
-.fcard-revise .ic { width: calc(16px * var(--fk)); height: calc(16px * var(--fk)); stroke-width: 2; color: var(--vk); transition: transform 180ms var(--fcard-ease); }
+.fcard-aviso { display: inline-flex; align-items: center; margin: 0; font: 700 calc(30px * var(--fk))/1 var(--mao); color: var(--fc-grafia);
+  animation: fcard-sobe 380ms 760ms var(--fcard-ease) both; } /* escrito à mão, sem caixa (dono, 17/12/2026) */
+/* "Revise este conteúdo": pequeno, mas chama um pouco a atenção (sublinhado grosso na cor do resultado) */
+.fcard-revise { display: inline-flex; align-items: center; gap: calc(7px * var(--fk)); font: 600 calc(15px * var(--fk))/1.2 var(--fonte); color: var(--fc-tx);
+  text-decoration: underline 2px var(--vr); text-underline-offset: calc(5px * var(--fk)); border-radius: 4px; animation: fcard-sobe 380ms 800ms var(--fcard-ease) both; }
+.fcard-revise .ic { width: calc(16px * var(--fk)); height: calc(16px * var(--fk)); stroke-width: 2; color: var(--fc-tx); transition: transform 180ms var(--fcard-ease); }
 @media (hover: hover) and (pointer: fine) { .fcard-revise:hover .ic { transform: translateX(3px); } }
-/* "Curtiu este cartão?" pequeno, embaixo de tudo, dentro do cartão: Sim verde, Não vermelho (letra creme, ≥ 5:1) */
+/* "Curtiu este cartão?" pequeno, embaixo de tudo, na faixa de baixo (o mesmo tom fundo da matéria da frente): Sim verde,
+   Não vermelho (letra creme, ≥ 5:1) */
 .fcard-curt { display: flex; align-items: center; gap: calc(8px * var(--fk)); padding: calc(13px * var(--fk)) calc(36px * var(--fk)) calc(14px * var(--fk));
-  background: var(--lima-folha); box-shadow: inset 0 1px 0 rgba(43, 39, 34, .08); animation: fcard-aparece 360ms 960ms var(--fcard-ease) both; }
-.fcard-curt-t { margin-right: calc(4px * var(--fk)); font: 500 calc(14px * var(--fk))/1 var(--fonte); color: var(--lima-fraco); }
+  background: var(--fc-faixa); animation: fcard-aparece 360ms 960ms var(--fcard-ease) both; }
+.fcard-curt-t { margin-right: calc(4px * var(--fk)); font: 500 calc(14px * var(--fk))/1 var(--fonte); color: var(--fc-faixa-fraco); }
 .fcard-curt button { height: calc(30px * var(--fk)); display: inline-flex; align-items: center; gap: calc(5px * var(--fk)); padding: 0 calc(13px * var(--fk)); border: 0; border-radius: 999px; cursor: pointer;
   font: 600 calc(13.5px * var(--fk))/1 var(--fonte); color: var(--lima-creme); transition: transform 160ms var(--fcard-ease), box-shadow 160ms var(--fcard-ease); }
-.fcard-sim { background: var(--curtiu-sim); }
-.fcard-nao { background: var(--curtiu-nao); }
+/* um fio creme em volta: o verde e o vermelho do site se separam de qualquer faixa (na de Biologia o verde quase some);
+   escolhido, o anel creme por fora */
+.fcard-sim { background: var(--curtiu-sim); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--fc-faixa-tx) 62%, transparent); }
+.fcard-nao { background: var(--curtiu-nao); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--fc-faixa-tx) 62%, transparent); }
 .fcard-sim .fcard-ok { display: none; width: calc(14px * var(--fk)); height: calc(14px * var(--fk)); stroke-width: 2.6; }
-.fcard-curt .fcard-on { box-shadow: 0 0 0 2px var(--lima-folha), 0 0 0 4px var(--curtiu-sim); animation: fcard-pulo 320ms var(--fcard-ease); }
-.fcard-curt .fcard-nao.fcard-on { box-shadow: 0 0 0 2px var(--lima-folha), 0 0 0 4px var(--curtiu-nao); }
+.fcard-curt .fcard-on { box-shadow: 0 0 0 1.5px var(--fc-faixa-tx), 0 0 0 3.5px var(--fc-faixa), 0 0 0 5px var(--fc-faixa-tx); animation: fcard-pulo 320ms var(--fcard-ease); }
 .fcard-curt .fcard-on .fcard-ok { display: block; }
 .fcard-curt button:active { transform: scale(.96); }
 @media (hover: hover) and (pointer: fine) { .fcard-sim:hover { background: color-mix(in srgb, var(--curtiu-sim) 85%, var(--marca)); } .fcard-nao:hover { background: color-mix(in srgb, var(--curtiu-nao) 86%, var(--marca)); } }
@@ -280,7 +251,7 @@
 .completar .fcard-gm { color: var(--errado); text-decoration: underline 2px var(--errado); }
 .completar .cz-aviso { margin: 0 0 2px; font-size: 14px; font-weight: 600; color: var(--errado); }
 
-/* ---------- fora do cartão: "Próximo cartão", quando volta e "Discordo da correção" ---------- */
+/* ---------- fora do cartão: "Próximo cartão" e quando volta ---------- */
 .fcard-pos { margin-top: calc(4px * var(--fk)); display: flex; align-items: center; gap: calc(18px * var(--fk)); white-space: nowrap; animation: fcard-sobe 420ms 960ms var(--fcard-ease) both; }
 .fcard-seg { height: calc(48px * var(--fk)); display: inline-flex; align-items: center; gap: calc(14px * var(--fk)); padding: 0 calc(11px * var(--fk)) 0 calc(22px * var(--fk)); border: 0; border-radius: calc(14px * var(--fk)); cursor: pointer;
   background: var(--fcard-marca); color: var(--fcard-marca-tx); font: 600 calc(16px * var(--fk))/1 var(--fonte); transition: transform 160ms var(--fcard-ease), box-shadow 160ms var(--fcard-ease); }
@@ -291,155 +262,68 @@
 .fcard-volta { display: inline-flex; align-items: center; gap: calc(7px * var(--fk)); font: 400 calc(14px * var(--fk))/1.2 var(--fonte); color: var(--lapis); }
 .fcard-volta .ic { width: calc(16px * var(--fk)); height: calc(16px * var(--fk)); color: var(--lapis); }
 
-/* ---------- a pilha dos próximos cartões (borda na cor da matéria de cada um) ---------- */
+/* ---------- a linha do próximo, solta logo abaixo do cartão, sem as bordas da pilha (aprovado pelo dono em 18/12/2026):
+   o pontinho da matéria e "Próximo: <matéria>" à esquerda, "+N cartões" à direita. O cartão novo sobe de baixo com fade
+   (fcard-sobepilha). ---------- */
 .fcard-pilha { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.fcard-borda { position: absolute; height: calc(64px * var(--fk)); border-radius: 0 0 calc(22px * var(--fk)) calc(22px * var(--fk)); background: color-mix(in srgb, var(--k) 20%, var(--folha));
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--k) 65%, var(--folha)), 0 8px 16px -12px rgba(20, 18, 14, .45); }
-[data-theme='dark'] .fcard-borda { background: color-mix(in srgb, var(--k) 42%, var(--folha)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--k) 75%, var(--folha)), 0 8px 16px -10px rgba(0, 0, 0, .7); }
-/* cada borda é uma faixa de 64 que entra por baixo do cartão: à vista ficam 28 (b1), 12 (b2) e 12 (b3) */
-.fcard-b1 { left: calc(22px * var(--fk)); right: calc(22px * var(--fk)); bottom: calc(24px * var(--fk)); z-index: 3; animation: fcard-leque 460ms 420ms var(--fcard-ease) both; }
-.fcard-b2 { left: calc(46px * var(--fk)); right: calc(46px * var(--fk)); bottom: calc(12px * var(--fk)); z-index: 2; animation: fcard-leque 460ms 480ms var(--fcard-ease) both; }
-.fcard-b3 { left: calc(70px * var(--fk)); right: calc(70px * var(--fk)); bottom: 0; z-index: 1; animation: fcard-leque 460ms 540ms var(--fcard-ease) both; }
-.fcard-prox { position: absolute; left: 0; right: 0; bottom: 0; height: calc(28px * var(--fk)); margin: 0; padding: 0 calc(22px * var(--fk)) 1px; display: flex; align-items: center; justify-content: space-between;
-  font: 500 calc(13px * var(--fk))/1 var(--fonte); color: var(--tinta); }
+.fcard-prox { position: absolute; left: 0; right: 0; bottom: calc(4px * var(--fk)); height: calc(28px * var(--fk)); margin: 0; padding: 0 calc(36px * var(--fk)); display: flex; align-items: center; justify-content: space-between;
+  font: 500 calc(13px * var(--fk))/1 var(--fonte); color: var(--tinta); animation: fcard-aparece 360ms 420ms var(--fcard-ease) both; }
 .fcard-prox span { display: inline-flex; align-items: center; gap: calc(7px * var(--fk)); }
 .fcard-prox i { width: calc(8px * var(--fk)); height: calc(8px * var(--fk)); border-radius: 50%; background: var(--k); }
 .fcard-prox b { font-weight: 700; }
 .fcard-prox .num { font: 700 calc(20px * var(--fk))/1 var(--mao); letter-spacing: 0; } /* "+N cartões" escrito à mão (dono, 17/12/2026) */
-.fcard-anda .fcard-b1 { animation: fcard-anda1 520ms 120ms var(--fcard-ease) both; }
-.fcard-anda .fcard-b2 { animation: fcard-anda2 520ms 160ms var(--fcard-ease) both; }
-.fcard-anda .fcard-b3 { animation: fcard-leque 460ms 320ms var(--fcard-ease) both; }
 /* o rótulo "Próximo: …" só aparece quando o cartão que sobe já está opaco: nunca visível através dele */
-.fcard-anda .fcard-prox { animation: fcard-aparece 220ms 220ms var(--fcard-ease) both; }
+.fcard-anda .fcard-prox { animation: fcard-aparece 260ms 360ms var(--fcard-ease) both; }
 
-/* saída do cartão respondido e subida do próximo, de dentro da pilha (nunca há dois textos sobrepostos) */
+/* saída do cartão respondido e subida do próximo (nunca há dois textos sobrepostos) */
 .fcard.fcard-sai { animation: fcard-sai 260ms cubic-bezier(.4, 0, 1, 1) both; pointer-events: none; }
 .fcard.fcard-sobe { animation: fcard-sobepilha 600ms var(--fcard-ease) both; transform-origin: 50% 100%; }
 .fcard-saindo .fcard-pos { animation: fcard-some 220ms var(--fcard-ease) both; }
 .fcard-saindo .fcard-prox { animation: fcard-some 200ms var(--fcard-ease) both; }
 
-/* ---------- PROPOSTA "des=2d" (chave temporária, logica/proposta.ts; ui/Desenho2D.tsx): o desenho 2D animado, desenhado no
-   próprio cartão. Sem o painel arredondado, o brilho e as manchas: o desenho direto na superfície lima, centrado na faixa
-   (que segue o --fk dela: ajustaFaixa). Contornos (.c) desenhados como caneta, do maior ao menor, a tinta escura entrando
-   no fim do traço; depois a pintura (.p) entra como quem colore. Na miniatura da correção, pronto e parado. ---------- */
+/* ---------- PROPOSTA "des=2d" (chave temporária, logica/proposta.ts; ui/Desenho2D.tsx): o desenho (WebP sem fundo) direto
+   sobre a cor do cartão, sem painel, brilho, mancha, papel ou caixa, centrado na faixa (que segue o --fk dela: ajustaFaixa).
+   Ao entrar, uma caneta larga e irregular varre o desenho em zigue-zague e ele aparece por onde ela passa: o traço da
+   máscara (.fcard-d2-pena) é desenhado por stroke-dashoffset em 1,6 s. Na miniatura da correção, pronto e parado. ---------- */
 .fcard-topo > .fcard-perg:first-child { margin-top: calc(8px * var(--fk)) !important; } /* des=2d, cartão ainda sem desenho */
 .fcard-palco.fcard-2d { overflow: visible; isolation: auto; border-radius: 0; background: none; }
 .fcard-palco.fcard-2d::after { content: none; }
 .fcard-mini.fcard-2d { opacity: 1; }
-.fcard-d2 { position: absolute; left: 0; top: calc(4px * var(--fk)); width: 100%; height: calc(100% - 8px * var(--fk)); display: block; overflow: visible; }
+.fcard-d2 { position: absolute; left: 0; top: calc(4px * var(--fk)); width: 100%; height: calc(100% - 8px * var(--fk)); display: block; }
 .fcard-mini .fcard-d2 { top: 0; height: 100%; }
-.fcard-d2:not(.fcard-d2-anima) path { stroke: none; }
-.fcard-d2-anima path.c { stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; fill-opacity: 0;
-  animation: fcard-d2-traco var(--t) var(--a) cubic-bezier(.45, .05, .35, 1) forwards, fcard-d2-tinta 220ms calc(var(--a) + var(--t) - 80ms) ease-out forwards; }
-.fcard-d2-anima path.p { opacity: 0; animation: fcard-d2-pinta var(--t) var(--a) ease-out forwards; }
-.fcard-d2-espera path { animation-play-state: paused !important; }
-@keyframes fcard-d2-traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes fcard-d2-tinta { from { fill-opacity: 0; stroke-opacity: 1; } to { fill-opacity: 1; stroke-opacity: 0; } }
-@keyframes fcard-d2-pinta { from { opacity: 0; } to { opacity: 1; } }
-/* com "cor=materia", quando a pintura some na cor do cartão: o papel creme atrás do desenho, posto antes da caneta */
-.fcard-d2-anima .fcard-d2-papel { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; animation: fcard-d2-papel 420ms 40ms var(--fcard-ease) forwards; }
-@keyframes fcard-d2-papel { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.fcard-d2-pena { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.fcard-d2-anima .fcard-d2-pena { stroke-dashoffset: 1; animation: fcard-d2-pena var(--pena-t, 1.6s) var(--pena-a, .15s) cubic-bezier(.32, .06, .55, .97) forwards; }
+.fcard-d2-espera .fcard-d2-pena { animation-play-state: paused; }
+@keyframes fcard-d2-pena { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-/* ---------- PROPOSTA "prox=a|b|c" (chave temporária, logica/proposta.ts): o botão do próximo cartão DENTRO do cartão, à
-   direita, centrado na altura da palavra certa, abaixo da miniatura; quando o cartão volta fica pequeno embaixo dele.
-   A linha de baixo (.fcard-seg) sai. Tinta (--marca) com seta creme: o cartão é lima nos dois temas.
-   a: círculo com seta · b: círculo que abre para a esquerda em "Próximo cartão" · c: pílula com a seta num quadrado lima ---------- */
+/* ---------- PROPOSTA "prox=d" (chave temporária, logica/proposta.ts): o botão do próximo cartão DENTRO do cartão, à
+   direita, centrado na altura da palavra certa; quando o cartão volta fica pequeno embaixo dele. A linha de baixo
+   (.fcard-seg) sai. Sem fundo: só o contorno do círculo (2 px) e a seta, na cor do texto do cartão (creme nos cartões
+   escuros, tinta nos claros). Ao aparecer, o círculo se desenha (400 ms) e depois a seta (haste e ponta, 500 ms); com o
+   mouse ou o foco a seta anda 3 px para a direita e se redesenha (ui/Cartoes.tsx, redesenhaSeta). ---------- */
 .fcard-palrow { position: relative; display: flex; align-items: center; gap: calc(28px * var(--fk)); margin-top: calc(14px * var(--fk)); padding-bottom: calc(34px * var(--fk)); }
 .fcard-palrow .fcard-pal { flex: 1 1 auto; min-width: 0; margin-top: 0 !important; }
-.fcard-pxw { flex: none; display: flex; justify-content: flex-end; animation: fcard-aparece 420ms 900ms var(--fcard-ease) both; } /* só opacidade: um transform aqui prenderia o texto de baixo */
-.fcard-px { position: relative; display: inline-flex; align-items: center; justify-content: flex-end; height: calc(64px * var(--fk)); min-width: calc(64px * var(--fk)); padding: 0; border: 0;
-  border-radius: 999px; cursor: pointer; background: var(--marca); color: var(--lima-creme); font: 600 calc(17px * var(--fk))/1 var(--fonte);
-  box-shadow: 0 12px 22px -12px rgba(20, 18, 14, .6), 0 2px 5px -2px rgba(20, 18, 14, .3); transition: box-shadow 180ms var(--fcard-ease), transform 160ms var(--fcard-ease); }
-.fcard-px:focus-visible { outline: 2px solid var(--t); outline-offset: 2px; }
-.fcard-px:active { transform: translateY(1px) scale(.97); }
-.fcard-px-s { flex: none; display: grid; place-items: center; width: calc(64px * var(--fk)); height: calc(64px * var(--fk)); }
-.fcard-px-s svg { width: calc(26px * var(--fk)); height: calc(26px * var(--fk)); transition: transform 200ms var(--fcard-ease); }
-@media (hover: hover) and (pointer: fine) { .fcard-px:hover { box-shadow: 0 16px 26px -12px rgba(20, 18, 14, .7), 0 2px 5px -2px rgba(20, 18, 14, .3); } }
-/* quando o cartão volta (e o Enter, na opção a): pequeno, embaixo do botão, numa linha abaixo da palavra, no texto fraco
-   do cartão. A linha tem altura fixa (22 × fk) e fica no respiro de 34 × fk embaixo da palavra: sobram 12 × fk entre as
-   duas, nunca encosta nas letras */
-.fcard-pxv { position: absolute; right: 0; bottom: 0; height: calc(22px * var(--fk)); display: flex; align-items: center; justify-content: flex-end; white-space: nowrap; margin: 0 !important; text-align: right; animation: fcard-aparece 360ms 1000ms var(--fcard-ease) both;
-  font: 500 calc(13.5px * var(--fk))/1.3 var(--fonte); color: var(--lima-fraco); }
-.fcard-pxv kbd { display: inline-grid; place-items: center; height: calc(20px * var(--fk)); padding: 0 calc(6px * var(--fk)); margin-left: calc(7px * var(--fk)); border: 0; border-radius: calc(5px * var(--fk)); font: 600 calc(11.5px * var(--fk))/1 var(--fonte); color: var(--marca); background: rgba(252, 250, 245, .45); box-shadow: inset 0 0 0 1px rgba(43, 39, 34, .35); }
-/* a e c: ao passar o mouse o botão sobe 2 px, a sombra cresce e um anel fino da cor do botão aparece em volta; na a, a
-   seta anda 5 px para a direita */
-@media (hover: hover) and (pointer: fine) {
-  .fcard-px-a .fcard-px:hover, .fcard-px-c .fcard-px:hover { transform: translateY(-2px);
-    box-shadow: 0 0 0 calc(3px * var(--fk)) var(--px-anel, rgba(252, 250, 245, .55)), 0 18px 28px -12px rgba(20, 18, 14, .75), 0 3px 6px -2px rgba(20, 18, 14, .35); }
-  .fcard-px-a .fcard-px:hover .fcard-px-s svg { transform: translateX(calc(5px * var(--fk))); }
-}
-/* b: parado é o círculo; com o mouse ou o foco abre para a esquerda numa pílula, a seta fica à direita. O lugar da pílula
-   aberta fica reservado: ao abrir ela não cobre a palavra nem a empurra */
-/* o lugar guardado é só o do círculo: aberta, a pílula transborda para a esquerda (justify-content: flex-end) por cima do
-   espaço livre depois da palavra; abrePilula (ui/Cartoes.tsx) só a deixa abrir se couber ali inteira */
-.fcard-px-b .fcard-pxw { width: calc(64px * var(--fk)); }
-.fcard-px-b .fcard-px { flex: none; z-index: 1; }
-.fcard-px-b.fcard-px-curto .fcard-px-t { display: none; }
-.fcard-px-b .fcard-px-t { display: block; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; padding-left: 0;
-  transition: max-width 260ms var(--fcard-ease), padding-left 260ms var(--fcard-ease), opacity 180ms var(--fcard-ease); }
-.fcard-px-b .fcard-px:hover .fcard-px-t, .fcard-px-b .fcard-px:focus-visible .fcard-px-t { max-width: calc(200px * var(--fk)); padding-left: calc(26px * var(--fk)); opacity: 1; transition-delay: 0s, 0s, 60ms; }
-/* c: pílula tinta "Próximo", a seta escura num quadrado lima-claro, que desliza para a direita e volta */
-.fcard-px-c .fcard-px { height: calc(60px * var(--fk)); gap: calc(16px * var(--fk)); padding: 0 calc(8px * var(--fk)) 0 calc(26px * var(--fk)); border-radius: calc(18px * var(--fk)); font-size: calc(18px * var(--fk)); }
-.fcard-px-c .fcard-px-t { white-space: nowrap; }
-.fcard-px-c .fcard-px-s { width: calc(44px * var(--fk)); height: calc(44px * var(--fk)); border-radius: calc(12px * var(--fk)); overflow: hidden; background: var(--lima-folha); color: var(--marca); }
-.fcard-px-c .fcard-px-s svg { width: calc(22px * var(--fk)); height: calc(22px * var(--fk)); }
-@media (hover: hover) and (pointer: fine) { .fcard-px-c .fcard-px:hover .fcard-px-s svg { animation: fcard-px-volta 520ms var(--fcard-ease); } }
-@keyframes fcard-px-volta { 0% { transform: none; } 45% { transform: translateX(160%); opacity: 0; } 46% { transform: translateX(-160%); opacity: 0; } 100% { transform: none; opacity: 1; } }
-
-/* ---------- PROPOSTA "cor=materia" (chave temporária, logica/proposta.ts; cores calculadas em logica/corCartao.ts e postas
-   no cartão como variáveis): o cartão na cor principal da matéria, igual nos dois temas. Texto creme ou tinta (o de mais
-   contraste); a faixa de baixo no fundo suave da matéria (texto tinta); a letra do resultado na cor do texto do cartão, a
-   cor do resultado no círculo do ícone, na faixa do alto e no anel; o vermelho da grafia ajustado a 3:1 na cor do cartão;
-   o botão do próximo tinta (cartão claro) ou creme (cartão escuro). ---------- */
-.fcard.fcard-cm { --lima-folha: var(--fc-folha-c); background: var(--fc-bg); color: var(--fc-tx); }
-[data-theme='dark'] .fcard.fcard-cm { --lima-folha: var(--fc-folha-e); }
-.fcard-cm .fcard-perg, .fcard-cm .fcard-pal, .fcard-cm .fcard-ver, .fcard-cm .fcard-revise { color: var(--fc-tx); }
-.fcard-cm .fcard-baixo, .fcard-cm .fcard-curt { color: var(--marca); }
-.fcard-cm .fcard-revise { text-decoration-color: var(--vr); }
-.fcard-cm .fcard-revise .ic { color: var(--fc-tx); }
-.fcard-cm .fcard-revise:focus-visible, .fcard-cm .fcard-px:focus-visible { outline-color: var(--fc-tx); }
-/* sem o fio do alto na frente: o cartão inteiro já tem a cor da matéria ("tire esta borda", dono, 17/12/2026) */
-.fcard-cm.fcard-frente .fcard-fio { display: none; }
-/* o círculo do ícone no verde, âmbar ou vermelho do site (não clareado), com um fio da cor do texto em volta, que dá o
-   contraste com o cartão */
-.fcard-cm .fcard-ic { background: var(--fc-ic, var(--vf)); color: var(--fc-icg, var(--vg)); box-shadow: 0 0 0 calc(2.5px * var(--fk)) var(--fc-tx); }
-.fcard-cm .fcard-px { --px-anel: color-mix(in srgb, var(--fc-btn) 35%, transparent); }
-/* o foco do teclado na faixa clara de baixo (Corrigir, Não sei, Sim, Não): contorno tinta (≥ 8,5:1 sobre todas as faixas);
-   o --t do tema escuro é claro e sumiria na faixa */
-.fcard-cm .fcard-btn:focus-visible, .fcard-cm .fcard-curt button:focus-visible { outline-color: var(--marca); }
-/* aviso=a e aviso=c: o aviso da grafia sai do bloco colorido e vai para a faixa clara de baixo, no vermelho do site;
-   "Curtiu" fica sempre à direita da linha, haja aviso ou não */
-.fcard-cm .fcard-avf { display: inline-flex; align-items: center; gap: calc(16px * var(--fk)); }
-.fcard-cm.fcard-av-baixo .fcard-curt-t { margin-left: auto; }
-.fcard-cm .fcard-avf .fcard-aviso { font-size: calc(28px * var(--fk)); color: var(--fc-grafia-fc); animation-delay: 1000ms; }
-[data-theme='dark'] .fcard-cm .fcard-avf .fcard-aviso { color: var(--fc-grafia-fe); }
-/* aviso=b: o aviso na cor do texto do cartão; na palavra, a letra que faltou fica na cor do texto e o vermelho vai só
-   para o sublinhado (mais grosso) */
-.fcard-cm.fcard-av-b .fcard-aviso { color: var(--fc-tx); }
-.fcard-cm.fcard-av-b .fcard-gm { color: inherit; text-decoration-thickness: calc(8px * var(--fk)); }
-/* aviso=c: nos cartões escuros (onde o vermelho vivo não chega a 3:1), a letra que faltou fica no vermelho do site sobre
-   um marca-texto creme (≥ 6:1); nos cartões claros, o vermelho da grafia de sempre */
-.fcard-cm.fcard-cm-escuro.fcard-av-c .fcard-gm { color: var(--fc-grafia-marca); background: var(--lima-creme); border-radius: .08em; padding: 0 .02em;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone; text-decoration: none; }
-.fcard-cm.fcard-cm-escuro.fcard-av-c .fcard-gm0 { background: var(--fc-grafia-marca); box-shadow: 0 0 0 .05em var(--lima-creme); }
-/* anel=sem: a correção sem a faixa do alto e sem o anel do resultado; a cor do resultado fica só no círculo do ícone */
-.fcard-cm.fcard-anel-sem.fcard-corr::after, .fcard-cm.fcard-anel-sem .fcard-fio { display: none; }
-.fcard-cm.fcard-anel-sem .fcard-revise { text-decoration-color: var(--fc-tx); }
-.fcard-cm .fcard-motivo { color: var(--fc-tx); }
-.fcard-cm .fcard-m2 { background: rgba(43, 39, 34, .07); }
-.fcard-cm .fcard-px { background: var(--fc-btn); color: var(--fc-btn-tx); }
-.fcard-cm .fcard-pxv { color: var(--fc-fraco); }
-.fcard-cm .fcard-pxv kbd { color: var(--fc-tx); background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc-tx) 55%, transparent); }
-.fcard-cm.fcard-cm-escuro .fcard-px { box-shadow: 0 12px 22px -12px rgba(20, 18, 14, .75), 0 2px 5px -2px rgba(20, 18, 14, .4); }
-.fcard-cm .fcard-px-c .fcard-px-s { background: var(--fc-sq); color: var(--fc-sq-tx); }
-
-/* ---------- PROPOSTA "pilha=sem" (chave temporária): sem as bordas da pilha embaixo do cartão (ordem do dono, 17/12/2026).
-   Fica a linha de informação, solta logo abaixo do cartão: o pontinho da matéria e "Próximo: <matéria>" à esquerda,
-   "+N cartões" à direita. O cartão novo sobe de baixo com fade (fcard-sobepilha), sem a pilha. ---------- */
-.fcard-mesa.fcard-mesa-solta { padding-bottom: calc(40px * var(--fk)); }
-.fcard-pilha-solta .fcard-prox { bottom: calc(4px * var(--fk)); padding: 0 calc(36px * var(--fk)); animation: fcard-aparece 360ms 420ms var(--fcard-ease) both; }
-.fcard-pilha-solta.fcard-anda .fcard-prox { animation: fcard-aparece 260ms 360ms var(--fcard-ease) both; }
-.fcard-saindo .fcard-pilha-solta .fcard-prox { animation: fcard-some 200ms var(--fcard-ease) both; }
+.fcard-pxw { flex: none; display: flex; justify-content: flex-end; width: calc(64px * var(--fk)); }
+.fcard-px { position: relative; flex: none; display: block; width: calc(64px * var(--fk)); height: calc(64px * var(--fk)); padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--fc-tx); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 160ms var(--fcard-ease); }
+.fcard-px svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fcard-px svg :is(circle, path) { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+/* a escala do svg é a do cartão (1 unidade = --fk px): dividir pelo --fk dá 2 px de contorno na tela */
+.fcard-px-anel { stroke-width: calc(2px / var(--fk)); transform: rotate(-90deg); transform-box: fill-box; transform-origin: 50% 50%;
+  animation: fcard-px-traco 400ms 600ms cubic-bezier(.5, .1, .35, 1) both; }
+.fcard-px-seta { transition: transform 220ms var(--fcard-ease); }
+.fcard-px-seta path { stroke-width: calc(2.6px / var(--fk)); }
+.fcard-px-haste { animation: fcard-px-traco 220ms 1000ms cubic-bezier(.5, .1, .5, 1) both; }
+.fcard-px-ponta { animation: fcard-px-traco 280ms 1220ms cubic-bezier(.3, .1, .3, 1) both; }
+@keyframes fcard-px-traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (hover: hover) and (pointer: fine) { .fcard-px:hover .fcard-px-seta { transform: translateX(calc(3px / var(--fk))); } }
+.fcard-px:focus-visible .fcard-px-seta { transform: translateX(calc(3px / var(--fk))); } /* 3 px na tela (o svg está na escala do cartão) */
+.fcard-px:focus-visible { outline: 2px solid var(--fc-tx); outline-offset: 3px; }
+.fcard-px:active { transform: scale(.96); }
+/* quando o cartão volta: pequeno, embaixo do botão, numa linha abaixo da palavra, no texto fraco do cartão. A linha tem
+   altura fixa (22 × fk) e fica no respiro de 34 × fk embaixo da palavra: sobram 12 × fk entre as duas */
+.fcard-pxv { position: absolute; right: 0; bottom: 0; height: calc(22px * var(--fk)); display: flex; align-items: center; justify-content: flex-end; white-space: nowrap; margin: 0 !important; text-align: right;
+  font: 500 calc(13.5px * var(--fk))/1.3 var(--fonte); color: var(--fc-fraco); animation: fcard-aparece 360ms 1000ms var(--fcard-ease) both; }
 
 @keyframes fcard-entra { from { opacity: 0; transform: translateY(20px) scale(.985); } to { opacity: 1; transform: none; } }
 @keyframes fcard-foto { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
@@ -452,9 +336,6 @@
 @keyframes fcard-palavra { from { opacity: 0; transform: translateY(18px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 -4% -20% -4%); } }
 @keyframes fcard-sai { to { opacity: 0; transform: translateX(-48px) rotate(-1deg); } }
 @keyframes fcard-sobepilha { 0% { opacity: 0; transform: translateY(54px) scale(.95); } 22% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-@keyframes fcard-leque { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
-@keyframes fcard-anda1 { from { transform: translateY(12px) scaleX(.948); } to { transform: none; } }
-@keyframes fcard-anda2 { from { transform: translateY(12px) scaleX(.944); } to { transform: none; } }
 @keyframes fcard-pulsa { 0% { opacity: .9; box-shadow: 0 0 0 3px color-mix(in srgb, var(--tinta) 32%, transparent); } 100% { opacity: 0; box-shadow: 0 0 0 14px color-mix(in srgb, var(--tinta) 32%, transparent); } }
 @keyframes fcard-balao { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @keyframes fcard-menu { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
@@ -462,7 +343,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fcard-area, .fcard-area *, .fcard-area *::before, .fcard-area *::after, .fcard-tela, .fcard-tela *, .fcard-tela *::before, .fcard-tela *::after { animation: none !important; transition: none !important; }
-  /* proposta des=2d: o desenho pronto (o JS já não liga a animação; isto é a garantia) */
-  .fcard-d2-anima path.c, .fcard-d2-anima path.p { stroke-dashoffset: 0 !important; fill-opacity: 1 !important; stroke-opacity: 0 !important; opacity: 1 !important; }
-  .fcard-d2-anima .fcard-d2-papel { opacity: 1 !important; transform: none !important; }
+  /* propostas des=2d e prox=d: o desenho, o círculo e a seta prontos (o JS já não liga a caneta; isto é a garantia) */
+  .fcard-d2-pena, .fcard-px svg :is(circle, path) { stroke-dashoffset: 0 !important; }
 }
